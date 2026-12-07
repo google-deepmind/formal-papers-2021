@@ -18,7 +18,7 @@ public import Papers.arxiv_2110_02831.ClosedForms
 Genuine-carrier counterexamples documenting every $r_\pi = 0$ ($\pi = F$) failure of the
 unshifted `r = r_π` closed-form specializations in Section 3.1–3.2 of Jean-Luc Baril and Sergey
 Kirgizov, *Lattice paths with a first return decomposition constrained by the maximal height of a
-pattern* (`arXiv:2110.02831v1`), under standard Lean axioms (`propext`, `Classical.choice`,
+pattern* (`arXiv:2110.02831v2`), under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`):
 
 - **Dyck paths (``, `main.tex` lines 385–395)**: both `(r = 0, u = A_0, v = 0)`
@@ -34,7 +34,7 @@ pattern* (`arXiv:2110.02831v1`), under standard Lean axioms (`propext`, `Classic
   `(r = 0, p = X^2, q = X A_0 + 1, u = A_0, v = 0)` (`coeff 2 = 2 ≠ 0` and radical over `ℚ`) as
   well as Eq. `` at `p = X^2` with `(u = A_0, v = 0)` (`coeff 2 = 2 ≠ 0`).
 
-## Source correspondence (`arXiv:2110.02831v1`)
+## Source correspondence (`arXiv:2110.02831v2`)
 
 - Section 3.1 (``, lines 385–395) and Motzkin Eq. (6) at $x^2$ (lines 464–467):
   `dyck_flat_quadratic_zero_ne_zero`, `dyck_flat_ne_eq6_zero`,

@@ -1,5 +1,7 @@
 # The Effective Radius of Self Repelling Elastic Manifolds (`arXiv:2112.13007`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Carl Mueller and Eyal Neuman, *"The Effective Radius of Self Repelling Elastic Manifolds"*, `arXiv:2112.13007v2` (published in *The Annals of Applied Probability*, 2023, `doi:10.1214/23-aap1956`).
 
 ## Formalization Notes

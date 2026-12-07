@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2112.02685`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of:
 
 > M. Bogoya, S. M. Grudsky, M. Mazza, and S. Serra-Capizzano,
@@ -17,7 +19,7 @@ Source: M. Bogoya, S. M. Grudsky, M. Mazza, and S. Serra-Capizzano, *On the extr
 - **Title**: *On the extreme eigenvalues and asymptotic conditioning of a class of Toeplitz matrix-sequences arising from fractional problems*
 - **Author(s)**: M. Bogoya, S. M. Grudsky, M. Mazza, S. Serra-Capizzano
 - **Copyright**: Copyright © 2021 M. Bogoya, S. M. Grudsky, M. Mazza, S. Serra-Capizzano (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.02685 (`arXiv:2112.02685`); arXiv math.NA (2021)
+- **Source**: https://arxiv.org/abs/2112.02685 (`arXiv:2112.02685v1`); arXiv math.NA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

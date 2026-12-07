@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dongwei Zhao, Hao Wang, Jianwei Huang,
-   Xiaojun Lin, "Time-of-use Pricing for Energy Storage Investment", arXiv:2112.06358 (v1),
+   Xiaojun Lin, "Time-of-use Pricing for Energy Storage Investment", arXiv:2112.06358 (v3),
    https://arxiv.org/abs/2112.06358. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 
 Formalization under standard Lean axioms of Section VI-C (Propositions 6 and 7) and Appendix D of
 Dongwei Zhao, Hao Wang, Jianwei Huang, and Xiaojun Lin, *"Time-of-use Pricing for Energy Storage
-Investment"* (`arXiv:2112.06358v1`).
+Investment"* (`arXiv:2112.06358v3`).
 
 ## Main declarations
 
@@ -54,7 +54,7 @@ Investment"* (`arXiv:2112.06358v1`).
 
 ## Formalization Notes
 
-* Proposition 6 (`\label{prop:zerocost}`, `arXiv:2112.06358v1`): Appendix D.1 establishes the
+* Proposition 6 (`\label{prop:zerocost}`, `arXiv:2112.06358v3`): Appendix D.1 establishes the
   upper bound `zeroCostRatioBound Hp Ho` unconditionally for `kappaPI` and hence for `kappaPT`
   under within-type positive collinearity or singleton types; when users inside a type have
   negatively correlated peak demands (`negCorrPeakDemand`), `kappaPT` can strictly exceed

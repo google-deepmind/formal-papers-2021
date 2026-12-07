@@ -29,25 +29,25 @@ Lean 4 formalization (under standard Lean axioms) of the Mean Field Game (MFG) s
 Lagrangian, coupled Hamilton–Jacobi–Bellman (HJB) first variations, unique feedback control
 inversion, and external corrective control optimality of Petrakova and Krivorotko, *Mean field game
 for modeling of COVID-19 spread* (`ArticleMFG_COVID.tex`,
-Section 2.3 and Section 3, `\eqref{eq_21}`–`\eqref{eq_29}`).
+Section 2.3 and Section 3, Eqs. (21)–(29)).
 
 ## Main declarations
 
-- **Lagrangian saddle-point structure (`\eqref{eq_21}`–`\eqref{eq_22}`)**:
+- **Lagrangian saddle-point structure (Eqs. (21)–(22))**:
   `mfgLagrangian`, `mfgLagrangian_zero_test`, `mfgLagrangian_eq_sub_four`,
   `mfgLagrangian_eq_cost_of_weakResidual_eq_zero`,
   `sSup_mfgLagrangian_eq_cost_of_weakResidual_eq_zero`,
   `mfgLagrangian_unbounded_of_sum_weakResidual_ne_zero`.
-- **Coupled HJB system and density first variations (`\eqref{eq_23}`)**:
+- **Coupled HJB system and density first variations (Eq. (23))**:
   `hjbReactionCoupling`, `hjbResidual`, `hasDerivAt_mfgLagrangian_m`,
   `hasDerivAt_mfgLagrangian_m_eq_zero_of_hjb`,
   `hasDerivAt_mfgLagrangian_m_eq_zero_of_zeroTerminal`.
-- **Control first variation and unique feedback inversion (`\eqref{eq_24}`–`\eqref{eq_25}`)**:
+- **Control first variation and unique feedback inversion (Eqs. (24)–(25))**:
   `hasDerivAt_mfgLagrangian_alpha`, `SatisfiesControlOptimality`, `optimalControl`,
   `satisfiesControlOptimality_optimalControl`, `satisfiesZeroBoundaryControl_optimalControl`,
   `exists_unique_controlOptimality_and_zeroBoundary`,
   `hasDerivAt_mfgLagrangian_alpha_eq_zero_of_optimality`.
-- **External corrective influence (`\eqref{eq_26}`–`\eqref{eq_29}`)**:
+- **External corrective influence (Eqs. (26)–(29))**:
   `externalMfgCostFunctional`, `externalMfgLagrangian`, `SatisfiesExternalControlOptimality`,
   `SatisfiesZeroBoundaryControl.totalControlWithExternal_correctiveControl`,
   `hasDerivAt_externalMfgLagrangian_alphaHat`,
@@ -56,15 +56,14 @@ Section 2.3 and Section 3, `\eqref{eq_21}`–`\eqref{eq_29}`).
 
 ## Source correspondence
 
-- Section 2.3 (`\eqref{eq_21}`–`\eqref{eq_25}`) and Section 3
-  (`\eqref{eq_26}`–`\eqref{eq_29}`).
+- Section 2.3 (Eqs. (21)–(25)) and Section 3 (Eqs. (26)–(29)).
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2112_12313
 
@@ -81,7 +80,7 @@ theorem mfgLagrangian_def (T β μ ε γ δ : ℝ) (σ c₁ c₂ : SIRCCompartme
     (m₀ : SIRCCompartment → ℝ → ℝ) (m α v : SIRCCompartment → ℝ → ℝ → ℝ) :
     mfgLagrangian T β μ ε γ δ σ c₁ c₂ m₀ m α v =
       mfgCostFunctional T c₁ c₂ m α -
-        ∑ i : SIRCCompartment, weakResidual T β μ ε γ δ σ m₀ m α v i := rfl
+        ∑ i : SIRCCompartment, weakResidual T β μ ε γ δ σ m₀ m α v i := by rfl
 
 @[simp, grind =]
 theorem mfgLagrangian_zero_test (T β μ ε γ δ : ℝ) (σ c₁ c₂ : SIRCCompartment → ℝ)
@@ -190,26 +189,26 @@ theorem hjbReactionCoupling_def (β μ ε γ δ : ℝ) (m v : SIRCCompartment �
           (ε * β * m .C - γ) * (v .I - v .R)
       | .R => δ * (v .C - v .R)
       | .C => μ * (v .S - v .C) + ε * β * m .I * (v .I - v .R) +
-          β * m .I * (v .R - v .C) := rfl
+          β * m .I * (v .R - v .C) := by rfl
 
 @[simp, grind =]
 theorem hjbReactionCoupling_S (β μ ε γ δ : ℝ) (m v : SIRCCompartment → ℝ) :
-    hjbReactionCoupling β μ ε γ δ m v .S = β * m .I * (v .I - v .S) := rfl
+    hjbReactionCoupling β μ ε γ δ m v .S = β * m .I * (v .I - v .S) := by rfl
 
 @[simp, grind =]
 theorem hjbReactionCoupling_I (β μ ε γ δ : ℝ) (m v : SIRCCompartment → ℝ) :
     hjbReactionCoupling β μ ε γ δ m v .I =
       β * m .S * (v .I - v .S) + β * m .C * (v .R - v .C) +
-        (ε * β * m .C - γ) * (v .I - v .R) := rfl
+        (ε * β * m .C - γ) * (v .I - v .R) := by rfl
 
 @[simp, grind =]
 theorem hjbReactionCoupling_R (β μ ε γ δ : ℝ) (m v : SIRCCompartment → ℝ) :
-    hjbReactionCoupling β μ ε γ δ m v .R = δ * (v .C - v .R) := rfl
+    hjbReactionCoupling β μ ε γ δ m v .R = δ * (v .C - v .R) := by rfl
 
 @[simp, grind =]
 theorem hjbReactionCoupling_C (β μ ε γ δ : ℝ) (m v : SIRCCompartment → ℝ) :
     hjbReactionCoupling β μ ε γ δ m v .C =
-      μ * (v .S - v .C) + ε * β * m .I * (v .I - v .R) + β * m .I * (v .R - v .C) := rfl
+      μ * (v .S - v .C) + ε * β * m .I * (v .I - v .R) + β * m .I * (v .R - v .C) := by rfl
 
 /-- Pointwise interior residual of the coupled four-compartment Hamilton–Jacobi–Bellman system. -/
 noncomputable def hjbResidual (β μ ε γ δ : ℝ) (σ c₁ c₂ : SIRCCompartment → ℝ)
@@ -225,7 +224,7 @@ theorem hjbResidual_def (β μ ε γ δ : ℝ) (σ c₁ c₂ : SIRCCompartment �
       deriv (fun s ↦ v i s x) t + (σ i) ^ 2 / 2 * deriv (deriv (fun y ↦ v i t y)) x +
         α i t x * deriv (fun y ↦ v i t y) x +
         hjbReactionCoupling β μ ε γ δ (fun j ↦ m j t x) (fun j ↦ v j t x) i +
-        strategyCostField i (α i t x) t x + statePaymentDerivM c₁ c₂ i t x (m i t x) := rfl
+        strategyCostField i (α i t x) t x + statePaymentDerivM c₁ c₂ i t x (m i t x) := by rfl
 
 private lemma hasDerivAt_shifted_quad (A B C η₀ : ℝ) :
     HasDerivAt (fun η : ℝ ↦ A + B * (η - η₀) + C * (η - η₀) ^ 2) B η₀ := by
@@ -779,6 +778,17 @@ theorem hasDerivAt_mfgLagrangian_m {T β μ ε γ δ : ℝ}
           v .R T x * dm .R T x - v .C T x * dm .C T x) := by
     rw [hadj_merge]
     linarith [hhjb_merge, hterm_merge]
+  have hlag_fn :
+      (fun η : ℝ ↦
+        mfgLagrangian T β μ ε γ δ σ c₁ c₂ m₀ (fun i t x ↦ m i t x + η * dm i t x) α v) =
+      ((fun η : ℝ ↦ ∫ t in (0 : ℝ)..T, ∫ x in (0 : ℝ)..1, ∑ i : SIRCCompartment,
+          (strategyCostField i (α i t x) t x * (m i t x + η * dm i t x) +
+            statePayment c₁ c₂ i t x (m i t x + η * dm i t x))) +
+        fun η : ℝ ↦ ∫ x in (0 : ℝ)..1, (m .I T x + η * dm .I T x) ^ 2 / 2) -
+      (fun η : ℝ ↦ ∑ i : SIRCCompartment,
+        weakResidual T β μ ε γ δ σ m₀ (fun j t x ↦ m j t x + η * dm j t x) α v i) := by
+    ext η; simp [mfgLagrangian_def, mfgCostFunctional_def]
+  rw [hlag_fn]
   exact hd_total.congr_deriv hval_eq
 
 /-- Stationarity of `mfgLagrangian` with respect to arbitrary continuous density variations `dm`
@@ -1069,20 +1079,23 @@ theorem hasDerivAt_mfgLagrangian_alpha {T β μ ε γ δ : ℝ}
 
 /-- Pointwise first-order control optimality condition
 `(∂F_i / ∂α_i)(α_i, t, x) + ∂_x v_i(t, x) = 0` on `[0, T] × [0, 1]` across all four SIRC
-compartments. -/
+compartments, with spatial differentiability of `v_i(t, ·)` at `x`. -/
 def SatisfiesControlOptimality (α v : SIRCCompartment → ℝ → ℝ → ℝ) (T : ℝ) : Prop :=
   ∀ i : SIRCCompartment, ∀ t ∈ Set.Icc 0 T, ∀ x ∈ Set.Icc 0 1,
+    DifferentiableAt ℝ (fun y ↦ v i t y) x ∧
     strategyCostDeriv (α i t x) + deriv (fun y ↦ v i t y) x = 0
 
 theorem satisfiesControlOptimality_def (α v : SIRCCompartment → ℝ → ℝ → ℝ) (T : ℝ) :
     SatisfiesControlOptimality α v T =
       (∀ i : SIRCCompartment, ∀ t ∈ Set.Icc 0 T, ∀ x ∈ Set.Icc 0 1,
-        strategyCostDeriv (α i t x) + deriv (fun y ↦ v i t y) x = 0) := rfl
+        DifferentiableAt ℝ (fun y ↦ v i t y) x ∧
+        strategyCostDeriv (α i t x) + deriv (fun y ↦ v i t y) x = 0) := by rfl
 
 @[simp, grind =]
 theorem satisfiesControlOptimality_iff {α v : SIRCCompartment → ℝ → ℝ → ℝ} {T : ℝ} :
     SatisfiesControlOptimality α v T ↔
       ∀ i : SIRCCompartment, ∀ t ∈ Set.Icc 0 T, ∀ x ∈ Set.Icc 0 1,
+        DifferentiableAt ℝ (fun y ↦ v i t y) x ∧
         strategyCostDeriv (α i t x) + deriv (fun y ↦ v i t y) x = 0 := Iff.rfl
 
 /-- Unique feedback control map `optimalControl v i t x = (∂F_i / ∂α_i)⁻¹(-∂_x v_i(t, x))` solving
@@ -1093,7 +1106,7 @@ noncomputable def optimalControl (v : SIRCCompartment → ℝ → ℝ → ℝ)
 
 theorem optimalControl_def (v : SIRCCompartment → ℝ → ℝ → ℝ)
     (i : SIRCCompartment) (t x : ℝ) :
-    optimalControl v i t x = invStrategyCostDeriv (-deriv (fun y ↦ v i t y) x) := rfl
+    optimalControl v i t x = invStrategyCostDeriv (-deriv (fun y ↦ v i t y) x) := by rfl
 
 @[simp, grind =]
 theorem optimalControl_zero (i : SIRCCompartment) (t x : ℝ) :
@@ -1101,11 +1114,14 @@ theorem optimalControl_zero (i : SIRCCompartment) (t x : ℝ) :
   simp [optimalControl_def]
 
 /-- `optimalControl v` satisfies `SatisfiesControlOptimality` on `[0, T] × [0, 1]` for every
-multiplier field `v` and horizon `T`. -/
-theorem satisfiesControlOptimality_optimalControl (v : SIRCCompartment → ℝ → ℝ → ℝ) (T : ℝ) :
+spatially differentiable multiplier field `v` and horizon `T`. -/
+theorem satisfiesControlOptimality_optimalControl (v : SIRCCompartment → ℝ → ℝ → ℝ) (T : ℝ)
+    (hv_diff : ∀ i : SIRCCompartment, ∀ t ∈ Set.Icc 0 T, ∀ x ∈ Set.Icc 0 1,
+      DifferentiableAt ℝ (fun y ↦ v i t y) x) :
     SatisfiesControlOptimality (optimalControl v) v T := by
-  intro i t _ x _
-  rw [optimalControl_def, strategyCostDeriv_invStrategyCostDeriv, neg_add_cancel]
+  intro i t ht x hx
+  exact ⟨hv_diff i t ht x hx,
+    by rw [optimalControl_def, strategyCostDeriv_invStrategyCostDeriv, neg_add_cancel]⟩
 
 /-- Whenever `v` satisfies homogeneous Neumann boundary conditions `SatisfiesNeumannBC v T`, the
 optimal feedback control `optimalControl v` automatically satisfies homogeneous Dirichlet boundary
@@ -1113,33 +1129,37 @@ conditions `SatisfiesZeroBoundaryControl (optimalControl v) T`. -/
 theorem satisfiesZeroBoundaryControl_optimalControl {v : SIRCCompartment → ℝ → ℝ → ℝ} {T : ℝ}
     (hv_bc : SatisfiesNeumannBC v T) :
     SatisfiesZeroBoundaryControl (optimalControl v) T := by
+  rw [satisfiesZeroBoundaryControl_iff]
   intro i t ht
-  obtain ⟨h0, h1⟩ := hv_bc i t ht
-  simp [optimalControl_def, h0, h1]
+  obtain ⟨h0, h1⟩ := satisfiesNeumannBC_iff.mp hv_bc i t ht
+  simp [optimalControl_def, h0.deriv, h1.deriv]
 
 /-- Unique solvability and automatic boundary-condition preservation for the control optimality
-equation: for every multiplier `v` satisfying `SatisfiesNeumannBC v T`, `optimalControl v` solves
-`SatisfiesControlOptimality` and `SatisfiesZeroBoundaryControl`, and every control `α` solving
-`SatisfiesControlOptimality α v T` agrees with `optimalControl v` on `[0, T] × [0, 1]` and
-therefore satisfies `SatisfiesZeroBoundaryControl α T`. -/
+equation: for every spatially differentiable multiplier `v` satisfying `SatisfiesNeumannBC v T`,
+`optimalControl v` solves `SatisfiesControlOptimality` and `SatisfiesZeroBoundaryControl`, and
+every control `α` solving `SatisfiesControlOptimality α v T` agrees with `optimalControl v` on
+`[0, T] × [0, 1]` and therefore satisfies `SatisfiesZeroBoundaryControl α T`. -/
 theorem exists_unique_controlOptimality_and_zeroBoundary
-    {v : SIRCCompartment → ℝ → ℝ → ℝ} {T : ℝ} (hv_bc : SatisfiesNeumannBC v T) :
+    {v : SIRCCompartment → ℝ → ℝ → ℝ} {T : ℝ} (hv_bc : SatisfiesNeumannBC v T)
+    (hv_diff : ∀ i : SIRCCompartment, ∀ t ∈ Set.Icc 0 T, ∀ x ∈ Set.Icc 0 1,
+      DifferentiableAt ℝ (fun y ↦ v i t y) x) :
     SatisfiesControlOptimality (optimalControl v) v T ∧
     SatisfiesZeroBoundaryControl (optimalControl v) T ∧
     ∀ α : SIRCCompartment → ℝ → ℝ → ℝ, SatisfiesControlOptimality α v T →
       (∀ i : SIRCCompartment, ∀ t ∈ Set.Icc 0 T, ∀ x ∈ Set.Icc 0 1,
         α i t x = optimalControl v i t x) ∧
       SatisfiesZeroBoundaryControl α T := by
-  refine ⟨satisfiesControlOptimality_optimalControl v T,
+  refine ⟨satisfiesControlOptimality_optimalControl v T hv_diff,
     satisfiesZeroBoundaryControl_optimalControl hv_bc, fun α hα ↦ ?_⟩
   have heq : ∀ i : SIRCCompartment, ∀ t ∈ Set.Icc 0 T, ∀ x ∈ Set.Icc 0 1,
       α i t x = optimalControl v i t x := by
     intro i t ht x hx
-    have hopt := hα i t ht x hx
+    have hopt := (hα i t ht x hx).2
     have hval : strategyCostDeriv (α i t x) = -deriv (fun y ↦ v i t y) x := by linarith
     rw [optimalControl_def, ← hval, invStrategyCostDeriv_strategyCostDeriv]
-  refine ⟨heq, fun i t ht ↦ ?_⟩
-  obtain ⟨h0, h1⟩ := satisfiesZeroBoundaryControl_optimalControl hv_bc i t ht
+  refine ⟨heq, satisfiesZeroBoundaryControl_iff.mpr fun i t ht ↦ ?_⟩
+  obtain ⟨h0, h1⟩ :=
+    satisfiesZeroBoundaryControl_iff.mp (satisfiesZeroBoundaryControl_optimalControl hv_bc) i t ht
   exact ⟨(heq i t ht 0 ⟨le_rfl, zero_le_one⟩).trans h0,
     (heq i t ht 1 ⟨zero_le_one, le_rfl⟩).trans h1⟩
 
@@ -1168,7 +1188,7 @@ theorem hasDerivAt_mfgLagrangian_alpha_eq_zero_of_optimality {T β μ ε γ δ :
     (intervalIntegral.integral_congr fun t ht ↦ (intervalIntegral.integral_congr fun x hx ↦
       Finset.sum_eq_zero fun i _ ↦ by
         rw [Set.uIcc_of_le hT] at ht; rw [Set.uIcc_of_le zero_le_one] at hx
-        simp [hopt i t ht x hx]).trans intervalIntegral.integral_zero).trans
+        simp [(hopt i t ht x hx).2]).trans intervalIntegral.integral_zero).trans
       intervalIntegral.integral_zero
   rwa [hzero] at hd
 
@@ -1183,12 +1203,12 @@ noncomputable def externalMfgCostFunctional (T : ℝ) (c₁ c₂ : SIRCCompartme
 
 theorem externalMfgCostFunctional_def (T : ℝ) (c₁ c₂ : SIRCCompartment → ℝ)
     (m αHat : SIRCCompartment → ℝ → ℝ → ℝ) :
-    externalMfgCostFunctional T c₁ c₂ m αHat = mfgCostFunctional T c₁ c₂ m αHat := rfl
+    externalMfgCostFunctional T c₁ c₂ m αHat = mfgCostFunctional T c₁ c₂ m αHat := by rfl
 
 @[simp, grind =]
 theorem externalMfgCostFunctional_apply (T : ℝ) (c₁ c₂ : SIRCCompartment → ℝ)
     (m αHat : SIRCCompartment → ℝ → ℝ → ℝ) :
-    externalMfgCostFunctional T c₁ c₂ m αHat = mfgCostFunctional T c₁ c₂ m αHat := rfl
+    externalMfgCostFunctional T c₁ c₂ m αHat = mfgCostFunctional T c₁ c₂ m αHat := by rfl
 
 /-- Mean Field Game Lagrangian under external corrective control `ρ`, pairing the personal-strategy
 cost `externalMfgCostFunctional T c₁ c₂ m αHat` with the weak PDE residuals evaluated at the total
@@ -1206,7 +1226,7 @@ theorem externalMfgLagrangian_def (T β μ ε γ δ : ℝ) (σ c₁ c₂ : SIRCC
     externalMfgLagrangian T β μ ε γ δ σ c₁ c₂ m₀ ρ m αHat v =
       mfgCostFunctional T c₁ c₂ m αHat -
         ∑ i : SIRCCompartment,
-          weakResidual T β μ ε γ δ σ m₀ m (totalControlWithExternal ρ αHat) v i := rfl
+          weakResidual T β μ ε γ δ σ m₀ m (totalControlWithExternal ρ αHat) v i := by rfl
 
 @[simp, grind =]
 theorem externalMfgLagrangian_zero_external (T β μ ε γ δ : ℝ) (σ c₁ c₂ : SIRCCompartment → ℝ)
@@ -1227,15 +1247,19 @@ theorem SatisfiesZeroBoundaryControl.totalControlWithExternal_correctiveControl
     (hbc : SatisfiesZeroBoundaryControl αHat T) (c₃ : SIRCCompartment → ℝ) :
     SatisfiesZeroBoundaryControl
       (totalControlWithExternal (correctiveControl c₃) αHat) T := by
+  rw [satisfiesZeroBoundaryControl_iff]
   intro i t ht
   exact totalControlWithExternal_correctiveControl_boundary c₃
-    (fun s hs j ↦ hbc j s hs) t ht i
+    (fun s hs j ↦ satisfiesZeroBoundaryControl_iff.mp hbc j s hs) t ht i
 
 /-- Pointwise first-order control optimality condition under external corrective influence `ρ`:
-`∂F_i / ∂αHat_i + (1 + ∂ρ_i / ∂αHat_i) ∂_x v_i = 0` on `[0, T] × [0, 1]`. -/
+`∂F_i / ∂αHat_i + (1 + ∂ρ_i / ∂αHat_i) ∂_x v_i = 0` on `[0, T] × [0, 1]`, with differentiability
+of `a ↦ ρ_i(a, t, x)` at `αHat_i(t, x)` and of `y ↦ v_i(t, y)` at `x`. -/
 def SatisfiesExternalControlOptimality (ρ : SIRCCompartment → ℝ → ℝ → ℝ → ℝ)
     (αHat v : SIRCCompartment → ℝ → ℝ → ℝ) (T : ℝ) : Prop :=
   ∀ i : SIRCCompartment, ∀ t ∈ Set.Icc 0 T, ∀ x ∈ Set.Icc 0 1,
+    DifferentiableAt ℝ (fun a ↦ ρ i a t x) (αHat i t x) ∧
+    DifferentiableAt ℝ (fun y ↦ v i t y) x ∧
     strategyCostDeriv (αHat i t x) +
       (1 + deriv (fun a ↦ ρ i a t x) (αHat i t x)) * deriv (fun y ↦ v i t y) x = 0
 
@@ -1243,16 +1267,21 @@ theorem satisfiesExternalControlOptimality_def (ρ : SIRCCompartment → ℝ →
     (αHat v : SIRCCompartment → ℝ → ℝ → ℝ) (T : ℝ) :
     SatisfiesExternalControlOptimality ρ αHat v T =
       (∀ i : SIRCCompartment, ∀ t ∈ Set.Icc 0 T, ∀ x ∈ Set.Icc 0 1,
+        DifferentiableAt ℝ (fun a ↦ ρ i a t x) (αHat i t x) ∧
+        DifferentiableAt ℝ (fun y ↦ v i t y) x ∧
         strategyCostDeriv (αHat i t x) +
-          (1 + deriv (fun a ↦ ρ i a t x) (αHat i t x)) * deriv (fun y ↦ v i t y) x = 0) := rfl
+          (1 + deriv (fun a ↦ ρ i a t x) (αHat i t x)) * deriv (fun y ↦ v i t y) x = 0) := by rfl
 
 @[simp, grind =]
 theorem satisfiesExternalControlOptimality_iff {ρ : SIRCCompartment → ℝ → ℝ → ℝ → ℝ}
     {αHat v : SIRCCompartment → ℝ → ℝ → ℝ} {T : ℝ} :
     SatisfiesExternalControlOptimality ρ αHat v T ↔
       ∀ i : SIRCCompartment, ∀ t ∈ Set.Icc 0 T, ∀ x ∈ Set.Icc 0 1,
+        DifferentiableAt ℝ (fun a ↦ ρ i a t x) (αHat i t x) ∧
+        DifferentiableAt ℝ (fun y ↦ v i t y) x ∧
         strategyCostDeriv (αHat i t x) +
-          (1 + deriv (fun a ↦ ρ i a t x) (αHat i t x)) * deriv (fun y ↦ v i t y) x = 0 := Iff.rfl
+          (1 + deriv (fun a ↦ ρ i a t x) (αHat i t x)) *
+            deriv (fun y ↦ v i t y) x = 0 := Iff.rfl
 
 /-- Vanishing external influence reduces external optimality to `SatisfiesControlOptimality`. -/
 theorem satisfiesExternalControlOptimality_zero {αHat v : SIRCCompartment → ℝ → ℝ → ℝ}
@@ -1428,7 +1457,7 @@ theorem hasDerivAt_externalMfgLagrangian_alphaHat_eq_zero_of_optimality {T β μ
     (intervalIntegral.integral_congr fun t ht ↦ (intervalIntegral.integral_congr fun x hx ↦
       Finset.sum_eq_zero fun i _ ↦ by
         rw [Set.uIcc_of_le hT] at ht; rw [Set.uIcc_of_le zero_le_one] at hx
-        simp [hopt i t ht x hx]).trans intervalIntegral.integral_zero).trans
+        simp [(hopt i t ht x hx).2.2]).trans intervalIntegral.integral_zero).trans
       intervalIntegral.integral_zero
   rwa [hzero] at hd
 

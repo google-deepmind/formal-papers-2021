@@ -27,7 +27,7 @@ discrete convexity of falling factorials and elementary exponential-logarithmic 
 
 ## Main declarations
 
-All declarations below live in `Papers.«arxiv-2105.03706»`:
+All declarations below live in `Papers.arxiv_2105_03706`:
 
 * `rpow_five_thirds_sub_mul_le_card_disjointMultisetPairs`: pairing lower bound
   `(1 - k ^ (-(1 / 3))) * |A|^k / (⌈k/2⌉! ⌊k/2⌋!) ≤ (disjointMultisetPairs A ⌈k/2⌉ ⌊k/2⌋).card`

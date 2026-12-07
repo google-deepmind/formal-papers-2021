@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tristan Deleu, Yoshua Bengio, "Structured
-   Sparsity Inducing Adaptive Optimizers for Deep Learning", arXiv:2102.03869 (v1),
+   Sparsity Inducing Adaptive Optimizers for Deep Learning", arXiv:2102.03869 (v2),
    https://arxiv.org/abs/2102.03869. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -54,7 +54,7 @@ monotone convergence of the Newton-Raphson solver.
 
 ## Source correspondence
 
-Anchored to `main.tex` (`arXiv:2102.03869v1`):
+Anchored to `main.tex` (`arXiv:2102.03869v2`):
 - Section 3.3, eq. (6): `unweightedL2ProxFormula`, `proxSet_l2_eq_singleton`, `prox_l2_eq`.
 - `\label{prop:prox-l2-unweighted}`, `\eqref{eq:condition-theta}` (Appendix A.1):
   `l2UnweightedSecular`, `existsUnique_l2UnweightedSecular`, `l2UnweightedTheta`,

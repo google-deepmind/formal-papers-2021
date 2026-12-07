@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jesse Geneson, Eunjeong Yi, "The distance-k
-   dimension of graphs", arXiv:2106.08303v1, https://arxiv.org/abs/2106.08303. Original paper
+   dimension of graphs", arXiv:2106.08303v2, https://arxiv.org/abs/2106.08303. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,14 +22,14 @@ import TauCeti.Combinatorics.SimpleGraph.PathGraph
 /-!
 # Characterizing Graphs by Their Distance-$k$ Dimension
 Formalization of Section 3 of Jesse Geneson and Eunjeong Yi, *"The distance-$k$ dimension of
-graphs"* (`arXiv:2106.08303v1`, lines 263--346):
+graphs"* (`arXiv:2106.08303v2`, lines 263--346):
 * Adjacency-dimension hierarchy (`bitBipartiteGraph`, `IsInBitFamily`, `IsInAdimClass`, `adimch`).
 * Extremal characterizations (`dim_characterization` (a),(c), `adj_characterization`,
   `kdim_characterization`) at $\dim_k(G) = 1$ ($k \ge 1$) and $\dim_k(G) = n - 1$.
 * Near-extremal characterizations (`dim_characterization` (b), `n2charj2`, `n2charj1`) at
   $\dim_k(G) = n - 2$ ($n \ge 4$, $k \ge 2$ vs. $k = 1$).
 ## Formalization Notes
-Theorem 3.3 (`\label{adimch}`, `main.tex`, lines 284--288, `arXiv:2106.08303v1`) omits a
+Theorem 3.3 (`\label{adimch}`, `main.tex`, lines 284--288, `arXiv:2106.08303v2`) omits a
 nontriviality condition, yet $K_1 \in \mathcal{H}_1 \setminus \mathcal{H}_0$ has $\dim_1(K_1) = 0$.
 Accordingly `adimch` takes `[Nontrivial V]`; see `ErrataCounterexamples.lean` and
 `README.md#formalization-notes`.

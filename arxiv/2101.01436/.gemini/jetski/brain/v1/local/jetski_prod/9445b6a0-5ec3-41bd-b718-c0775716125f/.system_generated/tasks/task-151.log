@@ -1,7 +1,0 @@
-Build completed successfully (11504 jobs).
-✔ [2/5] Built Axioms (1.9s)
-✔ [4/5] Built Axioms:c.o (1.3s)
-✔ [5/5] Built axioms:exe (1.4s)
-duplicate-declarations: checked 6 local modules and 8161 dependency modules; no duplicate declarations.
-axioms: audited 272 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).
-axioms-used: ["propext","Classical.choice","Quot.sound","PaperLib.Dynamics.eskinMirzakhaniMohammadi_uniformParabolicEquidistribution"]

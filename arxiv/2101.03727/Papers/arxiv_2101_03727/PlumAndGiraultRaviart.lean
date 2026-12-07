@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xuefeng Liu, Mitsuhiro T. Nakao, Shin'ichi
    Oishi, "Computer-assisted proof for the stationary solution existence of the Navier-Stokes
-   equation over 3D domains", arXiv:2101.03727, https://arxiv.org/abs/2101.03727, DOI:
+   equation over 3D domains", arXiv:2101.03727v2, https://arxiv.org/abs/2101.03727v2, DOI:
    https://doi.org/10.1016/j.cnsns.2021.106223. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -11,24 +11,24 @@ module
    original authors is implied. See README.md.
 -/
 
-public import PaperLib.Analysis.Sobolev.SharpEuclidean.Inequality
 public import PaperLib.Analysis.Sobolev.SharpEuclidean.Profile
 public import Papers.arxiv_2101_03727.SolenoidalNavierStokes
 
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Topology.MetricSpace.Contracting
+import PaperLib.Analysis.Sobolev.SharpEuclidean.Inequality
 import TauCeti.MeasureTheory.Function.Lp.IntermediateExponent
 
 /-!
 # Plum's 3D `L⁴` Inequality, Nonlinear Navier–Stokes Operators, and Girault–Raviart Theorem
 
 Formalization in Lean under standard Lean axioms of Plum's sharp 3D `L⁴` Sobolev–Poincaré
-embedding (`\label{subsec:est-G}`, lines 851–876), the nonlinear variational
+embedding (Section 4.4, lines 851–876), the nonlinear variational
 Navier–Stokes operator $\mathcal{F} = \mathcal{A} - \mathcal{N}$ and its Fréchet derivative
-$\mathcal{F}'[\hat{\mathbf{u}}]$ (`\label{eq:variational-eq-ns}`, lines 154–179), and the
+$\mathcal{F}'[\hat{\mathbf{u}}]$ (Section 2, equation (3), lines 154–179), and the
 Girault–Raviart stationary existence and uniqueness theorem (Theorem 1, lines 181–189) from
 Xuefeng Liu, Mitsuhiro T. Nakao, and Shin'ichi Oishi, *Computer-assisted proof for the stationary
-solution existence of the Navier--Stokes equation over 3D domains* (`arXiv:2101.03727`).
+solution existence of the Navier--Stokes equation over 3D domains* (`arXiv:2101.03727v2`).
 
 ## Main declarations
 
@@ -64,14 +64,14 @@ solution existence of the Navier--Stokes equation over 3D domains* (`arXiv:2101.
 
 ## Source correspondence
 
-* `manuscript.tex` (`arXiv:2101.03727`):
-  * Section 2 (`\label{eq:variational-eq-ns}`, lines 154–179): `convectiveBilinOp`,
+* `manuscript.tex` (`arXiv:2101.03727v2`):
+  * Section 2 (equation (3), lines 154–179): `convectiveBilinOp`,
     `nsNonlinearOp`, `nsOperator`, `nsNonlinearDerivOp`, `nsLinearizedOp`,
     `hasFDerivAt_nsOperator`, `fderiv_nsOperator`.
   * Section 2, Theorem 1 (Girault--Raviart, lines 181–189): `convectiveNormConst`,
     `convectiveNormConst_eq_sSup`, `forcingDualNorm`, `forcingDualNorm_eq_norm_stokesInvOp`,
     `forcingDualNorm_eq_sSup`, `girault_raviart_unique_stationary_solution`.
-  * Section 4.4 (`\label{subsec:est-G}`, lines 851–876) & Section 5.3 Remark 8
+  * Section 4.4 (lines 851–876) & Section 5.3 Remark 10
     (lines 1036–1039): `three_mul_sharpSobolevConst_three_two_cube_lt_eight_ninths`,
     `sharpSobolevConst_three_two_cube_lt_eight_ninths`, `norm_w1p0_L4_pow_four_le_eight_ninths`,
     `solenoidalL4Norm`, `solenoidalL4Norm_le_plum`, `abs_convective_le_sqrt_three_mul_L4`,
@@ -936,7 +936,7 @@ theorem abs_convectiveBilinOp_le (w u v : SolenoidalSpace Ω) :
     _ = ‖convectiveBilinOp (Ω := Ω)‖ * ‖w‖ * ‖u‖ * ‖v‖ := by ring
 
 /-- Upper bound `N ≤ G / 2` relating the convective norm constant to `plumSpectralLipConst lam1`
-(Section 5.3, Remark 8, line 1038). -/
+(Section 5.3, Remark 10, line 1038). -/
 theorem convectiveNormConst_le_half_plumSpectralLipConst {lam1 : ℝ} (hlam : 0 < lam1)
     (heig : ∀ u : SolenoidalSpace Ω, lam1 * ‖solenoidalToL2CLM u‖ ^ 2 ≤ ‖u‖ ^ 2) :
     convectiveNormConst Ω ≤ plumSpectralLipConst lam1 / 2 := by

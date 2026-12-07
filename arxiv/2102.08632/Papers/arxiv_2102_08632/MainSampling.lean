@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Prashant Goyal, Dhiraj Patel, Sivananthan
    Sampath, "Random Sampling in Reproducing Kernel Subspace of Mixed Lebesgue Spaces",
-   arXiv:2102.08632 (v1), https://arxiv.org/abs/2102.08632, DOI: https://doi.org/10.1002/mma.8821.
+   arXiv:2102.08632 (v2), https://arxiv.org/abs/2102.08632, DOI: https://doi.org/10.1002/mma.8821.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,6 @@ public import Papers.arxiv_2102_08632.Chaining
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.MeasureTheory.Constructions.Pi
-import all Papers.arxiv_2102_08632.Defs
 
 /-!
 # Main Random Sampling Theorem
@@ -32,13 +31,14 @@ dyadic chaining (`lemma4_3_chaining`) and repaired mixed-norm interpolation (`le
 
 ## Source correspondence
 
-* Section 4 (`Random.tex:507-546`): Theorem 4.4.
+* Section 4 (`Random.tex:507-546`): Theorem 4.5.
 
 ## Formalization notes
 
-* Theorem 4.4 (`Random.tex:510,515,532,542-543`): repaired `R^{n q} S^p` replacing `R^{n p} S^q`
-  inherited from Lemma 4.1(3), and explicitly handles the trivial zero/empty `unitConcentratedSet`
-  edge case where `D = 0`.
+* Theorem 4.5 (`Random.tex:510,515,532,537,542-543`): repaired `R^{n q} S^p` replacing `R^{n p} S^q`
+  inherited from Lemma 4.1(3), explicitly requires `1 ≤ R` and `1 ≤ S₀` (used implicitly at
+  `Random.tex:537, 543` and necessary for the `l m (1 + μ D^{1 - p q})` upper bound), and
+  explicitly handles the trivial zero/empty `unitConcentratedSet` edge case where `D = 0`.
 -/
 
 public section
@@ -589,7 +589,7 @@ theorem thm4_4_sampling_repaired {Ω : Type*} [MeasurableSpace Ω] {P : Measure 
     set lambda : ℝ := μ * (l * m : ℝ) * (1 - δ) ^ (p.toReal * q.toReal) *
       D ^ (1 - p.toReal * q.toReal) / (R ^ ((n : ℝ) * q.toReal) * S₀ ^ p.toReal)
     have hlam_nn : 0 ≤ lambda := by positivity
-    have hc_tail := hchain hR1 hS₀1 hlam_nn hW_indep hW_unif
+    have hc_tail := hchain hR hS₀ hlam_nn hW_indep hW_unif
     dsimp only at hc_tail
     let E : Set Ω := {ω | ∃ f ∈ unitConcentratedSet n K p q R S₀ δ,
       lambda ≤ |∑ j : Fin m, ∑ i : Fin l, centeredSampleRV n R S₀ (W (i, j)) f ω|}

@@ -13,12 +13,12 @@ module
 public import Papers.arxiv_2106_03057.Prop6TruncExp
 
 /-!
-# Bad-Block Steinhaus Fourth-Moment Bounds for Proposition 3.5
+# Bad-Block Steinhaus Fourth-Moment Bounds for Proposition 3.6
 
 This module proves the bad-block fourth-moment Steinhaus bounds `bad_U_four_integral_le` and
 `bad_T_four_integral_le`, together with the block-subset product bound `prod_one_add_bad_block_le`
-used in Proposition 3.5 of Peng Gao's paper *Sharp lower bounds for moments of $\zeta'(\rho)$*
-(`arXiv:2106.03057v1`, Section 3.4).
+used in Proposition 3.6 of Peng Gao's paper *Sharp lower bounds for moments of $\zeta'(\rho)$*
+(`arXiv:2106.03057v1`, Subsection 3.10).
 -/
 
 public section

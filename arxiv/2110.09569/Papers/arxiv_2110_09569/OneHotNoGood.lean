@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Theodore P. Papalexopoulos, Christian
    Tjandraatmadja, Ross Anderson, Juan Pablo Vielma, and David Belanger, "Constrained Discrete
-   Black-Box Optimization using Mixed-Integer Programming", arXiv:2110.09569 (v2),
+   Black-Box Optimization using Mixed-Integer Programming", arXiv:2110.09569 (v3),
    https://arxiv.org/abs/2110.09569. Original paper copyright (c) 2022 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -15,12 +15,12 @@ public import PaperLib.Optimization.IntegerProgramming.BlockFixing
 public import Mathlib.InformationTheory.Hamming
 
 /-!
-# One-Hot Binary Encoding and No-Good Constraints (`arXiv:2110.09569v2`)
+# One-Hot Binary Encoding and No-Good Constraints (`arXiv:2110.09569v3`)
 
 Formalization of the domain one-hot encoding and binary no-good constraints from Section 3.3
 (`\label{sec:algo_opt}`) of Papalexopoulos, Tjandraatmadja, Anderson, Vielma, and Belanger,
 *Constrained Discrete Black-Box Optimization using Mixed-Integer Programming*
-(`arXiv:2110.09569v2`).
+(`arXiv:2110.09569v3`).
 
 ## Main declarations
 

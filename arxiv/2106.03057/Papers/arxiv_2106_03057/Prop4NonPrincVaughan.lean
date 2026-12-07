@@ -23,8 +23,8 @@ import Papers.arxiv_2106_03057.Prop4LogSums
 This module establishes the dyadic shell large-sieve + Vaughan-identity estimate
 `vaughan_dyadic_shell_sum_le` and boundedness helper `bddAbove_psiTwist_Icc` used to bound the
 large-conductor range `(log T)^B < q ≤ N_len` in `Prop4NonPrinc.lean` for Peng Gao's paper
-*Sharp lower bounds for moments of $\zeta'(\rho)$* (`arXiv:2106.03057`, `BoundsDerZetafcn.tex`,
-Section 3.2), under standard Lean axioms.
+*Sharp lower bounds for moments of $\zeta'(\rho)$* (`arXiv:2106.03057v1`, `BoundsDerZetafcn.tex`,
+Subsection 3.7), under standard Lean axioms.
 -/
 
 public section

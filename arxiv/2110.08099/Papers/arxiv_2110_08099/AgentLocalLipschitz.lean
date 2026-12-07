@@ -20,7 +20,7 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 # Section 3, Lemma 3.1 (``): Joint `(t, (X, V))` Local Lipschitz Flow
 
 This module completes Lemma 3.1 (`main.tex:847-856`, ``) of
-Benedetto–Caglioti–Rossi (`arXiv:2110.08099v1`): around every configuration
+Benedetto–Caglioti–Rossi (`arXiv:2110.08099v2`): around every configuration
 $(X_0, V_0) \in \mathcal{R} \cup \mathcal{S}_r^*$, there exist $\tau > 0$, an open neighborhood
 $U \subseteq \mathcal{R} \cup \mathcal{S}_r^*$ of $(X_0, V_0)$, a local flow map
 $\Phi : \mathbb{R} \to \text{AgentState} \to \text{AgentState}$, and a Lipschitz constant

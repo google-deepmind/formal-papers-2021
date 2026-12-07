@@ -51,9 +51,9 @@ embeddability of countably branching bundle graphs into dual spaces* (`arXiv:210
 ## Source correspondence
 
 * `cbbg_in_dual_spaces.tex`:
-  - Introduction Theorem A (`\label{thmA}`, `L38–42`) & Section 4.2 Corollary (`L811–816`):
+  - Introduction Theorem A (`L38–42`) & Section 4.2 Corollary 4.7 (`L811–816`):
     `theorem_A_embed_bundleGraph_strongDual`.
-  - Introduction Theorem B (`\label{thmB}`, `L46–58`): `theorem_B_iff`.
+  - Introduction Theorem B (`L46–58`): `theorem_B_iff`.
   - Section 4.1 Corollaries (`L759–771`):
     `hasAlmostIsometricGoodLpTrees_top_strongDual_of_omega_lt_szlenkIndex`,
     `hasAlmostIsometricGoodLpTrees_one_of_omega_lt_szlenkIndex`.

@@ -20,7 +20,7 @@ import TauCeti.MeasureTheory.Integral.RpowLaplace
 # Closed-Form Evaluations of Hurwitz Zeta Function Sums
 
 This module formalizes in Lean with standard Lean axioms Section 2 of R. B. Paris, *"A note on
-some infinite sums of Hurwitz zeta functions"*, arXiv:2104.00957v1, establishing closed-form
+some infinite sums of Hurwitz zeta functions"*, arXiv:2104.00957v2, establishing closed-form
 evaluations for the Marichal–Zenaidi sum $\kappa(s)$, its alternating counterpart
 $\tilde{\kappa}(s)$, and their shifted generalizations with parameter $\alpha$
 ($\mathrm{Re}(\alpha) > 0$).

@@ -27,7 +27,7 @@ delay formulation and sign invariance of the array gain, the optimal fully-digit
 precoder, and the reformulation of the Frobenius-norm precoder approximation problem from
 Sections III, IV-A, IV-B, and equations (6)--(7) of Dang Qua Nguyen and Taejoon Kim, *Joint
 Delay and Phase Precoding Under True-Time Delay Constraints for THz Massive MIMO*
-(`arXiv:2111.10365v1`), under standard Lean axioms.
+(`arXiv:2111.10365v4`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -64,7 +64,7 @@ Delay and Phase Precoding Under True-Time Delay Constraints for THz Massive MIMO
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2111.10365v1`):
+Corresponds to `main.tex` (`arXiv:2111.10365v4`):
 * Section III: `blkDiagCols`, `psSubmatrix`,
   `psPrecoder`, `ttdPrecoder`, `receivedSignal`, `receivedSignal_hybrid`.
 * Section IV-A: `normDelay`, `normDelayMax`, `pathPhaseCoeff`,
@@ -80,7 +80,7 @@ Corresponds to `main.tex` (`arXiv:2111.10365v1`):
 
 ## Formalization Notes
 
-* In Section IV-B of `arXiv:2111.10365v1`, the Cauchy--Schwarz bound on the array gain
+* In Section IV-B of `arXiv:2111.10365v4`, the Cauchy--Schwarz bound on the array gain
   $g(\mathbf{f}_k^{(l)}, \psi_{k,l}) = |\mathbf{f}^H(N_t, \psi_{k,l})\mathbf{f}_k^{(l)}| \le
   \|\mathbf{f}(N_t, \psi_{k,l})\|_2 \|\mathbf{f}_k^{(l)}\|_2 = 1$ asserts that equality holds
   if and only if $\mathbf{f}_k^{(l)} = \mathbf{f}(N_t, \psi_{k,l})$. Because the array gain takes

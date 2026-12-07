@@ -28,7 +28,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 Core function spaces, Sobolev path representatives, transformation-family assumptions,
 cost functionals, admissible sets, penalty assumptions, and directional derivatives from Section 2
-and Section 3 of Black–Schulze–Unger (`arXiv:2107.03481v1`).
+and Section 3 of Black–Schulze–Unger (`arXiv:2107.03481v2`).
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ and Section 3 of Black–Schulze–Unger (`arXiv:2107.03481v1`).
 
 ## Source correspondence
 
-- Compiled source `BlaSU21c.tex` (`arXiv:2107.03481v1`): Section 2 (`sec:prelim`), Assumption 1
+- Compiled source `BlaSU21c.tex` (`arXiv:2107.03481v2`): Section 2 (`sec:prelim`), Assumption 1
   (`ass:Transformation`) and Assumption 2 (`ass:transformedModesInL2`), equations
   `eqn:combinedSpace`, `eqn:costFunctional`, `eqn:admissibleSet`, `eqn:betaMapping`; Section 3
   (`sec:mainResults`), Assumption 4 (`ass:penaltyFunctional`), Example 1, Assumption 6

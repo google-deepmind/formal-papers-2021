@@ -18,7 +18,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 
 Formalization under standard Lean axioms of the general two-component spectral theory of Section 5
 (`Explicit Examples II`) of Ryu Sasaki, *Exactly solvable discrete time birth and death processes*,
-`arXiv:2106.03284v2` (`main.tex`, lines 1046–1244), on the
+`arXiv:2106.03284v1` (`main.tex`, lines 1046–1244), on the
 semi-infinite lattice `ℕ` (`ℤ_{≥ 0}`).
 
 When a continuous-time birth-and-death generator `(B, D)` on `ℕ` is intertwined with a partner

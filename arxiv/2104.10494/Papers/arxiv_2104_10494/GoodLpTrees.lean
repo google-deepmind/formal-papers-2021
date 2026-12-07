@@ -23,7 +23,7 @@ import Papers.arxiv_2104_10494.AsymptoticTrees
 # Good $\ell_p$-Trees and Bundle-Graph Counterexample (`arXiv:2104.10494v1`)
 
 Formalizes Section 4.1 (Lemmas 4.1–4.2) and the parallel-edge counterexample to the paper's naive
-notion of non-trivial bundle graph (Section 4.2 erratum) from Yoël Perreau, *On the embeddability
+notion of non-trivial bundle graph (Section 4.2) from Yoël Perreau, *On the embeddability
 of countably branching bundle graphs into dual spaces* (`arXiv:2104.10494v1`):
 
 1. **Tree Mazur basic sequence extraction** (Section 4.1, Lemma 4.1):
@@ -31,7 +31,7 @@ of countably branching bundle graphs into dual spaces* (`arXiv:2104.10494v1`):
 2. **Good $\ell_p$-trees from asymptotic structure** (Section 4.1, Lemma 4.2):
    `goodLpTree_of_unrooted_weak`, `hasAlmostIsometricGoodLpTrees_strongDual_of_asymptotic`, and
    `hasAlmostIsometricGoodLpTrees_of_weakAsymptotic`.
-3. **Parallel-edge counterexample** (Section 4.2 erratum):
+3. **Parallel-edge counterexample** (Section 4.2):
    `parallel_edge_counterexample_to_naive_nontrivial` (proved strictly under standard Lean axioms).
 
 ## Source correspondence
@@ -830,7 +830,7 @@ theorem hasAlmostIsometricGoodLpTrees_of_weakAsymptotic
 
 end GoodLpTreesFromAsymptotic
 
-/-! ### 3. Section 4.2 Erratum: Parallel-Edge Counterexample to Naive Non-Triviality -/
+/-! ### 3. Section 4.2: Parallel-Edge Counterexample to Naive Non-Triviality -/
 
 section ParallelEdgeCounterexample
 

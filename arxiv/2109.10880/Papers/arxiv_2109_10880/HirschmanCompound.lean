@@ -27,7 +27,7 @@ import TauCeti.Analysis.Normed.Algebra.MatrixExponential
 /-!
 # Hirschman Compound Interpolation for T-Product Tensor Products
 
-Formalizes §§1–2 of `\label{thm:Multivaraite Tensor Norm Inequalities}` (`arXiv:2109.10880v1`,
+Formalizes §§1–2 of `\label{thm:Multivaraite Tensor Norm Inequalities}` (`arXiv:2109.10880v2`,
 lines 1406–1490):
 
 1. **Block-circulant and determinant identities**:

@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "Papers.arxiv_2101_00172"
-  description: "Lean 4 formalization of \"Chunk List - Concurrent Data Structures\" (arXiv:2101.00172v1)."
+  description: "Lean 4 formalization of \"Chunk List - Concurrent Data Structures\" (arXiv:2101.00172)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -13,16 +13,17 @@ sources:
   - title: "Chunk List - Concurrent Data Structures"
     authors:
       - "Daniel J. Szelogowski"
-    id: "arxiv:2101.00172v1"
+    id: "arxiv:2101.00172"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2021
-    url: "https://arxiv.org/abs/2101.00172v1"
+    url: "https://arxiv.org/abs/2101.00172"
     source_category: "arxiv"
-    arxiv: "2101.00172v1"
+    arxiv: "2101.00172"
+    arxiv_version: "v1"
     language: "en"
     note: "arXiv open-access under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/); pinned to revision 2101.00172v1."
 

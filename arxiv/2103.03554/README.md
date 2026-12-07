@@ -1,5 +1,7 @@
 # On the Solutions of Second Order Difference Equations with Variable Coefficients (`arXiv:2103.03554v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization of S. Kadyrov, N. Shynarbek, and A. Orynbassar, *On the solutions of
 second order difference equations with variable coefficients* (`arXiv:2103.03554v2`, submitted
 2021-03-05, revised 2024-02-01).

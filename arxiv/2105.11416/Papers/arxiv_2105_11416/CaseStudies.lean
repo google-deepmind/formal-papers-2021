@@ -22,7 +22,7 @@ import Mathlib.Tactic
 Concrete multi-bus space-time network instantiation jointly inhabiting the equilibrium, cleared
 price bound, congestion, and sensitivity hypotheses of Section 3, together with the exact 1-bus
 4-period ramped temporal market clearing case study and primal-dual scenario certificates from
-Section 4.2 (Tables 4–6) of Zhang and Zavala (`arXiv:2105.11416v1`).
+Section 4.2 (Tables 4–6) of Zhang and Zavala (`arXiv:2105.11416v3`).
 
 ## Main declarations
 

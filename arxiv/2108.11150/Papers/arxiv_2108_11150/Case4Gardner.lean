@@ -17,7 +17,7 @@ public import Papers.arxiv_2108_11150.VelocityPotential
 /-!
 # Section 6: Case 4 ($\beta = B\alpha^2, \gamma = G\alpha^2, \delta = D\alpha^2$) and Gardner System
 
-This module formalizes Section 6 (``, lines 445–492) of `arXiv:2108.11150v1`
+This module formalizes Section 6 (``, lines 445–492) of `arXiv:2108.11150v3`
 (Anna Karczewska and Piotr Rozmej, *Boussinesq's equations for (2+1)-dimensional surface gravity
 waves in an ideal fluid model*).
 

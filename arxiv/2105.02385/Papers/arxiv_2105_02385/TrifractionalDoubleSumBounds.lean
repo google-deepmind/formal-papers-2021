@@ -14,12 +14,13 @@ module
 public import Papers.arxiv_2105_02385.TrifractionalMomentBounds
 
 import Mathlib.Analysis.PSeries
+import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 
 /-!
 # Trifractional Brownian Motion: Gaussian Lower-Tail Divergence and Double-Sum Limits
 
-Formalization of the Gaussian lower-tail divergence (`\eqref{tri_case_eq_1_2}`) and the
-double-limit non-existence estimates (`\eqref{eq_double}`) for trifractional Brownian motion with
+Formalization of the Gaussian lower-tail divergence (Theorem 2.1(a) divergence step) and the
+double-limit non-existence estimates (Eq. (3.16)) for trifractional Brownian motion with
 `H * K < 1 / 2` in Han (`arXiv:2105.02385`).
 
 ## Main declarations
@@ -34,9 +35,9 @@ double-limit non-existence estimates (`\eqref{eq_double}`) for trifractional Bro
 ## Source correspondence
 
 * `TriGladysehv_210504.tex` (`arXiv:2105.02385`):
-  * Proof of `\eqref{tri_case_eq_1_2}`:
+  * Proof of Theorem 2.1(a) lower-tail divergence step:
     `Papers.arxiv_2105_02385.tendsto_atTop_ae_weightedQuadraticVar_trifbm_of_lt_half`.
-  * Proof of Theorem 2.4(a) (`\eqref{eq_double}`):
+  * Proof of Theorem 2.4(a) (Eq. (3.16)):
     `Papers.arxiv_2105_02385.scaledDoubleIncrCovSum_trifbm_diag_ge`,
     `Papers.arxiv_2105_02385.tendsto_scaledDoubleIncrCovSum_trifbm_left`.
 
@@ -56,14 +57,16 @@ open scoped NNReal ENNReal Real
 
 section GaussianTailDivergence
 
-/-- Almost-sure divergence `S_n^α → +∞` (`\eqref{tri_case_eq_1_2}`) when `H * K < 1 / 2` and
+/-- Almost-sure divergence `S_n^α → +∞` (Theorem 2.1(a) divergence step) when `H * K < 1 / 2` and
 `α > 2 * H * K`, via Gaussian small-ball bounds and the Borel-Cantelli lemma. -/
 theorem tendsto_atTop_ae_weightedQuadraticVar_trifbm_of_lt_half {Ω : Type*}
     {mΩ : MeasurableSpace Ω} {P : Measure Ω} {H K : ℝ} (hH0 : 0 < H) (hK0 : 0 < K)
-    (hK1 : K < 1) {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P)
+    (hK1 : K < 1) {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
     {α : ℝ} (hα : 2 * H * K < α) :
     ∀ᵐ ω ∂P, Tendsto (fun n : ℕ ↦ weightedQuadraticVar Z 1 α n ω) atTop atTop := by
-  have hP := hZ.isProbabilityMeasure
+  have hP := hZ_gp.isProbabilityMeasure
   have h2K : 0 < 2 - (2 : ℝ) ^ K := by
     linarith [show (2 : ℝ) ^ K < 2 by simpa using Real.rpow_lt_rpow_of_exponent_lt one_lt_two hK1]
   have hband (M : ℕ) :
@@ -82,14 +85,26 @@ theorem tendsto_atTop_ae_weightedQuadraticVar_trifbm_of_lt_half {Ω : Type*}
       have hv_pos : 0 < (v : ℝ) := by rw [hv_val]; positivity
       have hv_ne0 : v ≠ 0 := by exact_mod_cast hv_pos.ne'
       have hlaw : HasLaw (Z t_n - Z 0) (gaussianReal 0 v) P := by
-        have h1 := hZ.hasLaw_sub hH0.ne' hK0.ne' 0 t_n
-        have hcov : trifbmCov H K 0 t_n = 0 := trifbmCov_zero_left hH0.ne' hK0.ne' t_n
+        have hsub := hZ_gp.hasGaussianLaw_sub (s := t_n) (t := 0)
+        have hmean : ∫ ω, (Z t_n - Z 0) ω ∂P = 0 := by
+          change ∫ ω, (Z t_n ω - Z 0 ω) ∂P = 0
+          rw [integral_sub (hZ_gp.hasGaussianLaw_eval t_n).integrable
+            (hZ_gp.hasGaussianLaw_eval 0).integrable, hZ_mean t_n, hZ_mean 0, sub_self]
         have hcast : (t_n : ℝ) = (2 : ℝ) ^ (-(n : ℝ)) := by
           dsimp only [t_n]; push_cast
           rw [one_div, ← Real.rpow_natCast, ← Real.rpow_neg two_pos.le]
         have hpow : (t_n : ℝ) ^ (2 * H * K) = (2 : ℝ) ^ (-(2 * H * K * (n : ℝ))) := by
           rw [hcast, ← Real.rpow_mul two_pos.le]; congr 1; ring
-        simpa [hcov, hpow, Real.zero_rpow (by positivity : 2 * H * K ≠ 0), v] using h1
+        have hvar : Var[Z t_n - Z 0; P] = (v : ℝ) := by
+          rw [variance_sub (hZ_gp.hasGaussianLaw_eval t_n).memLp_two
+              (hZ_gp.hasGaussianLaw_eval 0).memLp_two,
+            ← covariance_self (hZ_gp.hasGaussianLaw_eval t_n).aemeasurable,
+            ← covariance_self (hZ_gp.hasGaussianLaw_eval 0).aemeasurable,
+            hZ_cov t_n t_n, hZ_cov 0 0, covariance_comm, hZ_cov 0 t_n,
+            trifbmCov_zero_left hH0.ne' hK0.ne' 0, trifbmCov_zero_left hH0.ne' hK0.ne' t_n,
+            trifbmCov_self hH0.ne' hK0.ne', hpow, hv_val]
+          ring
+        exact ⟨hsub.aemeasurable, by rw [hsub.map_eq_gaussianReal, hmean, hvar, Real.toNNReal_coe]⟩
       have hsub_set :
           {ω | weightedQuadraticVar Z 1 α n ω ≤ (M : ℝ)} ⊆
             {ω | (Z t_n - Z 0) ω ∈ Icc (-δ) δ} := by
@@ -205,7 +220,9 @@ section DoubleSumLimits
 for trifractional Brownian motion with `0 < H`, `0 < K < 1`. -/
 theorem scaledDoubleIncrCovSum_trifbm_diag_ge {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {P : Measure Ω} {H K : ℝ} (hH0 : 0 < H) (hK0 : 0 < K) (_hK1 : K < 1)
-    {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P) (n : ℕ) :
+    {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t) (n : ℕ) :
     (2 - (2 : ℝ) ^ K) ^ 2 ≤ scaledDoubleIncrCovSum (2 * H * K) Z P n n := by
   rw [scaledDoubleIncrCovSum_apply]
   have h1 : 1 ∈ Finset.Icc (1 : ℕ) (2 ^ n) := Finset.mem_Icc.mpr ⟨le_rfl, Nat.one_le_two_pow⟩
@@ -215,7 +232,7 @@ theorem scaledDoubleIncrCovSum_trifbm_diag_ge {Ω : Type*} {mΩ : MeasurableSpac
     (Finset.single_le_sum (fun _ _ ↦ sq_nonneg _) h1).trans
       (Finset.single_le_sum (fun _ _ ↦ Finset.sum_nonneg fun _ _ ↦ sq_nonneg _) h1)
   have hdiag1 : incrCov Z P n n 1 1 = (2 - (2 : ℝ) ^ K) * (2 : ℝ) ^ (-(2 * H * K * (n : ℝ))) := by
-    rw [incrCov_trifbm_one_one hH0 hK0 hZ n n, trifbmCov_self hH0.ne' hK0.ne']
+    rw [incrCov_trifbm_one_one hH0 hK0 hZ_gp hZ_mean hZ_cov n n, trifbmCov_self hH0.ne' hK0.ne']
     have hcast : ((1 / (2 : ℝ≥0) ^ n : ℝ≥0) : ℝ) = (2 : ℝ) ^ (-(n : ℝ)) := by
       push_cast; rw [one_div, ← Real.rpow_natCast, ← Real.rpow_neg two_pos.le]
     rw [hcast, ← Real.rpow_mul two_pos.le]; congr 2; ring
@@ -233,7 +250,9 @@ theorem scaledDoubleIncrCovSum_trifbm_diag_ge {Ω : Type*} {mΩ : MeasurableSpac
 
 private lemma tendsto_scaled_row_k1 {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {P : Measure Ω} {H K : ℝ} (hH0 : 0 < H) (hK0 : 0 < K) (hK1 : K < 1)
-    (hHK : H * K < 1 / 2) {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P)
+    (hHK : H * K < 1 / 2) {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
     (n : ℕ) :
     Tendsto (fun m : ℕ ↦ (2 : ℝ) ^ (2 * H * K * ((m + n : ℕ) : ℝ)) *
       ∑ j ∈ Finset.Icc (1 : ℕ) (2 ^ m), incrCov Z P m n j 1 ^ 2) atTop (𝓝 0) := by
@@ -252,7 +271,7 @@ private lemma tendsto_scaled_row_k1 {Ω : Type*} {mΩ : MeasurableSpace Ω}
         0 ≤ (2 : ℝ) ^ (2 * H * K * ((m + n : ℕ) : ℝ)) * incrCov Z P m n 1 1 ^ 2 ∧
           (2 : ℝ) ^ (2 * H * K * ((m + n : ℕ) : ℝ)) * incrCov Z P m n 1 1 ^ 2 ≤
             (2 : ℝ) ^ (2 * H * K * (n : ℝ)) * (2 : ℝ) ^ (-(2 * H * K * (m : ℝ))) := by
-      have hi := incrCov_trifbm_one_one_le hH0 hK0 hK1 hZ m n
+      have hi := incrCov_trifbm_one_one_le hH0 hK0 hK1 hZ_gp hZ_mean hZ_cov m n
       refine ⟨mul_nonneg (by positivity) (sq_nonneg _), ?_⟩
       have hsq := pow_le_pow_left₀ hi.1 hi.2 2
       have hpow :
@@ -285,8 +304,9 @@ private lemma tendsto_scaled_row_k1 {Ω : Type*} {mΩ : MeasurableSpace Ω}
               ((j - 1 : ℕ) : ℝ) ^ (4 * H * K - 2) := by
         have hj1 : 1 < j := (Finset.mem_Icc.mp hj).1
         rw [incrCov_symm]
-        have hlo := (lemma_upper_bound_1c hH0 hK0 hK1 hZ n m hj1).1
-        have hhi := lemma_upper_bound_1d_of_le_half hH0 hK0 hK1 hHK.le hZ n m hj1
+        have hlo := (lemma_upper_bound_1c hH0 hK0 hK1 hZ_gp hZ_mean hZ_cov n m hj1).1
+        have hhi :=
+          lemma_upper_bound_1d_of_le_half hH0 hK0 hK1 hHK.le hZ_gp hZ_mean hZ_cov n m hj1
         have hsq := pow_le_pow_left₀ hlo hhi 2
         have hj_pos : (0 : ℝ) < ((j - 1 : ℕ) : ℝ) := by exact_mod_cast Nat.sub_pos_of_lt hj1
         have hpow1 : (((j - 1 : ℕ) : ℝ) ^ (2 * H * K - 1)) ^ 2 =
@@ -405,7 +425,9 @@ private lemma tendsto_scaled_row_k1 {Ω : Type*} {mΩ : MeasurableSpace Ω}
 
 private lemma tendsto_scaled_row_kgt1 {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {P : Measure Ω} {H K : ℝ} (hH0 : 0 < H) (hH1 : H < 1) (hK0 : 0 < K) (hK1 : K < 1)
-    (hHK : H * K < 1 / 2) {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P)
+    (hHK : H * K < 1 / 2) {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
     (n : ℕ) {k : ℕ} (hk : 1 < k) :
     Tendsto (fun m : ℕ ↦ (2 : ℝ) ^ (2 * H * K * ((m + n : ℕ) : ℝ)) *
       ∑ j ∈ Finset.Icc (1 : ℕ) (2 ^ m), incrCov Z P m n j k ^ 2) atTop (𝓝 0) := by
@@ -427,7 +449,7 @@ private lemma tendsto_scaled_row_kgt1 {Ω : Type*} {mΩ : MeasurableSpace Ω}
           (2 : ℝ) ^ (2 * H * K * ((m + n : ℕ) : ℝ)) * incrCov Z P m n 1 k ^ 2 ≤
             C₁ * (2 : ℝ) ^ ((2 * H * K - 4 * H) * (m : ℝ)) := by
       refine ⟨mul_nonneg (by positivity) (sq_nonneg _), ?_⟩
-      have hc := lemma_upper_bound_1c hH0 hK0 hK1 hZ m n hk
+      have hc := lemma_upper_bound_1c hH0 hK0 hK1 hZ_gp hZ_mean hZ_cov m n hk
       have hsq := pow_le_pow_left₀ hc.1 hc.2 2
       have hk_pos : (0 : ℝ) < ((k - 1 : ℕ) : ℝ) := by exact_mod_cast Nat.sub_pos_of_lt hk
       have hpow_k : (((k - 1 : ℕ) : ℝ) ^ (2 * H * K - 1 - 2 * H)) ^ 2 =
@@ -484,8 +506,11 @@ private lemma tendsto_scaled_row_kgt1 {Ω : Type*} {mΩ : MeasurableSpace Ω}
                 (2 : ℝ) ^ ((4 * H - 2) * (m : ℝ) - 4 * H * (m : ℝ)) := by
           have hj1 : 1 < j := (Finset.mem_Icc.mp hj).1
           have hj_le : j ≤ 2 ^ m := (Finset.mem_Icc.mp hj).2
-          have hlo := (lemma_upper_bound_1a hH0 hH1 hK0 hK1 hZ (m := m) (n := n) hj1 hk).1
-          have hb := (lemma_upper_bound_1b_ge hH_ge hK0 hK1 hZ (m := m) (n := n) hj1 hk).trans
+          have hlo :=
+            (lemma_upper_bound_1a hH0 hH1 hK0 hK1 hZ_gp hZ_mean hZ_cov (m := m) (n := n) hj1 hk).1
+          have hb :=
+            (lemma_upper_bound_1b_ge hH_ge hK0 hK1 hZ_gp hZ_mean hZ_cov
+              (m := m) (n := n) hj1 hk).trans
             (mul_le_mul_of_nonneg_left (min_le_right _ _)
               (mul_nonneg (trifbmBoundConst₂_pos hH0 hK0 hK1).le (by positivity)))
           have hsq := pow_le_pow_left₀ hlo hb 2
@@ -598,8 +623,11 @@ private lemma tendsto_scaled_row_kgt1 {Ω : Type*} {mΩ : MeasurableSpace Ω}
                 (2 : ℝ) ^ ((4 * H - 4 * H * K) * (n : ℝ) - 4 * H * (m : ℝ)) *
                 ((j - 1 : ℕ) : ℝ) ^ (4 * H - 2) := by
           have hj1 : 1 < j := (Finset.mem_Icc.mp hj).1
-          have hlo := (lemma_upper_bound_1a hH0 hH1 hK0 hK1 hZ (m := m) (n := n) hj1 hk).1
-          have hb := (lemma_upper_bound_1b_lt hH0 hH_lt hK0 hK1 hZ (m := m) (n := n) hj1 hk).trans
+          have hlo :=
+            (lemma_upper_bound_1a hH0 hH1 hK0 hK1 hZ_gp hZ_mean hZ_cov (m := m) (n := n) hj1 hk).1
+          have hb :=
+            (lemma_upper_bound_1b_lt hH0 hH_lt hK0 hK1 hZ_gp hZ_mean hZ_cov
+              (m := m) (n := n) hj1 hk).trans
             (mul_le_mul_of_nonneg_left (min_le_right _ _)
               (mul_nonneg (trifbmBoundConst₂_pos hH0 hK0 hK1).le (by positivity)))
           have hsq := pow_le_pow_left₀ hlo hb 2
@@ -732,7 +760,9 @@ private lemma tendsto_scaled_row_kgt1 {Ω : Type*} {mΩ : MeasurableSpace Ω}
 `0 < H < 1`, `0 < K < 1`, `H * K < 1 / 2`, and fixed `n : ℕ`. -/
 theorem tendsto_scaledDoubleIncrCovSum_trifbm_left {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {P : Measure Ω} {H K : ℝ} (hH0 : 0 < H) (hH1 : H < 1) (hK0 : 0 < K) (hK1 : K < 1)
-    (hHK : H * K < 1 / 2) {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P)
+    (hHK : H * K < 1 / 2) {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
     (n : ℕ) :
     Tendsto (fun m : ℕ ↦ scaledDoubleIncrCovSum (2 * H * K) Z P m n) atTop (𝓝 0) := by
   have heq (m : ℕ) : scaledDoubleIncrCovSum (2 * H * K) Z P m n =
@@ -757,8 +787,8 @@ theorem tendsto_scaledDoubleIncrCovSum_trifbm_left {Ω : Type*} {mΩ : Measurabl
   refine hsum _ fun k hk ↦ ?_
   have hk_ge : 1 ≤ k := (Finset.mem_Icc.mp hk).1
   rcases eq_or_lt_of_le hk_ge with rfl | hk_gt
-  · exact tendsto_scaled_row_k1 hH0 hK0 hK1 hHK hZ n
-  · exact tendsto_scaled_row_kgt1 hH0 hH1 hK0 hK1 hHK hZ n hk_gt
+  · exact tendsto_scaled_row_k1 hH0 hK0 hK1 hHK hZ_gp hZ_mean hZ_cov n
+  · exact tendsto_scaled_row_kgt1 hH0 hH1 hK0 hK1 hHK hZ_gp hZ_mean hZ_cov n hk_gt
 
 end DoubleSumLimits
 

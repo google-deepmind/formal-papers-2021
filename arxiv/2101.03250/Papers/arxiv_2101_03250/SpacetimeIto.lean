@@ -31,14 +31,14 @@ and Brownian semimartingale / `IsItoProcess` space-time `IsC12` Itô formulas
 `isFilteredPreBrownianReal_ito_formula_isC12_predictable`,
 `isFilteredPreBrownianReal_ito_formula_isC12_all_time`, `isItoProcess_ito_formula_isC12`,
 `isItoProcess_comp_isC12`), formalizing Section 2 (Theorem 2.1 and Remark, lines 296--316) of
-`On_Wong_Zakai_approximations_for_MMSDE.tex` (`arXiv:2101.03250v1`).
+`On_Wong_Zakai_approximations_for_MMSDE.tex` (`arXiv:2101.03250v2`).
 
 ## Formalization notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -307,7 +307,7 @@ private lemma setIntegral_stieltjes_const_zero (h : ℝ → ℝ) (a b : ℝ) :
 
 /-- A continuous function of bounded variation on `[a, b]` has identically zero pathwise
 quadratic variation `StieltjesFunction.const ℝ 0` along any vanishing-mesh monotone partition
-family (Remark after Theorem 2.1 in `arXiv:2101.03250v1`). -/
+family (Remark after Theorem 2.1 in `arXiv:2101.03250v2`). -/
 theorem hasPathwiseQuadVarAlong_const_zero_of_boundedVariationOn
     {Z : ℝ → ℝ} {a b : ℝ} (hZ_cont : ContinuousOn Z (Icc a b))
     (hZ_bv : BoundedVariationOn Z (Icc a b))

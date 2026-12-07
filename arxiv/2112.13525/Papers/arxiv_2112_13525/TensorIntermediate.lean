@@ -23,7 +23,7 @@ equivalences.
   `Papers.arxiv_2112_13525.intermediate_isIrreducible_iff`,
   `Papers.arxiv_2112_13525.intermediate_zeroLine`,
   `Papers.arxiv_2112_13525.intermediate_codimOneSubmodule`,
-  `Papers.arxiv_2112_13525.irreducibleIntermediate_zeroEquivOne`: Virasoro intermediate series
+  `Papers.arxiv_2112_13525.irreducibleIntermediateZeroEquivOne`: Virasoro intermediate series
   preliminaries (Lemma 2.1).
 * `Papers.arxiv_2112_13525.LoopIntermediate`,
   `Papers.arxiv_2112_13525.LoopIrreducibleIntermediate`,
@@ -31,13 +31,15 @@ equivalences.
   `Papers.arxiv_2112_13525.lie_d_loopV_of_ne_one`,
   `Papers.arxiv_2112_13525.lie_d_zero_loopV`, `Papers.arxiv_2112_13525.lie_c_loopV`,
   `Papers.arxiv_2112_13525.isIrreducible_loopIrreducibleIntermediate`,
-  `Papers.arxiv_2112_13525.loopIrreducible_shiftEquiv`,
-  `Papers.arxiv_2112_13525.loopIrreducible_zeroEquivOne`: evaluation intermediate modules.
+  `Papers.arxiv_2112_13525.loopIrreducibleShiftEquiv`,
+  `Papers.arxiv_2112_13525.loopIrreducibleZeroEquivOne`: evaluation intermediate modules.
 * `Papers.arxiv_2112_13525.TensorIrreducibleModule`,
   `Papers.arxiv_2112_13525.isWeightModule_tensorIrreducibleModule`,
-  `Papers.arxiv_2112_13525.weightSpace_tensorIrreducibleModule_eq`,
   `Papers.arxiv_2112_13525.weightSpace_tensorIrreducibleModule_eq_iSup`,
   `Papers.arxiv_2112_13525.exists_sum_tmul_loopV_of_mem_weightSpace`,
+  `Papers.arxiv_2112_13525.not_finite_weightSpace_tensorIrreducibleModule`,
+  `Papers.arxiv_2112_13525.finrank_irreducibleHighestWeight_zero`,
+  `Papers.arxiv_2112_13525.finite_weightSpace_tensorIrreducibleModule_zero`,
   `Papers.arxiv_2112_13525.tensorShiftEquiv`,
   `Papers.arxiv_2112_13525.tensorZeroEquivOne`: tensor product `V^φ_{α,β,ψ}` and weight spaces.
 
@@ -46,18 +48,25 @@ equivalences.
 In `main.tex` (`arXiv:2112.13525`, Section 2):
 * Section 2(3), Lemma 2.1: `intermediateShiftEquiv`,
   `intermediate_isIrreducible_iff`, `intermediate_zeroLine`, `intermediate_codimOneSubmodule`,
-  `irreducibleIntermediate_zeroEquivOne`.
+  `irreducibleIntermediateZeroEquivOne`.
 * Section 2(4): `evalLieHom`, `LoopIntermediate`, `LoopIrreducibleIntermediate`, `loopV`,
   `lie_d_loopV`, `lie_c_loopV`, `isIrreducible_loopIrreducibleIntermediate`.
 * Section 2(5): `TensorIrreducibleModule`, `isWeightModule_tensorIrreducibleModule`,
-  `weightSpace_tensorIrreducibleModule_eq`, `exists_sum_tmul_loopV_of_mem_weightSpace`,
-  `tensorShiftEquiv`, `tensorZeroEquivOne`.
+  `weightSpace_tensorIrreducibleModule_eq_iSup`, `exists_sum_tmul_loopV_of_mem_weightSpace`,
+  `not_finite_weightSpace_tensorIrreducibleModule`, `tensorShiftEquiv`, `tensorZeroEquivOne`.
 
 ## Formalization Notes
 
-See `README.md#formalization-notes` ( part 2, line 115):
-`intermediate_isIrreducible_iff` proves the sharp criterion `(∀ m : ℤ, α ≠ m) ∨ (β ≠ 0 ∧ β ≠ 1)`
-(`α ∉ ℤ` or `β ∉ {0, 1}`), rather than the paper's literal conjunction `"and"`.
+See `README.md#formalization-notes`:
+* Lemma 2.1, item 2 (line 115): `intermediate_isIrreducible_iff` proves the sharp criterion
+  `(∀ m : ℤ, α ≠ m) ∨ (β ≠ 0 ∧ β ≠ 1)` (`α ∉ ℤ` or `β ∉ {0, 1}`), rather than the paper's
+  literal conjunction `"and"`.
+* Section 2(5) (line 152) and Remark 4.1 (lines 350–352): every weight space of
+  $V^\phi_{\alpha, \beta, \psi}$ is infinite-dimensional whenever $\phi \neq 0$
+  (`not_finite_weightSpace_tensorIrreducibleModule`), whereas at $\phi = 0$, $V(0)$ is
+  1-dimensional (`finrank_irreducibleHighestWeight_zero`) and every weight space of
+  $V^0_{\alpha, \beta, \psi}$ has dimension at most $1$
+  (`finite_weightSpace_tensorIrreducibleModule_zero`).
 -/
 
 public section
@@ -118,14 +127,14 @@ theorem intermediate_codimOneSubmodule :
     Virasoro.IntermediateSeries.isIrreducible_codimOneSubmodule⟩
 
 /-- Duality isomorphism `V'_{α, 0} ≃ V'_{α, 1}` for all `α : ℂ`. -/
-noncomputable def irreducibleIntermediate_zeroEquivOne (α : ℂ) :
+noncomputable def irreducibleIntermediateZeroEquivOne (α : ℂ) :
     Virasoro.IrreducibleIntermediate ℂ α 0 ≃ₗ⁅ℂ,Virasoro ℂ⁆
       Virasoro.IrreducibleIntermediate ℂ α 1 :=
   Virasoro.IrreducibleIntermediate.zeroEquivOne α
 
 /-- Duality map sends `v_k` to `(α + k) • v_k`. -/
 @[simp] theorem irreducibleIntermediate_zeroEquivOne_v (α : ℂ) (k : ℤ) :
-    irreducibleIntermediate_zeroEquivOne α (Virasoro.IrreducibleIntermediate.v ℂ α 0 k) =
+    irreducibleIntermediateZeroEquivOne α (Virasoro.IrreducibleIntermediate.v ℂ α 0 k) =
       (α + k) • Virasoro.IrreducibleIntermediate.v ℂ α 1 k :=
   Virasoro.IrreducibleIntermediate.zeroEquivOne_v α k
 
@@ -504,13 +513,13 @@ private noncomputable def compEvalLieEquiv {α₁ β₁ α₂ β₂ : ℂ} (ψ :
     exact e.toLieModuleHom.map_lie (evalLieHom ψ x) (loopIrreducibleToVirasoro α₁ β₁ ψ m)
 
 /-- Shift isomorphism `V'_{α, β, ψ} ≃ V'_{α + m, β, ψ}` of `LoopVirasoro B`-modules. -/
-noncomputable def loopIrreducible_shiftEquiv (α β : ℂ) (ψ : B →ₐ[ℂ] ℂ) (m : ℤ) :
+noncomputable def loopIrreducibleShiftEquiv (α β : ℂ) (ψ : B →ₐ[ℂ] ℂ) (m : ℤ) :
     LoopIrreducibleIntermediate B α β ψ ≃ₗ⁅ℂ,LoopVirasoro B⁆
       LoopIrreducibleIntermediate B (α + m) β ψ :=
   compEvalLieEquiv ψ (Virasoro.IrreducibleIntermediate.shiftEquiv α β m)
 
 @[simp] theorem loopIrreducible_shiftEquiv_loopV (α β : ℂ) (ψ : B →ₐ[ℂ] ℂ) (m k : ℤ) :
-    loopIrreducible_shiftEquiv α β ψ m (loopV B α β ψ k) =
+    loopIrreducibleShiftEquiv α β ψ m (loopV B α β ψ k) =
       loopV B (α + m) β ψ (k - m) := by
   apply (loopIrreducibleToVirasoro (α + m) β ψ).injective
   rw [loopV_def]
@@ -519,13 +528,13 @@ noncomputable def loopIrreducible_shiftEquiv (α β : ℂ) (ψ : B →ₐ[ℂ] �
   rw [loopV_def, Virasoro.IrreducibleIntermediate.shiftEquiv_v]
 
 /-- Duality isomorphism `V'_{α, 0, ψ} ≃ V'_{α, 1, ψ}` of `LoopVirasoro B`-modules. -/
-noncomputable def loopIrreducible_zeroEquivOne (α : ℂ) (ψ : B →ₐ[ℂ] ℂ) :
+noncomputable def loopIrreducibleZeroEquivOne (α : ℂ) (ψ : B →ₐ[ℂ] ℂ) :
     LoopIrreducibleIntermediate B α 0 ψ ≃ₗ⁅ℂ,LoopVirasoro B⁆
       LoopIrreducibleIntermediate B α 1 ψ :=
   compEvalLieEquiv ψ (Virasoro.IrreducibleIntermediate.zeroEquivOne α)
 
 @[simp] theorem loopIrreducible_zeroEquivOne_loopV (α : ℂ) (ψ : B →ₐ[ℂ] ℂ) (k : ℤ) :
-    loopIrreducible_zeroEquivOne α ψ (loopV B α 0 ψ k) =
+    loopIrreducibleZeroEquivOne α ψ (loopV B α 0 ψ k) =
       (α + k) • loopV B α 1 ψ k := by
   apply (loopIrreducibleToVirasoro α 1 ψ).injective
   rw [map_smul, loopV_def]
@@ -855,29 +864,353 @@ theorem sum_tmul_loopV_eq_zero_iff (k : ℕ) (m : ℤ)
         exact (loopV_ne_zero_iff α β ψ (m + i)).mp hne0 hnz
       rw [hv0, TensorProduct.tmul_zero]
 
+private lemma lie_d_neg_highestWeightVec_zero (b : B) (k : ℕ) :
+    1 ≤ k → ⁅d (-(k : ℤ)) b, highestWeightVec (0 : Module.Dual ℂ (zeroSubalgebra B))⁆ = 0 := by
+  induction k using Nat.strong_induction_on generalizing b with
+  | ind k ih =>
+    intro hk1
+    let φ0 : Module.Dual ℂ (zeroSubalgebra B) := 0
+    have hwt : ⁅d (-(k : ℤ)) b, highestWeightVec φ0⁆ ∈
+        weightSpace B (IrreducibleHighestWeight φ0) (phiD0 φ0 - (k : ℂ)) := by
+      simpa [sub_eq_add_neg] using
+        lie_d_mem_weightSpace (n := -(k : ℤ)) (b := b) (highestWeightVec_mem_weightSpace φ0)
+    refine eq_zero_of_mem_weightSpace_of_pos_eq_zero φ0 (by omega : k ≠ 0) hwt fun a ↦ ⟨?_, ?_⟩
+    · rw [leibniz_lie, lie_pos_highestWeightVec φ0 (d_mem_posSubalgebra (by omega) a),
+        lie_zero, add_zero, lie_d]
+      by_cases hk1_eq : k = 1
+      · subst hk1_eq
+        simp [φ0, smul_lie, lie_d_zero_highestWeightVec]
+      · have hne : (1 : ℤ) + -(k : ℤ) ≠ 0 := by omega
+        rw [ite_eq_right_iff.mpr (fun h ↦ absurd h hne), add_zero, zsmul_lie]
+        have hkm : 1 ≤ k - 1 ∧ k - 1 < k := ⟨by omega, by omega⟩
+        have heq : (1 : ℤ) + -(k : ℤ) = -((k - 1 : ℕ) : ℤ) := by omega
+        rw [heq, ih (k - 1) hkm.2 (a * b) hkm.1, smul_zero]
+    · rw [leibniz_lie, lie_pos_highestWeightVec φ0 (d_mem_posSubalgebra (by omega) a),
+        lie_zero, add_zero, lie_d]
+      by_cases hk1_eq : k = 1
+      · subst hk1_eq
+        have hne : (2 : ℤ) + -(1 : ℕ) ≠ 0 := by omega
+        rw [ite_eq_right_iff.mpr (fun h ↦ absurd h hne), add_zero, zsmul_lie]
+        rw [show (2 : ℤ) + -((1 : ℕ) : ℤ) = 1 by omega,
+          lie_pos_highestWeightVec φ0 (d_mem_posSubalgebra (by omega) (a * b)), smul_zero]
+      · by_cases hk2_eq : k = 2
+        · subst hk2_eq
+          simp [φ0, add_lie, smul_lie, lie_d_zero_highestWeightVec,
+            lie_c_highestWeightVec]
+        · have hne : (2 : ℤ) + -(k : ℤ) ≠ 0 := by omega
+          rw [ite_eq_right_iff.mpr (fun h ↦ absurd h hne), add_zero, zsmul_lie]
+          have hkm : 1 ≤ k - 2 ∧ k - 2 < k := ⟨by omega, by omega⟩
+          have heq : (2 : ℤ) + -(k : ℤ) = -((k - 2 : ℕ) : ℤ) := by omega
+          rw [heq, ih (k - 2) hkm.2 (a * b) hkm.1, smul_zero]
+
+private lemma span_highestWeightVec_zero_eq_top :
+    Submodule.span ℂ {highestWeightVec (0 : Module.Dual ℂ (zeroSubalgebra B))} = ⊤ := by
+  let φ0 : Module.Dual ℂ (zeroSubalgebra B) := 0
+  have hlie_d : ∀ (n : ℤ) (b : B), ⁅d n b, highestWeightVec φ0⁆ = 0 := by
+    intro n b
+    rcases lt_trichotomy n 0 with hn | rfl | hn
+    · have hk : 1 ≤ (-n).toNat := by omega
+      have hneg : -(((-n).toNat : ℕ) : ℤ) = n := by omega
+      have h0 := lie_d_neg_highestWeightVec_zero b (-n).toNat hk
+      rwa [hneg] at h0
+    · simp [φ0, lie_d_zero_highestWeightVec]
+    · exact lie_pos_highestWeightVec φ0 (d_mem_posSubalgebra hn b)
+  have hlie_all : ∀ z : LoopVirasoro B, ⁅z, highestWeightVec φ0⁆ = 0 := by
+    intro z
+    rw [eq_sum_d_add_c z, add_lie, Finsupp.sum, sum_lie, lie_c_highestWeightVec]
+    have hsum :
+        ∑ i ∈ (toFinsupp z).1.support, ⁅d i ((toFinsupp z).1 i), highestWeightVec φ0⁆ = 0 :=
+      Finset.sum_eq_zero fun i _ ↦ hlie_d i ((toFinsupp z).1 i)
+    simp [φ0, hsum]
+  let L : LieSubmodule ℂ (LoopVirasoro B) (IrreducibleHighestWeight φ0) :=
+    { Submodule.span ℂ {highestWeightVec φ0} with
+      lie_mem := fun {z v} hv ↦ by
+        obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hv
+        rw [lie_smul, hlie_all z, smul_zero]
+        exact Submodule.zero_mem _ }
+  have htop : L = ⊤ := by
+    rw [eq_top_iff, ← lieSpan_highestWeightVec_eq_top φ0, LieSubmodule.lieSpan_le]
+    rintro _ rfl
+    exact Submodule.subset_span rfl
+  exact congrArg (fun M : LieSubmodule ℂ (LoopVirasoro B) (IrreducibleHighestWeight φ0) ↦
+    (M : Submodule ℂ (IrreducibleHighestWeight φ0))) htop
+
+variable (B) in
+/-- At `φ = 0`, the irreducible highest weight module `V(0)` is 1-dimensional (spanned by
+`highestWeightVec 0`). -/
+theorem finrank_irreducibleHighestWeight_zero :
+    Module.finrank ℂ (IrreducibleHighestWeight (0 : Module.Dual ℂ (zeroSubalgebra B))) = 1 := by
+  rw [← finrank_top ℂ (IrreducibleHighestWeight (0 : Module.Dual ℂ (zeroSubalgebra B))),
+    ← span_highestWeightVec_zero_eq_top (B := B)]
+  exact finrank_span_singleton (highestWeightVec_ne_zero _)
+
+variable (B) in
+/-- At `φ = 0`, every weight space of `V^0_{α, β, ψ}` is finite-dimensional of dimension at most
+`1`. -/
+theorem finite_weightSpace_tensorIrreducibleModule_zero
+    (α β : ℂ) (ψ : B →ₐ[ℂ] ℂ) (μ : ℂ) :
+    Module.Finite ℂ
+        (weightSpace B (TensorIrreducibleModule B
+          (0 : Module.Dual ℂ (zeroSubalgebra B)) α β ψ) μ) ∧
+      Module.finrank ℂ
+        (weightSpace B (TensorIrreducibleModule B
+          (0 : Module.Dual ℂ (zeroSubalgebra B)) α β ψ) μ) ≤ 1 := by
+  let φ0 : Module.Dual ℂ (zeroSubalgebra B) := 0
+  have hle : ∃ y : TensorIrreducibleModule B φ0 α β ψ,
+      weightSpace B (TensorIrreducibleModule B φ0 α β ψ) μ ≤ Submodule.span ℂ {y} := by
+    by_cases hμ : ∃ n : ℤ, μ = phiD0 φ0 + α + n
+    · obtain ⟨n, rfl⟩ := hμ
+      refine ⟨highestWeightVec φ0 ⊗ₜ[ℂ] loopV B α β ψ n, ?_⟩
+      rw [weightSpace_tensorIrreducibleModule_eq_iSup]
+      refine iSup_le fun i ↦ ?_
+      by_cases hi : i = 0
+      · subst hi
+        refine Submodule.span_le.mpr ?_
+        rintro _ ⟨x, _, rfl⟩
+        have hx : x ∈ Submodule.span ℂ {highestWeightVec φ0} := by
+          rw [span_highestWeightVec_zero_eq_top (B := B)]; trivial
+        obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hx
+        rw [Nat.cast_zero, add_zero, ← TensorProduct.smul_tmul']
+        exact Submodule.smul_mem _ c (Submodule.subset_span rfl)
+      · refine Submodule.span_le.mpr ?_
+        rintro _ ⟨x, hx, rfl⟩
+        have hx0 : x ∈ Submodule.span ℂ {highestWeightVec φ0} := by
+          rw [span_highestWeightVec_zero_eq_top (B := B)]; trivial
+        obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hx0
+        have hc0 : c = 0 := by
+          by_contra hc
+          have heq : phiD0 φ0 - (i : ℂ) = phiD0 φ0 := by
+            have h1 := mem_weightSpace_iff.mp hx
+            have h2 := mem_weightSpace_iff.mp
+              (Submodule.smul_mem _ c (highestWeightVec_mem_weightSpace φ0))
+            rw [h1] at h2
+            exact smul_left_injective ℂ
+              (smul_ne_zero hc (highestWeightVec_ne_zero φ0)) h2
+          have hi0 : (i : ℂ) = ((0 : ℕ) : ℂ) := by simpa using sub_eq_self.mp heq
+          exact hi (Nat.cast_injective hi0)
+        simp [hc0]
+    · push Not at hμ
+      refine ⟨0, ?_⟩
+      have hbot : weightSpace B (TensorIrreducibleModule B φ0 α β ψ) μ = ⊥ := by
+        rw [eq_bot_iff]
+        intro w hw
+        have hdisj : Disjoint (weightSpace B (TensorIrreducibleModule B φ0 α β ψ) μ)
+            (⨆ ν ∈ Set.range (fun n : ℤ ↦ phiD0 φ0 + α + n),
+              weightSpace B (TensorIrreducibleModule B φ0 α β ψ) ν) :=
+          (iSupIndep_weightSpace B (TensorIrreducibleModule B φ0 α β ψ)).disjoint_biSup
+            (by rintro ⟨n, hn⟩; exact hμ n hn.symm)
+        rw [iSup_range, iSup_weightSpace_tensorIrreducibleModule] at hdisj
+        exact (Submodule.disjoint_def.mp hdisj) w hw trivial
+      rw [hbot]
+      exact bot_le
+  obtain ⟨y, hy⟩ := hle
+  have hfin : Module.Finite ℂ (Submodule.span ℂ {y}) := inferInstance
+  have hfinW : Module.Finite ℂ (weightSpace B (TensorIrreducibleModule B φ0 α β ψ) μ) :=
+    Module.Finite.of_injective (Submodule.inclusion hy) (Submodule.inclusion_injective hy)
+  have hrank_span : Module.finrank ℂ (Submodule.span ℂ {y}) ≤ 1 := by
+    by_cases hy0 : y = 0
+    · subst hy0; rw [Submodule.span_zero_singleton, finrank_bot]; exact zero_le_one
+    · rw [finrank_span_singleton hy0]
+  have hrank : Module.finrank ℂ (weightSpace B (TensorIrreducibleModule B φ0 α β ψ) μ) ≤ 1 :=
+    (Submodule.finrank_mono hy).trans hrank_span
+  exact ⟨hfinW, hrank⟩
+
+private lemma exists_nat_cubic_add_linear_ne_zero {a b : ℂ} (h : a ≠ 0 ∨ b ≠ 0) :
+    ∃ N : ℕ, ∀ i : ℕ, N ≤ i → a * (i : ℂ) ^ 3 + b * (i : ℂ) ≠ 0 := by
+  have hlt_eq : ∀ {i j : ℕ}, i < j →
+      1 ≤ i ∧ a * (i : ℂ) ^ 2 + b = 0 →
+      1 ≤ j ∧ a * (j : ℂ) ^ 2 + b = 0 → False := by
+    intro i j hlt hi hj
+    have hdiff : a * ((j : ℂ) ^ 2 - (i : ℂ) ^ 2) = 0 := by
+      have hcalc : a * ((j : ℂ) ^ 2 - (i : ℂ) ^ 2) =
+          (a * (j : ℂ) ^ 2 + b) - (a * (i : ℂ) ^ 2 + b) := by ring
+      rw [hcalc, hi.2, hj.2, sub_self]
+    have hne0 : (j : ℂ) ^ 2 - (i : ℂ) ^ 2 ≠ 0 := by
+      have : (j : ℂ) ^ 2 - (i : ℂ) ^ 2 = (((j - i : ℕ) : ℂ) * ((j + i : ℕ) : ℂ)) := by
+        push_cast [Nat.cast_sub (le_of_lt hlt)]; ring
+      rw [this]
+      exact mul_ne_zero (Nat.cast_ne_zero.mpr (by omega)) (Nat.cast_ne_zero.mpr (by omega))
+    have ha0 : a = 0 := (mul_eq_zero.mp hdiff).resolve_right hne0
+    have hb0 : b = 0 := by simpa [ha0] using hi.2
+    exact h.elim (· ha0) (· hb0)
+  have hsub : Set.Subsingleton {i : ℕ | 1 ≤ i ∧ a * (i : ℂ) ^ 2 + b = 0} := by
+    intro i hi j hj
+    by_contra hij
+    rcases lt_or_gt_of_ne hij with hlt | hgt
+    · exact hlt_eq hlt hi hj
+    · exact hlt_eq hgt hj hi
+  by_cases hex : ∃ i₀ : ℕ, 1 ≤ i₀ ∧ a * (i₀ : ℂ) ^ 2 + b = 0
+  · obtain ⟨i₀, hi₀⟩ := hex
+    refine ⟨i₀ + 1, fun i hi h0 ↦ ?_⟩
+    have hi1 : 1 ≤ i := by omega
+    have hfac : a * (i : ℂ) ^ 3 + b * (i : ℂ) = (i : ℂ) * (a * (i : ℂ) ^ 2 + b) := by ring
+    rw [hfac, mul_eq_zero] at h0
+    have hquad : a * (i : ℂ) ^ 2 + b = 0 := h0.resolve_left (Nat.cast_ne_zero.mpr (by omega))
+    have heq := hsub ⟨hi1, hquad⟩ hi₀
+    omega
+  · push Not at hex
+    refine ⟨1, fun i hi h0 ↦ ?_⟩
+    have hfac : a * (i : ℂ) ^ 3 + b * (i : ℂ) = (i : ℂ) * (a * (i : ℂ) ^ 2 + b) := by ring
+    rw [hfac, mul_eq_zero] at h0
+    exact hex i hi (h0.resolve_left (Nat.cast_ne_zero.mpr (by omega)))
+
+/-- For `φ ≠ 0`, every `(φ(d_0) + α + n)`-weight space (`n ∈ ℤ`) of `V^φ_{α, β, ψ}` is
+infinite-dimensional over `ℂ`. -/
+theorem not_finite_weightSpace_tensorIrreducibleModule
+    {φ : Module.Dual ℂ (zeroSubalgebra B)} (hφ : φ ≠ 0) (α β : ℂ) (ψ : B →ₐ[ℂ] ℂ)
+    (n : ℤ) :
+    ¬ Module.Finite ℂ
+      (weightSpace B (TensorIrreducibleModule B φ α β ψ) (phiD0 φ + α + n)) := by
+  have hex_b : ∃ b : B,
+      φ ⟨d 0 b, d_zero_mem_zeroSubalgebra b⟩ ≠ 0 ∨
+        φ ⟨c b, c_mem_zeroSubalgebra b⟩ ≠ 0 := by
+    by_contra hnone
+    push Not at hnone
+    apply hφ
+    ext ⟨z, hz⟩
+    have hz_eq : z = d 0 (modeCoeff 0 z) + c (centralCoeff z) := by
+      apply ext
+      · intro k
+        by_cases hk : k = 0
+        · subst hk; simp
+        · rw [mem_zeroSubalgebra] at hz
+          simp [hk, hz k hk]
+      · simp
+    have hsub : (⟨z, hz⟩ : zeroSubalgebra B) =
+        ⟨d 0 (modeCoeff 0 z), d_zero_mem_zeroSubalgebra _⟩ +
+          ⟨c (centralCoeff z), c_mem_zeroSubalgebra _⟩ :=
+      Subtype.ext hz_eq
+    rw [hsub, map_add, (hnone (modeCoeff 0 z)).1, (hnone (centralCoeff z)).2, add_zero,
+      LinearMap.zero_apply]
+  obtain ⟨b, hb⟩ := hex_b
+  let u : ℂ := φ ⟨d 0 b, d_zero_mem_zeroSubalgebra b⟩
+  let w : ℂ := φ ⟨c b, c_mem_zeroSubalgebra b⟩
+  have huw : w / 12 ≠ 0 ∨ (-2 * u - w / 12) ≠ 0 := by
+    rcases hb with hu | hw
+    · by_cases hw0 : w = 0
+      · right; simpa [u, hw0] using hu
+      · left; exact div_ne_zero hw0 (by norm_num)
+    · left; exact div_ne_zero hw (by norm_num)
+  obtain ⟨N₁, hN₁⟩ := exists_nat_cubic_add_linear_ne_zero huw
+  have hN₂_ex : ∃ N₂ : ℕ, ∀ i : ℕ, N₂ ≤ i → α + ((n + (i : ℤ) : ℤ) : ℂ) ≠ 0 := by
+    by_cases hhit : ∃ i₀ : ℕ, α + ((n + (i₀ : ℤ) : ℤ) : ℂ) = 0
+    · obtain ⟨i₀, hi₀⟩ := hhit
+      refine ⟨i₀ + 1, fun i hi h0 ↦ ?_⟩
+      have hcast : ((n + (i : ℤ) : ℤ) : ℂ) = ((n + (i₀ : ℤ) : ℤ) : ℂ) := by
+        have hsub : ((n + (i : ℤ) : ℤ) : ℂ) - ((n + (i₀ : ℤ) : ℤ) : ℂ) = 0 := by
+          have : ((n + (i : ℤ) : ℤ) : ℂ) - ((n + (i₀ : ℤ) : ℤ) : ℂ) =
+              (α + ((n + (i : ℤ) : ℤ) : ℂ)) - (α + ((n + (i₀ : ℤ) : ℤ) : ℂ)) := by ring
+          rw [this, h0, hi₀, sub_self]
+        exact sub_eq_zero.mp hsub
+      have heq : n + (i : ℤ) = n + (i₀ : ℤ) := Int.cast_injective hcast
+      omega
+    · push Not at hhit
+      exact ⟨0, fun i _ ↦ hhit i⟩
+  obtain ⟨N₂, hN₂⟩ := hN₂_ex
+  let N : ℕ := max (max N₁ N₂) 2
+  let x : ℕ → IrreducibleHighestWeight φ := fun i ↦
+    ⁅d (-(i : ℤ)) b, highestWeightVec φ⁆
+  have hx_wt : ∀ i : ℕ,
+      x i ∈ weightSpace B (IrreducibleHighestWeight φ) (phiD0 φ - (i : ℂ)) := fun i ↦ by
+    have h := lie_d_mem_weightSpace (n := -(i : ℤ)) (b := b) (highestWeightVec_mem_weightSpace φ)
+    simpa [sub_eq_add_neg] using h
+  have hx_ne : ∀ i : ℕ, N ≤ i → x i ≠ 0 := fun i hi hx0 ↦ by
+    have hi1 : (0 : ℤ) < (i : ℤ) := by omega
+    have hpos : ⁅d₁ B (i : ℤ), highestWeightVec φ⁆ = 0 := by
+      rw [d₁_def]
+      exact lie_pos_highestWeightVec φ (d_mem_posSubalgebra hi1 (1 : B))
+    have hcalc : ⁅d₁ B (i : ℤ), x i⁆ =
+        ((w / 12) * (i : ℂ) ^ 3 + (-2 * u - w / 12) * (i : ℂ)) • highestWeightVec φ := by
+      dsimp [x]
+      rw [leibniz_lie, hpos, lie_zero, add_zero, lie_d₁_d]
+      simp only [add_neg_cancel, ↓reduceIte, smul_lie, add_lie]
+      have hcc : (algebraMap ℚ ℂ (Virasoro.centralCoeff (i : ℤ))) =
+          ((i : ℂ) ^ 3 - (i : ℂ)) / 12 := by
+        rw [Virasoro.centralCoeff_def]
+        simp only [map_div₀, map_sub, map_pow, map_ofNat, Int.cast_natCast, map_natCast]
+      rw [hcc, lie_d_zero_highestWeightVec, lie_c_highestWeightVec,
+        ← Int.cast_smul_eq_zsmul ℂ, smul_smul, smul_smul, ← add_smul]
+      congr 1
+      change (((-(i : ℤ) - (i : ℤ) : ℤ) : ℂ)) * u + (((i : ℂ) ^ 3 - (i : ℂ)) / 12) * w =
+        (w / 12) * (i : ℂ) ^ 3 + (-2 * u - w / 12) * (i : ℂ)
+      push_cast; ring
+    rw [hx0, lie_zero] at hcalc
+    have hcoeff0 : (w / 12) * (i : ℂ) ^ 3 + (-2 * u - w / 12) * (i : ℂ) = 0 :=
+      smul_left_injective ℂ (highestWeightVec_ne_zero φ) (by simpa using hcalc.symm)
+    exact hN₁ i (le_trans (le_trans (le_max_left N₁ N₂) (le_max_left _ _)) hi) hcoeff0
+  have hv_ne : ∀ i : ℕ, N ≤ i → loopV B α β ψ (n + i) ≠ 0 := fun i hi ↦
+    (loopV_ne_zero_iff α β ψ (n + i)).mpr fun ⟨hα, _⟩ ↦
+      hN₂ i (le_trans (le_trans (le_max_right N₁ N₂) (le_max_left _ _)) hi) hα
+  let W := weightSpace B (TensorIrreducibleModule B φ α β ψ) (phiD0 φ + α + n)
+  let y : ℕ → W := fun k ↦
+    ⟨x (N + k) ⊗ₜ[ℂ] loopV B α β ψ (n + (N + k : ℕ)), by
+      have hwt := tmul_loopV_mem_weightSpace (α := α) (β := β) (ψ := ψ)
+        (k := n + (N + k : ℕ)) (hx_wt (N + k))
+      have heq : phiD0 φ + α + ((n + ((N + k : ℕ) : ℤ) - ((N + k : ℕ) : ℤ) : ℤ) : ℂ) =
+          phiD0 φ + α + n := by
+        push_cast; ring
+      rwa [heq] at hwt⟩
+  have hli : LinearIndependent ℂ y := by
+    rw [linearIndependent_iff']
+    intro s c hc k hk
+    let M : ℕ := s.sup id
+    let z : ℕ → IrreducibleHighestWeight φ := fun i ↦
+      if _ : N ≤ i ∧ i - N ∈ s then c (i - N) • x i else 0
+    have hsum_eq : ∑ i ∈ Finset.range (N + M + 1), z i ⊗ₜ[ℂ] loopV B α β ψ (n + i) = 0 := by
+      have himg : (∑ m ∈ s.image (N + ·), z m ⊗ₜ[ℂ] loopV B α β ψ (n + m)) =
+          ∑ k ∈ s, c k • (x (N + k) ⊗ₜ[ℂ] loopV B α β ψ (n + (N + k : ℕ))) := by
+        rw [Finset.sum_image (fun a _ b _ h ↦ by omega)]
+        refine Finset.sum_congr rfl fun k hk' ↦ ?_
+        simp [z, hk', TensorProduct.smul_tmul']
+      have hsub : (∑ i ∈ Finset.range (N + M + 1), z i ⊗ₜ[ℂ] loopV B α β ψ (n + i)) =
+          ∑ k ∈ s, c k • (x (N + k) ⊗ₜ[ℂ] loopV B α β ψ (n + (N + k : ℕ))) := by
+        rw [← himg]
+        refine (Finset.sum_subset (fun m hm ↦ ?_) (fun i _ hi ↦ ?_)).symm
+        · obtain ⟨k, hk', rfl⟩ := Finset.mem_image.mp hm
+          exact Finset.mem_range.mpr (by
+            have hle : k ≤ M := Finset.le_sup (f := id) hk'
+            omega)
+        · have hnot : ¬(N ≤ i ∧ i - N ∈ s) := fun ⟨hNi, hiN⟩ ↦
+            hi (Finset.mem_image.mpr ⟨i - N, hiN, by omega⟩)
+          simp [z, hnot]
+      have hcoe : (∑ k ∈ s, c k • (x (N + k) ⊗ₜ[ℂ] loopV B α β ψ (n + (N + k : ℕ)))) =
+          ((∑ k ∈ s, c k • y k : W) : TensorIrreducibleModule B φ α β ψ) := by
+        simp [y]
+      rw [hsub, hcoe, hc, Submodule.coe_zero]
+    have hzero := (sum_tmul_loopV_eq_zero_iff (N + M) n z).mp hsum_eq (N + k)
+      (Finset.mem_range.mpr (by
+        have hle : k ≤ M := Finset.le_sup (f := id) hk
+        omega))
+      ((loopV_ne_zero_iff α β ψ (n + (N + k : ℕ))).mp (hv_ne (N + k) (by omega)))
+    have hz_eq : z (N + k) = c k • x (N + k) := by simp [z, hk]
+    rw [hz_eq] at hzero
+    exact smul_left_injective ℂ (hx_ne (N + k) (by omega)) (by simpa using hzero)
+  intro hfin
+  exact Module.Finite.not_linearIndependent_of_infinite y hli
+
 /-- Parameter shift isomorphism `V^φ_{α, β, ψ} ≃ V^φ_{α + m, β, ψ}` as `LoopVirasoro B`-modules. -/
 noncomputable def tensorShiftEquiv (φ : Module.Dual ℂ (zeroSubalgebra B)) (α β : ℂ)
     (ψ : B →ₐ[ℂ] ℂ) (m : ℤ) :
     TensorIrreducibleModule B φ α β ψ ≃ₗ⁅ℂ,LoopVirasoro B⁆
       TensorIrreducibleModule B φ (α + m) β ψ where
   __ := LinearEquiv.lTensor (IrreducibleHighestWeight φ)
-    (loopIrreducible_shiftEquiv α β ψ m).toLinearEquiv
+    (loopIrreducibleShiftEquiv α β ψ m).toLinearEquiv
   map_lie' {z t} := by
     let e := LinearEquiv.lTensor (IrreducibleHighestWeight φ)
-      (loopIrreducible_shiftEquiv α β ψ m).toLinearEquiv
+      (loopIrreducibleShiftEquiv α β ψ m).toLinearEquiv
     change e ⁅z, t⁆ = ⁅z, e t⁆
     refine TensorProduct.inductionOn t (fun x y ↦ ?_) (fun t₁ t₂ h₁ h₂ ↦ by
       rw [lie_add, map_add, map_add, lie_add, h₁, h₂])
     simp only [e, TensorProduct.LieModule.lie_tmul_right, map_add, LinearEquiv.lTensor_tmul]
     congr 1
     exact congrArg (x ⊗ₜ[ℂ] ·)
-      ((loopIrreducible_shiftEquiv α β ψ m).toLieModuleHom.map_lie z y)
+      ((loopIrreducibleShiftEquiv α β ψ m).toLieModuleHom.map_lie z y)
 
 @[simp] theorem tensorShiftEquiv_tmul (φ : Module.Dual ℂ (zeroSubalgebra B)) (α β : ℂ)
     (ψ : B →ₐ[ℂ] ℂ) (m : ℤ) (x : IrreducibleHighestWeight φ) (k : ℤ) :
     tensorShiftEquiv φ α β ψ m (x ⊗ₜ[ℂ] loopV B α β ψ k) =
       x ⊗ₜ[ℂ] loopV B (α + m) β ψ (k - m) := by
-  change x ⊗ₜ[ℂ] loopIrreducible_shiftEquiv α β ψ m (loopV B α β ψ k) = _
+  change x ⊗ₜ[ℂ] loopIrreducibleShiftEquiv α β ψ m (loopV B α β ψ k) = _
   rw [loopIrreducible_shiftEquiv_loopV]
 
 /-- Parameter duality isomorphism `V^φ_{α, 0, ψ} ≃ V^φ_{α, 1, ψ}` as `LoopVirasoro B`-modules. -/
@@ -886,23 +1219,23 @@ noncomputable def tensorZeroEquivOne (φ : Module.Dual ℂ (zeroSubalgebra B)) (
     TensorIrreducibleModule B φ α 0 ψ ≃ₗ⁅ℂ,LoopVirasoro B⁆
       TensorIrreducibleModule B φ α 1 ψ where
   __ := LinearEquiv.lTensor (IrreducibleHighestWeight φ)
-    (loopIrreducible_zeroEquivOne α ψ).toLinearEquiv
+    (loopIrreducibleZeroEquivOne α ψ).toLinearEquiv
   map_lie' {z t} := by
     let e := LinearEquiv.lTensor (IrreducibleHighestWeight φ)
-      (loopIrreducible_zeroEquivOne α ψ).toLinearEquiv
+      (loopIrreducibleZeroEquivOne α ψ).toLinearEquiv
     change e ⁅z, t⁆ = ⁅z, e t⁆
     refine TensorProduct.inductionOn t (fun x y ↦ ?_) (fun t₁ t₂ h₁ h₂ ↦ by
       rw [lie_add, map_add, map_add, lie_add, h₁, h₂])
     simp only [e, TensorProduct.LieModule.lie_tmul_right, map_add, LinearEquiv.lTensor_tmul]
     congr 1
     exact congrArg (x ⊗ₜ[ℂ] ·)
-      ((loopIrreducible_zeroEquivOne α ψ).toLieModuleHom.map_lie z y)
+      ((loopIrreducibleZeroEquivOne α ψ).toLieModuleHom.map_lie z y)
 
 @[simp] theorem tensorZeroEquivOne_tmul (φ : Module.Dual ℂ (zeroSubalgebra B)) (α : ℂ)
     (ψ : B →ₐ[ℂ] ℂ) (x : IrreducibleHighestWeight φ) (k : ℤ) :
     tensorZeroEquivOne φ α ψ (x ⊗ₜ[ℂ] loopV B α 0 ψ k) =
       (α + k) • (x ⊗ₜ[ℂ] loopV B α 1 ψ k) := by
-  change x ⊗ₜ[ℂ] loopIrreducible_zeroEquivOne α ψ (loopV B α 0 ψ k) = _
+  change x ⊗ₜ[ℂ] loopIrreducibleZeroEquivOne α ψ (loopV B α 0 ψ k) = _
   rw [loopIrreducible_zeroEquivOne_loopV, TensorProduct.tmul_smul]
 
 end TensorModule

@@ -1,13 +1,13 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jingbo Liu, "g-invariant on unary Hermitian
-   lattices over imaginary quadratic fields with class number 2 or 3", arXiv:2111.10825,
-   https://arxiv.org/abs/2111.10825, DOI: https://doi.org/10.1016/j.jalgebra.2022.12.007.
-   Original paper copyright (c) 2023 the author(s), licensed under CC BY 4.0
+   lattices over imaginary quadratic fields with class number 2 or 3", arXiv:2111.10825v3,
+   https://arxiv.org/abs/2111.10825v3, DOI: https://doi.org/10.1016/j.jalgebra.2022.12.007.
+   Original paper copyright (c) 2021 Jingbo Liu, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
+   author is implied. See README.md.
 -/
 
 public import Papers.arxiv_2111_10825.Engines
@@ -19,7 +19,7 @@ Rank monotonicity, the general lower bound `g_d(1) ≥ m_d`, verified coordinate
 witness-table checkers, the computable 3-square-exceptional check with universal 3-sum and
 residue-shift dispatching, batch additive-closure non-representability certificates, and complete
 class-number-2 and class-number-3 case-packaging theorems for Jingbo Liu, *g-invariant on unary
-Hermitian lattices over imaginary quadratic fields with class number 2 or 3* (`arXiv:2111.10825`),
+Hermitian lattices over imaginary quadratic fields with class number 2 or 3* (`arXiv:2111.10825v3`),
 proved under standard Lean axioms.
 
 ## Main declarations
@@ -46,8 +46,7 @@ proved under standard Lean axioms.
 
 ## Source correspondence
 
-- `main.tex` (Sections `\label{Sec:Pre}`, `\label{Sec:Cl2}`, and
-  `\label{Sec:Cl3}`).
+- `main.tex` (Sections 2, 3, and 4).
 
 ## Formalization notes
 

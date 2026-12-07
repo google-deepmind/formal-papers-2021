@@ -22,7 +22,7 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 # Generalized Analytic Feynman Integral of PWZ Monomials
 
 This module formalizes Section 5 (`main.tex`, lines 988--1240) of Jae Gil Choi, *Cameron--Storvick
-theorem associated with Gaussian paths on function space* (`arXiv:2104.06542v1`), together with a
+theorem associated with Gaussian paths on function space* (`arXiv:2104.06542v2`), together with a
 non-degenerate domain instantiation verifying joint satisfiability of all standing hypotheses:
 
 * PWZ monomial functionals `pwzMonomial`, `L^p(gbmpMeasure)` integrability (`memLp_pwzMonomial`),
@@ -44,7 +44,7 @@ non-degenerate domain instantiation verifying joint satisfiability of all standi
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2104.06542v1`), Section 5 (lines 988--1240).
+* `main.tex` (`arXiv:2104.06542v2`), Section 5 (lines 988--1240).
 -/
 
 public section

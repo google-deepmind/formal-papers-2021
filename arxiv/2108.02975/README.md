@@ -1,5 +1,7 @@
 # Biquaternion Z Transform (`arXiv:2108.02975v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Wenshan Bi, Zhen-Feng Cai, and Kit Ian Kou, *"Biquaternion Z Transform"* (`arXiv:2108.02975v1`, source file `elsarticle-Z-0130.tex`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Module Map

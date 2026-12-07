@@ -1,5 +1,7 @@
 # Some Geometric Properties of Nonparametric $\mu$-Surfaces in $\mathbb{R}^3$ (`arXiv:2102.08714v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Michael Bildhauer and Martin Fuchs, *"Some geometric properties of nonparametric $\mu$-surfaces in $\mathbb{R}^3$"* (`arXiv:2102.08714v1`), carried out under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution

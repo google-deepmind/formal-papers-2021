@@ -1,5 +1,7 @@
 # Proof of a Conjectural Supercongruence Modulo $p^5$
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record two typographical discrepancies identified in Guo-Shuai Mao and Zhi-Wei Sun, *Proof of a conjectural supercongruence modulo $p^5$* (`arXiv:2109.09877v1`), together with machine-checked Lean 4 counterexamples to the literal printed expressions and formal proofs of the amended formulas.

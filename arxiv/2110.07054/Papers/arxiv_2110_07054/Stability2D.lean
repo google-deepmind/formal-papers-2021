@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: M. Bruna, M. Burger, A. Esposito, S. M.
    Schulz, "Phase Separation in Systems of Interacting Active Brownian Particles",
-   arXiv:2110.07054 (v1), https://arxiv.org/abs/2110.07054. Original paper copyright (c) 2021
+   arXiv:2110.07054 (v4), https://arxiv.org/abs/2110.07054. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 Formalizes the angular Fourier decomposition `f = ρ/(2π) + ⟨p, e(θ)⟩/π + g`, `L²(Υ)`
 Pythagorean identities, exact symmetric quadratic form of `L_i^S`, rescaled angular
 Poincaré–Wirtinger inequality, sharp `L²(Υ)` coercivity below `criticalPe`, and exponential `L²`
-linear stability (Theorem 3.4 `\label{th:stable}`) for `arXiv:2110.07054v1`
+linear stability (Theorem 3.4 `\label{th:stable}`) for `arXiv:2110.07054v4`
 (`p1_arxivF.tex`), under standard Lean axioms. Errata: None.
 
 ## Main declarations

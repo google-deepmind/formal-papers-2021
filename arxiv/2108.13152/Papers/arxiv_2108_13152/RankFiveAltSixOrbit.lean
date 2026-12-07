@@ -30,7 +30,7 @@ This module extends the signed $10$-orbit embedding $\iota : \mathrm{Fin}\,5 \ti
 \hookrightarrow \mathrm{Fin}\,17$ of `exists_signed_orbit_embedding_of_ne_one` to an explicit
 classification of the $A_6 \le \mathrm{SAut}(F_5)$ action for Theorem 3.10 (``,
 `main.tex:223-238`) of Reemon Spector, *"On the Smallest Non-trivial Action of
-$\mathrm{SAut}(F_n)$ for Small $n$"* (`arXiv:2108.13152v1`), proved unconditionally under standard
+$\mathrm{SAut}(F_n)$ for Small $n$"* (`arXiv:2108.13152v2`), proved unconditionally under standard
 Lean axioms:
 
 - **Elimination of $A_6$-orbit sizes $5, 10, 15$**: divisibility by

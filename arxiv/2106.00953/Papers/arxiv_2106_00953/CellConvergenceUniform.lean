@@ -28,7 +28,7 @@ import TauCeti.Topology.Instances.AddCircle.UnitAddTorus
 Establishes uniform-in-$N$ $C^m$ estimates for the discrete cell problem solution
 `discreteCell2D v σ N g` and connects them to the anisotropic space-time Hölder norm
 $\mathbb{C}^{p_1, p_2, \alpha}(\mathbb{T} \times \mathbb{T}^2)$ built on `TauCeti.holderNorm`,
-supporting Section 4.3 (`sec:ConvergenceDiscreteProblem`, Theorem 4.2 `thm:disc-to-cont`) of
+supporting Section 4.3 (`sec:ConvergenceDiscreteProblem`, Theorem 4.6 `thm:disc-to-cont`) of
 `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`):
 
 1. **Uniform-in-`N` $C^m$ estimate (`norm_iteratedFDeriv_discreteCell2D_lift_le`)**: combines
@@ -52,13 +52,16 @@ supporting Section 4.3 (`sec:ConvergenceDiscreteProblem`, Theorem 4.2 `thm:disc-
   `Papers.«arxiv-2106.00953».spaceTimeHolderNorm_le_of_iteratedFDeriv`,
   `Papers.«arxiv-2106.00953».spaceTimeHolderNorm_discreteCell2D_le`
 
-## Source correspondence & errata
+## Source correspondence
 
 * Anisotropic space-time Hölder norm $\mathbb{C}^{p_1,p_2,\alpha}(\mathbb{T} \times \tilde Y)$
   (especially $\mathbb{C}^{2,6,\alpha}_0$) and uniform-in-$\Delta t$ resolvent stability for
-  Theorem 4.2 (`thm:disc-to-cont`) in Section 4.3 of
+  Theorem 4.6 (`thm:disc-to-cont`) in Section 4.3 of
   `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`).
-* Errata: None.
+
+## Formalization notes
+
+None.
 -/
 
 public section

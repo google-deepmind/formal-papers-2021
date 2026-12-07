@@ -65,7 +65,7 @@ namespace Papers.arxiv_2106_09601
 open Bundle CovariantDerivative FiberBundle Manifold Matrix TauCeti TauCeti.Manifold VectorField
 open scoped ContDiff Manifold Matrix Topology
 
-/-! ### 1. Dual short exact sequence and splittings `s, r` (Section 4.2, Eqs. 4.12–4.16) -/
+/-! ### 1. Dual short exact sequence and splittings `s, r` (Section 4.2, Eqs. (4.11)–(4.13)) -/
 section SubbundleSplittings
 variable {E Hm M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace Hm]
   {I : ModelWithCorners ℝ E Hm} [TopologicalSpace M] [ChartedSpace Hm M]
@@ -295,7 +295,7 @@ theorem deformedPairing_cotangentSplittingFiber (g B : Matrix (Fin d) (Fin d) �
 end FiberDualSequence
 end SubbundleSplittings
 
-/-! ### 2. Global tangent-bundle connection with `H`-torsion (Section 4.2, Eqs. 4.17–4.18) -/
+/-! ### 2. Global tangent-bundle connection with `H`-torsion (Section 4.2, Eqs. (4.14)–(4.15)) -/
 section HTwistedTangentConnection
 variable {E Hm M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace Hm]
   {I : ModelWithCorners ℝ E Hm} [TopologicalSpace M] [ChartedSpace Hm M] [IsManifold I ∞ M]
@@ -600,7 +600,7 @@ theorem dorfmanBracket_sCanonicalLift_eq_two_apply_hTwistedConnection
 end FiniteDimTangent
 end HTwistedTangentConnection
 
-/-! ### 3. Contravariant cotangent connection and `R, Q, 𝒴, 𝒳` decomposition (Eqs. 4.19–4.26) -/
+/-! ### 3. Contravariant cotangent connection and `R, Q, 𝒴, 𝒳` decomposition (Eqs. (4.16)–(4.21)) -/
 section ContravariantCotangentConnection
 variable {d : ℕ}
 
@@ -1189,7 +1189,7 @@ theorem contravariantTorsionCoord_swap_first_last
 end ContravariantCotangentConnection
 
 /-! ### 4. Generalized Riemann tensoriality and subbundle curvatures
-(Section 4.3, Eqs. 4.27–4.30) -/
+(Section 4.3, Eqs. (4.22)–(4.24)) -/
 section GeneralizedCurvature
 variable {E Hm M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace Hm]
   {I : ModelWithCorners ℝ E Hm} [TopologicalSpace M] [ChartedSpace Hm M] [IsManifold I ∞ M]
@@ -1203,8 +1203,8 @@ variable {Γ : Type*} [AddCommGroup Γ] [Module ℝ Γ] [Module C^∞⟮I, M; �
 theorem generalizedRiemann_skew (conn : AnchoredConnection anchor)
     (genLie : GeneralizedLieBracket anchor) (U V W : Γ) :
     generalizedRiemann conn genLie U V W = -generalizedRiemann conn genLie V U W := by
-  rw [generalizedRiemann_apply, generalizedRiemann_apply, genLie.skew U V, map_neg,
-    LinearMap.neg_apply]; abel
+  rw [generalizedRiemann_apply conn genLie, generalizedRiemann_apply conn genLie,
+    genLie.skew U V, map_neg, LinearMap.neg_apply]; abel
 
 /-- Unconditional `C^∞(M)`-linearity of `generalizedRiemann` in its second argument. -/
 theorem generalizedRiemann_smul_middle (conn : AnchoredConnection anchor)
@@ -1218,8 +1218,8 @@ theorem generalizedRiemann_smul_middle (conn : AnchoredConnection anchor)
 theorem generalizedRiemann_smul_left (conn : AnchoredConnection anchor)
     (genLie : GeneralizedLieBracket anchor) (f : C^∞⟮I, M; ℝ⟯) (U V W : Γ) :
     generalizedRiemann conn genLie (f • U) V W = f • generalizedRiemann conn genLie U V W := by
-  rw [generalizedRiemann_skew, generalizedRiemann_smul_middle, ← smul_neg,
-    ← generalizedRiemann_skew]
+  rw [generalizedRiemann_skew conn genLie, generalizedRiemann_smul_middle conn genLie, ← smul_neg,
+    ← generalizedRiemann_skew conn genLie]
 
 /-- Exact third-slot function-linearity defect of `generalizedRiemann`. -/
 theorem generalizedRiemann_smul_right_sub (conn : AnchoredConnection anchor)
@@ -1240,7 +1240,8 @@ theorem generalizedRiemann_smul_right_of_anchorDeriv_comm (conn : AnchoredConnec
       anchorDeriv anchor U (anchorDeriv anchor V g) -
         anchorDeriv anchor V (anchorDeriv anchor U g)) (f : C^∞⟮I, M; ℝ⟯) (W : Γ) :
     generalizedRiemann conn genLie U V (f • W) = f • generalizedRiemann conn genLie U V W :=
-  sub_eq_zero.mp (by rw [generalizedRiemann_smul_right_sub, hcomm f, sub_self, zero_smul])
+  sub_eq_zero.mp
+    (by rw [generalizedRiemann_smul_right_sub conn genLie, hcomm f, sub_self, zero_smul])
 
 /-- Third-slot `C^∞(M)`-linearity of `generalizedRiemann` when `ρ(⟦U, V⟧) = [ρ(U), ρ(V)]`. -/
 theorem generalizedRiemann_smul_right_of_anchor_bracket [FiniteDimensional ℝ E]

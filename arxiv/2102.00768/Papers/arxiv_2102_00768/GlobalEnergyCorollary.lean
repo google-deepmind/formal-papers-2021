@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Ali Hamza, Hatem Zaag, "The Blow-Up
-   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v1,
+   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v2,
    https://arxiv.org/abs/2102.00768, DOI: https://doi.org/10.1007/s00205-022-01760-w. Public
    domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
@@ -34,7 +34,7 @@ Specializes `exists_globalSimilarityBounds_of_dissipation` in two ways:
 ## Source correspondence
 
 Formalizes Corollary 3 (`\label{19dec3}`) and the reusable deduction underlying Corollary 4
-(`\label{4dec1}`) in `main.tex` (`arXiv:2102.00768v1`).
+(`\label{4dec1}`) in `main.tex` (`arXiv:2102.00768v2`).
 
 ## Formalization notes
 

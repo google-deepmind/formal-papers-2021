@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Masanari Kimura, Hideitsu Hino,
-   "$\alpha$-Geodesical Skew Divergence", arXiv:2103.17060 (v1),
+   "$\alpha$-Geodesical Skew Divergence", arXiv:2103.17060 (v4),
    https://arxiv.org/abs/2103.17060, DOI: https://doi.org/10.3390/e23050528. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -22,7 +22,7 @@ import Mathlib.MeasureTheory.Measure.Prod
 # Convexity, Strong Convexity, and Sharpness for $\alpha$-Geodesical Skew Divergence
 
 Formalization and sharp repair of `preprint.tex` lines 724–782 (Theorem 3.1) of Kimura and Hino,
-*$\alpha$-Geodesical Skew Divergence*, `arXiv:2103.17060v1`, under standard Lean axioms.
+*$\alpha$-Geodesical Skew Divergence*, `arXiv:2103.17060v4`, under standard Lean axioms.
 `preprint.tex` line 728 treats $r = m_f^{(\alpha,\lambda)}(p, q)$ as independent of $p$, claiming
 $1$-strong convexity w.r.t. total variation for all $\alpha, \lambda$. We prove universal
 convexity ($\alpha \ge -1, \lambda \in [0, 1]$, `alphaGeodesicSkewDiv_convex`), sharp

@@ -1,5 +1,7 @@
 # Interplay Between Instantaneous and Delayed Feedback with Delayed State Dependence
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the analytical bifurcation, stability, and normal-form theory from
 Antony R. Humphries, Bernd Krauskopf, Stefan Ruschel, and Jan Sieber, *Nonlinear effects of
 instantaneous and delayed state dependence in a delayed feedback loop* (`arXiv:2110.01850v3`),

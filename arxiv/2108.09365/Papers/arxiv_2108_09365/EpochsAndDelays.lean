@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
 Title: L-DQN: An Asynchronous Limited-Memory Distributed Quasi-Newton Method
 Authors: Bugra Can, Saeed Soori, Maryam Mehri Dehnavi, Mert Gürbüzbalaban
-Source: arXiv:2108.09365 (arXiv:2108.09365v1), https://arxiv.org/abs/2108.09365
+Source: arXiv:2108.09365 (arXiv:2108.09365v2), https://arxiv.org/abs/2108.09365
 Copyright: Copyright (c) 2021 the author(s)
 License: Creative Commons Attribution 4.0 International (CC BY 4.0)
 License URL: https://creativecommons.org/licenses/by/4.0/
@@ -30,7 +30,7 @@ Formalization of the asynchronous master/worker communication schedule, communic
 `d_i^t`, penultimate double delays `D_i^t`, recursive epoch sequence `{E_m}`, and their interval
 containment, uniform-delay, and average-delay bounds from Section 2.2 of Bugra Can, Saeed Soori,
 Maryam Mehri Dehnavi, and Mert Gürbüzbalaban, *L-DQN: An Asynchronous Limited-Memory Distributed
-Quasi-Newton Method* (`arXiv:2108.09365v1`, `LDQN.tex`).
+Quasi-Newton Method* (`arXiv:2108.09365v2`, `LDQN.tex`).
 
 ## Main declarations
 
@@ -90,7 +90,7 @@ Quasi-Newton Method* (`arXiv:2108.09365v1`, `LDQN.tex`).
 
 ## Source correspondence
 
-Anchored to `LDQN.tex` (`arXiv:2108.09365v1`, Section 2.2):
+Anchored to `LDQN.tex` (`arXiv:2108.09365v2`, Section 2.2):
 
 - `LDQN.tex:94, 96`: communication delays `delay` (`d_i^t`), penultimate double delays
   `doubleDelay` (`D_i^t`), and historical communication timestamps `lastComm` (`T_i(t)`) and
@@ -108,7 +108,7 @@ Anchored to `LDQN.tex` (`arXiv:2108.09365v1`, Section 2.2):
 
 ## Formalization Notes
 
-In `arXiv:2108.09365v1` (`LDQN.tex:240`), the average-delay lower bound
+In `arXiv:2108.09365v2` (`LDQN.tex:240`), the average-delay lower bound
 `(n - 1) / 2 ≤ avgDelay comm t` holds once at least `n - 1` workers have communicated at positive
 steps (`1 ≤ lastComm comm i t`, in particular for all `t ≥ epoch comm 2` when at most one worker
 communicates per positive step), whereas at `t = 0` one has `avgDelay comm 0 = 0 < (n - 1) / 2`

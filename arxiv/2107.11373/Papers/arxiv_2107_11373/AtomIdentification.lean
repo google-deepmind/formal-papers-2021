@@ -6,7 +6,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhenan Fan, Huang Fang, Michael P.
-   Friedlander, "Cardinality-constrained structured data-fitting problems", arXiv:2107.11373v1
+   Friedlander, "Cardinality-constrained structured data-fitting problems", arXiv:2107.11373v2
    (2021-07-23), https://arxiv.org/abs/2107.11373. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -52,7 +52,7 @@ convex relaxations `(P₁)`–`(D₁)`, `(P₂)`–`(D₂)`, and `(P₃)`–`(D�
 
 ## Source correspondence
 
-Read against `main.tex` (`arXiv:2107.11373v1`):
+Read against `main.tex` (`arXiv:2107.11373v2`):
 * Appendix B, Lemma 18:
   `Papers.arxiv_2107_11373.strongConvexOn_fenchelConjugate_of_hasLipschitzGrad`.
 * Section 5, Theorem 4 (`\label{thm:opt_supp_id}`, `\eqref{eq:1exact}`):
@@ -69,7 +69,7 @@ Read against `main.tex` (`arXiv:2107.11373v1`):
 
 ## Formalization Notes
 
-* In `arXiv:2107.11373v1`, the statement of `\label{thm:p1}` holds unconditionally
+* In `arXiv:2107.11373v2`, the statement of `\label{thm:p1}` holds unconditionally
   (`Papers.arxiv_2107_11373.subset_approxExposedAtoms_epsTol₁`) because `\suppa(0) = \emptyset`.
   However, the intermediate claims in the Appendix B proof (`main.tex:952, 959`) that
   `\sigma\As(M^* y_1^*) = \lambda` and `\Escr\As(M^* y_1^*) \subseteq \Escr\As(M^* y_1, \epsilon_1)`

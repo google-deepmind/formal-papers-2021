@@ -1,5 +1,7 @@
 # New copulas and their applications to symmetrizations of bivariate copulas
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, propositions, theorems, examples, and remarks in Mohamed El Maazouz and Ahmed Sani, *New copulas and their applications to symmetrizations of bivariate copulas* ([arXiv:2106.14240v1](https://arxiv.org/abs/2106.14240v1), submitted June 27, 2021).
 
 ## Formalization Notes

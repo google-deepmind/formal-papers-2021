@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tiandong Wang, Panpan Zhang, "Directed
    Hybrid Random Networks Mixing Preferential Attachment with Uniform Attachment Mechanisms",
-   arXiv:2101.04611 (v1), https://arxiv.org/abs/2101.04611. Public domain dedication under CC0
+   arXiv:2101.04611 (v2), https://arxiv.org/abs/2101.04611. Public domain dedication under CC0
    1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -63,12 +63,12 @@ under standard Lean axioms.
 
 ## Source correspondence
 
-* Section 3.2 (Equations (6)–(7) and Theorem 2) in `HRN-arxiv.tex` (`arXiv:2101.04611v1`).
+* Section 3.2 (Equations (6)–(7) and Theorem 2) in `HRN-arxiv.tex` (`arXiv:2101.04611v2`).
 * Appendix B (Equations (1)–(3) of Appendix B).
 
 ## Source discrepancies
 
-* In `HRN-arxiv.tex` (`arXiv:2101.04611v1`), Section 3.2, Equations (6)–(7) (lines 410–429) state
+* In `HRN-arxiv.tex` (`arXiv:2101.04611v2`), Section 3.2, Equations (6)–(7) (lines 410–429) state
   that $M_{n+1}^{\mathrm{in}}$ and $M_{n+1}^{\mathrm{out}}$ are sub-martingales with respect to
   the unshifted filtration $(\mathcal{F}_n)_{n \ge 0}$. Since both processes depend on network
   states at times $S_i + k$ starting from the vertex-creation stopping time

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: M. Bruna, M. Burger, A. Esposito, S. M.
    Schulz, "Phase Separation in Systems of Interacting Active Brownian Particles",
-   arXiv:2110.07054 (v1), https://arxiv.org/abs/2110.07054. Original paper copyright (c) 2021
+   arXiv:2110.07054 (v4), https://arxiv.org/abs/2110.07054. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -24,7 +24,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 
 This module evaluates the inner-expansion contact-surface integral on the unit collision circle
 `‖x̃‖ = 1` and identifies the resulting macroscopic equation with `unrescaledModel3RHS` for *Phase
-Separation in Systems of Interacting Active Brownian Particles* (`arXiv:2110.07054v1`), verified
+Separation in Systems of Interacting Active Brownian Particles* (`arXiv:2110.07054v4`), verified
 under standard Lean axioms.
 
 ## Main declarations
@@ -40,7 +40,7 @@ under standard Lean axioms.
 
 ## Source correspondence
 
-* `p1_arxivF.tex` (`arXiv:2110.07054v1`, Section 2.3):
+* `p1_arxivF.tex` (`arXiv:2110.07054v4`, Section 2.3):
   `\label{integral_hs}`, and `\label{model42}`.
 
 ## Formalization Notes

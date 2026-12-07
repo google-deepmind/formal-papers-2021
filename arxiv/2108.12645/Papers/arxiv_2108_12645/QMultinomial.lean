@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tobias Ekholm, Piotr Kucharski, Pietro
-   Longhi, "Knot homologies and generalized quiver partition functions", arXiv:2108.12645 (v1),
+   Longhi, "Knot homologies and generalized quiver partition functions", arXiv:2108.12645 (v2),
    https://arxiv.org/abs/2108.12645. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -46,7 +46,7 @@ inductive derivation of the noncommutative $q$-multinomial identity.
 
 Formalizes Section 4.3.1 (`eq:Z-commutator`, `eq:Pr-sum`, `eq:q-multinomial-def`, `eq:Pr-power`),
 Section 4.3.2 (`eq:Z-recursion`), Section 5.2 (positivity and `r = 2` expansion), and Appendix A
-(`app:q-multinomial-proof`) of `arXiv:2108.12645v1`, under standard Lean axioms.
+(`app:q-multinomial-proof`) of `arXiv:2108.12645v2`, under standard Lean axioms.
 
 ## Formalization Notes
 

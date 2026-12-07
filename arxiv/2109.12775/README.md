@@ -1,5 +1,7 @@
 # Birkhoff-James Orthogonality in Complex Banach Spaces and Bhatia-Šemrl Theorem Revisited (`arXiv:2109.12775`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Saikat Roy, Satya Bagchi, and Debmalya Sain, *Birkhoff-James orthogonality in complex Banach spaces and Bhatia-Šemrl Theorem revisited* (`arXiv:2109.12775`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Scope & Mathematical Content

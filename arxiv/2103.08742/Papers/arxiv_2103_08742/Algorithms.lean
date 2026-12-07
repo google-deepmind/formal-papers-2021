@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Carter, Charles Johnson, "The
-   Complexity of Checking Partial Total Positivity", arXiv:2103.08742 (v1),
+   Complexity of Checking Partial Total Positivity", arXiv:2103.08742 (v2),
    https://arxiv.org/abs/2103.08742. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Tactic.Linarith
 # Section 4: Algorithms for Checking Partial Total Positivity
 
 Formalizes Section 4 (*Algorithms for Checking Partial TP*) of Daniel Carter and Charles Johnson,
-*The Complexity of Checking Partial Total Positivity* (`arXiv:2103.08742v1`, lines 106–143):
+*The Complexity of Checking Partial Total Positivity* (`arXiv:2103.08742v2`, lines 106–143):
 
 1. **Row deletion $M_i$, column deletion $M^j$, and order-embedding factorization**:
    `deleteRow M i`, `deleteCol M j`, `factorOrderEmb`, `factorAvoidingOrderEmb`, and
@@ -232,7 +232,7 @@ theorem avoid_row_or_col_of_isSpecifiedSubmatrix {k k' : ℕ}
   rcases hnot with ⟨⟨a, ha⟩, ⟨b, hb⟩⟩
   have hs := hspec a b; rw [ha, hb, hunspec] at hs; contradiction
 
-/-- **General Hereditary Row/Column Deletion Theorem** (`arXiv:2103.08742v1`, Section 4, line 128):
+/-- **General Hereditary Row/Column Deletion Theorem** (`arXiv:2103.08742v2`, Section 4, line 128):
 If `M i j = none`, then `M` satisfies `IsPartialProperty P` if and only if both `deleteRow M i`
 ($M_i$) and `deleteCol M j` ($M^j$) satisfy `IsPartialProperty P`. -/
 theorem isPartialProperty_iff_deleteRow_and_deleteCol [Zero R]
@@ -336,7 +336,7 @@ theorem isPartialTP_iff_isPartialHereditaryProperty [CommRing R] [PartialOrder R
     simpa [minor_def, specifiedMinor_def] using
       htp hk (OrderIso.refl (Fin k)).toOrderEmbedding (OrderIso.refl (Fin k)).toOrderEmbedding
 
-/-- **Theorem 2** (`arXiv:2103.08742v1`, Section 4, lines 113–118):
+/-- **Theorem 2** (`arXiv:2103.08742v2`, Section 4, lines 113–118):
 If a partial matrix `M` has an unspecified entry at the `(i, j)` position (`M i j = none`), then
 `M` is partial TP if and only if the two partial matrices `deleteRow M i` ($M_i$) and
 `deleteCol M j` ($M^j$) are partial TP. -/
@@ -346,7 +346,7 @@ theorem isPartialTP_iff_deleteRow_and_deleteCol [CommRing R] [PartialOrder R]
     IsPartialTP M ↔ IsPartialTP (deleteRow M i) ∧ IsPartialTP (deleteCol M j) :=
   isPartialProperty_iff_deleteRow_and_deleteCol (fun _ A ↦ 0 < A.det) hunspec
 
-/-- **Partial TN Row/Column Deletion Theorem** (`arXiv:2103.08742v1`, Section 4, line 128):
+/-- **Partial TN Row/Column Deletion Theorem** (`arXiv:2103.08742v2`, Section 4, line 128):
 If `M i j = none`, then `M` is partial TN if and only if both `deleteRow M i` and `deleteCol M j`
 are partial TN. -/
 theorem isPartialTN_iff_deleteRow_and_deleteCol [CommRing R] [PartialOrder R]
@@ -355,7 +355,7 @@ theorem isPartialTN_iff_deleteRow_and_deleteCol [CommRing R] [PartialOrder R]
     IsPartialTN M ↔ IsPartialTN (deleteRow M i) ∧ IsPartialTN (deleteCol M j) :=
   isPartialProperty_iff_deleteRow_and_deleteCol (fun _ A ↦ 0 ≤ A.det) hunspec
 
-/-- **Partial SSR Row/Column Deletion Theorem** (`arXiv:2103.08742v1`, Section 4, line 128):
+/-- **Partial SSR Row/Column Deletion Theorem** (`arXiv:2103.08742v2`, Section 4, line 128):
 For any sign signature `e : ℕ → ℤ`, if `M i j = none`, then `M` is partial SSR with signature `e`
 if and only if both `deleteRow M i` and `deleteCol M j` are partial SSR with signature `e`. -/
 theorem isPartialSSR_iff_deleteRow_and_deleteCol [CommRing R] [PartialOrder R]
@@ -364,7 +364,7 @@ theorem isPartialSSR_iff_deleteRow_and_deleteCol [CommRing R] [PartialOrder R]
     IsPartialSSR e M ↔ IsPartialSSR e (deleteRow M i) ∧ IsPartialSSR e (deleteCol M j) :=
   isPartialProperty_iff_deleteRow_and_deleteCol (fun k A ↦ 0 < (e k : R) * A.det) hunspec
 
-/-- **Partial WSR Row/Column Deletion Theorem** (`arXiv:2103.08742v1`, Section 4, line 128):
+/-- **Partial WSR Row/Column Deletion Theorem** (`arXiv:2103.08742v2`, Section 4, line 128):
 For any sign signature `e : ℕ → ℤ`, if `M i j = none`, then `M` is partial WSR with signature `e`
 if and only if both `deleteRow M i` and `deleteCol M j` are partial WSR with signature `e`. -/
 theorem isPartialWSR_iff_deleteRow_and_deleteCol [CommRing R] [PartialOrder R]
@@ -401,7 +401,7 @@ theorem deleteCol_eq_toPartialMatrix_of_unique_unspecified [Zero R]
   have hs := hother a (j.succAbove b) (fun h ↦ Fin.succAbove_ne j b (Prod.mk.inj h).2)
   rcases hM : M a (j.succAbove b) with _ | x <;> simp_all [extractDeletedCol, deleteCol]
 
-/-- **Single-Unspecified-Entry Partial TP Criterion** (`arXiv:2103.08742v1`, Section 4,
+/-- **Single-Unspecified-Entry Partial TP Criterion** (`arXiv:2103.08742v2`, Section 4,
 lines 109–110): If `M` has a unique unspecified entry at `(i, j)`, then `M` is partial TP if and
 only if the two conventional matrices `extractDeletedRow M i` ($M_i$) and
 `extractDeletedCol M j` ($M^j$) are totally positive. -/
@@ -515,7 +515,7 @@ theorem maxLeafSubproblems_deleteRow_add_deleteCol_le
   have h2 := numUnspecified_deleteCol_add_one_le hunspec
   exact maxLeafSubproblems_split_le (by omega) (by omega)
 
-/-- **Logarithmic Unspecified-Entry Polynomial Subproblem Bound** (`arXiv:2103.08742v1`, Section 4,
+/-- **Logarithmic Unspecified-Entry Polynomial Subproblem Bound** (`arXiv:2103.08742v2`, Section 4,
 line 126): If $x \le c \lfloor \log_2 n \rfloor$ with $1 \le n$, then $2^x \le n^c$ and
 $2^x n^3 \le n^{c + 3}$. -/
 theorem two_pow_le_pow_of_le_mul_log {x c n : ℕ} (hn : 1 ≤ n) (hx : x ≤ c * Nat.log 2 n) :
@@ -560,7 +560,7 @@ theorem card_specifiedMinorSubsetsOfOrder_le (M : PartialMatrix m n R) (k : ℕ)
       rw [Finset.card_product, Finset.card_powersetCard, Finset.card_powersetCard,
         Finset.card_fin, Finset.card_fin]
 
-/-- **Chu–Vandermonde Minor-Count Identity** (`arXiv:2103.08742v1`, Section 4, line 126):
+/-- **Chu–Vandermonde Minor-Count Identity** (`arXiv:2103.08742v2`, Section 4, line 126):
 $\sum_{k=1}^{\min(m,n)} \binom{m}{k}\binom{n}{k} = \binom{m+n}{n} - 1$. -/
 theorem sum_choose_mul_choose_Icc_min (m n : ℕ) :
     ∑ k ∈ Finset.Icc 1 (min m n), m.choose k * n.choose k = (m + n).choose n - 1 := by
@@ -585,7 +585,7 @@ theorem sum_choose_mul_choose_Icc_min (m n : ℕ) :
   rw [hsplit, Nat.choose_zero_right, Nat.choose_zero_right, mul_one] at hvan; omega
 
 /-- The total number of specified square minors of `M` across all orders $1 \le k \le \min(m, n)$ is
-at most $\binom{m+n}{n} - 1 \le 2^{m+n}$ (`arXiv:2103.08742v1`, Section 4, line 126). -/
+at most $\binom{m+n}{n} - 1 \le 2^{m+n}$ (`arXiv:2103.08742v2`, Section 4, line 126). -/
 theorem sum_card_specifiedMinorSubsetsOfOrder_le (M : PartialMatrix m n R) :
     ∑ k ∈ Finset.Icc 1 (min m n), #(specifiedMinorSubsetsOfOrder M k) ≤ (m + n).choose n - 1 := by
   rw [← sum_choose_mul_choose_Icc_min m n]
@@ -604,7 +604,7 @@ section MaximalBicliquesAndTheorem3
 variable {m n : ℕ} {R : Type*}
 
 /-- A biclique `(I, J)` of a bipartite graph `G : BipartiteGraph m n` is a *maximal biclique* if it
-is not a proper subgraph of any larger biclique `(I', J')` of `G` (`arXiv:2103.08742v1`, Section 4,
+is not a proper subgraph of any larger biclique `(I', J')` of `G` (`arXiv:2103.08742v2`, Section 4,
 line 130). -/
 def IsMaximalBiclique (G : BipartiteGraph m n) (I : Finset (Fin m)) (J : Finset (Fin n)) : Prop :=
   IsBiclique G I J ∧
@@ -681,7 +681,7 @@ theorem factorThroughFinset_trans {k : ℕ} (I : Finset (Fin m)) (r : Fin k ↪o
     (factorThroughFinset I r hr).trans (I.orderEmbOfFin rfl) = r :=
   factorOrderEmb_trans (I.orderEmbOfFin rfl) r _
 
-/-- **Theorem 3** (`arXiv:2103.08742v1`, Section 4, lines 132–138):
+/-- **Theorem 3** (`arXiv:2103.08742v2`, Section 4, lines 132–138):
 Let $G = \mathrm{patternGraph}\;M$ be the bipartite graph corresponding to a partial matrix $M$.
 Then $M$ is partial TP if and only if each of the submatrices `bicliqueSubmatrix M I J`
 corresponding to the maximal bicliques `(I, J)` of $G$ is totally positive. -/
@@ -771,7 +771,7 @@ theorem isBiclique_deleteRight_iff (G : BipartiteGraph m (n + 1)) (j : Fin (n + 
 
 /-- If vertices `i` and `j` do not have an edge in `G` (`G i j = false`), then every maximal
 biclique `(I, J)` of `G` projects to a maximal biclique of `deleteLeft G i` ($G - a_i$) or
-`deleteRight G j` ($G - b_j$) (`arXiv:2103.08742v1`, Section 4, line 142). -/
+`deleteRight G j` ($G - b_j$) (`arXiv:2103.08742v2`, Section 4, line 142). -/
 theorem isMaximalBiclique_deleteLeft_or_deleteRight_of_isMaximalBiclique
     {G : BipartiteGraph (m + 1) (n + 1)} {i : Fin (m + 1)} {j : Fin (n + 1)}
     (hnoedge : G i j = false) {I : Finset (Fin (m + 1))} {J : Finset (Fin (n + 1))}
@@ -816,7 +816,7 @@ theorem exists_isMaximalBiclique_superset_of_deleteRight
   exists_isMaximalBiclique_superset ((isBiclique_deleteRight_iff G j I J₀).mp hmax.1)
 
 /-- **Recovery of Theorem 2 from Theorem 3 via Maximal Biclique Decomposition**
-(`arXiv:2103.08742v1`, Section 4, line 142). -/
+(`arXiv:2103.08742v2`, Section 4, line 142). -/
 theorem forall_isMaximalBiclique_isTotallyPositive_iff_deleteRow_and_deleteCol
     [CommRing R] [PartialOrder R]
     {M : PartialMatrix (m + 1) (n + 1) R} {i : Fin (m + 1)} {j : Fin (n + 1)}
@@ -832,7 +832,7 @@ theorem forall_isMaximalBiclique_isTotallyPositive_iff_deleteRow_and_deleteCol
     ← patternGraph_deleteCol, ← isPartialTP_iff_forall_isMaximalBiclique (deleteCol M j),
     isPartialTP_iff_deleteRow_and_deleteCol hunspec]
 
-/-- Concrete $3 \times 2$ bipartite graph counterexample (`arXiv:2103.08742v1`, Section 4,
+/-- Concrete $3 \times 2$ bipartite graph counterexample (`arXiv:2103.08742v2`, Section 4,
 line 142) with no isolated vertices and non-edge $(a_0, b_0)$:
 `G = [[0, 1], [0, 1], [1, 0]]`. -/
 def maxBicliqueUnionCounterexample : BipartiteGraph 3 2 :=
@@ -888,7 +888,7 @@ theorem inDeletedMaximalBicliqueUnion_iff (G : BipartiteGraph (m + 1) (n + 1))
         (∃ J₀, liftSuccAbove j J₀ = J ∧ IsMaximalBiclique (deleteRight G j) I J₀) :=
   Iff.rfl
 
-/-- **Sharp Maximal-Biclique Decomposition** (`arXiv:2103.08742v1`, Section 4, line 142):
+/-- **Sharp Maximal-Biclique Decomposition** (`arXiv:2103.08742v2`, Section 4, line 142):
 When `G i j = false`, the maximal bicliques of `G` coincide precisely with the inclusion-maximal
 elements of the union of lifted maximal bicliques of `G - a_i` and `G - b_j`. -/
 theorem isMaximalBiclique_iff_maximal_in_deletedUnion

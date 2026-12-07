@@ -64,7 +64,7 @@ Corresponds to `main.tex` lines 145–158 (Section II.E).
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -79,7 +79,8 @@ def sampleVariance {T : ℕ} (y : Fin T → ℝ) : ℝ :=
   (T : ℝ)⁻¹ * ∑ t : Fin T, (y t - TauCeti.finiteMean ℝ y) ^ 2
 
 theorem sampleVariance_def {T : ℕ} (y : Fin T → ℝ) :
-    sampleVariance y = (T : ℝ)⁻¹ * ∑ t : Fin T, (y t - TauCeti.finiteMean ℝ y) ^ 2 := rfl
+    sampleVariance y = (T : ℝ)⁻¹ * ∑ t : Fin T, (y t - TauCeti.finiteMean ℝ y) ^ 2 := by
+  rw [sampleVariance]
 
 theorem sampleVariance_nonneg {T : ℕ} (y : Fin T → ℝ) : 0 ≤ sampleVariance y := by
   rw [sampleVariance_def]

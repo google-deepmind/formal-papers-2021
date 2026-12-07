@@ -27,7 +27,7 @@ regime `|A| ≤ k^(13/9)` (for `10^72 ≤ k`) for `arXiv:2105.03706v2`.
 
 ## Main declarations
 
-All declarations below live in `Papers.«arxiv-2105.03706»`:
+All declarations below live in `Papers.arxiv_2105_03706`:
 
 * `pow_div_three_le_factorial`: `(r / 3) ^ r ≤ r!`.
 * `pow_div_exp_le_factorial`: `(N / exp 1) ^ N ≤ N!`.

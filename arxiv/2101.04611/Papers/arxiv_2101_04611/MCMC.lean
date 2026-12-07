@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tiandong Wang, Panpan Zhang, "Directed
    Hybrid Random Networks Mixing Preferential Attachment with Uniform Attachment Mechanisms",
-   arXiv:2101.04611 (v1), https://arxiv.org/abs/2101.04611. Public domain dedication under CC0
+   arXiv:2101.04611 (v2), https://arxiv.org/abs/2101.04611. Public domain dedication under CC0
    1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes Section 4.2 (three-scenario Metropolis–Hastings MCMC algorithm, random-walk
 proposal symmetry, detailed balance, and stationary posterior distribution) and the five-scenario
-real-data Section 6 extension (`HRNParams5`) of Wang and Zhang (`arXiv:2101.04611v1`) under
+real-data Section 6 extension (`HRNParams5`) of Wang and Zhang (`arXiv:2101.04611v2`) under
 standard Lean axioms, bridging to `PaperLib.Probability.MonteCarlo.MetropolisHastings`.
 
 ## Main declarations
@@ -91,11 +91,11 @@ standard Lean axioms, bridging to `PaperLib.Probability.MonteCarlo.MetropolisHas
 * Section 4.2 (Metropolis–Hastings MCMC algorithm, symmetric random-walk proposals, auxiliary
   uniform sampling, and stationary posterior distribution, lines 794–863) and Section 6
   (five-scenario real-data HRN extension, lines 1149–1304) in
-  `HRN-arxiv.tex` (`arXiv:2101.04611v1`).
+  `HRN-arxiv.tex` (`arXiv:2101.04611v2`).
 
 ## Source discrepancies
 
-* In `HRN-arxiv.tex` (`arXiv:2101.04611v1`), Section 4.2 (lines 808–809 and 824–828) states that
+* In `HRN-arxiv.tex` (`arXiv:2101.04611v2`), Section 4.2 (lines 808–809 and 824–828) states that
   the likelihood $L(\bm{\theta} \mid \mathbf{E})$ is the posterior distribution and writes the
   general Metropolis–Hastings acceptance rate with an inverted proposal ratio
   $Q(\bm{\theta}^{\mathrm{prop}} \mid \bm{\theta}^{(t)}) /

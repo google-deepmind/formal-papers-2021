@@ -1,5 +1,7 @@
 # Bandwidth Allocation and Service Differentiation in D2D Wireless Networks
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of François Baccelli and Sanket S. Kalamkar, *Bandwidth Allocation and Service Differentiation in D2D Wireless Networks* (`arXiv:2108.11472v1`, `Bandwidth_part_infocom_2020_Camera_Ready6.tex`).
 
 ## Module Map

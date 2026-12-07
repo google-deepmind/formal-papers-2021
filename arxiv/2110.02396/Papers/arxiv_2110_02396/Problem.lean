@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nathaniel Tucker, Mahnoosh Alizadeh, "An
-   Online Scheduling Algorithm for a Community Energy Storage System", arXiv:2110.02396 (v1),
+   Online Scheduling Algorithm for a Community Energy Storage System", arXiv:2110.02396 (v3),
    https://arxiv.org/abs/2110.02396. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 Operational box-indicator cost functions, Fenchel conjugates (both restricted to nonnegative primal
 domain and unrestricted), weak Fenchel duality for the offline integer and relaxed primal programs,
 KKT best-response dual utilities, complementary slackness, and a concrete multi-slot optimality
-witness for `arXiv:2110.02396v1` ("An Online Scheduling Algorithm for a Community Energy Storage
+witness for `arXiv:2110.02396v3` ("An Online Scheduling Algorithm for a Community Energy Storage
 System" by Nathaniel Tucker and Mahnoosh Alizadeh).
 
 ## Main declarations
@@ -46,7 +46,7 @@ System" by Nathaniel Tucker and Mahnoosh Alizadeh).
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2110.02396v1`):
+Corresponds to `main.tex` (`arXiv:2110.02396v3`):
 
 - Section 2.3 and Appendix operational costs: `energyCost`,
   `chargeCost`, `dischargeCost` as zero-infinity box indicator functions.

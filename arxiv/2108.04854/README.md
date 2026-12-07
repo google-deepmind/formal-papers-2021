@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2108.04854`
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Three statement-level discrepancies were found in `main.tex` (`arXiv:2108.04854`) during formalization. Each is established below via a compiling genuine-carrier counterexample satisfying all standing assumptions of the paper, followed by the sharp amended theorem proved under standard Lean axioms.
@@ -34,7 +36,7 @@ Three statement-level discrepancies were found in `main.tex` (`arXiv:2108.04854`
 - **Title**: *Estimating a distribution function for discrete data subject to random truncation with an application to structured finance* (source manuscript title: *Estimating a discrete distribution subject to random left-truncation with an application to structured finance*)
 - **Author(s)**: Jackson P. Lautier, Vladimir Pozdnyakov, Jun Yan
 - **Copyright**: Copyright © 2021 Jackson P. Lautier, Vladimir Pozdnyakov, Jun Yan (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.04854 (`arXiv:2108.04854`); DOI: https://doi.org/10.1016/j.ecosta.2023.05.005; Elsevier Mathematics Journals (Rank #180)
+- **Source**: https://arxiv.org/abs/2108.04854 (`arXiv:2108.04854v2`); DOI: https://doi.org/10.1016/j.ecosta.2023.05.005; Elsevier Mathematics Journals (Rank #180)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

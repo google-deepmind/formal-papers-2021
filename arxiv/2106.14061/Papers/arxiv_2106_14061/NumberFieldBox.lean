@@ -13,7 +13,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Brian D. Sittinger and Vickie V. Chen,
-"The Density of Tuples Restricted by Relatively r-Prime Conditions", arXiv:2106.14061 (v1),
+"The Density of Tuples Restricted by Relatively r-Prime Conditions", arXiv:2106.14061 (v2),
 https://arxiv.org/abs/2106.14061. Original paper copyright (c) 2021 Brian D. Sittinger and
 Vickie V. Chen, licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
@@ -37,7 +37,7 @@ import Mathlib.RingTheory.Ideal.Quotient.Operations
 
 This module formalizes the finite box counting, Chinese remainder projections, and ideal-in-box
 lattice bounds of Section 2 of Brian D. Sittinger and Vickie V. Chen, *The Density of Tuples
-Restricted by Relatively `r`-Prime Conditions* (`arXiv:2106.14061v1`):
+Restricted by Relatively `r`-Prime Conditions* (`arXiv:2106.14061v2`):
 
 1. **Integral-basis boxes**: `integralBox` ($\mathcal{O}_{\mathcal{B}}[M]$) and `tupleBox`
    ($\mathcal{O}_{\mathcal{B}}[M]^m$), with exact cardinalities `(2 * M) ^ n` and
@@ -66,7 +66,7 @@ Restricted by Relatively `r`-Prime Conditions* (`arXiv:2106.14061v1`):
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2106.14061v1`), Section 2:
+- `main.tex` (`arXiv:2106.14061v2`), Section 2:
   - Box definitions (`main.tex` lines 108–110): `integralBox`, `tupleBox`.
   - Set `E_S` and Lemma 2.2 (`main.tex` lines 123–137): `relRPrimeOverSet`, `piProj`,
     `relRPrimeOverSet_eq_preimage_piProj`.
@@ -77,7 +77,7 @@ Restricted by Relatively `r`-Prime Conditions* (`arXiv:2106.14061v1`):
 
 ## Formalization Notes
 
-- In `arXiv:2106.14061v1`, Proposition 2.3 (`main.tex` line 141, echoed in lines 176 and 183)
+- In `arXiv:2106.14061v2`, Proposition 2.3 (`main.tex` line 141, echoed in lines 176 and 183)
   places $p^{rm(n - D_p)}$ inside the inner product over $\mathfrak{p} \mid \langle p \rangle$
   (contradicting line 156, which places $\prod_{p \in S} p^{rm(n - D_p)}$ outside) and includes a
   spurious $\mathfrak{N}(\mathfrak{p}^r)^k$ factor inside $|A_k^{(\mathfrak{p})}|$ (`main.tex`

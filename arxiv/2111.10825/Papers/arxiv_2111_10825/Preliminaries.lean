@@ -1,13 +1,13 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jingbo Liu, "g-invariant on unary Hermitian
-   lattices over imaginary quadratic fields with class number 2 or 3", arXiv:2111.10825,
-   https://arxiv.org/abs/2111.10825, DOI: https://doi.org/10.1016/j.jalgebra.2022.12.007.
-   Original paper copyright (c) 2023 the author(s), licensed under CC BY 4.0
+   lattices over imaginary quadratic fields with class number 2 or 3", arXiv:2111.10825v3,
+   https://arxiv.org/abs/2111.10825v3, DOI: https://doi.org/10.1016/j.jalgebra.2022.12.007.
+   Original paper copyright (c) 2021 Jingbo Liu, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
+   author is implied. See README.md.
 -/
 
 public import Papers.arxiv_2111_10825.Unary
@@ -20,23 +20,23 @@ import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.ClassGroup
 /-!
 # Preliminary Lemmas and Ideal-Class Engines
 
-Section 2 (`\label{Lem1}`, `\label{Lem2}`, `\label{Lem3}`), Section 4 (`\label{Lem4}`), and
+Section 2 (Lemmas 2.1, 2.2, 2.3), Section 4 (Lemma 4.1), and
 ideal-class exhaustion engines for Jingbo Liu, *g-invariant on unary Hermitian lattices over
-imaginary quadratic fields with class number 2 or 3* (`arXiv:2111.10825`), proved in Lean with
+imaginary quadratic fields with class number 2 or 3* (`arXiv:2111.10825v3`), proved in Lean with
 standard axioms:
 
-- **Lemma 2.1 (`\label{Lem1}`)**: coordinate divisibility conditions **(1.1)** (`d % 4 ≠ 3`) and
+- **Lemma 2.1**: coordinate divisibility conditions **(1.1)** (`d % 4 ≠ 3`) and
   **(1.2)** (`d % 4 = 3`) for any representation `σ : L^r → I_m` of `L^r = 𝔘 v^r` with
   `𝔘 = (k, s + t ω_d)`, together with the exact biconditional
   `Papers.arxiv_2111_10825.isRepresentedBy_modelUnaryLattice_orthonormal_iff`.
-- **Lemma 2.2 (`\label{Lem2}`)**: the minimal universal norm sum count
+- **Lemma 2.2**: the minimal universal norm sum count
   `Papers.arxiv_2111_10825.minUniversalNormCount` (`m_d`) on `quadNormInt d` and on free unary
   lattices `L_1^r`, proving **(2.1)** (`d ∈ {1, 2, 3, 7, 11} → m_d = 2`), **(2.2)**
   (`d % 4 ≠ 3`: `5 ≤ d ≤ 7 → m_d = 3` and `8 ≤ d → m_d = 4`), and **(2.3)** (`d % 4 = 3`:
   `15 ≤ d ≤ 27 → m_d = 3` and `28 ≤ d → m_d = 4`).
-- **Lemma 2.3 (`\label{Lem3}`)**: every `L_I^r` with `k ∣ r` (`r > 0`) is represented by `I_{m_d}`
+- **Lemma 2.3**: every `L_I^r` with `k ∣ r` (`r > 0`) is represented by `I_{m_d}`
   via coordinate scaling `a_ℓ = k ã_ℓ`, `b_ℓ = k b̃_ℓ`.
-- **Lemma 4.1 (`\label{Lem4}`)**: explicit involution `(a, b) ↦ (a + b, -b)` giving an equivalence
+- **Lemma 4.1**: explicit involution `(a, b) ↦ (a + b, -b)` giving an equivalence
   between representations of `L_2^r` and `L_3^r` in `I_m` (and hence membership in `𝔖_d(1)`) when
   `d % 4 = 3`, `𝔘_2 = (k, s + ω_d)`, and `𝔘_3 = (k, -(s + 1) + ω_d)` (`conjIdeal 𝔘_2`).
 - **Ideal-class engines**: product verification `I * conjIdeal I = Ideal.span {k}`,
@@ -69,10 +69,10 @@ standard axioms:
 ## Source correspondence
 
 - `main.tex`:
-  - `\label{Lem1}` (lines 215–245): `Papers.arxiv_2111_10825.lemma_2_1_mod_four_ne_three`,
+  - Lemma 2.1 (lines 215–245): `Papers.arxiv_2111_10825.lemma_2_1_mod_four_ne_three`,
     `Papers.arxiv_2111_10825.lemma_2_1_mod_four_eq_three`,
     `Papers.arxiv_2111_10825.isRepresentedBy_modelUnaryLattice_orthonormal_iff`.
-  - `\label{Lem2}` (lines 248–314): `Papers.arxiv_2111_10825.minUniversalNormCount`,
+  - Lemma 2.2 (lines 248–314): `Papers.arxiv_2111_10825.minUniversalNormCount`,
     `Papers.arxiv_2111_10825.minUniversalFreeRank`,
     `Papers.arxiv_2111_10825.minUniversalFreeRank_eq_minUniversalNormCount`,
     `Papers.arxiv_2111_10825.minUniversalNormCount_eq_two`,
@@ -80,9 +80,9 @@ standard axioms:
     `Papers.arxiv_2111_10825.minUniversalNormCount_mod_four_ne_three_four`,
     `Papers.arxiv_2111_10825.minUniversalNormCount_mod_four_eq_three_three`,
     `Papers.arxiv_2111_10825.minUniversalNormCount_mod_four_eq_three_four`.
-  - `\label{Lem3}` (lines 317–329): `Papers.arxiv_2111_10825.exists_valid_norm_sum_of_dvd`,
+  - Lemma 2.3 (lines 317–329): `Papers.arxiv_2111_10825.exists_valid_norm_sum_of_dvd`,
     `Papers.arxiv_2111_10825.isRepresentedBy_modelUnaryLattice_of_dvd`.
-  - `\label{Lem4}` (lines 1232–1264): `Papers.arxiv_2111_10825.conjIdeal_span_pair_eq_three`,
+  - Lemma 4.1 (lines 1232–1264): `Papers.arxiv_2111_10825.conjIdeal_span_pair_eq_three`,
     `Papers.arxiv_2111_10825.isRepresentedBy_conjIdeal_iff_of_mod_four_eq_three`,
     `Papers.arxiv_2111_10825.isInUnaryRepSet_conjIdeal_iff_of_mod_four_eq_three`.
 
@@ -103,7 +103,7 @@ namespace Papers.arxiv_2111_10825
 
 section Lemma2_1
 
-/-- Coordinate divisibility predicate from Lemma 2.1 (`\label{Lem1}`, conditions **(1.1)** and
+/-- Coordinate divisibility predicate from Lemma 2.1 (conditions **(1.1)** and
 **(1.2)**) for `(a, b) ∈ ℤ × ℤ` with respect to an ideal `(k, s + t ω_d)`:
 - when `d % 4 ≠ 3`: `k ∣ s * a - d * t * b` and `k ∣ t * a + s * b`;
 - when `d % 4 = 3`: `k ∣ s * a - ((1 + d) / 4) * t * b` and `k ∣ t * a + (s + t) * b`. -/
@@ -244,7 +244,7 @@ private lemma sigma_gen_mul_dvd {d : ℕ} [NeZero d] (hsf : Squarefree d)
     simpa [k_elem] using hℓ'.symm
   exact (dvd_mkInt_mul_iff_isValidIdealCoord hsf k s t (a ℓ) (b ℓ)).mp hdvd
 
-/-- **Lemma 2.1 (`\label{Lem1}`, condition (1.1))**: when `d % 4 ≠ 3`, if `σ : L^r → I_m` is a
+/-- **Lemma 2.1 (condition (1.1))**: when `d % 4 ≠ 3`, if `σ : L^r → I_m` is a
 representation of `L^r = 𝔘 v^r` with `𝔘 = (k, s + t ω_d)` and
 `σ(k v^r) = ∑ ℓ, (a ℓ + b ℓ ω_d) z_ℓ`, then `k ∣ s * a ℓ - d * t * b ℓ` and `k ∣ t * a ℓ + s * b ℓ`
 for every `ℓ : Fin m`. -/
@@ -263,7 +263,7 @@ theorem lemma_2_1_mod_four_ne_three {d : ℕ} [NeZero d] (hsf : Squarefree d) (h
   (isValidIdealCoord_of_mod_four_ne_three hd4 s t (a ℓ) (b ℓ)).mp
     (sigma_gen_mul_dvd hsf s t σ hk_lat a b hσk ℓ)
 
-/-- **Lemma 2.1 (`\label{Lem1}`, condition (1.2))**: when `d % 4 = 3`, if `σ : L^r → I_m` is a
+/-- **Lemma 2.1 (condition (1.2))**: when `d % 4 = 3`, if `σ : L^r → I_m` is a
 representation of `L^r = 𝔘 v^r` with `𝔘 = (k, s + t ω_d)` and
 `σ(k v^r) = ∑ ℓ, (a ℓ + b ℓ ω_d) z_ℓ`, then `k ∣ s * a ℓ - ((1 + d) / 4) * t * b ℓ` and
 `k ∣ t * a ℓ + (s + t) * b ℓ` for every `ℓ : Fin m`. -/
@@ -473,7 +473,7 @@ theorem isUniversalNormCount_four (d : ℕ) : IsUniversalNormCount d 4 := by
   exact_mod_cast h4
 
 /-- The smallest positive integer `m_d` such that sums of `m_d` norms `quadNormInt d` represent
-all positive integers (Lemma 2.2, `\label{Lem2}`). -/
+all positive integers (Lemma 2.2). -/
 def minUniversalNormCount (d : ℕ) : ℕ :=
   sInf {m : ℕ | IsUniversalNormCount d m}
 
@@ -831,7 +831,7 @@ end Lemma2_2
 
 section Lemma2_3
 
-/-- **Lemma 2.3 (`\label{Lem3}`)**: whenever `k ∣ r` with `r > 0`, `r * k` is a sum of
+/-- **Lemma 2.3**: whenever `k ∣ r` with `r > 0`, `r * k` is a sum of
 `m_d = minUniversalNormCount d` norms `quadNormInt d (a ℓ) (b ℓ)` with `(a ℓ, b ℓ)` satisfying
 `IsValidIdealCoord d k s t (a ℓ) (b ℓ)`. -/
 theorem exists_valid_norm_sum_of_dvd {d k r : ℕ} (hr : 0 < r) (hdvd : k ∣ r)
@@ -1134,7 +1134,7 @@ theorem classGroup_cover_of_classNumber_eq_three {d : ℕ} [NeZero d]
     · rw [Finset.mem_singleton] at hmem'
       exact ⟨2, by simpa [c₃, I₃] using hmem'.symm⟩
 
-/-- **Lemma 4.1 (`\label{Lem4}`) ideal identification**: when `d % 4 = 3` and
+/-- **Lemma 4.1 ideal identification**: when `d % 4 = 3` and
 `𝔘_2 = Ideal.span {k, s + ω_d}` satisfies `𝔘_2 * conjIdeal 𝔘_2 = Ideal.span {k}`, we have
 `conjIdeal 𝔘_2 = Ideal.span {k, -(s + 1) + ω_d}`. -/
 theorem conjIdeal_span_pair_eq_three {d : ℕ} [NeZero d] (hsf : Squarefree d) (hd4 : d % 4 = 3)
@@ -1194,7 +1194,7 @@ private lemma valid_coord_conj_three_iff {d k : ℕ} (hd4 : d % 4 = 3) (s a b : 
       simpa using this
     exact dvd_neg.mp hneg
 
-/-- **Lemma 4.1 (`\label{Lem4}`)**: when `d % 4 = 3`, the involution `(a, b) ↦ (a + b, -b)`
+/-- **Lemma 4.1**: when `d % 4 = 3`, the involution `(a, b) ↦ (a + b, -b)`
 induces an equivalence between representations of
 `L_2^r = modelUnaryLattice (Ideal.span {k, s + ω_d})` and
 `L_3^r = modelUnaryLattice (Ideal.span {k, -(s + 1) + ω_d})` in `I_m` for every `m`. -/

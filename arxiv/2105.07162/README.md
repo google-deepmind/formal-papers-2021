@@ -1,6 +1,8 @@
-# Explicit Superlinear Convergence Rates of The SR1 Algorithm (`arXiv:2105.07162v1`)
+# Explicit Superlinear Convergence Rates of The SR1 Algorithm (`arXiv:2105.07162v3`)
 
-Lean 4 formalization of Haishan Ye, Dachao Lin, Zhihua Zhang, and Xiangyu Chang, *Explicit Superlinear Convergence Rates of The SR1 Algorithm* (`arXiv:2105.07162v1`, `sr1.tex`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with sharp boundary repairs and compiling counterexamples documented under `## Formalization Notes` below.
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Haishan Ye, Dachao Lin, Zhihua Zhang, and Xiangyu Chang, *Explicit Superlinear Convergence Rates of The SR1 Algorithm* (`arXiv:2105.07162v3`, `sr1.tex`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with sharp boundary repairs and compiling counterexamples documented under `## Formalization Notes` below.
 
 ## Module Map
 
@@ -16,19 +18,19 @@ All declarations live inside `namespace Papers.arxiv_2105_07162` and are re-expo
 
 ## Formalization Notes
 
-Four boundary and proof-step points in `sr1.tex` (`arXiv:2105.07162v1`) required sharp boundary formulations or adjusted intermediate proof arguments, each verified with compiling `Fin 2` counterexamples and full downstream proofs:
+Four boundary and proof-step points in `sr1.tex` (`arXiv:2105.07162v3`) required sharp boundary formulations or adjusted intermediate proof arguments, each verified with compiling `Fin 2` counterexamples and full downstream proofs:
 
-1. **Rayleigh-Quotient Lower Bound in the Proof of Lemma 2 (``, `sr1.tex:384-403`, `arXiv:2105.07162v1`)**:
+1. **Rayleigh-Quotient Lower Bound in the Proof of Lemma 2 (``, `sr1.tex:384-403`, `arXiv:2105.07162v3`)**:
    - In the proof of Lemma 2, $\lambda_{\min}(G - A)$ denotes the smallest *nonzero* eigenvalue of $G - A \succeq 0$, and the intermediate step bounds $\frac{u^\top (G - A)^2 u}{u^\top (G - A) u} \ge \frac{u^\top (G - A) u}{u^\top u} \ge \lambda_{\min}(G - A)$. While the first inequality holds whenever $u^\top (G - A) u > 0$, the second inequality $\frac{u^\top (G - A) u}{u^\top u} \ge \lambda_{\min}(G - A)$ fails when $G - A$ is rank-deficient ($\ker(G - A) \ne \{0\}$) and $u$ has a nonzero component in $\ker(G - A)$.
    - **Counterexample (`SR1Update.lean`)**: `Papers.arxiv_2105_07162.rayleigh_lt_minNonzeroEig_rankDeficient_fin_two` constructs positive definite $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ and $G = \begin{pmatrix} 2 & 1 \\ 1 & 14/3 \end{pmatrix}$ on $\mathbb{R}^2$ (so $G - A = \begin{pmatrix} 0 & 0 \\ 0 & 8/3 \end{pmatrix}$ has rank $1$ and $\lambda_{\min}(G - A) = 8/3$) with $u = (2, 1)^\top$, satisfying $u^\top (G - A) u = 8/3 > 0$ while $\frac{u^\top (G - A) u}{u^\top u} = \frac{8}{15} < \frac{8}{3} = \lambda_{\min}(G - A)$.
    - **Formalization**: The statement of Lemma 2 holds as written (`Papers.arxiv_2105_07162.tracePotential_sr1Update_le`), proved directly from the spectral operator inequality $\lambda_{\min}(G - A)(G - A) \preceq (G - A)^2$ (`Papers.arxiv_2105_07162.posSemidefMinNonzeroEig_smul_le_mul_self`).
 
-2. **Boundary Case $k = 0$ in Theorem 1 (``, equations ``–``, `sr1.tex:631-645`, `arXiv:2105.07162v1`)**:
+2. **Boundary Case $k = 0$ in Theorem 1 (``, equations ``–``, `sr1.tex:631-645`, `arXiv:2105.07162v3`)**:
    - Theorem 1 states the superlinear product bounds for $\lambda_f(x_k)$ for all $k \ge 0$. At $k = 0$, the empty product equals $1$ and both bounds reduce to $\lambda_f(x_0) \le \frac{\operatorname{tr}(G_0 - A)}{\mu} \lambda_f(x_0)$, which fails whenever $0 < \operatorname{tr}(G_0 - A) < \mu$ (including under Algorithm 1's initialization $G_0 = L I$).
    - **Counterexample (`QuadraticConvergence.lean`)**: `Papers.arxiv_2105_07162.quadSR1_thm1_k_zero_counterexample` takes $A = \begin{pmatrix} 6/5 & 1/10 \\ 1/10 & 6/5 \end{pmatrix}$ on $\mathbb{R}^2$ with $\mu = 1$, $L = 7/5$, $G_0 = L I$, $b = 0$, and $x_0 = (1, 0)^\top$. All standing and local hypotheses hold ($\mu I \preceq A \preceq L I$, $A \succ 0$, $A \preceq G_0$, and $u_0^\top (G_0 - A) u_0 > 0$), yet $\frac{\operatorname{tr}(G_0 - A)}{\mu} \lambda_f(x_0) = \frac{2}{5} \lambda_f(x_0) < \lambda_f(x_0)$.
    - **Sharp repair**: Both bounds hold verbatim for all $1 \le k$ (`Papers.arxiv_2105_07162.quadGradNorm_quadSR1IterFrom_le_prod_trace` and `Papers.arxiv_2105_07162.quadGradNorm_quadSR1IterFrom_le_prod_cond`, plus `quadGradNorm_quadSR1Iter_le_prod_trace` and `quadGradNorm_quadSR1Iter_le_prod_cond`), and the corresponding bound holds for $\lambda_f(x_{k+1})$ for all $k \ge 0$ (`Papers.arxiv_2105_07162.quadGradNorm_quadSR1IterFrom_succ_le_prod_trace`). Moreover, the zero-denominator exact minimizer conclusion $u_k^\top (G_k - A) u_k = 0 \implies x_{k+1} = x^*$ holds for every $k \ge 0$ without needing $k > 1$ or minimality of $k$ (`Papers.arxiv_2105_07162.isMinOn_quadSR1IterFrom_succ_of_dotProduct_eq_zero`).
 
-3. **Full-Rank Worst-Case Step Count $\operatorname{rank}(G_0 - A) + 1 \le n + 1$ vs. $n$ in Corollary 2 (``, `sr1.tex:706-722`, `arXiv:2105.07162v1`)**:
+3. **Full-Rank Worst-Case Step Count $\operatorname{rank}(G_0 - A) + 1 \le n + 1$ vs. $n$ in Corollary 2 (``, `sr1.tex:706-722`, `arXiv:2105.07162v3`)**:
    - Corollary 2 states that Algorithm 1 (with $G_0 = L I \succeq A$) finds the minimizer of $f$ in at most $n$ steps. When $\operatorname{rank}(G_0 - A) = n$ (for instance when $G_0 = L I$ with $L > \lambda_{\max}(A)$), each active SR1 step reduces $\operatorname{rank}(G_k - A)$ by $1$, so Algorithm 1 can take $n$ positive-denominator steps for $k = 0, \dots, n - 1$, reaching $G_n = A$ and $x_{n+1} = x^*$ while $x_n \ne x^*$.
    - **Counterexample (`QuadraticConvergence.lean`)**: `Papers.arxiv_2105_07162.quadSR1_cor2_n_step_counterexample` takes $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ on $\mathbb{R}^2$ ($n = 2$) with $\mu = 1$, $L = 4 > \lambda_{\max}(A) = 3$, $G_0 = L I$, $b = 0$, and $x_0 = (1, 0)^\top$. All standing assumptions hold, yet $x_0, x_1, x_2$ all fail to minimize $f$, and exact termination occurs at $x_3 = x_{n+1} = 0$.
    - **Sharp repair**: In general, Algorithm 1 from any $G_0 \succeq A$ reaches the global minimizer in at most $\operatorname{rank}(G_0 - A) + 1 \le n + 1$ steps (`Papers.arxiv_2105_07162.exists_le_rank_add_one_isMinOn_quadSR1IterFrom`, `Papers.arxiv_2105_07162.exists_le_card_add_one_isMinOn_quadSR1IterFrom`, and `Papers.arxiv_2105_07162.exists_le_card_add_one_isMinOn_quadSR1Iter`), and in at most $n$ steps whenever $\operatorname{rank}(G_0 - A) < n$, including under Algorithm 1 with tight smoothness $L = \lambda_{\max}(A)$ (`Papers.arxiv_2105_07162.exists_le_card_isMinOn_quadSR1IterFrom_of_rank_lt` and `Papers.arxiv_2105_07162.exists_le_card_isMinOn_quadSR1Iter_tight`).
@@ -42,7 +44,7 @@ Four boundary and proof-step points in `sr1.tex` (`arXiv:2105.07162v1`) required
 
 ## Scope & Verification Notes
 
-- Every compiled definition, algorithm, lemma, proposition, theorem, and corollary in `sr1.tex` (`arXiv:2105.07162v1`) is formalized and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with sharp boundary formulations for Theorem 1 ($1 \le k$, plus $k \ge 0$ for $x_{k+1}$) and Corollary 2 ($\operatorname{rank}(G_0 - A) + 1 \le n + 1$ steps in general, and $\le n$ steps when $\operatorname{rank}(G_0 - A) < n$).
+- Every compiled definition, algorithm, lemma, proposition, theorem, and corollary in `sr1.tex` (`arXiv:2105.07162v3`) is formalized and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with sharp boundary formulations for Theorem 1 ($1 \le k$, plus $k \ge 0$ for $x_{k+1}$) and Corollary 2 ($\operatorname{rank}(G_0 - A) + 1 \le n + 1$ steps in general, and $\le n$ steps when $\operatorname{rank}(G_0 - A) < n$).
 - For Section 4 (`GeneralMinimization.lean` and `GeneralConvergence.lean`), `IsStronglySelfConcordantNonneg` captures the paper's $M \ge 0$ strong self-concordance definition (``, including the $M = 0$ quadratic case) alongside bidirectional bridges (`of_isStronglySelfConcordant`, `to_isStronglySelfConcordant`) and direct `Optimization.IsStronglySelfConcordant` (`0 < M`) versions of Theorem 4, Corollary 5, Proposition 1, Theorem 6, and Corollary 7.
 - Section 5 (``) of the paper consists of numerical experiment plots illustrating convergence behavior rather than mathematical theorems; to verify that all hypotheses of Section 4 hold jointly on a genuine non-quadratic instance of the paper's regularized logistic regression objective (``), `GeneralConvergence.lean` formalizes `regLogisticObj` and `regLogistic2D` and proves `regLogistic2D_sr1CS_witness`.
 
@@ -51,7 +53,7 @@ Four boundary and proof-step points in `sr1.tex` (`arXiv:2105.07162v1`) required
 - **Title**: *Explicit Superlinear Convergence Rates of The SR1 Algorithm*
 - **Author(s)**: Haishan Ye, Dachao Lin, Zhihua Zhang, Xiangyu Chang
 - **Copyright**: Copyright © 2021 Haishan Ye, Dachao Lin, Zhihua Zhang, Xiangyu Chang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.07162 (`arXiv:2105.07162v1`); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2105.07162 (`arXiv:2105.07162v3`); arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` (`## Formalization Notes`) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

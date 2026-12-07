@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Syo Kamata, Tatsuhiro Misumi, Naohisa
    Sueishi, Mithat Ünsal, "Exact-WKB analysis for SUSY and quantum deformed potentials: Quantum
-   mechanics with Grassmann fields and Wess-Zumino terms", arXiv:2111.05922 (v1),
+   mechanics with Grassmann fields and Wess-Zumino terms", arXiv:2111.05922 (v4),
    https://arxiv.org/abs/2111.05922, DOI: https://doi.org/10.1103/PhysRevD.107.045019. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -42,9 +42,9 @@ import TauCeti.RingTheory.LaurentSeries.Basic
 import TauCeti.RingTheory.LaurentSeries.Derivative
 
 /-!
-# Exact-WKB Quantization Conditions, DDP Invariance, HTA, and QMI Integrals (arXiv:2111.05922v1)
+# Exact-WKB Quantization Conditions, DDP Invariance, HTA, and QMI Integrals (arXiv:2111.05922v4)
 
-Formalization of Sections IV, V.A, and V.E of `arXiv:2111.05922v1` under standard Lean axioms:
+Formalization of Sections IV, V.A, and V.E of `arXiv:2111.05922v4` under standard Lean axioms:
 
 1. **§IV: WKB Riccati recursion, parity, Wronskian, and Airy Stokes monodromy (Eqs. (34)–(47))**:
    - Instantiation of `ODE.wkbRiccatiCoeff`, `ODE.wkbOdd`, `ODE.wkbEven` on quantum-deformed
@@ -68,7 +68,7 @@ Formalization of Sections IV, V.A, and V.E of `arXiv:2111.05922v1` under standar
 
 ## Formalization Notes
 
-Discrepancies verified directly against `SUSYexactWKB.tex` (`arXiv:2111.05922v1`):
+Discrepancies verified directly against `SUSYexactWKB.tex` (`arXiv:2111.05922v4`):
 - **Eqs. (44)–(45) vs Eq. (46)**: Substituting `A₂⁻¹` at the second well in `stokesChainPlus` /
   `stokesChainMinus` yields Eqs. (44)–(45) (`A₁ A₂⁻¹ B` and `B`), whereas keeping `A₂` yields
   `A₂ * dwFredholmAiry` (Eq. (46)) and DDP invariance.

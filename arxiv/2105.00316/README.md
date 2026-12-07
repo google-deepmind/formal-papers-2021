@@ -1,8 +1,10 @@
-# *t*-Entropy: A New Measure of Uncertainty with Some Applications (`arXiv:2105.00316v1`)
+# *t*-Entropy: A New Measure of Uncertainty with Some Applications (`arXiv:2105.00316v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of every compiled definition, lemma, property, theorem, and corollary in
 Saptarshi Chakraborty, Debolina Paul, and Swagatam Das, *"t-Entropy: A New Measure of Uncertainty
-with Some Applications"* (`arXiv:2105.00316v1`), proved under standard Lean axioms (`propext`,
+with Some Applications"* (`arXiv:2105.00316v2`), proved under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`) inside `namespace Papers.arxiv_2105_00316`.
 
 Three local source discrepancies in the preprint (the omitted $-\pi/4$ shift in the Bernoulli
@@ -20,7 +22,7 @@ connected to $t$-entropy.
 - **Title**: *t-Entropy: A New Measure of Uncertainty with Some Applications*
 - **Author(s)**: Saptarshi Chakraborty, Debolina Paul, Swagatam Das
 - **Copyright**: Copyright © 2021 Saptarshi Chakraborty, Debolina Paul, Swagatam Das (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.00316 (`arXiv:2105.00316v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2105.00316 (`arXiv:2105.00316v2`); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` file are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -74,10 +76,10 @@ connected to $t$-entropy.
 
 ## Formalization Notes
 
-Three minor source discrepancies in `arXiv:2105.00316v1` were formally witnessed under standard
+Three minor source discrepancies in `arXiv:2105.00316v2` were formally witnessed under standard
 Lean axioms and repaired so that every downstream theorem is proved in full:
 
-1. **Omitted $-\pi/4$ shift in the Bernoulli Example (`main.tex:290-293`, `arXiv:2105.00316v1`)**:
+1. **Omitted $-\pi/4$ shift in the Bernoulli Example (`main.tex:290-293`, `arXiv:2105.00316v2`)**:
    The inline display writes $H_c(X) = p \tan^{-1}(1/p^c) + (1 - p)\tan^{-1}(1/(1 - p)^c)$ without
    the $-\pi/4$ normalization offset, which evaluates to $\pi/4 \neq 0$ at $p = 0$ and $p = 1$,
    contrary to Definitions ``–`` (`main.tex:254, 261`), the immediately
@@ -89,7 +91,7 @@ Lean axioms and repaired so that every downstream theorem is proved in full:
    `bernoulliTEntropy_eq_half_iff`, `bernoulliTEntropy_strictMono_param`,
    `tendsto_bernoulliTEntropy_atTop`).
 
-2. **Inverse-tangent addition step in Property 11's proof (`main.tex:522-524`, `arXiv:2105.00316v1`)**:
+2. **Inverse-tangent addition step in Property 11's proof (`main.tex:522-524`, `arXiv:2105.00316v2`)**:
    The proof of Property 11 (``) applies the identity
    $\tan^{-1}(a) + \tan^{-1}(b) = \tan^{-1}((a + b) / (1 - ab))$ with $a = 1 / p(x, y)^c$ and
    $b = 1$, where $ab = 1 / p(x, y)^c > 1$ whenever $0 < p(x, y) < 1$ and $c > 0$, causing the two
@@ -101,7 +103,7 @@ Lean axioms and repaired so that every downstream theorem is proved in full:
    `Papers.arxiv_2105_00316.jointTEntropyRV_le_add_condTEntropyRV` and
    `Papers.arxiv_2105_00316.tEntropyRV_pi_fin_le_sum_condTEntropyRV`.
 
-3. **Overlap condition in Theorem 2 Assumption `A3` (`main.tex:825`, `arXiv:2105.00316v1`)**:
+3. **Overlap condition in Theorem 2 Assumption `A3` (`main.tex:825`, `arXiv:2105.00316v2`)**:
    Assumption `A3` is printed as $\int \min\{f_{\theta_n}(x), k_n(x)\}\,dx \to 0$ as
    $|\theta_n| \to \infty$ (repeating $k_n$ from `A1`–`A2`), whereas the proof (`main.tex:840, 848`)
    uses Park and Basu's overlap condition $\int \min\{g(x), f_{\theta_n}(x)\}\,dx \to 0$ (`A3'`)

@@ -1,7 +1,9 @@
 # Full Operator Preconditioning and the Accuracy of Solving Linear Systems
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Stephan Mohr, Yuji Nakatsukasa, and Carolina Urzúa-Torres,
-*Full operator preconditioning and the accuracy of solving linear systems* (`arXiv:2105.07963v2`),
+*Full operator preconditioning and the accuracy of solving linear systems* (`arXiv:2105.07963v1`),
 proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
@@ -10,7 +12,7 @@ proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 - **Authors**: Stephan Mohr, Yuji Nakatsukasa, Carolina Urzúa-Torres
 - **Copyright**: Copyright © 2024 Stephan Mohr, Yuji Nakatsukasa, Carolina Urzúa-Torres (retained
   under CC BY 4.0)
-- **Source**: https://arxiv.org/abs/2105.07963 (`arXiv:2105.07963v2`; published in *IMA Journal
+- **Source**: https://arxiv.org/abs/2105.07963 (`arXiv:2105.07963v1`; published in *IMA Journal
   of Numerical Analysis*, 24 January 2024, DOI https://doi.org/10.1093/imanum/drad104)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`),
   https://creativecommons.org/licenses/by/4.0/ (legal code:
@@ -18,14 +20,14 @@ proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 - **Disclaimer of Warranties**: Provided without warranties of any kind (see Section 5 of
   CC BY 4.0, https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Modifications / Adaptation Notice**: This Lean 4 formalization (`Papers/arxiv_2105_07963/` and
-  `Papers/arxiv_2105_07963.lean`) is an AI-generated adaptation of `arXiv:2105.07963v2`,
+  `Papers/arxiv_2105_07963.lean`) is an AI-generated adaptation of `arXiv:2105.07963v1`,
   translating the paper's mathematical definitions, constructions, lemmas, propositions, theorems,
   and corollaries into machine-checked Lean 4. No endorsement by or affiliation with the original
   authors or copyright holders is implied.
 
 ## Coverage
 
-Formalizes the mathematical theory across Sections 1–5 of `arXiv:2105.07963v2` (compiled TeX
+Formalizes the mathematical theory across Sections 1–5 of `arXiv:2105.07963v1` (compiled TeX
 `main_plain.tex`):
 
 1. `Papers/arxiv_2105_07963/Basic.lean` (Sections 1 & 2): Petrov–Galerkin discretization, error
@@ -59,11 +61,11 @@ Formalizes the mathematical theory across Sections 1–5 of `arXiv:2105.07963v2`
 
 ## Formalization Notes
 
-During formalization of `arXiv:2105.07963v2` (`main_plain.tex`),
+During formalization of `arXiv:2105.07963v1` (`main_plain.tex`),
 four minor statement discrepancies were found, verified via machine-checked counterexamples, and
 repaired cleanly:
 
-1. **Chebyshev Interpolation Nodes (`eq:chebpts`, `main_plain.tex:764-771`, `arXiv:2105.07963v2`)**:
+1. **Chebyshev Interpolation Nodes (`eq:chebpts`, `main_plain.tex:764-771`, `arXiv:2105.07963v1`)**:
    The text prints $x_j = \cos\left(\frac{2j - 1}{2(n + 1)}\right)$ and states
    $\kappa(\mathbf{L}_{T(n)}) = \sqrt{2}$ for all $n \in \mathbb{N}$ (omitting $\pi$, writing
    denominator $2(n + 1)$ instead of $2n$, and including $n = 1$).
@@ -77,7 +79,7 @@ repaired cleanly:
      ($\kappa_2(\mathbf{L}_{T(n)}) = \sqrt{2}$ for $n \ge 2$), and
      `l2CondNumber_interpMatrix_chebyshevT_one` ($\kappa_2(\mathbf{L}_{T(1)}) = 1$).
 
-2. **Interpolation Matrix Norm Bound (Section 3.3, `main_plain.tex:937-954`, `arXiv:2105.07963v2`)**:
+2. **Interpolation Matrix Norm Bound (Section 3.3, `main_plain.tex:937-954`, `arXiv:2105.07963v1`)**:
    Line 950 states $\|\mathbf{L}_\phi\|_2 \le \alpha \max_{1 \le l \le n} \|\phi_l\|_{H^1(-1, 1)}$;
    summing Cauchy–Schwarz over $j, k \in \{1, \dots, n\}$ requires a dimensional factor $\sqrt{n}$
    (with $\ell^2$-sum norm) or $n$ (with $\max_l$).
@@ -87,7 +89,7 @@ repaired cleanly:
      `Papers.arxiv_2105_07963.l2_opNorm_diracMatrix_le_nat_mul_sup`.
 
 3. **Ultraspherical FOP Leading-Order Identity (Section 4.3, `main_plain.tex:1324-1331`,
-   `arXiv:2105.07963v2`)**:
+   `arXiv:2105.07963v1`)**:
    Line 1327 writes $\mathcal{R}_l \frac{d^N}{dx^N} \mathcal{R}_r = \mathcal{I}$ on $L^2(\rho^{(0)})$;
    because $\ker(d^N/dx^N) = \mathbb{P}_{N-1}$ and $\mathcal{R}_r(T_k)$ shifts degree down by $N$
    under differentiation, $\mathcal{R}_l \frac{d^N}{dx^N} \mathcal{R}_r$ is the left shift by $N$
@@ -97,7 +99,7 @@ repaired cleanly:
      (`Papers/arxiv_2105_07963/SpectralFOP.lean`).
 
 4. **Cubic Hermite Mass Matrix Conditioning (`prop:condM`, `main_plain.tex:1622-1660`,
-   `arXiv:2105.07963v2`)**:
+   `arXiv:2105.07963v1`)**:
    Proposition 5.1 claims $\kappa(\mathbf{M}) \le 39 \frac{1 + \delta}{1 - \delta} \approx 174.82$
    with $\delta = \frac{3 + \sqrt{13/3}}{8}$. Interior block rows have two off-diagonal blocks
    (giving Gerschgorin radius $2\delta > 1$), and Rayleigh quotients show

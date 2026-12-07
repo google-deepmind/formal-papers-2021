@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. L. Agore, G. Militaru, "Unified products
-   for Jordan algebras. Applications", arXiv:2107.04970v2, https://arxiv.org/abs/2107.04970, DOI:
+   for Jordan algebras. Applications", arXiv:2107.04970v4, https://arxiv.org/abs/2107.04970, DOI:
    https://doi.org/10.1016/j.jpaa.2022.107268. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -18,7 +18,7 @@ public import PaperLib.Algebra.NonAssociative.Division
 # Preliminaries for Unified Products and Extensions of Jordan Algebras
 
 Foundational definitions and preliminary results from Section 1 of A. L. Agore and G. Militaru,
-*Unified products for Jordan algebras. Applications* (`arXiv:2107.04970v2`):
+*Unified products for Jordan algebras. Applications* (`arXiv:2107.04970v4`):
 
 1. **Polarization map and sum criterion**: the polarization map
    `P(x, y, z) = (x^2, y, z) + 2 • (x * z, y, x)`, its vanishing in commutative Jordan algebras

@@ -20,7 +20,7 @@ import TauCeti.NumberTheory.Chebotarev.PrimeCounting.PrimesCongruent
 
 This module formalizes the prime-counting density argument at the end of Section 3 of
 Johnston, Tait, and Timmons (`arXiv:2105.03706v2`, lines 455--486). We define the natural-number
-counting function $\pi(x; c, m)$ (`Papers.«arxiv-2105.03706».primesCongruentCount`), identify
+counting function $\pi(x; c, m)$ (`Papers.arxiv_2105_03706.primesCongruentCount`), identify
 its real cast with the Dedekind-domain prime-counting function `TauCeti.primeCount ℚ` on
 height-one primes of `𝓞 ℚ`, deduce the prime number theorem in arithmetic progressions in
 asymptotic ratio form, prove strict monotonicity of $x \mapsto x / \log x$ on $(e, \infty)$,
@@ -30,38 +30,38 @@ $(q^k - 1) / g \le n$.
 
 ## Main declarations
 
-* `Papers.«arxiv-2105.03706».primesCongruentCount`: number of primes $p \le x$ satisfying
+* `Papers.arxiv_2105_03706.primesCongruentCount`: number of primes $p \le x$ satisfying
   $p \equiv c \pmod{m}$.
-* `Papers.«arxiv-2105.03706».primesCongruentCount_def`: unfolding identity for
-  `Papers.«arxiv-2105.03706».primesCongruentCount`.
-* `Papers.«arxiv-2105.03706».primesCongruentCount_mono`: monotonicity of
-  `Papers.«arxiv-2105.03706».primesCongruentCount` in the cutoff.
-* `Papers.«arxiv-2105.03706».primesCongruentCount_mod_one`: modulus-`1` specialization
+* `Papers.arxiv_2105_03706.primesCongruentCount_def`: unfolding identity for
+  `Papers.arxiv_2105_03706.primesCongruentCount`.
+* `Papers.arxiv_2105_03706.primesCongruentCount_mono`: monotonicity of
+  `Papers.arxiv_2105_03706.primesCongruentCount` in the cutoff.
+* `Papers.arxiv_2105_03706.primesCongruentCount_mod_one`: modulus-`1` specialization
   `π(x; c, 1) = π(x)`.
-* `Papers.«arxiv-2105.03706».cast_primesCongruentCount_eq_primeCount` and
-  `Papers.«arxiv-2105.03706».cast_primesCongruentCount_natFloor_eq_primeCount`: identification of
-  `Papers.«arxiv-2105.03706».primesCongruentCount` with `TauCeti.primeCount ℚ` via absolute norms
+* `Papers.arxiv_2105_03706.cast_primesCongruentCount_eq_primeCount` and
+  `Papers.arxiv_2105_03706.cast_primesCongruentCount_natFloor_eq_primeCount`: identification of
+  `Papers.arxiv_2105_03706.primesCongruentCount` with `TauCeti.primeCount ℚ` via absolute norms
   of primes of `𝓞 ℚ`.
-* `Papers.«arxiv-2105.03706».tendsto_primesCongruentCount_div_div_log` and
-  `Papers.«arxiv-2105.03706».tendsto_primesCongruentCount_nat_div_div_log`: prime number theorem in
+* `Papers.arxiv_2105_03706.tendsto_primesCongruentCount_div_div_log` and
+  `Papers.arxiv_2105_03706.tendsto_primesCongruentCount_nat_div_div_log`: prime number theorem in
   arithmetic progressions, $\pi(x; c, m) / (x / \log x) \to 1 / \varphi(m)$ for $\gcd(c, m) = 1$.
-* `Papers.«arxiv-2105.03706».strictMonoOn_div_log`: strict monotonicity of $x \mapsto x / \log x$
+* `Papers.arxiv_2105_03706.strictMonoOn_div_log`: strict monotonicity of $x \mapsto x / \log x$
   on $(e, \infty)$.
-* `Papers.«arxiv-2105.03706».eventually_exists_prime_in_progression_window`: eventual positivity
+* `Papers.arxiv_2105_03706.eventually_exists_prime_in_progression_window`: eventual positivity
   of $\pi(\beta; 1, g) - \pi(\alpha; 1, g)$ and existence of a prime $q \equiv 1 \pmod{g}$ in
   $[\alpha, \beta]$ with $(q^k - 1) / g \le n$.
 
 ## Source correspondence
 
-* Section 3 (`sec lower bound`), definition of $\pi(x; c, m)$ (`main.tex`, lines 456--458) ↔
-  `Papers.«arxiv-2105.03706».primesCongruentCount`.
-* Section 3 (`sec lower bound`), prime number theorem in arithmetic progressions (`main.tex`,
-  lines 458--462) ↔ `Papers.«arxiv-2105.03706».tendsto_primesCongruentCount_div_div_log`,
-  `Papers.«arxiv-2105.03706».tendsto_primesCongruentCount_nat_div_div_log`.
-* Section 3 (`sec lower bound`), strict growth of $x / \log x$ for $x > e$ (`main.tex`,
-  lines 472--473) ↔ `Papers.«arxiv-2105.03706».strictMonoOn_div_log`.
-* Section 3 (`sec lower bound`), display `primes in ap` and prime selection (`main.tex`,
-  lines 463--479) ↔ `Papers.«arxiv-2105.03706».eventually_exists_prime_in_progression_window`.
+* Section 3, definition of $\pi(x; c, m)$ (`main.tex`, lines 456--458) ↔
+  `Papers.arxiv_2105_03706.primesCongruentCount`.
+* Section 3, prime number theorem in arithmetic progressions (`main.tex`,
+  lines 458--462) ↔ `Papers.arxiv_2105_03706.tendsto_primesCongruentCount_div_div_log`,
+  `Papers.arxiv_2105_03706.tendsto_primesCongruentCount_nat_div_div_log`.
+* Section 3, strict growth of $x / \log x$ for $x > e$ (`main.tex`,
+  lines 472--473) ↔ `Papers.arxiv_2105_03706.strictMonoOn_div_log`.
+* Section 3, equation (3.3) and prime selection (`main.tex`,
+  lines 463--479) ↔ `Papers.arxiv_2105_03706.eventually_exists_prime_in_progression_window`.
 
 ## Formalization notes
 
@@ -110,7 +110,7 @@ theorem strictMonoOn_div_log :
 def primesCongruentCount (x c m : ℕ) : ℕ :=
   ((Nat.primesLE x).filter fun p ↦ p % m = c % m).card
 
-/-- Unfolding identity for `Papers.«arxiv-2105.03706».primesCongruentCount`. -/
+/-- Unfolding identity for `Papers.arxiv_2105_03706.primesCongruentCount`. -/
 theorem primesCongruentCount_def (x c m : ℕ) :
     primesCongruentCount x c m = ((Nat.primesLE x).filter fun p ↦ p % m = c % m).card := by
   rw [primesCongruentCount]
@@ -123,7 +123,7 @@ theorem primesCongruentCount_zero (c m : ℕ) : primesCongruentCount 0 c m = 0 :
 theorem primesCongruentCount_one (c m : ℕ) : primesCongruentCount 1 c m = 0 := by
   simp [primesCongruentCount]
 
-/-- `Papers.«arxiv-2105.03706».primesCongruentCount` is monotone in the cutoff `x`. -/
+/-- `Papers.arxiv_2105_03706.primesCongruentCount` is monotone in the cutoff `x`. -/
 theorem primesCongruentCount_mono {x₁ x₂ : ℕ} (hx : x₁ ≤ x₂) (c m : ℕ) :
     primesCongruentCount x₁ c m ≤ primesCongruentCount x₂ c m :=
   Finset.card_le_card (Finset.filter_subset_filter _ (Nat.primesLE_mono hx))
@@ -134,7 +134,7 @@ theorem primesCongruentCount_mod_one (x c : ℕ) :
     primesCongruentCount x c 1 = Nat.primeCounting x := by
   simp [primesCongruentCount, Nat.mod_one]
 
-/-- At an integer cutoff `n`, `Papers.«arxiv-2105.03706».primesCongruentCount n c m` agrees with
+/-- At an integer cutoff `n`, `Papers.arxiv_2105_03706.primesCongruentCount n c m` agrees with
 `TauCeti.primeCount ℚ` on the set of height-one primes of `𝓞 ℚ` whose absolute norm is
 congruent to `c` modulo `m`. -/
 theorem cast_primesCongruentCount_eq_primeCount (n c m : ℕ) :
@@ -168,7 +168,7 @@ theorem cast_primesCongruentCount_eq_primeCount (n c m : ℕ) :
     rw [Finset.mem_filter, TauCeti.mem_normLE_natCast]
     exact ⟨h𝔭.le.trans hle, by simpa only [S, Set.mem_ofPred_eq, h𝔭] using hmod⟩
 
-/-- At any real cutoff `x`, `Papers.«arxiv-2105.03706».primesCongruentCount ⌊x⌋₊ c m` agrees with
+/-- At any real cutoff `x`, `Papers.arxiv_2105_03706.primesCongruentCount ⌊x⌋₊ c m` agrees with
 `TauCeti.primeCount ℚ` on the set of height-one primes of `𝓞 ℚ` whose absolute norm is
 congruent to `c` modulo `m`. -/
 theorem cast_primesCongruentCount_natFloor_eq_primeCount (x : ℝ) (c m : ℕ) :

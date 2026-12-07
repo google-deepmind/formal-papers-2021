@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yu Xing, Benjamin Gravell, Xingkang He,
    Karl Henrik Johansson, Tyler Summers, "Identification of Linear Systems with Multiplicative
-   Noise from Multiple Trajectory Data", arXiv:2106.16078 (v1),
+   Noise from Multiple Trajectory Data", arXiv:2106.16078 (v3),
    https://arxiv.org/abs/2106.16078. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 This module formalizes the explicit Stage-2 error radii (`epsD`, `epsL`, `epsC`, `epsCD`,
 `epsEta0`, `epsEtaM`, `epsD1`, `epsD2`, `epsDD`, `epsSigma`) from Appendix G of Yu Xing, Benjamin
 Gravell, Xingkang He, Karl Henrik Johansson, and Tyler Summers, *Identification of Linear Systems
-with Multiplicative Noise from Multiple Trajectory Data* (`arXiv:2106.16078v1`, lines 3538–3675),
+with Multiplicative Noise from Multiple Trajectory Data* (`arXiv:2106.16078v3`, lines 3538–3675),
 together with their nonnegativity, zero-constant degeneracies, strict positivity of `epsSigma`, and
 antitonicity of `epsBernstein`, `epsD`, `epsL`, `eps0`, and `epsAB` in `δ`, under standard Lean
 axioms. Higher-level antitonicity, tail inversions, linear rate bounds, and Theorem 3 are completed

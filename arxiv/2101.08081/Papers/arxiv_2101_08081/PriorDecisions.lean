@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Peter Trifonov, "Recursive Trellis
-   Processing of Large Polarization Kernels", arXiv:2101.08081 (v1),
+   Processing of Large Polarization Kernels", arXiv:2101.08081 (v2),
    https://arxiv.org/abs/2101.08081. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2101_08081.MaximizationForest
 
 This module formalizes Section III-B.2 ("Handling prior decisions": Equations (10)–(12)) of
 Peter Trifonov, *Recursive Trellis Processing of Large Polarization Kernels*
-(`arXiv:2101.08081v1`).
+(`arXiv:2101.08081v2`).
 
 ## Main declarations
 

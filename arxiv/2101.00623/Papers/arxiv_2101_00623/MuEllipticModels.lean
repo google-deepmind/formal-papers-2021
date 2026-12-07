@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Michael Bildhauer, Martin Fuchs,
    "Liouville-type results in two dimensions for stationary points of functionals with linear
-   growth", arXiv:2101.00623 (v1), https://arxiv.org/abs/2101.00623. Original paper copyright
+   growth", arXiv:2101.00623 (v2), https://arxiv.org/abs/2101.00623. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -27,7 +27,7 @@ import TauCeti.Analysis.Calculus.Gradient
 # Explicit μ-Elliptic Model Densities and Linear-Drift Counterexample
 
 This module formalizes the explicit `C²` radial and non-coercive model densities in Lean with
-standard axioms for `arXiv:2101.00623v1` (Section 1):
+standard axioms for `arXiv:2101.00623v2` (Section 1):
 
 - **Minimal-surface integrand**: `minimalSurfaceDensity` (`√(1 + ‖Z‖²)`) with `C²` regularity,
   unit gradient bound, and sharp `3`-ellipticity Hessian bounds.
@@ -54,7 +54,7 @@ standard axioms for `arXiv:2101.00623v1` (Section 1):
 
 ## Source correspondence
 
-Read against `arXiv:2101.00623v1` (`Liouville_linear_extended.tex`):
+Read against `arXiv:2101.00623v2` (`Liouville_linear_extended.tex`):
 
 * Section 1, lines 173–188: `minimalSurfaceDensity`, `modelDensityOne`, `modelDensityTwo`, and
   `linearDriftCounterexampleDensity` (documenting the normalization of linear drift noted in the
@@ -62,7 +62,7 @@ Read against `arXiv:2101.00623v1` (`Liouville_linear_extended.tex`):
 
 ## Formalization Notes
 
-* Section 1, lines 173–178 (`arXiv:2101.00623v1`): the introductory remark states that (1.2) and
+* Section 1, lines 173–178 (`arXiv:2101.00623v2`): the introductory remark states that (1.2) and
   (1.3) imply raw lower linear growth `a |Z| - b ≤ F(Z)` with `a > 0`. Adding a linear drift
   `Z ↦ -2 Z_{0,0}` preserves `C²` regularity, (1.2), and (1.3), while violating raw lower linear
   growth (`not_exists_linear_growth_lower_of_linear_drift`). Subtracting `⟪∇ F 0, Z⟫_ℝ` restores

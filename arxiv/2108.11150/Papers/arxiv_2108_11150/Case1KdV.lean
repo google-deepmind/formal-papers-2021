@@ -17,7 +17,7 @@ public import Papers.arxiv_2108_11150.VelocityPotential
 /-!
 # Case 1 ($\alpha = A\beta, \gamma = G\beta, \delta = D\beta$): Boussinesq and KdV Equations
 
-This module formalizes Section 3 (``, lines 160–247) of `arXiv:2108.11150v1`
+This module formalizes Section 3 (``, lines 160–247) of `arXiv:2108.11150v3`
 (Anna Karczewska and Piotr Rozmej, *Boussinesq's equations for (2+1)-dimensional surface gravity
 waves in an ideal fluid model*), covering perturbative resolution of `` into `F`
 (``, ``) and ``, first-order (2+1)D Boussinesq equations

@@ -55,7 +55,7 @@ under standard Lean axioms:
 
 ## Source correspondence
 
-Corresponds to `computational_paper.tex` (`arXiv:2110.08943v2`):
+Corresponds to `computational_paper.tex` (`arXiv:2110.08943v4`):
 - ``, ``: `GridProvedLowerBound`,
   `exists_window_cost_mul_le`.
 - ``: `le_limitedBroadcastDomNum_of_gridProvedLowerBound`.

@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
 # Corrected Whittle Likelihood Proxy Model and Verification of Consistency Conditions
 
 This module formalizes Sections 3.1, 3.2, and the verification of Assumptions 2.1--2.3 in
-Section 5 of Tang, Kirch, Lee, and Meyer (`arXiv:2103.01357v1`):
+Section 5 of Tang, Kirch, Lee, and Meyer (`arXiv:2103.01357v3`):
 
 - **Time-series regularity and spectral density (`Section 3.1`)**:
   `IsRegularProcess`, `isRegularProcess_of_trivial_pastTailSigma`, `autocovSeq`, `autocovNat`,
@@ -41,7 +41,7 @@ Section 5 of Tang, Kirch, Lee, and Meyer (`arXiv:2103.01357v1`):
 
 ## Source correspondence
 
-- `JTSA_arxiv.tex` (`arXiv:2103.01357v1`):
+- `JTSA_arxiv.tex` (`arXiv:2103.01357v3`):
   - Section 3.1 (`\label{section:3.1}`): regularity (`\label{eq:3.1}`), spectral density
     $\varphi_0$, and lower bound (`\label{eq_beta_null}`).
   - Section 3.2 (`\label{section:3.2}`): corrected Whittle likelihood (`\label{eq:3.2}`),

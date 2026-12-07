@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arian Bërdëllima, Gabriele Steidl, "On
-   α-Firmly Nonexpansive Operators in r-Uniformly Convex Spaces", arXiv:2104.05304v1,
+   α-Firmly Nonexpansive Operators in r-Uniformly Convex Spaces", arXiv:2104.05304v3,
    https://arxiv.org/abs/2104.05304, DOI: https://doi.org/10.1007/s00025-021-01481-8. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -30,11 +30,11 @@ import Mathlib.Analysis.InnerProductSpace.l2Space
 import Papers.arxiv_2104_05304.QuasiAlphaFirmly
 
 /-!
-# Fixed-Point Convergence of Quasi $\alpha$-Firmly Nonexpansive Operators (`arXiv:2104.05304v1`)
+# Fixed-Point Convergence of Quasi $\alpha$-Firmly Nonexpansive Operators (`arXiv:2104.05304v3`)
 
 This module formalizes Section 5 (`\label{s:fixedpoint}`, lines 708–996) of Arian Bërdëllima and
 Gabriele Steidl, *On $\alpha$-Firmly Nonexpansive Operators in $r$-Uniformly Convex Spaces*
-(`arXiv:2104.05304v1`), proved under standard Lean axioms:
+(`arXiv:2104.05304v3`), proved under standard Lean axioms:
 
 1. **Asymptotic regularity (Lemma 5.1)**: equivalence between
    `IsAsymptoticallyRegular T` and `IsAsymptoticallyRegularOn Set.univ T`, and proof that every

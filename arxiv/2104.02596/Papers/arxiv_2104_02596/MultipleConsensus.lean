@@ -56,7 +56,7 @@ formalized in Lean under standard Lean axioms.
 
 ## Source correspondence
 
-From `arxiv.tex` (`arXiv:2104.02596v1`), Section 3.2:
+From `arxiv.tex` (`arXiv:2104.02596v5`), Section 3.2:
 
 * Section 3.2, lines 494–505: `mcSubroutineSeq`, `mcVirtualWeight`,
   `l2OpNorm_transitionProd_mul_gamma_sub_completeConsensus_le`, `mcRepairedRounds`,
@@ -65,7 +65,7 @@ From `arxiv.tex` (`arXiv:2104.02596v1`), Section 3.2:
 
 ## Formalization Notes
 
-* Section 3.2, lines 500–503 (`arXiv:2104.02596v1`): The paper sets `ζ = ⌈γ / (1 - σ_γ)⌉` and
+* Section 3.2, lines 500–503 (`arXiv:2104.02596v5`): The paper sets `ζ = ⌈γ / (1 - σ_γ)⌉` and
   claims `‖Π W_r^{k,ζ} x‖ ≤ σ_γ ^ (1 / (1 - σ_γ)) ‖Π x‖ ≤ (1 / e) ‖Π x‖`. However,
   equation (11) yields contraction `σ_γ` only per complete `γ`-step block, so `ζ` steps contain
   only `⌊ζ / γ⌋` disjoint `γ`-blocks, which can be strictly smaller than `1 / (1 - σ_γ)`.
@@ -271,7 +271,7 @@ theorem pow_le_exp_neg_one_of_one_div_le {σ : ℝ} (hσ₀ : 0 ≤ σ) (hσ₁ 
 
 /-- Repaired inner multiple-consensus round count `ζ = γ * ⌈1 / (1 - σ_γ)⌉`, ensuring
 `⌈1 / (1 - σ_γ)⌉` complete `γ`-blocks per outer iteration (versus the paper's `⌈γ / (1 - σ_γ)⌉`
-in `arXiv:2104.02596v1`, Section 3.2, lines 500–503). -/
+in `arXiv:2104.02596v5`, Section 3.2, lines 500–503). -/
 @[expose] def mcRepairedRounds (γ : ℕ) (σγ : ℝ) : ℕ :=
   γ * Nat.ceil (1 / (1 - σγ))
 
@@ -454,7 +454,7 @@ private lemma l2OpNorm_erratumMcBlockMatrix_sub_completeConsensus :
   exact le_antisymm hle hge
 
 /-- Counterexample refuting the paper's inner round count `ζ = ⌈γ / (1 - σ_γ)⌉`
-(`arXiv:2104.02596v1`, Section 3.2, lines 500–503): on `Fin 2` with `γ = 3` and `σ_3 = 2 / 5`,
+(`arXiv:2104.02596v5`, Section 3.2, lines 500–503): on `Fin 2` with `γ = 3` and `σ_3 = 2 / 5`,
 the pair `(erratumMcGraph, erratumMcW)` satisfies `IsGammaConnected` and `IsTimeVaryingWeightSeq`,
 yet the paper's `ζ = ⌈3 / (1 - 2 / 5)⌉ = 5` contains only `1` complete `3`-block and gives
 `‖Π (u^{5})‖ = (2 / 5) * ‖Π x₀‖ > exp (-1) * ‖Π x₀‖`. By contrast, the repaired round count

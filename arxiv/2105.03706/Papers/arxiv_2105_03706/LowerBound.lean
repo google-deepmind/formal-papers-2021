@@ -31,7 +31,7 @@ empirical variance.
 
 ## Main declarations
 
-All declarations below live in `Papers.«arxiv-2105.03706»`:
+All declarations below live in `Papers.arxiv_2105_03706`:
 
 * **Prime-power lower bound on $F_{k,g}(n)$**: `le_maxAddSidonCard_of_isPrimePow`.
 * **Asymptotic lower bounds on $F_{k,g}(n)$**:
@@ -53,7 +53,7 @@ All declarations below live in `Papers.«arxiv-2105.03706»`:
 
 * Section 1 (`main.tex`, line 52, $F_{2,1}(n) \sim n^{1/2}$):
   `maxAddSidonCard_two_one_lt_sqrt_add`, `tendsto_maxAddSidonCard_two_one_div_sqrt`.
-* Section 1 & Section 3 (`\label{thm:lower bound}`, `main.tex`, lines 131–133, 455–485):
+* Section 1 & Section 3 (Theorem 1.9, `main.tex`, lines 131–133, 455–485):
   `le_maxAddSidonCard_of_isPrimePow`,
   `eventually_one_sub_mul_rpow_le_maxAddSidonCard`,
   `exists_tendsto_zero_one_sub_mul_rpow_le_maxAddSidonCard`,

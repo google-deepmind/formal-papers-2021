@@ -18,7 +18,7 @@ public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 Formalization of the asset degradation process, hidden and observable network state spaces,
 admissible action sets, two-stage Markov transition kernel, and immediate cost structure of the
 Dynamic Traveling Maintainer Problem with Alerts (DTMPA) from da Costa et al.
-(`arXiv:2105.15119v1`), proved under standard Lean axioms.
+(`arXiv:2105.15119v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -57,7 +57,7 @@ Dynamic Traveling Maintainer Problem with Alerts (DTMPA) from da Costa et al.
 
 ## Source correspondence
 
-In `problem.tex` (`arXiv:2105.15119v1`):
+In `problem.tex` (`arXiv:2105.15119v2`):
 
 - ``, ``: `DegradationPhase`,
   `AssetDegradation`, `AssetDegradation.numStates`,
@@ -92,7 +92,7 @@ In `problem.tex` (`arXiv:2105.15119v1`):
 
 ## Formalization Notes
 
-In `problem.tex` (`arXiv:2105.15119v1`, dated 2021-05-31):
+In `problem.tex` (`arXiv:2105.15119v2`, dated 2021-05-31):
 
 1. In Section 4.4 (``), the displayed downtime sum writes the pre-action
    indicator $\mathbf{1}_{\{x_m = x_m^{\mathrm{f}}\}}$, whereas Section 4.3 (line 69), Section 4.4

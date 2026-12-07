@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Rahul Ghosh,
 "Position-dependent mass Dirac equation and local Fermi velocity",
-arXiv:2107.01668 (v1), https://arxiv.org/abs/2107.01668,
+arXiv:2107.01668 (v2), https://arxiv.org/abs/2107.01668,
 DOI: https://doi.org/10.1088/1751-8121/ac3ce0.
 Original paper copyright (c) 2021 Rahul Ghosh, licensed under Creative Commons
 Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/),
@@ -36,7 +36,7 @@ public import Mathlib.Tactic.Ring
 # `(1+1)`-Dirac Equation with Localized Fermi Velocity and SUSY Transformation
 
 This module formalizes Sections 2 and 3 of Rahul Ghosh, *Position-dependent mass Dirac equation
-and local Fermi velocity* (`arXiv:2107.01668v1`, `main.tex`,
+and local Fermi velocity* (`arXiv:2107.01668v2`, `main.tex`,
 lines 91–171):
 
 1. Pauli matrices $\sigma_x, \sigma_y, \sigma_z$ (Eq. (2.2)) and the constant-velocity

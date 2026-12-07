@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2111.15001v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record three compiled statements in F. Bakharev, A. Enin, Yu. Petrova, and N. Rastegaev, *Impact of dissipation ratio on vanishing viscosity solutions of the Riemann problem for chemical flooding model* (`arXiv:2111.15001v1`) whose literal formulations admit counterexamples under the paper's standing assumptions `(F1)`–`(F4)`, `(A1)`–`(A3)`, and `A > 0`. In each case, the main conclusions of the paper (Theorem 1 and Theorem 2) remain valid unchanged, and the formalization provides both a verified counterexample to the literal statement and a proof of the sharpened statement used in the proof chain.

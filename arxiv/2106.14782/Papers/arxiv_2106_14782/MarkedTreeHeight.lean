@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Helmut Prodinger, "Weighted unary-binary
-   trees, Hex-trees, marked ordered trees, and related structures", arXiv:2106.14782 (v1),
+   trees, Hex-trees, marked ordered trees, and related structures", arXiv:2106.14782 (v2),
    https://arxiv.org/abs/2106.14782. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ Formalization of the singular expansion and Flajolet–Odlyzko singularity trans
 marked ordered trees from the conclusion of Section 5 (*Parameters of marked ordered trees — The
 height*, `main.tex:878, 888–920`, together with the abstract/introduction announcement at
 `main.tex:96`) of Helmut Prodinger, *"Weighted unary-binary trees, Hex-trees, marked ordered trees,
-and related structures"* (`arXiv:2106.14782v1`, text revision August 16, 2021), under standard Lean
+and related structures"* (`arXiv:2106.14782v2`, text revision August 16, 2021), under standard Lean
 axioms:
 1. Formal $(X)$-adic convergence `X_pow_dvd_markedTreeSeries_sub_markedHeightBoundSeries` of
    $p_h(z)$ to $A(z) = z(1 + v)$ as $h \to \infty$ (`main.tex:878`).

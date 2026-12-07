@@ -7,7 +7,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Edmund Weitz, "Hausdorff's forgotten proof
-   that almost all numbers are normal", arXiv:2102.00493v2, https://arxiv.org/abs/2102.00493v2,
+   that almost all numbers are normal", arXiv:2102.00493v5, https://arxiv.org/abs/2102.00493v5,
    DOI: https://doi.org/10.1007/s00591-021-00303-w. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -23,7 +23,7 @@ public import Mathlib.Analysis.Real.Pi.Bounds
 
 Formalization of all numerical and structural benchmark examples in Section 3 ("Normal numbers") of
 Edmund Weitz, *Hausdorff's forgotten proof that almost all numbers are normal*
-(`main.tex`, lines 144–237, `arXiv:2102.00493v2`).
+(`main.tex`, lines 144–237, `arXiv:2102.00493v5`).
 
 ## Main declarations
 

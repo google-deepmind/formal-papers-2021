@@ -23,7 +23,7 @@ and the maximum-variance upper bounds (`ecmc:max-var-bnd`, `bcmc:max-var-bnd`) o
 Appendix B of:
 Ru-Han Chen, Longguang Li, Jian Zhang, Wenyi Zhang, and Jing Zhou,
 *On the Capacity of MISO Optical Intensity Channels With Per-Antenna Intensity Constraints*
-(`arXiv:2111.11637v3`).
+(`arXiv:2111.11637v2`).
 
 It also provides a concrete counterexample disproving the literal unguarded threshold formula
 `rawOptThresholdB` in Theorem `bcmc:max-var-bnd` (`disproof_raw_bcmc_max_var_bnd`, logged in

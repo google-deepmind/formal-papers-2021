@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marco Federici, Ryota Tomioka, Patrick
-   Forré, "An Information-theoretic Approach to Distribution Shifts", arXiv:2106.03783 (v1),
+   Forré, "An Information-theoretic Approach to Distribution Shifts", arXiv:2106.03783 (v2),
    https://arxiv.org/abs/2106.03783. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,14 +22,14 @@ import TauCeti.InformationTheory.KullbackLeibler.Finite
 import TauCeti.Probability.Kernel.Composition.MeasureCompProd
 
 /-!
-# Cross-Entropy Evaluation Metric, IRM Gap, and Joint Non-Vacuity (`arXiv:2106.03783v1`)
+# Cross-Entropy Evaluation Metric, IRM Gap, and Joint Non-Vacuity (`arXiv:2106.03783v2`)
 
 This module formalizes the Section 4.1 conditional cross-entropy decomposition of KL predictive
 errors, the Appendix F.3 relationship between the sufficiency criterion and Invariant Risk
 Minimization (IRM) conditional-mean invariance (including a concrete counterexample to the
 converse), and joint non-vacuity witnesses for Propositions 1–5 and Appendices B.5 and D of
 Federici, Tomioka, and Forré, *"An Information-theoretic Approach to Distribution Shifts"*
-(`arXiv:2106.03783v1`), using standard Lean axioms.
+(`arXiv:2106.03783v2`), using standard Lean axioms.
 
 ## Main declarations
 

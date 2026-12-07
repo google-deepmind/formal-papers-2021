@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arkadiusz Jadczyk, "On the bundle of
-   Clifford algebras over the space of quadratic forms", arXiv:2103.09767 (v1),
+   Clifford algebras over the space of quadratic forms", arXiv:2103.09767 (v4),
    https://arxiv.org/abs/2103.09767, DOI: https://doi.org/10.1007/s00006-022-01251-x. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -27,7 +27,7 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Filtration
 
 This module formalizes Section 3.3.1 ("The action of alternating forms", `\label{sec:aaf}`) of
 Arkadiusz Jadczyk, *On the bundle of Clifford algebras over the space of quadratic forms*
-(`arXiv:2103.09767v1`, `main.tex`, lines 805–871) under standard
+(`arXiv:2103.09767v4`, `main.tex`, lines 805–871) under standard
 Lean axioms:
 
 1. **Duality between `⋀[R]^2 (Module.Dual R M)` and alternating bilinear forms `Alt(M)`**

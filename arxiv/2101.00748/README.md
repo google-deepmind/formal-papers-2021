@@ -1,5 +1,7 @@
 # Cycles of Arbitrary Length in Distance Graphs on $\mathbb{F}_q^d$ (`arXiv:2101.00748v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Alex Iosevich, Gail Jardine, and Brian McDonald, *Cycles of arbitrary length in distance graphs on $\mathbb{F}_q^d$* (`arXiv:2101.00748v1`, `main.tex`).
 
 All definitions, lemmas, propositions, theorems, and corollaries compiled in `main.tex` are proved **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) inside `namespace Papers.arxiv_2101_00748`, with zero `sorry`s, no extra axioms or megatheorems, and no `[DecidableEq F]` assumptions on public APIs. Statement completions (odd characteristic `ringChar F ≠ 2` for algebraic distance graphs, the `0 < δ < 1 / (2 ⌊n / 2⌋ ^ 2)` range in  and , the main-term factor in , and fixed edge value `= t` in $C_n^{\mathrm{dist}}$) are documented with formal counterexamples in [Formalization Notes](#formalization-notes) and [`Errata.lean`](Papers/arxiv_2101_00748/Errata.lean), and joint non-vacuity is verified by `Papers.arxiv_2101_00748.joint_nonvacuity_witness`.

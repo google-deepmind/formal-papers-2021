@@ -1,6 +1,8 @@
-# Probability Mass of Rademacher Sums Beyond One Standard Deviation (`arXiv:2104.10005v2`)
+# Probability Mass of Rademacher Sums Beyond One Standard Deviation (`arXiv:2104.10005v4`)
 
-Lean 4 formalization of Vojtěch Dvořák and Ohad Klein, *"Probability Mass of Rademacher Sums Beyond One Standard Deviation"* (`arXiv:2104.10005v2`, *SIAM Journal on Discrete Mathematics* 36(3), 2022, DOI: [10.1137/21m1428212](https://doi.org/10.1137/21m1428212)).
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Vojtěch Dvořák and Ohad Klein, *"Probability Mass of Rademacher Sums Beyond One Standard Deviation"* (`arXiv:2104.10005v4`, *SIAM Journal on Discrete Mathematics* 36(3), 2022, DOI: [10.1137/21m1428212](https://doi.org/10.1137/21m1428212)).
 
 ## Main Results
 
@@ -50,7 +52,7 @@ The paper's numerical dynamic-programming table `D(α, β)`, the eight pointwise
 - **Title**: Probability Mass of Rademacher Sums Beyond One Standard Deviation
 - **Authors**: Vojtěch Dvořák and Ohad Klein
 - **Original paper copyright**: Copyright © 2022 the author(s)
-- **Source**: [https://arxiv.org/abs/2104.10005](https://arxiv.org/abs/2104.10005) (`arXiv:2104.10005v2`, *SIAM Journal on Discrete Mathematics* 36(3), 2022, DOI: [10.1137/21m1428212](https://doi.org/10.1137/21m1428212))
+- **Source**: [https://arxiv.org/abs/2104.10005](https://arxiv.org/abs/2104.10005) (`arXiv:2104.10005v4`, *SIAM Journal on Discrete Mathematics* 36(3), 2022, DOI: [10.1137/21m1428212](https://doi.org/10.1137/21m1428212))
 - **License**: Creative Commons Attribution 4.0 International ([https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/); legal code: [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Warranty disclaimer**: The original work is provided without warranties of any kind (see Section 5 of the CC BY 4.0 legal code).
 - **Adaptation statement**: This Lean 4 formalization is an AI-generated adaptation translating and proving the mathematical definitions, lemmas, and theorems of the source paper into Lean 4. No endorsement by the original authors is implied.

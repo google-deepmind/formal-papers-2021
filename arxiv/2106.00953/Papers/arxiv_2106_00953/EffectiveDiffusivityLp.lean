@@ -47,11 +47,14 @@ This module establishes the probabilistic foundations along sample paths `scheme
   `Papers.«arxiv-2106.00953».abs_driftAtStep_le`,
   `Papers.«arxiv-2106.00953».schemePath2D_step_sub_eq`
 
-## Source correspondence & errata
+## Source correspondence
 
 * Compiled source `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`),
-  Section 4.4 (`sec:EstimateEffectiveDiffusivity`), Eqns. `(627)`–`(647)` and Remark at line 743.
-* Errata: None.
+  Section 4.4 (`sec:EstimateEffectiveDiffusivity`), lines 627–647 and Remark 4.4 at line 743.
+
+## Formalization notes
+
+None.
 -/
 
 public section
@@ -346,13 +349,11 @@ def driftAtStep (v : VelocityField 2) (dt : ℝ) (c : Fin 2) : SpaceTimeTorus 2 
 
 /-- Component `0` evaluation of `driftAtStep`. -/
 @[simp] theorem driftAtStep_zero (v : VelocityField 2) (dt : ℝ) :
-    driftAtStep v dt 0 = v.val 0 := by
-  rfl
+    driftAtStep v dt 0 = v.val 0 := by rfl
 
 /-- Component `1` evaluation of `driftAtStep`. -/
 @[simp] theorem driftAtStep_one (v : VelocityField 2) (dt : ℝ) :
-    driftAtStep v dt 1 = shiftedVel2 v dt := by
-  rfl
+    driftAtStep v dt 1 = shiftedVel2 v dt := by rfl
 
 /-- Smoothness of `driftAtStep v dt c`. -/
 theorem driftAtStep_smooth (v : VelocityField 2) (dt : ℝ) (c : Fin 2) :

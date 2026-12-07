@@ -1,18 +1,20 @@
-# Formalization of `arXiv:2101.00623v1`
+# Formalization of `arXiv:2101.00623v2`
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *Liouville-type results in two dimensions for stationary points of functionals with linear growth*
 - **Author(s)**: Michael Bildhauer, Martin Fuchs
 - **Copyright**: Copyright © 2021 Michael Bildhauer, Martin Fuchs (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.00623 (`arXiv:2101.00623v1`); arXiv math.AP (2021)
+- **Source**: https://arxiv.org/abs/2101.00623 (`arXiv:2101.00623v2`); arXiv math.AP (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` file are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview
 
-This directory formalizes all results and proofs of Michael Bildhauer and Martin Fuchs, *"Liouville-type results in two dimensions for stationary points of functionals with linear growth"* (`arXiv:2101.00623v1`, 2021), in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+This directory formalizes all results and proofs of Michael Bildhauer and Martin Fuchs, *"Liouville-type results in two dimensions for stationary points of functionals with linear growth"* (`arXiv:2101.00623v2`, 2021), in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 All declarations live inside `namespace Papers.arxiv_2101_00623` and are re-exported by [`Papers/arxiv_2101_00623.lean`](Papers/arxiv_2101_00623/).
 
@@ -31,7 +33,7 @@ All declarations live inside `namespace Papers.arxiv_2101_00623` and are re-expo
 
 ## Paper-to-Lean Result Index
 
-| Paper Result (`arXiv:2101.00623v1`) | Lean Declaration (`Papers.arxiv_2101_00623.*`) |
+| Paper Result (`arXiv:2101.00623v2`) | Lean Declaration (`Papers.arxiv_2101_00623.*`) |
 | :--- | :--- |
 | Section 1, Eqs. (1.2)–(1.3) linear growth (shifted & unshifted) | `exists_linear_growth_sub_grad_zero`, `exists_linear_growth_of_norm_grad_zero_lt` ([`MuEllipticSystem.lean`](Papers/arxiv_2101_00623/MuEllipticSystem.lean)) |
 | Section 1, minimal-surface integrand (`μ = 3`) & two `μ > 1` model families | `contDiff_minimalSurfaceDensity`, `norm_gradient_minimalSurfaceDensity_le`, `hessian_bounds_minimalSurfaceDensity`, `modelDensityOne_properties`, `modelDensityTwo_properties` ([`MuEllipticModels.lean`](Papers/arxiv_2101_00623/MuEllipticModels.lean)) |
@@ -52,4 +54,4 @@ All declarations live inside `namespace Papers.arxiv_2101_00623` and are re-expo
 
 ## Formalization Notes
 
-- **Section 1 linear-growth remark (`Liouville_linear_extended.tex:173-178`, `arXiv:2101.00623v1`)**: Immediately after Eqs. (1.2) and (1.3), the paper remarks that any `C²(ℝ^{2N})` density `F` satisfying `|∇F(Z)| ≤ M` and `λ (1 + |Z|)^{-μ} |Y|² ≤ D²F(Z)(Y, Y) ≤ Λ (1 + |Z|)^{-1} |Y|²` (`M, λ, Λ > 0`, `μ > 1`) satisfies two-sided linear growth `a |Z| - b ≤ F(Z) ≤ A |Z| + B` with `a, A > 0` and `b, B ≥ 0`. Because Eqs. (1.2)–(1.3) are invariant under subtracting a linear drift `Z ↦ F(Z) - ⟪v₀, Z⟫`, the lower slope bound `a > 0` can fail without controlling `∇F(0)`. Concretely, `Papers.arxiv_2101_00623.linearDriftCounterexampleDensity` (`F(Z) = √(1 + ‖Z‖²) - 2 Z_{(0,0)}` on `ℝ^{2 × 1}`) is verified under standard Lean axioms in `Papers.arxiv_2101_00623.not_exists_linear_growth_lower_of_linear_drift` ([`MuEllipticModels.lean`](Papers/arxiv_2101_00623/MuEllipticModels.lean)) to satisfy `C²`, Eq. (1.2) (`M = 3`), and Eq. (1.3) (`λ = 1`, `Λ = √2`, `μ = 3`) while admitting no `a > 0, b ≥ 0` with `a ‖Z‖ - b ≤ F(Z)`. Two sharp repairs are proved in [`MuEllipticSystem.lean`](Papers/arxiv_2101_00623/MuEllipticSystem.lean): (1) unconditionally under Eqs. (1.2)–(1.3), the drift-adjusted density `F(Z) - ⟪∇F(0), Z⟫` satisfies two-sided linear growth (`Papers.arxiv_2101_00623.exists_linear_growth_sub_grad_zero`); (2) unshifted two-sided linear growth holds whenever `‖∇F(0)‖ < λ / (μ - 1)` (`Papers.arxiv_2101_00623.exists_linear_growth_of_norm_grad_zero_lt`), in particular for every radial density `∇F(0) = 0`. None of Theorems 1.1 or 1.2 is affected, since the Euler–Lagrange equation depends only on `∇F(∇u) - ∇F(0)`.
+- **Section 1 linear-growth remark (`Liouville_linear_extended.tex:173-178`, `arXiv:2101.00623v2`)**: Immediately after Eqs. (1.2) and (1.3), the paper remarks that any `C²(ℝ^{2N})` density `F` satisfying `|∇F(Z)| ≤ M` and `λ (1 + |Z|)^{-μ} |Y|² ≤ D²F(Z)(Y, Y) ≤ Λ (1 + |Z|)^{-1} |Y|²` (`M, λ, Λ > 0`, `μ > 1`) satisfies two-sided linear growth `a |Z| - b ≤ F(Z) ≤ A |Z| + B` with `a, A > 0` and `b, B ≥ 0`. Because Eqs. (1.2)–(1.3) are invariant under subtracting a linear drift `Z ↦ F(Z) - ⟪v₀, Z⟫`, the lower slope bound `a > 0` can fail without controlling `∇F(0)`. Concretely, `Papers.arxiv_2101_00623.linearDriftCounterexampleDensity` (`F(Z) = √(1 + ‖Z‖²) - 2 Z_{(0,0)}` on `ℝ^{2 × 1}`) is verified under standard Lean axioms in `Papers.arxiv_2101_00623.not_exists_linear_growth_lower_of_linear_drift` ([`MuEllipticModels.lean`](Papers/arxiv_2101_00623/MuEllipticModels.lean)) to satisfy `C²`, Eq. (1.2) (`M = 3`), and Eq. (1.3) (`λ = 1`, `Λ = √2`, `μ = 3`) while admitting no `a > 0, b ≥ 0` with `a ‖Z‖ - b ≤ F(Z)`. Two sharp repairs are proved in [`MuEllipticSystem.lean`](Papers/arxiv_2101_00623/MuEllipticSystem.lean): (1) unconditionally under Eqs. (1.2)–(1.3), the drift-adjusted density `F(Z) - ⟪∇F(0), Z⟫` satisfies two-sided linear growth (`Papers.arxiv_2101_00623.exists_linear_growth_sub_grad_zero`); (2) unshifted two-sided linear growth holds whenever `‖∇F(0)‖ < λ / (μ - 1)` (`Papers.arxiv_2101_00623.exists_linear_growth_of_norm_grad_zero_lt`), in particular for every radial density `∇F(0) = 0`. None of Theorems 1.1 or 1.2 is affected, since the Euler–Lagrange equation depends only on `∇F(∇u) - ∇F(0)`.

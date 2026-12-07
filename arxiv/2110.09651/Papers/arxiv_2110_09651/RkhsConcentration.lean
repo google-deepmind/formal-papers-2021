@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Song Liu, "Estimating the Arc Length of the
-   Optimal ROC Curve and Lower Bounding the Maximal AUC", arXiv:2110.09651v1,
+   Optimal ROC Curve and Lower Bounding the Maximal AUC", arXiv:2110.09651v3,
    https://arxiv.org/abs/2110.09651. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ Formalizes Appendix I (Lemma 1, repaired universal concentration constant `1 / 1
 counterexample to the paper's unscaled exponent constant `1`) and Hilbert–Schmidt empirical
 rank-one and Hessian operator norm concentration bounds in support of Section 4.3 of Song Liu,
 *Estimating the Arc Length of the Optimal ROC Curve and Lower Bounding the Maximal AUC*
-(`arXiv:2110.09651v1`, `neurips_2022.tex`).
+(`arXiv:2110.09651v3`, `neurips_2022.tex`).
 
 ## Main declarations
 

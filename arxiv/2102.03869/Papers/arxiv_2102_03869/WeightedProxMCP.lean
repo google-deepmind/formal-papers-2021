@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tristan Deleu, Yoshua Bengio, "Structured
-   Sparsity Inducing Adaptive Optimizers for Deep Learning", arXiv:2102.03869 (v1),
+   Sparsity Inducing Adaptive Optimizers for Deep Learning", arXiv:2102.03869 (v2),
    https://arxiv.org/abs/2102.03869. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -38,7 +38,7 @@ approximation error bound, and search-interval bounds on the secular root $\thet
 
 ## Source correspondence
 
-Anchored to `main.tex` (`arXiv:2102.03869v1`):
+Anchored to `main.tex` (`arXiv:2102.03869v2`):
 - Section 3.3 (closed-form unweighted $\mathrm{MCP} / \ell_2$ proximal operator): `prox_mcp_l2_eq`.
 - `\label{thm:weighted-prox-mcp-l2}`, `\eqref{eq:weighted-prox-mcp-l2}`,
   `\eqref{eq:weighted-prox-mcp-l2-theta}` (Section 4 & Appendix A.3): `mcpWeightedSecular`,

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tor Lattimore, Botao Hao, "Bandit Phase
-   Retrieval", arXiv:2106.01660 (v1), https://arxiv.org/abs/2106.01660. Original paper copyright
+   Retrieval", arXiv:2106.01660 (v2), https://arxiv.org/abs/2106.01660. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ public import Papers.arxiv_2106_01660.WarmStartLoop
 
 This module formalizes the warm-start inductive correctness proof, high-probability alignment
 guarantee, expected stopping-time bound (``), and Stage-1 expected regret bound
-from Sections 5–6 of *Bandit Phase Retrieval* (`arXiv:2106.01660v1`) under standard Lean axioms.
+from Sections 5–6 of *Bandit Phase Retrieval* (`arXiv:2106.01660v2`) under standard Lean axioms.
 
 ## Main declarations
 

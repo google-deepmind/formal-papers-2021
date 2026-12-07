@@ -24,9 +24,10 @@ sources:
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2021
-    url: "https://arxiv.org/abs/2102.12824v1"
+    url: "https://arxiv.org/abs/2102.12824v2"
     source_category: "arxiv"
-    arxiv: "2102.12824v1"
+    arxiv: "2102.12824"
+    arxiv_version: "v2"
     language: "en"
     note: "arXiv open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)."
 

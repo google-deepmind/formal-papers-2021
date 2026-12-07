@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bruno Mera, Tomoki Ozawa, "Engineering
-   geometrically flat Chern bands with Fubini-Study K\"ahler structure", arXiv:2107.09039 (v1),
+   geometrically flat Chern bands with Fubini-Study K\"ahler structure", arXiv:2107.09039 (v2),
    https://arxiv.org/abs/2107.09039, DOI: https://doi.org/10.1103/PhysRevB.104.115160. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -19,7 +19,7 @@ public import Papers.arxiv_2107_09039.FidelityDiscretization
 
 Formalization of Appendix B link and plaquette Wilson-loop discretization formulas of Mera and
 Ozawa (*Engineering geometrically flat Chern bands with Fubini–Study Kähler structure*,
-`arXiv:2107.09039v1`), re-exporting Section 6.A (`HamiltonianTruncation`) and the second-order
+`arXiv:2107.09039v2`), re-exporting Section 6.A (`HamiltonianTruncation`) and the second-order
 Bloch fidelity analysis (`FidelityDiscretization`), verified under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`):
 

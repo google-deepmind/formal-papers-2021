@@ -12,6 +12,7 @@ module
 -/
 
 public import PaperLib.InformationTheory.KullbackLeibler.ReferenceTriangle
+public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
@@ -19,7 +20,6 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
 /-!
@@ -74,17 +74,14 @@ Alsup, Venturi, and Peherstorfer (`arXiv:2104.01945v1`), under standard Lean axi
 
 ## Source correspondence
 
-* `arXiv:2104.01945v1`, Section 2.1 (`\label{sec:SLSVGD:SVGD}`): SVGD particle ODE
-  `\eqref{eq:Prelim:GradDescent}`, forward Euler update `\eqref{eq:Prelim:SVGDUpdate}`, and
-  mean-field PDE `\eqref{eq:Prelim:ContSVGD}`.
-* `arXiv:2104.01945v1`, Section 2.2 (`\label{sec:SLSVGD:SVGD_intractable}`): single-level
-  computational cost `\eqref{eq:Prelim:CSL}` and Hellinger–KL divergence inequality
-  `\eqref{eq:Prelim:div_rel}`.
-* `arXiv:2104.01945v1`, Section 3.1 (`\label{sec:MLSVGD:MLSVGD}`): continuous multilevel SVGD
-  measure recursion and total computational cost `\eqref{eq:MLSVGD:MLSVGD_costs}`.
-* `arXiv:2104.01945v1`, Appendix A (`\label{appx:Metrics}`): Hellinger distance
-  `\eqref{eq:hellinger}`, Kullback–Leibler divergence `\eqref{eq:kldiv}`, and $L^2(\mu)$ norm
-  `\eqref{eq:appx:L2Norm}`.
+* `arXiv:2104.01945v1`, Section 2.1: SVGD particle ODE (Eq. (1)), forward Euler update
+  (Eq. (2)), and mean-field PDE (Eq. (3)).
+* `arXiv:2104.01945v1`, Section 2.2: single-level computational cost (Eq. (4)) and
+  Hellinger–KL divergence inequality (Remark 1, Eq. (5)).
+* `arXiv:2104.01945v1`, Section 3.1: continuous multilevel SVGD measure recursion and total
+  computational cost (Eq. (6)).
+* `arXiv:2104.01945v1`, Appendix A: Hellinger distance (Eq. (46)), Kullback–Leibler divergence
+  (Eq. (47)), and $L^2(\mu)$ norm (Eq. (49)).
 -/
 
 public section
@@ -298,7 +295,7 @@ theorem svgdVelocityField_empirical {d N : ℕ} (hN : 0 < N)
 
 /-- The continuous-time SVGD particle system of ordinary differential equations for `N` particles
 in `ℝ^d`. -/
-def IsSVGDParticleODE {d N : ℕ}
+@[expose] def IsSVGDParticleODE {d N : ℕ}
     (K : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ)
     (grad1K : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
     (scoreEta : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
@@ -391,7 +388,7 @@ theorem svgdEulerStep_eq_add_smul_svgdVelocityField {d N : ℕ} (hN : 0 < N)
 /-- Weak formulation of the mean-field SVGD continuity PDE on `[0, ∞)`: for every compactly
 supported differentiable test function `φ` and every `t ≥ 0`,
 `d/dt ∫ φ dμ_t = ∫ ⟨∇φ, svgdVelocityField K grad1K scoreEta (μ t)⟩ dμ_t`. -/
-def IsWeakMeanFieldSVGD {d : ℕ}
+@[expose] def IsWeakMeanFieldSVGD {d : ℕ}
     (K : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ)
     (grad1K : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
     (scoreEta : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))

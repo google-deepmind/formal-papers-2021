@@ -66,7 +66,7 @@ ${}^{RL} D_{x+}^\alpha$ (approximated by forward shifts $\delta_{-h}^\alpha$); w
   `ApproximatesRightOrderAt`).
 -/
 
-@[expose] public section
+public section
 
 open Asymptotics Complex Filter MeasureTheory NumericalAnalysis Set
 open scoped Convolution ENNReal Topology
@@ -81,7 +81,7 @@ noncomputable def leftRLDeriv (α : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
     (fun y ↦ ∫ η in Iio y, (y - η) ^ (((⌊α⌋₊ + 1 : ℕ) : ℝ) - α - 1) * f η) x
 lemma leftRLDeriv_def (α : ℝ) (f : ℝ → ℝ) (x : ℝ) :
     leftRLDeriv α f x = (Real.Gamma (((⌊α⌋₊ + 1 : ℕ) : ℝ) - α))⁻¹ * iteratedDeriv (⌊α⌋₊ + 1)
-      (fun y ↦ ∫ η in Iio y, (y - η) ^ (((⌊α⌋₊ + 1 : ℕ) : ℝ) - α - 1) * f η) x := rfl
+      (fun y ↦ ∫ η in Iio y, (y - η) ^ (((⌊α⌋₊ + 1 : ℕ) : ℝ) - α - 1) * f η) x := by rfl
 @[simp, grind =] lemma leftRLDeriv_zero (α x : ℝ) : leftRLDeriv α (fun _ ↦ 0) x = 0 := by
   simp [leftRLDeriv_def]
 /-- Whole-line right Riemann–Liouville fractional derivative of real order $\alpha$. -/
@@ -91,7 +91,7 @@ noncomputable def rightRLDeriv (α : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
 lemma rightRLDeriv_def (α : ℝ) (f : ℝ → ℝ) (x : ℝ) :
     rightRLDeriv α f x = (-1 : ℝ) ^ (⌊α⌋₊ + 1) * (Real.Gamma (((⌊α⌋₊ + 1 : ℕ) : ℝ) - α))⁻¹ *
       iteratedDeriv (⌊α⌋₊ + 1)
-        (fun y ↦ ∫ η in Ioi y, (η - y) ^ (((⌊α⌋₊ + 1 : ℕ) : ℝ) - α - 1) * f η) x := rfl
+        (fun y ↦ ∫ η in Ioi y, (η - y) ^ (((⌊α⌋₊ + 1 : ℕ) : ℝ) - α - 1) * f η) x := by rfl
 @[simp, grind =] lemma rightRLDeriv_zero (α x : ℝ) : rightRLDeriv α (fun _ ↦ 0) x = 0 := by
   simp [rightRLDeriv_def]
 
@@ -101,7 +101,8 @@ noncomputable def leftCaputoDeriv (α : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :
     ∫ η in Iio x, (x - η) ^ (((⌊α⌋₊ + 1 : ℕ) : ℝ) - α - 1) * iteratedDeriv (⌊α⌋₊ + 1) f η
 lemma leftCaputoDeriv_def (α : ℝ) (f : ℝ → ℝ) (x : ℝ) :
     leftCaputoDeriv α f x = (Real.Gamma (((⌊α⌋₊ + 1 : ℕ) : ℝ) - α))⁻¹ *
-      ∫ η in Iio x, (x - η) ^ (((⌊α⌋₊ + 1 : ℕ) : ℝ) - α - 1) * iteratedDeriv (⌊α⌋₊ + 1) f η := rfl
+      ∫ η in Iio x, (x - η) ^ (((⌊α⌋₊ + 1 : ℕ) : ℝ) - α - 1) * iteratedDeriv (⌊α⌋₊ + 1) f η := by
+  rfl
 @[simp, grind =] lemma leftCaputoDeriv_zero (α x : ℝ) : leftCaputoDeriv α (fun _ ↦ 0) x = 0 := by
   simp [leftCaputoDeriv_def]
 /-- Whole-line right Caputo fractional derivative of real order $\alpha$. -/
@@ -110,7 +111,8 @@ noncomputable def rightCaputoDeriv (α : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ 
     ∫ η in Ioi x, (η - x) ^ (((⌊α⌋₊ + 1 : ℕ) : ℝ) - α - 1) * iteratedDeriv (⌊α⌋₊ + 1) f η
 lemma rightCaputoDeriv_def (α : ℝ) (f : ℝ → ℝ) (x : ℝ) :
     rightCaputoDeriv α f x = (-1 : ℝ) ^ (⌊α⌋₊ + 1) * (Real.Gamma (((⌊α⌋₊ + 1 : ℕ) : ℝ) - α))⁻¹ *
-      ∫ η in Ioi x, (η - x) ^ (((⌊α⌋₊ + 1 : ℕ) : ℝ) - α - 1) * iteratedDeriv (⌊α⌋₊ + 1) f η := rfl
+      ∫ η in Ioi x, (η - x) ^ (((⌊α⌋₊ + 1 : ℕ) : ℝ) - α - 1) * iteratedDeriv (⌊α⌋₊ + 1) f η := by
+  rfl
 @[simp, grind =] lemma rightCaputoDeriv_zero (α x : ℝ) : rightCaputoDeriv α (fun _ ↦ 0) x = 0 := by
   simp [rightCaputoDeriv_def]
 
@@ -118,14 +120,14 @@ lemma rightCaputoDeriv_def (α : ℝ) (f : ℝ → ℝ) (x : ℝ) :
 noncomputable def gtaDiffLeft (α h r : ℝ) (w : ℕ → ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
   h ^ (-α) * ∑' k : ℕ, w k * f (x - ((k : ℝ) - r) * h)
 lemma gtaDiffLeft_def (α h r : ℝ) (w : ℕ → ℝ) (f : ℝ → ℝ) (x : ℝ) :
-    gtaDiffLeft α h r w f x = h ^ (-α) * ∑' k : ℕ, w k * f (x - ((k : ℝ) - r) * h) := rfl
+    gtaDiffLeft α h r w f x = h ^ (-α) * ∑' k : ℕ, w k * f (x - ((k : ℝ) - r) * h) := by rfl
 @[simp, grind =] lemma gtaDiffLeft_zero (α h r : ℝ) (w : ℕ → ℝ) (x : ℝ) :
     gtaDiffLeft α h r w (fun _ ↦ 0) x = 0 := by simp [gtaDiffLeft_def]
 /-- Right (forward-shifted) Grünwald-type difference operator. -/
 noncomputable def gtaDiffRight (α h r : ℝ) (w : ℕ → ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
   h ^ (-α) * ∑' k : ℕ, w k * f (x + ((k : ℝ) - r) * h)
 lemma gtaDiffRight_def (α h r : ℝ) (w : ℕ → ℝ) (f : ℝ → ℝ) (x : ℝ) :
-    gtaDiffRight α h r w f x = h ^ (-α) * ∑' k : ℕ, w k * f (x + ((k : ℝ) - r) * h) := rfl
+    gtaDiffRight α h r w f x = h ^ (-α) * ∑' k : ℕ, w k * f (x + ((k : ℝ) - r) * h) := by rfl
 @[simp, grind =] lemma gtaDiffRight_zero (α h r : ℝ) (w : ℕ → ℝ) (x : ℝ) :
     gtaDiffRight α h r w (fun _ ↦ 0) x = 0 := by simp [gtaDiffRight_def]
 
@@ -133,34 +135,34 @@ lemma gtaDiffRight_def (α h r : ℝ) (w : ℕ → ℝ) (f : ℝ → ℝ) (x : �
 noncomputable def grunwaldApproxLeft (α h : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
   gtaDiffLeft α h 0 (grunwaldCoeff α) f x
 lemma grunwaldApproxLeft_def (α h : ℝ) (f : ℝ → ℝ) (x : ℝ) :
-    grunwaldApproxLeft α h f x = gtaDiffLeft α h 0 (grunwaldCoeff α) f x := rfl
+    grunwaldApproxLeft α h f x = gtaDiffLeft α h 0 (grunwaldCoeff α) f x := by rfl
 @[simp, grind =] lemma grunwaldApproxLeft_zero (α h x : ℝ) :
     grunwaldApproxLeft α h (fun _ ↦ 0) x = 0 := by simp [grunwaldApproxLeft_def]
 /-- Unshifted right Grünwald difference approximation. -/
 noncomputable def grunwaldApproxRight (α h : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
   gtaDiffRight α h 0 (grunwaldCoeff α) f x
 lemma grunwaldApproxRight_def (α h : ℝ) (f : ℝ → ℝ) (x : ℝ) :
-    grunwaldApproxRight α h f x = gtaDiffRight α h 0 (grunwaldCoeff α) f x := rfl
+    grunwaldApproxRight α h f x = gtaDiffRight α h 0 (grunwaldCoeff α) f x := by rfl
 @[simp, grind =] lemma grunwaldApproxRight_zero (α h x : ℝ) :
     grunwaldApproxRight α h (fun _ ↦ 0) x = 0 := by simp [grunwaldApproxRight_def]
 /-- Shifted left Grünwald difference approximation with shift $r$. -/
 noncomputable def shiftedGrunwaldApproxLeft (α h r : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
   gtaDiffLeft α h r (grunwaldCoeff α) f x
 lemma shiftedGrunwaldApproxLeft_def (α h r : ℝ) (f : ℝ → ℝ) (x : ℝ) :
-    shiftedGrunwaldApproxLeft α h r f x = gtaDiffLeft α h r (grunwaldCoeff α) f x := rfl
+    shiftedGrunwaldApproxLeft α h r f x = gtaDiffLeft α h r (grunwaldCoeff α) f x := by rfl
 @[simp, grind =] lemma shiftedGrunwaldApproxLeft_zero_shift (α h : ℝ) (f : ℝ → ℝ) (x : ℝ) :
-    shiftedGrunwaldApproxLeft α h 0 f x = grunwaldApproxLeft α h f x := rfl
+    shiftedGrunwaldApproxLeft α h 0 f x = grunwaldApproxLeft α h f x := by rfl
 /-- Shifted right Grünwald difference approximation with shift $r$. -/
 noncomputable def shiftedGrunwaldApproxRight (α h r : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
   gtaDiffRight α h r (grunwaldCoeff α) f x
 lemma shiftedGrunwaldApproxRight_def (α h r : ℝ) (f : ℝ → ℝ) (x : ℝ) :
-    shiftedGrunwaldApproxRight α h r f x = gtaDiffRight α h r (grunwaldCoeff α) f x := rfl
+    shiftedGrunwaldApproxRight α h r f x = gtaDiffRight α h r (grunwaldCoeff α) f x := by rfl
 @[simp, grind =] lemma shiftedGrunwaldApproxRight_zero_shift (α h : ℝ) (f : ℝ → ℝ) (x : ℝ) :
-    shiftedGrunwaldApproxRight α h 0 f x = grunwaldApproxRight α h f x := rfl
+    shiftedGrunwaldApproxRight α h 0 f x = grunwaldApproxRight α h f x := by rfl
 
 /-- Generating power series $W(z) = \sum_{k=0}^\infty w_k z^k$ of a weight sequence $w$. -/
 noncomputable def gtgSeries (w : ℕ → ℝ) (z : ℝ) : ℝ := ∑' k : ℕ, w k * z ^ k
-lemma gtgSeries_def (w : ℕ → ℝ) (z : ℝ) : gtgSeries w z = ∑' k : ℕ, w k * z ^ k := rfl
+lemma gtgSeries_def (w : ℕ → ℝ) (z : ℝ) : gtgSeries w z = ∑' k : ℕ, w k * z ^ k := by rfl
 @[simp, grind =] lemma gtgSeries_zero (w : ℕ → ℝ) : gtgSeries w 0 = w 0 := by
   rw [gtgSeries_def, tsum_eq_single 0]; · simp
   · intro k hk; simp [zero_pow hk]
@@ -171,7 +173,8 @@ theorem gtgSeries_grunwaldCoeff {α z : ℝ} (hz : |z| < 1) :
 noncomputable def gtgNormalizedSymbol (α r : ℝ) (w : ℕ → ℝ) (z : ℝ) : ℝ :=
   z ^ (-α) * gtgSeries w (Real.exp (-z)) * Real.exp (r * z)
 lemma gtgNormalizedSymbol_def (α r : ℝ) (w : ℕ → ℝ) (z : ℝ) :
-    gtgNormalizedSymbol α r w z = z ^ (-α) * gtgSeries w (Real.exp (-z)) * Real.exp (r * z) := rfl
+    gtgNormalizedSymbol α r w z = z ^ (-α) * gtgSeries w (Real.exp (-z)) * Real.exp (r * z) := by
+  rfl
 @[simp, grind =] lemma gtgNormalizedSymbol_zero_shift (α : ℝ) (w : ℕ → ℝ) (z : ℝ) :
     gtgNormalizedSymbol α 0 w z = z ^ (-α) * gtgSeries w (Real.exp (-z)) := by
   simp [gtgNormalizedSymbol_def]
@@ -190,12 +193,12 @@ lemma hasRightGLDerivAt_def (α : ℝ) (f : ℝ → ℝ) (x val : ℝ) : HasRigh
 noncomputable def leftGLDeriv (α : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
   limUnder (𝓝[>] 0) (fun h ↦ grunwaldApproxLeft α h f x)
 lemma leftGLDeriv_def (α : ℝ) (f : ℝ → ℝ) (x : ℝ) :
-    leftGLDeriv α f x = limUnder (𝓝[>] 0) (fun h ↦ grunwaldApproxLeft α h f x) := rfl
+    leftGLDeriv α f x = limUnder (𝓝[>] 0) (fun h ↦ grunwaldApproxLeft α h f x) := by rfl
 /-- Whole-line right Grünwald–Letnikov fractional derivative. -/
 noncomputable def rightGLDeriv (α : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
   limUnder (𝓝[>] 0) (fun h ↦ grunwaldApproxRight α h f x)
 lemma rightGLDeriv_def (α : ℝ) (f : ℝ → ℝ) (x : ℝ) :
-    rightGLDeriv α f x = limUnder (𝓝[>] 0) (fun h ↦ grunwaldApproxRight α h f x) := rfl
+    rightGLDeriv α f x = limUnder (𝓝[>] 0) (fun h ↦ grunwaldApproxRight α h f x) := by rfl
 /-- Evaluation of `leftGLDeriv` from `HasLeftGLDerivAt`. -/
 theorem HasLeftGLDerivAt.leftGLDeriv_eq {α : ℝ} {f : ℝ → ℝ} {x val : ℝ}
     (h : HasLeftGLDerivAt α f x val) : leftGLDeriv α f x = val := h.limUnder_eq
@@ -830,7 +833,7 @@ theorem angularFourier_gtaDiffLeft {α h r : ℝ} {w : ℕ → ℝ} {f : ℝ →
 
 /-- Canonical smooth integrable cutoff-exponential $\psi(y) = \mathrm{e}^y \,\chi(2 - y)$. -/
 noncomputable def cutoffExp (y : ℝ) : ℝ := Real.exp y * Real.smoothTransition (2 - y)
-lemma cutoffExp_def (y : ℝ) : cutoffExp y = Real.exp y * Real.smoothTransition (2 - y) := rfl
+lemma cutoffExp_def (y : ℝ) : cutoffExp y = Real.exp y * Real.smoothTransition (2 - y) := by rfl
 /-- `cutoffExp` is $C^\infty$ smooth on $\mathbb{R}$. -/
 theorem contDiff_cutoffExp : ContDiff ℝ (⊤ : ℕ∞) cutoffExp :=
   Real.contDiff_exp.mul (Real.smoothTransition.contDiff.comp (contDiff_const.sub contDiff_id))

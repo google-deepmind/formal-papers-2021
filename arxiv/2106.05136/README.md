@@ -1,5 +1,7 @@
 # Hemivariational Inequalities on Graphs (`arXiv:2106.05136v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Nouhayla Ait Oussaid, Khalid Akhlil, Sultana Ben Aadi, Mourad El Ouali, and Anand Srivastav, *Hemivariational Inequalities on Graphs* (`arXiv:2106.05136v1`, `main.tex`), proved strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 All compiled mathematical definitions, propositions, lemmas, theorems, and proofs in Sections 2–5 are formalized in `namespace Papers.arxiv_2106_05136`, together with sharp repairs and verified counterexamples for three statement discrepancies documented under `## Formalization Notes` below and a concrete joint non-vacuity witness. Section 6 (`main.tex`, lines 779–816) consists of informal concluding remarks and extension sketches without stated proofs.

@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2108.07356"
     source_category: "arxiv"
     arxiv: "2108.07356"
+    arxiv_version: "v4"
     venue: "Journal of Machine Learning Research, 24(147):1-56, 2023"
 
 related_formalizations:

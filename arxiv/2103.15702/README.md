@@ -1,14 +1,16 @@
 # Limits of real numbers in the binary signed digit representation
 
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the coinductive signed-digit convergence theorems, constructive Cauchy
 translations, and square-root and multiplication algorithms from Franziskus Wiesnet and Nils Köpp,
-*Limits of real numbers in the binary signed digit representation* (`arXiv:2103.15702v1`, published
+*Limits of real numbers in the binary signed digit representation* (`arXiv:2103.15702v5`, published
 in *Logical Methods in Computer Science*, Vol. 18, Issue 3, Paper 24, 2022).
 
 ## Formalization Notes
 
 Every top-level theorem, proposition, and lemma statement in compiled Sections 2–4 of
-`limit.tex` (`arXiv:2103.15702v1`) holds mathematically as stated.
+`limit.tex` (`arXiv:2103.15702v5`) holds mathematically as stated.
 However, under Definition `\ref{def:Cauchy}` (`|x - as n| < 2^{-(p + 1)}` for `n ≥ M p`), four
 explicit modulus/index formulas inside compiled proofs and extracted-program listings require
 minor shifts or index corrections. Each discrepancy below is verified by a compiling Lean
@@ -100,7 +102,7 @@ counterexample on the canonical carriers and paired with its amended theorem.
 
 - **Formalized mathematical and algorithmic scope**: All formal definitions, lemmas, propositions,
   and theorems in compiled Sections 2–4 of `limit.tex`
-  (`arXiv:2103.15702v1`) are formalized in `namespace Papers.arxiv_2103_15702`, together with
+  (`arXiv:2103.15702v5`) are formalized in `namespace Papers.arxiv_2103_15702`, together with
   total definitions and evaluation-soundness proofs for the extracted stream and Cauchy-real
   algorithms (`cCoICompat`, `cCoIClosureInv`, `cStrToCs`, `cApproxSplitZeroPtFive`, `cCsToStrAux`,
   `cCsToStr`, `qPlus`, `qMinus`, `cTripleCases`, `coilim`, `coilimAdd`, `cRealComplete`, `cCoILim`,

@@ -16,7 +16,7 @@ public import Papers.arxiv_2103_01357.CorrectedWhittle
 # Verification of General Consistency Assumptions for the Corrected Whittle Proxy
 
 This module completes the Section 5 verification of Tang, Kirch, Lee, and Meyer
-(`arXiv:2103.01357v1`) for the corrected Whittle likelihood proxy model on `ParamSpace m M`:
+(`arXiv:2103.01357v3`) for the corrected Whittle likelihood proxy model on `ParamSpace m M`:
 
 - `tendsto_neg_div_card_expect_logCorrectedWhittle`: pointwise convergence of the normalized
   negative expected log-proxy `-n⁻¹ E[ln Rₙ(φ)]` to `limitRateH φ₀ φ.1` via Szegő's
@@ -32,7 +32,7 @@ This module completes the Section 5 verification of Tang, Kirch, Lee, and Meyer
 
 ## Source correspondence
 
-- `JTSA_arxiv.tex` (`arXiv:2103.01357v1`):
+- `JTSA_arxiv.tex` (`arXiv:2103.01357v3`):
   - Section 5 (`\label{section:5}`): verification of Assumptions `\label{ass:2.1}`,
     `\label{ass:2.2}` (`\label{eq:4.2}`), and `\label{ass:2.3}` (`\label{eq:4.3}`).
 

@@ -1,5 +1,7 @@
 # On the independence of Robinson's set of axioms for propositional calculus
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Benoît Jubin's note *"On the independence of Robinson's set of axioms for propositional calculus"* (`arXiv:2109.14745`, revision `v2`).
 
 ## Source & Attribution
@@ -7,14 +9,14 @@ Formalization in Lean 4 of Benoît Jubin's note *"On the independence of Robinso
 - **Title**: *On the independence of Robinson's set of axioms for propositional calculus*
 - **Author(s)**: Benoît Jubin
 - **Copyright**: Copyright © 2021 Benoît Jubin (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.14745v2 (`arXiv:2109.14745`, revision `v2`, submitted 2021-09-29, updated 2022-08-18); arXiv math.LO
+- **Source**: https://arxiv.org/abs/2109.14745v4 (`arXiv:2109.14745`, revision `v2`, submitted 2021-09-29, updated 2022-08-18); arXiv math.LO
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Scope
 
-This formalization covers all definitions, truth tables, and independence theorems in `main.tex` (`arXiv:2109.14745v2`, originally dated 29 September 2021, updated 18 August 2022 with the Addendum) unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+This formalization covers all definitions, truth tables, and independence theorems in `main.tex` (`arXiv:2109.14745v4`, originally dated 29 September 2021, updated 18 August 2022 with the Addendum) unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 Specifically, over the abstract logical-matrix and Hilbert-calculus framework (`MatrixLogic.LogicalMatrix`, `MatrixLogic.SetFmlaCalculus`, `MatrixLogic.SetFmlaProvable`, `MatrixLogic.IsSetFmlaLogic`), we formalize:
 

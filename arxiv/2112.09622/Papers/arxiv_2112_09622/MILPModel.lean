@@ -40,13 +40,14 @@ minimization of total target-value changes (`tvChangeCount`, `networkTVChangeCou
 
 ## Source correspondence
 
-Corresponds to Section 5.3 (, lines 640--719)
-of `main_arxiv.tex` (`arXiv:2112.09622v1`).
+Corresponds to Section 5.3 (Equations `(15a)`–`(15e)`, lines 640--719) of `main_arxiv.tex`
+(`arXiv:2112.09622v1`).
 
 ## Formalization Notes
 
-None (printed equation `(9a)` writes `\mathrm{by}` for open mode `\mathrm{op}` as noted in
-Section 5.1; `v.mOp` matches the open-mode set `staPushOpenOn`).
+- Printed equation `(15a)` (line 690) writes `\mathrm{by}` for open mode `\mathrm{op}`, whereas
+  Section 5.1 (line 530) excludes bypass mode and lines 650--655 define `Θ_a^{op}`; `v.mOp` in
+  `IsMILPStepFeasible` matches `staPushOpenOn`.
 -/
 
 public section
@@ -239,7 +240,7 @@ lemma isMILPStepFeasible_iff (existing : Finset TargetValueType) (lb ub : Target
       (∀ x ∈ existing,
         (∑ y ∈ (staPushAllOn existing).filter
             (fun y ↦ y.stable ≠ some x ∧ y.pushing.priority < x.priority), theta y) = 1 →
-          IsWeaklySatisfied tv v.state x) := Iff.rfl
+          IsWeaklySatisfied tv v.state x) := by rfl
 
 private lemma sum_eq_zero_of_binary_zero {S : Finset StaPushCombi} {theta : StaPushCombi → ℝ}
     (hbin : ∀ y ∈ S, Optimization.IsBinary (theta y)) (hsum : ∑ y ∈ S, theta y = 0)

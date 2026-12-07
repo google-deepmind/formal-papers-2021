@@ -25,7 +25,7 @@ import Mathlib.Tactic.Positivity
 # Relations Between Sombor Coindex and Other Topological Coindices
 
 Formalization of Section 4 (`main.tex` L228–270) of Phanjoubam Chinglensana and Sainkupar Mn
-Mawiong, *On Sombor coindex of graphs* (`arXiv:2109.03108v1`):
+Mawiong, *On Sombor coindex of graphs* (`arXiv:2109.03108v2`):
 
 1. **Pólya–Szegő inequality and equality characterization** (``):
    - `polyaSzego_ineq`: upper bound on

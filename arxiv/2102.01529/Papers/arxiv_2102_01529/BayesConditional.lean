@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arthur J. Parzygnat, "Conditional
-   Distributions for Quantum Systems", arXiv:2102.01529 (v1), https://arxiv.org/abs/2102.01529,
+   Distributions for Quantum Systems", arXiv:2102.01529 (v3), https://arxiv.org/abs/2102.01529,
    DOI: https://doi.org/10.4204/EPTCS.343.1. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -20,7 +20,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 # Bayes Maps, Conditional Distributions, and Almost-Everywhere Equivalence
 
 This module formalizes Sections 3 and 4 of Arthur J. Parzygnat, *Conditional Distributions for
-Quantum Systems* (`arXiv:2102.01529v1`), establishing:
+Quantum Systems* (`arXiv:2102.01529v3`), establishing:
 
 * Categorical definitions of state-preserving morphisms, left/right Bayes maps, and left/right
   Bayesian inverses in a (not necessarily wide or monoidal) subcategory specified by

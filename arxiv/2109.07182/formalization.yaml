@@ -22,6 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2109.07182"
     source_category: "arxiv"
     arxiv: "2109.07182"
+    arxiv_version: "v3"
     venue: "Constructive Mathematical Analysis, vol. 5 issue 3 (2022) 119-133"
 
 related_formalizations:

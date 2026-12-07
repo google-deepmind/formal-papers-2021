@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2104.08468"
     source_category: "arxiv"
     arxiv: "2104.08468"
+    arxiv_version: "v1"
     submitted_date: "2022-01-01"
     doi: "10.3934/dcds.2021189"
     venue: "Discrete and Continuous Dynamical Systems (Rank #241)"

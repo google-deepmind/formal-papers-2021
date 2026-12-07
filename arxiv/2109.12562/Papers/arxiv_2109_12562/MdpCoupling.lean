@@ -47,7 +47,7 @@ discounted cost (Section IV-C, Eq. (25)) under any stationary MDP policy embedde
 
 ## Formalization notes
 
-See `Papers/arxiv-2109.12562/README.md` (`## Formalization Notes`): pre-decision AoI state requires
+See `README.md` (`## Formalization Notes`): pre-decision AoI state requires
 `(ext, \gamma_k)` via `ExtendedAoiState` and a finite warm-up cylinder `E₀` realizing
 `ValidPreHistory` at `k₀`.
 -/

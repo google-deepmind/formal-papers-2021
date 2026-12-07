@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Edileno de Almeida Santos, Sergio
    Rodrigues, "Positive characteristic Darboux-Jouanolou integrability of differential forms",
-   arXiv:2102.00520, https://arxiv.org/abs/2102.00520, DOI:
+   arXiv:2102.00520v1, https://arxiv.org/abs/2102.00520v1, DOI:
    https://doi.org/10.1016/j.jpaa.2022.107195. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -20,24 +20,26 @@ import Mathlib.RingTheory.MvPolynomial.Basic
 /-!
 # Characterization of Differential Constants in Positive and Zero Characteristic
 
-This module formalizes the differential-constant characterizations (`P:Base`, `main.tex:250-276`)
-and their characteristic-$0$ counterparts inside `namespace Papers.«arxiv-2102.00520»`:
+This module formalizes the differential-constant characterizations (Proposition 2.3,
+`main.tex:250-276`) and their characteristic-$0$ counterparts inside
+`namespace Papers.arxiv_2102_00520`:
 
 1. Degree drop of partial derivatives (`pderiv_totalDegree_le`) and coordinate formulas for
    `KaehlerDifferential.D` on polynomials and rational functions.
-2. Positive characteristic (`P:Base`, `main.tex:250-259`): $\{F \in K[z] : dF = 0\} = K[z^p]$
-   (`D_poly_eq_zero_iff`) and $\{f \in K(z) : df = 0\} = K(z^p)$ (`D_rat_eq_zero_iff`).
+2. Positive characteristic (Proposition 2.3, `main.tex:250-259`):
+   $\{F \in K[z] : dF = 0\} = K[z^p]$ (`D_poly_eq_zero_iff`) and
+   $\{f \in K(z) : df = 0\} = K(z^p)$ (`D_rat_eq_zero_iff`).
 3. Characteristic $0$: $\{F \in K[z] : dF = 0\} = K$ (`D_poly_eq_zero_iff_charZero`) and
    $\{f \in K(z) : df = 0\} = K$ (`D_rat_eq_zero_iff_charZero`).
 
 ## Main declarations
 
-* `Papers.«arxiv-2102.00520».pderiv_totalDegree_le`
-* `Papers.«arxiv-2102.00520».D_poly_eq_zero_iff_forall_pderiv`,
-  `Papers.«arxiv-2102.00520».ratKaehlerBasis_repr_D_algebraMap`
-* `Papers.«arxiv-2102.00520».D_poly_eq_zero_iff`, `Papers.«arxiv-2102.00520».D_rat_eq_zero_iff`
-* `Papers.«arxiv-2102.00520».D_poly_eq_zero_iff_charZero`,
-  `Papers.«arxiv-2102.00520».D_rat_eq_zero_iff_charZero`
+* `Papers.arxiv_2102_00520.pderiv_totalDegree_le`
+* `Papers.arxiv_2102_00520.D_poly_eq_zero_iff_forall_pderiv`,
+  `Papers.arxiv_2102_00520.ratKaehlerBasis_repr_D_algebraMap`
+* `Papers.arxiv_2102_00520.D_poly_eq_zero_iff`, `Papers.arxiv_2102_00520.D_rat_eq_zero_iff`
+* `Papers.arxiv_2102_00520.D_poly_eq_zero_iff_charZero`,
+  `Papers.arxiv_2102_00520.D_rat_eq_zero_iff_charZero`
 -/
 
 public section
@@ -270,7 +272,8 @@ private lemma sum_pMonomial_shift_eq {R : Type*} [AddCommMonoid R] [NeZero p] (j
   · intro q hq
     exact hmatch q (Finset.mem_filter.mp hq).2
 
-/-- Characterization `K[z^p] = {F ∈ K[z] : dF = 0}` in characteristic `p > 0` (`main.tex:257`). -/
+/-- Characterization `K[z^p] = {F ∈ K[z] : dF = 0}` in characteristic `p > 0`
+(Proposition 2.3, `main.tex:250-259`). -/
 theorem D_poly_eq_zero_iff [Fact p.Prime] [CharP K p] (F : MvPolynomial (Fin n) K) :
     KaehlerDifferential.D K (MvPolynomial (Fin n) K) F = 0 ↔ F ∈ polyDiffConstants K n p := by
   constructor
@@ -403,8 +406,8 @@ theorem D_rat_eq_zero_of_mem_ratDiffConstants [Fact p.Prime] [CharP K p]
   rw [Derivation.leibniz, hDEP, hDEQ, smul_zero, zero_add] at hleib
   exact (smul_eq_zero.mp hleib).resolve_left hEQ'
 
-/-- Characterization `K(z^p) = {f ∈ K(z) : df = 0}` in characteristic `p > 0` (`P:Base`,
-`main.tex:253`). -/
+/-- Characterization `K(z^p) = {f ∈ K(z) : df = 0}` in characteristic `p > 0`
+(Proposition 2.3, `main.tex:250-259`). -/
 theorem D_rat_eq_zero_iff [Fact p.Prime] [CharP K p]
     (f : FractionRing (MvPolynomial (Fin n) K)) :
     KaehlerDifferential.D K (FractionRing (MvPolynomial (Fin n) K)) f = 0 ↔

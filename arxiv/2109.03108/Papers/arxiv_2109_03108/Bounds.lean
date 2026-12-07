@@ -23,7 +23,7 @@ import PaperLib.Combinatorics.GirthRamseyTheory.CycleGirth
 # Properties and Degree-Based Bounds for the Sombor Coindex
 
 Formalization (under standard Lean axioms) of Section 3 of Phanjoubam Chinglensana and Sainkupar Mn
-Mawiong, *On Sombor coindex of graphs* (`arXiv:2109.03108v1`,
+Mawiong, *On Sombor coindex of graphs* (`arXiv:2109.03108v2`,
 `main.tex`, lines 134–227).
 
 ## Source correspondence

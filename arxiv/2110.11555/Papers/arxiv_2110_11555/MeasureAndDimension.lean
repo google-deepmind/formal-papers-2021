@@ -26,7 +26,7 @@ import TauCeti.Probability.Independence.InfinitePi
 # Digit-1 Frequency Criterion, Lebesgue Measure Zero, and Hausdorff Dimension One
 
 This module formalizes the second half of Section 3 (`` and Corollary 3.2) of
-Dalaklis, Kawamura, Mathis, and Paizanis (`arXiv:2110.11555v1`), together with concrete boundary
+Dalaklis, Kawamura, Mathis, and Paizanis (`arXiv:2110.11555v2`), together with concrete boundary
 and interior witnesses:
 
 1. **Asymptotic digit-1 frequency `p_1(x)` and Corollary 3.1 (``)**:
@@ -68,7 +68,7 @@ and interior witnesses:
 
 ## Source correspondence
 
-* `Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v1`):
+* `Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v2`):
   * Section 3, `` (Corollary 3.1) — `hasTernaryOneFreq`, `ternaryOneFreq`,
     `kawamuraFun_hasPosInfDeriv_of_freq_lt`, `kawamuraFun_hasNegInfDeriv_of_freq_gt`,
     `kawamuraFun_hasPosInfDeriv_of_ternaryOneFreq_lt`,

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pourya Habib Zadeh, Suvrit Sra,
    "Introducing discrepancy values of matrices with application to bounding norms of
-   commutators", arXiv:2111.11855v1, https://arxiv.org/abs/2111.11855v1, DOI:
+   commutators", arXiv:2111.11855v3, https://arxiv.org/abs/2111.11855v3, DOI:
    https://doi.org/10.1016/j.laa.2022.06.026. Original paper copyright (c) 2022 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -22,7 +22,7 @@ import TauCeti.LinearAlgebra.Matrix.Rank
 # Hermitian Commutator Bounds, Projection Inequalities, and Source Notes
 
 Second half of Section 5.1 (`application.tex`, lines 175--262) of
-`arXiv:2111.11855v1`: orthogonal-projection discrepancy values and commutator bounds, Hermitian
+`arXiv:2111.11855v3`: orthogonal-projection discrepancy values and commutator bounds, Hermitian
 discrepancy decomposition with its $n = 1$ and $Y = I + O$ notes and repairs, Theorem 5.9,
 collinear-spectrum normal corollaries,
 projection compression, quadratic bounds (`sq_mul_sq_sub_mul_sq`), and a

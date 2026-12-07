@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dragomir Ž. Đoković, "Some new symmetric
-   Hadamard matrices", arXiv:2101.05429 (v1), https://arxiv.org/abs/2101.05429, DOI:
+   Hadamard matrices", arXiv:2101.05429 (v2), https://arxiv.org/abs/2101.05429, DOI:
    https://doi.org/10.31799/1684-8853-2022-2-2-10. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -19,7 +19,7 @@ import Mathlib.Data.Nat.Bitwise
 This module formalizes the half-range compression example, the explicit propus difference
 families (PDFs), and the complete verification of Conjecture 1 for orders `v = 55, 57, 59` from
 Sections 3 and 4 of Dragomir Ž. Đoković, *"Some new symmetric Hadamard matrices"*
-(`arXiv:2101.05429v1`), under standard Lean axioms:
+(`arXiv:2101.05429v2`), under standard Lean axioms:
 
 - **Example 1**: half-range compression and reconstruction for the first `(s**)` PDF of order
   `v = 55`.

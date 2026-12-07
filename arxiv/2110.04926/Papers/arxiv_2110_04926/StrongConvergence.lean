@@ -29,7 +29,7 @@ Section 4.1 (`(C)`) non-descent KL finite-length and rate engine, strong converg
 convergence rates for Random Reshuffling (`RR`) and Incremental Gradient (`IG`), and deterministic
 strong convergence and rates for the Shuffled Proximal Point Method from Xiao Li, Andre Milzarek,
 and Junwen Qiu, *Convergence of Random Reshuffling Under The Kurdyka-{\L}ojasiewicz Inequality*
-(`arXiv:2110.04926v1`).
+(`arXiv:2110.04926v4`).
 
 ## Main declarations
 

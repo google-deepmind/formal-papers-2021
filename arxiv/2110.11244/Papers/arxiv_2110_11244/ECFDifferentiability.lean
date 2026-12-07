@@ -53,8 +53,7 @@ Equivalent Circuit Formulation (ECF) nonlinear load/generator currents and Kirch
 
 Anchored to `arXiv:2110.11244` (`arXiv:2110.11244`, `v1`):
 
-- `Background.tex` (line 19, ``–``) and
-  `Methodology.tex` (``–``): diagonal Jacobians and $C^\infty$ /
+- `Background.tex` (line 19) and `Methodology.tex`: diagonal Jacobians and $C^\infty$ /
   Fréchet derivatives of `nonlinearCurrentReal`, `nonlinearCurrentImag`, `kclResidualReal`, and
   `kclResidualImag`.
 
@@ -63,7 +62,7 @@ Anchored to `arXiv:2110.11244` (`arXiv:2110.11244`, `v1`):
 None.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped Topology BigOperators Matrix
@@ -75,7 +74,7 @@ namespace Papers.arxiv_2110_11244
 section DiagonalJacobians
 
 /-- Componentwise partial derivative `∂I_R^NL / ∂Q = vI / (vR^2 + vI^2)`. -/
-noncomputable def nonlinearCurrentRealDerivQ {ι : Type*} (vR vI : ι → ℝ) : ι → ℝ :=
+@[expose] noncomputable def nonlinearCurrentRealDerivQ {ι : Type*} (vR vI : ι → ℝ) : ι → ℝ :=
   fun i ↦ vI i / voltageMagSq vR vI i
 
 /-- Definitional unfolding of `nonlinearCurrentRealDerivQ`. -/
@@ -86,7 +85,7 @@ theorem nonlinearCurrentRealDerivQ_def {ι : Type*} (vR vI : ι → ℝ) :
     nonlinearCurrentRealDerivQ vR vI i = vI i / voltageMagSq vR vI i := rfl
 
 /-- Componentwise partial derivative `∂I_I^NL / ∂Q = -vR / (vR^2 + vI^2)`. -/
-noncomputable def nonlinearCurrentImagDerivQ {ι : Type*} (vR vI : ι → ℝ) : ι → ℝ :=
+@[expose] noncomputable def nonlinearCurrentImagDerivQ {ι : Type*} (vR vI : ι → ℝ) : ι → ℝ :=
   fun i ↦ -vR i / voltageMagSq vR vI i
 
 /-- Definitional unfolding of `nonlinearCurrentImagDerivQ`. -/
@@ -97,7 +96,8 @@ theorem nonlinearCurrentImagDerivQ_def {ι : Type*} (vR vI : ι → ℝ) :
     nonlinearCurrentImagDerivQ vR vI i = -vR i / voltageMagSq vR vI i := rfl
 
 /-- Componentwise partial derivative `∂I_R^NL / ∂V_R`. -/
-noncomputable def nonlinearCurrentRealDerivVR {ι : Type*} (p vR vI q : ι → ℝ) : ι → ℝ :=
+@[expose] noncomputable def nonlinearCurrentRealDerivVR {ι : Type*} (p vR vI q : ι → ℝ) :
+    ι → ℝ :=
   fun i ↦ (p i * ((vI i) ^ 2 - (vR i) ^ 2) - 2 * q i * vR i * vI i) /
     (voltageMagSq vR vI i) ^ 2
 
@@ -112,7 +112,8 @@ theorem nonlinearCurrentRealDerivVR_def {ι : Type*} (p vR vI q : ι → ℝ) :
   rfl
 
 /-- Componentwise partial derivative `∂I_I^NL / ∂V_R`. -/
-noncomputable def nonlinearCurrentImagDerivVR {ι : Type*} (p vR vI q : ι → ℝ) : ι → ℝ :=
+@[expose] noncomputable def nonlinearCurrentImagDerivVR {ι : Type*} (p vR vI q : ι → ℝ) :
+    ι → ℝ :=
   fun i ↦ (q i * ((vR i) ^ 2 - (vI i) ^ 2) - 2 * p i * vR i * vI i) /
     (voltageMagSq vR vI i) ^ 2
 
@@ -127,7 +128,8 @@ theorem nonlinearCurrentImagDerivVR_def {ι : Type*} (p vR vI q : ι → ℝ) :
   rfl
 
 /-- Componentwise partial derivative `∂I_R^NL / ∂V_I`. -/
-noncomputable def nonlinearCurrentRealDerivVI {ι : Type*} (p vR vI q : ι → ℝ) : ι → ℝ :=
+@[expose] noncomputable def nonlinearCurrentRealDerivVI {ι : Type*} (p vR vI q : ι → ℝ) :
+    ι → ℝ :=
   fun i ↦ (q i * ((vR i) ^ 2 - (vI i) ^ 2) - 2 * p i * vR i * vI i) /
     (voltageMagSq vR vI i) ^ 2
 
@@ -142,7 +144,8 @@ theorem nonlinearCurrentRealDerivVI_def {ι : Type*} (p vR vI q : ι → ℝ) :
   rfl
 
 /-- Componentwise partial derivative `∂I_I^NL / ∂V_I`. -/
-noncomputable def nonlinearCurrentImagDerivVI {ι : Type*} (p vR vI q : ι → ℝ) : ι → ℝ :=
+@[expose] noncomputable def nonlinearCurrentImagDerivVI {ι : Type*} (p vR vI q : ι → ℝ) :
+    ι → ℝ :=
   fun i ↦ (p i * ((vR i) ^ 2 - (vI i) ^ 2) + 2 * q i * vR i * vI i) /
     (voltageMagSq vR vI i) ^ 2
 
@@ -163,7 +166,7 @@ private lemma diag_mulVec_eq [Fintype ι] (d x : ι → ℝ) : Matrix.diagonal d
   ext i; exact Matrix.mulVec_diagonal d x i
 
 /-- Diagonal Jacobian matrix `∂I_R^NL / ∂Q`. -/
-noncomputable def nonlinearCurrentRealJacQ (vR vI : ι → ℝ) : Matrix ι ι ℝ :=
+@[expose] noncomputable def nonlinearCurrentRealJacQ (vR vI : ι → ℝ) : Matrix ι ι ℝ :=
   Matrix.diagonal (nonlinearCurrentRealDerivQ vR vI)
 /-- Definitional unfolding of `nonlinearCurrentRealJacQ`. -/
 theorem nonlinearCurrentRealJacQ_def (vR vI : ι → ℝ) :
@@ -181,7 +184,7 @@ theorem nonlinearCurrentRealJacQ_def (vR vI : ι → ℝ) :
   diag_mulVec_eq _ x
 
 /-- Diagonal Jacobian matrix `∂I_I^NL / ∂Q`. -/
-noncomputable def nonlinearCurrentImagJacQ (vR vI : ι → ℝ) : Matrix ι ι ℝ :=
+@[expose] noncomputable def nonlinearCurrentImagJacQ (vR vI : ι → ℝ) : Matrix ι ι ℝ :=
   Matrix.diagonal (nonlinearCurrentImagDerivQ vR vI)
 /-- Definitional unfolding of `nonlinearCurrentImagJacQ`. -/
 theorem nonlinearCurrentImagJacQ_def (vR vI : ι → ℝ) :
@@ -199,7 +202,7 @@ theorem nonlinearCurrentImagJacQ_def (vR vI : ι → ℝ) :
   diag_mulVec_eq _ x
 
 /-- Diagonal Jacobian matrix `∂I_R^NL / ∂V_R`. -/
-noncomputable def nonlinearCurrentRealJacVR (p vR vI q : ι → ℝ) : Matrix ι ι ℝ :=
+@[expose] noncomputable def nonlinearCurrentRealJacVR (p vR vI q : ι → ℝ) : Matrix ι ι ℝ :=
   Matrix.diagonal (nonlinearCurrentRealDerivVR p vR vI q)
 /-- Definitional unfolding of `nonlinearCurrentRealJacVR`. -/
 theorem nonlinearCurrentRealJacVR_def (p vR vI q : ι → ℝ) :
@@ -219,7 +222,7 @@ theorem nonlinearCurrentRealJacVR_def (p vR vI q : ι → ℝ) :
   diag_mulVec_eq _ x
 
 /-- Diagonal Jacobian matrix `∂I_I^NL / ∂V_R`. -/
-noncomputable def nonlinearCurrentImagJacVR (p vR vI q : ι → ℝ) : Matrix ι ι ℝ :=
+@[expose] noncomputable def nonlinearCurrentImagJacVR (p vR vI q : ι → ℝ) : Matrix ι ι ℝ :=
   Matrix.diagonal (nonlinearCurrentImagDerivVR p vR vI q)
 /-- Definitional unfolding of `nonlinearCurrentImagJacVR`. -/
 theorem nonlinearCurrentImagJacVR_def (p vR vI q : ι → ℝ) :
@@ -239,7 +242,7 @@ theorem nonlinearCurrentImagJacVR_def (p vR vI q : ι → ℝ) :
   diag_mulVec_eq _ x
 
 /-- Diagonal Jacobian matrix `∂I_R^NL / ∂V_I`. -/
-noncomputable def nonlinearCurrentRealJacVI (p vR vI q : ι → ℝ) : Matrix ι ι ℝ :=
+@[expose] noncomputable def nonlinearCurrentRealJacVI (p vR vI q : ι → ℝ) : Matrix ι ι ℝ :=
   Matrix.diagonal (nonlinearCurrentRealDerivVI p vR vI q)
 /-- Definitional unfolding of `nonlinearCurrentRealJacVI`. -/
 theorem nonlinearCurrentRealJacVI_def (p vR vI q : ι → ℝ) :
@@ -259,7 +262,7 @@ theorem nonlinearCurrentRealJacVI_def (p vR vI q : ι → ℝ) :
   diag_mulVec_eq _ x
 
 /-- Diagonal Jacobian matrix `∂I_I^NL / ∂V_I`. -/
-noncomputable def nonlinearCurrentImagJacVI (p vR vI q : ι → ℝ) : Matrix ι ι ℝ :=
+@[expose] noncomputable def nonlinearCurrentImagJacVI (p vR vI q : ι → ℝ) : Matrix ι ι ℝ :=
   Matrix.diagonal (nonlinearCurrentImagDerivVI p vR vI q)
 /-- Definitional unfolding of `nonlinearCurrentImagJacVI`. -/
 theorem nonlinearCurrentImagJacVI_def (p vR vI q : ι → ℝ) :

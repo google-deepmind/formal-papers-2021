@@ -1,10 +1,12 @@
-# Formalization of *$\alpha$-Geodesical Skew Divergence* (`arXiv:2103.17060v1`)
+# Formalization of *$\alpha$-Geodesical Skew Divergence* (`arXiv:2103.17060v4`)
 
-Lean 4 formalization of **Masanari Kimura and Hideitsu Hino**, *$\alpha$-Geodesical Skew Divergence* (`arXiv:2103.17060v1`, DOI: `10.3390/e23050528`, *Entropy* 2021, 23(5):528), inside `namespace Papers.arxiv_2103_17060`.
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of **Masanari Kimura and Hideitsu Hino**, *$\alpha$-Geodesical Skew Divergence* (`arXiv:2103.17060v4`, DOI: `10.3390/e23050528`, *Entropy* 2021, 23(5):528), inside `namespace Papers.arxiv_2103_17060`.
 
 ## Formalization Notes
 
-The notes below record mathematical statement discrepancies observed in the compiled source of Masanari Kimura and Hideitsu Hino, *$\alpha$-Geodesical Skew Divergence* (`preprint.tex`, `arXiv:2103.17060v1`, DOI `10.3390/e23050528`). Every item below includes both a formalized counterexample or witness under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in `namespace Papers.arxiv_2103_17060` and the repaired, formally proved theorem.
+The notes below record mathematical statement discrepancies observed in the compiled source of Masanari Kimura and Hideitsu Hino, *$\alpha$-Geodesical Skew Divergence* (`preprint.tex`, `arXiv:2103.17060v4`, DOI `10.3390/e23050528`). Every item below includes both a formalized counterexample or witness under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in `namespace Papers.arxiv_2103_17060` and the repaired, formally proved theorem.
 
 ---
 
@@ -110,7 +112,7 @@ The notes below record mathematical statement discrepancies observed in the comp
 - **Title**: *$\alpha$-Geodesical Skew Divergence*
 - **Author(s)**: Masanari Kimura, Hideitsu Hino
 - **Copyright**: Copyright © 2021 Masanari Kimura, Hideitsu Hino (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.17060 (`arXiv:2103.17060v1`); DOI: https://doi.org/10.3390/e23050528; Entropy. 2021; 23(5):528
+- **Source**: https://arxiv.org/abs/2103.17060 (`arXiv:2103.17060v4`); DOI: https://doi.org/10.3390/e23050528; Entropy. 2021; 23(5):528
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isabella Panaccione, "Attaining Sudan's
-   decoding radius with no genus penalty for algebraic geometry codes", arXiv:2103.11188 (v1),
+   decoding radius with no genus penalty for algebraic geometry codes", arXiv:2103.11188 (v2),
    https://arxiv.org/abs/2103.11188. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2103_11188.PowerDecodingTwo
 
 This module formalizes Section 4 and Section 5.1 of
 Isabella Panaccione, *"Attaining Sudan's decoding radius with no genus penalty for algebraic
-geometry codes"* (`arXiv:2103.11188v1`), building on the arbitrary-`ℓ` error-locator inclusion,
+geometry codes"* (`arXiv:2103.11188v2`), building on the arbitrary-`ℓ` error-locator inclusion,
 `lem1`, `lem2`, and `prop:chiave2` established in `Papers.arxiv_2103_11188.PowerDecodingTwo`.
 
 ## Main declarations
@@ -57,7 +57,7 @@ geometry codes"* (`arXiv:2103.11188v1`), building on the arbitrary-`ℓ` error-l
 
 ## Source correspondence
 
-- `ms.tex` (`arXiv:2103.11188v1`):
+- `ms.tex` (`arXiv:2103.11188v2`):
   - Section 4.1 (`ms.tex:818–835`):
     `deg_add_nsmul_lt_of_le`, `ambientSplitting_finrank_of_le`.
   - Section 4.2 (`ms.tex:844–915`):

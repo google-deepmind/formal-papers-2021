@@ -1,5 +1,7 @@
 # Prescribed-Time Control Design via Time-Scale Transformation (`arXiv:2112.08496v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a `sorry`-free Lean 4 formalization of **Amir Shakouri and Nima Assadian**, *"A Framework for Prescribed-Time Control Design via Time-Scale Transformation"* (`arXiv:2112.08496v1`, *IEEE Control Systems Letters*, 2021, DOI [`10.1109/LCSYS.2021.3136757`](https://doi.org/10.1109/LCSYS.2021.3136757)). The formalization rests entirely on standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with no external axioms and no `sorry`s.
 
 ## Formalization Notes

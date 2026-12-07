@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Vojtech Dvorak, Ohad Klein, "Probability
-   Mass of Rademacher Sums Beyond One Standard Deviation", arXiv:2104.10005v2,
+   Mass of Rademacher Sums Beyond One Standard Deviation", arXiv:2104.10005v4,
    https://arxiv.org/abs/2104.10005, DOI: https://doi.org/10.1137/21m1428212. Original paper
    copyright (c) 2022 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -27,7 +27,7 @@ This module assembles the certified row-`40` Prawitz base bound and the kernel-c
 post-fixed-point inequalities (`DPCheck1`–`DPCheck4`) into the universal dynamic-programming tail
 bound `dpBound_le_cubeProb_gt` (`D α β ≤ Pr[X > β]` whenever `w₀ ≤ α`), together with the eight
 pointwise `stash_*` bounds and the three three-class sum bounds `threeClasses_A1`–`threeClasses_A3`
-for `arXiv:2104.10005v2` under standard Lean axioms.
+for `arXiv:2104.10005v4` under standard Lean axioms.
 
 ## Source correspondence
 

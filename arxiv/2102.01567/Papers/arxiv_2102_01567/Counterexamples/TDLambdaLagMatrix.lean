@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zaiwei Chen, Siva Theja Maguluri, Sanjay
    Shakkottai, Karthikeyan Shanmugam, "A Lyapunov Theory for Finite-Sample Guarantees of
-   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v1),
+   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v4),
    https://arxiv.org/abs/2102.01567. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Exact Matrix-Power Certificate for Lemma E.2(2) Counterexample (`arXiv:2102.01567v1`)
+# Exact Matrix-Power Certificate for Lemma E.2(2) Counterexample (`arXiv:2102.01567v4`)
 
 Constructs the exact `8 × 8` rational second-moment transition matrix `mExact` for the 2-state,
 1-action `TD(0)` counterexample chain, verifies an explicit 21-step squaring lower/upper bound
@@ -35,7 +35,7 @@ certificate in Lean's kernel, and exports algebraic helper identities for
   `lag_mExact_base_eq`, `lag_qCond_arith`, `lag_margin_mExact`.
 
 ## Source correspondence
-`arXiv.tex` (`arXiv:2102.01567v1`): `\label{le:TDlambda1}` (2) (line 1840), `\label{thm:TDlambda}`
+`arXiv.tex` (`arXiv:2102.01567v4`): `\label{le:TDlambda1}` (2) (line 1840), `\label{thm:TDlambda}`
 (line 707).
 -/
 

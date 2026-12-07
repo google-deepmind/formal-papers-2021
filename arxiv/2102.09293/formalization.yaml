@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2102.09293"
     source_category: "arxiv"
     arxiv: "2102.09293"
+    arxiv_version: "v1"
     submitted_date: "2021-02-18"
     doi: "10.1016/j.spl.2021.109082"
     venue: "Elsevier Mathematics Journals (Rank #180)"

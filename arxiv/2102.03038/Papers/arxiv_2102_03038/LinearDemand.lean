@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Guillermo Gallego and Gerardo Berbeglia, "Bounds and Heuristics for Multi-Product Personalized
-Pricing", arXiv:2102.03038 (v1), https://arxiv.org/abs/2102.03038. Original paper copyright (c)
+Pricing", arXiv:2102.03038 (v2), https://arxiv.org/abs/2102.03038. Original paper copyright (c)
 2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 Formalization of the unconstrained linear demand model and Corollary 2 from Section 4.1
 ("Linear Demands", lines 232–251) of Guillermo Gallego and Gerardo Berbeglia, "Bounds and
-Heuristics for Multi-Product Personalized Pricing" (`arXiv:2102.03038v1`):
+Heuristics for Multi-Product Personalized Pricing" (`arXiv:2102.03038v2`):
 
 1. **Representative consumer quadratic utility and unconstrained linear demand**:
    net quadratic utility `repConsumerUtility`, unconstrained linear demand `linearDemand`,
@@ -60,7 +60,7 @@ Heuristics for Multi-Product Personalized Pricing" (`arXiv:2102.03038v1`):
 
 ## Source correspondence
 
-- `PPV9.tex` (`arXiv:2102.03038v1`), Section 4.1 (lines 232–251):
+- `PPV9.tex` (`arXiv:2102.03038v2`), Section 4.1 (lines 232–251):
   - Representative consumer quadratic utility and unconstrained linear demand (lines 234–237):
     `repConsumerUtility`, `linearDemand`, `positiveDemandRegion`, `repConsumerUtility_sub_opt`,
     `linearSegmentProfit_eq_sub_quad`, `optPersonalizedProfit_rawLinearSegmentDemand`.

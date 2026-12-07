@@ -18,10 +18,10 @@ public import Papers.arxiv_2110_02831.ReversedComplementSymmetry
 
 Shared first-return series helpers, explicit rational fiber series for `π = UUD` (``)
 and `π = UU` (with Motzkin series equivalence), and repaired `DUU` enumeration (``)
-with path- and series-level counterexamples for `arXiv:2110.02831v1` (Section 3.1), proved under
+with path- and series-level counterexamples for `arXiv:2110.02831v2` (Section 3.1), proved under
 standard Lean axioms.
 
-## Source correspondence (`arXiv:2110.02831v1`)
+## Source correspondence (`arXiv:2110.02831v2`)
 
 - Section 3.1, `` (`π = UUD`, L402–421): `dyck_not_infix_uud_iff`,
   `dyck_uud_height_two_iff`, `dyckConstrainedFiberSeries_uud_two_functional_eq`,

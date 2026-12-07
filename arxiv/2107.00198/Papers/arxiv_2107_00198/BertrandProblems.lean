@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Stewart N. Ethier, "Bertrand's analysis of
-   baccarat", arXiv:2107.00198 (v1), https://arxiv.org/abs/2107.00198. Original paper copyright
+   baccarat", arXiv:2107.00198 (v6), https://arxiv.org/abs/2107.00198. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 Building on the exact rational solutions `(5a)`--`(5d)`, 6-decimal approximations `(6a)`--`(6d)`,
 and `badoureauFrom`/`badoureauD1` definitions imported from `BertrandExact`, this module formalizes
 the Section 3 (``) strategic comparisons and historical calculations of
-Stewart N. Ethier, *Bertrand's analysis of baccarat* (`arXiv:2107.00198v1`):
+Stewart N. Ethier, *Bertrand's analysis of baccarat* (`arXiv:2107.00198v6`):
 
 - Strategic conclusions comparing $E_{0,0}, E_{1,1}, E_{1,0}, E_{0,1}$.
 - Badoureau's exact fractions `(7a)`--`(7d)` using `badoureauStrategy` and `badoureauD1`.

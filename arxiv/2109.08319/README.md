@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2109.08319`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of *Expressiveness of Extended Bounded Response LTL* by
 Alessandro Cimatti, Luca Geatti, Nicola Gigante, Angelo Montanari, and Stefano Tonetta
 (`arXiv:2109.08319`, DOI `10.4204/EPTCS.346.10`).

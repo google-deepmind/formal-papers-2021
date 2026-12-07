@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Florent Ygouf, "Isoperiodic Dynamics in
-   Rank 1 Affine Invariant Orbifolds", arXiv:2101.01436, https://arxiv.org/abs/2101.01436, DOI:
+   Rank 1 Affine Invariant Orbifolds", arXiv:2101.01436v1, https://arxiv.org/abs/2101.01436v1, DOI:
    https://doi.org/10.1093/imrn/rnab153. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -40,14 +40,14 @@ negative witness refuting `IsRankOneIsoperiodicOrbifold` on a disconnected trivi
 ## Source correspondence
 
 - Non-vacuity and sharpness models for Definition 1 and Proposition 1 of
-  `isoperiodic_in_rank_1.tex` (`arXiv:2101.01436`).
+  `isoperiodic_in_rank_1.tex` (`arXiv:2101.01436v1`).
 
 ## Formalization notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -60,6 +60,7 @@ section RelativePeriodModel
 
 /-- Positive-area open period cone `{p : PeriodSpace 3 | 0 < p.1 0 * p.2 1 - p.1 1 * p.2 0}` for
 genus `g = 1` with `1`-dimensional complex relative period (`d = 3 = abelianPeriodDim 1 2`). -/
+@[expose]
 def torusRelPeriodConeOpen : TopologicalSpace.Opens (PeriodSpace 3) :=
   ⟨{p : PeriodSpace 3 | 0 < p.1 0 * p.2 1 - p.1 1 * p.2 0},
     isOpen_lt continuous_const (by fun_prop)⟩
@@ -69,6 +70,7 @@ with genus `1` absolute symplectic area and `2` real relative-period directions.
 abbrev TorusRelPeriodCone : Type := torusRelPeriodConeOpen
 
 /-- Quadratic symplectic area `p.1 0 * p.2 1 - p.1 1 * p.2 0` on `TorusRelPeriodCone`. -/
+@[expose]
 def torusRelConeArea (p : TorusRelPeriodCone) : ℝ := p.1.1 0 * p.1.2 1 - p.1.1 1 * p.1.2 0
 
 /-- Definitional formula for `torusRelConeArea`. -/
@@ -171,6 +173,7 @@ scoped instance isIntegralPeriodManifold_torusRelPeriodCone :
 
 /-- Ambient isoperiodic foliation on `unitAreaLocus torusRelConeArea`: two unit-area points lie in
 the same ambient leaf iff they share the same absolute genus-$1$ period pair. -/
+@[expose]
 def torusRelFoliation (x : unitAreaLocus torusRelConeArea) : Set (unitAreaLocus torusRelConeArea) :=
   {y | absPeriodProj (by decide : 2 * 1 ≤ 3) y.1.1 = absPeriodProj (by decide : 2 * 1 ≤ 3) x.1.1}
 

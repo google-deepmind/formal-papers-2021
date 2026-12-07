@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shaojie Tang, Jing Yuan, "Optimal Sampling
-   Gaps for Adaptive Submodular Maximization", arXiv:2104.01750 (v1),
+   Gaps for Adaptive Submodular Maximization", arXiv:2104.01750 (v5),
    https://arxiv.org/abs/2104.01750. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 # Adaptive Viral Marketing under the Independent Cascade Model (`pro:3`)
 
 This module formalizes Section 5 (Application 3) and the Appendix proof of Proposition `pro:3` from
-Tang and Yuan (`arXiv:2104.01750v1`):
+Tang and Yuan (`arXiv:2104.01750v5`):
 
 1. **Independent Cascade model with full-adoption feedback**: `EdgeStatus`, `EdgeFeedback`,
    `LiveReachable`, `liveEdgePMF`, `icRealization`, `icPrior`, `reachedNodes`, and
@@ -46,7 +46,7 @@ Tang and Yuan (`arXiv:2104.01750v1`):
 
 ## Source correspondence
 
-* `online-nonmonotone.tex` (`arXiv:2104.01750v1`):
+* `online-nonmonotone.tex` (`arXiv:2104.01750v5`):
   * Section 5, Application 3:
     `EdgeStatus`, `EdgeFeedback`, `LiveReachable`, `liveEdgePMF`, `icRealization`, `icPrior`,
     `reachedNodes`, `viralMarketingUtility`, `viralMarketingLiteralEq11`,

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mingya Long, Zhengbang Li, Wei Zhang,
    Qizhai Li, "The Cauchy Combination Test under Arbitrary Dependence Structures",
-   arXiv:2107.06040 (v1), https://arxiv.org/abs/2107.06040. Public domain dedication under CC0
+   arXiv:2107.06040 (v4), https://arxiv.org/abs/2107.06040. Public domain dedication under CC0
    1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -30,7 +30,7 @@ import Mathlib.Probability.Distributions.Gaussian.Fernique
 # Six Bivariate Copula Families and Verification of Conditions (D1) and (D2)
 
 Formalization of the bivariate copula models and Section 5 verification of conditions (D1) and
-(D2) from `arXiv:2107.06040v1` (*The Cauchy Combination Test under Arbitrary Dependence Structures*
+(D2) from `arXiv:2107.06040v4` (*The Cauchy Combination Test under Arbitrary Dependence Structures*
 by Mingya Long, Zhengbang Li, Wei Zhang, and Qizhai Li):
 
 1. **Pairwise Bivariate Copula Specification & Quadrant Probabilities**:
@@ -84,7 +84,7 @@ by Mingya Long, Zhengbang Li, Wei Zhang, and Qizhai Li):
 
 ## Source correspondence
 
-- `ArkivCCT.tex` (`arXiv:2107.06040v1`):
+- `ArkivCCT.tex` (`arXiv:2107.06040v4`):
   - Section 2.1 (`ArkivCCT.tex:133–151`): `HasPairwiseCopulas`, `productCopula`, `fgmCopula`,
     `cuadrasAugeCopula`, `normalCopula`, `amhCopula`, `survivalGBCopula`.
   - Section 5 (`ArkivCCT.tex:509–699`): verification of `(D1)` and `(D2)` for all six copulas.

@@ -22,20 +22,21 @@ This module completes Section 4.2 (stationary Gaussian signals in white noise) o
 *"On Minimax Detection of Gaussian Stochastic Sequences and Gaussian Stationary Signals"*
 (`arXiv:2104.06355v1`):
 
-* **Szegő KL convergence and Assumptions III--VI**:
+* **Bound-free Szegő KL convergence and Assumptions III--VI**:
   `tendsto_two_mul_klDivOne_one_add_realToeplitzSymbol`,
   `assumptionIII_singleton_realToeplitzSymbol`, `assumptionIV_realToeplitzSymbol_of_bounds`,
   `assumptionV_singleton`, `assumptionVI_of_nonneg`, and
   `assumptionIII_of_assumptionV_totallyBounded`.
-* **Repaired `repairedStationaryClass` (`\eqref{stat1}`) and convexity (Remark 4)**:
+* **Repaired `repairedStationaryClass` (Eq. (97)) and convexity (Remark 4)**:
   `repairedStationaryClass` with lower bound `c ≤ stationaryFFactor fS fK` and
   `convex_repairedStationaryClass` via concavity of `Real.log` on `(0, ∞)`.
-* **Unconditional Repaired Corollary 4 (`\eqref{Cor4}`)**:
+* **Unconditional Repaired Corollary 4 (Eq. (98))**:
   `repaired_corollary_4_totallyBounded`, `repaired_corollary_4_finite`, and
   `repaired_corollary_4_singleton`, proving `SignalLRTRateClass` and `SignalMinimaxRateClass`
-  without Toeplitz commutativity via `repaired_corollary_2` and `StationaryTFactorSzego`.
-* **Case-2 Refutations**:
-  * `corollary_4_literal_le_refuted`: `f_S ≡ 2, f_K ≡ 1/2` satisfies literal `\eqref{stat1}`
+  without Toeplitz commutativity or pointwise upper/lower spectral bounds via
+  `repaired_corollary_2` and `StationaryTFactorSzego`.
+* **Refutations**:
+  * `corollary_4_literal_le_refuted`: `f_S ≡ 2, f_K ≡ 1/2` satisfies literal Eq. (97)
     (`stationaryFFactor < 0`), `AssumptionV`, and `AssumptionVI` yet breaks
     `SignalMinimaxRateClass` and `SignalLRTRateClass`.
   * `stationary_literal_sublevel_not_convex`: even piecewise-constant symbols on `[-π, π]` show
@@ -46,19 +47,19 @@ This module completes Section 4.2 (stationary Gaussian signals in white noise) o
 
 ## Source correspondence
 
-* `main.tex`, Section 4.2 (`\eqref{assump4}`--`\eqref{Cor4}`,
-  Corollary 4, Remark 4).
+* `main.tex`, Section 4.2 (Eqs. (93)–(98), `main.tex:1400-1509`, Corollary 4, Remark 4).
 
 ## Formalization Notes
 
-* `\eqref{assump4}`, `\eqref{assump4a}`, `\eqref{stoch3b}`, and `\eqref{ZP1a}` omit `(2π)⁻¹`
-  spectral normalization (`\eqref{assump4a}` also omits `dω`; line 1405 prints `[\pi, \pi]`).
-* Literal `\eqref{stat1}` reverses the sign (`f(S_n, K_n) ≤ o(1)` instead of `≥ -o(1)`), yielding
+* Eqs. (93), (94), (96), and (103) omit `(2π)⁻¹` spectral normalization (Eq. (94) also omits `dω`;
+  `main.tex:1405` prints `[\pi, \pi]`).
+* Literal Eq. (97) reverses the sign (`f(S_n, K_n) ≤ o(1)` instead of `≥ -o(1)`), yielding
   a non-convex spectral set and invalidating literal Corollary 4 even on commuting diagonal
   Toeplitz covariances.
 * Uniform `AssumptionV` over arbitrary `n`-dependent spectral densities does not imply
   `AssumptionIII` (`f_n(ω) = 2 + cos(nω)` gives `T_n(f_n) = 2 I_n`), whereas fixed, finite, or
-  `L¹`-compact spectral families satisfy Repaired Corollary 4 unconditionally without commutativity.
+  `L¹`-totally-bounded spectral families satisfy Repaired Corollary 4 unconditionally without
+  commutativity or boundedness assumptions.
 -/
 
 public section
@@ -96,13 +97,10 @@ private lemma continuousOn_klScalarDiv_Icc {a b : ℝ} (ha : 0 < a) :
   exact (((Real.continuousAt_log hx0).add (continuousAt_inv₀ hx0)).sub
     continuousAt_const).continuousWithinAt
 
-private lemma integrableOn_klScalarDiv_one_add_of_bounds {f : ℝ → ℝ} {M : ℝ}
+private lemma integrableOn_klScalarDiv_one_add {f : ℝ → ℝ}
     (hf : IntegrableOn f (Set.Icc (-Real.pi) Real.pi) volume)
-    (hbnd : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f ω ∈ Set.Icc 0 M) :
+    (hf_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ f ω) :
     IntegrableOn (fun ω ↦ klScalarDiv (f ω + 1)) (Set.Icc (-Real.pi) Real.pi) volume := by
-  have : IsFiniteMeasure (volume.restrict (Set.Icc (-Real.pi) Real.pi)) := ⟨by simp⟩
-  have h0 : (0 : ℝ) ∈ Set.Icc (-Real.pi) Real.pi := ⟨by linarith [Real.pi_pos], Real.pi_pos.le⟩
-  have hM0 : 0 ≤ M := (hbnd 0 h0).1.trans (hbnd 0 h0).2
   have hmeas : AEStronglyMeasurable (fun ω ↦ klScalarDiv (f ω + 1))
       (volume.restrict (Set.Icc (-Real.pi) Real.pi)) := by
     have hfn : (fun ω ↦ klScalarDiv (f ω + 1)) =
@@ -113,20 +111,58 @@ private lemma integrableOn_klScalarDiv_one_add_of_bounds {f : ℝ → ℝ} {M : 
     rw [hfn]
     exact AEMeasurable.aestronglyMeasurable
       (((Real.measurable_log.comp_aemeasurable hf1).add hf1.inv).sub aemeasurable_const)
-  refine Integrable.of_bound hmeas (klScalarDiv (M + 1)) ?_
+  refine hf.mono' hmeas ?_
   refine ae_restrict_of_forall_mem measurableSet_Icc fun ω hω ↦ ?_
-  have hf_lo : 0 ≤ f ω := (hbnd ω hω).1
-  have hf_hi : f ω ≤ M := (hbnd ω hω).2
+  have hf0 := hf_nn ω hω
   have hpos : 0 < f ω + 1 := by linarith
   have hnn : 0 ≤ klScalarDiv (f ω + 1) := klScalarDiv_nonneg hpos
-  have hmono : klScalarDiv (f ω + 1) ≤ klScalarDiv (M + 1) :=
-    klScalarDiv_mono_ge_one (by linarith) (by linarith)
+  have hlog : Real.log (f ω + 1) ≤ f ω := by
+    have h := Real.log_le_sub_one_of_pos hpos
+    linarith
+  have hinv : (f ω + 1)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by linarith)
+  have hle : klScalarDiv (f ω + 1) ≤ f ω := by
+    rw [klScalarDiv_def]
+    linarith
   rw [Real.norm_eq_abs, abs_of_nonneg hnn]
-  exact hmono
+  exact hle
 
-/-- Szegő convergence of normalized `2 * klDivOne (1 + T_n(f))` for any even integrable symbol
-`f : ℝ → ℝ` bounded in `[0, M]` on `[-π, π]`. -/
-theorem tendsto_two_mul_klDivOne_one_add_realToeplitzSymbol {f : ℝ → ℝ} {M : ℝ}
+private lemma integral_klScalarDiv_one_add_pos_of_posDef {f : ℝ → ℝ}
+    (hf : IntegrableOn f (Set.Icc (-Real.pi) Real.pi) volume)
+    (hf_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ f ω)
+    (hpos1 : (Matrix.realToeplitzSymbol 1 f).PosDef) :
+    0 < ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f ω + 1) := by
+  let x : Fin 1 → ℝ := fun _ ↦ 1
+  have hx0 : x ≠ 0 := fun h ↦ one_ne_zero (congrFun h 0)
+  have hquad : 0 < (Matrix.realToeplitzSymbol 1 f) 0 0 := by
+    have hp := ((Matrix.posDef_iff_dotProduct_mulVec).mp hpos1).2 hx0
+    simpa [x, Matrix.mulVec, dotProduct] using hp
+  have hmat00 : (Matrix.realToeplitzSymbol 1 f) 0 0 =
+      (2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, f ω := by
+    rw [Matrix.realToeplitzSymbol_apply]
+    simp only [Fin.val_zero, Nat.cast_zero, sub_self, zero_mul, Real.cos_zero, mul_one,
+      intervalIntegral.integral_of_le (by linarith [Real.pi_pos] : -Real.pi ≤ Real.pi),
+      ← MeasureTheory.integral_Icc_eq_integral_Ioc]
+  rw [hmat00] at hquad
+  have hf_int_pos : 0 < ∫ ω in Set.Icc (-Real.pi) Real.pi, f ω :=
+    pos_of_mul_pos_right hquad (inv_nonneg.mpr Real.two_pi_pos.le)
+  have hkl_int := integrableOn_klScalarDiv_one_add hf hf_nn
+  have hkl_nn : 0 ≤ ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f ω + 1) :=
+    setIntegral_nonneg measurableSet_Icc fun ω hω ↦ klScalarDiv_nonneg (by linarith [hf_nn ω hω])
+  refine lt_of_le_of_ne hkl_nn fun hzero ↦ ?_
+  have hae_kl : ∀ᵐ ω ∂(volume.restrict (Set.Icc (-Real.pi) Real.pi)),
+      klScalarDiv (f ω + 1) = 0 := by
+    refine (integral_eq_zero_iff_of_nonneg_ae ?_ hkl_int).mp hzero.symm
+    exact ae_restrict_of_forall_mem measurableSet_Icc fun ω hω ↦
+      klScalarDiv_nonneg (by linarith [hf_nn ω hω])
+  have hae_f : ∀ᵐ ω ∂(volume.restrict (Set.Icc (-Real.pi) Real.pi)), f ω = 0 := by
+    filter_upwards [hae_kl, ae_restrict_mem measurableSet_Icc] with ω hkl_ω hω
+    have hpos : 0 < f ω + 1 := by linarith [hf_nn ω hω]
+    linarith [(klScalarDiv_eq_zero_iff hpos).mp hkl_ω]
+  have hf_zero : ∫ ω in Set.Icc (-Real.pi) Real.pi, f ω = 0 := by
+    rw [integral_congr_ae hae_f]; simp
+  linarith
+
+private theorem tendsto_two_mul_klDivOne_one_add_realToeplitzSymbol_of_bounds {f : ℝ → ℝ} {M : ℝ}
     (hf : IntegrableOn f (Set.Icc (-Real.pi) Real.pi) volume)
     (heven : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f (-ω) = f ω)
     (hbnd : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f ω ∈ Set.Icc 0 M) :
@@ -160,50 +196,103 @@ theorem tendsto_two_mul_klDivOne_one_add_realToeplitzSymbol {f : ℝ → ℝ} {M
     ring
   rw [hkl]
 
-/-- For an even integrable symbol `0 < m ≤ f ≤ M`, the singleton Toeplitz sequence
-`{T_n(f)}` satisfies `AssumptionIII` with limit `(2π)⁻¹ * ∫_{-π}^π klScalarDiv (f ω + 1) dω`. -/
-theorem assumptionIII_singleton_realToeplitzSymbol {f : ℝ → ℝ} {m M : ℝ} (hm : 0 < m)
+/-- Bound-free Szegő convergence of normalized `2 * klDivOne (1 + T_n(f))` for any nonnegative
+even integrable symbol `f : ℝ → ℝ` on `[-π, π]`. -/
+theorem tendsto_two_mul_klDivOne_one_add_realToeplitzSymbol {f : ℝ → ℝ}
     (hf : IntegrableOn f (Set.Icc (-Real.pi) Real.pi) volume)
     (heven : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f (-ω) = f ω)
-    (hbnd : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f ω ∈ Set.Icc m M) :
-    AssumptionIII (fun n ↦ {Matrix.realToeplitzSymbol n f})
-      ((2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f ω + 1)) := by
-  have hbnd0 : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f ω ∈ Set.Icc 0 M :=
-    fun ω hω ↦ ⟨hm.le.trans (hbnd ω hω).1, (hbnd ω hω).2⟩
-  have hpos_mat : ∀ n, ∀ S ∈ ({Matrix.realToeplitzSymbol n f} : Set _), S.PosDef :=
-    fun n S hS ↦ (Set.mem_singleton_iff.mp hS) ▸ posDef_realToeplitzSymbol_of_bounds hm hf hbnd
+    (hf_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ f ω) :
+    Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ * (2 * klDivOne (1 + Matrix.realToeplitzSymbol n f)))
+      atTop (𝓝 ((2 * Real.pi)⁻¹ *
+        ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f ω + 1))) := by
+  refine Metric.tendsto_atTop.mpr fun ε hε ↦ ?_
+  let ft : ℕ → ℝ → ℝ := fun M ω ↦ min (f ω) (M : ℝ)
+  have hft_int (M : ℕ) : IntegrableOn (ft M) (Set.Icc (-Real.pi) Real.pi) volume := by
+    have : IsFiniteMeasure (volume.restrict (Set.Icc (-Real.pi) Real.pi)) := ⟨by simp⟩
+    refine Integrable.of_bound
+      (AEMeasurable.aestronglyMeasurable (hf.aemeasurable.min aemeasurable_const)) (M : ℝ) ?_
+    refine ae_restrict_of_forall_mem measurableSet_Icc fun ω hω ↦ ?_
+    rw [Real.norm_eq_abs, abs_of_nonneg (le_min (hf_nn ω hω) (Nat.cast_nonneg M))]
+    exact min_le_right _ _
+  have hft_even (M : ℕ) : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, ft M (-ω) = ft M ω :=
+    fun ω hω ↦ by dsimp only [ft]; rw [heven ω hω]
+  have hft_bnd (M : ℕ) : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, ft M ω ∈ Set.Icc 0 (M : ℝ) :=
+    fun ω hω ↦ ⟨le_min (hf_nn ω hω) (Nat.cast_nonneg M), min_le_right _ _⟩
+  have hlim_M : Tendsto (fun M : ℕ ↦ Real.pi⁻¹ *
+      ∫ ω in Set.Icc (-Real.pi) Real.pi, |f ω - ft M ω|) atTop (𝓝 0) := by
+    simpa using (tendsto_integral_sub_min_nat hf hf_nn).const_mul Real.pi⁻¹
+  obtain ⟨M, hM_lt⟩ := eventually_atTop.mp
+    (hlim_M.eventually (gt_mem_nhds (by linarith : 0 < ε / 3)))
+  obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp
+    (tendsto_two_mul_klDivOne_one_add_realToeplitzSymbol_of_bounds (hft_int M) (hft_even M)
+      (hft_bnd M)) (ε / 3) (by linarith)
+  refine ⟨N, fun n hn ↦ ?_⟩
+  rw [Real.dist_eq]
+  have h1 := abs_two_mul_klDivOne_realToeplitzSymbol_sub_le n hf hf_nn (hft_int M)
+    fun ω hω ↦ (hft_bnd M ω hω).1
+  have h2 := hN n hn
+  rw [Real.dist_eq] at h2
+  have h3_raw := abs_integral_klScalarDiv_sub_le (hft_int M) (fun ω hω ↦ (hft_bnd M ω hω).1)
+    (integrableOn_klScalarDiv_one_add (hft_int M) fun ω hω ↦ (hft_bnd M ω hω).1)
+    hf hf_nn (integrableOn_klScalarDiv_one_add hf hf_nn)
+  have habs_sym : ∫ ω in Set.Icc (-Real.pi) Real.pi, |ft M ω - f ω| =
+      ∫ ω in Set.Icc (-Real.pi) Real.pi, |f ω - ft M ω| :=
+    setIntegral_congr_fun measurableSet_Icc fun ω _ ↦ abs_sub_comm _ _
+  rw [habs_sym] at h3_raw
+  have h3 : |(2 * Real.pi)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (ft M ω + 1)) -
+      (2 * Real.pi)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f ω + 1))| < ε / 3 := by
+    rw [← mul_sub, abs_mul, abs_of_pos (inv_pos.mpr Real.two_pi_pos)]
+    have hmul := mul_le_mul_of_nonneg_left h3_raw (inv_pos.mpr Real.two_pi_pos).le
+    have hpi_le : (2 * Real.pi)⁻¹ * ((1 / 4 : ℝ) *
+        ∫ ω in Set.Icc (-Real.pi) Real.pi, |f ω - ft M ω|) ≤
+        Real.pi⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |f ω - ft M ω| := by
+      have hint_nn : 0 ≤ ∫ ω in Set.Icc (-Real.pi) Real.pi, |f ω - ft M ω| :=
+        integral_nonneg fun _ ↦ abs_nonneg _
+      have hc_le : (2 * Real.pi)⁻¹ * (1 / 4 : ℝ) ≤ Real.pi⁻¹ := by
+        rw [show (2 * Real.pi)⁻¹ * (1 / 4 : ℝ) = Real.pi⁻¹ * (1 / 8 : ℝ) by ring]
+        exact mul_le_of_le_one_right (inv_nonneg.mpr Real.pi_pos.le) (by norm_num)
+      linarith [mul_le_mul_of_nonneg_right hc_le hint_nn,
+        show (2 * Real.pi)⁻¹ * ((1 / 4 : ℝ) *
+          ∫ ω in Set.Icc (-Real.pi) Real.pi, |f ω - ft M ω|) =
+          (2 * Real.pi)⁻¹ * (1 / 4 : ℝ) *
+            ∫ ω in Set.Icc (-Real.pi) Real.pi, |f ω - ft M ω| by ring]
+    have hM_lt' := hM_lt M le_rfl
+    linarith
+  have htri1 := abs_sub_le
+    ((n : ℝ)⁻¹ * (2 * klDivOne (1 + Matrix.realToeplitzSymbol n f)))
+    ((n : ℝ)⁻¹ * (2 * klDivOne (1 + Matrix.realToeplitzSymbol n (ft M))))
+    ((2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f ω + 1))
+  have htri2 := abs_sub_le
+    ((n : ℝ)⁻¹ * (2 * klDivOne (1 + Matrix.realToeplitzSymbol n (ft M))))
+    ((2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (ft M ω + 1))
+    ((2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f ω + 1))
+  have hM_lt' := hM_lt M le_rfl
+  linarith [htri1, htri2, h1, hM_lt', h2, h3]
+
+/-- For any nonnegative even integrable symbol `f` with positive-definite Toeplitz matrices,
+`{T_n(f)}` satisfies `AssumptionIII` with limit `(2π)⁻¹ * ∫_{-π}^π klScalarDiv (f ω + 1) dω`. -/
+theorem assumptionIII_singleton_realToeplitzSymbol {f : ℝ → ℝ}
+    (hf : IntegrableOn f (Set.Icc (-Real.pi) Real.pi) volume)
+    (heven : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f (-ω) = f ω)
+    (hf_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ f ω)
+    (hpos_mat : ∀ n, (Matrix.realToeplitzSymbol n f).PosDef) :
+    AssumptionIII (fun (_ : Unit) n ↦ Matrix.realToeplitzSymbol n f)
+      (fun _ ↦ (2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f ω + 1)) := by
   have hL_pos : 0 < (2 * Real.pi)⁻¹ *
-      ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f ω + 1) := by
-    have hlow_pt : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi,
-        klScalarDiv (1 + m) ≤ klScalarDiv (f ω + 1) := fun ω hω ↦
-      klScalarDiv_mono_ge_one (by linarith) (by linarith [(hbnd ω hω).1])
-    have hkl_m_pos : 0 < klScalarDiv (1 + m) := klScalarDiv_pos_st (by linarith) (by linarith)
-    have hhint := integrableOn_klScalarDiv_one_add_of_bounds hf hbnd0
-    have hmono := setIntegral_mono_on (integrableOn_const (C := klScalarDiv (1 + m))
-      (hs := measure_Icc_lt_top.ne)) hhint measurableSet_Icc hlow_pt
-    have hc_int : ∫ _ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (1 + m) =
-        2 * Real.pi * klScalarDiv (1 + m) := by
-      rw [setIntegral_const, smul_eq_mul, MeasureTheory.measureReal_def, Real.volume_Icc,
-        ENNReal.toReal_ofReal (by linarith [Real.pi_pos])]
-      ring
-    rw [hc_int] at hmono
-    exact mul_pos (inv_pos.mpr Real.two_pi_pos) (lt_of_lt_of_le (mul_pos Real.two_pi_pos hkl_m_pos)
-      hmono)
-  have hlim := tendsto_two_mul_klDivOne_one_add_realToeplitzSymbol hf heven hbnd0
+      ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f ω + 1) :=
+    mul_pos (inv_pos.mpr Real.two_pi_pos)
+      (integral_klScalarDiv_one_add_pos_of_posDef hf hf_nn (hpos_mat 1))
+  have hlim := tendsto_two_mul_klDivOne_one_add_realToeplitzSymbol hf heven hf_nn
   rw [assumptionIII_def, assumptionI_iff]
-  refine ⟨hpos_mat, hL_pos, ?_, ?_⟩
-  · rintro n _ ⟨S, hS, rfl⟩
-    exact posDef_one_add_of_posSemidef (hpos_mat n S hS).posSemidef
-  · intro ε hε
-    obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp hlim ε hε
-    refine ⟨N, fun n hn _ hM hpd ↦ ?_⟩
-    rcases hM with ⟨S, hS, rfl⟩
-    rcases Set.mem_singleton_iff.mp hS with rfl
-    have hkl : ∑ i : Fin n, klScalarDiv (hpd.1.eigenvalues i) =
-        2 * klDivOne (1 + Matrix.realToeplitzSymbol n f) := by
-      rw [klDivOne_eq_sum_eigenvalues hpd]; ring
-    rw [hkl]
-    simpa [Real.dist_eq] using hN n hn
+  refine ⟨fun _ n ↦ hpos_mat n, fun _ ↦ hL_pos,
+    fun _ n ↦ posDef_one_add_of_posSemidef (hpos_mat n).posSemidef, fun ε hε ↦ ?_⟩
+  obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp hlim ε hε
+  refine ⟨N, fun n hn _ hpd ↦ ?_⟩
+  have hkl : ∑ i : Fin n, klScalarDiv (hpd.1.eigenvalues i) =
+      2 * klDivOne (1 + Matrix.realToeplitzSymbol n f) := by
+    rw [klDivOne_eq_sum_eigenvalues hpd]; ring
+  rw [hkl]
+  simpa [Real.dist_eq] using hN n hn
 
 /-- `AssumptionIV` holds automatically for any family of Toeplitz symbol matrices whose
 generating Toeplitz matrices are positive definite. -/
@@ -212,38 +301,21 @@ theorem assumptionIV_realToeplitzSymbol_of_bounds {𝒦 : ℕ → Set (ℝ → �
     AssumptionIV (fun n ↦ Matrix.realToeplitzSymbol n '' 𝒦 n) :=
   assumptionIV_of_posSemidef fun n _ ⟨f, hf, hEq⟩ ↦ hEq ▸ hpos n f hf
 
-/-- `AssumptionV` holds for any singleton family `{f}` of bounded nonnegative integrable symbols
+/-- `AssumptionV` holds for any singleton family `{f}` of nonnegative integrable symbols
 with `0 < ∫_{-π}^π klScalarDiv (f ω + 1) dω`. -/
-theorem assumptionV_singleton {f : ℝ → ℝ} {m M : ℝ} (hm : 0 < m)
+theorem assumptionV_singleton {f : ℝ → ℝ}
     (hf : IntegrableOn f (Set.Icc (-Real.pi) Real.pi) volume)
-    (hbnd : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f ω ∈ Set.Icc m M) :
-    AssumptionV (fun _ ↦ {f})
-      (∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f ω + 1)) := by
-  have hbnd0 : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f ω ∈ Set.Icc 0 M :=
-    fun ω hω ↦ ⟨hm.le.trans (hbnd ω hω).1, (hbnd ω hω).2⟩
-  have hhint := integrableOn_klScalarDiv_one_add_of_bounds hf hbnd0
-  have hL_pos : 0 < ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f ω + 1) := by
-    have hlow_pt : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi,
-        klScalarDiv (1 + m) ≤ klScalarDiv (f ω + 1) := fun ω hω ↦
-      klScalarDiv_mono_ge_one (by linarith) (by linarith [(hbnd ω hω).1])
-    have hkl_m_pos : 0 < klScalarDiv (1 + m) := klScalarDiv_pos_st (by linarith) (by linarith)
-    have hmono := setIntegral_mono_on (integrableOn_const (C := klScalarDiv (1 + m))
-      (hs := measure_Icc_lt_top.ne)) hhint measurableSet_Icc hlow_pt
-    have hc_int : ∫ _ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (1 + m) =
-        2 * Real.pi * klScalarDiv (1 + m) := by
-      rw [setIntegral_const, smul_eq_mul, MeasureTheory.measureReal_def, Real.volume_Icc,
-        ENNReal.toReal_ofReal (by linarith [Real.pi_pos])]
-      ring
-    rw [hc_int] at hmono
-    exact lt_of_lt_of_le (mul_pos Real.two_pi_pos hkl_m_pos) hmono
+    (hf_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ f ω)
+    (hL_pos : 0 < ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f ω + 1)) :
+    AssumptionV (fun (_ : Unit) (_ : ℕ) ↦ f)
+      (fun _ ↦ ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f ω + 1)) := by
+  have hhint := integrableOn_klScalarDiv_one_add hf hf_nn
   rw [assumptionV_def]
-  refine ⟨hL_pos, fun _ g hg ↦ (Set.mem_singleton_iff.mp hg) ▸ hhint, fun ε hε ↦ ⟨0, ?_⟩⟩
-  intro _ _ g hg
-  rw [Set.mem_singleton_iff.mp hg, sub_self, abs_zero]
-  exact hε
+  refine ⟨fun _ ↦ hL_pos, fun _ _ ↦ hhint, fun ε hε ↦ ⟨0, fun _ _ _ ↦ ?_⟩⟩
+  simpa [sub_self, abs_zero] using hε
 
-/-- `AssumptionVI` (`\eqref{assump4a}`) holds automatically for any family of nonnegative
-integrable symbols on `[-π, π]` (with `δ = 1` and `C = 2π`). -/
+/-- `AssumptionVI` (Eq. (94)) holds automatically for any family of nonnegative integrable
+symbols on `[-π, π]` (with `δ = 1` and `C = 2π`). -/
 theorem assumptionVI_of_nonneg {𝒦 : ℕ → Set (ℝ → ℝ)}
     (hf_int : ∀ n, ∀ f ∈ 𝒦 n, IntegrableOn f (Set.Icc (-Real.pi) Real.pi) volume)
     (hf_nn : ∀ n, ∀ f ∈ 𝒦 n, ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ f ω) :
@@ -279,244 +351,164 @@ theorem assumptionVI_of_nonneg {𝒦 : ℕ → Set (ℝ → ℝ)}
     rw [abs_of_nonneg (div_nonneg hf0 hden.le), div_le_one hden]; linarith
   exact Real.rpow_le_one (abs_nonneg _) hle1 (by norm_num)
 
-/-- For any family `𝒦 n` of integrable symbols in `[0, M]` whose Toeplitz matrices are
-positive definite and whose symbols form a uniformly `L¹`-totally-bounded family approximated by
-even densities in `[0, M]`, `AssumptionV 𝒦 L` implies
-`AssumptionIII (fun n ↦ Matrix.realToeplitzSymbol n '' 𝒦 n) ((2 * Real.pi)⁻¹ * L)`. -/
-theorem assumptionIII_of_assumptionV_totallyBounded {𝒦 : ℕ → Set (ℝ → ℝ)} {M L : ℝ}
-    (hf_int : ∀ n, ∀ f ∈ 𝒦 n, IntegrableOn f (Set.Icc (-Real.pi) Real.pi) volume)
-    (hbnd : ∀ n, ∀ f ∈ 𝒦 n, ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f ω ∈ Set.Icc 0 M)
-    (hpos_mat : ∀ n, ∀ f ∈ 𝒦 n, (Matrix.realToeplitzSymbol n f).PosDef)
+/-- For any `Θ`-indexed family `f θ n` of nonnegative integrable symbols whose Toeplitz matrices
+are positive definite and whose symbols form a uniformly `L¹`-totally-bounded family approximated by
+nonnegative even densities, `AssumptionV f L` implies
+`AssumptionIII (fun θ n ↦ Matrix.realToeplitzSymbol n (f θ n)) (fun θ ↦ (2 * Real.pi)⁻¹ * L θ)`. -/
+theorem assumptionIII_of_assumptionV_totallyBounded {Θ : Type*}
+    {f : Θ → ℕ → ℝ → ℝ} {L : Θ → ℝ}
+    (hf_int : ∀ θ n, IntegrableOn (f θ n) (Set.Icc (-Real.pi) Real.pi) volume)
+    (hf_nn : ∀ θ n, ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ f θ n ω)
+    (hpos_mat : ∀ θ n, (Matrix.realToeplitzSymbol n (f θ n)).PosDef)
     (htot : ∀ η > 0, ∃ F : Finset (ℝ → ℝ),
       (∀ g ∈ F, IntegrableOn g (Set.Icc (-Real.pi) Real.pi) volume ∧
         (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, g (-ω) = g ω) ∧
-        (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, g ω ∈ Set.Icc 0 M)) ∧
-      ∀ n, ∀ f ∈ 𝒦 n, ∃ g ∈ F, ∫ ω in Set.Icc (-Real.pi) Real.pi, |f ω - g ω| < η)
-    (hV : AssumptionV 𝒦 L) :
-    AssumptionIII (fun n ↦ Matrix.realToeplitzSymbol n '' 𝒦 n) ((2 * Real.pi)⁻¹ * L) := by
+        (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ g ω)) ∧
+      ∀ θ n, ∃ g ∈ F, ∫ ω in Set.Icc (-Real.pi) Real.pi, |f θ n ω - g ω| < η)
+    (hV : AssumptionV f L) :
+    AssumptionIII (fun θ n ↦ Matrix.realToeplitzSymbol n (f θ n))
+      (fun θ ↦ (2 * Real.pi)⁻¹ * L θ) := by
   rw [assumptionV_def] at hV
   rcases hV with ⟨hL_pos, hkl_int, hV_unif⟩
   rw [assumptionIII_def, assumptionI_iff]
-  refine ⟨fun n _ ⟨f, hf, hEq⟩ ↦ hEq ▸ hpos_mat n f hf,
-    mul_pos (inv_pos.mpr Real.two_pi_pos) hL_pos, ?_, ?_⟩
-  · rintro n _ ⟨_, ⟨f, hf, rfl⟩, rfl⟩
-    exact posDef_one_add_of_posSemidef (hpos_mat n f hf).posSemidef
-  · intro ε hε
-    obtain ⟨F, hF_prop, hF_cov⟩ := htot (Real.pi * ε / 4) (by positivity)
-    have hF_unif : ∀ (F' : Finset (ℝ → ℝ)),
-        (∀ g ∈ F', IntegrableOn g (Set.Icc (-Real.pi) Real.pi) volume ∧
-          (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, g (-ω) = g ω) ∧
-          (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, g ω ∈ Set.Icc 0 M)) →
-        ∃ N_F : ℕ, ∀ g ∈ F', ∀ n ≥ N_F,
-          |(n : ℝ)⁻¹ * (2 * klDivOne (1 + Matrix.realToeplitzSymbol n g)) -
-            (2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (g ω + 1)| <
-            ε / 4 := by
-      classical
-      intro F' hF'
-      induction F' using Finset.induction_on with
-      | empty => exact ⟨0, fun g hg ↦ False.elim (Finset.notMem_empty g hg)⟩
-      | @insert g F' hg_notmem ih =>
-        obtain ⟨N_rest, hN_rest⟩ := ih fun g' hg' ↦ hF' g' (Finset.mem_insert_of_mem hg')
-        obtain ⟨hg_int, hg_even, hg_bnd⟩ := hF' g (Finset.mem_insert_self g F')
-        obtain ⟨N_g, hN_g⟩ := Metric.tendsto_atTop.mp
-          (tendsto_two_mul_klDivOne_one_add_realToeplitzSymbol hg_int hg_even hg_bnd)
-          (ε / 4) (by linarith)
-        refine ⟨max N_g N_rest, fun g' hg' n hn ↦ ?_⟩
-        rcases Finset.mem_insert.mp hg' with rfl | hg'_in
-        · simpa [Real.dist_eq] using hN_g n (le_trans (le_max_left _ _) hn)
-        · exact hN_rest g' hg'_in n (le_trans (le_max_right _ _) hn)
-    obtain ⟨N_F, hN_F⟩ := hF_unif F hF_prop
-    obtain ⟨N_V, hN_V⟩ := hV_unif (2 * Real.pi * (ε / 4)) (by positivity)
-    refine ⟨max N_F N_V, fun n hn M hM hpd ↦ ?_⟩
-    rcases hM with ⟨S, ⟨f, hf, rfl⟩, rfl⟩
-    have hkl_sum : ∑ i : Fin n, klScalarDiv (hpd.1.eigenvalues i) =
-        2 * klDivOne (1 + Matrix.realToeplitzSymbol n f) := by
-      rw [klDivOne_eq_sum_eigenvalues hpd]; ring
-    rw [hkl_sum]
-    obtain ⟨g, hgF, hfg_L1⟩ := hF_cov n f hf
-    obtain ⟨hg_int, _, hg_bnd⟩ := hF_prop g hgF
-    have h1 := abs_two_mul_klDivOne_realToeplitzSymbol_sub_le n (hf_int n f hf) (hbnd n f hf)
-      hg_int hg_bnd
-    have h1' : |(n : ℝ)⁻¹ * (2 * klDivOne (1 + Matrix.realToeplitzSymbol n f)) -
-        (n : ℝ)⁻¹ * (2 * klDivOne (1 + Matrix.realToeplitzSymbol n g))| < ε / 4 := by
-      have hm := mul_lt_mul_of_pos_left hfg_L1 (inv_pos.mpr Real.pi_pos)
-      rw [show Real.pi⁻¹ * (Real.pi * ε / 4) = ε / 4 by field_simp [Real.pi_pos.ne']] at hm
-      exact h1.trans_lt hm
-    have h2 := hN_F g hgF n (le_trans (le_max_left _ _) hn)
-    have h3_raw := abs_integral_klScalarDiv_sub_le (hf_int n f hf)
-      (fun ω hω ↦ (hbnd n f hf ω hω).1) (hkl_int n f hf)
-      hg_int (fun ω hω ↦ (hg_bnd ω hω).1)
-      (integrableOn_klScalarDiv_one_add_of_bounds hg_int hg_bnd)
-    have h3 : |(2 * Real.pi)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (g ω + 1)) -
-        (2 * Real.pi)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f ω + 1))| ≤
-        ε / 4 := by
-      rw [← mul_sub, abs_mul, abs_of_pos (inv_pos.mpr Real.two_pi_pos), abs_sub_comm]
-      have hmul := mul_le_mul_of_nonneg_left h3_raw (inv_pos.mpr Real.two_pi_pos).le
-      have hm2 : (2 * Real.pi)⁻¹ * ((1 / 4 : ℝ) *
-          ∫ ω in Set.Icc (-Real.pi) Real.pi, |f ω - g ω|) ≤ ε / 4 := by
-        have hm := mul_le_mul_of_nonneg_left hfg_L1.le
-          (by positivity : (0 : ℝ) ≤ (2 * Real.pi)⁻¹ * (1 / 4 : ℝ))
-        have hstep : (2 * Real.pi)⁻¹ * (1 / 4 : ℝ) * (Real.pi * ε / 4) ≤ ε / 4 := by
-          have hpi : (2 * Real.pi)⁻¹ * (1 / 4 : ℝ) * (Real.pi * ε / 4) = ε / 32 := by
-            field_simp [Real.pi_pos.ne']; ring
-          linarith
+  refine ⟨hpos_mat, fun θ ↦ mul_pos (inv_pos.mpr Real.two_pi_pos) (hL_pos θ),
+    fun θ n ↦ posDef_one_add_of_posSemidef (hpos_mat θ n).posSemidef, ?_⟩
+  intro ε hε
+  obtain ⟨F, hF_prop, hF_cov⟩ := htot (Real.pi * ε / 4) (by positivity)
+  have hF_unif : ∀ (F' : Finset (ℝ → ℝ)),
+      (∀ g ∈ F', IntegrableOn g (Set.Icc (-Real.pi) Real.pi) volume ∧
+        (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, g (-ω) = g ω) ∧
+        (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ g ω)) →
+      ∃ N_F : ℕ, ∀ g ∈ F', ∀ n ≥ N_F,
+        |(n : ℝ)⁻¹ * (2 * klDivOne (1 + Matrix.realToeplitzSymbol n g)) -
+          (2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (g ω + 1)| <
+          ε / 4 := by
+    classical
+    intro F' hF'
+    induction F' using Finset.induction_on with
+    | empty => exact ⟨0, fun g hg ↦ False.elim (Finset.notMem_empty g hg)⟩
+    | @insert g F' hg_notmem ih =>
+      obtain ⟨N_rest, hN_rest⟩ := ih fun g' hg' ↦ hF' g' (Finset.mem_insert_of_mem hg')
+      obtain ⟨hg_int, hg_even, hg_nn⟩ := hF' g (Finset.mem_insert_self g F')
+      obtain ⟨N_g, hN_g⟩ := Metric.tendsto_atTop.mp
+        (tendsto_two_mul_klDivOne_one_add_realToeplitzSymbol hg_int hg_even hg_nn)
+        (ε / 4) (by linarith)
+      refine ⟨max N_g N_rest, fun g' hg' n hn ↦ ?_⟩
+      rcases Finset.mem_insert.mp hg' with rfl | hg'_in
+      · simpa [Real.dist_eq] using hN_g n (le_trans (le_max_left _ _) hn)
+      · exact hN_rest g' hg'_in n (le_trans (le_max_right _ _) hn)
+  obtain ⟨N_F, hN_F⟩ := hF_unif F hF_prop
+  obtain ⟨N_V, hN_V⟩ := hV_unif (2 * Real.pi * (ε / 4)) (by positivity)
+  refine ⟨max N_F N_V, fun n hn θ hpd ↦ ?_⟩
+  have hkl_sum : ∑ i : Fin n, klScalarDiv (hpd.1.eigenvalues i) =
+      2 * klDivOne (1 + Matrix.realToeplitzSymbol n (f θ n)) := by
+    rw [klDivOne_eq_sum_eigenvalues hpd]; ring
+  rw [hkl_sum]
+  obtain ⟨g, hgF, hfg_L1⟩ := hF_cov θ n
+  obtain ⟨hg_int, _, hg_nn⟩ := hF_prop g hgF
+  have h1 := abs_two_mul_klDivOne_realToeplitzSymbol_sub_le n (hf_int θ n) (hf_nn θ n)
+    hg_int hg_nn
+  have h1' : |(n : ℝ)⁻¹ * (2 * klDivOne (1 + Matrix.realToeplitzSymbol n (f θ n))) -
+      (n : ℝ)⁻¹ * (2 * klDivOne (1 + Matrix.realToeplitzSymbol n g))| < ε / 4 := by
+    have hm := mul_lt_mul_of_pos_left hfg_L1 (inv_pos.mpr Real.pi_pos)
+    rw [show Real.pi⁻¹ * (Real.pi * ε / 4) = ε / 4 by field_simp [Real.pi_pos.ne']] at hm
+    exact h1.trans_lt hm
+  have h2 := hN_F g hgF n (le_trans (le_max_left _ _) hn)
+  have h3_raw := abs_integral_klScalarDiv_sub_le (hf_int θ n) (hf_nn θ n) (hkl_int θ n)
+    hg_int hg_nn (integrableOn_klScalarDiv_one_add hg_int hg_nn)
+  have h3 : |(2 * Real.pi)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (g ω + 1)) -
+      (2 * Real.pi)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f θ n ω + 1))| ≤
+      ε / 4 := by
+    rw [← mul_sub, abs_mul, abs_of_pos (inv_pos.mpr Real.two_pi_pos), abs_sub_comm]
+    have hmul := mul_le_mul_of_nonneg_left h3_raw (inv_pos.mpr Real.two_pi_pos).le
+    have hm2 : (2 * Real.pi)⁻¹ * ((1 / 4 : ℝ) *
+        ∫ ω in Set.Icc (-Real.pi) Real.pi, |f θ n ω - g ω|) ≤ ε / 4 := by
+      have hm := mul_le_mul_of_nonneg_left hfg_L1.le
+        (by positivity : (0 : ℝ) ≤ (2 * Real.pi)⁻¹ * (1 / 4 : ℝ))
+      have hstep : (2 * Real.pi)⁻¹ * (1 / 4 : ℝ) * (Real.pi * ε / 4) ≤ ε / 4 := by
+        have hpi : (2 * Real.pi)⁻¹ * (1 / 4 : ℝ) * (Real.pi * ε / 4) = ε / 32 := by
+          field_simp [Real.pi_pos.ne']; ring
         linarith
       linarith
-    have h4_raw := hN_V n (le_trans (le_max_right _ _) hn) f hf
-    have h4 : |(2 * Real.pi)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f ω + 1)) -
-        (2 * Real.pi)⁻¹ * L| < ε / 4 := by
-      rw [← mul_sub, abs_mul, abs_of_pos (inv_pos.mpr Real.two_pi_pos)]
-      have hm := mul_lt_mul_of_pos_left h4_raw (inv_pos.mpr Real.two_pi_pos)
-      rwa [show (2 * Real.pi)⁻¹ * (2 * Real.pi * (ε / 4)) = ε / 4 by
-        field_simp [Real.two_pi_pos.ne']] at hm
-    have htri := abs_sub_le ((n : ℝ)⁻¹ * (2 * klDivOne (1 + Matrix.realToeplitzSymbol n f)))
-      ((n : ℝ)⁻¹ * (2 * klDivOne (1 + Matrix.realToeplitzSymbol n g))) ((2 * Real.pi)⁻¹ * L)
-    have htri2 := abs_sub_le ((n : ℝ)⁻¹ * (2 * klDivOne (1 + Matrix.realToeplitzSymbol n g)))
-      ((2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (g ω + 1))
-      ((2 * Real.pi)⁻¹ * L)
-    have htri3 := abs_sub_le
-      ((2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (g ω + 1))
-      ((2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f ω + 1))
-      ((2 * Real.pi)⁻¹ * L)
     linarith
+  have h4_raw := hN_V n (le_trans (le_max_right _ _) hn) θ
+  have h4 : |(2 * Real.pi)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f θ n ω + 1)) -
+      (2 * Real.pi)⁻¹ * L θ| < ε / 4 := by
+    rw [← mul_sub, abs_mul, abs_of_pos (inv_pos.mpr Real.two_pi_pos)]
+    have hm := mul_lt_mul_of_pos_left h4_raw (inv_pos.mpr Real.two_pi_pos)
+    rwa [show (2 * Real.pi)⁻¹ * (2 * Real.pi * (ε / 4)) = ε / 4 by
+      field_simp [Real.two_pi_pos.ne']] at hm
+  have htri := abs_sub_le ((n : ℝ)⁻¹ * (2 * klDivOne (1 + Matrix.realToeplitzSymbol n (f θ n))))
+    ((n : ℝ)⁻¹ * (2 * klDivOne (1 + Matrix.realToeplitzSymbol n g))) ((2 * Real.pi)⁻¹ * L θ)
+  have htri2 := abs_sub_le ((n : ℝ)⁻¹ * (2 * klDivOne (1 + Matrix.realToeplitzSymbol n g)))
+    ((2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (g ω + 1))
+    ((2 * Real.pi)⁻¹ * L θ)
+  have htri3 := abs_sub_le
+    ((2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (g ω + 1))
+    ((2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f θ n ω + 1))
+    ((2 * Real.pi)⁻¹ * L θ)
+  linarith
 
 /-! ### 2. Repaired stationary compatibility class and convexity (`Remark 4`) -/
 
-/-- Repaired stationary spectral compatibility class (`\eqref{stat1}` with `≥ c` in place of `≤`):
-integrable even densities in `[mK, MK]` on `[-π, π]` satisfying `c ≤ stationaryFFactor fS fK`.
-Setting `c = 0` gives the core Zhang--Poor condition of Remark 4 (`\eqref{ZP1a}`). -/
-def repairedStationaryClass (fS : ℝ → ℝ) (mK MK c : ℝ) : Set (ℝ → ℝ) :=
+/-- Repaired stationary spectral compatibility class (Eq. (97) with `≥ c` in place of `≤`):
+nonnegative even integrable densities on `[-π, π]` satisfying `c ≤ stationaryFFactor fS fK`.
+Setting `c = 0` gives the core Zhang--Poor condition of Remark 4 (Eq. (103)). -/
+def repairedStationaryClass (fS : ℝ → ℝ) (c : ℝ) : Set (ℝ → ℝ) :=
   { fK | IntegrableOn fK (Set.Icc (-Real.pi) Real.pi) volume ∧
     (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fK (-ω) = fK ω) ∧
-    (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fK ω ∈ Set.Icc mK MK) ∧
+    (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fK ω) ∧
     c ≤ stationaryFFactor fS fK }
 
-theorem repairedStationaryClass_def (fS : ℝ → ℝ) (mK MK c : ℝ) :
-    repairedStationaryClass fS mK MK c =
+theorem repairedStationaryClass_def (fS : ℝ → ℝ) (c : ℝ) :
+    repairedStationaryClass fS c =
       { fK | IntegrableOn fK (Set.Icc (-Real.pi) Real.pi) volume ∧
         (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fK (-ω) = fK ω) ∧
-        (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fK ω ∈ Set.Icc mK MK) ∧
+        (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fK ω) ∧
         c ≤ stationaryFFactor fS fK } := by rfl
 
-theorem mem_repairedStationaryClass_self {fS : ℝ → ℝ} {mK MK c : ℝ}
+theorem mem_repairedStationaryClass_self {fS : ℝ → ℝ} {c : ℝ}
     (hfS : IntegrableOn fS (Set.Icc (-Real.pi) Real.pi) volume)
     (hevenS : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fS (-ω) = fS ω)
-    (hbndS : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fS ω ∈ Set.Icc mK MK)
+    (hfS_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fS ω)
     (hc : c ≤ 0) :
-    fS ∈ repairedStationaryClass fS mK MK c := by
-  refine ⟨hfS, hevenS, hbndS, ?_⟩
+    fS ∈ repairedStationaryClass fS c := by
+  refine ⟨hfS, hevenS, hfS_nn, ?_⟩
   have hzero : stationaryFFactor fS fS = 0 := by
     rw [stationaryFFactor_def]; simp
   linarith
 
-private lemma integrableOn_log_stationary_arg {fS fK : ℝ → ℝ} {mS MS mK MK : ℝ}
-    (hmS : 0 < mS) (hmK : 0 ≤ mK)
+/-- **Convexity of `repairedStationaryClass` (`Remark 4`)**: for any nonnegative integrable symbol
+`f_S`, `repairedStationaryClass fS c` is convex by concavity of `Real.log` on `(0, ∞)`. -/
+theorem convex_repairedStationaryClass {fS : ℝ → ℝ} {c : ℝ}
     (hfS : IntegrableOn fS (Set.Icc (-Real.pi) Real.pi) volume)
-    (hbndS : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fS ω ∈ Set.Icc mS MS)
-    (hfK : IntegrableOn fK (Set.Icc (-Real.pi) Real.pi) volume)
-    (hbndK : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fK ω ∈ Set.Icc mK MK) :
-    IntegrableOn (fun ω ↦ Real.log (1 + fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2))
-      (Set.Icc (-Real.pi) Real.pi) volume := by
-  have : IsFiniteMeasure (volume.restrict (Set.Icc (-Real.pi) Real.pi)) := ⟨by simp⟩
-  have h0 : (0 : ℝ) ∈ Set.Icc (-Real.pi) Real.pi := ⟨by linarith [Real.pi_pos], Real.pi_pos.le⟩
-  have hMS_pos : 0 < MS := hmS.trans_le ((hbndS 0 h0).1.trans (hbndS 0 h0).2)
-  have hMK_nn : 0 ≤ MK := hmK.trans ((hbndK 0 h0).1.trans (hbndK 0 h0).2)
-  let a0 : ℝ := 2 * mS / (1 + MS) ^ 2
-  let b0 : ℝ := 1 + MS * MK / (1 + mS) ^ 2
-  have ha0 : 0 < a0 := by dsimp [a0]; positivity
-  have hlow (ω : ℝ) (hω : ω ∈ Set.Icc (-Real.pi) Real.pi) :
-      a0 ≤ 1 + fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2 := by
-    have hS0 : 0 < fS ω := hmS.trans_le (hbndS ω hω).1
-    have hK0 : 0 ≤ fK ω := hmK.trans (hbndK ω hω).1
-    have hid : 1 + fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2 =
-        (1 + 2 * fS ω + fS ω * fK ω) / (1 + fS ω) ^ 2 := by
-      field_simp [(by linarith : 1 + fS ω ≠ 0)]; ring
-    rw [hid]
-    have hnum : 2 * mS ≤ 1 + 2 * fS ω + fS ω * fK ω := by nlinarith [(hbndS ω hω).1]
-    have hden : (1 + fS ω) ^ 2 ≤ (1 + MS) ^ 2 := by nlinarith [(hbndS ω hω).2]
-    exact (div_le_div_of_nonneg_left (by positivity) (by positivity) hden).trans
-      (div_le_div_of_nonneg_right hnum (by positivity))
-  have hupp (ω : ℝ) (hω : ω ∈ Set.Icc (-Real.pi) Real.pi) :
-      1 + fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2 ≤ b0 := by
-    have hS0 : 0 < fS ω := hmS.trans_le (hbndS ω hω).1
-    have hK0 : 0 ≤ fK ω := hmK.trans (hbndK ω hω).1
-    have hnum : fS ω * (fK ω - fS ω) ≤ MS * MK := by
-      nlinarith [(hbndS ω hω).2, (hbndK ω hω).2]
-    have hden : (1 + mS) ^ 2 ≤ (1 + fS ω) ^ 2 := by nlinarith [(hbndS ω hω).1]
-    have hdiv : fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2 ≤ MS * MK / (1 + mS) ^ 2 := by
-      by_cases hneg : fK ω - fS ω ≤ 0
-      · have h1 : fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2 ≤ 0 :=
-          div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos hS0.le hneg) (sq_nonneg _)
-        exact h1.trans (div_nonneg (mul_nonneg hMS_pos.le hMK_nn) (sq_nonneg _))
-      · push Not at hneg
-        exact (div_le_div_of_nonneg_left (mul_nonneg hS0.le hneg.le) (by positivity) hden).trans
-          (div_le_div_of_nonneg_right hnum (by positivity))
-    dsimp [b0]; linarith
-  have hmeas : AEStronglyMeasurable
-      (fun ω ↦ Real.log (1 + fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2))
-      (volume.restrict (Set.Icc (-Real.pi) Real.pi)) := by
-    have harg : AEMeasurable (fun ω ↦ 1 + fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2)
-        (volume.restrict (Set.Icc (-Real.pi) Real.pi)) :=
-      aemeasurable_const.add ((hfS.aemeasurable.mul (hfK.aemeasurable.sub
-        hfS.aemeasurable)).div ((aemeasurable_const.add hfS.aemeasurable).pow_const 2))
-    exact AEMeasurable.aestronglyMeasurable (Real.measurable_log.comp_aemeasurable harg)
-  refine Integrable.of_bound hmeas (max |Real.log a0| |Real.log b0|) ?_
-  refine ae_restrict_of_forall_mem measurableSet_Icc fun ω hω ↦ ?_
-  have hl := hlow ω hω
-  have hu := hupp ω hω
-  have hlo : Real.log a0 ≤ Real.log (1 + fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2) :=
-    Real.log_le_log ha0 hl
-  have hup : Real.log (1 + fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2) ≤ Real.log b0 :=
-    Real.log_le_log (ha0.trans_le hl) hu
-  rw [Real.norm_eq_abs, abs_le]
-  exact ⟨by linarith [neg_abs_le (Real.log a0), le_max_left |Real.log a0| |Real.log b0|],
-    by linarith [le_abs_self (Real.log b0), le_max_right |Real.log a0| |Real.log b0|]⟩
-
-/-- **Convexity of `repairedStationaryClass` (`Remark 4`)**: for `0 < m_S ≤ f_S ≤ M_S` and
-`0 ≤ m_K`, `repairedStationaryClass fS mK MK c` is convex by concavity of `Real.log` on
-`(0, ∞)`. -/
-theorem convex_repairedStationaryClass {fS : ℝ → ℝ} {mS MS mK MK c : ℝ}
-    (hmS : 0 < mS) (hmK : 0 ≤ mK)
-    (hfS : IntegrableOn fS (Set.Icc (-Real.pi) Real.pi) volume)
-    (hbndS : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fS ω ∈ Set.Icc mS MS) :
-    Convex ℝ (repairedStationaryClass fS mK MK c) := by
-  intro f₁ ⟨hf₁, heven₁, hbnd₁, hst₁⟩ f₂ ⟨hf₂, heven₂, hbnd₂, hst₂⟩ a b ha hb hab
+    (hfS_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fS ω) :
+    Convex ℝ (repairedStationaryClass fS c) := by
+  intro f₁ ⟨hf₁, heven₁, hf₁_nn, hst₁⟩ f₂ ⟨hf₂, heven₂, hf₂_nn, hst₂⟩ a b ha hb hab
   let f : ℝ → ℝ := a • f₁ + b • f₂
   have hf_int : IntegrableOn f (Set.Icc (-Real.pi) Real.pi) volume :=
     (hf₁.smul a).add (hf₂.smul b)
   have heven_f : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f (-ω) = f ω := fun ω hω ↦ by
     simp only [f, Pi.add_apply, Pi.smul_apply, smul_eq_mul, heven₁ ω hω, heven₂ ω hω]
-  have hbnd_f : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f ω ∈ Set.Icc mK MK := fun ω hω ↦ by
-    simp only [f, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Set.mem_Icc]
-    refine ⟨?_, ?_⟩
-    · calc mK = (a + b) * mK := by rw [hab, one_mul]
-        _ = a * mK + b * mK := by ring
-        _ ≤ a * f₁ ω + b * f₂ ω := add_le_add
-          (mul_le_mul_of_nonneg_left (hbnd₁ ω hω).1 ha)
-          (mul_le_mul_of_nonneg_left (hbnd₂ ω hω).1 hb)
-    · calc a * f₁ ω + b * f₂ ω
-          ≤ a * MK + b * MK := add_le_add
-            (mul_le_mul_of_nonneg_left (hbnd₁ ω hω).2 ha)
-            (mul_le_mul_of_nonneg_left (hbnd₂ ω hω).2 hb)
-        _ = (a + b) * MK := by ring
-        _ = MK := by rw [hab, one_mul]
-  have hint₁ := integrableOn_log_stationary_arg hmS hmK hfS hbndS hf₁ hbnd₁
-  have hint₂ := integrableOn_log_stationary_arg hmS hmK hfS hbndS hf₂ hbnd₂
-  have hint_f := integrableOn_log_stationary_arg hmS hmK hfS hbndS hf_int hbnd_f
+  have hf_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ f ω := fun ω hω ↦ by
+    simp only [f, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    exact add_nonneg (mul_nonneg ha (hf₁_nn ω hω)) (mul_nonneg hb (hf₂_nn ω hω))
+  have hint₁ := integrableOn_log_stationary_arg hfS hfS_nn hf₁ hf₁_nn
+  have hint₂ := integrableOn_log_stationary_arg hfS hfS_nn hf₂ hf₂_nn
+  have hint_f := integrableOn_log_stationary_arg hfS hfS_nn hf_int hf_nn
   have hpt : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi,
       a * Real.log (1 + fS ω * (f₁ ω - fS ω) / (1 + fS ω) ^ 2) +
         b * Real.log (1 + fS ω * (f₂ ω - fS ω) / (1 + fS ω) ^ 2) ≤
       Real.log (1 + fS ω * (f ω - fS ω) / (1 + fS ω) ^ 2) := by
     intro ω hω
-    have hS0 : 0 < fS ω := hmS.trans_le (hbndS ω hω).1
+    have hS0 : 0 ≤ fS ω := hfS_nn ω hω
     have h1S : 1 + fS ω ≠ 0 := by linarith
-    have harg_pos (v : ℝ) (hv : mK ≤ v) : 0 < 1 + fS ω * (v - fS ω) / (1 + fS ω) ^ 2 := by
-      have hv0 : 0 ≤ v := hmK.trans hv
+    have harg_pos (v : ℝ) (hv : 0 ≤ v) : 0 < 1 + fS ω * (v - fS ω) / (1 + fS ω) ^ 2 := by
       have hid : 1 + fS ω * (v - fS ω) / (1 + fS ω) ^ 2 =
           (1 + 2 * fS ω + fS ω * v) / (1 + fS ω) ^ 2 := by field_simp [h1S]; ring
       rw [hid]; positivity
-    have hx₁ : 0 < 1 + fS ω * (f₁ ω - fS ω) / (1 + fS ω) ^ 2 := harg_pos (f₁ ω) (hbnd₁ ω hω).1
-    have hx₂ : 0 < 1 + fS ω * (f₂ ω - fS ω) / (1 + fS ω) ^ 2 := harg_pos (f₂ ω) (hbnd₂ ω hω).1
+    have hx₁ : 0 < 1 + fS ω * (f₁ ω - fS ω) / (1 + fS ω) ^ 2 := harg_pos (f₁ ω) (hf₁_nn ω hω)
+    have hx₂ : 0 < 1 + fS ω * (f₂ ω - fS ω) / (1 + fS ω) ^ 2 := harg_pos (f₂ ω) (hf₂_nn ω hω)
     have hconv := strictConcaveOn_log_Ioi.concaveOn.2 hx₁ hx₂ ha hb hab
     have hlin : a * (1 + fS ω * (f₁ ω - fS ω) / (1 + fS ω) ^ 2) +
         b * (1 + fS ω * (f₂ ω - fS ω) / (1 + fS ω) ^ 2) =
@@ -549,35 +541,36 @@ theorem convex_repairedStationaryClass {fS : ℝ → ℝ} {mS MS mK MK c : ℝ}
     rw [hsum, integral_const_mul, integral_const_mul, ← stationaryFFactor_def,
       ← stationaryFFactor_def]
   rw [hlhs_eq, ← stationaryFFactor_def] at hmono
-  refine ⟨hf_int, heven_f, hbnd_f, ?_⟩
+  refine ⟨hf_int, heven_f, hf_nn, ?_⟩
   calc c = a * c + b * c := by rw [← add_mul, hab, one_mul]
     _ ≤ a * stationaryFFactor fS f₁ + b * stationaryFFactor fS f₂ :=
         add_le_add (mul_le_mul_of_nonneg_left hst₁ ha) (mul_le_mul_of_nonneg_left hst₂ hb)
     _ ≤ stationaryFFactor fS f := hmono
 
-/-! ### 3. Unconditional Repaired Corollary 4 (`\eqref{Cor4}`) -/
+/-! ### 3. Unconditional Repaired Corollary 4 (Eq. (98)) -/
 
 /-- **Unconditional Repaired Corollary 4 (totally bounded spectral families)**:
-Without assuming Toeplitz commutativity, if `fS` is an even integrable density bounded in
-`[mS, MS]` (`mS > 0`), `𝒦 n` consists of integrable densities in `[mK, MK]` (`mK ≥ 0`) with
-`fS ∈ 𝒦 n`, positive-definite Toeplitz matrices, uniform `L¹`-total-boundedness by even
-densities in `[mK, MK]`, and `stationaryFFactor fS fK ≥ -o(1)` uniformly over `fK ∈ 𝒦 n`, then
-`𝒮 n = T_n '' 𝒦 n` satisfies both `SignalLRTRateClass` and `SignalMinimaxRateClass` (with
-`AssumptionIII` on `{T_n(fS)}`, `AssumptionIV` on `𝒮`, and `AssumptionVI` on `𝒦`). -/
+Without assuming Toeplitz commutativity or upper/positive-lower spectral bounds, if `fS` is a
+nonnegative even integrable density with positive-definite Toeplitz matrices, `𝒦 n` consists of
+nonnegative integrable densities containing `fS` with positive-definite Toeplitz matrices,
+uniform `L¹`-total-boundedness by nonnegative even densities, and
+`stationaryFFactor fS fK ≥ -o(1)` uniformly over `fK ∈ 𝒦 n`, then `𝒮 n = T_n '' 𝒦 n` satisfies
+both `SignalLRTRateClass` and `SignalMinimaxRateClass` (with `AssumptionIII` on `{T_n(fS)}`,
+`AssumptionIV` on `𝒮`, and `AssumptionVI` on `𝒦`). -/
 theorem repaired_corollary_4_totallyBounded {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
-    {fS : ℝ → ℝ} {mS MS mK MK : ℝ} (hmS : 0 < mS) (hmSK : mS ≤ MS) (hmK : 0 ≤ mK)
+    {fS : ℝ → ℝ}
     (hfS : IntegrableOn fS (Set.Icc (-Real.pi) Real.pi) volume)
     (hevenS : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fS (-ω) = fS ω)
-    (hbndS : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fS ω ∈ Set.Icc mS MS)
+    (hfS_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fS ω)
     {𝒦 : ℕ → Set (ℝ → ℝ)}
     (hmem : ∀ n, fS ∈ 𝒦 n)
     (hfK_int : ∀ n, ∀ f ∈ 𝒦 n, IntegrableOn f (Set.Icc (-Real.pi) Real.pi) volume)
-    (hbndK : ∀ n, ∀ f ∈ 𝒦 n, ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f ω ∈ Set.Icc mK MK)
+    (hfK_nn : ∀ n, ∀ f ∈ 𝒦 n, ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ f ω)
     (hpos_mat : ∀ n, ∀ f ∈ 𝒦 n, (Matrix.realToeplitzSymbol n f).PosDef)
     (htot : ∀ η > 0, ∃ F : Finset (ℝ → ℝ),
       (∀ g ∈ F, IntegrableOn g (Set.Icc (-Real.pi) Real.pi) volume ∧
         (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, g (-ω) = g ω) ∧
-        (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, g ω ∈ Set.Icc mK MK)) ∧
+        (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ g ω)) ∧
       ∀ n, ∀ f ∈ 𝒦 n, ∃ g ∈ F, ∫ ω in Set.Icc (-Real.pi) Real.pi, |f ω - g ω| < η)
     (hstat : ∀ δ > 0, ∀ᶠ n in atTop, ∀ fK ∈ 𝒦 n, -δ ≤ stationaryFFactor fS fK) :
     let S : ∀ n, Matrix (Fin n) (Fin n) ℝ := fun n ↦ Matrix.realToeplitzSymbol n fS
@@ -588,10 +581,10 @@ theorem repaired_corollary_4_totallyBounded {α : ℝ} (hα0 : 0 < α) (hα1 : �
       (fun n ↦ acceptRegion (1 + S n) (klDivOne (1 + S n) - mu0 α (1 + S n))) ∧
     SignalMinimaxRateClass α S 𝒮 := by
   intro S 𝒮
-  have hIII := assumptionIII_singleton_realToeplitzSymbol hmS hfS hevenS hbndS
+  have hIII := assumptionIII_singleton_realToeplitzSymbol hfS hevenS hfS_nn
+    fun n ↦ hpos_mat n fS (hmem n)
   have hIV : AssumptionIV 𝒮 := assumptionIV_realToeplitzSymbol_of_bounds hpos_mat
-  have hVI : AssumptionVI 𝒦 :=
-    assumptionVI_of_nonneg hfK_int fun n f hf ω hω ↦ hmK.trans (hbndK n f hf ω hω).1
+  have hVI : AssumptionVI 𝒦 := assumptionVI_of_nonneg hfK_int hfK_nn
   have hmem_S : ∀ n, S n ∈ 𝒮 n := fun n ↦ ⟨fS, hmem n, rfl⟩
   have hpos_S : ∀ n, ∀ V ∈ 𝒮 n, V.PosDef := fun n _ ⟨f, hf, hEq⟩ ↦ hEq ▸ hpos_mat n f hf
   have ht : ∀ δ > 0, ∀ᶠ n in atTop, ∀ V ∈ 𝒮 n,
@@ -601,7 +594,7 @@ theorem repaired_corollary_4_totallyBounded {α : ℝ} (hα0 : 0 < α) (hα1 : �
     have hF_unif : ∀ (F' : Finset (ℝ → ℝ)),
         (∀ g ∈ F', IntegrableOn g (Set.Icc (-Real.pi) Real.pi) volume ∧
           (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, g (-ω) = g ω) ∧
-          (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, g ω ∈ Set.Icc mK MK)) →
+          (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ g ω)) →
         ∃ N_F : ℕ, ∀ g ∈ F', ∀ n ≥ N_F,
           |(n : ℝ)⁻¹ * Real.log (tFactor (S n) (Matrix.realToeplitzSymbol n g)) -
             (2 * Real.pi)⁻¹ * stationaryFFactor fS g| < δ / 4 := by
@@ -611,10 +604,10 @@ theorem repaired_corollary_4_totallyBounded {α : ℝ} (hα0 : 0 < α) (hα1 : �
       | empty => exact ⟨0, fun g hg ↦ False.elim (Finset.notMem_empty g hg)⟩
       | @insert g F' hg_notmem ih =>
         obtain ⟨N_rest, hN_rest⟩ := ih fun g' hg' ↦ hF' g' (Finset.mem_insert_of_mem hg')
-        obtain ⟨hg_int, hg_even, hg_bnd⟩ := hF' g (Finset.mem_insert_self g F')
+        obtain ⟨hg_int, hg_even, hg_nn⟩ := hF' g (Finset.mem_insert_self g F')
         obtain ⟨N_g, hN_g⟩ := Metric.tendsto_atTop.mp
-          (tendsto_log_tFactor_realToeplitzSymbol_div_n hmS hmSK hmK hfS hevenS hbndS
-            hg_int hg_even hg_bnd) (δ / 4) (by linarith)
+          (tendsto_log_tFactor_realToeplitzSymbol_div_n hfS hevenS hfS_nn
+            hg_int hg_even hg_nn) (δ / 4) (by linarith)
         refine ⟨max N_g N_rest, fun g' hg' n hn ↦ ?_⟩
         rcases Finset.mem_insert.mp hg' with rfl | hg'_in
         · simpa [Real.dist_eq, S] using hN_g n (le_trans (le_max_left _ _) hn)
@@ -628,18 +621,16 @@ theorem repaired_corollary_4_totallyBounded {α : ℝ} (hα0 : 0 < α) (hα1 : �
     have hn1 : 1 ≤ n := le_trans (le_max_right _ _) hn
     have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn1
     obtain ⟨g, hgF, hfg_L1⟩ := hF_cov n fK hfK_mem
-    obtain ⟨hg_int, _, hg_bnd⟩ := hF_prop g hgF
-    have h_t_lip := abs_log_tFactor_realToeplitzSymbol_sub_le n hmS hmSK hmK hfS hbndS hfS hbndS
-      (hfK_int n fK hfK_mem) (hbndK n fK hfK_mem) hg_int hg_bnd
-    have hS_zero : ∫ ω in Set.Icc (-Real.pi) Real.pi, |fS ω - fS ω| = 0 := by simp
-    rw [hS_zero, mul_zero, zero_add] at h_t_lip
+    obtain ⟨hg_int, _, hg_nn⟩ := hF_prop g hgF
+    have h_t_lip := abs_log_tFactor_realToeplitzSymbol_sub_le_right n hfS hfS_nn
+      (hfK_int n fK hfK_mem) (hfK_nn n fK hfK_mem) hg_int hg_nn
     have h_t_close : |(n : ℝ)⁻¹ * Real.log (tFactor (S n) (Matrix.realToeplitzSymbol n fK)) -
         (n : ℝ)⁻¹ * Real.log (tFactor (S n) (Matrix.realToeplitzSymbol n g))| < δ / 4 := by
       have hm := mul_lt_mul_of_pos_left hfg_L1 (inv_pos.mpr (by positivity : (0 : ℝ) < 4 * Real.pi))
       rw [show (4 * Real.pi)⁻¹ * (Real.pi * δ) = δ / 4 by field_simp [Real.pi_pos.ne']] at hm
       exact h_t_lip.trans_lt hm
-    have h_st_lip := abs_stationaryFFactor_sub_le hmS hmK hfS hbndS
-      (hfK_int n fK hfK_mem) (hbndK n fK hfK_mem) hg_int hg_bnd
+    have h_st_lip := abs_stationaryFFactor_sub_le hfS hfS_nn
+      (hfK_int n fK hfK_mem) (hfK_nn n fK hfK_mem) hg_int hg_nn
     have h_st_close : |(2 * Real.pi)⁻¹ * stationaryFFactor fS fK -
         (2 * Real.pi)⁻¹ * stationaryFFactor fS g| < δ / 4 := by
       have hm := mul_lt_mul_of_pos_left hfg_L1 (inv_pos.mpr (by positivity : (0 : ℝ) < 4 * Real.pi))
@@ -656,25 +647,25 @@ theorem repaired_corollary_4_totallyBounded {α : ℝ} (hα0 : 0 < α) (hα1 : �
     have h_mul := mul_le_mul_of_nonneg_left h_log_ge hn_pos.le
     rw [← mul_assoc, mul_inv_cancel₀ hn_pos.ne', one_mul, mul_neg, mul_comm (n : ℝ) δ] at h_mul
     have ht_pos : 0 < tFactor (S n) (Matrix.realToeplitzSymbol n fK) :=
-      tFactor_pos (posDef_realToeplitzSymbol_of_bounds hmS hfS hbndS).posSemidef
-        (hpos_mat n fK hfK_mem).posSemidef
+      tFactor_pos (hpos_mat n fS (hmem n)).posSemidef (hpos_mat n fK hfK_mem).posSemidef
     simpa only [Real.exp_log ht_pos] using Real.exp_le_exp.mpr h_mul
   obtain ⟨hLRT, hMM⟩ := repaired_corollary_2 hα0 hα1 hIII hmem_S hpos_S ht
   exact ⟨hVI, hIV, hLRT, hMM⟩
 
 /-- **Unconditional Repaired Corollary 4 for finite spectral families**: any finite collection
-`F : Finset (ℝ → ℝ)` of even integrable densities in `[mK, MK]` (`0 < mK`) containing `fS` with
-`stationaryFFactor fS fK ≥ 0` (or `≥ -δ` uniformly for `n ≥ N`) satisfies `SignalLRTRateClass`
-and `SignalMinimaxRateClass` unconditionally. -/
+`F : Finset (ℝ → ℝ)` of nonnegative even integrable densities containing `fS` with positive-definite
+Toeplitz matrices and `stationaryFFactor fS fK ≥ 0` satisfies `SignalLRTRateClass` and
+`SignalMinimaxRateClass` unconditionally. -/
 theorem repaired_corollary_4_finite {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
-    {fS : ℝ → ℝ} {mS MS mK MK : ℝ} (hmS : 0 < mS) (hmSK : mS ≤ MS) (hmK : 0 < mK)
+    {fS : ℝ → ℝ}
     (hfS : IntegrableOn fS (Set.Icc (-Real.pi) Real.pi) volume)
     (hevenS : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fS (-ω) = fS ω)
-    (hbndS : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fS ω ∈ Set.Icc mS MS)
+    (hfS_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fS ω)
     {F : Finset (ℝ → ℝ)} (hfS_mem : fS ∈ F)
     (hF : ∀ g ∈ F, IntegrableOn g (Set.Icc (-Real.pi) Real.pi) volume ∧
       (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, g (-ω) = g ω) ∧
-      (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, g ω ∈ Set.Icc mK MK) ∧
+      (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ g ω) ∧
+      (∀ n, (Matrix.realToeplitzSymbol n g).PosDef) ∧
       0 ≤ stationaryFFactor fS g) :
     let S : ∀ n, Matrix (Fin n) (Fin n) ℝ := fun n ↦ Matrix.realToeplitzSymbol n fS
     let 𝒮 : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ) :=
@@ -682,27 +673,30 @@ theorem repaired_corollary_4_finite {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
     SignalLRTRateClass α S 𝒮
       (fun n ↦ acceptRegion (1 + S n) (klDivOne (1 + S n) - mu0 α (1 + S n))) ∧
     SignalMinimaxRateClass α S 𝒮 := by
-  have hres := repaired_corollary_4_totallyBounded hα0 hα1 hmS hmSK hmK.le hfS hevenS hbndS
-    (𝒦 := fun _ ↦ (F : Set (ℝ → ℝ))) (mK := mK) (MK := MK)
+  have hres := repaired_corollary_4_totallyBounded hα0 hα1 hfS hevenS hfS_nn
+    (𝒦 := fun _ ↦ (F : Set (ℝ → ℝ)))
     (fun _ ↦ hfS_mem) (fun _ g hg ↦ (hF g hg).1)
     (fun _ g hg ↦ (hF g hg).2.2.1)
-    (fun n g hg ↦ posDef_realToeplitzSymbol_of_bounds hmK (hF g hg).1 (hF g hg).2.2.1)
+    (fun n g hg ↦ (hF g hg).2.2.2.1 n)
     (fun η hη ↦ ⟨F, fun g hg ↦ ⟨(hF g hg).1, (hF g hg).2.1, (hF g hg).2.2.1⟩,
       fun _ f hf ↦ ⟨f, hf, by simp [hη]⟩⟩)
-    (fun δ hδ ↦ Eventually.of_forall fun _ g hg ↦ (by linarith [(hF g hg).2.2.2]))
+    (fun δ hδ ↦ Eventually.of_forall fun _ g hg ↦ (by linarith [(hF g hg).2.2.2.2]))
   exact ⟨hres.2.2.1, hres.2.2.2⟩
 
-/-- **Unconditional Repaired Corollary 4 for a single competitor `fK`** (`\eqref{ZP1a}`):
-whenever `0 ≤ stationaryFFactor fS fK` (and `0 < mS ≤ fS ≤ MS`, `0 < mK ≤ fK ≤ MK`), `{fS, fK}`
-achieves `SignalLRTRateClass` and `SignalMinimaxRateClass` unconditionally. -/
+/-- **Unconditional Repaired Corollary 4 for a single competitor `fK`** (Eq. (103)):
+whenever `0 ≤ stationaryFFactor fS fK` (for nonnegative even integrable densities `fS, fK` with
+positive-definite Toeplitz matrices), `{fS, fK}` achieves `SignalLRTRateClass` and
+`SignalMinimaxRateClass` unconditionally. -/
 theorem repaired_corollary_4_singleton {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
-    {fS fK : ℝ → ℝ} {mS MS mK MK : ℝ} (hmS : 0 < mS) (hmSK : mS ≤ MS) (hmK : 0 < mK)
+    {fS fK : ℝ → ℝ}
     (hfS : IntegrableOn fS (Set.Icc (-Real.pi) Real.pi) volume)
     (hevenS : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fS (-ω) = fS ω)
-    (hbndS : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fS ω ∈ Set.Icc mS MS)
+    (hfS_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fS ω)
+    (hposS : ∀ n, (Matrix.realToeplitzSymbol n fS).PosDef)
     (hfK : IntegrableOn fK (Set.Icc (-Real.pi) Real.pi) volume)
     (hevenK : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fK (-ω) = fK ω)
-    (hbndK : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fK ω ∈ Set.Icc mK MK)
+    (hfK_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fK ω)
+    (hposK : ∀ n, (Matrix.realToeplitzSymbol n fK).PosDef)
     (hstat : 0 ≤ stationaryFFactor fS fK) :
     let S : ∀ n, Matrix (Fin n) (Fin n) ℝ := fun n ↦ Matrix.realToeplitzSymbol n fS
     let 𝒮 : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ) :=
@@ -713,22 +707,18 @@ theorem repaired_corollary_4_singleton {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1
   classical
   let F : Finset (ℝ → ℝ) := {fS, fK}
   have hF_set : (F : Set (ℝ → ℝ)) = {fS, fK} := by ext g; simp [F]
-  have hm_le_min : min mS mK ≤ max MS MK := by
-    have h0 : (0 : ℝ) ∈ Set.Icc (-Real.pi) Real.pi := ⟨by linarith [Real.pi_pos], Real.pi_pos.le⟩
-    exact (min_le_left _ _).trans (((hbndS 0 h0).1.trans (hbndS 0 h0).2).trans (le_max_left _ _))
   have hF_prop : ∀ g ∈ F, IntegrableOn g (Set.Icc (-Real.pi) Real.pi) volume ∧
       (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, g (-ω) = g ω) ∧
-      (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, g ω ∈ Set.Icc (min mS mK) (max MS MK)) ∧
+      (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ g ω) ∧
+      (∀ n, (Matrix.realToeplitzSymbol n g).PosDef) ∧
       0 ≤ stationaryFFactor fS g := by
     intro g hg
     rcases Finset.mem_insert.mp hg with rfl | hg'
-    · refine ⟨hfS, hevenS, fun ω hω ↦ ⟨(min_le_left _ _).trans (hbndS ω hω).1,
-        (hbndS ω hω).2.trans (le_max_left _ _)⟩, ?_⟩
+    · refine ⟨hfS, hevenS, hfS_nn, hposS, ?_⟩
       rw [stationaryFFactor_def]; simp
     · rcases Finset.mem_singleton.mp hg' with rfl
-      exact ⟨hfK, hevenK, fun ω hω ↦ ⟨(min_le_right _ _).trans (hbndK ω hω).1,
-        (hbndK ω hω).2.trans (le_max_right _ _)⟩, hstat⟩
-  have hres := repaired_corollary_4_finite hα0 hα1 hmS hmSK (lt_min hmS hmK) hfS hevenS hbndS
+      exact ⟨hfK, hevenK, hfK_nn, hposK, hstat⟩
+  have hres := repaired_corollary_4_finite hα0 hα1 hfS hevenS hfS_nn
     (Finset.mem_insert_self fS {fK}) hF_prop
   have h𝒮_eq : (fun n ↦ Matrix.realToeplitzSymbol n '' (F : Set (ℝ → ℝ))) =
       fun n ↦ {Matrix.realToeplitzSymbol n fS, Matrix.realToeplitzSymbol n fK} :=
@@ -736,9 +726,9 @@ theorem repaired_corollary_4_singleton {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1
   rw [h𝒮_eq] at hres
   exact hres
 
-/-! ### 4. Case-2 Refutations of literal Corollary 4, non-convexity, and uniform `AssumptionV` -/
+/-! ### 4. Refutations of literal Corollary 4, non-convexity, and uniform `AssumptionV` -/
 
-/-- **Case-2 Refutation of literal Corollary 4 (`\eqref{stat1}`, `\eqref{Cor4}` with `≤ o(1)`)**:
+/-- **Refutation of literal Corollary 4 (Eqs. (97)–(98) with `≤ o(1)`)**:
 constant spectral densities `f_S ≡ 2` and `f_K ≡ 1/2` generate commuting Toeplitz matrices
 `2 I_n` and `(1/2) I_n`, satisfy `AssumptionV` and `AssumptionVI`, and satisfy
 `stationaryFFactor f_S f_K = 2π ln(2/3) < 0` (hence `≤ 0 ≤ o(1)`), yet violate both
@@ -748,8 +738,8 @@ theorem corollary_4_literal_le_refuted {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1
     let fK : ℝ → ℝ := fun _ ↦ 1 / 2
     let S : ∀ n, Matrix (Fin n) (Fin n) ℝ := fun n ↦ Matrix.realToeplitzSymbol n fS
     let V : ∀ n, Matrix (Fin n) (Fin n) ℝ := fun n ↦ Matrix.realToeplitzSymbol n fK
-    AssumptionV (fun _ ↦ {fS}) (2 * Real.pi * klScalarDiv 3) ∧
-    AssumptionV (fun _ ↦ {fK}) (2 * Real.pi * klScalarDiv (3 / 2)) ∧
+    AssumptionV (fun (_ : Unit) (_ : ℕ) ↦ fS) (fun _ ↦ 2 * Real.pi * klScalarDiv 3) ∧
+    AssumptionV (fun (_ : Unit) (_ : ℕ) ↦ fK) (fun _ ↦ 2 * Real.pi * klScalarDiv (3 / 2)) ∧
     AssumptionVI (fun _ ↦ {fS, fK}) ∧
     (∀ n, S n = (2 : ℝ) • 1 ∧ V n = (1 / 2 : ℝ) • 1 ∧ Commute (S n) (V n)) ∧
     stationaryFFactor fS fK = 2 * Real.pi * Real.log (2 / 3) ∧
@@ -764,10 +754,6 @@ theorem corollary_4_literal_le_refuted {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1
     integrableOn_const (hs := measure_Icc_lt_top.ne)
   have hfK_int : IntegrableOn fK (Set.Icc (-Real.pi) Real.pi) volume :=
     integrableOn_const (hs := measure_Icc_lt_top.ne)
-  have hVS := assumptionV_singleton (f := fS) (m := 2) (M := 2) (by norm_num) hfS_int
-    fun _ _ ↦ ⟨le_rfl, le_rfl⟩
-  have hVK := assumptionV_singleton (f := fK) (m := 1 / 2) (M := 1 / 2) (by norm_num) hfK_int
-    fun _ _ ↦ ⟨le_rfl, le_rfl⟩
   have hicc_c (c : ℝ) : ∫ _ω in Set.Icc (-Real.pi) Real.pi, c = 2 * Real.pi * c := by
     rw [setIntegral_const, smul_eq_mul, MeasureTheory.measureReal_def, Real.volume_Icc,
       ENNReal.toReal_ofReal (by linarith [Real.pi_pos])]
@@ -782,6 +768,10 @@ theorem corollary_4_literal_le_refuted {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1
     have hfun : (fun ω ↦ klScalarDiv (fK ω + 1)) = fun _ ↦ klScalarDiv (3 / 2) := by
       ext _; dsimp [fK]; norm_num
     rw [hfun, hicc_c]
+  have hVS := assumptionV_singleton (f := fS) hfS_int (fun _ _ ↦ by norm_num [fS])
+    (by rw [hVS_eq]; exact mul_pos Real.two_pi_pos (klScalarDiv_pos_st (by norm_num) (by norm_num)))
+  have hVK := assumptionV_singleton (f := fK) hfK_int (fun _ _ ↦ by norm_num [fK])
+    (by rw [hVK_eq]; exact mul_pos Real.two_pi_pos (klScalarDiv_pos_st (by norm_num) (by norm_num)))
   rw [hVS_eq] at hVS
   rw [hVK_eq] at hVK
   have hVI : AssumptionVI (fun _ ↦ {fS, fK}) :=
@@ -796,7 +786,8 @@ theorem corollary_4_literal_le_refuted {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1
   have hstat_neg : stationaryFFactor fS fK < 0 := by
     rw [hstat_eq]
     exact mul_neg_of_pos_of_neg Real.two_pi_pos (Real.log_neg (by norm_num) (by norm_num))
-  obtain ⟨_, _, _, hcomm, _, ht, hnot_mm, hnot_lrt⟩ := corollary_2_and_3_literal_le_refuted hα0 hα1
+  obtain ⟨_, _, _, _, hcomm, _, ht, hnot_mm, hnot_lrt⟩ :=
+    corollary_2_and_3_literal_le_refuted hα0 hα1
   have hS_eq_fun : S = fun _ ↦ (2 : ℝ) • 1 := funext hS_const
   have hV_eq_fun : V = fun _ ↦ (1 / 2 : ℝ) • 1 := funext hV_const
   rw [← hS_eq_fun, ← hV_eq_fun] at hcomm ht hnot_mm hnot_lrt
@@ -847,7 +838,7 @@ private lemma setIntegral_piecewise_abs_le_half_pi (c₁ c₂ : ℝ) :
     ring
   rw [hvol1, hvol2]
 
-/-- **Case-2 Non-convexity of the literal stationary sublevel set `{stationaryFFactor ≤ 0}`**:
+/-- **Non-convexity of the literal stationary sublevel set `{stationaryFFactor ≤ 0}`**:
 with `f_S ≡ 2`, the even bounded spectral densities `f₁(ω) = (if |ω| ≤ π/2 then 1/2 else 4)` and
 `f₂(ω) = (if |ω| ≤ π/2 then 4 else 1/2)` both satisfy `stationaryFFactor f_S f_i = π ln(26/27) < 0`,
 while their midpoint `f_mid ≡ 9/4` has `stationaryFFactor f_S f_mid = 2π ln(19/18) > 0`. -/
@@ -1097,7 +1088,7 @@ private lemma integral_klScalarDiv_three_add_cos_lt :
     ring
   linarith
 
-/-- **Case-2 Refutation of uniform `AssumptionV → AssumptionIII` for arbitrary `n`-dependent
+/-- **Refutation of uniform `AssumptionV → AssumptionIII` for arbitrary `n`-dependent
 spectra**: `f_n(ω) = 2 + cos(max n 1 * ω)` generates `T_n(f_n) = 2 I_n` for all `n` (via
 `Matrix.realToeplitzSymbol_comp_nat_mul_eq_zero`), so `AssumptionV` holds with limit
 `L_V = ∫_{-π}^π klScalarDiv (3 + cos ω) dω < 2π klScalarDiv 3`, while
@@ -1108,13 +1099,14 @@ theorem assumptionV_to_assumptionIII_uniform_refuted :
     (∀ n, IntegrableOn (f n) (Set.Icc (-Real.pi) Real.pi) volume) ∧
     (∀ n, ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f n (-ω) = f n ω) ∧
     (∀ n, ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f n ω ∈ Set.Icc (1 : ℝ) 3) ∧
-    AssumptionV (fun n ↦ {f n}) L_V ∧
+    AssumptionV (fun (_ : Unit) n ↦ f n) (fun _ ↦ L_V) ∧
     AssumptionVI (fun n ↦ {f n}) ∧
     (∀ n, Matrix.realToeplitzSymbol n (f n) = (2 : ℝ) • 1) ∧
-    AssumptionIII (fun n ↦ {Matrix.realToeplitzSymbol n (f n)}) (klScalarDiv 3) ∧
+    AssumptionIII (fun (_ : Unit) n ↦ Matrix.realToeplitzSymbol n (f n)) (fun _ ↦ klScalarDiv 3) ∧
     AssumptionIV (fun n ↦ {Matrix.realToeplitzSymbol n (f n)}) ∧
     L_V < 2 * Real.pi * klScalarDiv 3 ∧
-    ¬ AssumptionIII (fun n ↦ {Matrix.realToeplitzSymbol n (f n)}) ((2 * Real.pi)⁻¹ * L_V) := by
+    ¬ AssumptionIII (fun (_ : Unit) n ↦ Matrix.realToeplitzSymbol n (f n))
+        (fun _ ↦ (2 * Real.pi)⁻¹ * L_V) := by
   intro f L_V
   have hf_cont (n : ℕ) : Continuous (f n) := by dsimp [f]; fun_prop
   have hf_int (n : ℕ) : IntegrableOn (f n) (Set.Icc (-Real.pi) Real.pi) volume :=
@@ -1158,8 +1150,7 @@ theorem assumptionV_to_assumptionIII_uniform_refuted :
     have hkl2 : 0 < klScalarDiv 2 := klScalarDiv_pos_st (by norm_num) (by norm_num)
     have hmono := setIntegral_mono_on (integrableOn_const (C := klScalarDiv 2)
       (hs := measure_Icc_lt_top.ne))
-      (integrableOn_klScalarDiv_one_add_of_bounds (hf_int 0)
-        fun ω hω ↦ ⟨by linarith [(hbnd 0 ω hω).1], (hbnd 0 ω hω).2⟩)
+      (integrableOn_klScalarDiv_one_add (hf_int 0) fun ω hω ↦ by linarith [(hbnd 0 ω hω).1])
       measurableSet_Icc fun ω hω ↦
         klScalarDiv_mono_ge_one (by norm_num) (by linarith [(hbnd 0 ω hω).1])
     have hc_int : ∫ _ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv 2 =
@@ -1169,20 +1160,21 @@ theorem assumptionV_to_assumptionIII_uniform_refuted :
       ring
     rw [hc_int, h0] at hmono
     exact lt_of_lt_of_le (mul_pos Real.two_pi_pos hkl2) hmono
-  have hV : AssumptionV (fun n ↦ {f n}) L_V := by
+  have hV : AssumptionV (fun (_ : Unit) n ↦ f n) (fun _ ↦ L_V) := by
     rw [assumptionV_def]
-    refine ⟨hL_V_pos, fun n g hg ↦ ?_, fun ε hε ↦ ⟨0, fun n _ g hg ↦ ?_⟩⟩
-    · rw [Set.mem_singleton_iff.mp hg]
-      exact integrableOn_klScalarDiv_one_add_of_bounds (hf_int n)
-        fun ω hω ↦ ⟨by linarith [(hbnd n ω hω).1], (hbnd n ω hω).2⟩
-    · rw [Set.mem_singleton_iff.mp hg, h_int_eq n, sub_self, abs_zero]; exact hε
+    refine ⟨fun _ ↦ hL_V_pos, fun _ n ↦ ?_, fun ε hε ↦ ⟨0, fun _ _ _ ↦ ?_⟩⟩
+    · exact integrableOn_klScalarDiv_one_add (hf_int n) fun ω hω ↦ by linarith [(hbnd n ω hω).1]
+    · rw [h_int_eq _, sub_self, abs_zero]; exact hε
   have hVI : AssumptionVI (fun n ↦ {f n}) :=
     assumptionVI_of_nonneg (fun n g hg ↦ (Set.mem_singleton_iff.mp hg) ▸ hf_int n)
       fun n g hg ω hω ↦ by rw [Set.mem_singleton_iff.mp hg]; linarith [(hbnd n ω hω).1]
-  have hIII_good : AssumptionIII (fun n ↦ {Matrix.realToeplitzSymbol n (f n)}) (klScalarDiv 3) := by
-    have hconst := assumptionIII_singleton_realToeplitzSymbol (f := fun _ ↦ (2 : ℝ)) (m := 2)
-      (M := 2) (by norm_num) (integrableOn_const (hs := measure_Icc_lt_top.ne))
-      (fun _ _ ↦ rfl) (fun _ _ ↦ ⟨le_rfl, le_rfl⟩)
+  have hIII_good :
+      AssumptionIII (fun (_ : Unit) n ↦ Matrix.realToeplitzSymbol n (f n))
+        (fun _ ↦ klScalarDiv 3) := by
+    have hconst := assumptionIII_singleton_realToeplitzSymbol (f := fun _ ↦ (2 : ℝ))
+      (integrableOn_const (hs := measure_Icc_lt_top.ne))
+      (fun _ _ ↦ rfl) (fun _ _ ↦ by norm_num)
+      (fun n ↦ by rw [Matrix.realToeplitzSymbol_const]; exact Matrix.PosDef.one.smul (by norm_num))
     have hL_eq : (2 * Real.pi)⁻¹ *
         ∫ _ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv ((2 : ℝ) + 1) = klScalarDiv 3 := by
       rw [setIntegral_const, smul_eq_mul, MeasureTheory.measureReal_def, Real.volume_Icc,
@@ -1196,7 +1188,8 @@ theorem assumptionV_to_assumptionIII_uniform_refuted :
       rw [Set.mem_singleton_iff.mp hS, hT_eq n]; exact Matrix.PosDef.one.smul (by norm_num)
   have hlt := integral_klScalarDiv_three_add_cos_lt
   have hnot_III :
-      ¬ AssumptionIII (fun n ↦ {Matrix.realToeplitzSymbol n (f n)}) ((2 * Real.pi)⁻¹ * L_V) := by
+      ¬ AssumptionIII (fun (_ : Unit) n ↦ Matrix.realToeplitzSymbol n (f n))
+          (fun _ ↦ (2 * Real.pi)⁻¹ * L_V) := by
     intro hIII_bad
     have h1 := ((assumptionI_iff _ _).mp ((assumptionIII_def _ _).mp hIII_good).2).2.2
     have h2 := ((assumptionI_iff _ _).mp ((assumptionIII_def _ _).mp hIII_bad).2).2.2
@@ -1213,10 +1206,8 @@ theorem assumptionV_to_assumptionIII_uniform_refuted :
     have hpd : (1 + Matrix.realToeplitzSymbol n (f n)).PosDef := by
       rw [hT_eq n]
       exact Matrix.PosDef.one.add_posSemidef (Matrix.PosDef.one.smul (by norm_num)).posSemidef
-    have ha := hN1 n (le_max_left _ _) (1 + Matrix.realToeplitzSymbol n (f n))
-      ⟨Matrix.realToeplitzSymbol n (f n), rfl, rfl⟩ hpd
-    have hb := hN2 n (le_max_right _ _) (1 + Matrix.realToeplitzSymbol n (f n))
-      ⟨Matrix.realToeplitzSymbol n (f n), rfl, rfl⟩ hpd
+    have ha := hN1 n (le_max_left _ _) () hpd
+    have hb := hN2 n (le_max_right _ _) () hpd
     linarith [(abs_lt.mp ha).1, (abs_lt.mp hb).2, hδ_eq]
   exact ⟨hf_int, heven, hbnd, hV, hVI, hT_eq, hIII_good, hIV, hlt, hnot_III⟩
 

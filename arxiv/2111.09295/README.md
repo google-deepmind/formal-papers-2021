@@ -1,10 +1,12 @@
 # Merging Discrete Morse Vector Fields: Formalization in Lean 4
 
-Lean 4 formalization of Douglas Lenseth and Boris Goldfarb, *"Merging discrete Morse vector fields: a case of stubborn geometric parallelization"* (`arXiv:2111.09295v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Douglas Lenseth and Boris Goldfarb, *"Merging discrete Morse vector fields: a case of stubborn geometric parallelization"* (`arXiv:2111.09295v2`).
 
 ## Formalization Notes
 
-The notes below record the five statement discrepancies identified in the compiled LaTeX source of Douglas Lenseth and Boris Goldfarb, *"Merging discrete Morse vector fields: a case of stubborn geometric parallelization"*, `arXiv:2111.09295v1` (`stubbornly.tex`), together with compiling Lean 4 counterexamples and amended formulations proved under standard Lean axioms.
+The notes below record the five statement discrepancies identified in the compiled LaTeX source of Douglas Lenseth and Boris Goldfarb, *"Merging discrete Morse vector fields: a case of stubborn geometric parallelization"*, `arXiv:2111.09295v2` (`stubbornly.tex`), together with compiling Lean 4 counterexamples and amended formulations proved under standard Lean axioms.
 
 ### 1. First Parallelization Formula in Section 3 (`stubbornly.tex`, lines 655–657 and 683)
 
@@ -49,20 +51,20 @@ The notes below record the five statement discrepancies identified in the compil
 - **Title**: *Merging discrete Morse vector fields: a case of stubborn geometric parallelization*
 - **Author(s)**: Douglas Lenseth, Boris Goldfarb
 - **Copyright**: Copyright © 2021 Douglas Lenseth, Boris Goldfarb (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.09295 (`arXiv:2111.09295v1`); DOI: https://doi.org/10.3390/a14120360; Algorithms 2021, 14, 360
+- **Source**: https://arxiv.org/abs/2111.09295 (`arXiv:2111.09295v2`); DOI: https://doi.org/10.3390/a14120360; Algorithms 2021, 14, 360
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Formalized mathematical scope**: All mathematical definitions, constructions, lemmas, propositions, theorems, corollaries, and algorithms in Sections 1–5 of `arXiv:2111.09295v1` (`stubbornly.tex`) are formalized in full:
+- **Formalized mathematical scope**: All mathematical definitions, constructions, lemmas, propositions, theorems, corollaries, and algorithms in Sections 1–5 of `arXiv:2111.09295v2` (`stubbornly.tex`) are formalized in full:
   - **CW and cubical discrete Morse foundations**: combinatorial adjacency, stars, $k$-neighborhoods, $k$-borders, intrinsic locality, discrete vector fields, discrete Morse functions, and Forman's acyclicity theorem on Hausdorff regular CW complexes and cubical subcomplexes.
   - **`ProcessLowerStars`**: full priority-queue matching kernel on finite lower stars with lexicographic vertex-value signatures, loop invariants, partition and Morse-realization proofs, and uniform $1$-locality.
   - **General merging and parallelization (Sections 2–3)**: disjoint-union merging, both parallelization formulas (with repaired first formula), intersection corollary, Algorithm 1, antithetic position, 1D naive-merge counterexample, and 2D two-rectangle overlap merge theorem.
   - **Distributed 2D image Algorithm 2 (Section 4)**: grid subdivisions, directional neighborhoods $P[a, b]$, patch/row nerve invariance, memory-constrained pixel partitioning, exactness of Algorithm 2 (with Loop 3 and Loop 4 repairs), and concrete finite-grid counterexamples to the unedited Loop 3 and Loop 4 formulas.
   - **Hierarchical tree-like decompositions (Section 5)**: nerve complexes, simplicial trees and forests, metric-tree and simplicial-tree jet coverings (with repaired margin $r - 1$ and exact nerve edge radius $3r$), and finite tree-product layer hypercubes.
-- **Non-theorem prose boundaries**: Section 5 cites Dranishnikov–Kasprowski coarse embeddings of spaces of finite asymptotic dimension into products of trees as motivation before working on subcomplexes of products of trees; Sections 6–7 discuss robotics motion-planning applications, Morse-Smale comparisons, and future 3D/MorseReduce extensions in prose without numbered definitions or theorems. Five statement discrepancies discovered in `arXiv:2111.09295v1` are documented with compiling counterexamples and verified repairs in `## Formalization Notes`.
+- **Non-theorem prose boundaries**: Section 5 cites Dranishnikov–Kasprowski coarse embeddings of spaces of finite asymptotic dimension into products of trees as motivation before working on subcomplexes of products of trees; Sections 6–7 discuss robotics motion-planning applications, Morse-Smale comparisons, and future 3D/MorseReduce extensions in prose without numbered definitions or theorems. Five statement discrepancies discovered in `arXiv:2111.09295v2` are documented with compiling counterexamples and verified repairs in `## Formalization Notes`.
 
 ## Module Map
 

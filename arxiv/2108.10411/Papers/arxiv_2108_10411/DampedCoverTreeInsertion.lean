@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andreas Oslandsbotn, Zeljko Kereta,
    Valeriya Naumova, Yoav Freund, Alexander Cloninger, "StreaMRAK a Streaming Multi-Resolution
-   Adaptive Kernel Algorithm", arXiv:2108.10411 (v1), https://arxiv.org/abs/2108.10411. Original
+   Adaptive Kernel Algorithm", arXiv:2108.10411 (v2), https://arxiv.org/abs/2108.10411. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ Tree (DCT) insertion operations (`CanInsertChild`, `insertChildAt`, `insertDesce
 preservation proofs (`insertChildAt_isWellFormed`, `insertDescend_isWellFormed`), covering-fraction
 update step (`updateCoverFraction`), and multi-level insertion non-vacuity witnesses from Andreas
 Oslandsbotn, Željko Kereta, Valeriya Naumova, Yoav Freund, and Alexander Cloninger, *StreaMRAK a
-Streaming Multi-Resolution Adaptive Kernel Algorithm* (`arXiv:2108.10411v1`).
+Streaming Multi-Resolution Adaptive Kernel Algorithm* (`arXiv:2108.10411v2`).
 
 ## Main declarations
 

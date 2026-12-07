@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammadreza Doostmohammadian, Usman A.
    Khan, Mohammad Pirani, Themistoklis Charalambous, "Consensus-Based Distributed Estimation in
-   the Presence of Heterogeneous, Time-Invariant Delays", arXiv:2104.00394 (v1),
+   the Presence of Heterogeneous, Time-Invariant Delays", arXiv:2104.00394 (v2),
    https://arxiv.org/abs/2104.00394. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import PaperLib.LinearAlgebra.Matrix.Kronecker
 
 This module formalizes the sensor-level and augmented distributed estimator equations, exact
 noiseless and noisy augmented state/error recursions, observation Gramian equivalence, and
-delay-free closed-loop stabilization from `arXiv:2104.00394v1`:
+delay-free closed-loop stabilization from `arXiv:2104.00394v2`:
 
 1. **Block-diagonal, selection, and augmented estimator matrices**: `blockDiagMatrix`,
    `sensorRow`, `obsDiagMatrix`, `obsDiagGram`, `gainDiagMatrix`, `coordUnitVec`,
@@ -65,7 +65,7 @@ delay-free closed-loop stabilization from `arXiv:2104.00394v1`:
 
 ## Source correspondence
 
-Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v1`):
+Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v2`):
 * Section III (`\label{sec_pro}`, Eqs. `\eqref{eq_p}`-`\eqref{eq_err1}`, `\eqref{eq_err_nodelay}`):
   `blockDiagMatrix`, `sensorRow`, `obsDiagMatrix`, `obsDiagGram`, `gainDiagMatrix`, `coordUnitVec`,
   `extractBlockMat`, `modifiedAugmentedMatrix`, `delayFreeClosedLoopMatrix`,
@@ -81,7 +81,7 @@ Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v1`):
 
 ## Formalization notes
 
-In `arXiv:2104.00394v1`:
+In `arXiv:2104.00394v2`:
 1. In Section III (`\label{sec_pro}`, Eqs. `\eqref{eq_sys}`-`\eqref{eq_eta}`), the augmented noisy
    state recursion is stated as `\underline{x}_k = \overline{PA}\, \underline{x}_{k-1} +
    b_1^{\overline{\tau}+1} \otimes (1_N \otimes \nu_k)`, neglecting the multi-step process-noise

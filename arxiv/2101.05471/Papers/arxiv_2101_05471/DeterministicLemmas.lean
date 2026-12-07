@@ -20,10 +20,10 @@ import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 import Mathlib.Tactic
 
 /-!
-# Deterministic Lemmas and Integrability API for Practical Adam (`arXiv:2101.05471v1`)
+# Deterministic Lemmas and Integrability API for Practical Adam (`arXiv:2101.05471v2`)
 
 This module proves all deterministic analytical lemmas from Appendices A and E of Chen, Shen, Zou,
-and Liu (`arXiv:2101.05471v1`):
+and Liu (`arXiv:2101.05471v2`):
 
 1. Harmonic-log partial sum inequality (Lemma `lem5`).
 2. Abel's summation by parts (Lemma `lem2-003`).

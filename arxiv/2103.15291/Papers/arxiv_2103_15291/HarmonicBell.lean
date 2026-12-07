@@ -13,7 +13,7 @@ import Mathlib.LinearAlgebra.Lagrange
 This module formalizes the modified complete Bell (symmetric-group cycle-index) polynomials
 $\Omega_i(t_1, \dots, t_i)$, their exponential generating series, their explicit partition-tuple
 expansion, and Wang–Jia's higher-order harmonic number identity from Section 6 of Takao Komatsu,
-*Recurrence relations of poly-Cauchy numbers by the $r$-Stirling transform* (`arXiv:2103.15291v1`,
+*Recurrence relations of poly-Cauchy numbers by the $r$-Stirling transform* (`arXiv:2103.15291v2`,
 `main.tex`, lines 636–651):
 
 * `cycleBellPoly`: division-free recursive definition over any semiring $R$,
@@ -56,17 +56,17 @@ expansion, and Wang–Jia's higher-order harmonic number identity from Section 6
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2103.15291v1`), Section 6, lines 637–644:
+- `main.tex` (`arXiv:2103.15291v2`), Section 6, lines 637–644:
   `cycleBellPoly`, `cycleBellSeries`,
   `exp_subst_sum_div_eq_cycleBellSeries`, `cycleBellPoly_eq_sum_partitions`.
-- `main.tex` (`arXiv:2103.15291v1`), Section 6, Equation
+- `main.tex` (`arXiv:2103.15291v2`), Section 6, Equation
   (``, lines 647–650):
   `factorial_mul_choose_mul_alternating_sum_eq_cycleBellPoly`,
   `alternating_sum_div_pow_eq_cycleBellPoly_div`.
 
 ## Formalization Notes
 
-In `main.tex` (`arXiv:2103.15291v1`), Section 6 contains two minor
+In `main.tex` (`arXiv:2103.15291v2`), Section 6 contains two minor
 typographical slips in the introductory display equations for $\Omega_i(t)$ preceding
 ``:
 1. Line 639 prints $\exp\!\left(\sum_{k=1}^\infty t_k \frac{x^k}{k!}\right)$ with denominator $k!$

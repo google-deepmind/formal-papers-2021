@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Samvel Kh. Darbinyan, Gregory Z. Gutin, "On
-   d-panconnected tournaments with large semidegrees", arXiv:2112.08807 (v2),
+   d-panconnected tournaments with large semidegrees", arXiv:2112.08807 (v1),
    https://arxiv.org/abs/2112.08807, DOI: https://doi.org/10.1016/j.disc.2022.112931. Original
    paper copyright (c) 2022 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -18,7 +18,7 @@ public import PaperLib.Combinatorics.Digraph.TournamentRegularity
 
 This module supplies the internal vocabulary and APIs used across the formalization of
 Darbinyan and Gutin's paper *On $d$-panconnected tournaments with large semidegrees*
-(`arXiv:2112.08807v2`, `main.tex`) under standard Lean axioms:
+(`arXiv:2112.08807v1`, `main.tex`) under standard Lean axioms:
 
 1. **Restricted neighborhoods and dominance**: `DominatesSet`, `outNeighborFinset`,
    `inNeighborFinset`, `twoStepOutFinset`, `twoStepInFinset`, their `@[simp]`/`_def`

@@ -1,7 +1,9 @@
-# Formalization of `arXiv:2101.12146v1`
+# Formalization of `arXiv:2101.12146v3`
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Navneet Garg and Tharmalingam Ratnarajah, *"Low-complexity Rank-Efficient
-Tensor Completion For Prediction And Online Wireless Edge Caching"* (`arXiv:2101.12146v1`),
+Tensor Completion For Prediction And Online Wireless Edge Caching"* (`arXiv:2101.12146v3`),
 carried out under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero
 `sorry`s and zero extra axioms.
 
@@ -10,7 +12,7 @@ carried out under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sou
 - **Title**: *Low-complexity Rank-Efficient Tensor Completion For Prediction And Online Wireless Edge Caching*
 - **Author(s)**: Navneet Garg, Tharmalingam Ratnarajah
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2101.12146 (`arXiv:2101.12146v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2101.12146 (`arXiv:2101.12146v3`); arXiv cs.IT (2021)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -18,7 +20,7 @@ carried out under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sou
 ## Scope & Verification
 
 The mathematical models, definitions, constructions, algorithms, complexity bounds, Proposition 1,
-and optimality results of `arXiv:2101.12146v1` (`newfile4TNSEreject.tex`)
+and optimality results of `arXiv:2101.12146v3` (`newfile4TNSEreject.tex`)
 are formalized under standard Lean axioms inside `namespace Papers.arxiv_2101_12146`, reusing
 canonical upstream carriers (`Matrix.frobeniusInner`, `Matrix.frobeniusNorm`, `Matrix.nuclearNorm`,
 `Matrix.CompactSVD`, `Order.topKFinset`, `Order.topKIndicator`, `Convexity.StdSimplex`, and
@@ -28,12 +30,12 @@ Empirical simulation plots on the MovieLens dataset in Section IV (Figures 3–6
 evaluations outside the scope of mathematical theorem proving, whereas the Relative Square Error
 (`RSE`) metric (Eq. (19)), Algorithm 1–2 parameters, and concrete fourth-order multi-cell
 separation and optimality witnesses are formalized. Four statement discrepancies in
-`arXiv:2101.12146v1` are resolved with compiling counterexamples under all standing assumptions and
+`arXiv:2101.12146v3` are resolved with compiling counterexamples under all standing assumptions and
 sharp repairs proved downstream, as detailed under `## Formalization Notes`.
 
 ## Formalization Notes
 
-1. **Section II.B, Eq. (2b) (`newfile4TNSEreject.tex:430-435`, `arXiv:2101.12146v1`)**:
+1. **Section II.B, Eq. (2b) (`newfile4TNSEreject.tex:430-435`, `arXiv:2101.12146v3`)**:
    Eq. (1) (`newfile4TNSEreject.tex:417`) defines the single-slot cache hit rate as
    $\mathcal{H}_{bt} = (\sum_{f,i \in \mathcal{F}} D_{fibt} \mathbf{c}_{bt}(f)) / (\sum_{f,i \in \mathcal{F}} D_{fibt})$,
    so $\mathbf{c}_{b,t+1}(f)$ in Eq. (2a) is weighted by the *primary* file share
@@ -52,7 +54,7 @@ sharp repairs proved downstream, as detailed under `## Formalization Notes`.
    `Papers.arxiv_2101_12146.multiBSMpcPlacement_optimal_expectedTotalCacheHitRate_binary` prove
    Most-Popular Caching optimality for the true objective.
 
-2. **Section II.C, Mean-Based Special Case (`newfile4TNSEreject.tex:472`, `arXiv:2101.12146v1`)**:
+2. **Section II.C, Mean-Based Special Case (`newfile4TNSEreject.tex:472`, `arXiv:2101.12146v3`)**:
    Line 472 states $c_{bi} = 1 / d, \forall i = 1, \dots, d$, using Section II.D's circular-unfolding
    shift parameter $d$ rather than the linear-prediction order $M$ from Eq. (3) and Eq. (4a)–(4c).
    `Papers.arxiv_2101_12146.not_isLinearPredictionFeasible_const_inv` and
@@ -66,7 +68,7 @@ sharp repairs proved downstream, as detailed under `## Formalization Notes`.
    $\bar{D}_{fbm}$ for $m = 1, \dots, M$ denotes the $M$ most recent window entries $t, \dots, t - M + 1$,
    indexed via `Papers.arxiv_2101_12146.predictionLagIndex`.)
 
-3. **Section III.A.1, Max-Mode Selection Remark / Eq. (14) (`newfile4TNSEreject.tex:636-645`, `arXiv:2101.12146v1`)**:
+3. **Section III.A.1, Max-Mode Selection Remark / Eq. (14) (`newfile4TNSEreject.tex:636-645`, `arXiv:2101.12146v3`)**:
    Lines 637–643 state that "the singular value of an unfolding is maximum when its dimensions are
    minimum", proposing $k^* = \arg\min_k \min\{\bar{I}_k, \bar{J}_k\}$ in Eq. (14) in place of
    $k^* = \arg\max_k \sigma_{\max}[(\nabla F)_{(k,d)}]$ (`newfile4TNSEreject.tex:606`).
@@ -78,7 +80,7 @@ sharp repairs proved downstream, as detailed under `## Formalization Notes`.
    and Algorithm 1 (`Papers.arxiv_2101_12146.tcaStep`) retains dominant singular-value mode selection
    `Papers.arxiv_2101_12146.tcaSelectMode`.
 
-4. **Section III.A.4, Algorithm 1 `\Ensure` Bound (`newfile4TNSEreject.tex:759`, `arXiv:2101.12146v1`)**:
+4. **Section III.A.4, Algorithm 1 `\Ensure` Bound (`newfile4TNSEreject.tex:759`, `arXiv:2101.12146v3`)**:
    Algorithm 1 (``) states `\Ensure`
    $\|\sum_{k=1}^N \llbracket \mathbf{U}_k \boldsymbol{\Sigma}_k \mathbf{V}_k^T \rrbracket_{(k,d)}\|_{TR} \le \beta$
    for arbitrary $\beta > 0$, alongside Proposition 1 (``,

@@ -1,5 +1,7 @@
 # Breaking of Ensemble Equivalence for Dense Random Graphs Under a Single Constraint
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Frank den Hollander and Maarten Markering,
 *Breaking of ensemble equivalence for dense random graphs under a single constraint*,
 `arXiv:2107.04351` (Journal of Applied Probability, 2023, DOI `10.1017/jpr.2022.127`),
@@ -10,7 +12,7 @@ based on the source manuscript `BEE-SC-30092022.tex`.
 - **Title**: *Breaking of ensemble equivalence for dense random graphs under a single constraint*
 - **Author(s)**: Frank den Hollander, Maarten Markering
 - **Copyright**: Copyright © 2023 Frank den Hollander, Maarten Markering (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.04351 (`arXiv:2107.04351`); DOI: https://doi.org/10.1017/jpr.2022.127; Journal of Applied Probability
+- **Source**: https://arxiv.org/abs/2107.04351 (`arXiv:2107.04351v3`); DOI: https://doi.org/10.1017/jpr.2022.127; Journal of Applied Probability
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

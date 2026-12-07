@@ -54,9 +54,8 @@ missing-power battery restoration on three-phase AC distribution networks:
 
 Anchored to `arXiv:2110.11244` (`arXiv:2110.11244`, `v1`):
 
-- `Background.tex` (``–``): power–current
-  inversion identities, network active-power balance, passive-network TPF infeasibility, and
-  quantitative slack current lower bounds.
+- `Background.tex`: power–current inversion identities, network active-power balance,
+  passive-network TPF infeasibility, and quantitative slack current lower bounds.
 - `Results.tex` (lines 57–60, 65, 83): nonzero-slack infeasibility certificate, nodewise
   sparsity preservation via `maxPhaseCurrentMag` / `thresholdedInfeasibleNodeCount`, and
   dispatchability restoration under `restoredNetwork`.
@@ -66,7 +65,7 @@ Anchored to `arXiv:2110.11244` (`arXiv:2110.11244`, `v1`):
 None.
 -/
 
-@[expose] public section
+public section
 
 open Optimization
 open scoped BigOperators Matrix

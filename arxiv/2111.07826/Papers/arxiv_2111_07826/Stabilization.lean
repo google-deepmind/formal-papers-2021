@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maria I. Delova, Olga S. Rozanova,
    "The Interplay of Regularizing Factors in the Model of Upper Hybrid Oscillations of Cold
-   Plasma", arXiv:2111.07826 (v1), https://arxiv.org/abs/2111.07826, DOI:
+   Plasma", arXiv:2111.07826 (v3), https://arxiv.org/abs/2111.07826, DOI:
    https://doi.org/10.1016/j.jmaa.2022.126449. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -29,7 +29,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 Formalization of Theorem 4 part 2 (``, lines 458–460 and 468–490), Corollary 1
 (lines 492–517), and Section 3 pulse monotonicity/symmetry (`Hybrid2.tex` lines 426, 442) in
-`Hybrid2.tex` (`arXiv:2111.07826v1`) under standard Lean axioms:
+`Hybrid2.tex` (`arXiv:2111.07826v3`) under standard Lean axioms:
 
 1. **Casus irreducibilis identity `\eqref{Il3}`**: for `uhK B₀ ν < 0`, any complex cube root
    `z = a + i b` of `uhCardanoA B₀ ν ± i uhCardanoB B₀ ν` satisfies `b ≠ 0`, `a² + b² = -36 K₂`,
@@ -59,7 +59,7 @@ Formalization of Theorem 4 part 2 (``, lines 458–460 and 468–490), Corollary
 
 ## Source correspondence
 
-* `Hybrid2.tex` (`arXiv:2111.07826v1`):
+* `Hybrid2.tex` (`arXiv:2111.07826v3`):
   * Theorem 4 part 2 (``, ll. 458–460, 468–490) and `\eqref{Il3}` (ll. 480–489).
   * Corollary 1 PDE-level threshold classification (ll. 492–517) and Section 3 Fig. 1/2
     monotonicity/symmetry (ll. 426, 442, 514).

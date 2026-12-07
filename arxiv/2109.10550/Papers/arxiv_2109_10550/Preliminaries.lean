@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nabiullah Khan, Saddam Husain, "Bell based
-   Apostol type polynomials and its properties", arXiv:2109.10550,
+   Apostol type polynomials and its properties", arXiv:2109.10550v1,
    https://arxiv.org/abs/2109.10550. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -54,26 +54,26 @@ formalization of Khan and Husain's *Bell based Apostol type polynomials and its 
 
 Source file: `main.tex` (Section 1):
 
-- Bivariate Bell polynomials and generating function (`\eqref{2.1}`): `bivariateBellPoly`,
+- Bivariate Bell polynomials and generating function (Eq. (1.1)): `bivariateBellPoly`,
   `bivariateBellSeries`, `formalEGF_bivariateBell`, `hasSum_bivariateBellPoly`.
-- Classical Bell / Touchard polynomials (`\eqref{2.2}`): `touchardPoly`, `touchardSeries`,
+- Classical Bell / Touchard polynomials (Eq. (1.2)): `touchardPoly`, `touchardSeries`,
   `bivariateBellPoly_zero_left`, `formalEGF_exp_sub_one_mul`, `hasSum_touchardPoly`.
-- Bell numbers (`\eqref{2.3}`): `touchardPoly_one_right`, `bivariateBellPoly_zero_one`,
+- Bell numbers (Eq. (1.3)): `touchardPoly_one_right`, `bivariateBellPoly_zero_one`,
   `hasSum_bellNumber`.
-- Stirling polynomials of the second kind and Stirling numbers (`\eqref{2.6}`, `\eqref{2.7}`):
+- Stirling polynomials of the second kind and Stirling numbers (Eqs. (1.19)–(1.20)):
   `stirlingSecondPoly`, `stirlingSecondPoly_zero`, `formalEGF_stirlingSecondPoly`,
   `hasSum_stirlingSecondPoly`, `hasSum_stirlingSecond`.
-- Falling-factorial expansion used in Section 3 (`\eqref{4.7}`):
+- Falling-factorial expansion used in Section 3 (Eq. (3.5)):
   `pow_eq_sum_stirlingSecond_descPochhammer`.
 
 ## Formalization Notes
 
-None in the preliminary identities formalized here (note that `\eqref{2.6}` and `\eqref{2.7}` in
+None in the preliminary identities formalized here (note that Eqs. (1.19) and (1.20) in
 the source print $n \ge 0$ beneath the summation sign while summing over the first index $m \ge 0$
 of $\mathcal{S}_2(m, n; x_1)$).
 -/
 
-@[expose] public section
+public section
 
 open Finset Filter Topology
 
@@ -91,7 +91,8 @@ noncomputable def formalEGF (f : ℂ → ℂ) : PowerSeries ℂ :=
 
 /-- Definitional unfolding of `formalEGF`. -/
 theorem formalEGF_def (f : ℂ → ℂ) :
-    formalEGF f = PowerSeries.mk fun n ↦ (n.factorial : ℂ)⁻¹ * iteratedDeriv n f 0 :=
+    formalEGF f = PowerSeries.mk fun n ↦ (n.factorial : ℂ)⁻¹ * iteratedDeriv n f 0 := by
+  unfold formalEGF
   rfl
 
 /-- The $n$-th coefficient of `formalEGF f` is $\frac{f^{(n)}(0)}{n!}$. -/
@@ -300,12 +301,14 @@ def touchardPoly (n : ℕ) (x : ℂ) : ℂ :=
 
 /-- Definitional identification of `touchardPoly` with `Combinatorics.touchardBellPoly`. -/
 theorem touchardPoly_eq_touchardBellPoly (n : ℕ) (x : ℂ) :
-    touchardPoly n x = Combinatorics.touchardBellPoly n x :=
+    touchardPoly n x = Combinatorics.touchardBellPoly n x := by
+  unfold touchardPoly
   rfl
 
 /-- Explicit finite-sum expansion of `touchardPoly`. -/
 theorem touchardPoly_def (n : ℕ) (x : ℂ) :
-    touchardPoly n x = ∑ k ∈ Finset.range (n + 1), (Nat.stirlingSecond n k : ℂ) * x ^ k :=
+    touchardPoly n x = ∑ k ∈ Finset.range (n + 1), (Nat.stirlingSecond n k : ℂ) * x ^ k := by
+  unfold touchardPoly
   rfl
 
 /-- Base evaluation $T_0(x) = 1$. -/
@@ -342,7 +345,8 @@ noncomputable def touchardSeries (x : ℂ) : PowerSeries ℂ :=
 /-- Definitional unfolding of `touchardSeries`. -/
 theorem touchardSeries_def (x : ℂ) :
     touchardSeries x =
-      PowerSeries.mk fun n ↦ (n.factorial : ℂ)⁻¹ * Combinatorics.touchardBellPoly n x :=
+      PowerSeries.mk fun n ↦ (n.factorial : ℂ)⁻¹ * Combinatorics.touchardBellPoly n x := by
+  unfold touchardSeries
   rfl
 
 /-- Coefficient of $X^n$ in `touchardSeries x`. -/
@@ -478,7 +482,8 @@ def bivariateBellPoly (n : ℕ) (x₁ x₂ : ℂ) : ℂ :=
 /-- Definitional unfolding of `bivariateBellPoly`. -/
 theorem bivariateBellPoly_def (n : ℕ) (x₁ x₂ : ℂ) :
     bivariateBellPoly n x₁ x₂ =
-      ∑ k ∈ Finset.range (n + 1), (n.choose k : ℂ) * x₁ ^ (n - k) * touchardPoly k x₂ :=
+      ∑ k ∈ Finset.range (n + 1), (n.choose k : ℂ) * x₁ ^ (n - k) * touchardPoly k x₂ := by
+  unfold bivariateBellPoly
   rfl
 
 /-- Base evaluation $\mathfrak{B}_0(x_1, x_2) = 1$. -/
@@ -525,7 +530,9 @@ noncomputable def bivariateBellSeries (x₁ x₂ : ℂ) : PowerSeries ℂ :=
 
 /-- Definitional unfolding of `bivariateBellSeries`. -/
 theorem bivariateBellSeries_def (x₁ x₂ : ℂ) :
-    bivariateBellSeries x₁ x₂ = PowerSeries.rescale x₁ (PowerSeries.exp ℂ) * touchardSeries x₂ :=
+    bivariateBellSeries x₁ x₂ =
+      PowerSeries.rescale x₁ (PowerSeries.exp ℂ) * touchardSeries x₂ := by
+  unfold bivariateBellSeries
   rfl
 
 /-- Coefficient of $X^n$ in `bivariateBellSeries x₁ x₂` equals
@@ -792,7 +799,8 @@ def stirlingSecondPoly (m n : ℕ) (x₁ : ℂ) : ℂ :=
 theorem stirlingSecondPoly_def (m n : ℕ) (x₁ : ℂ) :
     stirlingSecondPoly m n x₁ =
       ∑ k ∈ Finset.range (m + 1),
-        (m.choose k : ℂ) * (Nat.stirlingSecond k n : ℂ) * x₁ ^ (m - k) :=
+        (m.choose k : ℂ) * (Nat.stirlingSecond k n : ℂ) * x₁ ^ (m - k) := by
+  unfold stirlingSecondPoly
   rfl
 
 /-- Evaluation at $x_1 = 0$: $\mathcal{S}_2(m, n; 0) = \genfrac{\{}{\}}{0pt}{}{m}{n}$. -/

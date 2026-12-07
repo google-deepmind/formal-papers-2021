@@ -72,7 +72,7 @@ theorem addNoiseCode_rate {M : Type*} [MeasurableSpace M] [MeasurableSingletonCl
     [Fintype M] {n : ℕ} (H : DeterministicCode M n) (ρDec ρDelta δ : ℝ) (K : Finset ℝ)
     (f t : M → Fin n → ℝ) :
     codeRate (addNoiseCode H ρDec ρDelta δ K f t) = codeRate H.toStochasticCode := by
-  rw [codeRate_def, codeRate_def]
+  rw [codeRate_def (addNoiseCode H ρDec ρDelta δ K f t), codeRate_def H.toStochasticCode]
 
 /-! ### 2. Targeted false authentication bound (`main.tex:2041-2124`) -/
 
@@ -376,6 +376,8 @@ theorem addNoiseEncoder_conv_iidGaussian {M : Type*} [MeasurableSpace M] {n : �
       (fun g i ↦ H.encoder m i + xm i + g i)) ∗ iidGaussian n ρDec =
     ((heteroGaussian fun i ↦ (f m i) ^ 2 * ρDelta).prod (iidGaussian n ρDec)).map
       (fun p i ↦ H.encoder m i + xm i + p.1 i + p.2 i) := by
+  show ((heteroGaussian fun i ↦ (f m i) ^ 2 * ρDelta).map
+    (fun g i ↦ H.encoder m i + xm i + g i)) ∗ iidGaussian n ρDec = _
   rw [Measure.conv]; conv_lhs => rw [← Measure.map_id (μ := iidGaussian n ρDec)]
   rw [Measure.map_prod_map _ _ (by fun_prop) measurable_id,
     Measure.map_map (by fun_prop) (by fun_prop)]

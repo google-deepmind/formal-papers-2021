@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ziyu Chen, Hau-Tieng Wu, "Disentangling
    modes with crossover instantaneous frequencies by synchrosqueezed chirplet transforms, from
-   theory to application", arXiv:2112.01857 (v1), https://arxiv.org/abs/2112.01857, DOI:
+   theory to application", arXiv:2112.01857 (v2), https://arxiv.org/abs/2112.01857, DOI:
    https://doi.org/10.1016/j.acha.2022.08.004. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -20,7 +20,7 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 # Chirp-Rate Concentration at Instantaneous-Frequency Crossovers (Even Orders)
 
 This module formalizes the higher-order Gaussian window infrastructure and the even-order cases of
-Proposition 6 (`\label{vanishorder}`, `arxiv.tex:624-734`) of Chen and Wu (`arXiv:2112.01857v1`),
+Proposition 6 (`\label{vanishorder}`, `arxiv.tex:624-734`) of Chen and Wu (`arXiv:2112.01857v2`),
 analyzing the chirp-rate reassignment rule `μ_f^{(g)}(t₀, ξ̄, λ)` at a crossover time `t₀` where
 two linear chirps share the same instantaneous frequency `ξ̄ = ξ₁ + λ₁ t₀ = ξ₂ + λ₂ t₀` under
 higher-order Gaussian windows `g(x) = x^n exp(-π α x²)`. The odd-order case and counterexamples to
@@ -43,7 +43,7 @@ the unguarded statement live in `Papers/arxiv-2112.01857/WindowConcentrationOdd.
 
 ## Source correspondence
 
-* `arxiv.tex` (`arXiv:2112.01857v1`), Section 3.3, Proposition 6
+* `arxiv.tex` (`arXiv:2112.01857v2`), Section 3.3, Proposition 6
   (`\label{vanishorder}`, `arxiv.tex:624-734`).
 
 ## Formalization notes

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pierre Baudot, "On Information Links",
-   arXiv:2103.02002 (v1), https://arxiv.org/abs/2103.02002, DOI:
+   arXiv:2103.02002 (v3), https://arxiv.org/abs/2103.02002, DOI:
    https://doi.org/10.1007/978-3-030-80209-7_68. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -17,7 +17,7 @@ public import Papers.arxiv_2103_02002.GeneralKLinks
 Formalization of full-simplex counterexamples to the literal uniqueness claim of Theorem 3.2 and
 to both the lower bound and uniqueness claims of Theorem 3.3 from Section 3, as well as the
 Section 2 (line 89) sign identity $-I_4 = D(p \Vert \hat{p})$, from Pierre Baudot,
-*On Information Links* (`arXiv:2103.02002v1`), under standard Lean axioms.
+*On Information Links* (`arXiv:2103.02002v3`), under standard Lean axioms.
 
 ## Main declarations
 

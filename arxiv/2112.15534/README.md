@@ -1,5 +1,7 @@
 # A Phase Transition for the Probability of Being a Maximum Among Random Vectors with General i.i.d. Coordinates (`arXiv:2112.15534v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Royi Jacobovic and Or Zuk's preprint *A phase transition for the probability of being a maximum among random vectors with general iid coordinates* (`arXiv:2112.15534v2`, `ParetoPhaseTransition_Revision02.tex`).
 
 ## Formalization Notes

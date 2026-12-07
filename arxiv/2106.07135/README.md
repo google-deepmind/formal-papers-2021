@@ -1,8 +1,10 @@
 # MTC: Multiresolution Tensor Completion from Partial and Coarse Observations
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical formulations, multiresolution subsampling and
 interpolation operators, Coupled-ALS joint normal equations, implicit sparse MTTKRP identities,
-and two-stage Jacobi–Cholesky solver from `arXiv:2106.07135v1`, proved in Lean with standard
+and two-stage Jacobi–Cholesky solver from `arXiv:2106.07135v2`, proved in Lean with standard
 axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
@@ -10,7 +12,7 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`).
 - **Title**: *MTC: Multiresolution Tensor Completion from Partial and Coarse Observations*
 - **Author(s)**: Chaoqi Yang, Navjot Singh, Cao Xiao, Cheng Qian, Edgar Solomonik, Jimeng Sun
 - **Copyright**: Copyright © 2021 Chaoqi Yang, Navjot Singh, Cao Xiao, Cheng Qian, Edgar Solomonik, Jimeng Sun (retained under CC BY 4.0)
-- **Source**: https://arxiv.org/abs/2106.07135 (`arXiv:2106.07135v1`, submitted 2021-06-13); arXiv math.NA (2021)
+- **Source**: https://arxiv.org/abs/2106.07135 (`arXiv:2106.07135v2`, submitted 2021-06-13); arXiv math.NA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules (`Papers/arxiv_2106_07135.lean` and `Papers/arxiv_2106_07135/*.lean`) and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint `arXiv:2106.07135v1`. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -26,7 +28,7 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Section-to-Module Mapping
 
-| Source section (`arXiv:2106.07135v1`) | Mathematical content | Lean module & key declarations |
+| Source section (`arXiv:2106.07135v2`) | Mathematical content | Lean module & key declarations |
 |:--- |:--- |:--- |
 | §3.1 (`problem.tex`) | 3-mode real tensors, Kruskal CP operator `⟦U, V, W⟧`, CP rank characterization, mode products `×₁, ×₂, ×₃` and Kruskal equivariance (Eqs. (1)–(2)) | `CoupledProblem.lean`: `Tensor3`, `outer3`, `kruskal`, `cpRank_le_iff_exists_kruskal`, `exists_kruskal_of_cpRank_eq`, `mode1Prod`, `mode2Prod`, `mode3Prod`, `mode1Prod_kruskal` |
 | §3.2–§3.3 (`problem.tex`) | Problem 1 general Frobenius completion objective over `𝒫({1,2,3}) \ ∅` with binary masks and one-hot aggregation matrices (Eq. (3)); two-coarse specialization (Eq. (4)) | `CoupledProblem.lean`: `IsBinaryMask`, `IsOneHotCols`, `multiModeProd`, `generalCompletionLoss`, `generalCompletionLoss_empty`, `originalProblemLoss`, `generalCompletionLoss_pair_singleton_eq_originalProblemLoss` |

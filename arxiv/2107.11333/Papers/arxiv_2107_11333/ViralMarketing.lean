@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shaojie Tang, "Robust Adaptive Submodular
-   Maximization", arXiv:2107.11333 (v1), https://arxiv.org/abs/2107.11333. Original paper
+   Maximization", arXiv:2107.11333 (v4), https://arxiv.org/abs/2107.11333. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Tactic.Linarith
 
 This module formalizes Adaptive Viral Marketing from Sections 4.4.3 (`eq:11`, `pro:3`),
 5.4 (`pro:13`), and Appendix A.4 of Shaojie Tang, "Robust Adaptive Submodular Maximization"
-(`arXiv:2107.11333v1`):
+(`arXiv:2107.11333v4`):
 
 * **Independent Cascade (IC) network model**: ternary edge observations `EdgeObs` (`{0, 1, ?}`),
   Bernoulli live-edge prior `liveEdgePrior`, live-edge step `liveStep`, reachability sets

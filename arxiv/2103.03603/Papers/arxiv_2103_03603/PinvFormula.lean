@@ -20,7 +20,7 @@ and the orthogonal range projector `(gedm a b L) (gedm a b L)†` of any nonzero
 Euclidean distance matrix `gedm a b L` (`a, b > 0`, `L` a nonzero generalized Laplacian) in both
 the circum-GEDM regime (`(P - L L†) diag(L) = 0`) and the non-circum-GEDM regime
 (`(P - L L†) diag(L) ≠ 0`), supporting Sections 2.4 and 2.5 of R. Balaji, R. B. Bapat, and
-Shivani Goel, *Generalized Euclidean distance matrices* (`arXiv:2103.03603v1`), in Lean with
+Shivani Goel, *Generalized Euclidean distance matrices* (`arXiv:2103.03603v2`), in Lean with
 standard axioms.
 
 ## Main declarations
@@ -44,7 +44,7 @@ standard axioms.
 
 ## Formalization notes
 
-* In Sections 2.4–2.5 of `arXiv:2103.03603v1`, the proofs of Theorems 2.12 and 2.13 use
+* In Sections 2.4–2.5 of `arXiv:2103.03603v2`, the proofs of Theorems 2.12 and 2.13 use
   `(W⁻¹ Uᵀ D U W)† = W⁻¹ Uᵀ D† U W` and `-e₁ᵀ W⁻¹ Uᵀ D† U W e₁ = -1ᵀ D† 1`, which fail when `a ≠ b`
   because `W = Diag(b/a, 1, …, 1)` is non-orthogonal. Explicit verification of the closed-form
   pseudoinverses in both regimes (`gedmDiagResidual L = 0` and `gedmDiagResidual L ≠ 0`) avoids

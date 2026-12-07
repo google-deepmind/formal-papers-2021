@@ -21,7 +21,7 @@ import TauCeti.Analysis.Matrix.L2OpNorm
 
 This module commits a compiling Lean 4 counterexample on genuine `PLRNN` and MSE-loss carriers
 for the first source discrepancy documented in `README.md` for
-`arXiv:2110.07238v1`:
+`arXiv:2110.07238v3`:
 
 - **Discrepancy #1 — Theorem 1(i) & (iii) (lines 379--387, 1754--1755)**:
   On `cePLRNNCycle : PLRNN 1 2` (`A = 0`, `W = Matrix.of ![![7/8, -3/8], ![-3/8, 7/8]]`, `C = 0`,

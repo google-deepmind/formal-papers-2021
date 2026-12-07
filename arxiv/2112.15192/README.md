@@ -1,18 +1,20 @@
 # Constrained Local Search for Last-Mile Routing (`arXiv:2112.15192`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *Constrained Local Search for Last-Mile Routing*
 - **Author(s)**: William Cook, Stephan Held, Keld Helsgaun
 - **Copyright**: Copyright © 2021 William Cook, Stephan Held, Keld Helsgaun (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.15192 (`arXiv:2112.15192v1`); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2112.15192 (`arXiv:2112.15192v2`); arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Formalized mathematical scope**: Covers the mathematical models, reductions, data-structure invariants, local-search move characterizations, penalty and travel-time transformations, graph condensation constructions, hierarchical zone-ID partitions, and best-of-two tour selection rules in Sections 3.1–3.6, 4.2–4.6, and 5.1 of `jpt.tex` (`arXiv:2112.15192v1`):
+- **Formalized mathematical scope**: Covers the mathematical models, reductions, data-structure invariants, local-search move characterizations, penalty and travel-time transformations, graph condensation constructions, hierarchical zone-ID partitions, and best-of-two tour selection rules in Sections 3.1–3.6, 4.2–4.6, and 5.1 of `jpt.tex` (`arXiv:2112.15192v2`):
   - Exact nonnegative constraint penalties, disjunctive normal form `min`-clauses, strict-length / non-increasing-penalty dominance and finite termination, the Jonker–Volgenant $2n$-node ATSP-to-TSP reduction and tour bijection, doubly-linked tour permutations and $O(1)$ rank betweenness, and Held–Karp 1-tree reduced costs $\alpha(i, j)$ with saturated degree-bounded candidate sets (§3.1–§3.3).
   - Impossibility of pure non-reversing 2-opt moves, uniqueness and validity of orientation-preserving special 3-opt and double-bridge 4-opt moves with positive-gain criteria, the Rohe long-edge kick excess, iterative partial transcription (IPT) segment substitution and iterated local search (ILS) trial updates, and the multi-run scalarized objective $v(T) = \mathrm{PenaltyMultiplier} \cdot \mathrm{pen}(T) + \mathrm{len}(T)$ (§3.4–§3.6).
   - Depot-singleton zone partitions, cluster crossing counts and excess crossing penalties $\rho (\mathrm{crossing}(T) - z)$, the Big-$M$ clustered ATSP cost transformation and optimal-tour equivalence, and single-pass delivery time-window propagation with early-arrival waiting and zero early violations (§4.2–§4.3).

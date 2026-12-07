@@ -25,7 +25,7 @@ import Papers.arxiv_2109_14043.Section4Ann
 # Section 5: Nilpotency of the Prime Radical of a Goldie Module
 
 This module formalizes Section 5 of John A. Beachy and Mauricio Medina-Bárcenas,
-*"The nilpotency of the prime radical of a Goldie module"* (`arXiv:2109.14043v1`), under standard
+*"The nilpotency of the prime radical of a Goldie module"* (`arXiv:2109.14043v2`), under standard
 Lean axioms:
 
 1. **Lemma 5.1 (`accmoduloann`)**: For a two-sided ideal `I` of `End_R(M)`, `⋂_{f ∈ I} ker f` is

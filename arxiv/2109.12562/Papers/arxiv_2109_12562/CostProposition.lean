@@ -49,7 +49,7 @@ trajectory counterexamples showing the printed `dotF` (`+ checkF`) sign and `pap
 
 ## Formalization notes
 
-See `Papers/arxiv-2109.12562/README.md` (`## Formalization Notes`):
+See `README.md` (`## Formalization Notes`):
 - `Manuscript.tex:605`: `paperDotE` includes a spurious `-\tau_k^n` in the exponent of
   `\mathbf{Z}`; repaired in `repairedDotE` (`proposition_two_literal_dotE_traj_false`).
 - `Manuscript.tex:606`: `dotF` uses `+ \check{\mathbf{F}}` instead of `- \check{\mathbf{F}}`;

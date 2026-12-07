@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dongwei Zhao, Hao Wang, Jianwei Huang,
-   Xiaojun Lin, "Time-of-use Pricing for Energy Storage Investment", arXiv:2112.06358 (v1),
+   Xiaojun Lin, "Time-of-use Pricing for Energy Storage Investment", arXiv:2112.06358 (v3),
    https://arxiv.org/abs/2112.06358. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ Formalization under standard Lean axioms of Stage-I Time-of-Use (ToU) pricing, t
 constancy of social cost across Stage-II threshold prices, the finite perturbed threshold search
 algorithm, and individual-user (`PI`) versus aggregate-type (`PT`) pricing social costs from
 Sections IV-A, IV-C, V-B, VI-A, and Appendix B of Dongwei Zhao, Hao Wang, Jianwei Huang, and
-Xiaojun Lin, *"Time-of-use Pricing for Energy Storage Investment"* (`arXiv:2112.06358v1`).
+Xiaojun Lin, *"Time-of-use Pricing for Energy Storage Investment"* (`arXiv:2112.06358v3`).
 
 ## Main declarations
 

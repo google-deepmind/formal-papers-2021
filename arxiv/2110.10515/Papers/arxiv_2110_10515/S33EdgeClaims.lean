@@ -23,7 +23,7 @@ import Mathlib.Tactic.Linarith
 
 Formalizes Claim `\ref{clm1}`, the unified `7`-vertex neighborhood cut bound for `(6, ≥4)` edges,
 and the outerplanar / $K_5$ / $K_{3,3}$ minor helpers used in the proof of Lemma `\ref{cm5}` and
-Theorem 1(v) of Ghosh–Győri–Paulos–Xiao (`arXiv:2110.10515v1`) under standard Lean axioms.
+Theorem 1(v) of Ghosh–Győri–Paulos–Xiao (`arXiv:2110.10515v3`) under standard Lean axioms.
 
 ## Main declarations
 

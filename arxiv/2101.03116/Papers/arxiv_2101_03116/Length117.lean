@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ilias Kotsireas, Christoph Koutschan,
-   "Legendre pairs of lengths $\ell \equiv 0$ (mod $3$)", arXiv:2101.03116v1,
+   "Legendre pairs of lengths $\ell \equiv 0$ (mod $3$)", arXiv:2101.03116v3,
    https://arxiv.org/abs/2101.03116, DOI: https://doi.org/10.1002/jcd.21806. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -49,7 +49,7 @@ length `117` and the resulting Hadamard matrices of order `236`.
 
 ## Source correspondence
 
-- `arXiv:2101.03116v1`, Section 4.1 (``, `main.tex:441-599`):
+- `arXiv:2101.03116v3`, Section 4.1 (``, `main.tex:441-599`):
   - Order-$3$ subgroups (`main.tex:449-455`): `order3Subgroup117H1`, `subgroup117H2`,
     `subgroup117H3`, `subgroup117H4`, `listOrder3Triples_117`, `subgroup117_pairwise_ne`,
     `card_eq_three_iff_subgroup117`.

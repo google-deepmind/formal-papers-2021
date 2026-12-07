@@ -1,5 +1,7 @@
 # A Probabilistic Proof of Cooper and Frieze's "First Visit Time Lemma" (`arXiv:2101.10748v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Francesco Manzo, Matteo Quattropani, and Elisabetta Scoppola, *"A probabilistic proof of Cooper and Frieze's 'First Visit Time Lemma'"*, `arXiv:2101.10748v1` (`fvtl_arxiv_26012021.tex`, posted 2021-01-26), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with no custom axioms or external theorem postulates.
 
 ## Source & Attribution

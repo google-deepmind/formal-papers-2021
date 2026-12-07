@@ -21,7 +21,7 @@ import Mathlib.Tactic.FinCases
 # Boolean Algebras, Euclidean Cube Geometry, and Free Generators
 
 Formalizes Sections 1.1–1.3 of Daniele Mundici's *"De Finetti for mathematics undergraduates"*
-(`arXiv:2107.00250v1`) under standard Lean axioms:
+(`arXiv:2107.00250v2`) under standard Lean axioms:
 1. **§1.1**: `IsBoolHom`, `IsBoolIso`, equivalence with `BoundedLatticeHom` and `OrderIso`, atomic
    and complement laws (`exists_atom_le`, `atom_le_xor_le_compl`, `le_iff_inf_compl_eq_bot`,
    `isGreatest_disjoint_compl`), and powerset representation (`powersetAtomOrderIso`).
@@ -45,7 +45,7 @@ Formalizes Sections 1.1–1.3 of Daniele Mundici's *"De Finetti for mathematics 
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2107.00250v1`):
+- `main.tex` (`arXiv:2107.00250v2`):
   - ``, ``,
     ``: §1.1 Boolean homomorphisms and powerset representation.
   - ``, ``,

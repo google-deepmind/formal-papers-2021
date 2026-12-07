@@ -1,5 +1,7 @@
 # Categorical Semantics of Reversible Pattern-Matching (`arXiv:2109.05837`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Kostia Chardonnet, Louis Lemonnier, and Benoît Valiron,
 *"Categorical Semantics of Reversible Pattern-Matching"* (`arXiv:2109.05837`,
 DOI `10.4204/EPTCS.351.2`, MFPS 2021).
@@ -15,7 +17,7 @@ and repairs documented below.
 - **Title**: *Categorical Semantics of Reversible Pattern-Matching*
 - **Author(s)**: Kostia Chardonnet, Louis Lemonnier, Benoît Valiron
 - **Copyright**: Copyright © 2021 Kostia Chardonnet, Louis Lemonnier, Benoît Valiron (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.05837 (`arXiv:2109.05837`); DOI: https://doi.org/10.4204/EPTCS.351.2
+- **Source**: https://arxiv.org/abs/2109.05837 (`arXiv:2109.05837v3`); DOI: https://doi.org/10.4204/EPTCS.351.2
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

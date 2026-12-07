@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Boldizsár Kalmár,
 "Some approximate solutions to the spread of influenza A virus infection",
-arXiv:2110.02790 (v1), https://arxiv.org/abs/2110.02790. Original paper copyright (c) 2021
+arXiv:2110.02790 (v2), https://arxiv.org/abs/2110.02790. Original paper copyright (c) 2021
 Boldizsár Kalmár, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -26,7 +26,7 @@ import Mathlib.Topology.Algebra.Polynomial
 This file formalizes the eigenvalue sign analysis, critical-point structure, definite/indefinite
 regime classification, complete nine-cell eigenvalue tables for even and odd $n_I$, and algebraic
 multiplicity bounds for the eclipse-free ($n_E = 0$) hyperplane endomorphism $\varphi$ studied by
-Boldizsár Kalmár (`arXiv:2110.02790v1`, Section 3.1).
+Boldizsár Kalmár (`arXiv:2110.02790v2`, Section 3.1).
 
 ## Main declarations
 
@@ -59,7 +59,7 @@ Boldizsár Kalmár (`arXiv:2110.02790v1`, Section 3.1).
 
 ## Source correspondence
 
-* `virus2.tex` (`arXiv:2110.02790v1`), Section 3.1 (lines 535–661):
+* `virus2.tex` (`arXiv:2110.02790v2`), Section 3.1 (lines 535–661):
   `noEclipseAuxPoly`, `deriv_eval_charpoly_noEclipseEndo`, `not_pos_quadratic_root_le_neg_cI`,
   `neg_cI_le_neg_quadratic_root_iff`, `c_lt_cI_of_sub_sq_ge`, and
   `neg_cI_mem_Ioo_quadratic_roots_iff`.

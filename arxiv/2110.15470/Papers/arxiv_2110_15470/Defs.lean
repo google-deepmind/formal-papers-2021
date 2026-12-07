@@ -77,23 +77,21 @@ Read against `main.tex` (`arXiv:2110.15470`, lines 106–204):
 
 - Section 1 Notation (`main.tex` lines 121–122): `bregmanDivergence_eq_inner_gradient`,
   `quadPotential`.
-- Section 2.1 (``, ``, ``, ``–``,
-  `main.tex` lines 130–174): `gradDescentStep`, `gradDescentIter`, `quadApproxSubproblem`,
-  `isMinOn_quadApproxSubproblem_iff`, `isMinOn_gradDescentStep`,
+- Section 2.1 (Eq. (3)–(11), `main.tex:130–174`): `gradDescentStep`, `gradDescentIter`,
+  `quadApproxSubproblem`, `isMinOn_quadApproxSubproblem_iff`, `isMinOn_gradDescentStep`,
   `bregmanDivergence_scaled_quadPotential`, `abs_bregmanDivergence_const_mul_sub`,
   `relBregman_ratio_iff`.
-- Section 2.2 (``, ``, ``, ``, ``,
-  ``, ``, `main.tex` lines 178–204): `IsSmooth`, `IsStronglyConvex`,
-  `isSmooth_iff_quad_upper`, `isStronglyConvex_iff_quad_lower`, `isSmooth_iff_convexOn_sub`,
-  `isStronglyConvex_iff_convexOn_sub`, `isStronglyConvex_iff_strongConvexOn`,
-  `IsStronglyConvex.convexOn`.
+- Section 2.2 (Definition 2.1, Eq. (12)–(14b), Lemma 2.1, `main.tex:178–204`): `IsSmooth`,
+  `IsStronglyConvex`, `isSmooth_iff_quad_upper`, `isStronglyConvex_iff_quad_lower`,
+  `isSmooth_iff_convexOn_sub`, `isStronglyConvex_iff_convexOn_sub`,
+  `isStronglyConvex_iff_strongConvexOn`, `IsStronglyConvex.convexOn`.
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open PaperLib.Optimization.FirstOrder Set
 open scoped InnerProductSpace NNReal
@@ -114,7 +112,7 @@ theorem bregmanDivergence_eq_inner_gradient (f : EuclideanSpace ℝ (Fin d) → 
   rw [bregmanDivergence_def, inner_gradient_left]
 
 /-- The canonical half-squared-norm generator `φ₀(x) = (1 / 2) * ‖x‖ ^ 2` on `ℝ^d`. -/
-noncomputable def quadPotential (x : EuclideanSpace ℝ (Fin d)) : ℝ :=
+@[expose] noncomputable def quadPotential (x : EuclideanSpace ℝ (Fin d)) : ℝ :=
   (1 / 2) * ‖x‖ ^ 2
 
 /-- Definitional unfolding of `quadPotential`. -/
@@ -252,7 +250,7 @@ variable {d : ℕ}
 
 /-- One gradient descent update `x - (1 / t) • gradient f x` on `ℝ^d` with reciprocal step
 parameter `t : ℝ`. -/
-noncomputable def gradDescentStep (t : ℝ) (f : EuclideanSpace ℝ (Fin d) → ℝ)
+@[expose] noncomputable def gradDescentStep (t : ℝ) (f : EuclideanSpace ℝ (Fin d) → ℝ)
     (x : EuclideanSpace ℝ (Fin d)) : EuclideanSpace ℝ (Fin d) :=
   x - (1 / t) • gradient f x
 
@@ -269,7 +267,7 @@ theorem gradDescentStep_apply (t : ℝ) (f : EuclideanSpace ℝ (Fin d) → ℝ)
   rfl
 
 /-- The `k`-th gradient descent iterate `(gradDescentStep t f)^[k] x₀` starting from `x₀`. -/
-noncomputable def gradDescentIter (t : ℝ) (f : EuclideanSpace ℝ (Fin d) → ℝ)
+@[expose] noncomputable def gradDescentIter (t : ℝ) (f : EuclideanSpace ℝ (Fin d) → ℝ)
     (x₀ : EuclideanSpace ℝ (Fin d)) (k : ℕ) : EuclideanSpace ℝ (Fin d) :=
   (gradDescentStep t f)^[k] x₀
 
@@ -293,7 +291,7 @@ theorem gradDescentIter_succ (t : ℝ) (f : EuclideanSpace ℝ (Fin d) → ℝ)
 
 /-- The quadratic model objective `f xₖ + ⟪gradient f xₖ, x - xₖ⟫_ℝ + (t / 2) * ‖x - xₖ‖ ^ 2`
 defining the gradient descent subproblem at `xₖ`. -/
-noncomputable def quadApproxSubproblem (t : ℝ) (f : EuclideanSpace ℝ (Fin d) → ℝ)
+@[expose] noncomputable def quadApproxSubproblem (t : ℝ) (f : EuclideanSpace ℝ (Fin d) → ℝ)
     (xₖ x : EuclideanSpace ℝ (Fin d)) : ℝ :=
   f xₖ + ⟪gradient f xₖ, x - xₖ⟫_ℝ + (t / 2) * ‖x - xₖ‖ ^ 2
 
@@ -404,7 +402,7 @@ section SmoothAndStronglyConvex
 variable {d : ℕ}
 
 /-- Bregman-distance `L`-smoothness on `ℝ^d`: `D_f(x, y) ≤ L * D_{φ₀}(x, y)` for all `x, y`. -/
-def IsSmooth (L : ℝ) (f : EuclideanSpace ℝ (Fin d) → ℝ) : Prop :=
+@[expose] def IsSmooth (L : ℝ) (f : EuclideanSpace ℝ (Fin d) → ℝ) : Prop :=
   ∀ x y : EuclideanSpace ℝ (Fin d),
     bregmanDivergence f x y ≤ L * bregmanDivergence quadPotential x y
 
@@ -424,7 +422,7 @@ theorem isSmooth_iff {L : ℝ} {f : EuclideanSpace ℝ (Fin d) → ℝ} :
 
 /-- Bregman-distance `μ`-strong convexity on `ℝ^d`: `μ * D_{φ₀}(x, y) ≤ D_f(x, y)` for all
 `x, y`. -/
-def IsStronglyConvex (μ : ℝ) (f : EuclideanSpace ℝ (Fin d) → ℝ) : Prop :=
+@[expose] def IsStronglyConvex (μ : ℝ) (f : EuclideanSpace ℝ (Fin d) → ℝ) : Prop :=
   ∀ x y : EuclideanSpace ℝ (Fin d),
     μ * bregmanDivergence quadPotential x y ≤ bregmanDivergence f x y
 

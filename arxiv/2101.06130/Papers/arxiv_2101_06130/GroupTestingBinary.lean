@@ -63,7 +63,7 @@ and $N_{0,L}$ under standard Lean axioms.
 
 ## Source correspondence
 
-Corresponds to `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.tex`):
+Corresponds to `arXiv:2101.06130v2` (`Group-testing-revision-submission-second.tex`):
 - Section 4.1 (`\label{sec:4.1}`), Corollary 3 (`\label{simple_corollary}` parts 1–3,
   `\eqref{q_n2}`) — `qNormBinary`, `qNormTrunc_one_eq_qNormBinary`,
   `gammaStarMin_binaryTestFun_subsetsOfCard`, `gammaStarMin_binaryTestFun_subsetsLeCard`,

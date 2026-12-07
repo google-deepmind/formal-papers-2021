@@ -1,20 +1,22 @@
-# A Framework for Machine Learning of Model Error in Dynamical Systems (`arXiv:2107.06658v1`)
+# A Framework for Machine Learning of Model Error in Dynamical Systems (`arXiv:2107.06658v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the mathematical framework, variational normal equations, ergodic learning
 theory, universal continuous-time ODE/RNN approximation theorems, and invariant-manifold
-conservation laws from `arXiv:2107.06658v1`.
+conservation laws from `arXiv:2107.06658v3`.
 
 ## Formalization Notes
 
 The notes below record minor statement discrepancies and formalization choices noted while
 formalizing Matthew E. Levine and Andrew M. Stuart, *A Framework for Machine Learning of Model Error
-in Dynamical Systems* (`arXiv:2107.06658v1`, `main.tex`). Each item below identifies the exact
-compiled LaTeX location in `arXiv:2107.06658v1`, explains the mathematical point, and links the
+in Dynamical Systems* (`arXiv:2107.06658v3`, `main.tex`). Each item below identifies the exact
+compiled LaTeX location in `arXiv:2107.06658v3`, explains the mathematical point, and links the
 corresponding Lean 4 declarations.
 
 ### 1. Assumption 6 (Section 5.3.1, line 1747) — `f^\dag` vs `m^\dag` and Theorem 5.4 generalizations
 
-- **Compiled source location (`arXiv:2107.06658v1`)**: `main.tex`,
+- **Compiled source location (`arXiv:2107.06658v3`)**: `main.tex`,
   Section 5.3.1, Assumption 6 (line 1747; used in Theorem 5.4, lines 1764–1781, and proved in
   Section 8.2 / Appendix, lines 3132–3217).
 - **Observation**: Line 1747 displays the uniform approximation condition as
@@ -46,7 +48,7 @@ corresponding Lean 4 declarations.
 
 ### 2. Assumption 8 (Section 5.3.2, lines 1847–1852) — Non-constant activation and Lipschitz regularity
 
-- **Compiled source location (`arXiv:2107.06658v1`)**: `main.tex`,
+- **Compiled source location (`arXiv:2107.06658v3`)**: `main.tex`,
   Section 5.3.2, Assumption 8 (lines 1847–1852), Theorem 5.6 (lines 1865–1884), and Section 8.3
   (Appendix, lines 3220–3350).
 - **Observation**: Assumption 8 asks that $\sigma_0 \in C^1(\mathbb{R}; \mathbb{R})$
@@ -72,7 +74,7 @@ corresponding Lean 4 declarations.
 
 ### 3. Eq. (5.4) (Section 5.1.2) — Discrete-Time Tikhonov Objective
 
-- **Compiled source location (`arXiv:2107.06658v1`)**: `main.tex`, Section 5.1.2, Eq. (5.4).
+- **Compiled source location (`arXiv:2107.06658v3`)**: `main.tex`, Section 5.1.2, Eq. (5.4).
 - **Observation & repair**: Eq. (5.4) prints $C\phi(x(t))$ inside the discrete sum over $k = 0, \dots, K-1$ as a typographical slip for $C\phi(x_k)$ (formalized as `C.toEuclideanLin (φ k)` in `discreteTikhonovLoss`). Furthermore, Eq. (5.4) omits the $1/2$ factor on its empirical sum while retaining $\lambda/2$ on $\|C\|_F^2$, yielding the exact normal equation $(2 Z_K + \lambda I) (C^\ast)^T = 2 Y_K$ proved in `Papers.arxiv_2107_06658.existsUnique_globalMinimizer_discreteTikhonovLoss`.
 
 ### 4. Identifier Alignment with Compiled Theorem Numbers
@@ -85,7 +87,7 @@ corresponding Lean 4 declarations.
 - **Title**: *A Framework for Machine Learning of Model Error in Dynamical Systems*
 - **Authors**: Matthew E. Levine and Andrew M. Stuart
 - **Copyright**: Copyright © 2021 Matthew E. Levine and Andrew M. Stuart (retained under CC BY 4.0)
-- **Source**: [https://arxiv.org/abs/2107.06658](https://arxiv.org/abs/2107.06658) (`arXiv:2107.06658v1`, submitted 14 July 2021)
+- **Source**: [https://arxiv.org/abs/2107.06658](https://arxiv.org/abs/2107.06658) (`arXiv:2107.06658v3`, submitted 14 July 2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`) —
   canonical deed [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/),
   legal code [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)
@@ -93,7 +95,7 @@ corresponding Lean 4 declarations.
   kind, as set forth in Section 5 of the CC BY 4.0 Legal Code
   ([https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)).
 - **Modifications / Adaptation Notice**: The Lean 4 modules under `Papers/arxiv_2107_06658/`,
-  together with this `README.md`, are an AI-generated formalization adapted from `arXiv:2107.06658v1`
+  together with this `README.md`, are an AI-generated formalization adapted from `arXiv:2107.06658v3`
   that translates the paper's definitions, statements, and proofs into Lean 4 (including statement
   clarifications documented in `## Formalization Notes`). No endorsement by, or affiliation with,
   Matthew E. Levine or Andrew M. Stuart is implied.
@@ -123,13 +125,13 @@ zero open-conjecture hypotheses:
   the numerical simulation experiments in Section 6 (Sections 6.1–6.3 and empirical training curves
   in Section 6.4 for Lorenz '63 and multiscale Lorenz '96) are outside formal theorem scope.
 - **Statement clarifications**: Minor typographical and missing-assumption items in
-  `arXiv:2107.06658v1` (the `f†` vs `m†` symbol in Assumption 6, implicit non-constancy of `σ₀` in
+  `arXiv:2107.06658v3` (the `f†` vs `m†` symbol in Assumption 6, implicit non-constancy of `σ₀` in
   Assumption 8, and the `φ(x(t))` vs `φ_k` and `1/2` factor in Eq. (5.4)) are documented with
   formal counterexamples and amended theorems in `## Formalization Notes`.
 
 ## Section-to-Module Mapping
 
-| Paper Section / Appendix (`arXiv:2107.06658v1`) | Lean Module | Key Declarations |
+| Paper Section / Appendix (`arXiv:2107.06658v3`) | Lean Module | Key Declarations |
 |:--- |:--- |:--- |
 | Sections 3 & 5.2 (Statistical losses, linear hypothesis class, Assumptions 1–2) | `Papers/arxiv_2107_06658/Defs.lean` | `linearModel`, `linearHypothesisClass`, `populationLoss`, `empiricalLoss`, `excessRisk`, `generalizationError`, `popGram`, `empGram`, `thetaInf`, `thetaT`, `auxExcessVec`, `auxGenErr`, `IsHolderContinuous`, `IsErgodicFlowCLTLIL`, `IsHolderInvertibleBasis` |
 | Sections 2.3, 4.3, & 5.3 (Coupled multiscale ODEs, augmented ODEs, linear-coupling RNN definitions) | `Papers/arxiv_2107_06658/MultiscaleODE.lean` | `coupledRHS`, `coupledSol`, `generalAugmentedRHS`, `generalAugmentedSol`, `HasBallBound`, `IsUniformApproximatorOn`, `IsBoundedMonotoneC1`, `entrywiseActivation`, `LinearCouplingRNN`, `errorTimeDerivField`, `augmentedInvariantRHS` |

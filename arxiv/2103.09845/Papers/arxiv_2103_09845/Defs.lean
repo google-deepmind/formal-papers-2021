@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sarper Aydın, Sina Arefizadeh, Ceyhun
    Eksin, "Decentralized Fictitious Play in Near-Potential Games with Time-Varying Communication
-   Networks", arXiv:2103.09845, https://arxiv.org/abs/2103.09845. Original paper copyright (c)
+   Networks", arXiv:2103.09845v1, https://arxiv.org/abs/2103.09845v1. Original paper copyright (c)
    2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -18,7 +18,7 @@ public import PaperLib.Optimization.GameTheory.NearPotentialGame
 Formalizes the game-theoretic model, time-varying communication network assumptions, decentralized
 fictitious play (DFP) update equations, and approximate equilibrium target sets from
 Sarper Aydın, Sina Arefizadeh, and Ceyhun Eksin, *Decentralized Fictitious Play in Near-Potential
-Games with Time-Varying Communication Networks* (`arXiv:2103.09845`, Sections 2–4 and Appendix).
+Games with Time-Varying Communication Networks* (`arXiv:2103.09845v1`, Sections 2–4 and Appendix).
 
 ## Main declarations
 
@@ -39,22 +39,26 @@ Games with Time-Varying Communication Networks* (`arXiv:2103.09845`, Sections 2�
 
 ## Source correspondence
 
-- `\label{sec:model}`, `\label{def_potential}`, `\label{def_mpd}` (`main.tex:136-167`):
+- Section 2, Definition 1, Definition 2 (`main.tex:136-167`):
   `IsPotentialGame`, `IsNearPotentialGame`.
-- `\label{sec:DFP}`, `\label{eq_ut_mix}`, `\label{eq_empirical_frequency}`,
-  `\label{eq_local_update}`, `\label{eq_br_local}`, `\label{alg_DFP}` (`main.tex:179-254`):
+- Section 3, eq. (3), eq. (5), eq. (6), eq. (7), Algorithm 1 (`main.tex:179-254`):
   `MixedStrategy`, `MixedProfile`, `IsEmpiricalFrequencySeq`, `IsDFPTrajectory`.
-- `\label{def_app_Nash}`, `\label{eq_app_Nash}` (`main.tex:261-270`): `approxNashSet`.
-- `\label{as_connect}`, `\label{as_bounded_com}`, `\label{as_com_weights}`,
-  `\label{as_bounded_potential}` (`main.tex:276-315`): `HasConnectedPersistentGraph`,
+- Definition 4, eq. (8) (`main.tex:261-270`): `approxNashSet`.
+- Assumptions 1–4 (`main.tex:276-315`): `HasConnectedPersistentGraph`,
   `HasBoundedCommInterval`, `HasValidCommWeights`, `HasBoundedPotential`.
-- `\label{eq_near_eq}` (`main.tex:394`), `\label{eq_psi}` (`appendix.tex:17`),
-  `\label{eq_xi_neighborhood}` (`appendix.tex:53`): `potentialLevelSet`, `maxDeviationNeg`,
+- Eq. (18) (`main.tex:394`), eq. (27) (`appendix.tex:17`),
+  eq. (29) (`appendix.tex:53`): `potentialLevelSet`, `maxDeviationNeg`,
   `openNeighborhood`.
 
 ## Formalization notes
 
-None.
+- In Assumption 3(i) (`main.tex:292`), the uniform lower bound $w_{jl,t}^i \ge \eta$ is scoped to
+  $j \neq i$ in `HasValidCommWeights`, avoiding incompatibility with $w_{ii,t}^i = 1$ and row
+  stochasticity whenever an agent has a neighbor (see `ErrataExamples.lean`).
+- In eq. (6) (`main.tex:221`), `IsDFPTrajectory.neighbor_succ` uses the causal time-lagged
+  consensus recursion $\upsilon_{j,t+1}^i = \sum_l w_{jl,t+1}^i \upsilon_{j,t}^l$ rather than the
+  printed simultaneous relation (see `ErrataExamples.lean`).
+- See `README.md#formalization-notes`.
 -/
 
 public section
@@ -202,7 +206,7 @@ end MixedStrategiesAndMetrics
 
 section GameDefinitions
 
-/-- Potential game (`\label{def_potential}`): $u$ admits an exact potential $\Phi$. -/
+/-- Potential game (Definition 1, eq. (1)): $u$ admits an exact potential $\Phi$. -/
 def IsPotentialGame {ι : Type*} [DecidableEq ι] {A : ι → Type*}
     (u : ι → (∀ j, A j) → ℝ) (Φ : (∀ j, A j) → ℝ) : Prop :=
   GameTheory.IsExactPotential u Φ
@@ -246,7 +250,7 @@ end GameDefinitions
 
 section EmpiricalFrequencies
 
-/-- Empirical frequency recursion (`\label{eq_empirical_frequency}`):
+/-- Empirical frequency recursion (eq. (5)):
 $f_{i,t+1} = \frac{t}{t+1} f_{i,t} + \frac{1}{t+1} \sigma_{i,t+1}$ for every $t \ge 0$. -/
 def IsEmpiricalFrequencySeq {ι : Type*} {A : ι → Type*}
     (f σ : ℕ → MixedProfile ι A) : Prop :=
@@ -318,7 +322,7 @@ theorem IsEmpiricalFrequencySeq.profileDist_succ_le {ι : Type*} [Fintype ι]
         simp [Finset.sum_const, nsmul_eq_mul]
         ring
 
-/-- Equivalence between the recursive empirical frequency update (`\eqref{eq_empirical_frequency}`)
+/-- Equivalence between the recursive empirical frequency update (eq. (5))
 and the Cesàro average $f_{i,t}(a) = \frac{1}{t}\sum_{\tau=1}^t \sigma_{i,\tau}(a)$ for all
 $t \ge 1$. -/
 theorem isEmpiricalFrequencySeq_iff_cesaro {ι : Type*} {A : ι → Type*}
@@ -404,7 +408,7 @@ theorem mem_persistentEdges_iff {ι : Type*} {E : TimeVaryingGraph ι} {e : ι �
     e ∈ persistentEdges E ↔ {t : ℕ | e ∈ E t}.Infinite :=
   Iff.rfl
 
-/-- Assumption 1 (`\label{as_connect}`): the persistent communication graph
+/-- Assumption 1 (`main.tex:276-278`): the persistent communication graph
 $(\iota, \mathcal{E}_\infty)$ is strongly connected (every agent $j$ has a directed path to
 every agent $i$ in $\mathcal{E}_\infty$). -/
 def HasConnectedPersistentGraph {ι : Type*} (E : TimeVaryingGraph ι) : Prop :=
@@ -422,7 +426,7 @@ theorem hasConnectedPersistentGraph_iff {ι : Type*} {E : TimeVaryingGraph ι} :
       ∀ i j : ι, Relation.ReflTransGen (fun a b ↦ (a, b) ∈ persistentEdges E) i j :=
   Iff.rfl
 
-/-- Assumption 2 (`\label{as_bounded_com}`): every persistent edge $(i, j) \in \mathcal{E}_\infty$
+/-- Assumption 2 (`main.tex:282-284`): every persistent edge $(i, j) \in \mathcal{E}_\infty$
 appears at least once in every window $\{t, \dots, t + T_B - 1\}$ for $t \ge 1$ ($T_B > 0$). -/
 def HasBoundedCommInterval {ι : Type*} (E : TimeVaryingGraph ι) (TB : ℕ) : Prop :=
   0 < TB ∧ ∀ e ∈ persistentEdges E, ∀ t : ℕ, 1 ≤ t → ∃ τ < TB, e ∈ E (t + τ)
@@ -439,7 +443,7 @@ theorem hasBoundedCommInterval_iff {ι : Type*} {E : TimeVaryingGraph ι} {TB : 
       0 < TB ∧ ∀ e ∈ persistentEdges E, ∀ t : ℕ, 1 ≤ t → ∃ τ < TB, e ∈ E (t + τ) :=
   Iff.rfl
 
-/-- Assumption 3 (`\label{as_com_weights}`): for $j \neq i$, communication weights $w_{jl,t}^i$
+/-- Assumption 3 (`main.tex:289-296`): for $j \neq i$, communication weights $w_{jl,t}^i$
 are supported on $\mathcal{N}_{i,t} \cup \{i\}$ with uniform positive lower bound $\eta \in (0, 1)$,
 while for $j = i$, $w_{il,t}^i = \mathbf{1}_{l = i}$; all rows sum to $1$. -/
 def HasValidCommWeights {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -475,7 +479,7 @@ theorem hasValidCommWeights_iff {ι : Type*} [Fintype ι] [DecidableEq ι]
           (∑ l : ι, w t j i l = 1) :=
   Iff.rfl
 
-/-- Assumption 4 (`\label{as_bounded_potential}`): the mixed potential function
+/-- Assumption 4 (`main.tex:313-315`): the mixed potential function
 $\Phi_{\mathrm{mix}} : \Delta\mathcal{A}^N \to \mathbb{R}$ is bounded below and above. -/
 def HasBoundedPotential {ι : Type*} [Fintype ι] [DecidableEq ι]
     {A : ι → Type*} [∀ i, Fintype (A i)] (Φ : (∀ j, A j) → ℝ) : Prop :=
@@ -537,29 +541,29 @@ theorem hasBoundedPotential_of_finite {ι : Type*} [Fintype ι] [DecidableEq ι]
   · rintro _ ⟨σ, rfl⟩
     exact (le_abs_self _).trans (hbound σ)
 
-/-- Decentralized Fictitious Play (DFP) trajectory predicate (`\label{alg_DFP}`):
-1. Empirical frequencies evolve via `\eqref{eq_empirical_frequency}`;
+/-- Decentralized Fictitious Play (DFP) trajectory predicate (Algorithm 1):
+1. Empirical frequencies evolve via eq. (5);
 2. Each agent's local self-estimate equals its true frequency ($\upsilon_{i,t}^i = f_{i,t}$);
-3. For $j \neq i$, local estimates update via weighted averaging (`\eqref{eq_local_update}`);
+3. For $j \neq i$, local estimates update via weighted averaging (eq. (6));
 4. Each agent's action $\sigma_{i,t+1}$ maximizes its expected utility given its local estimates
-   $\upsilon_{-i,t+1}^i = \{\upsilon_{j,t}^i\}_{j \neq i}$ (`\eqref{eq_br_local}`). -/
+   $\upsilon_{-i,t+1}^i = \{\upsilon_{j,t}^i\}_{j \neq i}$ (eq. (7)). -/
 structure IsDFPTrajectory {ι : Type*} [Fintype ι] [DecidableEq ι]
     {A : ι → Type*} [∀ i, Fintype (A i)]
     (u : ι → (∀ j, A j) → ℝ) (w : ℕ → ι → ι → ι → ℝ)
     (f : ℕ → MixedProfile ι A) (υ : ℕ → ι → MixedProfile ι A)
     (σ : ℕ → MixedProfile ι A) : Prop where
-  /-- Empirical frequencies obey the Cesàro recursion (`\eqref{eq_empirical_frequency}`). -/
+  /-- Empirical frequencies obey the Cesàro recursion (eq. (5)). -/
   empirical : IsEmpiricalFrequencySeq f σ
   /-- Initial self-estimates match initial empirical frequencies ($\upsilon_{i,0}^i = f_{i,0}$). -/
   self_zero : ∀ i : ι, υ 0 i i = f 0 i
   /-- At every step $t + 1$, agent $i$'s local estimate of its own frequency equals $f_{i,t+1}$. -/
   self_succ : ∀ (t : ℕ) (i : ι), υ (t + 1) i i = f (t + 1) i
   /-- For $j \neq i$, agent $i$ updates $\upsilon_{j,t+1}^i$ as a weighted average of neighbors'
-  estimates (`\eqref{eq_local_update}`). -/
+  estimates (eq. (6)). -/
   neighbor_succ : ∀ (t : ℕ) (i j : ι) (a : A j),
     j ≠ i → (υ (t + 1) i j).weights a = ∑ l : ι, w (t + 1) j i l * (υ t l j).weights a
   /-- At step $t + 1$, agent $i$ selects a best response $\sigma_{i,t+1}$ against its local
-  estimates (`\eqref{eq_br_local}`). -/
+  estimates (eq. (7)). -/
   bestResponse : ∀ (t : ℕ) (i : ι),
     GameTheory.IsBestResponse (GameTheory.mixedPayoff u) i (υ t i) (σ (t + 1) i)
 
@@ -571,7 +575,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {A : ι → Type*} [∀ i, Fintype (A i)]
 
 /-- Set of $\varepsilon$-mixed Nash equilibria $\Delta_\varepsilon \subseteq \Delta\mathcal{A}^N$
-(`\label{def_app_Nash}`, `\label{eq_app_Nash}`). -/
+(Definition 4, eq. (8)). -/
 def approxNashSet (u : ι → (∀ j, A j) → ℝ) (ε : ℝ) : Set (MixedProfile ι A) :=
   {σ : MixedProfile ι A | GameTheory.IsEpsMixedNashEquilibrium u ε σ}
 
@@ -598,7 +602,7 @@ theorem nonempty_approxNashSet [∀ i, Nonempty (A i)]
     (approxNashSet u ε).Nonempty :=
   GameTheory.nonempty_setOf_isEpsMixedNashEquilibrium u hε
 
-/-- Negative maximum unilateral deviation gain $\psi(\sigma)$ (`\label{eq_psi}`). -/
+/-- Negative maximum unilateral deviation gain $\psi(\sigma)$ (eq. (27)). -/
 noncomputable def maxDeviationNeg (u : ι → (∀ j, A j) → ℝ) (σ : MixedProfile ι A) : ℝ :=
   GameTheory.regretDeviationFunction u σ
 
@@ -613,7 +617,7 @@ theorem mem_approxNashSet_iff_maxDeviationNeg_ge_neg [Nonempty (Σ i : ι, A i)]
     σ ∈ approxNashSet u ε ↔ -ε ≤ maxDeviationNeg u σ :=
   GameTheory.isEpsMixedNashEquilibrium_iff_regretDeviationFunction_ge_neg
 
-/-- Potential level set $C_{N\delta + \varepsilon}$ (`\label{eq_near_eq}`): profiles whose mixed
+/-- Potential level set $C_{N\delta + \varepsilon}$ (eq. (18)): profiles whose mixed
 potential is at least $\inf_{y \in \Delta_{N\delta + \varepsilon}} \Phi_{\mathrm{mix}}(y)$. -/
 def potentialLevelSet (u : ι → (∀ j, A j) → ℝ) (Φ : (∀ j, A j) → ℝ)
     (δ ε : ℝ) : Set (MixedProfile ι A) :=
@@ -657,7 +661,7 @@ theorem nonempty_potentialLevelSet [∀ i, Nonempty (A i)]
 
 /-- Open $\xi$-neighborhood
 $S_\xi := \{\sigma \in \Delta\mathcal{A}^N \mid \exists y \in C_{N\delta},\,
-\mathrm{profileDist}(\sigma, y) < \xi\}$ (`\label{eq_xi_neighborhood}`). -/
+\mathrm{profileDist}(\sigma, y) < \xi\}$ (eq. (29)). -/
 def openNeighborhood (u : ι → (∀ j, A j) → ℝ) (Φ : (∀ j, A j) → ℝ)
     (δ ξ : ℝ) : Set (MixedProfile ι A) :=
   {σ : MixedProfile ι A | ∃ y ∈ potentialLevelSet u Φ δ 0, profileDist σ y < ξ}

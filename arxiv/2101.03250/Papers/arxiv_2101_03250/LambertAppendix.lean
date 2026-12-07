@@ -14,8 +14,8 @@ public import PaperLib.Analysis.SpecialFunctions.LambertW
 /-!
 # Lambert $W$ Rate-Function Inversion and Asymptotic Estimates
 
-This module formalizes Appendix Section 6.2 and the Lambert $W$ rate-inversion asymptotics from
-Section 3.2 of Giang T. Nguyen and Oscar Peralta, *Wong--Zakai approximations with convergence
+This module formalizes Appendix Section 7.2 and the Lambert $W$ rate-inversion asymptotics from
+Section 4.2 of Giang T. Nguyen and Oscar Peralta, *Wong--Zakai approximations with convergence
 rate for stochastic differential equations with regime switching* (`arXiv:2101.03250`).
 
 For any real parameter $\gamma \in \mathbb{R}$ and rate exponent $q > 0$ (generalizing the
@@ -60,13 +60,13 @@ regime-switching Wong--Zakai approximations.
 ## Source correspondence
 
 * `On_Wong_Zakai_approximations_for_MMSDE.tex` (`arXiv:2101.03250`):
-  - Section 6.2, Lemma 6.2 (`\label{lem:Lambert1}`, `\label{eq:lambertf1}`,
-    `\label{eq:inversef1}`): `lambertRateFun`, `lambertRateInv`, `strictMonoOn_lambertRateFun`,
+  - Section 7.2, Lemma 7.2 (Eqs. (7.9) and (7.10)): `lambertRateFun`, `lambertRateInv`,
+    `strictMonoOn_lambertRateFun`,
     `tendsto_lambertRateFun_atTop`, `mapsTo_lambertRateFun`, `mapsTo_lambertRateInv`,
     `lambertRateFun_lambertRateInv`, `lambertRateInv_lambertRateFun`, `bijOn_lambertRateFun`,
     `lambertRateEquiv`.
-  - Section 3.2, proof of Theorem 3.4 (`\label{th:Wakolnlog1}`, `\label{eq:tailofN1}`,
-    `\label{eqn:koala}`, `\label{eqn:minilim}`): `lambertRateInv_eq_div_lambertW`,
+  - Section 4.2, proof of Theorem 4.6 (Eqs. (4.13), (4.15), (4.16)):
+    `lambertRateInv_eq_div_lambertW`,
     `tendsto_lambertRateInv_atTop`, `tendsto_lambertRateInv_div_log_zero`,
     `isEquivalent_lambertRateInv`, `tendsto_rpow_lambertRateInv_mul_rpow_neg_zero`,
     `tendsto_pow_ceil_lambertRateInv_mul_rpow_neg_zero`,
@@ -79,7 +79,7 @@ regime-switching Wong--Zakai approximations.
 None.
 -/
 
-@[expose] public section
+public section
 
 open Asymptotics Filter Set
 open scoped Asymptotics Topology
@@ -95,12 +95,12 @@ noncomputable def lambertRateFun (γ q x : ℝ) : ℝ :=
 
 /-- Function-level definitional unfolding of `lambertRateFun`. -/
 theorem lambertRateFun_def (γ q : ℝ) :
-    lambertRateFun γ q = fun x ↦ Real.exp (x * (Real.log x - γ) / q) :=
+    lambertRateFun γ q = fun x ↦ Real.exp (x * (Real.log x - γ) / q) := by
   rfl
 
 @[simp, grind =]
 theorem lambertRateFun_apply (γ q x : ℝ) :
-    lambertRateFun γ q x = Real.exp (x * (Real.log x - γ) / q) :=
+    lambertRateFun γ q x = Real.exp (x * (Real.log x - γ) / q) := by
   rfl
 
 /-- The Lambert $W$ inverse rate function
@@ -112,13 +112,13 @@ noncomputable def lambertRateInv (γ q y : ℝ) : ℝ :=
 /-- Function-level definitional unfolding of `lambertRateInv`. -/
 theorem lambertRateInv_def (γ q : ℝ) :
     lambertRateInv γ q =
-      fun y ↦ Real.exp γ * Real.exp (Real.lambertW (q * Real.exp (-γ) * Real.log y)) :=
+      fun y ↦ Real.exp γ * Real.exp (Real.lambertW (q * Real.exp (-γ) * Real.log y)) := by
   rfl
 
 @[simp, grind =]
 theorem lambertRateInv_apply (γ q y : ℝ) :
     lambertRateInv γ q y =
-      Real.exp γ * Real.exp (Real.lambertW (q * Real.exp (-γ) * Real.log y)) :=
+      Real.exp γ * Real.exp (Real.lambertW (q * Real.exp (-γ) * Real.log y)) := by
   rfl
 
 /-- At the left endpoint $x = e^\gamma$, the rate function takes the value $1$. -/
@@ -279,12 +279,12 @@ noncomputable def lambertRateEquiv {γ q : ℝ} (hq : 0 < q) :
 
 @[simp, grind =]
 theorem lambertRateEquiv_apply {γ q : ℝ} (hq : 0 < q) (x : Set.Ici (Real.exp γ)) :
-    (lambertRateEquiv hq x : ℝ) = lambertRateFun γ q x :=
+    (lambertRateEquiv hq x : ℝ) = lambertRateFun γ q x := by
   rfl
 
 @[simp, grind =]
 theorem lambertRateEquiv_symm_apply {γ q : ℝ} (hq : 0 < q) (y : Set.Ici (1 : ℝ)) :
-    ((lambertRateEquiv (γ := γ) hq).symm y : ℝ) = lambertRateInv γ q y :=
+    ((lambertRateEquiv (γ := γ) hq).symm y : ℝ) = lambertRateInv γ q y := by
   rfl
 
 /-! ### Asymptotic estimates for $A_\lambda = f_{\gamma, q}^{-1}(\lambda)$ -/

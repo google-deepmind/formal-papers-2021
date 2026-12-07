@@ -1,14 +1,16 @@
-# The Complexity of Checking Partial Total Positivity (`arXiv:2103.08742v1`)
+# The Complexity of Checking Partial Total Positivity (`arXiv:2103.08742v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Daniel Carter and Charles Johnson, *The Complexity of Checking Partial
-Total Positivity* (`arXiv:2103.08742v1`, 2021), verified under standard Lean axioms (`propext`,
+Total Positivity* (`arXiv:2103.08742v2`, 2021), verified under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-### 1. Maximal Bicliques Under Single-Vertex Deletion (`arXiv:2103.08742v1`, Section 4, `main.tex` line 142)
+### 1. Maximal Bicliques Under Single-Vertex Deletion (`arXiv:2103.08742v2`, Section 4, `main.tex` line 142)
 
-- **Source location**: `arXiv:2103.08742v1`, Section 4 (*Algorithms for Checking Partial TP*), concluding remark (`main.tex`, line 142):
+- **Source location**: `arXiv:2103.08742v2`, Section 4 (*Algorithms for Checking Partial TP*), concluding remark (`main.tex`, line 142):
   > *"This is a generalization of the algorithm presented earlier in this section because that algorithm may be obtained from the observation that, if vertices $a_i$ and $b_j$ in bipartite graph $G$ do not have an edge between them, the set of maximal bicliques of $G$ is the union of the sets of maximal bicliques in $G - a_i$ and $G - b_j$."*
 - **Mathematical note**:
   When vertices $a_i$ and $b_j$ have no edge between them ($G(a_i, b_j) = \mathrm{false}$), no biclique of $G$ can contain both $a_i$ and $b_j$. Consequently, every maximal biclique of $G$ avoids either $a_i$ or $b_j$ and is therefore a maximal biclique of $G - a_i$ or of $G - b_j$:
@@ -25,9 +27,9 @@ Total Positivity* (`arXiv:2103.08742v1`, 2021), verified under standard Lean axi
   - `Papers.arxiv_2103_08742.InDeletedMaximalBicliqueUnion` and `Papers.arxiv_2103_08742.isMaximalBiclique_iff_maximal_in_deletedUnion` (exact characterization of $\mathrm{MaxBicliques}(G)$ as the inclusion-maximal elements of $\mathrm{MaxBicliques}(G - a_i) \cup \mathrm{MaxBicliques}(G - b_j)$),
   - `Papers.arxiv_2103_08742.forall_isMaximalBiclique_isTotallyPositive_iff_deleteRow_and_deleteCol` (equivalence of the maximal-biclique total-positivity criterion on $G$ with its conjunction on $G - a_i$ and $G - b_j$).
 
-### 2. Computability of the Sign Signature $(e_i)$ (`arXiv:2103.08742v1`, Section 3, `main.tex` lines 69 and 84–85)
+### 2. Computability of the Sign Signature $(e_i)$ (`arXiv:2103.08742v2`, Section 3, `main.tex` lines 69 and 84–85)
 
-- **Source location**: `arXiv:2103.08742v1`, Section 3 (*Partial TP is Co-NP-complete*), signature definition (`main.tex`, line 69) and Theorem 1 (`main.tex`, lines 84–85):
+- **Source location**: `arXiv:2103.08742v2`, Section 3 (*Partial TP is Co-NP-complete*), signature definition (`main.tex`, line 69) and Theorem 1 (`main.tex`, lines 84–85):
   > *"Both partial $(e_i)$-SSR and partial $(e_i)$-WSR are co-NP-complete for any signature $(e_i)$."*
 - **Mathematical note**:
   Line 69 defines a sign signature $(e_i)$ as any sequence $e_i \in \{-1, 1\}$ ($i \ge 1$). Because there are uncountably many sequences $e : \mathbb{N} \to \mathbb{Z}$ with values in $\{-1, 1\}$ while $\mathrm{coNP}$ contains only countably many languages, the literal universal statement quantified over arbitrary uncomputable sequences cannot hold in full generality: encoding `Nat.Partrec.diagonalHaltingSet` into `Papers.arxiv_2103_08742.diagHaltingSignature` yields partial-SSR and partial-WSR decision problems that are not in $\mathrm{coNP}$. Under the standard complexity-theoretic hypothesis that $k \mapsto \mathrm{decide}(e_k = 1)$ is computable in unary polynomial time (`ComputableInPolyTime unaryUnit encodeBool`), both `partialSSRLanguage e` and `partialWSRLanguage e` are $\mathrm{coNP}$-complete (without any unproved complexity separation hypotheses), and concrete fixed signatures such as `allOnesSignature` (partial TP and partial TN) and `alternatingSignature` ($e_k = (-1)^k$) require no computability hypothesis.
@@ -52,7 +54,7 @@ Total Positivity* (`arXiv:2103.08742v1`, 2021), verified under standard Lean axi
 - **Title**: *The Complexity of Checking Partial Total Positivity*
 - **Author(s)**: Daniel Carter, Charles Johnson
 - **Copyright**: Copyright © 2021 Daniel Carter, Charles Johnson (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.08742 (`arXiv:2103.08742v1`); arXiv cs.CC (2021)
+- **Source**: https://arxiv.org/abs/2103.08742 (`arXiv:2103.08742v2`); arXiv cs.CC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

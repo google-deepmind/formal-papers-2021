@@ -24,7 +24,7 @@ import Mathlib.Probability.ProductMeasure
 
 Develops the predictable $N$-step Cameron–Martin / Girsanov theorem and uniform-in-$N$ exponential
 and $L^p$ moment estimates supporting the Linear-Bridge Girsanov derivative bounds in Section 4.3
-(`sec:ConvergenceDiscreteProblem`, Theorem 4.2 `thm:disc-to-cont`) of
+(`sec:ConvergenceDiscreteProblem`, Theorem 4.6 `thm:disc-to-cont`) of
 `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`):
 
 1. **Predictable Cameron–Martin / Girsanov identity**: `integral_gaussianReal_shift`,
@@ -42,11 +42,14 @@ and $L^p$ moment estimates supporting the Linear-Bridge Girsanov derivative boun
 * `Papers.«arxiv-2106.00953».integral_exp_predictable_sum_le`,
   `Papers.«arxiv-2106.00953».integral_predictable_sum_abs_pow_le`
 
-## Source correspondence & errata
+## Source correspondence
 
 * Supporting uniform-in-$N$ probabilistic machinery for Section 4.3 (`thm:disc-to-cont`) of
   `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`).
-* Errata: None.
+
+## Formalization notes
+
+None.
 -/
 
 public section

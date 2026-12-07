@@ -23,7 +23,7 @@ import Mathlib.Analysis.Convex.Combination
 This module formalizes the landmark centroid operator, discrete-time and forward-Euler dynamical
 landmark generators, a planar harmonic periodic-orbit and positively invariant closed-disk model,
 and the concrete 1D, 2D, fractal, knot, and Lorenz landmark configurations studied in
-V. García-Morales, *A constructive theory of shape* (`arXiv:2106.13709v1`).
+V. García-Morales, *A constructive theory of shape* (`arXiv:2106.13709v2`).
 
 ## Main declarations
 
@@ -91,7 +91,7 @@ V. García-Morales, *A constructive theory of shape* (`arXiv:2106.13709v1`).
 
 ## Source correspondence
 
-* `shapetheory.tex` (`arXiv:2106.13709v1`):
+* `shapetheory.tex` (`arXiv:2106.13709v2`):
   * Section II (lines 156, 186): landmark centroid $\mathbf{r}^*$
     (`Papers.arxiv_2106_13709.landmarkCentroid`) and affine/Procrustean centering properties.
   * Section IV (Eqs. (30)–(31), lines 257–306): forward-Euler landmark discretization

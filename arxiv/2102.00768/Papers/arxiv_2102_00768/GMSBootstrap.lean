@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Ali Hamza, Hatem Zaag, "The Blow-Up
-   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v1,
+   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v2,
    https://arxiv.org/abs/2102.00768, DOI: https://doi.org/10.1007/s00205-022-01760-w. Public
    domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
@@ -22,7 +22,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 Completes the Giga–Matsui–Sasayama (GMS) maximal-regularity slab bootstrap and polynomial
 $H^1_{\mathrm{loc}}$ / $L^r_{\mathrm{loc}}$ bounds in similarity variables for solutions of
-$\partial_t u = \Delta u + |u|^{p-1} u \log^a(2 + u^2)$ from Hamza–Zaag (`arXiv:2102.00768v1`):
+$\partial_t u = \Delta u + |u|^{p-1} u \log^a(2 + u^2)$ from Hamza–Zaag (`arXiv:2102.00768v2`):
 
 - **Parameterized $\gamma \ge 0$ GMS bootstrap**: `exists_grad_l2_slab_pow_of_globalBounds`,
   `exists_lp_slab_of_globalBounds`, `exists_lp_pointwise_of_globalBounds`, and
@@ -53,7 +53,7 @@ $\partial_t u = \Delta u + |u|^{p-1} u \log^a(2 + u^2)$ from Hamza–Zaag (`arXi
 
 Formalizes Section 2 (`\label{prop21}`, `\eqref{feb19}`, `\label{polybound}`, `\eqref{16dec5bis}`,
 `\label{19dec3bis1}`, `\eqref{equ:keyintW}`–`\eqref{116jan44iii1}`, `\eqref{equ:tmp2key11}`–
-`\eqref{second222}`) in `main.tex` (`arXiv:2102.00768v1`).
+`\eqref{second222}`) in `main.tex` (`arXiv:2102.00768v2`).
 
 ## Formalization notes
 

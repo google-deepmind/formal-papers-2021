@@ -1,5 +1,7 @@
 # On the Stability of Isothermal Shocks in Black Hole Accretion Disks (`arXiv:2112.01665v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Eric W. Hester, Geoffrey M. Vasil, and Martin Wechselberger, *"On the stability of isothermal shocks in black hole accretion disks"*, `arXiv:2112.01665v1` (`https://arxiv.org/abs/2112.01665`, DOI: `https://doi.org/10.1093/mnras/stac731`, Monthly Notices of the Royal Astronomical Society, 2022).
 
 All mathematical definitions, derivations, asymptotic expansions, stability analyses, and formalization notes counterexamples are formalized in Lean 4 inside `namespace Papers.arxiv_2112_01665` and verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: M. Bruna, M. Burger, A. Esposito, S. M.
    Schulz, "Phase Separation in Systems of Interacting Active Brownian Particles",
-   arXiv:2110.07054 (v1), https://arxiv.org/abs/2110.07054. Original paper copyright (c) 2021
+   arXiv:2110.07054 (v4), https://arxiv.org/abs/2110.07054. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -24,7 +24,7 @@ This module formalizes the `L²(Υ)` inner product and antisymmetric stability c
 torus and phase-space smoothness calculus, and exact Gateaux linearization around the homogeneous
 stationary state `f_*(x, θ) = φ / (2π)` for the two-dimensional local macroscopic PDE models
 (Models 2, 3, and 4) in *Phase Separation in Systems of Interacting Active Brownian Particles*
-(`arXiv:2110.07054v1`), verified under standard Lean axioms.
+(`arXiv:2110.07054v4`), verified under standard Lean axioms.
 
 ## Main declarations
 
@@ -45,7 +45,7 @@ stationary state `f_*(x, θ) = φ / (2π)` for the two-dimensional local macrosc
 
 ## Source correspondence
 
-* `p1_arxivF.tex` (`arXiv:2110.07054v1`):
+* `p1_arxivF.tex` (`arXiv:2110.07054v4`):
   `\label{rem:antisymmetric}`,
   `\label{def_L}`.
 

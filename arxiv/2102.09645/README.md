@@ -1,6 +1,8 @@
-# Formalization of *SVRG Meets AdaGrad: Painless Variance Reduction* (`arXiv:2102.09645v1`)
+# Formalization of *SVRG Meets AdaGrad: Painless Variance Reduction* (`arXiv:2102.09645v2`)
 
-Lean 4 formalization of Benjamin Dubois-Taine, Sharan Vaswani, Reza Babanezhad, Mark Schmidt, and Simon Lacoste-Julien, *"SVRG Meets AdaGrad: Painless Variance Reduction"* (`arXiv:2102.09645v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Benjamin Dubois-Taine, Sharan Vaswani, Reza Babanezhad, Mark Schmidt, and Simon Lacoste-Julien, *"SVRG Meets AdaGrad: Painless Variance Reduction"* (`arXiv:2102.09645v2`).
 
 ## Scope
 
@@ -12,7 +14,6 @@ Lean 4 formalization of Benjamin Dubois-Taine, Sharan Vaswani, Reza Babanezhad, 
 
 | Module | Contents |
 |:--- |:--- |
-| [`Papers/arxiv_2102_09645.lean`](Papers/arxiv_2102_09645/) | Root umbrella re-exporting all submodules |
 | [`Defs.lean`](Papers/arxiv_2102_09645/Defs.lean) | Constants (`adaRho`, `adaRhoPrime`, `adaNu*`, `adaPhaseT0*`), `AdaVariant`, `svrgGrad`, `adaSVRG*`, `multiStageAdaSVRG`, `adaGradInner*`, `adaSVRGAdaptiveExpectation`, `adaSVRGAdaptiveTerm`, `hybridAdaGradAdaSVRG`, `unifMeasure`, and expectation/Jensen helpers |
 | [`HelperLemmas.lean`](Papers/arxiv_2102_09645/HelperLemmas.lean) | `lem:quad_ineq`, Duchi–Hazan–Singer (2011) Lemma 8 (`duchi_lemma_8`), `lem:telescoping`, `lem:trace-ineq`, Kovalev et al. (2020) SVRG variance bound (`svrgGrad_expected_norm_sq_le`), and generic `m`-step AdaGrad trajectory bounds |
 | [`Counterexample.lean`](Papers/arxiv_2102_09645/Counterexample.lean) | `alg:SVRG-Armijo` (`svrgArmijo*`) and 1-dimensional Armijo counterexample (`prop:line-search-counterexample`) |
@@ -41,7 +42,7 @@ Lean 4 formalization of Benjamin Dubois-Taine, Sharan Vaswani, Reza Babanezhad, 
 
 ## Formalization Notes
 
-The notes below record compiled mathematical discrepancies identified in *SVRG Meets AdaGrad: Painless Variance Reduction* (`arXiv:2102.09645v1`) together with explicit formal counterexamples in `Papers.arxiv_2102_09645.ErrorWitnesses` and the sharp amended statements formalized across the project modules.
+The notes below record compiled mathematical discrepancies identified in *SVRG Meets AdaGrad: Painless Variance Reduction* (`arXiv:2102.09645v2`) together with explicit formal counterexamples in `Papers.arxiv_2102_09645.ErrorWitnesses` and the sharp amended statements formalized across the project modules.
 
 1. **Missing individual component convexity for the SVRG variance bound (`Problem-Setup.tex:6`, `Proofs-AdaSVRG.tex:94-97`)**
    - **Note**: Section 2 states that individual component functions $f_i$ need not be convex as long as their average $f = \frac{1}{n}\sum_{i=1}^n f_i$ is convex, while `Proofs-AdaSVRG.tex:96` invokes the Kovalev et al. (2020) bound $\mathbb{E}\|g_t\|^2 \leq 4 L_{\max}(f(w_k) - f^*) + 4 L_{\max}(f(x_t) - f^*)$. Without convexity of each $f_i$, this variance bound does not hold.
@@ -78,7 +79,7 @@ The notes below record compiled mathematical discrepancies identified in *SVRG M
 - **Title**: *SVRG Meets AdaGrad: Painless Variance Reduction*
 - **Author(s)**: Benjamin Dubois-Taine, Sharan Vaswani, Reza Babanezhad, Mark Schmidt, Simon Lacoste-Julien
 - **Copyright**: Copyright © 2021 Benjamin Dubois-Taine, Sharan Vaswani, Reza Babanezhad, Mark Schmidt, Simon Lacoste-Julien (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.09645 (`arXiv:2102.09645v1`); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2102.09645 (`arXiv:2102.09645v2`); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

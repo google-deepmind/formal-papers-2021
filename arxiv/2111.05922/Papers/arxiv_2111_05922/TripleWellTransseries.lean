@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Syo Kamata, Tatsuhiro Misumi, Naohisa
    Sueishi, Mithat Ünsal, "Exact-WKB analysis for SUSY and quantum deformed potentials: Quantum
-   mechanics with Grassmann fields and Wess-Zumino terms", arXiv:2111.05922 (v1),
+   mechanics with Grassmann fields and Wess-Zumino terms", arXiv:2111.05922 (v4),
    https://arxiv.org/abs/2111.05922, DOI: https://doi.org/10.1103/PhysRevD.107.045019. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -35,7 +35,7 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 
 /-!
-# Triple-Well Spectral Transseries, Spectral Flow, and Tunneling Matrix (arXiv:2111.05922v1)
+# Triple-Well Spectral Transseries, Spectral Flow, and Tunneling Matrix (arXiv:2111.05922v4)
 
 Formalization of the nonperturbative energy-shift transseries for the quantum-deformed triple-well
 potential across all six inner/outer regimes, exact `Asymptotics.IsBigO` quantization residuals for
@@ -44,7 +44,7 @@ and the 3-by-3 tunneling transfer matrix `δM` with its eigensystem and unified 
 
 ## Source correspondence
 
-* `SUSYexactWKB.tex` (`arXiv:2111.05922v1`):
+* `SUSYexactWKB.tex` (`arXiv:2111.05922v4`):
   - §V.B Eqs. (80)–(85): triple-well Borel transseries across all six inner/outer regimes.
   - §VI.A Eqs. (154)–(160): median-resummed triple-well transseries.
   - §VI.B Fig. 5 (`Flow.pdf`): triple-well spectral flow and QES/fading level counts

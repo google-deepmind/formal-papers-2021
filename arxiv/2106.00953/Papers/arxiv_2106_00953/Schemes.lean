@@ -85,15 +85,14 @@ theorem liftStepDet2D_def (v : VelocityField 2) (dt τ : ℝ) (x : Fin 2 → ℝ
 
 /-- Coordinate `0` of `liftStepDet2D`. -/
 @[simp] theorem liftStepDet2D_zero (v : VelocityField 2) (dt τ : ℝ) (x : Fin 2 → ℝ) :
-    liftStepDet2D v dt τ x 0 = x 0 + dt * v.val 0 (spaceTimeLift (τ + dt / 2) x) := by
-  rfl
+    liftStepDet2D v dt τ x 0 = x 0 + dt * v.val 0 (spaceTimeLift (τ + dt / 2) x) := by rfl
 
 /-- Coordinate `1` of `liftStepDet2D`. -/
 @[simp] theorem liftStepDet2D_one (v : VelocityField 2) (dt τ : ℝ) (x : Fin 2 → ℝ) :
     liftStepDet2D v dt τ x 1 =
       x 1 + dt * v.val 1 (spaceTimeLift (τ + dt / 2)
-        ![x 0 + dt * v.val 0 (spaceTimeLift (τ + dt / 2) x), x 1]) := by
-  rfl
+        ![x 0 + dt * v.val 0 (spaceTimeLift (τ + dt / 2) x), x 1]) :=
+  by rfl
 
 /-- Deterministic symplectic Euler step on the 2-torus `UnitAddTorus (Fin 2)`. -/
 def torusStepDet2D (v : VelocityField 2) (dt : ℝ) (τ : UnitAddCircle)
@@ -107,16 +106,16 @@ def torusStepDet2D (v : VelocityField 2) (dt : ℝ) (τ : UnitAddCircle)
 @[simp] theorem torusStepDet2D_zero (v : VelocityField 2) (dt : ℝ) (τ : UnitAddCircle)
     (x : UnitAddTorus (Fin 2)) :
     torusStepDet2D v dt τ x 0 =
-      x 0 + ((dt * v.val 0 (τ + ((dt / 2 : ℝ) : UnitAddCircle), x) : ℝ) : UnitAddCircle) := by
-  rfl
+      x 0 + ((dt * v.val 0 (τ + ((dt / 2 : ℝ) : UnitAddCircle), x) : ℝ) : UnitAddCircle) :=
+  by rfl
 
 /-- Coordinate `1` of `torusStepDet2D`. -/
 @[simp] theorem torusStepDet2D_one (v : VelocityField 2) (dt : ℝ) (τ : UnitAddCircle)
     (x : UnitAddTorus (Fin 2)) :
     torusStepDet2D v dt τ x 1 =
       x 1 + ((dt * v.val 1 (τ + ((dt / 2 : ℝ) : UnitAddCircle),
-        ![torusStepDet2D v dt τ x 0, x 1]) : ℝ) : UnitAddCircle) := by
-  rfl
+        ![torusStepDet2D v dt τ x 0, x 1]) : ℝ) : UnitAddCircle) :=
+  by rfl
 
 /-- `torusStepDet2D` commutes with quotient projection from $\mathbb{R}^2$ to
 `UnitAddTorus (Fin 2)`. -/
@@ -175,14 +174,12 @@ def liftStep2D (v : VelocityField 2) (σ dt τ : ℝ) (ξ : Fin 2 → ℝ) (x : 
 
 /-- Definitional unfolding of `liftStep2D`. -/
 theorem liftStep2D_def (v : VelocityField 2) (σ dt τ : ℝ) (ξ x : Fin 2 → ℝ) :
-    liftStep2D v σ dt τ ξ x = liftStepDet2D v dt τ x + fun i ↦ σ * Real.sqrt dt * ξ i := by
-  rfl
+    liftStep2D v σ dt τ ξ x = liftStepDet2D v dt τ x + fun i ↦ σ * Real.sqrt dt * ξ i := by rfl
 
 /-- Pointwise coordinate evaluation of `liftStep2D`. -/
 @[simp] theorem liftStep2D_apply (v : VelocityField 2) (σ dt τ : ℝ) (ξ x : Fin 2 → ℝ)
     (i : Fin 2) :
-    liftStep2D v σ dt τ ξ x i = liftStepDet2D v dt τ x i + σ * Real.sqrt dt * ξ i := by
-  rfl
+    liftStep2D v σ dt τ ξ x i = liftStepDet2D v dt τ x i + σ * Real.sqrt dt * ξ i := by rfl
 
 /-- Lifted $\mathbb{R}^2$ trajectory `schemePath2DFrom v σ dt τ₀ ξ x₀ n` starting at initial
 time `τ₀` and state `x₀`, driven by i.i.d. noise vectors `ξ n : Fin 2 → ℝ`. -/
@@ -193,15 +190,14 @@ def schemePath2DFrom (v : VelocityField 2) (σ dt τ₀ : ℝ) (ξ : ℕ → Fin
 
 /-- Initial state of `schemePath2DFrom`. -/
 @[simp] theorem schemePath2DFrom_zero (v : VelocityField 2) (σ dt τ₀ : ℝ) (ξ : ℕ → Fin 2 → ℝ)
-    (x₀ : Fin 2 → ℝ) : schemePath2DFrom v σ dt τ₀ ξ x₀ 0 = x₀ := by
-  rfl
+    (x₀ : Fin 2 → ℝ) : schemePath2DFrom v σ dt τ₀ ξ x₀ 0 = x₀ := by rfl
 
 /-- Recursive step of `schemePath2DFrom`. -/
 @[simp] theorem schemePath2DFrom_succ (v : VelocityField 2) (σ dt τ₀ : ℝ) (ξ : ℕ → Fin 2 → ℝ)
     (x₀ : Fin 2 → ℝ) (n : ℕ) :
     schemePath2DFrom v σ dt τ₀ ξ x₀ (n + 1) =
-      liftStep2D v σ dt (τ₀ + (n : ℝ) * dt) (ξ n) (schemePath2DFrom v σ dt τ₀ ξ x₀ n) := by
-  rfl
+      liftStep2D v σ dt (τ₀ + (n : ℝ) * dt) (ξ n) (schemePath2DFrom v σ dt τ₀ ξ x₀ n) :=
+  by rfl
 
 /-- Lifted $\mathbb{R}^2$ numerical trajectory `X^n` starting at `τ₀ = 0`. -/
 def schemePath2D (v : VelocityField 2) (σ dt : ℝ) (ξ : ℕ → Fin 2 → ℝ) (x₀ : Fin 2 → ℝ) :
@@ -210,20 +206,18 @@ def schemePath2D (v : VelocityField 2) (σ dt : ℝ) (ξ : ℕ → Fin 2 → ℝ
 
 /-- Definitional unfolding of `schemePath2D`. -/
 theorem schemePath2D_def (v : VelocityField 2) (σ dt : ℝ) (ξ : ℕ → Fin 2 → ℝ)
-    (x₀ : Fin 2 → ℝ) : schemePath2D v σ dt ξ x₀ = schemePath2DFrom v σ dt 0 ξ x₀ := by
-  rfl
+    (x₀ : Fin 2 → ℝ) : schemePath2D v σ dt ξ x₀ = schemePath2DFrom v σ dt 0 ξ x₀ := by rfl
 
 /-- Evaluation of `schemePath2D` at step `0`. -/
 @[simp] theorem schemePath2D_zero (v : VelocityField 2) (σ dt : ℝ) (ξ : ℕ → Fin 2 → ℝ)
-    (x₀ : Fin 2 → ℝ) : schemePath2D v σ dt ξ x₀ 0 = x₀ := by
-  rfl
+    (x₀ : Fin 2 → ℝ) : schemePath2D v σ dt ξ x₀ 0 = x₀ := by rfl
 
 /-- Recursive step of `schemePath2D`. -/
 @[simp] theorem schemePath2D_succ (v : VelocityField 2) (σ dt : ℝ) (ξ : ℕ → Fin 2 → ℝ)
     (x₀ : Fin 2 → ℝ) (n : ℕ) :
     schemePath2D v σ dt ξ x₀ (n + 1) =
       liftStep2D v σ dt ((n : ℝ) * dt) (ξ n) (schemePath2D v σ dt ξ x₀ n) := by
-  simp [schemePath2D_def]
+  simp [schemePath2D_def v]
 
 end DeterministicAndPath
 
@@ -283,8 +277,8 @@ def stepKernel2DMap (v : VelocityField 2) (σ dt : ℝ) :
 /-- Evaluation of `stepKernel2DMap`. -/
 @[simp] theorem stepKernel2DMap_apply (v : VelocityField 2) (σ dt : ℝ) (p : SpaceTimeTorus 2) :
     stepKernel2DMap v σ dt p = stdGaussian2D.map fun ξ ↦
-      torusStepDet2D v dt p.1 p.2 + fun i ↦ ((σ * Real.sqrt dt * ξ i : ℝ) : UnitAddCircle) := by
-  rfl
+      torusStepDet2D v dt p.1 p.2 + fun i ↦ ((σ * Real.sqrt dt * ξ i : ℝ) : UnitAddCircle) :=
+  by rfl
 
 /-- `stepKernel2DMap` is a Markov kernel. -/
 instance instIsMarkovKernelStepKernel2DMap (v : VelocityField 2) (σ dt : ℝ) :
@@ -302,15 +296,15 @@ def stepKernel2D (v : VelocityField 2) (σ dt : ℝ) (τ : UnitAddCircle) :
 /-- Definitional unfolding of `stepKernel2D`. -/
 theorem stepKernel2D_def (v : VelocityField 2) (σ dt : ℝ) (τ : UnitAddCircle) :
     stepKernel2D v σ dt τ =
-      Kernel.comap (stepKernel2DMap v σ dt) (fun x ↦ (τ, x)) measurable_prodMk_left := by
-  rfl
+      Kernel.comap (stepKernel2DMap v σ dt) (fun x ↦ (τ, x)) measurable_prodMk_left :=
+  by rfl
 
 /-- Evaluation of `stepKernel2D`. -/
 @[simp] theorem stepKernel2D_apply (v : VelocityField 2) (σ dt : ℝ) (τ : UnitAddCircle)
     (x : UnitAddTorus (Fin 2)) :
     stepKernel2D v σ dt τ x = stdGaussian2D.map fun ξ ↦
       torusStepDet2D v dt τ x + fun i ↦ ((σ * Real.sqrt dt * ξ i : ℝ) : UnitAddCircle) := by
-  rw [stepKernel2D_def, Kernel.comap_apply, stepKernel2DMap_apply]
+  rw [stepKernel2D_def v, Kernel.comap_apply, stepKernel2DMap_apply v]
 
 /-- `stepKernel2D` is a Markov kernel. -/
 instance instIsMarkovKernelStepKernel2D (v : VelocityField 2) (σ dt : ℝ) (τ : UnitAddCircle) :
@@ -329,8 +323,8 @@ def spaceTimeStepKernel2D (v : VelocityField 2) (σ dt : ℝ) :
 theorem spaceTimeStepKernel2D_def (v : VelocityField 2) (σ dt : ℝ) :
     spaceTimeStepKernel2D v σ dt =
       (Kernel.deterministic (fun p : SpaceTimeTorus 2 ↦ p.1 + (dt : UnitAddCircle))
-        (measurable_fst.add measurable_const)) ×ₖ stepKernel2DMap v σ dt := by
-  rfl
+        (measurable_fst.add measurable_const)) ×ₖ stepKernel2DMap v σ dt :=
+  by rfl
 
 /-- `spaceTimeStepKernel2D` is a Markov kernel. -/
 instance instIsMarkovKernelSpaceTimeStepKernel2D (v : VelocityField 2) (σ dt : ℝ) :
@@ -343,8 +337,8 @@ instance instIsMarkovKernelSpaceTimeStepKernel2D (v : VelocityField 2) (σ dt : 
     (p : SpaceTimeTorus 2) :
     spaceTimeStepKernel2D v σ dt p =
       (Measure.dirac (p.1 + (dt : UnitAddCircle))).prod (stepKernel2D v σ dt p.1 p.2) := by
-  rw [spaceTimeStepKernel2D_def, Kernel.prod_apply, Kernel.deterministic_apply,
-    stepKernel2D_apply, stepKernel2DMap_apply]
+  rw [spaceTimeStepKernel2D_def v, Kernel.prod_apply, Kernel.deterministic_apply,
+    stepKernel2D_apply v, stepKernel2DMap_apply v]
 
 /-- `k`-step transition kernel on `UnitAddTorus (Fin 2)` starting at time `τ` with step `dt`. -/
 def multiStepKernel2D (v : VelocityField 2) (σ dt : ℝ) (τ : UnitAddCircle) :
@@ -356,16 +350,15 @@ def multiStepKernel2D (v : VelocityField 2) (σ dt : ℝ) (τ : UnitAddCircle) :
 
 /-- `0`-step transition kernel is the identity kernel. -/
 @[simp] theorem multiStepKernel2D_zero (v : VelocityField 2) (σ dt : ℝ) (τ : UnitAddCircle) :
-    multiStepKernel2D v σ dt τ 0 = Kernel.id := by
-  rfl
+    multiStepKernel2D v σ dt τ 0 = Kernel.id := by rfl
 
 /-- Inductive step of `multiStepKernel2D`. -/
 @[simp] theorem multiStepKernel2D_succ (v : VelocityField 2) (σ dt : ℝ) (τ : UnitAddCircle)
     (k : ℕ) :
     multiStepKernel2D v σ dt τ (k + 1) =
       stepKernel2D v σ dt (τ + ((k : ℝ) * dt : UnitAddCircle)) ∘ₖ
-        multiStepKernel2D v σ dt τ k := by
-  rfl
+        multiStepKernel2D v σ dt τ k :=
+  by rfl
 
 /-- Every `multiStepKernel2D` is a Markov kernel. -/
 instance instIsMarkovKernelMultiStepKernel2D (v : VelocityField 2) (σ dt : ℝ) (τ : UnitAddCircle)
@@ -382,8 +375,7 @@ def periodKernel2D (v : VelocityField 2) (σ : ℝ) (N : ℕ) (τ : UnitAddCircl
 
 /-- Definitional unfolding of `periodKernel2D`. -/
 theorem periodKernel2D_def (v : VelocityField 2) (σ : ℝ) (N : ℕ) (τ : UnitAddCircle) :
-    periodKernel2D v σ N τ = multiStepKernel2D v σ (1 / (N : ℝ)) τ N := by
-  rfl
+    periodKernel2D v σ N τ = multiStepKernel2D v σ (1 / (N : ℝ)) τ N := by rfl
 
 /-- `periodKernel2D` is a Markov kernel. -/
 instance instIsMarkovKernelPeriodKernel2D (v : VelocityField 2) (σ : ℝ) (N : ℕ)
@@ -399,14 +391,12 @@ def flowOp2D (v : VelocityField 2) (σ dt : ℝ) (φ : SpaceTimeTorus 2 → ℝ)
 
 /-- Definitional unfolding of `flowOp2D`. -/
 theorem flowOp2D_def (v : VelocityField 2) (σ dt : ℝ) (φ : SpaceTimeTorus 2 → ℝ) :
-    flowOp2D v σ dt φ = fun p ↦ ∫ q, φ q ∂spaceTimeStepKernel2D v σ dt p := by
-  rfl
+    flowOp2D v σ dt φ = fun p ↦ ∫ q, φ q ∂spaceTimeStepKernel2D v σ dt p := by rfl
 
 /-- Pointwise evaluation of `flowOp2D`. -/
 @[simp] theorem flowOp2D_apply (v : VelocityField 2) (σ dt : ℝ) (φ : SpaceTimeTorus 2 → ℝ)
     (p : SpaceTimeTorus 2) :
-    flowOp2D v σ dt φ p = ∫ q, φ q ∂spaceTimeStepKernel2D v σ dt p := by
-  rfl
+    flowOp2D v σ dt φ p = ∫ q, φ q ∂spaceTimeStepKernel2D v σ dt p := by rfl
 
 /-- One-step space-time flow expressed as spatial integration against `stepKernel2D`. -/
 theorem flowOp2D_eq_integral_stepKernel2D (v : VelocityField 2) (σ dt : ℝ)
@@ -429,14 +419,12 @@ def periodOp2D (v : VelocityField 2) (σ : ℝ) (N : ℕ) (τ : UnitAddCircle)
 /-- Definitional unfolding of `periodOp2D`. -/
 theorem periodOp2D_def (v : VelocityField 2) (σ : ℝ) (N : ℕ) (τ : UnitAddCircle)
     (ψ : UnitAddTorus (Fin 2) → ℝ) :
-    periodOp2D v σ N τ ψ = fun x ↦ ∫ y, ψ y ∂periodKernel2D v σ N τ x := by
-  rfl
+    periodOp2D v σ N τ ψ = fun x ↦ ∫ y, ψ y ∂periodKernel2D v σ N τ x := by rfl
 
 /-- Pointwise evaluation of `periodOp2D`. -/
 @[simp] theorem periodOp2D_apply (v : VelocityField 2) (σ : ℝ) (N : ℕ) (τ : UnitAddCircle)
     (ψ : UnitAddTorus (Fin 2) → ℝ) (x : UnitAddTorus (Fin 2)) :
-    periodOp2D v σ N τ ψ x = ∫ y, ψ y ∂periodKernel2D v σ N τ x := by
-  rfl
+    periodOp2D v σ N τ ψ x = ∫ y, ψ y ∂periodKernel2D v σ N τ x := by rfl
 
 /-- Iterating `flowOp2D` $k$ times integrates against `multiStepKernel2D`. -/
 theorem flowOp2D_iterate_eq_multiStepKernel2D (v : VelocityField 2) (σ dt : ℝ)

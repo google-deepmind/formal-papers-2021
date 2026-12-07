@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2107.01352"
     source_category: "arxiv"
     arxiv: "2107.01352"
+    arxiv_version: "v3"
     submitted_date: "2021-07-03"
     updated_date: "2022-02-01"
     doi: "10.1103/PhysRevE.105.034136"
@@ -50,9 +51,9 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 

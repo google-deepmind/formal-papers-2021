@@ -52,7 +52,7 @@ geometric foundation for the formalization of Ghosh--Rela (`arXiv:2112.05494v1`)
     $i = j + r - 2m$, and reverse-counting bound $k^m$.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2112_05494
 
@@ -71,14 +71,17 @@ abbrev karyRoot (k : ℕ) : KaryTreeVertex k := SphericallySymmetricVertex.root 
 abbrev karyTree (k : ℕ) : SimpleGraph (KaryTreeVertex k) := homogeneousTree k
 
 /-- The $j$-th level $\mathcal{T}_j$ of vertices at graph distance $j$ from the root. -/
+@[expose]
 def karyLevel (k j : ℕ) : Set (KaryTreeVertex k) :=
   {x : KaryTreeVertex k | x.1.length = j}
 
 /-- The metric sphere $S(x, r) = \{y \in \mathcal{T}^k : d(x, y) = r\}$. -/
+@[expose]
 def karySphere (k : ℕ) (x : KaryTreeVertex k) (r : ℕ) : Set (KaryTreeVertex k) :=
   (karyTree k).metricSphere x r
 
 /-- The closed metric ball $B(x, r) = \{y \in \mathcal{T}^k : d(x, y) \le r\}$. -/
+@[expose]
 def karyBall (k : ℕ) (x : KaryTreeVertex k) (r : ℕ) : Set (KaryTreeVertex k) :=
   (karyTree k).metricBall x r
 
@@ -165,6 +168,7 @@ lemma dist_root_eq_length (k : ℕ) (x : KaryTreeVertex k) :
 /-! ### 2. Prefix Characterization of Tree Ancestors and Confluents -/
 
 /-- A prefix of a vertex's coordinate list yields a valid vertex of `KaryTreeVertex k`. -/
+@[expose]
 def takePrefix {k : ℕ} (x : KaryTreeVertex k) (n : ℕ) : KaryTreeVertex k :=
   ⟨x.1.take n, fun i hi ↦ by
     have hil : i < x.1.length := by simp only [List.length_take] at hi; omega
@@ -278,14 +282,12 @@ lemma eq_takePrefix_of_isAncestor {k : ℕ} {u x : KaryTreeVertex k}
 
 /-- Exact level-distance characterization: for `x ∈ karyLevel k j` and
 `y ∈ karyLevel k i`, `(karyTree k).dist x y = r` if and only if there exists `m ≤ r` with `m ≤ j`,
-`i + 2 * m = j + r`, and the confluent `c` of `x` and `y` satisfies `c = takePrefix x (j - m)`
-with `(karyTree k).dist x y = r`. -/
+`i + 2 * m = j + r`, and the confluent `c` of `x` and `y` satisfies `c = takePrefix x (j - m)`. -/
 lemma dist_eq_iff_exists_confluent_depth {k i j r : ℕ} {x y : KaryTreeVertex k}
     (hx : x ∈ karyLevel k j) (hy : y ∈ karyLevel k i) :
     (karyTree k).dist x y = r ↔
       ∃ m ≤ r, m ≤ j ∧ i + 2 * m = j + r ∧
-        (isTree_homogeneousTree k).confluent (karyRoot k) x y = takePrefix x (j - m) ∧
-        (karyTree k).dist x y = r := by
+        (isTree_homogeneousTree k).confluent (karyRoot k) x y = takePrefix x (j - m) := by
   constructor
   · intro hdist
     let c := (isTree_homogeneousTree k).confluent (karyRoot k) x y
@@ -304,13 +306,23 @@ lemma dist_eq_iff_exists_confluent_depth {k i j r : ℕ} {x y : KaryTreeVertex k
     have hlen_y : (karyTree k).dist (karyRoot k) y = i := by
       rw [dist_root_eq_length]; exact mem_karyLevel_iff.mp hy
     simp only [karyTree] at *
-    refine ⟨(homogeneousTree k).dist c x, by omega, by omega, by omega, ?_, hdist⟩
+    refine ⟨(homogeneousTree k).dist c x, by omega, by omega, by omega, ?_⟩
     have hc_eq := eq_takePrefix_of_isAncestor hcx
     have hclen : c.1.length = j - (homogeneousTree k).dist c x := by
       rw [← dist_root_eq_length]; simp only [karyTree] at *; omega
     rwa [hclen] at hc_eq
-  · rintro ⟨_, _, _, _, _, hdist⟩
-    exact hdist
+  · rintro ⟨m, hmr, hmj, hm_eq, hc_eq⟩
+    have hconfl := (isTree_homogeneousTree k).dist_add_two_mul_dist_confluent (karyRoot k) x y
+    have hlen_x : (karyTree k).dist (karyRoot k) x = j := by
+      rw [dist_root_eq_length]; exact mem_karyLevel_iff.mp hx
+    have hlen_y : (karyTree k).dist (karyRoot k) y = i := by
+      rw [dist_root_eq_length]; exact mem_karyLevel_iff.mp hy
+    have hlen_c : (karyTree k).dist (karyRoot k)
+        ((isTree_homogeneousTree k).confluent (karyRoot k) x y) = j - m := by
+      rw [dist_root_eq_length, hc_eq,
+        takePrefix_length_eq _ (by rw [mem_karyLevel_iff.mp hx]; omega)]
+    simp only [karyTree] at hlen_x hlen_y hlen_c ⊢
+    omega
 
 /-- For `x ∈ karyLevel k j` and `y ∈ karyLevel k i` with `y ∈ karySphere k x r` and
 `i + 2 * m = j + r`, `y` shares the prefix `takePrefix x (j - m)` and has `m ≤ min r j`. -/
@@ -320,7 +332,7 @@ lemma confluent_of_mem_karyLevel_mem_karySphere {k i j r m : ℕ} {x y : KaryTre
     m ≤ r ∧ m ≤ j ∧
       (isTree_homogeneousTree k).confluent (karyRoot k) x y = takePrefix x (j - m) ∧
       takePrefix x (j - m) = takePrefix y (j - m) := by
-  obtain ⟨m', hm'r, hm'j, hm'eq, hc_eq, -⟩ :=
+  obtain ⟨m', hm'r, hm'j, hm'eq, hc_eq⟩ :=
     (dist_eq_iff_exists_confluent_depth hx hy).mp (mem_karySphere_iff.mp hxy)
   have hmm' : m = m' := by omega
   subst hmm'
@@ -411,7 +423,7 @@ private lemma karySphere_subset_biUnion_level {k : ℕ} (x : KaryTreeVertex k) (
   intro y hy
   have hx : x ∈ karyLevel k x.1.length := rfl
   have hy_lvl : y ∈ karyLevel k y.1.length := rfl
-  obtain ⟨m, hmr, hmj, hmeq, -, -⟩ :=
+  obtain ⟨m, hmr, hmj, hmeq, -⟩ :=
     (dist_eq_iff_exists_confluent_depth hx hy_lvl).mp (mem_karySphere_iff.mp hy)
   refine Set.mem_iUnion₂.mpr ⟨m, Finset.mem_coe.mpr (Finset.mem_range.mpr (by omega)), ?_, hy⟩
   rw [mem_karyLevel_iff]

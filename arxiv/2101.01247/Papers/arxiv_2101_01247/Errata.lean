@@ -13,11 +13,11 @@ module
 public import Papers.arxiv_2101_01247.Defs
 
 /-!
-# Domain-Sharpness Counterexamples for `randUBV` Error Bounds (`arXiv:2101.01247v1`)
+# Domain-Sharpness Counterexamples for `randUBV` Error Bounds (`arXiv:2101.01247v2`)
 
 Explicit `2 × 2` real matrix counterexamples clarifying the domain hypotheses required by the
 Frobenius accuracy bound in Section 4.1 of Eric Hallman, *A Block Bidiagonalization Method for
-Fixed-Accuracy Low-Rank Matrix Approximation* (`arXiv:2101.01247v1`).
+Fixed-Accuracy Low-Rank Matrix Approximation* (`arXiv:2101.01247v2`).
 
 All three witnesses live on `Matrix (Fin 2) (Fin 2) ℝ` (`m = n = 2`) with nonzero `A`, block size
 `b = 1`, step `k = 1`, globally orthonormal right basis `(blockCols V).IsOrthonormalCols`, and the
@@ -54,7 +54,7 @@ replacing `‖B_k‖_F` and `‖U_{(k)} B_k‖_F` by `‖A‖_F` rather than `�
 
 ## Formalization notes
 
-In `arXiv:2101.01247v1`, Section 4.1 (Theorem 4.3, Eq. (4.6)),
+In `arXiv:2101.01247v2`, Section 4.1 (Theorem 4.3, Eq. (4.6)),
 the proof steps in Eq. (4.9) and the subsequent norm-substitution step (`main.tex`, lines 425 and
 439) bound `‖R_{k+1}‖_F ‖L_{k+1}‖_F`,
 `‖B_k‖_F^2`, and `‖U_{(k)} B_k‖_F` using `‖A‖_F` in place of `(‖A‖_F + δ √d) / √(1 - 2 ε_{k+1})`.

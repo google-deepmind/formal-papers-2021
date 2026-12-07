@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2102.01529"
     source_category: "arxiv"
     arxiv: "2102.01529"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     submitted_date: "2021-02-02"
     updated_date: "2021-09-12"
     doi: "10.4204/EPTCS.343.1"

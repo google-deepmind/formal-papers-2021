@@ -635,6 +635,66 @@ theorem mkImplicitReduction_spaceSize {nS nT : ℕ} (hnS : 0 < nS) (hnT : 0 < nT
     (mkImplicitReduction hnS hnT s t).spaceSize = 2 * (nS + nT) := by
   rfl
 
+/-- Edge-cost function induced by an `ImplicitReduction`. -/
+noncomputable def ImplicitReduction.cost {nS nT : ℕ} (red : ImplicitReduction nS nT) :
+    LeftV nS nT × RightV nS nT → ℝ
+  | (Sum.inl u, Sum.inl v) => dist (red.s u) (red.t v)
+  | (Sum.inr _, Sum.inr _) => 0
+  | (Sum.inl u, Sum.inr _) => red.e2Weight u
+  | (Sum.inr _, Sum.inl v) => red.e3Weight v
+
+/-- Abstract interface for a static planar nearest-neighbor data structure (Voronoi diagram +
+triangulation + Kirkpatrick's planar point location, `Kirkpatrick83`, `main.tex:485-486, 567`)
+over `k` planar points `pts : Fin k → Point2D` (`0 < k`). -/
+structure PlanarNN {k : ℕ} (hk : 0 < k) (pts : Fin k → Point2D) where
+  /-- Internal preprocessed point-location state. -/
+  State : Type
+  /-- Preprocessing/build operation returning `(state, buildCost)`. -/
+  build : State × ℕ
+  /-- Nearest-neighbor query returning `(idx, queryCost)`. -/
+  query : State → Point2D → Fin k × ℕ
+  /-- Every query returns a true nearest neighbor of `q` among `pts`. -/
+  query_spec : ∀ (q : Point2D) (j : Fin k),
+    dist q (pts (query build.1 q).1) ≤ dist q (pts j)
+
+theorem PlanarNN.dist_query_eq_nnIdxDist {k : ℕ} {hk : 0 < k} {pts : Fin k → Point2D}
+    (nn : PlanarNN hk pts) (q : Point2D) :
+    dist q (pts (nn.query nn.build.1 q).1) = nnIdxDist hk pts q :=
+  le_antisymm (nn.query_spec q (nearestIdx hk pts q))
+    (nnIdxDist_le_dist hk pts q (nn.query nn.build.1 q).1)
+
+/-- Cost-bound specification for `PlanarNN`: preprocessing costs at most `prepCost k` and each
+nearest-neighbor query costs at most `queryCost k`. -/
+def PlanarNN.HasCostBounds {k : ℕ} {hk : 0 < k} {pts : Fin k → Point2D}
+    (nn : PlanarNN hk pts) (prepCost queryCost : ℕ → ℕ) : Prop :=
+  nn.build.2 ≤ prepCost k ∧ ∀ q : Point2D, (nn.query nn.build.1 q).2 ≤ queryCost k
+
+theorem PlanarNN.HasCostBounds.build_le {k : ℕ} {hk : 0 < k} {pts : Fin k → Point2D}
+    {nn : PlanarNN hk pts} {prepCost queryCost : ℕ → ℕ}
+    (h : nn.HasCostBounds prepCost queryCost) : nn.build.2 ≤ prepCost k :=
+  h.1
+
+theorem PlanarNN.HasCostBounds.query_le {k : ℕ} {hk : 0 < k} {pts : Fin k → Point2D}
+    {nn : PlanarNN hk pts} {prepCost queryCost : ℕ → ℕ}
+    (h : nn.HasCostBounds prepCost queryCost) (q : Point2D) :
+    (nn.query nn.build.1 q).2 ≤ queryCost k :=
+  h.2 q
+
+/-- Canonical non-vacuity inhabitant of `PlanarNN` with `O(k log k)` build and `O(log k)`
+query cost bounds (`C = 1`). -/
+noncomputable def PlanarNN.canonical {k : ℕ} (hk : 0 < k) (pts : Fin k → Point2D) :
+    PlanarNN hk pts where
+  State := Unit
+  build := ((), k * (Nat.log 2 k + 1))
+  query _ q := (nearestIdx hk pts q, Nat.log 2 k + 1)
+  query_spec q j := by
+    simpa [nnIdxDist_eq_dist] using nnIdxDist_le_dist hk pts q j
+
+theorem PlanarNN.canonical_hasCostBounds {k : ℕ} (hk : 0 < k) (pts : Fin k → Point2D) :
+    (PlanarNN.canonical hk pts).HasCostBounds
+      (fun m => m * (Nat.log 2 m + 1)) (fun m => Nat.log 2 m + 1) :=
+  ⟨le_rfl, fun _ => le_rfl⟩
+
 /-- Total operation charge of two nearest-neighbor structures (one built on `T` of size `nT` and
 queried `nS` times, one built on `S` of size `nS` and queried `nT` times) plus `O(n)` assembly
 work (`main.tex:485-486, 567`). -/
@@ -645,6 +705,62 @@ theorem nnChargeTotal_eq (prepCost queryCost : ℕ → ℕ) (nS nT : ℕ) :
     nnChargeTotal prepCost queryCost nS nT =
       prepCost nT + nS * queryCost nT + prepCost nS + nT * queryCost nS + (nS + nT) := by
   rfl
+
+/-- Build the implicit reduction representation `I` (`main.tex:485-486`) by executing `nnT` and
+`nnS`, returning `(red, executedNNCost)`. -/
+noncomputable def mkImplicitReductionWithNN {nS nT : ℕ} {hnS : 0 < nS} {hnT : 0 < nT}
+    {s : Fin nS → Point2D} {t : Fin nT → Point2D}
+    (nnS : PlanarNN hnS s) (nnT : PlanarNN hnT t) : ImplicitReduction nS nT × ℕ :=
+  let bT := nnT.build
+  let bS := nnS.build
+  let qT := fun u : Fin nS => nnT.query bT.1 (s u)
+  let qS := fun v : Fin nT => nnS.query bS.1 (t v)
+  let red : ImplicitReduction nS nT :=
+    { s := s
+      t := t
+      e2Weight := fun u => dist (s u) (t (qT u).1)
+      e3Weight := fun v => dist (s (qS v).1) (t v) }
+  let cost := bT.2 + (∑ u : Fin nS, (qT u).2) + bS.2 + (∑ v : Fin nT, (qS v).2) + (nS + nT)
+  (red, cost)
+
+theorem mkImplicitReductionWithNN_fst {nS nT : ℕ} {hnS : 0 < nS} {hnT : 0 < nT}
+    {s : Fin nS → Point2D} {t : Fin nT → Point2D}
+    (nnS : PlanarNN hnS s) (nnT : PlanarNN hnT t) :
+    (mkImplicitReductionWithNN nnS nnT).1 = mkImplicitReduction hnS hnT s t := by
+  simp only [mkImplicitReductionWithNN, mkImplicitReduction]
+  congr 1
+  · funext u
+    exact nnT.dist_query_eq_nnIdxDist (s u)
+  · funext v
+    rw [dist_comm]
+    exact nnS.dist_query_eq_nnIdxDist (t v)
+
+theorem mkImplicitReductionWithNN_cost_eq {nS nT : ℕ} {hnS : 0 < nS} {hnT : 0 < nT}
+    {s : Fin nS → Point2D} {t : Fin nT → Point2D}
+    (nnS : PlanarNN hnS s) (nnT : PlanarNN hnT t) :
+    (mkImplicitReductionWithNN nnS nnT).1.cost = reductionCost hnS hnT s t := by
+  funext e
+  rcases e with ⟨u | v, v' | u'⟩ <;>
+    simp [ImplicitReduction.cost, mkImplicitReductionWithNN, reductionCost,
+      nnT.dist_query_eq_nnIdxDist, dist_comm, nnS.dist_query_eq_nnIdxDist]
+
+theorem mkImplicitReductionWithNN_snd_le {nS nT : ℕ} {hnS : 0 < nS} {hnT : 0 < nT}
+    {s : Fin nS → Point2D} {t : Fin nT → Point2D}
+    (nnS : PlanarNN hnS s) (nnT : PlanarNN hnT t)
+    {prepCost queryCost : ℕ → ℕ}
+    (hS : nnS.HasCostBounds prepCost queryCost)
+    (hT : nnT.HasCostBounds prepCost queryCost) :
+    (mkImplicitReductionWithNN nnS nnT).2 ≤ nnChargeTotal prepCost queryCost nS nT := by
+  have hsumT : ∑ u : Fin nS, (nnT.query nnT.build.1 (s u)).2 ≤ nS * queryCost nT := by
+    calc ∑ u : Fin nS, (nnT.query nnT.build.1 (s u)).2
+        ≤ ∑ _u : Fin nS, queryCost nT := Finset.sum_le_sum fun u _ => hT.2 (s u)
+      _ = nS * queryCost nT := by simp
+  have hsumS : ∑ v : Fin nT, (nnS.query nnS.build.1 (t v)).2 ≤ nT * queryCost nS := by
+    calc ∑ v : Fin nT, (nnS.query nnS.build.1 (t v)).2
+        ≤ ∑ _v : Fin nT, queryCost nS := Finset.sum_le_sum fun v _ => hS.2 (t v)
+      _ = nT * queryCost nS := by simp
+  dsimp only [mkImplicitReductionWithNN, nnChargeTotal]
+  linarith [hS.1, hT.1, hsumT, hsumS]
 
 end ReductionGraph
 

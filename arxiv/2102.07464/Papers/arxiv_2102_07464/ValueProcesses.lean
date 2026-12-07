@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Paul Dommel and Alois Pichler, "Foundations of Multistage Stochastic Programming",
-arXiv:2102.07464 (v1), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
+arXiv:2102.07464 (v2), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -19,7 +19,7 @@ This module proves the substitution theorems connecting the measurable intermedi
 functions `stageLittleV` and `stageBigV` with conditional essential infima when evaluated along
 measurable or nonanticipative control processes, together with the terminal boundary identity
 $v_T = v$ (Eq. (4.10)) from Section 4.3 of Paul Dommel and Alois Pichler,
-*Foundations of Multistage Stochastic Programming* (`arXiv:2102.07464v1`).
+*Foundations of Multistage Stochastic Programming* (`arXiv:2102.07464v2`).
 
 ## Main declarations
 
@@ -31,7 +31,7 @@ $v_T = v$ (Eq. (4.10)) from Section 4.3 of Paul Dommel and Alois Pichler,
 
 ## Source correspondence
 
-Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v1`,
+Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v2`,
 Sections 4.2–4.3):
 
 - Eq. (4.10): `stageLittleV_terminal`, `valueProcessLittle_terminal`.

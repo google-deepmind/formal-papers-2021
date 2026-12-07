@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sina Rezaei Aghdam, Ehsan Amid, Marija
    Furdek, Alexandre Graell i Amat, "Privacy-Preserving Wireless Federated Learning Exploiting
-   Inherent Hardware Impairments", arXiv:2102.10639 (v1), https://arxiv.org/abs/2102.10639.
+   Inherent Hardware Impairments", arXiv:2102.10639 (v2), https://arxiv.org/abs/2102.10639.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 # Gradient Recovery MSE and Peak-Power Characterization
 
 This module formalizes the first half of Section IV of Sina Rezaei Aghdam, Ehsan Amid, Marija
-Furdek, and Alexandre Graell i Amat (`arXiv:2102.10639v1`), deriving the server's gradient recovery
+Furdek, and Alexandre Graell i Amat (`arXiv:2102.10639v2`), deriving the server's gradient recovery
 MSE under channel-inversion alignment, the exact peak-power feasibility threshold, the
 unconstrained MSE-optimal aligned amplitude $\tilde{\lambda}^{(t)}$, and the distinction between
 heterogeneous and homogeneous hardware impairment levels.
@@ -51,7 +51,7 @@ heterogeneous and homogeneous hardware impairment levels.
 
 ## Source correspondence
 
-From `CAMAD_v1.tex` (`arXiv:2102.10639v1`, Section IV,
+From `CAMAD_v1.tex` (`arXiv:2102.10639v2`, Section IV,
 compiled Eqs. (25)–(26) and (28)–(31)):
 
 - Eqs. (25), (28)–(29) (`\label{eq:MSE}`, `\label{eq:no_bias}`, `\label{eq:MSE_nobias}`,

@@ -1,5 +1,7 @@
 # The Real Part of the Complementary Error Function (`arXiv:2101.07369`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free Lean 4 formalization of Yossi Lonke's preprint *The real part of the complementary error function*, proved entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) on top of `Mathlib`, `TauCeti`, and `PaperLib.Analysis.SpecialFunctions.ComplexErfc`.
 
 ## Formalization Notes
@@ -8,7 +10,7 @@ See [Formalization Notes](#formalization-notes) for a brief note on a minor proo
 
 ### Minor proof-text sign slip on $\mathrm{Re}(\mathrm{erf}(z))$ in $S$
 
-- **Location:** Proof of Proposition (`main.tex:70`, `arXiv:2101.07369`).
+- **Location:** Proof of Proposition (`main.tex:70`, `arXiv:2101.07369v1`).
 - **Source text:** To prove $\mathrm{Re}(\mathrm{erfc}(z)) \ge 1$ on $S$, the proof states: *"It clearly suffices to show that $\mathrm{erf}(z) = 1 - \mathrm{erfc}(z)$ has a non-negative real part in $S$."*
 - **Formalization note:** Since $\mathrm{erfc}(z) = 1 - \mathrm{erf}(z)$, the condition $\mathrm{Re}(\mathrm{erfc}(z)) \ge 1$ on $S$ is equivalent to $\mathrm{Re}(\mathrm{erf}(z)) \le 0$ ("non-positive", not "non-negative") on $S$. Indeed, at $z = -1 \in S$, $\mathrm{Re}(\mathrm{erf}(-1)) = -\mathrm{erf}(1) < 0$, formalized under standard Lean axioms in `Papers.arxiv_2101_07369.re_erf_neg_one_lt_zero`.
 - **Repair:** The intended sign $\mathrm{Re}(\mathrm{erf}(z)) \le 0$ on $S$ is formalized in `Papers.arxiv_2101_07369.re_erf_nonpos_of_mem_erfcNonnegReSector`. The source proof itself immediately applies oddness $\mathrm{erf}(-z) = -\mathrm{erf}(z)$ in line 75 to pass to the correct equivalent goal $\mathrm{Re}(\mathrm{erf}(z)) \ge 0$ on $T = -S$, so the Proposition and all subsequent arguments are unaffected.

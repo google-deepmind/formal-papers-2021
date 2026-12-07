@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bijan Bagchi, Achal Vinod, "Ermakov-Pinney
-   equation for time-varying mass systems", arXiv:2103.10662 (v1),
+   equation for time-varying mass systems", arXiv:2103.10662 (v3),
    https://arxiv.org/abs/2103.10662. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -32,7 +32,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Section 2: Constraining Equations for Time-Dependent Coefficients
 
 Formalization of Section 2 (Eqs. `(2.1)`–`(2.13)`) of Bijan Bagchi and Achal Vinod,
-*Ermakov-Pinney equation for time-varying mass systems*, `arXiv:2103.10662v1`, under standard Lean
+*Ermakov-Pinney equation for time-varying mass systems*, `arXiv:2103.10662v3`, under standard Lean
 axioms.
 
 ## Main declarations

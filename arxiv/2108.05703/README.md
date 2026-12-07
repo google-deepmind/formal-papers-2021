@@ -1,10 +1,12 @@
 # Group of Isometries of the Hilbert Ball Equipped with the Carathéodory Metric
 
-Lean 4 formalization of Mukund Madhav Mishra and Rachna Aggarwal, *"Group of isometries of the Hilbert ball equipped with the Carathéodory metric"*, `arXiv:2108.05703v1` (2021).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Mukund Madhav Mishra and Rachna Aggarwal, *"Group of isometries of the Hilbert ball equipped with the Carathéodory metric"*, `arXiv:2108.05703v2` (2021).
 
 ## Formalization Notes
 
-The notes below record mathematical discrepancies identified in the compiled LaTeX source (`main.tex`, `arXiv:2108.05703v1`) of Mukund Madhav Mishra and Rachna Aggarwal, *"Group of isometries of the Hilbert ball equipped with the Carathéodory metric"*, together with the compiling counterexamples and amended statements formalized in `Papers/arxiv_2108_05703/`.
+The notes below record mathematical discrepancies identified in the compiled LaTeX source (`main.tex`, `arXiv:2108.05703v2`) of Mukund Madhav Mishra and Rachna Aggarwal, *"Group of isometries of the Hilbert ball equipped with the Carathéodory metric"*, together with the compiling counterexamples and amended statements formalized in `Papers/arxiv_2108_05703/`.
 
 ### 1. Section 3, Proposition 3.5 (lines 237–263): Invariant vs. Reducing Subspace of `U`
 
@@ -42,14 +44,14 @@ The notes below record mathematical discrepancies identified in the compiled LaT
 - **Title**: *Group of isometries of the Hilbert ball equipped with the Caratheodory metric*
 - **Author(s)**: Mukund Madhav Mishra, Rachna Aggarwal
 - **Copyright**: Copyright © 2021 Mukund Madhav Mishra, Rachna Aggarwal (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.05703 (`arXiv:2108.05703v1`); arXiv math.MG (2021)
+- **Source**: https://arxiv.org/abs/2108.05703 (`arXiv:2108.05703v2`); arXiv math.MG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Verification Status
 
-Every definition, construction, lemma, proposition, theorem, and example across Sections 2–4 of `arXiv:2108.05703v1` is formalized in `namespace Papers.arxiv_2108_05703` with zero `sorry`s and verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Four mathematical discrepancies identified in `arXiv:2108.05703v1` are documented with verified counterexamples and sharp amended formulations in `## Formalization Notes`.
+Every definition, construction, lemma, proposition, theorem, and example across Sections 2–4 of `arXiv:2108.05703v2` is formalized in `namespace Papers.arxiv_2108_05703` with zero `sorry`s and verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Four mathematical discrepancies identified in `arXiv:2108.05703v2` are documented with verified counterexamples and sharp amended formulations in `## Formalization Notes`.
 
 ## Module Map
 
@@ -71,4 +73,4 @@ Paper-independent declarations on unitary equivalence of bounded operators and C
 
 ## Inner-Product Convention
 
-`arXiv:2108.05703v1` defines inner products $\langle x, y \rangle$ linear in the first argument $x$ and conjugate-linear in the second argument $y$, whereas Mathlib's `inner ℂ u v` (`⟪u, v⟫_ℂ`) is conjugate-linear in `u` and linear in `v`. Consequently, $\langle x, y \rangle_{\mathrm{paper}}$ corresponds to `inner ℂ y x` throughout the formalization.
+`arXiv:2108.05703v2` defines inner products $\langle x, y \rangle$ linear in the first argument $x$ and conjugate-linear in the second argument $y$, whereas Mathlib's `inner ℂ u v` (`⟪u, v⟫_ℂ`) is conjugate-linear in `u` and linear in `v`. Consequently, $\langle x, y \rangle_{\mathrm{paper}}$ corresponds to `inner ℂ y x` throughout the formalization.

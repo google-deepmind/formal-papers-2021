@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Carter, Charles Johnson, "The
-   Complexity of Checking Partial Total Positivity", arXiv:2103.08742 (v1),
+   Complexity of Checking Partial Total Positivity", arXiv:2103.08742 (v2),
    https://arxiv.org/abs/2103.08742. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ public import Papers.arxiv_2103_08742.PartialRatMatrix
 Combines `MinorVerifier` ($\mathrm{coNP}$ membership) and `CoNPHardness` (polynomial-time many-one
 reduction from **BALANCED BICLIQUE** and **3SAT**) to establish Theorem 1 and Corollary 1 in
 Section 3 of Daniel Carter and Charles Johnson, *The Complexity of Checking Partial Total
-Positivity* (`arXiv:2103.08742v1`), together with conditional intractability under `¬ PEqNP` and
+Positivity* (`arXiv:2103.08742v2`), together with conditional intractability under `¬ PEqNP` and
 explicit counterexample corollaries showing the necessity of signature computability, under standard
 Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amrita Ghosh, Barbara Niethammer, Juan J.
    L. Velazquez, "Revisiting Shikhmurzaev's approach to the contact line problem",
-   arXiv:2112.12406 (v1), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
+   arXiv:2112.12406 (v4), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -31,7 +31,7 @@ import Mathlib.Topology.Algebra.Order.Field
 # Thin-Film PDE Reduction, Contact-Point Boundary Conditions, and Small/Large-Slip Limits
 
 This module continues the formalization of the two-dimensional thin-film lubrication reduction
-from `Papers.arxiv-2112.12406.ThinFilmReduced` under standard Lean axioms.
+from `Papers.arxiv_2112_12406.ThinFilmReduced` under standard Lean axioms.
 
 Building on the vertical capillary pressure law $p(x, y, t) = -\partial_x^2 h(x, t)$, the
 Poiseuille--Marangoni velocity profile $u(x, y, t)$, the exact depth flux `thinFilmDepthFlux`,
@@ -47,7 +47,8 @@ we formalize:
    `IsSmallSlipContactBC`.
 3. The headline reduction theorem `reducedLubrication_to_smallSlipThinFilm` mapping solutions of
    `IsReducedLubricationFlow` to solutions of `IsSmallSlipThinFilmPDE` and
-   `IsSmallSlipContactBC`.
+   `IsSmallSlipContactBC`, deriving the endpoint interfacial velocities and contact-point speed
+   relations from $C^4/C^2$ regularity up to the contact points.
 4. Small-slip asymptotics ($\beta \to +\infty$) recovering the Marangoni-coupled no-slip thin-film
    flux and classical no-slip thin-film equation when $\partial_x \zeta_1 = 0$.
 5. Large-slip time and relaxation rescaling ($t = \beta \tilde{t}$, $\lambda_1 = \beta
@@ -86,12 +87,13 @@ we formalize:
 
 ## Source correspondence
 
-* Section 3.1.2, equations `(3.16)`--`(3.17)`:
+* Section 3.1.2 (`Revision_new.tex`), equations `(3.15)`--`(3.16)`:
   `IsSmallSlipThinFilmPDE`, `IsSmallSlipJetContactBC`, `IsSmallSlipContactBC`.
-* Section 3.1.2, equations `(3.20)`--`(3.21)` and contact-point speed formula:
-  `tripleJunction_jet_mass_balance_iff`, `tripleJunction_mass_balance_of_h_zero`,
-  `contactPoint_deriv_eq_of_jet`, `contactPoint_deriv_eq`,
-  `jet_contact_bc_of_mass_balance_and_speed`, `reducedLubrication_to_smallSlipThinFilm`.
+* Section 3.1.2 (`Revision_new.tex`), equations `(3.19)`--`(3.20)` and contact-point speed
+  formula (lines 1312--1315): `tripleJunction_jet_mass_balance_iff`,
+  `tripleJunction_mass_balance_of_h_zero`, `contactPoint_deriv_eq_of_jet`,
+  `contactPoint_deriv_eq`, `jet_contact_bc_of_mass_balance_and_speed`,
+  `reducedLubrication_to_smallSlipThinFilm`.
 * Section 3.1.2, Remark 1: `tendsto_thinFilmDepthFlux_atTop`,
   `tendsto_thinFilmDepthFlux_atTop_zero_marangoni`, `tendsto_smallSlipFilmResidual_atTop`,
   `noSlip_classical_thinFilm_of_zero_marangoni`.
@@ -381,6 +383,53 @@ theorem jet_contact_bc_of_mass_balance_and_speed {H3 ζ1x ζ2x a β d1 d2 q lam_
   rw [hsimp] at hmass
   rw [thinFilmC1_def, thinFilmC2_def]; linarith
 
+private lemma contDiffAt_deriv_succ_tf {n : ℕ} {f : ℝ → ℝ} {x : ℝ}
+    (hf : ContDiffAt ℝ (n + 1 : ℕ) f x) : ContDiffAt ℝ n (deriv f) x := by
+  have heq : deriv f = fun ξ ↦ fderiv ℝ f ξ (1 : ℝ) := by funext ξ; rfl
+  rw [heq]
+  exact (hf.fderiv_right (m := n) (by exact_mod_cast le_rfl)).clm_apply contDiffAt_const
+
+private lemma eq_of_continuousOn_Ioo_tf {a b : ℝ} {f g : ℝ → ℝ} (hab : a < b)
+    (hf : ContinuousOn f (Set.Icc a b)) (hg : ContinuousOn g (Set.Icc a b))
+    (heq : ∀ x ∈ Set.Ioo a b, f x = g x) : ∀ x ∈ Set.Icc a b, f x = g x := by
+  intro x hx
+  have hcl : x ∈ closure (Set.Ioo a b) := by rw [closure_Ioo hab.ne]; exact hx
+  have : Filter.NeBot (nhdsWithin x (Set.Ioo a b)) := mem_closure_iff_nhdsWithin_neBot.mp hcl
+  have ht1 : Filter.Tendsto f (nhdsWithin x (Set.Ioo a b)) (nhds (f x)) :=
+    (hf x hx).tendsto.mono_left (nhdsWithin_mono x Set.Ioo_subset_Icc_self)
+  have ht2 : Filter.Tendsto g (nhdsWithin x (Set.Ioo a b)) (nhds (g x)) :=
+    (hg x hx).tendsto.mono_left (nhdsWithin_mono x Set.Ioo_subset_Icc_self)
+  exact tendsto_nhds_unique (ht1.congr' (eventually_nhdsWithin_of_forall heq)) ht2
+
+private lemma hasFDerivAt_uncurry_of_differentiableAt_tf {h : ℝ → ℝ → ℝ} {x t : ℝ}
+    (hh : DifferentiableAt ℝ (Function.uncurry h) (x, t)) :
+    HasFDerivAt (Function.uncurry h)
+      (dx1 h x t • ContinuousLinearMap.fst ℝ ℝ ℝ +
+        dt1 h x t • ContinuousLinearMap.snd ℝ ℝ ℝ) (x, t) := by
+  let L := fderiv ℝ (Function.uncurry h) (x, t)
+  have hL : HasFDerivAt (Function.uncurry h) L (x, t) := hh.hasFDerivAt
+  have hx : dx1 h x t = L (1, 0) := by
+    have hc : HasDerivAt (fun x' : ℝ ↦ (x', t)) (1, 0) x :=
+      (hasDerivAt_id' x).prodMk (hasDerivAt_const x t)
+    rw [dx1_def]
+    exact (hL.comp_hasDerivAt x hc).deriv
+  have ht : dt1 h x t = L (0, 1) := by
+    have hc : HasDerivAt (fun t' : ℝ ↦ (x, t')) (0, 1) t :=
+      (hasDerivAt_const t x).prodMk (hasDerivAt_id' t)
+    rw [dt1_def]
+    exact (hL.comp_hasDerivAt t hc).deriv
+  have hL_eq : L = dx1 h x t • ContinuousLinearMap.fst ℝ ℝ ℝ +
+      dt1 h x t • ContinuousLinearMap.snd ℝ ℝ ℝ := by
+    apply ContinuousLinearMap.ext
+    intro p
+    have hp : p = p.1 • ((1 : ℝ), (0 : ℝ)) + p.2 • ((0 : ℝ), (1 : ℝ)) := by ext <;> simp
+    conv_lhs => rw [hp]
+    rw [L.map_add, L.map_smul, L.map_smul, ← hx, ← ht]
+    simp only [add_apply, smul_apply, smul_eq_mul]
+    change p.1 * dx1 h x t + p.2 * dt1 h x t = dx1 h x t * p.1 + dt1 h x t * p.2
+    ring
+  rwa [← hL_eq]
+
 /-- Headline reduction theorem: any sufficiently smooth solution of the reduced 2D lubrication
 equations `IsReducedLubricationFlow` on $(\Lambda_1(t), \Lambda_2(t))$ satisfies:
 1. vertical pressure constancy $p(x, y, t) = -\partial_x^2 h(x, t)$ and horizontal velocity
@@ -388,7 +437,8 @@ equations `IsReducedLubricationFlow` on $(\Lambda_1(t), \Lambda_2(t))$ satisfies
 2. the coupled small-slip thin-film interior PDE system `IsSmallSlipThinFilmPDE` on
    $(\Lambda_1(t), \Lambda_2(t))$, and
 3. the small-slip contact-point boundary conditions `IsSmallSlipContactBC` at both
-   $\Lambda_1(t)$ and $\Lambda_2(t)$ whenever the contact-point kinematic speed relations hold. -/
+   $\Lambda_1(t)$ and $\Lambda_2(t)$, deriving the endpoint interfacial velocities and kinematic
+   contact-point speeds by continuity from the interior PDE and $h(\Lambda_i(t'), t') = 0$. -/
 theorem reducedLubrication_to_smallSlipThinFilm
     {h : ℝ → ℝ → ℝ} {u v p : ℝ → ℝ → ℝ → ℝ} {us1 vs1 us2 vs2 ζ1 ζ2 : ℝ → ℝ → ℝ}
     {Λ1 Λ2 : ℝ → ℝ} {lam1 lam2 g d1 d2 a b m β ρ1e ρ2e q t : ℝ}
@@ -396,9 +446,14 @@ theorem reducedLubrication_to_smallSlipThinFilm
     (hlam2 : lam2 = g * lam1) (hq : q = ρ1e / ρ2e)
     (hflow : IsReducedLubricationFlow h u v p us1 vs1 us2 vs2 ζ1 ζ2 Λ1 Λ2
       lam1 lam2 d1 d2 a b m β ρ1e ρ2e t)
+    (hΛ_lt : Λ1 t < Λ2 t)
     (hh_pos : ∀ x ∈ Set.Ioo (Λ1 t) (Λ2 t), 0 < h x t)
-    (hh_cont : ∀ x ∈ Set.Ioo (Λ1 t) (Λ2 t), ContinuousAt (fun x' ↦ h x' t) x)
-    (hh_diff : ∀ x ∈ Set.Ioo (Λ1 t) (Λ2 t), DifferentiableAt ℝ (fun x' ↦ h x' t) x)
+    (hh_c4 : ∀ x ∈ Set.Icc (Λ1 t) (Λ2 t), ContDiffAt ℝ 4 (fun x' ↦ h x' t) x)
+    (hζ1_c2 : ∀ x ∈ Set.Icc (Λ1 t) (Λ2 t), ContDiffAt ℝ 2 (fun x' ↦ ζ1 x' t) x)
+    (hζ2_c2 : ∀ x ∈ Set.Icc (Λ1 t) (Λ2 t), ContDiffAt ℝ 2 (fun x' ↦ ζ2 x' t) x)
+    (hus1_cont : ContinuousOn (fun x' ↦ us1 x' t) (Set.Icc (Λ1 t) (Λ2 t)))
+    (hus2_cont : ContinuousOn (fun x' ↦ us2 x' t) (Set.Icc (Λ1 t) (Λ2 t)))
+    (hdt_cont : ContinuousOn (fun x' ↦ dt1 h x' t) (Set.Icc (Λ1 t) (Λ2 t)))
     (hp_diff : ∀ x ∈ Set.Ioo (Λ1 t) (Λ2 t), ∀ y ∈ Set.Icc 0 (h x t),
       DifferentiableAt ℝ (fun y' ↦ p x y' t) y)
     (hu_c1 : ∀ x ∈ Set.Ioo (Λ1 t) (Λ2 t), ∀ y ∈ Set.Icc 0 (h x t),
@@ -409,18 +464,12 @@ theorem reducedLubrication_to_smallSlipThinFilm
       ContinuousOn (fun y ↦ v x y t) (Set.Icc 0 (h x t)))
     (hv_diff : ∀ x ∈ Set.Ioo (Λ1 t) (Λ2 t), ∀ y ∈ Set.Ioo 0 (h x t),
       DifferentiableAt ℝ (fun y' ↦ v x y' t) y)
-    (hspeed1 : deriv Λ1 t = (1 / β) *
-      (h (Λ1 t) t * dx3 h (Λ1 t) t - dx1 ζ1 (Λ1 t) t - (a / 2) * dx1 ζ2 (Λ1 t) t))
-    (hspeed2 : deriv Λ2 t = (1 / β) *
-      (h (Λ2 t) t * dx3 h (Λ2 t) t - dx1 ζ1 (Λ2 t) t - (a / 2) * dx1 ζ2 (Λ2 t) t))
-    (hus1_bd1 : us1 (Λ1 t) t - poiseuilleMarangoniVel (h (Λ1 t) t) (dx3 h (Λ1 t) t)
-      (dx1 ζ1 (Λ1 t) t) (dx1 ζ2 (Λ1 t) t) a β (h (Λ1 t) t) = -d1 * dx1 ζ1 (Λ1 t) t)
-    (hus2_bd1 : us2 (Λ1 t) t = (1 / 2) * poiseuilleMarangoniVel (h (Λ1 t) t) (dx3 h (Λ1 t) t)
-      (dx1 ζ1 (Λ1 t) t) (dx1 ζ2 (Λ1 t) t) a β 0 - d2 * dx1 ζ2 (Λ1 t) t)
-    (hus1_bd2 : us1 (Λ2 t) t - poiseuilleMarangoniVel (h (Λ2 t) t) (dx3 h (Λ2 t) t)
-      (dx1 ζ1 (Λ2 t) t) (dx1 ζ2 (Λ2 t) t) a β (h (Λ2 t) t) = -d1 * dx1 ζ1 (Λ2 t) t)
-    (hus2_bd2 : us2 (Λ2 t) t = (1 / 2) * poiseuilleMarangoniVel (h (Λ2 t) t) (dx3 h (Λ2 t) t)
-      (dx1 ζ1 (Λ2 t) t) (dx1 ζ2 (Λ2 t) t) a β 0 - d2 * dx1 ζ2 (Λ2 t) t) :
+    (hhΛ1_zero : ∀ᶠ t' in nhds t, h (Λ1 t') t' = 0)
+    (hhΛ2_zero : ∀ᶠ t' in nhds t, h (Λ2 t') t' = 0)
+    (hh_st1 : DifferentiableAt ℝ (Function.uncurry h) (Λ1 t, t))
+    (hh_st2 : DifferentiableAt ℝ (Function.uncurry h) (Λ2 t, t))
+    (hΛ1_diff : DifferentiableAt ℝ Λ1 t) (hΛ2_diff : DifferentiableAt ℝ Λ2 t)
+    (hslope1 : dx1 h (Λ1 t) t ≠ 0) (hslope2 : dx1 h (Λ2 t) t ≠ 0) :
     (∀ x ∈ Set.Ioo (Λ1 t) (Λ2 t), ∀ y ∈ Set.Icc 0 (h x t),
       p x y t = -dx2 h x t ∧
       u x y t = poiseuilleMarangoniVel (h x t) (dx3 h x t) (dx1 ζ1 x t) (dx1 ζ2 x t) a β y) ∧
@@ -428,6 +477,10 @@ theorem reducedLubrication_to_smallSlipThinFilm
       IsSmallSlipThinFilmPDE h ζ1 ζ2 lam1 g a β d1 (thinFilmB1 a β d2) x t) ∧
     IsSmallSlipContactBC h ζ1 ζ2 a b m (thinFilmC1 β d1 q) (thinFilmC2 a β d2) (Λ1 t) t ∧
     IsSmallSlipContactBC h ζ1 ζ2 a b m (thinFilmC1 β d1 q) (thinFilmC2 a β d2) (Λ2 t) t := by
+  have hh_cont : ∀ x ∈ Set.Ioo (Λ1 t) (Λ2 t), ContinuousAt (fun x' ↦ h x' t) x := fun x hx ↦
+    (hh_c4 x (Set.Ioo_subset_Icc_self hx)).continuousAt
+  have hh_diff : ∀ x ∈ Set.Ioo (Λ1 t) (Λ2 t), DifferentiableAt ℝ (fun x' ↦ h x' t) x := fun x hx ↦
+    (hh_c4 x (Set.Ioo_subset_Icc_self hx)).differentiableAt (by norm_num)
   rw [IsReducedLubricationFlow_def] at hflow
   rcases hflow with ⟨hbulk, hfree, hsolid, htj1, htj2, hh1, hh2⟩
   have hp_const : ∀ x ∈ Set.Ioo (Λ1 t) (Λ2 t), ∀ y ∈ Set.Icc 0 (h x t),
@@ -495,8 +548,9 @@ theorem reducedLubrication_to_smallSlipThinFilm
       (fun y' hy' ↦ (hU y' hy').continuousAt.continuousWithinAt) hU'_cont
       (fun y' hy' ↦ hU y' (Set.Ioo_subset_Icc_self hy')) hU'_open
       hfx.2.2.2.2.1 hbot' y hy
-  refine ⟨fun x hx y hy ↦ ⟨hp_const x hx y hy, hu_eq x hx y hy⟩, ?_, ?_, ?_⟩
-  · intro x hx
+  have hpde : ∀ x ∈ Set.Ioo (Λ1 t) (Λ2 t),
+      IsSmallSlipThinFilmPDE h ζ1 ζ2 lam1 g a β d1 (thinFilmB1 a β d2) x t := by
+    intro x hx
     have hhle : 0 ≤ h x t := le_of_lt (hh_pos x hx)
     have hIoo : Set.Ioo (Λ1 t) (Λ2 t) ∈ nhds x := Ioo_mem_nhds hx.1 hx.2
     have hfx := hfree x hx
@@ -532,6 +586,110 @@ theorem reducedLubrication_to_smallSlipThinFilm
       have hus2_x' := hsx'.2.2.2.2
       rwa [hu_eq x' hx' 0 ⟨le_rfl, le_of_lt (hh_pos x' hx')⟩] at hus2_x')
     exact ⟨hpde1, hpde2, hpde3⟩
+  have h_c1 : ∀ x ∈ Set.Icc (Λ1 t) (Λ2 t), ContDiffAt ℝ 1 (fun x' ↦ h x' t) x := fun x hx ↦
+    (hh_c4 x hx).of_le (by norm_num)
+  have hdx3_c1 : ∀ x ∈ Set.Icc (Λ1 t) (Λ2 t), ContDiffAt ℝ 1 (fun x' ↦ dx3 h x' t) x := by
+    intro x hx
+    have heq : (fun x' ↦ dx3 h x' t) = deriv (deriv (deriv fun x' ↦ h x' t)) :=
+      funext fun x' ↦ dx3_def h x' t
+    rw [heq]
+    have h1 := contDiffAt_deriv_succ_tf (n := 3) (hh_c4 x hx)
+    have h2 := contDiffAt_deriv_succ_tf (n := 2) h1
+    exact contDiffAt_deriv_succ_tf (n := 1) h2
+  have hζ1x_c1 : ∀ x ∈ Set.Icc (Λ1 t) (Λ2 t), ContDiffAt ℝ 1 (fun x' ↦ dx1 ζ1 x' t) x := by
+    intro x hx
+    have heq : (fun x' ↦ dx1 ζ1 x' t) = deriv fun x' ↦ ζ1 x' t :=
+      funext fun x' ↦ dx1_def ζ1 x' t
+    rw [heq]
+    exact contDiffAt_deriv_succ_tf (n := 1) (hζ1_c2 x hx)
+  have hζ2x_c1 : ∀ x ∈ Set.Icc (Λ1 t) (Λ2 t), ContDiffAt ℝ 1 (fun x' ↦ dx1 ζ2 x' t) x := by
+    intro x hx
+    have heq : (fun x' ↦ dx1 ζ2 x' t) = deriv fun x' ↦ ζ2 x' t :=
+      funext fun x' ↦ dx1_def ζ2 x' t
+    rw [heq]
+    exact contDiffAt_deriv_succ_tf (n := 1) (hζ2_c2 x hx)
+  let G : ℝ → ℝ := fun x' ↦ (h x' t / 3 + 1 / β) * h x' t * dx3 h x' t -
+    (1 / 2) * dx1 ζ1 x' t * h x' t - (1 / β) * (dx1 ζ1 x' t + (a / 2) * dx1 ζ2 x' t)
+  have hG_c1 : ∀ x ∈ Set.Icc (Λ1 t) (Λ2 t), ContDiffAt ℝ 1 G x := by
+    intro x hx
+    have hc_h := h_c1 x hx; have hc_h3 := hdx3_c1 x hx
+    have hc_z1 := hζ1x_c1 x hx; have hc_z2 := hζ2x_c1 x hx
+    exact (((((hc_h.div_const 3).add contDiffAt_const).mul hc_h).mul hc_h3).sub
+      ((contDiffAt_const.mul hc_z1).mul hc_h)).sub
+      (contDiffAt_const.mul (hc_z1.add (contDiffAt_const.mul hc_z2)))
+  let F : ℝ → ℝ := fun x' ↦
+    thinFilmDepthFlux (h x' t) (dx3 h x' t) (dx1 ζ1 x' t) (dx1 ζ2 x' t) a β
+  have hF_eq : F = fun x' ↦ h x' t * G x' := by
+    ext x'; dsimp only [F, G]; rw [thinFilmDepthFlux_def]; ring
+  have hderivF_cont : ContinuousOn (deriv F) (Set.Icc (Λ1 t) (Λ2 t)) := fun x hx ↦ by
+    have hF_c1 : ContDiffAt ℝ 1 F x := by
+      rw [hF_eq]; exact (h_c1 x hx).mul (hG_c1 x hx)
+    exact (contDiffAt_deriv_succ_tf (n := 0) hF_c1).continuousAt.continuousWithinAt
+  have hdt_Icc : ∀ x ∈ Set.Icc (Λ1 t) (Λ2 t), dt1 h x t = -deriv F x :=
+    eq_of_continuousOn_Ioo_tf hΛ_lt hdt_cont hderivF_cont.neg fun x hx ↦ by
+      linarith [(hpde x hx).1]
+  have hspeed_at : ∀ (Λ : ℝ → ℝ), Λ t ∈ Set.Icc (Λ1 t) (Λ2 t) → h (Λ t) t = 0 →
+      (∀ᶠ t' in nhds t, h (Λ t') t' = 0) →
+      DifferentiableAt ℝ (Function.uncurry h) (Λ t, t) →
+      DifferentiableAt ℝ Λ t → dx1 h (Λ t) t ≠ 0 →
+      deriv Λ t = (1 / β) *
+        (h (Λ t) t * dx3 h (Λ t) t - dx1 ζ1 (Λ t) t - (a / 2) * dx1 ζ2 (Λ t) t) := by
+    intro Λ hΛ_mem hhΛ_zero hhΛ_ev hh_st hΛ_diff hslope
+    have hd_h : DifferentiableAt ℝ (fun x' ↦ h x' t) (Λ t) :=
+      (h_c1 (Λ t) hΛ_mem).differentiableAt one_ne_zero
+    have hd_G : DifferentiableAt ℝ G (Λ t) := (hG_c1 (Λ t) hΛ_mem).differentiableAt one_ne_zero
+    have hderivF : deriv F (Λ t) = dx1 h (Λ t) t * G (Λ t) + h (Λ t) t * deriv G (Λ t) := by
+      rw [hF_eq, deriv_fun_mul hd_h hd_G, dx1_def]
+    have hdt_eq : dt1 h (Λ t) t = -((1 / β) *
+        (h (Λ t) t * dx3 h (Λ t) t - dx1 ζ1 (Λ t) t - (a / 2) * dx1 ζ2 (Λ t) t) *
+        dx1 h (Λ t) t) := by
+      rw [hdt_Icc (Λ t) hΛ_mem, hderivF, hhΛ_zero]
+      dsimp only [G]; rw [hhΛ_zero]; ring
+    exact contactPoint_deriv_eq hhΛ_ev (hasFDerivAt_uncurry_of_differentiableAt_tf hh_st)
+      hΛ_diff hslope hdt_eq
+  have hspeed1 :=
+    hspeed_at Λ1 (Set.left_mem_Icc.mpr hΛ_lt.le) hh1 hhΛ1_zero hh_st1 hΛ1_diff hslope1
+  have hspeed2 :=
+    hspeed_at Λ2 (Set.right_mem_Icc.mpr hΛ_lt.le) hh2 hhΛ2_zero hh_st2 hΛ2_diff hslope2
+  have hus1_Icc : ∀ x ∈ Set.Icc (Λ1 t) (Λ2 t),
+      us1 x t = poiseuilleMarangoniVel (h x t) (dx3 h x t) (dx1 ζ1 x t) (dx1 ζ2 x t) a β (h x t) -
+        d1 * dx1 ζ1 x t := by
+    refine eq_of_continuousOn_Ioo_tf hΛ_lt hus1_cont ?_ fun x hx ↦ ?_
+    · intro x hx
+      have hc_h := (h_c1 x hx).continuousAt; have hc_h3 := (hdx3_c1 x hx).continuousAt
+      have hc_z1 := (hζ1x_c1 x hx).continuousAt; have hc_z2 := (hζ2x_c1 x hx).continuousAt
+      simp only [poiseuilleMarangoniVel_def]
+      exact (((((((continuousAt_const.mul hc_h3).mul ((continuousAt_const.mul hc_h).sub hc_h)).mul
+        hc_h).sub (hc_z1.mul hc_h)).sub (continuousAt_const.mul
+        ((hc_z1.sub (hc_h.mul hc_h3)).add (continuousAt_const.mul hc_z2))))).sub
+        (continuousAt_const.mul hc_z1)).continuousWithinAt
+    · have hfx := hfree x hx; rw [IsReducedFreeSurfaceBC_def] at hfx
+      rw [← hu_eq x hx (h x t) ⟨le_of_lt (hh_pos x hx), le_rfl⟩]; linarith [hfx.2.2.2.2.2]
+  have hus2_Icc : ∀ x ∈ Set.Icc (Λ1 t) (Λ2 t),
+      us2 x t = (1 / 2) *
+        poiseuilleMarangoniVel (h x t) (dx3 h x t) (dx1 ζ1 x t) (dx1 ζ2 x t) a β 0 -
+        d2 * dx1 ζ2 x t := by
+    refine eq_of_continuousOn_Ioo_tf hΛ_lt hus2_cont ?_ fun x hx ↦ ?_
+    · intro x hx
+      have hc_h := (h_c1 x hx).continuousAt; have hc_h3 := (hdx3_c1 x hx).continuousAt
+      have hc_z1 := (hζ1x_c1 x hx).continuousAt; have hc_z2 := (hζ2x_c1 x hx).continuousAt
+      simp only [poiseuilleMarangoniVel_def]
+      exact ((continuousAt_const.mul ((((continuousAt_const.mul hc_h3).mul
+        ((continuousAt_const.mul hc_h).sub continuousAt_const)).mul continuousAt_const).sub
+        (hc_z1.mul continuousAt_const) |>.sub (continuousAt_const.mul
+        ((hc_z1.sub (hc_h.mul hc_h3)).add (continuousAt_const.mul hc_z2))))).sub
+        (continuousAt_const.mul hc_z2)).continuousWithinAt
+    · have hsx := hsolid x hx; rw [IsReducedSolidSurfaceBC_def] at hsx
+      rw [← hu_eq x hx 0 ⟨le_rfl, le_of_lt (hh_pos x hx)⟩]; exact hsx.2.2.2.2
+  have hus1_bd1 : us1 (Λ1 t) t - poiseuilleMarangoniVel (h (Λ1 t) t) (dx3 h (Λ1 t) t)
+      (dx1 ζ1 (Λ1 t) t) (dx1 ζ2 (Λ1 t) t) a β (h (Λ1 t) t) = -d1 * dx1 ζ1 (Λ1 t) t := by
+    linarith [hus1_Icc (Λ1 t) (Set.left_mem_Icc.mpr hΛ_lt.le)]
+  have hus2_bd1 := hus2_Icc (Λ1 t) (Set.left_mem_Icc.mpr hΛ_lt.le)
+  have hus1_bd2 : us1 (Λ2 t) t - poiseuilleMarangoniVel (h (Λ2 t) t) (dx3 h (Λ2 t) t)
+      (dx1 ζ1 (Λ2 t) t) (dx1 ζ2 (Λ2 t) t) a β (h (Λ2 t) t) = -d1 * dx1 ζ1 (Λ2 t) t := by
+    linarith [hus1_Icc (Λ2 t) (Set.right_mem_Icc.mpr hΛ_lt.le)]
+  have hus2_bd2 := hus2_Icc (Λ2 t) (Set.right_mem_Icc.mpr hΛ_lt.le)
+  refine ⟨fun x hx y hy ↦ ⟨hp_const x hx y hy, hu_eq x hx y hy⟩, hpde, ?_, ?_⟩
   · have hj := jet_contact_bc_of_mass_balance_and_speed
       (tripleJunction_mass_balance_of_h_zero hρ2e hβ hq hh1 htj1 hus1_bd1 hus2_bd1) hspeed1 hβ
     rw [IsReducedTripleJunctionBC_def] at htj1
@@ -853,6 +1011,7 @@ and large-slip contact-point boundary conditions simultaneously. -/
 theorem exists_nonvacuous_curved_droplet_contactBC :
     ∃ (h ζ1 ζ2 : ℝ → ℝ → ℝ) (Λ1 Λ2 : ℝ → ℝ) (a b m β d1 d2 q : ℝ),
       0 < a ∧ 0 < b ∧ 0 < m ∧ 0 < β ∧ 0 < d1 ∧ 0 < d2 ∧ 0 < q ∧ q < 1 ∧
+      (∀ t : ℝ, Λ1 t < Λ2 t) ∧
       (∀ t : ℝ, ∀ x ∈ Set.Ioo (Λ1 t) (Λ2 t), 0 < h x t) ∧
       (∀ t : ℝ, dx1 h (Λ1 t) t ≠ 0 ∧ dx1 h (Λ2 t) t ≠ 0) ∧
       (∀ t : ℝ,
@@ -877,7 +1036,7 @@ theorem exists_nonvacuous_curved_droplet_contactBC :
     rw [hd2, deriv_const]
   have hζ1 : ∀ x t : ℝ, dx1 (fun _ _ ↦ (1 : ℝ)) x t = 0 := fun _ _ ↦ by rw [dx1_def, deriv_const]
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
-    by norm_num, by norm_num, ?_, ?_, ?_⟩
+    by norm_num, by norm_num, fun _ ↦ by norm_num, ?_, ?_, ?_⟩
   · intro t x ⟨hgt, hlt⟩; nlinarith
   · intro t; rw [hdx1, hdx1]; constructor <;> norm_num
   · intro t
@@ -898,7 +1057,9 @@ theorem exists_nonvacuous_reducedLubricationFlow :
       (us1 vs1 us2 vs2 ζ1 ζ2 : ℝ → ℝ → ℝ) (Λ1 Λ2 : ℝ → ℝ)
       (lam1 lam2 d1 d2 a b m β ρ1e ρ2e : ℝ),
       0 < lam1 ∧ 0 < lam2 ∧ 0 < d1 ∧ 0 < d2 ∧ 0 < a ∧ 0 < b ∧ 0 < m ∧ 0 < β ∧
-      0 < ρ1e ∧ 0 < ρ2e ∧
+      0 < ρ1e ∧ 0 < ρ2e ∧ (∀ t : ℝ, Λ1 t < Λ2 t) ∧
+      (∀ t : ℝ, ∀ x ∈ Set.Ioo (Λ1 t) (Λ2 t), 0 < h x t) ∧
+      (∀ t : ℝ, dx1 h (Λ1 t) t ≠ 0 ∧ dx1 h (Λ2 t) t ≠ 0) ∧
       (∀ t : ℝ, IsReducedLubricationFlow h u v p us1 vs1 us2 vs2 ζ1 ζ2 Λ1 Λ2
         lam1 lam2 d1 d2 a b m β ρ1e ρ2e t) := by
   refine ⟨fun x _ ↦ 1 - x ^ 2, fun _ _ _ ↦ 0, fun _ _ _ ↦ 0, fun _ _ _ ↦ 2,
@@ -917,17 +1078,19 @@ theorem exists_nonvacuous_reducedLubricationFlow :
     exact (by simpa using (hasDerivAt_id x).const_mul (-2) :
       HasDerivAt (fun x' : ℝ ↦ -2 * x') (-2) x).deriv
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
-    by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
-  intro t
-  rw [IsReducedLubricationFlow_def]
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro x _ y _; simp
-  · intro x _; simp
-  · intro x _; simp
-  · simp; norm_num
-  · simp; norm_num
-  · norm_num
-  · norm_num
+    by norm_num, by norm_num, by norm_num, by norm_num, fun _ ↦ by norm_num, ?_, ?_, ?_⟩
+  · intro t x ⟨hgt, hlt⟩; nlinarith
+  · intro t; rw [hdx1, hdx1]; constructor <;> norm_num
+  · intro t
+    rw [IsReducedLubricationFlow_def]
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    · intro x _ y _; simp
+    · intro x _; simp
+    · intro x _; simp
+    · simp; norm_num
+    · simp; norm_num
+    · norm_num
+    · norm_num
 
 end Papers.arxiv_2112_12406
 

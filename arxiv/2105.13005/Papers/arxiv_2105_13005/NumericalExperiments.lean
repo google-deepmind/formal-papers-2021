@@ -9,14 +9,14 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Papers.arxiv_2105_13005.ApDRAlgorithm
 
 /-!
-# Numerical Experiment Problem Geometry and Convergence Applicability (`arXiv:2105.13005v1`,
+# Numerical Experiment Problem Geometry and Convergence Applicability (`arXiv:2105.13005v2`,
   Section 5)
 
 Formalization of the convex feasibility geometries, quadratic operators, and convergence
 applicability claims in Section 5 (lines 357–686) of
 `main.tex` (R. Díaz Millán, O. P. Ferreira, and J. Ugon,
 *"Approximate Douglas-Rachford algorithm for two-sets convex feasibility problems"*,
-`arXiv:2105.13005v1`, dedicated under CC0 1.0) on `EuclideanSpace ℝ (Fin 2)`:
+`arXiv:2105.13005v2`, dedicated under CC0 1.0) on `EuclideanSpace ℝ (Fin 2)`:
 
 1. **Planar rotation and diagonal scaling matrices**:
    `Papers.arxiv_2105_13005.rotMat2D`, `Papers.arxiv_2105_13005.diagMat2D`, and
@@ -66,7 +66,7 @@ applicability claims in Section 5 (lines 357–686) of
 ## Source correspondence
 
 Read against Section 5 (lines 357–686) of
-`main.tex` (`arXiv:2105.13005v1`):
+`main.tex` (`arXiv:2105.13005v2`):
 
 - Matrices `R(θ)` and `D(α, β)` (line 364): `Papers.arxiv_2105_13005.rotMat2D`,
   `Papers.arxiv_2105_13005.diagMat2D`, `Papers.arxiv_2105_13005.rotatedDiagMat2D`,

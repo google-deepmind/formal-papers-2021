@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pedro F. da Silva Júnior, "On the
-   Integrability of Pfaffian Forms on ${\mathbb R}^{n}$", arXiv:2110.08337 (v1),
+   Integrability of Pfaffian Forms on ${\mathbb R}^{n}$", arXiv:2110.08337 (v3),
    https://arxiv.org/abs/2110.08337. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import Papers.arxiv_2110_08337.Caratheodory
 
 This module formalizes the geometric and measure-theoretic foundations of global almost-everywhere
 integrability for Pfaffian `1`-forms on open subsets of `EuclideanSpace ℝ (Fin n)` and completes
-Theorem 5 of `arXiv:2110.08337v1`, under standard Lean axioms:
+Theorem 5 of `arXiv:2110.08337v3`, under standard Lean axioms:
 
 1. **Surrounding-line geometry**: coordinate-update points on `surroundingLine p i` and proof that
    the union `⋃ i, surroundingLine p i` of all `n` coordinate lines through `p` is never a
@@ -74,12 +74,12 @@ Theorem 5 of `arXiv:2110.08337v1`, under standard Lean axioms:
 
 ## Source correspondence
 
-* `arXiv:2110.08337v1`, Definition 3.1 (`main.tex:514-518`):
+* `arXiv:2110.08337v3`, Definition 3.1 (`main.tex:514-518`):
   `updateCoord`, `iUnion_surroundingLine_not_mem_nhds`.
-* `arXiv:2110.08337v1`, Section 3, Equations (48)–(52) (`main.tex:531-565`):
+* `arXiv:2110.08337v3`, Section 3, Equations (48)–(52) (`main.tex:531-565`):
   `leaf_family_total_differential_eq`, `pfaffian_pullback_along_leaf_family_ae`,
   `oneForm_pullback_along_leaf_family_ae`.
-* `arXiv:2110.08337v1`, Theorem 5 (`main.tex:519-520`, global gluing & reductions)
+* `arXiv:2110.08337v3`, Theorem 5 (`main.tex:519-520`, global gluing & reductions)
   and Section 4 (`main.tex:565, 579`): `isGloballyIntegrableAEOn_of_isLocallyIntegrableOn`,
   `IsGloballyIntegrableAEOn.ae_eq_smul_differentialOneForm`,
   `hasAmbientCaratheodoryInaccessibilityOn_of_surroundingLine`,
@@ -560,7 +560,7 @@ theorem isLocallyIntegrableOn_of_surroundingLine {n : ℕ}
   locallyIntegrableOn_of_hasAmbientCaratheodoryInaccessibilityOn hω hns
     (hasAmbientCaratheodoryInaccessibilityOn_of_surroundingLine hsurr)
 
-/-- **Theorem 5 (`arXiv:2110.08337v1`, Theorem 5 — Global almost-everywhere integrability from
+/-- **Theorem 5 (`arXiv:2110.08337v3`, Theorem 5 — Global almost-everywhere integrability from
 surrounding-line inaccessibility)**: if a smooth pointwise non-singular Pfaffian `1`-form `ω` on an
 open set `B ⊆ ℝⁿ` admits, at every `p ∈ B`, some free coordinate `x_i` whose surrounding line
 `surroundingLine p i` contains points arbitrarily close to `p` unreachable from `p` by Pfaff
@@ -575,7 +575,7 @@ theorem isGloballyIntegrableAEOn_of_surroundingLine {n : ℕ}
   isGloballyIntegrableAEOn_of_isLocallyIntegrableOn
     (isLocallyIntegrableOn_of_surroundingLine hω hns hsurr)
 
-/-- Neighborhood-curve variant of Theorem 5 (`arXiv:2110.08337v1`, Theorem 5): if in every open
+/-- Neighborhood-curve variant of Theorem 5 (`arXiv:2110.08337v3`, Theorem 5): if in every open
 neighborhood `M ⊆ B` of `p ∈ B` some surrounding coordinate line contains points arbitrarily close
 to `p` unreachable inside `M`, then `ω` is globally integrable almost everywhere on `B`. -/
 theorem isGloballyIntegrableAEOn_of_surroundingLine_local {n : ℕ}

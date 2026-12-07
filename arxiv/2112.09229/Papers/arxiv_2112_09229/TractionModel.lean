@@ -24,7 +24,7 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 Formalization of the quarter-car longitudinal braking dynamics, slip coordinate transformation,
 disturbance and friction assumptions, attacker *a priori* model, and brake actuator delay response
 from Mohammadi, Malik, and Abbaszadeh, *Generation of Wheel Lockup Attacks on Nonlinear Dynamics
-of Vehicle Traction* (`arXiv:2112.09229v1`, Sections 3–4).
+of Vehicle Traction* (`arXiv:2112.09229v2`, Sections 3–4).
 
 ## Main declarations
 
@@ -54,7 +54,7 @@ of Vehicle Traction* (`arXiv:2112.09229v1`, Sections 3–4).
 
 ## Source correspondence
 
-From `arXiv:2112.09229v1`:
+From `arXiv:2112.09229v2`:
 - `section/dynmodel.tex`:
   - `\eqref{eq:tractionDyn1}`: `QuarterCarParams`, `TractionState`, `speedDeriv`, `omegaDeriv`.
   - `\eqref{eq:slipDefn}`, `\eqref{eq:Db}`: `brakingDomainOmega`, `brakingDomain`,

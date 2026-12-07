@@ -40,15 +40,11 @@ maps, and $K$-minorants/$K$-majorants from Section 3, Section 3.1, and Section 4
 
 ## Source correspondence
 
-- `\label{sec:Kcvx}` (Section 3, lines 471–562 and 657–676 of `arXiv:2107.00117v1`):
-  `\label{d:Kconvexity-Kepigraph-K-closed}`,
-  `\label{l:inculsion-Kepigraphs}` (Lemma 9), `\label{lem:CC}` (Lemma 10),
-  `\label{prop:NecK}` (Proposition 11), Proposition 12, and
-  `\label{l:intersection-cone-K-convexity}` (Lemma 15).
-- `\label{sec:0cvx}` (Section 3.1, lines 699–791 of `arXiv:2107.00117v1`): `IsAffineOn`,
-  `\label{l:0-convexity-and-affine-functions}` (Lemma 17),
-  `\label{p:0-convexity-and-affine-functions}` (Proposition 18), and Corollary 19.
-- `\label{def:KMin}` (Section 4.2, Definition 39, lines 1283–1301 of `arXiv:2107.00117v1`):
+- Section 3 (lines 471–562 and 657–676 of `arXiv:2107.00117v1`):
+  Definition 8, Lemma 9, Lemma 10, Proposition 11, Proposition 12, and Lemma 15.
+- Section 3.1 (lines 699–791 of `arXiv:2107.00117v1`): `IsAffineOn`,
+  Lemma 17, Proposition 18, and Corollary 19.
+- Section 4.2 (Definition 39, lines 1283–1301 of `arXiv:2107.00117v1`):
   `IsKMajorantOn`, `IsKMinorantOn`, `IsKMinorant`.
 
 ## Formalization Notes

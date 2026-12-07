@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Keqin Liu, "Relaxed Indexability and Index
-   Policy for Partially Observable Restless Bandits", arXiv:2107.11939 (v1),
+   Policy for Partially Observable Restless Bandits", arXiv:2107.11939 (v4),
    https://arxiv.org/abs/2107.11939, DOI: https://doi.org/10.1287/mnsc.2022.02831. Original
    paper copyright (c) 2025 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -56,7 +56,7 @@ Proves Theorem 1 (`prop:indexability`) and Theorem 2 (`thm:indexableBeta`) of Li
   (`thm:indexableBeta`).
 
 ## Source correspondence
-- `Liu22ArXiv_v2.tex` (`arXiv:2107.11939v1`), Section 2.4
+- `Liu22ArXiv_v2.tex` (`arXiv:2107.11939v4`), Section 2.4
   (Theorems `prop:indexability` and `thm:indexableBeta`, eqs. `def:passiveTime`–`eq:diffIdx1`)
   and e-companion proofs (`proof:thmIdx`, `proof:thmIdxBeta`, eqs. `eq:compare6`–`eq:compare14`).
 

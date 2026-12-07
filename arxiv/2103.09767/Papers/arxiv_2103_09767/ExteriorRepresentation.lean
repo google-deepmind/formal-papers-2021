@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arkadiusz Jadczyk, "On the bundle of
-   Clifford algebras over the space of quadratic forms", arXiv:2103.09767 (v1),
+   Clifford algebras over the space of quadratic forms", arXiv:2103.09767 (v4),
    https://arxiv.org/abs/2103.09767, DOI: https://doi.org/10.1007/s00006-022-01251-x. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -20,7 +20,7 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Contraction
 
 This module formalizes Section 3.2.2 (`\label{sec:reps}`) and the signature-`(2,2)` reducibility
 result from the Introduction of Arkadiusz Jadczyk, *On the bundle of Clifford algebras over the
-space of quadratic forms* (`arXiv:2103.09767v1`, `main.tex`,
+space of quadratic forms* (`arXiv:2103.09767v4`, `main.tex`,
 lines 126–130 and 727–744), under standard Lean axioms:
 
 1. **Exterior algebra representations and equivalence (`\label{sec:reps}`, lines 727–744)**:

@@ -12,19 +12,18 @@ module
 public import Mathlib.Data.List.TFAE
 public import Papers.arxiv_2109_10136.LaurentRemainder
 public import Papers.arxiv_2109_10136.PropGene
-public import Papers.arxiv_2109_10136.SiegelLemma
 
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Order.Interval.Finset.Basic
+import Papers.arxiv_2109_10136.SiegelLemma
 
 /-!
 # Construction of the Non-Explicit Rational Function via Mixed Siegel's Lemma
 
-Formalization of Sections 3.1 and 3.5 (`\label{thsiegel}`, `\label{eqdefchi}`,
-`\label{subsecdio2}`, `\label{eqrnderiv}`, `\label{eqsyslin}`, lines 625–660 and 1055–1135) of
-Stéphane Fischler, *Linear independence of odd zeta values using Siegel's lemma*
-(`arXiv:2109.10136v3`, `siegel_arxiv_v3.tex`). All results in this module are proved under standard
-Lean axioms.
+Formalization of Sections 3.1 and 3.5 (Theorem 4 and the mixed Siegel's lemma construction,
+lines 625–660 and 1055–1135) of Stéphane Fischler, *Linear independence of odd zeta values using
+Siegel's lemma* (`arXiv:2109.10136v3`, `siegel_arxiv_v3.tex`). All results in this module are
+proved under standard Lean axioms.
 
 Given `a : ℕ` and `ω, Ω, r : ℚ` with `1 ≤ ω ≤ Ω < a` and `1 ≤ r`, we construct for every
 admissible `n : ℕ` (`r n, ω n, Ω n ∈ ℕ`) a nonzero integer table `c_{i, j}` via mixed Siegel's
@@ -40,9 +39,8 @@ equations via `P_{k, 1}(1) = R_n^{(k-1)}(1)` and bounding Laurent coefficients u
 - `Papers.arxiv_2109_10136.siegelCoeff`, `Papers.arxiv_2109_10136.theorem_four_siegel`.
 
 ## Source correspondence
-- `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Sections 3.1 and 3.5,
-  `\label{thsiegel}`, `\label{eqdefchi}`, `\label{eqrnderiv}`, `\label{eqsyslin}`,
-  `\label{eqet2}`, lines 625–660 and 1055–1135).
+- `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Sections 3.1 and 3.5, Theorem 4 and the
+  derivative/linear-system equations, lines 625–660 and 1055–1135).
 
 ## Formalization notes
 None.

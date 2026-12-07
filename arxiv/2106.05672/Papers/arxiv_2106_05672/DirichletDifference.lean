@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shuo Li, "Zeckendorf expansion, Dirichlet
-   series and infinite series involving the infinite Fibonacci word", arXiv:2106.05672 (v1),
+   series and infinite series involving the infinite Fibonacci word", arXiv:2106.05672 (v2),
    https://arxiv.org/abs/2106.05672. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import TauCeti.Analysis.Meromorphic.Order
 /-!
 # Parametric Difference Dirichlet Series `K_{a,b}^{(i)}(s)` (Proposition 7)
 
-This module proves Proposition 7 of `arXiv:2106.05672v1`: for real parameters `a, b` with `a ≠ 0`
+This module proves Proposition 7 of `arXiv:2106.05672v2`: for real parameters `a, b` with `a ≠ 0`
 and `|b| ≤ |a|`, and `i ∈ {0, 1, 2, 3}`, the parametric difference Dirichlet series
 `K_{a,b}^{(i)}(s) = ∑_{n ≥ 1, d(n) = i} ((a δ(n))^{-s} - (a δ(n) + b)^{-s})` (with
 `K_{a,b}^{(3)} = ∑_{i=0}^2 K_{a,b}^{(i)}`) converges absolutely and is analytic on

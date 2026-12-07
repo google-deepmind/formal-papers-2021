@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Đ. Khuê Lê-Huu, Karteek Alahari,
    "Regularized Frank-Wolfe for Dense CRFs: Generalizing Mean Field and Beyond",
-   arXiv:2110.14759 (v1), https://arxiv.org/abs/2110.14759. Original paper copyright (c) 2021
+   arXiv:2110.14759 (v2), https://arxiv.org/abs/2110.14759. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -20,7 +20,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 /-!
 # MAP LP Relaxation, Local Polytope, and Entropic Frank-Wolfe Special Cases
 
-Formalization of the MAP LP relaxation from Lê-Huu and Alahari (`arXiv:2110.14759v1`, Section 3.4,
+Formalization of the MAP LP relaxation from Lê-Huu and Alahari (`arXiv:2110.14759v2`, Section 3.4,
 Appendix A.2, and Appendix A.4 Table 4 Rows 8–11), including Meshi et al.'s local-consistency
 quadratic regularizer, Bethe and tree-reweighted (TRW) entropy approximations (both interior
 smoothness and boundary non-differentiability at discrete vertices of a connected 2-node, 1-edge
@@ -45,16 +45,16 @@ under standard Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2110.14759v1`, Section 3.4 (`sec:special-cases`) and Appendix A.2 (`eq:energy-xi-lp`,
+- `arXiv:2110.14759v2`, Section 3.4 (`sec:special-cases`) and Appendix A.2 (`eq:energy-xi-lp`,
   `eq:set-X-lp`, `eq:map-LP`): MAP LP relaxation, local polytope, Meshi et al. local-consistency
   quadratic regularizer, Bethe and TRW entropic regularizations, and Tang et al. `ρ`-reweighted
   quadratically smoothed entropy.
-- `arXiv:2110.14759v1`, Appendix A.4 (`tab:summary-special-cases`, Table 4, Rows 8–11): summary
+- `arXiv:2110.14759v2`, Appendix A.4 (`tab:summary-special-cases`, Table 4, Rows 8–11): summary
   special-case composite splittings on the local polytope.
 
 ## Formalization notes
 
-- In `arXiv:2110.14759v1`, Appendix A.2 and Appendix A.4 (Table 4, Rows 9–10) list Bethe and TRW
+- In `arXiv:2110.14759v2`, Appendix A.2 and Appendix A.4 (Table 4, Rows 9–10) list Bethe and TRW
   LP Frank-Wolfe as special cases on `X_LP`, whereas `t * log t` has infinite one-sided slope at
   `0⁺` so `E_LP ± H̃` fails Fréchet differentiability at discrete vertices of `localPolytope`
   (`not_hasFDerivAt_lpTRW_at_discreteVertex`, `not_isGFWAssumptions_lpTRW_on_localPolytope`,

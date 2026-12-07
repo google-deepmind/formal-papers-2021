@@ -16,7 +16,7 @@ public import Papers.arxiv_2106_00902.SublinearSpace
 # Smooth-Ramp Truncation Cutoff `ψₙ` (`Proposition 4.5`)
 
 This module formalizes the smooth-ramp truncation cutoff $\psi_n \in C_{b,\mathrm{Lip}}(\mathbb{R})$
-defined in Section 4 (`\label{cvp}`, equation `(4.2)`) of Li and Zong (`arXiv:2106.00902`),
+defined in Section 4 (`Proposition 4.5`, eq. `(4.2)`) of Li and Zong (`arXiv:2106.00902`),
 establishing its bounded Lipschitz regularity, its variational sup-convolution identity, and its
 two-sided indicator sandwich $n \mathbf{1}_{\{|x| \geq n\}} \leq \psi_n(x) \leq
 n \mathbf{1}_{\{|x| \geq n - 1\}}$.
@@ -32,7 +32,7 @@ n \mathbf{1}_{\{|x| \geq n - 1\}}$.
 
 ## Source correspondence
 
-* Section 4, `Proposition 4.5` (`\label{cvp}`, equation `(4.2)`, `main.tex` lines 340–347):
+* Section 4, `Proposition 4.5` (equation `(4.2)`, `main.tex` lines 340–347):
   `psiCutoff`, `psiCutoff_eq_sSup`, `psiCutoff_isBoundedLip`,
   `indicator_le_psiCutoff_le_indicator`.
 

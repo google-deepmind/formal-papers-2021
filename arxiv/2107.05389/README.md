@@ -1,5 +1,7 @@
 # A Classification of Conformally Flat Generalized Ricci Recurrent Pseudo-Riemannian Manifolds
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Tee-How Loo and Avik De**, *"A classification of conformally flat
 generalized Ricci recurrent pseudo-Riemannian manifolds"* (`arXiv:2107.05389v1`), proved under
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).

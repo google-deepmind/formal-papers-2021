@@ -860,7 +860,7 @@ theorem antiKinkSchrodinger_erratum_nonneg_of_nonneg (c : Fin 3 → ℝ) (hc : �
   exact ⟨hnn, hz0, exists_pos_lowerBound_of_isNonnegative_of_zero_mem_resolventSet hSA hnn hz0,
     hm0, hm_ne1⟩
 
-/-- **Disproof of `Proposition \ref{antimain4}` (`arXiv:2104.09911v2`)**: under all standing and
+/-- **Disproof of `Proposition \ref{antimain4}` (`arXiv:2104.09911v1`)**: under all standing and
 local hypotheses (`c₀ = c₁ = c₂ > 0`, `λ ≥ 0`), `L_λ` does not have Morse index `1` (its Morse
 index is `0`). -/
 theorem proposition_antimain4_disproof :

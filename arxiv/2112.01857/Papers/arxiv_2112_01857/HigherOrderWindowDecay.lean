@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ziyu Chen, Hau-Tieng Wu, "Disentangling
    modes with crossover instantaneous frequencies by synchrosqueezed chirplet transforms, from
-   theory to application", arXiv:2112.01857 (v1), https://arxiv.org/abs/2112.01857, DOI:
+   theory to application", arXiv:2112.01857 (v2), https://arxiv.org/abs/2112.01857, DOI:
    https://doi.org/10.1016/j.acha.2022.08.004. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -22,7 +22,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 # Chirplet Transform Decay for Higher-Order Gaussian Windows
 
 This module formalizes Corollary 2 (`corollary of prop2`, `arxiv.tex:611-617`) of Chen and Wu
-(`arXiv:2112.01857v1`), establishing `O(λ^{-(2n+1)/3})` chirp-rate decay of the chirplet transform
+(`arXiv:2112.01857v2`), establishing `O(λ^{-(2n+1)/3})` chirp-rate decay of the chirplet transform
 when the window is `g(x) = x^{2n} exp(-π α x²)` and `f ∈ C₀^{2n}(ℝ) ∩ L¹(ℝ)`, together with an
 explicit counterexample showing that the literal statement assuming only `f ∈ C^{2n}(ℝ) ∩ S'(ℝ)`
 and `f ∈ L¹(ℝ)` fails.

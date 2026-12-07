@@ -34,7 +34,7 @@ import Mathlib.Tactic.Ring
 
 This module proves machine-verified `Turing.MultiTapeTM.ComputableInPolyTime` certificates for
 Section 5 of Banič and Taranenko, *Span of a Graph: Keeping the Safety Distance*
-(`arXiv:2111.08980v3`, DMTCS 25:1, 2023), showing that `existsSafeWalkAtGivenDistance`
+(`arXiv:2111.08980v5`, DMTCS 25:1, 2023), showing that `existsSafeWalkAtGivenDistance`
 (Theorem `thm:algD`) and `computeSpan` (Theorem `thm:algComputeSpan`) are computable in
 polynomial time on multi-tape binary Turing machines over adjacency-matrix graph encodings
 `encFinGraph`.
@@ -54,7 +54,7 @@ polynomial time on multi-tape binary Turing machines over adjacency-matrix graph
 
 ## Source correspondence
 
-Corresponds to `dmtcs-final.tex` (`arXiv:2111.08980v3`):
+Corresponds to `dmtcs-final.tex` (`arXiv:2111.08980v5`):
 - Section 5 (`dmtcs-final.tex`, lines 715–791): polynomial-time Turing-machine computability for
   Theorem `thm:algD` (lines 756–764) and Theorem `thm:algComputeSpan` (lines 784–790).
 

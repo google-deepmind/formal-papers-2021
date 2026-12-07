@@ -31,7 +31,7 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 /-!
 # Hirschman Strip Probability Kernels and Strip Interpolation
 
-This module formalizes the complex-analytic strip interpolation machinery in `arXiv:2109.10880v1`
+This module formalizes the complex-analytic strip interpolation machinery in `arXiv:2109.10880v2`
 (`TProd_Major_Ind_v3.tex`):
 1. **Hirschman strip probability kernels** (`\label{thm:Multivaraite Tensor Norm Inequalities}`
    L1414, `\label{eq:beta theta t def}` L1437): `hirschmanBeta`, `hirschmanBetaZero`, unit-mass

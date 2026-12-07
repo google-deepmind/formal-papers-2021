@@ -53,8 +53,8 @@ Identifiability -- Full Version*, `arXiv:2110.00126v1`, 2021-09-30):
 - `Papers.arxiv_2110_00126.IsBalancedFirst`, `Papers.arxiv_2110_00126.IsBalancedSecond`,
   `Papers.arxiv_2110_00126.card_eq_mul_of_isBalancedFirst`,
   `Papers.arxiv_2110_00126.card_eq_mul_of_isBalancedSecond`.
-- `Papers.arxiv_2110_00126.equivProd_equiv_sigma_fiberMeas`,
-  `Papers.arxiv_2110_00126.equivProd_equiv_sigma_fiberExc`.
+- `Papers.arxiv_2110_00126.equivProdEquivSigmaFiberMeas`,
+  `Papers.arxiv_2110_00126.equivProdEquivSigmaFiberExc`.
 - `Papers.arxiv_2110_00126.sign_trans_symm_eq_prod_fiberMeas`,
   `Papers.arxiv_2110_00126.sign_trans_symm_eq_prod_fiberExc`.
 - `Papers.arxiv_2110_00126.det_entryMul_eq_sum_balancedFirst`,
@@ -63,14 +63,12 @@ Identifiability -- Full Version*, `arXiv:2110.00126v1`, 2021-09-30):
 
 ## Source correspondence
 
-- `7-appendix.tex`: Lemma B.1 (`\label{lemma:signature}`),
-  equations `(12)`–`(15)` (`\label{eq:before_key_step}`, `\label{eq:def:sigmaCb}`,
-  `\label{eq:after_key_step}`, `\label{eq:dethatK_detT}`), and the squared-determinant grouping
-  in the proof of Theorem IV.1 (`\label{thm:strong_condition}`).
+- `7-appendix.tex`: Lemma B.1, equations `(12)`–`(15)`, and the squared-determinant grouping
+  in the proof of Theorem IV.1.
 
 ## Implementation notes
 
-- Appendix Lemma B.1 (`\label{lemma:signature}` in `7-appendix.tex`)
+- Appendix Lemma B.1 (`7-appendix.tex`)
   asserts `sgn(σ) = (∏ c, sgn(σ_{B, c})) * (∏ b, sgn(σ_{C, b}))` with `σ_{C, b}` and `σ_{B, c}`
   defined on the subsets `σB⁻¹(b)` and `σC⁻¹(c)`. On `B = C = Fin 2`, choosing `σ` to swap
   `(0, 1)` and `(1, 0)` while fixing `(0, 0)` and `(1, 1)` gives `sgn(σ) = -1` whereas both
@@ -95,7 +93,7 @@ lemma isBalancedFirst_def {E B C : Type*} [Fintype E] [Fintype C] [DecidableEq B
     IsBalancedFirst (C := C) σB ↔
       ∀ b : B, (Finset.univ.filter fun e : E ↦ σB e = b).card = Fintype.card C := Iff.rfl
 
-instance decidablePred_isBalancedFirst {E B C : Type*} [Fintype E] [Fintype B] [Fintype C]
+instance instDecidablePredIsBalancedFirst {E B C : Type*} [Fintype E] [Fintype B] [Fintype C]
     [DecidableEq B] : DecidablePred (IsBalancedFirst (E := E) (B := B) (C := C)) :=
   fun _ ↦ decidable_of_iff' _ (isBalancedFirst_def _)
 
@@ -108,7 +106,7 @@ lemma isBalancedSecond_def {E B C : Type*} [Fintype E] [Fintype B] [DecidableEq 
     IsBalancedSecond (B := B) σC ↔
       ∀ c : C, (Finset.univ.filter fun e : E ↦ σC e = c).card = Fintype.card B := Iff.rfl
 
-instance decidablePred_isBalancedSecond {E B C : Type*} [Fintype E] [Fintype B] [Fintype C]
+instance instDecidablePredIsBalancedSecond {E B C : Type*} [Fintype E] [Fintype B] [Fintype C]
     [DecidableEq C] : DecidablePred (IsBalancedSecond (E := E) (B := B) (C := C)) :=
   fun _ ↦ decidable_of_iff' _ (isBalancedSecond_def _)
 
@@ -293,7 +291,7 @@ from `FiberSecond σC c` to `B`. -/
 
 /-- Equivalence between bijections `σ : E ≃ B × C` with first projection `σB` and families of
 fiberwise bijections `∀ b, FiberFirst σB b ≃ C`. -/
-def equivProd_equiv_sigma_fiberMeas {E B C : Type*} (σB : E → B) :
+def equivProdEquivSigmaFiberMeas {E B C : Type*} (σB : E → B) :
     {σ : E ≃ B × C // ∀ e, (σ e).1 = σB e} ≃ (∀ b : B, FiberFirst σB b ≃ C) where
   toFun σ := fiberMeasEquiv σ.1 σ.2
   invFun τ :=
@@ -320,7 +318,7 @@ def equivProd_equiv_sigma_fiberMeas {E B C : Type*} (σB : E → B) :
 
 /-- Equivalence between bijections `σ : E ≃ B × C` with second projection `σC` and families of
 fiberwise bijections `∀ c, FiberSecond σC c ≃ B`. -/
-def equivProd_equiv_sigma_fiberExc {E B C : Type*} (σC : E → C) :
+def equivProdEquivSigmaFiberExc {E B C : Type*} (σC : E → C) :
     {σ : E ≃ B × C // ∀ e, (σ e).2 = σC e} ≃ (∀ c : C, FiberSecond σC c ≃ B) where
   toFun σ := fiberExcEquiv σ.1 σ.2
   invFun τ :=
@@ -630,23 +628,23 @@ theorem det_entryMul_eq_sum_balancedFirst (σ₀ : E ≃ B × C)
       right_inv _ := rfl }
   rw [← Equiv.sum_comp eSigma, Fintype.sum_sigma]
   refine Finset.sum_congr rfl fun s _ ↦ ?_
-  rw [← Equiv.sum_comp (equivProd_equiv_sigma_fiberMeas s.1).symm]
+  rw [← Equiv.sum_comp (equivProdEquivSigmaFiberMeas s.1).symm]
   dsimp only [eSigma]
   let σ_ref : E ≃ B × C := refEquivOfBalancedFirst s.2
   have hinner : ∀ τ : ∀ b : B, FiberFirst s.1 b ≃ C,
-      (Equiv.Perm.sign (σ₀.trans ((equivProd_equiv_sigma_fiberMeas s.1).symm τ).1.symm) : R) *
-          (∏ α : E, A' α (((equivProd_equiv_sigma_fiberMeas s.1).symm τ).1 α).1) *
-          ∏ α : E, A (((equivProd_equiv_sigma_fiberMeas s.1).symm τ).1 α).2 α =
+      (Equiv.Perm.sign (σ₀.trans ((equivProdEquivSigmaFiberMeas s.1).symm τ).1.symm) : R) *
+          (∏ α : E, A' α (((equivProdEquivSigmaFiberMeas s.1).symm τ).1 α).1) *
+          ∏ α : E, A (((equivProdEquivSigmaFiberMeas s.1).symm τ).1 α).2 α =
         (Equiv.Perm.sign (σ₀.trans σ_ref.symm) : R) * (∏ α : E, A' α (s.1 α)) *
           ∏ b : B, (Equiv.Perm.sign ((τ b).symm.trans
             (fiberMeasEquiv (σB := s.1) σ_ref (refEquivOfBalancedFirst_fst s.2) b)) : R) *
               ∏ x : FiberFirst s.1 b, A (τ b x) x.1 := by
     intro τ
-    set σ := ((equivProd_equiv_sigma_fiberMeas s.1).symm τ).1
-    have hσ1 : ∀ e, (σ e).1 = s.1 e := ((equivProd_equiv_sigma_fiberMeas s.1).symm τ).2
+    set σ := ((equivProdEquivSigmaFiberMeas s.1).symm τ).1
+    have hσ1 : ∀ e, (σ e).1 = s.1 e := ((equivProdEquivSigmaFiberMeas s.1).symm τ).2
     have hσ2 : ∀ b (x : FiberFirst s.1 b), (σ x.1).2 = τ b x := fun b x ↦
       DFunLike.congr_fun
-        (congrFun ((equivProd_equiv_sigma_fiberMeas s.1).apply_symm_apply τ) b) x
+        (congrFun ((equivProdEquivSigmaFiberMeas s.1).apply_symm_apply τ) b) x
     have hsign_int := sign_fiberMeas_congr σ₀ σ s.2 hσ1 τ hσ2
     have hsign_R : (Equiv.Perm.sign (σ₀.trans σ.symm) : R) =
         (Equiv.Perm.sign (σ₀.trans σ_ref.symm) : R) *
@@ -678,18 +676,18 @@ theorem det_entryMul_eq_sum_balancedFirst (σ₀ : E ≃ B × C)
               ∏ x : FiberFirst s.1 b, A (τ b x) x.1 := by
             rw [← Finset.prod_mul_distrib]
   have hsum_eq : (∑ τ : ∀ b : B, FiberFirst s.1 b ≃ C,
-        (Equiv.Perm.sign (σ₀.trans ((equivProd_equiv_sigma_fiberMeas s.1).symm τ).1.symm) : R) *
-          (∏ α : E, A' α (((equivProd_equiv_sigma_fiberMeas s.1).symm τ).1 α).1) *
-          ∏ α : E, A (((equivProd_equiv_sigma_fiberMeas s.1).symm τ).1 α).2 α) =
+        (Equiv.Perm.sign (σ₀.trans ((equivProdEquivSigmaFiberMeas s.1).symm τ).1.symm) : R) *
+          (∏ α : E, A' α (((equivProdEquivSigmaFiberMeas s.1).symm τ).1 α).1) *
+          ∏ α : E, A (((equivProdEquivSigmaFiberMeas s.1).symm τ).1 α).2 α) =
       (Equiv.Perm.sign (σ₀.trans σ_ref.symm) : R) * (∏ α : E, A' α (s.1 α)) *
         ∏ b : B, ∑ τb : FiberFirst s.1 b ≃ C,
           (Equiv.Perm.sign (τb.symm.trans
             (fiberMeasEquiv (σB := s.1) σ_ref (refEquivOfBalancedFirst_fst s.2) b)) : R) *
             ∏ x : FiberFirst s.1 b, A (τb x) x.1 := by
     calc (∑ τ : ∀ b : B, FiberFirst s.1 b ≃ C,
-          (Equiv.Perm.sign (σ₀.trans ((equivProd_equiv_sigma_fiberMeas s.1).symm τ).1.symm) : R) *
-            (∏ α : E, A' α (((equivProd_equiv_sigma_fiberMeas s.1).symm τ).1 α).1) *
-            ∏ α : E, A (((equivProd_equiv_sigma_fiberMeas s.1).symm τ).1 α).2 α)
+          (Equiv.Perm.sign (σ₀.trans ((equivProdEquivSigmaFiberMeas s.1).symm τ).1.symm) : R) *
+            (∏ α : E, A' α (((equivProdEquivSigmaFiberMeas s.1).symm τ).1 α).1) *
+            ∏ α : E, A (((equivProdEquivSigmaFiberMeas s.1).symm τ).1 α).2 α)
         = ∑ τ : ∀ b : B, FiberFirst s.1 b ≃ C,
             (Equiv.Perm.sign (σ₀.trans σ_ref.symm) : R) * (∏ α : E, A' α (s.1 α)) *
               ∏ b : B, (Equiv.Perm.sign ((τ b).symm.trans
@@ -784,23 +782,23 @@ theorem det_entryMul_eq_sum_balancedSecond (σ₀ : E ≃ B × C)
       right_inv _ := rfl }
   rw [← Equiv.sum_comp eSigma, Fintype.sum_sigma]
   refine Finset.sum_congr rfl fun s _ ↦ ?_
-  rw [← Equiv.sum_comp (equivProd_equiv_sigma_fiberExc s.1).symm]
+  rw [← Equiv.sum_comp (equivProdEquivSigmaFiberExc s.1).symm]
   dsimp only [eSigma]
   let σ_ref : E ≃ B × C := refEquivOfBalancedSecond s.2
   have hinner : ∀ τ : ∀ c : C, FiberSecond s.1 c ≃ B,
-      (Equiv.Perm.sign (σ₀.trans ((equivProd_equiv_sigma_fiberExc s.1).symm τ).1.symm) : R) *
-          (∏ α : E, A (((equivProd_equiv_sigma_fiberExc s.1).symm τ).1 α).2 α) *
-          ∏ α : E, A' α (((equivProd_equiv_sigma_fiberExc s.1).symm τ).1 α).1 =
+      (Equiv.Perm.sign (σ₀.trans ((equivProdEquivSigmaFiberExc s.1).symm τ).1.symm) : R) *
+          (∏ α : E, A (((equivProdEquivSigmaFiberExc s.1).symm τ).1 α).2 α) *
+          ∏ α : E, A' α (((equivProdEquivSigmaFiberExc s.1).symm τ).1 α).1 =
         (Equiv.Perm.sign (σ₀.trans σ_ref.symm) : R) * (∏ α : E, A (s.1 α) α) *
           ∏ c : C, (Equiv.Perm.sign ((τ c).symm.trans
             (fiberExcEquiv (σC := s.1) σ_ref (refEquivOfBalancedSecond_snd s.2) c)) : R) *
               ∏ x : FiberSecond s.1 c, A' x.1 (τ c x) := by
     intro τ
-    set σ := ((equivProd_equiv_sigma_fiberExc s.1).symm τ).1
-    have hσ2 : ∀ e, (σ e).2 = s.1 e := ((equivProd_equiv_sigma_fiberExc s.1).symm τ).2
+    set σ := ((equivProdEquivSigmaFiberExc s.1).symm τ).1
+    have hσ2 : ∀ e, (σ e).2 = s.1 e := ((equivProdEquivSigmaFiberExc s.1).symm τ).2
     have hσ1 : ∀ c (x : FiberSecond s.1 c), (σ x.1).1 = τ c x := fun c x ↦
       DFunLike.congr_fun
-        (congrFun ((equivProd_equiv_sigma_fiberExc s.1).apply_symm_apply τ) c) x
+        (congrFun ((equivProdEquivSigmaFiberExc s.1).apply_symm_apply τ) c) x
     have hsign_int := sign_fiberExc_congr σ₀ σ s.2 hσ2 τ hσ1
     have hsign_R : (Equiv.Perm.sign (σ₀.trans σ.symm) : R) =
         (Equiv.Perm.sign (σ₀.trans σ_ref.symm) : R) *
@@ -832,18 +830,18 @@ theorem det_entryMul_eq_sum_balancedSecond (σ₀ : E ≃ B × C)
               ∏ x : FiberSecond s.1 c, A' x.1 (τ c x) := by
             rw [← Finset.prod_mul_distrib]
   have hsum_eq : (∑ τ : ∀ c : C, FiberSecond s.1 c ≃ B,
-        (Equiv.Perm.sign (σ₀.trans ((equivProd_equiv_sigma_fiberExc s.1).symm τ).1.symm) : R) *
-          (∏ α : E, A (((equivProd_equiv_sigma_fiberExc s.1).symm τ).1 α).2 α) *
-          ∏ α : E, A' α (((equivProd_equiv_sigma_fiberExc s.1).symm τ).1 α).1) =
+        (Equiv.Perm.sign (σ₀.trans ((equivProdEquivSigmaFiberExc s.1).symm τ).1.symm) : R) *
+          (∏ α : E, A (((equivProdEquivSigmaFiberExc s.1).symm τ).1 α).2 α) *
+          ∏ α : E, A' α (((equivProdEquivSigmaFiberExc s.1).symm τ).1 α).1) =
       (Equiv.Perm.sign (σ₀.trans σ_ref.symm) : R) * (∏ α : E, A (s.1 α) α) *
         ∏ c : C, ∑ τc : FiberSecond s.1 c ≃ B,
           (Equiv.Perm.sign (τc.symm.trans
             (fiberExcEquiv (σC := s.1) σ_ref (refEquivOfBalancedSecond_snd s.2) c)) : R) *
             ∏ x : FiberSecond s.1 c, A' x.1 (τc x) := by
     calc (∑ τ : ∀ c : C, FiberSecond s.1 c ≃ B,
-          (Equiv.Perm.sign (σ₀.trans ((equivProd_equiv_sigma_fiberExc s.1).symm τ).1.symm) : R) *
-            (∏ α : E, A (((equivProd_equiv_sigma_fiberExc s.1).symm τ).1 α).2 α) *
-            ∏ α : E, A' α (((equivProd_equiv_sigma_fiberExc s.1).symm τ).1 α).1)
+          (Equiv.Perm.sign (σ₀.trans ((equivProdEquivSigmaFiberExc s.1).symm τ).1.symm) : R) *
+            (∏ α : E, A (((equivProdEquivSigmaFiberExc s.1).symm τ).1 α).2 α) *
+            ∏ α : E, A' α (((equivProdEquivSigmaFiberExc s.1).symm τ).1 α).1)
         = ∑ τ : ∀ c : C, FiberSecond s.1 c ≃ B,
             (Equiv.Perm.sign (σ₀.trans σ_ref.symm) : R) * (∏ α : E, A (s.1 α) α) *
               ∏ c : C, (Equiv.Perm.sign ((τ c).symm.trans

@@ -1,10 +1,12 @@
 # Polynomial-Time Key Recovery Attack on the Lau-Tan Cryptosystem Based on Gabidulin Codes
 
-Lean 4 formalization of Wenshuo Guo and Fang-Wei Fu, *Polynomial-Time Key Recovery Attack on the Lau-Tan Cryptosystem Based on Gabidulin Codes* (`arXiv:2112.15466v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Wenshuo Guo and Fang-Wei Fu, *Polynomial-Time Key Recovery Attack on the Lau-Tan Cryptosystem Based on Gabidulin Codes* (`arXiv:2112.15466v2`).
 
 ## Formalization Notes
 
-This section records mathematical boundary conditions and prose clarifications in Wenshuo Guo and Fang-Wei Fu, *Polynomial-Time Key Recovery Attack on the Lau-Tan Cryptosystem Based on Gabidulin Codes* (`arXiv:2112.15466v1`, `main.tex`). Note that `lemma` and `definition` share the `theorem` counter in `main.tex` (lines 86–92), so the two lemmas in Section 4.1 are numbered Lemma 4 and Lemma 5.
+This section records mathematical boundary conditions and prose clarifications in Wenshuo Guo and Fang-Wei Fu, *Polynomial-Time Key Recovery Attack on the Lau-Tan Cryptosystem Based on Gabidulin Codes* (`arXiv:2112.15466v2`, `main.tex`). Note that `lemma` and `definition` share the `theorem` counter in `main.tex` (lines 86–92), so the two lemmas in Section 4.1 are numbered Lemma 4 and Lemma 5.
 
 ### 1. Omitted $k < n$ Hypothesis in Proposition 4, Corollary 1, and Section 4.3 Generating-Vector Recovery
 
@@ -36,7 +38,7 @@ This section records mathematical boundary conditions and prose clarifications i
 - **Title**: *Polynomial-Time Key Recovery Attack on the Lau-Tan Cryptosystem Based on Gabidulin Codes*
 - **Author(s)**: Wenshuo Guo, Fang-Wei Fu
 - **Copyright**: Copyright © 2021 Wenshuo Guo, Fang-Wei Fu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.15466 (`arXiv:2112.15466v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2112.15466 (`arXiv:2112.15466v2`); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -47,9 +49,9 @@ This section records mathematical boundary conditions and prose clarifications i
 
 ## Scope
 
-All definitions, lemmas, propositions, corollaries, and attack correctness theorems in `arXiv:2112.15466v1` are verified under standard Lean axioms:
+All definitions, lemmas, propositions, corollaries, and attack correctness theorems in `arXiv:2112.15466v2` are verified under standard Lean axioms:
 
-- **Explicit Phase-1 minimal-dimension assumption (`LinearizedSystemMinimalDimAssumption`)**: Following Section 4.2 (line 293) and Section 5 (line 379) of `arXiv:2112.15466v1`, unique recovery of the secret invertible base-field matrix $T \in \mathrm{GL}_n(\mathbb{F}_q)$ from an arbitrary nonzero solution $(X, Y)$ of the linearized system $G_{\mathrm{pub}} X^T M^T - \mathrm{Cir}_k(\bm{u}) Y^T M^T = 0$ is formalized relative to `LinearizedSystemMinimalDimAssumption`, which states that the $\mathbb{F}_q$-linear solution space has minimal possible dimension $m$. We prove:
+- **Explicit Phase-1 minimal-dimension assumption (`LinearizedSystemMinimalDimAssumption`)**: Following Section 4.2 (line 293) and Section 5 (line 379) of `arXiv:2112.15466v2`, unique recovery of the secret invertible base-field matrix $T \in \mathrm{GL}_n(\mathbb{F}_q)$ from an arbitrary nonzero solution $(X, Y)$ of the linearized system $G_{\mathrm{pub}} X^T M^T - \mathrm{Cir}_k(\bm{u}) Y^T M^T = 0$ is formalized relative to `LinearizedSystemMinimalDimAssumption`, which states that the $\mathbb{F}_q$-linear solution space has minimal possible dimension $m$. We prove:
   1. its exact equivalence via the involutive shear $(X, Y) \mapsto (X, X T^T - Y)$ to the simplified system $G_{\mathrm{gen}} X^T M^T + \mathrm{Cir}_k(\bm{u}) Y^T M^T = 0$ forcing $Y = 0$ (`linearizedSystemMinimalDimAssumption_iff_simplified`);
   2. its rank-nullity failure whenever $0 < m$ and $k(n - k) + 1 < 2 n$ (`not_linearizedSystemMinimalDimAssumption_of_lt`), matching the paper's cryptographic regime condition $m k (n - k) \ge 2 m n$ (line 287); and
   3. its simultaneous satisfiability together with all Lau-Tan parameter, key-generation, normal-basis, and encryption hypotheses on an explicit cryptographic-regime instance $(m, n, k, k', r) = (11, 8, 4, 2, 2)$ over $\mathbb{F}_2$ (`exists_intended_lauTan_attack_instance`).

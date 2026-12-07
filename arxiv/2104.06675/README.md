@@ -1,17 +1,19 @@
-# Formalization of `arXiv:2104.06675v1`: *FrankWolfe.jl: A high-performance and flexible toolbox for Frank-Wolfe algorithms and Conditional Gradients*
+# Formalization of `arXiv:2104.06675v2`: *FrankWolfe.jl: A high-performance and flexible toolbox for Frank-Wolfe algorithms and Conditional Gradients*
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 (`v4.36.0`) formalization of the mathematical definitions, Linear Minimization Oracles
 (LMOs), algorithmic invariants, convergence guarantees, exact rational-arithmetic optimization
-properties, and constrained convex application models from `arXiv:2104.06675v1`.
+properties, and constrained convex application models from `arXiv:2104.06675v2`.
 
 ## Formalization Notes
 
 The notes below record statement discrepancies identified while formalizing the compiled LaTeX
 source of Mathieu Besançon, Alejandro Carderera, and Sebastian Pokutta, *"FrankWolfe.jl: A
 high-performance and flexible toolbox for Frank-Wolfe algorithms and Conditional Gradients"*,
-`arXiv:2104.06675v1` (2021-04-14, `main.tex`). Note that later arXiv
+`arXiv:2104.06675v2` (2021-04-14, `main.tex`). Note that later arXiv
 revisions (`v2`+) exist upstream; all line references below refer specifically to the formalized
-`arXiv:2104.06675v1` source.
+`arXiv:2104.06675v2` source.
 
 Every counterexample below is mechanized on genuine canonical carriers satisfying all standing
 assumptions of the paper (compact convex feasible set $\mathcal{C}$ in a real Hilbert space and a
@@ -22,7 +24,7 @@ convex continuously differentiable — in fact $L$-smooth quadratic — objectiv
 
 ### 1. Missing Upper Bound $\gamma_t \le 1$ in Algorithm 2.1
 
-- **Source location (`arXiv:2104.06675v1`)**: Section 2, Algorithm 2.1 (`main.tex` lines
+- **Source location (`arXiv:2104.06675v2`)**: Section 2, Algorithm 2.1 (`main.tex` lines
   130–143), together with the accompanying prose on lines 125–126 ("The new iterate is then
   computed as a convex combination of the current iterate and the linear minimizer $\mathbf{v}_t$
   ... the new iterate is feasible by the convexity of $\mathcal{C}$").
@@ -44,7 +46,7 @@ convex continuously differentiable — in fact $L$-smooth quadratic — objectiv
 
 ### 2. Subscript Omission $f(\mathbf{x})$ vs. $f(\mathbf{x}_t)$ in the Dual Gap Display
 
-- **Source location (`arXiv:2104.06675v1`)**: Section 2, unnumbered display on `main.tex` lines
+- **Source location (`arXiv:2104.06675v2`)**: Section 2, unnumbered display on `main.tex` lines
   166–168:
   $$f(\mathbf{x}) - f(\mathbf{x}^*) \le \langle \nabla f(\mathbf{x}_t), \mathbf{x}_t - \mathbf{x}^* \rangle \le \max_{\mathbf{v} \in \mathcal{C}} \langle \nabla f(\mathbf{x}_t), \mathbf{x}_t - \mathbf{v} \rangle = \langle \nabla f(\mathbf{x}_t), \mathbf{x}_t - \mathbf{v}_t \rangle.$$
 - **Note**: The left-hand side writes $f(\mathbf{x}) - f(\mathbf{x}^*)$ with an
@@ -62,7 +64,7 @@ convex continuously differentiable — in fact $L$-smooth quadratic — objectiv
 
 ### 3. Unclamped Step and Denominator Factor of $2$ in `rationalshortstep`
 
-- **Source location (`arXiv:2104.06675v1`)**: Section 4.3 (*Exact optimization with rational
+- **Source location (`arXiv:2104.06675v2`)**: Section 4.3 (*Exact optimization with rational
   arithmetic*), `main.tex` lines 489–492:
   > "Another possible step-size rule is `rationalshortstep` which computes the step size by
   > minimizing the smoothness inequality as
@@ -99,7 +101,7 @@ convex continuously differentiable — in fact $L$-smooth quadratic — objectiv
 
 ### 4. Implicit Non-Degeneracy Preconditions and $\ell_p$ Duality Pairing
 
-- **Source location (`arXiv:2104.06675v1`)**: Section 3.1 (`main.tex` lines 296–308), Section 4.1
+- **Source location (`arXiv:2104.06675v2`)**: Section 3.1 (`main.tex` lines 296–308), Section 4.1
   (`main.tex` line 381), and Section 4.2 (`main.tex` lines 418–421).
 - **Note**: To avoid degenerate zero-dimensional or zero-radius edge cases in Lean 4,
   extreme-point, $1$-sparse, and rank-$1$ LMO characterizations (`PolytopeLMO.lean`,
@@ -120,7 +122,7 @@ convex continuously differentiable — in fact $L$-smooth quadratic — objectiv
   Institute Berlin)
 - **Copyright**: Copyright © 2021 Mathieu Besançon, Alejandro Carderera, and Sebastian Pokutta
   (retained under the Creative Commons Attribution 4.0 International license)
-- **Source**: https://arxiv.org/abs/2104.06675 — formalized version: `arXiv:2104.06675v1`
+- **Source**: https://arxiv.org/abs/2104.06675 — formalized version: `arXiv:2104.06675v2`
   (submitted 2021-04-14; note that later revisions `v2`+ exist on arXiv, while the formalized
   source in `main.tex` corresponds to `v1`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`),
@@ -131,7 +133,7 @@ convex continuously differentiable — in fact $L$-smooth quadratic — objectiv
   Liability*) of CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: The Lean 4 modules under `Papers/arxiv_2104_06675/`,
   `README.md` (including `## Formalization Notes`), and `formalization.yaml` constitute an
-  AI-generated mathematical formalization adapted from the `arXiv:2104.06675v1` preprint.
+  AI-generated mathematical formalization adapted from the `arXiv:2104.06675v2` preprint.
   Mathematical definitions, oracle specifications, invariants, and application formulations have
   been translated into Lean 4 and accompanied by machine-checked proofs and statement-discrepancy
   analyses. No endorsement by, or affiliation with, the original authors or copyright holders is
@@ -233,13 +235,13 @@ hypotheses. All declarations reside in `namespace Papers.arxiv_2104_06675`.
   4.1–4.5, Appendix A)**: Julia multiple dispatch, in-place buffer allocation timings, `JuMP.jl` /
   `MathOptInterface.jl` / `GLPK` / `ARPACK` bindings, Movielens and synthetic wall-clock runtime
   plots, and external `examples/*.jl` scripts referenced via `\jlinputlisting` (which are not
-  included in the `arXiv:2104.06675v1` TeX archive).
+  included in the `arXiv:2104.06675v2` TeX archive).
 
 ---
 
 ## Section-to-Module Mapping
 
-| Paper Section (`arXiv:2104.06675v1`) | Module | Key Declarations |
+| Paper Section (`arXiv:2104.06675v2`) | Module | Key Declarations |
 |:--- |:--- |:--- |
 | Sec. 1 (Problem setup) | [`Basic.lean`](Papers/arxiv_2104_06675/Basic.lean) | `exists_isMinOn_and_dualGap_zero_of_isCompact` |
 | Sec. 2 (Equation (1), Algorithm 2.1, dual gap) | [`Basic.lean`](Papers/arxiv_2104_06675/Basic.lean) | `IsLinearMin`, `exists_mem_extremePoints_isLinearMin_of_isCompact`, `IsVanillaFWSeq`, `dualGap`, `sub_le_dualGap`, `dualGap_eq_zero_iff_isMinOn`, `sub_le_of_isVanillaFWSeq_agnostic` |

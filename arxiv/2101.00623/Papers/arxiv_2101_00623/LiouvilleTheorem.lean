@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Michael Bildhauer, Martin Fuchs,
    "Liouville-type results in two dimensions for stationary points of functionals with linear
-   growth", arXiv:2101.00623 (v1), https://arxiv.org/abs/2101.00623. Original paper copyright
+   growth", arXiv:2101.00623 (v2), https://arxiv.org/abs/2101.00623. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -41,7 +41,7 @@ in Lean with standard axioms.
 
 ## Source correspondence
 
-Read against `arXiv:2101.00623v1` (`Liouville_linear_extended.tex`): Section 1, Theorem 1.1
+Read against `arXiv:2101.00623v2` (`Liouville_linear_extended.tex`): Section 1, Theorem 1.1
 (Eqs. (1.4)–(1.6)) and Remark 1.1(a); Section 3, Eqs. (3.1)–(3.5).
 
 ## Formalization Notes

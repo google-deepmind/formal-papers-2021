@@ -6,7 +6,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhenan Fan, Huang Fang, Michael P.
-   Friedlander, "Cardinality-constrained structured data-fitting problems", arXiv:2107.11373v1
+   Friedlander, "Cardinality-constrained structured data-fitting problems", arXiv:2107.11373v2
    (2021-07-23), https://arxiv.org/abs/2107.11373. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -51,14 +51,14 @@ spectral dictionaries and essential cones (`\eqref{eq:cone_spectral}`,
 
 ## Source correspondence
 
-Read against `main.tex` (`arXiv:2107.11373v1`):
+Read against `main.tex` (`arXiv:2107.11373v2`):
 `\label{tab:common-atoms}` (Rows 3–4), `\eqref{eq:asymmetric}`, `\eqref{eq:symmetric}`,
 `\eqref{eq-svd}`, `\eqref{eq:cone_spectral}`,
 `\label{sec:symmetric-matrices}`.
 
 ## Formalization Notes
 
-* In `arXiv:2107.11373v1`, Table 1 Row 4 (`main.tex:317-318`) has `0 ∉ \conv(A)` and
+* In `arXiv:2107.11373v2`, Table 1 Row 4 (`main.tex:317-318`) has `0 ∉ \conv(A)` and
   `\sigma_A(-1) = -1 \ne 0` (`n ≥ 1`, `not_supportFun_symmRankOneMatrixAtoms_eq_max`); adjoining
   `0` gives `\sigma_{\{0\} \cup A}(Z) = \max\{\lambda_{\max}(Z), 0\}`
   (`supportFun_insert_zero_symmRankOneMatrixAtoms`).

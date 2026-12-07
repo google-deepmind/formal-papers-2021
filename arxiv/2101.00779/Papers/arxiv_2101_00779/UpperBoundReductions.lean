@@ -2,7 +2,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Matija Bucić and Amir Khamseh,
-"The (t-1)-chromatic Ramsey number for paths", arXiv:2101.00779 (v1),
+"The (t-1)-chromatic Ramsey number for paths", arXiv:2101.00779 (v2),
 https://arxiv.org/abs/2101.00779. Original paper copyright (c) 2021 the authors,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode, Section 5).
@@ -24,11 +24,11 @@ import Mathlib.Algebra.Order.Rearrangement
 Prefix reduction and stabilization, two-color path Ramsey specialization, the small-length base
 case $\ell_1 \le 3$, and weighted threshold reduction inequalities for $s(\ell_1, \dots, \ell_t)$
 from Matija Bucić and Amir Khamseh, *The $(t-1)$-chromatic Ramsey number for paths*
-(`arXiv:2101.00779v1`, Section 2 and Subsection 3.2).
+(`arXiv:2101.00779v2`, Section 2 and Subsection 3.2).
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2101.00779v1`):
+Source file: `main.tex` (`arXiv:2101.00779v2`):
 
 - Section 2, Lemma 2.2: `pathChromaticRamsey_le_prefix'`, `pathChromaticRamsey_le_prefix`,
   `pathChromaticRamsey_eq_prefix_of_ge`.

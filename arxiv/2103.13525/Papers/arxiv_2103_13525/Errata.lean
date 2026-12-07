@@ -6,10 +6,10 @@ import Papers.arxiv_2103_13525.EMMixture
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
-# Statement Discrepancies and Counterexamples for arXiv:2103.13525v1
+# Statement Discrepancies and Counterexamples for arXiv:2103.13525v2
 
 Formalizes compiling counterexamples for the mathematical discrepancies documented in `README.md`
-under `## Formalization Notes` for `Lopez_Martinez_WCL2021-0814.tex` (`arXiv:2103.13525v1`),
+under `## Formalization Notes` for `Lopez_Martinez_WCL2021-0814.tex` (`arXiv:2103.13525v2`),
 matching the compiled source verbatim and demonstrating why the repairs in `ChannelModel.lean`,
 `EMMixture.lean`, and `OutageProbability.lean` are necessary.
 
@@ -48,7 +48,7 @@ matching the compiled source verbatim and demonstrating why the repairs in `Chan
 ## Source discrepancies
 
 * All items in this module verify mathematical discrepancies present in the compiled source
-  `Lopez_Martinez_WCL2021-0814.tex` (`arXiv:2103.13525v1`).
+  `Lopez_Martinez_WCL2021-0814.tex` (`arXiv:2103.13525v2`).
 -/
 
 public section

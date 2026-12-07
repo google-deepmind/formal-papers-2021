@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hampus Engsner, "Least Squares Monte Carlo
-   applied to Dynamic Monetary Utility Functions", arXiv:2101.10947 (v1),
+   applied to Dynamic Monetary Utility Functions", arXiv:2101.10947 (v2),
    https://arxiv.org/abs/2101.10947. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,14 +22,14 @@ import Mathlib.Probability.ConditionalExpectation
 This module formalizes Section 4, the closed-form AR(1)-GARCH(1,1) valuation identity, the
 Section 3.2 counterexamples, and a joint intended-domain non-vacuity witness for
 Hampus Engsner, *Least Squares Monte Carlo applied to Dynamic Monetary Utility Functions*
-(`arXiv:2101.10947v1`):
+(`arXiv:2101.10947v2`):
 
-1. **Two-stage LSM algorithm (`\label{alg:LSM}`)**: empirical CDF `empiricalCdf`, empirical
+1. **Two-stage LSM algorithm (Algorithm 1)**: empirical CDF `empiricalCdf`, empirical
    quantile `empiricalQuantile`, empirical excess loss `empiricalShortfall`, two-stage backward
    recursion `algLsmBetaValue`, and the equivalence `twoStageOlsBeta_eq_singleStageOlsBeta`
    showing that regressing $R^{(i)}_t$ and $E^{(i)}_t$ separately yields the exact same value
    coefficient $\widehat{\beta}^{(M)}_{t,N,V}$ as single-stage OLS on $V^{(i)}_t$.
-2. **Out-of-sample validation metrics (`\eqref{eq:RMSE}`–`\eqref{eq:AROC}`)**: `lsmRmse`,
+2. **Out-of-sample validation metrics (Eq. (27)–Eq. (30))**: `lsmRmse`,
    `lsmNrmse`, `lsmAndp`, and `lsmAroc`, together with bounds and exact-fit identities.
 3. **AR(1)-GARCH(1,1) and Makeham life-insurance models (Sections 4.1.1–4.1.2, 4.2.3, 4.3)**:
    `Ar1GarchParams`, `ar1GarchBenchmarkParams`, `ar1GarchStep`, `ar1GarchPath`,
@@ -41,26 +41,26 @@ Hampus Engsner, *Least Squares Monte Carlo applied to Dynamic Monetary Utility F
    `makehamSurvivalProb`, `LifeInsuranceParams`, `smallLifeInsuranceParams`,
    `largeLifeInsuranceParams`, and `lifeInsuranceCashFlow`.
 4. **Section 3.2 counterexamples and joint non-vacuity witness**: compiling fair-coin
-   `Bool` counterexamples `erratum_VaR_ineq_1_counterexample` (`\eqref{eq:VaR_ineq_1}`),
-   `erratum_VaR_ineq_2_counterexample` (`\eqref{eq:VaR_ineq_2}`), and
-   `erratum_phi_interval_counterexample` (`\eqref{eq:phi_interval}`), and
+   `Bool` counterexamples `erratum_VaR_ineq_1_counterexample` (Eq. (22)),
+   `erratum_VaR_ineq_2_counterexample` (Eq. (23)), and
+   `erratum_phi_interval_counterexample` (Eq. (25)), and
    `joint_domain_nonvacuity_witness`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory ProbabilityTheory Set Topology
 open scoped ENNReal NNReal Matrix BigOperators
 
 namespace Papers.arxiv_2101_10947
 
-/-! ### Section 4.1: Two-Stage LSM Algorithm (`\label{alg:LSM}`) -/
+/-! ### Section 4.1: Two-Stage LSM Algorithm (Algorithm 1) -/
 
 section AlgorithmLSM
 
 /-- Empirical cumulative distribution function $\widehat{F}^{(i)}_t(y) := \frac{1}{n}\sum_{j=1}^n
-\mathbf{1}\{Y^{(i,j)}_{t+1} \le y\}$ (`\label{alg:LSM}`). -/
-noncomputable def empiricalCdf {n : ℕ} (Y : Fin n → ℝ) (y : ℝ) : ℝ :=
+\mathbf{1}\{Y^{(i,j)}_{t+1} \le y\}$ (Algorithm 1). -/
+@[expose] noncomputable def empiricalCdf {n : ℕ} (Y : Fin n → ℝ) (y : ℝ) : ℝ :=
   (1 / (n : ℝ)) * ∑ j : Fin n, if Y j ≤ y then (1 : ℝ) else 0
 
 /-- Definitional equality for `empiricalCdf`. -/
@@ -68,7 +68,7 @@ lemma empiricalCdf_def {n : ℕ} (Y : Fin n → ℝ) (y : ℝ) :
     empiricalCdf Y y = (1 / (n : ℝ)) * ∑ j : Fin n, if Y j ≤ y then (1 : ℝ) else 0 := rfl
 
 /-- Pointwise evaluation of `empiricalCdf`. -/
-@[simp] lemma empiricalCdf_apply {n : ℕ} (Y : Fin n → ℝ) (y : ℝ) :
+lemma empiricalCdf_apply {n : ℕ} (Y : Fin n → ℝ) (y : ℝ) :
     empiricalCdf Y y = (1 / (n : ℝ)) * ∑ j : Fin n, if Y j ≤ y then (1 : ℝ) else 0 := rfl
 
 /-- `empiricalCdf` is non-negative. -/
@@ -102,12 +102,13 @@ lemma empiricalCdf_monotone {n : ℕ} (Y : Fin n → ℝ) : Monotone (empiricalC
   · exact le_rfl
 
 /-- Empirical $\alpha$-quantile $R^{(i)}_t := \inf\{y \in \mathbb{R} : \widehat{F}^{(i)}_t(y)
-\ge \alpha\}$ (`\label{alg:LSM}`). -/
+\ge \alpha\}$ (Algorithm 1). -/
+@[expose]
 noncomputable def empiricalQuantile {n : ℕ} (Y : Fin n → ℝ) (α : ℝ) : ℝ :=
   sInf {y : ℝ | α ≤ empiricalCdf Y y}
 
 /-- Empirical excess loss $E^{(i)}_t := \frac{1}{n}\sum_{j=1}^n (R^{(i)}_t - Y^{(i,j)}_{t+1})_+$
-(`\label{alg:LSM}`). -/
+(Algorithm 1). -/
 noncomputable def empiricalShortfall {n : ℕ} (Y : Fin n → ℝ) (α : ℝ) : ℝ :=
   (1 / (n : ℝ)) * ∑ j : Fin n, max (empiricalQuantile Y α - Y j) 0
 
@@ -118,25 +119,25 @@ noncomputable def algLsmTargetValue {n : ℕ} (η α : ℝ) (Y : Fin n → ℝ) 
 
 /-- Inner-loop simulated liability-plus-continuation values
 $Y^{(i,j)}_{t+1} := g_{t+1}(S^{(i,j)}_{t+1}) + \beta_{t+1}^\mathsf{T}\mathbf{\Phi}_{t+1,N}
-(S^{(i,j)}_{t+1})$ (`\label{alg:LSM}`). -/
+(S^{(i,j)}_{t+1})$ (Algorithm 1). -/
 def algLsmInnerValue {d N n : ℕ} (gt1 : (Fin d → ℝ) → ℝ) (Φt1 : ℕ → (Fin d → ℝ) → ℝ)
     (β_next : Fin (N + 1) → ℝ) (S_inner : Fin n → Fin d → ℝ) (j : Fin n) : ℝ :=
   gt1 (S_inner j) + ∑ k : Fin (N + 1), β_next k * basisVec Φt1 N (S_inner j) k
 
 /-- First-stage OLS regression vector $\widehat{\beta}^{(M)}_{t,N,R}$ for the quantile targets
-$(R^{(i)}_t)_{i=1}^M$ (`\label{alg:LSM}`). -/
+$(R^{(i)}_t)_{i=1}^M$ (Algorithm 1). -/
 noncomputable def algLsmStepBetaR {d N M n : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
     (S_outer : Fin M → Fin d → ℝ) (Y_inner : Fin M → Fin n → ℝ) (α : ℝ) : Fin (N + 1) → ℝ :=
   sampleOlsBeta Φt N M S_outer (fun i ↦ empiricalQuantile (Y_inner i) α)
 
 /-- Second-stage OLS regression vector $\widehat{\beta}^{(M)}_{t,N,E}$ for the shortfall targets
-$(E^{(i)}_t)_{i=1}^M$ (`\label{alg:LSM}`). -/
+$(E^{(i)}_t)_{i=1}^M$ (Algorithm 1). -/
 noncomputable def algLsmStepBetaE {d N M n : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
     (S_outer : Fin M → Fin d → ℝ) (Y_inner : Fin M → Fin n → ℝ) (α : ℝ) : Fin (N + 1) → ℝ :=
   sampleOlsBeta Φt N M S_outer (fun i ↦ empiricalShortfall (Y_inner i) α)
 
 /-- Backward-recursive value regression coefficients $\widehat{\beta}^{(M)}_{t,N,V}$ of
-Algorithm 1 (`\label{alg:LSM}`), starting from $\widehat{\beta}^{(M)}_{T,N,V} := 0$. -/
+Algorithm 1, starting from $\widehat{\beta}^{(M)}_{T,N,V} := 0$. -/
 noncomputable def algLsmBetaValue {T d M n : ℕ}
     (g : Fin T → (Fin d → ℝ) → ℝ) (Φ : Fin T → ℕ → (Fin d → ℝ) → ℝ)
     (S_outer : Fin T → Fin M → Fin d → ℝ) (S_inner : Fin T → Fin M → Fin n → Fin d → ℝ)
@@ -149,7 +150,7 @@ noncomputable def algLsmBetaValue {T d M n : ℕ}
     algLsmStepBetaR (Φ t) (S_outer t) Y_inner α -
       (1 / (1 + η)) • algLsmStepBetaE (Φ t) (S_outer t) Y_inner α
 
-/-- **Two-stage vs. single-stage OLS equivalence (`\label{alg:LSM}`)**: regressing $R^{(i)}_t$ and
+/-- **Two-stage vs. single-stage OLS equivalence (Algorithm 1)**: regressing $R^{(i)}_t$ and
 $E^{(i)}_t$ separately onto $\mathbf{\Phi}_{t,N}(S^{(i)}_t)$ and forming
 $\widehat{\beta}^{(M)}_{t,N,R} - \frac{1}{1+\eta}\widehat{\beta}^{(M)}_{t,N,E}$ produces the exact
 same coefficient vector as single-stage OLS regression of $V^{(i)}_t = R^{(i)}_t -
@@ -171,13 +172,13 @@ theorem twoStageOlsBeta_eq_singleStageOlsBeta {d N M n : ℕ} (Φt : ℕ → (Fi
 
 end AlgorithmLSM
 
-/-! ### Section 4.2: Out-of-Sample Validation Metrics (`\eqref{eq:RMSE}`–`\eqref{eq:AROC}`) -/
+/-! ### Section 4.2: Out-of-Sample Validation Metrics (Eq. (27)–Eq. (30)) -/
 
 section ValidationMetrics
 
 /-- Root mean-squared error $\text{RMSE}_{Z,t} := \big(\frac{1}{M}\sum_{i=1}^M
 (Z^{(i)}_t - \widehat{\beta}_{t,N,Z}^\mathsf{T}\mathbf{\Phi}_{t,N}(S^{(i)}_t))^2\big)^{1/2}$
-(`\eqref{eq:RMSE}`). -/
+(Eq. (27)). -/
 noncomputable def lsmRmse {d N M : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
     (S_val : Fin M → Fin d → ℝ) (Z_val : Fin M → ℝ) (β : Fin (N + 1) → ℝ) : ℝ :=
   Real.sqrt ((1 / (M : ℝ)) *
@@ -190,7 +191,7 @@ lemma lsmRmse_nonneg {d N M : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
   Real.sqrt_nonneg _
 
 /-- Normalized root mean-squared error $\text{NRMSE}_{Z,t} := \text{RMSE}_{Z,t} \cdot
-\big(\frac{1}{M}\sum_{i=1}^M (Z^{(i)}_t)^2\big)^{-1/2}$ (`\eqref{eq:NRMSE}`). -/
+\big(\frac{1}{M}\sum_{i=1}^M (Z^{(i)}_t)^2\big)^{-1/2}$ (Eq. (28)). -/
 noncomputable def lsmNrmse {d N M : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
     (S_val : Fin M → Fin d → ℝ) (Z_val : Fin M → ℝ) (β : Fin (N + 1) → ℝ) : ℝ :=
   lsmRmse Φt S_val Z_val β * (Real.sqrt ((1 / (M : ℝ)) * ∑ i : Fin M, (Z_val i) ^ 2))⁻¹
@@ -203,8 +204,8 @@ lemma lsmNrmse_nonneg {d N M : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
 
 /-- Actual non-default probability
 $\text{ANDP}^{(i)}_t := \widehat{F}^{(i)}_t\big((\widehat{\beta}^{(M)}_{t,N,R})^\mathsf{T}
-\mathbf{\Phi}_{t,N}(S^{(i)}_t)\big)$ (`\eqref{eq:ANDP}`). -/
-noncomputable def lsmAndp {d N n : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
+\mathbf{\Phi}_{t,N}(S^{(i)}_t)\big)$ (Eq. (29)). -/
+@[expose] noncomputable def lsmAndp {d N n : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
     (s_i : Fin d → ℝ) (Y_inner_i : Fin n → ℝ) (β_R : Fin (N + 1) → ℝ) : ℝ :=
   empiricalCdf Y_inner_i (∑ j : Fin (N + 1), β_R j * basisVec Φt N s_i j)
 
@@ -215,7 +216,7 @@ lemma lsmAndp_def {d N n : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
       empiricalCdf Y_inner_i (∑ j : Fin (N + 1), β_R j * basisVec Φt N s_i j) := rfl
 
 /-- Pointwise evaluation of `lsmAndp`. -/
-@[simp] lemma lsmAndp_apply {d N n : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
+lemma lsmAndp_apply {d N n : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
     (s_i : Fin d → ℝ) (Y_inner_i : Fin n → ℝ) (β_R : Fin (N + 1) → ℝ) :
     lsmAndp Φt s_i Y_inner_i β_R =
       empiricalCdf Y_inner_i (∑ j : Fin (N + 1), β_R j * basisVec Φt N s_i j) := rfl
@@ -229,13 +230,13 @@ lemma lsmAndp_mem_Icc {d N n : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
 /-- Actual return on capital
 $\text{AROC}^{(i)}_t := (1 + \eta) E^{(i)}_t \cdot
 \big((\widehat{\beta}^{(M)}_{t,N,E})^\mathsf{T}\mathbf{\Phi}_{t,N}(S^{(i)}_t)\big)^{-1}$
-(`\eqref{eq:AROC}`). -/
+(Eq. (30)). -/
 noncomputable def lsmAroc {d N : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
     (s_i : Fin d → ℝ) (E_i η : ℝ) (β_E : Fin (N + 1) → ℝ) : ℝ :=
   ((1 + η) * E_i) * (∑ j : Fin (N + 1), β_E j * basisVec Φt N s_i j)⁻¹
 
 /-- When the regression prediction matches the realized excess loss $E^{(i)}_t \neq 0$,
-$\text{AROC}^{(i)}_t$ equals the target return $1 + \eta$ (`\eqref{eq:AROC}`). -/
+$\text{AROC}^{(i)}_t$ equals the target return $1 + \eta$ (Eq. (30)). -/
 lemma lsmAroc_eq_one_add_eta_of_exact {d N : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
     (s_i : Fin d → ℝ) (E_i η : ℝ) (β_E : Fin (N + 1) → ℝ) (hE : E_i ≠ 0)
     (hexact : ∑ j : Fin (N + 1), β_E j * basisVec Φt N s_i j = E_i) :
@@ -701,9 +702,9 @@ noncomputable def makehamSurvivalProb (a : ℕ) : ℝ :=
 (Section 4.1.2). -/
 structure LifeInsuranceParams (k : ℕ) where
   /-- Guaranteed minimum death benefit $D^*$. -/
-  D_star : ℝ
+  dStar : ℝ
   /-- Guaranteed minimum survival benefit $S^*$. -/
-  S_star : ℝ
+  sStar : ℝ
   /-- Nominal asset-backing share $c$ held per insured individual. -/
   c : ℝ
   /-- Initial ages $(a_1, \dots, a_k)$ at $t = 0$. -/
@@ -714,8 +715,8 @@ structure LifeInsuranceParams (k : ℕ) where
 /-- Small life insurance model ($k = 4$ cohorts, starting ages $50, 60, 70, 80$, $D^* = 100$,
 $S^* = 110$, Section 4.2.3). -/
 def smallLifeInsuranceParams (c : ℝ) (initSize : Fin 4 → ℕ) : LifeInsuranceParams 4 where
-  D_star := 100
-  S_star := 110
+  dStar := 100
+  sStar := 110
   c := c
   initAge := ![50, 60, 70, 80]
   initSize := initSize
@@ -723,8 +724,8 @@ def smallLifeInsuranceParams (c : ℝ) (initSize : Fin 4 → ℕ) : LifeInsuranc
 /-- Large life insurance model ($k = 10$ cohorts, starting ages $40, 45, \dots, 85$, $D^* = 100$,
 $S^* = 110$, Section 4.2.3). -/
 def largeLifeInsuranceParams (c : ℝ) (initSize : Fin 10 → ℕ) : LifeInsuranceParams 10 where
-  D_star := 100
-  S_star := 110
+  dStar := 100
+  sStar := 110
   c := c
   initAge := fun i ↦ 40 + 5 * i.val
   initSize := initSize
@@ -735,8 +736,8 @@ def lifeInsuranceCashFlow {k T : ℕ} (p : LifeInsuranceParams k)
     (Y_val F_val : Fin (T + 1) → ℝ) (N_alive : Fin (T + 1) → Fin k → ℕ) (t : Fin T) : ℝ :=
   let deaths : ℝ := ∑ i : Fin k, ((N_alive t.succ i : ℝ) - (N_alive t.castSucc i : ℝ))
   let survivors : ℝ := ∑ i : Fin k, (N_alive t.succ i : ℝ)
-  (max p.D_star (F_val t.succ) - p.c * Y_val t.succ) * deaths +
-    (if t.succ = Fin.last T then (max p.S_star (F_val t.succ) - p.c * Y_val t.succ) * survivors
+  (max p.dStar (F_val t.succ) - p.c * Y_val t.succ) * deaths +
+    (if t.succ = Fin.last T then (max p.sStar (F_val t.succ) - p.c * Y_val t.succ) * survivors
       else 0)
 
 /-- State-dependent cohort mortality mean $\mu_{t+1} := \sum_{i=1}^k N^i_t p^i_{t+1}$,
@@ -893,12 +894,12 @@ lemma fairCoinBool_condQuantile_bot (X : Bool → ℝ) (hX : X false ≤ X true)
       simp only [hnot_t, ↓reduceIte] at hcdf_q
       split_ifs at hcdf_q <;> linarith
 
-/-- **Counterexample to compiled equation `\eqref{eq:VaR_ineq_1}` (`arXiv:2101.10947v1`, Lemma 6)**:
+/-- **Counterexample to compiled equation Eq. (22) (`arXiv:2101.10947v2`, Lemma 6)**:
 on `Bool` with fair-coin measure and trivial $\sigma$-algebra `⊥`, taking
 $X(\text{false}) = Z(\text{false}) = 0$, $X(\text{true}) = Z(\text{true}) = 1$, $\alpha = 1/4$,
 and $\delta = 1/4$ gives
 $\mathrm{VaR}_{t,1/4}(-(X+Z)) = 2 > 0 = \mathrm{VaR}_{t,1/2}(-X) + \mathrm{VaR}_{t,3/4}(-Z)$,
-refuting the paper's compiled upper bound `\eqref{eq:VaR_ineq_1}`. -/
+refuting the paper's compiled upper bound Eq. (22). -/
 theorem erratum_VaR_ineq_1_counterexample (b : Bool) :
     let X : Bool → ℝ := fun x ↦ if x then 1 else 0
     let Z : Bool → ℝ := fun x ↦ if x then 1 else 0
@@ -917,11 +918,11 @@ theorem erratum_VaR_ineq_1_counterexample (b : Bool) :
   simp [X, Z, α, δ]
   norm_num
 
-/-- **Counterexample to compiled equation `\eqref{eq:VaR_ineq_2}` (`arXiv:2101.10947v1`, Lemma 6)**:
+/-- **Counterexample to compiled equation Eq. (23) (`arXiv:2101.10947v2`, Lemma 6)**:
 on `Bool` with fair-coin measure and trivial $\sigma$-algebra `⊥`, taking $X(\text{false}) = 0$,
 $X(\text{true}) = 1$, $Z = 0$, $\alpha = 1/2$, and $\delta = 1/4$ gives
 $\mathrm{VaR}_{t,1/2}(-(X+Z)) = 0 < 1 = \mathrm{VaR}_{t,1/4}(-X) - \mathrm{VaR}_{t,3/4}(-Z)$,
-refuting the paper's compiled lower bound `\eqref{eq:VaR_ineq_2}`. -/
+refuting the paper's compiled lower bound Eq. (23). -/
 theorem erratum_VaR_ineq_2_counterexample (b : Bool) :
     let X : Bool → ℝ := fun x ↦ if x then 1 else 0
     let Z : Bool → ℝ := 0
@@ -941,7 +942,7 @@ theorem erratum_VaR_ineq_2_counterexample (b : Bool) :
   simp [X, Z, α, δ]
   norm_num
 
-/-- **Counterexample to compiled equation `\eqref{eq:phi_interval}` (`arXiv:2101.10947v1`,
+/-- **Counterexample to compiled equation Eq. (25) (`arXiv:2101.10947v2`,
 Theorem 2)**: on `Bool` with fair-coin measure, trivial $\sigma$-algebra `⊥`, $\eta = 0$,
 $X(\text{false}) = 0$, $X(\text{true}) = 1$, $Y = X$, $\alpha = 1/2$, and $\delta = 1/4$, we have
 $\phi_{t,1/2}(X) = 0$, whereas the compiled interval $[\phi_{t,1/4}(X), \phi_{t,3/4}(X)] =
@@ -984,7 +985,7 @@ theorem erratum_phi_interval_counterexample (b : Bool) :
 multi-period valuation model on `Bool` (`T = 1`, `d = 1`, `N = 0`, `η = 0.06`, `α = 0.95`) where
 the filtration is non-trivial (`H 0 = ⊥`, `H 1 = ⊤`), the liability cash flow
 $L_1(\text{false}) = 1, L_1(\text{true}) = 3$ is non-constant, the population Gram matrix is
-strictly positive definite, `costOfCapitalUtility_isDynamicMonetaryUtility` (`\label{def:dynutil}`)
+strictly positive definite, `costOfCapitalUtility_isDynamicMonetaryUtility` (Definition 2)
 holds on the exact model filtration, and the recursive valuation `timePhiValue` takes distinct
 values across states. -/
 theorem joint_domain_nonvacuity_witness :

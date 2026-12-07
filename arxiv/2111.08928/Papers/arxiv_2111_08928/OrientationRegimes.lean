@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Akrout, Volodymyr Shyianov, Faouzi
    Bellili, Amine Mezghani, Robert W. Heath, "Achievable Rate of Near-Field Communications Based
-   on Physically Consistent Models", arXiv:2111.08928 (v1), https://arxiv.org/abs/2111.08928.
+   on Physically Consistent Models", arXiv:2111.08928 (v2), https://arxiv.org/abs/2111.08928.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 # Colinear and Parallel Orientation Regimes, Crossing Threshold, and Far-Field Consistency
 
 This module formalizes Section VI of *Achievable Rate of Near-Field Communications Based on
-Physically Consistent Models* (`arXiv:2111.08928v1`) under standard Lean axioms.
+Physically Consistent Models* (`arXiv:2111.08928v2`) under standard Lean axioms.
 
 We formalize the non-overlapping Chu sphere condition, the colinear ($\beta = 0, \gamma = \pi$)
 and parallel ($\beta = \pi/2, \gamma = 3\pi/2$) dipole orientation configurations, closed-form

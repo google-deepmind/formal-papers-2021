@@ -15,7 +15,7 @@ public import Papers.arxiv_2107_06822.IPMApplications
 # Convex Quadratic Programming, PDE Control, and Joint Witnesses (Section 4.2)
 
 This module formalizes Section 4.2 of Jacek Gondzio, Spyridon Pougkakiotis, and John W. Pearson,
-*"General-purpose preconditioning for regularized interior point methods"* (`arXiv:2107.06822v1`),
+*"General-purpose preconditioning for regularized interior point methods"* (`arXiv:2107.06822v2`),
 together with intended-domain joint non-vacuity witnesses for the general saddle-point and
 PDE-control quadratic programming regimes, under standard Lean axioms.
 

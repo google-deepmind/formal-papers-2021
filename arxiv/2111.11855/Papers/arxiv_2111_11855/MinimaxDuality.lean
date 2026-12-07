@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pourya Habib Zadeh, Suvrit Sra,
    "Introducing discrepancy values of matrices with application to bounding norms of
-   commutators", arXiv:2111.11855v1, https://arxiv.org/abs/2111.11855v1, DOI:
+   commutators", arXiv:2111.11855v3, https://arxiv.org/abs/2111.11855v3, DOI:
    https://doi.org/10.1016/j.laa.2022.06.026. Original paper copyright (c) 2022 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -27,7 +27,7 @@ Section 2 majorization preliminaries (`isWeaklyMajorizedBy_singularValuesVec_add
 rotation matrix family $R_n(\theta)$, Parker--Fillmore zero-diagonal unitary
 similarity, and Section 4.1 fundamental characterizations (Lemma 4.1, Theorem 4.2, Lemma 4.2,
 Sion's minimax Theorem 4.3, Theorem 4.4, Stampfli's $k = 1$ identity, and Corollary 4.5) for
-`arXiv:2111.11855v1`.
+`arXiv:2111.11855v3`.
 -/
 
 public section

@@ -42,7 +42,7 @@ static accelerated gradient tracking, formalized in Lean under standard Lean axi
 
 ## Source correspondence
 
-From `arxiv.tex` (`arXiv:2104.02596v1`), Sections 2.2–2.3 and 4.2:
+From `arxiv.tex` (`arXiv:2104.02596v5`), Sections 2.2–2.3 and 4.2:
 
 * Section 2.2, Theorem 1, and Section 4.2, equations–:
   `staticAccGT_nonstrong_energy_descent`, `staticAccGT_nonstrong_phi_sum_le`,

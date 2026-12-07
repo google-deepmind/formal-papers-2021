@@ -1,5 +1,7 @@
 # Oscillation time and damping coefficients in a nonlinear pendulum (`arXiv:2101.09400`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Jaime Arango, *"Oscillation time and damping coefficients in a nonlinear pendulum"* (`arXiv:2101.09400`, `math.CA`, submitted 22 January 2021, revised 24 June 2021; MSC2020: `34C15`, `34C25`).
 
 ## Scope
@@ -60,7 +62,7 @@ All line references below refer to the compiled LaTeX source `main.tex` (`arXiv:
 - **Title**: *Oscillation time and damping coefficients in a nonlinear pendulum*
 - **Author / Creator**: Jaime Arango
 - **Copyright**: Copyright © 2021 Jaime Arango (retained under Creative Commons Attribution 4.0 International).
-- **Source**: <https://arxiv.org/abs/2101.09400> (`arXiv:2101.09400`, `math.CA`, submitted 22 January 2021, revised 24 June 2021)
+- **Source**: <https://arxiv.org/abs/2101.09400> (`arXiv:2101.09400v2`, `math.CA`, submitted 22 January 2021, revised 24 June 2021)
 - **License**: Creative Commons Attribution 4.0 International (CC BY 4.0), <https://creativecommons.org/licenses/by/4.0/> (legal code: <https://creativecommons.org/licenses/by/4.0/legalcode>), provided without warranties pursuant to Section 5 of CC BY 4.0.
 - **Adaptation Notice**: The Lean 4 modules in `Papers/arxiv_2101_09400/` (`Papers/arxiv_2101_09400.lean`) and the accompanying `README.md` are an AI-generated Lean 4 formalization adapted from the source preprint.
 - **Non-Endorsement**: No endorsement of this formalization or adaptation by Jaime Arango is implied.

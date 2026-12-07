@@ -44,8 +44,7 @@ spread for the least-squares Three-Phase Infeasibility Analysis (TPIA) formulati
 
 Anchored to `arXiv:2110.11244` (`arXiv:2110.11244`, `v1`):
 
-- `Methodology.tex` (``–``, ``–
-  ``, lines 33, 58, 60): KKT multiplier identity `i_f = λ`, positivity
+- `Methodology.tex` (lines 33, 58, 60): KKT multiplier identity `i_f = λ`, positivity
   equivalence `|λ_k^Ω| > 0 ↔ |i_{f,k}^Ω| > 0`, and non-sparsity / spread of least-squares
   infeasibility currents across coupled networks.
 
@@ -54,7 +53,7 @@ Anchored to `arXiv:2110.11244` (`arXiv:2110.11244`, `v1`):
 None.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Optimization
 open scoped Topology BigOperators Matrix

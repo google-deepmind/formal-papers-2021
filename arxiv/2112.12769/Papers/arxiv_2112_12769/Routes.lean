@@ -7,7 +7,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Anirudh Subramanyam, Taner Cokyasar,
    Jeffrey Larson, Monique Stinson, "Joint Routing of Conventional and Range-Extended Electric
-   Vehicles in a Large Metropolitan Network", arXiv:2112.12769v1,
+   Vehicles in a Large Metropolitan Network", arXiv:2112.12769v2,
    https://arxiv.org/abs/2112.12769, DOI: https://doi.org/10.1016/j.trc.2022.103830. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -27,7 +27,7 @@ conservation, nonlinear hybrid/conventional path costs, feasible REEVRP solution
 objective attainment, comparative-static monotonicity, and an explicit feasible witness on
 `baselineDemoNetwork` from Subramanyam, Cokyasar, Larson, and Stinson,
 *Joint Routing of Conventional and Range-Extended Electric Vehicles in a Large Metropolitan
-Network* (`arXiv:2112.12769v1`, `content.tex`).
+Network* (`arXiv:2112.12769v2`, `content.tex`).
 
 ## Main declarations
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sidak Pal Singh, Gregor Bachmann, Thomas
    Hofmann, "Analytic Insights into Structure and Rank of Neural Network Hessian Maps",
-   arXiv:2106.16225 (v1), https://arxiv.org/abs/2106.16225. Original paper copyright (c) 2021
+   arXiv:2106.16225 (v2), https://arxiv.org/abs/2106.16225. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ Hessian $H_f$, the exact $2$-layer functional Hessian rank, the residual-weight 
 witness at depth $L = 3$, and the overall loss Hessian $H_{\mathcal{L}} = H_o + H_f$ rank bound,
 empirical rank gap, and network rank-deficiency identity from Sections 4.3–4.4 and Appendix S4 of
 S. P. Singh, G. Bachmann, and T. Hofmann, *Analytic Insights into Structure and Rank of Neural
-Network Hessian Maps* (`arXiv:2106.16225v1`) under standard Lean axioms.
+Network Hessian Maps* (`arXiv:2106.16225v2`) under standard Lean axioms.
 
 ## Main declarations
 

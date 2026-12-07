@@ -16,14 +16,14 @@ public import Papers.arxiv_2105_02385.Defs
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 
 /-!
 # Trifractional Brownian Motion: Interior Increment Covariance Bounds (Lemma 3.1(a)-(b))
 
 Formalization of the covariance rectangle formulas, mixed partial derivative representation, and
-Lemma 3.1(a)-(b) (`\eqref{eq_partial_C_HK}`, `\eqref{eq_upper_Bound_2d}`,
-`\eqref{eq_upper_Bound_2d1}`, `\eqref{eq_upper_Bound_2d2}`) of Han (`arXiv:2105.02385`). Boundary
-increment bounds (`j = 1`) and the Case-1 repair of Lemma 3.1(d) reside in
+Lemma 3.1(a)-(b) (Eqs. (3.6), (3.1), (3.2), and (3.3)) of Han (`arXiv:2105.02385`). Boundary
+increment bounds (`j = 1`) and the sharpened form of Lemma 3.1(d) reside in
 `Papers.arxiv_2105_02385.TrifractionalBoundaryBounds`.
 
 ## Main declarations
@@ -38,7 +38,7 @@ increment bounds (`j = 1`) and the Case-1 repair of Lemma 3.1(d) reside in
 * `Papers.arxiv_2105_02385.trifbmMixedDeriv`,
   `Papers.arxiv_2105_02385.trifbmMixedDeriv_le_bound1`,
   `Papers.arxiv_2105_02385.trifbmMixedDeriv_le_min`:
-  mixed derivative `∂_s ∂_t C_{H,K}` and pointwise bounds (`\eqref{eq_partial_C_HK}`).
+  mixed derivative `∂_s ∂_t C_{H,K}` and pointwise bounds (Eq. (3.6)).
 * `Papers.arxiv_2105_02385.lemma_upper_bound_1a`,
   `Papers.arxiv_2105_02385.lemma_upper_bound_1b_ge`,
   `Papers.arxiv_2105_02385.lemma_upper_bound_1b_lt`:
@@ -47,14 +47,14 @@ increment bounds (`j = 1`) and the Case-1 repair of Lemma 3.1(d) reside in
 ## Source correspondence
 
 * `TriGladysehv_210504.tex` (`arXiv:2105.02385`):
-  * ``: `Papers.arxiv_2105_02385.trifbmMixedDeriv_le_bound1`.
-  * ``: `Papers.arxiv_2105_02385.lemma_upper_bound_1a`.
-  * ``: `Papers.arxiv_2105_02385.lemma_upper_bound_1b_ge`.
-  * ``: `Papers.arxiv_2105_02385.lemma_upper_bound_1b_lt`.
+  * Eq. (3.6): `Papers.arxiv_2105_02385.trifbmMixedDeriv_le_bound1`.
+  * Lemma 3.1(a), Eq. (3.1): `Papers.arxiv_2105_02385.lemma_upper_bound_1a`.
+  * Lemma 3.1(b), Eq. (3.2): `Papers.arxiv_2105_02385.lemma_upper_bound_1b_ge`.
+  * Lemma 3.1(b), Eq. (3.3): `Papers.arxiv_2105_02385.lemma_upper_bound_1b_lt`.
 
 ## Formalization Notes
 
-None in this module (see `Papers.arxiv-2105.02385.TrifractionalBoundaryBounds` for Lemma 3.1(d)).
+None in this module (see `Papers.arxiv_2105_02385.TrifractionalBoundaryBounds` for Lemma 3.1(d)).
 -/
 
 namespace Papers.arxiv_2105_02385
@@ -68,41 +68,47 @@ open scoped NNReal ENNReal Real
 
 section CovarianceDifferences
 
-/-- Exact `trifbmCov` rectangle difference formula for `incrCov` of a trifractional Brownian
-motion. -/
+/-- Exact `trifbmCov` rectangle difference formula for `incrCov` of a centered Gaussian process
+with covariance kernel `trifbmCov H K`. -/
 theorem incrCov_trifbm_eq {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
-    {H K : ℝ} {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P) (m n j k : ℕ) :
+    {H K : ℝ} {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t) (m n j k : ℕ) :
     incrCov Z P m n j k =
       trifbmCov H K ((j : ℝ≥0) / 2 ^ m) ((k : ℝ≥0) / 2 ^ n) +
         trifbmCov H K (((j - 1 : ℕ) : ℝ≥0) / 2 ^ m) (((k - 1 : ℕ) : ℝ≥0) / 2 ^ n) -
         trifbmCov H K ((j : ℝ≥0) / 2 ^ m) (((k - 1 : ℕ) : ℝ≥0) / 2 ^ n) -
         trifbmCov H K (((j - 1 : ℕ) : ℝ≥0) / 2 ^ m) ((k : ℝ≥0) / 2 ^ n) := by
-  have hP := hZ.isProbabilityMeasure
-  rw [incrCov_eq_covariance_sub hZ.integrable_eval hZ.integral_eval]
-  rw [covariance_fun_sub_left (hZ.memLp_two_eval _) (hZ.memLp_two_eval _),
-    covariance_fun_sub_right (hZ.memLp_two_eval _) (hZ.memLp_two_eval _) (hZ.memLp_two_eval _),
-    covariance_fun_sub_right (hZ.memLp_two_eval _) (hZ.memLp_two_eval _) (hZ.memLp_two_eval _)]
-  · simp only [hZ.covariance_eval]
+  have hP := hZ_gp.isProbabilityMeasure
+  have hint (t : ℝ≥0) : Integrable (Z t) P := (hZ_gp.hasGaussianLaw_eval t).integrable
+  have hmem (t : ℝ≥0) : MemLp (Z t) 2 P := (hZ_gp.hasGaussianLaw_eval t).memLp_two
+  rw [incrCov_eq_covariance_sub hint hZ_mean]
+  rw [covariance_fun_sub_left (hmem _) (hmem _),
+    covariance_fun_sub_right (hmem _) (hmem _) (hmem _),
+    covariance_fun_sub_right (hmem _) (hmem _) (hmem _)]
+  · simp only [hZ_cov]
     ring
-  · exact (hZ.memLp_two_eval _).sub (hZ.memLp_two_eval _)
+  · exact (hmem _).sub (hmem _)
 
 /-- Boundary formula for `incrCov` when `j = 1` (`0 < H`, `0 < K`). -/
 theorem incrCov_trifbm_one_left {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H K : ℝ} (hH : 0 < H) (hK : 0 < K) {Z : ℝ≥0 → Ω → ℝ}
-    (hZ : IsTrifractionalBrownianMotion H K Z P) (m n k : ℕ) :
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t) (m n k : ℕ) :
     incrCov Z P m n 1 k =
       trifbmCov H K (1 / (2 : ℝ≥0) ^ m) ((k : ℝ≥0) / 2 ^ n) -
         trifbmCov H K (1 / (2 : ℝ≥0) ^ m) (((k - 1 : ℕ) : ℝ≥0) / 2 ^ n) := by
-  rw [incrCov_trifbm_eq hZ m n 1 k]
+  rw [incrCov_trifbm_eq hZ_gp hZ_mean hZ_cov m n 1 k]
   simp only [Nat.cast_one, Nat.sub_self, Nat.cast_zero, zero_div,
     trifbmCov_zero_left hH.ne' hK.ne', add_zero, sub_zero]
 
 /-- Diagonal origin-cell covariance `φ^{(m,n)}_{1,1}` of a trifractional Brownian motion. -/
 theorem incrCov_trifbm_one_one {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H K : ℝ} (hH : 0 < H) (hK : 0 < K) {Z : ℝ≥0 → Ω → ℝ}
-    (hZ : IsTrifractionalBrownianMotion H K Z P) (m n : ℕ) :
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t) (m n : ℕ) :
     incrCov Z P m n 1 1 = trifbmCov H K (1 / (2 : ℝ≥0) ^ m) (1 / (2 : ℝ≥0) ^ n) := by
-  rw [incrCov_trifbm_one_left hH hK hZ m n 1]
+  rw [incrCov_trifbm_one_left hH hK hZ_gp hZ_mean hZ_cov m n 1]
   simp [trifbmCov_zero_right hH.ne' hK.ne']
 
 /-- Pointwise bound `trifbmCov H K s t ≤ (s : ℝ) ^ (2 * H * K)` when `0 ≤ K`. -/
@@ -125,10 +131,11 @@ theorem trifbmCov_le_right {H K : ℝ} (hK : 0 ≤ K) (s t : ℝ≥0) :
 /-- Nonnegativity and scale bound for `φ^{(m,n)}_{1,1}`. -/
 theorem incrCov_trifbm_one_one_le {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H K : ℝ} (hH : 0 < H) (hK0 : 0 < K) (hK1 : K < 1) {Z : ℝ≥0 → Ω → ℝ}
-    (hZ : IsTrifractionalBrownianMotion H K Z P) (m n : ℕ) :
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t) (m n : ℕ) :
     0 ≤ incrCov Z P m n 1 1 ∧
       incrCov Z P m n 1 1 ≤ (2 : ℝ) ^ (-(2 * H * K * (m : ℝ))) := by
-  rw [incrCov_trifbm_one_one hH hK0 hZ m n]
+  rw [incrCov_trifbm_one_one hH hK0 hZ_gp hZ_mean hZ_cov m n]
   refine ⟨trifbmCov_nonneg H hK1.le _ _, ?_⟩
   refine (trifbmCov_le_left hK0.le _ _).trans_eq ?_
   have hcast : ((1 / (2 : ℝ≥0) ^ m : ℝ≥0) : ℝ) = (2 : ℝ) ^ (-(m : ℝ)) := by
@@ -164,7 +171,7 @@ theorem trifbmMixedDeriv_nonneg {H K s t : ℝ} (hK0 : 0 < K) (hK1 : K < 1)
   have hpow2 : 0 ≤ (s * t) ^ (2 * H - 1) := Real.rpow_nonneg (mul_nonneg hs ht) _
   positivity
 
-/-- Mixed derivative upper bound `\eqref{eq_partial_C_HK}`:
+/-- Mixed derivative upper bound (Eq. (3.6)):
 `trifbmMixedDeriv H K s t ≤ L₁ * (s * t) ^ (H * K - 1)` for `s, t > 0` and `0 < K < 1`. -/
 theorem trifbmMixedDeriv_le_bound1 {H K s t : ℝ} (hK0 : 0 < K) (hK1 : K < 1)
     (hs : 0 < s) (ht : 0 < t) :
@@ -290,13 +297,15 @@ private lemma dyadic_mul_rpow (p q m n : ℕ) (r : ℝ) :
   rw [hrew, Real.mul_rpow (by positivity) (by positivity), ← Real.rpow_mul two_pos.le]
 
 private lemma incrCov_eq_iterated_integral {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
-    {H K : ℝ} {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P)
+    {H K : ℝ} {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
     {m n j k : ℕ} (hj : 1 < j) (hk : 1 < k) :
     incrCov Z P m n j k =
       ∫ s in (((j - 1 : ℕ) : ℝ) / 2 ^ m)..((j : ℝ) / 2 ^ m),
         ∫ t in (((k - 1 : ℕ) : ℝ) / 2 ^ n)..((k : ℝ) / 2 ^ n),
           trifbmMixedDeriv H K s t := by
-  rw [incrCov_trifbm_eq hZ m n j k]
+  rw [incrCov_trifbm_eq hZ_gp hZ_mean hZ_cov m n j k]
   set a' : ℝ := ((j - 1 : ℕ) : ℝ) / 2 ^ m
   set a : ℝ := (j : ℝ) / 2 ^ m
   set b' : ℝ := ((k - 1 : ℕ) : ℝ) / 2 ^ n
@@ -399,12 +408,14 @@ private lemma trifbmMixedDeriv_integrableOn {H K a' a b' b : ℝ} (ha' : 0 < a')
 
 private lemma incrCov_le_const_mul_of_mixedDeriv_le {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {P : Measure Ω} {H K : ℝ} (hK0 : 0 < K) (hK1 : K < 1) {Z : ℝ≥0 → Ω → ℝ}
-    (hZ : IsTrifractionalBrownianMotion H K Z P) {m n j k : ℕ} (hj : 1 < j) (hk : 1 < k)
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
+    {m n j k : ℕ} (hj : 1 < j) (hk : 1 < k)
     {B : ℝ} (hB : ∀ s ∈ Icc (((j - 1 : ℕ) : ℝ) / 2 ^ m) ((j : ℝ) / 2 ^ m),
       ∀ t ∈ Icc (((k - 1 : ℕ) : ℝ) / 2 ^ n) ((k : ℝ) / 2 ^ n), trifbmMixedDeriv H K s t ≤ B) :
     0 ≤ incrCov Z P m n j k ∧
       incrCov Z P m n j k ≤ (2 : ℝ) ^ (-((m + n : ℕ) : ℝ)) * B := by
-  rw [incrCov_eq_iterated_integral hZ hj hk]
+  rw [incrCov_eq_iterated_integral hZ_gp hZ_mean hZ_cov hj hk]
   have ha'_pos : 0 < ((j - 1 : ℕ) : ℝ) / 2 ^ m := dyadic_pred_div_pos hj m
   have hb'_pos : 0 < ((k - 1 : ℕ) : ℝ) / 2 ^ n := dyadic_pred_div_pos hk n
   have ha_le : ((j - 1 : ℕ) : ℝ) / 2 ^ m ≤ (j : ℝ) / 2 ^ m := dyadic_pred_le j m
@@ -465,11 +476,13 @@ private lemma min_two_pow_factor {L J A B e₁ e₂ : ℝ} :
     Real.rpow_add two_pos]
   ring
 
-/-- **Lemma 3.1(a)** (`\eqref{eq_upper_Bound_2d}`): for `0 < H < 1`, `0 < K < 1`, `1 < j`, and
+/-- **Lemma 3.1(a)** (Eq. (3.1)): for `0 < H < 1`, `0 < K < 1`, `1 < j`, and
 `1 < k`, `0 ≤ φ^{(m,n)}_{j,k} ≤ L₁ 2^{-(n + m) H K} (k - 1)^{H K - 1} (j - 1)^{H K - 1}`. -/
 theorem lemma_upper_bound_1a {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H K : ℝ} (hH0 : 0 < H) (hH1 : H < 1) (hK0 : 0 < K) (hK1 : K < 1) {Z : ℝ≥0 → Ω → ℝ}
-    (hZ : IsTrifractionalBrownianMotion H K Z P) {m n j k : ℕ} (hj : 1 < j) (hk : 1 < k) :
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
+    {m n j k : ℕ} (hj : 1 < j) (hk : 1 < k) :
     0 ≤ incrCov Z P m n j k ∧
       incrCov Z P m n j k ≤
         trifbmBoundConst₁ H K * (2 : ℝ) ^ (-((n + m : ℕ) : ℝ) * (H * K)) *
@@ -483,7 +496,7 @@ theorem lemma_upper_bound_1a {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measur
     have : (0 : ℝ) < ((k - 1 : ℕ) : ℝ) := by exact_mod_cast Nat.sub_pos_of_lt hk
     positivity
   have hHK1 : H * K - 1 < 0 := by nlinarith
-  have hres := incrCov_le_const_mul_of_mixedDeriv_le hK0 hK1 hZ hj hk
+  have hres := incrCov_le_const_mul_of_mixedDeriv_le hK0 hK1 hZ_gp hZ_mean hZ_cov hj hk
     (B := trifbmBoundConst₁ H K * (a' * b') ^ (H * K - 1)) fun s hs t ht ↦ by
       have hs_pos : 0 < s := ha'_pos.trans_le hs.1
       have ht_pos : 0 < t := hb'_pos.trans_le ht.1
@@ -526,13 +539,15 @@ private lemma lemma_upper_bound_1b_div {H K : ℝ} (m n a : ℕ) :
             (2 : ℝ) ^ (-(m : ℝ) * (2 * H * K - 4 * H))) := by ring
     _ = _ := by rw [hpow]
 
-/-- **Lemma 3.1(b), case `1 / 2 ≤ H`** (`\eqref{eq_upper_Bound_2d1}`): for `1 / 2 ≤ H`, `0 < K < 1`,
+/-- **Lemma 3.1(b), case `1 / 2 ≤ H`** (Eq. (3.2)): for `1 / 2 ≤ H`, `0 < K < 1`,
 `1 < j`, and `1 < k`,
 `φ^{(m,n)}_{j,k} ≤ L₂ (j k)^{2 H - 1} min ((j-1)^{2HK-4H} / 2^{2Hn+(2HK-2H)m},
 (k-1)^{2HK-4H} / 2^{2Hm+(2HK-2H)n})`. -/
 theorem lemma_upper_bound_1b_ge {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H K : ℝ} (hH : 1 / 2 ≤ H) (hK0 : 0 < K) (hK1 : K < 1) {Z : ℝ≥0 → Ω → ℝ}
-    (hZ : IsTrifractionalBrownianMotion H K Z P) {m n j k : ℕ} (hj : 1 < j) (hk : 1 < k) :
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
+    {m n j k : ℕ} (hj : 1 < j) (hk : 1 < k) :
     incrCov Z P m n j k ≤
       trifbmBoundConst₂ H K * ((j : ℝ) * (k : ℝ)) ^ (2 * H - 1) *
         min (((j - 1 : ℕ) : ℝ) ^ (2 * H * K - 4 * H) /
@@ -544,7 +559,7 @@ theorem lemma_upper_bound_1b_ge {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Mea
   set b' : ℝ := ((k - 1 : ℕ) : ℝ) / 2 ^ n
   have ha'_pos : 0 < a' := dyadic_pred_div_pos hj m
   have hb'_pos : 0 < b' := dyadic_pred_div_pos hk n
-  have hres := incrCov_le_const_mul_of_mixedDeriv_le hK0 hK1 hZ hj hk
+  have hres := incrCov_le_const_mul_of_mixedDeriv_le hK0 hK1 hZ_gp hZ_mean hZ_cov hj hk
     (B := trifbmBoundConst₂ H K *
       min (a' ^ (2 * H * (K - 2))) (b' ^ (2 * H * (K - 2))) *
         (((j : ℝ) / 2 ^ m) * ((k : ℝ) / 2 ^ n)) ^ (2 * H - 1))
@@ -564,13 +579,15 @@ theorem lemma_upper_bound_1b_ge {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Mea
     lemma_upper_bound_1b_div (H := H) (K := K) m n (j - 1),
     add_comm m n, lemma_upper_bound_1b_div (H := H) (K := K) n m (k - 1)]
 
-/-- **Lemma 3.1(b), case `H < 1 / 2`** (`\eqref{eq_upper_Bound_2d2}`): for `0 < H < 1 / 2`,
+/-- **Lemma 3.1(b), case `H < 1 / 2`** (Eq. (3.3)): for `0 < H < 1 / 2`,
 `0 < K < 1`, `1 < j`, and `1 < k`,
 `φ^{(m,n)}_{j,k} ≤ L₂ ((j - 1)(k - 1))^{2H-1} min ((j-1)^{2HK-4H}/2^{2Hn+(2HK-2H)m},
 (k-1)^{2HK-4H}/2^{2Hm+(2HK-2H)n})`. -/
 theorem lemma_upper_bound_1b_lt {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H K : ℝ} (hH0 : 0 < H) (hH : H < 1 / 2) (hK0 : 0 < K) (hK1 : K < 1) {Z : ℝ≥0 → Ω → ℝ}
-    (hZ : IsTrifractionalBrownianMotion H K Z P) {m n j k : ℕ} (hj : 1 < j) (hk : 1 < k) :
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
+    {m n j k : ℕ} (hj : 1 < j) (hk : 1 < k) :
     incrCov Z P m n j k ≤
       trifbmBoundConst₂ H K * (((j - 1 : ℕ) : ℝ) * ((k - 1 : ℕ) : ℝ)) ^ (2 * H - 1) *
         min (((j - 1 : ℕ) : ℝ) ^ (2 * H * K - 4 * H) /
@@ -579,7 +596,7 @@ theorem lemma_upper_bound_1b_lt {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Mea
               (2 : ℝ) ^ (2 * H * (m : ℝ) + (2 * H * K - 2 * H) * (n : ℝ))) := by
   have ha'_pos : 0 < ((j - 1 : ℕ) : ℝ) / 2 ^ m := dyadic_pred_div_pos hj m
   have hb'_pos : 0 < ((k - 1 : ℕ) : ℝ) / 2 ^ n := dyadic_pred_div_pos hk n
-  have hres := incrCov_le_const_mul_of_mixedDeriv_le hK0 hK1 hZ hj hk
+  have hres := incrCov_le_const_mul_of_mixedDeriv_le hK0 hK1 hZ_gp hZ_mean hZ_cov hj hk
     (B := trifbmBoundConst₂ H K *
       min ((((j - 1 : ℕ) : ℝ) / 2 ^ m) ^ (2 * H * (K - 2)))
         ((((k - 1 : ℕ) : ℝ) / 2 ^ n) ^ (2 * H * (K - 2))) *

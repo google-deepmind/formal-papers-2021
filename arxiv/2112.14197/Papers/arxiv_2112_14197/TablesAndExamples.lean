@@ -20,7 +20,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 Formalization of the numerical comparison tables, Case-1 source-errata disproofs and sharp
 repairs, and explicit word examples of Dudek–Grytczuk–Ruciński, *Long twins in random words*
-(`arXiv:2112.14197v1`), under standard Lean axioms.
+(`arXiv:2112.14197v3`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -43,7 +43,7 @@ repairs, and explicit word examples of Dudek–Grytczuk–Ruciński, *Long twins
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2112.14197v1`):
+- `main.tex` (`arXiv:2112.14197v3`):
   - Table 1 (`\label{table:r=2}`, `main.tex:399-411`): `bukhZhouR2Bound`, `paperR2Bound`,
     `paperR2Bound_gt_bukhZhouR2Bound_iff`, `table1_bukhZhou_enclosures`, `table1_paper_enclosures`.
   - Table 2 (`\label{table:r,k}`, `main.tex:425-443`): `piProd`, `bukhZhouGeneralBound`,

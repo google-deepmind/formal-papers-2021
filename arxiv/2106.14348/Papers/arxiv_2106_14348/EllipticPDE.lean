@@ -10,38 +10,44 @@ module
    original authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2106_14348.BoxDomain
+public import PaperLib.Analysis.EllipticBoundarySystems.BoundaryTrace
 public import Papers.arxiv_2106_14348.PrimalDual
 public import TauCeti.Analysis.PDE.DirichletProblem
 
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Papers.arxiv_2106_14348.BoxDomain
+import Papers.arxiv_2106_14348.SobolevL2
 
 /-!
 # Second-Order Elliptic PDEs, Stochastic Expectation Loss, and Poisson Benchmark
 
 Formalizes the second-order elliptic application of Jianguo Huang, Haoqin Wang, and Tao Zhou,
 *An Augmented Lagrangian Deep Learning Method for Variational Problems with Essential Boundary
-Conditions* (`arXiv:2106.14348`, Section 2.2.1, Section 3 Eqs. (3.3)–(3.4), and Section 4.1),
+Conditions* (`arXiv:2106.14348`, Section 2.2.1, Section 3 Eqs. (3.2)–(3.3), and Section 4.1),
 under standard Lean axioms:
 
 1. **Elliptic Ritz functional and constrained variational solvability** (Section 2.2.1,
-   Eqs. `\label{elliptic PDE}` and `\label{Ritz}`): constructs `ellipticEnergyBilin`,
+   Eqs. (2.6) and (2.7)): constructs `ellipticEnergyBilin`,
    `ellipticForcingLinear`, and `ellipticRitzFunctional` on `TauCeti.W1p volume Ω 2`, proves
    coercivity on the zero-trace subspace `W^{1,2}_0(Ω)` for uniformly elliptic `A` and bounded
    nonnegative `c` on any bounded Lipschitz domain `Ω ⊆ ℝ^d` (`0 < d`), and deduces existence and
-   uniqueness of the constrained variational minimizer for any reachable trace `g`.
-2. **Elliptic augmented Lagrangian and saddle-point theory** (Section 2.2.1, Eq. `\label{PDF-PDE}`):
-   defines `ellipticAugLag` on `W^{1,2}(Ω) × L²(∂Ω)`, proves saddle-point uniqueness via trace
-   density (`denseRange_frontierTraceEuclidL`), characterizes saddle points via the Green
-   conormal boundary flux identity, and proves existence and uniqueness of the saddle point
-   whenever the weak solution's conormal boundary flux is $L^2(\partial\Omega)$-bounded.
+   uniqueness of the constrained variational minimizer for any reachable trace `g`. For `1 ≤ d ≤ 4`,
+   also constructs `ellipticEnergyBilinL2` and `ellipticRitzFunctionalL2` and proves coercivity and
+   variational solvability under the paper's exact `c ∈ L²(Ω)` hypothesis (`MemLp c 2`) via the
+   Sobolev embedding `W^{1,2}(Ω) ↪ L⁴(Ω)`.
+2. **Elliptic augmented Lagrangian and saddle-point theory** (Section 2.2.1, Eq. (2.8)):
+   defines `ellipticAugLag` (and `ellipticAugLagL2` for `1 ≤ d ≤ 4`, `c ∈ L²(Ω)`) on
+   `W^{1,2}(Ω) × L²(∂Ω)`, proves saddle-point uniqueness via trace density
+   (`denseRange_frontierTraceEuclidL`), characterizes saddle points via the Green conormal boundary
+   flux identity, and proves existence and uniqueness of the saddle point whenever the weak
+   solution's conormal boundary flux is $L^2(\partial\Omega)$-bounded.
 3. **Uniform probability expectation formulas and boundary sign discrepancy** (Section 3,
-   Eqs. `\label{PDE loss}` and `\label{PDE lambda}`): defines `uniformProbMeasure`, proves the
-   domain/boundary Monte Carlo expectation identities for `ellipticAugLag` and `repairedDualLS`,
-   and proves that the positive penalty term in Eq. `\label{PDE loss}` reverses sign when a
-   leading minus sign is distributed across the boundary expectation bracket.
+   Eqs. (3.2) and (3.3)): defines `uniformProbMeasure`, proves the
+   domain/boundary Monte Carlo expectation identities for `ellipticAugLag`, `ellipticAugLagL2`, and
+   `repairedDualLS`, and proves that the positive penalty term in Eq. (3.2) reverses
+   sign when a leading minus sign is distributed across the boundary expectation bracket.
 4. **Exact 2D/3D Poisson benchmark on `(0, 1)^d`** (Section 4.1): defines `poissonBenchSol` and
    `poissonBenchRhs`, proving smoothness, strict positivity `d / 4 ≤ u(x)` (so relative errors
    have strictly positive denominators for `0 < d`), and `-Δ u = f` everywhere on `ℝ^d`.
@@ -53,6 +59,15 @@ under standard Lean axioms:
   `Papers.arxiv_2106_14348.ellipticRitzFunctional`,
   `Papers.arxiv_2106_14348.isCoercive_zeroTraceForm_ellipticEnergyBilin`,
   `Papers.arxiv_2106_14348.existsUnique_isVariationalSol_ellipticRitz`.
+* `Papers.arxiv_2106_14348.ellipticEnergyBilinL2`,
+  `Papers.arxiv_2106_14348.ellipticRitzFunctionalL2`,
+  `Papers.arxiv_2106_14348.isCoercive_zeroTraceForm_ellipticEnergyBilinL2`,
+  `Papers.arxiv_2106_14348.existsUnique_isVariationalSol_ellipticRitzL2`,
+  `Papers.arxiv_2106_14348.ellipticAugLagL2`,
+  `Papers.arxiv_2106_14348.unique_isAugSaddlePoint_ellipticAugLagL2`,
+  `Papers.arxiv_2106_14348.isAugSaddlePoint_ellipticAugLagL2_iff_conormalFlux`,
+  `Papers.arxiv_2106_14348.existsUnique_isAugSaddlePoint_ellipticAugLagL2`,
+  `Papers.arxiv_2106_14348.existsUnique_isAugSaddlePoint_ellipticAugLagL2_traceSpace`.
 * `Papers.arxiv_2106_14348.ellipticAugLag`,
   `Papers.arxiv_2106_14348.unique_isAugSaddlePoint_ellipticAugLag`,
   `Papers.arxiv_2106_14348.isAugSaddlePoint_ellipticAugLag_iff_conormalFlux`,
@@ -61,6 +76,7 @@ under standard Lean axioms:
   `Papers.arxiv_2106_14348.isProbabilityMeasure_uniformProbMeasure`,
   `Papers.arxiv_2106_14348.integral_uniformProbMeasure`,
   `Papers.arxiv_2106_14348.ellipticAugLag_eq_expectation`,
+  `Papers.arxiv_2106_14348.ellipticAugLagL2_eq_expectation`,
   `Papers.arxiv_2106_14348.repairedDualLS_frontierTrace_eq_expectation`,
   `Papers.arxiv_2106_14348.paperPDELossBoundary_ne_true_of_trace_ne`.
 * `Papers.arxiv_2106_14348.poissonBenchSol`, `Papers.arxiv_2106_14348.poissonBenchRhs`,
@@ -71,15 +87,16 @@ under standard Lean axioms:
 ## Source correspondence
 
 Corresponds to `revision.tex` (`arXiv:2106.14348`):
-* Section 2.2.1, Eqs. `\label{elliptic PDE}`, `\label{PDF-PDE}` (lines 231–267):
+* Section 2.2.1, Eqs. (2.6)–(2.8) (lines 231–267):
   `ellipticEnergyBilin`, `ellipticForcingLinear`, `ellipticRitzFunctional`,
   `isCoercive_zeroTraceForm_ellipticEnergyBilin`, `existsUnique_isVariationalSol_ellipticRitz`,
   `ellipticAugLag`, `unique_isAugSaddlePoint_ellipticAugLag`,
   `isAugSaddlePoint_ellipticAugLag_iff_conormalFlux`,
   `existsUnique_isAugSaddlePoint_ellipticAugLag`,
-  `existsUnique_isAugSaddlePoint_ellipticAugLag_traceSpace`.
-* Section 3, Eqs. `\label{PDE loss}` and `\label{PDE lambda}` (lines 428–460):
-  `uniformProbMeasure`, `ellipticAugLag_eq_expectation`,
+  `existsUnique_isAugSaddlePoint_ellipticAugLag_traceSpace`, and their `1 ≤ d ≤ 4`, `c ∈ L²(Ω)`
+  counterparts `*L2`.
+* Section 3, Eqs. (3.2) and (3.3) (lines 428–460):
+  `uniformProbMeasure`, `ellipticAugLag_eq_expectation`, `ellipticAugLagL2_eq_expectation`,
   `repairedDualLS_frontierTrace_eq_expectation`, `paperPDELossBoundary_ne_true_of_trace_ne`.
 * Section 4.1, Dirichlet Poisson benchmark on `(0, 1)^d` (lines 532–546):
   `poissonBenchSol`, `poissonBenchRhs`, `contDiff_poissonBenchSol`,
@@ -87,17 +104,20 @@ Corresponds to `revision.tex` (`arXiv:2106.14348`):
 
 ## Formalization Notes
 
-* **Boundary expectation sign in Eq. `\label{PDE loss}` (Section 3, line 443)**: line 434 writes
+* **Boundary expectation sign in Eq. (3.2) (Section 3, line 443)**: line 434 writes
   `- ∫_Γ μ(v - g) dx + (β / 2) ∫_Γ (v - g)^2 dx`, whereas line 443 distributes a leading minus
   sign over `+ (β / 2)(v - g)^2` inside the bracket `- |Γ| E_η[μ(v - g) + (β / 2)(v - g)^2]`,
   reversing the sign of the positive penalty term (`paperPDELossBoundary_ne_true_of_trace_ne`).
-* **Integrability of `c v^2` in Eq. `\label{Ritz}` (Section 2.2.1, line 252)**: `c ∈ L²(Ω)`
-  guarantees `c v^2 ∈ L¹(Ω)` for general `v ∈ H¹(Ω)` in dimensions `d ≤ 4` (by `H¹ ↪ L⁴`),
+* **Integrability of `c v^2` in Eq. (2.7) (Section 2.2.1, line 252)**: `c ∈ L²(Ω)`
+  guarantees `c v^2 ∈ L¹(Ω)` for general `v ∈ H¹(Ω)` in dimensions `1 ≤ d ≤ 4` (by `H¹ ↪ L⁴`,
+  formalized in `ellipticEnergyBilinL2`, `isCoercive_zeroTraceForm_ellipticEnergyBilinL2`,
+  `existsUnique_isVariationalSol_ellipticRitzL2`, and
+  `existsUnique_isAugSaddlePoint_ellipticAugLagL2`),
   whereas in arbitrary dimension `d` boundedness `c ∈ L^∞(Ω)` is used to define the continuous
   bilinear form `ellipticEnergyBilin` on all of `W^{1,2}(Ω)`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -127,7 +147,7 @@ def ellipticEnergyBilin
 theorem ellipticEnergyBilin_def
     (hcoeff : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 (c x)) ⊤
       (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))))) :
-    ellipticEnergyBilin hcoeff = TauCeti.PDE.energyFormH1L hcoeff := rfl
+    ellipticEnergyBilin hcoeff = TauCeti.PDE.energyFormH1L hcoeff := by rfl
 
 @[simp, grind =]
 theorem ellipticEnergyBilin_apply
@@ -179,7 +199,7 @@ theorem ellipticForcingLinear_def
     ellipticForcingLinear f =
       (InnerProductSpace.toDual ℝ
         (Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))))) f).comp
-        TauCeti.W1p.valueL := rfl
+        TauCeti.W1p.valueL := by rfl
 
 @[simp, grind =]
 theorem ellipticForcingLinear_apply
@@ -198,7 +218,7 @@ theorem ellipticForcingLinear_eq_setIntegral
   rw [ellipticForcingLinear_apply, L2.inner_def]
   exact integral_congr_ae (Filter.Eventually.of_forall fun x ↦ by simp [mul_comm])
 
-/-- Elliptic Ritz energy functional `J(v) = (1 / 2) * a(v, v) - ℓ(v)` from Eq. `\label{Ritz}`. -/
+/-- Elliptic Ritz energy functional `J(v) = (1 / 2) * a(v, v) - ℓ(v)` from Eq. (2.7). -/
 def ellipticRitzFunctional
     (hcoeff : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 (c x)) ⊤
       (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
@@ -212,7 +232,7 @@ theorem ellipticRitzFunctional_def
       (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
     (f : Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))))) :
     ellipticRitzFunctional hcoeff f =
-      quadFunctional (ellipticEnergyBilin hcoeff) (ellipticForcingLinear f) := rfl
+      quadFunctional (ellipticEnergyBilin hcoeff) (ellipticForcingLinear f) := by rfl
 
 @[simp, grind =]
 theorem ellipticRitzFunctional_apply
@@ -221,7 +241,8 @@ theorem ellipticRitzFunctional_apply
     (f : Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
     (v : TauCeti.W1p volume Ω 2) :
     ellipticRitzFunctional hcoeff f v =
-      (1 / 2) * ellipticEnergyBilin hcoeff v v - ellipticForcingLinear f v := rfl
+      (1 / 2) * ellipticEnergyBilin hcoeff v v - ellipticForcingLinear f v :=
+  quadFunctional_apply (ellipticEnergyBilin hcoeff) (ellipticForcingLinear f) v
 
 private lemma isCoercive_energyFormH1L0_aux
     (hd : 0 < d) (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
@@ -287,7 +308,7 @@ theorem isCoercive_zeroTraceForm_ellipticEnergyBilin
           (TauCeti.PDE.frontierTraceEuclidL hd hΩ) w w := h2
 
 /-- **Unique variational solvability of the inhomogeneous elliptic Ritz problem**
-`\label{Ritz}`: for every boundary datum `g` in the range of `frontierTraceEuclidL hd hΩ`, there
+(Eq. (2.7)): for every boundary datum `g` in the range of `frontierTraceEuclidL hd hΩ`, there
 exists a unique `u : W^{1,2}(Ω)` minimizing `ellipticRitzFunctional hcoeff f` subject to
 `frontierTraceEuclidL hd hΩ u = g`. -/
 theorem existsUnique_isVariationalSol_ellipticRitz
@@ -311,11 +332,11 @@ theorem existsUnique_isVariationalSol_ellipticRitz
     (ellipticEnergyBilin_comm_of_isSymm_ae hcoeff hA_sym)
     (isCoercive_zeroTraceForm_ellipticEnergyBilin hd hΩ hA_ell hA_meas hc_meas hc_bound
       hc_nonneg hcoeff)
-    hg
+    ⟨hg.choose, mem_feasibleSet_iff.mpr hg.choose_spec⟩
 
 /-- Elliptic augmented Lagrangian functional
 `L_β(v, μ) = J(v) - ⟪μ, trace v - g⟫_{L²(Γ)} + (β / 2) ‖trace v - g‖_{L²(Γ)}^2` from
-Eq. `\label{PDF-PDE}`. -/
+Eq. (2.8). -/
 def ellipticAugLag
     (hd : 0 < d) (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
     (hcoeff : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 (c x)) ⊤
@@ -338,7 +359,7 @@ theorem ellipticAugLag_def
     (μ : Lp ℝ 2 (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))))) :
     ellipticAugLag hd hΩ hcoeff f g β v μ =
       hilbertAugLag (ellipticRitzFunctional hcoeff f)
-        (TauCeti.PDE.frontierTraceEuclidL hd hΩ) g β v μ := rfl
+        (TauCeti.PDE.frontierTraceEuclidL hd hΩ) g β v μ := by rfl
 
 /-- **Uniqueness of the elliptic saddle point**: on any bounded Lipschitz domain `Ω ⊆ ℝ^d`
 (`0 < d`), `ellipticAugLag` has at most one saddle point `(u, λ) ∈ W^{1,2}(Ω) × L²(∂Ω)`. -/
@@ -403,13 +424,25 @@ theorem isAugSaddlePoint_ellipticAugLag_iff_conormalFlux
     (ellipticEnergyBilin_comm_of_isSymm_ae hcoeff hA_sym)
     (ellipticEnergyBilin_self_nonneg hcoeff hA_psd hc_nonneg) hβ
 
+private lemma ae_psd_of_uniformlyEllipticOn
+    {d : ℕ} {Ω : Opens (EuclideanSpace ℝ (Fin d))}
+    {A : EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ} {lam0 Lam : ℝ}
+    (hA_ell : TauCeti.PDE.UniformlyEllipticOn (Ω : Set (EuclideanSpace ℝ (Fin d))) A lam0 Lam) :
+    ∀ᵐ x ∂volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))),
+      ∀ ξ : EuclideanSpace ℝ (Fin d), 0 ≤ ξ ⬝ᵥ (A x *ᵥ ξ) := by
+  rcases TauCeti.PDE.uniformlyEllipticOn_iff.mp hA_ell with ⟨hlam_pos, _, hquad⟩
+  filter_upwards [ae_restrict_mem Ω.isOpen.measurableSet] with x hx ξ
+  have hle := (hquad hx).1 ξ
+  rw [Matrix.toQuadraticForm'_apply] at hle
+  exact (mul_nonneg hlam_pos.le (sq_nonneg _)).trans hle
+
 /-- **Ciarlet's saddle-point existence and uniqueness for the elliptic augmented Lagrangian**
-(Section 2.2.1, Eq. `\label{PDF-PDE}`, line 266): for `0 ≤ β`, any reachable boundary datum
+(Section 2.2.1, Eq. (2.8), line 266): for `0 ≤ β`, any reachable boundary datum
 `g ∈ Set.range (frontierTraceEuclidL hd hΩ)`, and any uniformly elliptic symmetric `A` and
 bounded nonnegative `c` on a bounded Lipschitz domain `Ω ⊆ ℝ^d` (`0 < d`), if the variational
 solution `u` admits an $L^2(\partial\Omega)$ conormal boundary flux `lam` satisfying Green's
 first identity `a(u, w) - ⟪f, w⟫_{L²(Ω)} = ⟪lam, trace w⟫_{L²(∂Ω)}` for every `w ∈ W^{1,2}(Ω)`
-(as holds whenever `u ∈ C²(\bar{Ω})` or `H²(Ω)`), then `(u, lam)` is the unique saddle point in
+(as holds whenever `u ∈ C²(\bar{\Omega})` or `H²(Ω)`), then `(u, lam)` is the unique saddle point in
 `W^{1,2}(Ω) × L²(∂Ω)` of `ellipticAugLag`. -/
 theorem existsUnique_isAugSaddlePoint_ellipticAugLag
     (hd : 0 < d) (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
@@ -436,21 +469,14 @@ theorem existsUnique_isAugSaddlePoint_ellipticAugLag
       Lp ℝ 2 (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))),
       IsAugSaddlePoint (ellipticRitzFunctional hcoeff f)
         (TauCeti.PDE.frontierTraceEuclidL hd hΩ) g β p.1 p.2 := by
-  have hA_psd : ∀ᵐ x ∂volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))),
-      ∀ ξ : EuclideanSpace ℝ (Fin d), 0 ≤ ξ ⬝ᵥ (A x *ᵥ ξ) := by
-    rcases TauCeti.PDE.uniformlyEllipticOn_iff.mp hA_ell with ⟨hlam_pos, _, hquad⟩
-    filter_upwards [ae_restrict_mem Ω.isOpen.measurableSet] with x hx ξ
-    have hle := (hquad hx).1 ξ
-    rw [Matrix.toQuadraticForm'_apply] at hle
-    have hnonneg : 0 ≤ lam0 * ‖ξ‖ ^ 2 := mul_nonneg hlam_pos.le (sq_nonneg _)
-    exact hnonneg.trans hle
   have hc_ae_nonneg : ∀ᵐ x ∂volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))), 0 ≤ c x := by
     filter_upwards [ae_restrict_mem Ω.isOpen.measurableSet] with x hx
     exact hc_nonneg x hx
   have hsaddle : IsAugSaddlePoint (ellipticRitzFunctional hcoeff f)
       (TauCeti.PDE.frontierTraceEuclidL hd hΩ) g β u lam :=
-    (isAugSaddlePoint_ellipticAugLag_iff_conormalFlux hd hΩ hA_sym hA_psd hc_ae_nonneg hcoeff
-      f g hβ u lam).mpr ⟨hu.1, hflux⟩
+    (isAugSaddlePoint_ellipticAugLag_iff_conormalFlux hd hΩ hA_sym
+      (ae_psd_of_uniformlyEllipticOn hA_ell) hc_ae_nonneg hcoeff f g hβ u lam).mpr
+      ⟨mem_feasibleSet_iff.mp (isVariationalSol_iff.mp hu).1, hflux⟩
   exact ⟨(u, lam), hsaddle, fun p hp ↦
     unique_isAugSaddlePoint_ellipticAugLag hd hΩ hA_ell hA_meas hc_meas hc_bound hc_nonneg
       hA_sym hcoeff f g β hp hsaddle⟩
@@ -523,23 +549,402 @@ theorem existsUnique_isAugSaddlePoint_ellipticAugLag_traceSpace
         c₀ * ‖w‖ * ‖w‖ ≤ ellipticEnergyBilin hcoeff w w := by
     rcases hcoer with ⟨c₀, hc₀, hle⟩
     exact ⟨c₀, hc₀, fun w ↦ by simpa [ContinuousLinearMap.zeroTraceForm_apply] using hle w⟩
-  have hA_psd : ∀ᵐ x ∂volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))),
-      ∀ ξ : EuclideanSpace ℝ (Fin d), 0 ≤ ξ ⬝ᵥ (A x *ᵥ ξ) := by
-    rcases TauCeti.PDE.uniformlyEllipticOn_iff.mp hA_ell with ⟨hlam_pos, _, hquad⟩
-    filter_upwards [ae_restrict_mem Ω.isOpen.measurableSet] with x hx ξ
-    have hle := (hquad hx).1 ξ
-    rw [Matrix.toQuadraticForm'_apply] at hle
-    have hnonneg : 0 ≤ lam0 * ‖ξ‖ ^ 2 := mul_nonneg hlam_pos.le (sq_nonneg _)
-    exact hnonneg.trans hle
   have hc_ae_nonneg : ∀ᵐ x ∂volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))), 0 ≤ c x := by
     filter_upwards [ae_restrict_mem Ω.isOpen.measurableSet] with x hx
     exact hc_nonneg x hx
   exact existsUnique_isAugSaddlePoint_orthProjection (ellipticEnergyBilin hcoeff)
     (ellipticEnergyBilin_comm_of_isSymm_ae hcoeff hA_sym)
-    (ellipticEnergyBilin_self_nonneg hcoeff hA_psd hc_ae_nonneg)
+    (ellipticEnergyBilin_self_nonneg hcoeff (ae_psd_of_uniformlyEllipticOn hA_ell) hc_ae_nonneg)
     _ hK_closed ha₀ (ellipticForcingLinear f) gTrace hβ
 
 end EllipticVariational
+
+/-! ### 1b. Elliptic Form, Coercivity, and Saddle Points for `c ∈ L²(Ω)` (`1 ≤ d ≤ 4`) -/
+
+section EllipticVariationalL2
+
+variable {d : ℕ} {Ω : Opens (EuclideanSpace ℝ (Fin d))}
+  {A : EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ}
+  {c : EuclideanSpace ℝ (Fin d) → ℝ}
+
+/-- Continuous bilinear elliptic energy form
+`a(u, v) = ∫ x in Ω, (⟪A x (∇u x), ∇v x⟫ + c x * u x * v x)` on `W^{1,2}(Ω)` for `1 ≤ d ≤ 4`,
+bounded measurable `A`, and `c ∈ L²(Ω)` (matching Section 2.2.1, line 242 via `H¹(Ω) ↪ L⁴(Ω)`).
+-/
+def ellipticEnergyBilinL2
+    (hd : 0 < d) (hd4 : d ≤ 4)
+    (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hA : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc : MemLp c 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))))) :
+    TauCeti.W1p volume Ω 2 →L[ℝ] TauCeti.W1p volume Ω 2 →L[ℝ] ℝ :=
+  LinearMap.mkContinuousOfExistsBound₂
+    (LinearMap.mk₂ ℝ (fun u v ↦ TauCeti.PDE.energyFormH1 A 0 c u v)
+      (energyFormH1_zero_drift_add_left hd hd4 hΩ hA hc)
+      (fun r u v ↦ TauCeti.PDE.energyFormH1_smul_left A 0 c r u v)
+      (energyFormH1_zero_drift_add_right hd hd4 hΩ hA hc)
+      (fun r u v ↦ TauCeti.PDE.energyFormH1_smul_right A 0 c r u v))
+    (exists_energyFormH1_bound_of_memLp_two hd hd4 hΩ hA hc)
+
+@[simp, grind =]
+theorem ellipticEnergyBilinL2_apply
+    (hd : 0 < d) (hd4 : d ≤ 4)
+    (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hA : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc : MemLp c 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (u v : TauCeti.W1p volume Ω 2) :
+    ellipticEnergyBilinL2 hd hd4 hΩ hA hc u v = TauCeti.PDE.energyFormH1 A 0 c u v :=
+  by rfl
+
+/-- Symmetry of `ellipticEnergyBilinL2` when `A x` is symmetric almost everywhere on `Ω`. -/
+theorem ellipticEnergyBilinL2_comm_of_isSymm_ae
+    (hd : 0 < d) (hd4 : d ≤ 4)
+    (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hA : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc : MemLp c 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hA_sym : ∀ᵐ x ∂volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))), (A x).IsSymm)
+    (u v : TauCeti.W1p volume Ω 2) :
+    ellipticEnergyBilinL2 hd hd4 hΩ hA hc u v =
+      ellipticEnergyBilinL2 hd hd4 hΩ hA hc v u := by
+  rw [ellipticEnergyBilinL2_apply, ellipticEnergyBilinL2_apply]
+  exact TauCeti.PDE.energyFormH1_comm_of_isSymm_ae hA_sym u v
+
+/-- Nonnegativity of `ellipticEnergyBilinL2 hd hd4 hΩ hA hc v v` when `A x` is positive
+semidefinite and `0 ≤ c x` almost everywhere on `Ω`. -/
+theorem ellipticEnergyBilinL2_self_nonneg
+    (hd : 0 < d) (hd4 : d ≤ 4)
+    (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hA : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc : MemLp c 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hA_psd : ∀ᵐ x ∂volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))),
+      ∀ ξ : EuclideanSpace ℝ (Fin d), 0 ≤ ξ ⬝ᵥ (A x *ᵥ ξ))
+    (hc_nonneg : ∀ᵐ x ∂volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))), 0 ≤ c x)
+    (v : TauCeti.W1p volume Ω 2) :
+    0 ≤ ellipticEnergyBilinL2 hd hd4 hΩ hA hc v v := by
+  rw [ellipticEnergyBilinL2_apply, TauCeti.PDE.energyFormH1_def]
+  refine integral_nonneg_of_ae ?_
+  filter_upwards [hA_psd, hc_nonneg] with x hAx hcx
+  simp only [TauCeti.PDE.energyIntegrand_apply, TauCeti.PDE.jetField_apply,
+    TauCeti.PDE.matrixBilinearForm_apply, TauCeti.PDE.driftForm_apply,
+    TauCeti.PDE.massForm_apply, Pi.zero_apply, inner_zero_left, zero_mul, add_zero, mul_assoc]
+  exact add_nonneg (hAx (TauCeti.W1p.gradient v x)) (mul_nonneg hcx (mul_self_nonneg _))
+
+/-- Elliptic Ritz energy functional `J(v) = (1 / 2) * a(v, v) - ℓ(v)` from Eq. (2.7) for
+`1 ≤ d ≤ 4` and `c ∈ L²(Ω)`. -/
+def ellipticRitzFunctionalL2
+    (hd : 0 < d) (hd4 : d ≤ 4)
+    (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hA : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc : MemLp c 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (f : Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (v : TauCeti.W1p volume Ω 2) : ℝ :=
+  quadFunctional (ellipticEnergyBilinL2 hd hd4 hΩ hA hc) (ellipticForcingLinear f) v
+
+/-- Definitional unfolding of `ellipticRitzFunctionalL2`. -/
+theorem ellipticRitzFunctionalL2_def
+    (hd : 0 < d) (hd4 : d ≤ 4)
+    (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hA : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc : MemLp c 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (f : Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))))) :
+    ellipticRitzFunctionalL2 hd hd4 hΩ hA hc f =
+      quadFunctional (ellipticEnergyBilinL2 hd hd4 hΩ hA hc) (ellipticForcingLinear f) := by rfl
+
+@[simp, grind =]
+theorem ellipticRitzFunctionalL2_apply
+    (hd : 0 < d) (hd4 : d ≤ 4)
+    (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hA : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc : MemLp c 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (f : Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (v : TauCeti.W1p volume Ω 2) :
+    ellipticRitzFunctionalL2 hd hd4 hΩ hA hc f v =
+      (1 / 2) * ellipticEnergyBilinL2 hd hd4 hΩ hA hc v v - ellipticForcingLinear f v :=
+  quadFunctional_apply (ellipticEnergyBilinL2 hd hd4 hΩ hA hc) (ellipticForcingLinear f) v
+
+private lemma zero_energyFormH1_coercive
+    (hd : 0 < d) (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    {lam Lam : ℝ}
+    (hA_ell : TauCeti.PDE.UniformlyEllipticOn (Ω : Set (EuclideanSpace ℝ (Fin d))) A lam Lam)
+    (hA_meas : AEStronglyMeasurable A (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hA : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))))) :
+    ∃ c₀ > 0, ∀ w : LinearMap.ker (TauCeti.PDE.frontierTraceEuclidL hd hΩ).toLinearMap,
+      c₀ * ‖w‖ * ‖w‖ ≤ TauCeti.PDE.energyFormH1 A 0 0 (w : TauCeti.W1p volume Ω 2)
+        (w : TauCeti.W1p volume Ω 2) := by
+  have hcoer0 :
+      IsCoercive (TauCeti.PDE.energyFormH1L0 (c := (0 : EuclideanSpace ℝ (Fin d) → ℝ)) hA) :=
+    isCoercive_energyFormH1L0_aux (c := (0 : EuclideanSpace ℝ (Fin d) → ℝ)) (gamma := 0)
+      hd hΩ hA_ell hA_meas aestronglyMeasurable_const (fun _ _ ↦ by simp) (fun _ _ ↦ le_rfl) hA
+  rcases hcoer0 with ⟨c₀, hc₀, hle⟩
+  refine ⟨c₀, hc₀, fun w ↦ ?_⟩
+  let w0 : TauCeti.W1p0 volume Ω 2 :=
+    ⟨(w : TauCeti.W1p volume Ω 2),
+      (TauCeti.PDE.mem_w1p0Submodule_iff_frontierTraceEuclidL_eq_zero hd hΩ _).mpr w.2⟩
+  have hnorm : ‖w0‖ = ‖w‖ := (ClosedSubmodule.norm_coe w0).trans (Submodule.norm_coe w).symm
+  exact (congrArg (fun r : ℝ ↦ c₀ * r * r) hnorm.symm).trans_le
+    ((hle w0).trans_eq
+      (TauCeti.PDE.energyFormH1L0_apply (c := (0 : EuclideanSpace ℝ (Fin d) → ℝ)) hA w0 w0))
+
+/-- **Zero-trace coercivity on bounded Lipschitz domains for `c ∈ L²(Ω)` (`1 ≤ d ≤ 4`)**: if
+`Ω ⊆ ℝ^d` is a bounded Lipschitz domain, `A` is uniformly elliptic on `Ω` with bounded measurable
+entries, and `c ∈ L²(Ω)` is nonnegative almost everywhere on `Ω`, then
+`ContinuousLinearMap.zeroTraceForm (ellipticEnergyBilinL2 hd hd4 hΩ hA hc)
+(frontierTraceEuclidL hd hΩ)` is coercive on the kernel of the boundary trace operator. -/
+theorem isCoercive_zeroTraceForm_ellipticEnergyBilinL2
+    (hd : 0 < d) (hd4 : d ≤ 4)
+    (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    {lam Lam : ℝ}
+    (hA_ell : TauCeti.PDE.UniformlyEllipticOn (Ω : Set (EuclideanSpace ℝ (Fin d))) A lam Lam)
+    (hA_meas : AEStronglyMeasurable A (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hA : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc : MemLp c 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc_nonneg : ∀ᵐ x ∂volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))), 0 ≤ c x) :
+    IsCoercive
+      (ContinuousLinearMap.zeroTraceForm (ellipticEnergyBilinL2 hd hd4 hΩ hA hc)
+        (TauCeti.PDE.frontierTraceEuclidL hd hΩ)) := by
+  rcases zero_energyFormH1_coercive hd hΩ hA_ell hA_meas hA with ⟨c₀, hc₀, hle⟩
+  refine ⟨c₀, hc₀, fun w ↦ ?_⟩
+  have h1 :
+      ContinuousLinearMap.zeroTraceForm (ellipticEnergyBilinL2 hd hd4 hΩ hA hc)
+          (TauCeti.PDE.frontierTraceEuclidL hd hΩ) w w =
+        TauCeti.PDE.energyFormH1 A 0 0 (w : TauCeti.W1p volume Ω 2)
+            (w : TauCeti.W1p volume Ω 2) +
+          ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin d))),
+            c x * TauCeti.W1p.value (w : TauCeti.W1p volume Ω 2) x *
+              TauCeti.W1p.value (w : TauCeti.W1p volume Ω 2) x :=
+    ((ContinuousLinearMap.zeroTraceForm_apply (ellipticEnergyBilinL2 hd hd4 hΩ hA hc)
+      (TauCeti.PDE.frontierTraceEuclidL hd hΩ) w w).trans
+      (ellipticEnergyBilinL2_apply hd hd4 hΩ hA hc _ _)).trans
+      (energyFormH1_zero_drift_eq_add hd hd4 hΩ hA hc _ _)
+  have hmass_nonneg :
+      0 ≤ ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin d))),
+        c x * TauCeti.W1p.value (w : TauCeti.W1p volume Ω 2) x *
+          TauCeti.W1p.value (w : TauCeti.W1p volume Ω 2) x := by
+    refine integral_nonneg_of_ae ?_
+    filter_upwards [hc_nonneg] with x hcx
+    rw [mul_assoc]
+    exact mul_nonneg hcx (mul_self_nonneg _)
+  exact ((hle w).trans (le_add_of_nonneg_right hmass_nonneg)).trans_eq h1.symm
+
+/-- **Unique variational solvability of the inhomogeneous elliptic Ritz problem for `c ∈ L²(Ω)`
+(`1 ≤ d ≤ 4`)** (Eq. (2.7)): for every `c ∈ L²(Ω)` nonnegative almost everywhere and every
+boundary datum `g` in the range of `frontierTraceEuclidL hd hΩ`, there exists a unique
+`u : W^{1,2}(Ω)` minimizing `ellipticRitzFunctionalL2 hd hd4 hΩ hA hc f` subject to
+`frontierTraceEuclidL hd hΩ u = g`. -/
+theorem existsUnique_isVariationalSol_ellipticRitzL2
+    (hd : 0 < d) (hd4 : d ≤ 4)
+    (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    {lam Lam : ℝ}
+    (hA_ell : TauCeti.PDE.UniformlyEllipticOn (Ω : Set (EuclideanSpace ℝ (Fin d))) A lam Lam)
+    (hA_meas : AEStronglyMeasurable A (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hA_sym : ∀ᵐ x ∂volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))), (A x).IsSymm)
+    (hA : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc : MemLp c 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc_nonneg : ∀ᵐ x ∂volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))), 0 ≤ c x)
+    (f : Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    {g : Lp ℝ 2 (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))))}
+    (hg : g ∈ Set.range (TauCeti.PDE.frontierTraceEuclidL hd hΩ)) :
+    ∃! u : TauCeti.W1p volume Ω 2,
+      IsVariationalSol (ellipticRitzFunctionalL2 hd hd4 hΩ hA hc f)
+        (TauCeti.PDE.frontierTraceEuclidL hd hΩ) g u :=
+  existsUnique_isVariationalSol_quadFunctional
+    (ellipticEnergyBilinL2_comm_of_isSymm_ae hd hd4 hΩ hA hc hA_sym)
+    (isCoercive_zeroTraceForm_ellipticEnergyBilinL2 hd hd4 hΩ hA_ell hA_meas hA hc hc_nonneg)
+    ⟨hg.choose, mem_feasibleSet_iff.mpr hg.choose_spec⟩
+
+/-- Elliptic augmented Lagrangian functional for `1 ≤ d ≤ 4` and `c ∈ L²(Ω)`
+`L_β(v, μ) = J(v) - ⟪μ, trace v - g⟫_{L²(Γ)} + (β / 2) ‖trace v - g‖_{L²(Γ)}^2` from
+Eq. (2.8). -/
+def ellipticAugLagL2
+    (hd : 0 < d) (hd4 : d ≤ 4)
+    (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hA : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc : MemLp c 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (f : Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (g : Lp ℝ 2 (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (β : ℝ) (v : TauCeti.W1p volume Ω 2)
+    (μ : Lp ℝ 2 (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))))) :
+    ℝ :=
+  hilbertAugLag (ellipticRitzFunctionalL2 hd hd4 hΩ hA hc f)
+    (TauCeti.PDE.frontierTraceEuclidL hd hΩ) g β v μ
+
+/-- Definitional unfolding of `ellipticAugLagL2`. -/
+theorem ellipticAugLagL2_def
+    (hd : 0 < d) (hd4 : d ≤ 4)
+    (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hA : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc : MemLp c 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (f : Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (g : Lp ℝ 2 (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (β : ℝ) (v : TauCeti.W1p volume Ω 2)
+    (μ : Lp ℝ 2 (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))))) :
+    ellipticAugLagL2 hd hd4 hΩ hA hc f g β v μ =
+      hilbertAugLag (ellipticRitzFunctionalL2 hd hd4 hΩ hA hc f)
+        (TauCeti.PDE.frontierTraceEuclidL hd hΩ) g β v μ := by rfl
+
+/-- **Uniqueness of the elliptic saddle point for `c ∈ L²(Ω)` (`1 ≤ d ≤ 4`)**: on any bounded
+Lipschitz domain `Ω ⊆ ℝ^d` (`1 ≤ d ≤ 4`), `ellipticAugLagL2` has at most one saddle point
+`(u, λ) ∈ W^{1,2}(Ω) × L²(∂Ω)`. -/
+theorem unique_isAugSaddlePoint_ellipticAugLagL2
+    (hd : 0 < d) (hd4 : d ≤ 4)
+    (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    {lam Lam : ℝ}
+    (hA_ell : TauCeti.PDE.UniformlyEllipticOn (Ω : Set (EuclideanSpace ℝ (Fin d))) A lam Lam)
+    (hA_meas : AEStronglyMeasurable A (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hA_sym : ∀ᵐ x ∂volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))), (A x).IsSymm)
+    (hA : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc : MemLp c 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc_nonneg : ∀ᵐ x ∂volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))), 0 ≤ c x)
+    (f : Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (g : Lp ℝ 2 (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (β : ℝ)
+    {p₁ p₂ : TauCeti.W1p volume Ω 2 ×
+      Lp ℝ 2 (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))))}
+    (hp₁ : IsAugSaddlePoint (ellipticRitzFunctionalL2 hd hd4 hΩ hA hc f)
+      (TauCeti.PDE.frontierTraceEuclidL hd hΩ) g β p₁.1 p₁.2)
+    (hp₂ : IsAugSaddlePoint (ellipticRitzFunctionalL2 hd hd4 hΩ hA hc f)
+      (TauCeti.PDE.frontierTraceEuclidL hd hΩ) g β p₂.1 p₂.2) :
+    p₁ = p₂ := by
+  have hcoer := isCoercive_zeroTraceForm_ellipticEnergyBilinL2 hd hd4 hΩ hA_ell hA_meas hA hc
+    hc_nonneg
+  have hpos_ker : ∀ w ∈ LinearMap.ker (TauCeti.PDE.frontierTraceEuclidL hd hΩ).toLinearMap,
+      w ≠ 0 → 0 < ellipticEnergyBilinL2 hd hd4 hΩ hA hc w w := by
+    rcases hcoer with ⟨c₀, hc₀, hle⟩
+    intro w hw hw_ne
+    have hnw :
+        0 < ‖(⟨w, hw⟩ : LinearMap.ker (TauCeti.PDE.frontierTraceEuclidL hd hΩ).toLinearMap)‖ := by
+      rw [← Submodule.norm_coe]
+      exact norm_pos_iff.mpr hw_ne
+    exact lt_of_lt_of_le (mul_pos (mul_pos hc₀ hnw) hnw) (hle ⟨w, hw⟩)
+  exact hp₁.unique_quadFunctional_of_denseRange
+    (ellipticEnergyBilinL2_comm_of_isSymm_ae hd hd4 hΩ hA hc hA_sym) hpos_ker
+    (denseRange_frontierTraceEuclidL hd hΩ) hp₂
+
+/-- **Green conormal-flux characterization for `c ∈ L²(Ω)` (`1 ≤ d ≤ 4`)**:
+for `0 ≤ β`, `(u, λ)` is a saddle point of `ellipticAugLagL2` iff `trace u = g` and
+`a(u, w) - ⟪f, w⟫_{L²(Ω)} = ⟪λ, trace w⟫_{L²(∂Ω)}` for every `w ∈ W^{1,2}(Ω)`. -/
+theorem isAugSaddlePoint_ellipticAugLagL2_iff_conormalFlux
+    (hd : 0 < d) (hd4 : d ≤ 4)
+    (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hA_sym : ∀ᵐ x ∂volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))), (A x).IsSymm)
+    (hA_psd : ∀ᵐ x ∂volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))),
+      ∀ ξ : EuclideanSpace ℝ (Fin d), 0 ≤ ξ ⬝ᵥ (A x *ᵥ ξ))
+    (hA : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc : MemLp c 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc_nonneg : ∀ᵐ x ∂volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))), 0 ≤ c x)
+    (f : Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (g : Lp ℝ 2 (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    {β : ℝ} (hβ : 0 ≤ β) (u : TauCeti.W1p volume Ω 2)
+    (lam : Lp ℝ 2 (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))))) :
+    IsAugSaddlePoint (ellipticRitzFunctionalL2 hd hd4 hΩ hA hc f)
+        (TauCeti.PDE.frontierTraceEuclidL hd hΩ) g β u lam ↔
+      TauCeti.PDE.frontierTraceEuclidL hd hΩ u = g ∧
+        ∀ w : TauCeti.W1p volume Ω 2,
+          ellipticEnergyBilinL2 hd hd4 hΩ hA hc u w - ellipticForcingLinear f w =
+            ⟪lam, TauCeti.PDE.frontierTraceEuclidL hd hΩ w⟫_ℝ :=
+  isAugSaddlePoint_quadFunctional_iff_flux
+    (ellipticEnergyBilinL2_comm_of_isSymm_ae hd hd4 hΩ hA hc hA_sym)
+    (ellipticEnergyBilinL2_self_nonneg hd hd4 hΩ hA hc hA_psd hc_nonneg) hβ
+
+/-- **Ciarlet's saddle-point existence and uniqueness for the elliptic augmented Lagrangian with
+`c ∈ L²(Ω)` (`1 ≤ d ≤ 4`)** (Section 2.2.1, Eq. (2.8), line 266): for `0 ≤ β`, any
+uniformly elliptic symmetric `A` and nonnegative `c ∈ L²(Ω)` on a bounded Lipschitz domain
+`Ω ⊆ ℝ^d` (`1 ≤ d ≤ 4`), if the variational solution `u` admits an $L^2(\partial\Omega)$ conormal
+boundary flux `lam` satisfying Green's first identity, then `(u, lam)` is the unique saddle point
+in `W^{1,2}(Ω) × L²(∂Ω)` of `ellipticAugLagL2`. -/
+theorem existsUnique_isAugSaddlePoint_ellipticAugLagL2
+    (hd : 0 < d) (hd4 : d ≤ 4)
+    (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    {lam0 Lam : ℝ}
+    (hA_ell : TauCeti.PDE.UniformlyEllipticOn (Ω : Set (EuclideanSpace ℝ (Fin d))) A lam0 Lam)
+    (hA_meas : AEStronglyMeasurable A (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hA_sym : ∀ᵐ x ∂volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))), (A x).IsSymm)
+    (hA : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc : MemLp c 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc_nonneg : ∀ᵐ x ∂volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))), 0 ≤ c x)
+    (f : Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    {g : Lp ℝ 2 (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))))}
+    {u : TauCeti.W1p volume Ω 2}
+    (hu : IsVariationalSol (ellipticRitzFunctionalL2 hd hd4 hΩ hA hc f)
+      (TauCeti.PDE.frontierTraceEuclidL hd hΩ) g u)
+    (lam : Lp ℝ 2 (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hflux : ∀ w : TauCeti.W1p volume Ω 2,
+      ellipticEnergyBilinL2 hd hd4 hΩ hA hc u w - ellipticForcingLinear f w =
+        ⟪lam, TauCeti.PDE.frontierTraceEuclidL hd hΩ w⟫_ℝ)
+    {β : ℝ} (hβ : 0 ≤ β) :
+    ∃! p : TauCeti.W1p volume Ω 2 ×
+      Lp ℝ 2 (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))),
+      IsAugSaddlePoint (ellipticRitzFunctionalL2 hd hd4 hΩ hA hc f)
+        (TauCeti.PDE.frontierTraceEuclidL hd hΩ) g β p.1 p.2 := by
+  have hsaddle : IsAugSaddlePoint (ellipticRitzFunctionalL2 hd hd4 hΩ hA hc f)
+      (TauCeti.PDE.frontierTraceEuclidL hd hΩ) g β u lam :=
+    (isAugSaddlePoint_ellipticAugLagL2_iff_conormalFlux hd hd4 hΩ hA_sym
+      (ae_psd_of_uniformlyEllipticOn hA_ell) hA hc hc_nonneg f g hβ u lam).mpr
+      ⟨mem_feasibleSet_iff.mp (isVariationalSol_iff.mp hu).1, hflux⟩
+  exact ⟨(u, lam), hsaddle, fun p hp ↦
+    unique_isAugSaddlePoint_ellipticAugLagL2 hd hd4 hΩ hA_ell hA_meas hA_sym hA hc hc_nonneg
+      f g β hp hsaddle⟩
+
+/-- **Unconditional Ciarlet saddle-point existence and uniqueness on the Hilbert trace space for
+`c ∈ L²(Ω)` (`1 ≤ d ≤ 4`)**: for `0 < β`, any `f ∈ L²(Ω)`, any nonnegative `c ∈ L²(Ω)`, and any
+trace datum `gTrace ∈ (ker trace)ᗮ` with no extra boundary-flux regularity, the elliptic augmented
+Lagrangian with orthogonal trace projection admits a unique saddle point
+`(u, λ) ∈ W^{1,2}(Ω) × (ker trace)ᗮ`. -/
+theorem existsUnique_isAugSaddlePoint_ellipticAugLagL2_traceSpace
+    (hd : 0 < d) (hd4 : d ≤ 4)
+    (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    {lam0 Lam : ℝ}
+    (hA_ell : TauCeti.PDE.UniformlyEllipticOn (Ω : Set (EuclideanSpace ℝ (Fin d))) A lam0 Lam)
+    (hA_meas : AEStronglyMeasurable A (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hA_sym : ∀ᵐ x ∂volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))), (A x).IsSymm)
+    (hA : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc : MemLp c 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc_nonneg : ∀ᵐ x ∂volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))), 0 ≤ c x)
+    (f : Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (gTrace : (((TauCeti.PDE.frontierTraceEuclidL hd hΩ).ker :
+      Submodule ℝ (TauCeti.W1p volume Ω 2))ᗮ))
+    {β : ℝ} (hβ : 0 < β) :
+    ∃! p : TauCeti.W1p volume Ω 2 ×
+      (((TauCeti.PDE.frontierTraceEuclidL hd hΩ).ker :
+        Submodule ℝ (TauCeti.W1p volume Ω 2))ᗮ),
+      IsAugSaddlePoint (ellipticRitzFunctionalL2 hd hd4 hΩ hA hc f)
+        (Submodule.orthogonalProjectionOnto
+          (((TauCeti.PDE.frontierTraceEuclidL hd hΩ).ker :
+            Submodule ℝ (TauCeti.W1p volume Ω 2))ᗮ)) gTrace β p.1 p.2 := by
+  have hK_closed :
+      IsClosed (((TauCeti.PDE.frontierTraceEuclidL hd hΩ).ker :
+        Submodule ℝ (TauCeti.W1p volume Ω 2)) : Set (TauCeti.W1p volume Ω 2)) :=
+    isClosed_singleton.preimage (TauCeti.PDE.frontierTraceEuclidL hd hΩ).continuous
+  have hcoer := isCoercive_zeroTraceForm_ellipticEnergyBilinL2 hd hd4 hΩ hA_ell hA_meas hA hc
+    hc_nonneg
+  have ha₀ :
+      ∃ c₀ > 0, ∀ w : ((TauCeti.PDE.frontierTraceEuclidL hd hΩ).ker :
+        Submodule ℝ (TauCeti.W1p volume Ω 2)),
+        c₀ * ‖w‖ * ‖w‖ ≤ ellipticEnergyBilinL2 hd hd4 hΩ hA hc w w := by
+    rcases hcoer with ⟨c₀, hc₀, hle⟩
+    exact ⟨c₀, hc₀, fun w ↦ by simpa [ContinuousLinearMap.zeroTraceForm_apply] using hle w⟩
+  exact existsUnique_isAugSaddlePoint_orthProjection (ellipticEnergyBilinL2 hd hd4 hΩ hA hc)
+    (ellipticEnergyBilinL2_comm_of_isSymm_ae hd hd4 hΩ hA hc hA_sym)
+    (ellipticEnergyBilinL2_self_nonneg hd hd4 hΩ hA hc (ae_psd_of_uniformlyEllipticOn hA_ell)
+      hc_nonneg)
+    _ hK_closed ha₀ (ellipticForcingLinear f) gTrace hβ
+
+end EllipticVariationalL2
 
 /-! ### 2. Uniform Probability Measures and Stochastic Monte Carlo Reformulations -/
 
@@ -552,7 +957,7 @@ def uniformProbMeasure {α : Type*} [MeasurableSpace α] (μ : Measure α) (S : 
 
 /-- Definitional unfolding of `uniformProbMeasure`. -/
 theorem uniformProbMeasure_def {α : Type*} [MeasurableSpace α] (μ : Measure α) (S : Set α) :
-    uniformProbMeasure μ S = (μ S)⁻¹ • μ.restrict S := rfl
+    uniformProbMeasure μ S = (μ S)⁻¹ • μ.restrict S := by rfl
 
 /-- When `0 < μ S` and `μ S < ⊤`, `uniformProbMeasure μ S` is a probability measure. -/
 theorem isProbabilityMeasure_uniformProbMeasure {α : Type*} [MeasurableSpace α]
@@ -674,7 +1079,7 @@ private lemma ellipticAugLag_boundary_expectation {d : ℕ} (hd : 0 < d)
   exact ((measureReal_mul_integral_uniformProbMeasure hσ_pos _).trans setIntegral_univ).trans
     hbd_int
 
-/-- **Monte Carlo expectation identity for `ellipticAugLag`** (Eq. `\label{PDE loss}`,
+/-- **Monte Carlo expectation identity for `ellipticAugLag`** (Eq. (3.2),
 lines 430–444): expresses `ellipticAugLag` as `|Ω|` times the uniform expectation of the interior
 energy density over `Ω` minus `|Γ|` times the uniform expectation of
 `μ(η)(trace v(η) - g(η)) - (β / 2)(trace v(η) - g(η))^2` over `Γ`. -/
@@ -712,7 +1117,79 @@ theorem ellipticAugLag_eq_expectation {d : ℕ} (hd : 0 < d)
     exact sub_sub_add_eq_sub_sub
   exact haug.trans (congrArg₂ (· - ·) hdom_eq.symm hbd_eq.symm)
 
-/-- **Boundary expectation identity for `repairedDualLS`** (Eq. `\label{PDE lambda}`):
+private lemma ellipticAugLagL2_domain_expectation {d : ℕ} (hd : 0 < d) (hd4 : d ≤ 4)
+    {Ω : Opens (EuclideanSpace ℝ (Fin d))}
+    (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hne : (Ω : Set (EuclideanSpace ℝ (Fin d))).Nonempty)
+    {A : EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ}
+    {c : EuclideanSpace ℝ (Fin d) → ℝ}
+    (hA : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc : MemLp c 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (f : Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (v : TauCeti.W1p volume Ω 2) :
+    volume.real (Ω : Set (EuclideanSpace ℝ (Fin d))) *
+      ∫ x, ((1 / 2) * TauCeti.PDE.energyIntegrand (A x) 0 (c x)
+          (TauCeti.PDE.jetField v x) (TauCeti.PDE.jetField v x) -
+        f x * TauCeti.W1p.value v x)
+        ∂(uniformProbMeasure volume (Ω : Set (EuclideanSpace ℝ (Fin d)))) =
+    (1 / 2) * ellipticEnergyBilinL2 hd hd4 hΩ hA hc v v - ellipticForcingLinear f v := by
+  have hS_pos : 0 < volume.real (Ω : Set (EuclideanSpace ℝ (Fin d))) := by
+    rw [Measure.real_def]
+    exact ENNReal.toReal_pos (Ω.isOpen.measure_pos volume hne).ne'
+      (PaperLib.Analysis.Sobolev.isBounded_of_isBoundedLipschitzDomain hΩ).measure_lt_top.ne
+  have hint_en : Integrable (fun x ↦ (1 / 2 : ℝ) * TauCeti.PDE.energyIntegrand (A x) 0 (c x)
+      (TauCeti.PDE.jetField v x) (TauCeti.PDE.jetField v x))
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))) :=
+    (integrable_energyIntegrand_jetField_of_memLp_two hd hd4 hΩ hA hc v v).const_mul (1 / 2)
+  have hint_f : Integrable (fun x ↦ f x * TauCeti.W1p.value v x)
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))) :=
+    (Lp.memLp f).integrable_mul (Lp.memLp (TauCeti.W1p.value v))
+  rw [measureReal_mul_integral_uniformProbMeasure hS_pos, integral_sub hint_en hint_f,
+    integral_const_mul, ellipticEnergyBilinL2_apply, TauCeti.PDE.energyFormH1_def,
+    ellipticForcingLinear_eq_setIntegral]
+  simp only [Pi.zero_apply]
+
+/-- **Monte Carlo expectation identity for `ellipticAugLagL2`** (Eq. (3.2),
+lines 430–444, for `1 ≤ d ≤ 4` and `c ∈ L²(Ω)`): expresses `ellipticAugLagL2` as `|Ω|` times
+the uniform expectation of the interior energy density over `Ω` minus `|Γ|` times the uniform
+expectation of `μ(η)(trace v(η) - g(η)) - (β / 2)(trace v(η) - g(η))^2` over `Γ`. -/
+theorem ellipticAugLagL2_eq_expectation {d : ℕ} (hd : 0 < d) (hd4 : d ≤ 4)
+    {Ω : Opens (EuclideanSpace ℝ (Fin d))}
+    (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hne : (Ω : Set (EuclideanSpace ℝ (Fin d))).Nonempty)
+    {A : EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ}
+    {c : EuclideanSpace ℝ (Fin d) → ℝ}
+    (hA : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (hc : MemLp c 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (f : Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (g : Lp ℝ 2 (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    (β : ℝ) (v : TauCeti.W1p volume Ω 2)
+    (μ : Lp ℝ 2 (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))))) :
+    ellipticAugLagL2 hd hd4 hΩ hA hc f g β v μ =
+      volume.real (Ω : Set (EuclideanSpace ℝ (Fin d))) *
+        ∫ x, ((1 / 2) * TauCeti.PDE.energyIntegrand (A x) 0 (c x)
+            (TauCeti.PDE.jetField v x) (TauCeti.PDE.jetField v x) -
+          f x * TauCeti.W1p.value v x)
+          ∂(uniformProbMeasure volume (Ω : Set (EuclideanSpace ℝ (Fin d)))) -
+      (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))).real univ *
+        ∫ η, (μ η * (TauCeti.PDE.frontierTraceEuclidL hd hΩ v η - g η) -
+          (β / 2) * (TauCeti.PDE.frontierTraceEuclidL hd hΩ v η - g η) ^ 2)
+          ∂(uniformProbMeasure
+            (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))) univ) := by
+  have hdom_eq := ellipticAugLagL2_domain_expectation hd hd4 hΩ hne hA hc f v
+  have hbd_eq := ellipticAugLag_boundary_expectation hd hΩ hne g β v μ
+  have haug :
+      ellipticAugLagL2 hd hd4 hΩ hA hc f g β v μ =
+        ((1 / 2) * ellipticEnergyBilinL2 hd hd4 hΩ hA hc v v - ellipticForcingLinear f v) -
+          (⟪μ, TauCeti.PDE.frontierTraceEuclidL hd hΩ v - g⟫_ℝ -
+            (β / 2) * ‖TauCeti.PDE.frontierTraceEuclidL hd hΩ v - g‖ ^ 2) := by
+    rw [ellipticAugLagL2_def, hilbertAugLag_def, ellipticRitzFunctionalL2_apply]
+    exact sub_sub_add_eq_sub_sub
+  exact haug.trans (congrArg₂ (· - ·) hdom_eq.symm hbd_eq.symm)
+
+/-- **Boundary expectation identity for `repairedDualLS`** (Eq. (3.3)):
 `‖ν - (μ_k - β(B v_k - g))‖_{L²(Γ)}^2 = |Γ| * E_η[(ν(η) - μ_k(η) + β(B v_k(η) - g(η)))^2]`. -/
 theorem repairedDualLS_frontierTrace_eq_expectation {d : ℕ} (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
@@ -744,7 +1221,7 @@ theorem repairedDualLS_frontierTrace_eq_expectation {d : ℕ} (hd : 0 < d)
   simp only [RCLike.inner_apply, conj_trivial, hadd, hsub1, hsmul, hsub2, Pi.add_apply,
     Pi.sub_apply, Pi.smul_apply, smul_eq_mul, sq]
 
-/-- **Boundary sign discrepancy in Eq. `\label{PDE loss}` (line 443)**:
+/-- **Boundary sign discrepancy in Eq. (3.2) (line 443)**:
 when `0 < β` and `B v ≠ g`, the true augmented Lagrangian boundary term
 `-⟪μ, B v - g⟫_ℝ + (β / 2) ‖B v - g‖ ^ 2` differs by `β ‖B v - g‖ ^ 2 > 0` from the
 sign-reversed expression `-⟪μ, B v - g⟫_ℝ - (β / 2) ‖B v - g‖ ^ 2`. -/
@@ -770,7 +1247,7 @@ def poissonBenchSol (d : ℕ) (x : EuclideanSpace ℝ (Fin d)) : ℝ :=
 
 /-- Definitional unfolding of `poissonBenchSol`. -/
 theorem poissonBenchSol_def (d : ℕ) (x : EuclideanSpace ℝ (Fin d)) :
-    poissonBenchSol d x = ∑ i : Fin d, (Real.sin (2 * Real.pi * x i) + 5 / 4) := rfl
+    poissonBenchSol d x = ∑ i : Fin d, (Real.sin (2 * Real.pi * x i) + 5 / 4) := by rfl
 
 /-- Exact Poisson right-hand side `f(x) = -Δu(x) = 4π² ∑_{i=1}^d sin(2π x_i)` on `(0, 1)^d`
 matching `poissonBenchSol` in Section 4.1 (line 542). -/
@@ -779,7 +1256,7 @@ def poissonBenchRhs (d : ℕ) (x : EuclideanSpace ℝ (Fin d)) : ℝ :=
 
 /-- Definitional unfolding of `poissonBenchRhs`. -/
 theorem poissonBenchRhs_def (d : ℕ) (x : EuclideanSpace ℝ (Fin d)) :
-    poissonBenchRhs d x = 4 * Real.pi ^ 2 * ∑ i : Fin d, Real.sin (2 * Real.pi * x i) := rfl
+    poissonBenchRhs d x = 4 * Real.pi ^ 2 * ∑ i : Fin d, Real.sin (2 * Real.pi * x i) := by rfl
 
 /-- `poissonBenchSol d` is smooth (`C^∞`) on `EuclideanSpace ℝ (Fin d)`. -/
 theorem contDiff_poissonBenchSol (d : ℕ) : ContDiff ℝ ⊤ (poissonBenchSol d) := by

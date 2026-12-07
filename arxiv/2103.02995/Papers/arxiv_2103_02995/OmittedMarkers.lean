@@ -23,7 +23,7 @@ import TauCeti.GroupTheory.FreeGroup.CyclicallyReduced
 import TauCeti.GroupTheory.PresentedGroup
 
 /-!
-# Section 3 (Part 2B-3): Omitted-Generator Reduction for Theorem 3.8 (`\label{thm:markers}`)
+# Section 3 (Part 2B-3): Omitted-Generator Reduction for Theorem 3.8
 
 Formalizes the free-product normal-form injectivity lemma for subgroup substitutions and extends
 the full-support private-marker theorem (`PrivateMarkers.lean`, `arXiv:2103.02995v2`) to arbitrary
@@ -45,9 +45,9 @@ the relator does not collapse all private markers on its support.
 
 ## Source correspondence
 
-- Theorem 3.8 (`\label{thm:markers}`, `main.tex` L1130–1139, `arXiv:2103.02995v2`),
+- Theorem 3.8 (`main.tex` L1130–1139, `arXiv:2103.02995v2`),
   extending the inductive step to generators omitted by `r` via Magnus's Freiheitssatz and normal
-  forms in `G₀ ∗ F_{β₂}` (see `\label{lem:lettersappear}` and `PrivateMarkers.lean` for the
+  forms in `G₀ ∗ F_{β₂}` (see Lemma 3.10 and `PrivateMarkers.lean` for the
   single-support non-cyclically-reduced boundary case).
 -/
 
@@ -1257,7 +1257,7 @@ private lemma freeForSubstitutionFreeGroup_of_private_markers_same_univ
     rw [freeForSubstitutionFreeGroup_iff, ← hbig_eq]
     exact hbig_inj
 
-/-- **Theorem 3.8 (General Omitted-Generator Form)** (`\label{thm:markers}`, L1130–1139):
+/-- **Theorem 3.8 (General Omitted-Generator Form)** (L1130–1139):
 for any alphabet `β`, relator `r : FreeGroup β`, and private-marker family `p : β → FreeGroup α`,
 `p` is free for substitution into `PresentedGroup {r}` provided that either `r = 1` or some
 generator `i₀ ∈ letterSet (cyclicallyReduce r)` retains its private marker `a i₀` in
@@ -1364,7 +1364,7 @@ private lemma mem_cyclicallyReduce_lift_of_support {α : Type u} {β : Type v} [
       (hconj_lift.trans (isConj_cyclicallyReduce (FreeGroup.lift p (cyclicallyReduce r)))))
   exact hlet_eq ▸ h
 
-/-- **Theorem 3.8 (At-Least-Two-Generator Support Case)** (`\label{thm:markers}`, L1130–1139):
+/-- **Theorem 3.8 (At-Least-Two-Generator Support Case)** (L1130–1139):
 whenever `cyclicallyReduce r` contains at least two distinct letters of `β`, any private-marker
 family `p : β → FreeGroup α` is free for substitution into `PresentedGroup {r}` without requiring
 the pieces `p i` to be cyclically reduced. -/

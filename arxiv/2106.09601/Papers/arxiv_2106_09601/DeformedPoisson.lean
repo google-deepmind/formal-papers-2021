@@ -30,7 +30,7 @@ P. Schupp), proved under standard Lean axioms:
    and `fiberCovDeriv_comm_eq_frameCurvature`.
 3. **Deformed classical master system and frame pullback solution**:
    `altFourTensor`, `SatisfiesDeformedMasterAt`, and `satisfiesDeformedMasterAt_pullback_zero`
-   (Eqs. (2.15)–(2.16)).
+   (Eqs. (2.18)–(2.19)).
 
 ## Main declarations
 
@@ -49,7 +49,7 @@ P. Schupp), proved under standard Lean axioms:
 ## Source correspondence
 
 - `gradedPA_non-geom-fluxes2.tex` (`arXiv:2106.09601v1`):
-  Section 2.2 `\label{PB-new}`, and lines 182–249.
+  Section 2.2 (Eqs. (2.13)–(2.19), lines 182–249).
 
 ## Formalization Notes
 
@@ -582,7 +582,7 @@ theorem altFourTensor_def {d : ℕ}
 
 /-- Deformed classical master equation system at a point `x` for a fiber metric `𝒢`, connection
 `Γ`, curvature `R`, dual anchor `ρtilde^{α i}`, and 3-form/trivector coefficients `C^{α β γ}`
-(Eq. (2.16) of `arXiv:2106.09601v1`). -/
+(Eq. (2.18) of `arXiv:2106.09601v1`). -/
 def SatisfiesDeformedMasterAt {d : ℕ}
     (𝒢 : EuclideanSpace ℝ (Fin d) → Matrix (Fin d ⊕ Fin d) (Fin d ⊕ Fin d) ℝ)
     (Γ : EuclideanSpace ℝ (Fin d) → Fin d → Matrix (Fin d ⊕ Fin d) (Fin d ⊕ Fin d) ℝ)
@@ -627,7 +627,7 @@ theorem satisfiesDeformedMasterAt_def {d : ℕ}
           α β γ δ = 0)) := by
   rfl
 
-/-- Pullback solution theorem (Eq. (2.17) of `arXiv:2106.09601v1`): for a constant canonical
+/-- Pullback solution theorem (Eq. (2.19) of `arXiv:2106.09601v1`): for a constant canonical
 dual anchor `ρtilde_can` satisfying `ρtilde_canᵀ η ρtilde_can = 0`, any `C²` invertible frame `ℰ`
 produces the deformed solution `ρtilde' y = (ℰ y)⁻¹ * ρtilde_can` and `C = 0` solving
 `SatisfiesDeformedMasterAt (fun y ↦ frameMetric (ℰ y)) (frameConnMatrix ℰ) (frameCurvature _)

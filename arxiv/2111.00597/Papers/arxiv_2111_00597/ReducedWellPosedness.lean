@@ -21,7 +21,7 @@ triple `(y_N*, p_N*, u_N*)` solving `(P_N)` via strongly monotone variational in
 defines the reduced basis optimal value function $J_N^\ast$ and RB-MPC feedback law
 $\kappa_N(y_0) = u_N^{\ast,1}$ from Sections 2.1 and 3 of Saskia Dietze and Martin A. Grepl,
 *"Reduced Order Model Predictive Control for Parametrized Parabolic Partial Differential
-Equations"* (`arXiv:2111.00597`, `2021-10-31`, compiled source `rb_mpc_arxiv.tex`).
+Equations"* (`arXiv:2111.00597v2`, updated `2022-10-25`, compiled source `rb_mpc_arxiv.tex`).
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ Equations"* (`arXiv:2111.00597`, `2021-10-31`, compiled source `rb_mpc_arxiv.tex
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -263,7 +263,8 @@ theorem existsUnique_reducedOptimalityTriple_of_init (Y_N : Submodule ℝ Y) [Co
             S.lam * ‖(u₁ - u₂) k‖ ^ 2 - S.controlForm (δu k) (δp k) := by
         intro k
         have heq : (e.symm (S.lam • δu - S.controlAdjoint δp)) k =
-            S.lam • (u₁ - u₂) k - S.controlAdjointVec (δp k) := rfl
+            S.lam • (u₁ - u₂) k - S.controlAdjointVec (δp k) := by
+          rw [controlAdjoint_def]; rfl
         rw [heq, inner_sub_left, real_inner_smul_left, real_inner_self_eq_norm_sq,
           S.inner_controlAdjointVec]
         rfl
@@ -273,7 +274,7 @@ theorem existsUnique_reducedOptimalityTriple_of_init (Y_N : Submodule ℝ Y) [Co
         S.τ * S.σ₁ * ∑ k : Fin K, S.obsInner (δy k.succ) (δy k.succ) +
           S.σ₂ * S.obsInner (δy (Fin.last K)) (δy (Fin.last K)) := by
       have h1 := S.sum_obsInner_eq_controlInner_of_eq hK (y_d := 0) (y := δy) (p := δp)
-        (z := δy) (h := δu) rfl
+        (z := δy) (h := δu) (S.reducedStateTrajectory_zero Y_N 0 δu)
         (fun k ↦ by
           have := S.apply_reducedStateStep_eq Y_N (δy k.castSucc) (δu k)
             (S.reducedAdjointTrajectory_mem Y_N hK 0 δy k)
@@ -299,7 +300,7 @@ theorem existsUnique_reducedOptimalityTriple_of_init (Y_N : Submodule ℝ Y) [Co
     rw [hinner]
     linarith
   set Cp : ℝ := (S.controlDualNormSq / S.αLB ^ 2) *
-      (2 * S.C_D ^ 4 * S.σ₁ ^ 2 / S.αLB ^ 2 + S.σ₂ ^ 2)
+      (2 * S.cD ^ 4 * S.σ₁ ^ 2 / S.αLB ^ 2 + S.σ₂ ^ 2)
   have hCp_nonneg : 0 ≤ Cp := by
     have := S.controlDualNormSq_nonneg
     have := S.hαLB_pos.le
@@ -326,7 +327,8 @@ theorem existsUnique_reducedOptimalityTriple_of_init (Y_N : Submodule ℝ Y) [Co
     have h_y : S.mass (δy (Fin.last K)) (δy (Fin.last K)) +
         S.τ * ∑ k : Fin K, S.a (δy k.succ) (δy k.succ) ≤
         (S.controlDualNormSq / S.αLB) * (S.τ * ‖u₁ - u₂‖ ^ 2) := by
-      have h := S.mass_last_add_sum_a_le_of_stateEq (y := δy) (u := δu) rfl fun k ↦ by
+      have h := S.mass_last_add_sum_a_le_of_stateEq (y := δy) (u := δu)
+        (S.reducedStateTrajectory_zero Y_N 0 δu) fun k ↦ by
         have := S.apply_reducedStateStep_eq Y_N (δy k.castSucc) (δu k)
           (S.reducedStateTrajectory_mem Y_N Y_N.zero_mem δu k.succ)
         rwa [← S.reducedStateTrajectory_succ Y_N 0 δu k] at this
@@ -346,16 +348,16 @@ theorem existsUnique_reducedOptimalityTriple_of_init (Y_N : Submodule ℝ Y) [Co
           S.apply_reducedAdjointTrajectory_last Y_N hK 0 δy
             (S.reducedAdjointTrajectory_mem Y_N hK 0 δy (lastStep hK)))
     have hobs_sum : S.τ * ∑ k : Fin K, S.obsInner (δy k.succ) (δy k.succ) ≤
-        (S.C_D ^ 2 / S.αLB) * (S.τ * ∑ k : Fin K, S.a (δy k.succ) (δy k.succ)) := by
+        (S.cD ^ 2 / S.αLB) * (S.τ * ∑ k : Fin K, S.a (δy k.succ) (δy k.succ)) := by
       have h1 : ∑ k : Fin K, S.obsInner (δy k.succ) (δy k.succ) ≤
-          ∑ k : Fin K, (S.C_D ^ 2 / S.αLB) * S.a (δy k.succ) (δy k.succ) := by
+          ∑ k : Fin K, (S.cD ^ 2 / S.αLB) * S.a (δy k.succ) (δy k.succ) := by
         refine Finset.sum_le_sum fun k _ ↦ ?_
         have hcd := S.obsInner_self_le_C_D_sq (δy k.succ)
         have ha := S.ha_coercive (δy k.succ)
         have hα := S.hαLB_pos
-        calc S.obsInner (δy k.succ) (δy k.succ) ≤ S.C_D ^ 2 * ‖δy k.succ‖ ^ 2 := hcd
-          _ = (S.C_D ^ 2 / S.αLB) * (S.αLB * ‖δy k.succ‖ ^ 2) := by field_simp [hα.ne']
-          _ ≤ (S.C_D ^ 2 / S.αLB) * S.a (δy k.succ) (δy k.succ) :=
+        calc S.obsInner (δy k.succ) (δy k.succ) ≤ S.cD ^ 2 * ‖δy k.succ‖ ^ 2 := hcd
+          _ = (S.cD ^ 2 / S.αLB) * (S.αLB * ‖δy k.succ‖ ^ 2) := by field_simp [hα.ne']
+          _ ≤ (S.cD ^ 2 / S.αLB) * S.a (δy k.succ) (δy k.succ) :=
             mul_le_mul_of_nonneg_left ha (div_nonneg (sq_nonneg _) hα.le)
       rw [← Finset.mul_sum] at h1
       nlinarith [S.hτ_pos.le]
@@ -377,32 +379,32 @@ theorem existsUnique_reducedOptimalityTriple_of_init (Y_N : Submodule ℝ Y) [Co
     have hm_p := S.mass_self_nonneg (δp ⟨0, hK⟩)
     have h_p_sq : ∑ k : Fin K, ‖δp k‖ ^ 2 ≤ Cp * ‖u₁ - u₂‖ ^ 2 := by
       have h1 : S.τ * (S.αLB * ∑ k : Fin K, ‖δp k‖ ^ 2) ≤
-          (2 * S.C_D ^ 2 * S.σ₁ ^ 2 / S.αLB) *
+          (2 * S.cD ^ 2 * S.σ₁ ^ 2 / S.αLB) *
               (S.τ * ∑ k : Fin K, S.obsInner (δy k.succ) (δy k.succ)) +
             S.σ₂ ^ 2 * S.obsInner (δy (Fin.last K)) (δy (Fin.last K)) := by
-        have h_assoc : (2 * S.C_D ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) *
+        have h_assoc : (2 * S.cD ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) *
               ∑ k : Fin K, S.obsInner (δy k.succ) (δy k.succ) =
-            (2 * S.C_D ^ 2 * S.σ₁ ^ 2 / S.αLB) *
+            (2 * S.cD ^ 2 * S.σ₁ ^ 2 / S.αLB) *
               (S.τ * ∑ k : Fin K, S.obsInner (δy k.succ) (δy k.succ)) := by ring
         linarith
       have hα_pos := S.hαLB_pos
       have hσ₁ := S.hσ₁_nonneg
       have hCD := S.hC_D_nonneg
-      have h2 : (2 * S.C_D ^ 2 * S.σ₁ ^ 2 / S.αLB) *
+      have h2 : (2 * S.cD ^ 2 * S.σ₁ ^ 2 / S.αLB) *
             (S.τ * ∑ k : Fin K, S.obsInner (δy k.succ) (δy k.succ)) +
             S.σ₂ ^ 2 * S.obsInner (δy (Fin.last K)) (δy (Fin.last K)) ≤
           S.τ * (S.αLB * (Cp * ‖u₁ - u₂‖ ^ 2)) := by
-        have h_first : (2 * S.C_D ^ 2 * S.σ₁ ^ 2 / S.αLB) *
+        have h_first : (2 * S.cD ^ 2 * S.σ₁ ^ 2 / S.αLB) *
               (S.τ * ∑ k : Fin K, S.obsInner (δy k.succ) (δy k.succ)) ≤
-            (2 * S.C_D ^ 2 * S.σ₁ ^ 2 / S.αLB) *
-              ((S.C_D ^ 2 / S.αLB) * ((S.controlDualNormSq / S.αLB) * (S.τ * ‖u₁ - u₂‖ ^ 2))) :=
+            (2 * S.cD ^ 2 * S.σ₁ ^ 2 / S.αLB) *
+              ((S.cD ^ 2 / S.αLB) * ((S.controlDualNormSq / S.αLB) * (S.τ * ‖u₁ - u₂‖ ^ 2))) :=
           mul_le_mul_of_nonneg_left
             (hobs_sum.trans (mul_le_mul_of_nonneg_left h_ey (by positivity))) (by positivity)
         have h_second : S.σ₂ ^ 2 * S.obsInner (δy (Fin.last K)) (δy (Fin.last K)) ≤
             S.σ₂ ^ 2 * ((S.controlDualNormSq / S.αLB) * (S.τ * ‖u₁ - u₂‖ ^ 2)) :=
           mul_le_mul_of_nonneg_left h_mK (sq_nonneg _)
-        have h_eq : (2 * S.C_D ^ 2 * S.σ₁ ^ 2 / S.αLB) *
-              ((S.C_D ^ 2 / S.αLB) * ((S.controlDualNormSq / S.αLB) * (S.τ * ‖u₁ - u₂‖ ^ 2))) +
+        have h_eq : (2 * S.cD ^ 2 * S.σ₁ ^ 2 / S.αLB) *
+              ((S.cD ^ 2 / S.αLB) * ((S.controlDualNormSq / S.αLB) * (S.τ * ‖u₁ - u₂‖ ^ 2))) +
             S.σ₂ ^ 2 * ((S.controlDualNormSq / S.αLB) * (S.τ * ‖u₁ - u₂‖ ^ 2)) =
             S.τ * (S.αLB * (Cp * ‖u₁ - u₂‖ ^ 2)) := by
           have hα := S.hαLB_pos.ne'
@@ -413,7 +415,7 @@ theorem existsUnique_reducedOptimalityTriple_of_init (Y_N : Submodule ℝ Y) [Co
         S.controlDualNormSq * Cp * ‖u₁ - u₂‖ ^ 2 := by
       have hsum_adj : ‖e.symm (S.controlAdjoint δp)‖ ^ 2 =
           ∑ k : Fin K, ‖S.controlAdjointVec (δp k)‖ ^ 2 := by
-        rw [PiLp.norm_sq_eq_of_L2 _ (e.symm (S.controlAdjoint δp))]
+        rw [PiLp.norm_sq_eq_of_L2 _ (e.symm (S.controlAdjoint δp)), controlAdjoint_def]
         exact Finset.sum_congr rfl fun k _ ↦ rfl
       have hstep_adj : ∀ k : Fin K, ‖S.controlAdjointVec (δp k)‖ ^ 2 ≤
           S.controlDualNormSq * ‖δp k‖ ^ 2 := by
@@ -494,7 +496,8 @@ theorem existsUnique_reducedOptimalityTriple_of_init (Y_N : Submodule ℝ Y) [Co
       linarith
   refine ⟨⟨S.reducedStateTrajectory Y_N y_N₀ (e u_lp),
       S.reducedAdjointTrajectory Y_N hK y_d (S.reducedStateTrajectory Y_N y_N₀ (e u_lp)),
-      e u_lp⟩, ⟨rfl, S.isReducedStateSolution_reducedStateTrajectory Y_N hy₀_mem hy₀_mass _,
+      e u_lp⟩, ⟨S.reducedStateTrajectory_zero Y_N y_N₀ (e u_lp),
+      S.isReducedStateSolution_reducedStateTrajectory Y_N hy₀_mem hy₀_mass _,
       S.isReducedAdjointSolution_reducedAdjointTrajectory Y_N hK y_d _,
       (hiff (e u_lp)).mpr (by simpa only [e.symm_apply_apply] using hu_vi)⟩, ?_⟩
   rintro ⟨y, p, u⟩ ⟨h0, hy, hp, hu⟩
@@ -588,7 +591,7 @@ theorem reducedOptimalValue_def (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
     S.reducedOptimalValue Y_N hm hK hne hclosed hconv y₀ y_d u_d =
       S.costFunctional hK y_d u_d
         (S.reducedOptimalTriple Y_N hm hK hne hclosed hconv y₀ y_d u_d).1
-        (S.reducedOptimalTriple Y_N hm hK hne hclosed hconv y₀ y_d u_d).2.2 := rfl
+        (S.reducedOptimalTriple Y_N hm hK hne hclosed hconv y₀ y_d u_d).2.2 := by rfl
 
 /-- Reduced basis MPC feedback law `κ_N(y₀) = u_N^{*,1}` (`eq:kappa_N`). -/
 def reducedOptimalFeedback (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
@@ -605,7 +608,7 @@ theorem reducedOptimalFeedback_def (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
     (hne : U_ad.Nonempty) (hclosed : IsClosed U_ad) (hconv : Convex ℝ U_ad)
     (y_d : Fin K → Y) (u_d : Fin K → EuclideanSpace ℝ (Fin m)) (y₀ : Y) :
     S.reducedOptimalFeedback Y_N hm hK hne hclosed hconv y_d u_d y₀ =
-      (S.reducedOptimalTriple Y_N hm hK hne hclosed hconv y₀ y_d u_d).2.2 ⟨0, hK⟩ := rfl
+      (S.reducedOptimalTriple Y_N hm hK hne hclosed hconv y₀ y_d u_d).2.2 ⟨0, hK⟩ := by rfl
 
 end ParabolicOcp
 

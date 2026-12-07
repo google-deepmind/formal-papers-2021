@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: John Irving, Amarpreet Rattan,
    "$k$-Factorizations of the full cycle and generalized Mahonian statistics on $k$-forests",
-   arXiv:2110.13906 (v1), https://arxiv.org/abs/2110.13906, DOI:
+   arXiv:2110.13906 (v2), https://arxiv.org/abs/2110.13906, DOI:
    https://doi.org/10.1016/j.aam.2023.102566. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -29,7 +29,7 @@ import TauCeti.GroupTheory.Perm.SwapFactors
 /-!
 # Inverse Cycle-Span Identities, Stanley–Biane Reduction, and Bijective `k`-Parking Displacement
 
-This module completes Section 1.4 (`kparking.tex:516–613`) of `arXiv:2110.13906v1`:
+This module completes Section 1.4 (`kparking.tex:516–613`) of `arXiv:2110.13906v2`:
 1. The inverse endpoint-span sum over minimal transposition factorizations (`k = 1`,
    `kparking.tex:529`) and the general unlabelled Corollary (`kparking.tex:535–545`) evaluating
    `∑ f ∈ minKFactorizations k n, ∏ i, (a_i^k - a_i^0)⁻¹` via `\phi = jcdalEquiv` and the
@@ -57,7 +57,7 @@ All results are proved under standard Lean axioms.
 
 ## Source correspondence
 
-* `kparking.tex` (`arXiv:2110.13906v1`):
+* `kparking.tex` (`arXiv:2110.13906v2`):
   display `kparking.tex:529`, unlabelled Corollary (`kparking.tex:535–545`), Theorem 1.5, and
   Proposition 1.6 (`\label{thm:factstopark}`, `kparking.tex:581–609`).
 

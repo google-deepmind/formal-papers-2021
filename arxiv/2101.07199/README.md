@@ -1,9 +1,11 @@
-# Selectors of Discrete Coarse Spaces (`arXiv:2101.07199v1`)
+# Selectors of Discrete Coarse Spaces (`arXiv:2101.07199v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Igor Protasov, *Selectors of discrete coarse spaces*
-(`arXiv:2101.07199v1`, submitted 2020-12-30).
+(`arXiv:2101.07199v3`, submitted 2020-12-30).
 
-> **Important scope note (refuted implication in Theorem 1):** In `arXiv:2101.07199v1`, the
+> **Important scope note (refuted implication in Theorem 1):** In `arXiv:2101.07199v3`, the
 > implications `(i) ⇒ (ii)`, `(ii) ⇔ (iii)`, and `(i) ⇒ (iii)` of **Theorem 1** (`main.tex:199-214`)
 > are true and proved, whereas the converse implications **`(iii) ⇒ (i)` and `(ii) ⇒ (i)` are
 > mathematically false** as stated (refuted on $\omega_1^{\mathrm{op}} \oplus \omega_2$ under
@@ -12,22 +14,17 @@ Lean 4 formalization of Igor Protasov, *Selectors of discrete coarse spaces*
 > **Theorem 5**, **Remark 6**, and **Section 3 Comments 1–2** — are mathematically true and fully
 > proved under standard Lean axioms, using a sharp sufficient condition
 > (`HasBoundedExtrIntervalBase`) for selectors in Corollary 3 and Remark 4. See
-> `## Refuted Key Results` below and [Formalization Notes](#formalization-notes).
+> [Formalization Notes](#formalization-notes).
 
 ## Source & Attribution
 
 - **Title**: *Selectors of discrete coarse spaces*
 - **Author(s)**: Igor Protasov
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2101.07199 (`arXiv:2101.07199v1`); arXiv math.GN (2020)
+- **Source**: https://arxiv.org/abs/2101.07199 (`arXiv:2101.07199v3`); arXiv math.GN (2020)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-- **Theorem 1 `(iii) ⇒ (i)` and `(ii) ⇒ (i)`** (`main.tex:199-214, 322-340`, `arXiv:2101.07199v1`): refuted under standard Lean axioms by `Papers.arxiv_2101_07199.theorem1_iii_imp_i_false`, `Papers.arxiv_2101_07199.theorem1_ii_imp_i_false`, and `Papers.arxiv_2101_07199.not_hasSelector_boundedFamily_counterexampleSpace` on $\omega_1^{\mathrm{op}} \oplus \omega_2$ (with standing-hypothesis non-vacuity verified in `Papers.arxiv_2101_07199.counterexampleSpace_standing_hypotheses`, and a sharp sufficient repair in `Papers.arxiv_2101_07199.hasSelector_boundedFamily_of_hasBoundedExtrIntervalBase`; see [Formalization Notes](#formalization-notes)). Downstream results not formalized (depend on refuted Theorem 1 `(iii) ⇒ (i)` / `(ii) ⇒ (i)`): None — Corollary 2, Corollary 3, Remark 4, Theorem 5, Remark 6, and Section 3 Comments 1–2 are all mathematically valid and proved under standard Lean axioms without the refuted implication.
-- **Theorem 1 proof's explicit selector formula on $\mathbb{Z}$** (`main.tex:326-340`, `arXiv:2101.07199v1`): macro-uniformity fails as stated, refuted under standard Lean axioms by `Papers.arxiv_2101_07199.paperSelectorFormulaInt_not_isSelector` (see [Formalization Notes](#formalization-notes)). Downstream results not formalized (depend on refuted selector formula): None.
 
 ## Module Map
 
@@ -55,7 +52,7 @@ proved claims.
 
 This document records mathematical discrepancies identified in the compiled LaTeX source
 `main.tex` of Igor Protasov, *Selectors of discrete coarse spaces*
-(`arXiv:2101.07199v1`, submitted 2020-12-30).
+(`arXiv:2101.07199v3`, submitted 2020-12-30).
 
 ### 1. Theorem 1 `(iii) ⇒ (i)` and `(ii) ⇒ (i)` (`main.tex:199-214, 322-340`)
 
@@ -137,7 +134,7 @@ set has a greatest element) — formalized as `Papers.arxiv_2101_07199.HasBounde
 yields a genuine macro-uniform selector on $X_{\mathcal{B}}$
 (`Papers.arxiv_2101_07199.hasSelector_boundedFamily_of_hasBoundedExtrIntervalBase`).
 
-All downstream results in `arXiv:2101.07199v1` remain mathematically true without the refuted
+All downstream results in `arXiv:2101.07199v3` remain mathematically true without the refuted
 implication `(iii) ⇒ (i)`:
 
 - **Corollary 2** (`main.tex:348-355`) uses only `(i) ⇒ (ii) ⇒ (iii)` (`Theorem1.lean`).

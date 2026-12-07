@@ -19,7 +19,7 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 
 This module formalizes the probabilistic categories and functors from Chapter 3 of
 William Gabriel Granda Betancourt and Miguel Alfonso Flores Sánchez,
-*Category Theory with examples in probability theory* (`arXiv:2111.13837v1`,
+*Category Theory with examples in probability theory* (`arXiv:2111.13837v2`,
 `Capitulos/03Categorias.tex`, CC0 1.0):
 
 1. **Adachi's category $\chi(X, \mathcal{F}_X)$**: pairs consisting of a sub-$\sigma$-algebra

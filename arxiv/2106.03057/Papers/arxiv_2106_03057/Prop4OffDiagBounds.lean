@@ -16,7 +16,7 @@ public import Papers.arxiv_2106_03057.Prop4OffDiag
 import Mathlib.NumberTheory.Chebyshev
 
 /-!
-# Block-Factored Off-Diagonal Sums for Proposition 3.3
+# Block-Factored Off-Diagonal Sums for Proposition 3.4
 
 This module proves the vanishing of `Λ` and `Λ₂` on integers with at least three distinct prime
 factors, the unweighted logarithmic sum bound `sum_Icc_vonMangoldt_div_le`, and the block

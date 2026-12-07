@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Natasa Krejic, Natasa Krklec Jerinkic, Tijana Ostojic, "An inexact restoration-nonsmooth algorithm
 with variable accuracy for stochastic nonsmooth convex optimization problems in machine learning
-and stochastic linear complementarity problems", arXiv:2103.13651 (v3),
+and stochastic linear complementarity problems", arXiv:2103.13651 (v6),
 https://arxiv.org/abs/2103.13651. Original paper copyright (c) 2022 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -19,59 +19,57 @@ import Mathlib.Topology.Algebra.InfiniteSum.Order
 # IR-NS Algorithm Properties, Lemma 2.1–2.3, and Infeasibility Summability
 
 Formalizes convexity and uniform bounds for the SAA and population objectives, trajectory
-projections for `Papers.«arxiv-2103.13651».IsIRNSTrajectory`, general inner-product and Loewner
-subgradient Armijo line search (`Lemma 2.1`, `\label{teorema_kineski_armijo}`), penalty parameter
-convergence (`Lemma 2.2`, `\label{lema31}`), Step S3 well-definedness (`Lemma 2.3`, `\label{wd}`),
-and infeasibility summability (`\eqref{h}`) from Section 2 and the start of Section 3 of Krejic,
-Krklec Jerinkic, and Ostojic (`arXiv:2103.13651v3`).
+projections for `Papers.arxiv_2103_13651.IsIRNSTrajectory`, general inner-product and Loewner
+subgradient Armijo line search (Lemma 2.1), penalty parameter convergence (Lemma 2.2), Step S3
+well-definedness (Lemma 2.3), and infeasibility summability (eq. (2.5)) from Section 2 and the
+start of Section 3 of Krejic, Krklec Jerinkic, and Ostojic (`arXiv:2103.13651v6`).
 
 ## Main declarations
 
-* `Papers.«arxiv-2103.13651».convexOn_saaObjective`,
-  `Papers.«arxiv-2103.13651».le_saaObjective_of_pos`,
-  `Papers.«arxiv-2103.13651».saaObjective_le_of_pos`: convexity and uniform bounds for
-  `Papers.«arxiv-2103.13651».saaObjective`.
-* `Papers.«arxiv-2103.13651».StochasticOptProblem.convex_objective`,
-  `Papers.«arxiv-2103.13651».StochasticOptProblem.bddBelow_objective`: convexity and lower bound
-  for `Papers.«arxiv-2103.13651».StochasticOptProblem.objective` under Assumption A1.
-* `Papers.«arxiv-2103.13651».armijo_exists_of_assumptions`,
-  `Papers.«arxiv-2103.13651».armijo_exists_of_loewner`:
-  Lemma 2.1 (`\label{teorema_kineski_armijo}`) in general real inner product spaces and under
-  Loewner-bounded directions.
-* `Papers.«arxiv-2103.13651».IsIRNSTrajectory.*`: component projections for
-  `Papers.«arxiv-2103.13651».IsIRNSTrajectory`.
-* `Papers.«arxiv-2103.13651».penalty_antitone_pos_tendsto`: Lemma 2.2 (`\label{lema31}`).
-* `Papers.«arxiv-2103.13651».step3_wellDefined_of_loewner`,
-  `Papers.«arxiv-2103.13651».step3_wellDefined_uniform_of_loewner`: Lemma 2.3 (`\label{wd}`).
-* `Papers.«arxiv-2103.13651».irnsSummabilityBound`,
-  `Papers.«arxiv-2103.13651».irnsSummabilityBound_def`,
-  `Papers.«arxiv-2103.13651».irnsSummabilityBound_apply`,
-  `Papers.«arxiv-2103.13651».irnsSummabilityBound_pos`,
-  `Papers.«arxiv-2103.13651».summable_and_tendsto_zero_h`,
-  `Papers.«arxiv-2103.13651».summable_and_tendsto_zero_h_le_bound`,
-  `Papers.«arxiv-2103.13651».tendsto_N_atTop_of_pos`: summability estimate `∑' k, h (N k) ≤ C₁`
-  (`\eqref{h}`), explicit deterministic bound, infeasibility vanishing `h (N k) → 0`, and
+* `Papers.arxiv_2103_13651.convexOn_saaObjective`,
+  `Papers.arxiv_2103_13651.le_saaObjective_of_pos`,
+  `Papers.arxiv_2103_13651.saaObjective_le_of_pos`: convexity and uniform bounds for
+  `Papers.arxiv_2103_13651.saaObjective`.
+* `Papers.arxiv_2103_13651.StochasticOptProblem.convex_objective`,
+  `Papers.arxiv_2103_13651.StochasticOptProblem.bddBelow_objective`: convexity and lower bound
+  for `Papers.arxiv_2103_13651.StochasticOptProblem.objective` under Assumption A1.
+* `Papers.arxiv_2103_13651.armijo_exists_of_assumptions`,
+  `Papers.arxiv_2103_13651.armijo_exists_of_loewner`:
+  Lemma 2.1 in general real inner product spaces and under Loewner-bounded directions.
+* `Papers.arxiv_2103_13651.IsIRNSTrajectory.*`: component projections for
+  `Papers.arxiv_2103_13651.IsIRNSTrajectory`.
+* `Papers.arxiv_2103_13651.penalty_antitone_pos_tendsto`: Lemma 2.2.
+* `Papers.arxiv_2103_13651.step3_wellDefined_of_loewner`,
+  `Papers.arxiv_2103_13651.step3_wellDefined_uniform_of_loewner`: Lemma 2.3.
+* `Papers.arxiv_2103_13651.irnsSummabilityBound`,
+  `Papers.arxiv_2103_13651.irnsSummabilityBound_def`,
+  `Papers.arxiv_2103_13651.irnsSummabilityBound_apply`,
+  `Papers.arxiv_2103_13651.irnsSummabilityBound_pos`,
+  `Papers.arxiv_2103_13651.summable_and_tendsto_zero_h`,
+  `Papers.arxiv_2103_13651.summable_and_tendsto_zero_h_le_bound`,
+  `Papers.arxiv_2103_13651.tendsto_N_atTop_of_pos`: summability estimate `∑' k, h (N k) ≤ C₁`
+  (eq. (2.5)), explicit deterministic bound, infeasibility vanishing `h (N k) → 0`, and
   `N_k → ∞` for strictly positive `h`.
 
 ## Source correspondence
 
-* `oktobar_NKNKJTO_clean.tex` (`arXiv:2103.13651v3`):
-  - `Assumption A1` (`\label{pp_Lip}`), `Assumption A2` (`\label{pkop}`), `Assumption A3`
-    (`\label{pp_beta}`): properties on `Papers.«arxiv-2103.13651».StochasticOptProblem` and
-    `Papers.«arxiv-2103.13651».IsIRNSTrajectory`.
-  - `Lemma 2.1` (`\label{teorema_kineski_armijo}`):
-    `Papers.«arxiv-2103.13651».armijo_exists_of_assumptions`,
-    `Papers.«arxiv-2103.13651».armijo_exists_of_loewner`.
-  - `Lemma 2.2` (`\label{lema31}`): `Papers.«arxiv-2103.13651».penalty_antitone_pos_tendsto`.
-  - `Lemma 2.3` (`\label{wd}`) & `\eqref{h}`:
-    `Papers.«arxiv-2103.13651».step3_wellDefined_of_loewner`,
-    `Papers.«arxiv-2103.13651».step3_wellDefined_uniform_of_loewner`,
-    `Papers.«arxiv-2103.13651».summable_and_tendsto_zero_h`,
-    `Papers.«arxiv-2103.13651».summable_and_tendsto_zero_h_le_bound`,
-    `Papers.«arxiv-2103.13651».tendsto_N_atTop_of_pos`.
+* `oktobar_NKNKJTO_clean.tex` (`arXiv:2103.13651v6`):
+  - `Assumption A1`, `Assumption A2`, `Assumption A3`: properties on
+    `Papers.arxiv_2103_13651.StochasticOptProblem` and
+    `Papers.arxiv_2103_13651.IsIRNSTrajectory`.
+  - `Lemma 2.1`:
+    `Papers.arxiv_2103_13651.armijo_exists_of_assumptions`,
+    `Papers.arxiv_2103_13651.armijo_exists_of_loewner`.
+  - `Lemma 2.2`: `Papers.arxiv_2103_13651.penalty_antitone_pos_tendsto`.
+  - `Lemma 2.3` & eq. (2.5):
+    `Papers.arxiv_2103_13651.step3_wellDefined_of_loewner`,
+    `Papers.arxiv_2103_13651.step3_wellDefined_uniform_of_loewner`,
+    `Papers.arxiv_2103_13651.summable_and_tendsto_zero_h`,
+    `Papers.arxiv_2103_13651.summable_and_tendsto_zero_h_le_bound`,
+    `Papers.arxiv_2103_13651.tendsto_N_atTop_of_pos`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Matrix MeasureTheory Optimization Set Topology
 open scoped InnerProductSpace ProbabilityTheory
@@ -156,7 +154,7 @@ theorem StochasticOptProblem.bddBelow_objective {E Ξ : Type*} [NormedAddCommGro
   exact integral_mono (integrable_const _) (prob.integrable_F x)
     fun ξval ↦ prob.bddBelow_F x ξval
 
-/-- **Lemma 2.1 (`\label{teorema_kineski_armijo}`, general real inner product space)**:
+/-- **Lemma 2.1 (general real inner product space)**:
 Under Assumptions A1 (`hfN` convex) and A2 (`g₀ ∈ ∂f_N(x)`, `‖p‖ ≤ M ‖g₀‖`, and
 `⟪g, p⟫ ≤ -(m/2) ‖g₀‖^2` for all `g ∈ ∂f_N(x)` with `m > 0`, `M > 0`), there exist `γ ∈ (0, 1)`
 and `τ > 0` such that the subgradient Armijo condition `f_N(x + α p) ≤ f_N(x) - γ α ‖p‖^2` holds
@@ -189,7 +187,7 @@ theorem armijo_exists_of_assumptions {E : Type*} [NormedAddCommGroup E] [InnerPr
   obtain ⟨τ, hτ, harm⟩ := exists_subgradientArmijo_bound hfN hm hM hp_norm hsup hγ_pos hγ_lt2
   exact ⟨γ, ⟨hγ_pos, hγ_lt1⟩, τ, hτ, harm⟩
 
-/-- **Lemma 2.1 (`\label{teorema_kineski_armijo}`)**: Under Assumptions A1 (`hfN` convex) and A2
+/-- **Lemma 2.1**: Under Assumptions A1 (`hfN` convex) and A2
 (Loewner-bounded matrix `m I ⪯ B ⪯ M I` with `0 < m ≤ M`, direction `p = -B g₀` with
 `g₀ ∈ ∂f_N(x)`, and `sup_{g ∈ ∂f_N(x)} ⟪g, p⟫ ≤ -(m/2) ‖g₀‖^2`), there exist `γ ∈ (0, 1)` and
 `τ > 0` such that the subgradient Armijo condition `f_N(x + α p) ≤ f_N(x) - γ α ‖p‖^2` holds
@@ -299,7 +297,7 @@ section Lemma22And23
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **Lemma 2.2 (`\label{lema31}`)**: Under Steps S0–S2 of Algorithm 1 (`IR-NS`) and
+/-- **Lemma 2.2**: Under Steps S0–S2 of Algorithm 1 (`IR-NS`) and
 Assumption A3 (`f_{\tilde{N}_{k+1}}(x_k) - f_{N_k}(x_k) ≤ β h(N_k)`), the penalty sequence
 `θ_k` satisfies:
 1. `0 < θMin ≤ θ_{k+1} ≤ θ_k ≤ θ_0 < 1` where `θMin = min (θ 0) ((1 - r) / (2 * (β + 1)))`;
@@ -461,11 +459,11 @@ private theorem step3_bundle_of_armijo
     linarith
   exact ⟨hS31, hS32, hS3NK⟩
 
-/-- **Lemma 2.3 (`\label{wd}`)**: Under Assumptions A1–A2 and Lemma 2.2 at iteration `k`,
+/-- **Lemma 2.3**: Under Assumptions A1–A2 and Lemma 2.2 at iteration `k`,
 choosing `N_{k+1} = \tilde{N}_{k+1}` (and retaining `f_{N_{k+1}} = f_{\tilde{N}_{k+1}}`)
 makes Step S3 of Algorithm 1 (`IR-NS`) well-defined: there exist `γ ∈ (0, 1)` and `τ_k > 0` such
-that for every `α ∈ (0, min 1 τ_k]`, all three Step S3 inequalities (`\eqref{S31}`, `\eqref{S32}`,
-and `\eqref{S3NK}`) hold simultaneously. -/
+that for every `α ∈ (0, min 1 τ_k]`, all three Step S3 inequalities (eqs. (2.2), (2.3),
+and (2.4)) hold simultaneously. -/
 theorem step3_wellDefined_of_loewner {ι : Type*} [Fintype ι] [DecidableEq ι]
     {h : ℕ → ℝ} {fNtilde fNk : EuclideanSpace ℝ ι → ℝ}
     (hfNtilde : ConvexOn ℝ Set.univ fNtilde)
@@ -493,7 +491,7 @@ theorem step3_wellDefined_of_loewner {ι : Type*} [Fintype ι] [DecidableEq ι]
   obtain ⟨γ, hγ, τ, hτ, harm⟩ := armijo_exists_of_loewner hfNtilde hm hmM hB hgBar hp_desc
   exact ⟨γ, hγ, τ, hτ, step3_bundle_of_armijo hγ.1 hγBar hθnext harm hS2_merit⟩
 
-/-- **Uniform-`\gamma` Lemma 2.3 (`\label{wd}`)**: any fixed `γ` chosen at Step S0 in
+/-- **Uniform-`\gamma` Lemma 2.3**: any fixed `γ` chosen at Step S0 in
 `(0, min 1 (m / (2 * M^2)))` makes Step S3 well-defined with `N_{k+1} = \tilde{N}_{k+1}` at every
 iteration satisfying Assumptions A1–A3 and Step S2. -/
 theorem step3_wellDefined_uniform_of_loewner {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -538,7 +536,7 @@ theorem step3_wellDefined_uniform_of_loewner {ι : Type*} [Fintype ι] [Decidabl
     (lt_of_lt_of_le hγ_lt (min_le_right _ _))
   exact ⟨τ, hτ, step3_bundle_of_armijo hγ_pos hγBar hθnext harm hS2_merit⟩
 
-/-- Explicit deterministic constant bounding `∑' k, h (run.N k)` in `\eqref{h}` from the
+/-- Explicit deterministic constant bounding `∑' k, h (run.N k)` in eq. (2.5) from the
 initial parameters `(θ₀, r₀, β₀)`, initial sample upper bound `C₀`, global lower bound `C`,
 initial infeasibility `hN₀`, and `h₀ = h 0`. -/
 noncomputable def irnsSummabilityBound (θ₀ r₀ β₀ C₀ C hN₀ h₀ : ℝ) : ℝ :=
@@ -547,13 +545,13 @@ noncomputable def irnsSummabilityBound (θ₀ r₀ β₀ C₀ C hN₀ h₀ : ℝ
         (θ₀ - min θ₀ ((1 - r₀) / (2 * (β₀ + 1)))) * h₀) /
       ((1 - r₀) ^ 2 / 2))
 
-/-- Definitional expansion of `Papers.«arxiv-2103.13651».irnsSummabilityBound`. -/
+/-- Definitional expansion of `Papers.arxiv_2103_13651.irnsSummabilityBound`. -/
 theorem irnsSummabilityBound_def (θ₀ r₀ β₀ C₀ C hN₀ h₀ : ℝ) :
     irnsSummabilityBound θ₀ r₀ β₀ C₀ C hN₀ h₀ =
       max 1
         ((θ₀ * (C₀ - C) + (1 - θ₀) * hN₀ +
             (θ₀ - min θ₀ ((1 - r₀) / (2 * (β₀ + 1)))) * h₀) /
-          ((1 - r₀) ^ 2 / 2)) := rfl
+          ((1 - r₀) ^ 2 / 2)) := by rfl
 
 @[simp, grind =]
 theorem irnsSummabilityBound_apply (θ₀ r₀ β₀ C₀ C hN₀ h₀ : ℝ) :
@@ -561,7 +559,7 @@ theorem irnsSummabilityBound_apply (θ₀ r₀ β₀ C₀ C hN₀ h₀ : ℝ) :
       max 1
         ((θ₀ * (C₀ - C) + (1 - θ₀) * hN₀ +
             (θ₀ - min θ₀ ((1 - r₀) / (2 * (β₀ + 1)))) * h₀) /
-          ((1 - r₀) ^ 2 / 2)) := rfl
+          ((1 - r₀) ^ 2 / 2)) := by rfl
 
 /-- Positivity of `irnsSummabilityBound`. -/
 theorem irnsSummabilityBound_pos (θ₀ r₀ β₀ C₀ C hN₀ h₀ : ℝ) :
@@ -569,7 +567,7 @@ theorem irnsSummabilityBound_pos (θ₀ r₀ β₀ C₀ C hN₀ h₀ : ℝ) :
   rw [irnsSummabilityBound_apply]
   exact lt_of_lt_of_le zero_lt_one (le_max_left _ _)
 
-/-- **Explicit deterministic bound for `\eqref{h}`**: for any valid `IR-NS` trajectory
+/-- **Explicit deterministic bound for eq. (2.5)**: for any valid `IR-NS` trajectory
 with `run.fIter 0 (run.x 0) ≤ C₀` and `h (run.N 0) ≤ hN₀`, `h (run.N k)` is summable and
 `∑' k, h (run.N k) ≤ irnsSummabilityBound (run.θ 0) run.r run.β C₀ run.lowerBound hN₀ (h 0)`. -/
 theorem summable_and_tendsto_zero_h_le_bound
@@ -655,9 +653,9 @@ theorem summable_and_tendsto_zero_h_le_bound
     summable_of_sum_range_le (fun k ↦ hh_nonneg (run.N k)) hrange_le
   exact ⟨hsumm, hsumm.tsum_le_of_sum_range_le hrange_le, hsumm.tendsto_atTop_zero⟩
 
-/-- **Equation `\eqref{h}` and Infeasibility Vanishing (`\lim_{k \to \infty} h(N_k) = 0`)**:
+/-- **Equation (2.5) and Infeasibility Vanishing (`\lim_{k \to \infty} h(N_k) = 0`)**:
 For any valid `IR-NS` trajectory (`IsIRNSTrajectory h f run`), the merit decrease inequality
-`\eqref{S3NK}`, uniform positive lower bound `θ_k ≥ θ^* > 0` (`Lemma 2.2`), and uniform
+eq. (2.4), uniform positive lower bound `θ_k ≥ θ^* > 0` (`Lemma 2.2`), and uniform
 objective lower bound `C` (`Assumption A1`) imply:
 1. `∑' k : ℕ, h (run.N k) ≤ C₁ < ∞` for an explicit finite constant `C₁ > 0`;
 2. `Summable (fun k ↦ h (run.N k))`;

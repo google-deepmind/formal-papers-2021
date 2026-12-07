@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Vasilii Novitskii, Alexander Gasnikov,
    "Improved Exploiting Higher Order Smoothness in Derivative-free Optimization and Continuous
-   Bandit", arXiv:2101.03821, https://arxiv.org/abs/2101.03821. Original paper copyright (c)
+   Bandit", arXiv:2101.03821v2, https://arxiv.org/abs/2101.03821. Original paper copyright (c)
    2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -18,11 +18,11 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 /-!
-# Convergence Rate in the Strongly Convex Case (`Theorem 1` of `arXiv:2101.03821`)
+# Convergence Rate in the Strongly Convex Case (`Theorem 1` of `arXiv:2101.03821v2`)
 
 Formalizes Step 4 of Section 3 and Theorem 1 of Vasilii Novitskii and
 Alexander Gasnikov, *Improved Exploiting Higher Order Smoothness in Derivative-free Optimization
-and Continuous Bandit* (`arXiv:2101.03821v1`, 2021).
+and Continuous Bandit* (`arXiv:2101.03821v2`, 2021).
 
 ## Main declarations
 
@@ -35,15 +35,16 @@ and Continuous Bandit* (`arXiv:2101.03821v1`, 2021).
   `Papers.arxiv_2101_03821.telescoping_distance_sum_nonpos`,
   `Papers.arxiv_2101_03821.sum_inv_le_one_add_log`,
   `Papers.arxiv_2101_03821.sum_rpow_neg_one_add_inv_le`.
-* **Main theorem (`Theorem 1`)**:
+* **Main theorem (`Theorem 1`) and `σ = 0` schedule degeneracy**:
   `Papers.arxiv_2101_03821.theorem_1`,
-  `Papers.arxiv_2101_03821.theorem_1_legendreKernel`.
+  `Papers.arxiv_2101_03821.theorem_1_legendreKernel`,
+  `Papers.arxiv_2101_03821.theorem1Tau_sigma_zero`.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2101.03821v1`):
+* `main.tex` (`arXiv:2101.03821v2`):
   - `theorem1Tau`, `theorem1Alpha`, `theorem1ConstA1`, `theorem1ConstA2`, `theorem_1`:
-    Theorem 1 (`\label{theorem_1}`, lines 407–422) and Step 4 (`eqs. (31)–(36)`, lines 542–581).
+    Theorem 1 (lines 407–422) and Step 4 (`eqs. (32)–(34)`, lines 542–581).
 -/
 
 noncomputable section
@@ -58,7 +59,7 @@ public section
 section SchedulesAndConstants
 
 /-- Smoothing radius schedule `τ_k = (3 κ σ^2 n / (2 (β - 1) (κ_β L)^2))^{1/(2β)} k^{-1/(2β)}`
-for `k ≥ 1` (`Theorem 1` of `arXiv:2101.03821`). -/
+for `k ≥ 1` (`Theorem 1` of `arXiv:2101.03821v2`). -/
 @[expose] def theorem1Tau (K : ℝ → ℝ) (β L σ : ℝ) (n k : ℕ) : ℝ :=
   ((3 * Polynomial.polyakTsybakovKappaSq K * σ ^ 2 * (n : ℝ)) /
     (2 * (β - 1) * (Polynomial.polyakTsybakovKappaBeta β K * L) ^ 2)) ^ (1 / (2 * β)) *
@@ -71,7 +72,7 @@ theorem theorem1Tau_def (K : ℝ → ℝ) (β L σ : ℝ) (n k : ℕ) :
         (2 * (β - 1) * (Polynomial.polyakTsybakovKappaBeta β K * L) ^ 2)) ^ (1 / (2 * β)) *
         (k : ℝ) ^ (-(1 / (2 * β))) := rfl
 
-/-- Step-size schedule `α_k = 2 / (γ k)` for `k ≥ 1` (`Theorem 1` of `arXiv:2101.03821`). -/
+/-- Step-size schedule `α_k = 2 / (γ k)` for `k ≥ 1` (`Theorem 1` of `arXiv:2101.03821v2`). -/
 @[expose] def theorem1Alpha (γ : ℝ) (k : ℕ) : ℝ :=
   2 / (γ * (k : ℝ))
 
@@ -80,7 +81,7 @@ theorem theorem1Alpha_def (γ : ℝ) (k : ℕ) :
     theorem1Alpha γ k = 2 / (γ * (k : ℝ)) := rfl
 
 /-- Leading noise-smoothness constant `A_1 = 3 β (κ σ^2)^{(β-1)/β} (κ_β L)^{2/β}` in
-`Theorem 1` of `arXiv:2101.03821`. -/
+`Theorem 1` of `arXiv:2101.03821v2`. -/
 @[expose] def theorem1ConstA1 (K : ℝ → ℝ) (β L σ : ℝ) : ℝ :=
   3 * β * (Polynomial.polyakTsybakovKappaSq K * σ ^ 2) ^ ((β - 1) / β) *
     (Polynomial.polyakTsybakovKappaBeta β K * L) ^ (2 / β)
@@ -92,7 +93,7 @@ theorem theorem1ConstA1_def (K : ℝ → ℝ) (β L σ : ℝ) :
         (Polynomial.polyakTsybakovKappaBeta β K * L) ^ (2 / β) := rfl
 
 /-- Dimension-dependent Lipschitz constant `A_2 = c^* κ G^2` in `Theorem 1` of
-`arXiv:2101.03821`. -/
+`arXiv:2101.03821v2`. -/
 @[expose] def theorem1ConstA2 (K : ℝ → ℝ) (G : ℝ) : ℝ :=
   shamirConstantStar * Polynomial.polyakTsybakovKappaSq K * G ^ 2
 
@@ -175,7 +176,7 @@ end SchedulesAndConstants
 
 section DiscreteSums
 
-/-- Telescoping potential bound (`eq. (33)` of `arXiv:2101.03821`):
+/-- Telescoping potential bound (`eq. (33)` of `arXiv:2101.03821v2`):
 for `α_k = 2 / (γ k)` and any sequence `ρsq : ℕ → ℝ` with `0 ≤ ρsq N`,
 `∑_{m=0}^{N-1} ((ρsq m - ρsq (m + 1)) / (2 α_{m+1}) - (γ / 4) ρsq m) ≤ 0`. -/
 theorem telescoping_distance_sum_nonpos {γ : ℝ} (hγ : 0 < γ) (ρsq : ℕ → ℝ) (N : ℕ)
@@ -196,7 +197,8 @@ theorem telescoping_distance_sum_nonpos {γ : ℝ} (hγ : 0 < γ) (ρsq : ℕ �
   simp only [Nat.cast_zero, zero_mul, zero_sub, mul_neg]
   exact neg_nonpos.mpr (by positivity)
 
-/-- Harmonic sum bound `∑_{k=1}^N 1 / k ≤ 1 + ln N` for `N ≥ 1` (`Step 4` of `arXiv:2101.03821`). -/
+/-- Harmonic sum bound `∑_{k=1}^N 1 / k ≤ 1 + ln N` for `N ≥ 1` (`Step 4` of
+`arXiv:2101.03821v2`). -/
 theorem sum_inv_le_one_add_log {N : ℕ} (hN : 1 ≤ N) :
     ∑ m ∈ Finset.range N, (1 / ((m + 1 : ℕ) : ℝ)) ≤ 1 + Real.log (N : ℝ) := by
   induction N, hN using Nat.le_induction with
@@ -218,7 +220,7 @@ theorem sum_inv_le_one_add_log {N : ℕ} (hN : 1 ≤ N) :
     linarith
 
 /-- Power-sum bound `∑_{k=1}^N k^{-1 + 1/β} ≤ β N^{1/β}` for `1 ≤ β` (`Step 4` of
-`arXiv:2101.03821`). -/
+`arXiv:2101.03821v2`). -/
 theorem sum_rpow_neg_one_add_inv_le (N : ℕ) {β : ℝ} (hβ : 1 ≤ β) :
     ∑ m ∈ Finset.range N, (((m + 1 : ℕ) : ℝ)) ^ (-1 + 1 / β) ≤ β * (N : ℝ) ^ (1 / β) := by
   have hβ_pos : 0 < β := by linarith
@@ -818,7 +820,7 @@ private theorem theorem1_one_step_expected_bound
           ((ρsq m - ρsq (m + 1)) / (2 * α (m + 1)) - (γ / 4) * ρsq m) := by
         ring
 
-/-- **Theorem 1 (`\label{theorem_1}` of `arXiv:2101.03821`)**:
+/-- **Theorem 1 (`main.tex` lines 407–422 of `arXiv:2101.03821v2`)**:
 Let `f ∈ \mathcal{F}_{\gamma, \beta}(L)` (`γ, L > 0`, `β > 2`) on the Euclidean `τ_1`-neighborhood
 of a convex compact set `Q ⊂ ℝ^n`, let Assumption 1 hold with `σ > 0`, and let `f` be `G`-Lipschitz
 on the Euclidean `τ_1`-neighborhood of `Q`. Then for `N ≥ 1`, the averaged iterate
@@ -1086,7 +1088,7 @@ theorem theorem_1 {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabil
           rw [hN_pow, mul_one_div]
 
 /-- Specialization of `theorem_1` to the canonical Legendre-polynomial Polyak–Tsybakov
-smoothing kernel `Polynomial.polyakTsybakovKernel β` (`eq. (12)` of `arXiv:2101.03821`). -/
+smoothing kernel `Polynomial.polyakTsybakovKernel β` (`eq. (3)` of `arXiv:2101.03821v2`). -/
 theorem theorem_1_legendreKernel {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P]
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -1123,6 +1125,16 @@ theorem theorem_1_legendreKernel {Ω : Type*} [MeasurableSpace Ω] {P : Measure 
   theorem_1 hn hQ_ne hQ_compact hQ_conv hγ hβ hL hG hσ
     (isPolyakTsybakovKernel_polyakTsybakovKernel (by linarith))
     hf_sc hf_smooth hf_lip hx₁ hnoise hxStar hN
+
+/-- At `σ = 0`, the smoothing schedule `theorem1Tau` vanishes identically (`τ_k = 0`), making
+`Algorithm 1`'s gradient estimator `n / (2 τ_k) (y_k - y'_k) K(r_k) e_k` undefined due to
+division by zero (`main.tex` lines 225, 415, 571). -/
+theorem theorem1Tau_sigma_zero (K : ℝ → ℝ) {β : ℝ} (hβ : 0 < β) (L : ℝ) (n k : ℕ) :
+    theorem1Tau K β L 0 n k = 0 := by
+  rw [theorem1Tau_def]
+  have hpos : (1 : ℝ) / (2 * β) ≠ 0 := by positivity
+  simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero, zero_mul,
+    zero_div, Real.zero_rpow hpos]
 
 end Theorem1Main
 

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Behzad Chitsaz, Ahmad Khonsari, Masoumeh
    Moradian, Aresh Dadlani, Mohammad Sadegh Talebi, "Scaling Power Management in Cloud Data
-   Centers: A Multi-Level Continuous-Time MDP Approach", arXiv:2108.01292 (v1),
+   Centers: A Multi-Level Continuous-Time MDP Approach", arXiv:2108.01292 (v2),
    https://arxiv.org/abs/2108.01292, DOI: https://doi.org/10.1109/TSC.2024.3354202. Original
    paper copyright (c) 2023 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -47,7 +47,7 @@ the basic CTMDP, and uniform state-aggregation baseline for cloud data center po
 
 Formalizes Sections 5.2, 5.3, and the model-validation / uniform-aggregation constructions of
 Section 6 (``, ``, ``) of `ArXiv_TSC_submission.tex`
-(`arXiv:2108.01292v1`), including `\eqref{eq19}`, `\eqref{eq20}`, `\eqref{eq21}`, `\eqref{eq23}`,
+(`arXiv:2108.01292v2`), including `\eqref{eq19}`, `\eqref{eq20}`, `\eqref{eq21}`, `\eqref{eq23}`,
 `\eqref{eq24}`, `\eqref{eq25}`, `\eqref{eq26}`, and ``.
 
 ## Formalization Notes

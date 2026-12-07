@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ege Coban, Ilmar Gahramanov, Dilara Kosva,
    "Variational symmetries of Lagrangian systems with higher-order derivatives",
-   arXiv:2112.13440 (v1), https://arxiv.org/abs/2112.13440, DOI:
+   arXiv:2112.13440 (v2), https://arxiv.org/abs/2112.13440, DOI:
    https://doi.org/10.1140/epjp/s13360-023-04241-5. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -61,7 +61,7 @@ conjugate momentum `p' = 3 I_1`, and a joint non-vacuity witness.
 
 ## Source correspondence
 
-Read against `varsym.tex` (`arXiv:2112.13440v1`,
+Read against `varsym.tex` (`arXiv:2112.13440v2`,
 Section 4.2, lines 369–386): eqs. `(371)` (`t = -1/x'`, `x = t' x'^(-3/2)`), `(375)`
 (`G = 3 x^2 \dot{x}^2`), `(379)` (`F`), `(383)` (`\tilde{L}'`), and line 385 (`p'` recovering `I_1`
 up to the factor `3` from `conservedCharge2_quarticFamily`).

@@ -26,7 +26,7 @@ import TauCeti.Analysis.SpecialFunctions.Sigmoid
 # One-Dimensional Population Logistic Regression and DRFit Theory
 
 This module formalizes the one-dimensional theoretical results from Section 4 of
-`arXiv:2112.08102v1`:
+`arXiv:2112.08102v2`:
 
 1. **Proposition 2 (`\label{prop:underestimate}`, `main.tex:292-338`)**: existence, uniqueness,
    and strict underestimation `ŝ < ŝ*` for population standard logistic regression under

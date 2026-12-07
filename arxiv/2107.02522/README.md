@@ -1,10 +1,12 @@
 # A Non-Bayesian View of Hempel's Paradox of the Ravens
 
-Formalization in Lean 4 of Yudi Pawitan's paper *"A nonBayesian view of Hempel's paradox of the ravens"* (`arXiv:2107.02522v1`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization in Lean 4 of Yudi Pawitan's paper *"A nonBayesian view of Hempel's paradox of the ravens"* (`arXiv:2107.02522v3`).
 
 ## Formalization Notes
 
-The notes below record two prose statements in Yudi Pawitan, *"A nonBayesian view of Hempel's paradox of the ravens"* (`arXiv:2107.02522v1`, `main.tex`) that require qualification, together with the formalized counterexamples and sharp statements included in the Lean 4 development.
+The notes below record two prose statements in Yudi Pawitan, *"A nonBayesian view of Hempel's paradox of the ravens"* (`arXiv:2107.02522v3`, `main.tex`) that require qualification, together with the formalized counterexamples and sharp statements included in the Lean 4 development.
 
 ### 1. Non-Uniqueness and Positivity of the Hypergeometric Likelihood (`main.tex`, Section 2, line 105)
 
@@ -34,16 +36,16 @@ The notes below record two prose statements in Yudi Pawitan, *"A nonBayesian vie
 - **Title**: *A nonBayesian view of Hempel's paradox of the ravens*
 - **Author(s)**: Yudi Pawitan
 - **Copyright**: Copyright © 2021 Yudi Pawitan (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.02522 (`arXiv:2107.02522v1`); arXiv stat.OT (2021)
+- **Source**: https://arxiv.org/abs/2107.02522 (`arXiv:2107.02522v3`); arXiv stat.OT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-All definitions, likelihood models, constrained maximum-likelihood theorems, large-sample comparisons, and plausible-reasoning results in `main.tex` (`arXiv:2107.02522v1`) are formalized inside `namespace Papers.arxiv_2107_02522` using canonical `Mathlib` and `TauCeti` probability measures (`TauCeti.Probability.multivariateHypergeometricMeasure`, `ProbabilityTheory.poissonMeasure`, `TauCeti.Probability.multinomialMeasure`, `Convexity.StdSimplex`, and `ProbabilityTheory.binomial`) and depend only on standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+All definitions, likelihood models, constrained maximum-likelihood theorems, large-sample comparisons, and plausible-reasoning results in `main.tex` (`arXiv:2107.02522v3`) are formalized inside `namespace Papers.arxiv_2107_02522` using canonical `Mathlib` and `TauCeti` probability measures (`TauCeti.Probability.multivariateHypergeometricMeasure`, `ProbabilityTheory.poissonMeasure`, `TauCeti.Probability.multinomialMeasure`, `Convexity.StdSimplex`, and `ProbabilityTheory.binomial`) and depend only on standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
-Two prose remarks in `arXiv:2107.02522v1` that require qualification are documented with formalized counterexamples and adjusted formulations in `## Formalization Notes`.
+Two prose remarks in `arXiv:2107.02522v3` that require qualification are documented with formalized counterexamples and adjusted formulations in `## Formalization Notes`.
 
 ## Module Map
 
@@ -51,4 +53,4 @@ Two prose remarks in `arXiv:2107.02522v1` that require qualification are documen
 - [`Papers/arxiv_2107_02522/Defs.lean`](Papers/arxiv_2107_02522/Defs.lean): $2 \times 2$ contingency-table indexing (`cellVec`, `unvaxYoungSample`), logical contraposition (`contraposition_equiv`), parametric hypotheses $S_1$ and $S_2$ across count, Poisson-rate, and simplex models (`HasAllOldVaxCounts`, `HasAllOldVaxRates`, `HasAllOldVaxProb`, and `HasAllUnvaxYoung*`), likelihood functions (`hypergeomLikelihood`, `poissonLikelihood`, `multinomLikelihood`, `planBLikelihood`, `planCLikelihood`), and constrained maximum-likelihood predicates (`IsMLEOn`, `IsUniqueMLEOn`).
 - [`Papers/arxiv_2107_02522/HypergeomPoisson.lean`](Papers/arxiv_2107_02522/HypergeomPoisson.lean): Section 2 likelihood, MLE, non-identifiability, and factorization theorems for the hypergeometric model (`hypergeomLikelihood_unvaxYoung`, `hypergeomLikelihood_minimal_mle`, `hypergeomLikelihood_invariant_old_split`, `hypergeomLikelihood_nonunique_mle_counterexample`) and the independent Poisson model (`poissonLikelihood_unvaxYoung`, `poissonLikelihood_mle`, `poissonLikelihood_factorization`, `poissonLikelihood_ratio_identifiability`).
 - [`Papers/arxiv_2107_02522/MultinomialPlans.lean`](Papers/arxiv_2107_02522/MultinomialPlans.lean): Section 2 multinomial analyses across sampling plans A, B, and C under unknown margins (`planA_unknown_margins_mle`, `planA_unknown_margins_unidentifiable`), known age marginal (`KnownAgeSimplex`, `planA_known_age_mle_iff`, `planA_known_age_half_family`), and known age and vaccination marginals (`KnownBothMarginsSimplex`, `planA_known_both_T1_falsifies_S1`, `planA_known_both_mle`, `planB_mle_iff`, `planB_known_both_T2_supports_S1`, `planC_eq_one_iff_S2`, `planC_mle_iff`), together with Section 3 $n = 10{,}000$ comparisons (`sample_10000_summary`, `finite_sample_known_margins_10000`) and Section 4 plausible-reasoning asymmetry (`plausible_reasoning_asymmetry`).
-- `## Formalization Notes`: statement discrepancies and formalized repairs for `arXiv:2107.02522v1`.
+- `## Formalization Notes`: statement discrepancies and formalized repairs for `arXiv:2107.02522v3`.

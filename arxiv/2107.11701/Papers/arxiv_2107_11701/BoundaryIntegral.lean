@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Min-Jhe Lu, Wenrui Hao, Chun Liu, John
    Lowengrub, Shuwang Li, "Nonlinear simulation of vascular tumor growth with chemotaxis and the
-   control of necrosis", arXiv:2107.11701, https://arxiv.org/abs/2107.11701, DOI:
+   control of necrosis", arXiv:2107.11701v2, https://arxiv.org/abs/2107.11701, DOI:
    https://doi.org/10.1016/j.jcp.2022.111153. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -11,13 +11,12 @@ module
    original authors is implied. See README.md.
 -/
 
-public import PaperLib.NumericalAnalysis.BoundaryElement.AnnulusGreenIdentity
 public import PaperLib.NumericalAnalysis.BoundaryElement.GreenThirdIdentity
 public import PaperLib.NumericalAnalysis.BoundaryElement.ModifiedHelmholtzKernel
 public import PaperLib.NumericalAnalysis.BoundaryElement.PlanarKernel
-public import Papers.arxiv_2107_11701.Model
 public import TauCeti.Analysis.SpecialFunctions.BesselI
 import PaperLib.Analysis.SpecialFunctions.ModifiedBessel.FirstKind
+import PaperLib.NumericalAnalysis.BoundaryElement.AnnulusGreenIdentity
 import Mathlib.Analysis.SpecialFunctions.Integrals.PosLog
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.MeasureTheory.Integral.CircleAverage
@@ -1441,5 +1440,7 @@ theorem radial_nutrient_satisfies_mh_annulus_representation {R₀ R : ℝ}
     hxΩ
 
 end Papers.arxiv_2107_11701
+
+end
 
 end

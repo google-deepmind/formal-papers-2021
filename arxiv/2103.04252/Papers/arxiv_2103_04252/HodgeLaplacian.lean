@@ -26,7 +26,7 @@ import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 Formalization of the weighted Hodge-Laplace operators `\tilde{\Delta}_n^{f,g}` and
 `\Delta_n^{f,g}`, the spectral zeta function `\zeta_n(s)`, and the weighted analytic torsion
 `T(K, f, g)` from the first half of Section 4 (``, lines 643–717) of Shiquan Ren and
-Chengyuan Wu, *Weighted Simplicial Complexes and Weighted Analytic Torsions* (`arXiv:2103.04252v1`),
+Chengyuan Wu, *Weighted Simplicial Complexes and Weighted Analytic Torsions* (`arXiv:2103.04252v2`),
 proved under standard Lean axioms.
 
 ## Main declarations

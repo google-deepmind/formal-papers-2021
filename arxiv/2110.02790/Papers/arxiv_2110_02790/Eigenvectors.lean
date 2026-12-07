@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Boldizsár Kalmár,
 "Some approximate solutions to the spread of influenza A virus infection",
-arXiv:2110.02790 (v1), https://arxiv.org/abs/2110.02790. Original paper copyright (c) 2021
+arXiv:2110.02790 (v2), https://arxiv.org/abs/2110.02790. Original paper copyright (c) 2021
 Boldizsár Kalmár, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -18,7 +18,7 @@ This file formalizes the eigenspace linear system, explicit eigenvector paramete
 geometric multiplicity one for all real eigenvalues, sharpness of the advection condition
 $v_a \neq 0$ at the threshold $c = \beta T p \tau_I$, and the rank-two generalized
 zero-eigenspace at $c = \beta T p \tau_I$ for the eclipse-free ($n_E = 0$) constant-$T$
-hyperplane endomorphism $\varphi$ studied by Boldizsár Kalmár (`arXiv:2110.02790v1`).
+hyperplane endomorphism $\varphi$ studied by Boldizsár Kalmár (`arXiv:2110.02790v2`).
 
 In the eclipse-free regime $n_E = 0$, the state space $\mathbb{R}^{n_I + 2}$ carries coordinates
 $(I_1, \dots, I_{n_I}, V, W)$ and the linear map
@@ -60,7 +60,7 @@ $0$-eigenvector and an explicit Jordan generalized $0$-eigenvector of order $2$.
 
 ## Source correspondence
 
-* `virus2.tex` (`arXiv:2110.02790v1`), Section 3.1, Proposition 3.4
+* `virus2.tex` (`arXiv:2110.02790v2`), Section 3.1, Proposition 3.4
   (lines 827–863): `mem_eigenspace_noEclipseEndo_iff`,
   `finrank_eigenspace_noEclipseEndo_eq_one_of_ne_zero`,
   `finrank_eigenspace_noEclipseEndo_zero_eq_one`, `finrank_eigenspace_noEclipseEndo_eq_one`,

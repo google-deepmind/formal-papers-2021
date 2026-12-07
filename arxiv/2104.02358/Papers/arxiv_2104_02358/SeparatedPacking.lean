@@ -13,7 +13,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Enhui Shi and Hui Xu,
-"A dynamical argument for a Ramsey property", arXiv:2104.02358 (v1),
+"A dynamical argument for a Ramsey property", arXiv:2104.02358 (v3),
 https://arxiv.org/abs/2104.02358. Original paper copyright (c) 2021 Enhui Shi and Hui Xu,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -31,7 +31,7 @@ public import PaperLib.Topology.MetricSpace.SeparatedSet
 
 This module develops the compact-space diameter covering, maximal $\varepsilon$-separated
 cardinality, and sharp sandwich foundations of Enhui Shi and Hui Xu, *A dynamical argument for a
-Ramsey property* (`arXiv:2104.02358v1`):
+Ramsey property* (`arXiv:2104.02358v3`):
 
 1. **Compact-space diameter covering APIs (`Metric.diamCoveringNumber`)**: specializing
    `Metric.HasDiamCover` and `Metric.diamCoveringNumber ε (Set.univ : Set X)` to compact
@@ -74,7 +74,7 @@ Ramsey property* (`arXiv:2104.02358v1`):
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2104.02358v1`):
+Source file: `main.tex` (`arXiv:2104.02358v3`):
 - Section 1 (lines 144–148): `exists_fin_cover_univ_diam_le`, `diamCoveringNumber_univ_le_iff`.
 - Section 1 (line 150): `separatedPackingNumber`, `maxSeparatedCard`,
   `exists_maximal_finset_card_eq_maxSeparatedCard`,

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Song Liu, "Estimating the Arc Length of the
-   Optimal ROC Curve and Lower Bounding the Maximal AUC", arXiv:2110.09651v1,
+   Optimal ROC Curve and Lower Bounding the Maximal AUC", arXiv:2110.09651v3,
    https://arxiv.org/abs/2110.09651. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import TauCeti.Probability.Density
 # ROC Divergence Data Processing, Eq. (3)–(4) Ratio Invariance, and Eq. (6) Slope Formula
 
 Formalization of Section 3 (Sections 3.1–3.2, Eq. (3)–(4)) and Eq. (6) of Song Liu, *Estimating
-the Arc Length of the Optimal ROC Curve and Lower Bounding the Maximal AUC* (`arXiv:2110.09651v1`,
+the Arc Length of the Optimal ROC Curve and Lower Bounding the Maximal AUC* (`arXiv:2110.09651v3`,
 `neurips_2022.tex`):
 
 ## Main declarations
@@ -46,7 +46,7 @@ the Arc Length of the Optimal ROC Curve and Lower Bounding the Maximal AUC* (`ar
 
 ## Source correspondence
 
-Anchored to `neurips_2022.tex` (`arXiv:2110.09651v1`):
+Anchored to `neurips_2022.tex` (`arXiv:2110.09651v3`):
 * Sections 3.1–3.2 (data processing): `fDiv_rocDivGenerator_map_le`,
   `rocArcLength_map_le_dataRocArcLength`.
 * Section 3.2 (`\label{eq.ratiosratioisratio}`): `setIntegral_div_eq_of_injOn`,

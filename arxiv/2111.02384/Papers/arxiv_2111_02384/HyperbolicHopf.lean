@@ -24,7 +24,7 @@ import TauCeti.Analysis.PDE.MaximumPrinciple.HopfLemma
 This module formalizes the boundary Hopf lemma in non-divergence form (`\cite{gilbarg_trudinger}`,
 Lemma 3.4) and the hyperbolic-harmonic Hopf counterexample from Section 4 of M. Mateljević and
 N. Mutavdžić, *"The Boundary Schwarz lemma for harmonic and pluriharmonic mappings and some
-generalisations"* (`arXiv:2111.02384v1`, source `SchNM_MM_Malay.tex`):
+generalisations"* (`arXiv:2111.02384v5`, source `SchNM_MM_Malay.tex`):
 
 1. Non-divergence elliptic operator `ellipticOperator` and `hopf_lemma_interior_sphere`, deduced
    from `TauCeti.PDE.pos_of_hasDerivWithinAt_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv` by

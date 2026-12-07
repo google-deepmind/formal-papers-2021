@@ -1,20 +1,22 @@
-# A Textbook Case of Pentagram Rigidity (`arXiv:2108.07604v1`)
+# A Textbook Case of Pentagram Rigidity (`arXiv:2108.07604v3`)
 
-Lean 4 formalization of Richard Evan Schwartz, *A Textbook Case of Pentagram Rigidity* (`arXiv:2108.07604v1`, `math.DS`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Richard Evan Schwartz, *A Textbook Case of Pentagram Rigidity* (`arXiv:2108.07604v3`, `math.DS`).
 
 ## Source & Attribution
 
 - **Title**: *A Textbook Case of Pentagram Rigidity*
 - **Author(s)**: Richard Evan Schwartz
 - **Copyright**: Copyright © 2021 Richard Evan Schwartz (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.07604 (`arXiv:2108.07604v1`); arXiv math.DS (2021)
+- **Source**: https://arxiv.org/abs/2108.07604 (`arXiv:2108.07604v3`); arXiv math.DS (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the [Formalization Notes](#formalization-notes) section are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- Formalizes all definitions, constructions, invariant formulas, special orbits, cubic-pencil nonsingularity, Weierstrass birational equivalence, complex uniformization, real smooth two-loop decomposition (`IsSmoothProjectiveLoop`), orbit-exit lemmas, and `Theorem 1.2` (``) of `arXiv:2108.07604v1`.
+- Formalizes all definitions, constructions, invariant formulas, special orbits, cubic-pencil nonsingularity, Weierstrass birational equivalence, complex uniformization, real smooth two-loop decomposition (`IsSmoothProjectiveLoop`), orbit-exit lemmas, and `Theorem 1.2` (``) of `arXiv:2108.07604v3`.
 - Formalizes `Conjecture 1.1` (`1intro.tex:44-48`) as the predicate `Papers.arxiv_2108_07604.PentagramRigidityConjecture`.
 - Documents and repairs three minor typographical or hypothesis omissions in the source TeX (each accompanied by a formal counterexample and repaired statement under standard Lean axioms; see [Formalization Notes](#formalization-notes)):
   1. **Omitted initial convexity in Parts (1) and (2) of `Theorem 1.2`** (`1intro.tex:63-70`): the full two-sided equivalence `theorem_octa` holds as stated, whereas Parts (1) and (2) require `IsProjectivelyConvexPolygon (P 0)` (used in `3proof.tex:169, 186, 281-294`), proved as `theorem_octa_part1` and `theorem_octa_part2`, with non-convex counterexamples `theorem_octa_part1_literal_counterexample` and `theorem_octa_part2_literal_counterexample`.
@@ -43,7 +45,7 @@ Lean 4 formalization of Richard Evan Schwartz, *A Textbook Case of Pentagram Rig
 
 ## Formalization Notes
 
-All discrepancies listed below refer to compiled LaTeX in Richard Evan Schwartz, *A Textbook Case of Pentagram Rigidity*, `arXiv:2108.07604v1` (`math.DS`), and are verified with explicit Lean 4 counterexamples and repairs proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+All discrepancies listed below refer to compiled LaTeX in Richard Evan Schwartz, *A Textbook Case of Pentagram Rigidity*, `arXiv:2108.07604v3` (`math.DS`), and are verified with explicit Lean 4 counterexamples and repairs proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ### 1. Omitted Initial Convexity Hypothesis in `Theorem 1.2`, Parts (1) and (2)
 

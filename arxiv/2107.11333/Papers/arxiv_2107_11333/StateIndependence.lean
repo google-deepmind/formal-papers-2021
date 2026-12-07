@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shaojie Tang, "Robust Adaptive Submodular
-   Maximization", arXiv:2107.11333 (v1), https://arxiv.org/abs/2107.11333. Original paper
+   Maximization", arXiv:2107.11333 (v4), https://arxiv.org/abs/2107.11333. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Tactic.Linarith
 # Outcome-Set Invariance, State Independence, and Stochastic Submodular Applications
 
 This module formalizes Sections 4.4.2, 5.4, and Appendix A.3 of Shaojie Tang, "Robust Adaptive
-Submodular Maximization" (`arXiv:2107.11333v1`):
+Submodular Maximization" (`arXiv:2107.11333v4`):
 
 * **Outcome-set invariance (`IsOutcomeInvariant`) and Proposition 2**: the condition
   `O(e, ψ) = O(e, ∅)` for realizable `ψ` and `e ∉ ψ.dom`, proving worst-case monotonicity

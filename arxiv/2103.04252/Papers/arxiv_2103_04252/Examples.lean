@@ -18,7 +18,7 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.FinFour
 
 Formalization of `Example~\ref{ex-2}` (1)–(3) (Section 4, lines 899–997) of Shiquan Ren and
 Chengyuan Wu, *Weighted Simplicial Complexes and Weighted Analytic Torsions*
-(`arXiv:2103.04252v1`), proved under standard Lean axioms, together with sharp repairs and
+(`arXiv:2103.04252v2`), proved under standard Lean axioms, together with sharp repairs and
 compiling counterexamples for the three `Example~\ref{ex-2}` errata and a joint non-vacuity check
 instantiating all main results on a genuine domain complex.
 

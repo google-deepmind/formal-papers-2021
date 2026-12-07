@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arkadiusz Bochniak, Leszek Hadasz,
    Piotr Korcyl, Błażej Ruba, "Dynamics of a lattice 2-group gauge theory model",
-   arXiv:2105.05671 (v1), https://arxiv.org/abs/2105.05671, DOI: 10.1007/JHEP09(2021)068.
+   arXiv:2105.05671 (v2), https://arxiv.org/abs/2105.05671, DOI: 10.1007/JHEP09(2021)068.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2105_05671.PolyakovSurface
 # Constraint-Preserving Local Moves and Topological Sector Transitivity
 
 This module formalizes the first half of Section 2.3 (`\label{reduction}`, `main.tex:229-250`) of
-`arXiv:2105.05671v1`:
+`arXiv:2105.05671v2`:
 constraint-preserving link moves and face moves,
 preservation of fake flatness and topological charge sectors, invariance of all elementary cube
 observables $g_{\mu\nu\rho}(x)$ under link moves, group laws and commutativity of link and face

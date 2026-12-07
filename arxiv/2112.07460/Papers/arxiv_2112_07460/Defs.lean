@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ewa M. Bednarczuk, Krzysztof W. Leśniewski,
    Krzysztof E. Rutkowski, "Abadie condition for infinite programming problems under Relaxed
-   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v1,
+   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v5,
    https://arxiv.org/abs/2112.07460. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,10 +24,10 @@ import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 
 /-!
-# Core Infinite-Programming Definitions and Preliminaries (`arXiv:2112.07460v1`, §1–§2, §7–§8)
+# Core Infinite-Programming Definitions and Preliminaries (`arXiv:2112.07460v5`, §1–§2, §7–§8)
 
 This module formalizes the foundational optimization objects and classical Banach-space exports of
-Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v1`, Sections 1, 2, 7, and 8) inside
+Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v5`, Sections 1, 2, 7, and 8) inside
 `namespace Papers.«arxiv-2112.07460»` on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers:
 
 1. **Basis cones and infinite-programming constraint sets (§1–§2)**:
@@ -61,7 +61,7 @@ Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v1`, Sections 1, 2, 7, an
 
 ## Source correspondence
 
-Anchored to `atricle_arxiv.tex` (`arXiv:2112.07460v1`):
+Anchored to `atricle_arxiv.tex` (`arXiv:2112.07460v5`):
 - `\label{fact:existence_dial_basis}` (L148–166): `existence_biorthogonal_coord`.
 - `\label{cone:K}` (L171–177), `\label{cone:kbi}` (L212–224): `basisCone`, `nonposBasisCone`,
   `isClosed_basisCone`, `convex_basisCone`, `interior_basisCone_eq_empty`.

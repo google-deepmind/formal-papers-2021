@@ -1,6 +1,8 @@
-# A Game of Primes (`arXiv:2111.01374v1`)
+# A Game of Primes (`arXiv:2111.01374v5`)
 
-Lean 4 formalization of Raghavendra N. Bhat, *"A Game of Primes"* (`arXiv:2111.01374v1`). Note that Theorem 4.4(1) (`main.tex:264`) is formally refuted by an `8 × 8` counterexample (`## Formalization Notes`, `## Refuted Key Results`), while all sound definitions, theorems, repairs, and computational verifications are formalized below.
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Raghavendra N. Bhat, *"A Game of Primes"* (`arXiv:2111.01374v5`). Note that Theorem 4.4(1) (`main.tex:264`) is negated by an `8 × 8` counterexample ([Formalization Notes](#formalization-notes)), while all sound definitions, theorems, repairs, and computational verifications are formalized below.
 
 ## Scope
 
@@ -17,12 +19,6 @@ All definitions, propositions, theorems, concrete grid computations, and formali
   - Section 4: Infinitude of prime NGOPM dimensions with even cycle length (`infinite_even_cycleLength_prime_dim_of_dickson`, `infinite_even_cycleLength_of_primeKTuples`) is proved conditionally on explicit hypotheses `PrimeTuples.DicksonConjecture` and `PrimeTuples.PrimeKTuplesConjecture`.
   - Section 5: Conjecture 5.1 (`Conjecture5_1`) is formalized as a `Prop` definition and proved conditionally on `PrimeTuples.PrimeKTuplesConjecture` (`PrimeKTuplesConjecture.conjecture5_1`), together with fixed-`gap = 1` reproduction for `51..75` (`PrimeKTuplesConjecture.infinite_fiveByFive_fiftyOne_starts`).
 - Section 7 (`Future work`) contains informal modeling remarks (spread of fake news and traffic flow) and no mathematical claims.
-
-## Refuted Key Results
-
-- **Theorem 4.4(1)** (`main.tex:264`, `arXiv:2111.01374v1`): Disproved under standard Lean axioms by `Papers.arxiv_2111_01374.theorem_4_4_part1_counterexample_dim8` and `Papers.arxiv_2111_01374.theorem_4_4_part1_dim8_positive_fraction` (see [Formalization Notes](#formalization-notes)). In `ngopm 8` (`Even 8`), cell `(1, 3)` is non-boundary, carries the odd number `13`, has no Moore neighbor equal to `2`, and yet has `3` odd prime neighbors (`3, 5, 19`) so becomes excited on day `1`, giving a strictly positive uniform day-1 excitation probability rather than `0`. The repaired universal checkerboard parity law (`4` odd and `4` even Moore neighbors around every non-boundary cell in all dimensions) is proved in `Papers.arxiv_2111_01374.card_odd_mooreNeighbors_of_not_isBoundaryCell` and `Papers.arxiv_2111_01374.card_even_mooreNeighbors_of_not_isBoundaryCell`.
-
-Downstream results not formalized (depend on refuted Theorem 4.4(1)): None (Theorem 4.4(1) has no downstream dependents).
 
 ## Module Map
 
@@ -46,19 +42,20 @@ Downstream results not formalized (depend on refuted Theorem 4.4(1)): None (Theo
      - Counterexamples: `not_exists_primeQuadrupleCenter_two`, `not_exists_primeQuadrupleCenter_three`, `primeQuadrupleCenter_table_not_middleColumn`, `dim5_val12_not_middleColumn`, and `dim7_no_middleColumn_quad` in [`Papers/arxiv_2111_01374/PrimeParity.lean`](Papers/arxiv_2111_01374/PrimeParity.lean).
      - Repair: Restricting to odd dimensions $k \ge 3$ and interior middle-column cells (`IsMiddleColumnCell k c`), `middle_column_of_quad_prime_neighbors` and `even_cycleLength_of_mid_col_quad_primes` prove equivalence with $k + 2 \le x \le k^2 - k - 1$ and even cycle length, `primeQuadrupleCenter_table_verified` verifies `IsPrimeQuadrupleCenter p x` for all 24 prime pairs `(p, x)` with $p \in [5, 101]$ (correcting row 21 to `(83, 150)`), and `infinite_even_cycleLength_prime_dim_of_dickson` establishes conditional infinitude via the admissible middle-column 5-tuple `(24m + 5, 84m + 17, 84m + 19, 60m + 13, 108m + 23)`.
 
-2. **Section 4 (`main.tex`, Theorem 4.4(1) and proof, lines 264 and 268): Neighbor parity count in even-dimensional grids**
+2. **Section 4 (`main.tex`, Theorem 4.4(1) and proof, lines 264 and 268, `arXiv:2111.01374v5`): Neighbor parity count in even-dimensional grids**
    - **Source statement**: Theorem 4.4(1) (`main.tex:264`) states that in an even-dimensional NGOPM grid, a randomly chosen non-boundary odd number $o$ without `2` as a Moore neighbor has zero probability of becoming excited on day `1`, argued in the proof (`main.tex:268`) from the assertion that in an even-dimensional grid an odd interior number has only `2` odd neighbors while an even interior number can have up to `6` odd neighbors.
-   - **Note**: Because the grid is filled in boustrophedon (snake-like) order, the parity of `(ngopm n).val c` satisfies `Even ((ngopm n).val c) ↔ Odd (c.1.val + c.2.val)` for **every** dimension $n$ (whether $n$ is even or odd). Consequently, every non-boundary cell in `ngopm n` has exactly `4` odd and `4` even Moore neighbors regardless of the parity of $n$. In `ngopm 8` (`Even 8`), cell `(1, 3)` holds the non-boundary odd number `13`, does not have `2` as any of its eight Moore neighbors, and has `3` odd prime neighbors (`3, 5, 19`), so it becomes excited on day `1`, yielding a strictly positive uniform day-1 excitation probability over such cells.
+   - **Note**: Because the grid is filled in boustrophedon (snake-like) order, the parity of `(ngopm n).val c` satisfies `Even ((ngopm n).val c) ↔ Odd (c.1.val + c.2.val)` for **every** dimension $n$ (whether $n$ is even or odd). Consequently, every non-boundary cell in `ngopm n` has exactly `4` odd and `4` even Moore neighbors regardless of the parity of $n$. In `ngopm 8` (`Even 8`), cell `(1, 3)` holds the non-boundary odd number `13`, does not have `2` as any of its eight Moore neighbors, and has `3` odd prime neighbors (`3, 5, 19`), so it becomes excited on day `1`, yielding a strictly positive uniform day-1 excitation probability over such cells rather than `0`.
    - **Formal counterexamples & repair**:
-     - Counterexamples: `theorem_4_4_part1_counterexample_dim8` and `theorem_4_4_part1_dim8_positive_fraction` in [`Papers/arxiv_2111_01374/PrimeParity.lean`](Papers/arxiv_2111_01374/PrimeParity.lean).
-     - Repair: `ngopm_val_even_iff`, `ngopm_val_odd_iff`, `card_odd_mooreNeighbors_of_not_isBoundaryCell`, and `card_even_mooreNeighbors_of_not_isBoundaryCell` in [`Papers/arxiv_2111_01374/PrimeParity.lean`](Papers/arxiv_2111_01374/PrimeParity.lean) establish the universal checkerboard parity law and the exact `4`-odd / `4`-even interior neighbor split for all dimensions $n$.
+     - Counterexamples (proved under standard Lean axioms): `Papers.arxiv_2111_01374.theorem_4_4_part1_counterexample_dim8` and `Papers.arxiv_2111_01374.theorem_4_4_part1_dim8_positive_fraction` in [`Papers/arxiv_2111_01374/PrimeParity.lean`](Papers/arxiv_2111_01374/PrimeParity.lean).
+     - Repair: `ngopm_val_even_iff`, `ngopm_val_odd_iff`, `Papers.arxiv_2111_01374.card_odd_mooreNeighbors_of_not_isBoundaryCell`, and `Papers.arxiv_2111_01374.card_even_mooreNeighbors_of_not_isBoundaryCell` in [`Papers/arxiv_2111_01374/PrimeParity.lean`](Papers/arxiv_2111_01374/PrimeParity.lean) establish the universal checkerboard parity law and the exact `4`-odd / `4`-even interior neighbor split for all dimensions $n$.
+     - Downstream results not formalized (depending on Theorem 4.4(1)): None (Theorem 4.4(1) has no downstream dependents).
 
 ## Source & Attribution
 
 - **Title**: *A Game of Primes*
 - **Author(s)**: Raghavendra N Bhat
 - **Copyright**: Copyright © 2021 Raghavendra Bhat (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.01374 (`arXiv:2111.01374v1`); arXiv math.GM (2021)
+- **Source**: https://arxiv.org/abs/2111.01374 (`arXiv:2111.01374v5`); arXiv math.GM (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

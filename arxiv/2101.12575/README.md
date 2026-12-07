@@ -1,5 +1,7 @@
 # Sufficient Conditions for the Unique Solution of a Class of New Sylvester-Like Absolute Value Equations
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the paper *"Sufficient conditions for the unique solution of a class of new Sylvester-like absolute value equation"* by Shi-Liang Wu and Cui-Xia Li (`arXiv:2101.12575v1`).
 
 ## Source & Attribution

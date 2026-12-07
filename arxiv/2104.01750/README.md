@@ -1,10 +1,12 @@
-# Optimal Sampling Gaps for Adaptive Submodular Maximization (`arXiv:2104.01750v1`)
+# Optimal Sampling Gaps for Adaptive Submodular Maximization (`arXiv:2104.01750v5`)
 
-Lean 4 formalization of Shaojie Tang and Jing Yuan, *Optimal Sampling Gaps for Adaptive Submodular Maximization* (`arXiv:2104.01750v1`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero custom axioms.
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Shaojie Tang and Jing Yuan, *Optimal Sampling Gaps for Adaptive Submodular Maximization* (`arXiv:2104.01750v5`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero custom axioms.
 
 ## Formalization Notes
 
-The notes below record mathematical statement discrepancies identified while formalizing Shaojie Tang and Jing Yuan, *Optimal Sampling Gaps for Adaptive Submodular Maximization*, `arXiv:2104.01750v1` (`online-nonmonotone.tex`).
+The notes below record mathematical statement discrepancies identified while formalizing Shaojie Tang and Jing Yuan, *Optimal Sampling Gaps for Adaptive Submodular Maximization*, `arXiv:2104.01750v5` (`online-nonmonotone.tex`).
 
 ### 1. Omitted $f(\emptyset) \ge 0$ Hypothesis in Definition 6, Theorem 1, and Corollary 2
 
@@ -33,7 +35,7 @@ The notes below record mathematical statement discrepancies identified while for
 - **Title**: *Optimal Sampling Gaps for Adaptive Submodular Maximization*
 - **Author(s)**: Shaojie Tang, Jing Yuan
 - **Copyright**: Copyright © 2021 Shaojie Tang, Jing Yuan (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.01750 (`arXiv:2104.01750v1`); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2104.01750 (`arXiv:2104.01750v5`); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

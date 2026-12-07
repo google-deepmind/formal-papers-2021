@@ -22,7 +22,7 @@ import Papers.arxiv_2111_07845.Elementary
 
 Formalizes the cycle edge-deletion bound `` and its complete Appendix A
 proof (``) from Bousquet, Deschamps, Parreau, and Pelayo, *Metric dimension on
-sparse graphs and its applications to zero forcing sets* (`arXiv:2111.07845v1`,
+sparse graphs and its applications to zero forcing sets* (`arXiv:2111.07845v2`,
 `main.tex`).
 
 ## Main declarations

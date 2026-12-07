@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Mengmeng Song, Hongying Liu, Yong Xia,
 "On Local Minimizers of Quadratically Constrained Nonconvex Homogeneous Quadratic Optimization
-with at Most Two Constraints", arXiv:2107.05816 (v1), https://arxiv.org/abs/2107.05816.
+with at Most Two Constraints", arXiv:2107.05816 (v2), https://arxiv.org/abs/2107.05816.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -24,7 +24,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 # Example 5.4: Four Strict Local Non-Global Minimizers and Global Minimizer
 
 Formalization of Example `\ref{ex_5.4}` in Section 5 of
-`HCDT_20200429.tex` (`arXiv:2107.05816v1`):
+`HCDT_20200429.tex` (`arXiv:2107.05816v2`):
 
 1. Existence and pairwise distinctness of all four strict local non-global minimizers
    `±x^I(t₁*)` (`t₁* ∈ (-0.07, -0.06)`) and `±x^{II}(t₂*)` (`t₂* ∈ (-0.342, -0.338)`), together
@@ -55,7 +55,7 @@ Formalization of Example `\ref{ex_5.4}` in Section 5 of
 
 ## Source correspondence & errata
 
-Formalizes Example `\ref{ex_5.4}` in Section 5 (`arXiv:2107.05816v1`). Errata: at
+Formalizes Example `\ref{ex_5.4}` in Section 5 (`arXiv:2107.05816v2`). Errata: at
 `HCDT_20200429.tex:1278`, `t₁ = -0.6640` is a decimal typo for `t₁* ≈ -0.06640`
 (`ex54_decimal_typo_infeasible`), and under the `(QQ2)` inequality constraint the upper-branch
 root has `β₁ < 0` (`ex54_qq2_not_localNonGlobalMin_branchI`), repaired on the equality set and

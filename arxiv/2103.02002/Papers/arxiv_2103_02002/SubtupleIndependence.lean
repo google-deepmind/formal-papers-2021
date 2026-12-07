@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pierre Baudot, "On Information Links",
-   arXiv:2103.02002 (v1), https://arxiv.org/abs/2103.02002, DOI:
+   arXiv:2103.02002 (v3), https://arxiv.org/abs/2103.02002, DOI:
    https://doi.org/10.1007/978-3-030-80209-7_68. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -19,7 +19,7 @@ Formalization of subtuple ($(k-1)$-wise) independence on finite product spaces, 
 bridges to vanishing proper-subset total correlation and `ProbabilityTheory.iIndepFun`, the
 vanishing of proper-subset total correlation, co-information, and interaction information, and the
 combinatorial reduction formulas for $J_k$ and $I_k$ from Section 3 (*Information $k$-links*) of
-Pierre Baudot, *On Information Links* (`arXiv:2103.02002v1`), under standard Lean axioms.
+Pierre Baudot, *On Information Links* (`arXiv:2103.02002v3`), under standard Lean axioms.
 
 ## Main declarations
 

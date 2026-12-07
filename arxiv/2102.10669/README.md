@@ -1,10 +1,12 @@
-# Autocovariance Estimation in the Presence of Changepoints (`arXiv:2102.10669v1`)
+# Autocovariance Estimation in the Presence of Changepoints (`arXiv:2102.10669v2`)
 
-Formalization in Lean 4 of Sections 2–4 of *"Autocovariance Estimation in the Presence of Changepoints"* (`arXiv:2102.10669v1`), proving the Yule–Walker difference algebraic theory, changepoint-robust weak consistency, and repaired asymptotic normality theorems strictly **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization in Lean 4 of Sections 2–4 of *"Autocovariance Estimation in the Presence of Changepoints"* (`arXiv:2102.10669v2`), proving the Yule–Walker difference algebraic theory, changepoint-robust weak consistency, and repaired asymptotic normality theorems strictly **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-All references below cite `arxiv_temp.tex` (`arXiv:2102.10669v1`, *Autocovariance Estimation in the Presence of Changepoints* by Colin Gallagher, Rebecca Killick, Robert Lund, and Xueheng Shi).
+All references below cite `arxiv_temp.tex` (`arXiv:2102.10669v2`, *Autocovariance Estimation in the Presence of Changepoints* by Colin Gallagher, Rebecca Killick, Robert Lund, and Xueheng Shi).
 
 ---
 
@@ -86,7 +88,7 @@ Only for $p = 1$ does $\mathbf{D} = \mathbf{I}_1$; for $p = 2$, $\mathbf{D} = \b
 - **Title**: *Autocovariance Estimation in the Presence of Changepoints*
 - **Author(s)**: Colin Gallagher, Rebecca Killick, Robert Lund, Xueheng Shi
 - **Copyright**: Copyright © 2021 Colin Gallagher, Rebecca Killick, Robert Lund, Xueheng Shi (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.10669 (`arXiv:2102.10669`, formalized from `arXiv:2102.10669v1`); arXiv math.ST
+- **Source**: https://arxiv.org/abs/2102.10669 (`arXiv:2102.10669`, formalized from `arXiv:2102.10669v2`); arXiv math.ST
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -94,7 +96,7 @@ Only for $p = 1$ does $\mathbf{D} = \mathbf{I}_1$; for $p = 2$, $\mathbf{D} = \b
 ## Scope
 
 - **Mathematical scope**: All mathematical definitions, moment derivations, invertibility proofs, consistency theorems, and asymptotic normality results from Sections 2–4 (``, ``, ``, ``, ``, ``, ``, ``, ``, repaired ``, ``, repaired ``, Assumption A.1 and amended Assumption A.2, amended Theorem 1 `` including the $\mathrm{ARMA}(p,q)$ remark, and amended Corollary 1 ``) are formalized inside `namespace Papers.arxiv_2102_10669`.
-- **Source statement repairs**: Five literal statement discrepancies in `arXiv:2102.10669v1` are amended in the main theorems and substantiated by explicit compiling counterexamples in `Papers.arxiv_2102_10669.ErrataCounterexamples`; see `## Formalization Notes` for details.
+- **Source statement repairs**: Five literal statement discrepancies in `arXiv:2102.10669v2` are amended in the main theorems and substantiated by explicit compiling counterexamples in `Papers.arxiv_2102_10669.ErrataCounterexamples`; see `## Formalization Notes` for details.
 - **Empirical sections outside theorem scope**: Sections 5 (*A Simulation Study*) and 6 (*Applications*: Monte Carlo evaluations of WBS/PELT and the NOAA New Bedford precipitation data study) are empirical numerical studies with no formal mathematical theorems to prove and are outside the formalization scope.
 
 ## Module Map

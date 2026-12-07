@@ -24,7 +24,7 @@ import TauCeti.MeasureTheory.Measure.Lebesgue.CantorSet
 
 Formalization of Remark 3.1(i) (`compare-fe-submit-v2.tex`, Section 3) of Kazuki Okamura,
 *"Non-existence of measurable solutions of certain functional equations via probabilistic
-approaches"* (`arXiv:2105.09804v2`): while composing a real-valued random variable `X` with a
+approaches"* (`arXiv:2105.09804v1`): while composing a real-valued random variable `X` with a
 Borel measurable function `g : ℝ → ℝ` always yields a Borel measurable random variable `g ∘ X`,
 composing the right inverse `X(w) = inf {y ∈ [0, 1] : φ(y) = w}` of the Cantor function `φ` with
 a Lebesgue-measurable (even null-set-supported) indicator `f = 1_{X(A)}` for a Lebesgue
@@ -62,7 +62,7 @@ Borel locally integrable function `g = 0`.
 
 ## Source correspondence
 
-- `compare-fe-submit-v2.tex` (`arXiv:2105.09804v2`):
+- `compare-fe-submit-v2.tex` (`arXiv:2105.09804v1`):
   - Section 3, Remark 3.1(i) (lines 254–267):
     `Papers.arxiv_2105_09804.cantorRightInv`,
     `Papers.arxiv_2105_09804.cantorRightInv_mem_cantorSet`,

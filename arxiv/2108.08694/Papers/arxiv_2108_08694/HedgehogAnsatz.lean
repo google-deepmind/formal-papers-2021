@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Emir Syahreza Fadhilla, Bobby Eka Gunara,
    Ardian Nata Atmaja, "BPS Skyrmions of Generalized Skyrme Model In Higher Dimensions",
-   arXiv:2108.08694 (v1), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
+   arXiv:2108.08694 (v3), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -35,7 +35,7 @@ import Mathlib.RingTheory.MvPolynomial.Symmetric.Eval
 # Generalized Hedgehog Ansatz and Strain Tensor Eigenvalues
 
 This module formalizes the geometric setup of Section 2.1 (eq. (159)–(165), (178), (182)) and
-Appendix A of `arXiv:2108.08694v1` (Fadhilla–Gunara–Atmaja):
+Appendix A of `arXiv:2108.08694v3` (Fadhilla–Gunara–Atmaja):
 * the generalized hedgehog ansatz maps into unit spheres `Metric.sphere 0 1` in even (`2 * N`)
   and odd (`2 * N + 1`) spatial dimensions, built on `Geometry.Polyspherical`;
 * exact coordinate tangent inner products, Gram matrix decomposition, and induced metric-inverse
@@ -710,7 +710,7 @@ theorem hedgehogJacobianOdd_def (N : ℕ) (ξ : ℝ → ℝ) (w : Fin N → ℤ)
     (θ : Fin N → ℝ) (φ : Fin N → ℝ) (a : Fin (2 * N + 2)) (k : Fin (2 * N + 1)) :
     hedgehogJacobianOdd N ξ w r θ φ a k = hedgehogFieldOddTangent N ξ w r θ φ k a := by rfl
 
-/-- Strain-tensor eigenvalues (eq. (182) of `arXiv:2108.08694v1`) in even spatial dimension `2 * N`:
+/-- Strain-tensor eigenvalues (eq. (182) of `arXiv:2108.08694v3`) in even spatial dimension `2 * N`:
 `(ξ')²`, `sin² ξ / r²` (`N - 1` times), and `w_k² sin² ξ / r²` (`k : Fin N`). -/
 def hedgehogStrainEigenvaluesEven (N : ℕ) (w : Fin N → ℤ) (xiDeriv sinDivR : ℝ) : Fin (2 * N) → ℝ :=
   fun k ↦ if h0 : k.val = 0 then xiDeriv ^ 2 else if h : k.val < N then sinDivR ^ 2
@@ -729,7 +729,7 @@ theorem hedgehogStrainEigenvaluesEven_def (N : ℕ) (w : Fin N → ℤ) (xiDeriv
       if h0 : k.val = 0 then xiDeriv ^ 2 else if h : k.val < N then sinDivR ^ 2
       else have := k.isLt; (w ⟨k.val - N, by omega⟩ : ℝ) ^ 2 * sinDivR ^ 2 := by rfl
 
-/-- Strain-tensor eigenvalues (eq. (178) of `arXiv:2108.08694v1`) in odd spatial dimension
+/-- Strain-tensor eigenvalues (eq. (178) of `arXiv:2108.08694v3`) in odd spatial dimension
 `2 * N + 1`: `(ξ')²`, `sin² ξ / r²` (`N` times), and `w_k² sin² ξ / r²` (`k : Fin N`). -/
 def hedgehogStrainEigenvaluesOdd (N : ℕ) (w : Fin N → ℤ) (xiDeriv sinDivR : ℝ) :
     Fin (2 * N + 1) → ℝ :=

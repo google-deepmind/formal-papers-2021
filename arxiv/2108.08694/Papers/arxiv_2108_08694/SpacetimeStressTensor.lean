@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Emir Syahreza Fadhilla, Bobby Eka Gunara,
    Ardian Nata Atmaja, "BPS Skyrmions of Generalized Skyrme Model In Higher Dimensions",
-   arXiv:2108.08694 (v1), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
+   arXiv:2108.08694 (v3), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -49,7 +49,7 @@ import TauCeti.LinearAlgebra.Matrix.Divisibility
 
 Formalization of the full tensorial stress-energy tensor `T_{ij}` and `T_{μν}` from Sections 2,
 3.2, and Appendix C (lines 66, 98, 102, 107, 357–363, 391–399, 428, 432, 614, 621, 633, 672)
-of Fadhilla–Gunara–Atmaja (`arXiv:2108.08694v1`) under standard Lean axioms.
+of Fadhilla–Gunara–Atmaja (`arXiv:2108.08694v3`) under standard Lean axioms.
 -/
 
 public section

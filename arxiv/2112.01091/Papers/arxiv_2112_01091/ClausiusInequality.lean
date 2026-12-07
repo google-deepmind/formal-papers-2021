@@ -27,7 +27,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 This module formalizes the work functional, equilibrium free energy functional, boundary
 first-order Taylor functional, work-dissipation identity, and dynamic Clausius inequality from
 Section 4 of Angèle Bouley and Claudio Landim, *Thermodynamics of nonequilibrium
-driven diffusive systems in weak contact with boundary reservoirs* (`arXiv:2112.01091v1`), all
+driven diffusive systems in weak contact with boundary reservoirs* (`arXiv:2112.01091v2`), all
 proved under standard Lean axioms:
 
 1. **Free energy and work functionals** (`freeEnergyFunctional`, `instantaneousPower`,

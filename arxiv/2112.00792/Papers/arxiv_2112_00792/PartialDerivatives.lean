@@ -11,13 +11,19 @@ module
    original authors is implied. See README.md.
 -/
 
+public import CslibFrontier.Computability.Circuit.Arithmetic.Border
 public import Mathlib.LinearAlgebra.Dimension.Finrank
-public import Papers.arxiv_2112_00792.Border
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.LinearAlgebra.Matrix.Defs
+public import Mathlib.RingTheory.HahnSeries.Multiplication
+public import Mathlib.RingTheory.LaurentSeries
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import TauCeti.Algebra.MvPolynomial.HasseDeriv.Basic
+
+import Papers.arxiv_2112_00792.Border
 
 import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.RingTheory.MvPolynomial.HasseDeriv.Taylor

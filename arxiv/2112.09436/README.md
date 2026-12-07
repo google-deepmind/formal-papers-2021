@@ -1,5 +1,7 @@
 # Privacy Preserving $n$-Party Scalar Product Protocol (`arXiv:2112.09436`)
 
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of the algebraic protocol, complexity analysis, commodity-server
 constructions, worked example, and semi-honest privacy analysis from *Privacy preserving n-party
 scalar product protocol* (`arXiv:2112.09436`).
@@ -21,7 +23,7 @@ theorems and sharp repairs in [Formalization Notes](#formalization-notes).
   `main.tex` in the order Florian van Daalen, Lianne Ippel, Andre Dekker, Inigo Bermejo)*
 - **Copyright**: Copyright © 2021 Florian van Daalen, Inigo Bermejo, Lianne Ippel, Andre Dekker
   (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.09436 (`arXiv:2112.09436`);
+- **Source**: https://arxiv.org/abs/2112.09436 (`arXiv:2112.09436v5`);
   DOI: https://doi.org/10.1109/TPDS.2023.3238768
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
   (https://creativecommons.org/licenses/by/4.0/, legal code:

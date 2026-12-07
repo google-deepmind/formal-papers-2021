@@ -35,8 +35,8 @@ and its concrete check-valve (`p_ℓ < p_r`) counterexample.
 ## Source correspondence
 
 Corresponds to `main_arxiv.tex` (`arXiv:2112.09622v1`, 2021-12-17):
-- Section 4 & Section 5.2 (line 540,
-  , ).
+- Section 4 & Section 5.2 (Equation `(13.ii)`, line 492; Assumption 5.1, line 540;
+  Theorem 5.3, line 550).
 
 ## Formalization Notes
 

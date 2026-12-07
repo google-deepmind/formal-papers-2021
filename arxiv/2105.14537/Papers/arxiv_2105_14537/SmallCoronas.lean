@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -17,9 +17,9 @@ public import Papers.arxiv_2105_14537.SmallCoronasM7
 /-!
 # Exhaustive Enumeration and Operator Analysis of Small Coronas ($m \le 7$)
 
-Formalization of Figures 4 and 5 (`fib.tex:1688–2869`, ``--``) and
-the small-degree behavior of the corona number operator `` (`fib.tex:2943–2960`) in
-Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v1`), proved under standard Lean
+Formalization of Figures 4 and 5 (`fib.tex:1688–2869`) and
+the small-degree behavior of the corona number operator (7.8) (`fib.tex:2943–2960`) in
+Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v2`), proved under standard Lean
 axioms.
 
 ## Main declarations & source correspondence
@@ -28,33 +28,33 @@ axioms.
   `SmallCoronas.evalCodePath`, `SmallCoronas.evalDNA_codeToDNA_vertexList`,
   `SmallCoronas.coronaDegEquivCode` (re-exported from `SmallCoronasBase`, `SmallCoronasCounts`,
   `SmallCoronasM7`).
-- `fib.tex:1688–2357` (``): `IdealSet.card_coronaDeg_one`..
+- `fib.tex:1688–2357` (Figure 4): `IdealSet.card_coronaDeg_one`..
   `IdealSet.card_coronaDeg_six` (exact counts `1, 1, 2, 3, 6, 12` for $m = 1, \dots, 6$, totaling
   $25$ coronas), `IdealSet.hZero_eq_zero_of_le_four` (first non-closed maximal points occur at
   $m = 5$), `IdealSet.hOne_eq_zero_of_le_six` ($h^1(c) = 0$ for $2 \le m \le 6$), and
   `IdealSet.card_coronaEdge_le_six` (all $1, 2, 4, 8, 20$ edges of $\mathcal{K}^1$ for $m \le 6$).
-- `fib.tex:2358–2869` (``): `IdealSet.card_coronaDeg_seven` ($26$ coronas at $m = 7$),
+- `fib.tex:2358–2869` (Figure 5): `IdealSet.card_coronaDeg_seven` ($26$ coronas at $m = 7$),
   `IdealSet.hOne_eq_one_m7_iff` (the exact four coronas with $h^1(c) = 1$, matching the four
-  yellow-highlighted non-open-edge diagrams of ``, `fib.tex:2630–2701`),
+  yellow-highlighted non-open-edge diagrams of Figure 5, `fib.tex:2630–2701`),
   `IdealSet.fig5_omitted_m7_coronas` (the two $m = 7$ coronas omitted from the $24$ TikZ diagrams
   of Figure 5: DNA `((0), (-1, -2))` and `((0), (2, 1))`).
-- `fib.tex:2943–2960` (``): `IdealSet.coronaNumberOp_eq_diag_of_le_six`
+- `fib.tex:2943–2960` ((7.8)): `IdealSet.coronaNumberOp_eq_diag_of_le_six`
   ($N[c] = e_c \cdot [c]$ for all $c \in \mathcal{K}_m$ with $m \le 6$) and
   `IdealSet.eq78_counterexample` (explicit counterexample at $m = 7$ with DNA `((-1), (0, -1, 0))`
   and `((-1), (0, 1, 0))` giving $[c'](N[c]) = -1$).
 
 ## Formalization notes
 
-- **Omitted coronas and stray closed-point marker in Figure 5 (`arXiv:2105.14537v1`,
+- **Omitted coronas and stray closed-point marker in Figure 5 (`arXiv:2105.14537v2`,
   `fib.tex:2358–2869`)**: There are $26$ coronas in $\mathcal{K}_7$
   (`IdealSet.card_coronaDeg_seven`), of which Figure 5 draws $24$ diagrams
   (`6 + 4 + 2 + 2 + 4 + 6`), omitting the two coronas with DNA `((0), (-1, -2))` and `((0), (2, 1))`
   (`IdealSet.fig5_omitted_m7_coronas`). In addition, the sixth (bottom-right) diagram in the
-  rightmost column of Figure 5 (``, `fib.tex:2843–2853`, for DNA `((-5))`)
+  rightmost column of Figure 5 (`fib.tex:2843–2853`, for DNA `((-5))`)
   includes a stray closed-point dot at `(1, 2)` (`fib.tex:2844`) copied from the fifth diagram
   above it (`fib.tex:2828–2838`).
-- **Off-diagonal failure of $N[c] = e_c \cdot [c]$ at $m = 7$ in ``
-  (`arXiv:2105.14537v1`, `fib.tex:2943–2960`)**: Proved by
+- **Off-diagonal failure of $N[c] = e_c \cdot [c]$ at $m = 7$ in (7.8)
+  (`arXiv:2105.14537v2`, `fib.tex:2943–2960`)**: Proved by
   `IdealSet.coronaNumberOp_eq_diag_of_le_six` ($m \le 6$) and
   `IdealSet.eq78_counterexample` ($m = 7$).
 -/
@@ -70,7 +70,7 @@ namespace IdealSet
 open SmallCoronas
 attribute [local instance] fintypeCoronaDeg
 
-/-- The two degree-$7$ coronas omitted from the $24$ TikZ diagrams of Figure 5 (``,
+/-- The two degree-$7$ coronas omitted from the $24$ TikZ diagrams of Figure 5 (
 `fib.tex:2358–2869`), with DNA `((0), (-1, -2))` and `((0), (2, 1))`, and maximal sets
 `{(3, 1), (3, 4)}` and `{(4, 3), (1, 3)}`. -/
 theorem fig5_omitted_m7_coronas :
@@ -153,7 +153,7 @@ theorem fig5_omitted_m7_coronas :
   · rw [card_coronaDeg_seven]; rfl
 
 /-- For every degree $m \le 6$ and every $c \in \mathcal{K}_m$, the corona number operator acts
-diagonally: $N[c] = e_c \cdot [c]$ (`` holds for $m \le 6$). -/
+diagonally: $N[c] = e_c \cdot [c]$ ((7.8) holds for $m \le 6$). -/
 theorem coronaNumberOp_eq_diag_of_le_six {m : ℕ} (hm : m ≤ 6) (c : CoronaDeg m) :
     coronaNumberOp m (FreeAbelianGroup.of c) = eigenvalueE c.1.1 • FreeAbelianGroup.of c := by
   refine coronaNumberOp_eq_diag_of_commute m c (SmallCoronas.commutesOffDiag_of_path c ?_)
@@ -163,7 +163,7 @@ theorem coronaNumberOp_eq_diag_of_le_six {m : ℕ} (hm : m ≤ 6) (c : CoronaDeg
   exact List.all_eq_true.mp (hall m (by simp; omega)) _ (SmallCoronas.vertexPairs_mem_enumByDeg c)
 
 /-- Explicit counterexample at degree $m = 7$ disproving diagonalization $N[c] = e_c \cdot [c]$ in
-`` (`arXiv:2105.14537v1`, `fib.tex:2943–2960`): taking $c \in \mathcal{K}_7$ with DNA
+Equation (7.8) (`arXiv:2105.14537v2`, `fib.tex:2943–2960`): taking $c \in \mathcal{K}_7$ with DNA
 `((-1), (0, -1, 0))` and $c' \in \mathcal{K}_7$ with DNA `((-1), (0, 1, 0))`, inserting the $4$-th
 boundary mediant $(4, 3)$ of $c$ and removing the closed maximal point $v = c_3 = (5, 3) \in
 \mathrm{cl}(c)$ yields $c' = (c \cup \{(4, 3)\}) \setminus \{(5, 3)\} \in \mathcal{K}_7$ while

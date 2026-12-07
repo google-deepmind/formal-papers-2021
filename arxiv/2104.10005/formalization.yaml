@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2104.10005"
-  description: "Lean 4 formalization of \"Probability Mass of Rademacher Sums Beyond One Standard Deviation\" (arXiv:2104.10005v2)."
+  description: "Lean 4 formalization of \"Probability Mass of Rademacher Sums Beyond One Standard Deviation\" (arXiv:2104.10005v4)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -24,7 +24,7 @@ sources:
     doi: "10.1137/21m1428212"
     source_category: "arxiv"
     arxiv: "2104.10005"
-    arxiv_version: "v2"
+    arxiv_version: "v4"
 
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"

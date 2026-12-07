@@ -57,22 +57,22 @@ Formalization of Section 3 of `main.tex` (`arXiv:2109.05004v1`) on
 ## Source correspondence
 
 * `main.tex` (`arXiv:2109.05004v1`):
-  - Section 3, Lemma 3.1 `\label{lemmaunc}`:
+  - Section 3, Lemma 3.1:
     `Papers.arxiv_2109_05004.twoParticleVirial`,
     `Papers.arxiv_2109_05004.twoParticleRelEnergy`,
     `Papers.arxiv_2109_05004.IsMesoscopicSolution.twoParticleVirial_eq`.
-  - Section 3, Definition 3.1 `\label{intunc}`:
+  - Section 3, Definition 3.1:
     `Papers.arxiv_2109_05004.interactionUncertainty`.
-  - Section 3, Definition 3.2 `\label{ian}`:
+  - Section 3, Definition 3.2:
     `Papers.arxiv_2109_05004.interactionRelAngularNorm`.
-  - Section 3, Theorem 3.1 `\label{ianthm}`:
+  - Section 3, Theorem 3.1:
     `Papers.arxiv_2109_05004.twoParticleInitialLocalizationBound`,
     `Papers.arxiv_2109_05004.IsMesoscopicSolution.interactionRelAngularNorm_le`,
     `Papers.arxiv_2109_05004.IsMesoscopicSolution.interactionRelAngularNorm_lt`,
     `Papers.arxiv_2109_05004.IsMesoscopicSolution.tendsto_interactionUncertainty_atTop`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory
 
@@ -89,7 +89,7 @@ section Definitions
 
 /-- Two-particle virial `∬ f(x, ξ, t) f(x₀, ξ₀, t) ⟪x - x₀, ξ - ξ₀⟫ dx dξ dx₀ dξ₀`, with
 `q.1 = (x₀, ξ₀)` and `q.2 = (x, ξ)`. -/
-noncomputable def twoParticleVirial {n : ℕ}
+@[expose] noncomputable def twoParticleVirial {n : ℕ}
     (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) (t : ℝ) : ℝ :=
   ∫ q : (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) ×
         (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)),
@@ -104,7 +104,7 @@ theorem twoParticleVirial_def {n : ℕ}
         f q.2.1 q.2.2 t * f q.1.1 q.1.2 t * inner ℝ (q.2.1 - q.1.1) (q.2.2 - q.1.2) := rfl
 
 /-- Two-particle relative kinetic energy `∬ f(x, ξ, t) f(x₀, ξ₀, t) ‖ξ - ξ₀‖² dx dξ dx₀ dξ₀`. -/
-noncomputable def twoParticleRelEnergy {n : ℕ}
+@[expose] noncomputable def twoParticleRelEnergy {n : ℕ}
     (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) (t : ℝ) : ℝ :=
   ∫ q : (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) ×
         (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)),
@@ -119,7 +119,7 @@ theorem twoParticleRelEnergy_def {n : ℕ}
         f q.2.1 q.2.2 t * f q.1.1 q.1.2 t * ‖q.2.2 - q.1.2‖ ^ 2 := rfl
 
 /-- Interaction uncertainty `U_I(t) = ∬ f(x, ξ, t) f(x₀, ξ₀, t) ‖x - x₀‖ ‖ξ - ξ₀‖ dx dξ dx₀ dξ₀`. -/
-noncomputable def interactionUncertainty {n : ℕ}
+@[expose] noncomputable def interactionUncertainty {n : ℕ}
     (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) (t : ℝ) : ℝ :=
   ∫ q : (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) ×
         (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)),
@@ -135,7 +135,7 @@ theorem interactionUncertainty_def {n : ℕ}
 
 /-- Interaction relative angular norm
 `‖f‖_{IG} = sup_{t ≥ 0} (U_I(t) - twoParticleVirial f t)`. -/
-noncomputable def interactionRelAngularNorm {n : ℕ}
+@[expose] noncomputable def interactionRelAngularNorm {n : ℕ}
     (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) : ℝ :=
   sSup {r : ℝ | ∃ t : ℝ, 0 ≤ t ∧ r = interactionUncertainty f t - twoParticleVirial f t}
 
@@ -148,7 +148,7 @@ theorem interactionRelAngularNorm_def {n : ℕ}
 
 /-- Initial two-particle quadratic localization bound
 `∬ f(x, ξ, 0) f(x₀, ξ₀, 0) (‖x - x₀‖² + ‖ξ - ξ₀‖² - ⟪x - x₀, ξ - ξ₀⟫) dx dξ dx₀ dξ₀`. -/
-noncomputable def twoParticleInitialLocalizationBound {n : ℕ}
+@[expose] noncomputable def twoParticleInitialLocalizationBound {n : ℕ}
     (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) : ℝ :=
   ∫ q : (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) ×
         (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)),
@@ -393,7 +393,7 @@ private lemma twoParticle_diff_sq_bound {n : ℕ} (q : Phase2 n) :
 
 end Helpers
 
-/-! ### Two-particle integrability and Lemma 3.1 (`\label{lemmaunc}`) -/
+/-! ### Two-particle integrability and Lemma 3.1 -/
 
 section VirialEvolution
 
@@ -654,7 +654,7 @@ private lemma twoParticleVirial_formula {n : ℕ} {I : KOp n} {f : RVec n → RV
     Finset.sum_congr rfl fun i _ ↦ mul_comm (totalMomentum f s i) (singleSpatialMoment f s i)]
   ring
 
-/-- Lemma 3.1 (`\label{lemmaunc}`): linear growth of the two-particle virial
+/-- Lemma 3.1: linear growth of the two-particle virial
 `twoParticleVirial f t = twoParticleVirial f 0 + t * twoParticleRelEnergy f 0` for `t ≥ 0`. -/
 theorem IsMesoscopicSolution.twoParticleVirial_eq {n : ℕ}
     {I : (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) →
@@ -675,7 +675,7 @@ theorem IsMesoscopicSolution.twoParticleVirial_eq {n : ℕ}
 
 end VirialEvolution
 
-/-! ### Theorem 3.1 (`\label{ianthm}`): a priori bound and uncertainty divergence -/
+/-! ### Theorem 3.1: a priori bound and uncertainty divergence -/
 
 section Theorem31
 
@@ -1312,7 +1312,7 @@ theorem IsMesoscopicSolution.interactionRelAngularNorm_nonneg {n : ℕ}
   linarith [hsol.twoParticleVirial_le_interactionUncertainty hloc le_rfl,
     hsol.interactionUncertainty_sub_twoParticleVirial_le_norm hloc le_rfl]
 
-/-- Theorem 3.1 (`\label{ianthm}`), Part 1 (non-strict bound):
+/-- Theorem 3.1, Part 1 (non-strict bound):
 `‖f‖_{IG} ≤ twoParticleInitialLocalizationBound f`. -/
 theorem IsMesoscopicSolution.interactionRelAngularNorm_le {n : ℕ}
     {I : (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) →
@@ -1324,7 +1324,7 @@ theorem IsMesoscopicSolution.interactionRelAngularNorm_le {n : ℕ}
   rintro r ⟨t, ht, rfl⟩
   exact hsol.interactionUncertainty_sub_twoParticleVirial_le hloc ht
 
-/-- Theorem 3.1 (`\label{ianthm}`), Part 1 (strict bound):
+/-- Theorem 3.1, Part 1 (strict bound):
 `‖f‖_{IG} < twoParticleInitialLocalizationBound f` in dimension `n ≥ 1` when `0 < totalMass f 0`. -/
 theorem IsMesoscopicSolution.interactionRelAngularNorm_lt {n : ℕ} (hn : 1 ≤ n)
     {I : (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) →
@@ -1396,7 +1396,7 @@ theorem IsMesoscopicSolution.twoParticleRelEnergy_pos_of_continuous {n : ℕ} (h
   rw [h_vel_norm] at h_vel_zero
   linarith [sq_pos_of_pos (half_pos hr_pos)]
 
-/-- Theorem 3.1 (`\label{ianthm}`), Part 2: divergence of interaction uncertainty
+/-- Theorem 3.1, Part 2: divergence of interaction uncertainty
 `U_I(t) → +∞` as `t → +∞` whenever `0 < twoParticleRelEnergy f 0`. -/
 theorem IsMesoscopicSolution.tendsto_interactionUncertainty_atTop {n : ℕ}
     {I : (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) →
@@ -1412,7 +1412,7 @@ theorem IsMesoscopicSolution.tendsto_interactionUncertainty_atTop {n : ℕ}
   rw [← hsol.twoParticleVirial_eq hloc ht]
   exact hsol.twoParticleVirial_le_interactionUncertainty hloc ht
 
-/-- Theorem 3.1 (`\label{ianthm}`), Part 2 (continuous initial data form):
+/-- Theorem 3.1, Part 2 (continuous initial data form):
 divergence `U_I(t) → +∞` as `t → +∞` in dimension `n ≥ 1` for a continuous initial density
 with `0 < totalMass f 0`. -/
 theorem IsMesoscopicSolution.tendsto_interactionUncertainty_atTop_of_continuous {n : ℕ}

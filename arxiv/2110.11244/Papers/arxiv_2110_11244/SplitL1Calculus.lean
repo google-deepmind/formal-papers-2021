@@ -13,9 +13,9 @@ module
 
 public import Papers.arxiv_2110_11244.L1Defs
 public import Papers.arxiv_2110_11244.LeastSquaresStationarity
-public import Papers.arxiv_2110_11244.ZeroSlackEquivalence
 
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Papers.arxiv_2110_11244.ZeroSlackEquivalence
 
 /-!
 # Three-Phase Infeasibility Analysis: Split-Source $L_1$ Calculus and Lagrangian Stationarity
@@ -43,21 +43,20 @@ programs (`splitL1NLP`, `splitL1PQNLP`).
 
 Anchored to `arXiv:2110.11244` (`arXiv:2110.11244`, `v1`):
 
-- `Methodology.tex` (lines 116–145, ``, ``–``,
-  ``): smooth calculus and first-order stationarity of the split-source $L_1$
-  Lagrangian.
+- `Methodology.tex` (lines 116–145): smooth calculus and first-order stationarity of the
+  split-source $L_1$ Lagrangian.
 
 ## Formalization Notes
 
-In `Methodology.tex` (Subsection III-D, lines 118–145), the split-source Lagrangian
-`` adds `+\mu^T i_f` for the lower-bound constraints `i_f >= 0`, giving
-stationarity ``–`` (`1 \mp \lambda + \mu_{\pm} = 0`) which
-are unsatisfiable together with dual nonnegativity `` (`\mu >= 0`) on any
-nonempty index set (`not_fderiv_literalSplitL1Lagrangian_eq_zero_and_dual_nonneg`). Subtracting
-`-\mu^T i_f` gives `repairedSplitL1Lagrangian`, which agrees with `NonlinearProgram.lagrangian`.
+In `Methodology.tex` (Subsection III-D, lines 118–145), the split-source Lagrangian adds
+`+\mu^T i_f` for the lower-bound constraints `i_f >= 0`, giving stationarity equations
+(`1 \mp \lambda + \mu_{\pm} = 0`) which are unsatisfiable together with dual nonnegativity
+(`\mu >= 0`) on any nonempty index set
+(`not_fderiv_literalSplitL1Lagrangian_eq_zero_and_dual_nonneg`). Subtracting `-\mu^T i_f` gives
+`repairedSplitL1Lagrangian`, which agrees with `NonlinearProgram.lagrangian`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Optimization
 open scoped Topology BigOperators Matrix
@@ -71,7 +70,7 @@ section BranchStationarity
 /-- First-order branch-current stationarity equations for `repairedSplitL1Lagrangian`:
 `1 - lamR i - muRPos i = 0`, `1 + lamR i - muRNeg i = 0`,
 `1 - lamI i - muIPos i = 0`, `1 + lamI i - muINeg i = 0`. -/
-def IsRepairedSplitL1BranchStationary {ι : Type*}
+@[expose] def IsRepairedSplitL1BranchStationary {ι : Type*}
     (lamR lamI muRPos muRNeg muIPos muINeg : ι → ℝ) : Prop :=
   (∀ i, 1 - lamR i - muRPos i = 0) ∧
   (∀ i, 1 + lamR i - muRNeg i = 0) ∧
@@ -87,7 +86,7 @@ theorem isRepairedSplitL1BranchStationary_def {ι : Type*}
        (∀ i, 1 - lamI i - muIPos i = 0) ∧
        (∀ i, 1 + lamI i - muINeg i = 0)) := rfl
 
-@[simp, grind =] theorem isRepairedSplitL1BranchStationary_iff {ι : Type*}
+@[grind =] theorem isRepairedSplitL1BranchStationary_iff {ι : Type*}
     (lamR lamI muRPos muRNeg muIPos muINeg : ι → ℝ) :
     IsRepairedSplitL1BranchStationary lamR lamI muRPos muRNeg muIPos muINeg ↔
       (∀ i, 1 - lamR i - muRPos i = 0) ∧

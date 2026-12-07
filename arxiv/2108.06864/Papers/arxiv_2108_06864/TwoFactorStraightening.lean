@@ -44,7 +44,7 @@ pair specializations of `relSumF`, and two-factor straightening into $\mathfrak{
 ## Source correspondence
 
 - Andrew R. Linshaw and Bailin Song, *Standard monomials and invariant theory for arc spaces I:
-  general linear group*, `arXiv:2108.06864v1` (`main.tex`,
+  general linear group*, `arXiv:2108.06864v4` (`main.tex`,
   Section 7 / `section:proof2.5`):
   - Definition of $\mathfrak{R}(\alpha)$ (`main.tex` line 1068): `precedingMinorWordSpan`,
     `bihomogPrecedingSpan`.

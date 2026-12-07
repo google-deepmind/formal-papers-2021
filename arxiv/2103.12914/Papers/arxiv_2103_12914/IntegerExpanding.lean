@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 - Author: Kan Jiang
 - Title: "On some fractal sets only containing irrationals"
-- Source: arXiv:2103.12914 (v1), https://arxiv.org/abs/2103.12914
+- Source: arXiv:2103.12914 (v6), https://arxiv.org/abs/2103.12914
 - Copyright: Copyright © 2021 Kan Jiang. Retained under CC BY 4.0.
 - License: Creative Commons Attribution 4.0 International (CC BY 4.0),
   https://creativecommons.org/licenses/by/4.0/
@@ -12,7 +12,7 @@ Source paper attribution (adapted work):
 - Disclaimer of warranties: Provided without warranties of any kind; see Section 5
   (Disclaimer of Warranties and Limitation of Liability) of CC BY 4.0.
 - Adaptation notice: This file is an AI-generated Lean 4 formalization adapted and modified
-  from the mathematical content of arXiv:2103.12914v1.
+  from the mathematical content of arXiv:2103.12914v6.
 - Non-endorsement: No endorsement by the original author is implied.
 -/
 
@@ -27,7 +27,7 @@ import Mathlib.Data.Finsupp.Encodable
 # Invariant Nowhere-Dense Sets Under Integer Expanding Maps Only Containing Irrationals
 
 This module formalizes the integer-base dynamical results of Kan Jiang, *On some fractal sets only
-containing irrationals* (`arXiv:2103.12914v1`), showing that translates, nonzero dilates, and
+containing irrationals* (`arXiv:2103.12914v6`), showing that translates, nonzero dilates, and
 nonzero quotients of nowhere-dense subsets invariant under $T(x) = m x \bmod 1$ ($m \ge 2$) consist
 solely of irrational numbers whenever the parameter $t$ has a universal or normal base-$m$
 expansion.

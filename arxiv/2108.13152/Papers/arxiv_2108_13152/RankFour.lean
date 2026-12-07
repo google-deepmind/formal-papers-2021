@@ -26,7 +26,7 @@ import Mathlib.Tactic.Group
 
 This module formalizes the rank-$4$ case of Proposition 3.3 from Reemon Spector,
 *"On the Smallest Non-trivial Action of $\mathrm{SAut}(F_n)$ for Small $n$"*
-(`arXiv:2108.13152v1`, `main.tex`), proved unconditionally under
+(`arXiv:2108.13152v2`, `main.tex`), proved unconditionally under
 standard Lean axioms:
 
 - **Upper bound ($m = 8$)**: $\mathrm{SAut}(F_4)$ acts nontrivially on $8$ points via the mod-$2$

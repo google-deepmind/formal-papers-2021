@@ -24,9 +24,9 @@ sources:
     url: "https://arxiv.org/abs/2110.01545"
     source_category: "arxiv"
     arxiv: "2110.01545"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-10-04"
-    updated_date: "2021-10-04"
+    updated_date: "2022-02-06"
     doi: "10.1016/J.JTBI.2021.111001"
 
 classification:

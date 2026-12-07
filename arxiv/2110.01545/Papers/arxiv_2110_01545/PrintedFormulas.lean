@@ -25,7 +25,7 @@ Formalization under standard Lean axioms of the five compiled display formulas w
 expressions differ from the underlying differential equations and parameter derivations in
 Bitsouni and Tsilidis (*Mathematical modeling of tumor–immune system interactions: the effect of
 rituximab on breast cancer immune response*, `BT_2021.tex`,
-`arXiv:2110.01545v1`), together with genuine-carrier counterexamples on the experimental and
+`arXiv:2110.01545v2`), together with genuine-carrier counterexamples on the experimental and
 homeostatic regimes of the paper and complete proofs of the repaired mathematical relations.
 
 ## Main declarations
@@ -64,7 +64,7 @@ homeostatic regimes of the paper and complete proofs of the repaired mathematica
   `printedZeroTumor_table2MDA453_counterexample`,
   `printedZeroTumor_table2Breakdown_counterexample`.
 
-## Source correspondence (`BT_2021.tex`, `arXiv:2110.01545v1`)
+## Source correspondence (`BT_2021.tex`, `arXiv:2110.01545v2`)
 
 * `\label{SectionLargeModelParameterEstimationTumourcells}`,
   `\label{PercentSpecificLysisRelation}`: `printedLysisFormula` vs `repairedLysisFraction` on

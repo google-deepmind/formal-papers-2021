@@ -10,12 +10,13 @@ module
    authors is implied. See README.md.
 -/
 
-public import PaperLib.Combinatorics.Digraph.TransferGenericRank
+public import PaperLib.Combinatorics.Digraph.TransferMatrixRank
 public import Papers.arxiv_2110_00126.DecoupledIdentifiability
 public import Papers.arxiv_2110_00126.Identifiability
 public import Papers.arxiv_2110_00126.Network
 public import Papers.arxiv_2110_00126.SignatureFactorization
 
+import PaperLib.Combinatorics.Digraph.TransferGenericRank
 import Mathlib.Algebra.MvPolynomial.Basic
 import Mathlib.Algebra.MvPolynomial.Equiv
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
@@ -38,7 +39,9 @@ and Julien M. Hendrickx, *Path-Based Conditions for Local Network Identifiabilit
 - **Square decoupled Jacobian & determinant dichotomy (`Corollary IV.1`, `Eq. (9)`)**:
   `Papers.arxiv_2110_00126.decoupledSquareMatrix`,
   `Papers.arxiv_2110_00126.decoupled_identif_det_dichotomy`,
+  `Papers.arxiv_2110_00126.decoupled_identif_det_poly_dichotomy`,
   `Papers.arxiv_2110_00126.isGenericallyDecoupledIdentifiable_iff_almostAllOn_det_ne_zero`,
+  `Papers.arxiv_2110_00126.isGenericallyDecoupledIdentifiable_iff_exists_poly_ne_zero_det_ne_zero`,
   `Papers.arxiv_2110_00126.det_decoupledSquareMatrix_eq_leibniz`.
 - **Generic transfer submatrix rank (`Lemma IV.1`, `Eq. (10)`)**:
   `Papers.arxiv_2110_00126.jointNetworkMatrix`,
@@ -50,26 +53,27 @@ and Julien M. Hendrickx, *Path-Based Conditions for Local Network Identifiabilit
 - **Weak path condition (`Proposition IV.1`)**:
   `Papers.arxiv_2110_00126.IsConnectedBijectiveAssignation`,
   `Papers.arxiv_2110_00126.weak_condition_necessary`,
+  `Papers.arxiv_2110_00126.weak_condition_sufficient_poly`,
   `Papers.arxiv_2110_00126.weak_condition_sufficient_generic_known`.
 - **Excitation / measurement vertex-disjoint path conditions (`Lemma IV.2`)**:
   `Papers.arxiv_2110_00126.IsValidExcitationAssignation`,
   `Papers.arxiv_2110_00126.IsValidMeasurementAssignation`,
   `Papers.arxiv_2110_00126.excitation_assignation_necessary`,
+  `Papers.arxiv_2110_00126.excitation_assignation_sufficient_poly`,
   `Papers.arxiv_2110_00126.excitation_assignation_sufficient_generic_known`,
   `Papers.arxiv_2110_00126.measurement_assignation_necessary`,
+  `Papers.arxiv_2110_00126.measurement_assignation_sufficient_poly`,
   `Papers.arxiv_2110_00126.measurement_assignation_sufficient_generic_known`.
 - **Strong path-based condition (`Theorem IV.1`)**:
   `Papers.arxiv_2110_00126.IsStrongAssignation`,
   `Papers.arxiv_2110_00126.strong_condition_necessary`,
+  `Papers.arxiv_2110_00126.strong_condition_sufficient_poly`,
   `Papers.arxiv_2110_00126.strong_condition_sufficient_generic_known`.
 
 ## Source correspondence
 
-- `4-conditions.tex`: Corollary IV.1
-  (`\label{corol:det_hat_K_bilidentif}`), Equation `(9)` (`\label{eq:leibniz}`), Lemma IV.1
-  (`\label{lemma:grank_vdp}`, Eq. `(10)` `\label{eq:rank_vdp}`), Proposition IV.1
-  (`\label{prop:weak_condition}`), Lemma IV.2 (`\label{lemma:excitation_assignation}`), Theorem IV.1
-  (`\label{thm:strong_condition}`).
+- `4-conditions.tex`: Corollary IV.1, Equation `(9)`, Lemma IV.1 (Eq. `(10)`),
+  Proposition IV.1, Lemma IV.2, Theorem IV.1.
 - `7-appendix.tex`: Appendix Section B (`7-appendix.tex:60-234`).
 
 ## Implementation notes
@@ -77,13 +81,15 @@ and Julien M. Hendrickx, *Path-Based Conditions for Local Network Identifiabilit
 - In `4-conditions.tex`, the sufficiency statements of Proposition
   IV.1, Lemma IV.2, and Theorem IV.1 omit the explicit qualifier that the known edge weights `G⁰`
   are generic (whereas Lemma IV.1 at `4-conditions.tex:103-105` explicitly notes that generic rank
-  requires almost all `G⁰` as well as almost all `G^Δ`). At fixed `G⁰ = 0`, sufficiency can
-  fail (`fixed_known_zero_unique_assignation_not_decoupledIdentifiable` in
+  requires almost all `G⁰` as well as almost all `G^Δ`). Fixed-`G⁰` sufficiency can fail both at
+  `G⁰ = 0` (`fixed_known_zero_unique_assignation_not_decoupledIdentifiable`) and even when every
+  known edge weight is nonzero via parallel cancellation
+  (`fixed_known_nonzero_unique_assignation_not_decoupledIdentifiable` in
   `Papers/arxiv_2110_00126/ErrataWitnesses.lean`). Each sufficiency theorem below states the exact
   generic-`G⁰` conclusion (`AlmostAllOn fun g0 ↦ IsGenericallyDecoupledIdentifiable N g0`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2110_00126
 
@@ -97,7 +103,7 @@ variable {V B C : Type*} [Fintype V] [DecidableEq V]
 
 /-- Square reindexing of `decoupledIdentifiabilityMatrix N G G'` along a bijection
 `σ₀ : UnknownEdge N ≃ B × C` when `|E^Δ| = n_B * n_C`. -/
-noncomputable def decoupledSquareMatrix (N : NetworkTopology V B C)
+@[expose] noncomputable def decoupledSquareMatrix (N : NetworkTopology V B C)
     (σ₀ : UnknownEdge N ≃ B × C) (G G' : Matrix V V ℂ) :
     Matrix (UnknownEdge N) (UnknownEdge N) ℂ :=
   Matrix.of fun e α ↦ decoupledIdentifiabilityMatrix N G G' (σ₀ e) α
@@ -139,7 +145,7 @@ theorem decoupledIdentifiabilityMatrix_rank_eq_card_iff_det_ne_zero (N : Network
       (decoupledSquareMatrix N σ₀ G G').det ≠ 0 := by
   rw [← decoupledSquareMatrix_rank_eq N σ₀ G G', rank_eq_card_iff_det_ne_zero]
 
-/-- **Corollary 4.1 (`\label{corol:det_hat_K_bilidentif}`)**:
+/-- **Corollary 4.1**:
 When `|E^Δ| = n_B n_C` (witnessed by `σ₀ : UnknownEdge N ≃ B × C`), for any known edge weights `g0`,
 exactly one of the following holds:
 - `(i)` `det K̂(G(x), G(x')) ≠ 0` for almost all `(x, x')` and `N` is generically
@@ -189,7 +195,61 @@ theorem isGenericallyDecoupledIdentifiable_iff_almostAllOn_det_ne_zero (N : Netw
   rw [isGenericallyDecoupledIdentifiable_iff_almostAllOn_fullRank]
   simp only [decoupledIdentifiabilityMatrix_rank_eq_card_iff_det_ne_zero N σ₀]
 
-/-- **Leibniz formula for `det K̂(G, G')` (`Eq. (9)` `\label{eq:leibniz}`)**:
+/-- Polynomial (Zariski-open) dichotomy form of **Corollary 4.1**:
+When `|E^Δ| = n_B n_C` (witnessed by `σ₀ : UnknownEdge N ≃ B × C`), for any known edge weights `g0`,
+either:
+- `(i)` there exists a nonzero polynomial `Q` whose nonvanishing guarantees well-posedness,
+  `det K̂(G(x), G(x')) ≠ 0`, and decoupled identifiability, or
+- `(ii)` `det K̂(G(x), G(x')) = 0` at every well-posed `(G(x), G(x'))` and `N` is
+  decoupled-identifiable at no `(G(x), G(x'))`. -/
+theorem decoupled_identif_det_poly_dichotomy (N : NetworkTopology V B C) [Finite B] [Finite C]
+    [Fintype (UnknownEdge N)] (σ₀ : UnknownEdge N ≃ B × C) (g0 : KnownEdge N → ℂ) :
+    Xor
+      (∃ Q : MvPolynomial (UnknownEdge N ⊕ UnknownEdge N) ℂ, Q ≠ 0 ∧
+        ∀ p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ, MvPolynomial.eval p Q ≠ 0 →
+          IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inl)) ∧
+          IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inr)) ∧
+          (decoupledSquareMatrix N σ₀ (N.networkMatrix g0 (p ∘ Sum.inl))
+            (N.networkMatrix g0 (p ∘ Sum.inr))).det ≠ 0 ∧
+          IsDecoupledIdentifiableAt N (N.networkMatrix g0 (p ∘ Sum.inl))
+            (N.networkMatrix g0 (p ∘ Sum.inr)))
+      ((∀ p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ,
+          IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inl)) →
+          IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inr)) →
+          (decoupledSquareMatrix N σ₀ (N.networkMatrix g0 (p ∘ Sum.inl))
+            (N.networkMatrix g0 (p ∘ Sum.inr))).det = 0) ∧
+        ∀ p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ,
+          ¬ IsDecoupledIdentifiableAt N (N.networkMatrix g0 (p ∘ Sum.inl))
+            (N.networkMatrix g0 (p ∘ Sum.inr))) := by
+  have := Fintype.ofFinite B
+  have := Fintype.ofFinite C
+  have hd := decoupled_identif_rank_poly_dichotomy N g0
+  have hrk_le : ∀ G G' : Matrix V V ℂ,
+      (decoupledIdentifiabilityMatrix N G G').rank ≤ Fintype.card (UnknownEdge N) :=
+    fun G G' ↦ (LinearMap.finrank_range_le _).trans_eq (Module.finrank_fintype_fun_eq_card ℂ)
+  simp only [decoupledIdentifiabilityMatrix_rank_eq_card_iff_det_ne_zero N σ₀,
+    Nat.lt_iff_le_and_ne, hrk_le, true_and, ne_eq, not_not] at hd
+  exact hd
+
+/-- Polynomial witness equivalence for **Corollary 4.1**: `N` is generically decoupled-identifiable
+at `g0` iff there exists a nonzero polynomial `Q` whose nonvanishing guarantees well-posedness and
+`det K̂(G(x), G(x')) ≠ 0`. -/
+theorem isGenericallyDecoupledIdentifiable_iff_exists_poly_ne_zero_det_ne_zero
+    (N : NetworkTopology V B C) [Finite B] [Finite C] [Fintype (UnknownEdge N)]
+    (σ₀ : UnknownEdge N ≃ B × C) (g0 : KnownEdge N → ℂ) :
+    IsGenericallyDecoupledIdentifiable N g0 ↔
+      ∃ Q : MvPolynomial (UnknownEdge N ⊕ UnknownEdge N) ℂ, Q ≠ 0 ∧
+        ∀ p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ, MvPolynomial.eval p Q ≠ 0 →
+          IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inl)) ∧
+          IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inr)) ∧
+          (decoupledSquareMatrix N σ₀ (N.networkMatrix g0 (p ∘ Sum.inl))
+            (N.networkMatrix g0 (p ∘ Sum.inr))).det ≠ 0 := by
+  have := Fintype.ofFinite B
+  have := Fintype.ofFinite C
+  rw [isGenericallyDecoupledIdentifiable_iff_exists_poly_ne_zero_fullRank]
+  simp only [decoupledIdentifiabilityMatrix_rank_eq_card_iff_det_ne_zero N σ₀]
+
+/-- **Leibniz formula for `det K̂(G, G')` (`Eq. (9)`)**:
 `det K̂ = ∑_{σ : E^Δ ≃ B × C} sgn(σ) ∏_{α ∈ E^Δ}`
 `  T'_{α.1, excNode (σ α).1} T_{measNode (σ α).2, α.2}`. -/
 theorem det_decoupledSquareMatrix_eq_leibniz (N : NetworkTopology V B C)
@@ -231,7 +291,7 @@ variable {V B C : Type*} [Fintype V] [DecidableEq V]
 
 /-- Network matrix `N.networkMatrix (w ∘ Sum.inl) (w ∘ Sum.inr)` parametrized jointly by all
 known and unknown edge weights `w : (KnownEdge N ⊕ UnknownEdge N) → ℂ`. -/
-noncomputable def jointNetworkMatrix (N : NetworkTopology V B C)
+@[expose] noncomputable def jointNetworkMatrix (N : NetworkTopology V B C)
     (w : (KnownEdge N ⊕ UnknownEdge N) → ℂ) : Matrix V V ℂ :=
   N.networkMatrix (w ∘ Sum.inl) (w ∘ Sum.inr)
 
@@ -276,7 +336,7 @@ theorem transferSubmatrix_rank_le_maxVertexDisjointPaths {α β : Type*} [Fintyp
   rw [transferMatrix_def]
   exact N.totalDigraph.rank_inv_one_sub_submatrix_embedding_le hsupp' hunit ιI ιJ
 
-/-- Polynomial realization of `Lemma 4.1` (`\label{lemma:grank_vdp}`): there exists a nonzero
+/-- Polynomial realization of `Lemma 4.1`: there exists a nonzero
 multivariate polynomial `P` in `(KnownEdge N ⊕ UnknownEdge N)` such that whenever
 `MvPolynomial.eval w P ≠ 0`, `jointNetworkMatrix N w` is well-posed and
 `rank (T(G)_{ιI, ιJ}) = β_{J → I}`. -/
@@ -305,7 +365,7 @@ theorem exists_poly_ne_zero_transferSubmatrix_rank_eq {α β : Type*} [Fintype �
   rw [transferMatrix_def]
   exact hrk
 
-/-- **Lemma IV.1 (`\label{lemma:grank_vdp}`, `Eq. (10)`)**:
+/-- **Lemma IV.1 (`Eq. (10)`)**:
 For almost all joint edge weights `w = (G⁰, G^Δ)`, `G(w)` is well-posed and the generic rank of
 the transfer submatrix `T(G(w))_{ιI, ιJ}` equals `β_{J → I}`, the maximum number of
 vertex-disjoint paths in `N.totalDigraph` from `J` to `I`. -/
@@ -317,11 +377,7 @@ theorem lemma_grank_vdp {α β : Type*} [Fintype α] [Fintype β]
         ((transferMatrix (jointNetworkMatrix N w)).submatrix ιI ιJ).rank =
           N.totalDigraph.maxVertexDisjointPaths (Finset.univ.image ιJ) (Finset.univ.image ιI) := by
   obtain ⟨P, hP_ne, hP⟩ := exists_poly_ne_zero_transferSubmatrix_rank_eq N ιI ιJ
-  have haa : AlmostAllOn fun w : (KnownEdge N ⊕ UnknownEdge N) → ℂ ↦
-      MvPolynomial.eval w P ≠ 0 :=
-    almostAllOn_of_volume_eq_zero (by
-      simpa using MvPolynomial.volume_setOf_eval_complex_eq_zero hP_ne)
-  exact haa.mono hP
+  exact almostAllOn_of_mvPolynomial_ne_zero P hP_ne hP
 
 omit [Fintype V] [DecidableEq V] in
 private lemma maxVertexDisjointPaths_singleton_eq_one_iff (D : Digraph V) (j i : V) :
@@ -462,35 +518,28 @@ private noncomputable def swapSumAlgEquiv (N : NetworkTopology V B C) :
       MvPolynomial (UnknownEdge N ⊕ UnknownEdge N) (MvPolynomial (KnownEdge N) ℂ) :=
   (MvPolynomial.renameEquiv ℂ (Equiv.sumComm _ _)).trans (MvPolynomial.sumAlgEquiv ℂ _ _)
 
-private lemma almostAllOn_known_almostAllOn_pair_of_poly_ne_zero
-    {N : NetworkTopology V B C} [Fintype (KnownEdge N)] [Fintype (UnknownEdge N)]
-    (Q : MvPolynomial (KnownEdge N ⊕ UnknownEdge N ⊕ UnknownEdge N) ℂ) (hQ : Q ≠ 0)
-    {R : (KnownEdge N → ℂ) → ((UnknownEdge N ⊕ UnknownEdge N) → ℂ) → Prop}
-    (himp : ∀ g0 p, MvPolynomial.eval (Sum.elim g0 p) Q ≠ 0 → R g0 p) :
-    AlmostAllOn fun g0 : KnownEdge N → ℂ ↦
-      AlmostAllOn fun p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ ↦ R g0 p := by
+private lemma exists_known_poly_of_joint_poly_ne_zero
+    {N : NetworkTopology V B C}
+    (Q : MvPolynomial (KnownEdge N ⊕ UnknownEdge N ⊕ UnknownEdge N) ℂ) (hQ : Q ≠ 0) :
+    ∃ P : MvPolynomial (KnownEdge N) ℂ, P ≠ 0 ∧
+      ∀ g0 : KnownEdge N → ℂ, MvPolynomial.eval g0 P ≠ 0 →
+        ∃ Qg0 : MvPolynomial (UnknownEdge N ⊕ UnknownEdge N) ℂ, Qg0 ≠ 0 ∧
+          ∀ p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ, MvPolynomial.eval p Qg0 ≠ 0 →
+            MvPolynomial.eval (Sum.elim g0 p) Q ≠ 0 := by
   let _ : DecidableEq (KnownEdge N) := Classical.decEq _
   let _ : DecidableEq (UnknownEdge N) := Classical.decEq _
   have hφQ : swapSumAlgEquiv N Q ≠ 0 :=
     fun h0 ↦ hQ ((swapSumAlgEquiv N).injective (h0.trans (map_zero _).symm))
   obtain ⟨m, hm⟩ := MvPolynomial.support_nonempty.mpr hφQ
   have hc_ne : (swapSumAlgEquiv N Q).coeff m ≠ 0 := MvPolynomial.mem_support_iff.mp hm
-  have haa_g0 : AlmostAllOn fun g0 : KnownEdge N → ℂ ↦
-      MvPolynomial.eval g0 ((swapSumAlgEquiv N Q).coeff m) ≠ 0 :=
-    almostAllOn_of_volume_eq_zero (by
-      simpa using MvPolynomial.volume_setOf_eval_complex_eq_zero hc_ne)
-  refine haa_g0.mono fun g0 hg0 ↦ ?_
+  refine ⟨(swapSumAlgEquiv N Q).coeff m, hc_ne, fun g0 hg0 ↦ ?_⟩
   have hQg0_ne : (swapSumAlgEquiv N Q).map (MvPolynomial.eval g0) ≠ 0 := by
     intro h0
     apply hg0
     have hcoeff := congrArg (fun f ↦ f.coeff m) h0
     rw [MvPolynomial.coeff_map] at hcoeff
     exact hcoeff
-  have haa_p : AlmostAllOn fun p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ ↦
-      MvPolynomial.eval p ((swapSumAlgEquiv N Q).map (MvPolynomial.eval g0)) ≠ 0 :=
-    almostAllOn_of_volume_eq_zero (by
-      simpa using MvPolynomial.volume_setOf_eval_complex_eq_zero hQg0_ne)
-  refine haa_p.mono fun p hp ↦ himp g0 p ?_
+  refine ⟨(swapSumAlgEquiv N Q).map (MvPolynomial.eval g0), hQg0_ne, fun p hp ↦ ?_⟩
   have heval_eq :
       MvPolynomial.eval p ((swapSumAlgEquiv N Q).map (MvPolynomial.eval g0)) =
         MvPolynomial.eval (Sum.elim g0 p) Q := by
@@ -503,9 +552,9 @@ private lemma almostAllOn_known_almostAllOn_pair_of_poly_ne_zero
       (funext fun s ↦ by rcases s with k | u <;> rfl)
   rwa [← heval_eq]
 
-private lemma almostAllOn_known_genericallyDecoupledIdentifiable_of_poly_ne_zero
+private lemma poly_known_genericallyDecoupledIdentifiable_of_poly_ne_zero
     {N : NetworkTopology V B C} [Fintype V] [DecidableEq V] [Finite B] [Finite C]
-    [Fintype (KnownEdge N)] [Fintype (UnknownEdge N)]
+    [Fintype (UnknownEdge N)]
     (σ₀ : UnknownEdge N ≃ B × C)
     (Q : MvPolynomial (KnownEdge N ⊕ UnknownEdge N ⊕ UnknownEdge N) ℂ) (hQ : Q ≠ 0)
     (himp : ∀ g0 p, MvPolynomial.eval (Sum.elim g0 p) Q ≠ 0 →
@@ -513,14 +562,37 @@ private lemma almostAllOn_known_genericallyDecoupledIdentifiable_of_poly_ne_zero
       IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inr)) ∧
       (decoupledSquareMatrix N σ₀ (N.networkMatrix g0 (p ∘ Sum.inl))
         (N.networkMatrix g0 (p ∘ Sum.inr))).det ≠ 0) :
-    AlmostAllOn fun g0 : KnownEdge N → ℂ ↦ IsGenericallyDecoupledIdentifiable N g0 := by
-  refine (almostAllOn_known_almostAllOn_pair_of_poly_ne_zero Q hQ himp).mono fun g0 haa ↦ ?_
-  rw [isGenericallyDecoupledIdentifiable_iff_almostAllOn_det_ne_zero N σ₀]
-  exact haa
+    ∃ P : MvPolynomial (KnownEdge N) ℂ, P ≠ 0 ∧
+      ∀ g0 : KnownEdge N → ℂ, MvPolynomial.eval g0 P ≠ 0 →
+        IsGenericallyDecoupledIdentifiable N g0 ∧
+          ∃ Qg0 : MvPolynomial (UnknownEdge N ⊕ UnknownEdge N) ℂ, Qg0 ≠ 0 ∧
+            ∀ p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ, MvPolynomial.eval p Qg0 ≠ 0 →
+              IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inl)) ∧
+              IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inr)) ∧
+              IsDecoupledIdentifiableAt N (N.networkMatrix g0 (p ∘ Sum.inl))
+                (N.networkMatrix g0 (p ∘ Sum.inr)) := by
+  have := Fintype.ofFinite B
+  have := Fintype.ofFinite C
+  obtain ⟨P, hP_ne, hP⟩ := exists_known_poly_of_joint_poly_ne_zero Q hQ
+  refine ⟨P, hP_ne, fun g0 hg0 ↦ ?_⟩
+  obtain ⟨Qg0, hQg0_ne, hQg0⟩ := hP g0 hg0
+  have hdet_poly : ∃ Qg0' : MvPolynomial (UnknownEdge N ⊕ UnknownEdge N) ℂ, Qg0' ≠ 0 ∧
+      ∀ p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ, MvPolynomial.eval p Qg0' ≠ 0 →
+        IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inl)) ∧
+        IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inr)) ∧
+        (decoupledSquareMatrix N σ₀ (N.networkMatrix g0 (p ∘ Sum.inl))
+          (N.networkMatrix g0 (p ∘ Sum.inr))).det ≠ 0 :=
+    ⟨Qg0, hQg0_ne, fun p hp ↦ himp g0 p (hQg0 p hp)⟩
+  refine ⟨(isGenericallyDecoupledIdentifiable_iff_exists_poly_ne_zero_det_ne_zero N σ₀ g0).2
+    hdet_poly, Qg0, hQg0_ne, fun p hp ↦ ?_⟩
+  obtain ⟨hwp1, hwp2, hdet⟩ := himp g0 p (hQg0 p hp)
+  have hrk := (decoupledIdentifiabilityMatrix_rank_eq_card_iff_det_ne_zero N σ₀ _ _).2 hdet
+  exact ⟨hwp1, hwp2, (isDecoupledIdentifiableAt_iff_rank_eq_card N _ _).2
+    ⟨hwp1, hwp2, networkMatrix_isSupportedOn N g0 _, networkMatrix_isSupportedOn N g0 _, hrk⟩⟩
 
 end JointPolyToGenericKnown
 
-/-! ### 4. Proposition 4.1: Weak path condition (`\label{prop:weak_condition}`) -/
+/-! ### 4. Proposition 4.1: Weak path condition -/
 
 section Proposition41
 
@@ -530,7 +602,7 @@ variable {V B C : Type*} [Fintype V] [DecidableEq V]
 if for every unknown edge `α = (j, i)` there is a directed walk in `N.totalDigraph` from
 `N.excNode (σ α).1` to `j` and a directed walk from `i` to `N.measNode (σ α).2` (concatenating
 with edge `α` to form a walk from `N.excNode (σ α).1` to `N.measNode (σ α).2` through `α`). -/
-def IsConnectedBijectiveAssignation (N : NetworkTopology V B C)
+@[expose] def IsConnectedBijectiveAssignation (N : NetworkTopology V B C)
     (σ : UnknownEdge N ≃ B × C) : Prop :=
   ∀ α : UnknownEdge N,
     Nonempty (TauCeti.ArrowWalk N.totalDigraph.AdjHom (N.excNode (σ α).1) α.1.1) ∧
@@ -542,10 +614,9 @@ lemma isConnectedBijectiveAssignation_def (N : NetworkTopology V B C)
     IsConnectedBijectiveAssignation N σ ↔
       ∀ α : UnknownEdge N,
         Nonempty (TauCeti.ArrowWalk N.totalDigraph.AdjHom (N.excNode (σ α).1) α.1.1) ∧
-          Nonempty (TauCeti.ArrowWalk N.totalDigraph.AdjHom α.1.2 (N.measNode (σ α).2)) :=
-  Iff.rfl
+          Nonempty (TauCeti.ArrowWalk N.totalDigraph.AdjHom α.1.2 (N.measNode (σ α).2)) := by rfl
 
-/-- **Proposition 4.1 (Necessity, `\label{prop:weak_condition}`)**:
+/-- **Proposition 4.1 (Necessity)**:
 If `N` is generically decoupled-identifiable at `g0` (with `|E^Δ| = n_B n_C`), then there exists
 at least one connected bijective assignation `σ : UnknownEdge N ≃ B × C`. -/
 theorem weak_condition_necessary {N : NetworkTopology V B C} [Fintype B] [Fintype C]
@@ -572,13 +643,22 @@ theorem weak_condition_necessary {N : NetworkTopology V B C} [Fintype B] [Fintyp
     exact right_ne_zero_of_mul hfac
       (transferMatrix_entry_eq_zero_of_not_reachable hwp1 (networkMatrix_isSupportedOn N g0 _) hn)
 
-/-- **Proposition 4.1 (Sufficiency, `\label{prop:weak_condition}`)**:
-If there is a *unique* connected bijective assignation `σ : UnknownEdge N ≃ B × C`, then for
-almost all known edge weights `g0`, `N` is generically decoupled-identifiable. -/
-theorem weak_condition_sufficient_generic_known {N : NetworkTopology V B C}
-    [Fintype (KnownEdge N)]
+/-- Polynomial (Zariski-open) refinement of **Proposition 4.1 (Sufficiency)**:
+if there is a *unique* connected bijective assignation `σ : UnknownEdge N ≃ B × C`, then there
+exists a nonzero polynomial `P` in the known weights `g0` outside whose zero locus `N` is
+generically decoupled-identifiable (witnessed by an explicit nonzero polynomial `Q` in
+`(x, x')`). -/
+theorem weak_condition_sufficient_poly {N : NetworkTopology V B C}
     (huniq : ∃! σ : UnknownEdge N ≃ B × C, IsConnectedBijectiveAssignation N σ) :
-    AlmostAllOn fun g0 : KnownEdge N → ℂ ↦ IsGenericallyDecoupledIdentifiable N g0 := by
+    ∃ P : MvPolynomial (KnownEdge N) ℂ, P ≠ 0 ∧
+      ∀ g0 : KnownEdge N → ℂ, MvPolynomial.eval g0 P ≠ 0 →
+        IsGenericallyDecoupledIdentifiable N g0 ∧
+          ∃ Q : MvPolynomial (UnknownEdge N ⊕ UnknownEdge N) ℂ, Q ≠ 0 ∧
+            ∀ p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ, MvPolynomial.eval p Q ≠ 0 →
+              IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inl)) ∧
+              IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inr)) ∧
+              IsDecoupledIdentifiableAt N (N.networkMatrix g0 (p ∘ Sum.inl))
+                (N.networkMatrix g0 (p ∘ Sum.inr)) := by
   classical
   let _ : Fintype B := Fintype.ofInjective N.excNode N.excNode.injective
   let _ : Fintype C := Fintype.ofInjective N.measNode N.measNode.injective
@@ -615,7 +695,7 @@ theorem weak_condition_sufficient_generic_known {N : NetworkTopology V B C}
     Qwp * ∏ α : UnknownEdge N, Qα α
   have hQ_ne : Q ≠ 0 :=
     mul_ne_zero hQwp_ne (Finset.prod_ne_zero_iff.mpr fun α _ ↦ hQα_ne α)
-  refine almostAllOn_known_genericallyDecoupledIdentifiable_of_poly_ne_zero σ₀ Q hQ_ne
+  refine poly_known_genericallyDecoupledIdentifiable_of_poly_ne_zero σ₀ Q hQ_ne
     fun g0 p hQp ↦ ?_
   rw [map_mul, map_prod] at hQp
   have hwp_eval := left_ne_zero_of_mul hQp
@@ -661,10 +741,19 @@ theorem weak_condition_sufficient_generic_known {N : NetworkTopology V B C}
     obtain ⟨_, _, ht1, ht2⟩ := hQα α g0 p (hα_eval α (Finset.mem_univ α))
     exact mul_ne_zero ht1 ht2
 
+/-- **Proposition 4.1 (Sufficiency)**:
+If there is a *unique* connected bijective assignation `σ : UnknownEdge N ≃ B × C`, then for
+almost all known edge weights `g0`, `N` is generically decoupled-identifiable. -/
+theorem weak_condition_sufficient_generic_known {N : NetworkTopology V B C}
+    [Fintype (KnownEdge N)]
+    (huniq : ∃! σ : UnknownEdge N ≃ B × C, IsConnectedBijectiveAssignation N σ) :
+    AlmostAllOn fun g0 : KnownEdge N → ℂ ↦ IsGenericallyDecoupledIdentifiable N g0 := by
+  obtain ⟨P, hP_ne, hP⟩ := weak_condition_sufficient_poly huniq
+  exact almostAllOn_of_mvPolynomial_ne_zero P hP_ne fun g0 hg0 ↦ (hP g0 hg0).1
+
 end Proposition41
 
-/-! ### 5. Lemma 4.2: Excitation and measurement assignations
-(`\label{lemma:excitation_assignation}`) -/
+/-! ### 5. Lemma 4.2: Excitation and measurement assignations -/
 
 section Lemma42
 
@@ -675,7 +764,7 @@ variable {V B C : Type*} [Fintype V] [DecidableEq V] [DecidableEq B] [DecidableE
 `(b)` `σB` is connected (`N.excNode (σB α)` reaches `α.1.1` in `N.totalDigraph` for every `α`);
 `(c)` for each `b : B`, the end nodes of `σB⁻¹(b)` are distinct and admit `n_C` vertex-disjoint
 paths in `N.totalDigraph` to the measured nodes `C`. -/
-def IsValidExcitationAssignation (N : NetworkTopology V B C) [Fintype C]
+@[expose] def IsValidExcitationAssignation (N : NetworkTopology V B C) [Fintype C]
     [Fintype (UnknownEdge N)] (σB : UnknownEdge N → B) : Prop :=
   IsBalancedFirst (C := C) σB ∧
     (∀ α : UnknownEdge N,
@@ -690,7 +779,7 @@ def IsValidExcitationAssignation (N : NetworkTopology V B C) [Fintype C]
 `(b)` `σC` is connected (`α.1.2` reaches `N.measNode (σC α)` in `N.totalDigraph` for every `α`);
 `(c)` for each `c : C`, the start nodes of `σC⁻¹(c)` are distinct and admit `n_B` vertex-disjoint
 paths in `N.totalDigraph` from the excited nodes `B`. -/
-def IsValidMeasurementAssignation (N : NetworkTopology V B C) [Fintype B]
+@[expose] def IsValidMeasurementAssignation (N : NetworkTopology V B C) [Fintype B]
     [Fintype (UnknownEdge N)] (σC : UnknownEdge N → C) : Prop :=
   IsBalancedSecond (B := B) σC ∧
     (∀ α : UnknownEdge N,
@@ -1016,7 +1105,7 @@ private lemma exists_poly_ne_zero_measurement_term
     exact (hPc c _ h1).2
 
 omit [DecidableEq C] in
-/-- **Lemma 4.2 (Excitation Necessity, `\label{lemma:excitation_assignation}`)**:
+/-- **Lemma 4.2 (Excitation Necessity)**:
 If `N` is generically decoupled-identifiable at `g0` (with `|E^Δ| = n_B n_C`), then there exists
 at least one valid excitation assignation `σB : UnknownEdge N → B`. -/
 theorem excitation_assignation_necessary {N : NetworkTopology V B C} [Fintype B] [Fintype C]
@@ -1044,20 +1133,79 @@ theorem excitation_assignation_necessary {N : NetworkTopology V B C} [Fintype B]
       (det_fiberMeasTransferSubmatrix_eq_zero_of_not_valid hwp1
         (networkMatrix_isSupportedOn N g0 _) hB b hnot)
 
+private lemma excitation_term_eq_zero_of_not_valid {N : NetworkTopology V B C}
+    [Fintype B] [Fintype C] [Fintype (UnknownEdge N)]
+    {G G' : Matrix V V ℂ} (hwp1 : IsWellPosed G) (hwp2 : IsWellPosed G')
+    (hsupp1 : IsSupportedOn N.totalDigraph G) (hsupp2 : IsSupportedOn N.totalDigraph G')
+    {σB : UnknownEdge N → B} (hB : IsBalancedFirst (C := C) σB)
+    (hnot_val : ¬ IsValidExcitationAssignation N σB) :
+    (∏ α : UnknownEdge N, transferMatrix G' α.1.1 (N.excNode (σB α))) *
+      ∏ b : B, (fiberMeasTransferSubmatrix N G hB b).det = 0 := by
+  dsimp only [IsValidExcitationAssignation] at hnot_val
+  by_cases hconn : ∀ α : UnknownEdge N,
+      Nonempty (TauCeti.ArrowWalk N.totalDigraph.AdjHom (N.excNode (σB α)) α.1.1)
+  · have hnot_fib : ¬ ∀ b : B, Function.Injective (fun x : FiberFirst σB b ↦ x.1.1.2) ∧
+        N.totalDigraph.maxVertexDisjointPaths
+          (Finset.univ.image fun x : FiberFirst σB b ↦ x.1.1.2)
+          (Finset.univ.image N.measNode) = Fintype.card C := fun hf ↦
+      hnot_val ⟨hB, hconn, hf⟩
+    rw [not_forall] at hnot_fib
+    obtain ⟨b, hb⟩ := hnot_fib
+    rw [Finset.prod_eq_zero (Finset.mem_univ b)
+      (det_fiberMeasTransferSubmatrix_eq_zero_of_not_valid hwp1 hsupp1 hB b hb), mul_zero]
+  · rw [not_forall] at hconn
+    obtain ⟨α, hα⟩ := hconn
+    rw [Finset.prod_eq_zero (Finset.mem_univ α)
+      (transferMatrix_entry_eq_zero_of_not_reachable hwp2 hsupp2 hα), zero_mul]
+
+private lemma measurement_term_eq_zero_of_not_valid {N : NetworkTopology V B C}
+    [Fintype B] [Fintype C] [Fintype (UnknownEdge N)]
+    {G G' : Matrix V V ℂ} (hwp1 : IsWellPosed G) (hwp2 : IsWellPosed G')
+    (hsupp1 : IsSupportedOn N.totalDigraph G) (hsupp2 : IsSupportedOn N.totalDigraph G')
+    {σC : UnknownEdge N → C} (hC : IsBalancedSecond (B := B) σC)
+    (hnot_val : ¬ IsValidMeasurementAssignation N σC) :
+    (∏ α : UnknownEdge N, transferMatrix G (N.measNode (σC α)) α.1.2) *
+      ∏ c : C, (fiberExcTransferSubmatrix N G' hC c).det = 0 := by
+  dsimp only [IsValidMeasurementAssignation] at hnot_val
+  by_cases hconn : ∀ α : UnknownEdge N,
+      Nonempty (TauCeti.ArrowWalk N.totalDigraph.AdjHom α.1.2 (N.measNode (σC α)))
+  · have hnot_fib : ¬ ∀ c : C, Function.Injective (fun x : FiberSecond σC c ↦ x.1.1.1) ∧
+        N.totalDigraph.maxVertexDisjointPaths
+          (Finset.univ.image N.excNode)
+          (Finset.univ.image fun x : FiberSecond σC c ↦ x.1.1.1) = Fintype.card B := fun hf ↦
+      hnot_val ⟨hC, hconn, hf⟩
+    rw [not_forall] at hnot_fib
+    obtain ⟨c, hc⟩ := hnot_fib
+    rw [Finset.prod_eq_zero (Finset.mem_univ c)
+      (det_fiberExcTransferSubmatrix_eq_zero_of_not_valid hwp2 hsupp2 hC c hc), mul_zero]
+  · rw [not_forall] at hconn
+    obtain ⟨α, hα⟩ := hconn
+    rw [Finset.prod_eq_zero (Finset.mem_univ α)
+      (transferMatrix_entry_eq_zero_of_not_reachable hwp1 hsupp1 hα), zero_mul]
+
 omit [DecidableEq C] in
-/-- **Lemma 4.2 (Excitation Sufficiency, `\label{lemma:excitation_assignation}`)**:
-If there is a *unique* valid excitation assignation `σB : UnknownEdge N → B`, then for almost
-all known edge weights `g0`, `N` is generically decoupled-identifiable. -/
-theorem excitation_assignation_sufficient_generic_known {N : NetworkTopology V B C}
-    [Fintype C] [Fintype (KnownEdge N)] [Fintype (UnknownEdge N)]
+/-- Polynomial (Zariski-open) refinement of **Lemma 4.2 (Excitation Sufficiency)**:
+if there is a *unique* valid excitation assignation `σB : UnknownEdge N → B`, then there exists
+a nonzero polynomial `P` in `g0` outside whose zero locus `N` is generically decoupled-identifiable
+(witnessed by an explicit nonzero polynomial `Q` in `(x, x')`). -/
+theorem excitation_assignation_sufficient_poly {N : NetworkTopology V B C}
+    [Fintype C] [Fintype (UnknownEdge N)]
     (huniq : ∃! σB : UnknownEdge N → B, IsValidExcitationAssignation N σB) :
-    AlmostAllOn fun g0 : KnownEdge N → ℂ ↦ IsGenericallyDecoupledIdentifiable N g0 := by
+    ∃ P : MvPolynomial (KnownEdge N) ℂ, P ≠ 0 ∧
+      ∀ g0 : KnownEdge N → ℂ, MvPolynomial.eval g0 P ≠ 0 →
+        IsGenericallyDecoupledIdentifiable N g0 ∧
+          ∃ Q : MvPolynomial (UnknownEdge N ⊕ UnknownEdge N) ℂ, Q ≠ 0 ∧
+            ∀ p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ, MvPolynomial.eval p Q ≠ 0 →
+              IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inl)) ∧
+              IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inr)) ∧
+              IsDecoupledIdentifiableAt N (N.networkMatrix g0 (p ∘ Sum.inl))
+                (N.networkMatrix g0 (p ∘ Sum.inr)) := by
   classical
   let _ : Fintype B := Fintype.ofInjective N.excNode N.excNode.injective
   obtain ⟨σB₀, hval, hσB₀_uniq⟩ := huniq
   let σ₀ : UnknownEdge N ≃ B × C := refEquivOfBalancedFirst hval.1
   obtain ⟨Q, hQ_ne, hQ⟩ := exists_poly_ne_zero_excitation_term hval
-  refine almostAllOn_known_genericallyDecoupledIdentifiable_of_poly_ne_zero σ₀ Q hQ_ne
+  refine poly_known_genericallyDecoupledIdentifiable_of_poly_ne_zero σ₀ Q hQ_ne
     fun g0 p hQp ↦ ?_
   obtain ⟨hwp1, hwp2, hprod1, hprod2⟩ := hQ g0 p hQp
   refine ⟨hwp1, hwp2, ?_⟩
@@ -1078,36 +1226,26 @@ theorem excitation_assignation_sufficient_generic_known {N : NetworkTopology V B
     refine Finset.sum_eq_single s₀ (fun s _ hne ↦ ?_) (fun h ↦ (h (Finset.mem_univ s₀)).elim)
     have hnot_val : ¬ IsValidExcitationAssignation N s.1 := fun hv ↦
       hne (Subtype.ext (hσB₀_uniq s.1 hv))
-    dsimp only [IsValidExcitationAssignation] at hnot_val
-    by_cases hconn : ∀ α : UnknownEdge N,
-        Nonempty (TauCeti.ArrowWalk N.totalDigraph.AdjHom (N.excNode (s.1 α)) α.1.1)
-    · have hnot_fib : ¬ ∀ b : B, Function.Injective (fun x : FiberFirst s.1 b ↦ x.1.1.2) ∧
-          N.totalDigraph.maxVertexDisjointPaths
-            (Finset.univ.image fun x : FiberFirst s.1 b ↦ x.1.1.2)
-            (Finset.univ.image N.measNode) = Fintype.card C := fun hf ↦
-        hnot_val ⟨s.2, hconn, hf⟩
-      rw [not_forall] at hnot_fib
-      obtain ⟨b, hb⟩ := hnot_fib
-      have hdet0 := det_fiberMeasTransferSubmatrix_eq_zero_of_not_valid hwp1
-        (networkMatrix_isSupportedOn N g0 _) s.2 b hb
-      have hprod0 : (∏ b' : B, (fiberMeasTransferSubmatrix N
-          (N.networkMatrix g0 (p ∘ Sum.inl)) s.2 b').det) = 0 :=
-        Finset.prod_eq_zero (Finset.mem_univ b) hdet0
-      rw [hprod0, mul_zero]
-    · rw [not_forall] at hconn
-      obtain ⟨α, hα⟩ := hconn
-      have hzero_ent := transferMatrix_entry_eq_zero_of_not_reachable hwp2
-        (networkMatrix_isSupportedOn N g0 _) hα
-      have hprod0 : (∏ β : UnknownEdge N,
-          transferMatrix (N.networkMatrix g0 (p ∘ Sum.inr)) β.1.1 (N.excNode (s.1 β))) = 0 :=
-        Finset.prod_eq_zero (Finset.mem_univ α) hzero_ent
-      rw [hprod0, mul_zero, zero_mul]
+    rw [mul_assoc, excitation_term_eq_zero_of_not_valid hwp1 hwp2
+      (networkMatrix_isSupportedOn N g0 _) (networkMatrix_isSupportedOn N g0 _) s.2 hnot_val,
+      mul_zero]
   rw [hsum_single]
   refine mul_ne_zero (mul_ne_zero ?_ hprod1) hprod2
   simp
 
+omit [DecidableEq C] in
+/-- **Lemma 4.2 (Excitation Sufficiency)**:
+If there is a *unique* valid excitation assignation `σB : UnknownEdge N → B`, then for almost
+all known edge weights `g0`, `N` is generically decoupled-identifiable. -/
+theorem excitation_assignation_sufficient_generic_known {N : NetworkTopology V B C}
+    [Fintype C] [Fintype (KnownEdge N)] [Fintype (UnknownEdge N)]
+    (huniq : ∃! σB : UnknownEdge N → B, IsValidExcitationAssignation N σB) :
+    AlmostAllOn fun g0 : KnownEdge N → ℂ ↦ IsGenericallyDecoupledIdentifiable N g0 := by
+  obtain ⟨P, hP_ne, hP⟩ := excitation_assignation_sufficient_poly huniq
+  exact almostAllOn_of_mvPolynomial_ne_zero P hP_ne fun g0 hg0 ↦ (hP g0 hg0).1
+
 omit [DecidableEq B] in
-/-- **Lemma 4.2 (Measurement Necessity, dual `\label{lemma:excitation_assignation}`)**:
+/-- **Lemma 4.2 (Measurement Necessity, dual)**:
 If `N` is generically decoupled-identifiable at `g0` (with `|E^Δ| = n_B n_C`), then there exists
 at least one valid measurement assignation `σC : UnknownEdge N → C`. -/
 theorem measurement_assignation_necessary {N : NetworkTopology V B C} [Fintype B] [Fintype C]
@@ -1136,19 +1274,28 @@ theorem measurement_assignation_necessary {N : NetworkTopology V B C} [Fintype B
         (networkMatrix_isSupportedOn N g0 _) hC c hnot)
 
 omit [DecidableEq B] in
-/-- **Lemma 4.2 (Measurement Sufficiency, dual `\label{lemma:excitation_assignation}`)**:
-If there is a *unique* valid measurement assignation `σC : UnknownEdge N → C`, then for almost
-all known edge weights `g0`, `N` is generically decoupled-identifiable. -/
-theorem measurement_assignation_sufficient_generic_known {N : NetworkTopology V B C}
-    [Fintype B] [Fintype (KnownEdge N)] [Fintype (UnknownEdge N)]
+/-- Polynomial (Zariski-open) refinement of **Lemma 4.2 (Measurement Sufficiency, dual)**:
+if there is a *unique* valid measurement assignation `σC : UnknownEdge N → C`, then there exists
+a nonzero polynomial `P` in `g0` outside whose zero locus `N` is generically decoupled-identifiable
+(witnessed by an explicit nonzero polynomial `Q` in `(x, x')`). -/
+theorem measurement_assignation_sufficient_poly {N : NetworkTopology V B C}
+    [Fintype B] [Fintype (UnknownEdge N)]
     (huniq : ∃! σC : UnknownEdge N → C, IsValidMeasurementAssignation N σC) :
-    AlmostAllOn fun g0 : KnownEdge N → ℂ ↦ IsGenericallyDecoupledIdentifiable N g0 := by
+    ∃ P : MvPolynomial (KnownEdge N) ℂ, P ≠ 0 ∧
+      ∀ g0 : KnownEdge N → ℂ, MvPolynomial.eval g0 P ≠ 0 →
+        IsGenericallyDecoupledIdentifiable N g0 ∧
+          ∃ Q : MvPolynomial (UnknownEdge N ⊕ UnknownEdge N) ℂ, Q ≠ 0 ∧
+            ∀ p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ, MvPolynomial.eval p Q ≠ 0 →
+              IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inl)) ∧
+              IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inr)) ∧
+              IsDecoupledIdentifiableAt N (N.networkMatrix g0 (p ∘ Sum.inl))
+                (N.networkMatrix g0 (p ∘ Sum.inr)) := by
   classical
   let _ : Fintype C := Fintype.ofInjective N.measNode N.measNode.injective
   obtain ⟨σC₀, hval, hσC₀_uniq⟩ := huniq
   let σ₀ : UnknownEdge N ≃ B × C := refEquivOfBalancedSecond hval.1
   obtain ⟨Q, hQ_ne, hQ⟩ := exists_poly_ne_zero_measurement_term hval
-  refine almostAllOn_known_genericallyDecoupledIdentifiable_of_poly_ne_zero σ₀ Q hQ_ne
+  refine poly_known_genericallyDecoupledIdentifiable_of_poly_ne_zero σ₀ Q hQ_ne
     fun g0 p hQp ↦ ?_
   obtain ⟨hwp1, hwp2, hprod1, hprod2⟩ := hQ g0 p hQp
   refine ⟨hwp1, hwp2, ?_⟩
@@ -1169,50 +1316,40 @@ theorem measurement_assignation_sufficient_generic_known {N : NetworkTopology V 
     refine Finset.sum_eq_single s₀ (fun s _ hne ↦ ?_) (fun h ↦ (h (Finset.mem_univ s₀)).elim)
     have hnot_val : ¬ IsValidMeasurementAssignation N s.1 := fun hv ↦
       hne (Subtype.ext (hσC₀_uniq s.1 hv))
-    dsimp only [IsValidMeasurementAssignation] at hnot_val
-    by_cases hconn : ∀ α : UnknownEdge N,
-        Nonempty (TauCeti.ArrowWalk N.totalDigraph.AdjHom α.1.2 (N.measNode (s.1 α)))
-    · have hnot_fib : ¬ ∀ c : C, Function.Injective (fun x : FiberSecond s.1 c ↦ x.1.1.1) ∧
-          N.totalDigraph.maxVertexDisjointPaths
-            (Finset.univ.image N.excNode)
-            (Finset.univ.image fun x : FiberSecond s.1 c ↦ x.1.1.1) = Fintype.card B := fun hf ↦
-        hnot_val ⟨s.2, hconn, hf⟩
-      rw [not_forall] at hnot_fib
-      obtain ⟨c, hc⟩ := hnot_fib
-      have hdet0 := det_fiberExcTransferSubmatrix_eq_zero_of_not_valid hwp2
-        (networkMatrix_isSupportedOn N g0 _) s.2 c hc
-      have hprod0 : (∏ c' : C, (fiberExcTransferSubmatrix N
-          (N.networkMatrix g0 (p ∘ Sum.inr)) s.2 c').det) = 0 :=
-        Finset.prod_eq_zero (Finset.mem_univ c) hdet0
-      rw [hprod0, mul_zero]
-    · rw [not_forall] at hconn
-      obtain ⟨α, hα⟩ := hconn
-      have hzero_ent := transferMatrix_entry_eq_zero_of_not_reachable hwp1
-        (networkMatrix_isSupportedOn N g0 _) hα
-      have hprod0 : (∏ β : UnknownEdge N,
-          transferMatrix (N.networkMatrix g0 (p ∘ Sum.inl)) (N.measNode (s.1 β)) β.1.2) = 0 :=
-        Finset.prod_eq_zero (Finset.mem_univ α) hzero_ent
-      rw [hprod0, mul_zero, zero_mul]
+    rw [mul_assoc, measurement_term_eq_zero_of_not_valid hwp1 hwp2
+      (networkMatrix_isSupportedOn N g0 _) (networkMatrix_isSupportedOn N g0 _) s.2 hnot_val,
+      mul_zero]
   rw [hsum_single]
   refine mul_ne_zero (mul_ne_zero ?_ hprod1) hprod2
   simp
 
+omit [DecidableEq B] in
+/-- **Lemma 4.2 (Measurement Sufficiency, dual)**:
+If there is a *unique* valid measurement assignation `σC : UnknownEdge N → C`, then for almost
+all known edge weights `g0`, `N` is generically decoupled-identifiable. -/
+theorem measurement_assignation_sufficient_generic_known {N : NetworkTopology V B C}
+    [Fintype B] [Fintype (KnownEdge N)] [Fintype (UnknownEdge N)]
+    (huniq : ∃! σC : UnknownEdge N → C, IsValidMeasurementAssignation N σC) :
+    AlmostAllOn fun g0 : KnownEdge N → ℂ ↦ IsGenericallyDecoupledIdentifiable N g0 := by
+  obtain ⟨P, hP_ne, hP⟩ := measurement_assignation_sufficient_poly huniq
+  exact almostAllOn_of_mvPolynomial_ne_zero P hP_ne fun g0 hg0 ↦ (hP g0 hg0).1
+
 end Lemma42
 
-/-! ### 6. Theorem 4.1: Strong path-based condition (`\label{thm:strong_condition}`) -/
+/-! ### 6. Theorem 4.1: Strong path-based condition -/
 
 section Theorem41
 
 variable {V B C : Type*} [Fintype V] [DecidableEq V] [DecidableEq B] [DecidableEq C]
 
 /-- Combined (not necessarily bijective) assignation `σ : UnknownEdge N → B × C` satisfying all
-five conditions `(a)`–`(e)` of `Theorem 4.1` (`\label{thm:strong_condition}`):
+five conditions `(a)`–`(e)` of `Theorem 4.1`:
 `(a)` `n_C` unknown edges assigned to each `b : B`;
 `(b)` `n_B` unknown edges assigned to each `c : C`;
 `(c)` `σ` is connected (`excNode (σ α).1` reaches `α.1.1` and `α.1.2` reaches `measNode (σ α).2`);
 `(d)` for each `b : B`, `n_C` vertex-disjoint paths from the edges assigned to `b` to `C`;
 `(e)` for each `c : C`, `n_B` vertex-disjoint paths from `B` to the edges assigned to `c`. -/
-def IsStrongAssignation (N : NetworkTopology V B C) [Fintype B] [Fintype C]
+@[expose] def IsStrongAssignation (N : NetworkTopology V B C) [Fintype B] [Fintype C]
     [Fintype (UnknownEdge N)] (σ : UnknownEdge N → B × C) : Prop :=
   IsValidExcitationAssignation N (fun α ↦ (σ α).1) ∧
     IsValidMeasurementAssignation N (fun α ↦ (σ α).2)
@@ -1222,9 +1359,9 @@ lemma isStrongAssignation_def (N : NetworkTopology V B C) [Fintype B] [Fintype C
     [Fintype (UnknownEdge N)] (σ : UnknownEdge N → B × C) :
     IsStrongAssignation N σ ↔
       IsValidExcitationAssignation N (fun α ↦ (σ α).1) ∧
-        IsValidMeasurementAssignation N (fun α ↦ (σ α).2) := Iff.rfl
+        IsValidMeasurementAssignation N (fun α ↦ (σ α).2) := by rfl
 
-/-- **Theorem 4.1 (Necessity, `\label{thm:strong_condition}`)**:
+/-- **Theorem 4.1 (Necessity)**:
 If `N` is generically decoupled-identifiable at `g0` (with `|E^Δ| = n_B n_C`), then there exists
 at least one assignation `σ : UnknownEdge N → B × C` satisfying `(a)`–`(e)`. -/
 theorem strong_condition_necessary {N : NetworkTopology V B C} [Fintype B] [Fintype C]
@@ -1235,13 +1372,22 @@ theorem strong_condition_necessary {N : NetworkTopology V B C} [Fintype B] [Fint
   obtain ⟨σC, hC⟩ := measurement_assignation_necessary hcard hdec
   exact ⟨fun α ↦ (σB α, σC α), hB, hC⟩
 
-/-- **Theorem 4.1 (Sufficiency, `\label{thm:strong_condition}`)**:
-If there is a *unique* assignation `σ : UnknownEdge N → B × C` satisfying `(a)`–`(e)`, then for
-almost all known edge weights `g0`, `N` is generically decoupled-identifiable. -/
-theorem strong_condition_sufficient_generic_known {N : NetworkTopology V B C}
-    [Fintype B] [Fintype C] [Fintype (KnownEdge N)] [Fintype (UnknownEdge N)]
+/-- Polynomial (Zariski-open) refinement of **Theorem 4.1 (Sufficiency)**:
+if there is a *unique* assignation `σ : UnknownEdge N → B × C` satisfying `(a)`–`(e)`, then there
+exists a nonzero polynomial `P` in `g0` outside whose zero locus `N` is generically
+decoupled-identifiable (witnessed by an explicit nonzero polynomial `Q` in `(x, x')`). -/
+theorem strong_condition_sufficient_poly {N : NetworkTopology V B C}
+    [Fintype B] [Fintype C] [Fintype (UnknownEdge N)]
     (huniq : ∃! σ : UnknownEdge N → B × C, IsStrongAssignation N σ) :
-    AlmostAllOn fun g0 : KnownEdge N → ℂ ↦ IsGenericallyDecoupledIdentifiable N g0 := by
+    ∃ P : MvPolynomial (KnownEdge N) ℂ, P ≠ 0 ∧
+      ∀ g0 : KnownEdge N → ℂ, MvPolynomial.eval g0 P ≠ 0 →
+        IsGenericallyDecoupledIdentifiable N g0 ∧
+          ∃ Q : MvPolynomial (UnknownEdge N ⊕ UnknownEdge N) ℂ, Q ≠ 0 ∧
+            ∀ p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ, MvPolynomial.eval p Q ≠ 0 →
+              IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inl)) ∧
+              IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inr)) ∧
+              IsDecoupledIdentifiableAt N (N.networkMatrix g0 (p ∘ Sum.inl))
+                (N.networkMatrix g0 (p ∘ Sum.inr)) := by
   classical
   obtain ⟨σ_star, hstrong, hσ_uniq⟩ := huniq
   let σB_star : UnknownEdge N → B := fun α ↦ (σ_star α).1
@@ -1249,7 +1395,7 @@ theorem strong_condition_sufficient_generic_known {N : NetworkTopology V B C}
   let σ₀ : UnknownEdge N ≃ B × C := refEquivOfBalancedFirst hstrong.1.1
   obtain ⟨QB, hQB_ne, hQB⟩ := exists_poly_ne_zero_excitation_term hstrong.1
   obtain ⟨QC, hQC_ne, hQC⟩ := exists_poly_ne_zero_measurement_term hstrong.2
-  refine almostAllOn_known_genericallyDecoupledIdentifiable_of_poly_ne_zero σ₀ (QB * QC)
+  refine poly_known_genericallyDecoupledIdentifiable_of_poly_ne_zero σ₀ (QB * QC)
     (mul_ne_zero hQB_ne hQC_ne) fun g0 p hQp ↦ ?_
   rw [map_mul] at hQp
   obtain ⟨hwp1, hwp2, hB1, hB2⟩ := hQB g0 p (left_ne_zero_of_mul hQp)
@@ -1274,59 +1420,19 @@ theorem strong_condition_sufficient_generic_known {N : NetworkTopology V B C}
     have hnot_val : ¬ IsValidExcitationAssignation N s.1 := fun hv ↦
       hne (Subtype.ext (congrArg (fun f : UnknownEdge N → B × C ↦ fun α ↦ (f α).1)
         (hσ_uniq (fun α ↦ (s.1 α, σC_star α)) ⟨hv, hstrong.2⟩)))
-    dsimp only [IsValidExcitationAssignation, τB] at hnot_val ⊢
-    by_cases hconn : ∀ α : UnknownEdge N,
-        Nonempty (TauCeti.ArrowWalk N.totalDigraph.AdjHom (N.excNode (s.1 α)) α.1.1)
-    · have hnot_fib : ¬ ∀ b : B, Function.Injective (fun x : FiberFirst s.1 b ↦ x.1.1.2) ∧
-          N.totalDigraph.maxVertexDisjointPaths
-            (Finset.univ.image fun x : FiberFirst s.1 b ↦ x.1.1.2)
-            (Finset.univ.image N.measNode) = Fintype.card C := fun hf ↦
-        hnot_val ⟨s.2, hconn, hf⟩
-      rw [not_forall] at hnot_fib
-      obtain ⟨b, hb⟩ := hnot_fib
-      have hdet0 := det_fiberMeasTransferSubmatrix_eq_zero_of_not_valid hwp1
-        (networkMatrix_isSupportedOn N g0 _) s.2 b hb
-      have hprod0 : (∏ b' : B, (fiberMeasTransferSubmatrix N
-          (N.networkMatrix g0 (p ∘ Sum.inl)) s.2 b').det) = 0 :=
-        Finset.prod_eq_zero (Finset.mem_univ b) hdet0
-      rw [hprod0, mul_zero]
-    · rw [not_forall] at hconn
-      obtain ⟨α, hα⟩ := hconn
-      have hzero_ent := transferMatrix_entry_eq_zero_of_not_reachable hwp2
-        (networkMatrix_isSupportedOn N g0 _) hα
-      have hprod0 : (∏ β : UnknownEdge N,
-          transferMatrix (N.networkMatrix g0 (p ∘ Sum.inr)) β.1.1 (N.excNode (s.1 β))) = 0 :=
-        Finset.prod_eq_zero (Finset.mem_univ α) hzero_ent
-      rw [hprod0, mul_zero, zero_mul]
+    dsimp only [τB]
+    rw [mul_assoc, excitation_term_eq_zero_of_not_valid hwp1 hwp2
+      (networkMatrix_isSupportedOn N g0 _) (networkMatrix_isSupportedOn N g0 _) s.2 hnot_val,
+      mul_zero]
   have hτC_zero : ∀ s, s ≠ sC_star → τC s = 0 := by
     intro s hne
     have hnot_val : ¬ IsValidMeasurementAssignation N s.1 := fun hv ↦
       hne (Subtype.ext (congrArg (fun f : UnknownEdge N → B × C ↦ fun α ↦ (f α).2)
         (hσ_uniq (fun α ↦ (σB_star α, s.1 α)) ⟨hstrong.1, hv⟩)))
-    dsimp only [IsValidMeasurementAssignation, τC] at hnot_val ⊢
-    by_cases hconn : ∀ α : UnknownEdge N,
-        Nonempty (TauCeti.ArrowWalk N.totalDigraph.AdjHom α.1.2 (N.measNode (s.1 α)))
-    · have hnot_fib : ¬ ∀ c : C, Function.Injective (fun x : FiberSecond s.1 c ↦ x.1.1.1) ∧
-          N.totalDigraph.maxVertexDisjointPaths
-            (Finset.univ.image N.excNode)
-            (Finset.univ.image fun x : FiberSecond s.1 c ↦ x.1.1.1) = Fintype.card B := fun hf ↦
-        hnot_val ⟨s.2, hconn, hf⟩
-      rw [not_forall] at hnot_fib
-      obtain ⟨c, hc⟩ := hnot_fib
-      have hdet0 := det_fiberExcTransferSubmatrix_eq_zero_of_not_valid hwp2
-        (networkMatrix_isSupportedOn N g0 _) s.2 c hc
-      have hprod0 : (∏ c' : C, (fiberExcTransferSubmatrix N
-          (N.networkMatrix g0 (p ∘ Sum.inr)) s.2 c').det) = 0 :=
-        Finset.prod_eq_zero (Finset.mem_univ c) hdet0
-      rw [hprod0, mul_zero]
-    · rw [not_forall] at hconn
-      obtain ⟨α, hα⟩ := hconn
-      have hzero_ent := transferMatrix_entry_eq_zero_of_not_reachable hwp1
-        (networkMatrix_isSupportedOn N g0 _) hα
-      have hprod0 : (∏ β : UnknownEdge N,
-          transferMatrix (N.networkMatrix g0 (p ∘ Sum.inl)) (N.measNode (s.1 β)) β.1.2) = 0 :=
-        Finset.prod_eq_zero (Finset.mem_univ α) hzero_ent
-      rw [hprod0, mul_zero, zero_mul]
+    dsimp only [τC]
+    rw [mul_assoc, measurement_term_eq_zero_of_not_valid hwp1 hwp2
+      (networkMatrix_isSupportedOn N g0 _) (networkMatrix_isSupportedOn N g0 _) s.2 hnot_val,
+      mul_zero]
   have hdetB : (decoupledSquareMatrix N σ₀ (N.networkMatrix g0 (p ∘ Sum.inl))
       (N.networkMatrix g0 (p ∘ Sum.inr))).det = τB sB_star := by
     rw [det_decoupledSquareMatrix_eq_sum_excitation]
@@ -1347,6 +1453,16 @@ theorem strong_condition_sufficient_generic_known {N : NetworkTopology V B C}
     refine mul_ne_zero (mul_ne_zero (mul_ne_zero (by simp) hB1) hB2)
       (mul_ne_zero (mul_ne_zero (by simp) hC1) hC2)
   exact pow_ne_zero_iff (by decide) |>.mp hsq_ne
+
+/-- **Theorem 4.1 (Sufficiency)**:
+If there is a *unique* assignation `σ : UnknownEdge N → B × C` satisfying `(a)`–`(e)`, then for
+almost all known edge weights `g0`, `N` is generically decoupled-identifiable. -/
+theorem strong_condition_sufficient_generic_known {N : NetworkTopology V B C}
+    [Fintype B] [Fintype C] [Fintype (KnownEdge N)] [Fintype (UnknownEdge N)]
+    (huniq : ∃! σ : UnknownEdge N → B × C, IsStrongAssignation N σ) :
+    AlmostAllOn fun g0 : KnownEdge N → ℂ ↦ IsGenericallyDecoupledIdentifiable N g0 := by
+  obtain ⟨P, hP_ne, hP⟩ := strong_condition_sufficient_poly huniq
+  exact almostAllOn_of_mvPolynomial_ne_zero P hP_ne fun g0 hg0 ↦ (hP g0 hg0).1
 
 end Theorem41
 

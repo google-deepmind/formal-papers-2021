@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: C. Muriel, M. C. Nucci, "Generalized
    symmetries, first integrals, and exact solutions of chains of differential equations",
-   arXiv:2104.04800 (v1), https://arxiv.org/abs/2104.04800, DOI:
+   arXiv:2104.04800 (v2), https://arxiv.org/abs/2104.04800, DOI:
    https://doi.org/10.46298/ocnmp.7360. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -33,7 +33,7 @@ import Mathlib.Tactic.Ring
 # The Abel Chain and Fractional-Exponent Chain Example
 
 Formalizes Sections 6 and 7 of C. Muriel and M. C. Nucci, *Generalized symmetries, first
-integrals, and exact solutions of chains of differential equations* (`arXiv:2104.04800v1`):
+integrals, and exact solutions of chains of differential equations* (`arXiv:2104.04800v2`):
 
 1. **Abel chain (`m = 2`, Section 6)**:
    - Chain polynomials `abelPoly k n = chainPoly k 2 n` (Eq. (54)), corrected Table 3 expansions
@@ -75,7 +75,7 @@ theorem abelPoly_succ (k : ℝ) (n : ℕ) (p : JetPoint) :
 
 /-- **Corrected Table 3**:
 Explicit jet-polynomial formulas for the first three Abel chain equations `A_1, A_2, A_3`
-(correcting `A_1 = u_1 + k u^3` and `A_3` in Table 3 of `arXiv:2104.04800v1`). -/
+(correcting `A_1 = u_1 + k u^3` and `A_3` in Table 3 of `arXiv:2104.04800v2`). -/
 theorem table3_abel_equations (k : ℝ) (p : JetPoint) :
     abelPoly k 1 p = jetU 1 p + k * (jetU 0 p) ^ 3 ∧
     abelPoly k 2 p = jetU 2 p + k ^ 2 * (jetU 0 p) ^ 5 + 4 * k * (jetU 0 p) ^ 2 * jetU 1 p ∧

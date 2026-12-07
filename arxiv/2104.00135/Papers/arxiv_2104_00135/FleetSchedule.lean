@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Amie Albrecht, Phil Howlett, Peter Pudney
    (compiled TeX header order: Phil Howlett, Peter Pudney, Amie Albrecht), "Optimal driving
    strategies for a fleet of trains on level track with prescribed intermediate signal times and
-   safe separation", arXiv:2104.00135v2, https://arxiv.org/abs/2104.00135.
+   safe separation", arXiv:2104.00135v4, https://arxiv.org/abs/2104.00135.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Measurable
 
 This module formalizes multi-train safe-separation combinatorics, realistic trajectory buffer-shift
 invariance, fleet and sub-journey tractive-cost decoupling, and the parametric active-separation
-fleet timetable from `arXiv:2104.00135v2` under standard Lean axioms:
+fleet timetable from `arXiv:2104.00135v4` under standard Lean axioms:
 
 1. **General fleet separation schemes, combinatorics, and trajectory decoupling**: feasible strictly
    increasing timetables (`IsFeasibleTrainSchedule`), safe-separation inequalities
@@ -64,23 +64,23 @@ fleet timetable from `arXiv:2104.00135v2` under standard Lean axioms:
 
 ## Source correspondence
 
-* `tsft_arxiv_20220211.tex` (`arXiv:2104.00135v2`):
-  * ``, ``, ``, ``, ``,
-    ``, ``, ``, ``, ``
-    (lines 159–163, 184, 258–299, 312–331, 585–604): `IsFeasibleTrainSchedule`,
-    `IsSafelySeparated`, `card_separation_constraints`, `card_active_constraint_combinations`,
-    `IsActiveSeparated`, `IsBufferedSeparated`, `buffered_chain`, `active_chain`,
-    `bufferShiftedSchedule_isBufferedSeparated_iff`, `bufferShiftedSchedule_section_duration`,
-    `RealisticTrajectory.shiftElapsed`, `shiftElapsed_cumulativeBuffer_fleet`,
-    `IsSignalConstrainedTrajectory`, `isMinOn_fleet_tractiveCost_iff`, `tractiveCost_eq_sum_stops`,
+* `tsft_arxiv_20220616.tex` (`arXiv:2104.00135v4`):
+  * §1.2, §1.4, §1.6–§1.10, Problems 1–3, §8 Remark 1, and §9 (lines 159–163, 184, 258–334,
+    585–605): `IsFeasibleTrainSchedule`, `IsSafelySeparated`, `card_separation_constraints`,
+    `card_active_constraint_combinations`, `IsActiveSeparated`, `IsBufferedSeparated`,
+    `buffered_chain`, `active_chain`, `bufferShiftedSchedule_isBufferedSeparated_iff`,
+    `bufferShiftedSchedule_section_duration`, `RealisticTrajectory.shiftElapsed`,
+    `shiftElapsed_cumulativeBuffer_fleet`, `IsSignalConstrainedTrajectory`,
+    `isMinOn_fleet_tractiveCost_iff`, `tractiveCost_eq_sum_stops`,
     `RealisticTrajectory.tractiveCost_eq_sum_signalSubintervals`, `IsStoppedSubjourneyFamily`,
     `gluedSubjourneyControl`, `tractiveCost_piecewiseStopControl_eq_sum`,
     `tractiveCost_gluedSubjourneyControl_eq_sum`, `isMinOn_subjourney_tractiveCost_iff`,
     `isMinOn_stoppedSubjourney_tractiveCost_iff`.
-  * ``, ``, ``, `` (lines 356–420):
+  * §5 (Tables 1–2) and §6 Problem 4 (lines 356–420):
     `fleetSchedule`, `isActiveSeparated_fleetSchedule`, `fleetSchedule_journeyDuration`,
-    `fleetSchedule_closedForm_of_le_half`, `erratum4_table2_counterexample`, `fleetScheduleCoord`,
-    `fleetSchedule_eq_coord`, `fleetScheduleIndexSet`, `disjoint_fleetScheduleIndexSet`,
+    `fleetSchedule_closedForm_of_le_half`, `erratum4_table2_counterexample`,
+    `erratum4_table2_row_kPlus2_counterexample`, `fleetScheduleCoord`, `fleetSchedule_eq_coord`,
+    `fleetScheduleIndexSet`, `disjoint_fleetScheduleIndexSet`,
     `succ_notMem_fleetScheduleIndexSet_of_castSucc_mem`,
     `castSucc_notMem_fleetScheduleIndexSet_of_succ_mem`, `eq_of_section_durations_eq_fleetSchedule`,
     `feasibleParamSet`, `convex_feasibleParamSet`, `nonempty_feasibleParamSet`,
@@ -88,16 +88,16 @@ fleet timetable from `arXiv:2104.00135v2` under standard Lean axioms:
 
 ## Formalization Notes
 
-* `` (line 391 of `arXiv:2104.00135v2`, `tsft_arxiv_20220211.tex`): in the row for
-  `T_{k+1}` when `n = 2 k + 1`, the entry at signal `t_{k+1, 2k-2}` is printed as `h_{3k-2}` rather
-  than `h_{3k-1}` (the entry in column `t_{k, 2k}` directly above-right). For `k = 2` (`n = 5`,
-  `m = 3`, zero-based parameter vector `h : Fin 6 → ℝ` where `h 3` corresponds to `h_4 = h_{3k-2}`
-  and `h 4` corresponds to `h_5 = h_{3k-1}`), `fleetSchedule 3 5 T h 2 2 = h 4` by active
-  separation from `t_{2, 4} = h 4`, whereas `h 3 = t_{2, 2} < T < h 4` on every feasible schedule
-  (`erratum4_table2_counterexample`).
+* Section 5, Table 2 (lines 391–392 of `arXiv:2104.00135v4`, `tsft_arxiv_20220616.tex`): when
+  `n = 2 k + 1`, column `t_{i, 2k - 2}` in rows `T_{k+1}` (line 391) and `T_{k+2}` (line 392)
+  prints `h_{3k-2}` instead of `h_{3k-1}` and `h_{3k}`, respectively. For `k = 2` (`n = 5`,
+  zero-based parameter vector `h` where `h 3` is `h_4 = h_{3k-2}`, `h 4` is `h_5 = h_{3k-1}`, and
+  `h 5` is `h_6 = h_{3k}`), `fleetSchedule 3 5 T h 2 2 = h 4 ≠ h 3`
+  (`erratum4_table2_counterexample`) and `fleetSchedule 4 5 T h 3 2 = h 5 ≠ h 3`
+  (`erratum4_table2_row_kPlus2_counterexample`) on every feasible schedule.
 -/
 
-@[expose] public section
+public section
 
 open scoped BigOperators
 
@@ -109,12 +109,12 @@ section SeparationCombinatorics
 
 /-- A fleet schedule `sched : Fin m → Fin (n + 1) → ℝ` is feasible if each train's signal passing
 times strictly increase along the track. -/
-def IsFeasibleTrainSchedule {m n : ℕ} (sched : Fin m → Fin (n + 1) → ℝ) : Prop :=
+@[expose] def IsFeasibleTrainSchedule {m n : ℕ} (sched : Fin m → Fin (n + 1) → ℝ) : Prop :=
   ∀ i : Fin m, StrictMono (sched i)
 
 /-- Unfolding lemma for `IsFeasibleTrainSchedule`. -/
 theorem isFeasibleTrainSchedule_def {m n : ℕ} (sched : Fin m → Fin (n + 1) → ℝ) :
-    IsFeasibleTrainSchedule sched ↔ ∀ i : Fin m, StrictMono (sched i) := Iff.rfl
+    IsFeasibleTrainSchedule sched ↔ ∀ i : Fin m, StrictMono (sched i) := by exact Iff.rfl
 
 /-- Every section traversal duration `sched i j.succ - sched i j.castSucc` on a feasible fleet
 schedule is strictly positive. -/
@@ -126,7 +126,7 @@ theorem section_duration_pos {m n : ℕ} {sched : Fin m → Fin (n + 1) → ℝ}
 /-- Safe separation for a fleet schedule: for every pair of successive trains `(i, i + 1)` and
 every interior signal segment `[x_j, x_{j+2}]`, the leading train exits `x_{j+2}` no later than
 the following train enters `x_j`. -/
-def IsSafelySeparated {m n : ℕ} (sched : Fin m → Fin (n + 1) → ℝ) : Prop :=
+@[expose] def IsSafelySeparated {m n : ℕ} (sched : Fin m → Fin (n + 1) → ℝ) : Prop :=
   ∀ (i : Fin (m - 1)) (j : Fin (n - 1)),
     sched ⟨i.val, by omega⟩ ⟨j.val + 2, by omega⟩ ≤ sched ⟨i.val + 1, by omega⟩ ⟨j.val, by omega⟩
 
@@ -135,7 +135,7 @@ theorem isSafelySeparated_def {m n : ℕ} (sched : Fin m → Fin (n + 1) → ℝ
     IsSafelySeparated sched ↔
       ∀ (i : Fin (m - 1)) (j : Fin (n - 1)),
         sched ⟨i.val, by omega⟩ ⟨j.val + 2, by omega⟩ ≤
-          sched ⟨i.val + 1, by omega⟩ ⟨j.val, by omega⟩ := Iff.rfl
+          sched ⟨i.val + 1, by omega⟩ ⟨j.val, by omega⟩ := by exact Iff.rfl
 
 /-- Number of pairwise safe-separation inequality constraints across `m` trains and `n + 1`
 signals. -/
@@ -152,7 +152,7 @@ theorem card_active_constraint_combinations (m n : ℕ) :
 
 /-- Complete active-separation equality constraints: each following train enters `[x_j, x_{j+2}]`
 at the exact time the leading train leaves it. -/
-def IsActiveSeparated {m n : ℕ} (sched : Fin m → Fin (n + 1) → ℝ) : Prop :=
+@[expose] def IsActiveSeparated {m n : ℕ} (sched : Fin m → Fin (n + 1) → ℝ) : Prop :=
   ∀ (i : Fin (m - 1)) (j : Fin (n - 1)),
     sched ⟨i.val + 1, by omega⟩ ⟨j.val, by omega⟩ = sched ⟨i.val, by omega⟩ ⟨j.val + 2, by omega⟩
 
@@ -161,10 +161,10 @@ theorem isActiveSeparated_def {m n : ℕ} (sched : Fin m → Fin (n + 1) → ℝ
     IsActiveSeparated sched ↔
       ∀ (i : Fin (m - 1)) (j : Fin (n - 1)),
         sched ⟨i.val + 1, by omega⟩ ⟨j.val, by omega⟩ =
-          sched ⟨i.val, by omega⟩ ⟨j.val + 2, by omega⟩ := Iff.rfl
+          sched ⟨i.val, by omega⟩ ⟨j.val + 2, by omega⟩ := by exact Iff.rfl
 
 /-- Buffered active-separation constraints with inter-train buffer delays `δ : Fin (m - 1) → ℝ`. -/
-def IsBufferedSeparated {m n : ℕ} (δ : Fin (m - 1) → ℝ)
+@[expose] def IsBufferedSeparated {m n : ℕ} (δ : Fin (m - 1) → ℝ)
     (sched : Fin m → Fin (n + 1) → ℝ) : Prop :=
   ∀ (i : Fin (m - 1)) (j : Fin (n - 1)),
     sched ⟨i.val + 1, by omega⟩ ⟨j.val, by omega⟩ =
@@ -176,7 +176,7 @@ theorem isBufferedSeparated_def {m n : ℕ} (δ : Fin (m - 1) → ℝ)
     IsBufferedSeparated δ sched ↔
       ∀ (i : Fin (m - 1)) (j : Fin (n - 1)),
         sched ⟨i.val + 1, by omega⟩ ⟨j.val, by omega⟩ =
-          sched ⟨i.val, by omega⟩ ⟨j.val + 2, by omega⟩ + δ i := Iff.rfl
+          sched ⟨i.val, by omega⟩ ⟨j.val + 2, by omega⟩ + δ i := by exact Iff.rfl
 
 /-- Active separation equals buffered separation with zero buffer delays. -/
 theorem isActiveSeparated_iff_isBufferedSeparated_zero {m n : ℕ}
@@ -243,7 +243,7 @@ def cumulativeBuffer {m : ℕ} (δ : Fin (m - 1) → ℝ) (i : Fin m) : ℝ :=
 
 /-- Unfolding lemma for `cumulativeBuffer`. -/
 theorem cumulativeBuffer_def {m : ℕ} (δ : Fin (m - 1) → ℝ) (i : Fin m) :
-    cumulativeBuffer δ i = ∑ s : Fin (m - 1), if s.val < i.val then δ s else 0 := rfl
+    cumulativeBuffer δ i = ∑ s : Fin (m - 1), if s.val < i.val then δ s else 0 := by rfl
 
 /-- Cumulative buffer shift of the leading train `0` is zero. -/
 @[simp, grind =] theorem cumulativeBuffer_zero {m : ℕ} (δ : Fin (m - 1) → ℝ) (hm : 0 < m) :
@@ -276,7 +276,7 @@ def bufferShiftedSchedule {m n : ℕ} (δ : Fin (m - 1) → ℝ)
 /-- Unfolding lemma for `bufferShiftedSchedule`. -/
 theorem bufferShiftedSchedule_def {m n : ℕ} (δ : Fin (m - 1) → ℝ)
     (sched : Fin m → Fin (n + 1) → ℝ) (i : Fin m) (j : Fin (n + 1)) :
-    bufferShiftedSchedule δ sched i j = sched i j + cumulativeBuffer δ i := rfl
+    bufferShiftedSchedule δ sched i j = sched i j + cumulativeBuffer δ i := by rfl
 
 /-- Applying a cumulative buffer shift turns an active-separated schedule into a buffered-separated
 schedule (and conversely). -/
@@ -324,28 +324,28 @@ def RealisticTrajectory.shiftElapsed {M : TrainPerformance} {g : ℝ → ℝ} {x
 /-- Speed profile of `traj.shiftElapsed Δ` equals `traj.speed`. -/
 @[simp, grind =] theorem RealisticTrajectory.shiftElapsed_speed {M : TrainPerformance}
     {g : ℝ → ℝ} {x₀ x₁ : ℝ} (traj : RealisticTrajectory M g x₀ x₁) (Δ : ℝ) :
-    (traj.shiftElapsed Δ).speed = traj.speed := rfl
+    (traj.shiftElapsed Δ).speed = traj.speed := by rfl
 
 /-- Applied control of `traj.shiftElapsed Δ` equals `traj.control`. -/
 @[simp, grind =] theorem RealisticTrajectory.shiftElapsed_control {M : TrainPerformance}
     {g : ℝ → ℝ} {x₀ x₁ : ℝ} (traj : RealisticTrajectory M g x₀ x₁) (Δ : ℝ) :
-    (traj.shiftElapsed Δ).control = traj.control := rfl
+    (traj.shiftElapsed Δ).control = traj.control := by rfl
 
 /-- Control switching points of `traj.shiftElapsed Δ` equal `traj.switchingPoints`. -/
 @[simp, grind =] theorem RealisticTrajectory.shiftElapsed_switchingPoints {M : TrainPerformance}
     {g : ℝ → ℝ} {x₀ x₁ : ℝ} (traj : RealisticTrajectory M g x₀ x₁) (Δ : ℝ) :
-    (traj.shiftElapsed Δ).switchingPoints = traj.switchingPoints := rfl
+    (traj.shiftElapsed Δ).switchingPoints = traj.switchingPoints := by rfl
 
 /-- Elapsed-time profile of `traj.shiftElapsed Δ` at `x` equals `traj.elapsed x + Δ`. -/
 @[simp, grind =] theorem RealisticTrajectory.shiftElapsed_elapsed {M : TrainPerformance}
     {g : ℝ → ℝ} {x₀ x₁ : ℝ} (traj : RealisticTrajectory M g x₀ x₁) (Δ x : ℝ) :
-    (traj.shiftElapsed Δ).elapsed x = traj.elapsed x + Δ := rfl
+    (traj.shiftElapsed Δ).elapsed x = traj.elapsed x + Δ := by rfl
 
 /-- Shifting the elapsed-time profile of a `RealisticTrajectory` by a constant delay `Δ` leaves
 `tractiveCost` unchanged over every subinterval `[a, b]`. -/
-@[simp, grind =] theorem RealisticTrajectory.tractiveCost_shiftElapsed {M : TrainPerformance}
+@[grind =] theorem RealisticTrajectory.tractiveCost_shiftElapsed {M : TrainPerformance}
     {g : ℝ → ℝ} {x₀ x₁ : ℝ} (traj : RealisticTrajectory M g x₀ x₁) (Δ a b : ℝ) :
-    tractiveCost (traj.shiftElapsed Δ).control a b = tractiveCost traj.control a b := rfl
+    tractiveCost (traj.shiftElapsed Δ).control a b = tractiveCost traj.control a b := by rfl
 
 /-- Shifting train `i` in an `m`-train fleet of realistic trajectories by `cumulativeBuffer δ i`
 maps active-separated fleet trajectories to `δ`-buffered-separated fleet trajectories (and vice
@@ -383,7 +383,8 @@ theorem isSignalConstrainedTrajectory_def {n : ℕ} (P : TrackPartition n) (M : 
     (g : ℝ → ℝ) (C : Set (Fin (n + 1))) (h : Fin (n + 1) → ℝ)
     (traj : RealisticTrajectory M g 0 P.trackLength) :
     IsSignalConstrainedTrajectory P M g C h traj ↔
-      ∀ j ∈ C, traj.elapsed (P.signalPos j) = h j := Iff.rfl
+      ∀ j ∈ C, traj.elapsed (P.signalPos j) = h j := by
+  exact (Iff.rfl : IsSignalConstrainedTrajectory P M g C h traj ↔ _)
 
 /-- Shifting a trajectory by `Δ` shifts its prescribed signal times by `Δ`. -/
 theorem isSignalConstrainedTrajectory_shiftElapsed_iff {n : ℕ} (P : TrackPartition n)
@@ -391,7 +392,7 @@ theorem isSignalConstrainedTrajectory_shiftElapsed_iff {n : ℕ} (P : TrackParti
     (traj : RealisticTrajectory M g 0 P.trackLength) (Δ : ℝ) :
     IsSignalConstrainedTrajectory P M g C (fun j ↦ h j + Δ) (traj.shiftElapsed Δ) ↔
       IsSignalConstrainedTrajectory P M g C h traj := by
-  simp [IsSignalConstrainedTrajectory]
+  simp only [isSignalConstrainedTrajectory_def P M, traj.shiftElapsed_elapsed, add_left_inj]
 
 /-- Fleet decoupling of tractive energy minimization under prescribed signal times: a feasible
 signal-constrained fleet tuple `traj₀` minimizes total fleet tractive cost
@@ -573,7 +574,8 @@ theorem isStoppedSubjourneyFamily_def {n p : ℕ} (P : TrackPartition n) {M : Tr
     IsStoppedSubjourneyFamily P stops sub ↔
       ∀ r : Fin p,
         (sub r).speed (P.signalPos (stops r.castSucc)) = 0 ∧
-          (sub r).speed (P.signalPos (stops r.succ)) = 0 := Iff.rfl
+          (sub r).speed (P.signalPos (stops r.succ)) = 0 := by
+  exact (Iff.rfl : IsStoppedSubjourneyFamily P stops sub ↔ _)
 
 private lemma notMem_subjourney_Ico_of_ne {n p : ℕ} (P : TrackPartition n)
     {stops : Fin (p + 1) → Fin (n + 1)} (hstops : StrictMono stops) {q r : Fin p} (hqr : q ≠ r)
@@ -609,7 +611,7 @@ theorem gluedSubjourneyControl_def {n p : ℕ} (P : TrackPartition n) {M : Train
     gluedSubjourneyControl P stops sub x =
       ∑ r : Fin p,
         Set.indicator (Set.Ico (P.signalPos (stops r.castSucc)) (P.signalPos (stops r.succ)))
-          (sub r).control x := rfl
+          (sub r).control x := by rfl
 
 /-- On each half-open stop-to-stop interval `[x_{stops r}, x_{stops (r + 1)})`,
 `gluedSubjourneyControl` agrees pointwise with `(sub r).control`. -/
@@ -1002,6 +1004,34 @@ theorem erratum4_table2_counterexample (T : ℝ) (h : Fin 6 → ℝ) :
   rw [h12_eq, h14, heq] at hlt
   exact lt_irrefl (h 4) hlt
 
+/-- Companion counterexample for row `T_{k+2}` (line 392) of Table 2: for `n = 2 * k + 1` with
+`k = 2` (`n = 5`, `m = 4`, zero-based `h : Fin 7 → ℝ` where `h 3` is `h_4 = h_{3k-2}` and `h 5` is
+`h_6 = h_{3k}`), the entry of train `3` at signal `2` in `fleetSchedule 4 5 T h` equals `h 5`, not
+`h 3`, and on every feasible schedule `h 3 ≠ h 5`. -/
+theorem erratum4_table2_row_kPlus2_counterexample (T : ℝ) (h : Fin 7 → ℝ) :
+    fleetSchedule 4 5 T h 3 2 = fleetSchedule 4 5 T h 2 4 ∧
+      fleetSchedule 4 5 T h 3 2 = h 5 ∧
+      (IsFeasibleTrainSchedule (fleetSchedule 4 5 T h) → h 3 ≠ h 5) := by
+  have h32 : fleetSchedule 4 5 T h 3 2 = fleetSchedule 4 5 T h 2 4 :=
+    fleetSchedule_succ_of_lt 4 5 T h (i := 2) (j := 2) (by omega) (by omega)
+  have h24 : fleetSchedule 4 5 T h 2 4 = h 5 :=
+    fleetSchedule_succ_penult 4 5 T h (i := 1) (by omega) (by omega)
+  refine ⟨h32, h32.trans h24, fun hfeas heq ↦ ?_⟩
+  have h12_eq : fleetSchedule 4 5 T h 1 2 = h 3 := by
+    have hs := fleetSchedule_succ_of_lt 4 5 T h (i := 0) (j := 2) (by omega) (by omega)
+    have hz := fleetSchedule_zero_interior 4 5 T h (by omega) (j := (4 : Fin 6))
+      (by decide) (by decide)
+    exact hs.trans hz
+  have h14_eq : fleetSchedule 4 5 T h 1 4 = h 4 :=
+    fleetSchedule_succ_penult 4 5 T h (i := 0) (by omega) (by omega)
+  have h22_eq : fleetSchedule 4 5 T h 2 2 = h 4 :=
+    (fleetSchedule_succ_of_lt 4 5 T h (i := 1) (j := 2) (by omega) (by omega)).trans h14_eq
+  have hlt1 := hfeas 1 (by decide : (2 : Fin 6) < 4)
+  have hlt2 := hfeas 2 (by decide : (2 : Fin 6) < 4)
+  rw [h12_eq, h14_eq] at hlt1
+  rw [h22_eq, h24, ← heq] at hlt2
+  exact lt_asymm hlt1 hlt2
+
 /-- Explicit affine decomposition of each entry `fleetSchedule m n T h i j` into a parameter index
 (or `none` for constants) and a `T`-multiplicity `q : ℕ`. -/
 def fleetScheduleCoord (m n : ℕ) : Fin m → Fin (n + 1) → Option (Fin (n + m - 2)) × ℕ
@@ -1271,12 +1301,12 @@ theorem eq_of_section_durations_eq_fleetSchedule {m n : ℕ} (hm : 1 ≤ m) (hn 
 
 /-- Open feasible parameter set
 `{h : Fin (n + m - 2) → ℝ | IsFeasibleTrainSchedule (fleetSchedule m n T h)}`. -/
-def feasibleParamSet (m n : ℕ) (T : ℝ) : Set (Fin (n + m - 2) → ℝ) :=
+@[expose] def feasibleParamSet (m n : ℕ) (T : ℝ) : Set (Fin (n + m - 2) → ℝ) :=
   {h | IsFeasibleTrainSchedule (fleetSchedule m n T h)}
 
 /-- Unfolding lemma for `feasibleParamSet`. -/
 theorem mem_feasibleParamSet {m n : ℕ} {T : ℝ} {h : Fin (n + m - 2) → ℝ} :
-    h ∈ feasibleParamSet m n T ↔ IsFeasibleTrainSchedule (fleetSchedule m n T h) := Iff.rfl
+    h ∈ feasibleParamSet m n T ↔ IsFeasibleTrainSchedule (fleetSchedule m n T h) := by exact Iff.rfl
 
 /-- `feasibleParamSet m n T` is a convex subset of `Fin (n + m - 2) → ℝ`. -/
 theorem convex_feasibleParamSet (m n : ℕ) (T : ℝ) :

@@ -22,20 +22,20 @@ import PaperLib.GroupTheory.Semigroup.AdjanMinimalPieces
 /-!
 # Sections 1 & 2: Invertible Pieces, Minimal Factorisations, and Cancellation
 
-Formalizes Sections 1 (`\label{sec:intro}`) and 2 (`\label{sec:prelim}`) together with the
-opening motivating example of Section 3 (`\label{sec:Makanin}`, L685–718) of Gray and Ruškuc,
+Formalizes Sections 1 and 2 together with the
+opening motivating example of Section 3 (L685–718) of Gray and Ruškuc,
 *On groups of units of special and one-relator inverse monoids* (`arXiv:2103.02995v2`):
 
 - **Section 1 classical theorems**:
-  - `adjan_oneRelator_specialMonoid_units` (`\label{thm:MonPiecesGenerate}`, L386–392);
-  - `makanin_specialMonoid_units` (`\label{thm:SpecialMakanin}`, L404–409);
-  - `imm_units_generated_by_minimal_pieces` (`\label{IMM:gens}`, L437–445).
+  - `adjan_oneRelator_specialMonoid_units` (Theorem 1.1, L386–392);
+  - `makanin_specialMonoid_units` (Theorem 1.2, L404–409);
+  - `imm_units_generated_by_minimal_pieces` (Theorem 1.3, L437–445).
 - **Section 2 definitions and cancellation lemmas**:
   - `signedSubst`, `IsInvertiblePieceSet`, `PieceFactorisation`, `relatorMinPieceList`,
-    `relatorMinimalPieces`, `minimalPieceFactorisation` (Definition L635–655);
+    `relatorMinimalPieces`, `minimalPieceFactorisation` (Definition 2.1, L635–655);
   - `mul_mul_star_eq_of_mem_rightUnits`, `mul_mul_star_mul_eq_of_mem_rightUnits`,
     `evalSigned_redWord_eq_of_mem_rightUnits`, `mk_redWord_eq_of_mem_rightUnits`,
-    `mk_redWord_eq_of_isUnit` (`\label{lem_good}` `(i)`–`(iii)`, L660–672).
+    `mk_redWord_eq_of_isUnit` (Lemma 2.2 `(i)`–`(iii)`, L660–672).
 - **Section 3 motivating example** (L685–718):
   `M = Inv⟨a, b, c | a b c² b⁻¹ a b c³ b⁻¹ a b c² b⁻¹ a = 1⟩`, proving its exact decomposition into
   minimal invertible pieces `[a, bc²b⁻¹, a, bc³b⁻¹, a, bc²b⁻¹, a]`, non-invertibility of `b, bc,
@@ -343,23 +343,23 @@ theorem minimalPieceFactorisation_pieceSet {α : Type u} {ι : Type v}
   · rintro ⟨w, ⟨i, rfl⟩, hp⟩
     exact ⟨i, hp⟩
 
-/-! ## 2. Lemma 2.2 (`\label{lem_good}`) and Section 1 Classical Generation Theorems -/
+/-! ## 2. Lemma 2.2 and Section 1 Classical Generation Theorems -/
 
-/-- **Lemma 2.2(i)** (`\label{lem_good}\label{it:lg1}`, L664–665): in any inverse monoid `M`, if
+/-- **Lemma 2.2(i)** (L664–665): in any inverse monoid `M`, if
 `s * x` is right-invertible then `s * x * x⁻¹ = s`. -/
 theorem mul_mul_star_eq_of_mem_rightUnits {M : Type u} [InverseMonoid M] {s x : M}
     (h : s * x ∈ Monoid.rightUnitSubmonoid M) :
     s * x * star x = s :=
   InverseMonoid.mul_mul_star_eq_of_mem_rightUnitSubmonoid h
 
-/-- **Lemma 2.2(ii)** (`\label{lem_good}\label{it:lg2}`, L666–667): in any inverse monoid `M`, if
+/-- **Lemma 2.2(ii)** (L666–667): in any inverse monoid `M`, if
 `s * x * x⁻¹ * t` is right-invertible then `s * x * x⁻¹ * t = s * t`. -/
 theorem mul_mul_star_mul_eq_of_mem_rightUnits {M : Type u} [InverseMonoid M] {s t x : M}
     (h : s * x * star x * t ∈ Monoid.rightUnitSubmonoid M) :
     s * x * star x * t = s * t :=
   InverseMonoid.mul_mul_star_mul_eq_of_mem_rightUnitSubmonoid h
 
-/-- **Lemma 2.2(iii)** (`\label{lem_good}\label{it:lg3}`, L668–670): if `M` is an inverse monoid
+/-- **Lemma 2.2(iii)** (L668–670): if `M` is an inverse monoid
 with generating map `f : α → M` and `w ∈ FreeMonoid (α × Bool)` represents a right-invertible
 element in `M`, then `w = red(w)` in `M`. -/
 theorem evalSigned_redWord_eq_of_mem_rightUnits {α : Type u} [DecidableEq α] {M : Type v}
@@ -388,7 +388,7 @@ theorem mk_redWord_eq_of_isUnit {α : Type u} [DecidableEq α]
     redWord_def, freeGroupToWord_def]
   exact InverseMonoid.evalSignedWord_toWord_eq_of_isUnit (SpecialInverseMonoid.of Q) hw
 
-/-- **Theorem 1.1** (`\label{thm:MonPiecesGenerate}`, Adjan 1966, L386–392): for a one-relator
+/-- **Theorem 1.1** (Adjan 1966, L386–392): for a one-relator
 special monoid `M = Mon⟨A | r = 1⟩`, the minimal invertible pieces of `r` generate the group of
 units of `M`, map injectively into `M` (giving a one-to-one correspondence with
 `relatorMinimalPieces {r}`), and the unquotiented one-relator presentation
@@ -408,7 +408,7 @@ theorem adjan_oneRelator_specialMonoid_units {α : Type u} (r : FreeMonoid α) :
     SpecialMonoid.bijective_adjanOneRelatorHom r,
     SpecialMonoid.isOneRelatorGroup_units_of_singleton r⟩
 
-/-- **Theorem 1.2** (`\label{thm:SpecialMakanin}`, Makanin 1966, L404–409): for any
+/-- **Theorem 1.2** (Makanin 1966, L404–409): for any
 special monoid `M = Mon⟨A | r_i = 1 (i ∈ I)⟩`, the minimal invertible pieces generate the
 unit submonoid of `M`, and `MakaninGroup R` is canonically isomorphic to `(SpecialMonoid R)ˣ`. -/
 theorem makanin_specialMonoid_units {α : Type u} (R : Set (FreeMonoid α)) :
@@ -417,7 +417,7 @@ theorem makanin_specialMonoid_units {α : Type u} (R : Set (FreeMonoid α)) :
       Function.Bijective (SpecialMonoid.makaninGroupHom R) :=
   ⟨SpecialMonoid.units_eq_closure_minimal_pieces R, SpecialMonoid.bijective_makaninGroupHom R⟩
 
-/-- **Theorem 1.3** (`\label{IMM:gens}`, Ivanov–Margolis–Meakin 2001 Proposition 4.2, L437–445):
+/-- **Theorem 1.3** (Ivanov–Margolis–Meakin 2001 Proposition 4.2, L437–445):
 for *every* special inverse monoid `M = Inv⟨A | r_i = 1 (i ∈ I)⟩` (without requiring the relators
 `r_i` to be cyclically reduced), the minimal invertible pieces `{r_{i,j}}` of the relators generate
 the entire group of units `(SpecialInverseMonoid Q)ˣ` as an inverse submonoid (subgroup). -/
@@ -470,7 +470,7 @@ theorem imm_units_generated_by_minimal_pieces {α : Type u} (Q : Set (FreeMonoid
   have hug : u = g := Units.ext (by rw [← hp_eq, ← hL₁_prod, hg_val])
   exact hug ▸ hg_mem
 
-/-- Indexed corollary of `IMM:gens` (`\label{IMM:gens}`): for `minimalPieceFactorisation r`,
+/-- Indexed corollary of Theorem 1.3: for `minimalPieceFactorisation r`,
 `pieceUnitSubgroup` equals the entire group of units `⊤`. -/
 theorem minimalPieceFactorisation_pieceUnitSubgroup_eq_top {α : Type u} {ι : Type v}
     (r : ι → FreeMonoid (α × Bool)) :

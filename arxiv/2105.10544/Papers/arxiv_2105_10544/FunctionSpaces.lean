@@ -19,7 +19,7 @@ import TauCeti.Analysis.InnerProductSpace.PolynomialCompleteness
 /-!
 # Temporal and Random Function Spaces for Second-Order Stochastic Dynamical Systems
 
-Formalizes Sections 2 and 3 of Esquivel, Prakash, and Lin (`arXiv:2105.10544v1`):
+Formalizes Sections 2 and 3 of Esquivel, Prakash, and Lin (`arXiv:2105.10544v2`):
 temporal space `[0, T]` (`Papers.arxiv_2105_10544.temporalInterval`), temporal function
 subalgebras
 `C^n([0, T]; ℝ)` (`Papers.arxiv_2105_10544.temporalSubalgebra`,

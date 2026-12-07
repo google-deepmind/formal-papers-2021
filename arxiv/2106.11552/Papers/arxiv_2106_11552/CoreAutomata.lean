@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arman Darbinyan, Rostislav Grigorchuk, Asif
    Shaikh, "Finitely generated subgroups of free groups as formal languages and their cogrowth",
-   arXiv:2106.11552 (v1), https://arxiv.org/abs/2106.11552, DOI:
+   arXiv:2106.11552 (v2), https://arxiv.org/abs/2106.11552, DOI:
    https://doi.org/10.46298/jgcc.2021.13.2.7617. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -25,7 +25,7 @@ import TauCeti.GroupTheory.FreeGroup.Reduce
 
 Formalization of Sections 5.1 and 5.2 (and the state count formula of Section 6.2) of
 Darbinyan, Grigorchuk, and Shaikh, *Finitely generated subgroups of free groups as formal
-languages and their cogrowth* (`arXiv:2106.11552v1`):
+languages and their cogrowth* (`arXiv:2106.11552v2`):
 
 - **Reduced-word automaton $\mathcal{A}_{F_m}$ (§5.1)**: `reducedWordsPartialDFA`,
   `reducedWordsNFA`, `reducedWordsDFA`, `reducedWordsPartialDFA_evalFrom_eq_some_iff`,

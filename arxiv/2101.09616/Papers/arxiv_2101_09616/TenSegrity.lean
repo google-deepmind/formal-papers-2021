@@ -16,7 +16,7 @@ public import Papers.arxiv_2101_09616.NineSegrity
 # Three-Dimensional Stability Comparison of the 9-Segrity and Stabilized 10-Segrity
 
 This module formalizes the full 18-degree-of-freedom three-dimensional mechanics of the three-rod
-unit-cylinder 9-segrity (`arXiv:2101.09616v1`), its exact positive self-stress equilibrium angle
+unit-cylinder 9-segrity (`arXiv:2101.09616v4`), its exact positive self-stress equilibrium angle
 classification $\theta = 7\pi/6$ ($210^\circ$), its swinging infinitesimal flex and the
 impossibility of achieving linearization stability by adding any tenth cable (or three
 opposite-chirality lateral cables), the instability of the literal printed $z = +1/2$ coordinate
@@ -93,7 +93,7 @@ three-rod, ten-string tensegrity ("10-segrity") under standard Lean axioms.
 ## Formalization Notes
 
 * **Sign typo in rod-1 $z$-coordinates of the 10-segrity table (`Section6/section6.tex` L121, L129,
-  `arXiv:2101.09616v1`)**: The coordinate display lists $p_1 = (0, -2, 0.5)$ and
+  `arXiv:2101.09616v4`)**: The coordinate display lists $p_1 = (0, -2, 0.5)$ and
   $q_1 = (0, 2, 0.5)$ (together with a decimal-point typo `(-2,0.5.0)` for `(-2, 0.5, 0)` in $q_2$
   on L130). Under $z = +1/2$ on rod 1 (`printedTenSegrityConfig`), all six vertices are distinct
   and non-collinear and all three rods have length $4$, but moving $q_1$ vertically downward

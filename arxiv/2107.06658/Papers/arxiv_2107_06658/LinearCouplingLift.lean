@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Matthew E. Levine and Andrew M. Stuart, "A Framework for Machine Learning of Model Error in
-Dynamical Systems", arXiv:2107.06658 (v1), https://arxiv.org/abs/2107.06658. Original paper
+Dynamical Systems", arXiv:2107.06658 (v3), https://arxiv.org/abs/2107.06658. Original paper
 copyright (c) 2021 Matthew E. Levine and Andrew M. Stuart, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -25,7 +25,7 @@ Formalizes the block-matrix continuous-time RNN lifting construction `\label{eq:
 the local-Lipschitz Gronwall bootstrap lemma, and smooth mollification / local-Lipschitz bounds for
 `h†` used in Section 8.3 (Appendix, `\label{sec:rnnproof}`) of Matthew E. Levine and
 Andrew M. Stuart, *A Framework for Machine Learning of Model Error in Dynamical Systems*
-(`arXiv:2107.06658v1`):
+(`arXiv:2107.06658v3`):
 
 1. **Global Lipschitz bounds for hybrid RNN vector fields**:
    `lipschitzWith_entrywiseActivation` and `exists_lipschitzWith_linearCouplingRNN_rhs`.
@@ -61,7 +61,7 @@ Andrew M. Stuart, *A Framework for Machine Learning of Model Error in Dynamical 
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2107.06658v1`):
+Corresponds to `main.tex` (`arXiv:2107.06658v3`):
 * Section 8.3 (Appendix, `\label{sec:rnnproof}`, `\label{eq:fullapproxsub1}`,
   `\label{eq:fullapprox}`):
   `linearCouplingRNNOfTwoLayer`, `linearCouplingRNNOfTwoLayer_projects_to_approx`.

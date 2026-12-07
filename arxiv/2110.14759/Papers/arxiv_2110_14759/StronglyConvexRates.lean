@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Đ. Khuê Lê-Huu, Karteek Alahari,
    "Regularized Frank-Wolfe for Dense CRFs: Generalizing Mean Field and Beyond",
-   arXiv:2110.14759 (v1), https://arxiv.org/abs/2110.14759. Original paper copyright (c) 2021
+   arXiv:2110.14759 (v2), https://arxiv.org/abs/2110.14759. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -20,7 +20,7 @@ import Mathlib.Analysis.PSeries
 
 Formalization of the remaining two rows (strongly convex regularizer `σg > 0`, Cells 5–9;
 concave objective `Lf = 0`, Cells 10–13) of Theorem 1 (`theorem:convergence`) from Section 4.1
-and Appendix B.2.2–B.2.4 of Lê-Huu and Alahari (`arXiv:2110.14759v1`). All results hold under
+and Appendix B.2.2–B.2.4 of Lê-Huu and Alahari (`arXiv:2110.14759v2`). All results hold under
 standard Lean axioms.
 
 ## Main declarations

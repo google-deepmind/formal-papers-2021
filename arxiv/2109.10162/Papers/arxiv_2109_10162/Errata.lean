@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 
 Establishes genuine counterexamples on the Boolean hypercube to the unguarded boundary cases
 $n = 1$ and $d = 1$ of Theorem 1 of Eskenazis and Ivanisvili
-(`arXiv:2109.10162v1`), valid simultaneously against every real constant $C \in \mathbb{R}$ and
+(`arXiv:2109.10162v3`), valid simultaneously against every real constant $C \in \mathbb{R}$ and
 every deterministic sample-map query learner, together with a concrete degree-$2$ Boolean
 multiplexer non-vacuity witness on $n = 3, d = 2$ jointly satisfying all hypotheses and the
 learning guarantee of `exists_const_queryLearner_cubeExpect_lt_min_exp`.

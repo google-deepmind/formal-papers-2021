@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Avijit Mandal, Rajarshi Bhattacharjee,
    Abhishek Sinha, "Optimizing Age-of-Information in Adversarial Environments with Channel State
-   Information", arXiv:2109.12353 (v1), https://arxiv.org/abs/2109.12353. Original paper
+   Information", arXiv:2109.12353 (v2), https://arxiv.org/abs/2109.12353. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Tactic
 
 This module formalizes Section II (*System Model and Problem Formulation*) and the general
 $N$-user interval definitions and Lemma 1 of Section III (*Performance Analysis*) from
-arXiv:2109.12353v1:
+arXiv:2109.12353v2:
 
 - Downlink adversarial binary erasure channel states (`ChannelState`, `ChannelEnv`).
 - Slot-level scheduling policies (`Schedule`), successful packet delivery (`IsServed`),

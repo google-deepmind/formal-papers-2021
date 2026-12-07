@@ -28,7 +28,7 @@ import TauCeti.Analysis.Matrix.Sqrt
 
 This module proves the multi-input multi-output (MIMO) Positive Real / Kalman–Yakubovich–Popov
 (KYP) Lemma on canonical `Matrix` carriers for Tobias Breiten and Benjamin Unger, *Passivity
-preserving model reduction via spectral factorization* (`arXiv:2103.13194v1`):
+preserving model reduction via spectral factorization* (`arXiv:2103.13194v3`):
 
 1. **Popov factorization and KYP dissipation**: factorization of `Φ(s) = G(s) + G(-s)ᵀ` through
    `W(X)`, imaginary-axis Hermitian congruence, `W(X) ≥ 0 → IsPositiveReal`, trajectory
@@ -54,7 +54,7 @@ preserving model reduction via spectral factorization* (`arXiv:2103.13194v1`):
 
 ## Source correspondence
 
-Corresponds to `BreU21.tex` (`arXiv:2103.13194v1`), Section 2.1:
+Corresponds to `BreU21.tex` (`arXiv:2103.13194v3`), Section 2.1:
 * `\label{eqn:KYPmatrix}`: `kypMatrix_isSymm`, `dotProduct_kypMatrix_mulVec`.
 * `\label{eqn:PopovFactorization}`: `popovFun_eq_kyp_quad`, `popovFun_imag_eq_conjTranspose_kyp`,
   `isPositiveReal_of_kypMatrix_posSemidef`.

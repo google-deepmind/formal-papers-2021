@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ewa M. Bednarczuk, Krzysztof W. Leśniewski,
    Krzysztof E. Rutkowski, "Abadie condition for infinite programming problems under Relaxed
-   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v1,
+   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v5,
    https://arxiv.org/abs/2112.07460. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,10 +24,10 @@ import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Data.Fin.Tuple.Basic
 
 /-!
-# Examples of Condition `(H1)`, Abadie CQ, and `RCRCQ+` Failure (`arXiv:2112.07460v1`, §7)
+# Examples of Condition `(H1)`, Abadie CQ, and `RCRCQ+` Failure (`arXiv:2112.07460v5`, §7)
 
 This module formalizes Examples 7.1 and 7.2 and the accompanying PMFCQ remark from Section 7 of
-Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v1`, L2060–2123), together with the boundary
+Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v5`, L2060–2123), together with the boundary
 analysis at `d = 0 ∈ Γ_ℱ(0)` documented in `README.md#formalization-notes` (Item 3):
 
 1. **Example 7.1 (`\label{example:assumption:lemma}`, L2061–2092)**:
@@ -57,7 +57,7 @@ analysis at `d = 0 ∈ Γ_ℱ(0)` documented in `README.md#formalization-notes` 
 
 ## Source correspondence
 
-Anchored to `atricle_arxiv.tex` (`arXiv:2112.07460v1`):
+Anchored to `atricle_arxiv.tex` (`arXiv:2112.07460v5`):
 - Example 7.1 (`\label{example:assumption:lemma}`, L2061–2088) and PMFCQ remark (L2092).
 - Example 7.2 (L2096–2122).
 -/

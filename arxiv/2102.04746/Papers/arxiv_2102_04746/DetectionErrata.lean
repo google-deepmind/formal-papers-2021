@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mats K. Brun, Elyes Ahmed, Jan Martin
    Nordbotten, Nils Christian Stenseth, "Modeling the process of speciation using a multi-scale
-   framework including error estimates", arXiv:2102.04746 (v1),
+   framework including error estimates", arXiv:2102.04746 (v2),
    https://arxiv.org/abs/2102.04746. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 Formalizes the Section 6.2 counterexample on $\Omega = (0, 1)^3$ (`unitCube3D`) showing that
 evaluating $\eta_{\Phi,i}^k$ at the single-species density $s_{h,i}^k$ instead of the global
-density $s_h^k = \sum_{j=1}^s s_{h,j}^k$ (eq. (6.12c) of `arXiv:2102.04746v1`, line 700) strictly
+density $s_h^k = \sum_{j=1}^s s_{h,j}^k$ (eq. (6.12c) of `arXiv:2102.04746v2`, line 700) strictly
 underestimates the true step-$k$ error when $s \ge 2$ and $\Phi^k$ is nonlinear.
 
 ## Main declarations

@@ -28,7 +28,7 @@ import Mathlib.Data.EReal.BigOperators
 
 Formalization of Section 6 of Ghilli, Lorenz, and Resmerita,
 *Nonconvex flexible sparsity regularization: theory and monotone numerical schemes*
-(`arXiv:2111.06281v2`).
+(`arXiv:2111.06281v1`).
 
 We work in finite-dimensional Euclidean space `EuclideanSpace ℝ (Fin N)` with a continuous linear
 forward operator `A : EuclideanSpace ℝ (Fin N) →L[ℝ] Y` into a real Hilbert space `Y`,
@@ -69,7 +69,7 @@ regularization parameter `α > 0`, shift `ε ≥ 0`, and coordinate penalties `�
 
 ## Source correspondence
 
-Read against `Arxiv2.tex` (`arXiv:2111.06281v2`, Section 6):
+Read against `Arxiv2.tex` (`arXiv:2111.06281v1`, Section 6):
 
 - `\label{1-section}`,
   `\label{shifted}`: `irl1Surrogate`, `weightedL1Obj`, `IsWeightedL1Min`, `exists_isWeightedL1Min`,

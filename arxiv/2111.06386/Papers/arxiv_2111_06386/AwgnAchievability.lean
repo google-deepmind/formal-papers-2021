@@ -392,8 +392,11 @@ theorem awgn_shannon_achievability_uniform_noise {a bLo bHi R : ℝ}
           R ≤ codeRate H.toStochasticCode ∧
           codeRate H.toStochasticCode ≤ R + Real.log 4 / (n : ℝ) ∧
           codePower H.toStochasticCode ≤ a ∧
-          codeErrorProb H.toStochasticCode b ≤ C * Real.exp (-c * (n : ℝ)) :=
-  awgn_shannon_achievability_core ha hbLo hbLoHi hR0 hR
+          codeErrorProb H.toStochasticCode b ≤ C * Real.exp (-c * (n : ℝ)) := by
+  obtain ⟨N, C, c, hN, hC, hc, h⟩ := awgn_shannon_achievability_core ha hbLo hbLoHi hR0 hR
+  refine ⟨N, C, c, hN, hC, hc, fun n b hn hb1 hb2 ↦ ?_⟩
+  obtain ⟨M, instMS, instMSC, instFin, instDec, instNE, H, h1, h2, h3, h4⟩ := h n b hn hb1 hb2
+  exact ⟨M, instMS, instMSC, instFin, instDec, instNE, H, h1, h2, h3, h4⟩
 
 /-- **Shannon's AWGN Channel Coding Theorem (Achievability)**: for any power limit `a > 0`, noise
 variance `b > 0`, and positive rate `0 < R < awgnChannelCapacity a b`, there exist `N ≥ 1` and

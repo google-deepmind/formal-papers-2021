@@ -64,7 +64,7 @@ cross inner-product bounds.
 ## Source correspondence
 
 From `PIAG1.tex` (Subsection `` and Appendix E
-``, `arXiv:2109.04522v1`):
+``, `arXiv:2109.04522v2`):
 
 * Assumption 4.18 (``): `IsEuclidPseudoContraction`, `IsARockDelaySet`.
 * Equations `` and ``: `arockIter`, `arockRead`,

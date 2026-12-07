@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marie Roald, Carla Schenker, Vince D.
    Calhoun, Tülay Adalı, Rasmus Bro, Jeremy E. Cohen, Evrim Acar, "An AO-ADMM approach to
-   constraining PARAFAC2 on all modes", arXiv:2110.01278 (v1), https://arxiv.org/abs/2110.01278,
+   constraining PARAFAC2 on all modes", arXiv:2110.01278 (v3), https://arxiv.org/abs/2110.01278,
    DOI: https://doi.org/10.1137/21M1450033. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -48,7 +48,7 @@ relative SSE, factor match score, and triple-cosine bounds.
 
 ## Source correspondence
 
-`arXiv:2110.01278v1` (`main.tex`):
+`arXiv:2110.01278v3` (`main.tex`):
 * `` (lines 116–129): `parafac2Slice_sign_indeterminacy` through
   `normalEqEstimator_col_error_le_inv_cwSNR`.
 * ``, ``, `` (lines 131–156):

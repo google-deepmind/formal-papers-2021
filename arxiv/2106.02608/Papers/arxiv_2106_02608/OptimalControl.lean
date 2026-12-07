@@ -987,7 +987,7 @@ lemma meanFieldDrift_ceTransMatrix_1 (x : Fin 2 → ℝ) :
   ring
 
 private noncomputable def ceField2 (z : NMFState (Fin 2)) (ϑ : ℝ) : NMFState (Fin 2) :=
-  nmfFieldHilbert (fun _ _ (_ : Unit) _ ↦ 0) (ϑ • ceTransMatrix) 0 0 () z
+  nmfFieldHilbert (fun _ _ (_ : ℝ) _ ↦ 0) (ϑ • ceTransMatrix) 0 0 0 z
 
 private noncomputable def ceTraj2 (ϑ t : ℝ) : NMFState (Fin 2) :=
   nmf2 1 (1 - Real.exp (-ϑ * t))
@@ -1093,7 +1093,7 @@ private lemma adjoint_nmfXCoord_one_fin2 :
 verifies the exact adjoint gradient `exp (-θ)` of `⟪pT, m θ 1⟫_ℝ = 2 - exp (-θ)`. -/
 theorem nmf_pmp_fin2_nonvacuity (θ : ℝ) :
     let g : NMFState (Fin 2) → ℝ → NMFState (Fin 2) :=
-      fun m ϑ ↦ nmfFieldHilbert (fun _ _ (_ : Unit) _ ↦ 0) (ϑ • ceTransMatrix) 0 0 () m
+      fun m ϑ ↦ nmfFieldHilbert (fun _ _ (_ : ℝ) _ ↦ 0) (ϑ • ceTransMatrix) 0 0 0 m
     let m : ℝ → ℝ → NMFState (Fin 2) := fun ϑ t ↦
       WithLp.toLp 2 (WithLp.toLp 2 ![1, 1 - Real.exp (-ϑ * t)], (0 : EuclideanSpace ℝ (Fin 2)))
     let p : ℝ → NMFState (Fin 2) := fun t ↦ WithLp.toLp 2
@@ -1145,7 +1145,7 @@ theorem nmf_pmp_fin2_nonvacuity (θ : ℝ) :
 `∑ i, (traj ϑ 1).fst i - log ((g (traj ϑ (1 / 2)) ϑ).fst 1) = 2 - exp (-ϑ) - log ϑ + ϑ / 2`. -/
 theorem nmf_pmp_gradient_jump_nonvacuity {θ : ℝ} (hθ : 0 < θ) :
     let g : NMFState (Fin 2) → ℝ → NMFState (Fin 2) :=
-      fun z ϑ ↦ nmfFieldHilbert (fun _ _ (_ : Unit) _ ↦ 0) (ϑ • ceTransMatrix) 0 0 () z
+      fun z ϑ ↦ nmfFieldHilbert (fun _ _ (_ : ℝ) _ ↦ 0) (ϑ • ceTransMatrix) 0 0 0 z
     let traj : ℝ → ℝ → NMFState (Fin 2) := fun ϑ t ↦
       WithLp.toLp 2 (WithLp.toLp 2 ![1, 1 - Real.exp (-ϑ * t)], (0 : EuclideanSpace ℝ (Fin 2)))
     let τ : Fin 3 → ℝ := ![0, 1 / 2, 1]

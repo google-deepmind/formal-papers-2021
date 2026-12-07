@@ -1,5 +1,7 @@
 # The number of distinguishing colorings of a Cartesian product graph (`arXiv:2108.00635`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of `arXiv:2108.00635v2` (*The number of distinguishing colorings of a
 Cartesian product graph*, *Quaestiones Mathematicae*, 2024) by Saeid Alikhani and Mohammad Hadi
 Shekarriz.

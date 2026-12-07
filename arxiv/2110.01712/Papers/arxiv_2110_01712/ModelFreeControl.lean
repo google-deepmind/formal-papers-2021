@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Michel Fliess, Cédric Join, Alberto
    d'Onofrio, "Feedback control of social distancing for COVID-19 via elementary formulae",
-   arXiv:2110.01712 (v1), https://arxiv.org/abs/2110.01712, DOI:
+   arXiv:2110.01712 (v2), https://arxiv.org/abs/2110.01712, DOI:
    https://doi.org/10.1016/j.ifacol.2022.09.134. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Model-Free Control, Intelligent Proportional Regulation, and Algebraic Estimators
 
 This module formalizes Sections 4 and 5 (``, ``) of Fliess, Join, and
-d'Onofrio (`arXiv:2110.01712v1`) on top of `PaperLib.Optimization.ModelFreeControl`:
+d'Onofrio (`arXiv:2110.01712v2`) on top of `PaperLib.Optimization.ModelFreeControl`:
 
 1. **Ultra-local tracking error decomposition (`\eqref{ul}`)**:
    - Tracking error `deltaI`, perturbed control `closedLoopBeta`, and exact SIR ultra-local
@@ -53,7 +53,7 @@ d'Onofrio (`arXiv:2110.01712v1`) on top of `PaperLib.Optimization.ModelFreeContr
 
 ## Source correspondence
 
-- `CovidMATHMOD22_arXiv.tex` (`arXiv:2110.01712v1`, Sections
+- `CovidMATHMOD22_arXiv.tex` (`arXiv:2110.01712v2`, Sections
   `` and ``):
   - `\eqref{ul}`: `deltaI`, `closedLoopBeta`, `sirUltraLocalRemainder`,
     `sir_ultraLocal_decomposition`.

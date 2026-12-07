@@ -21,7 +21,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Operations
 Formalizes the sequential forcing chain API, the reversible forced-edge characterization, and the
 single-edge variation bounds for the zero forcing number from Section 4.1 of Bousquet, Deschamps,
 Parreau, and Pelayo (*Metric dimension on sparse graphs and its applications to zero forcing sets*,
-`arXiv:2111.07845v1`). The open cycle-rank conjecture of Eroh, Kang, and Yi (``) is
+`arXiv:2111.07845v2`). The open cycle-rank conjecture of Eroh, Kang, and Yi (``) is
 imported downstream from `PaperLib.Combinatorics.SimpleGraph.CycleRankConjecture`.
 
 ## Main declarations

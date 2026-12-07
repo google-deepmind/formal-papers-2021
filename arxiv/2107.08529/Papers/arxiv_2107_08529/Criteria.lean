@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Min Tsao, "Regression model selection via log-likelihood ratio and constrained minimum criterion",
-arXiv:2107.08529 (v1), https://arxiv.org/abs/2107.08529. Original paper copyright (c) 2021 the
+arXiv:2107.08529 (v2), https://arxiv.org/abs/2107.08529. Original paper copyright (c) 2021 the
 author, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
 statements and proofs translated and formalized in Lean 4; no endorsement by the original author
@@ -18,7 +18,7 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 Formalization of the regression model selection framework, classical information criteria (AIC and
 BIC), log-likelihood ratio confidence regions, the Constrained Minimum Criterion (CMC), and finite-
 sample selection accuracy metrics from Min Tsao, *Regression model selection via log-likelihood
-ratio and constrained minimum criterion* (`arXiv:2107.08529v1`).
+ratio and constrained minimum criterion* (`arXiv:2107.08529v2`).
 
 ## Main declarations
 
@@ -58,7 +58,7 @@ ratio and constrained minimum criterion* (`arXiv:2107.08529v1`).
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2107.08529v1`, Sections 1–3):
+From `main.tex` (`arXiv:2107.08529v2`, Sections 1–3):
 
 * Section 1:
   `isActiveVar`, `isInactiveVar`, `trueModel`, `regAIC`, `regBIC`, `regLogLikelihoodRatio`.

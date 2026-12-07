@@ -1,5 +1,7 @@
 # Statistical Classification via Robust Hypothesis Testing: Non-Asymptotic and Simple Bounds
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Author:** Hüseyin Afşer
 - **Source:** [`arXiv:2108.12607v1`](https://arxiv.org/abs/2108.12607) (DOI: [`10.1109/LSP.2021.3119230`](https://doi.org/10.1109/LSP.2021.3119230), *IEEE Signal Processing Letters*, vol. 28, pp. 2112–2116, 2021)
 - **Umbrella Module:** `Papers.arxiv_2108_12607` (`Papers/arxiv_2108_12607.lean`)
@@ -9,19 +11,6 @@
 This directory formalizes all sound definitions, intermediate lemmas, Proposition 2, both main corollaries (Corollary 1 and Corollary 2), and concrete benchmark distribution families of `arXiv:2108.12607v1` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero external `megatheorem` axioms. All distributions, empirical frequencies, product probability spaces, and total variation bounds are built on canonical `Mathlib` and `PaperLib` carriers (`MeasureTheory.Measure`, `ProbabilityTheory.iIndepFun`, `ProbabilityTheory.IsProbDist`, `ProbabilityTheory.finTvDist`, `ProbabilityTheory.empiricalFreq`, `ProbabilityTheory.probTvDist`).
 
 **Empirical-constant bounds refuted (`## Formalization Notes`):** Six compiled claims in Sections III-A and III-B (Proposition 1 / Eq. (13), Eq. (14), Theorem 1 / Eq. (16), Proposition 3 / Eq. (22), Eq. (23), and Theorem 2 / Eq. (25)) treat random empirical nominal distributions $T_i = \hat{T}_i(\omega_{\mathrm{train}})$ as deterministic constants inside Hoeffding and unquantified upper bounds, and fail under the paper's standing assumptions. Every one of those claims is disproved formally under standard Lean axioms (alongside standing-hypothesis non-vacuity witnesses) in `Papers/arxiv_2108_12607/RefutedBounds.lean` and `Papers/arxiv_2108_12607/RefutedLargeAlphabet.lean`. The main corollaries (Corollary 1 and Corollary 2) depend only on the true source separation $\min_{i \neq j} V(P_i, P_j)$ and are proved **unconditionally** in `ClassificationBounds.lean` and `LargeAlphabet.lean` without using the refuted intermediate bounds.
-
-## Refuted Key Results
-
-The following compiled claims in `Afser2020.tex` (`arXiv:2108.12607v1`) do not hold as stated under all standing and local hypotheses of the paper (see `## Formalization Notes`):
-
-- **Proposition 1 / Eq. (13)** (`Afser2020.tex:213–217`, Appendix A `Afser2020.tex:352–363`, `arXiv:2108.12607v1`): disproved in almost-everywhere, pointwise, and expectation interpretations by `Papers.arxiv_2108_12607.proposition1_ae_refuted`, `Papers.arxiv_2108_12607.proposition1_refuted`, and `Papers.arxiv_2108_12607.proposition1_expectation_refuted` (`Papers/arxiv_2108_12607/RefutedBounds.lean`), with standing-hypothesis non-vacuity witness `Papers.arxiv_2108_12607.standing_hypotheses_nonvacuous`.
-- **Two-term small-alphabet bound / Eq. (14)** (`Afser2020.tex:220–222`, `arXiv:2108.12607v1`): disproved in almost-everywhere, pointwise, and expectation interpretations by `Papers.arxiv_2108_12607.twoTermSubset_ae_refuted`, `Papers.arxiv_2108_12607.twoTermSubset_refuted`, and `Papers.arxiv_2108_12607.twoTermSubset_expectation_refuted` (`Papers/arxiv_2108_12607/RefutedBounds.lean`).
-- **Theorem 1 / Eq. (16)** (`Afser2020.tex:230–235`, `arXiv:2108.12607v1`): disproved in almost-everywhere, pointwise, and conditional-on-training-sample interpretations by `Papers.arxiv_2108_12607.theorem1_ae_refuted`, `Papers.arxiv_2108_12607.theorem1_refuted`, and `Papers.arxiv_2108_12607.theorem1_conditional_refuted` (`Papers/arxiv_2108_12607/RefutedBounds.lean`).
-- **Proposition 3 / Eq. (22)** (`Afser2020.tex:290–294`, Appendix C `Afser2020.tex:378–386`, `arXiv:2108.12607v1`): disproved (both under $n < |\mathcal{X}|$ and in unguarded form) in almost-everywhere, pointwise, and expectation interpretations by `Papers.arxiv_2108_12607.proposition3_largeAlphabet_ae_refuted`, `Papers.arxiv_2108_12607.proposition3_ae_refuted`, `Papers.arxiv_2108_12607.proposition3_refuted`, and `Papers.arxiv_2108_12607.proposition3_expectation_refuted` (`Papers/arxiv_2108_12607/RefutedLargeAlphabet.lean`), with large-alphabet standing-hypothesis non-vacuity witness `Papers.arxiv_2108_12607.largeAlphabet_standing_hypotheses_nonvacuous`.
-- **Two-term large-alphabet bound / Eq. (23)** (`Afser2020.tex:297–298`, `arXiv:2108.12607v1`): disproved by `Papers.arxiv_2108_12607.twoTermLargeAlphabet_largeAlphabet_ae_refuted`, `Papers.arxiv_2108_12607.twoTermLargeAlphabet_ae_refuted`, `Papers.arxiv_2108_12607.twoTermLargeAlphabet_refuted`, and `Papers.arxiv_2108_12607.twoTermLargeAlphabet_expectation_refuted` (`Papers/arxiv_2108_12607/RefutedLargeAlphabet.lean`).
-- **Theorem 2 / Eq. (25)** (`Afser2020.tex:314–319`, `arXiv:2108.12607v1`): disproved in almost-everywhere, pointwise, and conditional-on-training-sample interpretations by `Papers.arxiv_2108_12607.theorem2_largeAlphabet_ae_refuted`, `Papers.arxiv_2108_12607.theorem2_ae_refuted`, `Papers.arxiv_2108_12607.theorem2_refuted`, and `Papers.arxiv_2108_12607.theorem2_conditional_refuted` (`Papers/arxiv_2108_12607/RefutedLargeAlphabet.lean`).
-
-Downstream results not formalized (depend on refuted Proposition 1, Eq. (14), Theorem 1, Proposition 3, Eq. (23), or Theorem 2): None — every remaining compiled claim in `arXiv:2108.12607v1`, including **Corollary 1** (Eq. (18)) and **Corollary 2** (Eq. (26)), is mathematically sound and is proved unconditionally in `ClassificationBounds.lean` and `LargeAlphabet.lean` without relying on the refuted empirical-constant bounds (conditional wrappers `(hFalse : ...) -> MainThm` are completely absent).
 
 ## Section-to-Module Mapping
 
@@ -65,6 +54,8 @@ Downstream results not formalized (depend on refuted Proposition 1, Eq. (14), Th
 ## Formalization Notes
 
 All citations refer to `Afser2020.tex` (`arXiv:2108.12607v1`).
+
+Downstream results not formalized (depend on refuted Proposition 1, Eq. (14), Theorem 1, Proposition 3, Eq. (23), or Theorem 2): None — every remaining compiled claim in `arXiv:2108.12607v1`, including **Corollary 1** (Eq. (18)) and **Corollary 2** (Eq. (26)), is mathematically sound and is proved unconditionally in `ClassificationBounds.lean` and `LargeAlphabet.lean` without relying on the refuted empirical-constant bounds (conditional wrappers `(hFalse : ...) -> MainThm` are completely absent).
 
 ### 1. Empirical-Constant Intermediate Bounds in Section III-A (Refuted)
 

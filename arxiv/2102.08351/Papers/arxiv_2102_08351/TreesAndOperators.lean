@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jongeun Kim, Sven Leyffer, Prasanna
    Balaprakash, "Learning Symbolic Expressions: Mixed-Integer Formulations, Cuts, and
-   Heuristics", arXiv:2102.08351 (v1), https://arxiv.org/abs/2102.08351. Original paper
+   Heuristics", arXiv:2102.08351 (v2), https://arxiv.org/abs/2102.08351. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Linarith
 # Expression Trees, Operators, and Heap-Indexed Full Binary Trees
 
 Foundational data structures and evaluation semantics for mixed-integer nonlinear programming
-(MINLP) formulations of symbolic regression (`arXiv:2102.08351v1`, Sections 1.1, 2.2, 2.3, and 3.1):
+(MINLP) formulations of symbolic regression (`arXiv:2102.08351v2`, Sections 1.1, 2.2, 2.3, and 3.1):
 
 - **Operators and operands (`ExprOp`)**: binary arithmetic operators `+`, `-`, `*`, `/`, unary
   operators `sqrt`, `exp`, `log`, `sq`, and leaf operands `var j` ($j \in \mathrm{Fin}\,d$) and

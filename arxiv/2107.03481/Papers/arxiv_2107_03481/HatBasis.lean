@@ -28,7 +28,7 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Interval
 Equivalence between `1`-indexed finite-element grid indices and `ZMod n`, `1`-periodic `P₁`
 hat basis functions `ψ_k` and piecewise derivatives `ψ'_k` on `Ω = (0, 1)`, periodic Sobolev
 elements `hatMode` in `H¹_per(0, 1)`, and grid-shift identities modulo `n` from
-Black–Schulze–Unger (`arXiv:2107.03481v1`). All results use standard Lean axioms.
+Black–Schulze–Unger (`arXiv:2107.03481v2`). All results use standard Lean axioms.
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ Black–Schulze–Unger (`arXiv:2107.03481v1`). All results use standard Lean ax
 
 ## Source correspondence
 
-- Compiled source `BlaSU21c.tex` (`arXiv:2107.03481v1`): Appendix A (`sec:shiftedInnerProducts`,
+- Compiled source `BlaSU21c.tex` (`arXiv:2107.03481v2`): Appendix A (`sec:shiftedInnerProducts`,
   L1083–1119 and L1134–1139).
 
 ## Formalization notes

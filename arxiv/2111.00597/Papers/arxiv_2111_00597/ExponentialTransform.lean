@@ -22,8 +22,8 @@ Formalizes the Section 4.1 exponential time-scaling equivalence `(P_e) ↔ (\hat
 a weakly coercive (Gårding, `δ ≥ 0`) continuous parabolic optimal control problem into a strictly
 coercive (`a_δ`, `δ = 0`) time-weighted problem, the affine decomposition of the transformed
 desired state, and general Gårding uniqueness of continuous state solutions, adjoint solutions,
-and optimality triples from Dietze and Grepl (`arXiv:2111.00597`, `2021-10-31`, `rb_mpc_arxiv.tex`).
-All proofs rely only on standard Lean axioms.
+and optimality triples from Dietze and Grepl (`arXiv:2111.00597v2`, updated `2022-10-25`,
+`rb_mpc_arxiv.tex`). All proofs rely only on standard Lean axioms.
 
 ## Main declarations
 
@@ -52,9 +52,9 @@ All proofs rely only on standard Lean axioms.
 ## Source correspondence
 
 - `rb_mpc_arxiv.tex`:
-  - Section 1.3 (`214`, `eq:OCPSystem`): `eq_of_isContStateSolution`,
+  - Section 1.3 (`266`, `eq:OCPSystem`): `eq_of_isContStateSolution`,
     `eq_of_isContAdjointSolution`, `eq_of_isContOptimalityTriple`.
-  - Section 4.1 (`962–1065`, `eq:Garding_inequality`, `eq:TransformedOCP`,
+  - Section 4.1 (`1059–1205`, `eq:Garding_inequality`, `eq:TransformedOCP`,
     `eq:Affine_DesiredStateTrafo`, `eq:TransformedOCPSystem`): `expScaleFun`, `expScaleLp`,
     `expScaleControl`, `shiftedForm`, `isCoercive_shiftedForm`, `shiftedProblem`,
     `expScaleFun_affineDesiredState`, `expScaleEvolution`, `toContinuousMap_expScaleEvolution`,

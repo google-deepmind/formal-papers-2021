@@ -539,23 +539,24 @@ private lemma coordDeriv_blockSkew4 {f g : E4 → ℝ} {x : E4} (i j m : Fin 4) 
 
 /-! ### 2. Erratum 1: Missing Leibniz term in the six-term deformed Dorfman pairing -/
 
-private def flatMap4Id :
+private def flatMap4Const (M : Matrix (Fin 4) (Fin 4) ℝ) :
     Cₛ^∞⟮I4; E4, (TangentSpace I4 : E4 → Type _)⟯ →ₗ[C^∞⟮I4, E4; ℝ⟯] SmoothForm I4 E4 ℝ 1 where
   toFun X := coordOneForm4
-    (fun i y ↦ EuclideanSpace.proj (𝕜 := ℝ) i (NormedSpace.fromTangentSpace (𝕜 := ℝ) y (X y)))
-    fun i ↦ by
-      rw [show (fun y : E4 ↦ EuclideanSpace.proj (𝕜 := ℝ) i
+    (fun i y ↦ ∑ j : Fin 4, M i j *
+      EuclideanSpace.proj (𝕜 := ℝ) j (NormedSpace.fromTangentSpace (𝕜 := ℝ) y (X y)))
+    fun i ↦ ContDiff.sum fun j _ ↦ contDiff_const.mul <| by
+      rw [show (fun y : E4 ↦ EuclideanSpace.proj (𝕜 := ℝ) j
           (NormedSpace.fromTangentSpace (𝕜 := ℝ) y (X y))) =
-          fun y ↦ EuclideanSpace.proj (𝕜 := ℝ) i (X y : E4) from
+          fun y ↦ EuclideanSpace.proj (𝕜 := ℝ) j (X y : E4) from
         funext fun y ↦ by simp [NormedSpace.fromTangentSpace_apply]]
-      exact (EuclideanSpace.proj (𝕜 := ℝ) i).contDiff.comp
+      exact (EuclideanSpace.proj (𝕜 := ℝ) j).contDiff.comp
         ((contMDiff_vectorSpace_iff_contDiff (n := ∞)).1 X.contMDiff)
   map_add' X Y := by
     ext y v; rw [show v = ![v 0] from funext fun r ↦ by fin_cases r; rfl]
     change (coordOneForm4 _ _).1 y ![v 0] =
       (coordOneForm4 _ _).1 y ![v 0] + (coordOneForm4 _ _).1 y ![v 0]
     simp only [coordOneForm4_apply_vec, ContMDiffSection.coe_add, _root_.Pi.add_apply, map_add,
-      add_mul, Finset.sum_add_distrib]
+      mul_add, Finset.sum_add_distrib, add_mul]
   map_smul' f X := by
     ext y v; rw [show v = ![v 0] from funext fun r ↦ by fin_cases r; rfl, RingHom.id_apply]
     conv_rhs =>
@@ -564,11 +565,12 @@ private def flatMap4Id :
         smul_eq_mul, SmoothForm.degreeOneEquiv_apply_apply_vec]
     rw [coordOneForm4_apply_vec, coordOneForm4_apply_vec, Finset.mul_sum]
     refine Finset.sum_congr rfl fun i _ ↦ ?_
-    rw [ContMDiffSection.smul_apply, map_smul, map_smul, smul_eq_mul]; ring
+    simp_rw [ContMDiffSection.smul_apply, map_smul, smul_eq_mul, Finset.sum_mul, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j _ ↦ by ring
 
 /-- Counterexample on `EuclideanSpace ℝ (Fin 4)` demonstrating that the printed sixth term
 `∑ i, ρ(V)^i * (ρ(W) · (σ - (g - B) X)_i)` differs strictly from the true sixth term
-`ρ(W) · ⟨σ - (g - B) X, ρ(V)⟩` when `ρ(V)` is non-constant along `ρ(W)`. -/
+`ρ(W) · ⟨σ - (g - B) X, ρ(V)⟩` when `ρ(V)` is non-constant along `ρ(W)`, with invertible `B`. -/
 theorem erratum_eq3_3_counterexample :
     ∃ (g B : EuclideanSpace ℝ (Fin 4) → Matrix (Fin 4) (Fin 4) ℝ)
       (β : Cₛ^∞⟮𝓘(ℝ, EuclideanSpace ℝ (Fin 4)); EuclideanSpace ℝ (Fin 4),
@@ -584,7 +586,7 @@ theorem erratum_eq3_3_counterexample :
             EuclideanSpace ℝ (Fin 4) → Type _)⟯)
       (U V W : GeneralizedTangentSection 𝓘(ℝ, EuclideanSpace ℝ (Fin 4))
         (EuclideanSpace ℝ (Fin 4))),
-      (∀ y, (g y).PosDef ∧ (B y)ᵀ = -B y) ∧
+      (∀ y, (g y).PosDef ∧ (B y)ᵀ = -B y ∧ IsUnit (B y).det) ∧
       (∀ X y (v : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 4)) y),
         (β X).1 y ![v] =
           ∑ i : Fin 4, ∑ j : Fin 4, (g y - B y) i j *
@@ -618,8 +620,11 @@ theorem erratum_eq3_3_counterexample :
         ∑ i : Fin 4, ρV_coord 0 i *
           ∑ m : Fin 4, ρW_coord 0 m * coordDeriv m (fun y ↦ σtilde_coord y i) 0
        trueSixth = 1 ∧ printedSixth = 0 ∧ trueSixth ≠ printedSixth) := by
-  let ρ := deformedAnchor4 (fun _ ↦ (1 : Matrix (Fin 4) (Fin 4) ℝ))
-    (fun _ ↦ (0 : Matrix (Fin 4) (Fin 4) ℝ)) (fun _ _ ↦ contDiff_const) (fun _ _ ↦ contDiff_const)
+  let Ginv1 : Matrix (Fin 4) (Fin 4) ℝ := blockRot4 (2⁻¹) 0 (2⁻¹) 0
+  let Pi1 : Matrix (Fin 4) (Fin 4) ℝ := blockSkew4 (-(2⁻¹)) (-(2⁻¹))
+  let β := flatMap4Const (1 - blockSkew4 1 1)
+  let ρ := deformedAnchor4 (fun _ ↦ Ginv1) (fun _ ↦ Pi1)
+    (fun _ _ ↦ contDiff_const) (fun _ _ ↦ contDiff_const)
   let hV_cd : ∀ i : Fin 4, ContDiff ℝ ∞ (fun y : E4 ↦ if i = 0 then y 1 else 0) := fun i ↦ by
     by_cases hi : i = 0 <;> simp [hi, contDiff_coord4 1, contDiff_const]
   let U : GeneralizedTangentSection I4 E4 := (0, coordBasisOneForm 0)
@@ -627,21 +632,25 @@ theorem erratum_eq3_3_counterexample :
     (coordVecField4 (fun i y ↦ if i = 0 then y 1 else 0) hV_cd, 0)
   let W : GeneralizedTangentSection I4 E4 :=
     (coordVecField4 (fun i _ ↦ if i = 1 then (1 : ℝ) else 0) (fun _ ↦ contDiff_const), 0)
-  refine ⟨fun _ ↦ 1, fun _ ↦ 0, flatMap4Id, ρ, U, V, W,
-    fun _ ↦ ⟨Matrix.PosDef.one, by simp⟩, ?_, ?_, ?_⟩
-  · intro X y v; change (flatMap4Id X).1 y ![v] = _
-    rw [flatMap4Id, LinearMap.coe_mk, AddHom.coe_mk, coordOneForm4_apply_vec]
-    refine Finset.sum_congr rfl fun i _ ↦ ?_
-    simp [Matrix.one_apply]
-  · intro S y m; rw [deformedAnchor4_proj]
-    simp only [coordAnchorVec4, cotangentAnchorVec_apply, secToCoord4, add_zero, inv_one]
+  refine ⟨fun _ ↦ 1, fun _ ↦ blockSkew4 1 1, β, ρ, U, V, W,
+    fun _ ↦ ⟨Matrix.PosDef.one, blockSkew4_skew 1 1,
+      blockSkew4_isUnit_det one_ne_zero one_ne_zero⟩, ?_, ?_, ?_⟩
+  · intro X y v; change (flatMap4Const (1 - blockSkew4 1 1) X).1 y ![v] = _
+    rw [flatMap4Const, LinearMap.coe_mk, AddHom.coe_mk, coordOneForm4_apply_vec]
+    simp_rw [Finset.sum_mul]; rfl
+  · have hinv1 : (1 + blockSkew4 1 1)⁻¹ = Ginv1 + Pi1 := by
+      apply Matrix.inv_eq_right_inv; dsimp only [Ginv1, Pi1]
+      rw [blockRot4_one, blockSkew4, blockSkew4, blockRot4_add, blockRot4_add, blockRot4_mul]
+      congr 1 <;> norm_num
+    intro S y m; rw [deformedAnchor4_proj, hinv1]
+    simp only [coordAnchorVec4, cotangentAnchorVec_apply, secToCoord4]
     exact congrArg (_ + ·) (Finset.sum_congr rfl fun k _ ↦ mul_comm _ _)
   · dsimp only
-    have hσtilde : U.2 - flatMap4Id U.1 = coordBasisOneForm 0 := by
-      change coordBasisOneForm 0 - flatMap4Id 0 = coordBasisOneForm 0; rw [map_zero, sub_zero]
+    have hσtilde : U.2 - β U.1 = coordBasisOneForm 0 := by
+      change coordBasisOneForm 0 - β 0 = coordBasisOneForm 0; rw [map_zero, sub_zero]
     have hV0 (y : E4) : secToCoord4 V y (Sum.inl 0) = y 1 :=
       coordVecField4_proj (fun i y ↦ if i = 0 then y 1 else 0) hV_cd y 0
-    have heval : SmoothForm.evalVectorField (U.2 - flatMap4Id U.1) (ρ V) =
+    have heval : SmoothForm.evalVectorField (U.2 - β U.1) (ρ V) =
         coordFunc4 (fun y ↦ y 1) (contDiff_coord4 1) := by
       ext y; rw [hσtilde, SmoothForm.evalVectorField_apply,
         SmoothForm.degreeOneEquiv_apply_apply_vec, coordBasisOneForm_apply, Matrix.cons_val_zero,
@@ -650,13 +659,12 @@ theorem erratum_eq3_3_counterexample :
         simpa [secToCoord4, NormedSpace.fromTangentSpace_apply] using hV0 y
       simp [coordAnchorVec4, cotangentAnchorVec_apply, secToCoord4, V, coordFunc4, hV0']
     have htrue : vectorFieldDerivation (ρ W)
-        (SmoothForm.evalVectorField (U.2 - flatMap4Id U.1) (ρ V)) 0 = 1 := by
+        (SmoothForm.evalVectorField (U.2 - β U.1) (ρ V)) 0 = 1 := by
       rw [heval, ← anchorDeriv_apply ρ W _, anchorDeriv_deformedAnchor4]
       have hWm (m : Fin 4) : secToCoord4 W 0 (Sum.inl m) = if m = 1 then 1 else 0 :=
         coordVecField4_proj (fun i _ ↦ if i = 1 then (1 : ℝ) else 0) (fun _ ↦ contDiff_const) 0 m
-      have hW_anchor (m : Fin 4) : coordAnchorVec4 (fun _ ↦ (1 : Matrix (Fin 4) (Fin 4) ℝ))
-          (fun _ ↦ (0 : Matrix (Fin 4) (Fin 4) ℝ)) (secToCoord4 W) 0 m =
-          if m = 1 then 1 else 0 := by
+      have hW_anchor (m : Fin 4) : coordAnchorVec4 (fun _ ↦ Ginv1) (fun _ ↦ Pi1)
+          (secToCoord4 W) 0 m = if m = 1 then 1 else 0 := by
         have hWm' : ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (0 : E4)) (W.1 0)).ofLp m =
             if m = 1 then 1 else 0 := by
           simpa [secToCoord4, NormedSpace.fromTangentSpace_apply] using hWm m
@@ -670,17 +678,17 @@ theorem erratum_eq3_3_counterexample :
             (ρ V 0)) *
           ∑ m : Fin 4, EuclideanSpace.proj (𝕜 := ℝ) m (NormedSpace.fromTangentSpace (𝕜 := ℝ) 0
             (ρ W 0)) *
-            coordDeriv m (fun y ↦ (U.2 - flatMap4Id U.1).1 y
+            coordDeriv m (fun y ↦ (U.2 - β U.1).1 y
               ![(NormedSpace.fromTangentSpace (𝕜 := ℝ) y).symm
                 (EuclideanSpace.single (𝕜 := ℝ) i (1 : ℝ))]) 0) = 0 := by
       have hc (i m : Fin 4) :
-          coordDeriv m (fun y : E4 ↦ (U.2 - flatMap4Id U.1).1 y ![eVec4 i y]) 0 = 0 := by
-        have hconst : (fun y : E4 ↦ (U.2 - flatMap4Id U.1).1 y ![eVec4 i y]) =
+          coordDeriv m (fun y : E4 ↦ (U.2 - β U.1).1 y ![eVec4 i y]) 0 = 0 := by
+        have hconst : (fun y : E4 ↦ (U.2 - β U.1).1 y ![eVec4 i y]) =
             fun _ ↦ if (0 : Fin 4) = i then (1 : ℝ) else 0 := funext fun y ↦ by
           rw [hσtilde, coordBasisOneForm_apply, Matrix.cons_val_zero, fromTangentSpace_eVec4]
           change (EuclideanSpace.single (𝕜 := ℝ) i (1 : ℝ)) 0 = _; simp [PiLp.single_apply]
         rw [hconst, coordDeriv_const]
-      simp_rw [show ∀ i m : Fin 4, coordDeriv m (fun y : E4 ↦ (U.2 - flatMap4Id U.1).1 y
+      simp_rw [show ∀ i m : Fin 4, coordDeriv m (fun y : E4 ↦ (U.2 - β U.1).1 y
           ![(NormedSpace.fromTangentSpace (𝕜 := ℝ) y).symm
             (EuclideanSpace.single (𝕜 := ℝ) i (1 : ℝ))]) 0 = 0 from hc]; simp
     exact ⟨htrue, hprinted, by linarith⟩
@@ -1126,21 +1134,23 @@ theorem erratum_eq5_5_printed_action_differs :
 /-! ### 5. Erratum 4: Half-density `∂_l w`, anchor divergence, and uncontracted `D̃_G Π` -/
 
 /-- Counterexample on `EuclideanSpace ℝ (Fin 4)` demonstrating that the half-density transport
-identity requires the `+ √(det G⁻¹) (G⁻¹ + Π)^{jl} ∂_l w` term when `w` is non-constant. -/
+identity requires the `+ √(det G⁻¹) (G⁻¹ + Π)^{jl} ∂_l w` term when `w` is non-constant, with
+globally invertible skew `Π`. -/
 theorem erratum_line691_nonconstant_w_counterexample :
     ∃ (Ginv Pi : EuclideanSpace ℝ (Fin 4) → Matrix (Fin 4) (Fin 4) ℝ)
       (w : EuclideanSpace ℝ (Fin 4) → ℝ),
       ContDiff ℝ ∞ w ∧
-      (∀ y, (Ginv y).PosDef ∧ (Pi y)ᵀ = -Pi y) ∧
+      (∀ y, (Ginv y).PosDef ∧ (Pi y)ᵀ = -Pi y ∧ IsUnit (Pi y).det) ∧
       (∑ l : Fin 4, (Ginv 0 + Pi 0) 0 l *
         coordDeriv l (fun y ↦ Real.sqrt (Ginv y).det * w y) 0) = 1 ∧
       Real.sqrt (Ginv 0).det * (∑ k : Fin 4, contravariantSymConn Ginv Pi 0 k 0 k) * w 0 = 0 ∧
       (∑ l : Fin 4, (Ginv 0 + Pi 0) 0 l *
         coordDeriv l (fun y ↦ Real.sqrt (Ginv y).det * w y) 0) ≠
         Real.sqrt (Ginv 0).det * (∑ k : Fin 4, contravariantSymConn Ginv Pi 0 k 0 k) * w 0 := by
-  refine ⟨fun _ ↦ 1, fun _ ↦ 0, fun y ↦ y 0, contDiff_coord4 0,
-    fun _ ↦ ⟨Matrix.PosDef.one, by simp⟩,
-    by simp [coordDeriv_coord], by simp, by simp [coordDeriv_coord]⟩
+  refine ⟨fun _ ↦ 1, fun _ ↦ blockSkew4 1 1, fun y ↦ y 0, contDiff_coord4 0,
+    fun _ ↦ ⟨Matrix.PosDef.one, blockSkew4_skew 1 1, blockSkew4_isUnit_det one_ne_zero one_ne_zero⟩,
+    by simp [coordDeriv_coord, blockSkew4, blockRot4], by simp,
+    by simp [coordDeriv_coord, blockSkew4, blockRot4]⟩
 
 private def pi4Div (y : E4) : Matrix (Fin 4) (Fin 4) ℝ := blockSkew4 (1 + y 1) 1
 private lemma pi4Div_skew (y : E4) : (pi4Div y)ᵀ = -pi4Div y := blockSkew4_skew _ _

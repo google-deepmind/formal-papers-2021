@@ -1,5 +1,7 @@
 # On the Difference Between Proximity and Other Distance Parameters in Triangle-Free Graphs and $C_4$-Free Graphs
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Peter Dankelmann** and **Sonwabile Mafunda**, *"On the difference between proximity and other distance parameters in triangle-free graphs and $C_4$-free graphs"* (`arXiv:2106.02500v1`).
 
 ## Formalization Notes

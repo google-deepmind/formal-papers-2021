@@ -24,7 +24,7 @@ Constructs the continuous mean-zero subspace `ZeroMeanC2` on `C(UnitAddTorus (Fi
 the bounded projection `projZeroMean`, the smooth kernel evaluation family `periodKernelCLM`,
 and the smooth period operator family `periodZeroMeanOp` with its uniform-in-`(N, τ)` Doeblin
 contraction bound `‖periodZeroMeanOp v hσ hN τ‖ ≤ 1 - δ`, supporting Section 4.3
-(`sec:ConvergenceDiscreteProblem`, Theorem 4.2 `thm:disc-to-cont`) of
+(`sec:ConvergenceDiscreteProblem`, Theorem 4.6 `thm:disc-to-cont`) of
 `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`).
 
 ## Main declarations
@@ -36,11 +36,14 @@ contraction bound `‖periodZeroMeanOp v hσ hN τ‖ ≤ 1 - δ`, supporting Se
   `Papers.«arxiv-2106.00953».contDiff_periodZeroMeanOp`,
   `Papers.«arxiv-2106.00953».norm_periodZeroMeanOp_le_uniform`
 
-## Source correspondence & errata
+## Source correspondence
 
 * Banach operator framework for `(I - I_{τ,1+τ})⁻¹` in Section 4.3 (`thm:disc-to-cont`) of
   `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`).
-* Errata: None.
+
+## Formalization notes
+
+None.
 -/
 
 public section

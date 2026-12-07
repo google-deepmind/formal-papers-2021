@@ -1,10 +1,12 @@
 # Analyticity of $\mathrm{WLUD}^\infty$ Functions of One and Several Variables in a Complete Non-Archimedean Valued Field
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 ### 1. Nondegeneracy Hypothesis in One-Variable Taylor's Theorem with Remainder
 
-- **Source location**: Section 2, Taylor's Theorem with Remainder (``, lines 191–200 of `main.tex`, `arXiv:2108.12933v1`).
+- **Source location**: Section 2, Taylor's Theorem with Remainder (``, lines 191–200 of `main.tex`, `arXiv:2108.12933v2`).
 - **Note**: The compiled statement reads:
   > Let $A \subseteq \mathcal{N}$ be open, let $k \in \mathbb{N}$ be given, and let $f : A \to \mathcal{N}$ be $\mathrm{WLUD}^{k+2}$ on $A$. Assume further that $f^{(j)}$ is $\mathrm{WLUD}^2$ on $A$ for $0 \le j \le k$. Then, for every $x \in A$, there exists a neighborhood $U$ of $x$ in $A$ such that, for any $y \in U$, there exists $c \in [\min(y, x), \max(y, x)]$ such that
   > $$f(y) = \sum_{j=0}^k \frac{f^{(j)}(x)}{j!}(y - x)^j + \frac{f^{(k+1)}(c)}{(k+1)!}(y - x)^{k+1}.$$
@@ -20,14 +22,14 @@
 - **Title**: *On the analyticity of WLUD$^\infty$ functions of one variable and WLUD$^\infty$ functions of several variables in a complete non-Archimedean valued field*
 - **Author(s)**: Khodr Shamseddine
 - **Copyright**: Copyright © 2021 Khodr Shamseddine (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.12933 (`arXiv:2108.12933v1`); arXiv math.FA (2021)
+- **Source**: https://arxiv.org/abs/2108.12933 (`arXiv:2108.12933v2`); arXiv math.FA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview and Scope
 
-This Lean 4 formalization covers the mathematical definitions, lemmas, and theorems of Khodr Shamseddine's paper `arXiv:2108.12933v1` over a complete real-closed non-Archimedean ordered field extension $\mathcal{N}$ of $\mathbb{R}$ whose Hahn skeleton group $S_{\mathcal{N}}$ is Archimedean, proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). All project declarations are isolated inside `namespace Papers.arxiv_2108_12933`.
+This Lean 4 formalization covers the mathematical definitions, lemmas, and theorems of Khodr Shamseddine's paper `arXiv:2108.12933v2` over a complete real-closed non-Archimedean ordered field extension $\mathcal{N}$ of $\mathbb{R}$ whose Hahn skeleton group $S_{\mathcal{N}}$ is Archimedean, proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). All project declarations are isolated inside `namespace Papers.arxiv_2108_12933`.
 
 Specifically, the formalization includes:
 - **Section 1 (Hahn Valuation, Ultrametric Topology, and Canonical Real-Closed Hahn Fields)**: the skeleton group $(S_{\mathcal{N}}, +, <)$, the Archimedean Hahn valuation $\lambda : \mathcal{N} \to \mathbb{R} \cup \{\infty\}$, the ultrametric $\Lambda(x, y) = \exp(-\lambda(x - y))$ and its equivalence with the order topology, ultrametric series convergence and triangular double-sum interchange, the canonical real-closed Hahn series field $\mathbb{R}\llbracket \mathbb{Q} \rrbracket$ (`Lex (HahnSeries ℚ ℝ)`), and the Levi-Civita subfield $\mathcal{R}$.

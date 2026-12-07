@@ -32,7 +32,7 @@ import TauCeti.MeasureTheory.Function.Lp.Norm
 Partial Fréchet differentiability of the transport cost functional `J` with respect to
 coefficients, paths, and modes, sufficiency of uniform operator-norm boundedness, verification for
 the periodic shift operator, and chain-rule differentiation for parameterized and polynomial paths
-from Section 3 of Black–Schulze–Unger (`arXiv:2107.03481v1`), proved under standard Lean axioms.
+from Section 3 of Black–Schulze–Unger (`arXiv:2107.03481v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -52,7 +52,7 @@ from Section 3 of Black–Schulze–Unger (`arXiv:2107.03481v1`), proved under s
 
 ## Source correspondence
 
-- Compiled source `BlaSU21c.tex` (`arXiv:2107.03481v1`): Section 3 (`sec:mainResults`, L456–576),
+- Compiled source `BlaSU21c.tex` (`arXiv:2107.03481v2`): Section 3 (`sec:mainResults`, L456–576),
   `thm:gradient`, equations `eqn:transformation:L2Linfty`, `eqn:frechet:coeff`,
   `eqn:frechet:path`, `eqn:frechet:mode`, Remark on uniform operator-norm boundedness (L549–555),
   and Remark `rem:pathParameterization` (L573–576).

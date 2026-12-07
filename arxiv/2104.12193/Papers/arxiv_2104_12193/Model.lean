@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dmitry Yampolsky, N. L. Harshman, Vanja
    Dunjko, Zaijong Hwang, Maxim Olshanii, "Quantum Chirikov criterion: Two particles in a box as
-   a toy model for a quantum gas", arXiv:2104.12193 (v1), https://arxiv.org/abs/2104.12193, DOI:
+   a toy model for a quantum gas", arXiv:2104.12193 (v4), https://arxiv.org/abs/2104.12193, DOI:
    https://doi.org/10.21468/SciPostPhys.12.1.035. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -22,7 +22,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 # Two-Particle Hard-Core Box Model and Resonant Canonical Transformation
 
 This module formalizes the physical set-up and resonant canonical transformation of Yampolsky,
-Harshman, Dunjko, Hwang, and Olshanii (`arXiv:2104.12193v1`), Sections 2–3 and Appendix A.1.
+Harshman, Dunjko, Hwang, and Olshanii (`arXiv:2104.12193v4`), Sections 2–3 and Appendix A.1.
 
 ## Main declarations
 

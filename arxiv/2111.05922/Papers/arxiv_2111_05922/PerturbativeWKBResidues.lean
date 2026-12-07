@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Syo Kamata, Tatsuhiro Misumi, Naohisa
    Sueishi, Mithat Ünsal, "Exact-WKB analysis for SUSY and quantum deformed potentials: Quantum
-   mechanics with Grassmann fields and Wess-Zumino terms", arXiv:2111.05922 (v1),
+   mechanics with Grassmann fields and Wess-Zumino terms", arXiv:2111.05922 (v4),
    https://arxiv.org/abs/2111.05922, DOI: https://doi.org/10.1103/PhysRevD.107.045019. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -22,7 +22,7 @@ import Mathlib.Tactic.FinCases
 import TauCeti.RingTheory.LaurentSeries.Derivative
 
 /-!
-# Perturbative WKB Cycle Residue Derivations from `ODE.wkbOdd` (arXiv:2111.05922v1)
+# Perturbative WKB Cycle Residue Derivations from `ODE.wkbOdd` (arXiv:2111.05922v4)
 
 Formal derivation of the perturbative WKB cycle coefficients $\bar{F}_0(E), \dots, \bar{F}_4(E)$
 for the quantum-deformed double-well and triple-well (outer and inner) potentials directly from
@@ -43,7 +43,7 @@ standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source correspondence
 
-* `SUSYexactWKB.tex` (`arXiv:2111.05922v1`, §V.A, §V.C).
+* `SUSYexactWKB.tex` (`arXiv:2111.05922v4`, §V.A, §V.C).
 
 ## Formalization Notes
 

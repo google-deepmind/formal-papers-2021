@@ -1,5 +1,7 @@
 # On the Power of Standard Information for Tractability for $L_2$-Approximation in the Average Case Setting
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Wanting Lu and Heping Wang**, *"On the power of standard information for tractability for $L_2$-approximation in the average case setting"*, `arXiv:2101.05200v1` (*Journal of Complexity* 70 (2022), 101618).
 
 ## Formalization Notes

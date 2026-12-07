@@ -25,7 +25,7 @@ import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 # Abstract Log-Concave Interpolation and Algebraic Specializations
 
 Subsection 9.1 of Farkas, Nagy, and Révész, *A homeomorphism theorem for sums of translates*
-(`arXiv:2112.11029v1`) under standard Lean axioms, building on `InterpolationFactors.lean`.
+(`arXiv:2112.11029v3`) under standard Lean axioms, building on `InterpolationFactors.lean`.
 
 ## Main declarations
 
@@ -49,7 +49,7 @@ Subsection 9.1 of Farkas, Nagy, and Révész, *A homeomorphism theorem for sums 
 
 ## Formalization Notes
 
-* In `arXiv:2112.11029v1`, Theorem 9.2 (`thm:abstint`) omits `Filter.Tendsto (L i) (𝓝[>] 0) (𝓝 0)`
+* In `arXiv:2112.11029v3`, Theorem 9.2 (`thm:abstint`) omits `Filter.Tendsto (L i) (𝓝[>] 0) (𝓝 0)`
   and requires `η (Fin.last n) - η 0 < 1 ∨ ∀ i, 0 < L i 1`; Theorem 9.6 (`thm:abstint2`) omits
   right-continuity at `0` and strict log-concavity on `(0, 1)`.
 -/
@@ -62,7 +62,7 @@ open Set Filter Topology MeasureTheory
 
 /-! ### Theorem 9.2 (`thm:abstint`): Counterexamples and repaired interpolation theorem -/
 
-/-- Erratum counterexample for `arXiv:2112.11029v1`, Theorem 9.2 (`thm:abstint`):
+/-- Erratum counterexample for `arXiv:2112.11029v3`, Theorem 9.2 (`thm:abstint`):
 `L(t) = if t ≤ 0 then 0 else exp t` is a log-concave factor vanishing at `0` with
 `d/dt log (L(t)/L(1 - t)) = 2 > 0` on `(0, 1)`, yet for `n = 1`, `η = ![0, 1]`, `α = ![1, 100]`
 there are no `C > 0` and `y ∈ (0, 1)` matching `α`. -/
@@ -116,7 +116,7 @@ theorem abstint_counterexample_discontinuous_at_zero :
     congr 1; ring
   linarith [Real.exp_lt_exp.mpr (by linarith [hy0.1] : 1 - 2 * y 0 < 1), Real.exp_one_lt_three]
 
-/-- Second erratum counterexample for `arXiv:2112.11029v1`, Theorem 9.2 (`thm:abstint`):
+/-- Second erratum counterexample for `arXiv:2112.11029v3`, Theorem 9.2 (`thm:abstint`):
 even when `L` is strictly log-concave, continuous at `0` with `L 0 = 0`, and satisfies
 `(log (L(t) / L(1 - t)))' = 4 > 0` on `(0, 1)`, if `L 1 = 0` and `η = ![0, 1]` (`η_n - η_0 = 1`),
 `L(t) = t * (1 - t) * exp (2 * t)` on `[0, 1]` gives `G(1)/G(0) = exp (2 - 4 y_1) < exp 2 < 100`,
@@ -749,7 +749,7 @@ theorem abstract_logConcave_interpolation_periodic {n : ℕ}
     (periodicDiffFunHomeomorph hK hSC hPM0 hJ hJ_end)
     (periodicDiffFunHomeomorph_apply hK hSC hPM0 hJ hJ_end) hα
 
-/-- Erratum counterexample for `arXiv:2112.11029v1`, Theorem 9.6 (`thm:abstint2`):
+/-- Erratum counterexample for `arXiv:2112.11029v3`, Theorem 9.6 (`thm:abstint2`):
 `L(t) = min (3 * t) 1` on `[0, 1]` (extended by `0`) is a log-concave factor with `L 0 = 0`,
 `L(t) → 0` as `t ↓ 0`, and `d/dt log (L(t)/L(1 - t)) ≥ 0` a.e. on `(0, 1)` (though not strictly
 log-concave), yet for `n = 1`, `η = ![1/8, 7/8]`, and `α = ![1, 1]`, every `y₀ ∈ (11/24, 13/24)`

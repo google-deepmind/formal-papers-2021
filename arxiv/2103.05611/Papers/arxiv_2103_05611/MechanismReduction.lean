@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Amine Allouah, Achraf Bahamou, and Omar Besbes, "Optimal Pricing with a Single Point",
-arXiv:2103.05611 (v1), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
+arXiv:2103.05611 (v2), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
 statements and proofs translated and formalized in Lean 4; no endorsement by the original authors
@@ -15,49 +15,53 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 # Mechanism Truncation, Discretization, and Interval-Uncertainty Reduction
 
 This module formalizes the finite-support mechanism approximation machinery from Section 5.1,
-Section 6, and Appendix D (`lem:bsupport`, `lem:epsupport`, `thm:mechanismreduction`,
+Section 6, and Appendices E–F (`lem:bsupport`, `lem:epsupport`, `thm:mechanismreduction`,
 `thm:LB_1D_uncertainty_1`, and `thm:mechanismreduction_uncertainty_1`) of Amine Allouah,
-Achraf Bahamou, and Omar Besbes, *Optimal Pricing with a Single Point* (`arXiv:2103.05611v1`).
+Achraf Bahamou, and Omar Besbes, *Optimal Pricing with a Single Point* (`arXiv:2103.05611v2`).
 
 ## Main definitions
 
-* `Papers.«arxiv-2103.05611».discreteMech`, `Papers.«arxiv-2103.05611».mechSetOn`: discrete
+* `Papers.arxiv_2103_05611.discreteMech`, `Papers.arxiv_2103_05611.mechSetOn`: discrete
   pricing mechanisms supported on a finite price grid $a : \mathrm{Fin}\ n \to \mathbb{R}$ and the
   corresponding mechanism subclass $\mathcal{P}_{\mathbb{A}}$.
-* `Papers.«arxiv-2103.05611».truncateMech`, `Papers.«arxiv-2103.05611».shiftMassMech`,
-  `Papers.«arxiv-2103.05611».liftBelowMech`: truncation $\Psi_b$ at an upper cap $b$, local mass
+* `Papers.arxiv_2103_05611.truncateMech`, `Papers.arxiv_2103_05611.shiftMassMech`,
+  `Papers.arxiv_2103_05611.liftBelowMech`: truncation $\Psi_b$ at an upper cap $b$, local mass
   shift $\Psi_{\varepsilon, v}$ from $(v - \varepsilon, v]$ to $v - \varepsilon$, and upward
   floor shift onto $[a_0, \infty)$.
-* `Papers.«arxiv-2103.05611».gridMesh`, `Papers.«arxiv-2103.05611».discretizeToGrid`: mesh width
+* `Papers.arxiv_2103_05611.gridMesh`, `Papers.arxiv_2103_05611.discretizeToGrid`: mesh width
   $\Delta(\mathbb{A}) = \max_i (a_{i+1} - a_i)$ and canonical grid discretization.
-* `Papers.«arxiv-2103.05611».reducedDistSetInterval`: interval-uncertainty extremal distribution
+* `Papers.arxiv_2103_05611.reducedDistSetInterval`: interval-uncertainty extremal distribution
   family $\mathcal{S}_{\alpha, w, q_l, q_h}$.
 
 ## Main results
 
-* `Papers.«arxiv-2103.05611».competitiveRatio_truncateMech_ge`: repaired truncation bound
-  (`lem:bsupport`), fixing the missing square typo and $b / w$ scaling.
-* `Papers.«arxiv-2103.05611».competitiveRatio_shiftMassMech_ge`: local mass-shift bound
-  (`lem:epsupport`).
-* `Papers.«arxiv-2103.05611».exists_discreteMech_worstCaseRatio_ge`: repaired discretization
-  reduction (`thm:mechanismreduction`) for $0 < a_0 \le \underline{r}_\alpha(w, q)$ and
-  $w \le a_N$.
-* `Papers.«arxiv-2103.05611».maximinRatio_alphaRegularDistSet_Icc_eq_reduced`: interval
-  uncertainty reduction (`thm:LB_1D_uncertainty_1`) and epigraph integral characterization.
-* `Papers.«arxiv-2103.05611».exists_discreteMech_worstCaseRatio_Icc_ge`: repaired discretization
-  reduction under interval uncertainty (`thm:mechanismreduction_uncertainty_1`).
+* `Papers.arxiv_2103_05611.competitiveRatio_truncateMech_ge`: truncation bound (`lem:bsupport`,
+  `Main_MS_paper_R1.tex:3508`).
+* `Papers.arxiv_2103_05611.competitiveRatio_shiftMassMech_ge`: local mass-shift bound
+  (`lem:epsupport`, `l. 3515`).
+* `Papers.arxiv_2103_05611.exists_discreteMech_worstCaseRatio_ge`: repaired discretization
+  reduction (`thm:mechanismreduction`, `l. 1795--1801`) for $0 < a_0 \le \underline{r}_\alpha(w,
+  q)$ and $w \le a_N$.
+* `Papers.arxiv_2103_05611.maximinRatio_alphaRegularDistSet_Icc_eq_reduced`: interval
+  uncertainty reduction (`thm:LB_1D_uncertainty_1`, `l. 4264`) and epigraph integral
+  characterization.
+* `Papers.arxiv_2103_05611.exists_discreteMech_worstCaseRatio_Icc_ge`: discretization reduction
+  under interval uncertainty (`thm:mechanismreduction_uncertainty_1`, `l. 4283--4289`), strictly
+  generalizing the grid floor hypothesis from $a_0 = \underline{r}_\alpha(w, q_l)$ to
+  $0 < a_0 \le \underline{r}_\alpha(w, q_l)$.
 
 ## Formalization notes
 
-* In `lem:bsupport` (l. 2212), the literal denominator $(1 + (q^{-1}-1)b)^2$ is false as stated
-  (both missing the square from the proof at l. 2278 and missing the $b / w$ scaling for general
-  $w > 0$); formalized with the sharp $1 / (q (1 + (q^{-1} - 1)(b / w)))$ bound.
-* In `thm:mechanismreduction` (l. 945--949), $a_1 \le w$ is repaired to
-  $a_0 \le \underline{r}_\alpha(w, q)$, the unused parameter $b$ is dropped, and $a_N / w$ scaling
-  is restored.
-* In `eq:subset` (l. 2422) and `thm:LB_1D_uncertainty_1` (l. 2436--2437), the right endpoint of
-  the left branch uses $r < w$, the lower integral limit is $0$, and $(w, q)$ is $(1, q_h)$.
-* In `thm:mechanismreduction_uncertainty_1` (l. 2449), the $a_N / w$ scaling is restored.
+* `lem:bsupport` (`Main_MS_paper_R1.tex:3508`) in `v2` fixes the `v1` squared denominator and
+  missing $b / w$ scaling, matching `competitiveRatio_truncateMech_ge` (strict `<` indicator).
+* In `thm:mechanismreduction` (`l. 1795--1801`), `v2` still states $0 < a_1 \le w \le a_N$ and omits
+  the $1 / w$ scaling in $a_N$ (though its proof at `l. 3580` cites `lem:bsupport`);
+  `exists_discreteMech_worstCaseRatio_ge` requires $0 < a_0 \le \underline{r}_\alpha(w, q)$ and
+  includes $a_N / w$ scaling.
+* In `thm:mechanismreduction_uncertainty_1` (`l. 4283--4289`) and `eq:subset-u` (`l. 4259`), `v2`
+  already includes the split domain $[\underline{r}_\alpha(w, q_l), w) \cup [w,
+  \overline{r}_\alpha(w, q_h)]$, $a_0 = \underline{r}_\alpha(w, q_l)$, and $a_N / w$ scaling
+  (minor normalizing-denominator typos $(w, q)$ remain at `l. 4750, 4772` of the proof).
 -/
 
 public section
@@ -130,7 +134,6 @@ theorem mechSetOn_def {n : ℕ} (a : Fin n → ℝ) :
       {Ψ | ∃ p : Fin n → ℝ, (∀ i, 0 ≤ p i) ∧ (∑ i, p i = 1) ∧ Ψ = discreteMech a p} := by
   rfl
 
-@[simp]
 theorem mem_mechSetOn_iff {n : ℕ} (a : Fin n → ℝ) {Ψ : Measure ℝ} :
     Ψ ∈ mechSetOn a ↔
       ∃ p : Fin n → ℝ, (∀ i, 0 ≤ p i) ∧ (∑ i, p i = 1) ∧ Ψ = discreteMech a p := by
@@ -469,7 +472,7 @@ theorem competitiveRatio_truncateMech_ge_of_lt {α w q b : ℝ} (hα0 : 0 ≤ α
     linarith
 
 /-- Weakened `≤` version of `competitiveRatio_truncateMech_ge_of_lt` matching `lem:bsupport`
-(l. 2212) with the missing square and $b / w$ scaling repaired. -/
+(`Main_MS_paper_R1.tex:3508`, where `v2` fixes the `v1` squared denominator and $b/w$ scaling). -/
 theorem competitiveRatio_truncateMech_ge {α w q b : ℝ} (hα0 : 0 ≤ α) (hα1 : α ≤ 1)
     (hw : 0 < w) (hq0 : 0 < q) (hq1 : q < 1) (hwb : w ≤ b) {Ψ μ : Measure ℝ}
     (hΨ : Ψ ∈ mechSet) (hμ : μ ∈ alphaRegularDistSet α w {q}) :
@@ -1331,8 +1334,10 @@ theorem exists_discrete_weights_worstCaseRatio_Icc_ge {α w ql qh : ℝ} {n : �
       · exact le_rfl
     linarith
 
-/-- Repaired mechanism discretization reduction under interval uncertainty
-(`thm:mechanismreduction_uncertainty_1`): restores $a_N / w$ scaling in the truncation term. -/
+/-- Mechanism discretization reduction under interval uncertainty
+(`thm:mechanismreduction_uncertainty_1`, `Main_MS_paper_R1.tex:4283--4289`), strictly
+generalizing $a_0 = \underline{r}_\alpha(w, q_l)$ to $0 < a_0 \le \underline{r}_\alpha(w, q_l)$
+and including the $a_N / w$ scaling in the truncation term. -/
 theorem exists_discreteMech_worstCaseRatio_Icc_ge {α w ql qh : ℝ} {n : ℕ} (hα0 : 0 ≤ α)
     (hα1 : α ≤ 1) (hw : 0 < w) (hql0 : 0 < ql) (hqlh : ql ≤ qh) (hqh1 : qh < 1)
     {a : Fin (n + 2) → ℝ} (ha : StrictMono a) (ha0 : 0 < a 0) (ha0_le : a 0 ≤ rLower α w ql)

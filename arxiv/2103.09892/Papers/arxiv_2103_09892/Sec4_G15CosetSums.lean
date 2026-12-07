@@ -25,9 +25,9 @@ Formalizes the remainder of Section 4 (`main.tex:421-426, 577-873`) of Humphries
 (`arXiv:2103.09892`) under standard Lean axioms, completing the elimination of `IiamsG15 p f`:
 
 1. Prime congruence `p % 4 = 1` from `(f ^ 2 + 1) % p = 0` for odd primes `p`.
-2. Orbit-sum evaluations of `g15Z4`, `g15Z5`, and `g15Z6` (`\label{propZxzz}`, `main.tex:579-818`).
-3. Cancellation `g15Z4 + g15Z5 + g15Z6 = 0` (`\label{cor1}`, `main.tex:820-865`).
-4. Total coset-sum identity `Z_x + Z_{xz^2} + Z_{x^{p_2}z^2} = 1` (`\label{thm111}`,
+2. Orbit-sum evaluations of `g15Z4`, `g15Z5`, and `g15Z6` (Proposition 4.4, `main.tex:579-818`).
+3. Cancellation `g15Z4 + g15Z5 + g15Z6 = 0` (Corollary 4.5, `main.tex:820-865`).
+4. Total coset-sum identity `Z_x + Z_{xz^2} + Z_{x^{p_2}z^2} = 1` (Theorem 4.1,
    `main.tex:424-426, 867-871`).
 5. Elimination of DRAD difference sets in `IiamsG15 p f` (`main.tex:421-422, 873`).
 
@@ -45,18 +45,17 @@ Formalizes the remainder of Section 4 (`main.tex:421-426, 577-873`) of Humphries
 ## Source correspondence
 
 - `main.tex` (`arXiv:2103.09892`):
-  - `main.tex:579-818` (`\label{propZxzz}`): `g15Z4_eq`, `g15Z5_eq`, `g15Z6_eq`.
-  - `main.tex:820-865` (`\label{cor1}`): `g15Z4_add_Z5_add_Z6_eq_zero`.
-  - `main.tex:424-426, 867-871` (`\label{thm111}`): `g15Z_sum_eq_one`.
+  - Proposition 4.4 (`main.tex:579-818`): `g15Z4_eq`, `g15Z5_eq`, `g15Z6_eq`.
+  - Corollary 4.5 (`main.tex:820-865`): `g15Z4_add_Z5_add_Z6_eq_zero`.
+  - Theorem 4.1 (`main.tex:424-426, 867-871`): `g15Z_sum_eq_one`.
   - `main.tex:421-422, 873`: `not_isDradDifferenceSet_iiamsG15`, `not_isDradGroup_iiamsG15`.
 
 ## Formalization notes
 
-None. (In the intermediate prose derivation of Corollary `\label{cor1}` at `main.tex:825, 838, 861`,
+None. (In the intermediate prose derivation of Corollary 4.5 at `main.tex:825, 838, 861`,
 minor display typos omit a $\Sigma_{\mathcal{Y}}(x^{p_2} z^2)$ term, write $\Sigma_{\mathcal{Y}}$
 with `x^{p_2}` instead of `x^{p_2} z^2`, and write `x^{a+1+p_2} z^2` for `x^{a+p_2} z^2`; the
-stated results Proposition `\label{propZxzz}`, Corollary `\label{cor1}`, and Theorem
-`\label{thm111}` hold cleanly as stated.)
+stated results Proposition 4.4, Corollary 4.5, and Theorem 4.1 hold cleanly as stated.)
 -/
 
 public section
@@ -402,7 +401,7 @@ private lemma g15_prop_z4_branch {p f : ℕ} (hp : p.Prime) (hodd : Odd p)
   rw [show p₂ - 2 + 1 = p₂ - 1 by omega, show p₂ - 2 + 2 = p₂ by omega] at htel
   rw [htel, Nat.cast_one, add_assoc]
 
-/-- Orbit-sum evaluation of $Z_4$ (`\label{propZxzz}`(i), `main.tex:581`):
+/-- Orbit-sum evaluation of $Z_4$ (Proposition 4.4(i), `main.tex:581`):
 $Z_4 = \Sigma_{\mathcal{Y}}(x) + \Sigma_{\mathcal{Y}}(x^{p_2}) + \Sigma_{\mathcal{Y}}(xz^2) +
 \Sigma_{\mathcal{Y}}(x^{p_2}z^2) \pmod{\mathcal{I}}$. -/
 theorem g15Z4_eq {p f : ℕ} (hp : p.Prime) (hodd : Odd p) (hf : (f ^ 2 + 1) % p = 0)
@@ -444,7 +443,7 @@ theorem g15Z4_eq {p f : ℕ} (hp : p.Prime) (hodd : Odd p) (hf : (f ^ 2 + 1) % p
           g15SigmaY p f ((IiamsG15.x p f) ^ ((p - 1) / 2) * (IiamsG15.z p f) ^ 2)) := by ring
     _ = _ := by rw [g15QuotRing.add_self_eq_zero, zero_add]
 
-/-- Orbit-sum evaluation of $Z_5$ (`\label{propZxzz}`(ii), `main.tex:583-585`):
+/-- Orbit-sum evaluation of $Z_5$ (Proposition 4.4(ii), `main.tex:583-585`):
 $Z_5 = 1 + \sum_{a=1}^{p-2} (\Sigma_{\mathcal{Y}}(x^a) + \Sigma_{\mathcal{Y}}(x^{a+1} z^2))
 \pmod{\mathcal{I}}$. -/
 theorem g15Z5_eq {p f : ℕ} (hp : p.Prime) (hodd : Odd p) (hf : (f ^ 2 + 1) % p = 0)
@@ -488,7 +487,7 @@ theorem g15Z5_eq {p f : ℕ} (hp : p.Prime) (hodd : Odd p) (hf : (f ^ 2 + 1) % p
   rw [g15Elem_x_pow hp hf, g15Elem_x_pow_mul_z_sq hp hf (b + 1), Nat.cast_add, Nat.cast_one,
     add_comm (b : ZMod p)]
 
-/-- Orbit-sum evaluation of $Z_6$ (`\label{propZxzz}`(iii), `main.tex:587-594`):
+/-- Orbit-sum evaluation of $Z_6$ (Proposition 4.4(iii), `main.tex:587-594`):
 $Z_6 = 1 + \Sigma_{\mathcal{Y}}(x^{p_2}z^2) +
 \sum_{a=1}^{p_2} (\Sigma_{\mathcal{Y}}(x^a) + \Sigma_{\mathcal{Y}}(x^{a+p_2}z^2)) +
 \sum_{a=1}^{p_2} (\Sigma_{\mathcal{Y}}(x^{a+1+p_2}) + \Sigma_{\mathcal{Y}}(x^a z^2))
@@ -597,7 +596,7 @@ theorem g15Z6_eq {p f : ℕ} (hp : p.Prime) (hodd : Odd p) (hf : (f ^ 2 + 1) % p
         rw [g15QuotRing.add_self_eq_zero, zero_add]
     _ = _ := by ring
 
-/-- Cancellation of the `N \ H` coset sums (`\label{cor1}`, `main.tex:820-821`):
+/-- Cancellation of the `N \ H` coset sums (Corollary 4.5, `main.tex:820-821`):
 $Z_4 + Z_5 + Z_6 = 0 \pmod{\mathcal{I}}$. -/
 theorem g15Z4_add_Z5_add_Z6_eq_zero {p f : ℕ} (hp : p.Prime) (hodd : Odd p)
     (hf : (f ^ 2 + 1) % p = 0) [Fintype (IiamsG15 p f)] :
@@ -674,7 +673,7 @@ theorem g15Z4_add_Z5_add_Z6_eq_zero {p f : ℕ} (hp : p.Prime) (hodd : Odd p)
   have h11 : (1 : g15QuotRing p f) + 1 = 0 := g15QuotRing.add_self_eq_zero 1
   linear_combination h11 + hU + hV
 
-/-- Total coset-sum identity in `g15QuotRing p f` (`\label{thm111}`, `main.tex:424-426`):
+/-- Total coset-sum identity in `g15QuotRing p f` (Theorem 4.1, `main.tex:424-426`):
 $Z_x + Z_{xz^2} + Z_{x^{(p-1)/2}z^2} = 1 \pmod{\mathcal{I}}$. -/
 theorem g15Z_sum_eq_one {p f : ℕ} (hp : p.Prime) (hodd : Odd p) (hf : (f ^ 2 + 1) % p = 0)
     [Fintype (IiamsG15 p f)] :

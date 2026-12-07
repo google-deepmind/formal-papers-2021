@@ -11,16 +11,23 @@ module
 -/
 
 public import Papers.arxiv_2110_13973.SequentialDecision
-public import Papers.arxiv_2110_13973.Defs
+public import PaperLib.InformationTheory.ChannelCapacity.Defs
+public import PaperLib.InformationTheory.KullbackLeibler.MutualInformation
+public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
+
+import Mathlib.InformationTheory.KullbackLeibler.Basic
+import Mathlib.Probability.Kernel.Integral
+import TauCeti.InformationTheory.KullbackLeibler.Pinsker
 
 /-!
 # Multi-Armed Bandit Learning Targets, BLAIDS, and Variance-BLAIDS Carriers
 
 Multi-armed bandit reward models, squared-regret target-action distortion, $\varepsilon$-satisficing
 target actions, and exact and sample-based Blahut–Arimoto Information-Directed Sampling (BLAIDS)
-and Information-Directed Sampling (IDS) quantities for `arXiv:2110.13973v1` (*The Value of
-Information When Deciding What to Learn*, Dilip Arumugam and Benjamin Van Roy), proved under
-standard Lean axioms.
+and Information-Directed Sampling (IDS) quantities—both in discrete finite-alphabet form and on
+arbitrary measurable environment and observation spaces `(Θ, O)` (covering continuous observation
+models)—for `arXiv:2110.13973v1` (*The Value of Information When Deciding What to Learn*, Dilip
+Arumugam and Benjamin Van Roy), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -43,21 +50,44 @@ standard Lean axioms.
   `Papers.arxiv_2110_13973.sampleRewardVarianceBlaids`,
   `Papers.arxiv_2110_13973.optSampleSet`,
   `Papers.arxiv_2110_13973.sampleRewardVarianceIds`.
+- General measurable environment and observation spaces (`[MeasurableSpace Θ]`,
+  `[MeasurableSpace O]`): `Papers.arxiv_2110_13973.MeasBanditRewardModel`,
+  `Papers.arxiv_2110_13973.measBlaidsActionRegret`,
+  `Papers.arxiv_2110_13973.measBlaidsExpectedRegret`,
+  `Papers.arxiv_2110_13973.measBlaidsTargetObsJoint`,
+  `Papers.arxiv_2110_13973.measBlaidsInfoGain`,
+  `Papers.arxiv_2110_13973.measBlaidsInfoRatio`, `Papers.arxiv_2110_13973.measIdsInfoRatio`,
+  `Papers.arxiv_2110_13973.measBlaidsCondMeanReward`,
+  `Papers.arxiv_2110_13973.measBlaidsUncondMeanReward`,
+  `Papers.arxiv_2110_13973.measBlaidsRewardVariance`,
+  `Papers.arxiv_2110_13973.measVarianceBlaidsRatio`,
+  `Papers.arxiv_2110_13973.two_mul_sq_integral_sub_le_klDiv`,
+  `Papers.arxiv_2110_13973.measActionObsJoint`,
+  `Papers.arxiv_2110_13973.measActionObsMutualInfo`.
 
 ## Source correspondence
 
 In `neurips_arxiv.tex` (`arXiv:2110.13973v1`):
-- Section 3.2 (``, lines 278–293): `BanditRewardModel`, `blaidsActionRegret`,
-  `blaidsExpectedRegret`, `blaidsTargetObsJointPMF`, `blaidsInfoGain`, `blaidsInfoRatio`,
-  `idsInfoRatio`, `blaidsCondMeanReward`, `blaidsUncondMeanReward`, `blaidsRewardVariance`,
-  `varianceBlaidsRatio`, `sampleInducedMarginal`, `sampleRewardVarianceBlaids`, `optSampleSet`,
-  `sampleRewardVarianceIds`.
+- Section 3.2 (lines 278–293): `BanditRewardModel` / `MeasBanditRewardModel`,
+  `blaidsActionRegret` / `measBlaidsActionRegret`,
+  `blaidsExpectedRegret` / `measBlaidsExpectedRegret`,
+  `blaidsTargetObsJointPMF` / `measBlaidsTargetObsJoint`,
+  `blaidsInfoGain` / `measBlaidsInfoGain`, `blaidsInfoRatio` / `measBlaidsInfoRatio`,
+  `idsInfoRatio` / `measIdsInfoRatio`, `blaidsCondMeanReward` / `measBlaidsCondMeanReward`,
+  `blaidsUncondMeanReward` / `measBlaidsUncondMeanReward`,
+  `blaidsRewardVariance` / `measBlaidsRewardVariance`,
+  `varianceBlaidsRatio` / `measVarianceBlaidsRatio`, `sampleInducedMarginal`,
+  `sampleRewardVarianceBlaids`, `optSampleSet`, `sampleRewardVarianceIds`.
 - Appendix D (lines 546–552): `BanditRewardModel.satisficingTargetAction`,
-  `BanditRewardModel.targetActionDistortion_satisficingTargetAction_le`.
+  `BanditRewardModel.targetActionDistortion_satisficingTargetAction_le`,
+  `MeasBanditRewardModel.satisficingTargetAction`,
+  `MeasBanditRewardModel.targetActionDistortion_satisficingTargetAction_le`.
 
 ## Formalization Notes
 
-None.
+`MeasBanditRewardModel` and its BLAIDS quantities support arbitrary measurable environment and
+observation spaces `(Θ, O)` (including continuous observation models); the discrete `PMF`
+specializations (`BanditRewardModel`) are preserved alongside bridge conversions.
 -/
 
 public section
@@ -94,19 +124,19 @@ lemma BanditRewardModel.toSeqDecisionEnv_def {Θ A O : Type*} (M : BanditRewardM
 theorem BanditRewardModel.obsKernel_toSeqDecisionEnv {Θ A O : Type*}
     (M : BanditRewardModel Θ A O) (e : Θ) (t : ℕ) (h : ActionObsHistory A O t) (a : A) :
     (M.toSeqDecisionEnv e).obsKernel t h a = M.obsDist e a := by
-  rw [BanditRewardModel.toSeqDecisionEnv_def, SeqDecisionEnv.obsKernel_ofBandit]
+  rw [BanditRewardModel.toSeqDecisionEnv_def M e, SeqDecisionEnv.obsKernel_ofBandit]
 
 @[simp, grind =]
 theorem BanditRewardModel.reward_toSeqDecisionEnv {Θ A O : Type*}
     (M : BanditRewardModel Θ A O) (e : Θ) (t : ℕ) (h : ActionObsHistory A O t) (a : A) (o : O) :
     (M.toSeqDecisionEnv e).reward t h a o = M.obsReward a o := by
-  rw [BanditRewardModel.toSeqDecisionEnv_def, SeqDecisionEnv.reward_ofBandit]
+  rw [BanditRewardModel.toSeqDecisionEnv_def M e, SeqDecisionEnv.reward_ofBandit]
 
 /-- The sequential environment induced by a `BanditRewardModel` is a bandit environment. -/
 theorem BanditRewardModel.isBandit_toSeqDecisionEnv {Θ A O : Type*}
     (M : BanditRewardModel Θ A O) (e : Θ) :
     (M.toSeqDecisionEnv e).IsBandit := by
-  exact SeqDecisionEnv.isBandit_ofBandit _ _
+  exact SeqDecisionEnv.isBandit_ofBandit (M.obsDist e) M.obsReward
 
 /-- Mean arm reward $\overline{R}_e(a) = \sum_{o \in \mathcal{O}} \mathbb{P}(O = o \mid e, a)
 \, r(a, o)$ in environment `e`. -/
@@ -155,13 +185,13 @@ lemma BanditRewardModel.targetActionDistortion_def {Θ A O : Type*} [Fintype A] 
 theorem BanditRewardModel.targetActionDistortion_nonneg {Θ A O : Type*} [Fintype A] [Nonempty A]
     [Fintype O] (M : BanditRewardModel Θ A O) (e : Θ) (a : A) :
     0 ≤ M.targetActionDistortion e a := by
-  exact sq_nonneg _
+  exact sq_nonneg (M.optimalMeanReward e - M.meanReward e a)
 
 /-- Target-action distortion vanishes if and only if arm `a` achieves `optimalMeanReward`. -/
 theorem BanditRewardModel.targetActionDistortion_eq_zero_iff {Θ A O : Type*} [Fintype A]
     [Nonempty A] [Fintype O] (M : BanditRewardModel Θ A O) (e : Θ) (a : A) :
     M.targetActionDistortion e a = 0 ↔ M.meanReward e a = M.optimalMeanReward e := by
-  rw [BanditRewardModel.targetActionDistortion_def, sq_eq_zero_iff, sub_eq_zero, eq_comm]
+  rw [BanditRewardModel.targetActionDistortion_def M e a, sq_eq_zero_iff, sub_eq_zero, eq_comm]
 
 /-- At least one arm achieves mean reward within `ε` of `optimalMeanReward` when `0 ≤ ε`. -/
 theorem BanditRewardModel.satisficingFilter_nonempty {Θ A O : Type*} [Fintype A] [Nonempty A]
@@ -262,7 +292,8 @@ theorem blaidsExpectedRegret_pure {Θ A O : Type*} [Fintype Θ] [Fintype A] [Fin
     (W : InformationTheory.DiscreteChannel Θ A) (a : A) :
     blaidsExpectedRegret M p W (PMF.pure a) = blaidsActionRegret M p W a := by
   classical
-  simp [blaidsExpectedRegret, PMF.pure_apply, apply_ite ENNReal.toReal]
+  rw [blaidsExpectedRegret_def M p W (PMF.pure a)]
+  simp [PMF.pure_apply, apply_ite ENNReal.toReal]
 
 /-- Joint probability mass function of $(\chi, (A_t, O_{t+1}))$ under posterior `p`, target
 channel `W`, action distribution `π` (conditionally independent of $(\mathcal{E}, \chi)$), and
@@ -402,6 +433,7 @@ theorem blaidsInfoGain_nonneg {Θ A O : Type*} [MeasurableSpace A] [MeasurableSp
     (M : BanditRewardModel Θ A O) (p : PMF Θ)
     (W : InformationTheory.DiscreteChannel Θ A) (π : PMF A) :
     0 ≤ blaidsInfoGain M p W π := by
+  rw [blaidsInfoGain_def M p W π]
   exact ENNReal.toReal_nonneg
 
 /-- Blahut–Arimoto Information-Directed Sampling ratio
@@ -455,7 +487,7 @@ theorem mul_blaidsCondMeanReward {Θ A O : Type*} [Fintype Θ] [Fintype O]
     (W : InformationTheory.DiscreteChannel Θ A) (a_tar a : A) :
     (InformationTheory.channelOutputPMF p W a_tar).toReal * blaidsCondMeanReward M p W a_tar a =
       ∑ e : Θ, (p e).toReal * (W e a_tar).toReal * M.meanReward e a := by
-  rw [blaidsCondMeanReward_def]
+  rw [blaidsCondMeanReward_def M p W a_tar a]
   split_ifs with h0
   · rw [mul_zero]
     have hsum : ∑ e : Θ, (p e).toReal * (W e a_tar).toReal = 0 := by
@@ -502,6 +534,7 @@ theorem blaidsRewardVariance_nonneg {Θ A O : Type*} [Fintype Θ] [Fintype A] [F
     (M : BanditRewardModel Θ A O) (p : PMF Θ)
     (W : InformationTheory.DiscreteChannel Θ A) (a : A) :
     0 ≤ blaidsRewardVariance M p W a := by
+  rw [blaidsRewardVariance_def M p W a]
   exact Finset.sum_nonneg fun _ _ ↦ mul_nonneg ENNReal.toReal_nonneg (sq_nonneg _)
 
 /-- Variance-BLAIDS surrogate information ratio
@@ -571,6 +604,7 @@ lemma sampleRewardVarianceBlaids_def {Θ A O : Type*} [Fintype A] [Fintype O] {z
 theorem sampleRewardVarianceBlaids_nonneg {Θ A O : Type*} [Fintype A] [Fintype O] {z : ℕ}
     (M : BanditRewardModel Θ A O) (eSample : Fin z → Θ) (W_sample : Fin z → PMF A) (a : A) :
     0 ≤ sampleRewardVarianceBlaids M eSample W_sample a := by
+  rw [sampleRewardVarianceBlaids_def M eSample W_sample a]
   exact Finset.sum_nonneg fun _ _ ↦ mul_nonneg (sampleInducedMarginal_nonneg _ _) (sq_nonneg _)
 
 /-- Partition cell $\mathcal{E}^\star_{\tilde{a}} = \{i \in \{0, \dots, z - 1\} \mid
@@ -613,9 +647,462 @@ lemma sampleRewardVarianceIds_def {Θ A O : Type*} [Fintype A] [DecidableEq A] [
 theorem sampleRewardVarianceIds_nonneg {Θ A O : Type*} [Fintype A] [DecidableEq A] [Fintype O]
     {z : ℕ} (M : BanditRewardModel Θ A O) (eSample : Fin z → Θ) (aStar : Θ → A) (a : A) :
     0 ≤ sampleRewardVarianceIds M eSample aStar a := by
+  rw [sampleRewardVarianceIds_def M eSample aStar a]
   exact Finset.sum_nonneg fun _ _ ↦ mul_nonneg (by positivity) (sq_nonneg _)
 
 end BlaidsAndIds
+
+section MeasBanditModel
+
+/-- General measurable-space multi-armed bandit reward model with Markov observation kernel
+`obsDist : Kernel (Θ × A) O` and jointly measurable reward function `obsReward : A → O → ℝ`,
+supporting continuous environment and observation spaces `(Θ, O)`. -/
+structure MeasBanditRewardModel (Θ A O : Type*) [MeasurableSpace Θ] [MeasurableSpace A]
+    [MeasurableSpace O] where
+  /-- Environment- and arm-conditioned Markov observation kernel on `O`. -/
+  obsDist : Kernel (Θ × A) O
+  /-- Each observation distribution is a Markov kernel. -/
+  isMarkov_obsDist : IsMarkovKernel obsDist
+  /-- Reward function mapping action and observation to a real payoff. -/
+  obsReward : A → O → ℝ
+  /-- Joint measurability of `obsReward` on `A × O`. -/
+  measurable_obsReward : Measurable (Function.uncurry obsReward)
+
+attribute [instance] MeasBanditRewardModel.isMarkov_obsDist
+
+/-- Embed an environment realization `e : Θ` of a `MeasBanditRewardModel` as a stationary
+`MeasSeqDecisionEnv`. -/
+def MeasBanditRewardModel.toMeasSeqDecisionEnv {Θ A O : Type*} [MeasurableSpace Θ]
+    [MeasurableSpace A] [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (e : Θ) :
+    MeasSeqDecisionEnv A O :=
+  MeasSeqDecisionEnv.ofBandit
+    (M.obsDist.comap (fun a ↦ (e, a)) (measurable_const.prodMk measurable_id))
+    M.obsReward M.measurable_obsReward
+
+lemma MeasBanditRewardModel.toMeasSeqDecisionEnv_def {Θ A O : Type*} [MeasurableSpace Θ]
+    [MeasurableSpace A] [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (e : Θ) :
+    M.toMeasSeqDecisionEnv e =
+      MeasSeqDecisionEnv.ofBandit
+        (M.obsDist.comap (fun a ↦ (e, a)) (measurable_const.prodMk measurable_id))
+        M.obsReward M.measurable_obsReward := by rfl
+
+/-- Mean arm reward $\overline{R}_e(a) = \int r(a, o) \, d\nu_{e,a}(o)$ in environment `e`. -/
+def MeasBanditRewardModel.meanReward {Θ A O : Type*} [MeasurableSpace Θ] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (e : Θ) (a : A) : ℝ :=
+  ∫ o, M.obsReward a o ∂(M.obsDist (e, a))
+
+lemma MeasBanditRewardModel.meanReward_def {Θ A O : Type*} [MeasurableSpace Θ] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (e : Θ) (a : A) :
+    M.meanReward e a = ∫ o, M.obsReward a o ∂(M.obsDist (e, a)) := by rfl
+
+/-- Optimal mean arm reward $\overline{R}^\star_e = \max_{a \in \mathcal{A}} \overline{R}_e(a)$
+for a `MeasBanditRewardModel` over a finite nonempty arm set `A`. -/
+def MeasBanditRewardModel.optimalMeanReward {Θ A O : Type*} [MeasurableSpace Θ] [MeasurableSpace A]
+    [MeasurableSpace O] [Fintype A] [Nonempty A] (M : MeasBanditRewardModel Θ A O) (e : Θ) : ℝ :=
+  Finset.univ.sup' Finset.univ_nonempty (M.meanReward e)
+
+lemma MeasBanditRewardModel.optimalMeanReward_def {Θ A O : Type*} [MeasurableSpace Θ]
+    [MeasurableSpace A] [MeasurableSpace O] [Fintype A] [Nonempty A]
+    (M : MeasBanditRewardModel Θ A O) (e : Θ) :
+    M.optimalMeanReward e = Finset.univ.sup' Finset.univ_nonempty (M.meanReward e) := by rfl
+
+/-- Every arm's mean reward is at most `MeasBanditRewardModel.optimalMeanReward`. -/
+theorem MeasBanditRewardModel.meanReward_le_optimalMeanReward {Θ A O : Type*} [MeasurableSpace Θ]
+    [MeasurableSpace A] [MeasurableSpace O] [Fintype A] [Nonempty A]
+    (M : MeasBanditRewardModel Θ A O) (e : Θ) (a : A) :
+    M.meanReward e a ≤ M.optimalMeanReward e :=
+  Finset.le_sup' (M.meanReward e) (Finset.mem_univ a)
+
+/-- Squared-regret target-action distortion $d(e, a) = (\overline{R}^\star_e -
+\overline{R}_e(a))^2$ for a `MeasBanditRewardModel`. -/
+def MeasBanditRewardModel.targetActionDistortion {Θ A O : Type*} [MeasurableSpace Θ]
+    [MeasurableSpace A] [MeasurableSpace O] [Fintype A] [Nonempty A]
+    (M : MeasBanditRewardModel Θ A O) (e : Θ) (a : A) : ℝ :=
+  (M.optimalMeanReward e - M.meanReward e a) ^ 2
+
+lemma MeasBanditRewardModel.targetActionDistortion_def {Θ A O : Type*} [MeasurableSpace Θ]
+    [MeasurableSpace A] [MeasurableSpace O] [Fintype A] [Nonempty A]
+    (M : MeasBanditRewardModel Θ A O) (e : Θ) (a : A) :
+    M.targetActionDistortion e a = (M.optimalMeanReward e - M.meanReward e a) ^ 2 := by rfl
+
+/-- Target-action distortion for a `MeasBanditRewardModel` is always nonnegative. -/
+theorem MeasBanditRewardModel.targetActionDistortion_nonneg {Θ A O : Type*} [MeasurableSpace Θ]
+    [MeasurableSpace A] [MeasurableSpace O] [Fintype A] [Nonempty A]
+    (M : MeasBanditRewardModel Θ A O) (e : Θ) (a : A) :
+    0 ≤ M.targetActionDistortion e a :=
+  sq_nonneg (M.optimalMeanReward e - M.meanReward e a)
+
+/-- At least one arm achieves mean reward within `ε` of `optimalMeanReward` when `0 ≤ ε`. -/
+theorem MeasBanditRewardModel.satisficingFilter_nonempty {Θ A O : Type*} [MeasurableSpace Θ]
+    [MeasurableSpace A] [MeasurableSpace O] [Fintype A] [Nonempty A]
+    (M : MeasBanditRewardModel Θ A O) {ε : ℝ} (hε : 0 ≤ ε) (e : Θ) :
+    (@Finset.filter A (fun a ↦ M.optimalMeanReward e - ε ≤ M.meanReward e a)
+      (Classical.decPred _) Finset.univ).Nonempty := by
+  obtain ⟨a, ha⟩ := Finset.exists_mem_eq_sup' Finset.univ_nonempty (M.meanReward e)
+  exact ⟨a, Finset.mem_filter.mpr ⟨Finset.mem_univ a,
+    by rw [MeasBanditRewardModel.optimalMeanReward_def, ← ha.2]; linarith⟩⟩
+
+/-- Hand-crafted satisficing target action for a `MeasBanditRewardModel`. -/
+def MeasBanditRewardModel.satisficingTargetAction {Θ A O : Type*} [MeasurableSpace Θ]
+    [MeasurableSpace A] [MeasurableSpace O] [Fintype A] [Nonempty A] [LinearOrder A]
+    (M : MeasBanditRewardModel Θ A O) {ε : ℝ} (hε : 0 ≤ ε) (e : Θ) : A :=
+  (@Finset.filter A (fun a ↦ M.optimalMeanReward e - ε ≤ M.meanReward e a)
+    (Classical.decPred _) Finset.univ).min' (M.satisficingFilter_nonempty hε e)
+
+lemma MeasBanditRewardModel.satisficingTargetAction_def {Θ A O : Type*} [MeasurableSpace Θ]
+    [MeasurableSpace A] [MeasurableSpace O] [Fintype A] [Nonempty A] [LinearOrder A]
+    (M : MeasBanditRewardModel Θ A O) {ε : ℝ} (hε : 0 ≤ ε) (e : Θ) :
+    M.satisficingTargetAction hε e =
+      (@Finset.filter A (fun a ↦ M.optimalMeanReward e - ε ≤ M.meanReward e a)
+        (Classical.decPred _) Finset.univ).min' (M.satisficingFilter_nonempty hε e) := by rfl
+
+/-- Squared-regret distortion of `MeasBanditRewardModel.satisficingTargetAction` is at most
+`ε ^ 2`. -/
+theorem MeasBanditRewardModel.targetActionDistortion_satisficingTargetAction_le {Θ A O : Type*}
+    [MeasurableSpace Θ] [MeasurableSpace A] [MeasurableSpace O] [Fintype A] [Nonempty A]
+    [LinearOrder A] (M : MeasBanditRewardModel Θ A O) {ε : ℝ} (hε : 0 ≤ ε) (e : Θ) :
+    M.targetActionDistortion e (M.satisficingTargetAction hε e) ≤ ε ^ 2 := by
+  have h1 : M.optimalMeanReward e - ε ≤ M.meanReward e (M.satisficingTargetAction hε e) :=
+    (Finset.mem_filter.mp (Finset.min'_mem _ (M.satisficingFilter_nonempty hε e))).2
+  have h2 : M.meanReward e (M.satisficingTargetAction hε e) ≤ M.optimalMeanReward e :=
+    M.meanReward_le_optimalMeanReward e _
+  rw [MeasBanditRewardModel.targetActionDistortion_def]
+  exact pow_le_pow_left₀ (by linarith) (by linarith) 2
+
+/-- Expected target-action regret $\Delta_t(a) = \mathbb{E}_{\mathcal{E}, \chi}[\overline{R}(\chi)
+- \overline{R}(a)]$ under general posterior measure `P_E` and Markov target kernel `W`. -/
+def measBlaidsActionRegret {Θ A O : Type*} [MeasurableSpace Θ] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ)
+    (W : Kernel Θ A) (a : A) : ℝ :=
+  ∫ p : Θ × A, (M.meanReward p.1 p.2 - M.meanReward p.1 a) ∂(P_E.compProd W)
+
+lemma measBlaidsActionRegret_def {Θ A O : Type*} [MeasurableSpace Θ] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ)
+    (W : Kernel Θ A) (a : A) :
+    measBlaidsActionRegret M P_E W a =
+      ∫ p : Θ × A, (M.meanReward p.1 p.2 - M.meanReward p.1 a) ∂(P_E.compProd W) := by rfl
+
+/-- Policy-averaged expected target regret $\mathbb{E}_\pi[\Delta_t(A_t)]$ under action
+probability measure `π` on finite arm space `A`. -/
+def measBlaidsExpectedRegret {Θ A O : Type*} [MeasurableSpace Θ] [Fintype A] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ)
+    (W : Kernel Θ A) (π : Measure A) : ℝ :=
+  ∑ a : A, π.real {a} * measBlaidsActionRegret M P_E W a
+
+lemma measBlaidsExpectedRegret_def {Θ A O : Type*} [MeasurableSpace Θ] [Fintype A]
+    [MeasurableSpace A] [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ)
+    (W : Kernel Θ A) (π : Measure A) :
+    measBlaidsExpectedRegret M P_E W π =
+      ∑ a : A, π.real {a} * measBlaidsActionRegret M P_E W a := by rfl
+
+/-- Joint probability measure of $(\chi, (A_t, O_{t+1}))$ on `A × (A × O)` under posterior
+`P_E`, Markov target kernel `W`, action distribution `π`, and observation kernel `M.obsDist`. -/
+def measBlaidsTargetObsJoint {Θ A O : Type*} [MeasurableSpace Θ] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ)
+    (W : Kernel Θ A) (π : Measure A) : Measure (A × (A × O)) :=
+  (((P_E.compProd W).prod π).compProd
+    (M.obsDist.comap (fun z : (Θ × A) × A ↦ (z.1.1, z.2))
+      (measurable_fst.fst.prodMk measurable_snd))).map
+    (fun z ↦ (z.1.1.2, (z.1.2, z.2)))
+
+lemma measBlaidsTargetObsJoint_def {Θ A O : Type*} [MeasurableSpace Θ] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ)
+    (W : Kernel Θ A) (π : Measure A) :
+    measBlaidsTargetObsJoint M P_E W π =
+      (((P_E.compProd W).prod π).compProd
+        (M.obsDist.comap (fun z : (Θ × A) × A ↦ (z.1.1, z.2))
+          (measurable_fst.fst.prodMk measurable_snd))).map
+        (fun z ↦ (z.1.1.2, (z.1.2, z.2))) := by rfl
+
+/-- `measBlaidsTargetObsJoint` is a probability measure whenever `P_E`, `π` are probability
+measures and `W` is a Markov kernel. -/
+instance instIsProbabilityMeasureMeasBlaidsTargetObsJoint {Θ A O : Type*} [MeasurableSpace Θ]
+    [MeasurableSpace A] [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O)
+    (P_E : Measure Θ) [IsProbabilityMeasure P_E] (W : Kernel Θ A) [IsMarkovKernel W]
+    (π : Measure A) [IsProbabilityMeasure π] :
+    IsProbabilityMeasure (measBlaidsTargetObsJoint M P_E W π) := by
+  rw [measBlaidsTargetObsJoint_def]
+  exact ⟨by rw [Measure.map_apply (by fun_prop) MeasurableSet.univ, preimage_univ, measure_univ]⟩
+
+/-- Expected information gain $\mathbb{I}(\chi; A_t, O_{t+1} \mid H_t)$ (in nats) on general
+measurable environment and observation spaces `(Θ, O)`. -/
+def measBlaidsInfoGain {Θ A O : Type*} [MeasurableSpace Θ] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ)
+    (W : Kernel Θ A) (π : Measure A) : ℝ :=
+  (InformationTheory.mutualInfo (measBlaidsTargetObsJoint M P_E W π)).toReal
+
+lemma measBlaidsInfoGain_def {Θ A O : Type*} [MeasurableSpace Θ] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ)
+    (W : Kernel Θ A) (π : Measure A) :
+    measBlaidsInfoGain M P_E W π =
+      (InformationTheory.mutualInfo (measBlaidsTargetObsJoint M P_E W π)).toReal := by rfl
+
+/-- `measBlaidsInfoGain` is always nonnegative. -/
+theorem measBlaidsInfoGain_nonneg {Θ A O : Type*} [MeasurableSpace Θ] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ)
+    (W : Kernel Θ A) (π : Measure A) :
+    0 ≤ measBlaidsInfoGain M P_E W π := by
+  rw [measBlaidsInfoGain_def M P_E W π]; exact ENNReal.toReal_nonneg
+
+/-- General measurable-space Blahut–Arimoto Information-Directed Sampling ratio $\Psi_t(\pi)$. -/
+def measBlaidsInfoRatio {Θ A O : Type*} [MeasurableSpace Θ] [Fintype A] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ)
+    (W : Kernel Θ A) (π : Measure A) : ℝ :=
+  measBlaidsExpectedRegret M P_E W π ^ 2 / measBlaidsInfoGain M P_E W π
+
+lemma measBlaidsInfoRatio_def {Θ A O : Type*} [MeasurableSpace Θ] [Fintype A] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ)
+    (W : Kernel Θ A) (π : Measure A) :
+    measBlaidsInfoRatio M P_E W π =
+      measBlaidsExpectedRegret M P_E W π ^ 2 / measBlaidsInfoGain M P_E W π := by rfl
+
+/-- Standard IDS information ratio with measurable optimal-action selector `aStar : Θ → A`. -/
+def measIdsInfoRatio {Θ A O : Type*} [MeasurableSpace Θ] [Fintype A] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ)
+    {aStar : Θ → A} (haStar : Measurable aStar) (π : Measure A) : ℝ :=
+  measBlaidsInfoRatio M P_E (Kernel.deterministic aStar haStar) π
+
+lemma measIdsInfoRatio_def {Θ A O : Type*} [MeasurableSpace Θ] [Fintype A] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ)
+    {aStar : Θ → A} (haStar : Measurable aStar) (π : Measure A) :
+    measIdsInfoRatio M P_E haStar π =
+      measBlaidsInfoRatio M P_E (Kernel.deterministic aStar haStar) π := by rfl
+
+/-- Target-conditioned mean reward $\mathbb{E}[\overline{R}(a) \mid \chi = \tilde{a}, H_t]$
+on general measurable spaces `(Θ, O)`. -/
+def measBlaidsCondMeanReward {Θ A O : Type*} [MeasurableSpace Θ] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ)
+    (W : Kernel Θ A) (a_tar a : A) : ℝ :=
+  if (P_E.compProd W).snd.real {a_tar} = 0 then 0
+  else (∫ p in (Set.univ ×ˢ {a_tar} : Set (Θ × A)), M.meanReward p.1 a ∂(P_E.compProd W)) /
+    (P_E.compProd W).snd.real {a_tar}
+
+lemma measBlaidsCondMeanReward_def {Θ A O : Type*} [MeasurableSpace Θ] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ)
+    (W : Kernel Θ A) (a_tar a : A) :
+    measBlaidsCondMeanReward M P_E W a_tar a =
+      if (P_E.compProd W).snd.real {a_tar} = 0 then 0
+      else (∫ p in (Set.univ ×ˢ {a_tar} : Set (Θ × A)), M.meanReward p.1 a ∂(P_E.compProd W)) /
+        (P_E.compProd W).snd.real {a_tar} := by rfl
+
+/-- Posterior mean reward $\mathbb{E}[\overline{R}(a) \mid H_t]$ on general measurable spaces
+`(Θ, O)`. -/
+def measBlaidsUncondMeanReward {Θ A O : Type*} [MeasurableSpace Θ] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ) (a : A) : ℝ :=
+  ∫ e, M.meanReward e a ∂P_E
+
+lemma measBlaidsUncondMeanReward_def {Θ A O : Type*} [MeasurableSpace Θ] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ) (a : A) :
+    measBlaidsUncondMeanReward M P_E a = ∫ e, M.meanReward e a ∂P_E := by rfl
+
+/-- Target-conditioned reward variance
+$v_t(a) = \mathbb{V}[\mathbb{E}[\overline{R}(a) \mid \chi, H_t] \mid H_t]$ on general
+measurable spaces `(Θ, O)`. -/
+def measBlaidsRewardVariance {Θ A O : Type*} [MeasurableSpace Θ] [Fintype A]
+    [MeasurableSpace A] [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O)
+    (P_E : Measure Θ) (W : Kernel Θ A) (a : A) : ℝ :=
+  ∑ a_tar : A, (P_E.compProd W).snd.real {a_tar} *
+    (measBlaidsCondMeanReward M P_E W a_tar a - measBlaidsUncondMeanReward M P_E a) ^ 2
+
+lemma measBlaidsRewardVariance_def {Θ A O : Type*} [MeasurableSpace Θ] [Fintype A]
+    [MeasurableSpace A] [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O)
+    (P_E : Measure Θ) (W : Kernel Θ A) (a : A) :
+    measBlaidsRewardVariance M P_E W a =
+      ∑ a_tar : A, (P_E.compProd W).snd.real {a_tar} *
+        (measBlaidsCondMeanReward M P_E W a_tar a -
+          measBlaidsUncondMeanReward M P_E a) ^ 2 := by rfl
+
+/-- `measBlaidsRewardVariance` is always nonnegative. -/
+theorem measBlaidsRewardVariance_nonneg {Θ A O : Type*} [MeasurableSpace Θ] [Fintype A]
+    [MeasurableSpace A] [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O)
+    (P_E : Measure Θ) (W : Kernel Θ A) (a : A) :
+    0 ≤ measBlaidsRewardVariance M P_E W a := by
+  rw [measBlaidsRewardVariance_def M P_E W a]
+  exact Finset.sum_nonneg fun _ _ ↦ mul_nonneg ENNReal.toReal_nonneg (sq_nonneg _)
+
+/-- General measurable-space variance-BLAIDS surrogate information ratio. -/
+def measVarianceBlaidsRatio {Θ A O : Type*} [MeasurableSpace Θ] [Fintype A] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ)
+    (W : Kernel Θ A) (π : Measure A) : ℝ :=
+  measBlaidsExpectedRegret M P_E W π ^ 2 /
+    ∑ a : A, π.real {a} * measBlaidsRewardVariance M P_E W a
+
+lemma measVarianceBlaidsRatio_def {Θ A O : Type*} [MeasurableSpace Θ] [Fintype A]
+    [MeasurableSpace A] [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O)
+    (P_E : Measure Θ) (W : Kernel Θ A) (π : Measure A) :
+    measVarianceBlaidsRatio M P_E W π =
+      measBlaidsExpectedRegret M P_E W π ^ 2 /
+        ∑ a : A, π.real {a} * measBlaidsRewardVariance M P_E W a := by rfl
+
+/-- Lift a finite-alphabet `BanditRewardModel` to a `MeasBanditRewardModel`. -/
+def BanditRewardModel.toMeasBanditRewardModel {Θ A O : Type*} [Finite Θ] [MeasurableSpace Θ]
+    [MeasurableSingletonClass Θ] [Finite A] [MeasurableSpace A] [MeasurableSingletonClass A]
+    [Finite O] [MeasurableSpace O] [MeasurableSingletonClass O]
+    (M : BanditRewardModel Θ A O) : MeasBanditRewardModel Θ A O where
+  obsDist := ⟨fun p ↦ (M.obsDist p.1 p.2).toMeasure, Measurable.of_discrete⟩
+  isMarkov_obsDist := ⟨fun p ↦ PMF.toMeasure.isProbabilityMeasure (M.obsDist p.1 p.2)⟩
+  obsReward := M.obsReward
+  measurable_obsReward := Measurable.of_discrete
+
+/-- On finite measurable singleton alphabets, `MeasBanditRewardModel.meanReward` agrees with
+`BanditRewardModel.meanReward`. -/
+theorem measMeanReward_toMeas {Θ A O : Type*} [Finite Θ] [MeasurableSpace Θ]
+    [MeasurableSingletonClass Θ] [Finite A] [MeasurableSpace A] [MeasurableSingletonClass A]
+    [Fintype O] [MeasurableSpace O] [MeasurableSingletonClass O]
+    (M : BanditRewardModel Θ A O) (e : Θ) (a : A) :
+    M.toMeasBanditRewardModel.meanReward e a = M.meanReward e a := by
+  rw [MeasBanditRewardModel.meanReward_def, BanditRewardModel.meanReward_def]
+  change ∫ o, M.obsReward a o ∂(M.obsDist e a).toMeasure = _
+  rw [integral_fintype Integrable.of_finite]
+  refine Finset.sum_congr rfl fun o _ ↦ ?_
+  simp only [smul_eq_mul, Measure.real_def,
+    PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
+
+/-- General Pinsker expectation inequality on arbitrary measurable spaces `(O, ℱ)`: for any
+probability measures `u, v : Measure O` with `klDiv u v ≠ ⊤` and measurable `[0, 1]`-valued
+`f : O → ℝ`, twice the squared expectation difference is bounded by `(klDiv u v).toReal`. -/
+theorem two_mul_sq_integral_sub_le_klDiv {O : Type*} [MeasurableSpace O] (u v : Measure O)
+    [IsProbabilityMeasure u] [IsProbabilityMeasure v] {f : O → ℝ} (hf_meas : Measurable f)
+    (hf : ∀ o, f o ∈ Set.Icc (0 : ℝ) 1) (hkl : InformationTheory.klDiv u v ≠ ⊤) :
+    2 * ((∫ o, f o ∂u) - ∫ o, f o ∂v) ^ 2 ≤ (InformationTheory.klDiv u v).toReal := by
+  have hac : u ≪ v := by
+    by_contra hnot
+    exact hkl (InformationTheory.klDiv_of_not_ac hnot)
+  let g : O → ℝ := fun o ↦ f o - 1 / 2
+  have hg_meas : Measurable g := hf_meas.sub measurable_const
+  have hg_bd : ∀ o, |g o| ≤ 1 / 2 := fun o ↦
+    abs_le.mpr ⟨by dsimp [g]; linarith [(hf o).1], by dsimp [g]; linarith [(hf o).2]⟩
+  have hf_int (μ : Measure O) [IsProbabilityMeasure μ] : Integrable f μ :=
+    (integrable_const (1 : ℝ)).mono' hf_meas.aestronglyMeasurable
+      (ae_of_all _ fun o ↦ by
+        rw [Real.norm_eq_abs, abs_of_nonneg (hf o).1]; exact (hf o).2)
+  have hg_int_u : Integrable g u := (hf_int u).sub (integrable_const _)
+  have hg_int_v : Integrable g v := (hf_int v).sub (integrable_const _)
+  have hshift : (∫ o, f o ∂u) - ∫ o, f o ∂v = (∫ o, g o ∂u) - ∫ o, g o ∂v := by
+    rw [integral_sub (hf_int u) (integrable_const _), integral_sub (hf_int v) (integrable_const _)]
+    simp
+  have hrn_int : Integrable (fun o ↦ (u.rnDeriv v o).toReal) v := Measure.integrable_toReal_rnDeriv
+  have hgrn_int : Integrable (fun o ↦ (u.rnDeriv v o).toReal * g o) v := by
+    have h1 := hrn_int.bdd_mul (c := (1 / 2 : ℝ)) hg_meas.aestronglyMeasurable
+      (ae_of_all _ fun o ↦ by simpa [Real.norm_eq_abs] using hg_bd o)
+    simpa [mul_comm] using h1
+  have hu_rn : ∫ o, g o ∂u = ∫ o, (u.rnDeriv v o).toReal * g o ∂v := by
+    conv_lhs => rw [← Measure.withDensity_rnDeriv_eq u v hac]
+    rw [integral_withDensity_eq_integral_toReal_smul₀
+      (Measure.measurable_rnDeriv u v).aemeasurable (Measure.rnDeriv_lt_top u v)]
+    rfl
+  let S : Set O := {o : O | 1 ≤ (u.rnDeriv v o).toReal}
+  have hS : MeasurableSet S :=
+    measurableSet_le measurable_const (Measure.measurable_rnDeriv u v).ennreal_toReal
+  have hdiff_int : Integrable (fun o ↦ (u.rnDeriv v o).toReal - 1) v :=
+    hrn_int.sub (integrable_const _)
+  have hdiff_zero : ∫ o, ((u.rnDeriv v o).toReal - 1) ∂v = 0 := by
+    rw [integral_sub hrn_int (integrable_const _), Measure.integral_toReal_rnDeriv hac]
+    simp [Measure.real_def]
+  have hsplit : (∫ o in S, ((u.rnDeriv v o).toReal - 1) ∂v) +
+      ∫ o in Sᶜ, ((u.rnDeriv v o).toReal - 1) ∂v = 0 := by
+    rw [integral_add_compl hS hdiff_int, hdiff_zero]
+  have hcompl : ∫ o in Sᶜ, (1 - (u.rnDeriv v o).toReal) ∂v =
+      ∫ o in S, ((u.rnDeriv v o).toReal - 1) ∂v := by
+    have hneg : ∫ o in Sᶜ, (1 - (u.rnDeriv v o).toReal) ∂v =
+        -∫ o in Sᶜ, ((u.rnDeriv v o).toReal - 1) ∂v := by
+      rw [← integral_neg]; congr 1; ext o; ring
+    linarith
+  have hS_real : ∫ o in S, ((u.rnDeriv v o).toReal - 1) ∂v = u.real S - v.real S := by
+    rw [integral_sub hrn_int.integrableOn (integrable_const _).integrableOn]
+    have h1 : ∫ o in S, (u.rnDeriv v o).toReal ∂v = u.real S := by
+      have hwd := setIntegral_withDensity_eq_setIntegral_toReal_smul₀ (E := ℝ)
+        (Measure.measurable_rnDeriv u v).aemeasurable.restrict
+        ((Measure.rnDeriv_lt_top u v).filter_mono ae_restrict_le) (fun _ ↦ (1 : ℝ)) hS
+      rw [Measure.withDensity_rnDeriv_eq u v hac] at hwd
+      simpa [Measure.real_def] using hwd.symm
+    have h2 : ∫ _ in S, (1 : ℝ) ∂v = v.real S := by simp [Measure.real_def]
+    rw [h1, h2]
+  have habs_int : ∫ o, |(u.rnDeriv v o).toReal - 1| ∂v = 2 * (u.real S - v.real S) := by
+    rw [← integral_add_compl hS hdiff_int.abs]
+    have hS_eq : ∫ o in S, |(u.rnDeriv v o).toReal - 1| ∂v =
+        ∫ o in S, ((u.rnDeriv v o).toReal - 1) ∂v :=
+      setIntegral_congr_fun hS fun o ho ↦ abs_of_nonneg (sub_nonneg.mpr ho)
+    have hSc_eq : ∫ o in Sᶜ, |(u.rnDeriv v o).toReal - 1| ∂v =
+        ∫ o in Sᶜ, (1 - (u.rnDeriv v o).toReal) ∂v :=
+      setIntegral_congr_fun hS.compl fun o ho ↦ by
+        rw [abs_of_neg (sub_neg.mpr (lt_of_not_ge ho))]; ring
+    rw [hS_eq, hSc_eq, hcompl, hS_real]; ring
+  have hdiff : |(∫ o, f o ∂u) - ∫ o, f o ∂v| ≤ u.real S - v.real S := by
+    rw [hshift, hu_rn, ← integral_sub hgrn_int hg_int_v]
+    have hrewrite : (fun o ↦ (u.rnDeriv v o).toReal * g o - g o) =
+        fun o ↦ ((u.rnDeriv v o).toReal - 1) * g o := by ext o; ring
+    rw [hrewrite]
+    calc |∫ o, ((u.rnDeriv v o).toReal - 1) * g o ∂v|
+        ≤ ∫ o, |((u.rnDeriv v o).toReal - 1) * g o| ∂v := abs_integral_le_integral_abs
+      _ ≤ ∫ o, |(u.rnDeriv v o).toReal - 1| * (1 / 2 : ℝ) ∂v := by
+          have hint_lhs : Integrable (fun o ↦ |((u.rnDeriv v o).toReal - 1) * g o|) v :=
+            (hdiff_int.abs.mul_const (1 / 2 : ℝ)).mono'
+              (continuous_abs.comp_aestronglyMeasurable
+                (hdiff_int.aestronglyMeasurable.mul hg_meas.aestronglyMeasurable))
+              (ae_of_all _ fun o ↦ by
+                rw [Real.norm_eq_abs, abs_abs, abs_mul]
+                exact mul_le_mul_of_nonneg_left (hg_bd o) (abs_nonneg _))
+          refine integral_mono hint_lhs (hdiff_int.abs.mul_const _) fun o ↦ ?_
+          rw [abs_mul]
+          exact mul_le_mul_of_nonneg_left (hg_bd o) (abs_nonneg _)
+      _ = (∫ o, |(u.rnDeriv v o).toReal - 1| ∂v) * (1 / 2 : ℝ) := integral_mul_const _ _
+      _ = u.real S - v.real S := by rw [habs_int]; ring
+  have habs_sq : ((∫ o, f o ∂u) - ∫ o, f o ∂v) ^ 2 ≤ (u.real S - v.real S) ^ 2 := by
+    rw [← sq_abs ((∫ o, f o ∂u) - ∫ o, f o ∂v)]
+    exact pow_le_pow_left₀ (abs_nonneg _) hdiff 2
+  have hpinsker : 2 * (u.real S - v.real S) ^ 2 ≤ (InformationTheory.klDiv u v).toReal := by
+    have hle := ENNReal.toReal_mono hkl
+      (TauCeti.two_mul_sq_measureReal_sub_le_klDiv (μ := u) (ν := v) hS)
+    rwa [ENNReal.toReal_ofReal (by positivity)] at hle
+  linarith
+
+/-- Joint probability measure of $(\chi, O_{t+1})$ under posterior `P_E`, Markov target kernel
+`W`, and fixed action `a` on arbitrary measurable spaces `(Θ, O)`. -/
+def measActionObsJoint {Θ A O : Type*} [MeasurableSpace Θ] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ)
+    (W : Kernel Θ A) (a : A) : Measure (A × O) :=
+  ((P_E.compProd W).compProd
+    (M.obsDist.comap (fun p : Θ × A ↦ (p.1, a)) (measurable_fst.prodMk measurable_const))).map
+    (fun z ↦ (z.1.2, z.2))
+
+lemma measActionObsJoint_def {Θ A O : Type*} [MeasurableSpace Θ] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ)
+    (W : Kernel Θ A) (a : A) :
+    measActionObsJoint M P_E W a = ((P_E.compProd W).compProd
+      (M.obsDist.comap (fun p : Θ × A ↦ (p.1, a)) (measurable_fst.prodMk measurable_const))).map
+      (fun z ↦ (z.1.2, z.2)) := by rfl
+
+/-- `measActionObsJoint` is a probability measure whenever `P_E` is a probability measure and
+`W` is a Markov kernel. -/
+instance instIsProbabilityMeasureMeasActionObsJoint {Θ A O : Type*} [MeasurableSpace Θ]
+    [MeasurableSpace A] [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O)
+    (P_E : Measure Θ) [IsProbabilityMeasure P_E] (W : Kernel Θ A) [IsMarkovKernel W] (a : A) :
+    IsProbabilityMeasure (measActionObsJoint M P_E W a) := by
+  rw [measActionObsJoint_def]
+  exact ⟨by rw [Measure.map_apply (by fun_prop) MeasurableSet.univ, preimage_univ, measure_univ]⟩
+
+/-- Action-conditioned mutual information $\mathbb{I}(\chi; O_{t+1} \mid A_t = a, H_t)$ (in nats)
+on arbitrary measurable spaces `(Θ, O)`. -/
+def measActionObsMutualInfo {Θ A O : Type*} [MeasurableSpace Θ] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ)
+    (W : Kernel Θ A) (a : A) : ℝ :=
+  (InformationTheory.mutualInfo (measActionObsJoint M P_E W a)).toReal
+
+lemma measActionObsMutualInfo_def {Θ A O : Type*} [MeasurableSpace Θ] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ)
+    (W : Kernel Θ A) (a : A) :
+    measActionObsMutualInfo M P_E W a =
+      (InformationTheory.mutualInfo (measActionObsJoint M P_E W a)).toReal := by rfl
+
+/-- `measActionObsMutualInfo` is always nonnegative. -/
+theorem measActionObsMutualInfo_nonneg {Θ A O : Type*} [MeasurableSpace Θ] [MeasurableSpace A]
+    [MeasurableSpace O] (M : MeasBanditRewardModel Θ A O) (P_E : Measure Θ)
+    (W : Kernel Θ A) (a : A) :
+    0 ≤ measActionObsMutualInfo M P_E W a := by
+  rw [measActionObsMutualInfo_def M P_E W a]; exact ENNReal.toReal_nonneg
+
+end MeasBanditModel
 
 end Papers.arxiv_2110_13973
 

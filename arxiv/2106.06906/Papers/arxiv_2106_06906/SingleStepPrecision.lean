@@ -54,31 +54,31 @@ Error* (arXiv:2106.06906v1).
 
 ## Source correspondence
 
-- `\label{eqn:thm1}`: 3×3 block LMI (`oneStepLMI`, `oneStepLMI_iff_terminalJosephCov_le`).
-- `\label{thm:1}`: soundness, Kalman gain optimality, objective equivalence, and zero-precision
+- Eq. (20) (Theorem 1): 3×3 block LMI (`oneStepLMI`, `oneStepLMI_iff_terminalJosephCov_le`).
+- Theorem 1: soundness, Kalman gain optimality, objective equivalence, and zero-precision
   sensor pruning (`oneStepLMI_feasible_trace_le`,
   `exists_oneStepLMI_feasible_iff_kalman_trace_le`, `oneStepLMI_feasibleObjectives_eq`,
   `oneStepLMI_sInf_eq`, `oneStepLMI_pruned_of_nonneg`).
-- `\label{rem:improveSparseness}`: iteratively reweighted $l_1$ objective, weight update, and
+- Remark 1: iteratively reweighted $l_1$ objective, weight update, and
   concave log-det majorization (`reweightedL1Objective`, `nextPrecisionWeights`,
   `reweightedL1Objective_eq_sum`, `reweightedL1_logDet_majorization`).
 
 ## Formalization Notes
 
-- In `\label{eqn:thm1}` of `double.tex` (`arXiv:2106.06906v1`), the
+- In Eq. (20) of `double.tex` (`arXiv:2106.06906v1`), the
   `(1,3)` block is written as unmasked `K_k` (which has `m * nx` rows rather than the `nx` rows of
-  `F`), whereas the proof of `\label{thm:1}` uses `M_m K_k` (which has `nx` rows).
+  `F`), whereas the proof of Theorem 1 uses `M_m K_k` (which has `nx` rows).
   `terminalStateMask_one_eq_cast` and `card_liftedState_gt_of_two_le` formalize why `M_1` reduces
   to the canonical equivalence `(Fin 1 × Fin nx) ≃ Fin nx` when `m = 1` while `nx < m * nx`
   whenever `m ≥ 2` and `nx ≥ 1`.
-- In `\label{thm:1}`, the constraint `0 ≤ s_k ≤ s_k^{max}` permits zero precision entries
+- In Theorem 1, the constraint `0 ≤ s_k ≤ s_k^{max}` permits zero precision entries
   `s_{k,i} = 0`, at which `S_k` is singular and `R_k = S_k⁻¹` is undefined; exact equivalence with
   `R_k = S_k⁻¹` holds on `0 < s_{k,i}` (`exists_oneStepLMI_feasible_iff_kalman_trace_le`,
   `oneStepLMI_sInf_eq`), while `0 ≤ s_{k,i}` remains sound under Moore–Penrose pseudoinverse
   pruning (`oneStepLMI_pruned_of_nonneg`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2106_06906
 
@@ -117,7 +117,8 @@ lemma oneStepLMI_def (nx m : ℕ) (hm : 0 < m) {ny : ℕ → ℕ} {k : ℕ}
           (terminalStateMask nx m hm * K))
         (Matrix.fromRows (terminalStateMask nx m hm * (1 - K * C) * CFC.sqrt Pminus)ᵀ
           (terminalStateMask nx m hm * K)ᵀ)
-        (Matrix.fromBlocks 1 0 0 (precisionDiag s)) :=
+        (Matrix.fromBlocks 1 0 0 (precisionDiag s)) := by
+  unfold oneStepLMI
   rfl
 
 /-- Entry `(i, j)` of `oneStepLMI nx m hm Pminus C s K F`. -/
@@ -134,7 +135,8 @@ lemma oneStepLMI_def (nx m : ℕ) (hm : 0 < m) {ny : ℕ → ℕ} {k : ℕ}
           (terminalStateMask nx m hm * K))
         (Matrix.fromRows (terminalStateMask nx m hm * (1 - K * C) * CFC.sqrt Pminus)ᵀ
           (terminalStateMask nx m hm * K)ᵀ)
-        (Matrix.fromBlocks 1 0 0 (precisionDiag s)) i j :=
+        (Matrix.fromBlocks 1 0 0 (precisionDiag s)) i j := by
+  unfold oneStepLMI
   rfl
 
 private lemma oneStepLMI_schur_identity (nx m : ℕ) (hm : 0 < m) {ny : ℕ → ℕ} {k : ℕ}
@@ -361,7 +363,7 @@ theorem terminalStateMask_one_eq_cast (nx : ℕ) (hm : 0 < 1) :
   rfl
 
 /-- Whenever `m ≥ 2` and `nx ≥ 1`, the lifted state space `Fin m × Fin nx` has strictly greater
-cardinality than `Fin nx`, showing why the unmasked `(1,3)` block `K` in `\label{eqn:thm1}`
+cardinality than `Fin nx`, showing why the unmasked `(1,3)` block `K` in Eq. (20)
 has strictly more rows than `F` whereas `M_m K` has `Fin nx` rows matching `F`. -/
 theorem card_liftedState_gt_of_two_le (nx m : ℕ) (hm : 2 ≤ m) (hnx : 1 ≤ nx) :
     Fintype.card (Fin nx) < Fintype.card (Fin m × Fin nx) := by
@@ -378,7 +380,8 @@ def reweightedL1Objective {ι : Type*} [Fintype ι] [DecidableEq ι] (w s : ι �
 
 /-- Definitional unfolding of `reweightedL1Objective`. -/
 lemma reweightedL1Objective_def {ι : Type*} [Fintype ι] [DecidableEq ι] (w s : ι → ℝ) :
-    reweightedL1Objective w s = (precisionDiag w * precisionDiag s).trace :=
+    reweightedL1Objective w s = (precisionDiag w * precisionDiag s).trace := by
+  unfold reweightedL1Objective
   rfl
 
 /-- Expansion of `reweightedL1Objective w s` as the finite sum `∑ i, w i * s i`. -/
@@ -396,7 +399,8 @@ noncomputable def nextPrecisionWeights {ι : Type*} [DecidableEq ι] (s : ι →
 
 /-- Definitional unfolding of `nextPrecisionWeights`. -/
 lemma nextPrecisionWeights_def {ι : Type*} [DecidableEq ι] (s : ι → ℝ) (ε : ℝ) :
-    nextPrecisionWeights s ε = reweightedPrecisionDiag s ε :=
+    nextPrecisionWeights s ε = reweightedPrecisionDiag s ε := by
+  unfold nextPrecisionWeights
   rfl
 
 /-- Entry `(i, j)` of `nextPrecisionWeights s ε`. -/

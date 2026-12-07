@@ -60,8 +60,7 @@ proved under standard Lean axioms.
 ## Source correspondence
 
 Corresponds to the polylogarithm analytic background in `siegel_arxiv_v3.tex`
-(`arXiv:2109.10136v3`, Sections 1 and 4, including Lemma `\label{lemdev}` and Section
-`\label{subsecpolylogs}`).
+(`arXiv:2109.10136v3`, Sections 1 and 4, including Lemma 4 and Section 4.7).
 
 ## Formalization notes
 

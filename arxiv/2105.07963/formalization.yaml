@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2105.07963"
     source_category: "arxiv"
     arxiv: "2105.07963"
-    arxiv_version: "v2"
+    arxiv_version: "v1"
     doi: "10.1093/imanum/drad104"
 
 related_formalizations:

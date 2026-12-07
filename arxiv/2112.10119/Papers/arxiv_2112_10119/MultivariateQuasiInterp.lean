@@ -281,7 +281,7 @@ theorem multiQuasiInterp_poly_eq {k : ℕ} (p : Fin k → ℕ) {h : ℝ} (hh : 0
   simpa [Polynomial.eval_pow, Polynomial.eval_X] using
     BSpline.speleersQuasiInterp_poly_eq (p l) hh.ne' hdl (x l)
 
-/-! ### 2. Coefficient Invariance (Repaired `Cor. \ref{cormulti}`) and Erratum #3 -/
+/-! ### 2. Coefficient Invariance (Repaired Corollary 3.8) and Discrepancy #3 -/
 
 private lemma integrable_pow_mul_qKernelScaled (d r : ℕ) {h : ℝ} (hh : 0 < h) (m : ℤ) :
     Integrable (fun t : ℝ ↦ t ^ d * qKernelScaled (r + 1) h (t - (m : ℝ) * h)) := by
@@ -350,7 +350,7 @@ private lemma multiQAverage_mvPolynomial_eq {k : ℕ} (q : ℕ) (P : MvPolynomia
     rw [← integral_const_mul]
     exact integral_congr_ae (Filter.Eventually.of_forall fun x ↦ by ring)
 
-/-- **Repaired Corollary `\ref{cormulti}`** (Section 3.3, line 776): for any tensor-product
+/-- **Repaired Corollary 3.8** (Section 3.3, line 776): for any tensor-product
 polynomial `P ∈ \Pi^{\mathbf{p}}` (`∀ l, P.degreeOf l ≤ p l`), `0 < h`, `q : ℕ`, and
 `n : Fin k → ℤ`, `multiSpeleersLinear (p + q)` on the `q`-average data of `P` equals
 `multiSpeleersLinear p` on the point-value data of `P`. -/
@@ -516,7 +516,7 @@ private lemma multiQAverage_one_sumSq (j : Fin 2 → ℤ) :
   rw [h1_eq, h2_eq]
   ring
 
-/-- **Erratum #3 counterexample** (`Cor. \ref{cormulti}`, line 779): the printed RHS
+/-- **Discrepancy #3 counterexample** (Corollary 3.8, line 779): the printed RHS
 `L_{\mathbf{p}}(f^q_{\mathbf{n},\mathbf{p}})` disagrees with
 `L_{\mathbf{p}+\mathbf{q}}(f^q_{\mathbf{n},\mathbf{p}+\mathbf{q}})` already for `k = 2`,
 `p = ![2, 2]`, `q = 1`, `h = 1`, `n = ![0, 0]` on `P(x, y) = x^2 + y^2` (`-1/2 ≠ -1/3`). -/

@@ -23,7 +23,7 @@ import Mathlib.Topology.Baire.CompleteMetrizable
 # Generic Unboundedness of Derivative Arc Integrals in the Disk Algebra
 
 This module proves the main results of Yiannis Galanos's paper *"Genericity of a result in
-Nevanlinna Theory"* (`arXiv:2111.11990v1`) under standard Lean axioms. Starting from the
+Nevanlinna Theory"* (`arXiv:2111.11990v2`) under standard Lean axioms. Starting from the
 explicit lacunary function $f \in A(\mathbb{D})$ with $f' \notin N^+$, it localizes the failure
 of bounded characteristic to an arbitrary open arc around a singular angle $\theta_0$, transports
 this singularity to any nontrivial arc $(A, B)$ via the rotation action $g(z) = f(z e^{iw})$,
@@ -69,14 +69,14 @@ derivative arc integrals on every nontrivial arc $(A, B)$.
 
 ## Source correspondence
 
-* `arXiv:2111.11990v1`, Section 3, Proposition 3.1:
+* `arXiv:2111.11990v2`, Section 3, Proposition 3.1:
   `exists_angle_iSup_arcLogDerivIntegral_eq_top`.
-* `arXiv:2111.11990v1`, Section 3, Proposition 3.2:
+* `arXiv:2111.11990v2`, Section 3, Proposition 3.2:
   `diskRotate`, `diskDeriv_diskRotate`, `arcLogDerivIntegral_diskRotate`,
   `exists_diskAlgebra_iSup_arcLogDerivIntegral_eq_top`.
-* `arXiv:2111.11990v1`, Section 3, item 2 and Remark 3.2:
+* `arXiv:2111.11990v2`, Section 3, item 2 and Remark 3.2:
   `boundedArcLogDerivSubmodule`, `isGδ_and_dense_unbounded_arcLogDerivIntegral`.
-* `arXiv:2111.11990v1`, Section 3, Theorem 3.1:
+* `arXiv:2111.11990v2`, Section 3, Theorem 3.1:
   `genericUnboundedArcDerivSet`, `isGδ_and_dense_genericUnboundedArcDerivSet`,
   `nonempty_genericUnboundedArcDerivSet`,
   `exists_diskAlgebra_forall_iSup_arcLogDerivIntegral_eq_top`,

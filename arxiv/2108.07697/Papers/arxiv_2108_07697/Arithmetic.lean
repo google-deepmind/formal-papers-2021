@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Keneth Adrian Precillas Dagal, Jose Arnaldo
    Bebita Dris, "On the quantity $I(q^k) + I(n^2)$ where $q^k n^2$ is an odd perfect number --
-   Part II", arXiv:2108.07697 (v1), https://arxiv.org/abs/2108.07697. Original paper copyright
+   Part II", arXiv:2108.07697 (v2), https://arxiv.org/abs/2108.07697. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 
 Arithmetic functions $D(x) = 2x - \sigma_1(x)$ and $s(x) = \sigma_1(x) - x$, prime-power
 evaluations, and multiplicativity/submultiplicativity identities for $\sigma_1$, $I$, and $D$
-from Section 1 of Dagal and Dris (`arXiv:2108.07697v1`).
+from Section 1 of Dagal and Dris (`arXiv:2108.07697v2`).
 
 ## Main declarations
 
@@ -40,7 +40,7 @@ from Section 1 of Dagal and Dris (`arXiv:2108.07697v1`).
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2108.07697v1`), Section 1 (Introduction,
+- `main.tex` (`arXiv:2108.07697v2`), Section 1 (Introduction,
   lines 41--58): definitions of $\sigma$, $D$, $s$, $I$, submultiplicativity of $\sigma$, $I$,
   and $D$, and the identity $D(u) D(v) - D(uv) = 2 s(u) s(v)$.
 

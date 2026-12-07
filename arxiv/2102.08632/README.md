@@ -1,10 +1,12 @@
-# Random Sampling and Reconstruction in Reproducing Kernel Subspace of Mixed Lebesgue Spaces (`arXiv:2102.08632v1`)
+# Random Sampling and Reconstruction in Reproducing Kernel Subspace of Mixed Lebesgue Spaces (`arXiv:2102.08632v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
 The notes below record the mathematical discrepancies identified during the Lean 4 formalization of
 Prashant Goyal, Dhiraj Patel, and Sivananthan Sampath, *Random sampling and reconstruction in
-reproducing kernel subspace of mixed Lebesgue spaces* (`arXiv:2102.08632v1`, compiled source
+reproducing kernel subspace of mixed Lebesgue spaces* (`arXiv:2102.08632v2`, compiled source
 `Random.tex`). Each entry below includes an explicit Lean 4
 counterexample on genuine continuous compactly supported reproducing kernel subspaces satisfying
 every standing hypothesis of the paper (`ErrataCore.lean` and `Errata.lean`), together with the
@@ -249,23 +251,70 @@ corresponding amended theorem in the formalization.
   (`Papers/arxiv_2102_08632/CompactnessCovering.lean`), using `C₀ = 4^{n+1} N₀(Γ)`, `(R, S)`-independent
   `C₁` with the $1/(n+2)$ exponent, and `Real.log (max 1 (8 * D / ε))`.
 
+---
+
+### 8. Lemma 4.4 and Theorem 4.5 (`Random.tex:403–406, 499, 507–546`): Implicit `R, S ≥ 1` and `n ≥ 1` hypotheses
+
+- **Source location**: `Random.tex`, Lemma 4.4 (`403–406`, proof line `499`),
+  Theorem 4.5 (`507–518`, proof lines `537, 543`), and Example 4.1 (`573–585`).
+- **Source statement**: The statements of Lemma 4.4 and Theorem 4.5 omit `n ≥ 1` (the standing
+  positive spatial-dimension convention used throughout `Random.tex:131, 155, 186, 550, 571`)
+  and omit `R, S ≥ 1`, even though the proof of Lemma 4.4 explicitly states `where R, S ≥ 1`
+  (`Random.tex:499`) and the proof of Theorem 4.5 relies on $R^{n/p} S^{1/q} \ge 1$,
+  $R^{np} S^q \ge 1$, and $R, S \ge 1$ (`Random.tex:537, 543`).
+- **Note**:
+  1. In Lemma 4.4 (`Papers.arxiv_2102_08632.lemma4_3_chaining`,
+     `Papers/arxiv_2102_08632/Chaining.lean`), the `R, S ≥ 1` restriction from `Random.tex:499`
+     is not mathematically required: when $0 < R, S$ and $R + S < 1$ with
+     $V(R, S, \delta) \ne \emptyset$, the concentration condition gives
+     $1 - \delta \le \|f\|_{L^{p,q}(C_{R,S})} \le \frac{k}{1-\delta} R^{n/p} S^{1/q} \le
+     \frac{k}{1-\delta} (R + S)^{n/p + 1/q}$, bounding $(R + S)^{n^2 + n}$ away from $0$
+     independently of $R, S$, so `lemma4_3_chaining` holds for all $R, S > 0$.
+  2. In Theorem 4.5 (`Papers.arxiv_2102_08632.thm4_4_sampling_repaired`,
+     `Papers/arxiv_2102_08632/MainSampling.lean`) and Example 4.1
+     (`example4_5_gen_sample_threshold_repaired`, `example4_5_sample_threshold_repaired`,
+     `Papers/arxiv_2102_08632/Example45.lean`), the hypotheses `1 ≤ R` and `1 ≤ S₀` are
+     genuinely necessary: when $R < 1$ or $S < 1$, a function $f \in V^\star(R, S, \delta)$
+     supported inside $C_{R,S}$ has mean $|f|$ equal to $(R^n S)^{-1} \|f\|_{L^{1,1}} >
+     \|f\|_{L^{1,1}}$ on $C_{R,S}$, so at $p = q = 1$ (where $1 - pq = 0$ and
+     $D^{1-pq} = 1$) the sample sum $\sum_{i,j} |f(x_i, y_j)|$ concentrates around
+     $l m (R^n S)^{-1} \|f\|_{L^{1,1}}$ and violates the claimed upper bound
+     $l m (1 + \mu D^{1 - pq}) \|f\|_{L^{1,1}}$ with probability tending to $1$ as
+     $l m \to \infty$.
+- **Counterexample (`ErrataCore.lean`)**:
+  `Papers.arxiv_2102_08632.erratum_theorem4_5_small_cube_counterexample` constructs at
+  $n = 1, p = q = 1, R = S = 1/2, \delta = \mu = 1/2$ a continuous compactly supported rank-1
+  orthonormal kernel $K(z, w) = \psi(z)\psi(w)$ supported on $C_{1/2, 1/2}$ satisfying all
+  standing kernel assumptions, together with $f \in V^\star(1/2, 1/2, 1/2)$ of unit $L^{1,1}$
+  norm whose i.i.d. uniform samples on $C_{1/2, 1/2}$ violate the Theorem 4.5 probability lower
+  bound for every choice of constants $G > 0, C_2 > 0, k > 0$ when $l = 1$ and $m$ is
+  sufficiently large.
+- **Amended formalization**: `Papers.arxiv_2102_08632.lemma4_3_chaining`
+  (`Papers/arxiv_2102_08632/Chaining.lean`, proved for all `0 < R, 0 < S₀` and `0 < n`),
+  `Papers.arxiv_2102_08632.thm4_4_sampling_repaired`
+  (`Papers/arxiv_2102_08632/MainSampling.lean`), and
+  `Papers.arxiv_2102_08632.example4_5_gen_sample_threshold_repaired`,
+  `Papers.arxiv_2102_08632.example4_5_sample_threshold_repaired`
+  (`Papers/arxiv_2102_08632/Example45.lean`, explicitly requiring `0 < n`, `1 ≤ R`, and
+  `1 ≤ S₀`).
+
 ## Source & Attribution
 
 - **Title**: *Random sampling and reconstruction in reproducing kernel subspace of mixed Lebesgue spaces*
 - **Author(s)**: Prashant Goyal, Dhiraj Patel, Sivananthan Sampath
 - **Copyright**: Copyright © 2021 Prashant Goyal, Dhiraj Patel, Sivananthan Sampath (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.08632 (`arXiv:2102.08632v1`); DOI: https://doi.org/10.1002/mma.8821; *Math. Methods Appl. Sci.* (Wiley)
+- **Source**: https://arxiv.org/abs/2102.08632 (`arXiv:2102.08632v2`); DOI: https://doi.org/10.1002/mma.8821; *Math. Methods Appl. Sci.* (Wiley)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-This directory formalizes the compiled mathematical source `Random.tex` (`arXiv:2102.08632v1`, lines 66–718) inside `namespace Papers.arxiv_2102_08632`, verified strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). In Section 4's tent-frame construction (`Example45.lean`), the subspace identity `V_φ = V` is proved in full mixed `(p, q)` generality on the product lattice `(2/3)ℤ^{n+1}` (`tentSubspace_eq_reproducingSubspace`) and for diagonal exponents `p = q` (`L^p`) on arbitrary countable `(2/3)`-separated sets `Λ ⊂ ℝ^{n+1}` (`tentSubspaceLp_eq_reproducingSubspace`, as mixed `ℓ^{p, q}(Λ)` in Definition 2.1 requires a product lattice), while all kernel assumptions, Gaussian bounds, and sampling thresholds hold for arbitrary `(2/3)`-separated `Λ`.
+This directory formalizes the compiled mathematical source `Random.tex` (`arXiv:2102.08632v2`, lines 66–717) inside `namespace Papers.arxiv_2102_08632`, verified strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), under the paper's standing positive spatial-dimension convention `n ≥ 1` (`0 < n`, matching `x ∈ ℝ^n`, `2/n`, `S_n`, and `Γ(n/2)` in `Random.tex:131, 155, 186, 550, 571`). In Section 4's tent-frame construction (`Example45.lean`), the subspace identity `V_φ = V` is proved in full mixed `(p, q)` generality on the product lattice `(2/3)ℤ^{n+1}` (`tentSubspace_eq_reproducingSubspace`) and for diagonal exponents `p = q` (`L^p`) on arbitrary countable `(2/3)`-separated sets `Λ ⊂ ℝ^{n+1}` (`tentSubspaceLp_eq_reproducingSubspace`, as mixed `ℓ^{p, q}(Λ)` in Definition 2.1 requires a product lattice), while all kernel assumptions, Gaussian bounds, and sampling thresholds hold for arbitrary `(2/3)`-separated `Λ`.
 
 All definitions and theorems are stated on canonical shared carriers (`MeasureTheory.eMixedLpNorm`, `MeasureTheory.mixedLpNorm`, `MeasureTheory.MemMixedLp`, `MeasureTheory.pdf.IsUniform`, `ProbabilityTheory.iIndepFun`). Rather than taking the cited frame expansion from Jiang–Sun [JS] as a black box, the formalization constructs the uniform grid `(gridX, gridY)` and dual frame `(Φ, Φ̃)` and proves the frame decomposition (`exists_frameDecomposition`) directly via mixed-norm Schur tests and Neumann series inversion under standard Lean axioms.
 
-Seven statement discrepancies identified in `arXiv:2102.08632v1` are disproved on genuine carriers in `ErrataCore.lean` and `Errata.lean` and documented alongside their amended statements in `## Formalization Notes`.
+Eight statement discrepancies identified in `arXiv:2102.08632v2` are disproved on genuine carriers in `ErrataCore.lean` and `Errata.lean` and documented alongside their amended statements in `## Formalization Notes`.
 
 ## Source-to-Module Mapping
 
@@ -281,4 +330,4 @@ Seven statement discrepancies identified in `arXiv:2102.08632v1` are disproved o
 | Section 4 (`403–505`, Lemma 4.4) | Dyadic chaining tail bound over `ε`-nets of `unitConcentratedSet` (`lemma4_3_chaining`) | `Papers/arxiv_2102_08632/Chaining.lean` |
 | Section 4 (`507–546`, Theorem 4.5) | Repaired main random sampling theorem (`thm4_4_sampling_repaired`) | `Papers/arxiv_2102_08632/MainSampling.lean` |
 | Section 4 (`548–586`, Example 4.1) | Repaired tent function `phiExample`, separated/lattice kernels `kernelExampleGen` and `kernelExample`, Gaussian decay (`kernelExampleGen_gaussian_decay`), kernel assumptions, subspace identifications (`tentSubspace`, `tentSubspaceLp`), amended thresholds (`example4_5_gen_sample_threshold_repaired`, `example4_5_sample_threshold_repaired`), joint witness (`example4_5_joint_sampling_witness`) | `Papers/arxiv_2102_08632/Example45.lean` |
-| Compiled discrepancies | Genuine-carrier counterexamples for Formalization notes 1–7 | `Papers/arxiv_2102_08632/ErrataCore.lean`, `Papers/arxiv_2102_08632/Errata.lean` |
+| Compiled discrepancies | Genuine-carrier counterexamples for Formalization notes 1–8 | `Papers/arxiv_2102_08632/ErrataCore.lean`, `Papers/arxiv_2102_08632/Errata.lean` |

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roberto Beneduci, Emmanuel Frion,
-   Jean-Pierre Gazeau, "Quantum Description of Angles in the Plane", arXiv:2111.11501 (v1),
+   Jean-Pierre Gazeau, "Quantum Description of Angles in the Plane", arXiv:2111.11501 (v2),
    https://arxiv.org/abs/2111.11501, DOI: https://doi.org/10.14311/AP.2022.62.0008. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 # Spin-1/2 Coherent States, Quaternions, and the Upper Hemisphere Parameterization
 
 Formalization of Section 4.3 (and the quaternion isomorphism completing Eq. `seqiso`) of Beneduci,
-Frion, and Gazeau, *Quantum Description of Angles in the Plane* (`arXiv:2111.11501v1`), under
+Frion, and Gazeau, *Quantum Description of Angles in the Plane* (`arXiv:2111.11501v2`), under
 standard Lean axioms.
 
 ## Main declarations
@@ -49,13 +49,13 @@ standard Lean axioms.
 
 ## Source correspondence & errata
 
-`QuantumAnglesPlane.tex` (`arXiv:2111.11501v1`), Sections 4 & 4.3:
+`QuantumAnglesPlane.tex` (`arXiv:2111.11501v2`), Sections 4 & 4.3:
 `\eqref{operatorD}`/`\eqref{flipcol}` (`spinHalfCoherent`, `coherentSU2`),
 `\eqref{C2H}`/`\eqref{HRSU2 }` (`quatToC2`, `quatToPaperMatrix`, `posRealProdSU2EquivQuat`),
 `\eqref{entangstates}` & lines 925–927 (`tensorToC2_symm_spinHalfCoherent`,
 `paper_entangstates_counterexample`), Fig. `\ref{halfsph}` (`UpperHemisphere`, `coherentToHemi`).
 
-Erratum (`arXiv:2111.11501v1`, Eq. `\eqref{entangstates}`, lines 925–926): the paper swaps the
+Erratum (`arXiv:2111.11501v2`, Eq. `\eqref{entangstates}`, lines 925–926): the paper swaps the
 `i e₁ = |0⟩ ⊗ |π/2⟩` and `i e₂ = |π/2⟩ ⊗ |0⟩` components relative to line 782 and Eq.
 `\eqref{operatorD}`; `paper_entangstates_counterexample` proves the mismatch at `θ = φ = π / 2`,
 and `tensorToC2_symm_spinHalfCoherent` gives the exact expansion.

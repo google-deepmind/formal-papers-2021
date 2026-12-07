@@ -28,7 +28,7 @@ import Papers.arxiv_2112_10119.CellAvgPoint1D
 Formalizes the tensor-product structure and polynomial exactness from Section 2.2 ($k$D case)
 and Appendix A (2D case) of Amat–Levin–Ruiz-Alvarez–Yáñez (`arXiv:2112.10119`):
 iterated 1D coordinate factorization of `multiCellAverage` and `multiCellAvgApprox`
-(`\eqref{ecuacion2general}`–`\eqref{ecuacion4general}`) and exact reproduction of multivariate
+(Eq. (63)–Eq. (66)) and exact reproduction of multivariate
 tensor-product polynomials $\Pi_k^{(2\mathbf{m}+\mathbf{1})}$, all under standard Lean axioms.
 
 ## Main declarations
@@ -269,7 +269,7 @@ private lemma cellAverage_eq_setIntegral_Icc {g : ℝ → ℝ} {a h : ℝ} (hh :
     setIntegral_congr_set Ioc_ae_eq_Icc]
 
 /-- Iterated outer 1D cell average factorization for `multiCellAverage`
-(`\eqref{ecuacion2general}`). -/
+(Eq. (63)). -/
 theorem multiCellAverage_succ_outer {k : ℕ} {f : (Fin (k + 1) → ℝ) → ℝ}
     {s h : Fin (k + 1) → ℝ} (hh : ∀ l, 0 ≤ h l) (hf : ContinuousOn f (cellBox s h)) :
     multiCellAverage f h s =

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Edileno de Almeida Santos, Sergio
    Rodrigues, "Positive characteristic Darboux-Jouanolou integrability of differential forms",
-   arXiv:2102.00520, https://arxiv.org/abs/2102.00520, DOI:
+   arXiv:2102.00520v1, https://arxiv.org/abs/2102.00520v1, DOI:
    https://doi.org/10.1016/j.jpaa.2022.107195. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -22,7 +22,7 @@ import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 
 Provides exterior-algebra calculations in characteristic `2`, the polynomial `1`-form builder
 `polyForm1`, the `B₄` logarithmic dependence witness, and non-integrability properties of
-`form3 B = z₂ dz₀ + B(z₀) dz₁ + B(z₀) z₁ dz₂` over `ZMod 2` (`Papers.«arxiv-2102.00520»`).
+`form3 B = z₂ dz₀ + B(z₀) dz₁ + B(z₀) z₁ dz₂` over `ZMod 2` (`Papers.arxiv_2102_00520`).
 -/
 
 public section

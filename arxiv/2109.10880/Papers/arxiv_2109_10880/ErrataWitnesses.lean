@@ -22,7 +22,7 @@ import TauCeti.Analysis.Matrix.L2OpNorm
 /-!
 # Source Discrepancy Counterexamples and Non-Vacuity Witnesses
 
-Standard-Lean-axioms-only counterexamples refuting literal misstatements in `arXiv:2109.10880v1`
+Standard-Lean-axioms-only counterexamples refuting literal misstatements in `arXiv:2109.10880v2`
 (`TProd_Major_Ind_v3.tex`), together with nontrivial `m = 2, p = 2,
 N = 2` joint non-vacuity witnesses on non-scalar tensors for the repaired theorems in §§4.1–4.3:
 
@@ -152,7 +152,7 @@ end Helpers
 section CoreAndMajorizationErrata
 
 /-- Refutes the literal T-product display `fold (bcirc C * unfold C)` (`\label{eq:T prod def}`,
-`arXiv:2109.10880v1`, line 215), which omits `unfold D`. -/
+`arXiv:2109.10880v2`, line 215), which omits `unfold D`. -/
 theorem refutes_tProd_literal_display :
     ∃ (C D : Tensor3D (Fin 2) (Fin 2) 2 ℝ),
       tProd C D ≠ fold (bcirc C * unfold C) := by
@@ -171,7 +171,7 @@ theorem refutes_tProd_literal_display :
   simp [tIdentity_def] at h00
 
 /-- Refutes the literal forward implications `(1) ⟹ (2)` and `(1) ⟹ (3)` of
-`\label{thm:weak int average thm 7}` (`arXiv:2109.10880v1`, lines 898–916) when `MonotoneOn` on
+`\label{thm:weak int average thm 7}` (`arXiv:2109.10880v2`, lines 898–916) when `MonotoneOn` on
 `(0, ∞)` is omitted: `f(x) = x⁻¹` satisfies `ContinuousOn`, nonnegativity, `log`-`exp` convexity,
 and `exp` convexity, yet violates both norm inequalities under weak log-majorization. -/
 theorem refutes_weak_log_maj_without_monotone :
@@ -303,7 +303,7 @@ end CoreAndMajorizationErrata
 section KyFanProbErrata
 
 /-- Refutes the proof equality `Pr(‖g(S)‖_{(k)} ≥ θ) = Pr(‖exp(t g(S))‖_{(k)} ≥ exp(θ t))`
-(`arXiv:2109.10880v1`,
+(`arXiv:2109.10880v2`,
 line 1751) for `k = 2`, `g(x) = x`, `S = tIdentity`, `t = 1`, `θ = 2`. -/
 theorem refutes_eq2_kyFan_equality_of_pos :
     let P : Measure Unit := Measure.dirac ()
@@ -365,7 +365,7 @@ theorem refutes_nonTPSD_kyFan_markov_step :
   nlinarith [Real.exp_pos (-1 : ℝ)]
 
 /-- Refutes the literal statement of `\label{thm:Ky Fan norm prob bound for fun of tensors sum}`
-(`arXiv:2109.10880v1`, lines 1737–1742) with `exp(-θ t)` instead of `exp(-θ t / min k (p * m))`
+(`arXiv:2109.10880v2`, lines 1737–1742) with `exp(-θ t)` instead of `exp(-θ t / min k (p * m))`
 even under all theorem hypotheses (`iIndepFun`, `IsHermitian`, `Measurable`, `IsTPSD`, `hcond`). -/
 theorem refutes_thm_kyFan_prob_bound_literal :
     ∃ (m p N n k : ℕ) (_ : NeZero m) (_ : NeZero p) (_ : NeZero N)
@@ -456,7 +456,7 @@ theorem refutes_thm_kyFan_prob_bound_literal :
   exact hgt
 
 /-- Refutes the `a_l^{l s}` coefficient exponent in `\label{thm:Ky Fan norm prob bound for fun
-of tensors sum}` and `\label{thm:Generalized Tensor Bernstein Bound}` (`arXiv:2109.10880v1`,
+of tensors sum}` and `\label{thm:Generalized Tensor Bernstein Bound}` (`arXiv:2109.10880v2`,
 lines 167, 1739, 1764, 1771, 2042) even with `k = 1` (`min k (p * m) = 1`) and `m = p = N = 2`.
 -/
 theorem refutes_poly_bound_a_pow_ls :
@@ -563,7 +563,7 @@ end KyFanProbErrata
 section GueAndSubexpErrata
 
 /-- Refutes convergence/integrability of the literal `Ψ` integrand in
-`\label{lma:exp of largest T eigen tensor exponential}` (`arXiv:2109.10880v1`, line 1817), which
+`\label{lma:exp of largest T eigen tensor exponential}` (`arXiv:2109.10880v2`, line 1817), which
 prints `+ c₂ m (y - 2)^{3/2}` inside the exponential instead of `- c₂ m (y - 2)^{3/2}`. -/
 theorem not_integrableOn_literal_psi_integrand {m : ℕ} (hm : 1 ≤ m) (γ : ℝ)
     {c₂ : ℝ} (hc₂ : 0 < c₂) :
@@ -626,7 +626,7 @@ theorem not_integrableOn_literal_psi_integrand {m : ℕ} (hm : 1 ≤ m) (γ : �
 
 /-- Demonstrates that `psiTail` evaluates to strictly negative values at negative arguments
 (`psiTail 1 1 (-10) gueTailC1 gueTailC2 < 0`), refuting `\label{eq2:thm:Generalized Tensor
-Bernstein Bound}` (`arXiv:2109.10880v1`, line 1869) with `Ψ(m, -m t, c₁, c₂)`. -/
+Bernstein Bound}` (`arXiv:2109.10880v2`, line 1869) with `Ψ(m, -m t, c₁, c₂)`. -/
 theorem psiTail_neg_lt_zero :
     psiTail 1 1 (-10) gueTailC1 gueTailC2 < 0 := by
   have hmp := measurePreserving_add_right (volume : Measure ℝ) 2
@@ -706,7 +706,7 @@ theorem psiTail_neg_lt_zero :
   linarith
 
 /-- Corollary: the literal `θ₂ < 0` bound with `psiTail p m (-m * t)` in
-`\label{eq2:thm:Generalized Tensor Bernstein Bound}` (`arXiv:2109.10880v1`, line 1869) is strictly
+`\label{eq2:thm:Generalized Tensor Bernstein Bound}` (`arXiv:2109.10880v2`, line 1869) is strictly
 negative for `(m, p, θ₂, t) = (1, 1, -1, 10)`, so it cannot bound any probability `≥ 0`. -/
 theorem refutes_gue_eigMin_negative_scale :
     ∃ (θ₂ t : ℝ), θ₂ < 0 ∧ 0 < t ∧
@@ -716,7 +716,7 @@ theorem refutes_gue_eigMin_negative_scale :
   exact mul_neg_of_pos_of_neg (Real.exp_pos _) psiTail_neg_lt_zero
 
 /-- Refutes the proof step `Pr(λ_max(∑ X_j) ≥ θ₁) = Pr(σ_max(∑ X_j) ≥ θ₁)`
-(`arXiv:2109.10880v1`, line 1882) for GUE T-product tensors (`m = 1, p = 1, N = 1, θ₁ = 1`). -/
+(`arXiv:2109.10880v2`, line 1882) for GUE T-product tensors (`m = 1, p = 1, N = 1, θ₁ = 1`). -/
 theorem refutes_prob_eigMax_eq_singMax_gue :
     ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
       (X : Ω → Tensor3D (Fin 1) (Fin 1) 1 ℂ) (hX : IsGUETensorEnsemble P X),
@@ -808,7 +808,7 @@ theorem refutes_prob_eigMax_eq_singMax_gue :
 
 /-- Refutes the simultaneous `IsGUETensorEnsemble` and almost-sure subexponential operator
 moment hypotheses in `\label{lma:Ky Fan k norm bound for random tensors subexp}` and
-`\label{thm:Generalized Tensor Bernstein Bound}` (`arXiv:2109.10880v1`, lines 148–172,
+`\label{thm:Generalized Tensor Bernstein Bound}` (`arXiv:2109.10880v2`, lines 148–172,
 1983–2050). -/
 theorem not_joint_hypotheses_generalized_tensor_bernstein {Ω : Type*} [MeasurableSpace Ω]
     {m p N : ℕ} [NeZero m] [NeZero p] {P : Measure Ω} [IsProbabilityMeasure P]

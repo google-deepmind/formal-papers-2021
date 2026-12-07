@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Virgilio P. Sison, Charles R. Repizo,
    "One-Sided $k$-Orthogonal Matrices Over Finite Semi-Local Rings And Their Codes",
-   arXiv:2103.05592 (v1), https://arxiv.org/abs/2103.05592. Original paper copyright (c) 2021
+   arXiv:2103.05592 (v2), https://arxiv.org/abs/2103.05592. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -39,7 +39,7 @@ properties, idempotent characterizations and counts, Chinese Remainder product d
 orthogonal groups and one-sided $k$-orthogonal matrix semigroups, and concrete splittings over
 $\mathcal{R}_2 = \mathbb{F}_2 + v\mathbb{F}_2$, $\mathbb{Z}_6$,
 $\mathbb{F}_{2^r} + v\mathbb{F}_{2^r}$ ($v^2 = v$), and
-$\mathbb{F}_{p^r} + v\mathbb{F}_{p^r}$ ($v^2 = 1$) from Sison and Repizo (`arXiv:2103.05592v1`).
+$\mathbb{F}_{p^r} + v\mathbb{F}_{p^r}$ ($v^2 = 1$) from Sison and Repizo (`arXiv:2103.05592v2`).
 
 ## Main declarations
 

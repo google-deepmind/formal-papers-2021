@@ -37,7 +37,7 @@ import Mathlib.Tactic.Ring
 
 Formalization of the spherically symmetric static equilibrium system `(1.1)`–`(1.3)` and the
 general existence and uniqueness theory for strongly regular static self-gravitating elastic balls
-underlying Theorems 1–3 of `arXiv:2104.11131v1`.
+underlying Theorems 1–3 of `arXiv:2104.11131v2`.
 
 ## Main declarations
 
@@ -54,7 +54,7 @@ lives in `StaticBallGlobal.lean`.
 
 ## Source correspondence
 
-- `Power_law_revision.tex` (`arXiv:2104.11131v1`):
+- `Power_law_revision.tex` (`arXiv:2104.11131v2`):
   eqs. `(1.1)`, `(1.2)`, `(1.3)`, and the ODE engine for
   Theorems 1–3 (`svktheo`, `johntheo`, `hadtheo`).
 -/

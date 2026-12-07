@@ -1,5 +1,7 @@
 # `arxiv-2103.02135`: Combinatorial Proofs of the Ramanujan-Type Congruences Modulo 3
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization under standard Lean axioms of
 Robert X. J. Hao, *Combinatorial proofs of the Ramanujan type congruences modulo 3*,
 Discrete Mathematics (2022), `arXiv:2103.02135` (`main.tex`).
@@ -10,7 +12,7 @@ All declarations reside strictly in `namespace Papers.arxiv_2103_02135`.
 - **Title**: *Combinatorial proofs of the Ramanujan type congruences modulo 3*
 - **Author(s)**: Robert X.J. Hao
 - **Copyright**: Copyright © 2022 Robert X.J. Hao (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.02135 (`arXiv:2103.02135`); DOI: https://doi.org/10.1016/j.disc.2022.112809; Discrete Mathematics (Rank #107)
+- **Source**: https://arxiv.org/abs/2103.02135 (`arXiv:2103.02135v1`); DOI: https://doi.org/10.1016/j.disc.2022.112809; Discrete Mathematics (Rank #107)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

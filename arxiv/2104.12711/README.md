@@ -1,5 +1,7 @@
 # The Bose-Chowla argument for Sidon sets
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free Lean 4 formalization under standard Lean axioms of Melvyn B. Nathanson,
 *The Bose-Chowla argument for Sidon sets* (`arXiv:2104.12711`).
 
@@ -40,7 +42,7 @@ formalized Lean 4 statements.
 - **Author(s)**: Melvyn B. Nathanson
 - **Copyright**: Copyright © 2021 Melvyn B. Nathanson (retained by the author under the source
   license below).
-- **Source**: [https://arxiv.org/abs/2104.12711](https://arxiv.org/abs/2104.12711) (`arXiv:2104.12711`);
+- **Source**: [https://arxiv.org/abs/2104.12711](https://arxiv.org/abs/2104.12711) (`arXiv:2104.12711v3`);
   published in *Journal of Number Theory* (2022), DOI:
   [https://doi.org/10.1016/j.jnt.2021.08.005](https://doi.org/10.1016/j.jnt.2021.08.005).
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0),

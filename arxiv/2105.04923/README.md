@@ -1,4 +1,6 @@
-# An Algebraic Approach to the Kuramoto Model (`arXiv:2105.04923v1`)
+# An Algebraic Approach to the Kuramoto Model (`arXiv:2105.04923v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Formalization in Lean 4 of the mathematical theory in *"An algebraic approach to the Kuramoto
 model"* by **Lyle Muller**, **Ján Mináč**, and **Tung T. Nguyen**, including all algebraic
@@ -13,7 +15,7 @@ admits a solution whose argument coincides identically with the original real Ku
 - **Title**: An algebraic approach to the Kuramoto model
 - **Authors / Creators**: Lyle Muller, Ján Mináč, Tung T. Nguyen
 - **Source**: [https://arxiv.org/abs/2105.04923](https://arxiv.org/abs/2105.04923)
-  (`arXiv:2105.04923v1`, submitted 2021-05-11; staged source `ko1.tex`)
+  (`arXiv:2105.04923v3`, submitted 2021-05-11; staged source `ko1.tex`)
 - **Published Reference**: *Physical Review E* **104** (2), L022201 (August 2021),
   DOI: `10.1103/PhysRevE.104.L022201`
 - **Copyright**: Copyright © 2021 Lyle Muller, Ján Mináč, Tung T. Nguyen (retained under the
@@ -52,7 +54,7 @@ admits a solution whose argument coincides identically with the original real Ku
 
 All algebraic derivations of the complex-valued Kuramoto model, its linear matrix-exponential lift,
 spectral diagonalizations, ring-graph CDT spectrum, order-parameter synchronization properties, and
-random-graph ensembles in `ko1.tex` (`arXiv:2105.04923v1`,
+random-graph ensembles in `ko1.tex` (`arXiv:2105.04923v3`,
 Equations (1)–(15)) hold as stated. One literal wording in the Abstract (`ko1.tex:84`: *"whose
 argument coincides with the original Kuramoto dynamics"*) and main text (`ko1.tex:127`: *"requires
 a scaling of the coupling strength ($\gamma = 2\kappa/\pi$); as we will show, the resulting

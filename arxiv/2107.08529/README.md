@@ -1,18 +1,20 @@
-# Regression Model Selection via Log-Likelihood Ratio and Constrained Minimum Criterion (`arXiv:2107.08529v1`)
+# Regression Model Selection via Log-Likelihood Ratio and Constrained Minimum Criterion (`arXiv:2107.08529v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *Regression model selection via log-likelihood ratio and constrained minimum criterion*
 - **Author(s)**: Min Tsao
 - **Copyright**: Copyright © 2021 Min Tsao (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.08529 (`arXiv:2107.08529v1`); arXiv stat.ME (2021)
+- **Source**: https://arxiv.org/abs/2107.08529 (`arXiv:2107.08529v2`); arXiv stat.ME (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-This Lean 4 formalization proves the theoretical results of Min Tsao (`arXiv:2107.08529v1`, `main.tex`) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+This Lean 4 formalization proves the theoretical results of Min Tsao (`arXiv:2107.08529v2`, `main.tex`) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 - **Model selection criteria and accuracy metrics (Sections 1–3)**: active/inactive predictor predicates, zero-padded submodel embeddings, AIC, BIC, the maximum log-likelihood ratio $\lambda(\beta) = -2\{l(\beta) - l(\hat{\beta})\}$, the level-$\alpha$ chi-squared confidence region $\mathcal{C}_\alpha$, the Constrained Minimum Criterion (CMC) selections minimizing parameter $L_0$ norm or predictor count, $\alpha$-monotonicity of selected model size, and the false active rate (FAR), false inactive rate (FIR), and overall error rate ($\mathrm{FIR} + \mathrm{FAR}$).
 - **Asymptotic properties of the CMC (Section 2)**: formalization of the three standing asymptotic assumptions (full-model MLE consistency, asymptotic $\chi^2_{p+1}$ null distribution of $\lambda(\beta^t)$, and shrinkage of $\mathcal{C}_\alpha$), the active-support preservation event $A$, CMC solution consistency ($\hat{\beta}_\alpha \xrightarrow{p} \beta^t$), the asymptotic true-model selection probability lower bound ($\liminf_{n \to \infty} P(\hat{M}_\alpha = M^t) \ge 1 - \alpha$), and a joint non-vacuity witness on a two-predictor Gaussian model.

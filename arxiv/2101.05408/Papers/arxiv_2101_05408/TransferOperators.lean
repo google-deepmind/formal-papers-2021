@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ed Bueler, "The full approximation storage
-   multigrid scheme: A 1D finite element example", arXiv:2101.05408 (v1),
+   multigrid scheme: A 1D finite element example", arXiv:2101.05408 (v3),
    https://arxiv.org/abs/2101.05408. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2101_05408.FiniteElement
 # Intergrid Prolongation and Restriction Operators (`P`, `R'`, `R_pr`, `R_in`, `R_fw`)
 
 Formalizes Section 5 of Ed Bueler, *The full approximation storage multigrid scheme: A 1D finite
-element example* (`arXiv:2101.05408v1`):
+element example* (`arXiv:2101.05408v3`):
 
 1. **Two-scale hat function expansion & nested FE spaces**: for a coarse mesh with `N` interior
    nodes (`m/2 = N + 1` elements) and fine mesh with `2N + 1` interior nodes (`m = 2N + 2`
@@ -75,7 +75,7 @@ element example* (`arXiv:2101.05408v1`):
 
 ## Source correspondence
 
-* `fas.tex` (`arXiv:2101.05408v1`):
+* `fas.tex` (`arXiv:2101.05408v3`):
   * Section 5 (`\label{sec:restrictionprolongation}`), Eq. `\label{hatrelation}`:
     `hatBasisFun_twoScale`, `unitP1HatL2_twoScale`, `unitP1Submodule_le`.
   * Section 5, Eqs. `\label{rpoperators}`, `\label{pformula}`, `\label{pmatrix}`:

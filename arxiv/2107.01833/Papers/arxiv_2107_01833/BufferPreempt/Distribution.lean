@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Jixiang Zhang and Yinfei Xu, "Age of Information in Relay-Assisted Status Updating Systems",
-arXiv:2107.01833 (v1), https://arxiv.org/abs/2107.01833. Original paper copyright (c) 2021 Jixiang
+arXiv:2107.01833 (v2), https://arxiv.org/abs/2107.01833. Original paper copyright (c) 2021 Jixiang
 Zhang and Yinfei Xu, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -15,7 +15,7 @@ public import Papers.arxiv_2107_01833.BufferPreempt.Stationary
 
 This module formalizes the steady-state Age of Information (AoI) marginal distribution
 $\Delta_B^P$ of Section IV (Equation (15) and Theorem 9, Equations (21)–(23)) and Appendix E
-(Equations (88)–(91)) of `arXiv:2107.01833v1` under standard Lean axioms, for the relay-assisted
+(Equations (88)–(91)) of `arXiv:2107.01833v2` under standard Lean axioms, for the relay-assisted
 status updating system with a size-1 relay buffer and packet preemption at the relay.
 
 ## Main declarations
@@ -57,7 +57,7 @@ status updating system with a size-1 relay buffer and packet preemption at the r
 
 ## Formalization Notes
 
-* Theorem 9, Equations (21)–(22) (and Appendix E, Equations (90)–(91)) of `arXiv:2107.01833v1`
+* Theorem 9, Equations (21)–(22) (and Appendix E, Equations (90)–(91)) of `arXiv:2107.01833v2`
   divide by $\delta - (\delta + \eta)(1 - P_3)$, which vanishes on the codimension-one resonant
   locus $\delta = (\delta + \eta)(1 - P_3)$ inside $(0, 1)^4$ (for example at
   $(p, P_1, P_2, P_3) = (4/7, 1/8, 1/2, 7/26)$ satisfying $0 < P_1 < P_3 < P_2 < 1$). Keeping the

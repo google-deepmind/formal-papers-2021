@@ -12,7 +12,8 @@ module
 -/
 
 public import Papers.arxiv_2112_00792.BidetDefs
-public import Papers.arxiv_2112_00792.Laplace
+
+import Papers.arxiv_2112_00792.Laplace
 
 import Mathlib.Data.List.Lex
 import Mathlib.Data.Matrix.Block

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Michele Caprio, Andrea Aveni, Sayan
-   Mukherjee, "Concerning three classes of non-Diophantine arithmetics", arXiv:2102.04197 (v1),
+   Mukherjee, "Concerning three classes of non-Diophantine arithmetics", arXiv:2102.04197 (v3),
    https://arxiv.org/abs/2102.04197, DOI: https://doi.org/10.2140/involve.2022.15.763. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see

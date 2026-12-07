@@ -23,7 +23,7 @@ import Mathlib.RingTheory.Noetherian.Basic
 # Section 4 Annihilator-Chain Results for `arxiv-2109.14043`
 
 This module formalizes the annihilator-chain results in Section 4 of John A. Beachy and Mauricio
-Medina-Bárcenas, *"The nilpotency of the prime radical of a Goldie module"* (`arXiv:2109.14043v1`),
+Medina-Bárcenas, *"The nilpotency of the prime radical of a Goldie module"* (`arXiv:2109.14043v2`),
 under standard Lean axioms:
 
 1. **Proposition 4.1 (`maccsacc`)**: If a module `M` satisfies ACC on annihilators, then

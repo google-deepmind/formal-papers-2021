@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Benyamin Khanzadeh Holasou, "Collatz
-   mapping on $\mathbb{Z}/10\mathbb{Z}$", arXiv:2102.02650 (v1),
+   mapping on $\mathbb{Z}/10\mathbb{Z}$", arXiv:2102.02650 (v2),
    https://arxiv.org/abs/2102.02650. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 # Positive Residue Classes Modulo $10$ and Collatz Transition Rules
 
 This module formalizes Section 3 of Benyamin Khanzadeh Holasou, *Collatz mapping on
-$\mathbb{Z}/10\mathbb{Z}$* (`arXiv:2102.02650v1`), including the partition of $\mathbb{N}^+$ into
+$\mathbb{Z}/10\mathbb{Z}$* (`arXiv:2102.02650v2`), including the partition of $\mathbb{N}^+$ into
 residue classes $[k]^+ = [k] \cap \mathbb{N}^+$ modulo $10$, the base-$10$ expansion formula,
 the parity-class transition lemma, and the ten transition rules `(P0)`–`(P9)`.
 
@@ -51,7 +51,7 @@ the parity-class transition lemma, and the ten transition rules `(P0)`–`(P9)`.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2102.02650v1`):
+* `main.tex` (`arXiv:2102.02650v2`):
   * Section 3 (`main.tex:86–92`): `posResidueClass`, `iUnion_posResidueClass`,
     `pairwise_disjoint_posResidueClass`, `mem_posResidueClass_natCast_iff`,
     `posResidueClass_natCast_eq_add_zero`, `posResidueClass_zero_eq_add_zero`,

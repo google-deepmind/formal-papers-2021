@@ -21,7 +21,7 @@ import Mathlib.Tactic.NormNum.NatFactorial
 # Form-Finding Strategy via Simplex Ray Projection for $n$-Rod Tensegrities
 
 This module formalizes the geometric form-finding framework for $n$-rod tensegrity structures in
-$\mathbb{R}^3$ (`arXiv:2101.09616v1`) under standard Lean axioms: exact counting of unordered and
+$\mathbb{R}^3$ (`arXiv:2101.09616v4`) under standard Lean axioms: exact counting of unordered and
 ordered distinct-rod candidate string pairs, combinatorial benchmarks for the $10$-rod regular
 dodecahedron, Riesz vectors for rod length-equality constraints and their orthogonality and linear
 independence jointly with rigid-body motions, normalization of string self-stresses onto the unit
@@ -84,7 +84,7 @@ and multi-negative branching completeness.
 
 ## Formalization Notes
 
-* **Dodecahedron face-edge binomial count (`Section5/section5.tex` L8, `arXiv:2101.09616v1`)**: For
+* **Dodecahedron face-edge binomial count (`Section5/section5.tex` L8, `arXiv:2101.09616v4`)**: For
   $n = 10$ ($45$ required strings, $30$ face edges, $60$ face diagonals, $90$ interior connections),
   L8 states that allowing only the $30$ face edges already gives $53$ trillion ways. Since
   $30 < 45$, $\binom{30}{45} = 0$ (`dodecahedron_face_edges_choose_zero`); $\binom{60}{45} =
@@ -94,7 +94,7 @@ and multi-negative branching completeness.
   (`dodecahedron_ninety_choose_fortyfive`) and all $180$ pairs give $\binom{180}{45} \approx
   6.24 \times 10^{42}$ (`dodecahedron_all_choose_fortyfive_bounds`).
 * **Ray-hyperplane intersection display (`Section5/section5.tex` L93, Eq. (44),
-  `arXiv:2101.09616v1`)**: For the ray $Q = \{q + t\mathbf{r} \mid t \in \mathbb{R}\}$ with
+  `arXiv:2101.09616v4`)**: For the ray $Q = \{q + t\mathbf{r} \mid t \in \mathbb{R}\}$ with
   $q = (m, \dots, m)$ ($m = 1/(L+1)$) and $\mathbf{r} = \varepsilon - q$, L93 writes
   $\rho = q + q + t_\ell \mathbf{r} = \left(\frac{m}{m - \varepsilon_\ell}\right) \mathbf{r}$.
   Whenever $\sum_k \varepsilon_k = 1$, $t_\ell \mathbf{r}$ has coordinate sum $0 \ne 1$ and
@@ -103,7 +103,7 @@ and multi-negative branching completeness.
   $\rho = q + t_\ell \mathbf{r}$ with $t_\ell = \frac{m}{m - \varepsilon_\ell}$
   (`centroidRay_rayExitParam_mem_and_apply_eq_zero`).
 * **Minor index and notation slips (`Section5/section5.tex` L16, L42, L48--50, L60, L85, L87, L97,
-  `arXiv:2101.09616v1`)**: L16 writes $\mathbf{e}_i$ for rod index $r$; L42, L48--50, and L87
+  `arXiv:2101.09616v4`)**: L16 writes $\mathbf{e}_i$ for rod index $r$; L42, L48--50, and L87
   repeat $\rho_n$ (for $\rho_{n-1}$) and middle sign $+\rho_r$; L60 writes $L = 180$ where
   $L + 1 = 180$; L85 writes $\varepsilon_{L+1}$ for $\varepsilon_L$; and L97 writes "$\mathcal{E}$
   does not meet $\mathcal{E}$ at a face" for the normalized self-stress space not meeting

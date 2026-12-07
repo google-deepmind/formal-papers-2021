@@ -28,7 +28,7 @@ import TauCeti.MeasureTheory.Integral.RpowLaplace
 
 This module formalizes all auxiliary analytic and probabilistic results from Section 4 and the
 Appendix of Thierry Huillet and Martin Möhle, *Asymptotic genealogies for a class of generalized
-Wright–Fisher models* (`arXiv:2106.10939v1`):
+Wright–Fisher models* (`arXiv:2106.10939v2`):
 
 ## Main declarations
 
@@ -61,9 +61,9 @@ Wright–Fisher models* (`arXiv:2106.10939v1`):
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2106.10939v1`), Section 4,
+* `main.tex` (`arXiv:2106.10939v2`), Section 4,
   lines 731–957.
-* `main.tex` (`arXiv:2106.10939v1`), Appendix, lines 1488–1620:
+* `main.tex` (`arXiv:2106.10939v2`), Appendix, lines 1488–1620:
   Lemma 4 (`\label{mdt}` + Remark), Lemma 5, and Corollary 1.
 
 ## Formalization notes

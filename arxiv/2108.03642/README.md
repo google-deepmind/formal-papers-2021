@@ -1,5 +1,7 @@
 # Image Reconstruction in Light-Sheet Microscopy: Spatially Varying Deconvolution and Mixed Noise (`arXiv:2108.03642v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Bogdan Toader, Jerome Boulanger, Yury Korolev, Martin O. Lenz, James
 Manton, Carola-Bibiane Schonlieb, and Leila Muresan, *"Image reconstruction in light-sheet
 microscopy: spatially varying deconvolution and mixed noise"* (`arXiv:2108.03642v1`).

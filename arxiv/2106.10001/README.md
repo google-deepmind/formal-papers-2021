@@ -1,5 +1,7 @@
 # The Reciprocals of Tails of the Alternating Riemann Zeta Function
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Zhonghua Li and Lu Yan**, *"The reciprocals of tails of the alternating Riemann zeta function"*, `arXiv:2106.10001v1` (2021).
 
 ## Formalization Notes

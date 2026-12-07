@@ -908,15 +908,15 @@ theorem delayReduction_nonvacuity :
       h 0 = 0 ∧
       (∀ t, HasDerivAt x
         (fun i ↦ meanFieldDrift A (x t) i +
-          (fun (_ _ : Fin 2 → ℝ) (_ : Unit) ↦ (0 : Fin 2 → ℝ))
-            (x t) (∫ s in (0 : ℝ)..t, (B * NormedSpace.exp ((-(t - s)) • C)) *ᵥ x s) () i) t) ∧
+          (fun (_ _ : Fin 2 → ℝ) (_ : ℝ) ↦ (0 : Fin 2 → ℝ))
+            (x t) (∫ s in (0 : ℝ)..t, (B * NormedSpace.exp ((-(t - s)) • C)) *ᵥ x s) 0 i) t) ∧
       (∀ t, HasDerivAt x
-        (nmfVectorField (fun _ _ (_ : Unit) ↦ 0) A B C () (x t, h t)).1 t) ∧
+        (nmfVectorField (fun _ _ (_ : ℝ) ↦ 0) A B C 0 (x t, h t)).1 t) ∧
       (∀ t, HasDerivAt h
-        (nmfVectorField (fun _ _ (_ : Unit) ↦ 0) A B C () (x t, h t)).2 t) := by
+        (nmfVectorField (fun _ _ (_ : ℝ) ↦ 0) A B C 0 (x t, h t)).2 t) := by
   let B : Matrix (Fin 2) (Fin 2) ℝ := 1
   let C : Matrix (Fin 2) (Fin 2) ℝ := 2 • (1 : Matrix (Fin 2) (Fin 2) ℝ)
-  let eps : (Fin 2 → ℝ) → (Fin 2 → ℝ) → Unit → (Fin 2 → ℝ) := fun _ _ _ ↦ 0
+  let eps : (Fin 2 → ℝ) → (Fin 2 → ℝ) → ℝ → (Fin 2 → ℝ) := fun _ _ _ ↦ 0
   have hB_ne : B ≠ 0 := one_ne_zero
   have hC_ne : C ≠ 0 := by
     intro h0
@@ -931,11 +931,11 @@ theorem delayReduction_nonvacuity :
   have hx_dde : ∀ t, HasDerivAt chain2X
       (fun i ↦ meanFieldDrift chain2A (chain2X t) i +
         eps (chain2X t)
-          (∫ s in (0 : ℝ)..t, (B * NormedSpace.exp ((-(t - s)) • C)) *ᵥ chain2X s) () i) t := by
+          (∫ s in (0 : ℝ)..t, (B * NormedSpace.exp ((-(t - s)) • C)) *ᵥ chain2X s) 0 i) t := by
     intro t
     simpa [eps] using chain2X_hasDerivAt t
   obtain ⟨h, -, hh0, hx_ode, hh_ode⟩ :=
-    (nmf_dde_iff_ode eps chain2A B C hBC () chain2S chain2X_continuous).mp ⟨chain2X_zero, hx_dde⟩
+    (nmf_dde_iff_ode eps chain2A B C hBC 0 chain2S chain2X_continuous).mp ⟨chain2X_zero, hx_dde⟩
   exact ⟨chain2A, B, C, chain2S, chain2X, h, chain2A_isTransmission, chain2A_ne_zero,
     hB_ne, hC_ne, hBC, chain2X_zero, hx0_ne, hh0, hx_dde, hx_ode, hh_ode⟩
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sajad Khodadadian, Mohamed Nafea, AmirEmad
    Ghassami, Negar Kiyavash, "Information Theoretic Measures for Fairness-aware Feature
-   Selection", arXiv:2106.00772 (v1), https://arxiv.org/abs/2106.00772. Original paper copyright
+   Selection", arXiv:2106.00772 (v2), https://arxiv.org/abs/2106.00772. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Topology.Order.Compact
 
 This module formalizes Section 2.1, Figure 1, and Equations (2.1)–(2.3) of Khodadadian, Nafea,
 Ghassami, and Kiyavash,
-*Information Theoretic Measures for Fairness-aware Feature Selection* (`arXiv:2106.00772v1`),
+*Information Theoretic Measures for Fairness-aware Feature Selection* (`arXiv:2106.00772v2`),
 building on `Papers.arxiv_2106_00772.MutualInfoCalculus` under standard Lean axioms.
 
 ## Main declarations

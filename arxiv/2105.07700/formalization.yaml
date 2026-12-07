@@ -22,7 +22,8 @@ sources:
     year: 2021
     url: "https://arxiv.org/abs/2105.07700v1"
     source_category: "arxiv"
-    arxiv: "2105.07700v1"
+    arxiv: "2105.07700"
+    arxiv_version: "v1"
     submitted_date: "2021-05-17"
     doi: "10.18255/1818-1015-2021-2-186-197"
     venue: "Modeling and Analysis of Information Systems, 28:2 (2021), pp. 186-197 (In Russian)"
@@ -47,9 +48,9 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 

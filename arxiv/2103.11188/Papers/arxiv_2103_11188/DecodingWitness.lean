@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isabella Panaccione, "Attaining Sudan's
-   decoding radius with no genus penalty for algebraic geometry codes", arXiv:2103.11188 (v1),
+   decoding radius with no genus penalty for algebraic geometry codes", arXiv:2103.11188 (v2),
    https://arxiv.org/abs/2103.11188. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ This module establishes an unconditional non-degenerate joint-hypothesis witness
 (`Papers.arxiv_2103_11188.nonvacuity_decoding_witness`) on a nontrivial `[7, 2, 6]`
 Reed–Solomon code over `RatFunc (ZMod 7)` (`⊥ < C < ⊤`) simultaneously inhabiting all standing
 and theorem hypotheses of Isabella Panaccione, *"Attaining Sudan's decoding radius with no genus
-penalty for algebraic geometry codes"* (`arXiv:2103.11188v1`):
+penalty for algebraic geometry codes"* (`arXiv:2103.11188v2`):
 
 1. Ehrhard unique decoding (`\label{thm:halfmd}`, `ehrhard_unique_decoding`) at `t = 2 ≤ (d^*-1)/2`
    with nonzero codeword `c ≠ 0` and nonzero error `e₂ ≠ 0`;

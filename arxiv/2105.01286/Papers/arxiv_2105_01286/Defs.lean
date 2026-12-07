@@ -24,7 +24,7 @@ import TauCeti.Analysis.Convex.EffectiveDomain
 # Dose Maps, Dose Penalties, and Discrete-Time Health Dynamics
 
 This module formalizes the dose-deposition and health-dynamics primitives from Section 2
-(``) of Fu, Xing, and Boyd (arXiv:2105.01286v1), covering the linear dose map,
+(``) of Fu, Xing, and Boyd (arXiv:2105.01286v2), covering the linear dose map,
 quadratic and extended-real dose penalties, previous-session indexing, discrete-time health
 trajectories bridged to `Dynamics.stateRollout`, and the linear-quadratic (LQ) cell survival
 transition map.

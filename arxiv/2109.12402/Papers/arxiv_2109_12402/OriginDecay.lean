@@ -18,7 +18,7 @@ public import Papers.arxiv_2109_12402.TransportFlow
 Formalization of the action-angle reduction of the velocity moment at $x = 0$ and the uniform
 $O((1 + t^2)^{-1})$ decay estimate (Proposition 5.3) from Section 5.1 of Sanchit Chaturvedi
 and Jonathan Luk, *Phase mixing for solutions to 1D transport equation in a confining potential*
-(`arXiv:2109.12402v1`, `Glassey.VP.210924.tex`, lines 556–591),
+(`arXiv:2109.12402v2`, `Glassey.VP.210924.tex`, lines 556–591),
 under standard Lean axioms.
 
 ## Main declarations

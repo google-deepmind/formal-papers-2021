@@ -28,7 +28,7 @@ import TauCeti.Probability.Distributions.Gaussian.Affine
 # Multivariate Gaussian Results for Logistic Regression and DRFit
 
 Formalizes the sound multivariate Gaussian results of Theorem 1
-(`\label{thm:exactly_right_multivariate}`, `main.tex:514-569`) from `arXiv:2112.08102v1`.
+(`\label{thm:exactly_right_multivariate}`, `main.tex:514-569`) from `arXiv:2112.08102v2`.
 
 All proofs use only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 

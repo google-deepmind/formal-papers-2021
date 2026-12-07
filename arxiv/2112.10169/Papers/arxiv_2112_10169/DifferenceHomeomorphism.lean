@@ -24,7 +24,7 @@ import TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
 
 This module establishes the global locally bi-Lipschitz homeomorphism property of the interval
 maxima difference map $\Phi : Y \to \mathbb{R}^n$ associated with weighted sum-of-translates
-functions on $[0, 1]$ for `arXiv:2112.10169v2`.
+functions on $[0, 1]$ for `arXiv:2112.10169v3`.
 
 Given a singular, strictly monotone kernel function $K$, an arbitrary external $n$-field function
 $J$, and strictly positive weights $r_1, \dots, r_n > 0$:
@@ -78,7 +78,7 @@ $J$, and strictly positive weights $r_1, \dots, r_n > 0$:
 
 ## Source correspondence
 
-Corresponds to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v2`),
+Corresponds to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v3`),
 Section 2 (`\label{thm:homeo3}` and the subsequent topological remark, lines 469–482).
 
 ## Formalization Notes

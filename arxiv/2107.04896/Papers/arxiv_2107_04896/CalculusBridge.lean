@@ -1,7 +1,7 @@
 module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Xingde Dai and Wei Huang, "Euclidean Algebras", arXiv:2107.04896v1 (v1, 2021-07-10),
+Xingde Dai and Wei Huang, "Euclidean Algebras", arXiv:2107.04896v2 (v1, 2021-07-10),
 https://arxiv.org/abs/2107.04896. Original paper copyright (c) 2021 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -18,7 +18,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 This module bridges coordinate partial derivatives on open sets in `EuclideanSpace ℝ (Fin n)` to
 Fréchet differentiability, `ContDiffOn ℝ 1` and `ContDiffOn ℝ 2` regularity, Clairaut's theorem
 on mixed partial derivatives, `Laplacian.laplacian`, and `InnerProductSpace.HarmonicOnNhd`,
-supporting Section 6 of Xingde Dai and Wei Huang, *Euclidean Algebras* (`arXiv:2107.04896v1`).
+supporting Section 6 of Xingde Dai and Wei Huang, *Euclidean Algebras* (`arXiv:2107.04896v2`).
 
 ## Main declarations
 
@@ -39,7 +39,7 @@ supporting Section 6 of Xingde Dai and Wei Huang, *Euclidean Algebras* (`arXiv:2
 ## Source correspondence
 
 Supporting multivariable calculus infrastructure for Section 6 (`\label{ss:analytic}`) of
-`main.tex` (`arXiv:2107.04896v1`); no direct standalone theorem
+`main.tex` (`arXiv:2107.04896v2`); no direct standalone theorem
 label.
 
 -/

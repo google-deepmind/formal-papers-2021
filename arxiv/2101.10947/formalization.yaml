@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2101.10947"
     source_category: "arxiv"
     arxiv: "2101.10947"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-01-15"
     updated_date: "2021-04-12"
 
@@ -48,14 +48,14 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 
 fidelity:
-  divergences: "Four repaired source discrepancies in Section 3.2 (quantile-level shift signs in Lemma 6 / Theorem 2, continuity target in Lemma 7, omitted domain/continuity hypotheses in Corollary 1 / Theorem 2, and strict monotonicity in Remark 4); see README.md (## Formalization Notes)."
+  divergences: "Four counterexample-backed source repairs in Section 3.2 (quantile-level shift signs in Lemma 6 / Theorem 2, continuity on the limit value rather than finite-N approximants in Lemma 7, omitted domain/continuity hypotheses in Corollary 1 / Theorem 2, and strict monotonicity in Remark 4), plus explicit Bochner integrability (and a general L0 condLaw companion) in Lemma 9 and constant-S0 / per-step basis companions for Theorems 1 and 3; see README.md (## Formalization Notes)."
 
 review:
   status: "agent-reviewed"

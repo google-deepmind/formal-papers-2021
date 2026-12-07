@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Magali Bardet, Rocco Mora, Jean-Pierre
    Tillich, "Decoding Reed-Solomon codes by solving a bilinear system with a Gr\"obner basis
-   approach", arXiv:2102.02544 (v1), https://arxiv.org/abs/2102.02544. Original paper copyright
+   approach", arXiv:2102.02544 (v3), https://arxiv.org/abs/2102.02544. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -68,7 +68,7 @@ and reduced row-echelon polynomial extraction.
 
 ## Source correspondence
 
-- `arXiv:2102.02544v1` (`main.tex`, Section 2,
+- `arXiv:2102.02544v3` (`main.tex`, Section 2,
   `\label{sec:algorithm}`):
   - Reduced Gröbner basis of a radical ideal with unique solution:
     `Papers.«arxiv-2102.02544».mem_ideal_span_X_sub_C_iff_eval_eq_zero`,

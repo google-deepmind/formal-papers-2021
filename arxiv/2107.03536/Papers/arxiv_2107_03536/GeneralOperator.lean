@@ -59,14 +59,14 @@ $q$-analogs of Euler series* (`arXiv:2107.03536v1`):
 ## Source correspondence
 
 * `main.tex` (`arXiv:2107.03536v1`), Section 4:
-  - `\label{equation:ab}`, `\label{equation:beta}`: `negAlphaRescale`, `betaSeq`.
-  - `\label{equation:betajk}`: `betaSeq_sub_eq`.
-  - `\label{prop:ab}`: `betaSeq_ne_zero_iff_pairwise_ne`, `betaSeq_fin_injective`.
-  - Valuation formula (Section 4, display following `\label{prop:ab}`):
+  - Eq. (4.1), Eq. (4.2): `negAlphaRescale`, `betaSeq`.
+  - Eq. (4.3): `betaSeq_sub_eq`.
+  - Proposition 4.1: `betaSeq_ne_zero_iff_pairwise_ne`, `betaSeq_fin_injective`.
+  - Valuation formula (Section 4, display following Proposition 4.1):
     `order_betaSeq_of_order_pos`, `order_betaSeq_of_order_neg`, `order_betaSeq_of_order_ne_zero`.
-  - `\label{rem:ab}`: `betaSeq_ne_zero_of_order_ne_zero`, `betaSeq_pairwise_ne_of_order_ne_zero`,
+  - Remark 4.1: `betaSeq_ne_zero_of_order_ne_zero`, `betaSeq_pairwise_ne_of_order_ne_zero`,
     `betaSeq_injective_of_order_ne_zero`.
-  - `\label{equation:abL}`, `\label{thm:gen}`: `genIteratedQDiffOp`,
+  - Eq. (4.5), Theorem 4.1: `genIteratedQDiffOp`,
     `genQDiffOp`, `genDenomProd`, `genIteratedQDiffOp_apply_pow`, `genQDiffOp_apply_pow`,
     `genQDiffOp_apply_pow_of_order_ne_zero`.
 

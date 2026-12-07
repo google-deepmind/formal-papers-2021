@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Heng Yang, Luca Carlone, "Certifiably
    Optimal Outlier-Robust Geometric Perception: Semidefinite Relaxations and Scalable Global
-   Optimization", arXiv:2109.03349 (v1), https://arxiv.org/abs/2109.03349. Original paper
+   Optimization", arXiv:2109.03349 (v2), https://arxiv.org/abs/2109.03349. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Topology.Order.MonotoneConvergence
 /-!
 # STRIDE: Semidefinite-Relaxation-Driven Scalable Global Optimization
 
-Formalizes `STRIDE` (`arXiv:2109.03349v1`) under standard Lean axioms: short `PGD` backbone
+Formalizes `STRIDE` (`arXiv:2109.03349v2`) under standard Lean axioms: short `PGD` backbone
 (`\label{sec:scalableopt}`, `\eqref{eq:pgd}`), smooth unconstrained Moreau projection dual
 (`\label{sec:supp-projsubproblem}`, `\eqref{prob:projection}`–`\eqref{prob:projetion-dual-y}`,
 eqs. (A22)–(A23)), rounding-local-search-lifting candidates (`\eqref{eq:roundingrestate}`–

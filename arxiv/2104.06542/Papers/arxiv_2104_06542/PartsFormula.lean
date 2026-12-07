@@ -23,7 +23,7 @@ import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts
 # First Variation, Translation Formula, and Integration by Parts for Gaussian Paths
 
 This module formalizes Section 3 (`main.tex`, lines 496--663) of Jae Gil Choi, *Cameron--Storvick
-theorem associated with Gaussian paths on function space* (`arXiv:2104.06542v1`):
+theorem associated with Gaussian paths on function space* (`arXiv:2104.06542v2`):
 
 * The first variation `δ_{k₁, k₂} F(x | w)` (Definition 3.1, `\eqref{eq:1st}`) and its classical
   specialization `δ_{b, b} F(x | w) = δ F(x | w)` (Remark 3.2, `\label{re:2020oct}`).
@@ -43,7 +43,7 @@ theorem associated with Gaussian paths on function space* (`arXiv:2104.06542v1`)
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2104.06542v1`), Section 3 (lines 496--663):
+* `main.tex` (`arXiv:2104.06542v2`), Section 3 (lines 496--663):
   Definition 3.1 (`\eqref{eq:1st}`), Remark 3.2 (`\label{re:2020oct}`), Theorem 3.3
   (`\label{lemma:translation-Z}`, `\eqref{eq:tt001-v2}`), and Theorem 3.4 (`\label{byparts-step1}`,
   `\eqref{eq:byparts-step1-show}`).

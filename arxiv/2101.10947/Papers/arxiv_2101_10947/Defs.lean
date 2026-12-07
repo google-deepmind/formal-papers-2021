@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hampus Engsner, "Least Squares Monte Carlo
-   applied to Dynamic Monetary Utility Functions", arXiv:2101.10947 (v1),
+   applied to Dynamic Monetary Utility Functions", arXiv:2101.10947 (v2),
    https://arxiv.org/abs/2101.10947. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,22 +22,22 @@ import Mathlib.Probability.Independence.Conditional
 # Dynamic Monetary Risk Measures, Utility Functions, and Least Squares Monte Carlo Setup
 
 This module formalizes the mathematical setup and Least Squares Monte Carlo (LSM) approximation
-framework from Section 2 (`\label{sec:Background}`, `\label{sec:approix_framework}`) of Hampus
+framework from Section 2 (Section 2 and Section 2.1) of Hampus
 Engsner, *Least Squares Monte Carlo applied to Dynamic Monetary Utility Functions*
-(`arXiv:2101.10947v1`):
+(`arXiv:2101.10947v2`):
 
 1. **Conditional $L^2$-norm and square-integrable adapted processes**: the
    $\mathcal{H}_0$-conditional $L^2$-seminorm `condL2Norm`
    ($\|Z\|_2 := \mathbb{E}[|Z|^2 \mid \mathcal{H}_0]^{1/2}$), square integrability predicate
    `InCondL2`, and basic algebraic/norm bounds.
 2. **Dynamic monetary risk measures and utility functions**: `IsDynamicMonetaryRiskMeasure`
-   (`\label{def:dynrisk}`), `IsDynamicMonetaryUtility` (`\label{def:dynutil}`), sign-negation
+   (Definition 1), `IsDynamicMonetaryUtility` (Definition 2), sign-negation
    duality `IsDynamicMonetaryUtility.of_riskMeasure`, conditional law invariance
-   `IsCondLawInvariant` (`\label{def:law_invariance}`), Cost-of-Capital dynamic utility mappings
+   `IsCondLawInvariant` (Definition 3), Cost-of-Capital dynamic utility mappings
    `costOfCapitalUtility`, and the backwards-recursive $\phi$-value process `timePhiValue`
-   (`\label{def:phi_value}`).
+   (Definition 4).
 3. **LSM approximation spaces, projections, and estimators**: $L^2$-continuity `IsL2Continuous`
-   (`\label{def:L2_cont}`), finite-dimensional basis feature vectors `basisVec`, linear
+   (Definition 5), finite-dimensional basis feature vectors `basisVec`, linear
    approximation subspaces `approxSubspace` ($\mathcal{B}_{t,N}$), population normal-equation
    coefficients `idealBeta` and orthogonal projection `idealProjection` ($P_{\mathcal{B}_{t,N}}$),
    sample design matrices `sampleDesignMatrix` ($\mathbf{\Phi}^{(M)}_{t,N}$), OLS coefficients
@@ -62,22 +62,22 @@ Engsner, *Least Squares Monte Carlo applied to Dynamic Monetary Utility Function
 
 ## Source correspondence
 
-Source file: `HampusEngsner_20210412.tex` (`arXiv:2101.10947v1`):
+Source file: `HampusEngsner_20210412.tex` (`arXiv:2101.10947v2`):
 
-* `\label{sec:Background}`: `InCondL2`, `condL2Norm`, `condL2Norm_nonneg`, `sq_condL2Norm_ae_eq`,
+* Section 2: `InCondL2`, `condL2Norm`, `condL2Norm_nonneg`, `sq_condL2Norm_ae_eq`,
   `integral_sq_condL2Norm_eq`.
-* `\label{def:dynrisk}`: `IsDynamicMonetaryRiskMeasure`, `isDynamicMonetaryRiskMeasure_iff`.
-* `\label{def:dynutil}`: `IsDynamicMonetaryUtility`, `isDynamicMonetaryUtility_iff`,
+* Definition 1: `IsDynamicMonetaryRiskMeasure`, `isDynamicMonetaryRiskMeasure_iff`.
+* Definition 2: `IsDynamicMonetaryUtility`, `isDynamicMonetaryUtility_iff`,
   `IsDynamicMonetaryUtility.of_riskMeasure`.
-* `\label{def:law_invariance}`: `IsCondLawInvariant`, `isCondLawInvariant_iff`.
-* `\label{def:phi_value}`: `timePhiValue`, `timePhiValue_terminal`, `timePhiValue_step`.
-* `\label{sec:approix_framework}`: `basisVec`, `approxSubspace`, `idealGramMatrix`, `idealBeta`,
+* Definition 3: `IsCondLawInvariant`, `isCondLawInvariant_iff`.
+* Definition 4: `timePhiValue`, `timePhiValue_terminal`, `timePhiValue_step`.
+* Section 2.1: `basisVec`, `approxSubspace`, `idealGramMatrix`, `idealBeta`,
   `idealProjection`, `sampleDesignMatrix`, `sampleOlsBeta`, `sampleProjection`,
   `idealLsmValue`, `lsmValue`.
-* `\label{def:L2_cont}`: `IsL2Continuous`, `isL2Continuous_iff`.
+* Definition 5: `IsL2Continuous`, `isL2Continuous_iff`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory ProbabilityTheory Set
 open scoped ENNReal Matrix Topology
@@ -92,7 +92,7 @@ variable {Ω : Type*} {m0 : MeasurableSpace Ω}
 
 /-- Membership in $L^2(\mathcal{G})$ on a probability space $(\Omega, \mathcal{F}, \mathbb{P})$:
 almost-everywhere $\mathcal{G}$-strong measurability together with `MemLp Z 2 P`. -/
-def InCondL2 (P : Measure Ω) (mG : MeasurableSpace Ω) (Z : Ω → ℝ) : Prop :=
+@[expose] def InCondL2 (P : Measure Ω) (mG : MeasurableSpace Ω) (Z : Ω → ℝ) : Prop :=
   AEStronglyMeasurable[mG] Z P ∧ MemLp Z 2 P
 
 /-- Definitional equality for `InCondL2`. -/
@@ -100,7 +100,7 @@ lemma inCondL2_def (P : Measure Ω) (mG : MeasurableSpace Ω) (Z : Ω → ℝ) :
     InCondL2 P mG Z = (AEStronglyMeasurable[mG] Z P ∧ MemLp Z 2 P) := rfl
 
 /-- Equivalence characterization of `InCondL2`. -/
-@[simp] lemma inCondL2_iff {P : Measure Ω} {mG : MeasurableSpace Ω} {Z : Ω → ℝ} :
+lemma inCondL2_iff {P : Measure Ω} {mG : MeasurableSpace Ω} {Z : Ω → ℝ} :
     InCondL2 P mG Z ↔ AEStronglyMeasurable[mG] Z P ∧ MemLp Z 2 P := Iff.rfl
 
 /-- Zero belongs to $L^2(\mathcal{G})$. -/
@@ -135,6 +135,7 @@ lemma InCondL2.mono_measurableSpace {P : Measure Ω} {m1 m2 : MeasurableSpace Ω
 
 /-- Conditional $L^2$-norm $\|Z\|_2 := \mathbb{E}[|Z|^2 \mid \mathcal{H}_0]^{1/2}$ relative to a
 sub-$\sigma$-algebra `mH0`. -/
+@[expose]
 noncomputable def condL2Norm (P : Measure Ω) (mH0 : MeasurableSpace Ω) (Z : Ω → ℝ) (ω : Ω) : ℝ :=
   Real.sqrt (P[fun ω' ↦ (Z ω') ^ 2 | mH0] ω)
 
@@ -143,7 +144,7 @@ lemma condL2Norm_def (P : Measure Ω) (mH0 : MeasurableSpace Ω) (Z : Ω → ℝ
     condL2Norm P mH0 Z = fun ω ↦ Real.sqrt (P[fun ω' ↦ (Z ω') ^ 2 | mH0] ω) := rfl
 
 /-- Pointwise evaluation of `condL2Norm`. -/
-@[simp] lemma condL2Norm_apply (P : Measure Ω) (mH0 : MeasurableSpace Ω) (Z : Ω → ℝ) (ω : Ω) :
+lemma condL2Norm_apply (P : Measure Ω) (mH0 : MeasurableSpace Ω) (Z : Ω → ℝ) (ω : Ω) :
     condL2Norm P mH0 Z ω = Real.sqrt (P[fun ω' ↦ (Z ω') ^ 2 | mH0] ω) := rfl
 
 /-- `condL2Norm` is pointwise nonnegative everywhere. -/
@@ -187,7 +188,7 @@ section DynamicRiskAndUtility
 
 variable {Ω : Type*} {m0 : MeasurableSpace Ω}
 
-/-- A **dynamic monetary risk measure** (`\label{def:dynrisk}`) over horizon `T` relative to a
+/-- A **dynamic monetary risk measure** (Definition 1) over horizon `T` relative to a
 filtration `(H_t)_{t=0}^T` is a sequence `(ρ_t)_{t=0}^{T-1}` mapping `InCondL2 P (H (t + 1))` to
 `InCondL2 P (H t)` that is cash-translation invariant (`ρ_t(Y + λ) = ρ_t(Y) - λ` a.s.),
 antitone (`Y ≤ Y' → ρ_t(Y') ≤ ρ_t(Y)` a.s.), and normalized (`ρ_t(0) = 0` a.s.). -/
@@ -196,15 +197,15 @@ structure IsDynamicMonetaryRiskMeasure (P : Measure Ω) {T : ℕ}
   /-- Image regularity: `ρ_t` maps $L^2(\mathcal{H}_{t+1})$ into $L^2(\mathcal{H}_t)$. -/
   mem_range : ∀ (t : Fin T) {Y : Ω → ℝ},
     InCondL2 P (H t.succ) Y → InCondL2 P (H t.castSucc) (ρ t Y)
-  /-- Cash-translation invariance (`\eqref{eq:ti_r}`). -/
+  /-- Cash-translation invariance (Eq. (3)). -/
   trans_invariant : ∀ (t : Fin T) {Y lam : Ω → ℝ},
     InCondL2 P (H t.succ) Y → InCondL2 P (H t.castSucc) lam →
       ρ t (Y + lam) =ᵐ[P] ρ t Y - lam
-  /-- Antitonicity (`\eqref{eq:mo_r}`). -/
+  /-- Antitonicity (Eq. (4)). -/
   antitone : ∀ (t : Fin T) {Y Y' : Ω → ℝ},
     InCondL2 P (H t.succ) Y → InCondL2 P (H t.succ) Y' → Y ≤ᵐ[P] Y' →
       ρ t Y' ≤ᵐ[P] ρ t Y
-  /-- Normalization (`\eqref{eq:ph_r}`). -/
+  /-- Normalization (Eq. (5)). -/
   map_zero : ∀ t : Fin T, ρ t 0 =ᵐ[P] 0
 
 /-- Equivalence characterization of `IsDynamicMonetaryRiskMeasure`. -/
@@ -222,7 +223,7 @@ lemma isDynamicMonetaryRiskMeasure_iff (P : Measure Ω) {T : ℕ}
   ⟨fun h ↦ ⟨h.mem_range, h.trans_invariant, h.antitone, h.map_zero⟩,
    fun ⟨h1, h2, h3, h4⟩ ↦ ⟨h1, h2, h3, h4⟩⟩
 
-/-- A **dynamic monetary utility function** (`\label{def:dynutil}`) over horizon `T` relative to a
+/-- A **dynamic monetary utility function** (Definition 2) over horizon `T` relative to a
 filtration `(H_t)_{t=0}^T` is a sequence `(φ_t)_{t=0}^{T-1}` mapping `InCondL2 P (H (t + 1))` to
 `InCondL2 P (H t)` that is cash-translation equivariant (`φ_t(Y + λ) = φ_t(Y) + λ` a.s.),
 monotone (`Y ≤ Y' → φ_t(Y) ≤ φ_t(Y')` a.s.), and normalized (`φ_t(0) = 0` a.s.). -/
@@ -231,15 +232,15 @@ structure IsDynamicMonetaryUtility (P : Measure Ω) {T : ℕ}
   /-- Image regularity: `φ_t` maps $L^2(\mathcal{H}_{t+1})$ into $L^2(\mathcal{H}_t)$. -/
   mem_range : ∀ (t : Fin T) {Y : Ω → ℝ},
     InCondL2 P (H t.succ) Y → InCondL2 P (H t.castSucc) (φ t Y)
-  /-- Cash-translation equivariance (`\eqref{eq:ti_u}`). -/
+  /-- Cash-translation equivariance (Eq. (6)). -/
   trans_equivariant : ∀ (t : Fin T) {Y lam : Ω → ℝ},
     InCondL2 P (H t.succ) Y → InCondL2 P (H t.castSucc) lam →
       φ t (Y + lam) =ᵐ[P] φ t Y + lam
-  /-- Monotonicity (`\eqref{eq:mo_u}`). -/
+  /-- Monotonicity (Eq. (7)). -/
   monotone : ∀ (t : Fin T) {Y Y' : Ω → ℝ},
     InCondL2 P (H t.succ) Y → InCondL2 P (H t.succ) Y' → Y ≤ᵐ[P] Y' →
       φ t Y ≤ᵐ[P] φ t Y'
-  /-- Normalization (`\eqref{eq:ph_u}`). -/
+  /-- Normalization (Eq. (8)). -/
   map_zero : ∀ t : Fin T, φ t 0 =ᵐ[P] 0
 
 /-- Equivalence characterization of `IsDynamicMonetaryUtility`. -/
@@ -274,10 +275,10 @@ theorem IsDynamicMonetaryUtility.of_riskMeasure {P : Measure Ω} {T : ℕ}
   map_zero t := by
     simpa only [neg_zero] using hρ.map_zero t
 
-/-- Cost-of-Capital dynamic monetary utility mapping (`\eqref{eq:valuation_mapping_def}`):
+/-- Cost-of-Capital dynamic monetary utility mapping (Eq. (9)):
 $$\phi_t(Y) := \rho_t(-Y) -
   \frac{1}{1 + \eta_t} \mathbb{E}\big[(\rho_t(-Y) - Y)^+ \mid \mathcal{H}_t\big].$$ -/
-noncomputable def costOfCapitalUtility (P : Measure Ω) (mHt : MeasurableSpace Ω)
+@[expose] noncomputable def costOfCapitalUtility (P : Measure Ω) (mHt : MeasurableSpace Ω)
     (ρt : (Ω → ℝ) → (Ω → ℝ)) (ηt : ℝ) (Y : Ω → ℝ) (ω : Ω) : ℝ :=
   ρt (-Y) ω - (1 / (1 + ηt)) * P[fun ω' ↦ max (ρt (-Y) ω' - Y ω') 0 | mHt] ω
 
@@ -288,17 +289,17 @@ lemma costOfCapitalUtility_def (P : Measure Ω) (mHt : MeasurableSpace Ω)
       fun ω ↦ ρt (-Y) ω - (1 / (1 + ηt)) * P[fun ω' ↦ max (ρt (-Y) ω' - Y ω') 0 | mHt] ω := rfl
 
 /-- Pointwise evaluation of `costOfCapitalUtility`. -/
-@[simp] lemma costOfCapitalUtility_apply (P : Measure Ω) (mHt : MeasurableSpace Ω)
+lemma costOfCapitalUtility_apply (P : Measure Ω) (mHt : MeasurableSpace Ω)
     (ρt : (Ω → ℝ) → (Ω → ℝ)) (ηt : ℝ) (Y : Ω → ℝ) (ω : Ω) :
     costOfCapitalUtility P mHt ρt ηt Y ω =
       ρt (-Y) ω - (1 / (1 + ηt)) * P[fun ω' ↦ max (ρt (-Y) ω' - Y ω') 0 | mHt] ω := rfl
 
-/-- Conditional law invariance (`\label{def:law_invariance}`): a mapping `φt` is
+/-- Conditional law invariance (Definition 3): a mapping `φt` is
 $\mathcal{H}_t$-conditionally law invariant if `φt X =ᵐ[P] φt Y` whenever measurable random
 variables `X` and `Y` have equal $\mathcal{H}_t$-conditional distributions, i.e., for every
 measurable `s : Set ℝ`,
 `P[(X ⁻¹' s).indicator 1 | mHt] =ᵐ[P] P[(Y ⁻¹' s).indicator 1 | mHt]`. -/
-def IsCondLawInvariant (P : Measure Ω) (mHt : MeasurableSpace Ω)
+@[expose] def IsCondLawInvariant (P : Measure Ω) (mHt : MeasurableSpace Ω)
     (φt : (Ω → ℝ) → (Ω → ℝ)) : Prop :=
   ∀ {X Y : Ω → ℝ}, AEMeasurable X P → AEMeasurable Y P →
     (∀ s : Set ℝ, MeasurableSet s →
@@ -316,7 +317,7 @@ lemma isCondLawInvariant_def (P : Measure Ω) (mHt : MeasurableSpace Ω)
             P[(Y ⁻¹' s).indicator (fun _ ↦ (1 : ℝ)) | mHt]) →
         φt X =ᵐ[P] φt Y) := rfl
 
-/-- Time-$t$ $\phi$-value process (`\label{def:phi_value}`, `\eqref{eq:phivalue_def}`) of a cash
+/-- Time-$t$ $\phi$-value process (Definition 4, Eq. (10)) of a cash
 flow sequence `L : Fin T → Ω → ℝ` under one-step valuation operators
 `φ : Fin T → (Ω → ℝ) → (Ω → ℝ)`, defined by backward recursion from `V_T = 0`. -/
 noncomputable def timePhiValue {T : ℕ} (φ : Fin T → (Ω → ℝ) → (Ω → ℝ))
@@ -343,10 +344,10 @@ section ApproximationFramework
 
 variable {Ω : Type*} {m0 : MeasurableSpace Ω}
 
-/-- $L^2$-continuity (`\label{def:L2_cont}`) of `φt : (Ω → ℝ) → (Ω → ℝ)` relative to `mHt1`,
+/-- $L^2$-continuity (Definition 5) of `φt : (Ω → ℝ) → (Ω → ℝ)` relative to `mHt1`,
 `mH0`, and `P`: convergence in probability of `‖X - X_n‖_2` to `0` implies convergence in
 probability of `‖φ_t(X) - φ_t(X_n)‖_2` to `0`. -/
-def IsL2Continuous (P : Measure Ω) (mHt1 mH0 : MeasurableSpace Ω)
+@[expose] def IsL2Continuous (P : Measure Ω) (mHt1 mH0 : MeasurableSpace Ω)
     (φt : (Ω → ℝ) → (Ω → ℝ)) : Prop :=
   ∀ (X : Ω → ℝ) (Xn : ℕ → Ω → ℝ),
     InCondL2 P mHt1 X → (∀ n : ℕ, InCondL2 P mHt1 (Xn n)) →
@@ -365,6 +366,7 @@ lemma isL2Continuous_def (P : Measure Ω) (mHt1 mH0 : MeasurableSpace Ω)
 /-- Basis vector $\mathbf{\Phi}_{t,N}(s) = (1, \Phi_{t,1}(s), \dots, \Phi_{t,N}(s))
 \in \mathbb{R}^{N+1}$ indexed by `Fin (N + 1)`, with index `0` equal to the constant `1` and
 index `j.succ` equal to `Φ_t j.val s`. -/
+@[expose]
 def basisVec {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ) (N : ℕ) (s : Fin d → ℝ) : Fin (N + 1) → ℝ :=
   Fin.cases 1 (fun j ↦ Φt j s)
 
@@ -399,31 +401,31 @@ lemma linComb_mem_approxSubspace {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → �
 /-- Population Gram matrix
 $\mathbb{E}[\mathbf{\Phi}_{t,N}(S_t) \mathbf{\Phi}_{t,N}(S_t)^\mathsf{T}]
 \in \mathbb{R}^{(N+1) \times (N+1)}$. -/
-noncomputable def idealGramMatrix (P : Measure Ω) {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
+@[expose] noncomputable def idealGramMatrix (P : Measure Ω) {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
     (St : Ω → Fin d → ℝ) (N : ℕ) : Matrix (Fin (N + 1)) (Fin (N + 1)) ℝ :=
   Matrix.of fun j k ↦ ∫ ω, basisVec Φt N (St ω) j * basisVec Φt N (St ω) k ∂P
 
 /-- Entrywise evaluation of `idealGramMatrix`. -/
-@[simp] lemma idealGramMatrix_apply (P : Measure Ω) {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
+lemma idealGramMatrix_apply (P : Measure Ω) {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
     (St : Ω → Fin d → ℝ) (N : ℕ) (j k : Fin (N + 1)) :
     idealGramMatrix P Φt St N j k =
       ∫ ω, basisVec Φt N (St ω) j * basisVec Φt N (St ω) k ∂P := rfl
 
 /-- Population cross-moment vector
 $\mathbb{E}[\mathbf{\Phi}_{t,N}(S_t) Z_t] \in \mathbb{R}^{N+1}$. -/
-noncomputable def idealCrossVec (P : Measure Ω) {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
+@[expose] noncomputable def idealCrossVec (P : Measure Ω) {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
     (St : Ω → Fin d → ℝ) (N : ℕ) (Zt : Ω → ℝ) : Fin (N + 1) → ℝ :=
   fun j ↦ ∫ ω, basisVec Φt N (St ω) j * Zt ω ∂P
 
 /-- Entrywise evaluation of `idealCrossVec`. -/
-@[simp] lemma idealCrossVec_apply (P : Measure Ω) {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
+lemma idealCrossVec_apply (P : Measure Ω) {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
     (St : Ω → Fin d → ℝ) (N : ℕ) (Zt : Ω → ℝ) (j : Fin (N + 1)) :
     idealCrossVec P Φt St N Zt j = ∫ ω, basisVec Φt N (St ω) j * Zt ω ∂P := rfl
 
-/-- Optimal population regression coefficient vector (`\eqref{eq:opt_beta_def}`):
+/-- Optimal population regression coefficient vector (Eq. (13)):
 $$\beta_{t,N,Z_t} := \mathbb{E}[\mathbf{\Phi}_{t,N} \mathbf{\Phi}_{t,N}^\mathsf{T}]^{-1}
   \mathbb{E}[\mathbf{\Phi}_{t,N} Z_t].$$ -/
-noncomputable def idealBeta (P : Measure Ω) {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
+@[expose] noncomputable def idealBeta (P : Measure Ω) {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
     (St : Ω → Fin d → ℝ) (N : ℕ) (Zt : Ω → ℝ) : Fin (N + 1) → ℝ :=
   (idealGramMatrix P Φt St N)⁻¹ *ᵥ idealCrossVec P Φt St N Zt
 
@@ -433,13 +435,13 @@ lemma idealBeta_def (P : Measure Ω) {d : ℕ} (Φt : ℕ → (Fin d → ℝ) �
     idealBeta P Φt St N Zt = (idealGramMatrix P Φt St N)⁻¹ *ᵥ idealCrossVec P Φt St N Zt := rfl
 
 /-- Population $L^2$-projection operator $P_{\mathcal{B}_{t,N}} Z_t := \beta_{t,N,Z_t}^\mathsf{T}
-\mathbf{\Phi}_{t,N}(S_t)$ (`\eqref{eq:projection_def}`). -/
-noncomputable def idealProjection (P : Measure Ω) {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
+\mathbf{\Phi}_{t,N}(S_t)$ (Eq. (12)). -/
+@[expose] noncomputable def idealProjection (P : Measure Ω) {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
     (St : Ω → Fin d → ℝ) (N : ℕ) (Zt : Ω → ℝ) (ω : Ω) : ℝ :=
   ∑ j : Fin (N + 1), idealBeta P Φt St N Zt j * basisVec Φt N (St ω) j
 
 /-- Pointwise evaluation of `idealProjection`. -/
-@[simp] lemma idealProjection_apply (P : Measure Ω) {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
+lemma idealProjection_apply (P : Measure Ω) {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ)
     (St : Ω → Fin d → ℝ) (N : ℕ) (Zt : Ω → ℝ) (ω : Ω) :
     idealProjection P Φt St N Zt ω =
       ∑ j : Fin (N + 1), idealBeta P Φt St N Zt j * basisVec Φt N (St ω) j := rfl
@@ -452,20 +454,20 @@ lemma idealProjection_mem_approxSubspace (P : Measure Ω) {d : ℕ} (Φt : ℕ �
 
 /-- Sample design matrix $\mathbf{\Phi}^{(M)}_{t,N} \in \mathbb{R}^{M \times (N+1)}$ whose
 `(i, j)` entry is `basisVec Φt N (S_sample i) j`. -/
-def sampleDesignMatrix {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ) (N M : ℕ)
+@[expose] def sampleDesignMatrix {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ) (N M : ℕ)
     (S_sample : Fin M → Fin d → ℝ) : Matrix (Fin M) (Fin (N + 1)) ℝ :=
   Matrix.of fun i j ↦ basisVec Φt N (S_sample i) j
 
 /-- Entrywise evaluation of `sampleDesignMatrix`. -/
-@[simp] lemma sampleDesignMatrix_apply {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ) (N M : ℕ)
+lemma sampleDesignMatrix_apply {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ) (N M : ℕ)
     (S_sample : Fin M → Fin d → ℝ) (i : Fin M) (j : Fin (N + 1)) :
     sampleDesignMatrix Φt N M S_sample i j = basisVec Φt N (S_sample i) j := rfl
 
-/-- Sample OLS regression coefficient estimator (`\eqref{eq:beta_estimate_def}`):
+/-- Sample OLS regression coefficient estimator (Eq. (14)):
 $$\widehat{\beta}^{(M)}_{t,N,Z} := \big((\mathbf{\Phi}^{(M)}_{t,N})^\mathsf{T}
   \mathbf{\Phi}^{(M)}_{t,N}\big)^{-1} (\mathbf{\Phi}^{(M)}_{t,N})^\mathsf{T} Z^{(M)},$$
 expressed directly via `ProbabilityTheory.multipleOlsEstimate`. -/
-noncomputable def sampleOlsBeta {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ) (N M : ℕ)
+@[expose] noncomputable def sampleOlsBeta {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ) (N M : ℕ)
     (S_sample : Fin M → Fin d → ℝ) (Z_sample : Fin M → ℝ) : Fin (N + 1) → ℝ :=
   ProbabilityTheory.multipleOlsEstimate (sampleDesignMatrix Φt N M S_sample) Z_sample
 
@@ -475,22 +477,23 @@ lemma sampleOlsBeta_def {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ) (N M :
     sampleOlsBeta Φt N M S_sample Z_sample =
       ProbabilityTheory.multipleOlsEstimate (sampleDesignMatrix Φt N M S_sample) Z_sample := rfl
 
-/-- Sample empirical projection operator (`\eqref{eq:M_sample_projection_def}`):
+/-- Sample empirical projection operator (Eq. (15)):
 $$P^{(M)}_{\mathcal{B}_{t,N}} Z := (\widehat{\beta}^{(M)}_{t,N,Z})^\mathsf{T}
   \mathbf{\Phi}_{t,N}(S_t).$$ -/
-noncomputable def sampleProjection {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ) (St : Ω → Fin d → ℝ)
+@[expose] noncomputable def sampleProjection {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ) (St : Ω → Fin d → ℝ)
     (N M : ℕ) (S_sample : Fin M → Fin d → ℝ) (Z_sample : Fin M → ℝ) (ω : Ω) : ℝ :=
   ∑ j : Fin (N + 1), sampleOlsBeta Φt N M S_sample Z_sample j * basisVec Φt N (St ω) j
 
 /-- Pointwise evaluation of `sampleProjection`. -/
-@[simp] lemma sampleProjection_apply {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ) (St : Ω → Fin d → ℝ)
+lemma sampleProjection_apply {d : ℕ} (Φt : ℕ → (Fin d → ℝ) → ℝ) (St : Ω → Fin d → ℝ)
     (N M : ℕ) (S_sample : Fin M → Fin d → ℝ) (Z_sample : Fin M → ℝ) (ω : Ω) :
     sampleProjection Φt St N M S_sample Z_sample ω =
       ∑ j : Fin (N + 1), sampleOlsBeta Φt N M S_sample Z_sample j * basisVec Φt N (St ω) j := rfl
 
-/-- Idealized Least Squares Monte Carlo (LSM) value sequence (`\eqref{eq:optimal_LSM_definition}`):
+/-- Idealized Least Squares Monte Carlo (LSM) value sequence (Eq. (17)):
 $$\widehat{V}_{N,t}(L) := P_{\mathcal{B}_{t,N}} \phi_t\big(L_{t+1} + \widehat{V}_{N,t+1}(L)\big),
   \qquad \widehat{V}_{N,T}(L) := 0.$$ -/
+@[expose]
 noncomputable def idealLsmValue (P : Measure Ω) {T d : ℕ}
     (Φ : Fin T → ℕ → (Fin d → ℝ) → ℝ) (S : Fin (T + 1) → Ω → Fin d → ℝ)
     (φ : Fin T → (Ω → ℝ) → (Ω → ℝ)) (L : Fin T → Ω → ℝ) (N : ℕ) :
@@ -513,9 +516,10 @@ noncomputable def idealLsmValue (P : Measure Ω) {T d : ℕ}
       idealProjection P (Φ t) (S t.castSucc) N (φ t (L t + idealLsmValue P Φ S φ L N t.succ)) :=
   Fin.reverseInduction_castSucc t
 
-/-- Sample Least Squares Monte Carlo (LSM) value sequence (`\eqref{eq:LSM_definition}`), where at
+/-- Sample Least Squares Monte Carlo (LSM) value sequence (Eq. (16)), where at
 each step `t` the response `Z_{t,M} = φ_t(L_{t+1} + \widehat{V}^{(M)}_{N,t+1}(L))` is evaluated
 on the `M` simulated paths `i : Fin M` via a sample evaluation operator `evalSample t ω i Z`. -/
+@[expose]
 noncomputable def lsmValue {T d M : ℕ}
     (Φ : Fin T → ℕ → (Fin d → ℝ) → ℝ) (S : Fin (T + 1) → Ω → Fin d → ℝ)
     (D_sample : Fin T → Ω → Fin M → Fin d → ℝ)
@@ -547,6 +551,106 @@ noncomputable def lsmValue {T d M : ℕ}
         (fun i ↦
           evalSample t ω i (φ t (L t + lsmValue Φ S D_sample evalSample φ L N t.succ))) ω := by
   simp [lsmValue]
+
+/-- Sample Least Squares Monte Carlo (LSM) value sequence for the constant-initial-state setting
+($\mathcal{F}_0 = \{\emptyset, \Omega\}$), projecting onto the constant span
+$\mathcal{B}_{0,0} = \mathrm{span}\{1\}$ at `t = 0` and onto $\mathcal{B}_{t,N}$ (`N` basis
+functions) for `1 ≤ t`. -/
+@[expose]
+noncomputable def lsmValueConstInit {T d M : ℕ}
+    (Φ : Fin T → ℕ → (Fin d → ℝ) → ℝ) (S : Fin (T + 1) → Ω → Fin d → ℝ)
+    (D_sample : Fin T → Ω → Fin M → Fin d → ℝ)
+    (evalSample : Fin T → Ω → Fin M → (Ω → ℝ) → ℝ)
+    (φ : Fin T → (Ω → ℝ) → (Ω → ℝ)) (L : Fin T → Ω → ℝ) (N : ℕ) :
+    Fin (T + 1) → Ω → ℝ :=
+  Fin.reverseInduction (motive := fun _ ↦ Ω → ℝ) 0 fun t V_next ↦ fun ω ↦
+    let Z_next := φ t (L t + V_next)
+    sampleProjection (Φ t) (S t.castSucc) (if t.val = 0 then 0 else N) M (D_sample t ω)
+      (fun i ↦ evalSample t ω i Z_next) ω
+
+/-- Terminal boundary condition `lsmValueConstInit ... (Fin.last T) = 0`. -/
+@[simp] lemma lsmValueConstInit_terminal {T d M : ℕ}
+    (Φ : Fin T → ℕ → (Fin d → ℝ) → ℝ) (S : Fin (T + 1) → Ω → Fin d → ℝ)
+    (D_sample : Fin T → Ω → Fin M → Fin d → ℝ)
+    (evalSample : Fin T → Ω → Fin M → (Ω → ℝ) → ℝ)
+    (φ : Fin T → (Ω → ℝ) → (Ω → ℝ)) (L : Fin T → Ω → ℝ) (N : ℕ) :
+    lsmValueConstInit Φ S D_sample evalSample φ L N (Fin.last T) = 0 :=
+  Fin.reverseInduction_last
+
+/-- Backward recursion step for `lsmValueConstInit`. -/
+@[simp] lemma lsmValueConstInit_step {T d M : ℕ}
+    (Φ : Fin T → ℕ → (Fin d → ℝ) → ℝ) (S : Fin (T + 1) → Ω → Fin d → ℝ)
+    (D_sample : Fin T → Ω → Fin M → Fin d → ℝ)
+    (evalSample : Fin T → Ω → Fin M → (Ω → ℝ) → ℝ)
+    (φ : Fin T → (Ω → ℝ) → (Ω → ℝ)) (L : Fin T → Ω → ℝ) (N : ℕ) (t : Fin T) (ω : Ω) :
+    lsmValueConstInit Φ S D_sample evalSample φ L N t.castSucc ω =
+      sampleProjection (Φ t) (S t.castSucc) (if t.val = 0 then 0 else N) M (D_sample t ω)
+        (fun i ↦
+          evalSample t ω i
+            (φ t (L t + lsmValueConstInit Φ S D_sample evalSample φ L N t.succ))) ω := by
+  simp [lsmValueConstInit]
+
+/-- Idealized LSM value sequence parameterized by a step-dependent basis count
+`N_step : Fin T → ℕ`. -/
+@[expose]
+noncomputable def idealLsmValueByStep (P : Measure Ω) {T d : ℕ}
+    (Φ : Fin T → ℕ → (Fin d → ℝ) → ℝ) (S : Fin (T + 1) → Ω → Fin d → ℝ)
+    (φ : Fin T → (Ω → ℝ) → (Ω → ℝ)) (L : Fin T → Ω → ℝ) (N_step : Fin T → ℕ) :
+    Fin (T + 1) → Ω → ℝ :=
+  Fin.reverseInduction (motive := fun _ ↦ Ω → ℝ) 0 fun t V_next ↦
+    idealProjection P (Φ t) (S t.castSucc) (N_step t) (φ t (L t + V_next))
+
+/-- Terminal boundary condition for `idealLsmValueByStep`. -/
+@[simp] lemma idealLsmValueByStep_terminal (P : Measure Ω) {T d : ℕ}
+    (Φ : Fin T → ℕ → (Fin d → ℝ) → ℝ) (S : Fin (T + 1) → Ω → Fin d → ℝ)
+    (φ : Fin T → (Ω → ℝ) → (Ω → ℝ)) (L : Fin T → Ω → ℝ) (N_step : Fin T → ℕ) :
+    idealLsmValueByStep P Φ S φ L N_step (Fin.last T) = 0 :=
+  Fin.reverseInduction_last
+
+/-- Backward recursion step for `idealLsmValueByStep`. -/
+@[simp] lemma idealLsmValueByStep_step (P : Measure Ω) {T d : ℕ}
+    (Φ : Fin T → ℕ → (Fin d → ℝ) → ℝ) (S : Fin (T + 1) → Ω → Fin d → ℝ)
+    (φ : Fin T → (Ω → ℝ) → (Ω → ℝ)) (L : Fin T → Ω → ℝ) (N_step : Fin T → ℕ) (t : Fin T) :
+    idealLsmValueByStep P Φ S φ L N_step t.castSucc =
+      idealProjection P (Φ t) (S t.castSucc) (N_step t)
+        (φ t (L t + idealLsmValueByStep P Φ S φ L N_step t.succ)) :=
+  Fin.reverseInduction_castSucc t
+
+/-- Sample LSM value sequence parameterized by a step-dependent basis count `N_step : Fin T → ℕ`. -/
+@[expose]
+noncomputable def lsmValueByStep {T d M : ℕ}
+    (Φ : Fin T → ℕ → (Fin d → ℝ) → ℝ) (S : Fin (T + 1) → Ω → Fin d → ℝ)
+    (D_sample : Fin T → Ω → Fin M → Fin d → ℝ)
+    (evalSample : Fin T → Ω → Fin M → (Ω → ℝ) → ℝ)
+    (φ : Fin T → (Ω → ℝ) → (Ω → ℝ)) (L : Fin T → Ω → ℝ) (N_step : Fin T → ℕ) :
+    Fin (T + 1) → Ω → ℝ :=
+  Fin.reverseInduction (motive := fun _ ↦ Ω → ℝ) 0 fun t V_next ↦ fun ω ↦
+    let Z_next := φ t (L t + V_next)
+    sampleProjection (Φ t) (S t.castSucc) (N_step t) M (D_sample t ω)
+      (fun i ↦ evalSample t ω i Z_next) ω
+
+/-- Terminal boundary condition for `lsmValueByStep`. -/
+@[simp] lemma lsmValueByStep_terminal {T d M : ℕ}
+    (Φ : Fin T → ℕ → (Fin d → ℝ) → ℝ) (S : Fin (T + 1) → Ω → Fin d → ℝ)
+    (D_sample : Fin T → Ω → Fin M → Fin d → ℝ)
+    (evalSample : Fin T → Ω → Fin M → (Ω → ℝ) → ℝ)
+    (φ : Fin T → (Ω → ℝ) → (Ω → ℝ)) (L : Fin T → Ω → ℝ) (N_step : Fin T → ℕ) :
+    lsmValueByStep Φ S D_sample evalSample φ L N_step (Fin.last T) = 0 :=
+  Fin.reverseInduction_last
+
+/-- Backward recursion step for `lsmValueByStep`. -/
+@[simp] lemma lsmValueByStep_step {T d M : ℕ}
+    (Φ : Fin T → ℕ → (Fin d → ℝ) → ℝ) (S : Fin (T + 1) → Ω → Fin d → ℝ)
+    (D_sample : Fin T → Ω → Fin M → Fin d → ℝ)
+    (evalSample : Fin T → Ω → Fin M → (Ω → ℝ) → ℝ)
+    (φ : Fin T → (Ω → ℝ) → (Ω → ℝ)) (L : Fin T → Ω → ℝ)
+    (N_step : Fin T → ℕ) (t : Fin T) (ω : Ω) :
+    lsmValueByStep Φ S D_sample evalSample φ L N_step t.castSucc ω =
+      sampleProjection (Φ t) (S t.castSucc) (N_step t) M (D_sample t ω)
+        (fun i ↦
+          evalSample t ω i
+            (φ t (L t + lsmValueByStep Φ S D_sample evalSample φ L N_step t.succ))) ω := by
+  simp [lsmValueByStep]
 
 end ApproximationFramework
 

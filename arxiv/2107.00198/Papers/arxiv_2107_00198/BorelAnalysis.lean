@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Stewart N. Ethier, "Bertrand's analysis of
-   baccarat", arXiv:2107.00198 (v1), https://arxiv.org/abs/2107.00198. Original paper copyright
+   baccarat", arXiv:2107.00198 (v6), https://arxiv.org/abs/2107.00198. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the Section 4 (``) game-theoretic solutions of both
 $2 \times 2$ zero-sum matrix games $E$ (`condFiveMatrix`) and $\overline{E}$ (`fullCoupMatrix`)
-from Stewart N. Ethier, *Bertrand's analysis of baccarat* (`arXiv:2107.00198v1`), building on
+from Stewart N. Ethier, *Bertrand's analysis of baccarat* (`arXiv:2107.00198v6`), building on
 `Papers.arxiv_2107_00198.BorelPuntoBanco`, `Papers.arxiv_2107_00198.FullGamePayoffs`, and
 `PaperLib.Optimization.GameTheory.NashEquilibrium`, using only standard Lean axioms:
 

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted from Noam Benson-Tilsen, Samuel Brock, Brandon Faunce, Monish Kumar, Noah Dokko Stein,
    and Joshua Zelinsky, "Total Difference Chromatic Numbers of Regular Infinite Graphs" ("Total
-   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v1 (arXiv:2107.11706),
+   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v3 (arXiv:2107.11706),
    https://arxiv.org/abs/2107.11706 (DOI: 10.2140/involve.2023.16.765).
    Copyright © 2021 the authors. Licensed under Creative Commons Attribution 4.0 International
    (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ and
@@ -19,7 +19,7 @@ public import Papers.arxiv_2107_11706.Basic
 # Total Difference Chromatic Numbers of Paths, Cycles, Stars, and Chromatic Bound
 
 This module evaluates the total difference chromatic number $\chi_{td}(G)$ on the classical
-graph families reviewed in Section 1 of `arXiv:2107.11706v1` under standard Lean axioms:
+graph families reviewed in Section 1 of `arXiv:2107.11706v3` under standard Lean axioms:
 path graphs $P_n$ (`pathGraph n`) together with $\mu''(P_4) = 5 > 4 = \chi_{td}(P_4)$ under the
 literal edge-sum bound $f(u) + f(v) \le k$; cycle graphs $C_n$ (`cycleGraph n`, $n > 2$); star
 graphs $K_{1, m}$ (`optionStarGraph m` and `completeBipartiteGraph Unit (Fin m)`); and the strict
@@ -46,7 +46,7 @@ $\chi = \chi_{td} = \top$).
 
 ## Source correspondence
 
-Corresponds to Section 1 ("Earlier work", lines 91 and 152–162) of `arXiv:2107.11706v1`
+Corresponds to Section 1 ("Earlier work", lines 91 and 152–162) of `arXiv:2107.11706v3`
 (`main.tex`):
 - Line 91 (edge-weighting comparison on $P_4$): `properEdgeWeightingNumber_pathGraph_four`,
   `totalDiffChromaticNumber_lt_properEdgeWeightingNumber_pathGraph_four`.

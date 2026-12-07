@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Justin Eilertsen, Santiago Schnell,
    Sebastian Walcher, "On the anti-quasi-steady-state conditions of enzyme kinetics",
-   arXiv:2112.04098 (v1), https://arxiv.org/abs/2112.04098, DOI:
+   arXiv:2112.04098 (v3), https://arxiv.org/abs/2112.04098, DOI:
    https://doi.org/10.1016/j.mbs.2022.108870. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -20,7 +20,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 # Appendix Sharp Estimates and Discrepancy Counterexamples
 
 Formalizes Section 7 (Appendix) of Eilertsen, Schnell, and Walcher
-(`arXiv:2112.04098v1`):
+(`arXiv:2112.04098v3`):
 
 1. Exact rational-radical representation of the sQSSA/tQSSA tangency violation
    `μ = 2 k_{-1} k₁ e₀ / ((k_{-1} + k₂) (√Δ + k_{-1} + k₂ - k₁ e₀))`.

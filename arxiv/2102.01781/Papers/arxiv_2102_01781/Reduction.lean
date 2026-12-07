@@ -21,7 +21,7 @@ import Mathlib.SetTheory.Cardinal.Finite
 
 This module formalizes the core constructive induction of Section 4
 (`main.tex`, lines 378–451) of de Keijzer, Colussi, Škorić, and
-Kokkelmans (`arXiv:2102.01781v2`).
+Kokkelmans (`arXiv:2102.01781v3`).
 
 ## Main definitions
 

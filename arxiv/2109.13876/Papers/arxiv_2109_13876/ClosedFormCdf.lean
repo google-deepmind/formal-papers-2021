@@ -60,7 +60,7 @@ Mathews, Crowe, Vanguri, Callahan, Hollmann, and Nadeem,
 
 ## Formalization Notes
 
-- In `arXiv:2109.13876v1`, Section 2.3 prints the inner product index upper bound in the
+- In `arXiv:2109.13876v2`, Section 2.3 prints the inner product index upper bound in the
   closed-form CDF numerator of Theorem 6 as `j = m` instead of `j = k` (matching the same
   typographical upper bound in Theorem 1, Theorem 2, and Corollary 3). We formalize the
   mathematically valid `j : Fin k` product here.

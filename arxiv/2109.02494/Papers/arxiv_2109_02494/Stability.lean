@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Philipp Grohs, Lukas Liehr, "Stable Gabor
-   phase retrieval in Gaussian shift-invariant spaces via biorthogonality", arXiv:2109.02494v1,
+   phase retrieval in Gaussian shift-invariant spaces via biorthogonality", arXiv:2109.02494v4,
    https://arxiv.org/abs/2109.02494, DOI: https://doi.org/10.1007/s00365-023-09629-1. Original
    paper copyright (c) 2023 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -17,7 +17,7 @@ public import Papers.arxiv_2109_02494.TensorStability
 # Local and Global Quotient-Distance Stability Under Condition **(P)**
 
 Formalization of the second half of Section 3.2 (`sec:stab`, `main.tex:713-860`) of Grohs–Liehr
-(*Constr. Approx.* 59 (2024), 61–111, `arXiv:2109.02494v1`) under standard Lean axioms:
+(*Constr. Approx.* 59 (2024), 61–111, `arXiv:2109.02494v4`) under standard Lean axioms:
 
 - **Lemma 3.8** (`lma:local_stability`, `lma_local_stability_modulus`,
   `lma_local_stability_interval`, `lma_local_stability_iInf`): global modulus stability and local

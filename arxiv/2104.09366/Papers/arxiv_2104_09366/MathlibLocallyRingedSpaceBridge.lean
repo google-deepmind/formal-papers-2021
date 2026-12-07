@@ -20,7 +20,7 @@ public import Papers.arxiv_2104_09366.MathlibSheafBridge
 
 This module connects the explicit-carrier direct-limit stalks, locally ringed spaces, morphisms,
 isomorphisms, and induced open subspaces from Anthony Bordg, Lawrence Paulson, and Wenda Li
-(`arXiv:2104.09366v2`) to Mathlib's `TopCat.Presheaf.stalk`,
+(`arXiv:2104.09366v3`) to Mathlib's `TopCat.Presheaf.stalk`,
 `AlgebraicGeometry.LocallyRingedSpace`, and `AlgebraicGeometry.Scheme.Opens.toScheme`.
 
 ## Main declarations
@@ -37,7 +37,7 @@ isomorphisms, and induced open subspaces from Anthony Bordg, Lawrence Paulson, a
 
 ## Source correspondence
 
-- Complements Section 3 (*Locally Ringed Spaces*) of `arXiv:2104.09366v2`
+- Complements Section 3 (*Locally Ringed Spaces*) of `arXiv:2104.09366v3`
   (`article.tex`, `\label{sec:schemes}`, lines 1061–1190).
 -/
 

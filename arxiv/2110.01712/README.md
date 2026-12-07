@@ -1,14 +1,16 @@
 # Feedback Control of Social Distancing for COVID-19 via Elementary Formulae
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical results in Michel Fliess, Cédric Join, and
 Alberto d'Onofrio, *Feedback control of social distancing for COVID-19 via elementary formulae*
-(`arXiv:2110.01712v1`, IFAC PapersOnLine, 2022).
+(`arXiv:2110.01712v2`, IFAC PapersOnLine, 2022).
 
 ## Formalization Notes
 
 The notes below record mathematical statement discrepancies identified while formalizing
 Michel Fliess, Cédric Join, and Alberto d'Onofrio, *Feedback control of social distancing for
-COVID-19 via elementary formulae* (`arXiv:2110.01712v1`, compiled source
+COVID-19 via elementary formulae* (`arXiv:2110.01712v2`, compiled source
 `CovidMATHMOD22_arXiv.tex`). Each item below is accompanied by a
 compiling counterexample and a amended theorem in `Papers/arxiv_2110_01712/`.
 
@@ -81,7 +83,7 @@ compiling counterexample and a amended theorem in `Papers/arxiv_2110_01712/`.
 - **Title**: Feedback control of social distancing for COVID-19 via elementary formulae
 - **Authors**: Michel Fliess, Cédric Join, Alberto d'Onofrio
 - **Copyright**: Copyright © 2021 the author(s), retained under the license below.
-- **Source**: https://arxiv.org/abs/2110.01712 (`arXiv:2110.01712v1`; published in *IFAC
+- **Source**: https://arxiv.org/abs/2110.01712 (`arXiv:2110.01712v2`; published in *IFAC
   PapersOnLine*, 2022, DOI: https://doi.org/10.1016/j.ifacol.2022.09.134)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0),
   https://creativecommons.org/licenses/by/4.0/ (legal code:

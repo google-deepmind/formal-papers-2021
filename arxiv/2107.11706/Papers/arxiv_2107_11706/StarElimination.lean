@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted from Noam Benson-Tilsen, Samuel Brock, Brandon Faunce, Monish Kumar, Noah Dokko Stein,
    and Joshua Zelinsky, "Total Difference Chromatic Numbers of Regular Infinite Graphs" ("Total
-   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v1 (arXiv:2107.11706),
+   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v3 (arXiv:2107.11706),
    https://arxiv.org/abs/2107.11706 (DOI: 10.2140/involve.2023.16.765).
    Copyright © 2021 the authors. Licensed under Creative Commons Attribution 4.0 International
    (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ and
@@ -21,7 +21,7 @@ public import Papers.arxiv_2107_11706.ExtremalRows
 This module bridges the finite-set well-spaced row and set-level star-elimination machinery of
 `WellSpacedRow.lean` and `ExtremalRows.lean` with proper total difference labelings and
 $\chi_{td}(G)$ from `Basic.lean`, completing the graph-theoretic core of Section 2 ("Well-spaced
-rows and star-elimination") of `arXiv:2107.11706v1` under standard Lean axioms:
+rows and star-elimination") of `arXiv:2107.11706v3` under standard Lean axioms:
 
 1. **Complete graphs and cliques via well-spaced rows**: A proper $k$-total difference vertex
    labeling of the complete graph `⊤` on `V` is equivalent to an injective labeling into
@@ -75,7 +75,7 @@ rows and star-elimination") of `arXiv:2107.11706v1` under standard Lean axioms:
 
 Corresponds to Section 2 ("Well-spaced rows and star-elimination", lines 220–426, plus complete
 graph remarks on lines 59, 150, 229, and 1180 and the Section 1 line 91 $\mu'$ comparison on $K_3$)
-of `arXiv:2107.11706v1` (`main.tex`):
+of `arXiv:2107.11706v3` (`main.tex`):
 * Lines 59, 150, 229, 1180 ($\chi_{td}(K_n) = E(n)$):
   `isTotalDiffVertexLabeling_top_iff`, `totalDiffChromaticNumber_top`,
   `totalDiffChromaticNumber_completeGraph_fin`, and small-order evaluations for `n = 1, ..., 7`.

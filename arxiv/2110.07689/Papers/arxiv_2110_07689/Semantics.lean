@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xinyu Wang, "First-Order Modal
-   $\xi$-Calculus: On the Aspects of Application and Bisimulation", arXiv:2110.07689 (v1),
+   $\xi$-Calculus: On the Aspects of Application and Bisimulation", arXiv:2110.07689 (v4),
    https://arxiv.org/abs/2110.07689. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ This module formalizes genealogical Kripke models, well-foundedness of the verti
 hierarchy, recursive semantics of First-Order Modal $\xi$-Calculus ($\mathrm{FOMC}$),
 well-definedness of semantics on $\mathrm{FOMC}$-sentences, and image-finiteness from Sections 2
 and 4 of Xinyu Wang, *First-Order Modal $\xi$-Calculus: On the Aspects of Application and
-Bisimulation* (`arXiv:2110.07689v1`):
+Bisimulation* (`arXiv:2110.07689v4`):
 
 - **Genealogical Kripke models (`GenealogicalKripkeModel`, `KripkeModel`)**: inductive tree-like
   hierarchy of Kripke models `(World, rel, val, Child, childWorld, child, assign, trans)` with

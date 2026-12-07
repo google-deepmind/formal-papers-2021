@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hanna Okrasińska-Płociniczak, Łukasz
    Płociniczak, "Second order scheme for self-similar solutions of a time-fractional porous
-   medium equation on the half-line", arXiv:2106.05138v1, https://arxiv.org/abs/2106.05138, DOI:
+   medium equation on the half-line", arXiv:2106.05138v2, https://arxiv.org/abs/2106.05138, DOI:
    https://doi.org/10.1016/j.amc.2022.127033. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -24,7 +24,7 @@ repaired two-sided scheme boundedness for nonnegative-weight explicit Volterra m
 automatic constant lower bound for strictly positive peeled Volterra
 solutions, the full three-regime convergence analysis of the repaired second-order quadrature
 scheme, and concrete non-constant $C^2$ solution witnesses across all
-three regimes (`arXiv:2106.05138v1`).
+three regimes (`arXiv:2106.05138v2`).
 
 ## Main declarations
 
@@ -62,7 +62,7 @@ three regimes (`arXiv:2106.05138v1`).
 
 ## Source correspondence
 
-* `arXiv:2106.05138v1` (`main3.tex`, Section 3.1–3.2):
+* `arXiv:2106.05138v2` (`main3.tex`, Section 3.1–3.2):
   - `\label{lem:GB}`: `lemma1_gronwall_le`, `lemma1_gronwall_bellman`,
     `lemma1_gronwall_lt_one`, `lemma1_gronwall_eq_one`, `lemma1_gronwall_gt_one`.
   - `\label{lem:BoundV}`: `explicitVolterraSeq1_bounds_of_nonneg_weights`,

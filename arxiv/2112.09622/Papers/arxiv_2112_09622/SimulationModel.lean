@@ -12,9 +12,9 @@ module
 -/
 
 public import PaperLib.Analysis.ODE.PiecewiseSmooth
-public import Papers.arxiv_2112_09622.PrototypeODE
 public import Papers.arxiv_2112_09622.TargetValues
 
+import Papers.arxiv_2112_09622.PrototypeODE
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
@@ -41,10 +41,8 @@ characterization.
 
 ## Source correspondence
 
-Corresponds to Section 4 (,
-, , ,
-, lines 458--499) of `main_arxiv.tex`
-(`arXiv:2112.09622v1`).
+Corresponds to Section 4 (Equations `(11)`–`(13)`, `(13.i)`–`(13.ii)`, lines 458--499) of
+`main_arxiv.tex` (`arXiv:2112.09622v1`).
 
 ## Formalization Notes
 
@@ -237,7 +235,7 @@ theorem fullRegulatorRHS_eq_simplified (tv : SimTargetValues) (s : OperationPoin
 /-- Lower bound `-s.flow ≤ fullRegulatorRHS tv s` encoding check-valve forward flow protection. -/
 theorem neg_flow_le_fullRegulatorRHS (tv : SimTargetValues) (s : OperationPoint) :
     -s.flow ≤ fullRegulatorRHS tv s := by
-  rw [fullRegulatorRHS_def]
+  rw [fullRegulatorRHS_def tv s]
   exact le_max_left _ _
 
 /-- Lower bound `-q ≤ stageTwoRHS pL pR qSet q`. -/

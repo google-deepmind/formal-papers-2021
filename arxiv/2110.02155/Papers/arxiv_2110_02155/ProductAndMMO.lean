@@ -16,7 +16,7 @@ public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 # Frequentist Learning, Product Distributions, and Markov Models with Output
 
 Discrete probability normalization (`flrnPMF`), finite product distributions, and Kleisli
-iterations of Markov models with output for Bart Jacobs, *Urns & Tubes* (`arXiv:2110.02155v1`),
+iterations of Markov models with output for Bart Jacobs, *Urns & Tubes* (`arXiv:2110.02155v2`),
 covering Section 3.2 and the iteration equations of Section 5.
 
 ## Main declarations

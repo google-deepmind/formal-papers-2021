@@ -1,5 +1,7 @@
 # Fast and accurate solvers for simulating Janus particle suspensions in Stokes flow (`arXiv:2104.14068v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical formulations, spectral theorems, layer-potential jump relations, boundary integral discretizations, variational and hydrodynamic coupling identities, and analytical solutions of `arXiv:2104.14068v1`, proved completely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes

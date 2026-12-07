@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Luofeng Liao, Li Shen, Jia Duan, Mladen
    Kolar, Dacheng Tao, "Local AdaGrad-Type Algorithm for Stochastic Convex-Concave
-   Optimization", arXiv:2106.10022 (v1), https://arxiv.org/abs/2106.10022. Original paper
+   Optimization", arXiv:2106.10022 (v2), https://arxiv.org/abs/2106.10022. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -42,7 +42,7 @@ variance-bounded (Theorem 5) variants under standard Lean axioms.
   expectation and event-restricted integral bounds for `repairedSmoothNoiseTerm`.
 
 ## Source correspondence
-Anchored to `sn-article.tex` (`arXiv:2106.10022v1`): Section 3.3
+Anchored to `sn-article.tex` (`arXiv:2106.10022v2`): Section 3.3
 (`\eqref{eq:bound2}`), Remark `\label{rm:unbdgradient}`, Appendix C.2 (`\eqref{eq:defV}`, Step d),
 and Remark `\label{thm:smooth_noV}`.
 

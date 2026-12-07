@@ -50,21 +50,20 @@ Starting from the Bregman-divergence definition `IsStronglyConvex μ f`, we esta
 
 Read against `main.tex` (`arXiv:2110.15470`, lines 305–327):
 
-- Section 3.2 primal characterizations (``, ``–``,
-  `main.tex` lines 307–316): `isStronglyConvex_iff_comb`, `isStronglyConvex_iff_grad_mono_lower`,
+- Section 3.2 primal characterizations (Proposition 3.3, Eq. (20a)–(20c), `main.tex:307–316`):
+  `isStronglyConvex_iff_comb`, `isStronglyConvex_iff_grad_mono_lower`,
   `isStronglyConvex_iff_quad_lower_norm_sub`, `isStronglyConvex_primal_tfae`.
-- Section 3.2 dual characterizations (``, ``,
-  ``–``, `main.tex` lines 318–327): `IsStronglyConvex.inGammaClass`,
-  `IsStronglyConvex.isSmooth_conjReal`, `isStronglyConvex_iff_conj_comb`,
-  `isStronglyConvex_iff_conj_grad_mono`, `isStronglyConvex_iff_conj_quad_upper`,
-  `isStronglyConvex_dual_tfae`.
+- Section 3.2 dual characterizations (Proposition 3.4, Eq. (21a)–(21c), `main.tex:318–327`):
+  `IsStronglyConvex.inGammaClass`, `IsStronglyConvex.isSmooth_conjReal`,
+  `isStronglyConvex_iff_conj_comb`, `isStronglyConvex_iff_conj_grad_mono`,
+  `isStronglyConvex_iff_conj_quad_upper`, `isStronglyConvex_dual_tfae`.
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Topology
 open scoped InnerProductSpace NNReal

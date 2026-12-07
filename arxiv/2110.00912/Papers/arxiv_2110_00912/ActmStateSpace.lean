@@ -56,7 +56,7 @@ documenting literal typographical slips in the source appendix.
 
 ## Source correspondence
 
-In `arXiv:2110.00912v1`:
+In `arXiv:2110.00912v4`:
 - Section `\ref{sec:nonlinearmodel}`, Proposition 1 (`\eqref{eq:state_space_gen}`):
   `actmNextState_eq_stateSpace`.
 - Appendix `\ref{apdx:state_space_parameters}`:
@@ -66,7 +66,7 @@ In `arXiv:2110.00912v1`:
 
 ## Formalization Notes
 
-In `arXiv:2110.00912v1`, Appendix `\ref{apdx:state_space_parameters}` contains three routine
+In `arXiv:2110.00912v4`, Appendix `\ref{apdx:state_space_parameters}` contains three routine
 algebraic/typographical discrepancies relative to `\eqref{eq:non_linear_state_evolution}` and
 `\eqref{eq:state_space_gen}`:
 1. In $f_{7,1}$ (`i = 1`), the printed term $2 f_{\mathrm{in}}$ duplicates the linear boundary

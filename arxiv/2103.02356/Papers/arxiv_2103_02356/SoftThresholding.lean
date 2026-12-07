@@ -26,11 +26,11 @@ import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-!
-# Soft-Thresholding as a Riemannian Proximal Gradient Method (`arXiv:2103.02356v1`)
+# Soft-Thresholding as a Riemannian Proximal Gradient Method (`arXiv:2103.02356v2`)
 
 This module formalizes the `(1,2)`-norm proximal thresholding theory and Riemannian proximal
 gradient method of Eisenmann, Krahmer, Pfeffer, and Uschmajew, *Riemannian thresholding methods for
-row-sparse and low-rank matrix recovery* (`arXiv:2103.02356v1`), inside
+row-sparse and low-rank matrix recovery* (`arXiv:2103.02356v2`), inside
 `namespace Papers.«arxiv-2103.02356»`:
 
 1. **The $(1,2)$-norm penalty $g(X) = \|X\|_{1,2}$**: isometric bridge `matrixToRowPiLp` from
@@ -75,7 +75,7 @@ row-sparse and low-rank matrix recovery* (`arXiv:2103.02356v1`), inside
 
 ## Source correspondence
 
-Read against `main.tex` (`arXiv:2103.02356v1`):
+Read against `main.tex` (`arXiv:2103.02356v2`):
 
 - Mixed `(1,2)`-norm penalty (`g(X) = \|X\|_{1,2}`, lines 595–599): `Matrix.rowL2L1Norm`,
   `matrixToRowPiLp`, `weightedGroupL21_one_matrixToRowPiLp`, `convexOn_rowL2L1Norm`,

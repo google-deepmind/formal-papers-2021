@@ -24,7 +24,7 @@ Formalizes the unicyclic metric-dimension upper bound `dim(G) ≤ L(G) + 3`, the
 minimum feedback vertex sets whose vertices all have degree at least `3` on connected degree-`≠ 1`
 non-cycle graphs, and the 2-core (`twoCoreSet`), feedback set `X` (`fvsSetX`), geodesic hull `T`
 (`hullSetT`), and junction feedback vertex set `M` (`junctionSetM`) from Section 3.1 of Bousquet,
-Deschamps, Parreau, and Pelayo (`arXiv:2111.07845v1`, `main.tex`),
+Deschamps, Parreau, and Pelayo (`arXiv:2111.07845v2`, `main.tex`),
 under standard Lean axioms.
 
 ## Source correspondence

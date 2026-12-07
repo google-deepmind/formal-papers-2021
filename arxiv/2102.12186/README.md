@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2102.12186v1`: Componentwise Backward Stable $O(n^2)$ Structured QR for Colleague Matrices
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Kirill Serkh and Vladimir Rokhlin, *"A Provably Componentwise Backward Stable $O(n^2)$ QR Algorithm for the Diagonalization of Colleague Matrices"* (`arXiv:2102.12186v1`, `manuscript.tex`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with no external megatheorem axioms (see [`## Formalization Notes`](#formalization-notes) for four local source repairs with verified counterexamples and explicit quantitative constants).
 
 ## Overview & Module Structure

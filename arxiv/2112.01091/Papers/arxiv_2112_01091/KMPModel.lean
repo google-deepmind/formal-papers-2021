@@ -34,7 +34,7 @@ Formalization of the macroscopic KMP medium, boundary reversibility, `\eqref{3-0
 `\ref{rm-x2}`, and 1D quasi-potential PDEs `\eqref{3-13d}` and `\eqref{3-13db}` from Section 10
 (`\label{sap3}`, *KMP model*, lines 2615–2694) and Remark `\ref{rm-x2}` (lines 861–868) of Angèle
 Bouley and Claudio Landim, *Thermodynamics of nonequilibrium driven diffusive systems in weak
-contact with boundary reservoirs* (`arXiv:2112.01091v1`), proved under standard Lean axioms:
+contact with boundary reservoirs* (`arXiv:2112.01091v2`), proved under standard Lean axioms:
 
 1. **Macroscopic KMP medium, `\eqref{10-01}`, `\eqref{3-00d}`, & `\eqref{3-05b}`** (`kmpMean`,
    `kmpChemPot`, `kmpFreeEnergy`, `kmpMedium`, `isDiffusiveMedium_kmpMedium`,

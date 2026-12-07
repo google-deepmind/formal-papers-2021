@@ -1,15 +1,17 @@
 # Asynchronous Iterations in Optimization: New Sequence Results and Sharper Algorithmic Guarantees
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Hamid Reza Feyzmahdavian** and **Mikael Johansson**,
 *Asynchronous Iterations in Optimization: New Sequence Results and Sharper Algorithmic Guarantees*,
-`arXiv:2109.04522v1` (2021).
+`arXiv:2109.04522v2` (2021).
 
 ## Source & Attribution
 
 - **Title**: *Asynchronous Iterations in Optimization: New Sequence Results and Sharper Algorithmic Guarantees*
 - **Author(s)**: Hamid Reza Feyzmahdavian, Mikael Johansson
 - **Copyright**: Copyright © 2021 Hamid Reza Feyzmahdavian, Mikael Johansson (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.04522 (`arXiv:2109.04522v1`); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2109.04522 (`arXiv:2109.04522v2`); arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -21,7 +23,7 @@ Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero external me
 open-conjecture hypotheses.
 
 Every formal definition, standing assumption, lemma, theorem, corollary, example, and appendix
-proof across Sections 2–4 and Appendices A–F of `arXiv:2109.04522v1` is formalized on shared
+proof across Sections 2–4 and Appendices A–F of `arXiv:2109.04522v2` is formalized on shared
 Hilbert-space, convex-analysis, variational-analysis, and measure-theoretic probability carriers
 (`TauCeti.HasLipschitzGrad`, `StrongConvexOn`, `TauCeti.proximalMap`, `TauCeti.proxGradStep`,
 `TauCeti.erealCompositeObj`, `TauCeti.compositeObj`, `Optimization.metricProj`, `PiLp 2`,

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amrita Ghosh, Barbara Niethammer, Juan J.
    L. Velazquez, "Revisiting Shikhmurzaev's approach to the contact line problem",
-   arXiv:2112.12406 (v1), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
+   arXiv:2112.12406 (v4), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,7 +23,7 @@ Entropy fluxes, spatial distributional entropy pairings, strong bulk, gas-phase,
 contact-line entropy balance residuals, Gibbs–Euler and potential derivative identities, bulk
 liquid, rigid-solid, and zero-density gas entropy production derivations, and bulk/spherical-patch
 non-vacuity and source-errata counterexamples for Shikhmurzaev's contact-line model
-(`arXiv:2112.12406v1`, Section 2.3.1), proved under standard Lean axioms.
+(`arXiv:2112.12406v4`, Section 2.3.1), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -53,14 +53,14 @@ non-vacuity and source-errata counterexamples for Shikhmurzaev's contact-line mo
 
 ## Source correspondence
 
-* `new.tex`, Section 2.3.1 (`\label{entropy}`, lines 498–609).
+* `Revision_new.tex`, Section 2.3.1 (lines 506–617).
 
 ## Formalization Notes
 
-* Equation `(2.39)` (`\label{21c}`, line 541) writes `κ_Σ ρ^s_1 s^s_3 v^s_{3,n}` on `Σ₃` instead
+* Equation `(2.39)` (line 548) writes `κ_Σ ρ^s_1 s^s_3 v^s_{3,n}` on `Σ₃` instead
   of `κ_Σ ρ^s_3 s^s_3 v^s_{3,n}`.
-* Equation `(2.49)` (`\label{25.2}`, line 609) writes an extra `(p^G / T) div_x v^G` term that
-  does not follow from zero-density gas balances `(2.16)`, `(2.24)`, `(2.37)`, and `(2.41)`.
+* Equation `(2.49)` (line 617) writes an extra `(p^G / T) div_x v^G` term that
+  does not follow from zero-density gas balances `(2.22)`, `(2.27)`, `(2.37)`, and `(2.41)`.
 -/
 public section
 
@@ -230,7 +230,7 @@ theorem gasSolidInterfaceEntropyResidual_eq_liquidInterfaceEntropyResidual_zero 
   rw [gasSolidInterfaceEntropyResidual_def, liquidInterfaceEntropyResidual_def]
   simp only [zero_mul, add_zero]
 
-/-- Exact source text of `(2.39)` (`\label{21c}`, line 541) containing the typo
+/-- Exact source text of `(2.39)` (line 548) containing the typo
 `κ_Σ ρ^s_1 s^s_3 v^s_{3,n}` in place of `κ_Σ ρ^s_3 s^s_3 v^s_{3,n}`. -/
 def gasSolidInterfaceEntropyResidualSource : ℝ :=
   dtSigmaS + TangentialCalculus.vecSurfaceDiv (nField x) (fun y ↦ (ρs y * ss y) • vτ y + Jss y) x +
@@ -495,7 +495,7 @@ theorem gasEntropyProductionDerived_def (JqG : (Fin 3 → ℝ) → (Fin 3 → �
         ⟪bulkTracelessStress SG, (T x)⁻¹ • symmGradVec vG x⟫_ℝ -
         bulkMechPressure SG * (T x)⁻¹ * ambientDivVec vG x := by rfl
 
-/-- Exact source text of `(2.49)` (`\label{25.2}`, line 609), adding `(p^G - P^G) T⁻¹ div_x v^G`.
+/-- Exact source text of `(2.49)` (line 617), adding `(p^G - P^G) T⁻¹ div_x v^G`.
 -/
 def gasEntropyProductionSource (pG : ℝ) (JqG : (Fin 3 → ℝ) → (Fin 3 → ℝ))
     (SG : Matrix (Fin 3) (Fin 3) ℝ) (vG : (Fin 3 → ℝ) → (Fin 3 → ℝ))
@@ -698,7 +698,12 @@ with non-vanishing temperature gradient `∇_x(T⁻¹)` and viscous dissipation 
 theorem exists_nonvacuous_bulkLiquidAndSolidEntropyProduction :
     (∃ (ρL t₀ : ℝ) (sL uL : (Fin 3 → ℝ) → ℝ → ℝ) (vL JqL JsL : (Fin 3 → ℝ) → (Fin 3 → ℝ))
       (SL : (Fin 3 → ℝ) → Matrix (Fin 3) (Fin 3) ℝ) (T : (Fin 3 → ℝ) → ℝ) (x : Fin 3 → ℝ),
-      ρL ≠ 0 ∧ T x ≠ 0 ∧ dotProduct (JqL x) (ambientGrad (fun y ↦ (T y)⁻¹) x) ≠ 0 ∧
+      ρL ≠ 0 ∧ T x ≠ 0 ∧
+        DifferentiableAt ℝ (uL x) t₀ ∧ DifferentiableAt ℝ (sL x) t₀ ∧
+        DifferentiableAt ℝ (fun y ↦ uL y t₀) x ∧ DifferentiableAt ℝ (fun y ↦ sL y t₀) x ∧
+        DifferentiableAt ℝ vL x ∧ DifferentiableAt ℝ JqL x ∧ DifferentiableAt ℝ JsL x ∧
+        DifferentiableAt ℝ SL x ∧ DifferentiableAt ℝ T x ∧
+        dotProduct (JqL x) (ambientGrad (fun y ↦ (T y)⁻¹) x) ≠ 0 ∧
         ⟪bulkTracelessStress (SL x), (T x)⁻¹ • symmGradVec vL x⟫_ℝ ≠ 0 ∧
         ambientDivVec vL x = 0 ∧
         bulkInternalEnergyGenResidual ρL (deriv (uL x) t₀) (fun y ↦ uL y t₀) vL JqL SL x = 0 ∧
@@ -709,6 +714,10 @@ theorem exists_nonvacuous_bulkLiquidAndSolidEntropyProduction :
       (JqS JsS : (Fin 3 → ℝ) → (Fin 3 → ℝ)) (SS : (Fin 3 → ℝ) → Matrix (Fin 3) (Fin 3) ℝ)
       (T : (Fin 3 → ℝ) → ℝ) (x : Fin 3 → ℝ),
       ρS ≠ 0 ∧ T x ≠ 0 ∧
+        DifferentiableAt ℝ (uS x) t₀ ∧ DifferentiableAt ℝ (sS x) t₀ ∧
+        DifferentiableAt ℝ (fun y ↦ uS y t₀) x ∧ DifferentiableAt ℝ (fun y ↦ sS y t₀) x ∧
+        DifferentiableAt ℝ JqS x ∧ DifferentiableAt ℝ JsS x ∧ DifferentiableAt ℝ SS x ∧
+        DifferentiableAt ℝ T x ∧
         bulkInternalEnergyGenResidual ρS (deriv (uS x) t₀) (fun y ↦ uS y t₀)
           (fun y ↦ rigidVelocity U ω y t₀) JqS SS x = 0 ∧
         bulkEntropyResidual ρS (deriv (sS x) t₀) (fun y ↦ sS y t₀)
@@ -728,6 +737,7 @@ theorem exists_nonvacuous_bulkLiquidAndSolidEntropyProduction :
     ((differentiableAt_const (1 : ℝ)).fun_add (proj_ep 0).differentiableAt).inv
       (by simp [proj_ep, x])
   have hT0 : T x ≠ 0 := by simp [T, x]
+  have hJs_d : DifferentiableAt ℝ Js x := (hT_d.inv hT0).smul (differentiableAt_const _)
   have hTinv_grad : ambientGrad (fun y ↦ (T y)⁻¹) x = ![1, 0, 0] := by
     have hfd : HasFDerivAt (fun y : Fin 3 → ℝ ↦ 1 + y 0) (proj_ep 0) x := by
       simpa [zero_add, proj_ep] using
@@ -788,10 +798,14 @@ theorem exists_nonvacuous_bulkLiquidAndSolidEntropyProduction :
     (Eventually.of_forall fun _ ↦ rfl) transpose_zero henS
   have hsol_val : solidEntropyProductionExpr Jq T x = 1 := by
     rw [solidEntropyProductionExpr_def, hJq_T]
-  refine ⟨⟨1, 0, uL, uL, vL, Jq, Js, SL, T, x, one_ne_zero, hT0, by rw [hJq_T]; norm_num,
+  refine ⟨⟨1, 0, uL, uL, vL, Jq, Js, SL, T, x, one_ne_zero, hT0, differentiableAt_id,
+      differentiableAt_id, differentiableAt_const _, differentiableAt_const _, hvL_d,
+      differentiableAt_const _, hJs_d, differentiableAt_const _, hT_d, by rw [hJq_T]; norm_num,
       by rw [hpowL]; norm_num, hdivL, henL, hliq, by rw [hliq, hliq_val]; norm_num⟩,
     ⟨1, 0, fun _ ↦ 0, fun _ ↦ ![0, 0, 1], fun _ _ ↦ 0, fun _ _ ↦ 0, Jq, Js, fun _ ↦ 0, T, x,
-      one_ne_zero, hT0, henS, hsol, by rw [hsol_val]; norm_num⟩⟩
+      one_ne_zero, hT0, differentiableAt_const _, differentiableAt_const _,
+      differentiableAt_const _, differentiableAt_const _, differentiableAt_const _, hJs_d,
+      differentiableAt_const _, hT_d, henS, hsol, by rw [hsol_val]; norm_num⟩⟩
 
 /-- Concrete witness demonstrating `IsGasMomentumBalance` and `IsGasEnergyBalance` while
 `gasEntropyProduction = gasEntropyProductionDerived ≠ gasEntropyProductionSource`

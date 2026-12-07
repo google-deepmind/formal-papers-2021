@@ -27,7 +27,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Prod
 This module develops the discrete-time dynamical systems, backpropagation-through-time (BPTT)
 gradient decompositions, and Lyapunov exponent definitions from Section 3.1 and
 Appendices A.1.2--A.1.4 (Appendices A.1.2, A.1.3, and A.1.4) of
-Mikhaeil, Monfared, and Durstewitz (`arXiv:2110.07238v1`):
+Mikhaeil, Monfared, and Durstewitz (`arXiv:2110.07238v3`):
 
 - Ordered reverse-time products of linear operators (`clmProd`, `clmSubProd`) and real matrices
   (`matProd`, `matSubProd`) matching $\prod_{k=0}^{T-r-1} J_{T-k}$, together with the iterated

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xuefeng Liu, Mitsuhiro T. Nakao, Shin'ichi
    Oishi, "Computer-assisted proof for the stationary solution existence of the Navier-Stokes
-   equation over 3D domains", arXiv:2101.03727, https://arxiv.org/abs/2101.03727, DOI:
+   equation over 3D domains", arXiv:2101.03727v2, https://arxiv.org/abs/2101.03727v2, DOI:
    https://doi.org/10.1016/j.cnsns.2021.106223. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -14,17 +14,19 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import Mathlib.Analysis.InnerProductSpace.l2Space
-public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+public import Mathlib.Data.Matrix.Basic
 
+import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Topology.MetricSpace.Contracting
 
 /-!
 # Repaired Nakao Operator Inverse-Norm Bounds and $2 \times 2$ Majorant Matrix Calculus
 
-Formalization in Lean under standard Lean axioms of Section 2.1 (equations (4)–(8), Theorem 3
-`\label{thm:nakao}`, lines 243–288) of Xuefeng Liu, Mitsuhiro T. Nakao, and Shin'ichi Oishi,
+Formalization in Lean under standard Lean axioms of Section 2.1 (equations (4)–(7), Theorem 3,
+lines 243–288) of Xuefeng Liu, Mitsuhiro T. Nakao, and Shin'ichi Oishi,
 *Computer-assisted proof for the stationary solution existence of the Navier--Stokes equation over
-3D domains* (`arXiv:2101.03727`), establishing the $2 \times 2$ Nakao majorant matrix spectral
+3D domains* (`arXiv:2101.03727v2`), establishing the $2 \times 2$ Nakao majorant matrix spectral
 norm calculus and the sharp repaired Nakao Schur-complement inverse-norm theorem in block-operator,
 $X$-factorized, and viscosity-scaled forms, together with an infinite-dimensional
 $\ell^2(\mathbb{N})$ witness and compiling counterexamples for the two statement discrepancies
@@ -40,7 +42,8 @@ in Theorem 3.
   `Papers.arxiv_2101_03727.matrixSpectralNorm2_one`,
   `Papers.arxiv_2101_03727.nakaoMatrix_zero_perturbation`,
   `Papers.arxiv_2101_03727.euclidNorm2_le_matrixSpectralNorm2_of_entrywise_le`,
-  `Papers.arxiv_2101_03727.matrixSpectralNorm2_eq_sqrt_half_trace_add`.
+  `Papers.arxiv_2101_03727.matrixSpectralNorm2_eq_sqrt_half_trace_add`,
+  `Papers.arxiv_2101_03727.one_le_matrixSpectralNorm2_nakaoMatrix`.
 * **Sharp repaired Nakao operator inverse-norm theorems**:
   `Papers.arxiv_2101_03727.nakaoGalerkinOp`,
   `Papers.arxiv_2101_03727.innerDualEmbed`,
@@ -55,16 +58,16 @@ in Theorem 3.
 
 ## Source correspondence
 
-Read against `manuscript.tex` (`arXiv:2101.03727`), Section 2.1
+Read against `manuscript.tex` (`arXiv:2101.03727v2`), Section 2.1
 (lines 243–288):
-* Equation (4) (`\label{eq:a_priori_est_epsilon_Ph}`, lines 252–255) and Theorem 3
-  (`\label{thm:nakao}`, lines 261–288): `nakaoKappa`, `nakaoMatrix`, `matrixSpectralNorm2`,
+* Equation (4) (lines 252–255) and Theorem 3
+  (lines 261–288): `nakaoKappa`, `nakaoMatrix`, `matrixSpectralNorm2`,
   `matrixSpectralNorm2_eq_sqrt_half_trace_add`, `nakao_block_inverse_norm_bound`,
   `nakao_inverse_norm_of_x_factorization`, `nakao_inverse_norm_of_viscosity`.
 
 ## Formalization Notes
 
-In `arXiv:2101.03727`, Section 2.1, Theorem 3 (`\label{thm:nakao}`, lines 261–288) contains two
+In `arXiv:2101.03727v2`, Section 2.1, Theorem 3 (lines 261–288) contains two
 statement discrepancies relative to the cited formulation of Nakao, Hashimoto, and Watanabe (2005)
 and Takayasu, Liu, and Oishi (2013):
 
@@ -73,24 +76,25 @@ and Takayasu, Liu, and Oishi (2013):
    $\mathcal{F}'[\hat{u}] = \mathcal{A}(I - \mathcal{A}^{-1} \mathcal{N}'[\hat{u}])$ satisfies
    $\|\mathcal{F}'[\hat{u}]^{-1}\|_{V^\ast, V} \le \|R\|_2 \|\mathcal{A}^{-1}\|_{V^\ast, V}$
    (equal to $\|R\|_2 / \varepsilon$ when $\langle \mathcal{A} u, v \rangle =
-   \varepsilon \langle u, v \rangle_V$; cf. Section 4 of the manuscript, where viscosity scaling is
-   tracked separately). For $0 < \varepsilon < 1$ and $\mathcal{N}' = 0$, the unscaled inequality
-   $\|\mathcal{F}'[\hat{u}]^{-1}\|_{V^\ast, V} \le \|R\|_2$ fails because $\|R\|_2 = 1 < 1 /
-   \varepsilon = \|\mathcal{A}^{-1}\|_{V^\ast, V}$
+   \varepsilon \langle u, v \rangle_V$; Section 5, line 1013, likewise reports $K = 2.2090$ at
+   $\varepsilon = 0.25$ without the $1 / \varepsilon = 4$ factor). For $0 < \varepsilon < 1$ and
+   $\mathcal{N}' = 0$, the unscaled inequality $\|\mathcal{F}'[\hat{u}]^{-1}\|_{V^\ast, V} \le
+   \|R\|_2$ fails because $\|R\|_2 = 1 < 1 / \varepsilon = \|\mathcal{A}^{-1}\|_{V^\ast, V}$
    (`exists_nakao_unscaled_viscosity_counterexample`).
 2. **Pivot $X$-norm vs. dual $V^\ast$-norm in equations (6)–(7) (lines 266–267)**: To compose the
    a priori projection estimate $\|(I - P_h)(\mathcal{A}^{-1} f)\|_V \le C_{h,\mathcal{A}}
    \|f\|_X$ (eq. (4), line 254) with $\mathcal{N}'[\hat{u}]$, the linearized nonlinearity must map
    through $L_X : V \to X$ with $X$-norm bounds $\|L_X u\|_X \le \nu_2 \|u\|_V$ and
    $\|L_X u_c\|_X \le \nu_3 \|u_c\|_V$ (as in Nakao–Hashimoto–Watanabe 2005 and
-   Takayasu–Liu–Oishi 2013, and as actually estimated in Section 4.2 of `arXiv:2101.03727`).
-   Assuming only the weaker $V^\ast$-norm bounds $\|\mathcal{N}'[\hat{u}] u\|_{V^\ast} \le
-   \nu_2 \|u\|_V$ and $\|\mathcal{N}'[\hat{u}] u_c\|_{V^\ast} \le \nu_3 \|u_c\|_V$ allows
-   $\kappa < 1$ even when $\mathcal{A} - \mathcal{N}'[\hat{u}]$ is non-invertible
+   Takayasu–Liu–Oishi 2013; whereas Section 4.2, lines 745–793, instead estimated $V^\ast$-norm
+   bounds for $\nu_2$ and $\nu_3$). Assuming only the weaker $V^\ast$-norm bounds
+   $\|\mathcal{N}'[\hat{u}] u\|_{V^\ast} \le \nu_2 \|u\|_V$ and
+   $\|\mathcal{N}'[\hat{u}] u_c\|_{V^\ast} \le \nu_3 \|u_c\|_V$ allows $\kappa < 1$ even when
+   $\mathcal{A} - \mathcal{N}'[\hat{u}]$ is non-invertible
    (`exists_nakao_dual_norm_hypothesis_counterexample`).
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Topology
 open scoped InnerProductSpace NNReal
@@ -108,7 +112,8 @@ def nakaoKappa (τ ν₁ ν₂ ν₃ ChA : ℝ) : ℝ :=
 
 /-- Defining formula for `nakaoKappa`. -/
 theorem nakaoKappa_def (τ ν₁ ν₂ ν₃ ChA : ℝ) :
-    nakaoKappa τ ν₁ ν₂ ν₃ ChA = (τ * ν₁ * ν₂ + ν₃) * ChA := rfl
+    nakaoKappa τ ν₁ ν₂ ν₃ ChA = (τ * ν₁ * ν₂ + ν₃) * ChA := by
+  unfold nakaoKappa; rfl
 
 @[simp, grind =]
 theorem nakaoKappa_zero_right (τ ν₁ ν₂ ν₃ : ℝ) :
@@ -151,28 +156,33 @@ theorem nakaoMatrix_def (τ ν₁ ν₂ ν₃ ChA : ℝ) :
           else (1 - κ)⁻¹ * (τ * ν₁)
         else
           if j = 0 then (1 - κ)⁻¹ * (τ * ν₂ * ChA)
-          else (1 - κ)⁻¹ := rfl
+          else (1 - κ)⁻¹ := by
+  unfold nakaoMatrix; rfl
 
 @[simp, grind =]
 theorem nakaoMatrix_apply_zero_zero (τ ν₁ ν₂ ν₃ ChA : ℝ) :
     nakaoMatrix τ ν₁ ν₂ ν₃ ChA 0 0 =
       (1 - nakaoKappa τ ν₁ ν₂ ν₃ ChA)⁻¹ *
-        (τ * (1 - nakaoKappa τ ν₁ ν₂ ν₃ ChA + τ * ν₁ * ν₂ * ChA)) := rfl
+        (τ * (1 - nakaoKappa τ ν₁ ν₂ ν₃ ChA + τ * ν₁ * ν₂ * ChA)) := by
+  unfold nakaoMatrix; rfl
 
 @[simp, grind =]
 theorem nakaoMatrix_apply_zero_one (τ ν₁ ν₂ ν₃ ChA : ℝ) :
     nakaoMatrix τ ν₁ ν₂ ν₃ ChA 0 1 =
-      (1 - nakaoKappa τ ν₁ ν₂ ν₃ ChA)⁻¹ * (τ * ν₁) := rfl
+      (1 - nakaoKappa τ ν₁ ν₂ ν₃ ChA)⁻¹ * (τ * ν₁) := by
+  unfold nakaoMatrix; rfl
 
 @[simp, grind =]
 theorem nakaoMatrix_apply_one_zero (τ ν₁ ν₂ ν₃ ChA : ℝ) :
     nakaoMatrix τ ν₁ ν₂ ν₃ ChA 1 0 =
-      (1 - nakaoKappa τ ν₁ ν₂ ν₃ ChA)⁻¹ * (τ * ν₂ * ChA) := rfl
+      (1 - nakaoKappa τ ν₁ ν₂ ν₃ ChA)⁻¹ * (τ * ν₂ * ChA) := by
+  unfold nakaoMatrix; rfl
 
 @[simp, grind =]
 theorem nakaoMatrix_apply_one_one (τ ν₁ ν₂ ν₃ ChA : ℝ) :
     nakaoMatrix τ ν₁ ν₂ ν₃ ChA 1 1 =
-      (1 - nakaoKappa τ ν₁ ν₂ ν₃ ChA)⁻¹ := rfl
+      (1 - nakaoKappa τ ν₁ ν₂ ν₃ ChA)⁻¹ := by
+  unfold nakaoMatrix; rfl
 
 /-- At unit Galerkin inverse bound $\tau = 1$ and zero coupling $\nu_1 = \nu_2 = \nu_3 = 0$, the
 Nakao matrix reduces to the $2 \times 2$ identity matrix. -/
@@ -200,7 +210,8 @@ noncomputable def matrixSpectralNorm2 (M : Matrix (Fin 2) (Fin 2) ℝ) : ℝ :=
 
 /-- Defining formula for `matrixSpectralNorm2`. -/
 theorem matrixSpectralNorm2_def (M : Matrix (Fin 2) (Fin 2) ℝ) :
-    matrixSpectralNorm2 M = ‖(Matrix.toEuclideanLin M).toContinuousLinearMap‖ := rfl
+    matrixSpectralNorm2 M = ‖(Matrix.toEuclideanLin M).toContinuousLinearMap‖ := by
+  unfold matrixSpectralNorm2; rfl
 
 /-- Nonnegativity $0 \le \|M\|_2$ of the $2 \times 2$ spectral norm. -/
 theorem matrixSpectralNorm2_nonneg (M : Matrix (Fin 2) (Fin 2) ℝ) :
@@ -403,6 +414,34 @@ theorem matrixSpectralNorm2_eq_sqrt_half_trace_add (M : Matrix (Fin 2) (Fin 2) �
 
 end NakaoMatrix
 
+/-- Whenever $\tau, \nu_1, \nu_2, \nu_3, C_{h,\mathcal{A}} \ge 0$ and $\kappa < 1$, the Nakao
+majorant matrix spectral norm satisfies $1 \le \|R\|_2$ (since $(R e_1)_1 = (1 - \kappa)^{-1}
+\ge 1$). -/
+theorem one_le_matrixSpectralNorm2_nakaoMatrix {τ ν₁ ν₂ ν₃ ChA : ℝ}
+    (hτ : 0 ≤ τ) (hν₁ : 0 ≤ ν₁) (hν₂ : 0 ≤ ν₂) (hν₃ : 0 ≤ ν₃) (hChA : 0 ≤ ChA)
+    (hκ : nakaoKappa τ ν₁ ν₂ ν₃ ChA < 1) :
+    1 ≤ matrixSpectralNorm2 (nakaoMatrix τ ν₁ ν₂ ν₃ ChA) := by
+  let R := nakaoMatrix τ ν₁ ν₂ ν₃ ChA
+  have hR11 : 1 ≤ R 1 1 := by
+    dsimp only [R]
+    rw [nakaoMatrix_apply_one_one]
+    have hκ_nonneg : 0 ≤ nakaoKappa τ ν₁ ν₂ ν₃ ChA :=
+      nakaoKappa_nonneg hτ hν₁ hν₂ hν₃ hChA
+    have h1sub_pos : 0 < 1 - nakaoKappa τ ν₁ ν₂ ν₃ ChA := sub_pos.mpr hκ
+    have h1sub_le : 1 - nakaoKappa τ ν₁ ν₂ ν₃ ChA ≤ 1 := by linarith
+    exact (one_le_inv₀ h1sub_pos).mpr h1sub_le
+  have h01 := euclidNorm2_le_matrixSpectralNorm2_of_entrywise_le
+    (nakaoMatrix_entry_nonneg hτ hν₁ hν₂ hChA hκ)
+    (by norm_num : (0 : ℝ) ≤ 0) (by norm_num : (0 : ℝ) ≤ 1)
+    (by norm_num : (0 : ℝ) ≤ 0) (by norm_num : (0 : ℝ) ≤ 1)
+    (by
+      have hR01 := nakaoMatrix_entry_nonneg hτ hν₁ hν₂ hChA hκ 0 1
+      linarith)
+    (by
+      have hR11_nonneg : 0 ≤ R 1 1 := le_trans (by norm_num) hR11
+      linarith)
+  simpa using h01
+
 /-! ### Section 2: Sharp Repaired Nakao Operator Inverse-Norm Theorems -/
 
 section NakaoOperators
@@ -421,7 +460,8 @@ noncomputable def nakaoGalerkinOp (Vh : Submodule ℝ V) [Vh.HasOrthogonalProjec
 theorem nakaoGalerkinOp_def (Vh : Submodule ℝ V) [Vh.HasOrthogonalProjection]
     (KOp : V →L[ℝ] V) :
     nakaoGalerkinOp Vh KOp =
-      Vh.orthogonalProjectionOnto.comp ((ContinuousLinearMap.id ℝ V - KOp).comp Vh.subtypeL) := rfl
+      Vh.orthogonalProjectionOnto.comp ((ContinuousLinearMap.id ℝ V - KOp).comp Vh.subtypeL) := by
+  unfold nakaoGalerkinOp; rfl
 
 @[simp, grind =]
 theorem nakaoGalerkinOp_apply (Vh : Submodule ℝ V) [Vh.HasOrthogonalProjection]
@@ -437,11 +477,13 @@ noncomputable def innerDualEmbed (ι : V →L[ℝ] X) : X →L[ℝ] StrongDual �
 
 /-- Defining formula for `innerDualEmbed`. -/
 theorem innerDualEmbed_def (ι : V →L[ℝ] X) :
-    innerDualEmbed ι = ((ContinuousLinearMap.compL ℝ V X ℝ).flip ι).comp (innerSL ℝ) := rfl
+    innerDualEmbed ι = ((ContinuousLinearMap.compL ℝ V X ℝ).flip ι).comp (innerSL ℝ) := by
+  unfold innerDualEmbed; rfl
 
 @[simp, grind =]
 theorem innerDualEmbed_apply (ι : V →L[ℝ] X) (f : X) (v : V) :
-    innerDualEmbed ι f v = ⟪f, ι v⟫_ℝ := rfl
+    innerDualEmbed ι f v = ⟪f, ι v⟫_ℝ := by
+  unfold innerDualEmbed; rfl
 
 /-- The viscosity Riesz isomorphism $\mathcal{A}_\varepsilon : V \simeq_L V^\ast$ on a real Hilbert
 space $V$ for $\varepsilon > 0$, satisfying $\langle \mathcal{A}_\varepsilon u, v \rangle =
@@ -455,7 +497,8 @@ noncomputable def viscosityDualEquiv [CompleteSpace V] {ε : ℝ} (hε : 0 < ε)
 theorem viscosityDualEquiv_def [CompleteSpace V] {ε : ℝ} (hε : 0 < ε) :
     viscosityDualEquiv (V := V) hε =
       (ContinuousLinearEquiv.smulLeft (Units.mk0 ε hε.ne')).trans
-        (InnerProductSpace.toDual ℝ V).toContinuousLinearEquiv := rfl
+        (InnerProductSpace.toDual ℝ V).toContinuousLinearEquiv := by
+  unfold viscosityDualEquiv; rfl
 
 @[simp, grind =]
 theorem viscosityDualEquiv_apply [CompleteSpace V] {ε : ℝ} (hε : 0 < ε) (u v : V) :
@@ -894,6 +937,20 @@ theorem exists_repaired_nakao_viscosity_witness :
       (𝒜 : lp (fun _ : ℕ ↦ ℝ) 2 ≃L[ℝ] StrongDual ℝ (lp (fun _ : ℕ ↦ ℝ) 2))
       (ε τ ν₁ ν₂ ν₃ ChA : ℝ),
       Vh ≠ ⊥ ∧ Vhᗮ ≠ ⊥ ∧ 0 < ε ∧ 0 < τ ∧ 0 < ν₁ ∧ 0 < ν₂ ∧ 0 < ν₃ ∧ 0 < ChA ∧
+      (∀ u v : lp (fun _ : ℕ ↦ ℝ) 2, 𝒜 u v = ε * ⟪u, v⟫_ℝ) ∧
+      (∀ f : lp (fun _ : ℕ ↦ ℝ) 2,
+        ‖Vhᗮ.orthogonalProjectionOnto (𝒜.symm (innerDualEmbed ι f))‖ ≤ ChA * ‖f‖) ∧
+      (∀ u_c : Vhᗮ,
+        ‖Vh.orthogonalProjectionOnto (𝒜.symm ((innerDualEmbed ι).comp L_X u_c.1))‖ ≤
+          ν₁ * ‖u_c‖) ∧
+      (∀ u : lp (fun _ : ℕ ↦ ℝ) 2, ‖L_X u‖ ≤ ν₂ * ‖u‖) ∧
+      (∀ u_c : Vhᗮ, ‖L_X u_c.1‖ ≤ ν₃ * ‖u_c‖) ∧
+      (nakaoGalerkinOp Vh
+        ((𝒜.symm : StrongDual ℝ (lp (fun _ : ℕ ↦ ℝ) 2) →L[ℝ] lp (fun _ : ℕ ↦ ℝ) 2).comp
+          ((innerDualEmbed ι).comp L_X))).IsInvertible ∧
+      ‖(nakaoGalerkinOp Vh
+        ((𝒜.symm : StrongDual ℝ (lp (fun _ : ℕ ↦ ℝ) 2) →L[ℝ] lp (fun _ : ℕ ↦ ℝ) 2).comp
+          ((innerDualEmbed ι).comp L_X))).inverse‖ ≤ τ ∧
       0 < nakaoKappa τ ν₁ ν₂ ν₃ ChA ∧ nakaoKappa τ ν₁ ν₂ ν₃ ChA < 1 ∧
       (∃ u v : lp (fun _ : ℕ ↦ ℝ) 2, ⟪L_X u, v⟫_ℝ ≠ ⟪u, L_X v⟫_ℝ) ∧
       ((𝒜 : lp (fun _ : ℕ ↦ ℝ) 2 →L[ℝ] StrongDual ℝ (lp (fun _ : ℕ ↦ ℝ) 2)) -
@@ -1032,7 +1089,8 @@ theorem exists_repaired_nakao_viscosity_witness :
     hε.le hAPriori hν₁Bnd hν₂Bnd hν₃Bnd hTInv hTNorm hκ_lt
   exact ⟨Vh, hVh_proj, ι, L_X, 𝒜, 1 / 2, 1, 1 / 8, 3 / 16, 1 / 16, 1 / 2,
     hVh_ne_bot, hVh_orth_ne_bot, hε, hpos_1, hpos_ν₁, hpos_ν₂, hpos_ν₃,
-    hε, hκ_pos, hκ_lt, ⟨e₁, e₀, hL_nonsym⟩, hInv, hNorm⟩
+    hε, viscosityDualEquiv_apply hε, hAPriori, hν₁Bnd, hν₂Bnd, hν₃Bnd,
+    hTInv, hTNorm, hκ_pos, hκ_lt, ⟨e₁, e₀, hL_nonsym⟩, hInv, hNorm⟩
 
 /-- **Hilbert-space counterexample for source erratum (1) (missing $1 / \varepsilon$ viscosity
 scaling)**: on $V = X = \mathrm{EuclideanSpace}\ \mathbb{R}\ (\mathrm{Fin}\ 2)$ with viscosity
@@ -1041,21 +1099,76 @@ hold with $\tau = 1$, $\nu_1 = \nu_2 = \nu_3 = 0$, $C_{h,\mathcal{A}} = 2$, and 
 giving $\|R\|_2 = 1$, whereas $\|(\mathcal{A} - \mathcal{N}')^{-1}\|_{V^\ast, V} = 2 > \|R\|_2$. -/
 theorem exists_nakao_unscaled_viscosity_counterexample :
     ∃ (Vh : Submodule ℝ (EuclideanSpace ℝ (Fin 2))) (_ : Vh.HasOrthogonalProjection)
+      (ι L_X : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2))
       (𝒜 : EuclideanSpace ℝ (Fin 2) ≃L[ℝ] StrongDual ℝ (EuclideanSpace ℝ (Fin 2)))
       (ε : ℝ),
+      Vh ≠ ⊥ ∧ Vhᗮ ≠ ⊥ ∧ Function.Injective ι ∧ IsCompactOperator ι ∧
       0 < ε ∧ (∀ u v, 𝒜 u v = ε * ⟪u, v⟫_ℝ) ∧
+      (∀ f, ‖Vhᗮ.orthogonalProjectionOnto (𝒜.symm (innerDualEmbed ι f))‖ ≤ 2 * ‖f‖) ∧
+      (∀ u_c : Vhᗮ,
+        ‖Vh.orthogonalProjectionOnto (𝒜.symm ((innerDualEmbed ι).comp L_X u_c.1))‖ ≤
+          0 * ‖u_c‖) ∧
+      (∀ u, ‖L_X u‖ ≤ 0 * ‖u‖) ∧
+      (∀ u_c : Vhᗮ, ‖L_X u_c.1‖ ≤ 0 * ‖u_c‖) ∧
+      (nakaoGalerkinOp Vh
+        ((𝒜.symm : StrongDual ℝ (EuclideanSpace ℝ (Fin 2)) →L[ℝ]
+            EuclideanSpace ℝ (Fin 2)).comp ((innerDualEmbed ι).comp L_X))).IsInvertible ∧
+      ‖(nakaoGalerkinOp Vh
+        ((𝒜.symm : StrongDual ℝ (EuclideanSpace ℝ (Fin 2)) →L[ℝ]
+            EuclideanSpace ℝ (Fin 2)).comp ((innerDualEmbed ι).comp L_X))).inverse‖ ≤ 1 ∧
       nakaoKappa 1 0 0 0 2 < 1 ∧
       matrixSpectralNorm2 (nakaoMatrix 1 0 0 0 2) = 1 ∧
       matrixSpectralNorm2 (nakaoMatrix 1 0 0 0 2) <
         ‖((𝒜 : EuclideanSpace ℝ (Fin 2) →L[ℝ] StrongDual ℝ (EuclideanSpace ℝ (Fin 2))) -
-          0).inverse‖ := by
+          (innerDualEmbed ι).comp L_X).inverse‖ := by
   let E := EuclideanSpace ℝ (Fin 2)
   have hε : (0 : ℝ) < 1 / 2 := by norm_num
   let 𝒜 : E ≃L[ℝ] StrongDual ℝ E := viscosityDualEquiv hε
   let e₀ : E := WithLp.toLp 2 ![1, 0]
+  let e₁ : E := WithLp.toLp 2 ![0, 1]
   have he₀_norm : ‖e₀‖ = 1 := by
     rw [euclideanSpace_fin2_norm_eq_sqrt]
     simp [e₀]
+  have he₁_norm : ‖e₁‖ = 1 := by
+    rw [euclideanSpace_fin2_norm_eq_sqrt]
+    simp [e₁]
+  have he₀_ne : e₀ ≠ 0 := by intro h; simp [h] at he₀_norm
+  have he₁_ne : e₁ ≠ 0 := by intro h; simp [h] at he₁_norm
+  have he₀₁_orth : ⟪e₀, e₁⟫_ℝ = 0 := by
+    rw [PiLp.inner_apply, Fin.sum_univ_two]
+    simp [e₀, e₁]
+  let Vh : Submodule ℝ E := ℝ ∙ e₀
+  have he₀_mem : e₀ ∈ Vh := Submodule.mem_span_singleton_self e₀
+  have he₁_mem_orth : e₁ ∈ Vhᗮ :=
+    Submodule.mem_orthogonal_singleton_iff_inner_right.mpr he₀₁_orth
+  have hVh_ne_bot : Vh ≠ ⊥ := fun h ↦ he₀_ne ((Submodule.mem_bot ℝ).mp (h ▸ he₀_mem))
+  have hVh_orth_ne_bot : Vhᗮ ≠ ⊥ := fun h ↦ he₁_ne ((Submodule.mem_bot ℝ).mp (h ▸ he₁_mem_orth))
+  let ι : E →L[ℝ] E := ContinuousLinearMap.id ℝ E
+  have hι_inj : Function.Injective ι := Function.injective_id
+  have hι_comp : IsCompactOperator ι := (isCompactOperator_id (E := E)).comp_clm ι
+  let L_X : E →L[ℝ] E := 0
+  have h𝒜_symm_embed : ∀ f : E, 𝒜.symm (innerDualEmbed ι f) = (2 : ℝ) • f := fun f ↦ by
+    refine 𝒜.injective ?_
+    ext v
+    simp [𝒜, ι]
+  have hAPriori : ∀ f : E,
+      ‖Vhᗮ.orthogonalProjectionOnto (𝒜.symm (innerDualEmbed ι f))‖ ≤ 2 * ‖f‖ := fun f ↦ by
+    rw [h𝒜_symm_embed f, map_smul, norm_smul, Real.norm_of_nonneg (by positivity)]
+    exact mul_le_mul_of_nonneg_left (Vhᗮ.norm_orthogonalProjectionOnto_apply_le f) (by positivity)
+  have hGal_eq_id : nakaoGalerkinOp Vh
+      ((𝒜.symm : StrongDual ℝ E →L[ℝ] E).comp ((innerDualEmbed ι).comp L_X)) =
+        ContinuousLinearMap.id ℝ Vh := by
+    refine ContinuousLinearMap.ext fun u_h ↦ ?_
+    simp [L_X]
+  have hTInv : (nakaoGalerkinOp Vh
+      ((𝒜.symm : StrongDual ℝ E →L[ℝ] E).comp ((innerDualEmbed ι).comp L_X))).IsInvertible := by
+    rw [hGal_eq_id]
+    exact ContinuousLinearMap.isInvertible_equiv (f := ContinuousLinearEquiv.refl ℝ Vh)
+  have hTNorm : ‖(nakaoGalerkinOp Vh
+      ((𝒜.symm : StrongDual ℝ E →L[ℝ] E).comp
+        ((innerDualEmbed ι).comp L_X))).inverse‖ ≤ 1 := by
+    rw [hGal_eq_id, ContinuousLinearMap.inverse_id]
+    exact ContinuousLinearMap.norm_id_le
   let φ₀ : StrongDual ℝ E := InnerProductSpace.toDual ℝ E e₀
   have hφ₀_norm : ‖φ₀‖ = 1 := by
     rw [LinearIsometryEquiv.norm_map, he₀_norm]
@@ -1063,13 +1176,17 @@ theorem exists_nakao_unscaled_viscosity_counterexample :
     refine 𝒜.injective ?_
     ext v
     simp [𝒜, φ₀]
-  have hnorm_ge : (2 : ℝ) ≤ ‖((𝒜 : E →L[ℝ] StrongDual ℝ E) - 0).inverse‖ := by
-    rw [sub_zero, ContinuousLinearMap.inverse_equiv]
+  have hnorm_ge : (2 : ℝ) ≤
+      ‖((𝒜 : E →L[ℝ] StrongDual ℝ E) - (innerDualEmbed ι).comp L_X).inverse‖ := by
+    have hcomp0 : (innerDualEmbed ι).comp L_X = 0 := by simp [L_X]
+    rw [hcomp0, sub_zero, ContinuousLinearMap.inverse_equiv]
     have hle := (𝒜.symm : StrongDual ℝ E →L[ℝ] E).le_opNorm φ₀
     rw [ContinuousLinearEquiv.coe_coe, h𝒜_symm_φ₀, norm_smul, he₀_norm, hφ₀_norm] at hle
     norm_num at hle
     exact hle
-  refine ⟨⊤, inferInstance, 𝒜, 1 / 2, hε, viscosityDualEquiv_apply hε, by simp,
+  refine ⟨Vh, inferInstance, ι, L_X, 𝒜, 1 / 2, hVh_ne_bot, hVh_orth_ne_bot, hι_inj, hι_comp,
+    hε, viscosityDualEquiv_apply hε, hAPriori, fun _ ↦ by simp [L_X], fun _ ↦ by simp [L_X],
+    fun _ ↦ by simp [L_X], hTInv, hTNorm, by simp,
     by rw [nakaoMatrix_zero_perturbation, matrixSpectralNorm2_one], ?_⟩
   rw [nakaoMatrix_zero_perturbation, matrixSpectralNorm2_one]
   linarith
@@ -1090,6 +1207,7 @@ theorem exists_nakao_dual_norm_hypothesis_counterexample :
     ∃ (Vh : Submodule ℝ (EuclideanSpace ℝ (Fin 2))) (_ : Vh.HasOrthogonalProjection)
       (ι L_X : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2))
       (𝒜 : EuclideanSpace ℝ (Fin 2) ≃L[ℝ] StrongDual ℝ (EuclideanSpace ℝ (Fin 2))),
+      Vh ≠ ⊥ ∧ Vhᗮ ≠ ⊥ ∧ Function.Injective ι ∧ IsCompactOperator ι ∧
       (∀ u v, 𝒜 u v = ⟪u, v⟫_ℝ) ∧
       (∀ f, ‖Vhᗮ.orthogonalProjectionOnto (𝒜.symm (innerDualEmbed ι f))‖ ≤ (1 / 4 : ℝ) * ‖f‖) ∧
       (∀ u_c : Vhᗮ,
@@ -1112,14 +1230,36 @@ theorem exists_nakao_dual_norm_hypothesis_counterexample :
   let e₁ : E := WithLp.toLp 2 ![0, 1]
   have he₀_norm : ‖e₀‖ = 1 := by rw [euclideanSpace_fin2_norm_eq_sqrt]; simp [e₀]
   have he₁_norm : ‖e₁‖ = 1 := by rw [euclideanSpace_fin2_norm_eq_sqrt]; simp [e₁]
+  have he₀_ne : e₀ ≠ 0 := by intro h; simp [h] at he₀_norm
   have he₁_ne : e₁ ≠ 0 := by intro h; simp [h] at he₁_norm
   have he₀₁_orth : ⟪e₀, e₁⟫_ℝ = 0 := by
     rw [PiLp.inner_apply, Fin.sum_univ_two]
     simp [e₀, e₁]
   let Vh : Submodule ℝ E := ℝ ∙ e₀
+  have he₀_mem : e₀ ∈ Vh := Submodule.mem_span_singleton_self e₀
   have he₁_mem_orth : e₁ ∈ Vhᗮ :=
     Submodule.mem_orthogonal_singleton_iff_inner_right.mpr he₀₁_orth
+  have hVh_ne_bot : Vh ≠ ⊥ := fun h ↦ he₀_ne ((Submodule.mem_bot ℝ).mp (h ▸ he₀_mem))
+  have hVh_orth_ne_bot : Vhᗮ ≠ ⊥ := fun h ↦ he₁_ne ((Submodule.mem_bot ℝ).mp (h ▸ he₁_mem_orth))
   let ι : E →L[ℝ] E := (1 / 4 : ℝ) • ContinuousLinearMap.id ℝ E + (3 / 4 : ℝ) • Vh.starProjection
+  have hι_inj : Function.Injective ι := by
+    intro u v huv
+    rw [← sub_eq_zero]
+    set x : E := u - v
+    have hx : ι x = 0 := by rw [map_sub, huv, sub_self]
+    have h0 : ⟪x, ι x⟫_ℝ = 0 := by rw [hx, inner_zero_right]
+    have hstar : ⟪x, Vh.starProjection x⟫_ℝ = ‖Vh.starProjection x‖ ^ 2 := by
+      have hsub : x - Vh.starProjection x ∈ Vhᗮ := Submodule.sub_starProjection_mem_orthogonal x
+      have horth : ⟪x - Vh.starProjection x, Vh.starProjection x⟫_ℝ = 0 :=
+        Submodule.inner_left_of_mem_orthogonal (Vh.starProjection_apply_mem x) hsub
+      rw [inner_sub_left, sub_eq_zero] at horth
+      rw [horth, real_inner_self_eq_norm_sq]
+    have hexp : ⟪x, ι x⟫_ℝ = (1 / 4 : ℝ) * ‖x‖ ^ 2 + (3 / 4 : ℝ) * ‖Vh.starProjection x‖ ^ 2 := by
+      simp only [ι, add_apply, smul_apply, ContinuousLinearMap.id_apply, inner_add_right,
+        real_inner_smul_right, real_inner_self_eq_norm_sq, hstar]
+    have hnorm0 : ‖x‖ ^ 2 = 0 := by nlinarith [sq_nonneg ‖x‖, sq_nonneg ‖Vh.starProjection x‖]
+    exact norm_eq_zero.mp (sq_eq_zero_iff.mp hnorm0)
+  have hι_comp : IsCompactOperator ι := (isCompactOperator_id (E := E)).comp_clm ι
   have hι_symm : ∀ x y : E, ⟪x, ι y⟫_ℝ = ⟪ι x, y⟫_ℝ := fun x y ↦ by
     simp only [ι, add_apply, smul_apply, ContinuousLinearMap.id_apply,
       inner_add_right, inner_add_left, real_inner_smul_right, real_inner_smul_left,
@@ -1185,7 +1325,8 @@ theorem exists_nakao_dual_norm_hypothesis_counterexample :
       rw [sub_apply, ContinuousLinearEquiv.coe_coe, h𝒩_eq e₁, he₁₁, one_smul, sub_self]
     exact he₁_ne (hInv.injective (by simpa using hker))
   have hκ_lt : nakaoKappa 1 0 1 1 (1 / 4) < 1 := by rw [nakaoKappa_def]; norm_num
-  exact ⟨Vh, inferInstance, ι, L_X, 𝒜, fun _ _ ↦ rfl, hAPriori, hν₁Bnd, hDualBnd,
+  exact ⟨Vh, inferInstance, ι, L_X, 𝒜, hVh_ne_bot, hVh_orth_ne_bot, hι_inj, hι_comp,
+    fun _ _ ↦ rfl, hAPriori, hν₁Bnd, hDualBnd,
     fun u_c ↦ hDualBnd u_c.1, hTInv, hTNorm, hκ_lt, hNotInv⟩
 
 end WitnessesAndCounterexamples

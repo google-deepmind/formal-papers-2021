@@ -29,11 +29,11 @@ This module formalizes:
    forms of Theorem 3, Theorem 2, and Corollary 1
    in Section 2.3 of Anatoli Torokhti, "Interpolation Estimator for Infinite Sets of Random
    Vectors" (`arXiv:2111.02141v1`).
-2. Transform operator choices `Q_i` (distinctness / redundancy collapse, zero-error exactness,
-   parameter-shift operators on `L²(Ω × ℝ^g, ℝ^n)`, and Volterra-type integral transforms) and
-   parameter-space `ε`-net transfer via Lipschitz continuity from Section 3.
+2. Transform operator choices `Q_i` (distinctness / redundancy collapse, zero-error exactness, and
+   parameter-shift operators on `L²(Ω × ℝ^g, ℝ^n)`) and parameter-space `ε`-net transfer via
+   Lipschitz continuity from Section 2.4.
 3. Finite-sequence window-shift operators and maximum-likelihood sample
-   covariance estimators from the signal-processing application in Section 4.
+   covariance estimators from the signal-processing application in Section 3.
 
 ## Main declarations
 
@@ -46,40 +46,43 @@ This module formalizes:
 - `Papers.arxiv_2111_02141.sum_applyMatrixLp_collapse_of_eq`,
   `Papers.arxiv_2111_02141.norm_sq_sub_interpolationFilter_eq_zero_of_eq`,
   `Papers.arxiv_2111_02141.paramShiftOperator`,
-  `Papers.arxiv_2111_02141.paramShiftOperator_apply_ae`: Section 3.1 operator properties and
+  `Papers.arxiv_2111_02141.paramShiftOperator_apply_ae`: Section 2.4.1 operator properties and
   parameter-shift transforms.
 - `Papers.arxiv_2111_02141.IsSquaredEuclideanNet`,
   `Papers.arxiv_2111_02141.exists_isSquaredEuclideanNet_of_isCompact`,
-  `Papers.arxiv_2111_02141.isSquaredL2Net_image_of_lipschitz`: Section 3.2 Lipschitz transfer of
+  `Papers.arxiv_2111_02141.isSquaredL2Net_image_of_lipschitz`: Section 2.4.2 Lipschitz transfer of
   finite `ε`-nets from compact parameter domains to signal sets.
 - `Papers.arxiv_2111_02141.windowShiftIdx`, `Papers.arxiv_2111_02141.windowShiftSignal`,
   `Papers.arxiv_2111_02141.sampleCovMat`,
-  `Papers.arxiv_2111_02141.sampleCovMat_eq_crossMoment`: Section 4 window-shift transforms and
+  `Papers.arxiv_2111_02141.sampleCovMat_eq_crossMoment`: Section 3.1 window-shift transforms and
   sample covariance matrices.
 
 ## Source correspondence
 
 - `interpolation_filter_signal_process_rev.tex`:
-  - Section 2.3 (`\label{err}`, Theorem 2 `\label{th2}`, Theorem 3 `\label{th3}`, Corollary 1
-    `\label{er21}`): `not_sourceTheorem3_bound`, `not_sourceTheorem3_bound_nonzeroSlack`,
+  - Section 2.3 (Theorem 2, Theorem 3, Corollary 1 / Eq. (26)):
+    `not_sourceTheorem3_bound`, `not_sourceTheorem3_bound_nonzeroSlack`,
     `not_sourceTheorem2_asymptoticOptimality_multiPoint`,
     `not_sourceTheorem2_asymptoticOptimality_singular`, `not_sourceCorollary1_errorFormula`.
-  - Section 3 (`\label{choice}`, Subsections `\label{choiceqi}` and `\label{choicesx}`):
+  - Section 2.4 (Subsections 2.4.1 and 2.4.2):
     `sum_applyMatrixLp_collapse_of_eq`, `norm_sq_sub_interpolationFilter_eq_zero_of_eq`,
     `paramShiftOperator`, `IsSquaredEuclideanNet`,
     `exists_isSquaredEuclideanNet_of_isCompact`, `isSquaredL2Net_image_of_lipschitz`.
-  - Section 4 (`Example of application`, Subsection `\label{int-f}`, eq. `(\ref{qjyj})`):
+  - Section 3 (`Example of application`, Subsection 3.1, Eq. (38)):
     `windowShiftIdx`, `windowShiftSignal`, `sampleCovMat`, `sampleCovMat_eq_crossMoment`.
 
 ## Formalization Notes
 
-- Section 2.3, Theorem 3 (`\label{th3}`, eq. `(\ref{er1})`): disproved in the zero-slack case
+- Section 2.3, Theorem 3 (Eq. (20)): disproved in the zero-slack case
   (`not_sourceTheorem3_bound`) and nonzero-slack case (`not_sourceTheorem3_bound_nonzeroSlack`).
-- Section 2.3, Theorem 2 (`\label{th2}`, eq. `(\ref{err2})`): disproved for fixed `p ≥ 2` on
+- Section 2.3, Theorem 2 (Eq. (17)): disproved for fixed `p ≥ 2` on
   multi-point compact sets (`not_sourceTheorem2_asymptoticOptimality_multiPoint`) and for `p = 1`
   at singular `E_{w_1 w_1}` (`not_sourceTheorem2_asymptoticOptimality_singular`).
-- Section 2.3, Corollary 1: disproved when `w_{jj} ≠ w_{jk}`
+- Section 2.3, Corollary 1 (Eq. (26)): disproved when `w_{jj} ≠ w_{jk}`
   (`not_sourceCorollary1_errorFormula`).
+- Section 3.1, Eq. (38): for `i = 1, 2` (0-indexed `i < p - 1`), the source formula
+  `Q_j(Y_i) = Y_{1-(j-1)}` produces non-positive indices for `j ≥ 2`; `windowShiftIdx` clamps
+  boundary indices `i < p - 1` to `0` (`Y_1` in 1-based indexing).
 -/
 
 public section
@@ -138,7 +141,7 @@ private lemma norm_sq_sub_sampleSignalLp {m N : ℕ}
     simp
   rw [hsub, norm_sq_sampleSignalLp]
 
-/-- Counterexample to the unamended Theorem 3 error bound (`arXiv:2111.02141v1`, eq. `(\ref{er1})`)
+/-- Counterexample to the unamended Theorem 3 error bound (`arXiv:2111.02141v1`, Eq. (20))
 in the zero-slack (`A = 0`) and positive-definite regime: on `empiricalMeasure 4` with zero-mean
 signals `x = x₁ = (1, 1, -1, -1)` and `y₁ = (1, 1, -1, -1)`, `y = (1, -1, 1, -1)` (`Q = R = id`),
 the Lipschitz hypotheses hold with `λ_E = 1 / 4 > 0`, `λ_Q = 1`, `Rhat = 1`, `ε_X = 0`, `ε_Y = 2`,
@@ -259,7 +262,7 @@ theorem not_sourceTheorem3_bound :
     rw [hFest, hyx_norm, hJ0, hDk]
     norm_num
 
-/-- Counterexample to the unamended Theorem 3 error bound (`arXiv:2111.02141v1`, eq. `(\ref{er1})`)
+/-- Counterexample to the unamended Theorem 3 error bound (`arXiv:2111.02141v1`, Eq. (20))
 when slack `A ≠ 0` and `z₁ = 0` while `w₁ ≠ 0`: replacing `I - E_{z_1 z_1} E_{z_1 z_1}⁺` by
 `I - E_{w_1 w_1} E_{w_1 w_1}⁺` makes `C = 0`, `J₀ = 0`, `D₁ = 0`, and `ε_X = 0` (RHS `= 0`),
 while `T₁ = A₁ = 2` yields `‖x - F_{(1)}(y)‖ ^ 2 = 4`. -/
@@ -336,7 +339,7 @@ theorem not_sourceTheorem3_bound_nonzeroSlack :
     rw [hJ0, hDk, hC, hLHS]
     norm_num
 
-/-- Counterexample to unamended Theorem 2 (`arXiv:2111.02141v1`, eq. `(\ref{err2})`) for fixed
+/-- Counterexample to unamended Theorem 2 (`arXiv:2111.02141v1`, Eq. (17)) for fixed
 `p = 2` on a multi-point compact set: with `K_X = {0, s₁}` and `K_Y = {s₀, s₁}` on
 `empiricalMeasure 4`, `S_X = ![0, s₁]` and `S_Y = ![s₀, s₁]` form `ε`-nets for every `ε ≥ 0`,
 `wjk` is mutually orthogonal, and `‖s₁ - P_2(s₁)‖ ^ 2 = 0`, yet `‖s₁ - F_{(2)}(s₁)‖ ^ 2 = 1`
@@ -439,7 +442,7 @@ theorem not_sourceTheorem2_asymptoticOptimality_multiPoint :
     rw [interpEstimator_apply, Fin.sum_univ_two, hT0, hT1, applyMatrixLp_zero,
       zero_apply, zero_apply, add_zero, sub_zero, hs₁_norm]
 
-/-- Counterexample to unamended Theorem 2 (`arXiv:2111.02141v1`, eq. `(\ref{err2})`) even for
+/-- Counterexample to unamended Theorem 2 (`arXiv:2111.02141v1`, Eq. (17)) even for
 `p = 1` when `E_{w_1 w_1}` is singular: on `empiricalMeasure 4` (`ℝ^2`), taking zero-mean
 `x = (0, σ₁ - σ₂)` and `y = (σ₁ + σ₂, 0)` (where `E_{yy} = diag(2, 0)` is singular and
 `E_{xy} = 0`, so `‖x - P_1(y)‖ ^ 2 = 2`) with `y_k = (σ₁ + σ₂, (k+1)⁻¹ σ₂) → y` and `x_k = x`
@@ -602,7 +605,7 @@ theorem not_sourceTheorem2_asymptoticOptimality_singular :
     rw [hmat]
     norm_num
 
-/-- Counterexample to unamended Corollary 1 (`arXiv:2111.02141v1`, eq. `(\ref{er21})`) when
+/-- Counterexample to unamended Corollary 1 (`arXiv:2111.02141v1`, Eq. (26)) when
 `w_{jj} ≠ w_{jk}`: on `empiricalMeasure 4`, with `xSample = ![s₀, 0]` and `ySample = ![s₀, s₁]`
 (`Q = ![id, 0]`, `R = ![id, id]`), at `k = 1` we have `‖x₁ - F_{(2)}(y₁)‖ ^ 2 = 1` while the
 paper's formula evaluates to `0`. -/
@@ -682,13 +685,13 @@ theorem not_sourceCorollary1_errorFormula :
 
 end Counterexamples
 
-/-! ### Operator choices `Q_i` and parameter-space `ε`-net transfer (Section 3) -/
+/-! ### Operator choices `Q_i` and parameter-space `ε`-net transfer (Section 2.4) -/
 
 section OperatorAndNetChoices
 
 variable {Ω m n : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [Fintype m] [Fintype n]
 
-/-- Redundancy collapse (`arXiv:2111.02141v1`, Section 3.1): if two indices `i ≠ j` produce
+/-- Redundancy collapse (`arXiv:2111.02141v1`, Section 2.4.1): if two indices `i ≠ j` produce
 identical transformed signals `v i = v j`, then the linear filter sum
 `∑ r : Fin p, applyMatrixLp μ (T r) (v r)` reduces to a sum over `Finset.univ.erase j` of
 cardinality `p - 1` by absorbing `T j` into `T i`. -/
@@ -714,7 +717,7 @@ theorem sum_applyMatrixLp_collapse_of_eq {p : ℕ}
   rw [hcongr]
   abel
 
-/-- Zero-error exactness (`arXiv:2111.02141v1`, Section 3.1): when `Q 0 y = x`, choosing `p = 1`,
+/-- Zero-error exactness (`arXiv:2111.02141v1`, Section 2.4.1): when `Q 0 y = x`, choosing `p = 1`,
 `R 0 = id`, and `T 0 = 1` achieves zero estimation error
 `‖x - interpolationFilter μ Q R T y‖ ^ 2 = 0`. -/
 theorem norm_sq_sub_interpolationFilter_eq_zero_of_eq [DecidableEq n]
@@ -723,7 +726,7 @@ theorem norm_sq_sub_interpolationFilter_eq_zero_of_eq [DecidableEq n]
     ‖x - interpolationFilter μ Q (fun _ ↦ ContinuousLinearMap.id ℝ _) (fun _ ↦ 1) y‖ ^ 2 = 0 := by
   simp [interpolationFilter_def, hQy]
 
-/-- Parameter-shift operator on `L²(μ.prod ν, ℝ^n)` (`arXiv:2111.02141v1`, eq. `(\ref{u1})`):
+/-- Parameter-shift operator on `L²(μ.prod ν, ℝ^n)` (`arXiv:2111.02141v1`, Eq. (29)):
 given a measure-preserving shift `φ : (Fin g → ℝ) → (Fin g → ℝ)` on the parameter space (such as
 `α ↦ α - α_j` under Lebesgue measure), `paramShiftOperator μ hφ` acts on `y(ω, α)` by
 `(ω, α) ↦ y(ω, φ α)` as a continuous linear operator. -/
@@ -744,7 +747,7 @@ theorem paramShiftOperator_apply_ae [SFinite μ] {g : ℕ} {ν : Measure (Fin g 
 
 /-- A finite tuple `αNet : Fin p → EuclideanSpace ℝ (Fin g)` is an `ε`-net in squared Euclidean
 norm for a parameter set `Δ : Set (EuclideanSpace ℝ (Fin g))` if every `α ∈ Δ` satisfies
-`‖α - αNet k‖ ^ 2 ≤ ε` for some `k`. (Section 3.2 of `arXiv:2111.02141v1`.) -/
+`‖α - αNet k‖ ^ 2 ≤ ε` for some `k`. (Section 2.4.2 of `arXiv:2111.02141v1`.) -/
 @[expose]
 def IsSquaredEuclideanNet {g p : ℕ} (ε : ℝ) (Δ : Set (EuclideanSpace ℝ (Fin g)))
     (αNet : Fin p → EuclideanSpace ℝ (Fin g)) : Prop :=
@@ -786,8 +789,8 @@ theorem exists_isSquaredEuclideanNet_of_isCompact {g : ℕ}
   have hsq : ‖α - β‖ ^ 2 ≤ Real.sqrt ε ^ 2 := pow_le_pow_left₀ (norm_nonneg (α - β)) hle 2
   rwa [Real.sq_sqrt hε.le] at hsq
 
-/-- Lipschitz `ε`-net transfer (`arXiv:2111.02141v1`, Section 3.2): if `{αNet k}_{k : Fin p}` is an
-`ε_Δ`-net for `Δ`, `sig : EuclideanSpace ℝ (Fin g) → L²(μ, ℝ^m)` satisfies
+/-- Lipschitz `ε`-net transfer (`arXiv:2111.02141v1`, Section 2.4.2): if `{αNet k}_{k : Fin p}` is
+an `ε_Δ`-net for `Δ`, `sig : EuclideanSpace ℝ (Fin g) → L²(μ, ℝ^m)` satisfies
 `‖sig α - sig β‖ ^ 2 ≤ lam * ‖α - β‖ ^ 2` with `0 ≤ lam`, and `lam * ε_Δ ≤ ε_X`, then
 `fun k ↦ sig (αNet k)` is an `ε_X`-net for `sig '' Δ`. -/
 theorem isSquaredL2Net_image_of_lipschitz {g p : ℕ}
@@ -807,11 +810,11 @@ theorem isSquaredL2Net_image_of_lipschitz {g p : ℕ}
 
 end OperatorAndNetChoices
 
-/-! ### Finite-sequence window-shift operators and sample covariance estimation (Section 4) -/
+/-! ### Finite-sequence window-shift operators and sample covariance estimation (Section 3) -/
 
 section ApplicationModel
 
-/-- Clamped causal window-shift index from Section 4 (`arXiv:2111.02141v1`, eq. `(\ref{qjyj})`):
+/-- Clamped causal window-shift index from Section 3 (`arXiv:2111.02141v1`, Eq. (38)):
 for `p ≥ 1`, `j : Fin p`, and `i : Fin N`, returns `0` when `i.val < p - 1`, and
 `i.val - (p - 1 - j.val)` when `p - 1 ≤ i.val`. -/
 @[expose]
@@ -833,7 +836,7 @@ theorem windowShiftIdx_of_ge {N p : ℕ} [NeZero N] (j : Fin p) {i : Fin N} (hi 
   simp [windowShiftIdx, hnot]
 
 /-- Window-shifted signal `V_{j,i} = Y_{windowShiftIdx N p j i}` for a discrete-time signal
-sequence `Y : Fin N → L²(μ, ℝ^n)` (`arXiv:2111.02141v1`, Section 4.1). -/
+sequence `Y : Fin N → L²(μ, ℝ^n)` (`arXiv:2111.02141v1`, Section 3.1). -/
 @[expose]
 def windowShiftSignal {Ω n : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [Fintype n]
     {N p : ℕ} [NeZero N] (Y : Fin N → Lp (EuclideanSpace ℝ n) 2 μ)
@@ -842,7 +845,7 @@ def windowShiftSignal {Ω n : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [Fin
 
 /-- Maximum-likelihood sample covariance matrix `(N : ℝ)⁻¹ • (X * Yᵀ)` from `N` sample
 realizations `X : Matrix m (Fin N) ℝ` and `Y : Matrix n (Fin N) ℝ` (`arXiv:2111.02141v1`,
-Section 4.1). -/
+Section 3.1). -/
 @[expose]
 def sampleCovMat {m n : Type*} {N : ℕ}
     (X : Matrix m (Fin N) ℝ) (Y : Matrix n (Fin N) ℝ) : Matrix m n ℝ :=

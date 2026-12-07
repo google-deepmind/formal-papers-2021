@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Seong-Joon Park, Yongwoo Lee, Jong-Seon No,
    "Iterative DNA Coding Scheme With GC Balance and Run-Length Constraints Using a Greedy
-   Algorithm", arXiv:2103.03540 (v1), https://arxiv.org/abs/2103.03540, DOI:
+   Algorithm", arXiv:2103.03540 (v3), https://arxiv.org/abs/2103.03540, DOI:
    https://doi.org/10.23919/JCN.2022.000008. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -30,7 +30,7 @@ import Mathlib.Tactic.Ring
 This module formalizes the greedy 48-ary mapping table, 6-bit Gray code, both $M$-ary mapping
 methods, and the information density analysis of Seong-Joon Park, Yongwoo Lee, and Jong-Seon No,
 *"Iterative DNA Coding Scheme With GC Balance and Run-Length Constraints Using a Greedy Algorithm"*
-(`arXiv:2103.03540v1`), covering Section III-B.1 (Tables 2 and 3), Section III-B.2 (Equation (1)),
+(`arXiv:2103.03540v3`), covering Section III-B.1 (Tables 2 and 3), Section III-B.2 (Equation (1)),
 Section III-B.3, Section III-C (base balance of Table 3), and Section IV-B (Table 5):
 
 1. **Table 3 greedy 48-ary mapping and 11-bit block encoding (Section III-B.1 and III-B.3)**:
@@ -87,27 +87,27 @@ Section III-B.3, Section III-C (base balance of Table 3), and Section IV-B (Tabl
 
 ## Source correspondence
 
-- `arXiv:2103.03540v1`, Abstract (`main.tex:513`) and Section I — `seededIdealInfoDensity200`,
+- `arXiv:2103.03540v3`, Abstract (`main.tex:513`) and Section I — `seededIdealInfoDensity200`,
   `abs_seededIdealInfoDensity200_sub`.
-- `arXiv:2103.03540v1`, Section III-B.1, Table 3 (`main.tex:744–769`) and
+- `arXiv:2103.03540v3`, Section III-B.1, Table 3 (`main.tex:744–769`) and
   Section III-B.3 (`main.tex:807`) — `Symbol48`, `greedyDNAMap`,
   `greedyDNAMap_injective`, `image_greedyDNAMap_eq_runLengthBlockSet`,
   `satisfiesMaxRunLength_three_map_greedyDNAMap`, `block11ToSymbolPair`, `block11ToDNA6`,
   `satisfiesMaxRunLength_three_block11ToDNA6`.
-- `arXiv:2103.03540v1`, Section III-B.1 (`main.tex:672–738`), Table 2 (`main.tex:712–738`),
+- `arXiv:2103.03540v3`, Section III-B.1 (`main.tex:672–738`), Table 2 (`main.tex:712–738`),
   and `main.tex:774` — `symbolToBits`, `grayCodeOrder`, `grayCodeOrder_bijective`,
   `hammingDist_grayCodeOrder_adjacent`, `hammingDist_grayCodeOrder_cyclic`,
   `grayCodeOrder_isCyclicGrayCode`.
-- `arXiv:2103.03540v1`, Section III-C (`main.tex:852`) —
+- `arXiv:2103.03540v3`, Section III-C (`main.tex:852`) —
   `sum_count_nucleotide_greedyDNAMap`, `sum_tupleGCCount_greedyDNAMap`,
   `gcBalanceRatio_concatBlocks_allSymbol48`, `isGCBalanced_concatBlocks_allSymbol48`.
-- `arXiv:2103.03540v1`, Section III-B.2 (`main.tex:794–804`) and Equation (1) (`main.tex:800`) —
+- `arXiv:2103.03540v3`, Section III-B.2 (`main.tex:794–804`) and Equation (1) (`main.tex:800`) —
   `mArySize`, `natToBaseM`, `baseMToNat`, `baseMToNat_natToBaseM`,
   `idealInfoDensity`, `idealInfoDensity_eq`, `idealInfoDensity_lt_two`,
   `idealInfoDensity_strictMonoOn`, `tendsto_idealInfoDensity_atTop`,
   `abs_idealInfoDensity_three_sub`, `abs_idealInfoDensity_four_sub`,
   `abs_codingEfficiency_three_sub`.
-- `arXiv:2103.03540v1`, Section III-B.3 (`main.tex:805–808`) and
+- `arXiv:2103.03540v3`, Section III-B.3 (`main.tex:805–808`) and
   Section IV-B (`main.tex:1001` and Table 5 `main.tex:927–940`) — `practicalBlockInfoDensity`,
   `practicalBlockInfoDensity_lt_idealInfoDensity_three`, `textFileMethod1InfoDensity`,
   `textFileMethod1InfoDensity_eq`, `textFileMethod2InfoDensity`.

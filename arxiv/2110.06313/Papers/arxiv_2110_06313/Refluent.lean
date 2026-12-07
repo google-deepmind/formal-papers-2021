@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Elod P. Csirmaz, Laszlo Csirmaz, "Algebra
-   of Data Reconciliation", arXiv:2110.06313 (v1), https://arxiv.org/abs/2110.06313. Original
+   of Data Reconciliation", arXiv:2110.06313 (v3), https://arxiv.org/abs/2110.06313. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Data.Finset.Card
 # Refluent Command Sequences
 
 This module formalizes the first part of Section 7 (``, lines 1289–1395) of
-*Algebra of Data Reconciliation* (`arXiv:2110.06313v1`) under standard Lean axioms, building on
+*Algebra of Data Reconciliation* (`arXiv:2110.06313v3`) under standard Lean axioms, building on
 `NodeTree`, `Defs`, `Rewriting`, `SimpleSeqBasics`, `OrderChains`, `StructuralTheorem`, and
 `Completeness` (see `Papers.arxiv_2110_06313.RefluentReduction` for the remainder of Section 7):
 1. **Node-disjoint refluence characterization (Theorem ``)**: necessary and

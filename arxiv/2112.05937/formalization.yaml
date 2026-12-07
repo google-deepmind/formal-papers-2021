@@ -33,6 +33,7 @@ sources:
     url: "https://arxiv.org/abs/2112.05937"
     source_category: "arxiv"
     arxiv: "2112.05937"
+    arxiv_version: "v1"
     doi: "10.1088/1367-2630/ac93a8"
     language: "en"
     note: "arXiv open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)."

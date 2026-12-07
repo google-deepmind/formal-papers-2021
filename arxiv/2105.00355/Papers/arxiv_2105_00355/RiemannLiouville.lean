@@ -30,7 +30,7 @@ import TauCeti.MeasureTheory.Integral.RpowLaplace
 # Right-Sided Riemann–Liouville Fractional Derivative and Laplace–Gamma Identities
 
 This module formalizes the time-fractional analytic core of Nelson Faustino,
-*On fractional semidiscrete Dirac operators of Lévy-Leblond type* (`arXiv:2105.00355v1`),
+*On fractional semidiscrete Dirac operators of Lévy-Leblond type* (`arXiv:2105.00355v2`),
 under standard Lean axioms.
 
 ## Main declarations

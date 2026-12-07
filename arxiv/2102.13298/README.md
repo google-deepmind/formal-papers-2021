@@ -1,5 +1,7 @@
 # Many-Qudit Representation for the Travelling Salesman Problem Optimisation
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical constructions, equivalence theorems, complexity and
 Hilbert-space scaling bounds, symmetry and variational identities, and compiled statement analyses
 for *Many-Qudit representation for the Travelling Salesman Problem Optimisation* (`arXiv:2102.13298`)
@@ -23,7 +25,7 @@ benchmarks outside mathematical theorem scope.
 - **Title**: *Many-Qudit representation for the Travelling Salesman Problem Optimisation*
 - **Author(s)**: Vladimir Vargas-Calderón, Nicolas Parra-A., Herbert Vinck-Posada, Fabio A. González
 - **Copyright**: Copyright © 2021 Vladimir Vargas-Calderón, Nicolas Parra-A., Herbert Vinck-Posada, Fabio A. González (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.13298 (`arXiv:2102.13298`); DOI: https://doi.org/10.7566/JPSJ.90.114002; J. Phys. Soc. Jpn. 90, 114002 (2021)
+- **Source**: https://arxiv.org/abs/2102.13298 (`arXiv:2102.13298v3`); DOI: https://doi.org/10.7566/JPSJ.90.114002; J. Phys. Soc. Jpn. 90, 114002 (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

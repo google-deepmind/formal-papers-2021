@@ -23,29 +23,29 @@ import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 /-!
 # Trifractional Brownian Motion: Main Limit Theorems and Index Estimator
 
-Formalization of Theorem 2.1 (``), Theorem 2.4 (``),
-Corollary 2.6 (``), and joint non-vacuity instantiations on the canonical
-continuous realization (`exists_continuous_isTrifractionalBrownianMotion`) for Han
+Formalization of Theorem 2.1, Theorem 2.4, Corollary 2.6, and joint non-vacuity instantiations
+on the canonical continuous realization (`exists_continuous_isTrifractionalBrownianMotion`) for Han
 (`arXiv:2105.02385`).
 
 ## Main declarations
 
-* `Papers.arxiv_2105_02385.IsTrifractionalBrownianMotion.scale`:
-  `(H * K)`-self-similarity time-scaling invariance of trifractional Brownian motion.
+* `Papers.arxiv_2105_02385.trifbm_scale_cov`,
+  `Papers.arxiv_2105_02385.IsTrifractionalBrownianMotion.scale`:
+  `(H * K)`-self-similarity time-scaling invariance of trifractional Brownian covariance.
 * `Papers.arxiv_2105_02385.thm_tri_new_a`,
   `Papers.arxiv_2105_02385.thm_tri_new_b`,
   `Papers.arxiv_2105_02385.thm_tri_new`:
-  Theorem 2.1 (``), establishing `HasCriticalExponentOn Z P T (2 * H * K)`
+  Theorem 2.1, establishing `HasCriticalExponentOn Z P T (2 * H * K)`
   for `H * K < 1 / 2` and `HasCriticalExponentOn Z P T 1` for `1 / 2 ≤ H * K`.
 * `Papers.arxiv_2105_02385.thm_tri_ip_a`,
   `Papers.arxiv_2105_02385.thm_tri_ip_b`,
   `Papers.arxiv_2105_02385.thm_tri_ip`:
-  Theorem 2.4 (``), establishing non-convergence in probability at `α = 2 * H * K`
+  Theorem 2.4, establishing non-convergence in probability at `α = 2 * H * K`
   when `H * K < 1 / 2` and `L^p` convergence to a non-constant limit at `α = 1` when
   `1 / 2 < H * K`.
 * `Papers.arxiv_2105_02385.cor_estimate`,
   `Papers.arxiv_2105_02385.cor_estimate_estimator`:
-  Corollary 2.6 (``), strong consistency of the dyadic self-similarity index
+  Corollary 2.6, strong consistency of the dyadic self-similarity index
   estimator when `H * K ≤ 1 / 2`.
 * `Papers.arxiv_2105_02385.trifractional_exists_thm_and_ip_subcritical`,
   `Papers.arxiv_2105_02385.trifractional_exists_thm_and_ip_critical`:
@@ -54,16 +54,17 @@ continuous realization (`exists_continuous_isTrifractionalBrownianMotion`) for H
 ## Source correspondence
 
 * `TriGladysehv_210504.tex` (`arXiv:2105.02385`):
-  * Theorem 2.1 (``): `Papers.arxiv_2105_02385.thm_tri_new`.
-  * Theorem 2.4 (``): `Papers.arxiv_2105_02385.thm_tri_ip`.
-  * Corollary 2.6 (``): `Papers.arxiv_2105_02385.cor_estimate`,
+  * Theorem 2.1: `Papers.arxiv_2105_02385.thm_tri_new`.
+  * Theorem 2.4: `Papers.arxiv_2105_02385.thm_tri_ip`.
+  * Corollary 2.6: `Papers.arxiv_2105_02385.cor_estimate`,
     `Papers.arxiv_2105_02385.cor_estimate_estimator`.
 
 ## Formalization Notes
 
-None in this module (Theorem 2.1, Theorem 2.4, and Corollary 2.6 hold as stated; see
-`Papers.arxiv-2105.02385.GaussianLpConvergence` and
-`Papers.arxiv-2105.02385.TrifractionalBoundaryBounds` for upstream Case-1 repairs).
+None in this module (Theorem 2.1, Theorem 2.4, and Corollary 2.6 hold under the Section 1
+centered Gaussian and covariance definition without sample-path continuity; see
+`Papers.arxiv_2105_02385.GaussianLpConvergence` and
+`Papers.arxiv_2105_02385.TrifractionalBoundaryBounds` for upstream repairs).
 -/
 
 namespace Papers.arxiv_2105_02385
@@ -77,43 +78,36 @@ open scoped NNReal ENNReal Real
 
 section ScalingAndReductions
 
+/-- Rescaling a process with covariance `trifbmCov H K` by `T > 0` and `(T : ℝ) ^ (-(H * K))`
+preserves `trifbmCov H K` via `(H * K)`-self-similarity. -/
+theorem trifbm_scale_cov {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
+    {H K : ℝ} (hH0 : 0 < H) (hK0 : 0 < K) {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
+    {T : ℝ≥0} (hT : 0 < T) (s t : ℝ≥0) :
+    cov[fun ω ↦ (T : ℝ) ^ (-(H * K)) * Z (T * s) ω,
+        fun ω ↦ (T : ℝ) ^ (-(H * K)) * Z (T * t) ω; P] = trifbmCov H K s t := by
+  rw [covariance_const_mul_left, covariance_const_mul_right, hZ_cov (T * s) (T * t),
+    trifbmCov_smul hH0 hK0 T s t]
+  have hT_pos : (0 : ℝ) < (T : ℝ) := NNReal.coe_pos.mpr hT
+  have hpow :
+      (T : ℝ) ^ (-(H * K)) * ((T : ℝ) ^ (-(H * K)) * (T : ℝ) ^ (2 * H * K)) = 1 := by
+    rw [← Real.rpow_add hT_pos, ← Real.rpow_add hT_pos]
+    simp [show -(H * K) + (-(H * K) + 2 * H * K) = 0 by ring]
+  calc (T : ℝ) ^ (-(H * K)) * ((T : ℝ) ^ (-(H * K)) *
+          ((T : ℝ) ^ (2 * H * K) * trifbmCov H K s t))
+      = ((T : ℝ) ^ (-(H * K)) * ((T : ℝ) ^ (-(H * K)) * (T : ℝ) ^ (2 * H * K))) *
+          trifbmCov H K s t := by ring
+    _ = trifbmCov H K s t := by rw [hpow, one_mul]
+
 /-- Rescaling a trifractional Brownian motion by `T > 0` yields a trifractional Brownian motion
 with the same parameters `(H, K)` via `(H * K)`-self-similarity. -/
 theorem IsTrifractionalBrownianMotion.scale {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {P : Measure Ω} {H K : ℝ} (hH0 : 0 < H) (hK0 : 0 < K) {Z : ℝ≥0 → Ω → ℝ}
     (hZ : IsTrifractionalBrownianMotion H K Z P) {T : ℝ≥0} (hT : 0 < T) :
     IsTrifractionalBrownianMotion H K (fun t ω ↦ (T : ℝ) ^ (-(H * K)) * Z (T * t) ω) P where
-  isGaussianProcess := by
-    have hP := hZ.isProbabilityMeasure
-    refine ⟨fun I ↦ ?_⟩
-    classical
-    let J : Finset ℝ≥0 := I.image (T * ·)
-    let L : (J → ℝ) →L[ℝ] (I → ℝ) :=
-      { toFun x t := (T : ℝ) ^ (-(H * K)) * x ⟨T * t.1, Finset.mem_image_of_mem _ t.2⟩
-        map_add' x y := by ext t; simp only [Pi.add_apply]; ring
-        map_smul' a x := by
-          ext t; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring }
-    have hcomp :
-        (fun ω ↦ I.restrict (fun t ↦ (T : ℝ) ^ (-(H * K)) * Z (T * t) ω)) =
-          L ∘ (fun ω ↦ J.restrict (fun s ↦ Z s ω)) := by
-      ext ω t; rfl
-    rw [hcomp]
-    exact (hZ.isGaussianProcess.hasGaussianLaw J).map L
-  integral_eval t := by
-    rw [integral_const_mul, hZ.integral_eval (T * t), mul_zero]
-  covariance_eval s t := by
-    rw [covariance_const_mul_left, covariance_const_mul_right, hZ.covariance_eval (T * s) (T * t),
-      trifbmCov_smul hH0 hK0 T s t]
-    have hT_pos : (0 : ℝ) < (T : ℝ) := NNReal.coe_pos.mpr hT
-    have hpow :
-        (T : ℝ) ^ (-(H * K)) * ((T : ℝ) ^ (-(H * K)) * (T : ℝ) ^ (2 * H * K)) = 1 := by
-      rw [← Real.rpow_add hT_pos, ← Real.rpow_add hT_pos]
-      simp [show -(H * K) + (-(H * K) + 2 * H * K) = 0 by ring]
-    calc (T : ℝ) ^ (-(H * K)) * ((T : ℝ) ^ (-(H * K)) *
-            ((T : ℝ) ^ (2 * H * K) * trifbmCov H K s t))
-        = ((T : ℝ) ^ (-(H * K)) * ((T : ℝ) ^ (-(H * K)) * (T : ℝ) ^ (2 * H * K))) *
-            trifbmCov H K s t := by ring
-      _ = trifbmCov H K s t := by rw [hpow, one_mul]
+  isGaussianProcess := isGaussianProcess_scale hZ.isGaussianProcess ((T : ℝ) ^ (-(H * K))) T
+  integral_eval t := by rw [integral_const_mul, hZ.integral_eval (T * t), mul_zero]
+  covariance_eval s t := trifbm_scale_cov hH0 hK0 hZ.covariance_eval hT s t
   ae_continuous :=
     hZ.ae_continuous.mono fun ω hω ↦
       continuous_const.mul (hω.comp (continuous_const.mul continuous_id))
@@ -175,26 +169,39 @@ private lemma not_tendstoInMeasure_const_mul {Ω : Type*} {mΩ : MeasurableSpace
 private lemma two_sub_two_rpow_pos {K : ℝ} (hK1 : K < 1) : 0 < 2 - (2 : ℝ) ^ K := by
   linarith [show (2 : ℝ) ^ K < 2 by simpa using Real.rpow_lt_rpow_of_exponent_lt one_lt_two hK1]
 
-private lemma scaledTrifbm_setup {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
+private lemma scaledTrifbm_cov_setup {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H K : ℝ} (hH0 : 0 < H) (hK0 : 0 < K) {Z : ℝ≥0 → Ω → ℝ}
-    (hZ : IsTrifractionalBrownianMotion H K Z P) {T : ℝ≥0} (hT : 0 < T) :
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
+    {T : ℝ≥0} (hT : 0 < T) :
     IsProbabilityMeasure P ∧
-      IsTrifractionalBrownianMotion H K (fun t ω ↦ (T : ℝ) ^ (-(H * K)) * Z (T * t) ω) P ∧
+      IsGaussianProcess (fun t ω ↦ (T : ℝ) ^ (-(H * K)) * Z (T * t) ω) P ∧
+      (∀ t : ℝ≥0, ∫ ω, (T : ℝ) ^ (-(H * K)) * Z (T * t) ω ∂P = 0) ∧
+      (∀ s t : ℝ≥0, cov[fun ω ↦ (T : ℝ) ^ (-(H * K)) * Z (T * s) ω,
+        fun ω ↦ (T : ℝ) ^ (-(H * K)) * Z (T * t) ω; P] = trifbmCov H K s t) ∧
       (0 : ℝ) < (T : ℝ) ^ (2 * H * K) :=
-  ⟨hZ.isProbabilityMeasure, IsTrifractionalBrownianMotion.scale hH0 hK0 hZ hT,
+  ⟨hZ_gp.isProbabilityMeasure,
+    isGaussianProcess_scale hZ_gp ((T : ℝ) ^ (-(H * K))) T,
+    fun t ↦ by rw [integral_const_mul, hZ_mean (T * t), mul_zero],
+    trifbm_scale_cov hH0 hK0 hZ_cov hT,
     Real.rpow_pos_of_pos (NNReal.coe_pos.mpr hT) _⟩
 
 private lemma trifbm_tendsto_zero_of_lt_min {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {P : Measure Ω} {H K : ℝ} (hH0 : 0 < H) (hH1 : H < 1) (hK0 : 0 < K) (hK1 : K < 1)
-    {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P)
+    {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
     {T : ℝ≥0} (hT : 0 < T) {α : ℝ} (hα : α < min (2 * H * K) 1) :
     ∀ᵐ ω ∂P, Tendsto (fun n : ℕ ↦ weightedQuadraticVar Z T α n ω) atTop (𝓝 0) := by
   let V : ℝ≥0 → Ω → ℝ := fun t ω ↦ (T : ℝ) ^ (-(H * K)) * Z (T * t) ω
-  obtain ⟨hP, hV, _⟩ := scaledTrifbm_setup hH0 hK0 hZ hT
-  have hmean := tendsto_integral_weightedQuadraticVar_trifbm_zero hH0 hH1 hK0 hK1 hV hα
-  have hvar := summable_variance_weightedQuadraticVar_trifbm hH0 hH1 hK0 hK1 hV hα
+  obtain ⟨hP, hV_gp, hV_mean, hV_cov, _⟩ :=
+    scaledTrifbm_cov_setup hH0 hK0 hZ_gp hZ_mean hZ_cov hT
+  have hmean :=
+    tendsto_integral_weightedQuadraticVar_trifbm_zero hH0 hH1 hK0 hK1 hV_gp hV_mean hV_cov hα
+  have hvar :=
+    summable_variance_weightedQuadraticVar_trifbm hH0 hH1 hK0 hK1 hV_gp hV_mean hV_cov hα
   have hmem (n : ℕ) : MemLp (weightedQuadraticVar V 1 α n) 2 P :=
-    memLp_weightedQuadraticVar hV.isGaussianProcess 1 α n
+    memLp_weightedQuadraticVar hV_gp 1 α n
   filter_upwards [tendsto_zero_ae_of_tendsto_integral_of_summable_variance hmem hmean hvar] with
     ω hω
   have hscale (n : ℕ) :
@@ -207,52 +214,63 @@ end ScalingAndReductions
 
 section Theorem21
 
-/-- **Theorem 2.1(a)** (``, part (a)): for `0 < H < 1`, `0 < K < 1` with
+/-- **Theorem 2.1(a)**: for `0 < H < 1`, `0 < K < 1` with
 `H * K < 1 / 2`, and `T > 0`, `Z` has critical exponent `2 * H * K` on `[0, T]`. -/
 theorem thm_tri_new_a {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H K : ℝ} (hH0 : 0 < H) (hH1 : H < 1) (hK0 : 0 < K) (hK1 : K < 1)
-    (hHK : H * K < 1 / 2) {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P)
+    (hHK : H * K < 1 / 2) {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
     {T : ℝ≥0} (hT : 0 < T) :
     HasCriticalExponentOn Z P T (2 * H * K) := by
   rw [hasCriticalExponentOn_iff]
-  refine ⟨fun α hα ↦ trifbm_tendsto_zero_of_lt_min hH0 hH1 hK0 hK1 hZ hT (lt_min hα (by linarith)),
+  refine ⟨fun α hα ↦ trifbm_tendsto_zero_of_lt_min hH0 hH1 hK0 hK1 hZ_gp hZ_mean hZ_cov hT
+      (lt_min hα (by linarith)),
     fun α hα ↦ ?_⟩
   let V : ℝ≥0 → Ω → ℝ := fun t ω ↦ (T : ℝ) ^ (-(H * K)) * Z (T * t) ω
-  have hc_pos : (0 : ℝ) < (T : ℝ) ^ (2 * H * K) :=
-    Real.rpow_pos_of_pos (NNReal.coe_pos.mpr hT) _
+  obtain ⟨_, hV_gp, hV_mean, hV_cov, hc_pos⟩ :=
+    scaledTrifbm_cov_setup hH0 hK0 hZ_gp hZ_mean hZ_cov hT
   filter_upwards [tendsto_atTop_ae_weightedQuadraticVar_trifbm_of_lt_half hH0 hK0 hK1
-    (IsTrifractionalBrownianMotion.scale hH0 hK0 hZ hT) hα] with ω hω
+    hV_gp hV_mean hV_cov hα] with ω hω
   have hscale (n : ℕ) :
       weightedQuadraticVar Z T α n ω = (T : ℝ) ^ (2 * H * K) * weightedQuadraticVar V 1 α n ω :=
     congrFun (weightedQuadraticVar_scale_eq Z H K hT α n) ω
   simp_rw [hscale]
   exact Tendsto.const_mul_atTop hc_pos hω
 
-/-- **Theorem 2.1(b)** (``, part (b)): for `0 < H < 1`, `0 < K < 1` with
+/-- **Theorem 2.1(b)**: for `0 < H < 1`, `0 < K < 1` with
 `1 / 2 ≤ H * K`, and `T > 0`, `Z` has critical exponent `1` on `[0, T]`. -/
 theorem thm_tri_new_b {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H K : ℝ} (hH0 : 0 < H) (hH1 : H < 1) (hK0 : 0 < K) (hK1 : K < 1)
-    (hHK : 1 / 2 ≤ H * K) {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P)
+    (hHK : 1 / 2 ≤ H * K) {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
     {T : ℝ≥0} (hT : 0 < T) :
     HasCriticalExponentOn Z P T 1 := by
   rw [hasCriticalExponentOn_iff]
-  refine ⟨fun α hα ↦ trifbm_tendsto_zero_of_lt_min hH0 hH1 hK0 hK1 hZ hT (lt_min (by linarith) hα),
+  refine ⟨fun α hα ↦ trifbm_tendsto_zero_of_lt_min hH0 hH1 hK0 hK1 hZ_gp hZ_mean hZ_cov hT
+      (lt_min (by linarith) hα),
     fun α hα ↦ ?_⟩
   let V : ℝ≥0 → Ω → ℝ := fun t ω ↦ (T : ℝ) ^ (-(H * K)) * Z (T * t) ω
-  obtain ⟨hP, hV, hc_pos⟩ := scaledTrifbm_setup hH0 hK0 hZ hT
-  have hV1_var : 0 < Var[V 1; P] := by
-    rw [hV.variance_eval hH0.ne' hK0.ne' 1, NNReal.coe_one, Real.one_rpow, mul_one]
+  obtain ⟨_, hV_gp, hV_mean, hV_cov, hc_pos⟩ :=
+    scaledTrifbm_cov_setup hH0 hK0 hZ_gp hZ_mean hZ_cov hT
+  obtain ⟨P', _, W, hW, _, _, _⟩ :=
+    exists_continuous_isTrifractionalBrownianMotion hH0 hH1.le hK0 hK1
+  have hW1_var : 0 < Var[W 1; P'] := by
+    rw [hW.variance_eval hH0.ne' hK0.ne' 1, NNReal.coe_one, Real.one_rpow, mul_one]
     exact two_sub_two_rpow_pos hK1
-  have hV1_ne0 : ∀ᵐ ω ∂P, V 1 ω ≠ 0 :=
-    ae_ne_zero_of_hasGaussianLaw_of_variance_pos (hV.isGaussianProcess.hasGaussianLaw_eval 1)
-      hV1_var
-  have hV0_eq0 : ∀ᵐ ω ∂P, V 0 ω = 0 := hV.eval_zero_ae_eq_zero hH0 hK0
-  have hNonconst : ∀ᵐ ω ∂P,
-      ¬ (∀ s ∈ Icc (0 : ℝ≥0) 1, ∀ t ∈ Icc (0 : ℝ≥0) 1, V s ω = V t ω) := by
-    filter_upwards [hV0_eq0, hV1_ne0] with ω h0 h1 hconst
+  have hW1_ne0 : ∀ᵐ ω ∂P', W 1 ω ≠ 0 :=
+    ae_ne_zero_of_hasGaussianLaw_of_variance_pos (hW.isGaussianProcess.hasGaussianLaw_eval 1)
+      hW1_var
+  have hW0_eq0 : ∀ᵐ ω ∂P', W 0 ω = 0 := hW.eval_zero_ae_eq_zero hH0 hK0
+  have hNonconst : ∀ᵐ ω ∂P',
+      ¬ (∀ s ∈ Icc (0 : ℝ≥0) 1, ∀ t ∈ Icc (0 : ℝ≥0) 1, W s ω = W t ω) := by
+    filter_upwards [hW0_eq0, hW1_ne0] with ω h0 h1 hconst
     exact h1 (hconst 0 (by simp) 1 (by simp) ▸ h0)
-  have hdiv := tendsto_atTop_ae_of_contDiffOn_Ioi_two hV.ae_continuous
-    (hV.ae_contDiffOn_Ioi hH0 hK0 hK1) hNonconst hα
+  have hW_div := tendsto_atTop_ae_of_contDiffOn_Ioi_two hW.ae_continuous
+    (hW.ae_contDiffOn_Ioi hH0 hK0 hK1) hNonconst hα
+  have hdiv := tendsto_atTop_ae_weightedQuadraticVar_of_cov_eq
+    hV_gp hV_mean hV_cov hW.isGaussianProcess hW.integral_eval hW.covariance_eval hW_div
   filter_upwards [hdiv] with ω hω
   have hscale (n : ℕ) :
       weightedQuadraticVar Z T α n ω = (T : ℝ) ^ (2 * H * K) * weightedQuadraticVar V 1 α n ω :=
@@ -260,43 +278,47 @@ theorem thm_tri_new_b {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
   simp_rw [hscale]
   exact Tendsto.const_mul_atTop hc_pos hω
 
-/-- **Theorem 2.1** (``): critical exponents for trifractional Brownian motion
+/-- **Theorem 2.1**: critical exponents for trifractional Brownian motion
 in both regimes `H * K < 1 / 2` (`γ = 2 * H * K`) and `1 / 2 ≤ H * K` (`γ = 1`). -/
 theorem thm_tri_new {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H K : ℝ} (hH0 : 0 < H) (hH1 : H < 1) (hK0 : 0 < K) (hK1 : K < 1)
-    {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P)
+    {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
     {T : ℝ≥0} (hT : 0 < T) :
     (H * K < 1 / 2 → HasCriticalExponentOn Z P T (2 * H * K)) ∧
       (1 / 2 ≤ H * K → HasCriticalExponentOn Z P T 1) :=
-  ⟨fun hHK ↦ thm_tri_new_a hH0 hH1 hK0 hK1 hHK hZ hT,
-   fun hHK ↦ thm_tri_new_b hH0 hH1 hK0 hK1 hHK hZ hT⟩
+  ⟨fun hHK ↦ thm_tri_new_a hH0 hH1 hK0 hK1 hHK hZ_gp hZ_mean hZ_cov hT,
+   fun hHK ↦ thm_tri_new_b hH0 hH1 hK0 hK1 hHK hZ_gp hZ_mean hZ_cov hT⟩
 
 end Theorem21
 
 section Theorem24
 
-/-- **Theorem 2.4(a)** (``, part (a)): for `0 < H < 1`, `0 < K < 1` with
+/-- **Theorem 2.4(a)**: for `0 < H < 1`, `0 < K < 1` with
 `H * K < 1 / 2`, and `T > 0`, `weightedQuadraticVar Z T (2 * H * K) n` does not converge in
 probability as `n → ∞`. -/
 theorem thm_tri_ip_a {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H K : ℝ} (hH0 : 0 < H) (hH1 : H < 1) (hK0 : 0 < K) (hK1 : K < 1)
-    (hHK : H * K < 1 / 2) {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P)
+    (hHK : H * K < 1 / 2) {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
     {T : ℝ≥0} (hT : 0 < T) :
     ∀ Y : Ω → ℝ, ¬ TendstoInMeasure P (weightedQuadraticVar Z T (2 * H * K)) atTop Y := by
   let V : ℝ≥0 → Ω → ℝ := fun t ω ↦ (T : ℝ) ^ (-(H * K)) * Z (T * t) ω
-  obtain ⟨hP, hV, hc_pos⟩ := scaledTrifbm_setup hH0 hK0 hZ hT
+  obtain ⟨hP, hV_gp, hV_mean, hV_cov, hc_pos⟩ :=
+    scaledTrifbm_cov_setup hH0 hK0 hZ_gp hZ_mean hZ_cov hT
   have hNoV : ∀ Y : Ω → ℝ, ¬ TendstoInMeasure P (weightedQuadraticVar V 1 (2 * H * K)) atTop Y := by
-    obtain ⟨M, _, hM⟩ := trifbm_diag_sum_bdd_of_lt_half hH0 hH1 hK0 hK1 hHK hV
+    obtain ⟨M, _, hM⟩ := trifbm_diag_sum_bdd_of_lt_half hH0 hH1 hK0 hK1 hHK hV_gp hV_mean hV_cov
     have hS4 (n : ℕ) : MemLp (weightedQuadraticVar V 1 (2 * H * K) n) 4 P :=
-      memLp_weightedQuadraticVar_of_ne_top hV.isGaussianProcess 1 (2 * H * K) n (by simp)
+      memLp_weightedQuadraticVar_of_ne_top hV_gp 1 (2 * H * K) n (by simp)
     have hBdd : ∃ C : ℝ, ∀ n : ℕ, ∫ ω, weightedQuadraticVar V 1 (2 * H * K) n ω ^ 4 ∂P ≤ C := by
       refine ⟨105 * M ^ 4, fun n ↦ ?_⟩
-      have h4 := integral_pow_four_weightedQuadraticVar_le hV.isGaussianProcess hV.integral_eval
-        1 (2 * H * K) n
+      have h4 := integral_pow_four_weightedQuadraticVar_le hV_gp hV_mean 1 (2 * H * K) n
       have hmean_nn : 0 ≤ ∫ ω, weightedQuadraticVar V 1 (2 * H * K) n ω ∂P :=
         integral_nonneg (weightedQuadraticVar_nonneg V 1 (2 * H * K) n)
       have hmean_le : ∫ ω, weightedQuadraticVar V 1 (2 * H * K) n ω ∂P ≤ M := by
-        rw [integral_weightedQuadraticVar_one hV.isGaussianProcess]
+        rw [integral_weightedQuadraticVar_one hV_gp]
         exact hM n
       have hpow4 : (∫ ω, weightedQuadraticVar V 1 (2 * H * K) n ω ∂P) ^ 4 ≤ M ^ 4 :=
         pow_le_pow_left₀ hmean_nn hmean_le 4
@@ -306,8 +328,8 @@ theorem thm_tri_ip_a {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
       refine ⟨2 * (2 - (2 : ℝ) ^ K) ^ 2,
         mul_pos two_pos (sq_pos_of_pos (two_sub_two_rpow_pos hK1)),
         Eventually.of_forall fun n ↦ ?_⟩
-      rw [variance_weightedQuadraticVar_one hV.isGaussianProcess hV.integral_eval]
-      have hdiag := scaledDoubleIncrCovSum_trifbm_diag_ge hH0 hK0 hK1 hV n
+      rw [variance_weightedQuadraticVar_one hV_gp hV_mean]
+      have hdiag := scaledDoubleIncrCovSum_trifbm_diag_ge hH0 hK0 hK1 hV_gp hV_mean hV_cov n
       rw [scaledDoubleIncrCovSum_apply] at hdiag
       have hpow_eq : (2 : ℝ) * (2 * H * K) * (n : ℝ) = 2 * H * K * ((n + n : ℕ) : ℝ) := by
         push_cast; ring
@@ -321,14 +343,14 @@ theorem thm_tri_ip_a {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
           cov[weightedQuadraticVar V 1 (2 * H * K) m,
             weightedQuadraticVar V 1 (2 * H * K) n; P] =
           2 * scaledDoubleIncrCovSum (2 * H * K) V P m n := by
-        rw [cov_weightedQuadraticVar_one hV.isGaussianProcess hV.integral_eval,
-          scaledDoubleIncrCovSum_apply]
+        rw [cov_weightedQuadraticVar_one hV_gp hV_mean, scaledDoubleIncrCovSum_apply]
         have hpow_eq : 2 * H * K * (m : ℝ) + 2 * H * K * (n : ℝ) =
             2 * H * K * ((m + n : ℕ) : ℝ) := by push_cast; ring
         rw [hpow_eq, mul_assoc]
       simp_rw [heq]
       simpa only [mul_zero] using
-        (tendsto_scaledDoubleIncrCovSum_trifbm_left hH0 hH1 hK0 hK1 hHK hV n).const_mul 2
+        (tendsto_scaledDoubleIncrCovSum_trifbm_left
+          hH0 hH1 hK0 hK1 hHK hV_gp hV_mean hV_cov n).const_mul 2
     exact not_tendstoInMeasure_of_l2_covariance_gap hS4 hBdd hVar hCov
   have hfun : (weightedQuadraticVar Z T (2 * H * K) : ℕ → Ω → ℝ) =
       fun n ω ↦ (T : ℝ) ^ (2 * H * K) * weightedQuadraticVar V 1 (2 * H * K) n ω := by
@@ -337,12 +359,14 @@ theorem thm_tri_ip_a {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
   rw [hfun]
   exact not_tendstoInMeasure_const_mul hc_pos hNoV
 
-/-- **Theorem 2.4(b)** (``, part (b)): for `0 < H < 1`, `0 < K < 1` with
+/-- **Theorem 2.4(b)**: for `0 < H < 1`, `0 < K < 1` with
 `1 / 2 < H * K`, and `T > 0`, `weightedQuadraticVar Z T 1 n` converges in `L^p(P)` for all
 `p ∈ (1, ∞)` to a non-constant random variable. -/
 theorem thm_tri_ip_b {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H K : ℝ} (hH0 : 0 < H) (hH1 : H < 1) (hK0 : 0 < K) (hK1 : K < 1)
-    (hHK : 1 / 2 < H * K) {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P)
+    (hHK : 1 / 2 < H * K) {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
     {T : ℝ≥0} (hT : 0 < T) :
     ∃ Y : Ω → ℝ, AEMeasurable Y P ∧
       0 < Var[Y; P] ∧
@@ -352,17 +376,18 @@ theorem thm_tri_ip_b {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
         Tendsto (fun n ↦ eLpNorm (weightedQuadraticVar Z T 1 n - Y) (ENNReal.ofReal p) P)
           atTop (𝓝 0) := by
   let V : ℝ≥0 → Ω → ℝ := fun t ω ↦ (T : ℝ) ^ (-(H * K)) * Z (T * t) ω
-  obtain ⟨hP, hV, hc_pos⟩ := scaledTrifbm_setup hH0 hK0 hZ hT
+  obtain ⟨hP, hV_gp, hV_mean, hV_cov, hc_pos⟩ :=
+    scaledTrifbm_cov_setup hH0 hK0 hZ_gp hZ_mean hZ_cov hT
   let c : ℝ := (T : ℝ) ^ (2 * H * K)
   have hBdd : ∃ M : ℝ, ∀ n : ℕ,
       (2 : ℝ) ^ (n : ℝ) * ∑ k ∈ Finset.Icc (1 : ℕ) (2 ^ n), incrCov V P n n k k ≤ M :=
-    ⟨_, trifbm_diag_sum_bdd_of_half_lt hH0 hH1 hK0 hK1 hHK hV⟩
+    ⟨_, trifbm_diag_sum_bdd_of_half_lt hH0 hH1 hK0 hK1 hHK hV_gp hV_mean hV_cov⟩
   have hPos : 0 < incrCov V P 0 0 1 1 := by
-    rw [incrCov_trifbm_one_one hH0 hK0 hV 0 0, pow_zero, div_one, trifbmCov_self hH0.ne' hK0.ne',
-      NNReal.coe_one, Real.one_rpow, mul_one]
+    rw [incrCov_trifbm_one_one hH0 hK0 hV_gp hV_mean hV_cov 0 0, pow_zero, div_one,
+      trifbmCov_self hH0.ne' hK0.ne', NNReal.coe_one, Real.one_rpow, mul_one]
     exact two_sub_two_rpow_pos hK1
   obtain ⟨Y₀, hY₀_ae, hY₀_var, hY₀_nc, hY₀_lp⟩ :=
-    prop_lp_convergence_of_var_zero_one_pos hV.isGaussianProcess hV.integral_eval hBdd hPos
+    prop_lp_convergence_of_var_zero_one_pos hV_gp hV_mean hBdd hPos
   let Y : Ω → ℝ := fun ω ↦ c * Y₀ ω
   refine ⟨Y, hY₀_ae.const_mul c, ?_, ?_, fun p hp ↦ ?_⟩
   · dsimp only [Y]; rw [variance_const_mul]
@@ -387,11 +412,13 @@ theorem thm_tri_ip_b {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     simp_rw [heq]
     simpa [mul_zero] using ENNReal.Tendsto.const_mul hlim (Or.inr eNorm_ne_top)
 
-/-- **Theorem 2.4** (``): critical-case convergence/non-convergence in `L^p` and
+/-- **Theorem 2.4**: critical-case convergence/non-convergence in `L^p` and
 in probability for trifractional Brownian motion. -/
 theorem thm_tri_ip {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H K : ℝ} (hH0 : 0 < H) (hH1 : H < 1) (hK0 : 0 < K) (hK1 : K < 1)
-    {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P)
+    {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
     {T : ℝ≥0} (hT : 0 < T) :
     (H * K < 1 / 2 →
       ∀ Y : Ω → ℝ, ¬ TendstoInMeasure P (weightedQuadraticVar Z T (2 * H * K)) atTop Y) ∧
@@ -400,8 +427,8 @@ theorem thm_tri_ip {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
         ∀ p : ℝ, 1 < p → MemLp Y (ENNReal.ofReal p) P ∧
           Tendsto (fun n ↦ eLpNorm (weightedQuadraticVar Z T 1 n - Y) (ENNReal.ofReal p) P)
             atTop (𝓝 0)) :=
-  ⟨fun hHK ↦ thm_tri_ip_a hH0 hH1 hK0 hK1 hHK hZ hT,
-   fun hHK ↦ thm_tri_ip_b hH0 hH1 hK0 hK1 hHK hZ hT⟩
+  ⟨fun hHK ↦ thm_tri_ip_a hH0 hH1 hK0 hK1 hHK hZ_gp hZ_mean hZ_cov hT,
+   fun hHK ↦ thm_tri_ip_b hH0 hH1 hK0 hK1 hHK hZ_gp hZ_mean hZ_cov hT⟩
 
 end Theorem24
 
@@ -428,12 +455,14 @@ private lemma sum_Icc_dyadic_telescope {Ω : Type*} (Z : ℝ≥0 → Ω → ℝ)
     rw [mul_div_cancel_left₀ _ (pow_ne_zero n (by norm_num : (2 : ℝ≥0) ≠ 0))]
   rw [htele (2 ^ n), h2n]
 
-/-- **Corollary 2.6** (``): for `0 < H < 1`, `0 < K < 1`, `H * K ≤ 1 / 2`,
+/-- **Corollary 2.6**: for `0 < H < 1`, `0 < K < 1`, `H * K ≤ 1 / 2`,
 and `T > 0`, almost surely all dyadic quadratic variations are strictly positive and any finite
 limit of `-log₂(Q_n) / (2 n)` equals `H * K`. -/
 theorem cor_estimate {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H K : ℝ} (hH0 : 0 < H) (hH1 : H < 1) (hK0 : 0 < K) (hK1 : K < 1)
-    (hHK : H * K ≤ 1 / 2) {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P)
+    (hHK : H * K ≤ 1 / 2) {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
     {T : ℝ≥0} (hT : 0 < T) :
     ∀ᵐ ω ∂P,
       (∀ n : ℕ, 0 < ∑ k ∈ Finset.Icc (1 : ℕ) (2 ^ n),
@@ -446,29 +475,32 @@ theorem cor_estimate {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
               Z ((((k - 1 : ℕ) : ℝ≥0) * T) / (2 : ℝ≥0) ^ n) ω) ^ 2) / (2 * (n : ℝ)))
           atTop (𝓝 ℓ) →
         ℓ = H * K := by
-  have hP := hZ.isProbabilityMeasure
+  have hP := hZ_gp.isProbabilityMeasure
   have hT_pos : (0 : ℝ) < (T : ℝ) := NNReal.coe_pos.mpr hT
   have h2K_pos : 0 < 2 - (2 : ℝ) ^ K := two_sub_two_rpow_pos hK1
   have hvar_pos : 0 < Var[Z T - Z 0; P] := by
     have hcov0 : trifbmCov H K 0 T = 0 := trifbmCov_zero_left hH0.ne' hK0.ne' T
     have hv : Var[Z T - Z 0; P] = (2 - (2 : ℝ) ^ K) * (T : ℝ) ^ (2 * H * K) := by
-      have h1 := hZ.integral_sub_sq hH0.ne' hK0.ne' 0 T
+      have h1 := integral_sub_sq_of_cov hZ_gp hZ_mean hZ_cov 0 T
+      have hT_meas := hZ_gp.hasGaussianLaw_eval T
+      have h0_meas := hZ_gp.hasGaussianLaw_eval 0
       have hmean0 : ∫ ω, (Z T - Z 0) ω ∂P = 0 := by
         change ∫ ω, (Z T ω - Z 0 ω) ∂P = 0
-        rw [integral_sub (hZ.integrable_eval T) (hZ.integrable_eval 0), hZ.integral_eval,
-          hZ.integral_eval, sub_self]
-      rw [variance_of_integral_eq_zero ((hZ.aemeasurable T).sub (hZ.aemeasurable 0)) hmean0]
+        rw [integral_sub hT_meas.integrable h0_meas.integrable, hZ_mean T, hZ_mean 0, sub_self]
+      rw [variance_of_integral_eq_zero (hT_meas.aemeasurable.sub h0_meas.aemeasurable) hmean0]
       change ∫ ω, (Z T ω - Z 0 ω) ^ 2 ∂P = _
-      rw [h1, hcov0, NNReal.coe_zero, Real.zero_rpow (by positivity), add_zero, mul_zero, sub_zero]
+      rw [h1, hcov0, trifbmCov_zero_left hH0.ne' hK0.ne' 0,
+        trifbmCov_self hH0.ne' hK0.ne']
+      ring
     rw [hv]
     positivity
   have hne0 : ∀ᵐ ω ∂P, Z T ω - Z 0 ω ≠ 0 :=
-    ae_ne_zero_of_hasGaussianLaw_of_variance_pos (hZ.isGaussianProcess.hasGaussianLaw_sub) hvar_pos
+    ae_ne_zero_of_hasGaussianLaw_of_variance_pos (hZ_gp.hasGaussianLaw_sub) hvar_pos
   have hcrit : HasCriticalExponentOn Z P T (2 * H * K) := by
     rcases hHK.eq_or_lt with hEq | hLt
-    · have h1 := thm_tri_new_b hH0 hH1 hK0 hK1 (by linarith) hZ hT
+    · have h1 := thm_tri_new_b hH0 hH1 hK0 hK1 (by linarith) hZ_gp hZ_mean hZ_cov hT
       rwa [show 2 * H * K = 1 by linarith]
-    · exact thm_tri_new_a hH0 hH1 hK0 hK1 hLt hZ hT
+    · exact thm_tri_new_a hH0 hH1 hK0 hK1 hLt hZ_gp hZ_mean hZ_cov hT
   have hsub_rat : ∀ q : ℚ, (q : ℝ) < 2 * H * K →
       ∀ᵐ ω ∂P, Tendsto (fun n : ℕ ↦ weightedQuadraticVar Z T (q : ℝ) n ω) atTop (𝓝 0) :=
     fun q hq ↦ (hasCriticalExponentOn_iff.mp hcrit).1 q hq
@@ -572,7 +604,9 @@ theorem cor_estimate {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
 `-lim_{n → ∞} log₂(Q_n(ω)) / (2 n)` almost surely, then `ℓ = H * K` almost surely. -/
 theorem cor_estimate_estimator {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H K : ℝ} (hH0 : 0 < H) (hH1 : H < 1) (hK0 : 0 < K) (hK1 : K < 1)
-    (hHK : H * K ≤ 1 / 2) {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P)
+    (hHK : H * K ≤ 1 / 2) {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
     {T : ℝ≥0} (hT : 0 < T) (ℓ : Ω → ℝ)
     (hℓ : ∀ᵐ ω ∂P,
       Tendsto (fun n : ℕ ↦
@@ -581,7 +615,8 @@ theorem cor_estimate_estimator {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Meas
             Z ((((k - 1 : ℕ) : ℝ≥0) * T) / (2 : ℝ≥0) ^ n) ω) ^ 2) / (2 * (n : ℝ)))
         atTop (𝓝 (ℓ ω))) :
     ∀ᵐ ω ∂P, ℓ ω = H * K := by
-  filter_upwards [cor_estimate hH0 hH1 hK0 hK1 hHK hZ hT, hℓ] with ω ⟨_, hω⟩ hlim
+  filter_upwards [cor_estimate hH0 hH1 hK0 hK1 hHK hZ_gp hZ_mean hZ_cov hT, hℓ] with
+    ω ⟨_, hω⟩ hlim
   exact hω (ℓ ω) hlim
 
 end Corollary26
@@ -606,11 +641,11 @@ theorem trifractional_exists_thm_and_ip_subcritical :
   obtain ⟨P, hP, Z, hZ, _, _, _⟩ := exists_continuous_isTrifractionalBrownianMotion
     (H := 1 / 2) (K := 1 / 2) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have h1 := thm_tri_new_a (H := 1 / 2) (K := 1 / 2) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num) hZ zero_lt_one
+    (by norm_num) (by norm_num) hZ.isGaussianProcess hZ.integral_eval hZ.covariance_eval zero_lt_one
   have h2 := thm_tri_ip_a (H := 1 / 2) (K := 1 / 2) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num) hZ zero_lt_one
+    (by norm_num) (by norm_num) hZ.isGaussianProcess hZ.integral_eval hZ.covariance_eval zero_lt_one
   have h3 := cor_estimate (H := 1 / 2) (K := 1 / 2) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num) hZ zero_lt_one
+    (by norm_num) (by norm_num) hZ.isGaussianProcess hZ.integral_eval hZ.covariance_eval zero_lt_one
   have h1' : HasCriticalExponentOn Z P 1 (1 / 2) := by
     rwa [show 2 * (1 / 2 : ℝ) * (1 / 2) = 1 / 2 by norm_num] at h1
   have h2' : ∀ Y : (ℝ≥0 → ℝ) → ℝ,
@@ -632,9 +667,9 @@ theorem trifractional_exists_thm_and_ip_critical :
   obtain ⟨P, hP, Z, hZ, _, _, _⟩ := exists_continuous_isTrifractionalBrownianMotion
     (H := 4 / 5) (K := 3 / 4) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have h1 := thm_tri_new_b (H := 4 / 5) (K := 3 / 4) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num) hZ zero_lt_one
+    (by norm_num) (by norm_num) hZ.isGaussianProcess hZ.integral_eval hZ.covariance_eval zero_lt_one
   have h2 := thm_tri_ip_b (H := 4 / 5) (K := 3 / 4) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num) hZ zero_lt_one
+    (by norm_num) (by norm_num) hZ.isGaussianProcess hZ.integral_eval hZ.covariance_eval zero_lt_one
   exact ⟨P, hP, Z, hZ, h1, h2⟩
 
 end NonVacuity

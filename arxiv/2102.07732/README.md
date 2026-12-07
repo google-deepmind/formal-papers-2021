@@ -1,20 +1,22 @@
-# Information leak and incompatibility of physical context: A modified approach (`arXiv:2102.07732v1`)
+# Information leak and incompatibility of physical context: A modified approach (`arXiv:2102.07732v3`)
 
-Lean 4 formalization of the finite-dimensional quantum information-leak and context-incompatibility theory developed by Arindam Mitra, Gautam Sharma, and Sibasish Ghosh (`arXiv:2102.07732v1`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of the finite-dimensional quantum information-leak and context-incompatibility theory developed by Arindam Mitra, Gautam Sharma, and Sibasish Ghosh (`arXiv:2102.07732v3`).
 
 ## Source & Attribution
 
 - **Title**: *Information leak and incompatibility of physical context: A modified approach*
 - **Author(s)**: Arindam Mitra, Gautam Sharma, Sibasish Ghosh
 - **Copyright**: Copyright © 2021 Arindam Mitra, Gautam Sharma, Sibasish Ghosh (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.07732 (`arXiv:2102.07732v1`); DOI: https://doi.org/10.1103/PhysRevA.104.032225; Phys. Rev. A 104, 032225 (2021)
+- **Source**: https://arxiv.org/abs/2102.07732 (`arXiv:2102.07732v3`); DOI: https://doi.org/10.1103/PhysRevA.104.032225; Phys. Rev. A 104, 032225 (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the [Formalization Notes](#formalization-notes) below are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Formalized target**: All compiled definitions, intermediate arguments, theorems, examples, and analytic Figure 1 curve calculations in Sections II–IV of `arXiv:2102.07732v1` (`Physical_context.tex`; the external graphic `Plot.pdf` itself is not included in this repository).
+- **Formalized target**: All compiled definitions, intermediate arguments, theorems, examples, and analytic Figure 1 curve calculations in Sections II–IV of `arXiv:2102.07732v3` (`Physical_context.tex`; the external graphic `Plot.pdf` itself is not included in this repository).
 - **Statement discrepancies and Conjecture 1**: Four mathematical discrepancies in `Physical_context.tex` (non-uniqueness of Holevo-maximizing instruments for general POVMs, omitted outcome-probability weights in the conditional-entropy expansion of memory-assisted modified IPC, an extra depolarizing mix in the intermediate marginal $\sigma_A$ of Example 2, and non-single-valuedness of leakage difference in concurrence on $[1/2, p_*]$ alongside a counterexample to the general formulation of Conjecture 1) are proved via explicit compiling counterexamples with verified sharp formulations, and a fifth note records the analytic endpoint values at $p = 1$ (in bits) relevant to the Figure 1 normalization caption; see [Formalization Notes](#formalization-notes).
 
 ## Module Map
@@ -37,11 +39,11 @@ The paper formalization builds directly on reusable quantum-information modules 
 
 ## Formalization Notes
 
-All notes below concern compiled statements in `Physical_context.tex` of `arXiv:2102.07732v1`. Items 1–3 and 5 are each backed by a compiling formal counterexample and a verified sharp formulation proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`); Item 4 formally verifies the unnormalized analytic endpoint values at $p = 1$ in bits relevant to the Figure 1 caption (the external figure file `Plot.pdf` is not bundled with this repository).
+All notes below concern compiled statements in `Physical_context.tex` of `arXiv:2102.07732v3`. Items 1–3 and 5 are each backed by a compiling formal counterexample and a verified sharp formulation proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`); Item 4 formally verifies the unnormalized analytic endpoint values at $p = 1$ in bits relevant to the Figure 1 caption (the external figure file `Plot.pdf` is not bundled with this repository).
 
 ### 1. Non-Uniqueness of Holevo-Maximizing Instruments in General Contexts
 
-- **Compiled location**: Section III.C, Eqs. (22)–(24) and Definition 2 (`Physical_context.tex:309–327`, `arXiv:2102.07732v1`).
+- **Compiled location**: Section III.C, Eqs. (22)–(24) and Definition 2 (`Physical_context.tex:309–327`, `arXiv:2102.07732v3`).
 - **Source statement**: Defines $\mathfrak{I}(\mathbb{C}) = I^H_c(\rho, \mathcal{I}_{\mathbb{X}, \max}^{\mathcal{H}}, \mathcal{I}_{\mathbb{Y}})$, referring to $\mathcal{I}_{\mathbb{X}, \max}^{\mathcal{H}}$ as *"the $\mathbb{X}$-compatible instrument that maximizes $\chi(\rho, \mathcal{I}_{\mathbb{X}}^{\mathcal{H}})$."*
 - **Discrepancy**: The compatible instrument maximizing $\chi(\rho, \Phi)$ over $\mathcal{J}_{\mathbb{X}}^{\mathcal{H}'}$ need not be unique, and distinct maximizers can induce different values of the resulting modified information leak $I^H_c(\rho, \Phi, \mathcal{I}_{\mathbb{Y}})$.
 - **Formal counterexample (`ModifiedIPC.lean`)**: `Papers.arxiv_2102_07732.exists_nonunique_maximizer_modifiedInfoLeak`. Taking $\rho = \tfrac{1}{2}\Id_2$ and $\mathbb{X} = \mathbb{Y} = \sigma_z$ (`pauliZPOVM`), both the Lüders instrument $\Phi_1 = \mathrm{luedersInstrument}(\sigma_z)$ and its Hadamard-rotated post-processing $\Phi_2$ belong to `compatibleInstruments (Fin 2) pauliZPOVM` and attain the constrained maximum `constrainedMaxHolevo (Fin 2) ρ pauliZPOVM = Real.log 2`, yet `modifiedInfoLeak Φ₁ (luedersInstrument pauliZPOVM) ρ = 0` whereas `modifiedInfoLeak Φ₂ (luedersInstrument pauliZPOVM) ρ = Real.log 2`.
@@ -49,7 +51,7 @@ All notes below concern compiled statements in `Physical_context.tex` of `arXiv:
 
 ### 2. Omitted Probability Weights in Memory-Assisted Modified IPC
 
-- **Compiled location**: Section IV, Eq. (31) lines 3–4 (`Physical_context.tex:407–412`, `arXiv:2102.07732v1`).
+- **Compiled location**: Section IV, Eq. (31) lines 3–4 (`Physical_context.tex:407–412`, `arXiv:2102.07732v3`).
 - **Source statement**: Expands $\mathfrak{I}^{mem}(\mathbb{C}) = S(\rho_{AM}) - S(\rho_{A'M}) - \sum_x S(\rho^x_{AM}) + \sum_x S(\rho^x_{A'M}) = S(\rho_{AM}) - S(\rho_{A'M}) + \sum_x S(\rho^x_{A'})$.
 - **Discrepancy**: For $\rho_{CAM} = \sum_x p_x \ket{x}\bra{x} \otimes \rho^x_{AM}$, block-diagonal entropy yields $S(\rho_{CAM}) = H(p) + \sum_x p_x S(\rho^x_{AM})$, so the conditional entropy terms must be weighted by the outcome probabilities $p_x$. Omitting $p_x$ leaves an unweighted sum that differs from `modifiedIPCMemory`.
 - **Formal counterexamples (`MemoryContext.lean`)**: `Papers.arxiv_2102_07732.exists_unweighted_memory_condState_ne` (Eq. (31), line 3) and `Papers.arxiv_2102_07732.exists_unweighted_memory_incompatibility_ne` (Eq. (31), line 4). On $\sigma_{in,M} = (\tfrac{1}{2}\Id_2) \otimes (\tfrac{1}{2}\Id_2)$ with $X = S_z$ and $Y = S_x$, the unweighted expressions equal $2\ln 2$ while `modifiedIPCMemory` equals $\ln 2$.
@@ -57,7 +59,7 @@ All notes below concern compiled statements in `Physical_context.tex` of `arXiv:
 
 ### 3. Post-$S_z$ Marginal $\sigma_A$ in Example 2
 
-- **Compiled location**: Section IV, Example 2 (`Physical_context.tex:431–432`, `arXiv:2102.07732v1`).
+- **Compiled location**: Section IV, Example 2 (`Physical_context.tex:431–432`, `arXiv:2102.07732v3`).
 - **Source statement**: After setting $\sigma_{in,M} = p\ket{\psi_{in,M}}\bra{\psi_{in,M}} + \frac{1-p}{4}\Id_4$, $p'_i = \tr[(\ket{i}\bra{i} \otimes \Id)\sigma_{in,M}]$, and $\sigma^i_{AM} = \ket{i}\bra{i} \otimes [p\ket{\phi'_i}\bra{\phi'_i} + \frac{1-p}{2p'_i}\frac{\Id}{2}]$, the text states $\sigma_A = \tr_M \sigma_{AM} = p\sum_i p'_i \ket{i}\bra{i} + (1 - p)\frac{\Id}{2}$.
 - **Discrepancy**: In `Physical_context.tex:431`, the intermediate formula for $\sigma^i_{AM}$ omits the factor $p_i / p'_i$ on the first term $p\ket{\phi'_i}\bra{\phi'_i}$ (so $\tr(\sigma^i_{AM}) = p + \frac{1-p}{2p'_i} \neq 1$ unless $p'_i = 1/2$), and this propagates into line 432's $\sigma_A$. Because the $(1-p)/2$ mixing weight is already incorporated into $p'_i$, tracing out $M$ from $\sigma_{AM} = \sum_i p'_i \sigma^i_{AM}$ yields $\sigma_A = \sum_i p'_i \ket{i}\bra{i}$ directly; applying $p(\cdot) + (1-p)\frac{\Id}{2}$ a second time changes the diagonal entries.
 - **Formal counterexample (`MemoryExample.lean`)**: `Papers.arxiv_2102_07732.exists_example2_sigmaA_discrepancy`. For $U_A = U_M = \Id_2$, $p = 1/2$, $\alpha' = 1$, $\beta' = 0$, the true $(0,0)$ entry of $\tr_M[\sigma_{AM}]$ is $3/4$, whereas the source formula evaluates to $5/8$.
@@ -65,7 +67,7 @@ All notes below concern compiled statements in `Physical_context.tex` of `arXiv:
 
 ### 4. Figure 1 Normalization Caption and Analytic Endpoint Values
 
-- **Compiled location**: Section IV, Figure 1 caption (`Physical_context.tex:444–447`, `arXiv:2102.07732v1`).
+- **Compiled location**: Section IV, Figure 1 caption (`Physical_context.tex:444–447`, `arXiv:2102.07732v3`).
 - **Source statement**: *"All quantities are normalized i.e., all of them have been divided by their maximum values."*
 - **Note**: The external figure file `Plot.pdf` is not bundled with this repository, so Lean does not verify the rendered graphic itself. Formally, the unnormalized analytic curves on $[1/2, 1]$ (with entropies measured in bits, i.e., divided by $\ln 2$) do not attain $1$ at their $p = 1$ maxima: initial mutual information exceeds $1$ while concurrence and leakage difference both remain strictly below $1$.
 - **Formal verification (`MemoryExample.lean`)**: `Papers.arxiv_2102_07732.plot_not_normalized` formally verifies only these unnormalized analytic endpoint values at $p = 1$ in bits: `example2InitMutualInfoClosed 1 / Real.log 2 > 1` ($2 H_2(1/4) \approx 1.6226$), `example2ConcurrenceClosed 1 < 1` ($\sqrt{3}/2 \approx 0.8660$), and `example2LeakageDiffClosed 1 / Real.log 2 < 1` ($H_2(1/4) \approx 0.8113$).
@@ -73,7 +75,7 @@ All notes below concern compiled statements in `Physical_context.tex` of `arXiv:
 
 ### 5. Non-Single-Valuedness in Concurrence and General Form of Conjecture 1
 
-- **Compiled location**: Section IV, Example 2 discussion (`Physical_context.tex:448`) and Conjecture 1 (`Physical_context.tex:451–453`, `arXiv:2102.07732v1`).
+- **Compiled location**: Section IV, Example 2 discussion (`Physical_context.tex:448`) and Conjecture 1 (`Physical_context.tex:451–453`, `arXiv:2102.07732v3`).
 - **Source statements**:
   1. Example 2 states *"the information leakage difference is a monotonically increasing function of both concurrence and mutual information in the state $\sigma_{in,M}$."*
   2. Conjecture 1 states *"With increment of correlation between the memory and the input state, information leakage monotonically decreases."*

@@ -15,11 +15,11 @@ public import Papers.arxiv_2101_01247.Defs
 import PaperLib.NumericalAnalysis.LinearAlgebra.Householder
 
 /-!
-# Background Exact Factorizations, Block Golub–Kahan, and Deflated QR (`arXiv:2101.01247v1`)
+# Background Exact Factorizations, Block Golub–Kahan, and Deflated QR (`arXiv:2101.01247v2`)
 
 Exact-arithmetic results and constructive `deflQR` theory corresponding to Sections 1–3 of Eric
 Hallman, *A Block Bidiagonalization Method for Fixed-Accuracy Low-Rank Matrix Approximation*
-(`arXiv:2101.01247v1`):
+(`arXiv:2101.01247v2`):
 
 1. **Exact QB and `randQB_EI` error tracking (`sec:background`, Algorithm 2.1 `randqb_ei`)**:
    - `IsExactQB.frobenius_norm_sq_sub_eq`: `‖A - Q * B‖_F^2 = ‖A‖_F^2 - ‖B‖_F^2` (Eq. (2.1)).
@@ -45,7 +45,7 @@ Hallman, *A Block Bidiagonalization Method for Fixed-Accuracy Low-Rank Matrix Ap
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2101.01247v1`):
+- `main.tex` (`arXiv:2101.01247v2`):
   - Section 2.1 (Eq. (2.1), Algorithm 2.1 `randqb_ei`, lines 142–175): `IsExactQB`,
     `IsExactRandQBEI`.
   - Section 2.2 (lines 196–199 Krylov displays, Eqs. (2.4)–(2.6) `eqn:gkrelations` /

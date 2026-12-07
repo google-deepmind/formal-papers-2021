@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2101.12580v1` (*On the Baire class of $n$-Dimensional Boundary Functions*)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Title**: *On the Baire class of n-Dimensional Boundary Functions*
 - **Author**: Connor Paul Wilson
 - **arXiv**: [`arXiv:2101.12580v1`](https://arxiv.org/abs/2101.12580) (`math.FA`, submitted 2021-01-26)

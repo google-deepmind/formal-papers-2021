@@ -11,11 +11,10 @@ module
    original authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2109_10215.PhaseEstimation
+
+public import Papers.arxiv_2109_10215.PeriodFinding
 import CslibFrontier.Probability.PMF.Event
-import Mathlib.Algebra.Field.GeomSum
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Data.Nat.Totient
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -23,19 +22,15 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Applications to Period-Finding and Amplitude Estimation, plus Non-Vacuity Witnesses
+# Amplitude Estimation and Non-Vacuity Witnesses
 
-This module formalizes Section 4 of Noah Linden and Ronald de Wolf, *Average-Case Verification of
+This module formalizes Section 4.2 of Noah Linden and Ronald de Wolf, *Average-Case Verification of
 the Quantum Fourier Transform Enables Worst-Case Phase Estimation* (`arXiv:2109.10215`), together
-with concrete non-degenerate joint-hypothesis witnesses for the main theorems.
+with concrete non-degenerate joint-hypothesis witnesses for the main theorems (while re-exporting
+Section 4.1 period-finding from `Papers.arxiv_2109_10215.PeriodFinding`).
 
 ## Main definitions
 
-* `Papers.arxiv_2109_10215.shiftUnitary`: the `+1 mod 2^n` unitary `U |x⟩ = |x + 1 mod N⟩`
-  (`main.tex:428`).
-* `Papers.arxiv_2109_10215.invQftBasis`: the eigenbasis `F_N⁻¹ |j⟩` of `shiftUnitary`.
-* `Papers.arxiv_2109_10215.periodicCount`, `periodicState`: the periodic state
-  `|π_s⟩ = p^{-1/2} ∑_{z=0}^{p-1} |s + z r⟩` (`main.tex:420`).
 * `Papers.arxiv_2109_10215.reflectKet`, `pauliZOnSecond`, `groverUnitary`: the Brassard et al.
   amplitude-estimation iterate `U = A R_0 A⁻¹ (I ⊗ Z)` (`main.tex:472`).
 * `Papers.arxiv_2109_10215.angleEstimate`: folding a phase estimate `k / 2^n ∈ [0, 1)` to
@@ -45,13 +40,6 @@ with concrete non-degenerate joint-hypothesis witnesses for the main theorems.
 
 ## Main results
 
-* `shiftUnitary_invQftBasis`: `U (F_N⁻¹ |j⟩) = ω_N^j (F_N⁻¹ |j⟩)` (`main.tex:430`).
-* `qft_periodicState_apply`: exact Fourier expansion of `|π_s⟩` (`main.tex:435-438`).
-* `norm_sq_qft_periodicState_of_dvd`, `norm_sq_qft_periodicState_ge`: squared amplitudes in the
-  exact (`r ∣ 2^n`) and general cases (`main.tex:441-450`).
-* `periodFinding_imperfectQFT_reduction`, `periodFinding_dvd_imperfectQFT`: period-finding
-  success-probability preservation by factor `1 - η` under an average-case-correct inverse QFT
-  (`main.tex:457-459`).
 * `groverUnitary_eigenvector_pos`, `groverUnitary_eigenvector_neg`,
   `amplitudeInit_eq_sum_eigenvectors`: spectral decomposition of `U = A R_0 A⁻¹ (I ⊗ Z)` in the
   2D invariant subspace (`main.tex:475-486`).
@@ -67,537 +55,6 @@ namespace Papers.arxiv_2109_10215
 
 open Matrix Finset Cslib.Quantum Cslib.Probability.PMF
 open scoped MatrixOrder ComplexOrder Real
-
-/-! ### Section 4.1: Period-finding -/
-
-section PeriodFinding
-
-/-- The `+1 mod 2^n` shift unitary `U |x⟩ = |x + 1 mod 2^n⟩` (`main.tex:428`). -/
-noncomputable def shiftUnitary (n : ℕ) : unitaryGroup (ZMod (2 ^ n)) ℂ :=
-  let σ : Equiv.Perm (ZMod (2 ^ n)) := Equiv.addRight (1 : ZMod (2 ^ n))
-  ⟨σ⁻¹.permMatrix ℂ, by
-    rw [mem_unitaryGroup_iff, star_eq_conjTranspose, conjTranspose_permMatrix, ← permMatrix_mul,
-      inv_mul_cancel, permMatrix_one]⟩
-
-/-- Action of `shiftUnitary n` on computational basis states: `U |x⟩ = |x + 1⟩`. -/
-theorem unitaryEquiv_shiftUnitary_ket (n : ℕ) (x : ZMod (2 ^ n)) :
-    unitaryEquiv (shiftUnitary n) (ket x) = ket (x + 1) := by
-  ext y
-  rw [unitaryEquiv_apply, shiftUnitary, permMatrix_mulVec]
-  simp only [Function.comp_apply, ket_apply, Equiv.Perm.inv_eq_iff_eq, Equiv.coe_addRight]
-
-/-- Action of `shiftUnitary n` on an arbitrary state vector: `(U ψ)_y = ψ_{y - 1}`. -/
-theorem unitaryEquiv_shiftUnitary_apply (n : ℕ) (ψ : EuclideanSpace ℂ (ZMod (2 ^ n)))
-    (y : ZMod (2 ^ n)) :
-    (unitaryEquiv (shiftUnitary n) ψ).ofLp y = ψ.ofLp (y - 1) := by
-  rw [unitaryEquiv_apply, shiftUnitary, permMatrix_mulVec]
-  simp [Function.comp_apply, sub_eq_add_neg]
-
-/-- The inverse-Fourier basis states `F_N⁻¹ |j⟩`, forming the eigenbasis of `shiftUnitary n`. -/
-noncomputable def invQftBasis (n : ℕ) (j : ZMod (2 ^ n)) : EuclideanSpace ℂ (ZMod (2 ^ n)) :=
-  unitaryEquiv (qft (2 ^ n))⁻¹ (ket j)
-
-/-- Explicit amplitudes of `F_N⁻¹ |j⟩`: `(F_N⁻¹ |j⟩)_x = exp(-2πi x j / 2^n) / √(2^n)`. -/
-theorem invQftBasis_apply (n : ℕ) (j x : ZMod (2 ^ n)) :
-    (invQftBasis n j).ofLp x =
-      Complex.exp (-(2 * π * Complex.I * x.val * j.val / (2 ^ n : ℕ))) / Real.sqrt (2 ^ n : ℕ) := by
-  rw [invQftBasis, unitaryEquiv_apply, mulVec, dotProduct, Finset.sum_eq_single j]
-  · simp only [ket_apply, ↓reduceIte, mul_one]
-    have hinv : (((qft (2 ^ n))⁻¹ : unitaryGroup (ZMod (2 ^ n)) ℂ) : Matrix _ _ ℂ) x j =
-        star ((qft (2 ^ n) : Matrix (ZMod (2 ^ n)) (ZMod (2 ^ n)) ℂ) j x) := rfl
-    rw [hinv, qft_apply_eq_exp, Complex.star_def, map_div₀, Complex.conj_ofReal, ← Complex.exp_conj]
-    congr 2
-    simp only [map_div₀, map_mul, map_ofNat, Complex.conj_ofReal, Complex.conj_I, map_natCast]
-    ring
-  · intro y _ hyj
-    simp [ket_apply, hyj]
-  · intro h
-    exact absurd (Finset.mem_univ j) h
-
-/-- The states `{F_N⁻¹ |j⟩}` form an orthonormal basis. -/
-theorem orthonormal_invQftBasis (n : ℕ) : Orthonormal ℂ (invQftBasis n) := by
-  have hket : Orthonormal ℂ (fun j : ZMod (2 ^ n) ↦ ket j) := by
-    rw [orthonormal_iff_ite]
-    intro a b
-    simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, ket_apply, eq_comm]
-  rw [orthonormal_iff_ite]
-  intro a b
-  rw [invQftBasis, invQftBasis, LinearIsometryEquiv.inner_map_map]
-  exact orthonormal_iff_ite.mp hket a b
-
-/-- **Eigenstates of the shift operator (`main.tex:430`)**:
-`shiftUnitary n (F_N⁻¹ |j⟩) = exp(2πi j / 2^n) • (F_N⁻¹ |j⟩)`. -/
-theorem shiftUnitary_invQftBasis (n : ℕ) (j : ZMod (2 ^ n)) :
-    unitaryEquiv (shiftUnitary n) (invQftBasis n j) =
-      Complex.exp (2 * π * Complex.I * ((j.val : ℝ) / (2 ^ n : ℕ))) • invQftBasis n j := by
-  ext x
-  rw [unitaryEquiv_shiftUnitary_apply, WithLp.ofLp_smul, Pi.smul_apply, smul_eq_mul,
-    invQftBasis_apply, invQftBasis_apply, mul_div_assoc', ← Complex.exp_add]
-  congr 1
-  rw [Complex.exp_eq_exp_iff_exists_int]
-  have hdvd : ((2 ^ n : ℕ) : ℤ) ∣ ((x - 1).val : ℤ) - ((x.val : ℤ) - 1) := by
-    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
-    push_cast
-    simp
-  obtain ⟨q, hq⟩ := hdvd
-  refine ⟨-(q * (j.val : ℤ)), ?_⟩
-  have hqC : (((x - 1).val : ℂ)) = (x.val : ℂ) - 1 + ((2 ^ n : ℕ) : ℂ) * (q : ℂ) := by
-    have : (((x - 1).val : ℤ) : ℂ) = ((x.val : ℤ) - 1 + ((2 ^ n : ℕ) : ℤ) * q : ℂ) := by
-      exact_mod_cast (show ((x - 1).val : ℤ) = (x.val : ℤ) - 1 + ((2 ^ n : ℕ) : ℤ) * q by omega)
-    simpa using this
-  have hNne : ((2 ^ n : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr ((Nat.two_pow_pos n).ne')
-  rw [hqC]
-  push_cast
-  field_simp [hNne]
-  ring
-
-/-- Number `p = |{z : 0 ≤ s + z r < 2^n}|` of computational basis states in `|π_s⟩`
-(`main.tex:422`). -/
-def periodicCount (n r s : ℕ) : ℕ :=
-  (2 ^ n - 1 - s) / r + 1
-
-/-- `periodicCount n r s ≥ 1`. -/
-theorem periodicCount_pos (n r s : ℕ) : 0 < periodicCount n r s :=
-  Nat.succ_pos _
-
-/-- For `0 < r` and `s < 2^n`, `z < periodicCount n r s ↔ s + z * r < 2^n`. -/
-theorem lt_periodicCount_iff {n r s z : ℕ} (hr : 0 < r) (hs : s < 2 ^ n) :
-    z < periodicCount n r s ↔ s + z * r < 2 ^ n := by
-  unfold periodicCount
-  rw [Nat.lt_succ_iff, Nat.le_div_iff_mul_le hr]
-  omega
-
-/-- When `r ∣ 2^n` and `s < r`, `periodicCount n r s = 2^n / r`. -/
-theorem periodicCount_of_dvd {n r s : ℕ} (hdvd : r ∣ 2 ^ n) (hs : s < r) :
-    periodicCount n r s = 2 ^ n / r := by
-  have hr : 0 < r := Nat.pos_of_ne_zero (by omega)
-  obtain ⟨q, hq⟩ := hdvd
-  have hqpos : 0 < q := by
-    by_contra h0
-    have : q = 0 := by omega
-    subst this
-    have := (Nat.two_pow_pos n).ne'
-    omega
-  unfold periodicCount
-  have hsub : 2 ^ n - 1 - s = r * (q - 1) + (r - 1 - s) := by
-    have h2 : r * q = r * (q - 1) + r := by
-      cases q with
-      | zero => omega
-      | succ m => simp [Nat.mul_succ]
-    omega
-  have hrem : r - 1 - s < r := by omega
-  rw [hsub, Nat.mul_add_div hr, Nat.div_eq_of_lt hrem, add_zero, hq, Nat.mul_div_cancel_left q hr]
-  omega
-
-/-- The periodic state `|π_s⟩ = p^{-1/2} ∑_{z=0}^{p-1} |s + z r⟩` (`main.tex:420`). -/
-noncomputable def periodicState (n r s : ℕ) : EuclideanSpace ℂ (ZMod (2 ^ n)) :=
-  ((Real.sqrt (periodicCount n r s))⁻¹ : ℂ) •
-    ∑ z ∈ Finset.range (periodicCount n r s), ket ((s + z * r : ℕ) : ZMod (2 ^ n))
-
-/-- The periodic state `|π_s⟩` is normalized whenever `0 < r` and `s < 2^n`. -/
-theorem norm_periodicState (n r s : ℕ) (hr : 0 < r) (hs : s < 2 ^ n) :
-    ‖periodicState n r s‖ = 1 := by
-  have hinj : ∀ z₁ ∈ Finset.range (periodicCount n r s),
-      ∀ z₂ ∈ Finset.range (periodicCount n r s),
-        ((s + z₁ * r : ℕ) : ZMod (2 ^ n)) = ((s + z₂ * r : ℕ) : ZMod (2 ^ n)) → z₁ = z₂ := by
-    intro z₁ hz₁ z₂ hz₂ heq
-    have h1 : s + z₁ * r < 2 ^ n := (lt_periodicCount_iff hr hs).mp (Finset.mem_range.mp hz₁)
-    have h2 : s + z₂ * r < 2 ^ n := (lt_periodicCount_iff hr hs).mp (Finset.mem_range.mp hz₂)
-    have hval := congrArg ZMod.val heq
-    rw [ZMod.val_natCast, ZMod.val_natCast, Nat.mod_eq_of_lt h1, Nat.mod_eq_of_lt h2] at hval
-    exact mul_right_cancel₀ hr.ne' (Nat.add_left_cancel hval)
-  have hsum_norm :
-      ‖∑ z ∈ Finset.range (periodicCount n r s),
-          ket ((s + z * r : ℕ) : ZMod (2 ^ n))‖ ^ 2 = (periodicCount n r s : ℝ) := by
-    rw [← @inner_self_eq_norm_sq ℂ, inner_sum]
-    have hterm : ∀ z₁ ∈ Finset.range (periodicCount n r s),
-        inner ℂ (∑ z₂ ∈ Finset.range (periodicCount n r s),
-            ket ((s + z₂ * r : ℕ) : ZMod (2 ^ n)))
-          (ket ((s + z₁ * r : ℕ) : ZMod (2 ^ n))) = (1 : ℂ) := by
-      intro z₁ hz₁
-      rw [sum_inner, Finset.sum_eq_single z₁]
-      · simp
-      · intro z₂ hz₂ hne
-        have hkne : ((s + z₂ * r : ℕ) : ZMod (2 ^ n)) ≠ ((s + z₁ * r : ℕ) : ZMod (2 ^ n)) :=
-          fun h ↦ hne (hinj z₂ hz₂ z₁ hz₁ h)
-        rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
-        refine Finset.sum_eq_zero fun x _ ↦ ?_
-        simp only [Pi.star_apply, ket_apply]
-        split_ifs with h1 h2
-        · exact absurd (h2.symm.trans h1) hkne
-        · simp
-        · simp
-        · simp
-      · intro h
-        exact absurd hz₁ h
-    rw [Finset.sum_congr rfl hterm, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
-    simp
-  refine (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp ?_
-  rw [periodicState, norm_smul, mul_pow, norm_inv, Complex.norm_real, Real.norm_eq_abs,
-    abs_of_nonneg (Real.sqrt_nonneg _), inv_pow, Real.sq_sqrt (Nat.cast_nonneg _), hsum_norm]
-  exact inv_mul_cancel₀ (Nat.cast_ne_zero.mpr (periodicCount_pos n r s).ne')
-
-/-- Expansion of `|π_s⟩` in the eigenbasis `F_N⁻¹ |j⟩` of `shiftUnitary n` (`main.tex:433-438`). -/
-theorem periodicState_eq_sum_invQftBasis (n r s : ℕ) :
-    periodicState n r s =
-      ∑ j : ZMod (2 ^ n),
-        (unitaryEquiv (qft (2 ^ n)) (periodicState n r s)).ofLp j • invQftBasis n j := by
-  let v := unitaryEquiv (qft (2 ^ n)) (periodicState n r s)
-  have hinv : unitaryEquiv (qft (2 ^ n))⁻¹ v = periodicState n r s :=
-    invQft_qft_apply n (periodicState n r s)
-  conv_lhs => rw [← hinv, ← sum_smul_ket v, map_sum]
-  exact Finset.sum_congr rfl fun j _ ↦ by rw [map_smul, invQftBasis]
-
-/-- **Exact QFT amplitude of `|π_s⟩` (`main.tex:438`)**:
-`(F_N |π_s⟩)_j = (ω_N^{j s} / √(p N)) ∑_{z=0}^{p-1} ω_N^{j z r}`. -/
-theorem qft_periodicState_apply (n r s : ℕ) (hr : 0 < r) (hs : s < 2 ^ n) (j : ZMod (2 ^ n)) :
-    (unitaryEquiv (qft (2 ^ n)) (periodicState n r s)).ofLp j =
-      Complex.exp (2 * π * Complex.I * j.val * s / (2 ^ n : ℕ)) /
-          (Real.sqrt (periodicCount n r s) * Real.sqrt (2 ^ n : ℕ)) *
-        ∑ z ∈ Finset.range (periodicCount n r s),
-          Complex.exp (2 * π * Complex.I * j.val * z * r / (2 ^ n : ℕ)) := by
-  rw [periodicState, map_smul, map_sum, WithLp.ofLp_smul, Pi.smul_apply, smul_eq_mul,
-    WithLp.ofLp_sum, Finset.sum_apply]
-  have hterm : ∀ z ∈ Finset.range (periodicCount n r s),
-      (unitaryEquiv (qft (2 ^ n)) (ket ((s + z * r : ℕ) : ZMod (2 ^ n)))).ofLp j =
-        Complex.exp (2 * π * Complex.I * j.val * s / (2 ^ n : ℕ)) *
-          Complex.exp (2 * π * Complex.I * j.val * z * r / (2 ^ n : ℕ)) /
-            Real.sqrt (2 ^ n : ℕ) := by
-    intro z hz
-    have hlt : s + z * r < 2 ^ n := (lt_periodicCount_iff hr hs).mp (Finset.mem_range.mp hz)
-    have hfb : unitaryEquiv (qft (2 ^ n)) (ket ((s + z * r : ℕ) : ZMod (2 ^ n))) =
-        fourierBasis n ((s + z * r : ℕ) : ZMod (2 ^ n)) := by
-      ext y
-      rw [unitaryEquiv_apply, mulVec, dotProduct,
-        Finset.sum_eq_single ((s + z * r : ℕ) : ZMod (2 ^ n))]
-      · simp only [ket_apply, ↓reduceIte, mul_one, qft_apply_eq_exp, fourierBasis_apply]
-      · intro a _ ha
-        simp only [ket_apply, ha, ↓reduceIte, mul_zero]
-      · intro h
-        exact absurd (Finset.mem_univ _) h
-    rw [hfb, fourierBasis_apply, ZMod.val_natCast, Nat.mod_eq_of_lt hlt, ← Complex.exp_add]
-    congr 2
-    push_cast
-    ring
-  rw [Finset.sum_congr rfl hterm, ← Finset.sum_div, ← Finset.mul_sum]
-  ring
-
-/-- **Exact period-dividing case (`main.tex:441`)**: if `r ∣ 2^n` and `s < r`, then
-`|(F_N |π_s⟩)_j|² = 1 / r` when `2^n / r ∣ j.val` and `0` otherwise. -/
-theorem norm_sq_qft_periodicState_of_dvd (n r s : ℕ) (hdvd : r ∣ 2 ^ n) (hs : s < r)
-    (j : ZMod (2 ^ n)) :
-    ‖(unitaryEquiv (qft (2 ^ n)) (periodicState n r s)).ofLp j‖ ^ 2 =
-      if 2 ^ n / r ∣ j.val then (r : ℝ)⁻¹ else 0 := by
-  have hr : 0 < r := Nat.pos_of_ne_zero (by omega)
-  have hNpos : (0 : ℝ) < ((2 ^ n : ℕ) : ℝ) :=
-    Nat.cast_pos.mpr (Nat.two_pow_pos n)
-  have hsN : s < 2 ^ n :=
-    lt_of_lt_of_le hs (Nat.le_of_dvd (Nat.two_pow_pos n) hdvd)
-  have hp : periodicCount n r s = 2 ^ n / r := periodicCount_of_dvd hdvd hs
-  rw [qft_periodicState_apply n r s hr hsN j, hp]
-  let p : ℕ := 2 ^ n / r
-  have hp_mul : p * r = 2 ^ n := Nat.div_mul_cancel hdvd
-  have hp_pos : 0 < p :=
-    Nat.div_pos (Nat.le_of_dvd (Nat.two_pow_pos n) hdvd) hr
-  let ζ : ℂ := Complex.exp (2 * π * Complex.I * j.val * r / (2 ^ n : ℕ))
-  have hsum_eq :
-      (∑ z ∈ Finset.range p, Complex.exp (2 * π * Complex.I * j.val * z * r / (2 ^ n : ℕ))) =
-        ∑ z ∈ Finset.range p, ζ ^ z := by
-    refine Finset.sum_congr rfl fun z _ ↦ ?_
-    dsimp only [ζ]
-    rw [← Complex.exp_nat_mul]
-    congr 1
-    ring
-  rw [hsum_eq]
-  have hζ_iff : ζ = 1 ↔ p ∣ j.val := by
-    constructor
-    · intro h1
-      rw [show (1 : ℂ) = Complex.exp 0 from Complex.exp_zero.symm,
-        Complex.exp_eq_exp_iff_exists_int] at h1
-      obtain ⟨q, hq⟩ := h1
-      have h2piI : (2 : ℂ) * π * Complex.I ≠ 0 := by simp [Real.pi_ne_zero, Complex.I_ne_zero]
-      have hNne : ((2 ^ n : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr ((Nat.two_pow_pos n).ne')
-      have hq' : ((j.val * r : ℕ) : ℂ) = ((2 ^ n : ℕ) : ℂ) * (q : ℂ) := by
-        apply mul_left_cancel₀ h2piI
-        have hNne2 : (2 : ℂ) ^ n ≠ 0 := by positivity
-        have hq2 :
-            2 * ↑π * Complex.I * ↑j.val * ↑r / (2 : ℂ) ^ n =
-              (q : ℂ) * (2 * ↑π * Complex.I) := by
-          simpa using hq
-        have hq3 := (div_eq_iff hNne2).mp hq2
-        push_cast
-        linear_combination hq3
-      have hqZ : ((j.val * r : ℕ) : ℤ) = ((2 ^ n : ℕ) : ℤ) * q := by exact_mod_cast hq'
-      have hq0 : (0 : ℤ) ≤ q := by
-        have hpos : (0 : ℤ) < ((2 ^ n : ℕ) : ℤ) := by
-          exact_mod_cast Nat.two_pow_pos n
-        nlinarith
-      refine ⟨q.toNat, ?_⟩
-      have hqN : j.val * r = p * r * q.toNat := by
-        have h1 : ((j.val * r : ℕ) : ℤ) = ((p * r * q.toNat : ℕ) : ℤ) := by
-          rw [hqZ, hp_mul]
-          push_cast
-          rw [Int.toNat_of_nonneg hq0]
-        exact_mod_cast h1
-      have : j.val * r = p * q.toNat * r := by linarith
-      exact mul_right_cancel₀ hr.ne' this
-    · rintro ⟨q, hq⟩
-      dsimp only [ζ]
-      rw [show (1 : ℂ) = Complex.exp 0 from Complex.exp_zero.symm,
-        Complex.exp_eq_exp_iff_exists_int]
-      refine ⟨(q : ℤ), ?_⟩
-      have hNne : ((2 ^ n : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr ((Nat.two_pow_pos n).ne')
-      have hcast : ((j.val : ℂ) * (r : ℂ)) = ((2 ^ n : ℕ) : ℂ) * (q : ℂ) := by
-        have : j.val * r = 2 ^ n * q := by
-          calc j.val * r = p * q * r := by rw [hq]
-            _ = p * r * q := by ring
-            _ = 2 ^ n * q := by rw [hp_mul]
-        exact_mod_cast this
-      field_simp [hNne]
-      push_cast at hcast ⊢
-      linear_combination 2 * ↑π * Complex.I * hcast
-  split_ifs with hdiv
-  · have hζ1 : ζ = 1 := hζ_iff.mpr hdiv
-    rw [hζ1]
-    simp only [one_pow, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one, norm_mul,
-      norm_div, Complex.norm_natCast]
-    have hexp : ‖Complex.exp (2 * π * Complex.I * j.val * s / (2 ^ n : ℕ))‖ = 1 := by
-      have harg :
-          2 * π * Complex.I * (j.val : ℂ) * (s : ℂ) / ((2 ^ n : ℕ) : ℂ) =
-            ((2 * π * (j.val : ℝ) * (s : ℝ) / ((2 ^ n : ℕ) : ℝ) : ℝ) : ℂ) * Complex.I := by
-        push_cast; ring
-      rw [harg, Complex.norm_exp_ofReal_mul_I]
-    rw [hexp, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs,
-      abs_of_nonneg (Real.sqrt_nonneg _), abs_of_nonneg (Real.sqrt_nonneg _), mul_pow, div_pow,
-      mul_pow, one_pow, Real.sq_sqrt (Nat.cast_nonneg _), Real.sq_sqrt (Nat.cast_nonneg _)]
-    have hpR : (p : ℝ) * (r : ℝ) = ((2 ^ n : ℕ) : ℝ) := by exact_mod_cast hp_mul
-    have hpne : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hp_pos.ne'
-    have hrne : (r : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hr.ne'
-    field_simp [hpne, hrne, hNpos.ne']
-    change (p : ℝ) ^ 2 * (r : ℝ) = (p : ℝ) * ((2 ^ n : ℕ) : ℝ)
-    nlinarith [hpR]
-  · have hζne : ζ ≠ 1 := fun h ↦ hdiv (hζ_iff.mp h)
-    have hζp : ζ ^ p = 1 := by
-      dsimp only [ζ]
-      rw [← Complex.exp_nat_mul, show (1 : ℂ) = Complex.exp 0 from Complex.exp_zero.symm,
-        Complex.exp_eq_exp_iff_exists_int]
-      refine ⟨(j.val : ℤ), ?_⟩
-      have hNne : ((2 ^ n : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr ((Nat.two_pow_pos n).ne')
-      have hpC : (p : ℂ) * (r : ℂ) = ((2 ^ n : ℕ) : ℂ) := by exact_mod_cast hp_mul
-      field_simp [hNne]
-      push_cast at hpC ⊢
-      linear_combination 2 * ↑π * Complex.I * (j.val : ℂ) * hpC
-    rw [geom_sum_eq hζne, hζp, sub_self, zero_div, mul_zero, norm_zero, zero_pow two_ne_zero]
-
-/-- **General amplitude lower bound (`main.tex:445-450`)**: if `j = c N / r + δ` with `δ ≠ 0` and
-`p |δ| r ≤ N / 2`, then `|(F_N |π_s⟩)_j|² ≥ 4 p / (π² N)`. -/
-theorem norm_sq_qft_periodicState_ge (n r s c : ℕ) (hr : 0 < r) (hs : s < 2 ^ n)
-    (j : ZMod (2 ^ n)) {δ : ℝ} (hδ_eq : (j.val : ℝ) = (c : ℝ) * (2 ^ n : ℕ) / (r : ℝ) + δ)
-    (hδ_ne : δ ≠ 0)
-    (hsmall : (periodicCount n r s : ℝ) * |δ| * (r : ℝ) ≤ ((2 ^ n : ℕ) : ℝ) / 2) :
-    4 * (periodicCount n r s : ℝ) / (π ^ 2 * ((2 ^ n : ℕ) : ℝ)) ≤
-      ‖(unitaryEquiv (qft (2 ^ n)) (periodicState n r s)).ofLp j‖ ^ 2 := by
-  let p : ℕ := periodicCount n r s
-  have hp_pos : (0 : ℝ) < (p : ℝ) := Nat.cast_pos.mpr (periodicCount_pos n r s)
-  have hNpos : (0 : ℝ) < ((2 ^ n : ℕ) : ℝ) :=
-    Nat.cast_pos.mpr (Nat.two_pow_pos n)
-  have hrpos : (0 : ℝ) < (r : ℝ) := Nat.cast_pos.mpr hr
-  have hδ_pos : 0 < |δ| := abs_pos.mpr hδ_ne
-  have hsmall_one : |δ| * (r : ℝ) ≤ ((2 ^ n : ℕ) : ℝ) / 2 := by
-    have hp1 : (1 : ℝ) ≤ (p : ℝ) := by exact_mod_cast periodicCount_pos n r s
-    nlinarith
-  rw [qft_periodicState_apply n r s hr hs j]
-  let ζ : ℂ := Complex.exp (2 * π * Complex.I * (δ * (r : ℝ) / (2 ^ n : ℕ)))
-  have hexp_eq :
-      Complex.exp (2 * π * Complex.I * j.val * r / (2 ^ n : ℕ)) = ζ := by
-    dsimp only [ζ]
-    rw [Complex.exp_eq_exp_iff_exists_int]
-    refine ⟨(c : ℤ), ?_⟩
-    have hNne : ((2 ^ n : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr ((Nat.two_pow_pos n).ne')
-    have hrne : (r : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hr.ne'
-    have hδC : ((j.val : ℝ) : ℂ) = (c : ℂ) * ((2 ^ n : ℕ) : ℂ) / (r : ℂ) + (δ : ℂ) := by
-      rw [hδ_eq]
-      push_cast
-      rfl
-    simp only [Complex.ofReal_natCast] at hδC
-    rw [hδC]
-    push_cast
-    field_simp [hNne, hrne]
-    ring
-  have hsum_eq :
-      (∑ z ∈ Finset.range p, Complex.exp (2 * π * Complex.I * j.val * z * r / (2 ^ n : ℕ))) =
-        ∑ z ∈ Finset.range p, ζ ^ z := by
-    refine Finset.sum_congr rfl fun z _ ↦ ?_
-    rw [← hexp_eq, ← Complex.exp_nat_mul]
-    congr 1
-    ring
-  have hζ_ne : ζ ≠ 1 := by
-    intro h1
-    rw [show (1 : ℂ) = Complex.exp 0 from Complex.exp_zero.symm,
-      Complex.exp_eq_exp_iff_exists_int] at h1
-    obtain ⟨q, hq⟩ := h1
-    have h2piI : (2 : ℂ) * π * Complex.I ≠ 0 := by simp [Real.pi_ne_zero, Complex.I_ne_zero]
-    have hq' : ((δ * (r : ℝ) / ((2 ^ n : ℕ) : ℝ) : ℝ) : ℂ) = (q : ℂ) := by
-      apply mul_left_cancel₀ h2piI
-      push_cast at hq ⊢
-      linear_combination hq
-    have hqR : δ * (r : ℝ) / ((2 ^ n : ℕ) : ℝ) = (q : ℝ) := by exact_mod_cast hq'
-    have hq_abs : |(q : ℝ)| ≤ 1 / 2 := by
-      rw [← hqR, abs_div, abs_mul, abs_of_pos hrpos, abs_of_pos hNpos, div_le_iff₀ hNpos]
-      linarith
-    have hq0 : q = 0 := by
-      by_contra hne
-      have : (1 : ℝ) ≤ |(q : ℝ)| := by exact_mod_cast Int.one_le_abs hne
-      linarith
-    rw [hq0, Int.cast_zero, div_eq_zero_iff] at hqR
-    have h0 : δ * (r : ℝ) = 0 := hqR.resolve_right hNpos.ne'
-    exact hδ_ne ((mul_eq_zero.mp h0).resolve_right hrpos.ne')
-  have hζp :
-      ζ ^ p = Complex.exp (2 * π * Complex.I *
-        (((p : ℝ) * δ * (r : ℝ) / ((2 ^ n : ℕ) : ℝ) : ℝ) : ℂ)) := by
-    dsimp only [ζ]
-    rw [← Complex.exp_nat_mul]
-    congr 1
-    push_cast
-    ring
-  have hζ_cast :
-      ζ = Complex.exp (2 * π * Complex.I * ((δ * (r : ℝ) / ((2 ^ n : ℕ) : ℝ) : ℝ) : ℂ)) := by
-    dsimp only [ζ]
-    congr 1
-    push_cast
-    ring
-  rw [hsum_eq, geom_sum_eq hζ_ne, hζp, hζ_cast, norm_mul, norm_div, norm_div]
-  have hexp1 : ‖Complex.exp (2 * π * Complex.I * j.val * s / (2 ^ n : ℕ))‖ = 1 := by
-    have harg :
-        2 * π * Complex.I * (j.val : ℂ) * (s : ℂ) / ((2 ^ n : ℕ) : ℂ) =
-          ((2 * π * (j.val : ℝ) * (s : ℝ) / ((2 ^ n : ℕ) : ℝ) : ℝ) : ℂ) * Complex.I := by
-      push_cast; ring
-    rw [harg, Complex.norm_exp_ofReal_mul_I]
-  rw [hexp1, norm_mul, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs,
-    abs_of_nonneg (Real.sqrt_nonneg _), abs_of_nonneg (Real.sqrt_nonneg _),
-    norm_exp_two_pi_I_sub_one, norm_exp_two_pi_I_sub_one, mul_div_mul_left _ _ two_ne_zero,
-    mul_pow, div_pow, div_pow, mul_pow, one_pow,
-    Real.sq_sqrt (Nat.cast_nonneg _), Real.sq_sqrt (Nat.cast_nonneg _), sq_abs, sq_abs]
-  -- Apply `(2 / π) x ≤ sin x` to numerator and `|sin y| ≤ |y|` to denominator.
-  have hnum_arg0 : 0 ≤ π * ((p : ℝ) * |δ| * (r : ℝ) / ((2 ^ n : ℕ) : ℝ)) := by positivity
-  have hnum_arg_le : π * ((p : ℝ) * |δ| * (r : ℝ) / ((2 ^ n : ℕ) : ℝ)) ≤ π / 2 := by
-    rw [← mul_div_assoc, div_le_div_iff₀ hNpos (by positivity)]
-    nlinarith [Real.pi_pos]
-  have hnum_ge :
-      (2 * ((p : ℝ) * |δ| * (r : ℝ) / ((2 ^ n : ℕ) : ℝ))) ^ 2 ≤
-        Real.sin (π * ((p : ℝ) * δ * (r : ℝ) / ((2 ^ n : ℕ) : ℝ))) ^ 2 := by
-    have h1 := Real.mul_le_sin hnum_arg0 hnum_arg_le
-    have h2 : 2 / π * (π * ((p : ℝ) * |δ| * (r : ℝ) / ((2 ^ n : ℕ) : ℝ))) =
-        2 * ((p : ℝ) * |δ| * (r : ℝ) / ((2 ^ n : ℕ) : ℝ)) := by
-      field_simp [Real.pi_ne_zero]
-    have h3 :
-        Real.sin (π * ((p : ℝ) * |δ| * (r : ℝ) / ((2 ^ n : ℕ) : ℝ))) ^ 2 =
-          Real.sin (π * ((p : ℝ) * δ * (r : ℝ) / ((2 ^ n : ℕ) : ℝ))) ^ 2 := by
-      rcases le_or_gt 0 δ with hge | hlt
-      · rw [abs_of_nonneg hge]
-      · rw [abs_of_neg hlt]
-        have harg :
-            π * ((p : ℝ) * -δ * (r : ℝ) / ((2 ^ n : ℕ) : ℝ)) =
-              -(π * ((p : ℝ) * δ * (r : ℝ) / ((2 ^ n : ℕ) : ℝ))) := by ring
-        rw [harg, Real.sin_neg, neg_sq]
-    rw [← h3]
-    exact pow_le_pow_left₀ (by positivity) (by linarith) 2
-  have hden_le :
-      Real.sin (π * (δ * (r : ℝ) / ((2 ^ n : ℕ) : ℝ))) ^ 2 ≤
-        (π * (|δ| * (r : ℝ) / ((2 ^ n : ℕ) : ℝ))) ^ 2 := by
-    have h1 := Real.abs_sin_le_abs (x := π * (δ * (r : ℝ) / ((2 ^ n : ℕ) : ℝ)))
-    have hsq := pow_le_pow_left₀ (abs_nonneg _) h1 2
-    rw [sq_abs] at hsq
-    have hrhs :
-        |π * (δ * (r : ℝ) / ((2 ^ n : ℕ) : ℝ))| ^ 2 =
-          (π * (|δ| * (r : ℝ) / ((2 ^ n : ℕ) : ℝ))) ^ 2 := by
-      rw [abs_mul, abs_div, abs_mul, abs_of_pos Real.pi_pos, abs_of_pos hrpos, abs_of_pos hNpos]
-    linarith
-  have hden_pos : 0 < Real.sin (π * (δ * (r : ℝ) / ((2 ^ n : ℕ) : ℝ))) ^ 2 := by
-    have hsin_ne : Real.sin (π * (δ * (r : ℝ) / ((2 ^ n : ℕ) : ℝ))) ≠ 0 := by
-      intro hzero
-      have harg_ne : δ * (r : ℝ) / ((2 ^ n : ℕ) : ℝ) ≠ 0 := by positivity
-      have harg_lt : |π * (δ * (r : ℝ) / ((2 ^ n : ℕ) : ℝ))| < π := by
-        rw [abs_mul, abs_div, abs_mul, abs_of_pos Real.pi_pos, abs_of_pos hrpos, abs_of_pos hNpos,
-          ← mul_div_assoc, div_lt_iff₀ hNpos]
-        nlinarith [Real.pi_pos]
-      rw [Real.sin_eq_zero_iff] at hzero
-      obtain ⟨z, hz⟩ := hzero
-      have hz0 : z = 0 := by
-        by_contra hzne
-        have h1 : (1 : ℝ) ≤ |(z : ℝ)| := by exact_mod_cast Int.one_le_abs hzne
-        have : |π * (δ * (r : ℝ) / ((2 ^ n : ℕ) : ℝ))| = |(z : ℝ)| * π := by
-          rw [← hz, abs_mul, abs_of_pos Real.pi_pos]
-        nlinarith [Real.pi_pos]
-      rw [hz0, Int.cast_zero, zero_mul] at hz
-      exact harg_ne ((mul_eq_zero.mp hz.symm).resolve_left Real.pi_ne_zero)
-    exact sq_pos_of_ne_zero hsin_ne
-  have hfrac :
-      (2 * ((p : ℝ) * |δ| * (r : ℝ) / ((2 ^ n : ℕ) : ℝ))) ^ 2 /
-          (π * (|δ| * (r : ℝ) / ((2 ^ n : ℕ) : ℝ))) ^ 2 ≤
-        Real.sin (π * ((p : ℝ) * δ * (r : ℝ) / ((2 ^ n : ℕ) : ℝ))) ^ 2 /
-          Real.sin (π * (δ * (r : ℝ) / ((2 ^ n : ℕ) : ℝ))) ^ 2 :=
-    div_le_div₀ (by positivity) hnum_ge hden_pos hden_le
-  have hsimp :
-      1 / ((p : ℝ) * ((2 ^ n : ℕ) : ℝ)) *
-          ((2 * ((p : ℝ) * |δ| * (r : ℝ) / ((2 ^ n : ℕ) : ℝ))) ^ 2 /
-            (π * (|δ| * (r : ℝ) / ((2 ^ n : ℕ) : ℝ))) ^ 2) =
-        4 * (p : ℝ) / (π ^ 2 * ((2 ^ n : ℕ) : ℝ)) := by
-    have hpi : π ≠ 0 := Real.pi_ne_zero
-    field_simp [hp_pos.ne', hNpos.ne', hrpos.ne', hδ_pos.ne', hpi]
-    norm_num
-  rw [← hsimp]
-  exact mul_le_mul_of_nonneg_left hfrac (by positivity)
-
-/-- **Period-finding with an average-case-correct inverse QFT (`main.tex:457-459`)**:
-for any set `G` of good outcomes, if ideal phase estimation on `|π_s⟩` with `shiftUnitary n`
-succeeds with probability `q = ∑_{j ∈ G} |(F_N |π_s⟩)_j|²`, then randomized phase estimation
-using a channel `C` with average infidelity `≤ η` succeeds with probability at least
-`q (1 - η)`. -/
-theorem periodFinding_imperfectQFT_reduction (n r s : ℕ) (hr : 0 < r) (hs : s < 2 ^ n)
-    (C : QuantumChannel (ZMod (2 ^ n)) (ZMod (2 ^ n))) {η : ℝ} (hη : avgInfidelity n C ≤ η)
-    (G : Finset (ZMod (2 ^ n))) :
-    (∑ j ∈ G, ‖(unitaryEquiv (qft (2 ^ n)) (periodicState n r s)).ofLp j‖ ^ 2) * (1 - η) ≤
-      ((randomizedPhaseEstCircuitPMF n C (shiftUnitary n) (periodicState n r s)
-          (norm_periodicState n r s hr hs)).toOuterMeasure (G : Set (ZMod (2 ^ n)))).toReal := by
-  have hexp := periodicState_eq_sum_invQftBasis n r s
-  have hsup := bound_nbits_superposition n C hη (shiftUnitary n) (invQftBasis n)
-    (orthonormal_invQftBasis n) (fun j ↦ (unitaryEquiv (qft (2 ^ n)) (periodicState n r s)).ofLp j)
-    (shiftUnitary_invQftBasis n) (by rw [← hexp]; exact norm_periodicState n r s hr hs) G
-  simpa only [← hexp] using hsup
-
-/-- **Exact period-finding (`r ∣ 2^n`) with an average-case-correct inverse QFT**:
-randomized phase estimation on `|π_s⟩` with `C` (average infidelity `≤ η`) outputs a multiple of
-`2^n / r` with probability at least `1 - η`. -/
-theorem periodFinding_dvd_imperfectQFT (n r s : ℕ) (hdvd : r ∣ 2 ^ n) (hs : s < r)
-    (C : QuantumChannel (ZMod (2 ^ n)) (ZMod (2 ^ n))) {η : ℝ} (hη : avgInfidelity n C ≤ η) :
-    let hr : 0 < r := Nat.pos_of_ne_zero (by omega)
-    let hsN : s < 2 ^ n :=
-      lt_of_lt_of_le hs (Nat.le_of_dvd (Nat.two_pow_pos n) hdvd)
-    1 - η ≤
-      ((randomizedPhaseEstCircuitPMF n C (shiftUnitary n) (periodicState n r s)
-          (norm_periodicState n r s hr hsN)).toOuterMeasure
-        {j : ZMod (2 ^ n) | 2 ^ n / r ∣ j.val}).toReal := by
-  intro hr hsN
-  let G : Finset (ZMod (2 ^ n)) := Finset.univ.filter (fun j : ZMod (2 ^ n) ↦ 2 ^ n / r ∣ j.val)
-  have hGset : (G : Set (ZMod (2 ^ n))) = {j : ZMod (2 ^ n) | 2 ^ n / r ∣ j.val} := by
-    ext j; simp [G]
-  have hsumG :
-      ∑ j ∈ G, ‖(unitaryEquiv (qft (2 ^ n)) (periodicState n r s)).ofLp j‖ ^ 2 = 1 := by
-    have htot :
-        ∑ j : ZMod (2 ^ n),
-          ‖(unitaryEquiv (qft (2 ^ n)) (periodicState n r s)).ofLp j‖ ^ 2 = 1 := by
-      rw [← EuclideanSpace.norm_sq_eq, LinearIsometryEquiv.norm_map,
-        norm_periodicState n r s hr hsN, one_pow]
-    rw [← htot]
-    refine Finset.sum_subset (Finset.subset_univ G) fun j _ hj ↦ ?_
-    rw [norm_sq_qft_periodicState_of_dvd n r s hdvd hs j, ite_eq_right]
-    simpa [G] using hj
-  have hred := periodFinding_imperfectQFT_reduction n r s hr hsN C hη G
-  rw [hsumG, one_mul, hGset] at hred
-  exact hred
-
-end PeriodFinding
 
 /-! ### Section 4.2: Amplitude estimation -/
 
@@ -1253,42 +710,57 @@ theorem witness_main_theorems_nonvacuous :
   refine ⟨C, havg, ?_⟩
   exact bound_general_K4_example 4 C havg.le le_rfl (by norm_num) (by norm_num)
 
-/-- Concrete 1-qubit rotation unitary `R_y(2 μ)` on `Unit × Bool` preparing
-`sin μ |()⟩|true⟩ + cos μ |()⟩|false⟩` from `|()⟩|false⟩`. -/
-private noncomputable def demoAmpUnitary (μ : ℝ) : unitaryGroup (Unit × Bool) ℂ :=
+/-- Concrete 2-qubit unitary `I ⊗ R_y(2 μ)` on `Fin 2 × Bool` preparing
+`sin μ |0⟩|true⟩ + cos μ |0⟩|false⟩` from `|0⟩|false⟩`. -/
+private noncomputable def demoAmpUnitary (μ : ℝ) : unitaryGroup (Fin 2 × Bool) ℂ :=
   ⟨Matrix.of fun p q ↦
-    match p.2, q.2 with
-    | false, false => (Real.cos μ : ℂ)
-    | false, true => -(Real.sin μ : ℂ)
-    | true, false => (Real.sin μ : ℂ)
-    | true, true => (Real.cos μ : ℂ), by
+    if p.1 = q.1 then
+      match p.2, q.2 with
+      | false, false => (Real.cos μ : ℂ)
+      | false, true => -(Real.sin μ : ℂ)
+      | true, false => (Real.sin μ : ℂ)
+      | true, true => (Real.cos μ : ℂ)
+    else 0, by
     rw [mem_unitaryGroup_iff]
-    ext ⟨⟨⟩, b₁⟩ ⟨⟨⟩, b₂⟩
+    ext ⟨i₁, b₁⟩ ⟨i₂, b₂⟩
     simp only [Matrix.mul_apply, star_eq_conjTranspose, conjTranspose_apply, of_apply,
-      Fintype.sum_prod_type, Finset.univ_unique, Finset.sum_singleton, Fintype.sum_bool,
-      Matrix.one_apply, Prod.mk.injEq, true_and]
-    cases b₁ <;> cases b₂ <;>
-      simp only [Complex.star_def, map_neg, Complex.conj_ofReal, Bool.false_eq_true,
-        Bool.true_eq_false, ↓reduceIte]
-    · have h := Real.cos_sq_add_sin_sq μ
-      have hC : (Real.cos μ : ℂ) ^ 2 + (Real.sin μ : ℂ) ^ 2 = 1 := by exact_mod_cast h
-      linear_combination hC
-    · ring
-    · ring
-    · have h := Real.cos_sq_add_sin_sq μ
-      have hC : (Real.cos μ : ℂ) ^ 2 + (Real.sin μ : ℂ) ^ 2 = 1 := by exact_mod_cast h
-      linear_combination hC⟩
+      Fintype.sum_prod_type, Matrix.one_apply, Prod.mk.injEq]
+    by_cases hi : i₁ = i₂
+    · subst hi
+      rw [Finset.sum_eq_single i₁]
+      · simp only [↓reduceIte, Fintype.sum_bool]
+        cases b₁ <;> cases b₂ <;>
+          simp only [Complex.star_def, map_neg, Complex.conj_ofReal, Bool.false_eq_true,
+            Bool.true_eq_false, ↓reduceIte, true_and]
+        · have h := Real.cos_sq_add_sin_sq μ
+          have hC : (Real.cos μ : ℂ) ^ 2 + (Real.sin μ : ℂ) ^ 2 = 1 := by exact_mod_cast h
+          linear_combination hC
+        · ring
+        · ring
+        · have h := Real.cos_sq_add_sin_sq μ
+          have hC : (Real.cos μ : ℂ) ^ 2 + (Real.sin μ : ℂ) ^ 2 = 1 := by exact_mod_cast h
+          linear_combination hC
+      · intro x _ hxi
+        simp [Ne.symm hxi]
+      · intro h
+        exact absurd (Finset.mem_univ i₁) h
+    · rw [ite_eq_right (fun h ↦ hi h.1)]
+      refine Finset.sum_eq_zero fun x _ ↦ Finset.sum_eq_zero fun y _ ↦ ?_
+      by_cases hx : i₁ = x
+      · subst hx; simp [Ne.symm hi]
+      · simp [hx]⟩
 
 /-- Joint non-vacuity witness for `amplitudeEstimation_bound` with `n = 4`, `K = 4`, `μ = π / 6`,
-and a genuinely mixed channel `C` of average infidelity `0.015`. -/
+a non-singleton register `Fin 2 × Bool`, and a genuinely mixed channel `C` of average infidelity
+`0.015`. -/
 theorem witness_amplitudeEstimation_nonvacuous :
-    ∃ (C : QuantumChannel (ZMod (2 ^ 4)) (ZMod (2 ^ 4))) (A : unitaryGroup (Unit × Bool) ℂ),
+    ∃ (C : QuantumChannel (ZMod (2 ^ 4)) (ZMod (2 ^ 4))) (A : unitaryGroup (Fin 2 × Bool) ℂ),
       avgInfidelity 4 C = 0.015 ∧
-      unitaryEquiv A (ket ((), false)) =
-        (Real.sin (π / 6) : ℂ) • prodState (ket ()) (ket true) +
-          (Real.cos (π / 6) : ℂ) • prodState (ket ()) (ket false) ∧
-      ((randomizedPhaseEstCircuitPMF 4 C (groverUnitary A ((), false))
-          (unitaryEquiv A (ket ((), false)))
+      unitaryEquiv A (ket ((0 : Fin 2), false)) =
+        (Real.sin (π / 6) : ℂ) • prodState (ket (0 : Fin 2)) (ket true) +
+          (Real.cos (π / 6) : ℂ) • prodState (ket (0 : Fin 2)) (ket false) ∧
+      ((randomizedPhaseEstCircuitPMF 4 C (groverUnitary A ((0 : Fin 2), false))
+          (unitaryEquiv A (ket ((0 : Fin 2), false)))
           (by rw [LinearIsometryEquiv.norm_map, norm_ket])).toOuterMeasure
         {k | π * (4 : ℝ) / (2 ^ 4 : ℕ) < |angleEstimate 4 k - π / 6|}).toReal < 0.497 := by
   let C := noisyInvQft 4 0.015 (by norm_num) (by norm_num)
@@ -1296,18 +768,26 @@ theorem witness_amplitudeEstimation_nonvacuous :
   have havg : avgInfidelity 4 C = 0.015 :=
     noisyInvQft_avgInfidelity 4 (by norm_num) 0.015 (by norm_num) (by norm_num)
   have hA :
-      unitaryEquiv A (ket ((), false)) =
-        (Real.sin (π / 6) : ℂ) • prodState (ket ()) (ket true) +
-          (Real.cos (π / 6) : ℂ) • prodState (ket ()) (ket false) := by
-    ext ⟨⟨⟩, b⟩
+      unitaryEquiv A (ket ((0 : Fin 2), false)) =
+        (Real.sin (π / 6) : ℂ) • prodState (ket (0 : Fin 2)) (ket true) +
+          (Real.cos (π / 6) : ℂ) • prodState (ket (0 : Fin 2)) (ket false) := by
+    ext ⟨i, b⟩
     rw [unitaryEquiv_apply, mulVec, dotProduct, Fintype.sum_prod_type]
-    simp only [Finset.univ_unique, Finset.sum_singleton, Fintype.sum_bool, A, demoAmpUnitary,
-      of_apply, ket_apply, WithLp.ofLp_add, WithLp.ofLp_smul, Pi.add_apply, Pi.smul_apply,
-      prodState_apply, smul_eq_mul]
-    cases b <;> simp
+    rw [Finset.sum_eq_single (0 : Fin 2)]
+    · simp only [Fintype.sum_bool, A, demoAmpUnitary, of_apply, ket_apply, WithLp.ofLp_add,
+        WithLp.ofLp_smul, Pi.add_apply, Pi.smul_apply, prodState_apply, smul_eq_mul]
+      by_cases hi : i = 0
+      · subst hi; cases b <;> simp
+      · cases b <;> simp [hi]
+    · intro j _ hj0
+      refine Finset.sum_eq_zero fun c _ ↦ ?_
+      simp only [ket_apply, Prod.mk.injEq, mul_ite, mul_one, mul_zero, ite_eq_right_iff, and_imp]
+      exact fun h _ ↦ absurd h hj0
+    · intro h
+      exact absurd (Finset.mem_univ (0 : Fin 2)) h
   refine ⟨C, A, havg, hA, ?_⟩
-  have hbound := amplitudeEstimation_bound 4 4 (by norm_num) C havg.le A ((), false)
-    (norm_ket ()) (norm_ket ()) (by positivity) (by linarith [Real.pi_pos]) hA
+  have hbound := amplitudeEstimation_bound 4 4 (by norm_num) C havg.le A ((0 : Fin 2), false)
+    (norm_ket (0 : Fin 2)) (norm_ket (0 : Fin 2)) (by positivity) (by linarith [Real.pi_pos]) hA
   have hnum :
       4 * ((4 : ℕ) : ℝ) * 0.015 +
         (1 / 2 - ((4 : ℕ) : ℝ) * 0.015) * (1 / ((4 : ℕ) : ℝ) + 1 / (((4 : ℕ) : ℝ) - 1)) <

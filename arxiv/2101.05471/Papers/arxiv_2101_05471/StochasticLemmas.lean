@@ -17,10 +17,10 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Tactic
 
 /-!
-# Stochastic Potential and Gradient-Norm Lemmas for Practical Adam (`arXiv:2101.05471v1`)
+# Stochastic Potential and Gradient-Norm Lemmas for Practical Adam (`arXiv:2101.05471v2`)
 
 This module proves the cumulative stochastic bounds of Section 2 and Appendix A of Chen, Shen, Zou,
-and Liu (`arXiv:2101.05471v1`) under standard Lean axioms:
+and Liu (`arXiv:2101.05471v2`) under standard Lean axioms:
 
 1. Cumulative potential bound `∑ M_t` (`lem1-006`, Eq. `1-037`, `sample.tex:1468-1552`).
 2. Expected normalized gradient sum bound (`lem1-007`, Eq. `1-044`, `sample.tex:1557-1638`).

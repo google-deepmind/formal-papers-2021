@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Theodore P. Papalexopoulos, Christian
    Tjandraatmadja, Ross Anderson, Juan Pablo Vielma, and David Belanger, "Constrained Discrete
-   Black-Box Optimization using Mixed-Integer Programming", arXiv:2110.09569 (v2),
+   Black-Box Optimization using Mixed-Integer Programming", arXiv:2110.09569 (v3),
    https://arxiv.org/abs/2110.09569. Original paper copyright (c) 2022 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Linarith
 Formalizes the discrete black-box optimization setting, model-based optimization (MBO) trajectory
 properties, MILP acquisition exactness and dual-bound suboptimality guarantees, the MINLPLib primal
 gap metric, and the extreme-point characterization of binary points as corners of the unit
-hypercube from `arXiv:2110.09569v2`.
+hypercube from `arXiv:2110.09569v3`.
 
 ## Main declarations
 
@@ -58,7 +58,7 @@ hypercube from `arXiv:2110.09569v2`.
 
 ## Source correspondence
 
-Corresponds to `ms.tex` (`arXiv:2110.09569v2`):
+Corresponds to `ms.tex` (`arXiv:2110.09569v3`):
 - Algorithm 1 (`\label{alg:generic_MBO}`, Section 2.1), Section 3.1 (`\label{sec:problem_setting}`,
   `\label{eq:bb_problem}`), and Section 3.3 (`\label{eq:inner_problem}`): discrete black-box
   optimization domain `Ω`, Boolean domain indicator `hΩ`, global optimum `IsBlackBoxOpt`, sampled

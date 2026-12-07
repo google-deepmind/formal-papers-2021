@@ -26,7 +26,7 @@ import TauCeti.Analysis.InnerProductSpace.CourantFischer
 # Pentadiagonal Sliding-Minor Reconstruction and Summary Counts
 
 Formalization of Subsection 4.3 (lines 725–733) and Section 5 (`Summary`, lines 734–736) of
-Maciążek–Smilansky (`arXiv:2106.01819v1`) inside `namespace Papers.arxiv_2106_01819` under
+Maciążek–Smilansky (`arXiv:2106.01819v3`) inside `namespace Papers.arxiv_2106_01819` under
 standard Lean axioms:
 
 1. **Minimal `d = 2` (`3 × 3` sliding)**: `penta_param_count_eq`, `penta_minimal_sign_count_eq`,
@@ -43,7 +43,7 @@ standard Lean axioms:
 
 ## Source correspondence & formalization notes
 
-* `Inversion.tex` (`arXiv:2106.01819v1`), Subsection 4.3
+* `Inversion.tex` (`arXiv:2106.01819v3`), Subsection 4.3
   (lines 725–733) and Section 5 (lines 734–736).
 * Subsection 4.3 (line 729): `{M_k^{(3)}}_{k=2}^{N-2}` omits `M_1^{(3)} = A^{(3)}`
   (`penta_minimal_signs_needed_all_three_by_three_counterexample`).

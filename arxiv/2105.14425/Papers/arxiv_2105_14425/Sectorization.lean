@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Erich Cavalcanti, "Feynman Amplitudes in Periodically Compactified Spaces -- Spin 0",
-arXiv:2105.14425 (v1), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
+arXiv:2105.14425 (v2), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -24,7 +24,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 # Sectorization Change-of-Variables Theorem on the Positive Orthant
 
 Recursive decomposition of the positive orthant `(0, ∞)^{m + 1}` into `(0, ∞) × (0, 1)^m` with
-Jacobian `s^m ∏ k, t_k^{m - 1 - k}` (`arXiv:2105.14425v1`, Section 4.1).
+Jacobian `s^m ∏ k, t_k^{m - 1 - k}` (`arXiv:2105.14425v2`, Section 4.1).
 
 ## Main declarations
 
@@ -44,7 +44,7 @@ Jacobian `s^m ∏ k, t_k^{m - 1 - k}` (`arXiv:2105.14425v1`, Section 4.1).
 
 ## Source correspondence
 
-* `CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v1`):
+* `CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v2`):
   - Section 4.1 (``, Change of parametrization, lines 597–607):
     `posOrthant`, `unitCube`, `sectorJacobian`, `integrableOn_sector_iff`,
     `integral_Ioi_pi_eq_sector`.

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shailesh Trivedi,
    "Bounded point evaluation for operators with the wandering subspace property",
-   arXiv:2109.10846 (v1), https://arxiv.org/abs/2109.10846.
+   arXiv:2109.10846 (v2), https://arxiv.org/abs/2109.10846.
    Original paper copyright (c) 2021 Shailesh Trivedi, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -19,7 +19,7 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
 Formalization under standard Lean axioms of the general theory of bounded point evaluations and
 the continuous evaluation operators $E_w$ from Section 2 of Shailesh Trivedi, *Bounded point
-evaluation for operators with the wandering subspace property* (`arXiv:2109.10846v1`).
+evaluation for operators with the wandering subspace property* (`arXiv:2109.10846v2`).
 
 Let $T$ be a bounded $\mathbb{C}$-linear operator on a complex Hilbert space $H$ (without requiring
 separability). A closed subspace $M \subseteq H$ is cyclic for $T$ when the closed linear span
@@ -73,17 +73,17 @@ $\mathcal{P}(\mathbb{C}, \ker T^*)$ by finitely supported sequences
 ## Source correspondence
 
 * Section 2 cyclic subspaces, wandering subspace property, and $\mathcal{P}(\mathbb{C}, \ker T^*)$
-  (`arXiv:2109.10846v1`, `main.tex`, lines 417–426, eq. (2.1)):
+  (`arXiv:2109.10846v2`, `main.tex`, lines 417–426, eq. (2.1)):
   `cyclicSpan`, `IsCyclicSubspace`, `IsFinitelyCyclic`, `HasWanderingSubspaceProperty`,
   `evalKerPoly`, `evalOpKerPoly`, `denseRange_evalOpKerPoly_iff`,
   `inner_right_evalOpKerPoly`, `inner_left_evalOpKerPoly`.
-* Definition 2.1 and continuous extension $E_w$ (`arXiv:2109.10846v1`, `main.tex`, lines 427–441):
+* Definition 2.1 and continuous extension $E_w$ (`arXiv:2109.10846v2`, `main.tex`, lines 427–441):
   `IsBoundedPointEvaluation`, `bpe`, `bpeEval`,
   `HasWanderingSubspaceProperty.bpeEval_evalOpKerPoly`,
   `HasWanderingSubspaceProperty.bpeEval_coe_ker`,
   `HasWanderingSubspaceProperty.surjective_bpeEval`,
   `HasWanderingSubspaceProperty.bpeEval_unique`.
-* Proposition 2.2 (`arXiv:2109.10846v1`, `main.tex`, lines 443–490):
+* Proposition 2.2 (`arXiv:2109.10846v2`, `main.tex`, lines 443–490):
   - `(i)`: `zero_mem_bpe`,
     `HasWanderingSubspaceProperty.bpe_subset_conj_eigenvalues_adjoint`.
   - `(ii)`: `HasWanderingSubspaceProperty.adjoint_bpeEval_mem_ker`,

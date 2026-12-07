@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lorenzo Miretti, Emil Björnson, David
    Gesbert, "Team MMSE Precoding with Applications to Cell-free Massive MIMO", arXiv:2104.15027
-   (v1), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
+   (v2), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -32,7 +32,7 @@ import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Moments
 /-!
 # Cell-Free Massive MIMO: Assumptions 1–2 and Imperfect-CSIT Stationarity
 
-Formalizes Section IV of `arXiv:2104.15027v1` under standard Lean axioms: TDD local channel
+Formalizes Section IV of `arXiv:2104.15027v2` under standard Lean axioms: TDD local channel
 estimation error (`ass:TDD`), Markov CSIT sharing (`ass:CSIT_sharing`), local MMSE stage `F_l` and
 projection `P_l`, and imperfect-CSIT stationarity (`lem:stationarity_imperfect`).
 
@@ -260,7 +260,7 @@ theorem add_localEstError (H H_hat : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ
 
 variable [MeasurableSpace Ω]
 
-/-- TDD local channel estimation assumption (`ms.tex:208-210`, `\label{ass:TDD}`). -/
+/-- TDD local channel estimation assumption (Assumption 1, `ms.tex:208-210`). -/
 def HasLocalEstimationError (μ : Measure Ω)
     (H H_hat : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ)
     (Sigma : Fin L → Matrix (Fin N) (Fin N) ℂ) : Prop :=
@@ -343,7 +343,7 @@ theorem posSemidef_sigma_of_hasLocalEstimationError {μ : Measure Ω}
   exact integrable_finsetSum _ fun k _ ↦
     (hest.2.2.2.2.1 l k i).star.integrable_mul (hest.2.2.2.2.1 l k j)
 
-/-- Markov CSIT sharing assumption (`ms.tex:212-215`, `\label{ass:CSIT_sharing}`). -/
+/-- Markov CSIT sharing assumption (Assumption 2, `ms.tex:212-215`). -/
 def HasMarkovCSITSharing [StandardBorelSpace Ω] {α : Fin L → Type*}
     [∀ l, MeasurableSpace (α l)] (μ : Measure Ω) [IsFiniteMeasure μ]
     (H H_hat : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ) (S : ∀ l, Ω → α l)
@@ -1171,7 +1171,7 @@ theorem condExp_localChannelVec_eq [MeasurableSpace Ω] [StandardBorelSpace Ω]
     filter_upwards [hproj, h1] with ω hpω h1ω; rw [hpω, localChannelVec_apply]; exact h1ω
   filter_upwards [ae_all_iff.mpr hcoord] with ω hω; ext n; exact hω n
 
-/-- Lemma 2 (`ms.tex:218-246`, `\label{lem:stationarity_imperfect}`):
+/-- Lemma 2 (`ms.tex:218-246`):
 Under Assumptions 1 and 2 and `HasFiniteGramSecondMoment`, linear stationarity is equivalent to
 `t_l(ω) = F_l(ω) (e_k - ∑_{j ≠ l} 𝔼[Ĥ_j t_j | S_l](ω))` almost surely for all `l`. -/
 theorem stationarity_imperfect_iff [MeasurableSpace Ω] [StandardBorelSpace Ω]
@@ -1241,7 +1241,7 @@ section UnidirectionalCSIT
 variable {Ω : Type*} {L N K : ℕ}
 
 /-- Unidirectional CSIT sharing `S_l = (Ĥ_0, …, Ĥ_l)` along a serial fronthaul
-(`ms.tex:308-310`, `\label{eq:unidirectional_CSIT}`). -/
+(`ms.tex:308-310`, Eq. (20)). -/
 def unidirectionalCSIT (H_hat : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ) (l : Fin L) (ω : Ω) :
     Fin (l.1 + 1) → Matrix (Fin K) (Fin N) ℂ :=
   fun i ↦ H_hat ⟨i.1, Nat.lt_of_lt_of_le i.2 (Nat.succ_le_of_lt l.2)⟩ ω

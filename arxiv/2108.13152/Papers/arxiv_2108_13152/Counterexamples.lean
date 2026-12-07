@@ -25,7 +25,7 @@ import Mathlib.Data.Fintype.Perm
 
 This module formalizes genuine-carrier counterexamples witnessing the minor mathematical
 discrepancies in the compiled text of Reemon Spector, *"On the Smallest Non-trivial Action of
-$\mathrm{SAut}(F_n)$ for Small $n$"* (`arXiv:2108.13152v1`,
+$\mathrm{SAut}(F_n)$ for Small $n$"* (`arXiv:2108.13152v2`,
 `main.tex`), all proved unconditionally under standard Lean axioms:
 
 1. **Non-injectivity of rank-$2$ abelianization maps**: inner conjugation

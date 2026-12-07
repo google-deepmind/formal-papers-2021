@@ -34,7 +34,7 @@ countably infinite binary cubes `B → Bool`.
 
 ## Source correspondence
 
-- Specification file: `main.tex` (`arXiv:2109.07214v1`), Section 4,
+- Specification file: `main.tex` (`arXiv:2109.07214v2`), Section 4,
   Lemma 4.2 (lines 393–422) and Theorem 4.1 (lines 450–459).
 
 ## Formalization Notes

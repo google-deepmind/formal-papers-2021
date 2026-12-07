@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Keneth Adrian Precillas Dagal, Jose Arnaldo
    Bebita Dris, "On the quantity $I(q^k) + I(n^2)$ where $q^k n^2$ is an odd perfect number --
-   Part II", arXiv:2108.07697 (v1), https://arxiv.org/abs/2108.07697. Original paper copyright
+   Part II", arXiv:2108.07697 (v2), https://arxiv.org/abs/2108.07697. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -45,7 +45,7 @@ conjecture.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2108.07697v1`), Section 1 (Introduction,
+- `main.tex` (`arXiv:2108.07697v2`), Section 1 (Introduction,
   lines 64--83): numerical bounds $57/20 < I(q^k) + I(n^2) < 3$, component inequalities,
   product inequalities, $L(q) < I(q^k) + I(n^2) \le U(q)$, and equivalence of equality with the
   Descartes--Frenicle--Sorli conjecture.

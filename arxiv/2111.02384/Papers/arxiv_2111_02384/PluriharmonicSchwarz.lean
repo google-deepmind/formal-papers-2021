@@ -25,7 +25,7 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 
 Formalization of the planar real-strip Schwarz lemma and the Hilbert- and Banach-space
 pluriharmonic boundary Schwarz lemmas from M. Mateljević and N. Mutavdžić, *"The Boundary Schwarz
-lemma for harmonic and pluriharmonic mappings and some generalisations"* (`arXiv:2111.02384v1`,
+lemma for harmonic and pluriharmonic mappings and some generalisations"* (`arXiv:2111.02384v5`,
 source `SchNM_MM_Malay.tex`):
 
 1. **Real strip Schwarz lemma & Proposition 2.4 (`\label{pr_g2}`)**: Sharp hyperbolic-strip estimate

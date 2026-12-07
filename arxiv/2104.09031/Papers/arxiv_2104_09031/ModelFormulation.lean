@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted from: Meysam Mahjoob, Seyed Sajjad Fazeli, Soodabeh Milanlouei, and Leyla Sadat
    Tavassoli, "A Modified Adaptive Genetic Algorithm for Multi-product Multi-period Inventory
-   Routing Problem", arXiv:2104.09031 (v1), https://arxiv.org/abs/2104.09031.
+   Routing Problem", arXiv:2104.09031 (v2), https://arxiv.org/abs/2104.09031.
    Copyright (c) 2021 the authors, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/,
    https://creativecommons.org/licenses/by/4.0/legalcode), provided without warranties
@@ -15,12 +15,12 @@ module
 public import Papers.arxiv_2104_09031.Defs
 
 /-!
-# MMIRP Model Formulation, Flow Conservation, and Structural Properties (`arXiv:2104.09031v1`)
+# MMIRP Model Formulation, Flow Conservation, and Structural Properties (`arXiv:2104.09031v2`)
 
 Structural theorems, flow-conservation identities, capacity bounds, Gavish–Graves subtour
 connectivity results, and concrete counterexamples for the Multi-product Multi-period Inventory
 Routing Problem (MMIRP) formulation of Mahjoob, Fazeli, Milanlouei, and Tavassoli
-(`arXiv:2104.09031v1`).
+(`arXiv:2104.09031v2`).
 
 ## Main declarations (`namespace Papers.arxiv_2104_09031`)
 
@@ -62,13 +62,13 @@ Routing Problem (MMIRP) formulation of Mahjoob, Fazeli, Milanlouei, and Tavassol
 
 ## Source correspondence
 
-Corresponds to `Manuscript.tex` (`arXiv:2104.09031v1`):
+Corresponds to `Manuscript.tex` (`arXiv:2104.09031v2`):
 Section 2 (``, ``), Section 3.1.2 (``), and
 Section 4 (``).
 
 ## Formalization Notes
 
-Statement discrepancies analyzed on `arXiv:2104.09031v1` Section 2.3 (``):
+Statement discrepancies analyzed on `arXiv:2104.09031v2` Section 2.3 (``):
 
 1. **All-node quantifier in ``**: quantifying net weighted inflow nonnegativity over
    $\bar{I}$ (including supplier `none`) forces every net commodity delivery to vanish

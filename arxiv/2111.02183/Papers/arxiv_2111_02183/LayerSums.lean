@@ -20,7 +20,7 @@ This module formalizes (under standard Lean axioms) the sum, multiplication, and
 $S_v$, $M_v$, $r(v)$, the first, second, and third $R$-indices $R^1(G)$, $R^2(G)$, $R^3(G)$,
 and the master vertex and edge $\omega$-layer reduction formulas on the $k$-dprime divisor
 function graph $G_{D(n)}$ (denoted $\Gamma_k$), following compiled `CLSUResearch.tex`
-(`arXiv:2111.02183v1`) Section 4 (lines 574–914).
+(`arXiv:2111.02183v2`) Section 4 (lines 574–914).
 
 ## Main declarations
 
@@ -59,7 +59,7 @@ function graph $G_{D(n)}$ (denoted $\Gamma_k$), following compiled `CLSUResearch
 
 ## Source correspondence
 
-Corresponds to compiled `CLSUResearch.tex` (`arXiv:2111.02183v1`), Section 4 (lines 574–914):
+Corresponds to compiled `CLSUResearch.tex` (`arXiv:2111.02183v2`), Section 4 (lines 574–914):
 - Index display definitions (lines 578–616) and Definition (lines 666–677):
   `sumDegreeComplement`, `mulDegreeComplement`, `rDegree`, `firstRIndex`, `secondRIndex`,
   `thirdRIndex`.

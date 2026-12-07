@@ -19,7 +19,7 @@ import PaperLib.Analysis.QCalculus.QGauss
 # The Al-Salam--Carlitz II Birth-and-Death Process
 
 Formalization under standard Lean axioms of Section 4.11 (`Al-Salam-Carlitz II`) of Ryu Sasaki,
-*Exactly solvable discrete time birth and death processes*, `arXiv:2106.03284v2`
+*Exactly solvable discrete time birth and death processes*, `arXiv:2106.03284v1`
 (`main.tex`, lines 1020–1038), on `ℕ` (`ℤ_{≥ 0}`):
 
 1. **Rates, ground state, and difference/recurrence equations** (`0 < q < 1`, `0 < a < q⁻¹`):

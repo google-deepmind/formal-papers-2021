@@ -26,7 +26,7 @@ import Mathlib.Tactic.Group
 This module formalizes the monotonicity theorem for the minimum nontrivial permutation action
 degree $x_n$ of $\mathrm{SAut}(F_n)$ ($n \ge 2$) and the explicit alternating embeddings toward the
 closing subgroup-extension question in Reemon Spector, *"On the Smallest Non-trivial Action of
-$\mathrm{SAut}(F_n)$ for Small $n$"* (`arXiv:2108.13152v1`,
+$\mathrm{SAut}(F_n)$ for Small $n$"* (`arXiv:2108.13152v2`,
 `main.tex`), proved unconditionally under standard Lean axioms:
 
 - **Centrality triviality lemma**: `eq_one_of_alt_central_in_range` proves Lemma 2.5(3) of

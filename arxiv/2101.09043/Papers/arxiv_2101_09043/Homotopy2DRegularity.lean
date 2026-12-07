@@ -10,6 +10,8 @@ module
    authors is implied. See README.md.
 -/
 
+public import Mathlib.RingTheory.KrullDimension.Basic
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import Papers.arxiv_2101_09043.Discretization
 public import Papers.arxiv_2101_09043.Homotopy1D
 public import Papers.arxiv_2101_09043.Homotopy2DJacobian
@@ -28,14 +30,15 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Papers.arxiv_2101_09043.HypersurfaceCodimension
 
 /-!
 # 2D Homotopy Regularity and Random Pentadiagonal Homotopy
 
-This module formalizes Section 3.2.1 Theorem 3.15 (`\label{sec3:thm-0-is-regular-value}`) and
-Section 3.2.2 (random pentadiagonal homotopy and Lemma 3.16) of Xuping Zhang and Haimei Huo,
-*Homotopy Methods for Eigenvector-Dependent Nonlinear Eigenvalue Problems* (`arXiv:2101.09043v1`),
-under standard Lean axioms.
+This module formalizes Section 3.2.1 Theorem 3.15 and Section 3.2.2 (random pentadiagonal
+homotopy and Lemma 3.16) of Xuping Zhang and Haimei Huo, *Homotopy Methods for
+Eigenvector-Dependent Nonlinear Eigenvalue Problems* (`arXiv:2101.09043v1`), under standard Lean
+axioms.
 
 ## Main declarations
 
@@ -49,9 +52,9 @@ under standard Lean axioms.
   `Papers.«arxiv-2101.09043».isRegularValue_extHomotopy2D`,
   `Papers.«arxiv-2101.09043».ae_isRegularValue_homotopy2D`,
   `Papers.«arxiv-2101.09043».homotopy2D_solution_bounds`,
-  `Papers.«arxiv-2101.09043».homotopy2D_zeroSet_bounded`: Theorem 3.15
-  (`\label{sec3:thm-0-is-regular-value}`), establishing row full rank of `M(R⁰, :)`, almost-sure
-  regularity of `0` on `t ∈ [0, 1)` for `m ≥ n ≥ 6`, and a priori boundedness of homotopy paths.
+  `Papers.«arxiv-2101.09043».homotopy2D_zeroSet_bounded`: Theorem 3.15, establishing row full rank
+  of `M(R⁰, :)`, almost-sure regularity of `0` on `t ∈ [0, 1)` for `m ≥ n ≥ 6`, and a priori
+  boundedness of homotopy paths.
 * `Papers.«arxiv-2101.09043».exists_pos_adj_entry_compl_literalPosOrthantParam2D`,
   `Papers.«arxiv-2101.09043».exists_not_surjective_fderiv_extHomotopy2D_compl_literalPosOrthant`,
   `Papers.«arxiv-2101.09043».not_forall_isRegularValue_extHomotopy2D_compl_literalPosOrthant`:
@@ -61,23 +64,28 @@ under standard Lean axioms.
 * `Papers.«arxiv-2101.09043».PentadiagParam2D`, `Papers.«arxiv-2101.09043».randomPentadiag2D`,
   `Papers.«arxiv-2101.09043».pentadiagHomotopy2D`,
   `Papers.«arxiv-2101.09043».extPentadiagHomotopy2D`,
+  `Papers.«arxiv-2101.09043».pentadiagDiscriminantPoly2D`,
+  `Papers.«arxiv-2101.09043».multipleEigenvalueSetPentadiag2D`,
   `Papers.«arxiv-2101.09043».nonposOffDiagPentadiagParam2D`,
   `Papers.«arxiv-2101.09043».literalPosOrthantPentadiagParam2D`,
   `Papers.«arxiv-2101.09043».mem_nonposOffDiagPentadiagParam2D_iff_forall_mesh_adj_neg`,
   `Papers.«arxiv-2101.09043».ae_simpleEigenvalues_randomPentadiag2D`,
+  `Papers.«arxiv-2101.09043».dimH_multipleEigenvalueSetPentadiag2D_le`,
+  `Papers.«arxiv-2101.09043».ringKrullDim_quotient_pentadiagDiscriminantPoly2D_add_one_eq`,
   `Papers.«arxiv-2101.09043».ae_isRegularValue_pentadiagHomotopy2D`,
   `Papers.«arxiv-2101.09043».pentadiagHomotopy2D_zeroSet_bounded`,
   `Papers.«arxiv-2101.09043».exists_pos_adj_entry_compl_literalPosOrthantPentadiagParam2D`,
   `exists_not_surjective_fderiv_extPentadiagHomotopy2D_compl_literalPosOrthant`,
   `not_forall_isRegularValue_extPentadiagHomotopy2D_compl_literalPosOrthant`:
-  Section 3.2.2 random pentadiagonal perturbation, Lemma 3.16, almost-sure regularity and
-  boundedness on `nonposOffDiagPentadiagParam2D`, and counterexamples under the literal positive
-  orthant `\overline{U}₂ = (ℝ⁺)^(3mn - m - n)`.
+  Section 3.2.2 random pentadiagonal perturbation, Lemma 3.16 (closed, nowhere dense,
+  measure-zero discriminant hypersurface of Hausdorff dimension at most `3mn - m - n - 1` and
+  Krull codimension `1`), almost-sure regularity and boundedness on `nonposOffDiagPentadiagParam2D`,
+  and counterexamples under the literal positive orthant `\overline{U}₂ = (ℝ⁺)^(3mn - m - n)`.
 
 ## Source correspondence
 
 * `nonlinear_eigenvalue_problem.tex`:
-  * `\label{sec3:thm-0-is-regular-value}` (Theorem 3.15): `nonposOffDiagParam2D`,
+  * Theorem 3.15 (`nonlinear_eigenvalue_problem.tex:1199-1206`): `nonposOffDiagParam2D`,
     `negOffDiagParam2D`, `literalPosOrthantParam2D`,
     `mem_nonposOffDiagParam2D_iff_forall_mesh_adj_neg`,
     `linearIndependent_zeroRows_homotopyOp2D`, `isRegularValue_extHomotopy2D`,
@@ -86,11 +94,17 @@ under standard Lean axioms.
     `exists_not_surjective_fderiv_extHomotopy2D_compl_literalPosOrthant`,
     `not_forall_isRegularValue_extHomotopy2D_compl_literalPosOrthant`
   * Section 3.2.2 & Lemma 3.16: `PentadiagParam2D`, `randomPentadiag2D`, `pentadiagHomotopy2D`,
-    `extPentadiagHomotopy2D`, `nonposOffDiagPentadiagParam2D`,
-    `literalPosOrthantPentadiagParam2D`,
+    `extPentadiagHomotopy2D`, `pentadiagDiscriminantPoly2D`,
+    `pentadiagDiscriminantPoly2D_ne_zero`, `multipleEigenvalueSetPentadiag2D`,
+    `isClosed_multipleEigenvalueSetPentadiag2D`, `ae_simpleEigenvalues_randomPentadiag2D`,
+    `dimH_multipleEigenvalueSetPentadiag2D_le`, `dense_compl_multipleEigenvalueSetPentadiag2D`,
+    `interior_multipleEigenvalueSetPentadiag2D`, `isNowhereDense_multipleEigenvalueSetPentadiag2D`,
+    `not_isUnit_pentadiagDiscriminantPoly2D`,
+    `ringKrullDim_quotient_pentadiagDiscriminantPoly2D_add_one_le`,
+    `ringKrullDim_quotient_pentadiagDiscriminantPoly2D_add_one_eq`,
+    `nonposOffDiagPentadiagParam2D`, `literalPosOrthantPentadiagParam2D`,
     `mem_nonposOffDiagPentadiagParam2D_iff_forall_mesh_adj_neg`,
-    `ae_simpleEigenvalues_randomPentadiag2D`, `ae_isRegularValue_pentadiagHomotopy2D`,
-    `pentadiagHomotopy2D_zeroSet_bounded`,
+    `ae_isRegularValue_pentadiagHomotopy2D`, `pentadiagHomotopy2D_zeroSet_bounded`,
     `exists_pos_adj_entry_compl_literalPosOrthantPentadiagParam2D`,
     `exists_not_surjective_fderiv_extPentadiagHomotopy2D_compl_literalPosOrthant`,
     `not_forall_isRegularValue_extPentadiagHomotopy2D_compl_literalPosOrthant`
@@ -117,10 +131,10 @@ under standard Lean axioms.
   of Theorem 3.15 and Section 3.2.2 (`README.md#formalization-notes`).
 -/
 
-@[expose] public section
+public section
 
 open Function Matrix Module Set MeasureTheory WithLp
-open scoped BigOperators ContDiff Topology Matrix.Norms.L2Operator
+open scoped BigOperators ContDiff ENNReal Topology Matrix.Norms.L2Operator
 
 namespace Papers.arxiv_2101_09043
 
@@ -147,6 +161,9 @@ theorem mem_negOffDiagParam2D_iff {m n : ℕ} (K : TridiagParam2D m n) :
     K ∈ negOffDiagParam2D m n ↔
       ∀ i (j : ℕ) (hj : 2 * j + 1 < 2 * n - 1), K (i, ⟨2 * j + 1, hj⟩) < 0 :=
   Iff.rfl
+
+theorem nonempty_negOffDiagParam2D (m n : ℕ) : (negOffDiagParam2D m n).Nonempty :=
+  ⟨fun _ ↦ -1, fun _ _ _ ↦ by norm_num⟩
 
 /-- `negOffDiagParam2D m n` is contained in `nonposOffDiagParam2D m n`. -/
 theorem negOffDiagParam2D_subset_nonposOffDiagParam2D (m n : ℕ) :
@@ -318,8 +335,8 @@ private lemma exists_hasFDerivAt_linPerturbHomotopy2D {m n : ℕ} {P : Type*}
     (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin m × Fin n ↦ ℝ) p).hasFDerivAt.comp
       ((φ, lam, t), K) πφ.hasFDerivAt
   let fA (p q : Fin m × Fin n) : P →ₗ[ℝ] ℝ :=
-    { toFun := fun K' ↦ A K' p q, map_add' := fun K₁ K₂ ↦ by simp [map_add],
-      map_smul' := fun c K' ↦ by simp [map_smul] }
+    { toFun := fun K' ↦ A K' p q, map_add' := fun _ _ ↦ by simp [map_add],
+      map_smul' := fun _ _ ↦ by simp [map_smul] }
   let hA (p q : Fin m × Fin n) : HasFDerivAt
       (fun z : ((Fin m × Fin n → ℝ) × ℝ × ℝ) × P ↦ A z.2 p q)
       ((fA p q).toContinuousLinearMap.comp πK) ((φ, lam, t), K) :=
@@ -332,55 +349,41 @@ private lemma exists_hasFDerivAt_linPerturbHomotopy2D {m n : ℕ} {P : Type*}
           d.1.2.1 • φ + d.1.2.2 • (β • vecCube φ - A K *ᵥ φ) +
           (1 - t) • (A d.2 *ᵥ φ)) p := by
     intro p
-    have hcoord1 : (fun z : ((Fin m × Fin n → ℝ) × ℝ × ℝ) × P ↦
+    rw [show (fun z : ((Fin m × Fin n → ℝ) × ℝ × ℝ) × P ↦
         ((1 - z.1.2.2) • (A z.2 *ᵥ z.1.1) + D *ᵥ z.1.1 +
           (z.1.2.2 * β) • vecCube z.1.1 - z.1.2.1 • z.1.1) p) =
-        fun z ↦ (1 - z.1.2.2) * (∑ q : Fin m × Fin n, A z.2 p q * z.1.1 q) +
-          (∑ q : Fin m × Fin n, D p q * z.1.1 q) +
-          (z.1.2.2 * β) * (z.1.1 p * (z.1.1 p * z.1.1 p)) - z.1.2.1 * z.1.1 p := by
-      ext z
-      simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, mulVec, dotProduct,
-        vecCube_apply]
-      ring
-    rw [hcoord1]
+        fun z ↦ (1 - z.1.2.2) * (∑ q, A z.2 p q * z.1.1 q) + (∑ q, D p q * z.1.1 q) +
+          (z.1.2.2 * β) * (z.1.1 p * (z.1.1 p * z.1.1 p)) - z.1.2.1 * z.1.1 p from by
+      ext z; simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, mulVec,
+        dotProduct, vecCube_apply]; ring]
     have h1 := ((hasFDerivAt_const (1 : ℝ) _).sub πt.hasFDerivAt).mul
       (HasFDerivAt.fun_sum (u := Finset.univ) fun q _ ↦ (hA p q).mul (h_p q))
     have h2 := HasFDerivAt.fun_sum (u := Finset.univ) fun q _ ↦ (h_p q).const_mul (D p q)
     have h3 := (πt.hasFDerivAt.mul_const β).mul ((h_p p).mul ((h_p p).mul (h_p p)))
-    have h4 := πlam.hasFDerivAt.mul (h_p p)
-    refine ⟨_, ((h1.add h2).add h3).sub h4, fun d ↦ ?_⟩
-    simp only [sub_apply, add_apply, smul_apply, sum_apply,
-      ContinuousLinearMap.comp_apply, ContinuousLinearMap.proj_apply,
-      LinearMap.coe_toContinuousLinearMap', fA, LinearMap.coe_mk, AddHom.coe_mk,
-      zero_apply, Matrix.sub_mulVec, Matrix.add_mulVec,
-      Matrix.smul_mulVec, Matrix.one_mulVec, Pi.add_apply,
-      Pi.sub_apply, Pi.smul_apply, Pi.mul_apply, vecCube_apply, smul_eq_mul, mulVec, dotProduct,
-      πφ, πlam, πt, πK, ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd',
-      Finset.mul_sum, Finset.sum_add_distrib]
-    have hdiag_p : ∑ i : Fin m × Fin n,
-        3 * t * β * (Matrix.diagonal (fun q ↦ φ q ^ 2) p i * d.1.1 i) =
-        3 * t * β * φ p ^ 2 * d.1.1 p := by
-      simp [Matrix.diagonal_apply]; ring
-    rw [hdiag_p]
-    have hsum_comm : (∑ i : Fin m × Fin n, φ i * A d.2 p i) =
-        ∑ i : Fin m × Fin n, A d.2 p i * φ i :=
-      Finset.sum_congr rfl fun _ _ ↦ mul_comm _ _
-    rw [hsum_comm]
-    simp only [← Finset.mul_sum]
-    ring
+    refine ⟨_, ((h1.add h2).add h3).sub (πlam.hasFDerivAt.mul (h_p p)), fun d ↦ ?_⟩
+    simp only [sub_apply, add_apply, smul_apply, sum_apply, ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.proj_apply, LinearMap.coe_toContinuousLinearMap', fA, LinearMap.coe_mk,
+      AddHom.coe_mk, zero_apply, Matrix.sub_mulVec, Matrix.add_mulVec, Matrix.smul_mulVec,
+      Matrix.one_mulVec, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Pi.mul_apply, vecCube_apply,
+      smul_eq_mul, mulVec, dotProduct, πφ, πlam, πt, πK, ContinuousLinearMap.coe_fst',
+      ContinuousLinearMap.coe_snd', Finset.mul_sum, Finset.sum_add_distrib]
+    rw [show ∑ i, 3 * t * β * (Matrix.diagonal (fun q ↦ φ q ^ 2) p i * d.1.1 i) =
+        3 * t * β * φ p ^ 2 * d.1.1 p by simp [Matrix.diagonal_apply]; ring,
+      show (∑ i, φ i * A d.2 p i) = ∑ i, A d.2 p i * φ i from
+        Finset.sum_congr rfl fun _ _ ↦ mul_comm _ _]
+    simp only [← Finset.mul_sum]; ring
   choose L₁ hL₁ hL₁_apply using hf1
   have hf2 : ∃ L₂ : (((Fin m × Fin n → ℝ) × ℝ × ℝ) × P) →L[ℝ] ℝ,
-      HasFDerivAt
-        (fun z : ((Fin m × Fin n → ℝ) × ℝ × ℝ) × P ↦
-          (1 / 2 : ℝ) * (1 / (h₁ * h₂) - dotProduct z.1.1 z.1.1)) L₂ ((φ, lam, t), K) ∧
+      HasFDerivAt (fun z : ((Fin m × Fin n → ℝ) × ℝ × ℝ) × P ↦
+        (1 / 2 : ℝ) * (1 / (h₁ * h₂) - dotProduct z.1.1 z.1.1)) L₂ ((φ, lam, t), K) ∧
       ∀ d : ((Fin m × Fin n → ℝ) × ℝ × ℝ) × P, L₂ d = -dotProduct φ d.1.1 := by
-    have hcoord2 : (fun z : ((Fin m × Fin n → ℝ) × ℝ × ℝ) × P ↦
+    rw [show (fun z : ((Fin m × Fin n → ℝ) × ℝ × ℝ) × P ↦
         (1 / 2 : ℝ) * (1 / (h₁ * h₂) - dotProduct z.1.1 z.1.1)) =
-        fun z ↦ (1 / 2 : ℝ) * (1 / (h₁ * h₂) - ∑ p : Fin m × Fin n, z.1.1 p * z.1.1 p) := by
-      ext z; simp [dotProduct]
-    rw [hcoord2]
-    have hsum2 := HasFDerivAt.fun_sum (u := Finset.univ) fun p _ ↦ (h_p p).mul (h_p p)
-    refine ⟨_, ((hasFDerivAt_const (1 / (h₁ * h₂)) _).sub hsum2).const_mul (1 / 2 : ℝ), fun d ↦ ?_⟩
+        fun z ↦ (1 / 2 : ℝ) * (1 / (h₁ * h₂) - ∑ p, z.1.1 p * z.1.1 p) from by
+      ext z; simp [dotProduct]]
+    refine ⟨_, ((hasFDerivAt_const (1 / (h₁ * h₂)) _).sub
+      (HasFDerivAt.fun_sum (u := Finset.univ) fun p _ ↦ (h_p p).mul (h_p p))).const_mul _,
+      fun d ↦ ?_⟩
     simp only [smul_apply, sub_apply, sum_apply, add_apply, ContinuousLinearMap.comp_apply,
       ContinuousLinearMap.proj_apply, πφ, ContinuousLinearMap.coe_fst', zero_apply, smul_eq_mul,
       dotProduct]
@@ -388,9 +391,7 @@ private lemma exists_hasFDerivAt_linPerturbHomotopy2D {m n : ℕ} {P : Type*}
     congr 1; exact Finset.sum_congr rfl fun p _ ↦ by ring
   obtain ⟨L₂, hL₂, hL₂_apply⟩ := hf2
   refine ⟨(ContinuousLinearMap.pi L₁).prod L₂, (hasFDerivAt_pi.mpr hL₁).prodMk hL₂, fun d ↦ ?_⟩
-  refine Prod.ext (funext fun p ↦ ?_) ?_
-  · simp only [ContinuousLinearMap.prod_apply, ContinuousLinearMap.pi_apply, hL₁_apply]
-  · simp only [ContinuousLinearMap.prod_apply, hL₂_apply]
+  exact Prod.ext (funext fun p ↦ by simp [hL₁_apply]) (by simp [hL₂_apply])
 
 private lemma contDiff_linPerturbHomotopy2D {m n : ℕ} {P : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
@@ -401,27 +402,22 @@ private lemma contDiff_linPerturbHomotopy2D {m n : ℕ} {P : Type*}
         ((1 - z.1.2.2) • (A z.2 *ᵥ z.1.1) + D *ᵥ z.1.1 +
           (z.1.2.2 * β) • vecCube z.1.1 - z.1.2.1 • z.1.1,
           (1 / 2 : ℝ) * (1 / (h₁ * h₂) - dotProduct z.1.1 z.1.1))) := by
-  have ht : ContDiff ℝ (⊤ : ℕ∞ω)
-      (fun z : ((Fin m × Fin n → ℝ) × ℝ × ℝ) × P ↦ z.1.2.2) :=
+  have ht : ContDiff ℝ ⊤ (fun z : ((Fin m × Fin n → ℝ) × ℝ × ℝ) × P ↦ z.1.2.2) :=
     contDiff_snd.comp (contDiff_snd.comp contDiff_fst)
-  have hlam : ContDiff ℝ (⊤ : ℕ∞ω)
-      (fun z : ((Fin m × Fin n → ℝ) × ℝ × ℝ) × P ↦ z.1.2.1) :=
+  have hlam : ContDiff ℝ ⊤ (fun z : ((Fin m × Fin n → ℝ) × ℝ × ℝ) × P ↦ z.1.2.1) :=
     contDiff_fst.comp (contDiff_snd.comp contDiff_fst)
-  have hφ : ∀ p : Fin m × Fin n, ContDiff ℝ (⊤ : ℕ∞ω)
-      (fun z : ((Fin m × Fin n → ℝ) × ℝ × ℝ) × P ↦ z.1.1 p) := fun p ↦
+  have hφ (p : Fin m × Fin n) :
+      ContDiff ℝ ⊤ (fun z : ((Fin m × Fin n → ℝ) × ℝ × ℝ) × P ↦ z.1.1 p) :=
     (contDiff_apply ℝ (fun _ : Fin m × Fin n ↦ ℝ) p).comp (contDiff_fst.comp contDiff_fst)
   let fA (p q : Fin m × Fin n) : P →ₗ[ℝ] ℝ :=
-    { toFun := fun K' ↦ A K' p q, map_add' := fun K₁ K₂ ↦ by simp [map_add],
-      map_smul' := fun c K' ↦ by simp [map_smul] }
-  refine ContDiff.prodMk (contDiff_pi.mpr fun p ↦ ?_) ?_
-  · have hAp : ContDiff ℝ (⊤ : ℕ∞ω)
-        (fun z : ((Fin m × Fin n → ℝ) × ℝ × ℝ) × P ↦ (A z.2 *ᵥ z.1.1) p) :=
-      ContDiff.sum fun q _ ↦
-        ((fA p q).toContinuousLinearMap.contDiff.comp contDiff_snd).mul (hφ q)
-    exact ((((contDiff_const.sub ht).mul hAp).add
-      (ContDiff.sum fun q _ ↦ contDiff_const.mul (hφ q))).add
-      ((ht.mul contDiff_const).mul ((hφ p).pow 3))).sub (hlam.mul (hφ p))
-  · exact contDiff_const.mul (contDiff_const.sub (ContDiff.sum fun p _ ↦ (hφ p).mul (hφ p)))
+    { toFun := fun K' ↦ A K' p q, map_add' := fun _ _ ↦ by simp [map_add],
+      map_smul' := fun _ _ ↦ by simp [map_smul] }
+  refine ContDiff.prodMk (contDiff_pi.mpr fun p ↦ ?_)
+    (contDiff_const.mul (contDiff_const.sub (ContDiff.sum fun p _ ↦ (hφ p).mul (hφ p))))
+  exact ((((contDiff_const.sub ht).mul (ContDiff.sum fun q _ ↦
+    ((fA p q).toContinuousLinearMap.contDiff.comp contDiff_snd).mul (hφ q))).add
+    (ContDiff.sum fun q _ ↦ contDiff_const.mul (hφ q))).add
+    ((ht.mul contDiff_const).mul ((hφ p).pow 3))).sub (hlam.mul (hφ p))
 
 private lemma isRegularValue_linPerturbHomotopy2D {m n : ℕ} (hn6 : 6 ≤ n) (hnm : n ≤ m)
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
@@ -474,7 +470,8 @@ private lemma isRegularValue_linPerturbHomotopy2D {m n : ℕ} (hn6 : 6 ≤ n) (h
   by_cases hp0 : p ∈ zeroRowSet (paramJac2D φ)
   · have hφp : φ p = 0 := ((mem_zeroRowsOfSet_iff φ univ p).mp ⟨trivial, hp0⟩).2.1
     have hBp : (paramJac2D φ *ᵥ dK) p = 0 := by
-      simp only [mulVec, dotProduct]; exact Finset.sum_eq_zero fun c _ ↦ by rw [hp0 c, zero_mul]
+      simp only [mulVec, dotProduct]
+      exact Finset.sum_eq_zero fun c _ ↦ by rw [(mem_zeroRowSet_iff _ _).mp hp0 c, zero_mul]
     have hJp : (J *ᵥ dφ) p = (M *ᵥ dφ) p := by
       simp only [J, M, Matrix.sub_mulVec, Matrix.add_mulVec, Matrix.smul_mulVec,
         Matrix.mulVec_diagonal, Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, hφp]
@@ -632,73 +629,60 @@ private lemma general_homotopy2D_bounds {m n : ℕ} {h₁ h₂ : ℝ} (hh₁ : 0
     (sub_eq_zero.mp ((mul_eq_zero.mp h2).resolve_left (by norm_num))).symm
   have hφ_norm : ‖φ‖ ≤ 1 / Real.sqrt (h₁ * h₂) := by
     rw [pi_norm_le_iff_of_nonneg (by positivity)]; intro p
-    have hsq_le : φ p ^ 2 ≤ dotProduct φ φ := by
-      rw [dotProduct, show φ p ^ 2 = φ p * φ p from sq (φ p)]
+    have hsq_le : φ p ^ 2 ≤ 1 / (h₁ * h₂) := hdot ▸ by
+      rw [show φ p ^ 2 = φ p * φ p from sq (φ p)]
       exact Finset.single_le_sum (fun q _ ↦ mul_self_nonneg (φ q)) (Finset.mem_univ p)
-    rw [hdot] at hsq_le
-    have habs : |φ p| ≤ Real.sqrt (1 / (h₁ * h₂)) := by
-      rw [← Real.sqrt_sq_eq_abs]; exact Real.sqrt_le_sqrt hsq_le
-    rwa [Real.sqrt_div zero_le_one, Real.sqrt_one] at habs
+    simpa only [Real.norm_eq_abs, Real.sqrt_sq_eq_abs, Real.sqrt_div zero_le_one,
+      Real.sqrt_one] using Real.sqrt_le_sqrt hsq_le
   have hquad : ∀ M : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ,
-      |dotProduct φ (M *ᵥ φ)| ≤ ‖M‖ * (1 / (h₁ * h₂)) := by
-    intro M; let x : EuclideanSpace ℝ (Fin m × Fin n) := toLp 2 φ
-    have hx_norm : ‖x‖ ^ 2 = dotProduct φ φ := by
-      rw [EuclideanSpace.norm_sq_eq]; simp [x, dotProduct, sq]
-    have hinner : dotProduct φ (M *ᵥ φ) =
-        inner ℝ x (Matrix.toEuclideanCLM (𝕜 := ℝ) (n := Fin m × Fin n) M x) := by
-      simpa [x] using (Matrix.inner_toEuclideanCLM (n := Fin m × Fin n) M x x).symm
-    rw [hinner]
-    calc |inner ℝ x (Matrix.toEuclideanCLM (𝕜 := ℝ) (n := Fin m × Fin n) M x)|
-        ≤ ‖x‖ * ‖Matrix.toEuclideanCLM (𝕜 := ℝ) (n := Fin m × Fin n) M x‖ :=
-          abs_real_inner_le_norm x _
-      _ ≤ ‖x‖ * (‖Matrix.toEuclideanCLM (𝕜 := ℝ) (n := Fin m × Fin n) M‖ * ‖x‖) := by
-          gcongr; exact (Matrix.toEuclideanCLM (𝕜 := ℝ) (n := Fin m × Fin n) M).le_opNorm x
-      _ = ‖M‖ * ‖x‖ ^ 2 := by rw [Matrix.cstar_norm_def]; ring
-      _ = ‖M‖ * (1 / (h₁ * h₂)) := by rw [hx_norm, hdot]
+      |dotProduct φ (M *ᵥ φ)| ≤ ‖M‖ * (1 / (h₁ * h₂)) := fun M ↦ by
+    let x : EuclideanSpace ℝ (Fin m × Fin n) := toLp 2 φ
+    let L := Matrix.toEuclideanCLM (𝕜 := ℝ) (n := Fin m × Fin n) M
+    have hx_norm : ‖x‖ ^ 2 = 1 / (h₁ * h₂) := by
+      rw [EuclideanSpace.norm_sq_eq]; simpa [x, dotProduct, sq] using hdot
+    rw [show dotProduct φ (M *ᵥ φ) = inner ℝ x (L x) from by
+      simpa [x, L] using (Matrix.inner_toEuclideanCLM (n := Fin m × Fin n) M x x).symm]
+    calc |inner ℝ x (L x)| ≤ ‖x‖ * ‖L x‖ := abs_real_inner_le_norm x _
+      _ ≤ ‖x‖ * (‖L‖ * ‖x‖) := by gcongr; exact L.le_opNorm x
+      _ = ‖M‖ * (1 / (h₁ * h₂)) := by
+          dsimp only [L]; rw [Matrix.cstar_norm_def, mul_left_comm, ← sq, hx_norm]
   have hcub : |dotProduct φ (vecCube φ)| ≤ (1 / (h₁ * h₂)) ^ 2 := by
-    have hcub_eq : dotProduct φ (vecCube φ) = ∑ p : Fin m × Fin n, (φ p ^ 2) ^ 2 := by
-      simp only [dotProduct, vecCube_apply]; exact Finset.sum_congr rfl fun p _ ↦ by ring
-    rw [hcub_eq, abs_of_nonneg (Finset.sum_nonneg fun p _ ↦ sq_nonneg (φ p ^ 2))]
-    calc ∑ p : Fin m × Fin n, (φ p ^ 2) ^ 2 ≤ (dotProduct φ φ) ^ 2 :=
-          sum_sq_sq_le_dotProduct_sq_2D φ
-      _ = (1 / (h₁ * h₂)) ^ 2 := by rw [hdot]
+    rw [show dotProduct φ (vecCube φ) = ∑ p : Fin m × Fin n, (φ p ^ 2) ^ 2 from by
+      simp only [dotProduct, vecCube_apply]; exact Finset.sum_congr rfl fun p _ ↦ by ring,
+      abs_of_nonneg (Finset.sum_nonneg fun p _ ↦ sq_nonneg (φ p ^ 2))]
+    exact (sum_sq_sq_le_dotProduct_sq_2D φ).trans_eq (by rw [hdot])
   have hlam_eq : lam = (h₁ * h₂) * ((1 - t) * dotProduct φ (A *ᵥ φ) +
       dotProduct φ (D *ᵥ φ) + (t * β) * dotProduct φ (vecCube φ)) := by
-    have hdot1 :
-        dotProduct φ ((1 - t) • (A *ᵥ φ) + D *ᵥ φ + (t * β) • vecCube φ - lam • φ) = 0 := by
-      rw [h1, dotProduct_zero]
+    have hdot1 : dotProduct φ ((1 - t) • (A *ᵥ φ) + D *ᵥ φ + (t * β) • vecCube φ - lam • φ) = 0 :=
+      by rw [h1, dotProduct_zero]
     simp only [dotProduct_sub, dotProduct_add, dotProduct_smul, smul_eq_mul, hdot] at hdot1
     have hmul : lam * (1 / (h₁ * h₂)) = (1 - t) * dotProduct φ (A *ᵥ φ) +
         dotProduct φ (D *ᵥ φ) + (t * β) * dotProduct φ (vecCube φ) := by linarith
     calc lam = (h₁ * h₂) * (lam * (1 / (h₁ * h₂))) := by field_simp [hh.ne']
       _ = _ := by rw [hmul]
   have ht0 : 0 ≤ 1 - t := sub_nonneg.mpr ht.2.le
-  have ht1 : 1 - t ≤ 1 := by linarith [ht.1]
   have hlam_bound : |lam| ≤ ‖A‖ + ‖D‖ + |β| / (h₁ * h₂) := by
     rw [hlam_eq, abs_mul, abs_of_pos hh]
     have htri : |(1 - t) * dotProduct φ (A *ᵥ φ) + dotProduct φ (D *ᵥ φ) +
         (t * β) * dotProduct φ (vecCube φ)| ≤
         (1 - t) * |dotProduct φ (A *ᵥ φ)| + |dotProduct φ (D *ᵥ φ)| +
           (t * |β|) * |dotProduct φ (vecCube φ)| := by
-      have h12 := (abs_add_le ((1 - t) * dotProduct φ (A *ᵥ φ) + dotProduct φ (D *ᵥ φ))
-        ((t * β) * dotProduct φ (vecCube φ))).trans
-        (add_le_add_left (abs_add_le _ _) _)
-      simpa only [abs_mul, abs_of_nonneg ht0, abs_of_nonneg ht.1] using h12
+      simpa only [abs_mul, abs_of_nonneg ht0, abs_of_nonneg ht.1] using
+        (abs_add_le ((1 - t) * dotProduct φ (A *ᵥ φ) + dotProduct φ (D *ᵥ φ))
+          ((t * β) * dotProduct φ (vecCube φ))).trans (add_le_add_left (abs_add_le _ _) _)
     have hb1 := mul_le_mul_of_nonneg_left (hquad A) ht0
     have hb2 := hquad D
     have hb3 := mul_le_mul_of_nonneg_left hcub (mul_nonneg ht.1 (abs_nonneg β))
     have hsum_b : |(1 - t) * dotProduct φ (A *ᵥ φ) + dotProduct φ (D *ᵥ φ) +
-        (t * β) * dotProduct φ (vecCube φ)| ≤
-        (1 - t) * (‖A‖ * (1 / (h₁ * h₂))) + ‖D‖ * (1 / (h₁ * h₂)) +
-          (t * |β|) * (1 / (h₁ * h₂)) ^ 2 := by linarith
-    have ht1_norm := mul_le_mul_of_nonneg_right ht1 (norm_nonneg A)
-    have ht2_norm := mul_le_mul_of_nonneg_right ht.2.le (abs_nonneg β)
+        (t * β) * dotProduct φ (vecCube φ)| ≤ (1 - t) * (‖A‖ * (1 / (h₁ * h₂))) +
+          ‖D‖ * (1 / (h₁ * h₂)) + (t * |β|) * (1 / (h₁ * h₂)) ^ 2 := by linarith
     calc (h₁ * h₂) * |(1 - t) * dotProduct φ (A *ᵥ φ) + dotProduct φ (D *ᵥ φ) +
           (t * β) * dotProduct φ (vecCube φ)|
         ≤ (h₁ * h₂) * ((1 - t) * (‖A‖ * (1 / (h₁ * h₂))) + ‖D‖ * (1 / (h₁ * h₂)) +
             (t * |β|) * (1 / (h₁ * h₂)) ^ 2) := mul_le_mul_of_nonneg_left hsum_b hh.le
       _ = (1 - t) * ‖A‖ + ‖D‖ + (t * |β|) / (h₁ * h₂) := by field_simp [hh.ne']
-      _ ≤ 1 * ‖A‖ + ‖D‖ + (1 * |β|) / (h₁ * h₂) := by gcongr
+      _ ≤ 1 * ‖A‖ + ‖D‖ + (1 * |β|) / (h₁ * h₂) := by
+          gcongr <;> [linarith [ht.1]; exact ht.2.le]
       _ = ‖A‖ + ‖D‖ + |β| / (h₁ * h₂) := by ring
   exact ⟨hdot, hφ_norm, hlam_bound⟩
 
@@ -799,14 +783,13 @@ section Pentadiagonal322
 
 /-- Parameter space `ℝ^(2mn - m) × ℝ^((m - 1)n)` for the random symmetric pentadiagonal matrix
 `\overline{A}(\overline{K})` with tridiagonal diagonal blocks `A_i` and diagonal off-diagonal
-blocks `\overline{A}_i` (`\label{sec3:jacobi-matrix-for-pentadiagonal}`). -/
-abbrev PentadiagParam2D (m n : ℕ) :=
-  TridiagParam2D m n × (Fin (m - 1) × Fin n → ℝ)
+blocks `\overline{A}_i` (Section 3.2.2). -/
+abbrev PentadiagParam2D (m n : ℕ) := TridiagParam2D m n × (Fin (m - 1) × Fin n → ℝ)
 
 /-- Random symmetric pentadiagonal matrix `\overline{A}(\overline{K}) ∈ ℝ^{mn × mn}` obtained by
 adding block-superdiagonal and block-subdiagonal diagonal blocks `\overline{A}_i = diag(b_1^{(i)},
 ..., b_n^{(i)})` to `randomBlockTridiag2D K.1`. -/
-def randomPentadiag2D {m n : ℕ} (K : PentadiagParam2D m n) :
+@[expose] def randomPentadiag2D {m n : ℕ} (K : PentadiagParam2D m n) :
     Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ :=
   randomBlockTridiag2D K.1 + Matrix.of fun p q ↦
     if p.2 = q.2 then
@@ -822,8 +805,7 @@ theorem randomPentadiag2D_apply {m n : ℕ} (K : PentadiagParam2D m n) (p q : Fi
         if h1 : p.1.1 + 1 = q.1.1 then K.2 (⟨p.1.1, by omega⟩, p.2)
         else if h2 : q.1.1 + 1 = p.1.1 then K.2 (⟨q.1.1, by omega⟩, p.2)
         else 0
-      else 0 :=
-  rfl
+      else 0 := rfl
 
 /-- `randomPentadiag2D K` is symmetric for every `K : PentadiagParam2D m n`. -/
 theorem isSymm_randomPentadiag2D {m n : ℕ} (K : PentadiagParam2D m n) :
@@ -848,7 +830,8 @@ theorem randomPentadiag2D_inl_mulVec {m n : ℕ} (φ : Fin m × Fin n → ℝ) (
   rw [hmat, paramJac2D_mulVec]
 
 /-- Two-dimensional homotopy map with random pentadiagonal matrix `\overline{A}(\overline{K})`. -/
-noncomputable def pentadiagHomotopy2D {m n : ℕ} (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ)
+@[expose] noncomputable def pentadiagHomotopy2D {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ)
     (β h₁ h₂ : ℝ) (K : PentadiagParam2D m n) (φ : Fin m × Fin n → ℝ) (lam t : ℝ) :
     (Fin m × Fin n → ℝ) × ℝ :=
   ((1 - t) • (randomPentadiag2D K *ᵥ φ) + D *ᵥ φ + (t * β) • vecCube φ - lam • φ,
@@ -858,11 +841,11 @@ theorem pentadiagHomotopy2D_def {m n : ℕ} (D : Matrix (Fin m × Fin n) (Fin m 
     (β h₁ h₂ : ℝ) (K : PentadiagParam2D m n) (φ : Fin m × Fin n → ℝ) (lam t : ℝ) :
     pentadiagHomotopy2D D β h₁ h₂ K φ lam t =
       ((1 - t) • (randomPentadiag2D K *ᵥ φ) + D *ᵥ φ + (t * β) • vecCube φ - lam • φ,
-        (1 / 2 : ℝ) * (1 / (h₁ * h₂) - dotProduct φ φ)) :=
-  rfl
+        (1 / 2 : ℝ) * (1 / (h₁ * h₂) - dotProduct φ φ)) := rfl
 
 /-- Parameter-extended pentadiagonal homotopy map `\tilde{H}(\varphi, \lambda, t, \overline{K})`. -/
-noncomputable def extPentadiagHomotopy2D {m n : ℕ} (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ)
+@[expose] noncomputable def extPentadiagHomotopy2D {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ)
     (β h₁ h₂ : ℝ) (z : ((Fin m × Fin n → ℝ) × ℝ × ℝ) × PentadiagParam2D m n) :
     (Fin m × Fin n → ℝ) × ℝ :=
   pentadiagHomotopy2D D β h₁ h₂ z.2 z.1.1 z.1.2.1 z.1.2.2
@@ -870,10 +853,11 @@ noncomputable def extPentadiagHomotopy2D {m n : ℕ} (D : Matrix (Fin m × Fin n
 @[simp, grind =]
 theorem extPentadiagHomotopy2D_apply {m n : ℕ} (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ)
     (β h₁ h₂ : ℝ) (z : ((Fin m × Fin n → ℝ) × ℝ × ℝ) × PentadiagParam2D m n) :
-    extPentadiagHomotopy2D D β h₁ h₂ z = pentadiagHomotopy2D D β h₁ h₂ z.2 z.1.1 z.1.2.1 z.1.2.2 :=
-  rfl
+    extPentadiagHomotopy2D D β h₁ h₂ z =
+      pentadiagHomotopy2D D β h₁ h₂ z.2 z.1.1 z.1.2.1 z.1.2.2 := rfl
 
-private noncomputable def universalPentadiag2D (m n : ℕ) :
+/-- Symbolic pentadiagonal matrix `\overline{A}(\overline{K})` over `MvPolynomial`. -/
+@[expose] noncomputable def universalPentadiag2D (m n : ℕ) :
     Matrix (Fin m × Fin n) (Fin m × Fin n)
       (MvPolynomial ((Fin m × Fin (2 * n - 1)) ⊕ (Fin (m - 1) × Fin n)) ℝ) :=
   (universalBlockTridiag2D m n).map (MvPolynomial.rename Sum.inl) +
@@ -884,40 +868,41 @@ private noncomputable def universalPentadiag2D (m n : ℕ) :
         else 0
       else 0
 
-private noncomputable def pentadiagDiscriminantPoly2D {m n : ℕ}
+theorem universalPentadiag2D_def (m n : ℕ) :
+    universalPentadiag2D m n =
+      (universalBlockTridiag2D m n).map (MvPolynomial.rename Sum.inl) +
+        Matrix.of fun p q ↦
+          if p.2 = q.2 then
+            if h1 : p.1.1 + 1 = q.1.1 then MvPolynomial.X (Sum.inr (⟨p.1.1, by omega⟩, p.2))
+            else if h2 : q.1.1 + 1 = p.1.1 then MvPolynomial.X (Sum.inr (⟨q.1.1, by omega⟩, p.2))
+            else 0
+          else 0 := rfl
+
+@[simp, grind =]
+theorem universalPentadiag2D_apply (m n : ℕ) (p q : Fin m × Fin n) :
+    universalPentadiag2D m n p q =
+      MvPolynomial.rename Sum.inl (universalBlockTridiag2D m n p q) +
+        (if p.2 = q.2 then
+          if h1 : p.1.1 + 1 = q.1.1 then MvPolynomial.X (Sum.inr (⟨p.1.1, by omega⟩, p.2))
+          else if h2 : q.1.1 + 1 = p.1.1 then MvPolynomial.X (Sum.inr (⟨q.1.1, by omega⟩, p.2))
+          else 0
+        else 0) := rfl
+
+/-- Discriminant polynomial `\overline{R}(\overline{K}) = discr(det(x I - (\overline{A} + D)))`
+in `MvPolynomial`. -/
+@[expose] noncomputable def pentadiagDiscriminantPoly2D {m n : ℕ}
     (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
     MvPolynomial ((Fin m × Fin (2 * n - 1)) ⊕ (Fin (m - 1) × Fin n)) ℝ :=
   (universalPentadiag2D m n + D.map MvPolynomial.C).charpoly.discr
 
-private lemma ringHom_map_discr_of_monic {R S : Type*} [CommRing R] [CommRing S]
-    (φ : R →+* S) {f : Polynomial R} (hf : f.Monic) :
-    φ f.discr = (f.map φ).discr := by
-  nontriviality S
-  have hmf : (f.map φ).Monic := hf.map φ
-  have hdeg : (f.map φ).natDegree = f.natDegree := hf.natDegree_map φ
-  rcases Nat.eq_zero_or_pos f.natDegree with hdeg0 | hdegpos
-  · obtain rfl : f = 1 := Polynomial.eq_one_of_monic_natDegree_zero hf hdeg0
-    rw [← Polynomial.C_1, Polynomial.discr_C, map_one, Polynomial.map_C, map_one,
-      Polynomial.discr_C]
-  · have hdeg_pos : 0 < f.degree := Polynomial.natDegree_pos_iff_degree_pos.mp hdegpos
-    have hdeg_pos' : 0 < (f.map φ).degree := by
-      rw [← Polynomial.natDegree_pos_iff_degree_pos, hdeg]; exact hdegpos
-    have h1 := congrArg φ (Polynomial.resultant_deriv hdeg_pos)
-    have h2 := Polynomial.resultant_deriv hdeg_pos'
-    rw [hf.leadingCoeff, mul_one, map_mul, map_pow, map_neg, map_one,
-      ← Polynomial.resultant_map_map] at h1
-    rw [hmf.leadingCoeff, mul_one, Polynomial.derivative_map, hdeg] at h2
-    have hsign_eq : (-1 : S) ^ (f.natDegree * (f.natDegree - 1) / 2) * φ f.discr =
-        (-1 : S) ^ (f.natDegree * (f.natDegree - 1) / 2) * (f.map φ).discr := by rw [← h1, ← h2]
-    have hsq : ((-1 : S) ^ (f.natDegree * (f.natDegree - 1) / 2)) *
-        ((-1 : S) ^ (f.natDegree * (f.natDegree - 1) / 2)) = 1 := by
-      rw [← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow]
-    calc φ f.discr = ((-1 : S) ^ (f.natDegree * (f.natDegree - 1) / 2)) *
-          (((-1 : S) ^ (f.natDegree * (f.natDegree - 1) / 2)) * φ f.discr) := by
-            rw [← mul_assoc, hsq, one_mul]
-      _ = (f.map φ).discr := by rw [hsign_eq, ← mul_assoc, hsq, one_mul]
+theorem pentadiagDiscriminantPoly2D_def {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
+    pentadiagDiscriminantPoly2D D =
+      (universalPentadiag2D m n + D.map MvPolynomial.C).charpoly.discr := rfl
 
-private lemma eval_pentadiagDiscriminantPoly2D {m n : ℕ}
+/-- Evaluating `pentadiagDiscriminantPoly2D D` at `(K₁, K₂)` yields
+`(randomPentadiag2D (K₁, K₂) + D).charpoly.discr`. -/
+theorem eval_pentadiagDiscriminantPoly2D {m n : ℕ}
     (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) (K : PentadiagParam2D m n) :
     MvPolynomial.eval (Sum.elim K.1 K.2) (pentadiagDiscriminantPoly2D D) =
       (randomPentadiag2D K + D).charpoly.discr := by
@@ -942,6 +927,173 @@ private lemma eval_pentadiagDiscriminantPoly2D {m n : ℕ}
       (universalPentadiag2D m n + D.map MvPolynomial.C).charpoly_monic,
     ← hchar, hmat]
 
+private lemma map_pentadiagDiscriminantPoly2D {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
+    (MvPolynomial.aeval (Sum.elim MvPolynomial.X
+      (0 : Fin (m - 1) × Fin n → MvPolynomial (Fin m × Fin (2 * n - 1)) ℝ)))
+      (pentadiagDiscriminantPoly2D D) = charpolyDiscriminantPoly2D D := by
+  let φ : MvPolynomial ((Fin m × Fin (2 * n - 1)) ⊕ (Fin (m - 1) × Fin n)) ℝ →+*
+      MvPolynomial (Fin m × Fin (2 * n - 1)) ℝ :=
+    (MvPolynomial.aeval (Sum.elim MvPolynomial.X
+      (0 : Fin (m - 1) × Fin n → MvPolynomial (Fin m × Fin (2 * n - 1)) ℝ))).toRingHom
+  have hmat : (universalPentadiag2D m n + D.map MvPolynomial.C).map φ =
+      universalBlockTridiag2D m n + D.map MvPolynomial.C := by
+    ext p q
+    have h1 : φ (MvPolynomial.rename Sum.inl (universalBlockTridiag2D m n p q)) =
+        universalBlockTridiag2D m n p q := by
+      simp only [φ, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, MvPolynomial.aeval_rename]
+      change MvPolynomial.aeval MvPolynomial.X (universalBlockTridiag2D m n p q) = _
+      exact MvPolynomial.aeval_X_left_apply _
+    have h3 : φ (if p.2 = q.2 then
+        if h1 : p.1.1 + 1 = q.1.1 then MvPolynomial.X (Sum.inr (⟨p.1.1, by omega⟩, p.2))
+        else if h2 : q.1.1 + 1 = p.1.1 then MvPolynomial.X (Sum.inr (⟨q.1.1, by omega⟩, p.2))
+        else 0 else 0) = 0 := by split_ifs <;> simp [φ]
+    simp only [Matrix.map_apply, Matrix.add_apply, universalPentadiag2D, Matrix.of_apply,
+      map_add, h1, h3, add_zero]; simp [φ]
+  have hchar : ((universalPentadiag2D m n + D.map MvPolynomial.C).map φ).charpoly =
+      (universalPentadiag2D m n + D.map MvPolynomial.C).charpoly.map φ := by
+    simp only [Matrix.charpoly, Matrix.charmatrix_map]
+    exact (RingHom.map_det (Polynomial.mapRingHom φ) _).symm
+  change φ (pentadiagDiscriminantPoly2D D) = charpolyDiscriminantPoly2D D
+  rw [pentadiagDiscriminantPoly2D, ringHom_map_discr_of_monic φ
+    (universalPentadiag2D m n + D.map MvPolynomial.C).charpoly_monic, ← hchar, hmat]; rfl
+
+/-- The pentadiagonal discriminant polynomial `pentadiagDiscriminantPoly2D D` is nonzero. -/
+theorem pentadiagDiscriminantPoly2D_ne_zero {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
+    pentadiagDiscriminantPoly2D D ≠ 0 :=
+  fun h0 ↦ charpolyDiscriminantPoly2D_ne_zero D
+    (by rw [← map_pentadiagDiscriminantPoly2D D, h0, map_zero])
+
+/-- Exceptional parameter set `\overline{U}₁` where `\overline{A}(\overline{K}) + D` fails to
+have simple eigenvalues. -/
+def multipleEigenvalueSetPentadiag2D {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) : Set (PentadiagParam2D m n) :=
+  {K | ¬ HasSimpleEigenvalues (randomPentadiag2D K + D)}
+
+theorem mem_multipleEigenvalueSetPentadiag2D_iff {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) (K : PentadiagParam2D m n) :
+    K ∈ multipleEigenvalueSetPentadiag2D D ↔
+      ¬ HasSimpleEigenvalues (randomPentadiag2D K + D) := Iff.rfl
+
+/-- `multipleEigenvalueSetPentadiag2D D` coincides with the zero locus of
+`pentadiagDiscriminantPoly2D D`. -/
+theorem multipleEigenvalueSetPentadiag2D_eq_zeroLocus {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
+    multipleEigenvalueSetPentadiag2D D =
+      {K : PentadiagParam2D m n |
+        MvPolynomial.eval (Sum.elim K.1 K.2) (pentadiagDiscriminantPoly2D D) = 0} := by
+  ext K
+  simp only [multipleEigenvalueSetPentadiag2D, Set.mem_ofPred_eq,
+    hasSimpleEigenvalues_iff_discr_ne_zero, not_not, eval_pentadiagDiscriminantPoly2D]
+
+private noncomputable def pentadiagParamIso (m n : ℕ) :
+    PentadiagParam2D m n ≃ᵢ
+      (((Fin m × Fin (2 * n - 1)) ⊕ (Fin (m - 1) × Fin n)) → ℝ) where
+  toFun K := Sum.elim K.1 K.2
+  invFun f := (fun a ↦ f (Sum.inl a), fun b ↦ f (Sum.inr b))
+  left_inv := fun ⟨_, _⟩ ↦ by ext <;> rfl
+  right_inv f := by ext x; cases x <;> rfl
+  isometry_toFun K L := by
+    rw [Prod.edist_eq, edist_pi_def, edist_pi_def, edist_pi_def]
+    refine le_antisymm (Finset.sup_le fun x _ ↦ ?_)
+      (sup_le (Finset.sup_le fun a _ ↦ ?_) (Finset.sup_le fun b _ ↦ ?_))
+    · cases x <;> [exact le_sup_of_le_left (Finset.le_sup (f := fun b ↦ edist (K.1 b) (L.1 b))
+        (Finset.mem_univ _));
+        exact le_sup_of_le_right (Finset.le_sup (f := fun b ↦ edist (K.2 b) (L.2 b))
+          (Finset.mem_univ _))]
+    · exact Finset.le_sup (f := fun x ↦ edist (Sum.elim K.1 K.2 x) (Sum.elim L.1 L.2 x))
+        (Finset.mem_univ (Sum.inl a))
+    · exact Finset.le_sup (f := fun x ↦ edist (Sum.elim K.1 K.2 x) (Sum.elim L.1 L.2 x))
+        (Finset.mem_univ (Sum.inr b))
+
+private lemma image_multipleEigenvalueSetPentadiag2D {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
+    pentadiagParamIso m n '' multipleEigenvalueSetPentadiag2D D =
+      {f : ((Fin m × Fin (2 * n - 1)) ⊕ (Fin (m - 1) × Fin n)) → ℝ |
+        MvPolynomial.eval f (pentadiagDiscriminantPoly2D D) = 0} := by
+  rw [multipleEigenvalueSetPentadiag2D_eq_zeroLocus]
+  ext f
+  exact ⟨by rintro ⟨K, hK, rfl⟩; exact hK, fun hf ↦
+    ⟨(pentadiagParamIso m n).symm f, by
+      dsimp only [Set.mem_ofPred_eq] at hf ⊢
+      rwa [show Sum.elim ((pentadiagParamIso m n).symm f).1 ((pentadiagParamIso m n).symm f).2 = f
+        from by ext x; cases x <;> rfl],
+      (pentadiagParamIso m n).apply_symm_apply f⟩⟩
+
+/-- **Lemma 3.16 (closedness)**: `multipleEigenvalueSetPentadiag2D D` is closed. -/
+theorem isClosed_multipleEigenvalueSetPentadiag2D {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
+    IsClosed (multipleEigenvalueSetPentadiag2D D) :=
+  (pentadiagParamIso m n).toHomeomorph.isClosed_image.mp (by
+    change IsClosed (pentadiagParamIso m n '' multipleEigenvalueSetPentadiag2D D)
+    rw [image_multipleEigenvalueSetPentadiag2D]
+    exact isClosed_mvPolynomial_zeroLocus (pentadiagDiscriminantPoly2D D))
+
+/-- **Lemma 3.16 (Hausdorff codimension)**: `multipleEigenvalueSetPentadiag2D D` has Hausdorff
+dimension at most `m * (2 * n - 1) + (m - 1) * n - 1`. -/
+theorem dimH_multipleEigenvalueSetPentadiag2D_le {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
+    dimH (multipleEigenvalueSetPentadiag2D D) ≤
+      ((m * (2 * n - 1) + (m - 1) * n - 1 : ℕ) : ℝ≥0∞) := by
+  rw [← (pentadiagParamIso m n).dimH_image, image_multipleEigenvalueSetPentadiag2D]
+  simpa using dimH_mvPolynomial_zeroLocus_le (pentadiagDiscriminantPoly2D D)
+    (pentadiagDiscriminantPoly2D_ne_zero D)
+
+/-- **Lemma 3.16 (empty interior)**: `multipleEigenvalueSetPentadiag2D D` has empty interior. -/
+theorem interior_multipleEigenvalueSetPentadiag2D {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
+    interior (multipleEigenvalueSetPentadiag2D D) = ∅ := by
+  rw [← Set.image_eq_empty (f := (pentadiagParamIso m n).toHomeomorph),
+    (pentadiagParamIso m n).toHomeomorph.image_interior]
+  change interior (pentadiagParamIso m n '' multipleEigenvalueSetPentadiag2D D) = ∅
+  rw [image_multipleEigenvalueSetPentadiag2D]
+  exact interior_mvPolynomial_zeroLocus (pentadiagDiscriminantPoly2D D)
+    (pentadiagDiscriminantPoly2D_ne_zero D)
+
+/-- **Lemma 3.16 (dense complement)**: pentadiagonal parameters with simple eigenvalues are dense
+in `PentadiagParam2D m n`. -/
+theorem dense_compl_multipleEigenvalueSetPentadiag2D {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
+    Dense (multipleEigenvalueSetPentadiag2D D)ᶜ :=
+  interior_eq_empty_iff_dense_compl.mp (interior_multipleEigenvalueSetPentadiag2D D)
+
+/-- **Lemma 3.16 (nowhere dense)**: `multipleEigenvalueSetPentadiag2D D` is nowhere dense. -/
+theorem isNowhereDense_multipleEigenvalueSetPentadiag2D {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
+    IsNowhereDense (multipleEigenvalueSetPentadiag2D D) := by
+  rw [IsNowhereDense, (isClosed_multipleEigenvalueSetPentadiag2D D).closure_eq]
+  exact interior_multipleEigenvalueSetPentadiag2D D
+
+/-- For `2 ≤ m * n`, `pentadiagDiscriminantPoly2D D` is not a unit. -/
+theorem not_isUnit_pentadiagDiscriminantPoly2D {m n : ℕ} (hmn : 2 ≤ m * n)
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
+    ¬ IsUnit (pentadiagDiscriminantPoly2D D) :=
+  fun hunit ↦ not_isUnit_charpolyDiscriminantPoly2D hmn D
+    (map_pentadiagDiscriminantPoly2D D ▸ hunit.map
+      (MvPolynomial.aeval (Sum.elim MvPolynomial.X
+        (0 : Fin (m - 1) × Fin n → MvPolynomial (Fin m × Fin (2 * n - 1)) ℝ))).toRingHom)
+
+/-- **Lemma 3.16 (algebraic codimension bound)**: quotienting by `pentadiagDiscriminantPoly2D D`
+decreases Krull dimension by at least `1`. -/
+theorem ringKrullDim_quotient_pentadiagDiscriminantPoly2D_add_one_le {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
+    ringKrullDim (MvPolynomial ((Fin m × Fin (2 * n - 1)) ⊕ (Fin (m - 1) × Fin n)) ℝ ⧸
+        Ideal.span {pentadiagDiscriminantPoly2D D}) + 1 ≤
+      ringKrullDim (MvPolynomial ((Fin m × Fin (2 * n - 1)) ⊕ (Fin (m - 1) × Fin n)) ℝ) :=
+  ringKrullDim_quotient_mvPolynomial_add_one_le (pentadiagDiscriminantPoly2D D)
+    (pentadiagDiscriminantPoly2D_ne_zero D)
+
+/-- **Lemma 3.16 (exact algebraic codimension 1)**: for `2 ≤ m * n`, the pentadiagonal
+discriminant hypersurface quotient has Krull codimension `1`. -/
+theorem ringKrullDim_quotient_pentadiagDiscriminantPoly2D_add_one_eq {m n : ℕ}
+    (hmn : 2 ≤ m * n) (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
+    ringKrullDim (MvPolynomial ((Fin m × Fin (2 * n - 1)) ⊕ (Fin (m - 1) × Fin n)) ℝ ⧸
+        Ideal.span {pentadiagDiscriminantPoly2D D}) + 1 =
+      ringKrullDim (MvPolynomial ((Fin m × Fin (2 * n - 1)) ⊕ (Fin (m - 1) × Fin n)) ℝ) :=
+  ringKrullDim_quotient_mvPolynomial_add_one_eq (pentadiagDiscriminantPoly2D D)
+    (pentadiagDiscriminantPoly2D_ne_zero D) (not_isUnit_pentadiagDiscriminantPoly2D hmn D)
+
 private lemma eval_eval_sumRingEquiv {ι₁ ι₂ : Type*} (P : MvPolynomial (ι₁ ⊕ ι₂) ℝ)
     (x₁ : ι₁ → ℝ) (x₂ : ι₂ → ℝ) :
     MvPolynomial.eval x₁ (MvPolynomial.map (MvPolynomial.eval x₂)
@@ -959,24 +1111,7 @@ Lebesgue-almost every `\overline{K} : PentadiagParam2D m n`. -/
 theorem ae_simpleEigenvalues_randomPentadiag2D {m n : ℕ}
     (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
     volume {K : PentadiagParam2D m n | ¬ HasSimpleEigenvalues (randomPentadiag2D K + D)} = 0 := by
-  have hpoly_ne : pentadiagDiscriminantPoly2D D ≠ 0 := by
-    intro h0
-    have htriv : charpolyDiscriminantPoly2D D = 0 := by
-      have hne := charpolyDiscriminantPoly2D_ne_zero D
-      have hnull := MvPolynomial.volume_setOfPred_eval_eq_zero (charpolyDiscriminantPoly2D D) hne
-      have huniv :
-          {K : TridiagParam2D m n | MvPolynomial.eval K (charpolyDiscriminantPoly2D D) = 0} =
-            Set.univ := by
-        ext K; simp only [mem_ofPred_eq, mem_univ, iff_true]
-        have hev : (randomPentadiag2D (K, 0) + D).charpoly.discr = 0 := by
-          rw [← eval_pentadiagDiscriminantPoly2D D (K, 0), h0, map_zero]
-        have hmat : randomPentadiag2D (K, 0) = randomBlockTridiag2D K := by
-          ext p q; simp only [randomPentadiag2D_apply, Pi.zero_apply]; split_ifs <;> ring
-        rw [hmat, ← eval_charpolyDiscriminantPoly2D] at hev; exact hev
-      have hpos : 0 < volume (Set.univ : Set (TridiagParam2D m n)) :=
-        MeasureTheory.Measure.measure_univ_pos.mpr (NeZero.ne _)
-      exact absurd (huniv ▸ hnull) hpos.ne'
-    exact charpolyDiscriminantPoly2D_ne_zero D htriv
+  have hpoly_ne := pentadiagDiscriminantPoly2D_ne_zero D
   let Q := MvPolynomial.sumRingEquiv ℝ (Fin m × Fin (2 * n - 1)) (Fin (m - 1) × Fin n)
     (pentadiagDiscriminantPoly2D D)
   have hQ_ne : Q ≠ 0 := by
@@ -984,20 +1119,8 @@ theorem ae_simpleEigenvalues_randomPentadiag2D {m n : ℕ}
     exact hpoly_ne ((MvPolynomial.sumRingEquiv ℝ _ _).injective (by rw [map_zero]; exact hQ0))
   obtain ⟨mon, hmon⟩ := MvPolynomial.support_nonempty.mpr hQ_ne
   have hcoeff_ne : Q.coeff mon ≠ 0 := MvPolynomial.mem_support_iff.mp hmon
-  let T : Set (PentadiagParam2D m n) :=
-    {K : PentadiagParam2D m n |
-      MvPolynomial.eval (Sum.elim K.1 K.2) (pentadiagDiscriminantPoly2D D) = 0}
-  have hT_meas : MeasurableSet T := by
-    have hev_meas : Measurable (fun K : PentadiagParam2D m n ↦
-        MvPolynomial.eval (Sum.elim K.1 K.2) (pentadiagDiscriminantPoly2D D)) := by
-      have h1 := MvPolynomial.measurable_eval (pentadiagDiscriminantPoly2D D)
-      have h2 : Measurable (fun K : PentadiagParam2D m n ↦ Sum.elim K.1 K.2) :=
-        measurable_pi_iff.mpr fun x ↦ by
-          cases x
-          · exact (measurable_pi_apply _).comp measurable_fst
-          · exact (measurable_pi_apply _).comp measurable_snd
-      exact h1.comp h2
-    exact hev_meas (measurableSet_singleton 0)
+  let T : Set (PentadiagParam2D m n) := multipleEigenvalueSetPentadiag2D D
+  have hT_meas : MeasurableSet T := (isClosed_multipleEigenvalueSetPentadiag2D D).measurableSet
   have hae : (fun K₂ : Fin (m - 1) × Fin n → ℝ ↦
       volume ((fun K₁ : TridiagParam2D m n ↦ (K₁, K₂)) ⁻¹' T)) =ᵐ[volume] 0 := by
     filter_upwards [compl_mem_ae_iff.2
@@ -1010,28 +1133,34 @@ theorem ae_simpleEigenvalues_randomPentadiag2D {m n : ℕ}
     have hslice : ((fun K₁ : TridiagParam2D m n ↦ (K₁, K₂)) ⁻¹' T) =
         {K₁ : TridiagParam2D m n |
           MvPolynomial.eval K₁ (MvPolynomial.map (MvPolynomial.eval K₂) Q) = 0} := by
-      ext K₁; simp only [Set.mem_preimage, Set.mem_ofPred_eq, T, Q, eval_eval_sumRingEquiv]
+      ext K₁
+      simp only [Set.mem_preimage, Set.mem_ofPred_eq, T, Q,
+        multipleEigenvalueSetPentadiag2D_eq_zeroLocus, eval_eval_sumRingEquiv]
     rw [hslice]
     exact MvPolynomial.volume_setOfPred_eval_eq_zero _ hmap_ne
-  have hT_null : volume T = 0 := by
-    change (volume.prod volume) T = 0
-    rw [MeasureTheory.Measure.prod_apply_symm hT_meas, lintegral_congr_ae hae]
-    simp
-  have heq : {K : PentadiagParam2D m n | ¬ HasSimpleEigenvalues (randomPentadiag2D K + D)} = T := by
-    ext K
-    simp only [Set.mem_ofPred_eq, T, eval_pentadiagDiscriminantPoly2D,
-      hasSimpleEigenvalues_iff_discr_ne_zero, not_not]
-  rwa [heq]
+  change (volume.prod volume) T = 0
+  rw [MeasureTheory.Measure.prod_apply_symm hT_meas, lintegral_congr_ae hae]; simp
 
 /-- Parameter domain `ℝ^(3mn - m - n) \ \overline{U}₂` of pentadiagonal parameter pairs
 whose off-diagonal entries `a_{j, j+1}^{(i)}` and `b_j^{(i)}` are all nonpositive. -/
 def nonposOffDiagPentadiagParam2D (m n : ℕ) : Set (PentadiagParam2D m n) :=
   {K | K.1 ∈ nonposOffDiagParam2D m n ∧ ∀ (i : Fin (m - 1)) (j : Fin n), K.2 (i, j) ≤ 0}
 
+theorem mem_nonposOffDiagPentadiagParam2D_iff {m n : ℕ} (K : PentadiagParam2D m n) :
+    K ∈ nonposOffDiagPentadiagParam2D m n ↔
+      K.1 ∈ nonposOffDiagParam2D m n ∧ ∀ (i : Fin (m - 1)) (j : Fin n), K.2 (i, j) ≤ 0 := Iff.rfl
+
 /-- Open interior of `nonposOffDiagPentadiagParam2D m n` where all off-diagonal pentadiagonal
 entries are strictly negative. -/
 def negOffDiagPentadiagParam2D (m n : ℕ) : Set (PentadiagParam2D m n) :=
   {K | K.1 ∈ negOffDiagParam2D m n ∧ ∀ (i : Fin (m - 1)) (j : Fin n), K.2 (i, j) < 0}
+
+theorem mem_negOffDiagPentadiagParam2D_iff {m n : ℕ} (K : PentadiagParam2D m n) :
+    K ∈ negOffDiagPentadiagParam2D m n ↔
+      K.1 ∈ negOffDiagParam2D m n ∧ ∀ (i : Fin (m - 1)) (j : Fin n), K.2 (i, j) < 0 := Iff.rfl
+
+theorem nonempty_negOffDiagPentadiagParam2D (m n : ℕ) : (negOffDiagPentadiagParam2D m n).Nonempty :=
+  ⟨(fun _ ↦ -1, fun _ ↦ -1), fun _ _ _ ↦ by norm_num, fun _ _ ↦ by norm_num⟩
 
 theorem negOffDiagPentadiagParam2D_subset_nonposOffDiagPentadiagParam2D (m n : ℕ) :
     negOffDiagPentadiagParam2D m n ⊆ nonposOffDiagPentadiagParam2D m n :=
@@ -1097,30 +1226,26 @@ private lemma pentadiagOp2D_stencilOpHyp {m n : ℕ} {h₁ h₂ : ℝ} (hh₁ : 
       smul_eq_mul, mul_zero, sub_zero, randomPentadiag2D_apply]
     rcases (gridAdj_iff_cases p q).mp hadj with ⟨hq2, hR | hL⟩ | ⟨hq1, _⟩
     · have htrid : randomBlockTridiag2D K.1 p q = 0 := by
-        simp only [randomBlockTridiag2D_apply]; rw [ite_eq_right_iff.mpr (fun h ↦ by omega)]
-      have hq_eq : (q.1, p.2) = q := Prod.ext rfl hq2
+        simp [randomBlockTridiag2D_apply, show p.1 ≠ q.1 by omega]
       have hstiff : stiffness2D h₁ h₂ v p q < 0 := by
-        simpa only [hq_eq] using stiffness2D_adj_fst_neg hh₁ h₂ v p.1 q.1 p.2 (Or.inl hR)
+        simpa only [show (q.1, p.2) = q from Prod.ext rfl hq2] using
+          stiffness2D_adj_fst_neg hh₁ h₂ v p.1 q.1 p.2 (Or.inl hR)
       rw [htrid, zero_add, ite_eq_left_iff.mpr (fun h ↦ (h hq2).elim)]
       simp only [hR, ↓reduceDIte]
-      have hnp : (1 - t) * K.2 (⟨p.1.1, by omega⟩, p.2) ≤ 0 :=
-        mul_nonpos_of_nonneg_of_nonpos ht1.le (hK.2 _ p.2)
-      linarith
+      have := mul_nonpos_of_nonneg_of_nonpos ht1.le (hK.2 ⟨p.1.1, by omega⟩ p.2); linarith
     · have htrid : randomBlockTridiag2D K.1 p q = 0 := by
-        simp only [randomBlockTridiag2D_apply]; rw [ite_eq_right_iff.mpr (fun h ↦ by omega)]
-      have hq_eq : (q.1, p.2) = q := Prod.ext rfl hq2
+        simp [randomBlockTridiag2D_apply, show p.1 ≠ q.1 by omega]
       have hstiff : stiffness2D h₁ h₂ v p q < 0 := by
-        simpa only [hq_eq] using stiffness2D_adj_fst_neg hh₁ h₂ v p.1 q.1 p.2 (Or.inr hL)
+        simpa only [show (q.1, p.2) = q from Prod.ext rfl hq2] using
+          stiffness2D_adj_fst_neg hh₁ h₂ v p.1 q.1 p.2 (Or.inr hL)
       rw [htrid, zero_add, ite_eq_left_iff.mpr (fun h ↦ (h hq2).elim)]
       simp only [show ¬ p.1.1 + 1 = q.1.1 by omega, hL, ↓reduceDIte]
-      have hnp : (1 - t) * K.2 (⟨q.1.1, by omega⟩, p.2) ≤ 0 :=
-        mul_nonpos_of_nonneg_of_nonpos ht1.le (hK.2 _ p.2)
-      linarith
+      have := mul_nonpos_of_nonneg_of_nonpos ht1.le (hK.2 ⟨q.1.1, by omega⟩ p.2); linarith
     · have hop := homotopyOp2D_stiffness2D_adj_neg hh₁ hh₂ v hK.1 lam ht p q hadj
       simp only [homotopyOp2D_def, Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply,
         Matrix.one_apply_ne hpq, smul_eq_mul, mul_zero, sub_zero] at hop
-      have hp2 : p.2 ≠ q.2 := fun h ↦ by have := congrArg Fin.val h; omega
-      rw [ite_eq_right_iff.mpr (fun h ↦ (hp2 h).elim), add_zero]; exact hop
+      rw [ite_eq_right_iff.mpr (fun h ↦ ((show p.2 ≠ q.2 from
+        fun h2 ↦ by have := congrArg Fin.val h2; omega) h).elim), add_zero]; exact hop
   not_adj_zero p q hpq hnadj := by
     have hop := homotopyOp2D_stiffness2D_of_not_adj h₁ h₂ v K.1 lam t p q hpq hnadj
     simp only [homotopyOp2D_def, Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply,
@@ -1128,14 +1253,12 @@ private lemma pentadiagOp2D_stencilOpHyp {m n : ℕ} {h₁ h₂ : ℝ} (hh₁ : 
     simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply_ne hpq,
       smul_eq_mul, mul_zero, sub_zero, randomPentadiag2D_apply]
     by_cases hp2 : p.2 = q.2
-    · rw [ite_eq_left_iff.mpr (fun h ↦ (h hp2).elim)]
-      have h1 : ¬ p.1.1 + 1 = q.1.1 :=
-        fun h ↦ hnadj ((gridAdj_iff_cases p q).mpr (Or.inl ⟨hp2, Or.inl h⟩))
-      have h2 : ¬ q.1.1 + 1 = p.1.1 :=
-        fun h ↦ hnadj ((gridAdj_iff_cases p q).mpr (Or.inl ⟨hp2, Or.inr h⟩))
-      rw [dite_eq_right_iff.mpr (fun h ↦ (h1 h).elim),
-        dite_eq_right_iff.mpr (fun h ↦ (h2 h).elim), add_zero]
-      exact hop
+    · rw [ite_eq_left_iff.mpr (fun h ↦ (h hp2).elim),
+        dite_eq_right_iff.mpr
+          (fun h ↦ (hnadj ((gridAdj_iff_cases p q).mpr (Or.inl ⟨hp2, Or.inl h⟩))).elim),
+        dite_eq_right_iff.mpr
+          (fun h ↦ (hnadj ((gridAdj_iff_cases p q).mpr (Or.inl ⟨hp2, Or.inr h⟩))).elim),
+        add_zero]; exact hop
     · rw [ite_eq_right_iff.mpr (fun h ↦ (hp2 h).elim), add_zero]; exact hop
   mulVec_zero_at_zero p hφ := by
     have hp := congrFun hsol p
@@ -1174,25 +1297,8 @@ theorem ae_isRegularValue_pentadiagHomotopy2D {m n : ℕ} (hn6 : 6 ≤ n) (hnm :
           pentadiagHomotopy2D (stiffness2D h₁ h₂ v) β h₁ h₂ K z.1 z.2.1 z.2.2)
           (φ, lam, t))} = 0 := by
   let D := stiffness2D h₁ h₂ v
-  let multSet : Set (PentadiagParam2D m n) :=
-    {K | ¬ HasSimpleEigenvalues (randomPentadiag2D K + D)}
-  have hmult_closed : IsClosed multSet := by
-    have heq : multSet = (fun K : PentadiagParam2D m n ↦
-        MvPolynomial.eval (Sum.elim K.1 K.2) (pentadiagDiscriminantPoly2D D)) ⁻¹' {0} := by
-      ext K
-      simp [multSet, eval_pentadiagDiscriminantPoly2D, hasSimpleEigenvalues_iff_discr_ne_zero]
-    have hcont : Continuous (fun f : (Fin m × Fin (2 * n - 1)) ⊕ (Fin (m - 1) × Fin n) → ℝ ↦
-        MvPolynomial.eval f (pentadiagDiscriminantPoly2D D)) := by
-      induction (pentadiagDiscriminantPoly2D D) using MvPolynomial.induction_on with
-      | C a => simp [continuous_const]
-      | add P Q hP hQ => simp only [map_add]; exact hP.add hQ
-      | mul_X P i hP => simp only [map_mul, MvPolynomial.eval_X]; exact hP.mul (continuous_apply i)
-    have helim : Continuous (fun K : PentadiagParam2D m n ↦ Sum.elim K.1 K.2) :=
-      continuous_pi fun x ↦ by
-        cases x
-        · exact (continuous_apply _).comp continuous_fst
-        · exact (continuous_apply _).comp continuous_snd
-    rw [heq]; exact isClosed_singleton.preimage (hcont.comp helim)
+  let multSet : Set (PentadiagParam2D m n) := multipleEigenvalueSetPentadiag2D D
+  have hmult_closed : IsClosed multSet := isClosed_multipleEigenvalueSetPentadiag2D D
   let M : Set ((Fin m × Fin n → ℝ) × ℝ × ℝ) := {z | z.2.2 < 1}
   let P : Set (PentadiagParam2D m n) := negOffDiagPentadiagParam2D m n \ multSet
   have : (volume : Measure (PentadiagParam2D m n)).IsAddLeftInvariant :=
@@ -1363,8 +1469,7 @@ theorem exists_not_surjective_fderiv_extPentadiagHomotopy2D_compl_literalPosOrth
         simp only [htrid0, hne0, ↓reduceIte, add_zero, zero_mul]
     · change ∑ i : Fin m, ((1 - t) • randomPentadiag2D (K₁, 0) + stiffness2D h₁ h₂ v -
         (0 : ℝ) • (1 : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ)) (i, ⟨0, by omega⟩) q = 0
-      rw [hmat0]
-      exact hrow0 q
+      rw [hmat0]; exact hrow0 q
 
 /-- Disproof of universal `0`-regularity of `extPentadiagHomotopy2D` on `t ∈ [0, 1)` over the
 literal positive-orthant complement `ℝ^(3mn - m - n) \ (\overline{U}₁ ∪ (ℝ⁺)^(3mn - m - n))` of
@@ -1384,10 +1489,9 @@ theorem not_forall_isRegularValue_extPentadiagHomotopy2D_compl_literalPosOrthant
   intro hall
   obtain ⟨K, φ, lam, t, hK, ht, hz, hnsurj⟩ :=
     exists_not_surjective_fderiv_extPentadiagHomotopy2D_compl_literalPosOrthant
-      (le_refl 6) (le_refl 6) zero_lt_one zero_lt_one 1 0
+      le_rfl le_rfl zero_lt_one zero_lt_one 1 0
   exact hnsurj (hall 6 6 le_rfl le_rfl 1 1 1 zero_lt_one zero_lt_one zero_lt_one 0
     (fun _ ↦ le_rfl) K hK φ lam t ht hz)
 
 end Pentadiagonal322
-
 end Papers.arxiv_2101_09043

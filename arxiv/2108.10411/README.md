@@ -1,18 +1,20 @@
-# Formalization of `arXiv:2108.10411v1`: *StreaMRAK a Streaming Multi-Resolution Adaptive Kernel Algorithm*
+# Formalization of `arXiv:2108.10411v2`: *StreaMRAK a Streaming Multi-Resolution Adaptive Kernel Algorithm*
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *StreaMRAK a Streaming Multi-Resolution Adaptive Kernel Algorithm*
 - **Author(s)**: Andreas Oslandsbotn, Zeljko Kereta, Valeriya Naumova, Yoav Freund, Alexander Cloninger
 - **Copyright**: Copyright © 2021 Andreas Oslandsbotn, Zeljko Kereta, Valeriya Naumova, Yoav Freund, Alexander Cloninger (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.10411 (`arXiv:2108.10411v1`); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2108.10411 (`arXiv:2108.10411v2`); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and documentation (see [Formalization Notes](#formalization-notes)) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope & Overview
 
-This directory formalizes the mathematical definitions, algorithms, data structures, complexity bounds, Laplacian-pyramid kernel ridge regression (LP-KRR) spectral convergence theory, and experimental benchmark formulations in `arXiv:2108.10411v1` (`manuscript.tex` and `Appendix.tex`).
+This directory formalizes the mathematical definitions, algorithms, data structures, complexity bounds, Laplacian-pyramid kernel ridge regression (LP-KRR) spectral convergence theory, and experimental benchmark formulations in `arXiv:2108.10411v2` (`manuscript.tex` and `Appendix.tex`).
 
 - **Wendland Gaussian stability bound**: Wendland's separation-distance Gaussian minimum-eigenvalue lower bound (`RadialBasis.wendland_gaussian_minEigenvalue_bound`, Wendland, *Scattered Data Approximation*, 2004, Theorem 12.3 & Corollary 12.4) is proved unconditionally under standard Lean axioms in `PaperLib.NumericalAnalysis.ScatteredData.GaussianStability` and `PaperLib.NumericalAnalysis.ScatteredData.RadialPolynomialWindow` and applied in [`ConvergenceRates.lean`](Papers/arxiv_2108_10411/ConvergenceRates.lean) (`lp_krr_wendland_rate_bound`) to obtain Theorem 5.5.
 - **Deterministic and expected-value specifications**: Empirical runtime and mean-squared-error tables (Tables 1–4) and stochastic streaming sample-path simulations are represented via their deterministic and expected-value mathematical specifications rather than numerical runs.
@@ -26,11 +28,11 @@ This directory formalizes the mathematical definitions, algorithms, data structu
   7. [`Analysis.lean`](Papers/arxiv_2108_10411/Analysis.lean): End-to-end `StreaMRAKPyramid` assembly and non-vacuity witness (`StreaMRAKPyramid`, `witnessPyramid`, `witnessPyramid_wellFormed_and_posDef`, Section 4 and Algorithm A.2), together with coupon-collector and harmonic stopping-time bounds for DCT node and level filling (`log_add_half_le_harmonic`, `couponCollector_expected_trials_eq`, `dct_node_trials_bounds`, `dct_level_trials_bounds`, `dct_node_trials_ambient_bounds`, `dct_node_trials_bounds_of_separated_dim_one`, `lemma_c1_coveringFraction_counterexample`, Section 5.1, Problem 1, Assumption 1, Equations (5.1)–(5.2)).
   8. [`Complexity.lean`](Papers/arxiv_2108_10411/Complexity.lean): Memory and time complexity bounds for the DCT and FALKON solver (`streamrak_memory_bound`, `dct_streamrak_memory_bound`, `dct_insertion_ops_bound`, `dct_insertion_ops_le_five_pow_mul`, `falkon_solver_ops_bound`, `multiRegion_memory_bound`, `multiRegion_insertion_ops_bound`, Section 5.2, Propositions 5.1–5.3 and partitioned-domain complexity), together with the normalized MSE and regression/double-pendulum benchmark formulations (`normalizedMse`, `targetRange`, `varSinusTarget`, `dumbbellTarget`, `doublePendulumLagrangian`, `doublePendulumKinetic_sub_potential_eq_lagrangian`, `doublePendulumCenterOfMassX`, `doublePendulumEnergy_low_lt_high`, Section 6, Equations (6.1)–(6.4)).
 
-See [Formalization Notes](#formalization-notes) for a detailed account of the four statement discrepancies in Sections 5.1, 5.3, and Appendix C of `arXiv:2108.10411v1`, together with their formalized counterexamples and sharp repaired theorems.
+See [Formalization Notes](#formalization-notes) for a detailed account of the four statement discrepancies in Sections 5.1, 5.3, and Appendix C of `arXiv:2108.10411v2`, together with their formalized counterexamples and sharp repaired theorems.
 
 ## Section-to-Module Mapping
 
-| Paper section (`arXiv:2108.10411v1`) | Source items | Lean module | Key declarations / contents |
+| Paper section (`arXiv:2108.10411v2`) | Source items | Lean module | Key declarations / contents |
 | :--- | :--- | :--- | :--- |
 | Section 1 & Section 1.1 (`manuscript.tex`, lines 6–129) | Definitions 1.1–1.2 ($\kappa(\mathcal{A}, \mathbf{x}, r)$, $\mathrm{ddim}(\mathcal{A}, r)$, $\mathrm{ddim}(\mathcal{A}, \mathcal{I})$), special cases of doubling dimension | [`DoublingDimension.lean`](Papers/arxiv_2108_10411/DoublingDimension.lean) | `IsBallCover`, `coveringNumber`, `pointDoublingDim`, `natPointDoublingDim`, `rangeDoublingDim`, `pointDoublingDim_eq_zero_of_large_radius`, `pointDoublingDim_le_ambient_mul_logb_five`, `rangeDoublingDim_eq_zero_of_lt_min_dist` |
 | Section 1.1 & Section 6.3 (`manuscript.tex`, lines 63–72, 749–793) | Double-pendulum state space, Lagrangian Eq. (6.4), low/high energy initializations, center of mass $\overline{M}_x(\mathbf{s}_t)$ | [`Complexity.lean`](Papers/arxiv_2108_10411/Complexity.lean) | `doublePendulumPos1`, `doublePendulumPos2`, `doublePendulumKinetic`, `doublePendulumPotential`, `doublePendulumLagrangian`, `doublePendulumKinetic_sub_potential_eq_lagrangian`, `doublePendulumCenterOfMassX`, `doublePendulumLowEnergyInit`, `doublePendulumHighEnergyInit`, `doublePendulumEnergy_low_lt_high` |
@@ -63,13 +65,13 @@ lake build --no-ansi -q \
 
 ## Formalization Notes
 
-This section records four mathematical statement discrepancies identified in the compiled LaTeX source of Andreas Oslandsbotn, Željko Kereta, Valeriya Naumova, Yoav Freund, and Alexander Cloninger, *StreaMRAK a Streaming Multi-Resolution Adaptive Kernel Algorithm*, `arXiv:2108.10411v1` (`manuscript.tex` and `Appendix.tex`), together with the Lean 4 counterexamples and sharp repaired theorems formalized in [`Papers/arxiv_2108_10411/DoublingDimension.lean`](Papers/arxiv_2108_10411/DoublingDimension.lean), [`Papers/arxiv_2108_10411/Analysis.lean`](Papers/arxiv_2108_10411/Analysis.lean), [`Papers/arxiv_2108_10411/Convergence.lean`](Papers/arxiv_2108_10411/Convergence.lean), and [`Papers/arxiv_2108_10411/ConvergenceRates.lean`](Papers/arxiv_2108_10411/ConvergenceRates.lean).
+This section records four mathematical statement discrepancies identified in the compiled LaTeX source of Andreas Oslandsbotn, Željko Kereta, Valeriya Naumova, Yoav Freund, and Alexander Cloninger, *StreaMRAK a Streaming Multi-Resolution Adaptive Kernel Algorithm*, `arXiv:2108.10411v2` (`manuscript.tex` and `Appendix.tex`), together with the Lean 4 counterexamples and sharp repaired theorems formalized in [`Papers/arxiv_2108_10411/DoublingDimension.lean`](Papers/arxiv_2108_10411/DoublingDimension.lean), [`Papers/arxiv_2108_10411/Analysis.lean`](Papers/arxiv_2108_10411/Analysis.lean), [`Papers/arxiv_2108_10411/Convergence.lean`](Papers/arxiv_2108_10411/Convergence.lean), and [`Papers/arxiv_2108_10411/ConvergenceRates.lean`](Papers/arxiv_2108_10411/ConvergenceRates.lean).
 
 ---
 
 ### 1. Off-by-One Level Index in the LP Residual Recurrence and Product Bound
 
-### Compiled source location (`arXiv:2108.10411v1`)
+### Compiled source location (`arXiv:2108.10411v2`)
 
 - `manuscript.tex`, Section 5.3, Eq. (5.3) (line 579) and Theorem 5.4 (line 586).
 - `Appendix.tex`, Appendix C.1, lines 194 and 199; see also Lemma C.2 (lines 166–188).
@@ -118,7 +120,7 @@ For general strictly positive-definite multiscale radial kernels $k^{(l)}(\mathb
 
 ### 2. Factor-of-$1/2$ Exponent, Series Threshold, and Denominator Positivity in the Gershgorin Rate Bound
 
-### Compiled source location (`arXiv:2108.10411v1`)
+### Compiled source location (`arXiv:2108.10411v2`)
 
 - `manuscript.tex`, Section 5.3, Theorem 5.5, Eq. (5.5) (lines 607–612).
 - `Appendix.tex`, Appendix C.2, lines 264–337 (especially lines 266 and 334).
@@ -158,7 +160,7 @@ Four mathematical points arise in the Appendix C.2 derivation (`Appendix.tex`, l
 
 ### 3. Matrix-Level vs. Subspace-Level Contraction in the Spectrally Band-Limited Residual Bound
 
-### Compiled source location (`arXiv:2108.10411v1`)
+### Compiled source location (`arXiv:2108.10411v2`)
 
 - `manuscript.tex`, Section 5.3, Corollary 5.6 (lines 625–627).
 - `Appendix.tex`, Appendix C.3 (lines 339–341).
@@ -193,7 +195,7 @@ with weak inequality $\le$ because equality is attained on $\sigma_{\text{cut-of
 
 ### 4. Ambient $5^D$ vs. Doubling-Dimension $5^{\mathrm{ddim}(S, r)}$ Upper Bound in Lemma C.1 and Eq. (5.1)
 
-### Compiled source location (`arXiv:2108.10411v1`)
+### Compiled source location (`arXiv:2108.10411v2`)
 
 - `Appendix.tex`, Appendix C, Lemma C.1 (lines 157–164).
 - `manuscript.tex`, Section 5.1, line 485 and Eq. (5.1) (lines 498–501).

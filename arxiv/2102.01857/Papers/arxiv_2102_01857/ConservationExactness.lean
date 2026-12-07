@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrew Giuliani, "A two-dimensional
    stabilized discontinuous Galerkin method on curvilinear embedded boundary grids",
-   arXiv:2102.01857 (v1), https://arxiv.org/abs/2102.01857. Original paper copyright (c) 2021
+   arXiv:2102.01857 (v2), https://arxiv.org/abs/2102.01857. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # $p$-Exactness, Conservation, Monotonicity Dichotomy, and Algorithm S3.1 for State Redistribution
 
 Main theoretical properties and implementation loop of two-dimensional cut-cell discontinuous
-Galerkin (DG) state redistribution (`arXiv:2102.01857v1`, `main.tex` §5 and
+Galerkin (DG) state redistribution (`arXiv:2102.01857v2`, `main.tex` §5 and
 `supplementary_materials.pdf` §§S2–S3): $p$-exactness (Claim 1), discrete and continuous
 conservation through `(S1)`–`(S8)` with forward-Euler DG and SSP-RK coupling (Claim 2), the
 $p = 0$ versus $p = 1$ monotonicity dichotomy, and the $W_{i,j}$-free loop of Algorithm S3.1.

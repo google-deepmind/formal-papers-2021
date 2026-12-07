@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Jixiang Zhang and Yinfei Xu, "Age of Information in Relay-Assisted Status Updating Systems",
-arXiv:2107.01833 (v1), https://arxiv.org/abs/2107.01833. Original paper copyright (c) 2021 Jixiang
+arXiv:2107.01833 (v2), https://arxiv.org/abs/2107.01833. Original paper copyright (c) 2021 Jixiang
 Zhang and Yinfei Xu, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -15,7 +15,7 @@ public import Papers.arxiv_2107_01833.Defs
 
 This module formalizes the microscopic transitions, canonical Markov kernel, and six-equation
 stationary balance system of Section IV (Tables V–VI, Theorem 7, Equation (14)) of
-`arXiv:2107.01833v1` under standard Lean axioms, for the three-dimensional discrete-time Age of
+`arXiv:2107.01833v2` under standard Lean axioms, for the three-dimensional discrete-time Age of
 Information (AoI) Markov chain $AoI_B^P$ on the canonical countable state space `State3D`.
 
 ## Main declarations

@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 
 Formalizes the closed-form quantum characteristic-polynomial coefficient variances, Riemann–Siegel
 variance symmetry, and exact verification of Tables 1 and 2 from Section 5 (`Quantum Circulant
-Graphs`) of Engelthaler, Hellerman, and Hudgins (`arXiv:2107.13051v1`):
+Graphs`) of Engelthaler, Hellerman, and Hudgins (`arXiv:2107.13051v2`):
 
 1. **First family `C_n^+(1, 2)` (`2 < n`)**: proves that no primitive pseudo orbit of length
    `0 < l ≤ n` has `N > 0` 2-encounters of length zero, evaluates `<|a_l|^2>` in closed form for
@@ -58,7 +58,7 @@ All proofs hold under standard Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2107.13051` (`arXiv:2107.13051v1`, Section 5, lines 991–1144):
+- `arXiv:2107.13051` (`arXiv:2107.13051v2`, Section 5, lines 991–1144):
   - `\label{eq:varianceeq}` specialized to `C_n^+(1, 2)` and `C_n^+(1, 3)` (lines 1139–1143):
     `tendsto_timeAvg_norm_quantumCharCoeff_sq_firstFamily`,
     `tendsto_timeAvg_norm_quantumCharCoeff_sq_secondFamily`,
@@ -70,12 +70,12 @@ All proofs hold under standard Lean axioms.
     `table1_firstFamily_zero_variances`.
   - `\label{tab:family2}` (lines 1059–1137): `table2_secondFamily_variances`,
     `table2_secondFamily_zero_variances`.
-- `arXiv:2107.13051` (`arXiv:2107.13051v1`, Appendix B, `n = 6, l = 6`,
+- `arXiv:2107.13051` (`arXiv:2107.13051v2`, Appendix B, `n = 6, l = 6`,
   lines 1532–1559): `appendixB_n6_l6_noSelfInt_repeat_witness`.
 
 ## Formalization Notes
 
-- Appendix B (`n = 6, l = 6`, lines 1532–1559 of `arXiv:2107.13051v1`): the heading states
+- Appendix B (`n = 6, l = 6`, lines 1532–1559 of `arXiv:2107.13051v2`): the heading states
   `\textit{One 2-encounter of length 0} (24 orbits):` (matching Proposition 4.5), but 27 items
   are printed because the three self-intersection-free orbits `(012345)`, `(014523)`, and
   `(034125)` from lines 1527–1529 are erroneously repeated; witnessed by

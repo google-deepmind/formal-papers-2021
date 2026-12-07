@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Kirill Ivanov, Rüdiger Urbanke, "On the
-   efficiency of polar-like decoding for symmetric codes", arXiv:2104.06084 (v1),
+   efficiency of polar-like decoding for symmetric codes", arXiv:2104.06084 (v4),
    https://arxiv.org/abs/2104.06084. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Papers.arxiv_2104_06084.PartiallySymmetric
 This module develops the prefix/suffix block decomposition of binary monomial exponent tuples
 $\mathbf{v} \in \mathbb{F}_2^m$ underlying Section IV-C ("Code construction") of Kirill Ivanov and
 Rüdiger Urbanke, *"On the efficiency of polar-like decoding for symmetric codes"*,
-`arXiv:2104.06084v1`:
+`arXiv:2104.06084v4`:
 
 1. **Prefix/suffix blocks (`suffixMask`, `suffixWeight`, `validSuffixes`, `suffixBlock`,
    `combinePrefixSuffix`)**: decomposition of $\mathbf{v} \in \mathbb{F}_2^m$ by its target weight

@@ -1,8 +1,10 @@
-# Formalization of `arXiv:2108.07423`
+# Formalization of `arXiv:2108.07423v1`
+
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-All citations below refer to the compiled source `pooloscill.tex` (`arXiv:2108.07423`, DOI `10.1137/20m1357755`).
+All citations below refer to the compiled source `pooloscill.tex` (`arXiv:2108.07423v1`, DOI `10.1137/20m1357755`).
 
 ### 1. Initial-Condition Shift in the Slow-Flow Formula of Theorem 1
 
@@ -20,22 +22,30 @@ All citations below refer to the compiled source `pooloscill.tex` (`arXiv:2108.0
 
 ### 2. Superscript Index in the General Periodic Lower-Envelope Recurrence
 
-- **Source location**: Equation `eq:discrete_maps_ti2` (`pooloscill.tex:416`), Section 2.3.2.
-- **Note**: Equation `eq:discrete_maps_ti2` prints
+- **Source location**: Eq. (34) (`pooloscill.tex:416`), Section 2.3.2.
+- **Note**: Eq. (34) prints
   $$\omega_{n+1}^- = (\pi + \omega_n^+) e^{-\lambda \Delta_{t_i}},$$
-  using $\omega_n^+$ on the right-hand side instead of $\omega_n^-$ (compare `eq:omega_discrete_m` at `pooloscill.tex:348`). Composing this literal map with `eq:discrete_maps_ti1` over one period does not produce the period-return map $\hat{\omega}_{n+1}^-$ stated in `pooloscill.tex:426-427`, which is instead obtained by iterating $\omega_{n+1}^- = (\pi + \omega_n^-) e^{-\lambda \Delta_{t_i}}$.
+  using $\omega_n^+$ on the right-hand side instead of $\omega_n^-$ (compare Eq. (28) at `pooloscill.tex:348`). Composing this literal map with Eq. (33) (`pooloscill.tex:415`) over one period does not produce the period-return map $\hat{\omega}_{n+1}^-$ stated in `pooloscill.tex:426-427`, which is instead obtained by iterating $\omega_{n+1}^- = (\pi + \omega_n^-) e^{-\lambda \Delta_{t_i}}$.
 - **Lean counterexample**: `Papers.arxiv_2108_07423.eq_discrete_maps_ti2_typo_counterexample` (`Papers/arxiv_2108_07423/DiscreteMaps.lean`) proves that for every $\lambda > 0$, $\omega_F > 0$, and initial value $\omega_0 \in \mathbb{R}$ on the two-crossing period $t = (\pi/\omega_F, 2\pi/\omega_F)$, evaluating $(\pi + \omega_1^+) e^{-\lambda \Delta_{t_2}}$ differs from `periodMapMinus lam ωF t ω₀` by the strictly positive quantity $\pi e^{-\lambda \pi / \omega_F}(1 - e^{-\lambda \pi / \omega_F})$.
 - **Formalized statement**: Using `stepMapMinus` ($\omega_{n+1}^- = (\pi + \omega_n^-) e^{-\lambda \Delta_{t_i}}$), `Papers.arxiv_2108_07423.composeStepMapMinus_eq_periodMapMinus` proves exact equality with the period-return map `periodMapMinus` (`pooloscill.tex:426-427`) for every $N \ge 1$ and arbitrary crossing instants $t_1, \dots, t_N = 2\pi/\omega_F$.
+
+### 3. Sign Convention for $2n\pi$ in the Reduced Flow on $M_{F,0}$
+
+- **Source location**: Section 4.2.2 (`pooloscill.tex:679,682,685,690`).
+- **Note**: On the feedback-induced critical manifold $M_{F,0}$, `pooloscill.tex:679` writes
+  $$\omega = \pm\arccos\!\left(\frac{I(\theta)}{\alpha}\right) - \Omega + n 2\pi \qquad (n \in \mathbb{Z}),$$
+  whereas substituting this branch into $\dot{\Omega} = \lambda \omega$ at `pooloscill.tex:682` (and in the accompanying prose at `pooloscill.tex:685,690`) flips $+n 2\pi$ to $-n 2\pi$, printing $\dot{\Omega} = \lambda \left(\left(\pm\arccos\!\left(\frac{I(\theta)}{\alpha}\right) - n 2\pi\right) - \Omega\right)$ (which differs from $\lambda \omega$ by $4\lambda n \pi$ whenever $\lambda \neq 0$ and $n \neq 0$).
+- **Formalized statement**: `Papers.arxiv_2108_07423.poolSingleFGraph` and `Papers.arxiv_2108_07423.poolSingle_F_reduced_flow` (`Papers/arxiv_2108_07423/PoolSingleOscillator.lean`) follow the `+ 2 * n * Real.pi` convention of `pooloscill.tex:679` consistently, yielding $\dot{\Omega} = \lambda ((\pm\arccos(I(\theta)/\alpha) + 2n\pi) - \Omega)$.
 
 ## Source & Attribution
 
 - **Title**: *Slow-fast dynamics of strongly coupled adaptive frequency oscillators*
 - **Author(s)**: Ludovic Righetti, Jonas Buchli, Auke J. Ijspeert
 - **Copyright**: Copyright © 2021 Ludovic Righetti, Jonas Buchli, Auke J. Ijspeert (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.07423 (`arXiv:2108.07423`); DOI: https://doi.org/10.1137/20m1357755; SIAM Journal on Applied Dynamical Systems
+- **Source**: https://arxiv.org/abs/2108.07423 (`arXiv:2108.07423v1`); DOI: https://doi.org/10.1137/20m1357755; SIAM Journal on Applied Dynamical Systems
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
-- **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
+- **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
@@ -55,4 +65,4 @@ This formalization covers all mathematical definitions, propositions, lemmas, re
 
 ## Statement Notes
 
-Two minor statement discrepancies in the compiled source are documented with compiling counterexamples and amended formulations in `## Formalization Notes`.
+Three minor statement discrepancies in the compiled source are documented with compiling counterexamples or sign-convention analyses and amended formulations in `## Formalization Notes`.

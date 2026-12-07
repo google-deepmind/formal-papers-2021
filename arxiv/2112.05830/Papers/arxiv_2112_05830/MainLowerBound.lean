@@ -1193,14 +1193,18 @@ theorem main_lower_bound :
 
 /-- **Conjecture (Section 4, lines 301–303)**: if the collection phase uses
 `r_c = O(n + (n ln n) / m)` rounds, then `r_e = Ω(m log(mn))` exchanging rounds are necessary
-to complete all `m` collections with any positive constant probability `ε > 0`. -/
+to complete all `m` collections with any positive constant probability `ε > 0` (for sufficiently
+large `m` and `n` in the `m ≥ ln n` regime where `r_c = O(n)` and collectors miss `Θ(n)` coupons
+after collection, with `m ≥ M₀ ≥ 2` ensuring `protocolMeasure` is non-degenerate). -/
 @[expose] def OptimalCollectionExchangeLowerBoundConjecture : Prop :=
   ∀ (C_c ε : ℝ), 0 < C_c → 0 < ε →
-    ∃ (c : ℝ) (N₀ : ℕ), 0 < c ∧ 2 ≤ N₀ ∧ ∀ (m n r_c r_e : ℕ) [NeZero m] [NeZero n],
-      N₀ ≤ n → (r_c : ℝ) ≤ C_c * ((n : ℝ) + (n : ℝ) * Real.log n / m) →
-      (r_e : ℝ) ≤ c * (m : ℝ) * Real.log ((m : ℝ) * (n : ℝ)) →
-      ∀ P : ExchangeProtocol m n r_e,
-        (protocolMeasure m n r_c r_e).real
-          {ω : ProtocolOutcome m n r_c r_e | AllFullCollections (runProtocol P ω)} < ε
+    ∃ (c : ℝ) (M₀ N₀ : ℕ), 0 < c ∧ 2 ≤ M₀ ∧ 2 ≤ N₀ ∧
+      ∀ (m n r_c r_e : ℕ) [NeZero m] [NeZero n],
+        M₀ ≤ m → N₀ ≤ n → Real.log n ≤ (m : ℝ) →
+        (r_c : ℝ) ≤ C_c * ((n : ℝ) + (n : ℝ) * Real.log n / m) →
+        (r_e : ℝ) ≤ c * (m : ℝ) * Real.log ((m : ℝ) * (n : ℝ)) →
+        ∀ P : ExchangeProtocol m n r_e,
+          (protocolMeasure m n r_c r_e).real
+            {ω : ProtocolOutcome m n r_c r_e | AllFullCollections (runProtocol P ω)} < ε
 
 end Papers.arxiv_2112_05830

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Avijit Mandal, Rajarshi Bhattacharjee,
    Abhishek Sinha, "Optimizing Age-of-Information in Adversarial Environments with Channel State
-   Information", arXiv:2109.12353 (v1), https://arxiv.org/abs/2109.12353. Original paper
+   Information", arXiv:2109.12353 (v2), https://arxiv.org/abs/2109.12353. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.Tactic
 
 This module formalizes the inductive sub-interval chain and tail interval-suffix bound used in
 the unconditional horizon competitive-ratio proof for $N = 3$ users under `MA-CSIT`
-(Section III-B and the Appendix of arXiv:2109.12353v1):
+(Section III-B and the Appendix of arXiv:2109.12353v2):
 
 - `threeUser_subinterval_chain`: strong induction across consecutive sub-intervals inside a single
   $3$-user interval $[t_{\mathrm{start}}, t_{\mathrm{end}}]$, tracking the final sub-interval

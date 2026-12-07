@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2109.01467`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 **Title:** *Semi-Implicit Neural Solver for Time-dependent Partial Differential Equations*
 **Authors:** Suprosanna Shit, Ivan Ezhov, Leon Mächler, Abinav R., Jana Lipkova, Johannes C. Paetzold, Florian Kofler, Marie Piraud, and Bjoern H. Menze (2021)
 **Source:** [arXiv:2109.01467](https://arxiv.org/abs/2109.01467) (`arXiv:2109.01467v1`)

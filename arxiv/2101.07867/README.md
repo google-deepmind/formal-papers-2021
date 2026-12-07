@@ -1,5 +1,7 @@
 # Approximating the Identity of Convolution with Random Mean and Random Variance
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Hugo Aimar and Ivana Gómez, *"Approximating the identity of convolution with random mean and random variance"*, `arXiv:2101.07867v1` (2021; published in *Journal of Mathematical Analysis and Applications*, 2022).
 
 ## Formalization Notes

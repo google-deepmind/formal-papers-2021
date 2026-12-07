@@ -24,10 +24,10 @@ under standard Lean axioms.
 ## Source correspondence
 - Section 9 (`main.tex`, lines 1417–1462): `stepContagion`,
   `hingeContagion`.
-- Theorem 9.1 (`\label{thm: collective contagion model}`, lines 1431–1442):
+- Theorem 9.1 (`main.tex`, lines 1431–1442):
   `collective_contagion_step_decay`, `collective_contagion_step_tendsto`,
   `collective_contagion_step_expected_extinctionTime`.
-- Theorem 9.2 (`\label{thm: max collective contagion model}`, lines 1450–1462):
+- Theorem 9.2 (`main.tex`, lines 1450–1462):
   `collective_contagion_hinge_decay`, `collective_contagion_hinge_tendsto`,
   `collective_contagion_hinge_expected_extinctionTime`, and the complementary threshold regime
   `collective_contagion_hinge_decay_of_ge_maxEdgeSize_sub_one`.

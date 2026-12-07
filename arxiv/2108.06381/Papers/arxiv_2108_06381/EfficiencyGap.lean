@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gerdus Benade, Nam Ho-Nguyen, J. N. Hooker,
-   "Political districting without geography", arXiv:2108.06381 (v1),
+   "Political districting without geography", arXiv:2108.06381 (v2),
    https://arxiv.org/abs/2108.06381. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 # Efficiency Gap, Minimum Gap, and Proportionality-Competitiveness Failure
 
 This module formalizes Section 5 ("Efficiency Gap") of Benadè, Ho-Nguyen, and Hooker
-(`arXiv:2108.06381v1`), proving that the efficiency gap $\Delta_{\mathrm{eff}}$ depends solely
+(`arXiv:2108.06381v2`), proving that the efficiency gap $\Delta_{\mathrm{eff}}$ depends solely
 on the population fraction $p_B / P$ of majority-B districts, computing its non-geographical
 minimum, and establishing that minimizing $\Delta_{\mathrm{eff}}$ forces severe
 disproportionality and wide victory margins.
@@ -50,7 +50,7 @@ disproportionality and wide victory margins.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2108.06381v1`): Proposition 5 (lines
+- `main.tex` (`arXiv:2108.06381v2`): Proposition 5 (lines
   808–815), Proposition `prop:minGap` / Equations `eq:300`–`eq:301` (lines 823–839),
   Equation `eq:rho` (lines 845–853), Proposition 7 (lines 867–869), and Table `ta:minGap`
   (lines 876–887).

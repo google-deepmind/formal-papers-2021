@@ -12,12 +12,13 @@ module
 -/
 
 public import Papers.arxiv_2103_07319.HypergraphModel
-public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Pi
+import Mathlib.Analysis.ODE.Gronwall
 import PaperLib.Analysis.ODE.AutonomousFlow
 
 /-!
@@ -49,7 +50,7 @@ Lemma 6.3 (`main.tex`, line 935) asserts both `λ(A) ≤ λ(B)` and `λ(A^{(S)})
 matrices (see `README.md` `## Formalization Notes` and `WitnessesAndNotes.lean`).
 -/
 
-@[expose] public section
+public section
 
 open scoped Finset Matrix
 
@@ -140,7 +141,7 @@ lemma meanFieldVectorField_apply (H : Hypergraph V) (β δ : ℝ) (f : ℝ → �
     (p : V → ℝ) (i : V) :
     meanFieldVectorField H β δ f p i =
       β * (∑ h : H.edgeSet, incidenceMatrix H i h * f (∑ j : V, p j * incidenceMatrix H j h)) *
-        (1 - p i) - δ * p i := rfl
+        (1 - p i) - δ * p i := by rfl
 
 /-- Mean field ODE vector field `g^{part}(p)` for the partitioned hypergraph SIS model. -/
 noncomputable def partitionedMeanFieldVectorField {κ : Type*} [Fintype κ]
@@ -154,11 +155,15 @@ lemma partitionedMeanFieldVectorField_apply {κ : Type*} [Fintype κ]
     (p : V → ℝ) (i : V) :
     partitionedMeanFieldVectorField H cat β δ f p i =
       β * (∑ k : κ, ∑ h : H.edgeSet, categoryIncidenceMatrix H cat k i h *
-        f k (∑ j : V, p j * categoryIncidenceMatrix H cat k j h)) * (1 - p i) - δ * p i := rfl
+        f k (∑ j : V, p j * categoryIncidenceMatrix H cat k j h)) * (1 - p i) - δ * p i := by rfl
 
 /-- Predicate stating that `P : ℝ → (V → ℝ)` solves `dP/dt = g(P(t))` on `[0, ∞)`. -/
 def IsMeanFieldSolution (g : (V → ℝ) → (V → ℝ)) (P : ℝ → (V → ℝ)) : Prop :=
   ∀ t ≥ 0, HasDerivAt P (g (P t)) t
+
+omit [Fintype V] in
+theorem IsMeanFieldSolution_def (g : (V → ℝ) → (V → ℝ)) (P : ℝ → (V → ℝ)) :
+    IsMeanFieldSolution g P ↔ ∀ t ≥ 0, HasDerivAt P (g (P t)) t := by rfl
 
 lemma meanFieldVectorField_zero (H : Hypergraph V) (β δ : ℝ) {f : ℝ → ℝ} (hf0 : f 0 = 0) :
     meanFieldVectorField H β δ f 0 = 0 := by ext i; simp [meanFieldVectorField, hf0]
@@ -178,6 +183,15 @@ noncomputable def meanFieldJacobian [DecidableEq V] (H : Hypergraph V) (β δ : 
       β * (∑ h : H.edgeSet, incidenceMatrix H i h * f (∑ l : V, p l * incidenceMatrix H l h)) + δ
     else 0
 
+lemma meanFieldJacobian_apply [DecidableEq V] (H : Hypergraph V) (β δ : ℝ) (f : ℝ → ℝ)
+    (p : V → ℝ) (i j : V) :
+    meanFieldJacobian H β δ f p i j =
+      β * (∑ h : H.edgeSet, incidenceMatrix H i h * incidenceMatrix H j h *
+        deriv f (∑ l : V, p l * incidenceMatrix H l h)) * (1 - p i) -
+      if i = j then
+        β * (∑ h : H.edgeSet, incidenceMatrix H i h * f (∑ l : V, p l * incidenceMatrix H l h)) + δ
+      else 0 := by rfl
+
 /-- Explicit Jacobian matrix `∇g^{part}(p)` of `partitionedMeanFieldVectorField`. -/
 noncomputable def partitionedMeanFieldJacobian [DecidableEq V] {κ : Type*} [Fintype κ]
     (H : Hypergraph V) (cat : H.edgeSet → κ) (β δ : ℝ) (f : κ → ℝ → ℝ)
@@ -191,6 +205,18 @@ noncomputable def partitionedMeanFieldJacobian [DecidableEq V] {κ : Type*} [Fin
         f k (∑ l : V, p l * categoryIncidenceMatrix H cat k l h)) + δ
     else 0
 
+lemma partitionedMeanFieldJacobian_apply [DecidableEq V] {κ : Type*} [Fintype κ]
+    (H : Hypergraph V) (cat : H.edgeSet → κ) (β δ : ℝ) (f : κ → ℝ → ℝ)
+    (p : V → ℝ) (i j : V) :
+    partitionedMeanFieldJacobian H cat β δ f p i j =
+      β * (∑ k : κ, ∑ h : H.edgeSet,
+        categoryIncidenceMatrix H cat k i h * categoryIncidenceMatrix H cat k j h *
+          deriv (f k) (∑ l : V, p l * categoryIncidenceMatrix H cat k l h)) * (1 - p i) -
+      if i = j then
+        β * (∑ k : κ, ∑ h : H.edgeSet, categoryIncidenceMatrix H cat k i h *
+          f k (∑ l : V, p l * categoryIncidenceMatrix H cat k l h)) + δ
+      else 0 := by rfl
+
 /-- Weighted co-occurrence matrix `∑_k f_k'(0) W^{(k)}` for a partitioned hypergraph. -/
 noncomputable def weightedCategoryMatrix {κ : Type*} [Fintype κ]
     (H : Hypergraph V) (cat : H.edgeSet → κ) (f : κ → ℝ → ℝ) : Matrix V V ℝ :=
@@ -199,7 +225,7 @@ noncomputable def weightedCategoryMatrix {κ : Type*} [Fintype κ]
 lemma weightedCategoryMatrix_def {κ : Type*} [Fintype κ]
     (H : Hypergraph V) (cat : H.edgeSet → κ) (f : κ → ℝ → ℝ) :
     weightedCategoryMatrix H cat f =
-      ∑ k : κ, deriv (f k) 0 • categoryCooccurrenceMatrix H cat k := rfl
+      ∑ k : κ, deriv (f k) 0 • categoryCooccurrenceMatrix H cat k := by rfl
 
 lemma weightedCategoryMatrix_isHermitian {κ : Type*} [Fintype κ]
     (H : Hypergraph V) (cat : H.edgeSet → κ) (f : κ → ℝ → ℝ) :

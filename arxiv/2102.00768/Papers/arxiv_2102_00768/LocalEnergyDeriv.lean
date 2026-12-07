@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Ali Hamza, Hatem Zaag, "The Blow-Up
-   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v1,
+   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v2,
    https://arxiv.org/abs/2102.00768, DOI: https://doi.org/10.1007/s00205-022-01760-w. Public
    domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
@@ -20,7 +20,7 @@ Establishes the exact similarity-time derivatives of the localized weighted ener
 `localEnergy p a τ ψ (w τ)` (Appendix C, `\label{ap:upELc}`), global natural energy
 `naturalEnergy p a τ (w τ)` (`\eqref{E00}`), and quadratic functional `quadraticFunctional τ (w τ)`
 (`\eqref{j2}`), together with the differential inequalities Lemma 2.2 (`\label{lem22}`) and
-Lemma 2.3 (`\label{LemJ_0}`) from Hamza–Zaag (`arXiv:2102.00768v1`).
+Lemma 2.3 (`\label{LemJ_0}`) from Hamza–Zaag (`arXiv:2102.00768v2`).
 
 ## Main declarations
 
@@ -33,7 +33,7 @@ Lemma 2.3 (`\label{LemJ_0}`) from Hamza–Zaag (`arXiv:2102.00768v1`).
 
 Formalizes Section 2.1 (`\label{lem22}`, `\eqref{E011}`, `\eqref{E011bis}`, `\eqref{E00}`,
 `\label{LemJ_0}`, `\eqref{6nov2018}`, `\eqref{DEC1999}`, `\eqref{j2}`) and Appendix C
-(`\label{ap:upELc}`) in `main.tex` (`arXiv:2102.00768v1`).
+(`\label{ap:upELc}`) in `main.tex` (`arXiv:2102.00768v2`).
 
 ## Formalization notes
 

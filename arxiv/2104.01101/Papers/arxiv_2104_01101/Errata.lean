@@ -20,7 +20,7 @@ This module formalizes genuine Kronecker-product counterexamples (`N = 3`, `N - 
 `s = R + 1 > R ≥ 2`) establishing the necessity of the logarithmic `log(R^{N-1})` coupon-collector
 factor in Kronecker leverage-score sketching and sketched least squares for Linjian Ma and Edgar
 Solomonik, *Fast and Accurate Randomized Algorithms for Low-rank Tensor Decompositions*
-(`arXiv:2104.01101v1`), under standard Lean axioms.
+(`arXiv:2104.01101v2`), under standard Lean axioms.
 
 ## Main declarations
 - `Papers.arxiv_2104_01101.errataFactor`, `Papers.arxiv_2104_01101.errataKronP`,
@@ -34,15 +34,15 @@ Solomonik, *Fast and Accurate Randomized Algorithms for Low-rank Tensor Decompos
   counterexamples for any linear-in-`R^{N-1}` sample-size bound at fixed `ε = δ = 1 / 2`.
 
 ## Source correspondence
-- `` (Lemma A.10 of `arXiv:2104.01101v1`):
+- `` (Lemma A.10 of `arXiv:2104.01101v2`):
   `errata_not_isAccurateSketchingMatrix_without_log`.
-- `` (Theorem A.11 of `arXiv:2104.01101v1`):
+- `` (Theorem A.11 of `arXiv:2104.01101v2`):
   `errata_leverage_unconstrained_ls_fails_without_log`.
-- `` (Theorem 4.2 of `arXiv:2104.01101v1`):
+- `` (Theorem 4.2 of `arXiv:2104.01101v2`):
   `errata_leverage_rank_constrained_ls_fails_without_log`.
 
 ## Formalization Notes
-In `arXiv:2104.01101v1`, the proof of Lemma A.10 (``) combines
+In `arXiv:2104.01101v2`, the proof of Lemma A.10 (``) combines
 `m = Õ(R^{N-1})` (hiding `log(R^{N-1} / δ)`) with `m = O(R^{N-1} / (ε^2 δ))` and simplifies the
 sum to `O(R^{N-1} / (ε^2 δ))`, propagating to Theorem A.11 (``) and
 Theorem 4.2 (``). Omitting `log(R^{N-1})` creates a statement discrepancy

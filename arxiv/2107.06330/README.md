@@ -1,5 +1,7 @@
 # Multi-Variance Replica Exchange Stochastic Gradient MCMC for Inverse and Forward Bayesian PINNs
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization of Guang Lin, Yating Wang, and Zecheng Zhang, *"Multi-variance replica exchange stochastic gradient MCMC for inverse and forward Bayesian physics-informed neural network"*, `arXiv:2107.06330v1` (`main26.tex`).
 
 ## Source & Attribution
@@ -20,12 +22,6 @@ All declarations, proofs, counterexamples, and refutations in `Papers.arxiv_2107
 - **Section 4, Theorem 4.2 (`main26.tex:382-390`) is irreparably false** and is formally refuted under standard Lean axioms (`Papers.arxiv_2107_06330.disproof_theorem2_discretization`), backed by a full `Ω(√η)` `L²(sup)` discretization lower bound (`Papers.arxiv_2107_06330.sqrt_lower_bound_discretization`) and a joint standing-hypothesis non-vacuity theorem (`Papers.arxiv_2107_06330.theorem2_hypotheses_nonvacuous`).
 - **Repaired local discrepancies** in eq. (7), Theorem 4.1 / eq. (14), eqs. (16)–(17), and Experiment 1 are documented with counterexamples and sharp repaired proofs in [Formalization Notes](#formalization-notes).
 - **Section 5 empirical outputs**: Analytical PDE models, boundary/initial conditions, two-sensor vs. one-sensor inverse solution sets, and inverse identifiability theorems are formalized in `Applications.lean`. Neural-network architectures, stochastic training runs, runtime benchmarks, scatter plots (`graphs/*.png`), and Tables 1–5 are empirical computational experiments rather than theorem claims.
-
-## Refuted Key Results
-
-- **Theorem 4.2 (`main26.tex:382-390`, `arXiv:2107.06330v1`)**: Claims an $O(\eta)$ $L^2(\sup)$ bound $\mathbb{E}[\sup_{0 \le t \le T} \|\beta_t - \beta_t^{\eta}\|^2] \le C_1 \eta + C_2 \max_k \mathbb{E}[\|\Phi^2_k\|^2] + C_3 \max_k \sqrt{\mathbb{E}[|\Phi^1_k|^2]}$ for $0 < \eta < \min(1, a / \alpha^2)$ under $\alpha$-smoothness and $(a, b)$-dissipativity. Disproved under standard Lean axioms by `Papers.arxiv_2107_06330.disproof_theorem2_discretization`, together with the joint non-vacuity witness `Papers.arxiv_2107_06330.theorem2_hypotheses_nonvacuous` and quantitative lower bound `Papers.arxiv_2107_06330.sqrt_lower_bound_discretization` on the coupled harmonic replica-exchange switching diffusion (`U(x) = \frac{1}{2}\|x\|^2`, $d = 1, \tau_1 = 1, \tau_2 = 4, r = 1, T = 1, \beta_0 = 0, \Phi^1 = 0, \Phi^2 = 0$), where the true discretization error grows as $\Theta(\sqrt{\eta})$ rather than $O(\eta)$. See [Formalization Notes](#formalization-notes).
-
-Downstream results not formalized (depend on refuted Theorem 4.2): None (Section 5 numerical PDE examples do not invoke Theorem 4.2 and are formalized independently).
 
 ## Module Map
 
@@ -55,8 +51,6 @@ Downstream results not formalized (depend on refuted Theorem 4.2): None (Section
 Documented statement discrepancies in Guang Lin, Yating Wang, Zecheng Zhang, *"Multi-variance replica exchange stochastic gradient MCMC for inverse and forward Bayesian physics-informed neural network"*, `arXiv:2107.06330v1` (`main26.tex`). All counterexamples and disproofs below are formally proved in Lean 4 strictly under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s.
 
 ---
-
-### Refuted Key Result
 
 ### 1. Theorem 4.2 (`main26.tex:382-390`) — Discretization Error Rate is $\Theta(\sqrt{\eta})$, not $O(\eta)$
 

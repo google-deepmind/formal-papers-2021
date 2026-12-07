@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Ali Hamza, Hatem Zaag, "The Blow-Up
-   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v1,
+   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v2,
    https://arxiv.org/abs/2102.00768, DOI: https://doi.org/10.1007/s00205-022-01760-w. Public
    domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
@@ -28,7 +28,7 @@ Exact construction and sharp asymptotic analysis of the finite-time blow-up ODE
 $$v_T'(t) = |v_T(t)|^{p-1} v_T(t) \log^a(2 + v_T(t)^2), \qquad v_T(T) = +\infty,$$
 intended-domain joint non-vacuity witness for `IsSemilinearHeatBlowUpSol`, and parabolic
 comparison lower bound $\|u(t)\|_{L^\infty(\mathbb{R}^N)} \ge v_T(t)$ from Hamza–Zaag
-(`arXiv:2102.00768v1`).
+(`arXiv:2102.00768v2`).
 
 ## Main declarations
 

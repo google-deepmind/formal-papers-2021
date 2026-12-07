@@ -32,44 +32,41 @@ Michelen and Sahasrabudhe (`arXiv:2102.07699`, *Discrete Analysis* 2022:13).
 
 ## Main declarations
 
-* `Papers.«arxiv-2102.07699».sector` and `Papers.«arxiv-2102.07699».symmSector` — closed angular
+* `Papers.arxiv_2102_07699.sector` and `Papers.arxiv_2102_07699.symmSector` — closed angular
   sectors $\{z \in \mathbb{C} \setminus \{0\} : \arg(z) \in [\alpha, \beta]\}$ and
   $S(-\delta, \delta)$.
-* `Papers.«arxiv-2102.07699».IsSymmetricOnSet`, `Papers.«arxiv-2102.07699».IsSymmetricOnSector`,
-  `Papers.«arxiv-2102.07699».IsWeaklyPositiveOnSet`,
-  `Papers.«arxiv-2102.07699».IsWeaklyPositiveOnSector`,
-  `Papers.«arxiv-2102.07699».IsRotationallyDecreasingOn`,
-  `Papers.«arxiv-2102.07699».IsRotationallyDecreasingOnSet`, and
-  `Papers.«arxiv-2102.07699».HasLogGrowthOnSector` — structural properties of real-valued
+* `Papers.arxiv_2102_07699.IsSymmetricOnSet`, `Papers.arxiv_2102_07699.IsSymmetricOnSector`,
+  `Papers.arxiv_2102_07699.IsWeaklyPositiveOnSet`,
+  `Papers.arxiv_2102_07699.IsWeaklyPositiveOnSector`,
+  `Papers.arxiv_2102_07699.IsRotationallyDecreasingOn`,
+  `Papers.arxiv_2102_07699.IsRotationallyDecreasingOnSet`, and
+  `Papers.arxiv_2102_07699.HasLogGrowthOnSector` — structural properties of real-valued
   potentials on complex sets and sectors.
-* `Papers.«arxiv-2102.07699».pgfPoly`, `Papers.«arxiv-2102.07699».logPotential`, and
-  `Papers.«arxiv-2102.07699».normalizedCumulant` — the probability generating polynomial
+* `Papers.arxiv_2102_07699.pgfPoly`, `Papers.arxiv_2102_07699.logPotential`, and
+  `Papers.arxiv_2102_07699.normalizedCumulant` — the probability generating polynomial
   $f_X(z) = \sum_{k=0}^n \mathbb{P}(X = k) z^k$, its logarithmic potential
   $u_X(z) = \log \|f_X(z)\|$, and the normalized cumulant sequence
   $a_j(u) = \frac{1}{j!} \frac{d^j}{dt^j} u(e^t)\big|_{t=0}$.
-* `Papers.«arxiv-2102.07699».phiGamma` and `Papers.«arxiv-2102.07699».truncatedMellin` — the
+* `Papers.arxiv_2102_07699.phiGamma` and `Papers.arxiv_2102_07699.truncatedMellin` — the
   angular difference $\varphi_\gamma(z) = u(z) - u(e^{i\gamma} z)$ and truncated Mellin transform
   $H_{M,\tau,u}(s)$.
-* `Papers.«arxiv-2102.07699».planarDisplacedBM`, `Papers.«arxiv-2102.07699».polarRect`,
-  `Papers.«arxiv-2102.07699».upperHalfPlaneSet`, `Papers.«arxiv-2102.07699».truncSector`,
-  `Papers.«arxiv-2102.07699».truncSectorArcs`, `Papers.«arxiv-2102.07699».poissonUHPKernel`,
-  `Papers.«arxiv-2102.07699».poissonSectorKernel`, and
-  `Papers.«arxiv-2102.07699».poissonSectorUpperKernel` — planar Brownian motion started at
+* `Papers.arxiv_2102_07699.planarDisplacedBM`, `Papers.arxiv_2102_07699.polarRect`,
+  `Papers.arxiv_2102_07699.upperHalfPlaneSet`, `Papers.arxiv_2102_07699.truncSector`,
+  `Papers.arxiv_2102_07699.truncSectorArcs`, `Papers.arxiv_2102_07699.poissonUHPKernel`,
+  `Papers.arxiv_2102_07699.poissonSectorKernel`, and
+  `Papers.arxiv_2102_07699.poissonSectorUpperKernel` — planar Brownian motion started at
   $z \in \mathbb{C}$, polar rectangles, sector truncations, and Poisson kernels.
-* `Papers.«arxiv-2102.07699».mellinPeriodicCos`, `Papers.«arxiv-2102.07699».logKernelRoot`,
-  `Papers.«arxiv-2102.07699».logKernelAngle`, `Papers.«arxiv-2102.07699».polyA`, and
-  `Papers.«arxiv-2102.07699».polyB` — the $2\pi$-periodic Mellin cosine $\phi_s(\theta)$, the
+* `Papers.arxiv_2102_07699.mellinPeriodicCos`, `Papers.arxiv_2102_07699.logKernelRoot`,
+  `Papers.arxiv_2102_07699.logKernelAngle`, `Papers.arxiv_2102_07699.polyA`, and
+  `Papers.arxiv_2102_07699.polyB` — the $2\pi$-periodic Mellin cosine $\phi_s(\theta)$, the
   logarithmic root-factor kernels $L_{\zeta,\tau}(t)$ and $L_{\theta,\tau}(t)$, and their rational
   representation polynomials.
 
 ## Source correspondence
 
-Formalizes the definitions in Section 2 (`\label{sec:definitions}`), Section 3
-(`\label{sec:Var-and-phi}`), Section 4 (`\label{sec:connection-to-mellin}`), Section 5
-(`\label{sec:mellin-comp}`), Section 6 (`\label{sec:truncation}`), Appendix A
-(`\label{sec:mellin-appendix}`), and Appendix B (`\label{sec:trunc-appendix}`) of Michelen and
-Sahasrabudhe, *Anti-concentration of random variables from zero-free regions*,
-`arXiv:2102.07699` (*Discrete Analysis* 2022:13, `DOI: 10.19086/da.38590`).
+Formalizes the definitions in Section 2, Section 3, Section 4, Section 5, Section 6, Appendix A,
+and Appendix B of Michelen and Sahasrabudhe, *Anti-concentration of random variables from
+zero-free regions*, `arXiv:2102.07699` (*Discrete Analysis* 2022:13, `DOI: 10.19086/da.38590`).
 -/
 
 public section

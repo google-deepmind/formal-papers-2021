@@ -16,7 +16,7 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousMap
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Papers.arxiv_2104_03070.FixedCircleUniqueness
+import Papers.arxiv_2104_03070.FixedCircleUniqueness
 import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amrita Ghosh, Barbara Niethammer, Juan J.
    L. Velazquez, "Revisiting Shikhmurzaev's approach to the contact line problem",
-   arXiv:2112.12406 (v1), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
+   arXiv:2112.12406 (v4), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -25,9 +25,9 @@ import Mathlib.Tactic.Ring
 This module formalizes the two-dimensional dimensional-to-nondimensional thin-film scaling map,
 the rescaled free-surface and flat-substrate differential geometry, and the rescaled bulk
 Navier--Stokes equations (including the Reynolds-number reciprocal discrepancy) from Section 3.1
-and Section 3.1.1 of Ghosh, Niethammer, and Velázquez (`arXiv:2112.12406v1`) under standard Lean
+and Section 3.1.1 of Ghosh, Niethammer, and Velázquez (`arXiv:2112.12406v4`) under standard Lean
 axioms. The boundary, contact-line, and full $\varepsilon \to 0^+$ asymptotic derivation of
-`(3.1)`--`(3.4)` are continued in `Papers.arxiv-2112.12406.ThinFilmAsymptotics`.
+`(3.1)`--`(3.4)` are continued in `Papers.arxiv_2112_12406.ThinFilmAsymptotics`.
 
 ## Main declarations
 
@@ -63,20 +63,20 @@ axioms. The boundary, contact-line, and full $\varepsilon \to 0^+$ asymptotic de
 
 ## Source correspondence
 
-* Section 3.1, lines 1025--1040, 1081--1089, 1138--1148, equations `(3.10)`--`(3.11)`, `(3.13)`, and
-  `(3.14)`: parameter definitions, surface pressures, and
+* Section 3.1 (`Revision_new.tex`), lines 1036--1048, 1089--1097, 1146--1156, equations
+  `(3.10)`--`(3.11)`, `(3.13)`, and `(3.14)`: parameter definitions, surface pressures, and
   physical field maps (`thinFilmPhysU`, ..., `thinFilmDynContactAngle`).
-* Section 3.1.1, lines 1091--1136, equations `(3.5)`--`(3.9)`:
+* Section 3.1.1 (`Revision_new.tex`), lines 1099--1143, equations `(3.5)`--`(3.9)`:
   `rescaled_inwardNormal_eq`, `rescaled_unitTangent_eq`, `rescaled_curvature_eq`, `symmGrad2D`,
   `rescaled_normal_traction_eq`, `rescaled_tangential_traction_eq`,
   `rescaled_tangentialGrad_ps1_eq`, `flat_substrate_shear_traction_eq`.
-* Section 3.1.1, lines 1151--1159: `phys_incompressibility_iff_rescaled`,
+* Section 3.1.1 (`Revision_new.tex`), lines 1160--1166: `phys_incompressibility_iff_rescaled`,
   `thinFilmReynoldsDerived`, `thinFilmReynoldsSource`, `physNavierStokes_iff_rescaled`,
   `tendsto_rescaledNavierStokes_bulk`, `tendsto_sq_mul_thinFilmReynoldsDerived`.
 
 ## Formalization Notes
 
-* Section 3.1.1, line 1152 (unnumbered Reynolds-number definition preceding the rescaled horizontal
+* Section 3.1.1, line 1160 (unnumbered Reynolds-number definition preceding the rescaled horizontal
   Navier--Stokes display): the text defines $\mathrm{Re} = \mu^2 / (\varrho^L \varepsilon^3
   \sigma_{1e} L)$, which is the reciprocal of the dimensionless inertial coefficient
   $\varrho^L \varepsilon^3 \sigma_{1e} L / \mu^2$ actually obtained under the thin-film scaling

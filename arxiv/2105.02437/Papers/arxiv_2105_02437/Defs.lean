@@ -7,7 +7,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jon Links, "The Yang-Baxter paradox",
-   arXiv:2105.02437 (v1), https://arxiv.org/abs/2105.02437, DOI:
+   arXiv:2105.02437 (v2), https://arxiv.org/abs/2105.02437, DOI:
    https://doi.org/10.1088/1751-8121/abfe48. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -25,7 +25,7 @@ import Mathlib.Tactic.NoncommRing
 # Section 2: Core Definitions of Bosonic Hamiltonians and Integrability
 
 This module formalizes the core mathematical definitions and invariance properties from Section 2
-(`Preliminaries`) of Jon Links, *The Yang-Baxter paradox* (`arXiv:2105.02437v1`), strictly inside
+(`Preliminaries`) of Jon Links, *The Yang-Baxter paradox* (`arXiv:2105.02437v2`), strictly inside
 `namespace Papers.arxiv_2105_02437` on the canonical carriers `WeylAlgebra ℂ σ` and
 `WeylAlgebra.BargmannFockSpace σ`:
 

@@ -50,7 +50,7 @@ axioms:
    primal-dual state `Papers.arxiv_2106_14348.ALDLState`, alternating update
    `Papers.arxiv_2106_14348.aldlOuterStep` and rollout `Papers.arxiv_2106_14348.aldlRollout`
    with $\beta_k = \alpha^k \beta_0$, simultaneous SGDA minimax update
-   `Papers.arxiv_2106_14348.sgdaStep` (Remark `\label{remark}`), and learning-rate schedule
+   `Papers.arxiv_2106_14348.sgdaStep` (Remark 3.1), and learning-rate schedule
    `Papers.arxiv_2106_14348.expDecayLR` reaching $\eta_0 / 100$ at step $50000$.
 
 ## Main declarations
@@ -96,14 +96,14 @@ axioms:
 
 ## Source correspondence
 
-- `arXiv:2106.14348`, Section 3 (`\label{sec: alg}`, lines 376–385): ResNet architecture and
+- `arXiv:2106.14348`, Section 3 (lines 376–385): ResNet architecture and
   parameter tuple $\boldsymbol{\theta} = \{\boldsymbol{V}, \boldsymbol{a}, \boldsymbol{W}_\ell,
   \boldsymbol{b}_\ell : 1 \le \ell \le L\}$.
-- `arXiv:2106.14348`, Section 3, Algorithm 2 (`\label{alg: ALDL}`, lines 406–420) and Remark
-  `\label{remark}` (lines 422–424): alternating $Epoch_\lambda$-step dual update, $Epoch_u$-step
+- `arXiv:2106.14348`, Section 3, Algorithm 2 (lines 406–420) and Remark 3.1
+  (lines 422–424): alternating $Epoch_\lambda$-step dual update, $Epoch_u$-step
   primal update at the updated dual network, penalty update $\beta_{k+1} = \alpha \beta_k$, and
   direct minimax SGDA comparison.
-- `arXiv:2106.14348`, Section 4 (`\label{sec: numer}`, lines 506–509): activation
+- `arXiv:2106.14348`, Section 4 (lines 506–509): activation
   $\sigma(x) = \max\{x, 0\}^2$, primal ($N = 50, L = 6$) and dual ($N = 50, L = 2$) ResNets, and
   exponential learning-rate decay factor $0.01^{1 / 50000}$.
 
@@ -119,7 +119,7 @@ axioms:
   `finrank_resNetParams_dual_ne_5150`).
 -/
 
-@[expose] public section
+public section
 
 open Filter Matrix Set Topology
 open scoped ContDiff NNReal
@@ -172,42 +172,42 @@ instance instSub : Sub (ResNetParams d N L) :=
 instance instSMul {M : Type*} [SMul M ℝ] : SMul M (ResNetParams d N L) :=
   ⟨fun c θ ↦ ⟨c • θ.1, c • θ.2, c • θ.3, c • θ.4⟩⟩
 
-@[simp, grind =] lemma zero_inputWeight : (0 : ResNetParams d N L).inputWeight = 0 := rfl
-@[simp, grind =] lemma zero_hiddenWeight : (0 : ResNetParams d N L).hiddenWeight = 0 := rfl
-@[simp, grind =] lemma zero_hiddenBias : (0 : ResNetParams d N L).hiddenBias = 0 := rfl
-@[simp, grind =] lemma zero_outputWeight : (0 : ResNetParams d N L).outputWeight = 0 := rfl
+@[simp, grind =] lemma zero_inputWeight : (0 : ResNetParams d N L).inputWeight = 0 := by rfl
+@[simp, grind =] lemma zero_hiddenWeight : (0 : ResNetParams d N L).hiddenWeight = 0 := by rfl
+@[simp, grind =] lemma zero_hiddenBias : (0 : ResNetParams d N L).hiddenBias = 0 := by rfl
+@[simp, grind =] lemma zero_outputWeight : (0 : ResNetParams d N L).outputWeight = 0 := by rfl
 @[simp, grind =] lemma add_inputWeight (θ₁ θ₂ : ResNetParams d N L) :
-    (θ₁ + θ₂).inputWeight = θ₁.inputWeight + θ₂.inputWeight := rfl
+    (θ₁ + θ₂).inputWeight = θ₁.inputWeight + θ₂.inputWeight := by rfl
 @[simp, grind =] lemma add_hiddenWeight (θ₁ θ₂ : ResNetParams d N L) :
-    (θ₁ + θ₂).hiddenWeight = θ₁.hiddenWeight + θ₂.hiddenWeight := rfl
+    (θ₁ + θ₂).hiddenWeight = θ₁.hiddenWeight + θ₂.hiddenWeight := by rfl
 @[simp, grind =] lemma add_hiddenBias (θ₁ θ₂ : ResNetParams d N L) :
-    (θ₁ + θ₂).hiddenBias = θ₁.hiddenBias + θ₂.hiddenBias := rfl
+    (θ₁ + θ₂).hiddenBias = θ₁.hiddenBias + θ₂.hiddenBias := by rfl
 @[simp, grind =] lemma add_outputWeight (θ₁ θ₂ : ResNetParams d N L) :
-    (θ₁ + θ₂).outputWeight = θ₁.outputWeight + θ₂.outputWeight := rfl
+    (θ₁ + θ₂).outputWeight = θ₁.outputWeight + θ₂.outputWeight := by rfl
 @[simp, grind =] lemma neg_inputWeight (θ : ResNetParams d N L) :
-    (-θ).inputWeight = -θ.inputWeight := rfl
+    (-θ).inputWeight = -θ.inputWeight := by rfl
 @[simp, grind =] lemma neg_hiddenWeight (θ : ResNetParams d N L) :
-    (-θ).hiddenWeight = -θ.hiddenWeight := rfl
+    (-θ).hiddenWeight = -θ.hiddenWeight := by rfl
 @[simp, grind =] lemma neg_hiddenBias (θ : ResNetParams d N L) :
-    (-θ).hiddenBias = -θ.hiddenBias := rfl
+    (-θ).hiddenBias = -θ.hiddenBias := by rfl
 @[simp, grind =] lemma neg_outputWeight (θ : ResNetParams d N L) :
-    (-θ).outputWeight = -θ.outputWeight := rfl
+    (-θ).outputWeight = -θ.outputWeight := by rfl
 @[simp, grind =] lemma sub_inputWeight (θ₁ θ₂ : ResNetParams d N L) :
-    (θ₁ - θ₂).inputWeight = θ₁.inputWeight - θ₂.inputWeight := rfl
+    (θ₁ - θ₂).inputWeight = θ₁.inputWeight - θ₂.inputWeight := by rfl
 @[simp, grind =] lemma sub_hiddenWeight (θ₁ θ₂ : ResNetParams d N L) :
-    (θ₁ - θ₂).hiddenWeight = θ₁.hiddenWeight - θ₂.hiddenWeight := rfl
+    (θ₁ - θ₂).hiddenWeight = θ₁.hiddenWeight - θ₂.hiddenWeight := by rfl
 @[simp, grind =] lemma sub_hiddenBias (θ₁ θ₂ : ResNetParams d N L) :
-    (θ₁ - θ₂).hiddenBias = θ₁.hiddenBias - θ₂.hiddenBias := rfl
+    (θ₁ - θ₂).hiddenBias = θ₁.hiddenBias - θ₂.hiddenBias := by rfl
 @[simp, grind =] lemma sub_outputWeight (θ₁ θ₂ : ResNetParams d N L) :
-    (θ₁ - θ₂).outputWeight = θ₁.outputWeight - θ₂.outputWeight := rfl
+    (θ₁ - θ₂).outputWeight = θ₁.outputWeight - θ₂.outputWeight := by rfl
 @[simp, grind =] lemma smul_inputWeight {M : Type*} [SMul M ℝ] (c : M) (θ : ResNetParams d N L) :
-    (c • θ).inputWeight = c • θ.inputWeight := rfl
+    (c • θ).inputWeight = c • θ.inputWeight := by rfl
 @[simp, grind =] lemma smul_hiddenWeight {M : Type*} [SMul M ℝ] (c : M) (θ : ResNetParams d N L) :
-    (c • θ).hiddenWeight = c • θ.hiddenWeight := rfl
+    (c • θ).hiddenWeight = c • θ.hiddenWeight := by rfl
 @[simp, grind =] lemma smul_hiddenBias {M : Type*} [SMul M ℝ] (c : M) (θ : ResNetParams d N L) :
-    (c • θ).hiddenBias = c • θ.hiddenBias := rfl
+    (c • θ).hiddenBias = c • θ.hiddenBias := by rfl
 @[simp, grind =] lemma smul_outputWeight {M : Type*} [SMul M ℝ] (c : M) (θ : ResNetParams d N L) :
-    (c • θ).outputWeight = c • θ.outputWeight := rfl
+    (c • θ).outputWeight = c • θ.outputWeight := by rfl
 
 /-- Additive commutative group structure on `ResNetParams d N L`. -/
 instance instAddCommGroup : AddCommGroup (ResNetParams d N L) where
@@ -264,21 +264,21 @@ def init (θ : ResNetParams d N (L + 1)) : ResNetParams d N L where
 /-- Definitional unfolding of `ResNetParams.init`. -/
 lemma init_def (θ : ResNetParams d N (L + 1)) :
     θ.init = ⟨θ.inputWeight, fun ℓ ↦ θ.hiddenWeight ℓ.castSucc,
-      fun ℓ ↦ θ.hiddenBias ℓ.castSucc, θ.outputWeight⟩ := rfl
+      fun ℓ ↦ θ.hiddenBias ℓ.castSucc, θ.outputWeight⟩ := by rfl
 
 @[simp, grind =] lemma init_inputWeight (θ : ResNetParams d N (L + 1)) :
-    θ.init.inputWeight = θ.inputWeight := rfl
+    θ.init.inputWeight = θ.inputWeight := by rfl
 @[simp, grind =] lemma init_hiddenWeight (θ : ResNetParams d N (L + 1)) (ℓ : Fin L) :
-    θ.init.hiddenWeight ℓ = θ.hiddenWeight ℓ.castSucc := rfl
+    θ.init.hiddenWeight ℓ = θ.hiddenWeight ℓ.castSucc := by rfl
 @[simp, grind =] lemma init_hiddenBias (θ : ResNetParams d N (L + 1)) (ℓ : Fin L) :
-    θ.init.hiddenBias ℓ = θ.hiddenBias ℓ.castSucc := rfl
+    θ.init.hiddenBias ℓ = θ.hiddenBias ℓ.castSucc := by rfl
 @[simp, grind =] lemma init_outputWeight (θ : ResNetParams d N (L + 1)) :
-    θ.init.outputWeight = θ.outputWeight := rfl
-@[simp, grind =] lemma init_zero : (0 : ResNetParams d N (L + 1)).init = 0 := rfl
+    θ.init.outputWeight = θ.outputWeight := by rfl
+@[simp, grind =] lemma init_zero : (0 : ResNetParams d N (L + 1)).init = 0 := by rfl
 @[simp, grind =] lemma init_add (θ₁ θ₂ : ResNetParams d N (L + 1)) :
-    (θ₁ + θ₂).init = θ₁.init + θ₂.init := rfl
+    (θ₁ + θ₂).init = θ₁.init + θ₂.init := by rfl
 @[simp, grind =] lemma init_smul (c : ℝ) (θ : ResNetParams d N (L + 1)) :
-    (c • θ).init = c • θ.init := rfl
+    (c • θ).init = c • θ.init := by rfl
 
 end Algebra
 
@@ -301,13 +301,13 @@ def resNetParamsTupleEquiv (d N L : ℕ) :
 
 @[simp, grind =] lemma resNetParamsTupleEquiv_apply {d N L : ℕ} (θ : ResNetParams d N L) :
     resNetParamsTupleEquiv d N L θ =
-      (θ.inputWeight, θ.outputWeight, fun ℓ ↦ (θ.hiddenWeight ℓ, θ.hiddenBias ℓ)) := rfl
+      (θ.inputWeight, θ.outputWeight, fun ℓ ↦ (θ.hiddenWeight ℓ, θ.hiddenBias ℓ)) := by rfl
 
 @[simp, grind =] lemma resNetParamsTupleEquiv_symm_apply {d N L : ℕ}
     (p : Matrix (Fin N) (Fin d) ℝ × (Fin N → ℝ) ×
       (Fin L → Matrix (Fin N) (Fin N) ℝ × (Fin N → ℝ))) :
     (resNetParamsTupleEquiv d N L).symm p =
-      ⟨p.1, fun ℓ ↦ (p.2.2 ℓ).1, fun ℓ ↦ (p.2.2 ℓ).2, p.2.1⟩ := rfl
+      ⟨p.1, fun ℓ ↦ (p.2.2 ℓ).1, fun ℓ ↦ (p.2.2 ℓ).2, p.2.1⟩ := by rfl
 
 /-- Every ResNet parameter space `ResNetParams d N L` is finite-dimensional over $\mathbb{R}$. -/
 instance instFiniteDimensionalResNetParams (d N L : ℕ) :
@@ -323,11 +323,11 @@ def resNetBlock (σ : ℝ → ℝ) {N : ℕ} (W : Matrix (Fin N) (Fin N) ℝ) (b
 
 /-- Definitional unfolding of `resNetBlock`. -/
 lemma resNetBlock_def (σ : ℝ → ℝ) {N : ℕ} (W : Matrix (Fin N) (Fin N) ℝ) (b h : Fin N → ℝ) :
-    resNetBlock σ W b h = fun i ↦ h i + σ ((W *ᵥ h) i + b i) := rfl
+    resNetBlock σ W b h = fun i ↦ h i + σ ((W *ᵥ h) i + b i) := by rfl
 
 @[simp, grind =] lemma resNetBlock_apply (σ : ℝ → ℝ) {N : ℕ} (W : Matrix (Fin N) (Fin N) ℝ)
     (b h : Fin N → ℝ) (i : Fin N) :
-    resNetBlock σ W b h i = h i + σ ((W *ᵥ h) i + b i) := rfl
+    resNetBlock σ W b h i = h i + σ ((W *ᵥ h) i + b i) := by rfl
 
 /-- When the activation vanishes identically ($\sigma = 0$), every residual block reduces to the
 identity skip map. -/
@@ -348,18 +348,18 @@ def resNetHidden (σ : ℝ → ℝ) {d N : ℕ} :
 
 @[simp, grind =] lemma resNetHidden_zero (σ : ℝ → ℝ) {d N : ℕ} (θ : ResNetParams d N 0)
     (x : EuclideanSpace ℝ (Fin d)) :
-    resNetHidden σ θ x = θ.inputWeight *ᵥ x.ofLp := rfl
+    resNetHidden σ θ x = θ.inputWeight *ᵥ x.ofLp := by rfl
 
 @[simp, grind =] lemma resNetHidden_succ (σ : ℝ → ℝ) {d N L : ℕ} (θ : ResNetParams d N (L + 1))
     (x : EuclideanSpace ℝ (Fin d)) :
     resNetHidden σ θ x =
       resNetBlock σ (θ.hiddenWeight (Fin.last L)) (θ.hiddenBias (Fin.last L))
-        (resNetHidden σ θ.init x) := rfl
+        (resNetHidden σ θ.init x) := by rfl
 
 /-- If $\sigma(0) = 0$, the hidden trajectory at the zero parameter tuple vanishes identically. -/
 lemma resNetHidden_zero_params_of_map_zero {σ : ℝ → ℝ} (hσ : σ 0 = 0) {d N L : ℕ}
     (x : EuclideanSpace ℝ (Fin d)) :
-    resNetHidden σ (0 : ResNetParams d N L) x = 0 := by
+    resNetHidden (d := d) (N := N) (L := L) σ 0 x = 0 := by
   induction L with
   | zero => simp
   | succ L ih => ext i; simp [ih, hσ]
@@ -382,11 +382,11 @@ def resNetEval (σ : ℝ → ℝ) {d N L : ℕ} (θ : ResNetParams d N L)
 /-- Definitional unfolding of `resNetEval`. -/
 lemma resNetEval_def (σ : ℝ → ℝ) {d N L : ℕ} (θ : ResNetParams d N L)
     (x : EuclideanSpace ℝ (Fin d)) :
-    resNetEval σ θ x = dotProduct θ.outputWeight (resNetHidden σ θ x) := rfl
+    resNetEval σ θ x = dotProduct θ.outputWeight (resNetHidden σ θ x) := by rfl
 
 @[simp, grind =] lemma resNetEval_zero (σ : ℝ → ℝ) {d N : ℕ} (θ : ResNetParams d N 0)
     (x : EuclideanSpace ℝ (Fin d)) :
-    resNetEval σ θ x = dotProduct θ.outputWeight (θ.inputWeight *ᵥ x.ofLp) := rfl
+    resNetEval σ θ x = dotProduct θ.outputWeight (θ.inputWeight *ᵥ x.ofLp) := by rfl
 
 /-- Recursive unfolding of `resNetEval` at depth $L + 1$. -/
 lemma resNetEval_succ (σ : ℝ → ℝ) {d N L : ℕ} (θ : ResNetParams d N (L + 1))
@@ -394,7 +394,7 @@ lemma resNetEval_succ (σ : ℝ → ℝ) {d N L : ℕ} (θ : ResNetParams d N (L
     resNetEval σ θ x =
       dotProduct θ.outputWeight
         (resNetBlock σ (θ.hiddenWeight (Fin.last L)) (θ.hiddenBias (Fin.last L))
-          (resNetHidden σ θ.init x)) := rfl
+          (resNetHidden σ θ.init x)) := by rfl
 
 /-- At the zero parameter tuple $\boldsymbol{\theta} = 0$, `resNetEval` vanishes identically for
 every activation function $\sigma$. -/
@@ -466,7 +466,7 @@ all ALDL primal and dual ResNet architectures in Section 4. -/
 def reluSq (t : ℝ) : ℝ := max t 0 ^ 2
 
 /-- Definitional unfolding of `reluSq`. -/
-lemma reluSq_def (t : ℝ) : reluSq t = max t 0 ^ 2 := rfl
+lemma reluSq_def (t : ℝ) : reluSq t = max t 0 ^ 2 := by rfl
 
 @[simp, grind =] lemma reluSq_zero : reluSq 0 = 0 := by simp [reluSq_def]
 
@@ -675,7 +675,7 @@ def resNetParamCount (d N L : ℕ) : ℕ := N * d + N + L * (N * N + N)
 
 /-- Definitional unfolding of `resNetParamCount`. -/
 lemma resNetParamCount_def (d N L : ℕ) :
-    resNetParamCount d N L = N * d + N + L * (N * N + N) := rfl
+    resNetParamCount d N L = N * d + N + L * (N * N + N) := by rfl
 
 /-- Fixed-input scalar parameter count $N + L(N^2 + N)$, counting only the output weight
 $\boldsymbol{a} \in \mathbb{R}^N$ and the $L$ residual blocks
@@ -685,7 +685,7 @@ def resNetFixedInputParamCount (N L : ℕ) : ℕ := N + L * (N * N + N)
 
 /-- Definitional unfolding of `resNetFixedInputParamCount`. -/
 lemma resNetFixedInputParamCount_def (N L : ℕ) :
-    resNetFixedInputParamCount N L = N + L * (N * N + N) := rfl
+    resNetFixedInputParamCount N L = N + L * (N * N + N) := by rfl
 
 /-- Exact $\mathbb{R}$-vector-space dimension of `ResNetParams d N L`:
 $\dim_{\mathbb{R}} \mathrm{ResNetParams}(d, N, L) = N d + N + L(N^2 + N)$. -/
@@ -709,7 +709,7 @@ def resNetFixedInputSubmodule (d N L : ℕ) : Submodule ℝ (ResNetParams d N L)
     change (c • θ).inputWeight = 0; rw [ResNetParams.smul_inputWeight, hθ, smul_zero]
 
 @[simp, grind =] lemma mem_resNetFixedInputSubmodule_iff {d N L : ℕ} {θ : ResNetParams d N L} :
-    θ ∈ resNetFixedInputSubmodule d N L ↔ θ.inputWeight = 0 := Iff.rfl
+    θ ∈ resNetFixedInputSubmodule d N L ↔ θ.inputWeight = 0 := by exact Iff.rfl
 
 /-- Linear equivalence between `resNetFixedInputSubmodule d N L` and
 $\mathbb{R}^N \times (\mathbb{R}^{N \times N} \times \mathbb{R}^N)^L$. -/
@@ -805,10 +805,10 @@ def primalNet (σ : ℝ → ℝ) (s : ALDLState d N_u L_u N_lam L_lam) : Euclide
 
 /-- Definitional unfolding of `ALDLState.primalNet`. -/
 lemma primalNet_def (σ : ℝ → ℝ) (s : ALDLState d N_u L_u N_lam L_lam) :
-    s.primalNet σ = resNetEval σ s.thetaPrimal := rfl
+    s.primalNet σ = resNetEval σ s.thetaPrimal := by rfl
 
 @[simp, grind =] lemma primalNet_apply (σ : ℝ → ℝ) (s : ALDLState d N_u L_u N_lam L_lam)
-    (x : EuclideanSpace ℝ (Fin d)) : s.primalNet σ x = resNetEval σ s.thetaPrimal x := rfl
+    (x : EuclideanSpace ℝ (Fin d)) : s.primalNet σ x = resNetEval σ s.thetaPrimal x := by rfl
 
 /-- Dual ResNet function $\phi^\mu_k = \phi^\lambda(\cdot; \boldsymbol{\theta}_k^\mu)$. -/
 def dualNet (σ : ℝ → ℝ) (s : ALDLState d N_u L_u N_lam L_lam) : EuclideanSpace ℝ (Fin d) → ℝ :=
@@ -816,10 +816,10 @@ def dualNet (σ : ℝ → ℝ) (s : ALDLState d N_u L_u N_lam L_lam) : Euclidean
 
 /-- Definitional unfolding of `ALDLState.dualNet`. -/
 lemma dualNet_def (σ : ℝ → ℝ) (s : ALDLState d N_u L_u N_lam L_lam) :
-    s.dualNet σ = resNetEval σ s.thetaDual := rfl
+    s.dualNet σ = resNetEval σ s.thetaDual := by rfl
 
 @[simp, grind =] lemma dualNet_apply (σ : ℝ → ℝ) (s : ALDLState d N_u L_u N_lam L_lam)
-    (x : EuclideanSpace ℝ (Fin d)) : s.dualNet σ x = resNetEval σ s.thetaDual x := rfl
+    (x : EuclideanSpace ℝ (Fin d)) : s.dualNet σ x = resNetEval σ s.thetaDual x := by rfl
 
 end ALDLState
 
@@ -859,12 +859,12 @@ lemma aldlOuterStep_def (σ : ℝ → ℝ) (α : ℝ) (epochU epochLam : ℕ)
       let thetaPrimalNext :=
         (innerPrimalStep fun θ_u ↦
           primalObj s.beta (resNetEval σ θ_u) (resNetEval σ thetaDualNext))^[epochU] s.thetaPrimal
-      { thetaPrimal := thetaPrimalNext, thetaDual := thetaDualNext, beta := α * s.beta } := rfl
+      { thetaPrimal := thetaPrimalNext, thetaDual := thetaDualNext, beta := α * s.beta } := by rfl
 
 @[simp, grind =] lemma aldlOuterStep_beta (σ : ℝ → ℝ) (α : ℝ) (epochU epochLam : ℕ)
     (s : ALDLState d N_u L_u N_lam L_lam) :
     (aldlOuterStep primalObj dualObj innerPrimalStep innerDualStep σ α epochU epochLam s).beta =
-      α * s.beta := rfl
+      α * s.beta := by rfl
 
 @[simp, grind =] lemma aldlOuterStep_thetaDual (σ : ℝ → ℝ) (α : ℝ) (epochU epochLam : ℕ)
     (s : ALDLState d N_u L_u N_lam L_lam) :
@@ -872,7 +872,7 @@ lemma aldlOuterStep_def (σ : ℝ → ℝ) (α : ℝ) (epochU epochLam : ℕ)
         epochLam s).thetaDual =
       (innerDualStep fun θ_nu ↦
         dualObj s.beta (resNetEval σ θ_nu) (s.dualNet σ) (s.primalNet σ))^[epochLam] s.thetaDual :=
-  rfl
+  by rfl
 
 /-- Multi-epoch outer rollout of Algorithm 2 (ALDL) starting from initial state `s₀` for `k` outer
 iterations. -/
@@ -885,14 +885,15 @@ def aldlRollout (σ : ℝ → ℝ) (α : ℝ) (epochU epochLam : ℕ)
 
 @[simp, grind =] lemma aldlRollout_zero (σ : ℝ → ℝ) (α : ℝ) (epochU epochLam : ℕ)
     (s₀ : ALDLState d N_u L_u N_lam L_lam) :
-    aldlRollout primalObj dualObj innerPrimalStep innerDualStep σ α epochU epochLam s₀ 0 = s₀ := rfl
+    aldlRollout primalObj dualObj innerPrimalStep innerDualStep σ α epochU epochLam s₀ 0 = s₀ := by
+  rfl
 
 @[simp, grind =] lemma aldlRollout_succ (σ : ℝ → ℝ) (α : ℝ) (epochU epochLam : ℕ)
     (s₀ : ALDLState d N_u L_u N_lam L_lam) (k : ℕ) :
     aldlRollout primalObj dualObj innerPrimalStep innerDualStep σ α epochU epochLam s₀ (k + 1) =
       aldlOuterStep primalObj dualObj innerPrimalStep innerDualStep σ α epochU epochLam
         (aldlRollout primalObj dualObj innerPrimalStep innerDualStep σ α epochU epochLam s₀ k) :=
-  rfl
+  by rfl
 
 /-- `aldlRollout` coincides with the $k$-fold iterate of `aldlOuterStep`. -/
 theorem aldlRollout_eq_iterate (σ : ℝ → ℝ) (α : ℝ) (epochU epochLam : ℕ)
@@ -952,7 +953,7 @@ end ALDL
 def expDecayLR (η₀ γ : ℝ) (k : ℕ) : ℝ := η₀ * γ ^ k
 
 /-- Definitional unfolding of `expDecayLR`. -/
-lemma expDecayLR_def (η₀ γ : ℝ) (k : ℕ) : expDecayLR η₀ γ k = η₀ * γ ^ k := rfl
+lemma expDecayLR_def (η₀ γ : ℝ) (k : ℕ) : expDecayLR η₀ γ k = η₀ * γ ^ k := by rfl
 
 @[simp, grind =] lemma expDecayLR_zero (η₀ γ : ℝ) : expDecayLR η₀ γ 0 = η₀ := by
   simp [expDecayLR_def]
@@ -1016,7 +1017,7 @@ variable
   (ascentStep :
     (ResNetParams d N_lam L_lam → ℝ) → ResNetParams d N_lam L_lam → ResNetParams d N_lam L_lam)
 
-/-- Simultaneous SGDA minimax update (Remark `\label{remark}`): updates primal parameters by
+/-- Simultaneous SGDA minimax update (Remark 3.1): updates primal parameters by
 descent on `θ_u ↦ lagObj s.beta (resNetEval σ θ_u) (s.dualNet σ)` and dual parameters
 simultaneously by ascent on `θ_μ ↦ lagObj s.beta (s.primalNet σ) (resNetEval σ θ_μ)` at the
 pre-step primal network, keeping `s.beta` fixed. -/
@@ -1035,10 +1036,10 @@ lemma sgdaStep_def (σ : ℝ → ℝ) (s : ALDLState d N_u L_u N_lam L_lam) :
           descentStep (fun θ_u ↦ lagObj s.beta (resNetEval σ θ_u) (s.dualNet σ)) s.thetaPrimal
         thetaDual :=
           ascentStep (fun θ_μ ↦ lagObj s.beta (s.primalNet σ) (resNetEval σ θ_μ)) s.thetaDual
-        beta := s.beta } := rfl
+        beta := s.beta } := by rfl
 
 @[simp, grind =] lemma sgdaStep_beta (σ : ℝ → ℝ) (s : ALDLState d N_u L_u N_lam L_lam) :
-    (sgdaStep lagObj descentStep ascentStep σ s).beta = s.beta := rfl
+    (sgdaStep lagObj descentStep ascentStep σ s).beta = s.beta := by rfl
 
 /-- Multi-step rollout of the direct minimax SGDA scheme from initial state `s₀`. -/
 def sgdaRollout (σ : ℝ → ℝ) (s₀ : ALDLState d N_u L_u N_lam L_lam) :
@@ -1047,13 +1048,13 @@ def sgdaRollout (σ : ℝ → ℝ) (s₀ : ALDLState d N_u L_u N_lam L_lam) :
   | k + 1 => sgdaStep lagObj descentStep ascentStep σ (sgdaRollout σ s₀ k)
 
 @[simp, grind =] lemma sgdaRollout_zero (σ : ℝ → ℝ) (s₀ : ALDLState d N_u L_u N_lam L_lam) :
-    sgdaRollout lagObj descentStep ascentStep σ s₀ 0 = s₀ := rfl
+    sgdaRollout lagObj descentStep ascentStep σ s₀ 0 = s₀ := by rfl
 
 @[simp, grind =] lemma sgdaRollout_succ (σ : ℝ → ℝ) (s₀ : ALDLState d N_u L_u N_lam L_lam)
     (k : ℕ) :
     sgdaRollout lagObj descentStep ascentStep σ s₀ (k + 1) =
       sgdaStep lagObj descentStep ascentStep σ (sgdaRollout lagObj descentStep ascentStep σ s₀ k) :=
-  rfl
+  by rfl
 
 /-- Penalty parameter invariance along an SGDA minimax rollout: `(sgdaRollout ... s₀ k).beta =
 s₀.beta` for every iteration `k`. -/

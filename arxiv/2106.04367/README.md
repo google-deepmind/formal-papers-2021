@@ -1,5 +1,7 @@
 # Formalization of "New discovery of a conversion of generalized singular values"
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Paper**: Weiwei Xu, Yingzhou Lee, *New discovery of a conversion of generalized singular values*, `arXiv:2106.04367v1` (<https://arxiv.org/abs/2106.04367>), category `math.GM`.
 - **Lean namespace**: `Papers.arxiv_2106_04367` (top-level barrel: `Papers/arxiv_2106_04367.lean`).
 - **Scope & axioms**: Every compiled mathematical definition, equation, theorem, proof identity, and remark in `template.tex` (`arXiv:2106.04367v1`) is formalized completely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero extra axioms.

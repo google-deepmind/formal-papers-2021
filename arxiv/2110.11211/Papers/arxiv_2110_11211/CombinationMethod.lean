@@ -33,7 +33,7 @@ import Mathlib.Tactic.Ring
 
 Formalizes Section 2 (`intro.tex`) and the combination-technique scaling identities of Section 4.3
 (`experiments.tex`) from M. Griebel, M. A. Schweitzer, and L. Troska, *"A dimension-oblivious
-domain decomposition method based on space-filling curves"*, SISC 2023 (`arXiv:2110.11211v2`) under
+domain decomposition method based on space-filling curves"*, SISC 2023 (`arXiv:2110.11211v3`) under
 standard Lean axioms:
 
 1. **Anisotropic level layers and combination formula**: positive multi-index level sets
@@ -97,7 +97,7 @@ standard Lean axioms:
 
 ## Formalization Notes
 
-In `intro.tex` (line 64, ``, `arXiv:2110.11211v2`), for
+In `intro.tex` (line 64, ``, `arXiv:2110.11211v3`), for
 `L = 20` (lines 53, 55), the `d = 6` column lists `1,754,744 · P̂`, whereas the closed-form formula
 on line 50 evaluates at `d = 6, L = 20` to `2,233,216 · P̂` (`1,754,744 · P̂` is the exact value at
 `d = 6, L = 19`). Verified in `Papers.arxiv_2110_11211.totalSubdomains_twenty_values`,

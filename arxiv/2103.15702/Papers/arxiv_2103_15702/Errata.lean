@@ -19,7 +19,7 @@ import Mathlib.Data.Stream.Init
 
 This module records explicit counterexamples and repaired formulations for three statement and
 listing discrepancies in the compiled source `limit.tex`
-(`arXiv:2103.15702v1`):
+(`arXiv:2103.15702v5`):
 
 1. **Unshifted Cauchy modulus in `` (`limit.tex`, lines 416, 445, 450)**:
    Definition `` requires strict precision `|x - as n| < 2^{-(p + 1)}` for all
@@ -68,7 +68,7 @@ listing discrepancies in the compiled source `limit.tex`
 
 ## Source correspondence
 
-- `limit.tex` (`arXiv:2103.15702v1`):
+- `limit.tex` (`arXiv:2103.15702v5`):
   - Section ``, Subsection 2.4 (``, lines 389–453):
     `not_ratPartialSum_id_mod_represents`, `ratPartialSum_add_two_mod_represents`.
   - Section ``, Subsection 3.1 (``, `cSdLimCaseR`,

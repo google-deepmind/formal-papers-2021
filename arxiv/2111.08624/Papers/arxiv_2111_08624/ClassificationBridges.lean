@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Antonios Mitsopoulos, Michael Tsamparlis,
-   "Integrable time-dependent central potentials", arXiv:2111.08624 (v1),
+   "Integrable time-dependent central potentials", arXiv:2111.08624 (v2),
    https://arxiv.org/abs/2111.08624, DOI: https://doi.org/10.1016/j.physleta.2021.127825.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -25,7 +25,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 # Bridges from Theorem 1 to Leach 1985, Inverse Noether Symmetry, and Lewis–Leach
 
 Formalization of the bridging results in Subsection 2.2 (`eq.fx10.0`, `eq.fx10.1`, `eq.fx10.2`,
-L285–312) of `arXiv:2111.08624v1`:
+L285–312) of `arXiv:2111.08624v2`:
 
 1. Recovery of Leach 1985 Case III potentials and QFIs (`qfiCentralPotential_eq_leachCaseIII`).
 2. Associated gauged inverse Noether symmetry (`qfiInverseNoetherEta`, `qfiInverseNoetherGauge`)

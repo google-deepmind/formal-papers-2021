@@ -54,7 +54,7 @@ analysis of asynchronous optimization algorithms.
 
 Formalizes Section 3 (``) and Appendix B
 (``, ``,
-``) of arXiv:2109.04522v1:
+``) of arXiv:2109.04522v2:
 
 - Lemma 3.1 (`` and rate-parameter remark):
   `seq_le_rpow_mul_of_delayed_max`, `rpow_inv_one_add_mono`, `tendsto_rpow_inv_one_add_atTop`.

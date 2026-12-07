@@ -95,7 +95,7 @@ $d \ge 3$ for the odd open-set claim (`not_isUnconditionallyIdentifiableOn_of_od
 and $d \ge 2$ for the full-measure and structural unattainability claims yields the sharp theorems.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2103_05660
 

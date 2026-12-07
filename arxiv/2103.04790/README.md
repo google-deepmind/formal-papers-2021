@@ -1,14 +1,16 @@
 # Distributionally Robust Joint Chance-Constrained Programming with Wasserstein Metric (`arXiv:2103.04790`)
 
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
-The notes below record three repairable discrepancies found in compiled statements of Yining Gu and Yanjun Wang, *Distributionally Robust Joint Chance-Constrained Programming with Wasserstein Metric* (`arXiv:2103.04790v2`, `Manuscript.tex`). Each discrepancy is verified by a concrete counterexample on canonical carriers in [`Errata.lean`](Papers/arxiv_2103_04790/Errata.lean) under standard Lean axioms only, and repaired cleanly in the corresponding proof modules so that all downstream results hold.
+The notes below record three repairable discrepancies found in compiled statements of Yining Gu and Yanjun Wang, *Distributionally Robust Joint Chance-Constrained Programming with Wasserstein Metric* (`arXiv:2103.04790v5`, `Manuscript.tex`). Each discrepancy is verified by a concrete counterexample on canonical carriers in [`Errata.lean`](Papers/arxiv_2103_04790/Errata.lean) under standard Lean axioms only, and repaired cleanly in the corresponding proof modules so that all downstream results hold.
 
 ---
 
 ### 1. Lemma 3 — Missing Convexity / Convex-Hull Requirement in Stochastic Minimax Equality
 
-- **Source location**: Section 3, Lemma 3 (`Manuscript.tex:230–234`, `arXiv:2103.04790v2`).
+- **Source location**: Section 3, Lemma 3 (`Manuscript.tex:230–234`, `arXiv:2103.04790v5`).
 - **Note**: Lemma 3 quotes Theorem 2.1 of Shapiro and Kleywegt (2002) for a "not necessarily convex" weakly compact set $\mathcal{A}$ of probability measures, concluding
   $$\inf_{\boldsymbol{t} \in T} \sup_{\mathbb{P} \in \mathcal{A}} \mathbb{E}_{\mathbb{P}}[\phi(\boldsymbol{t}, \boldsymbol{\xi})] = \sup_{\mathbb{P} \in \mathcal{A}} \inf_{\boldsymbol{t} \in T} \mathbb{E}_{\mathbb{P}}[\phi(\boldsymbol{t}, \boldsymbol{\xi})]$$
   without taking the convex hull $\operatorname{conv}(\mathcal{A})$ on the right-hand side (or assuming $\mathcal{A}$ is convex). Without convexity of $\mathcal{A}$, the right-hand side can be strictly smaller than the left-hand side.
@@ -20,7 +22,7 @@ The notes below record three repairable discrepancies found in compiled statemen
 
 ### 2. Corollary 2 — Active-Constraint Condition Needed on All of Compact $S$, Not Merely on $Z_{C_2}$
 
-- **Source location**: Section 3, Corollary 2 (`Manuscript.tex:361–380`, `arXiv:2103.04790v2`).
+- **Source location**: Section 3, Corollary 2 (`Manuscript.tex:361–380`, `arXiv:2103.04790v5`).
 - **Note**: Corollary 2 assumes that $S \subseteq \mathbb{R}^n$ is compact and that $[T] = T(\boldsymbol{x})$ (every constraint $t \in [T]$ has $\inf_{\boldsymbol{\xi} \in \Xi} f_t(\boldsymbol{x}, \boldsymbol{\xi}) < 0$) for all $\boldsymbol{x} \in Z_{C_2}$, and concludes that there exists a uniform positive upper bound $\boldsymbol{M} \in \mathbb{R}_{++}^T$ such that every $\boldsymbol{x} \in S \cap Z_{C_2}$ admits a feasible scaling vector with $\alpha_t \le M_t$. However, $S \cap Z_{C_2}$ need not be closed inside $S$: a sequence $\boldsymbol{x}_k \in S \cap Z_{C_2}$ can converge to a boundary point $\bar{\boldsymbol{x}} \in S \setminus Z_{C_2}$ where $f_t(\bar{\boldsymbol{x}}, \cdot) \ge 0$ on $\Xi$, causing the minimum required scaling $\alpha_t(\boldsymbol{x}_k)$ to diverge to $+\infty$.
 - **Formal counterexample**: `Papers.arxiv_2103_04790.corollary2_counterexample` (`Papers/arxiv_2103_04790/Errata.lean`). Taking $n = m = T = N = 1$, $S = \Xi = [0, 1]$, $\zeta^1 = 0$, $\delta = 1/4$, $\varepsilon = 1/2$, and $f(x, \xi) = x(1 - 2\xi)$, all standing assumptions `(A1)`–`(A3)` and the stated hypotheses of Corollary 2 hold (in particular $Z_{C_2} = (0, \infty)$ and $T(x) = \{0\}$ for all $x \in Z_{C_2}$), yet every feasible witness for $x \in S \cap Z_{C_2} = (0, 1]$ satisfies $\alpha_0 \ge 1 / (2 x_0)$, so no uniform upper bound $M_0$ exists on $S \cap Z_{C_2}$.
 - **Repair & downstream impact**: Strengthening the hypothesis to require $[T] = T(\boldsymbol{x})$ for all $\boldsymbol{x} \in S$ (together with continuity of $f_t$ in $\boldsymbol{x}$) makes the continuous upper-bound function attain a finite maximum on the compact set $S$. This sharp amended version is proved as `Papers.arxiv_2103_04790.corollary2_alpha_bounded` in [`CVaRApproximation.lean`](Papers/arxiv_2103_04790/CVaRApproximation.lean) and supplies the bound $M$ in Remark 8 (`Papers.arxiv_2103_04790.remark8_corollary2_provides_M`).
@@ -29,7 +31,7 @@ The notes below record three repairable discrepancies found in compiled statemen
 
 ### 3. Examples 1 & 2 — Upper-Bound Formula $M_t = \varepsilon / (\delta \gamma_t)$ (and $M_t = \varepsilon / \delta$) Fails When $A^t \boldsymbol{x} + \boldsymbol{a}^t = \boldsymbol{0}$
 
-- **Source location**: Section 3, Example 1 (`Manuscript.tex:603–606`, the unnumbered upper bound derived from eqs. (29a) and (29c) immediately following eq. (32)) and Section 4.2, Example 2 (`Manuscript.tex:700–720`, eq. (39), `arXiv:2103.04790v2`).
+- **Source location**: Section 3, Example 1 (`Manuscript.tex:603–606`, the unnumbered upper bound derived from eqs. (29a) and (29c) immediately following eq. (32)) and Section 4.2, Example 2 (`Manuscript.tex:700–720`, eq. (39), `arXiv:2103.04790v5`).
 - **Note**: In Example 1, the bound $\alpha_t \le \varepsilon / (\delta \gamma)$ is derived from the dual-norm constraint $\alpha_t \|A^t \boldsymbol{x} + \boldsymbol{a}^t\|_* \le \lambda \le \varepsilon / \delta$ using $\gamma = \min\{\|A^t \boldsymbol{x} + \boldsymbol{a}^t\|_* : \boldsymbol{x} \in S,\; A^t \boldsymbol{x} + \boldsymbol{a}^t \neq \boldsymbol{0}\}$. When $A^t \boldsymbol{x} + \boldsymbol{a}^t = \boldsymbol{0}$ (for instance, the all-zero binary decision $\boldsymbol{x} = \boldsymbol{0} \in \{0, 1\}^n$ in Example 2's binary DRMKP, where $A^t \boldsymbol{x} = \boldsymbol{0}$ and $\boldsymbol{a}^t = \boldsymbol{0}$), the dual-norm constraint reduces to $0 \le \lambda$ and imposes no upper bound on $\alpha_t$, while constraints (29a)–(29b) require $1 - s_i \le \alpha_t ((\boldsymbol{b}^t)^\top \boldsymbol{x} + h^t)$ with average slack $\frac{1}{N} \sum_{i=1}^N s_i \le \varepsilon - \lambda \delta \le \varepsilon$, forcing $\alpha_t \ge (1 - \varepsilon) / ((\boldsymbol{b}^t)^\top \boldsymbol{x} + h^t)$ whenever $(\boldsymbol{b}^t)^\top \boldsymbol{x} + h^t > 0$. Consequently, whenever $\varepsilon / (\delta \gamma) < (1 - \varepsilon) / ((\boldsymbol{b}^t)^\top \boldsymbol{x} + h^t)$ (in Example 2, whenever $\varepsilon / \delta < (1 - \varepsilon) / b_t$), imposing $\alpha_t \le \varepsilon / (\delta \gamma)$ excludes such a feasible point $\boldsymbol{x}$ with $A^t \boldsymbol{x} + \boldsymbol{a}^t = \boldsymbol{0}$ from $\hat{Z}_{C_2}$ (and in Example 2 excludes $\boldsymbol{x} = \boldsymbol{0}$ from the MISOCP (39)). (By contrast, when $(1 - \varepsilon) / ((\boldsymbol{b}^t)^\top \boldsymbol{x} + h^t) \le \varepsilon / (\delta \gamma) < 1 / ((\boldsymbol{b}^t)^\top \boldsymbol{x} + h^t)$, taking $\lambda = 0$ and slack $s_i = \varepsilon$ keeps $\boldsymbol{x}$ feasible, e.g., at $b_t = 1$, $\varepsilon = 1/2$, $\delta = 2/3$ in Example 2.)
 - **Formal counterexample**: `Papers.arxiv_2103_04790.example1_and_example2_counterexample` (`Papers/arxiv_2103_04790/Errata.lean`). On a two-knapsack binary DRMKP instance ($n = 1$, $T = 2$, $m = 2$, $N = 1$, Euclidean $L^2$ norm, $\Xi = \mathbb{R}^2$, $\zeta^1 = (1, 1)$, $\delta = 1$, $\varepsilon = 1/20$, $b = (1, 1)$), the paper's formula gives $\gamma = 1$ and $M_{\mathrm{stated}} = 1/20$, for which $\boldsymbol{0} \in S \cap Z_{C_2}$ but $\boldsymbol{0} \notin S \cap \hat{Z}_{C_2}$.
 - **Repair & downstream impact**:
@@ -41,14 +43,14 @@ The notes below record three repairable discrepancies found in compiled statemen
 - **Title**: *Distributionally Robust Joint Chance-Constrained Programming with Wasserstein Metric*
 - **Author(s)**: Yining Gu, Yanjun Wang
 - **Copyright**: Copyright © 2021 Yining Gu, Yanjun Wang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.04790 (`arXiv:2103.04790v2`, submitted 2021-03-08, updated 2022-09-05); arXiv math.OC
+- **Source**: https://arxiv.org/abs/2103.04790 (`arXiv:2103.04790v5`, submitted 2021-03-08, updated 2022-09-05); arXiv math.OC
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Verification Scope
 
-This repository contains a formalization in Lean 4 of all mathematical definitions, lemmas, propositions, corollaries, theorems, remarks, examples, and optimization model reformulations in `Manuscript.tex` (`arXiv:2103.04790v2`), exported via [`Papers/arxiv_2103_04790.lean`](Papers/arxiv_2103_04790/).
+This repository contains a formalization in Lean 4 of all mathematical definitions, lemmas, propositions, corollaries, theorems, remarks, examples, and optimization model reformulations in `Manuscript.tex` (`arXiv:2103.04790v5`), exported via [`Papers/arxiv_2103_04790.lean`](Papers/arxiv_2103_04790/).
 
 - **Axiom profile**: All theorems in `Papers.arxiv_2103_04790` and its supporting `PaperLib` modules are proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) only, with zero `sorry` and zero extra axioms.
 - **Amended statement discrepancies**: Three compiled statements in `Manuscript.tex` (Lemma 3, Corollary 2, and the scaling upper-bound formula in Examples 1–2) require strengthened hypotheses or corrected bounds as written. For each, `Papers.arxiv_2103_04790.Errata` proves a concrete counterexample on canonical carriers under standard Lean axioms, and the corresponding main modules prove the sharp amended statements together with all downstream results. See `## Formalization Notes` for full details.

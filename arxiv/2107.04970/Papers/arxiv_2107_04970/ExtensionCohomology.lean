@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. L. Agore, G. Militaru, "Unified products
-   for Jordan algebras. Applications", arXiv:2107.04970v2, https://arxiv.org/abs/2107.04970, DOI:
+   for Jordan algebras. Applications", arXiv:2107.04970v4, https://arxiv.org/abs/2107.04970, DOI:
    https://doi.org/10.1016/j.jpaa.2022.107268. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -20,7 +20,7 @@ public import Papers.arxiv_2107_04970.JordanQuotient
 Formalization of quotient-form ideal reconstruction, finite-dimensional iterated crossed product
 decompositions, and the non-abelian cohomological classification of Jordan algebra extensions from
 Section 3 of A. L. Agore and G. Militaru, *Unified products for Jordan algebras. Applications*
-(`arXiv:2107.04970v2`), proved under standard Lean axioms:
+(`arXiv:2107.04970v4`), proved under standard Lean axioms:
 
 1. **Quotient-form ideal reconstruction**: linear section construction on exact sequences of
    commutative Jordan algebras, yielding `exists_crossedProd_jordanQuotient_equiv_of_ideal` and
@@ -69,7 +69,7 @@ Section 3 of A. L. Agore and G. Militaru, *Unified products for Jordan algebras.
 
 ## Formalization Notes
 
-- In `` (`arXiv:2107.04970v2`), the base step of the induction treats every
+- In `` (`arXiv:2107.04970v4`), the base step of the induction treats every
   `1`-dimensional Jordan algebra over a field `k` as simple. Under the standard definition
   (`IsSimpleJordanAlgebra`: `∃ x y, x * y ≠ 0` and no proper nonzero Jordan ideals), the leftmost
   factor `S₁` of any iterated crossed product `((S₁ # S₂) # ⋯ # S_t)` embeds injectively, forcing

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Erich Cavalcanti, "Feynman Amplitudes in Periodically Compactified Spaces -- Spin 0",
-arXiv:2105.14425 (v1), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
+arXiv:2105.14425 (v2), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -18,7 +18,7 @@ import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 Woodbury / Sylvester determinant and Schur-complement identities eliminating trailing tree modes in
 the compactified Feynman amplitude, together with their sectorized `barred*` specializations
-(`arXiv:2105.14425v1`, Sections 2–4).
+(`arXiv:2105.14425v2`, Sections 2–4).
 
 ## Main declarations
 
@@ -43,7 +43,7 @@ the compactified Feynman amplitude, together with their sectorized `barred*` spe
 
 ## Source correspondence
 
-`CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v1`):
+`CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v2`):
 - Section 2 (``): loop elimination (`Eqs. 328-367`, ``,
   ``).
 - Section 3 (``): quadratic exponent `G_α` (`nearRedDimObjective_eq`).

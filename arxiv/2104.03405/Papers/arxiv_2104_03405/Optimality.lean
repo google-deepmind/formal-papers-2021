@@ -17,7 +17,7 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
 
 /-!
-# Optimality of Shulga's Constant for `arXiv:2104.03405v1`
+# Optimality of Shulga's Constant for `arXiv:2104.03405v2`
 
 Proves Part 2 of Theorem 1 (``) under standard Lean axioms, showing that Shulga's
 constant $C = \sqrt{5}(1 - \sqrt{\phi})$ is optimal: for every $\varepsilon > 0$ there exist
@@ -43,7 +43,7 @@ $|1/\psi_\alpha(t) - 1/\psi_\beta(t)| \le (C + \varepsilon) t$ for all sufficien
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2104.03405v1`, L146-150, Section 4, L513-548,
+- `main.tex` (`arXiv:2104.03405v2`, L146-150, Section 4, L513-548,
   ``, ``).
 
 ## Formalization Notes

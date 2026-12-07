@@ -30,17 +30,17 @@ import TauCeti.Analysis.Matrix.Frobenius
 /-!
 # Homogeneous DUM Differential Inequalities (`arXiv:2103.17029` §4.1, App. A)
 
-Formalization of Lemma A.1 (`\eqref{AA-2}`), Repaired Lemma A.2 (`\eqref{AA-12}` with `4 κ n S(V)`
-and `4 κ m S(U)`), and Repaired Lemma 4.1 (`\eqref{Z-9}` with linear coefficient
+Formalization of Lemma A.1 (`Eq. (A.1)`), Repaired Lemma A.2 (`Eq. (A.8)` with `4 κ n S(V)`
+and `4 κ m S(U)`), and Repaired Lemma 4.1 (`Eq. (4.6)` with linear coefficient
 `-2κ m + 4κ(n + √n)`) from Ha–Kim–Park
 (*Existence and emergent dynamics of quadratically separable states to the Lohe tensor model*,
 `arXiv:2103.17029`, Section 4.1 and Appendix A).
 
 ## Main declarations
 
-- `lemmaA_1_dmDiam_hasDerivWithinAt` (`Lemma A.1`, `\eqref{AA-2}`)
-- `repaired_lemmaA_2_dmSkew_hasDerivWithinAt` (Repaired `Lemma A.2`, `\eqref{AA-12}`)
-- `repaired_lemma4_1_dmTotalAgg_hasDerivWithinAt` (Repaired `Lemma 4.1`, `\eqref{Z-9}`)
+- `lemmaA_1_dmDiam_hasDerivWithinAt` (`Lemma A.1`, `Eq. (A.1)`)
+- `repaired_lemmaA_2_dmSkew_hasDerivWithinAt` (Repaired `Lemma A.2`, `Eq. (A.8)`)
+- `repaired_lemma4_1_dmTotalAgg_hasDerivWithinAt` (Repaired `Lemma 4.1`, `Eq. (4.6)`)
 
 ## Source correspondence
 
@@ -51,10 +51,10 @@ and `4 κ m S(U)`), and Repaired Lemma 4.1 (`\eqref{Z-9}` with linear coefficien
 
 ## Formalization Notes
 
-1. `Lemma A.2` (`\eqref{AA-12}`) writes `4 κ √n S(V)` and `4 κ √m S(U)` because `tr(I_n)` was
+1. `Lemma A.2` (`Eq. (A.8)`) writes `4 κ √n S(V)` and `4 κ √m S(U)` because `tr(I_n)` was
    mistakenly evaluated as `√n` instead of `n` (`main.tex` l. 1421); the sharp bound is
    `4 κ n S(V)` and `4 κ m S(U)` (and requires `0 ≤ κ`).
-2. `Lemma 4.1` (`\eqref{Z-9}`) inherits the `√n` vs `n` slip, printing `-2κ(m - 4√n) L` instead of
+2. `Lemma 4.1` (`Eq. (4.6)`) inherits the `√n` vs `n` slip, printing `-2κ(m - 4√n) L` instead of
    `(-2κ m + 4κ(n + √n)) L` (whose linear coefficient is strictly positive for all `1 ≤ m ≤ n`).
 -/
 
@@ -441,7 +441,7 @@ private lemma dmDiamU_rightDeriv_bound [NeZero N] {κ : ℝ} (hκ : 0 ≤ κ)
     rw [hp_norm] at htr
     linarith
 
-/-- `Lemma A.1` (`\eqref{AA-2}`): right-hand derivative bounds for `D(U)` and `D(V)` along
+/-- `Lemma A.1` (`Eq. (A.1)`): right-hand derivative bounds for `D(U)` and `D(V)` along
 zero-frequency DUM solutions when `0 ≤ κ`. -/
 theorem lemmaA_1_dmDiam_hasDerivWithinAt [NeZero N] {κ : ℝ} (hκ : 0 ≤ κ)
     {U : ℝ → Fin N → Matrix n n ℂ} {V : ℝ → Fin N → Matrix m m ℂ}
@@ -599,7 +599,7 @@ private lemma dmSkewU_rightDeriv_bound [NeZero N] {κ : ℝ} (hκ : 0 ≤ κ)
   rw [← hp, ← dmSkew_def] at htan
   linarith
 
-/-- Repaired `Lemma A.2` (`\eqref{AA-12}`): right-hand derivative bounds for `S(U)` and `S(V)`
+/-- Repaired `Lemma A.2` (`Eq. (A.8)`): right-hand derivative bounds for `S(U)` and `S(V)`
 along zero-frequency DUM solutions when `0 ≤ κ`, with sharp `4 κ |n| S(V)` and `4 κ |m| S(U)`
 linear cross-coupling coefficients (repairing `4 κ √|n|` and `4 κ √|m|` in the source). -/
 theorem repaired_lemmaA_2_dmSkew_hasDerivWithinAt [NeZero N] {κ : ℝ} (hκ : 0 ≤ κ)
@@ -713,7 +713,7 @@ private lemma lemma4_1_real_poly_bound {κ mr nr DU DV SU SV : ℝ}
       _ = _ := by ring
   linarith
 
-/-- Repaired `Lemma 4.1` (`\eqref{Z-9}`): under `0 ≤ κ` and `|m| ≤ |n|`, the total aggregation
+/-- Repaired `Lemma 4.1` (`Eq. (4.6)`): under `0 ≤ κ` and `|m| ≤ |n|`, the total aggregation
 functional `L(t) = dmTotalAgg (U t) (V t)` admits a right-hand derivative `dL` satisfying
 `dL ≤ (-2 κ |m| + 4 κ (|n| + √|n|)) L + κ (4 |n| + 9) L^2 + κ (2 |n| + 8 / 3) L^3`. -/
 theorem repaired_lemma4_1_dmTotalAgg_hasDerivWithinAt [NeZero N] {κ : ℝ} (hκ : 0 ≤ κ)

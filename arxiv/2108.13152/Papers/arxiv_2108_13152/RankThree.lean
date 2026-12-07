@@ -25,7 +25,7 @@ import Mathlib.Tactic.IntervalCases
 
 This module formalizes the rank-$3$ case of Proposition 3.3 from Reemon Spector,
 *"On the Smallest Non-trivial Action of $\mathrm{SAut}(F_n)$ for Small $n$"*
-(`arXiv:2108.13152v1`, `main.tex`), proved unconditionally under
+(`arXiv:2108.13152v2`, `main.tex`), proved unconditionally under
 standard Lean axioms:
 
 - **Upper bound ($m = 7$)**: $\mathrm{SAut}(F_3)$ acts nontrivially on $7$ points via the mod-$2$

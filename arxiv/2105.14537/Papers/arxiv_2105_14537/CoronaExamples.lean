@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -17,19 +17,19 @@ import Mathlib.Tactic
 /-!
 # Lattice Norms, Exponential Decay, and Explicit Corona Examples
 
-Formalization of Section 8 (``--``) of Shai Haran,
-*Meditations on the Farey Fractal* (`arXiv:2105.14537v1`).
+Formalization of Section 8 ((8.12)--(8.20)) of Shai Haran,
+*Meditations on the Farey Fractal* (`arXiv:2105.14537v2`).
 
 ## Main declarations
 
-- ``--``: `exists_pointwiseMono_not_pointwiseMono_fibNorm`,
+- Equations (8.12)--(8.14): `exists_pointwiseMono_not_pointwiseMono_fibNorm`,
   `IsProdPointwiseMono`, `IsProdNatHomog`, `IsProdSubadditive`, `posRatNorm`, `fibNorm_le_fib_mul`,
   `fib_add_three_mul_le_two_mul_fibNorm`, `iterate_phiCorona_exponential_decay`,
   `fib_ge_goldenRatio_pow`, `tendsto_two_mul_div_fib_add_three`.
-- ``--``: `lpNorm`, `linfNorm`, `lpCorona`, `linfCorona`,
+- Equations (8.15)--(8.16): `lpNorm`, `linfNorm`, `lpCorona`, `linfCorona`,
   `lpCorona_antitone_exponent`, `lpCorona_subset_linfCorona`,
   `linfCorona_subset_lpCorona_two_mul`, `lpCorona_inclusion_chain`.
-- ``--``: `matNorm`, `matNorm_eq`, `matCorona`, `linearMat`,
+- Equations (8.17)--(8.20): `matNorm`, `matNorm_eq`, `matCorona`, `linearMat`,
   `linearProdNorm`, `linearNorm`, `vertexLinearNorm`, `linearNorm_eq_add_vertices`,
   `linearNorm_act`, `linearCorona`, `linearCorona_inter_interval`.
 -/
@@ -38,7 +38,7 @@ public section
 
 namespace Papers.arxiv_2105_14537
 
-/-! ### Part 2: Lattice Norms and Exponential Decay (``--``) -/
+/-! ### Part 2: Lattice Norms and Exponential Decay ((8.12)--(8.14)) -/
 
 private lemma mediant_lower_upper {a b : FareyVertex} (h : IsFareyEdge a b) :
     h.mediant.lowerVertex = a ∧ h.mediant.upperVertex = b := by
@@ -138,7 +138,7 @@ private lemma fibUpperShift_add_fibLowerShift (v : PosRatPair) (n : ℕ) :
     PosRatPair.fibLowerShift_x, PosRatPair.fibLowerShift_y, ← hmx, ← hmy, hfib]
   constructor <;> ring
 
-/-- Upper bound ``: $|v|_n \le a_{n+2} \cdot |v|$. -/
+/-- Upper bound (8.12): $|v|_n \le a_{n+2} \cdot |v|$. -/
 theorem fibNorm_le_fib_mul {g : ℕ × ℕ → ℝ} (hg_mono : IsProdPointwiseMono g)
     (hg_hom : IsProdNatHomog g) (n : ℕ) (v : PosRatPair) :
     fibNorm (posRatNorm g) n v ≤ (Nat.fib (n + 2) : ℝ) * posRatNorm g v := by
@@ -152,7 +152,7 @@ theorem fibNorm_le_fib_mul {g : ℕ × ℕ → ℝ} (hg_mono : IsProdPointwiseMo
   · rw [posRatNorm_apply, posRatNorm_apply, ← hg_hom _ (v.x, v.y) hpos]
     exact hg_mono h2.1 h2.2
 
-/-- Lower bound ``: $a_{n+3} \cdot |v| \le 2 |v|_n$. -/
+/-- Lower bound (8.13): $a_{n+3} \cdot |v| \le 2 |v|_n$. -/
 theorem fib_add_three_mul_le_two_mul_fibNorm {g : ℕ × ℕ → ℝ} (hg_hom : IsProdNatHomog g)
     (hg_sub : IsProdSubadditive g) (n : ℕ) (v : PosRatPair) :
     (Nat.fib (n + 3) : ℝ) * posRatNorm g v ≤ 2 * fibNorm (posRatNorm g) n v := by
@@ -209,7 +209,7 @@ lemma finite_posRatNorm_two_mul_div_fib {g : ℕ × ℕ → ℝ} (hg_mono : IsPr
       rw [div_le_iff₀ hfib_pos]; nlinarith
     exact hfin.subset fun v hv ↦ hv.trans hle
 
-/-- **Exponential decay ``**:
+/-- **Exponential decay (8.14)**:
 $c(|\cdot| \le R / a_{n+2}) \subseteq \Phi^n c(|\cdot| \le R) \subseteq
 c(|\cdot| \le 2 R / a_{n+3})$. -/
 theorem iterate_phiCorona_exponential_decay {g : ℕ × ℕ → ℝ} (hg_mono : IsProdPointwiseMono g)
@@ -239,7 +239,7 @@ theorem iterate_phiCorona_exponential_decay {g : ℕ × ℕ → ℝ} (hg_mono : 
     rw [IdealSet.mem_carrier, mem_fundIdeal, le_div_iff₀' h3pos]
     exact (fib_add_three_mul_le_two_mul_fibNorm hg_hom hg_sub n v).trans (by linarith)
 
-/-- Golden-ratio exponential lower bound on Fibonacci numbers (``, ``):
+/-- Golden-ratio exponential lower bound on Fibonacci numbers ((8.9), (8.14)):
 $\varphi^n \le a_{n+2}$ where $\varphi = (1 + \sqrt{5}) / 2$. -/
 theorem fib_ge_goldenRatio_pow (n : ℕ) :
     ((1 + Real.sqrt 5) / 2) ^ n ≤ (Nat.fib (n + 2) : ℝ) := by
@@ -261,7 +261,7 @@ theorem fib_ge_goldenRatio_pow (n : ℕ) :
     rw [hpow, show n + 2 + 2 = n + 4 by rfl, hfib]
     exact add_le_add ih0 ih1
 
-/-- Binet-formula corollary (``): $2 R / a_{n+3} \to 0$ exponentially as
+/-- Binet-formula corollary ((8.14)): $2 R / a_{n+3} \to 0$ exponentially as
 $n \to \infty$. -/
 theorem tendsto_two_mul_div_fib_add_three (R : ℝ) :
     Filter.Tendsto (fun n : ℕ ↦ 2 * R / (Nat.fib (n + 3) : ℝ)) Filter.atTop (nhds 0) := by
@@ -275,10 +275,10 @@ theorem tendsto_two_mul_div_fib_add_three (R : ℝ) :
     Filter.tendsto_atTop_mono (fun n ↦ fib_ge_goldenRatio_pow (n + 1)) ht1
   simpa using tendsto_const_nhds.div_atTop ht_fib
 
-/-! ### Part 3: $\ell_p$ and $\ell_\infty$ Coronas (``--``) -/
+/-! ### Part 3: $\ell_p$ and $\ell_\infty$ Coronas ((8.15)--(8.16)) -/
 
 /-- $\ell_p$ norm $|(x, y)|_p = (x^p + y^p)^{1/p}$ on $\mathbb{N} \times \mathbb{N}$
-(``). -/
+((8.15)). -/
 @[expose] noncomputable def lpNorm (p : ℝ) (q : ℕ × ℕ) : ℝ :=
   ((q.1 : ℝ) ^ p + (q.2 : ℝ) ^ p) ^ (1 / p)
 
@@ -286,7 +286,7 @@ lemma lpNorm_def (p : ℝ) (q : ℕ × ℕ) :
     lpNorm p q = ((q.1 : ℝ) ^ p + (q.2 : ℝ) ^ p) ^ (1 / p) := rfl
 
 /-- $\ell_\infty$ norm $|(x, y)|_\infty = \max\{x, y\}$ on $\mathbb{N} \times \mathbb{N}$
-(``). -/
+((8.15)). -/
 @[expose] noncomputable def linfNorm (q : ℕ × ℕ) : ℝ := max (q.1 : ℝ) (q.2 : ℝ)
 
 lemma linfNorm_def (q : ℕ × ℕ) : linfNorm q = max (q.1 : ℝ) (q.2 : ℝ) := rfl
@@ -368,12 +368,12 @@ lemma finite_lpNorm {p : ℝ} (hp : 0 < p) (R : ℝ) :
   (finite_linfNorm R).subset fun v hv ↦ (linfNorm_le_lpNorm hp (v.x, v.y)).trans hv
 
 /-- The $\ell_p$-corona $c_R^{(p)} = c((x^p + y^p)^{1/p} \le R)$ for $p \ge 1$
-(``). -/
+((8.15)). -/
 @[expose] noncomputable def lpCorona (p : ℝ) (hp : 1 ≤ p) (R : ℝ) : IdealSet.Corona :=
   fundCorona (isFundMonotone_posRatNorm (isProdPointwiseMono_lpNorm (by linarith))) R
     (finite_lpNorm (p := p) (by linarith) R)
 
-/-- The $\ell_\infty$-corona $c_R^{(\infty)} = c(\max\{x, y\} \le R)$ (``). -/
+/-- The $\ell_\infty$-corona $c_R^{(\infty)} = c(\max\{x, y\} \le R)$ ((8.15)). -/
 @[expose] noncomputable def linfCorona (R : ℝ) : IdealSet.Corona :=
   fundCorona (isFundMonotone_posRatNorm isProdPointwiseMono_linfNorm) R (finite_linfNorm R)
 
@@ -483,7 +483,7 @@ theorem linfCorona_mono_radius {R₁ R₂ : ℝ} (hR : R₁ ≤ R₂) :
     (linfCorona R₁).1 ≤ (linfCorona R₂).1 := fun v hv ↦ by
   rw [IdealSet.mem_carrier, mem_linfCorona] at hv ⊢; exact hv.trans hR
 
-/-- Inclusion chain ``:
+/-- Inclusion chain (8.16):
 $c_R^{(1)} \subseteq c_R^{(2)} \subseteq c_R^{(\infty)} \subseteq c_{2R}^{(1)} \subseteq
 c_{2R}^{(2)} \subseteq c_{2R}^{(\infty)} \subseteq c_{4R}^{(1)}$. -/
 theorem lpCorona_inclusion_chain (R : ℝ) :
@@ -502,10 +502,10 @@ theorem lpCorona_inclusion_chain (R : ℝ) :
       linfCorona_subset_lpCorona_two_mul (2 * R)⟩
 
 /-! ### Part 4: Matrix Norms, Linear Norms, and Interval Intersection
-(``--``) -/
+((8.17)--(8.20)) -/
 
 /-- Matrix norm $|g|_A := \mathrm{tr}(g \cdot A^t)$ on $\mathrm{SL}_2(\mathbb{N})$
-(``). -/
+((8.17)). -/
 @[expose] noncomputable def matNorm (A : Matrix (Fin 2) (Fin 2) ℝ) (g : SL2Nat) : ℝ :=
   Matrix.trace (g.1.1.map Int.cast * A.transpose)
 
@@ -573,7 +573,7 @@ lemma finite_matNorm {A : Matrix (Fin 2) (Fin 2) ℝ} (hA : ∀ i j, 0 < A i j) 
     _ ≤ R := hv
 
 /-- Corona $c(|\cdot|_A \le R)$ defined by a positive real $2 \times 2$ matrix $A$
-(``). -/
+((8.17)). -/
 @[expose] noncomputable def matCorona (A : Matrix (Fin 2) (Fin 2) ℝ) (hA : ∀ i j, 0 < A i j)
     (R : ℝ) : IdealSet.Corona :=
   fundCorona (isFundMonotone_matNorm fun i j ↦ (hA i j).le) R (finite_matNorm hA R)
@@ -583,7 +583,7 @@ lemma finite_matNorm {A : Matrix (Fin 2) (Fin 2) ℝ} (hA : ∀ i j, 0 < A i j) 
   mem_fundCorona _ R _
 
 /-- Rank-one matrix $\begin{pmatrix} \alpha & \beta \\ \alpha & \beta \end{pmatrix}$ defining
-linear norms (``). -/
+linear norms ((8.18)). -/
 @[expose] def linearMat (α β : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![α, β; α, β]
 
 /-- Linear norm $|(x, y)|_{(\alpha, \beta)} = \alpha x + \beta y$ on
@@ -591,11 +591,11 @@ $\mathbb{N} \times \mathbb{N}$ (`fib.tex:3217`). -/
 @[expose] def linearProdNorm (α β : ℝ) (q : ℕ × ℕ) : ℝ := α * (q.1 : ℝ) + β * (q.2 : ℝ)
 
 /-- Linear norm $|v|_{(\alpha, \beta)} = \alpha v_x + \beta v_y$ on $\underline{\mathbb{Q}}^+$
-(``). -/
+((8.18)). -/
 @[expose] def linearNorm (α β : ℝ) (v : PosRatPair) : ℝ := α * (v.x : ℝ) + β * (v.y : ℝ)
 
 /-- Linear norm $|u|_{(\alpha, \beta)} = \alpha u_x + \beta u_y$ on Farey vertices
-$\mathcal{G}_0$ (``). -/
+$\mathcal{G}_0$ ((8.18)). -/
 @[expose] def vertexLinearNorm (α β : ℝ) (u : FareyVertex) : ℝ := α * (u.x : ℝ) + β * (u.y : ℝ)
 
 lemma linearProdNorm_def (α β : ℝ) (q : ℕ × ℕ) :
@@ -630,7 +630,7 @@ theorem linearNorm_eq_matNorm (α β : ℝ) (v : PosRatPair) :
     Matrix.cons_val_fin_one, Matrix.cons_val_one]
   ring
 
-/-- Vertex additivity of linear norms (``):
+/-- Vertex additivity of linear norms ((8.18)):
 $|v|_{(\alpha, \beta)} = |v_+|_{(\alpha, \beta)} + |v_-|_{(\alpha, \beta)}$. -/
 theorem linearNorm_eq_add_vertices (α β : ℝ) (v : PosRatPair) :
     linearNorm α β v =
@@ -657,7 +657,7 @@ theorem linearMat_mul_transpose (α β : ℝ) (g : SL2Nat) :
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [linearMat, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- Matrix transformation identity ``:
+/-- Matrix transformation identity (8.18):
 $|v \cdot g|_{(\alpha, \beta)} = |v|_{(\alpha, \beta) g^t}$. -/
 theorem linearNorm_act (α β : ℝ) (v : PosRatPair) (g : SL2Nat) :
     linearNorm α β (v.act g) =
@@ -699,7 +699,7 @@ lemma finite_linearNorm {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (R : ℝ) :
   simpa only [linearNorm_eq_matNorm] using finite_matNorm hpos R
 
 /-- Linear-norm corona $c_R^{(\alpha, \beta)} = \{(x, y) \in \underline{\mathbb{Q}}^+ \mid
-\alpha x + \beta y \le R\}$ (``). -/
+\alpha x + \beta y \le R\}$ ((8.19)). -/
 @[expose] noncomputable def linearCorona {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (R : ℝ) :
     IdealSet.Corona :=
   fundCorona (isFundMonotone_posRatNorm (isProdPointwiseMono_linearProdNorm hα.le hβ.le)) R
@@ -739,7 +739,7 @@ private lemma mem_range_act_iff_between (g : SL2Nat) (u : PosRatPair) :
     exact ⟨FareyVertex.strictMono_act g v.zero_lt_toVertex,
       FareyVertex.strictMono_act g v.toVertex_lt_infty⟩
 
-/-- Interval intersection identity ``:
+/-- Interval intersection identity (8.20):
 $c_R^{(\alpha, \beta)} \cap (\underline{0} g, \underline{\infty} g) =
 (c_R^{(\alpha, \beta) g^t}) g$. -/
 theorem linearCorona_inter_interval {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (R : ℝ) (g : SL2Nat) :
@@ -772,7 +772,7 @@ theorem linearCorona_inter_interval_finset {α β : ℝ} (hα : 0 < α) (hβ : 0
   rw [← Finset.coe_inj, Finset.coe_filter, Finset.coe_image]
   exact linearCorona_inter_interval hα hβ R g
 
-/-- When the interval intersection `` is nonempty, the interval endpoints satisfy
+/-- When the interval intersection (8.20) is nonempty, the interval endpoints satisfy
 the linear-norm bound `< R`. -/
 theorem linearCorona_endpoints_lt_of_inter_nonempty {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)
     (R : ℝ) (g : SL2Nat)

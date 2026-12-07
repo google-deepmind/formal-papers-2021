@@ -1,5 +1,7 @@
 # Formalization of Wei, Gu, and Huang (`arXiv:2109.08858v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All items below concern the compiled LaTeX source `main.tex` (`arXiv:2109.08858v1`). Each statement discrepancy and proof-inequality discrepancy below is shown not to hold as stated via counterexample on genuine Euclidean carriers satisfying all standing paper hypotheses in [`ErrataCounterexamples.lean`](Papers/arxiv_2109_08858/ErrataCounterexamples.lean).

@@ -25,7 +25,7 @@ import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 /-!
 # High-Dimensional ICIS Asymptotics, GOE Instantiation, Weyl Invariance, and Examples
 
-This module builds on `Papers.«arxiv-2103.05660».HighDimAsymptoticsCore` to complete the
+This module builds on `Papers.arxiv_2103_05660.HighDimAsymptoticsCore` to complete the
 high-dimensional random-matrix identifiability analysis of Qiu, Xu, Soltanalizadeh, and Wu
 (`arXiv:2103.05660v1`):
 
@@ -771,7 +771,7 @@ theorem ginOEIcisConjecture_def :
         (∀ᶠ d in atTop, Integrable (fun ω ↦ (matrixIcis (A d ω) (x₀ d ω)) ^ 2) (P d)) ∧
           Tendsto (fun d : ℕ ↦ ∫ ω, (matrixIcis (A d ω) (x₀ d ω)) ^ 2 ∂P d) atTop (𝓝 0)) := by rfl
 
-@[simp] theorem ginOEIcisConjecture_iff :
+theorem ginOEIcisConjecture_iff :
     GinOEIcisConjecture.{u} ↔
       ∀ (Ω : ℕ → Type u) [∀ d, MeasurableSpace (Ω d)]
         (P : ∀ d, Measure (Ω d)) [∀ d, IsProbabilityMeasure (P d)]

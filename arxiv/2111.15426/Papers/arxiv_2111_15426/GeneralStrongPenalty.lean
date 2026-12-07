@@ -33,7 +33,7 @@ import TauCeti.Analysis.SpecialFunctions.Sigmoid
 # General Strongly Convex Penalties for Nonlinear PDHG Logistic Regression
 
 Formalizes Section 3 (`2_methodology.tex`, line 94): adapting the constant-stepsize nonlinear PDHG
-algorithm (`\eqref{eq:alg_oPDHG_specific}`) to logistic regression with an arbitrary $\mu$-strongly
+algorithm (Eq. (10)) to logistic regression with an arbitrary $\mu$-strongly
 convex real penalty $R : \mathbb{R}^n \to \mathbb{R}$ ($\mu > 0$) on $(\mathbb{R}^n, \|\cdot\|_2)$
 by replacing the elastic-net soft-thresholding step with the exact proximal operator of $m R$.
 
@@ -66,11 +66,11 @@ by replacing the elastic-net soft-thresholding step with the exact proximal oper
 ## Source correspondence
 
 - `2_methodology.tex`, Section 3 (line 94): general strongly convex
-  penalty extension of `\eqref{eq:kl-nPDHG-alg}` and `\eqref{eq:alg_oPDHG_specific}`.
+  penalty extension of Eq. (6) and Eq. (10).
 - Uses `4/m` Pinsker strong-convexity scaling (`elasticNetContractRho` with $\lambda_2 = m\mu$).
 -/
 
-@[expose] public section
+public section
 
 open Filter Matrix Metric Set
 open scoped BigOperators ENNReal NNReal RealInnerProductSpace Topology
@@ -85,7 +85,7 @@ section GeneralStrongPenalty
 $R : \mathbb{R}^n \to \mathbb{R}$:
 $f(\theta) = \frac{1}{m}\sum_{i=1}^m \log(1 + \exp((A\theta)_i)) -
 \frac{1}{m}\langle y, A\theta\rangle + R(\theta)$. -/
-noncomputable def genStrongObjective (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def genStrongObjective (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (R : EuclideanSpace ℝ (Fin n) → ℝ)
     (θ : EuclideanSpace ℝ (Fin n)) : ℝ :=
   (m : ℝ)⁻¹ * ∑ i : Fin m, logisticLoss1D (A.toEuclideanLin θ i) -
@@ -112,7 +112,7 @@ private lemma inner_toEuclideanLin {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
 
 /-- Saddle-point Lagrangian for a general real penalty $R : \mathbb{R}^n \to \mathbb{R}$:
 $L(\theta, s) = -\frac{1}{m}\psi(s) - \frac{1}{m}\langle y - s, A\theta\rangle + R(\theta)$. -/
-noncomputable def genStrongLagrangian (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def genStrongLagrangian (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (R : EuclideanSpace ℝ (Fin n) → ℝ)
     (θ : EuclideanSpace ℝ (Fin n)) (s : EuclideanSpace ℝ (Fin m)) : ℝ :=
   -(m : ℝ)⁻¹ * psiFunReal m s -
@@ -128,7 +128,7 @@ lemma genStrongLagrangian_def (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
 
 /-- A pair `(θStar, sStar)` is a saddle point of `genStrongLagrangian` on
 $\mathbb{R}^n \times [0, 1]^m$. -/
-def IsGenStrongSaddlePoint (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] def IsGenStrongSaddlePoint (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (R : EuclideanSpace ℝ (Fin n) → ℝ)
     (θStar : EuclideanSpace ℝ (Fin n)) (sStar : EuclideanSpace ℝ (Fin m)) : Prop :=
   (∀ i : Fin m, sStar i ∈ Set.Icc (0 : ℝ) 1) ∧
@@ -679,7 +679,7 @@ theorem existsUnique_isGenStrongSaddlePoint (m n : ℕ) (hm : 0 < m)
 /-- Primal proximal minimization objective for general real penalty $R$:
 $\theta \mapsto m R(\theta) + \langle s_{\mathrm{next}} - y, A\theta\rangle +
 \frac{1}{2\tau}\|\theta - \theta_{\mathrm{prev}}\|_2^2$. -/
-noncomputable def genStrongPrimalProxObj (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def genStrongPrimalProxObj (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (R : EuclideanSpace ℝ (Fin n) → ℝ) (τ : ℝ)
     (θPrev : EuclideanSpace ℝ (Fin n)) (sNext : EuclideanSpace ℝ (Fin m))
     (θ : EuclideanSpace ℝ (Fin n)) : ℝ :=
@@ -698,7 +698,7 @@ lemma genStrongPrimalProxObj_def (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
 
 /-- Primal proximal update for general penalty $R$:
 $\theta^{(k+1)} = \mathrm{prox}_{\tau (m R)}(\theta^{(k)} - \tau A^T(s^{(k+1)} - y))$. -/
-noncomputable def genStrongPrimalNext (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def genStrongPrimalNext (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (R : EuclideanSpace ℝ (Fin n) → ℝ) (τ : ℝ)
     (θPrev : EuclideanSpace ℝ (Fin n)) (sNext : EuclideanSpace ℝ (Fin m)) :
     EuclideanSpace ℝ (Fin n) :=
@@ -886,7 +886,7 @@ theorem genStrongPrimalStep_variational {m n : ℕ} (A : Matrix (Fin m) (Fin n) 
 
 /-- One step of the general strongly convex nonlinear PDHG algorithm (`2_methodology.tex`, line 94)
 replacing soft thresholding with `genStrongPrimalNext`. -/
-noncomputable def genStrongStep (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def genStrongStep (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (R : EuclideanSpace ℝ (Fin n) → ℝ) (ρ σ τ : ℝ)
     (st : PDHGState m n) : PDHGState m n :=
   let θBar := st.θCurr + ρ • (st.θCurr - st.θPrev)
@@ -917,7 +917,7 @@ lemma genStrongStep_θCurr (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
 
 /-- Constant-stepsize general strongly convex PDHG sequence starting from
 $\theta^{(-1)} = \theta^{(0)}$ and $s^{(0)}$. -/
-noncomputable def genStrongSeq (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def genStrongSeq (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (R : EuclideanSpace ℝ (Fin n) → ℝ) (ρ σ τ : ℝ)
     (θ0 : EuclideanSpace ℝ (Fin n)) (s0 : EuclideanSpace ℝ (Fin m)) : ℕ → PDHGState m n
   | 0 => ⟨θ0, θ0, s0⟩
@@ -1035,7 +1035,7 @@ private theorem genStrong_oneStep_lyapunov {m n : ℕ} (hm : 0 < m)
     {R : EuclideanSpace ℝ (Fin n) → ℝ} (hR : StrongConvexOn Set.univ μ R)
     {θStar : EuclideanSpace ℝ (Fin n)} {sStar : EuclideanSpace ℝ (Fin m)}
     (hsp : IsGenStrongSaddlePoint m n A y R θStar sStar)
-    (hstep : (1 - ρ) ^ 2 * (((m : ℝ) / 2) * matOpNorm A ^ 2) ≤ (m : ℝ) * μ * ρ)
+    (hstep : (1 - ρ) ^ 2 * (((m : ℝ) / 4) * matOpNorm A ^ 2) ≤ (m : ℝ) * μ * ρ)
     (st : PDHGState m n) (hsCurr : ∀ i : Fin m, st.sCurr i ∈ Set.Ioo (0 : ℝ) 1) :
     let lam2 := (m : ℝ) * μ
     let σ := (1 - ρ) / ρ
@@ -1109,7 +1109,7 @@ private theorem genStrong_oneStep_lyapunov {m n : ℕ} (hm : 0 < m)
       rw [heq_rhs, le_div_iff₀ (mul_pos hm_pos (sq_pos_of_pos (sub_pos.mpr hρ1)))]
       have hmul_ρ := mul_le_mul_of_nonneg_right hstep hρ0.le
       have hlhs : ρ * matOpNorm A ^ 2 * ((m : ℝ) * (1 - ρ) ^ 2) =
-          2 * ((1 - ρ) ^ 2 * ((m : ℝ) / 2 * matOpNorm A ^ 2) * ρ) := by ring
+          4 * ((1 - ρ) ^ 2 * ((m : ℝ) / 4 * matOpNorm A ^ 2) * ρ) := by ring
       nlinarith [hlhs, hmul_ρ]
     have hcoef : (ρ * matOpNorm A) ^ 2 ≤ 4 * (σ⁻¹ * (2 / (m : ℝ))) * (ρ * (2 * τ)⁻¹) := by
       calc (ρ * matOpNorm A) ^ 2 = ρ * (ρ * matOpNorm A ^ 2) := by ring
@@ -1175,7 +1175,7 @@ theorem genStrong_linear_convergence {m n : ℕ} (hm : 0 < m) (A : Matrix (Fin m
     {R : EuclideanSpace ℝ (Fin n) → ℝ} (hR : StrongConvexOn Set.univ μ R)
     {θStar : EuclideanSpace ℝ (Fin n)} {sStar : EuclideanSpace ℝ (Fin m)}
     (hsp : IsGenStrongSaddlePoint m n A y R θStar sStar)
-    (hstep : (1 - ρ) ^ 2 * (((m : ℝ) / 2) * matOpNorm A ^ 2) ≤ (m : ℝ) * μ * ρ)
+    (hstep : (1 - ρ) ^ 2 * (((m : ℝ) / 4) * matOpNorm A ^ 2) ≤ (m : ℝ) * μ * ρ)
     (θ0 : EuclideanSpace ℝ (Fin n)) {s0 : EuclideanSpace ℝ (Fin m)}
     (hs0 : ∀ i : Fin m, s0 i ∈ Set.Ioo (0 : ℝ) 1) (k : ℕ) :
     let lam2 := (m : ℝ) * μ
@@ -1229,7 +1229,7 @@ private lemma genStrong_canonical_params {m n : ℕ} (hm : 0 < m)
     let lam2 := (m : ℝ) * μ
     let ρ := elasticNetContractRho m (matOpNorm A) lam2
     0 < lam2 ∧ ρ ∈ Set.Ioo (0 : ℝ) 1 ∧
-      (1 - ρ) ^ 2 * (((m : ℝ) / 2) * matOpNorm A ^ 2) = lam2 * ρ := by
+      (1 - ρ) ^ 2 * (((m : ℝ) / 4) * matOpNorm A ^ 2) = lam2 * ρ := by
   have hopA_pos : 0 < matOpNorm A := lt_of_le_of_ne (matOpNorm_nonneg A)
     (fun h0 ↦ hA ((matOpNorm_eq_zero_iff A).mp h0.symm))
   have hm_pos : (0 : ℝ) < m := Nat.cast_pos.mpr hm

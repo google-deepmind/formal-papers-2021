@@ -26,12 +26,12 @@ import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-!
-# Steinhaus Random-Model Expectations and Bessel $I_0$ Bounds (Proposition 3.5 Setup)
+# Steinhaus Random-Model Expectations and Bessel $I_0$ Bounds (Proposition 3.6 Setup)
 
 Builds Steinhaus random-model Dirichlet polynomials, Bessel $I_0$ bounds, finite-coordinate
 block factorization on `TauCeti.haarProb (ℕ → Circle)`, Parseval moment bounds, and per-block
-expectation estimates for Proposition 3.5 (``) in Peng Gao's paper *Sharp lower
-bounds for moments of $\zeta'(\rho)$* (`arXiv:2106.03057v1`, Section 3.4).
+expectation estimates for Proposition 3.6 in Peng Gao's paper *Sharp lower bounds for moments
+of $\zeta'(\rho)$* (`arXiv:2106.03057v1`, Subsection 3.10).
 -/
 
 public section

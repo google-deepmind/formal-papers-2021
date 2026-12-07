@@ -18,9 +18,9 @@ import TauCeti.GroupTheory.PresentedGroup
 /-!
 # Section 3 (Part 1B): Presentation Change and Substitutions Free for Presentations
 
-Formalizes Theorem 3.2 (`\label{thm:change-presn}`, L946–1037), Remarks 3.3–3.5 (L1041–1058), the
-sharpness counterexample for reduced pieces (L1065–1068), Definition 3.6 (`\label{defn:freefor}`,
-L1075–1087), and Corollary 3.7 (`\label{cor:freefor}`, L1099–1117) of Gray and Ruškuc,
+Formalizes Theorem 3.2 (L946–1037), Remarks 3.3–3.5 (L1041–1058), the
+sharpness counterexample for reduced pieces (L1065–1068), Definition 3.6 (L1075–1087),
+and Corollary 3.7 (L1099–1117) of Gray and Ruškuc,
 *On groups of units of special and one-relator inverse monoids* (`arXiv:2103.02995v2`), under
 standard Lean axioms.
 
@@ -49,16 +49,15 @@ standard Lean axioms.
 
 ## Source correspondence
 
-- Theorem 3.2 (`\label{thm:change-presn}`, `main.tex` L946–1037)
-  and equations `\eqref{eq20}` (L960–964), `\eqref{eq21}` (L976–978), `\eqref{eq22}` (L1018–1019),
-  and `\eqref{eq23}` (L1023–1024); note the harmless index-letter typo `$x \in \overline{X}$` for
+- Theorem 3.2 (`main.tex` L946–1037)
+  and equations `(9)` (L960–964), `(10)` (L976–978), `(11)` (L1018–1019),
+  and `(12)` (L1023–1024); note the harmless index-letter typo `$x \in \overline{X}$` for
   `$y \in \overline{Y}$` at L958.
 - Remark 3.4 (L1046–1049: `changePres_conGen_eq_of_rewritesTo`, `changePresMulEquivOfRewritesTo`,
   `changePres_isInvertiblePieceSetOfRewritesTo`) and Remark 3.5 (L1051–1058:
   `exists_changePres_of_minimalPieces_reduced`).
 - Sharpness counterexample L1065–1068 (`nonReducedEx_not_mulEquiv_freeInverseMonoid`).
-- Definition 3.6 (`\label{defn:freefor}`, L1075–1087) and Corollary 3.7 (`\label{cor:freefor}`,
-  L1099–1117).
+- Definition 3.6 (L1075–1087) and Corollary 3.7 (L1099–1117).
 -/
 
 public section
@@ -70,7 +69,7 @@ open PaperLib
 universe u v w
 
 /-! ## 1. Change of Presentation for Reduced and Rewritable Pieces
-(`\label{thm:change-presn}`, L946–1058) -/
+(Theorem 3.2 & Remarks 3.3–3.5, L946–1058) -/
 
 private lemma star_coe_unit_cp {M : Type*} [InverseMonoid M] (u : Mˣ) :
     star (u : M) = ((u⁻¹ : Mˣ) : M) :=
@@ -784,7 +783,7 @@ theorem nonReducedEx_not_mulEquiv_freeInverseMonoid :
   exact hnot_fim ⟨e₀.trans (emptySpecialEquivFreeInverseMonoid Bool)⟩
 
 /-! ## 3. Free Substitutions and One-Relator Unit Groups
-(`\label{defn:freefor}` & `\label{cor:freefor}`, L1075–1117) -/
+(Definition 3.6 & Corollary 3.7, L1075–1117) -/
 
 private lemma lift_mk_substFreeGroup_eq {α : Type u} {β : Type v}
     (p : β → FreeGroup α) (R : Set (FreeGroup β)) :

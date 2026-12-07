@@ -47,7 +47,7 @@ in Lean with standard Lean axioms.
 ## Formalization notes
 
 - **`\label{thm-111111}` (adjacent distinctness hypothesis)**: The proof of Theorem
-  `\label{thm-111111}` (`arXiv:2103.01406v1`, line 464) explicitly enumerates only configurations
+  `\label{thm-111111}` (`arXiv:2103.01406v2`, line 464) explicitly enumerates only configurations
   where *"no neighbouring copies share the same vertex in $S$"*, omitting that hypothesis from the
   theorem statement. Without adjacent distinctness, `finsetOfCycleCols ![1, 2, 2, 1, 4, 3, 4]` on
   $P_3 \mathbin{\square} C_7$ (`|S| = 8`) contains six consecutive type-`1` copies (`[4, 1, 2, 2, 1,

@@ -29,7 +29,7 @@ import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 
 This module proves the pointwise curvature-divergence identity and global Riemannian integral
 identity for the closed-string NS-NS action `S_{NS}[g, B] = ∫ (R(g) - 1/12 H²) vol_g`
-(Eq. (5.1) `\label{S-NSN}`) of `arXiv:2106.09601v1` (E. Boffo and P. Schupp) under standard Lean
+(Eq. (5.1)) of `arXiv:2106.09601v1` (E. Boffo and P. Schupp) under standard Lean
 axioms.
 
 ## Main declarations
@@ -46,7 +46,7 @@ axioms.
 ## Source correspondence
 
 - `gradedPA_non-geom-fluxes2.tex` (`arXiv:2106.09601v1`):
-  Section 5.1 (`\label{S-NSN}`, lines 660–666).
+  Section 5.1 (Eq. (5.1), lines 660–666).
 
 ## Formalization Notes
 
@@ -1083,7 +1083,7 @@ section Pointwise
 
 variable [T2Space M]
 
-/-- **Pointwise NS-NS curvature-divergence identity** (Section 5.1, Eq. (5.1) `\label{S-NSN}`):
+/-- **Pointwise NS-NS curvature-divergence identity** (Section 5.1, Eq. (5.1)):
 on any smooth Hausdorff Riemannian manifold without orientation,
 `nsRicciContraction B x + div(nsFluxVectorField B)(x) = R(g)(x) - 1/2 ‖dB_x‖²`
 (`= R(g)(x) - 1/12 H_{ijk} H^{ijk}`). -/
@@ -1186,7 +1186,7 @@ section GlobalIntegral
 variable [I.Boundaryless] [MeasurableSpace M] [BorelSpace M] [SigmaCompactSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- **Stokes/divergence formulation of the NS-NS action** (Eq. (5.1) `\label{S-NSN}`): for any
+/-- **Stokes/divergence formulation of the NS-NS action** (Eq. (5.1)): for any
 compactly supported smooth 2-form `B` on a boundaryless Riemannian manifold, the difference
 `nsRicciContraction B - (R(g) - 1/2 ‖dB‖²)` is integrable with zero integral against
 `riemannianVolume I M`. -/
@@ -1209,7 +1209,7 @@ theorem integral_nsRicciContraction_sub_eq_zero (B : SmoothForm I M ℝ 2)
     funext (nsRicciContraction_sub_scalarCurvature_eq_neg_divergence B)
   rw [hrew, MeasureTheory.integral_neg, integral_divergence_eq_zero hV_cd hV_hc, neg_zero]
 
-/-- **Global NS-NS gravitational action identity** (Eq. (5.1) `\label{S-NSN}`): on any closed
+/-- **Global NS-NS gravitational action identity** (Eq. (5.1)): on any closed
 (compact boundaryless) smooth Riemannian manifold `M`,
 `∫ nsRicciContraction B dV = ∫ (R(g) - 1/2 ‖dB‖²) dV` (`= ∫ (R(g) - 1/12 H²) dV`). -/
 theorem integral_nsRicciContraction_eq [CompactSpace M] (B : SmoothForm I M ℝ 2) :

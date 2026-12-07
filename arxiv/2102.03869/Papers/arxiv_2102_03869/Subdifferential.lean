@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tristan Deleu, Yoshua Bengio, "Structured
-   Sparsity Inducing Adaptive Optimizers for Deep Learning", arXiv:2102.03869 (v1),
+   Sparsity Inducing Adaptive Optimizers for Deep Learning", arXiv:2102.03869 (v2),
    https://arxiv.org/abs/2102.03869. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -64,7 +64,7 @@ non-asymptotic convergence analysis of inexact ProxGen:
 
 ## Source correspondence
 
-Anchored to `main.tex` (`arXiv:2102.03869v1`):
+Anchored to `main.tex` (`arXiv:2102.03869v2`):
 - `\label{def:frechet-subdifferential}` (Appendix B): `frechetSubgradSet`,
   `frechetSubgradSet_eq_innerFrechetSubdiff`, `isClosed_frechetSubgradSet`,
   `convex_frechetSubgradSet`, `mem_frechetSubgradSet_iff_liminf`,

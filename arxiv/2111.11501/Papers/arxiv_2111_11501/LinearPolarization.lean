@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roberto Beneduci, Emmanuel Frion,
-   Jean-Pierre Gazeau, "Quantum Description of Angles in the Plane", arXiv:2111.11501 (v1),
+   Jean-Pierre Gazeau, "Quantum Description of Angles in the Plane", arXiv:2111.11501 (v2),
    https://arxiv.org/abs/2111.11501, DOI: https://doi.org/10.14311/AP.2022.62.0008. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -30,7 +30,7 @@ import TauCeti.Analysis.Normed.Algebra.MatrixExponential
 # Linear Polarization of Light as a Quantum Measurement
 
 This module formalizes Section 3.3 of Beneduci, Frion, and Gazeau, *Quantum Description of Angles
-in the Plane* (`arXiv:2111.11501v1`), modeling partially linearly polarized light passing through a
+in the Plane* (`arXiv:2111.11501v2`), modeling partially linearly polarized light passing through a
 polarizer as a quantum measurement process on `ℝ² ⊗ ℝ²`.
 
 ## Main declarations
@@ -51,7 +51,7 @@ polarizer as a quantum measurement process on `ℝ² ⊗ ℝ²`.
 
 ## Source correspondence
 
-`QuantumAnglesPlane.tex` (`arXiv:2111.11501v1`), Section 3.3:
+`QuantumAnglesPlane.tex` (`arXiv:2111.11501v2`), Section 3.3:
 - Lines 497–508: `stokesMatrix`, `stokesMatrix_eq_proj`, `stokesMatrix_isHermitian`,
   `stokesMatrix_trace`, `stokesMatrix_det`, `stokesMatrix_isDensityMatrix_iff`,
   `stokesMatrix_zero_right`.

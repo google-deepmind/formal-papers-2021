@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammadreza Doostmohammadian, Usman A.
    Khan, Mohammad Pirani, Themistoklis Charalambous, "Consensus-Based Distributed Estimation in
-   the Presence of Heterogeneous, Time-Invariant Delays", arXiv:2104.00394 (v1),
+   the Presence of Heterogeneous, Time-Invariant Delays", arXiv:2104.00394 (v2),
    https://arxiv.org/abs/2104.00394. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Topology.Order.IntermediateValue
 # Counterexamples for Pointwise Consensus, Block-Diagonal Gains, and Heterogeneous Delays
 
 This module formalizes five non-vacuous counterexamples on the unwarped definitions of
-`arXiv:2104.00394v1` showing why generic structural perturbations, centralized or majorant-guided
+`arXiv:2104.00394v2` showing why generic structural perturbations, centralized or majorant-guided
 gain design, and delay-split small-gain / Perron-majorant bounds are mathematically essential:
 
 1. **Pointwise failure of observability without generic weight perturbation**:
@@ -65,7 +65,7 @@ gain design, and delay-split small-gain / Perron-majorant bounds are mathematica
 
 ## Source correspondence
 
-Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v1`):
+Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v2`):
 * Section III, Lemma 1:
   `exists_counterexample_lem1_unperturbed_consensus`.
 * Section III, Corollary 1 and Section III.A:
@@ -77,7 +77,7 @@ Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v1`):
 
 ## Formalization notes
 
-In `arXiv:2104.00394v1`:
+In `arXiv:2104.00394v2`:
 1. Lemma 1 rightly includes the qualifier "(structurally) observable":
    for specific symmetric consensus weights such as `P_{ij} = 1 / 3` (`N = 3`), repeated `0`
    eigenvalues of `P` can annihilate unmeasured sensor differences

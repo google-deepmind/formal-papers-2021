@@ -41,33 +41,30 @@ $\varphi_\gamma(1)$ in terms of $H_{M,\delta,u}(s)$ from Michelen and Sahasrabud
 
 ## Main declarations
 
-* `Papers.«arxiv-2102.07699».conj_eq_of_isWeaklyPositive_harmonicOnNhd_interior` and
-  `Papers.«arxiv-2102.07699».isSymmetricOnSector_of_isWeaklyPositive_harmonic` — automatic
+* `Papers.arxiv_2102_07699.conj_eq_of_isWeaklyPositive_harmonicOnNhd_interior` and
+  `Papers.arxiv_2102_07699.isSymmetricOnSector_of_isWeaklyPositive_harmonic` — automatic
   conjugate symmetry of weakly positive harmonic functions on $S(\delta)$.
-* `Papers.«arxiv-2102.07699».lem_decreasing_of_sum_lt`,
-  `Papers.«arxiv-2102.07699».lem_decreasing_pair`,
-  `Papers.«arxiv-2102.07699».lem_decreasing`, and
-  `Papers.«arxiv-2102.07699».phiGamma_nonneg_on_polarRect` — rotational monotonicity on
+* `Papers.arxiv_2102_07699.lem_decreasing_of_sum_lt`,
+  `Papers.arxiv_2102_07699.lem_decreasing_pair`,
+  `Papers.arxiv_2102_07699.lem_decreasing`, and
+  `Papers.arxiv_2102_07699.phiGamma_nonneg_on_polarRect` — rotational monotonicity on
   $[0, \delta / 2]$ and non-negativity of $\varphi_\gamma$ on $R(\delta, \gamma)$.
-* `Papers.«arxiv-2102.07699».lem_vp_compare` — comparison of $\varphi_{\eta\delta}(1)$ against the
+* `Papers.arxiv_2102_07699.lem_vp_compare` — comparison of $\varphi_{\eta\delta}(1)$ against the
   minimum along the top side $\rho e^{i(\delta - \eta\delta)/2}$ of $R(\delta, \eta\delta)$.
-* `Papers.«arxiv-2102.07699».lem_IntFormForDiff` — Poisson-kernel integral representation of
+* `Papers.arxiv_2102_07699.lem_IntFormForDiff` — Poisson-kernel integral representation of
   $\varphi_\gamma(\rho e^{i(\tau - \gamma)/2})$.
-* `Papers.«arxiv-2102.07699».poissonSectorKernel_nonneg`,
-  `Papers.«arxiv-2102.07699».poissonSectorKernel_scaling`,
-  `Papers.«arxiv-2102.07699».lem_Ratio_PKernel_and_ts`, and
-  `Papers.«arxiv-2102.07699».lem_phi_at_least_H_r` — non-negativity, scaling, and lower bounds for
+* `Papers.arxiv_2102_07699.poissonSectorKernel_nonneg`,
+  `Papers.arxiv_2102_07699.poissonSectorKernel_scaling`,
+  `Papers.arxiv_2102_07699.lem_Ratio_PKernel_and_ts`, and
+  `Papers.arxiv_2102_07699.lem_phi_at_least_H_r` — non-negativity, scaling, and lower bounds for
   `poissonSectorKernel`, yielding $\varphi_\gamma(1) \geq c_\eta H_{M,\delta}(s) /
   (\delta M^{2\pi/\delta + s})$.
 
 ## Source correspondence
 
-Formalizes `\label{lem:decreasing}` (`\label{sec:Var-and-phi}`) and
-`\label{lem:phi-at-least-H_r}`, `\label{lem:vp-compare}`, `\label{lem:IntFormForDiff}`, and
-`\label{lem:Ratio-PKernel-and-ts}` (`\label{sec:connection-to-mellin}`,
-`\label{sec:mellin-appendix}`) of Michelen and Sahasrabudhe, *Anti-concentration of random
-variables from zero-free regions*, `arXiv:2102.07699` (*Discrete Analysis* 2022:13,
-`DOI: 10.19086/da.38590`).
+Formalizes Lemma 7 (Section 3) and Lemmas 10, 12, 13, and 14 (Section 4 & Appendix A) of
+Michelen and Sahasrabudhe, *Anti-concentration of random variables from zero-free regions*,
+`arXiv:2102.07699` (*Discrete Analysis* 2022:13, `DOI: 10.19086/da.38590`).
 
 ## Formalization notes
 
@@ -465,9 +462,9 @@ theorem lem_decreasing_pair {δ : ℝ} {u : ℂ → ℝ} (hδπ : δ ≤ Real.pi
     simpa using hwp2
   · exact lem_decreasing_of_sum_lt hδπ hwp hsym hharm hgrowth hθ₁_pos hθ₁₂ hsum hρ
 
-/-- Any weakly positive, conjugate-symmetric harmonic function on $S(\delta)$ with
-logarithmic growth is rotationally decreasing on $[0, \delta / 2]$ (trivially for $\delta \leq 0$,
-and for all $\delta > 0$). -/
+/-- Lemma 7 (Section 3): any weakly positive, conjugate-symmetric
+harmonic function on $S(\delta)$ with logarithmic growth is rotationally decreasing on
+$[0, \delta / 2]$ (trivially for $\delta \leq 0$, and for all $\delta > 0$). -/
 theorem lem_decreasing {δ : ℝ} {u : ℂ → ℝ}
     (hwp : IsWeaklyPositiveOnSector u (-δ) δ) (hsym : IsSymmetricOnSector u (-δ) δ)
     (hharm : InnerProductSpace.HarmonicOnNhd u (symmSector δ))
@@ -695,11 +692,11 @@ theorem phiGamma_nonneg_on_polarRect {δ γ : ℝ} {u : ℂ → ℝ} (hδπ : δ
 
 /-! ### Polar-Rectangle Comparison and Integral Representation of $\varphi_\gamma$ -/
 
-/-- Polar-rectangle comparison: for $\eta \in (0, 1/2)$, there exists $c_\eta > 0$ depending
-only on $\eta$ such that $\varphi_{\eta\delta}(1)$ is bounded below by $c_\eta \inf_{\rho \in
-[e^{-\delta}, e^\delta]} \varphi_{\eta\delta}(\rho e^{i(\delta - \eta\delta)/2})$ whenever
-$u$ is weakly positive, symmetric, harmonic, and of logarithmic growth on $S(\delta)$ ($\delta \in
-(0, \pi)$). -/
+/-- Lemma 12 (Section 4.1): polar-rectangle comparison. For
+$\eta \in (0, 1/2)$, there exists $c_\eta > 0$ depending only on $\eta$ such that
+$\varphi_{\eta\delta}(1)$ is bounded below by $c_\eta \inf_{\rho \in [e^{-\delta}, e^\delta]}$
+$\varphi_{\eta\delta}(\rho e^{i(\delta - \eta\delta)/2})$ whenever $u$ is weakly positive,
+symmetric, harmonic, and of logarithmic growth on $S(\delta)$ ($\delta \in (0, \pi)$). -/
 theorem lem_vp_compare {η : ℝ} (hη0 : 0 < η) (hη_half : η < 1 / 2) :
     ∃ cη : ℝ, 0 < cη ∧
       ∀ {δ : ℝ} {u : ℂ → ℝ} {m : ℝ},
@@ -820,7 +817,8 @@ private def rotConjLIE (τ : ℝ) : ℂ ≃ₗᵢ[ℝ] ℂ where
     change ‖Complex.exp (Complex.I * (τ : ℂ)) * starRingEnd ℂ w‖ = ‖w‖
     rw [norm_mul, mul_comm Complex.I, Complex.norm_exp_ofReal_mul_I, one_mul, Complex.norm_conj]
 
-/-- Sector Poisson integral representation for the angular difference $\varphi_\gamma(z)$ at
+/-- Lemma 13 (Section 4.2): sector Poisson integral
+representation for the angular difference $\varphi_\gamma(z)$ at
 $z = \rho e^{i(\tau - \gamma)/2}$ ($0 < \tau < \pi$, $0 < \gamma < \tau / 2$). -/
 theorem lem_IntFormForDiff {τ γ : ℝ} (hτ0 : 0 < τ) (hτπ : τ < Real.pi) (hγ0 : 0 < γ)
     (hγ_half : γ < τ / 2) {u : ℂ → ℝ}
@@ -1104,9 +1102,10 @@ private lemma lem_Ratio_PKernel_and_ts_of_bound {η B : ℝ} (hη0 : 0 < η) (h�
           mul_le_mul_of_nonneg_left hmain_ratio (by positivity)
     _ ≤ t ^ (1 + s) * poissonSectorKernel ((ρ : ℂ) * z₀) (τ / 2) t := hkernel_ge
 
-/-- Quantitative lower bound on $t^{1+s} P_{z(\rho), \tau/2}(t)$ for $M \geq 1$,
-$\tau \in (0, \pi)$, $\eta \in (0, 1/2)$, $s \in (0, 1)$, $t \in [M^{-1}, M]$, and
-$\rho \in [e^{-\tau}, e^\tau]$, where $z(\rho) = \rho e^{i(\tau - \eta\tau)/2}$. -/
+/-- Lemma 14 (Section 4.2): quantitative lower bound on
+$t^{1+s} P_{z(\rho), \tau/2}(t)$ for $M \geq 1$, $\tau \in (0, \pi)$, $\eta \in (0, 1/2)$,
+$s \in (0, 1)$, $t \in [M^{-1}, M]$, and $\rho \in [e^{-\tau}, e^\tau]$, where
+$z(\rho) = \rho e^{i(\tau - \eta\tau)/2}$. -/
 theorem lem_Ratio_PKernel_and_ts {η : ℝ} (hη0 : 0 < η) (hη_half : η < 1 / 2) :
     ∃ cη : ℝ, 0 < cη ∧
       ∀ {M τ s t ρ : ℝ},
@@ -1120,10 +1119,11 @@ theorem lem_Ratio_PKernel_and_ts {η : ℝ} (hη0 : 0 < η) (hη_half : η < 1 /
   exact ⟨cη, hcη, fun hM hτ0 hτπ hs0 hs1 ht_lo ht_hi hρ_lo hρ_hi ↦
     hbound hM hτ0 hτπ hs0 hs1 ht_lo ht_hi (by rw [mul_div_cancel₀ _ hτ0.ne']) hρ_lo hρ_hi⟩
 
-/-- Lower bound on $\varphi_{\eta\delta}(1)$ in terms of the truncated Mellin transform
-$H_{M,\delta,u}(s)$: for $\eta \in (0, 1/2)$, there exists $c_\eta > 0$ depending only on $\eta$
-such that $\varphi_{\eta\delta}(1) \geq c_\eta H_{M,\delta,u}(s) / (\delta M^{2\pi/\delta + s})$
-for all $\delta \in (0, \pi)$, $M \geq 1$, $s \in (0, 1)$, and weakly positive harmonic $u$ on
+/-- Lemma 10 (Section 4): lower bound on
+$\varphi_{\eta\delta}(1)$ in terms of the truncated Mellin transform $H_{M,\delta,u}(s)$. For
+$\eta \in (0, 1/2)$, there exists $c_\eta > 0$ depending only on $\eta$ such that
+$\varphi_{\eta\delta}(1) \geq c_\eta H_{M,\delta,u}(s) / (\delta M^{2\pi/\delta + s})$ for all
+$\delta \in (0, \pi)$, $M \geq 1$, $s \in (0, 1)$, and weakly positive harmonic $u$ on
 $S(\delta)$ with logarithmic growth. -/
 theorem lem_phi_at_least_H_r {η : ℝ} (hη0 : 0 < η) (hη_half : η < 1 / 2) :
     ∃ cη : ℝ, 0 < cη ∧

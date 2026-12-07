@@ -1,5 +1,7 @@
 # Merging-Free Partitions and Run-Sorted Permutations (`arXiv:2101.07081`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Fufa Beyene and Roberto Mantaci, *Merging-Free Partitions and Run-Sorted Permutations* (`arXiv:2101.07081v2`, 2022-04-05; originally submitted 2021-01-18).
 
 Every definition, construction, worked example, lemma, proposition, theorem, corollary, and exhaustive-generation algorithm in `MFPRSP.tex` is formalized in `namespace Papers.arxiv_2101_07081` on shared canonical carriers (`Finpartition`, `Finpartition.IsNoncrossing`, `TauCeti.NoncrossingPartition`, `Combinatorics.IsRestrictedGrowth`, `Combinatorics.RestrictedGrowthSeq`, `Equiv.Perm`, `Nat.bell`, `Nat.stirlingSecond`, `PowerSeries`, `MvPowerSeries`, alongside shared enumerative and pattern-avoidance API from `PaperLib`). All theorems, bijections, and counterexamples are proved **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s.

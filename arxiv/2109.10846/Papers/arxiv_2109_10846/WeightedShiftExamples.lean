@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shailesh Trivedi,
    "Bounded point evaluation for operators with the wandering subspace property",
-   arXiv:2109.10846 (v1), https://arxiv.org/abs/2109.10846.
+   arXiv:2109.10846 (v2), https://arxiv.org/abs/2109.10846.
    Original paper copyright (c) 2021 Shailesh Trivedi, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -21,7 +21,7 @@ $\mathbb{D}(0, r(T')^{-1})$ from $\mathrm{abpe}(T)$
 
 Formalization under standard Lean axioms of Example 3.7 from Section 3 of Shailesh Trivedi,
 *Bounded point evaluation for operators with the wandering subspace property*
-(`arXiv:2109.10846v1`):
+(`arXiv:2109.10846v2`):
 
 * The weight sequence `ex37Weight` ($\lambda_k = 1/2$ for $2^n + 1 \le k \le 3 \cdot 2^{n-1}$ with
   $n \ge 2$, and $1$ otherwise) and its Cauchy dual `ex37DualWeight`.
@@ -55,7 +55,7 @@ Formalization under standard Lean axioms of Example 3.7 from Section 3 of Shaile
 
 ## Source correspondence
 
-* Section 3, Example 3.7 (eqs. (3.3)–(3.4), `arXiv:2109.10846v1`, `main.tex`,
+* Section 3, Example 3.7 (eqs. (3.3)–(3.4), `arXiv:2109.10846v2`, `main.tex`,
   lines 801–897): `ex37Weight`, `ex37DualWeight`, `ex37Alpha`, `ex37Op`,
   `isLeftInvertible_ex37Op`, `isAnalyticOperator_cauchyDual_ex37Op`,
   `hasWanderingSubspaceProperty_ex37Op`, `ker_adjoint_ex37Op_eq_span`, `prod_ex37DualWeight_eq`,
@@ -82,7 +82,7 @@ private noncomputable abbrev L2Nat := lp (fun _ : ℕ ↦ ℂ) 2
 
 section Example37
 
-/-- The weight sequence $(\lambda_k)_{k \in \mathbb{N}}$ of Example 3.7 (`arXiv:2109.10846v1`):
+/-- The weight sequence $(\lambda_k)_{k \in \mathbb{N}}$ of Example 3.7 (`arXiv:2109.10846v2`):
 $\lambda_k = 1/2$ when $2^n + 1 \le k \le 3 \cdot 2^{n-1}$ for some $n \ge 2$, and $1$ otherwise. -/
 noncomputable def ex37Weight (k : ℕ) : ℝ := by
   classical

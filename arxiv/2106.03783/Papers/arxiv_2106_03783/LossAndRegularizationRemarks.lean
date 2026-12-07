@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marco Federici, Ryota Tomioka, Patrick
-   Forré, "An Information-theoretic Approach to Distribution Shifts", arXiv:2106.03783 (v1),
+   Forré, "An Information-theoretic Approach to Distribution Shifts", arXiv:2106.03783 (v2),
    https://arxiv.org/abs/2106.03783. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,12 +19,12 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Probability.ProbabilityMassFunction.Constructions
 
 /-!
-# General Loss Decomposition and Regularization Remarks (`arXiv:2106.03783v1`)
+# General Loss Decomposition and Regularization Remarks (`arXiv:2106.03783v2`)
 
 This module formalizes the Section 2.3 general loss decomposition and classifier minimization
 identities (`generalLoss_eq_decomp`, `iInf_generalLoss_eq`) together with the Section 3.1, 3.2,
 and 3.4 remarks and degeneracy witnesses of Federici, Tomioka, and Forré,
-*"An Information-theoretic Approach to Distribution Shifts"* (`arXiv:2106.03783v1`), using standard
+*"An Information-theoretic Approach to Distribution Shifts"* (`arXiv:2106.03783v2`), using standard
 Lean axioms.
 
 ## Main declarations

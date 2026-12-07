@@ -41,7 +41,7 @@ scaling and tensor exponential, and expectation bounds for `λ_max(exp (γ X))` 
 * `phiTail`, `integrableOn_phiTail_integrand`, `two_le_phiTail`, `phiTail_nonneg`,
   `integrable_tSingMax`, `integral_tSingMax_le`.
 
-## Source correspondence (`arXiv:2109.10880v1`, §4.2–4.3)
+## Source correspondence (`arXiv:2109.10880v2`, §4.2–4.3)
 
 * `\label{lma:exp of largest T eigen tensor exponential}` (lines 1811–1847): `psiTail`,
   `integrableOn_psiTail_integrand`, `psiTail_nonneg`, `psiTail_mono_gamma`,
@@ -361,7 +361,7 @@ end ComplexTEigMax
 section PsiTailAndMoment
 
 /-- Repaired upper bound `ψ(p, m, γ, c₁, c₂)` for `𝔼[λ_max(exp (γ X))]` (`γ ≥ 0`) from
-`\label{lma:exp of largest T eigen tensor exponential}` (`arXiv:2109.10880v1`, line 1817). -/
+`\label{lma:exp of largest T eigen tensor exponential}` (`arXiv:2109.10880v2`, line 1817). -/
 def psiTail (p m : ℕ) (γ c₁ c₂ : ℝ) : ℝ :=
   Real.exp (2 * γ) +
     ∫ y in Set.Ioi (2 : ℝ),
@@ -638,7 +638,7 @@ end PsiTailAndMoment
 section PhiTailAndMoment
 
 /-- Repaired upper bound `φ(p, m, d₁, d₂)` for `𝔼[σ_max(X)]` from
-`\label{lma:exp of largest T sv tensor exponential}` (`arXiv:2109.10880v1`, line 1951). -/
+`\label{lma:exp of largest T sv tensor exponential}` (`arXiv:2109.10880v2`, line 1951). -/
 def phiTail (p m : ℕ) (d₁ d₂ : ℝ) : ℝ :=
   2 + ∫ z in Set.Ioi (0 : ℝ),
     min 1 (2 * (p : ℝ) * d₁ * Real.exp (-d₂ * (m : ℝ) * z ^ ((3 : ℝ) / 2)))

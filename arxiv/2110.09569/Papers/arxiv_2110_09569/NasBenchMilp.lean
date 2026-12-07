@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Theodore P. Papalexopoulos, Christian
    Tjandraatmadja, Ross Anderson, Juan Pablo Vielma, and David Belanger, "Constrained Discrete
-   Black-Box Optimization using Mixed-Integer Programming", arXiv:2110.09569 (v2),
+   Black-Box Optimization using Mixed-Integer Programming", arXiv:2110.09569 (v3),
    https://arxiv.org/abs/2110.09569. Original paper copyright (c) 2022 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ Formalization of the NAS-Bench-101 neural architecture search cell domain, its e
 linear programming (MILP) characterization, the literal printed flow-bound index discrepancy and its
 repair, symmetry-breaking canonicalization, and concrete `V = 7, M = 9, S = 3` witnesses from
 Papalexopoulos, Tjandraatmadja, Anderson, Vielma, and Belanger, *"Constrained Discrete Black-Box
-Optimization using Mixed-Integer Programming"* (arXiv:2110.09569v2).
+Optimization using Mixed-Integer Programming"* (arXiv:2110.09569v3).
 
 ## Main declarations
 
@@ -60,7 +60,7 @@ Optimization using Mixed-Integer Programming"* (arXiv:2110.09569v2).
 
 ## Source correspondence
 
-Corresponds to `ms.tex` (`arXiv:2110.09569v2`):
+Corresponds to `ms.tex` (`arXiv:2110.09569v3`):
 - Section 6 (`\label{sec:nas}`), Appendix G (`\label{sec:nasbench_formulation}`), Appendix G.1
   (`\label{sec:app_nasbench_background}`), and Appendix G.2 (`\label{sec:app_nasbench_form}`):
   `NasOp`, `NasCell`, `NasCellIso`.
@@ -73,7 +73,7 @@ Corresponds to `ms.tex` (`arXiv:2110.09569v2`):
 
 ## Formalization notes
 
-In `ms.tex` (`arXiv:2110.09569v2`), Appendix G.2
+In `ms.tex` (`arXiv:2110.09569v3`), Appendix G.2
 (Eqs. `(6)`–`(7)`, lines 802–803; note that Appendix G.2 resets the equation counter to `0`)
 states the flow constraints `∑_{i=1}^{j-1} m_{i,j} ≥ 1 - z_j` for `1 ≤ j ≤ V` and
 `∑_{j=i+1}^V m_{i,j} ≥ 1 - z_i` for `1 ≤ i ≤ V`. Including the endpoints `j = 1` and `i = V` makes

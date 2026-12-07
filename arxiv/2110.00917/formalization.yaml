@@ -25,7 +25,8 @@ sources:
     year: 2021
     url: "https://arxiv.org/abs/2110.00917v1"
     source_category: "arxiv"
-    arxiv: "2110.00917v1"
+    arxiv: "2110.00917"
+    arxiv_version: "v1"
     language: "fa"
     note: "arXiv open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)."
 

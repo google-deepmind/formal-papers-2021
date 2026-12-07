@@ -47,9 +47,9 @@ under standard Lean axioms via partial fractions.
 
 ## Source correspondence
 
-* `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, `\label{subsecshidenonce}`,
-  `\label{thzerofct}`): local Laurent embeddings of rational coefficients and global Wronskian
-  residue balance across finite points and `∞`.
+* `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Section 2.3, Theorem 3, lines 569–596):
+  local Laurent embeddings of rational coefficients and global Wronskian residue balance across
+  finite points and `∞`.
 
 ## Formalization notes
 

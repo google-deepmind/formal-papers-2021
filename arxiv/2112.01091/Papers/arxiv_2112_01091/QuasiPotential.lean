@@ -23,7 +23,7 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 
 This module formalizes the second half of Section 2 (`\label{sec0}`, lines 449–732) of Angèle
 Bouley and Claudio Landim, *Thermodynamics of nonequilibrium driven diffusive systems in weak
-contact with boundary reservoirs* (`arXiv:2112.01091v1`) under standard Lean axioms:
+contact with boundary reservoirs* (`arXiv:2112.01091v2`) under standard Lean axioms:
 
 1. **Positive-definite inverse mobility operators** (`posDef_toEuclideanLin_inv_cancel_left`,
    `posDef_toEuclideanLin_inv_cancel_right`, `inner_toEuclideanLin_inv_nonneg`,

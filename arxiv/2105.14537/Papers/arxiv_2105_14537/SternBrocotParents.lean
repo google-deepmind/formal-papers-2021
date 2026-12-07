@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -17,10 +17,10 @@ import Mathlib.Tactic
 /-!
 # Stern--Brocot Offsprings, Mother, Father, and Continued-Fraction Kinship
 
-Formalization of upper/lower bounds (``), Stern--Brocot offsprings
-(``--``), mother and father maps (``--``),
-and continued-fraction kinship formulas (``) of Shai Haran, *Meditations on the
-Farey Fractal* (`arXiv:2105.14537v1`).
+Formalization of upper/lower bounds ((3.10)), Stern--Brocot offsprings
+((3.11)--(3.12)), mother and father maps ((3.13)--(3.15)),
+and continued-fraction kinship formulas ((3.16)) of Shai Haran, *Meditations on the
+Farey Fractal* (`arXiv:2105.14537v2`).
 
 ## Main declarations
 
@@ -39,21 +39,21 @@ Farey Fractal* (`arXiv:2105.14537v1`).
 
 ## Source correspondence
 
-- ``: `Papers.arxiv_2105_14537.PosRatPair.setOf_upperVertex_eq_infty`,
+- Equation (3.10): `Papers.arxiv_2105_14537.PosRatPair.setOf_upperVertex_eq_infty`,
   `Papers.arxiv_2105_14537.PosRatPair.setOf_lowerVertex_eq_zero`.
-- ``--``: `Papers.arxiv_2105_14537.PosRatPair.upperChild`,
+- Equations (3.11)--(3.12): `Papers.arxiv_2105_14537.PosRatPair.upperChild`,
   `Papers.arxiv_2105_14537.PosRatPair.lowerChild`,
   `Papers.arxiv_2105_14537.PosRatPair.lt_upperChild`,
   `Papers.arxiv_2105_14537.PosRatPair.lowerChild_lt`.
-- ``: `Papers.arxiv_2105_14537.PosRatPair.mother`,
+- Equation (3.13): `Papers.arxiv_2105_14537.PosRatPair.mother`,
   `Papers.arxiv_2105_14537.PosRatPair.toVertex_mother_of_ne_one`,
   `Papers.arxiv_2105_14537.PosRatPair.setOf_ne_one_and_mother_eq`,
   `Papers.arxiv_2105_14537.PosRatPair.l1Norm_mother_lt`,
   `Papers.arxiv_2105_14537.PosRatPair.toVertex_mother_eq_ite_l1Norm`.
-- ``--``: `Papers.arxiv_2105_14537.PosRatPair.father`,
+- Equations (3.14)--(3.15): `Papers.arxiv_2105_14537.PosRatPair.father`,
   `Papers.arxiv_2105_14537.PosRatPair.pair_lowerVertex_upperVertex_one`,
   `Papers.arxiv_2105_14537.PosRatPair.pair_mother_father_of_ne_one`.
-- ``: `Papers.arxiv_2105_14537.PosRatPair.cfWord_mother`,
+- Equation (3.16): `Papers.arxiv_2105_14537.PosRatPair.cfWord_mother`,
   `Papers.arxiv_2105_14537.PosRatPair.toRat_mother_of_length_eq_zero`,
   `Papers.arxiv_2105_14537.PosRatPair.toRat_mother_of_one_lt_getLast`,
   `Papers.arxiv_2105_14537.PosRatPair.toRat_mother_of_getLast_eq_one`,
@@ -66,9 +66,9 @@ Farey Fractal* (`arXiv:2105.14537v1`).
 
 ## Formalization Notes
 
-- **Statement discrepancy in the continued-fraction display `` for $F(v)$ when
-  $\ell \ge 2$ (`arXiv:2105.14537v1`, `fib.tex:941–967`)**: Because the shifted continued fraction
-  notation `` ends in $a_\ell + 1$, dropping $a_\ell$ from $v = \ldbrack a_0, \dots,
+- **Statement discrepancy in the continued-fraction display (3.16) for $F(v)$ when
+  $\ell \ge 2$ (`arXiv:2105.14537v2`, `fib.tex:941–967`)**: Because the shifted continued fraction
+  notation (3.9) ends in $a_\ell + 1$, dropping $a_\ell$ from $v = \ldbrack a_0, \dots,
   a_\ell \rdbrack$ ($\ell \ge 2$) yields the intermediate word $u = \ldbrack a_0, \dots, a_{\ell-1}
   \rdbrack$, whereas the father $F(v) = t_{\delta(v)}(v)$ equals $M(u)$ rather than $u$ (when
   $a_\ell > 1$) or $\ldbrack a_0, \dots, a_{\ell-2} \rdbrack$ unconditionally (when $a_\ell = 1$).
@@ -129,7 +129,7 @@ lemma l1Norm_eq_add_lower_upper (v : PosRatPair) :
     rw [← FareyVertex.x_eq_zero_iff]
     omega
 
-/-- Preimage $t_+^{-1}(\underline{\infty}) = \{(1, n) \mid n \ge 1\}$ (``). -/
+/-- Preimage $t_+^{-1}(\underline{\infty}) = \{(1, n) \mid n \ge 1\}$ ((3.10)). -/
 theorem setOf_upperVertex_eq_infty :
     {v : PosRatPair | v.upperVertex = FareyVertex.infty} = {v : PosRatPair | v.x = 1} := by
   ext v; exact upperVertex_eq_infty_iff v
@@ -150,18 +150,18 @@ theorem setOf_upperVertex_eq_infty :
     rw [← FareyVertex.y_eq_zero_iff]
     omega
 
-/-- Preimage $t_-^{-1}(\underline{0}) = \{(n, 1) \mid n \ge 1\}$ (``). -/
+/-- Preimage $t_-^{-1}(\underline{0}) = \{(n, 1) \mid n \ge 1\}$ ((3.10)). -/
 theorem setOf_lowerVertex_eq_zero :
     {v : PosRatPair | v.lowerVertex = FareyVertex.zero} = {v : PosRatPair | v.y = 1} := by
   ext v; exact lowerVertex_eq_zero_iff v
 
-/-- Upper Stern--Brocot offspring $v + v_+ \in \underline{\mathbb{Q}}^+$ (``),
-corresponding to $g_+ \cdot g_v$ (``). -/
+/-- Upper Stern--Brocot offspring $v + v_+ \in \underline{\mathbb{Q}}^+$ ((3.11)),
+corresponding to $g_+ \cdot g_v$ ((3.12)). -/
 noncomputable def upperChild (v : PosRatPair) : PosRatPair :=
   sl2NatEquivPosRatPair (gPlus * v.toSL2Nat)
 
-/-- Lower Stern--Brocot offspring $v + v_- \in \underline{\mathbb{Q}}^+$ (``),
-corresponding to $g_- \cdot g_v$ (``). -/
+/-- Lower Stern--Brocot offspring $v + v_- \in \underline{\mathbb{Q}}^+$ ((3.11)),
+corresponding to $g_- \cdot g_v$ ((3.12)). -/
 noncomputable def lowerChild (v : PosRatPair) : PosRatPair :=
   sl2NatEquivPosRatPair (gMinus * v.toSL2Nat)
 
@@ -260,7 +260,7 @@ lemma lowerChild_ne_one (v : PosRatPair) : v.lowerChild ≠ PosRatPair.one :=
   fun h ↦ RunLengthWord.prependGen_ne_zero true v.cfWord
     (cfWord_lowerChild v ▸ cfWord_eq_zero_iff.mpr h)
 
-/-- Mother map $M : \underline{\mathbb{Q}}^+ \to \underline{\mathbb{Q}}^+$ (``),
+/-- Mother map $M : \underline{\mathbb{Q}}^+ \to \underline{\mathbb{Q}}^+$ ((3.13)),
 stripping one leftmost generator from $g_v$ for $v \ne \underline{1}$ and fixing
 $\underline{1} = (1, 1)$. -/
 noncomputable def mother (v : PosRatPair) : PosRatPair :=
@@ -300,7 +300,7 @@ lemma eq_lowerChild_mother_of_ne_one {v : PosRatPair} (hv : v ≠ PosRatPair.one
     RunLengthWord.toSL2Nat_eq_genOfBool_mul_dropLeft hw, ← cfSignBool_def, hs, genOfBool_true,
     ← cfWord_mother, toSL2Nat_cfWord]
 
-/-- Mother formula $M(v) = t_{-\delta(v)}(v)$ for $v \ne \underline{1}$ (``). -/
+/-- Mother formula $M(v) = t_{-\delta(v)}(v)$ for $v \ne \underline{1}$ ((3.13)). -/
 theorem toVertex_mother_of_ne_one {v : PosRatPair} (hv : v ≠ PosRatPair.one) :
     (v.mother : FareyVertex) =
       if v.cfSignBool = false then v.lowerVertex else v.upperVertex := by
@@ -313,7 +313,7 @@ theorem toVertex_mother_of_ne_one {v : PosRatPair} (hv : v ≠ PosRatPair.one) :
     conv_rhs => rw [heq, upperVertex_lowerChild]
 
 /-- Offspring preimage $M^{-1}(v) = \{v + v_+, v + v_-\}$ inside
-$\underline{\mathbb{Q}}^+ \setminus \{\underline{1}\}$ (``). -/
+$\underline{\mathbb{Q}}^+ \setminus \{\underline{1}\}$ ((3.13)). -/
 theorem setOf_ne_one_and_mother_eq (v : PosRatPair) :
     {w : PosRatPair | w ≠ PosRatPair.one ∧ w.mother = v} = {v.upperChild, v.lowerChild} := by
   ext w
@@ -369,7 +369,7 @@ theorem toVertex_mother_eq_ite_l1Norm {v : PosRatPair} (hv : v ≠ PosRatPair.on
     have hnot : ¬ v.upperVertex.l1Norm < v.lowerVertex.l1Norm := by omega
     simp [hnot]
 
-/-- Father map $F(v) = t_{\delta(v)}(v) \in \mathcal{G}_0$ (``). -/
+/-- Father map $F(v) = t_{\delta(v)}(v) \in \mathcal{G}_0$ ((3.14)). -/
 noncomputable def father (v : PosRatPair) : FareyVertex :=
   if v.cfSignBool = false then v.upperVertex else v.lowerVertex
 
@@ -386,14 +386,14 @@ theorem pair_lowerVertex_upperVertex_one :
       {FareyVertex.zero, FareyVertex.infty} := by
   simp
 
-/-- Convex case ($\delta(v) = +$): $F(v) = v_+$ and $M(v) = v_-$ (``). -/
+/-- Convex case ($\delta(v) = +$): $F(v) = v_+$ and $M(v) = v_-$ ((3.14)). -/
 theorem father_and_mother_of_cfSignBool_false {v : PosRatPair} (hv : v ≠ PosRatPair.one)
     (hs : v.cfSignBool = false) :
     v.father = v.upperVertex ∧ (v.mother : FareyVertex) = v.lowerVertex := by
   rw [father_def, toVertex_mother_of_ne_one hv, hs]
   simp
 
-/-- Concave case ($\delta(v) = -$): $F(v) = v_-$ and $M(v) = v_+$ (``). -/
+/-- Concave case ($\delta(v) = -$): $F(v) = v_-$ and $M(v) = v_+$ ((3.14)). -/
 theorem father_and_mother_of_cfSignBool_true {v : PosRatPair} (hv : v ≠ PosRatPair.one)
     (hs : v.cfSignBool = true) :
     v.father = v.lowerVertex ∧ (v.mother : FareyVertex) = v.upperVertex := by
@@ -401,7 +401,7 @@ theorem father_and_mother_of_cfSignBool_true {v : PosRatPair} (hv : v ≠ PosRat
   simp
 
 /-- Unordered pair identity $\{M(v), F(v)\} = \{v_+, v_-\}$ for $v \ne \underline{1}$
-(``). -/
+((3.15)). -/
 theorem pair_mother_father_of_ne_one {v : PosRatPair} (hv : v ≠ PosRatPair.one) :
     ({(v.mother : FareyVertex), v.father} : Set FareyVertex) =
       {v.upperVertex, v.lowerVertex} := by
@@ -422,7 +422,7 @@ lemma mother_ne_father_of_ne_one {v : PosRatPair} (hv : v ≠ PosRatPair.one) :
 
 /-! ### Part 2: Continued-Fraction Formulas for $M(v)$ and $F(v)$ -/
 
-/-- Continued-fraction formula for $M(v)$ when $\ell = 0$ and $a_0 \ge 1$ (``). -/
+/-- Continued-fraction formula for $M(v)$ when $\ell = 0$ and $a_0 \ge 1$ ((3.16)). -/
 theorem toRat_mother_of_length_eq_zero {v : PosRatPair} (hlen : v.cfWord.length = 0) :
     v.mother.toRat = evalShiftedCF (v.cfWord.a₀ - 1) [] := by
   have hnil : v.cfWord.tail = [] := RunLengthWord.length_eq_zero_iff.mp hlen
@@ -431,7 +431,7 @@ theorem toRat_mother_of_length_eq_zero {v : PosRatPair} (hlen : v.cfWord.length 
   simp [hnil]
 
 /-- Continued-fraction formula for $M(v)$ when $\ell \ge 1$ and $a_\ell > 1$:
-$M(v) = \ldbrack a_0, \dots, a_\ell - 1 \rdbrack$ (``). -/
+$M(v) = \ldbrack a_0, \dots, a_\ell - 1 \rdbrack$ ((3.16)). -/
 theorem toRat_mother_of_one_lt_getLast {v : PosRatPair} (hne : v.cfWord.tail ≠ [])
     (hgt : 1 < v.cfWord.tail.getLast hne) :
     v.mother.toRat =
@@ -441,7 +441,7 @@ theorem toRat_mother_of_one_lt_getLast {v : PosRatPair} (hne : v.cfWord.tail ≠
   simp [hne, hgt]
 
 /-- Continued-fraction formula for $M(v)$ when $\ell \ge 1$ and $a_\ell = 1$:
-$M(v) = \ldbrack a_0, \dots, a_{\ell-1} \rdbrack$ (``). -/
+$M(v) = \ldbrack a_0, \dots, a_{\ell-1} \rdbrack$ ((3.16)). -/
 theorem toRat_mother_of_getLast_eq_one {v : PosRatPair} (hne : v.cfWord.tail ≠ [])
     (heq1 : v.cfWord.tail.getLast hne = 1) :
     v.mother.toRat = evalShiftedCF v.cfWord.a₀ v.cfWord.tail.dropLast := by
@@ -480,7 +480,7 @@ lemma zero_act_gPlus_pow (a₀ : ℕ) :
     have hzy : (z.act gPlus).y = z.x + z.y := by apply Int.ofNat_inj.mp; simp
     exact ⟨hzx.trans ih.1, by rw [hzy, ih.1, ih.2, add_comm]⟩
 
-/-- When $\ell = 0$, $F(v) = \underline{\infty}$ (``). -/
+/-- When $\ell = 0$, $F(v) = \underline{\infty}$ ((3.16)). -/
 theorem father_of_length_eq_zero {v : PosRatPair} (hlen : v.cfWord.length = 0) :
     v.father = FareyVertex.infty := by
   have hnil : v.cfWord.tail = [] := RunLengthWord.length_eq_zero_iff.mp hlen
@@ -493,7 +493,7 @@ theorem father_of_length_eq_zero {v : PosRatPair} (hlen : v.cfWord.length = 0) :
   rw [upperVertex_def, hsl, infty_act_gPlus_pow, FareyVertex.act_one]
 
 /-- When $\ell = 1$, $F(v) = (1, a_0)$, which equals $\underline{0}$ if $a_0 = 0$ and the reduced
-rational $a_0 = \ldbrack a_0 - 1 \rdbrack$ if $a_0 \ge 1$ (``). -/
+rational $a_0 = \ldbrack a_0 - 1 \rdbrack$ if $a_0 \ge 1$ ((3.16)). -/
 theorem father_of_length_eq_one {v : PosRatPair} (hlen : v.cfWord.length = 1) :
     v.father.x = 1 ∧ v.father.y = v.cfWord.a₀ := by
   have hs : v.cfSignBool = true := by
@@ -528,7 +528,7 @@ lemma father_of_length_eq_one_pos {v : PosRatPair} (hlen : v.cfWord.length = 1)
   · exact hxy.1
   · exact hxy.2
 
-/-- Repaired general formula for $F(v)$ when $\ell \ge 2$ (``): $F(v)$ equals the
+/-- Repaired general formula for $F(v)$ when $\ell \ge 2$ ((3.16)): $F(v)$ equals the
 mother of the truncated word $(a_0, \mathrm{dropLast}(a_1, \dots, a_\ell))$, independently of
 $a_\ell$. -/
 theorem father_of_two_le_length {v : PosRatPair} (hlen : 2 ≤ v.cfWord.length) :
@@ -574,7 +574,7 @@ theorem father_of_two_le_length {v : PosRatPair} (hlen : 2 ≤ v.cfWord.length) 
   · simp only [Bool.true_eq_false, ↓reduceIte, Bool.not_true]
     rw [lowerVertex_def, hsl, hs, genOfBool_true, zero_act_gMinus_pow, ← lowerVertex_def]
 
-/-- Repaired rational evaluation of $F(v)$ for $\ell \ge 2$ (``): writing
+/-- Repaired rational evaluation of $F(v)$ for $\ell \ge 2$ ((3.16)): writing
 $a_{\ell-1}$ for the last entry of `v.cfWord.tail.dropLast`, $F(v)$ represents
 $\ldbrack a_0, \dots, a_{\ell-1} - 1 \rdbrack$ if $a_{\ell-1} > 1$ and
 $\ldbrack a_0, \dots, a_{\ell-2} \rdbrack$ if $a_{\ell-1} = 1$. -/
@@ -603,7 +603,7 @@ theorem toRat_father_of_two_le_length {v : PosRatPair} (hlen : 2 ≤ v.cfWord.le
       omega
     simpa [hz] using toRat_mother_of_getLast_eq_one hzne heq1
 
-/-- Counterexample to the printed $a_\ell > 1$ father formula in ``: for
+/-- Counterexample to the printed $a_\ell > 1$ father formula in (3.16): for
 $v = (19, 44)$ with continued-fraction word $(2, [3, 5])$ ($\ell = 2$, $a_2 = 5 > 1$),
 $F(v) = (3, 7)$ has rational value $7 / 3 \ne 9 / 4 = \ldbrack 2, 3 \rdbrack$. -/
 theorem father_counterexample_gt_one :
@@ -638,7 +638,7 @@ theorem father_counterexample_gt_one :
   refine ⟨hcf, hzf, ?_, ?_, ?_⟩ <;>
     norm_num [u, PosRatPair.toRat_def, evalShiftedCF_cons, evalShiftedCF_nil]
 
-/-- Counterexample to the printed $a_\ell = 1$, $\ell \ge 2$ father formula in ``:
+/-- Counterexample to the printed $a_\ell = 1$, $\ell \ge 2$ father formula in (3.16):
 for $v' = (7, 16)$ with continued-fraction word $(2, [3, 1])$ ($\ell = 2$, $a_2 = 1$),
 $F(v') = (3, 7)$ has rational value $7 / 3 \ne 3 = \ldbrack 2 \rdbrack$. -/
 theorem father_counterexample_eq_one :

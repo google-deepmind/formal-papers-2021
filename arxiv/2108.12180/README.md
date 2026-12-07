@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2108.12180v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of A. Imomov and A. Meyliyev, *On application of slowly varying functions with remainder in the theory of Markov branching processes with mean one and infinite variance* (`arXiv:2108.12180v1`, DOI `10.37863/umzh.v73i8.684`, *Ukrain. Math. J.*, Vol. 73, no. 8, 2021, pp. 1056–1066).
 
 All compiled definitions, lemmas, propositions, theorems, and corollaries in `main.tex` are formalized inside `namespace Papers.arxiv_2108_12180` on canonical continuous-time Markov branching semigroup and Markov $Q$-process carriers (`PaperLib.Probability.BranchingProcess.*`), Karamata regular-variation and Hardy–Littlewood–Karamata Tauberian theory (`PaperLib.Analysis.Asymptotics.*`), stable subordinators (`PaperLib.Probability.JumpDirichletHeatKernel.StableSubordinator`), and Esseen's two-measure smoothing inequality (`PaperLib.Probability.CentralLimitTheorem.FejerEsseen.Smoothing`).

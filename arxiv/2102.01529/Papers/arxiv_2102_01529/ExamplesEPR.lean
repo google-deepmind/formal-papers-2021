@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arthur J. Parzygnat, "Conditional
-   Distributions for Quantum Systems", arXiv:2102.01529 (v1), https://arxiv.org/abs/2102.01529,
+   Distributions for Quantum Systems", arXiv:2102.01529 (v3), https://arxiv.org/abs/2102.01529,
    DOI: https://doi.org/10.4204/EPTCS.343.1. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -20,7 +20,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 # Bohm's EPR Singlet Example (Example 4.8)
 
 This module formalizes Example 4.8 (`ex:EPRconditionals`, Eqs. 4.9–4.12) of Arthur J. Parzygnat,
-*Conditional Distributions for Quantum Systems* (`arXiv:2102.01529v1`):
+*Conditional Distributions for Quantum Systems* (`arXiv:2102.01529v3`):
 
 * Bohm's EPR singlet density matrix $\nu_{\mathrm{EPR}}$ and its maximally mixed marginals
   $\rho = \sigma = \frac{1}{2}\mathds{1}_2$ (`eprDensity`, `eprDensity_posSemidef`,
@@ -389,7 +389,7 @@ theorem eprPetzRecoveryLin_apply (X : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) �
       _ = 2 * M _ _ := by rw [hsq2]
 
 /-- **Formalization note (Eq. 4.10)**: Eq. 4.10 in `conditionals_arXiv_v3.tex:1371`
-(`arXiv:2102.01529v1`) prints a prefactor of $4$ instead of $2$ in
+(`arXiv:2102.01529v3`) prints a prefactor of $4$ instead of $2$ in
 $\mathfrak{R}(X) = 2\,\mathrm{Tr}_{\mathcal{B}}(\nu X \nu)$ because
 $\sqrt{\rho^{-1}} = \sqrt{2}\mathds{1}_2$ multiplies twice to $2$, not $4$ (the paper
 subsequently uses the true factor $2$ in Eq. 4.11). Evaluating on $X = \mathds{1}_4$ gives

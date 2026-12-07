@@ -29,16 +29,16 @@ This module assembles the Heap–Soundararajan lower-bound principle (`LowerBoun
 the twisted first-moment lower bound (`Prop4.lean`), the block-product fourth-moment upper bound
 (`Prop5.lean`), and the twisted second-moment upper bound (`Prop6.lean`) to prove the main
 results of Peng Gao's paper *Sharp lower bounds for moments of $\zeta'(\rho)$*
-(`arXiv:2106.03057`, `BoundsDerZetafcn.tex`, Section 1) as explicit-`RiemannHypothesis`
+(`arXiv:2106.03057v1`, `BoundsDerZetafcn.tex`, Section 1) as explicit-`RiemannHypothesis`
 companion theorems (`0` conjecture axioms):
 
 * `thm_lower_bound_sum_of_rh`: explicit-`RiemannHypothesis` companion (`0` conjecture axioms)
   for the conditional lower bound `zetaDerivMomentSum k T ≫_k T (log T)^(k^2+2k+1)` for all
   real `k > 0`.
-* `thm_lower_bound_J_of_rh`: **Theorem 1.1** (``),
+* `thm_lower_bound_J_of_rh`: **Theorem 1.1**,
   explicit-`RiemannHypothesis` companion (`0` conjecture axioms) for the conditional lower bound
   `zetaDerivMoment k T ≫_k (log T)^(k * (k + 2))` for all real `k ≥ 0`.
-* `cor_order_of_magnitude_of_rh`: **Corollary 1.2** (``),
+* `cor_order_of_magnitude_of_rh`: **Corollary 1.2**,
   explicit-`RiemannHypothesis` companion (`0` conjecture axioms) for the conditional order of
   magnitude `zetaDerivMoment k T ≍_k (log T)^(k * (k + 2))` for all real `k ≥ 0`.
 * `nonvacuous_zero_moment_regime`, `nonvacuous_order_of_magnitude_regimes_of_rh`: non-vacuity
@@ -283,7 +283,7 @@ theorem thm_lower_bound_sum_of_rh (hRH : RiemannHypothesis) {k : ℝ} (hk : 0 < 
   · exact thm_lower_bound_sum_small hRH hk hk2
   · exact thm_lower_bound_sum_large hRH hk2
 
-/-- **Theorem 1.1 (``)** (explicit-`RiemannHypothesis` companion, `0`
+/-- **Theorem 1.1** (explicit-`RiemannHypothesis` companion, `0`
 conjecture axioms): assuming `RiemannHypothesis`, for every real `k ≥ 0` there exist `C > 0` and
 `T₀ ≥ 2` such that `C * (Real.log T) ^ (k * (k + 2)) ≤ zetaDerivMoment k T` for all `T ≥ T₀`. -/
 theorem thm_lower_bound_J_of_rh (hRH : RiemannHypothesis) {k : ℝ} (hk : 0 ≤ k) :
@@ -320,7 +320,7 @@ theorem thm_lower_bound_J_of_rh (hRH : RiemannHypothesis) {k : ℝ} (hk : 0 ≤ 
           mul_le_mul_of_nonneg_left hzc_le (zetaDerivMoment_nonneg k T)
     exact le_of_mul_le_mul_right hmul (by positivity)
 
-/-- **Corollary 1.2 (``)** (explicit-`RiemannHypothesis` companion, `0`
+/-- **Corollary 1.2** (explicit-`RiemannHypothesis` companion, `0`
 conjecture axioms): assuming `RiemannHypothesis`, for every real `k ≥ 0` there exist `c, C > 0`
 and `T₀ ≥ 2` such that
 `c * (Real.log T) ^ (k * (k + 2)) ≤ zetaDerivMoment k T ≤ C * (Real.log T) ^ (k * (k + 2))`

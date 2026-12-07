@@ -52,7 +52,7 @@ matrix norms, subsampling, Hermitianization, and banding operators.
 None.
 -/
 
-@[expose] public section
+public section
 
 open scoped BigOperators ComplexConjugate Matrix
 
@@ -65,7 +65,7 @@ section CenteredRange
 /-- Centered integer interval `[n]_c` of consecutive integers symmetric around `0`.
 For odd `n`, `centeredRange n = [-(n - 1) / 2, (n - 1) / 2] ∩ ℤ` has cardinality `n`;
 for even `n`, `centeredRange n = [-n / 2, n / 2] ∩ ℤ = centeredRange (n + 1)`. -/
-def centeredRange (n : ℕ) : Finset ℤ :=
+@[expose] def centeredRange (n : ℕ) : Finset ℤ :=
   Finset.Icc (-((n / 2 : ℕ) : ℤ)) ((n / 2 : ℕ) : ℤ)
 
 /-- Definitional formula for `centeredRange`. -/
@@ -152,7 +152,7 @@ end CenteredRange
 section ModCentered
 
 /-- Unique representative of `k mod d` in the centered range `[d]_c` (for odd `d`). -/
-def modCentered (d : ℕ) (k : ℤ) : ℤ :=
+@[expose] def modCentered (d : ℕ) (k : ℤ) : ℤ :=
   (k + ((d / 2 : ℕ) : ℤ)) % (d : ℤ) - ((d / 2 : ℕ) : ℤ)
 
 /-- Definitional formula for `modCentered`. -/
@@ -280,7 +280,7 @@ end ModCentered
 section DiscreteFourier
 
 /-- Circular shift operator `(S_ℓ u)_p = u (modCentered d (p + ℓ))` on `ℤ → ℂ`. -/
-def circShift (d : ℕ) (ℓ : ℤ) (u : ℤ → ℂ) (p : ℤ) : ℂ :=
+@[expose] def circShift (d : ℕ) (ℓ : ℤ) (u : ℤ → ℂ) (p : ℤ) : ℂ :=
   u (modCentered d (p + ℓ))
 
 /-- Definitional formula for `circShift`. -/
@@ -358,7 +358,7 @@ theorem sum_centeredRange_cexp_neg_eq_ite {d : ℕ} (hd : Odd d) (m : ℤ) :
   simpa [dvd_neg] using sum_centeredRange_cexp_eq_ite hd (-m)
 
 /-- Centered discrete Fourier matrix `(F_d)_{j,k} = (1 / d) exp (-2π i j k / d)`. -/
-noncomputable def fourierMatrix (d : ℕ) : Matrix (centeredRange d) (centeredRange d) ℂ :=
+@[expose] noncomputable def fourierMatrix (d : ℕ) : Matrix (centeredRange d) (centeredRange d) ℂ :=
   Matrix.of fun (j k : centeredRange d) ↦
     (d : ℂ)⁻¹ * Complex.exp (-2 * Real.pi * Complex.I * (j.1 : ℤ) * (k.1 : ℤ) / d)
 
@@ -459,7 +459,7 @@ theorem fourierMatrix_mul_conjTranspose {d : ℕ} (hd : Odd d) :
 
 /-- Centered discrete Fourier transform
 `(F_d u)_j = (1 / d) ∑_{k ∈ [d]_c} u_k exp(-2π i j k / d)`. -/
-noncomputable def dftVec (d : ℕ) (u : ℤ → ℂ) (j : ℤ) : ℂ :=
+@[expose] noncomputable def dftVec (d : ℕ) (u : ℤ → ℂ) (j : ℤ) : ℂ :=
   (d : ℂ)⁻¹ * ∑ k ∈ centeredRange d, u k * Complex.exp (-2 * Real.pi * Complex.I * j * k / d)
 
 /-- Definitional formula for `dftVec`. -/
@@ -482,7 +482,7 @@ theorem fourierMatrix_mulVec (d : ℕ) (u : ℤ → ℂ) (j : centeredRange d) :
 
 /-- Centered inverse discrete Fourier transform
 `(F_d⁻¹ u)_k = ∑_{j ∈ [d]_c} u_j exp(2π i j k / d)`. -/
-noncomputable def idftVec (d : ℕ) (u : ℤ → ℂ) (k : ℤ) : ℂ :=
+@[expose] noncomputable def idftVec (d : ℕ) (u : ℤ → ℂ) (k : ℤ) : ℂ :=
   ∑ j ∈ centeredRange d, u j * Complex.exp (2 * Real.pi * Complex.I * j * k / d)
 
 /-- Definitional formula for `idftVec`. -/
@@ -634,7 +634,8 @@ section FrobeniusAndSup
 variable {α β γ : Type*} [Fintype α] [Fintype β] [Fintype γ]
 
 /-- Frobenius norm `‖M‖_F = √(∑_{i,j} ‖M i j‖²)` on finite complex matrices. -/
-noncomputable def frobNorm (M : Matrix α β ℂ) : ℝ := Real.sqrt (∑ i : α, ∑ j : β, ‖M i j‖ ^ 2)
+@[expose] noncomputable def frobNorm (M : Matrix α β ℂ) : ℝ :=
+  Real.sqrt (∑ i : α, ∑ j : β, ‖M i j‖ ^ 2)
 
 /-- Definitional formula for `frobNorm`. -/
 theorem frobNorm_def (M : Matrix α β ℂ) : frobNorm M = Real.sqrt (∑ i : α, ∑ j : β, ‖M i j‖ ^ 2) :=
@@ -715,7 +716,7 @@ theorem frobNorm_mul_unitary_right [DecidableEq β] (M : Matrix α β ℂ) {V : 
     _ = frobNorm M := frobNorm_conjTranspose M
 
 /-- Entrywise supremum norm `‖M‖_∞ = max_{i,j} ‖M i j‖` on finite complex matrices. -/
-noncomputable def entrySupNorm (M : Matrix α β ℂ) : ℝ :=
+@[expose] noncomputable def entrySupNorm (M : Matrix α β ℂ) : ℝ :=
   (((Finset.univ : Finset (α × β)).sup fun p ↦ ‖M p.1 p.2‖₊ : NNReal) : ℝ)
 
 /-- Definitional formula for `entrySupNorm`. -/
@@ -817,7 +818,7 @@ end FrobeniusAndSup
 section Subsampling
 
 /-- Subsampled `K × L` matrix `M_{K,L}` with `(M_{K,L})_{k,ℓ} = M_{k(d/K), ℓ(d/L)}`. -/
-def subsampleMatrix {d K L : ℕ} (hK : K ∣ d) (hL : L ∣ d)
+@[expose] def subsampleMatrix {d K L : ℕ} (hK : K ∣ d) (hL : L ∣ d)
     (M : Matrix (centeredRange d) (centeredRange d) ℂ) :
     Matrix (centeredRange K) (centeredRange L) ℂ :=
   Matrix.of fun k ℓ ↦ M ⟨k.1 * ((d / K : ℕ) : ℤ), mul_div_mem_centeredRange hK k.2⟩
@@ -889,7 +890,7 @@ end Subsampling
 section HermitianizeAndBand
 
 /-- Hermitianization `H(M) = (1 / 2) • (M + Mᴴ)` of a square matrix. -/
-noncomputable def hermitianize {α : Type*} (M : Matrix α α ℂ) : Matrix α α ℂ :=
+@[expose] noncomputable def hermitianize {α : Type*} (M : Matrix α α ℂ) : Matrix α α ℂ :=
   (1 / 2 : ℂ) • (M + Mᴴ)
 
 /-- Definitional formula for `hermitianize`. -/
@@ -925,7 +926,7 @@ theorem entrySupNorm_hermitianize_le {α : Type*} [Fintype α] (M : Matrix α α
   have htri := entrySupNorm_add_le M Mᴴ; rw [entrySupNorm_conjTranspose] at htri; linarith
 
 /-- Band-restriction operator `T_γ(M)` keeping entries with `|i - j| ≤ γ - 1`. -/
-def bandRestrict (γ d : ℕ) (M : Matrix (centeredRange d) (centeredRange d) ℂ) :
+@[expose] def bandRestrict (γ d : ℕ) (M : Matrix (centeredRange d) (centeredRange d) ℂ) :
     Matrix (centeredRange d) (centeredRange d) ℂ :=
   Matrix.of fun i j ↦ if |i.1 - j.1| ≤ (γ : ℤ) - 1 then M i j else 0
 
@@ -968,7 +969,7 @@ theorem entrySupNorm_bandRestrict_le (γ d : ℕ)
 
 /-- Diagonal-band extraction `R(M)_{i,j} = M_{i, modCentered d (i + j)}` indexed by
 `i ∈ [d]_c` and `j ∈ [2 * κ - 1]_c`. -/
-def bandDiag (κ d : ℕ) (hd : 0 < d) (M : Matrix (centeredRange d) (centeredRange d) ℂ) :
+@[expose] def bandDiag (κ d : ℕ) (hd : 0 < d) (M : Matrix (centeredRange d) (centeredRange d) ℂ) :
     Matrix (centeredRange d) (centeredRange (2 * κ - 1)) ℂ :=
   Matrix.of fun i j ↦ M i ⟨modCentered d (i.1 + j.1), modCentered_mem hd _⟩
 

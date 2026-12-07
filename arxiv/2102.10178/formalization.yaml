@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2102.10178"
     source_category: "arxiv"
     arxiv: "2102.10178"
+    arxiv_version: "v1"
     submitted_date: "2021-02-19"
     doi: "10.1007/s10955-021-02773-7"
     venue: "J. Stat. Phys. 183, 35 (2021)"

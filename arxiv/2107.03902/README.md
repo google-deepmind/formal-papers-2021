@@ -1,14 +1,16 @@
-# Formalization of `arXiv:2107.03902v1`
+# Formalization of `arXiv:2107.03902v2`
 
-Lean 4 formalization of Yating Niu, *Liouville type theorem of integral equation with anisotropic structure* (`arXiv:2107.03902v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Yating Niu, *Liouville type theorem of integral equation with anisotropic structure* (`arXiv:2107.03902v2`).
 
 ## Formalization Notes
 
-Two minor statements in `arXiv:2107.03902v1` require sharp range or non-degeneracy qualifications as stated verbatim; both are proved as explicit counterexamples alongside their adjusted formulations and all downstream theorems under standard Lean axioms in `Papers/arxiv_2107_03902/`.
+Two minor statements in `arXiv:2107.03902v2` require sharp range or non-degeneracy qualifications as stated verbatim; both are proved as explicit counterexamples alongside their adjusted formulations and all downstream theorems under standard Lean axioms in `Papers/arxiv_2107_03902/`.
 
 ### 1. Domain of constancy of $g(t) = f(t) / t^{\tilde{\tau}}$ in Theorem 1.1
 
-- **Location**: Theorem 1.1, `Liouville_type_theorem_of_integral_equation.tex:178` (`arXiv:2107.03902v1`).
+- **Location**: Theorem 1.1, `Liouville_type_theorem_of_integral_equation.tex:178` (`arXiv:2107.03902v2`).
 - **Source statement**: For a non-zero solution $u$, Theorem 1.1 concludes that $u = u_{a, x_0}$ and $g(t) \equiv \bar{c}$ (without restricting the domain of $t$ from $(0, +\infty)$).
 - **Note**: The integral equation (1.1) only evaluates $f$ on the image $u(\overline{\mathbb{R}^n_+}) = (0, M]$, where $M = \sup_{\overline{\mathbb{R}^n_+}} u = (c/a)^{(n+b-2)/2}$. Truncating the critical power above $M$ via
   $$f(t) = \bar{c} \cdot (\min(t, M))^{\tilde{\tau}} \qquad (t \ge 0)$$
@@ -20,7 +22,7 @@ Two minor statements in `arXiv:2107.03902v1` require sharp range or non-degenera
 
 ### 2. Standalone $f \equiv 0$ exclusion in Proposition 3.1 and Lemma 3.4
 
-- **Location**: Proposition 3.1, `Liouville_type_theorem_of_integral_equation.tex:533–544`, and Lemma 3.4, `Liouville_type_theorem_of_integral_equation.tex:575–584` (`arXiv:2107.03902v1`).
+- **Location**: Proposition 3.1, `Liouville_type_theorem_of_integral_equation.tex:533–544`, and Lemma 3.4, `Liouville_type_theorem_of_integral_equation.tex:575–584` (`arXiv:2107.03902v2`).
 - **Source statement**: Proposition 3.1 asserts that whenever $f$ satisfies the conditions of Theorem 1.1, the 1D ODE problem (3.7),
   $$t^b u''(t) + b t^{b-1} u'(t) + t^b f(u(t)) = 0 \quad (t \ge 0), \qquad u'(0) = 0,$$
   has no positive $C^2$ solutions; Lemma 3.4 asserts that every positive $C^2$ solution of (3.7) satisfies $u(t) \le C t^{-(n+b-2)/2}$ and $|u'(t)| \le C t^{-(n+b)/2}$.
@@ -33,14 +35,14 @@ Two minor statements in `arXiv:2107.03902v1` require sharp range or non-degenera
 - **Title**: *Liouville type theorem of integral equation with anisotropic struture*
 - **Author(s)**: Yating Niu
 - **Copyright**: Copyright © 2021 Yating Niu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.03902 (`arXiv:2107.03902v1`); arXiv math.AP (2021)
+- **Source**: https://arxiv.org/abs/2107.03902 (`arXiv:2107.03902v2`); arXiv math.AP (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and accompanying documentation are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview
 
-For $n \ge 3$ and $b > 1$, let $K_b(x,y)$ denote the anisotropic Neumann Green kernel on the upper half-space $\mathbb{R}^n_+ = \{x \in \mathbb{R}^n : x_n > 0\}$ associated with $-\operatorname{div}(x_n^b \nabla u) = f$ and $\partial_{x_n} u = 0$ on $\partial \mathbb{R}^n_+$. Under the admissibility conditions that $f, g : [0, +\infty) \to \mathbb{R}$ are continuous and non-decreasing with $t \mapsto f(t)/t^{\tilde{\tau}}$ and $t \mapsto g(t)/t^{\tilde{\tau}}$ non-increasing on $(0, +\infty)$ for the critical exponent $\tilde{\tau} = \frac{n+b+2}{n+b-2}$, this formalization proves every numbered theorem, proposition, lemma, and remark of `arXiv:2107.03902v1`:
+For $n \ge 3$ and $b > 1$, let $K_b(x,y)$ denote the anisotropic Neumann Green kernel on the upper half-space $\mathbb{R}^n_+ = \{x \in \mathbb{R}^n : x_n > 0\}$ associated with $-\operatorname{div}(x_n^b \nabla u) = f$ and $\partial_{x_n} u = 0$ on $\partial \mathbb{R}^n_+$. Under the admissibility conditions that $f, g : [0, +\infty) \to \mathbb{R}$ are continuous and non-decreasing with $t \mapsto f(t)/t^{\tilde{\tau}}$ and $t \mapsto g(t)/t^{\tilde{\tau}}$ non-increasing on $(0, +\infty)$ for the critical exponent $\tilde{\tau} = \frac{n+b+2}{n+b-2}$, this formalization proves every numbered theorem, proposition, lemma, and remark of `arXiv:2107.03902v2`:
 
 - **Theorem 1.1** (`theorem_1_1_classification`): Every nonnegative continuous solution $u \in C(\overline{\mathbb{R}^n_+})$ of
   $$u(x) = \int_{\mathbb{R}^n_+} K_b(x,y) y_n^b f(u(y))\,dy$$

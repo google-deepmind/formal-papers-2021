@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shih Yu Chang, "T-product Tensor Expander
-   Chernoff Bound", arXiv:2109.13831 (v2), https://arxiv.org/abs/2109.13831. Original paper
+   Chernoff Bound", arXiv:2109.13831 (v1), https://arxiv.org/abs/2109.13831. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -36,7 +36,7 @@ import TauCeti.Analysis.Normed.Algebra.MatrixExponential
 # T-Product Tensor Expander Chernoff Bound (Theorem 1 and Corollary 1)
 
 This module completes the formalization of the main theorem and identity corollary of
-*T-product Tensor Expander Chernoff Bound* (`arXiv:2109.13831v2`, Sections 1 and 4.2):
+*T-product Tensor Expander Chernoff Bound* (`arXiv:2109.13831v1`, Sections 1 and 4.2):
 
 1. **Spectral polynomial and exponential Ky Fan tools**: `polyPowFn`, `tKyFanNorm_mono_of_tLe`,
    `tKyFanNorm_tExp_smul_ge` (Jensen inequality repairing Eq. 1799 for `k ≥ 2`), and

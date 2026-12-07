@@ -1,5 +1,7 @@
 # Formalization of arXiv:2107.08676 — *Influence of a Set of Variables on a Boolean Function*
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Paper**: Aniruddha Biswas and Palash Sarkar, *Influence of a Set of Variables on a Boolean Function* ([arXiv:2107.08676](https://arxiv.org/abs/2107.08676))
 - **Published version**: *SIAM Journal on Discrete Mathematics* (2023), DOI: [10.1137/22m1503531](https://doi.org/10.1137/22m1503531)
 - **Source**: `output.tex`
@@ -156,7 +158,7 @@ and (4) sharp amended theorem(s).
 - **Title**: *Influence of a Set of Variables on a Boolean Function*
 - **Author(s)**: Aniruddha Biswas, Palash Sarkar
 - **Copyright**: Copyright © 2021 Aniruddha Biswas, Palash Sarkar (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.08676 (`arXiv:2107.08676`)
+- **Source**: https://arxiv.org/abs/2107.08676 (`arXiv:2107.08676v3`)
 - **Published Journal**: *SIAM Journal on Discrete Mathematics*, 2023, DOI: `10.1137/22m1503531`
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).

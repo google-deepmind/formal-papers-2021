@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ege Coban, Ilmar Gahramanov, Dilara Kosva,
    "Variational symmetries of Lagrangian systems with higher-order derivatives",
-   arXiv:2112.13440 (v1), https://arxiv.org/abs/2112.13440, DOI:
+   arXiv:2112.13440 (v2), https://arxiv.org/abs/2112.13440, DOI:
    https://doi.org/10.1140/epjp/s13360-023-04241-5. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -42,7 +42,7 @@ classification (`varsym.tex:388–427`). Integrals and polar reduction live in
 
 ## Source correspondence & errata
 
-`varsym.tex` (`arXiv:2112.13440v1`, lines `388–427`): eqs. `(392)`,
+`varsym.tex` (`arXiv:2112.13440v2`, lines `388–427`): eqs. `(392)`,
 `(396)–(397)`, `(401)`, `(404)`, `(408)`, `(414)–(425)`. Erratum (`408`): printed
 `+(m/2)(\dot{x}^2+\dot{y}^2)\mathrm{d}\zeta/\mathrm{d}t` has wrong sign
 (`cs_eq408_lit_ne_actual`).

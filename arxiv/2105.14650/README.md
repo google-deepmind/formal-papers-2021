@@ -1,5 +1,7 @@
 # Representations and $\mathcal{O}$-Operators of Hom-(Pre)-Jacobi–Jordan Algebras (`arXiv:2105.14650v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Sylvain Attan's paper *"Representations and $\mathcal{O}$-operators of Hom-(pre)-Jacobi-Jordan algebras"* (`arXiv:2105.14650v1`, `main.tex`, lines 61–1102).
 
 ## Formalization Notes

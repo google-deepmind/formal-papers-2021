@@ -1,5 +1,7 @@
 # Partisan Combinatorial Game of Edge and Vertex Removal on Graphs (`arXiv:2101.01630`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 - **Wheel graph indexing**: Following the source paper (where deleting the center vertex of $W_n$ yields $C_n$, or $P_n$ after a rim-edge deletion), `SimpleGraph.wheelGraph n` is the `(n + 1)`-vertex wheel consisting of hub `none` adjacent to the `n`-cycle `cycleGraph n`.

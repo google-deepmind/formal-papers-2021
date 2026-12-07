@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Denominator Asymptotics and Sparse-Regime Binary Exact Group Testing
 
-This module completes Section 5.3 (`\label{sec:bin_exact}`) of `arXiv:2101.06130v1`, proving
+This module completes Section 5.3 (`\label{sec:bin_exact}`) of `arXiv:2101.06130v2`, proving
 under standard Lean axioms the monotonicity and $O(1/d^2)$ expansions of $G(d)$ and $H(d)$,
 and the sparse-regime expansions ($d(n) = \lfloor n^\beta \rfloor$, $\beta > 0$) of
 `\eqref{eq:Nas01}` and `\eqref{eq:Nas05}`.
@@ -50,7 +50,7 @@ and the sparse-regime expansions ($d(n) = \lfloor n^\beta \rfloor$, $\beta > 0$)
 
 ## Source correspondence
 
-Corresponds to `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.tex`),
+Corresponds to `arXiv:2101.06130v2` (`Group-testing-revision-submission-second.tex`),
 Section 5.3 (`\label{sec:bin_exact}`, `\eqref{eq:Nas01a}`, `\eqref{eq:Nas05a}`).
 -/
 

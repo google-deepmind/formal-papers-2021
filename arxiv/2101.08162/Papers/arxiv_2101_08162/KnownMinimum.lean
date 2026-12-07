@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: George Clark, Alex Gonye, Steven J Miller,
-   "Lessons from the German Tank Problem", arXiv:2101.08162 (v1),
+   "Lessons from the German Tank Problem", arXiv:2101.08162 (v2),
    https://arxiv.org/abs/2101.08162. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 # German Tank Problem with Known Minimum
 
 This module formalizes Section 2 (``) of Clark, Gonye, and Miller,
-*Lessons from the German Tank Problem* (`arXiv:2101.08162v1`), deriving the probability mass
+*Lessons from the German Tank Problem* (`arXiv:2101.08162v2`), deriving the probability mass
 function of the sample maximum $M$, its expectation $\mathbb{E}[M] = \frac{k(N + 1)}{k + 1}$,
 the unbiased estimator $\widehat{N} = m(1 + 1/k) - 1$, and its extreme-case properties.
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sven Puchinger, Johan Rosenkilde, Grigory
-   Solomatov, "Improved Power Decoding of Algebraic Geometry Codes", arXiv:2105.00178 (v1),
+   Solomatov, "Improved Power Decoding of Algebraic Geometry Codes", arXiv:2105.00178 (v2),
    https://arxiv.org/abs/2105.00178. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -36,7 +36,7 @@ import TauCeti.FieldTheory.FunctionField.RiemannRoch.RatFunc
 
 Shared Artin–Schreier and additive Kummer function-field results over `RatFunc K` used to compute
 genera and rational place counts for the Hermitian, Suzuki, and Garcia–Stichtenoth curve families
-in Section 6 of `arXiv:2105.00178v1`, proved under standard Lean axioms.
+in Section 6 of `arXiv:2105.00178v2`, proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -53,14 +53,14 @@ in Section 6 of `arXiv:2105.00178v1`, proved under standard Lean axioms.
 ## Source correspondence
 
 - Supporting machinery for Section 6 (`power-decoding-ag.tex`,
-  `arXiv:2105.00178v1`) curve families `H_q`, `S_q`, and `T_q`.
+  `arXiv:2105.00178v2`) curve families `H_q`, `S_q`, and `T_q`.
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_00178
 
@@ -68,7 +68,7 @@ open Polynomial
 open scoped IntermediateField
 
 /-- Additive subgroup of `F` formed by the images of roots of `a ^ (p ^ r) + a = 0` in `K`. -/
-def additiveSubgroupRoots (K F : Type*) [Field K] [Field F] [Algebra K F]
+@[expose] def additiveSubgroupRoots (K F : Type*) [Field K] [Field F] [Algebra K F]
     (p r : ℕ) [ExpChar K p] : AddSubgroup F where
   carrier := {c : F | ∃ a : K, a ^ (p ^ r) + a = 0 ∧ c = algebraMap K F a}
   zero_mem' := ⟨0, by rw [zero_pow (pow_ne_zero r (expChar_pos K p).ne'), zero_add], by simp⟩

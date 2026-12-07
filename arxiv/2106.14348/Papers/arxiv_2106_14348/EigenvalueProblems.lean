@@ -10,10 +10,12 @@ module
    original authors is implied. See README.md.
 -/
 
+public import Papers.arxiv_2106_14348.BoxDomain
 public import Papers.arxiv_2106_14348.EllipticPDE
 
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Papers.arxiv_2106_14348.SobolevL2
 
 /-!
 # Linear and Nonlinear Eigenvalue Problems, Normalization, and Eigenvalue Benchmarks
@@ -21,23 +23,21 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 Formalizes the linear and nonlinear (Gross--Pitaevskii) eigenvalue applications of Jianguo Huang,
 Haoqin Wang, and Tao Zhou, *An Augmented Lagrangian Deep Learning Method for Variational Problems
 with Essential Boundary Conditions* (`arXiv:2106.14348`, Sections 2.2.2, 2.2.3, Section 3
-Eqs. (3.5)–(3.8), and Sections 4.2–4.3), under standard Lean axioms:
+Eqs. (3.4)–(3.7), and Sections 4.2–4.3), under standard Lean axioms:
 
-1. **Linear eigenvalue problems and $L^2$-normalization** (Section 2.2.2, Eqs. `\label{LinEig}`,
-and Section 3
-   Eqs. (3.5)–(3.6)): defines `l2Normalize` ($\tilde{v} = v / \|v\|_{0,\Omega}$), the elliptic
-   Rayleigh quotient `ellipticRayleigh`, the normalized Rayleigh functional `modifiedLinEigEnergy`,
-   and the linear-eigenvalue augmented Lagrangian `linEigAugLag`. Proves scale invariance of weak
-   eigenpairs $(\rho, c u)$ ($c \ne 0$) and of `ellipticRayleigh`, equivalence
-   `modifiedLinEigEnergy hcoeff v = ellipticRayleigh hcoeff v` for $\|v\|_{0,\Omega} \ne 0$,
-   zero-trace reduction of `linEigAugLag`, and the uniform Monte Carlo expectation identities
-   (lines 466–477).
-2. **Nonlinear Gross--Pitaevskii eigenvalue problems** (Section 2.2.3, Eqs. `\label{GP}`, and
-Section 3
-   Eqs. (3.7)–(3.8)): defines `gpEnergy`, its $L^2$-normalized counterpart `modifiedGpEnergy`, the
+1. **Linear eigenvalue problems and $L^2$-normalization** (Section 2.2.2, Eq. (2.9),
+   and Section 3 Eqs. (3.4)–(3.5)): defines `l2Normalize` ($\tilde{v} = v / \|v\|_{0,\Omega}$), the
+   elliptic Rayleigh quotient `ellipticRayleigh`, the normalized Rayleigh functional
+   `modifiedLinEigEnergy`, and the linear-eigenvalue augmented Lagrangian `linEigAugLag`. Proves
+   scale invariance of weak eigenpairs $(\rho, c u)$ ($c \ne 0$) and of `ellipticRayleigh`,
+   equivalence `modifiedLinEigEnergy hcoeff v = ellipticRayleigh hcoeff v` for
+   $\|v\|_{0,\Omega} \ne 0$, zero-trace reduction of `linEigAugLag`, and the uniform Monte Carlo
+   expectation identities (lines 466–477).
+2. **Nonlinear Gross--Pitaevskii eigenvalue problems** (Section 2.2.3, Eq. (2.13), and Section 3
+   Eqs. (3.6)–(3.7)): defines `gpEnergy`, its $L^2$-normalized counterpart `modifiedGpEnergy`, the
    weak nonlinear eigenpair predicate `IsWeakGPEigenpair`, and `nonEigAugLag`. Proves exact
-   variational equivalence between the unit-sphere constrained problem `\label{GP variational1}`
-   and the unconstrained-norm normalized problem `\label{GP variational2}`, the eigenvalue identity
+   variational equivalence between the unit-sphere constrained problem Eq. (2.14)
+   and the unconstrained-norm normalized problem Eq. (2.15), the eigenvalue identity
    $\rho = a(u, u) + \int_\Omega (V u^2 + u^4)$, and the uniform-expectation rewrite
    (lines 483–497).
 3. **Exact 2D/3D Dirichlet Laplacian eigenvalue benchmark and Gross--Pitaevskii ansatz**
@@ -66,6 +66,7 @@ Section 3
   `Papers.arxiv_2106_14348.IsWeakGPEigenpair.eigenvalue_eq`,
   `Papers.arxiv_2106_14348.nonEigAugLag`,
   `Papers.arxiv_2106_14348.nonEigAugLag_eq_expectation`,
+  `Papers.arxiv_2106_14348.nonEigAugLag_eq_expectation_of_memLp_two`,
   `Papers.arxiv_2106_14348.paperNonEigAugLag_ne_true_of_modifiedGpEnergy_ne_zero`.
 * `Papers.arxiv_2106_14348.linEigBenchSol`, `Papers.arxiv_2106_14348.linEigBenchVal`,
   `Papers.arxiv_2106_14348.linEigBenchSol_eq_zero_on_frontier`,
@@ -78,16 +79,17 @@ Section 3
 ## Source correspondence
 
 Corresponds to `revision.tex` (`arXiv:2106.14348`):
-* Section 2.2.2, Eqs. `\label{LinEig}`,
-  `\label{PDF-LinEig}` (lines 269–310) and Section 3 Eqs. (3.5)–(3.6) (lines 464–480):
+* Section 2.2.2, Eqs. (2.9) and (2.12) (lines 269–310) and Section 3 Eqs. (3.4)–(3.5)
+  (lines 464–480):
   `l2Normalize`, `ellipticRayleigh`, `ellipticRayleigh_smul`, `modifiedLinEigEnergy`,
   `modifiedLinEigEnergy_eq_ellipticRayleigh`, `isWeakLinEig_smul`, `linEigAugLag`,
   `linEigAugLag_eq_expectation`, `repairedDualLS_l2Normalize_eq_expectation`.
-* Section 2.2.3, Eqs. `\label{GP}`,
-  `\label{PDF-NonEig}` (lines 312–349) and Section 3 Eqs. (3.7)–(3.8) (lines 482–500):
+* Section 2.2.3, Eqs. (2.13) and (2.16) (lines 312–349) and Section 3 Eqs. (3.6)–(3.7)
+  (lines 482–500):
   `gpEnergy`, `modifiedGpEnergy`, `modifiedGpEnergy_smul`,
   `isVariationalSol_modifiedGpEnergy_iff`, `IsWeakGPEigenpair`,
   `IsWeakGPEigenpair.eigenvalue_eq`, `nonEigAugLag`, `nonEigAugLag_eq_expectation`,
+  `nonEigAugLag_eq_expectation_of_memLp_two`,
   `paperNonEigAugLag_ne_true_of_modifiedGpEnergy_ne_zero`.
 * Section 4.2, Dirichlet Laplacian ground-state benchmark on `(0, 1)^d` (lines 714–727):
   `linEigBenchSol`, `linEigBenchVal`, `linEigBenchSol_eq_zero_on_frontier`,
@@ -97,16 +99,16 @@ Corresponds to `revision.tex` (`arXiv:2106.14348`):
 
 ## Formalization Notes
 
-* **Factor of `1 / 2` in Section 3 Eq. (3.7) (lines 485–487)**: Eq. `\label{GP variational2}`
+* **Factor of `1 / 2` in Section 3 Eq. (3.6) (lines 485–487)**: Eq. (2.15)
   (line 338) defines `\tilde{J}(v)` with a leading `1 / 2` factor, whereas lines 485–487 omit
   `1 / 2` from the first two expectation terms of `L_β(v, μ)`. `nonEigAugLag` and
-  `nonEigAugLag_eq_expectation` preserve the `1 / 2` factor from Eq. `\label{GP variational2}`
-  and Eq. `\label{PDF-NonEig}`, and `paperNonEigAugLag_ne_true_of_modifiedGpEnergy_ne_zero` proves
+  `nonEigAugLag_eq_expectation` preserve the `1 / 2` factor from Eq. (2.15)
+  and Eq. (2.16), and `paperNonEigAugLag_ne_true_of_modifiedGpEnergy_ne_zero` proves
   that omitting `1 / 2` shifts the objective by `modifiedGpEnergy hcoeff V v` whenever
   `modifiedGpEnergy hcoeff V v ≠ 0`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -131,7 +133,7 @@ def l2Normalize (v : TauCeti.W1p volume Ω 2) : TauCeti.W1p volume Ω 2 :=
 
 /-- Definitional unfolding of `l2Normalize`. -/
 theorem l2Normalize_def (v : TauCeti.W1p volume Ω 2) :
-    l2Normalize v = ‖TauCeti.W1p.value v‖⁻¹ • v := rfl
+    l2Normalize v = ‖TauCeti.W1p.value v‖⁻¹ • v := by rfl
 
 @[simp, grind =]
 theorem l2Normalize_zero : l2Normalize (0 : TauCeti.W1p volume Ω 2) = 0 := by
@@ -191,7 +193,7 @@ theorem isWeakLinEig_smul
     RCLike.conj_to_real]
   ring
 
-/-- Elliptic Rayleigh quotient `J(v) = a(v, v) / ‖v‖_{L²(Ω)}^2` from Eq. `\label{Rayleigh}`
+/-- Elliptic Rayleigh quotient `J(v) = a(v, v) / ‖v‖_{L²(Ω)}^2` from Eq. (2.10)
 (line 289). -/
 def ellipticRayleigh
     (hcoeff : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (p x) 0 (q x)) ⊤
@@ -205,7 +207,7 @@ theorem ellipticRayleigh_def
       (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
     (v : TauCeti.W1p volume Ω 2) :
     ellipticRayleigh hcoeff v =
-      ellipticEnergyBilin hcoeff v v / ‖TauCeti.W1p.value v‖ ^ 2 := rfl
+      ellipticEnergyBilin hcoeff v v / ‖TauCeti.W1p.value v‖ ^ 2 := by rfl
 
 /-- Scale invariance `ellipticRayleigh hcoeff (c • v) = ellipticRayleigh hcoeff v` for every
 nonzero scalar `c ≠ 0`. -/
@@ -225,7 +227,7 @@ theorem ellipticRayleigh_smul
     mul_div_mul_left _ _ (pow_ne_zero 2 hc)]
 
 /-- Normalized Rayleigh energy `\tilde{J}(v) = a(\tilde{v}, \tilde{v})` with
-`\tilde{v} = l2Normalize v` from Eq. `\label{modify Rayleigh}` (line 298). -/
+`\tilde{v} = l2Normalize v` from Eq. (2.11) (line 298). -/
 def modifiedLinEigEnergy
     (hcoeff : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (p x) 0 (q x)) ⊤
       (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
@@ -238,7 +240,7 @@ theorem modifiedLinEigEnergy_def
       (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
     (v : TauCeti.W1p volume Ω 2) :
     modifiedLinEigEnergy hcoeff v =
-      ellipticEnergyBilin hcoeff (l2Normalize v) (l2Normalize v) := rfl
+      ellipticEnergyBilin hcoeff (l2Normalize v) (l2Normalize v) := by rfl
 
 /-- Exact equivalence `\tilde{J}(v) = ellipticRayleigh hcoeff v` whenever
 `TauCeti.W1p.value v ≠ 0`. -/
@@ -254,7 +256,7 @@ theorem modifiedLinEigEnergy_eq_ellipticRayleigh
 
 /-- Linear-eigenvalue augmented Lagrangian
 `L_β(v, μ) = \tilde{J}(v) - ⟪μ, trace \tilde{v}⟫_{L²(Γ)} + (β / 2) ‖trace \tilde{v}‖_{L²(Γ)}^2`
-from Eq. `\label{PDF-LinEig}` (line 306). -/
+from Eq. (2.12) (line 306). -/
 def linEigAugLag
     (hd : 0 < d) (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
     (hcoeff : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (p x) 0 (q x)) ⊤
@@ -276,7 +278,7 @@ theorem linEigAugLag_def
     linEigAugLag hd hΩ hcoeff β v μ =
       modifiedLinEigEnergy hcoeff v -
         ⟪μ, TauCeti.PDE.frontierTraceEuclidL hd hΩ (l2Normalize v)⟫_ℝ +
-        (β / 2) * ‖TauCeti.PDE.frontierTraceEuclidL hd hΩ (l2Normalize v)‖ ^ 2 := rfl
+        (β / 2) * ‖TauCeti.PDE.frontierTraceEuclidL hd hΩ (l2Normalize v)‖ ^ 2 := by rfl
 
 /-- On `v ∈ W^{1,2}_0(Ω)` with `TauCeti.W1p.value v ≠ 0`, `linEigAugLag` reduces identically to
 the Rayleigh quotient `ellipticRayleigh hcoeff v`. -/
@@ -294,7 +296,7 @@ theorem linEigAugLag_eq_ellipticRayleigh_of_mem_w1p0
   rw [linEigAugLag_def, htr, inner_zero_right, norm_zero, zero_pow two_ne_zero, mul_zero,
     sub_zero, add_zero, modifiedLinEigEnergy_eq_ellipticRayleigh hcoeff hv]
 
-/-- **Eigenvalue dual least-squares expectation identity** (Eqs. (3.6) and (3.8), lines 472–477
+/-- **Eigenvalue dual least-squares expectation identity** (Eqs. (3.5) and (3.7), lines 472–477
 and 492–497):
 `J_λ(ν; μ_k, \tilde{v}_k) = |Γ| * E_η[(ν(η) - μ_k(η) + β * trace(\tilde{v}_k)(η))^2]`. -/
 theorem repairedDualLS_l2Normalize_eq_expectation
@@ -365,7 +367,7 @@ private lemma frontierTrace_l2Normalize_terms {d : ℕ}
   rw [htr, inner_smul_right, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hnorm_pos]
   exact ⟨rfl, rfl⟩
 
-/-- **Linear-eigenvalue Monte Carlo expectation identity** (Section 3, Eq. (3.5), lines 466–471):
+/-- **Linear-eigenvalue Monte Carlo expectation identity** (Section 3, Eq. (3.4), lines 466–471):
 expresses `linEigAugLag` as a ratio of uniform expectations over `Ω` and `Γ` whenever `Ω` is
 nonempty and `TauCeti.W1p.value v ≠ 0`. -/
 theorem linEigAugLag_eq_expectation
@@ -518,8 +520,8 @@ variable {d : ℕ} {Ω : Opens (EuclideanSpace ℝ (Fin d))}
   {A : EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ}
 
 /-- Gross--Pitaevskii energy functional
-`J(v) = (1 / 2) (a(v, v) + ∫ x in Ω, (V x * (v x)^2 + (v x)^4))` from Eq.
-`\label{GP variational1}` (line 330), where `a(v, v) = ∫_Ω ⟪A ∇v, ∇v⟫`. -/
+`J(v) = (1 / 2) (a(v, v) + ∫ x in Ω, (V x * (v x)^2 + (v x)^4))` from
+Eq. (2.14) (line 330), where `a(v, v) = ∫_Ω ⟪A ∇v, ∇v⟫`. -/
 def gpEnergy
     (hcoeff : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
       (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
@@ -536,10 +538,10 @@ theorem gpEnergy_def
     gpEnergy hcoeff V v =
       (1 / 2) * (ellipticEnergyBilin hcoeff v v +
         ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin d))),
-          (V x * (TauCeti.W1p.value v x) ^ 2 + (TauCeti.W1p.value v x) ^ 4)) := rfl
+          (V x * (TauCeti.W1p.value v x) ^ 2 + (TauCeti.W1p.value v x) ^ 4)) := by rfl
 
 /-- Normalized Gross--Pitaevskii energy `\tilde{J}(v) = gpEnergy hcoeff V (l2Normalize v)` from
-Eq. `\label{GP variational2}` (line 338). -/
+Eq. (2.15) (line 338). -/
 def modifiedGpEnergy
     (hcoeff : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
       (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
@@ -551,7 +553,7 @@ theorem modifiedGpEnergy_def
     (hcoeff : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
       (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
     (V : EuclideanSpace ℝ (Fin d) → ℝ) (v : TauCeti.W1p volume Ω 2) :
-    modifiedGpEnergy hcoeff V v = gpEnergy hcoeff V (l2Normalize v) := rfl
+    modifiedGpEnergy hcoeff V v = gpEnergy hcoeff V (l2Normalize v) := by rfl
 
 /-- Even-sign invariance `gpEnergy hcoeff V (-v) = gpEnergy hcoeff V v`. -/
 theorem gpEnergy_neg
@@ -596,8 +598,8 @@ theorem modifiedGpEnergy_eq_gpEnergy_of_norm_eq_one
     modifiedGpEnergy hcoeff V v = gpEnergy hcoeff V v := by
   rw [modifiedGpEnergy_def, l2Normalize_def, hv, inv_one, one_smul]
 
-/-- **Variational equivalence between `(2.16)` and `(2.17)`** (`\label{GP variational1}` and
-`\label{GP variational2}`): a unit-norm function `u ∈ W^{1,2}(Ω)` minimizes `gpEnergy hcoeff V`
+/-- **Variational equivalence between Eqs. (2.14) and (2.15)**: a unit-norm function
+`u ∈ W^{1,2}(Ω)` minimizes `gpEnergy hcoeff V`
 over `{v ∈ W^{1,2}_0(Ω) | ‖v‖_{L²(Ω)} = 1}` iff `u` minimizes `modifiedGpEnergy hcoeff V` over
 `{v ∈ W^{1,2}_0(Ω) | v ≠ 0}`. -/
 theorem isVariationalSol_modifiedGpEnergy_iff
@@ -621,9 +623,9 @@ theorem isVariationalSol_modifiedGpEnergy_iff
     rwa [modifiedGpEnergy_eq_gpEnergy_of_norm_eq_one hcoeff V hunorm,
       modifiedGpEnergy_eq_gpEnergy_of_norm_eq_one hcoeff V hvnorm] at hle
 
-/-- Weak Gross--Pitaevskii nonlinear eigenpair `(ρ, u)` solving Eq. `\label{GP}` (line 317):
-`u ∈ W^{1,2}_0(Ω)`, `‖u‖_{L²(Ω)} = 1`, and
-`a(u, w) + ∫_Ω (V u w + u^3 w) = ρ ⟪u, w⟫_{L²(Ω)}` for all `w ∈ W^{1,2}_0(Ω)`. -/
+/-- Weak Gross--Pitaevskii nonlinear eigenpair `(ρ, u)` solving Eq. (2.13) (line 317):
+`u ∈ W^{1,2}_0(Ω)`, `‖u‖_{L²(Ω)} = 1`, and for all `w ∈ W^{1,2}_0(Ω)`, `V u w + u^3 w ∈ L¹(Ω)`
+and `a(u, w) + ∫_Ω (V u w + u^3 w) = ρ ⟪u, w⟫_{L²(Ω)}`. -/
 def IsWeakGPEigenpair
     (hcoeff : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
       (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
@@ -631,6 +633,10 @@ def IsWeakGPEigenpair
   u ∈ TauCeti.w1p0Submodule volume Ω 2 ∧
     ‖TauCeti.W1p.value u‖ = 1 ∧
     ∀ w ∈ TauCeti.w1p0Submodule volume Ω 2,
+      Integrable (fun x ↦
+          V x * TauCeti.W1p.value u x * TauCeti.W1p.value w x +
+            (TauCeti.W1p.value u x) ^ 3 * TauCeti.W1p.value w x)
+        (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))) ∧
       ellipticEnergyBilin hcoeff u w +
         ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin d))),
           (V x * TauCeti.W1p.value u x * TauCeti.W1p.value w x +
@@ -646,11 +652,15 @@ theorem isWeakGPEigenpair_def
       (u ∈ TauCeti.w1p0Submodule volume Ω 2 ∧
         ‖TauCeti.W1p.value u‖ = 1 ∧
         ∀ w ∈ TauCeti.w1p0Submodule volume Ω 2,
+          Integrable (fun x ↦
+              V x * TauCeti.W1p.value u x * TauCeti.W1p.value w x +
+                (TauCeti.W1p.value u x) ^ 3 * TauCeti.W1p.value w x)
+            (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))) ∧
           ellipticEnergyBilin hcoeff u w +
             ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin d))),
               (V x * TauCeti.W1p.value u x * TauCeti.W1p.value w x +
                 (TauCeti.W1p.value u x) ^ 3 * TauCeti.W1p.value w x) =
-            ρ * ⟪TauCeti.W1p.value u, TauCeti.W1p.value w⟫_ℝ) := rfl
+            ρ * ⟪TauCeti.W1p.value u, TauCeti.W1p.value w⟫_ℝ) := by rfl
 
 /-- **Nonlinear Rayleigh eigenvalue formula**: any weak Gross--Pitaevskii eigenpair `(ρ, u)`
 satisfies `ρ = a(u, u) + ∫ x in Ω, (V x * (u x)^2 + (u x)^4)`. -/
@@ -663,7 +673,7 @@ theorem IsWeakGPEigenpair.eigenvalue_eq
       ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin d))),
         (V x * (TauCeti.W1p.value u x) ^ 2 + (TauCeti.W1p.value u x) ^ 4) := by
   rcases h with ⟨hu0, hunorm, heq⟩
-  have hself := heq u hu0
+  have hself := (heq u hu0).2
   rw [real_inner_self_eq_norm_sq, hunorm, one_pow, mul_one] at hself
   have hint :
       (∫ x in (Ω : Set (EuclideanSpace ℝ (Fin d))),
@@ -677,7 +687,7 @@ theorem IsWeakGPEigenpair.eigenvalue_eq
 
 /-- Nonlinear-eigenvalue augmented Lagrangian
 `L_β(v, μ) = \tilde{J}(v) - ⟪μ, trace \tilde{v}⟫_{L²(Γ)} + (β / 2) ‖trace \tilde{v}‖_{L²(Γ)}^2`
-from Eq. `\label{PDF-NonEig}` (line 345). -/
+from Eq. (2.16) (line 345). -/
 def nonEigAugLag
     (hd : 0 < d) (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
     (hcoeff : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
@@ -701,7 +711,7 @@ theorem nonEigAugLag_def
     nonEigAugLag hd hΩ hcoeff V β v μ =
       modifiedGpEnergy hcoeff V v -
         ⟪μ, TauCeti.PDE.frontierTraceEuclidL hd hΩ (l2Normalize v)⟫_ℝ +
-        (β / 2) * ‖TauCeti.PDE.frontierTraceEuclidL hd hΩ (l2Normalize v)‖ ^ 2 := rfl
+        (β / 2) * ‖TauCeti.PDE.frontierTraceEuclidL hd hΩ (l2Normalize v)‖ ^ 2 := by rfl
 
 private lemma nonEig_alg {a_vv v2 v4 nV volΩ b1 tNorm β : ℝ}
     (hvol : volΩ ≠ 0) (hn : nV ≠ 0) :
@@ -853,8 +863,8 @@ private lemma nonEig_domain_ratio_eq
     (congrArg₂ (· / ·) hnum2
       (congrArg (fun x ↦ volume.real (Ω : Set (EuclideanSpace ℝ (Fin d))) * x ^ 2) hden))
 
-/-- **Nonlinear-eigenvalue Monte Carlo expectation identity** (Section 3, Eq. (3.7),
-lines 483–491, retaining the `1 / 2` factor from Eq. `\label{GP variational2}`): expresses
+/-- **Nonlinear-eigenvalue Monte Carlo expectation identity** (Section 3, Eq. (3.6),
+lines 483–491, retaining the `1 / 2` factor from Eq. (2.15)): expresses
 `nonEigAugLag` as a ratio of uniform expectations over `Ω` and `Γ` whenever `Ω` is nonempty,
 `TauCeti.W1p.value v ≠ 0`, and `V * v^2` and `v^4` are integrable on `Ω`. -/
 theorem nonEigAugLag_eq_expectation
@@ -982,7 +992,53 @@ theorem nonEigAugLag_eq_expectation
   exact hlhs.trans
     ((nonEig_alg hvol_pos.ne' hnorm_pos.ne').trans (congrArg₂ (· + ·) hrhs1 hrhs2).symm)
 
-/-- **Factor-of-`1 / 2` discrepancy in Section 3 Eq. (3.7) (lines 485–487)**: omitting the
+/-- **Nonlinear-eigenvalue Monte Carlo expectation identity for `V ∈ L²(Ω)` (`1 ≤ d ≤ 4`)**
+(Section 2.2.3, line 323 and Section 3, Eq. (3.6), lines 483–491): derives `V v^2, v^4 ∈ L¹(Ω)`
+automatically from `1 ≤ d ≤ 4`, `V ∈ L²(Ω)`, and `v ∈ W^{1,2}(Ω)` via `W^{1,2}(Ω) ↪ L⁴(Ω)`. -/
+theorem nonEigAugLag_eq_expectation_of_memLp_two
+    (hd : 0 < d) (hd4 : d ≤ 4)
+    (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hne : (Ω : Set (EuclideanSpace ℝ (Fin d))).Nonempty)
+    (hcoeff : MemLp (fun x ↦ TauCeti.PDE.energyIntegrand (A x) 0 0) ⊤
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    {V : EuclideanSpace ℝ (Fin d) → ℝ}
+    (hV : MemLp V 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+    {v : TauCeti.W1p volume Ω 2} (hv : TauCeti.W1p.value v ≠ 0) (β : ℝ)
+    (μ : Lp ℝ 2 (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))))) :
+    nonEigAugLag hd hΩ hcoeff V β v μ =
+      (1 / 2) *
+        ((∫ x, (TauCeti.PDE.energyIntegrand (A x) 0 0
+              (TauCeti.PDE.jetField v x) (TauCeti.PDE.jetField v x) +
+            V x * (TauCeti.W1p.value v x) ^ 2)
+            ∂(uniformProbMeasure volume (Ω : Set (EuclideanSpace ℝ (Fin d))))) /
+          (∫ z, (TauCeti.W1p.value v z) ^ 2
+            ∂(uniformProbMeasure volume (Ω : Set (EuclideanSpace ℝ (Fin d))))) +
+        (∫ x, (TauCeti.W1p.value v x) ^ 4
+            ∂(uniformProbMeasure volume (Ω : Set (EuclideanSpace ℝ (Fin d))))) /
+          (volume.real (Ω : Set (EuclideanSpace ℝ (Fin d))) *
+            (∫ z, (TauCeti.W1p.value v z) ^ 2
+              ∂(uniformProbMeasure volume (Ω : Set (EuclideanSpace ℝ (Fin d))))) ^ 2)) -
+      ((TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))).real univ *
+        ∫ η, μ η * TauCeti.PDE.frontierTraceEuclidL hd hΩ v η
+          ∂(uniformProbMeasure
+            (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))) univ)) /
+        Real.sqrt (volume.real (Ω : Set (EuclideanSpace ℝ (Fin d))) *
+          ∫ z, (TauCeti.W1p.value v z) ^ 2
+            ∂(uniformProbMeasure volume (Ω : Set (EuclideanSpace ℝ (Fin d))))) +
+      (β * (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))).real univ *
+        ∫ η, (TauCeti.PDE.frontierTraceEuclidL hd hΩ v η) ^ 2
+          ∂(uniformProbMeasure
+            (TauCeti.PDE.euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))) univ)) /
+        (2 * volume.real (Ω : Set (EuclideanSpace ℝ (Fin d))) *
+          ∫ z, (TauCeti.W1p.value v z) ^ 2
+            ∂(uniformProbMeasure volume (Ω : Set (EuclideanSpace ℝ (Fin d))))) := by
+  have hVv2 : Integrable (fun x ↦ V x * (TauCeti.W1p.value v x) ^ 2)
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))) := by
+    simpa only [mul_assoc, sq] using integrable_mul_value_sq_of_memLp_two hd hd4 hΩ hV v v
+  exact nonEigAugLag_eq_expectation hd hΩ hne hcoeff hVv2
+    (integrable_value_pow_four_of_isBoundedLipschitzDomain hd hd4 hΩ v) hv β μ
+
+/-- **Factor-of-`1 / 2` discrepancy in Section 3 Eq. (3.6) (lines 485–487)**: omitting the
 factor `1 / 2` in the first two expectation terms of `L_β(v, μ)` changes `modifiedGpEnergy`
 to `2 * modifiedGpEnergy`, shifting `nonEigAugLag` by `modifiedGpEnergy hcoeff V v` whenever
 `modifiedGpEnergy hcoeff V v ≠ 0`. -/
@@ -1016,14 +1072,14 @@ def linEigBenchSol (d : ℕ) (x : EuclideanSpace ℝ (Fin d)) : ℝ :=
 
 /-- Definitional unfolding of `linEigBenchSol`. -/
 theorem linEigBenchSol_def (d : ℕ) (x : EuclideanSpace ℝ (Fin d)) :
-    linEigBenchSol d x = ∏ i : Fin d, Real.sin (Real.pi * (x i - 1)) := rfl
+    linEigBenchSol d x = ∏ i : Fin d, Real.sin (Real.pi * (x i - 1)) := by rfl
 
 /-- Exact smallest Dirichlet Laplacian eigenvalue `ρ = d π²` on `(0, 1)^d` from Section 4.2
 (line 723). -/
 def linEigBenchVal (d : ℕ) : ℝ := (d : ℝ) * Real.pi ^ 2
 
 /-- Definitional unfolding of `linEigBenchVal`. -/
-theorem linEigBenchVal_def (d : ℕ) : linEigBenchVal d = (d : ℝ) * Real.pi ^ 2 := rfl
+theorem linEigBenchVal_def (d : ℕ) : linEigBenchVal d = (d : ℝ) * Real.pi ^ 2 := by rfl
 
 /-- `linEigBenchSol d` is smooth (`C^∞`) on `EuclideanSpace ℝ (Fin d)`. -/
 theorem contDiff_linEigBenchSol (d : ℕ) : ContDiff ℝ ⊤ (linEigBenchSol d) := by
@@ -1126,7 +1182,7 @@ def gpBenchPotential (d : ℕ) (x : EuclideanSpace ℝ (Fin d)) : ℝ :=
 
 /-- Definitional unfolding of `gpBenchPotential`. -/
 theorem gpBenchPotential_def (d : ℕ) (x : EuclideanSpace ℝ (Fin d)) :
-    gpBenchPotential d x = ∑ i : Fin d, (x i) ^ 2 := rfl
+    gpBenchPotential d x = ∑ i : Fin d, (x i) ^ 2 := by rfl
 
 /-- `gpBenchPotential d` is nonnegative everywhere on `ℝ^d`. -/
 theorem gpBenchPotential_nonneg (d : ℕ) (x : EuclideanSpace ℝ (Fin d)) :
@@ -1140,7 +1196,7 @@ def unitCubeBubble (d : ℕ) (x : EuclideanSpace ℝ (Fin d)) : ℝ :=
 
 /-- Definitional unfolding of `unitCubeBubble`. -/
 theorem unitCubeBubble_def (d : ℕ) (x : EuclideanSpace ℝ (Fin d)) :
-    unitCubeBubble d x = ∏ i : Fin d, x i * (1 - x i) := rfl
+    unitCubeBubble d x = ∏ i : Fin d, x i * (1 - x i) := by rfl
 
 /-- `unitCubeBubble d` is smooth (`C^∞`) on `EuclideanSpace ℝ (Fin d)`. -/
 theorem contDiff_unitCubeBubble (d : ℕ) : ContDiff ℝ ⊤ (unitCubeBubble d) := by
@@ -1177,14 +1233,14 @@ theorem unitCubeBubble_eq_zero_on_frontier (d : ℕ) {x : EuclideanSpace ℝ (Fi
   · simp [hx1]
 
 /-- Hard-boundary reference trial function `u_{ref}(x) = ℓ(x) ψ(x)` on `(0, 1)^d` from
-Section 4.3 (Eq. (4.3), line 927). -/
+Section 4.3 (line 927). -/
 def gpRefAnsatz (d : ℕ) (ψ : EuclideanSpace ℝ (Fin d) → ℝ) :
     EuclideanSpace ℝ (Fin d) → ℝ :=
   hardBoundaryAnsatz (unitCubeBubble d) 0 ψ
 
 /-- Definitional unfolding of `gpRefAnsatz`. -/
 theorem gpRefAnsatz_def (d : ℕ) (ψ : EuclideanSpace ℝ (Fin d) → ℝ) :
-    gpRefAnsatz d ψ = hardBoundaryAnsatz (unitCubeBubble d) 0 ψ := rfl
+    gpRefAnsatz d ψ = hardBoundaryAnsatz (unitCubeBubble d) 0 ψ := by rfl
 
 @[simp, grind =]
 theorem gpRefAnsatz_apply (d : ℕ) (ψ : EuclideanSpace ℝ (Fin d) → ℝ)

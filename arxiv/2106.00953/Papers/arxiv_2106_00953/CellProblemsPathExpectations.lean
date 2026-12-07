@@ -30,7 +30,7 @@ Section 4.2 (`sec:ProbabilisticProof`) of `TDFlows-JSCV6.tex`
 2. **Telescoping drift expectations `(467)`**: `integrable_schemePath2DFrom`,
    `schemePath2DFrom_zero_expectation_path`, and `schemePath2DFrom_zero_expectation` (plus the
    second-component counterpart `schemePath2DFrom_one_expectation` via `shiftedVel2`).
-3. **Shifted second-component velocity (Remark 4.2)**: `shiftedVel2`,
+3. **Shifted second-component velocity (Remark 4.4)**: `shiftedVel2`,
    `isSmoothSpaceTime_shiftedVel2`, `shiftedVel2_meanZero_x1`, and `shiftedVel2_meanZero`.
 4. **Exponential decay & uniform-in-`n` bounds `(472)`–`(478)`**:
    `decay_expectation_472_of_meanZero`, `decay_expectation_472`, `abs_scheme_expectation_le`, and
@@ -52,7 +52,7 @@ Section 4.2 (`sec:ProbabilisticProof`) of `TDFlows-JSCV6.tex`
 Compiled source `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`):
 * Section 4.2 (`sec:ProbabilisticProof`): Eqns. `(467)`–`(478)` (`bounded_Ep`,
   `eqn:decay_expactation`, `bounded_Ep2`) and the $\tilde v_2$ spatial zero-mean property from
-  Remark 4.2.
+  Remark 4.4 (lines 743–745).
 
 ## Formalization notes
 
@@ -392,21 +392,21 @@ theorem schemePath2DFrom_zero_expectation (v : VelocityField 2) (σ dt τ₀ : �
   exact schemePath2DFrom_expectation_law v σ dt τ₀ x₀ (v.smooth 0).measurable k _
 
 /-- Second-component velocity shifted by the symplectic half-step of `v₁`,
-$\tilde{v}_2(\tau, x_1, x_2) = v_2(\tau, x_1 + v_1(\tau, x_2)\Delta t, x_2)$ (Remark 4.2). -/
+$\tilde{v}_2(\tau, x_1, x_2) = v_2(\tau, x_1 + v_1(\tau, x_2)\Delta t, x_2)$ (Remark 4.4). -/
 def shiftedVel2 (v : VelocityField 2) (dt : ℝ) (p : SpaceTimeTorus 2) : ℝ :=
   v.val 1 (p.1, ![p.2 0 + ((dt * v.val 0 p : ℝ) : UnitAddCircle), p.2 1])
 
 /-- Definitional unfolding of `shiftedVel2`. -/
 theorem shiftedVel2_def (v : VelocityField 2) (dt : ℝ) :
     shiftedVel2 v dt = fun p ↦
-      v.val 1 (p.1, ![p.2 0 + ((dt * v.val 0 p : ℝ) : UnitAddCircle), p.2 1]) := by
-  rfl
+      v.val 1 (p.1, ![p.2 0 + ((dt * v.val 0 p : ℝ) : UnitAddCircle), p.2 1]) :=
+  by rfl
 
 /-- Pointwise evaluation of `shiftedVel2`. -/
 @[simp] theorem shiftedVel2_apply (v : VelocityField 2) (dt : ℝ) (p : SpaceTimeTorus 2) :
     shiftedVel2 v dt p =
-      v.val 1 (p.1, ![p.2 0 + ((dt * v.val 0 p : ℝ) : UnitAddCircle), p.2 1]) := by
-  rfl
+      v.val 1 (p.1, ![p.2 0 + ((dt * v.val 0 p : ℝ) : UnitAddCircle), p.2 1]) :=
+  by rfl
 
 /-- Smoothness of `shiftedVel2` on `SpaceTimeTorus 2`. -/
 theorem isSmoothSpaceTime_shiftedVel2 (v : VelocityField 2) (dt : ℝ) :
@@ -432,7 +432,7 @@ theorem isSmoothSpaceTime_shiftedVel2 (v : VelocityField 2) (dt : ℝ) :
   rw [heq]
   exact hv1.comp hG
 
-/-- Pointwise zero mean of `shiftedVel2` in the first spatial coordinate $x_1$ (Remark 4.2):
+/-- Pointwise zero mean of `shiftedVel2` in the first spatial coordinate $x_1$ (Remark 4.4):
 $\int_{\mathbb{T}} \tilde v_2(\tau, x_1, x_2)\,dx_1 = 0$ for every $\tau, x_2$. -/
 theorem shiftedVel2_meanZero_x1 (v : VelocityField 2) (dt : ℝ) (τ x₂ : UnitAddCircle) :
     ∫ x₁ : UnitAddCircle, shiftedVel2 v dt (τ, ![x₁, x₂]) = 0 := by

@@ -6,7 +6,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maciej Błaszak, "Nonhomogeneous Dispersive
-   Water Waves and Painlev\'{e} equations", arXiv:2106.07388 (v1),
+   Water Waves and Painlev\'{e} equations", arXiv:2106.07388 (v2),
    https://arxiv.org/abs/2106.07388, DOI: https://doi.org/10.46298/ocnmp.7602. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
@@ -33,7 +33,7 @@ Formalization of the three nonhomogeneous Hamiltonian deformations `(2.12a)`, `(
 of the Dispersive Water Wave (DWW) equation by its local master symmetries
 $\sigma_{-1}, \sigma_0, \sigma_1$, their tri-Hamiltonian representations via
 $\pi_0(\gamma_2 + \zeta)$, $\pi_1(\gamma_1 + \zeta)$, and $\pi_2(\gamma_0 + \zeta)$, and their
-stationary flows (`arXiv:2106.07388v1`, lines 257–326, 347–367, and 393–408 of `main.tex`).
+stationary flows (`arXiv:2106.07388v2`, lines 257–326, 347–367, and 393–408 of `main.tex`).
 
 ## Main declarations
 
@@ -59,7 +59,7 @@ stationary flows (`arXiv:2106.07388v1`, lines 257–326, 347–367, and 393–40
 ## Source correspondence
 
 - `main.tex`, and surrounding stationary-flow derivations (lines 257–408 of
-  `arXiv:2106.07388v1`).
+  `arXiv:2106.07388v2`).
 
 ## Formalization Notes
 

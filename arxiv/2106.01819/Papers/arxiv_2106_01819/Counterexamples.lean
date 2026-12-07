@@ -28,7 +28,7 @@ import TauCeti.Analysis.InnerProductSpace.CourantFischer
 This module establishes explicit counterexamples on canonical `Matrix`, `OrthonormalBasis`,
 `Matrix.vandermonde`, and `Matrix.cauchySubMatrix` carriers under standard Lean axioms,
 verifying every mathematical discrepancy documented in `Papers/arxiv_2106_01819/README.md`
-while satisfying all standing and local assumptions of `arXiv:2106.01819v1` (leading regularity,
+while satisfying all standing and local assumptions of `arXiv:2106.01819v3` (leading regularity,
 bandedness, invertibility, and nonzero denominators and sign-indicator arguments):
 
 1. **Squared final eigenvector coordinate (`counterexample_eq310_eigenvector_last_sq`)**:
@@ -66,7 +66,7 @@ bandedness, invertibility, and nonzero denominators and sign-indicator arguments
 
 ## Source correspondence
 
-* `Inversion.tex` (`arXiv:2106.01819v1`):
+* `Inversion.tex` (`arXiv:2106.01819v3`):
   Eq (310), Eq (323), Eq (425), Theorem 6 Case I, Section 3.2.2, Eq (611), Lemma 10, Section 4.2.
 -/
 

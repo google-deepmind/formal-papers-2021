@@ -23,7 +23,7 @@ import Mathlib.GroupTheory.Perm.Cycle.Basic
 # Bond-to-Pseudo-Orbit Enumeration (`2^N`) and Extended Binomials
 
 Formalizes the bond-to-pseudo-orbit bijection and counting theorem from
-Section 2 of Engelthaler, Hellerman, and Hudgins (`arXiv:2107.13051v1`): for any balanced finite
+Section 2 of Engelthaler, Hellerman, and Hudgins (`arXiv:2107.13051v2`): for any balanced finite
 set `B` of distinct bonds in a digraph `D` where every vertex has out-degree at most `2` in `B`,
 the number of pseudo orbits whose bond multiset equals `B` is `2^N`, where `N` is the number of
 vertices appearing twice as bond origins in `B`.
@@ -46,9 +46,9 @@ All proofs hold under standard Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2107.13051` (`arXiv:2107.13051v1`, Section 2, lines 320–342):
+- `arXiv:2107.13051` (`arXiv:2107.13051v2`, Section 2, lines 320–342):
   `card_pseudoOrbits_of_bonds_eq`.
-- `arXiv:2107.13051` (`arXiv:2107.13051v1`, Section 3.2, lines 461 & 490):
+- `arXiv:2107.13051` (`arXiv:2107.13051v2`, Section 3.2, lines 461 & 490):
   `fracChoose` convention for fractional binomial arguments.
 
 ## Formalization Notes

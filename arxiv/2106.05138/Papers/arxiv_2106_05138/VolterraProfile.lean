@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hanna Okrasińska-Płociniczak, Łukasz
    Płociniczak, "Second order scheme for self-similar solutions of a time-fractional porous
-   medium equation on the half-line", arXiv:2106.05138v1, https://arxiv.org/abs/2106.05138, DOI:
+   medium equation on the half-line", arXiv:2106.05138v2, https://arxiv.org/abs/2106.05138, DOI:
    https://doi.org/10.1016/j.amc.2022.127033. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -19,7 +19,7 @@ public import Papers.arxiv_2106_05138.KernelBounds
 
 Formalizes global existence, uniqueness, and regularity of the strictly positive Volterra profile
 $y$ on $[0, 1]$ solving $y(z)^{m + 1} = \int_0^z K(z, u) y(u)\,\mathrm{d}u$ from Section 2 of
-Okrasińska-Płociniczak and Płociniczak (`arXiv:2106.05138v1`), together with the first-order flux
+Okrasińska-Płociniczak and Płociniczak (`arXiv:2106.05138v2`), together with the first-order flux
 equation, $C^1$ regularity of $y$ and $G_\alpha y$, and the similarity ODE.
 
 ## Main declarations
@@ -49,7 +49,7 @@ equation, $C^1$ regularity of $y$ and $G_\alpha y$, and the similarity ODE.
 
 ## Source correspondence
 
-* `arXiv:2106.05138v1` (`main3.tex`, Section 2):
+* `arXiv:2106.05138v2` (`main3.tex`, Section 2):
   - `\label{eqn:VolterraRobin}`, `\label{eqn:YBounds}`: `existsUnique_pos_pmeVolterra_Icc`,
     `pmeVolterraProfile`, `pmeVolterraProfile_bounds_on_Icc`.
   - `\label{eqn:VolterraEquationF}`: `pmeVolterraProfile_rpow_eq_volterraF`.

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Saieed Akbari, Arash Beikmohammadi, Sandi
    Klavžar, Nazanin Movarraei, "On the chromatic vertex stability number of graphs",
-   arXiv:2108.12994 (arXiv:2108.12994v1), https://arxiv.org/abs/2108.12994, DOI:
+   arXiv:2108.12994 (arXiv:2108.12994v2), https://arxiv.org/abs/2108.12994, DOI:
    https://doi.org/10.1016/j.ejc.2021.103504. Original paper copyright (c) 2022 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -22,7 +22,7 @@ Extremal `(Δ(G) - 1)`-coloring existence maximizing the alternating component s
 minimum-cardinality color classes, together with the Kempe color-switching argument on odd-cycle
 reinserted components $H_u \cong C_{2r+1}$ at $\Delta(G) = 3$, formalizing Subcase 2.2 in Section 2
 of Saieed Akbari, Arash Beikmohammadi, Sandi Klavžar, and Nazanin Movarraei, *On the chromatic
-vertex stability number of graphs* (`arXiv:2108.12994v1`).
+vertex stability number of graphs* (`arXiv:2108.12994v2`).
 
 ## Main declarations
 
@@ -32,7 +32,7 @@ vertex stability number of graphs* (`arXiv:2108.12994v1`).
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2108.12994v1`), Section 2:
+Corresponds to `main.tex` (`arXiv:2108.12994v2`), Section 2:
 - Extremal choice of `(c', i₀)` minimizing `|C'_1|` and maximizing `|V(P)|` (`main.tex` lines
   207–208 and 295): `exists_min_colorClass_max_alternatingComponent`.
 - Subcase 2.2 and `\label{fig:delta}` (`main.tex` lines 236–295):

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tor Lattimore, Botao Hao, "Bandit Phase
-   Retrieval", arXiv:2106.01660 (v1), https://arxiv.org/abs/2106.01660. Original paper copyright
+   Retrieval", arXiv:2106.01660 (v2), https://arxiv.org/abs/2106.01660. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 # Bandit Phase Retrieval: Core Carriers, Interaction Model, Regret, and Technical Lemmas
 
 This module formalizes the foundational geometric, probabilistic, and decision-theoretic definitions
-for *Bandit Phase Retrieval* (`arXiv:2106.01660v1`), together with the technical inequalities from
+for *Bandit Phase Retrieval* (`arXiv:2106.01660v2`), together with the technical inequalities from
 Appendix A.
 
 ## Main declarations
@@ -1228,7 +1228,7 @@ theorem lem_gaussian_empirical_mean {n : ℕ} (hn : 0 < n) {δ : ℝ} (hδ : 0 <
   simpa only [hrad, one_mul] using h
 
 /-- Counterexample to the missing-$n$ equality in Section 1 (`rank-1.tex` line 198,
-`arXiv:2106.01660v1`), which omits the factor $n$ before $r^2 = \|\theta_\star\|^2$: for
+`arXiv:2106.01660v2`), which omits the factor $n$ before $r^2 = \|\theta_\star\|^2$: for
 $d = 1$, $n = 2$, $r = 1$, $\theta_\star = e_0 \in \mathbb{S}^0_1$, and
 $\pi = \mathrm{zeroPolicy}\, 1\, 2$, one has $\mathrm{Reg}_2(\pi, \theta_\star) = 2 \ne 1$. -/
 theorem cumulativeRegret_missing_n_counterexample :
@@ -1254,7 +1254,7 @@ theorem cumulativeRegret_missing_n_counterexample :
   exact ⟨hθ, hreg, by rw [hreg, hint]; norm_num⟩
 
 /-- Counterexample showing that the weak-inequality form of Lemma 8 (``,
-`rank-1.tex` lines 753–758, `arXiv:2106.01660v1`) fails when all weights vanish ($a = 0$) and
+`rank-1.tex` lines 753–758, `arXiv:2106.01660v2`) fails when all weights vanish ($a = 0$) and
 $\delta < 1$: for $n = 1$, $a = 0$, and $\delta = 1 / 2 \in (0, 1)$, the threshold vanishes and
 $\mathbb{P}(|\frac{1}{n} \sum_{t=1}^n a_t X_t| \ge 0) = 1 > \delta$. -/
 theorem lem_gaussian_zero_weights_counterexample :

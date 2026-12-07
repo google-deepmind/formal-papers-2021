@@ -23,7 +23,7 @@ import Mathlib.Order.Filter.AtTopBot.Field
 Formalization under standard Lean axioms of the finite-lattice (`Fin (N + 1)`) spectral theory of
 continuous-time and discrete-time birth-and-death processes in Section 3 (`\label{sec:dtbd}`,
 lines 273–710) of Ryu Sasaki, *Exactly solvable discrete time birth and death processes*,
-`arXiv:2106.03284v2` (`main.tex`), covering `L_{BD}`,
+`arXiv:2106.03284v1` (`main.tex`), covering `L_{BD}`,
 `L = 1 + t_S • L_{BD}`, `\widetilde{\mathcal H}`, `\phi_0`, `\mathcal H`,
 `{}^t\mathcal A \mathcal A`, `\pi`, automatic finite completeness, IVPs, spectral representations,
 dual norm-ratio theorems, sinusoidal coordinates, and the `N = 2` Ehrenfest/Krawtchouk witness.

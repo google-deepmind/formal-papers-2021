@@ -60,6 +60,16 @@ Formalizes the main theorems (Section 3) and fractional boundary value problem a
 
 ## Formalization notes
 
+* Regularity $C^{m + \lfloor\alpha\rfloor + 3} \cap W^{m + \lfloor\alpha\rfloor + 3, 1}$ in
+  Theorems 1–2 (`p + \lfloor\alpha\rfloor + 2` at order `p`): matches `FractionalApprox.lean`,
+  ensuring $L^1$ integrability of $|\xi|^{\alpha+m+1}\hat{f}(\xi)$ (witnessed by
+  `erratum_prop1_regularity_l1_exponent` in `FiniteDifferences.lean`).
+* Theorem 1 (`unified_generator_order_iff_vandermonde_system`) assumes $P(0) > 0$ and
+  nonvanishing on the open unit disk $\{z \in \mathbb{C} : \|z\| < 1\}$ (no pre-factorization;
+  `erratum_thm1_even_power_negation` in `FiniteDifferences.lean` witnesses even-power sign
+  ambiguity without a positivity guard), and Theorem 2 assumes positivity at $0$ and open-disk
+  nonvanishing of `unifiedAuxPoly d p (r * d / α)` (while Section 6.2 proves closed-disk
+  `IsUnitDiskRootStable` for $W_{2,2}$ when $\alpha > 4r / 3$).
 * `erratum_example2_gamma_arg`: in Example 2, Eq. (34), the right-hand side is printed as
   $\frac{\Gamma(4+x)}{6} x^3$ instead of $\frac{\Gamma(4+\alpha)}{6} x^3$.
 -/
@@ -107,17 +117,19 @@ theorem taylorMoment_eq_ite_iff_vandermonde_system {d p : ℕ} (hp : 1 ≤ p) (l
 
 /-- **Theorem 1 (Eq. (17))**: for a base differential order $d \ge 1$,
 approximation order $p \ge 1$, fractional order $\alpha > 0$, and shift $r \in \mathbb{R}$,
-when $P(z) = \sum_{j=0}^{p+d-1} \beta_j z^j = (1 - z)^d R(z)$ with $R$ root-stable on the closed
-unit disk, the J. C. P. Miller weights $w_k$ of $W(z) = P(z)^{\alpha / d}$ are summable and
-approximate both left and right Riemann–Liouville fractional derivatives $D_{x\mp}^\alpha f(x)$
-with order $p$ if and only if $\beta$ satisfies the Vandermonde linear system
+when $P(z) = \sum_{j=0}^{p+d-1} \beta_j z^j$ satisfies $P(0) > 0$ and has no roots in the open
+unit disk $\{z \in \mathbb{C} : \|z\| < 1\}$, the J. C. P. Miller weights $w_k$ of
+$W(z) = P(z)^{\alpha / d}$ are summable and approximate both left and right Riemann–Liouville
+fractional derivatives $D_{x\mp}^\alpha f(x)$ with order $p$ if and only if $\beta$ satisfies the
+Vandermonde linear system
 $\sum_{j=0}^{p+d-1} (\lambda - j)^k \beta_j = d!\,\delta_{d, k}$ ($0 \le k < p + d$,
 $\lambda = rd / \alpha$), equivalently $\beta = \text{unifiedBeta } d\;p\;\lambda$. -/
 theorem unified_generator_order_iff_vandermonde_system {d p : ℕ} (hd : 1 ≤ d) (hp : 1 ≤ p)
     {α : ℝ} (hα : 0 < α) (r : ℝ) (β : Fin (p + d) → ℝ)
-    (hstab : ∃ R : Polynomial ℝ,
-      (∑ j : Fin (p + d), Polynomial.C (β j) * Polynomial.X ^ (j : ℕ)) =
-        (1 - Polynomial.X) ^ d * R ∧ IsUnitDiskRootStable R) :
+    (hP0 : 0 < (∑ j : Fin (p + d), Polynomial.C (β j) * Polynomial.X ^ (j : ℕ)).eval 0)
+    (hP_disk : ∀ z : ℂ, ‖z‖ < 1 →
+      ((∑ j : Fin (p + d), Polynomial.C (β j) * Polynomial.X ^ (j : ℕ)).map
+        (algebraMap ℝ ℂ)).eval z ≠ 0) :
     let P := ∑ j : Fin (p + d), Polynomial.C (β j) * Polynomial.X ^ (j : ℕ)
     let w := millerWeight (fun j ↦ P.coeff j) (p + d) (α / d) ((P.eval 0) ^ (α / d))
     Summable w ∧
@@ -132,8 +144,6 @@ theorem unified_generator_order_iff_vandermonde_system {d p : ℕ} (hd : 1 ≤ d
         (∀ k : Fin (p + d), ∑ j : Fin (p + d), (r * d / α - (j : ℝ)) ^ (k : ℕ) * β j =
           if (k : ℕ) = d then (d.factorial : ℝ) else 0)) := by
   intro P w
-  obtain ⟨R, hPR, hR⟩ := hstab
-  change P = (1 - Polynomial.X) ^ d * R at hPR
   have hP_deg : P.natDegree + 1 ≤ p + d := by
     have hdeg : P.degree < (p + d : ℕ) := by
       refine (degree_sum_le _ _).trans_lt
@@ -143,10 +153,12 @@ theorem unified_generator_order_iff_vandermonde_system {d p : ℕ} (hd : 1 ≤ d
             (degree_mul_le _ _).trans (add_le_add degree_C_le (degree_pow_le _ _))
         _ ≤ ((j : ℕ) : WithBot ℕ) := by simp
         _ < ((p + d : ℕ) : WithBot ℕ) := WithBot.coe_lt_coe.mpr j.isLt
-    rcases eq_or_ne P 0 with hP0 | hP0
-    · simp [hP0]; omega
-    · rw [degree_eq_natDegree hP0] at hdeg; exact Nat.succ_le_of_lt (WithBot.coe_lt_coe.mp hdeg)
-  have hw : Summable w := (summable_abs_millerWeight_of_factor hd hα hPR hR hP_deg).of_abs
+    rcases eq_or_ne P 0 with hP0' | hP0'
+    · simp [hP0']; omega
+    · rw [degree_eq_natDegree hP0'] at hdeg; exact Nat.succ_le_of_lt (WithBot.coe_lt_coe.mp hdeg)
+  have hP_open : ∀ z : ℂ, ‖z‖ < 1 → (P.map (algebraMap ℝ ℂ)).eval z ≠ 0 := hP_disk
+  have hw : Summable w :=
+    (summable_abs_millerWeight_of_open_disk (by positivity) hP0 hP_open hP_deg).of_abs
   have hP_eval (y : ℝ) : (∑ j : Fin (p + d), β j * y ^ (j : ℕ)) = P.eval y := by
     dsimp [P]
     rw [← Polynomial.coe_evalRingHom, map_sum]
@@ -159,53 +171,60 @@ theorem unified_generator_order_iff_vandermonde_system {d p : ℕ} (hd : 1 ≤ d
       ∀ k : Fin (p + d), ∑ j : Fin (p + d), (r * d / α - (j : ℝ)) ^ (k : ℕ) * β j =
         if (k : ℕ) = d then (d.factorial : ℝ) else 0 := by
     intro hall
-    obtain ⟨hR0, hR_ne⟩ := (isUnitDiskRootStable_def R).mp hR
     have hord := hall cutoffExp (contDiff_cutoffExp.of_le (WithTop.coe_le_coe.mpr le_top))
       (fun k _ ↦ integrable_iteratedDeriv_cutoffExp k) 0
     have hsym := gtgNormalizedSymbol_isBigO_of_approximatesLeftOrderAt hα hw hord
     have hpos_ev : ∀ᶠ z : ℝ in 𝓝[>] 0,
         0 < ∑ j : Fin (p + d), β j * (Real.exp (-z)) ^ (j : ℕ) := by
       filter_upwards [self_mem_nhdsWithin] with z (hz : 0 < z)
-      rw [hP_eval, hPR, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_sub,
-        Polynomial.eval_one, Polynomial.eval_X]
-      have hmem : Real.exp (-z) ∈ Set.Icc (0 : ℝ) 1 :=
-        ⟨(Real.exp_pos _).le, Real.exp_le_one_iff.mpr (by linarith)⟩
-      exact mul_pos (pow_pos (sub_pos.mpr (Real.exp_lt_one_iff.mpr (by linarith))) d)
-        (eval_pos_of_mem_Icc_of_map_eval_ne_zero hR0 hR_ne hmem)
+      rw [hP_eval]
+      have hmem : Real.exp (-z) ∈ Set.Ico (0 : ℝ) 1 :=
+        ⟨(Real.exp_pos _).le, Real.exp_lt_one_iff.mpr (by linarith)⟩
+      exact eval_pos_of_mem_Ico_of_map_eval_ne_zero hP0 hP_open hmem
     have hO_poly : (fun z : ℝ ↦ z ^ (-α) *
         (∑ j : Fin (p + d), β j * (Real.exp (-z)) ^ (j : ℕ)) ^ (α / d) * Real.exp (r * z) - 1)
         =O[𝓝[>] 0] (fun z : ℝ ↦ z ^ p) := by
       refine hsym.congr' ?_ EventuallyEq.rfl
       filter_upwards [self_mem_nhdsWithin] with z (hz : 0 < z)
-      have hmem : Real.exp (-z) ∈ Set.Icc (0 : ℝ) 1 :=
-        ⟨(Real.exp_pos _).le, Real.exp_le_one_iff.mpr (by linarith)⟩
-      have hts := tsum_millerWeight_mul_pow_eq_eval_rpow hd hα hPR hR0 hR_ne hP_deg hmem
-      rw [gtgNormalizedSymbol_def, gtgSeries_def, hts, hP_eval]
+      have hmem : Real.exp (-z) ∈ Set.Ico (0 : ℝ) 1 :=
+        ⟨(Real.exp_pos _).le, Real.exp_lt_one_iff.mpr (by linarith)⟩
+      have hts := tsum_millerWeight_mul_pow_eq_eval_rpow_of_mem_Ico
+        (γ := α / d) (by positivity) hP0 hP_open hP_deg hmem
+      rw [gtgNormalizedSymbol_def, gtgSeries_def]
+      dsimp only [w]
+      rw [hts, hP_eval]
     have hmom := taylorMoment_eq_ite_of_eventually_pos_of_isBigO hα hd hp r β hpos_ev hO_poly
     exact (taylorMoment_eq_ite_iff_vandermonde_system hp (r * d / α) β).1.mp hmom
   have hbwd_both :
       (∀ k : Fin (p + d), ∑ j : Fin (p + d), (r * d / α - (j : ℝ)) ^ (k : ℕ) * β j =
         if (k : ℕ) = d then (d.factorial : ℝ) else 0) →
       (∀ (f : ℝ → ℝ), ContDiff ℝ ((p - 1) + (⌊α⌋₊ + 1) + 2) f →
-        (∀ k ≤ (p - 1) + (⌊α⌋₊ + 1) + 2, Integrable (iteratedDeriv k f) volume) →
-        ∀ x : ℝ, ApproximatesLeftOrderAt α r p w f x) ∧
+          (∀ k ≤ (p - 1) + (⌊α⌋₊ + 1) + 2, Integrable (iteratedDeriv k f) volume) →
+          ∀ x : ℝ, ApproximatesLeftOrderAt α r p w f x) ∧
       (∀ (f : ℝ → ℝ), ContDiff ℝ ((p - 1) + (⌊α⌋₊ + 1) + 2) f →
-        (∀ k ≤ (p - 1) + (⌊α⌋₊ + 1) + 2, Integrable (iteratedDeriv k f) volume) →
-        ∀ x : ℝ, ApproximatesRightOrderAt α r p w f x) := by
+          (∀ k ≤ (p - 1) + (⌊α⌋₊ + 1) + 2, Integrable (iteratedDeriv k f) volume) →
+          ∀ x : ℝ, ApproximatesRightOrderAt α r p w f x) := by
     intro hv
     have hβ_eq : β = unifiedBeta d p (r * d / α) :=
       (taylorMoment_eq_ite_iff_vandermonde_system hp (r * d / α) β).2.mp hv
     have hP_eq : P = unifiedPoly d p (r * d / α) := by
       dsimp [P]; rw [hβ_eq, unifiedPoly_def]
-    have hR_eq : R = unifiedAuxPoly d p (r * d / α) := by
-      have hfac :=
-        unifiedPoly_eq_one_sub_X_pow_mul_unifiedAuxPoly (K := ℝ) (d := d) (p := p) hp (r * d / α)
-      rw [← hP_eq, hPR] at hfac
-      exact mul_left_cancel₀ (pow_ne_zero d (sub_ne_zero.mpr (by
-        intro h1; have := congr_arg (Polynomial.eval 0) h1; simp at this))) hfac
-    have hR_stab : IsUnitDiskRootStable (unifiedAuxPoly d p (r * d / α)) := hR_eq ▸ hR
+    have hPR : P = (1 - Polynomial.X) ^ d * unifiedAuxPoly d p (r * d / α) :=
+      hP_eq.trans (unifiedPoly_eq_one_sub_X_pow_mul_unifiedAuxPoly hp (r * d / α))
+    have hR0 : 0 < (unifiedAuxPoly d p (r * d / α)).eval 0 := by
+      have h0 := congr_arg (Polynomial.eval 0) hPR
+      simp only [eval_mul, eval_pow, eval_sub, eval_one, eval_X, sub_zero, one_pow, one_mul] at h0
+      linarith [hP0]
+    have hR_open : ∀ z : ℂ, ‖z‖ < 1 →
+        ((unifiedAuxPoly d p (r * d / α)).map (algebraMap ℝ ℂ)).eval z ≠ 0 := by
+      intro z hz hRz
+      have hne := hP_disk z hz
+      have hzPR := congr_arg (fun Q : ℝ[X] ↦ (Q.map (algebraMap ℝ ℂ)).eval z) hPR
+      simp only [Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_sub, Polynomial.map_one,
+        Polynomial.map_X, eval_mul, eval_pow, eval_sub, eval_one, eval_X] at hzPR
+      rw [hzPR, hRz, mul_zero] at hne; exact hne rfl
     obtain ⟨_, a, ha0, hal, _, hbnd⟩ :=
-      exists_symbol_bound_of_unitDiskRootStable hd hp hα r hR_stab
+      exists_symbol_bound_of_open_disk hd hp hα r hR0 hR_open
     obtain ⟨C, hC⟩ := hbnd (p - 1)
     have hsym_p : ∀ ξ : ℝ,
         ‖(∑' k : ℕ, (w k : ℂ) * Complex.exp (-I * (ξ : ℂ) * (((k : ℝ) - r : ℝ) : ℂ))) -
@@ -246,8 +265,8 @@ theorem unified_generator_order_iff_vandermonde_system {d p : ℕ} (hd : 1 ≤ d
   simpa using hright
 
 /-- **Theorem 2 (Eqs. (23)–(25))**: for any $d \ge 1$, $p \ge 1$, $\alpha > 0$, $r \in
-\mathbb{R}$ such that
-`unifiedAuxPoly d p (r * d / α)` is root-stable on the closed unit disk, the unique order-$p$
+\mathbb{R}$ such that `R = unifiedAuxPoly d p (r * d / α)` satisfies $R(0) > 0$ and has no roots
+in the open unit disk $\{z \in \mathbb{C} : \|z\| < 1\}$, the unique order-$p$
 unified stencil weights $\beta = \text{unifiedBeta } d\;p\;\lambda$ ($\lambda = rd / \alpha$) are
 given explicitly by $\beta_j = N_j / D_j$, the corresponding J. C. P. Miller weights $w_k$ are
 summable, and for every $m$ with $p \le m + 1$ and every
@@ -259,7 +278,9 @@ with explicit error coefficients $a_l = R_{l+d} = \frac{\alpha}{(l+d)!\,d} \sum_
 (\lambda - j)^{l+d} \beta_j$ for all $p \le l < 2p$ (i.e. $p + d \le l + d < 2p + d$). -/
 theorem unified_generator_asymptotic_error_expansion {d p m : ℕ} (hd : 1 ≤ d) (hp : 1 ≤ p)
     (hpm : p ≤ m + 1) {α : ℝ} (hα : 0 < α) (r : ℝ)
-    (hR : IsUnitDiskRootStable (unifiedAuxPoly d p (r * d / α))) :
+    (hR0 : 0 < (unifiedAuxPoly d p (r * d / α)).eval 0)
+    (hR_disk : ∀ z : ℂ, ‖z‖ < 1 →
+      ((unifiedAuxPoly d p (r * d / α)).map (algebraMap ℝ ℂ)).eval z ≠ 0) :
     let lam := r * d / α
     let β := unifiedBeta d p lam
     let P := unifiedPoly d p lam
@@ -281,7 +302,7 @@ theorem unified_generator_asymptotic_error_expansion {d p m : ℕ} (hd : 1 ≤ d
               (fun h : ℝ ↦ h ^ (m + 1))) := by
   intro lam β P w
   obtain ⟨hw, a, ha0, hal, hap, hbnd⟩ :=
-    exists_symbol_bound_of_unitDiskRootStable hd hp hα r hR
+    exists_symbol_bound_of_open_disk hd hp hα r hR0 hR_disk
   obtain ⟨C, hC⟩ := hbnd m
   refine ⟨fun _ ↦ unifiedBeta_def d p lam _, hw, a, ha0, hal, hap, fun f hf_cd hf_int x ↦ ?_⟩
   exact ⟨gtaDiffLeft_asymptotic_expansion hα hp hpm hw ha0 hal hC hf_cd hf_int x,
@@ -563,10 +584,11 @@ theorem w22_millerWeight_summable_and_order_two {r α : ℝ} (hr : 0 < r) (hα :
       ∀ x : ℝ, ApproximatesRightOrderAt α r 2 w f x) := by
   intro P w
   have hα_pos : 0 < α := by linarith [show 0 < 4 * r / 3 by positivity]
-  have hR := w22_isUnitDiskRootStable hr hα
+  obtain ⟨hR0, hR_disk⟩ := (isUnitDiskRootStable_def _).mp (w22_isUnitDiskRootStable hr hα)
   have hlam_eq : r * (2 : ℕ) / α = 2 * r / α := by push_cast; ring
   have hthm := unified_generator_asymptotic_error_expansion (d := 2) (p := 2) (m := 1)
-    (by decide) (by decide) (by decide) hα_pos r (hlam_eq ▸ hR)
+    (by decide) (by decide) (by decide) hα_pos r
+    (by rw [hlam_eq]; exact hR0) (fun z hz ↦ by rw [hlam_eq]; exact hR_disk z hz.le)
   have hw_eq : w = millerWeight (fun j ↦ (unifiedPoly 2 2 (r * (2 : ℕ) / α)).coeff j)
       (2 + 2) (α / (2 : ℕ))
       (((unifiedPoly 2 2 (r * (2 : ℕ) / α)).eval 0) ^ (α / (2 : ℕ))) := by

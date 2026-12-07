@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yuan Wang, Chen Gong, Nuo Huang, Zhengyuan
    Xu, "Map-Assisted Constellation Design for mmWave WDM with OAM in Short-Range LOS
-   Environment", arXiv:2111.02921 (v1), https://arxiv.org/abs/2111.02921. Original paper
+   Environment", arXiv:2111.02921 (v5), https://arxiv.org/abs/2111.02921. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ This module formalizes the two main perturbation theorems and their asymptotic $
 corollaries from Section IV-C and Appendices A and B of
 Yuan Wang, Chen Gong, Nuo Huang, and Zhengyuan Xu,
 *Map-Assisted Constellation Design for mmWave WDM with OAM in Short-Range LOS Environment*
-(`arXiv:2111.02921v1`), together with an explicit non-degenerate intended-domain witness.
+(`arXiv:2111.02921v5`), together with an explicit non-degenerate intended-domain witness.
 
 ## Main declarations
 

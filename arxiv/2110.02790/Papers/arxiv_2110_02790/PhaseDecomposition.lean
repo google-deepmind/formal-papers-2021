@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Boldizsár Kalmár,
 "Some approximate solutions to the spread of influenza A virus infection",
-arXiv:2110.02790 (v1), https://arxiv.org/abs/2110.02790. Original paper copyright (c) 2021
+arXiv:2110.02790 (v2), https://arxiv.org/abs/2110.02790. Original paper copyright (c) 2021
 Boldizsár Kalmár, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -20,7 +20,7 @@ import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 
 This file formalizes the Section 3.1 phase-space decomposition
 $\mathbb{R} \oplus \mathbb{R}^{n_I + 2} = \mathbb{V} \oplus \mathbb{V}^-_T \oplus
-\mathbb{V}^+_T \oplus \mathbb{V}^0_T$ (`arXiv:2110.02790v1`, lines 879–933), the disappearance
+\mathbb{V}^+_T \oplus \mathbb{V}^0_T$ (`arXiv:2110.02790v2`, lines 879–933), the disappearance
 and emergence of the one-dimensional unstable subspace $\mathbb{V}^+_T$ across the threshold
 $T = \frac{c}{\tau_I p \beta}$, and concrete intended-domain inhabitation checks for both even
 and odd infectious compartment counts across the definite, threshold, and indefinite regimes.
@@ -44,7 +44,7 @@ and odd infectious compartment counts across the definite, threshold, and indefi
 
 ## Source correspondence
 
-* `virus2.tex` (`arXiv:2110.02790v1`), Section 3.1 (lines 879–915)
+* `virus2.tex` (`arXiv:2110.02790v2`), Section 3.1 (lines 879–915)
   and Figure 1 (lines 919–933): `consZeroLin`, `targetSubspace`,
   `negEigenspaceSubspace`, `posEigenspaceSubspace`, `zeroGenEigenspaceSubspace`,
   `pairwise_disjoint_phaseSubspaces`, `posEigenspaceSubspace_eq_bot_of_isDefinite`,

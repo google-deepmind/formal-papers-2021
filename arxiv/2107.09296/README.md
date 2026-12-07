@@ -1,5 +1,7 @@
 # Generalized Maximum Likelihood Estimation of the Mean of Parameters of Mixtures, with Applications to Sampling (`arXiv:2107.09296`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *Generalized maximum likelihood estimation of the mean of parameters of mixtures, with applications to sampling*

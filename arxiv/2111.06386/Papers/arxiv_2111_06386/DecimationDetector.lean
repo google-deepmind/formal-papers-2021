@@ -127,7 +127,9 @@ theorem addNoiseDetectorFull_def {M : Type*} [MeasurableSpace M] {n : ℕ}
       (addNoiseDetector H ρDec ρDelta δ K f t y ∧
       (∑ i ∈ Finset.univ.filter (fun i : Fin n ↦ f (H.decoder y) i = 1),
         (y i - t (H.decoder y) i - H.encoder (H.decoder y) i) ^ 2 / (ρDelta + ρDec)) ≤
-        ((Finset.univ.filter (fun i : Fin n ↦ f (H.decoder y) i = 1)).card : ℝ) * (1 + δ)) := by
+        ((Finset.univ.filter (fun i : Fin n ↦ f (H.decoder y) i = 1)).card : ℝ) *
+          (1 + δ)) := by
+  show addNoiseDetectorFull H ρDec ρDelta δ K f t y = _
   unfold addNoiseDetectorFull; rfl
 
 /-- Modified decoder `m̂'` using the full detector `addNoiseDetectorFull`. -/
@@ -239,6 +241,7 @@ theorem addNoiseCodeFull_encoder {M : Type*} [MeasurableSpace M] [MeasurableSing
     [Finite M] {n : ℕ} (H : DeterministicCode M n) (ρDec ρDelta δ : ℝ) (K : Finset ℝ)
     (f t : M → Fin n → ℝ) :
     (addNoiseCodeFull H ρDec ρDelta δ K f t).encoder = addNoiseEncoder H ρDelta f t := by
+  show (addNoiseCodeFull H ρDec ρDelta δ K f t).encoder = _
   unfold addNoiseCodeFull; rfl
 
 @[simp]
@@ -247,6 +250,7 @@ theorem addNoiseCodeFull_decoder {M : Type*} [MeasurableSpace M] [MeasurableSing
     (f t : M → Fin n → ℝ) :
     (addNoiseCodeFull H ρDec ρDelta δ K f t).decoder =
       addNoiseDecoderFull H ρDec ρDelta δ K f t := by
+  show (addNoiseCodeFull H ρDec ρDelta δ K f t).decoder = _
   unfold addNoiseCodeFull; rfl
 
 /-- Code Modification 2 decimated stochastic code restricted to `MDagger : Finset M` using
@@ -279,6 +283,7 @@ theorem decimateCodeFull_encoder {M : Type*} [MeasurableSpace M] [MeasurableSing
     (K : Finset ℝ) (f t : M → Fin n → ℝ) (MDagger : Finset M) (m : MDagger) :
     (decimateCodeFull H ρDec ρDelta δ K f t MDagger).encoder m =
       addNoiseEncoder H ρDelta f t m.1 := by
+  show (decimateCodeFull H ρDec ρDelta δ K f t MDagger).encoder m = _
   unfold decimateCodeFull; rfl
 
 @[simp]
@@ -289,6 +294,7 @@ theorem decimateCodeFull_decoder {M : Type*} [MeasurableSpace M] [MeasurableSing
       match addNoiseDecoderFull H ρDec ρDelta δ K f t y with
       | Sum.inr () => Sum.inr ()
       | Sum.inl m => if hm : m ∈ MDagger then Sum.inl ⟨m, hm⟩ else Sum.inr () := by
+  show (decimateCodeFull H ρDec ρDelta δ K f t MDagger).decoder y = _
   unfold decimateCodeFull; rfl
 
 /-! ### 2. Helper bounds for `addNoiseDecoderFull` and `decimateCodeFull` -/
@@ -424,7 +430,7 @@ theorem decimateCodeFull_rate {M : Type*} [MeasurableSpace M] [MeasurableSinglet
     (ρDec ρDelta δ : ℝ) (K : Finset ℝ) (f t : M → Fin n → ℝ) (MDagger : Finset M) :
     codeRate (decimateCodeFull H ρDec ρDelta δ K f t MDagger) =
       Real.log (MDagger.card : ℝ) / (n : ℝ) := by
-  rw [codeRate_def, Fintype.card_coe]
+  rw [codeRate_def (decimateCodeFull H ρDec ρDelta δ K f t MDagger), Fintype.card_coe]
 
 /-- Per-shift-realization error bound for `addNoiseCodeFull`. -/
 theorem addNoiseCodeFull_errorProb_le {M : Type*} [MeasurableSpace M]
@@ -441,7 +447,12 @@ theorem addNoiseCodeFull_errorProb_le {M : Type*} [MeasurableSpace M]
         Real.exp (-(1 / 8 : ℝ) * (overlayBlockSize K n : ℝ) * δ ^ 2) := by
   classical
   by_cases hM0 : Fintype.card M = 0
-  · simp only [codeErrorProb_def, hM0, Nat.cast_zero, div_zero, zero_add]; positivity
+  · have hzero : codeErrorProb (addNoiseCodeFull H ρDec ρDelta δ K f t) ρDec = 0 := by
+      simp [codeErrorProb_def, hM0]
+    have hsum : (∑ m : M, ((addNoiseEncoder H ρDelta f t m) ∗ iidGaussian n ρDec).real
+        {y | H.decoder y ≠ m}) / (Fintype.card M : ℝ) = 0 := by
+      simp [hM0]
+    rw [hzero, hsum, zero_add]; positivity
   have hM_pos : (0 : ℝ) < (Fintype.card M : ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hM0)
   have h1_notK : (1 : ℝ) ∉ K := fun h1 ↦ lt_irrefl (1 : ℝ) (hf.subset_Ico 1 h1).2
   have hKt_card : ((overlayExtendedLevels K).card : ℝ) = (K.card : ℝ) + 1 := by

@@ -41,7 +41,7 @@ testing `r = 1` along adjacent vertices when `p < q` to derive a uniform positiv
   - Section 3 Remark (`main.tex:482`): two-weight distribution estimate.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2112_05494
 
@@ -1324,12 +1324,13 @@ private lemma twoWeight_sphericalFracAvg_distribution_unit {k : ℕ}
         conv_lhs => lhs; rw [h2, ← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 2)]
 
 /-- Two-weight level-set distribution estimate for `A_{r,\alpha}` when `2 ≤ k`, `1 < p ≤ q`,
-`0 ≤ α < 1`, `0 < β < 1`, and `InTwoWeightClass k p q ε α u v`. -/
+`0 ≤ α < 1`, and `InTwoWeightClass k p q ε α u v`, uniformly in `0 < β < 1`. -/
 theorem twoWeight_sphericalFracAvg_distribution_le {k : ℕ} [MeasurableSpace (KaryTreeVertex k)]
-    [DiscreteMeasurableSpace (KaryTreeVertex k)] (hk : 2 ≤ k) {p q ε α β : ℝ}
-    (hp : 1 < p) (hpq : p ≤ q) (hα0 : 0 ≤ α) (hα1 : α < 1) (hβ0 : 0 < β) (hβ1 : β < 1)
+    [DiscreteMeasurableSpace (KaryTreeVertex k)] (hk : 2 ≤ k) {p q ε α : ℝ}
+    (hp : 1 < p) (hpq : p ≤ q) (hα0 : 0 ≤ α) (hα1 : α < 1)
     {u v : KaryTreeVertex k → ℝ≥0} (huv : InTwoWeightClass k p q ε α u v) :
-    ∃ C > 0, ∀ (f : KaryTreeVertex k → ℝ) (r : ℕ) {t : ℝ}, 0 < t →
+    ∃ C > 0, ∀ (f : KaryTreeVertex k → ℝ) (r : ℕ) {t β : ℝ},
+      0 < t → 0 < β → β < 1 →
       weightedMeasure k u {x : KaryTreeVertex k | t < sphericalFracAvg k α f x r} ≤
         ENNReal.ofReal (C / ((2 : ℝ) ^ β - 1) ^ q) *
           ∑ n ∈ Finset.range (Nat.log 2 (k ^ r) + 1),
@@ -1349,7 +1350,7 @@ theorem twoWeight_sphericalFracAvg_distribution_le {k : ℕ} [MeasurableSpace (K
     linarith
   let C0 : ℝ := 2 * ((8 * C_w / (1 - (2 : ℝ) ^ (α - 1))) ^ q * 2 ^ (q * (1 - α)))
   have hC0_pos : 0 < C0 := by dsimp [C0]; positivity
-  refine ⟨C0, hC0_pos, fun f r t ht ↦ ?_⟩
+  refine ⟨C0, hC0_pos, fun f r t β ht hβ0 hβ1 ↦ ?_⟩
   have hunit := twoWeight_sphericalFracAvg_distribution_unit hk hp hpq hα0 hα1 hβ0 hβ1 hC_w hW
     (fun y ↦ ((k : ℝ) ^ ((r : ℝ) * α) / t) * f y) r
   have hLHS_eq : {x : KaryTreeVertex k | t < sphericalFracAvg k α f x r} =
@@ -1380,12 +1381,13 @@ theorem twoWeight_sphericalFracAvg_distribution_le {k : ℕ} [MeasurableSpace (K
   simpa only [hRHS_eq] using hunit
 
 /-- One-weight level-set distribution estimate for `A_{r,\alpha}` when `2 ≤ k`, `1 < p ≤ q`,
-`0 ≤ α < 1`, `0 < β < 1`, and `w ∈ \mathcal{Z}_{p,q}^{\epsilon,\alpha}` (`1 ≤ r`). -/
+`0 ≤ α < 1`, and `w ∈ \mathcal{Z}_{p,q}^{\epsilon,\alpha}` (`1 ≤ r`), uniformly in `0 < β < 1`. -/
 theorem sphericalFracAvg_distribution_le {k : ℕ} [MeasurableSpace (KaryTreeVertex k)]
-    [DiscreteMeasurableSpace (KaryTreeVertex k)] (hk : 2 ≤ k) {p q ε α β : ℝ}
-    (hp : 1 < p) (hpq : p ≤ q) (hα0 : 0 ≤ α) (hα1 : α < 1) (hβ0 : 0 < β) (hβ1 : β < 1)
+    [DiscreteMeasurableSpace (KaryTreeVertex k)] (hk : 2 ≤ k) {p q ε α : ℝ}
+    (hp : 1 < p) (hpq : p ≤ q) (hα0 : 0 ≤ α) (hα1 : α < 1)
     {w : KaryTreeVertex k → ℝ≥0} (hw : InWeightClass k p q ε α w) :
-    ∃ C > 0, ∀ (f : KaryTreeVertex k → ℝ) {r : ℕ}, 1 ≤ r → ∀ {t : ℝ}, 0 < t →
+    ∃ C > 0, ∀ (f : KaryTreeVertex k → ℝ) {r : ℕ}, 1 ≤ r → ∀ {t β : ℝ},
+      0 < t → 0 < β → β < 1 →
       weightedMeasure k w {x : KaryTreeVertex k | t < sphericalFracAvg k α f x r} ≤
         ENNReal.ofReal (C / ((2 : ℝ) ^ β - 1) ^ q) *
           ∑ n ∈ Finset.range (Nat.log 2 (k ^ r) + 1),
@@ -1394,11 +1396,11 @@ theorem sphericalFracAvg_distribution_le {k : ℕ} [MeasurableSpace (KaryTreeVer
               weightedMeasure k w {x : KaryTreeVertex k |
                 (2 : ℝ) ^ n / 2 ≤ |f x| * (k : ℝ) ^ ((r : ℝ) * α) / t} ^ (q / p) := by
   by_cases hw0 : ∃ z₀ : KaryTreeVertex k, w z₀ ≠ 0
-  · obtain ⟨C, hC, hdist⟩ := twoWeight_sphericalFracAvg_distribution_le hk hp hpq hα0 hα1 hβ0 hβ1
+  · obtain ⟨C, hC, hdist⟩ := twoWeight_sphericalFracAvg_distribution_le hk hp hpq hα0 hα1
       (inTwoWeightClass_self_of_inWeightClass (by omega) hp hpq hα1.le hw0 hw)
-    exact ⟨C, hC, fun f r _ t ht ↦ hdist f r ht⟩
+    exact ⟨C, hC, fun f r _ t β ht hβ0 hβ1 ↦ hdist f r ht hβ0 hβ1⟩
   · push Not at hw0
-    refine ⟨1, one_pos, fun f r _ t ht ↦ ?_⟩
+    refine ⟨1, one_pos, fun f r _ t β ht hβ0 hβ1 ↦ ?_⟩
     have hw_zero : ∀ E : Set (KaryTreeVertex k), weightedMeasure k w E = 0 := fun E ↦ by
       rw [weightedMeasure_eq_tsum]
       exact tsum_eq_zero_iff.mpr fun x ↦ by simp [hw0 x.1]

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: James Foster, Terry Lyons, Harald
-   Oberhauser, "The shifted ODE method for underdamped Langevin MCMC", arXiv:2101.03446 (v1),
+   Oberhauser, "The shifted ODE method for underdamped Langevin MCMC", arXiv:2101.03446 (v2),
    https://arxiv.org/abs/2101.03446. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 
 /-!
-# Joint Standing-Hypothesis Witness, Contraction, Constant, and SOFA Notes (`arXiv:2101.03446v1`)
+# Joint Standing-Hypothesis Witness, Contraction, Constant, and SOFA Notes (`arXiv:2101.03446v2`)
 
 Provides `joint_standing_hypotheses_witness` together with machine-checked counterexample and
 comparison theorems for Notes 5–11 under `Formalization Notes` in

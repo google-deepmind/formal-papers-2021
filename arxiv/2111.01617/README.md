@@ -1,5 +1,7 @@
 # Algebraic construction of associated functions of nondiagonalizable models with anharmonic oscillator complex interaction
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of I. Marquette and C. Quesne, *Algebraic construction of associated functions of nondiagonalizable models with anharmonic oscillator complex interaction* (`arXiv:2111.01617v3`, Rep. Math. Phys. 90 (2022) 285-298), covering Sections 2–6 and Sections 8.1–8.2 (Appendix) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). All declarations live inside `namespace Papers.arxiv_2111_01617`.
 
 All eight statement discrepancies identified in `arXiv:2111.01617v3` (sign conventions in Eqs. (3) and (18), the index convention in Eq. (23), planar $L^1(\mathbb{C})$ divergence vs. iterated polar integration for $\deg F \ge 3$, and printed coefficients in Section 8.1 Eq. (65) $\Psi_{4,4}$ and Section 8.2 Eqs. (67), (69), and (70) for $\Psi_{5,2}$, $\Psi_{5,4}$, $\Psi_{5,5}$) are documented in [Formalization Notes](#formalization-notes) with compiling counterexamples, sharp repairs, and complete proofs of all downstream results.

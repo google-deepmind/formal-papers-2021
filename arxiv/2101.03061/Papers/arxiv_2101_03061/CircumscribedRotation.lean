@@ -21,7 +21,7 @@ import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
 
 Shared analytic and geometric perturbation lemmas for Section 4.1 (``) of
 Csenge Lili Ködmön and Zsolt Lángi, "Extremal convex polygons inscribed in a given convex polygon"
-(`arXiv:2101.03061v1`), including the strict-convexity refutation of lines 435–436 and the
+(`arXiv:2101.03061v3`), including the strict-convexity refutation of lines 435–436 and the
 refutation of Remark 7 (``).
 
 ## Main declarations
@@ -49,7 +49,7 @@ refutation of Remark 7 (``).
 
 ## Formalization notes
 
-* In `arXiv:2101.03061v1`, proof of Theorem 5 (``, lines 434–438), the
+* In `arXiv:2101.03061v3`, proof of Theorem 5 (``, lines 434–438), the
   paper asserts that `d_{i-1} / sin β_i + d_{i+1} / sin β_{i+1}` is strictly concave in `β_i`
   (while also omitting the adjacent-edge contributions). Both the stated side-length expression
   (`paperObjective_sum_gt_two_mul`, `paperObjective_not_strictConcaveOn`) and the true total
@@ -153,7 +153,7 @@ private lemma inv_sin_midpoint_strict_convex {β θ : ℝ}
   linarith
 
 /-- Strict midpoint convexity of the paper's stated side-length objective
-`d₁ / Real.sin β₁ + d₂ / Real.sin β₂` (lines 435–436 of `arXiv:2101.03061v1`), showing that it
+`d₁ / Real.sin β₁ + d₂ / Real.sin β₂` (lines 435–436 of `arXiv:2101.03061v3`), showing that it
 is strictly convex rather than strictly concave. -/
 theorem paperObjective_sum_gt_two_mul {d₁ d₂ β₁ β₂ θ : ℝ}
     (hd₁ : 0 < d₁) (hd₂ : 0 < d₂)
@@ -173,7 +173,7 @@ theorem paperObjective_sum_gt_two_mul {d₁ d₂ β₁ β₂ θ : ℝ}
   linarith
 
 /-- Concrete counterexample refuting the strict-concavity assertion in lines 435–436 of
-`arXiv:2101.03061v1`: for `d₁ = d₂ = 1` and `γ = 0` (`β₁ + β₂ = π`), the objective
+`arXiv:2101.03061v3`: for `d₁ = d₂ = 1` and `γ = 0` (`β₁ + β₂ = π`), the objective
 `f(β) = 1 / sin β + 1 / sin (π - β)` fails to be concave on `(0, π)`, since at `β = π / 2` with
 step `θ = π / 4` we have `2 * f (π / 2) < f (π / 4) + f (3 * π / 4)`. -/
 theorem paperObjective_not_strictConcaveOn :
@@ -479,7 +479,7 @@ private lemma mem_segment_p2 {a b x : P2} {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤
   · simpa using hx0
   · simpa using hx1
 
-/-- Counterexample to Remark 7 (``, lines 443–445 of `arXiv:2101.03061v1`):
+/-- Counterexample to Remark 7 (``, lines 443–445 of `arXiv:2101.03061v3`):
 for the strictly positively convex pentagon `C` with vertices `(3, 0), (1, 3), (-2, 2), (-2, -2),
 (1, -3)` (satisfying `HasConsecAngleSumGtPi C`), the fixed point `q₀ = (3, -1)` and supporting line
 `x = 3` through `p₀ = (3, 0)` admit two distinct circumscribed quadrilaterals `Q₁, Q₂` sharing

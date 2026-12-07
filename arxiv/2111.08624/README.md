@@ -1,25 +1,27 @@
-# Integrable Time-Dependent Central Potentials (`arXiv:2111.08624v1`)
+# Integrable Time-Dependent Central Potentials (`arXiv:2111.08624v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-All items below apply to the compiled source of `arXiv:2111.08624v1` (Antonios Mitsopoulos and Michael Tsamparlis, *Integrable time-dependent central potentials*, Physics Letters A 423, 127825 (2022)).
+All items below apply to the compiled source of `arXiv:2111.08624v2` (Antonios Mitsopoulos and Michael Tsamparlis, *Integrable time-dependent central potentials*, Physics Letters A 423, 127825 (2022)).
 
-1. **Typo in the velocity term of the Lewis–Leach QFI (Equations (9) and (13), Section 1, lines 140 and 153 of `arXiv:2111.08624v1`)**:
+1. **Typo in the velocity term of the Lewis–Leach QFI (Equations (9) and (13), Section 1, lines 140 and 153 of `arXiv:2111.08624v2`)**:
    - **Printed statement**: Equations (9) and (13) write the kinetic factor as $\rho(\dot{\rho} - \dot{\alpha}) - \dot{\rho}(q - \alpha)$, replacing the generalized velocity $\dot{q}$ with $\dot{\rho}$.
    - **Note**: With $\dot{\rho}$ in place of $\dot{q}$, the expression is independent of the particle velocity $\dot{q}$ and is not conserved along solutions of $\ddot{q} = -\partial_q U$. For $\rho(t) = e^t$, $\alpha(t) = 0$, $G = 0$, and the equilibrium solution $q(t) = 0$, the printed expression evaluates to $\frac{1}{2} e^{4t}$, which takes distinct values at $t = 0$ and $t = 1$.
    - **Lean counterexample & amended statement**: `Papers.arxiv_2111_08624.np11_literal_not_conserved` (counterexample) and `Papers.arxiv_2111_08624.lewisLeachQfi_const_along_solution` / `Papers.arxiv_2111_08624.lewisLeachErmakovQfi_const_along_solution` (conservation with $\rho(\dot{q} - \dot{\alpha}) - \dot{\rho}(q - \alpha)$) in `Papers/arxiv_2111_08624/LewisLeach.lean`.
 
-2. **Time-dependent gauge offset between the two forms of the Lewis–Leach potential (Equations (8) and (10), Section 1, lines 136 and 144 of `arXiv:2111.08624v1`)**:
+2. **Time-dependent gauge offset between the two forms of the Lewis–Leach potential (Equations (8) and (10), Section 1, lines 136 and 144 of `arXiv:2111.08624v2`)**:
    - **Printed statement**: Equation (8) gives $U = -\frac{\ddot{\rho}}{2\rho} q^2 + \left(\alpha\frac{\ddot{\rho}}{\rho} - \ddot{\alpha}\right) q + \frac{1}{\rho^2} G\left(\frac{q - \alpha}{\rho}\right)$, and Equation (10) rewrites this potential in Ermakov-pair variables (Equations (11)–(12)) as $U = \frac{1}{2}\Omega^2(t) q^2 - F_1(t) q + \frac{1}{\rho^2}\widetilde{G}\left(\frac{q - \alpha}{\rho}\right)$ with $\widetilde{G}\left(\frac{q - \alpha}{\rho}\right) = G\left(\frac{q - \alpha}{\rho}\right) - \frac{k}{2}\left(\frac{q - \alpha}{\rho}\right)^2$ (writing $U(t, r)$ on the left-hand side of both Equations (8) and (10) in place of $U(t, q)$).
    - **Note**: Substituting $\ddot{\rho} = -\Omega^2\rho + k/\rho^3$, $F_1 = \ddot{\alpha} + \Omega^2\alpha$, and $\widetilde{G}(u) = G(u) - \frac{k}{2} u^2$ into Equation (10) yields Equation (8) minus the purely time-dependent term $\frac{k\alpha(t)^2}{2\rho(t)^4}$. Because this offset depends only on $t$, both potentials have identical spatial derivatives $\partial_q U$ and generate the same Newtonian equations of motion, but they differ pointwise whenever $k\alpha(t) \neq 0$ (for example, by $1/2$ at $\Omega = F_1 = \rho = \alpha = k = 1$, $\widetilde{G} = 0$, $G(u) = u^2 / 2$).
    - **Lean counterexample & amended statement**: `Papers.arxiv_2111_08624.np3_np12_pointwise_offset_witness` (pointwise counterexample) and `Papers.arxiv_2111_08624.lewisLeachErmakovPotential_eq` (exact identity `lewisLeachErmakovPotential = lewisLeachPotential - k * α(t)^2 / (2 * ρ(t)^4)` and equality of $\partial_q U$) in `Papers/arxiv_2111_08624/LewisLeach.lean`.
 
-3. **Omitted parentheses around the integration constant in the Case a trajectory (Equation (54), Section 3.3, line 405 of `arXiv:2111.08624v1`)**:
+3. **Omitted parentheses around the integration constant in the Case a trajectory (Equation (54), Section 3.3, line 405 of `arXiv:2111.08624v2`)**:
    - **Printed statement**: Integrating $\frac{d}{dt}\left(\frac{r}{g_2}\right) = \frac{I - g}{g_2^2}$ from the LFI $I = g_2\dot{r} - \dot{g}_2 r + g$, Equation (54) writes $r(t) = g_2 \int \frac{I - g}{g_2^2}\,dt + c$ without parentheses enclosing the constant of integration $c$.
    - **Note**: Multiplying $\frac{r}{g_2} = \int \frac{I - g}{g_2^2}\,dt + c$ by $g_2(t)$ requires $r(t) = g_2(t)\left(\int \frac{I - g}{g_2^2}\,dt + c\right)$. Without parentheses, for $g_2(t) = e^t$, $g = 0$, $I = 0$, $c = 1$, and $L_3 = 0$, the literal formula gives $r_{\mathrm{lit}}(t) = 1$, which yields $g_2\dot{r}_{\mathrm{lit}} - \dot{g}_2 r_{\mathrm{lit}} = -e^t \neq 0$ and fails the radial equation of motion $\ddot{r} = r$.
    - **Lean counterexample & amended statement**: `Papers.arxiv_2111_08624.eq_cl3_literal_not_solution` (counterexample) and `Papers.arxiv_2111_08624.polarCentralSol_eq_lfiIntegrated` / `Papers.arxiv_2111_08624.isPolarCentralSol_lfiIntegrated` (bidirectional quadrature with $g_2(t)\left(\int_{t_0}^t \frac{I - g}{g_2^2}\,d\tau + c\right)$) in `Papers/arxiv_2111_08624/OscillatorAndIntegration.lean`.
 
-4. **Two-dimensional polar amplitude prefactor in the time-dependent Schrödinger transformation (Equations (60) and (66), Section 3.4, lines 452 and 482 of `arXiv:2111.08624v1`)**:
+4. **Two-dimensional polar amplitude prefactor in the time-dependent Schrödinger transformation (Equations (60) and (66), Section 3.4, lines 452 and 482 of `arXiv:2111.08624v2`)**:
    - **Printed statement**: Equations (60) and (66) write the prefactor $|\phi(t)|^{-1/2}$ (the 1D Cartesian scaling factor) in front of $e^{\frac{i}{2\hbar}\frac{\dot{\phi}}{\phi} r^2} \bar{\psi}(\phi^{-1} r, \theta, T(t))$ for the 2D polar time-dependent Schrödinger equation.
    - **Note**: In two spatial dimensions, the polar radial operator $\partial_r^2 + \frac{1}{r}\partial_r$ applied to the Gaussian phase $e^{\frac{i}{2\hbar}\frac{\dot{\phi}}{\phi} r^2}$ produces twice the 1D imaginary divergence term, $+\frac{2i}{\hbar}\frac{\dot{\phi}}{\phi}$ (contributing $+i\hbar\frac{\dot{\phi}}{\phi}\psi$ when multiplied by $\frac{\hbar^2}{2}$). Canceling this term against $i\hbar\partial_t \psi$ (and preserving the 2D polar norm $\iint |\psi|^2 r\,dr\,d\theta$) requires the prefactor $|\phi(t)|^{-1}$. With $|\phi|^{-1/2}$, the 2D polar Schrödinger residual equals $\frac{i\hbar\dot{\phi}(t)}{2\phi(t)}\psi \neq 0$ whenever $\dot{\phi}(t) \neq 0$ and $\psi \neq 0$.
    - **Lean counterexample & amended statement**: `Papers.arxiv_2111_08624.polarTdseResidual_literal` and `Papers.arxiv_2111_08624.schr12_schr16_literal_fails_tdse` (counterexample at $\hbar = 1$, $a = 0$, $b = 0$, $L_3 = 0$, $k = 1/4$, $\phi(t) = e^t$, $T(t) = -e^{-2t}/2$) together with `Papers.arxiv_2111_08624.polarTdseResidual_scaled`, `Papers.arxiv_2111_08624.satisfiesPolarTDSE_scaled`, and `Papers.arxiv_2111_08624.specialCentralWavefunction_satisfiesPolarTDSE` (repaired $|\phi(t)|^{-1}$ prefactor) in `Papers/arxiv_2111_08624/Schrodinger.lean`.
@@ -29,18 +31,18 @@ All items below apply to the compiled source of `arXiv:2111.08624v1` (Antonios M
 - **Title**: *Integrable time-dependent central potentials*
 - **Author(s)**: Antonios Mitsopoulos, Michael Tsamparlis
 - **Copyright**: Copyright © 2021 Antonios Mitsopoulos, Michael Tsamparlis (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.08624 (`arXiv:2111.08624v1`); DOI: https://doi.org/10.1016/j.physleta.2021.127825; Physics Letters A 423, 127825 (2022)
+- **Source**: https://arxiv.org/abs/2111.08624 (`arXiv:2111.08624v2`); DOI: https://doi.org/10.1016/j.physleta.2021.127825; Physics Letters A 423, 127825 (2022)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-This directory formalizes `arXiv:2111.08624v1` (Sections 1–3 and the Appendix) in Lean 4 inside `namespace Papers.arxiv_2111_08624`. Every definition, proposition, theorem, and application in the compiled source is proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero external megatheorem axioms.
+This directory formalizes `arXiv:2111.08624v2` (Sections 1–3 and the Appendix) in Lean 4 inside `namespace Papers.arxiv_2111_08624`. Every definition, proposition, theorem, and application in the compiled source is proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero external megatheorem axioms.
 
 Canonical upstream carriers reused include `Mathlib` Fréchet and directional calculus (`deriv`, `fderiv`, `HasDerivAt`), fundamental-theorem-of-calculus quadrature (`intervalIntegral`), 3D Euclidean vectors (`EuclideanSpace ℝ (Fin 3)`), `TauCeti` product-derivative lemmas (`TauCeti.Analysis.Calculus.FDeriv.Prod`), and `PaperLib` generalized Laguerre polynomials (`Polynomial.genLaguerre` and `Polynomial.genLaguerre_ode` from `PaperLib.Analysis.OrthogonalPolynomials.GenLaguerre`).
 
-Four typographical/scaling discrepancies in `arXiv:2111.08624v1` are documented with compiling Lean counterexamples and amended statements in `## Formalization Notes`. Over `ℝ`, Case b of Theorem 1 handles arbitrary nonvanishing $g_1(t) \neq 0$ on preconnected intervals by multiplying $(g_1, g_2, I)$ by a constant sign $\varepsilon \in \{1, -1\}$ so that $\varepsilon g_1(t) > 0$ and the real fractional powers $(\varepsilon g_1)^{-1/2}$ and $(\varepsilon g_1)^{-3/2}$ are well-defined.
+Four typographical/scaling discrepancies in `arXiv:2111.08624v2` are documented with compiling Lean counterexamples and amended statements in `## Formalization Notes`. Over `ℝ`, Case b of Theorem 1 handles arbitrary nonvanishing $g_1(t) \neq 0$ on preconnected intervals by multiplying $(g_1, g_2, I)$ by a constant sign $\varepsilon \in \{1, -1\}$ so that $\varepsilon g_1(t) > 0$ and the real fractional powers $(\varepsilon g_1)^{-1/2}$ and $(\varepsilon g_1)^{-3/2}$ are well-defined.
 
 ## Section-to-Module Mapping
 

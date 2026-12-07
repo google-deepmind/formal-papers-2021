@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pedro F. da Silva Júnior, "On the
-   Integrability of Pfaffian Forms on ${\mathbb R}^{n}$", arXiv:2110.08337 (v1),
+   Integrability of Pfaffian Forms on ${\mathbb R}^{n}$", arXiv:2110.08337 (v3),
    https://arxiv.org/abs/2110.08337. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Papers.arxiv_2110_08337.ClairautFrobenius
 # Carathéodory's Local Integrability Theorem on `ℝⁿ`
 
 This module completes the formalization of Theorem 4 (Carathéodory's Theorem) in Section 2.2 of
-`arXiv:2110.08337v1` on open subsets `B ⊆ EuclideanSpace ℝ (Fin n)`, under standard Lean axioms:
+`arXiv:2110.08337v3` on open subsets `B ⊆ EuclideanSpace ℝ (Fin n)`, under standard Lean axioms:
 
 1. **Sufficiency**: Combining the algebraic Clairaut pivot identity
    `F_k ℜ_{abc} = F_a ℜ_{bck} + F_b ℜ_{cak} + F_c ℜ_{abk}` with Buchdahl's variational ball
@@ -68,7 +68,7 @@ This module completes the formalization of Theorem 4 (Carathéodory's Theorem) i
 
 ## Source correspondence
 
-* `arXiv:2110.08337v1`, Theorem 4 (`main.tex:376-507`):
+* `arXiv:2110.08337v3`, Theorem 4 (`main.tex:376-507`):
   `clairautTerm_mul_pfaffianComponent_eq`, `exists_clairautTerm_ne_zero_with_index`,
   `locallyIntegrableOn_of_hasAmbientCaratheodoryInaccessibilityOn`,
   `locallyIntegrableOn_of_hasCaratheodoryInaccessibilityOn`,
@@ -730,7 +730,7 @@ theorem IsLocallyIntegrableOn.hasCaratheodoryInaccessibilityOn {n : ℕ}
 
 /-! ### Carathéodory's Theorem equivalences -/
 
-/-- **Theorem 4 (`arXiv:2110.08337v1`, Theorem 4 — Carathéodory's Theorem, ambient form)**: a
+/-- **Theorem 4 (`arXiv:2110.08337v3`, Theorem 4 — Carathéodory's Theorem, ambient form)**: a
 smooth pointwise non-singular Pfaffian `1`-form `ω` on an open set `B ⊆ ℝⁿ` is locally integrable on
 `B` if and only if `ω` satisfies `HasAmbientCaratheodoryInaccessibilityOn ω B`. -/
 theorem locallyIntegrableOn_iff_hasAmbientCaratheodoryInaccessibilityOn {n : ℕ}
@@ -741,7 +741,7 @@ theorem locallyIntegrableOn_iff_hasAmbientCaratheodoryInaccessibilityOn {n : ℕ
   ⟨hasAmbientCaratheodoryInaccessibilityOn_of_isLocallyIntegrableOn hω hns,
     locallyIntegrableOn_of_hasAmbientCaratheodoryInaccessibilityOn hω hns⟩
 
-/-- **Theorem 4 (`arXiv:2110.08337v1`, Theorem 4 — Carathéodory's Theorem, local neighborhood
+/-- **Theorem 4 (`arXiv:2110.08337v3`, Theorem 4 — Carathéodory's Theorem, local neighborhood
 form)**: a smooth pointwise non-singular Pfaffian `1`-form `ω` on an open set `B ⊆ ℝⁿ` is locally
 integrable on `B` if and only if `ω` satisfies `HasLocalCaratheodoryInaccessibilityOn ω B`. -/
 theorem locallyIntegrableOn_iff_hasLocalCaratheodoryInaccessibilityOn {n : ℕ}
@@ -754,7 +754,7 @@ theorem locallyIntegrableOn_iff_hasLocalCaratheodoryInaccessibilityOn {n : ℕ}
       hloc).hasLocalCaratheodoryInaccessibilityOn ((isPfaffianFormOn_iff ω B).mp hω).1,
     locallyIntegrableOn_of_hasLocalCaratheodoryInaccessibilityOn hω hns⟩
 
-/-- **Theorem 4 (`arXiv:2110.08337v1`, Theorem 4 — Carathéodory's Theorem, neighborhood-curve
+/-- **Theorem 4 (`arXiv:2110.08337v3`, Theorem 4 — Carathéodory's Theorem, neighborhood-curve
 form)**: a smooth pointwise non-singular Pfaffian `1`-form `ω` on an open set `B ⊆ ℝⁿ` is locally
 integrable on `B` if and only if `ω` satisfies `HasCaratheodoryInaccessibilityOn ω B`. -/
 theorem locallyIntegrableOn_iff_hasCaratheodoryInaccessibilityOn {n : ℕ}

@@ -26,12 +26,13 @@ the verified multi-level `AVLTree` heap hierarchy `HSHeaps` (`HungarianSearchDSB
 * **Observation (`main.tex:707-709`)** (`gtSearch_matched_edge_inv`): for every matched edge
   `(u, v) ∈ M`, `u ∈ R' ↔ v ∉ B'` (in particular, `u ∈ R' → v ∉ B'`, so every crossing edge in
   `E ∩ (R' × B')` is unmatched and shares the single 1-feasible distance `c(u, v) + 1 - σ_u - σ_v`).
-* `gtHungarianSearch_oneFeasible`, `gtHungarianSearch_dual_inv`, `gtHungarianSearch_exists_ap`,
-  `gtHungarianSearch_delta_pos`: exact 1-feasibility preservation, free-vertex dual update
-  `y' u = y₀ u + Δ_end` (`u ∈ F_R`) and `z' v = z₀ v` (`v ∈ F_B`), existence of a new eligible
-  augmenting path, and strict progress `1 ≤ Δ_end` whenever no eligible augmenting path existed.
-* **Lemma `lem:hstime` (`main.tex:818-820`)** (`gtHungarianSearch_time_bound`): total `AVLTree`
-  node visits (including data-structure construction) are `O((n + coverSize) log(n + coverSize))`.
+* `gtHungarianSearchWithMate_spec` (`gtHungarianSearch_oneFeasible`, `gtHungarianSearch_dual_inv`,
+  `gtHungarianSearch_exists_ap`, `gtHungarianSearch_delta_pos`): exact 1-feasibility preservation,
+  free-vertex dual update `y' u = y₀ u + Δ_end` (`u ∈ F_R`) and `z' v = z₀ v` (`v ∈ F_B`),
+  existence of a new eligible augmenting path, and strict progress `1 ≤ Δ_end`.
+* **Lemma `lem:hstime` (`main.tex:818-820`)** (`gtHungarianSearchWithMate_time_bound`,
+  `gtHungarianSearchWithMate_spec`): total `AVLTree` node visits with `O(1)` `MateTable` lookups
+  are `O((n + coverSize) log(n + coverSize))`.
 -/
 
 public section
@@ -89,12 +90,13 @@ def initFreeHeaps (inst : BicliqueInstance nS nT) (y₀ : LeftV nS nT → ℤ) (
     let r2 := initFreeHeaps inst y₀ z₀ us r1.1
     (r2.1, r1.2 + r2.2)
 
-/-- Initial state of 1-feasible Hungarian search from `(y₀, z₀, M)` (`main.tex:642, 802`). -/
-def gtSearchInit (inst : BicliqueInstance nS nT) (y₀ : LeftV nS nT → ℤ) (z₀ : RightV nS nT → ℤ)
-    (M : Finset (LeftV nS nT × RightV nS nT)) : GTSearchState inst :=
-  let freeList := (allLeftV nS nT).filter fun u => decide (u ∉ matchedLeft M)
+/-- Initial state of 1-feasible Hungarian search from `(y₀, z₀, mate)` using `O(1)` `mate.getL`
+(`main.tex:642, 802`). -/
+def gtSearchInitWithMate (inst : BicliqueInstance nS nT) (y₀ : LeftV nS nT → ℤ)
+    (z₀ : RightV nS nT → ℤ) (mate : MateTable nS nT) : GTSearchState inst :=
+  let freeList := (allLeftV nS nT).filter fun u => (mate.getL u).isNone
   let res := initFreeHeaps inst y₀ z₀ freeList (HSHeaps.init inst z₀)
-  { R' := Finset.univ \ matchedLeft M
+  { R' := Finset.univ.filter fun u => (mate.getL u).isNone
     B' := Finset.univ
     Δ := 0
     σR := y₀
@@ -106,9 +108,16 @@ def gtSearchInit (inst : BicliqueInstance nS nT) (y₀ : LeftV nS nT → ℤ) (z
     winEdge := none
     visits := res.2 }
 
-/-- One iteration of 1-feasible Hungarian search (`main.tex:701-713, 814-816`). -/
-def gtSearchStep (inst : BicliqueInstance nS nT) (y₀ : LeftV nS nT → ℤ) (z₀ : RightV nS nT → ℤ)
-    (M : Finset (LeftV nS nT × RightV nS nT)) (st : GTSearchState inst) : GTSearchState inst :=
+/-- Initial state of 1-feasible Hungarian search from `(y₀, z₀, M)` (`main.tex:642, 802`). -/
+def gtSearchInit (inst : BicliqueInstance nS nT) (y₀ : LeftV nS nT → ℤ) (z₀ : RightV nS nT → ℤ)
+    (M : Finset (LeftV nS nT × RightV nS nT)) : GTSearchState inst :=
+  gtSearchInitWithMate inst y₀ z₀ (MateTable.ofMatching M)
+
+/-- One iteration of 1-feasible Hungarian search using `O(1)` `mate.getR`
+(`main.tex:701-713, 814-816`). -/
+def gtSearchStepWithMate (inst : BicliqueInstance nS nT) (y₀ : LeftV nS nT → ℤ)
+    (z₀ : RightV nS nT → ℤ) (mate : MateTable nS nT) (st : GTSearchState inst) :
+    GTSearchState inst :=
   if st.done then st
   else
     let q := st.heaps.queryMin inst
@@ -116,7 +125,7 @@ def gtSearchStep (inst : BicliqueInstance nS nT) (y₀ : LeftV nS nT → ℤ) (z
     | none => { st with done := true, visits := st.visits + q.2 }
     | some (uStar, vStar, minVal) =>
       let Δ' := minVal + 1
-      match matchPartner M vStar with
+      match mate.getR vStar with
       | none =>
         { st with
           Δ := Δ'
@@ -138,31 +147,62 @@ def gtSearchStep (inst : BicliqueInstance nS nT) (y₀ : LeftV nS nT → ℤ) (z
           depth := Function.update st.depth w (st.depth uStar + 1)
           visits := st.visits + q.2 + upd.2 }
 
+/-- One iteration of 1-feasible Hungarian search (`main.tex:701-713, 814-816`). -/
+def gtSearchStep (inst : BicliqueInstance nS nT) (y₀ : LeftV nS nT → ℤ) (z₀ : RightV nS nT → ℤ)
+    (M : Finset (LeftV nS nT × RightV nS nT)) (st : GTSearchState inst) : GTSearchState inst :=
+  gtSearchStepWithMate inst y₀ z₀ (MateTable.ofMatching M) st
+
+/-- Execute `gtSearchStepWithMate` for `fuel` iterations. -/
+def runGTSearchFuelWithMate (inst : BicliqueInstance nS nT) (y₀ : LeftV nS nT → ℤ)
+    (z₀ : RightV nS nT → ℤ) (mate : MateTable nS nT) :
+    ℕ → GTSearchState inst → GTSearchState inst
+  | 0, st => st
+  | fuel + 1, st =>
+    runGTSearchFuelWithMate inst y₀ z₀ mate fuel (gtSearchStepWithMate inst y₀ z₀ mate st)
+
 /-- Execute `gtSearchStep` for `fuel` iterations. -/
 def runGTSearchFuel (inst : BicliqueInstance nS nT) (y₀ : LeftV nS nT → ℤ) (z₀ : RightV nS nT → ℤ)
-    (M : Finset (LeftV nS nT × RightV nS nT)) : ℕ → GTSearchState inst → GTSearchState inst
-  | 0, st => st
-  | fuel + 1, st => runGTSearchFuel inst y₀ z₀ M fuel (gtSearchStep inst y₀ z₀ M st)
+    (M : Finset (LeftV nS nT × RightV nS nT)) : ℕ → GTSearchState inst → GTSearchState inst :=
+  runGTSearchFuelWithMate inst y₀ z₀ (MateTable.ofMatching M)
+
+/-- Final state of 1-feasible Hungarian search using `MateTable`. -/
+def gtHungarianSearchStateWithMate (inst : BicliqueInstance nS nT)
+    (y₀ : LeftV nS nT → ℤ) (z₀ : RightV nS nT → ℤ)
+    (mate : MateTable nS nT) : GTSearchState inst :=
+  runGTSearchFuelWithMate inst y₀ z₀ mate (nS + nT + 1) (gtSearchInitWithMate inst y₀ z₀ mate)
 
 /-- Final state of 1-feasible Hungarian search (runs at most `nS + nT + 1` iterations). -/
 def gtHungarianSearchState (inst : BicliqueInstance nS nT)
     (y₀ : LeftV nS nT → ℤ) (z₀ : RightV nS nT → ℤ)
     (M : Finset (LeftV nS nT × RightV nS nT)) : GTSearchState inst :=
-  runGTSearchFuel inst y₀ z₀ M (nS + nT + 1) (gtSearchInit inst y₀ z₀ M)
+  gtHungarianSearchStateWithMate inst y₀ z₀ (MateTable.ofMatching M)
+
+/-- Output duals `(y', z')` and dual increment `Δ` using `MateTable`. -/
+def gtHungarianSearchWithMate (inst : BicliqueInstance nS nT)
+    (y₀ : LeftV nS nT → ℤ) (z₀ : RightV nS nT → ℤ)
+    (mate : MateTable nS nT) :
+    (LeftV nS nT → ℤ) × (RightV nS nT → ℤ) × ℤ :=
+  let stF := gtHungarianSearchStateWithMate inst y₀ z₀ mate
+  (gtCurY y₀ stF, gtCurZ z₀ stF, stF.Δ)
 
 /-- Output duals `(y', z')` and dual increment `Δ` of 1-feasible Hungarian search. -/
 def gtHungarianSearch (inst : BicliqueInstance nS nT)
     (y₀ : LeftV nS nT → ℤ) (z₀ : RightV nS nT → ℤ)
     (M : Finset (LeftV nS nT × RightV nS nT)) :
     (LeftV nS nT → ℤ) × (RightV nS nT → ℤ) × ℤ :=
-  let stF := gtHungarianSearchState inst y₀ z₀ M
-  (gtCurY y₀ stF, gtCurZ z₀ stF, stF.Δ)
+  gtHungarianSearchWithMate inst y₀ z₀ (MateTable.ofMatching M)
+
+/-- Exact total `AVLTree` visits of 1-feasible Hungarian search using `MateTable`. -/
+def gtHungarianSearchVisitsWithMate (inst : BicliqueInstance nS nT)
+    (y₀ : LeftV nS nT → ℤ) (z₀ : RightV nS nT → ℤ)
+    (mate : MateTable nS nT) : ℕ :=
+  hsBuildVisits inst z₀ + (gtHungarianSearchStateWithMate inst y₀ z₀ mate).visits
 
 /-- Exact total `AVLTree` visits of 1-feasible Hungarian search (including DS construction). -/
 def gtHungarianSearchVisits (inst : BicliqueInstance nS nT)
     (y₀ : LeftV nS nT → ℤ) (z₀ : RightV nS nT → ℤ)
     (M : Finset (LeftV nS nT × RightV nS nT)) : ℕ :=
-  hsBuildVisits inst z₀ + (gtHungarianSearchState inst y₀ z₀ M).visits
+  gtHungarianSearchVisitsWithMate inst y₀ z₀ (MateTable.ofMatching M)
 
 end HungarianSearchAlgorithm
 
@@ -344,46 +384,52 @@ private theorem initFreeHeaps_spec {inst : BicliqueInstance nS nT}
     rw [hsum]
     exact Nat.add_le_add h1.2 hih.2
 
-private theorem gtSearchInit_spec {inst : BicliqueInstance nS nT}
+private theorem gtSearchInitWithMate_spec {inst : BicliqueInstance nS nT}
     {y₀ : LeftV nS nT → ℤ} {z₀ : RightV nS nT → ℤ}
-    {M : Finset (LeftV nS nT × RightV nS nT)}
-    (hfeas : IsOneFeasible inst.graph inst.cost y₀ z₀ M) :
-    let st₀ := gtSearchInit inst y₀ z₀ M
+    {M : Finset (LeftV nS nT × RightV nS nT)} {mate : MateTable nS nT}
+    (hfeas : IsOneFeasible inst.graph inst.cost y₀ z₀ M) (hmate : IsMateTable M mate) :
+    let st₀ := gtSearchInitWithMate inst y₀ z₀ mate
     GTSearchInv inst y₀ z₀ M st₀ ∧
       st₀.visits + hsBudget inst st₀ ≤
         (∑ u : LeftV nS nT, addLeftCharge inst u) +
           (∑ v : RightV nS nT, removeRightCharge inst v) +
           3 * (nS + nT + 1) * hsTreeBound inst := by
   intro st₀
-  set freeList := (allLeftV nS nT).filter fun u => decide (u ∉ matchedLeft M)
+  set freeList := (allLeftV nS nT).filter fun u => (mate.getL u).isNone
   have hnd : freeList.Nodup := (nodup_allLeftV nS nT).filter _
   have htoFin : freeList.toFinset = Finset.univ \ matchedLeft M := by
     ext u
-    simp [freeList, mem_allLeftV u]
+    simp only [freeList, List.mem_toFinset, List.mem_filter, mem_allLeftV, true_and,
+      Finset.mem_sdiff, Finset.mem_univ, hmate.isNone_getL_iff u]
+  have hR'_eq : st₀.R' = Finset.univ \ matchedLeft M := by
+    ext u
+    simp only [st₀, gtSearchInitWithMate, Finset.mem_filter, Finset.mem_univ, true_and,
+      Finset.mem_sdiff, hmate.isNone_getL_iff u]
   have hfh := initFreeHeaps_spec freeList ∅ (HSHeaps.init inst z₀) hnd
     (fun _ _ => Finset.notMem_empty _) (hsHeapsInv_init inst y₀ z₀)
   rw [Finset.empty_union, htoFin] at hfh
   have hcurY : gtCurY y₀ st₀ = y₀ := by
-    funext u; simp [gtCurY, st₀, gtSearchInit]
+    funext u; simp [gtCurY, st₀, gtSearchInitWithMate]
   have hcurZ : gtCurZ z₀ st₀ = z₀ := by
-    funext v; simp [gtCurZ, st₀, gtSearchInit]
+    funext v; simp [gtCurZ, st₀, gtSearchInitWithMate]
   refine ⟨?_, ?_⟩
   · refine
       { delta_nonneg := le_rfl
         zero_delta_id := fun _ => ⟨hcurY, hcurZ⟩
         oneFeas := by rw [hcurY, hcurZ]; exact hfeas
-        free_left_in_R' := fun u hu => Finset.mem_sdiff.mpr ⟨Finset.mem_univ u, hu⟩
+        free_left_in_R' := fun u hu => hR'_eq ▸ Finset.mem_sdiff.mpr ⟨Finset.mem_univ u, hu⟩
         free_left_sigma := fun _ _ => rfl
         free_right_in_B' := fun v _ => Finset.mem_univ v
         matched_inv := fun u v huv => by
-          simp [st₀, gtSearchInit, mem_matchedLeft.mpr ⟨v, huv⟩]
-        heaps_inv := hfh.1
+          rw [hR'_eq]
+          simp [st₀, gtSearchInitWithMate, mem_matchedLeft.mpr ⟨v, huv⟩]
+        heaps_inv := hR'_eq ▸ hfh.1
         forest_parent := fun w hw hwM => by
           exfalso
+          rw [hR'_eq] at hw
           exact (Finset.mem_sdiff.mp hw).2 hwM
-        done_win := fun hd => by simp [st₀, gtSearchInit] at hd }
-  · simp only [hsBudget, st₀, gtSearchInit, Bool.false_eq_true, ↓reduceIte]
-    have hsplit : (∑ u ∈ Finset.univ \ matchedLeft M, addLeftCharge inst u) +
+        done_win := fun hd => by simp [st₀, gtSearchInitWithMate] at hd }
+  · have hsplit : (∑ u ∈ Finset.univ \ matchedLeft M, addLeftCharge inst u) +
         (∑ u ∈ Finset.univ \ (Finset.univ \ matchedLeft M), addLeftCharge inst u) =
         ∑ u : LeftV nS nT, addLeftCharge inst u := by
       rw [← Finset.sum_union (Finset.disjoint_sdiff)]
@@ -391,26 +437,35 @@ private theorem gtSearchInit_spec {inst : BicliqueInstance nS nT}
       ext u; simp
     have hcardB : (Finset.univ : Finset (RightV nS nT)).card = nS + nT := by
       simp [add_comm]
-    rw [hcardB]
     have hv : (initFreeHeaps inst y₀ z₀
-        ((allLeftV nS nT).filter fun u => decide (u ∉ matchedLeft M))
+        ((allLeftV nS nT).filter fun u => (mate.getL u).isNone)
         (HSHeaps.init inst z₀)).2 ≤
         ∑ u ∈ Finset.univ \ matchedLeft M, addLeftCharge inst u := hfh.2
+    simp only [hsBudget, hR'_eq]
+    have hB' : st₀.B' = Finset.univ := rfl
+    have hdone : st₀.done = false := rfl
+    have hvis : st₀.visits = (initFreeHeaps inst y₀ z₀
+        ((allLeftV nS nT).filter fun u => (mate.getL u).isNone)
+        (HSHeaps.init inst z₀)).2 := rfl
+    rw [hB', hdone, hvis, hcardB]
+    simp only [Bool.false_eq_true, ↓reduceIte]
     omega
 
-/-- Single-step invariant, termination, and budget preservation theorem for `gtSearchStep`. -/
-private theorem gtSearchStep_spec {inst : BicliqueInstance nS nT}
+/-- Single-step invariant, termination, and budget preservation theorem for
+`gtSearchStepWithMate`. -/
+private theorem gtSearchStepWithMate_spec {inst : BicliqueInstance nS nT}
     {y₀ : LeftV nS nT → ℤ} {z₀ : RightV nS nT → ℤ}
-    {M : Finset (LeftV nS nT × RightV nS nT)}
+    {M : Finset (LeftV nS nT × RightV nS nT)} {mate : MateTable nS nT}
+    (hmate : IsMateTable M mate)
     {st : GTSearchState inst} (hinv : GTSearchInv inst y₀ z₀ M st)
     (hnotPerf : M.card < nS + nT) :
-    let st' := gtSearchStep inst y₀ z₀ M st
+    let st' := gtSearchStepWithMate inst y₀ z₀ mate st
     GTSearchInv inst y₀ z₀ M st' ∧
       (st.done = false → st'.done = true ∨ st'.B'.card < st.B'.card) ∧
       st'.visits + hsBudget inst st' ≤ st.visits + hsBudget inst st := by
   intro st'
   by_cases hdone : st.done = true
-  · have hst' : st' = st := by simp [st', gtSearchStep, hdone]
+  · have hst' : st' = st := by simp [st', gtSearchStepWithMate, hdone]
     rw [hst']
     exact ⟨hinv, fun hf => absurd hdone (by simp [hf]), le_rfl⟩
   · have hdone_f : st.done = false := Bool.eq_false_iff.mpr hdone
@@ -456,15 +511,15 @@ private theorem gtSearchStep_spec {inst : BicliqueInstance nS nT}
       · have hv : e.2 ∈ st.B' := by by_contra hn; exact hu (hsym.mpr hn)
         simp only [gtCurY, gtCurZ, hu, hv, ↓reduceIte] at h1 ⊢
         exact h1
-    cases hmp : matchPartner M vStar with
+    cases hmp : mate.getR vStar with
     | none =>
-      have hvFree : vStar ∉ matchedRight M := matchPartner_none hmp
+      have hvFree : vStar ∉ matchedRight M := hmate.none_not_mem hmp
       have hst' : st' = { st with
           Δ := Δ'
           done := true
           winEdge := some (uStar, vStar)
           visits := st.visits + (st.heaps.queryMin inst).2 } := by
-        simp [st', gtSearchStep, hdone_f, hq1, hmp, Δ']
+        simp [st', gtSearchStepWithMate, hdone_f, hq1, hmp, Δ']
       have hY_eq : ∀ u, gtCurY y₀ st' u = if u ∈ st.R' then st.σR u + Δ' else y₀ u := fun u => by
         simp [gtCurY, hst']
       have hZ_eq : ∀ v, gtCurZ z₀ st' v = if v ∈ st.B' then z₀ v else st.zFrozen v - Δ' := by
@@ -508,7 +563,7 @@ private theorem gtSearchStep_spec {inst : BicliqueInstance nS nT}
         exact Nat.mul_le_mul_right _ h1
       omega
     | some w =>
-      have hwv : (w, vStar) ∈ M := matchPartner_some hmp
+      have hwv : (w, vStar) ∈ M := hmate.some_mem hmp
       have hwNotR : w ∉ st.R' := fun hwR => (hinv.matched_inv w vStar hwv).mp hwR hvStar
       set σR' := Function.update st.σR w (y₀ w - Δ')
       set zF' := Function.update st.zFrozen vStar (z₀ vStar + Δ')
@@ -525,7 +580,7 @@ private theorem gtSearchStep_spec {inst : BicliqueInstance nS nT}
           parent := Function.update st.parent w (some (uStar, vStar))
           depth := Function.update st.depth w (st.depth uStar + 1)
           visits := st.visits + (st.heaps.queryMin inst).2 + upd.2 } := by
-        simp [st', gtSearchStep, hdone_f, hq1, hmp, Δ', σR', zF', upd]
+        simp [st', gtSearchStepWithMate, hdone_f, hq1, hmp, Δ', σR', zF', upd]
       -- Crucial: curY and curZ of st' equal the bumped values EVERYWHERE!
       have hY_eq : ∀ u, gtCurY y₀ st' u = if u ∈ st.R' then st.σR u + Δ' else y₀ u := fun u => by
         rw [hst']
@@ -787,14 +842,14 @@ private theorem gtSearch_exists_ap_of_done {inst : BicliqueInstance nS nT}
     · exact (helig e he').2
     · rw [List.mem_singleton.mp he']; exact heqStar
 
-private theorem runGTSearchFuel_spec {inst : BicliqueInstance nS nT}
+private theorem runGTSearchFuelWithMate_spec {inst : BicliqueInstance nS nT}
     {y₀ : LeftV nS nT → ℤ} {z₀ : RightV nS nT → ℤ}
-    {M : Finset (LeftV nS nT × RightV nS nT)}
-    (hnotPerf : M.card < nS + nT) :
+    {M : Finset (LeftV nS nT × RightV nS nT)} {mate : MateTable nS nT}
+    (hmate : IsMateTable M mate) (hnotPerf : M.card < nS + nT) :
     ∀ (fuel : ℕ) (st : GTSearchState inst),
       GTSearchInv inst y₀ z₀ M st →
       st.B'.card < fuel →
-      let stF := runGTSearchFuel inst y₀ z₀ M fuel st
+      let stF := runGTSearchFuelWithMate inst y₀ z₀ mate fuel st
       GTSearchInv inst y₀ z₀ M stF ∧
         stF.done = true ∧
         stF.visits + hsBudget inst stF ≤ st.visits + hsBudget inst st := by
@@ -803,63 +858,56 @@ private theorem runGTSearchFuel_spec {inst : BicliqueInstance nS nT}
   | zero => intro _ _ hlt; omega
   | succ fuel ih =>
     intro st hinv hlt
-    dsimp only [runGTSearchFuel]
-    have ⟨hinv1, hprog, hbud1⟩ := gtSearchStep_spec hinv hnotPerf
-    by_cases hdone1 : (gtSearchStep inst y₀ z₀ M st).done = true
-    · -- Once done = true, gtSearchStep is a no-op!
-      have hnoop : ∀ k s, s.done = true → runGTSearchFuel inst y₀ z₀ M k s = s := by
+    dsimp only [runGTSearchFuelWithMate]
+    have ⟨hinv1, hprog, hbud1⟩ := gtSearchStepWithMate_spec hmate hinv hnotPerf
+    by_cases hdone1 : (gtSearchStepWithMate inst y₀ z₀ mate st).done = true
+    · -- Once done = true, gtSearchStepWithMate is a no-op!
+      have hnoop : ∀ k s, s.done = true →
+          runGTSearchFuelWithMate inst y₀ z₀ mate k s = s := by
         intro k
         induction k with
         | zero => intro _ _; rfl
         | succ k ihk =>
           intro s hs
-          simp [runGTSearchFuel, gtSearchStep, hs, ihk s hs]
+          simp [runGTSearchFuelWithMate, gtSearchStepWithMate, hs, ihk s hs]
       rw [hnoop fuel _ hdone1]
       exact ⟨hinv1, hdone1, hbud1⟩
     · have hdone0 : st.done = false := by
         by_contra h
         have ht : st.done = true := by cases h' : st.done <;> simp [h'] at h ⊢
-        simp [gtSearchStep, ht] at hdone1
-      have hcard_lt : (gtSearchStep inst y₀ z₀ M st).B'.card < st.B'.card :=
+        simp [gtSearchStepWithMate, ht] at hdone1
+      have hcard_lt : (gtSearchStepWithMate inst y₀ z₀ mate st).B'.card < st.B'.card :=
         (hprog hdone0).resolve_left hdone1
       have ⟨hinvF, hdoneF, hbudF⟩ := ih _ hinv1 (by omega)
       exact ⟨hinvF, hdoneF, hbudF.trans hbud1⟩
 
-/-- **Complete specification of 1-feasible Hungarian Search (`main.tex:642, 707-713, 818-820`)**:
-given any non-perfect 1-feasible matching `(M, y₀, z₀)` on `inst`, `gtHungarianSearch` returns
-`(y', z', Δ)` satisfying:
-1. `IsOneFeasible inst.graph inst.cost y' z' M`;
-2. `0 ≤ Δ`, `y' u = y₀ u + Δ` for every free `u ∈ R \ matchedLeft M`, and `z' v = z₀ v` for every
-   free `v ∈ B \ matchedRight M`;
-3. an eligible `M`-augmenting path exists under `(y', z')`;
-4. if no eligible `M`-augmenting path existed under `(y₀, z₀)`, then `1 ≤ Δ`;
-5. (**Lemma `lem:hstime`, `main.tex:818-820`**) total `AVLTree` node visits (including data
-   structure construction) are at most
-   `(11 * coverSize + 25 * n + 3) * (2 * log₂(coverSize + n + 3) + 2)`.
--/
-theorem gtHungarianSearch_spec {inst : BicliqueInstance nS nT}
+/-- **Complete specification of 1-feasible Hungarian Search (`main.tex:642, 707-713, 818-820`)**
+using an `O(1)` `MateTable`. -/
+theorem gtHungarianSearchWithMate_spec {inst : BicliqueInstance nS nT}
     {y₀ : LeftV nS nT → ℤ} {z₀ : RightV nS nT → ℤ}
-    {M : Finset (LeftV nS nT × RightV nS nT)}
+    {M : Finset (LeftV nS nT × RightV nS nT)} {mate : MateTable nS nT}
     (hfeas : IsOneFeasible inst.graph inst.cost y₀ z₀ M)
+    (hmate : IsMateTable M mate)
     (hnotPerf : M.card < nS + nT) :
-    let res := gtHungarianSearch inst y₀ z₀ M
+    let res := gtHungarianSearchWithMate inst y₀ z₀ mate
     IsOneFeasible inst.graph inst.cost res.1 res.2.1 M ∧
       0 ≤ res.2.2 ∧
       (∀ u, u ∉ matchedLeft M → res.1 u = y₀ u + res.2.2) ∧
       (∀ v, v ∉ matchedRight M → res.2.1 v = z₀ v) ∧
       (∃ p, IsEligibleAugmentingPath inst res.1 res.2.1 M p) ∧
       ((¬ ∃ p, IsEligibleAugmentingPath inst y₀ z₀ M p) → 1 ≤ res.2.2) ∧
-      gtHungarianSearchVisits inst y₀ z₀ M ≤
+      gtHungarianSearchVisitsWithMate inst y₀ z₀ mate ≤
         (11 * inst.coverSize + 25 * (nS + nT) + 3) *
           (2 * Nat.log 2 (inst.coverSize + nS + nT + 3) + 2) := by
   intro res
-  set st₀ := gtSearchInit inst y₀ z₀ M
-  have ⟨hinv₀, hbud₀⟩ := gtSearchInit_spec (inst := inst) hfeas
+  set st₀ := gtSearchInitWithMate inst y₀ z₀ mate
+  have ⟨hinv₀, hbud₀⟩ := gtSearchInitWithMate_spec (inst := inst) hfeas hmate
   change st₀.visits + hsBudget inst st₀ ≤ _ at hbud₀
   have hB₀ : st₀.B'.card < nS + nT + 1 := by
-    simp [st₀, gtSearchInit, add_comm]
-  set stF := runGTSearchFuel inst y₀ z₀ M (nS + nT + 1) st₀
-  have ⟨hinvF, hdoneF, hbudF⟩ := runGTSearchFuel_spec hnotPerf (nS + nT + 1) st₀ hinv₀ hB₀
+    simp [st₀, gtSearchInitWithMate, add_comm]
+  set stF := runGTSearchFuelWithMate inst y₀ z₀ mate (nS + nT + 1) st₀
+  have ⟨hinvF, hdoneF, hbudF⟩ :=
+    runGTSearchFuelWithMate_spec hmate hnotPerf (nS + nT + 1) st₀ hinv₀ hB₀
   change GTSearchInv inst y₀ z₀ M stF at hinvF
   change stF.done = true at hdoneF
   change stF.visits + hsBudget inst stF ≤ st₀.visits + hsBudget inst st₀ at hbudF
@@ -897,7 +945,41 @@ theorem gtHungarianSearch_spec {inst : BicliqueInstance nS nT}
   nlinarith
 
 /-- **Lemma `lem:hstime` (`main.tex:818-820`)**: standalone timing bound statement for Hungarian
-search on any bi-clique instance. -/
+search on any bi-clique instance using `O(1)` `MateTable` lookups (`gtScaling` calls this
+`WithMate` version directly). -/
+theorem gtHungarianSearchWithMate_time_bound {inst : BicliqueInstance nS nT}
+    {y₀ : LeftV nS nT → ℤ} {z₀ : RightV nS nT → ℤ}
+    {M : Finset (LeftV nS nT × RightV nS nT)} {mate : MateTable nS nT}
+    (hfeas : IsOneFeasible inst.graph inst.cost y₀ z₀ M)
+    (hmate : IsMateTable M mate)
+    (hnotPerf : M.card < nS + nT) :
+    gtHungarianSearchVisitsWithMate inst y₀ z₀ mate ≤
+      (11 * inst.coverSize + 25 * (nS + nT) + 3) *
+        (2 * Nat.log 2 (inst.coverSize + nS + nT + 3) + 2) :=
+  (gtHungarianSearchWithMate_spec hfeas hmate hnotPerf).2.2.2.2.2.2
+
+/-- Standalone `M : Finset` convenience wrapper for `gtHungarianSearchWithMate_spec` (constructs
+`MateTable.ofMatching M`; the scaling algorithm `gtScaling` executes `gtHungarianSearchWithMate`
+directly with threaded `O(1)` `MateTable` updates). -/
+theorem gtHungarianSearch_spec {inst : BicliqueInstance nS nT}
+    {y₀ : LeftV nS nT → ℤ} {z₀ : RightV nS nT → ℤ}
+    {M : Finset (LeftV nS nT × RightV nS nT)}
+    (hfeas : IsOneFeasible inst.graph inst.cost y₀ z₀ M)
+    (hnotPerf : M.card < nS + nT) :
+    let res := gtHungarianSearch inst y₀ z₀ M
+    IsOneFeasible inst.graph inst.cost res.1 res.2.1 M ∧
+      0 ≤ res.2.2 ∧
+      (∀ u, u ∉ matchedLeft M → res.1 u = y₀ u + res.2.2) ∧
+      (∀ v, v ∉ matchedRight M → res.2.1 v = z₀ v) ∧
+      (∃ p, IsEligibleAugmentingPath inst res.1 res.2.1 M p) ∧
+      ((¬ ∃ p, IsEligibleAugmentingPath inst y₀ z₀ M p) → 1 ≤ res.2.2) ∧
+      gtHungarianSearchVisits inst y₀ z₀ M ≤
+        (11 * inst.coverSize + 25 * (nS + nT) + 3) *
+          (2 * Nat.log 2 (inst.coverSize + nS + nT + 3) + 2) :=
+  gtHungarianSearchWithMate_spec hfeas (isMateTable_ofMatching (isOneFeasible_iff.mp hfeas).1)
+    hnotPerf
+
+/-- Standalone `M : Finset` convenience wrapper for `gtHungarianSearchWithMate_time_bound`. -/
 theorem gtHungarianSearch_time_bound {inst : BicliqueInstance nS nT}
     {y₀ : LeftV nS nT → ℤ} {z₀ : RightV nS nT → ℤ}
     {M : Finset (LeftV nS nT × RightV nS nT)}

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arkadiusz Jadczyk, "On the bundle of
-   Clifford algebras over the space of quadratic forms", arXiv:2103.09767 (v1),
+   Clifford algebras over the space of quadratic forms", arXiv:2103.09767 (v4),
    https://arxiv.org/abs/2103.09767, DOI: https://doi.org/10.1007/s00006-022-01251-x. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -21,7 +21,7 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Contraction
 # Quotient Contractions, Exterior Contraction Lifts, and Bourbaki's Isomorphism on Clifford Algebras
 
 This module formalizes Sections 3.1 and 3.2 of Arkadiusz Jadczyk, *On the bundle of Clifford
-algebras over the space of quadratic forms* (`arXiv:2103.09767v1`,
+algebras over the space of quadratic forms* (`arXiv:2103.09767v4`,
 `main.tex`, lines 560–683), under standard Lean axioms:
 
 1. **Quotient anti-derivations, generator injectivity, and exterior contractions (Section 3.1)**:

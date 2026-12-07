@@ -27,7 +27,7 @@ matrix multiplication and singular-value concentration (Lemmas A.4 and A.5), `(1
 sketching guarantees (Lemma A.6), unconstrained and rank-constrained Kronecker least-squares bounds
 (Theorem A.7 and Theorem 4.1), and general constrained linear least-squares bounds (Appendix B,
 Theorem B.1) of Linjian Ma and Edgar Solomonik, *Fast and Accurate Randomized Algorithms for
-Low-rank Tensor Decompositions* (`arXiv:2104.01101v1`), under standard Lean axioms.
+Low-rank Tensor Decompositions* (`arXiv:2104.01101v2`), under standard Lean axioms.
 -/
 
 public section

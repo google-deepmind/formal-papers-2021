@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shuo Li, "Zeckendorf expansion, Dirichlet
-   series and infinite series involving the infinite Fibonacci word", arXiv:2106.05672 (v1),
+   series and infinite series involving the infinite Fibonacci word", arXiv:2106.05672 (v2),
    https://arxiv.org/abs/2106.05672. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Papers.arxiv_2106_05672.ZeckendorfDelta
 # Signed Dirichlet Series `Q(s)` and Theorem 2 (Subsection 5.2 & Section 1)
 
 This module formalizes Subsection 5.2 (Eqs. (25)–(33), Proposition 10) and Theorem 2 of
-`arXiv:2106.05672v1`:
+`arXiv:2106.05672v2`:
 
 1. **Signed Dirichlet series `Q(s)` (Subsection 5.2, Eqs. (25)–(33))**:
    The partial sums `∑_{n=1}^{N} s(n) / δ(n)^s` converge to `-P(s)` on `{s | 0 < \mathrm{Re}(s)}`
@@ -36,7 +36,7 @@ This module formalizes Subsection 5.2 (Eqs. (25)–(33), Proposition 10) and The
    Combining Propositions 8–10 and Corollary 3 with Proposition 11
    (`one_div_delta_eq_sqrt_five_div`), all five fractional-part infinite series identities of
    Theorem 2 are proved, together with Lean theorems showing that each of the five literal
-   right-hand constants printed in `arXiv:2106.05672v1` differs from the true sum.
+   right-hand constants printed in `arXiv:2106.05672v2` differs from the true sum.
 
 ## Main declarations
 
@@ -214,7 +214,7 @@ theorem tendsto_partialSum_seqS_div_delta_full :
   simp only [Complex.cpow_one]
   norm_cast
 
-/-- Repaired Proposition 10 (`arXiv:2106.05672v1`, lines 599–604):
+/-- Repaired Proposition 10 (`arXiv:2106.05672v2`, lines 599–604):
 the partial sums `∑_{n=2}^{N+1} s(n) / δ(n)` converge conditionally to
 `√5 / β^2 - (√5 / β^4) ln β`. -/
 theorem tendsto_partialSum_seqS_div_delta :
@@ -258,7 +258,7 @@ theorem not_summable_abs_seqS_div_delta :
 
 /-! ### 3. Theorem 2 (`g0_5_.tex`, lines 84–92) and errata counterexamples -/
 
-/-- Theorem 2, identity 1 (`arXiv:2106.05672v1`, line 86):
+/-- Theorem 2, identity 1 (`arXiv:2106.05672v2`, line 86):
 `∑_{n ≥ 2} r(n) (√5 / ((n - 1)√5 - {β(n - 1)} + 1 - f(n - 1)) -
 √5 / (n√5 - {β n} + 1 - f(n))) = (√5 / β^4) ln β`. -/
 theorem theorem2_part1 :
@@ -273,7 +273,7 @@ theorem theorem2_part1 :
   rw [one_div_delta_eq_sqrt_five_div (by omega : 1 ≤ n + 1),
     one_div_delta_eq_sqrt_five_div (by omega : 1 ≤ n + 2)]
 
-/-- Theorem 2, identity 2 (`arXiv:2106.05672v1`, line 87):
+/-- Theorem 2, identity 2 (`arXiv:2106.05672v2`, line 87):
 `∑_{n ≥ 1, d(n) = 1} (√5 / ((n - 1)√5 - {β(n - 1)} + 1 - f(n - 1)) -
 √5 / (n√5 - {β n} + 1 - f(n))) = (√5 / β^2) ln β`. -/
 theorem theorem2_part2 :
@@ -290,7 +290,7 @@ theorem theorem2_part2 :
   · rw [one_div_delta_eq_sqrt_five_div hn,
       one_div_delta_eq_sqrt_five_div (by omega : 1 ≤ n + 1)]
 
-/-- Theorem 2, identity 3 (`arXiv:2106.05672v1`, line 88):
+/-- Theorem 2, identity 3 (`arXiv:2106.05672v2`, line 88):
 `∑_{n ≥ 1, d(n) = 2} (√5 / ((n - 1)√5 - {β(n - 1)} + 1 - f(n - 1)) -
 √5 / (n√5 - {β n} + 1 - f(n))) = (√5 / β^3) ln β`. -/
 theorem theorem2_part3 :
@@ -307,7 +307,7 @@ theorem theorem2_part3 :
   · rw [one_div_delta_eq_sqrt_five_div hn,
       one_div_delta_eq_sqrt_five_div (by omega : 1 ≤ n + 1)]
 
-/-- Theorem 2, identity 4 (`arXiv:2106.05672v1`, line 89):
+/-- Theorem 2, identity 4 (`arXiv:2106.05672v2`, line 89):
 `∑_{n ≥ 2} t(n) (√5 / ((n - 1)√5 - {β(n - 1)} + 1 - f(n - 1)) -
 √5 / (n√5 - {β n} + 1 - f(n))) = √5 / β^2 - (√5 / β^4) ln β`. -/
 theorem theorem2_part4 :
@@ -322,7 +322,7 @@ theorem theorem2_part4 :
   rw [one_div_delta_eq_sqrt_five_div (by omega : 1 ≤ n + 1),
     one_div_delta_eq_sqrt_five_div (by omega : 1 ≤ n + 2)]
 
-/-- Theorem 2, identity 5 (`arXiv:2106.05672v1`, line 90):
+/-- Theorem 2, identity 5 (`arXiv:2106.05672v2`, line 90):
 the partial sums `∑_{n=2}^{N+1} s(n) √5 / (n√5 - {β n} + 1 - f(n))` converge conditionally to
 `√5 / β^2 - (√5 / β^4) ln β`. -/
 theorem tendsto_partialSum_theorem2_part5 :

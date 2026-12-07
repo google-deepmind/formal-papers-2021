@@ -44,8 +44,8 @@ finite evaluation sets `S_fin` and at `∞`.
 
 ## Source correspondence
 
-* `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, `\label{thzerofct}` lines 588–594,
-  `\label{proplemzero}` lines 1690–1735): Shidlovsky multiplicity estimate specialized to
+* `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Theorem 3 lines 588–594,
+  Proposition 3 lines 1690–1735): Shidlovsky multiplicity estimate specialized to
   strictly lower-triangular Fuchsian systems with simple poles and multiple linearly independent
   formal solutions at finite points and at `∞`.
 

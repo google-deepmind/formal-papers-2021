@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: J. Galvis, Freddy Hernández-Romero,
    Francisco Gómez, "A note on averaging prediction accuracy, Green's functions and other
-   kernels", arXiv:2111.08146 (v1), https://arxiv.org/abs/2111.08146. Original paper copyright
+   kernels", arXiv:2111.08146 (v2), https://arxiv.org/abs/2111.08146. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -35,9 +35,9 @@ import TauCeti.MeasureTheory.Group.Integral
 /-!
 # The Integral Average Transform and Fundamental Solutions of the Laplace Equation
 
-Formalization of Section 3 (``) of J. Galvis, F. Hernández-Romero, and F. Gómez,
+Formalization of Section 3 of J. Galvis, F. Hernández-Romero, and F. Gómez,
 *"A note on averaging prediction accuracy, Green's functions and other kernels"*,
-arXiv:2111.08146v1, under standard Lean axioms.
+arXiv:2111.08146v2, under standard Lean axioms.
 
 ## Main declarations
 
@@ -49,8 +49,9 @@ arXiv:2111.08146v1, under standard Lean axioms.
   `laplacian_poissonBallIAT`, `laplacian_truncatedPoissonBallIAT_two`: ball-average kernels and
   Poisson solutions $-\Delta u = f$ on $\mathbb{R}^n$ ($n \ge 3$ and truncated $n = 2$).
 * `mean_value_poisson_ball`, `halfSpaceCutBallIAT`, `oddHalfSpaceExt`, `halfSpaceExtIAT`,
-  `laplacian_halfSpaceCutBallIAT`, `laplacian_halfSpaceExtIAT`: generalized mean value property
-  and Dirichlet Poisson solutions on the upper half-space $\mathbb{R}^n_+$.
+  `laplacian_halfSpaceCutBallIAT`, `laplacian_halfSpaceExtIAT`,
+  `laplacian_halfSpaceCutBallIAT_two`, `laplacian_halfSpaceExtIAT_two`: generalized mean value
+  property and Dirichlet Poisson solutions on $\mathbb{R}^n_+$ ($n \ge 3$ and $n = 2$).
 
 ## Source correspondence
 
@@ -60,9 +61,11 @@ arXiv:2111.08146v1, under standard Lean axioms.
 * Section 3.1, Theorem 3.2 & Remark 3 (`main.tex:513-629`): `truncatedLaplaceKernel_two_eq`,
   `truncatedLaplaceKernel_ge_three_eq`, `truncatedLaplaceKernel_eq_add_laplaceFundamentalSol`,
   `laplacian_poissonBallIAT`, `laplacian_truncatedPoissonBallIAT_two`.
-* Theorems 3.3, 3.4 & 3.5 (`main.tex:636-787`): `mean_value_poisson_ball`,
+* Theorems 3.3, 3.4, 3.5 & Remark 4 (`main.tex:636-787`): `mean_value_poisson_ball`,
   `halfSpaceCutBallIAT_eq_halfSpaceExtIAT`, `laplacian_halfSpaceExtIAT`,
-  `laplacian_halfSpaceCutBallIAT`, `halfSpaceCutBallIAT_eq_zero_of_mem_halfSpaceBoundary`.
+  `laplacian_halfSpaceCutBallIAT`, `halfSpaceCutBallIAT_eq_zero_of_mem_halfSpaceBoundary`,
+  `halfSpaceExtIAT_two_eq_integral_sub`, `laplacian_halfSpaceExtIAT_two`,
+  `laplacian_halfSpaceCutBallIAT_two`.
 -/
 
 public section
@@ -619,6 +622,20 @@ private lemma norm_mul_setAverage_ball_le {n : ℕ} (hn : 2 ≤ n)
           (M * volume.real (Metric.ball x₀ s))) := by gcongr
     _ = (M / (n : ℝ)) * s := by
         have hv : volume.real (Metric.ball x₀ s) ≠ 0 := hvol_pos.ne'; field_simp
+/-- Integrability of $s \mapsto (s / n) \fint_{B_s(\mathbf{x})} f$ on $(0, R)$ for $n \ge 2$ and
+continuous compactly supported $f$. -/
+theorem integrableOn_Ioo_ball_average {n : ℕ} (hn : 2 ≤ n) {R : ℝ}
+    {f : EuclideanSpace ℝ (Fin n) → ℝ} (hf : Continuous f) (hc : HasCompactSupport f)
+    (x : EuclideanSpace ℝ (Fin n)) :
+    IntegrableOn (fun s : ℝ ↦ (s / (n : ℝ)) * (⨍ y in Metric.ball x s, f y)) (Set.Ioo 0 R) := by
+  obtain ⟨C, hC⟩ := hc.exists_bound_of_continuous hf
+  have hfi : Integrable f := hf.integrable_of_hasCompactSupport hc
+  refine (integrableOn_const (C := (C / (n : ℝ)) * max R 0) measure_Ioo_lt_top.ne).mono'
+    ((continuousOn_Ioo_ball_average hn hf.continuousOn).aestronglyMeasurable measurableSet_Ioo)
+    ((ae_restrict_iff' measurableSet_Ioo).mpr (ae_of_all _ fun s hs ↦ ?_))
+  have hCn : 0 ≤ C / (n : ℝ) := div_nonneg ((norm_nonneg (f 0)).trans (hC 0)) (Nat.cast_nonneg n)
+  exact (norm_mul_setAverage_ball_le hn hs.1 hfi.integrableOn fun y _ ↦ hC y).trans
+    (mul_le_mul_of_nonneg_left (hs.2.le.trans (le_max_left R 0)) hCn)
 /-- Integrability of $s \mapsto (s / n) \fint_{B_s(\mathbf{x})} f$ on $(0, \infty)$ for $n \ge
 3$ and continuous compactly supported $f$. -/
 theorem integrableOn_Ioi_poissonBallIAT {n : ℕ} (hn : 3 ≤ n)

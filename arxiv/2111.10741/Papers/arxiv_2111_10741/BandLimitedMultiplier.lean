@@ -17,12 +17,12 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Topology.Algebra.Support
 
 /-!
-# Band-Limited $L^r$ Fourier Multiplier Inequality (`Theorem 2.9`)
+# Band-Limited $L^r$ Fourier Multiplier Inequality (`Theorem 2.1`)
 
 This module defines the frequency-truncated Fourier multiplier operator $T_{m,N}$ on a
 nonarchimedean local field $K$, proves its distributional identification with
 $\mathcal{F}^{-1}(M \mathcal{F}f)$ for $M \in S(K)$ and $f \in L_r^\Omega(K)$, and proves
-Zhou--Su's band-limited $L^r$ Fourier multiplier inequality (`Theorem 2.9`,
+Zhou--Su's band-limited $L^r$ Fourier multiplier inequality (`Theorem 2.1`,
 `main.tex` lines 545--551) for all $0 < r \le \infty$ and
 $s > \frac{1}{\min(r, 1)} - \frac{1}{2}$ under standard Lean axioms.
 
@@ -35,12 +35,12 @@ $s > \frac{1}{\min(r, 1)} - \frac{1}{2}$ under standard Lean axioms.
 * `Papers.arxiv_2111_10741.fourierMultiplierFn_represents_invFourierDist_mulDist`:
   distributional identification with $\mathcal{F}^{-1}(M \mathcal{F}f)$.
 * `Papers.arxiv_2111_10741.bandLimited_fourierMultiplier_bound`: Zhou--Su band-limited $L^r$
-  Fourier multiplier bound (`Theorem 2.9`).
+  Fourier multiplier bound (`Theorem 2.1`).
 
 ## Source correspondence
 
 * `main.tex` (`arXiv:2111.10741`):
-  - `Section 2.4` (`Theorem 2.9`, lines 545--551):
+  - `Section 2.4` (`Theorem 2.1`, lines 545--551):
     `bandLimited_fourierMultiplier_bound`.
 
 ## Formalization Notes
@@ -55,7 +55,7 @@ open scoped ENNReal NNReal Pointwise
 
 namespace Papers.arxiv_2111_10741
 
-/-! ### Band-Limited Fourier Multipliers (`Theorem 2.9`, Zhou--Su 1992) -/
+/-! ### Band-Limited Fourier Multipliers (`Theorem 2.1`, Zhou--Su 1992) -/
 
 section BandLimitedMultiplier
 
@@ -287,7 +287,7 @@ private lemma integral_mul_fourierTest_indicator_valuationBall_eq (fc : Fundamen
     {N : ℕ} {Ω : Set K} (hΩ : Ω ⊆ TauCeti.valuationBall K (-(N : ℤ)))
     {f : K → ℂ} (hf : LocallyIntegrable f (TauCeti.localAddHaar K))
     (hsupp : ∀ φ : TestSpace K, Disjoint (tsupport φ.1) Ω →
-      ofLocallyIntegrable f hf (invFourierTestElem fc φ) = 0) (γ : TestSpace K) :
+      ofLocallyIntegrable f hf (fourierTestElem fc φ) = 0) (γ : TestSpace K) :
     (∫ t, f t * fourierTest fc
       (fun ξ ↦ (TauCeti.valuationBall K (-(N : ℤ))).indicator 1 ξ * γ.1 ξ) t
       ∂(TauCeti.localAddHaar K)) =
@@ -299,38 +299,34 @@ private lemma integral_mul_fourierTest_indicator_valuationBall_eq (fc : Fundamen
       (isCompact_valuationBall (-(N : ℤ))) (isOpen_valuationBall (-(N : ℤ))) (1 : ℂ)⟩
   let γ_in : TestSpace K :=
     mulLocallyConstantTest (TauCeti.mem_localSchwartz_iff.mp BElem.2).1 γ
-  let ψ_neg : TestSpace K := dilateTest (-1 : Kˣ) 1 (γ - γ_in)
-  have hψ_neg_apply (ξ : K) : ψ_neg.1 ξ = (γ - γ_in).1 (-ξ) := by simp [ψ_neg, dilateTest_apply]
-  have hdisj : Disjoint (tsupport ψ_neg.1) Ω := Set.disjoint_left.mpr fun ξ hξ_supp hξ_Ω ↦ by
+  let ψ : TestSpace K := γ - γ_in
+  have hdisj : Disjoint (tsupport ψ.1) Ω := Set.disjoint_left.mpr fun ξ hξ_supp hξ_Ω ↦ by
     refine (notMem_tsupport_iff_eventuallyEq.mpr
       (Filter.mem_of_superset (((isOpen_valuationBall (-(N : ℤ))).vadd ξ).mem_nhds
         ⟨0, TauCeti.zero_mem_valuationBall _, by simp⟩) ?_)) hξ_supp
     rintro y ⟨u, hu, hyu⟩; dsimp only at hyu; rw [vadd_eq_add] at hyu
-    have hyB : -y ∈ B := by
-      rw [← hyu]; exact TauCeti.neg_mem_valuationBall (TauCeti.add_mem_valuationBall (hΩ hξ_Ω) hu)
-    simp only [Set.mem_ofPred_eq, hψ_neg_apply, Submodule.coe_sub, Pi.sub_apply, γ_in,
+    have hyB : y ∈ B := by
+      rw [← hyu]; exact TauCeti.add_mem_valuationBall (hΩ hξ_Ω) hu
+    simp only [Set.mem_ofPred_eq, ψ, Submodule.coe_sub, Pi.sub_apply, γ_in,
       mulLocallyConstantTest_apply, BElem, Set.indicator_of_mem hyB, Pi.one_apply,
       one_mul, sub_self, Pi.zero_apply]
-  have hzero := hsupp ψ_neg hdisj
+  have hzero := hsupp ψ hdisj
   rw [ofLocallyIntegrable_apply] at hzero
-  have hift_eq : (invFourierTestElem fc ψ_neg).1 = fourierTest fc γ.1 - fourierTest fc γ_in.1 := by
-    ext t; rw [coe_invFourierTestElem, invFourierTest_def, Pi.sub_apply, fourierTest_def,
+  have hft_eq : (fourierTestElem fc ψ).1 = fourierTest fc γ.1 - fourierTest fc γ_in.1 := by
+    ext t; rw [coe_fourierTestElem, fourierTest_def, Pi.sub_apply, fourierTest_def,
       fourierTest_def]
-    rw [← integral_neg_eq_self]
     have h1 := TauCeti.mem_localSchwartz_iff.mp γ.2
     have h2 := TauCeti.mem_localSchwartz_iff.mp γ_in.2
     have hc : Continuous (fun ξ : K ↦ star (fc.χ (t * ξ))) :=
       continuous_star.comp (fc.isSmoothUnitary.1.comp (continuous_const.mul continuous_id))
-    have hcongr : (∫ x, ψ_neg.1 (-x) * fc.χ (t * (-x)) ∂μ) =
+    have hcongr : (∫ x, ψ.1 x * star (fc.χ (t * x)) ∂μ) =
         ∫ ξ, (γ.1 ξ * star (fc.χ (t * ξ)) - γ_in.1 ξ * star (fc.χ (t * ξ))) ∂μ := by
       refine integral_congr_ae (Filter.Eventually.of_forall fun ξ ↦ ?_); dsimp only
-      rw [hψ_neg_apply, neg_neg, Submodule.coe_sub, Pi.sub_apply, sub_mul,
-        show fc.χ (t * (-ξ)) = star (fc.χ (t * ξ)) by
-          rw [← fc.isSmoothUnitary.apply_neg]; congr 1; ring]
+      rw [show ψ.1 ξ = γ.1 ξ - γ_in.1 ξ by rfl, sub_mul]
     rw [hcongr]
     exact integral_sub ((h1.1.continuous.mul hc).integrable_of_hasCompactSupport h1.2.mul_right)
       ((h2.1.continuous.mul hc).integrable_of_hasCompactSupport h2.2.mul_right)
-  rw [hift_eq] at hzero
+  rw [hft_eq] at hzero
   have hi (g : TestSpace K) : Integrable (fun t ↦ f t * fourierTest fc g.1 t) μ := by
     have hm := TauCeti.mem_localSchwartz_iff.mp (fourierTest_mem fc g.2)
     simpa [smul_eq_mul, mul_comm] using
@@ -347,7 +343,7 @@ theorem fourierMultiplierFn_represents_invFourierDist_mulDist (fc : FundamentalC
     {N : ℕ} {Ω : Set K} (hΩ : Ω ⊆ TauCeti.valuationBall K (-(N : ℤ)))
     (ψ : TestSpace K) {f : K → ℂ} (hf : LocallyIntegrable f (TauCeti.localAddHaar K))
     (hsupp : ∀ φ : TestSpace K, Disjoint (tsupport φ.1) Ω →
-      ofLocallyIntegrable f hf (invFourierTestElem fc φ) = 0)
+      ofLocallyIntegrable f hf (fourierTestElem fc φ) = 0)
     (hfm : LocallyIntegrable (fourierMultiplierFn N (fourierTest fc ψ.1) f)
       (TauCeti.localAddHaar K)) :
     ofLocallyIntegrable (fourierMultiplierFn N (fourierTest fc ψ.1) f) hfm =
@@ -396,7 +392,7 @@ private lemma cosetAvg_ae_eq (fc : FundamentalChar K) {N : ℕ} {Ω : Set K}
     (hΩ : Ω ⊆ TauCeti.valuationBall K (-(N : ℤ)))
     {f : K → ℂ} (hf : LocallyIntegrable f (TauCeti.localAddHaar K))
     (hsupp : ∀ φ : TestSpace K, Disjoint (tsupport φ.1) Ω →
-      ofLocallyIntegrable f hf (invFourierTestElem fc φ) = 0) :
+      ofLocallyIntegrable f hf (fourierTestElem fc φ) = 0) :
     cosetAvg N f =ᵐ[TauCeti.localAddHaar K] f := by
   let μ := TauCeti.localAddHaar K
   refine ofLocallyIntegrable_ae_eq (isLocallyConstant_cosetAvg N f).continuous.locallyIntegrable
@@ -888,7 +884,7 @@ private lemma discrete_conv_eLpNorm_le {r : ℝ≥0∞} (hr : 0 < r) (a b : ℕ 
       _ = (∑' m : ℕ, a m ^ p) * (∑' j : ℕ, b j ^ p) := by
           simp_rw [(σ _).tsum_eq (fun m ↦ a m ^ p), ENNReal.tsum_mul_right, mul_comm]
 
-/-- **Theorem 2.9 (`\label{thm1}`, Zhou--Su 1992, `main.tex` lines 545--551)**: for every
+/-- **Theorem 2.1 (Zhou--Su 1992, `main.tex` lines 545--551)**: for every
 compact $\Omega \subseteq K$, $0 < r \le \infty$, and $s > \frac{1}{\min(r, 1)} - \frac{1}{2}$,
 there exist $N \in \mathbb{N}$ ($\Omega \subseteq \mathfrak{P}^{-N}$) and $c > 0$ such that
 $\|T_{m,N} f\|_{L^r(K)} \le c\,\|M \mid H^s_2(K)\|\,\|f\|_{L^r(K)}$ for every
@@ -947,7 +943,7 @@ theorem bandLimited_fourierMultiplier_bound (fc : FundamentalChar K)
   rcases hu with ⟨f₀, hf₀, hu_eq₀, hf₀_lt, hsupp₀⟩
   have hf_ae_f₀ : f =ᵐ[μ] f₀ := ofLocallyIntegrable_ae_eq hf hf₀ (hu_eq.symm.trans hu_eq₀)
   have hsupp_f : ∀ φ : TestSpace K, Disjoint (tsupport φ.1) Ω →
-      ofLocallyIntegrable f hf (invFourierTestElem fc φ) = 0 := fun φ hφ ↦ by
+      ofLocallyIntegrable f hf (fourierTestElem fc φ) = 0 := fun φ hφ ↦ by
     rw [← hu_eq]; exact hsupp₀ φ hφ
   by_cases hf_zero : MeasureTheory.eLpNorm f r μ = 0
   · have hf0 : f =ᵐ[μ] 0 := (MeasureTheory.eLpNorm_eq_zero_iff hr.ne').mp hf_zero

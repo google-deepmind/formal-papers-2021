@@ -1,44 +1,46 @@
 # Formalization of "On the Efficiency of Polar-like Decoding for Symmetric Codes"
 
-Lean 4 formalization of Kirill Ivanov and Rüdiger L. Urbanke, *"On the Efficiency of Polar-like Decoding for Symmetric Codes"* (`arXiv:2104.06084v1`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Kirill Ivanov and Rüdiger L. Urbanke, *"On the Efficiency of Polar-like Decoding for Symmetric Codes"* (`arXiv:2104.06084v4`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
 
 - **Title**: *On the efficiency of polar-like decoding for symmetric codes*
 - **Author(s)**: Kirill Ivanov, Rüdiger Urbanke
 - **Copyright**: Copyright © 2021 Kirill Ivanov, Rüdiger Urbanke (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.06084 (`arXiv:2104.06084v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2104.06084 (`arXiv:2104.06084v4`); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the companion `README.md` file are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope & Verification Notes
 
-- **Formalized version**: `arXiv:2104.06084v1` (the latest version on arXiv; active compiled source rooted at `symcodes.tex` through `\end{document}`, including `introduction.tex`, `background.tex`, `fulsim.tex`, `subgraph.tex`, `subcodes.tex`, and `conclusion.tex`).
-- **Scope**: All mathematical definitions, lemmas, propositions, corollaries, examples, and Algorithm 1 in Sections II, III, and IV-A–IV-C of `arXiv:2104.06084v1` are formalized inside `namespace Papers.arxiv_2104_06084` on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers (`TauCeti.LinearCode`, `TauCeti.reedMullerCode`, `TauCeti.permutationAut`, `TauCeti.parityExtension`, `TauCeti.cyclicCodeOfGenPoly`, `TauCeti.Flow`, `InformationTheory.DiscreteChannel`). Three minor statement discrepancies in `arXiv:2104.06084v1` (extended BCH parity-check index range, bipartite flow network capacities/biregularity, and parent vs. half block length in the intermediate list-size bound) are documented with formalized counterexamples and repaired statements in `## Formalization Notes` below and `Papers/arxiv_2104_06084/ErrataCounterexamples.lean`. The informal heuristic remark following Proposition 1 (Section II-E), numerical rate plots (Figs. 2–3), and Section IV-D (Fig. 4, AWGN/BPSK Monte Carlo simulations) contain no formal theorems or proofs.
+- **Formalized version**: `arXiv:2104.06084v4` (the latest version on arXiv; active compiled source rooted at `symcodes.tex` through `\end{document}`, including `introduction.tex`, `background.tex`, `fulsim.tex`, `subgraph.tex`, `subcodes.tex`, and `conclusion.tex`).
+- **Scope**: All mathematical definitions, lemmas, propositions, corollaries, examples, and Algorithm 1 in Sections II, III, and IV-A–IV-C of `arXiv:2104.06084v4` are formalized inside `namespace Papers.arxiv_2104_06084` on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers (`TauCeti.LinearCode`, `TauCeti.reedMullerCode`, `TauCeti.permutationAut`, `TauCeti.parityExtension`, `TauCeti.cyclicCodeOfGenPoly`, `TauCeti.Flow`, `InformationTheory.DiscreteChannel`). Three minor statement discrepancies in `arXiv:2104.06084v4` (extended BCH parity-check index range, bipartite flow network capacities/biregularity, and parent vs. half block length in the intermediate list-size bound) are documented with formalized counterexamples and repaired statements in `## Formalization Notes` below and `Papers/arxiv_2104_06084/ErrataCounterexamples.lean`. The informal heuristic remark following Proposition 1 (Section II-E), numerical rate plots (Figs. 2–3), and Section IV-D (Fig. 4, AWGN/BPSK Monte Carlo simulations) contain no formal theorems or proofs.
 
 ## Formalization Notes
 
-Three minor discrepancies between the compiled source text of `arXiv:2104.06084v1` and the mathematically sound statements are formalized with concrete counterexamples and repairs in `Papers/arxiv_2104_06084/ErrataCounterexamples.lean`:
+Three minor discrepancies between the compiled source text of `arXiv:2104.06084v4` and the mathematically sound statements are formalized with concrete counterexamples and repairs in `Papers/arxiv_2104_06084/ErrataCounterexamples.lean`:
 
-1. **Extended narrow-sense BCH parity-check index ranges (`background.tex:55-58`, `arXiv:2104.06084v1`)**:
+1. **Extended narrow-sense BCH parity-check index ranges (`background.tex:55-58`, `arXiv:2104.06084v4`)**:
    - *Source text*: A $(2^m - 1, k, d \ge \delta)$ primitive narrow-sense BCH code is written with parity-check matrix $H_{j,i} = \alpha_i^j$ for $0 \le i < 2^m$ and $0 \le j < \delta - 1$ with distinct $\alpha_i \in \mathbb{F}_{2^m}^*$, followed by appending an overall parity-check symbol.
    - *Formalization note*: First, $|\mathbb{F}_{2^m}^*| = 2^m - 1 < 2^m$ for $m \ne 0$, so the unextended column index range is $0 \le i < 2^m - 1$ (`Papers.arxiv_2104_06084.card_units_galoisField_two_pow_lt`, `Papers.arxiv_2104_06084.not_injective_fin_two_pow_units_galoisField`). Second, including $j = 0$ already imposes zero coordinate sum on $\mathbb{F}_{2^m}^*$, so appending an overall parity-check symbol at $0$ forces $w(0) = 0$ for every codeword when $\delta \ge 2$ (`Papers.arxiv_2104_06084.bchPaperExtended_apply_zero_eq_zero`), breaking translation and affine invariance at $(m, \delta) = (3, 3)$ (`Papers.arxiv_2104_06084.exists_not_affineInvariant_bchPaperExtended_three`).
    - *Repaired formalization*: Using the standard narrow-sense exponent range $1 \le j \le \delta - 1$ before appending the overall parity-check symbol (`Papers.arxiv_2104_06084.ebchFieldCode` in `AffineSymmetry.lean`, `Papers.arxiv_2104_06084.bchRepairedExtended` in `ErrataCounterexamples.lean`) restores full $GA_1(2^m)$ affine invariance (`Papers.arxiv_2104_06084.isAffineInvariantFieldCode_ebchFieldCode`, `Papers.arxiv_2104_06084.bchRepairedExtended_affineInvariant`), yields codewords nonzero at $0$ (`Papers.arxiv_2104_06084.exists_mem_bchRepairedExtended_nonzero_at_zero`), and establishes Corollary 1 (`Papers.arxiv_2104_06084.isFullySymmetric_ebchCode`).
 
-2. **Bipartite flow capacities and right-vertex integrality (`fulsim.tex:34-44`, `subgraph.tex`, `arXiv:2104.06084v1`)**:
+2. **Bipartite flow capacities and right-vertex integrality (`fulsim.tex:34-44`, `subgraph.tex`, `arXiv:2104.06084v4`)**:
    - *Source text*: To find a $(j \cdot \frac{\mathrm{lcm}(l,m)}{m}, l)$-biregular subgraph $\mathcal{G}'$ with $j \cdot \frac{\mathrm{lcm}(l,m)}{l}$ right vertices, the text prescribes source-to-left capacities $\frac{\mathrm{lcm}(l,m)}{l}$, right-to-sink capacities $m$, and unit internal capacities.
    - *Formalization note*: The capacities are swapped between the two sides and omit $j$: at $(m, l) = (4, 2)$, $j = 1$, the stated capacities allow a valid integral flow of value $6 > 4$ (`Papers.arxiv_2104_06084.exists_paper_flow_exceeds_target_four_two`). Moreover, even with corrected capacities $(j \cdot \frac{\mathrm{lcm}(l,m)}{m}, 1, l)$ (`Papers.arxiv_2104_06084.bipartiteFixedCap_flow_val_le_four`), an unconstrained integral max flow of value $4$ can split flow across four right vertices of degree $1 \ne 2$ (`Papers.arxiv_2104_06084.exists_integral_maxFlow_non_biregular_four_two`).
    - *Repaired formalization*: Adding the all-or-nothing right-vertex constraint (net flow $0$ or $l$) on the corrected capacities yields the desired $(1, 2)$-biregular subgraph (`Papers.arxiv_2104_06084.exists_biregular_integral_flow_four_two`), and `FullySymmetric.lean` constructs optimal monomial codes directly via `Papers.arxiv_2104_06084.IsBiregularFamily` (`Papers.arxiv_2104_06084.exists_optimal_monomialCode_of_isBiregularFamily`, `Papers.arxiv_2104_06084.exists_biregular_four_two`, `Papers.arxiv_2104_06084.exists_biregular_of_coprime`).
 
-3. **Block-length factor in the intermediate list-size bound (`background.tex:149`, ``, `arXiv:2104.06084v1`)**:
+3. **Block-length factor in the intermediate list-size bound (`background.tex:149`, ``, `arXiv:2104.06084v4`)**:
    - *Source text*: The proof of Proposition 1 writes the intermediate list-size lower bound for $\mathcal{C}^{(-)} = \mathcal{C}^{(\mathbf{e}_i)}$ as $2^{n(R(\mathcal{C}^{(-)}) - I(W^{(-)}))}$ with the parent block length $n = 2^m$.
    - *Formalization note*: Because $\mathcal{C}^{(-)}$ has length $n/2 = 2^{m-1}$, its full codebook has size at most $2^{n/2}$; at $m = 2$ ($n = 4$), a BMS channel $W$ with $I(W^{(-)}) = 1/8$ (`Papers.arxiv_2104_06084.exists_bscZMod2_arikanMinus_mutualInfo_eq_one_eighth`) and $\mathcal{C} = \mathbb{F}_2^4$ admit a zero-error list decoder of size $L = 4 < 2^{4(1 - 1/8)} = 2^{7/2}$ (`Papers.arxiv_2104_06084.exists_zero_error_list_decoder_lt_paper_bound`).
    - *Repaired formalization*: Replacing $n$ by the half-length $n/2 = 2^{m-1}$ yields the valid non-asymptotic Fano converse bound (`Papers.arxiv_2104_06084.prop_expl_nonasymptotic`), preserving the asymptotic $L = 2^{\Omega(n)}$ bound of Proposition 1 (`Papers.arxiv_2104_06084.prop_expl`).
 
 ## Section-to-Module Mapping
 
-| Paper Section (`arXiv:2104.06084v1`) | Lean Module | Key Declarations (`Papers.arxiv_2104_06084.*`) |
+| Paper Section (`arXiv:2104.06084v4`) | Lean Module | Key Declarations (`Papers.arxiv_2104_06084.*`) |
 |---|---|---|
 | Section II-A & II-B (Boolean functions, ANF, monomial/polynomial codes, eq. `(1)`, $\mathbf{A}_m$, polar & RM codes) | `Papers/arxiv_2104_06084/MonomialCodes.lean` | `boolMonomial`, `boolMonomialBasis`, `anf_expansion`, `anf_unique`, `monomialCode`, `IsMonomialCode`, `hammingMinDist_monomialCode`, `arikanMatrix`, `arikanMatrix_row_eq_boolMonomial`, `polarCode`, `polarCode_eq_monomialCode`, `rmCode`, `rmCode_eq_monomialCode`, `finrank_rmCode`, `hammingMinDist_rmCode` |
 | Section II-C (Directional & partial derivatives, Plotkin decomposition, translation automorphisms, pivot rank bound) | `Papers/arxiv_2104_06084/Derivatives.lean` | `dirDeriv`, `partialDeriv`, `dirDerivCode`, `partialDerivCode`, `isPermutationEquivalent_partialDerivCode_dirDerivCode`, `plotkin_decomp`, `dirDeriv_subcode_of_translation_mem_aut`, `two_mul_finrank_partialDerivCode_le`, `finrank_partialDerivCode_span_boolMonomial`, `exists_pivot_finset_card_le_finrank_partialDeriv` |

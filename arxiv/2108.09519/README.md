@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2108.09519v1` in Lean 4
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 (`v4.36.0`) of Qing Xia, Jeffrey W. Banks, William D. Henshaw, Alexander V. Kildishev, Gregor Kovačič, Ludmila J. Prokopeva, and Donald W. Schwendeman, *"High-order accurate schemes for Maxwell's equations with nonlinear active media and material interfaces"*, `arXiv:2108.09519v1` (Journal of Computational Physics, DOI: `10.1016/j.jcp.2022.111051`).
 
 ## Formalization Notes

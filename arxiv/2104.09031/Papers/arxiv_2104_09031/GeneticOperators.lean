@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted from: Meysam Mahjoob, Seyed Sajjad Fazeli, Soodabeh Milanlouei, and Leyla Sadat
    Tavassoli, "A Modified Adaptive Genetic Algorithm for Multi-product Multi-period Inventory
-   Routing Problem", arXiv:2104.09031 (v1), https://arxiv.org/abs/2104.09031.
+   Routing Problem", arXiv:2104.09031 (v2), https://arxiv.org/abs/2104.09031.
    Copyright (c) 2021 the authors, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/,
    https://creativecommons.org/licenses/by/4.0/legalcode), provided without warranties
@@ -17,10 +17,10 @@ public import PaperLib.Probability.ProbabilityMassFunction.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 /-!
-# Genetic Operators for the Modified Adaptive Genetic Algorithm (`arXiv:2104.09031v1`)
+# Genetic Operators for the Modified Adaptive Genetic Algorithm (`arXiv:2104.09031v2`)
 
 Formalization of the genetic operators and adaptive parameter rules in Sections 3.1.3–3.1.6 of
-Mahjoob, Fazeli, Milanlouei, and Tavassoli (`arXiv:2104.09031v1`):
+Mahjoob, Fazeli, Milanlouei, and Tavassoli (`arXiv:2104.09031v2`):
 
 1. Complementary-cost roulette-wheel selection (``, Algorithm 1), establishing
    probability distribution axioms under explicit population non-degeneracy (`2 ≤ n`,
@@ -68,7 +68,7 @@ Mahjoob, Fazeli, Milanlouei, and Tavassoli (`arXiv:2104.09031v1`):
 
 ## Source correspondence
 
-Corresponds to `Manuscript.tex` (`arXiv:2104.09031v1`):
+Corresponds to `Manuscript.tex` (`arXiv:2104.09031v2`):
 
 - Section 3.1.3 (``, Algorithm 1): `totalFitness`, `rouletteProb`,
   `rouletteCDF`, `rouletteInterval`, `isProbDist_rouletteProb`, `roulettePMF`,
@@ -93,7 +93,7 @@ Corresponds to `Manuscript.tex` (`arXiv:2104.09031v1`):
 
 ## Formalization Notes
 
-Statement discrepancy in `arXiv:2104.09031v1` Section 3.1.6 (``, Algorithm 2):
+Statement discrepancy in `arXiv:2104.09031v2` Section 3.1.6 (``, Algorithm 2):
 Algorithm 2 checks `elif` $\bar{F}_{pr}/\bar{F}_{of} - 1 \le 0.1$ (rather than $\le -0.1$), making
 its `else` branch unreachable (`literalAGOStep_dichotomy`, `literalAGOStep_ne_else`) and decreasing
 rates even when offspring strictly improve by less than $10\%$

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yu Xing, Benjamin Gravell, Xingkang He,
    Karl Henrik Johansson, Tyler Summers, "Identification of Linear Systems with Multiplicative
-   Noise from Multiple Trajectory Data", arXiv:2106.16078 (v1),
+   Noise from Multiple Trajectory Data", arXiv:2106.16078 (v3),
    https://arxiv.org/abs/2106.16078. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 This module completes the finite-sample Stage-2 covariance concentration analysis in Section 3.3
 and Appendix G of Yu Xing, Benjamin Gravell, Xingkang He, Karl Henrik Johansson, and Tyler Summers,
 *Identification of Linear Systems with Multiplicative Noise from Multiple Trajectory Data*
-(`arXiv:2106.16078v1`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+(`arXiv:2106.16078v3`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 1. **Linear rate upper bounds at `εmax = 1`**: `epsC_le_of_upper`, `epsCD_le_of_upper`,
    `epsDD_le_of_upper`, and `epsSigma_le_of_upper`.

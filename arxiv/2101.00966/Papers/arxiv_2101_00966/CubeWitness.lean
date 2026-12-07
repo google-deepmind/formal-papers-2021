@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph Klobusicky, "Markov models of
-   coarsening in two-dimensional foams with edge rupture", arXiv:2101.00966 (v1),
+   coarsening in two-dimensional foams with edge rupture", arXiv:2101.00966 (v2),
    https://arxiv.org/abs/2101.00966, DOI: https://doi.org/10.1007/s00332-021-09696-3. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -17,7 +17,7 @@ import all Papers.arxiv_2101_00966.CombinatorialFoam
 import all Papers.arxiv_2101_00966.SimpleFoam
 
 /-!
-# Concrete 3-Cube Foam Non-Vacuity Witness (`arXiv:2101.00966v1`)
+# Concrete 3-Cube Foam Non-Vacuity Witness (`arXiv:2101.00966v2`)
 
 Constructs the concrete 8-vertex, 12-edge, 6-face cubic foam `Q_3` in `[0, 1]^2` as `SimpleFoam`
 and `CombinatorialFoam` witnesses, and establishes face-size and edge-rupturability witnesses.

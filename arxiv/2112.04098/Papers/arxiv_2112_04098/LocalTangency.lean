@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Justin Eilertsen, Santiago Schnell,
    Sebastian Walcher, "On the anti-quasi-steady-state conditions of enzyme kinetics",
-   arXiv:2112.04098 (v1), https://arxiv.org/abs/2112.04098, DOI:
+   arXiv:2112.04098 (v3), https://arxiv.org/abs/2112.04098, DOI:
    https://doi.org/10.1016/j.mbs.2022.108870. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -23,7 +23,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 /-!
 # Local Tangency Condition and Timescale Distortion for Michaelis--Menten QSSA
 
-Formalizes Section 4 of Eilertsen, Schnell, and Walcher (`arXiv:2112.04098v1`):
+Formalizes Section 4 of Eilertsen, Schnell, and Walcher (`arXiv:2112.04098v3`):
 
 1. Slow eigenvector slope `α` of `mmJacobianZero` at `(0, 0)` and the identity
    `λ₁ = -k₁ e₀ + k_{-1} α`.

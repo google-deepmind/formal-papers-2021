@@ -21,7 +21,7 @@ import Mathlib.Tactic
 Dual variables, participant profit functions, partial Lagrangian decomposition, closed-form
 Lagrangian dual objective, exact infimum representation of the dual function, weak LP duality, and
 discrepancy witness for the computing-capacity constant term from Sections 3.1–3.2 of Zhang and
-Zavala (`arXiv:2105.11416v1`).
+Zavala (`arXiv:2105.11416v3`).
 
 ## Main declarations
 
@@ -56,7 +56,7 @@ Zavala (`arXiv:2105.11416v1`).
 
 ## Formalization Notes
 
-- In `arXiv:2105.11416v1` Section 3.1, the second equality of `\eqref{eq:lagrangian}` and the
+- In `arXiv:2105.11416v3` Section 3.1, the second equality of `\eqref{eq:lagrangian}` and the
   closed-form dual objective display in Section 3.2 omit the constant term
   `-\sum_{n,t} \omega^u_{n,t} \bar{d}^{\max}_{n,t}` coming from the upper computing-capacity term
   `+\sum_{n,t} \omega^u_{n,t}(\hat{d}_{n,t} - \bar{d}^{\max}_{n,t})`; see

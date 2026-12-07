@@ -20,7 +20,7 @@ import Mathlib.Tactic.Ring
 This module defines the group-ring elements in $\mathbb{F}_d[\mathfrak{G}]$ constructed by
 Gardam ($d = 2$) and Murray (arbitrary prime $d$) together with their explicit two-sided
 inverses $u'$, the three-parameter $(n, t, w)$ generalization, and Passman's Proposition 2
-factorization $u = z^t \sigma_{t,w}(u_0)$ in `arXiv:2108.06570v1`, proved under standard Lean
+factorization $u = z^t \sigma_{t,w}(u_0)$ in `arXiv:2108.06570v2`, proved under standard Lean
 axioms.
 
 ## Main declarations
@@ -45,7 +45,7 @@ axioms.
 ## Source correspondence
 
 All references are to D. S. Passman, *On the Counterexamples to the Unit Conjecture for Group
-Rings*, `arXiv:2108.06570v1` (`main.tex`):
+Rings*, `arXiv:2108.06570v2` (`main.tex`):
 * Lines 62–66 and 89–101: `gardamUnit`, `murrayUnit`, and `murrayUnitInv`.
 * Lines 145–150: base elements `elemH0`, `elemP0`, `elemQ0`, `elemR0`, `elemS0`, `murrayUnit0`.
 * Lines 155–189: `promislowAlgEndo`, `murrayUnit_eq_z_pow_mul_endo_base`, and companion inverse

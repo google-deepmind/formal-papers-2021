@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dongwei Zhao, Hao Wang, Jianwei Huang,
-   Xiaojun Lin, "Time-of-use Pricing for Energy Storage Investment", arXiv:2112.06358 (v1),
+   Xiaojun Lin, "Time-of-use Pricing for Energy Storage Investment", arXiv:2112.06358 (v3),
    https://arxiv.org/abs/2112.06358. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ Formalization under standard Lean axioms of the social-cost ordering across type
 perfect positive within-type peak-demand correlation equivalence `PT = PI`, and the optimal
 storage investment structures of `SO` and `PI` from Sections VI-A, VI-B1, VI-B2, and Appendix C
 of Dongwei Zhao, Hao Wang, Jianwei Huang, and Xiaojun Lin, *"Time-of-use Pricing for Energy
-Storage Investment"* (`arXiv:2112.06358v1`).
+Storage Investment"* (`arXiv:2112.06358v3`).
 
 ## Main declarations
 
@@ -65,7 +65,7 @@ Storage Investment"* (`arXiv:2112.06358v1`).
 
 ## Formalization Notes
 
-* In `arXiv:2112.06358v1`, Section VI-B2, Proposition 5, the
+* In `arXiv:2112.06358v3`, Section VI-B2, Proposition 5, the
   positive lower peak-demand support hypothesis `∀ i, 0 < dMin i` stated explicitly in
   Proposition 4 is omitted from the display statement of
   Proposition 5. Without `0 < dMin i`, a low-cost user whose peak demand takes value `0` with

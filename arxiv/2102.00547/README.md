@@ -1,5 +1,7 @@
 # Maximum Number of Non-Intersecting Diagonals in Square Arrays
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Maximum Number of Non-Intersecting Diagonals in Square Arrays* by Marbarisha M. Kharkongor and Joseph Varghese Kureethara.
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of *Maximum Number of Non-Intersecting Diagonals in Square 
 - **Title**: *Maximum Number of Non-Intersecting Diagonals in Square Arrays*
 - **Authors**: Marbarisha M. Kharkongor and Joseph Varghese Kureethara
 - **Copyright**: Copyright © 2020–2021 Marbarisha M. Kharkongor and Joseph Varghese Kureethara (retained under the source license)
-- **Source**: [arXiv:2102.00547](https://arxiv.org/abs/2102.00547) (`https://arxiv.org/abs/2102.00547`; publication date `2021-01-31`; published in *International Journal of Mathematical Archive*, Vol. 11, no. 2, pp. 13–21, 2020)
+- **Source**: [arXiv:2102.00547v1](https://arxiv.org/abs/2102.00547) (`https://arxiv.org/abs/2102.00547`; publication date `2021-01-31`; published in *International Journal of Mathematical Archive*, Vol. 11, no. 2, pp. 13–21, 2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) — <https://creativecommons.org/licenses/by/4.0/> (legalcode: <https://creativecommons.org/licenses/by/4.0/legalcode>)
 - **Disclaimer of Warranties**: The source material and this adaptation are provided as-is and without warranties of any kind (see Section 5 of the [CC BY 4.0 legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)).
 - **Modifications / Adaptation Notice**: This Lean 4 formalization (`Papers/arxiv_2102_00547.lean`, `Papers/arxiv_2102_00547/*.lean`, and `Papers/arxiv_2102_00547/README.md`) is an AI-generated derivative adaptation translating and formalizing the mathematical definitions, lemmas, and theorems of `main.tex` in Lean 4. No endorsement by or affiliation with the original authors or copyright holders is implied.

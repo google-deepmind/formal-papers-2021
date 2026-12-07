@@ -90,7 +90,7 @@ built over `Papers.arxiv_2105_08417.Preliminaries`:
 
 ## Source correspondence
 
-Anchored to `main.tex` (Section 3, `arXiv:2105.08417v1`):
+Anchored to `main.tex` (Section 3, `arXiv:2105.08417v2`):
 - Algorithm 3.1 (Eq. (3.1), Eq. (3.2), Eq. (3.3)):
   `Papers.arxiv_2105_08417.coreRetainSet`, `Papers.arxiv_2105_08417.IsCoreAlgoStep`,
   `Papers.arxiv_2105_08417.IsCoreAlgoNontermSeq`, `Papers.arxiv_2105_08417.IsCoreAlgoTrace`.
@@ -1430,7 +1430,7 @@ theorem isCoreAlgoTrace_finite_of_pos
 `∀ i, g i (x kStar) (y kStar i) ≤ -(δUnder kStar i)`, the terminal iterate `x kStar` is feasible
 for the nominal SIP (`x kStar ∈ F₀(Y)`) and satisfies the restricted optimality bound
 `f (x kStar) ≤ sInf (f '' F_{-ε}(Y)) + δBar kStar` whenever `F_{-ε}(Y)` is nonempty (equation
-`(1.4)` of `arXiv:2105.08417v1`). -/
+`(1.4)` of `arXiv:2105.08417v2`). -/
 theorem isCoreAlgoTrace_term_approxSol
     {E Y I : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MetricSpace Y]
     {X : Set E} {f : E → ℝ} {g : I → E → Y → ℝ}

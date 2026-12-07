@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: K. R. Parthasarathy,
 "A pedagogical note on the computation of relative entropy of two n-mode gaussian states",
-arXiv:2102.06708 (v1), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
+arXiv:2102.06708 (v2), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -32,7 +32,7 @@ trace-class Moyal $L^2$-isometry $\mathrm{Tr}(A^\dagger B) = \pi^{-n}\int_{\math
 trace-class operators from their characteristic functions, and the $2n$-dimensional Gaussian
 characteristic-function overlap integral (Section 2, line 149 and Section 6, Eq. 6.11) from
 K. R. Parthasarathy, *"A pedagogical note on the computation of relative entropy of two $n$-mode
-gaussian states"*, `arXiv:2102.06708v1`.
+gaussian states"*, `arXiv:2102.06708v2`.
 
 ## Main declarations
 

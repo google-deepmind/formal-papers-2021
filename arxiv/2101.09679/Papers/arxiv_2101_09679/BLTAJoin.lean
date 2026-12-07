@@ -17,7 +17,7 @@ public import Papers.arxiv_2101_09679.Stabilizer.Algorithm
 # Block Reversal, Block LUP Decomposition, and the BLTA Join Theorem
 
 This module formalizes Section IV (Lemma 1 and Theorem 2) of Geiselhart et al.,
-*On the Automorphism Group of Polar Codes* (`arXiv:2101.09679v1`):
+*On the Automorphism Group of Polar Codes* (`arXiv:2101.09679v3`):
 
 * The block-reversal variable permutation `blockReversalVarPerm` and its permutation matrix
   `blockReversalGL` (`\label{eq:pbr}`), together with the conjugation identity

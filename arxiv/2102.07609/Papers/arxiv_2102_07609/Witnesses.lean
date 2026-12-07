@@ -7,7 +7,7 @@ module
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without
    warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See
-   Papers/arxiv-2102.07609/README.md.
+   README.md.
 -/
 
 public import Mathlib.Analysis.InnerProductSpace.l2Space
@@ -24,16 +24,16 @@ axioms) instantiating every main headline theorem of Pavel Shvartsman, *On the C
 Dimensional Set-Valued Mapping*, `arXiv:2102.07609v2`
 (`THE_CORE_VERSION_2_ARXIV_JAN_2022_.tex`):
 
-- `Papers.«arxiv-2102.07609».nonvacuity_witness_l2_hilbert_one_dim`: Theorem `\label{X-LSGM}`
+- `Papers.arxiv_2102_07609.nonvacuity_witness_l2_hilbert_one_dim`: Theorem 1.10
   (both Hilbert `(1, 3, 10)` and Banach `(1, 3, 15)` core + stabilization) on the
   infinite-dimensional Hilbert space `ℓ²(ℕ)`.
-- `Papers.«arxiv-2102.07609».nonvacuity_witness_piLp_top_two_dim`: Theorem `\label{LTI-M}`
-  (`(1, 3, 15)` core + stabilization) and Theorem `\label{MAIN-RT}` (arbitrary 2D Banach
+- `Papers.arxiv_2102_07609.nonvacuity_witness_piLp_top_two_dim`: Theorem 5.5
+  (`(1, 3, 15)` core + stabilization) and Theorem 1.9 (arbitrary 2D Banach
   `(4/3, 4, 100)` core + stabilization) on the non-Euclidean 2D Banach space `ℓ_∞^2`.
-- `Papers.«arxiv-2102.07609».nonvacuity_witness_euclidean_two_dim`: Theorem `\label{MAIN-RT}`
+- `Papers.arxiv_2102_07609.nonvacuity_witness_euclidean_two_dim`: Theorem 1.9
   (Kirszbraun `(1, 3, 25)`, Grünbaum–Rieffel `(4/π, 12/π, 38)`, and general Hilbert `(1, 3, 30)`)
   on `EuclideanSpace ℝ (Fin 2)`.
-- `Papers.«arxiv-2102.07609».nonvacuity_witness_real_one_dim`: Proposition `\label{X-1DIM}`
+- `Papers.arxiv_2102_07609.nonvacuity_witness_real_one_dim`: Proposition 5.1
   (1D real `(1, 1)` core + stabilization) on `ℝ`.
 -/
 
@@ -68,10 +68,10 @@ private lemma rank_direction_closedBall_eq_of_pos {X : Type*} [NormedAddCommGrou
   rw [htop, rank_top]
 
 /-- **Joint intended-domain non-vacuity witness on infinite-dimensional `ℓ²(ℕ)`**
-(`\label{X-LSGM}`): there exists a non-constant, non-singleton moving line-segment mapping
+(Theorem 1.10): there exists a non-constant, non-singleton moving line-segment mapping
 `F : ℝ → compactConvexDimLe 1 (lp (fun _ : ℕ ↦ ℝ) 2)` on the infinite-dimensional real Hilbert
 space `lp (fun _ : ℕ ↦ ℝ) 2` satisfying all hypotheses of both the Hilbert `(1, 3, 10)` and
-Banach `(1, 3, 15)` forms of Theorem `\label{X-LSGM}` and its `{1, 3, 15}` stabilization. -/
+Banach `(1, 3, 15)` forms of Theorem 1.10 and its `{1, 3, 15}` stabilization. -/
 theorem nonvacuity_witness_l2_hilbert_one_dim :
     ∃ F : ℝ → Set (lp (fun _ : ℕ ↦ ℝ) 2),
       ¬ FiniteDimensional ℝ (lp (fun _ : ℕ ↦ ℝ) 2) ∧
@@ -133,12 +133,12 @@ theorem nonvacuity_witness_l2_hilbert_one_dim :
     isGammaCore_iteratedBalancedRefinement_one_three_fifteen hF_mem hFS,
     iteratedBalancedRefinement_one_three_fifteen_eq hF_mem hFS⟩
 
-/-- **Joint intended-domain non-vacuity witness on `ℓ_∞^2`** (`\label{LTI-M}` and arbitrary 2D
-Banach `\label{MAIN-RT}`): there exists a non-constant family
+/-- **Joint intended-domain non-vacuity witness on `ℓ_∞^2`** (Theorem 5.5 and arbitrary 2D
+Banach Theorem 1.9): there exists a non-constant family
 `F : ℝ → compactConvexDimLe 2 (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ))` of genuine two-dimensional closed
 squares (exact affine dimension `2` at every point) satisfying all hypotheses of both Theorem
-`\label{LTI-M}` (`(1, 3, 15)` core + stabilization) and the arbitrary 2D Banach Theorem
-`\label{MAIN-RT}` (`(4/3, 4, 100)` core + stabilization). -/
+5.5 (`(1, 3, 15)` core + stabilization) and the arbitrary 2D Banach Theorem
+1.9 (`(4/3, 4, 100)` core + stabilization). -/
 theorem nonvacuity_witness_piLp_top_two_dim :
     ∃ F : ℝ → Set (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ)),
       F 0 ≠ F 1 ∧
@@ -184,7 +184,7 @@ theorem nonvacuity_witness_piLp_top_two_dim :
       finrank_piLp_top_fin_two_witness.le hF_mem hFS⟩
 
 /-- **Joint intended-domain non-vacuity witness on two-dimensional Euclidean space**
-(`\label{MAIN-RT}`, Kirszbraun `(1, 3, 25)`, Grünbaum `(4/π, 12/π, 38)`, and Hilbert `(1, 3, 30)`):
+(Theorem 1.9, Kirszbraun `(1, 3, 25)`, Grünbaum `(4/π, 12/π, 38)`, and Hilbert `(1, 3, 30)`):
 on `A = Metric.closedBall 0 2 ⊆ EuclideanSpace ℝ (Fin 2)`, there exists a non-constant family of
 two-dimensional closed disks satisfying all three Euclidean core theorems under standard Lean
 axioms. -/
@@ -231,9 +231,9 @@ theorem nonvacuity_witness_euclidean_two_dim :
       (by norm_num) (by push_cast; exact hilbertCoreBound_one_three_thirty),
     isGammaCore_iteratedBalancedRefinement_two_hilbert_four_div_pi (by simp) hF_mem hFS⟩
 
-/-- **Joint intended-domain non-vacuity witness on `ℝ`** (`\label{X-1DIM}`): there exists a
+/-- **Joint intended-domain non-vacuity witness on `ℝ`** (Proposition 5.1): there exists a
 non-constant family `F : ℝ → compactConvexDimLe 1 ℝ` of non-degenerate closed intervals satisfying
-all hypotheses of Proposition `\label{X-1DIM}`, yielding a stabilizing `1`-core. -/
+all hypotheses of Proposition 5.1, yielding a stabilizing `1`-core. -/
 theorem nonvacuity_witness_real_one_dim :
     ∃ F : ℝ → Set ℝ,
       F 0 ≠ F 1 ∧

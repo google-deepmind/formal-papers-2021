@@ -21,7 +21,7 @@ public import Papers.arxiv_2101_09400.OscillationTime
 
 This module formalizes the integral representation and asymptotic inequalities of Section 2
 (`eq:tau`, `lemm: half-tau`, and the full-period bound on `main.tex` line 207) of Jaime Arango,
-*Oscillation time and damping coefficients in a nonlinear pendulum* (`arXiv:2101.09400v1`):
+*Oscillation time and damping coefficients in a nonlinear pendulum* (`arXiv:2101.09400v2`):
 
 1. **Exact trigonometric integrals**:
    * `integral_sin_pow_four`: `∫ θ in (π / 2)..(3π / 2), sin^4 θ dθ = 3π / 8`.

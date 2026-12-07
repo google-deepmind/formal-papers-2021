@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Amine Allouah, Achraf Bahamou, and Omar Besbes, "Optimal Pricing with a Single Point",
-arXiv:2103.05611 (v1), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
+arXiv:2103.05611 (v2), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
 statements and proofs translated and formalized in Lean 4; no endorsement by the original authors
@@ -17,44 +17,49 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 # Refutations and Counterexamples for Literal Source Discrepancies
 
 This module proves, under standard Lean axioms only, concrete counterexamples on the canonical
-pricing carriers refuting the literal source typos and missing side conditions in
-`Main_MS_paper.tex` (`arXiv:2103.05611v1`) whose repaired forms are
-formalized in the companion modules.
+pricing carriers refuting literal source typos and missing side conditions in `Main_MS_paper_R1.tex`
+(`arXiv:2103.05611v2`) and historical `v1` formulas that the authors later corrected in `v2`.
 
 ## Main results
 
-* `Papers.«arxiv-2103.05611».expMeasure_virtualValue_not_antitone`: refutes the non-increasing
-  $(1 - \alpha) v - f(v)/\overline{F}(v)$ phrasing at Section 2 (l. 693) on `expMeasure 1`.
-* `Papers.«arxiv-2103.05611».eq_subset_literal_omits_mem`,
-  `Papers.«arxiv-2103.05611».eq_subset_literal_refutes_thm_LB_1D`: refutes the literal
-  $[\underline{r}_\alpha, \overline{r}_\alpha]$ interval in `eq:subset` (l. 754, l. 2422).
-* `Papers.«arxiv-2103.05611».lem_opt_feas_literal_counterexample`: refutes the literal
-  $(w, 1) \in \mathcal{B}_l$ membership in `lem:opt_feas` (l. 1563) for $q < 1$.
-* `Papers.«arxiv-2103.05611».thm_deterministic_perf_pb_literal_muQ_false`: refutes the inverted
-  $\mu_q(p)$ formula at l. 1770 in `thm:deterministic_perf_pb`.
-* `Papers.«arxiv-2103.05611».ratio_regular_properties_literal_item2_false`,
-  `Papers.«arxiv-2103.05611».ratio_regular_properties_literal_item5_false`: refutes the literal
-  `ratio_regular_properties` items 2 and 5 (l. 1818, l. 1824).
-* `Papers.«arxiv-2103.05611».lem_bsupport_literal_false`,
-  `Papers.«arxiv-2103.05611».lem_bsupport_unscaled_false`: refutes the extra square and missing
-  $b/w$ scaling in `lem:bsupport` (l. 2212).
-* `Papers.«arxiv-2103.05611».thm_mechanismreduction_literal_a0_false`,
-  `Papers.«arxiv-2103.05611».thm_mechanismreduction_literal_unscaled_false`,
-  `Papers.«arxiv-2103.05611».thm_mechanismreduction_uncertainty_unscaled_false`: refutes the
-  literal `thm:mechanismreduction` (l. 945--949) and `thm:mechanismreduction_uncertainty_1`
-  (l. 2449) bounds without $a_1 \le \underline{r}_\alpha(w, q)$ and $a_N / w$ scaling.
-* `Papers.«arxiv-2103.05611».maximinRatio_regular_threeQuarters_le`,
-  `Papers.«arxiv-2103.05611».eq_small_LP_literal_exceeds_maximinRatio`,
-  `Papers.«arxiv-2103.05611».lpLowerVal_exceeds_maximinRatio`: refutes the literal unpenalized
-  `thm:LB_LP` (i) (`eq:small-LP`, l. 960--972) and `thm:LB_LP_robust` (i) (`eq:small-LP-2`,
-  l. 1158--1171) bounds.
-* `Papers.«arxiv-2103.05611».lem_qonebounds_proof_constant_false`: refutes the intermediate lower
-  bound constant `(9 / 6) / log(1 / (1 - q))` at l. 3037--3038 of Appendix E (`apx:qzerbounds`);
-  see also `Papers.«arxiv-2103.05611».not_exists_mhr_small_q_upper_inv_log` in `Asymptotics.lean`
-  refuting a uniform $O(1 / \log(q^{-1}))$ upper bound for MHR distributions.
-* `Papers.«arxiv-2103.05611».apx_upb_params_literal_tail_zero`: shows that the misplaced closing
-  bracket at l. 3232 of `apx:upb_params` forces the literal tail constraint RHS to `0` whenever
-  `p_{2N+1} = 0`.
+* `Papers.arxiv_2103_05611.expMeasure_virtualValue_not_antitone`,
+  `Papers.arxiv_2103_05611.expMeasure_virtualValue_literal_not_antitone`: refute the non-increasing
+  $(1 - \alpha) v - f(v)/\overline{F}(v)$ (`Main_MS_paper_R1.tex:860`) and
+  $(1 - \alpha) v - \overline{F}(v)/f(v)$ (`l. 779`) phrasing in Section 2 on `expMeasure 1`.
+* `Papers.arxiv_2103_05611.eq_subset_literal_omits_mem`,
+  `Papers.arxiv_2103_05611.eq_subset_literal_refutes_thm_LB_1D`: refutes the closed interval
+  $[\underline{r}_\alpha, \overline{r}_\alpha]$ omitted-regime formulation (adopted as a split
+  interval in `v2` at `l. 924` and `l. 4259`).
+* `Papers.arxiv_2103_05611.lem_opt_feas_literal_counterexample`: refutes $(w, 1) \in \mathcal{B}_l$
+  when $q < 1$ (`lem:opt_feas`, fixed in `v2` at `l. 2688--2689` except
+  $w \le \overline{r}_\alpha$).
+* `Papers.arxiv_2103_05611.thm_deterministic_perf_pb_literal_muQ_false`: refutes the `v1`
+  $\mu_q(p)$ formula (commented out in `v2` at `l. 2930--2932`).
+* `Papers.arxiv_2103_05611.ratio_regular_properties_literal_item2_false`,
+  `Papers.arxiv_2103_05611.ratio_regular_properties_literal_item5_false`: refutes the `v1`
+  `ratio_regular_properties` items 2 and 5 (replaced in `v2` by `ratio_alpha_properties` and
+  `r3_properties` at `l. 2950--2967`).
+* `Papers.arxiv_2103_05611.lem_bsupport_literal_false`,
+  `Papers.arxiv_2103_05611.lem_bsupport_unscaled_false`: refutes the `v1` extra square and missing
+  $b/w$ scaling in `lem:bsupport` (fixed in `v2` at `l. 3508`).
+* `Papers.arxiv_2103_05611.thm_mechanismreduction_literal_a0_false`,
+  `Papers.arxiv_2103_05611.thm_mechanismreduction_literal_unscaled_false`,
+  `Papers.arxiv_2103_05611.thm_mechanismreduction_uncertainty_unscaled_false`: refutes `v2`
+  `thm:mechanismreduction` (`l. 1795--1801`, without $a_1 \le \underline{r}_\alpha(w, q)$ and
+  $a_N / w$ scaling) and unscaled `thm:mechanismreduction_uncertainty_1` (`v1`; fixed in `v2` at
+  `l. 4283--4289`).
+* `Papers.arxiv_2103_05611.maximinRatio_regular_threeQuarters_le`,
+  `Papers.arxiv_2103_05611.eq_small_LP_literal_exceeds_maximinRatio`,
+  `Papers.arxiv_2103_05611.lpLowerVal_exceeds_maximinRatio`: refutes the literal unpenalized
+  `thm:LB_LP` (i) (`eq:small-LP`, `l. 1811--1824`) and `thm:LB_LP_robust` (i) (`eq:small-LP-2`,
+  `l. 2055--2070`) bounds.
+* `Papers.arxiv_2103_05611.lem_qonebounds_proof_constant_false`: refutes the `v1` intermediate
+  lower bound constant `(9 / 6) / log(1 / (1 - q))` in Appendix E (`fixed to 9 / 32` in `v2` at
+  `l. 4100--4101`); see also `Papers.arxiv_2103_05611.not_exists_mhr_small_q_upper_inv_log` in
+  `Asymptotics.lean` refuting a uniform $O(1 / \log(q^{-1}))$ upper bound when $\alpha = 1$.
+* `Papers.arxiv_2103_05611.apx_upb_params_literal_tail_zero`: shows that the `v1` misplaced
+  closing bracket in `apx:upb_params` (fixed in `v2` at `l. 4857`) forces the tail RHS to `0`
+  whenever `p_{2N+1} = 0`.
 -/
 
 public section
@@ -66,11 +71,12 @@ open scoped ENNReal BigOperators
 
 namespace Papers.arxiv_2103_05611
 
-/-! ### Section 2 (l. 693): $\alpha$-virtual value sign/reciprocal typo -/
+/-! ### Section 2 (`Main_MS_paper_R1.tex:779, 860`): $\alpha$-virtual value sign/reciprocal typo -/
 
 /-- The unit exponential law `expMeasure 1` belongs to `alphaRegularDistSet 0 1 {Real.exp (-1)}`,
-yet the literal expression `(1 - 0) * v - f v / survival μ v` from Section 2 (l. 693) with
-density `f v = Real.exp (-v)` is strictly increasing rather than non-increasing on `Set.Ioi 0`. -/
+yet the literal expression `(1 - 0) * v - f v / survival μ v` from Section 2
+(`Main_MS_paper_R1.tex:860`) with density `f v = Real.exp (-v)` is strictly increasing rather than
+non-increasing on `Set.Ioi 0`. -/
 theorem expMeasure_virtualValue_not_antitone :
     expMeasure 1 ∈ alphaRegularDistSet 0 1 {Real.exp (-1)} ∧
       ¬ AntitoneOn (fun v : ℝ ↦ (1 - (0 : ℝ)) * v - Real.exp (-v) / survival (expMeasure 1) v)
@@ -89,7 +95,30 @@ theorem expMeasure_virtualValue_not_antitone :
     div_self (Real.exp_pos _).ne'] at hle
   linarith
 
-/-! ### Section 3 (l. 754, l. 2422): omitted $(\overline{r}_\alpha, w)$ regime in `eq:subset` -/
+/-- The unit exponential law `expMeasure 1` belongs to `alphaRegularDistSet 0 1 {Real.exp (-1)}`,
+yet the literal expression `(1 - 0) * v - survival μ v / f v = v - 1` from Section 2
+(`Main_MS_paper_R1.tex:779`) with density `f v = Real.exp (-v)` is strictly increasing rather than
+non-increasing on `Set.Ioi 0`. -/
+theorem expMeasure_virtualValue_literal_not_antitone :
+    expMeasure 1 ∈ alphaRegularDistSet 0 1 {Real.exp (-1)} ∧
+      ¬ AntitoneOn (fun v : ℝ ↦ (1 - (0 : ℝ)) * v - survival (expMeasure 1) v / Real.exp (-v))
+        (Set.Ioi 0) := by
+  refine ⟨unitExpMeasure_mem_alphaRegularDistSet zero_le_one zero_le_one rfl, fun hanti ↦ ?_⟩
+  have hsurv : ∀ v ≥ (0 : ℝ), survival (expMeasure 1) v = Real.exp (-v) := fun v hv ↦ by
+    have : IsProbabilityMeasure (expMeasure (1 : ℝ)) :=
+      isProbabilityMeasure_expMeasure zero_lt_one
+    have : NullSingletonClass (expMeasure (1 : ℝ)) :=
+      TauCeti.Probability.nullSingletonClass_expMeasure 1
+    rw [survival_eq_survivalFun_of_noAtoms _ v, survivalFun_expMeasure_of_nonneg zero_lt_one hv]
+    simp
+  have hle := hanti (show (1 : ℝ) ∈ Set.Ioi 0 by norm_num) (show (2 : ℝ) ∈ Set.Ioi 0 by norm_num)
+    (by norm_num : (1 : ℝ) ≤ 2)
+  dsimp only at hle
+  rw [hsurv 1 zero_le_one, hsurv 2 (by norm_num), div_self (Real.exp_pos _).ne',
+    div_self (Real.exp_pos _).ne'] at hle
+  linarith
+
+/-! ### Section 3 & Appendix F (`Main_MS_paper_R1.tex:924, 4259`): closed `eq:subset` interval -/
 
 /-- At `α = 1`, `w = 1`, `q = Real.exp (-2)`, the point `r = 3 / 4` satisfies `rUpper 1 1 q < r`,
 yet `worstCaseDistF 1 r 1 q ∈ alphaRegularDistSet 1 1 {q}` and `r` is an optimal reserve. -/
@@ -188,11 +217,11 @@ theorem eq_subset_literal_refutes_thm_LB_1D :
       (mul_le_mul_of_nonneg_left hexp_ge (by norm_num)) (by positivity))
   exact ⟨hwc_le, hwc_ge, hwc_le.trans_lt (lt_of_lt_of_le (by norm_num) hwc_ge)⟩
 
-/-! ### Appendix B.1 (l. 1563): `lem:opt_feas` boundary at $r^* = w$ -/
+/-! ### Appendix C (`Main_MS_paper_R1.tex:2688--2689`): `lem:opt_feas` boundary at $r^* = w$ -/
 
 /-- For `α = 1`, `w = 1`, `q = 1 / 2`, the pair `(1, 1)` satisfies every literal inequality of
-$\mathcal{B}_l$ in `lem:opt_feas` (l. 1563), yet `(1, 1) ∉ feasibleReservePairSet 1 1 (1 / 2)`.
--/
+$\mathcal{B}_l$ in `v1` `lem:opt_feas` (separated at $r^* = w$ in
+`Main_MS_paper_R1.tex:2688--2689`), yet `(1, 1) ∉ feasibleReservePairSet 1 1 (1 / 2)`. -/
 theorem lem_opt_feas_literal_counterexample :
     ((1 : ℝ) ∈ Set.Icc (0 : ℝ) 1 ∧ (1 : ℝ) ∈ Set.Icc (0 : ℝ) 1 ∧
       condSurvivalH 1 1 0 1 1 (1 / 2) ≤ 1 ∧ gammaAlpha 1 (1 / 1) ≤ 1 ∧
@@ -207,11 +236,12 @@ theorem lem_opt_feas_literal_counterexample :
     have hq : survival μ 1 = 1 / 2 := hμ.1.2.2.2
     linarith
 
-/-! ### Appendix C (l. 1768--1771, l. 1818--1824): deterministic errata -/
+/-! ### Appendix D (`Main_MS_paper_R1.tex:2907--2967`): `v1` deterministic errata -/
 
-/-- In `thm:deterministic_perf_pb` (l. 1768--1771), plugging the literal formula for $\mu_{1,q}(p)$
-from l. 1770 (`muOneQ q p`) into $(q / e) \mu e^{\mu}$ yields at most $q = 1 / 4$ across the
-entire interval, strictly below `maximinRatio detMechSet (alphaRegularDistSet 1 1 {1 / 4})`. -/
+/-- In `v1` `thm:deterministic_perf_pb` (commented out in `Main_MS_paper_R1.tex:2930--2932`),
+plugging the formula for $\mu_{1,q}(p)$ (`muOneQ q p`) into $(q / e) \mu e^{\mu}$ yields at most
+$q = 1 / 4$ across the entire interval, strictly below
+`maximinRatio detMechSet (alphaRegularDistSet 1 1 {1 / 4})`. -/
 theorem thm_deterministic_perf_pb_literal_muQ_false :
     let q : ℝ := 1 / 4
     (∀ p ∈ Set.Icc (1 / (1 + Real.log q⁻¹)) 1,
@@ -264,8 +294,9 @@ theorem thm_deterministic_perf_pb_literal_muQ_false :
       rw [this]; norm_num
     linarith
 
-/-- In `ratio_regular_properties` item 2 (l. 1818), even after correcting `[1, q]` to `[q, 1]`,
-`∀ p ∈ [q, 1], regRatio3 p q ≤ regRatio2 p q` holds at `q = 2 / 5` despite `q < 1 / 2`. -/
+/-- In `v1` `ratio_regular_properties` item 2 (replaced at `Main_MS_paper_R1.tex:2950--2967`),
+even after correcting `[1, q]` to `[q, 1]`, `∀ p ∈ [q, 1], regRatio3 p q ≤ regRatio2 p q` holds
+at `q = 2 / 5` despite `q < 1 / 2`. -/
 theorem ratio_regular_properties_literal_item2_false :
     (∀ p ∈ Set.Icc (2 / 5 : ℝ) 1, regRatio3 p (2 / 5) ≤ regRatio2 p (2 / 5)) ∧
       ¬ ((1 / 2 : ℝ) ≤ 2 / 5) := by
@@ -275,8 +306,9 @@ theorem ratio_regular_properties_literal_item2_false :
   rw [div_le_iff₀ hden]
   nlinarith [hp.1, hp.2]
 
-/-- In `ratio_regular_properties` item 5 (l. 1824), at `q = 9 / 25` and `p = 1 / 2`, we have
-`p ≤ 1 - (1 - 2 * q)^2 / (1 - q)` and `1 / 4 ≤ q`, yet `regRatio2 p q < regRatio1 p q`. -/
+/-- In `v1` `ratio_regular_properties` item 5 (replaced at `Main_MS_paper_R1.tex:2950--2967`),
+at `q = 9 / 25` and `p = 1 / 2`, we have `p ≤ 1 - (1 - 2 * q)^2 / (1 - q)` and `1 / 4 ≤ q`, yet
+`regRatio2 p q < regRatio1 p q`. -/
 theorem ratio_regular_properties_literal_item5_false :
     let q : ℝ := 9 / 25
     let p : ℝ := 1 / 2
@@ -295,10 +327,11 @@ theorem ratio_regular_properties_literal_item5_false :
   rw [hsq]
   dsimp [p, q]; nlinarith
 
-/-! ### Section 5.1 & Appendix D (l. 2212, l. 945--949, l. 2449): truncation & grid reduction -/
+/-! ### Section 5.1 & Appendices E–F (`Main_MS_paper_R1.tex:1795--1801, 3508, 4283--4289`) -/
 
-/-- Literal `lem:bsupport` (l. 2212) with squared denominator fails at `α = 0, w = 1, q = 1 / 2,
-b = 2, r = 10, Ψ = Measure.dirac 10`: truncation yields `11 / 15 < 7 / 9`. -/
+/-- `v1` `lem:bsupport` (fixed in `Main_MS_paper_R1.tex:3508`) with squared denominator fails at
+`α = 0, w = 1, q = 1 / 2, b = 2, r = 10, Ψ = Measure.dirac 10`: truncation yields `11 / 15 < 7 / 9`.
+-/
 theorem lem_bsupport_literal_false :
     let w : ℝ := 1
     let q : ℝ := 1 / 2
@@ -395,9 +428,10 @@ theorem lem_bsupport_unscaled_false :
     by rw [rUpper_zero]; exact le_top, ?_⟩
   rw [hcrT, hcrΨ]; norm_num [q, b]
 
-/-- Missing lower anchor `a₁ ≤ rLower α w q` in `thm:mechanismreduction` (l. 945--949): at
-`α = 0, w = 1, q = 1 / 10`, `Ψ = Measure.dirac (2 / 5)`, and a 500-point grid on `[9 / 10, 20]`,
-every mechanism in `mechSetOn a` scores at most `9 / 41` while the literal RHS exceeds `0.30`. -/
+/-- Missing lower anchor `a₁ ≤ rLower α w q` in `thm:mechanismreduction`
+(`Main_MS_paper_R1.tex:1795--1801`): at `α = 0, w = 1, q = 1 / 10`, `Ψ = Measure.dirac (2 / 5)`, and
+a 500-point grid on `[9 / 10, 20]`, every mechanism in `mechSetOn a` scores at most `9 / 41` while
+the literal RHS exceeds `0.30`. -/
 theorem thm_mechanismreduction_literal_a0_false :
     let q : ℝ := 1 / 10
     let Ψ : Measure ℝ := Measure.dirac (2 / 5)
@@ -665,10 +699,9 @@ private lemma mechSetOn_grid_ub {qh : ℝ} (hqh : (3 / 4 : ℝ) ≤ qh) (_hqh1 :
     _ = 750 := by rw [hp1, one_mul]
   rw [div_le_iff₀ (by norm_num)]; linarith
 
-/-- Missing `a_N / w` scaling in `thm:mechanismreduction` (l. 945--949): at `α = 0, w = 1000,
-q = 3 / 4`, even with `a₁ = rLower 0 1000 (3 / 4) = 750` and `a_N = 1000 = w`, every mechanism
-on the grid `[750, 1000]` scores at most `1003 / 4000`, strictly below the literal RHS `> 0.29`.
--/
+/-- Missing `a_N / w` scaling in `thm:mechanismreduction` (`Main_MS_paper_R1.tex:1795--1801`): at
+`α = 0, w = 1000, q = 3 / 4`, even with `a₁ = rLower 0 1000 (3 / 4) = 750` and `a_N = 1000 = w`,
+every mechanism on `[750, 1000]` scores at most `1003 / 4000`, below the literal RHS `> 0.29`. -/
 theorem thm_mechanismreduction_literal_unscaled_false :
     let q : ℝ := 3 / 4
     let Ψ : Measure ℝ := discreteMech ![1000, 2000, 6000] ![1 / 2, 1 / 4, 1 / 4]
@@ -694,8 +727,8 @@ theorem thm_mechanismreduction_literal_unscaled_false :
   rw [Set.Icc_self] at hΨ'_ub
   rw [ha0, halast]; dsimp [q] at hΨ_lb hΨ'_ub ⊢; linarith
 
-/-- Missing `a_N / w` scaling in `thm:mechanismreduction_uncertainty_1` (l. 2449): same
-counterexample for `I = Set.Icc (3 / 4) (4 / 5)`. -/
+/-- Missing `a_N / w` scaling in `v1` `thm:mechanismreduction_uncertainty_1` (fixed in
+`Main_MS_paper_R1.tex:4286`): same counterexample for `I = Set.Icc (3 / 4) (4 / 5)`. -/
 theorem thm_mechanismreduction_uncertainty_unscaled_false :
     let ql : ℝ := 3 / 4
     let qh : ℝ := 4 / 5
@@ -722,7 +755,7 @@ theorem thm_mechanismreduction_uncertainty_unscaled_false :
   have hΨ'_ub := mechSetOn_grid_ub (qh := 4 / 5) (by norm_num) (by norm_num) ha0 halast ha_mono hΨ'
   rw [hrl, halast]; dsimp [ql, qh] at hΨ_lb hΨ'_ub ⊢; linarith
 
-/-! ### Sections 5.1 & 6 (l. 960--972, l. 1158--1171): `eq:small-LP` and `thm:LB_LP` (i) -/
+/-! ### Sections 5.1 & 6 (`Main_MS_paper_R1.tex:1811--1824, 2055--2070`): `eq:small-LP` -/
 
 /-- Exact Yao upper bound `maximinRatio mechSet (alphaRegularDistSet 0 1 {3 / 4}) ≤ 503 / 800`
 from the two-point mixture `worstCaseDistF 0 (3 / 4) 1 (3 / 4)` and
@@ -796,10 +829,10 @@ private lemma maximinRatio_regular_Icc_threeQuarters_le :
   exact (maximinRatio_antitone_right nonempty_mechSet subset_rfl hne
     (fun _ h ↦ alphaRegularDistSet_valid h) hsub).trans maximinRatio_regular_threeQuarters_le
 
-/-- Literal `eq:small-LP` (`l. 960--964`, `thm:LB_LP` (i)) and `eq:small-LP-2` (`l. 1158--1162`,
-`thm:LB_LP_robust` (i)) on the 5-point grid `[3/4, 17/20, 19/20, 1, 1001/1000]` (`N = 2`,
-`a 2 < 1`, `a 3 = 1`) admit feasible nonnegative unit-sum weights `p = ![0, 0, 1, 0, 0]` achieving
-`c = 9 / 11 > 503 / 800`, strictly exceeding `maximinRatio`. -/
+/-- Literal `eq:small-LP` (`Main_MS_paper_R1.tex:1811--1824`, `thm:LB_LP` (i)) and `eq:small-LP-2`
+(`Main_MS_paper_R1.tex:2055--2070`, `thm:LB_LP_robust` (i)) on `[3/4, 17/20, 19/20, 1, 1001/1000]`
+(`N = 2`, `a 2 < 1`, `a 3 = 1`) admit feasible nonnegative unit-sum weights `p = ![0, 0, 1, 0, 0]`
+achieving `c = 9 / 11 > 503 / 800`, strictly exceeding `maximinRatio`. -/
 theorem eq_small_LP_literal_exceeds_maximinRatio :
     let a : Fin 5 → ℝ := ![3 / 4, 17 / 20, 19 / 20, 1, 1001 / 1000]
     let p : Fin 5 → ℝ := ![0, 0, 1, 0, 0]
@@ -993,11 +1026,11 @@ theorem lpLowerVal_exceeds_maximinRatio :
     (maximinRatio_regular_threeQuarters_le.trans_lt (by norm_num)).trans_le hlp34,
     (maximinRatio_regular_Icc_threeQuarters_le.trans_lt (by norm_num)).trans_le hlp45⟩
 
-/-! ### Appendix E (l. 3037--3038) and Appendix F (l. 3232): asymptotic constant and LP bracket -/
+/-! ### Appendix E (`Main_MS_paper_R1.tex:4100--4101`) & Appendix F.3 (`l. 4857`): `v1` errata -/
 
-/-- In Appendix E (l. 3037--3038, Step 1 of `lem:qonebounds`), the erroneous `9 / 4` square
-replacement gives the intermediate lower bound `(9 / 6) / log(1 / (1 - q))`, which exceeds `1`
-(and hence exceeds `maximinRatio`) at `q = 3 / 4`. -/
+/-- In `v1` Appendix E (fixed to `9 / 32` in `Main_MS_paper_R1.tex:4100--4101`, Step 1 of
+`lem:qonebounds`), the `9 / 4` square replacement gives the lower bound
+`(9 / 6) / log(1 / (1 - q))`, which exceeds `1` (and `maximinRatio`) at `q = 3 / 4`. -/
 theorem lem_qonebounds_proof_constant_false :
     maximinRatio mechSet (alphaRegularDistSet 0 1 {3 / 4}) ≤ 1 ∧
       (1 : ℝ) < (9 / 6 : ℝ) / Real.log (1 / (1 - (3 / 4 : ℝ))) := by
@@ -1016,10 +1049,10 @@ theorem lem_qonebounds_proof_constant_false :
     nlinarith [Real.exp_pos (3 / 2)]
   rw [h4, lt_div_iff₀ hlog4_pos]; linarith
 
-/-- In Appendix F (`apx:upb_params`, l. 3232), the misplaced closing bracket before `p_{2N+1}`
-multiplies the entire tail sum by `p_{2N+1}`, collapsing the literal RHS to `0` whenever
-`p_{2N+1} = 0` (making the literal constraint infeasible for `c > 0` on mechanisms supported in
-`[0, a_{2N+1}]`). -/
+/-- In `v1` Appendix F (`apx:upb_params`, fixed in `Main_MS_paper_R1.tex:4857`), the misplaced
+closing bracket before `p_{2N+1}` multiplies the entire tail sum by `p_{2N+1}`, collapsing the
+literal RHS to `0` whenever `p_{2N+1} = 0` (making the literal constraint infeasible for `c > 0`
+on mechanisms supported in `[0, a_{2N+1}]`). -/
 theorem apx_upb_params_literal_tail_zero {N : ℕ} (α w qh : ℝ) (a p : Fin (2 * N + 2) → ℝ)
     (hp_last : p (Fin.last (2 * N + 1)) = 0) :
     let il : Fin (2 * N + 2) := Fin.last (2 * N + 1)

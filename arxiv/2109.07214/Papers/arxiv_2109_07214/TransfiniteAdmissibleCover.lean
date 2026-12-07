@@ -29,7 +29,7 @@ infinite with nowhere-dense projections of both $P$ and $K$.
 
 ## Source correspondence
 
-- Specification file: `main.tex` (`arXiv:2109.07214v1`), Section 4
+- Specification file: `main.tex` (`arXiv:2109.07214v2`), Section 4
   (Proof of Theorem 4.1, case $\lambda = \tau > \aleph_0$, lines 431–438).
 
 ## Formalization Notes

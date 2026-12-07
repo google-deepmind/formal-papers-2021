@@ -1,5 +1,7 @@
 # Parametric Kinds of Generalized Apostol--Bernoulli Polynomials
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Parametric kinds of generalized Apostol--Bernoulli polynomials and their
 properties** (`arXiv:2110.09411v2`, 2023-02-16; v1 submitted 2021-10-11), proved under standard
 Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). All declarations live inside

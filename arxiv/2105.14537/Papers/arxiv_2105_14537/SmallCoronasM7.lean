@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -15,8 +15,8 @@ public import Papers.arxiv_2105_14537.SmallCoronasBase
 /-!
 # Classification of $h^1(c) = 1$ Coronas at Degree $m = 7$
 
-Formalization of the $h^1(c) = 1$ characterization on Figure 5 (`fib.tex:2630–2701`,
-``) in Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v1`), proved
+Formalization of the $h^1(c) = 1$ characterization on Figure 5 (`fib.tex:2630–2701`)
+in Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v2`), proved
 under standard Lean axioms.
 
 ## Main declarations
@@ -120,7 +120,7 @@ private lemma hchk_3 : (((enumByDeg 7).drop 19).all h1Pred) = true := by decide
 
 /-- At degree $m = 7$, $h^1(c) = 1$ holds precisely for the four coronas with DNA
 `((-1), (0, -1, 0))`, `((-1), (0, 1, 0))`, `((1), (0, -1, 0))`, and `((1), (0, 1, 0))`, and all
-other $22$ coronas in $\mathcal{K}_7$ have $h^1(c) = 0$ (``, `fib.tex:2630–2701`). -/
+other $22$ coronas in $\mathcal{K}_7$ have $h^1(c) = 0$ (Figure 5, `fib.tex:2630–2701`). -/
 theorem hOne_eq_one_m7_iff (c : CoronaDeg 7) :
     (c.1.1.hOne = 1 ↔
       dnaToCode c.1.dnaList ∈

@@ -42,17 +42,16 @@ admissible response-curve witnesses.
 ## Source correspondence
 
 Corresponds to `main_arxiv.tex` (`arXiv:2112.09622v1`, 2021-12-17):
-- Section 5 (lines 505--511): indicator-constraint Big-M
-  reformulation (`indicatorBigM`, `indicator_one_le_iff_bigM`, `indicator_zero_le_iff_bigM`).
-- Section 5.1 (,
-  lines 512--531): `BasicRegulatorPoint` and `IsBasicRegulatorFeasible`.
-- Section 5.2 (,
-  lines 532--573): `IsPerfectlyAdjusted` and `regulatorStateCharacterization_of_not_checkValve`.
+- Section 5 (lines 505--511): indicator-constraint Big-M reformulation (`indicatorBigM`,
+  `indicator_one_le_iff_bigM`, `indicator_zero_le_iff_bigM`).
+- Section 5.1 (Equations `(14a)`–`(14e)`, lines 512--531): `BasicRegulatorPoint` and
+  `IsBasicRegulatorFeasible`.
+- Section 5.2 (Assumption 5.1, Theorem 5.3, lines 532--573): `IsPerfectlyAdjusted` and
+  `regulatorStateCharacterization_of_not_checkValve`.
 
 ## Formalization Notes
 
-- In `main_arxiv.tex` line 551, Theorem
-  `\ref{thm:regulatorStateCharacterization}` writes *"not closed due to its check valve, i.e.,
+- In `main_arxiv.tex` line 551, Theorem 5.3 writes *"not closed due to its check valve, i.e.,
   `p_ℓ < p_r`"*, reversing the inequality from Section 3.3 (`p_ℓ ≥ p_r`, line 421). Under
   `p_ℓ < p_r`, the check valve closes the regulator (`q = 0`) independently of target values and
   all three conclusions fail simultaneously (`regulatorStateCharacterization_lt_counterexample`).
@@ -168,7 +167,7 @@ lemma isBasicRegulatorFeasible_iff (v : BasicRegulatorPoint) :
       Optimization.IsBinary v.mCv ∧ v.mAc + v.mOp + v.mCl + v.mCv = 1 ∧
       (v.mOp + v.mCv = 1 → v.state.pLeft ≤ v.state.pRight) ∧
       (v.mAc + v.mOp = 1 → v.state.pLeft ≥ v.state.pRight) ∧
-      (v.mCl + v.mCv = 1 → v.state.flow ≤ 0) ∧ 0 ≤ v.state.flow := Iff.rfl
+      (v.mCl + v.mCv = 1 → v.state.flow ≤ 0) ∧ 0 ≤ v.state.flow := by rfl
 
 /-- Any feasible basic regulator assignment has a physical operation point. -/
 theorem IsBasicRegulatorFeasible.isPhysical {v : BasicRegulatorPoint}

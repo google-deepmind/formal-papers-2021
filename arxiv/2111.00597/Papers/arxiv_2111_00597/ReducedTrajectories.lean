@@ -21,8 +21,8 @@ import Mathlib.Analysis.InnerProductSpace.Continuous
 Constructs the $L^2$-orthogonal initial projection and the Galerkin-projected state and backward
 adjoint trajectories on a complete (in particular, finite-dimensional) subspace `Y_N ≤ Y` from
 Section 2.1 of Saskia Dietze and Martin A. Grepl, *"Reduced Order Model Predictive Control for
-Parametrized Parabolic Partial Differential Equations"* (`arXiv:2111.00597`, `2021-10-31`, compiled
-source `rb_mpc_arxiv.tex`).
+Parametrized Parabolic Partial Differential Equations"* (`arXiv:2111.00597v2`, updated
+`2022-10-25`, compiled source `rb_mpc_arxiv.tex`).
 
 ## Main declarations
 
@@ -45,7 +45,7 @@ source `rb_mpc_arxiv.tex`).
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -116,7 +116,7 @@ def reducedInitProj (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
 theorem reducedInitProj_def (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
     (hm : IsCoercive (S.massBilin.bilinearComp Y_N.subtypeL Y_N.subtypeL)) (y₀ : Y) :
     S.reducedInitProj Y_N hm y₀ =
-      (hm.solutionOfFunctional ((S.embed.gelfandDual (S.embed y₀)).comp Y_N.subtypeL) : Y) := rfl
+      (hm.solutionOfFunctional ((S.embed.gelfandDual (S.embed y₀)).comp Y_N.subtypeL) : Y) := by rfl
 
 theorem reducedInitProj_mem (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
     (hm : IsCoercive (S.massBilin.bilinearComp Y_N.subtypeL Y_N.subtypeL)) (y₀ : Y) :
@@ -146,7 +146,7 @@ theorem reducedStateStep_def (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
     (y_prev : Y) (u_k : EuclideanSpace ℝ (Fin m)) :
     S.reducedStateStep Y_N y_prev u_k =
       (S.isCoercive_stepForm.galerkinSolution Y_N
-        (S.embed.gelfandDual (S.embed y_prev) + S.τ • S.controlDual u_k) : Y) := rfl
+        (S.embed.gelfandDual (S.embed y_prev) + S.τ • S.controlDual u_k) : Y) := by rfl
 
 theorem reducedStateStep_mem (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
     (y_prev : Y) (u_k : EuclideanSpace ℝ (Fin m)) :
@@ -181,28 +181,28 @@ theorem eq_reducedStateStep (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
 /-- Galerkin RB state trajectory solving `IsReducedStateSolution` starting from `y_N₀`. -/
 def reducedStateTrajectory (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
     (y_N₀ : Y) (u_N : Fin K → EuclideanSpace ℝ (Fin m)) (k : Fin (K + 1)) : Y :=
-  Dynamics.stateRollout (fun _ y v ↦ S.reducedStateStep Y_N y v) y_N₀
+  PaperLib.Dynamics.stateRollout (fun _ y v ↦ S.reducedStateStep Y_N y v) y_N₀
     (fun i ↦ if hi : i < K then u_N ⟨i, hi⟩ else 0) k.val
 
 theorem reducedStateTrajectory_def (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
     (y_N₀ : Y) (u_N : Fin K → EuclideanSpace ℝ (Fin m)) :
     S.reducedStateTrajectory Y_N y_N₀ u_N =
       fun k : Fin (K + 1) ↦
-        Dynamics.stateRollout (fun _ y v ↦ S.reducedStateStep Y_N y v) y_N₀
-          (fun i ↦ if hi : i < K then u_N ⟨i, hi⟩ else 0) k.val := rfl
+        PaperLib.Dynamics.stateRollout (fun _ y v ↦ S.reducedStateStep Y_N y v) y_N₀
+          (fun i ↦ if hi : i < K then u_N ⟨i, hi⟩ else 0) k.val := by rfl
 
 @[simp, grind =]
 theorem reducedStateTrajectory_zero (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
     (y_N₀ : Y) (u_N : Fin K → EuclideanSpace ℝ (Fin m)) :
-    S.reducedStateTrajectory Y_N y_N₀ u_N 0 = y_N₀ := rfl
+    S.reducedStateTrajectory Y_N y_N₀ u_N 0 = y_N₀ := by rfl
 
 @[simp, grind =]
 theorem reducedStateTrajectory_succ (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
     (y_N₀ : Y) (u_N : Fin K → EuclideanSpace ℝ (Fin m)) (k : Fin K) :
     S.reducedStateTrajectory Y_N y_N₀ u_N k.succ =
       S.reducedStateStep Y_N (S.reducedStateTrajectory Y_N y_N₀ u_N k.castSucc) (u_N k) := by
-  simp only [reducedStateTrajectory_def, Fin.val_succ, Dynamics.stateRollout_succ, k.isLt,
-    ↓reduceDIte, Fin.eta, Fin.val_castSucc]
+  simp only [reducedStateTrajectory_def, Fin.val_succ, PaperLib.Dynamics.stateRollout_succ,
+    k.isLt, ↓reduceDIte, Fin.eta, Fin.val_castSucc]
 
 theorem reducedStateTrajectory_mem (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
     {y_N₀ : Y} (hy₀ : y_N₀ ∈ Y_N) (u_N : Fin K → EuclideanSpace ℝ (Fin m)) (k : Fin (K + 1)) :
@@ -311,7 +311,7 @@ def reducedAdjointStep (Y_N : Submodule ℝ Y) [CompleteSpace Y_N] (rhs : Strong
 theorem reducedAdjointStep_def (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
     (rhs : StrongDual ℝ Y) :
     S.reducedAdjointStep Y_N rhs =
-      (S.isCoercive_stepForm.flip.galerkinSolution Y_N rhs : Y) := rfl
+      (S.isCoercive_stepForm.flip.galerkinSolution Y_N rhs : Y) := by rfl
 
 theorem reducedAdjointStep_mem (Y_N : Submodule ℝ Y) [CompleteSpace Y_N] (rhs : StrongDual ℝ Y) :
     S.reducedAdjointStep Y_N rhs ∈ Y_N :=
@@ -352,7 +352,7 @@ theorem reducedAdjointDesc_zero (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
     (hK : 0 < K) (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) :
     S.reducedAdjointDesc Y_N hK y_d y_N 0 =
       S.reducedAdjointStep Y_N
-        ((S.τ * S.σ₁ + S.σ₂) • S.obsDual (y_d (lastStep hK) - y_N (Fin.last K))) := rfl
+        ((S.τ * S.σ₁ + S.σ₂) • S.obsDual (y_d (lastStep hK) - y_N (Fin.last K))) := by rfl
 
 theorem reducedAdjointDesc_succ (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
     (hK : 0 < K) (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (d : ℕ) :
@@ -362,7 +362,7 @@ theorem reducedAdjointDesc_succ (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
         S.reducedAdjointStep Y_N
           (S.embed.gelfandDual (S.embed (S.reducedAdjointDesc Y_N hK y_d y_N d)) +
             (S.τ * S.σ₁) • S.obsDual (y_d k - y_N k.succ))
-      else 0 := rfl
+      else 0 := by rfl
 
 /-- Galerkin RB adjoint trajectory solving `IsReducedAdjointSolution`. -/
 def reducedAdjointTrajectory (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
@@ -372,7 +372,7 @@ def reducedAdjointTrajectory (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
 theorem reducedAdjointTrajectory_def (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
     (hK : 0 < K) (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (k : Fin K) :
     S.reducedAdjointTrajectory Y_N hK y_d y_N k =
-      S.reducedAdjointDesc Y_N hK y_d y_N (K - 1 - k.val) := rfl
+      S.reducedAdjointDesc Y_N hK y_d y_N (K - 1 - k.val) := by rfl
 
 theorem reducedAdjointTrajectory_mem (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
     (hK : 0 < K) (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (k : Fin K) :

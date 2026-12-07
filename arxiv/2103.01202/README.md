@@ -1,5 +1,7 @@
 # On the Descriptive Complexity of Homogeneous Continua (`arXiv:2103.01202v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Paweł Krupski, *On the descriptive complexity of homogeneous continua* (`Topology and its Applications` 304 (2021) 107794, `arXiv:2103.01202v1`), from compiled `main.tex` (with metadata in `arxiv_metadata.json` and `NOTICE`).
 
 ## Source & Attribution

@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2105.03532"
     source_category: "arxiv"
     arxiv: "2105.03532"
+    arxiv_version: "v1"
     submitted_date: "2021-05-07"
     doi: "10.1007/s11590-022-01852-2"
     venue: "Optimization Letters 16:2221-2240 (2022)"

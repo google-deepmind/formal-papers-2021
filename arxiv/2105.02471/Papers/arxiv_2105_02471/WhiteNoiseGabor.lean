@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Subhroshekhar Ghosh, Meixia Lin, Dongfang
    Sun, "Signal Analysis via the Stochastic Geometry of Spectrogram Level Sets",
-   arXiv:2105.02471 (v1), https://arxiv.org/abs/2105.02471, DOI:
+   arXiv:2105.02471 (v2), https://arxiv.org/abs/2105.02471, DOI:
    https://doi.org/10.1109/TSP.2022.3153596. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties under
    Section 4(b) of CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/legalcode).
@@ -26,7 +26,7 @@ import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Parseval
 # Tempered Distributions, Distributional STFT, and Hermite Series Expansion
 
 This module formalizes the functional-analytic foundations of Section 2.2 (``) of
-Ghosh, Lin, and Sun (`arXiv:2105.02471v1`):
+Ghosh, Lin, and Sun (`arXiv:2105.02471v2`):
 
 1. **Schwartz Space, Tempered Distributions, and Distributional STFT (`SchwartzSpace`,
    `RealSchwartzSpace`, `TemperedDistributionSpace`, `schwartzTimeFreqShift`, `distStft`)**:

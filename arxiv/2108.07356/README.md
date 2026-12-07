@@ -1,5 +1,7 @@
 # Stochastic Optimization under Distributional Drift (`arXiv:2108.07356`)
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization of Joshua Cutler, Dmitriy Drusvyatskiy, and Zaid Harchaoui, *"Stochastic Optimization under Distributional Drift"*. All definitions, assumptions, algorithms, intermediate lemmas, propositions, corollaries, theorems, worked examples, and Section 7 problem formulations are formalized and verified under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) inside `namespace Papers.arxiv_2108_07356`.
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 (`v4.36.0`, `module` system) formalization of Joshua Cutler, Dmitriy Drus
 - **Title**: *Stochastic Optimization under Distributional Drift*
 - **Author(s)**: Joshua Cutler, Dmitriy Drusvyatskiy, Zaid Harchaoui
 - **Copyright**: Copyright © 2021 Joshua Cutler, Dmitriy Drusvyatskiy, Zaid Harchaoui (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.07356 (`arXiv:2108.07356`); Journal of Machine Learning Research, 24(147):1-56, 2023
+- **Source**: https://arxiv.org/abs/2108.07356 (`arXiv:2108.07356v4`); Journal of Machine Learning Research, 24(147):1-56, 2023
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

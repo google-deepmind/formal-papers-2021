@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2107.09342v2`
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Joydeep Majhi and Subir Ghosh, *Uncertainty Relations for the Relativistic
 Jackiw-Nair Anyon: A First Principles Derivation* (`v1` manuscript title: *Anyons Live in
 Non-Commutative Space: A First Principles Demonstration*,
@@ -25,7 +27,7 @@ these claims together with the **repaired** uncertainty theorems (a uniform posi
 $\Delta x^2 = \Delta y^2 \ge \frac{\lambda}{4 m^2} > 0$ for $\lambda > 0$, a state-dependent
 Berry-curvature bound for all smooth envelopes, and global unrestricted $\inf_{v \neq 0} \Delta x^2
 \Delta y^2 = 0$), omitting only broken downstream claims asserting a positive minimum for the
-un-repaired operator. See `## Refuted Key Results` and `## Formalization Notes` below.
+un-repaired operator. See `## Formalization Notes` below.
 
 ## Source & Attribution
 
@@ -36,15 +38,6 @@ un-repaired operator. See `## Refuted Key Results` and `## Formalization Notes` 
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors is implied.
-
-## Refuted Key Results
-
-- Eq. (28) (`EPL_clean.tex:264-271`, Fig. 2): `Papers.arxiv_2107_09342.not_exists_pos_lower_bound_paperNcRayleighD0` ([`Papers/arxiv_2107_09342/AnyonNoncommutative.lean`](Papers/arxiv_2107_09342/AnyonNoncommutative.lean); also `Papers.arxiv_2107_09342.not_bddBelow_paperNcRayleighD0`) refutes the printed Eq. (28) claim in `arXiv:2107.09342v2` that the $d \to 0$ radial equation admits a positive lowest eigenvalue $\Theta_{xy(0)} \approx 0.002$ yielding $\Delta x^2 \Delta y^2 = \hbar^2 \bar{\Theta}_{xy}^2 > 0$, proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with standing-hypothesis non-vacuity witnessed by `Papers.arxiv_2107_09342.standing_hypotheses_nonempty` ([`Papers/arxiv_2107_09342/AnyonNoncommutativeBounds.lean`](Papers/arxiv_2107_09342/AnyonNoncommutativeBounds.lean)).
-- Eq. (26) (`EPL_clean.tex:249-259`, with potential Eq. (27)): `Papers.arxiv_2107_09342.not_bddBelow_paperNcRayleigh` ([`Papers/arxiv_2107_09342/AnyonNoncommutative.lean`](Papers/arxiv_2107_09342/AnyonNoncommutative.lean); also `Papers.arxiv_2107_09342.exists_smooth_radial_paperNcRayleigh_lt`) refutes the finite-$d$ radial variational Eq. (26) because omitting $-\frac{1}{2(1+d^2 q^2)q^2}$ leaves `paperNcRayleigh d lam` unbounded below (`¬ BddBelow`) for every $d \ge 0$ and $\lambda \in \mathbb{R}$, proved under standard Lean axioms.
-- Spatial angular-minimization prose claim (`EPL_clean.tex:246`): `Papers.arxiv_2107_09342.exists_angular_mode_nc_prod_lt` ([`Papers/arxiv_2107_09342/AnyonHeisenbergURAngular.lean`](Papers/arxiv_2107_09342/AnyonHeisenbergURAngular.lean)) refutes the unnumbered prose assertion (`EPL_clean.tex:246`, motivating Eq. (26)) that angular contributions can only increase $\bar{\Theta}_{xy}$, constructing a smooth compactly supported $k = -1$ angular mode strictly lowering $\Delta x^2 \Delta y^2$ below the radial mode at identical norm and momentum dispersion for all $\lambda \ge 0$ and $m > 0$, proved under standard Lean axioms.
-- Phase-space angular-minimization prose claim (`EPL_clean.tex:302`): `Papers.arxiv_2107_09342.exists_angular_mode_hur_lt` ([`Papers/arxiv_2107_09342/AnyonHeisenbergURAngular.lean`](Papers/arxiv_2107_09342/AnyonHeisenbergURAngular.lean)) refutes the unnumbered prose assertion (`EPL_clean.tex:302`, motivating Eqs. (32)–(33)) that angular contributions can only increase $\bar{\Theta}_{xp}$, constructing a smooth compactly supported $k = -1$ angular mode strictly lowering $\Delta r^2$ and $\gamma(v)$ (`anyonHURProduct`) below the radial mode at identical norm and momentum dispersion for all $\lambda \ge 0$ and $m > 0$, proved under standard Lean axioms.
-
-Downstream results not formalized (depend on refuted Eq. (28), `EPL_clean.tex:265`): existence of a positive ground-state eigenvalue $\Theta_{xy(0)} \approx 0.002$ for Eq. (28) (`EPL_clean.tex:264-271`, Fig. 2) and the universal state-independent coordinate uncertainty bound $\Delta x^2 \Delta y^2 = \hbar^2 \bar{\Theta}_{xy}^2 > 0$ (`EPL_clean.tex:31, 38, 248, 271, 439`, together with substituting a universal positive $\Theta_{xy(0)}$ into the heuristic virial expansion Eq. (39), `EPL_clean.tex:386`).
 
 ## Formalization Notes
 
@@ -59,12 +52,27 @@ Downstream results not formalized (depend on refuted Eq. (28), `EPL_clean.tex:26
    logarithmic scaling $v_{K,\varepsilon}(q) = \psi(\log(q/\varepsilon)/K)$ drives the Rayleigh
    quotient to $-\infty$ (`Papers.arxiv_2107_09342.not_exists_pos_lower_bound_paperNcRayleighD0`,
    `Papers.arxiv_2107_09342.not_bddBelow_paperNcRayleighD0`,
-   `Papers.arxiv_2107_09342.not_bddBelow_paperNcRayleigh`,
+   [`Papers/arxiv_2107_09342/AnyonNoncommutative.lean`](Papers/arxiv_2107_09342/AnyonNoncommutative.lean)),
+   negating the printed Eq. (28) (`EPL_clean.tex:264-271`, Fig. 2) claim that the $d \to 0$ radial
+   equation admits a positive lowest eigenvalue $\Theta_{xy(0)} \approx 0.002$ yielding
+   $\Delta x^2 \Delta y^2 = \hbar^2 \bar{\Theta}_{xy}^2 > 0$. Likewise, omitting
+   $-\frac{1}{2(1+d^2 q^2)q^2}$ leaves `paperNcRayleigh d lam` unbounded below (`¬ BddBelow`) for
+   every $d \ge 0$ and $\lambda \in \mathbb{R}$, negating the finite-$d$ radial variational Eq. (26)
+   (`EPL_clean.tex:249-259`, with potential Eq. (27))
+   (`Papers.arxiv_2107_09342.not_bddBelow_paperNcRayleigh`,
    `Papers.arxiv_2107_09342.exists_smooth_radial_paperNcRayleigh_lt`,
    `Papers.arxiv_2107_09342.paperNcRayleighD0_eq_operator_expectation`,
-   `Papers.arxiv_2107_09342.paperNcRayleigh_eq_operator_expectation`). Standing-hypothesis non-vacuity is
-   verified by `Papers.arxiv_2107_09342.standing_hypotheses_nonempty`. Using the exact covariant
-   dispersion integrals, we prove the repaired bounds: radial states satisfy
+   `Papers.arxiv_2107_09342.paperNcRayleigh_eq_operator_expectation`), proved under standard Lean
+   axioms (`propext`, `Classical.choice`, `Quot.sound`). Standing-hypothesis non-vacuity is
+   verified by `Papers.arxiv_2107_09342.standing_hypotheses_nonempty`
+   ([`Papers/arxiv_2107_09342/AnyonNoncommutativeBounds.lean`](Papers/arxiv_2107_09342/AnyonNoncommutativeBounds.lean)).
+   Downstream results depending on Eq. (28) (`EPL_clean.tex:265`) were not formalized: existence of
+   a positive ground-state eigenvalue $\Theta_{xy(0)} \approx 0.002$ for Eq. (28)
+   (`EPL_clean.tex:264-271`, Fig. 2) and the universal state-independent coordinate uncertainty
+   bound $\Delta x^2 \Delta y^2 = \hbar^2 \bar{\Theta}_{xy}^2 > 0$
+   (`EPL_clean.tex:31, 38, 248, 271, 439`, together with substituting a universal positive
+   $\Theta_{xy(0)}$ into the heuristic virial expansion Eq. (39), `EPL_clean.tex:386`). Using the
+   exact covariant dispersion integrals, we prove the repaired bounds: radial states satisfy
    $\Delta x^2 = \Delta y^2 \ge \frac{\lambda}{4 m^2} > 0$ for $\lambda > 0$ (sharpened to
    $\frac{\lambda(1 + 2\lambda)}{4 m^2}$ for $0 \le \lambda \le 1$,
    `Papers.arxiv_2107_09342.anyonDispersionXY_radial_ge`), $\inf = 0$ at $\lambda = 0$
@@ -80,13 +88,17 @@ Downstream results not formalized (depend on refuted Eq. (28), `EPL_clean.tex:26
    Because the Berry-connection current term is linear in the angular momentum quantum number $k$,
    taking the smooth compactly supported $k = -1$ mode
    $v_1(\mathbf{p}) = \frac{p_x - i p_y}{r}\varphi(r)$ strictly decreases $\Delta x^2 \Delta y^2$
-   (`Papers.arxiv_2107_09342.exists_angular_mode_nc_prod_lt`, refuting `EPL_clean.tex:246`),
-   $\Delta r^2$, and $\gamma(v)$ (`anyonHURProduct`,
-   `Papers.arxiv_2107_09342.angular_mode_covarDispersion_diff`,
-   `Papers.arxiv_2107_09342.exists_angular_mode_hur_lt`, refuting `EPL_clean.tex:302`) relative to
-   the radial mode $v_0(\mathbf{p}) = \varphi(r)$ at equal norm and momentum dispersion.
-   Independently, the unconditional non-radial covariant HUR bound $1 \le \gamma(v)$ holds for all
-   nonzero compactly supported $C^1$ envelopes
+   (`Papers.arxiv_2107_09342.exists_angular_mode_nc_prod_lt`,
+   [`Papers/arxiv_2107_09342/AnyonHeisenbergURAngular.lean`](Papers/arxiv_2107_09342/AnyonHeisenbergURAngular.lean),
+   negating the unnumbered prose assertion at `EPL_clean.tex:246`, motivating Eq. (26), that
+   angular contributions can only increase $\bar{\Theta}_{xy}$), $\Delta r^2$, and $\gamma(v)$
+   (`anyonHURProduct`, `Papers.arxiv_2107_09342.angular_mode_covarDispersion_diff`,
+   `Papers.arxiv_2107_09342.exists_angular_mode_hur_lt`, negating the unnumbered prose assertion at
+   `EPL_clean.tex:302`, motivating Eqs. (32)–(33), that angular contributions can only increase
+   $\bar{\Theta}_{xp}$) relative to the radial mode $v_0(\mathbf{p}) = \varphi(r)$ at identical
+   norm and momentum dispersion for all $\lambda \ge 0$ and $m > 0$, proved under standard Lean
+   axioms. Independently, the unconditional non-radial covariant HUR bound $1 \le \gamma(v)$ holds
+   for all nonzero compactly supported $C^1$ envelopes
    (`Papers.arxiv_2107_09342.anyonHURProduct_ge_one_nonradial`).
 
 3. **Sign in the electron radial dispersion integrand (Eq. (40), `EPL_clean.tex:394`, `arXiv:2107.09342v2`)**:

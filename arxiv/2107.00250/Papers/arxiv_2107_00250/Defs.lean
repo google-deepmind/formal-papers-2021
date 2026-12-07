@@ -25,7 +25,7 @@ import Mathlib.Topology.Order.Compact
 # States, Consistency, and State Spaces of Boolean Algebras
 
 This module defines the foundational objects for the formalization of Daniele Mundici's
-*"De Finetti for mathematics undergraduates"* (`arXiv:2107.00250v1`) under standard Lean axioms:
+*"De Finetti for mathematics undergraduates"* (`arXiv:2107.00250v2`) under standard Lean axioms:
 
 1. **States of a Boolean algebra** (`Definition 1.10`, ``): `State A` as
    `[0, 1]`-valued normalized finitely additive functions on a Boolean algebra `A`, with
@@ -56,7 +56,7 @@ This module defines the foundational objects for the formalization of Daniele Mu
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2107.00250v1`):
+- `main.tex` (`arXiv:2107.00250v2`):
   - ``: `State` and basic properties (`map_bot`, `map_compl`, `map_sdiff`,
     `add_le_one_of_disjoint`, `mono`, `map_finset_sup`).
   - L1440-1441 ("every homomorphism of `A` into `{0, 1}` is a state"): `State.ofBoolHom`.

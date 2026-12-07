@@ -31,8 +31,8 @@ Formalization of Section 3.1 of Fatemeh Esmaeelzadeh,
 
 - `ssquar.int._GWH.tex` lines 82–165 (Theorem 3.1, Eq. (3.2),
   Corollary 3.2, Eq. (3.3), CWT, Corollary 3.3).
-- Notes: None in Section 3.1 (cf. Section 2 note in
-  `Papers.arxiv-2102.08719.GroupStructure`).
+- Notes: None in Section 3.1 (cf. the modular-character convention note in
+  `Papers.arxiv_2102_08719.GroupStructure`).
 -/
 
 public section

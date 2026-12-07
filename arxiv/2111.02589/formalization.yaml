@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2111.02589"
     source_category: "arxiv"
     arxiv: "2111.02589"
+    arxiv_version: "v1"
     doi: "10.1103/PhysRevA.105.012406"
     language: "en"
     note: "arXiv open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)."

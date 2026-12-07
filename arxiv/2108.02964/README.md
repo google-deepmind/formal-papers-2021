@@ -1,5 +1,7 @@
 # A Logic Theory Pattern for Linearized Control Systems (`arXiv:2108.02964v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Andrea Domenici** and **Cinzia Bernardeschi**, *"A Logic Theory Pattern
 for Linearized Control Systems"*, `arXiv:2108.02964v1` (EPTCS 338, 2021, pp. 46–52,
 DOI: `https://doi.org/10.4204/EPTCS.338.7`).

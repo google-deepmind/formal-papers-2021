@@ -22,7 +22,7 @@ import TauCeti.Analysis.Matrix.L2OpNorm
 /-!
 # Problem Formulation for Frequency Modulated Multi-Agent Systems
 
-Formalizes Section II (``) and the shared Kronecker-block and
+Formalizes Section II (Problem Formulation) and the shared Kronecker-block and
 network-topology infrastructure of Zhiyong Chen, *Synchronization of Frequency Modulated
 Multi-Agent Systems*, `arXiv:2108.06719v1`, under standard Lean axioms.
 
@@ -49,15 +49,14 @@ Multi-Agent Systems*, `arXiv:2108.06719v1`, under standard Lean axioms.
 
 ## Source correspondence
 
-* `FMMAS.tex`, Section II (``,
-  lines 292–393):
-  - `` (lines 296–299): `carrierFreq`, `IsFMOscillator`.
-  - `` (lines 312–314) and `` (lines 316–318):
+* `FMMAS.tex`, Section II (Problem Formulation, lines 292–393):
+  - Eq. (1) (lines 296–299): `carrierFreq`, `IsFMOscillator`.
+  - Eq. (2) (lines 312–314) and Eq. (3) (lines 316–318):
     `AchievesStateSync`, `AchievesFreqSync`, `AchievesStateSync.achievesFreqSync`.
   - Network graph $\mathcal{G} = (\mathcal{V}, \mathcal{E}, A)$ and Laplacian $L$
-    (lines 320–325) and `` (lines 872–874): `IsNetworkAdjacency`,
+    (lines 320–325) and Assumption 1 (lines 872–874): `IsNetworkAdjacency`,
     `neighborFinset`, `HasDirectedSpanningTree`.
-  - `` (lines 328–330), `` (lines 334–337), and ``
+  - Eq. (4) (lines 328–330), Eq. (5)–(6) (lines 334–337), and Eq. (7)
     (lines 344–348): `idealControl`, `distributedControl`, `cumulError`, `IsFrequencyObserver`,
     `IsClosedLoopFMSystem`.
   - Eigenvalue condition ratio $\varpi(P)$ (line 414): canonical `Matrix.PosDef.spectralCond`
@@ -65,10 +64,10 @@ Multi-Agent Systems*, `arXiv:2108.06719v1`, under standard Lean axioms.
 
 ## Formalization notes
 
-In equations `` (line 346) and `` (line 410), the observer
+In Eq. (7) (line 346) and Eq. (9) (line 410), the observer
 injection $\kappa$ is written with two arguments $(x, \hat x)$, whereas its explicit definition on
 line 534 uses $\hat\omega = E \hat\sigma + \omega_c$ (hence $\hat\sigma$) to cancel
-$[f(\hat x) - f(x)] \hat\omega$ and obtain `` (line 530). Accordingly,
+$[f(\hat x) - f(x)] \hat\omega$ and obtain Eq. (17) (line 530). Accordingly,
 `IsFrequencyObserver` types $\kappa$ with arguments $(x, \hat x, \hat\sigma)$ matching $\mu$, while
 `IsFrequencyObserverTwoArg` records the literal two-argument variant; see `README.md`
 (`## Formalization Notes`) and `ObserverDesign.lean` for the formal counterexample on Example 1's

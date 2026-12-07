@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Jixiang Zhang and Yinfei Xu, "Age of Information in Relay-Assisted Status Updating Systems",
-arXiv:2107.01833 (v1), https://arxiv.org/abs/2107.01833. Original paper copyright (c) 2021 Jixiang
+arXiv:2107.01833 (v2), https://arxiv.org/abs/2107.01833. Original paper copyright (c) 2021 Jixiang
 Zhang and Yinfei Xu, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -18,7 +18,7 @@ This module formalizes the two-dimensional Age of Information Markov chain $AoI_
 single-relay status updating system without a relay buffer and without packet preemption in
 Section III-B (Tables III–IV, Theorems 4–5, Equations (6)–(10)) and Appendix C (Equations (55)–(62))
 of Jixiang Zhang and Yinfei Xu, "Age of Information in Relay-Assisted Status Updating Systems"
-(`arXiv:2107.01833v1`), under standard Lean axioms:
+(`arXiv:2107.01833v2`), under standard Lean axioms:
 
 1. Microscopic one-slot age-state transition `nextStateNBNP` and valid-state step `stepNBNP` on
    `State2D`, transition weights `transProbNBNP`, row-stochasticity, agreement with
@@ -82,13 +82,13 @@ of Jixiang Zhang and Yinfei Xu, "Age of Information in Relay-Assisted Status Upd
 
 ## Formalization Notes
 
-* In `arXiv:2107.01833v1`, Section III-B, Theorem 5, Equation (8) prints
+* In `arXiv:2107.01833v2`, Section III-B, Theorem 5, Equation (8) prints
   $\frac{(1 - p P_1)(1 - P_3)^{m - 1}}{\delta}$ inside $\pi_{(n, m)}$ for $n > m \ge 1$, whereas
   Appendix C, Equation (62) derives $\left(\frac{(1 - p P_1)(1 - P_3)}{\delta}\right)^{m - 1}$.
   `piNBNPEq8Literal_ne_piNBNP_benchmark` and `piNBNPEq8Literal_not_stationary_benchmark` verify at
   $(p, P_1, P_2, P_3) = (2/5, 1/4, 1/3, 1/3)$ and $(n, m) = (4, 3)$ that the literal Equation (8)
   expression differs from the unique stationary distribution and violates Equation (6).
-* In `arXiv:2107.01833v1`, Section III-B, Theorem 5, Equations (7)–(10) and Appendix C,
+* In `arXiv:2107.01833v2`, Section III-B, Theorem 5, Equations (7)–(10) and Appendix C,
   Equation (60) divide by $(1 - p P_1)(1 - P_3) - \delta$ without noting the non-resonance
   condition $\delta \ne (1 - p P_1)(1 - P_3)$. `piNBNP` is defined via the pre-division convolution
   in Appendix C, Equations (56) and (60), so stationarity and uniqueness hold on all of $(0, 1)^4$;

@@ -25,7 +25,7 @@ import TauCeti.Probability.Quantile
 
 This module develops the measure-density stability, radial probability integral transform, and
 Euler-splitting ODE infrastructure underlying Section 4 of Benedetto–Caglioti–Rossi
-(arXiv:2110.08099v1):
+(arXiv:2110.08099v2):
 
 1. **Measure-inequality characterization and weak-limit stability of `HasBoundedDensity`**:
    characterizing `HasBoundedDensity μ M` for finite measures via

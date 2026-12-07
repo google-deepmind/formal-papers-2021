@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marco Federici, Ryota Tomioka, Patrick
-   Forré, "An Information-theoretic Approach to Distribution Shifts", arXiv:2106.03783 (v1),
+   Forré, "An Information-theoretic Approach to Distribution Shifts", arXiv:2106.03783 (v2),
    https://arxiv.org/abs/2106.03783. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,12 +23,12 @@ import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
 import TauCeti.InformationTheory.KullbackLeibler.Finite
 
 /-!
-# CMNIST Erratum, Encoder Criteria, and Universal y-CMNIST Impossibility (`arXiv:2106.03783v1`)
+# CMNIST Erratum, Encoder Criteria, and Universal y-CMNIST Impossibility (`arXiv:2106.03783v2`)
 
 Formalization of the Case-1 Table 1 numerical erratum for d-CMNIST $I_{t=1}(E; C)$, Section 4.2
 criteria tradeoffs, digit-encoder evaluations, and universal sufficiency impossibility on y-CMNIST
 from Federici, Tomioka, and Forré, *"An Information-theoretic Approach to Distribution Shifts"*
-(`arXiv:2106.03783v1`), under standard Lean axioms.
+(`arXiv:2106.03783v2`), under standard Lean axioms.
 
 ## Main declarations
 

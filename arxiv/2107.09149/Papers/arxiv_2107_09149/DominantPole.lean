@@ -51,7 +51,7 @@ $c_{k, n}$, under standard Lean axioms.
 
 ## Source correspondence
 
-Source file: `main_v3.tex` (`arXiv:2107.09149v3`):
+Source file: `main_v3.tex` (`arXiv:2107.09149v1`):
 - Section 2 (p. 3, lines 264–267, `\label{Eq:y_is_0_recursion}`):
   `countPartitionsOfLen_powerSeries_mul_prod`, `countPartitionsOfLen_powerSeries_mul_prod_of_pos`.
 - Section 4 (p. 9, lines 625–633, `\label{L:pole_sums}`): `poleOrderAt`, `IsRegularAt`,

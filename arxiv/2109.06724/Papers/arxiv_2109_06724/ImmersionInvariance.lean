@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jose Guadalupe Romero, Bowen Yi, "Immersion
    and invariance orbital stabilization of underactuated mechanical systems with collocated
-   pre-feedback", arXiv:2109.06724 (v1), https://arxiv.org/abs/2109.06724. Original paper
+   pre-feedback", arXiv:2109.06724 (v2), https://arxiv.org/abs/2109.06724. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ public import Papers.arxiv_2109_06724.Defs
 # Immersion and Invariance Orbital Stabilization Framework
 
 This module formalizes the general immersion and invariance (I&I) orbital stabilization framework
-for control-affine nonlinear systems from the Appendix of Romero and Yi (`arXiv:2109.06724v1`).
+for control-affine nonlinear systems from the Appendix of Romero and Yi (`arXiv:2109.06724v2`).
 
 ## Main declarations
 
@@ -39,7 +39,7 @@ for control-affine nonlinear systems from the Appendix of Romero and Yi (`arXiv:
 
 - Appendix, Proposition 1, equations `\eqref{sys}`, `\eqref{tardyn}`,
   `\eqref{fbi}`, `\eqref{impman}`, `\eqref{auxsys}`, `\eqref{concon}`, and `\eqref{c}` of
-  `arXiv:2109.06724v1`.
+  `arXiv:2109.06724v2`.
 
 ## Formalization Notes
 

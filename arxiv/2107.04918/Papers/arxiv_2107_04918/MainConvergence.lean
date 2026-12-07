@@ -29,7 +29,7 @@ of Burke and Lin (`arXiv:2107.04918`):
    `ConvergenceCorollaries`).
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 open scoped InnerProductSpace Pointwise ENNReal NNReal
@@ -48,17 +48,18 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDim
    `(R ω).x k → cbar`, then `(R ω).x k ∈ Metric.ball cbar τ` and `(R ω).sample k ∈ Vbar`
    infinitely often for any `τ > 0` and nonempty open `Vbar` containing a tuple `y₀` with
    `‖y₀ i - cbar‖ < epsMin / 4`. -/
+@[expose]
 def GoodGSSamplePath
     {f : H → ℝ} {D : Set H} {P : GSParams H}
     (R : (ℕ → StepSample H P.m) → GSRun f D P) (ω : ℕ → StepSample H P.m) : Prop :=
-  (∀ k i, (R ω).active k → (R ω).sample k i ∈ D) ∧
+  (∀ k i, k ∈ (R ω).active → (R ω).sample k i ∈ D) ∧
   ∀ {epsMin : ℝ}, 0 < epsMin → epsMin ≤ P.eps0 →
     ∀ {cbar : H} {τ : ℝ}, 0 < τ →
       ∀ {Vbar : Set (Fin P.m → H)}, IsOpen Vbar →
         (∃ y₀ ∈ Vbar, ∀ i, ‖y₀ i - cbar‖ < epsMin / 4) →
-        (∀ k, (R ω).active k) →
+        (∀ k, k ∈ (R ω).active) →
         (∃ K, ∀ k ≥ K, epsMin ≤ (R ω).eps k) →
-        Tendsto (R ω).x atTop (𝓝 cbar) →
+        MapClusterPt cbar atTop (R ω).x →
         ∃ᶠ k in atTop, (R ω).x k ∈ Metric.ball cbar τ ∧ (R ω).sample k ∈ Vbar
 
 /-- `GoodGSSamplePath R` holds `gsProductMeasure P.m`-almost surely for every adapted GS run. -/
@@ -76,7 +77,7 @@ theorem ae_good_gs_sample_path [MeasureSpace H] [BorelSpace H]
     ∀ i : Fin P.m, ∃ y₀ ∈ Metric.ball (p.2.2.2.2 i : H) ((p.2.2.1 : ℝ) / 2),
       ‖y₀ - (p.2.2.2.1 : H)‖ < (p.1 : ℝ) / 2}
   have hae_boxes : ∀ᵐ ω ∂(gsProductMeasure (H := H) P.m), ∀ p : Param,
-      (∀ k, (R ω).active k) →
+      (∀ k, k ∈ (R ω).active) →
       (∃ K, ∀ k ≥ K, (p.1.1 : ℝ) ≤ (R ω).eps k) →
       (∃ᶠ k in atTop, (R ω).x k ∈ Metric.ball (p.1.2.2.2.1 : H) (p.1.2.1 : ℝ)) →
       ∃ᶠ k in atTop,
@@ -129,7 +130,7 @@ theorem ae_good_gs_sample_path [MeasureSpace H] [BorelSpace H]
     have hcbar_in : cbar ∈ Metric.ball (cbar_s : H) (q_τ : ℝ) := by
       rw [Metric.mem_ball, dist_comm]
       exact hcbar_dist.trans (half_lt_self hq_τ_pos)
-    exact (hx_lim.eventually (Metric.isOpen_ball.mem_nhds hcbar_in)).frequently
+    exact mapClusterPt_iff_frequently.1 hx_lim _ (Metric.isOpen_ball.mem_nhds hcbar_in)
   obtain ⟨K, hK⟩ := hK_eps
   have hfreq_box := hboxes p hall_act ⟨K, fun k hk ↦ hq_eps_high.le.trans (hK k hk)⟩ hfreq_cbar
   refine hfreq_box.mono fun k ⟨hxk, hsk⟩ ↦ ⟨?_, ?_⟩
@@ -407,10 +408,13 @@ theorem exists_stepsize_lower_bound_insert [MeasureSpace H] [BorelSpace H]
       IsOpen Vbar ∧ Vbar.Nonempty ∧
       (∀ y ∈ Vbar, ∀ i, y i ∈ Metric.ball xbar ε ∩ D) ∧
       ∀ x ∈ Metric.ball xbar τ ∩ D, ∀ y ∈ Vbar,
-        let g := projConvex (convexHull ℝ (insert (gradient f x)
-          (range (fun i ↦ gradient f (y i))))) 0
         ∃ j : ℕ, min 1 (γ * ε / 3) ≤ γ ^ j ∧
-          f (x + (γ ^ j) • (-‖g‖⁻¹ • g)) < f x - β * (γ ^ j) * ‖g‖ := by
+          f (x + (γ ^ j) • (-‖projConvex (convexHull ℝ (insert (gradient f x)
+            (range (fun i ↦ gradient f (y i))))) 0‖⁻¹ •
+            projConvex (convexHull ℝ (insert (gradient f x)
+              (range (fun i ↦ gradient f (y i))))) 0)) <
+            f x - β * (γ ^ j) * ‖projConvex (convexHull ℝ (insert (gradient f x)
+              (range (fun i ↦ gradient f (y i))))) 0‖ := by
   obtain ⟨η, hη, hη_prop⟩ := exists_gradHull_delta_of_radius hH hf_ac hzero_not hne hint hβ
   refine ⟨η, hη, fun ε hε ↦ ?_⟩
   obtain ⟨δ, hδ, hzero_not_ε, hbd⟩ := hη_prop ε hε
@@ -422,7 +426,6 @@ theorem exists_stepsize_lower_bound_insert [MeasureSpace H] [BorelSpace H]
       (min_le_right _ _).trans_lt (by linarith [hε.1])⟩
   refine ⟨δ, hδ, τ, hτ_mem, Vbar, hV_open, hV_ne, hy_xbarD, ?_⟩
   intro x hx y hy
-  dsimp only
   let Ghat : Set H :=
     convexHull ℝ (insert (gradient f x) (range (fun i ↦ gradient f (y i))))
   have hGhat_ne : Ghat.Nonempty := ⟨gradient f x, subset_convexHull ℝ _ (mem_insert _ _)⟩
@@ -697,28 +700,26 @@ private lemma tail_sum_nonneg_tendsto_zero {a : ℕ → ℝ} (ha_nn : ∀ k, 0 �
 `cor:convergence2`: when `f(x^k)` is bounded below, `R ω` remains active for all `k`, and from
 some `K₀` onward every step is an Armijo step (`nu k < ‖g k‖`) with `nubar ≤ ‖g k‖` and
 `epsMin ≤ eps k`, the iterates `x^k` converge to a limit `xbar` at which at least one of the
-three regularity conditions in `(12)` fails. -/
+three regularity conditions in `(11)` fails. -/
 theorem gs_armijo_tail_converges_to_singular [MeasureSpace H] [BorelSpace H]
     [(volume : Measure H).IsAddHaarMeasure]
     {f : H → ℝ} {D : Set H} (hH : SatisfiesHypothesisH f D)
     (hf_ac : IsACOnSegmentsOn f univ)
     {P : GSParams H} (R : (ℕ → StepSample H P.m) → GSRun f D P)
     {ω : ℕ → StepSample H P.m} (hgood : GoodGSSamplePath R ω)
-    (hall_act : ∀ k, (R ω).active k)
+    (hall_act : ∀ k, k ∈ (R ω).active)
     (hbdd : BddBelow (range (fun k ↦ f ((R ω).x k))))
     {K₀ : ℕ} {nubar epsMin : ℝ}
     (hnubar_pos : 0 < nubar) (hepsMin_pos : 0 < epsMin) (hepsMin_le0 : epsMin ≤ P.eps0)
     (hK₀_armijo : ∀ k ≥ K₀, (R ω).nu k < ‖(R ω).g k‖)
     (hK₀_g : ∀ k ≥ K₀, nubar ≤ ‖(R ω).g k‖)
     (hepsMin_all : ∀ k, epsMin ≤ (R ω).eps k) :
-    let r := R ω
-    ∃ xbar : H, Tendsto r.x atTop (𝓝 xbar) ∧
+    ∃ xbar : H, Tendsto (R ω).x atTop (𝓝 xbar) ∧
       (VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar = ∅ ∨
        (0 : H) ∈ VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar ∨
        -projConvex
          (VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar) 0 ∉
          interior (polarSet (innerErealClarkeHorizonSubdiff (fun z ↦ (f z : EReal)) xbar))) := by
-  dsimp only
   set r := R ω
   have hf_step (k : ℕ) :
       f (r.x (k + 1)) ≤ f (r.x k) - P.beta * r.t k * ‖r.g k‖ ∧
@@ -822,7 +823,7 @@ theorem gs_armijo_tail_converges_to_singular [MeasureSpace H] [BorelSpace H]
     rw [dist_eq_norm] at hb
     exact hb.trans_le (min_le_right _ _)
   have hfreq_visit := hgood.2 hepsMin_pos hepsMin_le0 hτ_mem.1 hV_open
-    ⟨y₀, hy₀_V, hy₀_near⟩ hall_act ⟨0, fun k _ ↦ hepsMin_all k⟩ hx_lim
+    ⟨y₀, hy₀_V, hy₀_near⟩ hall_act ⟨0, fun k _ ↦ hepsMin_all k⟩ hx_lim.mapClusterPt
   have hbt_pos : 0 < min 1 (P.gamma * ε / 3) :=
     lt_min zero_lt_one (by have := hε_mem.1; have := P.hgamma.1; positivity)
   have hev_large : ∀ᶠ k in atTop, K₀ ≤ k ∧ r.t k < min 1 (P.gamma * ε / 3) :=
@@ -849,7 +850,7 @@ cluster point `xbar` of `r.x` admits a strictly monotone subsequence `φ` with `
 and `r.g (φ m) → 0`. -/
 theorem gs_cluster_point_has_zero_g_subseq
     {f : H → ℝ} {D : Set H} {P : GSParams H} (r : GSRun f D P)
-    (hall_act : ∀ k, r.active k)
+    (hall_act : ∀ k, k ∈ r.active)
     (hbdd : BddBelow (range (fun k ↦ f (r.x k))))
     {xbar : H} (hxbar : MapClusterPt xbar atTop r.x)
     (hno_stall : ∀ bnu₀ > 0, ∀ N₀ : ℕ,
@@ -1038,6 +1039,43 @@ theorem gs_cluster_point_has_zero_g_subseq
   have hle_sup := le_ciSup hbdd_tail (k' - k)
   linarith
 
+lemma LocallyLipschitz.zero_mem_innerErealClarkeSubdiff_of_not_reg [MeasureSpace H]
+    [BorelSpace H] [(volume : Measure H).IsAddHaarMeasure]
+    {f : H → ℝ} {D : Set H} (hH : SatisfiesHypothesisH f D) (hf_lip : LocallyLipschitz f)
+    {xbar : H}
+    (hfail :
+      VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar = ∅ ∨
+      (0 : H) ∈ VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar ∨
+      -projConvex
+        (VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar) 0 ∉
+        interior (polarSet (innerErealClarkeHorizonSubdiff (fun z ↦ (f z : EReal)) xbar))) :
+    (0 : H) ∈ VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar := by
+  obtain ⟨L, hne_c, hsub_ball⟩ :=
+    LocallyLipschitz.innerErealClarkeSubdiff_nonempty_and_compact hH hf_lip xbar
+  rcases hfail with hemp | hzero | hnot_int
+  · exact False.elim (hne_c.ne_empty hemp)
+  · exact hzero
+  · exfalso
+    have hhzn_zero : innerErealClarkeHorizonSubdiff (fun z ↦ (f z : EReal)) xbar = {0} := by
+      rw [← horizonCone_innerErealClarkeSubdiff_eq hne_c]
+      ext w
+      refine ⟨fun hw ↦ ?_, fun hw ↦ by
+        rw [mem_singleton_iff.1 hw]; exact (isCone_horizonCone_of_nonempty hne_c).1⟩
+      rw [mem_horizonCone_iff_exists_seq] at hw
+      obtain ⟨y, t, hy, ht, ht0, hty⟩ := hw
+      have hnorm_le : ‖w‖ ≤ 0 := le_of_tendsto_of_tendsto' hty.norm
+        (by simpa using ht0.mul (tendsto_const_nhds (x := (L : ℝ)))) fun n ↦ by
+          rw [norm_smul, Real.norm_of_nonneg (ht n).le]
+          have hyL : ‖y n‖ ≤ L := by
+            simpa [Metric.mem_closedBall, dist_zero_right] using hsub_ball (hy n)
+          exact mul_le_mul_of_nonneg_left hyL (ht n).le
+      exact mem_singleton_iff.2 (norm_le_zero_iff.1 hnorm_le)
+    have hpol_univ :
+        polarSet (innerErealClarkeHorizonSubdiff (fun z ↦ (f z : EReal)) xbar) = univ := by
+      rw [hhzn_zero]; ext v; simp [mem_polarSet_iff]
+    rw [hpol_univ, interior_univ] at hnot_int
+    exact hnot_int (mem_univ _)
+
 /-- **Deterministic Pathwise Convergence Core (`thm:convergence`, lines 1517–1648)**:
 on any sample path `ω` satisfying `GoodGSSamplePath R ω`, when `ε_opt = ν_opt = 0` and
 `θ_ε, θ_ν ∈ (0, 1)`, the run never terminates in line `(ii)` and one of `(a)`, `(b)`, `(c)`, or
@@ -1052,44 +1090,42 @@ theorem gs_convergence_deterministic [MeasureSpace H] [BorelSpace H]
     (hP_thetaNu : P.thetaNu ∈ Ioo (0 : ℝ) 1)
     (R : (ℕ → StepSample H P.m) → GSRun f D P)
     {ω : ℕ → StepSample H P.m} (hgood : GoodGSSamplePath R ω) :
-    let r := R ω
-    (∀ k i, r.active k → r.sample k i ∈ D) ∧
-    ((∃ k₀ : ℕ, r.active k₀ ∧ gradient f (r.x k₀) = 0 ∧ ¬ r.active (k₀ + 1)) ∨
-     ((∀ k, r.active k) ∧ Antitone (fun k ↦ f (r.x k)) ∧
-       Tendsto (fun k ↦ f (r.x k)) atTop atBot) ∨
-     ((∀ k, r.active k) ∧ (∃ nubar > 0, ∀ k, nubar ≤ r.nu k) ∧
-       ∃ xbar : H, Tendsto r.x atTop (𝓝 xbar) ∧
+    (∀ k i, k ∈ (R ω).active → (R ω).sample k i ∈ D) ∧
+    ((∃ k₀ : ℕ, k₀ ∈ (R ω).active ∧ gradient f ((R ω).x k₀) = 0 ∧ k₀ + 1 ∉ (R ω).active) ∨
+     ((∀ k, k ∈ (R ω).active) ∧ Antitone (fun k ↦ f ((R ω).x k)) ∧
+       Tendsto (fun k ↦ f ((R ω).x k)) atTop atBot) ∨
+     ((∀ k, k ∈ (R ω).active) ∧ (∃ nubar > 0, ∀ k, nubar ≤ (R ω).nu k) ∧
+       ∃ xbar : H, Tendsto (R ω).x atTop (𝓝 xbar) ∧
          (VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar = ∅ ∨
           (0 : H) ∈ VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar ∨
           -projConvex
             (VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar) 0 ∉
             interior (polarSet (innerErealClarkeHorizonSubdiff (fun z ↦ (f z : EReal)) xbar)))) ∨
-     ((∀ k, r.active k) ∧ Tendsto r.nu atTop (𝓝 0) ∧
-       ∀ xbar : H, MapClusterPt xbar atTop r.x →
+     ((∀ k, k ∈ (R ω).active) ∧ Tendsto (R ω).nu atTop (𝓝 0) ∧
+       ∀ xbar : H, MapClusterPt xbar atTop (R ω).x →
          (0 : H) ∈ VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar)) ∧
     (LocallyLipschitz f →
-      ¬ ((∀ k, r.active k) ∧ (∃ nubar > 0, ∀ k, nubar ≤ r.nu k) ∧
-        ∃ xbar : H, Tendsto r.x atTop (𝓝 xbar) ∧
+      ¬ ((∀ k, k ∈ (R ω).active) ∧ (∃ nubar > 0, ∀ k, nubar ≤ (R ω).nu k) ∧
+        ∃ xbar : H, Tendsto (R ω).x atTop (𝓝 xbar) ∧
           (VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar = ∅ ∨
            (0 : H) ∈ VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar ∨
            -projConvex
              (VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar) 0 ∉
              interior (polarSet
                (innerErealClarkeHorizonSubdiff (fun z ↦ (f z : EReal)) xbar))))) := by
-  dsimp only
   set r := R ω
   refine ⟨hgood.1, ?_, ?_⟩
-  · by_cases ha : ∃ k₀ : ℕ, r.active k₀ ∧ gradient f (r.x k₀) = 0 ∧ ¬ r.active (k₀ + 1)
+  · by_cases ha : ∃ k₀ : ℕ, k₀ ∈ r.active ∧ gradient f (r.x k₀) = 0 ∧ k₀ + 1 ∉ r.active
     · exact Or.inl ha
     · right
-      have hall_act : ∀ k : ℕ, r.active k := by
+      have hall_act : ∀ k : ℕ, k ∈ r.active := by
         intro k
         induction k with
         | zero => exact r.hactive0
         | succ k ih =>
           by_contra hnot_succ
           have hcond := (r.hactive_succ k).2
-          have hnot_cond : ¬ (r.active k ∧ (∀ i, r.sample k i ∈ D) ∧
+          have hnot_cond : ¬ (k ∈ r.active ∧ (∀ i, r.sample k i ∈ D) ∧
               ¬ (gradient f (r.x k) = 0 ∨ (‖r.g k‖ ≤ P.nuOpt ∧ r.eps k ≤ P.epsOpt))) :=
             fun h ↦ hnot_succ (hcond h)
           push Not at hnot_cond
@@ -1325,7 +1361,7 @@ theorem gs_convergence_deterministic [MeasureSpace H] [BorelSpace H]
       rw [dist_eq_norm] at hb
       exact hb.trans_le (min_le_right _ _)
     have hfreq_visit := hgood.2 hepsMin_pos hepsMin_le0 hτ_pos hV_open
-      ⟨y₀, hy₀_V, hy₀_near⟩ hall_act ⟨0, fun k _ ↦ hepsMin_all k⟩ hx_lim
+      ⟨y₀, hy₀_V, hy₀_near⟩ hall_act ⟨0, fun k _ ↦ hepsMin_all k⟩ hx_lim.mapClusterPt
     obtain ⟨k, hk_ge, hxk_ball, hsk_V⟩ :=
       ((eventually_ge_atTop K₀).and_frequently hfreq_visit).exists
     have hrho0 : rhoEps f D ε xbar = 0 := by
@@ -1390,25 +1426,24 @@ theorem gs_convergence_ae [MeasureSpace H] [BorelSpace H]
     (hP_thetaNu : P.thetaNu ∈ Ioo (0 : ℝ) 1)
     {R : (ℕ → StepSample H P.m) → GSRun f D P} (hR : IsAdaptedGSRun R) :
     ∀ᵐ ω ∂(gsProductMeasure (H := H) P.m),
-      let r := R ω
-      (∀ k i, r.active k → r.sample k i ∈ D) ∧
-      ((∃ k₀ : ℕ, r.active k₀ ∧ gradient f (r.x k₀) = 0 ∧ ¬ r.active (k₀ + 1)) ∨
-       ((∀ k, r.active k) ∧ Antitone (fun k ↦ f (r.x k)) ∧
-         Tendsto (fun k ↦ f (r.x k)) atTop atBot) ∨
-       ((∀ k, r.active k) ∧ (∃ nubar > 0, ∀ k, nubar ≤ r.nu k) ∧
-         ∃ xbar : H, Tendsto r.x atTop (𝓝 xbar) ∧
+      (∀ k i, k ∈ (R ω).active → (R ω).sample k i ∈ D) ∧
+      ((∃ k₀ : ℕ, k₀ ∈ (R ω).active ∧ gradient f ((R ω).x k₀) = 0 ∧ k₀ + 1 ∉ (R ω).active) ∨
+       ((∀ k, k ∈ (R ω).active) ∧ Antitone (fun k ↦ f ((R ω).x k)) ∧
+         Tendsto (fun k ↦ f ((R ω).x k)) atTop atBot) ∨
+       ((∀ k, k ∈ (R ω).active) ∧ (∃ nubar > 0, ∀ k, nubar ≤ (R ω).nu k) ∧
+         ∃ xbar : H, Tendsto (R ω).x atTop (𝓝 xbar) ∧
            (VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar = ∅ ∨
             (0 : H) ∈ VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar ∨
             -projConvex
               (VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar) 0 ∉
               interior (polarSet
                 (innerErealClarkeHorizonSubdiff (fun z ↦ (f z : EReal)) xbar)))) ∨
-       ((∀ k, r.active k) ∧ Tendsto r.nu atTop (𝓝 0) ∧
-         ∀ xbar : H, MapClusterPt xbar atTop r.x →
+       ((∀ k, k ∈ (R ω).active) ∧ Tendsto (R ω).nu atTop (𝓝 0) ∧
+         ∀ xbar : H, MapClusterPt xbar atTop (R ω).x →
            (0 : H) ∈ VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar)) ∧
       (LocallyLipschitz f →
-        ¬ ((∀ k, r.active k) ∧ (∃ nubar > 0, ∀ k, nubar ≤ r.nu k) ∧
-          ∃ xbar : H, Tendsto r.x atTop (𝓝 xbar) ∧
+        ¬ ((∀ k, k ∈ (R ω).active) ∧ (∃ nubar > 0, ∀ k, nubar ≤ (R ω).nu k) ∧
+          ∃ xbar : H, Tendsto (R ω).x atTop (𝓝 xbar) ∧
             (VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar = ∅ ∨
              (0 : H) ∈ VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar ∨
              -projConvex

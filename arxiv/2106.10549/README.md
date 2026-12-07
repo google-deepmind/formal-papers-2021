@@ -1,8 +1,10 @@
 # Revolving Sequences and Terdragon (`arXiv:2106.10549v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Tobey Mathis and Kiko Kawamura, *Revolving sequences and Terdragon* (`arXiv:2106.10549v1`).
 
-> **Note on Section 3 Theorem 3.3:** The literal set equation in Section 3 Theorem 3.3 (`6-19-Revolving_Terdragon.tex:444-460`) fails at boundary parameters such as $(\alpha, \beta, \theta) = (1/3, -1/4, \pi/2)$ due to terminating sequences (`Papers.arxiv_2106_10549.terdragon_set_equation_counterexample` and `Papers.arxiv_2106_10549.not_terdragon_set_equation`). Both the machine-checked disproofs and the sharp boundary repairs are formalized, and downstream Corollary 3.4 holds unconditionally for $q > 0$ (`Papers.arxiv_2106_10549.closure_terdragonNormalizedSet_eq_attractor`); see [Refuted Key Results](#refuted-key-results) and [Formalization Notes](#formalization-notes).
+> **Note on Section 3 Theorem 3.3:** The literal set equation in Section 3 Theorem 3.3 (`6-19-Revolving_Terdragon.tex:444-460`) fails at boundary parameters such as $(\alpha, \beta, \theta) = (1/3, -1/4, \pi/2)$ due to terminating sequences (`Papers.arxiv_2106_10549.terdragon_set_equation_counterexample` and `Papers.arxiv_2106_10549.not_terdragon_set_equation`). Both the machine-checked disproofs and the sharp boundary repairs are formalized, and downstream Corollary 3.4 holds unconditionally for $q > 0$ (`Papers.arxiv_2106_10549.closure_terdragonNormalizedSet_eq_attractor`); see [Formalization Notes](#formalization-notes).
 
 ## Source & Attribution
 
@@ -18,11 +20,6 @@ Lean 4 formalization of Tobey Mathis and Kiko Kawamura, *Revolving sequences and
 
 - **Compiled TeX coverage**: Formalizes all sound mathematical definitions, propositions, theorems, corollaries, remarks, concrete sequence examples, and dragon specializations across the Introduction and Sections 1–3 of `6-19-Revolving_Terdragon.tex` (through line 619), together with direct Lean proofs of the cited theorems of Hutchinson (1981), Williams (1971), Davis–Knuth (1970), and Kawamura–Allen (2021) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Raster bitmap files for Figures 0–4 are not bundled in the arXiv source directory; every mathematical attractor, parameter specialization (including both $\theta = 2\pi/3$ and $\theta = \pi/3$ in Figure 4), and set separation referenced in their captions and accompanying remarks is formalized directly on $\mathbb{C}$.
 - **Shared mathematical foundations**: Paper-independent theorems on finite-word fixed-point closure for hyperbolic iterated function systems (Williams 1971) and revolving base-$(1+i)$ representations of Gaussian integers (Davis–Knuth 1970) are formalized in `PaperLib.Dynamics.IteratedFunctionSystem.FixedPointClosure` and `PaperLib.NumberTheory.Zsqrtd.GaussianRevolving` and recalled into `Papers.arxiv_2106_10549` in `ClassicalFoundations.lean`.
-
-## Refuted Key Results
-
-- **Section 3, Theorem 3.3 (`6-19-Revolving_Terdragon.tex:444-460`, `arXiv:2106.10549v1`)** — refuted by `Papers.arxiv_2106_10549.terdragon_set_equation_counterexample` and `Papers.arxiv_2106_10549.not_terdragon_set_equation` (under the literal nonzero-index convention `HasFirstNonzeroOne` excluding the all-zero sequence) and by `Papers.arxiv_2106_10549.terdragon_with_zero_set_equation_counterexample` and `Papers.arxiv_2106_10549.not_terdragon_with_zero_set_equation` (under the vacuous zero-included convention `IsFirstNonzeroOne`). At $\alpha = 1/3$, $\beta = -1/4$, $\theta = \pi/2$ ($p = 4, q = 1$), all standing and local hypotheses hold ($|\alpha| < 1$, $|\beta| < 1$, $|\theta| = 2\pi q / p \le \pi$), yet $\alpha \in T_{1,\alpha,\beta,\theta} \setminus \mathcal{H}(T_{1,\alpha,\beta,\theta})$ (and under the zero-included convention, $\beta \in \mathcal{H}(T^{(0)}_{1,\alpha,\beta,\theta}) \setminus T^{(0)}_{1,\alpha,\beta,\theta}$). Sharp repairs (`Papers.arxiv_2106_10549.setHutchinsonOp_terdragonIFS_subset`, `Papers.arxiv_2106_10549.terdragonNormalizedSet_subset_insert_setHutchinsonOp`, `Papers.arxiv_2106_10549.terdragonNormalizedZeroSet_subset_setHutchinsonOp`, `Papers.arxiv_2106_10549.setHutchinsonOp_terdragonNormalizedZeroSet_subset_insert`, `Papers.arxiv_2106_10549.setHutchinsonOp_terdragonIFS_eq_of_zero_mem`, `Papers.arxiv_2106_10549.setHutchinsonOp_terdragonNormalizedZeroSet_eq_of_beta_mem`, and `Papers.arxiv_2106_10549.setHutchinsonOp_terdragonNormalizedZeroSet_terdragon`) and all downstream results—including unconditional Corollary 3.4 for $q > 0$ (`Papers.arxiv_2106_10549.closure_terdragonNormalizedSet_eq_attractor`, `Papers.arxiv_2106_10549.closure_terdragonNormalizedZeroSet_eq_attractor`)—are proved without conditional wrappers.
-- **Section 3, Corollary 3.4 at $q = 0$ (`6-19-Revolving_Terdragon.tex:574-576`, `arXiv:2106.10549v1`)** — refuted when $q = 0$ ($\theta = 0$, permitted by $q \in \mathbb{N}_0$ at line 134) by `Papers.arxiv_2106_10549.terdragon_q_zero_closure_counterexample`, `Papers.arxiv_2106_10549.not_closure_terdragonNormalizedSet_eq_attractor_of_q_zero_allowed`, and `Papers.arxiv_2106_10549.not_closure_terdragonNormalizedZeroSet_eq_attractor_of_q_zero_allowed`. At $(\alpha, \beta, \theta) = (1/3, -1/4, 0)$ ($p = 1, q = 0$), every point in $\overline{T_{1,\alpha,\beta,0}}$ and $\overline{T^{(0)}_{1,\alpha,\beta,0}}$ has real part $\le 1/3$, whereas $1/2 = \mathrm{Fix}(\Psi_2)$ belongs to the IFS attractor; under the sharp condition $q > 0$, Corollary 3.4 and all downstream specializations hold unconditionally (`Papers.arxiv_2106_10549.closure_terdragonNormalizedSet_eq_attractor`, `Papers.arxiv_2106_10549.closure_terdragonNormalizedZeroSet_eq_attractor`).
 
 ## Module Map
 
@@ -43,7 +40,7 @@ All paper declarations live in `namespace Papers.arxiv_2106_10549` and are expor
 This section records mathematical discrepancies identified in the compiled LaTeX source
 `6-19-Revolving_Terdragon.tex` (`arXiv:2106.10549v1`) during
 formalization in Lean 4, together with machine-checked counterexamples, negated-universal
-refutations, and sharp repairs in `Papers/arxiv_2106_10549/TerdragonSetEquation.lean` and
+disproofs, and sharp repairs in `Papers/arxiv_2106_10549/TerdragonSetEquation.lean` and
 `Papers/arxiv_2106_10549/TernaryTerdragon.lean`.
 
 ### 1. Theorem 3.3 (`6-19-Revolving_Terdragon.tex:444`): Boundary Case for Terminating Sequences
@@ -81,45 +78,46 @@ $(0, 0, \dots)$ is admitted by $\delta_{j_0} = 1$:
    nonzero digit, so its BSS satisfies $b'_1 = 0 \neq 1$, and $\beta$ need not belong to
    $T^*_{1,\alpha,\beta,\theta}$.
 
-#### Machine-Checked Refutations
+#### Machine-Checked Counterexamples
 In `Papers/arxiv_2106_10549/TerdragonSetEquation.lean`:
 - `Papers.arxiv_2106_10549.terdragon_set_equation_counterexample` and
-  `Papers.arxiv_2106_10549.not_terdragon_set_equation` refute the literal set equation under all
+  `Papers.arxiv_2106_10549.not_terdragon_set_equation` negate the literal set equation under all
   standing and local hypotheses ($\alpha \neq 0$, $|\alpha| < 1$, $|\beta| < 1$, $p > 0$, $q > 0$,
   $|\theta| = 2\pi q / p \le \pi$), exhibiting $\alpha = 1/3$, $\beta = -1/4$, $\theta = \pi/2$
   ($p = 4, q = 1$), where every sequence in $T_{1, 1/3, -1/4, \pi/2}$ has series norm at least
   $\frac{1}{72}(1/3)^{n_0} > 0$, so $0 \notin T_{1, 1/3, -1/4, \pi/2}$,
-  $\alpha \in T_{1, 1/3, -1/4, \pi/2}$, and
+  $\alpha \in T_{1, 1/3, -1/4, \pi/2} \setminus \mathcal{H}(T_{1, 1/3, -1/4, \pi/2})$, and
   $$\Psi_1(T_{1, 1/3, -1/4, \pi/2}) \cup \Psi_2(T_{1, 1/3, -1/4, \pi/2}) \cup \Psi_3(T_{1, 1/3, -1/4, \pi/2}) \neq T_{1, 1/3, -1/4, \pi/2}.$$
 - `Papers.arxiv_2106_10549.terdragon_with_zero_set_equation_counterexample` and
-  `Papers.arxiv_2106_10549.not_terdragon_with_zero_set_equation` refute the same set equation at
+  `Papers.arxiv_2106_10549.not_terdragon_with_zero_set_equation` negate the same set equation at
   $(\alpha, \beta, \theta) = (1/3, -1/4, \pi/2)$ under the vacuous zero-included convention
   $T^*_{1,\alpha,\beta,\theta}$, where $0 \in T^*_{1,1/3,-1/4,\pi/2}$ gives
   $\beta \in \Psi_3(T^*_{1,1/3,-1/4,\pi/2}) \setminus T^*_{1,1/3,-1/4,\pi/2}$.
 
 #### Sharp Repairs and Unconditional Corollary 3.4
-For all $\alpha \neq 0$, $|\alpha| < 1$, $|\beta| < 1$, and $0 < |\theta| = \frac{2\pi q}{p} \le \pi$:
+For all $\alpha \neq 0$, $|\alpha| < 1$, $|\beta| < 1$, and $0 < |\theta| = \frac{2\pi q}{p} \le \pi$
+(proved without conditional wrappers):
 
 1. **Exact boundary inclusions**:
-   - Under `HasFirstNonzeroOne` (`setHutchinsonOp_terdragonIFS_subset` and
-     `terdragonNormalizedSet_subset_insert_setHutchinsonOp`):
+   - Under `HasFirstNonzeroOne` (`Papers.arxiv_2106_10549.setHutchinsonOp_terdragonIFS_subset` and
+     `Papers.arxiv_2106_10549.terdragonNormalizedSet_subset_insert_setHutchinsonOp`):
      $$\mathcal{H}(T_{1,\alpha,\beta,\theta}) \subseteq T_{1,\alpha,\beta,\theta} \subseteq \{\alpha\} \cup \mathcal{H}(T_{1,\alpha,\beta,\theta}).$$
-   - Under `IsFirstNonzeroOne` (`terdragonNormalizedZeroSet_subset_setHutchinsonOp` and
-     `setHutchinsonOp_terdragonNormalizedZeroSet_subset_insert`):
+   - Under `IsFirstNonzeroOne` (`Papers.arxiv_2106_10549.terdragonNormalizedZeroSet_subset_setHutchinsonOp` and
+     `Papers.arxiv_2106_10549.setHutchinsonOp_terdragonNormalizedZeroSet_subset_insert`):
      $$T^*_{1,\alpha,\beta,\theta} \subseteq \mathcal{H}(T^*_{1,\alpha,\beta,\theta}) \subseteq \{\beta\} \cup T^*_{1,\alpha,\beta,\theta}.$$
 2. **Exact set equations under sharp boundary hypotheses**:
-   - Whenever $0 \in T_{1,\alpha,\beta,\theta}$ (`setHutchinsonOp_terdragonIFS_eq_of_zero_mem`),
+   - Whenever $0 \in T_{1,\alpha,\beta,\theta}$ (`Papers.arxiv_2106_10549.setHutchinsonOp_terdragonIFS_eq_of_zero_mem`),
      $\mathcal{H}(T_{1,\alpha,\beta,\theta}) = T_{1,\alpha,\beta,\theta}$.
    - Whenever $\beta \in T^*_{1,\alpha,\beta,\theta}$
-     (`setHutchinsonOp_terdragonNormalizedZeroSet_eq_of_beta_mem`),
+     (`Papers.arxiv_2106_10549.setHutchinsonOp_terdragonNormalizedZeroSet_eq_of_beta_mem`),
      $\mathcal{H}(T^*_{1,\alpha,\beta,\theta}) = T^*_{1,\alpha,\beta,\theta}$; in particular, for the
      classical Terdragon parameters $\alpha = \frac{1}{2} - \frac{\sqrt{3}}{6} i$,
      $\beta = \overline{\alpha}$, $\theta = \frac{2\pi}{3}$, the sequence
      $(1, e^{i\theta}, e^{i\theta}, \dots)$ evaluates to $\beta$, so
      $\mathcal{H}(T^*_{1,\alpha,\beta,\theta}) = T^*_{1,\alpha,\beta,\theta}$ holds unconditionally
-     (`setHutchinsonOp_terdragonNormalizedZeroSet_terdragon`).
-3. **Unconditional Corollary 3.4** (`closure_terdragonNormalizedSet_eq_attractor` and
-   `closure_terdragonNormalizedZeroSet_eq_attractor`):
+     (`Papers.arxiv_2106_10549.setHutchinsonOp_terdragonNormalizedZeroSet_terdragon`).
+3. **Unconditional Corollary 3.4** (`Papers.arxiv_2106_10549.closure_terdragonNormalizedSet_eq_attractor` and
+   `Papers.arxiv_2106_10549.closure_terdragonNormalizedZeroSet_eq_attractor`):
    without assuming $0 \in T_{1,\alpha,\beta,\theta}$ or $\beta \in T^*_{1,\alpha,\beta,\theta}$, the
    closures $\overline{T_{1,\alpha,\beta,\theta}}$ and $\overline{T^*_{1,\alpha,\beta,\theta}}$ both
    coincide unconditionally with the unique nonempty compact self-similar attractor of the
@@ -135,7 +133,7 @@ $|\theta| = \frac{2\pi q}{p}$ with $p \in \mathbb{N}$ and $q \in \mathbb{N}_0$, 
 (`6-19-Revolving_Terdragon.tex:574-576`) states that the closure of $T_{1,\alpha,\beta,\theta}$ is the self-similar set
 generated by Equation (3.2).
 
-#### Mathematical Discrepancy and Refutation
+#### Mathematical Discrepancy and Counterexample
 When $q = 0$ ($\theta = 0$), we have $e^{i\theta} = 1$, so the two nonzero transition branches
 $\delta_m = \delta_n$ and $\delta_m = e^{i\theta}\delta_n$ in the Ternary Revolving Condition
 collapse to $\delta_m = \delta_n = 1$, and $b_\Sigma(n)$ can equal $0$ at most once. At
@@ -148,8 +146,8 @@ In `Papers/arxiv_2106_10549/TernaryTerdragon.lean`:
 - `Papers.arxiv_2106_10549.terdragon_q_zero_closure_counterexample`,
   `Papers.arxiv_2106_10549.not_closure_terdragonNormalizedSet_eq_attractor_of_q_zero_allowed`, and
   `Papers.arxiv_2106_10549.not_closure_terdragonNormalizedZeroSet_eq_attractor_of_q_zero_allowed`
-  refute Corollary 3.4 when $q = 0$ is permitted.
+  negate Corollary 3.4 when $q = 0$ is permitted.
 - Under the sharp non-degenerate angle condition $0 < |\theta| = \frac{2\pi q}{p} \le \pi$
   ($p > 0, q > 0$), `Papers.arxiv_2106_10549.closure_terdragonNormalizedSet_eq_attractor` and
   `Papers.arxiv_2106_10549.closure_terdragonNormalizedZeroSet_eq_attractor` establish
-  Corollary 3.4 unconditionally.
+  Corollary 3.4 and all downstream specializations unconditionally.

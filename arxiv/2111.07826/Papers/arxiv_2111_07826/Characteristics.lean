@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maria I. Delova, Olga S. Rozanova,
    "The Interplay of Regularizing Factors in the Model of Upper Hybrid Oscillations of Cold
-   Plasma", arXiv:2111.07826 (v1), https://arxiv.org/abs/2111.07826, DOI:
+   Plasma", arXiv:2111.07826 (v3), https://arxiv.org/abs/2111.07826, DOI:
    https://doi.org/10.1016/j.jmaa.2022.126449. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,7 +23,7 @@ import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 This module develops the method of characteristics and the Lagrangian-Eulerian diffeomorphism
 criterion for the one-dimensional upper hybrid plasma oscillation Cauchy problem (`\eqref{3gl5non}`,
-`\eqref{cd2}`, `\eqref{charV}`, `` in `arXiv:2111.07826v1`,
+`\eqref{cd2}`, `\eqref{charV}`, `` in `arXiv:2111.07826v3`,
 `Hybrid2.tex`):
 
 1. **Existence and uniqueness of characteristics on `C¹` solutions**: without requiring `C²`
@@ -64,7 +64,7 @@ criterion for the one-dimensional upper hybrid plasma oscillation Cauchy problem
 
 ## Source correspondence
 
-* `Hybrid2.tex` (`arXiv:2111.07826v1`):
+* `Hybrid2.tex` (`arXiv:2111.07826v3`):
   * Characteristic ODEs `\eqref{charV}` along `C¹` solutions `\eqref{3gl5non}`, `\eqref{cd2}`:
     `existsUnique_charCurve_on_Icc`, `IsUpperHybridSolOn.eval_uhCharMap`,
     `IsUpperHybridSolOn.surjective_uhCharMap`, `eq_of_isUpperHybridSolOn`.

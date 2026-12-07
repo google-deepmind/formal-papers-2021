@@ -67,7 +67,7 @@ axioms:
 
 ## Source correspondence
 
-* `arXiv:2101.01970v1` (`AHKS21.tex`):
+* `arXiv:2101.01970v2` (`AHKS21.tex`):
   * `\eqref{eq:kernel_P}` & `\label{fig:FFAbound}` (lines 490–506) and Section 5.2 (line 809):
     `cuckerSmaleKernel`, `cuckerSmaleKernel_mem_Icc_of_nonneg`,
     `cuckerSmaleKernel_mem_Icc_of_nonpos`, `cuckerSmaleKernel_attractive_mem_Icc`,

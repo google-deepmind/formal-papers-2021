@@ -22,7 +22,7 @@ import TauCeti.LinearAlgebra.Eigenspace.Matrix
 # Linear Programming Interior-Point Normal Equations and Splittings (Section 4.1)
 
 This module formalizes Section 4.1 of Jacek Gondzio, Spyridon Pougkakiotis, and John W. Pearson,
-*"General-purpose preconditioning for regularized interior point methods"* (`arXiv:2107.06822v1`),
+*"General-purpose preconditioning for regularized interior point methods"* (`arXiv:2107.06822v2`),
 together with a joint LP interior-point witness and counterexamples for the two typographical
 discrepancies on line 520, under standard Lean axioms.
 

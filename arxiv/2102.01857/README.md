@@ -1,8 +1,10 @@
-# Formalization of arXiv:2102.01857v1
+# Formalization of arXiv:2102.01857v2
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 `sorry`-free Lean 4 formalization under standard Lean axioms of:
 
-> Andrew Giuliani, *A two-dimensional stabilized discontinuous Galerkin method on curvilinear embedded boundary grids*, `arXiv:2102.01857v1` (`main.tex` and `supplementary_materials.pdf`).
+> Andrew Giuliani, *A two-dimensional stabilized discontinuous Galerkin method on curvilinear embedded boundary grids*, `arXiv:2102.01857v2` (`main.tex` and `supplementary_materials.pdf`).
 
 All paper-specific declarations are isolated in `namespace Papers.arxiv_2102_01857`.
 
@@ -10,7 +12,7 @@ All paper-specific declarations are isolated in `namespace Papers.arxiv_2102_018
 
 All formalization notes and minor typographical clarifications identified in
 the source archive (*A two-dimensional stabilized discontinuous Galerkin method on
-curvilinear embedded boundary grids*, Andrew Giuliani, `arXiv:2102.01857v1`) are documented below,
+curvilinear embedded boundary grids*, Andrew Giuliani, `arXiv:2102.01857v2`) are documented below,
 each with its exact source location, mathematical explanation, compiling Lean 4 counterexample
 under all remaining original hypotheses, and sharp amended theorem(s).
 
@@ -19,7 +21,7 @@ under all remaining original hypotheses, and sharp amended theorem(s).
 ### 1. Duplicate $|K_{r,s}|$ Weight Factor in the Discrete Weighted Neighborhood Inner Product (Section 4.3, line 666)
 
 1. **Source location**:
-   - `main.tex` (`arXiv:2102.01857v1`), Section 4.3, Eq. (4.7), lines 666–668.
+   - `main.tex` (`arXiv:2102.01857v2`), Section 4.3, Eq. (4.7), lines 666–668.
 2. **Counterexample explanation**:
    Equation (4.7) writes
    $$
@@ -45,7 +47,7 @@ under all remaining original hypotheses, and sharp amended theorem(s).
 ### 2. Missing $|K_{i,j}|^{-1}$ Normalization in Cut-Cell Vandermonde–QR Weight Matrix $W_{i,j}$ (Section 4.2, lines 589–604)
 
 1. **Source location**:
-   - `main.tex` (`arXiv:2102.01857v1`), Section 4.2, Eq. (4.2) (line 537) and Steps 2–3 (lines 589–604).
+   - `main.tex` (`arXiv:2102.01857v2`), Section 4.2, Eq. (4.2) (line 537) and Steps 2–3 (lines 589–604).
 2. **Counterexample explanation**:
    Equation (4.2) defines the cell inner product with volume normalization $|K_{i,j}|^{-1}$:
    $$
@@ -68,7 +70,7 @@ under all remaining original hypotheses, and sharp amended theorem(s).
 ### 3. Streamline Parameter $k^4$ vs. Flow Speed $q^4$ in Ringleb Isotach Circle Equation (Section 6.2, line 1025)
 
 1. **Source location**:
-   - `main.tex` (`arXiv:2102.01857v1`), Section 6.2 (Ringleb flow), displayed equation at line 1025.
+   - `main.tex` (`arXiv:2102.01857v2`), Section 6.2 (Ringleb flow), displayed equation at line 1025.
 2. **Counterexample explanation**:
    From the Ringleb hodograph parametric equations (lines 1043–1046),
    $$
@@ -90,7 +92,7 @@ under all remaining original hypotheses, and sharp amended theorem(s).
 
 ### 4. Minor Typographical Notes (Non-Counterexample)
 
-The following minor notational typos in `main.tex` (`arXiv:2102.01857v1`) do not affect the underlying mathematical statements:
+The following minor notational typos in `main.tex` (`arXiv:2102.01857v2`) do not affect the underlying mathematical statements:
 
 1. **Eq. (3.9) (`main.tex` line 397)**: prints $\hat{q}_{i,k}$ instead of $\hat{q}_{-1,k}$ inside the expansion of $\hat{Q}_{-1}(x)$; Eq. (3.10) on lines 402–403 gives the intended $\hat{q}_{-1,k}$.
 2. **Eq. (4.7) (`main.tex` line 666)**: evaluates $f, g$ at $(r_{r,s,q}, s_{r,s,q})$ instead of $(x_{r,s,q}, y_{r,s,q})$ and writes upper limit $N^{\mathrm{vol}}_{i,j}$ instead of $N^{\mathrm{vol}}_{r,s}$ (line 668 clarifies $(w_{r,s,q}, x_{r,s,q}, y_{r,s,q})$).
@@ -102,7 +104,7 @@ The following minor notational typos in `main.tex` (`arXiv:2102.01857v1`) do not
 - **Title**: *A two-dimensional stabilized discontinuous Galerkin method on curvilinear embedded boundary grids*
 - **Author(s)**: Andrew Giuliani
 - **Copyright**: Copyright © 2021 Andrew Giuliani (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.01857 (`arXiv:2102.01857v1`); arXiv math.NA (2021)
+- **Source**: https://arxiv.org/abs/2102.01857 (`arXiv:2102.01857v2`); arXiv math.NA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

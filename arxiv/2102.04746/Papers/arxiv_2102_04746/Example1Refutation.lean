@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mats K. Brun, Elyes Ahmed, Jan Martin
    Nordbotten, Nils Christian Stenseth, "Modeling the process of speciation using a multi-scale
-   framework including error estimates", arXiv:2102.04746 (v1),
+   framework including error estimates", arXiv:2102.04746 (v2),
    https://arxiv.org/abs/2102.04746. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ This module formalizes the literal interaction operator `ex1ExactInteractionOp` 
 Example 1 (Section 7.2, eq. 2.3 with $b = 10^{-3}$ and $\alpha = -1$) on $\Omega = (0,1)^3$
 of Mats K. Brun, Elyes Ahmed, Jan Martin Nordbotten, and Nils Christian Stenseth, *Modeling the
 process of speciation using a multi-scale framework including error estimates*
-(`arXiv:2102.04746v1`), under standard Lean axioms. It establishes non-negativity on the cone
+(`arXiv:2102.04746v2`), under standard Lean axioms. It establishes non-negativity on the cone
 $H_{0,+}^1((0,1)^3)$ and proves that `ex1ExactInteractionOp` violates both full-space
 non-negativity on $H_0^1((0,1)^3)$ and monotonicity even on $H_{0,+}^1((0,1)^3)$.
 
@@ -52,7 +52,7 @@ non-negativity on $H_0^1((0,1)^3)$ and monotonicity even on $H_{0,+}^1((0,1)^3)$
 
 ## Formalization notes
 
-* In Section 7 (line 716) and Section 7.2 (line 731) of `arXiv:2102.04746v1`, the text asserts
+* In Section 7 (line 716) and Section 7.2 (line 731) of `arXiv:2102.04746v2`, the text asserts
   that Example 1 conforms to Assumption 3.2 (`\label{assum:analysis}`). However, eq. (2.3) with
   $b = 10^{-3}$ and $\alpha = -1$ gives $\langle \Phi_{\mathrm{ex1}}(u)v, w\rangle =
   10^{-3}\int_\Omega uvw + (\int_\Omega u)\int_\Omega vw$, which fails non-negativity on
@@ -595,7 +595,7 @@ private lemma rankTwo_combo_diff {E : Type*} [NormedAddCommGroup E] [NormedSpace
 /-- **Failure of monotonicity of `ex1ExactInteractionOp` even on the positive cone
 $H_{0,+}^1((0,1)^3)$**: there exist $u, v \in H_{0,+}^1((0,1)^3)$ such that
 $\langle \Phi_{\mathrm{ex1}}(u)u - \Phi_{\mathrm{ex1}}(v)v, u - v \rangle < 0$, refuting the
-assertion at lines 716 and 731 of `arXiv:2102.04746v1` that Example 1 satisfies Assumption 3.2. -/
+assertion at lines 716 and 731 of `arXiv:2102.04746v2` that Example 1 satisfies Assumption 3.2. -/
 theorem not_monotone_on_H01Nonneg_ex1ExactInteractionOp :
     ¬ ∀ u ∈ H01Nonneg 3 unitCube3D, ∀ v ∈ H01Nonneg 3 unitCube3D,
       0 ≤ (ex1ExactInteractionOp u u - ex1ExactInteractionOp v v) (u - v) := by
@@ -660,7 +660,7 @@ theorem not_monotone_on_H01Nonneg_ex1ExactInteractionOp :
 
 /-- For any `StepCoeff 3 unitCube3D`, no `NonlinearAssum c` instance can have its nonlinear
 operator $\Phi$ equal to `ex1ExactInteractionOp` (erratum relative to lines 716 and 731 of
-`arXiv:2102.04746v1`). -/
+`arXiv:2102.04746v2`). -/
 theorem not_exists_nonlinearAssum_ex1ExactInteractionOp (c : StepCoeff 3 unitCube3D) :
     ¬ ∃ a : NonlinearAssum c, a.Φ = ex1ExactInteractionOp := by
   rintro ⟨a, ha⟩

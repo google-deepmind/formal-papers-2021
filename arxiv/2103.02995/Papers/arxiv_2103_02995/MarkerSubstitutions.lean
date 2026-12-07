@@ -27,12 +27,12 @@ import TauCeti.GroupTheory.PresentedGroup
 # Section 3 (Part 2A): Two-Relator Embedding and Marker Persistence Lemmas
 
 Formalizes the foundational letter-content, cyclic-reduction, two-relator embedding, and marker
-persistence lemmas used in Section 3 (`\label{sec:Makanin}`, L1130–1305) of Gray and Ruškuc,
+persistence lemmas used in Section 3 (L1130–1305) of Gray and Ruškuc,
 *On groups of units of special and one-relator inverse monoids* (`arXiv:2103.02995v2`), under
 standard Lean axioms.
 
-Downstream applications to Theorem 3.8 (`\label{thm:markers}`), Theorem 3.11 (`\label{thm:posets}`),
-and Corollary 3.13 (`\label{cor:ourMakanin}`) are formalized in
+Downstream applications to Theorem 3.8, Theorem 3.11,
+and Corollary 3.13 are formalized in
 `Papers.arxiv_2103_02995.PrivateMarkers`, `Papers.arxiv_2103_02995.FreeSplitSubst`,
 `Papers.arxiv_2103_02995.OmittedMarkers`, and `Papers.arxiv_2103_02995.PosetMarkers`.
 
@@ -53,12 +53,12 @@ and Corollary 3.13 (`\label{cor:ourMakanin}`) are formalized in
 
 ## Source correspondence
 
-- Lemma 3.9 (`\label{lem:2rel}`, `main.tex` L1147–1166).
-- Lemma 3.10 (`\label{lem:lettersappear}`, L1170–1245).
+- Lemma 3.9 (`main.tex` L1147–1166).
+- Lemma 3.10 (L1170–1245).
 
 ## Formalization notes
 
-- In Lemma 3.10 (`\label{lem:lettersappear}`, L1170–1186), when `|X| = 1` (`r = x₁`) and `p₁` is
+- In Lemma 3.10 (L1170–1186), when `|X| = 1` (`r = x₁`) and `p₁` is
   not cyclically reduced (`p₁ = b a b⁻¹` with private letter `a₁ = b`), the cyclic reduction `a`
   of `r(p₁)` omits `b` (`lettersappear_single_letter_counterexample`). The claim holds
   unconditionally whenever `|X| ≥ 2` (`Nontrivial β`) and for all `X` when `aᵢ` occurs in the
@@ -307,7 +307,7 @@ private lemma map_liftToLetterSubtype {α : Type u} [DecidableEq α] (P : α →
   rw [liftToLetterSubtype, FreeGroup.map.mk, map_liftListToSubtype, FreeGroup.mk_toWord]
 
 /-! ## 2. Embedding One-Relator Factors into Two-Relator Presentations
-(`\label{lem:2rel}`, L1147–1166) -/
+(Lemma 3.9, L1147–1166) -/
 
 /-- Natural homomorphism `PresentedGroup {r₁'} →* PresentedGroup {r₁, r₂}` induced by the
 inclusion `{a : α // a ≠ a₂} → α`. -/
@@ -584,7 +584,7 @@ theorem twoRelator_embeds {α : Type u} [DecidableEq α] {r₁ r₂ : FreeGroup 
   ⟨twoRelator_embeds_left hcr₁ hcr₂ ha₁_mem ha₁_not ha₂_mem ha₂_not hr₁',
     twoRelator_embeds_right hcr₁ hcr₂ ha₁_mem ha₁_not ha₂_mem ha₂_not hr₂'⟩
 
-/-! ## 3. Persistence of Private Marker Letters (`\label{lem:lettersappear}`, L1170–1245) -/
+/-! ## 3. Persistence of Private Marker Letters (Lemma 3.10, L1170–1245) -/
 
 private lemma exists_prefix_suffix_reduce_append {α : Type u} [DecidableEq α]
     {u v : List (α × Bool)} (hu : FreeGroup.IsReduced u) (hv : FreeGroup.IsReduced v) :

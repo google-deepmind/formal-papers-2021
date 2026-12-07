@@ -1,5 +1,7 @@
 # Formalization of arXiv:2102.10704 — *On Well-Connected Sets of Strings*
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Authors**: Peter Frankl and János Pach
 - **Source**: `main.tex` (*The Electronic Journal of Combinatorics* 29(1), P1.17, 2022; arXiv:2102.10704)
 - **Umbrella target**: `Papers.arxiv_2102_10704` (`Papers/arxiv_2102_10704.lean`)

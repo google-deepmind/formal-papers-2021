@@ -17,13 +17,13 @@ import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
-# Moshchevitin and Dubickas Theorems for `arXiv:2104.03405v1`
+# Moshchevitin and Dubickas Theorems for `arXiv:2104.03405v2`
 
 Proves Moshchevitin's relative irrationality-measure oscillation bound (`theorem_B`),
 its linear reciprocal-difference consequence (`corollary_A_of_theorem_B`, `corollary_A`), and
 Dubickas's integer-point unboundedness theorem (`theorem_A`, `theorem_A_not_isBounded`) from
 Section 1 of Nikita Shulga's paper "Rational approximations to two irrational numbers"
-(`arXiv:2104.03405v1`), together with an explicit concrete intended-domain instantiation on
+(`arXiv:2104.03405v2`), together with an explicit concrete intended-domain instantiation on
 $(\sqrt{2}, \tau)$. All proofs hold unconditionally under standard Lean axioms.
 
 ## Main declarations

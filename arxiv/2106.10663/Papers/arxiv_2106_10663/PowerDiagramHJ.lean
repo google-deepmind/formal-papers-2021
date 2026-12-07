@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Fabio Camilli, Adriano Festa, "A system of
    of Hamilton-Jacobi equations characterizing geodesic centroidal tessellations",
-   arXiv:2106.10663 (v1), https://arxiv.org/abs/2106.10663. Original paper copyright (c) 2021
+   arXiv:2106.10663 (v3), https://arxiv.org/abs/2106.10663. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -32,7 +32,7 @@ boundary ties, and capacity-constrained existence for `2 ≤ d`
 (`geodesicPowerCell_ne_target_of_asymmetric`, `not_disjoint_interior_euclideanPowerCell_dim1`,
 `not_exists_euclidean_optimal_power_diagram_dim1`, `gcpd_hj_printed_unshifted_counterexample`,
 `not_disjoint_interior_chebyshev_dim2`) from Section 3 of
-Camilli–Festa (`arXiv:2106.10663v1`).
+Camilli–Festa (`arXiv:2106.10663v3`).
 -/
 
 public section

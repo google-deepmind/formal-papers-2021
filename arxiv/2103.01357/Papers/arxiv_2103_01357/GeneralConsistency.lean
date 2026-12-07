@@ -24,7 +24,7 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 This module formalizes the general Bayesian posterior consistency framework for dependent data
 and misspecified proxy models developed in Section 2 and Appendix A of Tang, Kirch, Lee, and
-Meyer (`arXiv:2103.01357v1`), adapting Shalizi's consistency method without requiring finite
+Meyer (`arXiv:2103.01357v3`), adapting Shalizi's consistency method without requiring finite
 Kullback--Leibler divergence.
 
 ## Main declarations
@@ -58,7 +58,7 @@ Kullback--Leibler divergence.
 
 ## Source correspondence
 
-- `JTSA_arxiv.tex` (`arXiv:2103.01357v1`):
+- `JTSA_arxiv.tex` (`arXiv:2103.01357v3`):
   - Section 2 (`\label{section:2}`): pseudo-posterior definition (`\label{eq:2.1}`),
     Assumptions `\label{ass:2.1}`--`\label{ass:2.3}`, and general posterior consistency
     (`\label{thm:2.1}`).

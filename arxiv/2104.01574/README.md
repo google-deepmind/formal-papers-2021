@@ -1,5 +1,7 @@
 # Formalization of *Hyperplane families creating envelopes* (`arXiv:2104.01574`)
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All references below are to the compiled TeX source `_final_hyperplane_famlies.tex` (`arXiv:2104.01574`, *Nonlinearity* 2022). Each discrepancy has a compiling `C^∞` counterexample in `Papers/arxiv_2104_01574/Theorem1Errata.lean` and a sharp amended theorem in the corresponding module.
@@ -51,7 +53,7 @@ All references below are to the compiled TeX source `_final_hyperplane_famlies.t
 - **Title**: *Hyperplane families creating envelopes*
 - **Author(s)**: Takashi Nishimura
 - **Copyright**: Copyright © 2022 Takashi Nishimura (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.01574 (`arXiv:2104.01574`); DOI: https://doi.org/10.1088/1361-6544/ac61a0; *Nonlinearity* (2022)
+- **Source**: https://arxiv.org/abs/2104.01574 (`arXiv:2104.01574v4`); DOI: https://doi.org/10.1088/1361-6544/ac61a0; *Nonlinearity* (2022)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and accompanying [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

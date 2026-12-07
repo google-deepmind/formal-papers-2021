@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Priyank Srivastava, Guido Cavraro, Jorge
    Cortes, "Agent-Supervisor Coordination for Decentralized Event-Triggered Optimization",
-   arXiv:2109.05356 (v1), https://arxiv.org/abs/2109.05356, DOI:
+   arXiv:2109.05356 (v2), https://arxiv.org/abs/2109.05356, DOI:
    https://doi.org/10.1109/LCSYS.2021.3135510. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -70,7 +70,7 @@ equivalence, and the Proposition 4.2 MIET counterexample formalized in
 
 ## Source correspondence
 
-Anchored to `main.tex` (`arXiv:2109.05356v1`, Sections III–IV):
+Anchored to `main.tex` (`arXiv:2109.05356v2`, Sections III–IV):
 
 - Section III (``, eq (7), Assumption 1): `separableCost`, `separableGrad`,
   `sublevelSet`, `UnconstrainedAssumptions`, `exists_lipschitz_const_sublevel`.
@@ -83,7 +83,7 @@ Anchored to `main.tex` (`arXiv:2109.05356v1`, Sections III–IV):
 
 ## Formalization Notes
 
-In `main.tex` (`arXiv:2109.05356v1`), `` states
+In `main.tex` (`arXiv:2109.05356v2`), `` states
 that the minimum inter-event time is lower bounded by
 $\tau_{\mathrm{paper}} = \frac{1}{\lambda H} \log(\sigma \lambda H / L_g + 1) > 0$. In the
 proof (eq (13), ``), differentiating $|x_i - x_i^k| / |z_i|$ along

@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2102.07722"
     source_category: "arxiv"
     arxiv: "2102.07722"
+    arxiv_version: "v1"
     submitted_date: "2021-07-01"
     doi: "10.1007/s00605-021-01598-6"
     venue: "Monatshefte für Mathematik (Rank #193)"

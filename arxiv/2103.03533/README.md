@@ -1,12 +1,14 @@
 # Formalization of `arXiv:2103.03533`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Dirk Hennig, *Existence and congruence of global attractors for damped and
 forced integrable and nonintegrable discrete nonlinear Schrödinger equations* (`arXiv:2103.03533v1`,
 DOI `10.1007/s10884-021-10104-3`), under **standard Lean axioms** (`propext`, `Classical.choice`,
 `Quot.sound`). All sound definitions and results of Sections I–V are formalized in full (including
 sharp repaired statements for Lemmas IV.1 and IV.2), while Theorem VI.1 is formally disproved
 under standard Lean axioms (`Papers.arxiv_2103_03533.not_congruence_attractors`; see
-`## Refuted Key Results` and `## Formalization Notes`).
+`## Formalization Notes`).
 
 ## Formalization Notes
 
@@ -16,7 +18,7 @@ Schrödinger equations* (`main.tex`, `arXiv:2103.03533v1`, DOI
 `10.1007/s10884-021-10104-3`). All counterexample and disproof theorems below are proved under
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
-### 1. Section VI, Theorem VI.1 (Eq. (41), `main.tex:941-947`) — Refuted Result
+### 1. Section VI, Theorem VI.1 (Eq. (41), `main.tex:941-947`)
 
 - **Compiled claim**: Under hypotheses `(I)–(III)` — namely `(I)` `ψ₀ = φ₀ ∈ B ⊆ B_{R_μ}`,
   `(II)` `(2/δ)‖g‖_{ℓ²} ≤ ‖φ₀‖_{ℓ²} ≤ K_φ ε` (Eq. (12)) with `K_φ ε ≤ R_μ`, and `(III)` the
@@ -40,7 +42,7 @@ standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
   2. In the argument of `main.tex:970-989`, `T_μ(ξ)` and `T_γ(ξ)` depend on the initial set `B`,
      which itself is constrained by `‖φ₀‖ ≤ K_φ ε` as `ε → 0⁺`, so holding `t₀ ≥ max(T_μ, T_γ)`
      fixed while sending `ε → 0⁺` in Theorem III.1 is not justified.
-- **Formalized refutation**:
+- **Formalization**:
   - `Papers.arxiv_2103_03533.nonvacuous_congruence_hypotheses` (`Congruence.lean`): proves joint
     non-vacuity of all standing, repaired Section IV/V, and Theorem VI.1 `(I)–(III)` hypotheses
     together with `0 < Metric.hausdorffSemidist 𝒜_μ 𝒜_γ`, `0 < Metric.hausdorffDist 𝒜_μ 𝒜_γ`, and
@@ -166,20 +168,6 @@ standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
   formal refutation of Theorem VI.1. Section VII (Outlook, `main.tex:998-1024`) consists strictly
   of informal future-work remarks (higher-dimensional lattices, soliton persistence, discrete
   Ginzburg–Landau equations) and contains no numbered theorems to formalize.
-
-## Refuted Key Results
-
-- **Theorem VI.1 (Eq. (41))**: `main.tex:941-947` (`arXiv:2103.03533v1`) asserts that under
-  hypotheses `(I)–(III)` the restricted dfAL attractor `𝒜_μ` and the global dfDNLS attractor `𝒜_γ`
-  satisfy `dist(𝒜_μ, 𝒜_γ) = 0`. This assertion is formally disproved under standard Lean axioms by
-  `Papers.arxiv_2103_03533.not_congruence_attractors` (with explicit non-vacuity witness
-  `Papers.arxiv_2103_03533.nonvacuous_congruence_hypotheses`, using equilibrium
-  `Papers.arxiv_2103_03533.witnessZ` and forcing `Papers.arxiv_2103_03533.witnessG` at
-  `μ = γ = 1`, `δ = 10`, `R_μ = 1`, `r = 3/4`, `r̃ = 1`), where `witnessZ ∈ 𝒜_μ \ 𝒜_γ`, so both
-  `0 < Metric.hausdorffSemidist 𝒜_μ 𝒜_γ` and `0 < Metric.hausdorffDist 𝒜_μ 𝒜_γ`. Full
-  mathematical details appear in `## Formalization Notes`.
-Downstream results not formalized (depend on refuted Theorem VI.1):
-None — Theorem VI.1 is the final theorem in `main.tex`.
 
 ## Module Map
 

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amrita Ghosh, Barbara Niethammer, Juan J.
    L. Velazquez, "Revisiting Shikhmurzaev's approach to the contact line problem",
-   arXiv:2112.12406 (v1), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
+   arXiv:2112.12406 (v4), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -22,7 +22,7 @@ relations for heat fluxes, bulk liquid and gas viscous stresses `(2.52)`–`(2.5
 viscous stresses and dilatational laws `(2.56)`–`(2.57)`, normal mass transfer `(2.58)`, tangential
 traction slip `(2.59)`/`(2.61)`, and interfacial tangential velocities `(2.60)`/`(2.62)`, Second-Law
 non-negativity (`σ ≥ 0`) across bulk and interfacial phases, and deviatoric trace discrepancies and
-curved-cylinder counterexamples for `(2.53)` and `(2.56)` (`arXiv:2112.12406v1`, Sections 1 and
+curved-cylinder counterexamples for `(2.53)` and `(2.56)` (`arXiv:2112.12406v4`, Sections 1 and
 2.3.2), proved under standard Lean axioms.
 
 ## Main declarations
@@ -37,7 +37,8 @@ curved-cylinder counterexamples for `(2.53)` and `(2.56)` (`arXiv:2112.12406v1`,
   `Papers.arxiv_2112_12406.gasViscousStressSource`,
   `Papers.arxiv_2112_12406.gasViscousStressDeviatoric`: bulk Onsager linear laws, Newtonian
   stress `(2.52)` divergence identity, and gas stress `(2.53)` trace analysis.
-* `Papers.arxiv_2112_12406.surfaceViscousStressSource`,
+* `Papers.arxiv_2112_12406.scalarTangentialGrad_inv`,
+  `Papers.arxiv_2112_12406.surfaceViscousStressSource`,
   `Papers.arxiv_2112_12406.surfaceViscousStressDeviatoric`,
   `Papers.arxiv_2112_12406.IsSurfaceDilatationalLaw`,
   `Papers.arxiv_2112_12406.IsOnsagerMassTransferLaw`,
@@ -55,15 +56,15 @@ curved-cylinder counterexamples for `(2.53)` and `(2.56)` (`arXiv:2112.12406v1`,
 
 ## Source correspondence
 
-* `new.tex`: Section 1 (`\label{dynamic_CA}`, lines 100–112) and
-  Section 2.3.2 (`\label{2..}`, lines 631–682).
+* `Revision_new.tex`: Section 1 (`(1.1)`, lines 101–113) and
+  Section 2.3.2 (`(2.52)`–`(2.62)`, lines 637–690).
 
 ## Formalization Notes
 
-* `(2.53)` (`\label{2...}`, line 655): writes full `D v^G` in `S^G` alongside
+* `(2.53)` (line 662): writes full `D v^G` in `S^G` alongside
   `p^G - P^G = (c^G / T) div v^G`, giving `((c^G + b^G / 3) / T) div v^G` unless the traceless
   strain rate `D v^G - (1/3)(div v^G) I` is used.
-* `(2.56)` (`\label{29}`, line 665): writes full `D v^s_i` for `S^s_i + P^s_i P_i`, giving
+* `(2.56)` (line 673): writes full `D v^s_i` for `S^s_i + P^s_i P_i`, giving
   `P^s_i - (b^s_i / (2 T)) div_Σ v^s_i` unless `D v^s_i - (1/2)(div_Σ v^s_i) P_i` is used.
 -/
 public section
@@ -187,7 +188,7 @@ theorem IsDynamicContactAngleLaw.vc_neg_iff_gt_on_Icc {vc θd θe : ℝ} {F : �
     fun h ↦ Real.strictAntiOn_cos hθe hθd h⟩
 
 /-- Classical directional Navier-slip condition along `τ`:
-`v^L ⬝ᵥ n = v^S ⬝ᵥ n` and `τ ⬝ᵥ (S n) = β ((v^L - v^S) ⬝ᵥ τ)` (Section 1, line 109). -/
+`v^L ⬝ᵥ n = v^S ⬝ᵥ n` and `τ ⬝ᵥ (S n) = β ((v^L - v^S) ⬝ᵥ τ)` (Section 1, line 110). -/
 def IsClassicalNavierSlip (vL vS : Fin 3 → ℝ) (S : Matrix (Fin 3) (Fin 3) ℝ)
     (n τ : Fin 3 → ℝ) (β : ℝ) : Prop :=
   dotProduct vL n = dotProduct vS n ∧ dotProduct τ (S *ᵥ n) = β * dotProduct (vL - vS) τ
@@ -251,7 +252,7 @@ end BenchmarkLaws
 
 section OnsagerLinearLaws
 
-/-- Coupled Onsager liquid heat flux `J_q^L = a^L ∇_x(T⁻¹) + a_{T,v} : (T⁻¹ Dv^L)` (line 643). -/
+/-- Coupled Onsager liquid heat flux `J_q^L = a^L ∇_x(T⁻¹) + a_{T,v} : (T⁻¹ Dv^L)` (line 651). -/
 def onsagerLiquidHeatFlux (aL : ℝ) (aTv : Fin 3 → Matrix (Fin 3) (Fin 3) ℝ)
     (T : (Fin 3 → ℝ) → ℝ) (vL : (Fin 3 → ℝ) → (Fin 3 → ℝ)) (x : Fin 3 → ℝ) : Fin 3 → ℝ :=
   aL • ambientGrad (fun y ↦ (T y)⁻¹) x + fun i ↦ ⟪aTv i, (T x)⁻¹ • symmGradVec vL x⟫_ℝ
@@ -267,7 +268,7 @@ theorem onsagerLiquidHeatFlux_def (aL : ℝ) (aTv : Fin 3 → Matrix (Fin 3) (Fi
       aL * ambientGrad (fun y ↦ (T y)⁻¹) x i + ⟪aTv i, (T x)⁻¹ • symmGradVec vL x⟫_ℝ := by rfl
 
 /-- Coupled Onsager liquid viscous stress `S̃^L = ∑_i (∇_x(T⁻¹))_i a_{v,T,i} + (b^L / T) Dv^L`
-(line 644). -/
+(line 652). -/
 def onsagerLiquidTracelessStress (avT : Fin 3 → Matrix (Fin 3) (Fin 3) ℝ) (bL : ℝ)
     (T : (Fin 3 → ℝ) → ℝ) (vL : (Fin 3 → ℝ) → (Fin 3 → ℝ)) (x : Fin 3 → ℝ) :
     Matrix (Fin 3) (Fin 3) ℝ :=
@@ -377,7 +378,7 @@ theorem ambientDivTensor_liquidNewtonianStress_of_div_eq_zero {PL : (Fin 3 → �
   rw [heq, ambientDivTensor_add hP_d hμ2D_d, hnegP, ambientDivTensor_const_smul μ h2D_d,
     ambientDivTensor_two_smul_symmGradVec_of_div_eq_zero hvL hdiv]
 
-/-- Exact source text of gas viscous stress `(2.53)` (`\label{2...}`, line 655). -/
+/-- Exact source text of gas viscous stress `(2.53)` (line 662). -/
 def gasViscousStressSource (pG bG cG T : ℝ) (vG : (Fin 3 → ℝ) → (Fin 3 → ℝ))
     (x : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   -pG • (1 : Matrix (Fin 3) (Fin 3) ℝ) +
@@ -500,7 +501,7 @@ theorem fourierSurfaceHeatFlux_eq_smul_scalarTangentialGrad_inv (as : ℝ) (n : 
     fourierSurfaceHeatFlux as n T x = as • scalarTangentialGrad n (fun y ↦ (T y)⁻¹) x := by
   rw [fourierSurfaceHeatFlux_def, scalarTangentialGrad_inv n hT hT0, smul_smul]; congr 1; ring
 
-/-- Exact source text of interfacial viscous stress `(2.56)` (`\label{29}`, line 665). -/
+/-- Exact source text of interfacial viscous stress `(2.56)` (line 673). -/
 def surfaceViscousStressSource (n : Fin 3 → ℝ) (Ps bs T : ℝ)
     (vs : (Fin 3 → ℝ) → (Fin 3 → ℝ)) (x : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   -Ps • tangentProj n + (bs / T) • surfaceSymmGrad n vs x
@@ -623,7 +624,7 @@ theorem exists_curved_surfaceViscousStressSource_discrepancy :
   rw [surfaceMechPressure_surfaceViscousStressSource hn_u, hdiv]; norm_num
 
 /-- Interfacial dilatational law `p^s_i - P^s_i = (c^s_i / T)(div_Σ v^s_{i,τ} + κ_Σ v^s_{i,n})`
-(`(2.57)`, line 666). -/
+(`(2.57)`, line 674). -/
 def IsSurfaceDilatationalLaw (ps Ps cs T : ℝ) (nField vτ : (Fin 3 → ℝ) → (Fin 3 → ℝ))
     (vsn : ℝ) (x : Fin 3 → ℝ) : Prop :=
   ps - Ps = (cs / T) * (vecSurfaceDiv (nField x) vτ x + meanCurvature nField x * vsn)
@@ -648,7 +649,7 @@ theorem surfaceViscousStress_zero_viscosity {nField vτ : (Fin 3 → ℝ) → (F
   rw [isSurfaceDilatationalLaw_iff, zero_div, zero_mul, sub_eq_zero] at hdil
   subst hdil; exact ⟨rfl, surfaceViscousStress_zero_shear (nField x) ps T vτ x⟩
 
-/-- Onsager interfacial normal mass-transfer law `(2.58)` (`\label{35}`, line 667). -/
+/-- Onsager interfacial normal mass-transfer law `(2.58)` (line 675). -/
 def IsOnsagerMassTransferLaw (ρL vLn vsn ki T μs μL pL : ℝ) (SL : Matrix (Fin 3) (Fin 3) ℝ)
     (n : Fin 3 → ℝ) : Prop :=
   ρL * (vLn - vsn) =
@@ -665,7 +666,7 @@ theorem isOnsagerMassTransferLaw_def (ρL vLn vsn ki T μs μL pL : ℝ)
   Iff.rfl
 
 /-- Onsager tangential traction-slip relation `(1/2)[(S₁ + S₂) n]_τ = (β / T)(v₁ - v₂)_τ`
-(`(2.59)` `\label{32.}` and `(2.61)`, lines 668, 672). -/
+(`(2.59)` and `(2.61)`, lines 676, 680). -/
 def IsOnsagerTangentialSlipLaw (S₁ S₂ : Matrix (Fin 3) (Fin 3) ℝ) (v₁ v₂ n : Fin 3 → ℝ)
     (β T : ℝ) : Prop :=
   (2 : ℝ)⁻¹ • tangentialComp ((S₁ + S₂) *ᵥ n) n = (β / T) • tangentialComp (v₁ - v₂) n
@@ -679,7 +680,7 @@ theorem isOnsagerTangentialSlipLaw_def (S₁ S₂ : Matrix (Fin 3) (Fin 3) ℝ) 
   Iff.rfl
 
 /-- Onsager interfacial tangential velocity `(1/2)(v₁ + v₂)_τ - α T [(S₁ - S₂) n]_τ`
-(`(2.60)` `\label{32..}` and `(2.62)`, lines 671, 676). -/
+(`(2.60)` and `(2.62)`, lines 679, 684). -/
 def onsagerSurfaceTangentialVel (S₁ S₂ : Matrix (Fin 3) (Fin 3) ℝ) (v₁ v₂ n : Fin 3 → ℝ)
     (α T : ℝ) : Fin 3 → ℝ :=
   (2 : ℝ)⁻¹ • tangentialComp (v₁ + v₂) n - (α * T) • tangentialComp ((S₁ - S₂) *ᵥ n) n
@@ -693,7 +694,7 @@ theorem onsagerSurfaceTangentialVel_def (S₁ S₂ : Matrix (Fin 3) (Fin 3) ℝ)
       (2 : ℝ)⁻¹ * tangentialComp (v₁ + v₂) n i - (α * T) * tangentialComp ((S₁ - S₂) *ᵥ n) n i := by
   rfl
 
-/-- Onsager interfacial tangential velocity law (`(2.60)` `\label{32..}` and `(2.62)`). -/
+/-- Onsager interfacial tangential velocity law (`(2.60)` and `(2.62)`). -/
 def IsOnsagerSurfaceTangentialVelLaw (vs : Fin 3 → ℝ) (S₁ S₂ : Matrix (Fin 3) (Fin 3) ℝ)
     (v₁ v₂ n : Fin 3 → ℝ) (α T : ℝ) : Prop :=
   tangentialComp vs n = onsagerSurfaceTangentialVel S₁ S₂ v₁ v₂ n α T

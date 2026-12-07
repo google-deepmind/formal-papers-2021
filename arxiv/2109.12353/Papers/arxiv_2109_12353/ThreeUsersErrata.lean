@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Avijit Mandal, Rajarshi Bhattacharjee,
    Abhishek Sinha, "Optimizing Age-of-Information in Adversarial Environments with Channel State
-   Information", arXiv:2109.12353 (v1), https://arxiv.org/abs/2109.12353. Original paper
+   Information", arXiv:2109.12353 (v2), https://arxiv.org/abs/2109.12353. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.Tactic
 # Formal Counterexamples for Appendix Cases 2 and 3
 
 This module formalizes the two explicit 3-user `MA-CSIT` counterexample trajectories for
-arXiv:2109.12353v1 (`README.md`, `## Formalization Notes`):
+arXiv:2109.12353v2 (`README.md`, `## Formalization Notes`):
 
 - **Appendix Case 3 Counterexample** (`case3CounterEnv`, `case3CounterMA`,
   `errata_appendix_case3_counterexample`): $T = 26$ adversarial channel sequence refuting the

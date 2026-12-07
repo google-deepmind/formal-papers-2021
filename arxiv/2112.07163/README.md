@@ -1,10 +1,12 @@
 # Minimization of Stochastic First-Order Oracle Complexity of Adaptive Methods for Nonconvex Optimization
 
-Lean 4 formalization of Hideaki Iiduka, *"Minimization of Stochastic First-order Oracle Complexity of Adaptive Methods for Nonconvex Optimization"* (`arXiv:2112.07163v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Hideaki Iiduka, *"Minimization of Stochastic First-order Oracle Complexity of Adaptive Methods for Nonconvex Optimization"* (`arXiv:2112.07163v2`).
 
 ## Formalization Notes
 
-The notes below record mathematical discrepancies between the compiled theorem/table statements and the proofs in Hideaki Iiduka, *"Minimization of Stochastic First-order Oracle Complexity of Adaptive Methods for Nonconvex Optimization"*, `arXiv:2112.07163v1` (`iiduka2021.tex`), together with compiling counterexamples in [`ErrataCounterexamples.lean`](Papers/arxiv_2112_07163/ErrataCounterexamples.lean) and the sharp formulations proved in [`CriticalBatch.lean`](Papers/arxiv_2112_07163/CriticalBatch.lean) and [`BiasCorrectedPreconditioners.lean`](Papers/arxiv_2112_07163/BiasCorrectedPreconditioners.lean).
+The notes below record mathematical discrepancies between the compiled theorem/table statements and the proofs in Hideaki Iiduka, *"Minimization of Stochastic First-order Oracle Complexity of Adaptive Methods for Nonconvex Optimization"*, `arXiv:2112.07163v2` (`iiduka2021.tex`), together with compiling counterexamples in [`ErrataCounterexamples.lean`](Papers/arxiv_2112_07163/ErrataCounterexamples.lean) and the sharp formulations proved in [`CriticalBatch.lean`](Papers/arxiv_2112_07163/CriticalBatch.lean) and [`BiasCorrectedPreconditioners.lean`](Papers/arxiv_2112_07163/BiasCorrectedPreconditioners.lean).
 
 ### 1. Step-Bound Inequality Direction in Theorem 3.1
 
@@ -44,16 +46,16 @@ The notes below record mathematical discrepancies between the compiled theorem/t
 - **Title**: *Minimization of Stochastic First-order Oracle Complexity of Adaptive Methods for Nonconvex Optimization*
 - **Author(s)**: Hideaki Iiduka
 - **Copyright**: Copyright © 2021 Hideaki Iiduka (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.07163 (`arXiv:2112.07163v1`); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2112.07163 (`arXiv:2112.07163v2`); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-All mathematical definitions, algorithms, lemmas, propositions, theorems, and proofs in `arXiv:2112.07163v1` (Sections 1.3, 2, 3, and Appendix A.1–A.5) are formalized in Lean 4 inside `namespace Papers.arxiv_2112_07163` under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`). Section 4 and Tables 2–5 present empirical ResNet-20 / CIFAR-10 timing and accuracy benchmarks rather than mathematical statements and are outside the scope of this formalization.
+All mathematical definitions, algorithms, lemmas, propositions, theorems, and proofs in `arXiv:2112.07163v2` (Sections 1.3, 2, 3, and Appendix A.1–A.5) are formalized in Lean 4 inside `namespace Papers.arxiv_2112_07163` under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`). Section 4 and Tables 2–5 present empirical ResNet-20 / CIFAR-10 timing and accuracy benchmarks rather than mathematical statements and are outside the scope of this formalization.
 
-Minor statement-level discrepancies between the main-text theorem displays and the Appendix proofs in `arXiv:2112.07163v1` are documented alongside compiling counterexamples and sharp amended formulations in `## Formalization Notes`.
+Minor statement-level discrepancies between the main-text theorem displays and the Appendix proofs in `arXiv:2112.07163v2` are documented alongside compiling counterexamples and sharp amended formulations in `## Formalization Notes`.
 
 ## Module Map
 

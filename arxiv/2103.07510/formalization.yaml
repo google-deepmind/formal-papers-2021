@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "Papers.arxiv_2103_07510"
-  description: "Lean 4 formalization of \"Efficient estimation of Pauli observables by derandomization\" (arXiv:2103.07510v2)."
+  description: "Lean 4 formalization of \"Efficient estimation of Pauli observables by derandomization\" (arXiv:2103.07510v1)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -22,10 +22,10 @@ sources:
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2021
-    url: "https://arxiv.org/abs/2103.07510v2"
+    url: "https://arxiv.org/abs/2103.07510v1"
     source_category: "arxiv"
     arxiv: "2103.07510"
-    arxiv_version: "v2"
+    arxiv_version: "v1"
     doi: "10.1103/PhysRevLett.127.030503"
     language: "en"
     note: "arXiv open-access under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)."

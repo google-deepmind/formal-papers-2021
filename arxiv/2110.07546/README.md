@@ -1,5 +1,7 @@
 # Active SLAM over Continuous Trajectory and Control: A Covariance-Feedback Approach
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical formulation, closed-loop affine-quadratic regulator, differentiable field-of-view sensor model, EKF-SLAM innovation-zeroing property, and analytic Riccati Jacobians from Shumon Koga, Arash Asgharivaskasi, and Nikolay Atanasov, *Active SLAM over Continuous Trajectory and Control: A Covariance-Feedback Approach* (`arXiv:2110.07546v1`).
 
 ## Source & Attribution

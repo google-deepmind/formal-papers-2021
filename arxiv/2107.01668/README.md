@@ -1,9 +1,11 @@
 # Position-Dependent Mass Dirac Equation and Local Fermi Velocity (`arXiv:2107.01668`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Overview
 
 This directory contains a complete, `0`-`sorry`, `0`-megatheorem Lean 4 formalization of Rahul
-Ghosh, *"Position-dependent mass Dirac equation and local Fermi velocity"* (`arXiv:2107.01668v1`,
+Ghosh, *"Position-dependent mass Dirac equation and local Fermi velocity"* (`arXiv:2107.01668v2`,
 *J. Phys. A: Math. Theor.* **55** 015307, 2022).
 
 The paper investigates $(1+1)$-dimensional Dirac fermions with a spatially varying local Fermi
@@ -56,7 +58,7 @@ eigenstates, and its partner rational double-well potential.
 - **Title**: *Position-dependent mass Dirac equation and local Fermi velocity*
 - **Author(s)**: Rahul Ghosh
 - **Copyright**: Copyright © 2021 Rahul Ghosh (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.01668 (`arXiv:2107.01668v1`); DOI: https://doi.org/10.1088/1751-8121/ac3ce0; Published in J. Phys. A: Math. Theor. 55 015307 (2022)
+- **Source**: https://arxiv.org/abs/2107.01668 (`arXiv:2107.01668v2`); DOI: https://doi.org/10.1088/1751-8121/ac3ce0; Published in J. Phys. A: Math. Theor. 55 015307 (2022)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` documentation are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

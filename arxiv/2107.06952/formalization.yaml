@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2107.06952"
     source_category: "arxiv"
     arxiv: "2107.06952"
+    arxiv_version: "v1"
     venue: "Integers 21 (2021), Paper No. A27, 26 pp"
 
 related_formalizations:

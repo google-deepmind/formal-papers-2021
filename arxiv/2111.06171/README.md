@@ -1,12 +1,14 @@
 # Convergence and Stability of the Stochastic Proximal Point Algorithm with Momentum
 
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Junhyung Lyle Kim, Panos Toulis, and Anastasios Kyrillidis**,
 *"Convergence and Stability of the Stochastic Proximal Point Algorithm with Momentum"*
-(`arXiv:2111.06171v2`, submitted 2021-11-11, revised 2023-06-26; L4DC 2022 camera-ready).
+(`arXiv:2111.06171v5`, submitted 2021-11-11, revised 2023-06-26; L4DC 2022 camera-ready).
 
 ## Formalization Notes
 
-During formalization of Kim, Toulis, and Kyrillidis, *"Convergence and Stability of the Stochastic Proximal Point Algorithm with Momentum"* (`arXiv:2111.06171v2`, compiled sources `sppam-l4dc2022-final.tex` and `supplement.tex`), five discrepancies and one omitted stability hypothesis were identified between compiled statements in the preprint and the underlying mathematical identities under the paper's standing assumptions. Each discrepancy is accompanied below by a compiling Lean counterexample on genuine carriers and a sharp amended theorem in `namespace Papers.arxiv_2111_06171`.
+During formalization of Kim, Toulis, and Kyrillidis, *"Convergence and Stability of the Stochastic Proximal Point Algorithm with Momentum"* (`arXiv:2111.06171v5`, compiled sources `sppam-l4dc2022-final.tex` and `supplement.tex`), five discrepancies and one omitted stability hypothesis were identified between compiled statements in the preprint and the underlying mathematical identities under the paper's standing assumptions. Each discrepancy is accompanied below by a compiling Lean counterexample on genuine carriers and a sharp amended theorem in `namespace Papers.arxiv_2111_06171`.
 
 ---
 
@@ -88,7 +90,7 @@ During formalization of Kim, Toulis, and Kyrillidis, *"Convergence and Stability
 - **Title**: *Convergence and Stability of the Stochastic Proximal Point Algorithm with Momentum*
 - **Author(s)**: Junhyung Lyle Kim, Panos Toulis, Anastasios Kyrillidis
 - **Copyright**: Copyright © 2021 Junhyung Lyle Kim, Panos Toulis, Anastasios Kyrillidis (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.06171 (`arXiv:2111.06171v2`, submitted 2021-11-11, revised 2023-06-26); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2111.06171 (`arXiv:2111.06171v5`, submitted 2021-11-11, revised 2023-06-26); arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -97,7 +99,7 @@ During formalization of Kim, Toulis, and Kyrillidis, *"Convergence and Stability
 
 Every definition, standing assumption, lemma, proposition, theorem, corollary, and algorithmic reduction in the compiled TeX manuscript (`sppam-l4dc2022-final.tex`, Sections 1–5, and `supplement.tex`, Sections A–C) is formalized in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero external megatheorem axioms or open-conjecture assumptions. All declarations live inside `namespace Papers.arxiv_2111_06171` and build directly on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers (`EuclideanSpace ℝ ι`, `Matrix`, `StrongConvexOn`, `TauCeti.HasLipschitzGrad`, `TauCeti.IsPolyakLojasiewicz`, `TauCeti.proximalMap`, `MeasureTheory.Filtration`, `MeasureTheory.condExp`, `Measure.infinitePi`, and `Set.uIcc`).
 
-Five statement and formula discrepancies—together with compiling counterexamples on genuine carriers satisfying all standing assumptions of the paper and sharp amended theorems—plus one omitted stability hypothesis in Theorem 9 identified in `arXiv:2111.06171v2` during formalization are documented in `## Formalization Notes`. Empirical runtime plots in Figures 1–2 are numerical illustrations of the analytical regions and generalized linear model reductions proved here.
+Five statement and formula discrepancies—together with compiling counterexamples on genuine carriers satisfying all standing assumptions of the paper and sharp amended theorems—plus one omitted stability hypothesis in Theorem 9 identified in `arXiv:2111.06171v5` during formalization are documented in `## Formalization Notes`. Empirical runtime plots in Figures 1–2 are numerical illustrations of the analytical regions and generalized linear model reductions proved here.
 
 ## Module Architecture
 

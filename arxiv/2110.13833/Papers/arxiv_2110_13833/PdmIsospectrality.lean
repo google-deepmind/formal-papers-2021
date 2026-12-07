@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Omar Mustafa, "Confined Klein-Gordon
    oscillator from a (2+1)-dimensional G\"{u}rses to a G\"{u}rses or a pseudo-G\"{u}rses
-   space-time backgrounds: Invariance and isospectrality", arXiv:2110.13833 (v1),
+   space-time backgrounds: Invariance and isospectrality", arXiv:2110.13833 (v2),
    https://arxiv.org/abs/2110.13833, DOI: https://doi.org/10.1140/epjc/s10052-022-10085-7.
    Public domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
@@ -27,7 +27,7 @@ import Mathlib.MeasureTheory.Function.JacobianOneDim
 import Mathlib.MeasureTheory.Function.L2Space
 
 /-! # PDM Intertwining, `L²` Isospectrality, and Gürses / Pseudo-Gürses Deformations
-Formalizes Sections 3–5 (Eqs. 22–48) and Note 2 of `Gurses-PDM.tex` (`arXiv:2110.13833v1`)
+Formalizes Sections 3–5 (Eqs. 22–48) and Note 2 of `Gurses-PDM.tex` (`arXiv:2110.13833v2`)
 under standard Lean axioms: covariant pullback, PDM intertwining, `L²` equivalence,
 Gürses-to-Gürses, pseudo-Gürses, and the Eq. (47) counterexample (`erratumPdmSol`, positive
 `L²(1, ∞)` solving repaired Eq. (46) and failing literal Eq. (47) on `(1, ∞)`). -/

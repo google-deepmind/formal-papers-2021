@@ -52,7 +52,7 @@ $(x, u)$ Lipschitz continuity bounds.
 
 ## Source correspondence
 
-In `arXiv:2110.00912v1`:
+In `arXiv:2110.00912v4`:
 - Section `\ref{sec:observer_design}`, Proposition 2 (``,
   `\eqref{eq:Lipschitz_function_form}`):
   `actmLipschitzConst`, `actmLipschitzConst_eq_formula`,

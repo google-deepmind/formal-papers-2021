@@ -1,5 +1,7 @@
 # Modeling the interplay between seasonal flu outcomes and individual vaccination decisions (`arXiv:2101.07926v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the coupled seasonal influenza SIR and behavioral vaccination decision model from Irena Papst, Kevin P. O'Keeffe, and Steven H. Strogatz, *Modeling the interplay between seasonal flu outcomes and individual vaccination decisions* (`arXiv:2101.07926v1`).
 
 ## Scope

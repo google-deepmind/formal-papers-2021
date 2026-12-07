@@ -30,28 +30,27 @@ continuity on `[0, ∞) × ℝ`, together with algebraic and calculus closure le
 
 ## Main declarations
 
-* `Papers.«arxiv-2101.03250».partial1`, `partial2`, `partial22`: partial derivatives of
+* `Papers.arxiv_2101_03250.partial1`, `partial2`, `partial22`: partial derivatives of
   `g : ℝ → ℝ → ℝ` with respect to its first and second entries.
-* `Papers.«arxiv-2101.03250».IsC00`, `IsC11`, `IsC12`: bivariate continuity and continuous partial
+* `Papers.arxiv_2101_03250.IsC00`, `IsC11`, `IsC12`: bivariate continuity and continuous partial
   differentiability classes, with closure under arithmetic, `ContDiff`, separable products, and
   first-entry translation.
-* `Papers.«arxiv-2101.03250».HasLinearGrowth`, `IsLocallyLipschitzHalfPlane`,
+* `Papers.arxiv_2101_03250.HasLinearGrowth`, `IsLocallyLipschitzHalfPlane`,
   `IsSecondEntryLipschitzWith`, `IsSecondEntryLipschitz`: growth and Lipschitz classes on
   `[0, ∞) × ℝ` and `exists_isSecondEntryLipschitz_not_hasLinearGrowth_not_isLocallyLipschitz`.
 
 ## Source correspondence
 
-* `On_Wong_Zakai_approximations_for_MMSDE.tex`, Section 2
-  (`\label{sec:stochasticcalculus}`, lines 296--407).
+* `On_Wong_Zakai_approximations_for_MMSDE.tex`, Section 2 (lines 296--407).
 
 ## Formalization notes
 
-* Section 2 (line 389 of `arXiv:2101.03250v1`) writes linear growth one-sidedly as
+* Section 2 (line 389 of `arXiv:2101.03250v2`) writes linear growth one-sidedly as
   `g(t, x) ≤ E(1 + t + |x|)` whereas the paper's proofs use `|g(t, x)| ≤ E(1 + t + |x|)`;
   `HasLinearGrowth` formalizes the standard two-sided magnitude bound.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Topology
 
@@ -62,28 +61,30 @@ namespace Papers.arxiv_2101_03250
 section Regularity
 
 /-- Partial derivative `∂₁ g (t, x)` of `g : ℝ → ℝ → ℝ` with respect to its first entry. -/
-noncomputable def partial1 (g : ℝ → ℝ → ℝ) (t x : ℝ) : ℝ := deriv (fun s ↦ g s x) t
-theorem partial1_def (g : ℝ → ℝ → ℝ) : partial1 g = fun t x ↦ deriv (fun s ↦ g s x) t := rfl
+@[expose] noncomputable def partial1 (g : ℝ → ℝ → ℝ) (t x : ℝ) : ℝ := deriv (fun s ↦ g s x) t
+theorem partial1_def (g : ℝ → ℝ → ℝ) : partial1 g = fun t x ↦ deriv (fun s ↦ g s x) t := by rfl
 @[simp, grind =]
-theorem partial1_apply (g : ℝ → ℝ → ℝ) (t x : ℝ) : partial1 g t x = deriv (fun s ↦ g s x) t := rfl
+theorem partial1_apply (g : ℝ → ℝ → ℝ) (t x : ℝ) : partial1 g t x = deriv (fun s ↦ g s x) t := by
+  rfl
 
 /-- Partial derivative `∂₂ g (t, x)` of `g : ℝ → ℝ → ℝ` with respect to its second entry. -/
-noncomputable def partial2 (g : ℝ → ℝ → ℝ) (t x : ℝ) : ℝ := deriv (fun y ↦ g t y) x
-theorem partial2_def (g : ℝ → ℝ → ℝ) : partial2 g = fun t x ↦ deriv (fun y ↦ g t y) x := rfl
+@[expose] noncomputable def partial2 (g : ℝ → ℝ → ℝ) (t x : ℝ) : ℝ := deriv (fun y ↦ g t y) x
+theorem partial2_def (g : ℝ → ℝ → ℝ) : partial2 g = fun t x ↦ deriv (fun y ↦ g t y) x := by rfl
 @[simp, grind =]
-theorem partial2_apply (g : ℝ → ℝ → ℝ) (t x : ℝ) : partial2 g t x = deriv (fun y ↦ g t y) x := rfl
+theorem partial2_apply (g : ℝ → ℝ → ℝ) (t x : ℝ) : partial2 g t x = deriv (fun y ↦ g t y) x := by
+  rfl
 
 /-- Iterated second spatial partial derivative `∂₂₂ g (t, x) = ∂₂ (∂₂ g) (t, x)`. -/
-noncomputable def partial22 (g : ℝ → ℝ → ℝ) (t x : ℝ) : ℝ := partial2 (partial2 g) t x
-theorem partial22_def (g : ℝ → ℝ → ℝ) : partial22 g = partial2 (partial2 g) := rfl
+@[expose] noncomputable def partial22 (g : ℝ → ℝ → ℝ) (t x : ℝ) : ℝ := partial2 (partial2 g) t x
+theorem partial22_def (g : ℝ → ℝ → ℝ) : partial22 g = partial2 (partial2 g) := by rfl
 theorem partial22_eq_partial2 (g : ℝ → ℝ → ℝ) (t x : ℝ) :
-    partial22 g t x = partial2 (partial2 g) t x := rfl
+    partial22 g t x = partial2 (partial2 g) t x := by rfl
 @[simp, grind =]
 theorem partial22_apply (g : ℝ → ℝ → ℝ) (t x : ℝ) :
-    partial22 g t x = deriv (fun y ↦ deriv (fun z ↦ g t z) y) x := rfl
+    partial22 g t x = deriv (fun y ↦ deriv (fun z ↦ g t z) y) x := by rfl
 
 /-- Joint continuity class `𝒞^{0,0}` for functions `g : ℝ → ℝ → ℝ`. -/
-def IsC00 (g : ℝ → ℝ → ℝ) : Prop := Continuous (Function.uncurry g)
+@[expose] def IsC00 (g : ℝ → ℝ → ℝ) : Prop := Continuous (Function.uncurry g)
 @[simp, grind =]
 theorem isC00_iff (g : ℝ → ℝ → ℝ) : IsC00 g ↔ Continuous (Function.uncurry g) := Iff.rfl
 
@@ -112,11 +113,11 @@ theorem IsC00.isCompact_exists_bound {g : ℝ → ℝ → ℝ} (hg : IsC00 g) {K
 
 /-- Regularity class `𝒞^{1,1}` of jointly continuous functions `g : ℝ → ℝ → ℝ` differentiable in
 each variable with jointly continuous partial derivatives `∂₁ g` and `∂₂ g`. -/
-def IsC11 (g : ℝ → ℝ → ℝ) : Prop :=
+@[expose] def IsC11 (g : ℝ → ℝ → ℝ) : Prop :=
   Continuous (Function.uncurry g) ∧
     (∀ x, Differentiable ℝ (fun t ↦ g t x)) ∧ (∀ t, Differentiable ℝ (fun x ↦ g t x)) ∧
     Continuous (Function.uncurry (partial1 g)) ∧ Continuous (Function.uncurry (partial2 g))
-@[simp, grind =]
+@[grind =]
 theorem isC11_iff (g : ℝ → ℝ → ℝ) :
     IsC11 g ↔ Continuous (Function.uncurry g) ∧
       (∀ x, Differentiable ℝ (fun t ↦ g t x)) ∧ (∀ t, Differentiable ℝ (fun x ↦ g t x)) ∧
@@ -135,10 +136,10 @@ theorem IsC11.continuous_partial2 {g : ℝ → ℝ → ℝ} (hg : IsC11 g) :
 
 /-- Regularity class `𝒞^{1,2}` of `IsC11` functions whose spatial derivative `∂₂ g` is
 differentiable in the spatial variable with jointly continuous second spatial derivative `∂₂₂ g`. -/
-def IsC12 (g : ℝ → ℝ → ℝ) : Prop :=
+@[expose] def IsC12 (g : ℝ → ℝ → ℝ) : Prop :=
   IsC11 g ∧ (∀ t, Differentiable ℝ (fun x ↦ partial2 g t x)) ∧
     Continuous (Function.uncurry (partial22 g))
-@[simp, grind =]
+@[grind =]
 theorem isC12_iff (g : ℝ → ℝ → ℝ) :
     IsC12 g ↔ IsC11 g ∧ (∀ t, Differentiable ℝ (fun x ↦ partial2 g t x)) ∧
       Continuous (Function.uncurry (partial22 g)) := Iff.rfl
@@ -151,15 +152,15 @@ theorem IsC12.continuous_partial22 {g : ℝ → ℝ → ℝ} (hg : IsC12 g) :
     Continuous (Function.uncurry (partial22 g)) := hg.2.2
 
 /-- Half-plane time derivative `∂₁^+ g (t, x) = derivWithin (fun s ↦ g s x) [0, ∞) t`. -/
-noncomputable def partial1Within (g : ℝ → ℝ → ℝ) (t x : ℝ) : ℝ :=
+@[expose] noncomputable def partial1Within (g : ℝ → ℝ → ℝ) (t x : ℝ) : ℝ :=
   derivWithin (fun s ↦ g s x) (Set.Ici (0 : ℝ)) t
 
 theorem partial1Within_def (g : ℝ → ℝ → ℝ) :
-    partial1Within g = fun t x ↦ derivWithin (fun s ↦ g s x) (Set.Ici (0 : ℝ)) t := rfl
+    partial1Within g = fun t x ↦ derivWithin (fun s ↦ g s x) (Set.Ici (0 : ℝ)) t := by rfl
 
 @[simp, grind =]
 theorem partial1Within_apply (g : ℝ → ℝ → ℝ) (t x : ℝ) :
-    partial1Within g t x = derivWithin (fun s ↦ g s x) (Set.Ici (0 : ℝ)) t := rfl
+    partial1Within g t x = derivWithin (fun s ↦ g s x) (Set.Ici (0 : ℝ)) t := by rfl
 
 theorem partial1Within_eq_partial1_of_pos (g : ℝ → ℝ → ℝ) {t : ℝ} (ht : 0 < t) (x : ℝ) :
     partial1Within g t x = partial1 g t x :=
@@ -171,7 +172,7 @@ theorem partial1Within_eq_partial1_of_differentiableAt {g : ℝ → ℝ → ℝ}
   hd.hasDerivAt.hasDerivWithinAt.derivWithin (uniqueDiffOn_Ici 0 t ht)
 
 /-- Joint continuity class `𝒞^{0,0}([0, ∞) × ℝ)`. -/
-def IsC00HalfPlane (g : ℝ → ℝ → ℝ) : Prop :=
+@[expose] def IsC00HalfPlane (g : ℝ → ℝ → ℝ) : Prop :=
   ContinuousOn (Function.uncurry g) (Set.Ici (0 : ℝ) ×ˢ Set.univ)
 
 @[simp, grind =]
@@ -192,7 +193,7 @@ theorem IsC00HalfPlane.mul {g₁ g₂ : ℝ → ℝ → ℝ} (h₁ : IsC00HalfPl
     IsC00HalfPlane (fun t x ↦ g₁ t x * g₂ t x) := ContinuousOn.mul h₁ h₂
 
 /-- Regularity class `𝒞^{1,1}([0, ∞) × ℝ)` on `[0, ∞) × ℝ`. -/
-def IsC11HalfPlane (g : ℝ → ℝ → ℝ) : Prop :=
+@[expose] def IsC11HalfPlane (g : ℝ → ℝ → ℝ) : Prop :=
   IsC00HalfPlane g ∧
     (∀ x, DifferentiableOn ℝ (fun t ↦ g t x) (Set.Ici (0 : ℝ))) ∧
     (∀ t : ℝ, 0 ≤ t → Differentiable ℝ (fun x ↦ g t x)) ∧
@@ -225,7 +226,7 @@ theorem IsC11HalfPlane.const (c : ℝ) : IsC11HalfPlane (fun _ _ ↦ c) :=
       simp [Function.uncurry, partial2, deriv_const]⟩
 
 /-- Regularity class `𝒞^{1,2}([0, ∞) × ℝ)` on `[0, ∞) × ℝ`. -/
-def IsC12HalfPlane (g : ℝ → ℝ → ℝ) : Prop :=
+@[expose] def IsC12HalfPlane (g : ℝ → ℝ → ℝ) : Prop :=
   IsC11HalfPlane g ∧
     (∀ t : ℝ, 0 ≤ t → Differentiable ℝ (fun x ↦ partial2 g t x)) ∧
     ContinuousOn (Function.uncurry (partial22 g)) (Set.Ici (0 : ℝ) ×ˢ Set.univ)
@@ -501,9 +502,9 @@ theorem partial1_shift_fst (g : ℝ → ℝ → ℝ) (r t x : ℝ) :
     partial1 (fun s y ↦ g (r + s) y) t x = partial1 g (r + t) x :=
   deriv_comp_const_add (fun s ↦ g s x) r t
 theorem partial2_shift_fst (g : ℝ → ℝ → ℝ) (r t x : ℝ) :
-    partial2 (fun s y ↦ g (r + s) y) t x = partial2 g (r + t) x := rfl
+    partial2 (fun s y ↦ g (r + s) y) t x = partial2 g (r + t) x := by rfl
 theorem partial22_shift_fst (g : ℝ → ℝ → ℝ) (r t x : ℝ) :
-    partial22 (fun s y ↦ g (r + s) y) t x = partial22 g (r + t) x := rfl
+    partial22 (fun s y ↦ g (r + s) y) t x = partial22 g (r + t) x := by rfl
 
 private lemma continuous_uncurry_eq {f : ℝ → ℝ → ℝ} {h : ℝ × ℝ → ℝ}
     (heq : ∀ t x, f t x = h (t, x)) (hc : Continuous h) : Continuous (Function.uncurry f) :=
@@ -664,9 +665,9 @@ section GrowthAndLipschitz
 
 /-- Linear growth of `g : ℝ → ℝ → ℝ` on `t ≥ 0, x ∈ ℝ`:
 `∃ E > 0, ∀ t ≥ 0, ∀ x, |g t x| ≤ E * (1 + t + |x|)`. -/
-def HasLinearGrowth (g : ℝ → ℝ → ℝ) : Prop :=
+@[expose] def HasLinearGrowth (g : ℝ → ℝ → ℝ) : Prop :=
   ∃ E : ℝ, 0 < E ∧ ∀ t : ℝ, 0 ≤ t → ∀ x : ℝ, |g t x| ≤ E * (1 + t + |x|)
-@[simp, grind =]
+@[grind =]
 theorem hasLinearGrowth_iff (g : ℝ → ℝ → ℝ) :
     HasLinearGrowth g ↔
       ∃ E : ℝ, 0 < E ∧ ∀ t : ℝ, 0 ≤ t → ∀ x : ℝ, |g t x| ≤ E * (1 + t + |x|) := Iff.rfl
@@ -726,11 +727,11 @@ theorem HasLinearGrowth.comp_snd {g f : ℝ → ℝ → ℝ}
 
 /-- Local Lipschitz continuity of `g : ℝ → ℝ → ℝ` on compact subsets of `[0, ∞) × ℝ` with respect to
 the `ℓ¹` product metric `|t₁ - t₂| + |x₁ - x₂|`. -/
-def IsLocallyLipschitzHalfPlane (g : ℝ → ℝ → ℝ) : Prop :=
+@[expose] def IsLocallyLipschitzHalfPlane (g : ℝ → ℝ → ℝ) : Prop :=
   ∀ K : Set (ℝ × ℝ), IsCompact K → K ⊆ Set.Ici (0 : ℝ) ×ˢ Set.univ →
     ∃ M : ℝ, 0 < M ∧ ∀ p₁ ∈ K, ∀ p₂ ∈ K,
       |g p₁.1 p₁.2 - g p₂.1 p₂.2| ≤ M * (|p₁.1 - p₂.1| + |p₁.2 - p₂.2|)
-@[simp, grind =]
+@[grind =]
 theorem isLocallyLipschitzHalfPlane_iff (g : ℝ → ℝ → ℝ) :
     IsLocallyLipschitzHalfPlane g ↔
       ∀ K : Set (ℝ × ℝ), IsCompact K → K ⊆ Set.Ici (0 : ℝ) ×ˢ Set.univ →
@@ -862,16 +863,17 @@ theorem IsLocallyLipschitzHalfPlane.comp_snd {g f : ℝ → ℝ → ℝ}
 
 /-- Uniform Lipschitz continuity of `g : ℝ → ℝ → ℝ` in its second entry with constant `M > 0`
 across all `t ≥ 0`. -/
-def IsSecondEntryLipschitzWith (g : ℝ → ℝ → ℝ) (M : ℝ) : Prop :=
+@[expose] def IsSecondEntryLipschitzWith (g : ℝ → ℝ → ℝ) (M : ℝ) : Prop :=
   0 < M ∧ ∀ t : ℝ, 0 ≤ t → ∀ x₁ x₂ : ℝ, |g t x₁ - g t x₂| ≤ M * |x₁ - x₂|
-@[simp, grind =]
+@[grind =]
 theorem isSecondEntryLipschitzWith_iff (g : ℝ → ℝ → ℝ) (M : ℝ) :
     IsSecondEntryLipschitzWith g M ↔
       0 < M ∧ ∀ t : ℝ, 0 ≤ t → ∀ x₁ x₂ : ℝ, |g t x₁ - g t x₂| ≤ M * |x₁ - x₂| := Iff.rfl
 
 /-- Uniform Lipschitz continuity of `g : ℝ → ℝ → ℝ` in its second entry across `t ≥ 0`. -/
-def IsSecondEntryLipschitz (g : ℝ → ℝ → ℝ) : Prop := ∃ M : ℝ, IsSecondEntryLipschitzWith g M
-@[simp, grind =]
+@[expose] def IsSecondEntryLipschitz (g : ℝ → ℝ → ℝ) : Prop :=
+  ∃ M : ℝ, IsSecondEntryLipschitzWith g M
+@[grind =]
 theorem isSecondEntryLipschitz_iff (g : ℝ → ℝ → ℝ) :
     IsSecondEntryLipschitz g ↔ ∃ M : ℝ, IsSecondEntryLipschitzWith g M := Iff.rfl
 

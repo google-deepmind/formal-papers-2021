@@ -19,23 +19,25 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
-# Differential Operator `\mathcal{D}_d` and Proposition `\ref{APexpression}`
+# Differential Operator `\mathcal{D}_d` and Proposition 1
 
-This module formalizes the differential operator `\mathcal{D}_d` and Proposition
-`\ref{APexpression}` from Sections 1 and 4 (``) of Pavle Saksida's *Nonlinear
-Fourier transform and probability distributions* (`arXiv:2108.10158v1`), recovering `AP_N(l, d)`
-from the `(0, 0)`-entry of the scaled inverse discrete Fourier transform of
-`D^d \mathcal{G}_N[\vec{u}](n) J^{-d}` evaluated at `\vec{u} = 0`.
+This module formalizes the differential operator `\mathcal{D}_d` and Proposition 1
+(`main.tex:299–320`, `main.tex:1027–1058`) of Pavle Saksida's *Nonlinear Fourier transform and
+probability distributions* (`arXiv:2108.10158v1`), recovering `AP_N(l, d)` from the `(0, 0)`-entry
+of the scaled inverse discrete Fourier transform of `D^d \mathcal{G}_N[\vec{u}](n) J^{-d}`
+evaluated at `\vec{u} = 0`.
 
 ## Main declarations
 
 * `Papers.arxiv_2108_10158.iteratedPDeriv`, `diffOpD`: iterated partial derivatives and the
-  operator `\mathcal{D}_d` on `MvPolynomial (Fin N) ℝ`.
+  operator `\mathcal{D}_d` summing over `[0, d]^N` on `MvPolynomial (Fin N) ℝ`.
 * `Papers.arxiv_2108_10158.iteratedPDeriv_multinomialMonomial_eq_ite`,
-  `iteratedPDeriv_multinomialMonomial_eval_zero`: monomial orthogonality on the `L^1`-sphere.
+  `iteratedPDeriv_multinomialMonomial_eval_zero`,
+  `iteratedPDeriv_multinomialMonomial_eval_zero_general`: monomial orthogonality on the `L^1`-sphere
+  and over the full box `[0, d]^N` when evaluated at `0`.
 * `Papers.arxiv_2108_10158.coordPDeriv`, `iteratedCoordPDeriv`, `diffOpDFun`: coordinate
   partial derivatives and `\mathcal{D}_d` acting directly on functions `(Fin N → ℝ) → ℝ`.
-* `Papers.arxiv_2108_10158.AP_eq_diffOpD_invDftDirDerivG`: Proposition `\ref{APexpression}`
+* `Papers.arxiv_2108_10158.AP_eq_diffOpD_invDftDirDerivG`: Proposition 1
   recovering `AP_N(l, d)` without auxiliary polynomial binders.
 -/
 
@@ -204,6 +206,49 @@ theorem iteratedPDeriv_multinomialMonomial_eq_ite {N d : ℕ}
     simp [hzero]
 
 /-- Evaluating `iteratedPDeriv k_a` on the multinomial monomial `k_b` at `0` yields
+`d! * δ_{k_a, k_b}` for any multi-index `k_a : Fin N → ℕ` (including `‖k_a‖_1 < d` and
+`‖k_a‖_1 > d`, `main.tex:1039–1051`). -/
+theorem iteratedPDeriv_multinomialMonomial_eval_zero_general {N d : ℕ}
+    (k_a : Fin N → ℕ) {k_b : Fin N → ℕ}
+    (hb : k_b ∈ Finset.piAntidiag (Finset.univ : Finset (Fin N)) d) :
+    MvPolynomial.eval (0 : Fin N → ℝ)
+      (iteratedPDeriv k_a
+        (MvPolynomial.monomial (Finsupp.equivFunOnFinite.symm k_b)
+          (Nat.multinomial (Finset.univ : Finset (Fin N)) k_b : ℝ))) =
+      if k_a = k_b then (Nat.factorial d : ℝ) else 0 := by
+  split_ifs with heq
+  · subst heq
+    rw [iteratedPDeriv_multinomialMonomial_eq_ite hb hb]
+    simp
+  · rw [iteratedPDeriv_monomial]
+    by_cases hle : ∀ j : Fin N, k_a j ≤ k_b j
+    · obtain ⟨j₀, hj₀⟩ : ∃ j : Fin N, k_a j < k_b j := by
+        by_contra hall
+        push Not at hall
+        exact heq (funext fun j ↦ le_antisymm (hle j) (hall j))
+      rw [MvPolynomial.eval_monomial]
+      have hsupp : j₀ ∈ (Finsupp.equivFunOnFinite.symm k_b -
+          Finsupp.equivFunOnFinite.symm k_a).support := by
+        simp only [Finsupp.mem_support_iff, Finsupp.coe_tsub, Pi.sub_apply,
+          Finsupp.equivFunOnFinite_symm_apply_apply]
+        exact Nat.sub_ne_zero_of_lt hj₀
+      have hprod0 : (Finsupp.equivFunOnFinite.symm k_b - Finsupp.equivFunOnFinite.symm k_a).prod
+          (fun n e ↦ (0 : Fin N → ℝ) n ^ e) = 0 := by
+        refine Finset.prod_eq_zero hsupp ?_
+        simp only [Pi.zero_apply, Finsupp.coe_tsub, Pi.sub_apply,
+          Finsupp.equivFunOnFinite_symm_apply_apply]
+        exact zero_pow (Nat.sub_ne_zero_of_lt hj₀)
+      rw [hprod0, mul_zero]
+    · push Not at hle
+      obtain ⟨j₀, hj₀⟩ := hle
+      have hzero : ∏ j : Fin N,
+          (((Finsupp.equivFunOnFinite.symm k_b) j).descFactorial (k_a j) : ℝ) = 0 := by
+        refine Finset.prod_eq_zero (Finset.mem_univ j₀) ?_
+        simp [Nat.descFactorial_eq_zero_iff_lt.mpr hj₀]
+      simp only [Finsupp.equivFunOnFinite_symm_apply_apply] at hzero
+      simp [hzero]
+
+/-- Evaluating `iteratedPDeriv k_a` on the multinomial monomial `k_b` at `0` yields
 `d! * δ_{k_a, k_b}`. -/
 theorem iteratedPDeriv_multinomialMonomial_eval_zero {N d : ℕ}
     {k_a k_b : Fin N → ℕ}
@@ -218,9 +263,9 @@ theorem iteratedPDeriv_multinomialMonomial_eval_zero {N d : ℕ}
   split_ifs <;> simp
 
 /-- Differential operator `\mathcal{D}_d` summing iterated partial derivatives over multi-indices
-`k` of total degree `d` and evaluating at `0`. -/
+`k ∈ [0, d]^N` and evaluating at `0` (`main.tex:314–315`). -/
 noncomputable def diffOpD (N d : ℕ) (P : MvPolynomial (Fin N) ℝ) : ℝ :=
-  ∑ k ∈ Finset.piAntidiag (Finset.univ : Finset (Fin N)) d,
+  ∑ k ∈ Fintype.piFinset (fun _ : Fin N ↦ Finset.Icc 0 d),
     MvPolynomial.eval (0 : Fin N → ℝ) (iteratedPDeriv k P)
 
 /-- Generating polynomial `∑_{k ∈ S^d_1, alt(k) = l} P_{N, d}(\vec{u}, \vec{k})` in
@@ -253,7 +298,7 @@ theorem diffOpD_multinomialAltPoly (N d l : ℕ) :
   rw [Finset.sum_comm]
   have hinner : ∀ k_b ∈ (Finset.piAntidiag (Finset.univ : Finset (Fin N)) d).filter
       (fun k ↦ alt k = l),
-      (∑ k_a ∈ Finset.piAntidiag (Finset.univ : Finset (Fin N)) d,
+      (∑ k_a ∈ Fintype.piFinset (fun _ : Fin N ↦ Finset.Icc 0 d),
         MvPolynomial.eval (0 : Fin N → ℝ)
           (iteratedPDeriv k_a
             (MvPolynomial.monomial (Finsupp.equivFunOnFinite.symm k_b)
@@ -262,9 +307,16 @@ theorem diffOpD_multinomialAltPoly (N d l : ℕ) :
     intro k_b hkb
     have hkb_mem : k_b ∈ Finset.piAntidiag (Finset.univ : Finset (Fin N)) d :=
       (Finset.mem_filter.mp hkb).1
-    rw [Finset.sum_congr rfl fun k_a hka ↦
-          iteratedPDeriv_multinomialMonomial_eval_zero hka hkb_mem,
-      Finset.sum_ite_eq' _ k_b, ite_eq_left_iff.mpr fun h ↦ absurd hkb_mem h]
+    have hkb_box : k_b ∈ Fintype.piFinset (fun _ : Fin N ↦ Finset.Icc 0 d) := by
+      rw [Fintype.mem_piFinset]
+      intro j
+      rw [Finset.mem_Icc]
+      have hsum_b : ∑ i : Fin N, k_b i = d := by simpa [Finset.mem_piAntidiag] using hkb_mem
+      exact ⟨Nat.zero_le _, hsum_b ▸ Finset.single_le_sum (fun i _ ↦ Nat.zero_le (k_b i))
+        (Finset.mem_univ j)⟩
+    rw [Finset.sum_congr rfl fun k_a _ ↦
+          iteratedPDeriv_multinomialMonomial_eval_zero_general k_a hkb_mem,
+      Finset.sum_ite_eq' _ k_b, ite_eq_left_iff.mpr fun h ↦ absurd hkb_box h]
   rw [Finset.sum_congr rfl hinner, Finset.sum_const, nsmul_eq_mul,
     card_piAntidiag_filter_alt_eq_AP, mul_comm]
 
@@ -280,9 +332,10 @@ noncomputable def iteratedCoordPDeriv {N : ℕ} (k : Fin N → ℕ)
   (List.finRange N).foldl (fun g j ↦ (coordPDeriv j)^[k j] g) f
 
 /-- Differential operator `\mathcal{D}_d` acting directly on functions `f : (Fin N → ℝ) → ℝ`
-by summing iterated coordinate partial derivatives of total order `d` evaluated at `0`. -/
+by summing iterated coordinate partial derivatives over `k ∈ [0, d]^N` evaluated at `0`
+(`main.tex:314–315`). -/
 noncomputable def diffOpDFun (N d : ℕ) (f : (Fin N → ℝ) → ℝ) : ℝ :=
-  ∑ k ∈ Finset.piAntidiag (Finset.univ : Finset (Fin N)) d,
+  ∑ k ∈ Fintype.piFinset (fun _ : Fin N ↦ Finset.Icc 0 d),
     iteratedCoordPDeriv k f 0
 
 private lemma hasDerivAt_eval_update {N : ℕ} (j : Fin N) (u : Fin N → ℝ) (t : ℝ) :
@@ -349,9 +402,9 @@ theorem diffOpDFun_eval_mvPolynomial (N d : ℕ) (P : MvPolynomial (Fin N) ℝ) 
   simp only [diffOpDFun, diffOpD, iteratedCoordPDeriv, iteratedPDeriv,
     foldl_coordPDeriv_eval_mvPolynomial]
 
-/-- Proposition `\ref{APexpression}`: applying `(1 / d!) \mathcal{D}_d` directly to the `(0, 0)`
-entry of the scaled inverse discrete Fourier transform of `D^d \mathcal{G}_N[\vec{u}](n) J^{-d}`
-recovers `AP_N(l, d)`. -/
+/-- Proposition 1 (`main.tex:299–320`): applying `(1 / d!) \mathcal{D}_d` directly to the
+`(0, 0)` entry of the scaled inverse discrete Fourier transform of
+`D^d \mathcal{G}_N[\vec{u}](n) J^{-d}` recovers `AP_N(l, d)`. -/
 theorem AP_eq_diffOpD_invDftDirDerivG {N : ℕ} (d : ℕ) (hd : 1 ≤ d) (l : Fin N) :
     (1 / (Nat.factorial d : ℝ)) *
       diffOpDFun N d (fun u : Fin N → ℝ ↦

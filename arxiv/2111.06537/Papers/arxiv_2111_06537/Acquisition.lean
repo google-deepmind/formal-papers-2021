@@ -44,15 +44,13 @@ Unknown Evaluation Costs* (`arXiv:2111.06537v1`), under standard Lean axioms:
 
 ## Source correspondence
 
-* Section 4.1 (``, Proposition 1 ``) and Supplement
-  Section 2 (``, Proposition 1 ``):
+* Section 4.1 (Proposition 1) and Supplement Section 2 (Proposition 1):
   `improvementDelta`, `maxExpectedImprovement`, `integral_max_sub_gaussianReal`,
   `oneStepMarginalValue`, `logCostZeta`, `oneStepClosedForm`,
   `oneStepMarginalValue_eq_oneStepClosedForm`, `oneStepMarginalValue_eq_mul_cdf_of_lt`,
   `oneStepMarginalValue_eq_zero_of_le`, `oneStepMarginalValue_eq_expanded_of_pos`,
   `oneStepMarginalValue_knownCost`, `prop_bcei_oneStepMarginalValue`.
-* Supplement Section 1 (``, lines 16–18 and 75) and Supplement Section 3
-  (``, Proposition 2 ``):
+* Supplement Section 1 (lines 16–18 and 75) and Supplement Section 3 (Proposition 2):
   `maxExpectedImprovement_zero_zero`, `costCoolingExponent`, `eiPucCcExpectation`,
   `eiPucExpectation`, `eiPucCcClosedForm`, `eiPucClosedForm`,
   `eiPucCcExpectation_eq_eiPucCcClosedForm`, `eiPucExpectation_eq_eiPucClosedForm`,
@@ -64,7 +62,7 @@ Unknown Evaluation Costs* (`arXiv:2111.06537v1`), under standard Lean axioms:
 See `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2111_06537
 
@@ -82,7 +80,7 @@ def improvementDelta (μf uD : ℝ) : ℝ :=
 
 /-- Unfolding lemma for `improvementDelta`. -/
 lemma improvementDelta_def (μf uD : ℝ) :
-    improvementDelta μf uD = μf - uD := rfl
+    improvementDelta μf uD = μf - uD := by rfl
 
 /-- Mean improvement vanishes when the posterior mean equals the current best utility. -/
 @[simp, grind =]
@@ -111,7 +109,7 @@ noncomputable def maxExpectedImprovement (uD μf σf : ℝ) : ℝ :=
 
 /-- Unfolding lemma for `maxExpectedImprovement`. -/
 lemma maxExpectedImprovement_def (uD μf σf : ℝ) :
-    maxExpectedImprovement uD μf σf = expectedImprovement μf uD σf := rfl
+    maxExpectedImprovement uD μf σf = expectedImprovement μf uD σf := by rfl
 
 /-- Closed-form expression for `maxExpectedImprovement` when $\sigma_f > 0$:
 $\mathrm{EI}^f(x \mid \mathcal{D}) =
@@ -237,7 +235,7 @@ noncomputable def logCostZeta (sD B μc σc : ℝ) : ℝ :=
 
 /-- Unfolding lemma for `logCostZeta`. -/
 lemma logCostZeta_def (sD B μc σc : ℝ) :
-    logCostZeta sD B μc σc = (Real.log (B - sD) - μc) / σc := rfl
+    logCostZeta sD B μc σc = (Real.log (B - sD) - μc) / σc := by rfl
 
 /-- One-step marginal value $Q_1(x \mid \mathcal{D}) =
 \mathbb{E}_{y, w}[(y - u_{\mathcal{D}})^+ \mathbf{1}_{s_{\mathcal{D}} + e^w \le B}]$ under the
@@ -256,7 +254,7 @@ lemma oneStepMarginalValue_def (uD sD B μf σf μc σc : ℝ) :
       ∫ p : ℝ × ℝ,
         max (p.1 - uD) 0 * (Iic B).indicator (fun _ ↦ (1 : ℝ)) (sD + Real.exp p.2)
         ∂((gaussianReal μf ⟨σf ^ 2, sq_nonneg σf⟩).prod
-          (gaussianReal μc ⟨σc ^ 2, sq_nonneg σc⟩)) := rfl
+          (gaussianReal μc ⟨σc ^ 2, sq_nonneg σc⟩)) := by rfl
 
 /-- Closed-form Budgeted Constrained Expected Improvement expression for the one-step marginal
 value $Q_1(x \mid \mathcal{D})$: equals $\mathrm{EI}^f(x \mid \mathcal{D}) \Phi(\zeta)$ when
@@ -273,7 +271,7 @@ lemma oneStepClosedForm_def (uD sD B μf σf μc σc : ℝ) :
       if sD < B then
         maxExpectedImprovement uD μf σf * cdf (gaussianReal 0 1) (logCostZeta sD B μc σc)
       else
-        0 := rfl
+        0 := by rfl
 
 /-- Formula for `oneStepClosedForm` when $s(\mathcal{D}) < B$. -/
 @[simp, grind =]
@@ -442,8 +440,8 @@ theorem oneStepMarginalValue_pos (uD μf μc : ℝ) {sD B σf σc : ℝ}
   exact mul_pos (maxExpectedImprovement_pos uD μf hσf)
     (cdf_gaussianReal_pos 0 one_ne_zero _)
 
-/-- **Proposition 1 (``, ``) on an arbitrary probability
-space**: given any probability space $(\Omega, \mu)$ representing the posterior distribution given
+/-- **Proposition 1 on an arbitrary probability space**: given any probability space
+$(\Omega, \mu)$ representing the posterior distribution given
 a nonempty observation dataset $\mathcal{D}$, if $f(x)$ and $\ln c(x)$ are independent Gaussian
 random variables (`IndepFun`) with $f(x) \sim \mathcal{N}(\mu_f, \sigma_f^2)$ and
 $\ln c(x) \sim \mathcal{N}(\mu_c, \sigma_c^2)$ ($\sigma_f \ge 0$, $\sigma_c > 0$), then the
@@ -498,7 +496,7 @@ noncomputable def costCoolingExponent (sD B : ℝ) : ℝ :=
 
 /-- Unfolding lemma for `costCoolingExponent`. -/
 lemma costCoolingExponent_def (sD B : ℝ) :
-    costCoolingExponent sD B = (B - sD) / B := rfl
+    costCoolingExponent sD B = (B - sD) / B := by rfl
 
 /-- At the initial state $s(\mathcal{D}) = 0$ with $B \ne 0$, the cost-cooling exponent equals
 $\nu = 1$ (recovering standard EI-PUC). -/
@@ -507,9 +505,10 @@ theorem costCoolingExponent_zero_left {B : ℝ} (hB : B ≠ 0) :
     costCoolingExponent 0 B = 1 := by
   rw [costCoolingExponent_def, sub_zero, div_self hB]
 
-/-- When the spent cost equals the budget $B$, the cost-cooling exponent vanishes ($\nu = 0$). -/
+/-- When the spent cost equals the budget $B \ne 0$, the cost-cooling exponent vanishes
+($\nu = 0$). -/
 @[simp, grind =]
-theorem costCoolingExponent_self (B : ℝ) :
+theorem costCoolingExponent_self {B : ℝ} (_hB : B ≠ 0) :
     costCoolingExponent B B = 0 := by
   simp [costCoolingExponent_def]
 
@@ -540,7 +539,7 @@ lemma eiPucCcExpectation_def (ν uD μf σf μc σc : ℝ) :
     eiPucCcExpectation ν uD μf σf μc σc =
       ∫ p : ℝ × ℝ, max (p.1 - uD) 0 / (Real.exp p.2) ^ ν
         ∂((gaussianReal μf ⟨σf ^ 2, sq_nonneg σf⟩).prod
-          (gaussianReal μc ⟨σc ^ 2, sq_nonneg σc⟩)) := rfl
+          (gaussianReal μc ⟨σc ^ 2, sq_nonneg σc⟩)) := by rfl
 
 /-- Expected Improvement per Unit of Cost (EI-PUC), defined as the special case $\nu = 1$ of
 `eiPucCcExpectation`:
@@ -550,7 +549,7 @@ noncomputable def eiPucExpectation (uD μf σf μc σc : ℝ) : ℝ :=
 
 /-- Unfolding lemma for `eiPucExpectation`. -/
 lemma eiPucExpectation_def (uD μf σf μc σc : ℝ) :
-    eiPucExpectation uD μf σf μc σc = eiPucCcExpectation 1 uD μf σf μc σc := rfl
+    eiPucExpectation uD μf σf μc σc = eiPucCcExpectation 1 uD μf σf μc σc := by rfl
 
 /-- Closed-form analytical expression for EI-PUC-CC under independent Gaussian posteriors on
 $f(x)$ and $\ln c(x)$:
@@ -561,7 +560,7 @@ noncomputable def eiPucCcClosedForm (ν uD μf σf μc σc : ℝ) : ℝ :=
 /-- Unfolding lemma for `eiPucCcClosedForm`. -/
 lemma eiPucCcClosedForm_def (ν uD μf σf μc σc : ℝ) :
     eiPucCcClosedForm ν uD μf σf μc σc =
-      maxExpectedImprovement uD μf σf * Real.exp (-ν * μc + ν ^ 2 * σc ^ 2 / 2) := rfl
+      maxExpectedImprovement uD μf σf * Real.exp (-ν * μc + ν ^ 2 * σc ^ 2 / 2) := by rfl
 
 /-- Closed-form analytical expression for EI-PUC ($\nu = 1$) under independent Gaussian
 posteriors on $f(x)$ and $\ln c(x)$:
@@ -572,7 +571,7 @@ noncomputable def eiPucClosedForm (uD μf σf μc σc : ℝ) : ℝ :=
 /-- Unfolding lemma for `eiPucClosedForm`. -/
 lemma eiPucClosedForm_def (uD μf σf μc σc : ℝ) :
     eiPucClosedForm uD μf σf μc σc =
-      maxExpectedImprovement uD μf σf * Real.exp (-μc + σc ^ 2 / 2) := rfl
+      maxExpectedImprovement uD μf σf * Real.exp (-μc + σc ^ 2 / 2) := by rfl
 
 /-- At $\nu = 1$, `eiPucCcClosedForm` specializes to `eiPucClosedForm`. -/
 @[simp, grind =]
@@ -622,7 +621,7 @@ theorem eiPucExpectation_eq_eiPucClosedForm (uD μf μc σc : ℝ) {σf : ℝ} (
   rw [eiPucExpectation_def, eiPucCcExpectation_eq_eiPucCcClosedForm 1 uD μf μc σc hσf,
     eiPucCcClosedForm_one]
 
-/-- **Proposition 2 (``) on an arbitrary probability space**: for any real
+/-- **Proposition 2 on an arbitrary probability space**: for any real
 exponent $\nu$ (in particular $\nu > 0$) and independent Gaussian posterior random variables
 $f(x) \sim \mathcal{N}(\mu_f, \sigma_f^2)$ and $\ln c(x) \sim \mathcal{N}(\mu_c, \sigma_c^2)$ on
 $(\Omega, \mu)$ given a nonempty dataset $\mathcal{D}$,
@@ -656,8 +655,7 @@ theorem prop_eipuc_cc_closedForm {X Ω : Type*} [MeasurableSpace Ω]
   rw [← hmap, hIndep.map_prod_eq_prod_map_map hfM hcM, hfLaw, hcLaw]
   exact eiPucCcExpectation_eq_eiPucCcClosedForm ν (datasetUtility D) μf μc σc hσf
 
-/-- Special case $\nu = 1$ of Proposition 2 (``) for EI-PUC on an arbitrary
-probability space. -/
+/-- Special case $\nu = 1$ of Proposition 2 for EI-PUC on an arbitrary probability space. -/
 theorem prop_eipuc_closedForm {X Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsProbabilityMeasure μ]
     {D : List (Observation X)} (hD : D ≠ []) (x : X) (μf μc σc : ℝ) {σf : ℝ} (hσf : 0 ≤ σf)

@@ -1,29 +1,31 @@
-# Bandit Phase Retrieval (`arXiv:2106.01660v1`)
+# Bandit Phase Retrieval (`arXiv:2106.01660v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of *Bandit Phase Retrieval* by Tor Lattimore and Botao Hao
-(`arXiv:2106.01660v1`, <https://arxiv.org/abs/2106.01660>).
+(`arXiv:2106.01660v2`, <https://arxiv.org/abs/2106.01660>).
 
 ## Formalization Notes
 
 The notes below record mathematical discrepancies identified in the compiled source of
-Tor Lattimore and Botao Hao, *"Bandit Phase Retrieval"*, `arXiv:2106.01660v1`
+Tor Lattimore and Botao Hao, *"Bandit Phase Retrieval"*, `arXiv:2106.01660v2`
 (<https://arxiv.org/abs/2106.01660>), together with their formalized counterexamples and repaired
 statements.
 
 ---
 
-### 1. Theorem 4 (``, `rank-1.tex` line 232 and Appendix C lines 925–938, `arXiv:2106.01660v1`)
+### 1. Theorem 4 (``, `rank-1.tex` line 232 and Appendix C lines 925–938, `arXiv:2106.01660v2`)
 
 #### Source statement
 
-In Section 1, Theorem 4 (``, `rank-1.tex` lines 231–234, `arXiv:2106.01660v1`)
+In Section 1, Theorem 4 (``, `rank-1.tex` lines 231–234, `arXiv:2106.01660v2`)
 states:
 
 > Assume that $n \geq d \geq 8$. Then there exists an $r \in [0, 1]$ such that for all policies
 > $\pi$ with $(A_t)_{t=1}^n$ independent of $(X_t)_{t=1}^n$,
 > $$\sup_{\theta_\star \in \mathbb{S}^{d-1}_r} \mathrm{reg}_n(\pi, \theta_\star) \geq c \sqrt{\frac{d^3}{n}}\,.$$
 
-In Step 3 of the proof in Appendix C (`rank-1.tex` lines 925–930, `arXiv:2106.01660v1`), the source
+In Step 3 of the proof in Appendix C (`rank-1.tex` lines 925–930, `arXiv:2106.01660v2`), the source
 sets $r^2 = \sqrt{d^3 / (32 n)}$ and writes
 $$\int_{\mathbb{S}^{d-1}_r} \mathbb{P}_\theta(\mathcal{E}_\theta) \, \mathrm{d}\sigma(\theta)
   \leq \frac{16 n r^2}{d^3} \leq \frac{1}{2}\,.$$
@@ -79,11 +81,11 @@ $$\int_{\mathbb{S}^{d-1}_r} \mathbb{P}_\theta(\mathcal{E}_\theta) \, \mathrm{d}\
 
 ---
 
-### 2. Theorem 10 (``, Appendix B, `rank-1.tex` lines 791–840, `arXiv:2106.01660v1`)
+### 2. Theorem 10 (``, Appendix B, `rank-1.tex` lines 791–840, `arXiv:2106.01660v2`)
 
 #### Source statement
 
-In Appendix B, Theorem 10 (``, `rank-1.tex` lines 791–798, `arXiv:2106.01660v1`)
+In Appendix B, Theorem 10 (``, `rank-1.tex` lines 791–798, `arXiv:2106.01660v2`)
 states that for any $\Theta \subseteq \mathbb{B}^d_1$, deterministic actions
 $A_1, \dots, A_n \in \mathbb{B}^d_1$, independent $1$-sub-Gaussian noise $(\eta_t)_{t=1}^n$, true
 parameter $\theta_\star \in \Theta$, and constrained least-squares minimizer
@@ -140,11 +142,11 @@ probability $1 > \delta$.
 
 ---
 
-### 3. Appendix C Spherical Moment Displays (`rank-1.tex` line 912, `arXiv:2106.01660v1`)
+### 3. Appendix C Spherical Moment Displays (`rank-1.tex` line 912, `arXiv:2106.01660v2`)
 
 #### Source statement
 
-In Appendix C (`rank-1.tex` line 912, `arXiv:2106.01660v1`), for an action $A_t \in \mathbb{B}^d_1$
+In Appendix C (`rank-1.tex` line 912, `arXiv:2106.01660v2`), for an action $A_t \in \mathbb{B}^d_1$
 and $\theta \sim \mathrm{Unif}(\mathbb{S}^{d-1}_r)$, the displayed equations write:
 $$\int_{\mathbb{S}^{d-1}_r} \langle A_t, \theta \rangle^4 \, \mathrm{d}\sigma(\theta)
   = \frac{3 r^4}{d^2 + 2d}\,, \qquad
@@ -181,11 +183,11 @@ inequality).
 
 ---
 
-### 4. Section 1 Cumulative Regret Identity (`rank-1.tex` line 198, `arXiv:2106.01660v1`)
+### 4. Section 1 Cumulative Regret Identity (`rank-1.tex` line 198, `arXiv:2106.01660v2`)
 
 #### Source statement
 
-In Section 1 (`rank-1.tex` lines 197–198, `arXiv:2106.01660v1`), the displayed identity for the
+In Section 1 (`rank-1.tex` lines 197–198, `arXiv:2106.01660v2`), the displayed identity for the
 expected cumulative regret writes:
 $$\mathrm{Reg}_n(\pi, \theta_\star)
   = \max_{a \in \mathbb{B}^d_1} \mathbb{E}\!\left[\sum_{t=1}^n
@@ -215,11 +217,11 @@ yields an incorrect identity.
 
 ---
 
-### 5. Appendix A Lemma 8 (``, `rank-1.tex` lines 753–758, `arXiv:2106.01660v1`)
+### 5. Appendix A Lemma 8 (``, `rank-1.tex` lines 753–758, `arXiv:2106.01660v2`)
 
 #### Source statement
 
-In Appendix A, Lemma 8 (``, `rank-1.tex` lines 753–758, `arXiv:2106.01660v1`)
+In Appendix A, Lemma 8 (``, `rank-1.tex` lines 753–758, `arXiv:2106.01660v2`)
 states that for independent standard Gaussian random variables $(X_t)_{t=1}^n$ and constants
 $(a_t)_{t=1}^n$,
 $$\mathbb{P}\!\left(\left|\frac{1}{n} \sum_{t=1}^n a_t X_t\right|
@@ -257,7 +259,7 @@ $$\mathbb{P}\!\left(\left|\frac{1}{n} \sum_{t=1}^n a_t X_t\right|
 - **Title**: *Bandit Phase Retrieval*
 - **Author(s)**: Tor Lattimore, Botao Hao
 - **Copyright**: Copyright © 2021 Tor Lattimore, Botao Hao (retained under CC BY 4.0).
-- **Source**: <https://arxiv.org/abs/2106.01660> (`arXiv:2106.01660v1`); arXiv stat.ML (2021)
+- **Source**: <https://arxiv.org/abs/2106.01660> (`arXiv:2106.01660v2`); arXiv stat.ML (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
   (<https://creativecommons.org/licenses/by/4.0/>, legal code:
   <https://creativecommons.org/licenses/by/4.0/legalcode>)
@@ -265,12 +267,12 @@ $$\mathbb{P}\!\left(\left|\frac{1}{n} \sum_{t=1}^n a_t X_t\right|
   CC BY 4.0; see <https://creativecommons.org/licenses/by/4.0/legalcode>).
 - **Modifications / Adaptation Notice**: These Lean 4 modules (`Papers/arxiv_2106_01660/` and
   `Papers/arxiv_2106_01660.lean`) and companion `README.md` is an AI-generated
-  mathematical formalization adapted from the source preprint `arXiv:2106.01660v1`. No endorsement
+  mathematical formalization adapted from the source preprint `arXiv:2106.01660v2`. No endorsement
   by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview and Scope
 
-This directory formalizes the results of `arXiv:2106.01660v1` on the stochastic $d$-dimensional
+This directory formalizes the results of `arXiv:2106.01660v2` on the stochastic $d$-dimensional
 bandit phase retrieval problem under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`).
 
@@ -288,7 +290,7 @@ procedure (`WarmStartExecution.lean`, Theorem 6 `thm_warm` in `WarmStartTheorem.
 Householder-aligned Stage-2 Explore-Then-Commit algorithm (Theorem 5 `thm_opt` in
 `ExploreThenCommit.lean`) and the online-to-batch uniform round-sampling reduction to prove both
 Theorem 1 (`thm_main`, `thm_main_exists`) and Theorem 3 (`thm_simple_upper`,
-`thm_simple_upper_exists`). Five mathematical discrepancies in `arXiv:2106.01660v1` (the
+`thm_simple_upper_exists`). Five mathematical discrepancies in `arXiv:2106.01660v2` (the
 omitted factor $n$ in the Section 1 cumulative regret formula on line 198, the unguarded
 $n \ge d \ge 8$ regime and Step 3 exponent typo in Theorem 4 ``, the
 degenerate $a = 0$ weak-inequality failure and $n$-vs-$n^2$ denominator in Appendix A Lemma 8

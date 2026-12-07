@@ -1,8 +1,10 @@
-# Chance Constrained Sets Approximation: A Probabilistic Scaling Approach (`arXiv:2101.06052v1`)
+# Chance Constrained Sets Approximation: A Probabilistic Scaling Approach (`arXiv:2101.06052v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-All mathematical results of `arXiv:2101.06052v1` (`Prob_scaling_Automatica.tex`) hold and are
+All mathematical results of `arXiv:2101.06052v2` (`Prob_scaling_Automatica.tex`) hold and are
 proved in full under standard Lean axioms. Below we record five statement clarifications
 encountered during formalization, each paired with compiling counterexamples on genuine carriers
 in `Papers/arxiv_2101_06052/Errata.lean` and sharp theorem formulations in
@@ -116,7 +118,7 @@ in `Papers/arxiv_2101_06052/Errata.lean` and sharp theorem formulations in
 - **Title**: *Chance constrained sets approximation: A probabilistic scaling approach -- EXTENDED VERSION*
 - **Author(s)**: Martina Mammarella, Victor Mirasierra, Matthias Lorenzen, Teodoro Alamo, Fabrizio Dabbene
 - **Copyright**: Copyright © 2021 Martina Mammarella, Victor Mirasierra, Matthias Lorenzen, Teodoro Alamo, Fabrizio Dabbene (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.06052 (`arXiv:2101.06052v1`); arXiv eess.SY (2021)
+- **Source**: https://arxiv.org/abs/2101.06052 (`arXiv:2101.06052v2`); arXiv eess.SY (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -124,7 +126,7 @@ in `Papers/arxiv_2101_06052/Errata.lean` and sharp theorem formulations in
 ## Mathematical Scope & Verification
 
 All definitions, lemmas, properties, theorems, corollaries, analytical examples, and application
-reductions of `arXiv:2101.06052v1` are formalized inside `namespace Papers.arxiv_2101_06052` and
+reductions of `arXiv:2101.06052v2` are formalized inside `namespace Papers.arxiv_2101_06052` and
 verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no external
 megatheorems or conditional conjecture assumptions. Empirical Monte Carlo grid visualizations and
 numerical solver plots in Figures 2–6 are outside theorem scope, while the exact mathematical

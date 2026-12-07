@@ -19,7 +19,7 @@ import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 # Finite-Time Blow-Up and Lifespan Bounds for Einstein–de Sitter Waves
 
 Formalization of the coupled differential inequalities, Hölder estimate, and finite-time
-blow-up/lifespan theorem from `arXiv:2102.01137v1`, plus non-degenerate Cauchy-data witnesses in
+blow-up/lifespan theorem from `arXiv:2102.01137v2`, plus non-degenerate Cauchy-data witnesses in
 `H¹(ℝ^N) × L²(ℝ^N)`:
 
 ## Main declarations
@@ -54,7 +54,7 @@ blow-up/lifespan theorem from `arXiv:2102.01137v1`, plus non-degenerate Cauchy-d
 
 ## Source correspondence
 
-* `arXiv:2102.01137v1`: `` (`auxFunctionalH`, `exists_blowUp_thresholds`),
+* `arXiv:2102.01137v2`: `` (`auxFunctionalH`, `exists_blowUp_thresholds`),
   `\eqref{G2+bis55}` (`IsEnergySolution.ae_hasDerivAt_functionalV_alpha_eq`),
   `\eqref{G2+bis555}`, `\eqref{G2+bis555bb}` (`ae_hasDerivAt_functionalV_alpha_ge`,
   `ae_hasDerivAt_functionalV_alpha_lower`), `\eqref{Cond-T3}`, `\eqref{Cond-T3-bis}`

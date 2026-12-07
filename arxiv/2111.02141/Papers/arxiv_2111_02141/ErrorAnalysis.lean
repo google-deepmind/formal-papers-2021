@@ -50,20 +50,20 @@ monotonicity with respect to filter order `p` and net radii `ε_X, ε_Y`.
 ## Source correspondence
 
 - `interpolation_filter_signal_process_rev.tex`:
-  - Section 2.3 (`\label{err}`, Definition 3 `\label{def-eps}`, eq. `(\ref{er10})`, Definition 4,
-    Theorem 2 `\label{th2}`, Theorem 3 `\label{th3}`, Remarks `\label{rem4}`–`\label{rem5}`,
-    Corollary 1 `\label{er21}`).
+  - Section 2.3 (Definition 3, Eq. (16), Definition 4,
+    Theorem 2, Theorem 3, Remarks 6–7,
+    Corollary 1 / Eq. (26)).
 
 ## Formalization Notes
 
-- Section 2.3, Theorem 3 (`\label{th3}`, eq. `(\ref{er1})`): repaired in
+- Section 2.3, Theorem 3 (Eq. (20)): repaired in
   `interpEstimator_error_le_repaired` and `interpEstimator_error_le_zeroSlack` (Cauchy–Schwarz
   factor `4` or `3`, `z_k` vs. `w_k` norms and projectors, removal of spurious `λ_E` on
   `‖x‖^2 E_k`).
-- Section 2.3, Theorem 2 (`\label{th2}`, eq. `(\ref{err2})`): repaired in
+- Section 2.3, Theorem 2 (Eq. (17)): repaired in
   `tendsto_interpEstimator_error_repaired` under sample convergence `(x_{a,k}, y_{a,k}) → (x, y)`,
   continuity of `Q_k`, and positive-definite auto-moments `E_{w_k w_k}`.
-- Section 2.3, Corollary 1: repaired in
+- Section 2.3, Corollary 1 (Eq. (26)): repaired in
   `interpEstimator_error_eq_of_const_transform` under `w_{jk} = w_{jj}`.
 -/
 
@@ -217,7 +217,7 @@ theorem isAsymptoticallyOptimalFilter_def {ι : Type*} (l : Filter ι) {p : ℕ}
       Tendsto (fun a ↦ ‖x - F a y‖ ^ 2) l (𝓝 (‖x - wienerFilterLp μ x w‖ ^ 2)) := Iff.rfl
 
 /-- Closed-form spectral characterization of `IsAsymptoticallyOptimalFilter` when `w` is mutually
-orthogonal, matching eq. `(\ref{er10})` of `arXiv:2111.02141v1`. -/
+orthogonal, matching Eq. (16) of `arXiv:2111.02141v1`. -/
 theorem isAsymptoticallyOptimalFilter_iff_closedForm {ι : Type*} (l : Filter ι)
     {p : ℕ} (F : ι → Lp (EuclideanSpace ℝ n) 2 μ → Lp (EuclideanSpace ℝ m) 2 μ)
     (x : Lp (EuclideanSpace ℝ m) 2 μ)
@@ -256,7 +256,7 @@ theorem interpEstimator_error_eq_general {p : ℕ}
   rw [interpEstimator_def]
   exact norm_sq_sub_sum_applyMatrixLp_eq μ x hw T
 
-/-- Repaired Corollary 1 (`arXiv:2111.02141v1`, eq. `(\ref{er21})`): when the transformed sample
+/-- Repaired Corollary 1 (`arXiv:2111.02141v1`, Eq. (26)): when the transformed sample
 signals `wjk j k = R j (Q j (ySample k))` satisfy `wjk j k = wjk j j` for all `j` (for instance,
 when `ySample` is constant across `j` or `Q j` is constant on `S_Y`), the exact finite-sample
 error formula
@@ -409,7 +409,7 @@ private lemma single_term_excess_error_le [DecidableEq n]
     (Ak * (1 - Sz * Sz.pinv) * Rw)
   linarith
 
-/-- Sharp repaired Theorem 3 (`arXiv:2111.02141v1`, eq. `(\ref{er1})`) for general slack matrices
+/-- Sharp repaired Theorem 3 (`arXiv:2111.02141v1`, Eq. (20)) for general slack matrices
 `A : Fin p → Matrix m n ℝ`: repairs the missing Cauchy–Schwarz factor (`4`), replaces `‖w_k‖^2` and
 `‖E_{x_k w_k}‖^2` with `‖z_k‖^2` and `‖E_{x_k z_k}‖^2`, removes the spurious `λ_E` factor on the
 `‖x‖^2 E_k` term, and uses `I - E_{z_k z_k} E_{z_k z_k}⁺` in the slack penalty. -/
@@ -631,7 +631,7 @@ theorem tendsto_slack_term_zero_of_tendsto [DecidableEq n] {ι : Type*} (l : Fil
     tendsto_const_nhds.mul hdiff_tend.norm
   simpa using hmul
 
-/-- Repaired Theorem 2 (`arXiv:2111.02141v1`, eq. `(\ref{err2})`): when each sample pair
+/-- Repaired Theorem 2 (`arXiv:2111.02141v1`, Eq. (17)): when each sample pair
 `(xSample a k, ySample a k)` converges to `(x, y)` along `l`, each `Q k` is continuous at `y`,
 and each auto-moment matrix `crossMoment μ (R k (Q k y)) (R k (Q k y))` is positive definite,
 the interpolation estimator is asymptotically optimal (`IsAsymptoticallyOptimalFilter`) for

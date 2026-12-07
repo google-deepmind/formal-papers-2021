@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pourya Habib Zadeh, Suvrit Sra,
    "Introducing discrepancy values of matrices with application to bounding norms of
-   commutators", arXiv:2111.11855v1, https://arxiv.org/abs/2111.11855v1, DOI:
+   commutators", arXiv:2111.11855v3, https://arxiv.org/abs/2111.11855v3, DOI:
    https://doi.org/10.1016/j.laa.2022.06.026. Original paper copyright (c) 2022 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -16,7 +16,7 @@ public import Papers.arxiv_2111_11855.MinimaxDuality
 # The Commutator Discrepancy Conjecture and the $2 \times 2$ Case
 
 Section 7 of *Introducing discrepancy values of matrices with application to bounding norms of
-commutators* by Pourya Habib Zadeh and Suvrit Sra (`arXiv:2111.11855v1`).
+commutators* by Pourya Habib Zadeh and Suvrit Sra (`arXiv:2111.11855v3`).
 
 ## Main declarations
 
@@ -55,7 +55,7 @@ open Matrix
 section DiscussionConjecture
 
 /-- **Conjecture 7.1** (`discussion.tex`, lines 9--15) of
-Habib Zadeh and Sra (*Linear Algebra Appl.*, 2022, `arXiv:2111.11855v1`): for all $n \times n$
+Habib Zadeh and Sra (*Linear Algebra Appl.*, 2022, `arXiv:2111.11855v3`): for all $n \times n$
 complex matrices $A$ and $B$,
 $\boldsymbol{\sigma}([A, B]) \prec_w 2 \boldsymbol{\delta}(A) \boldsymbol{\delta}(B)$. -/
 def CommutatorDiscrepancyConjecture : Prop :=

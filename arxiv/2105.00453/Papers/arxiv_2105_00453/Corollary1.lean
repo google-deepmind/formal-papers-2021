@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amélie Lambert, "A tight compact
    quadratically constrained convex relaxation of the Optimal Power Flow problem",
-   arXiv:2105.00453, https://arxiv.org/abs/2105.00453. Original paper copyright (c) 2021 the
+   arXiv:2105.00453v1, https://arxiv.org/abs/2105.00453. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 
 Formalizes the symmetric-parameter variant of `(P)` and **Corollary 1** from Section 4 of
 Amélie Lambert, *A tight compact quadratically constrained convex relaxation of the Optimal Power
-Flow problem* (`arXiv:2105.00453`), inside `namespace Papers.arxiv_2105_00453`:
+Flow problem* (`arXiv:2105.00453v1`), inside `namespace Papers.arxiv_2105_00453`:
 
 1. **Symmetric parameter theorem (`v(P_symm) = v(SDP)`)**: proves that restricting the parameter
    vector `γ' ∈ ℝ^{2n}` in `(P)` to the symmetric form `γ' = (γ, γ)` of Sections 2–3 still
@@ -46,7 +46,11 @@ Flow problem* (`arXiv:2105.00453`), inside `namespace Papers.arxiv_2105_00453`:
 
 ## Formalization Notes
 
-None (all dual feasibility assumptions follow the repaired `IsSDPDualFeasible` of `Defs.lean`).
+All dual feasibility assumptions follow the repaired `IsSDPDualFeasible` of `Defs.lean`. Dual
+attainment in `exists_isSDPDualOptimal_of_hasSDPPrimalSlater` and `corollary1_of_hasSDPPrimalSlater`
+is isolated under the standard strict Primal Slater condition `HasSDPPrimalSlater`, alongside the
+unconditional implication from any optimal dual solution `corollary1_of_isSDPDualOptimal`
+(`CompactRelaxationsOfOPF.tex:496-498`).
 -/
 
 public section
@@ -61,7 +65,7 @@ variable {Ng Nd : Type*}
 
 lemma OPFDualVars.gammaPrime_eq_sumElim (d : OPFDualVars Ng Nd) :
     d.gammaPrime = Sum.elim (d.gammaBar - d.gammaUnderline) (d.gammaBar - d.gammaUnderline) := by
-  ext (b | b) <;> simp
+  ext (b | b) <;> simp [d.gammaPrime_inl, d.gammaPrime_inr]
 
 section SymmetricParam
 

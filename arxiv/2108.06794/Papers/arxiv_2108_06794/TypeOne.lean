@@ -13,65 +13,62 @@ module
 public import Papers.arxiv_2108_06794.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-public import Mathlib.GroupTheory.SemidirectProduct
-public import Mathlib.Algebra.Polynomial.RingDivision
-public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
 /-!
-# Automorphism Group of Cyclic Leibniz Algebras of Type (I) (Section 1)
+# Automorphism Group of Cyclic Leibniz Algebras of Type (I) (Section 2)
 
-This module formalizes Lemma 1.5, Corollaries 1.6, 1.7, 1.8, and 1.10, and Theorem A of
-Kurdachenko, Pypka, and Subbotin (`arXiv:2108.06794`) characterizing the endomorphism monoid and
+This module formalizes Lemma 2.5, Corollaries 2.6, 2.7, 2.8, and 2.10, and Theorem 2.11 (Theorem A)
+of Kurdachenko, Pypka, and Subbotin (`arXiv:2108.06794`) characterizing the endomorphism monoid and
 automorphism group of a finite-dimensional cyclic left Leibniz algebra `L` of type (I) over a
 field `F`:
-1. `isTypeI_end_iff` (`L1.5`): an `F`-linear map `f : L →ₗ[F] L` is a Leibniz endomorphism iff
+1. `isTypeI_end_iff` (Lemma 2.5): an `F`-linear map `f : L →ₗ[F] L` is a Leibniz endomorphism iff
    its matrix in basis `b` has the lower-triangular Toeplitz-power form `typeIMatrix n γ`.
-2. `typeIEndMulEquiv` (`C1.6`) and `typeIAutMulEquiv` (`C1.7`): `End_{[,]}(L)` is isomorphic to
-   the matrix submonoid `typeIEndMatrixSubmonoid F n ≤ Matrix (Fin n) (Fin n) F`, and `Aut_{[,]}(L)`
-   is isomorphic to the subgroup `AC(n) ≤ GL_n(F)` of such matrices with `γ_1 ≠ 0`.
-3. `typeI_end_eq_zeroSquare_union_aut` (`C1.8`): `End_{[,]}(L) = S ∪ Aut_{[,]}(L)`, where `S` is
-   the zero-multiplication ideal `{f | f ^ 2 = 0}`.
-4. `typeISemidirectComplement` (`C1.10`) and `theorem_A` (`TA`): `Aut_{[,]}(L)` splits as an
-   internal semidirect product `U ⋊ D` with normal subgroup `U ≅ UC(n) ≅ I(F[X] ⧸ (X ^ n))` and
-   diagonal complement `D ≅ Fˣ`.
+2. `typeIEndMulEquiv` (Corollary 2.6) and `typeIAutMulEquiv` (Corollary 2.7): `End_{[,]}(L)` is
+   isomorphic to the matrix submonoid `typeIEndMatrixSubmonoid F n ≤ Matrix (Fin n) (Fin n) F`, and
+   `Aut_{[,]}(L)` is isomorphic to the subgroup `AC(n) ≤ GL_n(F)` of such matrices with `γ_1 ≠ 0`.
+3. `typeI_end_eq_zeroSquare_union_aut` (Corollary 2.8): `End_{[,]}(L) = S ∪ Aut_{[,]}(L)`, where
+   `S` is the zero-multiplication ideal `{f | f ^ 2 = 0}`.
+4. `typeISemidirectComplement` (Corollary 2.10) and `theorem_A` (Theorem 2.11 / Theorem A):
+   `Aut_{[,]}(L)` splits as an internal semidirect product `U ⋊ D` with normal subgroup
+   `U ≅ UC(n) ≅ I(F[X] ⧸ (X ^ n))` and diagonal complement `D ≅ Fˣ`.
 
 ## Main declarations
 
 - `Papers.arxiv_2108_06794.typeIMatrix`: matrix representation `M(γ₁, …, γₙ)` of type (I)
   endomorphisms.
 - `Papers.arxiv_2108_06794.isTypeI_end_iff`: characterization of endomorphisms in type (I)
-  (Lemma 1.5).
+  (Lemma 2.5).
 - `Papers.arxiv_2108_06794.typeIEndMatrixSubmonoid`,
-  `Papers.arxiv_2108_06794.typeIEndMulEquiv`: endomorphism submonoid isomorphism (Corollary 1.6).
+  `Papers.arxiv_2108_06794.typeIEndMulEquiv`: endomorphism submonoid isomorphism (Corollary 2.6).
 - `Papers.arxiv_2108_06794.typeIAutMatrixSubgroup`,
   `Papers.arxiv_2108_06794.typeIAutMulEquiv`: automorphism subgroup `AC(n)` isomorphism
-  (Corollary 1.7).
+  (Corollary 2.7).
 - `Papers.arxiv_2108_06794.typeI_end_eq_zeroSquare_union_aut`: decomposition of `End_{[,]}(L)`
-  into `S ∪ Aut_{[,]}(L)` (Corollary 1.8).
+  into `S ∪ Aut_{[,]}(L)` (Corollary 2.8).
 - `Papers.arxiv_2108_06794.typeIDiagSubgroup`,
   `Papers.arxiv_2108_06794.typeIDiagEquivUnits`,
   `Papers.arxiv_2108_06794.typeIUnipotentMatrixSubgroup`,
   `Papers.arxiv_2108_06794.typeISemidirectComplement`: semidirect product decomposition
-  `Aut_{[,]}(L) = U ⋊ D` (Corollary 1.10).
+  `Aut_{[,]}(L) = U ⋊ D` (Corollary 2.10).
 - `Papers.arxiv_2108_06794.TruncatedPolyRing`,
   `Papers.arxiv_2108_06794.oneUnitSubgroup`,
   `Papers.arxiv_2108_06794.typeIUnitShiftEquivOneUnit`,
   `Papers.arxiv_2108_06794.theorem_A`: full semidirect product isomorphism with
-  `I(F[X] ⧸ (X ^ n)) ⋊ Fˣ` (Theorem A).
+  `I(F[X] ⧸ (X ^ n)) ⋊ Fˣ` (Theorem 2.11 / Theorem A).
 
 ## Source correspondence
 
-- `main.tex`, Section 1 (``): `typeIMatrix`,
+- `main.tex`, Section 2 (Lemma 2.5, `main.tex:214-227`): `typeIMatrix`,
   `isTypeI_end_iff`.
-- `main.tex`, Section 1 (``): `typeIEndMatrixSubmonoid`,
+- `main.tex`, Section 2 (Corollary 2.6, `main.tex:293-307`): `typeIEndMatrixSubmonoid`,
   `typeIEndMulEquiv`.
-- `main.tex`, Section 1 (``): `typeIAutMatrixSubgroup`,
+- `main.tex`, Section 2 (Corollary 2.7, `main.tex:309-324`): `typeIAutMatrixSubgroup`,
   `typeIAutMulEquiv`.
-- `main.tex`, Section 1 (``):
+- `main.tex`, Section 2 (Corollary 2.8, `main.tex:326-328`):
   `typeI_end_eq_zeroSquare_union_aut`.
-- `main.tex`, Section 1 (``): `typeIDiagSubgroup`,
+- `main.tex`, Section 2 (Corollary 2.10, `main.tex:387-390`): `typeIDiagSubgroup`,
   `typeIDiagEquivUnits`, `typeIUnipotentMatrixSubgroup`, `typeISemidirectComplement`.
-- `main.tex`, Section 1 (``): `TruncatedPolyRing`,
+- `main.tex`, Section 2 (Theorem 2.11 / Theorem A, `main.tex:429-431`): `TruncatedPolyRing`,
   `oneUnitSubgroup`, `typeIUnitShiftEquivOneUnit`, `theorem_A`.
 
 ## Formalization Notes
@@ -79,23 +76,23 @@ field `F`:
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2108_06794
 
-open LeftLeibnizAlgebra Polynomial
+open LeftLeibnizAlgebra
 
 universe u v
 
-/-! ### Matrix Form `typeIMatrix` and Endomorphism Characterization (`L1.5`–`C1.7`) -/
+/-! ### Matrix Form `typeIMatrix` and Endomorphism Characterization (Lemma 2.5–Corollary 2.7) -/
 
 section TypeIMatrices
 
 variable {F : Type u} [Field F]
 
 /-- Lower-triangular matrix with `(i, j)` entry `(γ 0) ^ j * γ (i - j)` for `j ≤ i` and `0` for
-`i < j`, representing endomorphisms of a cyclic Leibniz algebra of type (I) (Lemma 1.5,
-Corollary 1.6). -/
+`i < j`, representing endomorphisms of a cyclic Leibniz algebra of type (I) (Lemma 2.5,
+Corollary 2.6). -/
 def typeIMatrix (n : ℕ) (γ : Fin n → F) : Matrix (Fin n) (Fin n) F :=
   Matrix.of fun i j ↦
     if hij : (j : ℕ) ≤ (i : ℕ) then
@@ -391,7 +388,7 @@ theorem isUnit_typeIMatrix_iff {n : ℕ} (hn : 1 ≤ n) (γ : Fin n → F) :
 
 end TypeIMatrices
 
-/-! ### Characterization of Endomorphisms and Automorphisms in Type (I) (`L1.5`–`C1.8`) -/
+/-! ### Characterization of Endomorphisms and Automorphisms in Type (I) (Lemma 2.5–Corollary 2.8) -/
 
 section TypeIEndAut
 
@@ -503,7 +500,7 @@ private lemma typeI_basis_action_of_end (h : IsCyclicLeibnizBasis b α) (hI : Is
 
 /-- An `F`-linear map `f : L →ₗ[F] L` is a Leibniz endomorphism of a cyclic Leibniz algebra of
 type (I) iff its matrix in basis `b` is `typeIMatrix n (fun i ↦ b.repr (f (b 0)) i)`
-(Lemma 1.5). -/
+(Lemma 2.5). -/
 theorem isTypeI_end_iff (h : IsCyclicLeibnizBasis b α) (hI : IsTypeI h) (f : L →ₗ[F] L) :
     (∀ x y : L, f ⁅x, y⁆ = ⁅f x, f y⁆) ↔
       LinearMap.toMatrix b b f = typeIMatrix n (fun i ↦ b.repr (f (b ⟨0, h.hn⟩)) i) := by
@@ -650,8 +647,8 @@ end TypeIEndAut
 section TypeIMatrixSubgroups
 
 /-- The submonoid of `Matrix (Fin n) (Fin n) F` consisting of all matrices `typeIMatrix n γ`
-(Corollary 1.6). -/
-def typeIEndMatrixSubmonoid (F : Type u) [Field F] (n : ℕ) :
+(Corollary 2.6). -/
+@[expose] def typeIEndMatrixSubmonoid (F : Type u) [Field F] (n : ℕ) :
     Submonoid (Matrix (Fin n) (Fin n) F) where
   carrier := {M : Matrix (Fin n) (Fin n) F | ∃ γ : Fin n → F, M = typeIMatrix n γ}
   one_mem' := by
@@ -669,8 +666,8 @@ def typeIEndMatrixSubmonoid (F : Type u) [Field F] (n : ℕ) :
       exact ⟨fun i ↦ Fin.elim0 i, Subsingleton.elim _ _⟩
 
 /-- Multiplicative monoid isomorphism `End_{[,]}(L) ≃* typeIEndMatrixSubmonoid F n` for a cyclic
-Leibniz algebra of type (I) (Corollary 1.6). -/
-noncomputable def typeIEndMulEquiv {F : Type u} {L : Type v} [Field F] [LeftLeibnizRing L]
+Leibniz algebra of type (I) (Corollary 2.6). -/
+@[expose] noncomputable def typeIEndMulEquiv {F : Type u} {L : Type v} [Field F] [LeftLeibnizRing L]
     [LeftLeibnizAlgebra F L] {n : ℕ} {b : Module.Basis (Fin n) F L} {α : Fin n → F}
     (h : IsCyclicLeibnizBasis b α) (hI : IsTypeI h) :
     LeibnizHom F L L ≃* typeIEndMatrixSubmonoid F n where
@@ -695,8 +692,8 @@ noncomputable def typeIEndMulEquiv {F : Type u} {L : Type v} [Field F] [LeftLeib
   map_mul' f g := Subtype.ext (LinearMap.toMatrix_mul b f.toLinearMap g.toLinearMap)
 
 /-- The subgroup `AC(n)` of `Matrix.GeneralLinearGroup (Fin n) F` consisting of invertible
-matrices of the form `typeIMatrix n γ` (i.e. with `γ 0 ≠ 0`) (Corollary 1.7). -/
-def typeIAutMatrixSubgroup (F : Type u) [Field F] (n : ℕ) :
+matrices of the form `typeIMatrix n γ` (i.e. with `γ 0 ≠ 0`) (Corollary 2.7). -/
+@[expose] def typeIAutMatrixSubgroup (F : Type u) [Field F] (n : ℕ) :
     Subgroup (Matrix.GeneralLinearGroup (Fin n) F) where
   carrier := {g : Matrix.GeneralLinearGroup (Fin n) F |
     (g : Matrix (Fin n) (Fin n) F) ∈ typeIEndMatrixSubmonoid F n}
@@ -736,8 +733,8 @@ variable {F : Type u} {L : Type v} [Field F] [LeftLeibnizRing L] [LeftLeibnizAlg
 variable {n : ℕ} {b : Module.Basis (Fin n) F L} {α : Fin n → F}
 
 /-- Group isomorphism `Aut_{[,]}(L) ≃* AC(n)` for a cyclic Leibniz algebra of type (I)
-(Corollary 1.7). -/
-noncomputable def typeIAutMulEquiv (h : IsCyclicLeibnizBasis b α) (hI : IsTypeI h) :
+(Corollary 2.7). -/
+@[expose] noncomputable def typeIAutMulEquiv (h : IsCyclicLeibnizBasis b α) (hI : IsTypeI h) :
     LeibnizEquiv F L L ≃* typeIAutMatrixSubgroup F n where
   toFun e :=
     let M := LinearMap.toMatrix b b e.toLinearMap
@@ -786,7 +783,7 @@ noncomputable def typeIAutMulEquiv (h : IsCyclicLeibnizBasis b α) (hI : IsTypeI
     ((typeIAutMulEquiv h hI).symm g) x = Matrix.toLin b b g.1 x := rfl
 
 /-- In a cyclic Leibniz algebra of type (I), `End_{[,]}(L) = S ∪ Aut_{[,]}(L)`, where `S` is the
-zero-multiplication ideal `{f | f ^ 2 = 0}` (Corollary 1.8). -/
+zero-multiplication ideal `{f | f ^ 2 = 0}` (Corollary 2.8). -/
 theorem typeI_end_eq_zeroSquare_union_aut (h : IsCyclicLeibnizBasis b α) (hI : IsTypeI h) :
     (Set.univ : Set (LeibnizHom F L L)) =
       zeroSquareEndSet F L ∪

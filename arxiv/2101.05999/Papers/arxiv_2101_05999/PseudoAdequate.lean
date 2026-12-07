@@ -19,7 +19,7 @@ import Mathlib.Tactic.FinCases
 /-!
 # Pseudo-Adequate and v-Pseudo-Adequate Diagrams and Exact Kauffman Span
 
-Formalization of Sections 3 and 4 of Okamura–Sakai (`arXiv:2101.05999v1`), under standard Lean
+Formalization of Sections 3 and 4 of Okamura–Sakai (`arXiv:2101.05999v2`), under standard Lean
 axioms:
 
 * `3_VAdequate.tex`, Definition `\ref{DefSemiAdequate}`, Remark 3.2, and Definition
@@ -433,7 +433,7 @@ theorem isPseudoAdequate_virtualizeCrossing_of_isPlanar_of_isAdequate
 /-- **Repaired span relation for virtualizations of planar adequate diagrams**: if `D'` is a
 planar adequate diagram with `n + 1` crossings and `D = virtualizeCrossing D' p` (`n` real
 crossings), then `D'.kauffmanSpread = D.kauffmanSpread + 6` (correcting the `- 6` sign error in
-`arXiv:2101.05999v1`). -/
+`arXiv:2101.05999v2`). -/
 theorem kauffmanSpread_virtualizeCrossing_add_six
     {D' : PDCode (n + 1)} (hPl : D'.IsPlanar) (hAd : D'.IsAdequate) (p : Fin (n + 1)) :
     D'.kauffmanSpread = (virtualizeCrossing D' p).kauffmanSpread + 6 := by
@@ -513,7 +513,7 @@ theorem kauffmanSpread_virtualizeCrossing_of_isAlternating_of_isReduced
 
 /-- Explicit disproof of the sign-slipped identity `span⟨D'⟩ = span⟨D⟩ - 6` printed in the proof
 of Corollary `\ref{CorClassicalVAdequate}` (`4-1_spanAdequate.tex`, lines 79–83,
-`arXiv:2101.05999v1`), witnessed by `hopfLinkPDCode` (`8 ≠ 2 - 6`). -/
+`arXiv:2101.05999v2`), witnessed by `hopfLinkPDCode` (`8 ≠ 2 - 6`). -/
 theorem not_kauffmanSpread_virtualizeCrossing_sub_six :
     ¬ ∀ (n : ℕ) (D' : PDCode (n + 1)) (p : Fin (n + 1)),
       D'.IsPlanar → D'.IsAdequate →

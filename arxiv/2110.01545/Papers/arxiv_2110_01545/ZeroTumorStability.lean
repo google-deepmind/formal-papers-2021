@@ -35,7 +35,7 @@ invariance, nonlinear Poincaré–Lyapunov local exponential stability for the f
 family, and linear and nonlinear immune-surveillance breakdown instability for Bitsouni and
 Tsilidis (*Mathematical modeling of tumor–immune system interactions: the effect of rituximab on
 breast cancer immune response*, `BT_2021.tex`,
-`arXiv:2110.01545v1`).
+`arXiv:2110.01545v2`).
 
 ## Main declarations
 
@@ -63,7 +63,7 @@ breast cancer immune response*, `BT_2021.tex`,
   `not_lyapunov_stable_zeroTumorJacobian_table2Breakdown`,
   `exists_pos_tumor_escape_of_zeroTumorA11_pos`, `exists_pos_tumor_escape_table2Breakdown`.
 
-## Source correspondence (`BT_2021.tex`, `arXiv:2110.01545v1`)
+## Source correspondence (`BT_2021.tex`, `arXiv:2110.01545v2`)
 
 * `\label{LinearStabilityLargeSection}` (ll. 853–898): `zeroTumorEq_mem_nonnegOrthant`,
   `noRituximabField_zeroTumorEq`, `zeroTumor_eq_iff`,

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Priyank Srivastava, Guido Cavraro, Jorge
    Cortes, "Agent-Supervisor Coordination for Decentralized Event-Triggered Optimization",
-   arXiv:2109.05356 (v1), https://arxiv.org/abs/2109.05356, DOI:
+   arXiv:2109.05356 (v2), https://arxiv.org/abs/2109.05356, DOI:
    https://doi.org/10.1109/LCSYS.2021.3135510. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -20,7 +20,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 # Power Distribution Coupling Model and IEEE 37-Bus 5-Generator Witness
 
 This module formalizes the linearized substation power-flow coupling model from Section VI of
-`arXiv:2109.05356v1` and constructs a concrete 5-generator non-vacuity witness based on the
+`arXiv:2109.05356v2` and constructs a concrete 5-generator non-vacuity witness based on the
 IEEE 37-bus test feeder parameters:
 
 1. **Linearized substation power balance and gradient chain rule**: defines `substationPowerFlow`
@@ -51,7 +51,7 @@ IEEE 37-bus test feeder parameters:
 
 ## Source correspondence
 
-Anchored to `main.tex` (`arXiv:2109.05356v1`, Section VI and
+Anchored to `main.tex` (`arXiv:2109.05356v2`, Section VI and
 Figure 1):
 
 - Equation (16) (``) and chain rule: `substationPowerFlow`,
@@ -66,7 +66,7 @@ Figure 1):
 
 ## Formalization Notes
 
-In `main.tex` (`arXiv:2109.05356v1`), the caption of Figure 1
+In `main.tex` (`arXiv:2109.05356v2`), the caption of Figure 1
 (``) writes $\gamma = 0.9$ for the triggering parameter denoted $\sigma$ in
 Sections IV–V (``, ``).
 -/

@@ -1,5 +1,7 @@
 # Revisiting the Auction Algorithm for Weighted Bipartite Perfect Matchings (`arXiv:2101.07155v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Megha Khosla and Avishek Anand,
 *Revisiting the Auction Algorithm for Weighted Bipartite Perfect Matchings*
 (`arXiv:2101.07155v1`, 2021).
@@ -15,9 +17,9 @@ amended theorem proved in Lean 4 under standard Lean axioms.
 
 ---
 
-### 1. Stopping Threshold Factor `n / 2` in `Procedure 1` (`approach.tex:36, 70`)
+### 1. Stopping Threshold Factor `n / 2` in `Procedure 2` (`approach.tex:36, 70`)
 
-- **Source text**: `Procedure 1` (`MatchVertex`, line 70) and the prose on line 36 discard a left
+- **Source text**: `Procedure 2` (`MatchVertex`, line 70) and the prose on line 36 discard a left
   vertex `u` whenever `L(v) > (n / 2) * (w^{max} - w^{min} + ε)`, claiming that every label
   remains within this bound whenever a left-perfect matching exists.
 - **Note**: For `n = |V| ≥ 3`, the maximum right-vertex label in a bipartite graph with a
@@ -143,7 +145,7 @@ All declarations in `Papers/arxiv_2101_07155/` reside inside `namespace Papers.a
 
 - [`Algorithm.lean`](Papers/arxiv_2101_07155/Algorithm.lean): Edge weight extrema (`wMax`, `wMin`), stopping thresholds (`paperThreshold`, `sufficientThreshold`), deterministic Gauss-Seidel Auction transition semantics (`AuctionState`, `chooseBest`, `updateLabel`, `auctionStep`, `AuctionTraceStep`, `auctionRun`), state invariants (`AuctionInv`), termination (`auctionRun_pending_eq_nil`), `Proposition 1` (`proposition_one`), `Proposition 2` (`proposition_two`), pre-final state bound (`exists_prev_move_state`), matching extraction (`auctionMatching`), and constant-weight reduction to `LSA` (`auctionMoves_const_weight_eq_lsaMoves`, `auctionDiscarded_const_weight_eq_lsaDiscarded`, `auctionMatching_const_weight_eq_lsaMatching`).
 - [`LabelsAndOptimality.lean`](Papers/arxiv_2101_07155/LabelsAndOptimality.lean): Alternating right-to-right paths (`IsAlternatingRightPath`), repaired `Lemma 1` (`lemma_one`, `lemma_one_iterate`), repaired `Corollary 1` (`corollary_one_alternating`), global label upper bounds (`label_le_of_leftPerfect`, `chooseBest_label_le_of_leftPerfect`), zero-discard completeness (`auctionDiscarded_eq_zero_of_exists_injective`, `auctionDiscarded_eq_zero_of_hasLeftPerfectMatching`), and `Lemma 2` ($\varepsilon$-optimality: `lemma_two_of_discarded_eq_zero`, `lemma_two`, `lemma_two_perfect`).
-- [`ErrataCounterexamples.lean`](Papers/arxiv_2101_07155/ErrataCounterexamples.lean): Compiling bipartite counterexamples for the `Lemma 1` index/range typo, `Corollary 1` unweighted shortest-path distance, `Procedure 1` half-`n` stopping threshold, and non-perfect-matching `OPT_G + nε` failure (`Fin 4 ⊕ Fin 4`).
+- [`ErrataCounterexamples.lean`](Papers/arxiv_2101_07155/ErrataCounterexamples.lean): Compiling bipartite counterexamples for the `Lemma 1` index/range typo, `Corollary 1` unweighted shortest-path distance, `Procedure 2` half-`n` stopping threshold, and non-perfect-matching `OPT_G + nε` failure (`Fin 4 ⊕ Fin 4`).
 - [`CompleteAndGeneralBounds.lean`](Papers/arxiv_2101_07155/CompleteAndGeneralBounds.lean): Exact neighbor-comparison trace cost (`auctionStepComparisons`, `auctionComparisons`, `auctionComparisons_le_of_degree_le`, `auctionComparisons_eq_of_degree_eq`), `Theorem 1(2)` on complete bipartite graphs (`theorem_one_complete`, `theorem_one_complete_paperThreshold`), arbitrary bipartite `Remark` (`remark_arbitrary_graph_runtime`, `remark_arbitrary_graph_runtime_real`), sparse random constant-weight `Theorem 1(1)` (`theorem_one_sparse_const_weight`, `theorem_one_sparse_const_weight_tendsto`), omitted `+ ε` counterexample (`runtime_omitted_eps_counterexample`), and weighted `K_{3,3}` non-vacuity (`weighted_bipartite_nonvacuity`).
 - [`SparseExpanderBounds.lean`](Papers/arxiv_2101_07155/SparseExpanderBounds.lean): Alternating-layer decay on `(1 + η)`-expanders (`expanderBadSet`, `expander_badSet_card_mul_le`, `expander_sum_label_le`, `expander_discarded_eq_zero`, `expander_auction_bounds`, `expander_auction_bounds_paperThreshold`), concrete `5 / 4`-expander witness (`expander_weighted_witness`), and arbitrary-weight sparse `Theorem 1(1)` (`theorem_one_sparse_arbitrary_weights`, `theorem_one_sparse_arbitrary_weights_paperThreshold`).
 - `## Formalization Notes`: Source discrepancies, counterexamples, and formal repairs.
@@ -159,7 +161,7 @@ All declarations in `Papers/arxiv_2101_07155/` reside inside `namespace Papers.a
 
 | Compiled Item | Location | Lean Declaration(s) | Status |
 |:--- |:--- |:--- |:--- |
-| `Algorithm 1` & `Procedure 1` | `approach.tex:49–82` | `auctionStep`, `AuctionTraceStep`, `auctionRun`, `auctionMatching`, `paperThreshold`, `sufficientThreshold` | Amended threshold (`n` vs `n/2`; see `## Formalization Notes`) |
+| `Algorithm 1` & `Procedure 2` | `approach.tex:49–82` | `auctionStep`, `AuctionTraceStep`, `auctionRun`, `auctionMatching`, `paperThreshold`, `sufficientThreshold` | Amended threshold (`n` vs `n/2`; see `## Formalization Notes`) |
 | `Proposition 1` | `approach.tex:101–111` | `proposition_one` | Faithful |
 | `Proposition 2` | `approach.tex:113–136` | `proposition_two` | Faithful |
 | `Lemma 1` | `approach.tex:141–159` | `IsAlternatingRightPath`, `lemma_one`, `lemma_one_iterate` | Repaired index `v_{t/2+1}` and `t = 2k ≥ 2` (`## Formalization Notes`) |

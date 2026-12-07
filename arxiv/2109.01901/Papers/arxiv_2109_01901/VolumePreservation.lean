@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Siu A. Chin, Durward Cator, "The anatomy of
    Boris type solvers and the Lie operator formalism for deriving large time-step magnetic field
-   integrators", arXiv:2109.01901 (v1), https://arxiv.org/abs/2109.01901, DOI:
+   integrators", arXiv:2109.01901 (v2), https://arxiv.org/abs/2109.01901, DOI:
    https://doi.org/10.1016/j.jcp.2022.111422. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -28,7 +28,7 @@ import Mathlib.Tactic.FinCases
 # Phase-Space Measure and Volume Preservation for Lorentz Flows
 
 Formalizes the volume-preservation theorems of Section 2 (Eqs. (2.7)–(2.14)) of Chin and
-Cator (`arXiv:2109.01901v1`), proving both:
+Cator (`arXiv:2109.01901v2`), proving both:
 - exact Lebesgue `MeasurePreserving` on `EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)`
   for $\exp(\Delta t T)$, $\exp(\Delta t V_F)$, $\exp(\Delta t V_B^\phi)$, $\exp(\Delta t V_{BF})$,
   and any finite sequential composition;

@@ -19,7 +19,7 @@ import Papers.arxiv_2109_10880.SubexpBernstein
 /-!
 # Generalized T-Product Tensor Bernstein Tail Bounds
 
-Formalizes Sections 1 and 4.2–4.3 of `arXiv:2109.10880v1`:
+Formalizes Sections 1 and 4.2–4.3 of `arXiv:2109.10880v2`:
 
 1. **GUE T-product tensor Bernstein bounds (§4.2, `\label{thm:Generalized Tensor Bernstein Bound}`
    lines 1856–1904)**: `tEigMinComplex`, `tEigMinComplex_eq_neg_tEigMaxComplex_neg`, fixed-`t`

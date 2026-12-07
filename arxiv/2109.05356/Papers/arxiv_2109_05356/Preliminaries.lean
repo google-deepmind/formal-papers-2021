@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Priyank Srivastava, Guido Cavraro, Jorge
    Cortes, "Agent-Supervisor Coordination for Decentralized Event-Triggered Optimization",
-   arXiv:2109.05356 (v1), https://arxiv.org/abs/2109.05356, DOI:
+   arXiv:2109.05356 (v2), https://arxiv.org/abs/2109.05356, DOI:
    https://doi.org/10.1109/LCSYS.2021.3135510. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -81,7 +81,7 @@ decentralized event-triggered optimization framework:
 
 ## Source correspondence
 
-Anchored to `main.tex` (`arXiv:2109.05356v1`, Section II,
+Anchored to `main.tex` (`arXiv:2109.05356v2`, Section II,
 ``):
 
 - Footnote 1 (class $\mathcal{K}_\infty$): `ODE.IsClassKInf`.
@@ -101,7 +101,7 @@ Anchored to `main.tex` (`arXiv:2109.05356v1`, Section II,
 
 ## Formalization Notes
 
-In `main.tex` (`arXiv:2109.05356v1`), ``(ii)
+In `main.tex` (`arXiv:2109.05356v2`), ``(ii)
 states that for every $\lambda > 0$, the projected dynamics $\dot{x} = \Pi_\Omega(x - \lambda
 \nabla h(x)) - x$ is stable and every trajectory starting in $\Omega$ converges to a global
 minimizer of $h$ over $\Omega$, assuming only convexity of $\Omega$ and local Lipschitz continuity

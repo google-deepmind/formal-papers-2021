@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Song Liu, "Estimating the Arc Length of the
-   Optimal ROC Curve and Lower Bounding the Maximal AUC", arXiv:2110.09651v1,
+   Optimal ROC Curve and Lower Bounding the Maximal AUC", arXiv:2110.09651v3,
    https://arxiv.org/abs/2110.09651. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 # Empirical RKHS Objective, Existence, and Derivatives for Arc-Length Estimation
 
 Formalizes Section 4.2 (`\label{eq:obj_rkhs}`) of Song Liu, *Estimating the Arc Length of the
-Optimal ROC Curve and Lower Bounding the Maximal AUC* (`arXiv:2110.09651v1`,
+Optimal ROC Curve and Lower Bounding the Maximal AUC* (`arXiv:2110.09651v3`,
 `neurips_2022.tex`): the empirical arc-length loss, constrained
 feasible set, regularized objective, convexity and strict convexity, unique existence and
 representer property of the estimator, and Fréchet gradient and Hessian operator.

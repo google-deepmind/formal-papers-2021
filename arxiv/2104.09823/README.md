@@ -1,10 +1,12 @@
-# Impact of Multi-connectivity on Channel Capacity and Outage Probability in Wireless Networks (`arXiv:2104.09823v1`)
+# Impact of Multi-connectivity on Channel Capacity and Outage Probability in Wireless Networks (`arXiv:2104.09823v2`)
 
-Lean 4 formalization of the analytical stochastic-geometry model, exact and asymptotic capacity theorems, monotonicity results, and link-failure outage/capacity derivations from Lotte Weedage, Clara Stegehuis, and Suzan Bayhan, *Impact of Multi-connectivity on Channel Capacity and Outage Probability in Wireless Networks* (`arXiv:2104.09823v1`). All declarations live inside `namespace Papers.arxiv_2104_09823` and are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of the analytical stochastic-geometry model, exact and asymptotic capacity theorems, monotonicity results, and link-failure outage/capacity derivations from Lotte Weedage, Clara Stegehuis, and Suzan Bayhan, *Impact of Multi-connectivity on Channel Capacity and Outage Probability in Wireless Networks* (`arXiv:2104.09823v2`). All declarations live inside `namespace Papers.arxiv_2104_09823` and are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-The notes below record the mathematical statement discrepancies found in the compiled source of `arXiv:2104.09823v1` (*Impact of Multi-connectivity on Channel Capacity and Outage Probability in Wireless Networks*, Lotte Weedage, Clara Stegehuis, Suzan Bayhan), together with the corresponding adjusted formulations and compiling counterexamples verified under the paper's standing assumptions.
+The notes below record the mathematical statement discrepancies found in the compiled source of `arXiv:2104.09823v2` (*Impact of Multi-connectivity on Channel Capacity and Outage Probability in Wireless Networks*, Lotte Weedage, Clara Stegehuis, Suzan Bayhan), together with the corresponding adjusted formulations and compiling counterexamples verified under the paper's standing assumptions.
 
 1. **Omitted zero-degree mass factor in the size-biased per-user bandwidth expectation**
    - **Source location**: Section IV-B, Eq. (10).
@@ -66,7 +68,7 @@ The notes below record the mathematical statement discrepancies found in the com
 - **Title**: *Impact of Multi-connectivity on Channel Capacity and Outage Probability in Wireless Networks*
 - **Author(s)**: Lotte Weedage, Clara Stegehuis, Suzan Bayhan
 - **Copyright**: Copyright © 2021 Lotte Weedage, Clara Stegehuis, Suzan Bayhan (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.09823 (`arXiv:2104.09823v1`); DOI: https://doi.org/10.1109/TVT.2023.3242358; IEEE Transactions on Vehicular Technology 2023
+- **Source**: https://arxiv.org/abs/2104.09823 (`arXiv:2104.09823v2`); DOI: https://doi.org/10.1109/TVT.2023.3242358; IEEE Transactions on Vehicular Technology 2023
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -74,7 +76,7 @@ The notes below record the mathematical statement discrepancies found in the com
 ## Scope
 
 - **Canonical carriers**: Spatial deployments are modeled as homogeneous planar Poisson point processes `TauCeti.Probability.IsPoissonRandomMeasure P N ((rate : ℝ≥0∞) • volume)` on `EuclideanSpace ℝ (Fin 2)` (instantiated concretely by `planarPoissonLaw rate`), base-station degrees by `TauCeti.Probability.negativeBinomialMeasure` and `ProbabilityTheory.natSizeBias`, and special-function bounds by `Real.upperIncompleteGamma`, `Real.regularizedUpperGamma`, `Real.expIntegralE1`, `Real.geddesIncompleteGammaSeries`, `Real.eulerMascheroniConstant`, and `harmonic`.
-- **Empirical content & discrepancies**: Diagrams, analytical illustration curves, and Monte-Carlo simulation results outside mathematical theorem scope comprise network illustrations (Figure 1 in Section III; Figure 4 in Section V), analytical vs. asymptotic plots (Figures 2–3 in Section IV; Figure 11 in Appendix A), and Monte-Carlo capacity/outage plots, CDF fairness curves, bandwidth re-allocation plots, and numerical capacity-loss percentages (Figure 5 in Section V; Figures 6–10 and Table I in Section VI *Performance Analysis*). Eleven mathematical statement discrepancies identified in `arXiv:2104.09823v1` are repaired with explicit hypotheses/factors and accompanied by compiling counterexamples on `planarPoissonLaw` / `bsDegreeMeasure` in `## Formalization Notes`.
+- **Empirical content & discrepancies**: Diagrams, analytical illustration curves, and Monte-Carlo simulation results outside mathematical theorem scope comprise network illustrations (Figure 1 in Section III; Figure 4 in Section V), analytical vs. asymptotic plots (Figures 2–3 in Section IV; Figure 11 in Appendix A), and Monte-Carlo capacity/outage plots, CDF fairness curves, bandwidth re-allocation plots, and numerical capacity-loss percentages (Figure 5 in Section V; Figures 6–10 and Table I in Section VI *Performance Analysis*). Eleven mathematical statement discrepancies identified in `arXiv:2104.09823v2` are repaired with explicit hypotheses/factors and accompanied by compiling counterexamples on `planarPoissonLaw` / `bsDegreeMeasure` in `## Formalization Notes`.
 
 ## Module Map
 

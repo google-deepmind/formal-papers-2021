@@ -1,20 +1,22 @@
-# Distance in Latin Squares (`arXiv:2107.06437v1`)
+# Distance in Latin Squares (`arXiv:2107.06437v2`)
 
-Lean 4 formalization of Omar Aceval, Paige Beidelman, Jieqi Di, James Hammer, Mitchel O'Connor, Caitlin Owens, and Yewen Sun, *Distance in Latin Squares* (`arXiv:2107.06437v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Omar Aceval, Paige Beidelman, Jieqi Di, James Hammer, Mitchel O'Connor, Caitlin Owens, and Yewen Sun, *Distance in Latin Squares* (`arXiv:2107.06437v2`).
 
 ## Scope
 
-All definitions, constructions, examples, and theorems in Sections 1–4 of `arXiv:2107.06437v1` (Section 5 consists solely of acknowledgements) are formalized inside `namespace Papers.arxiv_2107_06437` and proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+All definitions, constructions, examples, and theorems in Sections 1–4 of `arXiv:2107.06437v2` (Section 5 consists solely of acknowledgements) are formalized inside `namespace Papers.arxiv_2107_06437` and proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 All Latin squares are represented directly on the canonical carrier `LatinSquare (Fin n)` from [`PaperLib.Combinatorics.LatinSquare.Basic`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Combinatorics/LatinSquare/Basic.lean), with transversal properties connected to `LatinSquare.IsTransversal` from [`PaperLib.Combinatorics.LatinSquare.Orthogonality`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Combinatorics/LatinSquare/Orthogonality.lean) and modular distance arithmetic bridged to `ZMod.valMinAbs` from Mathlib.
 
-Minor divisibility-guard, boundary-condition, and classification clarifications for Corollary 2.4, Lemma 2.7, Theorem 2.8, and Theorem 3.1 of `arXiv:2107.06437v1` are documented in `## Formalization Notes`.
+Minor divisibility-guard, boundary-condition, and classification clarifications for Corollary 2.4, Lemma 2.7, Theorem 2.8, and Theorem 3.1 of `arXiv:2107.06437v2` are documented in `## Formalization Notes`.
 
 ## Formalization Notes
 
 ### 1. Missing Divisibility Guards in Corollary 2.4
 
-- **Source location**: Corollary 2.4 and the sentence immediately following it, `main.tex`, lines 245–250 (`arXiv:2107.06437v1`).
+- **Source location**: Corollary 2.4 and the sentence immediately following it, `main.tex`, lines 245–250 (`arXiv:2107.06437v2`).
 - **Source statement**:
   > The inner distance of a Latin square from Algorithm 2.2 is $\min\{\pm r \pmod{n},\ \pm c \pmod{n},\ \pm(r+\alpha) \pmod{n},\ \pm(c+\beta) \pmod{n}\}$.
 - **Note**: In Algorithm 2.2, the band length is $R = n / \gcd(n, |r|)$ and the stack length is $C = n / \gcd(n, |c|)$. When $\gcd(n, |r|) = 1$, we have $R = n$, so there is only a single horizontal band and no two vertically adjacent cells ever cross a band boundary (likewise, when $\gcd(n, |c|) = 1$, we have $C = n$, so there is only a single vertical stack and no two horizontally adjacent cells ever cross a stack boundary). Consequently, the cross-boundary adjacent distances $\pm(r + \alpha) \pmod n$ and $\pm(c + \beta) \pmod n$ occur in the grid if and only if $1 < \gcd(n, |r|)$ and $1 < \gcd(n, |c|)$, respectively. Without those divisibility guards, choosing $\alpha = -r$ or $\beta = -c$ when $\gcd(n, |r|) = 1$ or $\gcd(n, |c|) = 1$ (which satisfies the algorithm's coprimality requirements $\gcd(\alpha, r) = 1$ and $\gcd(\beta, c) = 1$ whenever $|r| = 1$ or $|c| = 1$, or more generally whenever $\gcd(n, |r|) = 1$ and $\alpha \equiv -r \pmod n$) yields a valid Latin square from Algorithm 2.2 whose inner distance is strictly larger than the unguarded minimum.
@@ -27,7 +29,7 @@ Minor divisibility-guard, boundary-condition, and classification clarifications 
 
 ### 2. Boundary Condition $n \ge 3$ in Lemma 2.7
 
-- **Source location**: Lemma 2.7, `main.tex`, lines 334–349 (`arXiv:2107.06437v1`).
+- **Source location**: Lemma 2.7, `main.tex`, lines 334–349 (`arXiv:2107.06437v2`).
 - **Source statement**:
   > There are two ways to arrange the first row and two ways to arrange the first column, up to symbol permutation, of an odd ordered Latin square that achieves the maximum inner distance.
 - **Note**: The proof uses the two distinct step choices $\pm \frac{n-1}{2}$ from the first entry, which requires $n \ge 3$ (consistent with the remark at the start of Section 2.1 that the order-$1$ Latin square has only one cell and no defined inner distance). At the degenerate odd order $n = 1$, there is only $1 \ne 2$ way to arrange the single-entry first row or first column.
@@ -35,7 +37,7 @@ Minor divisibility-guard, boundary-condition, and classification clarifications 
 
 ### 3. Boundary Condition $n \ge 3$ and Circulant / Back-Circulant Classification in Theorem 2.8
 
-- **Source location**: Theorem 2.8, `main.tex`, lines 351–379 (`arXiv:2107.06437v1`).
+- **Source location**: Theorem 2.8, `main.tex`, lines 351–379 (`arXiv:2107.06437v2`).
 - **Source statement**:
   > For odd $n$, there are only $4n$ Latin squares with inner distance $\frac{n-1}{2}$. These squares are all circulant and thus in the same isotopic class.
 - **Note**: Two small details are clarified in the formalization:
@@ -45,7 +47,7 @@ Minor divisibility-guard, boundary-condition, and classification clarifications 
 
 ### 4. Boundary Condition $n \ge 5$ in Theorem 3.1
 
-- **Source location**: Theorem 3.1, `main.tex`, lines 407–416 (`arXiv:2107.06437v1`).
+- **Source location**: Theorem 3.1, `main.tex`, lines 407–416 (`arXiv:2107.06437v2`).
 - **Source statement**:
   > If $n \equiv 1, 5 \pmod{6}$, then $\mathrm{MiD}(P_n) = \frac{n-3}{2}$.
 - **Note**: The congruence $n \equiv 1, 5 \pmod{6}$ includes $n = 1$, where $\frac{n - 3}{2} = -1$ is negative and the $1 \times 1$ square has no adjacent cells. Excluding $n = 1$ gives $n \ge 5$.

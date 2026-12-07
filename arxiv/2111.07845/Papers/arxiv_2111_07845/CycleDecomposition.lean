@@ -22,7 +22,7 @@ Formalizes the connected-component and shortest-path decomposition of `G \ γ.ed
 simple cycle `γ` whose `G \ γ.edges` components meet `cycleVerts γ` in singletons, together with
 the isometric cycle indexing and the odd-unicyclic cycle-resolution lemma from Section 2.3 and
 Appendix A of Bousquet, Deschamps, Parreau, and Pelayo, *Metric dimension on sparse graphs and
-its applications to zero forcing sets* (`arXiv:2111.07845v1`,
+its applications to zero forcing sets* (`arXiv:2111.07845v2`,
 `main.tex`).
 
 ## Main declarations

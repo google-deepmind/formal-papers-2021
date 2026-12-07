@@ -78,7 +78,7 @@ Callahan, Hollmann, and Nadeem,
 
 ## Formalization Notes
 
-- In `arXiv:2109.13876v1`, Section 2.3 prints the inner product index upper bound in the
+- In `arXiv:2109.13876v2`, Section 2.3 prints the inner product index upper bound in the
   alternating-sum formulas of Theorem 1, Theorem 2, and Corollary 3 as `j = m` instead of `j = k`
   (whereas the intermediate steps of Theorem 1's proof correctly write `j = 1` to `j = k`).
   We formalize the mathematically valid `j : Fin k` product here.

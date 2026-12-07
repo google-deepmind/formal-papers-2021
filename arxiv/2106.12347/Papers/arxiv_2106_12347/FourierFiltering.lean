@@ -70,22 +70,21 @@ detectability threshold theorems at $g_{\mathrm{crit}} = 1/2$.
 ## Source correspondence
 
 `chapters/image_segmentation.tex`,
-Section 2.2 (`\label{sec:occurrence}`):
-* Eqs. (6)–(7) (`\label{eq:convolution}`, `\label{eq:kernel}`): `ImageSegmentation.gaussianKernel`,
+Section 2.2:
+* Eqs. (6)–(7): `ImageSegmentation.gaussianKernel`,
   `ImageSegmentation.integral_gaussianKernel_eq_one`.
-* Eq. (8) (`\label{eq:convolutionwidth}`): `ImageSegmentation.bsplineSmoothingWidth`,
+* Eq. (8): `ImageSegmentation.bsplineSmoothingWidth`,
   `ImageSegmentation.unifBSplineDensity`, `ImageSegmentation.probVar_unifBSplineDensity`,
   `ImageSegmentation.probVar_twoPassBSplineKernel`.
-* Eqs. (9)–(12) (`\label{eq:fourierconvolution}`, `\label{eq:fourierkernel}`):
+* Eqs. (9)–(12):
   `ImageSegmentation.fourier_gaussianKernel`, `ImageSegmentation.boxcarFeature`,
   `ImageSegmentation.fourier_boxcarFeature`,
   `ImageSegmentation.fourier_boxcarFeature_convolution_gaussianKernel`.
-* Eqs. (13)–(14) (`\label{eq:approxlevelset}`): `ImageSegmentation.ortizNode`,
+* Eqs. (13)–(14): `ImageSegmentation.ortizNode`,
   `ImageSegmentation.ortizCosSum`, `ImageSegmentation.ortizCosSum_eq_sin_div`,
   `ImageSegmentation.tendsto_ortizCosSum_eq_sinc`, `ImageSegmentation.ortizLevelSet`,
   `ImageSegmentation.tendsto_ortizLevelSet_eq_convolution`.
-* Eqs. (15)–(16) (`\label{eq:approxlevelsetfirstterm}`, `\label{eq:approxmax}`) and Figure 4
-  (`\label{fig:levelsetapproximation}`): `ImageSegmentation.approxLevelSetFirstTerm`,
+* Eqs. (15)–(16) and Figure 4: `ImageSegmentation.approxLevelSetFirstTerm`,
   `ImageSegmentation.approxLevelSetMax`,
   `ImageSegmentation.approxLevelSetFirstTerm_eq_ortizLevelSet_one`, and the Figure 4 threshold
   theorems.
@@ -104,7 +103,7 @@ Section 2.2 (`\label{sec:occurrence}`):
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2106_12347.ImageSegmentation
 
@@ -115,7 +114,7 @@ open scoped BigOperators Convolution FourierTransform Real Topology
 
 /-- One-dimensional Gaussian smoothing kernel $\kappa(x) = \frac{1}{\sigma \sqrt{2\pi}}
 \exp\!\left(-\frac{x^2}{2\sigma^2}\right)$, evaluating to `0` at `σ = 0`. -/
-noncomputable def gaussianKernel (σ x : ℝ) : ℝ :=
+@[expose] noncomputable def gaussianKernel (σ x : ℝ) : ℝ :=
   (σ * Real.sqrt (2 * Real.pi))⁻¹ * Real.exp (-(x ^ 2) / (2 * σ ^ 2))
 
 /-- Definitional formula for `ImageSegmentation.gaussianKernel`. -/
@@ -210,7 +209,7 @@ theorem fourier_gaussianKernel {σ : ℝ} (hσ : 0 < σ) (ξ : ℝ) :
 
 /-- Effective Gaussian smoothing width $\sigma = h \sqrt{(k + 1) / 6}$ for degree-$k$ B-splines
 with uniform basis mesh size $h$. -/
-noncomputable def bsplineSmoothingWidth (k : ℕ) (h : ℝ) : ℝ :=
+@[expose] noncomputable def bsplineSmoothingWidth (k : ℕ) (h : ℝ) : ℝ :=
   h * Real.sqrt (((k : ℝ) + 1) / 6)
 
 /-- Definitional formula for `ImageSegmentation.bsplineSmoothingWidth`. -/
@@ -238,14 +237,14 @@ theorem bsplineSmoothingWidth_sq (k : ℕ) (h : ℝ) :
   rw [bsplineSmoothingWidth_def, mul_pow, Real.sq_sqrt (by positivity)]; ring
 
 /-- First moment (mean) of a density `f : ℝ → ℝ`: `∫ x, x * f x`. -/
-noncomputable def probMean (f : ℝ → ℝ) : ℝ := ∫ x : ℝ, x * f x
+@[expose] noncomputable def probMean (f : ℝ → ℝ) : ℝ := ∫ x : ℝ, x * f x
 
 /-- Definitional formula for `ImageSegmentation.probMean`. -/
 theorem probMean_def (f : ℝ → ℝ) : probMean f = ∫ x : ℝ, x * f x := rfl
 
 /-- Second central moment (variance) of a density `f : ℝ → ℝ`: `∫ x, (x - probMean f) ^ 2 * f x`.
 -/
-noncomputable def probVar (f : ℝ → ℝ) : ℝ := ∫ x : ℝ, (x - probMean f) ^ 2 * f x
+@[expose] noncomputable def probVar (f : ℝ → ℝ) : ℝ := ∫ x : ℝ, (x - probMean f) ^ 2 * f x
 
 /-- Definitional formula for `ImageSegmentation.probVar`. -/
 theorem probVar_def (f : ℝ → ℝ) : probVar f = ∫ x : ℝ, (x - probMean f) ^ 2 * f x := rfl
@@ -344,7 +343,7 @@ theorem probVar_convolution {f g : ℝ → ℝ}
 
 /-- Normalized uniform degree-`k` Cox–de Boor B-spline density on uniform knots `j ↦ h * j`:
 `h⁻¹ * BSpline.basis (fun j : ℕ ↦ h * (j : ℝ)) k 0 x`. -/
-noncomputable def unifBSplineDensity (k : ℕ) (h x : ℝ) : ℝ :=
+@[expose] noncomputable def unifBSplineDensity (k : ℕ) (h x : ℝ) : ℝ :=
   h⁻¹ * BSpline.basis (fun j : ℕ ↦ h * (j : ℝ)) k 0 x
 
 /-- Definitional formula for `ImageSegmentation.unifBSplineDensity`. -/
@@ -793,7 +792,7 @@ theorem probVar_twoPassBSplineKernel (k : ℕ) {h : ℝ} (hh : 0 < h) :
 
 /-- Idealized 1D boxcar feature grayscale function $g(x) = 1$ if $|x| < \ell/2$
 and $0$ otherwise. -/
-noncomputable def boxcarFeature (ℓ x : ℝ) : ℝ :=
+@[expose] noncomputable def boxcarFeature (ℓ x : ℝ) : ℝ :=
   if |x| < ℓ / 2 then 1 else 0
 
 /-- Definitional formula for `ImageSegmentation.boxcarFeature`. -/
@@ -933,7 +932,7 @@ theorem fourier_boxcarFeature_convolution_gaussianKernel {ℓ σ : ℝ} (hℓ : 
 
 /-- Midpoint quadrature node $\mu(m, n) = \frac{(2n - 1)\ell}{4m}$ for $n \in \{1, \dots, m\}$.
 -/
-noncomputable def ortizNode (ℓ : ℝ) (m n : ℕ) : ℝ :=
+@[expose] noncomputable def ortizNode (ℓ : ℝ) (m n : ℕ) : ℝ :=
   (2 * (n : ℝ) - 1) * ℓ / (4 * (m : ℝ))
 
 /-- Definitional formula for `ImageSegmentation.ortizNode`. -/
@@ -962,7 +961,7 @@ theorem ortizNode_mem_Icc {ℓ : ℝ} (hℓ : 0 ≤ ℓ) {m n : ℕ} (hn1 : 1 �
 
 /-- Ortiz $m$-term midpoint cosine sum approximating $\mathrm{sinc}(\pi \ell \xi)$:
 `(1 / m) * ∑ j ∈ Finset.range m, Real.cos (2 * ortizNode ℓ m (j + 1) * Real.pi * ξ)`. -/
-noncomputable def ortizCosSum (ℓ ξ : ℝ) (m : ℕ) : ℝ :=
+@[expose] noncomputable def ortizCosSum (ℓ ξ : ℝ) (m : ℕ) : ℝ :=
   (1 / (m : ℝ)) * ∑ j ∈ Finset.range m, Real.cos (2 * ortizNode ℓ m (j + 1) * Real.pi * ξ)
 
 /-- Definitional formula for `ImageSegmentation.ortizCosSum`. -/
@@ -1067,7 +1066,7 @@ theorem tendsto_ortizCosSum_eq_sinc (ℓ ξ : ℝ) :
 /-- Spatial $m$-term symmetric Gaussian sum approximating the smoothed boxcar level set:
 `ortizLevelSet σ ℓ m x` averages `gaussianKernel σ (x - μ)` and `gaussianKernel σ (x + μ)` over
 the midpoint nodes `μ = ortizNode ℓ m (j + 1)`. -/
-noncomputable def ortizLevelSet (σ ℓ : ℝ) (m : ℕ) (x : ℝ) : ℝ :=
+@[expose] noncomputable def ortizLevelSet (σ ℓ : ℝ) (m : ℕ) (x : ℝ) : ℝ :=
   (ℓ / (σ * Real.sqrt (2 * Real.pi))) * ((1 / (2 * (m : ℝ))) *
     ∑ j ∈ Finset.range m,
       (Real.exp (-((x - ortizNode ℓ m (j + 1)) ^ 2) / (2 * σ ^ 2)) +
@@ -1226,7 +1225,7 @@ theorem tendsto_ortizLevelSet_eq_convolution (σ : ℝ) {ℓ : ℝ} (hℓ : 0 �
 
 /-- Single-term ($m = 1$) dimensionless level-set approximation $\hat{f}_1(\hat{x})$
 in normalized coordinates $\hat{x} = x / h$ and $\hat{\ell} = \ell / h$. -/
-noncomputable def approxLevelSetFirstTerm (k : ℕ) (lHat xHat : ℝ) : ℝ :=
+@[expose] noncomputable def approxLevelSetFirstTerm (k : ℕ) (lHat xHat : ℝ) : ℝ :=
   Real.sqrt (3 * lHat ^ 2 / (4 * Real.pi * ((k : ℝ) + 1))) *
     (Real.exp (-3 * (4 * xHat - lHat) ^ 2 / (16 * ((k : ℝ) + 1))) +
      Real.exp (-3 * (4 * xHat + lHat) ^ 2 / (16 * ((k : ℝ) + 1))))
@@ -1251,7 +1250,7 @@ theorem approxLevelSetFirstTerm_nonneg (k : ℕ) (lHat xHat : ℝ) :
   rw [approxLevelSetFirstTerm_def]; positivity
 
 /-- Central peak value $\hat{f}_1(0)$ of the single-term level-set approximation. -/
-noncomputable def approxLevelSetMax (k : ℕ) (lHat : ℝ) : ℝ :=
+@[expose] noncomputable def approxLevelSetMax (k : ℕ) (lHat : ℝ) : ℝ :=
   Real.sqrt (3 * lHat ^ 2 / (Real.pi * ((k : ℝ) + 1))) *
     Real.exp (-3 * lHat ^ 2 / (16 * ((k : ℝ) + 1)))
 

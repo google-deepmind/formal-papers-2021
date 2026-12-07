@@ -22,7 +22,7 @@ This module establishes support and $L^\infty$ preservation under the angle-vari
 antiderivative operator `periodicAntiderivParam`, together with the abstract piecewise-smooth
 two-step integration by parts $O((1 + t^2)^{-1})$ decay estimate for bulk integrals weighted by
 $\min(x', \varphi(|Q'|, K))$ from Sanchit Chaturvedi and Jonathan Luk, *Phase mixing for solutions
-to 1D transport equation in a confining potential* (`arXiv:2109.12402v1`).
+to 1D transport equation in a confining potential* (`arXiv:2109.12402v2`).
 
 ## Main declarations
 

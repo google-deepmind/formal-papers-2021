@@ -1,5 +1,7 @@
 # A Rauzy Fractal Unbounded in All Directions of the Plane (`arXiv:2102.02497v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Mélodie Andrieu, *"A Rauzy fractal unbounded in all directions of the plane"*, `arXiv:2102.02497v2` (*Comptes Rendus. Mathématique*, 2021).
 
 ## Formalization Notes

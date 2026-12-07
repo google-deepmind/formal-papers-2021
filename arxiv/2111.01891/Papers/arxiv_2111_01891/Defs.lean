@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jayadev S. Athreya, David Aulicino, Harry
-   Richman, "Counting Tripods on the Torus", arXiv:2111.01891v7,
+   Richman, "Counting Tripods on the Torus", arXiv:2111.01891v1,
    https://arxiv.org/abs/2111.01891, DOI: https://doi.org/10.1007/s40598-022-00216-z. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -18,7 +18,7 @@ public import TauCeti.Algebra.Module.ZLattice.Quotient
 # Core Definitions for Tripods on Flat Tori
 
 This module defines the fundamental carrier objects for *Counting Tripods on the Torus*
-(`arXiv:2111.01891v7`, `\label{sec:intro}`, `\label{def:tripod}`):
+(`arXiv:2111.01891v1`, `\label{sec:intro}`, `\label{def:tripod}`):
 
 * **Flat tori**: `Papers.arxiv_2111_01891.TorusTripod.FlatTorus`,
   `Papers.arxiv_2111_01891.TorusTripod.torusMk`, and local ball-isometry properties.
@@ -34,7 +34,7 @@ This module defines the fundamental carrier objects for *Counting Tripods on the
 ## Source correspondence
 
 Formalizes `\label{sec:intro}` and `\label{def:tripod}` of
-`Tripods_on_the_Torus_v7.tex` (`arXiv:2111.01891v7`).
+`Tripods_on_the_Torus_v7.tex` (`arXiv:2111.01891v1`).
 
 ## Source notes
 

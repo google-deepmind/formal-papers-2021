@@ -78,7 +78,7 @@ theorem characterization_of_r_ellipticity {d : ℕ} {V W : Type*}
   · intro _
     exact hA.isEllipticSymbol
 
-/-- **Figure 1 geometry witness (`\label{figure_for_gamma}`, right panel)**: on $d = 2$, taking
+/-- **Figure 1 geometry witness (right panel)**: on $d = 2$, taking
 $\Omega = \omega = B(c, 3/2)$ and $\Gamma = \{x \in \mathbb{R}^2 : 0 < \langle e_1, x - c \rangle\}
 \cap \partial\Omega$ (open upper semicircle arc), every assumption of Theorem 8 holds. -/
 theorem figure_for_gamma_witness (c : EuclideanSpace ℝ (Fin 2)) :
@@ -122,7 +122,7 @@ theorem figure_for_gamma_witness (c : EuclideanSpace ℝ (Fin 2)) :
     rw [inf_idem]; exact inter_subset_right
   exact ⟨hΩ, hΩconn, hΩω, hΓ, hΓne, hΓsub⟩
 
-/-- **Remark 7 (`\label{choice_of_trace}`, repaired boundary containment)**: given an open set
+/-- **Remark 7 (repaired boundary containment)**: given an open set
 $\omega \subset \mathbb{R}^d$ such that $\Omega \cap \omega$ is a bounded Lipschitz domain and a
 subset $\Gamma \subseteq \partial(\Omega \cap \omega)$, restricting $u \in \mathrm{BV}^{\mathbb{A}}
 (\Omega)$ to $\Omega \cap \omega$, taking its boundary trace on $\partial(\Omega \cap \omega)$, and
@@ -181,7 +181,7 @@ theorem subdomainTraceCLM_ae_eq_of_continuousOn {d : ℕ} {V W : Type*}
     (bvaFrontierTraceCLM hA hΩω (BVA.restrictL (inf_le_left : Ω ⊓ ω ≤ Ω) u))
   exact h1.trans (ae_restrict_of_ae_restrict_of_subset hΓsub hfr)
 
-/-- **Remark 7 example (`\label{choice_of_trace}`, lines 682--683)**: on $d = 1$ with
+/-- **Remark 7 example (lines 682--683)**: on $d = 1$ with
 $\Omega = (-1, 1)$, $\Gamma = \{0\}$, $\omega_- = (-1, 0)$, $\omega_+ = (0, 1)$, and
 $u = \mathbf{1}_{(0, 1)} \in \mathrm{BV}(\Omega)$, the trace on $\Gamma$ from the left subdomain
 $\omega_-$ equals $0$ whereas the trace from the right subdomain $\omega_+$ equals $1$ (and the two
@@ -442,7 +442,7 @@ theorem hypersurfaceNullspaceProjectionL_subdomainTraceCLM_bvaOfNullPoly {d : �
   filter_upwards [htr_ae] with x hx
   rw [hx]
 
-/-- **Theorem 8 (`\label{trace_poincare_inequality_for_bva}`, repaired boundary containment)**:
+/-- **Theorem 8 (repaired boundary containment)**:
 let $\Omega \subset \mathbb{R}^d$ be an open, bounded, connected Lipschitz domain, let
 $\omega \subset \mathbb{R}^d$ be an open set such that $\Omega \cap \omega$ is a bounded Lipschitz
 domain, let $\Gamma \subseteq \partial(\Omega \cap \omega)$ be a nonempty Lipschitz hypersurface,

@@ -18,7 +18,7 @@ public import Papers.arxiv_2108_02529.Switching
 This module formalizes Bush-type Hadamard matrices of order `4 * n ^ 2`, their regularity and
 associated symmetric `2-(4n^2, 2n^2 - n, n^2 - n)` Menon designs, the `2 * n` diagonal-block
 switching sets, multi-subset Bush switching, and block-negacyclic preservation from
-`arXiv:2108.02529v1` (Section 3.2, lines 287–339), under standard Lean axioms.
+`arXiv:2108.02529v2` (Section 3.2, lines 287–339), under standard Lean axioms.
 
 ## Main declarations
 
@@ -46,7 +46,7 @@ switching sets, multi-subset Bush switching, and block-negacyclic preservation f
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2108.02529v1`):
+- `main.tex` (`arXiv:2108.02529v2`):
   - Section `` (lines 287–305): `IsBushHadamard`, `bushBlockRow`,
     `switchBushMatrix`, `IsBushHadamard.isSymmetricTwoDesign_menonBlocks`,
     `IsBushHadamard.isSwitchingEquivalent_menonBlocks_switchBushMatrix`,

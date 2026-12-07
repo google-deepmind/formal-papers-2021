@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Ali Hamza, Hatem Zaag, "The Blow-Up
-   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v1,
+   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v2,
    https://arxiv.org/abs/2102.00768, DOI: https://doi.org/10.1007/s00205-022-01760-w. Public
    domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
@@ -24,7 +24,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 Constructs and controls the exact decreasing Lyapunov functional
 $L(w(s), s) = \exp((p + 3) / \sqrt{s}) L_0(w(s), s) + \theta / s^{3/4}$ (`lyapunovFunctional`)
 for similarity solutions $w_{x_0, T}$ of $\partial_t u = \Delta u + |u|^{p-1} u \log^a(2 + u^2)$
-in the Sobolev-subcritical range from Hamza–Zaag (`arXiv:2102.00768v1`):
+in the Sobolev-subcritical range from Hamza–Zaag (`arXiv:2102.00768v2`):
 
 - **Lemma 3.1 (`\label{lemmain}`)**: `exists_gaussianWeight_rpow_poly_bound` transfers the
   translation-uniform ball $L^r(\mathbf{B}_R)$ polynomial bound to $L^r_\rho(\mathbb{R}^N)$ via
@@ -58,7 +58,7 @@ in the Sobolev-subcritical range from Hamza–Zaag (`arXiv:2102.00768v1`):
 Formalizes Section 3.2 (`\label{lemmain}`–`\label{L19}`, `\eqref{claim01}`, `\eqref{claim1}`,
 `\eqref{E01}`, `\eqref{2018id2}`–`\eqref{sigma11dec18}`, `\eqref{14jan1}`–`\eqref{17dec2}`,
 `\eqref{t1lyap}`, `\eqref{posi1}`) in `main.tex`
-(`arXiv:2102.00768v1`).
+(`arXiv:2102.00768v2`).
 
 ## Formalization notes
 

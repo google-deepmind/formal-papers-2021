@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Seyed Ahmad Mojallal, Ji-Hwan Jung, Gi-Sang
    Cheon, Suh-Ryung Kim, Bumtle Kang, "Structural properties of Toeplitz graphs",
-   arXiv:2112.14371, https://arxiv.org/abs/2112.14371. Original paper copyright (c) 2021 the
+   arXiv:2112.14371v1, https://arxiv.org/abs/2112.14371v1. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -20,13 +20,13 @@ public import Mathlib.LinearAlgebra.Matrix.Circulant
 
 Foundational definitions and clique/component characterizations for Toeplitz graphs:
 
-1. **Finite and infinite Toeplitz graphs and jump sets**: `SimpleGraph.toeplitzGraph`,
-   `SimpleGraph.IsToeplitzGraph`, `SimpleGraph.toeplitzJumpSet`,
-   `SimpleGraph.infiniteToeplitzGraph`, and `SimpleGraph.toeplitzGraphEmbeddingInfinite`.
-2. **Weakly perfect and circulant graphs**: `SimpleGraph.IsWeaklyPerfect`,
-   `SimpleGraph.IsPerfect.isWeaklyPerfect`, `Matrix.isToeplitz_circulant`,
-   `SimpleGraph.IsCirculantGraph`, circulant vector symmetry, equivalences with
-   `SimpleGraph.circulantGraph`, and `SimpleGraph.IsCirculantGraph.isRegular`.
+1. **Finite and infinite Toeplitz graphs and jump sets**: `toeplitzGraph`,
+   `IsToeplitzGraph`, `toeplitzJumpSet`, `infiniteToeplitzGraph`, and
+   `toeplitzGraphEmbeddingInfinite`.
+2. **Weakly perfect and circulant graphs**: `IsWeaklyPerfect`,
+   `IsPerfect.isWeaklyPerfect`, `isToeplitz_circulant`, `IsCirculantGraph`,
+   circulant vector symmetry, equivalences with `SimpleGraph.circulantGraph`, and
+   `IsCirculantGraph.isRegular`.
 3. **Adjacency, reachability, components, and cliques**: positive-jump adjacency criteria, modular
    reachability and explicit component decompositions for $\{t, 2t, \ldots, kt\}$, left-translation
    of cliques to vertex `0`, $K_q$-free and triangle-free characterizations, arithmetic progression
@@ -36,70 +36,58 @@ Foundational definitions and clique/component characterizations for Toeplitz gra
 
 ## Main declarations
 
-- `SimpleGraph.toeplitzGraph`, `SimpleGraph.IsToeplitzGraph`,
-  `SimpleGraph.isToeplitzGraph_iff_adjMatrix_isToeplitz`, `SimpleGraph.toeplitzJumpSet`,
-  `SimpleGraph.IsToeplitzGraph.eq_toeplitzGraph`, `SimpleGraph.infiniteToeplitzGraph`,
-  `SimpleGraph.toeplitzGraphEmbeddingInfinite`.
-- `Matrix.isToeplitz_circulant`, `SimpleGraph.IsWeaklyPerfect`,
-  `SimpleGraph.IsPerfect.isWeaklyPerfect`, `SimpleGraph.IsCirculantGraph`,
-  `SimpleGraph.IsCirculantGraph.isRegular`.
-- `SimpleGraph.toeplitzGraph_adj_range_iff`, `SimpleGraph.toeplitzGraph_mul_reachable_iff_dvd`,
-  `SimpleGraph.toeplitzMulConnectedComponentEquiv`, `SimpleGraph.toeplitzMulComponentIso`,
-  `SimpleGraph.exists_isNClique_cliqueNum_zero_mem`, `SimpleGraph.toeplitzGraph_cliqueFree_iff`,
-  `SimpleGraph.toeplitzGraph_cliqueFree_three_iff`, `SimpleGraph.toeplitz_abs_sub_mem_range_iff`,
-  `SimpleGraph.cliqueNum_toeplitzGraph_range_le`,
-  `SimpleGraph.cliqueNum_toeplitzGraph_range_eq_iff`.
+- `toeplitzGraph`, `IsToeplitzGraph`, `isToeplitzGraph_iff_adjMatrix_isToeplitz`,
+  `toeplitzJumpSet`, `IsToeplitzGraph.eq_toeplitzGraph`, `infiniteToeplitzGraph`,
+  `toeplitzGraphEmbeddingInfinite`.
+- `isToeplitz_circulant`, `IsWeaklyPerfect`, `IsPerfect.isWeaklyPerfect`,
+  `IsCirculantGraph`, `IsCirculantGraph.isRegular`.
+- `toeplitzGraph_adj_range_iff`, `toeplitzGraph_mul_reachable_iff_dvd`,
+  `toeplitzMulConnectedComponentEquiv`, `toeplitzMulComponentIso`,
+  `exists_isNClique_cliqueNum_zero_mem`, `toeplitzGraph_cliqueFree_iff`,
+  `toeplitzGraph_cliqueFree_three_iff`, `toeplitz_abs_sub_mem_range_iff`,
+  `cliqueNum_toeplitzGraph_range_le`, `cliqueNum_toeplitzGraph_range_eq_iff`.
 
 ## Source correspondence
 
 - `Subgraph_characterizations_of_Toeplitz_graphs_R2_.tex`:
-  - Section 1: `SimpleGraph.toeplitzGraph`, `SimpleGraph.IsToeplitzGraph`,
-    `SimpleGraph.isToeplitzGraph_iff_adjMatrix_isToeplitz`,
-    `SimpleGraph.isToeplitzGraph_toeplitzGraph`, `SimpleGraph.toeplitzJumpSet`,
-    `SimpleGraph.toeplitzJumpSet_toeplitzGraph`, `SimpleGraph.IsToeplitzGraph.eq_toeplitzGraph`,
-    `SimpleGraph.isToeplitzGraph_iff_exists_toeplitzGraph`, `SimpleGraph.infiniteToeplitzGraph`,
-    `SimpleGraph.toeplitzGraphEmbeddingInfinite`, `SimpleGraph.IsWeaklyPerfect`,
-    `SimpleGraph.IsPerfect.isWeaklyPerfect`.
-  - `\label{fig:toe1}`: `SimpleGraph.adjMatrix_toeplitzGraph_five_one_two_four`,
-    `SimpleGraph.cliqueNum_toeplitzGraph_five_one_two_four`,
-    `SimpleGraph.not_isCirculantGraph_toeplitzGraph_five_one_two_four`.
-  - `\label{eq:circulant}`: `Matrix.isToeplitz_circulant`, `SimpleGraph.IsCirculantGraph`,
-    `SimpleGraph.isToeplitzGraph_of_adjMatrix_eq_circulant`,
-    `SimpleGraph.circulant_zero_eq_zero_of_adjMatrix_eq`,
-    `SimpleGraph.circulant_coeff_zero_of_adjMatrix_eq`,
-    `SimpleGraph.circulant_coeff_symm_and_binary_of_adjMatrix_eq`,
-    `SimpleGraph.isCirculantGraph_fin_iff_exists_circulantGraph_fin`,
-    `SimpleGraph.isCirculantGraph_fin_iff_exists_circulantGraph_zmod`,
-    `SimpleGraph.IsCirculantGraph.isRegular`.
-  - `\label{prop:adj}`: `SimpleGraph.toeplitzGraph_adj_iff_of_zero_notMem`,
-    `SimpleGraph.toeplitzGraph_adj_finset_iff`, `SimpleGraph.toeplitzGraph_adj_range_iff`.
-  - `\label{lem:path}`: `SimpleGraph.toeplitzGraph_mul_reachable_iff_dvd`,
-    `SimpleGraph.toeplitzGraph_mul_reachable_iff_mod_eq`.
-  - `\label{Toeplitz-chordal-2}`: `SimpleGraph.toeplitzMulConnectedComponentEquiv`,
-    `SimpleGraph.natCard_connectedComponent_toeplitzGraph_mul`,
-    `SimpleGraph.card_connectedComponent_toeplitzGraph_mul`,
-    `SimpleGraph.card_connectedComponent_toeplitzGraph_mul_of_lt`,
-    `SimpleGraph.supp_toeplitzMulConnectedComponentEquiv`,
-    `SimpleGraph.toeplitzMulComponentEquiv`, `SimpleGraph.toeplitzMulComponentIso`.
-  - `\label{thm11}`: `SimpleGraph.exists_isNClique_zero_mem_of_isNClique`,
-    `SimpleGraph.exists_isNClique_cliqueNum_zero_mem`,
-    `SimpleGraph.exists_isNClique_cliqueNum_zero_mem_range`.
-  - Unlabelled $K_q$-free theorem: `SimpleGraph.toeplitzGraph_cliqueFree_iff`.
-  - `\label{thm12}`: `SimpleGraph.toeplitzGraph_cliqueFree_three_iff`,
-    `SimpleGraph.toeplitzGraph_cliqueFree_three_iff_ne`.
-  - `\label{lem:consecutive}`: `SimpleGraph.toeplitz_abs_sub_mem_range_iff`.
-  - `\label{thm15}` / `\label{thm:toecliquesize}`: `SimpleGraph.cliqueNum_toeplitzGraph_finset_le`,
-    `SimpleGraph.cliqueNum_toeplitzGraph_range_le`,
-    `SimpleGraph.cliqueNum_toeplitzGraph_range_eq_iff`.
+  - Section 1: `toeplitzGraph`, `IsToeplitzGraph`, `isToeplitzGraph_iff_adjMatrix_isToeplitz`,
+    `isToeplitzGraph_toeplitzGraph`, `toeplitzJumpSet`, `toeplitzJumpSet_toeplitzGraph`,
+    `IsToeplitzGraph.eq_toeplitzGraph`, `isToeplitzGraph_iff_exists_toeplitzGraph`,
+    `infiniteToeplitzGraph`, `toeplitzGraphEmbeddingInfinite`, `IsWeaklyPerfect`,
+    `IsPerfect.isWeaklyPerfect`.
+  - Figure 1: `adjMatrix_toeplitzGraph_five_one_two_four`,
+    `cliqueNum_toeplitzGraph_five_one_two_four`,
+    `not_isCirculantGraph_toeplitzGraph_five_one_two_four`.
+  - Eq. (2): `isToeplitz_circulant`, `IsCirculantGraph`,
+    `isToeplitzGraph_of_adjMatrix_eq_circulant`, `circulant_zero_eq_zero_of_adjMatrix_eq`,
+    `circulant_coeff_zero_of_adjMatrix_eq`, `circulant_coeff_symm_and_binary_of_adjMatrix_eq`,
+    `isCirculantGraph_fin_iff_exists_circulantGraph_fin`,
+    `isCirculantGraph_fin_iff_exists_circulantGraph_zmod`, `IsCirculantGraph.isRegular`.
+  - Proposition 2.1: `toeplitzGraph_adj_iff_of_zero_notMem`,
+    `toeplitzGraph_adj_finset_iff`, `toeplitzGraph_adj_range_iff`.
+  - Lemma 2.2: `toeplitzGraph_mul_reachable_iff_dvd`, `toeplitzGraph_mul_reachable_iff_mod_eq`.
+  - Proposition 2.3: `toeplitzMulConnectedComponentEquiv`,
+    `natCard_connectedComponent_toeplitzGraph_mul`, `card_connectedComponent_toeplitzGraph_mul`,
+    `card_connectedComponent_toeplitzGraph_mul_of_lt`, `supp_toeplitzMulConnectedComponentEquiv`,
+    `toeplitzMulComponentEquiv`, `toeplitzMulComponentIso`.
+  - Lemma 2.4: `exists_isNClique_zero_mem_of_isNClique`,
+    `exists_isNClique_cliqueNum_zero_mem`, `exists_isNClique_cliqueNum_zero_mem_range`.
+  - Theorem 2.5: `toeplitzGraph_cliqueFree_iff`.
+  - Corollary 2.6: `toeplitzGraph_cliqueFree_three_iff`, `toeplitzGraph_cliqueFree_three_iff_ne`.
+  - Lemma 2.7: `toeplitz_abs_sub_mem_range_iff`.
+  - Theorem 2.8: `cliqueNum_toeplitzGraph_finset_le`, `cliqueNum_toeplitzGraph_range_le`,
+    `cliqueNum_toeplitzGraph_range_eq_iff`.
 
 ## Formalization notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
-namespace Matrix
+namespace Papers.arxiv_2112_14371
+
+open SimpleGraph
 
 /-- Every circulant matrix indexed by `Fin m` is a Toeplitz matrix. -/
 theorem isToeplitz_circulant {R : Type*} {m : ℕ} (c : Fin m → R) :
@@ -111,15 +99,11 @@ theorem isToeplitz_circulant {R : Type*} {m : ℕ} (c : Fin m → R) :
     simp only [Matrix.circulant_apply]; congr 1; rw [sub_eq_sub_iff_add_eq_add]; ext
     simp only [Fin.val_add, show i₁.val + j₂.val = i₂.val + j₁.val by omega]
 
-end Matrix
-
-namespace SimpleGraph
-
 /-! ### 1. Finite and Infinite Toeplitz Graphs and Jump Sets -/
 
 /-- The finite Toeplitz graph on `Fin n` with jump set `S : Set ℕ`, in which distinct vertices `u`
 and `v` are adjacent iff `|(u : ℤ) - (v : ℤ)|` belongs to `S`. -/
-def toeplitzGraph (n : ℕ) (S : Set ℕ) : SimpleGraph (Fin n) where
+@[expose] def toeplitzGraph (n : ℕ) (S : Set ℕ) : SimpleGraph (Fin n) where
   Adj u v := u ≠ v ∧ Int.natAbs ((u : ℤ) - (v : ℤ)) ∈ S
   symm := ⟨fun u v h ↦ ⟨h.1.symm,
     (show Int.natAbs ((v : ℤ) - (u : ℤ)) = Int.natAbs ((u : ℤ) - (v : ℤ)) by
@@ -129,11 +113,12 @@ def toeplitzGraph (n : ℕ) (S : Set ℕ) : SimpleGraph (Fin n) where
 theorem toeplitzGraph_def (n : ℕ) (S : Set ℕ) :
     (toeplitzGraph n S).Adj = fun u v : Fin n ↦ u ≠ v ∧ Int.natAbs ((u : ℤ) - (v : ℤ)) ∈ S := rfl
 
-@[simp, grind =] theorem toeplitzGraph_adj {n : ℕ} {S : Set ℕ} {u v : Fin n} :
+@[scoped simp, grind =] theorem toeplitzGraph_adj {n : ℕ} {S : Set ℕ} {u v : Fin n} :
     (toeplitzGraph n S).Adj u v ↔ u ≠ v ∧ Int.natAbs ((u : ℤ) - (v : ℤ)) ∈ S := Iff.rfl
 
 /-- Decidable adjacency on `toeplitzGraph n S` from decidable membership in `S`. -/
-instance instDecidableRelToeplitzGraphAdj (n : ℕ) (S : Set ℕ) [DecidablePred (· ∈ S)] :
+scoped instance instDecidableRelToeplitzGraphAdj (n : ℕ) (S : Set ℕ)
+    [DecidablePred (· ∈ S)] :
     DecidableRel (toeplitzGraph n S).Adj :=
   fun u v ↦ inferInstanceAs (Decidable (u ≠ v ∧ Int.natAbs ((u : ℤ) - (v : ℤ)) ∈ S))
 
@@ -142,7 +127,7 @@ instance instDecidableRelToeplitzGraphAdj (n : ℕ) (S : Set ℕ) [DecidablePred
     toeplitzGraph n S ≤ toeplitzGraph n T := fun _ _ ⟨hne, hmem⟩ ↦ ⟨hne, h hmem⟩
 
 /-- The finite Toeplitz graph with empty jump set is edgeless. -/
-@[simp] theorem toeplitzGraph_empty (n : ℕ) : toeplitzGraph n ∅ = ⊥ := by ext u v; simp
+@[scoped simp] theorem toeplitzGraph_empty (n : ℕ) : toeplitzGraph n ∅ = ⊥ := by ext u v; simp
 
 /-- If every jump in `S` is at least `n`, then `toeplitzGraph n S` has no edges. -/
 theorem toeplitzGraph_eq_bot_of_forall_ge {n : ℕ} {S : Set ℕ} (hS : ∀ s ∈ S, n ≤ s) :
@@ -158,13 +143,13 @@ theorem toeplitzGraph_inter_Icc (n : ℕ) (S : Set ℕ) :
   have := Fin.val_ne_of_ne hne; omega
 
 /-- Complementing the jump set complements the finite Toeplitz graph. -/
-@[simp] theorem compl_toeplitzGraph (n : ℕ) (S : Set ℕ) :
+@[scoped simp] theorem compl_toeplitzGraph (n : ℕ) (S : Set ℕ) :
     (toeplitzGraph n S)ᶜ = toeplitzGraph n Sᶜ := by
   ext u v; simp only [compl_adj, toeplitzGraph_adj, Set.mem_compl_iff, not_and]
   exact ⟨fun ⟨hne, h⟩ ↦ ⟨hne, h hne⟩, fun ⟨hne, h⟩ ↦ ⟨hne, fun _ ↦ h⟩⟩
 
 /-- Canonical induced embedding of `toeplitzGraph m S` into `toeplitzGraph n S` for `m ≤ n`. -/
-def toeplitzGraphEmbeddingOfLE {m n : ℕ} (hmn : m ≤ n) (S : Set ℕ) :
+@[expose] def toeplitzGraphEmbeddingOfLE {m n : ℕ} (hmn : m ≤ n) (S : Set ℕ) :
     toeplitzGraph m S ↪g toeplitzGraph n S where
   toFun := Fin.castLE hmn
   inj' := Fin.castLE_injective hmn
@@ -173,29 +158,29 @@ def toeplitzGraphEmbeddingOfLE {m n : ℕ} (hmn : m ≤ n) (S : Set ℕ) :
 theorem toeplitzGraphEmbeddingOfLE_def {m n : ℕ} (hmn : m ≤ n) (S : Set ℕ) :
     (toeplitzGraphEmbeddingOfLE hmn S : Fin m → Fin n) = Fin.castLE hmn := rfl
 
-@[simp, grind =] theorem toeplitzGraphEmbeddingOfLE_apply {m n : ℕ} (hmn : m ≤ n) (S : Set ℕ)
-    (u : Fin m) : toeplitzGraphEmbeddingOfLE hmn S u = Fin.castLE hmn u := rfl
+@[scoped simp, grind =] theorem toeplitzGraphEmbeddingOfLE_apply {m n : ℕ} (hmn : m ≤ n)
+    (S : Set ℕ) (u : Fin m) : toeplitzGraphEmbeddingOfLE hmn S u = Fin.castLE hmn u := rfl
 
 /-- A simple graph `G` on `Fin n` is a **Toeplitz graph** if its adjacency relation is represented
 by a `(0, 1)`-valued symmetric Toeplitz matrix with zero main diagonal. -/
-def IsToeplitzGraph {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=
+@[expose] def IsToeplitzGraph {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=
   ∃ A : Matrix (Fin n) (Fin n) ℕ,
     A.IsToeplitz ∧ (∀ i j, A i j = 0 ∨ A i j = 1) ∧ A.IsSymm ∧ (∀ i, A i i = 0) ∧
       ∀ i j, G.Adj i j ↔ A i j = 1
 
 lemma isToeplitzGraph_def {n : ℕ} (G : SimpleGraph (Fin n)) :
-    G.IsToeplitzGraph = ∃ A : Matrix (Fin n) (Fin n) ℕ,
+    IsToeplitzGraph G = ∃ A : Matrix (Fin n) (Fin n) ℕ,
       A.IsToeplitz ∧ (∀ i j, A i j = 0 ∨ A i j = 1) ∧ A.IsSymm ∧ (∀ i, A i i = 0) ∧
         ∀ i j, G.Adj i j ↔ A i j = 1 := rfl
 
 @[grind =] theorem isToeplitzGraph_iff {n : ℕ} {G : SimpleGraph (Fin n)} :
-    G.IsToeplitzGraph ↔ ∃ A : Matrix (Fin n) (Fin n) ℕ,
+    IsToeplitzGraph G ↔ ∃ A : Matrix (Fin n) (Fin n) ℕ,
       A.IsToeplitz ∧ (∀ i j, A i j = 0 ∨ A i j = 1) ∧ A.IsSymm ∧ (∀ i, A i i = 0) ∧
         ∀ i j, G.Adj i j ↔ A i j = 1 := Iff.rfl
 
 /-- A simple graph `G` on `Fin n` is a Toeplitz graph iff `G.adjMatrix ℕ` is Toeplitz. -/
 theorem isToeplitzGraph_iff_adjMatrix_isToeplitz {n : ℕ} {G : SimpleGraph (Fin n)}
-    [DecidableRel G.Adj] : G.IsToeplitzGraph ↔ (G.adjMatrix ℕ).IsToeplitz := by
+    [DecidableRel G.Adj] : IsToeplitzGraph G ↔ (G.adjMatrix ℕ).IsToeplitz := by
   rw [isToeplitzGraph_iff]; refine ⟨fun ⟨A, hToep, h01, _, _, hadj⟩ ↦ ?_, fun hToep ↦ ?_⟩
   · suffices hEq : G.adjMatrix ℕ = A by rwa [hEq]
     ext i j; rw [adjMatrix_apply]; split_ifs with hij
@@ -205,8 +190,8 @@ theorem isToeplitzGraph_iff_adjMatrix_isToeplitz {n : ℕ} {G : SimpleGraph (Fin
       G.isSymm_adjMatrix, (G.isAdjMatrix_adjMatrix ℕ).apply_diag, fun _ _ ↦ by simp⟩
 
 /-- Every graph `toeplitzGraph n S` satisfies `IsToeplitzGraph`. -/
-@[simp] theorem isToeplitzGraph_toeplitzGraph (n : ℕ) (S : Set ℕ) :
-    (toeplitzGraph n S).IsToeplitzGraph := by
+@[scoped simp] theorem isToeplitzGraph_toeplitzGraph (n : ℕ) (S : Set ℕ) :
+    IsToeplitzGraph (toeplitzGraph n S) := by
   classical
   rw [isToeplitzGraph_iff_adjMatrix_isToeplitz, Matrix.isToeplitz_def]; intro i₁ j₁ i₂ j₂ h
   simp only [adjMatrix_apply, toeplitzGraph_adj]
@@ -221,24 +206,24 @@ noncomputable def toeplitzJumpSet {n : ℕ} (G : SimpleGraph (Fin n)) : Finset �
   classical exact {t ∈ Finset.Icc 1 (n - 1) | ∃ h : t < n, G.Adj ⟨0, by omega⟩ ⟨t, h⟩}
 
 theorem toeplitzJumpSet_def {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] :
-    G.toeplitzJumpSet = {t ∈ Finset.Icc 1 (n - 1) | ∃ h : t < n, G.Adj ⟨0, by omega⟩ ⟨t, h⟩} := by
+    toeplitzJumpSet G = {t ∈ Finset.Icc 1 (n - 1) | ∃ h : t < n, G.Adj ⟨0, by omega⟩ ⟨t, h⟩} := by
   ext t; simp [toeplitzJumpSet]
 
-@[simp, grind =] theorem mem_toeplitzJumpSet_iff {n : ℕ} {G : SimpleGraph (Fin n)} {t : ℕ} :
-    t ∈ G.toeplitzJumpSet ↔ ∃ h : t < n, G.Adj ⟨0, by omega⟩ ⟨t, h⟩ := by
+@[scoped simp, grind =] theorem mem_toeplitzJumpSet_iff {n : ℕ} {G : SimpleGraph (Fin n)} {t : ℕ} :
+    t ∈ toeplitzJumpSet G ↔ ∃ h : t < n, G.Adj ⟨0, by omega⟩ ⟨t, h⟩ := by
   simp only [toeplitzJumpSet, Finset.mem_filter, Finset.mem_Icc]
   refine ⟨fun ⟨_, h⟩ ↦ h, fun ⟨htn, hadj⟩ ↦ ⟨⟨?_, by omega⟩, htn, hadj⟩⟩
   have h0 : 0 ≠ t := fun h0 ↦ hadj.ne (Fin.ext h0); omega
 
-/-- Every element of `G.toeplitzJumpSet` lies in `Finset.Icc 1 (n - 1)`. -/
+/-- Every element of `toeplitzJumpSet G` lies in `Finset.Icc 1 (n - 1)`. -/
 theorem toeplitzJumpSet_subset_Icc {n : ℕ} (G : SimpleGraph (Fin n)) :
-    G.toeplitzJumpSet ⊆ Finset.Icc 1 (n - 1) := by
+    toeplitzJumpSet G ⊆ Finset.Icc 1 (n - 1) := by
   intro t ht; rcases mem_toeplitzJumpSet_iff.mp ht with ⟨htn, hadj⟩
   have h0 : 0 ≠ t := fun h0 ↦ hadj.ne (Fin.ext h0); rw [Finset.mem_Icc]; omega
 
 /-- The jump set of `toeplitzGraph n S` as a set equals `S ∩ Set.Icc 1 (n - 1)`. -/
 theorem coe_toeplitzJumpSet_toeplitzGraph (n : ℕ) (S : Set ℕ) :
-    ((toeplitzGraph n S).toeplitzJumpSet : Set ℕ) = S ∩ Set.Icc 1 (n - 1) := by
+    (toeplitzJumpSet (toeplitzGraph n S) : Set ℕ) = S ∩ Set.Icc 1 (n - 1) := by
   ext t; simp only [Finset.mem_coe, mem_toeplitzJumpSet_iff, toeplitzGraph_adj, Set.mem_inter_iff,
     Set.mem_Icc, Nat.cast_zero, zero_sub, Int.natAbs_neg, Int.natAbs_natCast]
   refine ⟨fun ⟨htn, hne, hmem⟩ ↦ ?_, fun ⟨hmem, ht1, htn1⟩ ↦ ⟨by omega, ?_, hmem⟩⟩
@@ -247,26 +232,26 @@ theorem coe_toeplitzJumpSet_toeplitzGraph (n : ℕ) (S : Set ℕ) :
 
 /-- Recovering the jump finset `B ⊆ Finset.Icc 1 (n - 1)` from `toeplitzGraph n B`. -/
 theorem toeplitzJumpSet_toeplitzGraph {n : ℕ} {B : Finset ℕ} (hB : B ⊆ Finset.Icc 1 (n - 1)) :
-    (toeplitzGraph n (B : Set ℕ)).toeplitzJumpSet = B := by
+    toeplitzJumpSet (toeplitzGraph n (B : Set ℕ)) = B := by
   apply Finset.coe_injective
   rw [coe_toeplitzJumpSet_toeplitzGraph, Set.inter_eq_left]; intro t ht; simpa using hB ht
 
 /-- For `1 ≤ t i < n`, the jump set of `toeplitzGraph n (Set.range t)` is `Finset.univ.image t`. -/
 theorem toeplitzJumpSet_toeplitzGraph_range {n k : ℕ} {t : Fin k → ℕ}
     (ht1 : ∀ i, 1 ≤ t i) (htn : ∀ i, t i < n) :
-    (toeplitzGraph n (Set.range t)).toeplitzJumpSet = Finset.univ.image t := by
+    toeplitzJumpSet (toeplitzGraph n (Set.range t)) = Finset.univ.image t := by
   rw [show Set.range t = ((Finset.univ.image t : Finset ℕ) : Set ℕ) by simp]
   refine toeplitzJumpSet_toeplitzGraph fun x hx ↦ ?_
   rcases Finset.mem_image.mp hx with ⟨i, _, rfl⟩
   exact Finset.mem_Icc.mpr ⟨ht1 i, Nat.le_sub_one_of_lt (htn i)⟩
 
-/-- Every Toeplitz graph `G` on `Fin n` is canonically reconstructed from `G.toeplitzJumpSet`. -/
+/-- Every Toeplitz graph `G` on `Fin n` is canonically reconstructed from `toeplitzJumpSet G`. -/
 theorem IsToeplitzGraph.eq_toeplitzGraph {n : ℕ} {G : SimpleGraph (Fin n)}
-    (hG : G.IsToeplitzGraph) : G = toeplitzGraph n (G.toeplitzJumpSet : Set ℕ) := by
+    (hG : IsToeplitzGraph G) : G = toeplitzGraph n (toeplitzJumpSet G : Set ℕ) := by
   classical
   have hToep := Matrix.isToeplitz_def _ |>.mp (isToeplitzGraph_iff_adjMatrix_isToeplitz.mp hG)
   have step {u v : Fin n} (huv : u < v) :
-      G.Adj u v ↔ (toeplitzGraph n (G.toeplitzJumpSet : Set ℕ)).Adj u v := by
+      G.Adj u v ↔ (toeplitzGraph n (toeplitzJumpSet G : Set ℕ)).Adj u v := by
     have hlt : v.val - u.val < n := by omega
     have h0 : 0 < n := by omega
     have hmat := hToep u v ⟨0, h0⟩ ⟨v.val - u.val, hlt⟩ (by simp; omega)
@@ -282,12 +267,12 @@ theorem IsToeplitzGraph.eq_toeplitzGraph {n : ℕ} {G : SimpleGraph (Fin n)}
 
 /-- `G` on `Fin n` satisfies `IsToeplitzGraph` iff `G = toeplitzGraph n S` for some `S : Set ℕ`. -/
 theorem isToeplitzGraph_iff_exists_toeplitzGraph {n : ℕ} {G : SimpleGraph (Fin n)} :
-    G.IsToeplitzGraph ↔ ∃ S : Set ℕ, G = toeplitzGraph n S :=
-  ⟨fun hG ↦ ⟨G.toeplitzJumpSet, hG.eq_toeplitzGraph⟩,
+    IsToeplitzGraph G ↔ ∃ S : Set ℕ, G = toeplitzGraph n S :=
+  ⟨fun hG ↦ ⟨toeplitzJumpSet G, hG.eq_toeplitzGraph⟩,
     fun ⟨S, hS⟩ ↦ hS ▸ isToeplitzGraph_toeplitzGraph n S⟩
 
 /-- The infinite Toeplitz graph on `ℕ` with jump set `S : Set ℕ`. -/
-def infiniteToeplitzGraph (S : Set ℕ) : SimpleGraph ℕ where
+@[expose] def infiniteToeplitzGraph (S : Set ℕ) : SimpleGraph ℕ where
   Adj u v := u ≠ v ∧ Int.natAbs ((u : ℤ) - (v : ℤ)) ∈ S
   symm := ⟨fun u v h ↦ ⟨h.1.symm,
     (show Int.natAbs ((v : ℤ) - (u : ℤ)) = Int.natAbs ((u : ℤ) - (v : ℤ)) by
@@ -297,16 +282,17 @@ def infiniteToeplitzGraph (S : Set ℕ) : SimpleGraph ℕ where
 theorem infiniteToeplitzGraph_def (S : Set ℕ) :
     (infiniteToeplitzGraph S).Adj = fun u v : ℕ ↦ u ≠ v ∧ Int.natAbs ((u : ℤ) - (v : ℤ)) ∈ S := rfl
 
-@[simp, grind =] theorem infiniteToeplitzGraph_adj {S : Set ℕ} {u v : ℕ} :
+@[scoped simp, grind =] theorem infiniteToeplitzGraph_adj {S : Set ℕ} {u v : ℕ} :
     (infiniteToeplitzGraph S).Adj u v ↔ u ≠ v ∧ Int.natAbs ((u : ℤ) - (v : ℤ)) ∈ S := Iff.rfl
 
 /-- Decidable adjacency on `infiniteToeplitzGraph S` from decidable membership in `S`. -/
-instance instDecidableRelInfiniteToeplitzGraphAdj (S : Set ℕ) [DecidablePred (· ∈ S)] :
+scoped instance instDecidableRelInfiniteToeplitzGraphAdj (S : Set ℕ)
+    [DecidablePred (· ∈ S)] :
     DecidableRel (infiniteToeplitzGraph S).Adj :=
   fun u v ↦ inferInstanceAs (Decidable (u ≠ v ∧ Int.natAbs ((u : ℤ) - (v : ℤ)) ∈ S))
 
 /-- Canonical induced graph embedding from `toeplitzGraph n S` into `infiniteToeplitzGraph S`. -/
-def toeplitzGraphEmbeddingInfinite (n : ℕ) (S : Set ℕ) :
+@[expose] def toeplitzGraphEmbeddingInfinite (n : ℕ) (S : Set ℕ) :
     toeplitzGraph n S ↪g infiniteToeplitzGraph S where
   toFun := Fin.val
   inj' := Fin.val_injective
@@ -315,29 +301,30 @@ def toeplitzGraphEmbeddingInfinite (n : ℕ) (S : Set ℕ) :
 theorem toeplitzGraphEmbeddingInfinite_def (n : ℕ) (S : Set ℕ) :
     (toeplitzGraphEmbeddingInfinite n S : Fin n → ℕ) = Fin.val := rfl
 
-@[simp, grind =] theorem toeplitzGraphEmbeddingInfinite_apply (n : ℕ) (S : Set ℕ) (u : Fin n) :
-    toeplitzGraphEmbeddingInfinite n S u = u.val := rfl
+@[scoped simp, grind =] theorem toeplitzGraphEmbeddingInfinite_apply (n : ℕ) (S : Set ℕ)
+    (u : Fin n) : toeplitzGraphEmbeddingInfinite n S u = u.val := rfl
 
 /-! ### 2. Weakly Perfect Graphs and Circulant Graphs -/
 
 /-- A simple graph `G` is **weakly perfect** if `G.chromaticNumber = (G.cliqueNum : ℕ∞)`. -/
-def IsWeaklyPerfect {V : Type*} (G : SimpleGraph V) : Prop :=
+@[expose] def IsWeaklyPerfect {V : Type*} (G : SimpleGraph V) : Prop :=
   G.chromaticNumber = (G.cliqueNum : ℕ∞)
 
 lemma isWeaklyPerfect_def {V : Type*} (G : SimpleGraph V) :
-    G.IsWeaklyPerfect = (G.chromaticNumber = (G.cliqueNum : ℕ∞)) := rfl
+    IsWeaklyPerfect G = (G.chromaticNumber = (G.cliqueNum : ℕ∞)) := rfl
 
-@[simp, grind =] theorem isWeaklyPerfect_iff {V : Type*} {G : SimpleGraph V} :
-    G.IsWeaklyPerfect ↔ G.chromaticNumber = (G.cliqueNum : ℕ∞) := Iff.rfl
+@[scoped simp, grind =] theorem isWeaklyPerfect_iff {V : Type*} {G : SimpleGraph V} :
+    IsWeaklyPerfect G ↔ G.chromaticNumber = (G.cliqueNum : ℕ∞) := Iff.rfl
 
 /-- Weak perfection is invariant under graph isomorphism. -/
 theorem Iso.isWeaklyPerfect_iff {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
-    (e : G ≃g H) : G.IsWeaklyPerfect ↔ H.IsWeaklyPerfect := by
-  simp only [SimpleGraph.isWeaklyPerfect_iff, chromaticNumber_congr e, cliqueNum_congr e]
+    (e : G ≃g H) : IsWeaklyPerfect G ↔ IsWeaklyPerfect H := by
+  unfold IsWeaklyPerfect
+  rw [chromaticNumber_congr e, cliqueNum_congr e]
 
 /-- Every finite Berge-perfect graph is weakly perfect. -/
 theorem IsPerfect.isWeaklyPerfect {V : Type*} [Finite V] {G : SimpleGraph V}
-    (hG : G.IsPerfect) : G.IsWeaklyPerfect := by
+    (hG : G.IsPerfect) : IsWeaklyPerfect G := by
   let iso : G.induce (Set.univ : Set V) ≃g G :=
     { toEquiv := Equiv.Set.univ V, map_rel_iff' := Iff.rfl }
   have huniv := isPerfect_iff_forall_set.mp hG Set.univ
@@ -345,30 +332,30 @@ theorem IsPerfect.isWeaklyPerfect {V : Type*} [Finite V] {G : SimpleGraph V}
 
 /-- A simple graph `G` is a **circulant graph** if it is isomorphic to a simple graph on `Fin m`
 whose `ℕ`-valued adjacency matrix is `Matrix.circulant c` for some `c : Fin m → ℕ`. -/
-def IsCirculantGraph {V : Type*} (G : SimpleGraph V) : Prop :=
+@[expose] def IsCirculantGraph {V : Type*} (G : SimpleGraph V) : Prop :=
   ∃ (m : ℕ) (H : SimpleGraph (Fin m)) (_ : DecidableRel H.Adj) (c : Fin m → ℕ),
     H.adjMatrix ℕ = Matrix.circulant c ∧ Nonempty (G ≃g H)
 
 lemma isCirculantGraph_def {V : Type*} (G : SimpleGraph V) :
-    G.IsCirculantGraph = ∃ (m : ℕ) (H : SimpleGraph (Fin m)) (_ : DecidableRel H.Adj)
+    IsCirculantGraph G = ∃ (m : ℕ) (H : SimpleGraph (Fin m)) (_ : DecidableRel H.Adj)
       (c : Fin m → ℕ), H.adjMatrix ℕ = Matrix.circulant c ∧ Nonempty (G ≃g H) := rfl
 
 @[grind =] theorem isCirculantGraph_iff {V : Type*} {G : SimpleGraph V} :
-    G.IsCirculantGraph ↔ ∃ (m : ℕ) (H : SimpleGraph (Fin m)) (_ : DecidableRel H.Adj)
+    IsCirculantGraph G ↔ ∃ (m : ℕ) (H : SimpleGraph (Fin m)) (_ : DecidableRel H.Adj)
       (c : Fin m → ℕ), H.adjMatrix ℕ = Matrix.circulant c ∧ Nonempty (G ≃g H) := Iff.rfl
 
 /-- `IsCirculantGraph` is invariant under graph isomorphism. -/
 theorem Iso.isCirculantGraph_iff {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
-    (e : G ≃g H) : G.IsCirculantGraph ↔ H.IsCirculantGraph := by
-  simp only [SimpleGraph.isCirculantGraph_iff]
+    (e : G ≃g H) : IsCirculantGraph G ↔ IsCirculantGraph H := by
+  unfold IsCirculantGraph
   exact ⟨fun ⟨m, K, hDec, c, hc, ⟨eK⟩⟩ ↦ ⟨m, K, hDec, c, hc, ⟨e.symm.trans eK⟩⟩,
     fun ⟨m, K, hDec, c, hc, ⟨eK⟩⟩ ↦ ⟨m, K, hDec, c, hc, ⟨e.trans eK⟩⟩⟩
 
 /-- Any graph `H` on `Fin m` whose adjacency matrix is `Matrix.circulant c` is a Toeplitz graph. -/
 theorem isToeplitzGraph_of_adjMatrix_eq_circulant {m : ℕ} {H : SimpleGraph (Fin m)}
     [DecidableRel H.Adj] {c : Fin m → ℕ} (hc : H.adjMatrix ℕ = Matrix.circulant c) :
-    H.IsToeplitzGraph := by
-  rw [isToeplitzGraph_iff_adjMatrix_isToeplitz, hc]; exact Matrix.isToeplitz_circulant c
+    IsToeplitzGraph H := by
+  rw [isToeplitzGraph_iff_adjMatrix_isToeplitz, hc]; exact isToeplitz_circulant c
 
 /-- If `H.adjMatrix ℕ = Matrix.circulant c` on `Fin m` with `0 < m`, then `c ⟨0, hm⟩ = 0`. -/
 theorem circulant_coeff_zero_of_adjMatrix_eq {m : ℕ} {H : SimpleGraph (Fin m)}
@@ -421,7 +408,7 @@ private def circulantGraphIsoOfAddEquiv {A B : Type*} [AddGroup A] [AddGroup B] 
 /-- Every `SimpleGraph.circulantGraph S` over `Fin n` (`[NeZero n]`) satisfies
 `IsCirculantGraph`. -/
 theorem isCirculantGraph_circulantGraph_fin {n : ℕ} [NeZero n] (S : Set (Fin n)) :
-    (circulantGraph S).IsCirculantGraph := by
+    IsCirculantGraph (circulantGraph S) := by
   classical
   refine ⟨n, circulantGraph S, inferInstance,
     fun x ↦ if x ≠ 0 ∧ (x ∈ S ∨ -x ∈ S) then 1 else 0, ?_, ⟨Iso.refl⟩⟩
@@ -431,18 +418,18 @@ theorem isCirculantGraph_circulantGraph_fin {n : ℕ} [NeZero n] (S : Set (Fin n
 /-- Every `SimpleGraph.circulantGraph S` over `ZMod n` (`[NeZero n]`) satisfies
 `IsCirculantGraph`. -/
 theorem isCirculantGraph_circulantGraph_zmod {n : ℕ} [NeZero n] (S : Set (ZMod n)) :
-    (circulantGraph S).IsCirculantGraph := by
+    IsCirculantGraph (circulantGraph S) := by
   let φ : ZMod n ≃+ Fin n := (ZMod.finEquiv n).symm.toAddEquiv
-  exact (circulantGraphIsoOfAddEquiv φ S).isCirculantGraph_iff.mpr
+  exact (Iso.isCirculantGraph_iff (circulantGraphIsoOfAddEquiv φ S)).mpr
     (isCirculantGraph_circulantGraph_fin (φ '' S))
 
 /-- For `[NeZero n]`, `G` on `Fin n` satisfies `IsCirculantGraph` iff it is isomorphic to
 `SimpleGraph.circulantGraph S` for some `S : Set (Fin n)`. -/
 theorem isCirculantGraph_fin_iff_exists_circulantGraph_fin {n : ℕ} [NeZero n]
     {G : SimpleGraph (Fin n)} :
-    G.IsCirculantGraph ↔ ∃ S : Set (Fin n), Nonempty (G ≃g circulantGraph S) := by
+    IsCirculantGraph G ↔ ∃ S : Set (Fin n), Nonempty (G ≃g circulantGraph S) := by
   refine ⟨fun ⟨m, H, hDec, c, hc, ⟨e⟩⟩ ↦ ?_,
-    fun ⟨S, ⟨e⟩⟩ ↦ e.isCirculantGraph_iff.mpr (isCirculantGraph_circulantGraph_fin S)⟩
+    fun ⟨S, ⟨e⟩⟩ ↦ (Iso.isCirculantGraph_iff e).mpr (isCirculantGraph_circulantGraph_fin S)⟩
   have hmn : n = m := by simpa using Fintype.card_eq.mpr ⟨e.toEquiv⟩
   subst hmn
   suffices hEq : H = circulantGraph {x : Fin n | c x = 1} from
@@ -463,7 +450,7 @@ theorem isCirculantGraph_fin_iff_exists_circulantGraph_fin {n : ℕ} [NeZero n]
 `SimpleGraph.circulantGraph S` for some `S : Set (ZMod n)`. -/
 theorem isCirculantGraph_fin_iff_exists_circulantGraph_zmod {n : ℕ} [NeZero n]
     {G : SimpleGraph (Fin n)} :
-    G.IsCirculantGraph ↔ ∃ S : Set (ZMod n), Nonempty (G ≃g circulantGraph S) := by
+    IsCirculantGraph G ↔ ∃ S : Set (ZMod n), Nonempty (G ≃g circulantGraph S) := by
   let φ : Fin n ≃+ ZMod n := (ZMod.finEquiv n).toAddEquiv
   rw [isCirculantGraph_fin_iff_exists_circulantGraph_fin]
   exact ⟨fun ⟨S, ⟨e⟩⟩ ↦ ⟨φ '' S, ⟨e.trans (circulantGraphIsoOfAddEquiv φ S)⟩⟩,
@@ -471,7 +458,7 @@ theorem isCirculantGraph_fin_iff_exists_circulantGraph_zmod {n : ℕ} [NeZero n]
 
 /-- Every finite circulant graph is regular. -/
 theorem IsCirculantGraph.isRegular {V : Type*} [Fintype V] {G : SimpleGraph V}
-    [DecidableRel G.Adj] (hG : G.IsCirculantGraph) : G.IsRegular := by
+    [DecidableRel G.Adj] (hG : IsCirculantGraph G) : G.IsRegular := by
   rcases hG with ⟨m, H, hDec, c, hc, ⟨e⟩⟩; rw [e.isRegular_iff]
   cases m with
   | zero => exact ⟨0, fun v ↦ Fin.elim0 v⟩
@@ -561,7 +548,8 @@ theorem toeplitzGraph_mul_reachable_iff_mod_eq {n t k : ℕ} (ht : 1 ≤ t) (hk 
 
 /-- Explicit equivalence between `Fin t` and the connected components of
 `toeplitzGraph n ((Finset.Icc 1 k).image (· * t))` for `1 ≤ t`, `1 ≤ k`, and `t ≤ n`. -/
-def toeplitzMulConnectedComponentEquiv {n t k : ℕ} (ht : 1 ≤ t) (hk : 1 ≤ k) (htn : t ≤ n) :
+@[expose] def toeplitzMulConnectedComponentEquiv {n t k : ℕ} (ht : 1 ≤ t) (hk : 1 ≤ k)
+    (htn : t ≤ n) :
     Fin t ≃ (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).ConnectedComponent where
   toFun r := (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).connectedComponentMk
     ⟨r.val, lt_of_lt_of_le r.isLt htn⟩
@@ -578,13 +566,13 @@ theorem toeplitzMulConnectedComponentEquiv_def {n t k : ℕ} (ht : 1 ≤ t) (hk 
       (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).connectedComponentMk
         ⟨r.val, lt_of_lt_of_le r.isLt htn⟩ := rfl
 
-@[simp, grind =] theorem toeplitzMulConnectedComponentEquiv_apply {n t k : ℕ} (ht : 1 ≤ t)
+@[scoped simp, grind =] theorem toeplitzMulConnectedComponentEquiv_apply {n t k : ℕ} (ht : 1 ≤ t)
     (hk : 1 ≤ k) (htn : t ≤ n) (r : Fin t) : toeplitzMulConnectedComponentEquiv ht hk htn r =
       (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).connectedComponentMk
         ⟨r.val, lt_of_lt_of_le r.isLt htn⟩ := rfl
 
-@[simp, grind =] theorem toeplitzMulConnectedComponentEquiv_symm_apply_mk {n t k : ℕ} (ht : 1 ≤ t)
-    (hk : 1 ≤ k) (htn : t ≤ n) (v : Fin n) :
+@[scoped simp, grind =] theorem toeplitzMulConnectedComponentEquiv_symm_apply_mk {n t k : ℕ}
+    (ht : 1 ≤ t) (hk : 1 ≤ k) (htn : t ≤ n) (v : Fin n) :
     (toeplitzMulConnectedComponentEquiv ht hk htn).symm
       ((toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).connectedComponentMk v) =
       ⟨v.val % t, Nat.mod_lt _ ht⟩ := rfl
@@ -621,7 +609,7 @@ theorem card_connectedComponent_toeplitzGraph_mul_of_lt {n t k : ℕ} (ht : 1 �
 
 /-- Vertex bijection between `{s : Fin n | s.val % t = r.val}` and
 `Fin ((n - (r.val + 1)) / t + 1)` (`1 ≤ t ≤ n`). -/
-def toeplitzMulComponentEquiv {n t : ℕ} (ht : 1 ≤ t) (htn : t ≤ n) (r : Fin t) :
+@[expose] def toeplitzMulComponentEquiv {n t : ℕ} (ht : 1 ≤ t) (htn : t ≤ n) (r : Fin t) :
     {s : Fin n | s.val % t = r.val} ≃ Fin ((n - (r.val + 1)) / t + 1) where
   toFun s := ⟨s.1.val / t, by
     have hdiv : t * (s.1.val / t) + r.val = s.1.val := by
@@ -640,18 +628,18 @@ def toeplitzMulComponentEquiv {n t : ℕ} (ht : 1 ≤ t) (htn : t ≤ n) (r : Fi
   right_inv q := by
     ext; simp only; rw [Nat.add_mul_div_right _ _ ht, Nat.div_eq_of_lt r.isLt, zero_add]
 
-@[simp, grind =] theorem toeplitzMulComponentEquiv_apply {n t : ℕ} (ht : 1 ≤ t) (htn : t ≤ n)
-    (r : Fin t) (s : {s : Fin n | s.val % t = r.val}) :
+@[scoped simp, grind =] theorem toeplitzMulComponentEquiv_apply {n t : ℕ} (ht : 1 ≤ t)
+    (htn : t ≤ n) (r : Fin t) (s : {s : Fin n | s.val % t = r.val}) :
     (toeplitzMulComponentEquiv ht htn r s).val = s.1.val / t := rfl
 
-@[simp, grind =] theorem toeplitzMulComponentEquiv_symm_apply {n t : ℕ} (ht : 1 ≤ t) (htn : t ≤ n)
-    (r : Fin t) (q : Fin ((n - (r.val + 1)) / t + 1)) :
+@[scoped simp, grind =] theorem toeplitzMulComponentEquiv_symm_apply {n t : ℕ} (ht : 1 ≤ t)
+    (htn : t ≤ n) (r : Fin t) (q : Fin ((n - (r.val + 1)) / t + 1)) :
     ((toeplitzMulComponentEquiv ht htn r).symm q).1.val = r.val + q.val * t := rfl
 
 /-- Explicit graph isomorphism from the `r`-th residue-class induced subgraph
 `G.induce {s : Fin n | s.val % t = r.val}` of `G = toeplitzGraph n ((Finset.Icc 1 k).image (· * t))`
 to `toeplitzGraph ((n - (r.val + 1)) / t + 1) (Finset.Icc 1 k)`. -/
-def toeplitzMulComponentIso {n t k : ℕ} (ht : 1 ≤ t) (htn : t ≤ n) (r : Fin t) :
+@[expose] def toeplitzMulComponentIso {n t k : ℕ} (ht : 1 ≤ t) (htn : t ≤ n) (r : Fin t) :
     (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).induce
         {s : Fin n | s.val % t = r.val} ≃g
       toeplitzGraph ((n - (r.val + 1)) / t + 1) (Finset.Icc 1 k : Set ℕ) where
@@ -678,12 +666,12 @@ theorem toeplitzMulComponentIso_def {n t k : ℕ} (ht : 1 ≤ t) (htn : t ≤ n)
     (s : {s : Fin n | s.val % t = r.val}) :
     (toeplitzMulComponentIso (k := k) ht htn r s).val = s.1.val / t := rfl
 
-@[simp, grind =] theorem toeplitzMulComponentIso_apply {n t k : ℕ} (ht : 1 ≤ t) (htn : t ≤ n)
-    (r : Fin t) (s : {s : Fin n | s.val % t = r.val}) :
+@[scoped simp, grind =] theorem toeplitzMulComponentIso_apply {n t k : ℕ} (ht : 1 ≤ t)
+    (htn : t ≤ n) (r : Fin t) (s : {s : Fin n | s.val % t = r.val}) :
     (toeplitzMulComponentIso (k := k) ht htn r s).val = s.1.val / t := rfl
 
-@[simp, grind =] theorem toeplitzMulComponentIso_symm_apply {n t k : ℕ} (ht : 1 ≤ t) (htn : t ≤ n)
-    (r : Fin t) (q : Fin ((n - (r.val + 1)) / t + 1)) :
+@[scoped simp, grind =] theorem toeplitzMulComponentIso_symm_apply {n t k : ℕ} (ht : 1 ≤ t)
+    (htn : t ≤ n) (r : Fin t) (q : Fin ((n - (r.val + 1)) / t + 1)) :
     ((toeplitzMulComponentIso (k := k) ht htn r).symm q).1.val = r.val + q.val * t := rfl
 
 /-- Every nonempty `q`-clique (`1 ≤ q`) in `toeplitzGraph n S` (`0 < n`) can be translated left so
@@ -944,10 +932,10 @@ theorem cliqueNum_toeplitzGraph_five_one_two_four :
 /-- The benchmark Toeplitz graph $G_5\langle 1, 2, 4 \rangle$ is not a circulant graph (vertex `0`
 has degree `3` whereas vertex `2` has degree `4`). -/
 theorem not_isCirculantGraph_toeplitzGraph_five_one_two_four :
-    ¬ (toeplitzGraph 5 ({1, 2, 4} : Set ℕ)).IsCirculantGraph := by
+    ¬ IsCirculantGraph (toeplitzGraph 5 ({1, 2, 4} : Set ℕ)) := by
   intro hcirc; obtain ⟨d, hd⟩ := hcirc.isRegular
   have h0 : (toeplitzGraph 5 ({1, 2, 4} : Set ℕ)).degree 0 = 3 := by decide
   have h2 : (toeplitzGraph 5 ({1, 2, 4} : Set ℕ)).degree 2 = 4 := by decide
   have := (hd 0).trans (hd 2).symm; omega
 
-end SimpleGraph
+end Papers.arxiv_2112_14371

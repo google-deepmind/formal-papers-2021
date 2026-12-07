@@ -1,5 +1,7 @@
 # On the Secrecy Rate under Statistical QoS Provisioning for RIS-Assisted MISO Wiretap Channel (`arXiv:2105.14641v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical model, closed-form block coordinate ascent updates,
 convergence and stationarity analysis, and Woodbury complexity analysis from
 `arXiv:2105.14641v1`, verified under standard Lean axioms (`propext`, `Classical.choice`,
@@ -116,25 +118,32 @@ Wiretap Channel"*, `arXiv:2105.14641v1` (`Draft_Vaibhav_v5.tex`).
   - Counterexample on genuine carriers ($N = 2, N_{\mathrm{ris}} = 1, P = 1$):
     `Papers.arxiv_2105_14641.exists_woodbury_pencil_omitted_term_counterexample` in
     `Papers/arxiv_2105_14641/WoodburyAndComplexity.lean`.
-  - Exact amended identities:
-    `Papers.arxiv_2105_14641.rayleighPencilMatrix_eq_woodbury_gram` and
-    `Papers.arxiv_2105_14641.rayleighPencilMatrix_eq_woodbury` in
+  - Exact amended identities and counted complexity model:
+    `Papers.arxiv_2105_14641.rayleighPencilMatrix_eq_woodbury_gram`,
+    `Papers.arxiv_2105_14641.rayleighPencilMatrix_eq_woodbury`, and
+    `Papers.arxiv_2105_14641.countedWoodburyPencil` / `wUpdateMulCount` (explicitly
+    accounting for $\mathbf{z}_e(\boldsymbol{\theta})$ and $\mathbf{Z}_e(\boldsymbol{\theta})$
+    formation within $\mathcal{O}(N^3 + N N_{\mathrm{ris}})$) in
     `Papers/arxiv_2105_14641/WoodburyAndComplexity.lean`.
 
 ### 4. Effective Secrecy Rate Argument Binding and Small-Delay Limit (Section II, Eq. (3) and lines 315–330, 731–732)
 
-- **Source location**: `Draft_Vaibhav_v5.tex`, Section II, Eq. (3) (lines 301–304) and lines
-  315–330, 731–732 (`arXiv:2105.14641v1`).
+- **Source location**: `Draft_Vaibhav_v5.tex`, Section II, Eq. (3) (lines 315–318), lines
+  329–330, and Section IV, lines 731–732 (`arXiv:2105.14641v1`).
 - **Source statement**: Eq. (3) writes
   $E_s(\mathbf{w}, \boldsymbol{\theta}) \triangleq \frac{-1}{\vartheta T \mathcal{B}} \ln\!\left(\mathbb{E}\left\{\exp\!\left(-\vartheta T \mathcal{B} \max_{\mathbf{w} \in \mathcal{S}_w, \boldsymbol{\theta} \in \mathcal{S}_\theta} R_s(\mathbf{w}, \boldsymbol{\theta})\right)\right\}\right)$,
   binding $\mathbf{w}, \boldsymbol{\theta}$ inside the maximization on the right-hand side while
   retaining $(\mathbf{w}, \boldsymbol{\theta})$ as arguments on the left-hand side. In addition,
-  lines 315–317 and 731–732 state that as $\vartheta \to 0^+$, the ESR is identical to the ASR
+  lines 329–330 and 731–732 state that as $\vartheta \to 0^+$, the ESR is identical to the ASR
   rather than the ergodic expectation $\mathbb{E}[R]$.
 - **Formalized adjustment**: In `Papers/arxiv_2105_14641/SystemModel.lean`,
   `Papers.arxiv_2105_14641.effectiveSecrecyRate` models $E_s$ cleanly as a functional on a
   probability space (`MeasureTheory.IsProbabilityMeasure`) taking a random rate function and
-  $\vartheta, T, \mathcal{B} > 0$. Under explicit measurability and uniform boundedness hypotheses,
+  $\vartheta, T, \mathcal{B} > 0$. Under explicit integrability and local exponential
+  integrability hypotheses (covering unbounded Rayleigh fading channels, alongside corollaries
+  `tendsto_effectiveSecrecyRate_nhdsGT_zero_of_exp_abs_integrable` for two-sided local
+  exponential integrability and `tendsto_effectiveSecrecyRate_nhdsGT_zero_of_nonneg` for
+  non-negative integrable rates),
   `Papers.arxiv_2105_14641.tendsto_effectiveSecrecyRate_nhdsGT_zero` proves that
   $\lim_{\vartheta \to 0^+} E_s = \mathbb{E}[R]$ (the ergodic expectation), alongside pointwise
   SINR-to-ESR reduction (`effectiveSecrecyRate_le_of_pointwise_sinrRatio_le`) and antitone
@@ -231,8 +240,11 @@ Wiretap Channel"*, `arXiv:2105.14641v1` (`Draft_Vaibhav_v5.tex`).
   5. **Section III.D (Woodbury Simplification & Complexity Analysis)**: Rank-1 Woodbury inverse of
      $P\mathbf{Z}_e(\boldsymbol{\theta}) + \mathbf{I}$, repaired Woodbury expansion of the
      generalized Rayleigh pencil and counterexample to the literal line-593 omission (see
-     `## Formalization Notes`), multiplication count models, and asymptotic
-     $\mathcal{O}(N^3 + N N_{\mathrm{ris}} + N_{\mathrm{ris}}^2)$ per-iteration complexity bounds.
+     `## Formalization Notes`), multiplication-counted operational model (`MulCounted`) of
+     Algorithm 1's Woodbury pencil (explicitly including $\mathbf{z}_e$/$\mathbf{Z}_e$ formation)
+     and coordinate-wise phase-shift updates, extracted multiplication counts (`*_mulCount`), and
+     asymptotic $\mathcal{O}(N^3 + N N_{\mathrm{ris}} + N_{\mathrm{ris}}^2)$ per-iteration
+     complexity bounds.
   6. **Section IV (Path-Loss Model & Non-Vacuity)**: Path-loss equations, benchmark geometry, and
      concrete non-degenerate MISO-RIS witnesses ($N = 2, N_{\mathrm{ris}} = 2, P = 1$).
 - **Empirical boundary**: Section IV Monte-Carlo simulation plots (`Fig. 2`–`Fig. 5`, averaging

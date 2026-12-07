@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammadreza Doostmohammadian, Usman A.
    Khan, Mohammad Pirani, Themistoklis Charalambous, "Consensus-Based Distributed Estimation in
-   the Presence of Heterogeneous, Time-Invariant Delays", arXiv:2104.00394 (v1),
+   the Presence of Heterogeneous, Time-Invariant Delays", arXiv:2104.00394 (v2),
    https://arxiv.org/abs/2104.00394. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Algebra.Polynomial.Roots
 # Global Observability Assumption and Row-Stochastic Structural Observability
 
 This module formalizes Assumption 1, Remark 1, Lemma 1, and Section III.D item 2 from
-`arXiv:2104.00394v1`:
+`arXiv:2104.00394v2`:
 
 1. **Global plant observability and neighborhood non-observability**:
 `IsGloballyObservablePlant` (invertible plant matrix `A` and globally
@@ -58,7 +58,7 @@ This module formalizes Assumption 1, Remark 1, Lemma 1, and Section III.D item 2
 
 ## Source correspondence
 
-Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v1`):
+Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v2`):
 * Section II.A, Assumption 1: `IsGloballyObservablePlant`,
   `IsGloballyObservablePlant.isDetectable`,
   `exists_globallyObservable_not_inNeighborhood_observable`.

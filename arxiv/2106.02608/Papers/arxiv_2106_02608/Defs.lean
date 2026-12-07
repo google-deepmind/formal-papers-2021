@@ -75,7 +75,7 @@ lemma isTransmissionMatrix_def (A : Matrix V V ℝ) :
     IsTransmissionMatrix A = ((∀ i : V, A i i = 0) ∧ (∀ i j : V, 0 ≤ A j i)) := by
   unfold IsTransmissionMatrix; rfl
 
-@[simp, grind =]
+@[grind =]
 lemma isTransmissionMatrix_iff {A : Matrix V V ℝ} :
     IsTransmissionMatrix A ↔ (∀ i : V, A i i = 0) ∧ (∀ i j : V, 0 ≤ A j i) := by
   unfold IsTransmissionMatrix; rfl
@@ -169,6 +169,39 @@ lemma reconstructedMoment_def (x : V → ℝ) (e : Finset V → ℝ) (J : Finset
     reconstructedMoment x e J =
       if J.card ≤ 1 then ∏ k ∈ J, x k else (∏ k ∈ J, x k) + e J := by
   unfold reconstructedMoment; rfl
+
+/-- `reconstructedMoment` ignores residual coordinates `e J` with `J.card ≤ 1`. -/
+lemma reconstructedMoment_congr_of_card_ge_two (x : V → ℝ) {e₁ e₂ : Finset V → ℝ}
+    (he : ∀ J : Finset V, 2 ≤ J.card → e₁ J = e₂ J) (J : Finset V) :
+    reconstructedMoment x e₁ J = reconstructedMoment x e₂ J := by
+  rw [reconstructedMoment_def, reconstructedMoment_def]
+  split_ifs with hJ
+  · rfl
+  · rw [he J (Nat.succ_le_of_lt (Nat.not_le.mp hJ))]
+
+/-- Subtype of subsets `I : Finset V` with `2 ≤ I.card` (exact dimension `2^n - n - 1`). -/
+abbrev ResidualSubset (V : Type*) := {I : Finset V // 2 ≤ I.card}
+
+/-- Zero-extension of a `(2^n - n - 1)`-dimensional residual vector `e : ResidualSubset V → ℝ`
+to `Finset V → ℝ`, setting coordinates with `|I| ≤ 1` to `0`. -/
+noncomputable def residualExtend (e : ResidualSubset V → ℝ) (I : Finset V) : ℝ := by
+  classical
+  exact if h : 2 ≤ I.card then e ⟨I, h⟩ else 0
+
+lemma residualExtend_def (e : ResidualSubset V → ℝ) (I : Finset V) :
+    residualExtend e I = if h : 2 ≤ I.card then e ⟨I, h⟩ else 0 := by
+  unfold residualExtend; rfl
+
+@[simp]
+lemma residualExtend_of_two_le (e : ResidualSubset V → ℝ) {I : Finset V} (hI : 2 ≤ I.card) :
+    residualExtend e I = e ⟨I, hI⟩ := by
+  simp [residualExtend_def, hI]
+
+@[simp]
+lemma residualExtend_of_card_le_one (e : ResidualSubset V → ℝ) {I : Finset V} (hI : I.card ≤ 1) :
+    residualExtend e I = 0 := by
+  have h : ¬ 2 ≤ I.card := by omega
+  simp [residualExtend_def, h]
 
 end BasicDefs
 
@@ -412,6 +445,89 @@ lemma cicMomentResidualDrift_zero_fst (A : Matrix V V ℝ) (x : V → ℝ) :
   classical
   ext i
   simp [cicMomentResidualDrift_fst]
+
+/-- Coordinates `I` with `I.card ≤ 1` have identically zero exact residual drift. -/
+lemma exactResidualDrift_of_card_le_one (A : Matrix V V ℝ) (x : V → ℝ)
+    (e : Finset V → ℝ) {I : Finset V} (hI : I.card ≤ 1) :
+    exactResidualDrift A x e I = 0 := by
+  classical
+  rw [exactResidualDrift_def]
+  obtain h0 | h1 := Nat.le_one_iff_eq_zero_or_eq_one.mp hI
+  · rw [Finset.card_eq_zero.mp h0]
+    simp
+  · obtain ⟨i, rfl⟩ := Finset.card_eq_one.mp h1
+    rw [Finset.sum_singleton, Finset.sum_singleton, Finset.erase_singleton,
+      Finset.sum_empty, zero_add, Finset.prod_empty, one_mul]
+    have hdiff : Finset.univ \ ({i} : Finset V) = Finset.univ.erase i := by
+      ext j; simp [Finset.mem_sdiff, Finset.mem_erase]
+    rw [hdiff, sub_eq_zero]
+    refine Finset.sum_congr rfl fun j hj ↦ ?_
+    have hji : j ≠ i := (Finset.mem_erase.mp hj).1
+    have h1j : ({j} : Finset V).card ≤ 1 := by simp
+    have h2ij : ¬ (({i, j} : Finset V)).card ≤ 1 := by
+      rw [Finset.card_pair hji.symm]
+      decide
+    rw [show insert j (∅ : Finset V) = {j} from rfl, Finset.pair_comm j i]
+    simp only [reconstructedMoment_def, h1j, h2ij, ↓reduceIte, Finset.prod_singleton,
+      Finset.prod_pair hji.symm]
+    ring
+
+/-- `exactResidualDrift A x e I` depends only on coordinates `e J` with `2 ≤ J.card`. -/
+lemma exactResidualDrift_congr_of_card_ge_two (A : Matrix V V ℝ) (x : V → ℝ)
+    {e₁ e₂ : Finset V → ℝ} (he : ∀ J : Finset V, 2 ≤ J.card → e₁ J = e₂ J) (I : Finset V) :
+    exactResidualDrift A x e₁ I = exactResidualDrift A x e₂ I := by
+  classical
+  rw [exactResidualDrift_def, exactResidualDrift_def]
+  congr 1
+  · refine Finset.sum_congr rfl fun i _ ↦ ?_
+    simp_rw [reconstructedMoment_congr_of_card_ge_two x he]
+  · refine Finset.sum_congr rfl fun i _ ↦ ?_
+    congr 1
+    refine Finset.sum_congr rfl fun j hj ↦ ?_
+    have hji : j ≠ i := (Finset.mem_erase.mp hj).1
+    have hpair : ({i, j} : Finset V).card = 2 := Finset.card_pair hji.symm
+    rw [he {i, j} (by omega)]
+
+/-- Under `IsTransmissionMatrix A`, `cicMomentResidualDrift A (x, e)` depends only on
+coordinates `e J` with `2 ≤ J.card`. -/
+lemma cicMomentResidualDrift_congr_of_card_ge_two {A : Matrix V V ℝ}
+    (hA : IsTransmissionMatrix A) (x : V → ℝ) {e₁ e₂ : Finset V → ℝ}
+    (he : ∀ J : Finset V, 2 ≤ J.card → e₁ J = e₂ J) :
+    cicMomentResidualDrift A (x, e₁) = cicMomentResidualDrift A (x, e₂) := by
+  classical
+  rw [cicMomentResidualDrift_def, cicMomentResidualDrift_def]
+  refine Prod.ext (funext fun i ↦ ?_)
+    (funext fun I ↦ exactResidualDrift_congr_of_card_ge_two A x he I)
+  simp only [sub_right_inj]
+  refine Finset.sum_congr rfl fun j _ ↦ ?_
+  by_cases hji : j = i
+  · subst hji; simp [hA.diag_zero j]
+  · have hpair : ({i, j} : Finset V).card = 2 := Finset.card_pair (Ne.symm hji)
+    rw [he {i, j} (by omega)]
+
+/-- Exact `(2^n - n - 1)`-dimensional CIC moment-residual ODE vector field on
+`(V → ℝ) × (ResidualSubset V → ℝ)` (`eq:z_ode` with `e ∈ ℝ^{2^n - n - 1}`). -/
+noncomputable def cicMomentResidualReducedDrift
+    (A : Matrix V V ℝ) (z : (V → ℝ) × (ResidualSubset V → ℝ)) :
+    (V → ℝ) × (ResidualSubset V → ℝ) :=
+  ((cicMomentResidualDrift A (z.1, residualExtend z.2)).1,
+   fun I ↦ (cicMomentResidualDrift A (z.1, residualExtend z.2)).2 I.1)
+
+lemma cicMomentResidualReducedDrift_def (A : Matrix V V ℝ)
+    (z : (V → ℝ) × (ResidualSubset V → ℝ)) :
+    cicMomentResidualReducedDrift A z =
+      ((cicMomentResidualDrift A (z.1, residualExtend z.2)).1,
+       fun I ↦ (cicMomentResidualDrift A (z.1, residualExtend z.2)).2 I.1) := by
+  unfold cicMomentResidualReducedDrift; rfl
+
+@[simp]
+lemma cicMomentResidualReducedDrift_zero_fst (A : Matrix V V ℝ) (x : V → ℝ) :
+    (cicMomentResidualReducedDrift A (x, 0)).1 = meanFieldDrift A x := by
+  have h0 : residualExtend (0 : ResidualSubset V → ℝ) = 0 := by
+    ext I
+    rw [residualExtend_def]
+    split_ifs <;> rfl
+  rw [cicMomentResidualReducedDrift_def, h0, cicMomentResidualDrift_zero_fst]
 
 /-- Exponential-sum memory kernel `K(t) = ∑_{l ∈ L} B_l exp(-t C_l)`. -/
 noncomputable def expSumKernel {ι : Type*} [Fintype ι]

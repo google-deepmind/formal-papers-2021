@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted from Noam Benson-Tilsen, Samuel Brock, Brandon Faunce, Monish Kumar, Noah Dokko Stein,
    and Joshua Zelinsky, "Total Difference Chromatic Numbers of Regular Infinite Graphs" ("Total
-   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v1 (arXiv:2107.11706),
+   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v3 (arXiv:2107.11706),
    https://arxiv.org/abs/2107.11706 (DOI: 10.2140/involve.2023.16.765).
    Copyright © 2021 the authors. Licensed under Creative Commons Attribution 4.0 International
    (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ and
@@ -21,7 +21,7 @@ import Mathlib.Tactic.FinCases
 
 This module establishes the exact values $\chi_{td}(Q_0) = 1$, $\chi_{td}(Q_1) = 3$,
 $\chi_{td}(Q_2) = 5$, $\chi_{td}(Q_3) = 7$, and $\chi_{td}(Q_4) = 9$ stated at the beginning of
-Section 4 ("Cloning and hypercubes") of `arXiv:2107.11706v1`, under standard Lean axioms
+Section 4 ("Cloning and hypercubes") of `arXiv:2107.11706v3`, under standard Lean axioms
 ($\chi_{td}(Q_5) = 10$ lives in `Papers.arxiv_2107_11706.HypercubeFive`):
 
 - `Q_0, Q_1`: immediate reductions to `⊥` and `K_2`.
@@ -32,7 +32,7 @@ Section 4 ("Cloning and hypercubes") of `arXiv:2107.11706v1`, under standard Lea
 
 ## Source correspondence
 
-Corresponds to Section 4 ("Cloning and hypercubes", lines 1134–1137) of `arXiv:2107.11706v1`
+Corresponds to Section 4 ("Cloning and hypercubes", lines 1134–1137) of `arXiv:2107.11706v3`
 (`main.tex`):
 - `totalDiffChromaticNumber_hypercubeGraph_zero` through
   `totalDiffChromaticNumber_hypercubeGraph_four`.

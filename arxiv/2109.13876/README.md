@@ -1,12 +1,14 @@
 # An Exact Test for Significance of Clusters in Binary Data (`arXiv:2109.13876`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
-The notes below record discrepancies identified between the printed statements in `arXiv:2109.13876v1` (`main.tex`) and the proved mathematical formulas, together with compiling Lean 4 counterexamples on valid binary matrix configurations and the repaired Lean theorems in `Papers.arxiv_2109_13876`.
+The notes below record discrepancies identified between the printed statements in `arXiv:2109.13876v2` (`main.tex`) and the proved mathematical formulas, together with compiling Lean 4 counterexamples on valid binary matrix configurations and the repaired Lean theorems in `Papers.arxiv_2109_13876`.
 
 ### 1. Upper Limit of the Feature Product in Section 2.3 (`j = m` vs. `j = k`)
 
-- **Source locations (`arXiv:2109.13876v1`, `main.tex`)**:
+- **Source locations (`arXiv:2109.13876v2`, `main.tex`)**:
   - Section 2.3, Theorem 1(2) (line 118): prints
     $$a(n, v) = \sum_{m=0}^{m=n} (-1)^{n+m} \binom{n}{m} \prod_{j=1}^{j=m} \binom{m}{n - v_j}.$$
   - Section 2.3, Theorem 2 (line 146): prints
@@ -29,7 +31,7 @@ The notes below record discrepancies identified between the printed statements i
 
 ### 2. Missing Exponent $n$ in the Bivariate Generating Function Specialization (`main.tex:138`)
 
-- **Source location (`arXiv:2109.13876v1`, `main.tex`)**:
+- **Source location (`arXiv:2109.13876v2`, `main.tex`)**:
   - Section 2.3, inline display after Theorem 1 (lines 136–138): defines
     $$g(s, t) := \prod_{u, j} (1 + s_u t_j)$$
     in $W \otimes_{\mathbb{Z}} T$, and writes $f(t) = g(\mathbf{1}, t)$ where $\mathbf{1} = (1, \dots, 1)$.
@@ -44,14 +46,14 @@ The notes below record discrepancies identified between the printed statements i
 - **Title**: *An exact test for significance of clusters in binary data*
 - **Author(s)**: James Mathews, Cameron Crowe, Rami Vanguri, Margaret Callahan, Travis Hollmann, Saad Nadeem
 - **Copyright**: Copyright © 2021 James Mathews, Cameron Crowe, Rami Vanguri, Margaret Callahan, Travis Hollmann, Saad Nadeem (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.13876 (`arXiv:2109.13876v1`, submitted 2021-09-28); arXiv math.ST (2021)
+- **Source**: https://arxiv.org/abs/2109.13876 (`arXiv:2109.13876v2`, submitted 2021-09-28); arXiv math.ST (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-This formalization covers all mathematical definitions, generating-function identities, enumeration theorems, probability mass and cumulative distribution formulas, incomplete beta connections, two-feature Fisher's exact test equivalence, and Formal Concept Analysis correspondences in `arXiv:2109.13876v1` (`main.tex`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+This formalization covers all mathematical definitions, generating-function identities, enumeration theorems, probability mass and cumulative distribution formulas, incomplete beta connections, two-feature Fisher's exact test equivalence, and Formal Concept Analysis correspondences in `arXiv:2109.13876v2` (`main.tex`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 - **Formalized mathematical content**:
   - **Section 2.1 (Setup)**: binary matrices $\overline{M}$, column restrictions $M$, column sums $v = (v_1, \dots, v_k)$, displaying sample sets $S$, incidence statistic $I = |S|$, and bundled signature pairs $(F, S)$.

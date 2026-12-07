@@ -26,12 +26,16 @@ covering:
 - Tangent linear systems `A · ẋ_b = ḃ` (Eq. `(3.5)`) and `A · ẋ_A = -Ȧ · x`
   (Eq. `(3.6)`), and total tangent `ẋ = ẋ_A + ẋ_b`, with existence and uniqueness.
 - Condition-number error propagation for the tangent linear system (Eq. `(3.7)`), showing
-  `relErrorNorm ẋ_A Δẋ_A ≤ κ₂(A) * κ₂(Ȧ) * relErrorNorm x Δx` for error-free `A`, `Ȧ`, `ḃ`,
-  along with an explicit `Fin 2` sharpness construction attaining equality for all `σA, σAdot > 1`.
+  `relErrorNorm ẋ_A Δẋ_A ≤ κ₂(A) * κ₂(Ȧ) * relErrorNorm x Δx` for error-free `A`, `Ȧ`, `ḃ`
+  (plus general normed-space and arbitrary submultiplicative-norm versions via
+  `ContinuousLinearEquiv` and `Seminorm`/`AlgebraNorm`, an unconditional scale-ratio bound for
+  arbitrary `ḃ`, a `Fin 1` counterexample for `ḃ ≠ 0`, and an explicit `Fin 2` sharpness
+  construction attaining equality for all `σA, σAdot > 1`).
 - Adjoint linear systems `Aᵀ · b̄ = x̄` (Eq. `(3.8)`) and `Ā = -b̄ · xᵀ`
-  (Eq. `(3.9)`), establishing general sensitivity of `b̄` and proving unconditional
-  numerical stability `relErrorNorm Ā ΔĀ = relErrorNorm x Δx` (amplification factor `1`,
-  independent of `κ₂(A)`), illustrated on an ill-conditioned `Fin 2` diagonal matrix.
+  (Eq. `(3.9)`), establishing general sensitivity of `b̄` (both in `κ₂` and for arbitrary
+  submultiplicative norms) and proving unconditional numerical stability
+  `relErrorNorm Ā ΔĀ = relErrorNorm x Δx` (amplification factor `1`, independent of `κ(A)`, for
+  `L²` and any outer-product-compatible norm), illustrated on an ill-conditioned `Fin 2` matrix.
 
 ## Main declarations
 
@@ -39,15 +43,26 @@ covering:
   `Papers.arxiv_2106_08714.linSysTangent`, `Papers.arxiv_2106_08714.linSysTangentRHS_spec`,
   `Papers.arxiv_2106_08714.linSysTangentMat_spec`, `Papers.arxiv_2106_08714.linSysTangent_spec`,
   `Papers.arxiv_2106_08714.linSysTangent_unique`.
-- `Papers.arxiv_2106_08714.linSysTangentRHS_relErrorNorm_le`,
+- `Papers.arxiv_2106_08714.cle_linSysTangentRHS_relErrorNorm_le`,
+  `Papers.arxiv_2106_08714.cle_linSysTangentMat_relErrorNorm_le`,
+  `Papers.arxiv_2106_08714.linSysTangentRHS_relErrorWith_le`,
+  `Papers.arxiv_2106_08714.linSysTangentMat_relErrorWith_le`,
+  `Papers.arxiv_2106_08714.linSysTangent_relErrorWith_le`,
+  `Papers.arxiv_2106_08714.linSysTangent_relErrorWith_le_of_bdot_eq_zero`,
+  `Papers.arxiv_2106_08714.linSysTangentRHS_relErrorNorm_le`,
   `Papers.arxiv_2106_08714.linSysTangentMat_rhs_relErrorNorm_le`,
   `Papers.arxiv_2106_08714.linSysTangentMat_relErrorNorm_le`,
+  `Papers.arxiv_2106_08714.linSysTangent_relErrorNorm_le`,
   `Papers.arxiv_2106_08714.linSysTangent_relErrorNorm_le_of_bdot_eq_zero`,
+  `Papers.arxiv_2106_08714.erratum_linSysTangent_bdot_ne_zero_counterexample`,
   `Papers.arxiv_2106_08714.linSysTangentMat_relErrorNorm_sharp_fin_two`.
 - `Papers.arxiv_2106_08714.linSysAdjointRHS`, `Papers.arxiv_2106_08714.linSysAdjointMat`,
   `Papers.arxiv_2106_08714.linSysAdjointRHS_spec`,
+  `Papers.arxiv_2106_08714.linSysAdjointRHS_relErrorWith_le`,
+  `Papers.arxiv_2106_08714.linSysAdjointRHS_relErrorWith_le_of_transpose`,
   `Papers.arxiv_2106_08714.linSysAdjointRHS_relErrorNorm_le`,
   `Papers.arxiv_2106_08714.linSysAdjointMat_sub_eq`,
+  `Papers.arxiv_2106_08714.linSysAdjointMat_unconditional_stability_of_outerNorm`,
   `Papers.arxiv_2106_08714.linSysAdjointMat_unconditional_stability`,
   `Papers.arxiv_2106_08714.linSysAdjointMat_illConditioned_fin_two`.
 
@@ -58,14 +73,21 @@ covering:
     `linSysTangentRHS`, `linSysTangentMat`, `linSysTangent`, `linSysTangentRHS_spec`,
     `linSysTangentMat_spec`, `linSysTangent_spec`, `linSysTangent_unique`.
   - Tangent error analysis and Equation `(3.7)` (lines 323–353):
+    `cle_linSysTangentRHS_relErrorNorm_le`, `cle_linSysTangentMat_relErrorNorm_le`,
+    `linSysTangentRHS_relErrorWith_le`, `linSysTangentMat_relErrorWith_le`,
+    `linSysTangent_relErrorWith_le`, `linSysTangent_relErrorWith_le_of_bdot_eq_zero`,
     `linSysTangentRHS_relErrorNorm_le`, `linSysTangentRHS_delta_eq_zero`,
     `linSysTangent_sub_eq_mat_sub`, `linSysTangentMat_sub_eq`,
     `linSysTangentMat_rhs_relErrorNorm_le`, `linSysTangentMat_relErrorNorm_le_rhs`,
-    `linSysTangentMat_relErrorNorm_le`, `linSysTangent_relErrorNorm_le_of_bdot_eq_zero`,
+    `linSysTangentMat_relErrorNorm_le`, `linSysTangent_relErrorNorm_le`,
+    `linSysTangent_relErrorNorm_le_of_bdot_eq_zero`,
+    `erratum_linSysTangent_bdot_ne_zero_counterexample`,
     `linSysTangentMat_relErrorNorm_sharp_fin_two`.
   - Equations `(3.8)`, `(3.9)` and adjoint stability (lines 355–375):
     `linSysAdjointRHS`, `linSysAdjointMat`, `linSysAdjointRHS_spec`,
+    `linSysAdjointRHS_relErrorWith_le`, `linSysAdjointRHS_relErrorWith_le_of_transpose`,
     `linSysAdjointRHS_relErrorNorm_le`, `linSysAdjointMat_sub_eq`,
+    `linSysAdjointMat_unconditional_stability_of_outerNorm`,
     `linSysAdjointMat_unconditional_stability`, `linSysAdjointMat_illConditioned_fin_two`.
 -/
 
@@ -346,6 +368,204 @@ theorem linSysTangentMat_relErrorNorm_le_rhs {A Adot : Matrix n n ℝ} (hA : IsU
   rw [hdelta, relErrorNorm_zero_right, add_zero] at hls
   exact hls
 
+/-- General normed-space relative error bound for `A · ẋ_b = ḃ` (Eq. `(3.5)`) under
+perturbations `(dA, dbdot)`. -/
+theorem cle_linSysTangentRHS_relErrorNorm_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A : E ≃L[ℝ] E) (dA : E →L[ℝ] E) {bdot : E} (hbdot : bdot ≠ 0) (dbdot : E) :
+    relErrorNorm (A.symm bdot) (A.symm (dbdot - dA (A.symm bdot))) ≤
+      (‖(A : E →L[ℝ] E)‖ * ‖(A.symm : E →L[ℝ] E)‖) *
+        (relErrorNorm bdot dbdot + relErrorNorm (A : E →L[ℝ] E) dA) := by
+  have hne : A.symm bdot ≠ 0 := fun h0 ↦ hbdot (by simpa using congrArg A h0)
+  simpa using cle_symm_apply_relErrorNorm_le A dA hne dbdot
+
+/-- General normed-space condition-number product bound (Eq. `(3.7)`) for the tangent linear
+system `A · ẋ_A = -Ȧ · x` (`A, Adot : E ≃L[ℝ] E` on any normed space `E`). -/
+theorem cle_linSysTangentMat_relErrorNorm_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A Adot : E ≃L[ℝ] E) {x : E} (hx : x ≠ 0) (dx : E) :
+    relErrorNorm (A.symm (-(Adot x))) (A.symm (-(Adot (x + dx))) - A.symm (-(Adot x))) ≤
+      (‖(A : E →L[ℝ] E)‖ * ‖(A.symm : E →L[ℝ] E)‖) *
+        (‖(Adot : E →L[ℝ] E)‖ * ‖(Adot.symm : E →L[ℝ] E)‖) *
+        relErrorNorm x dx := by
+  have hc_ne : -(Adot x) ≠ 0 := neg_ne_zero.mpr (by simpa using Adot.injective.ne hx)
+  have hxA_ne : A.symm (-(Adot x)) ≠ 0 := fun h0 ↦ hc_ne (by simpa using congrArg A h0)
+  have hls := cle_symm_apply_relErrorNorm_le A (0 : E →L[ℝ] E) hxA_ne (-(Adot dx))
+  have hdelta : A.symm (-(Adot dx) - (0 : E →L[ℝ] E) (A.symm (-(Adot x)))) =
+      A.symm (-(Adot (x + dx))) - A.symm (-(Adot x)) := by
+    simp [map_add, map_neg]
+  rw [hdelta, A.apply_symm_apply, relErrorNorm_zero_right, add_zero] at hls
+  have hmv := cle_apply_relErrorNorm_le Adot (0 : E →L[ℝ] E) hx dx
+  simp only [zero_apply, zero_add, relErrorNorm_zero_right] at hmv
+  have hrhs : relErrorNorm (-(Adot x)) (-(Adot dx)) ≤
+      (‖(Adot : E →L[ℝ] E)‖ * ‖(Adot.symm : E →L[ℝ] E)‖) * relErrorNorm x dx := by
+    simpa only [relErrorNorm_def, norm_neg] using hmv
+  calc
+    relErrorNorm (A.symm (-(Adot x))) (A.symm (-(Adot (x + dx))) - A.symm (-(Adot x))) ≤
+      (‖(A : E →L[ℝ] E)‖ * ‖(A.symm : E →L[ℝ] E)‖) *
+        relErrorNorm (-(Adot x)) (-(Adot dx)) := hls
+    _ ≤ (‖(A : E →L[ℝ] E)‖ * ‖(A.symm : E →L[ℝ] E)‖) *
+          ((‖(Adot : E →L[ℝ] E)‖ * ‖(Adot.symm : E →L[ℝ] E)‖) * relErrorNorm x dx) :=
+      mul_le_mul_of_nonneg_left hrhs (by positivity)
+    _ = (‖(A : E →L[ℝ] E)‖ * ‖(A.symm : E →L[ℝ] E)‖) *
+          (‖(Adot : E →L[ℝ] E)‖ * ‖(Adot.symm : E →L[ℝ] E)‖) * relErrorNorm x dx := by ring
+
+/-- Arbitrary submultiplicative-norm first-order relative error bound for `A · ẋ_b = ḃ`
+(Eq. `(3.5)`) under perturbations `(dA, dbdot)`:
+`relErrorWith ν ẋ_b Δẋ_b ≤ condWith μ A * (relErrorWith μ A dA + relErrorWith ν ḃ dḃ)`. -/
+theorem linSysTangentRHS_relErrorWith_le
+    (ν : Seminorm ℝ (EuclideanSpace ℝ n)) (μ : AlgebraNorm ℝ (Matrix n n ℝ))
+    (hν : ∀ v, ν v = 0 → v = 0)
+    (hcompat : ∀ (M : Matrix n n ℝ) (v : EuclideanSpace ℝ n), ν (M.toEuclideanLin v) ≤ μ M * ν v)
+    {A : Matrix n n ℝ} (hA : IsUnit A) (dA : Matrix n n ℝ)
+    {bdot : EuclideanSpace ℝ n} (hbdot : bdot ≠ 0) (dbdot : EuclideanSpace ℝ n) :
+    relErrorWith ν (linSysTangentRHS A bdot)
+        (A⁻¹.toEuclideanLin (dbdot - dA.toEuclideanLin (linSysTangentRHS A bdot))) ≤
+      condWith μ A * (relErrorWith μ.toSeminorm A dA + relErrorWith ν bdot dbdot) := by
+  have hdet : A.det ≠ 0 := isUnit_iff_ne_zero.mp (A.isUnit_iff_isUnit_det.mp hA)
+  have hspec : A.toEuclideanLin (linSysTangentRHS A bdot) = bdot :=
+    linSysTangentRHS_spec hdet bdot
+  have hx_ne : linSysTangentRHS A bdot ≠ 0 :=
+    fun h0 ↦ hbdot (by rw [← hspec, h0, map_zero])
+  let ν' : Seminorm ℝ (n → ℝ) := ν.comp (WithLp.linearEquiv 2 ℝ (n → ℝ)).symm.toLinearMap
+  have hν' : ∀ v, ν' v = 0 → v = 0 := fun v hv ↦ by
+    have h0 := hν (WithLp.toLp 2 v) hv
+    exact congrArg WithLp.ofLp h0
+  have hcompat' : ∀ (M : Matrix n n ℝ) (v : n → ℝ), ν' (M *ᵥ v) ≤ μ M * ν' v :=
+    fun M v ↦ hcompat M (WithLp.toLp 2 v)
+  have hAx_eq : A *ᵥ (linSysTangentRHS A bdot).ofLp = bdot.ofLp := congrArg WithLp.ofLp hspec
+  have hx_ofLp : (linSysTangentRHS A bdot).ofLp ≠ 0 := fun h0 ↦
+    hx_ne (WithLp.ofLp_injective 2 h0)
+  have hls := linSolve_relErrorWith_le ν' μ hν' hcompat' hA dA hAx_eq hx_ofLp dbdot.ofLp
+  have hdelta : A⁻¹ *ᵥ (dbdot.ofLp - dA *ᵥ (linSysTangentRHS A bdot).ofLp) =
+      (A⁻¹.toEuclideanLin (dbdot - dA.toEuclideanLin (linSysTangentRHS A bdot))).ofLp := rfl
+  have hν'_eq : ∀ u : EuclideanSpace ℝ n, ν' u.ofLp = ν u := fun _ ↦ rfl
+  rw [relErrorWith_def, relErrorWith_def, relErrorWith_def, hdelta, hν'_eq, hν'_eq, hν'_eq,
+    hν'_eq] at hls
+  rw [relErrorWith_def, relErrorWith_def, relErrorWith_def, add_comm]
+  exact hls
+
+/-- Arbitrary submultiplicative-norm error bound (Eq. `(3.7)`) for `A · ẋ_A = -Ȧ · x`:
+`relErrorWith ν ẋ_A Δẋ_A ≤ condWith μ A * condWith μ Ȧ * relErrorWith ν x Δx`. -/
+theorem linSysTangentMat_relErrorWith_le
+    (ν : Seminorm ℝ (EuclideanSpace ℝ n)) (μ : AlgebraNorm ℝ (Matrix n n ℝ))
+    (hν : ∀ v, ν v = 0 → v = 0)
+    (hcompat : ∀ (M : Matrix n n ℝ) (v : EuclideanSpace ℝ n), ν (M.toEuclideanLin v) ≤ μ M * ν v)
+    {A Adot : Matrix n n ℝ} (hA : IsUnit A) (hAdot : IsUnit Adot)
+    {x : EuclideanSpace ℝ n} (hx : x ≠ 0) (dx : EuclideanSpace ℝ n) :
+    relErrorWith ν (linSysTangentMat A Adot x)
+        (linSysTangentMat A Adot (x + dx) - linSysTangentMat A Adot x) ≤
+      condWith μ A * condWith μ Adot * relErrorWith ν x dx := by
+  have hdetA : A.det ≠ 0 := isUnit_iff_ne_zero.mp (A.isUnit_iff_isUnit_det.mp hA)
+  have hdetAdot : Adot.det ≠ 0 := isUnit_iff_ne_zero.mp (Adot.isUnit_iff_isUnit_det.mp hAdot)
+  let ν' : Seminorm ℝ (n → ℝ) := ν.comp (WithLp.linearEquiv 2 ℝ (n → ℝ)).symm.toLinearMap
+  have hν' : ∀ v, ν' v = 0 → v = 0 := fun v hv ↦ by
+    have h0 := hν (WithLp.toLp 2 v) hv
+    exact congrArg WithLp.ofLp h0
+  have hcompat' : ∀ (M : Matrix n n ℝ) (v : n → ℝ), ν' (M *ᵥ v) ≤ μ M * ν' v := by
+    intro M v
+    exact hcompat M (WithLp.toLp 2 v)
+  have hcx : -(Adot.toEuclideanLin x) ≠ 0 := by
+    intro h0
+    have hAdotx : Adot.toEuclideanLin x = 0 := neg_eq_zero.mp h0
+    have hcle : (Adot.toEuclideanCLE hdetAdot) x = 0 := by
+      simpa [Matrix.toEuclideanCLE_apply] using hAdotx
+    exact hx ((Adot.toEuclideanCLE hdetAdot).injective (hcle.trans (map_zero _).symm))
+  have hxA_ne : linSysTangentMat A Adot x ≠ 0 := by
+    intro h0
+    have hspec := linSysTangentMat_spec hdetA Adot x
+    rw [h0, map_zero] at hspec
+    exact hcx hspec.symm
+  have hxA_ofLp : (linSysTangentMat A Adot x).ofLp ≠ 0 := fun h0 ↦
+    hxA_ne (WithLp.ofLp_injective 2 h0)
+  have hx_ofLp : x.ofLp ≠ 0 := fun h0 ↦ hx (WithLp.ofLp_injective 2 h0)
+  have hAx_eq : A *ᵥ (linSysTangentMat A Adot x).ofLp = (-(Adot.toEuclideanLin x)).ofLp := by
+    have hspec := linSysTangentMat_spec hdetA Adot x
+    exact congrArg WithLp.ofLp hspec
+  have hls := linSolve_relErrorWith_le ν' μ hν' hcompat' hA 0 hAx_eq hxA_ofLp
+    (-(Adot.toEuclideanLin dx)).ofLp
+  have hdelta_ofLp :
+      A⁻¹ *ᵥ ((-(Adot.toEuclideanLin dx)).ofLp - 0 *ᵥ (linSysTangentMat A Adot x).ofLp) =
+        (linSysTangentMat A Adot (x + dx) - linSysTangentMat A Adot x).ofLp := by
+    rw [Matrix.zero_mulVec, sub_zero, linSysTangentMat_sub_eq]
+    rfl
+  rw [hdelta_ofLp] at hls
+  have hν'_eq : ∀ u : EuclideanSpace ℝ n, ν' u.ofLp = ν u := fun _ ↦ rfl
+  have hls' : relErrorWith ν (linSysTangentMat A Adot x)
+        (linSysTangentMat A Adot (x + dx) - linSysTangentMat A Adot x) ≤
+      condWith μ A * relErrorWith ν (-(Adot.toEuclideanLin x)) (-(Adot.toEuclideanLin dx)) := by
+    rw [relErrorWith_zero_right, add_zero, relErrorWith_def, relErrorWith_def, hν'_eq, hν'_eq,
+      hν'_eq, hν'_eq] at hls
+    rw [relErrorWith_def, relErrorWith_def]
+    exact hls
+  have hmv := matVec_relErrorWith_le ν' μ hν' hcompat' hAdot 0 hx_ofLp dx.ofLp
+  have hrhs : relErrorWith ν (-(Adot.toEuclideanLin x)) (-(Adot.toEuclideanLin dx)) ≤
+      condWith μ Adot * relErrorWith ν x dx := by
+    have h0mul :
+        (0 : Matrix n n ℝ) *ᵥ x.ofLp + Adot *ᵥ dx.ofLp = (Adot.toEuclideanLin dx).ofLp := by
+      rw [Matrix.zero_mulVec, zero_add]; rfl
+    have hAmul : Adot *ᵥ x.ofLp = (Adot.toEuclideanLin x).ofLp := rfl
+    rw [relErrorWith_zero_right, zero_add, relErrorWith_def, relErrorWith_def, h0mul, hAmul,
+      hν'_eq, hν'_eq, hν'_eq, hν'_eq] at hmv
+    rw [relErrorWith_def, relErrorWith_def, map_neg_eq_map, map_neg_eq_map]
+    exact hmv
+  calc
+    relErrorWith ν (linSysTangentMat A Adot x)
+        (linSysTangentMat A Adot (x + dx) - linSysTangentMat A Adot x) ≤
+      condWith μ A * relErrorWith ν (-(Adot.toEuclideanLin x)) (-(Adot.toEuclideanLin dx)) := hls'
+    _ ≤ condWith μ A * (condWith μ Adot * relErrorWith ν x dx) :=
+      mul_le_mul_of_nonneg_left hrhs (condWith_nonneg μ A)
+    _ = condWith μ A * condWith μ Adot * relErrorWith ν x dx := by ring
+
+/-- Arbitrary submultiplicative-norm unconditional relative error bound for the total linear
+tangent `ẋ = linSysTangent A Adot x bdot` with arbitrary `bdot`:
+`relErrorWith ν ẋ Δẋ ≤ (ν ẋ_A / ν ẋ) * condWith μ A * condWith μ Ȧ * relErrorWith ν x Δx`. -/
+theorem linSysTangent_relErrorWith_le
+    (ν : Seminorm ℝ (EuclideanSpace ℝ n)) (μ : AlgebraNorm ℝ (Matrix n n ℝ))
+    (hν : ∀ v, ν v = 0 → v = 0)
+    (hcompat : ∀ (M : Matrix n n ℝ) (v : EuclideanSpace ℝ n), ν (M.toEuclideanLin v) ≤ μ M * ν v)
+    {A Adot : Matrix n n ℝ} (hA : IsUnit A) (hAdot : IsUnit Adot)
+    {x : EuclideanSpace ℝ n} (hx : x ≠ 0)
+    {bdot : EuclideanSpace ℝ n} (hxdot : linSysTangent A Adot x bdot ≠ 0)
+    (dx : EuclideanSpace ℝ n) :
+    relErrorWith ν (linSysTangent A Adot x bdot)
+        (linSysTangent A Adot (x + dx) bdot - linSysTangent A Adot x bdot) ≤
+      (ν (linSysTangentMat A Adot x) / ν (linSysTangent A Adot x bdot)) *
+        condWith μ A * condWith μ Adot * relErrorWith ν x dx := by
+  have hxdot_pos : 0 < ν (linSysTangent A Adot x bdot) :=
+    lt_of_le_of_ne (apply_nonneg ν _) (fun h ↦ hxdot (hν _ h.symm))
+  have hmat := linSysTangentMat_relErrorWith_le ν μ hν hcompat hA hAdot hx dx
+  rw [relErrorWith_def] at hmat
+  have hmul := mul_le_mul_of_nonneg_left hmat (apply_nonneg ν (linSysTangentMat A Adot x))
+  have hdetA : A.det ≠ 0 := isUnit_iff_ne_zero.mp (A.isUnit_iff_isUnit_det.mp hA)
+  have hdetAdot : Adot.det ≠ 0 := isUnit_iff_ne_zero.mp (Adot.isUnit_iff_isUnit_det.mp hAdot)
+  have hxA_ne : linSysTangentMat A Adot x ≠ 0 := by
+    intro h0
+    have hspec := linSysTangentMat_spec hdetA Adot x
+    rw [h0, map_zero] at hspec
+    have hAdotx : Adot.toEuclideanLin x = 0 := neg_eq_zero.mp hspec.symm
+    have hcle : (Adot.toEuclideanCLE hdetAdot) x = 0 := by
+      simpa [Matrix.toEuclideanCLE_apply] using hAdotx
+    exact hx ((Adot.toEuclideanCLE hdetAdot).injective (hcle.trans (map_zero _).symm))
+  have hxA_ne_norm : ν (linSysTangentMat A Adot x) ≠ 0 := fun h ↦ hxA_ne (hν _ h)
+  rw [mul_div_cancel₀ _ hxA_ne_norm] at hmul
+  rw [linSysTangent_sub_eq_mat_sub, relErrorWith_def]
+  have hdiv := div_le_div_of_nonneg_right hmul hxdot_pos.le
+  refine hdiv.trans_eq ?_
+  ring
+
+/-- Arbitrary submultiplicative-norm condition-number bound for `linSysTangent A Adot x 0`
+when `ḃ = 0`. -/
+theorem linSysTangent_relErrorWith_le_of_bdot_eq_zero
+    (ν : Seminorm ℝ (EuclideanSpace ℝ n)) (μ : AlgebraNorm ℝ (Matrix n n ℝ))
+    (hν : ∀ v, ν v = 0 → v = 0)
+    (hcompat : ∀ (M : Matrix n n ℝ) (v : EuclideanSpace ℝ n), ν (M.toEuclideanLin v) ≤ μ M * ν v)
+    {A Adot : Matrix n n ℝ} (hA : IsUnit A) (hAdot : IsUnit Adot)
+    {x : EuclideanSpace ℝ n} (hx : x ≠ 0) (dx : EuclideanSpace ℝ n) :
+    relErrorWith ν (linSysTangent A Adot x 0)
+        (linSysTangent A Adot (x + dx) 0 - linSysTangent A Adot x 0) ≤
+      condWith μ A * condWith μ Adot * relErrorWith ν x dx := by
+  simp only [linSysTangent_eq_of_bdot_eq_zero]
+  exact linSysTangentMat_relErrorWith_le ν μ hν hcompat hA hAdot hx dx
+
 /-- Main tangent linear system error bound (Eq. `(3.7)`, line 350 of `paper.tex`):
 for nonsingular `A` and `Ȧ` and nonzero `x`,
 `relErrorNorm ẋ_A Δẋ_A ≤ κ₂(A) * κ₂(Ȧ) * relErrorNorm x Δx`. -/
@@ -364,6 +584,38 @@ theorem linSysTangentMat_relErrorNorm_le {A Adot : Matrix n n ℝ} (hA : IsUnit 
         A.l2CondNumber_nonneg
     _ = A.l2CondNumber * Adot.l2CondNumber * relErrorNorm x dx := by ring
 
+/-- Unconditional first-order relative error bound for the total linear tangent
+`ẋ = linSysTangent A Adot x bdot` with arbitrary `bdot`:
+`relErrorNorm ẋ Δẋ ≤ (‖ẋ_A‖ / ‖ẋ‖) * κ₂(A) * κ₂(Ȧ) * relErrorNorm x Δx`. -/
+theorem linSysTangent_relErrorNorm_le {A Adot : Matrix n n ℝ} (hA : IsUnit A)
+    (hAdot : IsUnit Adot) {x : EuclideanSpace ℝ n} (hx : x ≠ 0)
+    {bdot : EuclideanSpace ℝ n} (hxdot : linSysTangent A Adot x bdot ≠ 0)
+    (dx : EuclideanSpace ℝ n) :
+    relErrorNorm (linSysTangent A Adot x bdot)
+        (linSysTangent A Adot (x + dx) bdot - linSysTangent A Adot x bdot) ≤
+      (‖linSysTangentMat A Adot x‖ / ‖linSysTangent A Adot x bdot‖) *
+        A.l2CondNumber * Adot.l2CondNumber * relErrorNorm x dx := by
+  have hxdot_pos : 0 < ‖linSysTangent A Adot x bdot‖ := norm_pos_iff.mpr hxdot
+  have hmat := linSysTangentMat_relErrorNorm_le hA hAdot hx dx
+  rw [relErrorNorm_def] at hmat
+  have hmul := mul_le_mul_of_nonneg_left hmat (norm_nonneg (linSysTangentMat A Adot x))
+  have hdetA : A.det ≠ 0 := isUnit_iff_ne_zero.mp (A.isUnit_iff_isUnit_det.mp hA)
+  have hdetAdot : Adot.det ≠ 0 := isUnit_iff_ne_zero.mp (Adot.isUnit_iff_isUnit_det.mp hAdot)
+  have hxA_ne : linSysTangentMat A Adot x ≠ 0 := by
+    intro h0
+    have hspec := linSysTangentMat_spec hdetA Adot x
+    rw [h0, map_zero] at hspec
+    have hAdotx : Adot.toEuclideanLin x = 0 := neg_eq_zero.mp hspec.symm
+    have hcle : (Adot.toEuclideanCLE hdetAdot) x = 0 := by
+      simpa [Matrix.toEuclideanCLE_apply] using hAdotx
+    exact hx ((Adot.toEuclideanCLE hdetAdot).injective (hcle.trans (map_zero _).symm))
+  have hxA_ne_norm : ‖linSysTangentMat A Adot x‖ ≠ 0 := norm_ne_zero_iff.mpr hxA_ne
+  rw [mul_div_cancel₀ _ hxA_ne_norm] at hmul
+  rw [linSysTangent_sub_eq_mat_sub, relErrorNorm_def]
+  have hdiv := div_le_div_of_nonneg_right hmul hxdot_pos.le
+  refine hdiv.trans_eq ?_
+  ring
+
 /-- When `ḃ = 0`, the total tangent `ẋ = linSysTangent A Adot x 0` satisfies the product
 condition-number bound `relErrorNorm ẋ Δẋ ≤ κ₂(A) * κ₂(Ȧ) * relErrorNorm x Δx`. -/
 theorem linSysTangent_relErrorNorm_le_of_bdot_eq_zero {A Adot : Matrix n n ℝ} (hA : IsUnit A)
@@ -373,6 +625,69 @@ theorem linSysTangent_relErrorNorm_le_of_bdot_eq_zero {A Adot : Matrix n n ℝ} 
       A.l2CondNumber * Adot.l2CondNumber * relErrorNorm x dx := by
   rw [linSysTangent_relErrorNorm_eq_of_bdot_eq_zero]
   exact linSysTangentMat_relErrorNorm_le hA hAdot hx dx
+
+/-- Counterexample showing that `ḃ = 0` is mathematically necessary for the `paper.tex` line 337
+claim `δẋ = δẋ_A` and for the unweighted condition-number bound `‖δẋ‖ ≤ κ₂(A) * κ₂(Ȧ) * ‖δx‖`:
+with `A = Ȧ = I` (`κ₂(A) = κ₂(Ȧ) = 1`), `x = (1)`, `dx = (1)`, and `ḃ = (1 + M⁻¹)` for any
+`M > 1`,
+`relErrorNorm ẋ Δẋ = M > 1 = relErrorNorm ẋ_A Δẋ_A = κ₂(A) * κ₂(Ȧ) * relErrorNorm x dx`. -/
+theorem erratum_linSysTangent_bdot_ne_zero_counterexample {M : ℝ} (hM : 1 < M) :
+    let A : Matrix (Fin 1) (Fin 1) ℝ := 1
+    let Adot : Matrix (Fin 1) (Fin 1) ℝ := 1
+    let x : EuclideanSpace ℝ (Fin 1) := WithLp.toLp 2 ![1]
+    let dx : EuclideanSpace ℝ (Fin 1) := WithLp.toLp 2 ![1]
+    let bdot : EuclideanSpace ℝ (Fin 1) := WithLp.toLp 2 ![1 + M⁻¹]
+    IsUnit A ∧ IsUnit Adot ∧ A.l2CondNumber = 1 ∧ Adot.l2CondNumber = 1 ∧
+      x ≠ 0 ∧ linSysTangent A Adot x bdot ≠ 0 ∧
+      relErrorNorm (linSysTangent A Adot x bdot)
+          (linSysTangent A Adot (x + dx) bdot - linSysTangent A Adot x bdot) ≠
+        relErrorNorm (linSysTangentMat A Adot x)
+          (linSysTangentMat A Adot (x + dx) - linSysTangentMat A Adot x) ∧
+      A.l2CondNumber * Adot.l2CondNumber * relErrorNorm x dx <
+        relErrorNorm (linSysTangent A Adot x bdot)
+          (linSysTangent A Adot (x + dx) bdot - linSysTangent A Adot x bdot) := by
+  dsimp only
+  set A : Matrix (Fin 1) (Fin 1) ℝ := 1
+  set Adot : Matrix (Fin 1) (Fin 1) ℝ := 1
+  let x : EuclideanSpace ℝ (Fin 1) := WithLp.toLp 2 ![1]
+  let dx : EuclideanSpace ℝ (Fin 1) := WithLp.toLp 2 ![1]
+  let bdot : EuclideanSpace ℝ (Fin 1) := WithLp.toLp 2 ![1 + M⁻¹]
+  have hM_pos : 0 < M := zero_lt_one.trans hM
+  have hunit1 : IsUnit (1 : Matrix (Fin 1) (Fin 1) ℝ) := isUnit_one
+  have hcond1 : (1 : Matrix (Fin 1) (Fin 1) ℝ).l2CondNumber = 1 := Matrix.l2CondNumber_one
+  have norm_vec1 (u : ℝ) : ‖(WithLp.toLp 2 ![u] : EuclideanSpace ℝ (Fin 1))‖ = |u| := by
+    rw [EuclideanSpace.norm_eq, Fin.sum_univ_one]
+    simp [Real.norm_eq_abs, Real.sqrt_sq_eq_abs]
+  have htan_x : linSysTangentMat A Adot x = WithLp.toLp 2 ![-1] := by
+    apply WithLp.ofLp_injective 2; ext i; fin_cases i
+    simp [A, Adot, x]
+  have htan_dx : linSysTangentMat A Adot dx = WithLp.toLp 2 ![-1] := by
+    apply WithLp.ofLp_injective 2; ext i; fin_cases i
+    simp [A, Adot, dx]
+  have hrhs_b : linSysTangentRHS A bdot = WithLp.toLp 2 ![1 + M⁻¹] := by
+    apply WithLp.ofLp_injective 2; ext i; fin_cases i
+    simp [A, bdot]
+  have htot : linSysTangent A Adot x bdot = WithLp.toLp 2 ![M⁻¹] := by
+    rw [linSysTangent_def, htan_x, hrhs_b]
+    apply WithLp.ofLp_injective 2; ext i; fin_cases i; simp
+  have hx_norm : ‖x‖ = 1 := by rw [norm_vec1]; norm_num
+  have hdx_norm : ‖dx‖ = 1 := by rw [norm_vec1]; norm_num
+  have htan_dx_norm : ‖linSysTangentMat A Adot dx‖ = 1 := by rw [htan_dx, norm_vec1]; norm_num
+  have htot_norm : ‖linSysTangent A Adot x bdot‖ = M⁻¹ := by
+    rw [htot, norm_vec1, abs_of_pos (inv_pos.mpr hM_pos)]
+  have hrel_tot : relErrorNorm (linSysTangent A Adot x bdot)
+      (linSysTangent A Adot (x + dx) bdot - linSysTangent A Adot x bdot) = M := by
+    rw [linSysTangent_sub_eq, relErrorNorm_def, htan_dx_norm, htot_norm, one_div, inv_inv]
+  have hrel_mat : relErrorNorm (linSysTangentMat A Adot x)
+      (linSysTangentMat A Adot (x + dx) - linSysTangentMat A Adot x) = 1 := by
+    rw [linSysTangentMat_sub_eq, relErrorNorm_def, htan_dx_norm, div_one]
+  have hrel_x : relErrorNorm x dx = 1 := by rw [relErrorNorm_def, hdx_norm, div_one]
+  refine ⟨hunit1, hunit1, hcond1, hcond1,
+    norm_ne_zero_iff.mp (by rw [hx_norm]; norm_num),
+    norm_ne_zero_iff.mp (by rw [htot_norm]; exact (inv_pos.mpr hM_pos).ne'),
+    ?_, ?_⟩
+  · rw [hrel_tot, hrel_mat]; exact hM.ne'
+  · rw [hcond1, hrel_x, hrel_tot]; simpa using hM
 
 /-- Sharpness of `linSysTangentMat_relErrorNorm_le` on `Fin 2`: for any `1 < σA` and `1 < σAdot`,
 `A = diag(σA, 1)` and `Ȧ = diag(1, σAdot)` with `x = (1, 0)ᵀ` and `dx = (0, 1)ᵀ` attain exact
@@ -562,6 +877,65 @@ theorem linSysAdjointRHS_unique {A : Matrix n n ℝ} (hdet : A.det ≠ 0)
   apply (Aᵀ.toEuclideanCLE hdetT).injective
   rw [Matrix.toEuclideanCLE_apply, Matrix.toEuclideanCLE_apply, h, linSysAdjointRHS_spec hdet]
 
+/-- Arbitrary submultiplicative-norm first-order relative error bound for `Aᵀ · b̄ = x̄` under
+perturbations `(dA, dxbar)`:
+`relErrorWith ν b̄ Δb̄ ≤ condWith μ Aᵀ * (relErrorWith μ Aᵀ dAᵀ + relErrorWith ν x̄ dx̄)`. -/
+theorem linSysAdjointRHS_relErrorWith_le
+    (ν : Seminorm ℝ (EuclideanSpace ℝ n)) (μ : AlgebraNorm ℝ (Matrix n n ℝ))
+    (hν : ∀ v, ν v = 0 → v = 0)
+    (hcompat : ∀ (M : Matrix n n ℝ) (v : EuclideanSpace ℝ n), ν (M.toEuclideanLin v) ≤ μ M * ν v)
+    {A : Matrix n n ℝ} (hA : IsUnit A) (dA : Matrix n n ℝ)
+    {xbar : EuclideanSpace ℝ n} (hxbar : xbar ≠ 0) (dxbar : EuclideanSpace ℝ n) :
+    relErrorWith ν (linSysAdjointRHS A xbar)
+        ((Aᵀ)⁻¹.toEuclideanLin (dxbar - dAᵀ.toEuclideanLin (linSysAdjointRHS A xbar))) ≤
+      condWith μ Aᵀ * (relErrorWith μ.toSeminorm Aᵀ dAᵀ + relErrorWith ν xbar dxbar) := by
+  have hdet : A.det ≠ 0 := isUnit_iff_ne_zero.mp (A.isUnit_iff_isUnit_det.mp hA)
+  have hdetT : Aᵀ.det ≠ 0 := by simpa [Matrix.det_transpose] using hdet
+  have hAT : IsUnit Aᵀ := Aᵀ.isUnit_iff_isUnit_det.mpr (isUnit_iff_ne_zero.mpr hdetT)
+  have hspec : Aᵀ.toEuclideanLin (linSysAdjointRHS A xbar) = xbar :=
+    linSysAdjointRHS_spec hdet xbar
+  have hbbar_ne : linSysAdjointRHS A xbar ≠ 0 :=
+    fun h0 ↦ hxbar (by rw [← hspec, h0, map_zero])
+  let ν' : Seminorm ℝ (n → ℝ) := ν.comp (WithLp.linearEquiv 2 ℝ (n → ℝ)).symm.toLinearMap
+  have hν' : ∀ v, ν' v = 0 → v = 0 := fun v hv ↦ by
+    have h0 := hν (WithLp.toLp 2 v) hv
+    exact congrArg WithLp.ofLp h0
+  have hcompat' : ∀ (M : Matrix n n ℝ) (v : n → ℝ), ν' (M *ᵥ v) ≤ μ M * ν' v := by
+    intro M v
+    exact hcompat M (WithLp.toLp 2 v)
+  have hAx_eq : Aᵀ *ᵥ (linSysAdjointRHS A xbar).ofLp = xbar.ofLp :=
+    congrArg WithLp.ofLp hspec
+  have hbbar_ofLp : (linSysAdjointRHS A xbar).ofLp ≠ 0 := fun h0 ↦
+    hbbar_ne (WithLp.ofLp_injective 2 h0)
+  have hls := linSolve_relErrorWith_le ν' μ hν' hcompat' hAT dAᵀ hAx_eq hbbar_ofLp dxbar.ofLp
+  have hdelta : (Aᵀ)⁻¹ *ᵥ (dxbar.ofLp - dAᵀ *ᵥ (linSysAdjointRHS A xbar).ofLp) =
+      ((Aᵀ)⁻¹.toEuclideanLin (dxbar - dAᵀ.toEuclideanLin (linSysAdjointRHS A xbar))).ofLp :=
+    rfl
+  have hν'_eq : ∀ u : EuclideanSpace ℝ n, ν' u.ofLp = ν u := fun _ ↦ rfl
+  rw [relErrorWith_def, relErrorWith_def, relErrorWith_def, hdelta, hν'_eq, hν'_eq, hν'_eq,
+    hν'_eq] at hls
+  rw [relErrorWith_def, relErrorWith_def, relErrorWith_def, add_comm]
+  exact hls
+
+/-- Transpose-invariant submultiplicative-norm bound for `Aᵀ · b̄ = x̄` (line 367 of `paper.tex`):
+`relErrorWith ν b̄ Δb̄ ≤ condWith μ A * (relErrorWith μ A dA + relErrorWith ν x̄ dx̄)`. -/
+theorem linSysAdjointRHS_relErrorWith_le_of_transpose
+    (ν : Seminorm ℝ (EuclideanSpace ℝ n)) (μ : AlgebraNorm ℝ (Matrix n n ℝ))
+    (hν : ∀ v, ν v = 0 → v = 0)
+    (hcompat : ∀ (M : Matrix n n ℝ) (v : EuclideanSpace ℝ n), ν (M.toEuclideanLin v) ≤ μ M * ν v)
+    (htrans : ∀ M : Matrix n n ℝ, μ Mᵀ = μ M)
+    {A : Matrix n n ℝ} (hA : IsUnit A) (dA : Matrix n n ℝ)
+    {xbar : EuclideanSpace ℝ n} (hxbar : xbar ≠ 0) (dxbar : EuclideanSpace ℝ n) :
+    relErrorWith ν (linSysAdjointRHS A xbar)
+        ((Aᵀ)⁻¹.toEuclideanLin (dxbar - dAᵀ.toEuclideanLin (linSysAdjointRHS A xbar))) ≤
+      condWith μ A * (relErrorWith μ.toSeminorm A dA + relErrorWith ν xbar dxbar) := by
+  have h := linSysAdjointRHS_relErrorWith_le ν μ hν hcompat hA dA hxbar dxbar
+  have hcondT : condWith μ Aᵀ = condWith μ A := by
+    rw [condWith_def, condWith_def, htrans A, ← Matrix.transpose_nonsing_inv A, htrans A⁻¹]
+  have hrelT : relErrorWith μ.toSeminorm Aᵀ dAᵀ = relErrorWith μ.toSeminorm A dA := by
+    rw [relErrorWith_def, relErrorWith_def]; exact congrArg₂ (· / ·) (htrans dA) (htrans A)
+  rwa [hcondT, hrelT] at h
+
 /-- First-order relative error bound for `Aᵀ · b̄ = x̄` under perturbations `(dA, dxbar)`:
 `relErrorNorm b̄ Δb̄ ≤ κ₂(A) * (relErrorNorm A dA + relErrorNorm x̄ dx̄)`
 (line 367 of `paper.tex`). -/
@@ -604,6 +978,31 @@ theorem linSysAdjointMat_sub_eq (A : Matrix n n ℝ) (x dx xbar : EuclideanSpace
     linSysAdjointMat A (x + dx) xbar - linSysAdjointMat A x xbar =
       -Matrix.vecMulVec (linSysAdjointRHS A xbar).ofLp dx.ofLp := by
   rw [linSysAdjointMat_add_x, add_sub_cancel_left, linSysAdjointMat_def]
+
+/-- Unconditional numerical stability of the adjoint linear system (lines 371–374 of `paper.tex`)
+for any definite vector norm `ν` and outer-product-compatible matrix norm `μ` satisfying
+`μ (u vᵀ) = ν u * ν v`: `relErrorWith μ Ā ΔĀ = relErrorWith ν x Δx`. -/
+theorem linSysAdjointMat_unconditional_stability_of_outerNorm
+    (ν : Seminorm ℝ (EuclideanSpace ℝ n)) (μ : Seminorm ℝ (Matrix n n ℝ))
+    (hν : ∀ v, ν v = 0 → v = 0)
+    (houter : ∀ (u v : EuclideanSpace ℝ n), μ (Matrix.vecMulVec u.ofLp v.ofLp) = ν u * ν v)
+    {A : Matrix n n ℝ} (hdet : A.det ≠ 0)
+    {xbar : EuclideanSpace ℝ n} (hxbar : xbar ≠ 0) {x : EuclideanSpace ℝ n} (hx : x ≠ 0)
+    (dx : EuclideanSpace ℝ n) :
+    relErrorWith μ (linSysAdjointMat A x xbar)
+        (linSysAdjointMat A (x + dx) xbar - linSysAdjointMat A x xbar) =
+      relErrorWith ν x dx := by
+  have hspec : Aᵀ.toEuclideanLin (linSysAdjointRHS A xbar) = xbar :=
+    linSysAdjointRHS_spec hdet xbar
+  have hbbar_ne : linSysAdjointRHS A xbar ≠ 0 :=
+    fun h0 ↦ hxbar (by rw [← hspec, h0, map_zero])
+  have hbbar_pos : 0 < ν (linSysAdjointRHS A xbar) :=
+    lt_of_le_of_ne (apply_nonneg ν _) (fun h ↦ hbbar_ne (hν _ h.symm))
+  have hbbar_norm_ne : ν (linSysAdjointRHS A xbar) ≠ 0 := hbbar_pos.ne'
+  have hx_norm_ne : ν x ≠ 0 := fun h ↦ hx (hν x h)
+  rw [linSysAdjointMat_sub_eq, relErrorWith_def, linSysAdjointMat_def, map_neg_eq_map,
+    map_neg_eq_map, houter, houter, relErrorWith_def]
+  field_simp [hbbar_norm_ne, hx_norm_ne]
 
 /-- Unconditional numerical stability of the adjoint linear system (lines 371–374 of `paper.tex`):
 for any nonsingular `A` (`A.det ≠ 0`), nonzero `x̄`, and nonzero `x`,

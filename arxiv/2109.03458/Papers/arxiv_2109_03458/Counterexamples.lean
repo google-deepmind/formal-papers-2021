@@ -82,23 +82,23 @@ four compiled-source discrepancies:
 ## Source correspondence
 
 `main.tex` (`arXiv:2109.03458v1`):
-- Section 3, Remark 3 (`\ref{isolated}`, lines 109–117): `isolatedCounterexampleGraph` and
+- Section 3, Remark 3 (lines 109–117): `isolatedCounterexampleGraph` and
   its associated lemmas.
-- Section 3.1, Step 5(b)–(c) and Section 3.2, Theorem `\ref{main}` (lines 144–157, 295–329):
+- Section 3.1, Step 5(b)–(c) and Section 3.2, Theorem 1 (lines 144–157, 295–329):
   `pathFiveGraph`, `pathFiveBadEquiv`, `pathFiveBadWord`, and their associated lemmas.
-- Section 3.3, Corollary `\ref{ub}` and Corollary 2 (lines 338–346): `starGraph`, `starPoset`,
+- Section 3.3, Corollary 1 and Corollary 2 (lines 338–346): `starGraph`, `starPoset`,
   and their associated lemmas.
 - Section 3.3, Corollary 3 (lines 351–353): `kTwoTwoGraph` and its associated lemmas.
 
 ## Formalization Notes
 
-1. Remark 3 (`\ref{isolated}`, `arXiv:2109.03458v1`, lines 109–117) states that inserting
+1. Remark 3 (`arXiv:2109.03458v1`, lines 109–117) states that inserting
    isolated vertices preserves $\mathcal{R}^p(G)$ and gives $w = w_1 u$ for $k = 1$; this fails
    when $k = 1$ and the isolated set is nonempty (`isolatedCounterexampleGraph`).
-2. Step 5(b)–(c) and Theorem `\ref{main}` (`arXiv:2109.03458v1`, lines 144–157, 295–329) permit
+2. Step 5(b)–(c) and Theorem 1 (`arXiv:2109.03458v1`, lines 144–157, 295–329) permit
    arbitrary ordering of each $A_i$ and the remaining set $A$, which fails on $P_5$
    (`pathFiveGraph` with `pathFiveBadEquiv`).
-3. Corollary `\ref{ub}` and Corollary 2 (`arXiv:2109.03458v1`, lines 338–346) state
+3. Corollary 1 and Corollary 2 (`arXiv:2109.03458v1`, lines 338–346) state
    $\mathcal{R}^p(G) \le m$, $\mathcal{R}(G) \le m$, and $\dim(P) \le m$ for all bipartite graphs
    with $|V_1| = m \le |V_2|$; this fails for $m = 1$ on $K_{1, 2}$ (`starGraph`, `starPoset`).
 4. Corollary 3 (`arXiv:2109.03458v1`, lines 351–353) states $\mathcal{R}^p(G) \le m - k + 1$

@@ -29,7 +29,7 @@ import TauCeti.Geometry.Euclidean.Volume.Measure
 # Fragile Points Method Weak Form, Flux Corrections, and Support Penalty
 
 Formalizes Section 2.3 of Mountris, Dong, Guan, Atluri, and Pueyo (*Meshfree implementation of the
-cardiac monodomain model through the Fragile Points Method*, `arXiv:2111.06975v1`,
+cardiac monodomain model through the Fragile Points Method*, `arXiv:2111.06975v2`,
 `main.tex` lines 205–254) under standard Lean axioms.
 
 ## Main declarations

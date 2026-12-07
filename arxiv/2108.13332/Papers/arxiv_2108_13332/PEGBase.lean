@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Debarnab Mitra, Lev Tauz, Lara Dolecek,
    "Overcoming Data Availability Attacks in Blockchain Systems: Short Code-Length LDPC Code
-   Design for Coded Merkle Tree", arXiv:2108.13332 (v2), https://arxiv.org/abs/2108.13332, DOI:
+   Design for Coded Merkle Tree", arXiv:2108.13332 (v3), https://arxiv.org/abs/2108.13332, DOI:
    https://doi.org/10.1109/TCOMM.2022.3194138. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -21,7 +21,7 @@ import Mathlib.Data.List.FinRange
 
 This module formalizes the base bipartite Tanner-graph representation, edge-insertion adjacency
 calculus, degree-counting API, breadth-first search tree balls, and Progressive Edge Growth
-(`PEG`) candidate check-node selection of Mitra–Tauz–Dolecek (`arXiv:2108.13332v2`, Sections III-B
+(`PEG`) candidate check-node selection of Mitra–Tauz–Dolecek (`arXiv:2108.13332v3`, Sections III-B
 and IV-B) under standard Lean axioms.
 
 ## Main declarations

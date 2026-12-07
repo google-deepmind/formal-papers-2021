@@ -1,5 +1,7 @@
 # Weighted Inequalities for Fractional Maximal Functions on the Infinite Rooted $k$-Ary Tree
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Abhishek Ghosh and Ezequiel Rela, *Weighted Inequalities for Fractional
 maximal functions on the infinite rooted $k$-ary tree* (`arXiv:2112.05494v1`).
 
@@ -47,7 +49,6 @@ All references below are to the LaTeX source `main.tex` (`arXiv:2112.05494v1`).
 
 | Paper section (`main.tex`) | Lean module | Main declarations |
 |:--- |:--- |:--- |
-| Root umbrella | [`Papers.arxiv_2112_05494`](Papers/arxiv_2112_05494/) | Public re-export of all six submodules |
 | §1 Tree geometry, spheres, balls, level structure (`main.tex:157-169, 209`) | [`TreeGeometry.lean`](Papers/arxiv_2112_05494/TreeGeometry.lean) | `KaryTreeVertex`, `karyTree`, `karyLevel`, `karySphere`, `karyBall`, `dist_eq_iff_exists_confluent_depth`, `ncard_karyLevel_inter_karySphere_le`, `ncard_filter_karySphere_le`, `ncard_karySphere_eq`, `pow_le_ncard_karySphere`, `ncard_karySphere_le`, `ncard_karyBall_le_two_mul_ncard_karySphere` |
 | §1 Operators, unweighted bounds, weight classes, necessary condition (`main.tex:158-197`) | [`FractionalMaximal.lean`](Papers/arxiv_2112_05494/FractionalMaximal.lean) | `weightedMeasure`, `fracBallAvg`, `fracMaximal`, `hlMaximal`, `sphericalFracAvg`, `sphericalFracMaximal`, `sphericalFracMaximal_mul_le_fracMaximal`, `fracMaximal_le_mul_sphericalFracMaximal`, `sphericalFracMaximal_le_l1_hlMaximal`, `sphericalFracMaximal_le_eLpNorm_inv`, `InWeightClass`, `InTwoWeightClass`, `sphericalFracAvg_pairing_le`, `not_selfAdjoint_sphericalFracAvg`, `necessary_cond_of_bounded` |
 | §2 Lemma 2.1 (`main-lemma`, `main.tex:229-336`) and $r = 0$ embedding | [`DistributionLemma.lean`](Papers/arxiv_2112_05494/DistributionLemma.lean) | `inTwoWeightClass_self_of_inWeightClass`, `twoWeight_sphericalFracAvg_distribution_le`, `sphericalFracAvg_distribution_le` |

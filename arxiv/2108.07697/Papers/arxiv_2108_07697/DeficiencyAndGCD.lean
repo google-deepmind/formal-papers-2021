@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Keneth Adrian Precillas Dagal, Jose Arnaldo
    Bebita Dris, "On the quantity $I(q^k) + I(n^2)$ where $q^k n^2$ is an odd perfect number --
-   Part II", arXiv:2108.07697 (v1), https://arxiv.org/abs/2108.07697. Original paper copyright
+   Part II", arXiv:2108.07697 (v2), https://arxiv.org/abs/2108.07697. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Deficiency Identities, GCD Formulas, and Lower Bounds for $I(n^2)$
 
-Formalization of Section 2 and the first half of Section 3 of Dagal and Dris (`arXiv:2108.07697v1`),
+Formalization of Section 2 and the first half of Section 3 of Dagal and Dris (`arXiv:2108.07697v2`),
 covering:
 * the deficiency-aliquot identity $D(q^k) D(n^2) = 2 s(q^k) s(n^2)$ and its closed form;
 * the excess identity
@@ -51,7 +51,7 @@ covering:
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2108.07697v1`), Section 2 (lines 86--121) and
+- `main.tex` (`arXiv:2108.07697v2`), Section 2 (lines 86--121) and
   Section 3 (lines 123--196): Lemma ``, Theorem ``,
   Lemma ``, Remark ``, Lemma
   ``, Corollary ``, and

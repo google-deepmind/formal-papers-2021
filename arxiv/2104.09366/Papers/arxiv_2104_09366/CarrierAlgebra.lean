@@ -16,7 +16,7 @@ public import PaperLib.RingTheory.LocalRing.Noncommutative
 /-!
 # Carrier-Set Algebra and Noncommutative Local Rings
 
-This module formalizes the carrier-set algebraic foundations of `arXiv:2104.09366v2` (monoids,
+This module formalizes the carrier-set algebraic foundations of `arXiv:2104.09366v3` (monoids,
 submonoids, additive abelian groups, rings, commutative rings, ring homomorphisms, ideals, prime
 and maximal ideals, noncommutative local rings, and local homomorphisms) together with bidirectional
 bridges to Mathlib's bundled `Ring`, `CommRing`, `Submonoid`, `RingHom`, `RingEquiv`, `Ideal`,

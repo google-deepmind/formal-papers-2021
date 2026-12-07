@@ -80,7 +80,7 @@ Formalizes Section 2 and Section 5.1 of `arXiv:2105.12997v1`:
   `printed_lubich_two_ne_lubichPoly` and `printed_nasir_nafa_two_ne_unifiedPoly`.
 -/
 
-@[expose] public section
+public section
 open Finset Polynomial
 open scoped Matrix Polynomial
 
@@ -194,12 +194,12 @@ noncomputable def lubichPoly {K : Type*} [Field K] (p : ℕ) : K[X] :=
   unifiedPoly 1 p (0 : K)
 
 theorem lubichPoly_def {K : Type*} [Field K] (p : ℕ) :
-    (lubichPoly p : K[X]) = unifiedPoly 1 p (0 : K) := rfl
+    (lubichPoly p : K[X]) = unifiedPoly 1 p (0 : K) := by rfl
 
 @[simp, grind =]
 theorem coeff_lubichPoly {K : Type*} [Field K] (p : ℕ) (j : Fin (p + 1)) :
-    (lubichPoly p : K[X]).coeff (j : ℕ) = unifiedBeta 1 p (0 : K) j :=
-  coeff_unifiedPoly 1 p (0 : K) j
+    (lubichPoly p : K[X]).coeff (j : ℕ) = unifiedBeta 1 p (0 : K) j := by
+  exact coeff_unifiedPoly 1 p (0 : K) j
 
 /-- Scalar-extension compatibility for `lubichPoly`. -/
 theorem map_lubichPoly {K L : Type*} [Field K] [Field L] (φ : K →+* L) (p : ℕ) :

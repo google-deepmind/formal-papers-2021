@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bastien Marguet, Elisabeth Agoritsas,
    Léonie Canet, Vivien Lecomte, "Supersymmetries in non-equilibrium Langevin dynamics",
-   arXiv:2101.08766 (v1), https://arxiv.org/abs/2101.08766, DOI:
+   arXiv:2101.08766 (v4), https://arxiv.org/abs/2101.08766, DOI:
    https://doi.org/10.1103/PhysRevE.104.044120. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -24,7 +24,7 @@ import Papers.arxiv_2101_08766.WitnessEvaluators
 /-!
 # 1D Periodic Lattice Kardar–Parisi–Zhang Equation and Discretization Analysis
 
-Formalization of Section 7 (`arXiv:2101.08766v1`, lines 1403–1473): the 1D periodic lattice KPZ
+Formalization of Section 7 (`arXiv:2101.08766v4`, lines 1403–1473): the 1D periodic lattice KPZ
 quasi-potential $\mathcal{H}[h] = \frac{\nu}{2}\sum_i (\nabla_i h)^2$, the stationary
 driving force $g_i[h] = \frac{\lambda}{6}((\nabla_i h)^2 + \nabla_i h\,\nabla_{i-1} h +
 (\nabla_{i-1} h)^2)$, exact orthogonality and divergence-freeness

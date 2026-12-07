@@ -52,7 +52,7 @@ $\mathrm{BV}^{\mathbb{A}}$-Functions* (`arXiv:2112.06019`):
    (`trace_for_bva`), extension by zero (`extension_by_zero_for_bva`), and compact embedding into
    $L^1(\Omega)$ (`bva_compact_embedding`).
 5. **Section 3.1**: $L^1$-continuous nullspace projection
-   $\Pi_A$ (`\eqref{l1_estimate_projection}`) and consistency with the mean-value integral for
+   $\Pi_A$ (Equation (1)) and consistency with the mean-value integral for
    $\nabla$ (`nullspaceProjection_eq_meanValue_fullGrad`).
 -/
 
@@ -110,7 +110,8 @@ abbrev BVAOn {E V W : Type*}
     Type _ :=
   OperatorBV.BVA A volume U
 
-/-- Characterization of the $\mathrm{BV}^{\mathbb{A}}(U)$ norm (Definition 2, eq. (3)). -/
+/-- Characterization of the $\mathrm{BV}^{\mathbb{A}}(U)$ norm
+(Definition 2, unnumbered display). -/
 theorem bvaNorm_eq {E V W : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
@@ -120,7 +121,7 @@ theorem bvaNorm_eq {E V W : Type*}
     ‖u‖ = ‖u.toLp‖ + (aTotalVariationOn A volume U u).toReal :=
   BVA.norm_def u
 
-/-- **Definition 2 (`\label{bva_def}`, Radon-measure characterization)**: an integrable field
+/-- **Definition 2 (Radon-measure characterization)**: an integrable field
 $u \in L^1(U; V)$ belongs to $\mathrm{BV}^{\mathbb{A}}(U)$ if and only if its distributional
 $\mathbb{A}$-derivative on $U$ is represented by a $W$-valued vector measure $m$ of finite total
 variation, in which case $|\mathbb{A} u|(U) = |m|(U)$. -/
@@ -254,7 +255,7 @@ theorem trace_for_bva {d : ℕ} {V W : Type*}
     fun u f hf hu ↦ bvaFrontierTraceCLM_ae_eq_of_continuousOn hA hΩ hf hu,
     fun S hSc hSs ↦ eq_bvaFrontierTraceCLM hA hΩ hSc hSs⟩
 
-/-- **Corollary 3 (`\label{extension_by_zero_for_bva}`, repaired outer-normal sign)**: if
+/-- **Corollary 3 (repaired outer-normal sign)**: if
 $\mathbb{A}$ is $\mathbb{C}$-elliptic and $\Omega \subset \mathbb{R}^d$ is an open bounded
 Lipschitz domain with unit outer normal $\nu = \mathrm{outerNormal}(\Omega)$, then for every
 $u \in \mathrm{BV}^{\mathbb{A}}(\Omega)$ its extension by zero $\mathbf{1}_\Omega u$ belongs to
@@ -367,7 +368,7 @@ end EllipticityAndTraces
 
 section NullspaceProjection
 
-/-- **$L^1$-estimate for the nullspace projection (`\label{l1_estimate_projection}`, eq. (6))**:
+/-- **$L^1$-estimate for the nullspace projection (Section 3.1, eq. (1))**:
 for a $\mathbb{C}$-elliptic symbol $\mathbb{A}$ and a finite Borel measure $\nu$ supported inside a
 closed ball on which restriction from $\mathcal{N}(\mathbb{A})$ to $L^2(\nu; V)$ is injective, the
 $L^2(\nu)$-orthogonal projection $\Pi_A$ onto $\mathcal{N}(\mathbb{A})$ extends to a bounded linear
@@ -423,7 +424,7 @@ theorem isCEllipticSymbol_gradVecSymbol (E : Type*)
   exact (injective_iff_map_eq_zero _).1
     ((isCEllipticSymbol_iff _).mp (isCEllipticSymbol_fullGradSymbol E ℝ) ξ hξ) v h0
 
-/-- **Consistency with the classical mean-value integral (Section 3.1, eq. (4))**:
+/-- **Consistency with the classical mean-value integral (Section 3.1, unnumbered display)**:
 for the gradient symbol $\mathbb{A} = \nabla$ on scalar functions ($V = \mathbb{R}$) and a
 bounded open set $\Omega \subset E$ with $\mathrm{vol}(\Omega) > 0$, the nullspace projection
 $\Pi_\Omega u$ equals the constant function with value $\fint_\Omega u\,dx$. -/

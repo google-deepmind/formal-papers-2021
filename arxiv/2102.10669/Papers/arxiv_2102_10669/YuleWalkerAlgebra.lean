@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Colin Gallagher, Rebecca Killick, Robert
    Lund, Xueheng Shi, "Autocovariance Estimation in the Presence of Changepoints",
-   arXiv:2102.10669v1, https://arxiv.org/abs/2102.10669. Original paper copyright (c) 2021 the
+   arXiv:2102.10669v2, https://arxiv.org/abs/2102.10669. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -25,7 +25,7 @@ import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 This module formalizes the second-order moment identities, Yule–Walker difference linear system,
 lower-triangular symmetrization invertibility proof, repaired Schur-complement reduction, and
 repaired innovation-variance moment equation from Section 3 of Gallagher–Killick–Lund–Shi
-(`arXiv:2102.10669v1`).
+(`arXiv:2102.10669v2`).
 
 ## Main declarations
 
@@ -60,7 +60,7 @@ repaired innovation-variance moment equation from Section 3 of Gallagher–Killi
 
 ## Source correspondence
 
-Corresponds to `arxiv_temp.tex` (`arXiv:2102.10669v1`, Section 3):
+Corresponds to `arxiv_temp.tex` (`arXiv:2102.10669v2`, Section 3):
 - Lines 152–165 (``): `autocovariance_diffSeries_eq`, `isWeaklyStationary_diffSeries`,
   `autocovarianceDiffStep`, `autocovarianceDiffStep_one`, `autocovarianceDiffStep_succ`,
   `autocovarianceDiffStep_eq_neg_half_sub_sum`, `autocovarianceDiffStep_div_eq`.

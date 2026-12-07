@@ -1,5 +1,7 @@
 # Mittag-Leffler Operator Connected with Certain Subclasses of Bazilevič Functions (`arXiv:2109.13509v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record five statement discrepancies identified during formalization of Om Ahuja, Asena Çetinkaya, and Naveen Kumar Jain, *Mittag-Leffler Operator Connected with Certain Subclasses of Bazilevič functions*, `arXiv:2109.13509v1` (`main.tex`). Each entry cites the exact compiled location in `arXiv:2109.13509v1`, summarizes the discrepancy and mathematical repair, and points to a compiling Lean 4 counterexample.

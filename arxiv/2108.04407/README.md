@@ -1,14 +1,16 @@
-# Reynolds $n$-Lie Algebras and NS-$n$-Lie Algebras (`arXiv:2108.04407v1`)
+# Reynolds $n$-Lie Algebras and NS-$n$-Lie Algebras (`arXiv:2108.04407v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-The notes below record statement discrepancies encountered while formalizing Shuai Hou and Yunhe Sheng, *Reynolds $n$-Lie algebras and NS-$n$-Lie algebras*, `arXiv:2108.04407v1` (published in *Comm. Algebra* 51 (2) (2023), 779–798; DOI: https://doi.org/10.1080/00927872.2022.2113403), in Lean 4 under standard Lean axioms. Each item below gives the exact compiled source location in `arXiv:2108.04407v1`, a concrete counterexample on genuine finite-dimensional algebras over $\mathbb{R}$ satisfying all standing and local hypotheses of the paper, and the sharp amended statement proved in `Papers/arxiv_2108_04407/`.
+The notes below record statement discrepancies encountered while formalizing Shuai Hou and Yunhe Sheng, *Reynolds $n$-Lie algebras and NS-$n$-Lie algebras*, `arXiv:2108.04407v2` (published in *Comm. Algebra* 51 (2) (2023), 779–798; DOI: https://doi.org/10.1080/00927872.2022.2113403), in Lean 4 under standard Lean axioms. Each item below gives the exact compiled source location in `arXiv:2108.04407v2`, a concrete counterexample on genuine finite-dimensional algebras over $\mathbb{R}$ satisfying all standing and local hypotheses of the paper, and the sharp amended statement proved in `Papers/arxiv_2108_04407/`.
 
 ---
 
-### 1. Corollary 4.3 (``, `main.tex` lines 975–981, `arXiv:2108.04407v1`)
+### 1. Corollary 4.3 (``, `main.tex` lines 975–981, `arXiv:2108.04407v2`)
 
-#### Source statement (`arXiv:2108.04407v1`)
+#### Source statement (`arXiv:2108.04407v2`)
 Given a Reynolds $n$-Lie algebra $(\mathfrak{g}, [\cdot, \dots, \cdot]_{\mathfrak{g}}, R)$ and a linear form $f \in \mathfrak{g}^*$ with $f([x_1, \dots, x_n]_{\mathfrak{g}}) = 0$ such that $R$ is also a Reynolds operator on the $(n + 1)$-Lie algebra $\mathfrak{g}_f$ of Lemma 4.1 (`\eqref{constrcuted-n+1-Alge}`), Corollary 4.3 states that $(\mathfrak{g}, \{\cdot, \dots, \cdot\}_R, R)$ is a Reynolds $(n + 1)$-Lie algebra where $\{\cdot, \dots, \cdot\}_R$ is displayed (`main.tex` lines 978–979) as
 $$\{x_1, x_2, \dots, x_{n+1}\}_R = \sum_{i=1}^{n+1} \sum_{j=1,\, j \neq i}^{n+1} (-1)^{n - i + j} f(Rx_j)\,[Rx_1, \dots, \widehat{Rx_i}, \dots, \widehat{Rx_j}, \dots, Rx_{n+1}, x_i]_{\mathfrak{g}} + \sum_{j=1}^{n+1} (-1)^{j-1} f(Rx_j)\,[Rx_1, \dots, \widehat{Rx_j}, \dots, Rx_{n+1}]_{\mathfrak{g}}.$$
 
@@ -29,9 +31,9 @@ $$\{x_1, \dots, x_{n+1}\}_R = \sum_{i=1}^{n+1} \left(\sum_{j=1}^{i-1} (-1)^{n - 
 
 ---
 
-### 2. Proposition 4.6 (``, `main.tex` lines 1077–1100, `arXiv:2108.04407v1`)
+### 2. Proposition 4.6 (``, `main.tex` lines 1077–1100, `arXiv:2108.04407v2`)
 
-#### Source statement (`arXiv:2108.04407v1`)
+#### Source statement (`arXiv:2108.04407v2`)
 For a Reynolds commutative associative algebra $(\mathfrak{g}, \cdot, R)$, a derivation $D \in \mathrm{Der}(\mathfrak{g})$ with $DR = RD$, and $f \in \mathfrak{g}^*$ satisfying $f(D(x) \cdot y) = f(x \cdot D(y))$, Proposition 4.6 asserts that $R$ is a Reynolds operator on the $3$-Lie algebra $(\mathfrak{g}, \{\cdot, \cdot, \cdot\}_{f, D})$ if and only if
 $$\begin{vmatrix} f(x) & f(y) & f(z) \\ D(Rx) & D(Ry) & D(Rz) \\ Rx & Ry & Rz \end{vmatrix} = 0.$$
 
@@ -47,9 +49,9 @@ When $\ker(R) \neq \{0\}$, vanishing of $R(\det[\dots])$ does not force vanishin
 
 ---
 
-### 3. Lemma 4.7 (``, `main.tex` lines 1110–1125, `arXiv:2108.04407v1`)
+### 3. Lemma 4.7 (``, `main.tex` lines 1110–1125, `arXiv:2108.04407v2`)
 
-#### Source statement (`arXiv:2108.04407v1`)
+#### Source statement (`arXiv:2108.04407v2`)
 For an associative Reynolds operator $R$ on a commutative associative algebra $(\mathfrak{g}, \cdot)$ and column vectors $\vec{x}, \vec{y}, \vec{z} \in \mathfrak{g}^3$, Lemma 4.7 states
 $$\begin{vmatrix} R(\vec{x}) & R(\vec{y}) & R(\vec{z}) \end{vmatrix} = R\!\left(\begin{vmatrix} R(\vec{x}) & R(\vec{y}) & \vec{z} \end{vmatrix} + \mathrm{c.p.}\right) - R\!\left(\begin{vmatrix} R(\vec{x}) & R(\vec{y}) & R(\vec{z}) \end{vmatrix}\right).$$
 
@@ -65,9 +67,9 @@ with coefficient $-2$ rather than $-1$ on the final term. On $\mathfrak{g} = \ma
 
 ---
 
-### 4. Propositions 4.9 and 4.11 (``, `main.tex` lines 1135–1151 and 1164–1170, `arXiv:2108.04407v1`)
+### 4. Propositions 4.9 and 4.11 (``, `main.tex` lines 1135–1151 and 1164–1170, `arXiv:2108.04407v2`)
 
-#### Source statements (`arXiv:2108.04407v1`)
+#### Source statements (`arXiv:2108.04407v2`)
 Given a Reynolds commutative associative algebra $(\mathfrak{g}, \cdot, R)$ and commuting derivations $D_1, D_2 \in \mathrm{Der}(\mathfrak{g})$ (Proposition 4.9) or pairwise commuting derivations $D_1, D_2, D_3 \in \mathrm{Der}(\mathfrak{g})$ (Proposition 4.11) commuting with $R$, Propositions 4.9 and 4.11 state that $R$ is a Reynolds operator on the Wronskian $3$-Lie algebra $\llbracket x_1, x_2, x_3 \rrbracket = \det[\mathrm{Id}; D_1; D_2](x_1, x_2, x_3)$ (`\eqref{eq:Rota-Baxter 2}`) and on the Jacobian $3$-Lie algebra $\llbracket x, y, z \rrbracket = \det[D_1; D_2; D_3](x, y, z)$ (`\eqref{eq:Rota-Baxter 3}`), respectively.
 
 #### Discrepancy and compiling counterexamples
@@ -84,22 +86,22 @@ Both proofs invoke Lemma 4.7 directly (`main.tex` lines 1140–1149 and 1169). B
 - **Title**: *Reynolds $n$-Lie algebras and NS-$n$-Lie algebras*
 - **Author(s)**: Shuai Hou, Yunhe Sheng
 - **Copyright**: Copyright © 2021 Shuai Hou, Yunhe Sheng (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.04407 (`arXiv:2108.04407v1`); DOI: https://doi.org/10.1080/00927872.2022.2113403; *Comm. Algebra* 51 (2) (2023), 779–798
+- **Source**: https://arxiv.org/abs/2108.04407 (`arXiv:2108.04407v2`); DOI: https://doi.org/10.1080/00927872.2022.2113403; *Comm. Algebra* 51 (2) (2023), 779–798
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-This directory formalizes `arXiv:2108.04407v1` in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no external megatheorems or unproved hypotheses. All paper-specific declarations live inside `namespace Papers.arxiv_2108_04407` and are exported through `Papers/arxiv_2108_04407.lean`.
+This directory formalizes `arXiv:2108.04407v2` in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no external megatheorems or unproved hypotheses. All paper-specific declarations live inside `namespace Papers.arxiv_2108_04407` and are exported through `Papers/arxiv_2108_04407.lean`.
 
-Four statement discrepancies in Section 4 of `arXiv:2108.04407v1` (in Corollary 4.3, Proposition 4.6, Lemma 4.7, and Propositions 4.9 and 4.11) are documented in `## Formalization Notes`, each accompanied by a compiling counterexample on a finite-dimensional real algebra satisfying all standing assumptions together with the sharp amended theorem.
+Four statement discrepancies in Section 4 of `arXiv:2108.04407v2` (in Corollary 4.3, Proposition 4.6, Lemma 4.7, and Propositions 4.9 and 4.11) are documented in `## Formalization Notes`, each accompanied by a compiling counterexample on a finite-dimensional real algebra satisfying all standing assumptions together with the sharp amended theorem.
 
 ## Section-to-Module Mapping
 
 ### Paper Modules (`Papers/arxiv_2108_04407/`)
 
-| Source section (`arXiv:2108.04407v1`) | Lean module | Formalized content |
+| Source section (`arXiv:2108.04407v2`) | Lean module | Formalized content |
 |:--- |:--- |:--- |
 | Section 2.1 (`main.tex` L379–551) | `Papers/arxiv_2108_04407/ReynoldsOperator.lean` | Definitions 2.4–2.5 (`IsReynoldsOperator`, `ReynoldsOperator`, `ReynoldsFilippovAlgebra`, `IsReynoldsHom`, `ReynoldsHom`), Theorem 2.6 (`reynoldsInducedBracket`, `ReynoldsInduced`, items (a)–(d)), Propositions 2.7–2.8 (`isDerivation_symm_sub_inv_smul_id`, `isReynoldsOperator_symm_of_eq_add_inv_smul_id`), Proposition 2.9 & locally nilpotent specialization (`isReynoldsOperator_reynoldsOfDerivationHasSum`, `isReynoldsOperator_reynoldsOfLocallyNilpotentDerivation`), and a non-scalar witness on `DetFilippov ℝ 3`. |
 | Section 2.2 (`main.tex` L552–673) | `Papers/arxiv_2108_04407/Cohomology.lean` | Lemma 2.10 (`reynoldsRepresentation`), closed $1$-cochain criteria (`one_cocycle_reynolds_iff`, `one_cocycle_reynolds_iff_update`), degree-$0$ differential $\delta_R$ and Proposition 2.11 (`reynoldsZeroDifferential`, `reynoldsZeroDifferential_mem_cocycles`), and Theorem 2.12 & Definition 2.13 (`ReynoldsCochain`, `reynoldsCoboundary`, `reynoldsCoboundary_comp_reynoldsCoboundary`, `ReynoldsCohomology`). |

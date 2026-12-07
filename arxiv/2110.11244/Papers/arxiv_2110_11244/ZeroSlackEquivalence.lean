@@ -52,17 +52,17 @@ split-source $L_1$ formulations:
 
 Anchored to `arXiv:2110.11244` (`arXiv:2110.11244`, `v1`):
 
-- `Abstract.tex` (line 3), `Introduction.tex` (line 16), and `Methodology.tex` (lines 4–15,
-  ``): unconditional feasibility of TPIA under arbitrary operating
-  conditions, equivalence to standard three-phase power flow when feasible, and TPF
-  infeasibility certification when nonzero slack currents are required.
+- `Abstract.tex` (line 3), `Introduction.tex` (line 16), and `Methodology.tex` (lines 4–15):
+  unconditional feasibility of TPIA under arbitrary operating conditions, equivalence to standard
+  three-phase power flow when feasible, and TPF infeasibility certification when nonzero slack
+  currents are required.
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open Optimization
 open scoped BigOperators Matrix
@@ -252,7 +252,7 @@ theorem splitL1Obj_eq_zero_iff_of_nonneg {ι : Type*} [Fintype ι]
 theorem isTPFSolution_iff_isL2TPIAFeasible_zero {ι : Type*} [Fintype ι]
     (net : ACNetwork ι) (vR vI q : ι → ℝ) :
     IsTPFSolution net vR vI q ↔ IsL2TPIAFeasible net 0 0 vR vI q := by
-  rw [isTPFSolution_iff, isL2TPIAFeasible_iff, sub_zero, sub_zero]
+  rw [isTPFSolution_iff net, isL2TPIAFeasible_iff net, sub_zero, sub_zero]
 
 /-- `IsPQTPFSolution net vR vI` holds iff `(0, 0, vR, vI)` satisfies `IsL2PQTPIAFeasible`. -/
 theorem isPQTPFSolution_iff_isL2PQTPIAFeasible_zero {ι : Type*} [Fintype ι]
@@ -266,7 +266,7 @@ theorem isPQTPFSolution_iff_isL2PQTPIAFeasible_zero {ι : Type*} [Fintype ι]
 theorem isTPFSolution_iff_isSplitL1Feasible_zero {ι : Type*} [Fintype ι]
     (net : ACNetwork ι) (vR vI q : ι → ℝ) :
     IsTPFSolution net vR vI q ↔ IsSplitL1Feasible net 0 0 0 0 vR vI q := by
-  rw [isTPFSolution_iff, isSplitL1Feasible_iff, sub_zero, sub_zero, sub_zero]
+  rw [isTPFSolution_iff net, isSplitL1Feasible_iff net, sub_zero, sub_zero, sub_zero]
   simp only [Pi.zero_apply, le_refl, implies_true, and_true]
 
 /-- `IsPQTPFSolution net vR vI` holds iff `(0, 0, 0, 0, vR, vI)` satisfies

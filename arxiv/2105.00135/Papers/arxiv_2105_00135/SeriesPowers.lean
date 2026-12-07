@@ -24,7 +24,7 @@ import Mathlib.RingTheory.PowerSeries.Derivative
 
 This module formalizes the formal power-series power coefficient identities in Section 5 of
 Aaron Hendrickson and Claude F. Leibovici,
-*Exact and approximate solutions to the minimum of $1+x+\cdots+x^{2n}$* (`arXiv:2105.00135v1`):
+*Exact and approximate solutions to the minimum of $1+x+\cdots+x^{2n}$* (`arXiv:2105.00135v4`):
 
 1. **Power coefficients** (`seriesPowCoeff`, `seriesPowCoeff_def`, `seriesPowCoeff_zero`):
    $c_{k,p} = [X^k] A(X)^p$ with $c_{0,p} = a_0^p$.

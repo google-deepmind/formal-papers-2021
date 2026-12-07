@@ -15,7 +15,7 @@ public import Papers.arxiv_2108_02529.Designs
 # Switching for `2`-Designs and Switching Equivalence
 
 This module formalizes Definition 1 (``), Theorem 2 (``),
-and switching equivalence (`lines 150–152`) of `arXiv:2108.02529v1` (Section 2).
+and switching equivalence (`lines 150–152`) of `arXiv:2108.02529v2` (Section 2).
 
 ## Main declarations
 
@@ -42,7 +42,7 @@ and switching equivalence (`lines 150–152`) of `arXiv:2108.02529v1` (Section 2
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2108.02529v1`):
+- `main.tex` (`arXiv:2108.02529v2`):
   - Section ``, Definition `` (lines 107–124):
     `IsSwitchingSetWith`, `IsSwitchingSet`, `IsSwitchingSetWith.eq_switchingZeroPoints`,
     `IsSwitchingSetWith.eq_switchingOnePoints`, `switchBlocksWith`, `switchBlocks`.

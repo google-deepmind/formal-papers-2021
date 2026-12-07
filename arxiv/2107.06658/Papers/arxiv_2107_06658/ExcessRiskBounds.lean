@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Matthew E. Levine and Andrew M. Stuart, "A Framework for Machine Learning of Model Error in
-Dynamical Systems", arXiv:2107.06658 (v1), https://arxiv.org/abs/2107.06658. Original paper
+Dynamical Systems", arXiv:2107.06658 (v3), https://arxiv.org/abs/2107.06658. Original paper
 copyright (c) 2021 Matthew E. Levine and Andrew M. Stuart, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -18,7 +18,7 @@ import Papers.arxiv_2107_06658.NormalEquations
 
 Formalizes Lemma 8.2 (`\label{lem:2}`) and excess-risk nonnegativity from Section 8.1 (Appendix)
 of Matthew E. Levine and Andrew M. Stuart, *A Framework for Machine Learning of Model Error in
-Dynamical Systems* (`arXiv:2107.06658v1`):
+Dynamical Systems* (`arXiv:2107.06658v3`):
 
 1. **Lemma 8.2 (`\label{lem:2}`, `lemma_A2_excess_gen_bounds`)**: deterministic
    Lipschitz–quadratic bounds relating excess risk `R_T` and generalization error `G_T` to the
@@ -38,7 +38,7 @@ Dynamical Systems* (`arXiv:2107.06658v1`):
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2107.06658v1`):
+Corresponds to `main.tex` (`arXiv:2107.06658v3`):
 * Section 8.1 (Appendix) Lemma 8.2 (`\label{lem:2}`, lines 3067–3104): `lemma_A2_excess_gen_bounds`.
 -/
 

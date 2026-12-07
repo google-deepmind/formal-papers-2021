@@ -1,4 +1,6 @@
-# Formalization of *A Block Bidiagonalization Method for Fixed-Accuracy Low-Rank Matrix Approximation* (`arXiv:2101.01247v1`)
+# Formalization of *A Block Bidiagonalization Method for Fixed-Accuracy Low-Rank Matrix Approximation* (`arXiv:2101.01247v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the mathematical definitions, algorithm invariants, block Golub–Kahan
 bidiagonalization identities, deflated QR and basis-augmentation constructions, Frobenius
@@ -9,7 +11,7 @@ comparisons from Eric Hallman's paper on fixed-accuracy randomized block bidiago
 ## Formalization Notes
 
 The notes below record one quantitative regime discrepancy identified while formalizing
-`arXiv:2101.01247v1` (Eric Hallman, *A Block Bidiagonalization Method for Fixed-Accuracy Low-Rank
+`arXiv:2101.01247v2` (Eric Hallman, *A Block Bidiagonalization Method for Fixed-Accuracy Low-Rank
 Matrix Approximation*). In the intended small-perturbation regime of the paper ($\varepsilon_{k+1} \ll 1$
 and $\delta\sqrt{d} \ll \|\mathbf{A}\|_F$), the omitted higher-order factors do not affect the
 qualitative behavior of the error indicator.
@@ -18,7 +20,7 @@ qualitative behavior of the error indicator.
 
 ### 1. Section 4.1, Theorem 4.3 (Eq. (4.6))
 
-- **Source location (`arXiv:2101.01247v1`)**: `main.tex`, lines
+- **Source location (`arXiv:2101.01247v2`)**: `main.tex`, lines
   400–442 (Theorem 4.3, Eq. (4.6), and proof step Eq. (4.9)).
 - **Source statement**: Let $\mathbf{U}_{(k+1)}$, $\mathbf{B}_{k+1}'$, and $\mathbf{V}_{(k+1)}$ be
   produced with deflation tolerance $\delta \ge 0$, let $\varepsilon_{k+1}$ denote the local loss
@@ -97,7 +99,7 @@ qualitative behavior of the error indicator.
 - **Author**: Eric Hallman (North Carolina State University; research supported in part by the
   National Science Foundation through grant DMS-1745654)
 - **Copyright**: Copyright © 2021 Eric Hallman (retained under CC BY 4.0)
-- **Source**: https://arxiv.org/abs/2101.01247 (formalized version: `arXiv:2101.01247v1`);
+- **Source**: https://arxiv.org/abs/2101.01247 (formalized version: `arXiv:2101.01247v2`);
   published in *SIAM Journal on Matrix Analysis and Applications* 43(2), 2022,
   https://doi.org/10.1137/21m1397866
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`,
@@ -108,7 +110,7 @@ qualitative behavior of the error indicator.
   (https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: The Lean 4 modules under `Papers/arxiv-2101.01247/`
   (re-exported by `Papers/arxiv-2101.01247.lean`) together with `README.md` are an
-  AI-generated mathematical formalization adapted from `arXiv:2101.01247v1` by translating its
+  AI-generated mathematical formalization adapted from `arXiv:2101.01247v2` by translating its
   definitions, recurrences, theorems, and proofs into Lean 4. No endorsement by or affiliation with
   the original author or copyright holder is implied.
 
@@ -159,7 +161,7 @@ conjecture hypotheses:
 
 All declarations in `Papers/arxiv-2101.01247/` are exported inside `namespace Papers.arxiv_2101_01247`.
 
-| Paper Section (`arXiv:2101.01247v1`) | Lean Module | Key Declarations |
+| Paper Section (`arXiv:2101.01247v2`) | Lean Module | Key Declarations |
 |:--- |:--- |:--- |
 | §1 & §2.1 (`QB` & `randQB_EI`, Eqs. (1.1)–(1.2), Eq. (2.1), Algorithm 2.1) | `Papers/arxiv-2101.01247/Defs.lean`, `Papers/arxiv-2101.01247/Background.lean` | `IsExactQB`, `IsExactRandQBEI`, `IsExactQB.frobenius_norm_sq_sub_eq`, `IsExactRandQBEI.step` |
 | §2.2 (`bGKL`, Eqs. (2.5)–(2.6), Algorithm 2.2) | `PaperLib/NumericalAnalysis/LinearAlgebra/Krylov/BlockGolubKahan.lean`, `Papers/arxiv-2101.01247/Background.lean` | `Matrix.IsBlockGolubKahan`, `isBlockGolubKahan_of_recurrence`, `isExactRandUBV_projection_eq`, `isExactRandUBV_errorEstimate`, `isExactRandUBV_krylov_eq` |

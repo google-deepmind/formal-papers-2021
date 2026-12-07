@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2102.05529"
-  description: "Lean 4 formalization of \"Hoffman's ratio bound\" (arXiv:2102.05529v1)."
+  description: "Lean 4 formalization of \"Hoffman's ratio bound\" (arXiv:2102.05529v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2102.05529"
     source_category: "arxiv"
     arxiv: "2102.05529"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-02-10"
     updated_date: "2021-09-11"
     venue: "arXiv math.CO (2021)"

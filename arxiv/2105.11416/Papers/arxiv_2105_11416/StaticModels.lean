@@ -29,7 +29,7 @@ effective phase-angle capacity limits, directed-edge linear programming reformul
 Lagrangian duality, unconditional existence of competitive equilibrium prices, revenue adequacy,
 cost recovery, cleared price bounds, a 3-node Kirchhoff voltage law loop-flow counterexample to
 individual line cost recovery, and transmission capacity expansion sensitivity without DC power
-flow constraints from Sections 2.1–2.2 of Zhang and Zavala (`arXiv:2105.11416v1`).
+flow constraints from Sections 2.1–2.2 of Zhang and Zavala (`arXiv:2105.11416v3`).
 
 ## Main declarations
 

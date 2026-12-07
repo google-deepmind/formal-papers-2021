@@ -22,6 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2104.10989"
     source_category: "arxiv"
     arxiv: "2104.10989"
+    arxiv_version: "v3"
     doi: "10.1007/s11139-022-00595-z"
     venue: "The Ramanujan Journal"
 

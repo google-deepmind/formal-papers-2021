@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zaiwei Chen, Siva Theja Maguluri, Sanjay
    Shakkottai, Karthikeyan Shanmugam, "A Lyapunov Theory for Finite-Sample Guarantees of
-   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v1),
+   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v4),
    https://arxiv.org/abs/2102.01567. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -14,7 +14,7 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import Papers.arxiv_2102_01567.Counterexamples.TDLambdaLagMatrix
 
 /-!
-# Counterexample to Literal Lemma E.2(2) Lag and Random RHS (`arXiv:2102.01567v1`)
+# Counterexample to Literal Lemma E.2(2) Lag and Random RHS (`arXiv:2102.01567v4`)
 
 Constructs an explicit 2-state, 1-action ergodic MDP satisfying every hypothesis of Theorem 3.4
 (`τ = 0`, `t_α = 1`, `k = 2^21 ≥ t_α + 2τ + 1`, `α (t_α + 2τ + 1) ≤ (1/782)(1 - β₄)(1 - γλ)^2`),
@@ -28,7 +28,7 @@ and un-expected `‖V_k - V_π‖_2^2` is strictly smaller than `2100 α^2 / (1 
   `\label{le:TDlambda1}` (2) (`arXiv.tex` line 1840).
 
 ## Source correspondence
-`arXiv.tex` (`arXiv:2102.01567v1`): `\label{le:TDlambda1}` (2) (line 1840), `\label{thm:TDlambda}`
+`arXiv.tex` (`arXiv:2102.01567v4`): `\label{le:TDlambda1}` (2) (line 1840), `\label{thm:TDlambda}`
 (line 707).
 -/
 

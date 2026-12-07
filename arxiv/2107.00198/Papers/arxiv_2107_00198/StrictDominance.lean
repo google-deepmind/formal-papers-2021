@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Stewart N. Ethier, "Bertrand's analysis of
-   baccarat", arXiv:2107.00198 (v1), https://arxiv.org/abs/2107.00198. Original paper copyright
+   baccarat", arXiv:2107.00198 (v6), https://arxiv.org/abs/2107.00198. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Tactic.NormNum
 
 This module builds on `Papers.arxiv_2107_00198.BestResponse` to formalize strict-dominance
 elimination in the $2 \times 2^{88}$ game of baccarat chemin de fer from Section 2 of Stewart N.
-Ethier, *Bertrand's analysis of baccarat* (`arXiv:2107.00198v1`, `main.tex:128`), reducing
+Ethier, *Bertrand's analysis of baccarat* (`arXiv:2107.00198v6`, `main.tex:128`), reducing
 Banker's $2^{88}$ pure strategies to the $2^4 = 16$ strategies that agree with the $84$ common
 entries of $\bm{D}_0$ and $\bm{D}_1$.
 

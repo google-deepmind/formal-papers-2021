@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Prashant Goyal, Dhiraj Patel, Sivananthan
    Sampath, "Random Sampling in Reproducing Kernel Subspace of Mixed Lebesgue Spaces",
-   arXiv:2102.08632 (v1), https://arxiv.org/abs/2102.08632, DOI: https://doi.org/10.1002/mma.8821.
+   arXiv:2102.08632 (v2), https://arxiv.org/abs/2102.08632, DOI: https://doi.org/10.1002/mma.8821.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,22 +28,21 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.MeasureTheory.Constructions.Pi
-import all Papers.arxiv_2102_08632.Defs
 
 /-!
-# Statement Discrepancy Counterexamples (Errata 1, 5, and 7) for `arXiv:2102.08632v1`
+# Statement Discrepancy Counterexamples (Errata 1, 5, and 7) for `arXiv:2102.08632v2`
 
 Genuine-carrier counterexamples on `(Fin 1 → ℝ) × ℝ`, `(Fin 4 → ℝ) × ℝ`, and `(Fin 15 → ℝ) × ℝ`
 verifying every standing kernel assumption (`IsSymmetricKernel`, `HasKernelDecay`,
 `IsRegularKernel`, `IsIdempotentKernel`, `Continuous`) for the remaining discrepancies in
-`arXiv:2102.08632v1` (building on `Papers/arxiv-2102.08632/ErrataCore.lean`, which establishes
-Errata 2, 3, 4, and 6):
+`arXiv:2102.08632v2` (building on `Papers/arxiv_2102_08632/ErrataCore.lean`, which establishes
+Errata 2, 3, 4, 6, and 8):
 
 * `Papers.«arxiv-2102.08632».erratum_lemma3_1_threshold_counterexample`: Lemma 3.1
   (`Random.tex:179-188`).
-* `Papers.«arxiv-2102.08632».erratum_example4_5_normalization_counterexample`: Example 4.5
+* `Papers.«arxiv-2102.08632».erratum_example4_5_normalization_counterexample`: Example 4.1
   normalization (`Random.tex:548-563`).
-* `Papers.«arxiv-2102.08632».erratum_example4_5_gaussian_and_threshold_counterexample`: Example 4.5
+* `Papers.«arxiv-2102.08632».erratum_example4_5_gaussian_and_threshold_counterexample`: Example 4.1
   Gaussian inequalities, constant `b`, and sample threshold (`Random.tex:567-571, 577, 583`).
 * `Papers.«arxiv-2102.08632».erratum_remark3_5_covering_counterexample`: Remark 3.5 dimension bound
   and unguarded covering logarithm (`Random.tex:299-319`).

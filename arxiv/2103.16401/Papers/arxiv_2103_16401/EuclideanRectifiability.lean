@@ -20,7 +20,7 @@ import TauCeti.Geometry.Euclidean.Volume.Measure
 
 This module formalizes Theorem 6.1 (`\label{eucpr}`, lines 756–765) of Section 6 (`\label{euclid}`)
 in Pertti Mattila's *Parabolic rectifiability, tangent planes and tangent measures*
-(`arXiv:2103.16401v2`), together with reusable pointwise-cone and Vitali Hausdorff-covering lemmas:
+(`arXiv:2103.16401v4`), together with reusable pointwise-cone and Vitali Hausdorff-covering lemmas:
 
 * `ParabolicSpace.isHorizontallyLGRectifiable_of_pointwise_cone` and
   `ParabolicSpace.isVerticallyLGRectifiable_of_pointwise_cone`: pointwise cone containment implies

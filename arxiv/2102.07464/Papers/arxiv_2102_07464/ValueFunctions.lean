@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Paul Dommel and Alois Pichler, "Foundations of Multistage Stochastic Programming",
-arXiv:2102.07464 (v1), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
+arXiv:2102.07464 (v2), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -18,7 +18,7 @@ public import Papers.arxiv_2102_07464.StageCondExp
 # Intermediate Value Functions and Value Processes
 
 This module formalizes Sections 4.1–4.2 of Paul Dommel and Alois Pichler, *Foundations of
-Multistage Stochastic Programming* (`arXiv:2102.07464v1`): jointly Borel-measurable, locally
+Multistage Stochastic Programming* (`arXiv:2102.07464v2`): jointly Borel-measurable, locally
 Hölder versions of $v_t$ and $V_t$ (Definition 4.1, Theorem 4.2, Theorem 4.3, Remark 4.5) and
 the general value processes $\boldsymbol{v}_t^U$ and $\boldsymbol{V}_t^U$ (Definition 4.6).
 
@@ -48,7 +48,7 @@ the general value processes $\boldsymbol{v}_t^U$ and $\boldsymbol{V}_t^U$ (Defin
 
 ## Source correspondence
 
-Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v1`,
+Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v2`,
 Sections 4.1–4.2):
 
 - Definition 4.1 (Eqs. (4.2)–(4.3)):

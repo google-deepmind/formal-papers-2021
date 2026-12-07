@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marco Federici, Ryota Tomioka, Patrick
-   Forré, "An Information-theoretic Approach to Distribution Shifts", arXiv:2106.03783 (v1),
+   Forré, "An Information-theoretic Approach to Distribution Shifts", arXiv:2106.03783 (v2),
    https://arxiv.org/abs/2106.03783. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,13 +23,13 @@ import TauCeti.InformationTheory.KullbackLeibler.Finite
 import TauCeti.Probability.Kernel.Composition.MeasureCompProd
 
 /-!
-# Conditional KL Characterization and Graphical Model Witnesses (`arXiv:2106.03783v1`)
+# Conditional KL Characterization and Graphical Model Witnesses (`arXiv:2106.03783v2`)
 
 This module formalizes the conditional Kullback–Leibler characterizations of mutual information
 and conditional mutual information from Appendix A.3, the non-IID selection witness from
 Section 1.2, and the Figure 1(b) DAG vanishing theorem, strict/reverse ordering witnesses, and
 Information Bottleneck concept-shift witness from Sections 1.2 and 3.1 of Federici, Tomioka,
-and Forré, *"An Information-theoretic Approach to Distribution Shifts"* (`arXiv:2106.03783v1`),
+and Forré, *"An Information-theoretic Approach to Distribution Shifts"* (`arXiv:2106.03783v2`),
 along with reusable finite-`PMF` and `encMeasure` helper lemmas.
 
 ## Main declarations

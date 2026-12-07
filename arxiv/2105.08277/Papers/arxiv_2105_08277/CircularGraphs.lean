@@ -27,7 +27,7 @@ Formalization of the Gutman–Polansky edge-deletion, vertex-deletion, and compo
 identities for the Hosoya index (Lemma 2, ``), the general ring-bond multigraph carrier
 and closing-bundle decomposition, uniform circular multigraphs `C_{n,a,b}`, monocycle Lucas
 evaluations `Z(C_n) = L_n`, and cyclic comb graphs `CU_n` and `CV_n` from Sections 1–3 of Komatsu
-(`arXiv:2105.08277v1`), proved under standard Lean axioms.
+(`arXiv:2105.08277v2`), proved under standard Lean axioms.
 
 ## Main declarations
 

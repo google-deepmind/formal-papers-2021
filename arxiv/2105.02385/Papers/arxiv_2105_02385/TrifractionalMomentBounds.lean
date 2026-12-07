@@ -15,14 +15,15 @@ public import Papers.arxiv_2105_02385.TrifractionalBoundaryBounds
 
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 
 /-!
 # Trifractional Brownian Motion: Dyadic Sum, Expectation, and Variance Bounds
 
 Formalization of the finite-sum asymptotic bounds and expectation/variance bounds
-(`\eqref{eq_tri_as_1}`, `\eqref{eq_tri_as_2}`, `\eqref{eq2}`, `\eqref{eq3}`) for trifractional
-Brownian motion in Han (`arXiv:2105.02385`). Gaussian lower-tail divergence and double-sum row
-limits reside in `Papers.arxiv_2105_02385.TrifractionalDoubleSumBounds`.
+(Eqs. (3.9), (3.10), (3.11), and (3.12)) for trifractional Brownian motion in Han
+(`arXiv:2105.02385`). Gaussian lower-tail divergence and double-sum row limits reside in
+`Papers.arxiv_2105_02385.TrifractionalDoubleSumBounds`.
 
 ## Main declarations
 
@@ -42,16 +43,16 @@ limits reside in `Papers.arxiv_2105_02385.TrifractionalDoubleSumBounds`.
 ## Source correspondence
 
 * `TriGladysehv_210504.tex` (`arXiv:2105.02385`):
-  * `\eqref{eq_tri_as_1}`, `\eqref{eq_tri_as_2}`, `\eqref{eq2}`, `\eqref{eq3}`:
+  * Eqs. (3.9), (3.10), (3.11), and (3.12):
     `Papers.arxiv_2105_02385.integral_weightedQuadraticVar_trifbm_le`,
     `Papers.arxiv_2105_02385.trifbm_diag_sum_bdd_of_half_lt`,
     `Papers.arxiv_2105_02385.summable_variance_weightedQuadraticVar_trifbm`.
 
 ## Formalization Notes
 
-* Proof display `\eqref{eq3}` (`TriGladysehv_210504.tex:508`): displays `(jk)^{4HK-2}` /
-  `k^{2HK-1}` instead of `(jk)^{2HK-2}` / `k^{2HK-2}` from `\eqref{eq_upper_Bound_2d}`; the
-  corrected squaring of Lemma 3.1(a) gives the exact stated `O`-bounds in `\eqref{eq3}`
+* Proof display Eq. (3.12) (`TriGladysehv_210504.tex:508`): displays `(jk)^{4HK-2}` /
+  `k^{2HK-1}` instead of `(jk)^{2HK-2}` / `k^{2HK-2}` from Eq. (3.1); the
+  corrected squaring of Lemma 3.1(a) gives the exact stated `O`-bounds in Eq. (3.12)
   (`summable_variance_weightedQuadraticVar_trifbm`).
 -/
 
@@ -190,17 +191,20 @@ end DyadicSumBounds
 
 section TrifbmMomentAndVariance
 
-/-- Expectation upper bound `\eqref{eq_tri_as_1}` for trifractional Brownian motion:
+/-- Expectation upper bound (Eq. (3.9)) for a centered Gaussian process with covariance
+`trifbmCov H K`:
 `E[S_n^α] ≤ 2^((α - 2 H K) n) * ((2 - 2^K) + L₁ * ∑ k ∈ Icc 1 (2^n), k^(2 H K - 2))`. -/
 theorem integral_weightedQuadraticVar_trifbm_le {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {P : Measure Ω} {H K : ℝ} (hH0 : 0 < H) (hH1 : H < 1) (hK0 : 0 < K) (hK1 : K < 1)
-    {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P) (α : ℝ) (n : ℕ) :
+    {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t) (α : ℝ) (n : ℕ) :
     ∫ ω, weightedQuadraticVar Z 1 α n ω ∂P ≤
       (2 : ℝ) ^ ((α - 2 * H * K) * (n : ℝ)) *
         ((2 - (2 : ℝ) ^ K) +
           trifbmBoundConst₁ H K *
             ∑ k ∈ Finset.Icc (1 : ℕ) (2 ^ n), (k : ℝ) ^ (2 * H * K - 2)) := by
-  rw [integral_weightedQuadraticVar_one hZ.isGaussianProcess]
+  rw [integral_weightedQuadraticVar_one hZ_gp]
   have h1 : 1 ∈ Finset.Icc (1 : ℕ) (2 ^ n) := Finset.mem_Icc.mpr ⟨le_rfl, Nat.one_le_two_pow⟩
   have hsplit :
       ∑ k ∈ Finset.Icc (1 : ℕ) (2 ^ n), incrCov Z P n n k k =
@@ -210,7 +214,7 @@ theorem integral_weightedQuadraticVar_trifbm_le {Ω : Type*} {mΩ : MeasurableSp
       ext k; simp only [Finset.mem_insert, Finset.mem_Icc]; omega
     rw [hset, Finset.sum_insert (by simp)]
   have hdiag1 : incrCov Z P n n 1 1 = (2 - (2 : ℝ) ^ K) * (2 : ℝ) ^ (-(2 * H * K * (n : ℝ))) := by
-    rw [incrCov_trifbm_one_one hH0 hK0 hZ n n, trifbmCov_self hH0.ne' hK0.ne']
+    rw [incrCov_trifbm_one_one hH0 hK0 hZ_gp hZ_mean hZ_cov n n, trifbmCov_self hH0.ne' hK0.ne']
     have hcast : ((1 / (2 : ℝ≥0) ^ n : ℝ≥0) : ℝ) = (2 : ℝ) ^ (-(n : ℝ)) := by
       push_cast; rw [one_div, ← Real.rpow_natCast, ← Real.rpow_neg two_pos.le]
     rw [hcast, ← Real.rpow_mul two_pos.le]
@@ -220,7 +224,7 @@ theorem integral_weightedQuadraticVar_trifbm_le {Ω : Type*} {mΩ : MeasurableSp
         trifbmBoundConst₁ H K * (2 : ℝ) ^ (-(2 * H * K * (n : ℝ))) *
           ((k - 1 : ℕ) : ℝ) ^ (2 * H * K - 2) := by
     have hk1 : 1 < k := (Finset.mem_Icc.mp hk).1
-    refine (lemma_upper_bound_1a hH0 hH1 hK0 hK1 hZ hk1 hk1).2.trans_eq ?_
+    refine (lemma_upper_bound_1a hH0 hH1 hK0 hK1 hZ_gp hZ_mean hZ_cov hk1 hk1).2.trans_eq ?_
     have hnn_eq : -((n + n : ℕ) : ℝ) * (H * K) = -(2 * H * K * (n : ℝ)) := by push_cast; ring
     have hkm1 : (0 : ℝ) ≤ ((k - 1 : ℕ) : ℝ) := Nat.cast_nonneg _
     have hrpow_sq :
@@ -265,7 +269,9 @@ theorem integral_weightedQuadraticVar_trifbm_le {Ω : Type*} {mΩ : MeasurableSp
 /-- Uniform bound on `2^(2 H K n) * ∑ k, φ^{(n)}_{k,k}` when `H * K < 1 / 2`. -/
 theorem trifbm_diag_sum_bdd_of_lt_half {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {P : Measure Ω} {H K : ℝ} (hH0 : 0 < H) (hH1 : H < 1) (hK0 : 0 < K) (hK1 : K < 1)
-    (hHK : H * K < 1 / 2) {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P) :
+    (hHK : H * K < 1 / 2) {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ n : ℕ,
       (2 : ℝ) ^ (2 * H * K * (n : ℝ)) *
         ∑ k ∈ Finset.Icc (1 : ℕ) (2 ^ n), incrCov Z P n n k k ≤ M := by
@@ -275,23 +281,26 @@ theorem trifbm_diag_sum_bdd_of_lt_half {Ω : Type*} {mΩ : MeasurableSpace Ω}
   have h2K : 0 ≤ 2 - (2 : ℝ) ^ K := by linarith
   refine ⟨(2 - (2 : ℝ) ^ K) + trifbmBoundConst₁ H K * C,
     add_nonneg h2K (mul_nonneg (trifbmBoundConst₁_pos hH0 hK0 hK1).le hC0), fun n ↦ ?_⟩
-  have h1 := integral_weightedQuadraticVar_trifbm_le hH0 hH1 hK0 hK1 hZ (2 * H * K) n
-  rw [integral_weightedQuadraticVar_one hZ.isGaussianProcess, sub_self, zero_mul, Real.rpow_zero,
+  have h1 := integral_weightedQuadraticVar_trifbm_le hH0 hH1 hK0 hK1 hZ_gp hZ_mean hZ_cov
+    (2 * H * K) n
+  rw [integral_weightedQuadraticVar_one hZ_gp, sub_self, zero_mul, Real.rpow_zero,
     one_mul] at h1
   refine h1.trans ?_
   gcongr
   · exact (trifbmBoundConst₁_pos hH0 hK0 hK1).le
   · exact hC (2 ^ n)
 
-/-- Uniform bound `\eqref{eq_tri_as_2}` on `2^n * ∑ k, φ^{(n)}_{k,k}` when `1 / 2 < H * K`. -/
+/-- Uniform bound (Eq. (3.10)) on `2^n * ∑ k, φ^{(n)}_{k,k}` when `1 / 2 < H * K`. -/
 theorem trifbm_diag_sum_bdd_of_half_lt {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {P : Measure Ω} {H K : ℝ} (hH0 : 0 < H) (hH1 : H < 1) (hK0 : 0 < K) (hK1 : K < 1)
-    (hHK : 1 / 2 < H * K) {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P) :
+    (hHK : 1 / 2 < H * K) {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t) :
     ∀ n : ℕ, (2 : ℝ) ^ (n : ℝ) * ∑ k ∈ Finset.Icc (1 : ℕ) (2 ^ n), incrCov Z P n n k k ≤
       (2 - (2 : ℝ) ^ K) + trifbmBoundConst₁ H K / (2 * H * K - 1) := by
   intro n
-  have h1 := integral_weightedQuadraticVar_trifbm_le hH0 hH1 hK0 hK1 hZ 1 n
-  rw [integral_weightedQuadraticVar_one hZ.isGaussianProcess, one_mul] at h1
+  have h1 := integral_weightedQuadraticVar_trifbm_le hH0 hH1 hK0 hK1 hZ_gp hZ_mean hZ_cov 1 n
+  rw [integral_weightedQuadraticVar_one hZ_gp, one_mul] at h1
   have hHK1 : 2 * H * K - 2 ≤ 0 := by nlinarith
   have hsum := sum_Icc_rpow_le_of_neg_one_lt_nonpos (p := 2 * H * K - 2) (by linarith) hHK1 (2 ^ n)
   have hpow1 : ((2 ^ n : ℕ) : ℝ) ^ (2 * H * K - 2 + 1) =
@@ -326,13 +335,15 @@ theorem trifbm_diag_sum_bdd_of_half_lt {Ω : Type*} {mΩ : MeasurableSpace Ω}
 /-- Expectation convergence `E[S_n^α] → 0` for `α < min (2 * H * K) 1`. -/
 theorem tendsto_integral_weightedQuadraticVar_trifbm_zero {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {P : Measure Ω} {H K : ℝ} (hH0 : 0 < H) (hH1 : H < 1) (hK0 : 0 < K) (hK1 : K < 1)
-    {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P)
+    {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
     {α : ℝ} (hα : α < min (2 * H * K) 1) :
     Tendsto (fun n : ℕ ↦ ∫ ω, weightedQuadraticVar Z 1 α n ω ∂P) atTop (𝓝 0) := by
   have hint_nn (n : ℕ) : 0 ≤ ∫ ω, weightedQuadraticVar Z 1 α n ω ∂P :=
     integral_nonneg (weightedQuadraticVar_nonneg Z 1 α n)
   rcases lt_trichotomy (H * K) (1 / 2) with hHK | hHK | hHK
-  · obtain ⟨M, hM0, hM⟩ := trifbm_diag_sum_bdd_of_lt_half hH0 hH1 hK0 hK1 hHK hZ
+  · obtain ⟨M, hM0, hM⟩ := trifbm_diag_sum_bdd_of_lt_half hH0 hH1 hK0 hK1 hHK hZ_gp hZ_mean hZ_cov
     have hα_sub : α < 2 * H * K := lt_of_lt_of_le hα (min_le_left _ _)
     have hlim : Tendsto (fun n : ℕ ↦ (2 : ℝ) ^ ((α - 2 * H * K) * (n : ℝ)) * M) atTop (𝓝 0) := by
       have hpow : (fun n : ℕ ↦ (2 : ℝ) ^ ((α - 2 * H * K) * (n : ℝ)) * M) =
@@ -342,7 +353,7 @@ theorem tendsto_integral_weightedQuadraticVar_trifbm_zero {Ω : Type*} {mΩ : Me
       simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity)
         (Real.rpow_lt_one_of_one_lt_of_neg one_lt_two (by linarith))).mul_const M
     refine squeeze_zero hint_nn (fun n ↦ ?_) hlim
-    rw [integral_weightedQuadraticVar_one hZ.isGaussianProcess]
+    rw [integral_weightedQuadraticVar_one hZ_gp]
     have hpow_eq : (2 : ℝ) ^ (α * (n : ℝ)) =
         (2 : ℝ) ^ ((α - 2 * H * K) * (n : ℝ)) * (2 : ℝ) ^ (2 * H * K * (n : ℝ)) := by
       rw [← Real.rpow_add two_pos]; congr 1; ring
@@ -369,7 +380,7 @@ theorem tendsto_integral_weightedQuadraticVar_trifbm_zero {Ω : Type*} {mΩ : Me
         simpa using (squeeze_zero hle hbd hs).mul_const ((2 - (2 : ℝ) ^ K) + trifbmBoundConst₁ H K)
       exact h0.congr fun n ↦ by ring
     refine squeeze_zero hint_nn (fun n ↦ ?_) hlim
-    have h1 := integral_weightedQuadraticVar_trifbm_le hH0 hH1 hK0 hK1 hZ α n
+    have h1 := integral_weightedQuadraticVar_trifbm_le hH0 hH1 hK0 hK1 hZ_gp hZ_mean hZ_cov α n
     rw [show 2 * H * K = 1 by linarith, show (1 : ℝ) - 2 = -1 by ring] at h1
     have hL1 := (trifbmBoundConst₁_pos hH0 hK0 hK1).le
     have h2K_le : (2 : ℝ) ^ K ≤ 2 := by
@@ -401,29 +412,32 @@ theorem tendsto_integral_weightedQuadraticVar_trifbm_zero {Ω : Type*} {mΩ : Me
       simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity)
         (Real.rpow_lt_one_of_one_lt_of_neg one_lt_two (by linarith))).mul_const M
     refine squeeze_zero hint_nn (fun n ↦ ?_) hlim
-    rw [integral_weightedQuadraticVar_one hZ.isGaussianProcess]
+    rw [integral_weightedQuadraticVar_one hZ_gp]
     have hpow_eq : (2 : ℝ) ^ (α * (n : ℝ)) =
         (2 : ℝ) ^ ((α - 1) * (n : ℝ)) * (2 : ℝ) ^ (n : ℝ) := by
       rw [← Real.rpow_add two_pos]; congr 1; ring
     rw [hpow_eq, mul_assoc]
-    exact mul_le_mul_of_nonneg_left (trifbm_diag_sum_bdd_of_half_lt hH0 hH1 hK0 hK1 hHK hZ n)
+    exact mul_le_mul_of_nonneg_left
+      (trifbm_diag_sum_bdd_of_half_lt hH0 hH1 hK0 hK1 hHK hZ_gp hZ_mean hZ_cov n)
       (by positivity)
 
-/-- Fast `L^2` variance summability `∑ n, Var[S_n^α] < ∞` (`\eqref{eq2}` and `\eqref{eq3}`)
+/-- Fast `L^2` variance summability `∑ n, Var[S_n^α] < ∞` (Eqs. (3.11) and (3.12))
 for `α < min (2 * H * K) 1`. -/
 theorem summable_variance_weightedQuadraticVar_trifbm {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {P : Measure Ω} {H K : ℝ} (hH0 : 0 < H) (hH1 : H < 1) (hK0 : 0 < K) (hK1 : K < 1)
-    {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P)
+    {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
     {α : ℝ} (hα : α < min (2 * H * K) 1) :
     Summable (fun n : ℕ ↦ Var[weightedQuadraticVar Z 1 α n; P]) := by
-  have hmem : ∀ t, MemLp (Z t) 2 P := hZ.memLp_two_eval
+  have hmem : ∀ t, MemLp (Z t) 2 P := fun t ↦ (hZ_gp.hasGaussianLaw_eval t).memLp_two
   have hvar_split (n : ℕ) :
       Var[weightedQuadraticVar Z 1 α n; P] ≤
         2 * (2 : ℝ) ^ (2 * α * (n : ℝ)) *
           (∑ j ∈ Finset.Icc (2 : ℕ) (2 ^ n),
               ∑ k ∈ Finset.Icc (2 : ℕ) (2 ^ n), incrCov Z P n n j k ^ 2 +
             2 * ∑ k ∈ Finset.Icc (1 : ℕ) (2 ^ n), incrCov Z P n n 1 1 * incrCov Z P n n k k) := by
-    rw [variance_weightedQuadraticVar_one hZ.isGaussianProcess hZ.integral_eval]
+    rw [variance_weightedQuadraticVar_one hZ_gp hZ_mean]
     refine mul_le_mul_of_nonneg_left ?_ (by positivity)
     have hsplit : Finset.Icc (1 : ℕ) (2 ^ n) = insert 1 (Finset.Icc 2 (2 ^ n)) := by
       have h2n : 1 ≤ 2 ^ n := Nat.one_le_two_pow
@@ -478,7 +492,7 @@ theorem summable_variance_weightedQuadraticVar_trifbm {Ω : Type*} {mΩ : Measur
             (((j - 1 : ℕ) : ℝ) ^ (2 * H * K - 2) * ((k - 1 : ℕ) : ℝ) ^ (2 * H * K - 2)) := by
       have hj1 : 1 < j := (Finset.mem_Icc.mp hj).1
       have hk1 : 1 < k := (Finset.mem_Icc.mp hk).1
-      have hb := lemma_upper_bound_1a hH0 hH1 hK0 hK1 hZ (m := n) (n := n) hj1 hk1
+      have hb := lemma_upper_bound_1a hH0 hH1 hK0 hK1 hZ_gp hZ_mean hZ_cov (m := n) (n := n) hj1 hk1
       have hsq := pow_le_pow_left₀ hb.1 hb.2 2
       have hpow2 :
           ((2 : ℝ) ^ (-((n + n : ℕ) : ℝ) * (H * K))) ^ 2 =
@@ -528,7 +542,7 @@ theorem summable_variance_weightedQuadraticVar_trifbm {Ω : Type*} {mΩ : Measur
       (by positivity)
   have hdiag1 (n : ℕ) :
       incrCov Z P n n 1 1 = (2 - (2 : ℝ) ^ K) * (2 : ℝ) ^ (-(2 * H * K * (n : ℝ))) := by
-    rw [incrCov_trifbm_one_one hH0 hK0 hZ n n, trifbmCov_self hH0.ne' hK0.ne']
+    rw [incrCov_trifbm_one_one hH0 hK0 hZ_gp hZ_mean hZ_cov n n, trifbmCov_self hH0.ne' hK0.ne']
     have hcast : ((1 / (2 : ℝ≥0) ^ n : ℝ≥0) : ℝ) = (2 : ℝ) ^ (-(n : ℝ)) := by
       push_cast; rw [one_div, ← Real.rpow_natCast, ← Real.rpow_neg two_pos.le]
     rw [hcast, ← Real.rpow_mul two_pos.le]; congr 2; ring
@@ -538,7 +552,7 @@ theorem summable_variance_weightedQuadraticVar_trifbm {Ω : Type*} {mΩ : Measur
   have hvar_nn (n : ℕ) : 0 ≤ Var[weightedQuadraticVar Z 1 α n; P] := variance_nonneg _ _
   rcases lt_trichotomy (H * K) (1 / 2) with hHK | hHK | hHK
   · obtain ⟨C, hC0, hC⟩ := sum_Icc_rpow_le_of_lt_neg_one (p := 2 * H * K - 2) (by linarith)
-    obtain ⟨M, hM0, hM⟩ := trifbm_diag_sum_bdd_of_lt_half hH0 hH1 hK0 hK1 hHK hZ
+    obtain ⟨M, hM0, hM⟩ := trifbm_diag_sum_bdd_of_lt_half hH0 hH1 hK0 hK1 hHK hZ_gp hZ_mean hZ_cov
     let B : ℝ := 2 * (trifbmBoundConst₁ H K ^ 2 * C ^ 2 + 2 * (2 - (2 : ℝ) ^ K) * M)
     have hα_sub : α < 2 * H * K := lt_of_lt_of_le hα (min_le_left _ _)
     have hs : Summable (fun n : ℕ ↦ B * (2 : ℝ) ^ (-(4 * H * K - 2 * α) * (n : ℝ))) := by
@@ -623,8 +637,8 @@ theorem summable_variance_weightedQuadraticVar_trifbm {Ω : Type*} {mΩ : Measur
       rw [← Finset.mul_sum, hdiag1]
       have hsum_k : ∑ k ∈ Finset.Icc (1 : ℕ) (2 ^ n), incrCov Z P n n k k ≤
           (2 : ℝ) ^ (-(n : ℝ)) * ((2 - (2 : ℝ) ^ K) + trifbmBoundConst₁ H K * ((n : ℝ) + 1)) := by
-        have h1 := integral_weightedQuadraticVar_trifbm_le hH0 hH1 hK0 hK1 hZ 0 n
-        rw [integral_weightedQuadraticVar_one hZ.isGaussianProcess, zero_mul, Real.rpow_zero,
+        have h1 := integral_weightedQuadraticVar_trifbm_le hH0 hH1 hK0 hK1 hZ_gp hZ_mean hZ_cov 0 n
+        rw [integral_weightedQuadraticVar_one hZ_gp, zero_mul, Real.rpow_zero,
           one_mul, show (0 : ℝ) - 2 * H * K = -1 by linarith,
           show 2 * H * K - 2 = -1 by linarith, neg_one_mul] at h1
         have hharm := sum_Icc_rpow_neg_one_le n
@@ -706,7 +720,7 @@ theorem summable_variance_weightedQuadraticVar_trifbm {Ω : Type*} {mΩ : Measur
     have hb : 2 * ∑ k ∈ Finset.Icc (1 : ℕ) (2 ^ n), incrCov Z P n n 1 1 * incrCov Z P n n k k ≤
         2 * (2 - (2 : ℝ) ^ K) * M * (2 : ℝ) ^ (-(2 * (n : ℝ))) := by
       rw [← Finset.mul_sum, hdiag1]
-      have hdiag := trifbm_diag_sum_bdd_of_half_lt hH0 hH1 hK0 hK1 hHK hZ n
+      have hdiag := trifbm_diag_sum_bdd_of_half_lt hH0 hH1 hK0 hK1 hHK hZ_gp hZ_mean hZ_cov n
       have hpow_neg : (2 : ℝ) ^ (-((2 * H * K - 1) * (n : ℝ))) ≤ 1 :=
         Real.rpow_le_one_of_one_le_of_nonpos one_le_two
           (neg_nonpos.mpr (mul_nonneg (by linarith) (Nat.cast_nonneg n)))

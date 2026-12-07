@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mohamad T. Shahab and Daniel E. Miller, "Model Reference Adaptive Control with Linear-like
-Closed-loop Behavior", arXiv:2109.10611 (v1), https://arxiv.org/abs/2109.10611. Original paper
+Closed-loop Behavior", arXiv:2109.10611 (v2), https://arxiv.org/abs/2109.10611. Original paper
 copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -10,8 +10,8 @@ proofs translated and formalized in Lean 4; no endorsement by the original autho
 See README.md. -/
 
 public import Papers.arxiv_2109_10611.GoodModel
-public import Papers.arxiv_2109_10611.Perturbation
-import all Papers.arxiv_2109_10611.Setup
+import Papers.arxiv_2109_10611.Perturbation
+import Papers.arxiv_2109_10611.Setup
 
 /-!
 # Spectrum of the Augmented Good Model Matrix and Uniform Schur Power Decay
@@ -21,7 +21,7 @@ filter matrix $\widetilde{A}_l$, regressor good model matrix $A_g(\theta)$, and 
 model matrix $\widetilde{A}_g(\theta)$, defines the spectral threshold $\underline{\lambda} \in
 [0, 1)$, and establishes the uniform exponential power bound
 $\|\widetilde{A}_g(\theta)^k\| \le \gamma \sigma^k$ across $\theta \in \mathcal{S}_{ab}$ from
-Section III.C of Shahab and Miller (`arXiv:2109.10611v1`).
+Section III.C of Shahab and Miller (`arXiv:2109.10611v2`).
 
 ## Main declarations
 
@@ -36,19 +36,28 @@ Section III.C of Shahab and Miller (`arXiv:2109.10611v1`).
 - `Papers.arxiv_2109_10611.spectralRadiusBound`,
   `Papers.arxiv_2109_10611.spectralRadiusBound_mem_Ico`,
   `Papers.arxiv_2109_10611.exists_augGoodModelMat_pow_bound`: spectral threshold
-  $\underline{\lambda} \in [0, 1)$ and uniform power decay `\label{ATV1}`.
+  $\underline{\lambda} \in [0, 1)$ and uniform power decay Eq. (33).
 
 ## Source correspondence
 
-- Subsection III.C (`\label{ATV1}`, lines 1325–1346):
+- Subsection III.C (Eq. (33), lines 1325–1346):
   `Papers.arxiv_2109_10611.continuousOn_augGoodModelMat`,
   `Papers.arxiv_2109_10611.spectrum_augGoodModelMat_subset`,
   `Papers.arxiv_2109_10611.spectralRadiusBound`,
   `Papers.arxiv_2109_10611.spectralRadiusBound_mem_Ico`,
   `Papers.arxiv_2109_10611.exists_augGoodModelMat_pow_bound`.
+
+## Formalization notes
+
+- In Section III.C (`MRAC_cdc_vARXIV_upload.tex:1345`), the display formula for
+  $\underline{\lambda}$ writes `and` between the root conditions of $\mathbf{B}$ and $\mathbf{L}$,
+  whereas lines 1329–1331 explicitly state that the eigenvalues of $\widetilde{A}_g$ are $0$, the
+  roots of $\mathbf{L}(z^{-1})$, and the roots of $\mathbf{B}(z^{-1})$. Accordingly,
+  `spectralRadiusBound` uses disjunction (`∨`) so that it bounds the full spectrum of
+  $\widetilde{A}_g(\theta)$ across $\theta \in \mathcal{S}_{ab}$.
 -/
 
-@[expose] public section
+public section
 
 open Filter Polynomial Set
 open scoped BigOperators Matrix Matrix.Norms.L2Operator RealInnerProductSpace Topology
@@ -952,7 +961,7 @@ private lemma mem_spectrum_augGoodModelMat_of_aeval_plantPolyB_eq_zero
 /-- Spectral radius threshold
 $\underline{\lambda} = \sup \{0\} \cup \{|\mu| : \exists \theta \in \mathcal{S}_{ab},\;
 \mathbf{B}(\mu^{-1}) = 0 \text{ or } \mathbf{L}(\mu^{-1}) = 0\} \in [0, 1)$ from Section III.C. -/
-noncomputable def spectralRadiusBound {n m d n' : ℕ} (S_ab : Set (PlantParams n m))
+@[expose] noncomputable def spectralRadiusBound {n m d n' : ℕ} (S_ab : Set (PlantParams n m))
     (ref : RefModelParams n' d) : ℝ :=
   sSup ({0} ∪ {r : ℝ | ∃ (θ : PlantParams n m) (μ : ℂ),
     θ ∈ S_ab ∧

@@ -35,29 +35,29 @@ foundations from Section 2.3 of Burnett and Schaub (`arXiv:2112.02678v1`):
 ## Main declarations
 
 - **CR3BP equations, Jacobi integral, and variational Jacobian**:
-  `Papers.«arxiv-2112.02678».cr3bpPrimaryDist₁`, `Papers.«arxiv-2112.02678».cr3bpPrimaryDist₁_def`,
-  `Papers.«arxiv-2112.02678».cr3bpPrimaryDist₂`, `Papers.«arxiv-2112.02678».cr3bpPrimaryDist₂_def`,
-  `Papers.«arxiv-2112.02678».cr3bpPotential`, `Papers.«arxiv-2112.02678».cr3bpVectorField`,
-  `Papers.«arxiv-2112.02678».cr3bpJacobiConstant`,
-  `Papers.«arxiv-2112.02678».hasDerivAt_cr3bpJacobiConstant_eq_zero`,
-  `Papers.«arxiv-2112.02678».cr3bpJacobian`, `Papers.«arxiv-2112.02678».trace_cr3bpJacobian`,
-  `Papers.«arxiv-2112.02678».hasFDerivAt_cr3bpVectorField`.
+  `Papers.arxiv_2112_02678.cr3bpPrimaryDist₁`, `Papers.arxiv_2112_02678.cr3bpPrimaryDist₁_def`,
+  `Papers.arxiv_2112_02678.cr3bpPrimaryDist₂`, `Papers.arxiv_2112_02678.cr3bpPrimaryDist₂_def`,
+  `Papers.arxiv_2112_02678.cr3bpPotential`, `Papers.arxiv_2112_02678.cr3bpVectorField`,
+  `Papers.arxiv_2112_02678.cr3bpJacobiConstant`,
+  `Papers.arxiv_2112_02678.hasDerivAt_cr3bpJacobiConstant_eq_zero`,
+  `Papers.arxiv_2112_02678.cr3bpJacobian`, `Papers.arxiv_2112_02678.trace_cr3bpJacobian`,
+  `Papers.arxiv_2112_02678.hasFDerivAt_cr3bpVectorField`.
 - **Periodic-orbit tangent monodromy `+1`-eigenvector theorem**:
-  `Papers.«arxiv-2112.02678».hasDerivAt_autonomous_tangent`,
-  `Papers.«arxiv-2112.02678».monodromyOp_mulVec_tangent_eq`,
-  `Papers.«arxiv-2112.02678».cr3bp_monodromyOp_mulVec_tangent_eq`.
+  `Papers.arxiv_2112_02678.hasDerivAt_autonomous_tangent`,
+  `Papers.arxiv_2112_02678.monodromyOp_mulVec_tangent_eq`,
+  `Papers.arxiv_2112_02678.cr3bp_monodromyOp_mulVec_tangent_eq`.
 - **Symplectic structure and repeated `+1` monodromy eigenvalue**:
-  `Papers.«arxiv-2112.02678».cr3bpSymplecticMatrix`,
-  `Papers.«arxiv-2112.02678».cr3bpSymplecticMatrixInv`,
-  `Papers.«arxiv-2112.02678».isUnit_cr3bpSymplecticMatrix`,
-  `Papers.«arxiv-2112.02678».cr3bpJacobian_hamiltonian_skew`,
-  `Papers.«arxiv-2112.02678».linearPropagator_symplectic`,
-  `Papers.«arxiv-2112.02678».monodromyOp_symplectic`,
-  `Papers.«arxiv-2112.02678».cr3bp_monodromyOp_symplectic`,
-  `Papers.«arxiv-2112.02678».symplectic_charpoly_eval_inv`,
-  `Papers.«arxiv-2112.02678».symplectic_one_lt_rootMultiplicity`,
-  `Papers.«arxiv-2112.02678».cr3bp_monodromyOp_rootMultiplicity_one_ge_two`.
-- **Concrete witness**: `Papers.«arxiv-2112.02678».cr3bp_collisionFree_witness`.
+  `Papers.arxiv_2112_02678.cr3bpSymplecticMatrix`,
+  `Papers.arxiv_2112_02678.cr3bpSymplecticMatrixInv`,
+  `Papers.arxiv_2112_02678.isUnit_cr3bpSymplecticMatrix`,
+  `Papers.arxiv_2112_02678.cr3bpJacobian_hamiltonian_skew`,
+  `Papers.arxiv_2112_02678.linearPropagator_symplectic`,
+  `Papers.arxiv_2112_02678.monodromyOp_symplectic`,
+  `Papers.arxiv_2112_02678.cr3bp_monodromyOp_symplectic`,
+  `Papers.arxiv_2112_02678.symplectic_charpoly_eval_inv`,
+  `Papers.arxiv_2112_02678.symplectic_one_lt_rootMultiplicity`,
+  `Papers.arxiv_2112_02678.cr3bp_monodromyOp_rootMultiplicity_one_ge_two`.
+- **Concrete witness**: `Papers.arxiv_2112_02678.cr3bp_collisionFree_witness`.
 
 ## Source correspondence
 
@@ -119,6 +119,24 @@ noncomputable def cr3bpPotentialDy (μ x y z : ℝ) : ℝ :=
 noncomputable def cr3bpPotentialDz (μ x y z : ℝ) : ℝ :=
   -(1 - μ) * z / cr3bpPrimaryDist₁ μ x y z ^ 3 -
     μ * z / cr3bpPrimaryDist₂ μ x y z ^ 3
+
+/-- Unfolded formula for `cr3bpPotentialDx`. -/
+theorem cr3bpPotentialDx_def (μ x y z : ℝ) :
+    cr3bpPotentialDx μ x y z =
+      x - (1 - μ) * (x + μ) / cr3bpPrimaryDist₁ μ x y z ^ 3 -
+        μ * (x - (1 - μ)) / cr3bpPrimaryDist₂ μ x y z ^ 3 := by rfl
+
+/-- Unfolded formula for `cr3bpPotentialDy`. -/
+theorem cr3bpPotentialDy_def (μ x y z : ℝ) :
+    cr3bpPotentialDy μ x y z =
+      y - (1 - μ) * y / cr3bpPrimaryDist₁ μ x y z ^ 3 -
+        μ * y / cr3bpPrimaryDist₂ μ x y z ^ 3 := by rfl
+
+/-- Unfolded formula for `cr3bpPotentialDz`. -/
+theorem cr3bpPotentialDz_def (μ x y z : ℝ) :
+    cr3bpPotentialDz μ x y z =
+      -(1 - μ) * z / cr3bpPrimaryDist₁ μ x y z ^ 3 -
+        μ * z / cr3bpPrimaryDist₂ μ x y z ^ 3 := by rfl
 
 /-- Rotating-frame CR3BP equations of motion
 `X' = (vx, vy, vz, 2 vy + ∂U/∂x, -2 vx + ∂U/∂y, ∂U/∂z)` on `Fin 6 → ℝ`. -/
@@ -259,6 +277,45 @@ noncomputable def cr3bpUxz (μ x y z : ℝ) : ℝ :=
 noncomputable def cr3bpUyz (μ x y z : ℝ) : ℝ :=
   3 * (1 - μ) * y * z / cr3bpPrimaryDist₁ μ x y z ^ 5 +
     3 * μ * y * z / cr3bpPrimaryDist₂ μ x y z ^ 5
+
+/-- Unfolded formula for `cr3bpUxx`. -/
+theorem cr3bpUxx_def (μ x y z : ℝ) :
+    cr3bpUxx μ x y z =
+      1 - (1 - μ) / cr3bpPrimaryDist₁ μ x y z ^ 3 - μ / cr3bpPrimaryDist₂ μ x y z ^ 3 +
+        3 * (1 - μ) * (x + μ) ^ 2 / cr3bpPrimaryDist₁ μ x y z ^ 5 +
+        3 * μ * (x - (1 - μ)) ^ 2 / cr3bpPrimaryDist₂ μ x y z ^ 5 := by rfl
+
+/-- Unfolded formula for `cr3bpUyy`. -/
+theorem cr3bpUyy_def (μ x y z : ℝ) :
+    cr3bpUyy μ x y z =
+      1 - (1 - μ) / cr3bpPrimaryDist₁ μ x y z ^ 3 - μ / cr3bpPrimaryDist₂ μ x y z ^ 3 +
+        3 * (1 - μ) * y ^ 2 / cr3bpPrimaryDist₁ μ x y z ^ 5 +
+        3 * μ * y ^ 2 / cr3bpPrimaryDist₂ μ x y z ^ 5 := by rfl
+
+/-- Unfolded formula for `cr3bpUzz`. -/
+theorem cr3bpUzz_def (μ x y z : ℝ) :
+    cr3bpUzz μ x y z =
+      -(1 - μ) / cr3bpPrimaryDist₁ μ x y z ^ 3 - μ / cr3bpPrimaryDist₂ μ x y z ^ 3 +
+        3 * (1 - μ) * z ^ 2 / cr3bpPrimaryDist₁ μ x y z ^ 5 +
+        3 * μ * z ^ 2 / cr3bpPrimaryDist₂ μ x y z ^ 5 := by rfl
+
+/-- Unfolded formula for `cr3bpUxy`. -/
+theorem cr3bpUxy_def (μ x y z : ℝ) :
+    cr3bpUxy μ x y z =
+      3 * (1 - μ) * (x + μ) * y / cr3bpPrimaryDist₁ μ x y z ^ 5 +
+        3 * μ * (x - (1 - μ)) * y / cr3bpPrimaryDist₂ μ x y z ^ 5 := by rfl
+
+/-- Unfolded formula for `cr3bpUxz`. -/
+theorem cr3bpUxz_def (μ x y z : ℝ) :
+    cr3bpUxz μ x y z =
+      3 * (1 - μ) * (x + μ) * z / cr3bpPrimaryDist₁ μ x y z ^ 5 +
+        3 * μ * (x - (1 - μ)) * z / cr3bpPrimaryDist₂ μ x y z ^ 5 := by rfl
+
+/-- Unfolded formula for `cr3bpUyz`. -/
+theorem cr3bpUyz_def (μ x y z : ℝ) :
+    cr3bpUyz μ x y z =
+      3 * (1 - μ) * y * z / cr3bpPrimaryDist₁ μ x y z ^ 5 +
+        3 * μ * y * z / cr3bpPrimaryDist₂ μ x y z ^ 5 := by rfl
 
 /-- The `6 × 6` CR3BP variational Jacobian matrix `DF(X) = [[0, I₃], [U_rr, Ω]]` where
 `Ω = [[0, 2, 0], [-2, 0, 0], [0, 0, 0]]`. -/

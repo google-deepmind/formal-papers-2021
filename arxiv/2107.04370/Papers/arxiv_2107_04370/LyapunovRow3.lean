@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xiaomeng Chen, Lingying Huang, Lidong He,
    Subhrakanti Dey, Ling Shi, "A Differential Private Method for Distributed Optimization in
-   Directed Networks via State Decomposition", arXiv:2107.04370 (v1),
+   Directed Networks via State Decomposition", arXiv:2107.04370 (v2),
    https://arxiv.org/abs/2107.04370. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 # Conditional Step Inequality for Lyapunov Row 2 (Lemma 9, `\label{mainl}`)
 
 Formalizes the third row-wise conditional expectation bound in Appendix A (`\label{ap1}`, `(40)`,
-`(42)`, `\label{c3}`) of Chen, Huang, He, Dey, and Shi (`arXiv:2107.04370v1`):
+`(42)`, `\label{c3}`) of Chen, Huang, He, Dey, and Shi (`arXiv:2107.04370v2`):
 
 * `Papers.«arxiv-2107.04370».sdLyap_row2_cond`: third inequality (`(40)`, `(42)`) bounding
   `𝔼[‖ỹ_{k+1} - v ȳ_{k+1}‖_{C'}² | ℱ_k]` over the two consecutive noise draws `(ξ_k, ξ_{k+1})`.

@@ -1,5 +1,7 @@
 # An Oppenheim Type Inequality for Positive Definite Block Matrices
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Yongtao Li and Yuejian Peng, *"An Oppenheim type inequality for positive definite block matrices"* (`arXiv:2109.02819`, staged LaTeX source dated May 15, 2020; published in *Linear and Multilinear Algebra* 70 (19) (2022), 4455–4466).
 
 ## Formalization Notes
@@ -25,7 +27,7 @@ Source checked: `main.tex` (`arXiv:2109.02819`, staged LaTeX source dated May 15
 - **Title**: An Oppenheim type inequality for positive definite block matrices
 - **Author(s)**: Yongtao Li, Yuejian Peng
 - **Copyright**: Copyright © 2021 Yongtao Li, Yuejian Peng (retained by the authors under CC BY 4.0)
-- **Source**: https://arxiv.org/abs/2109.02819 (`arXiv:2109.02819`, staged LaTeX source dated May 15, 2020); published in *Linear and Multilinear Algebra* 70 (19) (2022), 4455–4466, DOI [10.1080/03081087.2021.1882370](https://doi.org/10.1080/03081087.2021.1882370)
+- **Source**: https://arxiv.org/abs/2109.02819 (`arXiv:2109.02819v1`, staged LaTeX source dated May 15, 2020); published in *Linear and Multilinear Algebra* 70 (19) (2022), 4455–4466, DOI [10.1080/03081087.2021.1882370](https://doi.org/10.1080/03081087.2021.1882370)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ (full legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: The source work is offered as-is and as-available without warranties of any kind (see Section 5 of CC BY 4.0, https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: This Lean 4 formalization (`Papers/arxiv_2109_02819.lean`, `Papers/arxiv_2109_02819/*.lean`, and `README.md`) is an AI-generated adapted work translating the definitions, statements, and proofs of the source preprint into Lean 4, with explicit domain hypotheses (`2 ≤ m` in Theorems 1.2 and 1.3; see `## Formalization Notes`) and proofs over any `[RCLike 𝕜]` ($\mathbb{C}$ and $\mathbb{R}$). No endorsement by or affiliation with the original authors or copyright holders is implied.

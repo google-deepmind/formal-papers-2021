@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gennaro Auricchio, Luca Ferrarini, Stefano
    Gualandi, Greta Lanzarotto, Ludovico Pernazza, "A SAT Encoding to Compute Aperiodic Tiling
-   Rhythmic Canons", arXiv:2112.05249 (v2), https://arxiv.org/abs/2112.05249. Original paper
+   Rhythmic Canons", arXiv:2112.05249 (v1), https://arxiv.org/abs/2112.05249. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Tactic.Ring
 # Basic Theory of Tiling Rhythmic Canons, Periodicity, and Vuza Canons
 
 This module formalizes all mathematical propositions, remarks, examples, and figure verifications
-of Section 2 of Auricchio, Ferrarini, Gualandi, Lanzarotto, and Pernazza (`arXiv:2112.05249v2`):
+of Section 2 of Auricchio, Ferrarini, Gualandi, Lanzarotto, and Pernazza (`arXiv:2112.05249v1`):
 symmetry, cardinality laws, and translation invariance of tiling rhythmic canons, normalization
 so that `0 ∈ B`, voice-onset grid bijectivity, Example 1 and the exact `3 × 9` occupancy grids of
 Figures 1–2, periodicity reduction to maximal proper divisors `𝒟_n`, the characteristic polynomial

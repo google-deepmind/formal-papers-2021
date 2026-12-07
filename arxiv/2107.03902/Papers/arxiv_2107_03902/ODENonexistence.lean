@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Section 3: Nonexistence of Positive Solutions to the 1D Anisotropic ODE
 
 This module formalizes the 1D ODE analysis from Section 3 (lines 533–673) of Yating Niu,
-*Liouville type theorem of integral equation with anisotropic structure* (`arXiv:2107.03902v1`),
+*Liouville type theorem of integral equation with anisotropic structure* (`arXiv:2107.03902v2`),
 under standard Lean axioms:
 
 - **Lemma 3.3** (`\label{lem9}`, `lemma_3_3_monotone_quantity`): monotonicity of
@@ -174,7 +174,7 @@ theorem antitoneOn_odeMonotoneQuantity {n : ℕ} {b : ℝ} (hn : 3 ≤ n) (hb : 
 Let $u \in C^2$ be a positive solution of problem (3.7) (`\eqref{pr1}`). Then for every $t > 0$,
 $$t u'(t) + (b - 1) u(t) \ge 0.$$
 
-*Source correspondence*: Lemma 3.3 (`\label{lem9}`), lines 546–572 of `arXiv:2107.03902v1`. -/
+*Source correspondence*: Lemma 3.3 (`\label{lem9}`), lines 546–572 of `arXiv:2107.03902v2`. -/
 theorem lemma_3_3_monotone_quantity {n : ℕ} {b : ℝ} (hn : 3 ≤ n) (hb : 1 < b)
     {f u : ℝ → ℝ} (hf : IsAdmissibleNonlinearity n b f)
     (hu : IsAnisotropicODESolution b f u) {t : ℝ} (ht : 0 < t) :
@@ -341,7 +341,7 @@ theorem hasDerivAt_weightedOdeFlux {b : ℝ} {f u : ℝ → ℝ}
 if $u$ is a positive $C^2$ solution of problem (3.7) (`\eqref{pr1}`), then $f(0) = 0$.
 
 *Source correspondence*: Proof of Lemma 3.4 (`\label{lem10}`), lines 585–598 of
-`arXiv:2107.03902v1`. -/
+`arXiv:2107.03902v2`. -/
 theorem ode_nonlinearity_zero_at_zero {n : ℕ} {b : ℝ} (hn : 3 ≤ n) (hb : 1 < b)
     {f u : ℝ → ℝ} (hf : IsAdmissibleNonlinearity n b f)
     (hu : IsAnisotropicODESolution b f u) : f 0 = 0 := by
@@ -484,7 +484,7 @@ for every $t \ge 0$, $u'(t) \le 0$ and $u(t) \le u(0)$ (and $u$ is non-increasin
 $[0,+\infty)$).
 
 *Source correspondence*: Proof of Lemma 3.4 (`\label{lem10}`), lines 601–607 of
-`arXiv:2107.03902v1`. -/
+`arXiv:2107.03902v2`. -/
 theorem deriv_nonpos_of_isAnisotropicODESolution {n : ℕ} {b : ℝ} (hn : 3 ≤ n) (hb : 1 < b)
     {f u : ℝ → ℝ} (hf : IsAdmissibleNonlinearity n b f)
     (hu : IsAnisotropicODESolution b f u) :
@@ -541,7 +541,7 @@ Let $u \in C^2$ be a positive solution of problem (3.7) (`\eqref{pr1}`) with $f 
 $[0,+\infty)$. Then there exists a constant $C > 0$ such that for all $t > 0$,
 $$u(t) \le C t^{-\frac{n+b-2}{2}} \quad \text{and} \quad |u'(t)| \le C t^{-\frac{n+b}{2}}.$$
 
-*Source correspondence*: Lemma 3.4 (`\label{lem10}`), lines 575–625 of `arXiv:2107.03902v1`. -/
+*Source correspondence*: Lemma 3.4 (`\label{lem10}`), lines 575–625 of `arXiv:2107.03902v2`. -/
 theorem lemma_3_4_apriori_decay {n : ℕ} {b : ℝ} (hn : 3 ≤ n) (hb : 1 < b)
     {f u : ℝ → ℝ} (hf : IsAdmissibleNonlinearity n b f) (hf_ne : ∃ t₀ ≥ 0, f t₀ ≠ 0)
     (hu : IsAnisotropicODESolution b f u) :
@@ -874,7 +874,7 @@ theorem nonlinearityPrimitive_bounds {n : ℕ} {b : ℝ} (hn : 3 ≤ n) (hb : 1 
 multiplying problem (3.7) (`\eqref{pr1}`) by $u$ and integrating by parts on $(0, t)$ yields
 $$t^b u(t) u'(t) - \int_0^t s^b (u'(s))^2 \, ds + \int_0^t s^b f(u(s)) u(s) \, ds = 0.$$
 
-*Source correspondence*: Equation (3.13) (`\eqref{l9}`), lines 629–632 of `arXiv:2107.03902v1`. -/
+*Source correspondence*: Equation (3.13) (`\eqref{l9}`), lines 629–632 of `arXiv:2107.03902v2`. -/
 theorem pohozaev_identity_3_13 {n : ℕ} {b : ℝ} (hb : 1 < b)
     {f u : ℝ → ℝ} (hf : IsAdmissibleNonlinearity n b f)
     (hu : IsAnisotropicODESolution b f u) {t : ℝ} (ht : 0 ≤ t) :
@@ -929,7 +929,7 @@ multiplying problem (3.7) (`\eqref{pr1}`) by $t u'(t)$ and integrating by parts 
 $$\frac{1}{2} t^{b+1} (u'(t))^2 + \frac{b-1}{2} \int_0^t s^b (u'(s))^2 \, ds
   + t^{b+1} F(u(t)) - (b+1) \int_0^t s^b F(u(s)) \, ds = 0.$$
 
-*Source correspondence*: Equation (3.14) (`\eqref{l10}`), lines 633–636 of `arXiv:2107.03902v1`. -/
+*Source correspondence*: Equation (3.14) (`\eqref{l10}`), lines 633–636 of `arXiv:2107.03902v2`. -/
 theorem pohozaev_identity_3_14 {n : ℕ} {b : ℝ} (hb : 1 < b)
     {f u : ℝ → ℝ} (hf : IsAdmissibleNonlinearity n b f)
     (hu : IsAnisotropicODESolution b f u) {t : ℝ} (ht : 0 ≤ t) :
@@ -1127,7 +1127,7 @@ $f \not\equiv 0$ on $[0,+\infty)$. Then the 1D anisotropic ODE problem (3.7) (`\
 has no positive solutions of class $C^2$.
 
 *Source correspondence*: Proposition 3.1 (`\label{pro1}`), lines 533–544 and 627–673 of
-`arXiv:2107.03902v1`. -/
+`arXiv:2107.03902v2`. -/
 theorem proposition_3_1_no_positive_ode_solution {n : ℕ} {b : ℝ} (hn : 3 ≤ n) (hb : 1 < b)
     {f : ℝ → ℝ} (hf : IsAdmissibleNonlinearity n b f) (hf_ne : ∃ t₀ ≥ 0, f t₀ ≠ 0) :
     ¬ ∃ u : ℝ → ℝ, IsAnisotropicODESolution b f u := by

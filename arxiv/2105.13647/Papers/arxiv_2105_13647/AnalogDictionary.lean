@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sung Hyuck Hong, Jaeyong Park, Sung-Jin
    Kim, Junil Choi, "Hybrid Beamforming for Intelligent Reflecting Surface Aided Millimeter Wave
-   MIMO Systems", arXiv:2105.13647 (v1), https://arxiv.org/abs/2105.13647, DOI:
+   MIMO Systems", arXiv:2105.13647 (v5), https://arxiv.org/abs/2105.13647, DOI:
    https://doi.org/10.1109/TWC.2022.3157880. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -19,7 +19,7 @@ This module formalizes the candidate UPA steering dictionaries `A_t = [A_t^TR, A
 `A_r = [A_r^TR, A_r^IR]`, column selection (`selectCols`), exact constant-modulus constraints,
 uniform asymptotic semi-unitarity, and general top-`k` score selection (`IsTopScoreSelection`,
 `topScoreSelection`, `subset_range_of_isTopScoreSelection`) from Section III.C (Eqs. (31)–(32))
-and Section IV.C (Eqs. (44)–(47)) of `arXiv:2105.13647v1`.
+and Section IV.C (Eqs. (44)–(47)) of `arXiv:2105.13647v5`.
 
 ## Main declarations
 

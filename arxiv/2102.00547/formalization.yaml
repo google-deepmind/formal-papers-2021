@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2102.00547"
     source_category: "arxiv"
     arxiv: "2102.00547"
+    arxiv_version: "v1"
     submitted_date: "2021-01-31"
     venue: "International Journal of Mathematical Archive, Vol. 11, no. 2, pp. 13-21, 2020"
 

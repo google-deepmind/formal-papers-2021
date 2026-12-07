@@ -16,20 +16,20 @@ public import Mathlib.Algebra.Polynomial.RingDivision
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
 /-!
-# Semidirect Product Decomposition of `Aut_{[,]}(L)` in Type (I) (Corollary 1.10 & Theorem A)
+# Semidirect Product Decomposition of `Aut_{[,]}(L)` in Type (I) (Corollary 2.10 & Theorem 2.11)
 
-This module formalizes Corollary 1.10 and Theorem A of Kurdachenko, Pypka, and Subbotin
-(`arXiv:2108.06794`):
+This module formalizes Corollary 2.10 and Theorem 2.11 (Theorem A) of Kurdachenko, Pypka, and
+Subbotin (`arXiv:2108.06794`):
 1. `typeIDiagSubgroup`, `typeIDiagEquivUnits`, `typeIUnipotentMatrixSubgroup`,
-   `typeIUnitShiftEquivUnipotentMatrix`, and `typeISemidirectComplement` (`C1.10`):
+   `typeIUnitShiftEquivUnipotentMatrix`, and `typeISemidirectComplement` (Corollary 2.10):
    `Aut_{[,]}(L)` decomposes as an internal semidirect product `U ⋊ D` of the unit-shift normal
    subgroup `U ≃* UC(n)` and the diagonal subgroup `D ≃* Fˣ`.
-2. `TruncatedPolyRing`, `oneUnitSubgroup`, `typeIUnitShiftEquivOneUnit`, and `theorem_A` (`TA`):
-   `U` is isomorphic to the subgroup `I(F[X] ⧸ (X ^ n))` of units with constant term `1`, so
-   `Aut_{[,]}(L) ≃* I(F[X] ⧸ (X ^ n)) ⋊ Fˣ`.
+2. `TruncatedPolyRing`, `oneUnitSubgroup`, `typeIUnitShiftEquivOneUnit`, and `theorem_A`
+   (Theorem 2.11 / Theorem A): `U` is isomorphic to the subgroup `I(F[X] ⧸ (X ^ n))` of units with
+   constant term `1`, so `Aut_{[,]}(L) ≃* I(F[X] ⧸ (X ^ n)) ⋊ Fˣ`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2108_06794
 
@@ -38,7 +38,7 @@ open LeftLeibnizAlgebra LeftLeibnizIdeal Polynomial
 universe u v
 
 /-- The unipotent lower-triangular Toeplitz matrix subgroup `UC(n) ≤ GL_n(F)` consisting of
-matrices `typeIMatrix n γ` with `γ 0 = 1` (Corollary 1.10). -/
+matrices `typeIMatrix n γ` with `γ 0 = 1` (Corollary 2.10). -/
 def typeIUnipotentMatrixSubgroup (F : Type u) [Field F] (n : ℕ) :
     Subgroup (Matrix.GeneralLinearGroup (Fin n) F) where
   carrier := {g : Matrix.GeneralLinearGroup (Fin n) F |
@@ -94,7 +94,7 @@ def typeIUnipotentMatrixSubgroup (F : Type u) [Field F] (n : ℕ) :
       subst hn0
       exact ⟨fun i ↦ Fin.elim0 i, fun h0 ↦ absurd h0 (by omega), Subsingleton.elim _ _⟩
 
-/-- Truncated polynomial algebra `F[X] ⧸ (X ^ n)` (Section 1, line 421). -/
+/-- Truncated polynomial algebra `F[X] ⧸ (X ^ n)` (Section 2, line 421). -/
 abbrev TruncatedPolyRing (F : Type u) [Field F] (n : ℕ) : Type u :=
   Polynomial F ⧸ Ideal.span {(Polynomial.X : Polynomial F) ^ n}
 
@@ -107,7 +107,7 @@ lemma truncPoly_eval_zero_mem (F : Type u) [Field F] {n : ℕ} (hn : 1 ≤ n) :
     zero_mul]
 
 /-- The normal subgroup `I(F[X] ⧸ (X ^ n))` of units with constant term `1` in
-`F[X] ⧸ (X ^ n)` (Section 1, line 426). -/
+`F[X] ⧸ (X ^ n)` (Section 2, line 426). -/
 noncomputable def oneUnitSubgroup (F : Type u) [Field F] (n : ℕ) (hn : 1 ≤ n) :
     Subgroup (TruncatedPolyRing F n)ˣ :=
   (Units.map (Ideal.Quotient.lift (Ideal.span {(Polynomial.X : Polynomial F) ^ n})
@@ -119,8 +119,8 @@ variable {F : Type u} {L : Type v} [Field F] [LeftLeibnizRing L] [LeftLeibnizAlg
 variable {n : ℕ} {b : Module.Basis (Fin n) F L} {α : Fin n → F}
 
 /-- The diagonal subgroup `D = {f ∈ Aut_{[,]}(L) | ∃ γ : Fˣ, f (b 0) = γ • b 0}` of a cyclic
-Leibniz algebra of type (I) (Corollary 1.10). -/
-def typeIDiagSubgroup (h : IsCyclicLeibnizBasis b α) (_hI : IsTypeI h) :
+Leibniz algebra of type (I) (Corollary 2.10). -/
+@[expose] def typeIDiagSubgroup (h : IsCyclicLeibnizBasis b α) (_hI : IsTypeI h) :
     Subgroup (LeibnizEquiv F L L) where
   carrier := {f : LeibnizEquiv F L L | ∃ γ : Fˣ, f (b ⟨0, h.hn⟩) = (γ : F) • b ⟨0, h.hn⟩}
   one_mem' := ⟨1, by simp⟩
@@ -202,8 +202,8 @@ lemma typeIDiag_inv_basis0 (h : IsCyclicLeibnizBasis b α) (hI : IsTypeI h) (γ 
     simp [M, hr]
   · intro hmem; exact absurd (Finset.mem_univ _) hmem
 
-/-- Group isomorphism `D ≃* Fˣ` (Corollary 1.10). -/
-noncomputable def typeIDiagEquivUnits (h : IsCyclicLeibnizBasis b α) (hI : IsTypeI h) :
+/-- Group isomorphism `D ≃* Fˣ` (Corollary 2.10). -/
+@[expose] noncomputable def typeIDiagEquivUnits (h : IsCyclicLeibnizBasis b α) (hI : IsTypeI h) :
     typeIDiagSubgroup h hI ≃* Fˣ where
   toFun f := leadCoeffHom h f.1
   invFun γ := ⟨typeIDiagInvAux h hI γ, ⟨γ, typeIDiag_inv_basis0 h hI γ⟩⟩
@@ -227,7 +227,7 @@ noncomputable def typeIDiagEquivUnits (h : IsCyclicLeibnizBasis b α) (hI : IsTy
       Module.Basis.repr_self, Finsupp.single_eq_same, smul_eq_mul, mul_one]
   map_mul' f g := map_mul (leadCoeffHom h) f.1 g.1
 
-/-- Group isomorphism `U ≃* UC(n)` in type (I) (Corollary 1.10). -/
+/-- Group isomorphism `U ≃* UC(n)` in type (I) (Corollary 2.10). -/
 noncomputable def typeIUnitShiftEquivUnipotentMatrix (h : IsCyclicLeibnizBasis b α)
     (hI : IsTypeI h) :
     unitShiftSubgroup h ≃* typeIUnipotentMatrixSubgroup F n where
@@ -281,7 +281,7 @@ noncomputable def typeIUnitShiftEquivUnipotentMatrix (h : IsCyclicLeibnizBasis b
       (map_mul (typeIAutMulEquiv h hI) u₁.1 u₂.1)) i) j
 
 /-- In a cyclic Leibniz algebra of type (I), `unitShiftSubgroup h` and `typeIDiagSubgroup h hI` are
-complementary subgroups (`U ∩ D = 1` and `U * D = Aut_{[,]}(L)`) (Corollary 1.10). -/
+complementary subgroups (`U ∩ D = 1` and `U * D = Aut_{[,]}(L)`) (Corollary 2.10). -/
 theorem typeISemidirectComplement (h : IsCyclicLeibnizBasis b α) (hI : IsTypeI h) :
     (unitShiftSubgroup h).IsComplement' (typeIDiagSubgroup h hI) := by
   refine Subgroup.isComplement'_of_disjoint_and_mul_eq_univ ?_ ?_
@@ -320,8 +320,48 @@ def truncMulCoeff {n : ℕ} (γ lam : Fin n → F) (k : Fin n) : F :=
     γ ⟨r.1, lt_of_lt_of_le (Finset.mem_range.mp r.2) (Nat.succ_le_of_lt k.2)⟩ *
       lam ⟨(k : ℕ) - r.1, lt_of_le_of_lt (Nat.sub_le _ _) k.2⟩
 
+private lemma truncMulCoeff_eq_typeIMatrix_mul {n : ℕ} (hn : 1 ≤ n)
+    (γ₁ γ₂ : Fin n → F) (h1 : γ₁ ⟨0, hn⟩ = 1) :
+    truncMulCoeff γ₁ γ₂ = fun k ↦ (typeIMatrix n γ₁ * typeIMatrix n γ₂) k ⟨0, hn⟩ := by
+  ext k
+  dsimp [truncMulCoeff]
+  rw [typeIMatrix_mul hn, typeIMatrix_zero_col hn]
+  refine Finset.sum_bij_ne_zero
+    (fun r _ _ ↦ (⟨(k : ℕ) - r.1, by have := k.2; omega⟩ : Fin n))
+    ?_ ?_ ?_ ?_
+  · intro r _ _; exact Finset.mem_univ _
+  · intro r₁ _ _ r₂ _ _ hv
+    have h1' := Finset.mem_range.mp r₁.2
+    have h2' := Finset.mem_range.mp r₂.2
+    have heq := congrArg Fin.val hv
+    simp only at heq
+    exact Subtype.ext (by omega)
+  · intro r _ hr
+    have hrk : (r : ℕ) ≤ (k : ℕ) := by
+      by_contra hlt
+      have : typeIMatrix n γ₁ k r = 0 := typeIMatrix_apply_of_lt _ (by omega)
+      exact hr (by simp [this])
+    have hrm : (k : ℕ) - (r : ℕ) ∈ Finset.range ((k : ℕ) + 1) :=
+      Finset.mem_range.mpr (by omega)
+    have hfin : (⟨(k : ℕ) - ((k : ℕ) - (r : ℕ)), by have := k.2; omega⟩ : Fin n) = r :=
+      Fin.ext (by simp only; omega)
+    refine ⟨⟨(k : ℕ) - (r : ℕ), hrm⟩, Finset.mem_univ _, ?_, hfin⟩
+    intro hz
+    apply hr
+    rw [typeIMatrix_apply_of_le _ hrk]
+    simp only [Nat.lt_of_succ_le hn, ↓reduceDIte, h1, one_pow, one_mul]
+    rw [hfin] at hz
+    exact hz
+  · intro r _ _
+    have hr := Finset.mem_range.mp r.2
+    have hrk : (k : ℕ) - r.1 ≤ (k : ℕ) := by omega
+    have hsub : (⟨(k : ℕ) - ((k : ℕ) - r.1), by have := k.2; omega⟩ : Fin n) =
+        ⟨r.1, by have := k.2; omega⟩ := Fin.ext (by simp only; omega)
+    rw [typeIMatrix_apply_of_le _ hrk]
+    simp only [Nat.lt_of_succ_le hn, ↓reduceDIte, h1, one_pow, one_mul, hsub]
+
 /-- Group isomorphism `UC(n) ≃* I(F[X] ⧸ (X ^ n))` identifying unipotent lower-triangular
-Toeplitz matrices with units of constant term `1` in `F[X] ⧸ (X ^ n)` (Theorem A). -/
+Toeplitz matrices with units of constant term `1` in `F[X] ⧸ (X ^ n)` (Theorem 2.11 / Theorem A). -/
 noncomputable def typeIUnitShiftEquivOneUnit (h : IsCyclicLeibnizBasis b α) (hI : IsTypeI h) :
     unitShiftSubgroup h ≃* oneUnitSubgroup F n h.hn := by
   have hn0 : 0 < n := by have := h.hn; omega
@@ -369,164 +409,49 @@ noncomputable def typeIUnitShiftEquivOneUnit (h : IsCyclicLeibnizBasis b α) (hI
     refine Finset.sum_congr rfl fun r _ ↦ ?_
     dsimp only
     rw [htoPoly_coeff _ ⟨r.1, _⟩, htoPoly_coeff _ ⟨(k : ℕ) - r.1, _⟩]
+  have hval_inv_one : ∀ g : typeIUnipotentMatrixSubgroup F n,
+      mkQ (toPoly fun i ↦ (g.1 : Matrix (Fin n) (Fin n) F) i ⟨0, h.hn⟩) *
+        mkQ (toPoly fun i ↦ (g.1⁻¹ : Matrix.GeneralLinearGroup (Fin n) F).1 i ⟨0, h.hn⟩) =
+        1 := by
+    intro g
+    let γ : Fin n → F := fun i ↦ (g.1 : Matrix (Fin n) (Fin n) F) i ⟨0, h.hn⟩
+    let γinv : Fin n → F :=
+      fun i ↦ (g.1⁻¹ : Matrix.GeneralLinearGroup (Fin n) F).1 i ⟨0, h.hn⟩
+    rw [← map_mul, hmul_poly]
+    rcases g.2 with ⟨γ₀, hγ₀1, hg⟩
+    rcases (typeIUnipotentMatrixSubgroup F n).inv_mem g.2 with ⟨γ₁, _, hginv⟩
+    have hγ_eq : γ = γ₀ := funext fun i ↦ by dsimp [γ]; rw [hg, typeIMatrix_zero_col h.hn]
+    have hγinv_eq : γinv = γ₁ := funext fun i ↦ by
+      dsimp [γinv]; rw [hginv, typeIMatrix_zero_col h.hn]
+    have h1 : toPoly (truncMulCoeff γ γinv) = 1 := by
+      ext d
+      by_cases hd : d < n
+      · have hk : (⟨d, hd⟩ : Fin n).1 = d := rfl
+        rw [← hk, htoPoly_coeff _ ⟨d, hd⟩, Polynomial.coeff_one,
+          truncMulCoeff_eq_typeIMatrix_mul h.hn γ γinv (by rw [hγ_eq]; exact hγ₀1 hn0)]
+        have hmul_val : (g.1 : Matrix (Fin n) (Fin n) F) *
+            (g.1⁻¹ : Matrix.GeneralLinearGroup (Fin n) F).1 = 1 := Units.mul_inv g.1
+        have hmat := congrFun (congrFun hmul_val ⟨d, hd⟩) ⟨0, h.hn⟩
+        rw [← hγ_eq] at hg
+        rw [← hγinv_eq] at hginv
+        rw [← hg, ← hginv]
+        dsimp only
+        rw [hmat, Matrix.one_apply]
+        by_cases hd0 : d = 0
+        · subst hd0; simp
+        · have hne : (⟨d, hd⟩ : Fin n) ≠ ⟨0, h.hn⟩ := Fin.ne_of_val_ne hd0
+          simp [hd0, hne]
+      · rw [Polynomial.coeff_eq_zero_of_natDegree_lt
+            (lt_of_lt_of_le (htoPoly_deg _) (by omega)),
+          Polynomial.coeff_one, ite_eq_right (by omega)]
+    rw [h1, map_one]
   let toQuot : typeIUnipotentMatrixSubgroup F n →* oneUnitSubgroup F n h.hn :=
     { toFun := fun g ↦
         ⟨{ val := mkQ (toPoly fun i ↦ (g.1 : Matrix (Fin n) (Fin n) F) i ⟨0, h.hn⟩)
            inv := mkQ (toPoly fun i ↦
              (g.1⁻¹ : Matrix.GeneralLinearGroup (Fin n) F).1 i ⟨0, h.hn⟩)
-           val_inv := by
-             let γ : Fin n → F := fun i ↦ (g.1 : Matrix (Fin n) (Fin n) F) i ⟨0, h.hn⟩
-             let γinv : Fin n → F :=
-               fun i ↦ (g.1⁻¹ : Matrix.GeneralLinearGroup (Fin n) F).1 i ⟨0, h.hn⟩
-             change mkQ (toPoly γ) * mkQ (toPoly γinv) = 1
-             rw [← map_mul, hmul_poly]
-             have h1 : toPoly (truncMulCoeff γ γinv) = 1 := by
-               ext d
-               by_cases hd : d < n
-               · have hk : (⟨d, hd⟩ : Fin n).1 = d := rfl
-                 rw [← hk, htoPoly_coeff _ ⟨d, hd⟩, Polynomial.coeff_one]
-                 dsimp [truncMulCoeff]
-                 have hmul_val : (g.1 : Matrix (Fin n) (Fin n) F) *
-                     (g.1⁻¹ : Matrix.GeneralLinearGroup (Fin n) F).1 = 1 := Units.mul_inv g.1
-                 have hmat := congrFun (congrFun hmul_val ⟨d, hd⟩) ⟨0, h.hn⟩
-                 obtain ⟨γ₀, hγ₀1, hg⟩ := g.2
-                 obtain ⟨γ₁, _, hginv⟩ := (typeIUnipotentMatrixSubgroup F n).inv_mem g.2
-                 have hginv_val : (g.1⁻¹ : Matrix.GeneralLinearGroup (Fin n) F).1 =
-                     typeIMatrix n γ₁ := hginv
-                 have hγ_eq : γ = γ₀ := funext fun i ↦ by
-                   dsimp [γ]; rw [hg, typeIMatrix_zero_col h.hn]
-                 have hγinv_eq : γinv = γ₁ := funext fun i ↦ by
-                   dsimp [γinv]; rw [hginv_val, typeIMatrix_zero_col h.hn]
-                 have hγ1 : γ ⟨0, h.hn⟩ = 1 := by rw [hγ_eq]; exact hγ₀1 hn0
-                 rw [hg, hginv_val, typeIMatrix_mul h.hn, typeIMatrix_zero_col h.hn,
-                   Matrix.one_apply] at hmat
-                 rw [hγ_eq, hγinv_eq]
-                 have hsum_eq : (∑ r ∈ (Finset.range (d + 1)).attach,
-                     γ₀ ⟨r.1, lt_of_lt_of_le (Finset.mem_range.mp r.2) (Nat.succ_le_of_lt hd)⟩ *
-                       γ₁ ⟨d - r.1, lt_of_le_of_lt (Nat.sub_le _ _) hd⟩) =
-                     ∑ r : Fin n, typeIMatrix n γ₀ ⟨d, hd⟩ r * γ₁ r := by
-                   refine Finset.sum_bij_ne_zero
-                     (fun r _ _ ↦ (⟨d - r.1, by omega⟩ : Fin n))
-                     ?_ ?_ ?_ ?_
-                   · intro r _ _; exact Finset.mem_univ _
-                   · intro r₁ _ _ r₂ _ _ hv
-                     have h1 := Finset.mem_range.mp r₁.2
-                     have h2 := Finset.mem_range.mp r₂.2
-                     have heq := congrArg Fin.val hv
-                     simp only at heq
-                     exact Subtype.ext (by omega)
-                   · intro r _ hr
-                     have hrd : (r : ℕ) ≤ d := by
-                       by_contra hlt
-                       have : typeIMatrix n γ₀ ⟨d, hd⟩ r = 0 :=
-                         typeIMatrix_apply_of_lt _ (by dsimp; omega)
-                       exact hr (by simp [this])
-                     have hrm : d - (r : ℕ) ∈ Finset.range (d + 1) :=
-                       Finset.mem_range.mpr (by omega)
-                     have hfin : (⟨d - (d - (r : ℕ)), by omega⟩ : Fin n) = r :=
-                       Fin.ext (by simp only; omega)
-                     refine ⟨⟨d - (r : ℕ), hrm⟩, Finset.mem_univ _, ?_, hfin⟩
-                     intro hz
-                     apply hr
-                     have h0 : γ₀ ⟨0, h.hn⟩ = 1 := by rw [← hγ_eq]; exact hγ1
-                     rw [typeIMatrix_apply_of_le _ (by dsimp; exact hrd)]
-                     simp only [hn0, ↓reduceDIte, h0, one_pow, one_mul]
-                     rw [hfin] at hz
-                     exact hz
-                   · intro r _ _
-                     have hr := Finset.mem_range.mp r.2
-                     have hrd : d - r.1 ≤ d := by omega
-                     have h0 : γ₀ ⟨0, h.hn⟩ = 1 := by rw [← hγ_eq]; exact hγ1
-                     have hsub : (⟨d - (d - r.1), by omega⟩ : Fin n) = ⟨r.1, by omega⟩ :=
-                       Fin.ext (by simp only; omega)
-                     rw [typeIMatrix_apply_of_le _ (by dsimp; exact hrd)]
-                     simp only [hn0, ↓reduceDIte, h0, one_pow, one_mul, hsub]
-                 rw [hsum_eq, hmat]
-                 by_cases hd0 : d = 0
-                 · subst hd0; simp
-                 · have hne : (⟨d, hd⟩ : Fin n) ≠ ⟨0, h.hn⟩ := Fin.ne_of_val_ne hd0
-                   simp [hd0, hne]
-               · rw [Polynomial.coeff_eq_zero_of_natDegree_lt
-                     (lt_of_lt_of_le (htoPoly_deg _) (by omega)),
-                   Polynomial.coeff_one, ite_eq_right (by omega)]
-             rw [h1, map_one]
-           inv_val := by
-             rw [mul_comm]
-             let γ : Fin n → F := fun i ↦ (g.1 : Matrix (Fin n) (Fin n) F) i ⟨0, h.hn⟩
-             let γinv : Fin n → F :=
-               fun i ↦ (g.1⁻¹ : Matrix.GeneralLinearGroup (Fin n) F).1 i ⟨0, h.hn⟩
-             change mkQ (toPoly γ) * mkQ (toPoly γinv) = 1
-             rw [← map_mul, hmul_poly]
-             have h1 : toPoly (truncMulCoeff γ γinv) = 1 := by
-               ext d
-               by_cases hd : d < n
-               · have hk : (⟨d, hd⟩ : Fin n).1 = d := rfl
-                 rw [← hk, htoPoly_coeff _ ⟨d, hd⟩, Polynomial.coeff_one]
-                 dsimp [truncMulCoeff]
-                 have hmul_val : (g.1 : Matrix (Fin n) (Fin n) F) *
-                     (g.1⁻¹ : Matrix.GeneralLinearGroup (Fin n) F).1 = 1 := Units.mul_inv g.1
-                 have hmat := congrFun (congrFun hmul_val ⟨d, hd⟩) ⟨0, h.hn⟩
-                 obtain ⟨γ₀, hγ₀1, hg⟩ := g.2
-                 obtain ⟨γ₁, _, hginv⟩ := (typeIUnipotentMatrixSubgroup F n).inv_mem g.2
-                 have hginv_val : (g.1⁻¹ : Matrix.GeneralLinearGroup (Fin n) F).1 =
-                     typeIMatrix n γ₁ := hginv
-                 have hγ_eq : γ = γ₀ := funext fun i ↦ by
-                   dsimp [γ]; rw [hg, typeIMatrix_zero_col h.hn]
-                 have hγinv_eq : γinv = γ₁ := funext fun i ↦ by
-                   dsimp [γinv]; rw [hginv_val, typeIMatrix_zero_col h.hn]
-                 have hγ1 : γ ⟨0, h.hn⟩ = 1 := by rw [hγ_eq]; exact hγ₀1 hn0
-                 rw [hg, hginv_val, typeIMatrix_mul h.hn, typeIMatrix_zero_col h.hn,
-                   Matrix.one_apply] at hmat
-                 rw [hγ_eq, hγinv_eq]
-                 have hsum_eq : (∑ r ∈ (Finset.range (d + 1)).attach,
-                     γ₀ ⟨r.1, lt_of_lt_of_le (Finset.mem_range.mp r.2) (Nat.succ_le_of_lt hd)⟩ *
-                       γ₁ ⟨d - r.1, lt_of_le_of_lt (Nat.sub_le _ _) hd⟩) =
-                     ∑ r : Fin n, typeIMatrix n γ₀ ⟨d, hd⟩ r * γ₁ r := by
-                   refine Finset.sum_bij_ne_zero
-                     (fun r _ _ ↦ (⟨d - r.1, by omega⟩ : Fin n))
-                     ?_ ?_ ?_ ?_
-                   · intro r _ _; exact Finset.mem_univ _
-                   · intro r₁ _ _ r₂ _ _ hv
-                     have h1 := Finset.mem_range.mp r₁.2
-                     have h2 := Finset.mem_range.mp r₂.2
-                     have heq := congrArg Fin.val hv
-                     simp only at heq
-                     exact Subtype.ext (by omega)
-                   · intro r _ hr
-                     have hrd : (r : ℕ) ≤ d := by
-                       by_contra hlt
-                       have : typeIMatrix n γ₀ ⟨d, hd⟩ r = 0 :=
-                         typeIMatrix_apply_of_lt _ (by dsimp; omega)
-                       exact hr (by simp [this])
-                     have hrm : d - (r : ℕ) ∈ Finset.range (d + 1) :=
-                       Finset.mem_range.mpr (by omega)
-                     have hfin : (⟨d - (d - (r : ℕ)), by omega⟩ : Fin n) = r :=
-                       Fin.ext (by simp only; omega)
-                     refine ⟨⟨d - (r : ℕ), hrm⟩, Finset.mem_univ _, ?_, hfin⟩
-                     intro hz
-                     apply hr
-                     have h0 : γ₀ ⟨0, h.hn⟩ = 1 := by rw [← hγ_eq]; exact hγ1
-                     rw [typeIMatrix_apply_of_le _ (by dsimp; exact hrd)]
-                     simp only [hn0, ↓reduceDIte, h0, one_pow, one_mul]
-                     rw [hfin] at hz
-                     exact hz
-                   · intro r _ _
-                     have hr := Finset.mem_range.mp r.2
-                     have hrd : d - r.1 ≤ d := by omega
-                     have h0 : γ₀ ⟨0, h.hn⟩ = 1 := by rw [← hγ_eq]; exact hγ1
-                     have hsub : (⟨d - (d - r.1), by omega⟩ : Fin n) = ⟨r.1, by omega⟩ :=
-                       Fin.ext (by simp only; omega)
-                     rw [typeIMatrix_apply_of_le _ (by dsimp; exact hrd)]
-                     simp only [hn0, ↓reduceDIte, h0, one_pow, one_mul, hsub]
-                 rw [hsum_eq, hmat]
-                 by_cases hd0 : d = 0
-                 · subst hd0; simp
-                 · have hne : (⟨d, hd⟩ : Fin n) ≠ ⟨0, h.hn⟩ := Fin.ne_of_val_ne hd0
-                   simp [hd0, hne]
-               · rw [Polynomial.coeff_eq_zero_of_natDegree_lt
-                     (lt_of_lt_of_le (htoPoly_deg _) (by omega)),
-                   Polynomial.coeff_one, ite_eq_right (by omega)]
-             rw [h1, map_one] },
+           val_inv := hval_inv_one g
+           inv_val := by rw [mul_comm]; exact hval_inv_one g },
          by
            dsimp only [oneUnitSubgroup]
            rw [MonoidHom.mem_ker, Units.ext_iff, Units.coe_map, Units.val_one]
@@ -534,7 +459,7 @@ noncomputable def typeIUnitShiftEquivOneUnit (h : IsCyclicLeibnizBasis b α) (hI
              (truncPoly_eval_zero_mem F h.hn) (mkQ (toPoly _)) = 1
            rw [Ideal.Quotient.lift_mk, Polynomial.coe_evalRingHom,
              ← Polynomial.coeff_zero_eq_eval_zero, htoPoly_coeff _ ⟨0, h.hn⟩]
-           obtain ⟨γ₀, h1, hg⟩ := g.2
+           rcases g.2 with ⟨γ₀, h1, hg⟩
            rw [hg, typeIMatrix_zero_col h.hn, h1 hn0]⟩
       map_one' := by
         apply Subtype.ext
@@ -549,51 +474,17 @@ noncomputable def typeIUnitShiftEquivOneUnit (h : IsCyclicLeibnizBasis b α) (hI
       map_mul' := fun g₁ g₂ ↦ by
         apply Subtype.ext
         apply Units.ext
-        obtain ⟨γ₁, h1, hg₁⟩ := g₁.2
-        obtain ⟨γ₂, h2, hg₂⟩ := g₂.2
+        rcases g₁.2 with ⟨γ₁, h1, hg₁⟩
+        rcases g₂.2 with ⟨γ₂, h2, hg₂⟩
         have hcol1 : (fun i ↦ (g₁.1 : Matrix (Fin n) (Fin n) F) i ⟨0, h.hn⟩) = γ₁ :=
           funext fun i ↦ by rw [hg₁, typeIMatrix_zero_col h.hn]
         have hcol2 : (fun i ↦ (g₂.1 : Matrix (Fin n) (Fin n) F) i ⟨0, h.hn⟩) = γ₂ :=
           funext fun i ↦ by rw [hg₂, typeIMatrix_zero_col h.hn]
         have hcol12 : (fun i ↦ ((g₁ * g₂).1 : Matrix (Fin n) (Fin n) F) i ⟨0, h.hn⟩) =
             truncMulCoeff γ₁ γ₂ := by
+          rw [truncMulCoeff_eq_typeIMatrix_mul h.hn γ₁ γ₂ (h1 hn0)]
           ext k
-          dsimp [truncMulCoeff]
-          rw [hg₁, hg₂, typeIMatrix_mul h.hn, typeIMatrix_zero_col h.hn]
-          symm
-          refine Finset.sum_bij_ne_zero
-            (fun r _ _ ↦ (⟨(k : ℕ) - r.1, by have := k.2; omega⟩ : Fin n))
-            ?_ ?_ ?_ ?_
-          · intro r _ _; exact Finset.mem_univ _
-          · intro r₁ _ _ r₂ _ _ hv
-            have h1' := Finset.mem_range.mp r₁.2
-            have h2' := Finset.mem_range.mp r₂.2
-            have heq := congrArg Fin.val hv
-            simp only at heq
-            exact Subtype.ext (by omega)
-          · intro r _ hr
-            have hrk : (r : ℕ) ≤ (k : ℕ) := by
-              by_contra hlt
-              have : typeIMatrix n γ₁ k r = 0 := typeIMatrix_apply_of_lt _ (by omega)
-              exact hr (by simp [this])
-            have hrm : (k : ℕ) - (r : ℕ) ∈ Finset.range ((k : ℕ) + 1) :=
-              Finset.mem_range.mpr (by omega)
-            have hfin : (⟨(k : ℕ) - ((k : ℕ) - (r : ℕ)), by have := k.2; omega⟩ : Fin n) = r :=
-              Fin.ext (by simp only; omega)
-            refine ⟨⟨(k : ℕ) - (r : ℕ), hrm⟩, Finset.mem_univ _, ?_, hfin⟩
-            intro hz
-            apply hr
-            rw [typeIMatrix_apply_of_le _ hrk]
-            simp only [hn0, ↓reduceDIte, h1 hn0, one_pow, one_mul]
-            rw [hfin] at hz
-            exact hz
-          · intro r _ _
-            have hr := Finset.mem_range.mp r.2
-            have hrk : (k : ℕ) - r.1 ≤ (k : ℕ) := by omega
-            have hsub : (⟨(k : ℕ) - ((k : ℕ) - r.1), by have := k.2; omega⟩ : Fin n) =
-                ⟨r.1, by have := k.2; omega⟩ := Fin.ext (by simp only; omega)
-            rw [typeIMatrix_apply_of_le _ hrk]
-            simp only [hn0, ↓reduceDIte, h1 hn0, one_pow, one_mul, hsub]
+          simp [Units.val_mul, hg₁, hg₂]
         change mkQ (toPoly _) = mkQ (toPoly _) * mkQ (toPoly _)
         rw [hcol1, hcol2, hcol12, ← map_mul, hmul_poly] }
   have hbij : Function.Bijective toQuot := by
@@ -665,9 +556,9 @@ noncomputable def typeIActionHom (h : IsCyclicLeibnizBasis b α) (hI : IsTypeI h
       (Subgroup.inclusion (typeIDiag_le_normalizer_unitShift h hI))).comp
       (typeIDiagEquivUnits h hI).symm.toMonoidHom)
 
-/-- **Theorem A** (``): The automorphism group `Aut_{[,]}(L)` of a finite-dimensional
-cyclic left Leibniz algebra `L` of type (I) over a field `F` is isomorphic to a semidirect
-product `I(F[X] ⧸ (X ^ n)) ⋊ Fˣ`. -/
+/-- **Theorem A** (Theorem 2.11, `main.tex:429-431`): The automorphism group `Aut_{[,]}(L)` of a
+finite-dimensional cyclic left Leibniz algebra `L` of type (I) over a field `F` is isomorphic to a
+semidirect product `I(F[X] ⧸ (X ^ n)) ⋊ Fˣ`. -/
 theorem theorem_A (h : IsCyclicLeibnizBasis b α) (hI : IsTypeI h) :
     Nonempty (LeibnizEquiv F L L ≃*
       oneUnitSubgroup F n h.hn ⋊[typeIActionHom h hI] Fˣ) := by

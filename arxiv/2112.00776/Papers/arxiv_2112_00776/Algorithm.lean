@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hamed Sadeghi, Sebastian Banert, Pontus
    Giselsson, "Forward--Backward Splitting with Deviations for Monotone Inclusions",
-   arXiv:2112.00776 (v1), https://arxiv.org/abs/2112.00776. Original paper copyright (c) 2021
+   arXiv:2112.00776 (v2), https://arxiv.org/abs/2112.00776. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -16,7 +16,7 @@ public import Papers.arxiv_2112_00776.Basic
 # Forward--Backward Splitting with Deviations: Algorithm and Examples
 
 This module formalizes Section 3 of
-*Forward--Backward Splitting with Deviations for Monotone Inclusions* (`arXiv:2112.00776v1`):
+*Forward--Backward Splitting with Deviations for Monotone Inclusions* (`arXiv:2112.00776v2`):
 the parameter conditions (`IsParameterSeq`), the preconditioned forward--backward step
 (`precondFBStep`), the online norm-bound quantity (`ellSq`), Algorithm 1 (`IsFBDevSeq`), and the
 five introductory special-case examples.
@@ -39,7 +39,7 @@ five introductory special-case examples.
 
 ## Source correspondence
 
-- `ms.tex` (`arXiv:2112.00776v1`), Section 3 (`sec:alg`,
+- `ms.tex` (`arXiv:2112.00776v2`), Section 3 (`sec:alg`,
   lines 273–418): `assum:monotone_inclusion`, `alg:main`, `assum:parameters`,
   `eq:denominator-lower-bound-1`, `eq:denominator-lower-bound-2`,
   `example:preconditioned-fb`, `example:simplified-instance`, and `ex:backward`.

@@ -1,9 +1,11 @@
-# Exponentially Sized Pointsets with Angles Less Than 61 Degrees (`arXiv:2110.02415v1`)
+# Exponentially Sized Pointsets with Angles Less Than 61 Degrees (`arXiv:2110.02415v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Miroslav Marinov, *"Exponentially sized pointsets with angles less than
-61 degrees"*, `arXiv:2110.02415v1` (`math.CO`, submitted 2021-10-05).
+61 degrees"*, `arXiv:2110.02415v2` (`math.CO`, submitted 2021-10-05).
 
-> **Important Refutation Notice (`arXiv:2110.02415v1`)**: The paper's headline small-$c$ linear
+> **Important Refutation Notice (`arXiv:2110.02415v2`)**: The paper's headline small-$c$ linear
 > exponential growth claim $f_{\pi/3+c}(d) = (1 + \Theta(c))^d$ (`main.tex:180, 194`),
 > **Theorem 1.1** (`main.tex:195–202`), and **Proposition 3.3**
 > (`main.tex:294–298`) are **mathematically false** as $c \to 0^+$,
@@ -14,86 +16,28 @@ Lean 4 formalization of Miroslav Marinov, *"Exponentially sized pointsets with a
 > regime ($c \in [0.056, 1)$), the universal quadratic lower bound ($(1 + 0.1618 c^2)^d$ for all
 > $c \in (0, 1)$), formal disproofs, and standing-hypothesis non-vacuity are proved under standard
 > Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). See
-> [Refuted Key Results](#refuted-key-results) and [Formalization Notes](#formalization-notes).
+> [Formalization Notes](#formalization-notes).
 
 ## Source & Attribution
 
 - **Title**: *Exponentially sized pointsets with angles less than 61 degrees*
 - **Author(s)**: Miroslav Marinov
 - **Copyright**: Copyright © 2021 Miroslav Marinov (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.02415 (`arXiv:2110.02415`, version `arXiv:2110.02415v1`); arXiv math.CO (2021)
+- **Source**: https://arxiv.org/abs/2110.02415 (`arXiv:2110.02415`, version `arXiv:2110.02415v2`); arXiv math.CO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-Under all standing hypotheses ($d \ge 2$, $\alpha = \pi/3 + c \in (0, \pi)$, $c \in (0, 1)$,
-$\delta > 0$) of `arXiv:2110.02415v1` (`main.tex`), the following
-compiled claims are formally refuted under standard Lean axioms (`propext`, `Classical.choice`,
-`Quot.sound`), with no conditional wrapper lemmas proved for the broken literal statements:
-
-- **Theorem 1.1 (`main.tex:195–202`,
-  `arXiv:2110.02415v1`)** — formally refuted by
-  `Papers.arxiv_2110_02415.not_theorem_exp_bounds_strict`,
-  `Papers.arxiv_2110_02415.not_theorem_exp_bounds_weak`,
-  `Papers.arxiv_2110_02415.not_eventually_strictMaxAngleCard_gt_small_c_and_small_delta`,
-  `Papers.arxiv_2110_02415.eventually_maxAngleCard_lt_linear_at_witness`, and
-  `Papers.arxiv_2110_02415.not_eventually_strictMaxAngleCard_gt_unbounded_delta` (see
-  [Formalization Notes](#formalization-notes), item 4). For $c \in (0, 1/100)$, Jung's
-  enclosing-ball theorem, radial-shell pigeonhole, and an Alon–Welch symmetric-power tensor-lift
-  argument (`card_le_two_mul_choose_of_abs_inner_le`, `eventually_maxAngleCard_le_small_c`) prove
-  $g_{\pi/3+c}(d) \le (1 + O(c^2 \log(1/c)))^d$. At $c = 1 / (10 (10^{12} + 1)) \in (0, 0.02)$
-  and $\delta = 10^{-4} \in (0, 0.0094)$,
-  $f_{\pi/3+c}(d) \le g_{\pi/3+c}(d) < (1 + (0.0094 - \delta)c)^d$ for all sufficiently large $d$;
-  furthermore, unbounded $\delta > 0$ fails on even dimensions via the Danzer–Grünbaum bound
-  ($c = 1/2$, $\delta = 10$). Standing-hypothesis non-vacuity is witnessed by
-  `Papers.arxiv_2110_02415.standing_hypotheses_nonvacuous` ($d = 2 \ge 2$,
-  $c \in (0, 0.02) \subseteq (0, 1)$, $\delta \in (0, 0.0094)$ with
-  $1 < 1 + (0.0094 - \delta)c$, $\alpha = \pi/3 + c \in (0, \pi)$, a non-degenerate $3$-point
-  equilateral simplex in $\mathbb{R}^2$ satisfying `IsMaxAngleLt α`, uniform finiteness via
-  `exists_card_bound_of_lt_pi`, and the eventual failure of Theorem 1.1). Downstream claims
-  dependent on refuted Theorem 1.1 for unrestricted $c \in (0, 1)$
-  and $\delta > 0$, as well as any small-$c$ linear lower-bound corollary on $(0, \varepsilon_0)$,
-  are excluded without conditional wrappers; only the sound linear regime on $c \in [0.056, 1)$
-  (with bounded $\delta$) and the universal quadratic lower bound $(1 + 0.1618 c^2)^d$ across all
-  $c \in (0, 1)$ are proved in `LowerBound.lean`.
-
-- **Abstract & Section 1 Small-$c$ Linear Asymptotic (`main.tex:180,
-  194`, `arXiv:2110.02415v1`)** — formally refuted by
-  `Papers.arxiv_2110_02415.not_eventually_strict_linear_growth_small_c`,
-  `Papers.arxiv_2110_02415.not_eventually_linear_growth_small_c`, and
-  `Papers.arxiv_2110_02415.exists_small_c_maxAngleCard_lt_one_add_mul` (see
-  [Formalization Notes](#formalization-notes), item 4). For every $\kappa > 0$ and
-  $\varepsilon_0 > 0$, there exists $c \in (0, \varepsilon_0)$ such that
-  $f_{\pi/3+c}(d) \le g_{\pi/3+c}(d) < (1 + \kappa c)^d$ for all sufficiently large $d$, refuting
-  $f_{\pi/3+c}(d) = (1 + \Theta(c))^d$ and $g_{\pi/3+c}(d) = (1 + \Theta(c))^d$ as $c \to 0^+$.
-  Downstream claims dependent on the refuted small-$c$ linear asymptotic
-  $f_{\pi/3+c}(d) = (1 + \Theta(c))^d$ (`main.tex:180, 194`) are excluded without conditional
-  wrappers.
-
-- **Proposition 3.3 (`main.tex:294–298`, `arXiv:2110.02415v1`)** — formally refuted by
-  `Papers.arxiv_2110_02415.not_eventually_exists_hypergraphBound_ge_small_c` and
-  `Papers.arxiv_2110_02415.not_eventually_exists_hypergraphBound_ge_unbounded_delta` (see
-  [Formalization Notes](#formalization-notes), item 2). At $a = c/5$,
-  $H(c/5, c) = \bigl(\frac{\log 5}{5} - \frac{4}{25}\bigr)c^2 + O(c^3)$ rather than
-  $(\log 5 - \frac{8}{5})c + O(c^2)$; for $0 < c < c^* \approx 0.05575$ (witnessed at $c = 1/100$,
-  $\delta = 1/1000$) the claimed linear-in-$c$ lower bound on $A(d, k, c)$ fails for every
-  $k \ge 1$ when $d$ is sufficiently large, and unbounded $\delta$ fails on even dimensions.
-  Downstream claims dependent on refuted Proposition 3.3 for unrestricted $c \in (0, 1)$ and
-  unbounded $\delta > 0$, as well as the small-$c$ case of Theorem 1.1 derived from it, are
-  excluded without conditional wrappers; the sound linear regime ($c \in [0.056, 1)$ with bounded
-  $\delta$) and quadratic bound ($c \in (0, 1)$) are proved in `HypergraphConstruction.lean`.
 
 ## Formalization Notes
 
 All notes below refer to the compiled source `main.tex` of
 Miroslav Marinov, *"Exponentially sized pointsets with angles less than 61 degrees"*,
-`arXiv:2110.02415v1` (submitted 2021-10-05). Each item below is accompanied by a compiling
-counterexample on canonical carriers under standard Lean axioms together with the corresponding
-repaired theorem or sharp valid regime.
+`arXiv:2110.02415v2` (submitted 2021-10-05). Each item below is accompanied by a compiling
+counterexample on canonical carriers under standard Lean axioms (`propext`, `Classical.choice`,
+`Quot.sound`) together with the corresponding repaired theorem or sharp valid regime, with no
+conditional wrapper lemmas proved for broken literal statements.
 
-1. **Inline asymptotic observation before Lemma 3.2 (`main.tex:279`, `arXiv:2110.02415v1`)**
+1. **Inline asymptotic observation before Lemma 3.2 (`main.tex:279`, `arXiv:2110.02415v2`)**
    - *Source text*: For $f, g : \mathbb{N} \to \mathbb{R}$, writing $f \gtrapprox g$ when for all
      $\delta > 0$ and sufficiently large $d$ one has $f(d) - g(d) > -d\delta$ (and $f \approx g$
      when $f \gtrapprox g$ and $g \gtrapprox f$), line 279 states: *"if $f \sim g$, that is,
@@ -112,7 +56,7 @@ repaired theorem or sharp valid regime.
      of Stirling's asymptotic in Lemma 3.2, line 289).
 
 2. **Small-$c$ Taylor order and unbounded-$\delta$ parity in Proposition 3.3
-   (`main.tex:294–313`, `arXiv:2110.02415v1`)**
+   (`main.tex:294–313`, `arXiv:2110.02415v2`)**
    - *Source statement*: For any $\delta > 0$, sufficiently large $d$, and any $c \in (0, 1)$,
      there exists a positive integer $k$ such that
      $A(d, k, c) := \binom{d}{k} / \sum_{j = \lceil ck \rceil}^k \binom{k}{j}\binom{d-k}{k-j}
@@ -132,6 +76,9 @@ repaired theorem or sharp valid regime.
      $\bigl(1 + (\log 5 - \frac{8}{5} - 10)/2\bigr)^{2m} > 3^{2m} > 2^{2m} \ge \binom{2m}{k} \ge
      A(2m, k, 1/2)$
      (`Papers.arxiv_2110_02415.not_eventually_exists_hypergraphBound_ge_unbounded_delta`).
+     Downstream claims dependent on Proposition 3.3 for unrestricted $c \in (0, 1)$ and
+     unbounded $\delta > 0$, as well as the small-$c$ case of Theorem 1.1 derived from it, are
+     excluded without conditional wrappers.
    - *Repaired forms*:
      (a) Whenever $c \in (0, 1)$ satisfies $\log\bigl(1 + (\log 5 - \frac{8}{5})c\bigr) \le
      H(c/5, c)$ — proved explicitly for all $c \in [0.056, 1)$ in
@@ -143,9 +90,10 @@ repaired theorem or sharp valid regime.
      $A(d, k, c) \ge \bigl(1 + (\frac{\log 5}{5} - \frac{4}{25} - \delta)c^2\bigr)^d$ whenever
      $-(1 + (\frac{\log 5}{5} - \frac{4}{25})c^2) <
      1 + (\frac{\log 5}{5} - \frac{4}{25} - \delta)c^2$
-     (`Papers.arxiv_2110_02415.eventually_exists_hypergraphBound_ge_quadratic`).
+     (`Papers.arxiv_2110_02415.eventually_exists_hypergraphBound_ge_quadratic`), proved in
+     `HypergraphConstruction.lean`.
 
-3. **Cosine comparison in Proposition 3.4 (`main.tex:315–335`, `arXiv:2110.02415v1`)**
+3. **Cosine comparison in Proposition 3.4 (`main.tex:315–335`, `arXiv:2110.02415v2`)**
    - *Source text*: Mapping each edge $F_i \in E(G)$ of a $k$-uniform hypergraph $G$ on $[d]$ with
      pairwise intersections $< ck$ to its characteristic vector $v_i \in \{0, 1\}^d$, lines
      332–334 derive $\cos \angle v_i v_j v_k > \frac{1}{2} - c$ and conclude $\angle v_i v_j v_k <
@@ -168,12 +116,13 @@ repaired theorem or sharp valid regime.
      (explicitly covering $(0, 0.47] \cup (\frac{\pi}{6}, 1)$).
 
 4. **Irreparable small-$c$ falsehood and unbounded-$\delta$ failure in Theorem 1.1 and the
-   Abstract/Section 1 linear asymptotic (`main.tex:180, 194, 195–202, 337`, `arXiv:2110.02415v1`)**
+   Abstract/Section 1 linear asymptotic (`main.tex:180, 194, 195–202, 337`, `arXiv:2110.02415v2`)**
    - *Source statements*: The Abstract (`main.tex:180`) and Section 1 (`main.tex:194`) claim
      $f_{\pi/3 + c}(d) = (1 + \Theta(c))^d$ (and analogously for $g_{\pi/3 + c}(d)$) for
      sufficiently small $c > 0$. More precisely, **Theorem 1.1** (`main.tex:195–202`) asserts that
      for any $c \in (0, 1)$, $\delta > 0$, and sufficiently large $d$,
-     $f_{\pi/3 + c}(d) > \bigl(1 + (0.0094 - \delta)c\bigr)^d$.
+     $f_{\pi/3 + c}(d) > \bigl(1 + (0.0094 - \delta)c\bigr)^d$ (under the standing hypotheses
+     $d \ge 2$, $\alpha = \pi/3 + c \in (0, \pi)$, $c \in (0, 1)$, $\delta > 0$).
    - *Discrepancies*:
      (a) **Small-$c$ tensor-rank refutation (Theorem 1.1 and $f_{\pi/3+c}(d) = (1+\Theta(c))^d$
      are irreparably false as $c \to 0^+$, even for bounded $\delta \in (0, 0.0094)$)**: In
@@ -197,12 +146,20 @@ repaired theorem or sharp valid regime.
      $c = 1 / (10 (10^{12} + 1)) \in (0, 0.02)$, $\delta = 10^{-4} \in (0, 0.0094)$
      (`Papers.arxiv_2110_02415.eventually_maxAngleCard_lt_linear_at_witness`). Joint satisfaction
      of all standing and local hypotheses is witnessed by
-     `Papers.arxiv_2110_02415.standing_hypotheses_nonvacuous`.
+     `Papers.arxiv_2110_02415.standing_hypotheses_nonvacuous` ($d = 2 \ge 2$,
+     $c \in (0, 0.02) \subseteq (0, 1)$, $\delta \in (0, 0.0094)$ with
+     $1 < 1 + (0.0094 - \delta)c$, $\alpha = \pi/3 + c \in (0, \pi)$, a non-degenerate $3$-point
+     equilateral simplex in $\mathbb{R}^2$ satisfying `IsMaxAngleLt α`, uniform finiteness via
+     `exists_card_bound_of_lt_pi`, and the eventual failure of Theorem 1.1).
      (b) **Unbounded-$\delta$ parity refutation**: For $c = 1/2 \in (0, 1)$ and $\delta = 10 > 0$,
      since $\frac{\pi}{3} + \frac{1}{2} < \frac{\pi}{2}$, the Danzer–Grünbaum acute-set bound
      implies $f_{\pi/3 + 1/2}(2m) \le 2^{2m} < (-3.9953)^{2m} =
      \bigl(1 + (0.0094 - 10) \cdot \frac{1}{2}\bigr)^{2m}$ for every positive even dimension
      $d = 2m$ (`Papers.arxiv_2110_02415.not_eventually_strictMaxAngleCard_gt_unbounded_delta`).
+     Downstream claims dependent on Theorem 1.1 for unrestricted $c \in (0, 1)$ and $\delta > 0$,
+     on any small-$c$ linear lower-bound corollary on $(0, \varepsilon_0)$, or on the small-$c$
+     linear asymptotic $f_{\pi/3+c}(d) = (1 + \Theta(c))^d$ (`main.tex:180, 194`) are excluded
+     without conditional wrappers.
    - *Formalized valid regimes*: `LowerBound.lean` combines Propositions 3.1, 3.3, and 3.4 with
      angle monotonicity across $(0.47, \frac{\pi}{6}]$ from $c_0 = 0.47$ to prove: (a) the linear
      lower bound $f_{\pi/3+c}(d) > (1 + 0.0094c)^d \ge \bigl(1 + (0.0094 - \delta)c\bigr)^d$ across
@@ -215,7 +172,7 @@ repaired theorem or sharp valid regime.
      $c^2$ order of the Alon–Welch upper bound up to $\log(1/c)$ as $c \to 0^+$ (and covering
      $c = \pi / 180$ for $61^\circ$).
 
-5. **Simultaneous-endpoint equality case in Lemma 4.4 (`main.tex:364–369`, `arXiv:2110.02415v1`)**
+5. **Simultaneous-endpoint equality case in Lemma 4.4 (`main.tex:364–369`, `arXiv:2110.02415v2`)**
    - *Source statement*: For an isosceles triangle $ABC$ ($|AC| = |BC|$) with points $M \in AC$
      and $N \in BC$ satisfying $|MN| > |AC|$, Lemma 4.4 concludes $|AB| > |MN|$.
    - *Discrepancy*: If both $M = A$ and $N = B$ are allowed on the closed segments $AC$ and $BC$

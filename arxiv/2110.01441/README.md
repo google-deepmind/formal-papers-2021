@@ -1,13 +1,15 @@
 # Sample Distribution Theory Using Coarea Formula (`arXiv:2110.01441`)
 
-Complete Lean 4 formalization of Luigi Negro, *"Sample distribution theory using Coarea Formula"* (`arXiv:2110.01441v1`, 2021), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Complete Lean 4 formalization of Luigi Negro, *"Sample distribution theory using Coarea Formula"* (`arXiv:2110.01441v2`, 2021), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
 
 - **Title**: *Sample distribution theory using Coarea Formula*
 - **Author(s)**: Luigi Negro
 - **Copyright**: Copyright © 2021 Luigi Negro (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.01441v1 (`arXiv:2110.01441v1`); arXiv math.PR (2021, v1)
+- **Source**: https://arxiv.org/abs/2110.01441v2 (`arXiv:2110.01441v2`); arXiv math.PR (2021, v1)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -53,7 +55,7 @@ Every formalizable compiled definition, lemma, proposition, theorem, remark, and
 
 ## Formalization Notes
 
-### 1. Sample Mean Density Prefactor (`SamplingDistrTheory.tex`, Section 6.1, Example 6.3, line 794, `arXiv:2110.01441v1`)
+### 1. Sample Mean Density Prefactor (`SamplingDistrTheory.tex`, Section 6.1, Example 6.3, line 794, `arXiv:2110.01441v2`)
 
 - **Source statement**: For $k \in \mathbb{N}$ ($k \ge 1$) independent and identically distributed absolutely continuous real random variables $X_1, \dots, X_k$ with common density $f$, Example 6.3 (`SamplingDistrTheory.tex`, line 794) writes the density of the sample mean $Z = \frac{1}{k}\sum_{i=1}^k X_i$ as
   $$f_Z(y) = k \int_{x_1 + \cdots + x_k = ky} f(x_1)\cdots f(x_k)\,d\mathcal{H}^{k-1}(x).$$
@@ -65,7 +67,7 @@ Every formalizable compiled definition, lemma, proposition, theorem, remark, and
   - Repaired statement: `Papers.arxiv_2110_01441.sampleMean_isAbsContRealRV` establishes that for all $k \ge 1$, the sample mean $Z = \frac{1}{k}\sum_{i=1}^k X_i$ is an absolutely continuous real random variable with density
     $$\mathrm{sampleMeanDensity}\; k\; f\; y = \sqrt{k} \int_{\sum_{i=1}^k x_i = ky} \prod_{i=1}^k f(x_i)\,d\mathcal{H}^{k-1}(x).$$
 
-### 2. Almost-Everywhere Maximal-Rank Hypothesis for General Pushforward Densities (`SamplingDistrTheory.tex`, Section 4, Theorem 4.7, line 579, `arXiv:2110.01441v1`)
+### 2. Almost-Everywhere Maximal-Rank Hypothesis for General Pushforward Densities (`SamplingDistrTheory.tex`, Section 4, Theorem 4.7, line 579, `arXiv:2110.01441v2`)
 
 - **Source statement**: Theorem 4.7 (line 579) states that for any absolutely continuous random vector $X : \Omega \to \mathbb{R}^k$ and $C^1$-map $\phi : \mathbb{R}^k \to \mathbb{R}^n$ of maximum rank $m := \max_x \operatorname{rank}(J\phi(x))$, the pushforward distribution $p_Y$ of $Y = \phi(X)$ admits a density with respect to $\mathcal{H}^m$ given by $f_Y(y) = \int_{\phi^{-1}(y)} \frac{f_X(x)}{J_m \phi(x)}\,d\mathcal{H}^{k-m}(x)$ for $\mathcal{H}^m$-a.e. $y \in \phi(\mathbb{R}^k)$ and $0$ otherwise.
 - **Discrepancy**: Unlike Theorems 4.1 and 4.4, Theorem 4.7 omits the standing hypothesis that $\operatorname{rank}(J\phi(x)) = m$ (equivalently $J_m \phi(x) > 0$) holds Lebesgue-almost everywhere on $\mathbb{R}^k$. When $\{x \in \mathbb{R}^k : \operatorname{rank}(J\phi(x)) < m\}$ has positive Lebesgue measure, $p_X$ can assign positive probability to the rank-deficient locus while $\mathcal{H}^m(\phi(\{J_m\phi = 0\})) = 0$, producing an atom (or singular part) in $p_Y$ that is not absolutely continuous with respect to $\mathcal{H}^m$.
@@ -73,7 +75,7 @@ Every formalizable compiled definition, lemma, proposition, theorem, remark, and
   - Counterexample: `Papers.arxiv_2110_01441.generalRank_erratum_counterexample` constructs $k = n = m = 1$, $X \sim \mathcal{N}(0, 1)$, and the $C^1$ map $\phi(x) = \max(x, 0)^2$ (which attains maximum rank $m = 1$ on $(0, \infty)$), and proves that $p_Y$ has an atom of positive mass at $0$ while $\mathcal{H}^1(\{0\}) = 0$, so `¬ ∃ f_Y, HasMeasureDensity (P.map (φ ∘ id)) μHE[1] f_Y`.
   - Repaired statement: `Papers.arxiv_2110_01441.distribution_hasMeasureDensity_of_rank` establishes the $\mathcal{H}^m$-density formula for all `ContDiff ℝ 1 φ` and all $m \in \mathbb{N}$ under the additional hypothesis $\forall^{\mathrm{a.e.}} x,\, J_m\phi(x) > 0$.
 
-### 3. Range Alignment Condition in Degenerate Multivariate Normal Representation (`SamplingDistrTheory.tex`, Section 6.3, Proposition 6.9, lines 958–974, `arXiv:2110.01441v1`)
+### 3. Range Alignment Condition in Degenerate Multivariate Normal Representation (`SamplingDistrTheory.tex`, Section 6.3, Proposition 6.9, lines 958–974, `arXiv:2110.01441v2`)
 
 - **Source statement**: Defining an orthogonal matrix $P \in \mathbb{R}^{k,m}$ ($m \le k$) on line 958 as a matrix with orthonormal columns ($P^T P = I_m$), Proposition 6.9 (lines 961–974) states for positive semi-definite $\Sigma \in \mathbb{R}^{k,k}$ with $m = \operatorname{rank}(\Sigma) \ge 1$ that $X \sim \mathcal{N}(a, \Sigma)$ if and only if there exist an orthogonal matrix $P \in \mathbb{R}^{k,m}$ and $m$ independent $Y_1, \dots, Y_m \sim \mathcal{N}(0, 1)$ such that $X = \Sigma^{1/2} P Y + a$.
 - **Discrepancy**: Orthonormal columns alone ($P^T P = I_m$) do not force the columns of $P$ to span $\operatorname{range}(\Sigma^{1/2})$, so $\Sigma^{1/2} P P^T \Sigma^{1/2}$ need not equal $\Sigma$. In particular, taking $P$ with columns in $\ker(\Sigma)$ satisfies $P^T P = I_m$ while yielding $\Sigma^{1/2} P = 0$ and $X = a$ (Dirac mass at $a$) rather than $\mathcal{N}(a, \Sigma)$.

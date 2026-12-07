@@ -1,12 +1,14 @@
-# Formalization of *The Polynomial Profile of Distance Games on Paths and Cycles* (`arXiv:2111.09349v2`)
+# Formalization of *The Polynomial Profile of Distance Games on Paths and Cycles* (`arXiv:2111.09349v1`)
 
-Lean 4 formalization of Svenja Huntemann and Lexi A. Nash, *The Polynomial Profile of Distance Games on Paths and Cycles* (`arXiv:2111.09349v2`, `Paperv2.tex`), built on canonical `Mathlib` and `PaperLib` graph/polynomial/power-series carriers under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero extra axioms and zero `sorry`. All formalized definitions, examples, propositions, theorems, generating functions, and tables are proved in `namespace Papers.arxiv_2111_09349`, and the paper's complete bipartite recurrence conjecture (`Conjecture` `\ref{ConjBipartite}`) is also proved unconditionally.
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Svenja Huntemann and Lexi A. Nash, *The Polynomial Profile of Distance Games on Paths and Cycles* (`arXiv:2111.09349v1`, `Paperv2.tex`), built on canonical `Mathlib` and `PaperLib` graph/polynomial/power-series carriers under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero extra axioms and zero `sorry`. All formalized definitions, examples, propositions, theorems, generating functions, and tables are proved in `namespace Papers.arxiv_2111_09349`, and the paper's complete bipartite recurrence conjecture (`Conjecture` `\ref{ConjBipartite}`) is also proved unconditionally.
 
 Minor typographical and sign discrepancies identified in the source preprint are documented with formal counterexamples and adjusted formulations in `## Formalization Notes`.
 
 ## Formalization Notes
 
-The notes below record minor typographical and sign discrepancies identified while formalizing Svenja Huntemann and Lexi A. Nash, *The Polynomial Profile of Distance Games on Paths and Cycles* (`arXiv:2111.09349v2`, `Paperv2.tex`). Every affected formula has a clean adjusted formulation established in `namespace Papers.arxiv_2111_09349` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+The notes below record minor typographical and sign discrepancies identified while formalizing Svenja Huntemann and Lexi A. Nash, *The Polynomial Profile of Distance Games on Paths and Cycles* (`arXiv:2111.09349v1`, `Paperv2.tex`). Every affected formula has a clean adjusted formulation established in `namespace Papers.arxiv_2111_09349` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ### 1. Index Transposition in Polynomial Profile Definition (`Paperv2.tex:157`)
 
@@ -80,7 +82,7 @@ The notes below record minor typographical and sign discrepancies identified whi
 - **Title**: *The Polynomial Profile of Distance Games on Paths and Cycles*
 - **Author(s)**: Svenja Huntemann, Lexi A. Nash
 - **Copyright**: Copyright © 2021 Svenja Huntemann, Lexi A. Nash (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.09349 (`arXiv:2111.09349v2`); arXiv math.CO (2021)
+- **Source**: https://arxiv.org/abs/2111.09349 (`arXiv:2111.09349v1`); arXiv math.CO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

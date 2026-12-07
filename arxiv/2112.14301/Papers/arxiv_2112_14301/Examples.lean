@@ -70,7 +70,7 @@ Corresponds to `SICON_UEC_complex_eigenvalues.tex`
   `example311_adjoint_mul_col1`, `example311_adjoint_mul_col2`,
   `isAdjointInvariantReachableSpan_example311`, `uniformlyEnsembleControllable_example311_iff`,
   `uniformlyEnsembleControllable_example311_unitInterval`.
-* `\label{ex: localizability.not.work.for.all.RC.ensemble}` (Example 3.12):
+* Example 3.12 (Eq. (3.4)):
   `example312Drift`, `example312Input`, `equivMod_unitIntervalDiscExpSubalgebra_zero_one`,
   `equivClassMod_unitIntervalDiscExpSubalgebra_eq_singleton_of_mem_Ioo`,
   `example312_star_exp_localizable_and_notMem_closure`,
@@ -81,7 +81,7 @@ Corresponds to `SICON_UEC_complex_eigenvalues.tex`
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2112_14301
 
@@ -200,7 +200,7 @@ section Example311
 /-- Drift matrix $A(\beta) = \begin{bsmallmatrix} \sqrt{3} & -3 \\ 3 & \sqrt{3} \end{bsmallmatrix}
 \phi(\beta)$ of Example 3.11 in real Jordan form ($r = 0$, $l = 1$, $\alpha_1 = \sqrt{3}\phi$,
 $\omega_1 = 3\phi$). -/
-noncomputable def example311Drift {K : Type*} [TopologicalSpace K] (φ : C(K, ℝ)) :
+@[expose] noncomputable def example311Drift {K : Type*} [TopologicalSpace K] (φ : C(K, ℝ)) :
     C(K, Matrix (Fin 2) (Fin 2) ℝ) :=
   realJordanDrift Fin.elim0 (fun _ : Fin 1 ↦ Real.sqrt 3 • φ) (fun _ : Fin 1 ↦ (3 : ℝ) • φ)
 
@@ -227,7 +227,7 @@ theorem example311Drift_apply {K : Type*} [TopologicalSpace K] (φ : C(K, ℝ)) 
 
 /-- Input matrix $B(\beta) = \begin{bsmallmatrix} 1 & -1/2 & -1/2 \\ 0 & -\sqrt{3}/2 &
 \sqrt{3}/2 \end{bsmallmatrix} \psi(\beta)$ of Example 3.11. -/
-noncomputable def example311Input {K : Type*} [TopologicalSpace K] (ψ : C(K, ℝ)) :
+@[expose] noncomputable def example311Input {K : Type*} [TopologicalSpace K] (ψ : C(K, ℝ)) :
     C(K, Matrix (Fin 2) (Fin 3) ℝ) where
   toFun β := Matrix.of
     ![![ψ β, -(1 / 2 : ℝ) * ψ β, -(1 / 2 : ℝ) * ψ β],
@@ -451,7 +451,7 @@ section Example312
 
 /-- Drift matrix $A(\beta) = \begin{bsmallmatrix} \cos(2\pi\beta) & -\sin(2\pi\beta) \\
 \sin(2\pi\beta) & \cos(2\pi\beta) \end{bsmallmatrix}$ on $K = [0, 1]$ in Example 3.12. -/
-noncomputable def example312Drift : C(Set.Icc (0 : ℝ) 1, Matrix (Fin 2) (Fin 2) ℝ) where
+@[expose] noncomputable def example312Drift : C(Set.Icc (0 : ℝ) 1, Matrix (Fin 2) (Fin 2) ℝ) where
   toFun β := Matrix.realJordanTwoBlock
     (Real.cos (2 * Real.pi * β.1)) (Real.sin (2 * Real.pi * β.1))
   continuous_toFun := by
@@ -475,7 +475,7 @@ lemma example312Drift_apply (β : Set.Icc (0 : ℝ) 1) :
   rfl
 
 /-- Constant identity input matrix $B(\beta) = I_2$ on $K = [0, 1]$ in Example 3.12. -/
-def example312Input : C(Set.Icc (0 : ℝ) 1, Matrix (Fin 2) (Fin 2) ℝ) :=
+@[expose] def example312Input : C(Set.Icc (0 : ℝ) 1, Matrix (Fin 2) (Fin 2) ℝ) :=
   ContinuousMap.const _ 1
 
 /-- Definitional evaluation of `example312Input`. -/

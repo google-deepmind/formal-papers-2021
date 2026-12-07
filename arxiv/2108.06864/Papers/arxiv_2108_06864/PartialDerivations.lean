@@ -34,7 +34,7 @@ variable-support subalgebras, and the `(degree, jetWeight)` bihomogeneous projec
 ## Source correspondence
 
 - Andrew R. Linshaw and Bailin Song, *Standard monomials and invariant theory for arc spaces I:
-  general linear group*, `arXiv:2108.06864v1`: Section 2 (Subsection 2.1), Section 6
+  general linear group*, `arXiv:2108.06864v4`: Section 2 (Subsection 2.1), Section 6
   (`sec:proof1.2`), and Section 7.
 
 ## Formalization notes

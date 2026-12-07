@@ -1,5 +1,7 @@
 # Discrete Lohe Aggregation Flows (`arXiv:2110.12366v3`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Hyungjun Choi, Seung-Yeal Ha, and Hansol Park,
 *Emergent behaviors of discrete Lohe aggregation flows* (`arXiv:2110.12366v3`, `math-ph`).
 All sound compiled results are formalized under standard Lean axioms; three localized statement
@@ -32,7 +34,7 @@ semialgebraic geometry (`TauCeti.Geometry.RealAlgebraic.Semialgebraic.Basic`), a
 Kurdyka–Łojasiewicz machinery (`PaperLib.Optimization.VariationalAnalysis.{NormalCone,SemialgebraicKL}`).
 No downstream results are omitted; three localized statement discrepancies in the source preprint
 (Sections 2.2, 6.1.2, and 6.2) are accompanied by standard-Lean-axioms counterexample theorems and
-their sharp repaired theorems (see `## Refuted Key Results` and `## Formalization Notes` below):
+their sharp repaired theorems (see `## Formalization Notes` below):
 
 - **Section 2.2 `d = 2` Pauli reduction matrix** (`main.tex:319–325`): literal matrix disproved in
   `Papers.arxiv_2110_12366.pauliSkewOmegaLiteral_not_reduction`; sharp equivalence proved via
@@ -47,28 +49,6 @@ their sharp repaired theorems (see `## Refuted Key Results` and `## Formalizatio
   small-`β` regime in `Papers.arxiv_2110_12366.dlmCFlow_literal_leftQuotient_false`; sharp
   right-quotient limit proved in `Papers.arxiv_2110_12366.dlmCFlow_exists_conjTranspose_mul_limit`
   and `d = 1` left-quotient proved in `Papers.arxiv_2110_12366.dlmCFlow_exists_mul_conjTranspose_limit_one`.
-
-## Refuted Key Results
-
-The literal non-commutative left-quotient limit statements in Theorems 6.4(ii) and 6.9(ii) are
-refuted for `d ≥ 2` under standard Lean axioms (while their sharp right-quotient replacements and
-`d = 1` left-quotient versions are proved, and no downstream results depend on the left quotient):
-
-- **Theorem 6.4(ii)** (`main.tex:1343–1344`, `arXiv:2110.12366v3`): literal
-  left-quotient statement disproved for `d = 2, N = 2` under all standing and local hypotheses in
-  `Papers.arxiv_2110_12366.dlmBFlow_literal_leftQuotient_false` (`HeterogeneousModelB.lean`).
-  Repaired right-quotient convergence proved in
-  `Papers.arxiv_2110_12366.dlmBFlow_exists_conjTranspose_mul_limit`, and `d = 1` left-quotient
-  proved in `Papers.arxiv_2110_12366.dlmBFlow_exists_mul_conjTranspose_limit_one`.
-  All downstream theorems (Theorem 6.6) rely only on Theorem 6.4(i) and are formalized in full.
-- **Theorem 6.9(ii)** (`main.tex:1644–1645`, `arXiv:2110.12366v3`): literal
-  left-quotient statement disproved for `d = 2, N = 2` across every small-`β` regime under all
-  standing and local hypotheses in
-  `Papers.arxiv_2110_12366.dlmCFlow_literal_leftQuotient_false` (`HeterogeneousModelCLocking.lean`).
-  Repaired right-quotient convergence proved in
-  `Papers.arxiv_2110_12366.dlmCFlow_exists_conjTranspose_mul_limit`, and `d = 1` left-quotient
-  proved in `Papers.arxiv_2110_12366.dlmCFlow_exists_mul_conjTranspose_limit_one`.
-  All downstream theorems (Theorem 6.9(iii)) rely only on Theorem 6.9(i) and are formalized in full.
 
 ---
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xinyu Wang, "First-Order Modal
-   $\xi$-Calculus: On the Aspects of Application and Bisimulation", arXiv:2110.07689 (v1),
+   $\xi$-Calculus: On the Aspects of Application and Bisimulation", arXiv:2110.07689 (v4),
    https://arxiv.org/abs/2110.07689. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Mathlib.Logic.Relation
 # Application Examples and Validity Theorems for First-Order Modal $\xi$-Calculus
 
 This module formalizes Section 3 of Xinyu Wang, *First-Order Modal $\xi$-Calculus: On the Aspects
-of Application and Bisimulation* (`arXiv:2110.07689v1`), illustrating First-Order Modal
+of Application and Bisimulation* (`arXiv:2110.07689v4`), illustrating First-Order Modal
 $\xi$-Calculus ($\mathrm{FOMC}$) on concurrent process hierarchies and general genealogical
 Kripke models:
 

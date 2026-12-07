@@ -1,5 +1,7 @@
 # Coarse Selectors of Graphs (`arXiv:2104.10654`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Igor Protasov, *Coarse selectors of graphs* (`arXiv:2104.10654`), proved
 completely under standard Lean axioms.
 
@@ -80,7 +82,7 @@ coarse structure is coarsely equivalent to $\mathbb{N}$ or $\mathbb{Z}$.
 - **Title**: *Coarse selectors of graphs*
 - **Author(s)**: Igor Protasov
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2104.10654 (`arXiv:2104.10654`); arXiv math.GN (2021)
+- **Source**: https://arxiv.org/abs/2104.10654 (`arXiv:2104.10654v2`); arXiv math.GN (2021)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

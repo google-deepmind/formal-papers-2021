@@ -22,7 +22,7 @@ import Mathlib.Analysis.Calculus.Taylor
 Formalization of Subsection 3.2 ("Main results", up to Theorem 2 / `\label{Maintheorem}`) of Manh
 Tuan Hoang, *A novel second-order nonstandard finite difference method for solving one-dimensional
 autonomous dynamical systems* (`TuanHM_ver2.tex`,
-`arXiv:2105.15196v2`). Proposition 1's exponential nonstandard denominator, unconditional scheme
+`arXiv:2105.15196v3`). Proposition 1's exponential nonstandard denominator, unconditional scheme
 existence, and source discrepancy witnesses for `(H1)` and `(H2)` are formalized in
 `Papers.«arxiv-2105.15196».ExpDenominator`.
 
@@ -80,19 +80,19 @@ existence, and source discrepancy witnesses for `(H1)` and `(H2)` are formalized
 
 ## Source discrepancies
 
-* In `arXiv:2105.15196v2` (`TuanHM_ver2.tex`, lines 304–308, 340, and 435, Eq. `\eqref{eq:4}` and
+* In `arXiv:2105.15196v3` (`TuanHM_ver2.tex`, lines 304–308, 340, and 435, Eq. `\eqref{eq:4}` and
   condition `(H1)` in Theorem `\ref{Maintheorem}`), the text requires only `\varphi(h, y) \ge 0`
   and omits regularity of `y \mapsto \varphi(h, y)`. Strict positivity `\varphi(h, y) > 0` for
   `h > 0, y \ge 0` (together with continuity of `y \mapsto \varphi(h, y)` for differentiability of
   the step map) is necessary for elementary stability (witnessed by
   `Papers.«arxiv-2105.15196».not_isElementaryStableOn_cubicVanishDenom` in
   `Papers.«arxiv-2105.15196».ExpDenominator`).
-* In `arXiv:2105.15196v2` (`TuanHM_ver2.tex`, lines 413 and 419, proof of Lemma 5
+* In `arXiv:2105.15196v3` (`TuanHM_ver2.tex`, lines 413 and 419, proof of Lemma 5
   (`\label{Maintheorem3}`) and Eq. `\eqref{eq:12}`), the displayed formula for
   `\frac{\partial^2 G}{\partial h^2}(0, y)` omits the factor `f(y)` multiplying
   `\frac{\partial^2 \varphi}{\partial h^2}(0, y) + 2\beta f^-(y)`. The statement of Lemma 5
   (`\label{Maintheorem3}`) holds as stated.
-* In `arXiv:2105.15196v2` (`TuanHM_ver2.tex`, lines 359, 384–386, and 437, Lemma 4
+* In `arXiv:2105.15196v3` (`TuanHM_ver2.tex`, lines 359, 384–386, and 437, Lemma 4
   (`\label{Maintheorem2}`), Eq. `\eqref{eq:9}`, and condition `(H2)` in
   Theorem `\ref{Maintheorem}`),
   the paper divides by `2\beta f^-(y^*) - f'(y^*)` and assumes `\lambda(y^*) > 0` for all

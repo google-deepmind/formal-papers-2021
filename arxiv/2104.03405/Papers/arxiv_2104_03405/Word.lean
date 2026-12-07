@@ -13,11 +13,11 @@ module
 public import Papers.arxiv_2104_03405.Auxiliary
 
 /-!
-# Merged Convergent-Denominator Word `W` for `arXiv:2104.03405v1`
+# Merged Convergent-Denominator Word `W` for `arXiv:2104.03405v2`
 
 Constructs the infinite word `cfWord α β` over the alphabet `{B^j_i, Q^j, T_i}` encoding the
 ordered union $U = D_\alpha \cup D_\beta$ of convergent denominators (Section 3, Case 1.2 and
-Section 3, Case 2 of `main.tex`, `arXiv:2104.03405v1`), together
+Section 3, Case 2 of `main.tex`, `arXiv:2104.03405v2`), together
 with symmetry, `B`-transition, and gap extraction lemmas under standard Lean axioms.
 
 ## Main declarations
@@ -32,7 +32,7 @@ with symmetry, `B`-transition, and gap extraction lemmas under standard Lean axi
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2104.03405v1`, Section 3, Case 1.2, L319–390):
+- `main.tex` (`arXiv:2104.03405v2`, Section 3, Case 1.2, L319–390):
   construction of the word $W$ on $D_\alpha \cup D_\beta$ and gap decomposition.
 
 ## Formalization Notes

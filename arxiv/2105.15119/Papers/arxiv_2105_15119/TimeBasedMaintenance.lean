@@ -25,7 +25,7 @@ at zero response time, its regenerative Bellman equation and closed-form expecte
 independence factorization of single-cycle discount weights, the boundary divergence witness at
 $\gamma = 1$, the vanishing-discount average-cost limit as $\gamma \to 1^-$, finite-grid optimal
 deadline selection bridged to TMH, and the logarithmic finite-horizon truncation threshold from
-da Costa et al. (`arXiv:2105.15119v1`), proved under standard Lean axioms.
+da Costa et al. (`arXiv:2105.15119v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ da Costa et al. (`arXiv:2105.15119v1`), proved under standard Lean axioms.
 
 ## Source correspondence
 
-- `appendix.tex` (`arXiv:2105.15119v1`), Theorem 1
+- `appendix.tex` (`arXiv:2105.15119v2`), Theorem 1
   (``, lines 14–32):
   `tbmCycleLaw`, `tbmTrajMeasure`, `tbmCycleLength`, `tbmCycleCost`, `tbmDiscountedCost`,
   `tbmCMDiscountWeight`, `tbmPMDiscountWeight`, `tbmDiscountedCost_eq_regenerative`,
@@ -61,7 +61,7 @@ da Costa et al. (`arXiv:2105.15119v1`), proved under standard Lean axioms.
 
 ## Formalization Notes
 
-In `appendix.tex` (`arXiv:2105.15119v1`, dated 2021-05-31),
+In `appendix.tex` (`arXiv:2105.15119v2`, dated 2021-05-31),
 Appendix A, Theorem 1 (``, line 15) states the closed-form formula on $\gamma \in
 [0, 1]$. At $\gamma = 1$, the denominator vanishes identically (`tbmDenominator_one_eq_zero`) and
 the renewal series diverges on `twoAssetWitness.assets 0` (`not_summable_tbmTerm_at_one`). The

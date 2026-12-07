@@ -1,11 +1,13 @@
 # On a Transversal Theorem of Montejano and Karasev (`arXiv:2112.07907`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *On a transversal theorem of Montejano and Karasev* (published as *Some New Results on Geometric Transversals*)
 - **Author**: Andreas F. Holmsen
 - **Journal / Publication Reference**: *Discrete & Computational Geometry* (2023-11-16), DOI `https://doi.org/10.1007/s00454-023-00573-2`
-- **Source Preprint**: `https://arxiv.org/abs/2112.07907` (`arXiv:2112.07907`; no version suffix is recorded in the local staged metadata `SOURCE_LICENSE.txt`)
+- **Source Preprint**: `https://arxiv.org/abs/2112.07907` (`arXiv:2112.07907v2`; no version suffix is recorded in the local staged metadata `SOURCE_LICENSE.txt`)
 - **Copyright**: Copyright © 2021–2023 Andreas F. Holmsen (retained under the source license)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`), canonical URL `https://creativecommons.org/licenses/by/4.0/`, legal code `https://creativecommons.org/licenses/by/4.0/legalcode`
 - **Disclaimer of Warranties**: The original work and this adaptation are provided as-is without warranties of any kind (see Section 5 of `CC BY 4.0`, `https://creativecommons.org/licenses/by/4.0/legalcode`)

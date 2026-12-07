@@ -18,14 +18,14 @@ import Papers.arxiv_2106_00902.CanonicalMartingaleChebyshev
 /-!
 # Necessary and Sufficient Conditions for Peng's Law of Large Numbers on Canonical Space
 
-This module formalizes Theorem 3.2 (`\label{plln}`, equation `(3.3)` `\label{e33}`) of Li and Zong
+This module formalizes Theorem 3.2 (equation `(3.3)`) of Li and Zong
 (`arXiv:2106.00902`), characterizing convergence of `𝔼^𝓟[φ(Sₙ / n)]` to `max_{μ_lo ≤ μ ≤ μ_hi} φ(μ)`
 for every `φ ∈ C_b(ℝ)` on `CanonicalSpace := ℕ → ℝ` under `canonicalIIDLawSet 𝓟₀`.
 
 ## Main declarations
 
 * `Papers.arxiv_2106_00902.tendsto_upperExpectation_canonicalPartialSum_div_iff`:
-  Theorem 3.2 (`\label{plln}`, eq. `(3.3)` `\label{e33}`), proving that for nonempty, convex,
+  Theorem 3.2 (eq. `(3.3)`), proving that for nonempty, convex,
   narrowly compact `𝓟₀` and `μ_lo ≤ μ_hi`,
   `∀ φ : ℝ →ᵇ ℝ, 𝔼^𝓟[φ(Sₙ / n)] → max_{μ_lo ≤ μ ≤ μ_hi} φ(μ)` holds if and only if
   (i) `n * V(|X₀| ≥ n) → 0`, (ii) `upperTruncMean 𝓟 n → μ_hi`, and
@@ -35,7 +35,7 @@ for every `φ ∈ C_b(ℝ)` on `CanonicalSpace := ℕ → ℝ` under `canonicalI
 
 Reference: `main.tex` (Section 3, lines 250–264 and 515–553).
 
-* `\label{plln}` (eq. `(3.3)` `\label{e33}`):
+* Theorem 3.2 (eq. `(3.3)`):
   `tendsto_upperExpectation_canonicalPartialSum_div_iff`.
 
 ## Formalization Notes
@@ -941,7 +941,7 @@ private lemma bounded_truncMean_of_tail_and_cap
 
 end CanonicalPengLLNHelpers
 
-/-! ### Theorem 3.2 (`\label{plln}`, equation `(3.3)` `\label{e33}`) -/
+/-! ### Theorem 3.2 (equation `(3.3)`) -/
 
 section CanonicalPengLLNSection
 
@@ -1084,7 +1084,7 @@ private lemma tendsto_conditions_of_tendsto_boundedLip
     exact hneg_neg
   exact ⟨htail, hup_lim, hlow_lim⟩
 
-/-- **Theorem 3.2 (`\label{plln}`, equation `(3.3)` `\label{e33}`)**:
+/-- **Theorem 3.2 (equation `(3.3)`)**:
 Let `𝓟₀ : Set (Measure ℝ)` be nonempty, convex, narrowly compact, and consist of probability
 measures, and let `μ_lo ≤ μ_hi`. Under `𝓟 = canonicalIIDLawSet 𝓟₀`,
 `∀ φ : ℝ →ᵇ ℝ, 𝔼^𝓟[φ(S_n / n)] → max_{μ_lo ≤ μ ≤ μ_hi} φ(μ)` as `n → ∞` if and only if:
@@ -1130,7 +1130,7 @@ theorem tendsto_upperExpectation_canonicalPartialSum_div_iff
       (fun n ↦ lowerTruncMean_le_upperTruncMean h𝓟_ne h𝓟_prob n) hμ hlow hup
     simpa using hdiff_signed.add hsSup_lim
 
-/-- Bounded-Lipschitz test-function variant of Theorem 3.2 (`\label{plln}`, eq. `(3.3)`):
+/-- Bounded-Lipschitz test-function variant of Theorem 3.2 (eq. `(3.3)`):
 on `canonicalIIDLawSet 𝓟₀`, convergence for all `φ ∈ C_{b,Lip}(ℝ)` is equivalent to the same
 three necessary and sufficient conditions `(i)`–`(iii)`. -/
 theorem tendsto_upperExpectation_canonicalPartialSum_div_iff_boundedLip

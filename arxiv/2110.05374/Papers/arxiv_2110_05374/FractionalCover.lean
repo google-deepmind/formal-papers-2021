@@ -27,7 +27,7 @@ import Mathlib.Topology.Order.Compact
 
 Formalizes fractional independent and forest vertex covers, the forest-decomposition constant
 `D(G, c)`, and forest-decomposable `c`-Lipschitz observables from *When Janson meets McDiarmid:
-Bounded difference inequalities under graph-dependence* (`arXiv:2110.05374v1`, Rui-Ray Zhang)
+Bounded difference inequalities under graph-dependence* (`arXiv:2110.05374v2`, Rui-Ray Zhang)
 under standard Lean axioms.
 
 ## Main declarations
@@ -43,7 +43,7 @@ under standard Lean axioms.
 
 ## Source correspondence & errata
 
-Corresponds to `main1.tex` (`arXiv:2110.05374v1`), Section 2.2
+Corresponds to `main1.tex` (`arXiv:2110.05374v2`), Section 2.2
 (lines 418--450 and `\label{T}`, lines 460--514).
 Source discrepancies: None (minor index typos in prose: line 423 writes `F_k` for `S_k`; line
 501 writes

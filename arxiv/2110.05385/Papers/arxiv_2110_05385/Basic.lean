@@ -25,7 +25,7 @@ import Mathlib.Data.Finsupp.MonomialOrder.DegLex
 This module establishes the shared polynomial-ring, variable-partition, restriction-order,
 block-elimination, and separated-basis infrastructure used across the formalization of Kreuzer,
 Long, and Robbiano, *Restricted Gröbner fans and re-embeddings of affine algebras*
-(`arXiv:2110.05385v1`, Sections 2–7).
+(`arXiv:2110.05385v3`, Sections 2–7).
 
 ## Main declarations
 

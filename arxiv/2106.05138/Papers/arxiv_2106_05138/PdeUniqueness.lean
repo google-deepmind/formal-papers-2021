@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hanna Okrasińska-Płociniczak, Łukasz
    Płociniczak, "Second order scheme for self-similar solutions of a time-fractional porous
-   medium equation on the half-line", arXiv:2106.05138v1, https://arxiv.org/abs/2106.05138, DOI:
+   medium equation on the half-line", arXiv:2106.05138v2, https://arxiv.org/abs/2106.05138, DOI:
    https://doi.org/10.1016/j.amc.2022.127033. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -23,7 +23,7 @@ from any compactly supported
 zero-interface-flux self-similar PDE solution (`IsFractionalPmeSolAt`) to the nonlinear power-law
 Volterra equation (`IsPowerVolterraSolOn`), and PDE-level Theorem 1 uniqueness for Dirichlet,
 Neumann, and Robin boundary conditions from Sections 1–2 of Okrasińska-Płociniczak and Płociniczak
-(`arXiv:2106.05138v1`).
+(`arXiv:2106.05138v2`).
 
 ## Main declarations
 
@@ -54,7 +54,7 @@ Neumann, and Robin boundary conditions from Sections 1–2 of Okrasińska-Płoci
 
 ## Source correspondence
 
-* `arXiv:2106.05138v1` (`main3.tex`, Section 2):
+* `arXiv:2106.05138v2` (`main3.tex`, Section 2):
   - `\label{eqn:InitialConditionY}`: `tendsto_flux_pmeVolterraProfile_zero`.
   - `\label{eqn:CompactSupportFlux}`: `flux_selfSimilarProfileU_zero_of_gt`,
     `tendsto_flux_selfSimilarProfileU_wettingFront`.

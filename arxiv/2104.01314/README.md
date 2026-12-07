@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2104.01314` (*Unified Convergence Rate Analysis of ASGARD*)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Title**: *A Unified Convergence Rate Analysis of The Accelerated Smoothed Gap Reduction Algorithm*
 - **Author**: Quoc Tran-Dinh (2021)
 - **Source**: [https://arxiv.org/abs/2104.01314](https://arxiv.org/abs/2104.01314) (`arXiv:2104.01314v2`, `OptLetter2021_Revision_June.tex`)

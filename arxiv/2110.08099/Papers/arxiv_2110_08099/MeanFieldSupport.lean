@@ -26,7 +26,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 This module establishes the a priori phase-space support contraction (``) and
 $L^\infty$ density bound (`main.tex:1052-1060` & `1072-1077`) for weak solutions of the
-topological Cucker–Smale equation in Section 4 of Benedetto–Caglioti–Rossi (`arXiv:2110.08099v1`),
+topological Cucker–Smale equation in Section 4 of Benedetto–Caglioti–Rossi (`arXiv:2110.08099v2`),
 along with integral Grönwall perturbation tools used in Theorem 4.1 (`MeanFieldWellPosedness`).
 
 ## Main declarations

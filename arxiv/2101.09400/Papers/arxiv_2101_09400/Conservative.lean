@@ -20,7 +20,7 @@ public import Papers.arxiv_2101_09400.Defs
 
 This module formalizes Section 2 (`eq:pendulum-phase`, `eq:var-par1`, `lemm:estimate`) of
 Jaime Arango, *Oscillation time and damping coefficients in a nonlinear pendulum*
-(`arXiv:2101.09400v1`):
+(`arXiv:2101.09400v2`):
 1. Duhamel's variation-of-parameters representation (`eq:var-par1`) for forced underdamped linear
    oscillators `u'' + 2 * α * u' + u = g(t)` and for the nonlinear pendulum (`eq:pendulum-phase`),
    proved via angle-addition factorization without differentiation under the integral sign.

@@ -40,7 +40,7 @@ and norm-squared variances, and unconditional $L^4$ Gaussian-shift continuity un
 
 ## Source correspondence
 
-- `arXiv:2111.09447v1` (`paper_revised_toarxiv.tex`): Section 4
+- `arXiv:2111.09447v3` (`paper_revised_toarxiv.tex`): Section 4
   (`\eqref{eq:cb_bias_var}`), Section 4.2 & Appendix E.2.
 
 ## Formalization Notes

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yun Kuen Cheung, Stefanos Leonardos,
    Georgios Piliouras, "Learning in Markets: Greed Leads to Chaos but Following the Price is
-   Right", arXiv:2103.08529 (v1), https://arxiv.org/abs/2103.08529. Original paper copyright (c)
+   Right", arXiv:2103.08529 (v2), https://arxiv.org/abs/2103.08529. Original paper copyright (c)
    2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -22,7 +22,7 @@ import Mathlib.Topology.MetricSpace.Bounded
 /-!
 # Symmetric Gradient Ascent, Invariant Intervals, Period-Three Points, and Li-Yorke Chaos
 
-Formalization of the gradient ascent chaos results in `arXiv:2103.08529v1` under standard Lean
+Formalization of the gradient ascent chaos results in `arXiv:2103.08529v2` under standard Lean
 axioms: symmetric Cournot reduction (`eq:grad_ascent`), normal-form conjugacy (`gaNormMap`),
 equivalence with `Dynamics.IsLiYorkeChaoticOn` (`def:liyorke`), Lemma 13 (`lem:invariant`),
 Proposition 14 (`lem:periodic_3`), and Theorem 6 (`thm:liyorke`).

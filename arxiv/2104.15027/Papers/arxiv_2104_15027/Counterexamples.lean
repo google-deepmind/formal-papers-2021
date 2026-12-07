@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lorenzo Miretti, Emil Björnson, David
    Gesbert, "Team MMSE Precoding with Applications to Cell-free Massive MIMO", arXiv:2104.15027
-   (v1), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
+   (v2), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -35,13 +35,12 @@ repaired side conditions in `DualityPower.lean`, `DualityBoundary.lean`, and
 
 ## Source correspondence
 
-* `ms.tex` (`arXiv:2104.15027v1`):
-  * Theorem `\label{th:duality_WMSE}` (`ms.tex:131-136`): unqualified `R ∈ ℝ^K` sign omission and
+* `ms.tex` (`arXiv:2104.15027v2`):
+  * Theorem 1 (`ms.tex:131-136`): unqualified `R ∈ ℝ^K` sign omission and
     unqualified sum-power equality `∑_l 𝔼[‖x_l‖^2] = P_{sum}` for vanishing optimal precoders.
-  * Theorem `\label{th:quadratic_teams_new}` (`ms.tex:179-183`), Lemma `\label{lem:sufficiency}`
-    (`ms.tex:549-563`), and Lemma `\label{lem:bound}` (`ms.tex:187-194`): statement-level diagonal
-    zig-zag counterexample exhibiting a nonzero finite-MSE stationary team precoder under
-    `𝔼[‖Q‖_F^2] < ∞` alone (see `Papers/arxiv-2104.15027/README.md`).
+  * Theorem 3 (`ms.tex:179-183`), Lemma 5 (`ms.tex:549-563`), and Lemma 1 (`ms.tex:187-194`):
+    statement-level diagonal zig-zag counterexample exhibiting a nonzero finite-MSE stationary
+    team precoder under `𝔼[‖Q‖_F^2] < ∞` alone (see `README.md`).
 -/
 
 public section
@@ -80,8 +79,8 @@ private lemma iIndepFun_dirac {Ω ι : Type*} [MeasurableSpace Ω] [MeasurableSi
       Finset.prod_eq_zero hi₀ hi₀_zero
     rw [h1, h2]
 
-/-- Unqualified negative-rate counterexample to Theorem 1 (`ms.tex:131-135`,
-`\label{th:duality_WMSE}`): with `R = (-1, -1) ∈ ℝ^2` (omitting `R ≥ 0`), all standing assumptions
+/-- Unqualified negative-rate counterexample to Theorem 1 (`ms.tex:131-135`):
+with `R = (-1, -1) ∈ ℝ^2` (omitting `R ≥ 0`), all standing assumptions
 and `R_k ≤ -log₂(MSE_k)` hold, yet `R ∉ hardeningRateRegion`. -/
 theorem th_duality_WMSE_unqualified_negative_rate :
     let μ : Measure PUnit.{1} := Measure.dirac ()
@@ -130,8 +129,8 @@ theorem th_duality_WMSE_unqualified_negative_rate :
     norm_num [R] at h0
   exact ⟨hprob, by omega, hind, hQ, ht, hw, hPsum, hR_le, hR_not⟩
 
-/-- Unqualified zero-precoder power-equality counterexample to Theorem 1 (`ms.tex:131-136`,
-`\label{th:duality_WMSE}`): when `H = 0`, the unique team-optimal precoders are `t_k = 0`,
+/-- Unqualified zero-precoder power-equality counterexample to Theorem 1 (`ms.tex:131-136`):
+when `H = 0`, the unique team-optimal precoders are `t_k = 0`,
 achieving `R_k = -log₂(MSE_k(t_k)) = 0`, yet no nonnegative power allocation achieves
 `avgTransmitPower μ t p = Psum`. -/
 theorem th_duality_WMSE_unqualified_zero_precoder_power :

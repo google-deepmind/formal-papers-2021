@@ -71,7 +71,7 @@ checks live in `Papers.arxiv_2105_06797.Tables`):
   counterexamples (`Heisenberg3`, `FiliformMu1Zero`) are formalized in `Tables.lean`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_06797
 

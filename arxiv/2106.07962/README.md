@@ -1,5 +1,7 @@
 # Formalization of *Cyclic codes over a non-chain ring $R_{e,q}$ and their application to LCD codes* (`arXiv:2106.07962v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, module system) formalization of the paper by Habibul Islam, Edgar Martínez-Moro, and Om Prakash (`arXiv:2106.07962v1`). All declarations in `Papers/arxiv_2106_07962/` reside in `namespace Papers.arxiv_2106_07962` and are verified with zero `sorry`s under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) using canonical shared carriers from `Mathlib`, `TauCeti`, and `PaperLib.InformationTheory.Coding`.
 
 ## Source & Attribution

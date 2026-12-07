@@ -22,7 +22,7 @@ import TauCeti.Geometry.MeasureTheory.Rectifiable.TangentCone
 
 This module formalizes Lemma 6.3 (`\label{euccone}`, lines 783–808) and Theorem 6.2
 (`\label{eucpr1}`, lines 773–833) of Section 6 (`\label{euclid}`) in Pertti Mattila's
-*Parabolic rectifiability, tangent planes and tangent measures* (`arXiv:2103.16401v2`):
+*Parabolic rectifiability, tangent planes and tangent measures* (`arXiv:2103.16401v4`):
 
 * `ParabolicSpace.isVerticalPlane_sup_verticalAxis_of_not_le_horizontal` and
   `ParabolicSpace.exists_euclideanCone_inter_closedBall_subset_parabolicCone`: Lemma 6.3, showing

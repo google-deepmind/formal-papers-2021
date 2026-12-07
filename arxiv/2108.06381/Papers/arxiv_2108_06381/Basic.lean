@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gerdus Benade, Nam Ho-Nguyen, J. N. Hooker,
-   "Political districting without geography", arXiv:2108.06381 (v1),
+   "Political districting without geography", arXiv:2108.06381 (v2),
    https://arxiv.org/abs/2108.06381. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 # Political Districting without Geography: Core Definitions
 
 This module defines the non-geographical two-party political districting framework of
-Benadè, Ho-Nguyen, and Hooker (`arXiv:2108.06381v1`, Section 2 and Section 5.1).
+Benadè, Ho-Nguyen, and Hooker (`arXiv:2108.06381v2`, Section 2 and Section 5.1).
 
 ## Main declarations
 
@@ -51,7 +51,7 @@ Benadè, Ho-Nguyen, and Hooker (`arXiv:2108.06381v1`, Section 2 and Section 5.1)
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2108.06381v1`): Table `ta:symbols` (lines
+- `main.tex` (`arXiv:2108.06381v2`): Table `ta:symbols` (lines
   609–631), Section 2 (lines 588–648), Section 4 (lines 740–757), and Section 5.1 (lines
   786–807).
 -/

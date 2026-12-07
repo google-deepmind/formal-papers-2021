@@ -28,7 +28,7 @@ import TauCeti.Analysis.Calculus.Gradient
 # Section 2.2 Main Theorems: Optimal Control to Hamiltonian System and Pre-Dual Reformulation
 
 Formalizes the forward-control-to-Hamiltonian reduction and envelope theory from Section 2.2
-of `arXiv:2111.02636v1` under standard Lean axioms:
+of `arXiv:2111.02636v2` under standard Lean axioms:
 
 * `controlledState_trunc_indist`: horizon-`T` truncation of admissible controlled trajectories.
 * `norm_hamOpA_zero_le` and `integrableOn_norm_sq_hamOpA_zero`: uniform bound and $L^2((0,T])$

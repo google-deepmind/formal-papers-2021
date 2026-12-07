@@ -26,7 +26,7 @@ This module formalizes the sign-cone and right-hand side representation results 
 nonnegative half-line $\mathbb{R}^+ = [0, \infty)$ for one-dimensional autonomous dynamical systems
 from Subsection 3.1 of Manh Tuan Hoang, *A novel second-order nonstandard finite difference method
 for solving one-dimensional autonomous dynamical systems*
-(`TuanHM_ver2.tex`, `arXiv:2105.15196v2`).
+(`TuanHM_ver2.tex`, `arXiv:2105.15196v3`).
 
 Given a right-hand side function $f : \mathbb{R} \to \mathbb{R}$ on $[0, \infty)$, we formalize:
 1. The nonnegative and nonpositive function cones `Papers.«arxiv-2105.15196».nonnegCone`
@@ -116,7 +116,7 @@ Given a right-hand side function $f : \mathbb{R} \to \mathbb{R}$ on $[0, \infty)
 
 ## Source discrepancies
 
-* In `arXiv:2105.15196v2` (`TuanHM_ver2.tex`, lines 258–266), Step 2 of the proof of
+* In `arXiv:2105.15196v3` (`TuanHM_ver2.tex`, lines 258–266), Step 2 of the proof of
   `\label{theorem1}` for $f(0) > 0$ sets $g(y) = f(y) - f(0)$ and applies Step 1 to $g$. Because
   Step 1 invokes `\label{Lemma1}`, which assumes finitely many zeros on $\mathbb{R}^+$, that
   intermediate step does not apply verbatim when $f(y) = f(0)$ has infinitely many solutions even

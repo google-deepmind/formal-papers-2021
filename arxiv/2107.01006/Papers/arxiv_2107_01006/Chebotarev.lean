@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alexander J. Sutherland, "G.N. Chebotarev's
-   "On the Problem of Resolvents"", arXiv:2107.01006 (v1), https://arxiv.org/abs/2107.01006.
+   "On the Problem of Resolvents"", arXiv:2107.01006 (v2), https://arxiv.org/abs/2107.01006.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Papers.arxiv_2107_01006.Wiman
 # Chebotarev's $(n - 6)$-Parameter Resolvent Theorem ($n \ge 21$)
 
 This module proves the main theorem of G. N. Chebotarev's 1954 paper "On the Problem of
-Resolvents" (English translation `arXiv:2107.01006v1`): for every degree $n \ge 21$ over a
+Resolvents" (English translation `arXiv:2107.01006v2`): for every degree $n \ge 21$ over a
 characteristic-zero ground field $k$, the general algebraic equation
 $f(x) = x^n + a_1 x^{n-1} + \dots + a_n = 0$ over $k(a_1, \dots, a_n)$ admits an
 $(n - 6)$-parameter resolvent (and in fact a normalized $(n - 6)$-parameter resolvent
@@ -52,7 +52,7 @@ All results are proved under standard Lean axioms (`propext`, `Classical.choice`
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2107.01006v1`):
+- `main.tex` (`arXiv:2107.01006v2`):
   - Wiman's $(m - 5)$-parameter resolvent for $m \ge 10$ (lines 278–286):
     `wiman_theorem_normalized`, `wiman_theorem`.
   - Main theorem for $n \ge 21$ (lines 349–382):

@@ -29,7 +29,7 @@ sources:
     url: "https://arxiv.org/abs/2105.01303"
     source_category: "arxiv"
     arxiv: "2105.01303"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     submitted_date: "2021-05-04"
     updated_date: "2022-07-09"
     doi: "10.1137/21M1418629"

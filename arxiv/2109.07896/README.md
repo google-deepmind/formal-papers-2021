@@ -1,10 +1,12 @@
 # Distributionally Robust Optimal Power Flow with Contextual Information
 
-Formalization in Lean 4 (`v4.36.0`, `module` system) of the mathematical formulation, contextual trimmings-based ambiguity set, CVaR joint-chance-constraint reformulation, and worst-case expected cost LP reduction from **Distributionally Robust Optimal Power Flow with Contextual Information** (`arXiv:2109.07896v2`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization in Lean 4 (`v4.36.0`, `module` system) of the mathematical formulation, contextual trimmings-based ambiguity set, CVaR joint-chance-constraint reformulation, and worst-case expected cost LP reduction from **Distributionally Robust Optimal Power Flow with Contextual Information** (`arXiv:2109.07896v3`).
 
 ## Formalization Notes
 
-Reference source: `arXiv:2109.07896v2` (staged revision `arxiv_new.tex`, updated `2022-10-04`; *Distributionally Robust Optimal Power Flow with Contextual Information*, Adrián Esteban-Pérez and Juan M. Morales).
+Reference source: `arXiv:2109.07896v3` (staged revision `arxiv_new.tex`, updated `2022-10-04`; *Distributionally Robust Optimal Power Flow with Contextual Information*, Adrián Esteban-Pérez and Juan M. Morales).
 
 All Lean declarations referenced below reside in `namespace Papers.arxiv_2109_07896.DCOPF`.
 
@@ -35,7 +37,7 @@ All Lean declarations referenced below reside in `namespace Papers.arxiv_2109_07
 - **Title**: *Distributionally Robust Optimal Power Flow with Contextual Information*
 - **Authors**: Adrián Esteban-Pérez and Juan M. Morales
 - **Copyright**: Copyright © 2021 Adrián Esteban-Pérez and Juan M. Morales (retained by the authors under CC BY 4.0)
-- **Source**: [arXiv:2109.07896v2](https://arxiv.org/abs/2109.07896v2) (`https://arxiv.org/abs/2109.07896`; staged compiled LaTeX source `arxiv_new.tex`, initial submission date `2021-09-16`, v2 revision date `2022-10-04`)
+- **Source**: [arXiv:2109.07896v3](https://arxiv.org/abs/2109.07896v3) (`https://arxiv.org/abs/2109.07896`; staged compiled LaTeX source `arxiv_new.tex`, initial submission date `2021-09-16`, v2 revision date `2022-10-04`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`), [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/) (legal code: [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Disclaimer of Warranties**: The source material and this adapted formalization are provided on an "as-is" basis without warranties or representations of any kind (see Section 5 of CC BY 4.0, [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and `README.md` are an AI-generated formalization adapted from the source preprint, translating and formalizing its mathematical definitions, statements, and proofs in Lean 4. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -44,7 +46,7 @@ All Lean declarations referenced below reside in `namespace Papers.arxiv_2109_07
 
 All formalized theorems compile under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `sorry`s.
 
-- **Covered**: All mathematical definitions, models, examples, propositions, and structural theorems in Sections 2–4 and Appendices A–B of `arXiv:2109.07896v2` (`arxiv_new.tex`), together with concrete three-bus operational witnesses and a physical two-wind-plant counterexample for the Section 4 aggregation gap.
+- **Covered**: All mathematical definitions, models, examples, propositions, and structural theorems in Sections 2–4 and Appendices A–B of `arXiv:2109.07896v3` (`arxiv_new.tex`), together with concrete three-bus operational witnesses and a physical two-wind-plant counterexample for the Section 4 aggregation gap.
 - **Outside scope**: The empirical IEEE 118-bus / GEFCom 2014 / CPLEX 20.1.0 numerical experiments in Section 5, and the external `Supplementary_material_EJOR.pdf` referenced in `arxiv_new.tex` (which is not present in the staged LaTeX source archive).
 
 ## Module Structure

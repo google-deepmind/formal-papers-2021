@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Felix G. Jones, Gideon Simpson, "Iterate
-   Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problem", arXiv:2110.03045,
+   Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problems", arXiv:2110.03045,
    https://arxiv.org/abs/2110.03045. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -11,13 +11,13 @@ module
 -/
 
 public import Papers.arxiv_2110_03045.FilterAlgebra
-public import Papers.arxiv_2110_03045.HilbertScaleEquiv
 public import Papers.arxiv_2110_03045.OperatorCalculus
 
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Papers.arxiv_2110_03045.HilbertScaleEquiv
 import TauCeti.Analysis.InnerProductSpace.Parseval
 
 /-!
@@ -26,8 +26,8 @@ import TauCeti.Analysis.InnerProductSpace.Parseval
 Analysis of iterate-averaged 3DVAR in separable infinite-dimensional real Hilbert spaces under
 `Assumption 1`, establishing:
 * The operator gain $\mathcal{K} = \alpha^{-1} \Sigma^{1/2} r_{1,\alpha}(B^* B) B^*$ and
-  exact bias-variance filter representations (`Lemma 2.7`),
-* Auxiliary source existence (`\eqref{e:auxbias}`) and squared bias decay
+  exact bias-variance filter representations (`Lemma 2.8`),
+* Auxiliary source existence (Equation (1.15)) and squared bias decay
   (`Proposition 4.1`).
 
 Variance decay (`Proposition 4.2`) and total MSE convergence (`Theorem 1.6`) are proved in
@@ -42,21 +42,20 @@ Variance decay (`Proposition 4.2`) and total MSE convergence (`Theorem 1.6`) are
 * `Papers.arxiv_2110_03045.AssumptionOne.threeDVarGain`: the 3DVAR gain operator
   $\mathcal{K} : Y \toL[\mathbb{R}] X$ satisfying
   $(\Sigma A^* A + \alpha I)\mathcal{K} = \Sigma A^*$.
-* `Papers.arxiv_2110_03045.AssumptionOne.threeDVarBiasTerm_eq`: Lemma 2.7 (`\eqref{e:bias2}`).
-* `Papers.arxiv_2110_03045.AssumptionOne.threeDVarVarTerm_eq`: Lemma 2.7 (`\eqref{e:var2}`).
+* `Papers.arxiv_2110_03045.AssumptionOne.threeDVarBiasTerm_eq`: Lemma 2.8 (Equation (2.4)).
+* `Papers.arxiv_2110_03045.AssumptionOne.threeDVarVarTerm_eq`: Lemma 2.8 (Equation (2.5)).
 * `Papers.arxiv_2110_03045.AssumptionOne.exists_auxBias_sol`: existence of $z_0 \in X$ solving
-  `\eqref{e:auxbias}` when $1 \le s \le \nu + 2$.
+  Equation (1.15) when $1 \le s \le \nu + 2$.
 * `Papers.arxiv_2110_03045.AssumptionOne.general3DVar_bias_norm_sq_le_of_auxBias`,
   `Papers.arxiv_2110_03045.AssumptionOne.general3DVar_bias_norm_sq_le`: Proposition 4.1.
 
 ## Source correspondence
 
-Corresponds to Assumption 1 (`\label{a1}`, lines 200--220), Lemma 2.7 (`\label{l:avgident2}`,
-lines 576--607), and Proposition 4.1 (`\label{p:generalbias}`, lines 758--790) of
-`main.tex` (`arXiv:2110.03045`).
+Corresponds to Assumption 1 (lines 200--220), Lemma 2.8 (lines 576--607), and Proposition 4.1
+(lines 758--790) of `main.tex` (`arXiv:2110.03045`).
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory ProbabilityTheory Topology
 open scoped BigOperators ENNReal NNReal RealInnerProductSpace
@@ -69,10 +68,10 @@ section General3DVAR
 * `bX` is an orthonormal eigenbasis of the trace-class positive-definite self-adjoint prior
   covariance $\Sigma$ with eigenvalues $\sigma_i > 0$ and $\sum_i \sigma_i < \infty$.
 * $A : X \toL[\mathbb{R}] Y$ is a compact forward operator satisfying the Hilbert-scale norm
-  equivalence $C^{-1} \|x\|_\nu \le \|A x\| \le C \|x\|_\nu$ (`\eqref{e:Hscale}`) with $C > 1$
+  equivalence $C^{-1} \|x\|_\nu \le \|A x\| \le C \|x\|_\nu$ (Equation (1.6)) with $C > 1$
   and $\nu > 0$.
 * The initial error $u_0 - u^\dagger$ satisfies $u_0 - u^\dagger \in \mathrm{Dom}(\Sigma^{-s/2})$
-  for $0 \le s \le \nu + 2$ (`\eqref{e:datacond}`). -/
+  for $0 \le s \le \nu + 2$ (Equation (1.7)). -/
 structure AssumptionOne {ιX X Y : Type*}
     [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
     [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [CompleteSpace Y]
@@ -123,7 +122,7 @@ noncomputable def covOp (h : AssumptionOne bX σ A α γ C ν s u₀ u_true) : X
   bX.diagonalCLM σ h.bddAbove_abs_sigma
 
 /-- The square root $\Sigma^{1/2}$ of the prior covariance operator. -/
-noncomputable def covSqrtOp (h : AssumptionOne bX σ A α γ C ν s u₀ u_true) : X →L[ℝ] X :=
+@[expose] noncomputable def covSqrtOp (h : AssumptionOne bX σ A α γ C ν s u₀ u_true) : X →L[ℝ] X :=
   rpowOp bX σ (fun i ↦ (h.sigma_pos i).le) h.bddAbove_abs_sigma (1 / 2) (by norm_num)
 
 /-- Definitional unfolding of `covSqrtOp`. -/
@@ -131,7 +130,7 @@ theorem covSqrtOp_def (h : AssumptionOne bX σ A α γ C ν s u₀ u_true) :
     h.covSqrtOp =
       rpowOp bX σ (fun i ↦ (h.sigma_pos i).le) h.bddAbove_abs_sigma (1 / 2) (by norm_num) := rfl
 
-/-- The whitened forward operator $B = A \Sigma^{1/2} : X \toL[\mathbb{R}] Y$ (`\eqref{e:Bdef}`). -/
+/-- The whitened forward operator $B = A \Sigma^{1/2} : X \toL[\mathbb{R}] Y$ (Equation (1.16)). -/
 noncomputable def whitenedOp (h : AssumptionOne bX σ A α γ C ν s u₀ u_true) : X →L[ℝ] Y :=
   A.comp h.covSqrtOp
 
@@ -139,7 +138,7 @@ theorem covSqrtOp_isSelfAdjoint (h : AssumptionOne bX σ A α γ C ν s u₀ u_t
     IsSelfAdjoint h.covSqrtOp := by
   rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric]
   intro x y
-  rw [covSqrtOp, rpowOp_def]
+  rw [h.covSqrtOp_def, rpowOp_def]
   exact bX.inner_diagonalCLM_symm _ _ x y
 
 theorem covSqrtOp_comp_covSqrtOp (h : AssumptionOne bX σ A α γ C ν s u₀ u_true) :
@@ -216,7 +215,7 @@ theorem gramOp_eq_diagonalCLM (h : AssumptionOne bX σ A α γ C ν s u₀ u_tru
       h.gramOp_isCompact h.gramOp_isSelfAdjoint h.gramOp_pos)))).2.2.2
 
 /-- The $\theta = 1$ Hilbert-scale norm equivalence between $\Sigma$ and $B^* B$ deduced from
-`Assumption 1` (`\eqref{e:Hscale}`). -/
+`Assumption 1` (Equation (1.6)). -/
 theorem gram_scale_one_equiv (h : AssumptionOne bX σ A α γ C ν s u₀ u_true) (x : X) :
     C⁻¹ * bX.hilbertScaleNorm σ ((1 + ν) / 2) x ≤
         h.gramEigenbasis.hilbertScaleNorm h.gramEigval (1 / 2) x ∧
@@ -244,7 +243,7 @@ theorem gram_scale_one_equiv (h : AssumptionOne bX σ A α γ C ν s u₀ u_true
   exact ⟨h.A_scale_lower (h.covSqrtOp x), h.A_scale_upper (h.covSqrtOp x)⟩
 
 /-- **3DVAR gain operator** $\mathcal{K} = \alpha^{-1} \Sigma^{1/2} r_{1,\alpha}(B^* B) B^* :
-Y \toL[\mathbb{R}] X$ (`\eqref{e:3DVAR}`, Lemma 2.7). -/
+Y \toL[\mathbb{R}] X$ (Equation (1.4), Lemma 2.8). -/
 noncomputable def threeDVarGain (h : AssumptionOne bX σ A α γ C ν s u₀ u_true) : Y →L[ℝ] X :=
   α⁻¹ • (h.covSqrtOp.comp
     ((rFilterOp h.gramEigenbasis h.gramEigval h.gramEigval_nonneg 1 α h.alpha_pos).comp
@@ -261,7 +260,7 @@ theorem whitenedOp_adjoint (h : AssumptionOne bX σ A α γ C ν s u₀ u_true) 
     (A.adjoint z)
 
 /-- Resolvent identity $(\Sigma A^* A + \alpha I)\mathcal{K} = \Sigma A^*$ confirming that
-`threeDVarGain` satisfies the 3DVAR equation `\eqref{e:3DVAR}`. -/
+`threeDVarGain` satisfies the 3DVAR equation (Equation (1.4)). -/
 theorem covOp_mul_adjoint_mul_add_smul_comp_threeDVarGain
     (h : AssumptionOne bX σ A α γ C ν s u₀ u_true) :
     (h.covOp.comp (A.adjoint.comp A) + α • ContinuousLinearMap.id ℝ X).comp h.threeDVarGain =
@@ -418,7 +417,7 @@ private theorem covSqrtOp_bias_identity (h : AssumptionOne bX σ A α γ C ν s 
     rw [hneg] at hmain
     exact hmain
 
-/-- **Lemma 2.7 (`\label{l:avgident2}`, bias identity `\eqref{e:bias2}`)**:
+/-- **Lemma 2.8 (bias identity, Equation (2.4))**:
 when $u_0 - u^\dagger = \Sigma^{1/2} w_0$ (i.e. $w_0 = \Sigma^{-1/2}(u_0 - u^\dagger)$),
 $$\bar{I}_n^{\mathrm{bias}} = \frac{\alpha}{n} \Sigma^{1/2} q_{n,\alpha}(B^* B) w_0.$$ -/
 theorem threeDVarBiasTerm_eq (h : AssumptionOne bX σ A α γ C ν s u₀ u_true)
@@ -429,7 +428,7 @@ theorem threeDVarBiasTerm_eq (h : AssumptionOne bX σ A α γ C ν s u₀ u_true
   rw [← hw₀]
   exact h.covSqrtOp_bias_identity w₀ n
 
-/-- **Lemma 2.7 (`\label{l:avgident2}`, variance identity `\eqref{e:var2}`)**:
+/-- **Lemma 2.8 (variance identity, Equation (2.5))**:
 $$\bar{I}_n^{\mathrm{var}} =
   \frac{1}{n} \sum_{j=1}^n \Sigma^{1/2} q_{n - j + 1, \alpha}(B^* B) B^* \eta_j.$$ -/
 theorem threeDVarVarTerm_eq (h : AssumptionOne bX σ A α γ C ν s u₀ u_true)
@@ -573,7 +572,7 @@ theorem hilbertScaleNorm_add_sq_le_of_nonneg {ι H : Type*} [NormedAddCommGroup 
           2 * ((μ i) ^ (2 * r) * (b.repr y i) ^ 2) := by ring
 
 /-- Existence and norm bound for the auxiliary bias source element $z_0 \in X$ solving
-$\Sigma^{-1/2}(u_0 - u^\dagger) = (B^* B)^{\frac{s-1}{2(1+\nu)}} z_0$ (`\eqref{e:auxbias}`)
+$\Sigma^{-1/2}(u_0 - u^\dagger) = (B^* B)^{\frac{s-1}{2(1+\nu)}} z_0$ (Equation (1.15))
 when $1 \le s \le \nu + 2$. -/
 theorem exists_auxBias_sol (h : AssumptionOne bX σ A α γ C ν s u₀ u_true) (hs1 : 1 ≤ s) :
     ∃ z₀ : X,
@@ -683,7 +682,7 @@ theorem exists_auxBias_sol (h : AssumptionOne bX σ A α γ C ν s u₀ u_true) 
     rw [hdiv_eq', hw₀_scale.2] at h2
     exact h2
 
-/-- **Proposition 4.1 (`\label{p:generalbias}`, auxiliary-source form)**:
+/-- **Proposition 4.1 (auxiliary-source form)**:
 when $1 \le s \le \nu + 2$, $z_0 \in X$ satisfies
 $\Sigma^{-1/2}(u_0 - u^\dagger) = (B^* B)^{\frac{s-1}{2(1+\nu)}} z_0$, and $t \in [0, \nu]$,
 $$\|\bar{I}_n^{\mathrm{bias}}\|_t^2 \le

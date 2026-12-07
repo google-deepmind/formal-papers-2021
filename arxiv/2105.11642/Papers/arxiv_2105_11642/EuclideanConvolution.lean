@@ -21,7 +21,7 @@ import TauCeti.Analysis.Fourier.LpSpace
 # Iterated Convolutions and Dual Lower Bounds on $\mathbb{R}^n$
 
 This module provides the Euclidean convolution, $L^{2j}$ upper majorant, dual infimum lower
-bound, and $L^p$ continuity lemmas used in the proof of Appendix A Theorem A.2 of John J. F.
+bound, and $L^p$ continuity lemmas used in the proof of Appendix A Theorem A.1 of John J. F.
 Fournier, *Fourier majorants that match norms*
 (`arXiv:2105.11642`):
 
@@ -38,14 +38,14 @@ Fournier, *Fourier majorants that match norms*
 
 ## Source correspondence
 
-* `main.tex`: Appendix A, proof of Theorem A.2.
+* `main.tex:1617`: Appendix A, proof of Theorem A.1.
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -71,6 +71,10 @@ def realConvPow : ℕ → (E → ℝ) → (E → ℝ)
   | 0, _ => 0
   | 1, d => d
   | k + 2, d => (realConvPow (k + 1) d) ⋆[ContinuousLinearMap.mul ℝ ℝ] d
+
+lemma complexConvPow_one (g : E → ℂ) : complexConvPow 1 g = g := by rfl
+
+lemma realConvPow_one (d : E → ℝ) : realConvPow 1 d = d := by rfl
 
 lemma integrable_and_bdd_convolution_complex {f₁ f₂ : E → ℂ}
     (hf₁ : Integrable f₁ (volume : Measure E)) (hf₂ : Integrable f₂ (volume : Measure E))
@@ -494,7 +498,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E]
 
 /-- Lower bound `1 / ‖f‖ ≤ K_p(𝓕_p f)` for `p = 2j / (2j - 1)` (`j ≥ 2`) and `‖f‖ ≠ 0`
-(Appendix A, proof of Theorem A.2 `\label{real-th}`). -/
+(Appendix A, proof of Theorem A.1, `main.tex:1617`). -/
 lemma one_div_norm_le_euclideanDualInf {j : ℕ} (hj : 2 ≤ j)
     [Fact (1 ≤ specialExponent j)]
     (f : Lp ℂ (specialExponent j) (volume : Measure E)) (hf : ‖f‖ ≠ 0) :
@@ -778,7 +782,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E]
 
 /-- Continuity of `lpIntegerMajorantPowerLp hj : L^{2j}(E) → L^{2j/(2j-1)}(E)`
-(Appendix A, proof of Theorem A.2 `\label{real-th}`). -/
+(Appendix A, proof of Theorem A.1, `main.tex:1617`). -/
 lemma tendsto_lpIntegerMajorantPowerLp {j : ℕ} (hj : 2 ≤ j)
     [Fact (1 ≤ dualEvenExponent j)] [Fact (1 ≤ specialExponent j)]
     {u : ℕ → Lp ℂ (dualEvenExponent j) (volume : Measure E)}

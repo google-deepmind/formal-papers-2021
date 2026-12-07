@@ -26,6 +26,7 @@ sources:
     url: "https://arxiv.org/abs/2109.14928"
     source_category: "arxiv"
     arxiv: "2109.14928"
+    arxiv_version: "v3"
     doi: "10.22331/q-2022-07-07-758"
     language: "en"
     note: "arXiv open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)."

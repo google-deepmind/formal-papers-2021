@@ -13,10 +13,10 @@ module
 
 public import CslibFrontier.Computability.Circuit.Arithmetic.SPCircuit
 public import CslibFrontier.Computability.Circuit.CompositionDepth
-public import Papers.arxiv_2112_00792.BorderLST
 public import Papers.arxiv_2112_00792.DeterminantalHardness
 public import Papers.arxiv_2112_00792.FastRectMatMul
 
+import Papers.arxiv_2112_00792.BorderLST
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -339,21 +339,112 @@ theorem totalDegree_spFormula_polynomial_le {K : Type*} [CommSemiring K] {N : �
         _ ≤ (s + 1) * (s + 1) ^ p := Nat.mul_le_mul_right _ (Nat.le_succ s)
         _ = (s + 1) ^ (p + 1) := (pow_succ' (s + 1) p).symm
 
-/-- Degree bound for a simple `SPCircuit`:
-`c.polynomial.totalDegree ≤ (c.size + N + 1) ^ ((2 * c.productDepth + 1) * c.productDepth)`. -/
+private theorem totalDegree_program_trace_le {K : Type*} [CommSemiring K] {N : ℕ} :
+    ∀ {g : ℕ} (p : Program (sigmaPiSignature K) N g),
+      (∀ (k : Fin g) (m : ℕ), (p.lines k).op = SigmaPiOp.mul m →
+        Function.Injective (p.lines k).wires) →
+      ∀ w : Wire N g,
+        (p.trace (sigmaPiInterpretationWith K MvPolynomial.C) X w).totalDegree ≤
+          (g + N) ^ (p.wireDepthsWith SigmaPiOp.mulCost w)
+  | 0, .empty, _, w => by
+    cases w with
+    | input i =>
+      simp only [Program.trace_input, Program.wireDepthsWith_input, pow_zero]
+      rw [MvPolynomial.X]
+      exact (MvPolynomial.totalDegree_monomial_le _ (1 : K)).trans_eq (by simp)
+    | gate k => exact k.elim0
+  | g + 1, .gate p line, hp, w => by
+    have hp_prev : ∀ (k : Fin g) (m : ℕ), (p.lines k).op = SigmaPiOp.mul m →
+        Function.Injective (p.lines k).wires := by
+      intro k m hkm
+      have hline_cast : ((p.gate line).lines k.castSucc) =
+          (p.lines k).mapWires Wire.Renaming.castSucc :=
+        Program.lines_gate_castSucc p line k
+      have hop : ((p.gate line).lines k.castSucc).op = SigmaPiOp.mul m := by
+        simpa [hline_cast] using hkm
+      have hinj := hp k.castSucc m hop
+      rw [hline_cast] at hinj
+      exact fun a b hab => hinj (congrArg Wire.Renaming.castSucc hab)
+    have hline_inj : ∀ m : ℕ, line.op = SigmaPiOp.mul m → Function.Injective line.wires := by
+      intro m hm
+      have hline_last : ((p.gate line).lines (Fin.last g)) =
+          line.mapWires Wire.Renaming.castSucc :=
+        Program.lines_gate_last p line
+      have hop : ((p.gate line).lines (Fin.last g)).op = SigmaPiOp.mul m := by
+        simpa [hline_last] using hm
+      have hinj := hp (Fin.last g) m hop
+      rw [hline_last] at hinj
+      exact fun a b hab => hinj (congrArg Wire.Renaming.castSucc hab)
+    have ih := totalDegree_program_trace_le p hp_prev
+    cases w with
+    | input i =>
+      simp only [Program.trace_input, Program.wireDepthsWith_input, pow_zero]
+      rw [MvPolynomial.X]
+      exact (MvPolynomial.totalDegree_monomial_le _ (1 : K)).trans_eq (by simp)
+    | gate k =>
+      refine Fin.lastCases ?_ (fun j => ?_) k
+      · rcases line with ⟨op, wires⟩
+        rw [Program.trace_gate_last]
+        simp only [Program.wireDepthsWith_gateWire, Program.depthsWith_gate_last,
+          Line.depthWith_eq_sup]
+        cases op with
+        | const a =>
+          simp [sigmaPiInterpretationWith, MvPolynomial.totalDegree_C]
+        | add m c =>
+          simp only [sigmaPiInterpretationWith, SigmaPiOp.mulCost_add, add_zero]
+          set D := Finset.univ.sup fun a => p.wireDepthsWith SigmaPiOp.mulCost (wires a)
+          refine (totalDegree_sum_le Finset.univ _).trans (Finset.sup_le fun j _ => ?_)
+          have hcmul : (C (c j) *
+              p.trace (sigmaPiInterpretationWith K MvPolynomial.C) X (wires j)).totalDegree ≤
+              (p.trace (sigmaPiInterpretationWith K MvPolynomial.C) X (wires j)).totalDegree :=
+            (MvPolynomial.totalDegree_mul _ _).trans (by simp [MvPolynomial.totalDegree_C])
+          refine hcmul.trans ((ih (wires j)).trans ?_)
+          have hdj : p.wireDepthsWith SigmaPiOp.mulCost (wires j) ≤ D :=
+            Finset.le_sup (f := fun a => p.wireDepthsWith SigmaPiOp.mulCost (wires a))
+              (Finset.mem_univ j)
+          exact (Nat.pow_le_pow_left (by omega) _).trans
+            (Nat.pow_le_pow_right (by omega : 0 < g + 1 + N) hdj)
+        | mul m =>
+          simp only [sigmaPiInterpretationWith, SigmaPiOp.mulCost_mul]
+          set D := Finset.univ.sup fun a => p.wireDepthsWith SigmaPiOp.mulCost (wires a)
+          refine (totalDegree_prod_le Finset.univ _).trans ?_
+          have hm_le : m ≤ g + N := by
+            have hcard : Fintype.card (Fin m) ≤ Fintype.card (Wire N g) :=
+              Fintype.card_le_of_injective wires (hline_inj m rfl)
+            rw [Fintype.card_fin, Wire.card] at hcard
+            omega
+          calc ∑ j : Fin m,
+                (p.trace (sigmaPiInterpretationWith K MvPolynomial.C) X (wires j)).totalDegree
+              ≤ ∑ j : Fin m, (g + N) ^ (p.wireDepthsWith SigmaPiOp.mulCost (wires j)) :=
+                Finset.sum_le_sum fun j _ => ih (wires j)
+            _ ≤ ∑ _j : Fin m, (g + 1 + N) ^ D := by
+                refine Finset.sum_le_sum fun j _ => ?_
+                have hdj : p.wireDepthsWith SigmaPiOp.mulCost (wires j) ≤ D :=
+                  Finset.le_sup (f := fun a => p.wireDepthsWith SigmaPiOp.mulCost (wires a))
+                    (Finset.mem_univ j)
+                exact (Nat.pow_le_pow_left (by omega) _).trans
+                  (Nat.pow_le_pow_right (by omega : 0 < g + 1 + N) hdj)
+            _ = m * (g + 1 + N) ^ D := by
+                rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul]
+            _ ≤ (g + 1 + N) * (g + 1 + N) ^ D := Nat.mul_le_mul_right _ (by omega)
+            _ = (g + 1 + N) ^ (D + 1) := (pow_succ' (g + 1 + N) D).symm
+      · simp only [← Wire.castSucc_gate, Program.trace_gate_castSucc,
+          Program.wireDepthsWith_gate_castSucc]
+        exact (ih (.gate j)).trans (Nat.pow_le_pow_left (by omega) _)
+
+/-- Tight DAG degree bound for a simple `SPCircuit`:
+`c.polynomial.totalDegree ≤ (c.size + N) ^ c.productDepth`. -/
 theorem totalDegree_spCircuit_polynomial_le {K : Type*} [CommSemiring K] {N : ℕ}
     {c : SPCircuit K N} (hc : c.IsSimple) :
-    c.polynomial.totalDegree ≤
-      (c.size + N + 1) ^ ((2 * c.productDepth + 1) * c.productDepth) := by
-  rw [← SPCircuit.polynomial_toSPFormula]
-  refine (totalDegree_spFormula_polynomial_le c.toSPFormula).trans ?_
-  have hnc := SPCircuit.nodeCount_toSPFormula_le hc
-  have hpd := SPCircuit.productDepth_toSPFormula_le c
-  calc c.toSPFormula.nodeCount ^ c.toSPFormula.productDepth
-      ≤ ((c.size + N + 1) ^ (2 * c.productDepth + 1)) ^ c.productDepth :=
-        (Nat.pow_le_pow_left hnc _).trans
-          (Nat.pow_le_pow_right (Nat.one_le_pow _ _ (Nat.succ_pos _)) hpd)
-    _ = (c.size + N + 1) ^ ((2 * c.productDepth + 1) * c.productDepth) := (pow_mul _ _ _).symm
+    c.polynomial.totalDegree ≤ (c.size + N) ^ c.productDepth := by
+  have htrace := totalDegree_program_trace_le c.program hc (c.outputs 0)
+  have h1 : 1 ≤ c.size + N := by
+    have hcard : 0 < Fintype.card (Wire N c.size) := Fintype.card_pos_iff.2 ⟨c.outputs 0⟩
+    rw [Wire.card] at hcard
+    omega
+  have hdp : c.program.wireDepthsWith SigmaPiOp.mulCost (c.outputs 0) ≤ c.productDepth :=
+    c.wireDepthsWith_outputs_le_depthWith SigmaPiOp.mulCost 0
+  exact htrace.trans (Nat.pow_le_pow_right h1 hdp)
 
 /-- Border approximation preserves total degree lower bound: `P.totalDegree ≤ Q.totalDegree`. -/
 theorem totalDegree_le_of_approximates {F : Type*} [Field F] {σ : Type*}

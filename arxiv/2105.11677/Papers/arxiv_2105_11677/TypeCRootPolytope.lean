@@ -53,7 +53,7 @@ dimension $2$ and general dimension $d \ge 2$, all in `namespace Papers.arxiv_21
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2105.11677v1`):
+`main.tex` (`arXiv:2105.11677v3`):
 - Lines 127–132: `typeCLongRootVec`, `typeCLongRootVec_def`, `typeCLongRootVec_apply`,
   `inner_intToEuclidean_typeCLongRootVec`, `typeCRootIntSet`, `typeCRootIntSet_def`,
   `mem_typeCRootIntSet_iff`, `typeCRootPolytope`, `typeCRootPolytope_def`,

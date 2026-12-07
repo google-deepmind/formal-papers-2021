@@ -23,7 +23,7 @@ $\tau \le \pi\chi(P, X)$.
 
 ## Source correspondence
 
-- Specification file: `main.tex` (`arXiv:2109.07214v1`), Section 2
+- Specification file: `main.tex` (`arXiv:2109.07214v2`), Section 2
   (set $\pi$-character $\pi\chi(F, X)$ and Lemma 2.2 proof citing Mednikov `\cite[Lemma 6]{me}`).
 
 ## Formalization Notes

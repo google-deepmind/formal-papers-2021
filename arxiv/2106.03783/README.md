@@ -1,6 +1,8 @@
-# An Information-theoretic Approach to Distribution Shifts (`arXiv:2106.03783v1`)
+# An Information-theoretic Approach to Distribution Shifts (`arXiv:2106.03783v2`)
 
-Lean 4 formalization of Marco Federici, Ryota Tomioka, and Patrick Forré, *"An Information-theoretic Approach to Distribution Shifts"* (`arXiv:2106.03783v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Marco Federici, Ryota Tomioka, and Patrick Forré, *"An Information-theoretic Approach to Distribution Shifts"* (`arXiv:2106.03783v2`).
 
 Every mathematical definition, proposition (Propositions 1–5), appendix proof and derivation (Appendices A, B, C, D, F.3, and G), graphical-model claim (Figures 1(b) and 2(a)), and discrete mutual-information property (all 42 entries of Table 1 on CMNIST, d-CMNIST, and y-CMNIST) in the compiled paper is formalized inside `namespace Papers.arxiv_2106_03783` on canonical `Mathlib`, `TauCeti`, and `PaperLib` probability and information-theoretic carriers. Five local statement discrepancies identified during formalization (in Proposition 3, Appendices B.4.1, B.4.2, and B.8, and one printed entry in Table 1) are accompanied by concrete counterexamples and sharp repaired theorems under `## Formalization Notes`.
 
@@ -11,7 +13,7 @@ Purely empirical neural-network training protocols and plots (Section 4 MLP/CNN 
 - **Title:** An Information-theoretic Approach to Distribution Shifts
 - **Authors:** Marco Federici, Ryota Tomioka, Patrick Forré
 - **Original copyright:** Copyright (c) 2021 the author(s) (Marco Federici, Ryota Tomioka, Patrick Forré)
-- **Source identifier:** `arXiv:2106.03783v1` (https://arxiv.org/abs/2106.03783)
+- **Source identifier:** `arXiv:2106.03783v2` (https://arxiv.org/abs/2106.03783)
 - **Original source license:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/ (legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of warranties (CC BY 4.0 §5):** The original work and this adaptation are provided as-is without warranties of any kind.
 - **Modifications / adaptation notice:** This directory is an AI-generated Lean 4 formalization adapting the mathematical definitions, statements, proofs, and examples from the LaTeX source into machine-checked Lean 4 code. No endorsement by the original authors is implied.
@@ -57,17 +59,17 @@ Purely empirical neural-network training protocols and plots (Section 4 MLP/CNN 
 
 ## Formalization Notes
 
-During formalization of `arXiv:2106.03783v1`, five local statement discrepancies were found, verified by counterexample under standard Lean axioms, and paired with sharp repaired theorems:
+During formalization of `arXiv:2106.03783v2`, five local statement discrepancies were found, verified by counterexample under standard Lean axioms, and paired with sharp repaired theorems:
 
-1. **Proposition 3 (`sections/neurips/framework.tex:88-94`, `sections/neurips/appendix.tex:100-138`, `arXiv:2106.03783v1`):** The literal pointwise statement uses the global selection weight $\alpha = \min\{p(t = 0), p(t = 1)\}$ in $\frac{1}{2\alpha} I(Y; T \mid Z = z)$ rather than the conditional weight $\alpha_z := \min\{p(t = 0 \mid z), p(t = 1 \mid z)\}$. When latent covariate shift makes $p(t = 1 \mid z) \ll \alpha$, the literal global-$\alpha$ inequality fails:
+1. **Proposition 3 (`sections/neurips/framework.tex:88-94`, `sections/neurips/appendix.tex:100-138`, `arXiv:2106.03783v2`):** The literal pointwise statement uses the global selection weight $\alpha = \min\{p(t = 0), p(t = 1)\}$ in $\frac{1}{2\alpha} I(Y; T \mid Z = z)$ rather than the conditional weight $\alpha_z := \min\{p(t = 0 \mid z), p(t = 1 \mid z)\}$. When latent covariate shift makes $p(t = 1 \mid z) \ll \alpha$, the literal global-$\alpha$ inequality fails:
    - Counterexamples: `Papers.arxiv_2106_03783.prop_uebound_literal_counterexample` and `Papers.arxiv_2106_03783.prop_uebound_literal_counterexample_enc`.
    - Sharp repairs: `Papers.arxiv_2106_03783.prop_uebound_pointwise`, `Papers.arxiv_2106_03783.prop_uebound_pointwise_real`, `Papers.arxiv_2106_03783.prop_uebound_ae`, and `Papers.arxiv_2106_03783.prop_uebound_ae_real` using `pointwiseSelectionMinWeight` $\alpha_z$; the original global-$\alpha$ bound holds verbatim under zero latent covariate shift $Z \perp_P T$ (`Papers.arxiv_2106_03783.prop_uebound_of_indepFun` and `Papers.arxiv_2106_03783.prop_uebound_of_indepFun_real`).
 
-2. **Appendix B.4.1 Sason–Verdú $f$-divergence ratio bound (`sections/neurips/appendix.tex:146-162`, `arXiv:2106.03783v1`):** The compiled display writes $\mathrm{JSD} \ge K \cdot \mathrm{KL}$ with $k(r) = f(r)/g(r)$ using unnormalized $f(r) = r \log r$ and $g(r) = \frac{1}{2}[r \log r - (r+1)\log\frac{r+1}{2}]$ (for which $f(r)$ takes negative values on $(0,1)$ and $k(r)$ has limit $4$, not $1$, at $r = 1$, and the ratio direction for upper-bounding $\mathrm{KL}$ by $\mathrm{JSD}$ is $\mathrm{KL} \le (\sup k_{\mathrm{norm}}) \cdot \mathrm{JSD}$):
+2. **Appendix B.4.1 Sason–Verdú $f$-divergence ratio bound (`sections/neurips/appendix.tex:146-162`, `arXiv:2106.03783v2`):** The compiled display writes $\mathrm{JSD} \ge K \cdot \mathrm{KL}$ with $k(r) = f(r)/g(r)$ using unnormalized $f(r) = r \log r$ and $g(r) = \frac{1}{2}[r \log r - (r+1)\log\frac{r+1}{2}]$ (for which $f(r)$ takes negative values on $(0,1)$ and $k(r)$ has limit $4$, not $1$, at $r = 1$, and the ratio direction for upper-bounding $\mathrm{KL}$ by $\mathrm{JSD}$ is $\mathrm{KL} \le (\sup k_{\mathrm{norm}}) \cdot \mathrm{JSD}$):
    - Counterexample: `Papers.arxiv_2106_03783.appendix_b4_sason_literal_counterexample`.
    - Sharp repairs: `Papers.arxiv_2106_03783.tendsto_normSasonK_nhdsNE_one`, `Papers.arxiv_2106_03783.sason_verdu_kl_le_mul_jensenShannonDiv`, and `Papers.arxiv_2106_03783.sason_verdu_kl_le_mul_jensenShannonDiv_fintype` using the normalized convex generators $f_{\mathrm{norm}}(r) = r \log r - r + 1$ and $g_{\mathrm{norm}}(r) = \frac{1}{2}[r\log r - (r+1)\log\frac{r+1}{2}]$ with $k_{\mathrm{norm}}(1) = 4$.
 
-3. **Appendix B.4.2 Gilardoni–Binette Pinsker-type bounds (`sections/neurips/appendix.tex:166-182`, `arXiv:2106.03783v1`):** For the JSD generator $f(t) = \frac{1}{2}[(t+1)\log\frac{2}{t+1} + t\log t]$ in natural logarithms, $f''(1) = \frac{1}{4}$ (not $4$), so $\sqrt{f''(1)/2} = \frac{1}{2\sqrt{2}}$ (or $\frac{1}{\sqrt{2}}$ with standard probability total variation $\mathrm{TV} = \frac{1}{2}\|P - Q\|_1$), rather than $\sqrt{2}$. Combining this with Binette's bound multiplies the right-hand side of the combined inequality (`sections/neurips/appendix.tex:181`) by $\sqrt{2}$ rather than $1/\sqrt{2}$:
+3. **Appendix B.4.2 Gilardoni–Binette Pinsker-type bounds (`sections/neurips/appendix.tex:166-182`, `arXiv:2106.03783v2`):** For the JSD generator $f(t) = \frac{1}{2}[(t+1)\log\frac{2}{t+1} + t\log t]$ in natural logarithms, $f''(1) = \frac{1}{4}$ (not $4$), so $\sqrt{f''(1)/2} = \frac{1}{2\sqrt{2}}$ (or $\frac{1}{\sqrt{2}}$ with standard probability total variation $\mathrm{TV} = \frac{1}{2}\|P - Q\|_1$), rather than $\sqrt{2}$. Combining this with Binette's bound multiplies the right-hand side of the combined inequality (`sections/neurips/appendix.tex:181`) by $\sqrt{2}$ rather than $1/\sqrt{2}$:
    - Exact second derivative and counterexamples: `Papers.arxiv_2106_03783.jsdGen_second_deriv_at_one`, `Papers.arxiv_2106_03783.appendix_b4_gilardoni_literal_counterexample`, and `Papers.arxiv_2106_03783.appendix_b4_binette_literal_counterexample`.
    - Sharp repairs: `Papers.arxiv_2106_03783.tvDist_le_sqrt_eight_mul_jensenShannonDiv`, `Papers.arxiv_2106_03783.probTvDist_le_sqrt_two_mul_jensenShannonDiv`, `Papers.arxiv_2106_03783.inv_sqrt_two_mul_probTvDist_le_sqrt_jensenShannonDiv`, `Papers.arxiv_2106_03783.klDiv_le_ofReal_sqrt_two_mul_binetteConst_mul_sqrt_jensenShannonDiv`, and `Papers.arxiv_2106_03783.klDiv_le_ofReal_sqrt_two_mul_binetteConst_fintype`.
 
@@ -75,5 +77,5 @@ During formalization of `arXiv:2106.03783v1`, five local statement discrepancies
    - Counterexample: `Papers.arxiv_2106_03783.appendix_b8_prior_shift_literal_counterexample`.
    - Sharp repairs: `Papers.arxiv_2106_03783.appendix_b8_prior_shift_matched` (exact normalization and zero test KL when $q(\cdot \mid z) = p(\cdot \mid z, t = 1)$) and `Papers.arxiv_2106_03783.appendix_b8_prior_shift_general_identity` (exact formula with proper normalization $Z_q(z) = \sum_y q(y \mid z) r(y)$ and test-weighted log-ratio expectation for arbitrary $q$).
 
-5. **Table 1 d-CMNIST numerical entry for $I_{t=1}(E; C)$ (`sections/neurips/appendix.tex:456`, `arXiv:2106.03783v1`):** Table 1 prints $I_{t=1}(E; C) = 0.000636$ for d-CMNIST, which is off by a factor of $10$ from the exact value induced by the Appendix C.2 distributions ($\approx 0.00636222$ nats):
+5. **Table 1 d-CMNIST numerical entry for $I_{t=1}(E; C)$ (`sections/neurips/appendix.tex:456`, `arXiv:2106.03783v2`):** Table 1 prints $I_{t=1}(E; C) = 0.000636$ for d-CMNIST, which is off by a factor of $10$ from the exact value induced by the Appendix C.2 distributions ($\approx 0.00636222$ nats):
    - Formal bounds and refutation of the printed value: `Papers.arxiv_2106_03783.dcmnist_train_mutualInfoRV_E_C_bounds` (proving $0.0063 < I_{t=1}(E; C) < 0.0064$) and `Papers.arxiv_2106_03783.dcmnist_table1_erratum_ne` (proving $I_{t=1}(E; C) \neq 0.000636$).

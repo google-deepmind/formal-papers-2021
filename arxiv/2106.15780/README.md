@@ -1,21 +1,23 @@
 # Constructing the Space of Valuations of a Quasi-Polish Space as a Space of Ideals
 
-Lean 4 formalization of Matthew de Brecht's paper *Constructing the space of valuations of a quasi-Polish space as a space of ideals* (`arXiv:2106.15780v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Matthew de Brecht's paper *Constructing the space of valuations of a quasi-Polish space as a space of ideals* (`arXiv:2106.15780v2`).
 
 ## Formalization Notes
 
-All theorem, lemma, and definition statements in Matthew de Brecht's preprint *Constructing the space of valuations of a quasi-Polish space as a space of ideals* (`arXiv:2106.15780v1`, `Arxiv_Valuations.tex`) hold as stated. The two items recorded below concern intermediate proof steps in `Arxiv_Valuations.tex` (`arXiv:2106.15780v1`), together with compiling Lean counterexamples on genuine carriers satisfying every standing assumption of the paper and the repaired arguments used in the formalization.
+All theorem, lemma, and definition statements in Matthew de Brecht's preprint *Constructing the space of valuations of a quasi-Polish space as a space of ideals* (`arXiv:2106.15780v2`, `Arxiv_Valuations.tex`) hold as stated. The two items recorded below concern intermediate proof steps in `Arxiv_Valuations.tex` (`arXiv:2106.15780v2`), together with compiling Lean counterexamples on genuine carriers satisfying every standing assumption of the paper and the repaired arguments used in the formalization.
 
 ### 1. Non-maximal $G \in P$ with $\nu(U_G) = \infty$ in the directedness proof for $f_V(\nu)$
 
-- **Source location**: `Arxiv_Valuations.tex` (`arXiv:2106.15780v1`), lines 299–300 inside the proof of directedness of $f_V(\nu)$ in the lemma "$f_V$ is well-defined and continuous" (lines 221–306).
+- **Source location**: `Arxiv_Valuations.tex` (`arXiv:2106.15780v2`), lines 299–300 inside the proof of directedness of $f_V(\nu)$ in the lemma "$f_V$ is well-defined and continuous" (lines 221–306).
 - **Note**: In verifying $r_i \prec_V s$ for a nonempty subset $F \subseteq \mathrm{dom}(r_i)$ with $P = \{G \subseteq D \mid G \cap F \neq \emptyset\}$, line 299 treats the negation of "$\nu(U_G) < \infty$ for each $G \in P$" by taking an arbitrary $G \in P$ with $\nu(U_G) = \infty$ and applying inequality (5) (`\ref{form:sum3}`, lines 275–278): $M \le \sum_{c \in h(G)} s(c)$. However, lines 271–278 establish (5) only when $h(G) \neq \emptyset$, while line 246 sets $h(G) = \emptyset$ whenever $\nu(U_G) = \nu(V_G)$. If a non-maximal $G \in P$ also satisfies $\nu(V_G) = \infty$, then $\nu(U_G) = \nu(V_G) = \infty$, so the construction sets $h(G) = \emptyset$ and $\sum_{c \in h(G)} s(c) = 0 < M$.
 - **Lean counterexample**: `Papers.arxiv_2106_15780.erratum_line299_nonmaximal_counterexample` in [MainTheorem.lean](Papers/arxiv_2106_15780/MainTheorem.lean). On the countable parity-preserving order `IdealSpace.parityLt` with the even ideal $I_{\mathrm{even}} = \{2k \mid k \in \mathbb{N}\}$, taking the genuine valuation $\nu = \infty \cdot \delta_{I_{\mathrm{even}}}$, $r_0 = \tfrac{1}{2}\mathbf{1}_{\{0\}} \in f_V(\nu)$, $r_1 = \tfrac{1}{2}\mathbf{1}_{\{2\}} \in f_V(\nu)$, $D = \{0, 2\}$, $F = \{0\}$, and $G = \{0\} \in P$ gives $\nu(U_G) = \infty$ and $\nu(U_G) = \nu(V_G)$, triggering $h(G) = \emptyset$.
 - **Amended proof**: `Papers.arxiv_2106_15780.erratum_line299_repaired_maximal_diff_lt_top` in [MainTheorem.lean](Papers/arxiv_2106_15780/MainTheorem.lean) (used in `isIdeal_fVSet` in [IdealValuation.lean](Papers/arxiv_2106_15780/IdealValuation.lean)). Choose $G_0 \in P$ of maximum cardinality among $\{G \in P \mid \nu(U_G) = \infty\}$. For every $b \in D \setminus G_0$, $G_0 \cup \{b\} \in P$ has strictly larger cardinality, so $\nu(U_{G_0 \cup \{b\}}) < \infty$. Since $V_{G_0} = \bigcup_{b \in D \setminus G_0} U_{G_0 \cup \{b\}}$, finite subadditivity yields $\nu(V_{G_0}) < \infty = \nu(U_{G_0})$, ensuring $\nu(U_{G_0}) \neq \nu(V_{G_0})$ and hence $h(G_0) \neq \emptyset$ and (5) applies to $G_0$.
 
 ### 2. Un-restricted basic-open inclusion in the proof of $I \subseteq f_V(g_V(I))$
 
-- **Source location**: `Arxiv_Valuations.tex` (`arXiv:2106.15780v1`), line 363 inside the proof of Theorem `\ref{thrm:mainresult}` (lines 346–373).
+- **Source location**: `Arxiv_Valuations.tex` (`arXiv:2106.15780v2`), line 363 inside the proof of Theorem `\ref{thrm:mainresult}` (lines 346–373).
 - **Note**: In showing $I \subseteq f_V(g_V(I))$ for $r \in I$, line 363 applies Lemma `\ref{lem:formval_upperpower}` to obtain $s \in I$ with $r \prec_V s$ and $\mathrm{dom}(r) \prec_U \mathrm{dom}(s)$, and concludes that for every nonempty $F \subseteq \mathrm{dom}(r)$, $\bigcup_{c \in \mathrm{dom}(s)} [c]_{\prec} \subseteq \bigcup_{b \in F} [b]_{\prec}$ and $\sum_{b \in F} r(b) < \sum_{c \in \mathrm{dom}(s)} s(c)$. While $\mathrm{dom}(r) \prec_U \mathrm{dom}(s)$ implies $\bigcup_{c \in \mathrm{dom}(s)} [c]_{\prec} \subseteq \bigcup_{b \in \mathrm{dom}(r)} [b]_{\prec}$, it need not imply $\bigcup_{c \in \mathrm{dom}(s)} [c]_{\prec} \subseteq \bigcup_{b \in F} [b]_{\prec}$ when $F \subsetneq \mathrm{dom}(r)$, because elements of $\mathrm{dom}(s)$ above $\mathrm{dom}(r) \setminus F$ need not lie above any element of $F$.
 - **Lean counterexample**: `Papers.arxiv_2106_15780.erratum_line363_inclusion_counterexample` in [MainTheorem.lean](Papers/arxiv_2106_15780/MainTheorem.lean). In `IdealSpace (precV parityLt)`, taking the chain ideal $I$ generated by $r_k = \frac{k+1}{2}(\mathbf{1}_{\{2k\}} + \mathbf{1}_{\{2k+1\}})$, $r = r_0$, $s = r_1$, and $F = \{0\} \subsetneq \mathrm{dom}(r) = \{0, 1\}$, we have $r, s \in I$, $r \prec_V s$, and $\mathrm{dom}(r) \prec_U \mathrm{dom}(s)$, yet the odd chain ideal lies in $[3]_{\prec_{\mathrm{parity}}} \subseteq \bigcup_{c \in \mathrm{dom}(s)} [c]_{\prec_{\mathrm{parity}}}$ and not in $[0]_{\prec_{\mathrm{parity}}}$.
 - **Amended proof**: `Papers.arxiv_2106_15780.erratum_line363_repaired` in [MainTheorem.lean](Papers/arxiv_2106_15780/MainTheorem.lean) (used in `fV_gV`). Given $r \in I$ and a nonempty subset $F \subseteq \mathrm{dom}(r)$, pick any $t \in I$ with $r \prec_V t$ and restrict $t$ to $A = \{c \in \mathbb{N} \mid \exists b \in F,\, b \prec c\}$ to form $t_F = t|_A$. By Lemma `\ref{lem:formval_restrictions}`, $t_F \in I$; by construction of $A$, $\bigcup_{c \in \mathrm{dom}(t_F)} [c]_{\prec} \subseteq \bigcup_{b \in F} [b]_{\prec}$; and $r \prec_V t$ on $F$ gives $\sum_{b \in F} r(b) < \sum_{c \in \mathrm{dom}(t_F)} t_F(c)$.
@@ -25,14 +27,14 @@ All theorem, lemma, and definition statements in Matthew de Brecht's preprint *C
 - **Title**: *Constructing the space of valuations of a quasi-Polish space as a space of ideals*
 - **Author(s)**: Matthew de Brecht
 - **Copyright**: Copyright © 2021 Matthew de Brecht (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.15780 (`arXiv:2106.15780v1`); arXiv cs.LO (2021)
+- **Source**: https://arxiv.org/abs/2106.15780 (`arXiv:2106.15780v2`); arXiv cs.LO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-- **Formalized version**: `arXiv:2106.15780v1` (`Arxiv_Valuations.tex`).
+- **Formalized version**: `arXiv:2106.15780v2` (`Arxiv_Valuations.tex`).
 - **Scope**: All topological and order-theoretic definitions, lemmas, and theorems of Sections 1–2 are formalized in full, including the characterization of quasi-Polish spaces via spaces of ideals, the upper-powerspace compact-saturation lemma (``), the main homeomorphism $\mathbf{V}(\mathbf{I}(\prec)) \simeq_t \mathbf{I}(\prec_V)$ (``), the open-cover supremum formula for $g_V$ (lines 375–378), and the closure of quasi-Polish spaces under taking valuation spaces (line 82). In the closing remark (lines 375–378), the mathematical cover formula is formalized (`gV_apply_eq_sSup_of_eq_biUnion`), while the Type-2 Effectivity (TTE) computability statement for computably enumerable relations lies outside the topological scope.
 
 ## Module Organization

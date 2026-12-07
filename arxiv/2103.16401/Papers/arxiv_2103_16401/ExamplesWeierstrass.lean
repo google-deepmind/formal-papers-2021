@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pertti Mattila, "Parabolic rectifiability,
-   tangent planes and tangent measures", arXiv:2103.16401 (v2), https://arxiv.org/abs/2103.16401.
+   tangent planes and tangent measures", arXiv:2103.16401 (v4), https://arxiv.org/abs/2103.16401.
    Original paper copyright (c) 2021 Pertti Mattila, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.MeasureTheory.Measure.Prod
 
 Formalization of Examples 8.1 (`\label{ex}`) and 8.2 (`\label{ex4}`) in Section 8
 (`\label{example}`) of Pertti Mattila, *Parabolic rectifiability, tangent planes and tangent
-measures* (`arXiv:2103.16401v2`):
+measures* (`arXiv:2103.16401v4`):
 
 1. **Example 8.1 (`\label{ex}`, lines 898–928)**: For $n \ge 1$, the compact vertical
    $(n + 1, 1)$-Lipschitz graph $G$ (`weierstrassGraph`) of `weierstrassHolderFun` over $V_0$ has
@@ -34,7 +34,7 @@ measures* (`arXiv:2103.16401v2`):
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2103.16401v2`, Section 8 `\label{example}`):
+* `main.tex` (`arXiv:2103.16401v4`, Section 8 `\label{example}`):
   * Lines 898–928 (`\label{ex}`): `ParabolicSpace.weierstrassGraph`,
     `ParabolicSpace.exists_weierstrassGraph_cone_separation`,
     `ParabolicSpace.not_hasParabolicApproxTangentPlaneAt_weierstrassGraph`,

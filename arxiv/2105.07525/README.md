@@ -1,5 +1,7 @@
 # Monomial-size vs. Bit-complexity in Sums-of-Squares and Polynomial Calculus
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a complete, `sorry`-free Lean 4 formalization of Tuomas Hakoniemi,
 *Monomial-size vs. Bit-complexity in Sums-of-Squares and Polynomial Calculus* (`arXiv:2105.07525`),
 proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
@@ -13,7 +15,7 @@ in `namespace Papers.arxiv_2105_07525` and are exported through
 - **Title**: *Monomial-size vs. Bit-complexity in Sums-of-Squares and Polynomial Calculus*
 - **Author(s)**: Tuomas Hakoniemi
 - **Copyright**: Copyright © 2021 Tuomas Hakoniemi (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.07525 (`arXiv:2105.07525`)
+- **Source**: https://arxiv.org/abs/2105.07525 (`arXiv:2105.07525v1`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

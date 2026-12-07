@@ -20,7 +20,7 @@ import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 
 This module formalizes Section 2 (`\label{sec:GP}`, `main.tex` lines 373--489) of Jae Gil Choi,
 *Cameron--Storvick theorem associated with Gaussian paths on function space*
-(`arXiv:2104.06542v1`):
+(`arXiv:2104.06542v2`):
 
 * The Gaussian path operator `\mathcal{Z}_k : C_{a,b}[0, T] → C_{a,b}[0, T]`
   (`\eqref{eq:g-process}`, `main.tex` line 402), showing:
@@ -56,7 +56,7 @@ All results are proved under standard Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2104.06542v1`), Section 2 (`\label{sec:GP}`,
+* `main.tex` (`arXiv:2104.06542v2`), Section 2 (`\label{sec:GP}`,
   lines 373--489, `\eqref{eq:g-process}`, `\eqref{eq:Z-bsic-p}`, Remark 2.1(ii)).
 -/
 

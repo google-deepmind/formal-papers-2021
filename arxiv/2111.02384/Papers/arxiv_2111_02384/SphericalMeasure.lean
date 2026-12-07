@@ -30,7 +30,7 @@ import TauCeti.Probability.Distributions.Uniform.Sphere.Coordinate
 This module formalizes the spherical measure computations, Proposition 4.1, spherical cap angle
 identities, extremal Poisson integral representations, and hyperbolic Poisson kernel mass-one
 identity from Section 4 of M. Mateljević and N. Mutavdžić, *"The Boundary Schwarz lemma for
-harmonic and pluriharmonic mappings and some generalisations"* (`arXiv:2111.02384v1`).
+harmonic and pluriharmonic mappings and some generalisations"* (`arXiv:2111.02384v5`).
 
 ## Main declarations
 

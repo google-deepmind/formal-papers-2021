@@ -35,7 +35,7 @@ axioms.
 
 ## Formalization notes
 
-- **`\label{thm-P3Cn}` (`k = 28` gap in `\label{lem-P3Cnm02}`)**: In `arXiv:2103.01406v1`, the
+- **`\label{thm-P3Cn}` (`k = 28` gap in `\label{lem-P3Cnm02}`)**: In `arXiv:2103.01406v2`, the
   proof of `\label{thm-P3Cn}` starts at $k \ge 27$ (line 620) and invokes `\label{lem-P3Cnm02}`,
   which only states $k \ge 29$ (line 607), leaving $k = 28$ uncovered by its hypothesis.
   Using `two_le_typeCount_zero_of_thirteen_le` (`k ≥ 13`, `k % 3 = 1`) and `gap_len_le_twelve`

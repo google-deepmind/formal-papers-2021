@@ -48,7 +48,7 @@ optimization convergence analyses.
 
 ## Source correspondence
 
-From `PIAG1.tex` (`arXiv:2109.04522v1`):
+From `PIAG1.tex` (`arXiv:2109.04522v2`):
 
 * ``–``:
   `Papers.arxiv_2109_04522.inner_le_young`,

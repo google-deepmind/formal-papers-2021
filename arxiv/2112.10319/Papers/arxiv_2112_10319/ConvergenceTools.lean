@@ -15,7 +15,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Yue Ju, Tianshi Chen, Biqiang Mu, and
 Lennart Ljung, "A Tutorial on Asymptotic Properties of Regularized Least Squares Estimator
-for Finite Impulse Response Model", arXiv:2112.10319 (v1), https://arxiv.org/abs/2112.10319.
+for Finite Impulse Response Model", arXiv:2112.10319 (v2), https://arxiv.org/abs/2112.10319.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -44,7 +44,7 @@ import TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp
 # Stochastic Convergence Tools and Appendix B Lemmas for Regularized FIR Least Squares
 
 This module develops the asymptotic probability definitions and Appendix B convergence lemmas for
-the tutorial by Ju, Chen, Mu, and Ljung (`arXiv:2112.10319v1`).
+the tutorial by Ju, Chen, Mu, and Ljung (`arXiv:2112.10319v2`).
 
 ## Main declarations
 

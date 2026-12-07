@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shaojie Tang, "Robust Adaptive Submodular
-   Maximization", arXiv:2107.11333 (v1), https://arxiv.org/abs/2107.11333. Original paper
+   Maximization", arXiv:2107.11333 (v4), https://arxiv.org/abs/2107.11333. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 # Adaptive Worst-Case Greedy Policies for $p$-System and Cardinality Constraints
 
 This module formalizes Section 4.1–4.2 of Shaojie Tang, "Robust Adaptive Submodular Maximization"
-(`arXiv:2107.11333v1`), covering Algorithms 1 and 2 and their approximation guarantees:
+(`arXiv:2107.11333v4`), covering Algorithms 1 and 2 and their approximation guarantees:
 
 * **Algorithm 1 (`wcPSystemGreedyDet`)**: adaptive worst-case greedy policy for a $p$-system
   constraint (`IsKIndepFamily p_sys ℐ`), selecting at each step an item maximizing

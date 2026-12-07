@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 # Planar Turán Number of $S_{3,4}$ (`arXiv:2110.10515`, Section 7)
 
 Formalizes Section 7 and Theorem 1(vi) of Debarun Ghosh, Ervin Győri, Addisu Paulos, and
-Chuanqi Xiao, *Planar Turán Number of Double Stars* (`arXiv:2110.10515v1`) on canonical
+Chuanqi Xiao, *Planar Turán Number of Double Stars* (`arXiv:2110.10515v3`) on canonical
 `SimpleGraph`, `SimpleGraph.doubleStar`, `SimpleGraph.IsTopologicallyPlanar`, and
 `SimpleGraph.planarExtremalNumber` carriers, under standard Lean axioms.
 

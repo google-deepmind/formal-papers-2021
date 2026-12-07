@@ -1,5 +1,7 @@
 # Limit Cycle Analysis of 3-D Nonlinear Systems (`arXiv:2106.06456v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Limit Cycle Analysis of 3-D Nonlinear systems* by Souma Mazumdar, Premashis
 Kumar, and Gautam Gangopadhyay (`arXiv:2106.06456v1`).
 

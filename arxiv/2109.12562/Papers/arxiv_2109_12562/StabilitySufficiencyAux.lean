@@ -187,8 +187,8 @@ lemma freqRunFrom_add (net : WncsNetwork) (F : Fin net.M → Finset (Fin net.N))
       freqRunFrom net F m (freqRunFrom net F m st₀ b c a)
         (fun t ↦ b (a + t)) (fun t ↦ c (a + t)) d := by
   induction d with
-  | zero => simp
-  | succ d ih => rw [← add_assoc, freqRunFrom_succ, freqRunFrom_succ, ih]
+  | zero => simp [freqRunFrom_zero net]
+  | succ d ih => rw [← add_assoc, freqRunFrom_succ net, freqRunFrom_succ net, ih]
 
 /-- Boolean indicator that plant `i` receives no downlink packet on frequency `m` over `[a, a+d)`.
 -/
@@ -204,7 +204,7 @@ lemma noHitFrom_zero (net : WncsNetwork) (F : Fin net.M → Finset (Fin net.N))
     (m : Fin net.M) (i : Fin net.N) (a : ℕ)
     (st₀ : PersistentFreqState (plantList net F m).length (maxWait net))
     (b c : ℕ → Fin net.N → Bool) : noHitFrom net F m i a 0 st₀ b c = true := by
-  simp [noHitFrom]
+  rw [show noHitFrom net F m i a 0 st₀ b c = decide (∀ t < 0, _) from rfl]; simp
 
 lemma noHitFrom_succ (net : WncsNetwork) (F : Fin net.M → Finset (Fin net.N))
     (m : Fin net.M) (i : Fin net.N) (a d : ℕ)

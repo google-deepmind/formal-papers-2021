@@ -10,11 +10,11 @@ import TauCeti.Analysis.Sobolev.W1p.Interval.Trace
 # Second-Order Comparison Interpolation for the Compact Variable-Coefficient FEM
 
 Formalization of the comparison interpolant `v_h^{new}` and its `O(h²)` `H¹` interpolation error
-bound in Section 4 (`\label{femnew}`, lines 293–301) of Baiying Dong and Zhilin Li, *A simple third
+bound in Section 4 (lines 293–301) of Baiying Dong and Zhilin Li, *A simple third
 order compact finite element method for 1D BVP* (`arXiv:2108.06627v1`,
 https://arxiv.org/abs/2108.06627):
 
-* Comparison interpolant `v_h^{new} = \psi_f + \sum_{i=1}^N u(x_i) 	ilde{\phi}_i`
+* Comparison interpolant `v_h^{new} = \psi_f + \sum_{i=1}^N u(x_i) \tilde{\phi}_i`
   (`compactComparisonInterpH10`) in `\psi_f + V_h^{new}`.
 * `O(h²)` `H¹` interpolation error bound (`norm_sub_compactComparisonInterpH10_le`) for
   `H³(x_l, x_r)` solutions of the Sturm–Liouville BVP.
@@ -30,7 +30,7 @@ https://arxiv.org/abs/2108.06627):
   (lines 293–301).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 

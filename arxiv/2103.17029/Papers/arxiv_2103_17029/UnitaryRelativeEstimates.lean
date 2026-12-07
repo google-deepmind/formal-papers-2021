@@ -39,8 +39,8 @@ import TauCeti.Analysis.Normed.Algebra.MatrixExponential
 Formalization of Appendix B and Section 4.2 two-solution relative functional differential
 inequalities (Repaired `Lemma B.1`, Repaired `Lemma B.2`, Repaired `Lemma 4.2`, plus the
 symmetric-inner-product specialization for DSOM), normalized velocity synchronization bounds
-(`\eqref{Z-78}`), and the rotating-frame Lohe phase-locked state characterization (repaired
-Remark 4.3, `\eqref{pl}`).
+(`Eq. (4.22)`), and the rotating-frame Lohe phase-locked state characterization (repaired
+Remark 4.3).
 
 ## Main declarations
 
@@ -54,20 +54,20 @@ Remark 4.3, `\eqref{pl}`).
 - Repaired `Lemma B.1` (`ll. 1561–1571`): `repaired_lemmaB_1_dmDiff_hasDerivWithinAt`.
 - Repaired `Lemma B.2` (`ll. 1662–1672`): `repaired_lemmaB_2_dmSkewDiff_hasDerivWithinAt`.
 - Repaired `Lemma 4.2` (`ll. 866–875`): `repaired_lemma4_2_dmRelAgg_hasDerivWithinAt`.
-- `\eqref{Z-78}` (`ll. 1014–1033`): `norm_dumNormVel_sub_le`.
+- `Eq. (4.22)` (`ll. 1014–1033`): `norm_dumNormVel_sub_le`.
 - Repaired Remark 4.3 (`ll. 1103–1115`): `isDUMSol_rotatingFrame_iff_phaseLocked`.
 
 ## Formalization notes
 
-1. `Lemma B.1` (`\eqref{BB-0}`) omits `κ` on the last three terms and writes `L` in place of
+1. `Lemma B.1` (`Eq. (B.1)`) omits `κ` on the last three terms and writes `L` in place of
    `M = max(L, L̃)` (counterexample in `ErrataEstimates.lean`).
-2. `Lemma B.2` (`\eqref{BB-14}`) omits `m` and `κ` on `4 L d`, writes `D(H)` instead of `D(G)` in
+2. `Lemma B.2` (`Eq. (B.4)`) omits `m` and `κ` on `4 L d`, writes `D(H)` instead of `D(G)` in
    the `V`-equation, writes `√n` instead of `n = tr(I_n)`, uses `‖·‖_∞` instead of Frobenius
    diameter `D_F`, and writes `L` instead of `M = max(L, L̃)`
    (counterexample in `ErrataEstimates.lean`).
-3. `Lemma 4.2` (`\eqref{Z-55}`) inherits the `√n` vs `n`, `4n + 22` vs `8n + 18`, `‖·‖_∞` vs `D_F`,
+3. `Lemma 4.2` (`Eq. (4.12)`) inherits the `√n` vs `n`, `4n + 22` vs `8n + 18`, `‖·‖_∞` vs `D_F`,
    and `L` vs `M = max(L, L̃)` discrepancies (counterexample in `ErrataEstimates.lean`).
-4. Remark 4.3 (`\eqref{pl}`) prints `V_j^∞` / `U_j^∞` in place of `V_i^∞` / `U_i^∞` and swaps the
+4. `Remark 4.3` prints `V_j^∞` / `U_j^∞` in place of `V_i^∞` / `U_i^∞` and swaps the
    inner-product order under `i` multiplication (counterexample in `Errata.lean`).
 -/
 
@@ -776,7 +776,7 @@ private lemma four_asym_diff_le_dmSkewDiff [NeZero N] {α : Type*} [Fintype α]
     (⟪W a, W b⟫_ℂ - ⟪Wtilde a, Wtilde b⟫_ℂ) (⟪W b, W a⟫_ℂ - ⟪Wtilde b, Wtilde a⟫_ℂ)
   linarith [hbd a b, hbd b a, hbd c d, hbd d c]
 
-/-- Repaired `Lemma B.1` (`\eqref{BB-0}`): right-hand derivative bounds for `d(U, Ũ)` and
+/-- Repaired `Lemma B.1` (`Eq. (B.1)`): right-hand derivative bounds for `d(U, Ũ)` and
 `d(V, Ṽ)` along two heterogeneous DUM solutions (`0 ≤ κ`), with `M = max(L, L̃)` and `κ`
 retained on all coupling terms. -/
 theorem repaired_lemmaB_1_dmDiff_hasDerivWithinAt [NeZero N]
@@ -808,7 +808,7 @@ theorem repaired_lemmaB_1_dmDiff_hasDerivWithinAt [NeZero N]
   rw [hM_swap] at hle
   exact ⟨ddV, hddV, hle⟩
 
-/-- Repaired `Lemma B.2` (`\eqref{BB-14}`): right-hand derivative bounds for `S(U, Ũ)` and
+/-- Repaired `Lemma B.2` (`Eq. (B.4)`): right-hand derivative bounds for `S(U, Ũ)` and
 `S(V, Ṽ)` along two heterogeneous DUM solutions (`0 ≤ κ`), with `M = max(L, L̃)`, Frobenius
 frequency diameters `D_F(H)`, `D_F(G)`, and sharp `4 |m| κ M` / `4 |n| κ` coefficients. -/
 theorem repaired_lemmaB_2_dmSkewDiff_hasDerivWithinAt [NeZero N]
@@ -881,7 +881,7 @@ private lemma lemma4_2_poly_bound {κ η mr nr DH DG M dU dV sU sV : ℝ}
   dsimp [F]
   linarith
 
-/-- Repaired `Lemma 4.2` (`\eqref{Z-55}`): right-hand derivative bound for the two-solution
+/-- Repaired `Lemma 4.2` (`Eq. (4.12)`): right-hand derivative bound for the two-solution
 aggregation functional `F(t) = dmRelAgg (U t) (Utilde t) (V t) (Vtilde t)` along heterogeneous DUM
 solutions (`0 ≤ κ`, `|m| ≤ |n|`), with `M = max(L, L̃)` and sharp `(8|n| + 18)` / `4(|n| + √|n|)`
 coefficients. -/
@@ -976,10 +976,10 @@ theorem symm_dmRelAgg_hasDerivWithinAt [NeZero N]
   rw [dmRelAgg_def]
   linarith
 
-/-! ### Velocity Synchronization (`\eqref{Z-78}`) and Phase-Locked Ansatz (`\eqref{pl}`) -/
+/-! ### Velocity Synchronization (`Eq. (4.22)`) and Phase-Locked Ansatz (`Remark 4.3`) -/
 
 omit [DecidableEq n] [DecidableEq m] in
-/-- Normalized right-invariant velocity `i U̇_j U_jᴴ` (`\eqref{Z-78}`). -/
+/-- Normalized right-invariant velocity `i U̇_j U_jᴴ` (`Eq. (4.22)`). -/
 noncomputable def dumNormVelU (H : Fin N → Matrix n n ℂ) (κ : ℝ)
     (U : Fin N → Matrix n n ℂ) (V : Fin N → Matrix m m ℂ) (j : Fin N) : Matrix n n ℂ :=
   Complex.I • (dumRhsU H κ U V j * (U j)ᴴ)
@@ -990,7 +990,7 @@ theorem dumNormVelU_def (H : Fin N → Matrix n n ℂ) (κ : ℝ)
     dumNormVelU H κ U V j = Complex.I • (dumRhsU H κ U V j * (U j)ᴴ) := by rfl
 
 omit [DecidableEq n] [DecidableEq m] in
-/-- Normalized right-invariant velocity `i V̇_j V_jᴴ` (`\eqref{Z-78}`). -/
+/-- Normalized right-invariant velocity `i V̇_j V_jᴴ` (`Eq. (4.22)`). -/
 noncomputable def dumNormVelV (G : Fin N → Matrix m m ℂ) (κ : ℝ)
     (U : Fin N → Matrix n n ℂ) (V : Fin N → Matrix m m ℂ) (j : Fin N) : Matrix m m ℂ :=
   Complex.I • (dumRhsV G κ U V j * (V j)ᴴ)
@@ -1093,7 +1093,7 @@ theorem norm_dumRhs_mul_conjTranspose_sub_le [NeZero N]
     (by ring)
   exact (norm_sub_le _ _).trans (by linarith [hterm j k k j, hterm k j j k])
 
-/-- `\eqref{Z-78}`: normalized velocity synchronization bounds
+/-- `Eq. (4.22)`: normalized velocity synchronization bounds
 `‖i U̇_j U_jᴴ - i Ũ̇_j Ũ_jᴴ‖_F ≤ 2 κ (|m| + |n|) F` and
 `‖i V̇_j V_jᴴ - i Ṽ̇_j Ṽ_jᴴ‖_F ≤ 2 κ (|m| + |n|) F`. -/
 theorem norm_dumNormVel_sub_le [NeZero N]
@@ -1137,7 +1137,7 @@ private lemma exp_neg_I_smul_mem_unitaryGroup {α : Type*} [Fintype α] [Decidab
   simp only [Matrix.star_eq_conjTranspose, hexp_conj]
   exact Matrix.exp_neg_mul_exp _
 
-/-- Repaired Remark 4.3 (`\eqref{pl}`): algebraic characterization of Lohe rotating-frame
+/-- Repaired `Remark 4.3`: algebraic characterization of Lohe rotating-frame
 phase-locked profiles `(Uinf_i e^{-i Γ_U t}, Vinf_i e^{-i Γ_V t})`. -/
 def IsLohePhaseLockedAnsatz
     (H : Fin N → Matrix n n ℂ) (G : Fin N → Matrix m m ℂ) (κ : ℝ)
@@ -1255,9 +1255,9 @@ private lemma alg_rotFrame_iff
     rwa [hlhs, hrhs] at hmul
 
 attribute [local instance] frobeniusCompleteSpace in
-/-- Repaired Remark 4.3 (`\eqref{pl}`): for Hermitian `(H, G)` and `(Γ_U, Γ_V)` and unitary
+/-- Repaired `Remark 4.3`: for Hermitian `(H, G)` and `(Γ_U, Γ_V)` and unitary
 profiles `(Uinf, Vinf)`, the rotating-frame trajectory `(Uinf_i e^{-i Γ_U t}, Vinf_i e^{-i Γ_V t})`
-solves the DUM system `\eqref{Z-0}` on `[0, ∞)` if and only if `IsLohePhaseLockedAnsatz` holds. -/
+solves the DUM system `Eq. (4.1)` on `[0, ∞)` if and only if `IsLohePhaseLockedAnsatz` holds. -/
 theorem isDUMSol_rotatingFrame_iff_phaseLocked
     {H : Fin N → Matrix n n ℂ} (hH : ∀ i, (H i)ᴴ = H i)
     {G : Fin N → Matrix m m ℂ} (hG : ∀ i, (G i)ᴴ = G i) (κ : ℝ)

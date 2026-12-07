@@ -1,6 +1,8 @@
-# Asymptotic Genealogies for a Class of Generalized Wright–Fisher Models (`arXiv:2106.10939v1`)
+# Asymptotic Genealogies for a Class of Generalized Wright–Fisher Models (`arXiv:2106.10939v2`)
 
-Lean 4 formalization of Thierry Huillet and Martin Möhle, *"Asymptotic genealogies for a class of generalized Wright–Fisher models"* (`arXiv:2106.10939v1`, `main.tex`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Thierry Huillet and Martin Möhle, *"Asymptotic genealogies for a class of generalized Wright–Fisher models"* (`arXiv:2106.10939v2`, `main.tex`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Overview
 
@@ -20,7 +22,7 @@ The formalization covers all definitions, lemmas, Theorem 1 (all six regimes), S
 - **Title**: *Asymptotic genealogies for a class of generalized Wright–Fisher models*
 - **Author(s)**: Thierry Huillet, Martin Möhle
 - **Copyright**: Copyright © 2021 Thierry Huillet, Martin Möhle (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.10939 (`arXiv:2106.10939v1`); arXiv math.PR (2021)
+- **Source**: https://arxiv.org/abs/2106.10939 (`arXiv:2106.10939v2`); arXiv math.PR (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` (`## Formalization Notes`) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -84,9 +86,9 @@ The formalization covers all definitions, lemmas, Theorem 1 (all six regimes), S
 
 ## Formalization Notes
 
-During formalization of `arXiv:2106.10939v1` (`main.tex`), five localized boundary/hypothesis points were identified where the literal compiled statement needs an additional sharp condition or parameter correction. For each item below, the formalization proves both an explicit counterexample or impossibility theorem under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) and a sharp repaired theorem used throughout all downstream results.
+During formalization of `arXiv:2106.10939v2` (`main.tex`), five localized boundary/hypothesis points were identified where the literal compiled statement needs an additional sharp condition or parameter correction. For each item below, the formalization proves both an explicit counterexample or impossibility theorem under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) and a sharp repaired theorem used throughout all downstream results.
 
-### 1. Boundary condition $\mathbb{E}[X^2] = \infty$ ($\ell^*(\infty) = \infty$) in Theorem 1(ii) (`main.tex:427–432`, `arXiv:2106.10939v1`)
+### 1. Boundary condition $\mathbb{E}[X^2] = \infty$ ($\ell^*(\infty) = \infty$) in Theorem 1(ii) (`main.tex:427–432`, `arXiv:2106.10939v2`)
 
 - **Compiled statement (`main.tex:427–432`)**:
   *"(ii) If (6) holds with $\alpha=2$ then the model is in the domain of attraction of the continuous-time Kingman coalescent and the coalescence probability $c_N$ satisfies $c_N\sim 2\ell^*(N)/(\mu^2N)$ as $N\to\infty$, where $\mu:=\mathbb{E}(X)$ and $\ell^*$ is defined via (7)."*
@@ -94,7 +96,7 @@ During formalization of `arXiv:2106.10939v1` (`main.tex`), five localized bounda
 - **Formalized counterexample (`KingmanCounterexample.lean`)**: `Papers.arxiv_2106_10939.exists_counterexample_theorem1_ii_finite_second_moment`.
 - **Sharp repaired theorems (`KingmanBoundary.lean`, `MainTheoremAndRemarks.lean`)**: `Papers.arxiv_2106_10939.IsIIDPosSeq.not_integrable_sq_iff_tendsto_logIntegralStar_atTop`, `IsIIDPosSeq.theorem1_part_ii_unconditional_kingman`, `IsIIDPosSeq.isEquivalent_modelCoalescenceProb_of_hasRegularTail_two`, `IsIIDPosSeq.theorem1_part_ii_divergent`, and `IsIIDPosSeq.isEquivalent_modelCoalescenceProb_of_hasRegularTail_two_divergent`.
 
-### 2. Boundary conditions $\mathbb{E}[X] = \infty$ ($\ell^*(\infty) = \infty$) and $a_N \to \infty$ in Theorem 1(iv) (`main.tex:441–447`, `arXiv:2106.10939v1`)
+### 2. Boundary conditions $\mathbb{E}[X] = \infty$ ($\ell^*(\infty) = \infty$) and $a_N \to \infty$ in Theorem 1(iv) (`main.tex:441–447`, `arXiv:2106.10939v2`)
 
 - **Compiled statement (`main.tex:441–447`)**:
   *"(iv) If (6) holds with $\alpha=1$, then the model is in the domain of attraction of the continuous-time Bolthausen–Sznitman coalescent. If $(a_N)_{N\in\mathbb{N}}$ is a sequence of positive real numbers satisfying $\ell^*(a_N)\sim a_N/N$ as $N\to\infty$, where $\ell^*$ is defined via (7), then the coalescence probability $c_N$ satisfies $c_N\sim\ell(a_N)/\ell^*(a_N)\sim N\ell(a_N)/a_N$ as $N\to\infty$."*
@@ -106,7 +108,7 @@ During formalization of `arXiv:2106.10939v1` (`main.tex`), five localized bounda
 - **Formalized counterexample (`BolthausenCounterexamples.lean`)**: `Papers.arxiv_2106_10939.exists_counterexample_theorem1_iv_finite_mean`.
 - **Sharp repaired theorems (`BolthausenSetup.lean`, `BolthausenRegime.lean`, `MainTheoremAndRemarks.lean`)**: `IsIIDPosSeq.inContinuousDomainOfAttraction_bolthausenSznitman_of_hasRegularTail`, `IsIIDPosSeq.tendsto_modelCoalescenceProb_zero_of_hasRegularTail_one`, `IsIIDPosSeq.exists_seq_logIntegralStar_isEquivalent_div`, `IsIIDPosSeq.isEquivalent_modelCoalescenceProb_of_hasRegularTail_one_infinite_mean`, and `IsIIDPosSeq.isEquivalent_modelCoalescenceProb_of_hasRegularTail_one_integrable`.
 
-### 3. Parameter regime typo ($\alpha \in (0, 1)$ vs. $\alpha = 1$) in Remark 4 (Section 4, `main.tex:1425–1438`, `arXiv:2106.10939v1`)
+### 3. Parameter regime typo ($\alpha \in (0, 1)$ vs. $\alpha = 1$) in Remark 4 (Section 4, `main.tex:1425–1438`, `arXiv:2106.10939v2`)
 
 - **Compiled statement (`main.tex:1425–1438`)**:
   *"Suppose that (6) holds with $\alpha\in(0,1)$. Using the same techniques as in the previous proof, it follows for all $j\in\mathbb{N}$ and $k_1,\ldots,k_j\ge 2$ that $\Phi_j^{(N)}(k_1,\ldots,k_j) = (N)_j\mathbb{E}(W_1^{k_1}\cdots W_j^{k_j}) \sim \frac{\Gamma(j)\Gamma(k_1-1)\cdots\Gamma(k_j-1)}{\Gamma(k)}c_N^j$, $N\to\infty$, where $c_N\sim N\ell(a_N)/a_N\sim\ell(a_N)/\ell^*(a_N)\to 0$ as $N\to\infty$."*
@@ -114,7 +116,7 @@ During formalization of `arXiv:2106.10939v1` (`main.tex`), five localized bounda
 - **Formalized counterexample (`BolthausenCounterexamples.lean`)**: `Papers.arxiv_2106_10939.exists_counterexample_section4_remark`.
 - **Sharp repaired theorems (`BolthausenRegime.lean`)**: `IsIIDPosSeq.isEquivalent_modelPhi_of_hasRegularTail_one_infinite_mean` and `IsIIDPosSeq.tendsto_modelPhi_div_of_hasRegularTail_one`.
 
-### 4. Uniform moment-ratio bound across $N$ in Appendix Lemma 5 (`main.tex:1547–1564`) and Appendix Corollary 1 (`main.tex:1597–1610`, `arXiv:2106.10939v1`)
+### 4. Uniform moment-ratio bound across $N$ in Appendix Lemma 5 (`main.tex:1547–1564`) and Appendix Corollary 1 (`main.tex:1597–1610`, `arXiv:2106.10939v2`)
 
 - **Compiled statement (`main.tex:1547–1564`, `1597–1610`)**:
   Appendix Lemma 5 assumes that $g_N : (0, \infty) \to [0, \infty)$ satisfies $0 < \int_0^\infty g_N(t)\,\mathrm{d}t < \infty$, $\int_0^a t^{-\eta} g_N(t)\,\mathrm{d}t < \infty$, and $\int_a^\infty t^\eta g_N(t)\,\mathrm{d}t < \infty$ for each $N \in \mathbb{N}$, concluding $\int_0^\infty L(x_N t) g_N(t)\,\mathrm{d}t \sim L(x_N) \int_0^\infty g_N(t)\,\mathrm{d}t$ as $N \to \infty$ (with $x_N \to 0$ or $x_N \to \infty$). Appendix Corollary 1 similarly assumes only $0 < \int_0^\infty t^\eta f_N(t)\,\mathrm{d}t < \infty$ for each $N \in \mathbb{N}$ and $\eta \in (\gamma - \varepsilon, \gamma + \varepsilon)$, concluding $\int_0^\infty \varphi(x_N t) f_N(t)\,\mathrm{d}t \sim \varphi(x_N) \int_0^\infty t^\gamma f_N(t)\,\mathrm{d}t$.
@@ -122,7 +124,7 @@ During formalization of `arXiv:2106.10939v1` (`main.tex`), five localized bounda
 - **Formalized counterexamples (`KaramataIntegral.lean`, `WeightMoments.lean`)**: `Asymptotics.exists_not_isEquivalent_integral_mul_seq_without_uniform_bound` (`KaramataIntegral.lean`), `Papers.arxiv_2106_10939.exists_karamatalemma_counterexample`, and `Papers.arxiv_2106_10939.exists_karamatacorollary_counterexample` (`WeightMoments.lean`).
 - **Sharp repaired theorems (`KaramataIntegral.lean`, `WeightMoments.lean`)**: `Asymptotics.IsSlowlyVaryingAtZero.isEquivalent_integral_mul_seq`, `Asymptotics.IsSlowlyVarying.isEquivalent_integral_mul_seq`, `Asymptotics.IsRegularlyVaryingAtZero.isEquivalent_integral_mul_seq`, and `Asymptotics.IsRegularlyVarying.isEquivalent_integral_mul_seq` (`KaramataIntegral.lean`), recalled in `WeightMoments.lean` as `Papers.arxiv_2106_10939.karamata_slowlyVarying_integral_seq_atZero`, `karamata_slowlyVarying_integral_seq_atTop`, `karamata_regularlyVarying_integral_seq_atZero`, and `karamata_regularlyVarying_integral_seq_atTop`.
 
-### 5. Realizability boundary at $\alpha = 0$ in Example 2 (`main.tex:598–626`, `arXiv:2106.10939v1`)
+### 5. Realizability boundary at $\alpha = 0$ in Example 2 (`main.tex:598–626`, `arXiv:2106.10939v2`)
 
 - **Compiled statement (`main.tex:598–626`)**:
   Example 2 fixes $\alpha \ge 0$ and considers a positive random variable $X$ with tail $\mathbb{P}(X > x) \sim x^{-\alpha}\ell(x)$ as $x \to \infty$, where $\ell(x) := c(\log x)^{\beta - 1}$ ($x > 1$) for constants $c > 0$ and $\beta > 0$.

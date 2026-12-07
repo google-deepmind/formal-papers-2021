@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Seong-Joon Park, Yongwoo Lee, Jong-Seon No,
    "Iterative DNA Coding Scheme With GC Balance and Run-Length Constraints Using a Greedy
-   Algorithm", arXiv:2103.03540 (v1), https://arxiv.org/abs/2103.03540, DOI:
+   Algorithm", arXiv:2103.03540 (v3), https://arxiv.org/abs/2103.03540, DOI:
    https://doi.org/10.23919/JCN.2022.000008. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -23,7 +23,7 @@ import Mathlib.Tactic.NormNum
 
 This module formalizes the single-nucleotide substitution bit-error analysis of Seong-Joon Park,
 Yongwoo Lee, and Jong-Seon No, *"Iterative DNA Coding Scheme With GC Balance and Run-Length
-Constraints Using a Greedy Algorithm"* (`arXiv:2103.03540v1`), covering Section III-B.1 Table 1
+Constraints Using a Greedy Algorithm"* (`arXiv:2103.03540v3`), covering Section III-B.1 Table 1
 (`main.tex:636–650`) and Section IV-A (`main.tex:949–953`):
 
 1. **Valid single-nucleotide substitutions in $\mathbf{X}_2$**:
@@ -63,7 +63,7 @@ Constraints Using a Greedy Algorithm"* (`arXiv:2103.03540v1`), covering Section 
 
 ## Source correspondence
 
-- `arXiv:2103.03540v1`, Section III-B.1, Table 1 (`main.tex:636–650`), `main.tex:740–774`, and
+- `arXiv:2103.03540v3`, Section III-B.1, Table 1 (`main.tex:636–650`), `main.tex:740–774`, and
   Section IV-A (`main.tex:949–953`) — `substituteDNA3`, `validSingleSubstitutions`,
   `card_validSingleSubstitutions`, `totalSubstitutionBitError`, `avgSubstitutionBitError`,
   `subErrorProbPercent`, `sum_subErrorProbPercent`, `proposedAvgBitError`,

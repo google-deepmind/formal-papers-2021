@@ -22,7 +22,7 @@ import Mathlib.Algebra.BigOperators.Fin
 
 This module formalizes the forbidden-tree hat guessing bounds, guaranteed-tree-subgraph corollary,
 and open-question implications of Peter Bradshaw, *On the hat guessing number and guaranteed
-subgraphs* (`arXiv:2109.13422v1`), proved under standard Lean axioms:
+subgraphs* (`arXiv:2109.13422v2`), proved under standard Lean axioms:
 
 1. **Folklore tree-containment and chromatic bound**: every finite tree $T$ embeds into any
    nonempty finite graph of minimum degree at least $|V(T)| - 1$, so every finite $T$-free graph

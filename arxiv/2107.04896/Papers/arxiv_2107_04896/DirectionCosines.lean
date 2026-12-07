@@ -1,7 +1,7 @@
 module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Xingde Dai and Wei Huang, "Euclidean Algebras", arXiv:2107.04896v1 (v1, 2021-07-10),
+Xingde Dai and Wei Huang, "Euclidean Algebras", arXiv:2107.04896v2 (v1, 2021-07-10),
 https://arxiv.org/abs/2107.04896. Original paper copyright (c) 2021 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -18,7 +18,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle
 # Direction Cosines, Polar Expansion, and Angle Identities
 
 This module formalizes the remaining identities in Section 3 (Remarks 3–4) of Xingde Dai and Wei
-Huang, *Euclidean Algebras* (`arXiv:2107.04896v1`, 2021-07-10): the complex unit
+Huang, *Euclidean Algebras* (`arXiv:2107.04896v2`, 2021-07-10): the complex unit
 `equivComplex (genW 2 le_rfl) = Complex.I`, the coordinate direction-cosine formula and expansion
 `u = ‖u‖ • ∑ j, Real.cos θ_j • basisVec n j`, the exact first-quadrant equivalence for the `n = 2`
 unoriented complementary-angle identity alongside the unrestricted complex polar expansion via
@@ -48,7 +48,7 @@ unoriented-angle quadrant condition in Remark 4.
 
 ## Source correspondence
 
-All references are to `main.tex` (`arXiv:2107.04896v1`, Section 3):
+All references are to `main.tex` (`arXiv:2107.04896v2`, Section 3):
 - Remark 3 (lines 321–326): `equivComplex_genW`.
 - Remark 4 (lines 327–333, 355–360): `coord_div_norm_eq_cos_angle`,
   `direction_cosine_expansion`, `angle_two_eq_pi_div_two_sub_iff`,

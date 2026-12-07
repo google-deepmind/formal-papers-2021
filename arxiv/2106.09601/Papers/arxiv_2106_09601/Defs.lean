@@ -59,9 +59,8 @@ section-module Courant and generalized differential-geometric structures for the
 ## Source correspondence
 
 - `gradedPA_non-geom-fluxes2.tex` (`arXiv:2106.09601v1`):
-  Section 2.1 Remark (lines 94–106), Section 2.2 `\label{vielbein}`, Section 2.4
-  `\label{trafo_inverse}`, Section 3.1 `\label{defnCA}`, Section 4.1 `\label{lie-like}`,
-  and Section 4.3 (lines 638–640).
+  Section 2.1 Remark (lines 94–106), Section 2.2 (Eq. (2.11)), Section 2.4 (Eqs. (2.22)–(2.26)),
+  Section 3.1 (Definition 3.1), Section 4.1 (Definition 4.1), and Section 4.3 (lines 638–640).
 -/
 
 public section

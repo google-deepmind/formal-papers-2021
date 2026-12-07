@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Péter E. Frenkel, "Classical simulations of
-   communication channels", arXiv:2101.10985 (v1), https://arxiv.org/abs/2101.10985, DOI:
+   communication channels", arXiv:2101.10985 (v4), https://arxiv.org/abs/2101.10985, DOI:
    https://doi.org/10.22331/q-2022-06-29-751. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 Defines transition matrices, communication channels, classical simulation via shared randomness,
 signalling dimension, classical and quantum channels of level `n`, `δ`-noisy channels, and
 `K`-noisy channels from Péter E. Frenkel, *Classical simulations of communication channels*
-(`arXiv:2101.10985v1`, Introduction and Sections 2–3).
+(`arXiv:2101.10985v4`, Introduction and Sections 2–3).
 
 ## Main declarations
 - `Papers.arxiv_2101_10985.IsColStochastic`: column-stochastic transition matrices.

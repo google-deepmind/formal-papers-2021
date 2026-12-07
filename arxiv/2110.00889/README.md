@@ -1,5 +1,7 @@
 # A Minimal Intervention Definition of Reverse Engineering a Neural Circuit (`arXiv:2110.00889v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the discrete-time directed-graph computational circuit model, the
 $(\mathcal{H}, L, M, Q)$ minimal-intervention reverse-engineering framework on `Nat.Partrec.Code`
 summarization machines, computational power characterizations (deterministic finite automata,

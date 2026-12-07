@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jehanzeb Chaudhry, Don Estep, Trevor
    Giannini, Zachary Stevens, Simon Tavener, "Error estimation for the time to a threshold value
-   in evolutionary partial differential equations", arXiv:2111.09834,
+   in evolutionary partial differential equations", arXiv:2111.09834v3,
    https://arxiv.org/abs/2111.09834, DOI: https://doi.org/10.1007/s10543-023-00947-1. Original
    paper copyright (c) 2023 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -12,7 +12,7 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2111_09834.AdjointErrorEstimate
+public import Papers.arxiv_2111_09834.ModelProblems
 public import TauCeti.Analysis.Sobolev.W1p.Zero
 public import TauCeti.Analysis.Sobolev.W1p.Interval.Representative
 
@@ -20,6 +20,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import TauCeti.Analysis.Sobolev.W1p.Interval.AbsolutelyContinuous
 import TauCeti.Analysis.Sobolev.W1p.Interval.Trace
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 
@@ -213,7 +214,7 @@ def heatManufacturedSol (x t : ℝ) : ℝ :=
 theorem heatManufacturedSol_def (x t : ℝ) :
     heatManufacturedSol x t = Real.cos t * Real.sin (Real.pi * x) := by rfl
 
-/-- Right-hand-side forcing `f(x, t) = sin(π x) (π² cos(t) - sin(t))` in `\eqref{eq:Linear_Heat}`.
+/-- Right-hand-side forcing `f(x, t) = sin(π x) (π² cos(t) - sin(t))` in Section 5.1, Eq. (38).
 -/
 def linearHeatForcing (x t : ℝ) : ℝ :=
   Real.sin (Real.pi * x) * (Real.pi ^ 2 * Real.cos t - Real.sin t)
@@ -223,14 +224,14 @@ theorem linearHeatForcing_def (x t : ℝ) :
       Real.sin (Real.pi * x) * (Real.pi ^ 2 * Real.cos t - Real.sin t) := by
   rfl
 
-/-- Spatial QoI weight `w(x) = sin(π x)` in `\eqref{eq:G_Linear_Heat}`. -/
+/-- Spatial QoI weight `w(x) = sin(π x)` in the Section 5.1 QoI display. -/
 def heatWeight (x : ℝ) : ℝ :=
   Real.sin (Real.pi * x)
 
 theorem heatWeight_def (x : ℝ) : heatWeight x = Real.sin (Real.pi * x) := by rfl
 
 /-- Pointwise PDE, boundary-condition, and initial-condition satisfaction for
-`\eqref{eq:Linear_Heat}`. -/
+Section 5.1, Eq. (38). -/
 theorem linearHeat_pde_pointwise (x t : ℝ) :
     deriv (fun s ↦ heatManufacturedSol x s) t -
         deriv (deriv (fun y ↦ heatManufacturedSol y t)) x = linearHeatForcing x t ∧
@@ -677,7 +678,7 @@ end LinearHeat
 section NonlinearHeat
 
 /-- Nonlinear reaction `f(u, x, t) = -u² + sin(π x) (-sin(t) + π² cos(t) + cos²(t) sin(π x))`
-in `\eqref{eq:NonLinear_Heat}`. -/
+in Section 5.2, Eq. (39). -/
 def nonlinearHeatReaction (z x t : ℝ) : ℝ :=
   -z ^ 2 +
     Real.sin (Real.pi * x) * (-Real.sin t + Real.pi ^ 2 * Real.cos t +
@@ -689,7 +690,7 @@ theorem nonlinearHeatReaction_def (z x t : ℝ) :
   rfl
 
 /-- Pointwise PDE, boundary-condition, and initial-condition satisfaction for
-`\eqref{eq:NonLinear_Heat}` with `u(x, t) = cos(t) sin(π x)`. -/
+Section 5.2, Eq. (39) with `u(x, t) = cos(t) sin(π x)`. -/
 theorem nonlinearHeat_pde_pointwise (x t : ℝ) :
     deriv (fun s ↦ heatManufacturedSol x s) t -
         deriv (deriv (fun y ↦ heatManufacturedSol y t)) x =
@@ -810,17 +811,280 @@ theorem contDiff_sweManufWeight2 : ContDiff ℝ 1 sweManufWeight2 :=
 theorem sweManufWeight2_boundary : sweManufWeight2 0 = 0 ∧ sweManufWeight2 10 = 0 :=
   ⟨bumpQuartic_eq_zero_of_le_left (by norm_num), bumpQuartic_eq_zero_of_ge_right (by norm_num)⟩
 
+private theorem exists_w1p_of_contDiff {D : ℝ} (hD : 0 < D) (f : ℝ → ℝ)
+    (hf : ContDiff ℝ 1 f) :
+    ∃ u : TauCeti.W1p volume (heatDomain hD) 2,
+      (TauCeti.W1p.value u =ᵐ[volume.restrict (heatDomain hD : Set ℝ)] f) ∧
+      (TauCeti.W1p.gradient u =ᵐ[volume.restrict (heatDomain hD : Set ℝ)] deriv f) := by
+  have hmem_v : MemLp f 2 (volume.restrict (heatDomain hD : Set ℝ)) :=
+    hf.continuous.continuousOn.memLp_restrict_of_subset_isCompact isCompact_Icc
+      measurableSet_Ioo Set.Ioo_subset_Icc_self 2
+  have hgrad_fn : gradient f = deriv f := funext fun x ↦ by simp [gradient_eq_deriv]
+  have hcg : Continuous (deriv f) := hf.continuous_deriv le_rfl
+  have hmem_g : MemLp (gradient f) 2 (volume.restrict (heatDomain hD : Set ℝ)) := by
+    rw [hgrad_fn]
+    exact hcg.continuousOn.memLp_restrict_of_subset_isCompact isCompact_Icc
+      measurableSet_Ioo Set.Ioo_subset_Icc_self 2
+  obtain ⟨u, hu_v, hu_g⟩ :=
+    TauCeti.W1p.exists_value_gradient_ae_eq_of_contDiffOn hf.contDiffOn hmem_v hmem_g
+  rw [hgrad_fn] at hu_g
+  exact ⟨u, hu_v, hu_g⟩
+
+private theorem exists_w1p0_of_contDiff {D : ℝ} (hD : 0 < D) (f : ℝ → ℝ)
+    (hf : ContDiff ℝ 1 f) (hf0 : f 0 = 0) (hfD : f D = 0) :
+    ∃ u : HeatSpace hD,
+      (TauCeti.W1p.value (u : TauCeti.W1p volume (heatDomain hD) 2) =ᵐ[
+        volume.restrict (heatDomain hD : Set ℝ)] f) ∧
+      (TauCeti.W1p.gradient (u : TauCeti.W1p volume (heatDomain hD) 2) =ᵐ[
+        volume.restrict (heatDomain hD : Set ℝ)] deriv f) := by
+  obtain ⟨u, hu_v, hu_g⟩ := exists_w1p_of_contDiff hD f hf
+  let wCont : C(Set.Icc (0 : ℝ) D, ℝ) := ⟨fun x ↦ f x.1, hf.continuous.comp continuous_subtype_val⟩
+  have hrep : TauCeti.W1p.intervalRepresentativeL hD u = wCont := by
+    rw [TauCeti.W1p.intervalRepresentativeL_eq_iff]
+    filter_upwards [hu_v, ae_restrict_mem measurableSet_Ioo] with x hx hmem
+    simpa [wCont, Set.projIcc_of_mem hD.le (Set.Ioo_subset_Icc_self hmem)] using hx
+  have htr : TauCeti.W1p.intervalTraceL hD u = 0 := by
+    rw [TauCeti.W1p.intervalTraceL_apply, hrep]
+    ext <;> simp [wCont, hf0, hfD]
+  have hu_zero : u ∈ TauCeti.w1p0Submodule volume (heatDomain hD) 2 :=
+    (TauCeti.W1p.mem_w1p0Submodule_iff_intervalTraceL_eq_zero (by norm_num) hD u).mpr htr
+  exact ⟨⟨u, hu_zero⟩, hu_v, hu_g⟩
+
+private theorem exists_w1p_of_piecewise {D : ℝ} (hD : 0 < D) (f f' : ℝ → ℝ) (S : Set ℝ)
+    (hS : S.Countable) (hf_cont : ContinuousOn f (Set.Icc 0 D))
+    (hf_deriv : ∀ x ∈ Set.Ioo 0 D \ S, HasDerivAt f (f' x) x) {C : ℝ}
+    (hf'_bound : ∀ x ∈ Set.Ioo 0 D, ‖f' x‖ ≤ C)
+    (hf'_meas : AEStronglyMeasurable f' (volume.restrict (Set.Ioo 0 D))) :
+    ∃ u : TauCeti.W1p volume (heatDomain hD) 2,
+      TauCeti.W1p.value u =ᵐ[volume.restrict (heatDomain hD : Set ℝ)] f := by
+  have : IsFiniteMeasure (volume.restrict (Set.Ioo (0 : ℝ) D)) := ⟨by simp⟩
+  have hf_deriv_ae : deriv f =ᵐ[volume.restrict (Set.Ioo 0 D)] f' := by
+    filter_upwards [ae_restrict_mem measurableSet_Ioo,
+      ae_restrict_of_ae (hS.ae_notMem volume)] with x hx hxS
+    exact (hf_deriv x ⟨hx, hxS⟩).deriv
+  have h_memLp : MemLp (deriv f) 2 (volume.restrict (Set.Ioo 0 D)) := by
+    refine MemLp.of_bound (hf'_meas.congr hf_deriv_ae.symm) C ?_
+    filter_upwards [ae_restrict_mem measurableSet_Ioo,
+      ae_restrict_of_ae (hS.ae_notMem volume)] with x hx hxS
+    rw [(hf_deriv x ⟨hx, hxS⟩).deriv]
+    exact hf'_bound x hx
+  have hg_ac : AbsolutelyContinuousOnInterval f 0 D := by
+    refine (by rw [Set.uIcc_of_le hD.le]; exact hf_cont : ContinuousOn f (Set.uIcc 0 D))
+      |>.absolutelyContinuousOnInterval_of_hasDerivAt_off_countable hS
+      (fun x ⟨hxI, hxS⟩ ↦ ?_)
+      ((intervalIntegrable_iff_integrableOn_Ioo_of_le hD.le).mpr (h_memLp.integrable one_le_two))
+    rw [min_eq_left hD.le, max_eq_right hD.le] at hxI
+    exact (hf_deriv x ⟨hxI, hxS⟩).deriv ▸ hf_deriv x ⟨hxI, hxS⟩
+  obtain ⟨u, hu, -⟩ := TauCeti.W1p.existsUnique_intervalRepresentativeL_eq hD hg_ac h_memLp
+  refine ⟨u, ?_⟩
+  filter_upwards [TauCeti.W1p.value_ae_eq_intervalRepresentativeL hD u,
+    ae_restrict_mem measurableSet_Ioo] with x hval hx
+  rw [hval, Set.projIcc_of_mem hD.le (Set.Ioo_subset_Icc_self hx)]
+  exact hu ⟨x, Set.Ioo_subset_Icc_self hx⟩
+
+private theorem sweAdjointInit1_zero_snd_ae {D : ℝ} (hD : 0 < D)
+    (w₁ : TauCeti.W1p volume (heatDomain hD) 2) :
+    ((fun y ↦ (sweAdjointInit1 hD (w₁, (0 : HeatSpace hD)) : ℝ → SWECoord) y 0) =ᵐ[
+        volume.restrict (heatDomain hD : Set ℝ)] TauCeti.W1p.value w₁) ∧
+      ((fun y ↦ (sweAdjointInit1 hD (w₁, (0 : HeatSpace hD)) : ℝ → SWECoord) y 1) =ᵐ[
+        volume.restrict (heatDomain hD : Set ℝ)] 0) := by
+  rw [sweAdjointInit1_eq, sweEmbed_apply]
+  refine ⟨?_, ?_⟩
+  · filter_upwards [swePairLp_fst_ae (volume.restrict (heatDomain hD : Set ℝ))
+      (TauCeti.W1p.valueL w₁, heatEmbed hD (0 : HeatSpace hD))] with y hy
+    rw [hy, TauCeti.W1p.valueL_apply]
+  · filter_upwards [swePairLp_snd_ae (volume.restrict (heatDomain hD : Set ℝ))
+      (TauCeti.W1p.valueL w₁, heatEmbed hD (0 : HeatSpace hD)),
+      Lp.coeFn_zero ℝ 2 (volume.restrict (heatDomain hD : Set ℝ))] with y hy hz
+    rw [hy, map_zero, hz, Pi.zero_apply]
+
+private theorem sweAdjointInit2_zero_snd_ae {D : ℝ} (hD : 0 < D) (g : ℝ)
+    (hBar w₁ : TauCeti.W1p volume (heatDomain hD) 2) :
+    ((fun y ↦ (sweAdjointInit2 hD g hBar (w₁, (0 : HeatSpace hD)) : ℝ → SWECoord) y 0) =ᵐ[
+        volume.restrict (heatDomain hD : Set ℝ)] 0) ∧
+      ((fun y ↦ (sweAdjointInit2 hD g hBar (w₁, (0 : HeatSpace hD)) : ℝ → SWECoord) y 1) =ᵐ[
+        volume.restrict (heatDomain hD : Set ℝ)] fun y ↦ -TauCeti.W1p.gradient w₁ y) := by
+  let p : Lp ℝ 2 (volume.restrict (heatDomain hD : Set ℝ)) ×
+      Lp ℝ 2 (volume.restrict (heatDomain hD : Set ℝ)) :=
+    (-TauCeti.W1p.gradient
+      (g • w1pMulInterval hD hBar ((0 : HeatSpace hD) : TauCeti.W1p volume (heatDomain hD) 2)),
+     -TauCeti.W1p.gradient w₁)
+  refine ⟨?_, ?_⟩
+  · have hmul0 : TauCeti.W1p.gradient
+        (w1pMulInterval hD hBar ((0 : HeatSpace hD) : TauCeti.W1p volume (heatDomain hD) 2)) =
+        0 := by
+      apply Lp.ext
+      filter_upwards [gradient_w1pMulInterval_ae hD hBar
+          ((0 : HeatSpace hD) : TauCeti.W1p volume (heatDomain hD) 2),
+        Lp.coeFn_zero ℝ 2 (volume.restrict (heatDomain hD : Set ℝ))] with y hy hz
+      have hv0 : TauCeti.W1p.value (0 : TauCeti.W1p volume (heatDomain hD) 2) = 0 := by
+        rw [← TauCeti.W1p.valueL_apply, map_zero]
+      have hg0 : TauCeti.W1p.gradient (0 : TauCeti.W1p volume (heatDomain hD) 2) = 0 := by
+        rw [← TauCeti.W1p.gradientL_apply, map_zero]
+      simp only [Submodule.coe_zero, hv0, hg0, hz] at hy ⊢
+      simpa using hy
+    have hp0 : p.1 = 0 := by
+      dsimp only [p]
+      rw [← TauCeti.W1p.gradientL_apply, map_smul, TauCeti.W1p.gradientL_apply, hmul0, smul_zero,
+        neg_zero]
+    filter_upwards [swePairLp_fst_ae (volume.restrict (heatDomain hD : Set ℝ)) p,
+      Lp.coeFn_zero ℝ 2 (volume.restrict (heatDomain hD : Set ℝ))] with y hy hz
+    change (sweAdjointInit2 hD g hBar (w₁, (0 : HeatSpace hD)) : ℝ → SWECoord) y 0 = 0
+    rw [sweAdjointInit2_eq]
+    change (swePairLp (volume.restrict (heatDomain hD : Set ℝ)) p : ℝ → SWECoord) y 0 = 0
+    rw [hy, hp0, hz, Pi.zero_apply]
+  · filter_upwards [swePairLp_snd_ae (volume.restrict (heatDomain hD : Set ℝ)) p,
+      Lp.coeFn_neg (TauCeti.W1p.gradient w₁)] with y hy hn
+    change (sweAdjointInit2 hD g hBar (w₁, (0 : HeatSpace hD)) : ℝ → SWECoord) y 1 =
+      -TauCeti.W1p.gradient w₁ y
+    rw [sweAdjointInit2_eq]
+    change (swePairLp (volume.restrict (heatDomain hD : Set ℝ)) p : ℝ → SWECoord) y 1 =
+      -TauCeti.W1p.gradient w₁ y
+    rw [hy]
+    dsimp only [p]
+    rw [hn, Pi.neg_apply]
+
+private theorem sweBenchmark_adj_inits_helper (g D : ℝ) (hD : 0 < D) (w₁ hBarFn hBarDeriv : ℝ → ℝ)
+    (hw₁ : ContDiff ℝ 1 w₁) (S : Set ℝ) (hS : S.Countable)
+    (hh_cont : ContinuousOn hBarFn (Set.Icc 0 D))
+    (hh_deriv : ∀ x ∈ Set.Ioo 0 D \ S, HasDerivAt hBarFn (hBarDeriv x) x) {C : ℝ}
+    (hh'_bound : ∀ x ∈ Set.Ioo 0 D, ‖hBarDeriv x‖ ≤ C)
+    (hh'_meas : AEStronglyMeasurable hBarDeriv (volume.restrict (Set.Ioo 0 D))) :
+    let wVec : ℝ → SWECoord := fun y ↦ WithLp.toLp 2 ![w₁ y, 0]
+    (∀ x : ℝ,
+      -deriv (fun y ↦ sweFluxTransposeMul g hBarFn y (wVec y) 0) x = 0 ∧
+        -deriv (fun y ↦ sweFluxTransposeMul g hBarFn y (wVec y) 1) x = -deriv w₁ x) ∧
+      ∃ (hBar : TauCeti.W1p volume (heatDomain hD) 2) (w : SWESpace hD),
+        (TauCeti.W1p.value hBar =ᵐ[volume.restrict (heatDomain hD : Set ℝ)] hBarFn) ∧
+        ((fun y ↦ (sweAdjointInit1 hD w : ℝ → SWECoord) y 0) =ᵐ[
+          volume.restrict (heatDomain hD : Set ℝ)] w₁) ∧
+        ((fun y ↦ (sweAdjointInit1 hD w : ℝ → SWECoord) y 1) =ᵐ[
+          volume.restrict (heatDomain hD : Set ℝ)] 0) ∧
+        ((fun y ↦ (sweAdjointInit2 hD g hBar w : ℝ → SWECoord) y 0) =ᵐ[
+          volume.restrict (heatDomain hD : Set ℝ)] 0) ∧
+        ((fun y ↦ (sweAdjointInit2 hD g hBar w : ℝ → SWECoord) y 1) =ᵐ[
+          volume.restrict (heatDomain hD : Set ℝ)] fun y ↦ -deriv w₁ y) := by
+  intro wVec
+  refine ⟨fun x ↦ ?_, ?_⟩
+  · have h0 : (fun y ↦ sweFluxTransposeMul g hBarFn y (wVec y) 0) = fun _ ↦ (0 : ℝ) :=
+      funext fun y ↦ by simp [wVec]
+    have h1 : (fun y ↦ sweFluxTransposeMul g hBarFn y (wVec y) 1) = w₁ :=
+      funext fun y ↦ by simp [wVec]
+    rw [h0, h1, deriv_const', neg_zero]
+    exact ⟨rfl, rfl⟩
+  · obtain ⟨hBar, hhBar⟩ :=
+      exists_w1p_of_piecewise hD hBarFn hBarDeriv S hS hh_cont hh_deriv hh'_bound hh'_meas
+    obtain ⟨w₁_sob, hw₁_v, hw₁_g⟩ := exists_w1p_of_contDiff hD w₁ hw₁
+    obtain ⟨hinit1_0, hinit1_1⟩ := sweAdjointInit1_zero_snd_ae hD w₁_sob
+    obtain ⟨hinit2_0, hinit2_1⟩ := sweAdjointInit2_zero_snd_ae hD g hBar w₁_sob
+    refine ⟨hBar, (w₁_sob, 0), hhBar, hinit1_0.trans hw₁_v, hinit1_1, hinit2_0, ?_⟩
+    exact hinit2_1.trans (hw₁_g.mono fun y hy ↦ by simp [hy])
+
 /-- Adjoint terminal conditions `ψ⁽¹⁾(x) = (0, w₂(x))` and
-`ψ⁽²⁾(x) = (-g (\bar{h}(x) w₂(x))_x, 0) = (-g (12 w₂'(x)), 0)` for `\S 5.3`. -/
-theorem sweManuf_adj_inits (g x : ℝ) :
-    ((0 : ℝ), sweManufWeight2 x) = (0, sweManufWeight2 x) ∧
-      (-g * deriv (fun y ↦ sweManufDepth y * sweManufWeight2 y) x, (0 : ℝ)) =
-        (-g * (12 * deriv sweManufWeight2 x), 0) := by
-  refine ⟨rfl, ?_⟩
-  have hfn : (fun y ↦ sweManufDepth y * sweManufWeight2 y) =
-      fun y ↦ (12 : ℝ) * sweManufWeight2 y :=
-    funext fun y ↦ by rw [sweManufDepth_eq]
-  rw [hfn, deriv_const_mul _ (contDiff_sweManufWeight2.differentiable one_ne_zero x)]
+`ψ⁽²⁾(x) = (-g (\bar{h}(x) w₂(x))_x, 0) = (-g (12 w₂'(x)), 0)` for `\S 5.3`, verified both
+pointwise via `sweFluxTransposeMul` and in `SWESpace` via `sweAdjointInit1` / `sweAdjointInit2`. -/
+theorem sweManuf_adj_inits (g : ℝ) :
+    let wVec : ℝ → SWECoord := fun y ↦ WithLp.toLp 2 ![0, sweManufWeight2 y]
+    (∀ x : ℝ,
+      -deriv (fun y ↦ sweFluxTransposeMul g sweManufDepth y (wVec y) 0) x =
+          -g * (12 * deriv sweManufWeight2 x) ∧
+        -deriv (fun y ↦ sweFluxTransposeMul g sweManufDepth y (wVec y) 1) x = 0) ∧
+      ∃ (hBar : TauCeti.W1p volume (heatDomain (by norm_num : (0 : ℝ) < 10)) 2)
+        (w : SWESpace (by norm_num : (0 : ℝ) < 10)),
+        (TauCeti.W1p.value hBar =ᵐ[
+          volume.restrict (heatDomain (by norm_num : (0 : ℝ) < 10) : Set ℝ)] sweManufDepth) ∧
+        ((fun y ↦ (sweAdjointInit1 (by norm_num : (0 : ℝ) < 10) w : ℝ → SWECoord) y 0) =ᵐ[
+          volume.restrict (heatDomain (by norm_num : (0 : ℝ) < 10) : Set ℝ)] 0) ∧
+        ((fun y ↦ (sweAdjointInit1 (by norm_num : (0 : ℝ) < 10) w : ℝ → SWECoord) y 1) =ᵐ[
+          volume.restrict (heatDomain (by norm_num : (0 : ℝ) < 10) : Set ℝ)]
+            sweManufWeight2) ∧
+        ((fun y ↦ (sweAdjointInit2 (by norm_num : (0 : ℝ) < 10) g hBar w : ℝ → SWECoord) y 0)
+            =ᵐ[volume.restrict (heatDomain (by norm_num : (0 : ℝ) < 10) : Set ℝ)]
+          fun y ↦ -g * (12 * deriv sweManufWeight2 y)) ∧
+        ((fun y ↦ (sweAdjointInit2 (by norm_num : (0 : ℝ) < 10) g hBar w : ℝ → SWECoord) y 1)
+            =ᵐ[volume.restrict (heatDomain (by norm_num : (0 : ℝ) < 10) : Set ℝ)] 0) := by
+  intro wVec
+  let hD : (0 : ℝ) < 10 := by norm_num
+  refine ⟨fun x ↦ ?_, ?_⟩
+  · have h0 : (fun y ↦ sweFluxTransposeMul g sweManufDepth y (wVec y) 0) =
+        fun y ↦ (g * 12) * sweManufWeight2 y := funext fun y ↦ by
+      simp [wVec, sweManufDepth_eq, mul_assoc]
+    have h1 : (fun y ↦ sweFluxTransposeMul g sweManufDepth y (wVec y) 1) = fun _ ↦ (0 : ℝ) :=
+      funext fun y ↦ by simp [wVec]
+    rw [h0, h1, deriv_const_mul _ (contDiff_sweManufWeight2.differentiable one_ne_zero x),
+      deriv_const', neg_zero]
+    exact ⟨by ring, rfl⟩
+  · have hh_cd : ContDiff ℝ 1 sweManufDepth := by
+      have heq : sweManufDepth = fun _ ↦ (12 : ℝ) := funext sweManufDepth_eq
+      rw [heq]
+      exact contDiff_const
+    obtain ⟨hBar, hhBar_v, hhBar_g⟩ := exists_w1p_of_contDiff hD sweManufDepth hh_cd
+    obtain ⟨w₂, hw₂_v, hw₂_g⟩ := exists_w1p0_of_contDiff hD sweManufWeight2
+      contDiff_sweManufWeight2 sweManufWeight2_boundary.1 sweManufWeight2_boundary.2
+    refine ⟨hBar, (0, w₂), hhBar_v, ?_, ?_, ?_, ?_⟩
+    · change (fun y ↦ (sweAdjointInit1 hD (0, w₂) : ℝ → SWECoord) y 0) =ᵐ[
+          volume.restrict (heatDomain hD : Set ℝ)] 0
+      rw [sweAdjointInit1_eq, sweEmbed_apply]
+      filter_upwards [swePairLp_fst_ae (volume.restrict (heatDomain hD : Set ℝ))
+          (TauCeti.W1p.valueL (0 : TauCeti.W1p volume (heatDomain hD) 2), heatEmbed hD w₂),
+        Lp.coeFn_zero ℝ 2 (volume.restrict (heatDomain hD : Set ℝ))] with y hy hz
+      rw [hy, map_zero, hz, Pi.zero_apply]
+    · change (fun y ↦ (sweAdjointInit1 hD (0, w₂) : ℝ → SWECoord) y 1) =ᵐ[
+          volume.restrict (heatDomain hD : Set ℝ)] sweManufWeight2
+      rw [sweAdjointInit1_eq, sweEmbed_apply]
+      filter_upwards [swePairLp_snd_ae (volume.restrict (heatDomain hD : Set ℝ))
+          (TauCeti.W1p.valueL (0 : TauCeti.W1p volume (heatDomain hD) 2), heatEmbed hD w₂),
+        hw₂_v] with y hy hv
+      rw [hy, heatEmbed_apply, hv]
+    · let gh₂ : TauCeti.W1p volume (heatDomain hD) 2 :=
+        g • w1pMulInterval hD hBar (w₂ : TauCeti.W1p volume (heatDomain hD) 2)
+      let p : Lp ℝ 2 (volume.restrict (heatDomain hD : Set ℝ)) ×
+          Lp ℝ 2 (volume.restrict (heatDomain hD : Set ℝ)) :=
+        (-TauCeti.W1p.gradient gh₂,
+         -TauCeti.W1p.gradient (0 : TauCeti.W1p volume (heatDomain hD) 2))
+      have hgrad_gh₂ : TauCeti.W1p.gradient gh₂ =ᵐ[volume.restrict (heatDomain hD : Set ℝ)]
+          fun y ↦ g * (12 * deriv sweManufWeight2 y) := by
+        have hsmul : TauCeti.W1p.gradient gh₂ = g • TauCeti.W1p.gradient
+            (w1pMulInterval hD hBar (w₂ : TauCeti.W1p volume (heatDomain hD) 2)) := by
+          dsimp only [gh₂]
+          rw [← TauCeti.W1p.gradientL_apply, map_smul, TauCeti.W1p.gradientL_apply]
+        rw [hsmul]
+        filter_upwards [Lp.coeFn_smul g (TauCeti.W1p.gradient
+            (w1pMulInterval hD hBar (w₂ : TauCeti.W1p volume (heatDomain hD) 2))),
+          gradient_w1pMulInterval_ae hD hBar (w₂ : TauCeti.W1p volume (heatDomain hD) 2),
+          hhBar_v, hhBar_g, hw₂_v, hw₂_g] with y hsm hmul hhv hhg hwv hwg
+        have hder0 : deriv sweManufDepth y = 0 := by
+          have : sweManufDepth = fun _ ↦ (12 : ℝ) := funext sweManufDepth_eq
+          rw [this, deriv_const']
+        rw [hsm, Pi.smul_apply, smul_eq_mul, hmul, hhg, hder0, hhv, sweManufDepth_eq, hwg]
+        ring
+      change (fun y ↦ (sweAdjointInit2 hD g hBar (0, w₂) : ℝ → SWECoord) y 0) =ᵐ[
+          volume.restrict (heatDomain hD : Set ℝ)]
+        fun y ↦ -g * (12 * deriv sweManufWeight2 y)
+      rw [sweAdjointInit2_eq]
+      filter_upwards [swePairLp_fst_ae (volume.restrict (heatDomain hD : Set ℝ)) p,
+        Lp.coeFn_neg (TauCeti.W1p.gradient gh₂), hgrad_gh₂] with y hy hn hg'
+      change (swePairLp (volume.restrict (heatDomain hD : Set ℝ)) p : ℝ → SWECoord) y 0 =
+        -g * (12 * deriv sweManufWeight2 y)
+      rw [hy]
+      dsimp only [p]
+      rw [hn, Pi.neg_apply, hg']
+      ring
+    · let p : Lp ℝ 2 (volume.restrict (heatDomain hD : Set ℝ)) ×
+          Lp ℝ 2 (volume.restrict (heatDomain hD : Set ℝ)) :=
+        (-TauCeti.W1p.gradient
+          (g • w1pMulInterval hD hBar (w₂ : TauCeti.W1p volume (heatDomain hD) 2)),
+         -TauCeti.W1p.gradient (0 : TauCeti.W1p volume (heatDomain hD) 2))
+      have hp1 : p.2 = 0 := by
+        dsimp only [p]
+        rw [← TauCeti.W1p.gradientL_apply, map_zero, neg_zero]
+      change (fun y ↦ (sweAdjointInit2 hD g hBar (0, w₂) : ℝ → SWECoord) y 1) =ᵐ[
+          volume.restrict (heatDomain hD : Set ℝ)] 0
+      rw [sweAdjointInit2_eq]
+      filter_upwards [swePairLp_snd_ae (volume.restrict (heatDomain hD : Set ℝ)) p,
+        Lp.coeFn_zero ℝ 2 (volume.restrict (heatDomain hD : Set ℝ))] with y hy hz
+      change (swePairLp (volume.restrict (heatDomain hD : Set ℝ)) p : ℝ → SWECoord) y 1 = 0
+      rw [hy, hp1, hz, Pi.zero_apply]
 
 end SWEManufactured
 
@@ -874,10 +1138,44 @@ theorem sweConstant_boundary_vanishing :
     bumpQuartic_eq_zero_of_le_left (by norm_num),
     bumpQuartic_eq_zero_of_ge_right (by norm_num [sweConstantDomainLength])⟩
 
-theorem sweConstant_adj_inits (x : ℝ) :
-    (sweConstantWeight1 x, (0 : ℝ)) = (sweConstantWeight1 x, 0) ∧
-      ((0 : ℝ), -deriv sweConstantWeight1 x) = (0, -deriv sweConstantWeight1 x) :=
-  ⟨rfl, rfl⟩
+theorem sweConstantDomainLength_pos : 0 < sweConstantDomainLength := by
+  norm_num [sweConstantDomainLength]
+
+/-- Adjoint terminal conditions `ψ⁽¹⁾(x) = (w₁(x), 0)` and `ψ⁽²⁾(x) = (0, -w₁'(x))` for `\S 5.4`,
+verified both pointwise via `sweFluxTransposeMul` and in `SWESpace` via `sweAdjointInit1` /
+`sweAdjointInit2`. -/
+theorem sweConstant_adj_inits (g : ℝ) :
+    let wVec : ℝ → SWECoord := fun y ↦ WithLp.toLp 2 ![sweConstantWeight1 y, 0]
+    (∀ x : ℝ,
+      -deriv (fun y ↦ sweFluxTransposeMul g sweConstantDepth y (wVec y) 0) x = 0 ∧
+        -deriv (fun y ↦ sweFluxTransposeMul g sweConstantDepth y (wVec y) 1) x =
+          -deriv sweConstantWeight1 x) ∧
+      ∃ (hBar : TauCeti.W1p volume (heatDomain sweConstantDomainLength_pos) 2)
+        (w : SWESpace sweConstantDomainLength_pos),
+        (TauCeti.W1p.value hBar =ᵐ[
+          volume.restrict (heatDomain sweConstantDomainLength_pos : Set ℝ)] sweConstantDepth) ∧
+        ((fun y ↦ (sweAdjointInit1 sweConstantDomainLength_pos w : ℝ → SWECoord) y 0) =ᵐ[
+          volume.restrict (heatDomain sweConstantDomainLength_pos : Set ℝ)]
+            sweConstantWeight1) ∧
+        ((fun y ↦ (sweAdjointInit1 sweConstantDomainLength_pos w : ℝ → SWECoord) y 1) =ᵐ[
+          volume.restrict (heatDomain sweConstantDomainLength_pos : Set ℝ)] 0) ∧
+        ((fun y ↦ (sweAdjointInit2 sweConstantDomainLength_pos g hBar w : ℝ → SWECoord) y 0)
+            =ᵐ[volume.restrict (heatDomain sweConstantDomainLength_pos : Set ℝ)] 0) ∧
+        ((fun y ↦ (sweAdjointInit2 sweConstantDomainLength_pos g hBar w : ℝ → SWECoord) y 1)
+            =ᵐ[volume.restrict (heatDomain sweConstantDomainLength_pos : Set ℝ)]
+          fun y ↦ -deriv sweConstantWeight1 y) := by
+  refine sweBenchmark_adj_inits_helper g sweConstantDomainLength sweConstantDomainLength_pos
+    sweConstantWeight1 sweConstantDepth (fun _ ↦ 0) contDiff_sweConstantWeight1 ∅
+    Set.countable_empty ?_ ?_ (C := 0) (fun _ _ ↦ by simp) aestronglyMeasurable_const
+  · have heq : sweConstantDepth = fun _ ↦ (11 / 10 : ℝ) := funext fun _ ↦ by
+      simp [sweConstantDepth, sweConstantEtaBar, sweConstantBathymetry]; norm_num
+    rw [heq]
+    exact continuousOn_const
+  · intro x _
+    have heq : sweConstantDepth = fun _ ↦ (11 / 10 : ℝ) := funext fun _ ↦ by
+      simp [sweConstantDepth, sweConstantEtaBar, sweConstantBathymetry]; norm_num
+    rw [heq]
+    exact hasDerivAt_const x (11 / 10 : ℝ)
 
 /-- Domain length `D = 400000` for `\S 5.5` (`SWE_Shelf`). -/
 def sweShelfDomainLength : ℝ := 400000
@@ -932,10 +1230,87 @@ theorem sweShelf_boundary_vanishing :
     bumpQuartic_eq_zero_of_le_left (by norm_num),
     bumpQuartic_eq_zero_of_ge_right (by norm_num [sweShelfDomainLength])⟩
 
-theorem sweShelf_adj_inits (x : ℝ) :
-    (sweShelfWeight1 x, (0 : ℝ)) = (sweShelfWeight1 x, 0) ∧
-      ((0 : ℝ), -deriv sweShelfWeight1 x) = (0, -deriv sweShelfWeight1 x) :=
-  ⟨rfl, rfl⟩
+theorem sweShelfDomainLength_pos : 0 < sweShelfDomainLength := by
+  norm_num [sweShelfDomainLength]
+
+/-- Adjoint terminal conditions `ψ⁽¹⁾(x) = (w₁(x), 0)` and `ψ⁽²⁾(x) = (0, -w₁'(x))` for `\S 5.5`,
+verified both pointwise via `sweFluxTransposeMul` and in `SWESpace` via `sweAdjointInit1` /
+`sweAdjointInit2`. -/
+theorem sweShelf_adj_inits (g : ℝ) :
+    let wVec : ℝ → SWECoord := fun y ↦ WithLp.toLp 2 ![sweShelfWeight1 y, 0]
+    (∀ x : ℝ,
+      -deriv (fun y ↦ sweFluxTransposeMul g sweShelfDepth y (wVec y) 0) x = 0 ∧
+        -deriv (fun y ↦ sweFluxTransposeMul g sweShelfDepth y (wVec y) 1) x =
+          -deriv sweShelfWeight1 x) ∧
+      ∃ (hBar : TauCeti.W1p volume (heatDomain sweShelfDomainLength_pos) 2)
+        (w : SWESpace sweShelfDomainLength_pos),
+        (TauCeti.W1p.value hBar =ᵐ[
+          volume.restrict (heatDomain sweShelfDomainLength_pos : Set ℝ)] sweShelfDepth) ∧
+        ((fun y ↦ (sweAdjointInit1 sweShelfDomainLength_pos w : ℝ → SWECoord) y 0) =ᵐ[
+          volume.restrict (heatDomain sweShelfDomainLength_pos : Set ℝ)]
+            sweShelfWeight1) ∧
+        ((fun y ↦ (sweAdjointInit1 sweShelfDomainLength_pos w : ℝ → SWECoord) y 1) =ᵐ[
+          volume.restrict (heatDomain sweShelfDomainLength_pos : Set ℝ)] 0) ∧
+        ((fun y ↦ (sweAdjointInit2 sweShelfDomainLength_pos g hBar w : ℝ → SWECoord) y 0)
+            =ᵐ[volume.restrict (heatDomain sweShelfDomainLength_pos : Set ℝ)] 0) ∧
+        ((fun y ↦ (sweAdjointInit2 sweShelfDomainLength_pos g hBar w : ℝ → SWECoord) y 1)
+            =ᵐ[volume.restrict (heatDomain sweShelfDomainLength_pos : Set ℝ)]
+          fun y ↦ -deriv sweShelfWeight1 y) := by
+  let hBarDeriv : ℝ → ℝ := fun x ↦ if x ≤ 25000 then 0 else if x < 50000 then 19 / 125 else 0
+  have hh_cont : ContinuousOn sweShelfDepth (Set.Icc 0 sweShelfDomainLength) := by
+    have heq : sweShelfDepth = fun x ↦ 1 - (-200 + (-19 / 125) * max 0 (min x 50000 - 25000)) :=
+      funext fun x ↦ by
+        simp only [sweShelfDepth, sweShelfEtaBar, sweShelfBathymetry]
+        split_ifs with h1 h2
+        · rw [min_eq_left (by linarith), max_eq_left (by linarith)]; norm_num
+        · have hx : 25000 < x := not_le.mp h1
+          rw [min_eq_left h2.le, max_eq_right (by linarith)]; ring
+        · have hx : 50000 ≤ x := not_lt.mp h2
+          rw [min_eq_right hx, max_eq_right (by norm_num)]; norm_num
+    rw [heq]
+    exact (by fun_prop : Continuous fun x : ℝ ↦
+      1 - (-200 + (-19 / 125) * max 0 (min x 50000 - 25000))).continuousOn
+  have hh_deriv : ∀ x ∈ Set.Ioo 0 sweShelfDomainLength \ ({25000, 50000} : Set ℝ),
+      HasDerivAt sweShelfDepth (hBarDeriv x) x := by
+    rintro x ⟨_, hxS⟩
+    have hx25 : x ≠ 25000 := fun h ↦ hxS (by simp [h])
+    have hx50 : x ≠ 50000 := fun h ↦ hxS (by simp [h])
+    rcases lt_or_gt_of_ne hx25 with hlt25 | hgt25
+    · have hder : hBarDeriv x = 0 := by simp [hBarDeriv, hlt25.le]
+      rw [hder]
+      refine (hasDerivAt_const x (201 : ℝ)).congr_of_eventuallyEq ?_
+      filter_upwards [isOpen_Iio.mem_nhds hlt25] with y hy
+      simp [sweShelfDepth, sweShelfEtaBar, sweShelfBathymetry, hy.le]
+      norm_num
+    · rcases lt_or_gt_of_ne hx50 with hlt50 | hgt50
+      · have hder : hBarDeriv x = 19 / 125 := by simp [hBarDeriv, not_le.mpr hgt25, hlt50]
+        rw [hder]
+        have hd : HasDerivAt (fun y : ℝ ↦ 1 - (-(19 / 125) * y + 3600)) (19 / 125) x := by
+          simpa using ((hasDerivAt_id x).const_mul (-(19 / 125 : ℝ)) |>.add_const
+            (3600 : ℝ) |>.const_sub (1 : ℝ)).congr_deriv (by ring)
+        refine hd.congr_of_eventuallyEq ?_
+        filter_upwards [isOpen_Ioo.mem_nhds ⟨hgt25, hlt50⟩] with y hy
+        simp [sweShelfDepth, sweShelfEtaBar, sweShelfBathymetry, not_le.mpr hy.1, hy.2]
+      · have hder : hBarDeriv x = 0 := by
+          simp [hBarDeriv, not_le.mpr hgt25, not_lt.mpr hgt50.le]
+        rw [hder]
+        refine (hasDerivAt_const x (4001 : ℝ)).congr_of_eventuallyEq ?_
+        filter_upwards [isOpen_Ioi.mem_nhds hgt50] with y hy
+        rw [Set.mem_Ioi] at hy
+        have hnot25 : ¬ y ≤ 25000 := by linarith
+        have hnot50 : ¬ y < 50000 := by linarith
+        simp [sweShelfDepth, sweShelfEtaBar, sweShelfBathymetry, hnot25, hnot50]
+        norm_num
+  have hh'_bound : ∀ x ∈ Set.Ioo 0 sweShelfDomainLength, ‖hBarDeriv x‖ ≤ (1 : ℝ) := fun x _ ↦ by
+    dsimp only [hBarDeriv]
+    split_ifs <;> norm_num
+  have hh'_meas : AEStronglyMeasurable hBarDeriv
+      (volume.restrict (Set.Ioo 0 sweShelfDomainLength)) :=
+    (Measurable.ite measurableSet_Iic measurable_const
+      (Measurable.ite measurableSet_Iio measurable_const measurable_const)).aestronglyMeasurable
+  exact sweBenchmark_adj_inits_helper g sweShelfDomainLength sweShelfDomainLength_pos
+    sweShelfWeight1 sweShelfDepth hBarDeriv contDiff_sweShelfWeight1 {25000, 50000}
+    (Set.toFinite _).countable hh_cont hh_deriv hh'_bound hh'_meas
 
 /-- Domain length `D = 400000` for `\S 5.6` (`SWE_Reef`). -/
 def sweReefDomainLength : ℝ := 400000
@@ -990,10 +1365,109 @@ theorem sweReef_boundary_vanishing :
     bumpQuartic_eq_zero_of_le_left (by norm_num),
     bumpQuartic_eq_zero_of_ge_right (by norm_num [sweReefDomainLength])⟩
 
-theorem sweReef_adj_inits (x : ℝ) :
-    (sweReefWeight1 x, (0 : ℝ)) = (sweReefWeight1 x, 0) ∧
-      ((0 : ℝ), -deriv sweReefWeight1 x) = (0, -deriv sweReefWeight1 x) :=
-  ⟨rfl, rfl⟩
+theorem sweReefDomainLength_pos : 0 < sweReefDomainLength := by
+  norm_num [sweReefDomainLength]
+
+/-- Adjoint terminal conditions `ψ⁽¹⁾(x) = (w₁(x), 0)` and `ψ⁽²⁾(x) = (0, -w₁'(x))` for `\S 5.6`,
+verified both pointwise via `sweFluxTransposeMul` and in `SWESpace` via `sweAdjointInit1` /
+`sweAdjointInit2`. -/
+theorem sweReef_adj_inits (g : ℝ) :
+    let wVec : ℝ → SWECoord := fun y ↦ WithLp.toLp 2 ![sweReefWeight1 y, 0]
+    (∀ x : ℝ,
+      -deriv (fun y ↦ sweFluxTransposeMul g sweReefDepth y (wVec y) 0) x = 0 ∧
+        -deriv (fun y ↦ sweFluxTransposeMul g sweReefDepth y (wVec y) 1) x =
+          -deriv sweReefWeight1 x) ∧
+      ∃ (hBar : TauCeti.W1p volume (heatDomain sweReefDomainLength_pos) 2)
+        (w : SWESpace sweReefDomainLength_pos),
+        (TauCeti.W1p.value hBar =ᵐ[
+          volume.restrict (heatDomain sweReefDomainLength_pos : Set ℝ)] sweReefDepth) ∧
+        ((fun y ↦ (sweAdjointInit1 sweReefDomainLength_pos w : ℝ → SWECoord) y 0) =ᵐ[
+          volume.restrict (heatDomain sweReefDomainLength_pos : Set ℝ)]
+            sweReefWeight1) ∧
+        ((fun y ↦ (sweAdjointInit1 sweReefDomainLength_pos w : ℝ → SWECoord) y 1) =ᵐ[
+          volume.restrict (heatDomain sweReefDomainLength_pos : Set ℝ)] 0) ∧
+        ((fun y ↦ (sweAdjointInit2 sweReefDomainLength_pos g hBar w : ℝ → SWECoord) y 0)
+            =ᵐ[volume.restrict (heatDomain sweReefDomainLength_pos : Set ℝ)] 0) ∧
+        ((fun y ↦ (sweAdjointInit2 sweReefDomainLength_pos g hBar w : ℝ → SWECoord) y 1)
+            =ᵐ[volume.restrict (heatDomain sweReefDomainLength_pos : Set ℝ)]
+          fun y ↦ -deriv sweReefWeight1 y) := by
+  let hBarDeriv : ℝ → ℝ := fun x ↦
+    if 200000 < x ∧ x < 250000 then (50 / (25000 : ℝ) ^ 2) * (2 * x - 450000) else 0
+  have hh_cont : ContinuousOn sweReefDepth (Set.Icc 0 sweReefDomainLength) := by
+    let u : ℝ → ℝ := fun x ↦ max (min x 250000) 200000
+    have heq : sweReefDepth = fun x ↦
+        4001 + (50 / (25000 : ℝ) ^ 2) * ((u x - 200000) * (u x - 250000)) :=
+      funext fun x ↦ by
+        simp only [sweReefDepth, sweReefEtaBar, sweReefBathymetry, u]
+        split_ifs with hx
+        · have hmin : min x 250000 = x := min_eq_left hx.2.le
+          have hmax : max x 200000 = x := max_eq_left hx.1.le
+          rw [hmin, hmax]; ring
+        · rcases le_or_gt x 200000 with hle | hgt
+          · have hmin : min x 250000 = x := min_eq_left (by linarith)
+            have hmax : max x 200000 = 200000 := max_eq_right hle
+            rw [hmin, hmax]; norm_num
+          · have hge : 250000 ≤ x := by by_contra hlt; exact hx ⟨hgt, not_le.mp hlt⟩
+            rw [min_eq_right hge]
+            have hmax : max (250000 : ℝ) 200000 = 250000 := max_eq_left (by norm_num)
+            rw [hmax]; norm_num
+    rw [heq]
+    exact (by fun_prop : Continuous fun x : ℝ ↦
+      4001 + (50 / (25000 : ℝ) ^ 2) * ((u x - 200000) * (u x - 250000))).continuousOn
+  have hh_deriv : ∀ x ∈ Set.Ioo 0 sweReefDomainLength \ ({200000, 250000} : Set ℝ),
+      HasDerivAt sweReefDepth (hBarDeriv x) x := by
+    rintro x ⟨_, hxS⟩
+    have hx200 : x ≠ 200000 := fun h ↦ hxS (by simp [h])
+    have hx250 : x ≠ 250000 := fun h ↦ hxS (by simp [h])
+    rcases lt_or_gt_of_ne hx200 with hlt200 | hgt200
+    · have hder : hBarDeriv x = 0 := by
+        have hnot : ¬ (200000 < x ∧ x < 250000) := fun h ↦ by linarith
+        simp [hBarDeriv, hnot]
+      rw [hder]
+      refine (hasDerivAt_const x (4001 : ℝ)).congr_of_eventuallyEq ?_
+      filter_upwards [isOpen_Iio.mem_nhds hlt200] with y hy
+      rw [Set.mem_Iio] at hy
+      have hnot : ¬ (200000 < y ∧ y < 250000) := fun h ↦ by linarith
+      simp [sweReefDepth, sweReefEtaBar, sweReefBathymetry, hnot]
+      norm_num
+    · rcases lt_or_gt_of_ne hx250 with hlt250 | hgt250
+      · have hder : hBarDeriv x = (50 / (25000 : ℝ) ^ 2) * (2 * x - 450000) := by
+          simp [hBarDeriv, hgt200, hlt250]
+        rw [hder]
+        have hd1 : HasDerivAt (fun y : ℝ ↦ y - 200000) 1 x := (hasDerivAt_id x).sub_const _
+        have hd2 : HasDerivAt (fun y : ℝ ↦ y - 250000) 1 x := (hasDerivAt_id x).sub_const _
+        have hd : HasDerivAt
+            (fun y : ℝ ↦ 4001 + (50 / (25000 : ℝ) ^ 2) * ((y - 200000) * (y - 250000)))
+            ((50 / (25000 : ℝ) ^ 2) * (2 * x - 450000)) x := by
+          simpa using (((hd1.mul hd2).const_mul (50 / (25000 : ℝ) ^ 2)).const_add
+            (4001 : ℝ)).congr_deriv (by ring)
+        refine hd.congr_of_eventuallyEq ?_
+        filter_upwards [isOpen_Ioo.mem_nhds ⟨hgt200, hlt250⟩] with y hy
+        simp [sweReefDepth, sweReefEtaBar, sweReefBathymetry, hy.1, hy.2]
+        ring
+      · have hder : hBarDeriv x = 0 := by
+          have hnot : ¬ (200000 < x ∧ x < 250000) := fun h ↦ by linarith
+          simp [hBarDeriv, hnot]
+        rw [hder]
+        refine (hasDerivAt_const x (4001 : ℝ)).congr_of_eventuallyEq ?_
+        filter_upwards [isOpen_Ioi.mem_nhds hgt250] with y hy
+        rw [Set.mem_Ioi] at hy
+        have hnot : ¬ (200000 < y ∧ y < 250000) := fun h ↦ by linarith
+        simp [sweReefDepth, sweReefEtaBar, sweReefBathymetry, hnot]
+        norm_num
+  have hh'_bound : ∀ x ∈ Set.Ioo 0 sweReefDomainLength, ‖hBarDeriv x‖ ≤ (1 : ℝ) := fun x _ ↦ by
+    dsimp only [hBarDeriv]
+    split_ifs with hx
+    · rw [Real.norm_eq_abs, abs_le]
+      constructor <;> nlinarith [hx.1, hx.2]
+    · norm_num
+  have hh'_meas : AEStronglyMeasurable hBarDeriv
+      (volume.restrict (Set.Ioo 0 sweReefDomainLength)) :=
+    (Measurable.ite (measurableSet_Ioo (a := (200000 : ℝ)) (b := 250000))
+      (by fun_prop) measurable_const).aestronglyMeasurable
+  exact sweBenchmark_adj_inits_helper g sweReefDomainLength sweReefDomainLength_pos
+    sweReefWeight1 sweReefDepth hBarDeriv contDiff_sweReefWeight1 {200000, 250000}
+    (Set.toFinite _).countable hh_cont hh_deriv hh'_bound hh'_meas
 
 end SWEBenchmarks
 

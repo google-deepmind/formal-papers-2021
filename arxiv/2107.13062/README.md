@@ -1,5 +1,7 @@
 # A General-Purpose, Inelastic, Rotation-Free Kirchhoff–Love Shell Formulation for Peridynamics
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, variational derivations, constitutive and damage models, analytical benchmarks, implementation algorithm, and tangent linearization in Masoud Behzadinasab, Mert Alaydin, Nathaniel Trask, and Yuri Bazilevs, *A General-Purpose, Inelastic, Rotation-Free Kirchhoff–Love Shell Formulation for Peridynamics* (`arXiv:2107.13062v1`).
 
 ## Formalization Notes

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hany Ibrahim, "Characterisations for split
    graphs and unbalanced split graphs" (source metadata: "Characterizations for split graphs and
-   unbalanced split graphs"), arXiv:2107.10660v1, https://arxiv.org/abs/2107.10660. Original paper
+   unbalanced split graphs"), arXiv:2107.10660v2, https://arxiv.org/abs/2107.10660. Original paper
    copyright (c) 2021 Hany Ibrahim, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (Section 5 of CC BY
    4.0; see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ public import Papers.arxiv_2107_10660.SplitChar
 Formalization of the three-way edge-contraction partition of finite connected graphs, the balanced
 and unbalanced split partition trichotomy and uniqueness, the edge-contraction characterization of
 unbalanced split graphs, and the resulting characterizations of pseudo-split and Nordhaus–Gaddum
-graphs from Hany Ibrahim's `arXiv:2107.10660v1`.
+graphs from Hany Ibrahim's `arXiv:2107.10660v2`.
 
 ## Main declarations
 
@@ -50,24 +50,24 @@ graphs from Hany Ibrahim's `arXiv:2107.10660v1`.
 
 ## Source correspondence
 
-- `\label{Figure: Partition of graphs into split and not split}` (`splitGraphs.tex:392-431`):
+- Figure 2 (`splitGraphs.tex:392-431`):
   `IsFigureOneGraph.not_isSplit`, `IsFigureOneGraph.contractEdge_isSplit`,
   `graph_split_contraction_partition`.
-- `\label{unique balanced partition}` (`splitGraphs.tex:587-593`):
+- Theorem 13 (`splitGraphs.tex:587-593`):
   `splitPartition_trichotomy_and_unique`.
-- `\label{Theorem: unbalanced split characterisation}` (`splitGraphs.tex:596-603`):
+- Theorem 14 (`splitGraphs.tex:596-603`):
   `isSplitPartition_contractEdge_clique`, `isSplitPartition_contractEdge_cross`,
   `nonempty_iso_starGraph_of_isUnbalancedSplit_of_cliqueNum_le_two`,
   `isBalancedSplit_contractEdge_or_cliqueNum_eq`, `isUnbalancedSplit_of_contractEdge`,
   `isUnbalancedSplit_iff_exists_contractEdge`, `isUnbalancedSplit_iff_exists_contractEdge_int`,
   `counterexample_unbalancedSplit_top_fin_one`.
-- `\label{Theorem: pseudo-split}` (`splitGraphs.tex:610-614`):
+- Theorem 15 (`splitGraphs.tex:610-614`):
   `pseudoSplit_partition_characterisation`.
-- `\label{Pseudo-split graph characterisation 2}` (`splitGraphs.tex:617-623`):
+- Theorem 16 (`splitGraphs.tex:617-623`):
   `pseudoSplit_contraction_or_c5_partition`.
-- Subsection 4.2 Nordhaus–Gaddum characterizations (`splitGraphs.tex:626-648`, including
-  `\label{last}`, formalized on the canonical Nordhaus–Gaddum sum
-  $\chi(G) + \chi(\overline{G}) = |V(G)| + 1$ of `SimpleGraph.IsNordhausGaddum`):
+- Subsection 4.2, Theorems 17–19 (`splitGraphs.tex:626-648`, formalized on the canonical
+  Nordhaus–Gaddum sum $\chi(G) + \chi(\overline{G}) = |V(G)| + 1$ of
+  `SimpleGraph.IsNordhausGaddum`):
   `nordhausGaddum_iff_pseudoSplit_and_not_balancedSplit`,
   `nordhausGaddum_iff_unbalancedSplit_or_c5_partition`,
   `nordhausGaddum_contraction_or_c5_partition`,
@@ -76,18 +76,16 @@ graphs from Hany Ibrahim's `arXiv:2107.10660v1`.
 
 ## Formalization notes
 
-In `\label{Theorem: unbalanced split characterisation}` (`splitGraphs.tex:596-598`) and the final
-Nordhaus–Gaddum characterization (`splitGraphs.tex:642-648`), on the single-vertex complete graph
-$K_1$ (`(⊤ : SimpleGraph (Fin 1))`), $K_1$ is connected, split, unbalanced split, and
-Nordhaus–Gaddum extremal ($\omega(K_1) = \alpha(K_1) = 1$ and
+In Theorem 14 (`splitGraphs.tex:596-598`) and Theorem 19 (`splitGraphs.tex:642-648`), on the
+single-vertex complete graph $K_1$ (`(⊤ : SimpleGraph (Fin 1))`), $K_1$ is connected, split,
+unbalanced split, and Nordhaus–Gaddum extremal ($\omega(K_1) = \alpha(K_1) = 1$ and
 $\chi(K_1) + \chi(\overline{K_1}) = 2$), and is not isomorphic to $S_n$ for any $n \ge 2$, yet
 $E(K_1) = \emptyset$ and $|V(K_1)| = 1 < 5$; adding `[Nontrivial V]` repairs both equivalences
 (`counterexample_unbalancedSplit_top_fin_one`, `counterexample_nordhausGaddum_top_fin_one`). Also
-in the proof of `\label{Theorem: unbalanced split characterisation}` (`splitGraphs.tex:600`),
-choosing two adjacent vertices $u, v \in K$ requires $|K| \ge 2$ ($\omega(G) \ge 3$); when
-$\omega(G) = 2$, a connected nontrivial unbalanced split graph excluding $S_n$ ($n \ge 2$) is
-isomorphic to $S_1 \cong K_2$, whose unique edge contracts to $K_1$
-($\omega(K_1) = 1 = \omega(K_2) - 1$, unbalanced split).
+in the proof of Theorem 14 (`splitGraphs.tex:600`), choosing two adjacent vertices $u, v \in K$
+requires $|K| \ge 2$ ($\omega(G) \ge 3$); when $\omega(G) = 2$, a connected nontrivial unbalanced
+split graph excluding $S_n$ ($n \ge 2$) is isomorphic to $S_1 \cong K_2$, whose unique edge
+contracts to $K_1$ ($\omega(K_1) = 1 = \omega(K_2) - 1$, unbalanced split).
 -/
 
 public section

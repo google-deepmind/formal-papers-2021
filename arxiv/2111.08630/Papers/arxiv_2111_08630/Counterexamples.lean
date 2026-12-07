@@ -26,7 +26,7 @@ import Mathlib.MeasureTheory.Measure.Real
 # Source Discrepancy Counterexamples and Intended-Domain Non-Vacuity Witnesses
 
 This module provides compiling genuine-carrier counterexamples for every mathematical statement
-discrepancy in `arXiv:2111.08630v1`, together with a joint intended-domain non-vacuity theorem
+discrepancy in `arXiv:2111.08630v3`, together with a joint intended-domain non-vacuity theorem
 establishing that all standing electromagnetic, Fourier-series, stochastic, power-feasibility,
 sum-rate, and radiated-power assumptions hold simultaneously on a non-degenerate multi-user
 three-dimensional CAP-MIMO system under standard Lean axioms.
@@ -59,12 +59,12 @@ three-dimensional CAP-MIMO system under standard Lean axioms.
 
 ## Source correspondence
 
-* `arXiv:2111.08630v1`, Section III-A, Lemma 2 (`\label{eqn:16}`,
+* `arXiv:2111.08630v3`, Section III-A, Lemma 2 (`\label{eqn:16}`,
   `CAP-MIMO-doublecluomn.tex:295-316`), Corollary 2, and Section III-B
   (`\label{eqn:Omega_n_w_n}`, `CAP-MIMO-doublecluomn.tex:440-443`).
-* `arXiv:2111.08630v1`, Section IV-A, equations
+* `arXiv:2111.08630v3`, Section IV-A, equations
   `\label{eqn:problem_p3}`, and `\label{eqn:zeta}`.
-* `arXiv:2111.08630v1`, Sections II–IV,
+* `arXiv:2111.08630v3`, Sections II–IV,
   joint non-vacuity of standing system, Fourier, and WMMSE hypotheses.
 -/
 

@@ -12,17 +12,18 @@ module
 -/
 
 public import PaperLib.SetTheory.IteratedProperForcing.ContinuumConsequences
-public import Papers.arxiv_2104_13698.MartinsAxiomCounterexample
-public import Papers.arxiv_2104_13698.SeparableReduction
-public import Papers.arxiv_2104_13698.UltraFrechetPreservation
-public import Papers.arxiv_2104_13698.CrossIntersectingStep
+public import Papers.arxiv_2104_13698.Defs
+
+import Papers.arxiv_2104_13698.CrossIntersectingStep
+import Papers.arxiv_2104_13698.SeparableReduction
+import Papers.arxiv_2104_13698.UltraFrechetPreservation
 
 /-!
 # The Main Result: $\mathsf{PFA}$ and $\omega_1$-Free Compact Spaces (`arXiv:2104.13698`, Section 3)
 
 This module assembles the Section 3 deduction to prove the main dichotomy theorem (Theorem 1) and
 its corollaries from Alan Dow and Klaas Pieter Hart, *"$\mathsf{PFA}$ and $\omega_1$-free compact
-spaces"*, `arXiv:2104.13698v2` (*Acta Mathematica Hungarica*, 2022), together with joint
+spaces"*, `arXiv:2104.13698v3` (*Acta Mathematica Hungarica*, 2022), together with joint
 non-vacuity instantiations of both dichotomy branches on compact Hausdorff spaces:
 
 1. **First-countability of $\omega_1$-free compacta under $\mathsf{PFA}$ (`main.tex`, lines
@@ -77,7 +78,7 @@ non-vacuity instantiations of both dichotomy branches on compact Hausdorff space
 
 ## Source correspondence
 
-In `main.tex` (`arXiv:2104.13698v2`):
+In `main.tex` (`arXiv:2104.13698v3`):
 
 - Abstract (lines 83–86) and Section 3, Theorem 1 (lines 204–212):
   `firstCountableTopology_of_pfa_isOmegaOneFree`,

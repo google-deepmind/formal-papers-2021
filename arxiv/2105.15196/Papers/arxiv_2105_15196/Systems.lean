@@ -22,7 +22,7 @@ import Mathlib.Analysis.Calculus.Taylor
 This module formalizes the multi-dimensional truncation/positivity foundations and the planar
 population-dynamics nonstandard finite difference (NSFD) method in Subsection 4.5
 ("An extension of the NSFD method for systems of ODEs", lines 681–736 of
-`TuanHM_ver2.tex`, `arXiv:2105.15196v2`) of Manh Tuan Hoang,
+`TuanHM_ver2.tex`, `arXiv:2105.15196v3`) of Manh Tuan Hoang,
 *A novel second-order nonstandard finite difference method for solving one-dimensional autonomous
 dynamical systems*.
 
@@ -90,7 +90,7 @@ dynamical systems*.
 
 ## Source discrepancies
 
-* In `arXiv:2105.15196v2` (`TuanHM_ver2.tex`, lines 721–730), `\label{maintheorem5}`
+* In `arXiv:2105.15196v3` (`TuanHM_ver2.tex`, lines 721–730), `\label{maintheorem5}`
   (`\eqref{eq:32}`) omits the outer factors $f(x, y)$ and $g(x, y)$ multiplying
   $\partial^2 \varphi_1/\partial h^2(x, y, 0) - 2\beta_1 f_-(x, y)$ and
   $\partial^2 \varphi_2/\partial h^2(x, y, 0) - 2\beta_2 g_-(x, y)$ in the second-order Taylor
@@ -98,7 +98,7 @@ dynamical systems*.
   `Papers.«arxiv-2105.15196».isSystemOrderAccurateOn_two_planarNSFDStep`,
   `Papers.«arxiv-2105.15196».planarLinearDecoupled_theorem3_counterexample`, and
   `Papers.«arxiv-2105.15196».planarLotkaVolterra_nullcline_obstruction`.
-* In `arXiv:2105.15196v2` (`TuanHM_ver2.tex`, lines 731–735), `\eqref{eq:33}` states independent
+* In `arXiv:2105.15196v3` (`TuanHM_ver2.tex`, lines 731–735), `\eqref{eq:33}` states independent
   componentwise bounds $0 < \varphi_1 < h_1^*$, $0 < \varphi_2 < h_2^*$ without constraining their
   ratio; when the Hurwitz Jacobian $DF(z^*)$ is not D-stable, arbitrary small $\varphi_1, \varphi_2$
   can still destabilize $z^*$, as proved in

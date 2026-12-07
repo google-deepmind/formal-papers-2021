@@ -1,5 +1,7 @@
 # A Note on the First-Order Flexes of Smooth Surfaces Which Are Tangent to the Set of All Nonrigid Surfaces
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free Lean 4 formalization under standard Lean axioms of Victor Alexandrov's paper proving that every first-order infinitesimal flex of a smooth boundaryless surface in $\mathbb{R}^3$ that is tangent to the set of all nonrigid smooth surfaces extends to a second-order infinitesimal flex.
 
 ## Source & Attribution

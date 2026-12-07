@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pourya Habib Zadeh, Suvrit Sra,
    "Introducing discrepancy values of matrices with application to bounding norms of
-   commutators", arXiv:2111.11855v1, https://arxiv.org/abs/2111.11855v1, DOI:
+   commutators", arXiv:2111.11855v3, https://arxiv.org/abs/2111.11855v3, DOI:
    https://doi.org/10.1016/j.laa.2022.06.026. Original paper copyright (c) 2022 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -24,7 +24,7 @@ values of Hermitian matrices (`discrepancyNorm_of_isHermitian`, `discrepancyValu
 `discrepancyValues_of_isHermitian_pair`, `discrepancyValues_of_isHermitian_odd_last`), and the
 explicit paired-eigenvector discrepancy-frame maximizer (`pairedEigenvectorFrame`,
 `hermitianDiscrepancyFrame`, `exists_hermitian_discrepancy_frame_maximizer_of_le`,
-`exists_hermitian_discrepancy_frame_maximizer`) for `arXiv:2111.11855v1`.
+`exists_hermitian_discrepancy_frame_maximizer`) for `arXiv:2111.11855v3`.
 
 ## Formalization notes
 

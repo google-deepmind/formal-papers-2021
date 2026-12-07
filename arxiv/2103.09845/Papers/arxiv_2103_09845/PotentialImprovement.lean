@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sarper Aydın, Sina Arefizadeh, Ceyhun
    Eksin, "Decentralized Fictitious Play in Near-Potential Games with Time-Varying Communication
-   Networks", arXiv:2103.09845, https://arxiv.org/abs/2103.09845. Original paper copyright (c)
+   Networks", arXiv:2103.09845v1, https://arxiv.org/abs/2103.09845v1. Original paper copyright (c)
    2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -19,10 +19,10 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 /-!
 # One-Step Potential Improvement Outside Approximate Equilibria
 
-Formalizes Lemma 2 (`\label{lem_inc}`, `main.tex:323-387`) and the strict improvement inequality
-(`\label{eq_inc_mod}`, `main.tex:400-403`) from Sarper Aydın, Sina Arefizadeh, and Ceyhun Eksin,
+Formalizes Lemma 2 (`main.tex:323-387`) and the strict improvement inequality
+(eq. (19)–(20), `main.tex:400-403`) from Sarper Aydın, Sina Arefizadeh, and Ceyhun Eksin,
 *Decentralized Fictitious Play in Near-Potential Games with Time-Varying Communication Networks*
-(`arXiv:2103.09845`, Section 4.2): whenever the empirical frequency profile $f_t$ lies outside the
+(`arXiv:2103.09845v1`, Section 4.2): whenever the empirical frequency profile $f_t$ lies outside the
 $\varepsilon$-Nash equilibrium set $\Delta_\varepsilon$, the mixed potential $\Phi_{\mathrm{mix}}$
 of a closest potential game satisfies
 $$\Phi_{\mathrm{mix}}(f_{t+1}) - \Phi_{\mathrm{mix}}(f_t)
@@ -34,21 +34,17 @@ $$\Phi_{\mathrm{mix}}(f_{t+1}) - \Phi_{\mathrm{mix}}(f_t)
   exact potential game $\hat{u}$ within maximum pairwise difference $\delta$ of $u$.
 - `abs_mixedPotential_succ_sub_firstOrder_le`: multilinear Taylor remainder bound
   $O(1 / (t + 1)^2)$ for $\Phi_{\mathrm{mix}}(f_{t+1}) - \Phi_{\mathrm{mix}}(f_t)$
-  (`\label{eq_taylor_preperation_1}`–`\label{eq_taylor_preperation_3}`).
-- `potential_step_lower_bound_quantitative`, `potential_step_lower_bound`: Lemma 2
-  (`\label{lem_inc}`, `\label{eq_step_inc}`).
+  (eqs. (10)–(12)).
+- `potential_step_lower_bound_quantitative`, `potential_step_lower_bound`: Lemma 2 (eq. (9)).
 - `potential_step_strict_increase_of_not_mem_approxNashSet`: strict potential step increase
   $\Phi_{\mathrm{mix}}(f_{t+1}) - \Phi_{\mathrm{mix}}(f_t) > \frac{\varepsilon'}{2(t + 1)}$
-  outside $\Delta_{N\delta + \varepsilon'}$ (`\label{eq_inc_mod}`).
+  outside $\Delta_{N\delta + \varepsilon'}$ (eqs. (19)–(20)).
 
 ## Source correspondence
 
-- `\label{lem_inc}`, `\label{eq_step_inc}`, `\label{eq_taylor_preperation_1}`,
-  `\label{eq_taylor_preperation_2}`, `\label{eq_taylor_preperation_3}`, `\label{eq_taylor}`,
-  `\label{eq_out}`, `\label{eq_br}`, `\label{eq_inc_1}`, `\label{eq_inc_2}`,
-  `\label{eq_sum_lower_1}` (`main.tex:323-387`): `abs_mixedPotential_succ_sub_firstOrder_le`,
+- Lemma 2, eqs. (9)–(17) (`main.tex:323-387`): `abs_mixedPotential_succ_sub_firstOrder_le`,
   `potential_step_lower_bound_quantitative`, `potential_step_lower_bound`.
-- `\label{eq_inc_mod}` (`main.tex:400-403`):
+- Eqs. (19)–(20) (`main.tex:400-403`):
   `potential_step_strict_increase_of_not_mem_approxNashSet`.
 
 ## Formalization notes
@@ -275,8 +271,7 @@ private lemma sum_linear_term_eq_mixedPotential_sub {ι : Type*} [Fintype ι] [D
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {A : ι → Type*} [∀ i, Fintype (A i)]
 
-/-- Multilinear Taylor remainder bound (`\label{eq_taylor_preperation_1}`–
-`\label{eq_taylor_preperation_3}`, `main.tex:335-352`):
+/-- Multilinear Taylor remainder bound (eqs. (10)–(12), `main.tex:335-352`):
 $$\left|(\Phi_{\mathrm{mix}}(f_{t+1}) - \Phi_{\mathrm{mix}}(f_t)) -
   \frac{1}{t+1}\sum_{i \in \iota} (\Phi_{\mathrm{mix}}(\sigma_{i,t+1}, f_{-i,t}) -
   \Phi_{\mathrm{mix}}(f_t))\right| \le \frac{4 N^2 \sum_a |\Phi(a)|}{(t + 1)^2}.$$ -/
@@ -371,7 +366,7 @@ private lemma one_le_log_natCast' {t : ℕ} (ht : 3 ≤ t) :
     (1 : ℝ) = Real.log (Real.exp 1) := (Real.log_exp 1).symm
     _ ≤ Real.log (t : ℝ) := Real.log_le_log (Real.exp_pos 1) (hexp3.trans h3t)
 
-/-- Quantitative version of Lemma 2 (`\label{lem_inc}`, `main.tex:323-387`): there exist
+/-- Quantitative version of Lemma 2 (`main.tex:323-387`): there exist
 $K_{\mathrm{err}} > 0$ and $T_0 \ge 3$ (independent of $\varepsilon \in \mathbb{R}$) such that for
 every $t \ge T_0$ and every $\varepsilon \in \mathbb{R}$ (in particular $\varepsilon \ge 0$), if
 $f_t \notin \Delta_\varepsilon$, then
@@ -663,7 +658,7 @@ theorem potential_step_lower_bound_quantitative [Nonempty (Σ i : ι, (∀ j, A 
     ring
   linarith
 
-/-- Lemma 2 (`\label{lem_inc}`, `\label{eq_step_inc}`, `main.tex:323-332`): for any
+/-- Lemma 2 (eq. (9), `main.tex:323-332`): for any
 $\varepsilon \in \mathbb{R}$ (in particular $\varepsilon \ge 0$), there exist a sequence
 $\mathrm{err}(t) = O(\log t / t^2)$ and a time $T \ge 3$ such that whenever
 $f_t \notin \Delta_\varepsilon$ ($t \ge T$),
@@ -696,7 +691,7 @@ theorem potential_step_lower_bound [Nonempty (Σ i : ι, (∀ j, A j) × A i)]
       abs_of_nonneg hlog_nonneg]
   · exact fun t ht hnot ↦ hquant ε t ht hnot
 
-/-- Strict one-step potential improvement (`\label{eq_inc_mod}`, `main.tex:400-403`):
+/-- Strict one-step potential improvement (eqs. (19)–(20), `main.tex:400-403`):
 for any $\delta \in \mathbb{R}$ (in particular $\delta \ge 0$) and $\varepsilon' > 0$, there exists
 $T_{\mathrm{inc}} \ge 3$ such that for all $t \ge T_{\mathrm{inc}}$, if
 $f_t \notin \Delta_{N\delta + \varepsilon'}$, then

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Milad Sefidgaran and Aslan Tchamkerten,
-   "Zero-Error Sum Modulo Two with a Common Observation", arXiv:2102.00697 (v1),
+   "Zero-Error Sum Modulo Two with a Common Observation", arXiv:2102.00697 (v2),
    https://arxiv.org/abs/2102.00697. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ public import TauCeti.Probability.ProbabilityMassFunction.Finite
 
 Paper-specific base-$2$ binary entropy perspective concavity and discrete Shannon entropy helpers
 for Milad Sefidgaran and Aslan Tchamkerten, *"Zero-Error Sum Modulo Two with a Common
-Observation"* (`arXiv:2102.00697v1`), built directly on the canonical `PaperLib` carriers
+Observation"* (`arXiv:2102.00697v2`), built directly on the canonical `PaperLib` carriers
 `InformationTheory.realBinaryEntropyBits`, `InformationTheory.entropyRVBits`,
 `InformationTheory.condEntropyRVBits`, `InformationTheory.condMutualInfoRVBits`, and
 `InformationTheory.pmfEntropyBase`:
@@ -51,7 +51,7 @@ Observation"* (`arXiv:2102.00697v1`), built directly on the canonical `PaperLib`
 ## Source correspondence
 
 - Supports all entropy, chain-rule, strong-subadditivity, and Jensen concavity calculations across
-  Sections II–V of `main.tex` (`arXiv:2102.00697v1`).
+  Sections II–V of `main.tex` (`arXiv:2102.00697v2`).
 
 ## Formalization notes
 

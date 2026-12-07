@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yadollah AryaNejad, Nishteman Zandi, "2D
-   viscoelastic equation from the perspective of Lie groups", arXiv:2110.06849 (v1),
+   viscoelastic equation from the perspective of Lie groups", arXiv:2110.06849 (v2),
    https://arxiv.org/abs/2110.06849. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 Formalization in Lean 4 under standard Lean axioms of the five-dimensional Lie point symmetry
 algebra, adjoint action, and classification of one-dimensional subalgebras from Yadollah AryaNejad
 and Nishteman Zandi, *2D viscoelastic equation from the perspective of Lie groups*
-(`arXiv:2110.06849v1`, `ViscoelasticEQ.tex`, Sections 2–3, lines 186–360):
+(`arXiv:2110.06849v2`, `ViscoelasticEQ.tex`, Sections 2–3, lines 186–360):
 
 1. **Symmetry Lie algebra (`Papers.arxiv_2110_06849.SymmetryAlg`)**: canonical realization
    `LieAlgebra.Euclidean (Fin 2) ℝ × (Fin 2 → ℝ)` with generators `algX1`–`algX5`, exact Table 1
@@ -74,7 +74,7 @@ and Nishteman Zandi, *2D viscoelastic equation from the perspective of Lie group
 
 ## Source correspondence
 
-* `ViscoelasticEQ.tex` (`arXiv:2110.06849v1`), Section 2, Table 1 & `\label{cor2}` (lines 186–220):
+* `ViscoelasticEQ.tex` (`arXiv:2110.06849v2`), Section 2, Table 1 & `\label{cor2}` (lines 186–220):
   `SymmetryAlg`, `algX1`–`algX5`, `basisAlg`, `finrank_symmetryAlg`, `lie_algX1_algX1`–
   `lie_algX5_algX5`.
 * `ViscoelasticEQ.tex`, Section 3, Eq. (6), Table 2 & center (lines 244–304):
@@ -93,7 +93,7 @@ and Nishteman Zandi, *2D viscoelastic equation from the perspective of Lie group
 
 ## Formalization Notes
 
-Five discrepancies in Section 3 of `ViscoelasticEQ.tex` (`arXiv:2110.06849v1`) are formally refuted
+Five discrepancies in Section 3 of `ViscoelasticEQ.tex` (`arXiv:2110.06849v2`) are formally refuted
 and repaired:
 1. Table 2 printed row `X₁` writes `X₂ - s X₄` and `X₄` instead of `X₂` and `X₄ + s X₂`
    (`adFlowX1_algX2_ne_printed`, `adFlowX1_algX4_ne_printed`); row `X₂` writes `X₁ + s X₄` and

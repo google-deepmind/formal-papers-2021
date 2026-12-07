@@ -1,5 +1,7 @@
 # Convex Envelopes for Ray-Concave Functions
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of:
 
 > Javiera Barrera, Eduardo Moreno, and Gonzalo Muñoz, *Convex envelopes for ray-concave functions*, `arXiv:2105.03532v1` (Optimization Letters 16:2221–2240, 2022).

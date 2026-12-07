@@ -16,12 +16,12 @@ public import Papers.arxiv_2111_00597.TimeVaryingOcp
 # A Posteriori Error Bounds for the Time-Varying Coercive Discrete Optimal Control Problem
 
 Formalizes the reduced basis a posteriori error bounds for `(\hat{P})` and `(\hat{P}_N)` from
-Section 4.2 (`rb_mpc_arxiv.tex`, lines 1108–1180, building on Section 2.2, lines 603–762) of
+Section 4.2 (`rb_mpc_arxiv.tex`, lines 1210–1282, building on Section 2.2, lines 655–814) of
 Saskia Dietze and Martin A. Grepl, *"Reduced Order Model Predictive Control for Parametrized
-Parabolic Partial Differential Equations"* (`arXiv:2111.00597`, `2021-10-31`), under standard Lean
-axioms: adjoint residual and coupled adjoint energy bounds, optimal control error bound
-`tvDeltaControl` (`prop:ExpOptControlErrBound`), optimal state and repaired optimal adjoint error
-bounds, DWR cost functional error bounds (`tvDeltaOptCostConstrained`,
+Parabolic Partial Differential Equations"* (`arXiv:2111.00597v2`, updated `2022-10-25`), under
+standard Lean axioms: adjoint residual and coupled adjoint energy bounds, optimal control error
+bound `tvDeltaControl` (`prop:ExpOptControlErrBound`), optimal state and repaired optimal adjoint
+error bounds, DWR cost functional error bounds (`tvDeltaOptCostConstrained`,
 `tvDeltaOptCostUnconstrained`), and `ZeroInit` sharpenings for `y₀ ∈ Y_N`. -/
 
 public section
@@ -162,7 +162,7 @@ private lemma norm_embed_le_adjointEnergyNorm (hK : 0 < K) (v : Fin K → Y) :
 
 /-! ### 1. Adjoint Residual Norm and Auxiliary Adjoint Error Bounds -/
 
-/-- Full-horizon dual norm of the time-varying adjoint residual `R_p` (eq. (42), line 1141). -/
+/-- Full-horizon dual norm of the time-varying adjoint residual `R_p` (eq. (86), line 1243). -/
 def tvAdjointResidualNorm (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y) : ℝ :=
   Real.sqrt (T.base.τ * ∑ k : Fin K, ‖T.tvAdjointResidual y_d y_N p_N k‖ ^ 2)
 
@@ -232,16 +232,16 @@ theorem tvAdjointEnergyNorm_error_le (hK : 0 < K) {y_d : Fin K → Y}
   simp only [Pi.sub_apply] at *; exact Real.sqrt_le_sqrt hsum
 
 /-- Step-weighted squared adjoint energy error bound (`lem:Hilfslem_OptAdjErr` retaining
-`T.σ₁_step j` via `(T.σ₁_step j)² ≤ T.base.σ₁ * T.σ₁_step j`). -/
+`T.σ₁Step j` via `(T.σ₁Step j)² ≤ T.base.σ₁ * T.σ₁Step j`). -/
 theorem tvAdjointEnergyNormSq_weighted_error_le (hK : 0 < K) {y_d : Fin K → Y}
     {y y_N : Fin (K + 1) → Y} {p p_N : Fin K → Y}
     (hp : T.IsTvAdjointSolution hK y_d y p) (k : Fin K) :
     T.base.adjointEnergyNormSq (p - p_N) k ≤
       (2 * T.base.τ / T.base.αLB) * ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j),
           ‖T.tvAdjointResidual y_d y_N p_N j‖ ^ 2 +
-        (2 * T.base.C_D ^ 2 * T.base.σ₁ * T.base.τ / T.base.αLB) *
+        (2 * T.base.cD ^ 2 * T.base.σ₁ * T.base.τ / T.base.αLB) *
           ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j),
-            T.σ₁_step j * T.base.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ) +
+            T.σ₁Step j * T.base.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ) +
         T.base.σ₂ ^ 2 * T.base.obsInner (y (Fin.last K) - y_N (Fin.last K))
           (y (Fin.last K) - y_N (Fin.last K)) := by
   have hτ := T.base.hτ_pos.le; have hα := T.base.hαLB_pos; have hCD := T.base.hC_D_nonneg
@@ -251,39 +251,39 @@ theorem tvAdjointEnergyNormSq_weighted_error_le (hK : 0 < K) {y_d : Fin K → Y}
         T.base.mass (ep ⟨j.val + 1, hj⟩) (ep ⟨j.val + 1, hj⟩)
       else T.base.mass (ep j) (ep j)) + T.base.τ * T.base.a (ep j) (ep j) ≤
         (2 * T.base.τ / T.base.αLB) * ‖T.tvAdjointResidual y_d y_N p_N j‖ ^ 2 +
-          (2 * T.base.C_D ^ 2 * T.base.σ₁ * T.base.τ / T.base.αLB) *
-            (T.σ₁_step j * T.base.obsInner (ey j.succ) (ey j.succ)) +
+          (2 * T.base.cD ^ 2 * T.base.σ₁ * T.base.τ / T.base.αLB) *
+            (T.σ₁Step j * T.base.obsInner (ey j.succ) (ey j.succ)) +
           if j.val + 1 < K then 0 else T.base.σ₂ ^ 2 *
             T.base.obsInner (ey (Fin.last K)) (ey (Fin.last K)) := fun j ↦ by
     have hσj := T.hσ₁_step_nonneg j
     have hres := two_mul_tau_le_sq hτ hα
       ((le_abs_self _).trans ((T.tvAdjointResidual y_d y_N p_N j).le_opNorm (ep j)))
-    have hobs1 : -2 * T.base.τ * T.σ₁_step j * T.base.obsInner (ey j.succ) (ep j) ≤
-        (2 * T.base.C_D ^ 2 * T.base.σ₁ * T.base.τ / T.base.αLB) *
-          (T.σ₁_step j * T.base.obsInner (ey j.succ) (ey j.succ)) +
+    have hobs1 : -2 * T.base.τ * T.σ₁Step j * T.base.obsInner (ey j.succ) (ep j) ≤
+        (2 * T.base.cD ^ 2 * T.base.σ₁ * T.base.τ / T.base.αLB) *
+          (T.σ₁Step j * T.base.obsInner (ey j.succ) (ey j.succ)) +
           (T.base.τ * T.base.αLB * ‖ep j‖ ^ 2) / 2 := by
       have h1 := (neg_le_abs _).trans (T.base.abs_obsInner_le (ey j.succ) (ep j))
       rw [← Real.sqrt_sq (norm_nonneg _), ← ParabolicOcp.obsInner_self] at h1
-      have h2 : -T.σ₁_step j * T.base.obsInner (ey j.succ) (ep j) ≤
-          (T.base.C_D * T.σ₁_step j *
+      have h2 : -T.σ₁Step j * T.base.obsInner (ey j.succ) (ep j) ≤
+          (T.base.cD * T.σ₁Step j *
             Real.sqrt (T.base.obsInner (ey j.succ) (ey j.succ))) * ‖ep j‖ :=
-        (by ring : -T.σ₁_step j * T.base.obsInner _ _ =
-          T.σ₁_step j * (-T.base.obsInner _ _)).trans_le ((mul_le_mul_of_nonneg_left
+        (by ring : -T.σ₁Step j * T.base.obsInner _ _ =
+          T.σ₁Step j * (-T.base.obsInner _ _)).trans_le ((mul_le_mul_of_nonneg_left
             (h1.trans (mul_le_mul_of_nonneg_left (T.base.hobs_le_C_D _) (Real.sqrt_nonneg _)))
             hσj).trans_eq (by ring))
       have hy := two_mul_tau_le_sq hτ hα h2
       rw [mul_pow, mul_pow, Real.sq_sqrt (T.base.obsInner_self_nonneg _)] at hy
-      have hσ_sq : T.σ₁_step j ^ 2 ≤ T.base.σ₁ * T.σ₁_step j := by
+      have hσ_sq : T.σ₁Step j ^ 2 ≤ T.base.σ₁ * T.σ₁Step j := by
         rw [sq]; exact mul_le_mul_of_nonneg_right (T.hσ₁_step_le j) hσj
       have hdom : (2 * T.base.τ / T.base.αLB) *
-            (T.base.C_D ^ 2 * T.σ₁_step j ^ 2 * T.base.obsInner (ey j.succ) (ey j.succ)) ≤
-          (2 * T.base.C_D ^ 2 * T.base.σ₁ * T.base.τ / T.base.αLB) *
-            (T.σ₁_step j * T.base.obsInner (ey j.succ) (ey j.succ)) :=
+            (T.base.cD ^ 2 * T.σ₁Step j ^ 2 * T.base.obsInner (ey j.succ) (ey j.succ)) ≤
+          (2 * T.base.cD ^ 2 * T.base.σ₁ * T.base.τ / T.base.αLB) *
+            (T.σ₁Step j * T.base.obsInner (ey j.succ) (ey j.succ)) :=
         ((mul_le_mul_of_nonneg_left hσ_sq (mul_nonneg (by positivity :
-          0 ≤ 2 * T.base.C_D ^ 2 * T.base.τ / T.base.αLB)
+          0 ≤ 2 * T.base.cD ^ 2 * T.base.τ / T.base.αLB)
           (T.base.obsInner_self_nonneg _))).trans_eq' (by ring)).trans_eq (by ring)
-      exact (by ring : -2 * T.base.τ * T.σ₁_step j * T.base.obsInner _ _ =
-        2 * T.base.τ * (-T.σ₁_step j * T.base.obsInner _ _)).trans_le (by linarith)
+      exact (by ring : -2 * T.base.τ * T.σ₁Step j * T.base.obsInner _ _ =
+        2 * T.base.τ * (-T.σ₁Step j * T.base.obsInner _ _)).trans_le (by linarith)
     have ha : T.base.τ * T.base.αLB * ‖ep j‖ ^ 2 ≤ T.base.τ * T.base.a (ep j) (ep j) := by
       rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (T.base.ha_coercive _) hτ
     by_cases hj : j.val + 1 < K
@@ -324,14 +324,14 @@ theorem tvAdjointEnergyNormSq_opt_error_le (hK : 0 < K) {y_d : Fin K → Y}
     T.base.adjointEnergyNormSq (p - p_N) k ≤
       (2 * T.base.τ / T.base.αLB) * ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j),
           ‖T.tvAdjointResidual y_d y_N p_N j‖ ^ 2 +
-        (2 * T.base.C_D ^ 2 * T.base.σ₁ ^ 2 * T.base.τ / T.base.αLB) *
+        (2 * T.base.cD ^ 2 * T.base.σ₁ ^ 2 * T.base.τ / T.base.αLB) *
           ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j),
             T.base.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ) +
         T.base.σ₂ ^ 2 * T.base.obsInner (y (Fin.last K) - y_N (Fin.last K))
           (y (Fin.last K) - y_N (Fin.last K)) := by
   have hw := T.tvAdjointEnergyNormSq_weighted_error_le hK (y_N := y_N) (p_N := p_N) hp k
   have hsum_le : ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j),
-        T.σ₁_step j * T.base.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ) ≤
+        T.σ₁Step j * T.base.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ) ≤
       T.base.σ₁ * ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j),
         T.base.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ) := by
     rw [Finset.mul_sum]; exact Finset.sum_le_sum fun j _ ↦
@@ -339,8 +339,8 @@ theorem tvAdjointEnergyNormSq_opt_error_le (hK : 0 < K) {y_d : Fin K → Y}
   have hτ := T.base.hτ_pos.le; have hα := T.base.hαLB_pos.le
   have hCD := T.base.hC_D_nonneg; have hσ₁ := T.base.hσ₁_nonneg
   have hmul := (mul_le_mul_of_nonneg_left hsum_le
-    (by positivity : 0 ≤ 2 * T.base.C_D ^ 2 * T.base.σ₁ * T.base.τ / T.base.αLB)).trans_eq
-    (by ring : _ = (2 * T.base.C_D ^ 2 * T.base.σ₁ ^ 2 * T.base.τ / T.base.αLB) *
+    (by positivity : 0 ≤ 2 * T.base.cD ^ 2 * T.base.σ₁ * T.base.τ / T.base.αLB)).trans_eq
+    (by ring : _ = (2 * T.base.cD ^ 2 * T.base.σ₁ ^ 2 * T.base.τ / T.base.αLB) *
       ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j),
         T.base.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ))
   linarith
@@ -350,7 +350,7 @@ theorem tvSum_norm_sq_adjoint_error_le (hK : 0 < K) {y_d : Fin K → Y}
     {y y_N : Fin (K + 1) → Y} {p p_N : Fin K → Y} (hp : T.IsTvAdjointSolution hK y_d y p) :
     T.base.τ * ∑ k : Fin K, ‖p k - p_N k‖ ^ 2 ≤
       (2 * T.base.τ / T.base.αLB ^ 2) * ∑ k : Fin K, ‖T.tvAdjointResidual y_d y_N p_N k‖ ^ 2 +
-        (2 * T.base.C_D ^ 2 * T.base.σ₁ ^ 2 * T.base.τ / T.base.αLB ^ 2) *
+        (2 * T.base.cD ^ 2 * T.base.σ₁ ^ 2 * T.base.τ / T.base.αLB ^ 2) *
           ∑ k : Fin K, T.base.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ) +
         (T.base.σ₂ ^ 2 / T.base.αLB) * T.base.obsInner (y (Fin.last K) - y_N (Fin.last K))
           (y (Fin.last K) - y_N (Fin.last K)) := by
@@ -361,7 +361,7 @@ theorem tvSum_norm_sq_adjoint_error_le (hK : 0 < K) {y_d : Fin K → Y}
 
 /-! ### 2. Optimal Control Error Bound (`prop:ExpOptControlErrBound`) -/
 
-/-- Linear coefficient `c₁(μ)` in `prop:ExpOptControlErrBound` (eq. (41a), line 1129). -/
+/-- Linear coefficient `c₁(μ)` in `prop:ExpOptControlErrBound` (eq. (84), line 1231). -/
 def tvControlErrC1 (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y) : ℝ :=
   (1 / (Real.sqrt 2 * T.base.αLB * T.base.lam)) * Real.sqrt T.base.controlDualNormSq *
     T.tvAdjointResidualNorm y_d y_N p_N
@@ -377,16 +377,16 @@ theorem tvControlErrC1_nonneg (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N
     T.base.hαLB_pos.le) T.base.hlam_pos.le)) (Real.sqrt_nonneg _))
     (T.tvAdjointResidualNorm_nonneg _ _ _)
 
-/-- Constant coefficient `c₂(μ)` in `prop:ExpOptControlErrBound` (eq. (41b), lines 1130–1136). -/
+/-- Constant coefficient `c₂(μ)` in `prop:ExpOptControlErrBound` (eq. (85), lines 1232–1238). -/
 def tvControlErrC2 (y₀ : Y) (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
     (u_N : CtrlSeq) : ℝ :=
   (1 / T.base.lam) *
     ((2 * Real.sqrt 2 / T.base.αLB * T.base.stateResidualNorm y_N u_N +
         (1 + Real.sqrt 2) / Real.sqrt T.base.αLB * T.base.initErrorNorm y₀ y_N) *
         T.tvAdjointResidualNorm y_d y_N p_N +
-      (T.base.C_D ^ 2 * T.base.σ₁ / T.base.αLB + T.base.σ₂ / 2) *
+      (T.base.cD ^ 2 * T.base.σ₁ / T.base.αLB + T.base.σ₂ / 2) *
         T.base.initErrorNorm y₀ y_N ^ 2 +
-      (T.base.C_D ^ 2 * T.base.σ₁ / T.base.αLB ^ 2 + T.base.σ₂ / (2 * T.base.αLB)) *
+      (T.base.cD ^ 2 * T.base.σ₁ / T.base.αLB ^ 2 + T.base.σ₂ / (2 * T.base.αLB)) *
         T.base.stateResidualNorm y_N u_N ^ 2)
 
 theorem tvControlErrC2_def (y₀ : Y) (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
@@ -394,9 +394,9 @@ theorem tvControlErrC2_def (y₀ : Y) (y_d : Fin K → Y) (y_N : Fin (K + 1) →
       ((2 * Real.sqrt 2 / T.base.αLB * T.base.stateResidualNorm y_N u_N +
           (1 + Real.sqrt 2) / Real.sqrt T.base.αLB * T.base.initErrorNorm y₀ y_N) *
           T.tvAdjointResidualNorm y_d y_N p_N +
-        (T.base.C_D ^ 2 * T.base.σ₁ / T.base.αLB + T.base.σ₂ / 2) *
+        (T.base.cD ^ 2 * T.base.σ₁ / T.base.αLB + T.base.σ₂ / 2) *
           T.base.initErrorNorm y₀ y_N ^ 2 +
-        (T.base.C_D ^ 2 * T.base.σ₁ / T.base.αLB ^ 2 + T.base.σ₂ / (2 * T.base.αLB)) *
+        (T.base.cD ^ 2 * T.base.σ₁ / T.base.αLB ^ 2 + T.base.σ₂ / (2 * T.base.αLB)) *
           T.base.stateResidualNorm y_N u_N ^ 2) := by rfl
 
 theorem tvControlErrC2_nonneg (y₀ : Y) (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
@@ -407,7 +407,8 @@ theorem tvControlErrC2_nonneg (y₀ : Y) (y_d : Fin K → Y) (y_N : Fin (K + 1) 
   have h7 := T.tvAdjointResidualNorm_nonneg y_d y_N p_N
   have h8 := T.base.initErrorNorm_nonneg y₀ y_N; rw [tvControlErrC2_def]; positivity
 
-/-- Optimal control error bound `\hat{Δ}_N^{u,*}(μ) = c₁ + √(c₁² + c₂)` (line 1127). -/
+/-- Optimal control error bound `\hat{Δ}_N^{u,*}(μ) = c₁ + √(c₁² + c₂)` (eq. (83), line 1229).
+-/
 def tvDeltaControl (y₀ : Y) (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
     (u_N : CtrlSeq) : ℝ := T.tvControlErrC1 y_d y_N p_N +
   Real.sqrt (T.tvControlErrC1 y_d y_N p_N ^ 2 + T.tvControlErrC2 y₀ y_d y_N p_N u_N)
@@ -425,14 +426,14 @@ def tvControlErrC2ZeroInit (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : 
     (u_N : CtrlSeq) : ℝ := (1 / T.base.lam) *
   ((2 * Real.sqrt 2 / T.base.αLB * T.base.stateResidualNorm y_N u_N) *
       T.tvAdjointResidualNorm y_d y_N p_N +
-    (1 / 2) * (T.base.C_D ^ 2 * T.base.σ₁ / T.base.αLB ^ 2 + T.base.σ₂ / (2 * T.base.αLB)) *
+    (1 / 2) * (T.base.cD ^ 2 * T.base.σ₁ / T.base.αLB ^ 2 + T.base.σ₂ / (2 * T.base.αLB)) *
       T.base.stateResidualNorm y_N u_N ^ 2)
 
 theorem tvControlErrC2ZeroInit_def (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
     (u_N : CtrlSeq) : T.tvControlErrC2ZeroInit y_d y_N p_N u_N = (1 / T.base.lam) *
       ((2 * Real.sqrt 2 / T.base.αLB * T.base.stateResidualNorm y_N u_N) *
           T.tvAdjointResidualNorm y_d y_N p_N +
-        (1 / 2) * (T.base.C_D ^ 2 * T.base.σ₁ / T.base.αLB ^ 2 + T.base.σ₂ / (2 * T.base.αLB)) *
+        (1 / 2) * (T.base.cD ^ 2 * T.base.σ₁ / T.base.αLB ^ 2 + T.base.σ₂ / (2 * T.base.αLB)) *
           T.base.stateResidualNorm y_N u_N ^ 2) := by rfl
 
 theorem tvControlErrC2ZeroInit_nonneg (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
@@ -462,7 +463,7 @@ private lemma tvControlError_energy_master_ineq (hK : 0 < K)
     (u_N : CtrlSeq) (ht : T.IsTvOptimalityTriple hK U_ad y₀ y_d u_d y p u)
     (hu_N : T.IsTvControlOptimal U_ad u_d p_N u_N) :
     T.base.lam * controlNormSq T.base.τ (u - u_N) + T.base.τ * ∑ k : Fin K,
-        T.σ₁_step k * T.base.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ) +
+        T.σ₁Step k * T.base.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ) +
       T.base.σ₂ * T.base.obsInner (y (Fin.last K) - y_N (Fin.last K))
         (y (Fin.last K) - y_N (Fin.last K)) ≤
       T.tvAdjointResidualNorm y_d y_N p_N *
@@ -472,16 +473,16 @@ private lemma tvControlError_energy_master_ineq (hK : 0 < K)
             T.base.initErrorNorm y₀ y_N / Real.sqrt T.base.αLB) +
         T.base.stateResidualNorm y_N u_N *
           ((Real.sqrt 2 / T.base.αLB) * T.tvAdjointResidualNorm y_d y_N p_N +
-            Real.sqrt (2 * T.base.C_D ^ 2 * T.base.σ₁ / T.base.αLB ^ 2) *
+            Real.sqrt (2 * T.base.cD ^ 2 * T.base.σ₁ / T.base.αLB ^ 2) *
               Real.sqrt (T.base.τ * ∑ k : Fin K,
-                T.σ₁_step k * T.base.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ)) +
+                T.σ₁Step k * T.base.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ)) +
             Real.sqrt (T.base.σ₂ / T.base.αLB) * Real.sqrt (T.base.σ₂ * T.base.obsInner
               (y (Fin.last K) - y_N (Fin.last K)) (y (Fin.last K) - y_N (Fin.last K)))) +
         T.base.initErrorNorm y₀ y_N *
           (Real.sqrt (2 / T.base.αLB) * T.tvAdjointResidualNorm y_d y_N p_N +
-            Real.sqrt (2 * T.base.C_D ^ 2 * T.base.σ₁ / T.base.αLB) *
+            Real.sqrt (2 * T.base.cD ^ 2 * T.base.σ₁ / T.base.αLB) *
               Real.sqrt (T.base.τ * ∑ k : Fin K,
-                T.σ₁_step k * T.base.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ)) +
+                T.σ₁Step k * T.base.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ)) +
             Real.sqrt T.base.σ₂ * Real.sqrt (T.base.σ₂ * T.base.obsInner
               (y (Fin.last K) - y_N (Fin.last K)) (y (Fin.last K) - y_N (Fin.last K)))) := by
   obtain ⟨hy, hp, hu⟩ := (T.isTvOptimalityTriple_iff hK U_ad y₀ y_d u_d y p u).mp ht
@@ -503,7 +504,7 @@ private lemma tvControlError_energy_master_ineq (hK : 0 < K)
       ((if hk : k.val + 1 < K then T.base.mass (ey k.succ) (ep k - ep ⟨k.val + 1, hk⟩)
       else T.base.mass (ey k.succ) (ep k)) - T.base.mass (ey k.succ - ey k.castSucc) (ep k)) +
         T.base.τ * T.base.controlForm (u k - u_N k) (ep k) +
-        T.base.τ * (T.σ₁_step k * T.base.obsInner (ey k.succ) (ey k.succ)) +
+        T.base.τ * (T.σ₁Step k * T.base.obsInner (ey k.succ) (ey k.succ)) +
         (if k.val + 1 < K then 0 else T.base.σ₂ * T.base.obsInner
           (ey (Fin.last K)) (ey (Fin.last K))) =
         T.base.τ * T.tvAdjointResidual y_d y_N p_N k (ey k.succ) -
@@ -531,7 +532,7 @@ private lemma tvControlError_energy_master_ineq (hK : 0 < K)
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib, htel,
     ← Finset.mul_sum, ← Finset.mul_sum, hlast, Finset.sum_sub_distrib,
     ← Finset.mul_sum, ← Finset.mul_sum, hey0] at hsum
-  set obsW := ∑ k : Fin K, T.σ₁_step k * T.base.obsInner (ey k.succ) (ey k.succ)
+  set obsW := ∑ k : Fin K, T.σ₁Step k * T.base.obsInner (ey k.succ) (ey k.succ)
   set obsE := T.base.obsInner (ey (Fin.last K)) (ey (Fin.last K))
   have hR_y := T.base.stateResidualNorm_nonneg y_N u_N
   have hR_p := T.tvAdjointResidualNorm_nonneg y_d y_N p_N
@@ -581,23 +582,23 @@ private lemma tvControlError_energy_master_ineq (hK : 0 < K)
   rw [filter_zero_le hK, T.base.adjointEnergyNormSq_zero hK] at hw0
   have hw0_sq :
       (2 * T.base.τ / T.base.αLB) * ∑ j : Fin K, ‖T.tvAdjointResidual y_d y_N p_N j‖ ^ 2 +
-        (2 * T.base.C_D ^ 2 * T.base.σ₁ * T.base.τ / T.base.αLB) * obsW +
+        (2 * T.base.cD ^ 2 * T.base.σ₁ * T.base.τ / T.base.αLB) * obsW +
         T.base.σ₂ ^ 2 * obsE =
       (2 / T.base.αLB) * T.tvAdjointResidualNorm y_d y_N p_N ^ 2 +
-        (2 * T.base.C_D ^ 2 * T.base.σ₁ / T.base.αLB) * Real.sqrt (T.base.τ * obsW) ^ 2 +
+        (2 * T.base.cD ^ 2 * T.base.σ₁ / T.base.αLB) * Real.sqrt (T.base.τ * obsW) ^ 2 +
         T.base.σ₂ * Real.sqrt (T.base.σ₂ * obsE) ^ 2 := by
     rw [tvAdjointResidualNorm_def, Real.sq_sqrt hrp_nn, Real.sq_sqrt hys_nn,
       Real.sq_sqrt hye_nn]; ring
   have hII : Real.sqrt (T.base.τ * ∑ k : Fin K, ‖(p - p_N) k‖ ^ 2) ≤
       (Real.sqrt 2 / T.base.αLB) * T.tvAdjointResidualNorm y_d y_N p_N +
-        Real.sqrt (2 * T.base.C_D ^ 2 * T.base.σ₁ / T.base.αLB ^ 2) * Real.sqrt (T.base.τ * obsW) +
+        Real.sqrt (2 * T.base.cD ^ 2 * T.base.σ₁ / T.base.αLB ^ 2) * Real.sqrt (T.base.τ * obsW) +
         Real.sqrt (T.base.σ₂ / T.base.αLB) * Real.sqrt (T.base.σ₂ * obsE) := by
     have hp_eq : ((2 * T.base.τ / T.base.αLB) *
           ∑ j : Fin K, ‖T.tvAdjointResidual y_d y_N p_N j‖ ^ 2 +
-          (2 * T.base.C_D ^ 2 * T.base.σ₁ * T.base.τ / T.base.αLB) * obsW +
+          (2 * T.base.cD ^ 2 * T.base.σ₁ * T.base.τ / T.base.αLB) * obsW +
           T.base.σ₂ ^ 2 * obsE) / T.base.αLB =
         (2 / T.base.αLB ^ 2) * T.tvAdjointResidualNorm y_d y_N p_N ^ 2 +
-          (2 * T.base.C_D ^ 2 * T.base.σ₁ / T.base.αLB ^ 2) * Real.sqrt (T.base.τ * obsW) ^ 2 +
+          (2 * T.base.cD ^ 2 * T.base.σ₁ / T.base.αLB ^ 2) * Real.sqrt (T.base.τ * obsW) ^ 2 +
           (T.base.σ₂ / T.base.αLB) * Real.sqrt (T.base.σ₂ * obsE) ^ 2 := by rw [hw0_sq]; ring
     exact (sqrt_le_three_scaled (by positivity) (by positivity) (by positivity) hR_p
       (Real.sqrt_nonneg _) (Real.sqrt_nonneg _) ((T.tau_sum_norm_sq_le_of_sum_a (p - p_N)
@@ -605,7 +606,7 @@ private lemma tvControlError_energy_master_ineq (hK : 0 < K)
       ).trans_eq hp_eq)).trans_eq (by rw [Real.sqrt_div zero_le_two, Real.sqrt_sq hα.le])
   have hIII : T.base.adjointEnergyNorm (p - p_N) ⟨0, hK⟩ ≤
       Real.sqrt (2 / T.base.αLB) * T.tvAdjointResidualNorm y_d y_N p_N +
-        Real.sqrt (2 * T.base.C_D ^ 2 * T.base.σ₁ / T.base.αLB) * Real.sqrt (T.base.τ * obsW) +
+        Real.sqrt (2 * T.base.cD ^ 2 * T.base.σ₁ / T.base.αLB) * Real.sqrt (T.base.τ * obsW) +
         Real.sqrt T.base.σ₂ * Real.sqrt (T.base.σ₂ * obsE) := by
     rw [ParabolicOcp.adjointEnergyNorm_def, T.base.adjointEnergyNormSq_zero hK]
     exact sqrt_le_three_scaled (by positivity) (by positivity) hσ₂ hR_p (Real.sqrt_nonneg _)
@@ -639,31 +640,31 @@ private lemma tvControlError_quad_step (hK : 0 < K)
     (hobs :
       T.base.stateResidualNorm y_N u_N *
           ((Real.sqrt 2 / T.base.αLB) * T.tvAdjointResidualNorm y_d y_N p_N +
-            Real.sqrt (2 * T.base.C_D ^ 2 * T.base.σ₁ / T.base.αLB ^ 2) * ys +
+            Real.sqrt (2 * T.base.cD ^ 2 * T.base.σ₁ / T.base.αLB ^ 2) * ys +
             Real.sqrt (T.base.σ₂ / T.base.αLB) * ye) +
         T.base.initErrorNorm y₀ y_N *
           (Real.sqrt (2 / T.base.αLB) * T.tvAdjointResidualNorm y_d y_N p_N +
-            Real.sqrt (2 * T.base.C_D ^ 2 * T.base.σ₁ / T.base.αLB) * ys +
+            Real.sqrt (2 * T.base.cD ^ 2 * T.base.σ₁ / T.base.αLB) * ys +
             Real.sqrt T.base.σ₂ * ye) +
         (Real.sqrt 2 / T.base.αLB) * T.base.stateResidualNorm y_N u_N *
           T.tvAdjointResidualNorm y_d y_N p_N +
         T.tvAdjointResidualNorm y_d y_N p_N * (T.base.initErrorNorm y₀ y_N / Real.sqrt T.base.αLB) ≤
       T.base.lam * c₂ + ys ^ 2 + ye ^ 2)
     (hys : ys = Real.sqrt (T.base.τ * ∑ k : Fin K,
-      T.σ₁_step k * T.base.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ)))
+      T.σ₁Step k * T.base.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ)))
     (hye : ye = Real.sqrt (T.base.σ₂ * T.base.obsInner (y (Fin.last K) - y_N (Fin.last K))
       (y (Fin.last K) - y_N (Fin.last K)))) :
     controlNorm T.base.τ (u - u_N) ≤
       T.tvControlErrC1 y_d y_N p_N + Real.sqrt (T.tvControlErrC1 y_d y_N p_N ^ 2 + c₂) := by
   have hτ := T.base.hτ_pos.le; have hσ₂ := T.base.hσ₂_nonneg
   have hobsW_nn : 0 ≤ ∑ k : Fin K,
-      T.σ₁_step k * T.base.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ) :=
+      T.σ₁Step k * T.base.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ) :=
     Finset.sum_nonneg fun k _ ↦ mul_nonneg (T.hσ₁_step_nonneg k) (T.base.obsInner_self_nonneg _)
   have hobs_last_nn := T.base.obsInner_self_nonneg (y (Fin.last K) - y_N (Fin.last K))
   have hm := T.tvControlError_energy_master_ineq hK y_N p_N u_N ht hu_N
   rw [← controlNorm_sq hτ (u - u_N)] at hm
   have hys2 : ys ^ 2 = T.base.τ * ∑ k : Fin K,
-      T.σ₁_step k * T.base.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ) := by
+      T.σ₁Step k * T.base.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ) := by
     rw [hys, Real.sq_sqrt (mul_nonneg hτ hobsW_nn)]
   have hye2 : ye ^ 2 = T.base.σ₂ * T.base.obsInner (y (Fin.last K) - y_N (Fin.last K))
       (y (Fin.last K) - y_N (Fin.last K)) := by
@@ -685,14 +686,14 @@ theorem tvControlError_le_deltaControl (hK : 0 < K)
   have hα := T.base.hαLB_pos; have hlam := T.base.hlam_pos
   have hCD := T.base.hC_D_nonneg; have hσ₁ := T.base.hσ₁_nonneg; have hσ₂ := T.base.hσ₂_nonneg
   set ys := Real.sqrt (T.base.τ * ∑ k : Fin K,
-    T.σ₁_step k * T.base.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ))
+    T.σ₁Step k * T.base.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ))
   set ye := Real.sqrt (T.base.σ₂ * T.base.obsInner (y (Fin.last K) - y_N (Fin.last K))
     (y (Fin.last K) - y_N (Fin.last K)))
-  have hy1 := sqrt_mul_le_sq_add_half (2 * T.base.C_D ^ 2 * T.base.σ₁ / T.base.αLB ^ 2)
+  have hy1 := sqrt_mul_le_sq_add_half (2 * T.base.cD ^ 2 * T.base.σ₁ / T.base.αLB ^ 2)
     (r := T.base.stateResidualNorm y_N u_N) (y := ys) (by positivity)
   have hy2 := sqrt_mul_le_sq_add_half (T.base.σ₂ / T.base.αLB)
     (r := T.base.stateResidualNorm y_N u_N) (y := ye) (by positivity)
-  have hy3 := sqrt_mul_le_sq_add_half (2 * T.base.C_D ^ 2 * T.base.σ₁ / T.base.αLB)
+  have hy3 := sqrt_mul_le_sq_add_half (2 * T.base.cD ^ 2 * T.base.σ₁ / T.base.αLB)
     (r := T.base.initErrorNorm y₀ y_N) (y := ys) (by positivity)
   have hy4 := sqrt_mul_le_sq_add_half T.base.σ₂ (r := T.base.initErrorNorm y₀ y_N) (y := ye) hσ₂
   have hsplit : T.base.lam * T.tvControlErrC2 y₀ y_d y_N p_N u_N + ys ^ 2 + ye ^ 2 =
@@ -701,12 +702,12 @@ theorem tvControlError_le_deltaControl (hK : 0 < K)
         T.tvAdjointResidualNorm y_d y_N p_N * (T.base.initErrorNorm y₀ y_N / Real.sqrt T.base.αLB) +
       (T.base.stateResidualNorm y_N u_N *
           (Real.sqrt 2 / T.base.αLB * T.tvAdjointResidualNorm y_d y_N p_N) +
-        ((2 * T.base.C_D ^ 2 * T.base.σ₁ / T.base.αLB ^ 2 / 2 *
+        ((2 * T.base.cD ^ 2 * T.base.σ₁ / T.base.αLB ^ 2 / 2 *
             T.base.stateResidualNorm y_N u_N ^ 2 + 1 / 2 * ys ^ 2) +
           (T.base.σ₂ / T.base.αLB / 2 * T.base.stateResidualNorm y_N u_N ^ 2 + 1 / 2 * ye ^ 2))) +
       (T.base.initErrorNorm y₀ y_N *
           (Real.sqrt (2 / T.base.αLB) * T.tvAdjointResidualNorm y_d y_N p_N) +
-        ((2 * T.base.C_D ^ 2 * T.base.σ₁ / T.base.αLB / 2 * T.base.initErrorNorm y₀ y_N ^ 2 +
+        ((2 * T.base.cD ^ 2 * T.base.σ₁ / T.base.αLB / 2 * T.base.initErrorNorm y₀ y_N ^ 2 +
             1 / 2 * ys ^ 2) +
           (T.base.σ₂ / 2 * T.base.initErrorNorm y₀ y_N ^ 2 + 1 / 2 * ye ^ 2))) := by
     rw [tvControlErrC2_def, Real.sqrt_div zero_le_two]; field_simp [hlam.ne']; ring
@@ -726,10 +727,10 @@ theorem tvControlError_le_deltaControlZeroInit (hK : 0 < K)
   have hR0 : T.base.initErrorNorm y₀ y_N = 0 := by
     rw [ParabolicOcp.initErrorNorm_def, hinit, norm_zero]
   set ys := Real.sqrt (T.base.τ * ∑ k : Fin K,
-    T.σ₁_step k * T.base.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ))
+    T.σ₁Step k * T.base.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ))
   set ye := Real.sqrt (T.base.σ₂ * T.base.obsInner (y (Fin.last K) - y_N (Fin.last K))
     (y (Fin.last K) - y_N (Fin.last K)))
-  have hy1 := sqrt_mul_le_half_sq_add (2 * T.base.C_D ^ 2 * T.base.σ₁ / T.base.αLB ^ 2)
+  have hy1 := sqrt_mul_le_half_sq_add (2 * T.base.cD ^ 2 * T.base.σ₁ / T.base.αLB ^ 2)
     (r := T.base.stateResidualNorm y_N u_N) (y := ys) (by positivity)
   have hy2 := sqrt_mul_le_half_sq_add (T.base.σ₂ / T.base.αLB)
     (r := T.base.stateResidualNorm y_N u_N) (y := ye) (by positivity)
@@ -738,7 +739,7 @@ theorem tvControlError_le_deltaControlZeroInit (hK : 0 < K)
           (Real.sqrt 2 / T.base.αLB * T.base.stateResidualNorm y_N u_N) +
       (T.base.stateResidualNorm y_N u_N *
           (Real.sqrt 2 / T.base.αLB * T.tvAdjointResidualNorm y_d y_N p_N) +
-        ((2 * T.base.C_D ^ 2 * T.base.σ₁ / T.base.αLB ^ 2 / 4) *
+        ((2 * T.base.cD ^ 2 * T.base.σ₁ / T.base.αLB ^ 2 / 4) *
           T.base.stateResidualNorm y_N u_N ^ 2 + ys ^ 2) +
         ((T.base.σ₂ / T.base.αLB / 4) * T.base.stateResidualNorm y_N u_N ^ 2 + ye ^ 2)) := by
     rw [tvControlErrC2ZeroInit_def]; field_simp [hlam.ne']; ring
@@ -820,7 +821,7 @@ def tvDeltaOptAdjoint (y₀ : Y) (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (
   let hK : 0 < K := Nat.lt_of_le_of_lt (Nat.zero_le _) k.isLt
   Real.sqrt ((2 * T.base.τ / T.base.αLB) *
       ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j), ‖T.tvAdjointResidual y_d y_N p_N j‖ ^ 2 +
-    (2 * T.base.C_D ^ 4 * T.base.σ₁ ^ 2 / T.base.αLB ^ 2 + T.base.σ₂ ^ 2) *
+    (2 * T.base.cD ^ 4 * T.base.σ₁ ^ 2 / T.base.αLB ^ 2 + T.base.σ₂ ^ 2) *
       T.tvDeltaOptState y₀ y_d y_N p_N u_N (ParabolicOcp.lastStep hK) ^ 2)
 
 theorem tvDeltaOptAdjoint_def (y₀ : Y) (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
@@ -828,7 +829,7 @@ theorem tvDeltaOptAdjoint_def (y₀ : Y) (y_d : Fin K → Y) (y_N : Fin (K + 1) 
       let hK : 0 < K := Nat.lt_of_le_of_lt (Nat.zero_le _) k.isLt
       Real.sqrt ((2 * T.base.τ / T.base.αLB) * ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j),
           ‖T.tvAdjointResidual y_d y_N p_N j‖ ^ 2 +
-        (2 * T.base.C_D ^ 4 * T.base.σ₁ ^ 2 / T.base.αLB ^ 2 + T.base.σ₂ ^ 2) *
+        (2 * T.base.cD ^ 4 * T.base.σ₁ ^ 2 / T.base.αLB ^ 2 + T.base.σ₂ ^ 2) *
           T.tvDeltaOptState y₀ y_d y_N p_N u_N (ParabolicOcp.lastStep hK) ^ 2) := by rfl
 
 theorem tvDeltaOptAdjoint_nonneg (y₀ : Y) (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y)
@@ -842,7 +843,7 @@ private lemma tvAdjointEnergyNorm_error_le_of_stateBound (hK : 0 < K)
     T.base.adjointEnergyNorm (p - p_N) k ≤ Real.sqrt ((2 * T.base.τ / T.base.αLB) *
         ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j),
           ‖T.tvAdjointResidual y_d y_N p_N j‖ ^ 2 +
-      (2 * T.base.C_D ^ 4 * T.base.σ₁ ^ 2 / T.base.αLB ^ 2 + T.base.σ₂ ^ 2) * B ^ 2) := by
+      (2 * T.base.cD ^ 4 * T.base.σ₁ ^ 2 / T.base.αLB ^ 2 + T.base.σ₂ ^ 2) * B ^ 2) := by
   have hα := T.base.hαLB_pos; have hCD := T.base.hC_D_nonneg; have hσ₁ := T.base.hσ₁_nonneg
   have hadj := T.tvAdjointEnergyNormSq_opt_error_le hK (y_N := y_N) (p_N := p_N) hp k
   have hstate_sq : T.base.stateEnergyNormSq (y - y_N) (ParabolicOcp.lastStep hK) ≤ B ^ 2 := by
@@ -855,21 +856,21 @@ private lemma tvAdjointEnergyNorm_error_le_of_stateBound (hK : 0 < K)
       ((le_add_of_nonneg_left (T.base.mass_self_nonneg _)).trans hstate_sq)
   have hobs_sum : T.base.τ * ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j),
         T.base.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ) ≤
-      (T.base.C_D ^ 2 / T.base.αLB) * B ^ 2 := by
+      (T.base.cD ^ 2 / T.base.αLB) * B ^ 2 := by
     have hsub := Finset.sum_le_sum_of_subset_of_nonneg
       (Finset.filter_subset (fun j : Fin K ↦ k ≤ j) Finset.univ)
       fun (j : Fin K) _ _ ↦ T.base.obsInner_self_nonneg (y j.succ - y_N j.succ)
     have hle_cd : ∑ j : Fin K, T.base.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ) ≤
-        T.base.C_D ^ 2 * ∑ j : Fin K, ‖y j.succ - y_N j.succ‖ ^ 2 := by
+        T.base.cD ^ 2 * ∑ j : Fin K, ‖y j.succ - y_N j.succ‖ ^ 2 := by
       rw [Finset.mul_sum]; exact Finset.sum_le_sum fun j _ ↦ T.base.obsInner_self_le_C_D_sq _
     have hsq_y := pow_le_pow_left₀ (Real.sqrt_nonneg _) hsqrt_y 2
     rw [Real.sq_sqrt (mul_nonneg T.base.hτ_pos.le (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _)),
       div_pow, Real.sq_sqrt hα.le] at hsq_y
     calc T.base.τ * ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j),
           T.base.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ)
-        ≤ T.base.C_D ^ 2 * (T.base.τ * ∑ j : Fin K, ‖y j.succ - y_N j.succ‖ ^ 2) := by
+        ≤ T.base.cD ^ 2 * (T.base.τ * ∑ j : Fin K, ‖y j.succ - y_N j.succ‖ ^ 2) := by
           linarith [mul_le_mul_of_nonneg_left (hsub.trans hle_cd) T.base.hτ_pos.le]
-      _ ≤ (T.base.C_D ^ 2 / T.base.αLB) * B ^ 2 :=
+      _ ≤ (T.base.cD ^ 2 / T.base.αLB) * B ^ 2 :=
           (mul_le_mul_of_nonneg_left hsq_y (sq_nonneg _)).trans_eq (by ring)
   have hobs_K : T.base.obsInner (y (Fin.last K) - y_N (Fin.last K))
       (y (Fin.last K) - y_N (Fin.last K)) ≤ B ^ 2 := by
@@ -878,12 +879,12 @@ private lemma tvAdjointEnergyNorm_error_le_of_stateBound (hK : 0 < K)
         (Finset.sum_nonneg fun j _ ↦ T.base.isCoercive_a.apply_self_nonneg _)
     rw [T.base.stateEnergyNormSq_last hK] at hstate_sq; simp only [Pi.sub_apply] at hstate_sq ha_sum
     exact (T.base.obsInner_self_le_mass _).trans (by linarith)
-  have hterm1 : (2 * T.base.C_D ^ 2 * T.base.σ₁ ^ 2 * T.base.τ / T.base.αLB) *
+  have hterm1 : (2 * T.base.cD ^ 2 * T.base.σ₁ ^ 2 * T.base.τ / T.base.αLB) *
         ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j),
           T.base.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ) ≤
-      (2 * T.base.C_D ^ 4 * T.base.σ₁ ^ 2 / T.base.αLB ^ 2) * B ^ 2 :=
+      (2 * T.base.cD ^ 4 * T.base.σ₁ ^ 2 / T.base.αLB ^ 2) * B ^ 2 :=
     ((mul_le_mul_of_nonneg_left hobs_sum (by positivity :
-      0 ≤ 2 * T.base.C_D ^ 2 * T.base.σ₁ ^ 2 / T.base.αLB)).trans_eq' (by ring)).trans_eq (by ring)
+      0 ≤ 2 * T.base.cD ^ 2 * T.base.σ₁ ^ 2 / T.base.αLB)).trans_eq' (by ring)).trans_eq (by ring)
   rw [ParabolicOcp.adjointEnergyNorm_def]
   exact Real.sqrt_le_sqrt (by linarith [mul_le_mul_of_nonneg_left hobs_K (sq_nonneg T.base.σ₂)])
 
@@ -961,7 +962,7 @@ def tvDeltaOptAdjointZeroInit (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N
   let hK : 0 < K := Nat.lt_of_le_of_lt (Nat.zero_le _) k.isLt
   Real.sqrt ((2 * T.base.τ / T.base.αLB) *
       ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j), ‖T.tvAdjointResidual y_d y_N p_N j‖ ^ 2 +
-    (2 * T.base.C_D ^ 4 * T.base.σ₁ ^ 2 / T.base.αLB ^ 2 + T.base.σ₂ ^ 2) *
+    (2 * T.base.cD ^ 4 * T.base.σ₁ ^ 2 / T.base.αLB ^ 2 + T.base.σ₂ ^ 2) *
       T.tvDeltaOptStateZeroInit y_d y_N p_N u_N (ParabolicOcp.lastStep hK) ^ 2)
 
 theorem tvDeltaOptAdjointZeroInit_def (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
@@ -969,7 +970,7 @@ theorem tvDeltaOptAdjointZeroInit_def (y_d : Fin K → Y) (y_N : Fin (K + 1) →
       let hK : 0 < K := Nat.lt_of_le_of_lt (Nat.zero_le _) k.isLt
       Real.sqrt ((2 * T.base.τ / T.base.αLB) * ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j),
           ‖T.tvAdjointResidual y_d y_N p_N j‖ ^ 2 +
-        (2 * T.base.C_D ^ 4 * T.base.σ₁ ^ 2 / T.base.αLB ^ 2 + T.base.σ₂ ^ 2) *
+        (2 * T.base.cD ^ 4 * T.base.σ₁ ^ 2 / T.base.αLB ^ 2 + T.base.σ₂ ^ 2) *
           T.tvDeltaOptStateZeroInit y_d y_N p_N u_N (ParabolicOcp.lastStep hK) ^ 2) := by rfl
 
 theorem tvDeltaOptAdjointZeroInit_nonneg (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y)
@@ -993,7 +994,7 @@ theorem tvAdjointEnergyNorm_error_le_deltaOptAdjointZeroInit (hK : 0 < K)
 
 /-! ### 4. Dual-Weighted Residual Cost Functional Error Bounds -/
 
-/-- Norm of the time-varying control residual vector `‖\hat{\tilde{r}}_u‖_U` (line 740). -/
+/-- Norm of the time-varying control residual vector `‖\hat{\tilde{r}}_u‖_U` (line 792). -/
 def tvControlResidualNorm (u_d : CtrlSeq) (p_N : Fin K → Y) (u_N : CtrlSeq) : ℝ :=
   controlNorm T.base.τ (T.tvControlResidualCoeff u_d p_N u_N)
 
@@ -1031,13 +1032,13 @@ theorem two_mul_tvCostFunctional_sub_eq_dwr (hK : 0 < K)
   have hctrl_rhs :
       controlInner T.base.τ (T.tvLamSmul (u - u_d) - T.base.controlAdjoint p) (u - u_N) +
         controlInner T.base.τ (T.tvControlResidualCoeff u_d p_N u_N) (u - u_N) =
-      T.base.τ * (∑ k : Fin K, T.lam_step k * ‖u k - u_d k‖ ^ 2 -
-          ∑ k : Fin K, T.lam_step k * ‖u_N k - u_d k‖ ^ 2) -
+      T.base.τ * (∑ k : Fin K, T.lamStep k * ‖u k - u_d k‖ ^ 2 -
+          ∑ k : Fin K, T.lamStep k * ‖u_N k - u_d k‖ ^ 2) -
         T.base.τ * ∑ k : Fin K, T.base.controlForm (u k - u_N k) (p k + p_N k) := by
-    have hcd : ∑ k : Fin K, T.lam_step k * ‖u k - u_d k‖ ^ 2 -
-          ∑ k : Fin K, T.lam_step k * ‖u_N k - u_d k‖ ^ 2 =
-        ∑ k : Fin K, ⟪T.lam_step k • (u k - u_d k), u k - u_N k⟫_ℝ +
-          ∑ k : Fin K, ⟪T.lam_step k • (u_N k - u_d k), u k - u_N k⟫_ℝ := by
+    have hcd : ∑ k : Fin K, T.lamStep k * ‖u k - u_d k‖ ^ 2 -
+          ∑ k : Fin K, T.lamStep k * ‖u_N k - u_d k‖ ^ 2 =
+        ∑ k : Fin K, ⟪T.lamStep k • (u k - u_d k), u k - u_N k⟫_ℝ +
+          ∑ k : Fin K, ⟪T.lamStep k • (u_N k - u_d k), u k - u_N k⟫_ℝ := by
       rw [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun k _ ↦ ?_
       rw [real_inner_smul_left, real_inner_smul_left,
@@ -1060,7 +1061,7 @@ theorem two_mul_tvCostFunctional_sub_eq_dwr (hK : 0 < K)
         T.base.τ * T.base.controlForm (u k - u_N k) (p k + p_N k) +
         T.base.τ * T.base.stateResidual y_N u_N k (p k + p_N k) +
         T.base.τ * T.tvAdjointResidual y_d y_N p_N k (ey k.succ) =
-        -(T.base.τ * (T.σ₁_step k * (T.base.obsInner (y k.succ - y_d k) (y k.succ - y_d k) -
+        -(T.base.τ * (T.σ₁Step k * (T.base.obsInner (y k.succ - y_d k) (y k.succ - y_d k) -
             T.base.obsInner (y_N k.succ - y_d k) (y_N k.succ - y_d k))) +
           if k.val + 1 < K then 0
           else T.base.σ₂ * (T.base.obsInner (y (Fin.last K) - y_d (ParabolicOcp.lastStep hK))
@@ -1072,7 +1073,7 @@ theorem two_mul_tvCostFunctional_sub_eq_dwr (hK : 0 < K)
     by_cases hk : k.val + 1 < K
     · have hp_k := hp_lt k hk (ey k.succ)
       have hτ_adj : T.base.τ * T.tvAdjointResidual y_d y_N p_N k (ey k.succ) =
-          T.base.τ * T.σ₁_step k * T.base.obsInner (y_d k - y_N k.succ) (ey k.succ) -
+          T.base.τ * T.σ₁Step k * T.base.obsInner (y_d k - y_N k.succ) (ey k.succ) -
             T.base.τ * T.base.a (ey k.succ) (p_N k) -
             T.base.mass (ey k.succ) (p_N k - p_N ⟨k.val + 1, hk⟩) := by
         rw [T.tvAdjointResidual_apply_of_lt _ _ _ hk]; field_simp [hτne]
@@ -1083,7 +1084,7 @@ theorem two_mul_tvCostFunctional_sub_eq_dwr (hK : 0 < K)
     · have hk_eq : k = ParabolicOcp.lastStep hK := by ext; rw [ParabolicOcp.lastStep_val]; omega
       subst hk_eq; have hp_k := hp_last (ey (Fin.last K))
       have hτ_adj : T.base.τ * T.tvAdjointResidual y_d y_N p_N (ParabolicOcp.lastStep hK)
-            (ey (Fin.last K)) = (T.base.τ * T.σ₁_step (ParabolicOcp.lastStep hK) + T.base.σ₂) *
+            (ey (Fin.last K)) = (T.base.τ * T.σ₁Step (ParabolicOcp.lastStep hK) + T.base.σ₂) *
               T.base.obsInner (y_d (ParabolicOcp.lastStep hK) - y_N (Fin.last K))
                 (ey (Fin.last K)) -
             T.base.τ * T.base.a (ey (Fin.last K)) (p_N (ParabolicOcp.lastStep hK)) -
@@ -1108,23 +1109,23 @@ theorem two_mul_tvCostFunctional_sub_eq_dwr (hK : 0 < K)
         (y_N (Fin.last K) - y_d (ParabolicOcp.lastStep hK))))
   rw [filter_zero_le hK] at hlast
   have hobs_sum_sub : ∑ k : Fin K,
-        T.σ₁_step k * (T.base.obsInner (y k.succ - y_d k) (y k.succ - y_d k) -
+        T.σ₁Step k * (T.base.obsInner (y k.succ - y_d k) (y k.succ - y_d k) -
           T.base.obsInner (y_N k.succ - y_d k) (y_N k.succ - y_d k)) =
-      ∑ k : Fin K, T.σ₁_step k * T.base.obsInner (y k.succ - y_d k) (y k.succ - y_d k) -
-        ∑ k : Fin K, T.σ₁_step k * T.base.obsInner (y_N k.succ - y_d k) (y_N k.succ - y_d k) := by
+      ∑ k : Fin K, T.σ₁Step k * T.base.obsInner (y k.succ - y_d k) (y k.succ - y_d k) -
+        ∑ k : Fin K, T.σ₁Step k * T.base.obsInner (y_N k.succ - y_d k) (y_N k.succ - y_d k) := by
     rw [← Finset.sum_sub_distrib]; exact Finset.sum_congr rfl fun _ _ ↦ mul_sub _ _ _
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib, htel,
     ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum, Finset.sum_neg_distrib,
     Finset.sum_add_distrib, hlast, ← Finset.mul_sum, hobs_sum_sub] at hsum
   have h2_cost : 2 * (T.tvCostFunctional hK y_d u_d y u - T.tvCostFunctional hK y_d u_d y_N u_N) =
-      T.base.τ * (∑ k : Fin K, T.σ₁_step k * T.base.obsInner (y k.succ - y_d k) (y k.succ - y_d k) -
-          ∑ k : Fin K, T.σ₁_step k * T.base.obsInner (y_N k.succ - y_d k) (y_N k.succ - y_d k)) +
+      T.base.τ * (∑ k : Fin K, T.σ₁Step k * T.base.obsInner (y k.succ - y_d k) (y k.succ - y_d k) -
+          ∑ k : Fin K, T.σ₁Step k * T.base.obsInner (y_N k.succ - y_d k) (y_N k.succ - y_d k)) +
         T.base.σ₂ * (T.base.obsInner (y (Fin.last K) - y_d (ParabolicOcp.lastStep hK))
             (y (Fin.last K) - y_d (ParabolicOcp.lastStep hK)) -
           T.base.obsInner (y_N (Fin.last K) - y_d (ParabolicOcp.lastStep hK))
             (y_N (Fin.last K) - y_d (ParabolicOcp.lastStep hK))) +
-        T.base.τ * (∑ k : Fin K, T.lam_step k * ‖u k - u_d k‖ ^ 2 -
-          ∑ k : Fin K, T.lam_step k * ‖u_N k - u_d k‖ ^ 2) := by
+        T.base.τ * (∑ k : Fin K, T.lamStep k * ‖u k - u_d k‖ ^ 2 -
+          ∑ k : Fin K, T.lamStep k * ‖u_N k - u_d k‖ ^ 2) := by
     rw [tvCostFunctional_def, tvCostFunctional_def]; ring
   rw [h2_cost, neg_eq_iff_eq_neg.mp hsum.symm, hctrl_rhs]; ring
 
@@ -1152,7 +1153,7 @@ theorem two_mul_tvCostFunctional_sub_eq_dwr_of_reduced {Y_N : Submodule ℝ Y} (
     rw [map_add, T.base.stateResidual_eq_zero_of_mem hy_N k (Y_N.smul_mem 2 (hp_N_mem k)), add_zero]
   rwa [hm0, hres] at hdwr
 
-/-- Repaired unconstrained DWR cost functional bound `\hat{Δ}_N^{J,*,uc}(y₀; μ)` (line 1172). -/
+/-- Repaired unconstrained DWR cost bound `\hat{Δ}_N^{J,*,uc}(y₀; μ)` (eq. (89), line 1274). -/
 def tvDeltaOptCostUnconstrained (hK : 0 < K) (y₀ : Y) (y_d : Fin K → Y)
     (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y) (u_N : CtrlSeq) : ℝ :=
   (1 / 2) * ((T.base.initErrorNorm y₀ y_N + T.base.deltaState y_N u_N (ParabolicOcp.lastStep hK)) *
@@ -1178,7 +1179,7 @@ theorem tvDeltaOptCostUnconstrained_nonneg (hK : 0 < K) (y₀ : Y) (y_d : Fin K 
     (mul_nonneg (T.tvDeltaAdjoint_nonneg _ _ _ _) (T.tvDeltaOptState_nonneg _ _ _ _ _ _)))
 
 /-- Repaired control-constrained DWR cost functional bound `\hat{Δ}_N^{J,*,c}(y₀; μ)`
-(line 1158). -/
+(eq. (88), line 1260). -/
 def tvDeltaOptCostConstrained (hK : 0 < K) (y₀ : Y) (y_d : Fin K → Y) (u_d : CtrlSeq)
     (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y) (u_N : CtrlSeq) : ℝ :=
   (1 / 2) * ((T.base.initErrorNorm y₀ y_N + T.base.deltaState y_N u_N (ParabolicOcp.lastStep hK)) *

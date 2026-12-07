@@ -20,7 +20,7 @@ import TauCeti.Analysis.Convex.FenchelMoreau
 /-!
 # Horizon-Cone Characterization of $K$-Epigraphs and Necessary Conditions
 
-This module formalizes Sections 4.1 and 4.2 (`\label{sec:Char}` and `\label{sec:Nec}`, lines
+This module formalizes Sections 4.1 and 4.2 (lines
 1091–1358) of `arXiv:2107.00117v1` under standard Lean axioms:
 
 1. **Horizon-cone characterization**: Fenchel-conjugacy representation
@@ -55,17 +55,17 @@ This module formalizes Sections 4.1 and 4.2 (`\label{sec:Char}` and `\label{sec:
 
 ## Source correspondence
 
-- `\label{sec:Char}` (Section 4.1, lines 1097–1193 of `arXiv:2107.00117v1`): Proposition 31,
+- Section 4.1 (lines 1097–1193 of `arXiv:2107.00117v1`): Proposition 31,
   Theorem 32, Remark 33, Corollary 34, and Corollary 35.
-- `\label{sec:Nec}` (Section 4.2, lines 1195–1358 of `arXiv:2107.00117v1`): Proposition 36,
-  Corollary 37, Theorem 38, Proposition 40, and Proposition 41 (`\label{def:KMin}` is defined in
+- Section 4.2 (lines 1195–1358 of `arXiv:2107.00117v1`): Proposition 36,
+  Corollary 37, Theorem 38, Proposition 40, and Proposition 41 (Definition 39 is defined in
   `KConvexity.lean`).
 
 ## Formalization Notes
 
 - In `arXiv:2107.00117v1`, Section 4.2.1, Proposition 36
-  (`\label{p:K-included-in-dual-cone-of-hatK_F}`, lines 1202–1218) and Corollary 37
-  (`\label{c:K-included-in-minus-polar-cone}`, lines 1225–1232), line 1216 applies Theorem 32 to
+  (lines 1202–1218) and Corollary 37
+  (lines 1225–1232), line 1216 applies Theorem 32 to
   the scalarization $\langle u, F \rangle$ for $u \in K \setminus \{0\}$ without knowing that
   $\langle u, F \rangle$ is convex and closed (a counterexample on $\mathbb{R}^2$ satisfying all
   standing and local assumptions is formalized in `Errata.lean`). Lines 1207–1215 validly establish
@@ -449,7 +449,7 @@ theorem subset_horizonCone_closedConvexHull_rangeMap_of_kEpigraph_eq {K : Set E�
   rw [himg] at hsnd; exact (convexHull_subset_closedConvexHull (𝕜 := ℝ)) hsnd
 
 /-- Unconditional scalarized horizon-cone inclusion from the proof of Proposition 36
-(`\label{p:K-included-in-dual-cone-of-hatK_F}`, lines 1207–1216): if `K ⊆ E₂` is a cone, `F` is
+(lines 1207–1216): if `K ⊆ E₂` is a cone, `F` is
 proper, and `kEpigraph K F = closedConvexHull ℝ (graphMap F)`, then for every `u ∈ K \ {0}`,
 `({0} : Set E₁) ×ˢ Set.Ici 0 ⊆ horizonCone (closedConvexHull ℝ (graphEReal (scalarize u F)))`. -/
 theorem Ici_subset_horizonCone_scalarize_of_kEpigraph_eq {K : Set E₂} (hK : IsCone K)
@@ -511,7 +511,7 @@ theorem Ici_subset_horizonCone_scalarize_of_kEpigraph_eq {K : Set E₂} (hK : Is
           rw [hΦ_apply, Prod.smul_mk, smul_eq_mul, mul_assoc, ← real_inner_smul_right]
       rw [hrewrite]; exact hfst.prodMk_nhds hsnd
 
-/-- Proposition 36 (`\label{p:K-included-in-dual-cone-of-hatK_F}`, repaired): if `K ⊆ E₂` is a
+/-- Proposition 36 (repaired): if `K ⊆ E₂` is a
 cone, `F` is proper with `kEpigraph K F = closedConvexHull ℝ (graphMap F)`, and
 `horizonCone (closedConvexHull ℝ (rangeMap F)) ⊆ dualCone (hatKFCone F)`, then
 `K ⊆ dualCone (hatKFCone F)`. -/
@@ -522,7 +522,7 @@ theorem subset_dualCone_hatKFCone_of_kEpigraph_eq {K : Set E₂} (hK : IsCone K)
     K ⊆ dualCone (hatKFCone F) :=
   (subset_horizonCone_closedConvexHull_rangeMap_of_kEpigraph_eq hK hprop hEq).trans hrge
 
-/-- Corollary 37 (`\label{c:K-included-in-minus-polar-cone}`, repaired): if `K ⊆ E₂` is a cone,
+/-- Corollary 37 (repaired): if `K ⊆ E₂` is a cone,
 `F` is proper with `kEpigraph K F = closedConvexHull ℝ (graphMap F)`, and
 `horizonCone (closedConvexHull ℝ (rangeMap F)) ⊆ dualCone (hatKFCone F)`, then
 `K ⊆ dualCone K`. -/
@@ -558,7 +558,7 @@ end DualConeNecessary
 
 /-! ### Section 4.2.2: Affine majorization and minorization -/
 
-/-- Theorem 38 (`\label{p:epi=conv-gph-1Dcase}`, the scalar case): for `f ∈ gamma0Set E` on a
+/-- Theorem 38 (the scalar case): for `f ∈ gamma0Set E` on a
 finite-dimensional real inner product space `E`, `epigraph f = closedConvexHull ℝ (graphEReal f)`
 iff `f` does not admit an affine majorant on `effDom f`. -/
 theorem epigraph_eq_closedConvexHull_graphEReal_iff {E : Type*} [NormedAddCommGroup E]

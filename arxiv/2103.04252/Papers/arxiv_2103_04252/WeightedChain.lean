@@ -20,7 +20,7 @@ import Mathlib.LinearAlgebra.Finsupp.Supported
 
 Formalization of the first half of Section 3 (``, lines 390–515) of Shiquan Ren and
 Chengyuan Wu, *Weighted Simplicial Complexes and Weighted Analytic Torsions*
-(`arXiv:2103.04252v1`), proved under standard Lean axioms.
+(`arXiv:2103.04252v2`), proved under standard Lean axioms.
 
 We establish:
 - positive-semidefiniteness of the induced bilinear form on categorical and concrete weighted

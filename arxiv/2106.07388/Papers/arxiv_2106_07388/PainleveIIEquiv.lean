@@ -6,7 +6,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maciej Błaszak, "Nonhomogeneous Dispersive
-   Water Waves and Painlev\'{e} equations", arXiv:2106.07388 (v1),
+   Water Waves and Painlev\'{e} equations", arXiv:2106.07388 (v2),
    https://arxiv.org/abs/2106.07388, DOI: https://doi.org/10.46298/ocnmp.7602. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
@@ -35,7 +35,7 @@ import Mathlib.Topology.Order.IntermediateValue
 # Equivalence Between Stationary Deformed DWW `(2.12a)` and Painlevé II `(1.1)`
 
 Formalization of the first stationary-flow reduction in `main.tex`
-(lines 306–346 of `arXiv:2106.07388v1`):
+(lines 306–346 of `arXiv:2106.07388v2`):
 
 1. Integrating the stationary flow $\pi_0(\gamma_2 + \zeta) = 0$ of `(2.12a)` on an open
    preconnected domain `X ⊆ ℝ` produces two constants $c, \alpha \in \mathbb{R}$ satisfying the
@@ -63,7 +63,7 @@ Formalization of the first stationary-flow reduction in `main.tex`
 
 ## Source correspondence
 
-- `main.tex`, lines 306–346 (`arXiv:2106.07388v1`).
+- `main.tex`, lines 306–346 (`arXiv:2106.07388v2`).
 
 ## Formalization Notes
 

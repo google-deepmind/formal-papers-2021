@@ -64,7 +64,7 @@ Corresponds to `main.tex` (`arXiv:2105.05373v1`):
   `tight_sqrt_mul_empirical_sub`, `isLittleOPInvFourthRoot_empiricalCellDist_sub`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_05373
 
@@ -83,7 +83,7 @@ noncomputable def empiricalCellDist {K : ℕ} {Ω : Type*} (B : ℕ → Ω → O
 lemma empiricalCellDist_def {K : ℕ} {Ω : Type*} (B : ℕ → Ω → ObservedHistory K)
     (n : ℕ) (ω : Ω) (b : ObservedHistory K) :
     empiricalCellDist B n ω b =
-      (n : ℝ)⁻¹ * ∑ i ∈ Finset.range n, if B i ω = b then (1 : ℝ) else 0 := rfl
+      (n : ℝ)⁻¹ * ∑ i ∈ Finset.range n, if B i ω = b then (1 : ℝ) else 0 := by rfl
 
 /-- For every $n \ge 1$, `empiricalCellDist B n ω` is a valid observed probability distribution. -/
 theorem isObservedDist_empiricalCellDist {K : ℕ} {Ω : Type*} (B : ℕ → Ω → ObservedHistory K)
@@ -154,16 +154,17 @@ end EmpiricalCellDistribution
 section ConvergenceInMeasureHelpers
 
 /-- $X_n = o_P(n^{-1/2})$, i.e. $\sqrt{n} X_n \xrightarrow{P} 0$ under `TendstoInMeasure`. -/
-def IsLittleOPInvSqrt {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (X : ℕ → Ω → ℝ) : Prop :=
+@[expose] def IsLittleOPInvSqrt {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+    (X : ℕ → Ω → ℝ) : Prop :=
   TendstoInMeasure μ (fun (n : ℕ) ω ↦ Real.sqrt (n : ℝ) * X n ω) atTop 0
 
 /-- Definitional unfolding of `IsLittleOPInvSqrt`. -/
 lemma isLittleOPInvSqrt_def {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (X : ℕ → Ω → ℝ) :
     IsLittleOPInvSqrt μ X =
-      TendstoInMeasure μ (fun (n : ℕ) ω ↦ Real.sqrt (n : ℝ) * X n ω) atTop 0 := rfl
+      TendstoInMeasure μ (fun (n : ℕ) ω ↦ Real.sqrt (n : ℝ) * X n ω) atTop 0 := by rfl
 
 /-- $X_n = o_P(n^{-1/4})$, i.e. $n^{1/4} X_n \xrightarrow{P} 0$ under `TendstoInMeasure`. -/
-def IsLittleOPInvFourthRoot {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+@[expose] def IsLittleOPInvFourthRoot {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     (X : ℕ → Ω → ℝ) : Prop :=
   TendstoInMeasure μ (fun (n : ℕ) ω ↦ Real.sqrt (Real.sqrt (n : ℝ)) * X n ω) atTop 0
 
@@ -171,7 +172,7 @@ def IsLittleOPInvFourthRoot {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
 lemma isLittleOPInvFourthRoot_def {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     (X : ℕ → Ω → ℝ) :
     IsLittleOPInvFourthRoot μ X =
-      TendstoInMeasure μ (fun (n : ℕ) ω ↦ Real.sqrt (Real.sqrt (n : ℝ)) * X n ω) atTop 0 := rfl
+      TendstoInMeasure μ (fun (n : ℕ) ω ↦ Real.sqrt (Real.sqrt (n : ℝ)) * X n ω) atTop 0 := by rfl
 
 /-- Monotonicity of convergence in measure to $0$: if eventually $|Y_n(\omega)| \le |X_n(\omega)|$
 for all $\omega$, then `TendstoInMeasure μ X atTop 0` implies `TendstoInMeasure μ Y atTop 0`. -/

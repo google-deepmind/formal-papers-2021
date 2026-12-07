@@ -31,7 +31,7 @@ Fundamental Theorem of Calculus derivation of the Algorithm B flow-shift directi
 derivative for symmetric pairwise-interacting link costs, route-cost equalization at
 stationary flow shifts, convex minimizer characterization, and specialization to the
 parallel diesel-electric rail network model from Section 5 of Patil, Walthall, and Boyles
-(`arXiv:2110.03832v1`, `Revised_manuscript_v1.tex`).
+(`arXiv:2110.03832v2`, `Revised_manuscript_v1.tex`).
 
 ## Main declarations
 
@@ -53,7 +53,7 @@ parallel diesel-electric rail network model from Section 5 of Patil, Walthall, a
 
 ## Source correspondence
 
-`Revised_manuscript_v1.tex` (`arXiv:2110.03832v1`), Section 5.
+`Revised_manuscript_v1.tex` (`arXiv:2110.03832v2`), Section 5.
 
 ## Formalization Notes
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tristan Deleu, Yoshua Bengio, "Structured
-   Sparsity Inducing Adaptive Optimizers for Deep Learning", arXiv:2102.03869 (v1),
+   Sparsity Inducing Adaptive Optimizers for Deep Learning", arXiv:2102.03869 (v2),
    https://arxiv.org/abs/2102.03869. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -46,7 +46,7 @@ networks `Conv2dLayer` and `ConvNet`.
 
 ## Source correspondence
 
-Anchored to `main.tex` (`arXiv:2102.03869v1`) and figure sources:
+Anchored to `main.tex` (`arXiv:2102.03869v2`) and figure sources:
 - Section 3 & Section 6.1–6.2 (`figures/convnet-sparsity.tex`, Figure 1): channel-wise groups
   `convChannelGroups` and outgoing neuron groups `linearOutgoingGroups`.
 - Section 6.1 (line 392): exact group zeroing via weighted proximal operators without thresholding.

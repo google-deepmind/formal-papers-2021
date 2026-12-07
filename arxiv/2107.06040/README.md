@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2107.06040v4`
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 **Paper**: *The Cauchy Combination Test under Arbitrary Dependence Structures*  
 **Authors**: Mingya Long, Zhengbang Li, Wei Zhang, Qizhai Li  
 **e-Print**: `arXiv:2107.06040v4` (submitted 2021-07-13; updated 2022-08-02; accepted by *The American Statistician*)  

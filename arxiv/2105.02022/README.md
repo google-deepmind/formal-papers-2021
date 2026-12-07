@@ -1,5 +1,7 @@
 # Deep Multilevel Graph Partitioning (`arXiv:2105.02022`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, multilevel invariants, balancing guarantees,
 adaptive recursive bipartitioning analysis, general-$k$ subdivision counts, and parallel
 running-time theorem (**Theorem 1**, ``) from *Deep Multilevel Graph
@@ -10,7 +12,7 @@ Partitioning* (`arXiv:2105.02022`), proved unconditionally under standard Lean a
 - **Title**: *Deep Multilevel Graph Partitioning*
 - **Author(s)**: Lars Gottesbüren, Tobias Heuer, Peter Sanders, Christian Schulz, Daniel Seemaier
 - **Copyright**: Copyright © 2021 Lars Gottesbüren, Tobias Heuer, Peter Sanders, Christian Schulz, and Daniel Seemaier (`\Copyright{Lars Gottesbüren and Tobias Heuer and Peter Sanders and Christian Schulz and Daniel Seemaier}`, `main.tex:27`)
-- **Source**: https://arxiv.org/abs/2105.02022 (`arXiv:2105.02022`)
+- **Source**: https://arxiv.org/abs/2105.02022 (`arXiv:2105.02022v1`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

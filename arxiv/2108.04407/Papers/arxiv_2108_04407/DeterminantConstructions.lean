@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shuai Hou, Yunhe Sheng, "Reynolds $n$-Lie
-   algebras and NS-$n$-Lie algebras", arXiv:2108.04407 (v1), https://arxiv.org/abs/2108.04407,
+   algebras and NS-$n$-Lie algebras", arXiv:2108.04407 (v2), https://arxiv.org/abs/2108.04407,
    DOI: https://doi.org/10.1080/00927872.2022.2113403. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 
 Formalization of Section 4.2 (`main.tex`, lines 1061–1171) of
 Shuai Hou and Yunhe Sheng, *Reynolds $n$-Lie algebras and NS-$n$-Lie algebras*,
-`arXiv:2108.04407v1`, under standard Lean axioms.
+`arXiv:2108.04407v2`, under standard Lean axioms.
 
 From a Reynolds operator `R` on a commutative associative `K`-algebra `A`, we analyze the three
 classical determinant constructions of `3`-Lie (ternary Filippov) algebras on `A`:
@@ -92,7 +92,7 @@ classical determinant constructions of `3`-Lie (ternary Filippov) algebras on `A
   `prop411_printed_counterexample`, `exists_nonScalar_jacobian_reynolds`.
 
 ## Formalization Notes
-- Proposition 4.6 (``, `main.tex` L1077–1100, `arXiv:2108.04407v1`):
+- Proposition 4.6 (``, `main.tex` L1077–1100, `arXiv:2108.04407v2`):
   Applying Theorem 4.2 (``) to the Lie algebra `(\mathfrak{g}, [-,-]_D)` yields
   the condition `R(\det[f(u); D(Ru); Ru]) = 0` rather than the bare determinant condition
   `\det[f(u); D(Ru); Ru] = 0` printed in `\eqref{eq:Reynolds-1-operator}` (the outer `R` from
@@ -101,7 +101,7 @@ classical determinant constructions of `3`-Lie (ternary Filippov) algebras on `A
   equivalent when `R` is injective
   (`isReynoldsOperator_traceDerivationThreeLie_iff_det_of_injective`), but not necessary in
   general (`prop46_printed_necessity_counterexample` on `ℝ[s, t]/(s³, t³)`).
-- Lemma 4.7 (``, `main.tex` L1110–1125, `arXiv:2108.04407v1`):
+- Lemma 4.7 (``, `main.tex` L1110–1125, `arXiv:2108.04407v2`):
   Iterating the binary associative Reynolds identity on a triple product `Ra \cdot Rb \cdot Rc`
   gives `R(Ra \cdot Rb \cdot c + Ra \cdot b \cdot Rc + a \cdot Rb \cdot Rc) -
   2 R(Ra \cdot Rb \cdot Rc)` with coefficient `-2` rather than `-1`
@@ -109,7 +109,7 @@ classical determinant constructions of `3`-Lie (ternary Filippov) algebras on `A
   the standard basis of `ℝ³`, the printed formula gives `1 = 3 - 1 = 2`
   (`lemma47_printed_counterexample`). Scaling to `2R` restores the `-1` coefficient
   (`det_map_two_smul_reynolds_eq`).
-- Propositions 4.9 and 4.11 (``, `main.tex` L1135–1170, `arXiv:2108.04407v1`):
+- Propositions 4.9 and 4.11 (``, `main.tex` L1135–1170, `arXiv:2108.04407v2`):
   Because their proofs invoke Lemma 4.7 directly, `2R` is unconditionally a `3`-Lie Reynolds
   operator on the Wronskian and Jacobian `3`-Lie algebras
   (`isReynoldsOperator_two_smul_wronskianThreeLie`,

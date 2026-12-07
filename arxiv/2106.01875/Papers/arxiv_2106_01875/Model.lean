@@ -23,7 +23,7 @@ import TauCeti.Probability.Distributions.Pareto.Basic
 # Cliques in Geometric Inhomogeneous Random Graphs: Model & Probability Space (`arxiv-2106.01875`)
 
 This module formalizes the Geometric Inhomogeneous Random Graph (GIRG) model from Section 1 of
-`arXiv:2106.01875v2` (*Cliques in geometric inhomogeneous random graphs*, R. Michielan,
+`arXiv:2106.01875v3` (*Cliques in geometric inhomogeneous random graphs*, R. Michielan,
 C. Stegehuis): i.i.d. Pareto vertex weights, i.i.d. uniform positions on the $d$-dimensional torus
 $\mathbb{T}^d = \mathbb{R}^d / \mathbb{Z}^d$ with $\ell_\infty$ distance, connection probabilities,
 and the joint attribute-graph probability measure on `GirgSampleSpace d n`.
@@ -48,7 +48,7 @@ and the joint attribute-graph probability measure on `GirgSampleSpace d n`.
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2106.01875v2`):
+`main.tex` (`arXiv:2106.01875v3`):
 - ``, ``: `paretoMeasure_real_Ioi`, `paretoPDFReal_girg`,
   `girgMean`, `integral_id_paretoMeasure_eq_girgMean`, `not_integrable_sq_paretoMeasure_girg`.
 - ``: `unitAddTorus_volume_real_box`, `unitAddCircle_norm_sub_eq_min`,

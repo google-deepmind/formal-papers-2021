@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Reinhard Diestel, Christian Elbracht, Joshua Erde, and Maximilian Teegen,
-"Duality and tangles of set separations", arXiv:2109.08398 (arXiv:2109.08398v1),
+"Duality and tangles of set separations", arXiv:2109.08398 (arXiv:2109.08398v2),
 https://arxiv.org/abs/2109.08398. Original paper copyright (c) 2021 the author(s),
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -16,11 +16,11 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# Profiles, Push-Forwards, and Bipartition Tangles (`arXiv:2109.08398v1`, Section 4.3)
+# Profiles, Push-Forwards, and Bipartition Tangles (`arXiv:2109.08398v2`, Section 4.3)
 
 Formalizes Section 4.3 (`sec:generalisations`; for edge-profile propositions see
 `EdgeProfileTangles.lean`) of Diestel, Elbracht, Erde, and Teegen (*Duality and tangles
-of set separations*, `arXiv:2109.08398v1`) under standard Lean axioms.
+of set separations*, `arXiv:2109.08398v2`) under standard Lean axioms.
 
 ## Main declarations
 
@@ -50,7 +50,7 @@ of set separations*, `arXiv:2109.08398v1`) under standard Lean axioms.
 
 ## Source correspondence
 
-- `DualityASS.tex` (`arXiv:2109.08398v1`, Section 4.3):
+- `DualityASS.tex` (`arXiv:2109.08398v2`, Section 4.3):
   ``, ``, Proposition (line 801),
   ``, ``.
 

@@ -52,13 +52,13 @@ and `Dynamics.cwThrustInputMat` from `PaperLib.Optimization.Control.ClohessyWilt
 ## Source correspondence
 
 Formalized from `Burnett_JGCD_arXiv_winter2021.tex` (`arXiv:2112.02678v1`):
-- `\label{xModal_cw}`: `cwModalState`, `cwModalState_eq_sum`.
-- `\label{Psi_CW}`: `cwModalMatrix`, `cwMode`, `cwModalMatrix_eq_cwSTM_mul_zero`,
+- Eq. (14): `cwModalState`, `cwModalState_eq_sum`.
+- Eq. (15): `cwModalMatrix`, `cwMode`, `cwModalMatrix_eq_cwSTM_mul_zero`,
   `hasDerivAt_cwModalMatrix`, `det_cwModalMatrix`.
-- `\label{cvec_CW}`: `cwModalConstants`, `cwModalMatrixZeroInv`, `cwModalMatrixInv`,
+- Eq. (16): `cwModalConstants`, `cwModalMatrixZeroInv`, `cwModalMatrixInv`,
   `cwModalMatrix_zero_mulVec_cwModalConstants`, `cwModalConstants_cwModalMatrix_zero_mulVec`,
   `cwModalMatrix_inv_eq`.
-- `\label{VOP3_alt}`, `\label{LQR_c1}`: `cwControlInputMatrix`, `cwControlInputClosedForm`,
+- Eqs. (31), (52): `cwControlInputMatrix`, `cwControlInputClosedForm`,
   `cwControlInputMatrix_eq_closedForm`, `cwControlInputMatrix_row_one`,
   `hasDerivAt_cwModalConstants_controlled`.
 - Section 4.1 (linearized CW no-drift condition $\dot{y} + 2 n x = 0$ vs. $\delta a = 0$):
@@ -66,7 +66,7 @@ Formalized from `Burnett_JGCD_arXiv_winter2021.tex` (`arXiv:2112.02678v1`):
   `cwModalState_periodic_iff_no_drift`, `cw_nodrift_nonlinear_energy_ne`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2112_02678
 
@@ -116,7 +116,7 @@ theorem cwModalMatrix_def (n t : ℝ) : cwModalMatrix n t = Matrix.of fun i j �
     else if i.1 = 4 ∧ j.1 = 3 then -(2 * Real.sin (n * t))
     else if i.1 = 5 ∧ j.1 = 4 then 2 * Real.cos (n * t)
     else if i.1 = 5 ∧ j.1 = 5 then -(2 * Real.sin (n * t))
-    else 0 := rfl
+    else 0 := by rfl
 
 @[simp, grind =]
 lemma cwModalMatrix_apply (n t : ℝ) (i j : Fin 6) : cwModalMatrix n t i j =
@@ -136,7 +136,7 @@ lemma cwModalMatrix_apply (n t : ℝ) (i j : Fin 6) : cwModalMatrix n t i j =
     else if i.1 = 4 ∧ j.1 = 3 then -(2 * Real.sin (n * t))
     else if i.1 = 5 ∧ j.1 = 4 then 2 * Real.cos (n * t)
     else if i.1 = 5 ∧ j.1 = 5 then -(2 * Real.sin (n * t))
-    else 0 := rfl
+    else 0 := by rfl
 
 /-- The $i$-th Clohessy–Wiltshire fundamental mode $\psi_{\mathrm{CW}, i}(n, t)$ (column $i$ of
 `cwModalMatrix`). -/
@@ -144,11 +144,11 @@ noncomputable def cwMode (n : ℝ) (i : Fin 6) (t : ℝ) : Fin 6 → ℝ := fun 
 
 /-- Definitional characterization of `cwMode`. -/
 theorem cwMode_def (n : ℝ) (i : Fin 6) (t : ℝ) :
-    cwMode n i t = fun j ↦ cwModalMatrix n t j i := rfl
+    cwMode n i t = fun j ↦ cwModalMatrix n t j i := by rfl
 
 @[simp, grind =]
 lemma cwMode_apply (n : ℝ) (i : Fin 6) (t : ℝ) (j : Fin 6) :
-    cwMode n i t j = cwModalMatrix n t j i := rfl
+    cwMode n i t j = cwModalMatrix n t j i := by rfl
 
 /-- Linear modal superposition $x_{\mathrm{CW}}(t) = \Psi_{\mathrm{CW}}(n, t) c$ for modal
 constants $c \in \mathbb{R}^6$. -/
@@ -156,11 +156,11 @@ noncomputable def cwModalState (n : ℝ) (c : Fin 6 → ℝ) (t : ℝ) : Fin 6 �
 
 /-- Definitional characterization of `cwModalState`. -/
 theorem cwModalState_def (n : ℝ) (c : Fin 6 → ℝ) (t : ℝ) :
-    cwModalState n c t = cwModalMatrix n t *ᵥ c := rfl
+    cwModalState n c t = cwModalMatrix n t *ᵥ c := by rfl
 
 @[simp, grind =]
 lemma cwModalState_apply (n : ℝ) (c : Fin 6 → ℝ) (t : ℝ) (j : Fin 6) :
-    cwModalState n c t j = ∑ i : Fin 6, cwModalMatrix n t j i * c i := rfl
+    cwModalState n c t j = ∑ i : Fin 6, cwModalMatrix n t j i * c i := by rfl
 
 /-- Modal superposition identity $x_{\mathrm{CW}}(t) = \sum_{i=0}^{5} c_i \psi_i(t)$. -/
 theorem cwModalState_eq_sum (n : ℝ) (c : Fin 6 → ℝ) (t : ℝ) :
@@ -193,7 +193,7 @@ theorem cwModalConstants_def (n : ℝ) (x₀ : Fin 6 → ℝ) :
       else if i.1 = 2 then 3 * n * x₀ 0 + 2 * x₀ 4
       else if i.1 = 3 then x₀ 3
       else if i.1 = 4 then x₀ 5 / 2
-      else (n / 2) * x₀ 2 := rfl
+      else (n / 2) * x₀ 2 := by rfl
 
 @[simp, grind =]
 lemma cwModalConstants_apply (n : ℝ) (x₀ : Fin 6 → ℝ) (i : Fin 6) :
@@ -203,7 +203,7 @@ lemma cwModalConstants_apply (n : ℝ) (x₀ : Fin 6 → ℝ) (i : Fin 6) :
       else if i.1 = 2 then 3 * n * x₀ 0 + 2 * x₀ 4
       else if i.1 = 3 then x₀ 3
       else if i.1 = 4 then x₀ 5 / 2
-      else (n / 2) * x₀ 2 := rfl
+      else (n / 2) * x₀ 2 := by rfl
 
 /-- Exact matrix representation $\Psi_{\mathrm{CW}}(n, 0)^{-1}$ of `cwModalConstants`. -/
 noncomputable def cwModalMatrixZeroInv (n : ℝ) : Matrix (Fin 6) (Fin 6) ℝ :=
@@ -231,7 +231,7 @@ theorem cwModalMatrixZeroInv_def (n : ℝ) :
       else if i.1 = 3 ∧ j.1 = 3 then 1
       else if i.1 = 4 ∧ j.1 = 5 then 1 / 2
       else if i.1 = 5 ∧ j.1 = 2 then n / 2
-      else 0 := rfl
+      else 0 := by rfl
 
 @[simp, grind =]
 lemma cwModalMatrixZeroInv_apply (n : ℝ) (i j : Fin 6) :
@@ -245,7 +245,7 @@ lemma cwModalMatrixZeroInv_apply (n : ℝ) (i j : Fin 6) :
       else if i.1 = 3 ∧ j.1 = 3 then 1
       else if i.1 = 4 ∧ j.1 = 5 then 1 / 2
       else if i.1 = 5 ∧ j.1 = 2 then n / 2
-      else 0 := rfl
+      else 0 := by rfl
 
 /-- Action of `cwModalMatrixZeroInv` on an initial state vector equals `cwModalConstants`. -/
 @[simp]
@@ -264,11 +264,11 @@ noncomputable def cwModalMatrixInv (n t : ℝ) : Matrix (Fin 6) (Fin 6) ℝ :=
 
 /-- Definitional characterization of `cwModalMatrixInv`. -/
 theorem cwModalMatrixInv_def (n t : ℝ) :
-    cwModalMatrixInv n t = cwModalMatrixZeroInv n * Dynamics.cwSTM n (-t) := rfl
+    cwModalMatrixInv n t = cwModalMatrixZeroInv n * Dynamics.cwSTM n (-t) := by rfl
 
 @[simp, grind =]
 lemma cwModalMatrixInv_apply (n t : ℝ) (i j : Fin 6) :
-    cwModalMatrixInv n t i j = (cwModalMatrixZeroInv n * Dynamics.cwSTM n (-t)) i j := rfl
+    cwModalMatrixInv n t i j = (cwModalMatrixZeroInv n * Dynamics.cwSTM n (-t)) i j := by rfl
 
 @[simp]
 lemma cwModalMatrixInv_zero (n : ℝ) : cwModalMatrixInv n 0 = cwModalMatrixZeroInv n := by
@@ -623,9 +623,11 @@ theorem cwMode_one_radial (n t : ℝ) : cwMode n 1 t 0 = -(2 / (3 * n)) := by si
 /-- Mode 1 has linear secular along-track drift $y(t) = t$ and velocity $\dot{y}(t) = 1$. -/
 theorem cwMode_one_alongTrack (n t : ℝ) : cwMode n 1 t 1 = t ∧ cwMode n 1 t 4 = 1 := by simp
 
-/-- Mode 2 traces a centered 2:1 relative ellipse $4 x^2 + y^2 = 4 / n^2$ in the $(x, y)$ plane. -/
-theorem cwMode_two_ellipse (n t : ℝ) :
+/-- Mode 2 traces a centered 2:1 relative ellipse $4 x^2 + y^2 = 4 / n^2$ in the $(x, y)$ plane
+for $n \neq 0$. -/
+theorem cwMode_two_ellipse {n : ℝ} (hn : n ≠ 0) (t : ℝ) :
     4 * (cwMode n 2 t 0) ^ 2 + (cwMode n 2 t 1) ^ 2 = 4 / n ^ 2 := by
+  have : n ≠ 0 := hn
   have hx : cwMode n 2 t 0 = -(Real.cos (n * t) / n) := by simp
   have hy : cwMode n 2 t 1 = 2 * Real.sin (n * t) / n := by simp
   rw [hx, hy]
@@ -633,9 +635,11 @@ theorem cwMode_two_ellipse (n t : ℝ) :
       = 4 * (Real.sin (n * t) ^ 2 + Real.cos (n * t) ^ 2) / n ^ 2 := by ring
     _ = 4 / n ^ 2 := by rw [Real.sin_sq_add_cos_sq, mul_one]
 
-/-- Mode 3 traces a centered 2:1 relative ellipse $4 x^2 + y^2 = 4 / n^2$ in the $(x, y)$ plane. -/
-theorem cwMode_three_ellipse (n t : ℝ) :
+/-- Mode 3 traces a centered 2:1 relative ellipse $4 x^2 + y^2 = 4 / n^2$ in the $(x, y)$ plane
+for $n \neq 0$. -/
+theorem cwMode_three_ellipse {n : ℝ} (hn : n ≠ 0) (t : ℝ) :
     4 * (cwMode n 3 t 0) ^ 2 + (cwMode n 3 t 1) ^ 2 = 4 / n ^ 2 := by
+  have : n ≠ 0 := hn
   have hx : cwMode n 3 t 0 = Real.sin (n * t) / n := by simp
   have hy : cwMode n 3 t 1 = 2 * Real.cos (n * t) / n := by simp
   rw [hx, hy]
@@ -644,10 +648,11 @@ theorem cwMode_three_ellipse (n t : ℝ) :
     _ = 4 / n ^ 2 := by rw [Real.sin_sq_add_cos_sq, mul_one]
 
 /-- Any superposition of planar oscillatory modes 2 and 3 traces a centered 2:1 relative ellipse
-$4 x^2 + y^2 = 4 (c_2^2 + c_3^2) / n^2$. -/
-theorem cwMode_oscillatory_ellipse (n c₂ c₃ t : ℝ) :
+$4 x^2 + y^2 = 4 (c_2^2 + c_3^2) / n^2$ for $n \neq 0$. -/
+theorem cwMode_oscillatory_ellipse {n : ℝ} (hn : n ≠ 0) (c₂ c₃ t : ℝ) :
     4 * (c₂ * cwMode n 2 t 0 + c₃ * cwMode n 3 t 0) ^ 2 +
       (c₂ * cwMode n 2 t 1 + c₃ * cwMode n 3 t 1) ^ 2 = 4 * (c₂ ^ 2 + c₃ ^ 2) / n ^ 2 := by
+  have : n ≠ 0 := hn
   have hx2 : cwMode n 2 t 0 = -(Real.cos (n * t) / n) := by simp
   have hy2 : cwMode n 2 t 1 = 2 * Real.sin (n * t) / n := by simp
   have hx3 : cwMode n 3 t 0 = Real.sin (n * t) / n := by simp
@@ -689,11 +694,12 @@ noncomputable def cwControlInputMatrix (n t : ℝ) : Matrix (Fin 6) (Fin 3) ℝ 
 
 /-- Definitional characterization of `cwControlInputMatrix`. -/
 theorem cwControlInputMatrix_def (n t : ℝ) :
-    cwControlInputMatrix n t = cwModalMatrixInv n t * Dynamics.cwThrustInputMat 1 := rfl
+    cwControlInputMatrix n t = cwModalMatrixInv n t * Dynamics.cwThrustInputMat 1 := by rfl
 
 @[simp, grind =]
 lemma cwControlInputMatrix_apply (n t : ℝ) (i : Fin 6) (j : Fin 3) :
-    cwControlInputMatrix n t i j = (cwModalMatrixInv n t * Dynamics.cwThrustInputMat 1) i j := rfl
+    cwControlInputMatrix n t i j =
+      (cwModalMatrixInv n t * Dynamics.cwThrustInputMat 1) i j := by rfl
 
 /-- Exact closed-form expression for the Clohessy–Wiltshire modal control input matrix
 $B_c(n, t) = \Psi_{\mathrm{CW}}(n, t)^{-1} B_x$, whose drift row 1 is $[0, -3, 0]$. -/
@@ -721,7 +727,7 @@ theorem cwControlInputClosedForm_def (n t : ℝ) : cwControlInputClosedForm n t 
     else if i.1 = 3 ∧ j.1 = 1 then -(2 * Real.sin (n * t))
     else if i.1 = 4 ∧ j.1 = 2 then Real.cos (n * t) / 2
     else if i.1 = 5 ∧ j.1 = 2 then -(Real.sin (n * t) / 2)
-    else 0 := rfl
+    else 0 := by rfl
 
 @[simp, grind =]
 lemma cwControlInputClosedForm_apply (n t : ℝ) (i : Fin 6) (j : Fin 3) :
@@ -735,7 +741,7 @@ lemma cwControlInputClosedForm_apply (n t : ℝ) (i : Fin 6) (j : Fin 3) :
       else if i.1 = 3 ∧ j.1 = 1 then -(2 * Real.sin (n * t))
       else if i.1 = 4 ∧ j.1 = 2 then Real.cos (n * t) / 2
       else if i.1 = 5 ∧ j.1 = 2 then -(Real.sin (n * t) / 2)
-      else 0 := rfl
+      else 0 := by rfl
 
 /-- Forward product identity $\Psi_{\mathrm{CW}}(n, t) B_{c,\mathrm{closed}}(n, t) = B_x$
 for $n \neq 0$. -/
@@ -829,7 +835,7 @@ theorem witness_cwModal_leo :
     fun t ↦ hasDerivAt_cwModalState hn (cwModalConstants n x₀) t,
     (cwModalState_periodic_iff_no_drift hn x₀).mpr hnodrift, ?_, ?_, ?_, ?_⟩
   · rw [det_cwModalMatrix hn 100]; norm_num [n]
-  · rw [cwMode_two_ellipse n 100]; norm_num [n]
+  · rw [cwMode_two_ellipse hn 100]; norm_num [n]
   · rw [cwControlInputMatrix_row_one hn 100 0]; simp
   · rw [cwControlInputMatrix_row_one hn 100 1]; simp
   · rw [cwControlInputMatrix_row_one hn 100 2]; simp

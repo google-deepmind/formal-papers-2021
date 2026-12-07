@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Edileno de Almeida Santos, Sergio
    Rodrigues, "Positive characteristic Darboux-Jouanolou integrability of differential forms",
-   arXiv:2102.00520, https://arxiv.org/abs/2102.00520, DOI:
+   arXiv:2102.00520v1, https://arxiv.org/abs/2102.00520v1, DOI:
    https://doi.org/10.1016/j.jpaa.2022.107195. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -22,25 +22,24 @@ import TauCeti.RingTheory.MvPolynomial.Cartier
 # Differential Constant Spans and $p$-Bases
 
 This module formalizes the differential-constant spans and Brion–Kumar $p$-basis decompositions
-from Section 2 of `main.tex` inside
-`namespace Papers.«arxiv-2102.00520»`:
+from Section 2 of `main.tex` inside `namespace Papers.arxiv_2102_00520`:
 
-1. **Differential constants as $K$-spans (`main.tex:199-210`)**: in characteristic $p > 0$,
-   `polyDiffConstants` ($K[z^p]$) and `ratDiffConstants` ($K(z^p)$) equal the $K$-linear spans
-   of $\{G^p\}$ and $\{g^p\}$, respectively.
-2. **Coordinate bases and Brion–Kumar finiteness (`main.tex:234-244`)**: the $p$-monomials
-   $z^I$ ($0 \le I_j < p$) form a $K[z^p]$-basis of $K[z]$ and a $K(z^p)$-basis of $K(z)$,
-   yielding `K(z) ≃ₗ[K(z^p)] (PMonomialIndex p n → K(z^p))` and
+1. **Differential constants as $K$-spans (Definition 2.1, `main.tex:199-210`)**: in
+   characteristic $p > 0$, `polyDiffConstants` ($K[z^p]$) and `ratDiffConstants` ($K(z^p)$) equal
+   the $K$-linear spans of $\{G^p\}$ and $\{g^p\}$, respectively.
+2. **Coordinate bases and Brion–Kumar finiteness (Proposition 2.2, `main.tex:234-244`)**: the
+   $p$-monomials $z^I$ ($0 \le I_j < p$) form a $K[z^p]$-basis of $K[z]$ and a $K(z^p)$-basis of
+   $K(z)$, yielding `K(z) ≃ₗ[K(z^p)] (PMonomialIndex p n → K(z^p))` and
    `Module.finrank (ratDiffConstants K n p) K(z) = p ^ n`.
 
 ## Main declarations
 
-* `Papers.«arxiv-2102.00520».polyDiffConstants_eq_span_pow`,
-  `Papers.«arxiv-2102.00520».ratDiffConstants_eq_span_pow`
-* `Papers.«arxiv-2102.00520».existsUnique_poly_pMonomial_decomp`,
-  `Papers.«arxiv-2102.00520».linearIndependent_ratPMonomials`,
-  `Papers.«arxiv-2102.00520».ratPBasis`,
-  `Papers.«arxiv-2102.00520».finrank_ratDiffConstants`
+* `Papers.arxiv_2102_00520.polyDiffConstants_eq_span_pow`,
+  `Papers.arxiv_2102_00520.ratDiffConstants_eq_span_pow`
+* `Papers.arxiv_2102_00520.existsUnique_poly_pMonomial_decomp`,
+  `Papers.arxiv_2102_00520.linearIndependent_ratPMonomials`,
+  `Papers.arxiv_2102_00520.ratPBasis`,
+  `Papers.arxiv_2102_00520.finrank_ratDiffConstants`
 -/
 
 public section
@@ -307,7 +306,7 @@ theorem linearIndependent_ratPMonomials [NeZero p] :
   rw [hPQ m, hPm0, map_zero, map_zero, zero_div]
 
 /-- Spanning property of the `p`-monomials in `K(z)` over `K(z^p)` (`ratDiffConstants`) in
-characteristic `p > 0` (`main.tex:234-244`). -/
+characteristic `p > 0` (Proposition 2.2, `main.tex:234-244`). -/
 theorem span_ratPMonomials_eq_top [Fact p.Prime] [CharP K p] :
     Submodule.span (ratDiffConstants K n p)
         (Set.range fun m : PMonomialIndex p n ↦
@@ -344,7 +343,7 @@ theorem span_ratPMonomials_eq_top [Fact p.Prime] [CharP K p] :
   exact Submodule.smul_mem _ (⟨_, hmem⟩ : ratDiffConstants K n p) (Submodule.subset_span ⟨m, rfl⟩)
 
 /-- Canonical `K(z^p)`-basis of `K(z)` given by the `p`-monomials `z₁^{i₁} ⋯ zₙ^{iₙ}` with
-`0 ≤ iⱼ < p` (`main.tex:234-244`, Brion–Kumar Lemma 1.1.1). -/
+`0 ≤ iⱼ < p` (Proposition 2.2, `main.tex:234-244`, Brion–Kumar Lemma 1.1.1). -/
 noncomputable def ratPBasis [Fact p.Prime] [CharP K p] :
     Module.Basis (PMonomialIndex p n) (ratDiffConstants K n p)
       (FractionRing (MvPolynomial (Fin n) K)) :=
@@ -358,17 +357,19 @@ theorem ratPBasis_apply [Fact p.Prime] [CharP K p] (m : PMonomialIndex p n) :
         (pMonomialPoly (R := K) m) :=
   Module.Basis.mk_apply _ _ m
 
-/-- `K(z)` is finite-dimensional over `K(z^p)` of dimension `p ^ n` (`main.tex:234-236`). -/
+/-- `K(z)` is finite-dimensional over `K(z^p)` of dimension `p ^ n`
+(Proposition 2.2, `main.tex:234-236`). -/
 theorem finite_ratDiffConstants [Fact p.Prime] [CharP K p] :
     FiniteDimensional (ratDiffConstants K n p) (FractionRing (MvPolynomial (Fin n) K)) :=
   Module.Finite.of_basis (ratPBasis K n p)
 
-/-- Dimension formula `dim_{K(z^p)} K(z) = p ^ n` (`main.tex:235`). -/
+/-- Dimension formula `dim_{K(z^p)} K(z) = p ^ n` (Proposition 2.2, `main.tex:235`). -/
 theorem finrank_ratDiffConstants [Fact p.Prime] [CharP K p] :
     Module.finrank (ratDiffConstants K n p) (FractionRing (MvPolynomial (Fin n) K)) = p ^ n := by
   rw [Module.finrank_eq_card_basis (ratPBasis K n p), card_pMonomialIndex]
 
-/-- Linear isomorphism `K(z) ≃ₗ[K(z^p)] (PMonomialIndex p n → K(z^p))` (`main.tex:235`). -/
+/-- Linear isomorphism `K(z) ≃ₗ[K(z^p)] (PMonomialIndex p n → K(z^p))`
+(Proposition 2.2, `main.tex:235`). -/
 noncomputable def ratEquivPMonomialFun [Fact p.Prime] [CharP K p] :
     FractionRing (MvPolynomial (Fin n) K) ≃ₗ[ratDiffConstants K n p]
       (PMonomialIndex p n → ratDiffConstants K n p) :=

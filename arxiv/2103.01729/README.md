@@ -1,5 +1,7 @@
 # Constant-Sized Robust Self-Tests for States and Measurements of Unbounded Dimension (`arXiv:2103.01729v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Laura Mančinska, Jitendra Prakash, and Christopher Schafhauser,
 *"Constant-sized robust self-tests for states and measurements of unbounded dimension"*
 (`arXiv:2103.01729v1`, compiled source `Self-testing_v17_arxiv_v1.tex`).

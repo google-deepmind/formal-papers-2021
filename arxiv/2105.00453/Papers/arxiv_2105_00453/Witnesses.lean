@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amélie Lambert, "A tight compact
    quadratically constrained convex relaxation of the Optimal Power Flow problem",
-   arXiv:2105.00453, https://arxiv.org/abs/2105.00453. Original paper copyright (c) 2021 the
+   arXiv:2105.00453v1, https://arxiv.org/abs/2105.00453. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -18,23 +18,22 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Expanded Inequalities, Non-Degenerate Joint Witnesses, and Errata Counterexamples
+# Expanded Inequalities, Non-Degenerate Joint Witnesses, and Source Discrepancy Counterexamples
 
 Collects the expanded convexified inequalities of Section 2, non-degenerate concrete AC-OPF
 instances witnessing joint theorem hypotheses, and standard-Lean-axiom counterexamples for the
 three source discrepancies in Amélie Lambert, *A tight compact quadratically constrained convex
-relaxation of the Optimal Power Flow problem* (`arXiv:2105.00453`), inside
+relaxation of the Optimal Power Flow problem* (`arXiv:2105.00453v1`), inside
 `namespace Papers.arxiv_2105_00453`:
 
 1. **Expanded convexified constraints (20)–(27)** (`CompactRelaxationsOfOPF.tex:268-275`):
    `OPFProblem.compactIneq_expanded_eq` verifies exact agreement between
-   `compactIneqOne`/`compactIneqTwo` and Eqs. (20)–(27) (`\label{real_eq_g_c1}`–
-   `\label{ima_eq_d_c2}`).
+   `compactIneqOne`/`compactIneqTwo` and Eqs. (20)–(27) (`CompactRelaxationsOfOPF.tex:268-275`).
 2. **Non-degenerate 2-bus joint witness (`twoBusOPF`)**: a connected 2-bus network (`Ng = Fin 1`,
    `Nd = Fin 1`) with nonzero line conductance/susceptance, shunts, quadratic/linear costs, and
    strict Primal Slater point satisfying `IsOPFFeasible`, `HasSDPPrimalSlater`,
    `corollary1_of_hasSDPPrimalSlater`, and `copf_root_sound_of_hasSDPPrimalSlater`.
-3. **Errata counterexamples** (all under standard Lean axioms only):
+3. **Source discrepancy counterexamples** (all under standard Lean axioms only):
    - `erratum_dual_unbounded_without_nonneg` & `erratum_dual_c_dim_mismatch` (`L470-471`):
      without multiplier nonnegativity, `(D)` is unbounded above on `twoBusOPF` (`5 * t → +∞`),
      exceeding `v(SDP)` and `v(OPF)`; and `|N_g| + 2n ≠ 2|N_g|` on every nonempty network.
@@ -69,8 +68,8 @@ section ExpandedInequalities
 variable {Ng Nd : Type*} [Fintype Ng] [Fintype Nd] [Nonempty (Bus Ng Nd)]
 
 /-- Exact correspondence between the compact inequalities `compactIneqOne`/`compactIneqTwo`
-(`L326-327`) and the eight explicit inequalities (20)–(27) (`\label{real_eq_g_c1}`–
-`\label{ima_eq_d_c2}`, `CompactRelaxationsOfOPF.tex:268-275`). -/
+(`L326-327`) and the eight explicit inequalities (20)–(27) (`CompactRelaxationsOfOPF.tex:268-275`).
+-/
 theorem OPFProblem.compactIneq_expanded_eq (P : OPFProblem Ng Nd)
     [DecidableRel P.graph.Adj] (e f ze zf : Bus Ng Nd → ℝ) (p q : Ng → ℝ) :
     let x : XVar Ng Nd → ℝ := Sum.elim e f
@@ -480,7 +479,7 @@ noncomputable def twoBusErratumDual (t : ℝ) : OPFDualVars (Fin 1) (Fin 1) wher
   thetaUnderlineQ := 0
   rho := 0
 
-/-- **Erratum 1a (`CompactRelaxationsOfOPF.tex:471`)**: without the nonnegativity constraints
+/-- **Discrepancy 1a (`CompactRelaxationsOfOPF.tex:471`)**: without the nonnegativity constraints
 `γ̄, γ̲, θ̄^p, θ̲^p, θ̄^q, θ̲^q ≥ 0` omitted in `(D)`, the LMI `W ⪰ 0` alone
 allows `v_D(d(t)) = 5 t → +∞` on the feasible Primal-Slater instance `twoBusOPF`, strictly
 exceeding both `v(SDP)` and `v(OPF)`. -/
@@ -546,7 +545,7 @@ theorem erratum_dual_unbounded_without_nonneg :
   · exact lt_of_le_of_lt hsdp_le (EReal.coe_lt_coe_iff.mpr (by rw [h50]; norm_num))
   · exact lt_of_le_of_lt hopf_le (EReal.coe_lt_coe_iff.mpr (by rw [h50]; norm_num))
 
-/-- **Erratum 1b (`CompactRelaxationsOfOPF.tex:470`)**: in `(D)`, the vector `c` in
+/-- **Discrepancy 1b (`CompactRelaxationsOfOPF.tex:470`)**: in `(D)`, the vector `c` in
 `c + θ̄ - θ̲ + ∑ φ_r a_r` (`L462-463`) has dimension `2 |N_g|`, whereas `L470` prints
 `c = (\mathbf{c}, \mathbf{0}_{|N_g| + 2n})`, giving length `|N_g| + (|N_g| + 2n) = 2|N_g| + 2n`
 (or `|N_g| + 2n`), neither matching `2|N_g|` on any nonempty network. -/
@@ -618,7 +617,7 @@ noncomputable def oneBusSlaterX : Matrix (XVar (Fin 1) Empty) (XVar (Fin 1) Empt
 noncomputable def oneBusSlaterY : YVar (Fin 1) → ℝ :=
   Sum.elim (fun _ ↦ (-1 : ℝ)) (fun _ ↦ (2 : ℝ))
 
-/-- **Erratum 2 (`CompactRelaxationsOfOPF.tex:427-436`)**: on the valid `(OPF)` and
+/-- **Discrepancy 2 (`CompactRelaxationsOfOPF.tex:427-436`)**: on the valid `(OPF)` and
 Primal-Slater `(SDP)`-feasible instance `oneBusOPF`:
 1. `λ_r > 0` (`A_{inl (inl 0)} ≻ 0`), refuting `λ_r ≤ 0` (`L427`);
 2. `λ_r ∑ X_{i,i} > 0` and `-λ_r ∑ X_{i,i} < 0`, refuting `L427` and `L430`;
@@ -778,7 +777,7 @@ theorem erratum_thm1_trace_slips :
   · rw [htrA2]; norm_num
   · rw [htr]; linarith
 
-/-- **Erratum 3 (`CompactRelaxationsOfOPF.tex:400-403`)**: on the valid `(OPF)`-feasible and
+/-- **Discrepancy 3 (`CompactRelaxationsOfOPF.tex:400-403`)**: on the valid `(OPF)`-feasible and
 `(SDP)`-feasible solution `(e, f, p, q) = (1, 0, 4, 1)` of `twoBusOPF`, all four literal
 expanded SDP equality equations printed at `L400-403` fail (`-5 ≠ -1`, `-2 ≠ 2`, `2 ≠ -4`,
 `1 ≠ -1`), while the true compact equations `⟨A_r, X⟩ + a_rᵀ y = b_r` (`L383`) hold. -/

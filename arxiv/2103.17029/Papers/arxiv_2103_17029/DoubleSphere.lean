@@ -34,8 +34,8 @@ import TauCeti.Analysis.Matrix.EuclideanLin
 # Swarm Double Sphere and Generalized Lohe Matrix Models (`arXiv:2103.17029` §2.1)
 
 Formalization of `main.tex` §2.1 (`ll. 207–253`):
-the swarm double sphere (SDS) model (`\eqref{B-0}`), its rank-2 real generalized Lohe matrix
-(LM) formulation (`\eqref{B-2}`–`\eqref{B-3}`), norm/sphere conservation, global forward
+the swarm double sphere (SDS) model (`Eq. (2.1)`), its rank-2 real generalized Lohe matrix
+(LM) formulation (`Eq. (2.2)`–`Eq. (2.3)`), norm/sphere conservation, global forward
 existence and uniqueness on `[0, ∞)`, and the equivalence via completely separable rank-1 tensors
 (`T i t = u i t ⊗ v i t`, Proposition 2.1).
 
@@ -51,9 +51,9 @@ existence and uniqueness on `[0, ∞)`, and the equivalence via completely separ
 
 ## Source correspondence
 
-- `\eqref{B-0}` (`ll. 209–220`): `sdsRhsU`, `sdsRhsV`, `sds_sphere_invariance`,
+- `Eq. (2.1)` (`ll. 209–220`): `sdsRhsU`, `sdsRhsV`, `sds_sphere_invariance`,
   `sds_existsUnique_globalForward`.
-- `\eqref{B-2}`–`\eqref{B-3}` (`ll. 227–242`): `lmFreeFlow`, `lmRhs`,
+- `Eq. (2.2)`–`Eq. (2.3)` (`ll. 227–242`): `lmFreeFlow`, `lmRhs`,
   `lm_norm_conservation`, `lm_existsUnique_globalForward`.
 - Proposition 2.1 (`ll. 235–252`): `prop2_1_sds_to_lm`, `prop2_1_lm_to_sds`.
 
@@ -62,7 +62,7 @@ existence and uniqueness on `[0, ∞)`, and the equivalence via completely separ
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2103_17029
 
@@ -179,7 +179,7 @@ section SDS
 variable {N : ℕ} {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂]
 
 /-- Right-hand side for `u`-agents in the swarm double sphere (SDS) model. -/
-noncomputable def sdsRhsU [DecidableEq ι₁] (Ω : Fin N → Matrix ι₁ ι₁ ℝ) (κ : ℝ)
+@[expose] noncomputable def sdsRhsU [DecidableEq ι₁] (Ω : Fin N → Matrix ι₁ ι₁ ℝ) (κ : ℝ)
     (u : Fin N → EuclideanSpace ℝ ι₁) (v : Fin N → EuclideanSpace ℝ ι₂) (i : Fin N) :
     EuclideanSpace ℝ ι₁ := Matrix.toEuclideanLin (Ω i) (u i) +
   (κ / (N : ℝ)) • ∑ j : Fin N, ⟪v i, v j⟫_ℝ • (u j - ⟪u i, u j⟫_ℝ • u i)
@@ -196,7 +196,7 @@ theorem sdsRhsU_def [DecidableEq ι₁] (Ω : Fin N → Matrix ι₁ ι₁ ℝ) 
       (κ / (N : ℝ)) • ∑ j : Fin N, ⟪v i, v j⟫_ℝ • (u j - ⟪u i, u j⟫_ℝ • u i) := rfl
 
 /-- Right-hand side for `v`-agents in the swarm double sphere (SDS) model. -/
-noncomputable def sdsRhsV [DecidableEq ι₂] (Λ : Fin N → Matrix ι₂ ι₂ ℝ) (κ : ℝ)
+@[expose] noncomputable def sdsRhsV [DecidableEq ι₂] (Λ : Fin N → Matrix ι₂ ι₂ ℝ) (κ : ℝ)
     (u : Fin N → EuclideanSpace ℝ ι₁) (v : Fin N → EuclideanSpace ℝ ι₂) (i : Fin N) :
     EuclideanSpace ℝ ι₂ := Matrix.toEuclideanLin (Λ i) (v i) +
   (κ / (N : ℝ)) • ∑ j : Fin N, ⟪u i, u j⟫_ℝ • (v j - ⟪v i, v j⟫_ℝ • v i)
@@ -371,7 +371,8 @@ section LoheMatrix
 variable {N : ℕ} {ι₁ ι₂ : Type*}
 
 /-- Rank-1 real outer product `u ⊗ v` as a `Matrix ι₁ ι₂ ℝ`. -/
-def vecOuterProd (u : EuclideanSpace ℝ ι₁) (v : EuclideanSpace ℝ ι₂) : Matrix ι₁ ι₂ ℝ :=
+@[expose] def vecOuterProd (u : EuclideanSpace ℝ ι₁) (v : EuclideanSpace ℝ ι₂) :
+    Matrix ι₁ ι₂ ℝ :=
   Matrix.of fun a b ↦ u a * v b
 
 /-- Defining equality for `vecOuterProd`. -/
@@ -465,7 +466,7 @@ private lemma realFrobToEucCLM_norm {l m : Type*} [Fintype l] [Fintype m] (A : M
     ← real_inner_self_eq_norm_sq, realFrobToEucCLM_inner]
 
 /-- Free-flow linear operator `T ↦ Ω i * T + T * (Λ i)ᵀ` in the LM model. -/
-def lmFreeFlow (Ω : Fin N → Matrix ι₁ ι₁ ℝ) (Λ : Fin N → Matrix ι₂ ι₂ ℝ)
+@[expose] def lmFreeFlow (Ω : Fin N → Matrix ι₁ ι₁ ℝ) (Λ : Fin N → Matrix ι₂ ι₂ ℝ)
     (i : Fin N) (T : Matrix ι₁ ι₂ ℝ) : Matrix ι₁ ι₂ ℝ := Ω i * T + T * (Λ i)ᵀ
 
 /-- Defining equality for `lmFreeFlow`. -/
@@ -477,8 +478,8 @@ theorem lmFreeFlow_def (Ω : Fin N → Matrix ι₁ ι₁ ℝ) (Λ : Fin N → M
     lmFreeFlow Ω Λ i T a b = (Ω i * T + T * (Λ i)ᵀ) a b := rfl
 
 /-- Right-hand side for the generalized Lohe matrix (LM) model over `ℝ`. -/
-noncomputable def lmRhs (Ω : Fin N → Matrix ι₁ ι₁ ℝ) (Λ : Fin N → Matrix ι₂ ι₂ ℝ) (κ : ℝ)
-    (T : Fin N → Matrix ι₁ ι₂ ℝ) (i : Fin N) : Matrix ι₁ ι₂ ℝ :=
+@[expose] noncomputable def lmRhs (Ω : Fin N → Matrix ι₁ ι₁ ℝ) (Λ : Fin N → Matrix ι₂ ι₂ ℝ)
+    (κ : ℝ) (T : Fin N → Matrix ι₁ ι₂ ℝ) (i : Fin N) : Matrix ι₁ ι₂ ℝ :=
   let Tc := (N : ℝ)⁻¹ • ∑ k : Fin N, T k
   lmFreeFlow Ω Λ i (T i) + κ • (Tc * (T i)ᵀ * T i - T i * Tcᵀ * T i) +
     κ • (T i * (T i)ᵀ * Tc - T i * Tcᵀ * T i)

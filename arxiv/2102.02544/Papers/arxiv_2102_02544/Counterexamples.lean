@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Magali Bardet, Rocco Mora, Jean-Pierre
    Tillich, "Decoding Reed-Solomon codes by solving a bilinear system with a Gr\"obner basis
-   approach", arXiv:2102.02544 (v1), https://arxiv.org/abs/2102.02544. Original paper copyright
+   approach", arXiv:2102.02544 (v3), https://arxiv.org/abs/2102.02544. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2102_02544.DecodingRegimes
 # Counterexamples for Compiled-Source Statement Discrepancies
 
 This module provides compiling counterexamples on genuine carriers for the three statement
-discrepancies in `main.tex` (`arXiv:2102.02544v1`) documented in
+discrepancies in `main.tex` (`arXiv:2102.02544v3`) documented in
 `README.md#formalization-notes`:
 
 1. **Stopping criterion of Algorithm 1 (`\label{algo:simpleGrobner}`, lines 323–335) and
@@ -54,7 +54,7 @@ discrepancies in `main.tex` (`arXiv:2102.02544v1`) documented in
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2102.02544v1`):
+- `main.tex` (`arXiv:2102.02544v3`):
   - Algorithm 1 (`\label{algo:simpleGrobner}`) and Proposition 3 (`\label{prop:S_1_elim}`):
     `Papers.«arxiv-2102.02544».naiveRepeatUntilDGB`,
     `Papers.«arxiv-2102.02544».erratum_algo_simpleGrobner`,

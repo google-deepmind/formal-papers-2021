@@ -1,10 +1,12 @@
-# Parabolic Rectifiability, Tangent Planes and Tangent Measures (`arXiv:2103.16401v2`)
+# Parabolic Rectifiability, Tangent Planes and Tangent Measures (`arXiv:2103.16401v4`)
 
-Lean 4 formalization of Pertti Mattila, *"Parabolic rectifiability, tangent planes and tangent measures"* (`arXiv:2103.16401v2`, https://arxiv.org/abs/2103.16401).
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Pertti Mattila, *"Parabolic rectifiability, tangent planes and tangent measures"* (`arXiv:2103.16401v4`, https://arxiv.org/abs/2103.16401).
 
 ## Formalization Notes
 
-This document records five statement discrepancies identified while formalizing Pertti Mattila, *"Parabolic rectifiability, tangent planes and tangent measures"* (`arXiv:2103.16401v2`, https://arxiv.org/abs/2103.16401) in Lean 4. For each item, the formalization provides both:
+This document records five statement discrepancies identified while formalizing Pertti Mattila, *"Parabolic rectifiability, tangent planes and tangent measures"* (`arXiv:2103.16401v4`, https://arxiv.org/abs/2103.16401) in Lean 4. For each item, the formalization provides both:
 
 1. public counterexample and standing-hypothesis non-vacuity theorems proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), and
 2. sharp amended theorems proved under standard Lean axioms that preserve all downstream arguments in the paper (in particular Corollary 3.4, Theorem 1.1, Theorem 4.12, Corollary 4.13, Theorem 6.1, Theorem 6.2, Theorem 7.1, and Examples 8.1–8.5).
@@ -13,7 +15,7 @@ This document records five statement discrepancies identified while formalizing 
 
 ### 1. Remark 3.2(2) (`main.tex:256–258`) and Proposition 4.11 (`main.tex:576–580`) for $3 \le m \le n$
 
-- **Source text (`arXiv:2103.16401v2`, `main.tex:256–258`, `576–580`)**:
+- **Source text (`arXiv:2103.16401v4`, `main.tex:256–258`, `576–580`)**:
   Remark 3.2(2) states that for any horizontal $m$-Lipschitz graph $G = G_g$ over $A \subseteq V \in H(n, m)$, the temporal coordinate $f = P_t \circ g : A \to \mathbb{R}$ satisfies $|f(x) - f(y)| \le L^2 |x - y|^2$ and concludes $\mathcal{L}^1(P_t(G)) = 0$ without restricting $m$; Proposition 4.11 deduces that every $\mathcal{H}^m$-measurable horizontally LG $m$-rectifiable set $E \subseteq \mathbb{P}^n$ with $\mathcal{H}^m(E) < \infty$ admits $N \subseteq \mathbb{R}$ with $\mathcal{L}^1(N) = 0$ and $\mathcal{H}^m(E \setminus P_t^{-1}(N)) = 0$.
 - **Mechanism**:
   A $(1, 2)$-Hölder (quadratic-oscillation) map $f : A \subseteq \mathbb{R}^m \to \mathbb{R}$ sends sets of finite $\mathcal{H}^m$-measure to $\mathcal{L}^1$-null sets when $m \le 2$, because covering a bounded subset of $\mathbb{R}^m$ at scale $r$ requires $O(r^{-m})$ balls whose images have length $O(r^2)$ (giving total length $O(r^{2 - m})$). For $m \ge 3$ (Whitney's $C^1$-Sard phenomenon; `m < 2` is not required for quadratic oscillation on $m = 2$ compact sets via Vitali covering + Lebesgue differentiation at zero-derivative points, whereas $m = 3 > 2$ crosses the Sard threshold $k = m - 1$), taking a fat binary Cantor set $C \subseteq [0, 1]$ with $\mathcal{L}^1(C) \ge 1/2$ and gap scale $\ge c (10/21)^k$ at generation $k$, the octal-digit aggregation map $f : C^3 \times [0, 1]^{m - 3} \to [0, 1]$ satisfies $|f(u) - f(v)| = o(\|u - v\|^2)$ uniformly as $\|u - v\| \to 0$ (hence defines a compact horizontal $m\text{-}C^1$ and $(m, 50)$-Lipschitz graph $G \subseteq \mathbb{P}^n$ with $0 < \mathcal{H}^m(G) < \infty$), while $P_t(G) = [0, 1]$ and $f_*(\mathcal{L}^m \mathbin{\llcorner} A) \ll \mathcal{L}^1$, so $\mathcal{H}^m(G \setminus P_t^{-1}(N)) > 0$ for every $\mathcal{L}^1$-null set $N$.
@@ -34,7 +36,7 @@ This document records five statement discrepancies identified while formalizing 
 
 ### 2. Lemma 3.3 (`main.tex:263–271`) and Theorem 6.1 (`main.tex:756–758`)
 
-- **Source text (`arXiv:2103.16401v2`, `main.tex:263–271`, `756–758`)**:
+- **Source text (`arXiv:2103.16401v4`, `main.tex:263–271`, `756–758`)**:
   Lemma 3.3 states that if $G \subseteq \mathbb{P}^n$ is a vertical $m$-Lipschitz graph, then $\dim_{\mathrm{H}, E}(G) \le m - 1 / 2$ (and $\mathcal{H}^{n + 1}_E(G) = 0$ when $m = n + 1$); Theorem 6.1 repeats $\dim_{\mathrm{H}, E}(E) \le m - 1 / 2$ for vertically parabolic $m$-rectifiable sets.
 - **Mechanism**:
   In the proof of Lemma 3.3 (`main.tex:268–270`), a parabolic $r$-ball on a vertical $m$-plane $V \in V(n, m)$ is a rectangle of $m - 2$ spatial sides $2 r$ and temporal height $2 r^2$. Covering its image in $\mathbb{R}^{n + 1}$ by Euclidean $r^2$-balls uses $O((r / r^2)^n) = O(r^{-n})$ balls after accounting for $1/2$-Hölder displacement in the $(n + 2 - m)$ transverse spatial directions of $V^\perp \subseteq H$. Since the Euclidean covering radius is $\rho = C r^2$, $(C r^{-n}) (r^2)^s = C r^{2 s - n}$ matches the $r^m$-packing bound at $2 s - n = m$, i.e. $s = (m + n) / 2$, which equals $m - 1 / 2$ in the codimension-$1$ case $m = n + 1$ and satisfies $(m + n) / 2 > m - 1 / 2$ whenever $2 \le m \le n$. Concretely, in $\mathbb{P}^2$ ($n = 2, m = 2$), over $V = T = \{0\} \times \mathbb{R}$, intertwining two $(9/20)^k$-Cantor spatial coordinates over a fat $(10/21)^m$-Cantor temporal domain yields a compact vertical $2\text{-}C^1$ and $(2, 15)$-Lipschitz graph $G$ with $0 < \mathcal{H}^2(G) < \infty$ whose spatial projection admits a $4/5$-Hölder surjection onto $[0, 1]^2$; hence $2 = \dim_{\mathrm{H}}([0, 1]^2) \le (5 / 4) \dim_{\mathrm{H}, E}(G)$, giving $\dim_{\mathrm{H}, E}(G) \ge 8 / 5 > 3 / 2 = 2 - 1 / 2$.
@@ -53,7 +55,7 @@ This document records five statement discrepancies identified while formalizing 
 
 ### 3. Section 4 Unpunctured AD-$m$-Regular Approximate Tangent Cone Display (`main.tex:408`)
 
-- **Source text (`arXiv:2103.16401v2`, `main.tex:283`, `407–408`)**:
+- **Source text (`arXiv:2103.16401v4`, `main.tex:283`, `407–408`)**:
   Line 283 defines $X(p, V, s) = \{q \in \mathbb{P}^n : \|P_{V^\perp}(q - p)\| < s \|q - p\|\}$ with strict inequality $<$, so the vertex $p$ never belongs to $X(p, V, s)$ (consistent with the punctured difference $(G \setminus \{p\}) \setminus X(p, V, s) = \emptyset$ in Lemma 3.5(1), line 296, and line 343). On line 408, however, the geometric AD-$m$-regular characterization writes $E \cap B(a, r) \setminus X(a, V, s) = \emptyset$ without puncturing $a$, which fails whenever $a \in E$.
 - **Lean counterexamples & non-vacuity (`Counterexamples.lean`)**:
   - `Papers.arxiv_2103_16401.ParabolicSpace.isADRegular_and_approxTangent_sdiff_cone_nonempty`
@@ -66,7 +68,7 @@ This document records five statement discrepancies identified while formalizing 
 
 ### 4. Theorem 4.5 (`main.tex:466–472`), Implication `(2) ⇒ (1)`
 
-- **Source text (`arXiv:2103.16401v2`, `main.tex:466–472`)**:
+- **Source text (`arXiv:2103.16401v4`, `main.tex:466–472`)**:
   Theorem 4.5 states for an arbitrary Radon measure $\mu$ on $\mathbb{P}^n$ and integer $m$ that `(1)` $\mu$-a.e. $a$ admits an $m$-flat measure $\nu$ with $\mathrm{Tan}(\mu, a) = \{c \nu : 0 < c < \infty\}$ is equivalent to `(2)` $\mu$ has a unique tangent measure (up to positive scalar) at $\mu$-a.e. $a$.
 - **Mechanism**:
   Condition `(2)` does not mention the dimension $m$. Even for the smooth non-atomic compactly supported finite Radon measure $\mu = \mathcal{L}^{n+1} \mathbin{\llcorner} \overline{B}(0, 1)$ on $\mathbb{P}^n$ (where every $\nu \in \mathrm{Tan}(\mu, a)$ at interior points is non-atomic with $\nu(\{0\}) = 0$), $\mathrm{Tan}(\mu, a) = \{c \cdot \mathcal{L}^{n+1} : c > 0\}$ at $\mu$-a.e. $a$; since $\mathcal{L}^{n+1}$ scales homogeneously of degree $n + 2$, it is not an $m$-flat measure for any $1 \le m \le n + 1$. Likewise, for the atomic measure $\mu = \delta_0$, $\mathrm{Tan}(\delta_0, 0) = \{c \delta_0 : c > 0\}$ contains no $m$-flat measure. (Theorem 4.5 cites `[Mat05]`, Theorem 3.2 without an inline proof; passing from a closed homogeneous subgroup $G \le \mathbb{P}^n$ to a plane of dimension $m$ requires $m$-dimensional upper/lower density bounds pinning the homogeneous dimension of $G$ to $m$, as holds automatically for $\mu = \mathcal{H}^m \mathbin{\llcorner} E$ in Theorem 1.1 and Theorem 4.12.)
@@ -83,7 +85,7 @@ This document records five statement discrepancies identified while formalizing 
 
 ### 5. Definition 5.1 (`main.tex:606–612`) and Lemma 5.4 (`main.tex:717–719`)
 
-- **Source text (`arXiv:2103.16401v2`, `main.tex:606–612`, `717–719`)**:
+- **Source text (`arXiv:2103.16401v4`, `main.tex:606–612`, `717–719`)**:
   Definition 5.1 defines parabolic differentiability of $g : A \subseteq V \to V^\perp$ using "a linear mapping $\Lambda_p : V \cap H \to V^\perp$" (without restricting the image of $\Lambda_p$ to the spatial subspace $V^\perp \cap H$, i.e. homogeneous group homomorphisms), and Lemma 5.4 asserts that if $g : A \to V^\perp$ is parabolically differentiable everywhere on $A$, then $G_g$ is LG $m$-rectifiable.
 - **Mechanism**:
   When $V \in H(n, m)$ is horizontal, $T \subseteq V^\perp$. If an ordinary linear map $\Lambda : V \cap H \to V^\perp$ is allowed a nonzero $T$-component, $\Lambda$ has parabolic homogeneity degree $1/2$ rather than $1$: in $\mathbb{P}^1$ ($n = 1, m = 1$) with $V = H = \mathbb{R} \times \{0\}$ and $A = [0, 1] \times \{0\}$, the map $g(x, 0) = (0, x) \in T = V^\perp$ satisfies $g(q) - g(p) - \Lambda(q - p) = 0$ identically for $\Lambda(u, 0) = (0, u)$, yet $G_g = \{(x, x) : x \in [0, 1]\}$ has $\mathcal{H}^1(G_g) = \infty$ and $\mathcal{L}^1(P_t(G_g)) = 1$, so $G_g$ is not LG $1$-rectifiable (the proof of Lemma 5.4 at lines 729, 733–737 implicitly assumes $\|\Lambda_p(v)\| \le M \|v\|$ with respect to the parabolic norm, which holds if and only if $\mathrm{im}(\Lambda_p) \subseteq V^\perp \cap H$).
@@ -100,7 +102,7 @@ This document records five statement discrepancies identified while formalizing 
 - **Title**: *Parabolic rectifiability, tangent planes and tangent measures*
 - **Author(s)**: Pertti Mattila
 - **Copyright**: Copyright © 2021 Pertti Mattila (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.16401 (`arXiv:2103.16401v2`, `arXiv:2103.16401`); arXiv math.CA (2021)
+- **Source**: https://arxiv.org/abs/2103.16401 (`arXiv:2103.16401v4`, `arXiv:2103.16401`); arXiv math.CA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -109,7 +111,7 @@ This document records five statement discrepancies identified while formalizing 
 
 All declarations live in `namespace Papers.arxiv_2103_16401` (primarily within `ParabolicSpace`) and are proved under standard Lean axioms:
 
-- **Sections 1–6 & 8 (`main.tex` lines 136–835, 893–1170)**: Every numbered and unnumbered definition, remark, lemma, proposition, theorem, corollary, and example in the compiled source of `arXiv:2103.16401v2` is formalized on genuine parabolic metric spaces $\mathbb{P}^n = \mathbb{R}^n \times \mathbb{R}$ (`d((x, t), (y, u)) = (\|x - y\|^2 + |t - u|)^{1/2}`), homogeneous subspaces $P(n, m) = H(n, m) \cup V(n, m)$, parabolic and Euclidean Hausdorff measures ($\mathcal{H}^s$, $\mathcal{H}^s_E$), vague Radon measure limits (`C_c(ParabolicSpace n, ℝ)`), parabolic $C^1$ / Lipschitz graphs, and Ambrosio–Kirchheim metric rectifiability.
+- **Sections 1–6 & 8 (`main.tex` lines 136–835, 893–1170)**: Every numbered and unnumbered definition, remark, lemma, proposition, theorem, corollary, and example in the compiled source of `arXiv:2103.16401v4` is formalized on genuine parabolic metric spaces $\mathbb{P}^n = \mathbb{R}^n \times \mathbb{R}$ (`d((x, t), (y, u)) = (\|x - y\|^2 + |t - u|)^{1/2}`), homogeneous subspaces $P(n, m) = H(n, m) \cup V(n, m)$, parabolic and Euclidean Hausdorff measures ($\mathcal{H}^s$, $\mathcal{H}^s_E$), vague Radon measure limits (`C_c(ParabolicSpace n, ℝ)`), parabolic $C^1$ / Lipschitz graphs, and Ambrosio–Kirchheim metric rectifiability.
 - **Section 7 (`main.tex` lines 836–891)**: Subsection 7.2 (Theorem 7.1 and Theorem 7.2) is formalized directly in $\mathbb{P}^n$ under standard Lean axioms (`MetricRectifiability.lean`). Subsections 7.1 (*Uniform rectifiability*, lines 838–849) and 7.3 (*Heisenberg groups*, lines 880–891) are narrative comparisons to external literature containing no new definitions or theorem statements.
 - **Statement discrepancies (`## Formalization Notes`)**: Five statement discrepancies identified during formalization (Remark 3.2(2) and Proposition 4.11 for $3 \le m \le n$; Lemma 3.3 and Theorem 6.1 on Euclidean Hausdorff dimension of vertical graphs; the unpunctured AD-$m$-regular cone display at line 408; Theorem 4.5 `(2) ⇒ (1)` without dimension-pinning density hypotheses; and Definition 5.1 / Lemma 5.4 under unrestricted linear differentials) are accompanied by formal counterexamples, standing-hypothesis non-vacuity witnesses, and sharp amended theorems proved under standard Lean axioms. See `## Formalization Notes`.
 

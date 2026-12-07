@@ -21,7 +21,7 @@ import TauCeti.GroupTheory.Perm.SwapFactors
 # Admissible Connecting Arcs of Smoothed PD-Codes
 
 This module formalizes admissible connecting arcs of smoothed virtual and classical link diagrams
-represented on `TauCeti.PDCode`, following Okamura–Sakai (`arXiv:2101.05999v1`), Definition
+represented on `TauCeti.PDCode`, following Okamura–Sakai (`arXiv:2101.05999v2`), Definition
 `\ref{DefAdmissible}`, Figure `\ref{image_admissible}`, and Section 4.2, under standard Lean
 axioms.
 

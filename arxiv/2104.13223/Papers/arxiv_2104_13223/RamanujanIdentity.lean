@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sarth Chavan,
-   "An elementary proof of Ramanujan's identity for odd zeta values", arXiv:2104.13223v1
+   "An elementary proof of Ramanujan's identity for odd zeta values", arXiv:2104.13223v4
    (2021-04-26), https://arxiv.org/abs/2104.13223. Original paper copyright (c) 2021 Sarth Chavan,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -20,7 +20,7 @@ import Papers.arxiv_2104_13223.RamanujanDerivation
 This module formalizes Ramanujan's formula for odd Riemann zeta values $\zeta(2m + 1)$
 (``, Eq. ``, lines 197–202) and the Berndt–Straub hyperbolic cotangent
 reformulation and specialization to Lerch's identity (lines 220–228) from Sarth Chavan, *An
-elementary proof of Ramanujan's identity for odd zeta values* (`arXiv:2104.13223v1`, `2021-04-26`,
+elementary proof of Ramanujan's identity for odd zeta values* (`arXiv:2104.13223v4`, `2021-04-26`,
 `main.tex`).
 
 Specifically, it establishes:

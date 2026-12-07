@@ -10,9 +10,10 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2105_11642.EuclideanConvolution
+public import Papers.arxiv_2105_11642.EuclideanMajorant
 
 import PaperLib.Analysis.Distribution.TemperedSupport
+import Papers.arxiv_2105_11642.EuclideanConvolution
 import TauCeti.Analysis.Fourier.Continuous
 import TauCeti.Analysis.Fourier.Convolution
 
@@ -22,33 +23,33 @@ import TauCeti.Analysis.Fourier.Convolution
 This module proves the main Euclidean results in Appendix A of
 John J. F. Fournier, *Fourier majorants that match norms* (`arXiv:2105.11642`):
 
-1. **Theorem A.2 (`\label{real-th}`, `theorem_euclidean_majorant`)**: for $p = 2j/(2j-1)$ with
+1. **Theorem A.1 (`main.tex:1617`, `theorem_euclidean_majorant`)**: for $p = 2j/(2j-1)$ with
    an integer $j > 1$ and any $f \in L^p(E)$, $f$ has a minimal-norm Fourier majorant of the
    form $F = G^j (\overline{G})^{j-1}$ with $G \in L^{2j}(E)$, $\widehat{G} \ge 0$ as a tempered
    distribution, $\mathrm{supp} \widehat{G} \subseteq \mathrm{supp} \widehat{f}$,
    $\|G\|_{2j} \le \|f\|_p^{1/(2j-1)}$, $\|F\|_p \le \|f\|_p$, and
    $\mathrm{supp} \widehat{F} \subseteq \overline{j S + (j-1)(-S)}$ where
    $S = \mathrm{supp} \widehat{f}$.
-2. **Remark A.3 (`\label{rm:MissingContinuity}`, `exists_same_norm_euclidean_majorant`)**:
+2. **Remark A.3 (`main.tex:2118`, `exists_same_norm_euclidean_majorant`)**:
    rescaling the minimal majorant yields a Fourier majorant $F_1 = G_1^j (\overline{G_1})^{j-1}$
    with $\|F_1\|_p = \|f\|_p$.
 
 ## Main declarations
 
-* `Papers.arxiv_2105_11642.theorem_euclidean_majorant`: Appendix A Theorem A.2.
-* `Papers.arxiv_2105_11642.exists_same_norm_euclidean_majorant`: Appendix A Remark A.3.
+* `Papers.arxiv_2105_11642.theorem_euclidean_majorant`: Appendix A Theorem A.1 (`main.tex:1617`).
+* `Papers.arxiv_2105_11642.exists_same_norm_euclidean_majorant`: Appendix A Remark A.3
+  (`main.tex:2118`).
 
 ## Source correspondence
 
-* `main.tex`: Theorem A.2,
-  Remark A.3.
+* `main.tex:1617, 2118`: Theorem A.1 and Remark A.3.
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -66,7 +67,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 /-- For `u ∈ EuclideanDualSet (specialExponent j) c` (`j ≥ 2`), the Fourier transform of
 `lpIntegerMajorantPowerLp hj v` (`v =ᵐ u`) is a nonnegative bounded compactly supported
 function `D` supported inside `iterateSumSet j (dsupport (𝓕 f))`
-(Appendix A, proof of Theorem A.2 `\label{real-th}`). -/
+(Appendix A, proof of Theorem A.1, `main.tex:1617`). -/
 private lemma fourierTransformLp_lpIntegerMajorantPowerLp_of_mem_euclideanDualSet
     {j : ℕ} (hj : 2 ≤ j)
     [Fact (1 ≤ specialExponent j)]
@@ -235,7 +236,7 @@ private lemma fourierTransformLp_lpIntegerMajorantPowerLp_of_mem_euclideanDualSe
         (Eventually.of_forall fun y ↦ realConvPow_congr_ae hj hd'_ae.symm y)
         ?_ x
       rcases eq_or_ne (j - 1) 1 with h1 | hne1
-      · rw [h1]; exact hd_neg_ae
+      · rw [h1, realConvPow_one, realConvPow_one]; exact hd_neg_ae
       · exact Eventually.of_forall fun y ↦ realConvPow_congr_ae (by omega) hd_neg_ae y
     let dc : E → ℂ := fun ξ : E ↦ (d ξ : ℂ)
     let dtc : E → ℂ := fun ξ : E ↦ (d_orig_tilde ξ : ℂ)
@@ -700,7 +701,7 @@ section MainTheorems
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Appendix A, Theorem A.2**:
+/-- **Appendix A, Theorem A.1**:
 for `p = 2j / (2j - 1)` with an integer `j ≥ 2` and any `f ∈ L^p(E)`, `f` admits a
 minimal-norm Fourier majorant `F = G^j (\overline{G})^{j-1}` with `G ∈ L^{2j}(E)`,
 `𝓕 G ≥ 0` as a tempered distribution, `dsupport (𝓕 G) ⊆ dsupport (𝓕 f)`,
@@ -863,7 +864,7 @@ theorem theorem_euclidean_majorant {j : ℕ} (hj : 2 ≤ j)
       exact Real.rpow_le_rpow (norm_nonneg F₀) hF₀_le_f (by positivity)
 
 /-- **Appendix A, Remark A.3**:
-suitably rescaling the minimal majorant `G` from Theorem A.2 yields a Fourier majorant
+suitably rescaling the minimal majorant `G` from Theorem A.1 yields a Fourier majorant
 `F₁ = G₁^j (\overline{G₁})^{j-1}` with `‖F₁‖_p = ‖f‖_p`. -/
 theorem exists_same_norm_euclidean_majorant {j : ℕ} (hj : 2 ≤ j)
     [Fact (1 ≤ specialExponent j)] [Fact (1 ≤ dualEvenExponent j)]

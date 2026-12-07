@@ -22,7 +22,7 @@ import TauCeti.Analysis.Normed.Module.DualitySet
 # Characterization of Hermitian Operators on Vector-Valued Lipschitz Spaces
 
 This module formalizes Section 2 of Shiho Oi, *"Isometries and hermitian operators on spaces of
-vector-valued Lipschitz maps"* (`arXiv:2106.11546v1`), proving under standard Lean axioms that a
+vector-valued Lipschitz maps"* (`arXiv:2106.11546v2`), proving under standard Lean axioms that a
 continuous `ℂ`-linear operator `T : LipschitzSum X E →L[ℂ] LipschitzSum X E` on the Lipschitz
 space over a compact metric space `X` taking values in a complex Banach space `E` is Hermitian if
 and only if it is a generalized composition operator `T F x = φ (F x)` for a Hermitian operator
@@ -52,7 +52,7 @@ and only if it is a generalized composition operator `T F x = φ (F x)` for a He
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2106.11546v1`), Section 2:
+* `main.tex` (`arXiv:2106.11546v2`), Section 2:
   - Lemma `` (L381–393): `lemma_empty`.
   - Choice function `Ψ` and pairing `` (L394–403): `peakChoice`,
     `psiSemiInnerProduct`, `isSemiInnerProduct_psiSemiInnerProduct`.

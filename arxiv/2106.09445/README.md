@@ -1,5 +1,7 @@
 # Formalization of arXiv:2106.09445v1 (`Papers.arxiv_2106_09445`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a Lean 4 formalization, proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), of the mathematical theory, structure-preserving neural-closure results, realizability bounds, and finite-volume scheme properties from `arXiv:2106.09445v1` (compiled LaTeX source `main.tex` strictly up to `\end{document}`, excluding commented draft blocks).
 
 ## Formalization Notes

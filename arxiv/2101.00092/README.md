@@ -1,14 +1,15 @@
 # Fuzzy Rate Analysis of Operators and its Applications in Linear Spaces (`arXiv:2101.00092v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a Lean 4 formalization of Yijin Zhang, Honggang Li, Maoming Jin, and
 Zongbing Lin, *"Fuzzy Rate Analysis of Operators and its Applications in Linear Spaces"*
-(`arXiv:2101.00092v1`). **Upfront notice on refuted key results:** several headline claims of the
-preprint — specifically **Theorem 3.2**, **Theorem 3.4(1)**, **Lemma 4.1**, and **Theorem 4.3**
-— do not hold as stated under all standing and local hypotheses of the paper and are
-formally refuted under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), while
-all well-posed definitions, Section 2 computations, and valid Section 3–4 statements (including
-minor statement repairs for Theorem 3.4(5) and Theorem 3.4(7)) are formally proved under standard
-Lean axioms.
+(`arXiv:2101.00092v1`). Several headline claims of the preprint — specifically **Theorem 3.2**,
+**Theorem 3.4(1)**, **Lemma 4.1**, and **Theorem 4.3** — do not hold as stated under all
+standing and local hypotheses of the paper and are formally refuted under standard Lean axioms
+(`propext`, `Classical.choice`, `Quot.sound`), while all well-posed definitions, Section 2
+computations, and valid Section 3–4 statements (including minor statement repairs for
+Theorem 3.4(5) and Theorem 3.4(7)) are formally proved under standard Lean axioms.
 
 ## Formalization Notes
 
@@ -115,6 +116,12 @@ Applications in Linear Spaces"*).
      (`Papers.arxiv_2101_00092.not_theorem_4_3_linear_orbit_without_eq`, witnessed by
      `x ↦ 2x`).
 
+8. **Downstream results not formalized (depend on Lemma 4.1)**
+   - The unnumbered remark at `main.tex:521` claiming `B^{k-1}(y)` is a quasi-fixed point via
+     Lemma 4.1's proof is omitted, and the unconditioned fixed-point existence of Theorem 4.3
+     relying on Lemma 4.1 is formally refuted rather than wrapped in a false-lemma hypothesis
+     (`Papers.arxiv_2101_00092.not_theorem_4_3_without_eq`).
+
 ## Source & Attribution
 
 - **Title**: *Fuzzy Rate Analysis of Operators and its Applications in Linear Spaces*
@@ -124,44 +131,6 @@ Applications in Linear Spaces"*).
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-The following compiled claims in `main.tex` (`arXiv:2101.00092v1`)
-are formally refuted by standard-Lean-axioms counterexample and negation theorems inside
-`namespace Papers.arxiv_2101_00092` (see `## Formalization Notes` for full details):
-
-- **Theorem 3.2** (`main.tex:236-242`, `arXiv:2101.00092v1`): Claims that for every nonempty
-  family `\mathcal{F}(\mathcal{X}) \subseteq \mathcal{P}(\mathcal{X})` with finite fuzzy rates,
-  there exist `F, G ∈ \mathcal{F}(\mathcal{X})` achieving `‖B‖_y F(y) = G(B(y))` for all `y`.
-  Disproved by `Papers.arxiv_2101_00092.not_theorem_3_2`,
-  `Papers.arxiv_2101_00092.not_theorem_3_2_pointwise`, and
-  `Papers.arxiv_2101_00092.theorem_3_2_counterexample` (joint hypothesis non-vacuity proved in
-  `Papers.arxiv_2101_00092.theorem_3_2_hypotheses_nonvacuous`); see `## Formalization Notes`.
-- **Theorem 3.4(1)** (`main.tex:315`, `arXiv:2101.00092v1`): Claims `‖B‖_y > 0` for every operator
-  `B` and nonempty `\mathcal{F}(\mathcal{X})`. Disproved by
-  `Papers.arxiv_2101_00092.not_theorem_3_4_part1` and
-  `Papers.arxiv_2101_00092.theorem_3_4_part1_counterexample` (sufficient condition `∃ F ∈ FSet, 0 < F (B y)` proved in `Papers.arxiv_2101_00092.fuzzyRateReal_pos_of_exists_pos`); see `## Formalization Notes`.
-- **Lemma 4.1** (`main.tex:450-465`, `arXiv:2101.00092v1`): Claims that `‖B‖_y < +\infty` and
-  `‖B^n‖_y ≥ δ` (`δ ∈ (0, 1]`, `n ≥ N`) yield `F₀ ∈ \mathcal{F}(\mathcal{X})` with
-  `F₀(B^n(y)) = F₀(B^{n-1}(y))` for `n ≥ N`. Disproved by `Papers.arxiv_2101_00092.not_lemma_4_1`,
-  `Papers.arxiv_2101_00092.not_lemma_4_1_exists`, and
-  `Papers.arxiv_2101_00092.lemma_4_1_counterexample` (joint hypothesis non-vacuity proved in
-  `Papers.arxiv_2101_00092.lemma_4_1_hypotheses_nonvacuous`); see `## Formalization Notes`.
-- **Theorem 4.3** (`main.tex:528-539`, `arXiv:2101.00092v1`): The second conclusion (`y` is a fixed
-  point of `B^n` for `n ≥ N`) is disproved even assuming Eq. (4.3) and injective `F₀` by
-  `Papers.arxiv_2101_00092.not_theorem_4_3_second_conclusion` (joint hypothesis non-vacuity
-  proved in `Papers.arxiv_2101_00092.theorem_4_3_hypotheses_nonvacuous`), and the proof-intended
-  fixed-point existence without pre-assuming Eq. (4.3) (relying on Lemma 4.1 via Eq. (4.2)) is
-  disproved by `Papers.arxiv_2101_00092.not_theorem_4_3_without_eq` and
-  `Papers.arxiv_2101_00092.not_theorem_4_3_linear_orbit_without_eq`. The sound first conclusion
-  under explicit Eq. (4.3) and `1 ≤ n` is proved in
-  `Papers.arxiv_2101_00092.theorem_4_3_first_conclusion`; see `## Formalization Notes`.
-
-Downstream results not formalized (depend on refuted Lemma 4.1): the unnumbered remark at
-`main.tex:521` claiming `B^{k-1}(y)` is a quasi-fixed point via Lemma 4.1's proof is omitted,
-and the unconditioned fixed-point existence of Theorem 4.3 relying on Lemma 4.1 is formally
-refuted rather than wrapped in a false-lemma hypothesis (`Papers.arxiv_2101_00092.not_theorem_4_3_without_eq`).
 
 ## Module Overview
 

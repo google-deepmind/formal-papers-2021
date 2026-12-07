@@ -1,5 +1,7 @@
 # `arxiv-2110.00729`: Nonexistence of Global Positive Solutions for $p$-Laplacian Equations with Non-Linear Memory
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the Cauchy problem in $\mathbb{R}^d$ ($d \ge 1$) for the $p$-Laplacian
 evolution equation with nonlinear Riemann–Liouville memory source
 $$u_t - \operatorname{div}(|\nabla u|^{p-2} \nabla u) = \int_0^t (t - s)^{-\gamma} u(s, x)^q \, \mathrm{d}s, \qquad u \ge 0, \qquad u(0, x) = u_0(x),$$

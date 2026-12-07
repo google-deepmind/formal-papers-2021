@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2106.00336"
     source_category: "arxiv"
     arxiv: "2106.00336"
+    arxiv_version: "v1"
     doi: "10.1016/j.geomphys.2021.104287"
 
 related_formalizations:

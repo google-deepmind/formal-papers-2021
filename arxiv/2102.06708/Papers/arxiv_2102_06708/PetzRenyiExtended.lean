@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: K. R. Parthasarathy,
 "A pedagogical note on the computation of relative entropy of two n-mode gaussian states",
-arXiv:2102.06708 (v1), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
+arXiv:2102.06708 (v2), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -20,7 +20,7 @@ import TauCeti.Analysis.Matrix.PosSemidef.Determinant
 
 This module extends the Section 6 Petz–Rényi decomposition and $\alpha \to 1^-$ convergence theory
 of K. R. Parthasarathy, *"A pedagogical note on the computation of relative entropy of two $n$-mode
-gaussian states"*, `arXiv:2102.06708v1`, to the full line 548 regime $0 < s_k < \infty$ and
+gaussian states"*, `arXiv:2102.06708v2`, to the full line 548 regime $0 < s_k < \infty$ and
 $0 < t_k \le \infty$ (`EReal`), allowing vacuum modes $t_k = \infty$ in the reference state
 $\sigma$.
 
@@ -36,7 +36,7 @@ $\sigma$.
   `Papers.«arxiv-2102.06708».extendedGaussianPetzRenyi_eq_inv_sub_one_mul_log_overlap`,
   `Papers.«arxiv-2102.06708».extendedPetzRenyiTermIII_nonneg`:
   extended four-term decomposition and nonnegativity of $\mathcal{R}_\alpha^{III}$
-  (Eq. 6.12–6.16 `\label{prE}`–`\label{prE4}`).
+  (Eq. 6.12–6.16).
 * `Papers.«arxiv-2102.06708».extendedTopMask`,
   `Papers.«arxiv-2102.06708».extendedPetzRenyiB_mul_cov_mul_extendedPetzRenyiB`,
   `Papers.«arxiv-2102.06708».extendedPetzRenyiTermII_add_extendedPetzRenyiTermIV`:
@@ -57,7 +57,7 @@ $\sigma$.
 
 ## Source correspondence
 
-* Section 6, lines 548–708 of `arXiv:2102.06708v1` (`main.tex`).
+* Section 6, lines 548–708 of `arXiv:2102.06708v2` (`main.tex`).
 
 ## Formalization notes
 
@@ -195,7 +195,7 @@ theorem extendedGaussianOverlapTrace_pos {α : ℝ} (hα : 0 < α) (hα1 : α < 
     (div_pos (Real.exp_pos _)
       (Real.sqrt_pos.mpr (det_extendedPetzRenyiCovSum_pos hα hα1 hs ht L_ρ)))
 
-/-- **Extended Equations (6.12)–(6.16) (`\label{prE}`–`\label{prE4}`)**: for $0 < \alpha < 1$,
+/-- **Extended Equations (6.12)–(6.16)**: for $0 < \alpha < 1$,
 $0 < s_k < \infty$, and $0 < t_k \le \infty$, taking $-\frac{1}{1-\alpha}\log$ of
 `extendedGaussianOverlapTrace` yields the extended four-term decomposition. -/
 theorem extendedGaussianPetzRenyi_eq_neg_inv_one_sub_mul_log_overlap {α : ℝ}

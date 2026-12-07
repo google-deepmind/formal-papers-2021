@@ -33,7 +33,7 @@ import TauCeti.MeasureTheory.Constructions.HaarToSphere
 This module formalizes the fractional heat (Lévy) kernel $K_{\alpha,n}(x, \tau)$, the skewness
 parameter admissibility conditions, and the $L^p$ / distributional regularity analysis from
 Section 1.1, Section 1.2 (Remark 1), and Section 2.2 (Remark 4) of Nelson Faustino, *On
-Fundamental Solutions of Higher-Order Space-Fractional Dirac equations* (`arXiv:2104.01500v1`):
+Fundamental Solutions of Higher-Order Space-Fractional Dirac equations* (`arXiv:2104.01500v2`):
 
 * `IsAdmissibleOrderSkewness`: the order-skewness parameter domain $2m \le \alpha < 2m + 2$ and
   $|\theta| \le \min\{\alpha - 2m, 2m + 2 - \alpha\}$, together with the bounds $|\theta| \le 1$,

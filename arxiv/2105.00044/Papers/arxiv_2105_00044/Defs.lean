@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hortensia Galeana-Sánchez, Miguel
-   Tecpa-Galván, "On $(k,l,H)$-kernels by walks and the H-class digraph", arXiv:2105.00044 (v1),
+   Tecpa-Galván, "On $(k,l,H)$-kernels by walks and the H-class digraph", arXiv:2105.00044 (v2),
    https://arxiv.org/abs/2105.00044. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import PaperLib.Combinatorics.Digraph.Unilateral
 
 This module formalizes the foundational definitions and Section 2 preliminaries of
 Hortensia Galeana-Sánchez and Miguel Tecpa-Galván, *On $(k,l,H)$-kernels by walks and the
-$H$-class digraph* (`arXiv:2105.00044v1`):
+$H$-class digraph* (`arXiv:2105.00044v2`):
 
 1. **$H$-colored digraphs, obstruction-free vertices, and $H$-subdigraphs**:
    `IsObstructionFree`, `IsHDigraph`, and restriction of an arc-coloring to induced and
@@ -52,7 +52,7 @@ $H$-class digraph* (`arXiv:2105.00044v1`):
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2105.00044v1`, Section 2):
+- `main.tex` (`arXiv:2105.00044v2`, Section 2):
   - `\label{c0.l1}` (Lemma 2.1): `isPathKernel_exists_inDegree_ne_zero`
   - `\label{c0.t1}` (Theorem 2.2): `isSymmetric_exists_kKernel`
   - `\label{symetricklkernel}` (Lemma 2.3): `isSymmetric_exists_klKernel`

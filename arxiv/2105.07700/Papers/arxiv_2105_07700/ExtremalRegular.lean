@@ -39,14 +39,12 @@ and the invariance remark for an arbitrary Euclidean ball $B(x^{(0)}; R)$.
 
 ## Source correspondence
 
-* Section 4 (`\label{nev_s4}`): conjectures `(H1)` and `(H2)`, Theorem 4
-  (`\label{theor_for_m_eq_1}`), $\theta_n(B_n)$, Theorem 5
-  (`\label{theor_theta_eq_norm_of_P_regular}`), Corollary 3 (`\label{corol_3}`), and the closing
-  remark on replacing $B_n$ by an arbitrary Euclidean ball $B$.
+* Section 4: conjectures `(H1)` and `(H2)`, Theorem 4, $\theta_n(B_n)$, Theorem 5,
+  Corollary 3, and the closing remark on replacing $B_n$ by an arbitrary Euclidean ball $B$.
 
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -206,6 +204,11 @@ def ConjectureH1 (n m : ℕ) : Prop :=
 def ConjectureH2 (n : ℕ) : Prop :=
   ∀ m : ℕ, 1 ≤ m → 2 * m ≤ n → ConjectureH1 n m
 
+/-- Definitional unfolding of `ConjectureH2`. -/
+theorem ConjectureH2_def (n : ℕ) :
+    ConjectureH2 n = (∀ m : ℕ, 1 ≤ m → 2 * m ≤ n → ConjectureH1 n m) := by
+  unfold ConjectureH2; rfl
+
 /-- Equivalence between `ConjectureH1 n m` and membership of `minimalEllipsoidRayPoint` in
 `unitBall n`. -/
 theorem conjectureH1_iff_rayPoint (n m : ℕ) :
@@ -235,7 +238,7 @@ theorem conjectureH1_iff_rayPoint (n m : ℕ) :
 
 -- ## Theorem 4: Proof of (H1) for m = 1
 
-/-- **Theorem 4** (`\label{theor_for_m_eq_1}`): For $m = 1$, conjecture `(H1)` holds true. -/
+/-- **Theorem 4**: For $m = 1$, conjecture `(H1)` holds true. -/
 theorem theorem_4_conjectureH1_one (n : ℕ) : ConjectureH1 n 1 := by
   intro _ hn2 s hsB
   have hn : 1 ≤ n := by omega
@@ -347,7 +350,17 @@ def minimalProjectorNorm {n : ℕ} (Ω : Set (EuclideanSpace ℝ (Fin n)))
     (hs : ∀ j : Fin (n + 1), s.points j ∈ Ω),
     r = ‖interpProjector s Ω hs‖}
 
-/-- **Theorem 5** (`\label{theor_theta_eq_norm_of_P_regular}`): Suppose conjecture `(H1)` holds for
+/-- Definitional unfolding of `minimalProjectorNorm`. -/
+theorem minimalProjectorNorm_def {n : ℕ} (Ω : Set (EuclideanSpace ℝ (Fin n)))
+    (hΩ : IsCompact Ω) :
+    minimalProjectorNorm Ω hΩ =
+      let : CompactSpace Ω := isCompact_iff_compactSpace.mp hΩ
+      sInf {r : ℝ | ∃ (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n)
+        (hs : ∀ j : Fin (n + 1), s.points j ∈ Ω),
+        r = ‖interpProjector s Ω hs‖} := by
+  unfold minimalProjectorNorm; rfl
+
+/-- **Theorem 5**: Suppose conjecture `(H1)` holds for
 $m = k(n)$ (with $n \ge 1$). Then $\theta_n(B_n) = \|P'\|_{B_n}$, where $P'$ is the interpolation
 projector with nodes at the vertices of a regular simplex $S'$ inscribed into $B_n$. -/
 theorem theorem_5_minimal_norm_of_conjectureH1 {n : ℕ} (hn : 1 ≤ n)
@@ -421,7 +434,7 @@ theorem theorem_5_minimal_norm_of_conjectureH1 {n : ℕ} (hn : 1 ≤ n)
       rw [← hcor1', ← hrem, opNorm_interpProjector_eq_sSup s hcompB hsB]
       exact le_csSup (hcompB.image (continuous_lebesgueFun s)).bddAbove ⟨y, hy_ball, rfl⟩
 
-/-- **Corollary 3** (`\label{corol_3}`): If $1 \le n \le 4$, then $\theta_n(B_n) = \|P'\|_{B_n}$. -/
+/-- **Corollary 3**: If $1 \le n \le 4$, then $\theta_n(B_n) = \|P'\|_{B_n}$. -/
 theorem corollary_3_minimal_norm_le_four {n : ℕ} (hn1 : 1 ≤ n) (hn4 : n ≤ 4)
     {s' : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n}
     (hs' : IsRegularInscribedSimplex s' 0 1)

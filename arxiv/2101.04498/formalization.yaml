@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2101.04498"
-  description: "Lean 4 formalization of \"Immortal Branching Processes\" (arXiv:2101.04498v2)."
+  description: "Lean 4 formalization of \"Immortal Branching Processes\" (arXiv:2101.04498v3)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -20,10 +20,10 @@ sources:
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2021
-    url: "https://arxiv.org/abs/2101.04498v2"
+    url: "https://arxiv.org/abs/2101.04498v3"
     source_category: "arxiv"
     arxiv: "2101.04498"
-    arxiv_version: "v2"
+    arxiv_version: "v3"
     submitted_date: "2021-01-12"
     updated_date: "2021-02-21"
     doi: "10.1016/j.physa.2021.125853"

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Rinchin Drema, Nipen Saikia, "Arithmetic
-   Properties For $(r,s)$-Regular Partition Functions With Distinct Parts", arXiv:2104.05303 (v1),
+   Properties For $(r,s)$-Regular Partition Functions With Distinct Parts", arXiv:2104.05303 (v2),
    https://arxiv.org/abs/2104.05303. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ Formalization in Lean with standard axioms of the quadratic index-uniqueness lem
 prime-dissection extraction theorems for products $f_u f_v$ when $\left(\frac{-uv}{p}\right) = -1$
 for a prime $p \ge 5$, together with iterative arithmetic-progression congruence steps modulo $m$,
 for Rinchin Drema and Nipen Saikia, *"Arithmetic Properties For $(r,s)$-Regular Partition Functions
-With Distinct Parts"* (`arXiv:2104.05303v1`).
+With Distinct Parts"* (`arXiv:2104.05303v2`).
 
 ## Main declarations
 
@@ -39,7 +39,7 @@ With Distinct Parts"* (`arXiv:2104.05303v1`).
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2104.05303v1`, Sections 4–6):
+Source file: `main.tex` (`arXiv:2104.05303v2`, Sections 4–6):
 
 * Section 4, Proof of Theorem 1.2 (`\eqref{i13}`–`\eqref{yu1}`, lines 323–346), Section 5,
   Proof of Theorem 1.4 (`\eqref{s27}`–`\eqref{jk1}`, lines 387–401), and Section 6, Proof of

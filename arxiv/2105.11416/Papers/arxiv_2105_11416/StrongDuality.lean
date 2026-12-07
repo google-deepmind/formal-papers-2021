@@ -21,7 +21,7 @@ import Mathlib.Tactic
 
 Unconditional strong LP duality for the space-time electricity market clearing formulation
 `\eqref{opt:st}` and its partial Lagrangian dual `\eqref{opt:dual}` from Section 3.1 of Zhang and
-Zavala (`arXiv:2105.11416v1`), proved by encoding the primal constraints in
+Zavala (`arXiv:2105.11416v3`), proved by encoding the primal constraints in
 `LinearProgramming.IsUnrestrictedIneqPrimalOptimal` and lifting LP dual multipliers to
 `STDualSol`.
 

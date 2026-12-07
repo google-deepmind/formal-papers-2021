@@ -1,24 +1,26 @@
 # A Novel Convergence Analysis for Algorithms of the Adam Family and Beyond
 
+> This formalization is of v7 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, algorithms, lemmas, and convergence theorems
 in Zhishuai Guo, Yi Xu, Wotao Yin, Rong Jin, and Tianbao Yang, *"A Novel Convergence Analysis for
-Algorithms of the Adam Family and Beyond"*, `arXiv:2104.14840v4` (Feb 24, 2022).
+Algorithms of the Adam Family and Beyond"*, `arXiv:2104.14840v7` (Feb 24, 2022).
 
 ## Scope
 
-- **Formalized version**: `arXiv:2104.14840v4` (Feb 24, 2022, `main.tex`).
+- **Formalized version**: `arXiv:2104.14840v7` (Feb 24, 2022, `main.tex`).
   (Note: the arXiv record was later updated on 2025-04-04 under the title *"Unified Convergence
   Analysis for Adaptive Optimization with Moving Average Estimator"*; this formalization tracks
   the staged `v4` source verbatim.)
 - **Coverage**: All formalizable definitions, assumptions, algorithms, lemmas, theorems, and
-  complexity remarks in Sections 3–5 and Appendices A–J of `arXiv:2104.14840v4` are formalized on
+  complexity remarks in Sections 3–5 and Appendices A–J of `arXiv:2104.14840v7` are formalized on
   canonical Euclidean and probability carriers (`EuclideanSpace ℝ (Fin d)`, `MeasureTheory`,
   `ProbabilityTheory`, `TauCeti.HasLipschitzGrad`, `TauCeti.IsPolyakLojasiewicz`,
   `Optimization.metricProj`). Section 6 (empirical neural-network training plots) is excluded as
   non-theorem experimental evaluation.
 - **Non-vacuity & errata**: Every main convergence theorem is accompanied by a concrete 2D
   intended-domain witness jointly inhabiting all hypotheses and conclusions. Discrepancies in the
-  printed `arXiv:2104.14840v4` statements are documented in [Formalization Notes](#formalization-notes), each paired
+  printed `arXiv:2104.14840v7` statements are documented in [Formalization Notes](#formalization-notes), each paired
   with a compiling counterexample and its repaired theorem.
 
 ## Module Structure
@@ -49,16 +51,16 @@ All declarations live in `namespace Papers.arxiv_2104_14840` and are exported vi
 - **Title (staged `v4` source)**: *A Novel Convergence Analysis for Algorithms of the Adam Family and Beyond* (later arXiv metadata title: *Unified Convergence Analysis for Adaptive Optimization with Moving Average Estimator*)
 - **Author(s)**: Zhishuai Guo, Yi Xu, Wotao Yin, Rong Jin, Tianbao Yang
 - **Copyright**: Copyright © 2022–2025 Zhishuai Guo, Yi Xu, Wotao Yin, Rong Jin, Tianbao Yang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.14840 (`arXiv:2104.14840v4`, Feb 24, 2022; arXiv math.OC)
+- **Source**: https://arxiv.org/abs/2104.14840 (`arXiv:2104.14840v7`, Feb 24, 2022; arXiv math.OC)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Formalization Notes
 
-### Source Notes & Errata (`arXiv:2104.14840v4`)
+### Source Notes & Errata (`arXiv:2104.14840v7`)
 
-All references below cite compiled statements in `arXiv:2104.14840v4` (Feb 24, 2022,
+All references below cite compiled statements in `arXiv:2104.14840v7` (Feb 24, 2022,
 `main.tex`, titled *"A Novel Convergence Analysis for Algorithms of
 the Adam Family and Beyond"* by Zhishuai Guo, Yi Xu, Wotao Yin, Rong Jin, and Tianbao Yang). Each
 item documents a discrepancy between the printed statement and the standing assumptions, paired
@@ -257,7 +259,7 @@ formalized theorem in `namespace Papers.arxiv_2104_14840`.
 ### Lean Formalization Conventions & Adjustments
 
 The following implementation details clarify tacit conventions or constant tightenings in the
-formalized Lean 4 statements relative to the `arXiv:2104.14840v4` prose:
+formalized Lean 4 statements relative to the `arXiv:2104.14840v7` prose:
 
 - **Constant-schedule SEMA variance tightening (`asa_const_convergence_var`)**: Appendix C
   (`lines 931–932`) bounds `(c_l / (2 * c_u)) * ‖v_{t+1}‖^2` by

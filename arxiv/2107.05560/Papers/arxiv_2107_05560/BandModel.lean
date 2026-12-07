@@ -24,7 +24,7 @@ import TauCeti.Analysis.Contour.Curve.Reparam
 
 This module formalizes the two-band spinless Su–Schrieffer–Heeger (SSH) tight-binding extension
 of geometric pumping and dephasing across a topological phase transition in Lean under standard
-Lean axioms, following Song, Smith, Luo, and Wang (`arXiv:2107.05560v1`).
+Lean axioms, following Song, Smith, Luo, and Wang (`arXiv:2107.05560v3`).
 
 ## Main declarations
 

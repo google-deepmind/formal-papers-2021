@@ -26,7 +26,7 @@ import Mathlib.Analysis.PSeries
 Formalization of the infinite-dimensional Hilbert-space results in Section 4 (lines 573–656) of
 F. Akrami, P. G. Casazza, M. A. Hasankhani Fard, and A. Rahimi, *A note on phase (norm)
 retrievable Real Hilbert space (fusion) frames* (`main.tex`,
-`arXiv:2107.09606v1`), under standard Lean axioms.
+`arXiv:2107.09606v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -57,7 +57,7 @@ retrievable Real Hilbert space (fusion) frames* (`main.tex`,
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2107.09606v1`, lines 573–656):
+From `main.tex` (`arXiv:2107.09606v2`, lines 573–656):
 - Lines 573–574: `doesNormRetrieval_repeatSeq`, `not_isInfiniteFullSpark_repeatSeq_hilbertBasis`.
 - Example 4.6 (lines 586–589): `cauchyTruncSeq`,
   `linearIndependent_starProjection_cauchyTruncSeq`, `not_isFinitelyFullSpark_cauchyTruncSeq`,

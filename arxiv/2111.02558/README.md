@@ -1,9 +1,11 @@
 # Formalization of *On the geometry of the multiplier space of $\ell_A^p$* (`arXiv:2111.02558`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Raymond Cheng and Christopher Felder, *On the geometry of the multiplier space of $\ell_A^p$* (`arXiv:2111.02558`), built on canonical carriers from `Mathlib`, `TauCeti`, and `PaperLib`.
 
 - **Axioms**: Verified strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) — no additional axioms or external axiom pillars are introduced.
-- **Scope & Refuted Key Result**: All sound definitions, intermediate lemmas, propositions, corollaries, theorems, and examples in the compiled source `GeomMultEllp.tex` (which contains zero figures) are formally proved, with **Theorem `ExtremMultMonom`** (`GeomMultEllp.tex:652-654`) formally refuted in Lean for $1 < p < 2$ and four local statement discrepancies repaired/documented with counterexamples in [Formalization Notes](#formalization-notes). See [`## Refuted Key Results`](#refuted-key-results) below.
+- **Scope**: All sound definitions, intermediate lemmas, propositions, corollaries, theorems, and examples in the compiled source `GeomMultEllp.tex` (which contains zero figures) are formally proved, with **Theorem 7.2 (`ExtremMultMonom`)** (`GeomMultEllp.tex:652-654`) formally disproved in Lean for $1 < p < 2$ and four local statement discrepancies repaired/documented with counterexamples in [Formalization Notes](#formalization-notes).
 
 ## Source & Attribution
 
@@ -14,12 +16,6 @@ Lean 4 formalization of Raymond Cheng and Christopher Felder, *On the geometry o
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-- **Theorem 7.2 (GeomMultEllp.tex:652)** (label `ExtremMultMonom`, `arXiv:2111.02558`, lines 652–654): Claims that for $p \in (1, \infty) \setminus \{2\}$, a multiplier $\varphi \in \mathscr{M}_p$ satisfies $\|\varphi\|_{\mathscr{M}_p} = \|\varphi\|_p$ if and only if $\varphi$ is a monomial $\gamma z^k$. Formally disproved for $1 < p < 2$ under standard Lean axioms by `Papers.arxiv_2111_02558.not_extremMultMonom` and `Papers.arxiv_2111_02558.not_isExtremalMultiplier_iff_monomial_of_one_lt_lt_two`, with standing-hypothesis non-vacuity witness `Papers.arxiv_2111_02558.extremMultMonom_standingHypotheses_nonempty` (see [Formalization Notes](#formalization-notes)). Concretely, while every monomial is extremal for $1 \le p \le \infty$ (`Papers.arxiv_2111_02558.isExtremalMultiplier_smul_monomial`) and the full biconditional holds for $2 < p < \infty$ (`Papers.arxiv_2111_02558.isExtremalMultiplier_iff_monomial_of_two_lt`), for every $1 < p < 2$ the non-monomial multiplier $\varphi(z) = (1 + 2rz)/(1 + rz)$ with $r = 2^{-1/p} \in (0, 1)$ satisfies $\|\varphi\|_{\mathscr{M}_p} = \|\varphi\|_p = 2^{1/p}$; at `GeomMultEllp.tex:685`, the proof invokes $\|\varphi\|_{p'} \ge \|\varphi\|_{\mathscr{M}_{p'}^*}$ instead of the valid dual estimate $\|\varphi\|_p \ge \|\varphi\|_{\mathscr{M}_{p'}^*}$ from `GeomMultEllp.tex:527-531`.
-
-Downstream results not formalized (depend on refuted `ExtremMultMonom`): None — the only subsequent result in the paper is the Section 7 rational $p$-inner example (`GeomMultEllp.tex:709-757`), which verifies non-extremality directly at $p = 4$ and is formalized in full (`Papers.arxiv_2111_02558.norm_toEllpA_lt_norm_pInnerRational_four`, `Papers.arxiv_2111_02558.not_isExtremal_pInnerRational_four`).
 
 ## Module Map
 
@@ -54,9 +50,7 @@ lake exe axioms --module 'Papers.arxiv_2111_02558'
 
 Compiled source checked: `GeomMultEllp.tex` (*On the geometry of the multiplier space of $\ell_A^p$*, Raymond Cheng and Christopher Felder, `arXiv:2111.02558`, *Concr. Oper.* 2022; 9:41–52, `DOI: 10.1515/conop-2022-0126`). All counterexamples and disproofs below are formalized strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
-### Refuted Key Result
-
-### 1. Monomial Characterization of Extremal Multipliers for $1 < p < 2$ (`ExtremMultMonom`, `GeomMultEllp.tex:652-654`, `arXiv:2111.02558`)
+### 1. Monomial Characterization of Extremal Multipliers for $1 < p < 2$ (Theorem 7.2, `ExtremMultMonom`, `GeomMultEllp.tex:652-654`, `arXiv:2111.02558`)
 
 - **Compiled statement**: For $p \in (1, \infty) \setminus \{2\}$, a multiplier $\varphi \in \mathscr{M}_p$ satisfies $\|\varphi\|_{\mathscr{M}_p} = \|\varphi\|_p$ if and only if $\varphi$ is a monomial $\gamma z^k$.
 - **What holds**:
@@ -67,7 +61,7 @@ Compiled source checked: `GeomMultEllp.tex` (*On the geometry of the multiplier 
   - `Papers.arxiv_2111_02558.not_isExtremalMultiplier_iff_monomial_of_one_lt_lt_two`: for every $1 < p < 2$, choosing $r = 2^{-1/p} \in (0, 1)$ gives the $\ell^1_A$-multiplier $\varphi(z) = (1 + 2rz)/(1 + rz) = 1 + \sum_{k=1}^\infty (-1)^{k-1} r^k z^k \in \mathscr{M}_p$, which is not a scalar multiple of a monomial and satisfies $\|\varphi\|_p^p = \sum_{k=0}^\infty 2^{-k} = 2$ and (via Clarkson's inequality for $1 < p < 2$) $\|\varphi\|_{\mathscr{M}_p} = 2^{1/p} = \|\varphi\|_p$.
   - `Papers.arxiv_2111_02558.not_extremMultMonom`: literal negation of the universal statement at $p = 3/2$.
   - `Papers.arxiv_2111_02558.extremMultMonom_standingHypotheses_nonempty`: joint non-vacuity witness showing all standing and local hypotheses of `ExtremMultMonom` are inhabited by `MultiplierSpace 3`.
-- **Downstream impact**: None — no subsequent result in `GeomMultEllp.tex` depends on the $1 < p < 2$ forward implication; the Section 7 rational $p$-inner example (`GeomMultEllp.tex:709-757`) is evaluated directly at $p = 4$ and formalized independently.
+- **Downstream impact**: None — no subsequent result in `GeomMultEllp.tex` depends on the $1 < p < 2$ forward implication; the Section 7 rational $p$-inner example (`GeomMultEllp.tex:709-757`) is evaluated directly at $p = 4$ and formalized in full (`Papers.arxiv_2111_02558.norm_toEllpA_lt_norm_pInnerRational_four`, `Papers.arxiv_2111_02558.not_isExtremal_pInnerRational_four`).
 
 ### Repaired Statement Discrepancies
 

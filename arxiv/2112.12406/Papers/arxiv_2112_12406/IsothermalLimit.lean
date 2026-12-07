@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amrita Ghosh, Barbara Niethammer, Juan J.
    L. Velazquez, "Revisiting Shikhmurzaev's approach to the contact line problem",
-   arXiv:2112.12406 (v1), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
+   arXiv:2112.12406 (v4), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ import Mathlib.Analysis.Normed.Module.Connected
 This module formalizes the constitutive Fourier heat flux laws, nondimensional conduction numbers,
 high-conductivity asymptotic reductions, and the three-dimensional nonlinear elliptic transmission
 theorem establishing constancy of temperature across the liquid and solid phases in the isothermal
-limit of Ghosh, Niethammer, and Velázquez (`arXiv:2112.12406v1`).
+limit of Ghosh, Niethammer, and Velázquez (`arXiv:2112.12406v4`).
 
 All results are proved under standard Lean axioms on `Fin 3 → ℝ` and on genuine compact
 smooth-boundary domains `TauCeti.PDE.IsCompactSmoothDomain` in `EuclideanSpace ℝ (Fin 3)`.
@@ -61,12 +61,11 @@ smooth-boundary domains `TauCeti.PDE.IsCompactSmoothDomain` in `EuclideanSpace �
 
 ## Source correspondence
 
-* `new.tex`, Section 2.1.1 (`\label{temperature_continuity}`, lines
-  190–196): continuity of temperature across phase interfaces.
-* `new.tex`, Section 2.3.2 (`\label{28}`, lines
-  657–664): bulk and surface Fourier heat flux laws `J_q = -(a / T²) ∇_x T` and
-  `J^s_{q,i} = -(a^s_i / T²) ∇_τ T`.
-* `new.tex`, Section 2.3.4 (`\label{a_L}`, line 901, lines 855–947):
+* `Revision_new.tex`, Section 2.1.1 (`(2.2)`, lines 198–204): continuity of temperature across
+  phase interfaces.
+* `Revision_new.tex`, Section 2.3.2 (`(2.54)`–`(2.55)`, lines 665–672): bulk and surface Fourier
+  heat flux laws `J_q = -(a / T²) ∇_x T` and `J^s_{q,i} = -(a^s_i / T²) ∇_τ T`.
+* `Revision_new.tex`, Section 2.3.4 (`(2.82)`, line 873; lines 863–955):
   temperature ansatz, liquid and solid conduction numbers, high-conductivity asymptotic limits,
   ideal-gas internal energy relation, rigid-solid heat advection-conduction reduction, and
   constancy of temperature in the liquid and solid phases.

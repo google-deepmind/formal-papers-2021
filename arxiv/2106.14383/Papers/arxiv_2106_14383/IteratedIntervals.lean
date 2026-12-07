@@ -23,7 +23,7 @@ import Mathlib.Data.Fintype.BigOperators
 This module formalizes the interval notation, additive shift operators, iterated van der Waerden
 parameter sequences, iterated interval hierarchy, and monochromatic progression-cube existence
 result from Section 1 and the first part of Section 2 of Shahram Mohsenipour, *On the infinitary
-van der Waerden Theorem* (`arXiv:2106.14383v1`), under standard Lean axioms:
+van der Waerden Theorem* (`arXiv:2106.14383v3`), under standard Lean axioms:
 
 1. **Positive integer intervals, `1`-based indexing, additive shifts, and `[c]`-colorings**:
    We formalize finite intervals `[a, b]` of positive integers (`posInterval`, `IsPosInterval`),
@@ -77,7 +77,7 @@ van der Waerden Theorem* (`arXiv:2106.14383v1`), under standard Lean axioms:
 ## Source correspondence
 
 Corresponds to `Infinitary_van_der_Waerden.tex`
-(`arXiv:2106.14383v1`):
+(`arXiv:2106.14383v3`):
 - Section 1 notations and conventions: `posInterval`, `IsPosInterval`, `intervalElem`,
   `IsPosInterval.intervalElemEquiv`, `shiftIntSet`, `shiftFinset`, `colorPalette`,
   `colorPaletteEquivFin`, `vanDerWaerden_le_iff_posInterval`, `isLeast_vanDerWaerden_posInterval`.
@@ -94,7 +94,7 @@ Corresponds to `Infinitary_van_der_Waerden.tex`
 
 ## Formalization Notes
 
-In the proof of Proposition 2.1 in `arXiv:2106.14383v1`, the disjoint sub-blocks
+In the proof of Proposition 2.1 in `arXiv:2106.14383v3`, the disjoint sub-blocks
 are defined by `J_i = 𝕋^{i W_n ⋯ W_1} 𝓘(I, n)` and a later step writes `𝕋^{j d^*} J_{b_1} =
 J_{b_{1+j}}` with `b_{1+j} = b_1 + j d^*`, omitting the block-length factor `W_n ⋯ W_1` in the
 translation exponent (`not_shiftFinset_iterSubBlock_raw_step`; the scaled identity for `J_i` is

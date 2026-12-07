@@ -15,9 +15,10 @@ module
    implied. See README.md.
 -/
 
-public import Papers.arxiv_2112_06019.Defs
+public import PaperLib.Analysis.OperatorBV.Basic
+public import TauCeti.Geometry.Euclidean.Volume.Sphere
 
-import TauCeti.Geometry.Euclidean.Volume.Sphere
+import Papers.arxiv_2112_06019.Defs
 import TauCeti.MeasureTheory.Integral.Dilation
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 

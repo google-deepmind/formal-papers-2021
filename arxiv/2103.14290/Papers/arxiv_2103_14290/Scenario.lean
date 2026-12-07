@@ -17,7 +17,7 @@ Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Chaoyi Chen, Qing Xu, Mengchi Cai,
 Jiawei Wang, Biao Xu, Xiangbin Wu, Jianqiang Wang, Keqiang Li, and Chunyu Qi,
 "A Graph-based Conflict-free Cooperation Method for Intelligent Electric Vehicles at
-Unsignalized Intersections", arXiv:2103.14290 (v1), https://arxiv.org/abs/2103.14290.
+Unsignalized Intersections", arXiv:2103.14290 (v3), https://arxiv.org/abs/2103.14290.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -36,7 +36,7 @@ graph (Lemma 1), develops conflict-feasible passing trees and their clique-cover
 evacuation depth, exhibits an optimal depth-`3` passing tree on the six-vehicle benchmark
 scenario, and proves the `12 ^ (N - 12) * 12!` combinatorial passing-order bound under same-lane
 FIFO ordering from Chaoyi Chen et al., *"A Graph-based Conflict-free Cooperation Method for
-Intelligent Electric Vehicles at Unsignalized Intersections"* (`arXiv:2103.14290v1`).
+Intelligent Electric Vehicles at Unsignalized Intersections"* (`arXiv:2103.14290v3`).
 
 ## Main declarations
 
@@ -55,7 +55,7 @@ Intelligent Electric Vehicles at Unsignalized Intersections"* (`arXiv:2103.14290
 
 ## Source correspondence
 
-Corresponds to `arXiv:2103.14290v1` (`root.tex`):
+Corresponds to `arXiv:2103.14290v3` (`root.tex`):
 * Section III.A (``, ``, ``,
   lines 192–236): `exists_spanning_isRootedTree_conflictDigraph`, `treeDepth`, `evacuationDepth`,
   `IsConflictFeasibleTree`.

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Richárd Grünwald, Zsolt Páles, "Local and
-   global comparison of nonsymmetric generalized Bajraktarević means", arXiv:2112.11871 (v1),
+   global comparison of nonsymmetric generalized Bajraktarević means", arXiv:2112.11871 (v2),
    https://arxiv.org/abs/2112.11871. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 This module formalizes the foundational definitions, building-block families, and preliminary
 theorems from Richárd Grünwald and Zsolt Páles, *"Local and global comparison of nonsymmetric
-generalized Bajraktarević means"* (`arXiv:2112.11871v1`, Sections 1–3), under standard Lean axioms:
+generalized Bajraktarević means"* (`arXiv:2112.11871v2`, Sections 1–3), under standard Lean axioms:
 
 1. **Weight sums and generalized Bajraktarević means**:
    `weightSum` (`p₀(x) = ∑ i, p i x`), `genBajraktarevicMean` (`A_{f,p}` on `I ^ n`), and the
@@ -69,7 +69,7 @@ generalized Bajraktarević means"* (`arXiv:2112.11871v1`, Sections 1–3), under
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2112.11871v1`):
+* `main.tex` (`arXiv:2112.11871v2`):
   * Section 1 (Eq. (1)): `genBajraktarevicMean`, `weightSum`, `genBajraktarevicMean_strictMean`.
   * Section 1 (Eq. (2)): `IsLocallySmaller`, `IsGloballySmaller`,
     `isLocallySmaller_of_isGloballySmaller`.

@@ -26,7 +26,7 @@ import TauCeti.Topology.Instances.AddCircle.UnitAddTorus
 
 This module proves that the discrete cell problem solution `discreteCell2D v σ N g` (and in
 particular `discreteCell1 v σ N`) is jointly $C^\infty$ on `SpaceTimeTorus 2`, completing the
-regularity claim of Lemma 4.2 (`lem:existenceofcellpro`) in Section 4.2 (`sec:ProbabilisticProof`)
+regularity claim of Lemma 4.5 (`lem:existenceofcellpro`) in Section 4.2 (`sec:ProbabilisticProof`)
 of `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`):
 
 1. **Mean-zero Banach subspace `ZeroMeanC2`**: the closed subspace of spatial mean-zero continuous
@@ -47,7 +47,7 @@ of `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`):
 ## Source correspondence
 
 Compiled source `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`):
-* Section 4.2 (`sec:ProbabilisticProof`), smoothness claim of Lemma 4.2 (`lem:existenceofcellpro`).
+* Section 4.2 (`sec:ProbabilisticProof`), smoothness claim of Lemma 4.5 (`lem:existenceofcellpro`).
 
 ## Formalization notes
 

@@ -1,16 +1,18 @@
-# Tight Constraints on Probabilistic Convertibility of Quantum States (`arXiv:2112.11321v1`)
+# Tight Constraints on Probabilistic Convertibility of Quantum States (`arXiv:2112.11321v4`)
+
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Bartosz Regula, *"Tight constraints on probabilistic convertibility of
-quantum states"*, `arXiv:2112.11321v1` (*Quantum* 6, 817 (2022)), proved under standard Lean axioms
+quantum states"*, `arXiv:2112.11321v4` (*Quantum* 6, 817 (2022)), proved under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
 The notes below record three minor boundary-regime statement discrepancies identified while
 formalizing Bartosz Regula, *"Tight constraints on probabilistic convertibility of quantum states"*,
-`arXiv:2112.11321v1` (*Quantum* 6, 817 (2022), DOI: https://doi.org/10.22331/q-2022-09-22-817).
+`arXiv:2112.11321v4` (*Quantum* 6, 817 (2022), DOI: https://doi.org/10.22331/q-2022-09-22-817).
 Each item cites the exact location in `probabilistic_long_quantum.tex`
-(`arXiv:2112.11321v1`), explains the mathematical boundary condition, points to a compiling
+(`arXiv:2112.11321v4`), explains the mathematical boundary condition, points to a compiling
 counterexample on genuine density matrices and resource sets in
 `Papers/arxiv_2112_11321/ErrataWitnesses.lean`, and states the sharp amended hypothesis proved in
 the formalization.
@@ -19,7 +21,7 @@ the formalization.
 
 ### 1. Finite-Robustness Hypothesis on Golden Target States in Corollaries 13 & 14 and Theorem 20
 
-- **Source location (`arXiv:2112.11321v1`)**:
+- **Source location (`arXiv:2112.11321v4`)**:
   - Corollary 13 (`probabilistic_long_quantum.tex`, lines 1285–1295, proof at lines 1300–1302);
   - Corollary 14 (unlabelled corollary, `probabilistic_long_quantum.tex`, lines 1306–1316, converse
     direction at lines 1311–1316);
@@ -73,7 +75,7 @@ the formalization.
 
 ### 2. Noise-Threshold Upper Bound $\varepsilon \le 1 - \lambda^{-1}$ in Corollary 15
 
-- **Source location (`arXiv:2112.11321v1`)**:
+- **Source location (`arXiv:2112.11321v4`)**:
   Corollary 15 (`probabilistic_long_quantum.tex`, lines 1331–1339, proof at lines 1341–1353).
 - **Description**:
   Corollary 15 fixes $\varepsilon \in (0, 1)$ and defines the isotropic-like state
@@ -107,7 +109,7 @@ the formalization.
 
 ### 3. Inequality Relaxation $\langle W, \rho \rangle \ge (1 - \varepsilon)\langle Z, \rho \rangle$ in $\Xi_\varepsilon^{\mathrm{aff}}$ (Theorem 20 & Proposition 21)
 
-- **Source location (`arXiv:2112.11321v1`)**:
+- **Source location (`arXiv:2112.11321v4`)**:
   Definition of $\Xi_\varepsilon^{\mathrm{aff}}(\rho \mid t)$ (`probabilistic_long_quantum.tex`,
   lines 1546–1549), Theorem 20 (`probabilistic_long_quantum.tex`, line 1573), and Proposition 21
   (the first unlabelled proposition in Section 5.2, `probabilistic_long_quantum.tex`, lines
@@ -147,7 +149,7 @@ the formalization.
 - **Title**: *Tight constraints on probabilistic convertibility of quantum states*
 - **Author(s)**: Bartosz Regula
 - **Copyright**: Copyright © 2021 Bartosz Regula (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.11321 (`arXiv:2112.11321v1`); DOI: https://doi.org/10.22331/q-2022-09-22-817; *Quantum* 6, 817 (2022)
+- **Source**: https://arxiv.org/abs/2112.11321 (`arXiv:2112.11321v4`); DOI: https://doi.org/10.22331/q-2022-09-22-817; *Quantum* 6, 817 (2022)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -155,7 +157,7 @@ the formalization.
 ## Mathematical Scope & Verification
 
 Every numbered theorem, proposition, lemma, and corollary in the compiled source of
-`arXiv:2112.11321v1` (Sections 2–5 and Appendix A), together with the computability SDP
+`arXiv:2112.11321v4` (Sections 2–5 and Appendix A), together with the computability SDP
 instantiations, external prerequisites cited in proofs (Douglas's range-inclusion lemma, Haapasalo's
 eigenvalue identity, Slater conic strong duality, and Regula's golden-state identity
 $R_{\mathcal{F}}(\phi_\star) = F_{\mathcal{F}}(\phi_\star)^{-1}$), and remarks containing concrete
@@ -167,12 +169,12 @@ Quantum states, channels, cones, and semidefinite programs are represented direc
 shared carriers: `Matrix m m ℂ`, `Matrix.IsDensityMatrix`, `Matrix.PosSemidef`, `Matrix.PosDef`,
 `Matrix.HermFrobenius`, `Matrix.hermTraceInner`, `ProperCone.hermPsdCone`,
 `Matrix m m ℂ →CP Matrix n n ℂ`, and `Matrix.kronecker`. Three minor boundary-regime statement
-discrepancies in `arXiv:2112.11321v1` are documented with compiling counterexamples and sharp
+discrepancies in `arXiv:2112.11321v4` are documented with compiling counterexamples and sharp
 repairs in `## Formalization Notes` and `Papers/arxiv_2112_11321/ErrataWitnesses.lean`.
 
 ## Section-to-Module Mapping
 
-| Paper Section (`arXiv:2112.11321v1`) | Lean Module | Key Formalized Results |
+| Paper Section (`arXiv:2112.11321v4`) | Lean Module | Key Formalized Results |
 |:--- |:--- |:--- |
 | §2.1, §3.2, §4: Quantum states, fidelity, supports & resource sets | `Papers/arxiv_2112_11321/Operations.lean` | `pureState`, `IsPureState`, `uhlmannFidelity`, `uhlmannFidelity_le_one`, `suppProj`, Douglas's lemma (`exists_pos_smul_ge_iff_ker_le`), `IsResourceSet`, `IsConvexResourceSet`, `IsAffineResourceSet`, `isAffineResourceSet_iff_span` |
 | §2.1–2.2: Free operations & probabilistic convertibility | `Papers/arxiv_2112_11321/Channels.lean` | `choiMatrix`, `hsAdjoint`, `measurePrepareCP`, `IsCPTNI`, `IsFreeOp`, `isCompact_choiMatrix_isFreeOp`, `ProbConvertsTo`, `probConvertsTo_iff_seq` |

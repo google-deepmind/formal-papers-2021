@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Rami Mochaourab, Sugandh Sinha, Stanley
    Greenstein, Panagiotis Papapetrou, "Robust Explanations for Private Support Vector Machines",
-   arXiv:2102.03785 (v1), https://arxiv.org/abs/2102.03785. Original paper copyright (c) 2021
+   arXiv:2102.03785 (v2), https://arxiv.org/abs/2102.03785. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ import TauCeti.Probability.Distributions.Laplace.Affine
 
 This module formalizes Section 3 and the first half of Section 3.1 of Rami Mochaourab, Sugandh
 Sinha, Stanley Greenstein, and Panagiotis Papapetrou, *"Robust Explanations for Private Support
-Vector Machines"* (`arXiv:2102.03785v1`):
+Vector Machines"* (`arXiv:2102.03785v2`):
 
 1. **Counterfactual Explanations (Section 3, Definition 1)**:
    - The deterministic counterfactual constraint $y' f_\phi(\boldsymbol{x}, \boldsymbol{w}) \le 0$

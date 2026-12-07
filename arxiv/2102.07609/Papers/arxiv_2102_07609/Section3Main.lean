@@ -7,7 +7,7 @@ module
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without
    warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See
-   Papers/arxiv-2102.07609/README.md.
+   README.md.
 -/
 
 public import Papers.arxiv_2102_07609.Section3TreeOrbit
@@ -17,40 +17,40 @@ public import Papers.arxiv_2102_07609.Section3TreeOrbit
   Section 3.2)
 
 Formalization (under standard Lean axioms) of the two-dimensional Hausdorff-Lipschitz bounds for
-`F^[2]`, Theorem `\label{MAIN-RT}` (`\label{GM-FN}`–`\label{X-HSP}`), and source-divergence
+`F^[2]`, Theorem 1.9 (Eq. (1.5)–Eq. (1.9)), and source-divergence
 disproofs from `THE_CORE_VERSION_2_ARXIV_JAN_2022_.tex` (`1395–1460`, `1550–1560`, `1626–1628`,
 `3416–3899`). Specializations and the 2D Finiteness Principle live in
-`Papers.«arxiv-2102.07609».Section3Specializations`.
+`Papers.arxiv_2102_07609.Section3Specializations`.
 
 ## Main declarations
 
 - **Hausdorff-Lipschitz bounds**:
   `hausdorffEDist_iteratedBalancedRefinement_pair_le_of_threeSet`, `_two_banach`,
-  `_two_hilbert`, `_two_hilbert_three` (in `Papers.«arxiv-2102.07609»`).
+  `_two_hilbert`, `_two_hilbert_three` (in `Papers.arxiv_2102_07609`).
 - **Main core theorems**:
   `isGammaCore_iteratedBalancedRefinement_two_banach`, `_banach_of_finrank_eq_two`,
-  `_hilbert`, `_hilbert_of_finrank_eq_two` (in `Papers.«arxiv-2102.07609»`).
+  `_hilbert`, `_hilbert_of_finrank_eq_two` (in `Papers.arxiv_2102_07609`).
 - **Source-divergence disproofs**:
   `not_hilbertCoreBound_one_three_twentyFive`, `hilbertCoreBound_one_three_thirty`,
   `exists_counterexample_main_rt_lambda1_zero`, `not_isGammaCore_main_rt_lambda1_zero`
-  (in `Papers.«arxiv-2102.07609»`).
+  (in `Papers.arxiv_2102_07609`).
 
 ## Source correspondence
 
-- `\label{HD-G1}`, `\label{HD-KJ}` →
+- Proposition 3.10, Eq. (3.28) →
   `hausdorffEDist_iteratedBalancedRefinement_pair_le_of_threeSet`, `_two_banach`,
   `_two_hilbert`, `_two_hilbert_three`.
-- `\label{MAIN-RT}`, `\label{GM-FN}`, `\label{F12-LTI}`, `\label{F2-NEM}`, `\label{HD-RT}`,
-  `\label{X-HSP}` →
+- Theorem 1.9, Eq. (1.5), Eq. (1.6), Eq. (1.7), Eq. (1.8),
+  Eq. (1.9) →
   `isGammaCore_iteratedBalancedRefinement_two_banach`, `_banach_of_finrank_eq_two`,
   `_hilbert`, `_hilbert_of_finrank_eq_two`.
 
 ## Formalization notes
 
-1. Line `3885` asserts `(1, 3, 25)` satisfies `\label{X-HSP}`: disproved in
+1. Line `3885` asserts `(1, 3, 25)` satisfies Eq. (1.9): disproved in
    `not_hilbertCoreBound_one_three_twentyFive` (`γ = 30` works in
    `hilbertCoreBound_one_three_thirty`).
-2. `\label{MAIN-RT}` (`1399–1447`) omits `0 < λ₁`: disproved on `{0, ⊤}` pseudometrics in
+2. Theorem 1.9 (`1399–1447`) omits `0 < λ₁`: disproved on `{0, ⊤}` pseudometrics in
    `exists_counterexample_main_rt_lambda1_zero` and `not_isGammaCore_main_rt_lambda1_zero`.
 -/
 
@@ -61,7 +61,7 @@ public section
 open Set Convex Metric
 open scoped NNReal ENNReal Pointwise
 
-/-! ### 3. Hausdorff-Lipschitz bounds for `F^[2]` (`\label{HD-G1}`, `\label{HD-KJ}`) -/
+/-! ### 3. Hausdorff-Lipschitz bounds for `F^[2]` (Proposition 3.10, Eq. (3.28)) -/
 
 section HausdorffLipschitzTwoDim
 
@@ -266,8 +266,8 @@ private lemma iteratedBalancedRefinement_pair_subset_closedThickening_of_threeSe
         ((h_inner x).trans (closedThickening_mono Set.inter_subset_right
           (ENNReal.ofReal_le_ofReal (le_mul_of_one_le_left hε_pos.le hθ)))) h_inner u u' u''
 
-/-- **Parametric two-dimensional Hausdorff-Lipschitz theorem for `F^[2]`** (`\label{HD-G1}`,
-`\label{HD-KJ}`): for any `θ ≥ 1` satisfying the two-dimensional three-set neighborhood inclusion
+/-- **Parametric two-dimensional Hausdorff-Lipschitz theorem for `F^[2]`** (Proposition 3.10,
+Eq. (3.28)): for any `θ ≥ 1` satisfying the two-dimensional three-set neighborhood inclusion
 at ratio `L = λ₂ / λ₁`,
 `hausdorffEDist (F^[2] x) (F^[2] y) ≤ ENNReal.ofReal (λ₂ * θ ^ 2) * edist x y`. -/
 theorem hausdorffEDist_iteratedBalancedRefinement_pair_le_of_threeSet
@@ -295,8 +295,8 @@ theorem hausdorffEDist_iteratedBalancedRefinement_pair_le_of_threeSet
       · exact h3 hC hC₁ hC₂ hr_pos hne hε
   exact hausdorffEDist_le_of_closedThickening (edist_comm y x ▸ hsub y x) (hsub x y)
 
-/-- **Two-dimensional Banach Hausdorff-Lipschitz estimate for `F^[2]`** (`\label{HD-G1}`,
-`\label{HD-KJ}`, `\label{GM-FN}`):
+/-- **Two-dimensional Banach Hausdorff-Lipschitz estimate for `F^[2]`** (Proposition 3.10,
+Eq. (3.28), Eq. (1.5)):
 `hausdorffEDist (F^[2] x) (F^[2] y) ≤
   ENNReal.ofReal (λ₂ * (3 * λ₂ + λ₁) ^ 2 / (λ₂ - λ₁) ^ 2) * edist x y`. -/
 theorem hausdorffEDist_iteratedBalancedRefinement_pair_le_two_banach
@@ -331,8 +331,8 @@ section HausdorffLipschitzTwoDimHilbert
 variable {M X : Type*} [PseudoEMetricSpace M] [NormedAddCommGroup X] [InnerProductSpace ℝ X]
   [FiniteDimensional ℝ X]
 
-/-- **Two-dimensional Euclidean Hausdorff-Lipschitz estimate for `F^[2]`** (`\label{HD-G1}`,
-`\label{X-HSP}`):
+/-- **Two-dimensional Euclidean Hausdorff-Lipschitz estimate for `F^[2]`** (Proposition 3.10,
+Eq. (1.9)):
 `hausdorffEDist (F^[2] x) (F^[2] y) ≤
   ENNReal.ofReal (λ₂ * (1 + 2 * λ₂ / √(λ₂ ^ 2 - λ₁ ^ 2)) ^ 2) * edist x y`. -/
 theorem hausdorffEDist_iteratedBalancedRefinement_pair_le_two_hilbert
@@ -368,7 +368,7 @@ theorem hausdorffEDist_iteratedBalancedRefinement_pair_le_two_hilbert
       inter_three_add_closedBall_subset_hilbert hdim hC hC₁ hC₂ hr hne hL_gt_one hε) x y
 
 /-- **Sharp `L = 3` two-dimensional Euclidean Hausdorff-Lipschitz estimate for `F^[2]`**
-(`\label{HD-G1}`): at `λ₂ = 3 * λ₁`, combining
+(Proposition 3.10): at `λ₂ = 3 * λ₁`, combining
 `inter_three_add_closedBall_subset_hilbert_three` (`θ = 5 / 2`) yields
 `hausdorffEDist (F^[2] x) (F^[2] y) ≤ ENNReal.ofReal ((75 / 4) * λ₁) * edist x y`. -/
 theorem hausdorffEDist_iteratedBalancedRefinement_pair_le_two_hilbert_three
@@ -389,7 +389,7 @@ theorem hausdorffEDist_iteratedBalancedRefinement_pair_le_two_hilbert_three
 
 end HausdorffLipschitzTwoDimHilbert
 
-/-! ### 4. Main two-dimensional core theorems (`\label{MAIN-RT}`) -/
+/-! ### 4. Main two-dimensional core theorems (Theorem 1.9) -/
 
 section MainCoreBanach
 
@@ -409,7 +409,7 @@ private lemma isGammaCore_two_of_pair_bound [FiniteDimensional ℝ X]
     fun x ↦ iteratedBalancedRefinement_subset [lam₁, lam₂] F x, fun x y ↦ (hlip x y).trans <| by
       gcongr; rw [← ENNReal.ofReal_coe_nnreal]; exact ENNReal.ofReal_le_ofReal hc⟩
 
-/-- **Main two-dimensional Banach core theorem** (`\label{MAIN-RT}`, `\label{GM-FN}`, standard Lean
+/-- **Main two-dimensional Banach core theorem** (Theorem 1.9, Eq. (1.5), standard Lean
 axioms):
 in a real normed vector space `X` of dimension at most `2`, if `F : M → compactConvexDimLe 2 X`
 satisfies the `(4, 1)`-finite selection condition, `0 < λ₁`, `lipschitzExtConst M X ≤ λ₁`,
@@ -429,7 +429,7 @@ theorem isGammaCore_iteratedBalancedRefinement_two_banach [FiniteDimensional ℝ
     hγ (hausdorffEDist_iteratedBalancedRefinement_pair_le_two_banach hdim hF hFS hlam₁ hext hlam₂)
 
 /-- Exact two-dimensional specialization (`Module.finrank ℝ X = 2`) of
-`isGammaCore_iteratedBalancedRefinement_two_banach` (`\label{MAIN-RT}`, `\label{GM-FN}`,
+`isGammaCore_iteratedBalancedRefinement_two_banach` (Theorem 1.9, Eq. (1.5),
 standard Lean axioms). -/
 theorem isGammaCore_iteratedBalancedRefinement_two_banach_of_finrank_eq_two
     (hdim : Module.finrank ℝ X = 2) {F : M → Set X} (hF : ∀ z, F z ∈ compactConvexDimLe 2 X)
@@ -447,7 +447,7 @@ section MainCoreHilbert
 
 variable {M X : Type*} [PseudoEMetricSpace M] [NormedAddCommGroup X] [InnerProductSpace ℝ X]
 
-/-- **Main two-dimensional Euclidean core theorem** (`\label{MAIN-RT}`, `\label{X-HSP}`,
+/-- **Main two-dimensional Euclidean core theorem** (Theorem 1.9, Eq. (1.9),
 standard Lean axioms): in a real inner product space `X` of dimension at most `2`, if
 `F : M → compactConvexDimLe 2 X` satisfies the `(4, 1)`-finite selection condition, `0 < λ₁`,
 `lipschitzExtConst M X ≤ λ₁`, `3 * λ₁ ≤ λ₂`, and
@@ -468,7 +468,7 @@ theorem isGammaCore_iteratedBalancedRefinement_two_hilbert [FiniteDimensional �
     (hausdorffEDist_iteratedBalancedRefinement_pair_le_two_hilbert hdim hF hFS hlam₁ hext hlam₂)
 
 /-- Exact two-dimensional specialization (`Module.finrank ℝ X = 2`) of
-`isGammaCore_iteratedBalancedRefinement_two_hilbert` (`\label{MAIN-RT}`, `\label{X-HSP}`,
+`isGammaCore_iteratedBalancedRefinement_two_hilbert` (Theorem 1.9, Eq. (1.9),
 standard Lean axioms). -/
 theorem isGammaCore_iteratedBalancedRefinement_two_hilbert_of_finrank_eq_two
     (hdim : Module.finrank ℝ X = 2) {F : M → Set X} (hF : ∀ z, F z ∈ compactConvexDimLe 2 X)
@@ -496,15 +496,15 @@ private lemma hilbertCoreBound_one_three_bounds :
     field_simp [hs_pos.ne']; nlinarith
   rw [heq]; constructor <;> nlinarith
 
-/-- **Formalization note (source divergence for `\label{X-HSP}`)**: the triple
-`(λ₁, λ₂, γ) = (1, 3, 25)` does not satisfy the algebraic inequality `\label{X-HSP}`
+/-- **Formalization note (source divergence for Eq. (1.9))**: the triple
+`(λ₁, λ₂, γ) = (1, 3, 25)` does not satisfy the algebraic inequality (1.9)
 (`3 * (1 + 6 / √8) ^ 2 = 33/2 + 9√2 > 29 > 25`). -/
 theorem not_hilbertCoreBound_one_three_twentyFive :
     ¬ ((3 : ℝ) * (1 + 2 * 3 / Real.sqrt (3 ^ 2 - 1 ^ 2)) ^ 2 ≤ 25) := by
   linarith [hilbertCoreBound_one_three_bounds.1]
 
-/-- **Formalization note (sharp algebraic bound for `\label{X-HSP}`)**: for `(λ₁, λ₂) = (1, 3)`,
-`γ = 30` satisfies the algebraic inequality `\label{X-HSP}`. -/
+/-- **Formalization note (sharp algebraic bound for Eq. (1.9))**: for `(λ₁, λ₂) = (1, 3)`,
+`γ = 30` satisfies the algebraic inequality (1.9). -/
 theorem hilbertCoreBound_one_three_thirty :
     (3 : ℝ) * (1 + 2 * 3 / Real.sqrt (3 ^ 2 - 1 ^ 2)) ^ 2 ≤ 30 :=
   hilbertCoreBound_one_three_bounds.2.le
@@ -516,10 +516,10 @@ private noncomputable def finTwoTopPseudoEMetric : PseudoEMetricSpace (Fin 2) wh
   edist_comm i j := by by_cases h : i = j <;> simp [h, eq_comm]
   edist_triangle i j k := by by_cases hik : i = k <;> by_cases hij : i = j <;> simp_all
 
-/-- **Formalization note (source divergence for `\label{MAIN-RT}` at `λ₁ = 0`)**: omitting
-`0 < λ₁` from `\label{GM-FN}` and `\label{X-HSP}` fails on extended pseudometric spaces with
+/-- **Formalization note (source divergence for Theorem 1.9 at `λ₁ = 0`)**: omitting
+`0 < λ₁` from Eq. (1.5) and Eq. (1.9) fails on extended pseudometric spaces with
 `e(M, X) = 0`. On `Fin 2` with `edist 0 1 = ⊤` and `X = EuclideanSpace ℝ (Fin 2)`, the parameters
-`(λ₁, λ₂, γ) = (0, 1, 9)` satisfy both `\label{GM-FN}` and `\label{X-HSP}`, yet
+`(λ₁, λ₂, γ) = (0, 1, 9)` satisfy both Eq. (1.5) and Eq. (1.9), yet
 `iteratedBalancedRefinement [0, 1] F 0 = ∅`. -/
 theorem exists_counterexample_main_rt_lambda1_zero :
     ∃ (inst : PseudoEMetricSpace (Fin 2)) (F : Fin 2 → Set (EuclideanSpace ℝ (Fin 2))),

@@ -31,14 +31,14 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 # Double Matrix (DM) Model, Tensor Equivalence & Potential (`arXiv:2103.17029` §3.1–§3.2)
 
 Formalization of Sections 3.1 and 3.2 of `main.tex`
-(`ll. 354–583`): the double matrix (DM) model (`\eqref{A-3}`, `\eqref{C-10-1}`), Frobenius norm
+(`ll. 354–583`): the double matrix (DM) model (`Eq. (1.2)`, `Eq. (3.5)`), Frobenius norm
 conservation, global forward existence and uniqueness, lifted rank-8 frequency equivalence
-(`\eqref{C-11}`, Repaired Proposition 3.1), the gradient-flow potential (`\eqref{C-15-1}`), and
+(`Eq. (3.9)`, Repaired Proposition 3.1), the gradient-flow potential (`Eq. (3.11)`), and
 exact energy dissipation (`Lemma 3.1`).
 
 ## Main declarations
 
-- **DM model (`\eqref{C-10-1}`)**: `dmApplyRank4`, `dmRhsU`, `dmRhsV`, `IsDMSol`, `dmDimFst`,
+- **DM model (`Eq. (3.5)`)**: `dmApplyRank4`, `dmRhsU`, `dmRhsV`, `IsDMSol`, `dmDimFst`,
   `dmDimSnd`, `dmPackMat`, `dmPackB`, `isDMSol_iff_isMMSol`, `norm_eq_of_isDMSol`,
   `existsUnique_isDMSol`.
 - **Tensor equivalence (`Prop 3.1`)**: `dmLiftFreqTensor`, `prop3_1_tensorProd_sol`, `prop3_1_qss`,
@@ -48,16 +48,16 @@ exact energy dissipation (`Lemma 3.1`).
 
 ## Source correspondence
 
-- `\eqref{A-3}`, `\eqref{C-10-1}`, `\eqref{C-11}` (`ll. 160–175`, `455–502`): `dmRhsU`,
+- `Eq. (1.2)`, `Eq. (3.5)`, `Eq. (3.9)` (`ll. 160–175`, `455–502`): `dmRhsU`,
   `dmRhsV`, `IsDMSol`, `dmLiftFreqTensor`.
 - Repaired `Prop 3.1` (`ll. 505–521`): `prop3_1_tensorProd_sol`, `prop3_1_qss`, `prop3_1_converse`.
-- `\eqref{C-15-1}` & `Lemma 3.1` (`ll. 552–566`): `dmPotential`,
+- `Eq. (3.11)` & `Lemma 3.1` (`ll. 552–566`): `dmPotential`,
   `lemma3_1_dmPotential_hasDerivWithinAt`, `lemma3_1_dmPotential_antitone`.
 
 ## Formalization Notes
 
 1. `Prop 3.1(1)` omits unit-norm initial data `‖U₀ i‖ = 1`, `‖V₀ i‖ = 1` for `Def 1.1` QSS.
-2. `Lemma 3.1` assumes `κ₁, κ₂ ≥ 0` implicitly (from `\eqref{LT}`) for non-increasing potential.
+2. `Lemma 3.1` assumes `κ₁, κ₂ ≥ 0` implicitly (from `Eq. (1.1)`) for non-increasing potential.
 -/
 
 public section
@@ -89,7 +89,7 @@ private lemma dmApplyRank4_zero (j : Fin N) (X : Matrix d₁ d₂ ℂ) :
     dmApplyRank4 (fun _ : Fin N ↦ (0 : Matrix (d₁ × d₂) (d₁ × d₂) ℂ)) j X = 0 := by
   ext; simp [dmApplyRank4_apply]
 
-/-- Right-hand side of the DM model `\eqref{C-10-1}` for `U j`. -/
+/-- Right-hand side of the DM model `Eq. (3.5)` for `U j`. -/
 noncomputable def dmRhsU (B : Fin N → Matrix (d₁ × d₂) (d₁ × d₂) ℂ) (κ₁ κ₂ : ℝ)
     (U : Fin N → Matrix d₁ d₂ ℂ) (V : Fin N → Matrix d₃ d₄ ℂ) (j : Fin N) : Matrix d₁ d₂ ℂ :=
   dmApplyRank4 B j (U j) +
@@ -119,7 +119,7 @@ theorem dmRhsU_apply (B : Fin N → Matrix (d₁ × d₂) (d₁ × d₂) ℂ) (�
           ⟪V k, V j⟫_ℂ * (U j * (U k)ᴴ * U j) a b)) := by
   simp [dmRhsU, Matrix.sum_apply]
 
-/-- Right-hand side of the DM model `\eqref{C-10-1}` for `V j`. -/
+/-- Right-hand side of the DM model `Eq. (3.5)` for `V j`. -/
 noncomputable def dmRhsV (C : Fin N → Matrix (d₃ × d₄) (d₃ × d₄) ℂ) (κ₁ κ₂ : ℝ)
     (U : Fin N → Matrix d₁ d₂ ℂ) (V : Fin N → Matrix d₃ d₄ ℂ) (j : Fin N) : Matrix d₃ d₄ ℂ :=
   dmRhsU C κ₁ κ₂ V U j
@@ -130,7 +130,7 @@ theorem dmRhsV_def (C : Fin N → Matrix (d₃ × d₄) (d₃ × d₄) ℂ) (κ�
     dmRhsV C κ₁ κ₂ U V j = dmRhsU C κ₁ κ₂ V U j := by
   unfold dmRhsV; rfl
 
-/-- Forward solution predicate on `[0, ∞)` for the DM model `\eqref{C-10-1}` with skew-Hermitian
+/-- Forward solution predicate on `[0, ∞)` for the DM model `Eq. (3.5)` with skew-Hermitian
 rank-4 frequency tensors `(B j)ᴴ = -B j`, `(C j)ᴴ = -C j`. -/
 def IsDMSol (B : Fin N → Matrix (d₁ × d₂) (d₁ × d₂) ℂ)
     (C : Fin N → Matrix (d₃ × d₄) (d₃ × d₄) ℂ) (κ₁ κ₂ : ℝ)
@@ -298,7 +298,7 @@ theorem norm_eq_of_isDMSol {N : ℕ} {d₁ d₂ d₃ d₄ : Type u}
   have hmm := (isDMSol_iff_isMMSol B C κ₁ κ₂ U V).mp hUV
   exact ⟨norm_eq_of_isMMSol hmm ht j 0, norm_eq_of_isMMSol hmm ht j 1⟩
 
-/-- Global forward existence and uniqueness on `[0, ∞)` for the DM model `\eqref{C-10-1}`. -/
+/-- Global forward existence and uniqueness on `[0, ∞)` for the DM model `Eq. (3.5)`. -/
 theorem existsUnique_isDMSol {N : ℕ} {d₁ d₂ d₃ d₄ : Type u}
     [Fintype d₁] [Fintype d₂] [Fintype d₃] [Fintype d₄]
     {B : Fin N → Matrix (d₁ × d₂) (d₁ × d₂) ℂ} (hB : ∀ j, (B j)ᴴ = -B j)
@@ -344,7 +344,7 @@ theorem existsUnique_isDMSol {N : ℕ} {d₁ d₂ d₃ d₄ : Type u}
   exact ⟨fun t ht ↦ funext fun j ↦ congrFun (congrFun (heq ht) j) 0,
     fun t ht ↦ funext fun j ↦ congrFun (congrFun (heq ht) j) 1⟩
 
-/-- Lifted rank-8 frequency tensor `\eqref{C-11}` induced by `B` and `C`. -/
+/-- Lifted rank-8 frequency tensor `Eq. (3.9)` induced by `B` and `C`. -/
 def dmLiftFreqTensor {N : ℕ} {d₁ d₂ d₃ d₄ : Type u}
     [DecidableEq d₁] [DecidableEq d₂] [DecidableEq d₃] [DecidableEq d₄]
     (B : Fin N → Matrix (d₁ × d₂) (d₁ × d₂) ℂ) (C : Fin N → Matrix (d₃ × d₄) (d₃ × d₄) ℂ)
@@ -355,7 +355,7 @@ def dmLiftFreqTensor {N : ℕ} {d₁ d₂ d₃ d₄ : Type u}
 
 /-- Repaired Proposition 3.1(1a): every DM solution lifts to an unnormalized rank-4 tensor
 solution `T t i = tensorProdMatrices (dmPackMat (U t) (V t) i)` of the Lohe tensor model
-`\eqref{LT}` with lifted frequencies `\eqref{C-11}` and couplings `mmKappa (m := 2) κ₁ κ₂`. -/
+`Eq. (1.1)` with lifted frequencies `Eq. (3.9)` and couplings `mmKappa (m := 2) κ₁ κ₂`. -/
 theorem prop3_1_tensorProd_sol {N : ℕ} {d₁ d₂ d₃ d₄ : Type u}
     [Fintype d₁] [Fintype d₂] [Fintype d₃] [Fintype d₄]
     [DecidableEq d₁] [DecidableEq d₂] [DecidableEq d₃] [DecidableEq d₄]
@@ -367,7 +367,7 @@ theorem prop3_1_tensorProd_sol {N : ℕ} {d₁ d₂ d₃ d₄ : Type u}
   isLoheTensorSol_tensorProdMatrices_of_isMMSol ((isDMSol_iff_isMMSol B C κ₁ κ₂ U V).mp hUV)
 
 /-- Repaired Proposition 3.1(1b): under unit-norm initial data `‖U 0 i‖ = 1` and `‖V 0 i‖ = 1`,
-the tensor product `tensorProdMatrices (dmPackMat (U t) (V t) i)` solves `\eqref{LT}` and is a
+the tensor product `tensorProdMatrices (dmPackMat (U t) (V t) i)` solves `Eq. (1.1)` and is a
 `Def 1.1` quadratically separable state for all `t ≥ 0`. -/
 theorem prop3_1_qss {N : ℕ} {d₁ d₂ d₃ d₄ : Type u}
     [Fintype d₁] [Fintype d₂] [Fintype d₃] [Fintype d₄]
@@ -437,14 +437,14 @@ theorem prop3_1_converse {N : ℕ} {d₁ d₂ d₃ d₄ : Type u}
 
 end DMPack
 
-/-! ### 3. Gradient-Flow Potential `\eqref{C-15-1}` and Lemma 3.1 -/
+/-! ### 3. Gradient-Flow Potential `Eq. (3.11)` and Lemma 3.1 -/
 
 section DMPotential
 
 variable {N : ℕ} {d₁ d₂ d₃ d₄ : Type u}
   [Fintype d₁] [Fintype d₂] [Fintype d₃] [Fintype d₄]
 
-/-- Analytical coupling potential `\eqref{C-15-1}`:
+/-- Analytical coupling potential `Eq. (3.11)`:
 `1 - N⁻² ∑ i j, Re (⟪U i, U j⟫_ℂ * ⟪V i, V j⟫_ℂ)`. -/
 noncomputable def dmPotential (U : Fin N → Matrix d₁ d₂ ℂ) (V : Fin N → Matrix d₃ d₄ ℂ) : ℝ :=
   1 - ((N : ℝ) ^ 2)⁻¹ * ∑ i : Fin N, ∑ j : Fin N, (⟪U i, U j⟫_ℂ * ⟪V i, V j⟫_ℂ).re
@@ -566,7 +566,7 @@ private lemma dm_sum_inner_deriv_symm {α β : Type*} [Fintype α] [Fintype β]
           refine Finset.sum_congr rfl fun i _ ↦ ?_
           rw [Matrix.frobenius_inner_smul_left, ← Complex.star_def, hc j i, mul_comm]
 
-/-- Exact energy dissipation identity (`Lemma 3.1`, `\eqref{C-15-1}`) for zero-frequency DM
+/-- Exact energy dissipation identity (`Lemma 3.1`, `Eq. (3.11)`) for zero-frequency DM
 trajectories `(B j, C j) = (0, 0)`. -/
 theorem lemma3_1_dmPotential_hasDerivWithinAt [NeZero N] {κ₁ κ₂ : ℝ}
     {U : ℝ → Fin N → Matrix d₁ d₂ ℂ} {V : ℝ → Fin N → Matrix d₃ d₄ ℂ}

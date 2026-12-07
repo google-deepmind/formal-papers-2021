@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Royee Yosibash and Ram Zamir,
-"Frame Codes For Distributed Coded Computation", arXiv:2102.03759 (v1),
+"Frame Codes For Distributed Coded Computation", arXiv:2102.03759 (v2),
 https://arxiv.org/abs/2102.03759. Original paper copyright (c) 2021 the author(s),
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -21,7 +21,7 @@ public import Papers.arxiv_2102_03759.CodingModel
 
 This module formalizes cyclic harmonic frames and polynomial codes represented as frames from
 Sections V-D and V-E (Definitions 1–4) of Royee Yosibash and Ram Zamir, *Frame Codes For
-Distributed Coded Computation* (`arXiv:2102.03759v1`), under standard Lean axioms.
+Distributed Coded Computation* (`arXiv:2102.03759v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -74,13 +74,13 @@ Distributed Coded Computation* (`arXiv:2102.03759v1`), under standard Lean axiom
 ## Formalization notes
 
 * Definition 3, equation `` (`main.tex:396`,
-  `arXiv:2102.03759v1`), writes $\omega^{(y_j + r b \alpha)/(b n)}$ with
+  `arXiv:2102.03759v2`), writes $\omega^{(y_j + r b \alpha)/(b n)}$ with
   $\omega = \exp(2\pi i / n)$ from eq. ``. Literally evaluated, this equals
   $\exp(2\pi i (y_j + r b \alpha)/(b n^2))$ (`literalNuspcSample`), producing $4 \neq 2$ distinct
   points for $n = 2, b = 1, r = 1, y = [0]$ (`literalNuspcSample_counterexample`). The intended
   exponent is $(y_j + r b \alpha)/b$, giving $\exp(2\pi i (y_j + r b \alpha)/(b n))$
   (`nuspcSample`).
-* Definition 3 (`main.tex:399`, `arXiv:2102.03759v1`) states that $|\mathbf{y}| = r$ keeps the
+* Definition 3 (`main.tex:399`, `arXiv:2102.03759v2`) states that $|\mathbf{y}| = r$ keeps the
   number of unique sample points equal to $n$. Even with `nuspcSample`, obtaining $n$ unique
   sample points additionally requires $r \mid n$ (`ncard_range_nuspcSample_eq`); for
   $n = 3, b = 2, r = 2$, $y = [0, 1]$ ($2 \nmid 3$), `nuspcSample` yields $6 \neq 3$ points

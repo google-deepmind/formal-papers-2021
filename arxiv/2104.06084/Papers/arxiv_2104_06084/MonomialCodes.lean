@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Kirill Ivanov, Rüdiger Urbanke, "On the
-   efficiency of polar-like decoding for symmetric codes", arXiv:2104.06084 (v1),
+   efficiency of polar-like decoding for symmetric codes", arXiv:2104.06084 (v4),
    https://arxiv.org/abs/2104.06084. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import TauCeti.InformationTheory.Coding.Binary.Basic
 # Binary Monomial Codes, Algebraic Normal Form, Polar Codes, and Reed–Muller Codes
 
 This module formalizes the foundational coding-theoretic definitions and identities of
-`arXiv:2104.06084v1` (Section II-A, "Boolean functions", and Section II-B, "Monomial and polynomial
+`arXiv:2104.06084v4` (Section II-A, "Boolean functions", and Section II-B, "Monomial and polynomial
 codes"):
 
 1. **Binary expansion (`bitVecOfFinEquiv`)**: the canonical bijection

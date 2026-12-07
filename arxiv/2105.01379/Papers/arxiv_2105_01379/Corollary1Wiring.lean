@@ -19,8 +19,8 @@ public import Papers.arxiv_2105_01379.MultiTargetTracking
 # End-to-End Wiring of Proposition 3 into Corollary 1 and Appendix D
 
 This module closes the end-to-end mathematical pipeline from `DataAssociation` and
-`RandomCoeffKalman` to `MultiTargetTracking` for Corollary 1 (``, Section 3.4) and
-Appendix D (``) of *Randomized Multiple Model Multiple Hypothesis Tracking*
+`RandomCoeffKalman` to `MultiTargetTracking` for Corollary 1 (Section 3.4) and
+Appendix D (Eq. A3) of *Randomized Multiple Model Multiple Hypothesis Tracking*
 (`arXiv:2105.01379v1`) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Main declarations
@@ -33,11 +33,15 @@ Appendix D (``) of *Randomized Multiple Model Multiple Hypothesis Tracking*
 - `Papers.arxiv_2105_01379.sharedSubPh`,
   `Papers.arxiv_2105_01379.reindex_meanStackedMeasMatrix_eq_partitioned`,
   `Papers.arxiv_2105_01379.reindex_multiTargetEffectiveMeasCov_eq_fromBlocks`,
+  `Papers.arxiv_2105_01379.reindex_rowwiseMultiTargetEffectiveMeasCov_eq_fromBlocks`,
   `Papers.arxiv_2105_01379.reindex_rcmkfPredCov_multiTarget_eq_fromBlocks`,
-  `Papers.arxiv_2105_01379.corollary_1_partially_shared`: partially-shared measurement and
-  covariance block decompositions deriving Appendix D (``) directly from `Ph` and
-  `Pf`.
-- `Papers.arxiv_2105_01379.corollary_1_of_proposition_3`,
+  `Papers.arxiv_2105_01379.corollary_1_partially_shared`,
+  `Papers.arxiv_2105_01379.corollary_1_partially_shared_rowwise`: partially-shared measurement and
+  covariance block decompositions deriving Appendix D (Eq. A3) directly from `Ph` and
+  `Pf` under both the target-wise Section 3.4 remark and the row-wise Section 3.2 / Appendix D
+  formulation.
+- `Papers.arxiv_2105_01379.rowwiseMultiTargetEffectiveMeasCov_of_ipFeasible`,
+  `Papers.arxiv_2105_01379.corollary_1_of_proposition_3`,
   `Papers.arxiv_2105_01379.corollary_1_of_proposition_3_strict`,
   `Papers.arxiv_2105_01379.corollary_1_concrete_two_target_witness`: end-to-end wiring from
   Proposition 3 to unshared Corollary 1 decoupling (with strict LP-uniqueness and concrete
@@ -45,12 +49,18 @@ Appendix D (``) of *Randomized Multiple Model Multiple Hypothesis Tracking*
 
 ## Source correspondence
 
-- Section 3.4 (``, Proposition 3 ``), Sections 3.2–3.3
-  (``, ``), and Appendix D (``).
+- Section 3.4 (Corollary 1, Proposition 3, Eqs. 3.31–3.42), Sections 3.2–3.3
+  (Eqs. 3.22–3.30), and Appendix D (Eq. A3).
 
 ## Formalization notes
 
-None.
+- Both the target-wise remark formulation (`multiTargetEffectiveMeasCov`) and the row-wise
+  Section 3.2 / Eq. (3.38) / Appendix D formulation (`rowwiseMultiTargetEffectiveMeasCov`) are
+  decoupled into Appendix D block-diagonal form and coincide with `blockDiagRect Rk` in the
+  unshared IP-optimal regime.
+- `corollary_1_of_proposition_3` and `corollary_1_of_proposition_3_strict` make valid-measurement
+  coverage explicit via `hCovMeas : ∀ r : Fin (R 0), ∃ τ : Fin T, rStar τ 0 = r.succ` (every
+  retained valid measurement at scan 1 is assigned to a confirmed target).
 -/
 
 public section
@@ -497,59 +507,56 @@ private theorem fromBlocks_one_eq {α β : Type*} [DecidableEq α] [DecidableEq 
     (1 : Matrix (α ⊕ β) (α ⊕ β) ℝ) = fromBlocks 1 0 0 1 := by
   ext i j; rcases i with i | i <;> rcases j with j | j <;> simp [Matrix.one_apply]
 
-/-- **Corollary 1 (Partially-Shared Measurements, Appendix D Eq. A3).** -/
-theorem corollary_1_partially_shared {U Sh Tsh S1 n m : Type*}
+private def partiallySharedDecouplingProp {U Sh Tsh n m : Type*}
     [Fintype U] [DecidableEq U] [Fintype Sh] [DecidableEq Sh] [Fintype Tsh] [DecidableEq Tsh]
-    [Fintype n] [DecidableEq n] [Fintype m] [Fintype S1]
-    (H : Matrix m n ℝ) (Ph : (U ⊕ Tsh) → Option (U ⊕ Sh) → ℝ)
-    (Rk : (U ⊕ Sh) → Matrix m m ℝ) (ExxTarget : (U ⊕ Tsh) → Matrix n n ℝ)
-    (Pf : (U ⊕ Tsh) → S1 → ℝ) (Fk Qk : S1 → Matrix n n ℝ)
-    (PTarget : (U ⊕ Tsh) → Matrix n n ℝ)
+    [Fintype n] [DecidableEq n] [Fintype m]
+    (H : Matrix m n ℝ) (Ph : (U ⊕ Tsh) → Option (U ⊕ Sh) → ℝ) (Rk : (U ⊕ Sh) → Matrix m m ℝ)
+    (PpredMulti : Matrix ((U ⊕ Tsh) × n) ((U ⊕ Tsh) × n) ℝ)
+    (PpredUnsh : U → Matrix n n ℝ) (PpredSh : Tsh → Matrix n n ℝ)
+    (Rtilde : Matrix ((U ⊕ Sh) × m) ((U ⊕ Sh) × m) ℝ)
+    (RtildeSh : Matrix (Sh × m) (Sh × m) ℝ) : Prop :=
+  let eR := Equiv.sumProdDistrib U Sh m
+  let eT := Equiv.sumProdDistrib U Tsh n
+  let Hbar := meanStackedMeasMatrix H Ph
+  let HbarSh := meanStackedMeasMatrix H (sharedSubPh Ph)
+  (rcmkfInnovCov Hbar PpredMulti Rtilde).reindex eR eR =
+    partitionedInnovCov (unsharedTargetInnovBlock H PpredUnsh (fun u ↦ Rk (Sum.inl u)))
+      (rcmkfInnovCov HbarSh (blockDiagRect PpredSh) RtildeSh) ∧
+  ((rcmkfInnovCov Hbar PpredMulti Rtilde).pinv).reindex eR eR =
+    partitionedInnovCov
+      (fun u ↦ (unsharedTargetInnovBlock H PpredUnsh (fun u ↦ Rk (Sum.inl u)) u).pinv)
+      (rcmkfInnovCov HbarSh (blockDiagRect PpredSh) RtildeSh).pinv ∧
+  (rcmkfGain Hbar PpredMulti Rtilde).reindex eT eR =
+    fromBlocks (blockDiagRect (fun u ↦ rcmkfGain H (PpredUnsh u) (Rk (Sum.inl u)))) 0 0
+      (rcmkfGain HbarSh (blockDiagRect PpredSh) RtildeSh) ∧
+  (rcmkfUpdateCov Hbar PpredMulti Rtilde).reindex eT eT =
+    fromBlocks (blockDiagRect (fun u ↦ rcmkfUpdateCov H (PpredUnsh u) (Rk (Sum.inl u)))) 0 0
+      (rcmkfUpdateCov HbarSh (blockDiagRect PpredSh) RtildeSh) ∧
+  blockInversionComplexity (Fintype.card (U ⊕ Sh)) (Fintype.card Sh) (Fintype.card m) =
+    Fintype.card U * (Fintype.card m) ^ 3 + (Fintype.card Sh * Fintype.card m) ^ 3 ∧
+  blockInversionComplexity (Fintype.card (U ⊕ Sh)) (Fintype.card Sh) (Fintype.card m) ≤
+    fullInversionComplexity (Fintype.card (U ⊕ Sh)) (Fintype.card m)
+
+private lemma corollary_1_partially_shared_core {U Sh Tsh n m : Type*}
+    [Fintype U] [DecidableEq U] [Fintype Sh] [DecidableEq Sh] [Fintype Tsh] [DecidableEq Tsh]
+    [Fintype n] [DecidableEq n] [Fintype m]
+    (H : Matrix m n ℝ) (Ph : (U ⊕ Tsh) → Option (U ⊕ Sh) → ℝ) (Rk : (U ⊕ Sh) → Matrix m m ℝ)
+    (PpredMulti : Matrix ((U ⊕ Tsh) × n) ((U ⊕ Tsh) × n) ℝ)
+    (PpredUnsh : U → Matrix n n ℝ) (PpredSh : Tsh → Matrix n n ℝ)
+    (Rtilde : Matrix ((U ⊕ Sh) × m) ((U ⊕ Sh) × m) ℝ) (RtildeSh : Matrix (Sh × m) (Sh × m) ℝ)
     (hUnsh : ∀ u : U,
       Ph (Sum.inl u) (some (Sum.inl u)) = 1 ∧
         ∀ rOpt, rOpt ≠ some (Sum.inl u) → Ph (Sum.inl u) rOpt = 0)
-    (hShZero : ∀ (t : Tsh) (u : U), Ph (Sum.inr t) (some (Sum.inl u)) = 0) :
-    let eR := Equiv.sumProdDistrib U Sh m
-    let eT := Equiv.sumProdDistrib U Tsh n
-    let Hbar := meanStackedMeasMatrix H Ph
-    let Rtilde := multiTargetEffectiveMeasCov H Ph Rk ExxTarget
-    let PpredMulti := rcmkfPredCov (meanMultiTargetStateMatrix Pf Fk) (blockDiagRect PTarget)
-      (multiTargetEffectiveProcessCov Pf Fk Qk ExxTarget)
-    let PpredUnsh : U → Matrix n n ℝ := fun u ↦
-      rcmkfPredCov (meanTargetStateMatrix Pf Fk (Sum.inl u)) (PTarget (Sum.inl u))
-        (targetEffectiveProcessCov Pf Fk Qk ExxTarget (Sum.inl u))
-    let PpredSh : Tsh → Matrix n n ℝ := fun t ↦
-      rcmkfPredCov (meanTargetStateMatrix Pf Fk (Sum.inr t)) (PTarget (Sum.inr t))
-        (targetEffectiveProcessCov Pf Fk Qk ExxTarget (Sum.inr t))
-    let HbarSh := meanStackedMeasMatrix H (sharedSubPh Ph)
-    let RtildeSh := multiTargetEffectiveMeasCov H (sharedSubPh Ph)
-      (fun s ↦ Rk (Sum.inr s)) (fun t ↦ ExxTarget (Sum.inr t))
-    (rcmkfInnovCov Hbar PpredMulti Rtilde).reindex eR eR =
-      partitionedInnovCov (unsharedTargetInnovBlock H PpredUnsh (fun u ↦ Rk (Sum.inl u)))
-        (rcmkfInnovCov HbarSh (blockDiagRect PpredSh) RtildeSh) ∧
-    ((rcmkfInnovCov Hbar PpredMulti Rtilde).pinv).reindex eR eR =
-      partitionedInnovCov
-        (fun u ↦ (unsharedTargetInnovBlock H PpredUnsh (fun u ↦ Rk (Sum.inl u)) u).pinv)
-        (rcmkfInnovCov HbarSh (blockDiagRect PpredSh) RtildeSh).pinv ∧
-    (rcmkfGain Hbar PpredMulti Rtilde).reindex eT eR =
-      fromBlocks (blockDiagRect (fun u ↦ rcmkfGain H (PpredUnsh u) (Rk (Sum.inl u)))) 0 0
-        (rcmkfGain HbarSh (blockDiagRect PpredSh) RtildeSh) ∧
-    (rcmkfUpdateCov Hbar PpredMulti Rtilde).reindex eT eT =
-      fromBlocks (blockDiagRect (fun u ↦ rcmkfUpdateCov H (PpredUnsh u) (Rk (Sum.inl u)))) 0 0
-        (rcmkfUpdateCov HbarSh (blockDiagRect PpredSh) RtildeSh) ∧
-    blockInversionComplexity (Fintype.card (U ⊕ Sh)) (Fintype.card Sh) (Fintype.card m) =
-      Fintype.card U * (Fintype.card m) ^ 3 + (Fintype.card Sh * Fintype.card m) ^ 3 ∧
-    blockInversionComplexity (Fintype.card (U ⊕ Sh)) (Fintype.card Sh) (Fintype.card m) ≤
-      fullInversionComplexity (Fintype.card (U ⊕ Sh)) (Fintype.card m) := by
-  intro eR eT Hbar Rtilde PpredMulti PpredUnsh PpredSh HbarSh RtildeSh
+    (hShZero : ∀ (t : Tsh) (u : U), Ph (Sum.inr t) (some (Sum.inl u)) = 0)
+    (hP : PpredMulti.reindex (Equiv.sumProdDistrib U Tsh n) (Equiv.sumProdDistrib U Tsh n) =
+      fromBlocks (blockDiagRect PpredUnsh) 0 0 (blockDiagRect PpredSh))
+    (hR : Rtilde.reindex (Equiv.sumProdDistrib U Sh m) (Equiv.sumProdDistrib U Sh m) =
+      fromBlocks (blockDiagRect (fun u ↦ Rk (Sum.inl u))) 0 0 RtildeSh) :
+    partiallySharedDecouplingProp H Ph Rk PpredMulti PpredUnsh PpredSh Rtilde RtildeSh := by
+  unfold partiallySharedDecouplingProp
+  intro eR eT Hbar HbarSh
   have hH : Hbar.reindex eR eT = partitionedMeanMeasMatrix H HbarSh :=
     reindex_meanStackedMeasMatrix_eq_partitioned H Ph hUnsh hShZero
-  have hR : Rtilde.reindex eR eR =
-      fromBlocks (blockDiagRect (fun u ↦ Rk (Sum.inl u))) 0 0 RtildeSh :=
-    reindex_multiTargetEffectiveMeasCov_eq_fromBlocks H Ph Rk ExxTarget hUnsh hShZero
-  have hP : PpredMulti.reindex eT eT =
-      fromBlocks (blockDiagRect PpredUnsh) 0 0 (blockDiagRect PpredSh) :=
-    reindex_rcmkfPredCov_multiTarget_eq_fromBlocks Pf Fk Qk PTarget ExxTarget
   have hInnov : (rcmkfInnovCov Hbar PpredMulti Rtilde).reindex eR eR =
       partitionedInnovCov (unsharedTargetInnovBlock H PpredUnsh (fun u ↦ Rk (Sum.inl u)))
         (rcmkfInnovCov HbarSh (blockDiagRect PpredSh) RtildeSh) := by
@@ -594,6 +601,196 @@ theorem corollary_1_partially_shared {U Sh Tsh S1 n m : Type*}
   refine ⟨hInnov, hPinv, hGain, hUpd, ?_, ?_⟩
   · simp [blockInversionComplexity_def, Fintype.card_sum]
   · exact blockInversionComplexity_le_fullInversionComplexity (by simp [Fintype.card_sum]) _
+
+/-- **Corollary 1 (Partially-Shared Measurements, Appendix D Eq. A3).** -/
+theorem corollary_1_partially_shared {U Sh Tsh S1 n m : Type*}
+    [Fintype U] [DecidableEq U] [Fintype Sh] [DecidableEq Sh] [Fintype Tsh] [DecidableEq Tsh]
+    [Fintype n] [DecidableEq n] [Fintype m] [Fintype S1]
+    (H : Matrix m n ℝ) (Ph : (U ⊕ Tsh) → Option (U ⊕ Sh) → ℝ)
+    (Rk : (U ⊕ Sh) → Matrix m m ℝ) (ExxTarget : (U ⊕ Tsh) → Matrix n n ℝ)
+    (Pf : (U ⊕ Tsh) → S1 → ℝ) (Fk Qk : S1 → Matrix n n ℝ)
+    (PTarget : (U ⊕ Tsh) → Matrix n n ℝ)
+    (hUnsh : ∀ u : U,
+      Ph (Sum.inl u) (some (Sum.inl u)) = 1 ∧
+        ∀ rOpt, rOpt ≠ some (Sum.inl u) → Ph (Sum.inl u) rOpt = 0)
+    (hShZero : ∀ (t : Tsh) (u : U), Ph (Sum.inr t) (some (Sum.inl u)) = 0) :
+    let eR := Equiv.sumProdDistrib U Sh m
+    let eT := Equiv.sumProdDistrib U Tsh n
+    let Hbar := meanStackedMeasMatrix H Ph
+    let Rtilde := multiTargetEffectiveMeasCov H Ph Rk ExxTarget
+    let PpredMulti := rcmkfPredCov (meanMultiTargetStateMatrix Pf Fk) (blockDiagRect PTarget)
+      (multiTargetEffectiveProcessCov Pf Fk Qk ExxTarget)
+    let PpredUnsh : U → Matrix n n ℝ := fun u ↦
+      rcmkfPredCov (meanTargetStateMatrix Pf Fk (Sum.inl u)) (PTarget (Sum.inl u))
+        (targetEffectiveProcessCov Pf Fk Qk ExxTarget (Sum.inl u))
+    let PpredSh : Tsh → Matrix n n ℝ := fun t ↦
+      rcmkfPredCov (meanTargetStateMatrix Pf Fk (Sum.inr t)) (PTarget (Sum.inr t))
+        (targetEffectiveProcessCov Pf Fk Qk ExxTarget (Sum.inr t))
+    let HbarSh := meanStackedMeasMatrix H (sharedSubPh Ph)
+    let RtildeSh := multiTargetEffectiveMeasCov H (sharedSubPh Ph)
+      (fun s ↦ Rk (Sum.inr s)) (fun t ↦ ExxTarget (Sum.inr t))
+    (rcmkfInnovCov Hbar PpredMulti Rtilde).reindex eR eR =
+      partitionedInnovCov (unsharedTargetInnovBlock H PpredUnsh (fun u ↦ Rk (Sum.inl u)))
+        (rcmkfInnovCov HbarSh (blockDiagRect PpredSh) RtildeSh) ∧
+    ((rcmkfInnovCov Hbar PpredMulti Rtilde).pinv).reindex eR eR =
+      partitionedInnovCov
+        (fun u ↦ (unsharedTargetInnovBlock H PpredUnsh (fun u ↦ Rk (Sum.inl u)) u).pinv)
+        (rcmkfInnovCov HbarSh (blockDiagRect PpredSh) RtildeSh).pinv ∧
+    (rcmkfGain Hbar PpredMulti Rtilde).reindex eT eR =
+      fromBlocks (blockDiagRect (fun u ↦ rcmkfGain H (PpredUnsh u) (Rk (Sum.inl u)))) 0 0
+        (rcmkfGain HbarSh (blockDiagRect PpredSh) RtildeSh) ∧
+    (rcmkfUpdateCov Hbar PpredMulti Rtilde).reindex eT eT =
+      fromBlocks (blockDiagRect (fun u ↦ rcmkfUpdateCov H (PpredUnsh u) (Rk (Sum.inl u)))) 0 0
+        (rcmkfUpdateCov HbarSh (blockDiagRect PpredSh) RtildeSh) ∧
+    blockInversionComplexity (Fintype.card (U ⊕ Sh)) (Fintype.card Sh) (Fintype.card m) =
+      Fintype.card U * (Fintype.card m) ^ 3 + (Fintype.card Sh * Fintype.card m) ^ 3 ∧
+    blockInversionComplexity (Fintype.card (U ⊕ Sh)) (Fintype.card Sh) (Fintype.card m) ≤
+      fullInversionComplexity (Fintype.card (U ⊕ Sh)) (Fintype.card m) :=
+  corollary_1_partially_shared_core H Ph Rk _ _ _ _ _ hUnsh hShZero
+    (reindex_rcmkfPredCov_multiTarget_eq_fromBlocks Pf Fk Qk PTarget ExxTarget)
+    (reindex_multiTargetEffectiveMeasCov_eq_fromBlocks H Ph Rk ExxTarget hUnsh hShZero)
+
+private lemma rowwise_shared_quad_eq {U Tsh n m : Type*}
+    [Fintype U] [Fintype Tsh] [Fintype n]
+    (A : Matrix m ((U ⊕ Tsh) × n) ℝ) (B : Matrix m (Tsh × n) ℝ)
+    (Exx : Matrix ((U ⊕ Tsh) × n) ((U ⊕ Tsh) × n) ℝ)
+    (hLeft : ∀ (i : m) (u : U) (j : n), A i (Sum.inl u, j) = 0)
+    (hRight : ∀ (i : m) (t : Tsh) (j : n), A i (Sum.inr t, j) = B i (t, j)) :
+    A * Exx * Aᵀ =
+      B * Exx.submatrix (fun p : Tsh × n ↦ (Sum.inr p.1, p.2))
+            (fun p : Tsh × n ↦ (Sum.inr p.1, p.2)) * Bᵀ := by
+  ext i₁ i₂
+  simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.submatrix_apply,
+    Fintype.sum_prod_type, Fintype.sum_sum_type]
+  rw [Finset.sum_eq_zero (fun u₂ _ ↦ Finset.sum_eq_zero fun j₂ _ ↦ by simp [hLeft i₂ u₂ j₂]),
+    zero_add]
+  refine Finset.sum_congr rfl fun t₂ _ ↦ Finset.sum_congr rfl fun j₂ _ ↦ ?_
+  rw [Finset.sum_eq_zero (fun u₁ _ ↦ Finset.sum_eq_zero fun j₁ _ ↦ by simp [hLeft i₁ u₁ j₁]),
+    zero_add, hRight i₂ t₂ j₂]
+  refine congrArg (· * B i₂ (t₂, j₂))
+    (Finset.sum_congr rfl fun t₁ _ ↦ Finset.sum_congr rfl fun j₁ _ ↦ by rw [hRight i₁ t₁ j₁])
+
+private lemma rowwiseMeasNoiseBlockCov_inr_eq {U Sh Tsh n m : Type*}
+    [Fintype U] [DecidableEq U] [Fintype Tsh] [DecidableEq Tsh] [Fintype n]
+    (H : Matrix m n ℝ) (Ph : (U ⊕ Tsh) → Option (U ⊕ Sh) → ℝ)
+    (Rk : (U ⊕ Sh) → Matrix m m ℝ) (Exx : Matrix ((U ⊕ Tsh) × n) ((U ⊕ Tsh) × n) ℝ)
+    (hUnsh : ∀ u : U,
+      Ph (Sum.inl u) (some (Sum.inl u)) = 1 ∧
+        ∀ rOpt, rOpt ≠ some (Sum.inl u) → Ph (Sum.inl u) rOpt = 0) (s : Sh) :
+    rowwiseMeasNoiseBlockCov H Ph Rk Exx (Sum.inr s) =
+      rowwiseMeasNoiseBlockCov H (sharedSubPh Ph) (fun s' ↦ Rk (Sum.inr s'))
+        (Exx.submatrix (fun p : Tsh × n ↦ (Sum.inr p.1, p.2))
+          (fun p : Tsh × n ↦ (Sum.inr p.1, p.2))) s := by
+  have hUzero : ∀ u : U, Ph (Sum.inl u) (some (Sum.inr s)) = 0 :=
+    fun u ↦ (hUnsh u).2 (some (Sum.inr s)) (by simp)
+  have hSumEq : ∑ τ : U ⊕ Tsh, Ph τ (some (Sum.inr s)) =
+      ∑ t : Tsh, sharedSubPh Ph t (some s) := by
+    rw [Fintype.sum_sum_type, Finset.sum_eq_zero (fun u _ ↦ hUzero u), zero_add]
+    exact Finset.sum_congr rfl fun t _ ↦ (sharedSubPh_some Ph t s).symm
+  have hMeanQ : meanMeasRow H Ph (Sum.inr s) * Exx * (meanMeasRow H Ph (Sum.inr s))ᵀ =
+      meanMeasRow H (sharedSubPh Ph) s *
+        Exx.submatrix (fun p : Tsh × n ↦ (Sum.inr p.1, p.2))
+          (fun p : Tsh × n ↦ (Sum.inr p.1, p.2)) *
+        (meanMeasRow H (sharedSubPh Ph) s)ᵀ :=
+    rowwise_shared_quad_eq _ _ Exx (fun i u j ↦ by simp [hUzero u])
+      (fun i t j ↦ by simp [sharedSubPh_some])
+  have hTermQ : ∀ t : Tsh,
+      (measRowRealization H (some (Sum.inr t)) - meanMeasRow H Ph (Sum.inr s)) * Exx *
+          (measRowRealization H (some (Sum.inr t)) - meanMeasRow H Ph (Sum.inr s))ᵀ =
+        (measRowRealization H (some t) - meanMeasRow H (sharedSubPh Ph) s) *
+          Exx.submatrix (fun p : Tsh × n ↦ (Sum.inr p.1, p.2))
+            (fun p : Tsh × n ↦ (Sum.inr p.1, p.2)) *
+          (measRowRealization H (some t) - meanMeasRow H (sharedSubPh Ph) s)ᵀ := fun t ↦
+    rowwise_shared_quad_eq _ _ Exx (fun i u j ↦ by simp [hUzero u])
+      (fun i t' j ↦ by simp [sharedSubPh_some])
+  rw [rowwiseMeasNoiseBlockCov_def, rowwiseMeasNoiseBlockCov_def, Fintype.sum_sum_type,
+    Finset.sum_eq_zero (fun u _ ↦ by rw [hUzero u, zero_smul]), zero_add, hSumEq, hMeanQ]
+  simp_rw [hTermQ, sharedSubPh_some]
+
+/-- Deriving block-diagonal `rowwiseMultiTargetEffectiveMeasCov` (Section 3.2, Eq. 3.38, and
+Appendix D) directly from `Ph`, `Rk`, and `Exx` under partially-shared associations. -/
+theorem reindex_rowwiseMultiTargetEffectiveMeasCov_eq_fromBlocks {U Sh Tsh n m : Type*}
+    [Fintype U] [DecidableEq U] [DecidableEq Sh] [Fintype Tsh] [DecidableEq Tsh]
+    [Fintype n] (H : Matrix m n ℝ) (Ph : (U ⊕ Tsh) → Option (U ⊕ Sh) → ℝ)
+    (Rk : (U ⊕ Sh) → Matrix m m ℝ) (Exx : Matrix ((U ⊕ Tsh) × n) ((U ⊕ Tsh) × n) ℝ)
+    (hUnsh : ∀ u : U,
+      Ph (Sum.inl u) (some (Sum.inl u)) = 1 ∧
+        ∀ rOpt, rOpt ≠ some (Sum.inl u) → Ph (Sum.inl u) rOpt = 0)
+    (hShZero : ∀ (t : Tsh) (u : U), Ph (Sum.inr t) (some (Sum.inl u)) = 0) :
+    (rowwiseMultiTargetEffectiveMeasCov H Ph Rk Exx).reindex
+        (Equiv.sumProdDistrib U Sh m) (Equiv.sumProdDistrib U Sh m) =
+      fromBlocks (blockDiagRect (fun u ↦ Rk (Sum.inl u))) 0 0
+        (rowwiseMultiTargetEffectiveMeasCov H (sharedSubPh Ph) (fun s ↦ Rk (Sum.inr s))
+          (Exx.submatrix (fun p : Tsh × n ↦ (Sum.inr p.1, p.2))
+            (fun p : Tsh × n ↦ (Sum.inr p.1, p.2)))) := by
+  rw [rowwiseMultiTargetEffectiveMeasCov_def, reindex_blockDiagRect,
+    rowwiseMultiTargetEffectiveMeasCov_def]
+  have hInl : (fun u ↦ rowwiseMeasNoiseBlockCov H Ph Rk Exx (Sum.inl u)) =
+      fun u ↦ Rk (Sum.inl u) := funext fun u ↦
+    rowwiseMeasNoiseBlockCov_of_deterministic H Ph Rk Exx (Sum.inl u) (Sum.inl u) (hUnsh u).1
+      fun τ hτ ↦ by
+        rcases τ with u' | t
+        · exact (hUnsh u').2 (some (Sum.inl u)) (by simp [Ne.symm (by simpa using hτ)])
+        · exact hShZero t u
+  have hInr : (fun s ↦ rowwiseMeasNoiseBlockCov H Ph Rk Exx (Sum.inr s)) =
+      fun s ↦ rowwiseMeasNoiseBlockCov H (sharedSubPh Ph) (fun s' ↦ Rk (Sum.inr s'))
+        (Exx.submatrix (fun p : Tsh × n ↦ (Sum.inr p.1, p.2))
+          (fun p : Tsh × n ↦ (Sum.inr p.1, p.2))) s :=
+    funext fun s ↦ rowwiseMeasNoiseBlockCov_inr_eq H Ph Rk Exx hUnsh s
+  rw [hInl, hInr]
+
+/-- **Corollary 1 (Partially-Shared Measurements, Row-Wise Section 3.2 / Appendix D Eq. A3).**
+In the row-wise formulation, `\widetilde{\mathbf{R}}_{k+1}` has block-diagonal `m × m` blocks
+across all measurements, decoupling cleanly into unshared `Rk (Sum.inl u)` blocks and the shared
+block-diagonal `RtildeSh`. -/
+theorem corollary_1_partially_shared_rowwise {U Sh Tsh S1 n m : Type*}
+    [Fintype U] [DecidableEq U] [Fintype Sh] [DecidableEq Sh] [Fintype Tsh] [DecidableEq Tsh]
+    [Fintype n] [DecidableEq n] [Fintype m] [Fintype S1]
+    (H : Matrix m n ℝ) (Ph : (U ⊕ Tsh) → Option (U ⊕ Sh) → ℝ)
+    (Rk : (U ⊕ Sh) → Matrix m m ℝ) (Exx : Matrix ((U ⊕ Tsh) × n) ((U ⊕ Tsh) × n) ℝ)
+    (Pf : (U ⊕ Tsh) → S1 → ℝ) (Fk Qk : S1 → Matrix n n ℝ)
+    (PTarget ExxTarget : (U ⊕ Tsh) → Matrix n n ℝ)
+    (hUnsh : ∀ u : U,
+      Ph (Sum.inl u) (some (Sum.inl u)) = 1 ∧
+        ∀ rOpt, rOpt ≠ some (Sum.inl u) → Ph (Sum.inl u) rOpt = 0)
+    (hShZero : ∀ (t : Tsh) (u : U), Ph (Sum.inr t) (some (Sum.inl u)) = 0) :
+    let eR := Equiv.sumProdDistrib U Sh m
+    let eT := Equiv.sumProdDistrib U Tsh n
+    let Hbar := meanStackedMeasMatrix H Ph
+    let Rtilde := rowwiseMultiTargetEffectiveMeasCov H Ph Rk Exx
+    let PpredMulti := rcmkfPredCov (meanMultiTargetStateMatrix Pf Fk) (blockDiagRect PTarget)
+      (multiTargetEffectiveProcessCov Pf Fk Qk ExxTarget)
+    let PpredUnsh : U → Matrix n n ℝ := fun u ↦
+      rcmkfPredCov (meanTargetStateMatrix Pf Fk (Sum.inl u)) (PTarget (Sum.inl u))
+        (targetEffectiveProcessCov Pf Fk Qk ExxTarget (Sum.inl u))
+    let PpredSh : Tsh → Matrix n n ℝ := fun t ↦
+      rcmkfPredCov (meanTargetStateMatrix Pf Fk (Sum.inr t)) (PTarget (Sum.inr t))
+        (targetEffectiveProcessCov Pf Fk Qk ExxTarget (Sum.inr t))
+    let HbarSh := meanStackedMeasMatrix H (sharedSubPh Ph)
+    let RtildeSh := rowwiseMultiTargetEffectiveMeasCov H (sharedSubPh Ph)
+      (fun s ↦ Rk (Sum.inr s))
+      (Exx.submatrix (fun p : Tsh × n ↦ (Sum.inr p.1, p.2))
+        (fun p : Tsh × n ↦ (Sum.inr p.1, p.2)))
+    (rcmkfInnovCov Hbar PpredMulti Rtilde).reindex eR eR =
+      partitionedInnovCov (unsharedTargetInnovBlock H PpredUnsh (fun u ↦ Rk (Sum.inl u)))
+        (rcmkfInnovCov HbarSh (blockDiagRect PpredSh) RtildeSh) ∧
+    ((rcmkfInnovCov Hbar PpredMulti Rtilde).pinv).reindex eR eR =
+      partitionedInnovCov
+        (fun u ↦ (unsharedTargetInnovBlock H PpredUnsh (fun u ↦ Rk (Sum.inl u)) u).pinv)
+        (rcmkfInnovCov HbarSh (blockDiagRect PpredSh) RtildeSh).pinv ∧
+    (rcmkfGain Hbar PpredMulti Rtilde).reindex eT eR =
+      fromBlocks (blockDiagRect (fun u ↦ rcmkfGain H (PpredUnsh u) (Rk (Sum.inl u)))) 0 0
+        (rcmkfGain HbarSh (blockDiagRect PpredSh) RtildeSh) ∧
+    (rcmkfUpdateCov Hbar PpredMulti Rtilde).reindex eT eT =
+      fromBlocks (blockDiagRect (fun u ↦ rcmkfUpdateCov H (PpredUnsh u) (Rk (Sum.inl u)))) 0 0
+        (rcmkfUpdateCov HbarSh (blockDiagRect PpredSh) RtildeSh) ∧
+    blockInversionComplexity (Fintype.card (U ⊕ Sh)) (Fintype.card Sh) (Fintype.card m) =
+      Fintype.card U * (Fintype.card m) ^ 3 + (Fintype.card Sh * Fintype.card m) ^ 3 ∧
+    blockInversionComplexity (Fintype.card (U ⊕ Sh)) (Fintype.card Sh) (Fintype.card m) ≤
+      fullInversionComplexity (Fintype.card (U ⊕ Sh)) (Fintype.card m) :=
+  corollary_1_partially_shared_core H Ph Rk _ _ _ _ _ hUnsh hShZero
+    (reindex_rcmkfPredCov_multiTarget_eq_fromBlocks Pf Fk Qk PTarget ExxTarget)
+    (reindex_rowwiseMultiTargetEffectiveMeasCov_eq_fromBlocks H Ph Rk Exx hUnsh hShZero)
 
 end PartiallySharedCorollary1
 
@@ -1047,6 +1244,41 @@ theorem corollary_1_of_proposition_3_strict {T N : ℕ} {S R : Fin (N + 1) → �
   have hPfEq := modelAssocProbConfirmed_eq_of_confirmed_eq hEq
   refine ⟨hEq, ?_⟩
   simpa only [hPhEq, hPfEq] using hDecStar
+
+/-- Under any IP-feasible assignment `ρStar` covering every valid first-scan measurement
+`r : Fin (R 0)`, the row-wise Section 3.2 / Appendix D covariance
+`rowwiseMultiTargetEffectiveMeasCov` collapses to `blockDiagRect Rk` and coincides with
+`multiTargetEffectiveMeasCov`. -/
+theorem rowwiseMultiTargetEffectiveMeasCov_of_ipFeasible {T N : ℕ} {S R : Fin (N + 1) → ℕ}
+    {n m : Type*} [Fintype n] {ρStar : HypothesisMap T (N + 1) S R} (hip : IsIPFeasible ρStar)
+    (sStar : Fin T → ModelTuple (N + 1) S) (rStar : Fin T → MeasTuple (N + 1) R)
+    (hone : ∀ τ : Fin T, ρStar τ.succ (sStar τ) (rStar τ) = 1)
+    (hCovMeas : ∀ r : Fin (R 0), ∃ τ : Fin T, rStar τ 0 = r.succ)
+    (H : Matrix m n ℝ) (Rk : Fin (R 0) → Matrix m m ℝ)
+    (Exx : Matrix (Fin T × n) (Fin T × n) ℝ) (ExxTarget : Fin T → Matrix n n ℝ) :
+    rowwiseMultiTargetEffectiveMeasCov H (measAssocProbOption ρStar) Rk Exx =
+        blockDiagRect Rk ∧
+      rowwiseMultiTargetEffectiveMeasCov H (measAssocProbOption ρStar) Rk Exx =
+        multiTargetEffectiveMeasCov H (measAssocProbOption ρStar) Rk ExxTarget := by
+  obtain ⟨τOfMeas, hτ, _⟩ := firstScan_assignment_existsUnique hip sStar rStar hone hCovMeas
+  have hDet : ∀ r : Fin (R 0), ∃ τ0 : Fin T,
+      measAssocProbOption ρStar τ0 (some r) = 1 ∧
+        ∀ τ, τ ≠ τ0 → measAssocProbOption ρStar τ (some r) = 0 := by
+    intro r
+    refine ⟨τOfMeas r, ?_, ?_⟩
+    · rw [measAssocProbOption_of_eq_one hip.isLPFeasible (τOfMeas r)
+        (sStar (τOfMeas r)) (rStar (τOfMeas r)) (hone (τOfMeas r)) (some r)]
+      simp [hτ r]
+    · intro τ hne
+      rw [measAssocProbOption_of_eq_one hip.isLPFeasible τ (sStar τ) (rStar τ) (hone τ) (some r)]
+      have hnr : r.succ ≠ rStar τ 0 := fun heq ↦
+        hne ((firstScan_target_eq_iff hip sStar rStar hone τOfMeas hτ τ r).mp heq.symm)
+      simp [hnr]
+  have hRow := rowwiseMultiTargetEffectiveMeasCov_of_unshared H (measAssocProbOption ρStar)
+    Rk Exx hDet
+  have hCol := multiTargetEffectiveMeasCov_of_ipFeasible hip sStar rStar hone τOfMeas hτ
+    H Rk ExxTarget
+  exact ⟨hRow, hRow.trans hCol.symm⟩
 
 end Proposition3ToCorollary1
 

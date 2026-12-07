@@ -1,7 +1,9 @@
-# Formalization of `arXiv:2106.10022v1` (`LocalAdaSEG`)
+# Formalization of `arXiv:2106.10022v2` (`LocalAdaSEG`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Formalization in Lean 4 of Luofeng Liao, Li Shen, Jia Duan, Mladen Kolar, and Dacheng Tao,
-*"Local AdaGrad-Type Algorithm for Stochastic Convex-Concave Optimization"* (`arXiv:2106.10022v1`),
+*"Local AdaGrad-Type Algorithm for Stochastic Convex-Concave Optimization"* (`arXiv:2106.10022v2`),
 verified entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
@@ -9,14 +11,14 @@ verified entirely under standard Lean axioms (`propext`, `Classical.choice`, `Qu
 - **Title**: *Local AdaGrad-Type Algorithm for Stochastic Convex-Concave Optimization*
 - **Author(s)**: Luofeng Liao, Li Shen, Jia Duan, Mladen Kolar, Dacheng Tao
 - **Copyright**: Copyright © 2021 Luofeng Liao, Li Shen, Jia Duan, Mladen Kolar, Dacheng Tao (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.10022 (`arXiv:2106.10022v1`); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2106.10022 (`arXiv:2106.10022v2`); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Mathematical scope**: Covers all formal definitions, assumptions, algorithm specifications, intermediate lemmas, main convergence theorems, and theoretical remarks in `sn-article.tex` (`arXiv:2106.10022v1`), including:
+- **Mathematical scope**: Covers all formal definitions, assumptions, algorithm specifications, intermediate lemmas, main convergence theorems, and theoretical remarks in `sn-article.tex` (`arXiv:2106.10022v2`), including:
   - Problem setup, duality gap, minimax duality, and Assumptions 1–4 (bounded domain, bounded stochastic gradients, bounded variance, smoothness);
   - Algorithm 1 (`LocalAdaSEG`), feasibility invariance, worker permutation equivariance, and measurability;
   - Helper Lemmas 3, 4, 6, 7, and 8;
@@ -25,7 +27,7 @@ verified entirely under standard Lean axioms (`propext`, `Classical.choice`, `Qu
   - Section 4.1 (Eq. (8)) stochastic bilinear minimax game and KKT residual characterization;
   - Joint intended-domain non-vacuity witnesses (`witness_bounded_joint_theorems`, `witness_unbounded_joint_remarks`) on `EuclideanSpace ℝ (Fin 2)` over `Measure.infinitePi`.
 - **Empirical experiments**: The empirical training benchmarks and plots in Sections 4.2–4.3 and Appendix D (PyTorch runs for stochastic bilinear games, WGAN on MNIST, and BigGAN on CIFAR-10) are non-theorem experimental evaluations and are outside the formal scope.
-- **Statement discrepancies**: Ten literal statement or proof-step discrepancies found in `arXiv:2106.10022v1` (along with concrete counterexamples satisfying all standing assumptions and exact Lean repairs) are documented in [Formalization Notes](#formalization-notes).
+- **Statement discrepancies**: Ten literal statement or proof-step discrepancies found in `arXiv:2106.10022v2` (along with concrete counterexamples satisfying all standing assumptions and exact Lean repairs) are documented in [Formalization Notes](#formalization-notes).
 
 ## Module Map
 
@@ -49,7 +51,7 @@ verified entirely under standard Lean axioms (`propext`, `Classical.choice`, `Qu
 ## Formalization Notes
 
 This section records ten mathematical discrepancies identified in the compiled LaTeX source
-`sn-article.tex` (`arXiv:2106.10022v1`), *"Local AdaGrad-Type
+`sn-article.tex` (`arXiv:2106.10022v2`), *"Local AdaGrad-Type
 Algorithm for Stochastic Convex-Concave Optimization"* by Luofeng Liao, Li Shen, Jia Duan,
 Mladen Kolar, and Dacheng Tao, together with concrete Lean 4 counterexamples satisfying all standing
 assumptions of the paper and the repaired statements formalized in this directory.

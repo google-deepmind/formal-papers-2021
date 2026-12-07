@@ -25,7 +25,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 
 This module formalizes Section 11 (`\label{sap4}`, lines 2696–2858) of Angèle Bouley and Claudio
 Landim, *Thermodynamics of nonequilibrium driven diffusive systems in weak contact with boundary
-reservoirs* (`arXiv:2112.01091v1`) under standard Lean axioms:
+reservoirs* (`arXiv:2112.01091v2`) under standard Lean axioms:
 
 1. **Microscopic configuration space and range-`ℓ` boundary generator**: `{0, 1}` occupation
    values `occVal`, single-site flips `flipSite`, nearest-neighbor swaps `swapSites`, boundary

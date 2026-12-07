@@ -1,11 +1,13 @@
 # Formalization of *A Framework for Intuitionistic Grammar Logics* (`arXiv:2110.00798`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *A Framework for Intuitionistic Grammar Logics*
 - **Author(s)**: Tim S. Lyon
 - **Copyright**: Copyright © 2021 the author (retained under CC BY 4.0)
-- **Source**: <https://arxiv.org/abs/2110.00798> (`arXiv:2110.00798`, submitted `2021-10-02`)
+- **Source**: <https://arxiv.org/abs/2110.00798> (`arXiv:2110.00798v1`, submitted `2021-10-02`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`,
   <https://creativecommons.org/licenses/by/4.0/>, legal code at
   <https://creativecommons.org/licenses/by/4.0/legalcode>)

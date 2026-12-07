@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Na Tang, Hongying Tang, Tho Le-Ngoc,
    Baoqing Li, and Xiaobing Yuan, "Lifetime Maximization for UAV-Enabled Cognitive-NOMA IoT
-   Networks: Joint Location, Power, and Decoding Order Optimization", arXiv:2110.01133 (v1),
+   Networks: Joint Location, Power, and Decoding Order Optimization", arXiv:2110.01133 (v2),
    https://arxiv.org/abs/2110.01133. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -56,7 +56,7 @@ complex-Gaussian MMSE model.
 
 ## Source correspondence
 
-Read against `IEEEtran.tex` (`arXiv:2110.01133v1`):
+Read against `IEEEtran.tex` (`arXiv:2110.01133v2`):
 
 * Eq. (7) (`IEEEtran.tex:361`), Problem (8) (`IEEEtran.tex:370–377`): `IsFeasibleP1Outage`.
 * Eq. (9) (`IEEEtran.tex:412`), Problem (11) (`IEEEtran.tex:420–428`):

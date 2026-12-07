@@ -14,6 +14,8 @@ module
 public import Papers.arxiv_2105_07293.TorsionZ2Z2
 public import Papers.arxiv_2105_07293.TwoDescentUpper
 
+import Mathlib.Tactic.NormNum.Prime
+
 /-!
 # Exact Mordell–Weil Rank for Section 2 Gibbs Curve 3 (ℤ/2ℤ × ℤ/2ℤ)
 

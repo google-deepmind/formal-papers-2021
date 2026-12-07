@@ -2,12 +2,12 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xu Xu, Chao Zheng, "Prescribing discrete
-   Gaussian curvature on polyhedral surfaces", arXiv:2110.12326,
-   https://arxiv.org/abs/2110.12326. Original paper copyright (c) 2021 the author(s), licensed
-   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
-   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
-   statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
+   Gaussian curvature on polyhedral surfaces", arXiv:2110.12326v1,
+   https://arxiv.org/abs/2110.12326v1. Original paper copyright (c) 2021 Xu Xu, Chao Zheng,
+   licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
+   warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
+   mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
+   original authors is implied. See README.md.
 -/
 
 public import PaperLib.Geometry.Discrete.DiscreteConformal.DiscreteUniformizationCorollaries
@@ -17,12 +17,12 @@ public import PaperLib.Geometry.Discrete.DiscreteConformal.DiscreteUniformizatio
 
 This module formalizes Sections 1–2 and the variational constraint sets of Section 3
 (eqs. (15)–(17)) of Xu Xu and Chao Zheng, *Prescribing discrete Gaussian curvature on polyhedral
-surfaces* (`arXiv:2110.12326`): Euclidean discrete uniformization up to scaling and marked isometry,
-combinatorial $\alpha$-curvature and its scaling/Gauss–Bonnet/Kazdan–Warner sign properties, the
-Bobenko–Pinkall–Springborn surface energy $\mathbb{E}_{\mathcal{T}}$ and its constant difference
-with Luo's $\mathbb{F}_{\mathcal{T}}$, the Note 1 non-compactness refutation and Penner-cone
-repair of Theorem 2.4, and the exact inequality-constraint sets $\mathcal{A}, \mathcal{B},
-\mathcal{C}$ with `[Nontrivial]` polyhedral surface witnesses.
+surfaces* (`arXiv:2110.12326v1`): Euclidean discrete uniformization up to scaling and marked
+isometry, combinatorial $\alpha$-curvature and its scaling/Gauss–Bonnet/Kazdan–Warner sign
+properties, the Bobenko–Pinkall–Springborn surface energy $\mathbb{E}_{\mathcal{T}}$ and its
+constant difference with Luo's $\mathbb{F}_{\mathcal{T}}$, the Note 1 non-compactness refutation
+and Penner-cone repair of Theorem 2.4, and the exact inequality-constraint sets
+$\mathcal{A}, \mathcal{B}, \mathcal{C}$ with `[Nontrivial]` polyhedral surface witnesses.
 
 ## Main declarations
 
@@ -68,13 +68,12 @@ repair of Theorem 2.4, and the exact inequality-constraint sets $\mathcal{A}, \m
 ## Source correspondence
 
 - Source file: `main.tex`
-- Defs. 1.2–1.3 (`\label{luo's discrete conformal}`, `\label{discrete conformal equivalent}`):
+- Defs. 1.2–1.3:
   `DiscreteConformal.IsDelaunayVertexStep`, `DiscreteConformal.IsDiscreteConformal`
-- Thm. 1.4 (`\label{Euclidean discrete uniformization}`):
+- Thm. 1.4:
   `Papers.arxiv_2110_12326.exists_isDiscreteConformal_prescribed_gaussianCurvature`
-- Def. 1.5 (`\label{alpha_curvature definition}`), Rem. 1, inline $\alpha$-Gauss–Bonnet
-  (line 245), eq. (3) (`\label{prescribed alpha curvature formula}`),
-  and Kazdan–Warner `(a)`–`(c)` (`\label{discrete KW condition}`):
+- Def. 1.5, Rem. 1, inline $\alpha$-Gauss–Bonnet (line 245), eq. (3),
+  and Kazdan–Warner `(a)`–`(c)`:
   `Papers.arxiv_2110_12326.alphaCurvature`,
   `Papers.arxiv_2110_12326.alphaCurvature_add_log`,
   `Papers.arxiv_2110_12326.sum_alphaCurvature_mul_exp`,
@@ -82,28 +81,26 @@ repair of Theorem 2.4, and the exact inequality-constraint sets $\mathcal{A}, \m
   `Papers.arxiv_2110_12326.kazdanWarner_sign_pos_of_eulerChar_pos`,
   `Papers.arxiv_2110_12326.kazdanWarner_sign_change_of_eulerChar_zero`,
   `Papers.arxiv_2110_12326.kazdanWarner_sign_neg_of_eulerChar_neg`
-- Lem. 2.1 (`\label{property on a triangle}`), Prop. 2.2 (lines 431–450), eq. (8) (`\label{E T}`),
-  and Rem. 3 (lines 515–540):
+- Lem. 2.1, Prop. 2.2 (lines 431–450), eq. (8), and Rem. 3 (lines 515–540):
   `DiscreteConformal.simplyConnectedSpace_vertexScalingAdmissible`,
   `DiscreteConformal.luoTriangleEnergy_eq_neg_integral_along_path`,
   `Papers.arxiv_2110_12326.bpsFaceEnergy`,
   `Papers.arxiv_2110_12326.bpsSurfaceEnergy`,
   `Papers.arxiv_2110_12326.bpsSurfaceEnergy_sub_luoSurfaceEnergy_eq_const`,
   `Papers.arxiv_2110_12326.hasFDerivAt_bpsSurfaceEnergy`
-- Thms. 2.3–2.5 (`\label{D(d) parameterized by Rv}`, `\label{finite cell decomposition}`,
-  `\label{thm global energy function}`), Rem. 5 (`\label{relation of W and F_T}`), and eq. (14)
-  (`\label{property of E globally}`): `PaperLib.DiscreteConformal.glsw_discrete_uniformization`,
+- Thms. 2.3–2.5, Rem. 5, and eq. (14):
+  `PaperLib.DiscreteConformal.glsw_discrete_uniformization`,
   `Papers.arxiv_2110_12326.erratum_glsw_cell_not_compact_polytope`,
   `Papers.arxiv_2110_12326.isPennerPolyhedralCone_not_compact_polytope`,
   `Papers.arxiv_2110_12326.isPennerPolyhedralCone_univ_fin2_not_compact_polytope`,
   `Papers.arxiv_2110_12326.glsw_cell_not_compact_polytope_of_surface`,
   `Papers.arxiv_2110_12326.tetra_glsw_cell_not_compact_polytope_counterexample`
-- Eqs. (15)–(17) (`\label{A}`, `\label{B}`, `\label{C}`): `Papers.arxiv_2110_12326.constraintSetA`,
+- Eqs. (15)–(17): `Papers.arxiv_2110_12326.constraintSetA`,
   `Papers.arxiv_2110_12326.constraintSetB`, `Papers.arxiv_2110_12326.constraintSetC`
 
 ## Formalization notes
 
-1. **Theorem 2.4 (`\label{finite cell decomposition}`, line 594)**: `main.tex` states each Delaunay
+1. **Theorem 2.4 (line 594)**: `main.tex` states each Delaunay
    cell $\mathcal{A}_{\mathcal{T}_i}$ is *"real analytically diffeomorphic to a closed convex
    polytope in $\mathbb{R}^V$"*. Under standard convex-geometry terminology where a polytope is
    compact, this is false: every nonempty cell is shift-invariant ($u \mapsto u + c\mathbf{1}$),

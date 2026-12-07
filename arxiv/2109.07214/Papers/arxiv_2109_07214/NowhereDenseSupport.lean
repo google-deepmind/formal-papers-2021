@@ -33,7 +33,7 @@ Corollary 2.3 via `ULift.{u} Bool`.
 
 ## Source correspondence
 
-- Specification file: `main.tex` (`arXiv:2109.07214v1`), Section 2
+- Specification file: `main.tex` (`arXiv:2109.07214v2`), Section 2
   (Proposition 2.1, Corollary 2.3) and Section 4 (Proof of Theorem 4.1, lines 431–438).
 
 ## Formalization Notes

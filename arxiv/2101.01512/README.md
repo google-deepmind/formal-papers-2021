@@ -1,5 +1,7 @@
 # A Crank-Based Approach to the Theory of 3-Core Partitions (`arXiv:2101.01512v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record five mathematical statement discrepancies encountered when formalizing Olivier Brunat and Rishi Nath, *"A crank-based approach to the theory of 3-core partitions"*, `arXiv:2101.01512v1` (`3cores-brunat-nath.tex`, DOI: https://doi.org/10.1090/proc/15748), in Lean 4 under standard Lean axioms. For each item we cite the compiled source location in `arXiv:2101.01512v1`, describe the discrepancy in mathematical terms, point to a compiling counterexample on canonical carriers, and point to the amended theorem proved in `Papers.arxiv_2101_01512`.

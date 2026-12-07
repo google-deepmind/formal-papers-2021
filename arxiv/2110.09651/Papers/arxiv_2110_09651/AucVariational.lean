@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Song Liu, "Estimating the Arc Length of the
-   Optimal ROC Curve and Lower Bounding the Maximal AUC", arXiv:2110.09651v1,
+   Optimal ROC Curve and Lower Bounding the Maximal AUC", arXiv:2110.09651v3,
    https://arxiv.org/abs/2110.09651. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import TauCeti.Probability.Density
 Formalization of Section 5.2 (Proposition 6, `\label{prop.auc.star}`,
 `\label{eq.weighted.arclength}`) and Appendix H (`\label{sec.proof.prop.auc}`) of Song Liu,
 *Estimating the Arc Length of the Optimal ROC Curve and Lower Bounding the Maximal AUC*
-(`arXiv:2110.09651v1`, `neurips_2022.tex`):
+(`arXiv:2110.09651v3`, `neurips_2022.tex`):
 
 * **Section 5.2 (`\label{prop.auc.star}`, `\label{eq.weighted.arclength}`)**:
   - `aucWeight`: weight `w(τ) = sin (τ + π / 4) * |F_+*(τ) - F_-*(τ)|`, nonnegative on `[0, π / 2]`
@@ -49,7 +49,7 @@ Formalization of Section 5.2 (Proposition 6, `\label{prop.auc.star}`,
 
 ## Source correspondence
 
-Anchored to `neurips_2022.tex` (`arXiv:2110.09651v1`):
+Anchored to `neurips_2022.tex` (`arXiv:2110.09651v3`):
 * Section 5.2 (`\label{prop.auc.star}`, `\label{eq.weighted.arclength}`): lines 844–854, 892.
 * Appendix H (`\label{sec.proof.prop.auc}`, `\label{auc.cross.product}`): lines 1484–1523.
 -/

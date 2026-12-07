@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: C. Yalçın Kaya, "Observer Path Planning for
-   Maximum Information", arXiv:2103.02059v1, https://arxiv.org/abs/2103.02059, DOI:
+   Maximum Information", arXiv:2103.02059v2, https://arxiv.org/abs/2103.02059, DOI:
    https://doi.org/10.1080/02331934.2021.2011868. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 This module establishes nonvanishing of `(P3)` and `(P1)` adjoint vectors via strict positivity of
 the Fisher information trace and derives the Pontryagin Maximum Principle (in minimization form)
 for optimal and `C⁰`-locally optimal trajectories of the curvature-constrained problem `(P3)` from
-C. Yalçın Kaya, *Observer Path Planning for Maximum Information* (`arXiv:2103.02059v1`,
+C. Yalçın Kaya, *Observer Path Planning for Maximum Information* (`arXiv:2103.02059v2`,
 Section 2.1).
 
 ## Main declarations

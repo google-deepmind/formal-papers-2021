@@ -1,5 +1,7 @@
 # Formalization of Cai–Chen–Wang–Xie (`arXiv:2111.07537v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of:
 
 > Yongyong Cai, Jingrun Chen, Cheng Wang, Changjian Xie, *"Convergence Analysis of A Second-order Accurate, Linear Numerical Scheme for The Landau-Lifshitz Equation with Large Damping Parameters"*, [`arXiv:2111.07537v1`](https://arxiv.org/abs/2111.07537) (2021-11-15, `math.NA`).

@@ -1,5 +1,7 @@
 # Permanents of $2\times 2$ Matrices Modulo $n$ (`arXiv:2103.11077v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free Lean 4 formalization of Ayush Bohra and A. Satyanarayana Reddy, *Permanents of $2\times 2$ Matrices Modulo $n$*, `arXiv:2103.11077v1` (*PUMP Journal of Undergraduate Research*, Vol. 4, 2021, 141–145) (including exact characterizations, repaired value counts, and the explicit $n = 24$ counterexample for Corollary 2.4; see `## Formalization Notes`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes

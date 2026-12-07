@@ -25,7 +25,7 @@ This module formalizes the existence of Willems' extremal solutions `X_min` and 
 Kalman–Yakubovich–Popov (KYP) inequality `W(X) ≥ 0` (`0 < X_min ≤ X ≤ X_max`) for general
 (including singular `D + Dᵀ`) minimal Hurwitz-stable positive real systems from Section 2.2 of
 Tobias Breiten and Benjamin Unger, *Passivity preserving model reduction via spectral factorization*
-(`arXiv:2103.13194v1`).
+(`arXiv:2103.13194v3`).
 
 ## Main declarations
 
@@ -38,7 +38,7 @@ Tobias Breiten and Benjamin Unger, *Passivity preserving model reduction via spe
 
 ## Source correspondence
 
-Corresponds to `BreU21.tex` (`arXiv:2103.13194v1`), Section 2.2
+Corresponds to `BreU21.tex` (`arXiv:2103.13194v3`), Section 2.2
 (Willems' extremal KYP solutions `X_min` and `X_max` in both regular and singular cases).
 
 ## Formalization Notes

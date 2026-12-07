@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Luofeng Liao, Li Shen, Jia Duan, Mladen
    Kolar, Dacheng Tao, "Local AdaGrad-Type Algorithm for Stochastic Convex-Concave
-   Optimization", arXiv:2106.10022 (v1), https://arxiv.org/abs/2106.10022. Original paper
+   Optimization", arXiv:2106.10022 (v2), https://arxiv.org/abs/2106.10022. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -31,7 +31,7 @@ import Mathlib.Tactic.FieldSimp
 
 Formalizes the probabilistic and martingale-difference estimates for `LocalAdaSEG` from Luofeng
 Liao, Li Shen, Jia Duan, Mladen Kolar, and Dacheng Tao, *"Local AdaGrad-Type Algorithm for
-Stochastic Convex-Concave Optimization"* (`arXiv:2106.10022v1`), under standard Lean axioms.
+Stochastic Convex-Concave Optimization"* (`arXiv:2106.10022v2`), under standard Lean axioms.
 
 ## Main declarations
 - `memLp_gradNoise`, `integral_gradNoise_eq_zero`,
@@ -46,7 +46,7 @@ Stochastic Convex-Concave Optimization"* (`arXiv:2106.10022v1`), under standard 
   trivial bound, and Step a bound on `𝔼[𝒜]`.
 
 ## Source correspondence
-Anchored to `sn-article.tex` (`arXiv:2106.10022v1`):
+Anchored to `sn-article.tex` (`arXiv:2106.10022v2`):
 - Section 3.3 (`\eqref{eq:defcVmT}`, Remark `\label{remark-linear-speedup}`): `cumGradNorm_nonneg`,
   `cumGradNorm_eq`, `cumGradNorm_le_sqrt_two`.
 - Appendix C.1 (`\label{sec:proof:thmnonsmooth}`, Step 2): `integral_norm_sq_sum_gradNoise_le`,

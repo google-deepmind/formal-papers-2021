@@ -29,7 +29,7 @@ import Mathlib.Tactic.Ring
 Formalizes the Category-3 vertex-pair progression and the exact
 enumeration of self-intersection-free pseudo orbits and primitive pseudo orbits of length
 $0 < l \le n$ on $C_n^+(1, 3)$ ($n > 3$) from Section 4.2 of Engelthaler, Hellerman, and Hudgins
-(`arXiv:2107.13051v1`), building on the walk-sum trichotomy and absent-arc-$3$ characterization in
+(`arXiv:2107.13051v2`), building on the walk-sum trichotomy and absent-arc-$3$ characterization in
 `SecondFamilyBonds.lean`.
 
 All proofs hold under standard Lean axioms.
@@ -44,7 +44,7 @@ All proofs hold under standard Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2107.13051` (`arXiv:2107.13051v1`, Section 4.2, lines 700–838):
+- `arXiv:2107.13051` (`arXiv:2107.13051v2`, Section 4.2, lines 700–838):
   - `\label{thm:numPsOnoselfintsecondfamily}` (lines 704–837):
     `card_pseudoOrbits_noSelfIntersection_secondFamily` and
     `card_primitivePseudoOrbits_noSelfIntersection_secondFamily`.

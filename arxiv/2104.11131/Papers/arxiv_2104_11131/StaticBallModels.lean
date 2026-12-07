@@ -27,7 +27,7 @@ import Mathlib.Tactic.Ring
 
 Instantiates the global existence, monotonicity, and uniqueness theorem
 `existsUnique_stronglyRegularStaticBall` on the Saint Venant–Kirchhoff (SVK), quasi-linear John
-($\varepsilon = 0$), and Hadamard hyperelastic material models of `arXiv:2104.11131v1`, together
+($\varepsilon = 0$), and Hadamard hyperelastic material models of `arXiv:2104.11131v2`, together
 with necessity of $\delta_c := \rho_c / \mathcal{K} > 1$ for SVK and Hadamard and concrete
 intended-domain non-vacuity witnesses.
 
@@ -43,7 +43,7 @@ intended-domain non-vacuity witnesses.
 
 ## Source correspondence
 
-- `Power_law_revision.tex` (`arXiv:2104.11131v1`):
+- `Power_law_revision.tex` (`arXiv:2104.11131v2`):
   Theorem 1 (``, lines 544–552), Theorem 2 (``, lines 627–634),
   Theorem 3 (``, lines 782–793).
 -/

@@ -20,7 +20,7 @@ import Mathlib.LinearAlgebra.Dimension.Finrank
 
 This module formalizes the simplified linearized system and its equivalence to the Section 4.2
 minimal-dimension assumption (lines 293–297) in Wenshuo Guo and Fang-Wei Fu, *Polynomial-Time Key
-Recovery Attack on the Lau-Tan Cryptosystem Based on Gabidulin Codes* (`arXiv:2112.15466v1`),
+Recovery Attack on the Lau-Tan Cryptosystem Based on Gabidulin Codes* (`arXiv:2112.15466v2`),
 under standard Lean axioms.
 
 ## Main declarations
@@ -48,7 +48,7 @@ under standard Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2112.15466v1`, Section 4.2, lines 293–297):
+* `main.tex` (`arXiv:2112.15466v2`, Section 4.2, lines 293–297):
   simplified matrix equation $G X^T M^T + \mathrm{Cir}_k(\bm{u}) Y^T M^T = 0$, Subfield Expanding
   Transform, and equivalence between solution-space dimension $m$ and $Y = 0$.
 

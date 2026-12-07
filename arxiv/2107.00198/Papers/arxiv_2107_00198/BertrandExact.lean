@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Stewart N. Ethier, "Bertrand's analysis of
-   baccarat", arXiv:2107.00198 (v1), https://arxiv.org/abs/2107.00198. Original paper copyright
+   baccarat", arXiv:2107.00198 (v6), https://arxiv.org/abs/2107.00198. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes Section 2 (`main.tex:130-157`) and Badoureau's strategy definitions from
 Section 3 (``, `main.tex:170, 202`) of Stewart N. Ethier,
-*Bertrand's analysis of baccarat* (`arXiv:2107.00198v1`):
+*Bertrand's analysis of baccarat* (`arXiv:2107.00198v6`):
 
 - Badoureau's modified $\bm{D}_1$ (`badoureauFrom`, `badoureauD1`) differing from
   `bestResponseMatrix 1` at `(4, 1)`, `(4, 9)`, and `(6, 6)`.

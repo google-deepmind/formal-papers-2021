@@ -15,7 +15,7 @@ public import Papers.arxiv_2101_03061.CircumscribedStar
 # Maximum Diameter Convex Polygons Circumscribed About a Convex Polygon
 
 Formalization of Subsection 4.2 (``) and line 404 of Csenge Lili Ködmön and
-Zsolt Lángi, "Extremal convex polygons inscribed in a given convex polygon" (`arXiv:2101.03061v1`):
+Zsolt Lángi, "Extremal convex polygons inscribed in a given convex polygon" (`arXiv:2101.03061v3`):
 arbitrary side counts of circumscribed polygons, diameter attainment of `starHull o C` at pairs of
 star apexes, and explicit realization by a circumscribed convex `(n - 2)`-gon whenever a maximizing
 pair of star apexes is non-consecutive.
@@ -23,7 +23,7 @@ pair of star apexes is non-consecutive.
 ## Main declarations
 
 * `exists_circumscribed_of_ge`: a strictly positively convex `n`-gon `C` admits circumscribed
-  convex `m`-gons for arbitrarily large `m` (line 404 of `arXiv:2101.03061v1`).
+  convex `m`-gons for arbitrarily large `m` (line 404 of `arXiv:2101.03061v3`).
 * `forall_mem_starHull_eq_diam_mem_range_starApex` and `exists_starApex_dist_eq_diam_starHull`:
   every diameter pair of `starHull o C` consists of star apexes `starApex o C i`, and at least one
   such pair attains `Metric.diam (starHull o C)`.

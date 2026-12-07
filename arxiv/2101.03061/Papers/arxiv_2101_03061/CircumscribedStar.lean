@@ -22,7 +22,7 @@ import Mathlib.Geometry.Euclidean.Triangle
 
 Perimeter-diameter bound, external star apexes `starApex`, star hull `starHull`, universal
 containment `Q.hull ℝ ⊆ starHull o C` for every convex polygon `Q` circumscribed about `C`, and
-upper boundedness of circumscribed diameter and perimeter sets (Section 4 of `arXiv:2101.03061v1`).
+upper boundedness of circumscribed diameter and perimeter sets (Section 4 of `arXiv:2101.03061v3`).
 
 ## Main declarations
 

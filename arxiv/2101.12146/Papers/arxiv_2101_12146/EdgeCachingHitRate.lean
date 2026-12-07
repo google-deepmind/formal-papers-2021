@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Navneet Garg, Tharmalingam Ratnarajah,
    "Low-complexity Rank-Efficient Tensor Completion For Prediction And Online Wireless Edge
-   Caching", arXiv:2101.12146 (v1), https://arxiv.org/abs/2101.12146. Public domain dedication
+   Caching", arXiv:2101.12146 (v3), https://arxiv.org/abs/2101.12146. Public domain dedication
    under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without
    warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -36,7 +36,7 @@ order-4 multi-index tensors, single-slot normalized cache hit rate, measure-theo
 conditional expected hit-rate maximization, and single- and multi-base-station Most-Popular
 Caching (MPC) optimality from Section II (up to Section II.B) and Algorithm 2 of Navneet Garg
 and Tharmalingam Ratnarajah, *"Low-complexity Rank-Efficient Tensor Completion For Prediction
-And Online Wireless Edge Caching"* (`arXiv:2101.12146v1`), proved under standard Lean axioms.
+And Online Wireless Edge Caching"* (`arXiv:2101.12146v3`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -77,7 +77,7 @@ And Online Wireless Edge Caching"* (`arXiv:2101.12146v1`), proved under standard
 
 ## Formalization Notes
 
-* In Section II.B (`arXiv:2101.12146v1`, lines 416–435), Eq. (1) defines the single-slot hit
+* In Section II.B (`arXiv:2101.12146v3`, lines 416–435), Eq. (1) defines the single-slot hit
   rate $\mathcal{H}_{bt} = (\sum_{f,i} D_{fibt} \mathbf{c}_{bt}(f)) / (\sum_{f,i} D_{fibt})$,
   weighting $\mathbf{c}_{bt}(f)$ by the primary share $(\sum_i D_{fibt}) / (\sum_{f,i} D_{fibt})$
   (`cacheHitRate_eq_sum_primary_div` and `expectedTotalCacheHitRate_eq_sum_primary`), whereas

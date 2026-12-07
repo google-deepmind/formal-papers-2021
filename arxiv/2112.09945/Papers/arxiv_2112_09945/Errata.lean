@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Štěpán Hudeček and Svatopluk Krýsl,
-   "Separation and symmetry on two dimensional manifolds", arXiv:2112.09945 (v1),
+   "Separation and symmetry on two dimensional manifolds", arXiv:2112.09945 (v2),
    https://arxiv.org/abs/2112.09945. Original paper copyright (c) 2021 Štěpán Hudeček and
    Svatopluk Krýsl, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode, Sec. 5).
@@ -18,7 +18,7 @@ import TauCeti.Geometry.Manifold.VectorField.ComplexDerivation
 
 Formalizes a counterexample to the unqualified identification of first-order homogeneous operators
 in `DO(M)` with vector fields in Section 2 (`main.tex`, lines 136 and 357–362) of Štěpán Hudeček
-and Svatopluk Krýsl, *"Separation and symmetry on two dimensional manifolds"*, `arXiv:2112.09945v1`.
+and Svatopluk Krýsl, *"Separation and symmetry on two dimensional manifolds"*, `arXiv:2112.09945v2`.
 
 Because `DO(M)` is defined over `ℂ` (`C^∞(M, ℂ)`, `main.tex`, lines 86–97), multiplying a real
 vector field by `i` yields a non-zero first-order homogeneous simple symmetry operator
@@ -36,7 +36,7 @@ field on `ℝ²`.
 ## Source correspondence
 
 * Source paper: Štěpán Hudeček and Svatopluk Krýsl, *Separation and symmetry on two dimensional
-  manifolds*, `arXiv:2112.09945v1`.
+  manifolds*, `arXiv:2112.09945v2`.
 * Section 2, Remark (`main.tex`, line 136) and Theorem 3 (`main.tex`, lines 350–362):
   `complexRotSymmetryOp`, `complexRotSymmetryOp_counterexample`.
 

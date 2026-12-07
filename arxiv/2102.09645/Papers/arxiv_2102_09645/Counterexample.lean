@@ -7,7 +7,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Benjamin Dubois-Taine, Sharan Vaswani, Reza
    Babanezhad, Mark Schmidt, Simon Lacoste-Julien, "SVRG Meets AdaGrad: Painless Variance
-   Reduction", arXiv:2102.09645 (v1), https://arxiv.org/abs/2102.09645. Original paper copyright
+   Reduction", arXiv:2102.09645 (v2), https://arxiv.org/abs/2102.09645. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ public import Papers.arxiv_2102_09645.Defs
 
 Formalization of `alg:SVRG-Armijo` (`SVRG-Inner-Armijo`) and `prop:line-search-counterexample`
 from Appendix K (`Proofs-Counterexample.tex`) and Section 2 (`Problem-Setup.tex`) of
-*SVRG Meets AdaGrad: Painless Variance Reduction* (`arXiv:2102.09645v1`).
+*SVRG Meets AdaGrad: Painless Variance Reduction* (`arXiv:2102.09645v2`).
 
 ## Main declarations
 

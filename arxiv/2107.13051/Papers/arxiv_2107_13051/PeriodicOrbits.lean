@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Counting Primitive Periodic Orbits on Directed Circulant Graphs
 
-Formalizes Section 3 and Appendix A of Engelthaler, Hellerman, and Hudgins (`arXiv:2107.13051v1`):
+Formalizes Section 3 and Appendix A of Engelthaler, Hellerman, and Hudgins (`arXiv:2107.13051v2`):
 
 - Adjacency-matrix power trace identity (`trace_adjMatrix_pow_eq_sum_primitivePeriodicOrbits`)
   expressing $\mathrm{Tr}(A^l)$ on any finite digraph as
@@ -61,7 +61,7 @@ All proofs hold under standard Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2107.13051` (`arXiv:2107.13051v1`, Section 3 & Appendix A):
+- `arXiv:2107.13051` (`arXiv:2107.13051v2`, Section 3 & Appendix A):
   - Trace-power identity (lines 352–354): `trace_adjMatrix_pow_eq_sum_primitivePeriodicOrbits`.
   - `\label{thm:numPOfirstfamily}` (lines 364–421): `card_primitivePeriodicOrbits_firstFamily`.
   - `\label{thm:numprimPOfirstfamily}` (lines 391–400): `circuit_isPrimitive_of_walkSum_eq`,

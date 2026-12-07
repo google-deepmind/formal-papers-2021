@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Bartosz Regula, "Tight constraints on probabilistic convertibility of quantum states",
-arXiv:2112.11321 (v1), https://arxiv.org/abs/2112.11321 (Quantum 6, 817 (2022),
+arXiv:2112.11321 (v4), https://arxiv.org/abs/2112.11321 (Quantum 6, 817 (2022),
 DOI: 10.22331/q-2022-09-22-817). Original paper copyright (c) 2021 Bartosz Regula, licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -32,11 +32,11 @@ import TauCeti.Analysis.CStarAlgebra.MatrixOrder
 import TauCeti.Topology.Instances.Matrix
 
 /-!
-# Necessary and Sufficient Conditions for Probabilistic Convertibility (`arXiv:2112.11321v1`)
+# Necessary and Sufficient Conditions for Probabilistic Convertibility (`arXiv:2112.11321v4`)
 
 Formalization of Section 3.2–3.3 (Theorem 4, Remark at line 786, Theorem 5, line 821 equivalence,
 Theorem 7, Lemma 8, and the infinite-robustness interconvertibility corollary) of Bartosz Regula,
-*"Tight constraints on probabilistic convertibility of quantum states"* (`arXiv:2112.11321v1`,
+*"Tight constraints on probabilistic convertibility of quantum states"* (`arXiv:2112.11321v4`,
 <https://arxiv.org/abs/2112.11321>), proved under standard Lean axioms.
 
 ## Main declarations (`namespace Papers.arxiv_2112_11321`)

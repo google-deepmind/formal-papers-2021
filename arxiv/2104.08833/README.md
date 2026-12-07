@@ -1,5 +1,7 @@
 # Degenerate Fubini-Type Polynomials Associated with Degenerate Apostol-Bernoulli and Apostol-Euler Polynomials of Order $\alpha$
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Muhammet Cihat Dağlı, *Degenerate Fubini-type polynomials associated with degenerate Apostol-Bernoulli and Apostol-Euler polynomials of order $\alpha$* (`arXiv:2104.08833v1`).
 
 All definitions, intermediate Bell-polynomial identities, analytic generating-function expansions, classical $\lambda \to 0$ limits, canonical library polynomial bridges, and recurrence relations (Theorems 3.2--3.7 and Remark 3.8) in `main.tex` (`arXiv:2104.08833v1`) are formalized under standard Lean axioms. For Theorem 3.1, Eqs. `(3.1)` and `(3.2)` (`main.tex:436-478`), the literal compiled formulas disagree with the generating function definitions `(1.4)` and `(1.2)` at $(n, \alpha, \lambda) = (1, 1, 1)$; this formalization commits both standard-Lean-axioms refutations/counterexamples and the repaired explicit identities (see `## Formalization Notes`).

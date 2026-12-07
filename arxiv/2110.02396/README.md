@@ -1,14 +1,16 @@
 # An Online Scheduling Algorithm for a Community Energy Storage System
 
-Formalization in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of the theoretical model, online primal-dual algorithm, repaired competitive-ratio analysis (see `## Formalization Notes`), and rationalized representative sequences modeling Figure 2 / Table 1 Sequences 1–3 from Nathaniel Tucker and Mahnoosh Alizadeh, *"An Online Scheduling Algorithm for a Community Energy Storage System"*, `arXiv:2110.02396v1` (with the plotted random simulation in Sequence 4 and Sections 4.2–4.3 dataset simulations out of scope).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of the theoretical model, online primal-dual algorithm, repaired competitive-ratio analysis (see `## Formalization Notes`), and rationalized representative sequences modeling Figure 2 / Table 1 Sequences 1–3 from Nathaniel Tucker and Mahnoosh Alizadeh, *"An Online Scheduling Algorithm for a Community Energy Storage System"*, `arXiv:2110.02396v3` (with the plotted random simulation in Sequence 4 and Sections 4.2–4.3 dataset simulations out of scope).
 
 ## Formalization Notes
 
-The notes below record discrepancies identified between the compiled LaTeX source (`main.tex`, `arXiv:2110.02396v1`) and the formally verified mathematical statements, together with Lean counterexamples on genuine domain carriers satisfying all standing paper assumptions and the corresponding repaired Lean theorems.
+The notes below record discrepancies identified between the compiled LaTeX source (`main.tex`, `arXiv:2110.02396v3`) and the formally verified mathematical statements, together with Lean counterexamples on genuine domain carriers satisfying all standing paper assumptions and the corresponding repaired Lean theorems.
 
 ### 1. Cancellations violate dual feasibility, weak duality, and Theorem 1
 
-- **Source location** (`arXiv:2110.02396v1`): Section 3.1, Algorithm 1, Theorem 1, and Appendix Lemmas 1–3.
+- **Source location** (`arXiv:2110.02396v3`): Section 3.1, Algorithm 1, Theorem 1, and Appendix Lemmas 1–3.
 - **Note**:
   Theorem 1 claims that Algorithm 1 (`CommunityEnergyScheduling`) is $\alpha$-competitive over arbitrary request sequences with concurrent charging/discharging cancellations, relying on weak duality $D^N \ge \mathrm{OPT}$ at the final dual variables $(u_n, p_e(t), p_c(t), p_d(t))$. When a later request discharges at a time slot where earlier accepted requests charged (or vice versa), `runCES` decreases `yC t`, lowering `chargePrice` (or `dischargePrice`) below its value at earlier steps. Consequently, a high-value request rejected at peak prices can yield strictly positive utility at the final prices (`¬ IsDualFeasible`), breaking both weak duality ($D^N < \mathrm{OPT}$) and the $\alpha$-competitive bound even when every schedule stays strictly within battery limits (`runCES = runCESGuarded`) and $D^0 \le \frac{1}{2}\,\mathrm{OPT}$.
 - **Lean counterexamples** ([`CancellationCounterexamples.lean`](Papers/arxiv_2110_02396/CancellationCounterexamples.lean)):
@@ -19,7 +21,7 @@ The notes below record discrepancies identified between the compiled LaTeX sourc
 
 ### 2. Unguarded Algorithm 1 can overshoot capacity limits, while unbuffered hard guards can break dual feasibility
 
-- **Source location** (`arXiv:2110.02396v1`): Section 2.7, Section 3.1, Algorithm 1, Eqs. (12), (15)–(16), and Appendix Lemmas 4–5.
+- **Source location** (`arXiv:2110.02396v3`): Section 2.7, Section 3.1, Algorithm 1, Eqs. (12), (15)–(16), and Appendix Lemmas 4–5.
 - **Note**:
   The text states that Algorithm 1 never violates hard battery limits because posted prices at full utilization prevent positive utility. However, Algorithm 1 evaluates the acceptance threshold using posted prices at the *pre-step* usage $y(t)$ rather than $y(t) + \Delta y(t)$. Thus, a small request arriving just below $\hat{E}$ can be accepted and push $y_e(t)$ past $\hat{E}$ (breaking integer primal feasibility `IsIntegerPrimalFeasible`), whereas rejecting such requests via a hard feasibility check (`runCESGuarded`) without reserving a step-size headroom buffer leaves $y_e(t)$ strictly below $\hat{E}$, allowing subsequent small requests with higher valuation to be blocked despite positive utility at final prices (`¬ IsDualFeasible` and failure of the competitive ratio).
 - **Lean counterexamples** ([`Counterexamples.lean`](Papers/arxiv_2110_02396/Counterexamples.lean)):
@@ -31,7 +33,7 @@ The notes below record discrepancies identified between the compiled LaTeX sourc
 
 ### 3. Discrete step gap over the differential $\ln(6U/L)$ rate and Lemma 5 Case 2 sign reversal
 
-- **Source location** (`arXiv:2110.02396v1`): Appendix Definition 1, Definition 2, Lemma 4, and Lemma 5.
+- **Source location** (`arXiv:2110.02396v3`): Appendix Definition 1, Definition 2, Lemma 4, and Lemma 5.
 - **Note**:
   1. *Discrete vs. differential exponential update*: Lemmas 4 and 5 deduce Definition 1 / Definition 2 from continuous derivatives $\mathrm{d}p$ with $\alpha = \ln(6U/L)$ (stated in Lemma 4/5 with $2\ln(6U/L)$, then specialized to $\alpha = \ln(6U/L)$ when invoking Definition 1 and Lemmas 1–3). Because Algorithm 1 updates prices in discrete jumps $\Delta y$ while charging at pre-step prices $p(y)$, the discrete step ratio satisfies $(r^{\delta} - 1) / (\delta r^{\delta}) < \ln r < (r^{\delta} - 1) / \delta$: while the infinitesimal inequality `Optimization.HasDiffAllocPayment` holds verbatim at $\alpha = \max(\ln(6U_e/L_e), \ln(6U_c/L_c))$ (by `energyPrice_hasDiffAllocPayment_iff`), finite steps strictly exceed the differential $\ln(6U/L)$ rate and fail both Lemma 1's discrete step payment inequality and $D^1 - D^0 \le \alpha (P^1 - P^0)$ at $\alpha = \max(\ln(6U_e/L_e), \ln(6U_c/L_c))$.
   2. *Lemma 5 Case 2 sign reversal*: In Lemma 5's proof of Definition 2, Case 2 considers $(p_c - p_d)\,\mathrm{d}y_c < 0$ (assuming $\frac{U_c}{L_c} = \frac{U_d}{L_d}$ without $L_c = L_d$, and also misprinting $L_c/6$ in place of $L_d/6$ in the last display). Dividing both sides of an inequality by a negative factor reverses the inequality from $\alpha \ge \ln(6U_{c,d}/L_{c,d})$ to $\alpha \le \ln(6U_{c,d}/L_{c,d})$, so setting $\alpha = \max(\ln(6U_e/L_e), \ln(6U_{c,d}/L_{c,d}))$ violates Definition 2 whenever $\ln(6U_e/L_e) > \ln(6U_{c,d}/L_{c,d})$.
@@ -44,7 +46,7 @@ The notes below record discrepancies identified between the compiled LaTeX sourc
 
 ### 4. Missing initial-dual bound $D^0 \le \frac{1}{2}\,\mathrm{OPT}$ in Lemma 3 and Theorem 1
 
-- **Source location** (`arXiv:2110.02396v1`): Section 3.1, Theorem 1, and Appendix Lemma 3.
+- **Source location** (`arXiv:2110.02396v3`): Section 3.1, Theorem 1, and Appendix Lemma 3.
 - **Note**:
   The statement of Lemma 3 asserts that whenever $P^n - P^{n-1} \ge \frac{1}{\alpha}(D^n - D^{n-1})$ for all $n$ (with $P^0 = 0$ and $D^N \ge \mathrm{OPT}$), the online algorithm is $2\alpha$-competitive. Its proof explicitly invokes $D^0 \le \frac{1}{2}\,\mathrm{OPT}$ (`main.tex`, line 1025) without listing that condition in either Lemma 3 or Theorem 1. Without $D^0 \le \frac{1}{2}\,\mathrm{OPT}$, Lemma 3's multiplicative $2\alpha$-competitive conclusion fails (only the additive bound $\alpha P^N + D^0 \ge \mathrm{OPT}$ holds in general), and on CES instances with large capacity relative to total demand the standing valuation-bound formulas do not imply $D^0 \le \frac{1}{2}\,\mathrm{OPT}$, so Lemma 3's proof step cannot be invoked without assuming $D^0 \le \frac{1}{2}\,\mathrm{OPT}$ explicitly.
 - **Lean counterexamples** ([`Counterexamples.lean`](Papers/arxiv_2110_02396/Counterexamples.lean)):
@@ -58,7 +60,7 @@ The notes below record discrepancies identified between the compiled LaTeX sourc
 - **Title**: *An Online Scheduling Algorithm for a Community Energy Storage System*
 - **Author(s)**: Nathaniel Tucker, Mahnoosh Alizadeh
 - **Copyright**: Copyright © 2021 Nathaniel Tucker, Mahnoosh Alizadeh (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.02396 (`arXiv:2110.02396v1`); arXiv eess.SY (2021)
+- **Source**: https://arxiv.org/abs/2110.02396 (`arXiv:2110.02396v3`); arXiv eess.SY (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -89,7 +91,7 @@ The notes below record discrepancies identified between the compiled LaTeX sourc
 
 ## Source Correspondence
 
-| Source Item (`arXiv:2110.02396v1`) | Formalized Declarations | Status & Notes |
+| Source Item (`arXiv:2110.02396v3`) | Formalized Declarations | Status & Notes |
 | --- | --- | --- |
 | Sec. 2.2, Eqs. (1)–(2) (Schedules & valuations) | `ScheduleOption`, `IsStrictPrefixEnergy`, `IsCausal`, `IsChargeBalanced`, `solarValuation`, `arbitrageValuation` | Faithfully formalized (`Defs.lean`) |
 | Sec. 2.3 (CES capacity/power limits) | `BatteryParams`, `BatteryParams.Nonneg`, `BatteryParams.Pos` | Faithfully formalized (`Defs.lean`) |

@@ -7,8 +7,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tomasz Maciążek, Uzy Smilansky, "Can one
-   hear a matrix? Recovering a real symmetric matrix from its spectral data", arXiv:2106.01819v1,
-   https://arxiv.org/abs/2106.01819v1, DOI: https://doi.org/10.1007/s00023-021-01135-z. Original
+   hear a matrix? Recovering a real symmetric matrix from its spectral data", arXiv:2106.01819v3,
+   https://arxiv.org/abs/2106.01819v3, DOI: https://doi.org/10.1007/s00023-021-01135-z. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ public import Papers.arxiv_2106_01819.TelescopicTraces
 # General Telescopic Reconstruction and Deift's Theorem
 
 This module formalizes Section 2.1 of Maciążek–Smilansky
-(`arXiv:2106.01819v1`), excluding Remark 4 and the `3 × 3` example (formalized in
+(`arXiv:2106.01819v3`), excluding Remark 4 and the `3 × 3` example (formalized in
 `LeiteTomei.lean` and `ThreeByThreeExample.lean`):
 
 1. **Regular matrices and Deift's theorem (Definition 2, Remark 3, Theorem 3)**:
@@ -58,7 +58,7 @@ This module formalizes Section 2.1 of Maciążek–Smilansky
 
 ## Source correspondence
 
-* `Inversion.tex` (`arXiv:2106.01819v1`):
+* `Inversion.tex` (`arXiv:2106.01819v3`):
   - Definition 2 and Theorem 3 (Deift, p. 5): Section 1.
   - Eq. (6) and Lemma 5 (`\label{lemma:step}`, Eqs. (7)–(18)): Section 2.
   - Theorem 4: Section 3.

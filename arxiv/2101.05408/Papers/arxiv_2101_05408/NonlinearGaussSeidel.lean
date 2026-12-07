@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ed Bueler, "The full approximation storage
-   multigrid scheme: A 1D finite element example", arXiv:2101.05408 (v1),
+   multigrid scheme: A 1D finite element example", arXiv:2101.05408 (v3),
    https://arxiv.org/abs/2101.05408. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Topology.Order.IntermediateValue
 # Nonlinear Gauss–Seidel (Gauss–Seidel–Newton) Smoother
 
 Formalizes Section 3 of Ed Bueler, *The full approximation storage multigrid scheme: A 1D finite
-element example* (`arXiv:2101.05408v1`):
+element example* (`arXiv:2101.05408v3`):
 
 1. **Scalar nodal subproblem & derivative**: at interior node `p : Fin N`, the scalar residual
    `φ(c) = r^h(w^h + c ψ_p)[ψ_p]`, its explicit algebraic expansion
@@ -70,7 +70,7 @@ element example* (`arXiv:2101.05408v1`):
 
 ## Source correspondence
 
-* `fas.tex` (`arXiv:2101.05408v1`):
+* `fas.tex` (`arXiv:2101.05408v3`):
   * Section 3 (`\label{sec:ngs}`), Eqs. `\label{ngspointproblem}`, `\label{ngspointupdate}`,
     `\label{ngsnewton}`, and pseudocode `\textsc{ngssweep}` / `\textsc{ngssweep-back}`:
     `ngsScalarPhi`, `ngsScalarPhi_eq`, `ngsScalarPhiDeriv`, `hasDerivAt_ngsScalarPhi`,

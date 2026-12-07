@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Onur Günlü, Ueli Maurer, João Ribeiro,
-   "Effects of Quantization on the Multiple-Round Secret-Key Capacity", arXiv:2105.01350 (v1),
+   "Effects of Quantization on the Multiple-Round Secret-Key Capacity", arXiv:2105.01350 (v3),
    https://arxiv.org/abs/2105.01350. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ This module establishes measurability of multi-round interactive secret-key (SK)
 transcripts and output keys, defines the reliability, uniformity, and strong-secrecy metrics
 (Eqs. (1)–(3)), the quantized SK capacities `S^q(w, Q)` and `S^q_W(Q)` (Definition 1, Eq. (4)),
 the unquantized-Eve SK capacities (Corollary 1), and the data-processing reduction between them
-for Günlü, Maurer, and Ribeiro (`arXiv:2105.01350v1`, Section II), proved under standard Lean
+for Günlü, Maurer, and Ribeiro (`arXiv:2105.01350v3`, Section II), proved under standard Lean
 axioms.
 
 ## Main declarations
@@ -43,7 +43,7 @@ axioms.
 
 ## Source correspondence
 
-- `arXiv:2105.01350v1`, Section II (Fig. 1 ``, Definition 1
+- `arXiv:2105.01350v3`, Section II (Fig. 1 ``, Definition 1
   ``, Eq. (4) ``), Section II.A (Corollary 1
   ``).
 

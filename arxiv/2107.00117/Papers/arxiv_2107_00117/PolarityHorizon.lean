@@ -44,18 +44,18 @@ axioms:
 
 ## Source correspondence
 
-- `\label{sec:Prelim}` (Section 2, lines 425–455 of `arXiv:2107.00117v1`):
+- Section 2 (lines 425–455 of `arXiv:2107.00117v1`):
   - Polar/dual cones and bipolarity (lines 425–426): `polarCone`, `dualCone`,
     `bipolarCone_eq_closure_convexHull`, `bipolarCone_eq_self`, `dualCone_dualCone_eq_self`.
   - Horizon cone (lines 427–432): `horizonCone`, `mem_horizonCone_iff_seq`,
     `horizonCone_closure_eq`, `add_horizonCone_subset_closure`,
     `closure_add_horizonCone_eq_closure`, `add_horizonCone_eq_self`,
     `horizonCone_eq_closure_of_isCone`.
-  - `\label{lem:l1}` (Lemma 6, lines 443–455): `coneLE_iff_forall_dualCone`.
+  - Lemma 6 (lines 443–455): `coneLE_iff_forall_dualCone`.
 
 ## Formalization Notes
 
-- In `arXiv:2107.00117v1`, Section 2, Lemma 6 (`\label{lem:l1}`, line 447), the displayed
+- In `arXiv:2107.00117v1`, Section 2, Lemma 6 (line 447), the displayed
   equivalence writes $y \ge_K x \iff \langle u, x \rangle \ge \langle u, y \rangle$ for all
   $u \in -K^\circ$, reversing the inequality relative to its proof on line 452
   ($x \ge_K y \iff \langle u, x - y \rangle \ge 0$ for all $u \in -K^\circ$). Repaired as

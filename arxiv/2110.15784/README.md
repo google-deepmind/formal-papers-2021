@@ -1,5 +1,7 @@
 # Convergence of Uncertainty Sampling for Active Learning (`arXiv:2110.15784v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record mathematical statement discrepancies observed in the compiled TeX source of Anant Raj and Francis Bach, *Convergence of Uncertainty Sampling for Active Learning* (`arXiv:2110.15784v1`, files `main_arxiv.tex` and `appendix.tex`). Each item below is backed by a compiling counterexample under all standing paper assumptions on genuine `EuclideanSpace ℝ (Fin 2)` / `MultiClassWeight 3 (EuclideanSpace ℝ (Fin 2))` and `MeasureTheory.Measure.infinitePi` (`streamMeasure`) probability spaces, together with the sharp amended formulation proved in this formalization.

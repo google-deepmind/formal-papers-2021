@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nathaniel Tucker, Mahnoosh Alizadeh, "An
-   Online Scheduling Algorithm for a Community Energy Storage System", arXiv:2110.02396 (v1),
+   Online Scheduling Algorithm for a Community Energy Storage System", arXiv:2110.02396 (v3),
    https://arxiv.org/abs/2110.02396. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -33,7 +33,7 @@ import Mathlib.Tactic.Ring
 Differential allocation-payment characterizations, discrete exponential step-factor bounds, the
 repaired discrete competitive-ratio guarantees (both under general power lower bounds and under
 symmetric power lower bounds `pb.lC = pb.lD`), and asymptotic small-step convergence for
-`arXiv:2110.02396v1` ("An Online Scheduling Algorithm for a Community Energy Storage System" by
+`arXiv:2110.02396v3` ("An Online Scheduling Algorithm for a Community Energy Storage System" by
 Nathaniel Tucker and Mahnoosh Alizadeh). Representative numerical sequences from Section 4.1 and
 the joint hypothesis witness live in `Papers.arxiv_2110_02396.Benchmark`.
 
@@ -61,7 +61,7 @@ the joint hypothesis witness live in `Papers.arxiv_2110_02396.Benchmark`.
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2110.02396v1`):
+Corresponds to `main.tex` (`arXiv:2110.02396v3`):
 
 - Appendix Definition 1: `energyPrice_hasDiffAllocPayment_iff`.
 - Appendix Definition 2:
@@ -80,7 +80,7 @@ Corresponds to `main.tex` (`arXiv:2110.02396v1`):
 
 ## Formalization Notes
 
-Theorem 1 in `arXiv:2110.02396v1` omits several hypotheses needed for its competitive ratio:
+Theorem 1 in `arXiv:2110.02396v3` omits several hypotheses needed for its competitive ratio:
 (1) `NonCancelling` arrivals so dual feasibility holds at final posted prices;
 (2) discrete step-size bounds `δE`, `δCD` together with symmetric power lower bounds `pb.lC = pb.lD`
 (satisfied whenever both equal `powerValuationLowerBound reqs`), under which

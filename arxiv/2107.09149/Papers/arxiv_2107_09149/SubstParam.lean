@@ -42,7 +42,7 @@ exponent map (`paramZExpMap`), the geometric inverse series $(1 - y^r p_r)^{-1}$
 
 ## Source correspondence
 
-Source file: `main_v3.tex` (`arXiv:2107.09149v3`):
+Source file: `main_v3.tex` (`arXiv:2107.09149v1`):
 - Section 2, `\label{T:main1}` (p. 3, lines 244–250): $Z_r$ and $(1 - y^r p_r)^{-1}$.
 - Section 3, `\label{P:3rd_summand}` (pp. 7–8, lines 523–578): substitution $Z_r$ and geometric
   factor $(1 - y^r p_r)^{-1}$.

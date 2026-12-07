@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2104.06186"
     source_category: "arxiv"
     arxiv: "2104.06186"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-03-09"
     updated_date: "2021-04-16"
     doi: "10.1016/j.patrec.2021.02.014"

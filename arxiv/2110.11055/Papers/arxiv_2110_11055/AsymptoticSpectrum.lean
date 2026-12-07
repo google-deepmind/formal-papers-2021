@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tomasz Piotrowski, Renato L. G. Cavalcante,
    "The fixed point iteration of positive concave mappings converges geometrically if a fixed
-   point exists: implications to wireless systems", arXiv:2110.11055 (v1),
+   point exists: implications to wireless systems", arXiv:2110.11055 (v6),
    https://arxiv.org/abs/2110.11055, DOI: https://doi.org/10.1109/TSP.2022.3207291. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -29,7 +29,7 @@ import Mathlib.Tactic.Ring
 
 Formalization of the standard-interference spectral theory from Section 2 (`p19.tex` lines
 177–210) and the linear Perron-Frobenius / similarity invariance tools used in Section 4.2
-(`p19.tex` lines 820–835) of Piotrowski and Cavalcante (`arXiv:2110.11055v1`), proved under
+(`p19.tex` lines 820–835) of Piotrowski and Cavalcante (`arXiv:2110.11055v6`), proved under
 standard Lean axioms:
 
 1. **Leung (2004) Positivity Derivation (`Fact` at `p19.tex:179–181`)**:

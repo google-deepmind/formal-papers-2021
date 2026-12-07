@@ -1,5 +1,7 @@
 # A Second Look at the Kurth Solution in Galactic Dynamics
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Markus Kunze, *"A second look at the Kurth solution in galactic dynamics"*, `arXiv:2107.01541v1` (*Kinetic and Related Models* **15**(3), 439–450, 2022, DOI: `10.3934/krm.2021028`).
 
 ## Formalization Notes

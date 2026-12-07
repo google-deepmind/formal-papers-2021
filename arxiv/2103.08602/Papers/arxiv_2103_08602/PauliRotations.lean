@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Albert T. Schmitz, Nicolas P. D. Sawaya,
 Sonika Johri, and A.Y. Matsuura, "Graph Optimization Perspective for Low-Depth Trotter-Suzuki
-Decomposition", arXiv:2103.08602 (v1), https://arxiv.org/abs/2103.08602.
+Decomposition", arXiv:2103.08602 (v2), https://arxiv.org/abs/2103.08602.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -29,7 +29,7 @@ import Mathlib.Tactic.Ring
 # Multi-Qubit Pauli Rotations, Euler's Formula, Conjugation, and Trotter Error Bounds
 
 This module formalizes the Banach-algebra operator-exponential Pauli rotations from Sections 3.3
-and 5.1 of `arXiv:2103.08602v1`:
+and 5.1 of `arXiv:2103.08602v2`:
 1. `exp_add_of_commute_clm` and `pauliRotationCLM p θ`
    ($\exp(-i \frac{\theta}{2} P_p)$ on `QuantumInformation.QubitSpace N`);
 2. Euler's formula `pauliRotationCLM_eq_cos_sub_sin`, one-parameter group addition and inversion
@@ -59,7 +59,7 @@ and 5.1 of `arXiv:2103.08602v1`:
 
 ## Source correspondence
 
-- `circsynth_paper.tex` (`arXiv:2103.08602v1`):
+- `circsynth_paper.tex` (`arXiv:2103.08602v2`):
   - Section 3.3, Eq. (17) (`\label{eq:uni1}`): `pauliRotationGen`, `pauliRotationCLM`,
     `pauliRotationCLM_eq_cos_sub_sin`, `pauliRotationCLM_add`, `pauliRotationUnitary`
   - Section 3.3, Eq. (18) (line 319): `conj_pauliRotationCLM`,

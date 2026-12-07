@@ -37,12 +37,12 @@ standard Lean axioms:
 ## Source correspondence
 
 - `gradedPA_non-geom-fluxes2.tex` (`arXiv:2106.09601v1`):
-  Section 3.1 `\label{seq}`, `\label{defnCA}` (lines 360–395), and Section 3.2 `\label{DORF}`,
-  `\label{comp_2}` (lines 396–422).
+  Section 3.1 (Definition 3.1, Eq. (3.1), lines 360–395), and Section 3.2 (Eqs. (3.2)–(3.3),
+  lines 396–422).
 
 ## Formalization Notes
 
-- Equation (3.3) (`\label{comp_2}`, line 409) prints `+ ρ(V)^i ρ(W).(σ - (g - B)(X))_i` for the
+- Equation (3.3) (line 409) prints `+ ρ(V)^i ρ(W).(σ - (g - B)(X))_i` for the
   sixth term, omitting `+ (σ - (g - B)(X))_i ρ(W)(ρ(V)^i)` from `+ ρ(W)⟨σ - (g - B)(X), ρ(V)⟩`;
   see `dorfmanBracket_courantPairing_six_term` and `sixthTerm_coord_leibniz`.
 -/

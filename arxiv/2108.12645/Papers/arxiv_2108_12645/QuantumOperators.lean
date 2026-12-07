@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tobias Ekholm, Piotr Kucharski, Pietro
-   Longhi, "Knot homologies and generalized quiver partition functions", arXiv:2108.12645 (v1),
+   Longhi, "Knot homologies and generalized quiver partition functions", arXiv:2108.12645 (v2),
    https://arxiv.org/abs/2108.12645. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -63,7 +63,7 @@ Formalizes Sections 4.1 (`eq:PQ-operator-form`, `eq:q-dilog-Psi`, `eq:one-disk-o
 `eq:generalized-IP-operator-refined`), 4.2 (`eq:single-node-unrefined-quantum-curve`,
 `eq:X-variables-symmetrized-generalized`, `eq:quantum A-polynomial`, `eq:unrefined-quantum-curve`),
 and 4.2.1 (`eq:conjectured t-deformation`, `eq:quantum A-polynomial-twice-disk`) of
-`arXiv:2108.12645v1`, under standard Lean axioms.
+`arXiv:2108.12645v2`, under standard Lean axioms.
 
 ## Formalization Notes
 

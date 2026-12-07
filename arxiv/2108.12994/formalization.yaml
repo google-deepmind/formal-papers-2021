@@ -26,7 +26,7 @@ sources:
     url: "https://arxiv.org/abs/2108.12994"
     source_category: "arxiv"
     arxiv: "2108.12994"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     doi: "10.1016/j.ejc.2021.103504"
     venue: "European Journal of Combinatorics 102 (2022), 103504"
     submitted_date: "2021-08-30"

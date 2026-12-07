@@ -24,7 +24,8 @@ sources:
     year: 2021
     url: "https://arxiv.org/abs/2104.06610v1"
     source_category: "arxiv"
-    arxiv: "2104.06610v1"
+    arxiv: "2104.06610"
+    arxiv_version: "v1"
     submitted_date: "2021-04-13"
     venue: "Fractional Differential Calculus, 2020"
 

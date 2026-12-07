@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2103.07553v1`: *Bias Reduction in Sample-Based Optimization*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of Darinka Dentcheva and Yang Lin, *"Bias Reduction in Sample-Based Optimization"* (`arXiv:2103.07553v1`, manuscript dated March 12, 2021, `main.tex`). All mathematical definitions, propositions, theorems, and corollaries across Sections 1–5 (together with exact closed-form Gaussian AVaR and uniform/Epanechnikov smoothed call-option integrals in Section 5; excluding empirical Monte Carlo simulation tables) are formalized without `sorry` or extra axioms inside `namespace Papers.arxiv_2103_07553`.
 
 ## Source & Attribution

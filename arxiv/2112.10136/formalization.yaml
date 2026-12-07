@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2112.10136"
     source_category: "arxiv"
     arxiv: "2112.10136"
-    arxiv_version: "v1"
+    arxiv_version: "v4"
     submitted_date: "2021-12-19"
     updated_date: "2023-08-28"
     doi: "10.1016/j.jmaa.2023.127692"

@@ -1,5 +1,7 @@
 # Counter-Terrorism Analysis Using Cooperative Game Theory (`arXiv:2101.01079`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Sung Chan Choi, *"Counter-terrorism analysis using cooperative game theory"* (`arXiv:2101.01079`, submitted 2020-12-22).
 
 ## Formalization Notes
@@ -13,7 +15,7 @@ None.
 - **Title**: *Counter-terrorism analysis using cooperative game theory*
 - **Author(s)**: Sung Chan Choi
 - **Copyright**: Copyright © 2020 Sung Chan Choi (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.01079 (`arXiv:2101.01079`); arXiv math.OC (2020)
+- **Source**: https://arxiv.org/abs/2101.01079 (`arXiv:2101.01079v1`); arXiv math.OC (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

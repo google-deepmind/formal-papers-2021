@@ -26,7 +26,7 @@ $(-\Delta_h)^\sigma$ and the analytic fractional semigroup $\exp(-t e^{i\theta}(
 $\ell_1$ preservation and Fourier multiplier identities, semigroup and $\ell_2$ contraction
 properties, commutation with spatial Dirac, Laplacian, and Clifford operators, and the Lévy
 stable subordination scaling identity from Section 4.1 of Nelson Faustino, *On fractional
-semidiscrete Dirac operators of Lévy-Leblond type* (`arXiv:2105.00355v1`), under standard Lean
+semidiscrete Dirac operators of Lévy-Leblond type* (`arXiv:2105.00355v2`), under standard Lean
 axioms.
 
 ## Main declarations

@@ -26,7 +26,7 @@ import TauCeti.GroupTheory.Coset.Basic
 This module develops the group-ring unit predicates, the general right-multiplication matrix
 embedding for arbitrary finite-index subgroups, and the trivariate Laurent polynomial
 specialization homomorphisms used in Passman's analysis of the Gardam and Murray counterexamples
-to Kaplansky's unit conjecture (`arXiv:2108.06570v1`), proved under standard Lean axioms.
+to Kaplansky's unit conjecture (`arXiv:2108.06570v2`), proved under standard Lean axioms.
 
 1. **Trivial and nontrivial units in group rings**: predicates `IsTrivialGroupRingUnit` and
    `IsNontrivialGroupRingUnit` on `MonoidAlgebra R G`, support criteria, invariance under left and
@@ -77,7 +77,7 @@ to Kaplansky's unit conjecture (`arXiv:2108.06570v1`), proved under standard Lea
 ## Source correspondence
 
 All references are to D. S. Passman, *On the Counterexamples to the Unit Conjecture for Group
-Rings*, `arXiv:2108.06570v1` (`main.tex`):
+Rings*, `arXiv:2108.06570v2` (`main.tex`):
 - Lines 65–66 and 174–176: `IsTrivialGroupRingUnit`, `IsNontrivialGroupRingUnit`, group-translation
   invariance, and injective homomorphism pushforward `IsNontrivialGroupRingUnit.mapDomain`.
 - Lines 68–79: `IsRightCosetTransversal`, `rightCosetCoord`, `subgroupMatrixRingHom`,

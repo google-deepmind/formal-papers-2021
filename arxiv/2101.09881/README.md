@@ -1,5 +1,7 @@
 # Comparison Properties of Asymptotically Tracially Approximation $C^*$-Algebras
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Qingzhai Fan and Xiaochun Fang, *"Comparison properties of asymptotically
 tracially approximation $C^*$-algebras"*, `arXiv:2101.09881v1` (2021), proved under standard Lean
 axioms (`propext`, `Classical.choice`, `Quot.sound`).

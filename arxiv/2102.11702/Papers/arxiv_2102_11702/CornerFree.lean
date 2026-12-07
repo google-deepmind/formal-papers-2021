@@ -46,7 +46,7 @@ This module proves that the slice-sphere sets `cornerFreeSet q d r` defined in
 ## Source correspondence
 
 Corresponds to `main.tex`, proof that the slice-sphere set `A_r`
-contains no nontrivial corners (`arXiv:2102.11702v1`).
+contains no nontrivial corners (`arXiv:2102.11702v2`).
 
 ## Formalization Notes
 

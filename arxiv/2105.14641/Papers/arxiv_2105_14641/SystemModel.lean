@@ -48,16 +48,18 @@ model of Section IV of Kumar, Flanagan, Ng, and Tran (`arXiv:2105.14641v1`).
   `isCompact_feasibleBeamformers`, `isCompact_feasiblePhaseShifts`,
   `achievableSecrecyRate_le_iff`, `effectiveSecrecyRate_const`,
   `effectiveSecrecyRate_antitone_theta`, `effectiveSecrecyRate_mono`,
-  `effectiveSecrecyRate_le_of_pointwise_sinrRatio_le`, `tendsto_effectiveSecrecyRate_nhdsGT_zero`.
+  `effectiveSecrecyRate_le_of_pointwise_sinrRatio_le`, `tendsto_effectiveSecrecyRate_nhdsGT_zero`,
+  `tendsto_effectiveSecrecyRate_nhdsGT_zero_of_exp_abs_integrable`,
+  `tendsto_effectiveSecrecyRate_nhdsGT_zero_of_nonneg`.
 - `pathLossDb`, `pathLossLinear`, `risLinkDistances`: Section IV path-loss model and link
   distances.
 
 ## Source correspondence
 
 `Draft_Vaibhav_v5.tex`:
-- Section II, `\label{eq:RxSignal}`–`\label{eq:fDef}` (lines 269–342): channel model, ASR,
+- Section II, Eqs. (1)–(6) (lines 269–342): channel model, ASR,
   ESR, feasible sets `\mathcal{S}_w`, `\mathcal{S}_\theta`, and optimization objective `f`.
-- Section IV, line 625 and `\label{Table-SysParameters}` (lines 634–671): path-loss equation
+- Section IV, line 625 and Table I (lines 634–671): path-loss equation
   and benchmark geometry.
 
 ## Formalization Notes
@@ -92,7 +94,7 @@ theorem normalizedChannel_apply {m : ℕ} (h : Fin m → ℂ) (σ : ℝ) (i : Fi
 
 /-- Effective normalized channel vector `\mathbf{z}_b(\boldsymbol{\theta})` at Bob:
 `\hat{\mathbf{h}}_{ib} \mathrm{diag}(\boldsymbol{\theta}) \mathbf{H}_{ai} + \hat{\mathbf{h}}_{ab}`
-(Section II, following `\label{eq:ASR_Def}`). -/
+(Section II, following Eq. (2)). -/
 def effectiveChannelBob (H_ai : Matrix (Fin N_ris) (Fin N) ℂ) (h_ib_hat : Fin N_ris → ℂ)
     (h_ab_hat : Fin N → ℂ) (θ : Fin N_ris → ℂ) : Fin N → ℂ :=
   ((Matrix.diagonal θ *ᵥ h_ib_hat) ᵥ* H_ai) + h_ab_hat
@@ -116,7 +118,7 @@ theorem effectiveChannelBob_apply (H_ai : Matrix (Fin N_ris) (Fin N) ℂ) (h_ib_
 
 /-- Effective normalized channel vector `\mathbf{z}_e(\boldsymbol{\theta})` at Eve:
 `\hat{\mathbf{h}}_{ie} \mathrm{diag}(\boldsymbol{\theta}) \mathbf{H}_{ai} + \hat{\mathbf{h}}_{ae}`
-(Section II, following `\label{eq:ASR_Def}`). -/
+(Section II, following Eq. (2)). -/
 def effectiveChannelEve (H_ai : Matrix (Fin N_ris) (Fin N) ℂ) (h_ie_hat : Fin N_ris → ℂ)
     (h_ae_hat : Fin N → ℂ) (θ : Fin N_ris → ℂ) : Fin N → ℂ :=
   ((Matrix.diagonal θ *ᵥ h_ie_hat) ᵥ* H_ai) + h_ae_hat
@@ -150,7 +152,7 @@ theorem effectiveRow_apply (z : Fin N → ℂ) (i : Fin 1) (j : Fin N) :
 
 /-- Rank-1 Hermitian Gram matrix
 `\mathbf{Z}_b(\boldsymbol{\theta}) = \mathbf{z}_b^\dagger \mathbf{z}_b`
-(Section III.A, following `\label{eq:OptProbGivenTheta}`). -/
+(Section III.A, following Eq. (7)). -/
 def channelGramBob (H_ai : Matrix (Fin N_ris) (Fin N) ℂ) (h_ib_hat : Fin N_ris → ℂ)
     (h_ab_hat : Fin N → ℂ) (θ : Fin N_ris → ℂ) : Matrix (Fin N) (Fin N) ℂ :=
   let z := effectiveChannelBob H_ai h_ib_hat h_ab_hat θ
@@ -165,7 +167,7 @@ theorem channelGramBob_def (H_ai : Matrix (Fin N_ris) (Fin N) ℂ) (h_ib_hat : F
 
 /-- Rank-1 Hermitian Gram matrix
 `\mathbf{Z}_e(\boldsymbol{\theta}) = \mathbf{z}_e^\dagger \mathbf{z}_e`
-(Section III.A, following `\label{eq:OptProbGivenTheta}`). -/
+(Section III.A, following Eq. (7)). -/
 def channelGramEve (H_ai : Matrix (Fin N_ris) (Fin N) ℂ) (h_ie_hat : Fin N_ris → ℂ)
     (h_ae_hat : Fin N → ℂ) (θ : Fin N_ris → ℂ) : Matrix (Fin N) (Fin N) ℂ :=
   let z := effectiveChannelEve H_ai h_ie_hat h_ae_hat θ
@@ -544,64 +546,173 @@ theorem effectiveSecrecyRate_le_of_pointwise_sinrRatio_le {Ω : Type*} [MeasureT
         (h_ab_hat ω) (h_ae_hat ω) (w₁ ω) (w₂ ω) (θ₁ ω) (θ₂ ω)).mpr (hle ω))
 
 /-- Small-delay asymptotic limit (Section II, lines 329–330): as the statistical QoS exponent
-`\vartheta \to 0^+`, the effective secrecy rate converges to the ergodic achievable secrecy rate
-`\mathbb{E}[R]`. -/
+`\vartheta \to 0^+`, the effective secrecy rate converges to the ergodic expectation
+`\mathbb{E}[R]`, assuming `R` is integrable and locally exponentially integrable in the lower tail
+(`\exists \delta > 0`, `\mathbb{E}[\exp(-\delta R)] < \infty`). -/
 theorem tendsto_effectiveSecrecyRate_nhdsGT_zero {Ω : Type*} [MeasureTheory.MeasureSpace Ω]
     [MeasureTheory.IsProbabilityMeasure (MeasureTheory.volume : MeasureTheory.Measure Ω)]
     {T B : ℝ} (hT : 0 < T) (hB : 0 < B) {R : Ω → ℝ}
-    (hR_meas : MeasureTheory.AEStronglyMeasurable R MeasureTheory.volume)
-    (hR_bdd : ∃ M : ℝ, ∀ ω, |R ω| ≤ M) :
+    (hR_int : MeasureTheory.Integrable R)
+    (hR_exp : ∃ δ : ℝ, 0 < δ ∧ MeasureTheory.Integrable (fun ω ↦ Real.exp (-δ * R ω))) :
     Filter.Tendsto (fun ϑ ↦ effectiveSecrecyRate ϑ T B R)
       (nhdsWithin 0 (Set.Ioi 0)) (nhds (∫ ω, R ω)) := by
-  obtain ⟨M, hM⟩ := hR_bdd
-  have hF_meas : ∀ᶠ s in nhds (0 : ℝ),
-      MeasureTheory.AEStronglyMeasurable (fun ω ↦ Real.exp (-s * R ω)) MeasureTheory.volume :=
-    Filter.Eventually.of_forall fun s ↦
-      Real.continuous_exp.comp_aestronglyMeasurable (hR_meas.const_mul (-s))
-  have hF_int : MeasureTheory.Integrable
-      (fun ω ↦ Real.exp (-(0 : ℝ) * R ω)) MeasureTheory.volume := by
-    have h1 : (fun ω ↦ Real.exp (-(0 : ℝ) * R ω)) = fun _ ↦ (1 : ℝ) := by
-      ext ω; simp
-    rw [h1]
-    exact MeasureTheory.integrable_const (1 : ℝ)
-  have hF'_meas : MeasureTheory.AEStronglyMeasurable
-      (fun ω ↦ -R ω * Real.exp (-(0 : ℝ) * R ω)) MeasureTheory.volume :=
-    hR_meas.neg.mul
-      (Real.continuous_exp.comp_aestronglyMeasurable (hR_meas.const_mul (-(0 : ℝ))))
-  have h_bound : ∀ᵐ ω ∂MeasureTheory.volume, ∀ s ∈ Metric.ball (0 : ℝ) 1,
-      ‖-R ω * Real.exp (-s * R ω)‖ ≤ M * Real.exp M := by
-    refine Filter.Eventually.of_forall fun ω s hs ↦ ?_
-    have hs1 : |s| < 1 := by simpa [Real.dist_eq] using hs
-    have hRω : |R ω| ≤ M := hM ω
-    have hM0 : 0 ≤ M := le_trans (abs_nonneg (R ω)) hRω
-    have hexp_le : Real.exp (-s * R ω) ≤ Real.exp M := by
-      apply Real.exp_le_exp.mpr
-      have habs : |-s * R ω| ≤ M := by
-        rw [abs_mul, abs_neg]
-        calc |s| * |R ω| ≤ 1 * M := mul_le_mul hs1.le hRω (abs_nonneg _) zero_le_one
-          _ = M := one_mul M
-      exact (le_abs_self _).trans habs
-    rw [Real.norm_eq_abs, abs_mul, abs_neg, abs_of_pos (Real.exp_pos _)]
-    exact mul_le_mul hRω hexp_le (Real.exp_nonneg _) hM0
-  have h_diff : ∀ᵐ ω ∂MeasureTheory.volume, ∀ s ∈ Metric.ball (0 : ℝ) 1,
-      HasDerivAt (fun t : ℝ ↦ Real.exp (-t * R ω)) (-R ω * Real.exp (-s * R ω)) s := by
-    refine Filter.Eventually.of_forall fun ω s _ ↦ ?_
-    have hlin : HasDerivAt (fun t : ℝ ↦ -t * R ω) (-R ω) s := by
-      simpa using (hasDerivAt_id s).neg.mul_const (R ω)
-    simpa [mul_comm] using hlin.exp
-  have hφ : HasDerivAt (fun s : ℝ ↦ ∫ ω, Real.exp (-s * R ω))
-      (∫ ω, -R ω * Real.exp (-(0 : ℝ) * R ω)) 0 :=
-    (hasDerivAt_integral_of_dominated_loc_of_deriv_le (Metric.ball_mem_nhds 0 zero_lt_one)
-      hF_meas hF_int hF'_meas h_bound (MeasureTheory.integrable_const (M * Real.exp M)) h_diff).2
-  have hφ0 : (∫ ω, Real.exp (-(0 : ℝ) * R ω)) = 1 := by simp
-  have hφ'0 : (∫ ω, -R ω * Real.exp (-(0 : ℝ) * R ω)) = -(∫ ω, R ω) := by
-    simp [MeasureTheory.integral_neg]
-  have hg : HasDerivAt (fun s : ℝ ↦ Real.log (∫ ω, Real.exp (-s * R ω)))
-      (-(∫ ω, R ω)) 0 := by
-    have hlog := (Real.hasDerivAt_log (by rw [hφ0]; exact one_ne_zero)).comp (0 : ℝ) hφ
-    rw [hφ0, hφ'0, inv_one, one_mul] at hlog
-    exact hlog
-  have hslope := hg.tendsto_slope_zero_right
+  obtain ⟨δ, hδ, hδ_int⟩ := hR_exp
+  let dom : Ω → ℝ := fun ω ↦ |R ω| + (Real.exp (-δ * R ω) + 1) / δ
+  have hdom_int : MeasureTheory.Integrable dom :=
+    hR_int.abs.add ((hδ_int.add (MeasureTheory.integrable_const 1)).div_const δ)
+  have h_quot_meas : ∀ᶠ s in nhdsWithin (0 : ℝ) (Set.Ioi 0),
+      MeasureTheory.AEStronglyMeasurable
+        (fun ω ↦ (Real.exp (-s * R ω) - 1) / s) MeasureTheory.volume := by
+    refine Filter.Eventually.of_forall fun s ↦ ?_
+    exact ((continuous_id.sub continuous_const).div_const s).comp_aestronglyMeasurable
+      (Real.continuous_exp.comp_aestronglyMeasurable
+        (hR_int.aestronglyMeasurable.const_mul (-s)))
+  have h_quot_bound : ∀ᶠ s in nhdsWithin (0 : ℝ) (Set.Ioi 0), ∀ᵐ ω ∂MeasureTheory.volume,
+      ‖(Real.exp (-s * R ω) - 1) / s‖ ≤ dom ω := by
+    have hIoo : Set.Ioo (0 : ℝ) δ ∈ nhdsWithin (0 : ℝ) (Set.Ioi 0) :=
+      Ioo_mem_nhdsGT hδ
+    filter_upwards [hIoo] with s hs
+    refine Filter.Eventually.of_forall fun ω ↦ ?_
+    have hs0 : 0 < s := hs.1
+    have hsδ : s < δ := hs.2
+    rw [Real.norm_eq_abs, abs_div, abs_of_pos hs0]
+    by_cases hRω : 0 ≤ R ω
+    · have hexp_le : Real.exp (-s * R ω) ≤ 1 := Real.exp_le_one_iff.mpr (by nlinarith)
+      have hsub_le : 1 - Real.exp (-s * R ω) ≤ s * R ω := by
+        linarith [Real.add_one_le_exp (-s * R ω)]
+      have habs : |Real.exp (-s * R ω) - 1| = 1 - Real.exp (-s * R ω) := by
+        rw [abs_of_nonpos (sub_nonpos.mpr hexp_le), neg_sub]
+      rw [habs]
+      have hdiv_le : (1 - Real.exp (-s * R ω)) / s ≤ R ω :=
+        (div_le_iff₀ hs0).mpr (by linarith)
+      have hnonneg : 0 ≤ (Real.exp (-δ * R ω) + 1) / δ := by positivity
+      calc (1 - Real.exp (-s * R ω)) / s ≤ R ω := hdiv_le
+        _ = |R ω| := (abs_of_nonneg hRω).symm
+        _ ≤ dom ω := le_add_of_nonneg_right hnonneg
+    · have hR_neg : R ω < 0 := lt_of_not_ge hRω
+      have h1_le : 1 ≤ Real.exp (-s * R ω) := Real.one_le_exp (by nlinarith)
+      rw [abs_of_nonneg (sub_nonneg.mpr h1_le)]
+      have ht0 : 0 ≤ 1 - s / δ := sub_nonneg.mpr ((div_le_one hδ).mpr hsδ.le)
+      have ht1 : 0 ≤ s / δ := div_nonneg hs0.le hδ.le
+      have htsum : (1 - s / δ) + s / δ = 1 := by ring
+      have hconv : Real.exp ((1 - s / δ) * 0 + (s / δ) * (-δ * R ω)) ≤
+          (1 - s / δ) * Real.exp 0 + (s / δ) * Real.exp (-δ * R ω) :=
+        convexOn_exp.2 (Set.mem_univ _) (Set.mem_univ _) ht0 ht1 htsum
+      have harg : (1 - s / δ) * 0 + (s / δ) * (-δ * R ω) = -s * R ω := by
+        field_simp [hδ.ne']
+        ring
+      rw [harg, Real.exp_zero] at hconv
+      have hsub_le : Real.exp (-s * R ω) - 1 ≤ (s / δ) * (Real.exp (-δ * R ω) - 1) := by
+        linarith
+      have hdiv_le : (Real.exp (-s * R ω) - 1) / s ≤ (Real.exp (-δ * R ω) - 1) / δ := by
+        rw [div_le_iff₀ hs0]
+        calc Real.exp (-s * R ω) - 1 ≤ (s / δ) * (Real.exp (-δ * R ω) - 1) := hsub_le
+          _ = (Real.exp (-δ * R ω) - 1) / δ * s := by ring
+      have hstep : (Real.exp (-δ * R ω) - 1) / δ ≤ (Real.exp (-δ * R ω) + 1) / δ :=
+        div_le_div_of_nonneg_right (by linarith) hδ.le
+      exact hdiv_le.trans (hstep.trans (le_add_of_nonneg_left (abs_nonneg _)))
+  have h_quot_lim : ∀ᵐ ω ∂MeasureTheory.volume,
+      Filter.Tendsto (fun s ↦ (Real.exp (-s * R ω) - 1) / s)
+        (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (nhds (-R ω)) := by
+    refine Filter.Eventually.of_forall fun ω ↦ ?_
+    have hderiv : HasDerivAt (fun t : ℝ ↦ Real.exp (-t * R ω)) (-R ω) 0 := by
+      have hlin : HasDerivAt (fun t : ℝ ↦ -t * R ω) (-R ω) 0 := by
+        simpa using (hasDerivAt_id (0 : ℝ)).neg.mul_const (R ω)
+      simpa using hlin.exp
+    have hslope := hderiv.tendsto_slope_zero_right
+    have heq : (fun s : ℝ ↦ s⁻¹ • (Real.exp (-(0 + s) * R ω) - Real.exp (-(0 : ℝ) * R ω))) =
+        fun s : ℝ ↦ (Real.exp (-s * R ω) - 1) / s := by
+      ext s
+      simp [smul_eq_mul, div_eq_inv_mul, mul_comm]
+    rwa [heq] at hslope
+  have h_int_quot : Filter.Tendsto (fun s ↦ ∫ ω, (Real.exp (-s * R ω) - 1) / s)
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (nhds (∫ ω, -R ω)) :=
+    MeasureTheory.tendsto_integral_filter_of_dominated_convergence dom h_quot_meas h_quot_bound
+      hdom_int h_quot_lim
+  have h_exp_int : ∀ s ∈ Set.Ioo (0 : ℝ) δ,
+      MeasureTheory.Integrable (fun ω ↦ Real.exp (-s * R ω)) := by
+    intro s hs
+    have hmeas : MeasureTheory.AEStronglyMeasurable
+        (fun ω ↦ Real.exp (-s * R ω)) MeasureTheory.volume :=
+      Real.continuous_exp.comp_aestronglyMeasurable
+        (hR_int.aestronglyMeasurable.const_mul (-s))
+    refine MeasureTheory.Integrable.mono'
+      ((MeasureTheory.integrable_const (1 : ℝ)).add hδ_int) hmeas ?_
+    refine Filter.Eventually.of_forall fun ω ↦ ?_
+    rw [Real.norm_of_nonneg (Real.exp_nonneg _)]
+    dsimp only [Pi.add_apply]
+    by_cases hRω : 0 ≤ R ω
+    · have hexp_le : Real.exp (-s * R ω) ≤ 1 := Real.exp_le_one_iff.mpr (by nlinarith [hs.1])
+      linarith [Real.exp_nonneg (-δ * R ω)]
+    · have hR_neg : R ω < 0 := lt_of_not_ge hRω
+      have hexp_le : Real.exp (-s * R ω) ≤ Real.exp (-δ * R ω) :=
+        Real.exp_le_exp.mpr (by nlinarith [hs.2])
+      linarith
+  have h_int_eq : ∀ s ∈ Set.Ioo (0 : ℝ) δ,
+      ∫ ω, (Real.exp (-s * R ω) - 1) / s = ((∫ ω, Real.exp (-s * R ω)) - 1) / s := by
+    intro s hs
+    rw [MeasureTheory.integral_div,
+      MeasureTheory.integral_sub (h_exp_int s hs) (MeasureTheory.integrable_const (1 : ℝ)),
+      MeasureTheory.integral_const, MeasureTheory.probReal_univ, one_smul]
+  have h_F_quot : Filter.Tendsto (fun s ↦ ((∫ ω, Real.exp (-s * R ω)) - 1) / s)
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (nhds (-(∫ ω, R ω))) := by
+    rw [← MeasureTheory.integral_neg]
+    refine h_int_quot.congr' ?_
+    filter_upwards [Ioo_mem_nhdsGT hδ] with s hs
+    exact h_int_eq s hs
+  have h_F_lim : Filter.Tendsto (fun s ↦ ∫ ω, Real.exp (-s * R ω))
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (nhds 1) := by
+    have hmul := h_F_quot.mul (tendsto_nhdsWithin_of_tendsto_nhds (continuous_id.tendsto 0))
+    dsimp only [id_eq] at hmul
+    rw [mul_zero] at hmul
+    have hadd := hmul.add_const (1 : ℝ)
+    rw [zero_add] at hadd
+    refine hadd.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with s hs
+    have hs0 : s ≠ 0 := ne_of_gt hs
+    field_simp [hs0]
+    ring
+  let logQuot : ℝ → ℝ := fun y ↦ if y = 1 then 1 else slope Real.log 1 y
+  have h_logQuot_nhds : Filter.Tendsto logQuot (nhds (1 : ℝ)) (nhds 1) := by
+    have hlog_deriv : HasDerivAt Real.log 1 1 := by
+      simpa using Real.hasDerivAt_log one_ne_zero
+    have hwithin : Filter.Tendsto logQuot (nhdsWithin (1 : ℝ) {(1 : ℝ)}ᶜ) (nhds 1) := by
+      refine hlog_deriv.tendsto_slope.congr' ?_
+      filter_upwards [self_mem_nhdsWithin] with y hy
+      have hy1 : y ≠ 1 := hy
+      simp [logQuot, hy1]
+    have huniv : insert (1 : ℝ) {(1 : ℝ)}ᶜ = Set.univ := by
+      ext x
+      simp [em]
+    have hpure : Filter.Tendsto logQuot (pure (1 : ℝ)) (nhds 1) := by
+      rw [Filter.tendsto_pure_left]
+      intro s hs
+      simpa [logQuot] using mem_of_mem_nhds hs
+    conv_lhs => rw [← nhdsWithin_univ, ← huniv, nhdsWithin_insert]
+    exact hpure.sup hwithin
+  have h_log_slope : Filter.Tendsto
+      (fun s ↦ logQuot (∫ ω, Real.exp (-s * R ω)))
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (nhds 1) :=
+    h_logQuot_nhds.comp h_F_lim
+  have h_prod : Filter.Tendsto
+      (fun s ↦ -(logQuot (∫ ω, Real.exp (-s * R ω)) *
+        (((∫ ω, Real.exp (-s * R ω)) - 1) / s)))
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (nhds (∫ ω, R ω)) := by
+    have hlim := (h_log_slope.mul h_F_quot).neg
+    simpa only [one_mul, neg_neg] using hlim
+  have h_s_lim : Filter.Tendsto
+      (fun s ↦ -(1 / s) * Real.log (∫ ω, Real.exp (-s * R ω)))
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (nhds (∫ ω, R ω)) := by
+    refine h_prod.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with s hs
+    set y := ∫ ω, Real.exp (-s * R ω)
+    have hlog_y : Real.log y = logQuot y * (y - 1) := by
+      by_cases hy : y = 1
+      · simp [logQuot, hy]
+      · simp [logQuot, hy, slope_def_field, div_mul_cancel₀ _ (sub_ne_zero.mpr hy)]
+    rw [hlog_y]
+    have hs0 : s ≠ 0 := ne_of_gt hs
+    field_simp [hs0]
   have hscale : Filter.Tendsto (fun ϑ : ℝ ↦ ϑ * T * B)
       (nhdsWithin 0 (Set.Ioi 0)) (nhdsWithin 0 (Set.Ioi 0)) := by
     rw [tendsto_nhdsWithin_iff]
@@ -613,17 +724,61 @@ theorem tendsto_effectiveSecrecyRate_nhdsGT_zero {Ω : Type*} [MeasureTheory.Mea
       exact hc
     · filter_upwards [eventually_mem_nhdsWithin] with ϑ hϑ
       exact mul_pos (mul_pos hϑ hT) hB
-  have hcomp := (hslope.comp hscale).neg
-  dsimp only [Function.comp_def] at hcomp
-  have heq : (fun ϑ : ℝ ↦ -((ϑ * T * B)⁻¹ •
-      (Real.log (∫ ω, Real.exp (-(0 + ϑ * T * B) * R ω)) -
-        Real.log (∫ ω, Real.exp (-(0 : ℝ) * R ω))))) =
-      fun ϑ ↦ effectiveSecrecyRate ϑ T B R := by
-    ext ϑ
-    rw [effectiveSecrecyRate_def, hφ0]
-    simp [one_div]
-  rw [heq, neg_neg] at hcomp
-  exact hcomp
+  have hcomp := h_s_lim.comp hscale
+  refine hcomp.congr fun ϑ ↦ ?_
+  simp [effectiveSecrecyRate_def]
+
+/-- Small-delay asymptotic limit `\lim_{\vartheta \to 0^+} E_s = \mathbb{E}[R]` under two-sided
+local exponential integrability `\exists \delta > 0, \mathbb{E}[\exp(\delta |R|)] < \infty`. -/
+theorem tendsto_effectiveSecrecyRate_nhdsGT_zero_of_exp_abs_integrable {Ω : Type*}
+    [MeasureTheory.MeasureSpace Ω]
+    [MeasureTheory.IsProbabilityMeasure (MeasureTheory.volume : MeasureTheory.Measure Ω)]
+    {T B : ℝ} (hT : 0 < T) (hB : 0 < B) {R : Ω → ℝ}
+    (hR_meas : MeasureTheory.AEStronglyMeasurable R MeasureTheory.volume)
+    (hR_exp : ∃ δ : ℝ, 0 < δ ∧ MeasureTheory.Integrable (fun ω ↦ Real.exp (δ * |R ω|))) :
+    Filter.Tendsto (fun ϑ ↦ effectiveSecrecyRate ϑ T B R)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds (∫ ω, R ω)) := by
+  obtain ⟨δ, hδ, hδ_int⟩ := hR_exp
+  have hR_int : MeasureTheory.Integrable R := by
+    refine MeasureTheory.Integrable.mono' (hδ_int.const_mul δ⁻¹) hR_meas ?_
+    refine Filter.Eventually.of_forall fun ω ↦ ?_
+    rw [Real.norm_eq_abs]
+    have h1 : δ * |R ω| ≤ Real.exp (δ * |R ω|) := by
+      linarith [Real.add_one_le_exp (δ * |R ω|)]
+    calc |R ω| = δ⁻¹ * (δ * |R ω|) := by field_simp [hδ.ne']
+      _ ≤ δ⁻¹ * Real.exp (δ * |R ω|) := mul_le_mul_of_nonneg_left h1 (inv_nonneg.mpr hδ.le)
+  have hR_neg_exp : MeasureTheory.Integrable (fun ω ↦ Real.exp (-δ * R ω)) := by
+    have hmeas : MeasureTheory.AEStronglyMeasurable
+        (fun ω ↦ Real.exp (-δ * R ω)) MeasureTheory.volume :=
+      Real.continuous_exp.comp_aestronglyMeasurable (hR_meas.const_mul (-δ))
+    refine MeasureTheory.Integrable.mono' hδ_int hmeas ?_
+    refine Filter.Eventually.of_forall fun ω ↦ ?_
+    rw [Real.norm_of_nonneg (Real.exp_nonneg _)]
+    apply Real.exp_le_exp.mpr
+    calc -δ * R ω = δ * (-R ω) := by ring
+      _ ≤ δ * |R ω| := mul_le_mul_of_nonneg_left (neg_le_abs (R ω)) hδ.le
+  exact tendsto_effectiveSecrecyRate_nhdsGT_zero hT hB hR_int ⟨δ, hδ, hR_neg_exp⟩
+
+/-- Small-delay asymptotic limit `\lim_{\vartheta \to 0^+} E_s = \mathbb{E}[R]` for any
+integrable non-negative rate `R \ge 0` (covering optimal achievable secrecy rates `R_s^* \ge 0`
+under unbounded Rayleigh fading channels in Section IV). -/
+theorem tendsto_effectiveSecrecyRate_nhdsGT_zero_of_nonneg {Ω : Type*}
+    [MeasureTheory.MeasureSpace Ω]
+    [MeasureTheory.IsProbabilityMeasure (MeasureTheory.volume : MeasureTheory.Measure Ω)]
+    {T B : ℝ} (hT : 0 < T) (hB : 0 < B) {R : Ω → ℝ}
+    (hR_int : MeasureTheory.Integrable R) (hR_nn : ∀ᵐ ω, 0 ≤ R ω) :
+    Filter.Tendsto (fun ϑ ↦ effectiveSecrecyRate ϑ T B R)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds (∫ ω, R ω)) := by
+  have h1_int : MeasureTheory.Integrable (fun ω ↦ Real.exp (-(1 : ℝ) * R ω)) := by
+    have hmeas : MeasureTheory.AEStronglyMeasurable
+        (fun ω ↦ Real.exp (-(1 : ℝ) * R ω)) MeasureTheory.volume :=
+      Real.continuous_exp.comp_aestronglyMeasurable
+        (hR_int.aestronglyMeasurable.const_mul (-(1 : ℝ)))
+    refine MeasureTheory.Integrable.mono' (MeasureTheory.integrable_const (1 : ℝ)) hmeas ?_
+    filter_upwards [hR_nn] with ω hω
+    rw [Real.norm_of_nonneg (Real.exp_nonneg _)]
+    exact Real.exp_le_one_iff.mpr (by linarith)
+  exact tendsto_effectiveSecrecyRate_nhdsGT_zero hT hB hR_int ⟨1, zero_lt_one, h1_int⟩
 
 end ObjectiveAndRates
 

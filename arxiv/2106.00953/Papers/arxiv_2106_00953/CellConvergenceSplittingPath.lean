@@ -40,11 +40,14 @@ supporting Section 4.3 (`thm:disc-to-cont`) of `TDFlows-JSCV6.tex`
   `Papers.«arxiv-2106.00953».norm_iteratedFDeriv_stepDiffFun_le`,
   `Papers.«arxiv-2106.00953».norm_iteratedFDeriv_stepDiffFun_deriv_le`
 
-## Source correspondence & errata
+## Source correspondence
 
 * Supporting Gaussian-moment and splitting-path derivative machinery for Section 4.3
-  (`thm:disc-to-cont`, `(573)`–`(609)`) of `TDFlows-JSCV6.tex`.
-* Errata: None.
+  (`thm:disc-to-cont`, lines 573–609) of `TDFlows-JSCV6.tex`.
+
+## Formalization notes
+
+None.
 -/
 
 public section
@@ -243,26 +246,26 @@ def stepDiffFun (v : VelocityField 2) (σ : ℝ) (f : SpaceTimeTorus 2 → ℝ) 
     stepDetOffset v q s =
       (s ^ 2 / 2,
         ![s ^ 2 * liftFun2 (v.val 0) q,
-          s ^ 2 * v.val 1 (spaceTimeLift q.1 ![q.2 0 + s ^ 2 * liftFun2 (v.val 0) q, q.2 1])]) := by
-  rfl
+          s ^ 2 * v.val 1 (spaceTimeLift q.1 ![q.2 0 + s ^ 2 * liftFun2 (v.val 0) q, q.2 1])]) :=
+  by rfl
 
 /-- Pointwise evaluation of `stepPath1`. -/
 @[simp] theorem stepPath1_apply (v : VelocityField 2) (σ : ℝ) (q : STVec) (ζ : Fin 2 → ℝ)
     (s : ℝ) :
     stepPath1 v σ q ζ s =
-      (q.1 + s ^ 2 / 2, liftStepDet2D v (s ^ 2) (q.1 - s ^ 2 / 2) q.2 + (σ * s) • ζ) := by
-  rfl
+      (q.1 + s ^ 2 / 2, liftStepDet2D v (s ^ 2) (q.1 - s ^ 2 / 2) q.2 + (σ * s) • ζ) :=
+  by rfl
 
 /-- Pointwise evaluation of `stepPath2`. -/
 @[simp] theorem stepPath2_apply (q : STVec) (s : ℝ) :
-    stepPath2 q s = (q.1 - s ^ 2 / 2, q.2) := by
-  rfl
+    stepPath2 q s = (q.1 - s ^ 2 / 2, q.2) :=
+  by rfl
 
 /-- Pointwise evaluation of `stepDiffFun`. -/
 @[simp] theorem stepDiffFun_apply (v : VelocityField 2) (σ : ℝ) (f : SpaceTimeTorus 2 → ℝ)
     (q : STVec) (ζ : Fin 2 → ℝ) (s : ℝ) :
-    stepDiffFun v σ f q ζ s = liftFun2 f (stepPath1 v σ q ζ s) - liftFun2 f (stepPath2 q s) := by
-  rfl
+    stepDiffFun v σ f q ζ s = liftFun2 f (stepPath1 v σ q ζ s) - liftFun2 f (stepPath2 q s) :=
+  by rfl
 
 /-- Expansion `stepPath1 v σ q ζ s = q + stepDetOffset v q s + (0, (σ * s) • ζ)`. -/
 theorem stepPath1_eq (v : VelocityField 2) (σ : ℝ) (q : STVec) (ζ : Fin 2 → ℝ) (s : ℝ) :

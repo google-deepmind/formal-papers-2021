@@ -19,7 +19,7 @@ import TauCeti.Analysis.Convex.EffectiveDomain
 # Health Penalties, Coordinatewise Monotonicity, and Extended-Real Bounds
 
 This module formalizes the health-penalty, monotonicity, box-bound, and total-objective
-primitives from Section 2 (``) of Fu, Xing, and Boyd (arXiv:2105.01286v1).
+primitives from Section 2 (``) of Fu, Xing, and Boyd (arXiv:2105.01286v2).
 
 ## Main declarations
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bastien Marguet, Elisabeth Agoritsas,
    Léonie Canet, Vivien Lecomte, "Supersymmetries in non-equilibrium Langevin dynamics",
-   arXiv:2101.08766 (v1), https://arxiv.org/abs/2101.08766, DOI:
+   arXiv:2101.08766 (v4), https://arxiv.org/abs/2101.08766, DOI:
    https://doi.org/10.1103/PhysRevE.104.044120. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -30,7 +30,7 @@ import TauCeti.LinearAlgebra.ExteriorPower.Basic
 # Finite-Dimensional Berezin–Lebesgue Algebra and Coordinate Super-Derivatives
 
 Self-contained finite-dimensional Berezin–Grassmann algebra and coordinate differentiation
-infrastructure for discrete-time MSRJD path integrals in `arXiv:2101.08766v1`:
+infrastructure for discrete-time MSRJD path integrals in `arXiv:2101.08766v4`:
 
 1. **Complex Grassmann algebra, Berezin integral, and Gaussian Wick formula**
    (`ComplexGrassmannAlgebra`, `berezinIntegral`, `berezinIntegral_map`,

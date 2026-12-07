@@ -11,7 +11,7 @@ Section 2 (*Basic bounds*) of:
 
 * Paul Manuel, Boštjan Brešar, and Sandi Klavžar,
   *The geodesic transversal problem on some networks*,
-  `arXiv:2109.09372v1` (`https://arxiv.org/abs/2109.09372`),
+  `arXiv:2109.09372v2` (`https://arxiv.org/abs/2109.09372`),
   dedicated to the public domain under `CC0 1.0 Universal`
   (`https://creativecommons.org/publicdomain/zero/1.0/`).
 
@@ -100,7 +100,7 @@ Corresponds to `geodesic_transversal_problem_on_networks.tex`
 
 ## Formalization notes
 
-* Observation 1 (Section 2, line 109 of `arXiv:2109.09372v1`): the bound
+* Observation 1 (Section 2, line 109 of `arXiv:2109.09372v2`): the bound
   $\mathrm{gt}(G) \le |X| - 1$ is stated for arbitrary graphs without requiring at least one edge.
   On a nontrivial edgeless graph such as `⊥ : SimpleGraph (Fin 2)`, every vertex has a trivial
   length-`0` maximal geodesic, so `|X| - 1 = 1 < 2 = gt(⊥₂)`

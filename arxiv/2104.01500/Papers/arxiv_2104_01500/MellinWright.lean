@@ -22,7 +22,7 @@ import TauCeti.MeasureTheory.Constructions.HaarToSphere
 # Fox–Wright Series Expansion and Specializations of the Lévy Kernel
 
 This module formalizes Section 3 of Nelson Faustino, *On Fundamental Solutions of Higher-Order
-Space-Fractional Dirac equations* (`arXiv:2104.01500v1`):
+Space-Fractional Dirac equations* (`arXiv:2104.01500v2`):
 
 * `levyMellinBarnes_poles_disjoint`, `tendsto_residue_levyMellinBarnes_natPow`,
   `tendsto_residue_levyMellinBarnes`: pole separation and simple-pole residue limits at
@@ -908,7 +908,7 @@ theorem levyKernel_skewTime_eq_tsum {α : ℝ} (hα : 1 < α) {n : ℕ} (hn : 1 
   congr 4; ring
 
 /-- Counterexample showing that replacing $t^{-2/\alpha}$ by $\tau^{-2/\alpha}$ in the displayed
-${}_1\Psi_1$ formula of Remark 5 (`arXiv:2104.01500v1`, line 565) fails on admissible parameters
+${}_1\Psi_1$ formula of Remark 5 (`arXiv:2104.01500v2`, line 565) fails on admissible parameters
 $m = 1, \alpha = 3, \theta = 1/2, t = 1, n = 1$. -/
 theorem exists_admissible_skewTime_typo_ne_levyKernel :
     ∃ (m : ℕ) (α θ t : ℝ) (n : ℕ), 1 ≤ m ∧ 1 < α ∧ 1 ≤ n ∧

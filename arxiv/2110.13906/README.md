@@ -1,18 +1,20 @@
 # `$k$-Factorizations of the Full Cycle and Generalized Mahonian Statistics on $k$-Forests`
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *$k$-Factorizations of the full cycle and generalized Mahonian statistics on $k$-forests*
 - **Author(s)**: John Irving, Amarpreet Rattan
 - **Copyright**: Copyright © 2023 John Irving, Amarpreet Rattan (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.13906 (`arXiv:2110.13906v1`, submitted 2021-10-26); DOI: https://doi.org/10.1016/j.aam.2023.102566; *Advances in Applied Mathematics* **149** (2023), 102566
+- **Source**: https://arxiv.org/abs/2110.13906 (`arXiv:2110.13906v2`, submitted 2021-10-26); DOI: https://doi.org/10.1016/j.aam.2023.102566; *Advances in Applied Mathematics* **149** (2023), 102566
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` file are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Mathematical Scope
 
-This directory formalizes in Lean 4 the results of `arXiv:2110.13906v1` (published in
+This directory formalizes in Lean 4 the results of `arXiv:2110.13906v2` (published in
 *Advances in Applied Mathematics* **149** (2023), 102566). Subject to the minor local sign note
 documented under `## Formalization Notes` below, every compiled definition, construction, lemma,
 proposition, theorem, and corollary of the paper is formalized and proved unconditionally under
@@ -50,9 +52,9 @@ and the formal refutation of the literal sign (`thm_kone_literal_sign_false`) ar
 
 ## Formalization Notes
 
-- **Theorem 2.4 local hook-length sign (`kparking.tex:914`, echoed in Example 2.5 at `kparking.tex:940`, `arXiv:2110.13906v1`)**: Under the standing least-element-first transposition convention $a_i < b_i$ (`kparking.tex:234`), the statement of Theorem 2.4 (`kparking.tex:914`) prints $h(i) = a_i - b_i$ (and Example 2.5 at `kparking.tex:940` writes $h(d(\bar{4})) = 7 = a_4 - b_4$ for $(3, 10)$). Two lines below Theorem 2.4 (`kparking.tex:922`), the authors' own proof derives the intended positive difference $h(i) = b_i - a_i$, matching Lemma 2.2 (`kparking.tex:864`), Theorem 1.2 (`kparking.tex:477`), and Example 2.5's numerical values $h(d(\bar{4})) = 7$ alongside $\mathrm{area}(f) = 7 = \mathrm{maj}(F)$ and $\mathrm{coarea}(f) = 5 = \mathrm{comaj}(F)$ (`kparking.tex:940–944`).
+- **Theorem 2.4 local hook-length sign (`kparking.tex:914`, echoed in Example 2.5 at `kparking.tex:940`, `arXiv:2110.13906v2`)**: Under the standing least-element-first transposition convention $a_i < b_i$ (`kparking.tex:234`), the statement of Theorem 2.4 (`kparking.tex:914`) prints $h(i) = a_i - b_i$ (and Example 2.5 at `kparking.tex:940` writes $h(d(\bar{4})) = 7 = a_4 - b_4$ for $(3, 10)$). Two lines below Theorem 2.4 (`kparking.tex:922`), the authors' own proof derives the intended positive difference $h(i) = b_i - a_i$, matching Lemma 2.2 (`kparking.tex:864`), Theorem 1.2 (`kparking.tex:477`), and Example 2.5's numerical values $h(d(\bar{4})) = 7$ alongside $\mathrm{area}(f) = 7 = \mathrm{maj}(F)$ and $\mathrm{coarea}(f) = 5 = \mathrm{comaj}(F)$ (`kparking.tex:940–944`).
   - **Lean formalization**: `Papers.arxiv_2110_13906.thm_kone` proves the intended positive formula `F.2.hookLength i = (rightEnd (f.1 i)).1 - (leftEnd (f.1 i)).1` (and its `ℤ`-cast form) alongside `area f = maj F` and `coarea f = comaj F`. Under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), `Papers.arxiv_2110_13906.thm_kone_literal_sign_false` (with standing-hypothesis non-vacuity witness `Papers.arxiv_2110_13906.minFactorizations_two_nonempty`) proves that `(h(i) : ℤ) ≠ a_i - b_i` for every index `i` of every minimal transposition factorization ($n \ge 1$), since $h(i) \ge 1$ while $a_i - b_i < 0$. All downstream results use the intended positive formula and are formalized without omission.
-- **Minor typographical slips in `kparking.tex` (`arXiv:2110.13906v1`)**:
+- **Minor typographical slips in `kparking.tex` (`arXiv:2110.13906v2`)**:
   - `kparking.tex:345`: the canonical $k$-factorization witness prints $\tau_i = (0, in+1, in+2, \dots, in)$ for $1 \le k \le n$ (intended as $(0, (i-1)k+1, \dots, ik)$ for $1 \le i \le n$; formalized as `(0, jk + 1, ..., (j + 1)k)` in `Papers.arxiv_2110_13906.minKFactorizations_nonempty`).
   - `kparking.tex:987`: the final factor of $\bar{f}$ prints $(a_1^0\, a_n^k)$ instead of $(a_n^0\, a_n^k)$; `Papers.arxiv_2110_13906.lowerDecomp` uses $(a_j^0, a_j^r)$ uniformly across all blocks $j$.
   - `kparking.tex:1137`: Example 3.4 prints $a_8^k - a_0^k = 13 - 5 = 8$ instead of $a_8^k - a_8^0$.

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Luz Grisales, Antoine Labelle, Rodrigo
-   Posada, Stoyan Dimitrov, "Digraphs with exactly one Eulerian tour", arXiv:2104.10734v1,
+   Posada, Stoyan Dimitrov, "Digraphs with exactly one Eulerian tour", arXiv:2104.10734v3,
    https://arxiv.org/abs/2104.10734. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -14,7 +14,7 @@ public import Papers.arxiv_2104_10734.PlaneTreeDefs
 public import Papers.arxiv_2104_10734.Section1
 
 /-!
-# Forward Direction of `g : L'_n → A_n` (`arXiv:2104.10734v1` §2, `lemma:straight`)
+# Forward Direction of `g : L'_n → A_n` (`arXiv:2104.10734v3` §2, `lemma:straight`)
 
 This module proves that `treeToDigraph t` belongs to `A_n` for every labeled plane tree
 `t ∈ L_n` (`2 ≤ n`) and in particular every `t ∈ L'_n`:

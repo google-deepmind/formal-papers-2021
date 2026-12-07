@@ -22,7 +22,7 @@ public import Papers.arxiv_2108_13152.SmallRanks
 # Main Theorems and Summary Bounds for Small-Degree Actions of $\mathrm{SAut}(F_n)$
 
 This module collects the headline consequences of Reemon Spector, *"On the Smallest Non-trivial
-Action of $\mathrm{SAut}(F_n)$ for Small $n$"* (`arXiv:2108.13152v1`,
+Action of $\mathrm{SAut}(F_n)$ for Small $n$"* (`arXiv:2108.13152v2`,
 `main.tex`), all proved unconditionally under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`):
 

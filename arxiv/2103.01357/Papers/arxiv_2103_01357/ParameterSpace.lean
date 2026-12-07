@@ -24,7 +24,7 @@ import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 # Lipschitz Parameter Space and Bernstein--Kantorovich Approximation
 
 This module formalizes Section 3.3 and Appendix B of Tang, Kirch, Lee, and Meyer
-(`arXiv:2103.01357v1`), establishing compactness of the spectral-density parameter space under the
+(`arXiv:2103.01357v3`), establishing compactness of the spectral-density parameter space under the
 supremum metric, Lipschitz norm calculus, uniform and Lipschitz bounds for Bernstein--Beta
 polynomials, and uniform as well as $C^1$ Lipschitz-norm convergence of Kantorovich-type
 Bernstein polynomial approximations on $[0, 1]$.
@@ -63,7 +63,7 @@ Bernstein polynomial approximations on $[0, 1]$.
 
 ## Source correspondence
 
-- `JTSA_arxiv.tex` (`arXiv:2103.01357v1`):
+- `JTSA_arxiv.tex` (`arXiv:2103.01357v3`):
   - Section 3.3 (`\label{eq_param_space}`, `\label{proposition:3.1}`): Lipschitz norm, parameter
     space $\Theta$, sup-norm balls, and compactness of $(\Theta, d_\infty)$.
   - Appendix B (`\label{appendix:B}`): proof of `\label{proposition:3.1}`,

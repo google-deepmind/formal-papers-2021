@@ -20,7 +20,7 @@ import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
 Formalization of Section 3 (*Hyperplanes*, lines 395–462) of F. Akrami, P. G. Casazza,
 M. A. Hasankhani Fard, and A. Rahimi, *A note on phase (norm) retrievable Real Hilbert space
-(fusion) frames* (`main.tex`, `arXiv:2107.09606v1`), under standard
+(fusion) frames* (`main.tex`, `arXiv:2107.09606v2`), under standard
 Lean axioms.
 
 ## Main declarations
@@ -55,7 +55,7 @@ Lean axioms.
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2107.09606v1`, lines 395–462):
+From `main.tex` (`arXiv:2107.09606v2`, lines 395–462):
 - Theorem 3.1 (``): `finrank_le_card_of_isHyperplane_of_subspacesDoNormRetrieval`,
   `finrank_le_card_of_isHyperplane_linearIndependent_of_subspacesDoNormRetrieval`.
 - Theorem 3.2 (``): `subspacesDoNormRetrieval_iff_forall_mem_span`.

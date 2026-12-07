@@ -1,8 +1,10 @@
-# Formalization of `arXiv:2108.05657v1`
+# Formalization of `arXiv:2108.05657v2`
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Formalization in Lean 4 (`v4.36.0`) of Zhi Gu, Zhengchun Zhou, Avik Ranjan Adhikary,
 Yanghe Feng, and Pingzhi Fan, *"New Constructions of Golay Complementary Pair/Array with Large
-Zero Correlation Zone"* (`arXiv:2108.05657v1`), proved under standard Lean axioms (`propext`,
+Zero Correlation Zone"* (`arXiv:2108.05657v2`), proved under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
@@ -10,7 +12,7 @@ Zero Correlation Zone"* (`arXiv:2108.05657v1`), proved under standard Lean axiom
 - **Title**: *New Constructions of Golay Complementary Pair/Array with Large Zero Correlation Zone*
 - **Author(s)**: Zhi Gu, Zhengchun Zhou, Avik Ranjan Adhikary, Yanghe Feng, Pingzhi Fan
 - **Copyright**: Copyright © 2021 Zhi Gu, Zhengchun Zhou, Avik Ranjan Adhikary, Yanghe Feng, Pingzhi Fan (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.05657 (`arXiv:2108.05657v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2108.05657 (`arXiv:2108.05657v2`); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -18,7 +20,7 @@ Zero Correlation Zone"* (`arXiv:2108.05657v1`), proved under standard Lean axiom
 ## Scope & Overview
 
 This formalization covers all definitions, properties, lemmas, constructions, theorems, and
-worked examples in `GCAP_Gu_Zhi_Avik_zhou.tex` (`arXiv:2108.05657v1`),
+worked examples in `GCAP_Gu_Zhi_Avik_zhou.tex` (`arXiv:2108.05657v2`),
 verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 - **Two-dimensional aperiodic and periodic correlations, GCAPs, mates, and ZCZs**

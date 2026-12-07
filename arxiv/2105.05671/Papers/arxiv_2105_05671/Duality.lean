@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arkadiusz Bochniak, Leszek Hadasz,
    Piotr Korcyl, Błażej Ruba, "Dynamics of a lattice 2-group gauge theory model",
-   arXiv:2105.05671 (v1), https://arxiv.org/abs/2105.05671, DOI: 10.1007/JHEP09(2021)068.
+   arXiv:2105.05671 (v2), https://arxiv.org/abs/2105.05671, DOI: 10.1007/JHEP09(2021)068.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ public import Papers.arxiv_2105_05671.Factorization
 
 This module formalizes the duality, critical-coupling, and ground-state orbit analysis of Section
 2.4 (`\label{phase_diag}`, `main.tex:316-344`) together with the representative coupling bounds of
-Section 3.2 (`main.tex:424-428`) of `arXiv:2105.05671v1`:
+Section 3.2 (`main.tex:424-428`) of `arXiv:2105.05671v2`:
 - Wegner's $D = 4$ critical coupling $J_1^{\mathrm{crit}} = \frac{1}{2}\mathrm{arsinh}(1) \approx
   0.441$ and certified rational bounds.
 - The Kramers–Wannier duality relation $\sinh(2 J_2)\sinh(2 J_{\mathrm{Ising}}) = 1$, its

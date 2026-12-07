@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Antonios Mitsopoulos, Michael Tsamparlis,
-   "Integrable time-dependent central potentials", arXiv:2111.08624 (v1),
+   "Integrable time-dependent central potentials", arXiv:2111.08624 (v2),
    https://arxiv.org/abs/2111.08624, DOI: https://doi.org/10.1016/j.physleta.2021.127825.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -28,7 +28,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 # Time-Dependent Generalized Kepler Potential and Variable-Mass Two-Body Problem
 
 Formalization of Subsections 3.2 (`sec.app2`, `gen.1`–`gen.4`, L354–391) and 3.5 (`sec.app5`,
-`eq.bin1`–`eq.bin4`, L487–521) of `arXiv:2111.08624v1`:
+`eq.bin1`–`eq.bin4`, L487–521) of `arXiv:2111.08624v2`:
 
 1. **Generalized Kepler potential (`sec.app2`)**: `genKeplerPotential`, Case a non-existence for
    $\omega(t) \neq 0$, $\nu \notin \{-2, -1, 2\}$ (`genKepler_not_lfiCentralPotential`), Leach

@@ -1,17 +1,19 @@
 # New Constructions of MDS Self-Dual and Self-Orthogonal Codes via GRS Codes
 
-Lean 4 formalization of `arXiv:2103.11665v1` — Ziteng Huang, Weijun Fang, and Fang-Wei Fu,
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of `arXiv:2103.11665v2` — Ziteng Huang, Weijun Fang, and Fang-Wei Fu,
 *"New constructions of MDS self-dual and self-orthogonal codes via GRS codes"*.
 
 ## Formalization Notes
 
 The notes below record one arithmetic branch-assignment discrepancy identified while formalizing
-`arXiv:2103.11665v1` — Ziteng Huang, Weijun Fang, and Fang-Wei Fu, *"New constructions of MDS
+`arXiv:2103.11665v2` — Ziteng Huang, Weijun Fang, and Fang-Wei Fu, *"New constructions of MDS
 self-dual and self-orthogonal codes via GRS codes"*.
 
 ### 1. Section 4, Example 2 (`New-constr-of-MDS-self-dual.tex`, lines 543–545, p. 7)
 
-#### Source Statement (`arXiv:2103.11665v1`)
+#### Source Statement (`arXiv:2103.11665v2`)
 
 In Section 4, Example 2, the paper states:
 
@@ -65,15 +67,15 @@ In `Papers/arxiv_2103_11665/ExamplesAndErrata.lean` (supported by
 * **Title**: *New constructions of MDS self-dual and self-orthogonal codes via GRS codes*
 * **Authors**: Ziteng Huang, Weijun Fang, Fang-Wei Fu
 * **Copyright**: Copyright © 2021 Ziteng Huang, Weijun Fang, Fang-Wei Fu (retained under CC BY 4.0)
-* **Source**: [https://arxiv.org/abs/2103.11665](https://arxiv.org/abs/2103.11665) (`arXiv:2103.11665v1`, submitted 2021-03-22, updated 2021-10-27)
+* **Source**: [https://arxiv.org/abs/2103.11665](https://arxiv.org/abs/2103.11665) (`arXiv:2103.11665v2`, submitted 2021-03-22, updated 2021-10-27)
 * **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`, [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/), full legal code at [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
 * **Disclaimer of Warranties**: The original work is provided "as-is" without warranties of any kind, as set forth in Section 5 of CC BY 4.0 ([https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)).
-* **Modifications / Adaptation Notice**: These Lean 4 modules (`Papers/arxiv_2103_11665.lean` and `Papers/arxiv_2103_11665/*.lean`) and companion documentation (`README.md`) are an AI-generated formalization adapted from `arXiv:2103.11665v1` by translating its mathematical definitions, lemmas, propositions, theorems, corollaries, remarks, and examples into Lean 4. No endorsement by or affiliation with the original authors or copyright holders is implied.
+* **Modifications / Adaptation Notice**: These Lean 4 modules (`Papers/arxiv_2103_11665.lean` and `Papers/arxiv_2103_11665/*.lean`) and companion documentation (`README.md`) are an AI-generated formalization adapted from `arXiv:2103.11665v2` by translating its mathematical definitions, lemmas, propositions, theorems, corollaries, remarks, and examples into Lean 4. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
 This formalization proves all mathematical definitions, lemmas, propositions, theorems,
-corollaries, remarks, and explicit parameter examples of `arXiv:2103.11665v1` (Sections 1–5) in
+corollaries, remarks, and explicit parameter examples of `arXiv:2103.11665v2` (Sections 1–5) in
 Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no external
 megatheorems and no open-conjecture hypotheses; for Section 4 Example 2 ($q = 151^2$), where the
 source text assigns the even and odd parity branches in reverse, the formalization proves both

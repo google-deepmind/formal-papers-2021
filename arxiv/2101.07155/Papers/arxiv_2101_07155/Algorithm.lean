@@ -18,14 +18,14 @@ public import Mathlib.Algebra.Order.Floor.Semifield
 /-!
 # The Gauss-Seidel Auction Algorithm for Weighted Bipartite Matchings
 
-Formalizes the sequential (Gauss-Seidel) Auction algorithm (`Algorithm 1` and `Procedure 1`,
+Formalizes the sequential (Gauss-Seidel) Auction algorithm (`Algorithm 1` and `Procedure 2`,
 `MatchVertex`) of Khosla and Anand (`arXiv:2101.07155v1`, Section 2), including the Choice Rule,
 Update Rule, state invariants, termination, matching extraction, `Proposition 1`, `Proposition 2`,
 the move-count inequality in terms of the `(P - 1)`-th move labels, and the exact specialization
 to unweighted Local Search Allocation (`SimpleGraph.lsaRun`) under constant edge weights.
 -/
 
-@[expose] public section
+public section
 
 open Finset SimpleGraph
 
@@ -35,6 +35,7 @@ section WeightsAndThresholds
 
 /-- Maximum edge weight `w^{max}` of `w` over `G.edgeFinset` (defaulting to `0` when `G` has no
 edges). -/
+@[expose]
 noncomputable def wMax {U V : Type*} (G : SimpleGraph (U ⊕ V)) [Fintype U] [Fintype V]
     [DecidableRel G.Adj] (w : Sym2 (U ⊕ V) → ℝ) : ℝ :=
   if h : G.edgeFinset.Nonempty then (G.edgeFinset.image w).max' (h.image w) else 0
@@ -47,6 +48,7 @@ theorem wMax_def {U V : Type*} (G : SimpleGraph (U ⊕ V)) [Fintype U] [Fintype 
 
 /-- Minimum edge weight `w^{min}` of `w` over `G.edgeFinset` (defaulting to `0` when `G` has no
 edges). -/
+@[expose]
 noncomputable def wMin {U V : Type*} (G : SimpleGraph (U ⊕ V)) [Fintype U] [Fintype V]
     [DecidableRel G.Adj] (w : Sym2 (U ⊕ V) → ℝ) : ℝ :=
   if h : G.edgeFinset.Nonempty then (G.edgeFinset.image w).min' (h.image w) else 0
@@ -117,8 +119,9 @@ theorem wMax_eq_wMin_of_const {U V : Type*} (G : SimpleGraph (U ⊕ V)) [Fintype
     exact le_rfl
   · simp [wMax, wMin, hne]
 
-/-- The early-exit label threshold `(n / 2) * (w^{max} - w^{min} + ε)` written in Procedure 1
+/-- The early-exit label threshold `(n / 2) * (w^{max} - w^{min} + ε)` written in Procedure 2
 (`MatchVertex`) of `arXiv:2101.07155v1`. -/
+@[expose]
 noncomputable def paperThreshold {U V : Type*} (G : SimpleGraph (U ⊕ V)) [Fintype U] [Fintype V]
     [DecidableRel G.Adj] (w : Sym2 (U ⊕ V) → ℝ) (ε : ℝ) : ℝ :=
   ((Fintype.card V : ℝ) / 2) * (wMax G w - wMin G w + ε)
@@ -132,6 +135,7 @@ theorem paperThreshold_def {U V : Type*} (G : SimpleGraph (U ⊕ V)) [Fintype U]
 `label_le_of_leftPerfect` (guaranteeing zero discards on `chooseBest` for arbitrary weights
 uses the full threshold `n * (w^{max} - w^{min} + ε)` in
 `auctionDiscarded_eq_zero_of_hasLeftPerfectMatching`). -/
+@[expose]
 noncomputable def sufficientThreshold {U V : Type*} (G : SimpleGraph (U ⊕ V))
     [Fintype U] [Fintype V] [DecidableRel G.Adj] (w : Sym2 (U ⊕ V) → ℝ) (ε : ℝ) : ℝ :=
   ((Fintype.card V - 1 : ℕ) : ℝ) * (wMax G w - wMin G w + ε)
@@ -145,7 +149,7 @@ end WeightsAndThresholds
 
 section AlgorithmSemantics
 
-/-- State of the sequential (Gauss-Seidel) Auction algorithm (`Algorithm 1` / `Procedure 1`) on
+/-- State of the sequential (Gauss-Seidel) Auction algorithm (`Algorithm 1` / `Procedure 2`) on
 bipartite graph `U ⊕ V`, maintaining right-vertex labels `label : V → ℝ`, partial assignments
 `partner : V → Option U`, the stack `pending : List U` of unassigned left vertices, and counters
 `moves` and `discarded`. -/
@@ -164,6 +168,7 @@ structure AuctionState (U V : Type*) where
 
 /-- Initial state of `Algorithm 1`: `L(v) = 0` and `T(v) = none` for all `v ∈ V`, all left
 vertices `U` queued in `pending`, and `moves = discarded = 0`. -/
+@[expose]
 noncomputable def AuctionState.init (U V : Type*) [Fintype U] : AuctionState U V where
   label := fun _ ↦ 0
   partner := fun _ ↦ none
@@ -191,7 +196,7 @@ theorem AuctionState.init_moves (U V : Type*) [Fintype U] :
 theorem AuctionState.init_discarded (U V : Type*) [Fintype U] :
     (AuctionState.init U V).discarded = 0 := rfl
 
-/-- **Choice Rule** (`Procedure 1`, line 1; Eq. `(1)`): selects a neighbor `v ∈ N(u)` minimizing
+/-- **Choice Rule** (`Procedure 2`, line 1; Eq. `(1)`): selects a neighbor `v ∈ N(u)` minimizing
 `L(v) + w(u, v)`. -/
 noncomputable def chooseBest {U V : Type*} (G : SimpleGraph (U ⊕ V)) [Fintype V]
     [DecidableRel G.Adj] (w : Sym2 (U ⊕ V) → ℝ) (label : V → ℝ) (u : U)
@@ -217,8 +222,9 @@ theorem chooseBest_le {U V : Type*} (G : SimpleGraph (U ⊕ V)) [Fintype V]
   (Finset.exists_min_image (leftNeighbors G u)
     (fun v ↦ label v + w s(Sum.inl u, Sum.inr v)) hN).choose_spec.2 v' hv'
 
-/-- **Update Rule** (`Procedure 1`, line 5; Eq. `(2)`): computes the updated label of `v` as
+/-- **Update Rule** (`Procedure 2`, line 5; Eq. `(2)`): computes the updated label of `v` as
 `min_{v' ∈ N(u) \ {v}} (L(v') + w(u, v')) - w(u, v) + ε` (and `L(v) + ε` when `N(u) = {v}`). -/
+@[expose]
 noncomputable def updateLabel {U V : Type*} (G : SimpleGraph (U ⊕ V)) [Fintype V]
     [DecidableEq V] [DecidableRel G.Adj] (w : Sym2 (U ⊕ V) → ℝ) (ε : ℝ)
     (label : V → ℝ) (u : U) (v : V) : ℝ :=
@@ -345,7 +351,7 @@ theorem auctionStep_cons_of_le {U V : Type*} (G : SimpleGraph (U ⊕ V)) [Fintyp
   rw [auctionStep, hpend]; dsimp only; split_ifs; rfl
 
 /-- One-step nondeterministic transition relation for the Auction algorithm allowing arbitrary
-tie-breaking among minimum-cost neighbors `v ∈ N(u)` (matching Procedure 1 line 1). -/
+tie-breaking among minimum-cost neighbors `v ∈ N(u)` (matching Procedure 2 line 1). -/
 noncomputable def AuctionTraceStep {U V : Type*} (G : SimpleGraph (U ⊕ V)) [Fintype V]
     [DecidableEq V] [DecidableRel G.Adj] (w : Sym2 (U ⊕ V) → ℝ) (ε B : ℝ)
     (s s' : AuctionState U V) : Prop :=
@@ -389,6 +395,7 @@ theorem auctionStep_traceStep {U V : Type*} (G : SimpleGraph (U ⊕ V)) [Fintype
 
 /-- Sufficient iteration budget `|V| * (⌈max B 0 / ε⌉₊ + 1) + |U| + 1` guaranteeing termination
 of `auctionStep G w ε B` for any `ε > 0`. -/
+@[expose]
 noncomputable def auctionDefaultFuel (U V : Type*) [Fintype U] [Fintype V] (B ε : ℝ) : ℕ :=
   Fintype.card V * (Nat.ceil (max B 0 / ε) + 1) + Fintype.card U + 1
 
@@ -400,6 +407,7 @@ theorem auctionDefaultFuel_def (U V : Type*) [Fintype U] [Fintype V] (B ε : ℝ
 
 /-- Terminal state obtained by running `auctionStep G w ε B` for `auctionDefaultFuel U V B ε`
 steps from `AuctionState.init U V`. -/
+@[expose]
 noncomputable def auctionRun {U V : Type*} (G : SimpleGraph (U ⊕ V)) [Fintype U] [Fintype V]
     [DecidableEq V] [DecidableRel G.Adj] (w : Sym2 (U ⊕ V) → ℝ) (ε B : ℝ) :
     AuctionState U V :=
@@ -412,6 +420,7 @@ theorem auctionRun_def {U V : Type*} (G : SimpleGraph (U ⊕ V)) [Fintype U] [Fi
       (auctionStep G w ε B)^[auctionDefaultFuel U V B ε] (AuctionState.init U V) := rfl
 
 /-- Total number of assignment moves `P` executed by `auctionRun G w ε B`. -/
+@[expose]
 noncomputable def auctionMoves {U V : Type*} (G : SimpleGraph (U ⊕ V)) [Fintype U] [Fintype V]
     [DecidableEq V] [DecidableRel G.Adj] (w : Sym2 (U ⊕ V) → ℝ) (ε B : ℝ) : ℕ :=
   (auctionRun G w ε B).moves
@@ -423,6 +432,7 @@ theorem auctionMoves_def {U V : Type*} (G : SimpleGraph (U ⊕ V)) [Fintype U] [
     auctionMoves G w ε B = (auctionRun G w ε B).moves := rfl
 
 /-- Total number of left vertices discarded by `auctionRun G w ε B`. -/
+@[expose]
 noncomputable def auctionDiscarded {U V : Type*} (G : SimpleGraph (U ⊕ V)) [Fintype U] [Fintype V]
     [DecidableEq V] [DecidableRel G.Adj] (w : Sym2 (U ⊕ V) → ℝ) (ε B : ℝ) : ℕ :=
   (auctionRun G w ε B).discarded
@@ -1031,6 +1041,7 @@ private lemma iterate_partner_adj {U V : Type*} [Fintype U] [Fintype V] [Decidab
 
 /-- Extracts the matching subgraph `M : G.Subgraph` determined by the final right-to-left
 assignments `(auctionRun G w ε B).partner`. -/
+@[expose]
 noncomputable def auctionMatching {U V : Type*} (G : SimpleGraph (U ⊕ V)) [Fintype U] [Fintype V]
     [DecidableEq V] [DecidableRel G.Adj] (w : Sym2 (U ⊕ V) → ℝ) (ε B : ℝ) : G.Subgraph where
   verts :=

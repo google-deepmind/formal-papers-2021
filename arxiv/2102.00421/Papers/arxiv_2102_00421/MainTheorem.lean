@@ -24,7 +24,7 @@ import Mathlib.Data.Finset.Max
 # Protocol 2, Theorem 1.3, and Theorem 1.1 (`arXiv:2102.00421`)
 
 Completes the formalization of Linial and Shraibman, *"Larger Corner-Free Sets from Better NOF
-Exactly-$N$ Protocols"* (`arXiv:2102.00421v1`), using standard Lean axioms only:
+Exactly-$N$ Protocols"* (`arXiv:2102.00421v2`), using standard Lean axioms only:
 - **Protocol 2 (`\label{full_prtcl}`)**: `typicalCarryPairSet`, `protocolTwoCost`,
   `typicalAdditionProtocol`, `typicalExactlyNProtocol`, and exact correctness theorems.
 - **Schedule (Eq. `(4)` `\label{d_and_q}`, Eq. `(3)` `\label{qnd}`)**: `optDim`, `optBase`,

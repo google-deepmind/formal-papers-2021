@@ -24,7 +24,7 @@ import TauCeti.LinearAlgebra.Eigenspace.Matrix
 This module formalizes Theorem 2.1 (`spectral_analysis_normalPrecond`) and Section 2.2
 (the implicit $LDL^\top$-based normal equations preconditioner) of Jacek Gondzio, Spyridon
 Pougkakiotis, and John W. Pearson, *"General-purpose preconditioning for regularized interior point
-methods"* (`arXiv:2107.06822v1`), under standard Lean axioms.
+methods"* (`arXiv:2107.06822v2`), under standard Lean axioms.
 
 ## Main declarations
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Haewon Jeong, Hao Wang, Flavio P. Calmon,
    "Fairness without Imputation: A Decision Tree Approach for Fair Prediction with Missing
-   Values", arXiv:2109.10431 (v1), https://arxiv.org/abs/2109.10431. Original paper copyright
+   Values", arXiv:2109.10431 (v2), https://arxiv.org/abs/2109.10431. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ public import Mathlib.Probability.Independence.Conditional
 
 This module formalizes the probabilistic supervised learning, group fairness, data missingness,
 and imputation framework from Section 2 and Section 3 of Jeong, Wang, and Calmon
-(`arXiv:2109.10431v1`):
+(`arXiv:2109.10431v2`):
 
 - Population risk `popRisk`, empirical risk `empRisk`, group-conditional risk `groupRisk`,
   discrimination risk `discRisk`, 0-1 misclassification loss `zeroOneLoss`, and squared loss
@@ -50,7 +50,7 @@ and imputation framework from Section 2 and Section 3 of Jeong, Wang, and Calmon
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2109.10431v1`, Sections 2–3):
+Corresponds to `main.tex` (`arXiv:2109.10431v2`, Sections 2–3):
 
 - Section 2 (`\eqref{eq::min_emp_risk}`, `\eqref{eq:disc}`): `popRisk`, `empRisk`, `groupRisk`,
   `discRisk`, `zeroOneLoss`, `sqLoss`, `observeFeature`, `IsMCAR`, `IsMAR`, `IsMNAR`,
@@ -61,7 +61,7 @@ Corresponds to `main.tex` (`arXiv:2109.10431v1`, Sections 2–3):
 
 ## Formalization Notes
 
-In `main.tex` line 381 (`arXiv:2109.10431v1`), the inline definition of 0-1 loss is printed with a
+In `main.tex` line 381 (`arXiv:2109.10431v2`), the inline definition of 0-1 loss is printed with a
 typographical `=` in place of `\neq` ($\ell_{0\text{-}1}(\hat{y}, y) = \mathbb{I}[\hat{y} = y]$),
 whereas Appendix A.3 (`Proofs.tex:127`), Appendix A.4 (`Proofs.tex:134-141`), and Appendix B
 (`optimization.tex:44-47`, `\eqref{eq:ft_loss}`) consistently use standard misclassification loss

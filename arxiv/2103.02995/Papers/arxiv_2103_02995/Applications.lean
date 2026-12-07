@@ -16,19 +16,20 @@ public import PaperLib.GroupTheory.OneRelator.Homology
 public import Papers.arxiv_2103_02995.Construction
 
 import PaperLib.GroupTheory.Torsion.OneRelator.TorsionCoherence
+import Papers.arxiv_2103_02995.Basic
 import TauCeti.GroupTheory.PresentedGroup
 
 /-!
 # Section 7 (Part 1): Non-One-Relator Units and Non-Finitely-Presented Right Units
 
 Formalizes Subsections 7.1 and 7.2 (through Campbell's modified construction) of Section 7
-(`\label{sec:applications}`, L2803–2978) of Gray and Ruškuc, *On groups of units of special and
+(L2803–2978) of Gray and Ruškuc, *On groups of units of special and
 one-relator inverse monoids* (`arXiv:2103.02995v2`):
 
 - **Transport helpers & coherent-units criterion**: `isEUnitary_of_mulEquiv`, `groupFP_congr`,
   `rightUnitSubmonoidCongr`, `mapSignedEquiv`, `specialInverseMonoidCongr`, and
   `isFinitelyPresented_units_of_isEUnitary_of_isCoherent`.
-- **Subsection 7.1 (`\label{thm:notOneRelUnits}`, L2853–2901)**: an $E$-unitary one-relator special
+- **Subsection 7.1 (Theorem 7.1, L2853–2901)**: an $E$-unitary one-relator special
   inverse monoid `SurfaceOneRelatorMonoid` whose group of units is $K \ast K$ for the genus-$2$
   surface group $K$, hence torsion-free and not a one-relator group with respect to any generating
   set (`exists_oneRelator_specialInverseMonoid_units_not_isOneRelatorGroup`).

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Adrián Esteban-Pérez and Juan M. Morales, "Distributionally Robust Optimal Power Flow with
-Contextual Information", arXiv:2109.07896v2 (2021), https://arxiv.org/abs/2109.07896.
+Contextual Information", arXiv:2109.07896v3 (2021), https://arxiv.org/abs/2109.07896.
 Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2109_07896.Trimmings
 
 General-covariate infrastructure for Section 4 (Proposition 2, `arxiv_new.tex:605-631`) of
 Adrián Esteban-Pérez and Juan M. Morales, *Distributionally Robust Optimal Power Flow with
-Contextual Information* (`arXiv:2109.07896v2`), all inside
+Contextual Information* (`arXiv:2109.07896v3`), all inside
 `namespace Papers.arxiv_2109_07896.DCOPF`:
 
 1. **General-norm aggregate feature-error space**: `AggCovSpace Z := WithLp 1 (Z × ℝ)` with

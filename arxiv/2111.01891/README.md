@@ -1,18 +1,20 @@
-# Counting Tripods on the Torus (`arXiv:2111.01891v7`)
+# Counting Tripods on the Torus (`arXiv:2111.01891v1`)
+
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *Counting Tripods on the Torus*
 - **Author(s)**: Jayadev S. Athreya, David Aulicino, Harry Richman
 - **Copyright**: Copyright © 2021 Jayadev S. Athreya, David Aulicino, Harry Richman (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.01891 (`arXiv:2111.01891v7`, compiled source `Tripods_on_the_Torus_v7.tex`); DOI: https://doi.org/10.1007/s40598-022-00216-z; *Arnold Math. J.* 9 (2023) 359–379
+- **Source**: https://arxiv.org/abs/2111.01891 (`arXiv:2111.01891v1`, compiled source `Tripods_on_the_Torus_v7.tex`); DOI: https://doi.org/10.1007/s40598-022-00216-z; *Arnold Math. J.* 9 (2023) 359–379
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` file are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview
 
-This directory contains a `sorry`-free Lean 4 formalization of every compiled mathematical definition, lemma, proposition, theorem, corollary, and remark in *Counting Tripods on the Torus* (`arXiv:2111.01891v7`, `Tripods_on_the_Torus_v7.tex`). Every declaration in `Papers/arxiv_2111_01891/` lives inside `namespace Papers.arxiv_2111_01891` (under sub-namespace `TorusTripod`) and is proved strictly under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with no external axiom extensions.
+This directory contains a `sorry`-free Lean 4 formalization of every compiled mathematical definition, lemma, proposition, theorem, corollary, and remark in *Counting Tripods on the Torus* (`arXiv:2111.01891v1`, `Tripods_on_the_Torus_v7.tex`). Every declaration in `Papers/arxiv_2111_01891/` lives inside `namespace Papers.arxiv_2111_01891` (under sub-namespace `TorusTripod`) and is proved strictly under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with no external axiom extensions.
 
 **Non-theorem scope boundary**: Appendix A (Section A "Numerics", lines 1314–1382 of `Tripods_on_the_Torus_v7.tex`) consists solely of an experimental Sage script and floating-point numerical check (`tripod_counts(35) = 312488`) illustrating Theorem 1.1; as non-theorem experimental numerics, it is outside the formalized scope.
 
@@ -53,7 +55,7 @@ Supporting paper-independent background results are imported from concrete leaf 
 
 ## Formalization Notes
 
-In the compiled source (`Tripods_on_the_Torus_v7.tex`, `arXiv:2111.01891v7`), all main theorems hold as stated, with four precision notes regarding boundary, orientation, and covolume conventions:
+In the compiled source (`Tripods_on_the_Torus_v7.tex`, `arXiv:2111.01891v1`), all main theorems hold as stated, with four precision notes regarding boundary, orientation, and covolume conventions:
 
 1. **Strict vs. weak `2π/3` angle boundary in Theorem 2.1 (lines 301–322), Lemma 2.2 (lines 329–342, equation (2.2)), and Lemma 4.1 (lines 678–695, equation (4.1)):**
    - When an interior angle of `Δ(0, z, w)` equals `2π/3` (for example, at `0` for `z = 1, w = e^{2πi/3}`), the Fermat–Torricelli minimizer collapses to the vertex `p = 0`, so the leg from `0` has zero length (`\ell_0 = 0`, violating `\ell_1, \ell_2, \ell_3 > 0` in Definition 1.1), `\arg(p) = \arg(0) = 0 ≠ π/3 = \arg(e^{i\pi/3} z + e^{-i\pi/3} w)`, and on the Eisenstein lattice `ℤ + ℤ e^{i\pi/3}` the primitive tuple `(a, b, c, d) = (1, 0, -1, 1)` satisfies every weak inequality of equation (4.1) for `R ≥ 2` without defining an immersed tripod.

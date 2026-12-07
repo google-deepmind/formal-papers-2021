@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shih Yu Chang, "T-product Tensor Expander
-   Chernoff Bound", arXiv:2109.13831 (v2), https://arxiv.org/abs/2109.13831. Original paper
+   Chernoff Bound", arXiv:2109.13831 (v1), https://arxiv.org/abs/2109.13831. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -44,7 +44,7 @@ This module provides:
    with `k = 2, κ = 2, r = 1, t = 1 / 100`, and quadratic test function `polyPowFn a 1 2`.
 2. **Compiling errata counterexamples**: explicit disproofs on genuine domain objects of eleven
    statement/proof discrepancies in `TProd_Major_Expander_v2.tex`
-   (`arXiv:2109.13831v2`):
+   (`arXiv:2109.13831v1`):
    - `erratum_eq437_tTrace_ne_sum_tEigenvalues` (Eq. 437: `tTrace` vs `bcircTrace`),
    - `erratum_thm4_real_freq_conjugate_symmetry` (Thm. 4: DFT conjugate symmetry on real
      subspaces),

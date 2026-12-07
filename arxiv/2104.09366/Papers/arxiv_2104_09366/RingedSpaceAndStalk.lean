@@ -18,7 +18,7 @@ public import Papers.arxiv_2104_09366.DirectLimit
 
 Explicit-carrier ringed spaces, morphisms and isomorphisms of ringed spaces, stalks of presheaves
 of (not necessarily commutative) rings, open-subspace invariance of stalks, and induced stalk ring
-homomorphisms from Section 3 of Bordg, Paulson, and Li (`arXiv:2104.09366v2`).
+homomorphisms from Section 3 of Bordg, Paulson, and Li (`arXiv:2104.09366v3`).
 
 ## Main declarations
 

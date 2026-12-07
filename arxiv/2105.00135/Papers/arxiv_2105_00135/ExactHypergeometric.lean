@@ -22,7 +22,7 @@ import Papers.arxiv_2105_00135.LagrangeSeries
 # Generalized Hypergeometric Closed Form for $x_m$ and Specialization to $m = 2$
 
 This module formalizes the second half of Section 4 of Aaron Hendrickson and Claude F. Leibovici,
-*Exact and approximate solutions to the minimum of $1+x+\cdots+x^{2n}$* (`arXiv:2105.00135v1`),
+*Exact and approximate solutions to the minimum of $1+x+\cdots+x^{2n}$* (`arXiv:2105.00135v4`),
 under standard Lean axioms:
 
 1. **Hypergeometric parameters and prefactors** (`hypergeomUpperParam`, `hypergeomLowerParam`,
@@ -66,7 +66,7 @@ under standard Lean axioms:
 
 ## Source correspondence
 
-* `hendrickson_leibovici_manuscript.tex` (`arXiv:2105.00135v1`):
+* `hendrickson_leibovici_manuscript.tex` (`arXiv:2105.00135v4`):
   * Section 4 (``, Pochhammer multiplication identity):
     `ascPochhammer_eval_mul_nat`.
   * Theorem 2 (``): `hypergeomUpperParam`, `hypergeomLowerParam`,

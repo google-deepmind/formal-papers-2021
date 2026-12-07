@@ -41,7 +41,7 @@ formalized in Lean under standard Lean axioms.
 
 ## Source correspondence
 
-From `arxiv.tex` (`arXiv:2104.02596v1`), Section 4.3:
+From `arxiv.tex` (`arXiv:2104.02596v5`), Section 4.3:
 
 * Section 4.3, Lemma 1, equations–:
   `tvPhi`, `norm_aggregateGrad_tv_sub_sq_le`, `consensusProj_tvAccGTSeq_s_window`,

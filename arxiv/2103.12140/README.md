@@ -1,5 +1,7 @@
 # arXiv:2103.12140v1 — Persistent-Idle and PI-Split Queueing Policies
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All items below concern compiled statements and derivations in `main.tex` (`arXiv:2103.12140v1`). Items 1–5 are paired with verified genuine-carrier counterexamples under all standing paper assumptions in [`ErrataCounterexamples.lean`](Papers/arxiv_2103_12140/ErrataCounterexamples.lean) and the sharp amended statements proved under standard Lean axioms; Item 6 documents the multi-server hypothesis $2 \le n$ in Lemma 3.3.

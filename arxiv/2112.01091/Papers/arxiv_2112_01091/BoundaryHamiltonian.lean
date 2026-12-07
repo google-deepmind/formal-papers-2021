@@ -29,7 +29,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 This module formalizes the continuum diffusive medium carrier and the boundary Hamiltonian
 framework of Section 2 of Angèle Bouley and Claudio Landim, *Thermodynamics of
 nonequilibrium driven diffusive systems in weak contact with boundary reservoirs*
-(`arXiv:2112.01091v1`):
+(`arXiv:2112.01091v2`):
 
 1. **Diffusive medium and differential operators** (`DiffusiveMedium`, `IsDiffusiveMedium`,
    `HasEinsteinRelation`): bounded Lipschitz domains $\Omega \subseteq \mathbb{R}^d$, positive

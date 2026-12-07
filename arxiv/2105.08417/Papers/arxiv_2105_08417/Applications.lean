@@ -55,7 +55,7 @@ directly to the shape-constrained regression formulations:
 
 ## Source correspondence
 
-Anchored to `main.tex` (`arXiv:2105.08417v1`, Section 6 intro,
+Anchored to `main.tex` (`arXiv:2105.08417v2`, Section 6 intro,
 lines 1294–1309, connecting Proposition 6.1 and Examples 6.2–6.3 to Theorems 4.4 and 5.2):
 - `Papers.arxiv_2105_08417.seqAlgo_scrp_approxSol`,
   `Papers.arxiv_2105_08417.exists_seqAlgo_scrp_approxSol`:

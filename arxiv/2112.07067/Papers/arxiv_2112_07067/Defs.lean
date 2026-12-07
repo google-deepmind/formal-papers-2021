@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Harish S. Bhat, Kevin Collins, Prachi
    Gupta, Christine M. Isborn, "Dynamic Learning of Correlation Potentials for a Time-Dependent
-   Kohn-Sham System", arXiv:2112.07067 (v1), https://arxiv.org/abs/2112.07067. Original paper
+   Kohn-Sham System", arXiv:2112.07067 (v2), https://arxiv.org/abs/2112.07067. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ public import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 Core mathematical objects for the spatially one-dimensional time-dependent Kohn-Sham (TDKS)
 and two-dimensional time-dependent Schrödinger (TDSE) discretizations in
-Bhat–Collins–Gupta–Isborn (`arXiv:2112.07067v1`, Sections 2 and Appendix A.1–A.2).
+Bhat–Collins–Gupta–Isborn (`arXiv:2112.07067v2`, Sections 2 and Appendix A.1–A.2).
 
 ## Main declarations
 

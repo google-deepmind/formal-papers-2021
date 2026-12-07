@@ -20,13 +20,13 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-!
-# Counterexamples for Source Discrepancies in DPG-RR (`arXiv:2111.03820v1`)
+# Counterexamples for Source Discrepancies in DPG-RR (`arXiv:2111.03820v2`)
 
 Provides self-contained, machine-checked multi-agent (`m = 2`) counterexamples on canonical
 carriers under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) backing
 `README.md#formalization-notes` for Xia Jiang, Xianlin Zeng, Jian Sun, Jie Chen, and Lihua Xie,
 *Distributed stochastic proximal algorithm with random reshuffling for non-smooth finite-sum
-optimization* (`arXiv:2111.03820v1`).
+optimization* (`arXiv:2111.03820v2`).
 
 ## Main declarations
 
@@ -56,7 +56,7 @@ optimization* (`arXiv:2111.03820v1`).
 
 ## Source correspondence
 
-Read against `TNNLS-2021-P-19414.R1.tex` (`arXiv:2111.03820v1`):
+Read against `TNNLS-2021-P-19414.R1.tex` (`arXiv:2111.03820v2`):
 
 * `Lemma \ref{in_V_lem}` & `\eqref{fnablf}` (L740, L762–772, L1360):
   `nonConvexCosProblem`, `exists_assumption1_not_in_V_lem`,

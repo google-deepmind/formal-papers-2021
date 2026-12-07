@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amit Verma, Mark Lewis, "Goal Seeking
-   Quadratic Unconstrained Binary Optimization", arXiv:2103.12951 (v1),
+   Quadratic Unconstrained Binary Optimization", arXiv:2103.12951 (v2),
    https://arxiv.org/abs/2103.12951. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 
 Formalizes Lemma 2, Algorithm 1 (Tabu Search Heuristic) soundness and non-starvation guarantees,
 and the Section 4–5 diversity and multi-target extensions from Verma and Lewis
-(`arXiv:2103.12951v1`).
+(`arXiv:2103.12951v2`).
 
 ## Main declarations
 
@@ -43,7 +43,7 @@ and the Section 4–5 diversity and multi-target extensions from Verma and Lewis
 
 ## Source correspondence
 
-Corresponds to `targetQv8a.tex` (`arXiv:2103.12951v1`):
+Corresponds to `targetQv8a.tex` (`arXiv:2103.12951v2`):
 
 - Section 2 Lemma 2 (lines 202–209): `lemma2_exact`, `lemma2_interval`,
   `lemma2_goalAF_nonpos_iff`.

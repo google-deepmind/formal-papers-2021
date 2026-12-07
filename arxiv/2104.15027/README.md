@@ -1,8 +1,10 @@
-# Team MMSE Precoding with Applications to Cell-free Massive MIMO (`arXiv:2104.15027v1`)
+# Team MMSE Precoding with Applications to Cell-free Massive MIMO (`arXiv:2104.15027v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Lorenzo Miretti, Emil Björnson, and David Gesbert,
 *"Team MMSE Precoding with Applications to Cell-free Massive MIMO"*
-(`arXiv:2104.15027v1`, source: `ms.tex`).
+(`arXiv:2104.15027v2`, source: `ms.tex`).
 
 All definitions, theorems, proofs, and genuine-carrier counterexamples are verified under standard
 Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), without custom axioms.
@@ -12,14 +14,12 @@ Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), without custom axioms
 - **Title**: *Team MMSE Precoding with Applications to Cell-free Massive MIMO*
 - **Author(s)**: Lorenzo Miretti, Emil Björnson, David Gesbert
 - **Copyright**: Copyright © 2021 Lorenzo Miretti, Emil Björnson, David Gesbert (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.15027 (`arXiv:2104.15027v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2104.15027 (`arXiv:2104.15027v2`); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Module Map
-
-Root barrel module: `Papers/arxiv-2104.15027.lean` (`Papers.arxiv_2104_15027`).
 
 | Module | Source Coverage | Key Declarations |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ Root barrel module: `Papers/arxiv-2104.15027.lean` (`Papers.arxiv_2104_15027`).
 
 ## Formalization Notes
 
-During formalization of `arXiv:2104.15027v1` (`ms.tex`), the following
+During formalization of `arXiv:2104.15027v2` (`ms.tex`), the following
 repairable mathematical edge-case conditions and minor appendix typographical slips were resolved
 and documented alongside explicit genuine-carrier counterexamples:
 
@@ -53,10 +53,13 @@ and documented alongside explicit genuine-carrier counterexamples:
 2. **Lemma 5 (`lem:sufficiency`, `ms.tex:549-563`), Theorem 3 (`th:quadratic_teams_new`, `ms.tex:179-183`), and Lemma 1 (`lem:bound`, `ms.tex:187-194, 593-615`)**:
    * Under `𝔼[‖Q‖_F^2] < ∞` alone (without block-Gram `L²` integrability `HasBlockGramL2 μ H t`), the unqualified statements of Lemma 5, stationary uniqueness in Theorem 3, and both inequalities of Lemma 1 fail. Under all standing assumptions (`0 < N < K`, `HasIndependentTxRxSubmatrices`, `HasFiniteGramSecondMoment`) on `(ℕ × ℕ, prodGeomProb)` with `L = 2, N = 1, K = 2, P = 1, k = 1`, `Papers.arxiv_2104_15027.th_quadratic_teams_new_unqualified_counterexample` (`Counterexamples.lean`) constructs a diagonal zig-zag instance where `t_star = 0` is uniquely team-optimal (`MSE_1(0) = 1`), yet a nonzero finite-MSE team precoder `t ∈ 𝒯` satisfies both `IsStationaryLinear` and `IsStationaryGradient` (so `z_1 = 0 ∈ 𝒯` a.e.), directly refuting unqualified Lemma 5 (`lem:sufficiency`), stationary uniqueness in Theorem 3 (`th:quadratic_teams_new`), and both inequalities of Lemma 1 (`lem:bound`) even under `z_k ∈ 𝒯`.
    * Necessity (`isStationaryLinear_of_isTeamOptimal`, Lemma 6 `lem:necessity`, `ms.tex:566-568`) and the bounded-Gram theorem (`quadratic_teams_bounded`, `th:quadratic_teams`) hold unconditionally; `isTeamOptimal_of_isStationaryLinear` (Lemma 5 `lem:sufficiency`), stationary uniqueness in `quadratic_teams_new` (`th:quadratic_teams_new`), and `suboptimality_bound` (Lemma 1 `lem:bound`) include the sharp condition `HasBlockGramL2 μ H t`. In all Section IV applications, `HasBlockGramL2` is discharged automatically via `hasBlockGramL2_of_uniform_bound` (`CellFreeMIMO.lean`) or `hasBlockGramL2_sequentialZFPrecoder` (`HighSNR.lean`).
-3. **Minor appendix typographical notes**:
+3. **Section IV independence and Borel-space hypotheses (`ass:TDD`, `ass:CSIT_sharing`, `ms.tex:208-215`)**:
+   * *Mutual TX independence in Assumption 1 (`ms.tex:87, 209, 339`)*: While the prose statement of Assumption 1 (`ass:TDD`, `ms.tex:209`) states pairwise independence between `(Ĥ_l, E_l)` and `(Ĥ_j, E_j)` for `l ≠ j`, the standing channel model (`ms.tex:87`) assumes mutual independence across TX-RX pairs, and the proof of Theorem 5 (`th:teamMMSE_undirectional`, `ms.tex:339`) factors expectations of multi-transmitter matrix products across `l + 1 ≤ i < j`. Accordingly, `HasLocalEstimationError` (`CellFreeMIMO.lean`) formalizes cross-transmitter independence as mutual independence `iIndepFun (fun l ω ↦ (H_hat l ω, localEstError H H_hat l ω)) μ` (also used in `hasMarkovCSITSharing_of_measurable_Hhat`).
+   * *Standard Borel space hypothesis (`[StandardBorelSpace Ω]`)*: Mathlib's conditional independence predicate `ProbabilityTheory.CondIndepFun` requires `[StandardBorelSpace Ω]` for regular conditional distributions. Accordingly, `HasMarkovCSITSharing`, `stationarity_imperfect_iff` (Lemma 2, `CellFreeMIMO.lean`), `teamMMSE_local_isTeamOptimal` (Theorem 4, `CellFreeLocal.lean`), `teamMMSE_unidirectional_isTeamOptimal` (Theorem 5, `RadioStripe.lean`), and `bidirectional_TMMSE_isTeamOptimal` (Corollary 1, `RadioStripeBidirectional.lean`) include `[StandardBorelSpace Ω]`, which is witnessed in `cellFree_local_nonvacuous` and `radioStripe_nonvacuous`.
+4. **Minor appendix typographical notes**:
    * *Dual uplink scalar conjugation (`proof:duality`, `ms.tex:492`)*: Since `\hat{V}_k = t_kᴴ y` is conjugate-linear in `t_k`, `𝔼[|V_k - α \hat{V}_k|^2]` equals `MSE_k((star α) • t_k)` with noise coefficient `|α|^2 / P`, whereas `ms.tex:492` prints `α^2 / P` and `MSE_k(α t_k)` (matching for real `α`); the general complex identity is formalized in `dualUL_mse_eq_mseObjective` (`Duality.lean`).
    * *Woodbury invertibility (`lem:woodbury`, `ms.tex:684`)*: `ms.tex` writes "`C` invertible" for the rectangular matrix `C ∈ ℂ^{m × n}`; the hypothesis needed in `(A + B D C)⁻¹` is invertibility of the square inner matrix `D ∈ ℂ^{m × m}` (alongside `A` and `D⁻¹ + C A⁻¹ B`), formalized in `woodbury_matrix_identity` (`LinearAlgebra.lean`).
    * *Boundary index in Appendix A-E (`proof:teamMMSE_unidirectional`, `ms.tex:647`)*: With `Π_L = 0` in 1-based indexing (`ms.tex:324`), the base step gives `Π_{L-1} = 𝔼[P_L V_L] = 𝔼[P_L]`, whereas `ms.tex:647` prints `Π_{L-1} = 𝔼[P_{L-1}]` (`unidirectionalPi_last` and `unidirectionalPi_succ` in `RadioStripe.lean`).
    * *Denominator sign in Appendix A-F (`proof:bound_high_SNR`, `ms.tex:650`)*: `ms.tex:675` prints `N / (K(N - K))` in an intermediate display instead of `N / (K(K - N))`; the positive variance term `N / (K(K - N))` from `ms.tex:651` is verified in `matrixExpectation_gramInvSqProj_eq` (`GaussianMoments.lean`).
-4. **Figures and numerical simulations**:
+5. **Figures and numerical simulations**:
    * The serial radio-stripe forwarding architecture in `stripe.png` (`fig:stripe`, `ms.tex:284-304`) is formalized in `RadioStripe.lean` and `RadioStripeBidirectional.lean`. Section V (`sec:simulations`, `ms.tex:394-456`) and its numerical plots (`cdf_stadium.pdf`, `NLoS.pdf`, `LoS.pdf`, `comparison_SGD_iid.pdf`, `comparison_SGD_iid_CSITnoise.pdf`, `comparison_SGD_realistic.pdf`, plus unreferenced `delay_stadium.pdf` and `example_stadium.pdf`) report empirical Monte Carlo experiments and contain no mathematical theorems.

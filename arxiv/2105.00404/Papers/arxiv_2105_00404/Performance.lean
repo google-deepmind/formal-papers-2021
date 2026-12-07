@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Tianwei Hou, Jun Wang, Yuanwei Liu, Xin Sun,
 Anna Li, and Bo Ai, "A Joint Design for STAR-RIS enhanced NOMA-CoMP Networks: A
-Simultaneous-Signal-Enhancement-and-Cancellation-based (SSECB) Design", arXiv:2105.00404 (v1),
+Simultaneous-Signal-Enhancement-and-Cancellation-based (SSECB) Design", arXiv:2105.00404 (v3),
 https://arxiv.org/abs/2105.00404. Original paper copyright (c) 2021 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -22,7 +22,7 @@ inter-cell interference, and numerical parameter verification (including the $L 
 element threshold) from Section III (lines 281–314) and Section IV (lines 316–397) of Tianwei Hou,
 Jun Wang, Yuanwei Liu, Xin Sun, Anna Li, and Bo Ai, *A Joint Design for STAR-RIS enhanced
 NOMA-CoMP Networks: A Simultaneous-Signal-Enhancement-and-Cancellation-based (SSECB) Design*
-(`STAR_RIS_CoMP_SSEC_letter.tex`, `arXiv:2105.00404v1`).
+(`STAR_RIS_CoMP_SSEC_letter.tex`, `arXiv:2105.00404v3`).
 
 ## Main declarations
 
@@ -88,7 +88,7 @@ NOMA-CoMP Networks: A Simultaneous-Signal-Enhancement-and-Cancellation-based (SS
 
 ## Source correspondence
 
-Source file: `STAR_RIS_CoMP_SSEC_letter.tex` (`arXiv:2105.00404v1`,
+Source file: `STAR_RIS_CoMP_SSEC_letter.tex` (`arXiv:2105.00404v3`,
 Sections III–IV, lines 281–397):
 
 - Eq. (23) and inline CEU channel gain (`STAR_RIS_CoMP_SSEC_letter.tex:282–286`):

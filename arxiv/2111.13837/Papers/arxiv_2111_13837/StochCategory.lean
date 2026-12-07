@@ -20,7 +20,7 @@ import Mathlib.Probability.Kernel.Integral
 
 This module formalizes stochastic functions, characteristic and deterministic stochastic
 functions, composition of stochastic functions, and the category `Stoch` from Gabriel Granda and
-Miguel Flores, *Category theory with examples in probability theory* (`arXiv:2111.13837v1`,
+Miguel Flores, *Category theory with examples in probability theory* (`arXiv:2111.13837v2`,
 CC0 1.0), Chapter 3 (`03Categorias.tex`, lines 195–489), on Mathlib's `ProbabilityTheory.Kernel`
 and `ProbabilityTheory.Stoch`.
 
@@ -61,7 +61,7 @@ All declarations live in `Papers.arxiv_2111_13837`:
 
 ## Source correspondence
 
-* `Capitulos/03Categorias.tex` (`arXiv:2111.13837v1`),
+* `Capitulos/03Categorias.tex` (`arXiv:2111.13837v2`),
   lines 198–220 (Definition of stochastic function):
   `Papers.arxiv_2111_13837.StochasticKernel.isMarkovKernel_stochasticFunction_axioms`,
   `Papers.arxiv_2111_13837.StochasticKernel.ofSetFunction`,

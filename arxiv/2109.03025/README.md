@@ -1,5 +1,7 @@
 # Linear equations for unordered data vectors in $[D]^k \to \mathbb{Z}^d$
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Piotr Hofman and Jakub Różycki, *"Linear equations for unordered data vectors in $[D]^k\to{}Z^d$"* (`arXiv:2109.03025`), proved unconditionally under standard Lean axioms.
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of Piotr Hofman and Jakub Różycki, *"Linear equations for
 - **Title**: *Linear equations for unordered data vectors in $[D]^k\to{}Z^d$*
 - **Author(s)**: Piotr Hofman, Jakub Różycki
 - **Copyright**: Copyright © 2022 Piotr Hofman, Jakub Różycki (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.03025 (`arXiv:2109.03025`, initially submitted September 2021; published in Logical Methods in Computer Science, Volume 18, Issue 4, December 12, 2022, `lmcs:8459`); DOI: https://doi.org/10.46298/lmcs-18(4:11)2022
+- **Source**: https://arxiv.org/abs/2109.03025 (`arXiv:2109.03025v2`, initially submitted September 2021; published in Logical Methods in Computer Science, Volume 18, Issue 4, December 12, 2022, `lmcs:8459`); DOI: https://doi.org/10.46298/lmcs-18(4:11)2022
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

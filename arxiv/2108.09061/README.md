@@ -1,5 +1,7 @@
 # A Grover Search-Based Algorithm for the List Coloring Problem (`arXiv:2108.09061`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Sayan Mukherjee's paper *"A Grover search-based algorithm for the list coloring problem"* (`arXiv:2108.09061`, DOI `10.1109/TQE.2022.3151137`). All compiled results, circuit constructions, algebraic decompositions, worked `K₃`/`K₄` statevector probabilities, and classical preprocessing reductions are formally proved with zero `sorry` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with three documented source discrepancies repaired alongside compiling counterexample theorems (see `## Formalization Notes`).
 
 ## Source & Attribution

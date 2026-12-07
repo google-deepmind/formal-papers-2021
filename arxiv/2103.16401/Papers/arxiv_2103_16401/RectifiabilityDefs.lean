@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pertti Mattila, "Parabolic rectifiability,
-   tangent planes and tangent measures", arXiv:2103.16401 (v2), https://arxiv.org/abs/2103.16401.
+   tangent planes and tangent measures", arXiv:2103.16401 (v4), https://arxiv.org/abs/2103.16401.
    Original paper copyright (c) 2021 Pertti Mattila, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ public import TauCeti.Geometry.MeasureTheory.Rectifiable.Basic
 
 This module provides the shared definitions, cone-complement duality, cone characterization of
 Lipschitz graphs, and foundational API across Sections 1 and 3–7 of Pertti Mattila's *Parabolic
-rectifiability, tangent planes and tangent measures* (`arXiv:2103.16401v2`):
+rectifiability, tangent planes and tangent measures* (`arXiv:2103.16401v4`):
 
 1. **Parabolic Lipschitz graphs** (`graphMap`, `parabolicGraph`, `IsParabolicLipschitzGraphFun`,
    `IsLipschitzGraphOver`, `IsLipschitzGraphWith`, `IsLipschitzGraph`,

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bingli Jiao, Mingxi Yin, Yuli Yang,
-   "Application of Opportunistic Bit to Multilevel Codes", arXiv:2105.11273 (v1),
+   "Application of Opportunistic Bit to Multilevel Codes", arXiv:2105.11273 (v2),
    https://arxiv.org/abs/2105.11273. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 This module proves the analytical and asymptotic mutual-information results stated in
 Section II-A (line 173, Figures 2-3), Section II-B (line 280, Figures 4-6), and Section III of
 Bingli Jiao, Mingxi Yin, and Yuli Yang, *"Application of Opportunistic Bit to Multilevel Codes"*
-(`arXiv:2105.11273v1`):
+(`arXiv:2105.11273v2`):
 
 * Zero-SNR identities: $I_o(0) = 0$, $I_B(0) = 0$, $I_{\mathrm{OB-MLC,1D}}(0) = 0$,
   $\Delta I_{\mathrm{1D}}(0) = 0$, $I_{LQ}(0) = 0$, $I_{\mathrm{OB-MLC,2D}}(0) = 0$, and

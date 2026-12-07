@@ -60,7 +60,7 @@ under standard Lean axioms.
 
 ## Source correspondence
 
-Corresponds to `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.tex`):
+Corresponds to `arXiv:2101.06130v2` (`Group-testing-revision-submission-second.tex`):
 - Section 4.3 (`\label{sec:improve}`, lines 1969–1994) — `rowVec`, `designMatrix`,
   `designOfMatrix`, `designMatrixEquiv`, `rowWeight`, `colWeight`, `IsConstantRowWeight`,
   `IsConstantColumnWeight`, `IsDoublyRegularDesign`, `sum_rowWeight_eq_sum_colWeight`,

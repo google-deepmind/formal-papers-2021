@@ -1,5 +1,7 @@
 # Computing the Barnes $G$-Function and the Gamma Function in the Entire Complex Plane (`arXiv:2109.12061v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization under standard Lean axioms of Alexey Kuznetsov's paper on computing the logarithms of the gamma function $\log \Gamma(z)$ and the Barnes $G$-function $\log G(z)$ across the slit complex plane $\mathbb{C} \setminus (-\infty, 0]$ via exponential-sum approximations obtained from two-point Padé approximation, strip shift recurrences, reflection formulas, and Debye-series dilogarithm evaluation.
 
 ## Formalization Notes

@@ -6,7 +6,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ziyang Yuan, Hui Zhang, Hongxia Wang,
-   "Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence", arXiv:2101.04807 (v1),
+   "Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence", arXiv:2101.04807 (v2),
    https://arxiv.org/abs/2101.04807, DOI: https://doi.org/10.1002/mma.7990. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
@@ -26,7 +26,7 @@ import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 
 Formalization of Section 4.1 (``, `\eqref{error}`, and Remark `\eqref{eq}`) of
 Ziyang Yuan, Hui Zhang, and Hongxia Wang,
-*Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence* (`arXiv:2101.04807v1`,
+*Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence* (`arXiv:2101.04807v2`,
 `docsiamart.tex`), proving the Schöpfer–Lorenz global linear Bregman
 error bound using only standard Lean axioms via polyhedral normal-cone Farkas duality and
 Carathéodory active-column reduction.
@@ -45,7 +45,7 @@ Carathéodory active-column reduction.
 
 ## Source correspondence
 
-Anchored to `docsiamart.tex` (`arXiv:2101.04807v1`, Section 4.1,
+Anchored to `docsiamart.tex` (`arXiv:2101.04807v2`, Section 4.1,
 lines 441–474):
 - `` / `\eqref{error}` (lines 442–447):
   `Papers.arxiv_2101_04807.bregmanDist_bpObjective_le_errorBound_of_xHat`, and

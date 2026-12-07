@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Luciano Abadias, Edgardo Alvarez, Stiven
    Díaz, "Subordination principle, Wright functions and large-time behaviour for the discrete in
-   time fractional diffusion equation", arXiv:2102.10105v1, https://arxiv.org/abs/2102.10105.
+   time fractional diffusion equation", arXiv:2102.10105v2, https://arxiv.org/abs/2102.10105.
    Public domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -24,7 +24,7 @@ import Mathlib.Analysis.SpecificLimits.Normed
 
 This module formalizes Proposition 4.3(iii), (iv), (ix), Remark 4.4 (Eq. (4.3)),
 and geometric decay bounds for the discrete scaled Wright kernel of
-Abadias, Alvarez, and Díaz (`arXiv:2102.10105v1`, `main.tex`,
+Abadias, Alvarez, and Díaz (`arXiv:2102.10105v2`, `main.tex`,
 lines 697–873), proved under standard Lean axioms.
 
 ## Main Declarations

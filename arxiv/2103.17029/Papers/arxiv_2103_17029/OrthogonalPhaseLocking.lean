@@ -63,9 +63,9 @@ Formalization of the second half of Appendix C.2 (`ll. 1950–1990`) of Ha–Kim
 
 ## Formalization Notes
 
-- `Theorem C.2` (`main.tex:1966`) aligns the initial-data basin `max(L^0, L̃^0) < ν₂` with
-  `Proposition C.1` (`\eqref{Y-18}`) and incorporates the sharp `(8|n| + 18) M F` linear-in-`M`
-  coefficient from Repaired `Lemma C.1(2)` into `dsomKappaP`.
+- `Theorem C.2` (`main.tex:1966`) preserves the exact initial-data basin `max(L^0, L̃^0) ≤ ν₂`
+  (using strict negative drift at `L^0 = ν₂` on `SO(n) × SO(m)`) and incorporates the sharp
+  `(8|n| + 18) M F` linear-in-`M` coefficient from Repaired `Lemma C.1(2)` into `dsomKappaP`.
 -/
 
 public section
@@ -347,7 +347,7 @@ private lemma dsomKappaP_window {n m : ℕ} (hm : 1 ≤ m) {DΩ κ ν₁ ν₂ :
   nlinarith
 
 /-- For `1 ≤ |m| ≤ |n|`, `dsomFreqDiam Ψ ≤ dsomFreqDiam Ω`, `0 < κ`, `dsomKappaP < κ`, and
-`max(L(0), L̃(0)) < ν₂`, the two-solution relative functional `F(t)` decays exponentially to `0`. -/
+`max(L(0), L̃(0)) ≤ ν₂`, the two-solution relative functional `F(t)` decays exponentially to `0`. -/
 theorem repaired_theoremC_2_exp_relAgg_decay {N : ℕ} {n m : Type u}
     [NeZero N] [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
     {Ω : Fin N → Matrix n n ℝ} {Ψ : Fin N → Matrix m m ℝ} {κ ν₁ ν₂ : ℝ}
@@ -357,7 +357,7 @@ theorem repaired_theoremC_2_exp_relAgg_decay {N : ℕ} {n m : Type u}
     (hpair : IsDSOMCubicRootPair (Fintype.card n) (Fintype.card m) (dsomFreqDiam Ω) κ ν₁ ν₂)
     {U Utilde : ℝ → Fin N → Matrix n n ℝ} {V Vtilde : ℝ → Fin N → Matrix m m ℝ}
     (hUV : IsDSOMSol Ω Ψ κ U V) (hUVt : IsDSOMSol Ω Ψ κ Utilde Vtilde)
-    (hinit : max (dsomTotalAgg (U 0) (V 0)) (dsomTotalAgg (Utilde 0) (Vtilde 0)) < ν₂) :
+    (hinit : max (dsomTotalAgg (U 0) (V 0)) (dsomTotalAgg (Utilde 0) (Vtilde 0)) ≤ ν₂) :
     ∃ C₀ ≥ 0, ∃ μ > 0,
       (∀ t ≥ 0, dsomRelAgg (U t) (Utilde t) (V t) (Vtilde t) ≤ C₀ * Real.exp (-μ * t)) ∧
       Tendsto (fun t ↦ dsomRelAgg (U t) (Utilde t) (V t) (Vtilde t)) atTop (nhds 0) := by
@@ -366,10 +366,10 @@ theorem repaired_theoremC_2_exp_relAgg_decay {N : ℕ} {n m : Type u}
     exact Finset.le_sup'_of_le _ (Finset.mem_univ ((0 : Fin N), 0)) (norm_nonneg _)
   obtain ⟨b, hb_mem, hμ_pos, hrate⟩ := dsomKappaP_window hm hDΩ_nn hκ hκp hpair
   let μ := (1 / 2 : ℝ) * (2 * (Fintype.card m : ℝ) * κ - dsomFreqDiam Ω)
-  obtain ⟨T₁, hT₁, hLT₁⟩ := (dsomTotalAgg_eventually_lt_of_lt_nu2 hmn hFΨ hκ hpair hUV
-    ((le_max_left _ _).trans_lt hinit)).1 b hb_mem
-  obtain ⟨T₂, hT₂, hLT₂⟩ := (dsomTotalAgg_eventually_lt_of_lt_nu2 hmn hFΨ hκ hpair hUVt
-    ((le_max_right _ _).trans_lt hinit)).1 b hb_mem
+  obtain ⟨T₁, hT₁, hLT₁⟩ := (dsomTotalAgg_eventually_lt_of_le_nu2 hm hmn hFΨ hκ hpair hUV
+    ((le_max_left _ _).trans hinit)).1 b hb_mem
+  obtain ⟨T₂, hT₂, hLT₂⟩ := (dsomTotalAgg_eventually_lt_of_le_nu2 hm hmn hFΨ hκ hpair hUVt
+    ((le_max_right _ _).trans hinit)).1 b hb_mem
   let Tstar := max T₁ T₂
   have hTstar_nn : 0 ≤ Tstar := hT₁.trans (le_max_left _ _)
   let F : ℝ → ℝ := fun t ↦ dsomRelAgg (U t) (Utilde t) (V t) (Vtilde t)
@@ -461,7 +461,7 @@ theorem repaired_theoremC_2_exp_relAgg_decay {N : ℕ} {n m : Type u}
 
 /-- Pointwise bound `‖U̇_i U_iᵀ - Ũ̇_i Ũ_iᵀ‖_F ≤ 2κ(|m| + |n|) F` (and similarly for `V`), together
 with asymptotic synchronization of normalized right-invariant velocities when `dsomKappaP < κ` and
-`max(L(0), L̃(0)) < ν₂`. -/
+`max(L(0), L̃(0)) ≤ ν₂`. -/
 theorem repaired_theoremC_2_normVel_sync {N : ℕ} {n m : Type u}
     [NeZero N] [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
     {Ω : Fin N → Matrix n n ℝ} {Ψ : Fin N → Matrix m m ℝ} {κ ν₁ ν₂ : ℝ}
@@ -471,7 +471,7 @@ theorem repaired_theoremC_2_normVel_sync {N : ℕ} {n m : Type u}
     (hpair : IsDSOMCubicRootPair (Fintype.card n) (Fintype.card m) (dsomFreqDiam Ω) κ ν₁ ν₂)
     {U Utilde : ℝ → Fin N → Matrix n n ℝ} {V Vtilde : ℝ → Fin N → Matrix m m ℝ}
     (hUV : IsDSOMSol Ω Ψ κ U V) (hUVt : IsDSOMSol Ω Ψ κ Utilde Vtilde)
-    (hinit : max (dsomTotalAgg (U 0) (V 0)) (dsomTotalAgg (Utilde 0) (Vtilde 0)) < ν₂) :
+    (hinit : max (dsomTotalAgg (U 0) (V 0)) (dsomTotalAgg (Utilde 0) (Vtilde 0)) ≤ ν₂) :
     (∀ t ≥ 0, ∀ i : Fin N,
       ‖dsomRhsU Ω κ (U t) (V t) i * (U t i)ᵀ -
           dsomRhsU Ω κ (Utilde t) (Vtilde t) i * (Utilde t i)ᵀ‖ ≤
@@ -789,7 +789,7 @@ private lemma dsom_common_alignment_factor {N : ℕ} {α β : Type u}
 
 /-- Existence of common special-orthogonal alignment matrices `X_∞ ∈ SO(n)` and `Y_∞ ∈ SO(m)` such
 that `U_i(t)ᵀ Ũ_i(t) → X_∞`, `‖Ũ_i(t) - U_i(t) X_∞‖_F → 0`, `V_i(t)ᵀ Ṽ_i(t) → Y_∞`, and
-`‖Ṽ_i(t) - V_i(t) Y_∞‖_F → 0` for all `i` when `dsomKappaP < κ` and `max(L(0), L̃(0)) < ν₂`. -/
+`‖Ṽ_i(t) - V_i(t) Y_∞‖_F → 0` for all `i` when `dsomKappaP < κ` and `max(L(0), L̃(0)) ≤ ν₂`. -/
 theorem repaired_theoremC_2_common_alignment {N : ℕ} {n m : Type u}
     [NeZero N] [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
     {Ω : Fin N → Matrix n n ℝ} {Ψ : Fin N → Matrix m m ℝ} {κ ν₁ ν₂ : ℝ}
@@ -799,7 +799,7 @@ theorem repaired_theoremC_2_common_alignment {N : ℕ} {n m : Type u}
     (hpair : IsDSOMCubicRootPair (Fintype.card n) (Fintype.card m) (dsomFreqDiam Ω) κ ν₁ ν₂)
     {U Utilde : ℝ → Fin N → Matrix n n ℝ} {V Vtilde : ℝ → Fin N → Matrix m m ℝ}
     (hUV : IsDSOMSol Ω Ψ κ U V) (hUVt : IsDSOMSol Ω Ψ κ Utilde Vtilde)
-    (hinit : max (dsomTotalAgg (U 0) (V 0)) (dsomTotalAgg (Utilde 0) (Vtilde 0)) < ν₂) :
+    (hinit : max (dsomTotalAgg (U 0) (V 0)) (dsomTotalAgg (Utilde 0) (Vtilde 0)) ≤ ν₂) :
     ∃ (Xinf : Matrix n n ℝ) (Yinf : Matrix m m ℝ),
       Xinf ∈ Matrix.specialUnitaryGroup n ℝ ∧
       Yinf ∈ Matrix.specialUnitaryGroup m ℝ ∧
@@ -856,7 +856,7 @@ attribute [local instance] frobeniusRealComplete in
 /-- Emergence of asymptotic phase-locking (`TendsToDSOMPhaseLockedState U V`, with pairwise limit
 matrices in `SO(n)` and `SO(m)`) along any heterogeneous double-sphere special-orthogonal trajectory
 satisfying `1 ≤ |m| ≤ |n|`, `dsomFreqDiam Ψ ≤ dsomFreqDiam Ω`, `0 < κ`, `dsomKappaP < κ`, and
-`L(0) < ν₂`. -/
+`L(0) ≤ ν₂`. -/
 theorem repaired_theoremC_2_phase_locking {N : ℕ} {n m : Type u}
     [NeZero N] [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
     {Ω : Fin N → Matrix n n ℝ} {Ψ : Fin N → Matrix m m ℝ} {κ ν₁ ν₂ : ℝ}
@@ -866,7 +866,7 @@ theorem repaired_theoremC_2_phase_locking {N : ℕ} {n m : Type u}
     (hpair : IsDSOMCubicRootPair (Fintype.card n) (Fintype.card m) (dsomFreqDiam Ω) κ ν₁ ν₂)
     {U : ℝ → Fin N → Matrix n n ℝ} {V : ℝ → Fin N → Matrix m m ℝ}
     (hUV : IsDSOMSol Ω Ψ κ U V)
-    (hinit : dsomTotalAgg (U 0) (V 0) < ν₂) :
+    (hinit : dsomTotalAgg (U 0) (V 0) ≤ ν₂) :
     TendsToDSOMPhaseLockedState U V ∧
       ∀ i j : Fin N,
         (∃ Uinf ∈ Matrix.specialUnitaryGroup n ℝ,
@@ -878,7 +878,7 @@ theorem repaired_theoremC_2_phase_locking {N : ℕ} {n m : Type u}
     exact Finset.le_sup'_of_le _ (Finset.mem_univ ((0 : Fin N), 0)) (norm_nonneg _)
   obtain ⟨b, hb_mem, hμ_pos, hrate⟩ := dsomKappaP_window hm hDΩ_nn hκ hκp hpair
   let μ := (1 / 2 : ℝ) * (2 * (Fintype.card m : ℝ) * κ - dsomFreqDiam Ω)
-  obtain ⟨T₁, hT₁, hLT₁⟩ := (dsomTotalAgg_eventually_lt_of_lt_nu2 hmn hFΨ hκ hpair hUV
+  obtain ⟨T₁, hT₁, hLT₁⟩ := (dsomTotalAgg_eventually_lt_of_le_nu2 hm hmn hFΨ hκ hpair hUV
     hinit).1 b hb_mem
   let Bmax : ℝ := 2 * Real.sqrt (Fintype.card n : ℝ) + 2 * Real.sqrt (Fintype.card m : ℝ) +
     2 * (Fintype.card n : ℝ) + 2 * (Fintype.card m : ℝ)
@@ -1191,10 +1191,10 @@ theorem dsom_hetero_so3_so2_witness :
   have hκp_card : dsomKappaP (Fintype.card (Fin 3)) (Fintype.card (Fin 2)) (dsomFreqDiam Ω) < κ :=
     by simpa [Fintype.card_fin] using hκp_lt
   obtain ⟨_, _, _, _, _, htendF⟩ := repaired_theoremC_2_exp_relAgg_decay
-    (by simp) (by simp) hDΨ_le hκ_pos hκp_card hpair_card hUV hUVt hmax_lt
+    (by simp) (by simp) hDΨ_le hκ_pos hκp_card hpair_card hUV hUVt hmax_lt.le
   obtain ⟨hpl, _⟩ := repaired_theoremC_2_phase_locking
     (by simp) (by simp) hDΨ_le hκ_pos hκp_card hpair_card hUV
-    ((le_max_left _ _).trans_lt hmax_lt)
+    ((le_max_left _ _).trans_lt hmax_lt).le
   exact ⟨Ω, Ψ, κ, ν₁, ν₂, U, Utilde, V, Vtilde, hDΨ_pos, hDΨ_le, hκc_lt_p, hκp_lt, hκ_pos,
     hpair, hUV, hUVt, hUne, hmax_lt, htendF, hpl⟩
 

@@ -1,5 +1,7 @@
 # Formalization of `arxiv-2105.07689`
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization of *Simplices and Regular Polygonal Tori in Euclidean Ramsey Theory* by Miltiadis
 Karamanlis ([`arXiv:2105.07689v3`](https://arxiv.org/abs/2105.07689v3); staged source file
 `Simplices_and_Regular_Polygonal_Tori_in_Euclidean_Ramsey_Theory_ArXiv_v3.tex`).

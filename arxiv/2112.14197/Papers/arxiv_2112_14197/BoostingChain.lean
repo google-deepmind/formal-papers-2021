@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 Iterated fixed-count boosting chain (Section 3.3), Example 3.7, Theorem 1.3, and the telescoping
 deduction of Theorem 1.2 from the
-ternary bound (`arXiv:2112.14197v1`), under standard Lean axioms.
+ternary bound (`arXiv:2112.14197v3`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -36,7 +36,7 @@ ternary bound (`arXiv:2112.14197v1`), under standard Lean axioms.
 
 ## Source correspondence & errata
 
-`main.tex` (`arXiv:2112.14197v1`): Section 3.3 (`\label{apple}`,
+`main.tex` (`arXiv:2112.14197v3`): Section 3.3 (`\label{apple}`,
 Eqs. `(3.3)`–`(3.4)`), Example 3.7, Theorem 1.3, Theorem 1.2. Errata: none beyond
 `TablesAndExamples.lean` (`eq_3_3_count_shift_repaired`).
 -/

@@ -19,9 +19,9 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-!
-# Counterexample to the Literal Statement of Theorem `\ref{thm: compact informal}`
+# Counterexample to the Literal Statement of Theorem 1
 
-Disproofs of the literal Introduction statement of `\ref{thm: compact informal}` (`k = 5, ρ = 6`,
+Disproofs of the literal Introduction statement of Theorem 1 (`k = 5, ρ = 6`,
 missing `2 * β ≤ L - ρ`), plus a joint non-vacuity witness for the repaired theorem
 (`k = 5, ρ = 6, β = 1, L = 9, d = 27`).
 
@@ -34,21 +34,23 @@ missing `2 * β ≤ L - ρ`), plus a joint non-vacuity witness for the repaired 
   `Papers.arxiv_2106_02517.counterexampleSignal_hasFourierDecay_one`: compactly supported
   `C^5` trigonometric-modulated bump signal with `3`-Fourier decay (`ρ / 2` for `ρ = 6`).
 * `Papers.arxiv_2106_02517.thm_compact_informal_literal_false`,
-  `Papers.arxiv_2106_02517.thm_compact_informal_unrestricted_beta_false`: disproofs of the
-  literal statement of `\ref{thm: compact informal}` lacking `2 * β ≤ L - ρ`.
+  `Papers.arxiv_2106_02517.thm_compact_informal_unrestricted_beta_false`,
+  `Papers.arxiv_2106_02517.literal_alg3_stalls_on_counterexample`: disproofs of the
+  literal statement of Theorem 1 lacking `2 * β ≤ L - ρ` and proof that literal Algorithm 3
+  loops infinitely on `counterexampleSignal` when `ρ = 6, L = 9, β = 3`.
 * `Papers.arxiv_2106_02517.thm_compact_informal_nonvacuous`: joint non-vacuity witness for the
   repaired theorem `thm_compact_informal` at `k = 5, ρ = 6, β = 1, L = 9, d = 27`.
 
 ## Source correspondence
 
-* `arXiv_main.tex:224-234`: Theorem `\ref{thm: compact informal}`.
+* `arXiv_main.tex:224-234`: Theorem 1; `arXiv_main.tex:1130-1133`: Algorithm 3.
 
 ## Formalization notes
 
-* `arXiv_main.tex:224-234`: literal `\ref{thm: compact informal}`
+* `arXiv_main.tex:224-234`: literal Theorem 1
   omits the Corollary 1 hypothesis `2 * β ≤ L - ρ`; for odd `d` and divisor `L ∣ d` in
   `[ρ + 2, 2ρ]`, `L` is odd and `L - ρ < ρ = 2 * (ρ / 2)`. See `## Formalization Notes` in
-  `Papers/arxiv_2106_02517/README.md`.
+  `README.md`.
 -/
 
 public section
@@ -497,7 +499,7 @@ end LowerBound
 
 section MainTheorems
 
-/-- Disproof of the literal Introduction statement of Theorem 1 (`\ref{thm: compact informal}`)
+/-- Disproof of the literal Introduction statement of Theorem 1
 at `k = 5, ρ = 6, β = 6 / 2 = 3` when the Corollary 1 hypothesis `2 * β ≤ L - ρ` is omitted
 (refuted uniformly across every truncation `s : ℕ`, hence also for the deterministic choice of
 `s` used in `thm_compact_informal`). -/
@@ -539,7 +541,7 @@ theorem thm_compact_informal_literal_false :
     linarith [(div_lt_iff₀ Real.pi_pos).mp hsqrt_gt]
   linarith [intervalL2Sq_counterexample_lower_bound c s hL Y θ]
 
-/-- Disproof of the unrestricted-`β` version of `\ref{thm: compact informal}` lacking the
+/-- Disproof of the unrestricted-`β` version of Theorem 1 lacking the
 condition `2 * β ≤ L - ρ` (stronger than negating the fixed-`C_fm`, fixed-`s` statement, since
 every `β ≥ 1`, `C_fm`, and `s : ℕ` is covered). -/
 theorem thm_compact_informal_unrestricted_beta_false :
@@ -560,7 +562,151 @@ theorem thm_compact_informal_unrestricted_beta_false :
   exact thm_compact_informal_literal_false
     ⟨c, fun hf hf_supp hf_decay ↦ hc hf hf_supp (by decide : 1 ≤ 6 / 2) hf_decay⟩
 
-/-- Joint non-vacuity witness for the repaired Theorem 1 (`\ref{thm: compact informal}`) at
+/-- Literal Algorithm 3 stalls on `counterexampleSignal` in the noiseless regime (`η = 0`,
+`ρ = 6`, `L = 9`, `κ = γ = 3`, `β = 3`): for the mask `c` of Theorem 1 and every sufficiently
+large odd `d` divisible by `9` (with `s` as in `thm_compact_informal`), `entrySupNorm N ≤ 1`
+and `0 ∈ centeredRange s` is the strict unique maximizer of `estAmp A` on `centeredRange s`,
+on `[0 + 3 - 3, 0 + 3) = {0, 1, 2}`, and on `(0 - 3, 0 - 3 + 3] = {-2, -1, 0}`. Consequently,
+literal Algorithm 3 chooses `n₀ = 0`, enters the `While |n - n_b| ≥ 3` loop for `n = 6` or
+`n = -6`, and updates `n_{b+1} = 0 = n_b` on every iteration without terminating. -/
+theorem literal_alg3_stalls_on_counterexample :
+    ∃ (c : ℤ → ℂ) (d₀ : ℕ), ∀ {d : ℕ}, Odd d → ∀ (hL : 9 ∣ d), d₀ ≤ d →
+      let s : ℕ := if Odd ((d + 1) / 2) then (d + 1) / 2 else (d + 3) / 2
+      let Y := measZ counterexampleSignal (trigPolyMask c 6) d
+      let A := trigPolyApproxMatrix c 6 3 d 9 (subsampleMatrix dvd_rfl hL Y)
+      let N := trigPolyNoiseMatrix c 6 3 d 9 (subsampleMatrix dvd_rfl hL
+        (Y - measTPrime (vecX counterexampleSignal d s) (vecZ (trigPolyMask c 6) d) d))
+      bandRestrict 3 d (Matrix.of fun i j : centeredRange d ↦
+        dftVec d (vecX counterexampleSignal d s) i.1 *
+          star (dftVec d (vecX counterexampleSignal d s) j.1)) = A + N ∧
+        entrySupNorm N ≤ 1 ∧
+        (0 : ℤ) ∈ centeredRange s ∧ (6 : ℤ) ∈ centeredRange s ∧ (-6 : ℤ) ∈ centeredRange s ∧
+        (∀ m ∈ centeredRange s, m ≠ 0 → estAmp A m < estAmp A 0) ∧
+        (0 : ℤ) ∈ Finset.Icc (0 + (3 : ℤ) - (3 : ℤ)) (0 + (3 : ℤ) - 1) ∧
+        (∀ m ∈ Finset.Icc (0 + (3 : ℤ) - (3 : ℤ)) (0 + (3 : ℤ) - 1),
+          m ≠ 0 → estAmp A m < estAmp A 0) ∧
+        (0 : ℤ) ∈ Finset.Icc (0 - (3 : ℤ) + 1) (0 - (3 : ℤ) + (3 : ℤ)) ∧
+        (∀ m ∈ Finset.Icc (0 - (3 : ℤ) + 1) (0 - (3 : ℤ) + (3 : ℤ)),
+          m ≠ 0 → estAmp A m < estAmp A 0) := by
+  obtain ⟨c, C_m, hCm_pos, hmu_bound⟩ :=
+    exists_trigPolyMask_coeffs_lower_bound (by decide : Even 6) (by decide : 2 ≤ 6)
+  obtain ⟨C₂, hC₂_pos, hnoise⟩ := frobNorm_trigPolyNoiseMatrix_le (by decide : 2 ≤ 5)
+    counterexampleSignal_contDiff counterexampleSignal_support c (by decide : Even 6)
+  refine ⟨c, max 27 (Nat.ceil (16 * C₂ * C_m) + 1), fun {d} hd hL hd_ge ↦ ?_⟩
+  intro s Y A N
+  obtain ⟨m, hm_eq⟩ := hd
+  have hd_odd : Odd d := ⟨m, hm_eq⟩
+  have hm_ge : 13 ≤ m := by omega
+  have hs_eq : s = if Odd m then m + 2 else m + 1 := by
+    have hdiv1 : (d + 1) / 2 = m + 1 := by omega
+    have hdiv3 : (d + 3) / 2 = m + 2 := by omega
+    dsimp only [s]; rw [hdiv1, hdiv3]
+    by_cases hm_odd : Odd m
+    · have hnot : ¬ Odd (m + 1) := by
+        obtain ⟨t, ht⟩ := hm_odd; exact Nat.not_odd_iff_even.mpr ⟨t + 1, by omega⟩
+      simp [hm_odd, hnot]
+    · have hodd1 : Odd (m + 1) := (Nat.not_odd_iff_even.mp hm_odd).add_odd (by decide)
+      simp [hm_odd, hodd1]
+  let r : ℕ := if Odd m then m - 2 else m - 1
+  have hs_odd : Odd s := by
+    rw [hs_eq]; split_ifs with hm_odd
+    · exact hm_odd.add_even (by decide)
+    · exact (Nat.not_odd_iff_even.mp hm_odd).add_odd (by decide)
+  have hr_odd : Odd r := by
+    dsimp only [r]; split_ifs with hm_odd
+    · obtain ⟨t, ht⟩ := hm_odd; exact ⟨t - 1, by omega⟩
+    · obtain ⟨t, ht⟩ := Nat.not_odd_iff_even.mp hm_odd; exact ⟨t - 1, by omega⟩
+  have hrs : r + s < d := by rw [hs_eq]; dsimp only [r]; split_ifs <;> omega
+  have hs2 : 2 ≤ s := by rw [hs_eq]; split_ifs <;> omega
+  have hs14 : 14 ≤ s := by rw [hs_eq]; split_ifs <;> omega
+  have hρr : 6 ≤ r := by dsimp only [r]; split_ifs <;> omega
+  have hsd : s ≤ d := by omega
+  have hs_half : (d : ℝ) / 2 < (s : ℝ) := by
+    have h2s : d < 2 * s := by rw [hs_eq]; split_ifs <;> omega
+    have h2s_real : (d : ℝ) < 2 * (s : ℝ) := by exact_mod_cast h2s
+    linarith
+  obtain ⟨hmu_pos, hmu_inv⟩ :=
+    hmu_bound hd_odd (by decide : 2 ≤ 3) (by decide : 3 ≤ 6) (by omega)
+  have hsetup := bandRestrict_dftAutocorr_eq_trigPolyApprox_add_noise (by decide : Even 6)
+    (by decide : 2 ≤ 3) (by decide : 3 ≤ 6) hd_odd (rfl : 9 = 6 + 3) hL c hmu_pos
+    (vecX counterexampleSignal d s) Y
+  have hN_frob := hnoise hd_odd hr_odd hs_odd hrs hs2 hρr (by decide : 2 ≤ 3)
+    (by decide : 3 ≤ 6) (rfl : 9 = 6 + 3) hL hmu_pos (η := 0) (add_zero _).symm
+  rw [show subsampleMatrix dvd_rfl hL (0 : Matrix (centeredRange d) (centeredRange d) ℂ) = 0 by
+    ext; simp, frobNorm_zero, mul_zero, add_zero] at hN_frob
+  have hd_pos : (0 : ℝ) < (d : ℝ) := Nat.cast_pos.mpr hd_odd.pos
+  have hd_ge1 : (1 : ℝ) ≤ (d : ℝ) := by exact_mod_cast (by omega : 1 ≤ d)
+  have hs_pos : (0 : ℝ) < (s : ℝ) := by positivity
+  have hsq_pos : 0 < Real.sqrt (d : ℝ) := Real.sqrt_pos.mpr hd_pos
+  have hsinv_le : (s : ℝ)⁻¹ ≤ 2 * (d : ℝ)⁻¹ := by
+    rw [inv_le_comm₀ hs_pos (by positivity)]
+    have hinv_inv : (2 * (d : ℝ)⁻¹)⁻¹ = (d : ℝ) / 2 := by field_simp
+    rw [hinv_inv]; exact hs_half.le
+  have hpow4 : ((s : ℝ)⁻¹) ^ (5 - 1) ≤ 16 * ((d : ℝ)⁻¹) ^ 4 := by
+    calc ((s : ℝ)⁻¹) ^ (5 - 1)
+        = ((s : ℝ)⁻¹) ^ 4 := rfl
+      _ ≤ (2 * (d : ℝ)⁻¹) ^ 4 := pow_le_pow_left₀ (inv_nonneg.mpr hs_pos.le) hsinv_le 4
+      _ = 16 * ((d : ℝ)⁻¹) ^ 4 := by ring
+  have hinv_mu : (Real.sqrt (d : ℝ))⁻¹ / mu1 c 6 3 d ≤ C_m * Real.sqrt (d : ℝ) := by
+    calc (Real.sqrt (d : ℝ))⁻¹ / mu1 c 6 3 d
+        = (Real.sqrt (d : ℝ))⁻¹ * (mu1 c 6 3 d)⁻¹ := div_eq_mul_inv _ _
+      _ ≤ (Real.sqrt (d : ℝ))⁻¹ * (C_m * (d : ℝ)) := by gcongr
+      _ = C_m * ((Real.sqrt (d : ℝ) * Real.sqrt (d : ℝ)) * (Real.sqrt (d : ℝ))⁻¹) := by
+          rw [Real.mul_self_sqrt hd_pos.le]; ring
+      _ = C_m * Real.sqrt (d : ℝ) := by rw [mul_inv_cancel_right₀ hsq_pos.ne']
+  have hsqrt_le : Real.sqrt (d : ℝ) ≤ (d : ℝ) :=
+    Real.sqrt_le_iff.mpr ⟨hd_pos.le, by nlinarith⟩
+  have hd_inv_le1 : (d : ℝ)⁻¹ ≤ 1 := (inv_le_one₀ hd_pos).mpr hd_ge1
+  have hterm_le : Real.sqrt (d : ℝ) * ((d : ℝ)⁻¹) ^ 4 ≤ (d : ℝ)⁻¹ := by
+    have hsq : ((d : ℝ)⁻¹) ^ 2 ≤ 1 := pow_le_one₀ (by positivity) hd_inv_le1
+    calc Real.sqrt (d : ℝ) * ((d : ℝ)⁻¹) ^ 4
+        ≤ (d : ℝ) * ((d : ℝ)⁻¹) ^ 4 := by gcongr
+      _ = ((d : ℝ) * (d : ℝ)⁻¹) * (d : ℝ)⁻¹ * ((d : ℝ)⁻¹) ^ 2 := by ring
+      _ = (d : ℝ)⁻¹ * ((d : ℝ)⁻¹) ^ 2 := by rw [mul_inv_cancel₀ hd_pos.ne', one_mul]
+      _ ≤ (d : ℝ)⁻¹ * 1 := by gcongr
+      _ = (d : ℝ)⁻¹ := mul_one _
+  have h16_le_d : 16 * C₂ * C_m ≤ (d : ℝ) :=
+    (Nat.le_ceil _).trans (by exact_mod_cast (by omega : Nat.ceil (16 * C₂ * C_m) ≤ d))
+  have hN_le1 : entrySupNorm N ≤ 1 := by
+    calc entrySupNorm N
+        ≤ frobNorm N := entrySupNorm_le_frobNorm N
+      _ ≤ C₂ * ((Real.sqrt (d : ℝ))⁻¹ / mu1 c 6 3 d) * ((s : ℝ)⁻¹) ^ (5 - 1) := hN_frob
+      _ ≤ C₂ * (C_m * Real.sqrt (d : ℝ)) * (16 * ((d : ℝ)⁻¹) ^ 4) := by gcongr
+      _ = (16 * C₂ * C_m) * (Real.sqrt (d : ℝ) * ((d : ℝ)⁻¹) ^ 4) := by ring
+      _ ≤ (d : ℝ) * (d : ℝ)⁻¹ := mul_le_mul h16_le_d hterm_le (by positivity) hd_pos.le
+      _ = 1 := mul_inv_cancel₀ hd_pos.ne'
+  have hsqrt3 : Real.sqrt (3 * entrySupNorm N) < 2 :=
+    (Real.sqrt_lt' (by norm_num)).mpr (by linarith)
+  have hf0_gt : (44 : ℝ) < ‖fourierCoeffPi counterexampleSignal 0‖ := by
+    have hsq : (44 : ℝ) ^ 2 < ‖fourierCoeffPi counterexampleSignal 0‖ ^ 2 := by
+      rw [norm_sq_fourierCoeffPi_counterexampleSignal]; norm_num [decayWeight]
+    nlinarith [norm_nonneg (fourierCoeffPi counterexampleSignal 0)]
+  have hf1_lt : ‖fourierCoeffPi counterexampleSignal 1‖ < 34 := by
+    have hsq : ‖fourierCoeffPi counterexampleSignal 1‖ ^ 2 < (34 : ℝ) ^ 2 := by
+      rw [norm_sq_fourierCoeffPi_counterexampleSignal]; norm_num [decayWeight]
+    nlinarith [norm_nonneg (fourierCoeffPi counterexampleSignal 1)]
+  have h0_mem : (0 : ℤ) ∈ centeredRange s := mem_centeredRange_iff.mpr ⟨by omega, by omega⟩
+  have h6_mem : (6 : ℤ) ∈ centeredRange s := mem_centeredRange_iff.mpr ⟨by omega, by omega⟩
+  have hm6_mem : (-6 : ℤ) ∈ centeredRange s := mem_centeredRange_iff.mpr ⟨by omega, by omega⟩
+  have hA0_gt : 42 < estAmp A 0 := by
+    have h0 := abs_estAmp_sub_norm_fourierCoeffPi_le hd_odd hs_odd hsd (by decide : 1 ≤ 3)
+      hsetup h0_mem
+    rw [abs_le] at h0; linarith
+  have hAm_lt : ∀ m ∈ centeredRange s, m ≠ 0 → estAmp A m < estAmp A 0 := fun m hm hm0 ↦ by
+    have herr := abs_estAmp_sub_norm_fourierCoeffPi_le hd_odd hs_odd hsd (by decide : 1 ≤ 3)
+      hsetup hm
+    have hm_le :
+        ‖fourierCoeffPi counterexampleSignal m‖ ≤ ‖fourierCoeffPi counterexampleSignal 1‖ :=
+      norm_fourierCoeffPi_antitone (by simpa using Int.one_le_abs hm0)
+    rw [abs_le] at herr; linarith
+  refine ⟨hsetup, hN_le1, h0_mem, h6_mem, hm6_mem, hAm_lt, by decide, fun m hm hm0 ↦ ?_,
+    by decide, fun m hm hm0 ↦ ?_⟩
+  · rw [Finset.mem_Icc] at hm
+    exact hAm_lt m (mem_centeredRange_iff.mpr ⟨by omega, by omega⟩) hm0
+  · rw [Finset.mem_Icc] at hm
+    exact hAm_lt m (mem_centeredRange_iff.mpr ⟨by omega, by omega⟩) hm0
+
+/-- Joint non-vacuity witness for the repaired Theorem 1 at
 `k = 5, ρ = 6, β = 1, L = 9, d = 27`, exhibiting a non-zero `C^5` signal `f`, mask coefficients `c`
 with `0 < mu1 c 6 (9 - 6) 27`, and satisfaction of the repaired reconstruction bound at the
 deterministic truncation `s = 15`. -/

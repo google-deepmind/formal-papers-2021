@@ -104,22 +104,22 @@ matrices, we formalize:
 ## Source correspondence
 
 Corresponds to `main.tex` lines 39–144 (Sections I and II.A–II.D):
-* ``: `populationCovariance`, `posSemidef_populationCovariance`.
-* ``: `tendsto_sampleEstimator_ae`, `tendsto_mseLoss_sampleEstimator_zero`.
-* ``: `sampleEstimator`, `sampleEstimator_eq_sampleCovariance`,
+* Eq. (1): `populationCovariance`, `posSemidef_populationCovariance`.
+* Eq. (2): `tendsto_sampleEstimator_ae`, `tendsto_mseLoss_sampleEstimator_zero`.
+* Eq. (3): `sampleEstimator`, `sampleEstimator_eq_sampleCovariance`,
   `integral_sampleEstimator_apply`.
-* ``: `frobeniusSqError`, `mseLoss`, `frobeniusSqError_eq_norm_sq`,
+* Eq. (4): `frobeniusSqError`, `mseLoss`, `frobeniusSqError_eq_norm_sq`,
   `frobeniusSqError_eq_trace_sq`, `mseLoss_eq_integral_trace_sq`.
-* ``: `IsBigDataRegime`, `mseLoss_sampleEstimator_stdGaussian`,
+* Eq. (5): `IsBigDataRegime`, `mseLoss_sampleEstimator_stdGaussian`,
   `tendsto_inv_mul_mseLoss_bigDataRegime`, `tendsto_mseLoss_atTop_bigDataRegime`.
-* ``, ``, line 105: `leastSquaresMean`, `jamesSteinMean`,
+* Eq. (6), Eq. (7), line 105: `leastSquaresMean`, `jamesSteinMean`,
   `jamesSteinMean_mse_lt_leastSquaresMean`, `bayesLinearShrinkage_mse_min_iff`.
-* ``: `linearShrinkage`, `linearShrinkageTarget`, `posDef_linearShrinkage`,
+* Eq. (8): `linearShrinkage`, `linearShrinkageTarget`, `posDef_linearShrinkage`,
   `mseLoss_linearShrinkage_unbiased_min_iff`.
-* ``, ``, line 125: `rankOneProj`,
+* Eq. (9), Eq. (10), line 125: `rankOneProj`,
   `spectralDecomp_eq_sum_rankOneProj`, `rieEstimator`, `linearShrinkage_eq_rieEstimator`.
-* ``, ``, ``, ``,
-  ``: `oracleEigenvalues`, `oracleRIE`,
+* Eq. (11), Eq. (12), Eq. (13), Eq. (14),
+  Eq. (15): `oracleEigenvalues`, `oracleRIE`,
   `frobeniusSqError_rieEstimator`, `eigenvectorOverlap`, `oracleEigenvalues_eq_sum_overlap`,
   `spectralOverlap`, `oracleEigenvalues_eq_integral_spectralMeasure`.
 
@@ -128,7 +128,7 @@ Corresponds to `main.tex` lines 39–144 (Sections I and II.A–II.D):
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -147,12 +147,14 @@ def populationCovariance {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) {N 
 
 theorem populationCovariance_def {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) {N : ℕ}
     (Y : Ω → Fin N → ℝ) :
-    populationCovariance μ Y = Matrix.of fun i j ↦ ∫ ω, Y ω i * Y ω j ∂μ := rfl
+    populationCovariance μ Y = Matrix.of fun i j ↦ ∫ ω, Y ω i * Y ω j ∂μ := by
+  rw [populationCovariance]
 
 @[simp, grind =]
 theorem populationCovariance_apply {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) {N : ℕ}
     (Y : Ω → Fin N → ℝ) (i j : Fin N) :
-    populationCovariance μ Y i j = ∫ ω, Y ω i * Y ω j ∂μ := rfl
+    populationCovariance μ Y i j = ∫ ω, Y ω i * Y ω j ∂μ := by
+  rw [populationCovariance_def]; rfl
 
 theorem isSymm_populationCovariance {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) {N : ℕ}
     (Y : Ω → Fin N → ℝ) : (populationCovariance μ Y).IsSymm := by
@@ -207,7 +209,7 @@ def sampleEstimator {N T : ℕ} (Y : Matrix (Fin N) (Fin T) ℝ) : Matrix (Fin N
   (1 / (T : ℝ)) • (Y * Yᵀ)
 
 theorem sampleEstimator_def {N T : ℕ} (Y : Matrix (Fin N) (Fin T) ℝ) :
-    sampleEstimator Y = (1 / (T : ℝ)) • (Y * Yᵀ) := rfl
+    sampleEstimator Y = (1 / (T : ℝ)) • (Y * Yᵀ) := by rw [sampleEstimator]
 
 @[simp, grind =]
 theorem sampleEstimator_apply {N T : ℕ} (Y : Matrix (Fin N) (Fin T) ℝ) (i j : Fin N) :
@@ -269,7 +271,8 @@ def frobeniusSqError {N : ℕ} (Ξ C : Matrix (Fin N) (Fin N) ℝ) : ℝ :=
   ∑ i : Fin N, ∑ j : Fin N, (Ξ i j - C i j) ^ 2
 
 theorem frobeniusSqError_def {N : ℕ} (Ξ C : Matrix (Fin N) (Fin N) ℝ) :
-    frobeniusSqError Ξ C = ∑ i : Fin N, ∑ j : Fin N, (Ξ i j - C i j) ^ 2 := rfl
+    frobeniusSqError Ξ C = ∑ i : Fin N, ∑ j : Fin N, (Ξ i j - C i j) ^ 2 := by
+  rw [frobeniusSqError]
 
 theorem frobeniusSqError_nonneg {N : ℕ} (Ξ C : Matrix (Fin N) (Fin N) ℝ) :
     0 ≤ frobeniusSqError Ξ C :=
@@ -321,7 +324,7 @@ def mseLoss {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) {N : ℕ}
 
 theorem mseLoss_def {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) {N : ℕ}
     (Ξ : Ω → Matrix (Fin N) (Fin N) ℝ) (C : Matrix (Fin N) (Fin N) ℝ) :
-    mseLoss μ Ξ C = ∫ ω, frobeniusSqError (Ξ ω) C ∂μ := rfl
+    mseLoss μ Ξ C = ∫ ω, frobeniusSqError (Ξ ω) C ∂μ := by rw [mseLoss]
 
 open scoped Matrix.Norms.Frobenius in
 /-- Representation of `mseLoss` as the expected squared Frobenius norm `∫ ω, ‖Ξ ω - C‖ ^ 2 ∂μ`. -/
@@ -460,7 +463,7 @@ theorem tendsto_mseLoss_sampleEstimator_zero {Ω : Type*} [MeasurableSpace Ω] (
   filter_upwards [eventually_ge_atTop (1 : ℕ)] with T hT
   exact (mseLoss_sampleEstimator_eq_div μ hT hLp hindep hident).symm
 
-/-- Proportional **big-data asymptotic regime** (``): $N_n \to \infty$,
+/-- Proportional **big-data asymptotic regime** (Eq. (5)): $N_n \to \infty$,
 $T_n \to \infty$, and $N_n / T_n \to q$ with $q > 0$. -/
 def IsBigDataRegime (N_seq T_seq : ℕ → ℕ) (q : ℝ) : Prop :=
   0 < q ∧ Tendsto N_seq atTop atTop ∧ Tendsto T_seq atTop atTop ∧
@@ -685,28 +688,30 @@ theorem tendsto_mseLoss_atTop_bigDataRegime
 /-! ### 3. Bayesian / James–Stein Mean Shrinkage and Ledoit–Wolf Linear Shrinkage -/
 
 /-- Standard least-squares (maximum-likelihood) estimator $\vec{\mu}_{\mathrm{LS}} = \vec{y}$ of
-the mean vector of an $N$-dimensional Gaussian observation (``). -/
+the mean vector of an $N$-dimensional Gaussian observation (Eq. (6)). -/
 def leastSquaresMean {N : ℕ} (y : EuclideanSpace ℝ (Fin N)) : EuclideanSpace ℝ (Fin N) := y
 
-theorem leastSquaresMean_def {N : ℕ} (y : EuclideanSpace ℝ (Fin N)) : leastSquaresMean y = y := rfl
+theorem leastSquaresMean_def {N : ℕ} (y : EuclideanSpace ℝ (Fin N)) : leastSquaresMean y = y := by
+  rw [leastSquaresMean]
 
 @[simp, grind =]
 theorem leastSquaresMean_apply {N : ℕ} (y : EuclideanSpace ℝ (Fin N)) (i : Fin N) :
-    leastSquaresMean y i = y i := rfl
+    leastSquaresMean y i = y i := by rw [leastSquaresMean_def]
 
 /-- James–Stein shrinkage estimator
 $\vec{\mu}_{\mathrm{JS}} = \left(1 - \frac{(N - 2) \sigma^2}{\| \vec{y} \|^2}\right) \vec{y}$
 for an $N$-dimensional Gaussian observation with covariance $\sigma^2 \mathbb{I}$
-(``). -/
+(Eq. (7)). -/
 def jamesSteinMean {N : ℕ} (σ : ℝ) (y : EuclideanSpace ℝ (Fin N)) : EuclideanSpace ℝ (Fin N) :=
   (1 - ((N : ℝ) - 2) * σ ^ 2 / ‖y‖ ^ 2) • y
 
 theorem jamesSteinMean_def {N : ℕ} (σ : ℝ) (y : EuclideanSpace ℝ (Fin N)) :
-    jamesSteinMean σ y = (1 - ((N : ℝ) - 2) * σ ^ 2 / ‖y‖ ^ 2) • y := rfl
+    jamesSteinMean σ y = (1 - ((N : ℝ) - 2) * σ ^ 2 / ‖y‖ ^ 2) • y := by rw [jamesSteinMean]
 
 @[simp, grind =]
 theorem jamesSteinMean_apply {N : ℕ} (σ : ℝ) (y : EuclideanSpace ℝ (Fin N)) (i : Fin N) :
-    jamesSteinMean σ y i = (1 - ((N : ℝ) - 2) * σ ^ 2 / ‖y‖ ^ 2) * y i := rfl
+    jamesSteinMean σ y i = (1 - ((N : ℝ) - 2) * σ ^ 2 / ‖y‖ ^ 2) * y i := by
+  rw [jamesSteinMean_def]; rfl
 
 @[simp, grind =]
 theorem jamesSteinMean_zero {N : ℕ} (σ : ℝ) :
@@ -743,7 +748,7 @@ theorem mse_leastSquaresMean_gaussian {N : ℕ} (μ₀ : EuclideanSpace ℝ (Fin
     Matrix.trace_one, Fintype.card_fin] at hcov
   simp only [sub_zero] at hcov; rw [hcov, mul_comm]
 
-/-- **James–Stein strict total-MSE dominance** (``): in dimension `3 ≤ N`, for
+/-- **James–Stein strict total-MSE dominance** (Eq. (7)): in dimension `3 ≤ N`, for
 every true mean `μ₀` and noise scale `0 < σ`, `jamesSteinMean σ` achieves strictly smaller total
 MSE than `leastSquaresMean` under $Y = \vec{\mu}_0 + \sigma Z$, $Z \sim \mathcal{N}(0, \mathbb{I})$.
 -/
@@ -879,12 +884,13 @@ theorem bayesLinearShrinkage_mse_min_iff {Ω : Type*} [MeasurableSpace Ω] (P : 
 
 /-- Ledoit–Wolf linear covariance shrinkage estimator
 $\Xi = \alpha_s E + (1 - \alpha_s) \mathbb{I}$ interpolating between the sample estimator $E$ and
-the identity matrix (``). -/
+the identity matrix (Eq. (8)). -/
 def linearShrinkage {N : ℕ} (α_s : ℝ) (E : Matrix (Fin N) (Fin N) ℝ) : Matrix (Fin N) (Fin N) ℝ :=
   α_s • E + (1 - α_s) • (1 : Matrix (Fin N) (Fin N) ℝ)
 
 theorem linearShrinkage_def {N : ℕ} (α_s : ℝ) (E : Matrix (Fin N) (Fin N) ℝ) :
-    linearShrinkage α_s E = α_s • E + (1 - α_s) • (1 : Matrix (Fin N) (Fin N) ℝ) := rfl
+    linearShrinkage α_s E = α_s • E + (1 - α_s) • (1 : Matrix (Fin N) (Fin N) ℝ) := by
+  rw [linearShrinkage]
 
 @[simp, grind =]
 theorem linearShrinkage_apply {N : ℕ} (α_s : ℝ) (E : Matrix (Fin N) (Fin N) ℝ) (i j : Fin N) :
@@ -900,7 +906,8 @@ def linearShrinkageTarget {N : ℕ} (α_s : ℝ) (E C₀ : Matrix (Fin N) (Fin N
   α_s • E + (1 - α_s) • C₀
 
 theorem linearShrinkageTarget_def {N : ℕ} (α_s : ℝ) (E C₀ : Matrix (Fin N) (Fin N) ℝ) :
-    linearShrinkageTarget α_s E C₀ = α_s • E + (1 - α_s) • C₀ := rfl
+    linearShrinkageTarget α_s E C₀ = α_s • E + (1 - α_s) • C₀ := by
+  rw [linearShrinkageTarget]
 
 @[simp, grind =]
 theorem linearShrinkageTarget_apply {N : ℕ} (α_s : ℝ) (E C₀ : Matrix (Fin N) (Fin N) ℝ)
@@ -910,7 +917,8 @@ theorem linearShrinkageTarget_apply {N : ℕ} (α_s : ℝ) (E C₀ : Matrix (Fin
 
 @[simp, grind =]
 theorem linearShrinkageTarget_one {N : ℕ} (α_s : ℝ) (E : Matrix (Fin N) (Fin N) ℝ) :
-    linearShrinkageTarget α_s E 1 = linearShrinkage α_s E := rfl
+    linearShrinkageTarget α_s E 1 = linearShrinkage α_s E := by
+  rw [linearShrinkageTarget_def, linearShrinkage_def]
 
 /-- Exact bridge between `linearShrinkageTarget` and `ProbabilityTheory.covShrinkage`. -/
 theorem linearShrinkageTarget_eq_covShrinkage {N : ℕ} (α_s : ℝ)
@@ -1062,11 +1070,11 @@ def rankOneProj {N : ℕ} (v : EuclideanSpace ℝ (Fin N)) : Matrix (Fin N) (Fin
   Matrix.of fun k l ↦ v k * v l
 
 theorem rankOneProj_def {N : ℕ} (v : EuclideanSpace ℝ (Fin N)) :
-    rankOneProj v = Matrix.of fun k l ↦ v k * v l := rfl
+    rankOneProj v = Matrix.of fun k l ↦ v k * v l := by rw [rankOneProj]
 
 @[simp, grind =]
 theorem rankOneProj_apply {N : ℕ} (v : EuclideanSpace ℝ (Fin N)) (k l : Fin N) :
-    rankOneProj v k l = v k * v l := rfl
+    rankOneProj v k l = v k * v l := by rw [rankOneProj_def]; rfl
 
 theorem isSymm_rankOneProj {N : ℕ} (v : EuclideanSpace ℝ (Fin N)) : (rankOneProj v).IsSymm := by
   ext k l; simp [mul_comm]
@@ -1107,7 +1115,7 @@ theorem trace_rankOneProj_mul {N : ℕ} (u v : EuclideanSpace ℝ (Fin N)) :
 
 /-- Spectral decomposition of a Hermitian (symmetric) $N \times N$ real matrix $A$ into a sum of
 rank-one eigenprojectors `∑ i, eigenvalues i • rankOneProj (eigenvectorBasis i)`
-(``, ``). -/
+(Eq. (9), Eq. (12)). -/
 theorem spectralDecomp_eq_sum_rankOneProj {N : ℕ} {A : Matrix (Fin N) (Fin N) ℝ}
     (hA : A.IsHermitian) :
     A = ∑ i : Fin N, hA.eigenvalues i • rankOneProj (hA.eigenvectorBasis i) := by
@@ -1152,7 +1160,7 @@ def quadForm {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (u : EuclideanSpace ℝ 
   ⟪u, A.toEuclideanLin u⟫
 
 theorem quadForm_def {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (u : EuclideanSpace ℝ (Fin N)) :
-    quadForm A u = ⟪u, A.toEuclideanLin u⟫ := rfl
+    quadForm A u = ⟪u, A.toEuclideanLin u⟫ := by rw [quadForm]
 
 @[simp, grind =]
 theorem quadForm_eq_sum {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (u : EuclideanSpace ℝ (Fin N)) :
@@ -1162,7 +1170,7 @@ theorem quadForm_eq_sum {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (u : Euclidea
   refine Finset.sum_congr rfl fun l _ ↦ ?_
   rw [Finset.sum_mul]; refine Finset.sum_congr rfl fun k _ ↦ by ring
 
-/-- **Rotationally-invariant estimator (RIE)** (``): a symmetric matrix
+/-- **Rotationally-invariant estimator (RIE)** (Eq. (10)): a symmetric matrix
 $\Xi(\xi) = \sum_{i} \xi_i |\lambda_i\rangle\langle\lambda_i|$ sharing the sample eigenbasis
 `hE.eigenvectorBasis` of a Hermitian sample matrix `E` with modified eigenvalues `ξ : Fin N → ℝ`. -/
 def rieEstimator {N : ℕ} {E : Matrix (Fin N) (Fin N) ℝ} (hE : E.IsHermitian)
@@ -1171,7 +1179,8 @@ def rieEstimator {N : ℕ} {E : Matrix (Fin N) (Fin N) ℝ} (hE : E.IsHermitian)
 
 theorem rieEstimator_def {N : ℕ} {E : Matrix (Fin N) (Fin N) ℝ} (hE : E.IsHermitian)
     (ξ : Fin N → ℝ) :
-    rieEstimator hE ξ = ∑ i : Fin N, ξ i • rankOneProj (hE.eigenvectorBasis i) := rfl
+    rieEstimator hE ξ = ∑ i : Fin N, ξ i • rankOneProj (hE.eigenvectorBasis i) := by
+  rw [rieEstimator]
 
 @[simp, grind =]
 theorem rieEstimator_apply {N : ℕ} {E : Matrix (Fin N) (Fin N) ℝ} (hE : E.IsHermitian)
@@ -1253,7 +1262,7 @@ theorem trace_rieEstimator_mul_right {N : ℕ} {E : Matrix (Fin N) (Fin N) ℝ} 
   simp_rw [hreord]; rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ ↦ ?_; rw [Finset.mul_sum]
 
-/-- **Oracle RIE eigenvalues** (``):
+/-- **Oracle RIE eigenvalues** (Eq. (11)):
 $\xi_i^{\mathrm{oracle}} = \langle \lambda_i | C | \lambda_i \rangle$ for $i = 1, \dots, N$. -/
 def oracleEigenvalues {N : ℕ} {E : Matrix (Fin N) (Fin N) ℝ} (hE : E.IsHermitian)
     (C : Matrix (Fin N) (Fin N) ℝ) (i : Fin N) : ℝ :=
@@ -1261,9 +1270,9 @@ def oracleEigenvalues {N : ℕ} {E : Matrix (Fin N) (Fin N) ℝ} (hE : E.IsHermi
 
 theorem oracleEigenvalues_def {N : ℕ} {E : Matrix (Fin N) (Fin N) ℝ} (hE : E.IsHermitian)
     (C : Matrix (Fin N) (Fin N) ℝ) (i : Fin N) :
-    oracleEigenvalues hE C i = quadForm C (hE.eigenvectorBasis i) := rfl
+    oracleEigenvalues hE C i = quadForm C (hE.eigenvectorBasis i) := by rw [oracleEigenvalues]
 
-/-- **Oracle rotationally-invariant estimator** (``):
+/-- **Oracle rotationally-invariant estimator** (Eq. (10), Eq. (11)):
 $\Xi_{\mathrm{oracle}} = \sum_i \langle \lambda_i | C | \lambda_i \rangle
 |\lambda_i\rangle\langle\lambda_i|$. -/
 def oracleRIE {N : ℕ} {E : Matrix (Fin N) (Fin N) ℝ} (hE : E.IsHermitian)
@@ -1272,9 +1281,9 @@ def oracleRIE {N : ℕ} {E : Matrix (Fin N) (Fin N) ℝ} (hE : E.IsHermitian)
 
 theorem oracleRIE_def {N : ℕ} {E : Matrix (Fin N) (Fin N) ℝ} (hE : E.IsHermitian)
     (C : Matrix (Fin N) (Fin N) ℝ) :
-    oracleRIE hE C = rieEstimator hE (oracleEigenvalues hE C) := rfl
+    oracleRIE hE C = rieEstimator hE (oracleEigenvalues hE C) := by rw [oracleRIE]
 
-/-- **Exact orthogonal Frobenius decomposition for RIE** (``): for every
+/-- **Exact orthogonal Frobenius decomposition for RIE** (Eq. (11)): for every
 symmetric matrix `C` and any RIE eigenvalue vector `ξ`,
 $\| \Xi(\xi) - C \|_F^2 = \mathrm{Tr}(C^2) - \sum_i (\xi_i^{\mathrm{oracle}})^2 +
 \sum_i (\xi_i - \xi_i^{\mathrm{oracle}})^2$. -/
@@ -1334,7 +1343,7 @@ theorem trace_sq_rieEstimator_sub {N : ℕ} {E : Matrix (Fin N) (Fin N) ℝ} (hE
   rw [← frobeniusSqError_eq_trace_sq (isSymm_rieEstimator hE ξ) hC,
     frobeniusSqError_rieEstimator hE hC ξ, horac, hdiff, add_comm]
 
-/-- **Unique optimality of the oracle RIE** (``): within the RIE class
+/-- **Unique optimality of the oracle RIE** (Eq. (11)): within the RIE class
 sharing the sample eigenvectors `hE.eigenvectorBasis`, `oracleEigenvalues hE C` uniquely minimizes
 the Frobenius squared error against symmetric `C`. -/
 theorem frobeniusSqError_rieEstimator_min_iff {N : ℕ} {E : Matrix (Fin N) (Fin N) ℝ}
@@ -1355,12 +1364,12 @@ theorem frobeniusSqError_rieEstimator_min_iff {N : ℕ} {E : Matrix (Fin N) (Fin
       Finset.sum_const_zero, add_zero]
     exact le_add_of_nonneg_right (Finset.sum_nonneg fun i _ ↦ sq_nonneg _)
 
-/-- Normalized squared **eigenvector overlap** (``):
+/-- Normalized squared **eigenvector overlap** (Eq. (13)):
 $\mathcal{O}(\lambda_i, c_j) = N |\langle \lambda_i | c_j \rangle|^2$. -/
 def eigenvectorOverlap {N : ℕ} (u v : EuclideanSpace ℝ (Fin N)) : ℝ := (N : ℝ) * ⟪u, v⟫ ^ 2
 
 theorem eigenvectorOverlap_def {N : ℕ} (u v : EuclideanSpace ℝ (Fin N)) :
-    eigenvectorOverlap u v = (N : ℝ) * ⟪u, v⟫ ^ 2 := rfl
+    eigenvectorOverlap u v = (N : ℝ) * ⟪u, v⟫ ^ 2 := by rw [eigenvectorOverlap]
 
 theorem eigenvectorOverlap_comm {N : ℕ} (u v : EuclideanSpace ℝ (Fin N)) :
     eigenvectorOverlap u v = eigenvectorOverlap v u := by
@@ -1380,7 +1389,7 @@ theorem sum_eigenvectorOverlap_eq {N : ℕ}
     simpa [hu, real_inner_comm] using b.sum_sq_inner_right u]
   ring
 
-/-- Exact overlap representation of oracle eigenvalues (``): for `1 ≤ N`,
+/-- Exact overlap representation of oracle eigenvalues (Eq. (11), Eq. (13)): for `1 ≤ N`,
 $\xi_i^{\mathrm{oracle}} = \frac{1}{N} \sum_{j=1}^N c_j \mathcal{O}(\lambda_i, c_j)$. -/
 theorem oracleEigenvalues_eq_sum_overlap {N : ℕ} (hN : 1 ≤ N)
     {E C : Matrix (Fin N) (Fin N) ℝ} (hE : E.IsHermitian) (hC : C.IsHermitian) (i : Fin N) :
@@ -1401,7 +1410,7 @@ theorem oracleEigenvalues_eq_sum_overlap {N : ℕ} (hN : 1 ≤ N)
   rw [eigenvectorOverlap_def, real_inner_comm (hE.eigenvectorBasis i) (hC.eigenvectorBasis j)]
   field_simp [hN_ne]
 
-/-- **Spectral overlap function** (``, ``):
+/-- **Spectral overlap function** (Eq. (14), Eq. (15)):
 average eigenvector overlap over the `c`-eigenspace of `C`. -/
 def spectralOverlap {N : ℕ} {E C : Matrix (Fin N) (Fin N) ℝ} (hE : E.IsHermitian)
     (hC : C.IsHermitian) (i : Fin N) (c : ℝ) : ℝ := by
@@ -1431,8 +1440,8 @@ theorem spectralOverlap_of_injective {N : ℕ} {E C : Matrix (Fin N) (Fin N) ℝ
     ext j; simp [hinj.eq_iff]
   simp [hfilt]
 
-/-- **Integral representation of oracle eigenvalues** (``,
-``): for `[NeZero N]`, integrating $c \cdot \mathcal{O}(\lambda_i, c)$
+/-- **Integral representation of oracle eigenvalues** (Eq. (14),
+Eq. (15)): for `[NeZero N]`, integrating $c \cdot \mathcal{O}(\lambda_i, c)$
 against `C.spectralMeasure hC` unconditionally recovers `oracleEigenvalues hE C i`. -/
 theorem oracleEigenvalues_eq_integral_spectralMeasure {N : ℕ} [NeZero N]
     {E C : Matrix (Fin N) (Fin N) ℝ} (hE : E.IsHermitian) (hC : C.IsHermitian) (i : Fin N) :

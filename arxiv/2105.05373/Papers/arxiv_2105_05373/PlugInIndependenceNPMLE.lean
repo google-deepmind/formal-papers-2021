@@ -41,7 +41,7 @@ Corresponds to `main.tex` (`arXiv:2105.05373v1`):
   `npmleCondIndep_asymptotically_linear`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_05373
 

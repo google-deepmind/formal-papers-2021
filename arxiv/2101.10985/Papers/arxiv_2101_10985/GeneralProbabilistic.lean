@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Péter E. Frenkel, "Classical simulations of
-   communication channels", arXiv:2101.10985 (v1), https://arxiv.org/abs/2101.10985, DOI:
+   communication channels", arXiv:2101.10985 (v4), https://arxiv.org/abs/2101.10985, DOI:
    https://doi.org/10.22331/q-2022-06-29-751. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -33,7 +33,7 @@ import Mathlib.LinearAlgebra.Pi
 # General Probabilistic Theory: Signalling Dimension vs. Information Storability
 
 Formalizes Section 1.1 of Péter E. Frenkel, *Classical simulations of communication channels*
-(`arXiv:2101.10985v1`), connecting the signalling dimension, affine and linear dimensions,
+(`arXiv:2101.10985v4`), connecting the signalling dimension, affine and linear dimensions,
 information storability, and Minkowski measure of asymmetry of a convex state space `S`, and
 computing all five invariants for the regular octahedron.
 

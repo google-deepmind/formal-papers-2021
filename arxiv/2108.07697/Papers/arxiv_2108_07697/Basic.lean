@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Keneth Adrian Precillas Dagal, Jose Arnaldo
    Bebita Dris, "On the quantity $I(q^k) + I(n^2)$ where $q^k n^2$ is an odd perfect number --
-   Part II", arXiv:2108.07697 (v1), https://arxiv.org/abs/2108.07697. Original paper copyright
+   Part II", arXiv:2108.07697 (v2), https://arxiv.org/abs/2108.07697. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -42,7 +42,7 @@ relating $\sigma_1(n^2)/q^k$ and $\gcd(n^2, \sigma_1(n^2))$.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2108.07697v1`), Section 1 (Introduction,
+- `main.tex` (`arXiv:2108.07697v2`), Section 1 (Introduction,
   lines 59--65), Section 3 (line 180, $\sigma(n^2)/q^k > 1$), and Section 3.2 (line 242, $k < m$).
 
 ## Formalization Notes

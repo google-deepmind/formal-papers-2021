@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Antonios Mitsopoulos, Michael Tsamparlis,
-   "Integrable time-dependent central potentials", arXiv:2111.08624 (v1),
+   "Integrable time-dependent central potentials", arXiv:2111.08624 (v2),
    https://arxiv.org/abs/2111.08624, DOI: https://doi.org/10.1016/j.physleta.2021.127825.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -30,7 +30,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 # Classical Orbit and 2D Polar Time-Dependent Schrödinger Equation
 
 Formalization of Subsection 3.4 (`sec.app3`, `eq.e1`–`eq.e4`, `eq.schr10`–`eq.schr16`, L416–485)
-of `arXiv:2111.08624v1` under standard Lean axioms:
+of `arXiv:2111.08624v2` under standard Lean axioms:
 
 1. **Classical central-force subsystem and orbit (`eq.e1`–`eq.e4`)**: specialization of Case b of
    the classification (`g1 = \phi^2 / 2`, `g2 = 0`, `F(u) = -\sqrt{2}\, k / u`) to
@@ -88,7 +88,7 @@ of `arXiv:2111.08624v1` under standard Lean axioms:
 
 ## Formalization Notes
 
-* **2D polar scaling prefactor (`eq.schr12`, `eq.schr16`, `arXiv:2111.08624v1` L452, L482)**:
+* **2D polar scaling prefactor (`eq.schr12`, `eq.schr16`, `arXiv:2111.08624v2` L452, L482)**:
   formulas `eq.schr12` and `eq.schr16` carry the 1D prefactor $|\phi(t)|^{-1/2}$ rather than the
   2D polar prefactor $|\phi(t)|^{-1}$ required by the polar Jacobian $r\,dr\,d\theta$ and the
   $\frac{1}{r}\partial_r$ term in the 2D Laplacian. With $|\phi|^{-1/2}$, the TDSE residual equals

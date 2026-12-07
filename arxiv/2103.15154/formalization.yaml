@@ -28,7 +28,7 @@ sources:
     url: "https://arxiv.org/abs/2103.15154"
     source_category: "arxiv"
     arxiv: "2103.15154"
-    arxiv_version: "v1"
+    arxiv_version: "v8"
     submitted_date: "2021-03-28"
     updated_date: "2023-01-19"
     doi: "10.1109/TCOMM.2022.3231893"

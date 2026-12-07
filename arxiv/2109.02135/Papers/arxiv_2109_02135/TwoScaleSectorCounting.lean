@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhituo Wang, "On the sector counting
-   lemma", arXiv:2109.02135 (v1), https://arxiv.org/abs/2109.02135, DOI:
+   lemma", arXiv:2109.02135 (v3), https://arxiv.org/abs/2109.02135, DOI:
    https://doi.org/10.1007/s11005-021-01463-5. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,7 +23,7 @@ import Mathlib.Topology.Order.IntermediateValue
 
 Formalization of the two-scale sector counting theorem (`\label{pro3}`, `LMPrevised1.tex`, lines
 565–572) and Example 4.2 (`LMPrevised1.tex`, lines 577–583) in Section 4.2 of Zhituo Wang,
-*"On the sector counting lemma"* (`arXiv:2109.02135v1`), under standard Lean axioms:
+*"On the sector counting lemma"* (`arXiv:2109.02135v3`), under standard Lean axioms:
 
 1. `exists_metricTrimmed_isSectorization` and `twoScale_standing_hypotheses`: existence of genuine
    metric-trimmed collar-sector sectorizations satisfying all two-scale length, scale, and coarse

@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2104.05303"
     source_category: "arxiv"
     arxiv: "2104.05303"
+    arxiv_version: "v2"
     submitted_date: "2021-04-12"
     updated_date: "2021-06-30"
     venue: "Rend. Mat. Appl. (7), Volume 43 (2022), 23-35"

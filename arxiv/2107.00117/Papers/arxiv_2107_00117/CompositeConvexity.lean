@@ -16,12 +16,12 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 /-!
 # Convex-Convex Composite Functions, Horizon Cones, and Beyond $K$-Monotonicity
 
-Formalizes Section 5 (`\label{sec:gF}`, lines 1821–2006) of `arXiv:2107.00117v1` under standard
-Lean axioms: $K$-increasing functions and extended compositions (`\label{def:KIncr}`,
-`\eqref{eq:CC}`), horizon functions and horizon level cones, $K_F$-characterization,
+Formalizes Section 5 (lines 1821–2006) of `arXiv:2107.00117v1` under standard
+Lean axioms: $K$-increasing functions and extended compositions (Definition 54,
+Eq. (18)), horizon functions and horizon level cones, $K_F$-characterization,
 counterexample, and decomposition
-(`\label{p:condition-F-Kconvex-g-Kincreasing}`, line 1955), and monotonicity beyond
-$K$-monotonicity (`\eqref{eq:KEpiMon}`, Propositions 60–61).
+(Proposition 57, line 1955), and monotonicity beyond
+$K$-monotonicity (Eq. (19), Propositions 59–61).
 
 In Section 5.3 (lines 1968 and 1973), the clerical subscript typos $g \in \Gamma(\mathbb{E}_1)$
 and $g \in \Gamma_0(\mathbb{E}_1)$ for functions on the codomain $\mathbb{E}_2$ of $F$ are typed
@@ -35,7 +35,7 @@ open scoped Pointwise
 
 namespace Papers.arxiv_2107_00117
 
-/-! ### $K$-increasing functions and extended composition (Definition 54 & `\eqref{eq:CC}`) -/
+/-! ### $K$-increasing functions and extended composition (Definition 54 & Eq. (18)) -/
 
 section KIncreasingAndComp
 
@@ -75,7 +75,7 @@ theorem IsKIncreasing.anti {E₂ : Type*} [AddCommGroup E₂] {K₁ K₂ : Set E
     (hsub : K₁ ⊆ K₂) (hg : IsKIncreasing K₂ g) : IsKIncreasing K₁ g := fun _ _ hxy ↦
   isKIncreasing_iff.mp hg (coneLE_iff.mpr (hsub (coneLE_iff.mp hxy)))
 
-/-- Extended composition `(g ∘ F) : E₁ → EReal` (`\eqref{eq:CC}`). -/
+/-- Extended composition `(g ∘ F) : E₁ → EReal` (Eq. (18)). -/
 noncomputable def compExtended {E₁ E₂ : Type*} (g : E₂ → EReal) (F : E₁ → WithTop E₂) (x : E₁) :
     EReal :=
   match F x with | (y : E₂) => g y | ⊤ => ⊤
@@ -489,7 +489,7 @@ theorem exists_cone_isKIncreasing_and_isKConvex_iff {E₁ E₂ : Type*} [AddComm
     (kFCone_subset (isCone_horizonLevelCone hg).neg (isClosed_horizonLevelCone g).neg
       (convex_horizonLevelCone hg).neg hF_neg)
 
-/-- Proposition 57 (`\label{p:condition-F-Kconvex-g-Kincreasing}`, lines 1916–1942):
+/-- Proposition 57 (lines 1916–1942):
 4-way TFAE. -/
 theorem exists_cone_isKIncreasing_and_isKConvex_tfae {E₁ E₂ : Type*} [AddCommGroup E₁]
     [Module ℝ E₁] [NormedAddCommGroup E₂] [InnerProductSpace ℝ E₂] [CompleteSpace E₂]
@@ -709,11 +709,11 @@ theorem exists_decomposition_compExtended_of_isProper_convex {E₁ E₂ : Type*}
 
 end CounterexampleAndDecomposition
 
-/-! ### Section 5.3: Beyond $K$-monotonicity (Propositions 51, 52, and 53) -/
+/-! ### Section 5.3: Beyond $K$-monotonicity (Propositions 59, 60, and 61) -/
 
 section BeyondKMonotonicity
 
-/-- Monotonicity with respect to `kEpigraph K F` (`\eqref{eq:KEpiMon}`, lines 1961–1964). -/
+/-- Monotonicity with respect to `kEpigraph K F` (Eq. (19), lines 1961–1964). -/
 def IsKEpiIncreasing {E₁ E₂ : Type*} [AddCommGroup E₂] (K : Set E₂) (F : E₁ → WithTop E₂)
     (g : E₂ → EReal) : Prop :=
   ∀ ⦃x : E₁⦄ ⦃y₀ y : E₂⦄, F x = (y₀ : WithTop E₂) → (x, y) ∈ kEpigraph K F → g y₀ ≤ g y
@@ -738,7 +738,7 @@ theorem IsKEpiIncreasing.anti {E₁ E₂ : Type*} [AddCommGroup E₂] {K₁ K₂
     {F : E₁ → WithTop E₂} {g : E₂ → EReal} (hsub : K₁ ⊆ K₂) (hinc : IsKEpiIncreasing K₂ F g) :
     IsKEpiIncreasing K₁ F g := fun _ _ _ hFx hmem ↦ hinc hFx (kEpigraph_mono hsub F hmem)
 
-/-- Monotonicity with respect to `convexHull ℝ (graphMap F)` (`\eqref{eq:MinInc}`). -/
+/-- Monotonicity with respect to `convexHull ℝ (graphMap F)` (Eq. (20)). -/
 def IsConvGraphIncreasing {E₁ E₂ : Type*} [AddCommMonoid E₁] [Module ℝ E₁] [AddCommMonoid E₂]
     [Module ℝ E₂] (F : E₁ → WithTop E₂) (g : E₂ → EReal) : Prop :=
   ∀ ⦃x : E₁⦄ ⦃y₀ y : E₂⦄, F x = (y₀ : WithTop E₂) → (x, y) ∈ convexHull ℝ (graphMap F) →
@@ -779,7 +779,7 @@ theorem isConvexFun_compExtended_of_isConvGraphIncreasing {E₁ E₂ : Type*} [A
     rw [compExtended_of_eq_coe hyz.symm]
     exact isConvGraphIncreasing_iff.mp hinc hyz.symm hcomb_co
 
-/-- Proposition 59 (`\label{prop:KEpiMon}`, [BHN 21, Proposition 1]): if `K ⊆ E₂` is a cone,
+/-- Proposition 59 ([BHN 21, Proposition 1]): if `K ⊆ E₂` is a cone,
 `F` is $K$-convex, `g ∈ gammaSet E₂`, and `IsKEpiIncreasing K F g`, then `compExtended g F` is
 convex. -/
 theorem isConvexFun_compExtended_of_isKEpiIncreasing {E₁ E₂ : Type*} [AddCommGroup E₁]

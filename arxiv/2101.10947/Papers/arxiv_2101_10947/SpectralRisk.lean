@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hampus Engsner, "Least Squares Monte Carlo
-   applied to Dynamic Monetary Utility Functions", arXiv:2101.10947 (v1),
+   applied to Dynamic Monetary Utility Functions", arXiv:2101.10947 (v2),
    https://arxiv.org/abs/2101.10947. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -14,17 +14,16 @@ public import Papers.arxiv_2101_10947.CondQuantile
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
 
 /-!
-# Conditional Spectral Risk Measures and Lipschitz Continuity (`arXiv:2101.10947v1`, Section 3.1)
+# Conditional Spectral Risk Measures and Lipschitz Continuity (`arXiv:2101.10947v2`, Section 3.1)
 
-This module formalizes conditional spectral risk measures (`\eqref{def:spec_risk_meas}`),
+This module formalizes conditional spectral risk measures (Eq. (20)),
 $$\rho_{t,m}(Y) = -\int_0^1 F^{-1}_{t,Y}(u)\,m(u)\,du,$$
 connects them to `ProbabilityTheory.spectralRiskMeasure` (and `ProbabilityTheory.IsRiskSpectrum`)
 on conditional loss laws `(condLaw P mHt Y ω).map Neg.neg`
-(`condSpectralRiskMeasure_eq_spectralRiskMeasure`), and proves Lemma 5
-(`\label{lem:spectral_lipschitz}`): for any decreasing, bounded, right-continuous probability
-density `m` on `[0, 1)`, the family `(ρ_{t,m})_{t=0}^{T-1}` is a conditional-law-invariant dynamic
-monetary risk measure on `L^2` (and in fact coherent) that is conditional-$L^1$ Lipschitz
-continuous with constant `m 0`.
+(`condSpectralRiskMeasure_eq_spectralRiskMeasure`), and proves Lemma 5: for any decreasing,
+bounded, right-continuous probability density `m` on `[0, 1)`, the family `(ρ_{t,m})_{t=0}^{T-1}`
+is a conditional-law-invariant dynamic monetary risk measure on `L^2` (and in fact coherent) that
+is conditional-$L^1$ Lipschitz continuous with constant `m 0`.
 -/
 
 public section
@@ -39,7 +38,7 @@ section SpectralRisk
 variable {Ω : Type*} {m0 : MeasurableSpace Ω} [@StandardBorelSpace Ω m0] [Nonempty Ω]
 
 /-- A probability density function `m : ℝ → ℝ` on `(0, 1)` that is decreasing, bounded on `[0, 1)`,
-and right-continuous on `[0, 1)` (as in `\eqref{def:spec_risk_meas}`). -/
+and right-continuous on `[0, 1)` (as in Eq. (20)). -/
 @[expose] def IsDecreasingRiskDensity (m : ℝ → ℝ) : Prop :=
   (∀ u ∈ Set.Ioo (0 : ℝ) 1, 0 ≤ m u) ∧
   AntitoneOn m (Set.Ico (0 : ℝ) 1) ∧
@@ -56,7 +55,7 @@ lemma isDecreasingRiskDensity_def (m : ℝ → ℝ) :
        (∀ u ∈ Set.Ico (0 : ℝ) 1, ContinuousWithinAt m (Set.Ici u) u) ∧
        ∫ u in Set.Ioo (0 : ℝ) 1, m u = 1) := rfl
 
-/-- Conditional spectral risk measure `\eqref{def:spec_risk_meas}`:
+/-- Conditional spectral risk measure Eq. (20):
 $$\rho_{t,m}(Y) = -\int_0^1 F^{-1}_{t,Y}(u)\,m(u)\,du.$$ -/
 @[expose] noncomputable def condSpectralRiskMeasure (P : Measure Ω) [IsFiniteMeasure P]
     (mHt : MeasurableSpace Ω) (m : ℝ → ℝ) (Y : Ω → ℝ) (ω : Ω) : ℝ :=
@@ -280,7 +279,7 @@ private lemma quantile_map_const_mul_pos (μ : Measure ℝ) [IsProbabilityMeasur
     exact Measure.le_cdf_quantile _ hu.2
 
 omit [@StandardBorelSpace Ω m0] [Nonempty Ω] in
-/-- **Lemma 5a (`\label{lem:spectral_lipschitz}`, $L^2$-stability)**: if `m` is a decreasing,
+/-- **Lemma 5a ($L^2$-stability)**: if `m` is a decreasing,
 bounded, right-continuous probability density and `Y ∈ L^2`,
 then `ρ_{t,m}(Y) ∈ L^2(\mathcal{H}_t)`. -/
 theorem condSpectralRiskMeasure_inCondL2 (P : Measure Ω) [IsProbabilityMeasure P]
@@ -538,7 +537,7 @@ theorem condSpectralRiskMeasure_cash_invariant (P : Measure Ω) [IsProbabilityMe
   ring
 
 omit [@StandardBorelSpace Ω m0] [Nonempty Ω] in
-/-- **Subadditivity of `condSpectralRiskMeasure`** (`\label{lem:spectral_lipschitz}`):
+/-- **Subadditivity of `condSpectralRiskMeasure`** (Lemma 5):
 `ρ_{t,m}(X + Y) ≤ᵐ[P] ρ_{t,m}(X) + ρ_{t,m}(Y)`. -/
 theorem condSpectralRiskMeasure_subadditive (P : Measure Ω) [IsProbabilityMeasure P]
     {mHt : MeasurableSpace Ω} (hm : mHt ≤ m0)
@@ -752,7 +751,7 @@ theorem condSpectralRiskMeasure_pos_hom (P : Measure Ω) [IsProbabilityMeasure P
   ring
 
 omit [@StandardBorelSpace Ω m0] [Nonempty Ω] in
-/-- **Conditional law invariance of `condSpectralRiskMeasure`** (`\label{def:law_invariance}`). -/
+/-- **Conditional law invariance of `condSpectralRiskMeasure`** (Definition 3). -/
 theorem condSpectralRiskMeasure_isCondLawInvariant (P : Measure Ω) [IsProbabilityMeasure P]
     {mHt : MeasurableSpace Ω} (hm : mHt ≤ m0) (m : ℝ → ℝ) :
     IsCondLawInvariant P mHt (condSpectralRiskMeasure P mHt m) := by
@@ -813,7 +812,7 @@ theorem condSpectralRiskMeasure_isCondLawInvariant (P : Measure Ω) [IsProbabili
   · rw [Measure.quantile_le_iff _ hu.1 hu.2, ← hcdf_all, ← Measure.quantile_le_iff _ hu.1 hu.2]
 
 omit [@StandardBorelSpace Ω m0] [Nonempty Ω] in
-/-- **Lemma 5 (`\label{lem:spectral_lipschitz}`)**: for any decreasing, bounded, right-continuous
+/-- **Lemma 5**: for any decreasing, bounded, right-continuous
 probability density `m` on `[0, 1)`, the conditional spectral risk measure `ρ_{t,m}` is
 conditional-$L^1$ Lipschitz continuous with constant `m 0`:
 $$|\rho_{t,m}(Y) - \rho_{t,m}(X)| \le m(0)\,\mathbb{E}[|Y - X| \mid \mathcal{H}_t]
@@ -919,7 +918,7 @@ theorem condSpectralRiskMeasure_condL1Lipschitz (P : Measure Ω) [IsProbabilityM
   constructor <;> linarith
 
 omit [@StandardBorelSpace Ω m0] [Nonempty Ω] in
-/-- **Full bundle of Lemma 5 (`\label{lem:spectral_lipschitz}`)**: for a dynamic filtration
+/-- **Full bundle of Lemma 5**: for a dynamic filtration
 `(H_t)_{t=0}^T` and a decreasing, bounded, right-continuous probability density `m`,
 `(ρ_{t,m})_{t=0}^{T-1}` is a conditional-law-invariant dynamic monetary risk measure on `L^2`
 whose steps are all conditional-$L^1$ Lipschitz continuous with constant `m 0`. -/
@@ -987,7 +986,7 @@ theorem isDecreasingRiskDensity_linear :
   norm_num
 
 omit [@StandardBorelSpace Ω m0] [Nonempty Ω] in
-/-- Concrete instantiation of `\label{lem:spectral_lipschitz}` for the non-constant decreasing
+/-- Concrete instantiation of Lemma 5 for the non-constant decreasing
 risk density `m(u) = 2(1 - u)`: `(ρ_{t,m})_{t=0}^{T-1}` is a conditional-law-invariant dynamic
 monetary risk measure on `L^2` with conditional-$L^1$ Lipschitz constant `2 * (1 - 0)`. -/
 theorem condSpectralRiskMeasure_linear_density_isDynamicMonetaryRiskMeasure
@@ -1080,7 +1079,7 @@ theorem spectralRiskMeasure_zero_at_zero_comp_one_sub (m : ℝ → ℝ) (μ : Me
 
 omit [@StandardBorelSpace Ω m0] [Nonempty Ω] in
 /-- Pointwise canonical-carrier bridge identifying `condSpectralRiskMeasure`
-(`\eqref{def:spec_risk_meas}`) with `ProbabilityTheory.spectralRiskMeasure` applied to the
+(Eq. (20)) with `ProbabilityTheory.spectralRiskMeasure` applied to the
 conditional loss distribution `(condLaw P mHt Y ω).map Neg.neg` and the reflected spectrum
 `u ↦ m (1 - u)`. -/
 theorem condSpectralRiskMeasure_eq_spectralRiskMeasure (P : Measure Ω) [IsFiniteMeasure P]

@@ -51,7 +51,7 @@ Section 2.2 of `arXiv:2106.09601v1` (E. Boffo and P. Schupp), proved under stand
 ## Source correspondence
 
 - `gradedPA_non-geom-fluxes2.tex` (`arXiv:2106.09601v1`):
-  Section 2.2 `\label{pull}`, and lines 151–201.
+  Section 2.2 (lines 151–201).
 
 ## Formalization Notes
 
@@ -329,9 +329,9 @@ theorem frameCurvature_frameConnMatrix_eq_zero {d : ℕ}
   simp only [Matrix.neg_apply, Matrix.sub_apply, Matrix.zero_apply]
   ring
 
-/-- Matrix-differential identities underlying the pulled-back 2-form expansion Eq. (2.9)
-`\label{def_sym}` (`tex:169–170`): for invertible `C¹` vielbein `ℰ`, the fiber-fiber, cross, and
-base-base coefficients of `d(ξ ℰ⁻¹) η ∧ d(ξ ℰ⁻¹)` are `𝒢⁻¹`, `-Γ_i 𝒢⁻¹`, and
+/-- Matrix-differential identities underlying the pulled-back 2-form expansion Eq. (2.10)
+(`gradedPA_non-geom-fluxes2.tex:169–170`): for invertible `C¹` vielbein `ℰ`, the fiber-fiber,
+cross, and base-base coefficients of `d(ξ ℰ⁻¹) η ∧ d(ξ ℰ⁻¹)` are `𝒢⁻¹`, `-Γ_i 𝒢⁻¹`, and
 `Γ_k 𝒢⁻¹ Γ_lᵀ`. -/
 theorem pulledBackSymplectic_coeff_identity {d : ℕ}
     {ℰ : EuclideanSpace ℝ (Fin d) → Matrix (Fin d ⊕ Fin d) (Fin d ⊕ Fin d) ℝ}

@@ -17,9 +17,9 @@ import Mathlib.Analysis.InnerProductSpace.Adjoint
 /-!
 # Main Theorem and Heil Subconjecture Corollary (`arXiv:2110.04053v4`)
 
-Formalizes Section 2 and Theorem 1 (``, `hrt.tex:234-249, 306-378`)
-together with the resolution of Heil's HRT Subconjecture (`hrt.tex:251`, `\cite[Subconjecture
-9.2]{Heil2006}`) for finite integer-lattice extensions by a node `(α, β)` with
+Formalizes Section 2 and Theorem 2 (`hrt.tex:234-249, 306-378`) together with the resolution of
+Heil's HRT Subconjecture (`hrt.tex:251`, `\cite[Subconjecture 9.2]{Heil2006}`) for finite
+integer-lattice extensions by a node `(α, β)` with
 $\dim_{\mathbb{Q}}(\mathbb{Q} + \mathbb{Q}\alpha + \mathbb{Q}\beta) = 3$, proved unconditionally
 under standard Lean axioms.
 
@@ -28,12 +28,12 @@ under standard Lean axioms.
 - Section 2 Zak-domain identities:
   - `latticeTimeFreqFun`, `latticeTimeFreqFun_memWienerCont`, `coeFn_latticeTimeFreqSum_toLp`,
     `latticeTimeFreqFun_eq_timeFreqFun_of_toLp_eq` (`hrt.tex:258-261`).
-  - `zakFun_latticeTimeFreqFun`, `zakFun_eq_line3`, `zakFun_eq_line0` (``,
-    ``, ``, `hrt.tex:310-324`).
-  - `norm_zakFun_add_step`, `norm_zakFun_add_nsmul` (``, `hrt.tex:327-336`).
+  - `zakFun_latticeTimeFreqFun`, `zakFun_eq_line3`, `zakFun_eq_line0` (Eqs. (5)--(7),
+    `hrt.tex:310-324`).
+  - `norm_zakFun_add_step`, `norm_zakFun_add_nsmul` (Eq. (8), `hrt.tex:327-336`).
   - `norm_zakFun_unitSquareShift`, `mapsTo_unitSquareShift_zakZeroSet`,
     `zakFun_eq_zero_on_iUnion_iterate` (`hrt.tex:350-363`).
-- Theorem 1 (``, `hrt.tex:234-249`):
+- Theorem 2 (`hrt.tex:234-249`):
   - `trigPoly_ne_zero` (`hrt.tex:318`).
   - `thm_amalgampertub_part1`, `thm_amalgampertub_part2`, `thm_amalgampertub_part3`,
     `thm_amalgampertub`.
@@ -46,10 +46,9 @@ under standard Lean axioms.
 
 Corresponds to `arXiv:2110.04053v4` (`hrt.tex`):
 
-- `` (lines 234--249): all three parts of Theorem 1.
+- Theorem 2 (`hrt.tex:234-249`): all three parts of Theorem 2.
 - Line 251: application to Chris Heil's HRT Subconjecture (`\cite[Subconjecture 9.2]{Heil2006}`).
-- `` (lines 306--378): equations ``, ``,
-  ``, ``, invariance of `zero(Zf)`, and the
+- Section 2 (`hrt.tex:306-378`): equations (5), (6), (7), (8), invariance of `zero(Zf)`, and the
   $\dim_{\mathbb{Q}} = 2$ and $\dim_{\mathbb{Q}} = 3$ deductions.
 
 ## Formalization Notes
@@ -188,7 +187,7 @@ theorem zakFun_latticeTimeFreqFun {N : ℕ} (c : Fin N → ℂ) (x y : Fin N →
   rw [tsum_mul_left, ← Gabor.zakTransform_def, ← zakFun_def,
     zakFun_timeFreqFun_int (x k) (y k) f t ω, mul_assoc]
 
-/-- Equation `` (`hrt.tex:310-312`): expanded Zak-domain eigenvalue relation for
+/-- Equation (5) (`hrt.tex:310-312`): expanded Zak-domain eigenvalue relation for
 `f ∈ W₀(ℝ)`. -/
 theorem zakFun_eq_line3 {N : ℕ} (c : Fin N → ℂ) (x y : Fin N → ℤ) (α β : ℝ)
     {f : ℝ → ℂ} (hf : MemWienerCont f)
@@ -205,7 +204,7 @@ theorem zakFun_eq_line3 {N : ℕ} (c : Fin N → ℂ) (x y : Fin N → ℤ) (α 
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   rw [mul_assoc (c k), ← Complex.exp_add]; congr 2; ring
 
-/-- Equation `` (`hrt.tex:315-317`): compact Zak-domain eigenvalue relation
+/-- Equation (6) (`hrt.tex:315-317`): compact Zak-domain eigenvalue relation
 `p(t, ω) * (Zf)(t, ω) = e^{-2π i α t} * (Zf)(t - β, ω + α)` everywhere on `ℝ²`. -/
 theorem zakFun_eq_line0 {N : ℕ} (c : Fin N → ℂ) (x y : Fin N → ℤ) (α β : ℝ)
     {f : ℝ → ℂ} (hf : MemWienerCont f)
@@ -232,7 +231,7 @@ theorem norm_zakFun_add_step {N : ℕ} (c : Fin N → ℂ) (x y : Fin N → ℤ)
   rw [norm_mul, norm_mul, hexp, one_mul] at h0
   simpa [sub_eq_add_neg] using h0.symm
 
-/-- Iterated modulus product identity `` (`hrt.tex:334-336`):
+/-- Iterated modulus product identity (8) (`hrt.tex:334-336`):
 `‖Zf(z + n • (-β, α))‖ = ‖∏ j ∈ range n, p(z + j • (-β, α))‖ * ‖Zf(z)‖`. -/
 theorem norm_zakFun_add_nsmul {N : ℕ} (c : Fin N → ℂ) (x y : Fin N → ℤ) (α β : ℝ)
     {f : ℝ → ℂ} (hf : MemWienerCont f)
@@ -368,7 +367,7 @@ theorem trigPoly_ne_zero {N : ℕ} (hN : 0 < N) {c : Fin N → ℂ} (hc : ∀ k 
     (by simpa [idx, gaborSystem_apply] using hsum_zero) hk0
   exact hc hk0 hck0
 
-/-- Theorem 1, part 1 (``, `hrt.tex:243`):
+/-- Theorem 2, part 1 (`hrt.tex:243`):
 `α_{(-β, α)} : [0, 1)² → [0, 1)²` is bijective and `zero(Zf)` is `α_{(-β, α)}`-invariant. -/
 theorem thm_amalgampertub_part1 {N : ℕ} (c : Fin N → ℂ) (x y : Fin N → ℤ) (α β : ℝ)
     {f : ℝ → ℂ} (hf : MemWienerOrSchwartz f)
@@ -379,7 +378,7 @@ theorem thm_amalgampertub_part1 {N : ℕ} (c : Fin N → ℂ) (x y : Fin N → �
   ⟨bijOn_unitSquareShift (-β, α),
     mapsTo_unitSquareShift_zakZeroSet c x y α β hf.memWienerCont heq⟩
 
-/-- Theorem 1, part 2 (``, `hrt.tex:245`):
+/-- Theorem 2, part 2 (`hrt.tex:245`):
 if `dim_ℚ(ℚ + ℚ α + ℚ β) = 2`, then `zero(Zf)` cannot be finite. -/
 theorem thm_amalgampertub_part2 {N : ℕ} (c : Fin N → ℂ) (x y : Fin N → ℤ) (α β : ℝ)
     {f : ℝ → ℂ} (hf : MemWienerOrSchwartz f)
@@ -392,7 +391,7 @@ theorem thm_amalgampertub_part2 {N : ℕ} (c : Fin N → ℂ) (x y : Fin N → �
     (zakZeroSet_nonempty_of_memWienerOrSchwartz hf)
     (mapsTo_unitSquareShift_zakZeroSet c x y α β hf.memWienerCont heq)
 
-/-- Theorem 1, part 3 (``, `hrt.tex:247`):
+/-- Theorem 2, part 3 (`hrt.tex:247`):
 if `dim_ℚ(ℚ + ℚ α + ℚ β) = 3`, then `f` must be the zero function. -/
 theorem thm_amalgampertub_part3 {N : ℕ} (c : Fin N → ℂ) (x y : Fin N → ℤ) (α β : ℝ)
     {f : ℝ → ℂ} (hf : MemWienerOrSchwartz f)
@@ -436,7 +435,7 @@ theorem thm_amalgampertub_part3 {N : ℕ} (c : Fin N → ℂ) (x y : Fin N → �
   intro t
   exact congrFun (hf.memWienerCont.toLp_eq_zero_iff.mp htoLp_zero) t
 
-/-- **Theorem 1** (``, `hrt.tex:234-249`):
+/-- **Theorem 2** (`hrt.tex:234-249`):
 given `0 < N`, pairwise distinct integer-lattice nodes `(x_k, y_k) ∈ ℤ²`, a non-integer node
 `(α, β) ∈ ℝ² \ ℤ²`, a window `f ∈ W₀(ℝ) ∪ 𝒮(ℝ)`, and nonzero coefficients `c_1, ..., c_N`
 satisfying `∑_{k=1}^N c_k M_{y_k} T_{x_k} f = M_α T_β f`, the trigonometric polynomial

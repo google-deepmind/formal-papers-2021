@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammadreza Doostmohammadian, Usman A.
    Khan, Mohammad Pirani, Themistoklis Charalambous, "Consensus-Based Distributed Estimation in
-   the Presence of Heterogeneous, Time-Invariant Delays", arXiv:2104.00394 (v1),
+   the Presence of Heterogeneous, Time-Invariant Delays", arXiv:2104.00394 (v2),
    https://arxiv.org/abs/2104.00394. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -41,7 +41,7 @@ import TauCeti.Topology.Instances.Matrix
 
 Foundational real spectral-radius, `ℓ_∞` row-norm, primitive row-stochastic consensus, digraph
 zero/nonzero pattern, root-clustering, and one-step delayed output-injection detectability helpers
-used across the `arXiv:2104.00394v1` formalization.
+used across the `arXiv:2104.00394v2` formalization.
 
 ## Main declarations
 
@@ -59,7 +59,7 @@ used across the `arXiv:2104.00394v1` formalization.
 ## Source correspondence
 
 Supports Sections II–IV and the Appendix of `dist_delay12.tex`
-(`arXiv:2104.00394v1`).
+(`arXiv:2104.00394v2`).
 -/
 
 @[expose] public section

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -16,35 +16,35 @@ import Mathlib.Tactic
 /-!
 # Corona Graph Structure and Closed Maximal Points
 
-Formalization of the Inductive Principle, rooted corona graph `\mathcal{K}^1` (``),
-and closed maximal points `\cl(c)` and deficiency `h^\circ(c)` (``--``,
+Formalization of the Inductive Principle, rooted corona graph `\mathcal{K}^1` ((7.1)),
+and closed maximal points `\cl(c)` and deficiency `h^\circ(c)` ((7.2)--(7.3),
 `fib.tex:1660–1687`, `2870–2891`) of Shai Haran, *Meditations on the Farey Fractal*
-(`arXiv:2105.14537v1`), proved under standard Lean axioms.
+(`arXiv:2105.14537v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
 - `IdealSet.exists_eraseMax_isCorona`, `IdealSet.CoronaEdge`,
   `IdealSet.coronaEdge_iff_exists_eraseMax`, `IdealSet.coronaEdge_iff_exists_insertMediant`,
   `IdealSet.connected_coronaGraph`: inductive principle and connected rooted corona graph
-  `\mathcal{K}^1` (``).
+  `\mathcal{K}^1` ((7.1)).
 - `IdealSet.closedMax`, `IdealSet.mem_closedMax`, `IdealSet.mem_closedMax_iff`,
   `IdealSet.eq72_counterexample`, `IdealSet.hZero`, `IdealSet.card_closedMax_add_hZero`,
-  `IdealSet.hZero_le_card_Phi`: closed points `\cl(c)`, repaired `` characterization
-  with counterexample at `m = 10`, and ``.
+  `IdealSet.hZero_le_card_Phi`: closed points `\cl(c)`, repaired (7.2) characterization
+  with counterexample at `m = 10`, and (7.3).
 
 ## Source correspondence
 
 - `fib.tex:1662–1677` (Inductive Principle): `IdealSet.exists_eraseMax_isCorona`.
-- `fib.tex:1682–1686` (``): `IdealSet.CoronaEdge`,
+- `fib.tex:1682–1686` ((7.1)): `IdealSet.CoronaEdge`,
   `IdealSet.coronaEdge_iff_exists_eraseMax`, `IdealSet.coronaEdge_iff_exists_insertMediant`,
   `IdealSet.connected_coronaGraph`.
-- `fib.tex:2871–2891` (``--``): `IdealSet.closedMax`,
+- `fib.tex:2871–2891` ((7.2)--(7.3)): `IdealSet.closedMax`,
   `IdealSet.mem_closedMax_iff`, `IdealSet.eq72_counterexample`, `IdealSet.hZero`,
   `IdealSet.card_closedMax_add_hZero`, `IdealSet.hZero_le_card_Phi`.
 
 ## Formalization Notes
 
-- **Missing recursive closedness guard in `` (`arXiv:2105.14537v1`,
+- **Missing recursive closedness guard in Equation (7.2) (`arXiv:2105.14537v2`,
   `fib.tex:2872–2882`)**: For `c \in \mathcal{K}_m` and `c_j \in c^{\max}`, when
   `c_{j \mp 1}, c_{j \pm 1} \in c^{\min}` and `c_{j \mp 1} \lhd c_{j \pm 1} \lhd c_{j \pm 2}` with
   collinearity `c_{j \pm 1} = \frac{1}{2}(c_{j \pm 2} + c_{j \mp 1})`, removing `c_j` drops
@@ -473,7 +473,7 @@ theorem exists_eraseMax_isCorona {c : IdealSet} (hc : c.IsCorona) (hm : 1 < c.m)
         obtain ⟨v, hv, her⟩ := compVec_zero_eraseMax_phiMax hu
         exact eraseMax_isCorona_of_eq hceq hv (by rw [her, isCorona_compVec_iff]; exact hb'_cor)
 
-/-- Edge relation of the rooted corona graph $\mathcal{K}^1$ (``):
+/-- Edge relation of the rooted corona graph $\mathcal{K}^1$ ((7.1)):
 $c \subseteq c'$ and $\# c' = \# c + 1$. -/
 @[expose] def CoronaEdge (c c' : Corona) : Prop :=
   c.1.carrier ⊆ c'.1.carrier ∧ c'.1.card = c.1.card + 1
@@ -481,7 +481,7 @@ $c \subseteq c'$ and $\# c' = \# c + 1$. -/
 lemma coronaEdge_def (c c' : Corona) :
     CoronaEdge c c' ↔ c.1.carrier ⊆ c'.1.carrier ∧ c'.1.card = c.1.card + 1 := Iff.rfl
 
-/-- Erasing-maximal characterization of edges in $\mathcal{K}^1$ (``). -/
+/-- Erasing-maximal characterization of edges in $\mathcal{K}^1$ ((7.1)). -/
 theorem coronaEdge_iff_exists_eraseMax (c c' : Corona) :
     CoronaEdge c c' ↔ ∃ (v : PosRatPair) (hv : v ∈ c'.1.maxSet), c'.1.eraseMax hv = c.1 := by
   constructor
@@ -508,7 +508,7 @@ theorem coronaEdge_iff_exists_eraseMax (c c' : Corona) :
     have hpos : 0 < c'.1.card := Finset.card_pos.mpr ⟨v, maxSet_subset _ hv⟩
     rw [← heq, card_eraseMax]; omega
 
-/-- Mediant-insertion characterization of edges in $\mathcal{K}^1$ (``). -/
+/-- Mediant-insertion characterization of edges in $\mathcal{K}^1$ ((7.1)). -/
 theorem coronaEdge_iff_exists_insertMediant (c c' : Corona) :
     CoronaEdge c c' ↔ ∃ i : Fin c.1.m, c.1.insertMediant i = c'.1 := by
   rw [coronaEdge_iff_exists_eraseMax]; constructor
@@ -521,7 +521,7 @@ theorem coronaEdge_iff_exists_insertMediant (c c' : Corona) :
     rcases c' with ⟨c'_set, hc'_cor⟩; dsimp only at hi ⊢; subst hi
     exact eraseMax_insertMediant_mediant c.1 i
 
-/-- Connectedness of the rooted corona graph $\mathcal{K}^1$ (``): every corona is
+/-- Connectedness of the rooted corona graph $\mathcal{K}^1$ ((7.1)): every corona is
 reachable from the empty corona $\emptyset$ along edges in $\mathcal{K}^1$. -/
 theorem connected_coronaGraph (c : Corona) :
     Relation.ReflTransGen CoronaEdge ⟨empty, isCorona_empty⟩ c := by
@@ -547,7 +547,7 @@ theorem connected_coronaGraph (c : Corona) :
         rw [card_def] at hc; omega
       exact (ih c₀ hcard₀).tail ((coronaEdge_iff_exists_eraseMax c₀ c).mpr ⟨v, hv, rfl⟩)
 
-/-! ### Part 2: Closed Points `\cl(c)` (``--``) -/
+/-! ### Part 2: Closed Points `\cl(c)` ((7.2)--(7.3)) -/
 
 /-- Carrier of `c \ {v}` given maximality of `v` in `c`. -/
 @[expose] def eraseMaxCarrier (c : IdealSet) (v : PosRatPair)
@@ -577,7 +577,7 @@ lemma mem_maxSet_of_interior_add {c : IdealSet} {i : Fin (c.m + 1)}
     ⟨hi0, him, by rw [hwx]; exact hadd.1, by rw [hwy]; exact hadd.2⟩
 
 /-- Computable finset of closed maximal points $\cl(c) = \{v \in c^{\max} \mid c \setminus \{v\}
-\in \mathcal{K}_{m-1}\}$ (``). -/
+\in \mathcal{K}_{m-1}\}$ ((7.3)). -/
 @[expose] def closedMax (c : IdealSet) : Finset PosRatPair :=
   ((List.finRange (c.m + 1)).filterMap fun i ↦
     if hi0 : 0 < i.1 then if him : i.1 < c.m then
@@ -650,14 +650,14 @@ theorem closedMax_eq_filter (c : IdealSet) :
   ext v; simp only [mem_closedMax, Finset.notMem_empty, iff_false]
   rintro ⟨hv, _⟩; exact absurd hv (by simp [maxSet_empty])
 
-/-- Deficiency invariant $h^\circ(c) = 1 + \#\Phi c - \#\cl(c)$ (``). -/
+/-- Deficiency invariant $h^\circ(c) = 1 + \#\Phi c - \#\cl(c)$ ((7.3)). -/
 @[expose] noncomputable def hZero (c : IdealSet) : ℕ := 1 + c.Phi.card - c.closedMax.card
 
 lemma hZero_def (c : IdealSet) : c.hZero = 1 + c.Phi.card - c.closedMax.card := rfl
 
 @[simp] theorem hZero_empty : empty.hZero = 1 := by simp [hZero_def]
 
-/-- Closed-point count identity (``): $\#\cl(c) + h^\circ(c) = 1 + \#\Phi c$. -/
+/-- Closed-point count identity ((7.3)): $\#\cl(c) + h^\circ(c) = 1 + \#\Phi c$. -/
 theorem card_closedMax_add_hZero (c : IdealSet) :
     c.closedMax.card + c.hZero = 1 + c.Phi.card := by
   rw [hZero_def]
@@ -668,7 +668,7 @@ theorem card_closedMax_add_hZero (c : IdealSet) :
       rw [card_maxSet_eq_card_Phi_add_one hne] at h1; omega
     omega
 
-/-- Upper bound $h^\circ(c) \le \#\Phi c$ for nonempty coronas (``). -/
+/-- Upper bound $h^\circ(c) \le \#\Phi c$ for nonempty coronas ((7.3)). -/
 theorem hZero_le_card_Phi {c : IdealSet} (hc : c.IsCorona) (hcn : c.carrier.Nonempty) :
     c.hZero ≤ c.Phi.card := by
   have hm : 1 < c.m := by have := nonempty_iff_two_le_m.mp hcn; omega
@@ -916,7 +916,7 @@ private lemma isStarSet_eraseMax_of_dropPhi {c : IdealSet} (hc : c.IsStarSet) {v
             (Fin.ext (by dsimp [idx] at hneL hneR ⊢; split_ifs at hneL hneR ⊢ <;> omega)))
         rw [hprev, hnext]; exact hcol_c
 
-/-- Repaired closed-points characterization (``): for $c \in \mathcal{K}_m$ and
+/-- Repaired closed-points characterization ((7.2)): for $c \in \mathcal{K}_m$ and
 $v = c_j \in c^{\max}$, $v \in \cl(c)$ iff it is not the case that both neighbors $c_{j-1},
 c_{j+1}$ lie in $c^{\min}$ and satisfy $c_{j \pm 1} \lhd c_{j \mp 1} \lhd c_{j \mp 2}$ where
 either $c_{j \mp 1}$ fails collinearity with $c_{j \pm 1}$ and $c_{j \mp 2}$ OR
@@ -1212,11 +1212,11 @@ private lemma not_isStarSet_of_one_left {d : IdealSet} (h1 : PosRatPair.one ∈ 
       (u := ⟨2, 3, by decide, by decide, by decide⟩)
       (by rw [Fin.castSucc_mk, hk_eq]; decide) (by rw [Fin.succ_mk, hv2]; decide) hmid
 
-/-- Counterexample at $m = 10$ to the unguarded literal statement of ``
-(`arXiv:2105.14537v1`, `fib.tex:2872–2887`): for $b = \mathrm{root} \circ (0, -1) \in \mathcal{K}_5$
+/-- Counterexample at $m = 10$ to the unguarded literal statement of (7.2)
+(`arXiv:2105.14537v2`, `fib.tex:2872–2887`): for $b = \mathrm{root} \circ (0, -1) \in \mathcal{K}_5$
 and $c = b \circ 0 \in \mathcal{K}_{10}$, the maximal point $v = (3, 1) = c_1 \in c^{\max}$ has
 $v \notin \cl(c)$ ($c \setminus \{v\} \notin \mathcal{K}_9$), yet neither unguarded exception clause
-of `` holds because $c_2 = (2, 1) \in c^{\min}$ is collinear with $c_0 = (1, 0)$ and
+of (7.2) holds because $c_2 = (2, 1) \in c^{\min}$ is collinear with $c_0 = (1, 0)$ and
 $c_3 = (3, 2)$, failing closedness solely because $(2, 1) \notin \cl(\Phi c) = \cl(b)$. -/
 theorem eq72_counterexample :
     ∃ (c : IdealSet) (_ : c.IsCorona) (v : PosRatPair) (hv : v ∈ c.maxSet)

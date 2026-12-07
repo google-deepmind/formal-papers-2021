@@ -75,7 +75,7 @@ Source file: `main.tex` (Section 3)
 
 ## Formalization Notes
 
-- Observation (`\label{t:count_transpositions}`, `arXiv:2107.11899v2`, Section 3): the text states
+- Observation (`\label{t:count_transpositions}`, `arXiv:2107.11899v3`, Section 3): the text states
   that $\mathrm{sign}_r^{(k)}(\lambda) = -1$ if and only if some (equivalently, each) sequence of
   transpositions switching distinct values from $a^{(k)}(\lambda)$ to $a^{(k)}(\varnothing)$ has
   odd length. When $a^{(k)}(\lambda)$ has repeated entries ($k > r$), non-adjacent transpositions

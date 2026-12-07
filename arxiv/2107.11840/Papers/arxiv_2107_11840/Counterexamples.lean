@@ -52,39 +52,39 @@ sequence complexity and correlation carriers (`nthLinearComplexity`, `aperiodicC
 
 ## Main declarations
 
-* `Papers.«arxiv-2107.11840».counterexample_thm2_period_one`,
-  `Papers.«arxiv-2107.11840».counterexample_thm2_t_eq_one`.
-* `Papers.«arxiv-2107.11840».counterexample_cor4_K_eq_two`,
-  `Papers.«arxiv-2107.11840».counterexample_cor4_K_eq_three`.
-* `Papers.«arxiv-2107.11840».counterexample_fermat_unbounded_N`,
-  `Papers.«arxiv-2107.11840».counterexample_hall_unbounded_N`.
-* `Papers.«arxiv-2107.11840».counterexample_cor8_perturbation_factor`,
-  `Papers.«arxiv-2107.11840».counterexample_cor8_fermat_small_N`,
-  `Papers.«arxiv-2107.11840».counterexample_cor8_fermat_thirteen_six`,
-  `Papers.«arxiv-2107.11840».counterexample_cor9_hall_seven_six`,
-  `Papers.«arxiv-2107.11840».counterexample_cor9_hall_nineteen_six`,
-  `Papers.«arxiv-2107.11840».counterexample_cor9_hall_sixtyseven_six`.
-* `Papers.«arxiv-2107.11840».counterexample_table1_small_kasami`,
-  `Papers.«arxiv-2107.11840».table1_small_kasami_repaired`,
-  `Papers.«arxiv-2107.11840».counterexample_table1_gold`,
-  `Papers.«arxiv-2107.11840».table1_gold_repaired`,
-  `Papers.«arxiv-2107.11840».counterexample_table1_large_kasami`,
-  `Papers.«arxiv-2107.11840».table1_large_kasami_repaired`,
-  `Papers.«arxiv-2107.11840».counterexample_table1_three_term_trace`,
-  `Papers.«arxiv-2107.11840».table1_three_term_trace_repaired`,
-  `Papers.«arxiv-2107.11840».counterexample_table1_five_term_trace`,
-  `Papers.«arxiv-2107.11840».table1_five_term_trace_repaired`,
-  `Papers.«arxiv-2107.11840».counterexample_table1_welch_gong`,
-  `Papers.«arxiv-2107.11840».table1_welch_gong_small_m_repaired`,
-  `Papers.«arxiv-2107.11840».table1_welch_gong_repaired`.
+* `Papers.arxiv_2107_11840.counterexample_thm2_period_one`,
+  `Papers.arxiv_2107_11840.counterexample_thm2_t_eq_one`.
+* `Papers.arxiv_2107_11840.counterexample_cor4_K_eq_two`,
+  `Papers.arxiv_2107_11840.counterexample_cor4_K_eq_three`.
+* `Papers.arxiv_2107_11840.counterexample_fermat_unbounded_N`,
+  `Papers.arxiv_2107_11840.counterexample_hall_unbounded_N`.
+* `Papers.arxiv_2107_11840.counterexample_cor8_perturbation_factor`,
+  `Papers.arxiv_2107_11840.counterexample_cor8_fermat_small_N`,
+  `Papers.arxiv_2107_11840.counterexample_cor8_fermat_thirteen_six`,
+  `Papers.arxiv_2107_11840.counterexample_cor9_hall_seven_six`,
+  `Papers.arxiv_2107_11840.counterexample_cor9_hall_nineteen_six`,
+  `Papers.arxiv_2107_11840.counterexample_cor9_hall_sixtyseven_six`.
+* `Papers.arxiv_2107_11840.counterexample_table1_small_kasami`,
+  `Papers.arxiv_2107_11840.table1_small_kasami_repaired`,
+  `Papers.arxiv_2107_11840.counterexample_table1_gold`,
+  `Papers.arxiv_2107_11840.table1_gold_repaired`,
+  `Papers.arxiv_2107_11840.counterexample_table1_large_kasami`,
+  `Papers.arxiv_2107_11840.table1_large_kasami_repaired`,
+  `Papers.arxiv_2107_11840.counterexample_table1_three_term_trace`,
+  `Papers.arxiv_2107_11840.table1_three_term_trace_repaired`,
+  `Papers.arxiv_2107_11840.counterexample_table1_five_term_trace`,
+  `Papers.arxiv_2107_11840.table1_five_term_trace_repaired`,
+  `Papers.arxiv_2107_11840.counterexample_table1_welch_gong`,
+  `Papers.arxiv_2107_11840.table1_welch_gong_small_m_repaired`,
+  `Papers.arxiv_2107_11840.table1_welch_gong_repaired`.
 
 ## Source correspondence
 
 * `main.tex` (`arXiv:2107.11840v1`):
-  - Section 2 (`\label{thm:periodic}`, `\label{cor:result}`, `\label{tab:periodic}`): boundary
+  - Section 2 (Theorem 2, Corollary 4, Table 1): boundary
     conditions `T ≥ 2`, `t ≥ 2`, inclusive half-peak exclusion up to `2 * ⌊K / 2⌋` / parity of
     `K`, and Table 1 binomial threshold checks across Rows 2--7.
-  - Section 3 (`\label{sec:applications}`): single-period restrictions `N ≤ p ^ 2` and `N ≤ T`,
+  - Section 3 (Corollaries 6--9): single-period restrictions `N ≤ p ^ 2` and `N ≤ T`,
     bit-flip perturbation factor `4 * K` for order-`2` correlation, and small-`N` prefixes of
     `fermatThresholdSeq p` and `hallSexticSeq T g`.
 -/

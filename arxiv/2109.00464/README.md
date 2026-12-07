@@ -1,5 +1,7 @@
 # Formalization of `arxiv-2109.00464`
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 (`v4.36.0`, `module` system) of Claudio Heinrich-Mertsching and Tobias
 Fissler, *"Is the mode elicitable relative to unimodal distributions?"* (*Biometrika* 2022;
 `arXiv:2109.00464v2`, `paper_arxiv_v2.tex`).

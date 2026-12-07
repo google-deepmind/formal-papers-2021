@@ -1,5 +1,7 @@
 # On the Numerical Solution of Stochastic Oscillators Driven by Time-Varying and Random Forces
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Raffaele D'Ambrosio and Carmela Scalone, *On the numerical solution of
 stochastic oscillators driven by time-varying and random forces* (`arXiv:2101.03372v1`).
 

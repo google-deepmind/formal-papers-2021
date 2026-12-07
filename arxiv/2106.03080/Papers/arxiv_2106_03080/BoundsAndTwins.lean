@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohsen Jannesari, "On minimal doubly
-   resolving sets in graphs", arXiv:2106.03080 (arXiv:2106.03080v1),
+   resolving sets in graphs", arXiv:2106.03080 (arXiv:2106.03080v2),
    https://arxiv.org/abs/2106.03080. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.Combinatorics.SimpleGraph.Walk.Operations
 
 This module formalizes the general properties of doubly resolving sets and doubly bases, twin
 transposition invariance, and the order--diameter upper bound with path-graph sharpness from
-Mohsen Jannesari, *On doubly resolving sets in graphs* (`arXiv:2106.03080v1`), building directly
+Mohsen Jannesari, *On doubly resolving sets in graphs* (`arXiv:2106.03080v2`), building directly
 on the canonical `PaperLib` carriers `SimpleGraph.DoublyResolves`,
 `SimpleGraph.IsDoublyResolvingSet`, `SimpleGraph.doublyMetricDim`,
 `SimpleGraph.IsDoublyResolvingBasis`, and `SimpleGraph.AreTwins`:

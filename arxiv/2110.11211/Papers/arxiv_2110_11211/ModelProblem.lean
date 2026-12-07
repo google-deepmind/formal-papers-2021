@@ -21,7 +21,7 @@ Formalizes the anisotropic finite-difference Dirichlet model problem of Section 
 and the symmetric diagonal pre-scaling, unit-energy normalization, and extreme anisotropic
 `(L₀, 1, …, 1)` reaction-shift conditioning reduction of Section 4 (`experiments.tex`) from
 M. Griebel, M. A. Schweitzer, and L. Troska, *"A dimension-oblivious domain decomposition method
-based on space-filling curves"*, SISC 2023 (`arXiv:2110.11211v2`) under standard Lean axioms:
+based on space-filling curves"*, SISC 2023 (`arXiv:2110.11211v3`) under standard Lean axioms:
 
 1. **Anisotropic finite-difference Dirichlet stiffness matrix**: directional mesh spacing
    `Papers.arxiv_2110_11211.anisoMeshSpacing` (`h_j = 2^{-l_j}`), interior node count per axis

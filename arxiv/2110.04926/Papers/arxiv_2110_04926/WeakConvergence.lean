@@ -19,7 +19,7 @@ import Mathlib.Algebra.Order.Chebyshev
 General approximate-descent weak convergence engine from Section 4.1 (`(A)`--`(B)`) and weak
 convergence analysis of Random Reshuffling (`RR`) and Incremental Gradient (`IG`) from Section 3.1
 of Xiao Li, Andre Milzarek, and Junwen Qiu, *Convergence of Random Reshuffling Under The
-Kurdyka-{\L}ojasiewicz Inequality* (`arXiv:2110.04926v1`).
+Kurdyka-{\L}ojasiewicz Inequality* (`arXiv:2110.04926v4`).
 
 ## Main declarations
 

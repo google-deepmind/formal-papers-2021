@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -16,7 +16,7 @@ public import Papers.arxiv_2105_14537.CoronaOperators
 
 Pure computable DNA enumeration (`enumByDeg`), finite equivalence `coronaDegEquivCode`, and
 boundary-path checkers supporting `Papers.arxiv_2105_14537.SmallCoronas` for
-Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v1`), proved under standard Lean
+Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v2`), proved under standard Lean
 axioms.
 
 ## Main declarations

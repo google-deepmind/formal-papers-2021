@@ -1,5 +1,7 @@
 # Generalized Cline's Formula and Jacobson's Lemma in a Ring (`arXiv:2110.00922v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 One concrete example in Section 3 of Huanyin Chen and Marjan Sheibani, *"Generalized Cline's formula and Jacobson's lemma in a ring"* (`arXiv:2110.00922v1`), contains incorrect matrix arithmetic in the printed preprint (`main.tex`), the printed proof of Corollary 3.2 contains an intermediate typo while its theorem statement remains true, and Corollary 2.4 contains a one-letter typographical slip in its displayed formula. All three items are documented with compiling witnesses or proofs in `Papers/arxiv_2110_00922/ClineFormula.lean`.

@@ -58,7 +58,7 @@ strip sub-broadcasts on $G \mathbin{\square} P_k$, proved under standard Lean ax
 
 ## Source correspondence
 
-Corresponds to `computational_paper.tex` (`arXiv:2110.08943v2`):
+Corresponds to `computational_paper.tex` (`arXiv:2110.08943v4`):
 - ``, ``: `gridNecessaryExt`,
   `gridNecessaryExt_subbroadcast_of_dominating`, `GridNecessaryBroadcast`,
   `le_limitedBroadcastDomNum_of_gridNecessaryBroadcast`.

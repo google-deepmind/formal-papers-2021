@@ -18,7 +18,7 @@ import Mathlib.Data.Nat.Choose.Vandermonde
 /-!
 # Multiset Draws and Combinatorial Identities
 
-Foundational multiset combinatorics for Bart Jacobs, *Urns & Tubes* (`arXiv:2110.02155v1`),
+Foundational multiset combinatorics for Bart Jacobs, *Urns & Tubes* (`arXiv:2110.02155v2`),
 covering Section 3.1.
 
 Finite multisets over an arbitrary type `X` are represented on the canonical finitely supported

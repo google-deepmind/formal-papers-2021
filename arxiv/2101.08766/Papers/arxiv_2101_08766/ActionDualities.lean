@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bastien Marguet, Elisabeth Agoritsas,
    Léonie Canet, Vivien Lecomte, "Supersymmetries in non-equilibrium Langevin dynamics",
-   arXiv:2101.08766 (v1), https://arxiv.org/abs/2101.08766, DOI:
+   arXiv:2101.08766 (v4), https://arxiv.org/abs/2101.08766, DOI:
    https://doi.org/10.1103/PhysRevE.104.044120. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 Formalization of the Eq. (19) Lagrangian and action bridge linking $S_{\mathrm{SUSY}}^\dagger$
 and $\mathbb{S}_{\mathrm{SUSY}}^\dagger$, the Eq. (13) $\mathrm{PS}_2$ variation and boundary
 theorem for $S_{\mathrm{SUSY}}^\dagger$, and a self-contained four-dimensional Banach
-superalgebra witness (`arXiv:2101.08766v1`) under standard Lean axioms.
+superalgebra witness (`arXiv:2101.08766v4`) under standard Lean axioms.
 
 ## Main declarations
 

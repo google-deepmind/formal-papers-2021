@@ -1,5 +1,7 @@
 # Lagrange--Chebyshev Interpolation for Image Resizing (`arXiv:2109.03779`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical model, trigonometric basis expansions, matrix
 factorizations, image quality metrics, and odd-scale downscaling error estimates from Donatella
 Occorsio, Giuliana Ramella, and Woula Themistoclakis, *"Lagrange--Chebyshev Interpolation for image
@@ -10,7 +12,7 @@ resizing"* (`arXiv:2109.03779`).
 - **Title**: *Lagrange-Chebyshev Interpolation for image resizing*
 - **Author(s)**: Donatella Occorsio, Giuliana Ramella, Woula Themistoclakis
 - **Copyright**: Copyright © 2021 Donatella Occorsio, Giuliana Ramella, Woula Themistoclakis (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.03779 (`arXiv:2109.03779`); arXiv math.NA (2021)
+- **Source**: https://arxiv.org/abs/2109.03779 (`arXiv:2109.03779v1`); arXiv math.NA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

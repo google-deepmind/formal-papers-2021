@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hermann Karcher, Ekkehard-H. Tjaden,
-   "ccc-Autoevolutes", arXiv:2102.00832 (v1), https://arxiv.org/abs/2102.00832. Original paper
+   "ccc-Autoevolutes", arXiv:2102.00832 (v2), https://arxiv.org/abs/2102.00832. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -28,7 +28,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 This module formalizes the differential geometry of evolutes and osculating circles for
 constant-curvature space curves in oriented Euclidean $3$-space `EuclideanSpace ℝ (Fin 3)`
 ($\mathbb{R}^3$) from the opening geometric development of Hermann Karcher and Ekkehard-H. Tjaden,
-*ccc-Autoevolutes*, `arXiv:2102.00832v1`, under standard Lean axioms:
+*ccc-Autoevolutes*, `arXiv:2102.00832v2`, under standard Lean axioms:
 
 1. **Evolute and osculating circles of a space curve**: `curveEvolute` defines the locus of centers
    of curvature $\tilde{c}(s) = c(s) + \kappa(s)^{-1} N(s)$, together with rigid-motion

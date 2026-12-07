@@ -24,7 +24,7 @@ constrained Dyck words $\mathcal{D}^{h,\ge}$, their Section 3 structural propert
 at height `0`, intermediate fiber vanishing for $1 \le k < r_\pi$, and ground-touching occurrences
 at height $r_\pi$), and their ordinary and height-sliced generating series from Jean-Luc Baril and
 Sergey Kirgizov, *Lattice paths with a first return decomposition constrained by the maximal height
-of a pattern* (`arXiv:2110.02831v1`).
+of a pattern* (`arXiv:2110.02831v2`).
 
 ## Main declarations
 
@@ -54,7 +54,7 @@ of a pattern* (`arXiv:2110.02831v1`).
 
 ## Source correspondence
 
-- `arXiv:2110.02831v1`:
+- `arXiv:2110.02831v2`:
   - Section 1, Eq. `` (height-constrained Dyck paths $\mathcal{D}^{h,\ge}$):
     `IsPathHeightConstrained`, `dyckWordPathHeight`, `IsDyckWordPathHeightConstrained`,
     `isDyckWordPathHeightConstrained_iff`, `dyckConstrainedUpEquiv`.

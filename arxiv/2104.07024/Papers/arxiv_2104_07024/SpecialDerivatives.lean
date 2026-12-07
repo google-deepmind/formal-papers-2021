@@ -2,7 +2,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Roudy El Haddad,
-"Explicit Formula for the n-th Derivative of a Quotient", arXiv:2104.07024 (v1),
+"Explicit Formula for the n-th Derivative of a Quotient", arXiv:2104.07024 (v4),
 https://arxiv.org/abs/2104.07024 (DOI: 10.30538/psrp-oma2022.0117).
 Original paper copyright (c) 2021 Roudy El Haddad, licensed under Creative Commons
 Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/),
@@ -24,7 +24,7 @@ import Papers.arxiv_2104_07024.ReciprocalQuotient
 # Special $n$-th Derivatives of Logarithmic Functions
 
 This module formalizes Section 4.2 of Roudy El Haddad, *Explicit Formula for the $n$-th Derivative
-of a Quotient* (`arXiv:2104.07024v1`), deriving explicit integer-partition formulas for higher
+of a Quotient* (`arXiv:2104.07024v4`), deriving explicit integer-partition formulas for higher
 derivatives of logarithmic functions on $\mathbb{R}$ inside `namespace Papers.arxiv_2104_07024`
 from the general reciprocal and quotient rules:
 
@@ -64,7 +64,7 @@ All public declarations live in `namespace Papers.arxiv_2104_07024`:
 
 ## Source correspondence
 
-Source file: `DerivativeOfAQuotient.tex` (`arXiv:2104.07024v1`),
+Source file: `DerivativeOfAQuotient.tex` (`arXiv:2104.07024v4`),
 Section 4.2 (``, lines 495–588):
 
 - Higher derivatives of $\ln x$ used in the proof of Proposition 4.4 (lines 535–538):
@@ -85,7 +85,7 @@ Section 4.2 (``, lines 495–588):
 
 ## Formalization Notes
 
-- **Section 4.2, Proposition 4.5 (`arXiv:2104.07024v1`, lines 555 and 584)**:
+- **Section 4.2, Proposition 4.5 (`arXiv:2104.07024v4`, lines 555 and 584)**:
   In Proposition 4.5, the first displayed equation (line 555) and the penultimate step of its proof
   (line 584) write $(\sum y_{k,i})!$ in the denominator of the partition summand:
   $$n! \sum_{\sum i y_{k,i} = n} \binom{\sum y_{k,i}}{y_{k,1}, \dots, y_{k,n}}

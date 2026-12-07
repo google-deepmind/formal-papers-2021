@@ -1,5 +1,7 @@
 # Analysis of Contractions in System Graphs: Application to State Estimation
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Mohammadreza Doostmohammadian, Themistoklis Charalambous, Miadreza Shafie-khah, Hamid R. Rabiee, and Usman A. Khan**, *Analysis of Contractions in System Graphs: Application to State Estimation* (`arXiv:2105.10641v1`).
 
 ## Formalization Notes

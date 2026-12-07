@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. P. Sowa, J. Fransson, "Solving the
-   Bose-Hubbard model in new ways", arXiv:2106.09324 (v1), https://arxiv.org/abs/2106.09324,
+   Bose-Hubbard model in new ways", arXiv:2106.09324 (v3), https://arxiv.org/abs/2106.09324,
    DOI: https://doi.org/10.22331/q-2022-06-02-728. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -27,7 +27,7 @@ import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 # Number-Theoretic Fock Space and Creation/Annihilation Operators
 
 This module formalizes the number-theoretic bosonic Fock space framework of Sowa and Fransson,
-*Solving the Bose-Hubbard model in new ways* (`arXiv:2106.09324v1`).
+*Solving the Bose-Hubbard model in new ways* (`arXiv:2106.09324v3`).
 
 ## Main declarations
 
@@ -56,7 +56,7 @@ This module formalizes the number-theoretic bosonic Fock space framework of Sowa
 
 Corresponds to Section 2 preamble and Subsection 2.1 (`Section_NT`, `subsec_a_ahat`, `f_in_basis`,
 `on_arithmetic`, `bCCR`, `Omega`, `Q`, `the_Ns`, `k-space`, and the two-site example) of
-`Bose-Hubbard_NT_Quanta_onecolumn.tex` (`arXiv:2106.09324v1`).
+`Bose-Hubbard_NT_Quanta_onecolumn.tex` (`arXiv:2106.09324v3`).
 
 ## Formalization Notes
 

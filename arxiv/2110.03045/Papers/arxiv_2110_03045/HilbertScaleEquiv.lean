@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Felix G. Jones, Gideon Simpson, "Iterate
-   Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problem", arXiv:2110.03045,
+   Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problems", arXiv:2110.03045,
    https://arxiv.org/abs/2110.03045. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -11,13 +11,13 @@ module
 -/
 
 public import PaperLib.Analysis.Spectral.HilbertScale
-public import Papers.arxiv_2110_03045.LownerHeinz
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Papers.arxiv_2110_03045.LownerHeinz
 import TauCeti.Analysis.InnerProductSpace.Parseval
 
 /-!
@@ -26,7 +26,7 @@ import TauCeti.Analysis.InnerProductSpace.Parseval
 Derivation of the two-sided fractional Hilbert scale norm equivalence and domain identification
 between $\Sigma$ and $B^* B$ for $|\theta| \le 1$ from the $\theta = 1$ bridge condition
 $C^{-1} \|x\|_{1+\nu} \le \|(B^* B)^{1/2} x\| \le C \|x\|_{1+\nu}$ (`Assumption 1`,
-`\eqref{e:Hscale}`), combining Löwner--Heinz interpolation (`0 ≤ θ ≤ 1`) with finite-dimensional
+Equation (1.6)), combining Löwner--Heinz interpolation (`0 ≤ θ ≤ 1`) with finite-dimensional
 Cauchy--Schwarz duality (`-1 ≤ θ < 0`).
 
 ## Main declarations
@@ -40,11 +40,11 @@ Cauchy--Schwarz duality (`-1 ≤ θ < 0`).
 
 ## Source correspondence
 
-Corresponds to Proposition 2.3 (`\label{p:hilbertscale}`, lines 524--537) of
+Corresponds to Proposition 2.3 (lines 524--537) of
 `main.tex` (`arXiv:2110.03045`).
 -/
 
-@[expose] public section
+public section
 
 open Filter Topology
 open scoped BigOperators RealInnerProductSpace
@@ -56,7 +56,7 @@ section HilbertScaleEquivalence
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
 /-- Positivity of every eigenvalue of $B^* B$ when $B^* B$ dominates a strictly positive power of
-$\Sigma$ (`Assumption 1`, `\eqref{e:Hscale}`). -/
+$\Sigma$ (`Assumption 1`, Equation (1.6)). -/
 theorem pos_of_hilbertScale_one_equiv {ιX ιB : Type*}
     (bX : HilbertBasis ιX ℝ H) {σ : ιX → ℝ} (hσ_pos : ∀ i, 0 < σ i)
     {Λ_σ : ℝ} (hσ_high : ∀ i, σ i ≤ Λ_σ)

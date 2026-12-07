@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tyler Chen, Thomas Trogdon, Shashanka
    Ubaru, "Analysis of stochastic Lanczos quadrature for spectrum approximation",
-   arXiv:2105.06595 (v1), https://arxiv.org/abs/2105.06595. Original paper copyright (c) 2021
+   arXiv:2105.06595 (v2), https://arxiv.org/abs/2105.06595. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -30,7 +30,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 # Wasserstein Distance Bounds and Added-Point Guarantees
 
 Formalization of the Wasserstein distance bounds and added-point concentration/interlacing
-guarantees for `arXiv:2105.06595v1` under standard Lean axioms:
+guarantees for `arXiv:2105.06595v2` under standard Lean axioms:
 
 1. **Moment-Matching Wasserstein Bound**: `wassersteinDist_le_of_momentsEqualUpTo`,
    `wassersteinDist_lt_of_momentsEqualUpTo`, and boundary counterexamples

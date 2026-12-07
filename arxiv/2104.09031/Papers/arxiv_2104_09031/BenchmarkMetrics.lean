@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted from: Meysam Mahjoob, Seyed Sajjad Fazeli, Soodabeh Milanlouei, and Leyla Sadat
    Tavassoli, "A Modified Adaptive Genetic Algorithm for Multi-product Multi-period Inventory
-   Routing Problem", arXiv:2104.09031 (v1), https://arxiv.org/abs/2104.09031.
+   Routing Problem", arXiv:2104.09031 (v2), https://arxiv.org/abs/2104.09031.
    Copyright (c) 2021 the authors, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/,
    https://creativecommons.org/licenses/by/4.0/legalcode), provided without warranties
@@ -15,13 +15,13 @@ module
 public import Papers.arxiv_2104_09031.Defs
 
 /-!
-# Benchmark Grid, Parameter Suite, and Performance Metrics (`arXiv:2104.09031v1`)
+# Benchmark Grid, Parameter Suite, and Performance Metrics (`arXiv:2104.09031v2`)
 
 Geometry of the $[0, 20]^2$ benchmark distribution grid, minimax optimality of the central supplier
 location $(10, 10)$, the 32-configuration Table 1 benchmark suite (yielding 96 generated instances
 with 3 replications per cell) and well-posed `MMIRPInstance` builders, together with algebraic,
 dominance, and MILP/LP suboptimality-gap theorems for the `Difficulty`, `Closeness`, and `Saving`
-metrics of Mahjoob, Fazeli, Milanlouei, and Tavassoli (`arXiv:2104.09031v1`).
+metrics of Mahjoob, Fazeli, Milanlouei, and Tavassoli (`arXiv:2104.09031v2`).
 
 ## Main declarations (`namespace Papers.arxiv_2104_09031`)
 
@@ -60,7 +60,7 @@ metrics of Mahjoob, Fazeli, Milanlouei, and Tavassoli (`arXiv:2104.09031v1`).
 
 ## Source correspondence
 
-Corresponds to `Manuscript.tex` (`arXiv:2104.09031v1`):
+Corresponds to `Manuscript.tex` (`arXiv:2104.09031v2`):
 
 - Section 4 (``): `difficultyMetric`, `closenessMetric`, `savingMetric`, their
   algebraic coupling identities, sign and range bounds, heuristic dominance equivalences, MILP/LP

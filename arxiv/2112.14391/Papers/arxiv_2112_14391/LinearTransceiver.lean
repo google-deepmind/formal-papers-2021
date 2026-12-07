@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lei Xie, Peilan Wang, S. H. Song, Khaled B.
    Letaief, "Perceptive Mobile Network with Distributed Target Monitoring Terminals: Leaking
-   Communication Energy for Sensing", arXiv:2112.14391 (v1), https://arxiv.org/abs/2112.14391.
+   Communication Energy for Sensing", arXiv:2112.14391 (v2), https://arxiv.org/abs/2112.14391.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 # Beam Synthesis Transmitter and MVDR Receive Beamformer
 
 This module formalizes Section IV.A.2 (Eqs. 42–51, Propositions 2–3, Remarks 3–4), Appendix C
-(Eqs. 61–68), and Section IV.B (Eqs. 52–53) of `arXiv:2112.14391v1`, building on `ZFTransmitter`
+(Eqs. 61–68), and Section IV.B (Eqs. 52–53) of `arXiv:2112.14391v2`, building on `ZFTransmitter`
 and `SystemModel` under standard Lean axioms.
 
 ## Main declarations
@@ -62,7 +62,7 @@ and `SystemModel` under standard Lean axioms.
 
 * Section IV.A.1 (Eq. 41), Section IV.A.2, Eqs. (42)–(51) (`\label{Fbs}`, Proposition 2
   `\label{Ptgt}`, Eq. 48, Proposition 3 `\label{ineq}`, Remarks 3–4), Appendix C, Eqs.
-  (61)–(68), and Section IV.B, Eqs. (52)–(53) of `ISAC_PMN_test2.tex` (`arXiv:2112.14391v1`).
+  (61)–(68), and Section IV.B, Eqs. (52)–(53) of `ISAC_PMN_test2.tex` (`arXiv:2112.14391v2`).
 
 ## Formalization notes
 

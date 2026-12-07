@@ -1,20 +1,22 @@
-# Formalization of *The Yang-Baxter paradox* (`arXiv:2105.02437v1`)
+# Formalization of *The Yang-Baxter paradox* (`arXiv:2105.02437v2`)
 
-Lean 4 formalization of Jon Links, *The Yang-Baxter paradox* (`arXiv:2105.02437v1`, J. Phys. A: Math. Theor. **54** (2021) 254001), inside `namespace Papers.arxiv_2105_02437`.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Jon Links, *The Yang-Baxter paradox* (`arXiv:2105.02437v2`, J. Phys. A: Math. Theor. **54** (2021) 254001), inside `namespace Papers.arxiv_2105_02437`.
 
 ## Source & Attribution
 
 - **Title**: *The Yang-Baxter paradox*
 - **Author(s)**: Jon Links
 - **Copyright**: Copyright © 2021 Jon Links (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.02437 (`arXiv:2105.02437v1`); DOI: https://doi.org/10.1088/1751-8121/abfe48; J. Phys. A: Math. Theor. 54 (2021) 254001
+- **Source**: https://arxiv.org/abs/2105.02437 (`arXiv:2105.02437v2`); DOI: https://doi.org/10.1088/1751-8121/abfe48; J. Phys. A: Math. Theor. 54 (2021) 254001
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-All definitions, propositions, lemmas, corollaries, remarks, and concrete non-vacuity models in `main.tex` (`arXiv:2105.02437v1`, compiled through `\end{document}` at line 760) are formalized with zero `sorry`s strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) using no external axiomatized theorems or open-conjecture axioms.
+All definitions, propositions, lemmas, corollaries, remarks, and concrete non-vacuity models in `main.tex` (`arXiv:2105.02437v2`, compiled through `\end{document}` at line 760) are formalized with zero `sorry`s strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) using no external axiomatized theorems or open-conjecture axioms.
 
 Two Section 3 Gaudin-parameterization discrepancies in the paper's intermediate transfer-matrix formulas (opposite-sign parameters $\varepsilon_j = -\varepsilon_k$ making $\varepsilon_j^2 - \varepsilon_k^2 = 0$ in $\theta_{jk}$, and the $U = 0$ pole of $2\beta = U^{-1}$ and $H = 2U \sum_j \pi(\mathcal{T}_j)$) are witnessed by formal counterexamples in [Formalization Notes](#formalization-notes) and [Errata.lean](Papers/arxiv_2105_02437/Errata.lean), with sharp `U ≠ 0` and squared-distinctness hypotheses on the direct Gaudin-transfer lemmas (`linksHam_eq_two_mul_U_sum_gaudinOp`, `linksConservedFamily`, `isFunctionallyIndependent_linksConservedFamily`). By unitary sign-flip gauge equivalence and site/cluster grouping (`ModeReduction.lean` and `ClusterIntegrability.lean`), the full headline **Proposition 1** (`isYangBaxterIntegrable_linksHam`), **Corollary 2** (`isCompletelyIntegrable_linksHam`), and **Proposition 2** (`isYangBaxterIntegrable_paradoxHam`) hold without squared-distinctness restrictions across all $U \in \mathbb{R}$. Note also that `GaudinModel.{laxT11,laxT22,transferMatrix}` and `linksTransferMatrix` omit the central scalar term $\sum_{j=1}^L \frac{u^2}{u^2 - \varepsilon_j^2} I$ present in `main.tex` L278–281, L308; this shifts only a central scalar multiple of $1$ in the partial-fraction expansion while leaving all Casimirs, Gaudin operators, and commutators unchanged. Section 1 (Introduction) and Section 5 (Discussion) are expository prose with no numbered mathematical claims.
 
@@ -84,7 +86,7 @@ lake exe axioms --module 'Papers.arxiv_2105_02437'
 
 ## Formalization Notes
 
-This note documents two Section 3 Gaudin-parameterization discrepancies identified while formalizing Jon Links, *The Yang-Baxter paradox* (`arXiv:2105.02437v1`, J. Phys. A: Math. Theor. **54** (2021) 254001), together with the formal witnessing theorems proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in [`Papers/arxiv_2105_02437/Errata.lean`](Papers/arxiv_2105_02437/Errata.lean).
+This note documents two Section 3 Gaudin-parameterization discrepancies identified while formalizing Jon Links, *The Yang-Baxter paradox* (`arXiv:2105.02437v2`, J. Phys. A: Math. Theor. **54** (2021) 254001), together with the formal witnessing theorems proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in [`Papers/arxiv_2105_02437/Errata.lean`](Papers/arxiv_2105_02437/Errata.lean).
 
 ### 1. Opposite-sign spectral parameters $\varepsilon_j + \varepsilon_k = 0$ (`main.tex` L220, L315, L350–394, L554, L570)
 

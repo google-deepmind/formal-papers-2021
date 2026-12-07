@@ -27,7 +27,7 @@ import TauCeti.Topology.EMetricSpace.BoundedVariation
 This module removes the conditional existence hypothesis from the Paley--Wiener--Zygmund (PWZ)
 composition law `\eqref{eq:Z-bsic-p}` in Section 2 (`main.tex`, lines 438--446) of Jae Gil Choi,
 *Cameron--Storvick theorem associated with Gaussian paths on function space*
-(`arXiv:2104.06542v1`): for every `w ∈ C'_{a,b}[0, T]` and `k ∈ C^*_{a,b}[0, T]`, the PWZ
+(`arXiv:2104.06542v2`): for every `w ∈ C'_{a,b}[0, T]` and `k ∈ C^*_{a,b}[0, T]`, the PWZ
 stochastic integral `(w, \mathcal{Z}_k(x, ·))^~` exists and equals `(w ⊙ k, x)^~` for
 `μ`-almost every `x ∈ C_{a,b}[0, T]`.
 
@@ -36,7 +36,7 @@ and `ae_tendsto_pwzPartialSum_gaussianPath`, proved under standard Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2104.06542v1`), Section 2
+* `main.tex` (`arXiv:2104.06542v2`), Section 2
   (`\eqref{eq:Z-bsic-p}`, lines 438--446).
 
 ## Formalization notes

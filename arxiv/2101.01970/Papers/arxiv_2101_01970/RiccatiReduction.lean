@@ -37,11 +37,11 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Linearization, Finite-Agent Riccati Reduction, and Second-Order Block Riccati Dynamics
 
 Formalizes Section 2.1 of Giacomo Albi, Michael Herty, Dante Kalise, and Chiara Segala,
-*Moment-Driven Predictive Control of Mean-Field Collective Dynamics* (`arXiv:2101.01970v1`), under
+*Moment-Driven Predictive Control of Mean-Field Collective Dynamics* (`arXiv:2101.01970v2`), under
 standard Lean axioms.
 
 ## Source correspondence
-* `arXiv:2101.01970v1` (`AHKS21.tex`, Section 2.1):
+* `arXiv:2101.01970v2` (`AHKS21.tex`, Section 2.1):
   `nonlinearDrift`, `runningCost`, `nonlinearCost`, `consensusLaplacian` (`consensusLaplacian_def`),
   `hasFDerivAt_nonlinearDrift_const`, `IsMatrixRiccatiSol`, `riccati_feedback_cost_le`,
   `riccatiAnsatzMatrix` (`riccatiAnsatzMatrix_def`, `riccatiAnsatzMatrix_mul_self_diag`,

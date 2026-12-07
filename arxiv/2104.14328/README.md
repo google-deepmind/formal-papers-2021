@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2104.14328`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization under standard Lean axioms of:
 
 > Doheon Kim, Myeong-Su Lee, and Seok-Bae Yun,
@@ -11,7 +13,7 @@ Lean 4 (`v4.36.0`, `module` system) formalization under standard Lean axioms of:
 - **Title**: *Entropy production estimate for the ES-BGK model with the correct Prandtl number*
 - **Author(s)**: Doheon Kim, Myeong-Su Lee, Seok-Bae Yun
 - **Copyright**: Copyright © 2022 Doheon Kim, Myeong-Su Lee, Seok-Bae Yun (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.14328 (`arXiv:2104.14328`); DOI: https://doi.org/10.1016/j.jmaa.2022.126323; Journal of Mathematical Analysis and Applications
+- **Source**: https://arxiv.org/abs/2104.14328 (`arXiv:2104.14328v1`); DOI: https://doi.org/10.1016/j.jmaa.2022.126323; Journal of Mathematical Analysis and Applications
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

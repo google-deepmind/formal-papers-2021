@@ -1,5 +1,7 @@
 # Path Homology of Directed Hypergraphs (`arXiv:2109.09842v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Yuri Muranov, Anna Szczepkowska, and Vladimir Vershinin,
 *Path homology of directed hypergraphs*, `arXiv:2109.09842v1`, inside
 `namespace Papers.arxiv_2109_09842`.

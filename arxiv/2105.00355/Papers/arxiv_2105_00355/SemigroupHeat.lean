@@ -31,7 +31,7 @@ representation of $\exp(t e^{i\theta} \Delta_h)$, arbitrary-target discrete Four
 scalar Wiener $\ell_1$ convolution algebra, and $\ell_1$ convolution kernels for
 $(-\Delta_h)^\sigma$ and $\exp(-t e^{i\theta}(-\Delta_h)^\alpha)$ from Section 4.1 of Nelson
 Faustino, *On fractional semidiscrete Dirac operators of Lévy-Leblond type*
-(`arXiv:2105.00355v1`), under standard Lean axioms.
+(`arXiv:2105.00355v2`), under standard Lean axioms.
 
 ## Source correspondence
 
@@ -47,7 +47,7 @@ Faustino, *On fractional semidiscrete Dirac operators of Lévy-Leblond type*
 
 ## Formalization Notes
 
-* Section 4.1, eq. `ModifiedBessel` (`LevyLeblond_Preprint.tex:707`, `arXiv:2105.00355v1`) writes
+* Section 4.1, eq. `ModifiedBessel` (`LevyLeblond_Preprint.tex:707`, `arXiv:2105.00355v2`) writes
   $I_k(z) = \frac{1}{\pi}\int_0^\pi e^{z\cos\omega} e^{-ik\omega}\,d\omega$, omitting the negative
   half $[-\pi, 0]$ (or $\cos(k\omega)$ projection). `modifiedBessel_eq_counterexample` exhibits the
   failure at $k = 1, z = 0$, while `complex_besselI_int_eq_integral` proves the repaired identity
@@ -158,7 +158,7 @@ theorem complex_besselI_int_eq_integral (k : ℤ) (z : ℂ) :
 
 /-- Explicit counterexample (`Erratum 4`) showing that the literal half-range integral
 $\frac{1}{\pi}\int_0^\pi e^{z\cos u}e^{-iku}\,du$ in eq. `ModifiedBessel`
-(`LevyLeblond_Preprint.tex:707`, `arXiv:2105.00355v1`) fails at $k = 1, z = 0$. -/
+(`LevyLeblond_Preprint.tex:707`, `arXiv:2105.00355v2`) fails at $k = 1, z = 0$. -/
 theorem modifiedBessel_eq_counterexample :
     Complex.besselI (1 : ℂ) 0 ≠ (Real.pi : ℂ)⁻¹ * ∫ u in (0 : ℝ)..Real.pi,
       Complex.exp ((0 : ℂ) * Complex.cos u) * Complex.exp (-Complex.I * (1 : ℂ) * u) := by

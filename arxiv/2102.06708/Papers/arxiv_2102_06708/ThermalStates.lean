@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: K. R. Parthasarathy,
 "A pedagogical note on the computation of relative entropy of two n-mode gaussian states",
-arXiv:2102.06708 (v1), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
+arXiv:2102.06708 (v2), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -26,7 +26,7 @@ particle-detection probabilities, scalar von Neumann entropy formulas, `cothHalf
 Williamson symplectic eigenvalues, structure-theorem Gaussian state parametrizations, symplectic and
 disentangling symmetries, 1-mode marginals, and the general Hilbert-space `IsDensityOp` predicate
 for Sections 4–6 of K. R. Parthasarathy, *"A pedagogical note on the computation of relative entropy
-of two $n$-mode gaussian states"*, `arXiv:2102.06708v1`.
+of two $n$-mode gaussian states"*, `arXiv:2102.06708v2`.
 
 ## Main declarations
 
@@ -601,7 +601,7 @@ theorem symplecticConj_cov (M : Matrix.symplecticGroup (Fin n) ℝ) (ρ : Gaussi
 
 /-- The disentangled Gaussian state $\rho'(\mathbf{m}', C') =
 (W(\pmb{\ell})\Gamma(L))^{-1}\rho(\mathbf{m}, C)W(\pmb{\ell})\Gamma(L)$ of **Lemma 4**
-(`\label{L4}`, Eq. 5.11–5.14). -/
+(Eq. 5.11–5.14). -/
 def disentangleGaussian (ℓ : Fin n → ℂ) (L : Matrix.symplecticGroup (Fin n) ℝ)
     (ρ : GaussianState n) : GaussianState n :=
   symplecticConj L (weylShift (-ℓ) ρ)

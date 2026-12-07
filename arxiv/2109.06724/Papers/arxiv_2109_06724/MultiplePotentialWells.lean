@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jose Guadalupe Romero, Bowen Yi, "Immersion
    and invariance orbital stabilization of underactuated mechanical systems with collocated
-   pre-feedback", arXiv:2109.06724 (v1), https://arxiv.org/abs/2109.06724. Original paper
+   pre-feedback", arXiv:2109.06724 (v2), https://arxiv.org/abs/2109.06724. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ public import Papers.arxiv_2109_06724.UnderactuatedMechanical
 
 Formalizes multiple isolated potential minima and global forward
 existence, uniqueness, well trapping, and orbital attractivity on local potential wells from
-Section 3 of Romero and Yi (`arXiv:2109.06724v1`):
+Section 3 of Romero and Yi (`arXiv:2109.06724v2`):
 
 - `IIOrbitalDesign.wellEnergyBound`, `IIOrbitalDesign.wellEnergyBound_def`: closed-loop Bernoulli
   comparison energy bound `R_max`.
@@ -49,7 +49,7 @@ Section 3 of Romero and Yi (`arXiv:2109.06724v1`):
 ## Source correspondence
 
 - Section 3 (`\label{sec4}`, Proposition 2 `\label{pro2}`, Remark 3 `\label{remark:minima}`, lines
-  548–874) of `arXiv:2109.06724v1`.
+  548–874) of `arXiv:2109.06724v2`.
 
 ## Formalization Notes
 

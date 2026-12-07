@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pourya Habib Zadeh, Suvrit Sra,
    "Introducing discrepancy values of matrices with application to bounding norms of
-   commutators", arXiv:2111.11855v1, https://arxiv.org/abs/2111.11855v1, DOI:
+   commutators", arXiv:2111.11855v3, https://arxiv.org/abs/2111.11855v3, DOI:
    https://doi.org/10.1016/j.laa.2022.06.026. Original paper copyright (c) 2022 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -23,7 +23,7 @@ import TauCeti.Analysis.Matrix.EuclideanLin
 # Commutator and Generalized Commutator Bounds via Discrepancy Values
 
 First half of Section 5 (`application.tex`, lines 1--164) of
-`arXiv:2111.11855v1`: eq. (5.1), partial isometries and projections, Lemmas 5.1--5.2, Theorem 5.3,
+`arXiv:2111.11855v3`: eq. (5.1), partial isometries and projections, Lemmas 5.1--5.2, Theorem 5.3,
 Corollary 5.4, Remark 5.5, Corollary 5.6, eq. (5.8), skew-part/quadratic bounds, and
 Proposition 5.7.
 

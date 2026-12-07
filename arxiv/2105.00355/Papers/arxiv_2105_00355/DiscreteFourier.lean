@@ -29,7 +29,7 @@ import TauCeti.Topology.Instances.AddCircle.UnitAddTorus
 Analytical properties of the scaled discrete Fourier transform $\mathcal{F}_h$ and inverse
 $\mathcal{F}_h^{-1}$ between the spatial lattice $h\mathbb{Z}^n$ and the Brillouin zone
 $Q_h = (-\pi/h, \pi/h]^n$ from Section 2.2 of Nelson Faustino, *On fractional semidiscrete Dirac
-operators of Lévy-Leblond type* (`arXiv:2105.00355v1`), under standard Lean axioms.
+operators of Lévy-Leblond type* (`arXiv:2105.00355v2`), under standard Lean axioms.
 
 ## Main declarations
 

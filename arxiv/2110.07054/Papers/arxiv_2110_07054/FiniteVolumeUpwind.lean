@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: M. Bruna, M. Burger, A. Esposito, S. M.
    Schulz, "Phase Separation in Systems of Interacting Active Brownian Particles",
-   arXiv:2110.07054 (v1), https://arxiv.org/abs/2110.07054. Original paper copyright (c) 2021
+   arXiv:2110.07054 (v4), https://arxiv.org/abs/2110.07054. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 This module formalizes Section 3.2.2 (lines 717–818), Section 4.1–4.2 (lines 827–892), and
 Appendix C (lines 1309–1316) of *Phase Separation in Systems of Interacting Active Brownian
-Particles* (`arXiv:2110.07054v1`), verified under standard Lean axioms.
+Particles* (`arXiv:2110.07054v4`), verified under standard Lean axioms.
 
 ## Main declarations
 
@@ -62,7 +62,7 @@ Particles* (`arXiv:2110.07054v1`), verified under standard Lean axioms.
 
 ## Source correspondence
 
-* `p1_arxivF.tex` (`arXiv:2110.07054v1`): Section 3.2.2, Section 4.1–4.2 (lines 827–892),
+* `p1_arxivF.tex` (`arXiv:2110.07054v4`): Section 3.2.2, Section 4.1–4.2 (lines 827–892),
   and Appendix C (`\label{eq:p9unif}`, lines 1309–1316).
 * Note on rescaled Model 4 velocity potential (line 738): in the rescaled equation `\cref{model4_c}`
   the drift coefficient is the Péclet number `Pe`, whereas line 738 prints `v_0 E_θ` using the

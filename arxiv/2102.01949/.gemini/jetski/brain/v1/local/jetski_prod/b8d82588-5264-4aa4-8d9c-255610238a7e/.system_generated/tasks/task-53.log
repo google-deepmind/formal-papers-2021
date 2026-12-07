@@ -1,4 +1,0 @@
-min(sin(pi*u) - pi*u*(1-u)): 0.0
-bad_H: []
-bad_1log: []
-bad_23 (with H): []

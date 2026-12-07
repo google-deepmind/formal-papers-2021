@@ -1,5 +1,7 @@
 # A Note on $\overline{2}$-Separable Codes and $B_2$ Codes (`arXiv:2106.13196v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Stefano Della Fiore and Marco Dalai, *"A note on $\overline{2}$-separable codes and $B_2$ codes"*, `arXiv:2106.13196v1`.
 
 ## Formalization Notes

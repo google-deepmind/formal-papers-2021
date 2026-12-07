@@ -1,5 +1,7 @@
 # Solution of Wiener-Hopf and Fredholm Integral Equations by Fast Hilbert and Fourier Transforms (`arXiv:2106.05326`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Guido Germano, Carolyn E. Phelan, Daniele Marazzina, and Gianluca Fusai,
 *"Solution of Wiener-Hopf and Fredholm integral equations by fast Hilbert and Fourier transforms"*
 (`arXiv:2106.05326v1`, submitted 2021-06-09).

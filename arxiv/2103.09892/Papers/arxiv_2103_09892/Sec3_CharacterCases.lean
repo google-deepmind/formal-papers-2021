@@ -11,8 +11,10 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2103_09892.Defs
+public import PaperLib.Combinatorics.MenonDifferenceSet.Drad
+public import PaperLib.Combinatorics.MenonDifferenceSet.PresentedGroups
 
+import Papers.arxiv_2103_09892.Defs
 import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Tactic.Group
@@ -22,7 +24,7 @@ import Mathlib.Tactic.Ring
 # Section 3: Linear Character Obstructions and the Cases $G_{11}$ and $G_{14}$
 
 Formalization of Section 3 (`main.tex:186-310`) of Humphries–Nicholson (`arXiv:2103.09892`)
-under standard Lean axioms: linear character obstruction (`\label{lemwww}`), cyclotomic
+under standard Lean axioms: linear character obstruction (Lemma 3.1), cyclotomic
 independence and `i ∉ ℚ(ζ_p)`, normal subgroups and elimination of $G_{11}(p)$ (every odd prime
 `p`), and involution closure and elimination of $G_{14}(p, f)$ (`f^2 ≡ -1 mod p`).
 
@@ -45,7 +47,7 @@ independence and `i ∉ ℚ(ζ_p)`, normal subgroups and elimination of $G_{11}(
 ## Source correspondence
 
 - `main.tex` (`arXiv:2103.09892`):
-  - `\label{lemwww}` (`main.tex:190-202`): `not_isDradDifferenceSet_of_linear_char_subfield`,
+  - Lemma 3.1 (`main.tex:190-202`): `not_isDradDifferenceSet_of_linear_char_subfield`,
     `not_isDradDifferenceSet_of_linear_char_field`.
   - `main.tex:206-295`: Case $G_{11}(p)$ (`iiamsG11_normal_subgroup_eq_Z_or_Y`,
     `not_isDradDifferenceSet_iiamsG11_Z`, `not_isDradDifferenceSet_iiamsG11_Y`,
@@ -64,10 +66,10 @@ namespace Papers.arxiv_2103_09892
 
 open PresentedGroup PaperLib.Combinatorics.MenonDifferenceSet PaperLib.GroupTheory
 
-/-! ### 1. Linear character obstruction (`\label{lemwww}`, `main.tex:190-202`) -/
+/-! ### 1. Linear character obstruction (Lemma 3.1, `main.tex:190-202`) -/
 
 /-- Linear character DRAD obstruction over a complex subfield `K` not containing `Complex.I`
-(`\label{lemwww}`, `main.tex:190-202`). -/
+(Lemma 3.1, `main.tex:190-202`). -/
 theorem not_isDradDifferenceSet_of_linear_char_subfield {G : Type*} [Group G] [Fintype G]
     [DecidableEq G] {v k l : ℕ} {H : Subgroup G} [Fintype H] {D : Finset G}
     (K : Subfield ℂ) (hI : Complex.I ∉ K) {χ : G →* ℂˣ} (hval : ∀ g : G, (χ g : ℂ) ∈ K)
@@ -76,7 +78,7 @@ theorem not_isDradDifferenceSet_of_linear_char_subfield {G : Type*} [Group G] [F
   Finset.not_isDradDifferenceSet_of_subfield_complex K hI hval hχ hχH
 
 /-- Linear character DRAD obstruction over any characteristic-zero field `K` in which `-1` is not
-a square (`\label{lemwww}`, `main.tex:190-202`). -/
+a square (Lemma 3.1, `main.tex:190-202`). -/
 theorem not_isDradDifferenceSet_of_linear_char_field {G K : Type*} [Group G] [Fintype G]
     [DecidableEq G] [Field K] [CharZero K] {v k l : ℕ} {H : Subgroup G} [Fintype H]
     {D : Finset G} (hno : ¬ ∃ i : K, i ^ 2 = -1) {χ : G →* Kˣ}

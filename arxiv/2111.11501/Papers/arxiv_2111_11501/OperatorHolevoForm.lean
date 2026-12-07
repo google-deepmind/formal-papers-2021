@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roberto Beneduci, Emmanuel Frion,
-   Jean-Pierre Gazeau, "Quantum Description of Angles in the Plane", arXiv:2111.11501 (v1),
+   Jean-Pierre Gazeau, "Quantum Description of Angles in the Plane", arXiv:2111.11501 (v2),
    https://arxiv.org/abs/2111.11501, DOI: https://doi.org/10.14311/AP.2022.62.0008. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the first half of the general Hilbert-space Holevo bijection from
 Section 2.1 of Beneduci, Frion, and Gazeau, *Quantum Description of Angles in the Plane*
-(`arXiv:2111.11501v1`), under standard Lean axioms. Given an affine map `Φ` from trace-class
+(`arXiv:2111.11501v2`), under standard Lean axioms. Given an affine map `Φ` from trace-class
 density operators `S(H)` to probability measures on `Ω`, we reconstruct a positive operator-valued
 measure `holevoOp Φ` via polarization on rank-one states and the Riesz–Fréchet representation.
 See `OperatorHolevo.lean` for the spectral trace-class approximation and full equivalence
@@ -42,7 +42,7 @@ See `OperatorHolevo.lean` for the spectral trace-class approximation and full eq
 
 ## Source correspondence
 
-`QuantumAnglesPlane.tex` (`arXiv:2111.11501v1`), Section 2.1,
+`QuantumAnglesPlane.tex` (`arXiv:2111.11501v2`), Section 2.1,
 lines 258–259 (general Hilbert-space Holevo correspondence `F ↔ (ρ ↦ μ_ρ)` with
 `μ_ρ(Δ) = Re Tr(ρ F(Δ))`).
 

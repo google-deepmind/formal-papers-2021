@@ -1,5 +1,7 @@
 # Formalization of arXiv:2104.07136
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, unconditional, `sorry`-free Lean 4 formalization (under standard Lean axioms
 `propext`, `Classical.choice`, `Quot.sound`) of Alirio Gómez Gómez and Pedro L. Kaufmann,
 *On the Vapnik-Chervonenkis dimension of products of intervals in $\mathbb{R}^d$*
@@ -110,7 +112,7 @@ resolved quietly in the formal proofs:
 
 - **Title**: *On the Vapnik-Chervonenkis dimension of products of intervals in $\mathbb{R}^d$*
 - **Authors**: Alirio Gómez Gómez, Pedro L. Kaufmann
-- **Source**: https://arxiv.org/abs/2104.07136 (`arXiv:2104.07136`, dated 2021-04-14; LaTeX source
+- **Source**: https://arxiv.org/abs/2104.07136 (`arXiv:2104.07136v1`, dated 2021-04-14; LaTeX source
   in `arxiv.tex`)
 - **Copyright**: Copyright © 2021 Alirio Gómez Gómez and Pedro L. Kaufmann (retained under the
   license).

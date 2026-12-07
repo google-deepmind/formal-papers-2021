@@ -31,7 +31,7 @@ import TauCeti.Data.EReal.Operations
 # General Proper, LSC, Convex Penalties for Adaptive Nonlinear PDHG
 
 Formalizes the problem setup and proximal algorithm for Section 3 (`2_methodology.tex`, line 138):
-adapting the adaptive nonlinear PDHG algorithm (`\eqref{eq:kl-lasso-alg}`, `\eqref{eq:alg_l1}`
+adapting the adaptive nonlinear PDHG algorithm (Eq. (13), Eq. (14)
 repaired) to logistic regression regularized by an arbitrary proper, lower semicontinuous, convex
 extended-real penalty $R : \mathbb{R}^n \to \overline{\mathbb{R}}$.
 
@@ -61,14 +61,14 @@ extended-real penalty $R : \mathbb{R}^n \to \overline{\mathbb{R}}$.
 ## Source correspondence
 
 - `2_methodology.tex`, Section 3 (lines 107–138): general proper,
-  lower semicontinuous, convex penalty extension of `\eqref{eq:kl-lasso-alg}` and
-  `\eqref{eq:alg_l1}` under solution existence.
+  lower semicontinuous, convex penalty extension of Eq. (13) and
+  Eq. (14) under solution existence.
 - Uses the repaired $4/m$ Pinsker modulus and
   $\sigma^{(0)} = 2 / (m \tau^{(0)} \|A\|_{\mathrm{op}}^2)$ step-size condition; see
   `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Matrix Metric Set
 open scoped BigOperators ENNReal NNReal RealInnerProductSpace Topology
@@ -82,7 +82,7 @@ section GeneralConvexPenalty
 /-- Unregularized logistic regression data-fit term
 $\theta \mapsto \frac{1}{m}\sum_{i=1}^m \log(1 + \exp((A\theta)_i)) -
 \frac{1}{m}\langle y, A\theta\rangle$. -/
-noncomputable def logisticFitTerm (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def logisticFitTerm (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (θ : EuclideanSpace ℝ (Fin n)) : ℝ :=
   (m : ℝ)⁻¹ * ∑ i : Fin m, logisticLoss1D (A.toEuclideanLin θ i) -
     (m : ℝ)⁻¹ * @inner ℝ (EuclideanSpace ℝ (Fin m)) _ y (A.toEuclideanLin θ)
@@ -95,7 +95,7 @@ lemma logisticFitTerm_def (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
 
 /-- Regularized binary logistic regression objective for a general extended-real penalty
 $R : \mathbb{R}^n \to \overline{\mathbb{R}}$. -/
-noncomputable def genObjective (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def genObjective (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (R : EuclideanSpace ℝ (Fin n) → EReal)
     (θ : EuclideanSpace ℝ (Fin n)) : EReal :=
   (logisticFitTerm m n A y θ : EReal) + R θ
@@ -124,7 +124,7 @@ lemma genObjective_eq_top_iff (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
 
 /-- Extended-real saddle-point Lagrangian for a general penalty $R : \mathbb{R}^n \to
 \overline{\mathbb{R}}$. -/
-noncomputable def genLagrangian (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def genLagrangian (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (R : EuclideanSpace ℝ (Fin n) → EReal)
     (θ : EuclideanSpace ℝ (Fin n)) (s : EuclideanSpace ℝ (Fin m)) : EReal :=
   ((-(m : ℝ)⁻¹ * psiFunReal m s -
@@ -140,7 +140,7 @@ lemma genLagrangian_def (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
           (A.toEuclideanLin θ) : ℝ) : EReal) + R θ := rfl
 
 /-- Real representative of `genLagrangian` on $\mathrm{dom}\,R \times [0, 1]^m$. -/
-noncomputable def genLagrangianReal (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def genLagrangianReal (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (R : EuclideanSpace ℝ (Fin n) → EReal)
     (θ : EuclideanSpace ℝ (Fin n)) (s : EuclideanSpace ℝ (Fin m)) : ℝ :=
   -(m : ℝ)⁻¹ * psiFunReal m s -
@@ -172,7 +172,7 @@ lemma genLagrangian_eq_top_of_eq_top {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ
 $\mathbb{R}^n \times [0, 1]^m$ when $R(\theta^*) \in \mathbb{R}$, $s^* \in [0, 1]^m$, and
 $L(\theta^*, s) \le L(\theta^*, s^*) \le L(\theta, s^*)$ for all $s \in [0, 1]^m$ and
 $\theta \in \mathbb{R}^n$. -/
-def IsGenSaddlePoint (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] def IsGenSaddlePoint (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (R : EuclideanSpace ℝ (Fin n) → EReal)
     (θStar : EuclideanSpace ℝ (Fin n)) (sStar : EuclideanSpace ℝ (Fin m)) : Prop :=
   (R θStar ≠ ⊥ ∧ R θStar ≠ ⊤) ∧
@@ -601,7 +601,7 @@ theorem eq_dual_of_isGenSaddlePoint {m n : ℕ} (hm : 0 < m)
 /-- Primal proximal minimization objective for general extended-real penalty $R$:
 $\theta \mapsto m R(\theta) + \langle s_{\mathrm{next}} - y, A\theta\rangle +
 \frac{1}{2\tau}\|\theta - \theta_{\mathrm{prev}}\|_2^2$. -/
-noncomputable def genConvexPrimalProxObj (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def genConvexPrimalProxObj (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (R : EuclideanSpace ℝ (Fin n) → EReal) (τ : ℝ)
     (θPrev : EuclideanSpace ℝ (Fin n)) (sNext : EuclideanSpace ℝ (Fin m))
     (θ : EuclideanSpace ℝ (Fin n)) : EReal :=
@@ -620,7 +620,7 @@ lemma genConvexPrimalProxObj_def (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
 
 /-- Primal proximal update for general penalty $R$:
 $\theta^{(k+1)} = \mathrm{prox}_{\tau (m R)}(\theta^{(k)} - \tau A^T(s^{(k+1)} - y))$. -/
-noncomputable def genConvexPrimalNext (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def genConvexPrimalNext (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (R : EuclideanSpace ℝ (Fin n) → EReal) (τ : ℝ)
     (θPrev : EuclideanSpace ℝ (Fin n)) (sNext : EuclideanSpace ℝ (Fin m)) :
     EuclideanSpace ℝ (Fin n) :=
@@ -863,7 +863,7 @@ theorem genConvexPrimalStep_variational_real {m n : ℕ} (hm : 0 < m)
 
 /-- One step of the adaptive general convex nonlinear PDHG algorithm (`2_methodology.tex`,
 line 138) replacing soft thresholding with `genConvexPrimalNext`. -/
-noncomputable def genConvexStep (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def genConvexStep (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (R : EuclideanSpace ℝ (Fin n) → EReal)
     (ρ σ τ : ℝ) (st : PDHGState m n) : PDHGState m n :=
   let θBar := st.θCurr + ρ • (st.θCurr - st.θPrev)
@@ -894,7 +894,7 @@ lemma genConvexStep_θCurr (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
 
 /-- Adaptive nonlinear PDHG sequence for a general extended-real penalty $R$ (`2_methodology.tex`,
 line 138) using `lassoStepParams`. -/
-noncomputable def genConvexSeq (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def genConvexSeq (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (R : EuclideanSpace ℝ (Fin n) → EReal)
     (ρ0 σ0 τ0 : ℝ) (θ0 : EuclideanSpace ℝ (Fin n)) (s0 : EuclideanSpace ℝ (Fin m)) :
     ℕ → PDHGState m n

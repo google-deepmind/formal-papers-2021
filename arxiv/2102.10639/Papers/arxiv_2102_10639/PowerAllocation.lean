@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sina Rezaei Aghdam, Ehsan Amid, Marija
    Furdek, Alexandre Graell i Amat, "Privacy-Preserving Wireless Federated Learning Exploiting
-   Inherent Hardware Impairments", arXiv:2102.10639 (v1), https://arxiv.org/abs/2102.10639.
+   Inherent Hardware Impairments", arXiv:2102.10639 (v2), https://arxiv.org/abs/2102.10639.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Topology.Order.IntermediateValue
 
 This module formalizes the constrained power optimization of Section IV and the numerical parameter
 regimes of Section V in Sina Rezaei Aghdam, Ehsan Amid, Marija Furdek, and Alexandre Graell i Amat
-(`arXiv:2102.10639v1`), establishing strict monotonicity of the aligned privacy profile, the
+(`arXiv:2102.10639v2`), establishing strict monotonicity of the aligned privacy profile, the
 concrete privacy-constrained MSE-optimal amplitude $\breve{\lambda}^{(t)}$, both peak-power-limited
 and privacy-limited characterizations, and concrete $K = 50, T = 10$ `FadingUplinkChannel`
 witnesses for Section V's $\kappa = 0.01$ and $\kappa = 0.1$ regimes (converting
@@ -57,7 +57,7 @@ linear milliwatt scale).
 
 ## Source correspondence
 
-From `CAMAD_v1.tex` (`arXiv:2102.10639v1`, Sections III, IV, and V,
+From `CAMAD_v1.tex` (`arXiv:2102.10639v2`, Sections III, IV, and V,
 compiled Eqs. (22), (27), and (32)–(33)):
 
 - Eq. (22) (`\label{eq:s}`, line 393): `privacyTailBounded_implies_s_pos`,

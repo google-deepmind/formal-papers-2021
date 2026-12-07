@@ -18,7 +18,7 @@ public import TauCeti.Analysis.Convex.Conjugate
 
 Formalizes the two-dimensional MaxPool operator, Frobenius grid contraction, and repaired Fenchel
 convex and concave conjugate formulas for composite MaxPool–ReLU functionals from Appendix D of
-`arXiv:2112.09279v1` under standard Lean axioms:
+`arXiv:2112.09279v2` under standard Lean axioms:
 
 1. **Two-dimensional MaxPool and Frobenius contraction**:
    `maxPool2d` over nonempty pooling windows `I : γ → δ → Finset (α × β)`, commutativity with
@@ -52,7 +52,7 @@ convex and concave conjugate formulas for composite MaxPool–ReLU functionals f
 
 ## Source correspondence
 
-Corresponds to `robustness.tex` (`arXiv:2112.09279v1`), Appendix D
+Corresponds to `robustness.tex` (`arXiv:2112.09279v2`), Appendix D
 (`sec:appendixD`, lines 1135–1146, Lemma 5 `\label{conjugate-computation-cnn}`).
 
 ## Formalization Notes

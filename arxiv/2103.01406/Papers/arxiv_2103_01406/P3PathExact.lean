@@ -36,7 +36,7 @@ axioms.
 
 ## Formalization notes
 
-- **`\label{thm-P3Pn}` (`n = 8, 9, 10` index shift)**: In `arXiv:2103.01406v1`, Theorem
+- **`\label{thm-P3Pn}` (`n = 8, 9, 10` index shift)**: In `arXiv:2103.01406v2`, Theorem
   `\label{thm-P3Pn}` (lines 438–440) states $\gamma_s(P_3 \mathbin{\square} P_n) = n + 1$ for
   $n \le 8$ or $n = 10$, and $n + 2$ for $n = 9$ or $n \ge 11$ (a 1-off index shift). In fact:
   - $\gamma_s(P_3 \mathbin{\square} P_8) = 10 = 8 + 2$

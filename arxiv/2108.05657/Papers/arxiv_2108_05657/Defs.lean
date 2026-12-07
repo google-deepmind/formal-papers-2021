@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhi Gu, Zhengchun Zhou, Avik Ranjan
    Adhikary, Yanghe Feng, Pingzhi Fan, "New Constructions of Golay Complementary Pair/Array with
-   Large Zero Correlation Zone", arXiv:2108.05657 (v1), https://arxiv.org/abs/2108.05657.
+   Large Zero Correlation Zone", arXiv:2108.05657 (v2), https://arxiv.org/abs/2108.05657.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import PaperLib.InformationTheory.Coding.GolayComplementary.ArrayPair
 # Core Constructions and Sign Definitions for Golay Complementary Pairs and Arrays with ZCZ
 
 This module defines the binary sign predicate `x ∈ {+1, -1}` and the three systematic Golay
-complementary constructions of Gu, Zhou, Adhikary, Feng, and Fan (`arXiv:2108.05657v1`):
+complementary constructions of Gu, Zhou, Adhikary, Feng, and Fan (`arXiv:2108.05657v2`):
 
 * `Papers.arxiv_2108_05657.IsBinarySign`: predicate `x = 1 ∨ x = -1` on `ℂ`, together with
   unit-modulus, involution, and orthogonality identities (`x₁ * x₂ + x₃ * x₄ = 0`).
@@ -41,7 +41,7 @@ complementary constructions of Gu, Zhou, Adhikary, Feng, and Fan (`arXiv:2108.05
 
 ## Source correspondence
 
-* `GCAP_Gu_Zhi_Avik_zhou.tex` (`arXiv:2108.05657v1`):
+* `GCAP_Gu_Zhi_Avik_zhou.tex` (`arXiv:2108.05657v2`):
   - Section 3, ``: `seqZCZLeft`, `seqZCZRight`.
   - Section 4, ``: `arrayHorizZCZLeft`, `arrayHorizZCZRight`.
   - Section 4, ``: `arrayBlockZCZLeft`, `arrayBlockZCZRight`.

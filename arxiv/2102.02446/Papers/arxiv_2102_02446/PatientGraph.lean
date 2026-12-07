@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Der-Chen Chang, Ophir Frieder, Chi-Feng
    Hung, Hao-Ren Yao, "The Analysis from Nonlinear Distance Metric to Kernel-based Drug
-   Prescription Prediction System", arXiv:2102.02446 (v1), https://arxiv.org/abs/2102.02446.
+   Prescription Prediction System", arXiv:2102.02446 (v2), https://arxiv.org/abs/2102.02446.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,9 +16,13 @@ public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Combinatorics.Digraph.Basic
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import PaperLib.Analysis.ReproducingKernel.NevanlinnaPick
+public import PaperLib.Analysis.ReproducingKernel.ProductKernel
 public import TauCeti.Combinatorics.Digraph.DirectedCycle
 
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Integral.ExpDecay
 
@@ -36,8 +40,10 @@ directed walks, and demographic root augmentation.
   `realFeatureGramMatrix`, `posSemidef_realFeatureGramMatrix`,
   `posSemidef_scalarKernelMatrix_of_realEuclidean`, `cosineSimilarityKernel`,
   `cosineSimilarityGramMatrix`, `posSemidef_cosineSimilarityGramMatrix`,
+  `isPsdKernel_temporalDistance`, `posSemidef_scalarKernelMatrix_temporalDistance`,
   `posSemidef_scalarKernelMatrix_temporalDistance_real`, `temporalDistanceGramMatrix`,
-  `posSemidef_temporalDistanceGramMatrix`.
+  `temporalDistanceMetricGramMatrix`, `posSemidef_temporalDistanceGramMatrix`,
+  `posSemidef_temporalDistanceMetricGramMatrix`.
 - **Patient graphs**: `PatientGraph`, `PatientGraph.edgeWeight`, `PatientGraph.ofEventTimes`,
   `PatientGraph.walkWeight`, `PatientGraph.walkWeight_eq_sub`,
   `PatientGraph.acyclic_iff_not_liesOnCycle`, `PatientGraph.not_liesOnCycle`,
@@ -45,7 +51,7 @@ directed walks, and demographic root augmentation.
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2102.02446v1`): Section 1
+From `main.tex` (`arXiv:2102.02446v2`): Section 1
 (`temporalDistanceKernel`, `realFeatureGramMatrix`, `cosineSimilarityKernel`) and Section 2.2
 (`PatientGraph`, `PatientGraph.ofEventTimes`, `PatientGraph.edgeWeight`,
 `PatientGraph.walkWeight`, `PatientGraph.augmentDemographic`).
@@ -303,6 +309,424 @@ theorem posSemidef_temporalDistanceGramMatrix {N : ℕ}
   refine ⟨by ext i j; simp [temporalDistanceGramMatrix, temporalDistanceKernel_symm], fun x ↦ ?_⟩
   have hx := (Complex.nonneg_iff.mp (hComplex.dotProduct_mulVec_nonneg fun i ↦ (x i : ℂ))).1
   convert hx using 1; simp [dotProduct, Matrix.mulVec, temporalDistanceGramMatrix, mul_comm]
+
+private lemma integrableOn_exp_neg_sq_sub_div_sq (a : ℝ) :
+    MeasureTheory.IntegrableOn (fun u : ℝ ↦ Real.exp (-(u - a / u) ^ 2)) (Set.Ioi 0) := by
+  have hmeas : MeasureTheory.AEStronglyMeasurable
+      (fun u : ℝ ↦ Real.exp (-(u - a / u) ^ 2)) (MeasureTheory.volume.restrict (Set.Ioi 0)) :=
+    (Real.continuous_exp.measurable.comp
+      ((measurable_id.sub (measurable_const.div measurable_id)).pow_const
+        2).neg).aestronglyMeasurable
+  refine ((integrable_exp_neg_mul_sq zero_lt_one).const_mul (Real.exp (2 * a))).integrableOn.mono'
+    hmeas ?_
+  filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with u hu
+  have hu0 : (u : ℝ) ≠ 0 := ne_of_gt hu
+  rw [Real.norm_of_nonneg (Real.exp_pos _).le, ← Real.exp_add]
+  refine Real.exp_le_exp.mpr ?_
+  have hsq : -(u - a / u) ^ 2 = -u ^ 2 - (a / u) ^ 2 + 2 * a := by
+    field_simp [hu0]; ring
+  rw [hsq]
+  have hnn : 0 ≤ (a / u) ^ 2 := sq_nonneg _
+  linarith
+
+private lemma integrableOn_div_sq_mul_exp_neg_sq_sub_div_sq {a : ℝ} (ha : 0 < a) :
+    MeasureTheory.IntegrableOn (fun u : ℝ ↦ (a / u ^ 2) * Real.exp (-(u - a / u) ^ 2))
+      (Set.Ioi 0) := by
+  have hIoc : MeasureTheory.IntegrableOn
+      (fun u : ℝ ↦ (a / u ^ 2) * Real.exp (-(u - a / u) ^ 2)) (Set.Ioc 0 1) := by
+    have hmeas : MeasureTheory.AEStronglyMeasurable
+        (fun u : ℝ ↦ (a / u ^ 2) * Real.exp (-(u - a / u) ^ 2))
+        (MeasureTheory.volume.restrict (Set.Ioc 0 1)) :=
+      ((measurable_const.div (measurable_id.pow_const 2)).mul
+        (Real.continuous_exp.measurable.comp
+          ((measurable_id.sub (measurable_const.div measurable_id)).pow_const
+            2).neg)).aestronglyMeasurable
+    refine (MeasureTheory.integrableOn_const (C := Real.exp (2 * a) / a)
+      (hs := measure_Ioc_lt_top.ne)).mono' hmeas ?_
+    filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioc] with u hu
+    have hu_pos : 0 < u := hu.1
+    rw [Real.norm_of_nonneg (mul_nonneg (div_nonneg ha.le (sq_nonneg _)) (Real.exp_pos _).le)]
+    have h1 : Real.exp (-(u - a / u) ^ 2) ≤ Real.exp (2 * a) * Real.exp (-(a / u) ^ 2) := by
+      rw [← Real.exp_add]
+      refine Real.exp_le_exp.mpr ?_
+      have hsq : -(u - a / u) ^ 2 = -u ^ 2 - (a / u) ^ 2 + 2 * a := by
+        field_simp [hu_pos.ne']; ring
+      rw [hsq]
+      linarith [sq_nonneg u]
+    have h2 : (a / u) ^ 2 * Real.exp (-(a / u) ^ 2) ≤ 1 := by
+      have hle := Real.add_one_le_exp ((a / u) ^ 2)
+      have hpos : 0 < Real.exp ((a / u) ^ 2) := Real.exp_pos _
+      rw [Real.exp_neg, mul_inv_le_iff₀ hpos, one_mul]
+      linarith [sq_nonneg (a / u)]
+    calc (a / u ^ 2) * Real.exp (-(u - a / u) ^ 2)
+        ≤ (a / u ^ 2) * (Real.exp (2 * a) * Real.exp (-(a / u) ^ 2)) :=
+          mul_le_mul_of_nonneg_left h1 (div_nonneg ha.le (sq_nonneg _))
+      _ = (Real.exp (2 * a) / a) * ((a / u) ^ 2 * Real.exp (-(a / u) ^ 2)) := by
+          field_simp [ha.ne', hu_pos.ne']
+      _ ≤ (Real.exp (2 * a) / a) * 1 :=
+          mul_le_mul_of_nonneg_left h2 (div_nonneg (Real.exp_pos _).le ha.le)
+      _ = Real.exp (2 * a) / a := mul_one _
+  have hIoi : MeasureTheory.IntegrableOn
+      (fun u : ℝ ↦ (a / u ^ 2) * Real.exp (-(u - a / u) ^ 2)) (Set.Ioi 1) := by
+    have hmeas : MeasureTheory.AEStronglyMeasurable
+        (fun u : ℝ ↦ (a / u ^ 2) * Real.exp (-(u - a / u) ^ 2))
+        (MeasureTheory.volume.restrict (Set.Ioi 1)) :=
+      ((measurable_const.div (measurable_id.pow_const 2)).mul
+        (Real.continuous_exp.measurable.comp
+          ((measurable_id.sub (measurable_const.div measurable_id)).pow_const
+            2).neg)).aestronglyMeasurable
+    refine ((integrableOn_Ioi_rpow_of_lt (by norm_num : (-2 : ℝ) < -1)
+      zero_lt_one).const_mul a).mono' hmeas ?_
+    filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with u hu
+    have hu_pos : 0 < u := lt_trans zero_lt_one hu
+    rw [Real.norm_of_nonneg (mul_nonneg (div_nonneg ha.le (sq_nonneg _)) (Real.exp_pos _).le),
+      show a * u ^ (-2 : ℝ) = (a / u ^ 2) * 1 by
+        rw [Real.rpow_neg hu_pos.le, Real.rpow_two]; field_simp [hu_pos.ne']]
+    exact mul_le_mul_of_nonneg_left (Real.exp_le_one_iff.mpr (neg_nonpos.mpr (sq_nonneg _)))
+      (div_nonneg ha.le (sq_nonneg _))
+  simpa only [Set.Ioc_union_Ioi_eq_Ioi zero_le_one] using hIoc.union hIoi
+
+private lemma integral_exp_neg_sq_sub_div_sq {a : ℝ} (ha : 0 < a) :
+    ∫ u : ℝ in Set.Ioi 0, Real.exp (-(u - a / u) ^ 2) = Real.sqrt Real.pi / 2 := by
+  have hinv_img : (fun u : ℝ ↦ a / u) '' Set.Ioi 0 = Set.Ioi 0 := by
+    ext y; constructor
+    · rintro ⟨u, hu, rfl⟩; exact div_pos ha hu
+    · intro hy; exact ⟨a / y, div_pos ha hy, by field_simp [hy.ne']⟩
+  have hinv_inj : Set.InjOn (fun u : ℝ ↦ a / u) (Set.Ioi 0) := fun u₁ hu₁ u₂ hu₂ h ↦ by
+    have := div_eq_div_iff hu₁.ne' hu₂.ne' |>.mp h
+    nlinarith
+  have hinv_deriv : ∀ u ∈ Set.Ioi (0 : ℝ),
+      HasDerivWithinAt (fun x : ℝ ↦ a / x) (-a / u ^ 2) (Set.Ioi 0) u := fun u hu ↦ by
+    have hd : HasDerivAt (fun x : ℝ ↦ a / x) (a * -(u ^ 2)⁻¹) u := by
+      simpa [div_eq_mul_inv] using (hasDerivAt_inv hu.ne').const_mul a
+    convert hd.hasDerivWithinAt (s := Set.Ioi 0) using 1
+    ring
+  have h1 : ∫ u : ℝ in Set.Ioi 0, Real.exp (-(u - a / u) ^ 2) =
+      ∫ u : ℝ in Set.Ioi 0, (a / u ^ 2) * Real.exp (-(u - a / u) ^ 2) := by
+    have hch := MeasureTheory.integral_image_eq_integral_abs_deriv_smul
+      measurableSet_Ioi hinv_deriv hinv_inj
+      (fun u : ℝ ↦ Real.exp (-(u - a / u) ^ 2))
+    rw [hinv_img] at hch
+    rw [hch]
+    refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioi fun u hu ↦ ?_
+    have hu_pos : 0 < u := hu
+    have habs : |-a / u ^ 2| = a / u ^ 2 := by
+      rw [abs_of_neg (div_neg_of_neg_of_pos (neg_lt_zero.mpr ha) (sq_pos_of_pos hu_pos)),
+        neg_div, neg_neg]
+    have harg : (a / u - a / (a / u)) ^ 2 = (u - a / u) ^ 2 := by
+      rw [div_div_cancel₀ ha.ne']; ring
+    simp [smul_eq_mul, habs, harg]
+  have hsub_img : (fun u : ℝ ↦ u - a / u) '' Set.Ioi 0 = Set.univ := by
+    ext v; refine ⟨fun _ ↦ Set.mem_univ _, fun _ ↦ ?_⟩
+    have hdisc : v ^ 2 < v ^ 2 + 4 * a := by linarith
+    have hsqrt_pos : 0 < v + Real.sqrt (v ^ 2 + 4 * a) := by
+      have habs_lt : |v| < Real.sqrt (v ^ 2 + 4 * a) :=
+        Real.lt_sqrt_of_sq_lt (by simpa [sq_abs] using hdisc)
+      linarith [neg_le_abs v, le_abs_self v]
+    refine ⟨(v + Real.sqrt (v ^ 2 + 4 * a)) / 2, half_pos hsqrt_pos, ?_⟩
+    have hu0 : (v + Real.sqrt (v ^ 2 + 4 * a)) / 2 ≠ 0 := (half_pos hsqrt_pos).ne'
+    have hsq : (Real.sqrt (v ^ 2 + 4 * a)) ^ 2 = v ^ 2 + 4 * a :=
+      Real.sq_sqrt (by positivity)
+    field_simp [hu0]
+    nlinarith [hsq]
+  have hsub_inj : Set.InjOn (fun u : ℝ ↦ u - a / u) (Set.Ioi 0) := fun u₁ hu₁ u₂ hu₂ h ↦ by
+    have hu₁_pos : 0 < u₁ := hu₁
+    have hu₂_pos : 0 < u₂ := hu₂
+    have hmul : (u₁ - u₂) * (u₁ * u₂ + a) = 0 := by
+      have : u₁ - a / u₁ = u₂ - a / u₂ := h
+      have heq : (u₁ - a / u₁) * (u₁ * u₂) = (u₂ - a / u₂) * (u₁ * u₂) := by rw [this]
+      field_simp [hu₁_pos.ne', hu₂_pos.ne'] at heq
+      linarith
+    have hpos : 0 < u₁ * u₂ + a := by positivity
+    rcases mul_eq_zero.mp hmul with h0 | h0
+    · linarith
+    · linarith
+  have hsub_deriv : ∀ u ∈ Set.Ioi (0 : ℝ),
+      HasDerivWithinAt (fun x : ℝ ↦ x - a / x) (1 + a / u ^ 2) (Set.Ioi 0) u := fun u hu ↦ by
+    have hinv : HasDerivAt (fun x : ℝ ↦ a / x) (a * -(u ^ 2)⁻¹) u := by
+      simpa [div_eq_mul_inv] using (hasDerivAt_inv hu.ne').const_mul a
+    convert ((hasDerivAt_id u).sub hinv).hasDerivWithinAt (s := Set.Ioi 0) using 1
+    · ext x; simp [div_eq_mul_inv]
+    · ring
+  have h2 : Real.sqrt Real.pi =
+      ∫ u : ℝ in Set.Ioi 0, (1 + a / u ^ 2) * Real.exp (-(u - a / u) ^ 2) := by
+    have hch := MeasureTheory.integral_image_eq_integral_abs_deriv_smul
+      measurableSet_Ioi hsub_deriv hsub_inj
+      (fun v : ℝ ↦ Real.exp (-v ^ 2))
+    rw [hsub_img, MeasureTheory.setIntegral_univ] at hch
+    have hgauss : ∫ v : ℝ, Real.exp (-v ^ 2) = Real.sqrt Real.pi := by
+      simpa using integral_gaussian (1 : ℝ)
+    rw [hgauss] at hch
+    rw [hch]
+    refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioi fun u hu ↦ ?_
+    have habs : |1 + a / u ^ 2| = 1 + a / u ^ 2 :=
+      abs_of_pos (by positivity [show (0 : ℝ) < u from hu])
+    simp [smul_eq_mul, habs]
+  have hadd : ∫ u : ℝ in Set.Ioi 0, (1 + a / u ^ 2) * Real.exp (-(u - a / u) ^ 2) =
+      (∫ u : ℝ in Set.Ioi 0, Real.exp (-(u - a / u) ^ 2)) +
+        ∫ u : ℝ in Set.Ioi 0, (a / u ^ 2) * Real.exp (-(u - a / u) ^ 2) := by
+    rw [← MeasureTheory.integral_add (integrableOn_exp_neg_sq_sub_div_sq a)
+      (integrableOn_div_sq_mul_exp_neg_sq_sub_div_sq ha)]
+    refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioi fun u _ ↦ ?_
+    ring
+  rw [hadd, ← h1] at h2
+  linarith
+
+private lemma exp_neg_eq_integral_rpow_gaussian {c : ℝ} (hc : 0 ≤ c) :
+    Real.exp (-c) = (Real.sqrt Real.pi)⁻¹ *
+      ∫ t : ℝ in Set.Ioi 0,
+        t ^ (-(1 / 2 : ℝ)) * Real.exp (-t) * Real.exp (-c ^ 2 / (4 * t)) := by
+  have hpi : Real.sqrt Real.pi ≠ 0 := (Real.sqrt_pos.mpr Real.pi_pos).ne'
+  rcases eq_or_lt_of_le hc with rfl | hc_pos
+  · have hgam := Real.Gamma_one_half_eq
+    rw [Real.Gamma_eq_integral (by norm_num : (0 : ℝ) < 1 / 2)] at hgam
+    have heq : ∫ t : ℝ in Set.Ioi 0,
+          t ^ (-(1 / 2 : ℝ)) * Real.exp (-t) * Real.exp (-0 ^ 2 / (4 * t)) =
+        Real.sqrt Real.pi := by
+      rw [← hgam]
+      refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioi fun t _ ↦ ?_
+      simp [mul_comm]
+      congr 2
+      norm_num
+    rw [heq, neg_zero, Real.exp_zero, inv_mul_cancel₀ hpi]
+  · have hsq_img : (fun u : ℝ ↦ u ^ 2) '' Set.Ioi 0 = Set.Ioi 0 := by
+      ext t; constructor
+      · rintro ⟨u, hu, rfl⟩; exact sq_pos_of_pos hu
+      · intro ht; exact ⟨Real.sqrt t, Real.sqrt_pos.mpr ht, Real.sq_sqrt (le_of_lt ht)⟩
+    have hsq_inj : Set.InjOn (fun u : ℝ ↦ u ^ 2) (Set.Ioi 0) := fun u₁ hu₁ u₂ hu₂ h ↦ by
+      have : (u₁ - u₂) * (u₁ + u₂) = 0 := by linarith
+      rcases mul_eq_zero.mp this with h0 | h0
+      · linarith
+      · exfalso; have : 0 < u₁ := hu₁; have : 0 < u₂ := hu₂; linarith
+    have hsq_deriv : ∀ u ∈ Set.Ioi (0 : ℝ),
+        HasDerivWithinAt (fun x : ℝ ↦ x ^ 2) (2 * u) (Set.Ioi 0) u := fun u _ ↦ by
+      simpa using (hasDerivAt_pow 2 u).hasDerivWithinAt
+    have hch := MeasureTheory.integral_image_eq_integral_abs_deriv_smul
+      measurableSet_Ioi hsq_deriv hsq_inj
+      (fun t : ℝ ↦ t ^ (-(1 / 2 : ℝ)) * Real.exp (-t) * Real.exp (-c ^ 2 / (4 * t)))
+    rw [hsq_img] at hch
+    have ha : 0 < c / 2 := half_pos hc_pos
+    have hcongr : ∫ u : ℝ in Set.Ioi 0,
+          |2 * u| • ((u ^ 2) ^ (-(1 / 2 : ℝ)) * Real.exp (-u ^ 2) *
+            Real.exp (-c ^ 2 / (4 * u ^ 2))) =
+        ∫ u : ℝ in Set.Ioi 0, (2 * Real.exp (-c)) * Real.exp (-(u - (c / 2) / u) ^ 2) := by
+      refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioi fun u hu ↦ ?_
+      have hu_pos : 0 < u := hu
+      rw [smul_eq_mul, abs_of_pos (mul_pos zero_lt_two hu_pos),
+        show (u ^ 2) ^ (-(1 / 2 : ℝ)) = u⁻¹ by
+          rw [← Real.rpow_natCast, ← Real.rpow_mul hu_pos.le]; norm_num; exact Real.rpow_neg_one u]
+      have hexp : Real.exp (-c) * Real.exp (-(u - (c / 2) / u) ^ 2) =
+          Real.exp (-u ^ 2) * Real.exp (-c ^ 2 / (4 * u ^ 2)) := by
+        rw [← Real.exp_add, ← Real.exp_add]
+        congr 1
+        field_simp [hu_pos.ne']
+        ring
+      calc 2 * u * (u⁻¹ * Real.exp (-u ^ 2) * Real.exp (-c ^ 2 / (4 * u ^ 2)))
+          = 2 * (Real.exp (-u ^ 2) * Real.exp (-c ^ 2 / (4 * u ^ 2))) := by
+            rw [mul_assoc, mul_assoc]; field_simp [hu_pos.ne']
+        _ = 2 * Real.exp (-c) * Real.exp (-(u - (c / 2) / u) ^ 2) := by rw [← hexp]; ring
+    rw [hch, hcongr, MeasureTheory.integral_const_mul, integral_exp_neg_sq_sub_div_sq ha]
+    field_simp [hpi]
+
+private lemma integrableOn_rpow_neg_half_exp_neg :
+    MeasureTheory.IntegrableOn (fun t : ℝ ↦ t ^ (-(1 / 2 : ℝ)) * Real.exp (-t)) (Set.Ioi 0) := by
+  have hbase : MeasureTheory.IntegrableOn
+      (fun t : ℝ ↦ Real.exp (-t) * t ^ ((1 / 2 : ℝ) - 1)) (Set.Ioi 0) :=
+    Real.GammaIntegral_convergent (s := (1 / 2 : ℝ)) (by norm_num)
+  refine hbase.congr_fun (fun t _ ↦ ?_) measurableSet_Ioi
+  rw [show (1 / 2 : ℝ) - 1 = -(1 / 2 : ℝ) by norm_num, mul_comm]
+
+/-- For any real inner-product space `E` (including `EuclideanSpace ℝ (Fin d)`),
+`temporalDistanceKernel C alpha` is a positive-semidefinite kernel whenever `0 ≤ C` and
+`0 ≤ alpha`. -/
+theorem isPsdKernel_temporalDistance {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {C alpha : ℝ} (hC : 0 ≤ C) (halpha : 0 ≤ alpha) :
+    RKHS.IsPsdKernel (temporalDistanceKernel (E := E) C alpha) := by
+  rw [RKHS.isPsdKernel_iff]
+  refine ⟨temporalDistanceKernel_symm C alpha, fun N x ↦ ?_⟩
+  rw [Matrix.posSemidef_iff_dotProduct_mulVec]
+  refine ⟨by ext i j; simp [RKHS.gramMatrix_apply, temporalDistanceKernel_symm], fun v ↦ ?_⟩
+  rcases eq_or_lt_of_le halpha with rfl | halpha_pos
+  · have hval : star v ⬝ᵥ (RKHS.gramMatrix (temporalDistanceKernel C 0) x).mulVec v =
+        C * (∑ i : Fin N, v i) ^ 2 := by
+      simp only [dotProduct, Matrix.mulVec, Pi.star_apply, star_trivial, RKHS.gramMatrix_apply,
+        temporalDistanceKernel_def, neg_zero, zero_mul, Real.exp_zero, mul_one,
+        ← Finset.mul_sum, ← Finset.sum_mul, sq]
+      ring
+    rw [hval]
+    exact mul_nonneg hC (sq_nonneg _)
+  · have hint_term (i j : Fin N) :
+        MeasureTheory.IntegrableOn
+          (fun t : ℝ ↦ v i * (v j * (t ^ (-(1 / 2 : ℝ)) * Real.exp (-t) *
+            Real.exp (-(alpha * ‖x i - x j‖) ^ 2 / (4 * t))))) (Set.Ioi 0) := by
+      have hmeas : MeasureTheory.AEStronglyMeasurable
+          (fun t : ℝ ↦ t ^ (-(1 / 2 : ℝ)) * Real.exp (-t) *
+            Real.exp (-(alpha * ‖x i - x j‖) ^ 2 / (4 * t)))
+          (MeasureTheory.volume.restrict (Set.Ioi 0)) :=
+        ((measurable_id.pow_const _).mul (Real.continuous_exp.measurable.comp measurable_neg)).mul
+          (Real.continuous_exp.measurable.comp
+            (measurable_const.div (measurable_const.mul measurable_id))) |>.aestronglyMeasurable
+      have hint_base : MeasureTheory.IntegrableOn
+          (fun t : ℝ ↦ t ^ (-(1 / 2 : ℝ)) * Real.exp (-t) *
+            Real.exp (-(alpha * ‖x i - x j‖) ^ 2 / (4 * t))) (Set.Ioi 0) := by
+        refine integrableOn_rpow_neg_half_exp_neg.mono' hmeas ?_
+        filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with t ht
+        have ht_pos : 0 < t := ht
+        rw [Real.norm_of_nonneg (mul_nonneg (mul_nonneg (Real.rpow_nonneg ht_pos.le _)
+          (Real.exp_pos _).le) (Real.exp_pos _).le)]
+        exact mul_le_of_le_one_right
+          (mul_nonneg (Real.rpow_nonneg ht_pos.le _) (Real.exp_pos _).le)
+          (Real.exp_le_one_iff.mpr (div_nonpos_of_nonpos_of_nonneg
+            (neg_nonpos.mpr (sq_nonneg _)) (by positivity)))
+      exact (hint_base.const_mul (v j)).const_mul (v i)
+    have hquad : star v ⬝ᵥ (RKHS.gramMatrix (temporalDistanceKernel C alpha) x).mulVec v =
+        C * (Real.sqrt Real.pi)⁻¹ *
+          ∫ t : ℝ in Set.Ioi 0, t ^ (-(1 / 2 : ℝ)) * Real.exp (-t) *
+            (star v ⬝ᵥ
+              (RKHS.gramMatrix (RKHS.gaussianKernel (2 * Real.sqrt t / alpha)) x).mulVec v) := by
+      have hcongr :
+          ∫ t : ℝ in Set.Ioi 0, t ^ (-(1 / 2 : ℝ)) * Real.exp (-t) *
+              (star v ⬝ᵥ
+                (RKHS.gramMatrix (RKHS.gaussianKernel (2 * Real.sqrt t / alpha)) x).mulVec v) =
+            ∫ t : ℝ in Set.Ioi 0, ∑ i : Fin N, ∑ j : Fin N,
+              v i * (v j * (t ^ (-(1 / 2 : ℝ)) * Real.exp (-t) *
+                Real.exp (-(alpha * ‖x i - x j‖) ^ 2 / (4 * t)))) := by
+        refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioi fun t ht ↦ ?_
+        have ht_pos : 0 < t := ht
+        have hsq : Real.sqrt t ^ 2 = t := Real.sq_sqrt ht_pos.le
+        simp only [dotProduct, Matrix.mulVec, Pi.star_apply, star_trivial, RKHS.gramMatrix_apply,
+          RKHS.gaussianKernel_def, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
+        have hexp : -(1 / (2 * Real.sqrt t / alpha) ^ 2) * ‖x i - x j‖ ^ 2 =
+            -(alpha * ‖x i - x j‖) ^ 2 / (4 * t) := by
+          rw [div_pow, mul_pow, hsq]
+          field_simp [halpha_pos.ne', ht_pos.ne']
+          ring
+        rw [hexp]
+        ring
+      have hint_sum (i : Fin N) (s : Finset (Fin N)) : MeasureTheory.IntegrableOn
+          (fun t : ℝ ↦ ∑ j ∈ s, v i * (v j * (t ^ (-(1 / 2 : ℝ)) * Real.exp (-t) *
+            Real.exp (-(alpha * ‖x i - x j‖) ^ 2 / (4 * t))))) (Set.Ioi 0) := by
+        induction s using Finset.induction_on with
+        | empty => simp
+        | insert a s ha ih =>
+          convert (hint_term i a).add ih using 1
+          ext t
+          exact Finset.sum_insert ha
+      rw [hcongr, MeasureTheory.integral_finsetSum Finset.univ fun i _ ↦ hint_sum i Finset.univ,
+        Finset.sum_congr rfl fun i _ ↦
+          MeasureTheory.integral_finsetSum Finset.univ fun j _ ↦ hint_term i j]
+      simp_rw [MeasureTheory.integral_const_mul]
+      simp only [dotProduct, Matrix.mulVec, Pi.star_apply, star_trivial, RKHS.gramMatrix_apply,
+        temporalDistanceKernel_def, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
+      rw [show -alpha * ‖x i - x j‖ = -(alpha * ‖x i - x j‖) by ring,
+        exp_neg_eq_integral_rpow_gaussian (mul_nonneg halpha_pos.le (norm_nonneg _))]
+      ring
+    rw [hquad]
+    refine mul_nonneg (mul_nonneg hC (inv_nonneg.mpr (Real.sqrt_nonneg _))) ?_
+    refine MeasureTheory.setIntegral_nonneg measurableSet_Ioi fun t ht ↦ ?_
+    have hq : 0 ≤ star v ⬝ᵥ
+        (RKHS.gramMatrix (RKHS.gaussianKernel (2 * Real.sqrt t / alpha)) x).mulVec v :=
+      ((RKHS.isPsdKernel_iff.mp (RKHS.isPsdKernel_gaussianKernel (E := E)
+        (2 * Real.sqrt t / alpha))).2 N x).dotProduct_mulVec_nonneg v
+    exact mul_nonneg (mul_nonneg (Real.rpow_nonneg ht.le _) (Real.exp_pos _).le) hq
+
+/-- Positive semidefiniteness of the complex scalar kernel matrix of `temporalDistanceKernel` on any
+real inner-product space `E` (including `EuclideanSpace ℝ (Fin d)`). -/
+theorem posSemidef_scalarKernelMatrix_temporalDistance {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] {C alpha : ℝ} (hC : 0 ≤ C) (halpha : 0 ≤ alpha) :
+    (RKHS.scalarKernelMatrix
+      (fun x₁ x₂ : E ↦ (temporalDistanceKernel C alpha x₁ x₂ : ℂ))).PosSemidef := by
+  rw [RKHS.posSemidef_scalarKernelMatrix_iff]
+  refine ⟨?_, fun f ↦ ?_⟩
+  · ext x₁ x₂
+    simp [Matrix.conjTranspose_apply, Complex.conj_ofReal, temporalDistanceKernel_symm]
+  · let e := (Fintype.equivFin f.support).symm
+    let N : ℕ := Fintype.card f.support
+    let z : Fin N → E := fun i ↦ (e i).1
+    let re_v : Fin N → ℝ := fun i ↦ (f (z i)).re
+    let im_v : Fin N → ℝ := fun i ↦ (f (z i)).im
+    have hpsd :=
+      (RKHS.isPsdKernel_iff.mp (isPsdKernel_temporalDistance (E := E) hC halpha)).2 N z
+    have hre_nn :
+        0 ≤ star re_v ⬝ᵥ (RKHS.gramMatrix (temporalDistanceKernel C alpha) z).mulVec re_v :=
+      hpsd.dotProduct_mulVec_nonneg re_v
+    have him_nn :
+        0 ≤ star im_v ⬝ᵥ (RKHS.gramMatrix (temporalDistanceKernel C alpha) z).mulVec im_v :=
+      hpsd.dotProduct_mulVec_nonneg im_v
+    have hsum_eq : (f.sum fun x₁ c₁ ↦ f.sum fun x₂ c₂ ↦
+          star c₁ * (Matrix.of (fun u v : E ↦ (temporalDistanceKernel C alpha u v : ℂ)) x₁ x₂) *
+            c₂) =
+        (((star re_v ⬝ᵥ (RKHS.gramMatrix (temporalDistanceKernel C alpha) z).mulVec re_v) +
+          (star im_v ⬝ᵥ
+            (RKHS.gramMatrix (temporalDistanceKernel C alpha) z).mulVec im_v) : ℝ) : ℂ) := by
+      simp only [Finsupp.sum, Matrix.of_apply]
+      have hre_expand :
+          star re_v ⬝ᵥ (RKHS.gramMatrix (temporalDistanceKernel C alpha) z).mulVec re_v =
+            ∑ i : Fin N, ∑ j : Fin N,
+              re_v i * temporalDistanceKernel C alpha (z i) (z j) * re_v j := by
+        simp [dotProduct, Matrix.mulVec, RKHS.gramMatrix_apply, Finset.mul_sum, mul_assoc]
+      have him_expand :
+          star im_v ⬝ᵥ (RKHS.gramMatrix (temporalDistanceKernel C alpha) z).mulVec im_v =
+            ∑ i : Fin N, ∑ j : Fin N,
+              im_v i * temporalDistanceKernel C alpha (z i) (z j) * im_v j := by
+        simp [dotProduct, Matrix.mulVec, RKHS.gramMatrix_apply, Finset.mul_sum, mul_assoc]
+      have hfin_sum : (∑ x₁ ∈ f.support, ∑ x₂ ∈ f.support,
+            star (f x₁) * (temporalDistanceKernel C alpha x₁ x₂ : ℂ) * f x₂) =
+          ∑ i : Fin N, ∑ j : Fin N,
+            star (f (z i)) * (temporalDistanceKernel C alpha (z i) (z j) : ℂ) * f (z j) := by
+        have hstep : ∀ g : E → ℂ, ∑ x ∈ f.support, g x = ∑ i : Fin N, g (z i) := fun g ↦ by
+          rw [← Finset.sum_coe_sort f.support (fun x ↦ g x)]
+          exact (Fintype.sum_equiv e (fun i ↦ g (e i).1)
+            (fun x : f.support ↦ g x.1) fun _ ↦ rfl).symm
+        rw [hstep]
+        refine Finset.sum_congr rfl fun i _ ↦ hstep _
+      rw [hfin_sum, hre_expand, him_expand]
+      have hcross : (∑ i : Fin N, ∑ j : Fin N,
+          (re_v i * im_v j - im_v i * re_v j) *
+            temporalDistanceKernel C alpha (z i) (z j)) = 0 := by
+        simp_rw [sub_mul, Finset.sum_sub_distrib]
+        have hswap : (∑ i : Fin N, ∑ j : Fin N,
+              im_v i * re_v j * temporalDistanceKernel C alpha (z i) (z j)) =
+            ∑ i : Fin N, ∑ j : Fin N,
+              re_v i * im_v j * temporalDistanceKernel C alpha (z i) (z j) := by
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
+          rw [temporalDistanceKernel_symm]; ring
+        rw [hswap, sub_self]
+      have hterm : ∀ i j : Fin N,
+          star (f (z i)) * (temporalDistanceKernel C alpha (z i) (z j) : ℂ) * f (z j) =
+            ((re_v i * temporalDistanceKernel C alpha (z i) (z j) * re_v j +
+              im_v i * temporalDistanceKernel C alpha (z i) (z j) * im_v j : ℝ) : ℂ) +
+              Complex.I * (((re_v i * im_v j - im_v i * re_v j) *
+                temporalDistanceKernel C alpha (z i) (z j) : ℝ) : ℂ) := fun i j ↦ by
+        apply Complex.ext
+        · simp [re_v, im_v, Complex.mul_re, Complex.mul_im]
+        · simp [re_v, im_v, Complex.mul_re, Complex.mul_im]; ring
+      simp_rw [hterm, Finset.sum_add_distrib, ← Finset.mul_sum, ← Complex.ofReal_sum, hcross,
+        Complex.ofReal_zero, mul_zero, add_zero]
+      push_cast
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun i _ ↦ ?_
+      rw [← Finset.sum_add_distrib]
+    rw [hsum_eq, Complex.zero_le_real]
+    exact add_nonneg hre_nn him_nn
+
+/-- Real `N × N` temporal distance Gram matrix for feature vectors `x : Fin N → E` in any
+seminormed additive commutative group `E` (including `EuclideanSpace ℝ (Fin d)`). -/
+@[expose] noncomputable def temporalDistanceMetricGramMatrix {N : ℕ} {E : Type*}
+    [SeminormedAddCommGroup E] (C alpha : ℝ) (x : Fin N → E) : Matrix (Fin N) (Fin N) ℝ :=
+  Matrix.of fun i j ↦ temporalDistanceKernel C alpha (x i) (x j)
+
+/-- The `N × N` temporal distance Gram matrix on any real inner-product space `E` (including
+`EuclideanSpace ℝ (Fin d)`) is positive semidefinite for `0 ≤ C`, `0 ≤ alpha`. -/
+theorem posSemidef_temporalDistanceMetricGramMatrix {N : ℕ} {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] {C alpha : ℝ} (hC : 0 ≤ C) (halpha : 0 ≤ alpha) (x : Fin N → E) :
+    (temporalDistanceMetricGramMatrix C alpha x).PosSemidef := by
+  convert (RKHS.isPsdKernel_iff.mp (isPsdKernel_temporalDistance (E := E) hC halpha)).2 N x
+  ext i j
+  simp [temporalDistanceMetricGramMatrix, RKHS.gramMatrix_apply]
 
 /-! ### Section 2: Patient Graph and temporal DAG properties -/
 

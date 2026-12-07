@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zaiwei Chen, Siva Theja Maguluri, Sanjay
    Shakkottai, Karthikeyan Shanmugam, "A Lyapunov Theory for Finite-Sample Guarantees of
-   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v1),
+   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v4),
    https://arxiv.org/abs/2102.01567. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -13,7 +13,7 @@ public import Papers.arxiv_2102_01567.MarkovianSA.Defs
 public import Papers.arxiv_2102_01567.RL.MDP
 /-! # On-Policy $\mathrm{TD}(\lambda)$: Algorithm and Truncated Operators
 On-policy $\mathrm{TD}(\lambda)$, eligibility traces, $\tau$-step truncation, $\ell_p$ contraction,
-and finite-sample error bounds (`arXiv:2102.01567v1`).
+and finite-sample error bounds (`arXiv:2102.01567v4`).
 ## Main declarations
 * `eligibilityTrace`, `tdTemporalDiff`, `tdLambdaIterate`, `tdLambdaFullOp`, `tdLambdaTruncOp`,
   `norm_tdLambdaTruncOp_sub_tdLambdaFullOp_le`, `tdLambdaTruncLevel`, `IsOnPolicyErgodic`,
@@ -21,7 +21,7 @@ and finite-sample error bounds (`arXiv:2102.01567v1`).
   `norm_expectedOp_tdLambdaTruncOp_sub_lp_le`, `tdLambda_lyapunov_decomp`,
   `norm_tdLambdaIterate_sub_le`, `integral_tdLambda_drift_term2_le`, `tdLambda_finite_sample_bound`.
 ## Source correspondence
-`arXiv.tex` (`arXiv:2102.01567v1`): `\label{algo:TDlambda}` (634), `\label{algo:TDlambda_update}`
+`arXiv.tex` (`arXiv:2102.01567v4`): `\label{algo:TDlambda}` (634), `\label{algo:TDlambda_update}`
 (660), `\label{algo:TDlambda_new}` (671), `\label{le:truncation}` (675), `\label{as:TDlambda}`
 (644), `\label{prop:TDlambda}` (681), `\label{eq:TDlambda:composition}` (1829),
 `\label{le:TDlambda1}` (1836), `\label{le:TDlambda}` (1917), `\label{thm:TDlambda}` (707).

@@ -44,15 +44,17 @@ standard axioms.
   `Papers.arxiv_2111_02141.gramSchmidtOrthogonalize`: sequential matrix Gram–Schmidt gain
   matrices and orthogonalized signals (repairing the subscript typo `v_{iℓ} → v_{ik}`).
 - `Papers.arxiv_2111_02141.OperatorLinearIndependent`,
+  `Papers.arxiv_2111_02141.exists_nonzero_clm_annihilating_of_rank_ge_two_general`,
+  `Papers.arxiv_2111_02141.not_operatorLinearIndependent_of_rank_ge_two`,
   `Papers.arxiv_2111_02141.exists_nonzero_clm_annihilating_of_rank_ge_two`,
-  `Papers.arxiv_2111_02141.not_exists_operatorLinearIndependent_of_rank_ge_two`: counterexample
-  showing the operator-linear-independence condition fails for all `p ≥ 1` on
-  `L²(empiricalMeasure 2, ℝ^1)`.
+  `Papers.arxiv_2111_02141.not_exists_operatorLinearIndependent_of_rank_ge_two`: general disproof
+  showing operator linear independence fails for every `p ≥ 1` whenever `dim L²(μ, ℝ^n) ≥ 2`,
+  together with an explicit witness on `L²(empiricalMeasure 2, ℝ^1)`.
 - `Papers.arxiv_2111_02141.mutuallyOrthogonalSignals_gramSchmidtOrthogonalize`,
   `Papers.arxiv_2111_02141.exists_operators_gramSchmidtOrthogonalize_at`,
   `Papers.arxiv_2111_02141.exists_operators_gramSchmidtOrthogonalize`: repaired orthogonalization
   results (unconditional mutual orthogonality and bounded linear operator realization under
-  standard `ℝ`-linear independence).
+  per-channel `ℝ`-linear independence).
 - `Papers.arxiv_2111_02141.satisfiesInterpolationCond_iff_decoupled`,
   `Papers.arxiv_2111_02141.satisfiesInterpolationCond_iff_pinv_param`,
   `Papers.arxiv_2111_02141.satisfiesInterpolationCond_of_pinv_param`,
@@ -68,12 +70,13 @@ standard axioms.
 ## Source correspondence
 
 - `interpolation_filter_signal_process_rev.tex`:
-  - Section 2.1 (`\label{prel}`, Definition 2 `\label{def2}`, Example 1, Lemma 1 `\label{ort3}`):
+  - Section 2.1 (Definition 2, Example 1, Lemma 1):
     `MutuallyOrthogonalSignals`, `crossMoment_example1Signals_eq_zero`, `gramSchmidtGainMat`,
-    `gramSchmidtOrthogonalize`, `not_exists_operatorLinearIndependent_of_rank_ge_two`,
+    `gramSchmidtOrthogonalize`, `not_operatorLinearIndependent_of_rank_ge_two`,
+    `not_exists_operatorLinearIndependent_of_rank_ge_two`,
     `mutuallyOrthogonalSignals_gramSchmidtOrthogonalize`,
     `exists_operators_gramSchmidtOrthogonalize_at`, `exists_operators_gramSchmidtOrthogonalize`.
-  - Section 2.2 (`\label{det}`, Theorem 1 `\label{th1}`, Remarks `\label{rem-ort}`):
+  - Section 2.2 (Theorem 1, Remark 4):
     `satisfiesInterpolationCond_iff_decoupled`,
     `satisfiesInterpolationCond_iff_pinv_param`, `satisfiesInterpolationCond_of_pinv_param`,
     `satisfiesInterpolationCond_of_pinv_zero`, `interpolationCond_eq_blockMul`,
@@ -81,15 +84,16 @@ standard axioms.
 
 ## Formalization Notes
 
-- Section 2.1, eq. `(\ref{kil})`: the cross-moment subscript `E_{v_{iℓ} w_{ℓk}}` has a typo in
+- Section 2.1, Eq. (10): the cross-moment subscript `E_{v_{iℓ} w_{ℓk}}` has a typo in
   its second index (`ℓ` instead of `k`); the valid matrix gain is `E_{v_{ik} w_{ℓk}}`, formalized
   in `gramSchmidtGainMat`.
-- Section 2.1, Lemma 1, eq. `(\ref{gujk})`: the operator-linear-independence
+- Section 2.1, Lemma 1, Eq. (11): the operator-linear-independence
   condition over bounded linear operators `G_{jk} : L²(Ω, ℝ^n) →L[ℝ] L²(Ω, ℝ^n)` is vacuous
-  whenever `dim L²(Ω, ℝ^n) ≥ 2` (`not_exists_operatorLinearIndependent_of_rank_ge_two`). Mutual
+  whenever `dim L²(Ω, ℝ^n) ≥ 2` (`not_operatorLinearIndependent_of_rank_ge_two` in general, and
+  `not_exists_operatorLinearIndependent_of_rank_ge_two` on `empiricalMeasure 2`). Mutual
   orthogonality of `gramSchmidtOrthogonalize` holds unconditionally
   (`mutuallyOrthogonalSignals_gramSchmidtOrthogonalize`), and bounded linear operator realization
-  holds under standard `ℝ`-linear independence (`exists_operators_gramSchmidtOrthogonalize`).
+  holds under per-channel `ℝ`-linear independence (`exists_operators_gramSchmidtOrthogonalize`).
 -/
 
 public section
@@ -513,6 +517,90 @@ theorem exists_nonzero_clm_annihilating_of_rank_ge_two {p : ℕ} (hp : 1 ≤ p)
       · intro hmem
         exact False.elim (hmem (Finset.mem_univ j₀))
 
+/-- General disproof witness for the source paper's operator-linear-independence hypothesis: for
+any measure space `μ`, any dimension `n` with `dim L²(μ, ℝ^n) ≥ 2`, any `p ≥ 1`, and any family
+`v : Fin p → L²(μ, ℝ^n)`, there exist continuous linear operators `G` with `G ⟨0, hp⟩ ≠ 0` and
+`∑ j, G j (v j) = 0`. -/
+theorem exists_nonzero_clm_annihilating_of_rank_ge_two_general
+    (hrank : 2 ≤ Module.rank ℝ (Lp (EuclideanSpace ℝ n) 2 μ))
+    {p : ℕ} (hp : 1 ≤ p) (v : Fin p → Lp (EuclideanSpace ℝ n) 2 μ) :
+    ∃ G : Fin p →
+      (Lp (EuclideanSpace ℝ n) 2 μ →L[ℝ] Lp (EuclideanSpace ℝ n) 2 μ),
+      G ⟨0, hp⟩ ≠ 0 ∧ ∑ j : Fin p, G j (v j) = 0 := by
+  classical
+  let H := Lp (EuclideanSpace ℝ n) 2 μ
+  have hrank_pos : 0 < Module.rank ℝ H := lt_of_lt_of_le (by norm_num) hrank
+  have : Nontrivial H := rank_pos_iff_nontrivial.mp hrank_pos
+  let j₀ : Fin p := ⟨0, hp⟩
+  by_cases hv₀ : v j₀ = 0
+  · obtain ⟨u₀, u₁, hu_ne⟩ := exists_pair_ne H
+    have hu_nz : u₀ - u₁ ≠ 0 := sub_ne_zero.mpr hu_ne
+    refine ⟨fun j ↦ if j = j₀ then ContinuousLinearMap.id ℝ H else 0, ?_, ?_⟩
+    · simp only [j₀, ↓reduceIte]
+      intro h
+      have h1 : (ContinuousLinearMap.id ℝ H) (u₀ - u₁) = (0 : H →L[ℝ] H) (u₀ - u₁) :=
+        DFunLike.congr_fun h (u₀ - u₁)
+      simp only [ContinuousLinearMap.id_apply, zero_apply] at h1
+      exact hu_nz h1
+    · rw [Finset.sum_eq_single j₀]
+      · simp [j₀, hv₀]
+      · intro j _ hj
+        simp [hj]
+      · intro hmem
+        exact False.elim (hmem (Finset.mem_univ j₀))
+  · have hnot_top : Submodule.span ℝ ({v j₀} : Set H) ≠ ⊤ := by
+      intro htop
+      have hle : Module.rank ℝ H ≤ 1 := by
+        calc
+          Module.rank ℝ H = Module.rank ℝ (⊤ : Submodule ℝ H) := (rank_top ℝ H).symm
+          _ = Module.rank ℝ (Submodule.span ℝ ({v j₀} : Set H)) := by rw [htop]
+          _ ≤ Cardinal.mk ({v j₀} : Set H) := rank_span_le _
+          _ = 1 := Cardinal.mk_singleton (v j₀)
+      exact absurd (hrank.trans hle) (by norm_num)
+    obtain ⟨u, hu_mem⟩ : ∃ u : H, u ∉ Submodule.span ℝ ({v j₀} : Set H) := by
+      by_contra h
+      push Not at h
+      exact hnot_top (eq_top_iff.mpr fun x _ ↦ h x)
+    let w : H := u - (⟪v j₀, u⟫_ℝ / ‖v j₀‖ ^ 2) • v j₀
+    have hw_ne : w ≠ 0 := by
+      intro hw0
+      have hu_eq : u = (⟪v j₀, u⟫_ℝ / ‖v j₀‖ ^ 2) • v j₀ := sub_eq_zero.mp hw0
+      rw [hu_eq] at hu_mem
+      exact hu_mem (Submodule.smul_mem _ _ (Submodule.subset_span rfl))
+    have hw_orth : ⟪w, v j₀⟫_ℝ = 0 := by
+      have hv_norm_sq : ‖v j₀‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hv₀)
+      dsimp only [w]
+      rw [inner_sub_left, inner_smul_left, conj_trivial, real_inner_self_eq_norm_sq,
+        div_mul_cancel₀ _ hv_norm_sq, real_inner_comm, sub_self]
+    let T : H →L[ℝ] H := (innerSL ℝ w).smulRight (v j₀)
+    refine ⟨fun j ↦ if j = j₀ then T else 0, ?_, ?_⟩
+    · simp only [j₀, ↓reduceIte]
+      intro hT
+      have hTw : T w = 0 := DFunLike.congr_fun hT w
+      simp only [T, ContinuousLinearMap.smulRight_apply, innerSL_apply_apply,
+        real_inner_self_eq_norm_sq, smul_eq_zero] at hTw
+      rcases hTw with hnorm | hv0
+      · exact hw_ne (norm_eq_zero.mp (sq_eq_zero_iff.mp hnorm))
+      · exact hv₀ hv0
+    · rw [Finset.sum_eq_single j₀]
+      · simp only [j₀, ↓reduceIte, T, ContinuousLinearMap.smulRight_apply, innerSL_apply_apply,
+          hw_orth, zero_smul]
+      · intro j _ hj
+        simp [hj]
+      · intro hmem
+        exact False.elim (hmem (Finset.mem_univ j₀))
+
+/-- General disproof of the source paper's operator-linear-independence hypothesis: for any
+measure space `μ` and dimension `n` with `dim L²(μ, ℝ^n) ≥ 2`, `OperatorLinearIndependent μ v`
+is false for every `p ≥ 1` and every tuple `v : Fin p → L²(μ, ℝ^n)`. -/
+theorem not_operatorLinearIndependent_of_rank_ge_two
+    (hrank : 2 ≤ Module.rank ℝ (Lp (EuclideanSpace ℝ n) 2 μ))
+    {p : ℕ} (hp : 1 ≤ p) (v : Fin p → Lp (EuclideanSpace ℝ n) 2 μ) :
+    ¬ OperatorLinearIndependent μ v := by
+  intro hind
+  obtain ⟨G, hG0, hsum⟩ := exists_nonzero_clm_annihilating_of_rank_ge_two_general μ hrank hp v
+  exact hG0 ((hind G).mp hsum ⟨0, hp⟩)
+
 /-- Disproof of the source paper's operator-linear-independence hypothesis: on the
 two-outcome probability space `L²(empiricalMeasure 2, ℝ^1)`, `OperatorLinearIndependent` is false
 for every `p ≥ 1` and every family of signals `v`. -/
@@ -545,37 +633,36 @@ theorem exists_operators_gramSchmidtOrthogonalize_at [DecidableEq n] {p : ℕ}
       ∀ i : Fin p, R i (v i k) = gramSchmidtOrthogonalize μ v M i k :=
   exists_continuousLinearMap_orthogonalizeVec μ hv M
 
-/-- Repaired Lemma 1 (joint bounded linear operator realization): when the full doubly-indexed
-family `ik : Fin p × Fin p ↦ v ik.1 ik.2` is linearly independent over `ℝ`, there exist
-continuous linear operators `R : Fin p → (L²(μ, ℝ^n) →L[ℝ] L²(μ, ℝ^n))` independent of `k`
-satisfying `R i (v i k) = gramSchmidtOrthogonalize μ v M i k` for all `i, k : Fin p`. -/
+/-- Repaired Lemma 1 (`k`-independent bounded linear operator realization): when each channel
+`k : Fin p ↦ v i k` is linearly independent over `ℝ`, there exist continuous linear operators
+`R : Fin p → (L²(μ, ℝ^n) →L[ℝ] L²(μ, ℝ^n))` independent of `k` satisfying
+`R i (v i k) = gramSchmidtOrthogonalize μ v M i k` for all `i, k : Fin p`. -/
 theorem exists_operators_gramSchmidtOrthogonalize [DecidableEq n] {p : ℕ}
     {v : Fin p → Fin p → Lp (EuclideanSpace ℝ n) 2 μ}
-    (hv : LinearIndependent ℝ (fun ik : Fin p × Fin p ↦ v ik.1 ik.2))
+    (hv : ∀ i : Fin p, LinearIndependent ℝ (fun k : Fin p ↦ v i k))
     (M : Fin p → Fin p → Matrix n n ℝ) :
     ∃ R : Fin p → (Lp (EuclideanSpace ℝ n) 2 μ →L[ℝ] Lp (EuclideanSpace ℝ n) 2 μ),
       ∀ i k : Fin p, R i (v i k) = gramSchmidtOrthogonalize μ v M i k := by
   classical
-  let V : Submodule ℝ (Lp (EuclideanSpace ℝ n) 2 μ) :=
-    Submodule.span ℝ (Set.range (fun ik : Fin p × Fin p ↦ v ik.1 ik.2))
-  have hfin : FiniteDimensional ℝ V := FiniteDimensional.span_of_finite ℝ (Set.finite_range _)
-  let b : Module.Basis (Fin p × Fin p) ℝ V := Module.Basis.span hv
-  let proj : Lp (EuclideanSpace ℝ n) 2 μ →L[ℝ] V :=
-    V.starProjection.codRestrict V (Submodule.starProjection_apply_mem V)
-  refine ⟨fun i ↦ (b.constr ℝ fun jk : Fin p × Fin p ↦
-    if jk.1 = i then gramSchmidtOrthogonalize μ v M i jk.2 else 0).toContinuousLinearMap.comp proj,
+  let V : Fin p → Submodule ℝ (Lp (EuclideanSpace ℝ n) 2 μ) := fun i ↦
+    Submodule.span ℝ (Set.range (fun k : Fin p ↦ v i k))
+  have hfin : ∀ i : Fin p, FiniteDimensional ℝ (V i) := fun i ↦
+    FiniteDimensional.span_of_finite ℝ (Set.finite_range _)
+  let b : ∀ i : Fin p, Module.Basis (Fin p) ℝ (V i) := fun i ↦ Module.Basis.span (hv i)
+  let proj : ∀ i : Fin p, Lp (EuclideanSpace ℝ n) 2 μ →L[ℝ] V i := fun i ↦
+    (V i).starProjection.codRestrict (V i) (Submodule.starProjection_apply_mem (V i))
+  refine ⟨fun i ↦ ((b i).constr ℝ fun k : Fin p ↦
+    gramSchmidtOrthogonalize μ v M i k).toContinuousLinearMap.comp (proj i),
     fun i k ↦ ?_⟩
-  have hvik : v i k ∈ V := Submodule.subset_span ⟨(i, k), rfl⟩
-  have hb : b (i, k) = ⟨v i k, hvik⟩ := Module.Basis.span_apply hv (i, k)
+  have hvik : v i k ∈ V i := Submodule.subset_span ⟨k, rfl⟩
+  have hb : b i k = ⟨v i k, hvik⟩ := Module.Basis.span_apply (hv i) k
   simp only [ContinuousLinearMap.comp_apply, LinearMap.coe_toContinuousLinearMap']
-  change (b.constr ℝ fun jk : Fin p × Fin p ↦
-    if jk.1 = i then gramSchmidtOrthogonalize μ v M i jk.2 else 0) (proj (v i k)) =
+  change ((b i).constr ℝ fun k' : Fin p ↦ gramSchmidtOrthogonalize μ v M i k') (proj i (v i k)) =
     gramSchmidtOrthogonalize μ v M i k
-  have hproj : proj (v i k) = b (i, k) := by
+  have hproj : proj i (v i k) = b i k := by
     rw [hb]
     exact Subtype.ext (Submodule.starProjection_eq_self_iff.mpr hvik)
   rw [hproj, Module.Basis.constr_basis]
-  simp
 
 end GramSchmidtAndCounterexample
 
@@ -817,13 +904,14 @@ theorem exists_interpolationFilter_unconditional {p : ℕ}
     (crossMoment μ (wjk j j) (wjk j j)).pinv, hw,
     satisfiesInterpolationCond_of_pinv_zero μ xSample wjk hw⟩
 
-/-- Existence of Gram–Schmidt interpolation filter operators and gains under joint linear
-independence of `ik ↦ Q ik.1 (ySample ik.2)`, for arbitrary slack matrices `M` and `A`. -/
+/-- Existence of Gram–Schmidt interpolation filter operators and gains under per-channel linear
+independence `∀ i, LinearIndependent ℝ (fun k ↦ Q i (ySample k))`, for arbitrary slack matrices
+`M` and `A`. -/
 theorem exists_interpolationFilter_of_linearIndependent [DecidableEq n] {p : ℕ}
     (xSample : Fin p → Lp (EuclideanSpace ℝ m) 2 μ)
     (ySample : Fin p → Lp (EuclideanSpace ℝ n) 2 μ)
     (Q : Fin p → Lp (EuclideanSpace ℝ n) 2 μ → Lp (EuclideanSpace ℝ n) 2 μ)
-    (hv : LinearIndependent ℝ (fun ik : Fin p × Fin p ↦ Q ik.1 (ySample ik.2)))
+    (hv : ∀ i : Fin p, LinearIndependent ℝ (fun k : Fin p ↦ Q i (ySample k)))
     (M : Fin p → Fin p → Matrix n n ℝ)
     (A : Fin p → Matrix m n ℝ) :
     ∃ (R : Fin p → (Lp (EuclideanSpace ℝ n) 2 μ →L[ℝ] Lp (EuclideanSpace ℝ n) 2 μ))

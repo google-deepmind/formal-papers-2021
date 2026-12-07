@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Onur Günlü, Ueli Maurer, João Ribeiro,
-   "Effects of Quantization on the Multiple-Round Secret-Key Capacity", arXiv:2105.01350 (v1),
+   "Effects of Quantization on the Multiple-Round Secret-Key Capacity", arXiv:2105.01350 (v3),
    https://arxiv.org/abs/2105.01350. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 This module proves the series expansions for the Gaussian-to-BSC crossover probabilities and
 binary entropy (Eqs. (10)–(14)) and derives the exact `Q → ∞` quadratic scaling limit
 `lim_{Q → ∞} Q^2 · I(X_q; Y_q | Z_q) = 2 w^4 (1 - erf(w / √2)^2)^2 / (π^2 ln 2)` uniformly on
-bounded intervals `w ∈ (0, M]` (Eq. (9)) for Günlü, Maurer, and Ribeiro (`arXiv:2105.01350v1`,
+bounded intervals `w ∈ (0, M]` (Eq. (9)) for Günlü, Maurer, and Ribeiro (`arXiv:2105.01350v3`,
 Section III), proved under standard Lean axioms.
 
 ## Main declarations
@@ -36,7 +36,7 @@ Section III), proved under standard Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2105.01350v1`, Section III (``), Eqs. (9)–(14)
+- `arXiv:2105.01350v3`, Section III (``), Eqs. (9)–(14)
   (``, ``, ``,
   ``–``).
 

@@ -1,5 +1,7 @@
 # The Waring Rank of Binary Binomial Forms (`arXiv:2106.15658`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Laura Brustenga i Moncusí and Shreedevi K. Masuti,
 *The Waring rank of binary binomial forms* (`arXiv:2106.15658`,
 DOI: `10.2140/pjm.2021.313.327`, *Pacific Journal of Mathematics* 313 (2021), 327–340).
@@ -116,7 +118,7 @@ $\alpha \ge 2$ and the explicit specialization `waringRank_X_sq_add_Y_sq`.)*
 - **Title**: *The Waring rank of binary binomial forms*
 - **Author(s)**: Laura Brustenga i Moncusí, Shreedevi K. Masuti
 - **Copyright**: Copyright © 2021 Laura Brustenga i Moncusí, Shreedevi K. Masuti (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.15658 (`arXiv:2106.15658`); DOI: https://doi.org/10.2140/pjm.2021.313.327; *Pacific Journal of Mathematics* 313 (2021), 327–340
+- **Source**: https://arxiv.org/abs/2106.15658 (`arXiv:2106.15658v1`); DOI: https://doi.org/10.2140/pjm.2021.313.327; *Pacific Journal of Mathematics* 313 (2021), 327–340
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and accompanying documentation (including [Formalization Notes](#formalization-notes)) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

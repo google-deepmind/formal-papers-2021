@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Seunghyun Kim, Liam Madden, Emiliano
    Dall'Anese, "Online Stochastic Gradient Methods Under Sub-Weibull Noise and the
-   Polyak-{\L}ojasiewicz Condition", arXiv:2108.03285 (v1), https://arxiv.org/abs/2108.03285,
+   Polyak-{\L}ojasiewicz Condition", arXiv:2108.03285 (v2), https://arxiv.org/abs/2108.03285,
    DOI: https://doi.org/10.1109/CDC51059.2022.9993166. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -26,7 +26,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 Formalization of Section 2.2 ("Sub-Weibull random variables") of Kim, Madden, and Dall'Anese,
 *Online Stochastic Gradient Methods Under Sub-Weibull Noise and the Polyak-Łojasiewicz Condition*
-(`arXiv:2108.03285v1`).
+(`arXiv:2108.03285v2`).
 
 ## Main declarations
 
@@ -46,17 +46,17 @@ Formalization of Section 2.2 ("Sub-Weibull random variables") of Kim, Madden, an
 
 ## Source correspondence
 
-* Definition 3 (`\label{def:sub-weibull}`): `IsSubWeibullTailDef` (i) and `IsSubWeibullMoment` (ii).
-* Lemma 2.1 (`\label{sec:closure}`): `IsSubWeibullMoment.const_mul`,
+* Definition 3: `IsSubWeibullTailDef` (i) and `IsSubWeibullMoment` (ii).
+* Lemma 2.1: `IsSubWeibullMoment.const_mul`,
   `IsSubWeibullMoment.const_add`, and `IsSubWeibullMoment.add`.
-* Lemma 2.2 (`\label{sec:inclusion}`): `IsSubWeibullMoment.mono`.
-* Lemma 2.3 (`\label{sec:power}`): `IsSubWeibullMoment.abs_rpow` and `IsSubWeibullMoment.sq`.
-* Lemma 2.4 (`\label{lem:high-probability-bound}`): `IsSubWeibullMoment.prob_abs_le` and
+* Lemma 2.2: `IsSubWeibullMoment.mono`.
+* Lemma 2.3: `IsSubWeibullMoment.abs_rpow` and `IsSubWeibullMoment.sq`.
+* Lemma 2.4: `IsSubWeibullMoment.prob_abs_le` and
   `IsSubWeibullMoment.prob_abs_le_of_theta_le`.
 
 ## Formalization Notes
 
-In Lemma 2.4 (`\label{lem:high-probability-bound}`), deriving the high-probability bound from the
+In Lemma 2.4 (`paper_CDC.tex`, Eq. (8)), deriving the high-probability bound from the
 moment condition $\|X\|_p \le K p^\theta$ ($p \ge 1$) via Markov's inequality at
 $p = (2/\theta)\log(2\delta^{-1})$ requires $p \ge 1$, i.e., $\delta \le 2 e^{-\theta/2}$ (which
 holds for all $\delta \in (0, 1)$ whenever $\theta \le 2 \log 2$, covering sub-Gaussian and

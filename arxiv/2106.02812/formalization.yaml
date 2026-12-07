@@ -18,18 +18,19 @@ sources:
       - "Dhinakaran Vinayagamurthy"
       - "Shesha S. Raghunathan"
       - "Susmita Sur-Kolay"
-    id: "arxiv:2106.02812v1"
+    id: "arxiv:2106.02812"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2021
-    url: "https://arxiv.org/abs/2106.02812v1"
+    url: "https://arxiv.org/abs/2106.02812v4"
     source_category: "arxiv"
-    arxiv: "2106.02812v1"
+    arxiv: "2106.02812"
+    arxiv_version: "v4"
     language: "en"
-    note: "arXiv open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)."
+    note: "arXiv open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/); staged main.tex incorporates the authors' later revision of the H_P sign (Eq. (2)) and Section 5.2 Vizing-layer bounds (Eqs. (14)–(15)), documented in README.md."
 
 classification:
   arxiv:
@@ -53,9 +54,9 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 

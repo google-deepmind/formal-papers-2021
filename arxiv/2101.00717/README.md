@@ -1,5 +1,7 @@
 # Algorithmic Complexities in Backpropagation and Tropical Neural Networks (`arXiv:2101.00717`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This package (`Papers.arxiv_2101_00717`) provides a Lean 4 (`v4.36.0`) formalization of Özgür
 Ceyhan, *"Algorithmic Complexities in Backpropagation and Tropical Neural Networks"*
 (`arXiv:2101.00717`, `v1`), verified under standard Lean axioms (`propext`, `Classical.choice`,
@@ -15,7 +17,7 @@ are formally refuted under all Section 4 standing hypotheses.
 - **Title**: *Algorithmic Complexities in Backpropagation and Tropical Neural Networks*
 - **Author(s)**: Özgür Ceyhan
 - **Copyright**: Copyright © 2021 Özgür Ceyhan (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.00717 (`arXiv:2101.00717`, `v1`)
+- **Source**: https://arxiv.org/abs/2101.00717 (`arXiv:2101.00717v1`, `v1`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -47,25 +49,10 @@ are formally refuted under all Section 4 standing hypotheses.
   refutations of Lemma 4.2.1 (subsection numbering: Lemma 2.1) and Corollary 4.2.2 (label
   `cor:TropicClassification`, subsection numbering: Corollary 2.2).
 
-## Refuted Key Results
-
-- Lemma 4.2.1 (subsection numbering: Lemma 2.1; `main.tex:475`, `arXiv:2101.00717`) — refuted by
-  `Papers.arxiv_2101_00717.refuted_lemma_4_2_1_cornerLocus` and
-  `Papers.arxiv_2101_00717.refuted_lemma_4_2_1_logLimit` (with joint standing-hypothesis
-  non-vacuity witness `Papers.arxiv_2101_00717.section4_standing_hypotheses_nonvacuous`).
-- Corollary 4.2.2 (label `cor:TropicClassification`, subsection numbering: Corollary 2.2;
-  `main.tex:498`, `arXiv:2101.00717`) — refuted by
-  `Papers.arxiv_2101_00717.refuted_corollary_4_2_2_tropicClassification`.
-- Downstream results not formalized (depend on refuted Lemma 4.2.1): None (Corollary 4.2.2 is
-  directly refuted by `Papers.arxiv_2101_00717.refuted_corollary_4_2_2_tropicClassification`, and
-  Corollary 4.2.3 / Corollary 2.3 depends only on the algebraic tropical matrix update
-  (`eqn_iteration`) and is proved in
-  `Papers.arxiv_2101_00717.corollary_4_2_3_tropical_backprop_lower_complexity`).
-
 ## Formalization Notes
 
 1. **Lemma 4.2.1 / Lemma 2.1 (`main.tex:475-488`, `arXiv:2101.00717`) and Corollary 4.2.2 / Corollary 2.2
-   (`main.tex:498-503`, `arXiv:2101.00717`)**:
+   (label `cor:TropicClassification`, `main.tex:498-503`, `arXiv:2101.00717`)**:
    For every finite base `ħ > 1`, `Log_ħ : ℝ^n_+ → ℝ^n` is indeed a homeomorphism (formalized in
    `Papers.arxiv_2101_00717.realZeroLocusHomeomorphLogImage`) and
    `lim_{ħ → +∞} (d / dħ) log_ħ(x_i) = 0` (`Papers.arxiv_2101_00717.tendsto_deriv_logCoord_atTop`).
@@ -87,6 +74,11 @@ are formally refuted under all Section 4 standing hypotheses.
      `log_ħ(x_i) = (ln x_i) / (ln ħ) → 0` for every `x ∈ ℝ^n_+`, any multi-point zero locus such as
      the ReLU diamond `|x_0 - 2| + |x_1 - 2| - 1 = 0` in `ℝ^2_+` collapses to the singleton `{(0, 0)}`
      (`Papers.arxiv_2101_00717.refuted_lemma_4_2_1_logLimit`).
+   - No downstream results were left unformalized due to Lemma 4.2.1: Corollary 4.2.2 is directly
+     refuted by `Papers.arxiv_2101_00717.refuted_corollary_4_2_2_tropicClassification`, and
+     Corollary 4.2.3 / Corollary 2.3 depends only on the algebraic tropical matrix update
+     (`eqn_iteration`) and is proved in
+     `Papers.arxiv_2101_00717.corollary_4_2_3_tropical_backprop_lower_complexity`.
 2. **Domain of the Maslov dequantization isomorphism `D_ħ` (`main.tex:287-291`,
    `arXiv:2101.00717`)**:
    In `main.tex:289`, the domain of `D_ħ` is printed as `(𝕋, ×, +)`. Following Viro `[Vi01]` cited

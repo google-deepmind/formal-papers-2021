@@ -40,7 +40,7 @@ formalized under standard Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2111.09447v1` (`paper_revised_toarxiv.tex`): Section 2.1
+- `arXiv:2111.09447v3` (`paper_revised_toarxiv.tex`): Section 2.1
   Remark 2 & Section 4.2 Remark 8.
 
 ## Formalization Notes

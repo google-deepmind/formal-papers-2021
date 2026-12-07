@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Peter Trifonov, "Recursive Trellis
-   Processing of Large Polarization Kernels", arXiv:2101.08081 (v1),
+   Processing of Large Polarization Kernels", arXiv:2101.08081 (v2),
    https://arxiv.org/abs/2101.08081. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2101_08081.Defs
 
 This module formalizes the recursive kernel marginalization equations and single-kernel LLR
 reduction of Section II-A of Peter Trifonov,
-*Recursive Trellis Processing of Large Polarization Kernels* (`arXiv:2101.08081v1`):
+*Recursive Trellis Processing of Large Polarization Kernels* (`arXiv:2101.08081v2`):
 exact synthetic channel probabilities $\mathcal{W}_m^{(i)}$, successive cancellation decoding,
 recursive exact kernel marginalization (Equation (1)), recursive max-log kernel marginalization
 (Equation (2), `\label{mKernProcMax}`), and the correlation-form LLR reduction (Equation (3),

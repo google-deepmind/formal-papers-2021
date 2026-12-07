@@ -39,7 +39,7 @@ import Mathlib.Tactic.Ring
 This module establishes two analytical pillars used in the proof of the main theorem of
 Zarif O. Ibragimov and Farrukh Mukhammadiev,
 "On functions whose mean value abscissas are Stolarsky means of endpoints"
-(`arXiv:2109.04199v1`):
+(`arXiv:2109.04199v2`):
 
 1. **Complete solution space of the third-order Euler-type ODE** (`\eqref{simple.ODE}`, Section 2):
    On `(0, ∞)`, a `C^3` function `f` satisfying
@@ -87,7 +87,7 @@ Zarif O. Ibragimov and Farrukh Mukhammadiev,
 
 ## Formalization Notes
 
-In `arXiv:2109.04199v1` (`main.tex`, Section 2, *Proof of Theorem 1*,
+In `arXiv:2109.04199v2` (`main.tex`, Section 2, *Proof of Theorem 1*,
 lines 329–378), the intermediate identity `\eqref{eqn.func.1}` and the accompanying definitions and
 `o(1)` asymptotics of `S(r, t)` and `T(r, t)` contain sign and exponent discrepancies:
 - `paper_eqn_func_1_counterexample` exhibits a genuine solution `f x = x ^ (3 : ℝ)` at `α = 3`,

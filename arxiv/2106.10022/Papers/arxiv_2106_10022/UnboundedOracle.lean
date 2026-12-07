@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Luofeng Liao, Li Shen, Jia Duan, Mladen
    Kolar, Dacheng Tao, "Local AdaGrad-Type Algorithm for Stochastic Convex-Concave
-   Optimization", arXiv:2106.10022 (v1), https://arxiv.org/abs/2106.10022. Original paper
+   Optimization", arXiv:2106.10022 (v2), https://arxiv.org/abs/2106.10022. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -34,7 +34,7 @@ import Mathlib.Tactic.Ring
 This module formalizes the unbounded light-tailed stochastic gradient oracle extension and the
 baseline and communication-interval rate comparisons for `LocalAdaSEG` from Luofeng Liao, Li Shen,
 Jia Duan, Mladen Kolar, and Dacheng Tao, *"Local AdaGrad-Type Algorithm for Stochastic
-Convex-Concave Optimization"* (`arXiv:2106.10022v1`), under standard Lean axioms:
+Convex-Concave Optimization"* (`arXiv:2106.10022v2`), under standard Lean axioms:
 
 1. **Half-normal maxima concentration**: upper tail bound for the maximum of independent
    half-normal (`|(0, 1)-normal|`) random variables via pushforward of a product standard normal
@@ -68,7 +68,7 @@ Convex-Concave Optimization"* (`arXiv:2106.10022v1`), under standard Lean axioms
 
 ## Source correspondence
 
-Anchored to `sn-article.tex` (`arXiv:2106.10022v1`):
+Anchored to `sn-article.tex` (`arXiv:2106.10022v2`):
 
 - Remark `\label{rm:unbdgradient}` and Appendix `\label{app:unbdsg}`:
   half-normal maxima concentration, `unboundedGradThreshold`, `unboundedGoodEvent`,

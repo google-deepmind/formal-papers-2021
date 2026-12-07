@@ -279,6 +279,361 @@ theorem matchPartner_none {M : Finset (LeftV nS nT × RightV nS nT)} {v : RightV
   have hnot := List.find?_eq_none.mp h u (mem_allLeftV u)
   simp [hu] at hnot
 
+/-- Bijective array index `LeftV nS nT → Fin (nS + nT)` for `O(1)` left-mate lookups. -/
+def leftIdx {nS nT : ℕ} : LeftV nS nT → Fin (nS + nT)
+  | Sum.inl u => ⟨u.val, by omega⟩
+  | Sum.inr v => ⟨nS + v.val, by omega⟩
+
+/-- Inverse decoding `Fin (nS + nT) → LeftV nS nT` of `leftIdx`. -/
+def leftOfIdx {nS nT : ℕ} (i : Fin (nS + nT)) : LeftV nS nT :=
+  if h : i.val < nS then Sum.inl ⟨i.val, h⟩ else Sum.inr ⟨i.val - nS, by omega⟩
+
+theorem leftOfIdx_leftIdx {nS nT : ℕ} (u : LeftV nS nT) :
+    leftOfIdx (leftIdx u) = u := by
+  cases u with
+  | inl u => simp [leftIdx, leftOfIdx, u.isLt]
+  | inr v =>
+    have hnot : ¬ (nS + v.val < nS) := by omega
+    simp [leftIdx, leftOfIdx, hnot]
+
+theorem leftIdx_injective {nS nT : ℕ} :
+    Function.Injective (leftIdx (nS := nS) (nT := nT)) := by
+  intro u₁ u₂ h
+  have := congrArg leftOfIdx h
+  simpa [leftOfIdx_leftIdx] using this
+
+/-- Bijective array index `RightV nS nT → Fin (nS + nT)` for `O(1)` mate-table lookups. -/
+def rightIdx {nS nT : ℕ} : RightV nS nT → Fin (nS + nT)
+  | Sum.inl v => ⟨v.val, by omega⟩
+  | Sum.inr u => ⟨nT + u.val, by omega⟩
+
+/-- Inverse decoding `Fin (nS + nT) → RightV nS nT` of `rightIdx`. -/
+def rightOfIdx {nS nT : ℕ} (i : Fin (nS + nT)) : RightV nS nT :=
+  if h : i.val < nT then Sum.inl ⟨i.val, h⟩ else Sum.inr ⟨i.val - nT, by omega⟩
+
+theorem rightOfIdx_rightIdx {nS nT : ℕ} (v : RightV nS nT) :
+    rightOfIdx (rightIdx v) = v := by
+  cases v with
+  | inl v => simp [rightIdx, rightOfIdx, v.isLt]
+  | inr u =>
+    have hnot : ¬ (nT + u.val < nT) := by omega
+    simp [rightIdx, rightOfIdx, hnot]
+
+theorem rightIdx_injective {nS nT : ℕ} :
+    Function.Injective (rightIdx (nS := nS) (nT := nT)) := by
+  intro v₁ v₂ h
+  have := congrArg rightOfIdx h
+  simpa [rightOfIdx_rightIdx] using this
+
+/-- All right vertices of `RightV nS nT` as a duplicate-free list of length `nS + nT`. -/
+def allRightV (nS nT : ℕ) : List (RightV nS nT) :=
+  (List.finRange nT).map Sum.inl ++ (List.finRange nS).map Sum.inr
+
+theorem mem_allRightV (v : RightV nS nT) : v ∈ allRightV nS nT := by
+  cases v with
+  | inl v => simp [allRightV]
+  | inr u => simp [allRightV]
+
+/-- Computable fallback lookup of the right partner of `u` in `M` (used only by
+`MateTable.ofMatching`). -/
+def matchPartnerLeft (M : Finset (LeftV nS nT × RightV nS nT)) (u : LeftV nS nT) :
+    Option (RightV nS nT) :=
+  (allRightV nS nT).find? fun v => decide ((u, v) ∈ M)
+
+theorem matchPartnerLeft_some {M : Finset (LeftV nS nT × RightV nS nT)} {u : LeftV nS nT}
+    {v : RightV nS nT} (h : matchPartnerLeft M u = some v) : (u, v) ∈ M := by
+  have hf := List.find?_some h
+  simpa using hf
+
+theorem matchPartnerLeft_none {M : Finset (LeftV nS nT × RightV nS nT)} {u : LeftV nS nT}
+    (h : matchPartnerLeft M u = none) : u ∉ matchedLeft M := by
+  rw [mem_matchedLeft]
+  rintro ⟨v, hv⟩
+  have hnot := List.find?_eq_none.mp h v (mem_allRightV v)
+  simp [hv] at hnot
+
+/-- Two-sided `O(1)` random-access array table mapping each left vertex and each right vertex
+to its matched partner in `M`, if any. -/
+structure MateTable (nS nT : ℕ) where
+  /-- Left-to-right mate array indexed by `leftIdx`. -/
+  left : Vector (Option (RightV nS nT)) (nS + nT)
+  /-- Right-to-left mate array indexed by `rightIdx`. -/
+  right : Vector (Option (LeftV nS nT)) (nS + nT)
+
+/-- Empty mate table corresponding to the empty matching `∅`. -/
+def MateTable.empty (nS nT : ℕ) : MateTable nS nT where
+  left := Vector.replicate (nS + nT) none
+  right := Vector.replicate (nS + nT) none
+
+/-- `O(1)` lookup of the right partner of `u` in `mate`. -/
+def MateTable.getL (mate : MateTable nS nT) (u : LeftV nS nT) : Option (RightV nS nT) :=
+  mate.left[(leftIdx u).val]'(leftIdx u).isLt
+
+/-- `O(1)` lookup of the left partner of `v` in `mate`. -/
+def MateTable.getR (mate : MateTable nS nT) (v : RightV nS nT) : Option (LeftV nS nT) :=
+  mate.right[(rightIdx v).val]'(rightIdx v).isLt
+
+/-- `O(1)` single-edge update setting `u ↦ some v` and `v ↦ some u`. -/
+def MateTable.setPair (mate : MateTable nS nT) (u : LeftV nS nT) (v : RightV nS nT) :
+    MateTable nS nT where
+  left := Vector.set mate.left (leftIdx u).val (some v) (leftIdx u).isLt
+  right := Vector.set mate.right (rightIdx v).val (some u) (rightIdx v).isLt
+
+@[simp]
+theorem MateTable.getL_empty (nS nT : ℕ) (u : LeftV nS nT) :
+    (MateTable.empty nS nT).getL u = none := by
+  simp [MateTable.empty, MateTable.getL, Vector.getElem_replicate]
+
+@[simp]
+theorem MateTable.getR_empty (nS nT : ℕ) (v : RightV nS nT) :
+    (MateTable.empty nS nT).getR v = none := by
+  simp [MateTable.empty, MateTable.getR, Vector.getElem_replicate]
+
+theorem MateTable.getL_setPair_self (mate : MateTable nS nT) (u : LeftV nS nT)
+    (v : RightV nS nT) :
+    (mate.setPair u v).getL u = some v := by
+  rcases mate with ⟨left, right⟩
+  simp [MateTable.getL, MateTable.setPair, Vector.getElem_set_self]
+
+theorem MateTable.getL_setPair_ne (mate : MateTable nS nT) {u u' : LeftV nS nT} (hu : u' ≠ u)
+    (v : RightV nS nT) :
+    (mate.setPair u v).getL u' = mate.getL u' := by
+  have hne : (leftIdx u).val ≠ (leftIdx u').val := fun heq =>
+    hu (leftIdx_injective (Fin.ext heq.symm))
+  simp [MateTable.getL, MateTable.setPair, Vector.getElem_set_ne _ _ hne]
+
+theorem MateTable.getR_setPair_self (mate : MateTable nS nT) (u : LeftV nS nT)
+    (v : RightV nS nT) :
+    (mate.setPair u v).getR v = some u := by
+  rcases mate with ⟨left, right⟩
+  simp [MateTable.getR, MateTable.setPair, Vector.getElem_set_self]
+
+theorem MateTable.getR_setPair_ne (mate : MateTable nS nT) (u : LeftV nS nT)
+    {v v' : RightV nS nT} (hv : v' ≠ v) :
+    (mate.setPair u v).getR v' = mate.getR v' := by
+  have hne : (rightIdx v).val ≠ (rightIdx v').val := fun heq =>
+    hv (rightIdx_injective (Fin.ext heq.symm))
+  simp [MateTable.getR, MateTable.setPair, Vector.getElem_set_ne _ _ hne]
+
+/-- Update `mate` along a list of augmenting edges `es` (`O(|es|)` single-entry writes). -/
+def MateTable.updateEdges (mate : MateTable nS nT) :
+    List (LeftV nS nT × RightV nS nT) → MateTable nS nT
+  | [] => mate
+  | e :: es => MateTable.updateEdges (mate.setPair e.1 e.2) es
+
+theorem MateTable.getL_updateEdges_of_not_mem (mate : MateTable nS nT)
+    (es : List (LeftV nS nT × RightV nS nT)) {u : LeftV nS nT}
+    (hu : u ∉ es.map Prod.fst) :
+    (mate.updateEdges es).getL u = mate.getL u := by
+  induction es generalizing mate with
+  | nil => rfl
+  | cons e es ih =>
+    simp only [List.map_cons, List.mem_cons, not_or] at hu
+    rw [MateTable.updateEdges, ih _ hu.2, MateTable.getL_setPair_ne _ hu.1]
+
+theorem MateTable.getL_updateEdges_of_mem (mate : MateTable nS nT)
+    (es : List (LeftV nS nT × RightV nS nT)) (hnd : (es.map Prod.fst).Nodup)
+    {u : LeftV nS nT} {v : RightV nS nT} (he : (u, v) ∈ es) :
+    (mate.updateEdges es).getL u = some v := by
+  induction es generalizing mate with
+  | nil => cases he
+  | cons e es ih =>
+    rw [List.map_cons, List.nodup_cons] at hnd
+    rcases List.mem_cons.mp he with rfl | he'
+    · rw [MateTable.updateEdges, MateTable.getL_updateEdges_of_not_mem _ es hnd.1,
+        MateTable.getL_setPair_self]
+    · exact ih _ hnd.2 he'
+
+theorem MateTable.getR_updateEdges_of_not_mem (mate : MateTable nS nT)
+    (es : List (LeftV nS nT × RightV nS nT)) {v : RightV nS nT}
+    (hv : v ∉ es.map Prod.snd) :
+    (mate.updateEdges es).getR v = mate.getR v := by
+  induction es generalizing mate with
+  | nil => rfl
+  | cons e es ih =>
+    simp only [List.map_cons, List.mem_cons, not_or] at hv
+    rw [MateTable.updateEdges, ih _ hv.2, MateTable.getR_setPair_ne _ _ hv.1]
+
+theorem MateTable.getR_updateEdges_of_mem (mate : MateTable nS nT)
+    (es : List (LeftV nS nT × RightV nS nT)) (hnd : (es.map Prod.snd).Nodup)
+    {u : LeftV nS nT} {v : RightV nS nT} (he : (u, v) ∈ es) :
+    (mate.updateEdges es).getR v = some u := by
+  induction es generalizing mate with
+  | nil => cases he
+  | cons e es ih =>
+    rw [List.map_cons, List.nodup_cons] at hnd
+    rcases List.mem_cons.mp he with rfl | he'
+    · rw [MateTable.updateEdges, MateTable.getR_updateEdges_of_not_mem _ es hnd.1,
+        MateTable.getR_setPair_self]
+    · exact ih _ hnd.2 he'
+
+private theorem eq_of_nodup_fst {α β : Type*} {l : List (α × β)} (hnd : (l.map Prod.fst).Nodup)
+    {a : α} {b₁ b₂ : β} (h₁ : (a, b₁) ∈ l) (h₂ : (a, b₂) ∈ l) : b₁ = b₂ := by
+  induction l with
+  | nil => cases h₁
+  | cons x xs ih =>
+    rw [List.map_cons, List.nodup_cons] at hnd
+    rcases List.mem_cons.mp h₁ with h₁' | h₁' <;> rcases List.mem_cons.mp h₂ with h₂' | h₂'
+    · exact congrArg Prod.snd (h₁'.trans h₂'.symm)
+    · have ha : x.1 = a := congrArg Prod.fst h₁'.symm
+      exact absurd (ha ▸ List.mem_map.mpr ⟨(a, b₂), h₂', rfl⟩) hnd.1
+    · have ha : x.1 = a := congrArg Prod.fst h₂'.symm
+      exact absurd (ha ▸ List.mem_map.mpr ⟨(a, b₁), h₁', rfl⟩) hnd.1
+    · exact ih hnd.2 h₁' h₂'
+
+private theorem eq_of_nodup_snd {α β : Type*} {l : List (α × β)} (hnd : (l.map Prod.snd).Nodup)
+    {a₁ a₂ : α} {b : β} (h₁ : (a₁, b) ∈ l) (h₂ : (a₂, b) ∈ l) : a₁ = a₂ := by
+  induction l with
+  | nil => cases h₁
+  | cons x xs ih =>
+    rw [List.map_cons, List.nodup_cons] at hnd
+    rcases List.mem_cons.mp h₁ with h₁' | h₁' <;> rcases List.mem_cons.mp h₂ with h₂' | h₂'
+    · exact congrArg Prod.fst (h₁'.trans h₂'.symm)
+    · have hb : x.2 = b := congrArg Prod.snd h₁'.symm
+      exact absurd (hb ▸ List.mem_map.mpr ⟨(a₂, b), h₂', rfl⟩) hnd.1
+    · have hb : x.2 = b := congrArg Prod.snd h₂'.symm
+      exact absurd (hb ▸ List.mem_map.mpr ⟨(a₁, b), h₁', rfl⟩) hnd.1
+    · exact ih hnd.2 h₁' h₂'
+
+/-- Invariant asserting that `mate` agrees pointwise with matching `M` on both sides. -/
+def IsMateTable (M : Finset (LeftV nS nT × RightV nS nT)) (mate : MateTable nS nT) : Prop :=
+  (∀ u v, mate.getL u = some v ↔ (u, v) ∈ M) ∧
+    (∀ v u, mate.getR v = some u ↔ (u, v) ∈ M)
+
+theorem isMateTable_empty (nS nT : ℕ) : IsMateTable (∅ : Finset _) (MateTable.empty nS nT) := by
+  refine ⟨fun u v => ?_, fun v u => ?_⟩ <;> simp
+
+theorem IsMateTable.some_mem {M : Finset (LeftV nS nT × RightV nS nT)} {mate : MateTable nS nT}
+    (hm : IsMateTable M mate) {v : RightV nS nT} {u : LeftV nS nT} (h : mate.getR v = some u) :
+    (u, v) ∈ M :=
+  (hm.2 v u).mp h
+
+theorem IsMateTable.none_not_mem {M : Finset (LeftV nS nT × RightV nS nT)}
+    {mate : MateTable nS nT} (hm : IsMateTable M mate) {v : RightV nS nT}
+    (h : mate.getR v = none) : v ∉ matchedRight M := by
+  rw [mem_matchedRight]
+  rintro ⟨u, hu⟩
+  have hsome := (hm.2 v u).mpr hu
+  rw [h] at hsome
+  cases hsome
+
+theorem IsMateTable.isNone_getL_iff {M : Finset (LeftV nS nT × RightV nS nT)}
+    {mate : MateTable nS nT} (hm : IsMateTable M mate) (u : LeftV nS nT) :
+    (mate.getL u).isNone = true ↔ u ∉ matchedLeft M := by
+  rw [mem_matchedLeft]
+  cases h : mate.getL u with
+  | none =>
+    simp only [Option.isNone_none, true_iff]
+    rintro ⟨v, hv⟩
+    have hsome := (hm.1 u v).mpr hv
+    rw [h] at hsome
+    cases hsome
+  | some v =>
+    simp only [Option.isNone_some, Bool.false_eq_true, false_iff, not_not]
+    exact ⟨v, (hm.1 u v).mp h⟩
+
+theorem isMateTable_updateEdges
+    {M : Finset (LeftV nS nT × RightV nS nT)} {mate : MateTable nS nT}
+    (hm : IsMateTable M mate)
+    {es : List (LeftV nS nT × RightV nS nT)}
+    (hndL : (es.map Prod.fst).Nodup) (hndR : (es.map Prod.snd).Nodup)
+    (hcompat : ∀ u v, (u, v) ∈ M → (u ∈ matchedLeft es.toFinset ↔ v ∈ matchedRight es.toFinset)) :
+    IsMateTable (augment M es.toFinset) (mate.updateEdges es) := by
+  constructor
+  · intro u v
+    by_cases hu : u ∈ es.map Prod.fst
+    · obtain ⟨e, he, heu⟩ := List.mem_map.mp hu
+      have he_pair : (u, e.2) ∈ es := by
+        simpa [← heu] using he
+      have hget : (mate.updateEdges es).getL u = some e.2 :=
+        mate.getL_updateEdges_of_mem es hndL he_pair
+      rw [hget, Option.some.injEq, mem_augment]
+      constructor
+      · intro hve
+        subst hve
+        exact Or.inl (List.mem_toFinset.mpr he_pair)
+      · rintro (heN | ⟨_, huNotL⟩)
+        · exact eq_of_nodup_fst hndL he_pair (List.mem_toFinset.mp heN)
+        · exact absurd (mem_matchedLeft.mpr ⟨e.2, List.mem_toFinset.mpr he_pair⟩) huNotL
+    · have hget : (mate.updateEdges es).getL u = mate.getL u :=
+        mate.getL_updateEdges_of_not_mem es hu
+      have huNotL : u ∉ matchedLeft es.toFinset := by
+        rw [mem_matchedLeft]
+        rintro ⟨v', hv'⟩
+        exact hu (List.mem_map.mpr ⟨(u, v'), List.mem_toFinset.mp hv', rfl⟩)
+      rw [hget, hm.1 u v, mem_augment]
+      constructor
+      · intro heM
+        exact Or.inr ⟨heM, huNotL⟩
+      · rintro (heN | ⟨heM, _⟩)
+        · exact absurd (mem_matchedLeft.mpr ⟨v, heN⟩) huNotL
+        · exact heM
+  · intro v u
+    by_cases hv : v ∈ es.map Prod.snd
+    · obtain ⟨e, he, hev⟩ := List.mem_map.mp hv
+      have he_pair : (e.1, v) ∈ es := by
+        simpa [← hev] using he
+      have hget : (mate.updateEdges es).getR v = some e.1 :=
+        mate.getR_updateEdges_of_mem es hndR he_pair
+      have hvN : v ∈ matchedRight es.toFinset :=
+        mem_matchedRight.mpr ⟨e.1, List.mem_toFinset.mpr he_pair⟩
+      rw [hget, Option.some.injEq, mem_augment]
+      constructor
+      · intro hue
+        subst hue
+        exact Or.inl (List.mem_toFinset.mpr he_pair)
+      · rintro (heN | ⟨heM, huNotL⟩)
+        · exact eq_of_nodup_snd hndR he_pair (List.mem_toFinset.mp heN)
+        · exact absurd ((hcompat u v heM).mpr hvN) huNotL
+    · have hget : (mate.updateEdges es).getR v = mate.getR v :=
+        mate.getR_updateEdges_of_not_mem es hv
+      have hvNotN : v ∉ matchedRight es.toFinset := by
+        rw [mem_matchedRight]
+        rintro ⟨u', hu'⟩
+        exact hv (List.mem_map.mpr ⟨(u', v), List.mem_toFinset.mp hu', rfl⟩)
+      rw [hget, hm.2 v u, mem_augment]
+      constructor
+      · intro heM
+        exact Or.inr ⟨heM, fun huL => hvNotN ((hcompat u v heM).mp huL)⟩
+      · rintro (heN | ⟨heM, _⟩)
+        · exact absurd (mem_matchedRight.mpr ⟨u, heN⟩) hvNotN
+        · exact heM
+
+/-- Build a `MateTable` from `M : Finset` (for standalone `M`-parameterized wrappers). -/
+def MateTable.ofMatching (M : Finset (LeftV nS nT × RightV nS nT)) : MateTable nS nT where
+  left := Vector.ofFn fun i => matchPartnerLeft M (leftOfIdx i)
+  right := Vector.ofFn fun i => matchPartner M (rightOfIdx i)
+
+theorem isMateTable_ofMatching {G : LeftV nS nT × RightV nS nT → Bool}
+    {M : Finset (LeftV nS nT × RightV nS nT)} (hM : IsMatching G M) :
+    IsMateTable M (MateTable.ofMatching M) := by
+  constructor
+  · intro u v
+    have hget : (MateTable.ofMatching M).getL u = matchPartnerLeft M u := by
+      simp [MateTable.ofMatching, MateTable.getL, leftOfIdx_leftIdx]
+    rw [hget]
+    constructor
+    · exact matchPartnerLeft_some
+    · intro huv
+      cases hmp : matchPartnerLeft M u with
+      | none => exact absurd (mem_matchedLeft.mpr ⟨v, huv⟩) (matchPartnerLeft_none hmp)
+      | some v' =>
+        have hv' := matchPartnerLeft_some hmp
+        rw [hM.2.1 u v' v hv' huv]
+  · intro v u
+    have hget : (MateTable.ofMatching M).getR v = matchPartner M v := by
+      simp [MateTable.ofMatching, MateTable.getR, rightOfIdx_rightIdx]
+    rw [hget]
+    constructor
+    · exact matchPartner_some
+    · intro huv
+      cases hmp : matchPartner M v with
+      | none => exact absurd (mem_matchedRight.mpr ⟨u, huv⟩) (matchPartner_none hmp)
+      | some u' =>
+        have hu' := matchPartner_some hmp
+        rw [hM.2.2 u' u v hu' huv]
+
+
 /-- Initial ordered list `I(u) = {k | u ∈ P_k}` of bi-clique indices containing `u ∈ R₀`
 (`main.tex:749`). -/
 def initIdxR (inst : BicliqueInstance nS nT) (u : Fin nS) : List (Fin inst.cliques.length) :=
@@ -383,36 +738,34 @@ def e1Key (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ) (u : Fin nS
 @[simp]
 theorem ofLex_cliqueKey_fst (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ)
     (k : Fin inst.cliques.length) (v : Fin nT) :
-    (ofLex (cliqueKey inst z k v)).1 = ((inst.cliques.get k).weight : ℤ) + 1 - z (Sum.inl v) := by
-  rfl
+    (ofLex (cliqueKey inst z k v)).1 =
+      ((inst.cliques.get k).weight : ℤ) + 1 - z (Sum.inl v) := by rfl
 
 @[simp]
 theorem ofLex_cliqueKey_snd (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ)
     (k : Fin inst.cliques.length) (v : Fin nT) :
-    (ofLex (cliqueKey inst z k v)).2 = v.val + 1 := by
-  rfl
+    (ofLex (cliqueKey inst z k v)).2 = v.val + 1 := by rfl
 
 @[simp]
 theorem ofLex_e1Key_fst (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ) (u : Fin nS) :
-    (ofLex (e1Key inst z u)).1 = (inst.wE1 : ℤ) + 1 - z (Sum.inr u) := by
-  rfl
+    (ofLex (e1Key inst z u)).1 = (inst.wE1 : ℤ) + 1 - z (Sum.inr u) := by rfl
 
 @[simp]
 theorem ofLex_e1Key_snd (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ) (u : Fin nS) :
-    (ofLex (e1Key inst z u)).2 = u.val + 1 := by
-  rfl
+    (ofLex (e1Key inst z u)).2 = u.val + 1 := by rfl
 
 theorem cliqueKey_inj (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ)
     (k : Fin inst.cliques.length) : Function.Injective (cliqueKey inst z k) := by
   intro v₁ v₂ h
-  have h2 := congrArg (fun x => (ofLex x).2) h
+  have h2 := congrArg (fun x => (ofLex x).2)
+    (h : cliqueKey inst z k v₁ = cliqueKey inst z k v₂)
   simp only [ofLex_cliqueKey_snd] at h2
   exact Fin.ext (by omega)
 
 theorem e1Key_inj (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ) :
     Function.Injective (e1Key inst z) := by
   intro u₁ u₂ h
-  have h2 := congrArg (fun x => (ofLex x).2) h
+  have h2 := congrArg (fun x => (ofLex x).2) (h : e1Key inst z u₁ = e1Key inst z u₂)
   simp only [ofLex_e1Key_snd] at h2
   exact Fin.ext (by omega)
 
@@ -428,16 +781,24 @@ def buildE1Tree (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ) :
   avlInsertMany ((List.finRange nS).map (e1Key inst z)) .nil
 
 theorem valid_buildCliqueTree (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ)
-    (k : Fin inst.cliques.length) : (buildCliqueTree inst z k).1.Valid :=
-  valid_avlInsertMany _ AVLTree.valid_nil
+    (k : Fin inst.cliques.length) : (buildCliqueTree inst z k).1.Valid := by
+  dsimp only [buildCliqueTree]
+  exact valid_avlInsertMany
+    (((List.finRange nT).filter fun v => decide (v ∈ (inst.cliques.get k).Q)).map
+      (cliqueKey inst z k))
+    AVLTree.valid_nil
 
 theorem elements_buildCliqueTree (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ)
     (k : Fin inst.cliques.length) :
     (buildCliqueTree inst z k).1.elements =
       (inst.cliques.get k).Q.image (cliqueKey inst z k) := by
   simp only [buildCliqueTree, elements_avlInsertMany, AVLTree.elements_nil, Finset.empty_union]
-  ext x
-  simp [List.mem_toFinset]
+  have hQ : (inst.cliques.get k).Q.image (cliqueKey inst z k) =
+      (((List.finRange nT).filter fun v => decide (v ∈ (inst.cliques.get k).Q)).map
+        (cliqueKey inst z k)).toFinset := by
+    ext x
+    simp [List.mem_toFinset]
+  exact hQ.symm
 
 theorem visits_buildCliqueTree_le (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ)
     (k : Fin inst.cliques.length) :
@@ -464,15 +825,19 @@ theorem visits_buildCliqueTree_le (inst : BicliqueInstance nS nT) (z : RightV nS
   exact hle
 
 theorem valid_buildE1Tree (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ) :
-    (buildE1Tree inst z).1.Valid :=
-  valid_avlInsertMany _ AVLTree.valid_nil
+    (buildE1Tree inst z).1.Valid := by
+  dsimp only [buildE1Tree]
+  exact valid_avlInsertMany ((List.finRange nS).map (e1Key inst z)) AVLTree.valid_nil
 
 theorem elements_buildE1Tree (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ) :
     (buildE1Tree inst z).1.elements =
       (Finset.univ : Finset (Fin nS)).image (e1Key inst z) := by
   simp only [buildE1Tree, elements_avlInsertMany, AVLTree.elements_nil, Finset.empty_union]
-  ext x
-  simp [List.mem_toFinset]
+  have hE : (Finset.univ : Finset (Fin nS)).image (e1Key inst z) =
+      ((List.finRange nS).map (e1Key inst z)).toFinset := by
+    ext x
+    simp [List.mem_toFinset]
+  exact hE.symm
 
 theorem visits_buildE1Tree_le (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ) :
     (buildE1Tree inst z).2 ≤ nS * (2 * Nat.log 2 (nS + 1) + 1) := by
@@ -580,6 +945,7 @@ theorem valid_eraseFromCliques (inst : BicliqueInstance nS nT) (z : RightV nS nT
   | nil => exact ht
   | cons k rest ih =>
     intro j
+    change ((eraseFromCliques inst z v rest _).1 j).Valid
     apply ih
     intro i
     by_cases hi : i = k

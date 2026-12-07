@@ -1,5 +1,7 @@
 # Periodic Solutions in $\mathbb R^n$ for Stationary Anisotropic Stokes and Navier-Stokes Systems
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 (`v4.36.0`) of Sergey E. Mikhailov, *Periodic Solutions in $\mathbb R^n$ for Stationary Anisotropic Stokes and Navier-Stokes Systems* (`arXiv:2111.04170`, DOI `10.1007/978-3-031-07171-3_16`, `stat-torus-paper5.tex`). Every definition, inequality, theorem, corollary, and remark in the compiled source paper is formalized with zero `sorry`s and verified purely under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Formalization in Lean 4 (`v4.36.0`) of Sergey E. Mikhailov, *Periodic Solutions 
 - **Title**: *Periodic Solutions in $\mathbb R^n$ for Stationary Anisotropic Stokes and Navier-Stokes Systems*
 - **Author(s)**: Sergey E. Mikhailov
 - **Copyright**: Copyright © 2021 Sergey E. Mikhailov (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.04170 (`arXiv:2111.04170`); DOI: https://doi.org/10.1007/978-3-031-07171-3_16; In: C. Constanda et al. (eds.), Integral Methods in Science and Engineering, Springer Nature Switzerland, 2022, 227-243
+- **Source**: https://arxiv.org/abs/2111.04170 (`arXiv:2111.04170v2`); DOI: https://doi.org/10.1007/978-3-031-07171-3_16; In: C. Constanda et al. (eds.), Integral Methods in Science and Engineering, Springer Nature Switzerland, 2022, 227-243
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

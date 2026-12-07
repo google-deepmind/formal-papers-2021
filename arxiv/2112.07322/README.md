@@ -1,14 +1,16 @@
-# Formalization of *Right-hand side decoding of Gabidulin codes and applications* (`arXiv:2112.07322v1`)
+# Formalization of *Right-hand side decoding of Gabidulin codes and applications* (`arXiv:2112.07322v2`)
 
-Complete, `sorry`-free Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of Maxime Bombar and Alain Couvreur, *"Right-hand side decoding of Gabidulin codes and applications"* (`arXiv:2112.07322v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Complete, `sorry`-free Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of Maxime Bombar and Alain Couvreur, *"Right-hand side decoding of Gabidulin codes and applications"* (`arXiv:2112.07322v2`).
 
 ## Formalization Notes
 
-The notes below record two minor prose slips in Maxime Bombar and Alain Couvreur, *"Right-hand side decoding of Gabidulin codes and applications"* (`arXiv:2112.07322v1`, `main.tex`), together with the exact statements proved in our Lean 4 formalization (`Papers/arxiv_2112_07322/Errata.lean`).
+The notes below record two minor prose slips in Maxime Bombar and Alain Couvreur, *"Right-hand side decoding of Gabidulin codes and applications"* (`arXiv:2112.07322v2`, `main.tex`), together with the exact statements proved in our Lean 4 formalization (`Papers/arxiv_2112_07322/Errata.lean`).
 
 ### 1. Unique Interpolator of $q$-Degree $< n$ Need Not Be Monic (`main.tex:402-404`)
 
-- **Source text (`arXiv:2112.07322v1`, Section 2.2, lines 402–404)**:
+- **Source text (`arXiv:2112.07322v2`, Section 2.2, lines 402–404)**:
   > *"First we choose $Y$ as the interpolator of lowest degree by choosing the unique monic interpolator of degree $< n$."*
 - **Note**: Because the $K$-linear evaluation map $\mathcal{L}_{< n} \to L^n$, $P \mapsto (P(g_1), \dots, P(g_n))$, is bijective for $K$-linearly independent points $g_1, \dots, g_n \in L$ ($n \le m = [L:K]$), every vector $\mathbf{y} \in L^n$ has a **unique** interpolator $Y \in \mathcal{L}_{< n}$ (`Papers.arxiv_2112_07322.exists_unique_interpolator_lt`), whose leading coefficient is uniquely determined by $\mathbf{y}$ and cannot be normalized to $1$ in general. In particular, for the zero received vector $\mathbf{y} = \mathbf{0}$, the unique interpolator in $\mathcal{L}_{< n}$ is $Y = 0$, which is not monic (and for any nonzero $Y \in \mathcal{L}_{< n}$, its leading coefficient is fixed rather than freely scalable without changing $(Y(g_1), \dots, Y(g_n))$).
 - **Resolution & Formalized Counterexample**: All results in Section 2.2 (`punctured_reformulation_properties`, `punctured_right_wb_decoding`) hold for the unique interpolator $Y \in \mathcal{L}_{< n}$ without requiring $Y$ to be monic. The impossibility of choosing a monic interpolator in $\mathcal{L}_{< n}$ for $\mathbf{y} = \mathbf{0}$ is formalized in `Papers.arxiv_2112_07322.erratum_zero_vector_no_monic_interpolator_lt` (`Papers/arxiv_2112_07322/Errata.lean`):
@@ -20,7 +22,7 @@ The notes below record two minor prose slips in Maxime Bombar and Alain Couvreur
 
 ### 2. Implicit Full-Length Hypothesis $n = m$ in Lemma 1 (`main.tex:567-573`)
 
-- **Source text (`arXiv:2112.07322v1`, Section 3.3, Lemma 1, lines 567–573)**:
+- **Source text (`arXiv:2112.07322v2`, Section 3.3, Lemma 1, lines 567–573)**:
   > *"Denoting by $E_i$ the interpolator $q$-polynomial of $\mathbf{e}^{(i)}$, there exists $\Lambda \in \mathcal{L}_{\le t}$ such that $E_i \circ \Lambda = 0 \pmod{X^{q^m}-X}, \forall i \in \{1,\ldots,u\}$."*
 - **Note**: In Section 3.3 the authors carry over the full-length setting $n = m = [L:K]$ from Section 2.1 without restating $n = m$ in Lemma 1. When $n < m$, the interpolator $E_i \in \mathcal{L}_{< n}$ of $\mathbf{e}^{(i)}$ is only constrained on the $n$-dimensional subspace $V = \mathrm{Span}_K(g_1, \dots, g_n) \subsetneq L$, so a common right annihilator of $\mathbf{e}^{(1)}, \dots, \mathbf{e}^{(u)}$ of $q$-degree $t$ annihilates $E_i \circ G$ (where $G \in \mathcal{L}_{\le m - n}$ is the co-interpolator from Proposition 3 with $\mathrm{Im}(\mathrm{ev}(G)) = V$), rather than $E_i$ directly. Indeed, for $m = [L:K] \ge 2$, $n = 1 < m$, $u = 1$, $t = 1$, $g = (1) \in L^1$, and $\mathbf{E} = (1) \in \mathcal{M}_{1 \times 1}(L)$, the interpolator in $\mathcal{L}_{< 1}$ is $E_1 = 1$, and for every nonzero $\Lambda \in \mathcal{L}_{\le 1}$ we have $\deg_q(E_1 \circ \Lambda) = \deg_q(\Lambda) \le 1 < m$, so $\mathrm{ev}(E_1 \circ \Lambda) \neq 0$ (i.e. $E_1 \circ \Lambda \not\equiv 0 \pmod{X^{q^m} - X}$).
 - **Resolution & Formalized Counterexample**: We formalize both the full-length statement under $n = m$ (`Papers.arxiv_2112_07322.exists_commonLocatorPolynomial`) and the punctured generalization $(E_i \circ G) \circ \Lambda \equiv 0 \pmod{X^{q^m} - X}$ for arbitrary $n \le m$ (`Papers.arxiv_2112_07322.exists_commonLocatorPolynomial_punctured`), and prove the counterexample for $n = 1 < 2 \le m$ in `Papers.arxiv_2112_07322.erratum_commonLocatorPolynomial_requires_coInterpolator_when_lt` (`Papers/arxiv_2112_07322/Errata.lean`):
@@ -42,7 +44,7 @@ The notes below record two minor prose slips in Maxime Bombar and Alain Couvreur
 - **Title**: *Right-hand side decoding of Gabidulin codes and applications*
 - **Author(s)**: Maxime Bombar, Alain Couvreur
 - **Copyright**: Copyright © 2021 Maxime Bombar, Alain Couvreur (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.07322 (`arXiv:2112.07322v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2112.07322 (`arXiv:2112.07322v2`); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

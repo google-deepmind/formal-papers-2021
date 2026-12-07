@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Armin Moharrer, Khashayar Kamran, Edmund
-   Yeh, Stratis Ioannidis, "Robust Regression via Model Based Methods", arXiv:2106.10759 (v1),
+   Yeh, Stratis Ioannidis, "Robust Regression via Model Based Methods", arXiv:2106.10759 (v4),
    https://arxiv.org/abs/2106.10759. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import TauCeti.Analysis.Calculus.FDeriv.Norm
 
 This module formalizes the subgradient, Lipschitz, strong-convexity, and constrained variational
 optimality foundations for the SADM inner subproblems of Moharrer, Kamran, Yeh, and Ioannidis,
-*Robust Regression via Model Based Methods* (`arXiv:2106.10759v1`), Section 5.1
+*Robust Regression via Model Based Methods* (`arXiv:2106.10759v4`), Section 5.1
 (``), Appendix D (``), and Appendix E
 (``), under standard Lean axioms.
 

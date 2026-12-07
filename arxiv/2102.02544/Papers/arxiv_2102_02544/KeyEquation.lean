@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Magali Bardet, Rocco Mora, Jean-Pierre
    Tillich, "Decoding Reed-Solomon codes by solving a bilinear system with a Gr\"obner basis
-   approach", arXiv:2102.02544 (v1), https://arxiv.org/abs/2102.02544. Original paper copyright
+   approach", arXiv:2102.02544 (v3), https://arxiv.org/abs/2102.02544. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ $P(X)\Lambda(X) \equiv R(X)\Lambda(X) \pmod{G(X)}$ (`keyEquationPoly`, `keyEquat
 `keyEquationList`), Lagrange coefficient reconstruction (`lagrange_coeff_expansion`), linear span
 and $D$-Gröbner span equivalence with the bilinear system (`span_keyEquationList_eq`,
 `dGroebnerSpan_keyEquationList_eq`), and the direct linear equations obtained from degrees
-$d \ge t + k - 1$, following Section 3.1 of Bardet, Mora, and Tillich (`arXiv:2102.02544v1`).
+$d \ge t + k - 1$, following Section 3.1 of Bardet, Mora, and Tillich (`arXiv:2102.02544v3`).
 
 ## Main declarations
 
@@ -60,7 +60,7 @@ $d \ge t + k - 1$, following Section 3.1 of Bardet, Mora, and Tillich (`arXiv:21
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2102.02544v1`, Section 3.1,
+- `main.tex` (`arXiv:2102.02544v3`, Section 3.1,
   `\label{ss:Sudan}`):
   - Support vanishing polynomial $G(X)$ and interpolating polynomial $R(X)$:
     `Papers.«arxiv-2102.02544».supportVanishingPoly`,

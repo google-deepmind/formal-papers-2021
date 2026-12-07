@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 Formalization of Subsections 4.3 ("The modified Monod equation") and 4.4 ("The sine equation") of
 Manh Tuan Hoang, *A novel second-order nonstandard finite difference method for solving
 one-dimensional autonomous dynamical systems*
-(`TuanHM_ver2.tex`, `arXiv:2105.15196v2`).
+(`TuanHM_ver2.tex`, `arXiv:2105.15196v3`).
 
 ## Main declarations
 
@@ -95,7 +95,7 @@ one-dimensional autonomous dynamical systems*
 
 ## Source discrepancies
 
-* In `arXiv:2105.15196v2` (`TuanHM_ver2.tex`, Subsection 4.3, lines 641–653), line 641 cites
+* In `arXiv:2105.15196v3` (`TuanHM_ver2.tex`, Subsection 4.3, lines 641–653), line 641 cites
   `\eqref{eq:4}` in place of `\eqref{eq:3}`, and line 643 writes
   $f^-(y) = \frac{(\lambda + 1)y}{1 + y}$ without the minus sign needed for
   $f^-(y) = -\frac{(\lambda + 1)y}{1 + y} \in \mathcal{F}^-$ in `\eqref{eq:24}` ($\beta = 1$).
@@ -114,7 +114,7 @@ one-dimensional autonomous dynamical systems*
   (`Papers.«arxiv-2105.15196».monodSecondOrderStep_pos_elementaryStable_secondOrder`), whereas line
   651's denominator fails second-order accuracy for every $\lambda > 1$
   (`Papers.«arxiv-2105.15196».not_isOrderAccurateOn_two_monodPrintedStep`).
-* In `arXiv:2105.15196v2` (`TuanHM_ver2.tex`, Subsection 4.4, lines 654–679), note first that
+* In `arXiv:2105.15196v3` (`TuanHM_ver2.tex`, Subsection 4.4, lines 654–679), note first that
   $y' = \sin(\pi y)$ has infinitely many equilibria $\mathbb{N}$ on $[0, \infty)$
   (`Papers.«arxiv-2105.15196».infinite_equilibria_sineEqRHS_Ici_zero`), all hyperbolic; because the
   explicit decomposition $f^+(y) = \sin(\pi y) + \pi y$, $f^-(y) = -\pi$ is given directly,

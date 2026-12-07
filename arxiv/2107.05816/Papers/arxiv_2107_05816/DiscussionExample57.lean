@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Mengmeng Song, Hongying Liu, Yong Xia,
 "On Local Minimizers of Quadratically Constrained Nonconvex Homogeneous Quadratic Optimization
-with at Most Two Constraints", arXiv:2107.05816 (v1), https://arxiv.org/abs/2107.05816.
+with at Most Two Constraints", arXiv:2107.05816 (v2), https://arxiv.org/abs/2107.05816.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -20,7 +20,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 # Non-Strict and Infinitely Many Local Non-Global Minimizers
 
 Formalization of Observation 5.6 and Example 5.7 (`\label{ex:3}`, `\eqref{eq:ex3}`) in Section 5
-(`HCDT_20200429.tex:1285-1308`, `arXiv:2107.05816v1`):
+(`HCDT_20200429.tex:1285-1308`, `arXiv:2107.05816v2`):
 
 1. **Equality feasible set decomposition**: `qq2EqFeasibleSet ex57A₁ ex57A₂ = ex57C1 ∪ ex57C2`
    and `ex57C1 ∩ ex57C2 = {!₂[0, 0, 1], !₂[0, 0, -1]}` (`ex57_eqFeasibleSet_eq_union`,
@@ -40,7 +40,7 @@ Formalization of Observation 5.6 and Example 5.7 (`\label{ex:3}`, `\eqref{eq:ex3
 ## Source correspondence & errata
 
 Observation 5.6 and Example 5.7 (`\label{ex:3}`, `\eqref{eq:ex3}`) of `HCDT_20200429.tex`
-(`arXiv:2107.05816v1`). Errata: None.
+(`arXiv:2107.05816v2`). Errata: None.
 -/
 
 public section

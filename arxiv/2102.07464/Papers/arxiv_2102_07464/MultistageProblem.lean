@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Paul Dommel and Alois Pichler, "Foundations of Multistage Stochastic Programming",
-arXiv:2102.07464 (v1), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
+arXiv:2102.07464 (v2), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -19,7 +19,7 @@ import Mathlib.MeasureTheory.Function.FactorsThrough
 This module formalizes decomposable function and policy classes (Definition 2.6, Definition 3.5)
 and the general multistage stochastic optimization problem together with its functional
 equivalence and $T = 0$, $T = 1$ special cases (Section 3.1–3.2) of Paul Dommel and Alois Pichler,
-*Foundations of Multistage Stochastic Programming* (`arXiv:2102.07464v1`).
+*Foundations of Multistage Stochastic Programming* (`arXiv:2102.07464v2`).
 
 ## Main declarations
 
@@ -40,7 +40,7 @@ equivalence and $T = 0$, $T = 1$ special cases (Section 3.1–3.2) of Paul Domme
 
 ## Source correspondence
 
-Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v1`).
+Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v2`).
 
 - Definition 2.6: `generatedSigma`, `IsDecomposableFun`,
   `IsDecomposableFun.finset_piecewise`, `isDecomposableFun_measurable`,

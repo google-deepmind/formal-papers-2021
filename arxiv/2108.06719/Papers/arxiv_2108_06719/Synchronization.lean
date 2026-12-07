@@ -21,7 +21,7 @@ import TauCeti.Analysis.Matrix.L2OpNorm
 /-!
 # Closed-Loop Synchronization via Small-Gain Observer–Controller Composition
 
-Formalizes Section V, Theorem 5.1 (``, lines 1002–1223) and Remark 5.1 of
+Formalizes Section V, Theorem 5.1 (lines 1002–1223) and Remark 5.1 of
 Zhiyong Chen, *Synchronization of Frequency Modulated Multi-Agent Systems*, `arXiv:2108.06719v1`,
 under standard Lean axioms.
 
@@ -29,18 +29,18 @@ under standard Lean axioms.
 
 * `exists_synchronizing_observer_explicit`: explicit uniform observer-parameter form (`observerMu`,
   `observerKappa` with explicit gain `β`) achieving both state and frequency synchronization under
-  the small-gain condition `\eqref{gammapf}` and the observer Lyapunov bound `\eqref{PSSP}` with
+  the small-gain condition Eq. (52) and the observer Lyapunov bound Eq. (10) with
   $\gamma_o = \min(\gamma / 8, \gamma / \sqrt{8 n})$.
-* `exists_synchronizing_observer`: Theorem 5.1 (``) existential `(μ, κ)`
+* `exists_synchronizing_observer`: Theorem 5.1 existential `(μ, κ)`
   synchronization theorem.
-* `exists_synchronizing_observer_of_lt_inv`: division form `\eqref{gammapf}` when
+* `exists_synchronizing_observer_of_lt_inv`: division form Eq. (52) when
   $0 < \|A\| \|M\|$.
 
 ## Source correspondence
 
-* `FMMAS.tex`, Section V (``,
-  lines 1002–1223): Theorem 5.1 (``), `\eqref{gammapf}`, `\eqref{ini}`,
-  `\eqref{PBpf}`, `\eqref{hatsigmaT}`, `\eqref{sgpf1}`–`\eqref{sgpf2}`, and Remark 5.1.
+* `FMMAS.tex`, Section V (Synchronization of a Frequency Modulated MAS,
+  lines 1002–1223): Theorem 5.1, Eq. (52), Eq. (53),
+  Eq. (54), Eq. (55), Eq. (61)–(62), and Remark 5.1.
 
 ## Formalization notes
 
@@ -49,9 +49,9 @@ under standard Lean axioms.
   with $b_\chi \ge 1$ handles $\pi_i^a = 0$ uniformly.
 * Lines 1055–1057 write strict inequalities for $\|L_i U\| \le \|L U\|$ and
   $\|A \mathbf{1}\| \le \sqrt{n}\|A\|$, which are non-strict when $A = 0$ (e.g. $n = 1$) or $M = 0$;
-  since `\eqref{gammapf}` is strict, $\pi_i^b > 0$ holds unconditionally.
+  since Eq. (52) is strict, $\pi_i^b > 0$ holds unconditionally.
 * Lines 1179–1184 pass $\limsup$ through neighbor sums via $\|A\|$; the formalization proves
-  `\eqref{sgpf1}` rigorously using Schur-weighted composite observer Lyapunov functions
+  Eq. (61) rigorously using Schur-weighted composite observer Lyapunov functions
   (`exists_nonneg_matrix_schur_weights`).
 -/
 

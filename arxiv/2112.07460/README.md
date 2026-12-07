@@ -1,22 +1,24 @@
-# Abadie Condition for Infinite Programming Problems under `RCRCQ+` (`arXiv:2112.07460v1`)
+# Abadie Condition for Infinite Programming Problems under `RCRCQ+` (`arXiv:2112.07460v5`)
 
-Lean 4 formalization of Ewa M. Bednarczuk, Krzysztof W. Leśniewski, and Krzysztof E. Rutkowski, *"Abadie condition for infinite programming problems under Relaxed Constant Rank Constraint Qualification Plus"* (`arXiv:2112.07460v1`).
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Ewa M. Bednarczuk, Krzysztof W. Leśniewski, and Krzysztof E. Rutkowski, *"Abadie condition for infinite programming problems under Relaxed Constant Rank Constraint Qualification Plus"* (`arXiv:2112.07460v5`).
 
 ## Scope
 
-Every definition, construction, remark, example, lemma, proposition, and theorem in `atricle_arxiv.tex` (`arXiv:2112.07460v1`) is formalized inside `namespace Papers.arxiv_2112_07460` and proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero custom axioms, zero `megatheorem`s, and zero `sorry`s. Three compiled claims in Sections 4, 6, and 7 require minor neighborhood-shrinking, complementability, or `d = 0` boundary refinements; each is documented in `## Formalization Notes` alongside a compiling counterexample on canonical carriers and a proved adjusted formulation.
+Every definition, construction, remark, example, lemma, proposition, and theorem in `atricle_arxiv.tex` (`arXiv:2112.07460v5`) is formalized inside `namespace Papers.arxiv_2112_07460` and proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero custom axioms, zero `megatheorem`s, and zero `sorry`s. Three compiled claims in Sections 4, 6, and 7 require minor neighborhood-shrinking, complementability, or `d = 0` boundary refinements; each is documented in `## Formalization Notes` alongside a compiling counterexample on canonical carriers and a proved adjusted formulation.
 
 ## Formalization Notes
 
 - **Title**: *Abadie condition for infinite programming problems under Relaxed Constant Rank Constraint Qualification Plus*
 - **Authors**: Ewa M. Bednarczuk, Krzysztof W. Leśniewski, Krzysztof E. Rutkowski
-- **Source**: `arXiv:2112.07460v1` (`atricle_arxiv.tex`)
+- **Source**: `arXiv:2112.07460v5` (`atricle_arxiv.tex`)
 
 ---
 
 ### Item 1: Unshrunk Neighborhood `V(x_0)` vs. Shrunk Neighborhood `U_0 ⊆ V(x_0)` in Section 4
 
-- **Compiled source locations** (`arXiv:2112.07460v1`, `atricle_arxiv.tex`):
+- **Compiled source locations** (`arXiv:2112.07460v5`, `atricle_arxiv.tex`):
   - Remark 4.4 (lines 1224–1244), claiming `\ker(Df_i(x)_{i \in J}) = \ker(Df_i(x_0)_{i \in J})` for all `x \in V(x_0)` under `CRC`;
   - Lemma 4.1 (lines 1261–1309), claiming `x`-independent coefficients `(\beta_j(e))_{j \in J_2}` expanding `Df_i(x)(e)` on all `e \in E` and all `x \in V(x_0)`;
   - Proposition 4.7 (lines 1523–1556), claiming that for the fixed basepoint complement `E_1 = \overline{\mathrm{span}}\{Df_i(x_0)^* \mid i \in J_2\}`, the restriction `Df(x)|_{E_1} : E_1 \to Df(x)(E)` is a topological isomorphism on the entire given `CRC+` neighborhood `V(x_0)`.
@@ -35,7 +37,7 @@ Every definition, construction, remark, example, lemma, proposition, and theorem
 
 ### Item 2: Predual Section and Kernel Complementation on Reflexive Banach Spaces
 
-- **Compiled source locations** (`arXiv:2112.07460v1`, `atricle_arxiv.tex`):
+- **Compiled source locations** (`arXiv:2112.07460v5`, `atricle_arxiv.tex`):
   - Corollary 4.3 ( Section 4, lines 1207–1222), asserting that on any reflexive Banach space `E`, if `(Df_i(x_0))_{i \in J_2}` is a Besselian basis of `X_1 = \overline{\mathrm{span}}\{Df_i(x_0) \mid i \in J_1\}`, then `E = E_1 \oplus \ker Df(x_0)` splits automatically without assuming Condition `(iii)` (`Df_i(x_0)^* \in E`);
   - Remark 6.3 (Section 6, lines 2011–2040), asserting that when `E` is reflexive, `RCRCQ+` reduces to `CRC`, closedness of `(Dg_i(x_0))_{i \in J_2}(E)` in `Y(J_2)`, and Besselianity, omitting Condition 6 (`Dg_i(x_0)^* \in E`, i.e., `HasSubsetDualSection X_1`).
 - **Mathematical analysis**:
@@ -50,7 +52,7 @@ Every definition, construction, remark, example, lemma, proposition, and theorem
 
 ### Item 3: Condition `(H1)` at the Boundary Direction `d = 0 ∈ Γ_ℱ(0)` in Example 7.1
 
-- **Compiled source location** (`arXiv:2112.07460v1`, `atricle_arxiv.tex`):
+- **Compiled source location** (`arXiv:2112.07460v5`, `atricle_arxiv.tex`):
   - Example 7.1 (Section 7, lines 2061–2088), asserting that for `h : \mathbb{R} \to \ell^p` (`1 \le p < \infty`) with `h_i(x) = a_i x^2 + b_i x + c_i` (`a_i \le 0`, `b_i > 0`, `c_{2k} = 0`, `c_{2k+1} < 0`) at `x_0 = 0`, Condition `(H1)` holds on `\Gamma_{\mathcal{F}}(0) = (-\infty, 0]`.
 - **Mathematical analysis**:
   In lines 2084–2088, the verification of `(H1)` writes `b_i \cdot d < 0` for `i \in I_1 \setminus I(0, d)`, which holds for every strictly negative direction `d < 0` (`I(0, d) = \emptyset`), and `HoldsAbadieCQ` indeed holds at `0` (`\mathcal{T}_{\mathcal{F}}(0) = \Gamma_{\mathcal{F}}(0) = (-\infty, 0]`). However, `d = 0` also belongs to `\Gamma_{\mathcal{F}}(0)`, and at `d = 0` one has `I(0, 0) = I(0) = \{2k \mid k \in \mathbb{N}\}`, so `I_1 \setminus I(0, 0)` is the set of odd indices. If `|c_{2k+1}| / b_{2k+1} \to 0` as `k \to \infty`, then along `r(t) = t^2` (`|r(t)| / t \to 0`), for every `t > 0` sufficiently large odd indices satisfy `h_{2k+1}(t^2) = a_{2k+1} t^4 + b_{2k+1} t^2 + c_{2k+1} > 0`.
@@ -65,7 +67,7 @@ Every definition, construction, remark, example, lemma, proposition, and theorem
 - **Title**: *Abadie condition for infinite programming problems under Relaxed Constant Rank Constraint Qualification Plus*
 - **Author(s)**: Ewa M. Bednarczuk, Krzysztof W. Leśniewski, Krzysztof E. Rutkowski
 - **Copyright**: Copyright © 2021 Ewa M. Bednarczuk, Krzysztof W. Leśniewski, Krzysztof E. Rutkowski (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.07460 (`arXiv:2112.07460v1`); arXiv math.AT (2021)
+- **Source**: https://arxiv.org/abs/2112.07460 (`arXiv:2112.07460v5`); arXiv math.AT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

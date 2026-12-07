@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bayan Al-Nahhas, Mohanad Obeed, Anas
    Chaaban, Md. Jahangir Hossain, "RIS-Aided Cell-Free Massive MIMO: Performance Analysis and
-   Competitiveness", arXiv:2105.02986 (v1), https://arxiv.org/abs/2105.02986. Original paper
+   Competitiveness", arXiv:2105.02986 (v2), https://arxiv.org/abs/2105.02986. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Probability.Independence.Integration
 
 This module constructs the canonical product probability space `RisSystemSpace` and product
 probability measure `risSystemMeasure` carrying all five independent stochastic families of
-`arXiv:2105.02986v1`: user-to-RIS Rayleigh channels $\mathbf{h}_{2,k}^s$, direct channels
+`arXiv:2105.02986v2`: user-to-RIS Rayleigh channels $\mathbf{h}_{2,k}^s$, direct channels
 $h_{d,k}^m$, uplink pilot additive noise $\mathbf{w}_m$, downlink user data symbols $s_k$, and
 downlink receiver noise $n_k$, together with their canonical `HasLaw`, `iIndepFun`, `IndepFun`,
 and second-moment identities under standard Lean axioms.
@@ -62,7 +62,7 @@ namespace Papers.arxiv_2105_02986
 /-! ### Canonical product probability space for the RIS-CF-mMIMO system -/
 
 /-- Canonical product sample space carrying all five independent stochastic families of
-`arXiv:2105.02986v1`: user-to-RIS links $\mathbf{h}_{2,k}^s$, direct links $h_{d,k}^m$, uplink
+`arXiv:2105.02986v2`: user-to-RIS links $\mathbf{h}_{2,k}^s$, direct links $h_{d,k}^m$, uplink
 pilot noise $\mathbf{w}_m$, message symbols $s_k$, and receiver noise $n_k$. -/
 abbrev RisSystemSpace (M K S N τc : ℕ) : Type :=
   (((Fin S × Fin K → Fin N → ℂ) × (Fin M × Fin K → ℂ)) × (Fin M → Fin τc → ℂ)) ×

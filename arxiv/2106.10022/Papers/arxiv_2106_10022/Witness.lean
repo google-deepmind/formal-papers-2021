@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Luofeng Liao, Li Shen, Jia Duan, Mladen
    Kolar, Dacheng Tao, "Local AdaGrad-Type Algorithm for Stochastic Convex-Concave
-   Optimization", arXiv:2106.10022 (v1), https://arxiv.org/abs/2106.10022. Original paper
+   Optimization", arXiv:2106.10022 (v2), https://arxiv.org/abs/2106.10022. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -59,7 +59,7 @@ hypotheses of Theorems 1, 2, 5, and Remark 2 are jointly satisfiable under stand
 
 Instantiates the bilinear saddle-point framework of Section 4.1 (`\eqref{spp-bilinear}`) together
 with Assumptions 1–4 and the homogeneous Gaussian noise model of Remark 2 in `sn-article.tex`
-(`arXiv:2106.10022v1`).
+(`arXiv:2106.10022v2`).
 
 ## Formalization Notes
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohit Lal Bera, Sergi Julià-Farré, Maciej
    Lewenstein, Manabendra Nath Bera, "Quantum Heat Engines with Carnot Efficiency at Maximum
-   Power", arXiv:2106.01193 (v1), https://arxiv.org/abs/2106.01193, DOI:
+   Power", arXiv:2106.01193 (v3), https://arxiv.org/abs/2106.01193, DOI:
    https://doi.org/10.1103/PhysRevResearch.4.013157. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -26,7 +26,7 @@ import PaperLib.InformationTheory.QuantumEntropy.Multipartite
 
 This module formalizes the quantum-thermodynamic framework of a quantum heat engine operating in a
 one-step cycle via semi-local thermal operations (SLTOs), together with the large-bath typicality
-and microcanonical degeneracy scaling properties, from `arXiv:2106.01193v1`. All declarations are
+and microcanonical degeneracy scaling properties, from `arXiv:2106.01193v3`. All declarations are
 stated on canonical finite-dimensional matrix algebras `Matrix m m ℂ` and proved unconditionally
 under standard Lean axioms.
 
@@ -59,7 +59,7 @@ under standard Lean axioms.
 
 ## Source correspondence
 
-`QuantSup_PowerEff_PRR_V22.tex` (`arXiv:2106.01193v1`):
+`QuantSup_PowerEff_PRR_V22.tex` (`arXiv:2106.01193v3`):
 - Section II, `\label{eqmt:slto-commutationTemp}`: SLTO Stinespring channel,
   strict conservation of all energy and weighted-energy moments, semi-Gibbs fixed point, reversible
   entropy-exchange balance, and one-step cyclic swap Carnot decomposition.

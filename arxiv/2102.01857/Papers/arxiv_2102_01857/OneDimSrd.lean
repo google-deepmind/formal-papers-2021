@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrew Giuliani, "A two-dimensional
    stabilized discontinuous Galerkin method on curvilinear embedded boundary grids",
-   arXiv:2102.01857 (v1), https://arxiv.org/abs/2102.01857. Original paper copyright (c) 2021
+   arXiv:2102.01857 (v2), https://arxiv.org/abs/2102.01857. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 Curvilinear mesh-generation geometry, edge Gauss–Legendre quadrature, background-grid CFL
 conditions, 1D FV-SRD and modal DG-SRD on the 7-cell nonuniform model grid, and the supplementary
-1D convergence test problem and nonuniform grid families of Giuliani (`arXiv:2102.01857v1`,
+1D convergence test problem and nonuniform grid families of Giuliani (`arXiv:2102.01857v2`,
 `main.tex` §§2.1–2.3, §3, §6 and `supplementary_materials.pdf` §S1).
 
 ## Main declarations

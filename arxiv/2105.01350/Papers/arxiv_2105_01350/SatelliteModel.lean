@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Onur Günlü, Ueli Maurer, João Ribeiro,
-   "Effects of Quantization on the Multiple-Round Secret-Key Capacity", arXiv:2105.01350 (v1),
+   "Effects of Quantization on the Multiple-Round Secret-Key Capacity", arXiv:2105.01350 (v3),
    https://arxiv.org/abs/2105.01350. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import TauCeti.Probability.Distributions.Gaussian.Cdf
 This module formalizes the satellite secret-key (SK) agreement BPSK+AWGN source model,
 one-bit uniform quantizer, Gaussian-to-BSC crossover probabilities `ε` and `γ`, single-letter
 joint quantized distribution, and bit-scaled entropy and conditional mutual information for
-Günlü, Maurer, and Ribeiro (`arXiv:2105.01350v1`, Section II and Section III), proved under
+Günlü, Maurer, and Ribeiro (`arXiv:2105.01350v3`, Section II and Section III), proved under
 standard Lean axioms.
 
 ## Main declarations
@@ -44,7 +44,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2105.01350v1`, Section II (Fig. 1 ``), Section III
+- `arXiv:2105.01350v3`, Section II (Fig. 1 ``), Section III
   (``, Eqs. (6)–(7)).
 
 ## Formalization Notes

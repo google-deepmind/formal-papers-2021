@@ -28,7 +28,7 @@ import TauCeti.MeasureTheory.Integral.Pi
 Formalization of the microscopic KMP energy-redistribution dynamics and exponential product
 reversibility from Section 10 (`\label{sap3}`, *KMP model*, lines 2534–2614) of Angèle Bouley and
 Claudio Landim, *Thermodynamics of nonequilibrium driven diffusive systems in weak contact with
-boundary reservoirs* (`arXiv:2112.01091v1`), proved under standard Lean axioms:
+boundary reservoirs* (`arXiv:2112.01091v2`), proved under standard Lean axioms:
 
 1. **Microscopic KMP operators and generator** (`kmpBondRedistrib`, `kmpSiteReplace`,
    `kmpExtNeighbors`, `kmpBulkGen`, `kmpBdGen`, `kmpGen`, `kmpProdMeasure`,

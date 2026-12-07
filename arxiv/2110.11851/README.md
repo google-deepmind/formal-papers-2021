@@ -1,5 +1,7 @@
 # Voting Algorithms for Unique Games on Complete Graphs (`arXiv:2110.11851`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of *Voting algorithms for unique games on complete graphs* by
 Antoine Méot, Arnaud de Mesmay, Moritz Mühlenthaler, and Alantha Newman (`arXiv:2110.11851`),
 proved strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero
@@ -12,49 +14,18 @@ Lean axioms. One even-`n` tie-breaking discrepancy in Lemma 3.3 is documented wi
 counterexample and sharp repair from which all downstream complete-graph results follow verbatim.
 Four closely coupled everywhere-dense claims in Section 3.5 / Appendix B (`Claim B.4`, `Claim B.5`,
 `Lemma B.1`, and `Theorem 3.9`) are false as stated on complete tripartite graphs `K_{t,t,t}`
-(`δ = 1/3`) and are formally refuted under standard Lean axioms (see `## Refuted Key Results` and
-`## Formalization Notes`), alongside proved repaired everywhere-dense bounds in `DenseVoting.lean`.
+(`δ = 1/3`) and are formally negated under standard Lean axioms (see `## Formalization Notes`),
+alongside proved repaired everywhere-dense bounds in `DenseVoting.lean`.
 
 ## Source & Attribution
 
 - **Title**: *Voting algorithms for unique games on complete graphs*
 - **Author(s)**: Antoine Méot, Arnaud de Mesmay, Moritz Mühlenthaler, Alantha Newman
 - **Copyright**: Copyright © 2021 Antoine Méot, Arnaud de Mesmay, Moritz Mühlenthaler, Alantha Newman (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.11851 (`arXiv:2110.11851`)
+- **Source**: https://arxiv.org/abs/2110.11851 (`arXiv:2110.11851v2`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-All four refuted statements occur in the everywhere-dense extension (Section 3.5 and Appendix B) on
-well-posed definitions (`IsEverywhereDense`, `UniqueGamesInstance.denseVotingBestVal`). Standing
-hypotheses are jointly inhabited by `Papers.arxiv_2110_11851.tripartite_nonvacuity`
-(`K_{200,200,200}`, `δ = 1/3`, `ε = 306 / 120000`, `ε + δ < 1/2`, `q = 2`).
-
-- **Claim B.4 (`main.tex:1245–1248`, `arXiv:2110.11851`)** — refuted under
-  standard Lean axioms by `Papers.arxiv_2110_11851.refute_dense_charges` (on
-  `tripartiteCounterexample 40`, `n = 120`, `δ = 1/3`, optimal assignment `OPT ≡ 0`, pivot
-  `p = (0, 39)` with `r = 0 ≤ ε d(p)`, flipped vertex `v₁ = (1, 0)` incurs exact net charge `36`
-  for every plurality tie-breaking rule, exceeding both `2r + f = 2` and `2ε(n - 1) + ενn < 15`).
-- **Claim B.5 (`main.tex:1303–1306`, `arXiv:2110.11851`)** — refuted under standard Lean axioms by
-  `Papers.arxiv_2110_11851.refute_dense_main_lemma` (second inequality on
-  `tripartiteCounterexample 200`, `n = 600`, `δ = 1/3`, `OPT_val = 306`, `VAL = 502` for every
-  plurality rule).
-- **Lemma B.1 (`main.tex:1144–1149`, `arXiv:2110.11851`)** — refuted
-  under standard Lean axioms by `Papers.arxiv_2110_11851.refute_dense_main_lemma` (first
-  inequality on `tripartiteCounterexample 200`, where
-  `OPT_val * (1 + 2ν(2+ν)ε/(1-δ)) < 502 = VAL` for every plurality rule).
-- **Theorem 3.9 (`main.tex:859–865`, `arXiv:2110.11851`)** — refuted under
-  standard Lean axioms by `Papers.arxiv_2110_11851.refute_dense_main_theorem`: for *any*
-  function `c : ℝ → ℝ` having any finite right limit `L` as `ε → 0⁺` (including `L = 16`), there
-  exist `t ≥ 16` and `ε ∈ (0, 1/2)` such that `tripartiteCounterexample t` is
-  `(1 - ε)`-satisfiable and `(1 - 1/3)`-everywhere-dense yet
-  `m * (ε + c ε * ε^2) / (1 - δ) < denseVotingBestVal tie` for every plurality rule `tie`
-  (asymptotically `VAL / m = (5/12) / k` whereas `ε / (1 - δ) = (3/8) / k`, a constant factor
-  `10/9` gap as `ε → 0`).
-
-Downstream results not formalized (depend on refuted Claim B.4 / Claim B.5 / Lemma B.1 / Theorem 3.9): None outside Section 3.5 / Appendix B. Theorem 4.2 in Section 4 relies solely on the complete-graph Lemma 3.2 (`voting_main_lemma`), which is proved in full.
 
 ## Formalization Notes
 
@@ -78,21 +49,46 @@ Downstream results not formalized (depend on refuted Claim B.4 / Claim B.5 / Lem
    `main.tex:859–865, 1144–1306`, `arXiv:2110.11851`) — missing abstaining-neighbor charges:**
    In the proof of Claim B.4 (`main.tex:1265–1299`), the charging analysis counts edges from a
    flipped vertex `v` to the voting set `N_p ∩ N_v`, accounting for `≤ 2r + f` charges, but does
-   not include edges between `v` and *abstaining* neighbors `u ∈ N_v \ N_p` (of which there can be
-   up to `δ n` in a `(1 - δ)`-everywhere-dense graph). On the complete tripartite graph `K_{t,t,t}`
-   (`δ = 1/3`, `tripartiteCounterexample t` in `DenseCounterexample.lean`), placing `t/2 + 2` red
-   edges between a single vertex `v₁` in part 1 and part 2 (and similarly for one special vertex in
-   each part) gives `OPT_val = 3(t/2 + 2)`, while for every pivot `p` and every plurality rule
-   `tie`, at least one special vertex flips and breaks its `t - (t/2 + 2)` green edges to
-   abstaining neighbors in `p`'s own part, producing `VAL = 5t/2 + 2` (`VAL / OPT_val → 5/3`,
-   exceeding `1/(1 - δ) = 3/2` even as `ε → 0`). All standing hypotheses are jointly inhabited by
-   `Papers.arxiv_2110_11851.tripartite_nonvacuity`, and the four claims are formally refuted
-   under standard Lean axioms by `Papers.arxiv_2110_11851.refute_dense_charges`,
-   `Papers.arxiv_2110_11851.refute_dense_main_lemma`, and
-   `Papers.arxiv_2110_11851.refute_dense_main_theorem`. In addition, `DenseVoting.lean` proves
-   the sound Claims B.2–B.3 (`dense_not_flipped_of_not_flippable`, `dense_card_flippable_le`) and
-   the repaired bounds incorporating the `δ n` abstaining-neighbor term
-   (`dense_charge_le_repaired`, `dense_val_sub_opt_le_repaired`).
+   not include edges between `v` and *abstaining* neighbors `u ∈ N_v \ N_p` (of which there can
+   be up to `δ n` in a `(1 - δ)`-everywhere-dense graph). On the complete tripartite graph
+   `K_{t,t,t}` (`δ = 1/3`, `tripartiteCounterexample t` in `DenseCounterexample.lean`), placing
+   `t/2 + 2` red edges between a single vertex `v₁` in part 1 and part 2 (and similarly for one
+   special vertex in each part) gives `OPT_val = 3(t/2 + 2)`, while for every pivot `p` and every
+   plurality rule `tie`, at least one special vertex flips and breaks its `t - (t/2 + 2)` green
+   edges to abstaining neighbors in `p`'s own part, producing `VAL = 5t/2 + 2`
+   (`VAL / OPT_val → 5/3`, exceeding `1/(1 - δ) = 3/2` even as `ε → 0`).
+
+   On the well-posed definitions `IsEverywhereDense` and `UniqueGamesInstance.denseVotingBestVal`,
+   all standing hypotheses are jointly inhabited by `Papers.arxiv_2110_11851.tripartite_nonvacuity`
+   (`K_{200,200,200}`, `δ = 1/3`, `ε = 306 / 120000`, `ε + δ < 1/2`, `q = 2`), and the literal
+   statements of all four claims are negated under standard Lean axioms:
+   - **Claim B.4 (`main.tex:1245–1248`, `arXiv:2110.11851`)** — negated under standard Lean axioms
+     by `Papers.arxiv_2110_11851.refute_dense_charges` (on `tripartiteCounterexample 40`, `n = 120`,
+     `δ = 1/3`, optimal assignment `OPT ≡ 0`, pivot `p = (0, 39)` with `r = 0 ≤ ε d(p)`, flipped
+     vertex `v₁ = (1, 0)` incurs exact net charge `36` for every plurality tie-breaking rule,
+     exceeding both `2r + f = 2` and `2ε(n - 1) + ενn < 15`).
+   - **Claim B.5 (`main.tex:1303–1306`, `arXiv:2110.11851`)** — negated under standard Lean axioms
+     by `Papers.arxiv_2110_11851.refute_dense_main_lemma` (second inequality on
+     `tripartiteCounterexample 200`, `n = 600`, `δ = 1/3`, `OPT_val = 306`, `VAL = 502` for every
+     plurality rule).
+   - **Lemma B.1 (`main.tex:1144–1149`, `arXiv:2110.11851`)** — negated under standard Lean axioms
+     by `Papers.arxiv_2110_11851.refute_dense_main_lemma` (first inequality on
+     `tripartiteCounterexample 200`, where
+     `OPT_val * (1 + 2ν(2+ν)ε/(1-δ)) < 502 = VAL` for every plurality rule).
+   - **Theorem 3.9 (`main.tex:859–865`, `arXiv:2110.11851`)** — negated under standard Lean axioms
+     by `Papers.arxiv_2110_11851.refute_dense_main_theorem`: for *any* function `c : ℝ → ℝ` having
+     any finite right limit `L` as `ε → 0⁺` (including `L = 16`), there exist `t ≥ 16` and
+     `ε ∈ (0, 1/2)` such that `tripartiteCounterexample t` is `(1 - ε)`-satisfiable and
+     `(1 - 1/3)`-everywhere-dense yet `m * (ε + c ε * ε^2) / (1 - δ) < denseVotingBestVal tie`
+     for every plurality rule `tie` (asymptotically `VAL / m = (5/12) / k` whereas
+     `ε / (1 - δ) = (3/8) / k`, a constant factor `10/9` gap as `ε → 0`).
+
+   No downstream results outside Section 3.5 / Appendix B depend on `Claim B.4`, `Claim B.5`,
+   `Lemma B.1`, or `Theorem 3.9`; in particular, Theorem 4.2 in Section 4 relies solely on the
+   complete-graph Lemma 3.2 (`voting_main_lemma`), which is proved in full. In addition,
+   `DenseVoting.lean` proves the sound Claims B.2–B.3 (`dense_not_flipped_of_not_flippable`,
+   `dense_card_flippable_le`) and the repaired bounds incorporating the `δ n` abstaining-neighbor
+   term (`dense_charge_le_repaired`, `dense_val_sub_opt_le_repaired`).
 
 3. **Theorem 5.1 (`main.tex:941–944, 1349–1380`, `arXiv:2110.11851`) —
    intra-group constraints for `q = 3`:**

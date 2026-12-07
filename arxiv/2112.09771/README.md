@@ -1,5 +1,7 @@
 # Privacy Leakage over Dependent Attributes in One-Sided Differential Privacy (`arXiv:2112.09771v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of `arXiv:2112.09771v1` (*Privacy Leakage over Dependent Attributes in One-Sided Differential Privacy*, Phillip Lee and Kevin Smith, 2021). Every definition, lemma, theorem, corollary, mutual-information identity, and optimization property in the paper is formalized inside `namespace Papers.arxiv_2112_09771` and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no external megatheorem axioms or conditional conjecture hypotheses.
 
 ## Formalization Notes

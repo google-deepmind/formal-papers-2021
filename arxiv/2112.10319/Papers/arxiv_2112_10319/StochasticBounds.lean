@@ -15,7 +15,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Yue Ju, Tianshi Chen, Biqiang Mu, and
 Lennart Ljung, "A Tutorial on Asymptotic Properties of Regularized Least Squares Estimator
-for Finite Impulse Response Model", arXiv:2112.10319 (v1), https://arxiv.org/abs/2112.10319.
+for Finite Impulse Response Model", arXiv:2112.10319 (v2), https://arxiv.org/abs/2112.10319.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -34,7 +34,7 @@ import TauCeti.Probability.Independence.InfinitePi
 # Almost Sure Sample-Average Bounds and Centered Product Moment Bounds
 
 This module formalizes the concluding Appendix B stochastic limit and moment lemmas for
-`arXiv:2112.10319v1` (`Tutorial_ls_estimator.tex`, lines 2066–2195):
+`arXiv:2112.10319v2` (`Tutorial_ls_estimator.tex`, lines 2066–2195):
 
 1. **Almost sure vanishing of sample averages under uniform shifted-block second-moment bounds**:
    repaired `ℕ`-indexed and `ℤ`-indexed strong-law bounds via subsequence Borel–Cantelli along
@@ -81,7 +81,7 @@ This module formalizes the concluding Appendix B stochastic limit and moment lem
 
 1. **Appendix B, Lemma B.27
    (`\label{lemma:Almost Sure Convergence for Statistics with Bounded Expectation}`,
-   `arXiv:2112.10319v1`, lines 2066–2141)**:
+   `arXiv:2112.10319v2`, lines 2066–2141)**:
    Equation (2069) states only the prefix bound `𝔼[(∑_{t=1}^N s̃(t))^2] ≤ C_s N`, whereas the
    proof step in lines 2121–2129 applies that bound to shifted block sums `∑_{t=N^2+1}^k s̃(t)`
    and treats the random maximizer `k_N` over `N^2 ≤ k ≤ (N + 1)^2` as deterministic inside the
@@ -91,7 +91,7 @@ This module formalizes the concluding Appendix B stochastic limit and moment lem
    2B.2, and as supplied by Lemma B.25 at every call site in the paper) yields the intended almost
    sure limit (`FIRLeastSquares.tendstoAE_avg_zero_of_shifted_sum_sq_le`,
    `FIRLeastSquares.tendstoAE_avg_zero_of_shifted_sum_sq_le_int`).
-2. **Appendix B, Lemma B.28 (`\label{lemma:bounded result}`, `arXiv:2112.10319v1`,
+2. **Appendix B, Lemma B.28 (`\label{lemma:bounded result}`, `arXiv:2112.10319v2`,
    lines 2144–2194)**:
    The lemma statement assumes bounded moments of order `4 + δ` on `β_i` and `γ_i` and concludes
    `𝔼‖X‖_2^(2 + δ) ≤ C_{βγ}`, whereas Cauchy–Schwarz in line 2169 bounds `𝔼|β_i γ_i|^(2 + δ)` by

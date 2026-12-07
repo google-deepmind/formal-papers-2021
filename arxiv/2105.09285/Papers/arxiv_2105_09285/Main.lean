@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alexey Muranov, "Proof of Cayley-Hamilton
-   theorem using polynomials over the algebra of module endomorphisms", arXiv:2105.09285 (v1),
+   theorem using polynomials over the algebra of module endomorphisms", arXiv:2105.09285 (v2),
    https://arxiv.org/abs/2105.09285, DOI: https://doi.org/10.1016/j.laa.2022.03.012. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -23,7 +23,7 @@ import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 # Proof of the Cayley–Hamilton theorem and multivariate generalization
 
 This module completes the formalization of Alexey Muranov, *Proof of Cayley-Hamilton theorem using
-polynomials over the algebra of module endomorphisms* (`arXiv:2105.09285v1`):
+polynomials over the algebra of module endomorphisms* (`arXiv:2105.09285v2`):
 
 1. **Characteristic endomorphism and characteristic polynomial** (Section 2):
    For an endomorphism `a : Module.End R M` of a finite-rank free `R`-module `M`, we define
@@ -73,7 +73,7 @@ polynomials over the algebra of module endomorphisms* (`arXiv:2105.09285v1`):
 ## Source correspondence
 
 Corresponds to Sections 1–4 (`paper_2021-poCHtupotaome.tex`, lines 60–85, 166–190, 233–293) of
-`arXiv:2105.09285v1`.
+`arXiv:2105.09285v2`.
 
 ## Formalization Notes
 

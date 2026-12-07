@@ -1,5 +1,7 @@
 # Tameness and the Power of Programs over Monoids in DA (`arXiv:2101.07495`)
 
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization, verified under standard Lean axioms, of **Nathan Grosshans, Pierre McKenzie, and Luc Segoufin**, *"Tameness and the power of programs over monoids in DA"* (`arXiv:2101.07495`; *Logical Methods in Computer Science*, Volume 18, Issue 3, August 2, 2022, `doi:10.46298/lmcs-18(3:14)2022`).
 
 All compiled definitions, lemmas, propositions, theorems, claims, and open-conjecture statements of `arXiv:2101.07495` are formalized in `namespace Papers.arxiv_2101_07495` (exported via `Papers/arxiv_2101_07495.lean`) on top of canonical `Mathlib`, `Cslib`, `CslibFrontier`, and `PaperLib` carriers. Theorem, proposition, lemma, definition, conjecture, and claim numbers below follow the published LMCS shared section-counter numbering. Two minor boundary conditions in Proposition 3.4 ($\mathbf{V} \neq \mathbf{I}$) and Claim 5.4 ($n > 0 \lor l = 0$) are documented with compiling counterexamples and sharp repairs in [Formalization Notes](#formalization-notes); all main theorems (including Proposition 3.2, Proposition 3.5, Theorem 4.1, Proposition 5.5, and Proposition 5.6) hold as stated.
@@ -9,7 +11,7 @@ All compiled definitions, lemmas, propositions, theorems, claims, and open-conje
 - **Title**: *Tameness and the power of programs over monoids in DA*
 - **Author(s)**: Nathan Grosshans, Pierre McKenzie, Luc Segoufin
 - **Copyright**: Copyright © 2022 Nathan Grosshans, Pierre McKenzie, Luc Segoufin (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.07495 (`arXiv:2101.07495`); DOI: https://doi.org/10.46298/lmcs-18(3:14)2022; Logical Methods in Computer Science, Volume 18, Issue 3 (August 2, 2022) lmcs:7110
+- **Source**: https://arxiv.org/abs/2101.07495 (`arXiv:2101.07495v5`); DOI: https://doi.org/10.46298/lmcs-18(3:14)2022; Logical Methods in Computer Science, Volume 18, Issue 3 (August 2, 2022) lmcs:7110
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

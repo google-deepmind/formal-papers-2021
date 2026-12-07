@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Onur Günlü, Ueli Maurer, João Ribeiro,
-   "Effects of Quantization on the Multiple-Round Secret-Key Capacity", arXiv:2105.01350 (v1),
+   "Effects of Quantization on the Multiple-Round Secret-Key Capacity", arXiv:2105.01350 (v3),
    https://arxiv.org/abs/2105.01350. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.Order.Filter.AtTopBot.Basic
 # Multi-Round Secret-Key Converse and Capacity Upper Bounds
 
 This module proves the multiple-round interactive secret-key (SK) converse bound
-`S^q(w, Q) ≤ I(X_q; Y_q | Z_q)` (Maurer 1993, cited in `arXiv:2105.01350v1`, Section III) via
+`S^q(w, Q) ≤ I(X_q; Y_q | Z_q)` (Maurer 1993, cited in `arXiv:2105.01350v3`, Section III) via
 Fano's inequality and the interactive Markov bound from `InteractiveMarkov`, and derives the
 supremum upper bounds, nonnegativity, boundedness, singleton evaluation, and unquantized-Eve
 monotonicity for `quantizedSKCapacity`, `quantizedSKCapacitySet`, `unquantizedEveSKCapacity`,
@@ -34,7 +34,7 @@ and `unquantizedEveSKCapacitySet` under standard Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2105.01350v1`, Section II (Definition 1 ``, Eq. (4)
+- `arXiv:2105.01350v3`, Section II (Definition 1 ``, Eq. (4)
   ``, Remark 1, Corollary 1 ``) and Section III
   (``, lines 403–414, Eq. (5) ``).
 

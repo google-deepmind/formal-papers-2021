@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xuefeng Liu, Mitsuhiro T. Nakao, Shin'ichi
    Oishi, "Computer-assisted proof for the stationary solution existence of the Navier-Stokes
-   equation over 3D domains", arXiv:2101.03727, https://arxiv.org/abs/2101.03727, DOI:
+   equation over 3D domains", arXiv:2101.03727v2, https://arxiv.org/abs/2101.03727v2, DOI:
    https://doi.org/10.1016/j.cnsns.2021.106223. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -11,21 +11,22 @@ module
    original authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2101_03727.EigenvalueAndSubspaceNorm
 public import Papers.arxiv_2101_03727.NakaoInverseBound
 public import Papers.arxiv_2101_03727.NewtonKantorovich
 public import Papers.arxiv_2101_03727.PlumAndGiraultRaviart
 public import Papers.arxiv_2101_03727.StokesPragerSynge
 
+import Papers.arxiv_2101_03727.EigenvalueAndSubspaceNorm
+
 /-!
 # Quantitative Verification Estimates, Saddle-Point Formulation, and End-to-End Existence Theorem
 
-Formalization in Lean under standard Lean axioms of Section 3.3 (`\label{eq:def-M-dual}`, lines
+Formalization in Lean under standard Lean axioms of Section 3.3 (eqs. 24–25, lines
 633–690), Section 4 (Steps 1–4 for $\hat{\mathbf{u}}$,
 $K$, $\delta$, and $G$, lines 693–877),
 and the end-to-end computer-assisted stationary Navier--Stokes existence and uniqueness theorem of
 Xuefeng Liu, Mitsuhiro T. Nakao, and Shin'ichi Oishi, *Computer-assisted proof for the stationary
-solution existence of the Navier--Stokes equation over 3D domains* (`arXiv:2101.03727`).
+solution existence of the Navier--Stokes equation over 3D domains* (`arXiv:2101.03727v2`).
 
 ## Main declarations
 
@@ -38,32 +39,51 @@ solution existence of the Navier--Stokes equation over 3D domains* (`arXiv:2101.
   `Papers.arxiv_2101_03727.abs_convective_left_le_three_mul`,
   `Papers.arxiv_2101_03727.abs_convective_right_le_sqrt_three_mul`,
   `Papers.arxiv_2101_03727.nsNu3Bound`,
+  `Papers.arxiv_2101_03727.nsNu3Bound_def`,
   `Papers.arxiv_2101_03727.nsNu2Bound`,
+  `Papers.arxiv_2101_03727.nsNu2Bound_def`,
   `Papers.arxiv_2101_03727.nsNu1Bound`,
+  `Papers.arxiv_2101_03727.nsNu1Bound_def`,
   `Papers.arxiv_2101_03727.nsInverseNormBound`,
+  `Papers.arxiv_2101_03727.nsInverseNormBound_def`,
+  `Papers.arxiv_2101_03727.one_div_le_nsInverseNormBound`,
   `Papers.arxiv_2101_03727.ns_linearized_invertible_and_inverse_norm_le`.
 * **Step 3 (`\delta`) & End-to-End Verification Theorem**:
   `Papers.arxiv_2101_03727.nsResidualBound`,
+  `Papers.arxiv_2101_03727.nsResidualBound_def`,
   `Papers.arxiv_2101_03727.norm_nsOperator_le_nsResidualBound`,
   `Papers.arxiv_2101_03727.verified_stationary_ns_existence_uniqueness`.
 
 ## Source correspondence
 
-* `manuscript.tex` (`arXiv:2101.03727`):
-  * Section 3.3 (`\label{eq:def-M-dual}`, lines 633–690):
+* `manuscript.tex` (`arXiv:2101.03727v2`):
+  * Section 3.3 (eqs. 24–25, lines 633–690):
     `scottVogeliusSpace`, `mem_scottVogeliusSpace_of_saddle_point`,
     `scottVogelius_tau_eq_opNorm_M`.
   * Section 4.1 (lines 697–709): `approx_sol_mem_scottVogeliusSpace`.
-  * Section 4.2 (`\label{eq:nu_3_estimation}`, lines 710–812): `abs_convective_left_le_three_mul`,
+  * Section 4.2 (lines 710–812): `abs_convective_left_le_three_mul`,
     `abs_convective_right_le_sqrt_three_mul`, `nsNu3Bound`, `nsNu2Bound`, `nsNu1Bound`,
-    `nsInverseNormBound`, `ns_linearized_invertible_and_inverse_norm_le`.
-  * Section 4.3 (`\label{eq:delta_estimation}`, lines 813–850): `nsResidualBound`,
+    `nsInverseNormBound`, `one_div_le_nsInverseNormBound`,
+    `ns_linearized_invertible_and_inverse_norm_le`.
+  * Section 4.3 (lines 813–850): `nsResidualBound`,
     `norm_nsOperator_le_nsResidualBound`.
   * Section 5.3 (lines 1028–1034): `verified_stationary_ns_existence_uniqueness`.
 
 ## Formalization Notes
 
-None.
+To instantiate the sharp repaired Theorem 3 (`nakao_inverse_norm_of_viscosity`) from
+`NakaoInverseBound.lean`, Section 4.2 (`manuscript.tex`, lines 766, 790, 802) is repaired from
+dual $V^\ast$-norm estimates to $(L^2(\Omega))^3$-pivot norm bounds with explicit $1/\varepsilon$
+viscosity scaling:
+1. `nsNu2Bound` is $3 C_P \|\nabla \hat{\mathbf{u}}\|_\infty + \sqrt{3} \|\hat{\mathbf{u}}\|_\infty$
+   (instead of
+   $3 C_P^2 \|\nabla \hat{\mathbf{u}}\|_\infty + \sqrt{3} C_P \|\hat{\mathbf{u}}\|_\infty$).
+2. `nsNu3Bound` is $3 C_h \|\nabla \hat{\mathbf{u}}\|_\infty + \sqrt{3} \|\hat{\mathbf{u}}\|_\infty$
+   (instead of
+   $(3 C_P \|\nabla \hat{\mathbf{u}}\|_\infty + \sqrt{3} \|\hat{\mathbf{u}}\|_\infty) C_h$),
+   changing the asymptotic convergence rate of $\kappa$ from $O(h^{2r})$ to $O(h^r)$.
+3. `nsInverseNormBound` is $\|R\|_2 / \varepsilon$, which always satisfies
+   `1 / ε ≤ nsInverseNormBound ε Cp Ch τ Uinf DUinf` (`one_div_le_nsInverseNormBound`).
 -/
 
 public section
@@ -201,9 +221,9 @@ theorem approx_sol_mem_scottVogeliusSpace
     rw [dirichletDivCLM_apply] at hdiv0
     exact (mem_solenoidalSpace_iff uHat.1).mpr hdiv0
 
-/-- **Section 3.3 Discrete Operator-Norm Reduction (`\label{eq:def-M-dual}`, line 675)**: on a
+/-- **Section 3.3 Discrete Operator-Norm Reduction (lines 661–675)**: on a
 finite-dimensional conforming space `Uh0` with subspace `Vh ≤ Uh0`, if `M, M* : Uh0 →L[ℝ] Uh0`
-both map into `Vh` and satisfy the primal and dual variational problems (eqs. 22–23) with
+both map into `Vh` and satisfy the primal and dual variational problems (eqs. 24–25) with
 respect to a bilinear form `b : Uh0 →ₗ[ℝ] Uh0 →ₗ[ℝ] ℝ` on `Vh`, and `M` restricts to the inverse
 of `T : Vh →L[ℝ] Vh`, then `range(M*) ≤ Vh` and `‖T⁻¹‖ = ‖M‖`. -/
 theorem scottVogelius_tau_eq_opNorm_M
@@ -431,18 +451,33 @@ theorem abs_convective_right_le_sqrt_three_mul (uHat u v : SolenoidalSpace Ω)
     _ = Real.sqrt 3 * Uinf * ‖u‖ * ‖solenoidalToL2CLM v‖ := by ring
 
 /-- Explicit `L²`-pivot orthogonal-subspace upper bound `ν₃ = 3 C_h ‖∇uHat‖_∞ + √3 ‖uHat‖_∞`
-(`‖L_X u_c‖_{L²} ≤ ν₃ ‖u_c‖_V` for `u_c ∈ V_h^⊥`, Section 4.2, line 790). -/
+(`‖L_X u_c‖_{L²} ≤ ν₃ ‖u_c‖_V` for `u_c ∈ V_h^⊥`, repaired Section 4.2, line 790). -/
 def nsNu3Bound (Ch Uinf DUinf : ℝ) : ℝ :=
   3 * Ch * DUinf + Real.sqrt 3 * Uinf
 
-/-- Explicit `L²`-pivot upper bound `ν₂ = 3 C_P ‖∇uHat‖_∞ + √3 ‖uHat‖_∞` (Section 4.2, line 766,
-without the redundant `C_P` dual-embedding factor). -/
+/-- Unfolding formula for `nsNu3Bound`. -/
+theorem nsNu3Bound_def (Ch Uinf DUinf : ℝ) :
+    nsNu3Bound Ch Uinf DUinf = 3 * Ch * DUinf + Real.sqrt 3 * Uinf := by
+  unfold nsNu3Bound; rfl
+
+/-- Explicit `L²`-pivot upper bound `ν₂ = 3 C_P ‖∇uHat‖_∞ + √3 ‖uHat‖_∞` (repaired Section 4.2,
+line 766, without the redundant `C_P` dual-embedding factor). -/
 def nsNu2Bound (Cp Uinf DUinf : ℝ) : ℝ :=
   3 * Cp * DUinf + Real.sqrt 3 * Uinf
+
+/-- Unfolding formula for `nsNu2Bound`. -/
+theorem nsNu2Bound_def (Cp Uinf DUinf : ℝ) :
+    nsNu2Bound Cp Uinf DUinf = 3 * Cp * DUinf + Real.sqrt 3 * Uinf := by
+  unfold nsNu2Bound; rfl
 
 /-- Explicit upper bound `ν₁ = (3 C_P ‖∇uHat‖_∞ + √3 ‖uHat‖_∞) C_h / ε` (Section 4.2, line 740). -/
 def nsNu1Bound (ε Cp Ch Uinf DUinf : ℝ) : ℝ :=
   (3 * Cp * DUinf + Real.sqrt 3 * Uinf) * Ch / ε
+
+/-- Unfolding formula for `nsNu1Bound`. -/
+theorem nsNu1Bound_def (ε Cp Ch Uinf DUinf : ℝ) :
+    nsNu1Bound ε Cp Ch Uinf DUinf = (3 * Cp * DUinf + Real.sqrt 3 * Uinf) * Ch / ε := by
+  unfold nsNu1Bound; rfl
 
 /-- Explicit inverse-operator norm bound `K = ‖R‖₂ / ε` obtained from Nakao's theorem with
 `C_{h,𝒜} = C_h / ε` (Section 2.1 Theorem 3 & Section 4.2, lines 485, 740, 800). -/
@@ -450,6 +485,32 @@ def nsInverseNormBound (ε Cp Ch τ Uinf DUinf : ℝ) : ℝ :=
   matrixSpectralNorm2
     (nakaoMatrix τ (nsNu1Bound ε Cp Ch Uinf DUinf) (nsNu2Bound Cp Uinf DUinf)
       (nsNu3Bound Ch Uinf DUinf) (Ch / ε)) / ε
+
+/-- Unfolding formula for `nsInverseNormBound`. -/
+theorem nsInverseNormBound_def (ε Cp Ch τ Uinf DUinf : ℝ) :
+    nsInverseNormBound ε Cp Ch τ Uinf DUinf =
+      matrixSpectralNorm2
+        (nakaoMatrix τ (nsNu1Bound ε Cp Ch Uinf DUinf) (nsNu2Bound Cp Uinf DUinf)
+          (nsNu3Bound Ch Uinf DUinf) (Ch / ε)) / ε := by
+  unfold nsInverseNormBound; rfl
+
+/-- Whenever `0 < ε`, `0 ≤ Cp, Ch, τ, Uinf, DUinf`, and the repaired Nakao contraction constant
+satisfies `κ < 1`, the repaired inverse-operator bound satisfies
+`1 / ε ≤ nsInverseNormBound ε Cp Ch τ Uinf DUinf`. -/
+theorem one_div_le_nsInverseNormBound {ε Cp Ch τ Uinf DUinf : ℝ}
+    (hε : 0 < ε) (hCp : 0 ≤ Cp) (hCh : 0 ≤ Ch) (hτ : 0 ≤ τ)
+    (hU : 0 ≤ Uinf) (hDU : 0 ≤ DUinf)
+    (hκ : nakaoKappa τ (nsNu1Bound ε Cp Ch Uinf DUinf) (nsNu2Bound Cp Uinf DUinf)
+      (nsNu3Bound Ch Uinf DUinf) (Ch / ε) < 1) :
+    1 / ε ≤ nsInverseNormBound ε Cp Ch τ Uinf DUinf := by
+  rw [nsInverseNormBound_def, one_div]
+  have hR : 1 ≤ matrixSpectralNorm2 (nakaoMatrix τ (nsNu1Bound ε Cp Ch Uinf DUinf)
+      (nsNu2Bound Cp Uinf DUinf) (nsNu3Bound Ch Uinf DUinf) (Ch / ε)) := by
+    refine one_le_matrixSpectralNorm2_nakaoMatrix hτ ?_ ?_ ?_ (div_nonneg hCh hε.le) hκ
+    · rw [nsNu1Bound_def]; positivity
+    · rw [nsNu2Bound_def]; positivity
+    · rw [nsNu3Bound_def]; positivity
+  simpa [div_eq_mul_inv] using mul_le_mul_of_nonneg_right hR (inv_nonneg.mpr hε.le)
 
 private def nsLinearizedPivotIntegrand (uHat u : SolenoidalSpace Ω) (j : Fin 3) :
     EuclideanSpace ℝ (Fin 3) → ℝ :=
@@ -1153,11 +1214,19 @@ theorem ns_linearized_invertible_and_inverse_norm_le
 
 /-- Explicit residual upper bound
 `δ = ε ‖∇uHat - pHat‖ + C_{0,h} ‖(I - π_h) g‖ + C_P ‖π_h g - ε div pHat‖`
-(`\label{eq:delta_estimation}`, Section 4.3, line 843). -/
+(Section 4.3, line 843). -/
 def nsResidualBound (ε C0h Cp : ℝ) (uHat : SolenoidalSpace Ω) (pHat : HDivMat3 Ω)
     (g : L2Vec3 Ω) (πh : L2Vec3 Ω →L[ℝ] L2Vec3 Ω) : ℝ :=
   ε * ‖solenoidalGradLI uHat - pHat.field‖ + C0h * ‖g - πh g‖ +
     Cp * ‖πh g - ε • pHat.div‖
+
+/-- Unfolding formula for `nsResidualBound`. -/
+theorem nsResidualBound_def (ε C0h Cp : ℝ) (uHat : SolenoidalSpace Ω) (pHat : HDivMat3 Ω)
+    (g : L2Vec3 Ω) (πh : L2Vec3 Ω →L[ℝ] L2Vec3 Ω) :
+    nsResidualBound ε C0h Cp uHat pHat g πh =
+      ε * ‖solenoidalGradLI uHat - pHat.field‖ + C0h * ‖g - πh g‖ +
+        Cp * ‖πh g - ε • pHat.div‖ := by
+  let _ := pHat.field; unfold nsResidualBound; rfl
 
 private lemma nsOperator_stokes_split (ε : ℝ) (uHat : SolenoidalSpace Ω) (pHat : HDivMat3 Ω)
     (g : L2Vec3 Ω) (πh : L2Vec3 Ω →L[ℝ] L2Vec3 Ω) (v : SolenoidalSpace Ω) :
@@ -1212,7 +1281,7 @@ private lemma nsOperator_residual_decomp (ε : ℝ) (uHat : SolenoidalSpace Ω) 
           ⟪πh g - ε • pHat.div, solenoidalToL2CLM v⟫_ℝ := by
         rw [nsOperator_stokes_split]; ring
 
-/-- **Section 4.3 Residual Estimate (`\label{eq:delta_estimation}`, line 843)**: when
+/-- **Section 4.3 Residual Estimate (line 843)**: when
 `g = (uHat · ∇) uHat - f` in the weak pairing `⟪g, v⟫ = ((uHat · ∇) uHat, v) - (f, v)` and
 `π_h` is `L²`-orthogonal (`⟪a - π_h a, π_h b⟫ = 0`),
 `‖ℱ[uHat]‖_{V*} ≤ nsResidualBound ε C0h Cp uHat pHat g πh`. -/
@@ -1306,15 +1375,22 @@ theorem verified_stationary_ns_existence_uniqueness
         (stokesAPrioriConst κh C0h) τ Uinf DUinf ^ 2 *
       plumSpectralLipConst lam1 *
       nsResidualBound ε C0h (stokesPoincareConstOfEig lam1) uHat pHat g πh ≤ 1 / 2) :
-    let Cp := stokesPoincareConstOfEig lam1
-    let Ch := stokesAPrioriConst κh C0h
-    let K := nsInverseNormBound ε Cp Ch τ Uinf DUinf
-    let δ := nsResidualBound ε C0h Cp uHat pHat g πh
-    let G := plumSpectralLipConst lam1
     ∃! uStar : SolenoidalSpace Ω,
-      uStar ∈ Metric.closedBall uHat (kantorovichVerificationRadius (K * δ) (K * G)) ∧
+      uStar ∈ Metric.closedBall uHat (kantorovichVerificationRadius
+        (nsInverseNormBound ε (stokesPoincareConstOfEig lam1)
+          (stokesAPrioriConst κh C0h) τ Uinf DUinf *
+          nsResidualBound ε C0h (stokesPoincareConstOfEig lam1) uHat pHat g πh)
+        (nsInverseNormBound ε (stokesPoincareConstOfEig lam1)
+          (stokesAPrioriConst κh C0h) τ Uinf DUinf *
+          plumSpectralLipConst lam1)) ∧
         nsOperator ε f uStar = 0 := by
-  intro Cp Ch K δ G
+  let Cp := stokesPoincareConstOfEig lam1
+  let Ch := stokesAPrioriConst κh C0h
+  let K := nsInverseNormBound ε Cp Ch τ Uinf DUinf
+  let δ := nsResidualBound ε C0h Cp uHat pHat g πh
+  let G := plumSpectralLipConst lam1
+  have hK_pos' : 0 < K := by dsimp only [K, Cp, Ch]; exact hK_pos
+  have hKanto' : K ^ 2 * G * δ ≤ 1 / 2 := by dsimp only [K, G, δ, Cp, Ch]; exact hKanto
   have hCp : 0 ≤ Cp := stokesPoincareConstOfEig_nonneg lam1
   have hCh : 0 ≤ Ch := stokesAPrioriConst_nonneg κh C0h
   have hpoin : ∀ v : SolenoidalSpace Ω, ‖solenoidalToL2CLM v‖ ≤ Cp * ‖v‖ :=
@@ -1357,11 +1433,13 @@ theorem verified_stationary_ns_existence_uniqueness
     rwa [fderiv_nsOperator]
   have hInvNorm' : ‖(fderiv ℝ (nsOperator ε f) uHat).inverse‖ ≤ K := by
     rwa [fderiv_nsOperator]
-  exact newton_kantorovich_of_K_delta_G hInv' hK_pos
+  have hgoal := newton_kantorovich_of_K_delta_G hInv' hK_pos'
     (by dsimp [δ, nsResidualBound]; positivity)
     (plumSpectralLipConst_pos hlam) hBall
     (fun v _ ↦ differentiable_nsOperator ε f v)
-    hInvNorm' hRes hLip hKanto
+    hInvNorm' hRes hLip hKanto'
+  dsimp only [Cp, Ch, K, δ, G] at hgoal
+  exact hgoal
 
 end QuantitativeBounds
 

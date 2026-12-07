@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Q. H. Liu, "Asynchronous finite differences
-   in most probable distribution with finite numbers of particles", arXiv:2110.04155 (v1),
+   in most probable distribution with finite numbers of particles", arXiv:2110.04155 (v2),
    https://arxiv.org/abs/2110.04155, DOI: https://doi.org/10.1016/j.aop.2022.168884. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the discrete calculus of variations developed in Section II of Q. H. Liu,
 "Asynchronous finite differences in most probable distribution with finite numbers of particles"
-(`arXiv:2110.04155v1`), reusing Mathlib's forward finite-difference operator `fwdDiff` (`Δ_[h]`)
+(`arXiv:2110.04155v2`), reusing Mathlib's forward finite-difference operator `fwdDiff` (`Δ_[h]`)
 and `PaperLib`'s backward finite-difference operator `backwardDiff`.
 
 ## Main declarations
@@ -45,7 +45,7 @@ and `PaperLib`'s backward finite-difference operator `backwardDiff`.
 
 ## Source correspondence
 
-* `main.tex` (Section II, `arXiv:2110.04155v1`):
+* `main.tex` (Section II, `arXiv:2110.04155v2`):
   - Forward, backward, and second-order differences (`main.tex:145-172`): `fwdDiff_iter_two_apply`,
     `backwardDiff_iter_two_apply`.
   - Linear class `L` (`main.tex:172-179`): `IsDiscreteLinear`,

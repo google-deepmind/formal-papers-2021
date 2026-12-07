@@ -22,43 +22,43 @@ import Mathlib.Tactic.Ring
 /-!
 # Low-Complexity Strongest Tap Alignment (STA) Method
 
-Formalization of Section V-A (`bare_jrnl_comsoc.tex` lines 208–241, equations `(24a)`–`(eq27)`
+Formalization of Section V-A (`bare_jrnl_comsoc.tex` lines 208–241, equations `(19a)`–`(22)`
 and Algorithm 2) of *Reconfigurable Intelligent Surface-Enhanced OFDM Communications via Delay
 Adjustable Metasurface* (`arXiv:2110.09291v1`).
 
 ## Main declarations
 
-- `delayDomainEnergy`: total delay-domain CIR energy `∑_{i=0}^{N-1} |g̃_i|^2` in `(P6)` `(24a)`.
+- `delayDomainEnergy`: total delay-domain CIR energy `∑_{i=0}^{N-1} |g̃_i|^2` in `(P6)` `(19a)`.
 - `sum_norm_sq_subcarrierCFR_eq_mul_delayDomainEnergy`: Parseval equivalence
-  `∑_n |d_n|^2 = N * delayDomainEnergy` (`N ≥ 1`), showing that omitting `p_n` in `(18a)` reduces
+  `∑_n |d_n|^2 = N * delayDomainEnergy` (`N ≥ 1`), showing that omitting `p_n` in `(14a)` reduces
   `(P3-UB)` to `(P6)` up to the positive factor `N`.
 - `unconstrainedStrongestTap`, `maxStrongestTap`, `feasibleTapScope`, `scopedStrongestTap`,
   `staMaxAlignedTap`, `staPhase`, `staReflection`, `staDelay`: the Strongest Tap Alignment
-  (STA) construction `(eq25)`–`(eq27)` (`Algorithm 2`).
+  (STA) construction `(20)`–`(22)` (`Algorithm 2`).
 - `feasibleTapScope_nonempty_iff` and sufficient conditions for nonemptiness of `ℒ_k`.
 - `reflectionFeasible_staReflection`, `delayFeasible_staDelay`: feasibility of `(φ^o, τ̄^o)` under
-  `(13d)`–`(13f)`.
+  `(9d)`–`(9f)`.
 - `compositeCIR_sta_aligned_tap`, `delayDomainEnergy_sta_ge_aligned_sq`: coherent in-phase
   superposition of all selected strongest taps at `i₀ = l̃_max` and energy lower bound.
 - `norm_sum_norm_le_unconstrained_sq`, `sum_norm_le_scoped_sq`: the true scalar inequality
-  ("sum of maxima ≥ maximum of sum") in `bare_jrnl_comsoc.tex` line 224, together with the
+  ("sum of maxima ≥ maximum of sum") in `bare_jrnl_comsoc.tex` line 223, together with the
   genuine-carrier counterexample `not_noDam_le_sta_energy` showing that the full delay-domain
   energy of the no-DAM baseline is not bounded above by STA in general.
 
 ## Source correspondence
 
-- `bare_jrnl_comsoc.tex` Section V-A: equations `(24a)`–`(eq27)` and `Algorithm 2`.
+- `bare_jrnl_comsoc.tex` Section V-A: equations `(19a)`–`(22)` and `Algorithm 2`.
 
 ## Formalization Notes
 
-- `bare_jrnl_comsoc.tex` line 224 claims that the no-DAM strongest-sum-tap baseline serves as a
+- `bare_jrnl_comsoc.tex` line 223 claims that the no-DAM strongest-sum-tap baseline serves as a
   lower bound of the STA method (`delayDomainEnergy noDAM ≤ delayDomainEnergy STA`) because
   "the sum of the maximum is greater than the maximum of the sum". While the scalar peak-sum
   inequality holds (`sum_norm_le_scoped_sq`), unaligned secondary multipath taps can add
   constructively under no-DAM and land on distinct taps under STA (`not_noDam_le_sta_energy`).
 -/
 
-@[expose] public section
+public section
 
 open scoped BigOperators Matrix ComplexConjugate
 
@@ -69,7 +69,7 @@ namespace Papers.arxiv_2110_09291
 section ParsevalEnergy
 
 /-- Total delay-domain energy `∑_{i=0}^{N-1} |g̃_i|^2` of the superimposed composite CIR
-(`bare_jrnl_comsoc.tex` eq. `(24a)`). -/
+(`bare_jrnl_comsoc.tex` eq. `(19a)`). -/
 noncomputable def delayDomainEnergy {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) : ℝ :=
@@ -79,7 +79,7 @@ theorem delayDomainEnergy_def {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) :
     delayDomainEnergy (N := N) L h φ τ =
-      ∑ i : Fin N, ‖compositeCIR (N := N) L h φ τ i‖ ^ 2 :=
+      ∑ i : Fin N, ‖compositeCIR (N := N) L h φ τ i‖ ^ 2 := by
   rfl
 
 theorem delayDomainEnergy_nonneg {K M N : ℕ} (L : Fin K → ℕ)
@@ -89,7 +89,7 @@ theorem delayDomainEnergy_nonneg {K M N : ℕ} (L : Fin K → ℕ)
   Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
 
 /-- Parseval equivalence between subcarrier CFR energy and delay-domain CIR energy
-(`bare_jrnl_comsoc.tex` `(18a)` and `(24a)`): for `N ≥ 1`,
+(`bare_jrnl_comsoc.tex` eqs. `(14a)` and `(19a)`): for `N ≥ 1`,
 `∑ n, ‖d_n‖^2 = N * delayDomainEnergy L h φ τ`. -/
 theorem sum_norm_sq_subcarrierCFR_eq_mul_delayDomainEnergy {K M N : ℕ} (hN : 1 ≤ N)
     (L : Fin K → ℕ) (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
@@ -99,8 +99,8 @@ theorem sum_norm_sq_subcarrierCFR_eq_mul_delayDomainEnergy {K M N : ℕ} (hN : 1
   rw [subcarrierCFR_def, delayDomainEnergy_def]
   exact sum_norm_sq_dftMatrix_mulVec hN (compositeCIR (N := N) L h φ τ)
 
-/-- Under equal transmit power allocation `p_n = P / N`, the `(P3-UB)` objective `(18a)` equals
-`P * delayDomainEnergy` (`(24a)`). -/
+/-- Under equal transmit power allocation `p_n = P / N`, the `(P3-UB)` objective `(14a)` equals
+`P * delayDomainEnergy` (`(19a)`). -/
 theorem weighted_cfr_energy_equal_power {K M N : ℕ} (hN : 1 ≤ N) (P : ℝ)
     (L : Fin K → ℕ) (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) :
@@ -112,12 +112,12 @@ theorem weighted_cfr_energy_equal_power {K M N : ℕ} (hN : 1 ≤ N) (P : ℝ)
 
 end ParsevalEnergy
 
-/-! ### Strongest Tap Alignment (STA) Construction `(eq25)`–`(eq27)` -/
+/-! ### Strongest Tap Alignment (STA) Construction `(20)`–`(22)` -/
 
 section StrongestTapConstruction
 
 /-- Unconstrained strongest tap index `l̂_{k,m} = argmax_{l ∈ Fin L_k} |h_{k,m}(l)|^2`
-(`bare_jrnl_comsoc.tex` eq. `(eq25)`, indexed 0-based on `Fin L_k`). -/
+(`bare_jrnl_comsoc.tex` eq. `(20)`, indexed 0-based on `Fin L_k`). -/
 noncomputable def unconstrainedStrongestTap {L_k : ℕ} (h_km : Fin L_k → ℂ) (hL : 0 < L_k) :
     Fin L_k :=
   Classical.choose <|
@@ -157,13 +157,13 @@ theorem maxStrongestTap_le {K M : ℕ} {L : Fin K → ℕ}
   Finset.sup_le fun km _ ↦ hB km.1 km.2
 
 /-- Feasible tap scope `ℒ_k = {l : Fin (L k) | l̂_max - τ̄'_k ≤ l ∧ l ≤ l̂_max}` for the `k`-th
-RIS (`bare_jrnl_comsoc.tex` eq. `(eq26)`). -/
+RIS (`bare_jrnl_comsoc.tex` eq. `(21)`). -/
 def feasibleTapScope {K : ℕ} (τMax Ncp : ℕ) (L : Fin K → ℕ) (lHatMax : ℕ)
     (k : Fin K) : Finset (Fin (L k)) :=
   Finset.univ.filter fun l : Fin (L k) ↦
     lHatMax - effectiveDelayBound τMax Ncp (L k) ≤ (l : ℕ) ∧ (l : ℕ) ≤ lHatMax
 
-@[simp, grind =]
+@[grind =]
 theorem mem_feasibleTapScope {K : ℕ} (τMax Ncp : ℕ) (L : Fin K → ℕ) (lHatMax : ℕ)
     (k : Fin K) (l : Fin (L k)) :
     l ∈ feasibleTapScope τMax Ncp L lHatMax k ↔
@@ -209,7 +209,7 @@ theorem feasibleTapScope_nonempty_of_cp_bound {K : ℕ} (τMax Ncp : ℕ) (L : F
   exact ⟨hτ, by omega⟩
 
 /-- Scoped strongest tap `l̃_{k,m} = argmax_{l ∈ ℒ_k} |h_{k,m}(l)|^2`
-(`bare_jrnl_comsoc.tex` eq. `(eq26)`). -/
+(`bare_jrnl_comsoc.tex` eq. `(21)`). -/
 noncomputable def scopedStrongestTap {K M : ℕ} (τMax Ncp : ℕ) (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ) (hL : ∀ k, 0 < L k) (k : Fin K)
     (hScope : (feasibleTapScope τMax Ncp L (maxStrongestTap h hL) k).Nonempty)
@@ -300,7 +300,7 @@ theorem staPhase_mul_self (z : ℂ) : staPhase z * z = (‖z‖ : ℂ) := by
       sq, mul_div_cancel_right₀ _ (Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hz))]
 
 /-- STA RIS reflection coefficient `φ^o_{k,m} = e^{-j ∠ h_{k,m}(l̃_{k,m})}`
-(`bare_jrnl_comsoc.tex` eq. `(eq27)`). -/
+(`bare_jrnl_comsoc.tex` eq. `(22)`). -/
 noncomputable def staReflection {K M : ℕ} (τMax Ncp : ℕ) (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ) (hL : ∀ k, 0 < L k)
     (hScope : ∀ k, (feasibleTapScope τMax Ncp L (maxStrongestTap h hL) k).Nonempty)
@@ -308,7 +308,7 @@ noncomputable def staReflection {K M : ℕ} (τMax Ncp : ℕ) (L : Fin K → ℕ
   staPhase (h k m (scopedStrongestTap τMax Ncp L h hL k (hScope k) m))
 
 /-- STA DAM discrete delay `τ̄^o_{k,m} = l̃_max - l̃_{k,m}`
-(`bare_jrnl_comsoc.tex` eq. `(eq27)`). -/
+(`bare_jrnl_comsoc.tex` eq. `(22)`). -/
 noncomputable def staDelay {K M : ℕ} (τMax Ncp : ℕ) (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ) (hL : ∀ k, 0 < L k)
     (hScope : ∀ k, (feasibleTapScope τMax Ncp L (maxStrongestTap h hL) k).Nonempty)
@@ -322,7 +322,7 @@ end StrongestTapConstruction
 
 section StrongestTapGuarantees
 
-/-- `staReflection` satisfies the unit-modulus constraint `(13d)` unconditionally. -/
+/-- `staReflection` satisfies the unit-modulus constraint `(9d)` unconditionally. -/
 theorem reflectionFeasible_staReflection {K M : ℕ} (τMax Ncp : ℕ) (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ) (hL : ∀ k, 0 < L k)
     (hScope : ∀ k, (feasibleTapScope τMax Ncp L (maxStrongestTap h hL) k).Nonempty) :
@@ -341,7 +341,7 @@ theorem staDelay_le_effectiveDelayBound {K M : ℕ} (τMax Ncp : ℕ) (L : Fin K
   rw [staDelay]
   omega
 
-/-- `staDelay` satisfies the DAM delay and CP constraints `(13e)`–`(13f)` whenever `L_k ≤ N_CP`
+/-- `staDelay` satisfies the DAM delay and CP constraints `(9e)`–`(9f)` whenever `L_k ≤ N_CP`
 and every `ℒ_k` is nonempty. -/
 theorem delayFeasible_staDelay {K M : ℕ} (τMax Ncp : ℕ) {L : Fin K → ℕ}
     (hLcp : ∀ k, L k ≤ Ncp)
@@ -464,7 +464,7 @@ end StrongestTapGuarantees
 
 section BaselineComparison
 
-/-- Scalar "sum of maxima ≥ maximum of sum" inequality (`bare_jrnl_comsoc.tex` line 224) for any
+/-- Scalar "sum of maxima ≥ maximum of sum" inequality (`bare_jrnl_comsoc.tex` line 223) for any
 common tap `l : Fin N` and any tap family `lStar` dominating `zeroPad (h k m) l`. -/
 theorem norm_sum_norm_le_sum_max_sq {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
@@ -513,13 +513,13 @@ theorem sum_norm_le_scoped_sq {K M : ℕ} (τMax Ncp : ℕ) (L : Fin K → ℕ)
   exact pow_le_pow_left₀ hnonneg hle 2
 
 /-- Summed tap gain `|∑_{k,m} |h_{k,m}(l)||^2` at tap `l : Fin N` in the no-DAM baseline
-(`bare_jrnl_comsoc.tex` line 224). -/
+(`bare_jrnl_comsoc.tex` line 223). -/
 noncomputable def noDamTapGain {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ) (l : Fin N) : ℝ :=
   ‖∑ k : Fin K, ∑ m : Fin M, (‖zeroPad (h k m) l‖ : ℂ)‖ ^ 2
 
 /-- Common tap index `l̃ = argmax_{l ∈ Fin N} |∑_{k,m} |h_{k,m}(l)||^2` for the no-DAM
-baseline (`bare_jrnl_comsoc.tex` line 224). -/
+baseline (`bare_jrnl_comsoc.tex` line 223). -/
 noncomputable def noDamStrongestTap {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ) (hN : 0 < N) : Fin N :=
   Classical.choose <|
@@ -533,15 +533,19 @@ theorem noDamStrongestTap_le {K M N : ℕ} (L : Fin K → ℕ)
       ⟨⟨0, hN⟩, Finset.mem_univ _⟩).2 l (Finset.mem_univ l)
 
 /-- No-DAM reflection coefficients `φ^{noDAM}_{k,m} = e^{-j ∠ h_{k,m}(l̃)}`
-(`bare_jrnl_comsoc.tex` line 224). -/
+(`bare_jrnl_comsoc.tex` line 223). -/
 noncomputable def noDamReflection {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ) (hN : 0 < N)
     (k : Fin K) (m : Fin M) : ℂ :=
   staPhase (zeroPad (h k m) (noDamStrongestTap (N := N) L h hN))
 
 /-- No-DAM delay profile (`τ̄_{k,m} = 0` for all `k, m`). -/
-def noDamDelay {K M : ℕ} : Fin K → Fin M → ℕ :=
+@[expose] def noDamDelay {K M : ℕ} : Fin K → Fin M → ℕ :=
   fun _ _ ↦ 0
+
+theorem noDamDelay_def {K M : ℕ} :
+    (noDamDelay : Fin K → Fin M → ℕ) = fun _ _ ↦ 0 :=
+  rfl
 
 theorem reflectionFeasible_noDamReflection {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ) (hN : 0 < N) :
@@ -553,15 +557,21 @@ theorem delayFeasible_noDamDelay {K M : ℕ} (τMax Ncp : ℕ) {L : Fin K → �
     DelayFeasible τMax Ncp L (noDamDelay (K := K) (M := M)) :=
   fun k _ ↦ ⟨Nat.zero_le _, by simpa [noDamDelay] using hLcp k⟩
 
-/-! #### Genuine-Carrier Counterexample to Line 224 Dominance Claim -/
+/-! #### Genuine-Carrier Counterexample to Line 223 Dominance Claim -/
 
 /-- Channel lengths `L = [2, 2]` for a `K = 2, M = 1, N = 4, N_CP = 4, τ̄_max = 4` system. -/
-def counterL : Fin 2 → ℕ := ![2, 2]
+@[expose] def counterL : Fin 2 → ℕ := ![2, 2]
+
+theorem counterL_def : counterL = ![2, 2] := rfl
 
 /-- Two-RIS single-element multipath CIRs `h_{0,0} = [10, 9]` and `h_{1,0} = [9, 10]`. -/
-def counterH : (k : Fin 2) → Fin 1 → Fin (counterL k) → ℂ
+@[expose] def counterH : (k : Fin 2) → Fin 1 → Fin (counterL k) → ℂ
   | 0, 0 => ![(10 : ℂ), 9]
   | 1, 0 => ![(9 : ℂ), 10]
+
+theorem counterH_zero : counterH 0 0 = ![(10 : ℂ), 9] := rfl
+
+theorem counterH_one : counterH 1 0 = ![(9 : ℂ), 10] := rfl
 
 theorem counterL_pos : ∀ k : Fin 2, 0 < counterL k := fun k ↦ by fin_cases k <;> decide
 
@@ -715,7 +725,7 @@ theorem counterH_noDam_energy :
     fin_cases i <;> simp [counterL, counterH] <;> norm_num
   simp_rw [hcir]; norm_num
 
-/-- Counterexample refuting the general claim in `bare_jrnl_comsoc.tex` line 224 that the no-DAM
+/-- Counterexample refuting the general claim in `bare_jrnl_comsoc.tex` line 223 that the no-DAM
 strongest-sum-tap baseline is always a lower bound of STA: here STA achieves delay-domain energy
 `562 < 722` (and CFR energy `2248 < 2888`). -/
 theorem not_noDam_le_sta_energy :

@@ -21,7 +21,8 @@ sources:
     year: 2021
     url: "https://arxiv.org/abs/2102.13641"
     source_category: "arxiv"
-    arxiv: "2102.13641v1"
+    arxiv: "2102.13641"
+    arxiv_version: "v1"
 
 classification:
   arxiv:

@@ -50,9 +50,9 @@ axioms (`[propext, Classical.choice, Quot.sound]`).
 ## Source correspondence
 
 - `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`):
-  - Section 1, `\label{thintroun}` (lines 358–360) and irrationality corollary (line 366):
+  - Section 1, Theorem 1 (lines 358–360) and irrationality corollary (line 366):
     `theorem_one_odd_zeta`, `theorem_one_odd_zeta_real`, `corollary_irrational_odd_zeta_count`.
-  - Section 4.6, `\label{subsecfin}` and `\label{eqaveclogd}` (lines 1739–1786):
+  - Section 4.6 (lines 1739–1786):
     `dim_oddZeta_ge_of_multiple_of_100`.
   - Section 4.6, Remark 3 (lines 1790–1795): `remark_two_log_alpha_beta_asymptotics`.
 

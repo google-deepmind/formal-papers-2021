@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ewa M. Bednarczuk, Krzysztof W. Leśniewski,
    Krzysztof E. Rutkowski, "Abadie condition for infinite programming problems under Relaxed
-   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v1,
+   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v5,
    https://arxiv.org/abs/2112.07460. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ This module formalizes the Hilbert-codomain normal-cone calculus, Proposition 8.
 closed-algebraic-span statement from the paper and the infinite-dimensional Besselian strengthening
 that drops closedness of the algebraic span), Hilbert polar duality between the Bouligand tangent
 cone and convex normal cone of `basisCone`, and Lagrange multiplier existence under `HoldsAbadieCQ`
-from Section 8 of Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v1`):
+from Section 8 of Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v5`):
 
 1. **Riesz dual basis vectors and Besselian Hilbert synthesis (§8, Eq. `\eqref{eq:suml}`)**:
    `hilbertDualBasisVec`, `hilbertAdjoint_fderiv_dualBasisVec`, and `besselianHilbertSynthesis`.
@@ -62,7 +62,7 @@ from Section 8 of Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v1`):
 
 ## Source correspondence
 
-Anchored to `atricle_arxiv.tex` (`arXiv:2112.07460v1`):
+Anchored to `atricle_arxiv.tex` (`arXiv:2112.07460v5`):
 - Eq. `\eqref{eq:suml}` (L2545–2548): `hilbertDualBasisVec`, `hilbertAdjoint_fderiv_dualBasisVec`.
 - Normal cone formula (L2552–2595) & Eq. `\eqref{xz_rep1}` (L2611–2636):
   `mem_convexNormalCone_basisCone_iff`, `hasSum_hilbertAdjoint_fderiv`,

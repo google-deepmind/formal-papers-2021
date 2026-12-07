@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Christophe Renaudin, Matthieu Martin,
-   "About evaluation metrics for contextual uplift modeling", arXiv:2107.00537 (v1),
+   "About evaluation metrics for contextual uplift modeling", arXiv:2107.00537 (v3),
    https://arxiv.org/abs/2107.00537v1. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical

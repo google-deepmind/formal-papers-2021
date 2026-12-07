@@ -75,7 +75,7 @@ Corresponds to `slimTrain_arXiv.tex`:
 
 ## Formalization Notes
 
-- **Section 3.1, Eq. (3.4) (`arXiv:2109.14002v2`, lines 308–314)**: For `nTarget` targets,
+- **Section 3.1, Eq. (3.4) (`arXiv:2109.14002v1`, lines 308–314)**: For `nTarget` targets,
   `A_k = Z_kᵀ ⊗ I_{nTarget}` has `|T_k| * nTarget` rows and influence trace
   `tr(A_k T_k(Λ) A_kᵀ) = nTarget * tr(Z_kᵀ T_k^{(0)}(Λ) Z_k)`. Pairing unscaled `|T_k|` with
   `tr(A_k T_k(Λ) A_kᵀ)` agrees when `nTarget = 1`

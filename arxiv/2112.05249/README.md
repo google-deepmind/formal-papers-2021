@@ -1,18 +1,20 @@
-# Formalization of `arXiv:2112.05249v2` (*A SAT Encoding to Compute Aperiodic Tiling Rhythmic Canons*)
+# Formalization of `arXiv:2112.05249v1` (*A SAT Encoding to Compute Aperiodic Tiling Rhythmic Canons*)
+
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *A SAT Encoding to Compute Aperiodic Tiling Rhythmic Canons*
 - **Author(s)**: Gennaro Auricchio, Luca Ferrarini, Stefano Gualandi, Greta Lanzarotto, Ludovico Pernazza
 - **Copyright**: Copyright © 2021 Gennaro Auricchio, Luca Ferrarini, Stefano Gualandi, Greta Lanzarotto, Ludovico Pernazza (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.05249 (`arXiv:2112.05249v2`, compiled from `paper_v2.tex` and `inner-outer-image.tex`); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2112.05249 (`arXiv:2112.05249v1`, compiled from `paper_v2.tex` and `inner-outer-image.tex`); arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-This Lean 4 formalization covers every mathematical definition, example, voice-onset figure, structural characterization, Integer Linear Programming (ILP) formulation, and propositional CNF / SAT encoding of the Aperiodic Tiling Complements Problem in the compiled preprint `arXiv:2112.05249v2` (`paper_v2.tex` and `inner-outer-image.tex`, Sections 1–3; Section 4 presents empirical solver runtime comparisons in Tables 1–2 and Python/PySAT software implementation details rather than mathematical theorems).
+This Lean 4 formalization covers every mathematical definition, example, voice-onset figure, structural characterization, Integer Linear Programming (ILP) formulation, and propositional CNF / SAT encoding of the Aperiodic Tiling Complements Problem in the compiled preprint `arXiv:2112.05249v1` (`paper_v2.tex` and `inner-outer-image.tex`, Sections 1–3; Section 4 presents empirical solver runtime comparisons in Tables 1–2 and Python/PySAT software implementation details rather than mathematical theorems).
 
 - **Direct Sums, Tiling Rhythmic Canons, and Voice-Onset Grids (`Defs.lean`, `BasicTheory.lean`)**:
   - Addition map $\sigma : A \times B \to \mathbb{Z}_n$, Minkowski sumset $A + B$, direct sum $A \oplus B$, and tiling rhythmic canons $(A, B)$ of period $n$ (Section 2, Definition 1, ).
@@ -33,7 +35,7 @@ This Lean 4 formalization covers every mathematical definition, example, voice-o
 
 ## Formalization Notes
 
-Minor statement discrepancies identified in the compiled LaTeX source of `arXiv:2112.05249v2` (`paper_v2.tex`) and verified with concrete counterexamples in `Papers/arxiv_2112_05249/ErrataExamples.lean`:
+Minor statement discrepancies identified in the compiled LaTeX source of `arXiv:2112.05249v1` (`paper_v2.tex`) and verified with concrete counterexamples in `Papers/arxiv_2112_05249/ErrataExamples.lean`:
 
 ### 1. Non-Divisor Period Representatives in $\mathbb{Z}_n$ (`paper_v2.tex`, line 279)
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sven Puchinger, Johan Rosenkilde, Grigory
-   Solomatov, "Improved Power Decoding of Algebraic Geometry Codes", arXiv:2105.00178 (v1),
+   Solomatov, "Improved Power Decoding of Algebraic Geometry Codes", arXiv:2105.00178 (v2),
    https://arxiv.org/abs/2105.00178. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import TauCeti.FieldTheory.FunctionField.Place.ConstantField
 # Pointed Algebraic-Geometry Codes, Interpolators, Error Locators, and Key Equations
 
 This module formalizes Sections 2 and 3 of Puchinger, Rosenkilde, and Solomatov,
-*Improved Power Decoding of Algebraic Geometry Codes* (`arXiv:2105.00178v1`), under standard Lean
+*Improved Power Decoding of Algebraic Geometry Codes* (`arXiv:2105.00178v2`), under standard Lean
 axioms:
 
 - **Pointed AG evaluation codes (`PointedGoppaCode`)**: a function field `F / k`, `n` distinct
@@ -71,24 +71,28 @@ axioms:
 
 ## Source correspondence
 
-- `power-decoding-ag.tex` (`arXiv:2105.00178v1`):
-  - Section 2 (``): `PointedGoppaCode`, `evalDivisor`, `evalLinearMap`,
-    `evalCode`, `finrank_evalCode`, `finrank_evalCode_of_degree_lt`, `designedMinDist`,
-    `sub_gamma_le_hammingMinDist`, `IsDecodingSolution`.
-  - Section 3 (``): `IsInterpolator`, `exists_isInterpolator`,
-    `exists_isInterpolator_nonneg`, `errorPositions`, `errorDivisor`, `IsErrorLocator`,
-    `exists_isErrorLocator` (``), `not_isErrorLocator_of_lt` (``),
-    `vDivisor`, `qDivisor`, `wDivisor`, `mul_pow_mem_vDivisor` (``),
-    `mul_sub_pow_mul_pow_mem` (``), `key_equations` (``).
+- `power-decoding-ag.tex` (`arXiv:2105.00178v2`):
+  - Section 2 (`Problem 2.1`, `power-decoding-ag.tex:77-106`): `PointedGoppaCode`, `evalDivisor`,
+    `evalLinearMap`, `evalCode`, `finrank_evalCode`, `finrank_evalCode_of_degree_lt`,
+    `designedMinDist`, `sub_gamma_le_hammingMinDist`, `IsDecodingSolution`.
+  - Section 3 (`Definition 3.1`, `Lemma 3.2`, `power-decoding-ag.tex:117-156`): `IsInterpolator`,
+    `exists_isInterpolator`, `exists_isInterpolator_nonneg`, `errorPositions`, `errorDivisor`,
+    `IsErrorLocator` (`Definition 3.3`, `power-decoding-ag.tex:158-166`), `exists_isErrorLocator`
+    (`Lemma 3.4`, `power-decoding-ag.tex:168-171`), `not_isErrorLocator_of_lt` (`Lemma 3.4`,
+    `power-decoding-ag.tex:168-171`), `vDivisor`, `qDivisor`, `wDivisor`, `mul_pow_mem_vDivisor`
+    (`Lemma 3.5`, `power-decoding-ag.tex:194-211`), `mul_sub_pow_mul_pow_mem` (`Lemma 3.5`,
+    `power-decoding-ag.tex:194-211`), `key_equations` (`Theorem 3.6`, `Eq. (1)`,
+    `power-decoding-ag.tex:247-261`).
 
 ## Formalization Notes
 
-- Section 2 states `k = ℓ(G)` without `γ < n`; `finrank_evalCode` gives the unconditional formula
-  `ℓ(G) - ℓ(G - D)` and `finrank_evalCode_of_degree_lt` gives `ℓ(G)` under `γ < n`.
-- Section 3 interpolator existence (`exists_isInterpolator`) requires `r ≠ 0 ∨ 1 ≤ g` when `g = 0`
-  and `r = 0`, and Lemma `lem:LfR` / Theorem `thm:key-eqs` (`sub_interpolator_mem_riemannRochSpace`,
-  `mul_sub_pow_mul_pow_mem`, `key_equations`) require `0 ≤ ρ` (see
-  `README.md#formalization-notes`).
+- Section 2 (`power-decoding-ag.tex:96`) states `k = ℓ(G)` without `γ < n`; `finrank_evalCode` gives
+  the unconditional formula `ℓ(G) - ℓ(G - D)` and `finrank_evalCode_of_degree_lt` gives `ℓ(G)`
+  under `γ < n`.
+- Section 3 interpolator existence (`Lemma 3.2`, `power-decoding-ag.tex:128-130`,
+  `exists_isInterpolator`) requires `r ≠ 0 ∨ 1 ≤ g` when `g = 0` and `r = 0`, and `Lemma 3.5` /
+  `Theorem 3.6` (`power-decoding-ag.tex:194-261`, `sub_interpolator_mem_riemannRochSpace`,
+  `mul_sub_pow_mul_pow_mem`, `key_equations`) require `0 ≤ ρ` (see `README.md#formalization-notes`).
 -/
 
 public section
@@ -177,7 +181,7 @@ noncomputable def evalDivisor (C : PointedGoppaCode k F n) : TauCeti.Divisor k F
 
 /-- Definitional formula for `PointedGoppaCode.evalDivisor`. -/
 theorem evalDivisor_def (C : PointedGoppaCode k F n) :
-    C.evalDivisor = TauCeti.Divisor.goppaEvalDivisor C.places := (rfl)
+    C.evalDivisor = TauCeti.Divisor.goppaEvalDivisor C.places := by rfl
 
 /-- The evaluation divisor `D` is effective (`0 ≤ D`). -/
 @[simp]
@@ -198,8 +202,9 @@ theorem coeff_evalDivisor_inftyPlace (C : PointedGoppaCode k F n) :
 
 /-- Outside `{C.places i | i : Fin n}`, `C.evalDivisor` has coefficient `0`. -/
 theorem coeff_evalDivisor_of_forall_ne (C : PointedGoppaCode k F n) {Q : TauCeti.Place k F}
-    (hQ : ∀ i, Q ≠ C.places i) : C.evalDivisor.coeff Q = 0 :=
-  TauCeti.Divisor.coeff_goppaEvalDivisor_of_forall_ne hQ
+    (hQ : ∀ i, Q ≠ C.places i) : C.evalDivisor.coeff Q = 0 := by
+  rw [C.evalDivisor_def]
+  exact TauCeti.Divisor.coeff_goppaEvalDivisor_of_forall_ne hQ
 
 /-- The degree of `C.evalDivisor` is `n`. -/
 @[simp]
@@ -227,14 +232,14 @@ theorem coeff_divisorG_eq_zero (C : PointedGoppaCode k F n) (i : Fin n) :
 noncomputable def genus (_C : PointedGoppaCode k F n) : ℕ := TauCeti.genus k F
 
 /-- Definitional formula for `PointedGoppaCode.genus`. -/
-theorem genus_def (C : PointedGoppaCode k F n) : C.genus = TauCeti.genus k F := (rfl)
+theorem genus_def (C : PointedGoppaCode k F n) : C.genus = TauCeti.genus k F := by rfl
 
 /-- The degree `γ = deg G` of the divisor `G`. -/
 noncomputable def gamma (C : PointedGoppaCode k F n) : ℤ := TauCeti.Divisor.degree C.divisorG
 
 /-- Definitional formula for `PointedGoppaCode.gamma`. -/
 theorem gamma_def (C : PointedGoppaCode k F n) :
-    C.gamma = TauCeti.Divisor.degree C.divisorG := (rfl)
+    C.gamma = TauCeti.Divisor.degree C.divisorG := by rfl
 
 /-- Evaluate a section `h ∈ L(A)` at the rational place `P_i` whenever `A(P_i) = 0`. -/
 noncomputable def evalAt (C : PointedGoppaCode k F n) {A : TauCeti.Divisor k F} {i : Fin n}
@@ -246,7 +251,7 @@ noncomputable def evalAt (C : PointedGoppaCode k F n) {A : TauCeti.Divisor k F} 
 theorem evalAt_def (C : PointedGoppaCode k F n) {A : TauCeti.Divisor k F} {i : Fin n}
     (hA : A.coeff (C.places i) = 0) {h : F} (hh : h ∈ TauCeti.riemannRochSpace A) :
     C.evalAt hA hh = (C.places i).evalAtRational (C.places_degree_eq_one i)
-      ⟨h, TauCeti.Divisor.mem_integers_of_mem_riemannRochSpace hA hh⟩ := (rfl)
+      ⟨h, TauCeti.Divisor.mem_integers_of_mem_riemannRochSpace hA hh⟩ := by rfl
 
 /-- Totalized coordinatewise evaluation map `F → (Fin n → k)` at `P_0, …, P_{n-1}`, returning
 `0` outside `𝒪_{P_i}` and agreeing with `evalAt` on any `L(A)` with `A(P_i) = 0`. -/
@@ -261,7 +266,9 @@ noncomputable def evalWord (C : PointedGoppaCode k F n) (f : F) : Fin n → k :=
 theorem evalWord_apply_of_mem_integers (C : PointedGoppaCode k F n) {f : F} {i : Fin n}
     (hf : f ∈ (C.places i).integers) :
     C.evalWord f i = (C.places i).evalAtRational (C.places_degree_eq_one i) ⟨f, hf⟩ := by
-  dsimp only [evalWord]
+  classical
+  change (if h : f ∈ (C.places i).integers then
+    (C.places i).evalAtRational (C.places_degree_eq_one i) ⟨f, h⟩ else 0) = _
   split_ifs
   rfl
 
@@ -319,8 +326,7 @@ noncomputable def evalLinearMap (C : PointedGoppaCode k F n) :
 /-- Definitional formula for `PointedGoppaCode.evalLinearMap`. -/
 theorem evalLinearMap_def (C : PointedGoppaCode k F n) :
     C.evalLinearMap =
-      TauCeti.Divisor.goppaEvalLinearMap C.places_degree_eq_one C.coeff_divisorG_eq_zero :=
-  (rfl)
+      TauCeti.Divisor.goppaEvalLinearMap C.places_degree_eq_one C.coeff_divisorG_eq_zero := by rfl
 
 /-- `C.evalLinearMap f` agrees with `C.evalWord f.1`. -/
 @[simp, grind =]
@@ -337,8 +343,8 @@ noncomputable def evalCode (C : PointedGoppaCode k F n) : TauCeti.LinearCode k (
 
 /-- Definitional formula for `PointedGoppaCode.evalCode`. -/
 theorem evalCode_def (C : PointedGoppaCode k F n) :
-    C.evalCode = TauCeti.Divisor.goppaEvalCode C.places_degree_eq_one C.coeff_divisorG_eq_zero :=
-  (rfl)
+    C.evalCode =
+      TauCeti.Divisor.goppaEvalCode C.places_degree_eq_one C.coeff_divisorG_eq_zero := by rfl
 
 /-- Membership in `C.evalCode` is existence of `f ∈ L(G)` with `C.evalWord f = c`. -/
 @[simp, grind =]
@@ -356,7 +362,7 @@ noncomputable def designedMinDist (C : PointedGoppaCode k F n) : ℤ := (n : ℤ
 
 /-- Definitional formula for `PointedGoppaCode.designedMinDist`. -/
 theorem designedMinDist_def (C : PointedGoppaCode k F n) :
-    C.designedMinDist = (n : ℤ) - C.gamma := (rfl)
+    C.designedMinDist = (n : ℤ) - C.gamma := by rfl
 
 /-- Exact dimension formula `dim_k C_L(D, G) = ℓ(G) - ℓ(G - D)`. -/
 theorem finrank_evalCode (C : PointedGoppaCode k F n) :
@@ -392,7 +398,7 @@ theorem isDecodingSolution_def (C : PointedGoppaCode k F n) (r : Fin n → k) (f
     (e : Fin n → k) :
     C.IsDecodingSolution r f e ↔
       f ∈ TauCeti.riemannRochSpace C.divisorG ∧ r = C.evalWord f + e :=
-  (Iff.rfl)
+  by rfl
 
 end Basics
 

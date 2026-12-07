@@ -23,9 +23,9 @@ import Papers.arxiv_2106_02517.SharpWignerBound
 /-!
 # Wigner Deconvolution Under Compactly Supported Masks
 
-Formalization of Section 3.2 and Appendix B (`\label{app: mask design}`,
-Proposition `\ref{prop: mu2}`) of *Phase Retrieval for $L^2([-\pi,\pi])$ via the Provably Accurate
-and Noise Robust Numerical Inversion of Spectrogram Measurements* (`arXiv:2106.02517`).
+Formalization of Section 3.2 and Appendix B (Proposition 2) of *Phase Retrieval for
+$L^2([-\pi,\pi])$ via the Provably Accurate and Noise Robust Numerical Inversion of Spectrogram
+Measurements* (`arXiv:2106.02517`).
 
 ## Main declarations
 
@@ -33,11 +33,10 @@ and Noise Robust Numerical Inversion of Spectrogram Measurements* (`arXiv:2106.0
   `Papers.arxiv_2106_02517.wignerTransform_subsampleMatrix_measTPrime_single_aliasing_space`,
   `Papers.arxiv_2106_02517.wignerTransform_subsampleMatrix_measTPrime_single_aliasing_fourier`,
   `Papers.arxiv_2106_02517.wignerTransform_subsampleMatrix_single_aliasing_fourier_add_error`:
-  single-aliasing collapse (`\eqref{eq:FYF_single_aliasing}`,
-  `\eqref{eq:FYF_single_aliasing-modified}`).
+  single-aliasing collapse (Eqs. (27), (28)).
 * `Papers.arxiv_2106_02517.mu2`, `Papers.arxiv_2106_02517.mu2_ge_of_decreasing_block`,
   `Papers.arxiv_2106_02517.exists_smooth_compact_mask_mu2_pos`: mask constant `μ₂`
-  (`\eqref{eq: mu2}`) and Proposition `\ref{prop: mu2}`.
+  (Eq. (29)) and Proposition 2.
 * `Papers.arxiv_2106_02517.compactMatB`, `Papers.arxiv_2106_02517.compactMatC`,
   `Papers.arxiv_2106_02517.compactMatD`, `Papers.arxiv_2106_02517.compactMatV`,
   `Papers.arxiv_2106_02517.partialFourierMatrix`,
@@ -50,20 +49,18 @@ and Noise Robust Numerical Inversion of Spectrogram Measurements* (`arXiv:2106.0
   `Papers.arxiv_2106_02517.frobNorm_compactNoiseMatrix_le`,
   `Papers.arxiv_2106_02517.frobNorm_compactNoiseMatrix_le_sharp`: partial Fourier linear system,
   pseudoinverse, band lifting `Λ`, and Frobenius error bounds
-  (`\eqref{eq: defU}`–`\eqref{eq: Ntildefinalbound}` plus the sharp order-`k` refinement).
+  (Eqs. (32)–(36) plus the sharp order-`k` refinement).
 
 ## Source correspondence
 
-* `arXiv_main.tex`: Sec 3.2 (`\eqref{eq:FYF_single_aliasing}`,
-  `\eqref{eq:FYF_single_aliasing-modified}`, `\eqref{eq: mu2}`, Proposition `\ref{prop: mu2}`,
-  `\eqref{eq: defU}`–`\eqref{eq: Ntildefinalbound}`); App B.
+* `arXiv_main.tex`: Sec 3.2 (Eqs. (27), (28), (29), Proposition 2, Eqs. (32)–(36)); App B.
 
 ## Formalization notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open scoped BigOperators ComplexConjugate Matrix
 
@@ -145,7 +142,7 @@ theorem vecZ_mul_circShift_conj_eq_zero_of_ne_zero {m_tilde : ℝ → ℂ} {b : 
     linarith [abs_sub (2 * r' - 2 * r) (2 * ω), abs_sub (2 * r') (2 * r)]
   omega
 
-/-- Space-domain single-aliasing identity (`\eqref{eq:FYF_single_aliasing}`) when `L = d`,
+/-- Space-domain single-aliasing identity (Eq. (27)) when `L = d`,
 `K = δ + κ` divides `d`, and `ω ∈ [2κ - 1]_c`. -/
 theorem wignerTransform_subsampleMatrix_measTPrime_single_aliasing_space {m_tilde : ℝ → ℂ} {b : ℝ}
     (hm_supp : Function.support m_tilde ⊆ Set.Ioo (-b) b) {d K κ : ℕ} (hd : Odd d)
@@ -172,9 +169,8 @@ theorem wignerTransform_subsampleMatrix_measTPrime_single_aliasing_space {m_tild
     rw [hdft0, mul_zero]
   · intro h0; exact absurd (zero_mem_centeredRange (d / K)) h0
 
-/-- Fourier-domain single-aliasing identity (`\eqref{eq:FYF_single_aliasing-modified}`) obtained by
-applying the switchback lemma to
-`\eqref{eq:FYF_single_aliasing}`. -/
+/-- Fourier-domain single-aliasing identity (Eq. (28)) obtained by
+applying the switchback lemma to Eq. (27). -/
 theorem wignerTransform_subsampleMatrix_measTPrime_single_aliasing_fourier {m_tilde : ℝ → ℂ} {b : ℝ}
     (hm_supp : Function.support m_tilde ⊆ Set.Ioo (-b) b) {d K κ : ℕ} (hd : Odd d)
     (hK : K ∣ d) (hK_eq : K = Nat.floor (b * (d : ℝ) / Real.pi) + κ) (hκ2 : 2 ≤ κ)
@@ -225,13 +221,13 @@ theorem wignerTransform_subsampleMatrix_single_aliasing_fourier_add_error {m_til
 
 end SingleAliasing
 
-/-! ### 2. Mask Constant `μ₂` (`\eqref{eq: mu2}`) -/
+/-! ### 2. Mask Constant `μ₂` (Eq. (29)) -/
 
 section MaskConstantMu2
 
-/-- Mask-dependent stability constant `\eqref{eq: mu2}`:
+/-- Mask-dependent stability constant (Eq. (29)):
 `μ₂ = min_{ω ∈ [2κ - 1]_c, ℓ ∈ [2s - 1]_c} |(F_d (ẑ ∘ S_ℓ ẑ̄))_ω|`. -/
-noncomputable def mu2 (m_tilde : ℝ → ℂ) (κ s d : ℕ) : ℝ :=
+@[expose] noncomputable def mu2 (m_tilde : ℝ → ℂ) (κ s d : ℕ) : ℝ :=
   (centeredRange (2 * κ - 1) ×ˢ centeredRange (2 * s - 1)).inf'
     ((centeredRange_nonempty _).product (centeredRange_nonempty _))
     fun p ↦ ‖dftVec d (fun r ↦ dftVec d (vecZ m_tilde d) r *
@@ -269,7 +265,7 @@ theorem mu2_le_norm_dftVec (m_tilde : ℝ → ℂ) {κ s d : ℕ} {ω ℓ : ℤ}
 
 end MaskConstantMu2
 
-/-! ### 3. Lower Bound and Existence of Compact Masks (`\ref{prop: mu2}`) -/
+/-! ### 3. Lower Bound and Existence of Compact Masks (Proposition 2) -/
 
 section PropMu2
 
@@ -411,7 +407,7 @@ private lemma dftVec_block_lower_bound {d κ δ_tilde : ℕ} (hd : Odd d) (hκ2 
     (d : ℝ)⁻¹ * ((1 / 2 : ℝ) * ‖z n‖ * ‖z (n + (κ : ℤ) - 1)‖) by ring]
   exact mul_le_mul_of_nonneg_left hsum_lower (by positivity)
 
-/-- Proposition `\ref{prop: mu2}`: if `z = vecZ m_tilde d` is supported on a contiguous block
+/-- Proposition 2: if `z = vecZ m_tilde d` is supported on a contiguous block
 `{n, n + 1, ..., n + δ_tilde - 1} ⊆ centeredRange d` with `κ ≤ δ_tilde`, `δ_tilde + κ ≤ d + 1`,
 `|z_n| > 2 δ_tilde |z_{n+1}|`, and monotonically nonincreasing positive magnitudes on
 `n + 1, ..., n + δ_tilde - 1`, then
@@ -578,8 +574,8 @@ end PropMu2
 section PartialFourierAndLifting
 
 /-- Clean target matrix `B_{ω, ℓ} = (F_d (x̂ ∘ S_ℓ x̂̄))_ω` of size `(2κ - 1) × (2s - 1)`
-(`\eqref{eq: defU}`). -/
-noncomputable def compactMatB (x : ℤ → ℂ) (d κ s : ℕ) :
+(Eq. (32)). -/
+@[expose] noncomputable def compactMatB (x : ℤ → ℂ) (d κ s : ℕ) :
     Matrix (centeredRange (2 * κ - 1)) (centeredRange (2 * s - 1)) ℂ :=
   Matrix.of fun ω ℓ ↦
     dftVec d (fun r ↦ dftVec d x r * circShift d ℓ.1 (fun u ↦ star (dftVec d x u)) r) ω.1
@@ -592,8 +588,8 @@ theorem compactMatB_apply (x : ℤ → ℂ) (d κ s : ℕ)
       dftVec d (fun r ↦ dftVec d x r * circShift d ℓ.1 (fun u ↦ star (dftVec d x u)) r) ω.1 := rfl
 
 /-- Observed data matrix `C_{ω, ℓ} = T̃_{-ℓ, ω} / (4π² d (F_d (ẑ ∘ S_{-ℓ} ẑ̄))_ω)`
-(`\eqref{eq: defU}`). -/
-noncomputable def compactMatC (m_tilde : ℝ → ℂ) {d K κ s : ℕ}
+(Eq. (32)). -/
+@[expose] noncomputable def compactMatC (m_tilde : ℝ → ℂ) {d K κ s : ℕ}
     (Y : Matrix (centeredRange d) (centeredRange d) ℂ) (hK : K ∣ d)
     (h2s : 2 * s - 1 ≤ d) (h2κ : 2 * κ - 1 ≤ K) :
     Matrix (centeredRange (2 * κ - 1)) (centeredRange (2 * s - 1)) ℂ :=
@@ -620,8 +616,8 @@ theorem compactMatC_apply (m_tilde : ℝ → ℂ) {d K κ s : ℕ}
             circShift d (-ℓ.1) (fun u ↦ star (dftVec d (vecZ m_tilde d) u)) r) ω.1) := rfl
 
 /-- Error matrix `D_{ω, ℓ} = -Ẽ_{-ℓ, ω} / (4π² d (F_d (ẑ ∘ S_{-ℓ} ẑ̄))_ω)`
-(`\eqref{eq: defU}`). -/
-noncomputable def compactMatD (m_tilde : ℝ → ℂ) (x : ℤ → ℂ) {d K κ s : ℕ}
+(Eq. (32)). -/
+@[expose] noncomputable def compactMatD (m_tilde : ℝ → ℂ) (x : ℤ → ℂ) {d K κ s : ℕ}
     (Y : Matrix (centeredRange d) (centeredRange d) ℂ) (hK : K ∣ d)
     (h2s : 2 * s - 1 ≤ d) (h2κ : 2 * κ - 1 ≤ K) :
     Matrix (centeredRange (2 * κ - 1)) (centeredRange (2 * s - 1)) ℂ :=
@@ -647,7 +643,7 @@ theorem compactMatD_apply (m_tilde : ℝ → ℂ) (x : ℤ → ℂ) {d K κ s : 
             dftVec d (fun r ↦ dftVec d (vecZ m_tilde d) r *
               circShift d (-ℓ.1) (fun u ↦ star (dftVec d (vecZ m_tilde d) u)) r) ω.1)) := rfl
 
-/-- Matrix decomposition `B = C + D` (`\eqref{eq: defU}`) when `μ₂ > 0`. -/
+/-- Matrix decomposition `B = C + D` (Eq. (32)) when `μ₂ > 0`. -/
 theorem compactMatB_eq_add_compactMatD {m_tilde : ℝ → ℂ} {b : ℝ}
     (hm_supp : Function.support m_tilde ⊆ Set.Ioo (-b) b) (x : ℤ → ℂ) {d K κ s : ℕ}
     (Y : Matrix (centeredRange d) (centeredRange d) ℂ) (hd : Odd d) (hK : K ∣ d)
@@ -684,7 +680,7 @@ theorem compactMatB_eq_add_compactMatD {m_tilde : ℝ → ℂ} {b : ℝ}
           -(E / (4 * (Real.pi : ℂ) ^ 2 * d * Z)) := by ring
     _ = _ := by rw [← hT]
 
-/-- Frobenius bound `\eqref{eq: Vbound}` on `D`: `‖D‖_F ≤ (4π² d μ₂)⁻¹ ‖Ẽ‖_F`. -/
+/-- Frobenius bound (Eq. (33)) on `D`: `‖D‖_F ≤ (4π² d μ₂)⁻¹ ‖Ẽ‖_F`. -/
 theorem frobNorm_compactMatD_le (m_tilde : ℝ → ℂ) (x : ℤ → ℂ) {d K κ s : ℕ}
     (Y : Matrix (centeredRange d) (centeredRange d) ℂ) (hd : Odd d) (hK : K ∣ d)
     (h2s : 2 * s - 1 ≤ d) (h2κ : 2 * κ - 1 ≤ K) (hmu2 : 0 < mu2 m_tilde κ s d) :
@@ -740,7 +736,7 @@ theorem frobNorm_compactMatD_le (m_tilde : ℝ → ℂ) (x : ℤ → ℂ) {d K �
     (frobNorm_nonneg _))).mp hsq
 
 /-- Autocorrelation matrix `V_{j, k} = (x̂ ∘ S_k x̂̄)_j` of size `s × (2s - 1)`. -/
-noncomputable def compactMatV (x : ℤ → ℂ) (d s : ℕ) :
+@[expose] noncomputable def compactMatV (x : ℤ → ℂ) (d s : ℕ) :
     Matrix (centeredRange s) (centeredRange (2 * s - 1)) ℂ :=
   Matrix.of fun j k ↦ dftVec d x j.1 * circShift d k.1 (fun u ↦ star (dftVec d x u)) j.1
 
@@ -753,7 +749,7 @@ theorem compactMatV_apply (x : ℤ → ℂ) (d s : ℕ)
 
 /-- Partial Fourier matrix `W` of size `(2κ - 1) × s` restricting `fourierMatrix d` to rows in
 `[2κ - 1]_c` and columns in `[s]_c`. -/
-noncomputable def partialFourierMatrix (d κ s : ℕ) (h2κ : 2 * κ - 1 ≤ d) (hs : s ≤ d) :
+@[expose] noncomputable def partialFourierMatrix (d κ s : ℕ) (h2κ : 2 * κ - 1 ≤ d) (hs : s ≤ d) :
     Matrix (centeredRange (2 * κ - 1)) (centeredRange s) ℂ :=
   Matrix.of fun j k ↦
     fourierMatrix d ⟨j.1, centeredRange_mono h2κ j.2⟩ ⟨k.1, centeredRange_mono hs k.2⟩
@@ -871,6 +867,7 @@ theorem partialFourierMatrix_injective {d κ s : ℕ} (hd : Odd d) (hs : Odd s)
 
 /-- Smallest singular value `σ_min(W)` of the `(2κ - 1) × s` partial Fourier matrix `W`,
 evaluated at singular-value index `s - 1`. -/
+@[expose]
 noncomputable def sigmaMinPartialFourier (d κ s : ℕ) (h2κ : 2 * κ - 1 ≤ d) (hs : s ≤ d) : ℝ :=
   (Matrix.toEuclideanLin (partialFourierMatrix d κ s h2κ hs)).singularValues (s - 1)
 
@@ -897,7 +894,7 @@ theorem sigmaMinPartialFourier_pos {d κ s : ℕ} (hd : Odd d) (hs : Odd s)
   exact lt_of_le_of_ne ((Matrix.toEuclideanLin W).singularValues_nonneg (s - 1)) hne.symm
 
 /-- Moore–Penrose pseudoinverse `W†` of the `(2κ - 1) × s` partial Fourier matrix `W`. -/
-noncomputable def partialFourierPinv (d κ s : ℕ) (h2κ : 2 * κ - 1 ≤ d) (hs : s ≤ d) :
+@[expose] noncomputable def partialFourierPinv (d κ s : ℕ) (h2κ : 2 * κ - 1 ≤ d) (hs : s ≤ d) :
     Matrix (centeredRange s) (centeredRange (2 * κ - 1)) ℂ :=
   Matrix.toEuclideanLin.symm
     (Matrix.toEuclideanLin (partialFourierMatrix d κ s h2κ hs)).moorePenroseInverse
@@ -1047,7 +1044,7 @@ theorem compactMatV_eq_partialFourierPinv_mul_add {m_tilde : ℝ → ℂ} {b : �
 
 /-- Band-lifting operator `Λ : ℂ^{s × (2s - 1)} → ℂ^{d × d}` mapping `(Λ M)_{i, j} = M_{i, j - i}`
 for `i ∈ [s]_c` and `j - i ∈ [2s - 1]_c`, and `0` otherwise. -/
-def liftBand (d s : ℕ) (_hd : 0 < d)
+@[expose] def liftBand (d s : ℕ) (_hd : 0 < d)
     (M : Matrix (centeredRange s) (centeredRange (2 * s - 1)) ℂ) :
     Matrix (centeredRange d) (centeredRange d) ℂ :=
   Matrix.of fun i j ↦
@@ -1180,23 +1177,23 @@ theorem bandRestrict_dftAutocorr_eq_liftBand {d s : ℕ} (hd : Odd d) (hs : Odd 
       rw [dftVec_vecX_eq_fourierCoeffPi hd hs hsd f i.2]; simp [hi]
     simp [hi, hzi]
 
-/-- Approximating matrix `A = H(Λ(W† C))` (`\eqref{eq: defAcompact}`). -/
-noncomputable def compactApproxMatrix (m_tilde : ℝ → ℂ) {d K κ s : ℕ}
+/-- Approximating matrix `A = H(Λ(W† C))` (Eq. (35)). -/
+@[expose] noncomputable def compactApproxMatrix (m_tilde : ℝ → ℂ) {d K κ s : ℕ}
     (Y : Matrix (centeredRange d) (centeredRange d) ℂ) (hd : Odd d) (hK : K ∣ d)
     (hs : s ≤ d) (h2s : 2 * s - 1 ≤ d) (h2κ : 2 * κ - 1 ≤ d) (h2κK : 2 * κ - 1 ≤ K) :
     Matrix (centeredRange d) (centeredRange d) ℂ :=
   hermitianize (liftBand d s hd.pos
     (partialFourierPinv d κ s h2κ hs * compactMatC m_tilde Y hK h2s h2κK))
 
-/-- Noise matrix `N = H(Λ(W† D))` (`\eqref{eq: defAcompact}`). -/
-noncomputable def compactNoiseMatrix (m_tilde : ℝ → ℂ) (x : ℤ → ℂ) {d K κ s : ℕ}
+/-- Noise matrix `N = H(Λ(W† D))` (Eq. (35)). -/
+@[expose] noncomputable def compactNoiseMatrix (m_tilde : ℝ → ℂ) (x : ℤ → ℂ) {d K κ s : ℕ}
     (Y : Matrix (centeredRange d) (centeredRange d) ℂ) (hd : Odd d) (hK : K ∣ d)
     (hs : s ≤ d) (h2s : 2 * s - 1 ≤ d) (h2κ : 2 * κ - 1 ≤ d) (h2κK : 2 * κ - 1 ≤ K) :
     Matrix (centeredRange d) (centeredRange d) ℂ :=
   hermitianize (liftBand d s hd.pos
     (partialFourierPinv d κ s h2κ hs * compactMatD m_tilde x Y hK h2s h2κK))
 
-/-- Exact decomposition `T_{2s - 1}(x̂ x̂*) = A + N` (`\eqref{eq: defXcompact}`) under compactly
+/-- Exact decomposition `T_{2s - 1}(x̂ x̂*) = A + N` (Eq. (34)) under compactly
 supported masks. -/
 theorem bandRestrict_dftAutocorr_eq_compactApprox_add_compactNoise {m_tilde : ℝ → ℂ} {b : ℝ}
     (hm_supp : Function.support m_tilde ⊆ Set.Ioo (-b) b) (f : ℝ → ℂ) {d K κ s : ℕ}
@@ -1253,7 +1250,7 @@ theorem frobNorm_compactNoiseMatrix_le_of_wignerError (m_tilde : ℝ → ℂ) (x
         mul_le_mul_of_nonneg_left h4 (by positivity)
     _ = _ := by ring
 
-/-- Final Frobenius noise bound (`\eqref{eq: Ntildefinalbound}`) under Assumption 2:
+/-- Final Frobenius noise bound (Eq. (36)) under Assumption 2:
 `‖N‖_F ≤ C_{f,m} / (d μ₂ σ_min(W)) ((1 / s)^{k - 1} + (1 / r)^{k - 1} + ‖η_{K,d}‖_F / √(K d))`.
 -/
 theorem frobNorm_compactNoiseMatrix_le {k : ℕ} (hk : 2 ≤ k) {f m_tilde : ℝ → ℂ} {a b : ℝ}

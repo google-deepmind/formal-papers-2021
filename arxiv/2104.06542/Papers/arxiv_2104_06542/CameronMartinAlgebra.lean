@@ -21,7 +21,7 @@ This module formalizes the bounded-variation piecewise-continuous Cameron--Marti
 with multiplicative identity `b`, and the Hadamard multiplication `w ⊙ k = D⁻¹(Dw · Dk)`
 (including Remark 2.1(i) and Lebesgue--Stieltjes norm/drift identities) from Sections 1 and 2 of
 Jae Gil Choi, *Cameron--Storvick theorem associated with Gaussian paths on function space*
-(`arXiv:2104.06542v1`).
+(`arXiv:2104.06542v2`).
 
 All results are proved under standard Lean axioms.
 
@@ -38,7 +38,7 @@ All results are proved under standard Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2104.06542v1`), Sections 1--2 (lines 352--370,
+* `main.tex` (`arXiv:2104.06542v2`), Sections 1--2 (lines 352--370,
   lines 381--486, Remark 2.1(i)).
 -/
 

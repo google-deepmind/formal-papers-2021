@@ -1,10 +1,12 @@
 # Lean 4 Formalization: *Type of Leibniz Rule on Riemann-Liouville Variable-Order Fractional Integral and Derivative Operator* (`arXiv:2101.07644v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Overview & Scope Notice
 
 This formalization covers **every compiled definition, theorem, corollary, and remark** in `main.tex` (`arXiv:2101.07644v1`) under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`.
 
-**Important scope notice (refuted key results):** While the preliminary definitions and three integral identities (Theorem 1 / Eq. (3), Theorem 4 / Eq. (20), and Corollary 8 / Eq. (24)) are mathematically sound and proved positively in Lean 4, **twelve of the fifteen compiled theorems and corollaries** (Corollaries 1–4, Theorem 2, Theorem 3, Corollaries 5–7, Corollary 9, Theorem 5, and Theorem 6), together with **Remark 1's four quotient-rule specializations**, are **not valid under the stated hypotheses** even on $C^\infty$ functions, strictly positive constant fractional orders, and nonvanishing unit integrals. Each refuted claim is formally disproved (`¬ ∀ ...`) by a concrete `0`-`sorry` counterexample theorem under standard Lean axioms with all standing regularity, interior-point, integrability, differentiability, and nonvanishing hypotheses retained (alongside joint non-vacuity witnesses for the standing assumptions); see [Refuted Key Results](#refuted-key-results) and [Formalization Notes](#formalization-notes).
+**Important scope notice:** While the preliminary definitions and three integral identities (Theorem 1 / Eq. (3), Theorem 4 / Eq. (20), and Corollary 8 / Eq. (24)) are mathematically sound and proved positively in Lean 4, **twelve of the fifteen compiled theorems and corollaries** (Corollaries 1–4, Theorem 2, Theorem 3, Corollaries 5–7, Corollary 9, Theorem 5, and Theorem 6), together with **Remark 1's four quotient-rule specializations**, are **not valid under the stated hypotheses** even on $C^\infty$ functions, strictly positive constant fractional orders, and nonvanishing unit integrals. Each claim is formally disproved (`¬ ∀ ...`) by a concrete `0`-`sorry` counterexample theorem under standard Lean axioms with all standing regularity, interior-point, integrability, differentiability, and nonvanishing hypotheses retained (alongside joint non-vacuity witnesses for the standing assumptions); see [Formalization Notes](#formalization-notes).
 
 ## Formalization Notes
 
@@ -35,6 +37,8 @@ does **not** vanish upon setting $s = t$, even when $c = a$, $\beta = \alpha$, a
 
 12. **Corollary 8 (Eq. (24), `main.tex:773-788`, `arXiv:2101.07644v1`)**: The proof (`main.tex:787`) instructs to set $f = g$ in Eq. (20) and apply the refuted Product Rule Type-IV (Eq. (9)). Nevertheless, the stated identity Eq. (24) is algebraically true unconditionally whenever the unit integrals are nonzero, because ${}_a^{RL} I_t^\alpha (f - f(y))(t) = {}_a^{RL} I_t^\alpha f(t) - f(y)\,{}_a^{RL} I_t^\alpha(1)$ by linearity; `Papers.arxiv_2101_07644.corollary8_squared_mean_diff_identity` proves Eq. (24) directly from linearity and field algebra without invoking Eq. (9).
 
+Downstream results not formalized (depend on Corollaries 1–4, Remark 1, Theorem 2, Theorem 3, Corollaries 5–7, Corollary 9, Theorem 5, Theorem 6): None (all twelve claims and Remark 1 are formally disproved by `0`-`sorry` counterexample theorems above; the only valid downstream corollary whose source proof cited a refuted rule, Corollary 8 / Eq. (24), holds unconditionally and is proved directly from linearity).
+
 ## Source & Attribution
 
 - **Title**: *Type of Leibniz Rule on Riemann-Liouville Variable-Order Fractional Integral and Derivative Operator*
@@ -44,26 +48,6 @@ does **not** vanish upon setting $s = t$, even when $c = a$, $\beta = \alpha$, a
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-All twelve refuted theorems/corollaries and all four quotient-rule specializations in Remark 1 are formally disproved in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with full standing smoothness, order positivity/range, interior-point, integrability, differentiability, and nonvanishing hypotheses intact (paired with non-vacuity witnesses `Papers.arxiv_2101_07644.standingHyps_integral_nonvacuous` and `Papers.arxiv_2101_07644.standingHyps_deriv_nonvacuous` on genuinely non-constant variable orders). See [Formalization Notes](#formalization-notes) for mathematical explanations of each error.
-
-- **Corollary 1 / Product Rule Type-I (Eq. (6), `main.tex:436-451`, `arXiv:2101.07644v1`)**: Disproved by `Papers.arxiv_2101_07644.corollary1_productRuleI_false` ($a = c = 0$, $b = d = 2$, $t = 1$, $\alpha \equiv \beta \equiv 1$, $f(x) = g(x) = x$: $2/3 \ne 1/2$).
-- **Corollary 2 / Product Rule Type-II (Eq. (7), `main.tex:453-468`, `arXiv:2101.07644v1`)**: Disproved by `Papers.arxiv_2101_07644.corollary2_productRuleII_false` (same witness with $c = a$: $2/3 \ne 1/2$).
-- **Corollary 3 / Product Rule Type-III (Eq. (8), `main.tex:470-482`, `arXiv:2101.07644v1`)**: Disproved by `Papers.arxiv_2101_07644.corollary3_productRuleIII_false` ($a = 0$, $b = 2$, $t = 1$, $\alpha \equiv 1$, $f(x) = g(x) = x$: $1/3 \ne 1/4$).
-- **Corollary 4 / Product Rule Type-IV (Eq. (9), `main.tex:484-496`, `arXiv:2101.07644v1`)**: Disproved by `Papers.arxiv_2101_07644.corollary4_productRuleIV_false` ($a = 0$, $b = 2$, $t = 1$, $\alpha \equiv 1$, $f(x) = x$: $1/3 \ne 1/4$).
-- **Remark 1 / Quotient Rules Type-I–IV (`main.tex:497-499`, `arXiv:2101.07644v1`)**: Disproved by `Papers.arxiv_2101_07644.remark1_quotientRuleI_false`, `Papers.arxiv_2101_07644.remark1_quotientRuleII_false`, `Papers.arxiv_2101_07644.remark1_quotientRuleIII_false`, and `Papers.arxiv_2101_07644.remark1_quotientRuleIV_false` (smooth positive $h(x) = (1 + x^2)^{-1}$: Types I/II/III give $3/4 \ne 2/3$ or $3/2 \ne 4/3$, and Type IV gives $28/15 \ne 16/9$).
-- **Theorem 2 / Power Rule (Eq. (10), `main.tex:502-543`, `arXiv:2101.07644v1`)**: Disproved for $n \ge 2$ by `Papers.arxiv_2101_07644.theorem2_powerRule_false` (witness at $n = 3$, $f(x) = x$: $1/4 \ne 1/8$; the boundary cases $n \le 1$ hold unconditionally by `Papers.arxiv_2101_07644.theorem2_powerRule_holds_of_le_one`).
-- **Theorem 3 / Chain Rule Type-I (Eq. (13), `main.tex:546-656`, `arXiv:2101.07644v1`)**: Disproved by `Papers.arxiv_2101_07644.theorem3_chainRuleI_false` ($a = c = 0$, $b = 2$, $t = 1$, $\alpha \equiv \beta \equiv 1$, strictly monotone $f(x) = x^2 + x$, $g(u) = u$: $5/6 \ne 1$).
-- **Corollary 5 / Chain Rule Type-II (Eq. (17), `main.tex:660-672`, `arXiv:2101.07644v1`)**: Disproved by `Papers.arxiv_2101_07644.corollary5_chainRuleII_false` ($5/6 \ne 1$).
-- **Corollary 6 / Chain Rule Type-III (Eq. (18), `main.tex:674-686`, `arXiv:2101.07644v1`)**: Disproved by `Papers.arxiv_2101_07644.corollary6_chainRuleIII_false` ($5/6 \ne 1$).
-- **Corollary 7 / Chain Rule Type-IV (Eq. (19), `main.tex:688-700`, `arXiv:2101.07644v1`)**: Disproved by `Papers.arxiv_2101_07644.corollary7_chainRuleIV_false` ($f(x) = x^2 + x$: $28/15 \ne 7/3$).
-- **Corollary 9 (Eq. (25), `main.tex:789-804`, `arXiv:2101.07644v1`)**: Disproved by `Papers.arxiv_2101_07644.corollary9_false` ($a = c = 0$, $b = d = 2$, $t = 1$, $\alpha \equiv \beta \equiv 1$, $f(x) = g(x) = x$: $1/6 \ne 0$).
-- **Theorem 5 / Two-Variable Product Rule (Eq. (26), `main.tex:807-838`, `arXiv:2101.07644v1`)**: Disproved by `Papers.arxiv_2101_07644.theorem5_twoVarProductRule_false` ($a = c = 0$, $b = d = 2$, $t = s = 1$, $\alpha \equiv \beta \equiv 1$, $F(x, y) = G(x, y) = xy$: $1/9 \ne 1/16$).
-- **Theorem 6 / RL-Derivative Product Rule (Eq. (28), `main.tex:847-893`, `arXiv:2101.07644v1`)**: Disproved both literally (`Papers.arxiv_2101_07644.theorem6_rlDerivProductRule_false`) and after correcting its third-term copy-paste typo (`Papers.arxiv_2101_07644.theorem6_rlDerivProductRule_corrected_false`), using $a = 0$, $b = 2$, $t = 1$, $\alpha \equiv 1/2$, $f(x) = g(x) = x$: $8 / (3\Gamma(1/2)) \ne 20 / (9\Gamma(1/2))$.
-
-Downstream results not formalized (depend on refuted Corollaries 1–4, Remark 1, Theorem 2, Theorem 3, Corollaries 5–7, Corollary 9, Theorem 5, Theorem 6): None (all twelve refuted claims and Remark 1 are formally disproved by `0`-`sorry` counterexample theorems above; the only valid downstream corollary whose source proof cited a refuted rule, Corollary 8 / Eq. (24), holds unconditionally and is proved directly from linearity).
 
 ## Formalized Sound Results & Module Map
 

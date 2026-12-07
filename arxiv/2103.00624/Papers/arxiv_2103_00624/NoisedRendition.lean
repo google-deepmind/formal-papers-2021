@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Donniell E. Fishkind, Felix Parker,
    Hamilton Sawczuk, Lingyao Meng, Eric Bridgeford, Avanti Athreya, Carey E. Priebe, Vince
    Lyzinski, "The Phantom Alignment Strength Conjecture: Practical use of graph matching
-   alignment strength to indicate a meaningful graph match", arXiv:2103.00624v1,
+   alignment strength to indicate a meaningful graph match", arXiv:2103.00624v2,
    https://arxiv.org/abs/2103.00624, DOI: https://doi.org/10.1007/s41109-021-00398-z. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see

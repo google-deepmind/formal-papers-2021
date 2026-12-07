@@ -1,21 +1,23 @@
 # COSMIC: Fast Closed-Form Identification from Large-Scale Data for LTV Systems
 
-Lean 4 formalization of the analytical mathematical results in **Maria Carvalho, Claudia Soares, Pedro Lourenço, and Rodrigo Ventura**, *COSMIC: fast closed-form identification from large-scale data for LTV systems* (`arXiv:2112.04355v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of the analytical mathematical results in **Maria Carvalho, Claudia Soares, Pedro Lourenço, and Rodrigo Ventura**, *COSMIC: fast closed-form identification from large-scale data for LTV systems* (`arXiv:2112.04355v2`).
 
 ## Formalization Notes
 
-The following minor statement and notation discrepancies were noted in the compiled LaTeX source (`autosam.tex`) of Maria Carvalho, Claudia Soares, Pedro Lourenço, and Rodrigo Ventura, *COSMIC: fast closed-form identification from large-scale data for LTV systems* (`arXiv:2112.04355v1`, 2021-12-08). None affects the validity of the COSMIC closed-form algorithm or the main qualitative conclusions of the paper.
+The following minor statement and notation discrepancies were noted in the compiled LaTeX source (`autosam.tex`) of Maria Carvalho, Claudia Soares, Pedro Lourenço, and Rodrigo Ventura, *COSMIC: fast closed-form identification from large-scale data for LTV systems* (`arXiv:2112.04355v2`, 2021-12-08). None affects the validity of the COSMIC closed-form algorithm or the main qualitative conclusions of the paper.
 
 ### 1. Ambient Positive Semidefiniteness in Lemma 2
 
-- **Source location**: `arXiv:2112.04355v1`, Section 2, Lemma 2 (`autosam.tex`, lines 327–360).
+- **Source location**: `arXiv:2112.04355v2`, Section 2, Lemma 2 (`autosam.tex`, lines 327–360).
 - **Note**: Lemma 2 states an unconditional equivalence between `(i)` `(A ⪰ 0, B ⪰ 0, and ∀ v ∈ Ker(B) \ {0}, vᵀ A v > 0)` and `(ii)` `A + B ≻ 0`. In the proof (line 339), the `(ii) ⇒ (i)` direction explicitly assumes that both `A` and `B` are already positive semidefinite. Without ambient `A ⪰ 0` and `B ⪰ 0`, `(ii) ⇒ (i)(a)` does not hold: taking symmetric matrices $A = 2 I_2$ and $B = -I_2$ on $\mathbb{R}^2$ gives $A + B = I_2 \succ 0$ while $B$ is negative definite.
 - **Lean witness**: `lemma_a_add_b_literal_counterexample` (`Papers/arxiv_2112_04355/LeastSquares.lean`).
 - **Amended statements**: `posDef_add_of_posSemidef_of_pos_on_ker` (unconditional sufficiency `(i) ⇒ (ii)`) and `pos_on_ker_iff_posDef_add` (sharp equivalence under ambient `A.PosSemidef` and `B.PosSemidef`).
 
 ### 2. Summation Index Bounds in the Empirical Covariance ( and Theorem 1)
 
-- **Source location**: `arXiv:2112.04355v1`, Section 2, Eq. `\eqref{eq:cov}` (`autosam.tex`, line 370) and proof of Theorem 1 (lines 412, 417, and 422).
+- **Source location**: `arXiv:2112.04355v2`, Section 2, Eq. `\eqref{eq:cov}` (`autosam.tex`, line 370) and proof of Theorem 1 (lines 412, 417, and 422).
 - **Note**:
   1. Line 366 defines the dataset over $k \in \{0, \dots, N-1\}$ (since control inputs $\mathbf{u}_\ell(k)$ are only defined for $k = 0, \dots, N-1$), whereas Eq. `\eqref{eq:cov}` (line 370) prints the upper summation index as $k = 0 \dots N$. Including a hypothetical step $k = N$ in the covariance sum can make the $k = 0 \dots N$ sum positive definite even when the actual $k = 0 \dots N-1$ regression dataset fails to determine a unique minimizer.
   2. Lines 412, 417, and 422 in the proof of Theorem 1 print the lower summation bound as $k = 1 \dots N-1$ rather than $k = 0 \dots N-1$. Omitting $k = 0$ can leave $\sum_{k=1}^{N-1} \mathbf{D}^T(k)\mathbf{D}(k)$ singular (even zero) on a trajectory dataset whose full $k = 0 \dots N-1$ problem admits a unique minimizer.
@@ -24,7 +26,7 @@ The following minor statement and notation discrepancies were noted in the compi
 
 ### 3. Trajectory-Count (`L`) Dependence and Boundary Step Counts in Theorem 3
 
-- **Source location**: `arXiv:2112.04355v1`, Section 3, Theorem 3 (`autosam.tex`, lines 649–726) and Algorithm 1 (lines 603–645).
+- **Source location**: `arXiv:2112.04355v2`, Section 3, Theorem 3 (`autosam.tex`, lines 649–726) and Algorithm 1 (lines 603–645).
 - **Note**:
   1. Theorem 3 (lines 652–657) states that the total number of multiplications performed by Algorithm 1 is $c = N\bigl((p+q)^3 + (2p+3)(p+q)^2\bigr)$ and does not depend on the number of trajectories $L$. In Algorithm 1, lines 1–8 construct the Gram blocks $\mathbf{D}^T(k)\mathbf{D}(k)$ and right-hand sides $\mathbf{D}^T(k)\mathbf{X'}^T(k)$ from the $L$-trajectory data matrices, taking $N\bigl(L(p+q)^2 + L(p+q)p\bigr)$ scalar multiplications (`cosmicDataPrepMulCount`), which is strictly increasing in $L$ whenever $N > 0$ and $p + q > 0$. Moreover, `cosmicAlg` on raw `(D, X')` depends nontrivially on trajectories $\ell \ge 1$. Only the post-aggregation block-$LU$ sweep (lines 9–17) starting from $(\mathbf{D}^T(k)\mathbf{D}(k), \mathbf{\Theta}_k)$ is independent of $L$.
   2. In the proof of Theorem 3 (lines 719–726), the displayed forward and backward pass counts $c_{\mathrm{fwd}} = N\bigl((p+q)^3 + (p+2)(p+q)^2\bigr)$ and $c_{\mathrm{bwd}} = N\bigl((p+1)(p+q)^2\bigr)$ multiply the inter-step coupling operations by $N$ rather than $N - 1$ (overcounting the boundary steps $k = 0$ and $k = N-1$, where $\mathbf{C}(N-1) \gets \mathbf{Y}_{N-1}$ uses zero multiplications) and approximate the $1 + (p+q)^2 + p(p+q)$ scalar multiplications of each interior forward step by $2(p+q)^2$. Whenever $N > 0$ and $q \ge 1$, the exact sweep count satisfies `cosmicSweepMulCount N p q < paperCosmicMulCount N p q`, making `paperCosmicMulCount N p q` a strict linear-in-$N$ upper bound on the sweep.
@@ -33,7 +35,7 @@ The following minor statement and notation discrepancies were noted in the compi
 
 ### 4. Typographical Notations in the SBCD Pseudocode
 
-- **Source location**: `arXiv:2112.04355v1`, Section 3.3, Algorithm 2 (`autosam.tex`, lines 776–848).
+- **Source location**: `arXiv:2112.04355v2`, Section 3.3, Algorithm 2 (`autosam.tex`, lines 776–848).
 - **Note**: Relative to Eq. `\eqref{eq:grad_h}` (line 521) and lines 786–795 of Algorithm 2, the pseudocode contains three typographical notations:
   1. Line 796 prints $\mathbf{D}^T(k)\bigl(\mathbf{D}(k)^T \mathbf{C}_0(k) - \mathbf{X'}^T(k)\bigr)$ with an extra transpose on the inner $\mathbf{D}(k)$ instead of $\mathbf{D}^T(k)\bigl(\mathbf{D}(k)\mathbf{C}_0(k) - \mathbf{X'}^T(k)\bigr)$. When $L \ne p + q$, the inner product $\mathbf{D}(k)^T \mathbf{C}_0(k)$ is dimensionally non-conformable, and even when $L = p + q$ makes the matrices square, the transposed formula disagrees with the true block fidelity gradient `stepGradFidelity` on noiseless LTV trajectories.
   2. Lines 811, 813, and 815 print $\mathbf{\Theta}_{ii}^{-1}$ for the inverse diagonal Hessian block, whereas lines 786–791 define the square $(p+q) \times (p+q)$ blocks $\mathbf{S}_{ii}$ (`cosmicDiagBlock`) and line 795 defines $\mathbf{\Theta}_k = \mathbf{D}^T(k)\mathbf{X'}^T(k)$ (`stepRHS`) of shape $(p+q) \times p$ (non-square whenever $q > 0$).
@@ -45,11 +47,11 @@ The following minor statement and notation discrepancies were noted in the compi
 
 - **Title**: *COSMIC: fast closed-form identification from large-scale data for LTV systems*
 - **Authors / Creators**: Maria Carvalho (GMV; Instituto Superior Técnico, U. de Lisboa), Claudia Soares (NOVA LINCS, FCT, U. Nova de Lisboa), Pedro Lourenço (GMV), and Rodrigo Ventura (Institute for Systems and Robotics - Lisboa)
-- **Source**: [https://arxiv.org/abs/2112.04355](https://arxiv.org/abs/2112.04355) (`arXiv:2112.04355v1`, submitted 2021-12-08; `arXiv math.OC`)
+- **Source**: [https://arxiv.org/abs/2112.04355](https://arxiv.org/abs/2112.04355) (`arXiv:2112.04355v2`, submitted 2021-12-08; `arXiv math.OC`)
 - **Copyright**: Copyright © 2021 Maria Carvalho, Claudia Soares, Pedro Lourenço, Rodrigo Ventura (retained under CC BY 4.0)
 - **License**: Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); full legal code: [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Disclaimer of Warranties**: The source work is licensed on an "as-is" basis without warranties or conditions of any kind, as set forth in Section 5 (Disclaimer of Warranties and Limitation of Liability) of CC BY 4.0.
-- **Modification / Adaptation Notice**: The Lean 4 modules in `Papers/arxiv_2112_04355.lean` and `Papers/arxiv_2112_04355/*.lean`, together with this `README.md`, constitute an AI-generated mathematical formalization adapted from `arXiv:2112.04355v1`.
+- **Modification / Adaptation Notice**: The Lean 4 modules in `Papers/arxiv_2112_04355.lean` and `Papers/arxiv_2112_04355/*.lean`, together with this `README.md`, constitute an AI-generated mathematical formalization adapted from `arXiv:2112.04355v2`.
 - **Non-Endorsement Notice**: Nothing in this formalization implies that the original authors or their institutions endorse this adaptation or its use.
 
 ## Mathematical Scope
@@ -69,7 +71,7 @@ All formalized definitions and theorems are proved in **standard Lean axioms** (
 
 ## Section-to-Module Mapping
 
-| Paper Section (`arXiv:2112.04355v1`) | Lean Module | Key Declarations |
+| Paper Section (`arXiv:2112.04355v2`) | Lean Module | Key Declarations |
 |:--- |:--- |:--- |
 | Umbrella export | `Papers/arxiv_2112_04355.lean` | Re-exports all five modules below |
 | §2 Problem Statement (`eq:sys_def`, `prob:prob-with-sum`, `eq:dif_equation`, `prob:RLS`, `eq:cond`, `eq:solution`, `lemma:im(b)`, `lemma:a+b`) | `Papers/arxiv_2112_04355/LeastSquares.lean` | `ltvStep`, `IsLTVTrajectory`, `ltvRollout`, `stepDataMat`, `blockDataMat`, `diffMat`, `regWeightMat`, `costWithSum`, `costCompact`, `costWithSum_eq_costCompact`, `normalMat`, `systemMat`, `convexOn_costWithSum`, `isMinOn_costWithSum_univ_iff_normalMat_mul_eq`, `posDef_add_of_posSemidef_of_pos_on_ker`, `pos_on_ker_iff_posDef_add` |
@@ -78,4 +80,4 @@ All formalized definitions and theorems are proved in **standard Lean axioms** (
 | §3 Theorem 3 synthesis & complexity (`alg:closed`, `theor:teorema2`), §3.1 preconditioning complexity (`eq:aux-precond`), & §3.2 validation metrics | `Papers/arxiv_2112_04355/Complexity.lean` | `cosmicAlg_isMinOn_iff_of_posDef_empiricalCov`, `existsUnique_cosmicAlg_of_posDef_empiricalCov`, `cosmicEstA`, `cosmicEstB`, `cosmicAlg_eq_paramBlock_of_timeInvariant`, `paperCosmicMulCount`, `cosmicDataPrepMulCount`, `cosmicSweepMulCount`, `cosmicTotalMulCount`, `cosmicTotalMulCount_linear_upper_bound`, `estimationError`, `predictionError`, `predictionError_le_stepEstimationError_mul`, `cosmic_multistep_ltv_nonvacuity` |
 | §3.1 Preconditioning invariance (`eq:aux-precond`) & §3.3 Benchmark (`alg:SBCD`) | `Papers/arxiv_2112_04355/Preconditioning.lean` | `generalTridiagAlg`, `cosmicAlg_congr_sufficientStats`, `precondAlg`, `precondAlg_eq_cosmicAlg`, `isMinOn_costWithSum_univ_iff_eq_precondAlg`, `replaceBlock`, `bcdBlockUpdate`, `isMinOn_costWithSum_replaceBlock_iff`, `costWithSum_replaceBlock_bcdBlockUpdate_lt`, `forall_bcdBlockUpdate_eq_iff_eq_cosmicAlg` |
 
-See `## Formalization Notes` for four groups of minor statement and notation discrepancies noted during formalization of `arXiv:2112.04355v1`.
+See `## Formalization Notes` for four groups of minor statement and notation discrepancies noted during formalization of `arXiv:2112.04355v2`.

@@ -6,7 +6,7 @@ Authors: The Formal Papers contributors
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Raymond Centner, "Optimal Polynomial
-   Approximants in $L^p$", arXiv:2112.14002v1, https://arxiv.org/abs/2112.14002. Original paper
+   Approximants in $L^p$", arXiv:2112.14002v3, https://arxiv.org/abs/2112.14002. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -32,7 +32,7 @@ import Mathlib.MeasureTheory.Function.L2Space
 # Optimal Polynomial Approximants in $L^p$: Orthogonality Conditions and $L^2$ Reduction
 
 This module formalizes Section 4 (Propositions 4.1, Remark 4.2, and Theorem 4.3) of Raymond
-Centner's paper *Optimal Polynomial Approximants in $L^p$* (`arXiv:2112.14002v1`) under standard
+Centner's paper *Optimal Polynomial Approximants in $L^p$* (`arXiv:2112.14002v3`) under standard
 Lean axioms (Theorem 4.5 is formalized in `Papers.«arxiv-2112.14002».HardyReduction`):
 
 - **Proposition 4.1 (`eq_opa_iff_integral_eq_zero`)**: Shapiro's $L^p$ orthogonality

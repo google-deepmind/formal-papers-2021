@@ -19,15 +19,12 @@ public import Papers.arxiv_2110_11244.Defs
 Definitions and exact Lagrangian sign bridges for the nonsmooth and smooth split-source
 $L_1$-norm Three-Phase Infeasibility Analysis (TPIA) formulations:
 
-1. **Split-source branches**: `SplitBranch`, `instInhabitedSplitBranch`,
-   `instFintypeSplitBranch`, `SplitBranch.univ_eq`, `card_splitBranch`, `SplitBranch.forall_iff`,
-   `SplitBranch.exists_iff`, `SplitBranch.sum_eq`, `splitBranchVec`, `splitBranchVec_nonneg_iff`.
-2. **Nonsmooth $L_1$-norm TPIA**: `l1NormObj`, `l1NormObj_nonneg`, `l1NormObj_eq_zero_iff`,
+1. **Nonsmooth $L_1$-norm TPIA**: `l1NormObj`, `l1NormObj_nonneg`, `l1NormObj_eq_zero_iff`,
    `l1NormObj_eq_piLp_norm`, `l1NormNLP`, `l1NormPQNLP`, and feasibility equivalences.
-3. **Smooth split-source $L_1$ TPIA**: `SplitL1Primal`, `SplitL1PQPrimal`, `splitL1Obj`,
+2. **Smooth split-source $L_1$ TPIA**: `SplitL1Primal`, `SplitL1PQPrimal`, `splitL1Obj`,
    `splitL1Obj_nonneg_of_nonneg`, `IsSplitL1Feasible`, `IsSplitL1PQFeasible`, `splitL1NLP`,
    `splitL1PQNLP`, and feasibility equivalences.
-4. **Literal vs. repaired split-$L_1$ Lagrangians & perturbed complementarity**:
+3. **Literal vs. repaired split-$L_1$ Lagrangians & perturbed complementarity**:
    `literalSplitL1Lagrangian`, `IsLiteralSplitL1StationaryDualFeasible`,
    `not_isLiteralSplitL1StationaryDualFeasible`, `repairedSplitL1Lagrangian`,
    `sum_splitBranch_mul`, `splitL1NLP_lagrangian_eq`, `splitL1PQNLP_lagrangian_eq`,
@@ -36,7 +33,6 @@ $L_1$-norm Three-Phase Infeasibility Analysis (TPIA) formulations:
 
 ## Main declarations
 
-- `Papers.arxiv_2110_11244.SplitBranch`, `Papers.arxiv_2110_11244.splitBranchVec`
 - `Papers.arxiv_2110_11244.l1NormObj`, `Papers.arxiv_2110_11244.l1NormNLP`,
   `Papers.arxiv_2110_11244.l1NormPQNLP`
 - `Papers.arxiv_2110_11244.SplitL1Primal`, `Papers.arxiv_2110_11244.SplitL1PQPrimal`
@@ -55,131 +51,39 @@ $L_1$-norm Three-Phase Infeasibility Analysis (TPIA) formulations:
 
 Anchored to `arXiv:2110.11244` (`arXiv:2110.11244`, `v1`):
 
-- `Methodology.tex` (``–``,
-  ``–``, lines 77–115,
-  ``): `SplitBranch`, `splitBranchVec`, `l1NormObj`, `l1NormNLP`,
-  `l1NormPQNLP`, `SplitL1Primal`, `SplitL1PQPrimal`, `splitL1Obj`, `IsSplitL1Feasible`,
+- `Methodology.tex` (Subsection III-D, lines 77–115): `l1NormObj`, `l1NormNLP`, `l1NormPQNLP`,
+  `SplitL1Primal`, `SplitL1PQPrimal`, `splitL1Obj`, `IsSplitL1Feasible`,
   `IsSplitL1PQFeasible`, `splitL1NLP`, `splitL1PQNLP`.
-- `Methodology.tex` (``, ``–``,
-  ``, ``, ``, lines 116–154):
+- `Methodology.tex` (Subsection III-D, lines 116–154):
   `literalSplitL1Lagrangian`, `IsLiteralSplitL1StationaryDualFeasible`,
   `not_isLiteralSplitL1StationaryDualFeasible`, `repairedSplitL1Lagrangian`,
   `splitL1NLP_lagrangian_eq`, `splitL1PQNLP_lagrangian_eq`, `perturbedComplSlackness`.
 
 ## Formalization Notes
 
-In `Methodology.tex` (Subsection III-D), the split-source Lagrangian `` adds the
+In `Methodology.tex` (Subsection III-D), the split-source Lagrangian adds the
 inequality multiplier pairing `+\mu^T i_f` for the nonnegativity constraints `i_f >= 0`, rather
 than subtracting `-\mu^T i_f`. Differentiating with `+` produces stationarity equations
-``–`` (`1 - \lambda_R + \mu_{R+} = 0`,
-`1 + \lambda_R + \mu_{R-} = 0`, `1 - \lambda_I + \mu_{I+} = 0`, `1 + \lambda_I + \mu_{I-} = 0`),
-which are jointly unsatisfiable with dual nonnegativity `` (`\mu >= 0`) on any
+(`1 - \lambda_R + \mu_{R+} = 0`, `1 + \lambda_R + \mu_{R-} = 0`,
+`1 - \lambda_I + \mu_{I+} = 0`, `1 + \lambda_I + \mu_{I-} = 0`),
+which are jointly unsatisfiable with dual nonnegativity (`\mu >= 0`) on any
 nonempty index set because summing the first two gives `2 + \mu_{R+} + \mu_{R-} = 0`
 (`not_isLiteralSplitL1StationaryDualFeasible`). Subtracting the inequality multiplier pairing yields
 `repairedSplitL1Lagrangian`, which agrees with `NonlinearProgram.lagrangian`
 (`splitL1NLP_lagrangian_eq`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2110_11244
 
 open Optimization
 open scoped BigOperators Matrix
 
-/-! ### 1. Split-Source Branches -/
-
-/-- The four nonnegative split-source branches `(R+, R-, I+, I-)` for the $L_1$ TPIA
-reformulation. -/
-inductive SplitBranch : Type
-  | realPos
-  | realNeg
-  | imagPos
-  | imagNeg
-  deriving DecidableEq, Repr
-
-instance instInhabitedSplitBranch : Inhabited SplitBranch := ⟨.realPos⟩
-
-instance instFintypeSplitBranch : Fintype SplitBranch where
-  elems := {.realPos, .realNeg, .imagPos, .imagNeg}
-  complete x := by cases x <;> simp
-
-/-- Explicit enumeration of `Finset.univ` on `SplitBranch`. -/
-theorem SplitBranch.univ_eq :
-    (Finset.univ : Finset SplitBranch) = {.realPos, .realNeg, .imagPos, .imagNeg} := rfl
-
-/-- `SplitBranch` has cardinality `4`. -/
-theorem card_splitBranch : Fintype.card SplitBranch = 4 := rfl
-
-/-- Universal quantification over `SplitBranch` decomposed by branch. -/
-@[simp] theorem SplitBranch.forall_iff (P : SplitBranch → Prop) :
-    (∀ b, P b) ↔ P .realPos ∧ P .realNeg ∧ P .imagPos ∧ P .imagNeg :=
-  ⟨fun h ↦ ⟨h .realPos, h .realNeg, h .imagPos, h .imagNeg⟩,
-   fun h b ↦ by cases b <;> simp [h]⟩
-
-/-- Existential quantification over `SplitBranch` decomposed by branch. -/
-@[simp] theorem SplitBranch.exists_iff (P : SplitBranch → Prop) :
-    (∃ b, P b) ↔ P .realPos ∨ P .realNeg ∨ P .imagPos ∨ P .imagNeg :=
-  ⟨fun ⟨b, hb⟩ ↦ by cases b <;> simp [hb],
-   fun h ↦ by rcases h with h | h | h | h <;> exact ⟨_, h⟩⟩
-
-/-- Sum over `SplitBranch` expanded into its four branches. -/
-theorem SplitBranch.sum_eq {M : Type*} [AddCommMonoid M] (f : SplitBranch → M) :
-    (∑ b, f b) = f .realPos + f .realNeg + f .imagPos + f .imagNeg := by
-  simp [SplitBranch.univ_eq, add_assoc]
-
-/-- Packs four branch-indexed vectors `(rPos, rNeg, iPos, iNeg)` into a single vector indexed
-by `SplitBranch × ι`. -/
-def splitBranchVec {ι : Type*} (rPos rNeg iPos iNeg : ι → ℝ) : SplitBranch × ι → ℝ :=
-  fun p ↦ match p.1 with
-    | .realPos => rPos p.2
-    | .realNeg => rNeg p.2
-    | .imagPos => iPos p.2
-    | .imagNeg => iNeg p.2
-
-/-- Definitional unfolding of `splitBranchVec`. -/
-theorem splitBranchVec_def {ι : Type*} (rPos rNeg iPos iNeg : ι → ℝ) :
-    splitBranchVec rPos rNeg iPos iNeg = fun p ↦ match p.1 with
-      | .realPos => rPos p.2
-      | .realNeg => rNeg p.2
-      | .imagPos => iPos p.2
-      | .imagNeg => iNeg p.2 := rfl
-
-@[simp, grind =] theorem splitBranchVec_realPos {ι : Type*} (rPos rNeg iPos iNeg : ι → ℝ)
-    (i : ι) : splitBranchVec rPos rNeg iPos iNeg (.realPos, i) = rPos i := rfl
-
-@[simp, grind =] theorem splitBranchVec_realNeg {ι : Type*} (rPos rNeg iPos iNeg : ι → ℝ)
-    (i : ι) : splitBranchVec rPos rNeg iPos iNeg (.realNeg, i) = rNeg i := rfl
-
-@[simp, grind =] theorem splitBranchVec_imagPos {ι : Type*} (rPos rNeg iPos iNeg : ι → ℝ)
-    (i : ι) : splitBranchVec rPos rNeg iPos iNeg (.imagPos, i) = iPos i := rfl
-
-@[simp, grind =] theorem splitBranchVec_imagNeg {ι : Type*} (rPos rNeg iPos iNeg : ι → ℝ)
-    (i : ι) : splitBranchVec rPos rNeg iPos iNeg (.imagNeg, i) = iNeg i := rfl
-
-/-- Pointwise nonnegativity of `splitBranchVec` decomposes into nonnegativity on each branch. -/
-theorem splitBranchVec_nonneg_iff {ι : Type*} (rPos rNeg iPos iNeg : ι → ℝ) :
-    (∀ p, 0 ≤ splitBranchVec rPos rNeg iPos iNeg p) ↔
-      (∀ i, 0 ≤ rPos i) ∧ (∀ i, 0 ≤ rNeg i) ∧ (∀ i, 0 ≤ iPos i) ∧ (∀ i, 0 ≤ iNeg i) := by
-  refine ⟨fun h ↦ ⟨fun i ↦ h (.realPos, i), fun i ↦ h (.realNeg, i),
-      fun i ↦ h (.imagPos, i), fun i ↦ h (.imagNeg, i)⟩,
-    fun ⟨h1, h2, h3, h4⟩ ⟨b, i⟩ ↦ ?_⟩
-  cases b <;> simp [h1 i, h2 i, h3 i, h4 i]
-
-/-- Dot product of two packed `splitBranchVec` vectors decomposes into the sum of the four
-branchwise dot products. -/
-theorem sum_splitBranch_mul {ι : Type*} [Fintype ι] (a1 a2 a3 a4 b1 b2 b3 b4 : ι → ℝ) :
-    (∑ j : SplitBranch × ι,
-      splitBranchVec a1 a2 a3 a4 j * splitBranchVec b1 b2 b3 b4 j) =
-      a1 ⬝ᵥ b1 + a2 ⬝ᵥ b2 + a3 ⬝ᵥ b3 + a4 ⬝ᵥ b4 := by
-  rw [Fintype.sum_prod_type, SplitBranch.sum_eq]
-  simp only [splitBranchVec_realPos, splitBranchVec_realNeg,
-    splitBranchVec_imagPos, splitBranchVec_imagNeg, dotProduct]
-
-/-! ### 2. Nonsmooth $L_1$-Norm TPIA Programs -/
+/-! ### 1. Nonsmooth $L_1$-Norm TPIA Programs -/
 
 /-- $L_1$-norm TPIA objective `(∑ i, |ifR i|) + (∑ i, |ifI i|)`. -/
-def l1NormObj {ι : Type*} [Fintype ι] (ifR ifI : ι → ℝ) : ℝ :=
+@[expose] def l1NormObj {ι : Type*} [Fintype ι] (ifR ifI : ι → ℝ) : ℝ :=
   (∑ i, |ifR i|) + (∑ i, |ifI i|)
 
 /-- Definitional unfolding of `l1NormObj`. -/
@@ -217,7 +121,7 @@ theorem l1NormObj_eq_piLp_norm {ι : Type*} [Fintype ι] (ifR ifI : ι → ℝ) 
   simp [Real.norm_eq_abs]
 
 /-- `NonlinearProgram` encoding the nonsmooth $L_1$-norm TPIA problem. -/
-noncomputable def l1NormNLP {ι : Type*} [Fintype ι] (net : ACNetwork ι) :
+@[expose] noncomputable def l1NormNLP {ι : Type*} [Fintype ι] (net : ACNetwork ι) :
     NonlinearProgram (TPIAPrimal ι) (ι ⊕ ι) Empty where
   obj x := l1NormObj x.1 x.2.1
   eqCon := (leastSquaresNLP net).eqCon
@@ -243,7 +147,7 @@ theorem l1NormNLP_def {ι : Type*} [Fintype ι] (net : ACNetwork ι) :
     (l1NormNLP net).ineqCon j x = Empty.elim j := rfl
 
 /-- `NonlinearProgram` encoding the nonsmooth PQ-bus $L_1$-norm TPIA problem. -/
-noncomputable def l1NormPQNLP {ι : Type*} [Fintype ι] (net : ACNetwork ι) :
+@[expose] noncomputable def l1NormPQNLP {ι : Type*} [Fintype ι] (net : ACNetwork ι) :
     NonlinearProgram (TPIAPQPrimal ι) (ι ⊕ ι) Empty where
   obj x := l1NormObj x.1 x.2.1
   eqCon := (leastSquaresPQNLP net).eqCon
@@ -286,7 +190,7 @@ theorem isL2PQTPIAFeasible_iff_l1NormPQNLP_isFeasible {ι : Type*} [Fintype ι]
   rw [isL2PQTPIAFeasible_iff_leastSquaresPQNLP_isFeasible net hV]
   simp [NonlinearProgram.isFeasible_iff]
 
-/-! ### 3. Smooth Split-Source $L_1$ Reformulation -/
+/-! ### 2. Smooth Split-Source $L_1$ Reformulation -/
 
 /-- Primal variable space `(ifRPos, ifRNeg, ifIPos, ifINeg, vR, vI, q)` for the split-source
 smooth $L_1$ TPIA formulation. -/
@@ -300,7 +204,7 @@ abbrev SplitL1PQPrimal (ι : Type*) :=
 
 /-- Linear objective `∑ i, (ifRPos i + ifRNeg i + ifIPos i + ifINeg i)` for the split-source
 $L_1$ formulation. -/
-def splitL1Obj {ι : Type*} [Fintype ι] (ifRPos ifRNeg ifIPos ifINeg : ι → ℝ) : ℝ :=
+@[expose] def splitL1Obj {ι : Type*} [Fintype ι] (ifRPos ifRNeg ifIPos ifINeg : ι → ℝ) : ℝ :=
   ∑ i, (ifRPos i + ifRNeg i + ifIPos i + ifINeg i)
 
 /-- Definitional unfolding of `splitL1Obj`. -/
@@ -319,7 +223,7 @@ theorem splitL1Obj_nonneg_of_nonneg {ι : Type*} [Fintype ι]
 
 /-- Primal feasibility predicate for the split-source $L_1$ formulation with nonvanishing voltage
 magnitudes. -/
-def IsSplitL1Feasible {ι : Type*} [Fintype ι] (net : ACNetwork ι)
+@[expose] def IsSplitL1Feasible {ι : Type*} [Fintype ι] (net : ACNetwork ι)
     (ifRPos ifRNeg ifIPos ifINeg vR vI q : ι → ℝ) : Prop :=
   IsNonvanishingVoltage vR vI ∧
     kclResidualReal net vR vI q - (ifRPos - ifRNeg) = 0 ∧
@@ -337,7 +241,7 @@ theorem isSplitL1Feasible_def {ι : Type*} [Fintype ι] (net : ACNetwork ι)
         (∀ i, 0 ≤ ifRPos i) ∧ (∀ i, 0 ≤ ifRNeg i) ∧
         (∀ i, 0 ≤ ifIPos i) ∧ (∀ i, 0 ≤ ifINeg i)) := rfl
 
-@[simp, grind =] theorem isSplitL1Feasible_iff {ι : Type*} [Fintype ι] (net : ACNetwork ι)
+@[grind =] theorem isSplitL1Feasible_iff {ι : Type*} [Fintype ι] (net : ACNetwork ι)
     (ifRPos ifRNeg ifIPos ifINeg vR vI q : ι → ℝ) :
     IsSplitL1Feasible net ifRPos ifRNeg ifIPos ifINeg vR vI q ↔
       IsNonvanishingVoltage vR vI ∧
@@ -347,7 +251,7 @@ theorem isSplitL1Feasible_def {ι : Type*} [Fintype ι] (net : ACNetwork ι)
         (∀ i, 0 ≤ ifIPos i) ∧ (∀ i, 0 ≤ ifINeg i) := Iff.rfl
 
 /-- PQ-bus primal feasibility predicate for the split-source $L_1$ formulation. -/
-def IsSplitL1PQFeasible {ι : Type*} [Fintype ι] (net : ACNetwork ι)
+@[expose] def IsSplitL1PQFeasible {ι : Type*} [Fintype ι] (net : ACNetwork ι)
     (ifRPos ifRNeg ifIPos ifINeg vR vI : ι → ℝ) : Prop :=
   IsSplitL1Feasible net ifRPos ifRNeg ifIPos ifINeg vR vI net.reactivePower
 
@@ -363,7 +267,7 @@ theorem isSplitL1PQFeasible_def {ι : Type*} [Fintype ι] (net : ACNetwork ι)
       IsSplitL1Feasible net ifRPos ifRNeg ifIPos ifINeg vR vI net.reactivePower := Iff.rfl
 
 /-- Smooth `NonlinearProgram` encoding the split-source $L_1$ TPIA problem. -/
-noncomputable def splitL1NLP {ι : Type*} [Fintype ι] (net : ACNetwork ι) :
+@[expose] noncomputable def splitL1NLP {ι : Type*} [Fintype ι] (net : ACNetwork ι) :
     NonlinearProgram (SplitL1Primal ι) (ι ⊕ ι) (SplitBranch × ι) where
   obj x := splitL1Obj x.1 x.2.1 x.2.2.1 x.2.2.2.1
   eqCon c x := match c with
@@ -420,7 +324,7 @@ theorem isSplitL1Feasible_iff_splitL1NLP_isFeasible {ι : Type*} [Fintype ι]
     exact ⟨funext hR, funext hI, hRP, hRN, hIP, hIN⟩
 
 /-- Smooth `NonlinearProgram` encoding the PQ-bus split-source $L_1$ TPIA problem. -/
-noncomputable def splitL1PQNLP {ι : Type*} [Fintype ι] (net : ACNetwork ι) :
+@[expose] noncomputable def splitL1PQNLP {ι : Type*} [Fintype ι] (net : ACNetwork ι) :
     NonlinearProgram (SplitL1PQPrimal ι) (ι ⊕ ι) (SplitBranch × ι) where
   obj x := splitL1Obj x.1 x.2.1 x.2.2.1 x.2.2.2.1
   eqCon c x := match c with
@@ -476,11 +380,11 @@ theorem isSplitL1PQFeasible_iff_splitL1PQNLP_isFeasible {ι : Type*} [Fintype ι
   · rintro ⟨⟨hR, hI⟩, hRP, hRN, hIP, hIN⟩
     exact ⟨funext hR, funext hI, hRP, hRN, hIP, hIN⟩
 
-/-! ### 4. Literal vs. Repaired Split-$L_1$ Lagrangians and Perturbed Complementarity -/
+/-! ### 3. Literal vs. Repaired Split-$L_1$ Lagrangians and Perturbed Complementarity -/
 
 /-- Literal split-source $L_1$ Lagrangian from the source text, adding `+(muRPos ⬝ᵥ ifRPos + ...)`
 for the nonnegativity multipliers. -/
-noncomputable def literalSplitL1Lagrangian {ι : Type*} [Fintype ι] (net : ACNetwork ι)
+@[expose] noncomputable def literalSplitL1Lagrangian {ι : Type*} [Fintype ι] (net : ACNetwork ι)
     (ifRPos ifRNeg ifIPos ifINeg vR vI q lamR lamI muRPos muRNeg muIPos muINeg : ι → ℝ) : ℝ :=
   splitL1Obj ifRPos ifRNeg ifIPos ifINeg +
     lamR ⬝ᵥ (kclResidualReal net vR vI q - (ifRPos - ifRNeg)) +
@@ -508,7 +412,7 @@ theorem literalSplitL1Lagrangian_def {ι : Type*} [Fintype ι] (net : ACNetwork 
         (muRPos ⬝ᵥ ifRPos + muRNeg ⬝ᵥ ifRNeg + muIPos ⬝ᵥ ifIPos + muINeg ⬝ᵥ ifINeg) := rfl
 
 /-- Literal stationarity and dual-feasibility conditions from `literalSplitL1Lagrangian`. -/
-def IsLiteralSplitL1StationaryDualFeasible {ι : Type*}
+@[expose] def IsLiteralSplitL1StationaryDualFeasible {ι : Type*}
     (lamR lamI muRPos muRNeg muIPos muINeg : ι → ℝ) : Prop :=
   (∀ i, 1 - lamR i + muRPos i = 0) ∧
   (∀ i, 1 + lamR i + muRNeg i = 0) ∧
@@ -526,7 +430,7 @@ theorem isLiteralSplitL1StationaryDualFeasible_def {ι : Type*}
        (∀ i, 1 + lamI i + muINeg i = 0) ∧
        (∀ i, 0 ≤ muRPos i ∧ 0 ≤ muRNeg i ∧ 0 ≤ muIPos i ∧ 0 ≤ muINeg i)) := rfl
 
-@[simp, grind =] theorem isLiteralSplitL1StationaryDualFeasible_iff {ι : Type*}
+@[grind =] theorem isLiteralSplitL1StationaryDualFeasible_iff {ι : Type*}
     (lamR lamI muRPos muRNeg muIPos muINeg : ι → ℝ) :
     IsLiteralSplitL1StationaryDualFeasible lamR lamI muRPos muRNeg muIPos muINeg ↔
       (∀ i, 1 - lamR i + muRPos i = 0) ∧
@@ -546,7 +450,7 @@ theorem not_isLiteralSplitL1StationaryDualFeasible {ι : Type*} [Nonempty ι]
 
 /-- Sign-repaired split-source $L_1$ Lagrangian subtracting `-(muRPos ⬝ᵥ ifRPos + ...)` for the
 nonnegativity inequality multipliers. -/
-noncomputable def repairedSplitL1Lagrangian {ι : Type*} [Fintype ι] (net : ACNetwork ι)
+@[expose] noncomputable def repairedSplitL1Lagrangian {ι : Type*} [Fintype ι] (net : ACNetwork ι)
     (ifRPos ifRNeg ifIPos ifINeg vR vI q lamR lamI muRPos muRNeg muIPos muINeg : ι → ℝ) : ℝ :=
   splitL1Obj ifRPos ifRNeg ifIPos ifINeg +
     lamR ⬝ᵥ (kclResidualReal net vR vI q - (ifRPos - ifRNeg)) +
@@ -580,9 +484,9 @@ theorem splitL1NLP_lagrangian_eq {ι : Type*} [Fintype ι] (net : ACNetwork ι)
         (Sum.elim (-lamR) (-lamI)) (splitBranchVec muRPos muRNeg muIPos muINeg) =
       repairedSplitL1Lagrangian net ifRPos ifRNeg ifIPos ifINeg vR vI q
         lamR lamI muRPos muRNeg muIPos muINeg := by
-  simp only [NonlinearProgram.lagrangian_apply, splitL1NLP_obj, Fintype.sum_sum_type,
-    Sum.elim_inl, Sum.elim_inr, splitL1NLP_eqCon_inl, splitL1NLP_eqCon_inr,
-    splitL1NLP_ineqCon, sum_splitBranch_mul, repairedSplitL1Lagrangian_apply,
+  simp only [NonlinearProgram.lagrangian_apply, splitL1NLP_obj net, Fintype.sum_sum_type,
+    Sum.elim_inl, Sum.elim_inr, splitL1NLP_eqCon_inl net, splitL1NLP_eqCon_inr net,
+    splitL1NLP_ineqCon net, sum_splitBranch_mul, repairedSplitL1Lagrangian_apply net,
     dotProduct, Pi.neg_apply, Pi.sub_apply, neg_mul, Finset.sum_neg_distrib]
   ring
 
@@ -593,14 +497,14 @@ theorem splitL1PQNLP_lagrangian_eq {ι : Type*} [Fintype ι] (net : ACNetwork ι
         (Sum.elim (-lamR) (-lamI)) (splitBranchVec muRPos muRNeg muIPos muINeg) =
       repairedSplitL1Lagrangian net ifRPos ifRNeg ifIPos ifINeg vR vI net.reactivePower
         lamR lamI muRPos muRNeg muIPos muINeg := by
-  simp only [NonlinearProgram.lagrangian_apply, splitL1PQNLP_obj, Fintype.sum_sum_type,
-    Sum.elim_inl, Sum.elim_inr, splitL1PQNLP_eqCon_inl, splitL1PQNLP_eqCon_inr,
-    splitL1PQNLP_ineqCon, sum_splitBranch_mul, repairedSplitL1Lagrangian_apply,
+  simp only [NonlinearProgram.lagrangian_apply, splitL1PQNLP_obj net, Fintype.sum_sum_type,
+    Sum.elim_inl, Sum.elim_inr, splitL1PQNLP_eqCon_inl net, splitL1PQNLP_eqCon_inr net,
+    splitL1PQNLP_ineqCon net, sum_splitBranch_mul, repairedSplitL1Lagrangian_apply net,
     dotProduct, Pi.neg_apply, Pi.sub_apply, neg_mul, Finset.sum_neg_distrib]
   ring
 
 /-- Perturbed complementary slackness sum `muRPos ⬝ᵥ ifRPos + ...`. -/
-def perturbedComplSlackness {ι : Type*} [Fintype ι]
+@[expose] def perturbedComplSlackness {ι : Type*} [Fintype ι]
     (muRPos muRNeg muIPos muINeg ifRPos ifRNeg ifIPos ifINeg : ι → ℝ) : ℝ :=
   muRPos ⬝ᵥ ifRPos + muRNeg ⬝ᵥ ifRNeg + muIPos ⬝ᵥ ifIPos + muINeg ⬝ᵥ ifINeg
 
@@ -625,7 +529,7 @@ theorem repairedSplitL1Lagrangian_eq_literal_sub {ι : Type*} [Fintype ι] (net 
           lamR lamI muRPos muRNeg muIPos muINeg -
         2 * perturbedComplSlackness muRPos muRNeg muIPos muINeg
           ifRPos ifRNeg ifIPos ifINeg := by
-  simp only [repairedSplitL1Lagrangian_apply, literalSplitL1Lagrangian_apply,
+  simp only [repairedSplitL1Lagrangian_apply net, literalSplitL1Lagrangian_apply net,
     perturbedComplSlackness_apply]
   ring
 

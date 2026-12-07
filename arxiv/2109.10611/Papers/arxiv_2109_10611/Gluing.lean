@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamad T. Shahab, Daniel E. Miller, "Model
-   Reference Adaptive Control with Linear-like Closed-loop Behavior", arXiv:2109.10611 (v1),
+   Reference Adaptive Control with Linear-like Closed-loop Behavior", arXiv:2109.10611 (v2),
    https://arxiv.org/abs/2109.10611. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -12,25 +12,23 @@ module
 
 public import Papers.arxiv_2109_10611.CausalRollout
 public import Papers.arxiv_2109_10611.ExogConvolution
-import all Papers.arxiv_2109_10611.BetterModel
-import all Papers.arxiv_2109_10611.CausalRollout
-import all Papers.arxiv_2109_10611.CrudeModel
-import all Papers.arxiv_2109_10611.EstimatorControl
-import all Papers.arxiv_2109_10611.ExogConvolution
-import all Papers.arxiv_2109_10611.GoodModel
-import all Papers.arxiv_2109_10611.GoodRunBound
-import all Papers.arxiv_2109_10611.GoodRunHelpers
-import all Papers.arxiv_2109_10611.Perturbation
-import all Papers.arxiv_2109_10611.Setup
-import all Papers.arxiv_2109_10611.SpectralBounds
+import Papers.arxiv_2109_10611.BetterModel
+import Papers.arxiv_2109_10611.CrudeModel
+import Papers.arxiv_2109_10611.EstimatorControl
+import Papers.arxiv_2109_10611.GoodModel
+import Papers.arxiv_2109_10611.GoodRunBound
+import Papers.arxiv_2109_10611.GoodRunHelpers
+import Papers.arxiv_2109_10611.Perturbation
+import Papers.arxiv_2109_10611.Setup
+import Papers.arxiv_2109_10611.SpectralBounds
 
 /-!
 # Section IV: Interval Gluing, Causal Truncation, Exponential Bound, and Remark 3
 
 This module completes the gluing of $S_{\mathrm{good}}$ and $S_{\mathrm{bad}}$ intervals from
-Section IV of Shahab and Miller (`arXiv:2109.10611v1`), removes the causal pre-initial assumption
+Section IV of Shahab and Miller (`arXiv:2109.10611v2`), removes the causal pre-initial assumption
 on $y^*$ via trajectory rollout truncation, and establishes the exponential decay plus
-exogenous convolution bound `\label{th_bd1}` and Remark 3 ($\boldsymbol{\ell}_\infty$
+exogenous convolution bound Eq. (34) and Remark 3 ($\boldsymbol{\ell}_\infty$
 bounded-gain inequality).
 
 ## Main declarations
@@ -40,10 +38,10 @@ bounded-gain inequality).
   $y^*(s) = 0$ for $s < t_0 + d$.
 - `Papers.arxiv_2109_10611.pretruncation_exp_conv_bound`: global pre-truncation bound on
   $\|\phi(t)\|$ across all $t \ge t_0$ obtained by gluing the last bad point
-  $k_{\mathrm{bad}} \le t$ (via `\label{bad_bd1}` and `crude_regressorVec_short_bound`) with the
+  $k_{\mathrm{bad}} \le t$ (via Eq. (38) and `crude_regressorVec_short_bound`) with the
   trailing good run $[k_{\mathrm{bad}} + 1, t + 1)$ (`exists_goodRun_threshold_and_bound`).
 - `Papers.arxiv_2109_10611.theorem1_exp_conv_bound`: exponential decay plus exogenous
-  convolution bound `\label{th_bd1}` for all $t \ge t_0$.
+  convolution bound Eq. (34) for all $t \ge t_0$.
 - `Papers.arxiv_2109_10611.linfty_bound_of_exp_conv` and
   `Papers.arxiv_2109_10611.remark3_linfty_bound`: Remark 3 $\boldsymbol{\ell}_\infty$ gain
   bound $\|\phi(t)\| \le \frac{c}{1 - \lambda}(\lambda^{t-t_0}\|x_0\| + \|w\|_\infty +
@@ -51,7 +49,7 @@ bounded-gain inequality).
 
 ## Source correspondence
 
-- Section IV, Proof of Theorem 1 (`\label{th_bd1}`, lines 1400–1422, 1590–1643, 1838–1846):
+- Section IV, Proof of Theorem 1 (Eq. (34), lines 1400–1422, 1590–1643, 1838–1846):
   `Papers.arxiv_2109_10611.closedLoopRollout_traj_eq_of_eq_le`,
   `Papers.arxiv_2109_10611.pretruncation_exp_conv_bound`,
   `Papers.arxiv_2109_10611.theorem1_exp_conv_bound`.
@@ -60,7 +58,11 @@ bounded-gain inequality).
 
 ## Formalization notes
 
-None.
+- `theorem1_exp_conv_bound` and `remark3_linfty_bound` make explicit the paper's implicit
+  order bounds ($1 \le n$, $1 \le d$, $1 \le n'$, $n' \le n$, where $n' \le n$ is stated in
+  Section II) and causal zero pre-initial reference input ($r(s) = 0$ for $s < t_0$), while
+  establishing a uniform constant $c > 0$ across all valid deadzone thresholds
+  $\delta \in (0, \infty]$ without requiring $y^*(s) = 0$ for $s < t_0 + d$.
 -/
 
 public section
@@ -99,7 +101,7 @@ theorem closedLoopRollout_traj_eq_of_eq_le {n m d n' : ℕ} (hd : 1 ≤ d)
 /-! ### Part 2: Pre-Truncation Gluing Across $S_{\mathrm{good}}$ and $S_{\mathrm{bad}}$ -/
 
 /-- Global pre-truncation exponential and exogenous-convolution bound on $\|\phi(t)\|$ across all
-$t \ge t_0$, obtained by gluing the last bad point $k_{\mathrm{bad}} \le t$ (`\label{bad_bd1}` and
+$t \ge t_0$, obtained by gluing the last bad point $k_{\mathrm{bad}} \le t$ (Eq. (38) and
 `crude_regressorVec_short_bound`) with the trailing good run $[k_{\mathrm{bad}} + 1, t + 1)$
 (`exists_goodRun_threshold_and_bound`). -/
 theorem pretruncation_exp_conv_bound {n m d n' : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
@@ -469,7 +471,7 @@ private lemma sum_Icc_pow_le_inv_one_sub {lam : ℝ} (hlam0 : 0 ≤ lam) (hlam1 
   exact (Finset.sum_le_sum_of_subset_of_nonneg hsub fun _ _ _ ↦ pow_nonneg hlam0 _).trans hgeom
 
 /-- **Remark 3 transfer lemma**: any sequence satisfying the exponential convolution bound of
-`\label{th_bd1}` satisfies the $\boldsymbol{\ell}_\infty$ bounded-gain inequality
+Eq. (34) satisfies the $\boldsymbol{\ell}_\infty$ bounded-gain inequality
 $\|\phi(t)\| \le \frac{c}{1-\lambda}(\lambda^{t-t_0}\|x_0\| + \|w\|_\infty + \|r\|_\infty)$. -/
 theorem linfty_bound_of_exp_conv {c lam : ℝ} (hc : 0 ≤ c) (hlam0 : 0 ≤ lam) (hlam1 : lam < 1)
     {r w : ℤ → ℝ} (hr_bdd : IsBoundedSeq r) (hw_bdd : IsBoundedSeq w) {t₀ t : ℤ}

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhi Gu, Zhengchun Zhou, Avik Ranjan
    Adhikary, Yanghe Feng, Pingzhi Fan, "New Constructions of Golay Complementary Pair/Array with
-   Large Zero Correlation Zone", arXiv:2108.05657 (v1), https://arxiv.org/abs/2108.05657.
+   Large Zero Correlation Zone", arXiv:2108.05657 (v2), https://arxiv.org/abs/2108.05657.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Papers.arxiv_2108_05657.BlockGCAP
 # Worked Binary and Quaternary Golay ZCZ Examples (Examples 1–4)
 
 This module formalizes the four explicit examples from Sections 3 and 4 of Gu, Zhou, Adhikary,
-Feng, and Fan (`arXiv:2108.05657v1`):
+Feng, and Fan (`arXiv:2108.05657v2`):
 
 * **Example 1** (``, `GCAP_Gu_Zhi_Avik_zhou.tex:431-448`): a length-10 binary
   Golay complementary pair `(a, b)` lifted via Construction 1 to a `(40, 11)`-GCP `(p, q)`.
@@ -47,7 +47,7 @@ Feng, and Fan (`arXiv:2108.05657v1`):
 
 ## Source correspondence
 
-* `GCAP_Gu_Zhi_Avik_zhou.tex` (`arXiv:2108.05657v1`):
+* `GCAP_Gu_Zhi_Avik_zhou.tex` (`arXiv:2108.05657v2`):
   - Section 3, `` (lines 431–448): `isGolayComplementaryPairZCZ_ex1`.
   - Section 3, `` (lines 452–475): `isGolayComplementaryPairZCZ_ex2`,
     `periodicAutoCorr1D_ex2Left`, `periodicAutoCorr1D_ex2Right`, `periodicCrossCorr1D_ex2`.

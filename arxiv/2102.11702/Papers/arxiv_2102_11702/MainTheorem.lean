@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 # Main Asymptotic Lower Bound for Corner-Free Sets
 
 This module completes the formalization of Ben Green's lower bound for corner-free subsets of
-`[N]^2` (`arXiv:2102.11702v1`):
+`[N]^2` (`arXiv:2102.11702v2`):
 
 - **Optimal parameters and constant**: `paramQ d = ⌊(2 / √3)^d⌋₊`, `paramN d = (paramQ d)^d`,
   `greenConst = 2 * √(2 * log_2 (4 / 3))`, and `greenError d`, with `_def` unfolding theorems,
@@ -73,7 +73,7 @@ This module completes the formalization of Ben Green's lower bound for corner-fr
 ## Source correspondence
 
 Corresponds to `main.tex`, Abstract, parameter choice
-`q := ⌊(2/√3)^d⌋`, `N := q^d`, main asymptotic bound, and concluding Remark (`arXiv:2102.11702v1`).
+`q := ⌊(2/√3)^d⌋`, `N := q^d`, main asymptotic bound, and concluding Remark (`arXiv:2102.11702v2`).
 
 ## Formalization Notes
 

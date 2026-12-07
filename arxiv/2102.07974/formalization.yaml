@@ -28,7 +28,7 @@ sources:
     url: "https://arxiv.org/abs/2102.07974"
     source_category: "arxiv"
     arxiv: "2102.07974"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-02-16"
     updated_date: "2021-02-17"
     venue: "Proceedings of the 38th International Conference on Machine Learning, PMLR 139:925-935, 2021"

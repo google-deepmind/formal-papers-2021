@@ -18,7 +18,7 @@ import Mathlib.Analysis.SpecificLimits.Normed
 Formalization under standard Lean axioms of Section 6 (`Mirror symmetric Birth and Death`,
 `main.tex:1451–1636`), Section 6.1 (`Dual systems`, `main.tex:1638–1652`), and Section 7
 (`Comments`, `main.tex:1654–1661`) of Ryu Sasaki,
-*Exactly solvable discrete time birth and death processes*, `arXiv:2106.03284v2`:
+*Exactly solvable discrete time birth and death processes*, `arXiv:2106.03284v1`:
 
 1. **Anti-diagonal matrix `J` (`\eqref{Jdef}`) and general mirror symmetry (`\eqref{lrsym1}`–
    `\eqref{lrsym2}`)**: involution `J^2 = 1`, `Jᵀ = J`, `IsColStochasticMatrix J`, symmetry

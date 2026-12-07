@@ -12,16 +12,17 @@ sources:
   - title: "Sample distribution theory using Coarea Formula"
     authors:
       - "Luigi Negro"
-    id: "https://arxiv.org/abs/2110.01441v1"
+    id: "https://arxiv.org/abs/2110.01441v2"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2021
-    url: "https://arxiv.org/abs/2110.01441v1"
+    url: "https://arxiv.org/abs/2110.01441v2"
     source_category: "arxiv"
-    arxiv: "2110.01441v1"
+    arxiv: "2110.01441"
+    arxiv_version: "v2"
     venue: "arXiv math.PR (2021, v1)"
 
 related_formalizations:

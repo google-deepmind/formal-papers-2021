@@ -59,7 +59,7 @@ Formalizes Sections 3–4 and Appendices A–B of `arXiv:2105.12997v1`:
   `directAddCount`, `directMulCount`, `algNumeratorOpCount`.
 -/
 
-@[expose] public section
+public section
 open Finset Polynomial
 open scoped Matrix Polynomial
 
@@ -73,7 +73,7 @@ variable {R S : Type*} [CommSemiring R] [CommSemiring S] {α β : Type*}
 /-- Subset-indexed elementary symmetric polynomial of degree `k` on a finite set `s`. -/
 def espSubsetSum (s : Finset α) (x : α → R) (k : ℕ) : R := ∑ t ∈ s.powersetCard k, ∏ i ∈ t, x i
 theorem espSubsetSum_def (s : Finset α) (x : α → R) (k : ℕ) :
-    espSubsetSum s x k = ∑ t ∈ s.powersetCard k, ∏ i ∈ t, x i := rfl
+    espSubsetSum s x k = ∑ t ∈ s.powersetCard k, ∏ i ∈ t, x i := by rfl
 @[simp, grind =] theorem espSubsetSum_zero (s : Finset α) (x : α → R) : espSubsetSum s x 0 = 1 := by
   simp [espSubsetSum]
 /-- An elementary symmetric sum of degree exceeding `s.card` vanishes. -/
@@ -105,7 +105,7 @@ private lemma coeff_prod_X_add_C_eq_espSubsetSum (s : Finset α) (x : α → R) 
 
 /-- Degree-`k` elementary symmetric polynomial in `N` parameters `x : Fin N → R`. -/
 def espSum {N : ℕ} (x : Fin N → R) (k : ℕ) : R := espSubsetSum univ x k
-theorem espSum_def {N : ℕ} (x : Fin N → R) (k : ℕ) : espSum x k = espSubsetSum univ x k := rfl
+theorem espSum_def {N : ℕ} (x : Fin N → R) (k : ℕ) : espSum x k = espSubsetSum univ x k := by rfl
 @[simp, grind =] theorem espSum_zero {N : ℕ} (x : Fin N → R) : espSum x 0 = 1 := by simp [espSum]
 /-- Ring-homomorphism transport for `espSum`. -/
 theorem map_espSum (φ : R →+* S) {N : ℕ} (x : Fin N → R) (k : ℕ) :
@@ -126,7 +126,7 @@ theorem coeff_prod_X_add_C_eq_espSum {N m : ℕ} (x : Fin N → R) (hm : m ≤ N
 /-- Forward factor-addition step updating polynomial coefficients on multiplying by `X + C xk`. -/
 def espAddFactor (xk : R) (p : ℕ → R) (m : ℕ) : R := (if m = 0 then 0 else p (m - 1)) + xk * p m
 theorem espAddFactor_def (xk : R) (p : ℕ → R) (m : ℕ) :
-    espAddFactor xk p m = (if m = 0 then 0 else p (m - 1)) + xk * p m := rfl
+    espAddFactor xk p m = (if m = 0 then 0 else p (m - 1)) + xk * p m := by rfl
 @[simp, grind =] theorem espAddFactor_zero (xk : R) (p : ℕ → R) :
     espAddFactor xk p 0 = xk * p 0 := by simp [espAddFactor]
 @[simp, grind =] theorem espAddFactor_succ (xk : R) (p : ℕ → R) (m : ℕ) :
@@ -143,9 +143,9 @@ def espForwardCoeffs (x : ℕ → R) : ℕ → ℕ → R
   | 0 => fun k ↦ if k = 0 then 1 else 0
   | m + 1 => espAddFactor (x m) (espForwardCoeffs x m)
 @[simp, grind =] theorem espForwardCoeffs_zero (x : ℕ → R) (k : ℕ) :
-    espForwardCoeffs x 0 k = if k = 0 then 1 else 0 := rfl
+    espForwardCoeffs x 0 k = if k = 0 then 1 else 0 := by rfl
 @[simp, grind =] theorem espForwardCoeffs_succ (x : ℕ → R) (m : ℕ) :
-    espForwardCoeffs x (m + 1) = espAddFactor (x m) (espForwardCoeffs x m) := rfl
+    espForwardCoeffs x (m + 1) = espAddFactor (x m) (espForwardCoeffs x m) := by rfl
 /-- Iterating `espAddFactor` computes the exact coefficients of `∏ i ∈ range m, (X + C (x i))`. -/
 theorem espForwardCoeffs_eq_coeff_prod (x : ℕ → R) (m k : ℕ) :
     espForwardCoeffs x m k = (∏ i ∈ range m, (X + C (x i))).coeff k := by
@@ -179,9 +179,9 @@ variable {R : Type*} [CommRing R]
 /-- Column-oriented `n × n` Vandermonde matrix with `(i, j)`-entry `x j ^ i`. -/
 def colVandermonde {n : ℕ} (x : Fin n → R) : Matrix (Fin n) (Fin n) R := (Matrix.vandermonde x)ᵀ
 theorem colVandermonde_def {n : ℕ} (x : Fin n → R) :
-    colVandermonde x = (Matrix.vandermonde x)ᵀ := rfl
+    colVandermonde x = (Matrix.vandermonde x)ᵀ := by rfl
 @[simp, grind =] theorem colVandermonde_apply {n : ℕ} (x : Fin n → R) (i j : Fin n) :
-    colVandermonde x i j = x j ^ (i : ℕ) := rfl
+    colVandermonde x i j = x j ^ (i : ℕ) := by rfl
 /-- Product formula for the determinant of a column-oriented Vandermonde matrix. -/
 theorem det_colVandermonde {n : ℕ} (x : Fin n → R) :
     (colVandermonde x).det = ∏ i : Fin n, ∏ j ∈ Ioi i, (x j - x i) := by
@@ -191,10 +191,10 @@ def lacunaryVandermonde {q : ℕ} (k : Fin (q + 2)) (x : Fin (q + 1) → R) :
     Matrix (Fin (q + 1)) (Fin (q + 1)) R :=
   (Matrix.genVandermonde x (fun r ↦ (k.succAbove r : ℕ)))ᵀ
 theorem lacunaryVandermonde_def {q : ℕ} (k : Fin (q + 2)) (x : Fin (q + 1) → R) :
-    lacunaryVandermonde k x = (Matrix.genVandermonde x (fun r ↦ (k.succAbove r : ℕ)))ᵀ := rfl
+    lacunaryVandermonde k x = (Matrix.genVandermonde x (fun r ↦ (k.succAbove r : ℕ)))ᵀ := by rfl
 @[simp, grind =] theorem lacunaryVandermonde_apply {q : ℕ} (k : Fin (q + 2))
     (x : Fin (q + 1) → R) (r c : Fin (q + 1)) :
-    lacunaryVandermonde k x r c = x c ^ (k.succAbove r : ℕ) := rfl
+    lacunaryVandermonde k x r c = x c ^ (k.succAbove r : ℕ) := by rfl
 @[simp] theorem lacunaryVandermonde_last {q : ℕ} (x : Fin (q + 1) → R) :
     lacunaryVandermonde (Fin.last (q + 1)) x = colVandermonde x := by ext r c; simp
 private lemma ioi_castSucc_eq_insert_last {m : ℕ} (i : Fin m) :
@@ -290,9 +290,9 @@ section UnifiedRing
 /-- Shifted stencil nodes `λ - j` for `j : Fin N`. -/
 def shiftedNodes {R : Type*} [Ring R] (lam : R) (N : ℕ) (j : Fin N) : R := lam - (j : R)
 theorem shiftedNodes_def {R : Type*} [Ring R] (lam : R) (N : ℕ) (j : Fin N) :
-    shiftedNodes lam N j = lam - (j : R) := rfl
+    shiftedNodes lam N j = lam - (j : R) := by rfl
 @[simp, grind =] theorem shiftedNodes_apply {R : Type*} [Ring R] (lam : R) (N : ℕ) (j : Fin N) :
-    shiftedNodes lam N j = lam - (j : R) := rfl
+    shiftedNodes lam N j = lam - (j : R) := by rfl
 theorem shiftedNodes_sub_shiftedNodes {R : Type*} [Ring R] (lam : R) (N : ℕ)
     (m n : Fin N) : shiftedNodes lam N m - shiftedNodes lam N n = (n : R) - (m : R) := by
   simp [shiftedNodes]
@@ -303,15 +303,15 @@ private lemma shiftedNodes_injective {R : Type*} [Ring R] [CharZero R] (lam : R)
 def vandermondeRhs {R : Type*} [Semiring R] (d N : ℕ) (k : Fin N) : R :=
   if (k : ℕ) = d then (d.factorial : R) else 0
 theorem vandermondeRhs_def {R : Type*} [Semiring R] (d N : ℕ) (k : Fin N) :
-    vandermondeRhs d N k = if (k : ℕ) = d then (d.factorial : R) else 0 := rfl
+    vandermondeRhs d N k = if (k : ℕ) = d then (d.factorial : R) else 0 := by rfl
 @[simp, grind =] theorem vandermondeRhs_apply {R : Type*} [Semiring R] (d N : ℕ) (k : Fin N) :
-    vandermondeRhs d N k = if (k : ℕ) = d then (d.factorial : R) else 0 := rfl
+    vandermondeRhs d N k = if (k : ℕ) = d then (d.factorial : R) else 0 := by rfl
 /-- Numerator `N_j` of `β_j`, defined as the degree-`(p - 1)` ESP on `shiftedNodes` omitting `j`. -/
 def unifiedNumerator {R : Type*} [CommRing R] (d p : ℕ) (lam : R) (j : Fin (p + d)) : R :=
   espSubsetSum ((univ : Finset (Fin (p + d))).erase j) (shiftedNodes lam (p + d)) (p - 1)
 theorem unifiedNumerator_def {R : Type*} [CommRing R] (d p : ℕ) (lam : R) (j : Fin (p + d)) :
     unifiedNumerator d p lam j = espSubsetSum ((univ : Finset (Fin (p + d))).erase j)
-      (shiftedNodes lam (p + d)) (p - 1) := rfl
+      (shiftedNodes lam (p + d)) (p - 1) := by rfl
 private lemma map_unifiedNumerator {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (d p : ℕ)
     (lam : R) (j : Fin (p + d)) :
     φ (unifiedNumerator d p lam j) = unifiedNumerator d p (φ lam) j := by
@@ -393,7 +393,7 @@ def unifiedDenominator (d p : ℕ) (j : Fin (p + d)) : K :=
     ∏ m ∈ (univ : Finset (Fin (p + d))).erase j, ((j : K) - (m : K))
 theorem unifiedDenominator_def (d p : ℕ) (j : Fin (p + d)) :
     (unifiedDenominator d p j : K) = (-1 : K) ^ d / (d.factorial : K) *
-      ∏ m ∈ (univ : Finset (Fin (p + d))).erase j, ((j : K) - (m : K)) := rfl
+      ∏ m ∈ (univ : Finset (Fin (p + d))).erase j, ((j : K) - (m : K)) := by rfl
 private lemma prod_range_sub_eq_factorial (a : ℕ) :
     (∏ m ∈ range a, ((a : K) - (m : K))) = (a.factorial : K) := by
   induction a with
@@ -447,12 +447,12 @@ theorem unifiedDenominator_ne_zero [CharZero K] {d p : ℕ} (j : Fin (p + d)) :
 def unifiedBeta (d p : ℕ) (lam : K) (j : Fin (p + d)) : K :=
   unifiedNumerator d p lam j / unifiedDenominator d p j
 theorem unifiedBeta_def (d p : ℕ) (lam : K) (j : Fin (p + d)) :
-    unifiedBeta d p lam j = unifiedNumerator d p lam j / unifiedDenominator d p j := rfl
+    unifiedBeta d p lam j = unifiedNumerator d p lam j / unifiedDenominator d p j := by rfl
 /-- Base generator polynomial `P(X) = ∑ j : Fin (p + d), β_j X^j` of the unified stencil. -/
 noncomputable def unifiedPoly (d p : ℕ) (lam : K) : K[X] :=
   ∑ j : Fin (p + d), C (unifiedBeta d p lam j) * X ^ (j : ℕ)
 theorem unifiedPoly_def (d p : ℕ) (lam : K) :
-    unifiedPoly d p lam = ∑ j : Fin (p + d), C (unifiedBeta d p lam j) * X ^ (j : ℕ) := rfl
+    unifiedPoly d p lam = ∑ j : Fin (p + d), C (unifiedBeta d p lam j) * X ^ (j : ℕ) := by rfl
 @[simp, grind =] theorem coeff_unifiedPoly (d p : ℕ) (lam : K) (j : Fin (p + d)) :
     (unifiedPoly d p lam).coeff (j : ℕ) = unifiedBeta d p lam j := by
   rw [unifiedPoly_def, finsetSum_coeff]; simp_rw [coeff_C_mul_X_pow]
@@ -462,7 +462,7 @@ def unifiedErrorCoeff (α : K) (d p : ℕ) (lam : K) (m : ℕ) : K :=
   α / ((m.factorial : K) * (d : K)) * ∑ j : Fin (p + d), (lam - (j : K)) ^ m * unifiedBeta d p lam j
 theorem unifiedErrorCoeff_def (α : K) (d p : ℕ) (lam : K) (m : ℕ) :
     unifiedErrorCoeff α d p lam m = α / ((m.factorial : K) * (d : K)) *
-      ∑ j : Fin (p + d), (lam - (j : K)) ^ m * unifiedBeta d p lam j := rfl
+      ∑ j : Fin (p + d), (lam - (j : K)) ^ m * unifiedBeta d p lam j := by rfl
 /-- Scalar-extension compatibility for `unifiedBeta`. -/
 theorem map_unifiedBeta (φ : K →+* L) (d p : ℕ) (lam : K) (j : Fin (p + d)) :
     φ (unifiedBeta d p lam j) = unifiedBeta d p (φ lam) j := by
@@ -566,7 +566,7 @@ noncomputable def unifiedAuxPoly (d p : ℕ) (lam : K) : K[X] :=
   (∑ n ∈ range p, C (((unifiedPoly d p lam).comp (1 - X)).coeff (n + d)) * X ^ n).comp (1 - X)
 theorem unifiedAuxPoly_def (d p : ℕ) (lam : K) :
     unifiedAuxPoly d p lam = (∑ n ∈ range p,
-      C (((unifiedPoly d p lam).comp (1 - X)).coeff (n + d)) * X ^ n).comp (1 - X) := rfl
+      C (((unifiedPoly d p lam).comp (1 - X)).coeff (n + d)) * X ^ n).comp (1 - X) := by rfl
 /-- Scalar-extension compatibility for `unifiedAuxPoly`. -/
 theorem map_unifiedAuxPoly (φ : K →+* L) (d p : ℕ) (lam : K) :
     (unifiedAuxPoly d p lam).map φ = unifiedAuxPoly d p (φ lam) := by
@@ -698,13 +698,13 @@ def algDenominatorAux {K : Type*} [Field K] (d N : ℕ) : ℕ → K
 def algDenominator {K : Type*} [Field K] (d p : ℕ) (j : Fin (p + d)) : K :=
   algDenominatorAux d (p + d) (j : ℕ)
 theorem algDenominator_def {K : Type*} [Field K] (d p : ℕ) (j : Fin (p + d)) :
-    (algDenominator d p j : K) = algDenominatorAux d (p + d) (j : ℕ) := rfl
+    (algDenominator d p j : K) = algDenominatorAux d (p + d) (j : ℕ) := by rfl
 @[simp, grind =] theorem algDenominator_zero {K : Type*} [Field K] (d p : ℕ) (h0 : 0 < p + d) :
-    (algDenominator d p ⟨0, h0⟩ : K) = ∏ m ∈ Ico (d + 1) (p + d), (-(m : K)) := rfl
+    (algDenominator d p ⟨0, h0⟩ : K) = ∏ m ∈ Ico (d + 1) (p + d), (-(m : K)) := by rfl
 @[simp, grind =] theorem algDenominator_succ {K : Type*} [Field K] (d p : ℕ) {j : ℕ}
     (hj : j + 1 < p + d) : (algDenominator d p ⟨j + 1, hj⟩ : K) =
       (-((j + 1 : ℕ) : K)) / ((p + d - (j + 1) : ℕ) : K) *
-        algDenominator d p ⟨j, Nat.lt_of_succ_lt hj⟩ := rfl
+        algDenominator d p ⟨j, Nat.lt_of_succ_lt hj⟩ := by rfl
 private lemma factorial_mul_prod_Ico_eq {K : Type*} [CommRing K] (d : ℕ) :
     ∀ r : ℕ, (d.factorial : K) * (∏ m ∈ Ico (d + 1) (d + 1 + r), (m : K)) = ((d + r).factorial : K)
   | 0 => by simp
@@ -758,7 +758,7 @@ def algNumeratorCoeffs {R : Type*} [CommRing R] {N : ℕ} (x : Fin N → R) : �
 def algNumerator {R : Type*} [CommRing R] (d p : ℕ) (lam : R) (j : Fin (p + d)) : R :=
   algNumeratorCoeffs (shiftedNodes lam (p + d)) (j : ℕ) d
 theorem algNumerator_def {R : Type*} [CommRing R] (d p : ℕ) (lam : R) (j : Fin (p + d)) :
-    algNumerator d p lam j = algNumeratorCoeffs (shiftedNodes lam (p + d)) (j : ℕ) d := rfl
+    algNumerator d p lam j = algNumeratorCoeffs (shiftedNodes lam (p + d)) (j : ℕ) d := by rfl
 private lemma foldl_espAddFactor_eq_coeff {R : Type*} [CommSemiring R] {N : ℕ} (x : Fin N → R) :
     ∀ (r : ℕ) (_ : r ≤ N - 1) (k : ℕ),
       Fin.foldl r (fun p m ↦ espAddFactor (x ⟨(m : ℕ) + 1, by omega⟩) p)
@@ -826,7 +826,7 @@ def algErrorCoeff {K : Type*} [Field K] (α : K) (d p : ℕ) (lam : K) (m : ℕ)
     (fun acc j ↦ acc + shiftedNodes lam (p + d) j ^ (m + d) * unifiedBeta d p lam j) 0
 theorem algErrorCoeff_def {K : Type*} [Field K] (α : K) (d p : ℕ) (lam : K) (m : ℕ) :
     algErrorCoeff α d p lam m = α / (((m + d).factorial : K) * (d : K)) * Fin.foldl (p + d)
-      (fun acc j ↦ acc + shiftedNodes lam (p + d) j ^ (m + d) * unifiedBeta d p lam j) 0 := rfl
+      (fun acc j ↦ acc + shiftedNodes lam (p + d) j ^ (m + d) * unifiedBeta d p lam j) 0 := by rfl
 private lemma fin_foldl_add_eq_sum {M : Type*} [AddCommMonoid M] :
     ∀ (n : ℕ) (f : Fin n → M), Fin.foldl n (fun acc j ↦ acc + f j) 0 = ∑ j : Fin n, f j
   | 0, _ => by simp
@@ -839,11 +839,11 @@ theorem algErrorCoeff_eq_unifiedErrorCoeff {K : Type*} [Field K] (α : K) (d p :
 /-- Number of additions in direct subset-product evaluation of all `p + d` numerators. -/
 def directAddCount (d p : ℕ) : ℕ := (p + d - 1).choose (p - 1) * (p + d)
 theorem directAddCount_def (d p : ℕ) :
-    directAddCount d p = (p + d - 1).choose (p - 1) * (p + d) := rfl
+    directAddCount d p = (p + d - 1).choose (p - 1) * (p + d) := by rfl
 /-- Number of multiplications in direct subset-product evaluation of all `p + d` numerators. -/
 def directMulCount (d p : ℕ) : ℕ := (p + d - 1).choose (p - 1) * (p + d) * (p - 1)
 theorem directMulCount_def (d p : ℕ) :
-    directMulCount d p = (p + d - 1).choose (p - 1) * (p + d) * (p - 1) := rfl
+    directMulCount d p = (p + d - 1).choose (p - 1) * (p + d) * (p - 1) := by rfl
 /-- Total `(p - 1)`-subset summands across all `j : Fin (p + d)` equals `directAddCount d p`. -/
 theorem directAddCount_eq_sum_card_powersetCard (d p : ℕ) : directAddCount d p =
     ∑ j : Fin (p + d), (((univ : Finset (Fin (p + d))).erase j).powersetCard (p - 1)).card := by
@@ -858,7 +858,7 @@ theorem directMulCount_ten_ten : directMulCount 10 10 = 16628040 := by
 /-- Total scalar recurrence-step count across both stages of `algNumerator`. -/
 def algNumeratorOpCount (d p : ℕ) : ℕ := (∑ m ∈ Ico 1 (p + d), (m + 1)) + 2 * (p + d - 1) * (p + d)
 theorem algNumeratorOpCount_def (d p : ℕ) :
-    algNumeratorOpCount d p = (∑ m ∈ Ico 1 (p + d), (m + 1)) + 2 * (p + d - 1) * (p + d) := rfl
+    algNumeratorOpCount d p = (∑ m ∈ Ico 1 (p + d), (m + 1)) + 2 * (p + d - 1) * (p + d) := by rfl
 private lemma two_mul_sum_Ico_succ : ∀ N : ℕ, 2 * (∑ m ∈ Ico 1 N, (m + 1)) = (N - 1) * (N + 2)
   | 0 | 1 => by simp
   | n + 2 => by rw [sum_Ico_succ_top (by omega), mul_add, two_mul_sum_Ico_succ (n + 1),

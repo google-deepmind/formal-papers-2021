@@ -1,5 +1,7 @@
 # Why the 1-Wasserstein Distance Is the Area Between the Two Marginal CDFs (`arXiv:2111.03570v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of the mathematical results in Marco De Angelis and Ander Gray, *"Why the 1-Wasserstein distance is the area between the two marginal CDFs"* (`arXiv:2111.03570v1`, submitted 2021-11-05).
 
 ## Formalization Notes

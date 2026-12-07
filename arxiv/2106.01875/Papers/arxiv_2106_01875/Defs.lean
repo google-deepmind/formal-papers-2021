@@ -21,7 +21,7 @@ scaling exponent $f(\alpha, \beta)$ and its candidate maximizers $(\boldsymbol{\
 \boldsymbol{\beta}^*)$, the typical clique sets $W^{\mathrm{NG}}(\varepsilon)$ and
 $W^{\mathrm{G}}(\varepsilon)$, and convergence in probability and probabilistic Landau notations
 ($o_{\mathbb{P}}$, $O_{\mathbb{P}}$, $\Omega_{\mathbb{P}}$, $\Theta_{\mathbb{P}}$) on varying sample
-spaces for `arXiv:2106.01875v2` (*Cliques in geometric inhomogeneous random graphs*, R. Michielan,
+spaces for `arXiv:2106.01875v3` (*Cliques in geometric inhomogeneous random graphs*, R. Michielan,
 C. Stegehuis).
 
 ## Main declarations
@@ -52,7 +52,7 @@ C. Stegehuis).
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2106.01875v2`):
+`main.tex` (`arXiv:2106.01875v3`):
 - Section 1 (`X_n \stackrel{p}{\to} X`, $o_{\mathbb{P}}$, $O_{\mathbb{P}}$, $\Omega_{\mathbb{P}}$,
   $\Theta_{\mathbb{P}}$): `TendstoInProbability`, `IsLittleOInProb`, `IsBigOInProb`,
   `IsBigOmegaInProb`, `IsThetaInProb`.

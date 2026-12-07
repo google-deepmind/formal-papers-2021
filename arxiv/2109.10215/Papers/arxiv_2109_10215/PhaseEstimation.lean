@@ -46,13 +46,15 @@ Verification of the Quantum Fourier Transform Enables Worst-Case Phase Estimatio
 * `bound_nbits` (`th:boundnbits`, `main.tex:305-309`): for an exact `n`-bit phase `θ = k₀ / 2^n`,
   randomized phase estimation with a channel of average infidelity `≤ η` errs with probability
   at most `η`.
-* `bound_nbits_superposition` (`main.tex:313-316`): for a superposition of orthonormal
-  eigenstates with `n`-bit eigenphases, if perfect `F_N⁻¹` outputs an element of `G` with
-  probability `≥ p`, then channel `C` outputs an element of `G` with probability `≥ p (1 - η)`.
-* `measuring_small_support`, `measuring_small_support_general`, `measuring_small_support_sharp`
-  (`lem:measuringsmallsupport`, `main.tex:336-355`):
-  `|ψ⟩⟨ψ| ≤ |T| ∑_{j ∈ T} |β_j|² |j⟩⟨j|` and its optimality whenever all `β_j ≠ 0`.
-* `bound_general_window` (Eq. (6), `main.tex:387`): bad-window error probability bound
+* `bound_nbits_superposition` (`main.tex:313-316`): for a superposition of an arbitrary finite
+  orthonormal family of eigenstates with `n`-bit eigenphases, if perfect `F_N⁻¹` outputs an element
+  of `G` with probability `p`, then channel `C` outputs an element of `G` with probability
+  `≥ p (1 - η)`.
+* `measuring_small_support`, `measuring_small_support_general`, `measuring_small_support_sharp`,
+  `measuring_small_support_optimal` (`lem:measuringsmallsupport`, `main.tex:336-356`):
+  `|ψ⟩⟨ψ| ≤ |T| ∑_{j ∈ T} |β_j|² |j⟩⟨j|`, a strictly positive equality witness achieving `|T|² / B`,
+  and optimality of the factor `|T|`.
+* `bound_general_window` (Eq. (5), `main.tex:387`): bad-window error probability bound
   `2 |S| η + 2 (1 - |S| η) |α_ρ|²`.
 * `bound_general` (`th:bound1`, `main.tex:394-402`): for arbitrary `θ ∈ [0, 1)` and `K ≥ 2`,
   the probability that `circleDist θ (k / 2^n) > K / 2^n` is at most
@@ -195,7 +197,16 @@ theorem randomizedPhaseEstPMF_congr_phaseState (n : ℕ)
       phaseState n (θ₁ + (l.val : ℝ) / (2 ^ n : ℕ)) =
         phaseState n (θ₂ + (l.val : ℝ) / (2 ^ n : ℕ))) :
     randomizedPhaseEstPMF n C θ₁ = randomizedPhaseEstPMF n C θ₂ := by
-  unfold randomizedPhaseEstPMF
+  change (uniformOfFintype (ZMod (2 ^ n))).bind (fun l ↦
+      (POVM.basis.measureDensity
+        (C (pureState (phaseState n (θ₁ + (l.val : ℝ) / (2 ^ n : ℕ)))))
+        (C.map_isDensityMatrix (isDensityMatrix_pureState (norm_phaseState n _)))).map
+        (fun m ↦ m - l)) =
+    (uniformOfFintype (ZMod (2 ^ n))).bind (fun l ↦
+      (POVM.basis.measureDensity
+        (C (pureState (phaseState n (θ₂ + (l.val : ℝ) / (2 ^ n : ℕ)))))
+        (C.map_isDensityMatrix (isDensityMatrix_pureState (norm_phaseState n _)))).map
+        (fun m ↦ m - l))
   congr 1
   funext l
   simp only [h l]
@@ -298,7 +309,18 @@ theorem randomizedPhaseEstCircuitPMF_apply {κ : Type*} [Fintype κ] [DecidableE
   rw [uniformOfFintype_apply, ZMod.card, PMF.map_apply, tsum_fintype]
   congr 1
   rw [Finset.sum_eq_single (k + l)]
-  · simp [POVM.measureDensity_apply]
+  · simp only [add_sub_cancel_right, ↓reduceIte]
+    have hred :
+        IsDensityMatrix
+          (partialTraceRight
+            (pureState
+              (unitaryEquiv (controlledPowUnitary n U)
+                (prodState (phaseState n ((l.val : ℝ) / (2 ^ n : ℕ))) φ)))) :=
+      (isDensityMatrix_pureState (by
+        rw [LinearIsometryEquiv.norm_map, norm_prodState, norm_phaseState, hφ,
+          mul_one])).partialTraceRight
+    change (POVM.basis.measureDensity (C _) (C.map_isDensityMatrix hred)) (k + l) = _
+    rw [POVM.measureDensity_apply]
   · intro m _ hm
     have hne : k ≠ m - l := fun h ↦ hm (by rw [h, sub_add_cancel])
     simp [hne]
@@ -394,42 +416,42 @@ theorem partialTraceRight_controlledPowUnitary_superposition {α κ : Type*}
   simp
 
 /-- **Superposition / mixture extension of Theorem 3 (`main.tex:313-316`)**: if
-`|φ⟩ = ∑_k c_k |φ_k⟩` is a normalized superposition of orthonormal eigenstates of `U` with `n`-bit
-eigenphases `k / 2^n` and `C` has average infidelity `≤ η`, then for any set `G` of good outcomes
-whose ideal probability is `p = ∑_{k ∈ G} |c_k|²`, randomized phase estimation with `C` outputs an
-element of `G` with probability at least `p (1 - η)`. -/
-theorem bound_nbits_superposition {κ : Type*} [Fintype κ] [DecidableEq κ] (n : ℕ)
+`|φ⟩ = ∑_a c_a |φ_a⟩` is a normalized superposition of an arbitrary finite orthonormal family of
+eigenstates of `U` with `n`-bit eigenphases `k_a / 2^n` and `C` has average infidelity `≤ η`, then
+for any set `G` of good outcomes whose ideal probability is `p = ∑_{k_a ∈ G} |c_a|²`, randomized
+phase estimation with `C` outputs an element of `G` with probability at least `p (1 - η)`. -/
+theorem bound_nbits_superposition {α κ : Type*} [Fintype α] [Fintype κ] [DecidableEq κ] (n : ℕ)
     (C : QuantumChannel (ZMod (2 ^ n)) (ZMod (2 ^ n))) {η : ℝ} (hη : avgInfidelity n C ≤ η)
-    (U : unitaryGroup κ ℂ) (v : ZMod (2 ^ n) → EuclideanSpace ℂ κ) (hv : Orthonormal ℂ v)
-    (c : ZMod (2 ^ n) → ℂ)
-    (heig : ∀ k, unitaryEquiv U (v k) =
-      Complex.exp (2 * π * Complex.I * ((k.val : ℝ) / (2 ^ n : ℕ))) • v k)
-    (hnorm : ‖∑ k : ZMod (2 ^ n), c k • v k‖ = 1)
+    (U : unitaryGroup κ ℂ) (v : α → EuclideanSpace ℂ κ) (hv : Orthonormal ℂ v) (c : α → ℂ)
+    (k : α → ZMod (2 ^ n))
+    (heig : ∀ a, unitaryEquiv U (v a) =
+      Complex.exp (2 * π * Complex.I * (((k a).val : ℝ) / (2 ^ n : ℕ))) • v a)
+    (hnorm : ‖∑ a : α, c a • v a‖ = 1)
     (G : Finset (ZMod (2 ^ n))) :
-    (∑ k ∈ G, ‖c k‖ ^ 2) * (1 - η) ≤
-      ((randomizedPhaseEstCircuitPMF n C U (∑ k, c k • v k) hnorm).toOuterMeasure
+    (∑ a ∈ Finset.univ.filter (fun a ↦ k a ∈ G), ‖c a‖ ^ 2) * (1 - η) ≤
+      ((randomizedPhaseEstCircuitPMF n C U (∑ a, c a • v a) hnorm).toOuterMeasure
         (G : Set (ZMod (2 ^ n)))).toReal := by
-  let φ := ∑ k : ZMod (2 ^ n), c k • v k
-  have heig' : ∀ k : ZMod (2 ^ n),
-      unitaryEquiv U (v k) =
-        Complex.exp (2 * π * Complex.I * (((k.val : ℝ) / (2 ^ n : ℕ) : ℝ) : ℂ)) • v k := fun k ↦ by
-    simpa [Complex.ofReal_div] using heig k
+  let φ := ∑ a : α, c a • v a
+  have heig' : ∀ a : α,
+      unitaryEquiv U (v a) =
+        Complex.exp (2 * π * Complex.I * ((((k a).val : ℝ) / (2 ^ n : ℕ) : ℝ) : ℂ)) • v a :=
+    fun a ↦ by simpa [Complex.ofReal_div] using heig a
   have hred_eq : ∀ l : ZMod (2 ^ n),
       partialTraceRight
           (pureState
             (unitaryEquiv (controlledPowUnitary n U)
               (prodState (phaseState n ((l.val : ℝ) / (2 ^ n : ℕ))) φ))) =
-        ∑ k : ZMod (2 ^ n), (‖c k‖ ^ 2 : ℂ) • pureState (fourierBasis n (k + l)) := fun l ↦ by
+        ∑ a : α, (‖c a‖ ^ 2 : ℂ) • pureState (fourierBasis n (k a + l)) := fun l ↦ by
     rw [partialTraceRight_controlledPowUnitary_superposition n U v hv c
-      (fun k ↦ (k.val : ℝ) / (2 ^ n : ℕ)) heig' ((l.val : ℝ) / (2 ^ n : ℕ))]
-    refine Finset.sum_congr rfl fun k _ ↦ ?_
-    have hps : phaseState n ((k.val : ℝ) / (2 ^ n : ℕ) + (l.val : ℝ) / (2 ^ n : ℕ)) =
-        fourierBasis n (k + l) := by
-      have h0 : phaseState n ((k.val : ℝ) / (2 ^ n : ℕ)) =
-          ∑ j : ZMod (2 ^ n), (if j = k then (1 : ℂ) else 0) • fourierBasis n j := by
+      (fun a ↦ ((k a).val : ℝ) / (2 ^ n : ℕ)) heig' ((l.val : ℝ) / (2 ^ n : ℕ))]
+    refine Finset.sum_congr rfl fun a _ ↦ ?_
+    have hps : phaseState n (((k a).val : ℝ) / (2 ^ n : ℕ) + (l.val : ℝ) / (2 ^ n : ℕ)) =
+        fourierBasis n (k a + l) := by
+      have h0 : phaseState n (((k a).val : ℝ) / (2 ^ n : ℕ)) =
+          ∑ j : ZMod (2 ^ n), (if j = k a then (1 : ℂ) else 0) • fourierBasis n j := by
         rw [phaseState_eq_fourierBasis]
         simp
-      simpa using phaseState_add_eq_sum_fourierBasis n ((k.val : ℝ) / (2 ^ n : ℕ)) l _ h0
+      simpa using phaseState_add_eq_sum_fourierBasis n (((k a).val : ℝ) / (2 ^ n : ℕ)) l _ h0
     rw [hps]
   have hprob :
       ((randomizedPhaseEstCircuitPMF n C U φ hnorm).toOuterMeasure
@@ -437,9 +459,9 @@ theorem bound_nbits_superposition {κ : Type*} [Fintype κ] [DecidableEq κ] (n 
         ((2 ^ n : ℕ) : ℝ)⁻¹ *
           ∑ l : ZMod (2 ^ n),
             ∑ g ∈ G,
-              ∑ k : ZMod (2 ^ n),
-                ‖c k‖ ^ 2 *
-                  POVM.basis.densityProb (C (pureState (fourierBasis n (k + l)))) (g + l) := by
+              ∑ a : α,
+                ‖c a‖ ^ 2 *
+                  POVM.basis.densityProb (C (pureState (fourierBasis n (k a + l)))) (g + l) := by
     rw [toOuterMeasure_apply_toReal]
     rw [← Finset.sum_subset (Finset.subset_univ G) (fun g _ hg ↦ by simp [hg])]
     trans ∑ g ∈ G, (randomizedPhaseEstCircuitPMF n C U φ hnorm g).toReal
@@ -448,9 +470,9 @@ theorem bound_nbits_superposition {κ : Type*} [Fintype κ] [DecidableEq κ] (n 
         (randomizedPhaseEstCircuitPMF n C U φ hnorm g).toReal =
           ((2 ^ n : ℕ) : ℝ)⁻¹ *
             ∑ l : ZMod (2 ^ n),
-              ∑ k : ZMod (2 ^ n),
-                ‖c k‖ ^ 2 *
-                  POVM.basis.densityProb (C (pureState (fourierBasis n (k + l)))) (g + l) := by
+              ∑ a : α,
+                ‖c a‖ ^ 2 *
+                  POVM.basis.densityProb (C (pureState (fourierBasis n (k a + l)))) (g + l) := by
       intro g
       have hbind :
           randomizedPhaseEstCircuitPMF n C U φ hnorm g =
@@ -458,8 +480,8 @@ theorem bound_nbits_superposition {κ : Type*} [Fintype κ] [DecidableEq κ] (n 
               ((2 ^ n : ℕ) : ENNReal)⁻¹ *
                 ENNReal.ofReal
                   (POVM.basis.densityProb
-                    (C (∑ k : ZMod (2 ^ n),
-                      (‖c k‖ ^ 2 : ℂ) • pureState (fourierBasis n (k + l)))) (g + l)) := by
+                    (C (∑ a : α,
+                      (‖c a‖ ^ 2 : ℂ) • pureState (fourierBasis n (k a + l)))) (g + l)) := by
         rw [randomizedPhaseEstCircuitPMF, PMF.bind_apply, tsum_fintype]
         refine Finset.sum_congr rfl fun l _ ↦ ?_
         rw [uniformOfFintype_apply, ZMod.card, PMF.map_apply, tsum_fintype]
@@ -478,15 +500,15 @@ theorem bound_nbits_superposition {κ : Type*} [Fintype κ] [DecidableEq κ] (n 
       rw [hbind, ENNReal.toReal_sum]
       · rw [Finset.mul_sum]
         refine Finset.sum_congr rfl fun l _ ↦ ?_
-        have hpsd : (C (∑ k : ZMod (2 ^ n),
-            (‖c k‖ ^ 2 : ℂ) • pureState (fourierBasis n (k + l)))).PosSemidef := by
+        have hpsd : (C (∑ a : α,
+            (‖c a‖ ^ 2 : ℂ) • pureState (fourierBasis n (k a + l)))).PosSemidef := by
           rw [← hred_eq l]
           exact C.map_posSemidef (posSemidef_partialTraceRight (posSemidef_pureState _))
         rw [ENNReal.toReal_mul, ENNReal.toReal_inv, ENNReal.toReal_natCast,
           ENNReal.toReal_ofReal (POVM.densityProb_nonneg _ hpsd _)]
         congr 1
         rw [map_sum, POVM.densityProb_basis, Matrix.sum_apply, Complex.re_sum]
-        refine Finset.sum_congr rfl fun k _ ↦ ?_
+        refine Finset.sum_congr rfl fun a _ ↦ ?_
         rw [map_smul, Matrix.smul_apply, smul_eq_mul, Complex.mul_re, ← Complex.ofReal_pow,
           Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero, POVM.densityProb_basis]
       · intro l _
@@ -497,41 +519,47 @@ theorem bound_nbits_superposition {κ : Type*} [Fintype κ] [DecidableEq κ] (n 
     rw [← Finset.mul_sum, Finset.sum_comm]
   rw [hprob]
   have hdrop : ∀ l : ZMod (2 ^ n),
-      (∑ k ∈ G, ‖c k‖ ^ 2 *
-          POVM.basis.densityProb (C (pureState (fourierBasis n (k + l)))) (k + l)) ≤
-        ∑ g ∈ G, ∑ k : ZMod (2 ^ n),
-          ‖c k‖ ^ 2 *
-            POVM.basis.densityProb (C (pureState (fourierBasis n (k + l)))) (g + l) := fun l ↦ by
-    refine Finset.sum_le_sum fun k _ ↦ ?_
-    refine Finset.single_le_sum (f := fun j : ZMod (2 ^ n) ↦
-      ‖c j‖ ^ 2 * POVM.basis.densityProb (C (pureState (fourierBasis n (j + l)))) (k + l))
-      (fun j _ ↦ mul_nonneg (sq_nonneg _)
-        (POVM.densityProb_nonneg _ (C.map_posSemidef (posSemidef_pureState _)) _))
-      (Finset.mem_univ k)
-  calc (∑ k ∈ G, ‖c k‖ ^ 2) * (1 - η)
-      ≤ (∑ k ∈ G, ‖c k‖ ^ 2) * (1 - avgInfidelity n C) := by
-        have hGnonneg : 0 ≤ ∑ k ∈ G, ‖c k‖ ^ 2 := Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
+      (∑ a ∈ Finset.univ.filter (fun a ↦ k a ∈ G), ‖c a‖ ^ 2 *
+          POVM.basis.densityProb (C (pureState (fourierBasis n (k a + l)))) (k a + l)) ≤
+        ∑ g ∈ G, ∑ a : α,
+          ‖c a‖ ^ 2 *
+            POVM.basis.densityProb (C (pureState (fourierBasis n (k a + l)))) (g + l) := fun l ↦ by
+    rw [Finset.sum_comm, Finset.sum_filter]
+    refine Finset.sum_le_sum fun a _ ↦ ?_
+    by_cases ha : k a ∈ G
+    · simp only [ha, ↓reduceIte]
+      refine Finset.single_le_sum (f := fun g : ZMod (2 ^ n) ↦
+        ‖c a‖ ^ 2 * POVM.basis.densityProb (C (pureState (fourierBasis n (k a + l)))) (g + l))
+        (fun g _ ↦ mul_nonneg (sq_nonneg _)
+          (POVM.densityProb_nonneg _ (C.map_posSemidef (posSemidef_pureState _)) _))
+        ha
+    · simp only [ha, ↓reduceIte]
+      exact Finset.sum_nonneg fun g _ ↦ mul_nonneg (sq_nonneg _)
+        (POVM.densityProb_nonneg _ (C.map_posSemidef (posSemidef_pureState _)) _)
+  calc (∑ a ∈ Finset.univ.filter (fun a ↦ k a ∈ G), ‖c a‖ ^ 2) * (1 - η)
+      ≤ (∑ a ∈ Finset.univ.filter (fun a ↦ k a ∈ G), ‖c a‖ ^ 2) * (1 - avgInfidelity n C) := by
+        have hGnonneg : 0 ≤ ∑ a ∈ Finset.univ.filter (fun a ↦ k a ∈ G), ‖c a‖ ^ 2 :=
+          Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
         nlinarith
     _ = ((2 ^ n : ℕ) : ℝ)⁻¹ *
-          ∑ l : ZMod (2 ^ n), ∑ k ∈ G,
-            ‖c k‖ ^ 2 *
-              POVM.basis.densityProb (C (pureState (fourierBasis n (k + l)))) (k + l) := by
-        rw [Finset.sum_comm, Finset.mul_sum]
-        rw [Finset.sum_mul]
-        refine Finset.sum_congr rfl fun k _ ↦ ?_
+          ∑ l : ZMod (2 ^ n), ∑ a ∈ Finset.univ.filter (fun a ↦ k a ∈ G),
+            ‖c a‖ ^ 2 *
+              POVM.basis.densityProb (C (pureState (fourierBasis n (k a + l)))) (k a + l) := by
+        rw [Finset.sum_comm, Finset.mul_sum, Finset.sum_mul]
+        refine Finset.sum_congr rfl fun a _ ↦ ?_
         rw [← Finset.mul_sum, mul_left_comm]
         congr 1
         have hreidx :
             (∑ l : ZMod (2 ^ n),
-                POVM.basis.densityProb (C (pureState (fourierBasis n (k + l)))) (k + l)) =
+                POVM.basis.densityProb (C (pureState (fourierBasis n (k a + l)))) (k a + l)) =
               ∑ j : ZMod (2 ^ n),
                 POVM.basis.densityProb (C (pureState (fourierBasis n j))) j :=
-          Fintype.sum_equiv (Equiv.addLeft k) _ _ fun _ ↦ rfl
+          Fintype.sum_equiv (Equiv.addLeft (k a)) _ _ fun _ ↦ rfl
         rw [hreidx, ← one_sub_avgInfidelity_eq_avg_densityProb]
     _ ≤ ((2 ^ n : ℕ) : ℝ)⁻¹ *
-          ∑ l : ZMod (2 ^ n), ∑ g ∈ G, ∑ k : ZMod (2 ^ n),
-            ‖c k‖ ^ 2 *
-              POVM.basis.densityProb (C (pureState (fourierBasis n (k + l)))) (g + l) := by
+          ∑ l : ZMod (2 ^ n), ∑ g ∈ G, ∑ a : α,
+            ‖c a‖ ^ 2 *
+              POVM.basis.densityProb (C (pureState (fourierBasis n (k a + l)))) (g + l) := by
         exact mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun l _ ↦ hdrop l) (by positivity)
 
 /-! ### Lemma 4 (`lem:measuringsmallsupport`): small-support PSD bound and sharpness -/
@@ -607,13 +635,17 @@ theorem measuring_small_support {ι : Type*} [Finite ι] [DecidableEq ι] (T : F
   measuring_small_support_general T ket β
 
 /-- **Sharpness of Lemma 4 (`main.tex:353-355`)**: whenever `T` is nonempty and every `β_j ≠ 0`
-for `j ∈ T`, there exists a unit vector `|φ⟩` attaining equality in Lemma 4. -/
+for `j ∈ T`, there exists a unit vector `|φ⟩` attaining strictly positive equality in Lemma 4 with
+both quadratic forms equal to `|T|² / B > 0` where `B = ∑_{j ∈ T} 1 / |β_j|²`. -/
 theorem measuring_small_support_sharp {ι : Type*} [Fintype ι] [DecidableEq ι] (T : Finset ι)
     (hT : T.Nonempty) (β : ι → ℂ) (hβ : ∀ j ∈ T, β j ≠ 0) :
     ∃ φ : EuclideanSpace ℂ ι, ‖φ‖ = 1 ∧
+      0 < (star φ.ofLp ⬝ᵥ (pureState (∑ j ∈ T, β j • ket j) *ᵥ φ.ofLp)).re ∧
       star φ.ofLp ⬝ᵥ (pureState (∑ j ∈ T, β j • ket j) *ᵥ φ.ofLp) =
         star φ.ofLp ⬝ᵥ
-          (((#T : ℂ) • ∑ j ∈ T, (‖β j‖ ^ 2 : ℂ) • pureState (ket j)) *ᵥ φ.ofLp) := by
+          (((#T : ℂ) • ∑ j ∈ T, (‖β j‖ ^ 2 : ℂ) • pureState (ket j)) *ᵥ φ.ofLp) ∧
+      star φ.ofLp ⬝ᵥ (pureState (∑ j ∈ T, β j • ket j) *ᵥ φ.ofLp) =
+        (((#T : ℝ) ^ 2 / ∑ j ∈ T, (‖β j‖ ^ 2)⁻¹ : ℝ) : ℂ) := by
   let B : ℝ := ∑ j ∈ T, (‖β j‖ ^ 2)⁻¹
   have hB_pos : 0 < B := by
     obtain ⟨j₀, hj₀⟩ := hT
@@ -657,7 +689,6 @@ theorem measuring_small_support_sharp {ι : Type*} [Fintype ι] [DecidableEq ι]
     simp_rw [hterm]
     rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter, ← Finset.mul_sum]
     exact inv_mul_cancel₀ hB_pos.ne'
-  refine ⟨φ, hφ_norm, ?_⟩
   have hquad : ∀ u : EuclideanSpace ℂ ι,
       star φ.ofLp ⬝ᵥ (pureState u *ᵥ φ.ofLp) = ((‖inner ℂ φ u‖ ^ 2 : ℝ) : ℂ) := fun u ↦ by
     have h1 : star φ.ofLp ⬝ᵥ (pureState u *ᵥ φ.ofLp) = inner ℂ φ u * star (inner ℂ φ u) := by
@@ -684,28 +715,70 @@ theorem measuring_small_support_sharp {ι : Type*} [Fintype ι] [DecidableEq ι]
     rw [Finset.sum_congr rfl hterm, Finset.sum_const, nsmul_eq_mul, div_eq_mul_inv]
     push_cast
     rfl
-  rw [hquad]
-  simp only [Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul, Matrix.sum_mulVec, dotProduct_sum,
-    hquad]
-  rw [hinner_psi]
-  have hnorm_lhs : ‖((#T : ℝ) / Real.sqrt B : ℂ)‖ ^ 2 = (#T : ℝ) ^ 2 / B := by
-    rw [← Complex.ofReal_div, Complex.norm_real, Real.norm_eq_abs, sq_abs, div_pow,
-      Real.sq_sqrt hB_pos.le]
-  rw [hnorm_lhs]
-  have hrhs_term : ∀ j ∈ T,
-      (‖β j‖ ^ 2 : ℂ) * ((‖inner ℂ φ (ket j)‖ ^ 2 : ℝ) : ℂ) = ((B⁻¹ : ℝ) : ℂ) := fun j hj ↦ by
-    rw [hinner_ket j hj, norm_mul, norm_inv, norm_inv, Complex.norm_real, Real.norm_eq_abs,
-      abs_of_nonneg (Real.sqrt_nonneg _), mul_pow, inv_pow, inv_pow, Real.sq_sqrt hB_pos.le]
-    have hbn : ‖β j‖ ≠ 0 := norm_ne_zero_iff.mpr (hβ j hj)
-    have hreal : ‖β j‖ ^ 2 * (B⁻¹ * (‖β j‖ ^ 2)⁻¹) = B⁻¹ := by
-      field_simp [hbn]
-    have hcast :
-        ((‖β j‖ ^ 2 * (B⁻¹ * (‖β j‖ ^ 2)⁻¹) : ℝ) : ℂ) = ((B⁻¹ : ℝ) : ℂ) :=
-      congrArg ((↑) : ℝ → ℂ) hreal
-    simpa only [Complex.ofReal_mul, Complex.ofReal_pow, Complex.ofReal_inv] using hcast
-  rw [Finset.sum_congr rfl hrhs_term, Finset.sum_const, nsmul_eq_mul]
-  push_cast
-  field_simp [hB_pos.ne']
+  have hlhs_val :
+      star φ.ofLp ⬝ᵥ (pureState (∑ j ∈ T, β j • ket j) *ᵥ φ.ofLp) =
+        (((#T : ℝ) ^ 2 / B : ℝ) : ℂ) := by
+    rw [hquad, hinner_psi]
+    have hnorm_lhs : ‖((#T : ℝ) / Real.sqrt B : ℂ)‖ ^ 2 = (#T : ℝ) ^ 2 / B := by
+      rw [← Complex.ofReal_div, Complex.norm_real, Real.norm_eq_abs, sq_abs, div_pow,
+        Real.sq_sqrt hB_pos.le]
+    rw [hnorm_lhs]
+  have hrhs_val :
+      star φ.ofLp ⬝ᵥ
+          (((#T : ℂ) • ∑ j ∈ T, (‖β j‖ ^ 2 : ℂ) • pureState (ket j)) *ᵥ φ.ofLp) =
+        (((#T : ℝ) ^ 2 / B : ℝ) : ℂ) := by
+    simp only [Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul, Matrix.sum_mulVec, dotProduct_sum,
+      hquad]
+    have hrhs_term : ∀ j ∈ T,
+        (‖β j‖ ^ 2 : ℂ) * ((‖inner ℂ φ (ket j)‖ ^ 2 : ℝ) : ℂ) = ((B⁻¹ : ℝ) : ℂ) := fun j hj ↦ by
+      rw [hinner_ket j hj, norm_mul, norm_inv, norm_inv, Complex.norm_real, Real.norm_eq_abs,
+        abs_of_nonneg (Real.sqrt_nonneg _), mul_pow, inv_pow, inv_pow, Real.sq_sqrt hB_pos.le]
+      have hbn : ‖β j‖ ≠ 0 := norm_ne_zero_iff.mpr (hβ j hj)
+      have hreal : ‖β j‖ ^ 2 * (B⁻¹ * (‖β j‖ ^ 2)⁻¹) = B⁻¹ := by
+        field_simp [hbn]
+      have hcast :
+          ((‖β j‖ ^ 2 * (B⁻¹ * (‖β j‖ ^ 2)⁻¹) : ℝ) : ℂ) = ((B⁻¹ : ℝ) : ℂ) :=
+        congrArg ((↑) : ℝ → ℂ) hreal
+      simpa only [Complex.ofReal_mul, Complex.ofReal_pow, Complex.ofReal_inv] using hcast
+    rw [Finset.sum_congr rfl hrhs_term, Finset.sum_const, nsmul_eq_mul]
+    push_cast
+    field_simp [hB_pos.ne']
+  have hpos : 0 < (star φ.ofLp ⬝ᵥ (pureState (∑ j ∈ T, β j • ket j) *ᵥ φ.ofLp)).re := by
+    rw [hlhs_val, Complex.ofReal_re]
+    have hcard_pos : (0 : ℝ) < (#T : ℝ) := Nat.cast_pos.mpr hT.card_pos
+    positivity
+  exact ⟨φ, hφ_norm, hpos, hlhs_val.trans hrhs_val.symm, hlhs_val⟩
+
+/-- **Optimality of the prefactor `|T|` in Lemma 4 (`main.tex:355-356`)**: whenever `T` is
+nonempty and every `β_j ≠ 0` for `j ∈ T`, no real constant `c < |T|` can satisfy
+`|ψ⟩⟨ψ| ≤ c ∑_{j ∈ T} |β_j|² |j⟩⟨j|`. -/
+theorem measuring_small_support_optimal {ι : Type*} [Finite ι] [DecidableEq ι] (T : Finset ι)
+    (hT : T.Nonempty) (β : ι → ℂ) (hβ : ∀ j ∈ T, β j ≠ 0) {c : ℝ}
+    (hc : pureState (∑ j ∈ T, β j • ket j) ≤
+      (c : ℂ) • ∑ j ∈ T, (‖β j‖ ^ 2 : ℂ) • pureState (ket j)) :
+    (#T : ℝ) ≤ c := by
+  let := Fintype.ofFinite ι
+  obtain ⟨φ, _, hpos, heq, _⟩ := measuring_small_support_sharp T hT β hβ
+  let S : Matrix ι ι ℂ := ∑ j ∈ T, (‖β j‖ ^ 2 : ℂ) • pureState (ket j)
+  let q : ℝ := (star φ.ofLp ⬝ᵥ (S *ᵥ φ.ofLp)).re
+  have heq_re :
+      (star φ.ofLp ⬝ᵥ (pureState (∑ j ∈ T, β j • ket j) *ᵥ φ.ofLp)).re = (#T : ℝ) * q := by
+    rw [heq]
+    simp [S, q, Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul]
+  have hq_pos : 0 < q := by
+    have hcard_nonneg : (0 : ℝ) ≤ (#T : ℝ) := Nat.cast_nonneg _
+    nlinarith
+  have hdiff_psd : ((c : ℂ) • S - pureState (∑ j ∈ T, β j • ket j)).PosSemidef :=
+    Matrix.le_iff.mp hc
+  have hnonneg :
+      0 ≤ (star φ.ofLp ⬝ᵥ (((c : ℂ) • S - pureState (∑ j ∈ T, β j • ket j)) *ᵥ φ.ofLp)).re :=
+    (hdiff_psd.dotProduct_mulVec_nonneg φ.ofLp).1
+  have hle : (#T : ℝ) * q ≤ c * q := by
+    simp only [Matrix.sub_mulVec, dotProduct_sub, Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul,
+      Complex.sub_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
+      at hnonneg
+    linarith
+  exact le_of_mul_le_mul_right hle hq_pos
 
 /-! ### Theorem 5 (`th:bound1`): general phase estimation bound -/
 
@@ -717,7 +790,7 @@ private theorem pureState_add_le {ι : Type*} [Finite ι] (u v : EuclideanSpace 
     (fun b ↦ bif b then u else v) (fun _ ↦ 1)
   simpa [Fintype.sum_bool, smul_add] using h
 
-/-- **Equation (6) (`eq:errmorethannbits`, `main.tex:387`)**: for any window `S = goodWindow n K θ`,
+/-- **Equation (5) (`eq:errmorethannbits`, `main.tex:387`)**: for any window `S = goodWindow n K θ`,
 the randomized phase-estimation probability of landing outside `S` is at most
 `2 |S| η + 2 (1 - |S| η) ∑_{k ∉ S} |α_k|²`. -/
 theorem bound_general_window (n K : ℕ) (C : QuantumChannel (ZMod (2 ^ n)) (ZMod (2 ^ n)))

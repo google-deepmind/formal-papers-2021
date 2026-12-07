@@ -20,7 +20,7 @@ public import Papers.arxiv_2106_07188.HyperbolicCrossLemma3
 This module formalizes the hyperbolic-cross complement upper bound (Lemma 3), the hyperbolic-cross
 boundary lower bound (Lemma 4), Remark 1, and the accompanying errata counterexamples from
 Section 1 of Gabdolla Akishev, *"On exact estimates of the order of approximation of functions of
-several variables in the anisotropic Lorentz-Zygmund space"*, `arXiv:2106.07188v1`, under standard
+several variables in the anisotropic Lorentz-Zygmund space"*, `arXiv:2106.07188v2`, under standard
 Lean axioms.
 
 ## Main declarations
@@ -47,11 +47,11 @@ Lean axioms.
 
 ## Formalization notes
 
-* In Section 1, Lemma 3 (`arXiv:2106.07188v1`, line 422), the literal `min > 0` condition omits
+* In Section 1, Lemma 3 (`arXiv:2106.07188v2`, line 422), the literal `min > 0` condition omits
   intermediate active-coordinate positivity constraints for `|A| ≥ 3` and is vacuous-incompatible
   when `|A| = 1`; see `not_lemma_three_literal_singleton`, `not_lemma_three_literal_m_three`, and
   `IsAdmissibleExponent` / `lemma_three_ennreal`.
-* In Section 1, Lemma 4 (`arXiv:2106.07188v1`, line 1060), for general positive real weights `γ`,
+* In Section 1, Lemma 4 (`arXiv:2106.07188v2`, line 1060), for general positive real weights `γ`,
   the exact hyperplane `⟨s, γ⟩ = n` in `ℕ^m` can be empty (e.g. `γ = (2, 2)`, `n = 1`); replacing
   exact equality by the unit-step boundary slab `n ≤ ⟨s, γ⟩ < n + γ_1` restores the lower bound
   for all `γ_j > 0`, and reduces to the exact hyperplane when `γ_1 = 1` and `γ_j ∈ ℕ`; see
@@ -448,7 +448,7 @@ private theorem lemma_four_slab_real_aux :
         _ ≤ (∑' sLast, (F sLast) ^ (eps last).toReal) ^ (1 / (eps last).toReal) :=
               ENNReal.rpow_le_rpow hsum_lo (by positivity)
 
-/-- Repaired Lemma 4 (`arXiv:2106.07188v1`, Section 1, pp. 11–12) on the boundary slab
+/-- Repaired Lemma 4 (`arXiv:2106.07188v2`, Section 1, pp. 11–12) on the boundary slab
 $\{s \in \mathbb{Z}_+^{m+1} : n \le \langle s, \gamma \rangle < n + \gamma_0\}$ for all
 positive real weights $\gamma_j > 0$, all exponents $0 < \varepsilon_j \le \infty$, and all
 $\bar{\lambda}$. -/
@@ -465,7 +465,7 @@ theorem lemma_four_slab {m : ℕ} {γ : Fin (m + 1) → ℝ} (hγ : ∀ j, 0 < �
   refine ⟨c, hc, fun n ↦ ?_⟩
   simpa using hreal (n : ℝ) (Nat.cast_nonneg n)
 
-/-- Exact-hyperplane Lemma 4 (`arXiv:2106.07188v1`, Section 1, pp. 11–12) for integer weights
+/-- Exact-hyperplane Lemma 4 (`arXiv:2106.07188v2`, Section 1, pp. 11–12) for integer weights
 with $\gamma_0 = 1$, where the boundary slab coincides with the exact hyperplane
 $\kappa^{m+1}(n, \gamma)$ and the lower bound holds verbatim on `hypCrossBoundary`. -/
 theorem lemma_four_nat_weights {m : ℕ} {γ : Fin (m + 1) → ℕ} (hγ0 : γ 0 = 1)
@@ -491,7 +491,7 @@ theorem lemma_four_nat_weights {m : ℕ} {γ : Fin (m + 1) → ℕ} (hγ0 : γ 0
   have heq : ∑ j, s j * γ j = n := by omega
   simpa [Nat.cast_sum] using congrArg (Nat.cast : ℕ → ℝ) heq
 
-/-- Section 1, Remark 1 (`arXiv:2106.07188v1`, p. 12): specialization of Lemma 3 to
+/-- Section 1, Remark 1 (`arXiv:2106.07188v2`, p. 12): specialization of Lemma 3 to
 $\bar{\lambda} = 0$ for all $0 < \gamma'_j \le \gamma_j$ and $0 < \theta_j \le \infty$. -/
 theorem remark_one_zero_lambda {m : ℕ} {γ' γ : Fin (m + 1) → ℝ} (hγ' : ∀ j, 0 < γ' j)
     (hγ : ∀ j, γ' j ≤ γ j) {θ : Fin (m + 1) → ℝ≥0∞} (hθ : ∀ j, 0 < θ j) {α : ℝ} (hα : 0 < α) :
@@ -511,7 +511,7 @@ theorem remark_one_zero_lambda {m : ℕ} {γ' γ : Fin (m + 1) → ℝ} (hγ' : 
     simp
   simpa [hexp] using hbd n
 
-/-- Section 1, Remark 1 (`arXiv:2106.07188v1`, p. 12): specialization of `remark_one_zero_lambda`
+/-- Section 1, Remark 1 (`arXiv:2106.07188v2`, p. 12): specialization of `remark_one_zero_lambda`
 to the prefix-active weight configuration $\gamma_j = \gamma'_j = 1$ for $j < \nu$ and
 $1 < \gamma'_j < \gamma_j$ for $j \ge \nu$ ($1 \le \nu \le m + 1$), giving
 `minRatio γ' γ = 1`, `(activeCoords γ' γ).card = ν`, and polynomial exponent

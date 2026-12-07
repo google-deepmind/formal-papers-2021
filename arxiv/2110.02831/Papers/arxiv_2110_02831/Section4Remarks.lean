@@ -18,7 +18,7 @@ public import Papers.arxiv_2110_02831.ExplicitExamples
 
 Formalization of the two Section 4 enumerative observations in Jean-Luc Baril and Sergey Kirgizov,
 *Lattice paths with a first return decomposition constrained by the maximal height of a pattern*
-(`arXiv:2110.02831v1`), under standard Lean axioms:
+(`arXiv:2110.02831v2`), under standard Lean axioms:
 
 1. **Fibonacci minus one (OEIS `A000071`)**: for $\pi = UU$ (and $\pi = UUD$), the number of
    semilength-$n$ Dyck paths in $\mathcal{D}^{h_{UU}, \ge}$ satisfying $h_{UU}(P) = 2$ equals
@@ -29,7 +29,7 @@ Formalization of the two Section 4 enumerative observations in Jean-Luc Baril an
    yielding the quadratic functional equation $G(X) = 1 + X G(X) + X^2 G(X)(G(X) - 1)$ of the
    generalized Catalan / peak-less Motzkin sequence `A004148`.
 
-## Source correspondence (`arXiv:2110.02831v1`)
+## Source correspondence (`arXiv:2110.02831v2`)
 
 - Section 4, `A004148` generalized Catalan remark (`π = UU` avoiding `UDU`, L627–632):
   `DyckUUAvoidingUDUPath`, `finite_dyckUUAvoidingUDUPath`, `dyckUUAvoidingUDUSeries`,

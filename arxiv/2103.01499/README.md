@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2103.01499v3` (ICLR 2022)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of *Demystifying Batch Normalization in ReLU Networks: Equivalent Convex Optimization Models and Implicit Regularization* (`arXiv:2103.01499v3`, ICLR 2022) by Tolga Ergen, Arda Sahiner, Batu Ozturkler, John Pauly, Morteza Mardani, and Mert Pilanci.
 
 All definitions, intermediate constructions, and theorems are formalized under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) strictly inside `namespace Papers.arxiv_2103_01499` with zero `sorry`s and zero external axiomatized theorems.

@@ -1,5 +1,7 @@
 # The Flip Schelling Process on Random Geometric and Erdős–Rényi Graphs
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the paper by Thomas Bläsius, Tobias Friedrich, Martin S. Krejca, and Louise
 Molitor (`arXiv:2102.09856`), proving all definitions, technical lemmas, random-walk bounds,
 toroidal disk-intersection formulas, multinomial–binomial couplings, and main segregation theorems
@@ -122,7 +124,7 @@ All citations refer to the compiled source `arxiv_random_schelling.tex`
 - **Author(s)**: Thomas Bläsius, Tobias Friedrich, Martin S. Krejca, Louise Molitor
 - **Copyright**: `\Copyright{Thomas Bläsius, Tobias Friedrich, Martin~S. Krejca and Louise Molitor}`
   (Copyright © 2021 the authors, retained under CC BY 4.0)
-- **Source**: https://arxiv.org/abs/2102.09856 (`arXiv:2102.09856`); arXiv math.PR (2021)
+- **Source**: https://arxiv.org/abs/2102.09856 (`arXiv:2102.09856v1`); arXiv math.PR (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
   (https://creativecommons.org/licenses/by/4.0/, legal code:
   https://creativecommons.org/licenses/by/4.0/legalcode)

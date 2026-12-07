@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2110.14889v3`
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of all compiled definitions, lemmas, propositions, theorems, corollaries, and constructions from Manik Dhar, *"The Kakeya Set Conjecture for $\mathbb{Z}/N\mathbb{Z}$ for general $N$"* (`arXiv:2110.14889v3`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 The source contains no figures. All main theorems — including the unconditional resolution of the Hickman--Wright Kakeya set conjecture over $\mathbb{Z}/N\mathbb{Z}$ (`Papers.arxiv_2110_14889.kakeyaConjectureZMod_holds`) — are proved under standard Lean axioms, with counterexamples and sharp repairs for the unstated $\ell \ge 2$ restriction in Lemma 3.6, Lemma 4.1, and Claim 5.5 and the Section 6 intermediate sum bound in Theorem 1.11 and Comment 6.3 documented under [Formalization Notes](#formalization-notes).

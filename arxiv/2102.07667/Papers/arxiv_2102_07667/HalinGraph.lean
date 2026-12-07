@@ -23,7 +23,7 @@ import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 This module formalizes plane Halin graphs, cubic Halin graphs, consecutive and near leaves, the
 existence of clockwise near leaves, the four-vertex windmill base case, and the inductive planar
 near-leaf pruning construction from Jean Paul Zerafa, *Ban–Linial's Conjecture and treelike
-snarks*, `arXiv:2102.07667v1` (`Manuscript.tex`, Section 2, lines 78–87 and 131–140, and
+snarks*, `arXiv:2102.07667v2` (`Manuscript.tex`, Section 2, lines 78–87 and 131–140, and
 Figure 6 `biggersmaller.pdf`), together with concrete four-vertex and six-vertex witnesses.
 
 All results are proved under standard Lean axioms.

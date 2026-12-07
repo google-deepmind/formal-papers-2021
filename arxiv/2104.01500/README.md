@@ -1,6 +1,8 @@
-# Formalization of `arXiv:2104.01500v1`
+# Formalization of `arXiv:2104.01500v2`
 
-Lean 4 formalization of Nelson Faustino, *On Fundamental Solutions of Higher-Order Space-Fractional Dirac equations* (`arXiv:2104.01500v1`, DOI `10.1002/mma.7714`). All declarations lie in `namespace Papers.arxiv_2104_01500` and are proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Nelson Faustino, *On Fundamental Solutions of Higher-Order Space-Fractional Dirac equations* (`arXiv:2104.01500v2`, DOI `10.1002/mma.7714`). All declarations lie in `namespace Papers.arxiv_2104_01500` and are proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
 
@@ -33,11 +35,11 @@ Paper-independent analytic prerequisites developed for this formalization in `Pa
 
 ## Scope
 
-All compiled definitions, theorems, lemmas, and remarks in `arXiv:2104.01500v1` (with source discrepancies documented and addressed in [Formalization Notes](#formalization-notes)) are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero external megatheorems and zero open conjectures. Because the paper's Remark 2 and higher-order Airy / odd-Dirac remarks (Remarks 3 and 8) state pointwise/distributional reductions and heuristic resemblance to symmetric Lévy stable signed functions $g_{2m}$ and generalized Airy functions rather than proving asymptotic formulas from cited external references, those remarks are verified by the exact algebraic, series, and distributional identities (`spaceFracDiracDist_two_mul_nat_theta_zero`, `spaceFracDiracKernel_two_mul_nat_theta_zero_eq_foxWright11`, `spaceFracDiracDist_two_mul_nat_add_one_pm_pair_dirac`, `spaceFracDiracDist_two_mul_nat_add_one_pm_scalarPart`).
+All compiled definitions, theorems, lemmas, and remarks in `arXiv:2104.01500v2` (with source discrepancies documented and addressed in [Formalization Notes](#formalization-notes)) are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero external megatheorems and zero open conjectures. Because the paper's Remark 2 and higher-order Airy / odd-Dirac remarks (Remarks 3 and 8) state pointwise/distributional reductions and heuristic resemblance to symmetric Lévy stable signed functions $g_{2m}$ and generalized Airy functions rather than proving asymptotic formulas from cited external references, those remarks are verified by the exact algebraic, series, and distributional identities (`spaceFracDiracDist_two_mul_nat_theta_zero`, `spaceFracDiracKernel_two_mul_nat_theta_zero_eq_foxWright11`, `spaceFracDiracDist_two_mul_nat_add_one_pm_pair_dirac`, `spaceFracDiracDist_two_mul_nat_add_one_pm_scalarPart`).
 
 ## Formalization Notes
 
-During formalization of `ToKlaus_NelsonFaustino_arXiv.tex` (`arXiv:2104.01500v1`), several
+During formalization of `ToKlaus_NelsonFaustino_arXiv.tex` (`arXiv:2104.01500v2`), several
 mathematical refinements, sign/convention adjustments, and minor typographical corrections were
 identified and verified in `Papers/arxiv_2104_01500/`. Each entry below distinguishes between
 minor notational or typographical slips and the boundary obstruction on $\mathrm{Re}(\tau) = 0$,

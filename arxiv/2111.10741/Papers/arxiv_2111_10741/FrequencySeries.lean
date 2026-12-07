@@ -21,7 +21,7 @@ import Papers.arxiv_2111_10741.LittlewoodPaley
 # Frequency-Localized Series, Translation Covariance, and $p$-adic Counterexamples
 
 This module establishes the translation covariance of Littlewood--Paley projections and Besov
-norms, proves Proposition 4.2 of Ashraf and Jahan (`arXiv:2111.10741`) on Besov
+norms, proves Proposition 4.1 of Ashraf and Jahan (`arXiv:2111.10741`) on Besov
 quasi-norm bounds for frequency-localized series in $S'(K)$, and provides concrete $2$-adic
 counterexamples documenting three printed discrepancies in the source paper, all proved under
 standard Lean axioms:
@@ -32,10 +32,10 @@ standard Lean axioms:
   $\mathrm{supp}\,\mathcal{F}u_0 \subseteq \Gamma^0$ and
   $\mathrm{supp}\,\mathcal{F}u_j \subseteq \Gamma^j \setminus \Gamma^{j-1}$ ($j \ge 1$), together
   with almost-everywhere identification of $\Delta_k u$ and the Besov series inequality
-  (`Proposition 4.2`, with sharp constant $c = 1$).
+  (`Proposition 4.1`, with sharp constant $c = 1$).
 * Three concrete $\mathbb{Q}_2$ counterexamples refuting the printed exponent $-j + js$ in
-  `Section 2.4` (`\label{def2}`, lines 420 and 442), the Sobolev bound `\label{12}` at line 722,
-  and the unlocalized series statement `\label{2}` at line 689.
+  `Section 2.4` (`Definition 2.8`, lines 420 and 442), the Sobolev bound `Eq. (4.5)` at line 722,
+  and the unlocalized series statement `Eq. (4.2)` at line 689.
 
 ## Main declarations
 
@@ -47,7 +47,7 @@ standard Lean axioms:
   `Papers.arxiv_2111_10741.ae_eq_of_ofLocallyIntegrable_eq`,
   `Papers.arxiv_2111_10741.lpProjFn_ae_eq_of_frequency_localized_tsum`,
   `Papers.arxiv_2111_10741.besov_tsum_bound_of_frequency_localized`: frequency-annulus
-  orthogonality and `Proposition 4.2`.
+  orthogonality and `Proposition 4.1`.
 * `Papers.arxiv_2111_10741.errata_canonicalDyadic_pTypeDeriv_counterexample`,
   `Papers.arxiv_2111_10741.errata_canonicalDyadic_sobolevH2_counterexample`,
   `Papers.arxiv_2111_10741.errata_unlocalized_dilation_series_counterexample`: concrete
@@ -56,11 +56,11 @@ standard Lean axioms:
 ## Source correspondence
 
 * `main.tex` (`arXiv:2111.10741`):
-  - `Section 2.4` (`\label{def2}`, lines 420 and 442):
+  - `Section 2.4` (`Definition 2.8`, lines 420 and 442):
     `errata_canonicalDyadic_pTypeDeriv_counterexample`.
-  - `Section 4` (`\label{2}`, line 689):
+  - `Section 4` (`Eq. (4.2)`, line 689):
     `errata_unlocalized_dilation_series_counterexample`.
-  - `Section 4` (`Proposition 4.2`, lines 696--734):
+  - `Section 4` (`Proposition 4.1`, lines 696--734):
     `lpProjDist_eq_zero_of_frequency_localized`, `lpProjDist_eq_self_of_frequency_localized`,
     `lpProjFn_ae_eq_of_frequency_localized_tsum`, `besov_tsum_bound_of_frequency_localized`,
     `errata_canonicalDyadic_sobolevH2_counterexample`.
@@ -69,15 +69,15 @@ standard Lean axioms:
 
 ## Formalization Notes
 
-* In `Section 2.4` (`\label{def2}`, lines 420 and 442), the upper bound on
+* In `Section 2.4` (`Definition 2.8`, lines 420 and 442), the upper bound on
   $|(\widecheck{\phi}_j)^{\langle s \rangle}(x)|$ has exponent $-j + js$ instead of $j + js$;
   `errata_canonicalDyadic_pTypeDeriv_counterexample` exhibits an explicit violation on
   $\mathbb{Q}_2$ for $s = 1$, $x = 0$, and every $j \ge 2$.
-* In `Section 4` (`\label{12}`, line 722), the proof of `Proposition 4.2` states
+* In `Section 4` (`Eq. (4.5)`, line 722), the proof of `Proposition 4.1` states
   $\|\phi_k \mid H^\lambda_2\| \le c\,q^{-(k-1)(\lambda - 1/2)}$;
   `errata_canonicalDyadic_sobolevH2_counterexample` refutes this bound on $\mathbb{Q}_2$ for
   $\lambda = 1$ and every $k \ge 2$ (where the true growth is $q^{(k-1)/2}$).
-* In `Section 4` (`\label{2}`, line 689), the localization inequality is stated without
+* In `Section 4` (`Eq. (4.2)`, line 689), the localization inequality is stated without
   restricting $f$ to each coset $\mathfrak{P}^{k,i}$ before translating and dilating;
   `errata_unlocalized_dilation_series_counterexample` proves that for
   $u_0 = \mathbf{1}_{\mathfrak{P}^0}$ on $\mathbb{Q}_2$, the $\ell^2$ sum of Besov norms of
@@ -103,7 +103,7 @@ $(\Delta_j(\tau_h u))(x) = (\Delta_j u)(x - h)$. -/
 theorem lpProjFn_translateDist (fc : FundamentalChar K) (j : ℕ) (h : K)
     (u : DistributionSpace K) (x : K) :
     lpProjFn fc j (translateDist h u) x = lpProjFn fc j u (x - h) := by
-  rw [lpProjFn_def, translateDist_apply, lpProjFn_def]
+  rw [lpProjFn_def fc, translateDist_apply, lpProjFn_def fc]
   congr 1
   ext t
   simp only [translateTest_apply]
@@ -127,11 +127,11 @@ theorem besovENorm_translateDist (fc : FundamentalChar K) (s : ℝ) (r t : ℝ�
 theorem besovNorm_translateDist (fc : FundamentalChar K) (s : ℝ) (r t : ℝ≥0∞) (h : K)
     (u : DistributionSpace K) :
     besovNorm fc s r t (translateDist h u) = besovNorm fc s r t u := by
-  rw [besovNorm_def, besovNorm_def, besovENorm_translateDist]
+  rw [besovNorm_def, besovNorm_def, besovENorm_translateDist fc]
 
 end TranslationCovariance
 
-/-! ### Frequency-Localized Series and `Proposition 4.2` -/
+/-! ### Frequency-Localized Series and `Proposition 4.1` -/
 
 section FrequencyLocalizedSeries
 
@@ -463,7 +463,7 @@ theorem lpProjFn_ae_eq_of_frequency_localized_tsum (fc : FundamentalChar K)
     rw [lpProjFn_represents_lpProjDist, hproj_u, hu_rep k]
   exact ae_eq_of_ofLocallyIntegrable_eq (locallyIntegrable_lpProjFn fc k u) (hf_j k) hrep_eq
 
-/-- `Proposition 4.2`: for any frequency-localized sequence $\{u_j\}_{j=0}^\infty$
+/-- `Proposition 4.1`: for any frequency-localized sequence $\{u_j\}_{j=0}^\infty$
 in $S'(K)$ converging weak-$*$ to $u$ with $u_j = \Lambda_{f_j}$,
 $$\|u\|_{B_{rt}^s(K)} \le \|\{q^{sj} \|f_j\|_{L^r(K)}\}_{j \ge 0}\|_{\ell^t}$$
 (with sharp constant $c = 1$). -/
@@ -607,7 +607,7 @@ theorem errata_canonicalDyadic_pTypeDeriv_counterexample {j : ℕ} (hj : 2 ≤ j
 /-- Erratum counterexample 2 (`Section 4`, line 722): on $\mathbb{Q}_2$ with
 $\lambda = 1$ and any $k \ge 2$,
 $\|\phi_k \mid H^1_2(\mathbb{Q}_2)\| \ge 2^{(k-2)/2} > 2^{-(k-1)/2} = q^{-(k-1)(1 - 1/2)}$,
-refuting inequality `\label{12}` in the proof of `Proposition 4.2`. -/
+refuting inequality `Eq. (4.5)` in the proof of `Proposition 4.1`. -/
 theorem errata_canonicalDyadic_sobolevH2_counterexample {k : ℕ} (hk : 2 ≤ k) :
     residueCard ℚ_[2] ^ (-((k : ℝ) - 1) * (1 - 1 / 2)) <
       sobolevH2Norm 1 (fourierTest (fundamentalCharPadic 2) (canonicalDyadic ℚ_[2] k)) := by

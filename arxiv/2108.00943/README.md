@@ -1,5 +1,7 @@
 # Formalization of *Derivatives and Integrals of Polynomials Associated with Integer Partitions* (`arXiv:2108.00943`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Source file: `Partition_polynomials.tex` (Madeline Locus Dawsey,
@@ -110,7 +112,7 @@ Only compiled LaTeX strictly preceding `\end{document}` is considered.
 - **Title**: *Derivatives and Integrals of Polynomials Associated with Integer Partitions*
 - **Author(s)**: Madeline Locus Dawsey, Tyler Russell, and Dannie Urban
 - **Copyright**: Copyright © 2021 the authors (retained under CC BY 4.0)
-- **Source**: <https://arxiv.org/abs/2108.00943> (`arXiv:2108.00943`; staged LaTeX source in
+- **Source**: <https://arxiv.org/abs/2108.00943> (`arXiv:2108.00943v2`; staged LaTeX source in
   `Partition_polynomials.tex`, with `SOURCE_LICENSE.txt` recording
   publication date `2021-08-02` and journal *Journal of Integer Sequences*, Vol. 25 (2022),
   Article 22.5.1; no separate `arxiv_metadata.json` version pin `vN` is bundled in the staged

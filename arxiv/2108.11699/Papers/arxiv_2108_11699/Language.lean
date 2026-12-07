@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Besik Dundua,
-   "PρLog: a system for rule-based programming", arXiv:2108.11699 (v1),
+   "PρLog: a system for rule-based programming", arXiv:2108.11699 (v2),
    https://arxiv.org/abs/2108.11699 (DOI: https://doi.org/10.35011/risc.21-16).
    Original paper copyright (c) 2021 Besik Dundua, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5
@@ -17,7 +17,7 @@ public import Mathlib.Data.Set.Finite.Basic
 
 Formalizes unranked terms, contexts, sequences, substitutions, matching problems, $\rho$-clauses,
 operational resolution, and leftmost-outermost contextual term rewriting from Besik Dundua,
-*"PρLog: a system for rule-based programming"* (`arXiv:2108.11699v1`).
+*"PρLog: a system for rule-based programming"* (`arXiv:2108.11699v2`).
 
 ## Main declarations
 

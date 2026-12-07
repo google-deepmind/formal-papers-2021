@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xuebin Zheng, Bingxin Zhou, Junbin Gao, Yu
    Guang Wang, Pietro Lio, Ming Li, Guido Montufar, "How Framelets Enhance Graph Neural
-   Networks", arXiv:2102.06986 (v1), https://arxiv.org/abs/2102.06986. Original paper copyright
+   Networks", arXiv:2102.06986 (v3), https://arxiv.org/abs/2102.06986. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 Concrete domain witnesses demonstrating joint satisfiability of all hypotheses across the main
 theorems of Zheng, Zhou, Gao, Wang, Liò, Li, and Montúfar, *How Framelets Enhance Graph Neural
-Networks* (`arXiv:2102.06986v1`): connected 3-vertex path `path3Network` with orthonormal
+Networks* (`arXiv:2102.06986v3`): connected 3-vertex path `path3Network` with orthonormal
 eigenbasis `path3Eigenbasis` (`path3Eigenvalues = ![0, 1, 3]`), smooth Schwartz/Meyer `L¹(ℝ)`
 system (`meyerScaling`, `meyerWavelet`) with `ℓ₁(ℤ)` masks (`meyerLowMask`, `meyerHighMask`)
 satisfying `SatisfiesL1Refinement` and global partition of unity via Poisson summation, joint

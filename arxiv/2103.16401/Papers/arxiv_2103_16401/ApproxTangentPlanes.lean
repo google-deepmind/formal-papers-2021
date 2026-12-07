@@ -18,7 +18,7 @@ import Mathlib.MeasureTheory.Covering.Vitali
 
 This module formalizes Section 4 (approximate tangent $m$-planes, AD-$m$-regular characterization,
 Lemma 4.2 `\label{apprtandist}`, and Lemma 4.3 `\label{apprunique}`) of Pertti Mattila's
-*Parabolic rectifiability, tangent planes and tangent measures* (`arXiv:2103.16401v2`):
+*Parabolic rectifiability, tangent planes and tangent measures* (`arXiv:2103.16401v4`):
 
 1. **AD-$m$-regular characterization**: an AD-$m$-regular set $E \subseteq \mathbb{P}^n$ has
    approximate tangent $m$-plane $V \in P(n, m)$ at $a$ iff $((E \setminus \{a\}) \cap B(a, r))
@@ -34,7 +34,7 @@ Lemma 4.2 `\label{apprtandist}`, and Lemma 4.3 `\label{apprunique}`) of Pertti M
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2103.16401v2`, Section 4 `\label{APPtan}`):
+* `main.tex` (`arXiv:2103.16401v4`, Section 4 `\label{APPtan}`):
   * Line 408 (AD-$m$-regular remark, repaired):
     `ParabolicSpace.isParabolicApproxTangentPlaneAt_iff_of_isADRegular`.
   * Lemma 4.2 `\label{apprtandist}` (lines 410–422):

@@ -23,7 +23,7 @@ import Papers.arxiv_2111_07845.Elementary
 Proves that distinct vertices of `G` with identical distances to `resolvingSetS` belong to the same
 connected component `H` of `G \ M`, establishes Type C cut-vertex and Type A/B fiber distance
 formulas, and proves that `resolvingSetS` resolves every Type A component `H`, from Section 3.2 of
-Bousquet, Deschamps, Parreau, and Pelayo (`arXiv:2111.07845v1`,
+Bousquet, Deschamps, Parreau, and Pelayo (`arXiv:2111.07845v2`,
 `main.tex`), under standard Lean axioms.
 
 ## Source correspondence & errata

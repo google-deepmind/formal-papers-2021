@@ -681,8 +681,8 @@ private lemma critical_holder_annulus_tendsto_zero {N : ℕ} (hN : 3 ≤ N)
     exact hR_bound hR
 
 /-- **Theorem 1.1.** Let $u \in C^2(\overline{\mathbb{R}^N_+})$ be a globally
-stable classical solution of the mixed Neumann problem `\eqref{11}` or the mixed
-Dirichlet–Neumann problem `\eqref{12}` with $\lambda > 0$. Assume:
+stable classical solution of the mixed Neumann problem Eq. (1.2) or the mixed
+Dirichlet–Neumann problem Eq. (1.3) with $\lambda > 0$. Assume:
 1. $p > 1$ and $q > 1$ if $N = 2$;
 2. $1 < p \le \frac{N+2}{N-2}$ and $q > 1$, or $p > \frac{N+2}{N-2}$ and $2q - p - 1 \ge 0$, if
    $N \ge 3$.
@@ -700,7 +700,7 @@ theorem stable_eq_zero {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
   have h_subcrit_aux : ((N : ℝ) - 2 * ((p + 1) / (p - 1)) < 0) →
       ∀ x ∈ closedUpperHalfSpace hN, u x = 0 := by
     intro hneg
-    obtain ⟨C, hC, hest⟩ := integral_estimate_radius_of_isStableSol hN hp hq hlam hu
+    obtain ⟨C, hC, hest_all⟩ := integral_estimate_radius_of_isStableSol hN hp hq
     have htend : Tendsto (fun R : ℝ ↦ ∫ x in halfBall hN R, |u x| ^ (p + 1)) atTop (𝓝 0) := by
       have hrpow_t0 : Tendsto (fun R : ℝ ↦ C * R ^ ((N : ℝ) - 2 * ((p + 1) / (p - 1))))
           atTop (𝓝 0) := by
@@ -716,7 +716,7 @@ theorem stable_eq_zero {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
         have h4 : 0 ≤ ∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1] :=
           setIntegral_nonneg (μ := μHE[N - 1]) (measurableSet_sigmaOneBall hN R)
             fun _ _ ↦ Real.rpow_nonneg (abs_nonneg _) _
-        linarith [hest hR]
+        linarith [hest_all hlam hu hR]
     exact eq_zero_of_halfBall_rpow_tendsto_zero hN hp hu_cont htend
   rcases hexp with rfl | ⟨hN3, hcase⟩
   · apply h_subcrit_aux
@@ -731,13 +731,13 @@ theorem stable_eq_zero {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
         rw [lt_div_iff₀ hN2_pos] at hp_lt
         rw [sub_lt_zero, ← mul_div_assoc, lt_div_iff₀ hp1]
         nlinarith
-      · obtain ⟨C₁, hC₁, hest1⟩ := integral_estimate_annulus_of_isStableSol hN hp hq hlam hu
-        obtain ⟨C₂, hC₂, hest2⟩ := integral_estimate_radius_of_isStableSol hN hp hq hlam hu
+      · obtain ⟨C₁, hC₁, hest1_all⟩ := integral_estimate_annulus_of_isStableSol hN hp hq
+        obtain ⟨C₂, hC₂, hest2_all⟩ := integral_estimate_radius_of_isStableSol hN hp hq
         have hexp_zero : (N : ℝ) - 2 * (((N + 2 : ℝ) / (N - 2) + 1) /
             ((N + 2 : ℝ) / (N - 2) - 1)) = 0 := by field_simp; ring
         obtain ⟨_, _, hint_up, _⟩ := integrableOn_all_of_halfBall_bound hN hp hq hlam hu_sol
           zero_lt_one (M := C₂) fun {R} hR ↦ by
-            have hb := hest2 (by linarith : 0 < R)
+            have hb := hest2_all hlam hu (by linarith : 0 < R)
             rw [hexp_zero, Real.rpow_zero, mul_one] at hb
             exact hb
         have h_ann_t0 := critical_holder_annulus_tendsto_zero hN3 hu_cont hint_up
@@ -755,7 +755,7 @@ theorem stable_eq_zero {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
             have h4 : 0 ≤ ∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1] :=
               setIntegral_nonneg (μ := μHE[N - 1]) (measurableSet_sigmaOneBall hN R)
                 fun _ _ ↦ Real.rpow_nonneg (abs_nonneg _) _
-            have hb := hest1 hR
+            have hb := hest1_all hlam hu hR
             linarith [mul_assoc C₁ (R ^ (-2 : ℝ)) (∫ x in halfAnnulus hN R, u x ^ 2)]
         exact eq_zero_of_halfBall_rpow_tendsto_zero hN hp hu_cont htend
     · by_cases hp_le : p ≤ (N + 2 : ℝ) / (N - 2)
@@ -764,13 +764,13 @@ theorem stable_eq_zero {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
           rw [lt_div_iff₀ hN2_pos] at hp_lt
           rw [sub_lt_zero, ← mul_div_assoc, lt_div_iff₀ hp1]
           nlinarith
-        · obtain ⟨C₁, hC₁, hest1⟩ := integral_estimate_annulus_of_isStableSol hN hp hq hlam hu
-          obtain ⟨C₂, hC₂, hest2⟩ := integral_estimate_radius_of_isStableSol hN hp hq hlam hu
+        · obtain ⟨C₁, hC₁, hest1_all⟩ := integral_estimate_annulus_of_isStableSol hN hp hq
+          obtain ⟨C₂, hC₂, hest2_all⟩ := integral_estimate_radius_of_isStableSol hN hp hq
           have hexp_zero : (N : ℝ) - 2 * (((N + 2 : ℝ) / (N - 2) + 1) /
               ((N + 2 : ℝ) / (N - 2) - 1)) = 0 := by field_simp; ring
           obtain ⟨_, _, hint_up, _⟩ := integrableOn_all_of_halfBall_bound hN hp hq hlam hu_sol
             zero_lt_one (M := C₂) fun {R} hR ↦ by
-              have hb := hest2 (by linarith : 0 < R)
+              have hb := hest2_all hlam hu (by linarith : 0 < R)
               rw [hexp_zero, Real.rpow_zero, mul_one] at hb
               exact hb
           have h_ann_t0 := critical_holder_annulus_tendsto_zero hN3 hu_cont hint_up
@@ -788,12 +788,12 @@ theorem stable_eq_zero {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
               have h4 : 0 ≤ ∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1] :=
                 setIntegral_nonneg (μ := μHE[N - 1]) (measurableSet_sigmaOneBall hN R)
                   fun _ _ ↦ Real.rpow_nonneg (abs_nonneg _) _
-              have hb := hest1 hR
+              have hb := hest1_all hlam hu hR
               linarith [mul_assoc C₁ (R ^ (-2 : ℝ)) (∫ x in halfAnnulus hN R, u x ^ 2)]
           exact eq_zero_of_halfBall_rpow_tendsto_zero hN hp hu_cont htend
       · push Not at hp_le
-        obtain ⟨C₁, hC₁, hest1⟩ := integral_estimate_annulus_of_isStableSol hN hp hq hlam hu
-        obtain ⟨C₂, hC₂, hest2⟩ := integral_estimate_radius_of_isStableSol hN hp hq hlam hu
+        obtain ⟨C₁, hC₁, hest1_all⟩ := integral_estimate_annulus_of_isStableSol hN hp hq
+        obtain ⟨C₂, hC₂, hest2_all⟩ := integral_estimate_radius_of_isStableSol hN hp hq
         let C := max C₁ C₂
         have hC : 0 < C := lt_of_lt_of_le hC₁ (le_max_left C₁ C₂)
         refine eq_zero_of_supercritical_integral_estimates hN3 hu_sol hp hq hlam hp_le hpq
@@ -806,7 +806,7 @@ theorem stable_eq_zero {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
                 (∫ x in halfBall hN R, lam * u x ^ 2) +
                 (∫ x in halfBall hN R, |u x| ^ (p + 1)) +
                 (∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1])
-              ≤ C₁ * R ^ (-2 : ℝ) * ∫ x in halfAnnulus hN R, u x ^ 2 := hest1 hR_pos
+              ≤ C₁ * R ^ (-2 : ℝ) * ∫ x in halfAnnulus hN R, u x ^ 2 := hest1_all hlam hu hR_pos
             _ ≤ C * (R ^ (-2 : ℝ) * ∫ x in halfAnnulus hN R, u x ^ 2) := by
                 rw [mul_assoc C₁]
                 exact mul_le_mul_of_nonneg_right (le_max_left C₁ C₂) hann_nn
@@ -818,7 +818,7 @@ theorem stable_eq_zero {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
                 (∫ x in halfBall hN R, lam * u x ^ 2) +
                 (∫ x in halfBall hN R, |u x| ^ (p + 1)) +
                 (∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1])
-              ≤ C₂ * R ^ ((N : ℝ) - 2 * ((p + 1) / (p - 1))) := hest2 hR_pos
+              ≤ C₂ * R ^ ((N : ℝ) - 2 * ((p + 1) / (p - 1))) := hest2_all hlam hu hR_pos
             _ ≤ C * R ^ ((N : ℝ) - 2 * ((p + 1) / (p - 1))) :=
                 mul_le_mul_of_nonneg_right (le_max_right C₁ C₂) hr_nn
             _ = 0 + C * R ^ ((N : ℝ) - 2 * ((p + 1) / (p - 1))) := by ring
@@ -831,7 +831,7 @@ section ExteriorTheorems
 
 /-- **Theorem 1.2.** Let $N \ge 3$, $\lambda > 0$, $p \in (1, \frac{N+2}{N-2})$,
 $q > \frac{N}{N-2}$, and let $u \in C^2(\overline{\mathbb{R}^N_+})$ be a classical solution of
-`\eqref{11}` or `\eqref{12}` that is stable outside a compact set $\mathcal{K}$. Assume
+Eq. (1.2) or Eq. (1.3) that is stable outside a compact set $\mathcal{K}$. Assume
 $$\|u\|_{L^\infty(\mathbb{R}^N_+)}^{p-1}
   < \lambda \left(\frac{N}{2} - \frac{N-1}{q+1}\right)
     \left(\frac{N}{p+1} - \frac{N-1}{q+1}\right)^{-1}.$$
@@ -875,8 +875,8 @@ theorem subcritical_stableOutsideCompact_eq_zero {N : ℕ} (hN : 3 ≤ N) {p q l
   have hR₀ : 0 < R₀ := lt_of_lt_of_le zero_lt_one (le_max_right R 1)
   have hK_ball : K ⊆ Metric.ball 0 (R₀ + 1) :=
     hK_sub.trans (Metric.closedBall_subset_ball (by dsimp [R₀]; linarith [le_max_left R 1]))
-  obtain ⟨C, C₀, hC, hC₀, hest⟩ :=
-    integral_estimate_radius_of_isStableOutsideCompact hN2 hp hq1 hlam (by positivity) hu hK_ball
+  obtain ⟨C, hC, hest_all⟩ := integral_estimate_radius_of_isStableOutsideCompact hN2 hp hq1
+  obtain ⟨C₀, hC₀, hest⟩ := hest_all hlam (by positivity) hu hK_ball
   let R_min : ℝ := 2 * (R₀ + 1) + 1
   have hexp_neg : (N : ℝ) - 2 * ((p + 1) / (p - 1)) < 0 := by
     rw [sub_lt_zero, ← mul_div_assoc, lt_div_iff₀ hp1]; nlinarith
@@ -892,7 +892,7 @@ theorem subcritical_stableOutsideCompact_eq_zero {N : ℕ} (hN : 3 ≤ N) {p q l
           Real.rpow_le_rpow_of_nonpos (by positivity) hr.le hexp_neg.le
         have hmul := mul_le_mul_of_nonneg_left hr_rpow hC.le
         linarith [hest hr_gt]
-  have hcomb := combined_pohozaev_energy_identity hN hp hq1 hlam hu_sol
+  have hcomb := combined_pohozaev_energy_identity hN2 hp hq1 hlam hu_sol
     hint_grad hint_u2 hint_up hint_uq
   have hgrad_nn : 0 ≤ ∫ x in upperHalfSpace hN2, ‖gradient u x‖ ^ 2 :=
     setIntegral_nonneg (isOpen_upperHalfSpace hN2).measurableSet fun _ _ ↦ sq_nonneg _
@@ -995,7 +995,7 @@ theorem subcritical_stableOutsideCompact_eq_zero {N : ℕ} (hN : 3 ≤ N) {p q l
   exact eq_zero_of_setIntegral_sq_eq_zero hN2 hu_sol.contDiffOn.continuousOn hint_u2 hu2_zero
 
 /-- **Theorem 1.3.** Let $N \ge 3$, $\lambda > 0$, and let
-$u \in C^2(\overline{\mathbb{R}^N_+})$ be a classical solution of `\eqref{11}` or `\eqref{12}`
+$u \in C^2(\overline{\mathbb{R}^N_+})$ be a classical solution of Eq. (1.2) or Eq. (1.3)
 that is stable outside a compact set $\mathcal{K}$. Assume $p \ge \frac{N+2}{N-2}$ with
 $2q - p - 1 \ge 0$. Then $u \equiv 0$ on $\overline{\mathbb{R}^N_+}$. -/
 theorem supercritical_stableOutsideCompact_eq_zero {N : ℕ} (hN : 3 ≤ N) {p q lam : ℝ}
@@ -1019,8 +1019,8 @@ theorem supercritical_stableOutsideCompact_eq_zero {N : ℕ} (hN : 3 ≤ N) {p q
     hK_sub.trans (Metric.closedBall_subset_ball (by dsimp [R₀]; linarith [le_max_left R 1]))
   have hu_sol := hu.isHalfSpaceMixedSol
   rcases eq_or_lt_of_le hp_ge with rfl | hp_gt
-  · obtain ⟨C, C₀, hC, hC₀, hest⟩ :=
-      integral_estimate_radius_of_isStableOutsideCompact hN2 hp hq hlam (by positivity) hu hK_ball
+  · obtain ⟨C, hC, hest_all⟩ := integral_estimate_radius_of_isStableOutsideCompact hN2 hp hq
+    obtain ⟨C₀, hC₀, hest⟩ := hest_all hlam (by positivity) hu hK_ball
     have hexp_zero : (N : ℝ) - 2 * (((N + 2 : ℝ) / (N - 2) + 1) /
         ((N + 2 : ℝ) / (N - 2) - 1)) = 0 := by field_simp; ring
     obtain ⟨hint_grad, hint_u2, hint_up, hint_uq⟩ :=
@@ -1029,9 +1029,9 @@ theorem supercritical_stableOutsideCompact_eq_zero {N : ℕ} (hN : 3 ≤ N) {p q
           have hb := hest (by linarith : 2 * (R₀ + 1) < r)
           rw [hexp_zero, Real.rpow_zero, mul_one] at hb
           exact hb
-    have hpoh := pohozaev_halfSpace_identity hN hp hq hlam hu_sol
+    have hpoh := pohozaev_halfSpace_identity hN2 hp hq hlam hu_sol
       hint_grad hint_u2 hint_up hint_uq
-    have henr := energy_halfSpace_identity hN hp hq hlam hu_sol
+    have henr := energy_halfSpace_identity hN2 hp hq hlam hu_sol
       hint_grad hint_u2 hint_up hint_uq
     have hp_id : (N : ℝ) / (((N + 2 : ℝ) / (N - 2)) + 1) = ((N : ℝ) - 2) / 2 := by
       field_simp; ring
@@ -1055,15 +1055,15 @@ theorem supercritical_stableOutsideCompact_eq_zero {N : ℕ} (hN : 3 ≤ N) {p q
     have hu2_zero : ∫ x in upperHalfSpace hN2, u x ^ 2 = 0 := by
       nlinarith [mul_nonpos_of_nonpos_of_nonneg hcoeff_nonpos hsig_nn]
     exact eq_zero_of_setIntegral_sq_eq_zero hN2 hu_sol.contDiffOn.continuousOn hint_u2 hu2_zero
-  · obtain ⟨C₁, C₀₁, hC₁, hC₀₁, hest1⟩ :=
-      integral_estimate_annulus_of_isStableOutsideCompact hN2 hp hq hlam (by positivity) hu hK_ball
-    obtain ⟨C₂, C₀₂, hC₂, hC₀₂, hest2⟩ :=
-      integral_estimate_radius_of_isStableOutsideCompact hN2 hp hq hlam (by positivity) hu hK_ball
+  · obtain ⟨C₁, hC₁, hest1_all⟩ := integral_estimate_annulus_of_isStableOutsideCompact hN2 hp hq
+    obtain ⟨C₀₁, hC₀₁, hest1⟩ := hest1_all hlam (by positivity) hu hK_ball
+    obtain ⟨C₂, hC₂, hest2_all⟩ := integral_estimate_radius_of_isStableOutsideCompact hN2 hp hq
+    obtain ⟨C₀₂, hC₀₂, hest2⟩ := hest2_all hlam (by positivity) hu hK_ball
     let C := max C₁ C₂
     let C₀ := max C₀₁ C₀₂
     let R_min : ℝ := 2 * (R₀ + 1) + 1
     have hC : 0 < C := lt_of_lt_of_le hC₁ (le_max_left C₁ C₂)
-    have hC₀ : 0 ≤ C₀ := le_trans hC₀₁ (le_max_left C₀₁ C₀₂)
+    have hC₀ : 0 ≤ C₀ := le_trans hC₀₁.le (le_max_left C₀₁ C₀₂)
     refine eq_zero_of_supercritical_integral_estimates hN hu_sol hp hq hlam hp_gt hpq
       hC₀ hC (R_min := R_min) (by positivity) (fun R hR ↦ ?_) (fun R hR ↦ ?_)
     · have hR_gt : 2 * (R₀ + 1) < R := by linarith

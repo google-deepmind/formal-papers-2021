@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2102.02507"
     source_category: "arxiv"
     arxiv: "2102.02507"
+    arxiv_version: "v1"
     submitted_date: "2021-02-04"
     venue: "Lecture Notes in Computational Science and Engineering (LNCSE, volume 145), 2023"
 

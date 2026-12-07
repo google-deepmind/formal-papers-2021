@@ -22,6 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2110.01132"
     source_category: "arxiv"
     arxiv: "2110.01132"
+    arxiv_version: "v1"
     location: "arXiv:2110.01132v1"
     note: "Copyright (c) 2021 Jayadev S. Athreya, Krishna B. Athreya. Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode). Provided as-is without warranties (Section 5). AI-generated Lean 4 formalization adapted from the source preprint; no endorsement by the original authors is implied."
 

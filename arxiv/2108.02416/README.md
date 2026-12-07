@@ -1,14 +1,16 @@
 # Aspis: Robust Detection for Distributed Learning
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
-The notes below record statement discrepancies identified during the formalization of Konstantinos Konstantinidis and Aditya Ramamoorthy, *"Aspis: Robust Detection for Distributed Learning"*, `arXiv:2108.02416v1` (`mlsys_2022.tex`), together with constructive Lean 4 counterexamples and amended statements.
+The notes below record statement discrepancies identified during the formalization of Konstantinos Konstantinidis and Aditya Ramamoorthy, *"Aspis: Robust Detection for Distributed Learning"*, `arXiv:2108.02416v3` (`mlsys_2022.tex`), together with constructive Lean 4 counterexamples and amended statements.
 
 ---
 
 ### 1. Unrestricted Upper Bound in Theorem 1
 
-#### Source Location (`arXiv:2108.02416v1`)
+#### Source Location (`arXiv:2108.02416v3`)
 - **Main statement**: Section 4.2, Theorem 1 (lines 685–692):
   > *"Consider a training cluster of $K$ workers with $q$ adversaries using Algorithm 2 to assign the $f = \binom{K}{r}$ files to workers and Algorithm 3 for adversary detection. Under an optimal adversary model the maximum number of files that can be corrupted is $c_{\mathrm{max}}^{(q)} = \frac{1}{2}\binom{2q}{r}$. Furthermore, if all adversaries fix a set $D \subset H$ of honest workers with which they will consistently disagree on the gradient (by distorting it), this upper bound can be achieved."*
 - **Supporting proof**: Appendix A.2 (lines 1196–1236).
@@ -31,7 +33,7 @@ However, the unrestricted upper bound $c_{\mathrm{max}}^{(q)} \le \frac{1}{2}\bi
    - **Lean verification**: `Papers.arxiv_2108_02416.theorem1_counterexample_case2_K25_q7_r3` in [`OptimalityAnalysis.lean`](Papers/arxiv_2108_02416/OptimalityAnalysis.lean).
 
 3. **Typographic note in Appendix A.2 (line 1202)**:
-   In Appendix A.2 (`arXiv:2108.02416v1`, line 1202), the majority threshold is printed as $r' = r(r+1)/2$ rather than $r' = (r+1)/2$ as defined in Section 2 (line 412) and Table 6 (line 1441).
+   In Appendix A.2 (`arXiv:2108.02416v3`, line 1202), the majority threshold is printed as $r' = r(r+1)/2$ rather than $r' = (r+1)/2$ as defined in Section 2 (line 412) and Table 6 (line 1441).
 
 #### Amended Statements (`OptimalityAnalysis.lean`)
 The formalization establishes the exact hypotheses under which each bound holds, counting both distorted gradients and Case 1 omitted files ($S \cap M_{\mathbf{G}} = \emptyset$, consistent with $c^{(q)} = \binom{q}{r}$ in Section 4.1 via `weakAttack_aspisCorruptedCount_eq`):
@@ -47,14 +49,14 @@ The formalization establishes the exact hypotheses under which each bound holds,
 - **Title**: *Aspis: Robust Detection for Distributed Learning*
 - **Author(s)**: Konstantinos Konstantinidis, Aditya Ramamoorthy
 - **Copyright**: Copyright © 2021 Konstantinos Konstantinidis, Aditya Ramamoorthy (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.02416 (`arXiv:2108.02416v1`); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2108.02416 (`arXiv:2108.02416v3`); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Scope
 
-This directory contains a Lean 4 formalization of the theoretical framework, algorithms, and theorems of Konstantinos Konstantinidis and Aditya Ramamoorthy's preprint *"Aspis: Robust Detection for Distributed Learning"* (`arXiv:2108.02416v1`). All proofs are verified under standard Lean axioms (`propext`, `Classical.choice`, and `Quot.sound`).
+This directory contains a Lean 4 formalization of the theoretical framework, algorithms, and theorems of Konstantinos Konstantinidis and Aditya Ramamoorthy's preprint *"Aspis: Robust Detection for Distributed Learning"* (`arXiv:2108.02416v3`). All proofs are verified under standard Lean axioms (`propext`, `Classical.choice`, and `Quot.sound`).
 
 ### Formalized Scope vs. Empirical Evaluation
 - **Formalized in full**:
@@ -70,7 +72,7 @@ This directory contains a Lean 4 formalization of the theoretical framework, alg
 
 ## Module Architecture
 
-| Module | Source Correspondence (`arXiv:2108.02416v1`) | Key Definitions & Theorems |
+| Module | Source Correspondence (`arXiv:2108.02416v3`) | Key Definitions & Theorems |
 |:--- |:--- |:--- |
 | [`TaskAssignment`](Papers/arxiv_2108_02416/TaskAssignment.lean) | Sections 2–3, Algorithm 2, Example 1, Remark 1 | `fileSubsets`, `workerFiles`, `commonFiles`, `card_workerFiles`, `mul_card_workerFiles_eq`, `card_commonFiles_of_ne`, `empiricalLoss`, `trueFileGradient`, `vanillaSgdStep`, `sum_trueFileGradient_eq`, `example_K7_r3`. |
 | [`DetectionGraph`](Papers/arxiv_2108_02416/DetectionGraph.lean) | Sections 2, 4, 5, Algorithms 1 & 3, Remark 1 | `IsHonestConsistent`, `pairAgreementIndicator`, `pairAgreementCount`, `detectionGraph`, `detectionGraph_adj_iff`, `disagreementSet`, `honest_isNClique`, `le_degree_of_honest`, `mem_adversaries_of_degree_lt`, `detectHonestWorkers`, `case1_exact_of_subset_honest`, `majorityVote`, `coordMedian`, `aspisSgdStep`, `detoxOptimalDistortion`, `detoxWeakDistortion`. |

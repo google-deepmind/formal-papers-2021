@@ -25,7 +25,7 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 Concave, monotone, strictly monotone, and singular kernel functions on $[-1, 1]$ with values in
 `WithBot ℝ`, canonical boundary extension by one-sided limits, concrete kernel families
 ($\log |t|$, $\sqrt{|t| + 4}$, and truncated logarithms $L_a$), and the five-part interval
-perturbation lemma for sum-of-translates extremal problems (`arXiv:2112.10169v2`, Lemma 3.1).
+perturbation lemma for sum-of-translates extremal problems (`arXiv:2112.10169v3`, Lemma 3.1).
 
 ## Main declarations
 
@@ -54,7 +54,7 @@ perturbation lemma for sum-of-translates extremal problems (`arXiv:2112.10169v2`
 
 ## Source correspondence
 
-Corresponds to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v2`):
+Corresponds to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v3`):
 Section 2, Section 3, Section 5 ($L_a$), and Section 6
 ($\log |t|$).
 

@@ -33,7 +33,7 @@ $c_N \sim 2\ell^*(N)/(\mu^2 N)$ of Theorem 1(ii) (`main.tex:427-432`) fails.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2106.10939v1`), Section 2, Theorem 1(ii),
+* `main.tex` (`arXiv:2106.10939v2`), Section 2, Theorem 1(ii),
   lines 427–432.
 
 ## Formalization notes

@@ -33,7 +33,7 @@ hyperbolic Poisson integral representation (`SchNM_MM_Malay.tex:939-943`, item a
 hyperbolic-harmonic functions on the unit ball of `ℝⁿ`, together with the origin evaluation
 formula against `uniformSphereMeasure`, from Section 4 of M. Mateljević and N. Mutavdžić,
 *"The Boundary Schwarz lemma for harmonic and pluriharmonic mappings and some generalisations"*
-(`arXiv:2111.02384v1`).
+(`arXiv:2111.02384v5`).
 
 All results are proved under standard Lean axioms without additional axioms.
 

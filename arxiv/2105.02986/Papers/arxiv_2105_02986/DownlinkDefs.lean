@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bayan Al-Nahhas, Mohanad Obeed, Anas
    Chaaban, Md. Jahangir Hossain, "RIS-Aided Cell-Free Massive MIMO: Performance Analysis and
-   Competitiveness", arXiv:2105.02986 (v1), https://arxiv.org/abs/2105.02986. Original paper
+   Competitiveness", arXiv:2105.02986 (v2), https://arxiv.org/abs/2105.02986. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ use-and-then-forget signal-plus-effective-noise decomposition, the achievable-ra
 closed-form downlink rate expressions (both for the exact cascaded RIS model with cross-AP spatial
 correlation and for the spatially uncorrelated / independent-channel specialization), and the
 Section V large-scale fading, sum-rate, minimum-rate, per-user throughput, and coherent side-CSI
-ergodic-rate functionals of `arXiv:2105.02986v1`, together with their deterministic algebraic and
+ergodic-rate functionals of `arXiv:2105.02986v2`, together with their deterministic algebraic and
 RIS phase-invariance identities under standard Lean axioms.
 
 ## Main declarations

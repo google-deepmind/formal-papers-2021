@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Magali Bardet, Rocco Mora, Jean-Pierre
    Tillich, "Decoding Reed-Solomon codes by solving a bilinear system with a Gr\"obner basis
-   approach", arXiv:2102.02544 (v1), https://arxiv.org/abs/2102.02544. Original paper copyright
+   approach", arXiv:2102.02544 (v3), https://arxiv.org/abs/2102.02544. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ public import Papers.arxiv_2102_02544.KeyEquation
 This module formalizes the linearized degree-fall elimination and unique recovery up to the
 unique-decoding bound $t \le (n - k) / 2$ in Section 2 (`linearized_elim_eq`,
 `unique_recovery_of_two_mul_add_le`) and the degree-$2$ Gröbner basis elimination up to Sudan's
-radius in Section 3.1 of Bardet, Mora, and Tillich (`arXiv:2102.02544v1`): the maximal power index
+radius in Section 3.1 of Bardet, Mora, and Tillich (`arXiv:2102.02544v3`): the maximal power index
 $q_1 = \lfloor (n - t - 1)/(k - 1) \rfloor$ (`sudanMaxPower`), the affine polynomials
 $\mathrm{coeff}(\Lambda(X) R^j(X) \bmod G(X), X^u)$ (`sudanPoly`, `coeffTotalDegreeLE_sudanPoly`),
 and the inductive span containment theorem (`mem_dGroebnerSpan_two_coeff_sudanPoly`).
@@ -44,7 +44,7 @@ and the inductive span containment theorem (`mem_dGroebnerSpan_two_coeff_sudanPo
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2102.02544v1`):
+- `main.tex` (`arXiv:2102.02544v3`):
   - Section 2 (`\label{sec:algorithm}`, eliminating $z_s$ from `\label{eq:bilinearprime}` when
     $t < n - k$ and recovering $(\lambda_i, p_i)$ uniquely when $2t \le n - k$):
     `Papers.«arxiv-2102.02544».linearized_elim_eq_of_poly`,

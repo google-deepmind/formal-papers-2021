@@ -53,7 +53,7 @@ and ring ideals of its induced Boolean ring, the characterization of clopen subs
 
 ## Source correspondence
 
-From `main.tex` (Section 5, `arXiv:2112.07821v1`):
+From `main.tex` (Section 5, `arXiv:2112.07821v2`):
 
 - Lemma 5.2 (`\label{IdealsProperties}`, lines 544–555):
   - (a) `Papers.arxiv_2112_07821.ideal_span_eq_finset_sum`

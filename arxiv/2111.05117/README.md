@@ -1,5 +1,7 @@
 # AEAD Modes for ZUC Family Stream Ciphers (`arXiv:2111.05117`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of *AEAD Modes for ZUC Family Stream Ciphers* by Hongli Li,
 Yonghui Wang, Yongbiao Ma, Wenyi Jia, and Liang Bai (`arXiv:2111.05117`), verified under standard
 Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero custom
@@ -20,50 +22,10 @@ Lemma 1** and **Two-Key Theorem 2** (`ZucMurTwoKey.lean`).
 - **Title**: *AEAD Modes for ZUC Family Stream Ciphers*
 - **Author(s)**: Hongli Li, Yonghui Wang, Yongbiao Ma, Wenyi Jia, Liang Bai
 - **Copyright**: Copyright © 2021 Hongli Li, Yonghui Wang, Yongbiao Ma, Wenyi Jia, Liang Bai (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.05117 (`arXiv:2111.05117`)
+- **Source**: https://arxiv.org/abs/2111.05117 (`arXiv:2111.05117v1`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-Under the literal single-key `ZUC-MUR` specification (`K₁ = K₂ = K`, `main.tex:404, 408-447, 504`),
-the following compiled claims are refuted under all standing and local hypotheses of the paper
-(with standing-hypothesis non-vacuity witnessed on the concrete `GF(2^{128})` carrier `GCMField`
-for both ZUC-128 and ZUC-256 by `Papers.arxiv_2111_05117.zucMur_refutations_nonvacuous_zuc128`
-and `Papers.arxiv_2111_05117.zucMur_refutations_nonvacuous_zuc256`):
-
-- **Lemma 1** (`main.tex:506-509`, `arXiv:2111.05117`): disproved by
-  `Papers.arxiv_2111_05117.lemma1_zucMur_singleKey_refuted`. With ideal `ZUC` (`Adv^{prf}_{ZUC} = 0`),
-  `Papers.arxiv_2111_05117.murForgeAdversary` (`q_E = 1, q_D = 1, σ_E = τ, σ_D = 0, L = 2`)
-  satisfies `IsMrAeadValid` and achieves `mrAeadAdvantage = 1`, whereas our verified Lemma 2 and
-  Lemma 3 force `Adv^{prf}_{TagG}(A₁) + Adv^{priv}_{Enc}(A₂) + 1/2^τ ≤ L/2^{128} + 2/2^τ < 1` for
-  all `A₁, A₂` making at most `2` queries.
-- **Theorem 2** (`main.tex:463-473`, `arXiv:2111.05117`): disproved by
-  `Papers.arxiv_2111_05117.theorem2_zucMur_singleKey_refuted`. Against ideal `ZUC`,
-  `Papers.arxiv_2111_05117.murForgeAdversary` satisfies `IsMrAeadValid` and
-  `IsCcaNonceRespecting` with `mrAeadAdvantage = 1 > L/2^{128} + 1/2^τ`.
-- **Theorem 3 (Authenticity)** (`main.tex:605-614`, `arXiv:2111.05117`): disproved by
-  `Papers.arxiv_2111_05117.theorem3_zucMur_singleKey_authenticity_refuted`. Against ideal `ZUC`,
-  `Papers.arxiv_2111_05117.murForgeAdversary` satisfies `IsCcaNonceRespecting` and
-  `IsMrAeadValid` with `naeadAuthAdvantage = 1 > L/2^τ`.
-- **Theorem 3 (Privacy (a))** (`main.tex:590-596`, `arXiv:2111.05117`): disproved by
-  `Papers.arxiv_2111_05117.theorem3a_zucMur_singleKey_privacy_refuted`. Against ideal `ZUC`,
-  `Papers.arxiv_2111_05117.murSingleQueryPrivacyAdversary` (`q_E = 1, σ_E = τ, L = 2`) satisfies
-  `IsNonceRespecting` and `IsLowBitsNonceRespecting`, yet achieves exact privacy advantage
-  `(1 - 2^{-τ}) / 2^{128} > 0 = Adv^{prf}_{ZUC}(1, τ)`
-  (`Papers.arxiv_2111_05117.zucMur_singleKey_singleQuery_priv_eq`).
-- **Theorem 3 (Privacy (b))** (`main.tex:598-603`, `arXiv:2111.05117`): disproved by
-  `Papers.arxiv_2111_05117.theorem3b_zucMur_singleKey_randNonce_privacy_refuted`. Sampling
-  `N ←$ {0,1}^v` uniformly at random with `q_E = 1` (`C(1, 2) = 0`),
-  `Papers.arxiv_2111_05117.murRandNoncePrivacyAdversary` achieves exact privacy advantage
-  `(1 - 2^{-τ}) / 2^{128} > 0` (`Papers.arxiv_2111_05117.zucMur_singleKey_randNonce_priv_eq`).
-
-Downstream results not formalized (depend on refuted Lemma 1 / single-key `K₁ = K₂ = K`
-specification): literal single-key proofs of Lemma 1, Theorem 2, Theorem 3(a), Theorem 3(b), and
-Theorem 3 (Authenticity). Instead, `ZucMurTwoKey.lean` formalizes the repaired two-independent-key
-variant (`K₁, K₂` independent), proving `Papers.arxiv_2111_05117.lemma1_zucMurTwoKey` and
-`Papers.arxiv_2111_05117.theorem2_zucMurTwoKey`.
 
 ## Formalization Notes
 
@@ -71,44 +33,58 @@ variant (`K₁, K₂` independent), proving `Papers.arxiv_2111_05117.lemma1_zucM
    In Section 4.2 (`main.tex:404`) and before Lemma 1 (`main.tex:504`), the preprint sets
    `K₁ = K₂ = K` for both the tag-generation call `Tag ← ZUC_τ(Conv(Y) ⊕ N, K)` and the encryption
    call `Z ← ZUC_{|P|}(Conv(Tag) ⊕ N, K)`, remarking that the probability of `IV₁ = IV₂` is
-   negligible. Two concrete issues arise under this shared key:
+   negligible. Two concrete issues arise under this shared key, and their standing-hypothesis
+   non-vacuity on the concrete `GCMField` carrier is witnessed for both ZUC-128 and ZUC-256 by
+   `Papers.arxiv_2111_05117.zucMur_refutations_nonvacuous_zuc128` and
+   `Papers.arxiv_2111_05117.zucMur_refutations_nonvacuous_zuc256`:
    - **Adaptive cross-query IV collision (forging with probability `1`)**: Because
      `GHASH_H(ε, ε) = 0^{128}` (`Papers.arxiv_2111_05117.zucGhash_nil_nil`) for every key `H`,
-     the adversary `Papers.arxiv_2111_05117.murForgeAdversary` queries `Enc(0^v, ε, 0^τ)` to
-     obtain `(C₁, T₁)` with `C₁ = ZUC_τ(Conv(T₁), K)`, and then submits the strictly fresh
-     decryption query `Dec(Conv(T₁), ε, ε, C₁)` (`|ε| = 0 ≠ τ = |C₁|`). Decryption computes
+     the adversary `Papers.arxiv_2111_05117.murForgeAdversary`
+     (`q_E = 1, q_D = 1, σ_E = τ, σ_D = 0, L = 2`) queries `Enc(0^v, ε, 0^τ)` to obtain
+     `(C₁, T₁)` with `C₁ = ZUC_τ(Conv(T₁), K)`, and then submits the strictly fresh decryption
+     query `Dec(Conv(T₁), ε, ε, C₁)` (`|ε| = 0 ≠ τ = |C₁|`). Decryption computes
      `IV₂ = Conv(GHASH_H(ε, ε)) ⊕ Conv(T₁) = Conv(T₁)` and therefore `Tag' = ZUC_τ(Conv(T₁), K) = C₁`,
      accepting `some ε` with probability `1` for every keystream generator `ZUC` and every key
      `(H, K)` (`Papers.arxiv_2111_05117.zucMur_singleKey_forge_dec_eq_some`,
      `Papers.arxiv_2111_05117.zucMur_singleKey_mrAeadAdvantage_eq_one`,
-     `Papers.arxiv_2111_05117.zucMur_singleKey_naeadAuthAdvantage_eq_one`). This directly refutes
-     Lemma 1 (`Papers.arxiv_2111_05117.lemma1_zucMur_singleKey_refuted`), Theorem 2
-     (`Papers.arxiv_2111_05117.theorem2_zucMur_singleKey_refuted`), and Theorem 3 (Authenticity)
-     (`Papers.arxiv_2111_05117.theorem3_zucMur_singleKey_authenticity_refuted`).
+     `Papers.arxiv_2111_05117.zucMur_singleKey_naeadAuthAdvantage_eq_one`). Against ideal `ZUC`
+     (`Adv^{prf}_{ZUC} = 0`), `Papers.arxiv_2111_05117.murForgeAdversary` satisfies
+     `IsMrAeadValid` and `IsCcaNonceRespecting`, negating:
+     - **Lemma 1** (`main.tex:506-509`, `arXiv:2111_05117`): negated by
+       `Papers.arxiv_2111_05117.lemma1_zucMur_singleKey_refuted`, since `mrAeadAdvantage = 1`
+       whereas our verified Lemma 2 and Lemma 3 force
+       `Adv^{prf}_{TagG}(A₁) + Adv^{priv}_{Enc}(A₂) + 1/2^τ ≤ L/2^{128} + 2/2^τ < 1` for all
+       `A₁, A₂` making at most `2` queries.
+     - **Theorem 2** (`main.tex:463-473`, `arXiv:2111_05117`): negated by
+       `Papers.arxiv_2111_05117.theorem2_zucMur_singleKey_refuted`, since
+       `mrAeadAdvantage = 1 > L/2^{128} + 1/2^τ`.
+     - **Theorem 3 (Authenticity)** (`main.tex:605-614`, `arXiv:2111_05117`): negated by
+       `Papers.arxiv_2111_05117.theorem3_zucMur_singleKey_authenticity_refuted`, since
+       `naeadAuthAdvantage = 1 > L/2^τ`.
    - **Intra-query IV collision on a single encryption query (`C = Tag` bias)**: On a single
      encryption query `(N, ε, 0^τ)` — fixed `N = 0^v` via
-     `Papers.arxiv_2111_05117.murSingleQueryPrivacyAdversary` or uniformly random `N ←$ {0,1}^v`
-     via `Papers.arxiv_2111_05117.murRandNoncePrivacyAdversary` — `Y = GHASH_H(ε, 0^τ)` is
-     uniformly distributed on `{0,1}^{128}`
+     `Papers.arxiv_2111_05117.murSingleQueryPrivacyAdversary` (`q_E = 1, σ_E = τ, L = 2`,
+     satisfying `IsNonceRespecting` and `IsLowBitsNonceRespecting`) or uniformly random
+     `N ←$ {0,1}^v` via `Papers.arxiv_2111_05117.murRandNoncePrivacyAdversary` (`q_E = 1`,
+     `C(1, 2) = 0`) — `Y = GHASH_H(ε, 0^τ)` is uniformly distributed on `{0,1}^{128}`
      (`Papers.arxiv_2111_05117.map_uniform_zucGhash_nil_zeros`), and the nonce `N` cancels in
      `IV₁ ⊕ IV₂ = Conv(Tag) ⊕ Conv(Y)`. Hence `IV₁ = IV₂` holds with exact probability `2^{-128}`
      for every `N`, forcing `C = Tag` whenever it occurs and yielding an exact privacy advantage of
-     `(1 - 2^{-τ}) / 2^{128} > 0` under ideal `ZUC`
+     `(1 - 2^{-τ}) / 2^{128} > 0 = Adv^{prf}_{ZUC}(1, τ)` under ideal `ZUC`
      (`Papers.arxiv_2111_05117.zucMur_singleKey_singleQuery_priv_eq`,
      `Papers.arxiv_2111_05117.zucMur_singleKey_randNonce_priv_eq`). Because the bounds stated in
-     Theorem 3(a) (`main.tex:594`) and Theorem 3(b) (`main.tex:600`) contain no `2^{-128}`
-     collision term and evaluate to `0` for `q_E = 1` under ideal `ZUC`, both bounds are refuted
-     (`Papers.arxiv_2111_05117.theorem3a_zucMur_singleKey_privacy_refuted`,
-     `Papers.arxiv_2111_05117.theorem3b_zucMur_singleKey_randNonce_privacy_refuted`). Joint
-     non-vacuity of the standing hypotheses on the concrete `GCMField` carrier for ZUC-128 and
-     ZUC-256 parameters is witnessed by
-     `Papers.arxiv_2111_05117.zucMur_refutations_nonvacuous_zuc128` and
-     `Papers.arxiv_2111_05117.zucMur_refutations_nonvacuous_zuc256`.
-   - **Repaired two-independent-key composition**: Separating the tag-generation and encryption
-     keys (`K₁, K₂` independent, matching the SIV/NSIV framework) eliminates both collisions and
-     restores the SIV composition lemma (`Papers.arxiv_2111_05117.lemma1_zucMurTwoKey`) and full
-     mrAEAD security bound (`Papers.arxiv_2111_05117.theorem2_zucMurTwoKey`, witnessed on
-     `GCMField` by `Papers.arxiv_2111_05117.zucMurTwoKey_nonvacuous_zuc256`).
+     Theorem 3(a) (`main.tex:590-596`, `main.tex:594`) and Theorem 3(b) (`main.tex:598-603`,
+     `main.tex:600`) contain no `2^{-128}` collision term and evaluate to `0` for `q_E = 1` under
+     ideal `ZUC`, both literal statements are negated (`Papers.arxiv_2111_05117.theorem3a_zucMur_singleKey_privacy_refuted`,
+     `Papers.arxiv_2111_05117.theorem3b_zucMur_singleKey_randNonce_privacy_refuted`).
+   - **Downstream results not formalized & repaired two-independent-key composition**: Literal
+     single-key proofs of Lemma 1, Theorem 2, Theorem 3(a), Theorem 3(b), and Theorem 3
+     (Authenticity) depend on the single-key `K₁ = K₂ = K` specification and are not formalized.
+     Instead, `ZucMurTwoKey.lean` formalizes the repaired two-independent-key variant (`K₁, K₂`
+     independent, matching the SIV/NSIV framework), eliminating both collisions and proving
+     `Papers.arxiv_2111_05117.lemma1_zucMurTwoKey` and
+     `Papers.arxiv_2111_05117.theorem2_zucMurTwoKey` (witnessed on `GCMField` by
+     `Papers.arxiv_2111_05117.zucMurTwoKey_nonvacuous_zuc256`).
 
 ## Module & Declaration Map
 

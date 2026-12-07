@@ -32,7 +32,7 @@ This module formalizes the population-genetic model, simplex weights, offspring 
 collision probability family, pair coalescence probability, effective population size, regular-tail
 assumptions, and log-integral slowly varying functions from Sections 1 and 2 of Thierry Huillet and
 Martin Möhle, *Asymptotic genealogies for a class of generalized Wright–Fisher models*
-(`arXiv:2106.10939v1`).
+(`arXiv:2106.10939v2`).
 
 ## Main declarations
 
@@ -58,10 +58,10 @@ Martin Möhle, *Asymptotic genealogies for a class of generalized Wright–Fishe
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2106.10939v1`), Section 1 (`\label{intro}`,
+* `main.tex` (`arXiv:2106.10939v2`), Section 1 (`\label{intro}`,
   lines 166–304): Eqs. `\label{offspringdist}`, descending factorial moments, Dirichlet-multinomial
   Gamma and negative-binomial constructions, and bounds $c_N \ge 1 / N$, $N_e \le N$.
-* `main.tex` (`arXiv:2106.10939v1`), Section 2 (`\label{results}`,
+* `main.tex` (`arXiv:2106.10939v2`), Section 2 (`\label{results}`,
   lines 380–415): Eqs. `\label{maincond}` and `\label{lstar}` and de Haan / slow-variation
   properties of $\ell^*$.
 

@@ -1,5 +1,7 @@
 # Graphs with Prescribed Radius, Diameter, and Center (`arXiv:2111.00415v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Graphs with prescribed radius, diameter, and center* by Kelly Guest, Andrew Johnson, Peter Johnson, William Jones, Yuki Takahashi, and Zhichun (Joy) Zhang (`arXiv:2111.00415`, version `v1`, dated 2021-10-31; published in *International Journal of Mathematics and Computer Science*, 16(2021), No. 4).
 
 ## Formalization Notes

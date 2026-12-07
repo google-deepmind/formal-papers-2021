@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tobias Ekholm, Piotr Kucharski, Pietro
-   Longhi, "Knot homologies and generalized quiver partition functions", arXiv:2108.12645 (v1),
+   Longhi, "Knot homologies and generalized quiver partition functions", arXiv:2108.12645 (v2),
    https://arxiv.org/abs/2108.12645. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -45,7 +45,7 @@ with multiply-wrapped disks.
 Formalizes Sections 3.1.1–3.1.3 (`eq:M2-M5-skein-disk`, `eq:rootsofunity`, `eq:2-to-1-disks`,
 `eq:orbifold-classical-curve`, `eq:C2-orbifold-curve`, `eq:muorbifold`, `eq:M2-M5-skein-mu-times`,
 `eq:classical-curve-single`), Section 3.2 (`eq:Morse`, `eq:Bott`), and Section 3.7 of
-`arXiv:2108.12645v1`, under standard Lean axioms.
+`arXiv:2108.12645v2`, under standard Lean axioms.
 
 ## Formalization Notes notes
 

@@ -13,12 +13,12 @@ module
 public import Papers.arxiv_2106_03057.Prop4SinglePrime
 
 /-!
-# Single-Block Off-Diagonal Estimates for Proposition 3.3
+# Single-Block Off-Diagonal Estimates for Proposition 3.4
 
 This module formalizes the single-block off-diagonal double sum `blockOffDiag` and its three
 bounds (`blockOffDiag_le_caseA`, `blockOffDiag_two_le_le`, `blockOffDiag_le_caseB`) for
-Proposition 3.3 (``) in Peng Gao's paper *Sharp lower bounds for moments of
-$\zeta'(\rho)$* (`arXiv:2106.03057v1`, `BoundsDerZetafcn.tex`, Section 3.2), under standard Lean
+Proposition 3.4 in Peng Gao's paper *Sharp lower bounds for moments of
+$\zeta'(\rho)$* (`arXiv:2106.03057v1`, `BoundsDerZetafcn.tex`, Subsection 3.7), under standard Lean
 axioms.
 -/
 

@@ -38,7 +38,8 @@ import TauCeti.Analysis.Convex.Caratheodory
 # Pointed Clarke Decomposition, Steepest Descent Duality, and Subderivative Continuity
 
 This module formalizes the remaining results of Sections 2.1–2.3 of Burke and Lin
-(`arXiv:2107.04918`):
+(`arXiv:2107.04918`) (for the general normed-space Minimum Norm Duality Theorem, see
+`Papers.arxiv_2107_04918.MinimumNormDuality`):
 
 - `innerErealClarkeHorizonSubdiff_eq_convexHull_of_isPointedCone` and
   `innerErealClarkeSubdiff_eq_convexHull_add_of_isPointedCone` (`thm:basic sd` (4)): when
@@ -46,11 +47,11 @@ This module formalizes the remaining results of Sections 2.1–2.3 of Burke and 
   `∂̄ f(x) = conv(∂ f(x)) + conv(∂^∞ f(x))`.
 - `regularSubderiv_eq_supportFunEReal` (`thm:basic sd` (5)): when `∂̄ f(x) ≠ ∅`,
   `d̂ f(x) = δ^*_{∂̄ f(x)}`.
-- `infDist_eq_iSup_sub_supportFun` and `iInf_supportFun_unitBall_eq_neg_infDist` (`thm:MND`):
-  the Minimum Norm Duality Theorem
-  (`dist(z̄ | C) = sup_{‖v‖ ≤ 1, v ∈ dom δ^*_C} (⟪v, z̄⟫ - δ^*_C(v))`
-  and `inf_{‖v‖ ≤ 1} δ^*_C(v) = -dist(0 | C)`).
-- `iInf_regularSubderiv_unitBall_eq_neg_infDist` (`cor:sd dual`): Steepest Descent Duality
+- `infDist_eq_iSup_sub_supportFun`, `iInf_supportFun_unitBall_eq_neg_infDist`, and
+  `infDist_sub_supportFun_attained_unique` (`thm:MND`): the Minimum Norm Duality Theorem in
+  Hilbert spaces with unique maximizer attainment.
+- `iInf_regularSubderiv_unitBall_eq_neg_infDist` and `steepestDescent_minimizer_eq_neg_unit_proj`
+  (`cor:sd dual`): Steepest Descent Duality
   `inf_{‖d‖ ≤ 1} d̂ f(x)(d) = -dist(0 | ∂̄ f(x))` and the minimum-norm steepest descent
   direction `d̄_x = -proj_{∂̄ f(x)}(0) / ‖proj_{∂̄ f(x)}(0)‖`.
 - `interior_polarSet_horizonSubdiff_eq_interior_dom_regularSubderiv` and
@@ -61,7 +62,7 @@ This module formalizes the remaining results of Sections 2.1–2.3 of Burke and 
   illustrating the non-degeneracy condition `-proj_{∂̄ h(0)}(0) ∈ int (∂̄^∞ h(0))^*` iff `β < 0`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Topology
 open scoped Pointwise InnerProductSpace
@@ -1181,6 +1182,95 @@ theorem iInf_supportFun_unitBall_eq_neg_infDist [CompleteSpace H] {C : Set H}
     have h3 : ‖v‖ * ‖zhat‖ ≤ 1 * ‖zhat‖ := mul_le_mul_of_nonneg_right hv (norm_nonneg _)
     linarith
 
+/-- **Minimum Norm Duality — Unique Maximizer** (`thm:MND`, `main.tex` lines 767–773):
+for a nonempty closed convex set `C` in a Hilbert space `H` and `z̄ ∉ C`, there is a unique
+nearest point `ẑ ∈ C` (`∀ y ∈ C, ⟪z̄ - ẑ, y - ẑ⟫ ≤ 0`), and
+`v̄ := ‖z̄ - ẑ‖⁻¹ • (z̄ - ẑ)` is the unique maximizer of `⟪v, z̄⟫ - (δ^*_C(v)).toReal` on
+`Metric.closedBall (0 : H) 1`, attaining `Metric.infDist z̄ C`. -/
+theorem infDist_sub_supportFun_attained_unique [CompleteSpace H] {C : Set H}
+    (hne : C.Nonempty) (hclosed : IsClosed C) (hconv : Convex ℝ C) {zbar : H} (hzbar : zbar ∉ C) :
+    ∃! zhat : H, zhat ∈ C ∧ (∀ y ∈ C, ⟪zbar - zhat, y - zhat⟫_ℝ ≤ 0) ∧
+      ‖‖zbar - zhat‖⁻¹ • (zbar - zhat)‖ = 1 ∧
+      supportFunEReal C (‖zbar - zhat‖⁻¹ • (zbar - zhat)) ≠ ⊤ ∧
+      ⟪‖zbar - zhat‖⁻¹ • (zbar - zhat), zbar⟫_ℝ -
+        (supportFunEReal C (‖zbar - zhat‖⁻¹ • (zbar - zhat))).toReal = Metric.infDist zbar C ∧
+      ∀ v ∈ Metric.closedBall (0 : H) 1, supportFunEReal C v ≠ ⊤ →
+        ⟪v, zbar⟫_ℝ - (supportFunEReal C v).toReal = Metric.infDist zbar C →
+        v = ‖zbar - zhat‖⁻¹ • (zbar - zhat) := by
+  obtain ⟨zhat, hzhatC, hzhat_inf⟩ :=
+    exists_norm_eq_iInf_of_complete_convex hne hclosed.isComplete hconv zbar
+  have hzhat_proj : ∀ y ∈ C, ⟪zbar - zhat, y - zhat⟫_ℝ ≤ 0 :=
+    (norm_eq_iInf_iff_real_inner_le_zero hconv hzhatC).1 hzhat_inf
+  have huniq_proj :
+      ∀ z' ∈ C, (∀ y ∈ C, ⟪zbar - z', y - z'⟫_ℝ ≤ 0) → z' = zhat := fun z' hz' hproj' ↦ by
+    have h1 := hzhat_proj z' hz'
+    have h2 := hproj' zhat hzhatC
+    have hsq : ‖z' - zhat‖ ^ 2 ≤ 0 := by
+      have heq : ‖z' - zhat‖ ^ 2 = ⟪zbar - zhat, z' - zhat⟫_ℝ + ⟪zbar - z', zhat - z'⟫_ℝ := by
+        have hsub : zhat - z' = -(z' - zhat) := (neg_sub z' zhat).symm
+        have hdiff : (zbar - zhat) - (zbar - z') = z' - zhat := by abel
+        rw [hsub, inner_neg_right, ← sub_eq_add_neg, ← inner_sub_left, hdiff,
+          real_inner_self_eq_norm_sq]
+      linarith
+    have h0 : ‖z' - zhat‖ = 0 :=
+      le_antisymm (by nlinarith [norm_nonneg (z' - zhat)]) (norm_nonneg _)
+    exact sub_eq_zero.1 (norm_eq_zero.1 h0)
+  have hdist_eq : Metric.infDist zbar C = ‖zbar - zhat‖ := by
+    refine le_antisymm (by simpa [dist_eq_norm] using Metric.infDist_le_dist_of_mem hzhatC) ?_
+    rw [Metric.le_infDist hne]
+    intro y hy
+    rw [dist_eq_norm]
+    have hdecomp : zbar - y = (zbar - zhat) - (y - zhat) := by abel
+    have hsq : ‖zbar - zhat‖ ^ 2 ≤ ‖zbar - y‖ ^ 2 := by
+      have hnorm_sub := norm_sub_sq_real (zbar - zhat) (y - zhat)
+      rw [hdecomp, hnorm_sub]
+      nlinarith [hzhat_proj y hy, sq_nonneg ‖y - zhat‖]
+    nlinarith [norm_nonneg (zbar - zhat), norm_nonneg (zbar - y)]
+  have hne0 : zbar - zhat ≠ 0 := sub_ne_zero.2 fun h ↦ hzbar (h ▸ hzhatC)
+  have hpos : 0 < ‖zbar - zhat‖ := norm_pos_iff.2 hne0
+  let vbar : H := ‖zbar - zhat‖⁻¹ • (zbar - zhat)
+  have hvbar_n : ‖vbar‖ = 1 := by
+    rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.2 hpos.le), inv_mul_cancel₀ hpos.ne']
+  have hsup_le : supportFunEReal C vbar ≤ (⟪vbar, zhat⟫_ℝ : EReal) :=
+    supportFunEReal_le fun y hy ↦ by
+      rw [EReal.coe_le_coe_iff]
+      have h1 : ⟪vbar, y - zhat⟫_ℝ ≤ 0 := by
+        rw [real_inner_smul_left]
+        exact mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.2 hpos.le) (hzhat_proj y hy)
+      rw [inner_sub_right] at h1
+      linarith
+  have htop : supportFunEReal C vbar ≠ ⊤ := ne_top_of_le_ne_top (EReal.coe_ne_top _) hsup_le
+  have hbot : supportFunEReal C vbar ≠ ⊥ :=
+    ne_bot_of_gt (lt_of_lt_of_le (EReal.bot_lt_coe _) (le_supportFunEReal hzhatC))
+  have hsup_eq : (supportFunEReal C vbar).toReal = ⟪vbar, zhat⟫_ℝ := le_antisymm
+    (EReal.coe_le_coe_iff.1 (by rwa [EReal.coe_toReal htop hbot]))
+    (EReal.coe_le_coe_iff.1 (by rw [EReal.coe_toReal htop hbot]; exact le_supportFunEReal hzhatC))
+  have hval : ⟪vbar, zbar⟫_ℝ - (supportFunEReal C vbar).toReal = Metric.infDist zbar C := by
+    rw [hsup_eq, hdist_eq, ← inner_sub_right, real_inner_smul_left, real_inner_self_eq_norm_sq]
+    field_simp [hpos.ne']
+  refine ⟨zhat, ⟨hzhatC, hzhat_proj, hvbar_n, htop, hval, fun v hv hvtop hveq ↦ ?_⟩,
+    fun z' ⟨hz'C, hproj', _⟩ ↦ huniq_proj z' hz'C hproj'⟩
+  rw [Metric.mem_closedBall, dist_zero_right] at hv
+  have hvbot : supportFunEReal C v ≠ ⊥ :=
+    ne_bot_of_gt (lt_of_lt_of_le (EReal.bot_lt_coe _) (le_supportFunEReal hzhatC))
+  have hv_le : ⟪v, zhat⟫_ℝ ≤ (supportFunEReal C v).toReal :=
+    EReal.coe_le_coe_iff.1 (by rw [EReal.coe_toReal hvtop hvbot]; exact le_supportFunEReal hzhatC)
+  have hinner_ge : ‖zbar - zhat‖ ≤ ⟪v, zbar - zhat⟫_ℝ := by
+    rw [inner_sub_right]; linarith [hdist_eq]
+  have hdiff_sq : ‖v - vbar‖ ^ 2 ≤ 0 := by
+    rw [norm_sub_sq_real, hvbar_n, real_inner_smul_right]
+    have hcs := real_inner_le_norm v (zbar - zhat)
+    have hv_norm1 : 1 ≤ ‖v‖ := by nlinarith
+    have hvv : ‖v‖ ^ 2 ≤ 1 := by nlinarith
+    have hmul : 2 * (‖zbar - zhat‖⁻¹ * ⟪v, zbar - zhat⟫_ℝ) ≥ 2 := by
+      have : 1 ≤ ‖zbar - zhat‖⁻¹ * ⟪v, zbar - zhat⟫_ℝ := by
+        rw [← inv_mul_cancel₀ hpos.ne']
+        exact mul_le_mul_of_nonneg_left hinner_ge (inv_nonneg.2 hpos.le)
+      linarith
+    linarith
+  exact sub_eq_zero.1 (norm_eq_zero.1
+    (le_antisymm (by nlinarith [norm_nonneg (v - vbar)]) (norm_nonneg _)))
+
 /-- **Steepest Descent Duality** (`cor:sd dual` [Burke83, Theorem 2.8]): if `f : H → EReal` is
 locally lsc and finite at `x` in finite dimension and `∂ f(x) ≠ ∅`, then
 `⨅ d ∈ Metric.closedBall (0 : H) 1, d̂ f(x)(d) = -Metric.infDist 0 (∂̄ f(x))`. -/
@@ -1195,6 +1285,79 @@ theorem iInf_regularSubderiv_unitBall_eq_neg_infDist [FiniteDimensional ℝ H]
   exact iInf_supportFun_unitBall_eq_neg_infDist hneC
     (VariationalAnalysis.isClosed_innerErealClarkeSubdiff f x)
     (VariationalAnalysis.convex_innerErealClarkeSubdiff f x)
+
+/-- **Steepest Descent Direction Formula** (`cor:sd dual` [Burke83, Theorem 2.8]): under the
+hypotheses of `iInf_regularSubderiv_unitBall_eq_neg_infDist`, there is a unique projection
+`p = proj_{∂̄ f(x)}(0)` and `d̄_x := -‖p‖⁻¹ • p` attains the minimum in
+`⨅ d ∈ Metric.closedBall 0 1, d̂ f(x)(d)` (and is the unique minimizer when `0 ∉ ∂̄ f(x)`). -/
+theorem steepestDescent_minimizer_eq_neg_unit_proj [FiniteDimensional ℝ H]
+    {f : H → EReal} {x : H} (hf : VariationalAnalysis.IsLocallyLowerSemicontinuousAt f x)
+    (hne : (VariationalAnalysis.innerLimitingSubdiff f x).Nonempty) :
+    ∃! p : H, p ∈ VariationalAnalysis.innerErealClarkeSubdiff f x ∧
+      (∀ y ∈ VariationalAnalysis.innerErealClarkeSubdiff f x, ⟪-p, y - p⟫_ℝ ≤ 0) ∧
+      (-‖p‖⁻¹ • p) ∈ Metric.closedBall (0 : H) 1 ∧
+      regularSubderiv f x (-‖p‖⁻¹ • p) =
+        ((-Metric.infDist 0 (VariationalAnalysis.innerErealClarkeSubdiff f x) : ℝ) : EReal) ∧
+      ((0 : H) ∉ VariationalAnalysis.innerErealClarkeSubdiff f x →
+        ‖-‖p‖⁻¹ • p‖ = 1 ∧
+        ∀ d ∈ Metric.closedBall (0 : H) 1,
+          regularSubderiv f x d =
+            ((-Metric.infDist 0 (VariationalAnalysis.innerErealClarkeSubdiff f x) : ℝ) : EReal) →
+          d = -‖p‖⁻¹ • p) := by
+  let C := VariationalAnalysis.innerErealClarkeSubdiff f x
+  have hneC : C.Nonempty :=
+    (nonempty_innerErealClarkeSubdiff_iff_nonempty_innerLimitingSubdiff hf).2 hne
+  have hclC : IsClosed C := VariationalAnalysis.isClosed_innerErealClarkeSubdiff f x
+  have hconvC : Convex ℝ C := VariationalAnalysis.convex_innerErealClarkeSubdiff f x
+  have hreg : regularSubderiv f x = supportFunEReal C := regularSubderiv_eq_supportFunEReal hf hneC
+  by_cases h0C : (0 : H) ∈ C
+  · refine ⟨0, ⟨h0C, fun y _ ↦ by simp, by simp, ?_, fun hnot ↦ (hnot h0C).elim⟩,
+        fun p ⟨hpC, hproj, _⟩ ↦ ?_⟩
+    · rw [Metric.infDist_zero_of_mem h0C, neg_zero, EReal.coe_zero, hreg]
+      simp only [norm_zero, inv_zero, neg_zero, zero_smul]
+      exact le_antisymm (supportFunEReal_le fun y _ ↦ by simp)
+        (by simpa using le_supportFunEReal (v := 0) h0C)
+    · have hp0 := hproj 0 h0C
+      simp only [zero_sub, inner_neg_left, inner_neg_right, neg_neg,
+        real_inner_self_eq_norm_sq] at hp0
+      exact norm_eq_zero.1 (le_antisymm (by nlinarith [norm_nonneg p]) (norm_nonneg p))
+  · obtain ⟨p, ⟨hpC, hproj, hvn, htop, hval, huniq_v⟩, _⟩ :=
+      infDist_sub_supportFun_attained_unique hneC hclC hconvC h0C
+    have hdbar_eq : -‖p‖⁻¹ • p = ‖(0 : H) - p‖⁻¹ • ((0 : H) - p) := by
+      simp [norm_neg, smul_neg, neg_smul]
+    have hbot : supportFunEReal C (-‖p‖⁻¹ • p) ≠ ⊥ :=
+      ne_bot_of_gt (lt_of_lt_of_le (EReal.bot_lt_coe _) (le_supportFunEReal hpC))
+    have htop' : supportFunEReal C (-‖p‖⁻¹ • p) ≠ ⊤ := by rwa [hdbar_eq]
+    have hproj_neg : ∀ y ∈ C, ⟪-p, y - p⟫_ℝ ≤ 0 := fun y hy ↦ by
+      simpa only [zero_sub] using hproj y hy
+    refine ⟨p, ⟨hpC, hproj_neg, ?_, ?_, fun _ ↦ ⟨?_, fun d hd hdeq ↦ ?_⟩⟩,
+        fun p' ⟨hp'C, hproj', _⟩ ↦ ?_⟩
+    · rw [Metric.mem_closedBall, dist_zero_right, hdbar_eq, hvn]
+    · rw [hreg, ← EReal.coe_toReal htop' hbot, hdbar_eq]
+      congr 1
+      have h0 : -(supportFunEReal C (‖(0 : H) - p‖⁻¹ • ((0 : H) - p))).toReal =
+          Metric.infDist 0 C := by
+        simpa only [inner_zero_right, zero_sub] using hval
+      change (supportFunEReal C (‖(0 : H) - p‖⁻¹ • ((0 : H) - p))).toReal =
+        -Metric.infDist 0 C
+      linarith
+    · rw [hdbar_eq, hvn]
+    · rw [hreg] at hdeq
+      have hdv : supportFunEReal C d ≠ ⊤ := by rw [hdeq]; exact EReal.coe_ne_top _
+      have hdeq' : ⟪d, (0 : H)⟫_ℝ - (supportFunEReal C d).toReal = Metric.infDist 0 C := by
+        change supportFunEReal C d = ((-Metric.infDist 0 C : ℝ) : EReal) at hdeq
+        simp only [inner_zero_right, zero_sub, hdeq, EReal.toReal_coe, neg_neg]
+      simpa [hdbar_eq] using huniq_v d hd hdv hdeq'
+    · have h1 := hproj_neg p' hp'C
+      have h2 := hproj' p hpC
+      have hsq : ‖p' - p‖ ^ 2 ≤ 0 := by
+        have hdiff : p - p' = -(p' - p) := (neg_sub p' p).symm
+        rw [hdiff, inner_neg_right, inner_neg_left, neg_neg] at h2
+        rw [inner_neg_left] at h1
+        rw [← real_inner_self_eq_norm_sq, inner_sub_left]
+        linarith
+      exact sub_eq_zero.1 (norm_eq_zero.1
+        (le_antisymm (by nlinarith [norm_nonneg (p' - p)]) (norm_nonneg _)))
 
 /-- **Interior Domain Equivalence for Regular Subderivative** (`lem:interior equiv`): if
 `f : H → EReal` is locally lsc and finite at `x` in finite dimension and `∂ f(x) ≠ ∅`, then

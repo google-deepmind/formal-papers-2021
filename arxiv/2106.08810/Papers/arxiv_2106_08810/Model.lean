@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: S. M. S. Shahriyer, A. S. M. Badrudduza, S.
    Shabab, M. K. Kundu, H. Yu, "Opportunistic Relay in Multicast Channels with Generalized
-   Shadowed Fading Effects: A Physical Layer Security Perspective", arXiv:2106.08810 (v1),
+   Shadowed Fading Effects: A Physical Layer Security Perspective", arXiv:2106.08810 (v2),
    https://arxiv.org/abs/2106.08810. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -45,7 +45,7 @@ eavesdroppers ($G_W$ antennas each).
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2106.08810v1`, Section II and Section III):
+* `main.tex` (`arXiv:2106.08810v2`, Section II and Section III):
   - Eqs. (1)–(3) and Section II-A: baseband signal model and link SNRs.
   - Table 1 and Eqs. (4)–(7): single-hop PDFs.
   - Eqs. (8)–(18): dual-hop SNR CDFs and PDFs.
@@ -55,7 +55,7 @@ eavesdroppers ($G_W$ antennas each).
 
 ## Formalization notes
 
-* In `main.tex` (`arXiv:2106.08810v1`), Eq. (31)
+* In `main.tex` (`arXiv:2106.08810v2`), Eq. (31)
   (line 397) writes $\Gamma(e_5 + \mu_a)$ instead of $\Gamma(s_3 + \mu_a)$ in $\lambda_{e_{11}}$;
   Eq. (44) (line 588) writes a minus sign instead of a plus sign before the second
   inner series ($\mathcal{J}_2 / \omega_6$ branch) inside $1 - [\cdots]$; and Eq. (48)

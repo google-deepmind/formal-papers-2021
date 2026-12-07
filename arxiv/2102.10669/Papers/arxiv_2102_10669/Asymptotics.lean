@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Colin Gallagher, Rebecca Killick, Robert
    Lund, Xueheng Shi, "Autocovariance Estimation in the Presence of Changepoints",
-   arXiv:2102.10669v1, https://arxiv.org/abs/2102.10669. Original paper copyright (c) 2021 the
+   arXiv:2102.10669v2, https://arxiv.org/abs/2102.10669. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,7 +23,7 @@ import TauCeti.Probability.Moments.Variance
 # Repaired Asymptotic Normality for First-Differenced Sample Autocorrelations (Theorem 1)
 
 This module proves the repaired version of Theorem 1 (``) from Section 4 of
-Gallagher–Killick–Lund–Shi (`arXiv:2102.10669v1`), establishing multivariate asymptotic normality
+Gallagher–Killick–Lund–Shi (`arXiv:2102.10669v2`), establishing multivariate asymptotic normality
 $$\sqrt{N}\bigl(\hat{\rho}_d(1) - \rho_d(1), \dots, \hat{\rho}_d(k) - \rho_d(k)\bigr)^\top
 \xrightarrow{d} \mathcal{N}_k(\mathbf{0}, \mathbf{J}\mathbf{W}_{k+1}\mathbf{J}^\top)$$
 under Assumption A.1 ($|\mu_{k+1} - \mu_k| \le B$) and the repaired changepoint-rate assumption
@@ -46,7 +46,7 @@ hold under standard Lean axioms.
 
 ## Source correspondence
 
-Corresponds to `arxiv_temp.tex` (`arXiv:2102.10669v1`, Section 4):
+Corresponds to `arxiv_temp.tex` (`arXiv:2102.10669v2`, Section 4):
 - Lines 268–323 (`` and proof, including the $\mathrm{ARMA}(p,q)$ remark on
   line 272): `repairedTheorem1_causalLinearProcess`, `repairedTheorem1_causalARMA`,
   `repairedTheorem1`.

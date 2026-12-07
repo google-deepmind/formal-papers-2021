@@ -10,21 +10,21 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2106_03057.Defs
 public import Papers.arxiv_2106_03057.Prop4NonPrincDecomp
 
 import PaperLib.Dynamics.NilfactorGowers.SiegelWalfisz
 import PaperLib.NumberTheory.Sieve.TypeIIPerron
 import Mathlib.Analysis.Complex.ExponentialBounds
+import Papers.arxiv_2106_03057.Defs
 import Papers.arxiv_2106_03057.Prop4LogSums
 import Papers.arxiv_2106_03057.Prop4NonPrincVaughan
 
 /-!
 # Analytic Bound for the Non-Principal Character Remainder (`nonPrincipalErr_le`)
 
-This module proves `nonPrincipalErr_le` for Proposition 3.4 (``, `\eqref{ILexp}`)
-from Peng Gao's paper *Sharp lower bounds for moments of $\zeta'(\rho)$* (`arXiv:2106.03057`,
-`BoundsDerZetafcn.tex`, Section 3.2), under standard Lean axioms.
+This module proves `nonPrincipalErr_le` for Proposition 3.4 (Eq. (3.29)) from Peng Gao's paper
+*Sharp lower bounds for moments of $\zeta'(\rho)$* (`arXiv:2106.03057v1`, `BoundsDerZetafcn.tex`,
+Subsection 3.7), under standard Lean axioms.
 -/
 
 public section

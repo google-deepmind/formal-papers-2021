@@ -24,7 +24,7 @@ import Mathlib.Tactic
 This module implements the deterministic priority-queue matching kernel of `ProcessLowerStars` on
 finite lower stars `L(x)` ordered by lexicographically decreasing vertex-value lists `cellSignature`
 from Lenseth and Goldfarb, *"Merging discrete Morse vector fields: a case of stubborn geometric
-parallelization"*, `arXiv:2111.09295v1`, and proves its loop invariants, acyclicity, partition
+parallelization"*, `arXiv:2111.09295v2`, and proves its loop invariants, acyclicity, partition
 properties, and vertex-star locality.
 
 ## Main declarations

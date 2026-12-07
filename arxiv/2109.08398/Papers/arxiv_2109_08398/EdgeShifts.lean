@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Reinhard Diestel, Christian Elbracht, Joshua Erde, and Maximilian Teegen,
-"Duality and tangles of set separations", arXiv:2109.08398 (arXiv:2109.08398v1),
+"Duality and tangles of set separations", arXiv:2109.08398 (arXiv:2109.08398v2),
 https://arxiv.org/abs/2109.08398. Original paper copyright (c) 2021 the author(s),
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -14,12 +14,12 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.Sum
 
 /-!
-# Edge Separations, Incidence Order, and Shifts (`arXiv:2109.08398v1`, Section 4.2)
+# Edge Separations, Incidence Order, and Shifts (`arXiv:2109.08398v2`, Section 4.2)
 
 Formalizes the foundational definitions, submodularity (`lem:edge_submod`), bipartite
 edge-lift/shift identities, and `X ↔ Y` edge-symmetry machinery for Section 4.2
 (`subsec:tangles_edges`) of Diestel, Elbracht, Erde, and Teegen (*Duality and tangles of set
-separations*, `arXiv:2109.08398v1`) under standard Lean axioms.
+separations*, `arXiv:2109.08398v2`) under standard Lean axioms.
 
 ## Main declarations
 
@@ -43,7 +43,7 @@ separations*, `arXiv:2109.08398v1`) under standard Lean axioms.
 
 ## Source correspondence
 
-- `DualityASS.tex` (`arXiv:2109.08398v1`, Section 4.2):
+- `DualityASS.tex` (`arXiv:2109.08398v2`, Section 4.2):
   - Order function `|·|_E` and ``: `edgeOrder`, `edgeOrder_isSubmodular`.
   - Lifts `(·)^E`, shifts `(·)^◀`, `(·)^▶`, pullbacks/pushforwards `τ_E`, `τ_X`, `^X τ`:
     `setToEdgeSep`, `edgeToLeftSep`, `leftTangleEdge`, `edgeTangleLeft`, `leftPullbackEdge`.

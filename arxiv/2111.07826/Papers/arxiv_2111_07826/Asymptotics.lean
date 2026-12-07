@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maria I. Delova, Olga S. Rozanova,
    "The Interplay of Regularizing Factors in the Model of Upper Hybrid Oscillations of Cold
-   Plasma", arXiv:2111.07826 (v1), https://arxiv.org/abs/2111.07826, DOI:
+   Plasma", arXiv:2111.07826 (v3), https://arxiv.org/abs/2111.07826, DOI:
    https://doi.org/10.1016/j.jmaa.2022.126449. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -24,7 +24,7 @@ import Mathlib.Topology.Order.IntermediateValue
 
 Asymptotic expansions of the characteristic roots `λ₂, λ₃, λ₄` of `uhCubicPoly B₀ ν` in the
 high-collision (`ν → +∞`) and low-collision (`ν → 0`) regimes for the collisional upper hybrid
-plasma oscillation model (`arXiv:2111.07826v1`, `Hybrid2.tex`),
+plasma oscillation model (`arXiv:2111.07826v3`, `Hybrid2.tex`),
 formalizing Theorem 4 part 1 (``) and Remark 1 under standard Lean axioms.
 
 1. **High-collision asymptotics (`ν → +∞`, Theorem 4 part 1, ll. 456, 465–466)**:
@@ -57,7 +57,7 @@ formalizing Theorem 4 part 1 (``) and Remark 1 under standard Lean axioms.
 
 ## Source correspondence
 
-* `Hybrid2.tex` (`arXiv:2111.07826v1`):
+* `Hybrid2.tex` (`arXiv:2111.07826v3`):
   * Theorem 4 part 1 (``, ll. 456, 465–466): `isBigO_uhRealRoot_atTop`,
     `isBigO_uhOscBranch_atTop`, `isBigO_uhComplexPlus_atTop`, `isBigO_uhComplexMinus_atTop`,
     `tendsto_im_uhOscBranch_atTop`, `tendsto_im_uhComplexPlus_atTop`.

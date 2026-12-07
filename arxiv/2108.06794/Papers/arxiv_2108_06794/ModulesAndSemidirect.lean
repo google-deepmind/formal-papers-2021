@@ -17,9 +17,9 @@ public import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.LinearAlgebra.Basis.Basic
 
 /-!
-# Leibniz Algebras and Modules over Associative Rings (Section 2)
+# Leibniz Algebras and Modules over Associative Rings (Section 3)
 
-This module formalizes Section 2 of Kurdachenko, Pypka, and Subbotin (`arXiv:2108.06794`),
+This module formalizes Section 3 of Kurdachenko, Pypka, and Subbotin (`arXiv:2108.06794`),
 developing the two-way relationship between left Leibniz algebras and modules over associative
 algebras:
 1. Given a left Leibniz `R`-algebra `L` and an abelian two-sided ideal `A`, the left
@@ -56,14 +56,14 @@ algebras:
 
 ## Source correspondence
 
-- `main.tex`, Section 2 (lines 461–473):
+- `main.tex`, Section 3 (lines 461–473):
   `IsAbelianIdeal`, `abelianIdealLeftMul`, `abelianIdealLeftMulHom`,
   `abelianIdealLeftMulLieRange`, `abelianIdealAssocEnv`.
-- `main.tex`, Section 2 (lines 474–491):
+- `main.tex`, Section 3 (lines 474–491):
   `derivedIdeal_isAbelianIdeal`, `typeIIElement`, `typeIIElement_lie_self`,
   `rightCenter_eq_span_typeIIElement`, `isCompl_derivedIdeal_typeIIElement`,
   `typeIILeftMulEquiv`.
-- `main.tex`, Section 2 (lines 493–533):
+- `main.tex`, Section 3 (lines 493–533):
   `SemidirectLeibniz`, `SemidirectLeibniz.fst_mem_leftCenter`,
   `SemidirectLeibniz.snd_mem_rightCenter_of_abelian`.
 
@@ -72,7 +72,7 @@ algebras:
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2108_06794
 
@@ -93,7 +93,7 @@ section AbelianIdealModule
 variable {R : Type u} {L : Type v} [CommRing R] [LeftLeibnizRing L] [LeftLeibnizAlgebra R L]
 
 /-- Left multiplication operator `l_u : A →ₗ[R] A` (`x ↦ ⁅u, x⁆`) on a two-sided ideal `A`. -/
-def abelianIdealLeftMul (A : LeftLeibnizIdeal R L) (u : L) : Module.End R A where
+@[expose] def abelianIdealLeftMul (A : LeftLeibnizIdeal R L) (u : L) : Module.End R A where
   toFun x := ⟨⁅u, x.1⁆, A.lie_mem_right x.2⟩
   map_add' x y := Subtype.ext (LeftLeibnizRing.lie_add u x.1 y.1)
   map_smul' r x := Subtype.ext (LeftLeibnizAlgebra.lie_smul r u x.1)
@@ -364,7 +364,7 @@ theorem existsUnique_derivedIdeal_add_smul_typeIIElement
   rfl
 
 /-- Left multiplication `l_c : [L, L] →ₗ[F] [L, L]` by `c` is an `F`-linear automorphism of
-`[L, L]` for a cyclic Leibniz algebra of type (II) (Section 2, lines 480–491). -/
+`[L, L]` for a cyclic Leibniz algebra of type (II) (Section 3, lines 480–491). -/
 noncomputable def typeIILeftMulEquiv (h : IsCyclicLeibnizBasis b α) (hII : IsTypeII h) :
     derivedIdeal F L ≃ₗ[F] derivedIdeal F L :=
   LinearEquiv.ofBijective (abelianIdealLeftMul (derivedIdeal F L) (typeIIElement h hII))
@@ -473,7 +473,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativ
 
 /-- External semidirect sum `A × S` of an `R`-module `A` and a Lie subalgebra
 `S ≤ Module.End R A`, equipped with the left Leibniz bracket `⁅(a, f), (b, g)⁆ = (f b, ⁅f, g⁆)`
-(Section 2, lines 493–533). -/
+(Section 3, lines 493–533). -/
 abbrev SemidirectLeibniz (R : Type u) (A : Type v) [CommRing R] [AddCommGroup A] [Module R A]
     (S : LieSubalgebra R (Module.End R A)) : Type _ :=
   A × S
@@ -484,7 +484,7 @@ variable {R : Type u} {A : Type v} [CommRing R] [AddCommGroup A] [Module R A]
 variable {S : LieSubalgebra R (Module.End R A)}
 
 /-- Bracket `⁅(a, f), (b, g)⁆ = ((f : A →ₗ[R] A) b, ⁅f, g⁆)` on `SemidirectLeibniz R A S`. -/
-instance instBracket : Bracket (SemidirectLeibniz R A S) (SemidirectLeibniz R A S) where
+scoped instance instBracket : Bracket (SemidirectLeibniz R A S) (SemidirectLeibniz R A S) where
   bracket x y := ((x.2 : A →ₗ[R] A) y.1, ⁅x.2, y.2⁆)
 
 @[simp] theorem bracket_fst (x y : SemidirectLeibniz R A S) :
@@ -493,8 +493,8 @@ instance instBracket : Bracket (SemidirectLeibniz R A S) (SemidirectLeibniz R A 
 @[simp] theorem bracket_snd (x y : SemidirectLeibniz R A S) :
     (⁅x, y⁆ : SemidirectLeibniz R A S).2 = ⁅x.2, y.2⁆ := rfl
 
-/-- `SemidirectLeibniz R A S` is a left Leibniz ring (Section 2, lines 505–528). -/
-instance instLeftLeibnizRing : LeftLeibnizRing (SemidirectLeibniz R A S) where
+/-- `SemidirectLeibniz R A S` is a left Leibniz ring (Section 3, lines 505–528). -/
+scoped instance instLeftLeibnizRing : LeftLeibnizRing (SemidirectLeibniz R A S) where
   add_lie x y z := Prod.ext (by simp) (add_lie x.2 y.2 z.2)
   lie_add x y z := Prod.ext (map_add (x.2 : A →ₗ[R] A) y.1 z.1) (lie_add x.2 y.2 z.2)
   leibniz_lie x y z := Prod.ext
@@ -508,11 +508,11 @@ instance instLeftLeibnizRing : LeftLeibnizRing (SemidirectLeibniz R A S) where
     (leibniz_lie x.2 y.2 z.2)
 
 /-- `SemidirectLeibniz R A S` is a left Leibniz `R`-algebra. -/
-instance instLeftLeibnizAlgebra : LeftLeibnizAlgebra R (SemidirectLeibniz R A S) where
+scoped instance instLeftLeibnizAlgebra : LeftLeibnizAlgebra R (SemidirectLeibniz R A S) where
   smul_lie r x y := Prod.ext (by simp) (smul_lie r x.2 y.2)
   lie_smul r x y := Prod.ext (map_smul (x.2 : A →ₗ[R] A) r y.1) (lie_smul r x.2 y.2)
 
-/-- Every element `(a, 0)` belongs to the left center `ζˡ(A × S)` (Section 2, line 505). -/
+/-- Every element `(a, 0)` belongs to the left center `ζˡ(A × S)` (Section 3, line 505). -/
 theorem fst_mem_leftCenter (a : A) :
     ((a, (0 : S)) : SemidirectLeibniz R A S) ∈ leftCenter R (SemidirectLeibniz R A S) := by
   rw [mem_leftCenter_iff]
@@ -520,7 +520,7 @@ theorem fst_mem_leftCenter (a : A) :
   exact Prod.ext rfl (zero_lie y.2)
 
 /-- When `S` is abelian (e.g. generated by a single automorphism `c`), every `(0, f)` belongs to
-the right center `ζʳ(A × S)` (Section 2, lines 529–533). -/
+the right center `ζʳ(A × S)` (Section 3, lines 529–533). -/
 theorem snd_mem_rightCenter_of_abelian [IsLieAbelian S] (f : S) :
     (((0 : A), f) : SemidirectLeibniz R A S) ∈ rightCenter R (SemidirectLeibniz R A S) := by
   rw [mem_rightCenter_iff]

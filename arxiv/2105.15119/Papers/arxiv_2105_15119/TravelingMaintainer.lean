@@ -20,7 +20,7 @@ public import Papers.arxiv_2105_15119.Trajectory
 Formalization of the schedule-optimality analysis, statement-discrepancy counterexamples, full
 permutation route optimization, longest-duration uniform random tie-breaking, and $\mathbf{L}_2$
 history-policy lift of the Traveling Maintainer Heuristic (TMH) from Section 5.2 and Appendix B of
-da Costa et al. (`arXiv:2105.15119v1`), proved under standard Lean axioms.
+da Costa et al. (`arXiv:2105.15119v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -43,7 +43,7 @@ da Costa et al. (`arXiv:2105.15119v1`), proved under standard Lean axioms.
 
 ## Source correspondence
 
-In `solutions.tex` and `appendix.tex` (`arXiv:2105.15119v1`):
+In `solutions.tex` and `appendix.tex` (`arXiv:2105.15119v2`):
 
 - Section 5.2 (``, lines 20–48): `LiteralConditionsIThroughIV`,
   `WeightedConditionsIThroughIV`, `exists_weightedConditions_witness`, `card_perm_gt_two_pow`,
@@ -58,7 +58,7 @@ In `solutions.tex` and `appendix.tex` (`arXiv:2105.15119v1`):
 
 ## Formalization Notes
 
-In `solutions.tex` and `appendix.tex` (`arXiv:2105.15119v1`, dated
+In `solutions.tex` and `appendix.tex` (`arXiv:2105.15119v2`, dated
 2021-05-31):
 
 1. Section 5.2 (line 41): conditions `(i)–(iv)` omit the discount factor $\gamma^{d_m - 1}$ (or

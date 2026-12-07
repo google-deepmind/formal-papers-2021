@@ -1,5 +1,7 @@
 # Formalization of *How Many Structure Constants Do Exist in Riemannian Geometry* (`arXiv:2105.15126v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Sections 1–3 of J. -F. Pommaret, *How Many Structure Constants Do Exist in Riemannian Geometry* (`arXiv:2105.15126v1`, 2021-05-24). Section 4 consists of historical remarks and the bibliography lists references.
 
 All mathematical results across Sections 1–3 are proved **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero extra axioms and zero `sorry`s. Three minor statement discrepancies in the source preprint (in the prolonged Medolaghi operator $\Omega^4$, the $6 \times 6$ prolongation determinant, and the Christoffel trace formula) are refuted by explicit counterexamples and proved in repaired form as documented in [Formalization Notes](#formalization-notes).

@@ -20,7 +20,7 @@ import TauCeti.Combinatorics.Graph.Delete
 /-!
 # Branched Caterpillar-Bond Graphs, Radial Graphs, and Crystal Examples
 
-Formalization of the main Section 4 results of Komatsu (`arXiv:2105.08277v1`) under standard Lean
+Formalization of the main Section 4 results of Komatsu (`arXiv:2105.08277v2`) under standard Lean
 axioms: combined branched caterpillar-bond multigraphs (``) together with
 genuine-carrier counterexamples to naive scalar rational substitution and fraction reduction, the
 ice-crystal `m`-fold radial family, general `m`-fold radial multigraphs via multidimensional

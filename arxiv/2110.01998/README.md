@@ -1,5 +1,7 @@
 # Superlacunar Trigonometric Series and Gaussian Stationary Random Processes (`arXiv:2110.01998`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of M. R. Formica, E. Ostrovsky, and L. Sirota, *Modulus of continuity for
 superlacunar trigonometric series and continuity of Gaussian stationary random processes*, verified
 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
@@ -138,7 +140,7 @@ unboundedness ($1/2 < \Delta \le 1$), and arbitrarily rough covariance construct
 - **Title**: *Modulus of continuity for superlacunar trigonometric series and continuity of Gaussian stationary random processes*
 - **Author(s)**: M. R. Formica, E. Ostrovsky, L. Sirota
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2110.01998 (`arXiv:2110.01998`); arXiv math.PR (2021)
+- **Source**: https://arxiv.org/abs/2110.01998 (`arXiv:2110.01998v1`); arXiv math.PR (2021)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

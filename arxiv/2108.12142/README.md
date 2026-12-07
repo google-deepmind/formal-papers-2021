@@ -1,5 +1,7 @@
 # Efficient algorithm for approximating Nash equilibrium of distributed aggregative games
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Gehui Xu, Guanpu Chen, Hongsheng Qi, and Yiguang Hong, *Efficient algorithm for approximating Nash equilibrium of distributed aggregative games* (`arXiv:2108.12142v1`, `arXiv math.OC (2021)`, `eps_NE.tex`), inside `namespace Papers.arxiv_2108_12142` and exported via [`Papers/arxiv_2108_12142.lean`](Papers/arxiv_2108_12142/).
 
 ## Source & Attribution

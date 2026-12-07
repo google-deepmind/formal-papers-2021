@@ -60,7 +60,7 @@ oscillators* (`arXiv:2108.07423`), strictly under standard Lean axioms (`propext
   attracting everywhere and drives `ω(t) → 0` exponentially along the critical slow flow.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2108_07423
 
@@ -124,7 +124,7 @@ private lemma period_affine_fixed_iff {lam T S : ℝ} (h : lam * T ≠ 0) (ω : 
 
 /-- Discrete slow-then-fast update map for a cosine input of frequency `ωF` and decay rate
 `lam`: `ω ↦ ω * exp (-(lam * π / ωF)) + π`. -/
-def cosineMapPlus (lam ωF ω : ℝ) : ℝ :=
+@[expose] def cosineMapPlus (lam ωF ω : ℝ) : ℝ :=
   ω * Real.exp (-(lam * Real.pi / ωF)) + Real.pi
 
 /-- Definitional equation for `cosineMapPlus`. -/
@@ -138,7 +138,7 @@ theorem cosineMapPlus_apply (lam ωF ω : ℝ) :
 
 /-- Discrete fast-then-slow update map for a cosine input of frequency `ωF` and decay rate
 `lam`: `ω ↦ (π + ω) * exp (-(lam * π / ωF))`. -/
-def cosineMapMinus (lam ωF ω : ℝ) : ℝ :=
+@[expose] def cosineMapMinus (lam ωF ω : ℝ) : ℝ :=
   (Real.pi + ω) * Real.exp (-(lam * Real.pi / ωF))
 
 /-- Definitional equation for `cosineMapMinus`. -/
@@ -151,7 +151,7 @@ theorem cosineMapMinus_apply (lam ωF ω : ℝ) :
     cosineMapMinus lam ωF ω = (Real.pi + ω) * Real.exp (-(lam * Real.pi / ωF)) := rfl
 
 /-- Fixed point of `cosineMapPlus lam ωF`. -/
-def cosineFixedPlus (lam ωF : ℝ) : ℝ :=
+@[expose] def cosineFixedPlus (lam ωF : ℝ) : ℝ :=
   Real.pi / (1 - Real.exp (-(lam * Real.pi / ωF)))
 
 /-- Definitional equation for `cosineFixedPlus`. -/
@@ -164,7 +164,7 @@ theorem cosineFixedPlus_apply (lam ωF : ℝ) :
     cosineFixedPlus lam ωF = Real.pi / (1 - Real.exp (-(lam * Real.pi / ωF))) := rfl
 
 /-- Fixed point of `cosineMapMinus lam ωF`. -/
-def cosineFixedMinus (lam ωF : ℝ) : ℝ :=
+@[expose] def cosineFixedMinus (lam ωF : ℝ) : ℝ :=
   Real.pi / (Real.exp (lam * Real.pi / ωF) - 1)
 
 /-- Definitional equation for `cosineFixedMinus`. -/
@@ -177,7 +177,7 @@ theorem cosineFixedMinus_apply (lam ωF : ℝ) :
     cosineFixedMinus lam ωF = Real.pi / (Real.exp (lam * Real.pi / ωF) - 1) := rfl
 
 /-- Arithmetic average of the two cosine discrete-map fixed points. -/
-def cosineFixedAvg (lam ωF : ℝ) : ℝ :=
+@[expose] def cosineFixedAvg (lam ωF : ℝ) : ℝ :=
   (cosineFixedPlus lam ωF + cosineFixedMinus lam ωF) / 2
 
 /-- Definitional equation for `cosineFixedAvg`. -/
@@ -510,7 +510,7 @@ theorem lemma_cosine_fixedPoints {lam ωF : ℝ} (hlam : 0 < lam) (hωF : 0 < ω
 /-! ### General periodic step maps and period-return maps -/
 
 /-- Single slow-then-fast event map over duration `Δt` with decay rate `lam`. -/
-def stepMapPlus (lam Δt ω : ℝ) : ℝ :=
+@[expose] def stepMapPlus (lam Δt ω : ℝ) : ℝ :=
   ω * Real.exp (-lam * Δt) + Real.pi
 
 /-- Definitional equation for `stepMapPlus`. -/
@@ -523,7 +523,7 @@ theorem stepMapPlus_apply (lam Δt ω : ℝ) :
     stepMapPlus lam Δt ω = ω * Real.exp (-lam * Δt) + Real.pi := rfl
 
 /-- Single fast-then-slow event map over duration `Δt` with decay rate `lam`. -/
-def stepMapMinus (lam Δt ω : ℝ) : ℝ :=
+@[expose] def stepMapMinus (lam Δt ω : ℝ) : ℝ :=
   (Real.pi + ω) * Real.exp (-lam * Δt)
 
 /-- Definitional equation for `stepMapMinus`. -/
@@ -536,7 +536,7 @@ theorem stepMapMinus_apply (lam Δt ω : ℝ) :
     stepMapMinus lam Δt ω = (Real.pi + ω) * Real.exp (-lam * Δt) := rfl
 
 /-- Elapsed duration between consecutive zero-crossing instants `0, t 0, t 1, ..., t (N - 1)`. -/
-def crossingDuration {N : ℕ} (t : Fin N → ℝ) (i : Fin N) : ℝ :=
+@[expose] def crossingDuration {N : ℕ} (t : Fin N → ℝ) (i : Fin N) : ℝ :=
   match i with
   | ⟨0, _⟩ => t i
   | ⟨k + 1, hk⟩ => t ⟨k + 1, hk⟩ - t ⟨k, Nat.lt_of_succ_lt hk⟩
@@ -552,21 +552,21 @@ theorem crossingDuration_succ {N : ℕ} (t : Fin (N + 1) → ℝ) (k : Fin N) :
     crossingDuration t k.succ = t k.succ - t k.castSucc := rfl
 
 /-- Composition of `N` single-event `stepMapPlus` updates over crossing instants `t`. -/
-def composeStepMapPlus (lam : ℝ) : {N : ℕ} → (Fin N → ℝ) → ℝ → ℝ
+@[expose] def composeStepMapPlus (lam : ℝ) : {N : ℕ} → (Fin N → ℝ) → ℝ → ℝ
   | 0, _, ω => ω
   | _ + 1, t, ω =>
       stepMapPlus lam (crossingDuration t (Fin.last _))
         (composeStepMapPlus lam (fun i ↦ t i.castSucc) ω)
 
 /-- Composition of `N` single-event `stepMapMinus` updates over crossing instants `t`. -/
-def composeStepMapMinus (lam : ℝ) : {N : ℕ} → (Fin N → ℝ) → ℝ → ℝ
+@[expose] def composeStepMapMinus (lam : ℝ) : {N : ℕ} → (Fin N → ℝ) → ℝ → ℝ
   | 0, _, ω => ω
   | _ + 1, t, ω =>
       stepMapMinus lam (crossingDuration t (Fin.last _))
         (composeStepMapMinus lam (fun i ↦ t i.castSucc) ω)
 
 /-- Period-return upper discrete map over one period `2π / ωF` with `N` zero crossings `t`. -/
-def periodMapPlus {N : ℕ} (lam ωF : ℝ) (t : Fin N → ℝ) (ω : ℝ) : ℝ :=
+@[expose] def periodMapPlus {N : ℕ} (lam ωF : ℝ) (t : Fin N → ℝ) (ω : ℝ) : ℝ :=
   ω * Real.exp (-lam * (2 * Real.pi / ωF)) +
     Real.pi * Real.exp (-lam * (2 * Real.pi / ωF)) * ∑ i : Fin N, Real.exp (lam * t i)
 
@@ -584,7 +584,7 @@ theorem periodMapPlus_apply {N : ℕ} (lam ωF : ℝ) (t : Fin N → ℝ) (ω : 
         Real.pi * Real.exp (-lam * (2 * Real.pi / ωF)) * ∑ i : Fin N, Real.exp (lam * t i) := rfl
 
 /-- Period-return lower discrete map over one period `2π / ωF` with `N` zero crossings `t`. -/
-def periodMapMinus {N : ℕ} (lam ωF : ℝ) (t : Fin N → ℝ) (ω : ℝ) : ℝ :=
+@[expose] def periodMapMinus {N : ℕ} (lam ωF : ℝ) (t : Fin N → ℝ) (ω : ℝ) : ℝ :=
   ω * Real.exp (-lam * (2 * Real.pi / ωF)) +
     Real.pi * Real.exp (-lam * (2 * Real.pi / ωF)) *
       (1 + ∑ i : Fin (N - 1), Real.exp (lam * t (Fin.castLE (Nat.sub_le N 1) i)))
@@ -605,7 +605,7 @@ theorem periodMapMinus_apply {N : ℕ} (lam ωF : ℝ) (t : Fin N → ℝ) (ω :
           (1 + ∑ i : Fin (N - 1), Real.exp (lam * t (Fin.castLE (Nat.sub_le N 1) i))) := rfl
 
 /-- Fixed point of `periodMapPlus lam ωF t`. -/
-def periodFixedPlus {N : ℕ} (lam ωF : ℝ) (t : Fin N → ℝ) : ℝ :=
+@[expose] def periodFixedPlus {N : ℕ} (lam ωF : ℝ) (t : Fin N → ℝ) : ℝ :=
   (Real.pi / (Real.exp (lam * (2 * Real.pi / ωF)) - 1)) * ∑ i : Fin N, Real.exp (lam * t i)
 
 /-- Definitional equation for `periodFixedPlus`. -/
@@ -622,7 +622,7 @@ theorem periodFixedPlus_apply {N : ℕ} (lam ωF : ℝ) (t : Fin N → ℝ) :
         ∑ i : Fin N, Real.exp (lam * t i) := rfl
 
 /-- Fixed point of `periodMapMinus lam ωF t`. -/
-def periodFixedMinus {N : ℕ} (lam ωF : ℝ) (t : Fin N → ℝ) : ℝ :=
+@[expose] def periodFixedMinus {N : ℕ} (lam ωF : ℝ) (t : Fin N → ℝ) : ℝ :=
   (Real.pi / (Real.exp (lam * (2 * Real.pi / ωF)) - 1)) *
     (1 + ∑ i : Fin (N - 1), Real.exp (lam * t (Fin.castLE (Nat.sub_le N 1) i)))
 
@@ -640,7 +640,7 @@ theorem periodFixedMinus_apply {N : ℕ} (lam ωF : ℝ) (t : Fin N → ℝ) :
         (1 + ∑ i : Fin (N - 1), Real.exp (lam * t (Fin.castLE (Nat.sub_le N 1) i))) := rfl
 
 /-- Arithmetic average of the two period-return fixed points. -/
-def periodFixedAvg {N : ℕ} (lam ωF : ℝ) (t : Fin N → ℝ) : ℝ :=
+@[expose] def periodFixedAvg {N : ℕ} (lam ωF : ℝ) (t : Fin N → ℝ) : ℝ :=
   (periodFixedPlus lam ωF t + periodFixedMinus lam ωF t) / 2
 
 /-- Definitional equation for `periodFixedAvg`. -/

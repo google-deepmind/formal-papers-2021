@@ -9,7 +9,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dirk Hennig, Nikos I. Karachalios,
    "Dynamics of nonlocal and local discrete Ginzburg-Landau equations: global attractors and
-   their congruence", arXiv:2104.00338v2, https://arxiv.org/abs/2104.00338v2, DOI:
+   their congruence", arXiv:2104.00338v3, https://arxiv.org/abs/2104.00338v3, DOI:
    https://doi.org/10.1016/j.na.2021.112647. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:

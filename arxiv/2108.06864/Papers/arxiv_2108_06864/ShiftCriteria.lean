@@ -42,7 +42,7 @@ greater than an element sequence in the arc space of a determinantal variety:
 ## Source correspondence
 
 - Andrew R. Linshaw and Bailin Song, *Standard monomials and invariant theory for arc spaces I:
-  general linear group*, `arXiv:2108.06864v1` (`main.tex`,
+  general linear group*, `arXiv:2108.06864v4` (`main.tex`,
   Section 5):
   - Subsection 5.1 and Lemma 5.2 (`lemma:replace`): `orderEmbShift`, `leftShift`, `rightShift`,
     `leftShift_le_iff`, `rightShift_le_iff`, `exists_lt_of_pos_leftShift`,
@@ -55,7 +55,7 @@ greater than an element sequence in the arc space of a determinantal variety:
 
 ## Formalization notes
 
-- In `arXiv:2108.06864v1`, Lemma 5.4 (`lemma:critgreat`, `main.tex` line 703; echoed at lines 751
+- In `arXiv:2108.06864v4`, Lemma 5.4 (`lemma:critgreat`, `main.tex` line 703; echoed at lines 751
   and 759) prints the subtraction in transposed order as $\mathrm{wt}(E(h')) - \mathrm{wt}(J') \ge
   L(E, J') + R(E, J')$, whereas its proof (lines 731, 748) and downstream uses (line 805 and
   Section 7 lines 1093, 1148) establish and use $\mathrm{wt}(J') - \mathrm{wt}(E(h')) \ge L(E, J')

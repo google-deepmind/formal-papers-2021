@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Vojtech Dvorak, Ohad Klein, "Probability
-   Mass of Rademacher Sums Beyond One Standard Deviation", arXiv:2104.10005v2,
+   Mass of Rademacher Sums Beyond One Standard Deviation", arXiv:2104.10005v4,
    https://arxiv.org/abs/2104.10005, DOI: https://doi.org/10.1137/21m1428212. Original paper
    copyright (c) 2022 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -17,7 +17,7 @@ import Mathlib.Tactic
 /-!
 # Near-Extremal `7 / 64` Analysis: Appendix B (Family `F₂(10⁻⁹)`)
 
-This module formalizes Appendix B of `arXiv:2104.10005v2` under standard Lean
+This module formalizes Appendix B of `arXiv:2104.10005v4` under standard Lean
 axioms, proving Proposition B.1: every normalized weight vector in
 `F₂(10⁻⁹)` satisfies `Pr[X ≥ 1] ≥ 7 / 64`, modulo the single DP grid-bound hypothesis
 `D(0.51, 1.01) ≥ 1 / 16` (`hD51`):

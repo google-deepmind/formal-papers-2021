@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2111.14635"
     source_category: "arxiv"
     arxiv: "2111.14635"
+    arxiv_version: "v1"
     submitted_date: "2021-11-24"
     venue: "J. Math. Econ. 97 (2021) 102537"
 

@@ -22,7 +22,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Order
 
 Formalization of the corrected power series proof from Section 1 of Yogesh J. Bagul and
 Ramkrishna M. Dhaigude, *Alternative proofs of Shafer's inequality for inverse hyperbolic tangent*,
-`arXiv:2103.14037v1`.
+`arXiv:2103.14037v2`.
 
 ## Main declarations
 
@@ -46,7 +46,7 @@ Ramkrishna M. Dhaigude, *Alternative proofs of Shafer's inequality for inverse h
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2103.14037v1`):
+- `main.tex` (`arXiv:2103.14037v2`):
   - Lemma (``, lines 83–85): monotonicity of $A(x)/B(x)$ on $(0, R)$ from strict
     monotonicity of $\{a_n / b_n\}$.
   - Section 1, Corrected proof of Theorem (``, ``, lines 89–110):

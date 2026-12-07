@@ -19,7 +19,7 @@ import Papers.arxiv_2112_09279.ConjugateLemmas
 /-!
 # Local Linear Exactness, Multi-Layer RUB Empirical Loss, and Certified Classification
 
-Formalizes two bridge results from `arXiv:2112.09279v1` under standard Lean axioms:
+Formalizes two bridge results from `arXiv:2112.09279v2` under standard Lean axioms:
 
 1. **Local exactness of the first-order approximation (`sec:ARUB`, lines 234–237)**:
    Whenever every hidden-layer pre-activation of an `(L + 1)`-layer ReLU network `reluMLPSpec r`
@@ -44,7 +44,7 @@ Formalizes two bridge results from `arXiv:2112.09279v1` under standard Lean axio
 
 ## Source correspondence
 
-Corresponds to `robustness.tex` (`arXiv:2112.09279v1`), Section 4
+Corresponds to `robustness.tex` (`arXiv:2112.09279v2`), Section 4
 (`sec:ARUB`, lines 234–237) and Section 5 / Appendix B (`eq:upper-bound`, lines 487–490;
 Theorem `last_general`, lines 927–940).
 

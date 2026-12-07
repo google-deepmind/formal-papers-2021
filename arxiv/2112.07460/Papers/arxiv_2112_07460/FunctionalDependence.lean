@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ewa M. Bednarczuk, Krzysztof W. Leśniewski,
    Krzysztof E. Rutkowski, "Abadie condition for infinite programming problems under Relaxed
-   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v1,
+   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v5,
    https://arxiv.org/abs/2112.07460. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,11 +24,11 @@ import Mathlib.Analysis.Normed.Operator.Banach
 import TauCeti.Analysis.Calculus.MeanValue
 
 /-!
-# Functional Dependence under `CRC+` and the Abadie Tangent-Cone Theorem (`arXiv:2112.07460v1`)
+# Functional Dependence under `CRC+` and the Abadie Tangent-Cone Theorem (`arXiv:2112.07460v5`)
 
 This module formalizes Section 5 (`\label{section:CRCandfunctional}`) and the main Abadie
 constraint-qualification theorem of Section 7 (`\label{section:main_result}`) of
-Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v1`) under standard Lean axioms:
+Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v5`) under standard Lean axioms:
 
 1. **Banach Rank and Local Representation Exports (§5)**:
    `rank_theorem` (`\label{theorem:rank}`) and `local_representation_theorem`
@@ -60,7 +60,7 @@ Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v1`) under standard Lean 
 
 ## Source correspondence
 
-Anchored to `atricle_arxiv.tex` (`arXiv:2112.07460v1`):
+Anchored to `atricle_arxiv.tex` (`arXiv:2112.07460v5`):
 - `\label{theorem:rank}` (L1792–1806): `rank_theorem`.
 - `\label{theorem:local_representation}` (L1811–1819): `local_representation_theorem`.
 - `\label{proposition:functional_dependence}`, `\label{fun_dep}` (L1825–1921):

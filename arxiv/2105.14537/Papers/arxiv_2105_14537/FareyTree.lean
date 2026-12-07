@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -17,8 +17,8 @@ import Mathlib.Tactic
 /-!
 # The $\mathrm{SL}_2(\mathbb{N})$ Binary Tree and Commuting Involutions
 
-Formalization of Section 3 (``--``) and the involutions of Remark 5.2
-(``) of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v1`).
+Formalization of Section 3 ((3.1)--(3.7)) and the involutions of Remark 5.6
+(Section 5) of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v2`).
 
 ## Main declarations
 
@@ -46,27 +46,27 @@ Formalization of Section 3 (``--``) and the involutions of Remark 5.2
 
 ## Source correspondence
 
-- ``: `Papers.arxiv_2105_14537.SL2NatSubmonoid`, `Papers.arxiv_2105_14537.SL2Nat`,
+- Equation (3.1): `Papers.arxiv_2105_14537.SL2NatSubmonoid`, `Papers.arxiv_2105_14537.SL2Nat`,
   `Papers.arxiv_2105_14537.sl2NatEquivFareyEdge`.
-- ``: `Papers.arxiv_2105_14537.FareyVertex.act`,
+- Equation (3.2): `Papers.arxiv_2105_14537.FareyVertex.act`,
   `Papers.arxiv_2105_14537.PosRatPair.act`, `Papers.arxiv_2105_14537.FareyVertex.zero_act`,
   `Papers.arxiv_2105_14537.FareyVertex.infty_act`.
-- ``: `Papers.arxiv_2105_14537.IsFareyEdge.act`,
+- Equation (3.3): `Papers.arxiv_2105_14537.IsFareyEdge.act`,
   `Papers.arxiv_2105_14537.fareySimpleGraph_adj_act`,
   `Papers.arxiv_2105_14537.SL2Nat.actRealProd`,
   `Papers.arxiv_2105_14537.PosRatPair.image_actRealProd_triangle`.
-- ``: `Papers.arxiv_2105_14537.SL2Nat.eq_mul_gPlus_or_eq_mul_gMinus`,
+- Equation (3.4): `Papers.arxiv_2105_14537.SL2Nat.eq_mul_gPlus_or_eq_mul_gMinus`,
   `Papers.arxiv_2105_14537.SL2Nat.not_eq_mul_gPlus_and_eq_mul_gMinus`,
   `Papers.arxiv_2105_14537.SL2Nat.eq_gPlus_mul_or_eq_gMinus_mul`,
   `Papers.arxiv_2105_14537.SL2Nat.not_eq_gPlus_mul_and_eq_gMinus_mul`.
-- ``: `Papers.arxiv_2105_14537.gPlus`, `Papers.arxiv_2105_14537.gMinus`,
+- Equation (3.5): `Papers.arxiv_2105_14537.gPlus`, `Papers.arxiv_2105_14537.gMinus`,
   `Papers.arxiv_2105_14537.freeMonoidBoolMulEquivSL2Nat`.
-- ``: `Papers.arxiv_2105_14537.sl2NatEquivPosRatPair`,
+- Equation (3.7): `Papers.arxiv_2105_14537.sl2NatEquivPosRatPair`,
   `Papers.arxiv_2105_14537.PosRatPair.toSL2Nat`,
   `Papers.arxiv_2105_14537.PosRatPair.lowerVertex`,
   `Papers.arxiv_2105_14537.PosRatPair.upperVertex`,
   `Papers.arxiv_2105_14537.PosRatPair.mediant_isFareyEdge_lower_upper`.
-- ``: `Papers.arxiv_2105_14537.SL2Nat.starInv`,
+- Remark 5.6: `Papers.arxiv_2105_14537.SL2Nat.starInv`,
   `Papers.arxiv_2105_14537.SL2Nat.transpose`, `Papers.arxiv_2105_14537.SL2Nat.transposeInv`,
   `Papers.arxiv_2105_14537.SL2Nat.transpose_starInv`,
   `Papers.arxiv_2105_14537.PosRatPair.starInv`,
@@ -79,7 +79,7 @@ Formalization of Section 3 (``--``) and the involutions of Remark 5.2
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_14537
 
@@ -87,7 +87,7 @@ namespace Papers.arxiv_2105_14537
 
 /-- The submonoid $\mathrm{SL}_2(\mathbb{N}) \subseteq \mathrm{SL}_2(\mathbb{Z})$ of unimodular
 matrices with nonnegative integer entries. -/
-def SL2NatSubmonoid : Submonoid (Matrix.SpecialLinearGroup (Fin 2) ℤ) where
+@[expose] def SL2NatSubmonoid : Submonoid (Matrix.SpecialLinearGroup (Fin 2) ℤ) where
   carrier := {g | ∀ i j, 0 ≤ g.1 i j}
   mul_mem' {a b} ha hb i j := by
     change 0 ≤ (a.1 * b.1) i j; rw [Matrix.mul_apply, Fin.sum_univ_two]
@@ -133,7 +133,7 @@ lemma coprime_row1 (g : SL2Nat) : Nat.Coprime (g.1.1 1 0).toNat (g.1.1 1 1).toNa
   linear_combination hdet
 
 /-- Constructor for `SL2Nat` from four nonnegative integer entries with determinant $1$. -/
-def mkOfEntries (a b c d : ℤ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d)
+@[expose] def mkOfEntries (a b c d : ℤ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d)
     (hdet : a * d - b * c = 1) : SL2Nat :=
   ⟨⟨Matrix.of ![![a, b], ![c, d]], by rw [Matrix.det_fin_two]; exact hdet⟩, by
     intro i j; fin_cases i <;> fin_cases j <;> simp [ha, hb, hc, hd]⟩
@@ -151,7 +151,7 @@ end SL2Nat
 
 /-- Bijection $\mathrm{SL}_2(\mathbb{N}) \simeq \mathcal{G}_1$ sending $g = \begin{pmatrix}
 u \\ w \end{pmatrix}$ to the Farey edge $(u, w)$ formed by its rows. -/
-def sl2NatEquivFareyEdge : SL2Nat ≃ FareyEdge where
+@[expose] def sl2NatEquivFareyEdge : SL2Nat ≃ FareyEdge where
   toFun g :=
     ⟨(⟨(g.1.1 0 0).toNat, (g.1.1 0 1).toNat, SL2Nat.coprime_row0 g⟩,
       ⟨(g.1.1 1 0).toNat, (g.1.1 1 1).toNat, SL2Nat.coprime_row1 g⟩), by
@@ -183,7 +183,7 @@ def sl2NatEquivFareyEdge : SL2Nat ≃ FareyEdge where
     (sl2NatEquivFareyEdge.symm e).1.1 1 1 = e.1.2.y := rfl
 
 /-- Right action of $\mathrm{SL}_2(\mathbb{N})$ on Farey vertices $\mathcal{G}_0$. -/
-def FareyVertex.act (v : FareyVertex) (g : SL2Nat) : FareyVertex where
+@[expose] def FareyVertex.act (v : FareyVertex) (g : SL2Nat) : FareyVertex where
   x := v.x * (g.1.1 0 0).toNat + v.y * (g.1.1 1 0).toNat
   y := v.x * (g.1.1 0 1).toNat + v.y * (g.1.1 1 1).toNat
   coprime := by
@@ -242,7 +242,7 @@ lemma FareyVertex.strictMono_act (g : SL2Nat) : StrictMono (fun u : FareyVertex 
 
 /-- Right action of $\mathrm{SL}_2(\mathbb{N})$ on reduced positive rational pairs
 $\underline{\mathbb{Q}}^+$. -/
-def PosRatPair.act (v : PosRatPair) (g : SL2Nat) : PosRatPair where
+@[expose] def PosRatPair.act (v : PosRatPair) (g : SL2Nat) : PosRatPair where
   x := ((v : FareyVertex).act g).x
   y := ((v : FareyVertex).act g).y
   x_pos := by
@@ -280,11 +280,11 @@ lemma PosRatPair.strictMono_act (g : SL2Nat) : StrictMono (fun v : PosRatPair �
   fun _ _ h ↦ FareyVertex.strictMono_act g h
 
 /-- Generator $g_+ = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \in \mathrm{SL}_2(\mathbb{N})$. -/
-def gPlus : SL2Nat :=
+@[expose] def gPlus : SL2Nat :=
   SL2Nat.mkOfEntries 1 1 0 1 (by decide) (by decide) (by decide) (by decide) (by decide)
 
 /-- Generator $g_- = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} \in \mathrm{SL}_2(\mathbb{N})$. -/
-def gMinus : SL2Nat :=
+@[expose] def gMinus : SL2Nat :=
   SL2Nat.mkOfEntries 1 0 1 1 (by decide) (by decide) (by decide) (by decide) (by decide)
 
 lemma gPlus_def : gPlus =
@@ -438,7 +438,7 @@ theorem not_eq_gPlus_mul_and_eq_gMinus_mul (g : SL2Nat) :
 end SL2Nat
 
 /-- Monoid homomorphism `FreeMonoid Bool →* SL2Nat` sending `false ↦ gPlus` and `true ↦ gMinus`. -/
-def freeGenHom : FreeMonoid Bool →* SL2Nat :=
+@[expose] def freeGenHom : FreeMonoid Bool →* SL2Nat :=
   FreeMonoid.lift (fun b ↦ if b then gMinus else gPlus)
 
 @[simp] lemma freeGenHom_of_false : freeGenHom (FreeMonoid.of false) = gPlus := by simp [freeGenHom]
@@ -507,7 +507,7 @@ lemma freeGenHom_injective : Function.Injective freeGenHom := by
   exact aux w₁.toList w₂.toList h
 
 /-- Monoid isomorphism `FreeMonoid Bool ≃* SL2Nat` sending `false ↦ gPlus` and `true ↦ gMinus`. -/
-noncomputable def freeMonoidBoolMulEquivSL2Nat : FreeMonoid Bool ≃* SL2Nat :=
+@[expose] noncomputable def freeMonoidBoolMulEquivSL2Nat : FreeMonoid Bool ≃* SL2Nat :=
   MulEquiv.ofBijective freeGenHom ⟨freeGenHom_injective, freeGenHom_surjective⟩
 @[simp, grind =] lemma freeMonoidBoolMulEquivSL2Nat_of_false :
     freeMonoidBoolMulEquivSL2Nat (FreeMonoid.of false) = gPlus := freeGenHom_of_false
@@ -617,7 +617,7 @@ lemma sl2Nat_one_act_injective : Function.Injective (fun g : SL2Nat ↦ PosRatPa
 
 /-- Bijection $\mathrm{SL}_2(\mathbb{N}) \simeq \underline{\mathbb{Q}}^+$ given by
 $g \mapsto \underline{1} \cdot g = v_+ + v_-$. -/
-noncomputable def sl2NatEquivPosRatPair : SL2Nat ≃ PosRatPair :=
+@[expose] noncomputable def sl2NatEquivPosRatPair : SL2Nat ≃ PosRatPair :=
   Equiv.ofBijective (fun g : SL2Nat ↦ PosRatPair.one.act g)
     ⟨sl2Nat_one_act_injective, exists_sl2Nat_one_act⟩
 
@@ -628,7 +628,7 @@ namespace PosRatPair
 
 /-- The unique matrix $g_v \in \mathrm{SL}_2(\mathbb{N})$ corresponding to $v \in
 \underline{\mathbb{Q}}^+$. -/
-noncomputable def toSL2Nat (v : PosRatPair) : SL2Nat := sl2NatEquivPosRatPair.symm v
+@[expose] noncomputable def toSL2Nat (v : PosRatPair) : SL2Nat := sl2NatEquivPosRatPair.symm v
 lemma toSL2Nat_def (v : PosRatPair) : v.toSL2Nat = sl2NatEquivPosRatPair.symm v := rfl
 @[simp, grind =] lemma one_act_toSL2Nat (v : PosRatPair) : PosRatPair.one.act v.toSL2Nat = v :=
   sl2NatEquivPosRatPair.apply_symm_apply v
@@ -640,9 +640,11 @@ lemma toSL2Nat_act (v : PosRatPair) (g : SL2Nat) : (v.act g).toSL2Nat = v.toSL2N
   apply sl2NatEquivPosRatPair.injective; simp [PosRatPair.act_mul]
 
 /-- The lower Farey neighbor $v_- = \underline{0} \cdot g_v$ of $v \in \underline{\mathbb{Q}}^+$. -/
+@[expose]
 noncomputable def lowerVertex (v : PosRatPair) : FareyVertex := FareyVertex.zero.act v.toSL2Nat
 /-- The upper Farey neighbor $v_+ = \underline{\infty} \cdot g_v$ of
 $v \in \underline{\mathbb{Q}}^+$. -/
+@[expose]
 noncomputable def upperVertex (v : PosRatPair) : FareyVertex := FareyVertex.infty.act v.toSL2Nat
 lemma lowerVertex_def (v : PosRatPair) : v.lowerVertex = FareyVertex.zero.act v.toSL2Nat := rfl
 lemma upperVertex_def (v : PosRatPair) : v.upperVertex = FareyVertex.infty.act v.toSL2Nat := rfl
@@ -699,10 +701,10 @@ lemma one_act_gMinus_mul_toSL2Nat (v : PosRatPair) :
     rw [hlowy, ← hy0]; ring
 
 /-- The parallelogram $P_v$ associated to $v \in \underline{\mathbb{Q}}^+$. -/
-noncomputable def parallelogram (v : PosRatPair) : Set (ℝ × ℝ) :=
+@[expose] noncomputable def parallelogram (v : PosRatPair) : Set (ℝ × ℝ) :=
   fareyParallelogram v.lowerVertex v.upperVertex
 /-- The triangle $\Delta_v$ associated to $v \in \underline{\mathbb{Q}}^+$. -/
-noncomputable def triangle (v : PosRatPair) : Set (ℝ × ℝ) :=
+@[expose] noncomputable def triangle (v : PosRatPair) : Set (ℝ × ℝ) :=
   fareyEdgeTriangle v.lowerVertex v.upperVertex
 lemma parallelogram_def (v : PosRatPair) :
     v.parallelogram = fareyParallelogram v.lowerVertex v.upperVertex := rfl
@@ -712,7 +714,7 @@ lemma triangle_def (v : PosRatPair) :
 end PosRatPair
 
 /-- Right linear action of `g : SL2Nat` on the real plane `ℝ × ℝ`. -/
-def SL2Nat.actRealProd (g : SL2Nat) (p : ℝ × ℝ) : ℝ × ℝ :=
+@[expose] def SL2Nat.actRealProd (g : SL2Nat) (p : ℝ × ℝ) : ℝ × ℝ :=
   (p.1 * g.1.1 0 0 + p.2 * g.1.1 1 0, p.1 * g.1.1 0 1 + p.2 * g.1.1 1 1)
 lemma SL2Nat.actRealProd_def (g : SL2Nat) (p : ℝ × ℝ) :
     g.actRealProd p = (p.1 * g.1.1 0 0 + p.2 * g.1.1 1 0, p.1 * g.1.1 0 1 + p.2 * g.1.1 1 1) := rfl
@@ -763,7 +765,7 @@ namespace SL2Nat
 
 /-- The involutive monoid automorphism $g \mapsto g^\star = \begin{pmatrix} 0 & 1 \\ 1 & 0
 \end{pmatrix} g \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ of $\mathrm{SL}_2(\mathbb{N})$. -/
-def starInv : SL2Nat ≃* SL2Nat where
+@[expose] def starInv : SL2Nat ≃* SL2Nat where
   toFun g := mkOfEntries (g.1.1 1 1) (g.1.1 1 0) (g.1.1 0 1) (g.1.1 0 0)
     (g.nonneg 1 1) (g.nonneg 1 0) (g.nonneg 0 1) (g.nonneg 0 0) (by linear_combination g.det_eq_one)
   invFun g := mkOfEntries (g.1.1 1 1) (g.1.1 1 0) (g.1.1 0 1) (g.1.1 0 0)
@@ -780,12 +782,12 @@ def starInv : SL2Nat ≃* SL2Nat where
   ext i j; fin_cases i <;> fin_cases j <;> rfl
 
 /-- The transpose anti-involution $g \mapsto g^t$ on $\mathrm{SL}_2(\mathbb{N})$. -/
-def transpose (g : SL2Nat) : SL2Nat :=
+@[expose] def transpose (g : SL2Nat) : SL2Nat :=
   mkOfEntries (g.1.1 0 0) (g.1.1 1 0) (g.1.1 0 1) (g.1.1 1 1)
     (g.nonneg 0 0) (g.nonneg 1 0) (g.nonneg 0 1) (g.nonneg 1 1) (by linear_combination g.det_eq_one)
 
 /-- Anti-isomorphism `SL2Nat ≃* (SL2Nat)ᵐᵒᵖ` induced by matrix transposition. -/
-def transposeInv : SL2Nat ≃* SL2Natᵐᵒᵖ where
+@[expose] def transposeInv : SL2Nat ≃* SL2Natᵐᵒᵖ where
   toFun g := MulOpposite.op (transpose g)
   invFun g := transpose g.unop
   left_inv g := by ext i j; fin_cases i <;> fin_cases j <;> rfl
@@ -811,10 +813,10 @@ end SL2Nat
 namespace PosRatPair
 
 /-- Involution $v^\star = (y, x)$ on $\underline{\mathbb{Q}}^+$ via `SL2Nat.starInv`. -/
-noncomputable def starInv (v : PosRatPair) : PosRatPair :=
+@[expose] noncomputable def starInv (v : PosRatPair) : PosRatPair :=
   sl2NatEquivPosRatPair (SL2Nat.starInv v.toSL2Nat)
 /-- Transpose involution $v^t$ on $\underline{\mathbb{Q}}^+$ via `SL2Nat.transpose`. -/
-noncomputable def transposeInv (v : PosRatPair) : PosRatPair :=
+@[expose] noncomputable def transposeInv (v : PosRatPair) : PosRatPair :=
   sl2NatEquivPosRatPair (SL2Nat.transpose v.toSL2Nat)
 lemma starInv_def (v : PosRatPair) :
     v.starInv = sl2NatEquivPosRatPair (SL2Nat.starInv v.toSL2Nat) := rfl

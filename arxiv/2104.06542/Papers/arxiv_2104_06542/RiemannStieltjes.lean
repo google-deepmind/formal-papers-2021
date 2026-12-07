@@ -20,7 +20,7 @@ This module constructs the Riemann--Stieltjes integral `∫_0^t g(s) dx(s)` (`rs
 bounded-variation kernels `g : ℝ → ℝ` and continuous paths `x ∈ C_{a,b}[0, T]` (`x(0) = 0`),
 supporting Section 2 (`\label{sec:GP}`, `main.tex` lines 427--430) of Jae Gil Choi,
 *Cameron--Storvick theorem associated with Gaussian paths on function space*
-(`arXiv:2104.06542v1`):
+(`arXiv:2104.06542v2`):
 
 * Uniform Cauchy convergence of dyadic Riemann--Stieltjes sums via Abel summation by parts;
 * Linearity in `x` and `g`, exact evaluation `∫_0^t 1 dx(s) = x(t)`, and exact evaluation
@@ -32,7 +32,7 @@ All results are proved under standard Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2104.06542v1`), Section 2 (lines 427--430).
+* `main.tex` (`arXiv:2104.06542v2`), Section 2 (lines 427--430).
 -/
 
 public section

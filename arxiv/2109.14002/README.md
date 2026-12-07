@@ -1,4 +1,6 @@
-# `slimTrain` — A Stochastic Approximation Method for Training Separable Deep Neural Networks (`arXiv:2109.14002v2`)
+# `slimTrain` — A Stochastic Approximation Method for Training Separable Deep Neural Networks (`arXiv:2109.14002v1`)
+
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the mathematical theory, algorithms, architectures, and benchmark analyses
 in Elizabeth Newman, Julianne Chung, Matthias Chung, and Lars Ruthotto,
@@ -8,7 +10,7 @@ in Elizabeth Newman, Julianne Chung, Matthias Chung, and Lars Ruthotto,
 
 **Paper**: Elizabeth Newman, Julianne Chung, Matthias Chung, and Lars Ruthotto,
 *slimTrain---A Stochastic Approximation Method for Training Separable Deep Neural Networks*,
-`arXiv:2109.14002v2` (submitted 2021-09-28; revised 2022-08-01), published in
+`arXiv:2109.14002v1` (submitted 2021-09-28; revised 2022-08-01), published in
 *SIAM Journal on Scientific Computing* (2022), DOI: https://doi.org/10.1137/21M1452512.
 
 ---
@@ -133,7 +135,7 @@ in Elizabeth Newman, Julianne Chung, Matthias Chung, and Lars Ruthotto,
 - **Title**: *slimTrain---A Stochastic Approximation Method for Training Separable Deep Neural Networks*
 - **Author(s)**: Elizabeth Newman, Julianne Chung, Matthias Chung, Lars Ruthotto
 - **Copyright**: Copyright © 2022 Elizabeth Newman, Julianne Chung, Matthias Chung, Lars Ruthotto (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.14002v2 (`arXiv:2109.14002v2`, submitted 2021-09-28, revised 2022-08-01); published in *SIAM Journal on Scientific Computing* (2022), DOI: https://doi.org/10.1137/21M1452512.
+- **Source**: https://arxiv.org/abs/2109.14002v1 (`arXiv:2109.14002v1`, submitted 2021-09-28, revised 2022-08-01); published in *SIAM Journal on Scientific Computing* (2022), DOI: https://doi.org/10.1137/21M1452512.
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

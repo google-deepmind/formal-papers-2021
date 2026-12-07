@@ -17,7 +17,7 @@ public import Papers.arxiv_2106_03284.DiscreteBDMatrix
 
 Formalization under standard Lean axioms of the algebraic operator framework of Section 3
 (`Discrete time Birth and Death process`) of Ryu Sasaki, *Exactly solvable discrete time birth and
-death processes*, `arXiv:2106.03284v2` (`main.tex`, lines 273–546),
+death processes*, `arXiv:2106.03284v1` (`main.tex`, lines 273–546),
 on the semi-infinite lattice `ℕ` (`ℤ_{≥ 0}`):
 
 1. **Continuous-time semi-infinite birth-and-death generator `L_{BD}` and time discretization**:

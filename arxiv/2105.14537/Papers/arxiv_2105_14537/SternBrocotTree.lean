@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -18,10 +18,10 @@ import Mathlib.Tactic
 # Stern--Brocot Tree Order, Root Paths, Meet, and Fundamental Order
 
 Formalization of the Stern--Brocot tree partial order $\unlhd$, Farey-edge tree comparability,
-root paths $c_v$, the Stern--Brocot meet $\Lambda$ (``, ``--
-``), and the pointwise $\prec$ and fundamental $\llcurly$ partial orders
-(``--``) of Shai Haran, *Meditations on the Farey Fractal*
-(`arXiv:2105.14537v1`).
+root paths $c_v$, the Stern--Brocot meet $\Lambda$ ((4.1), (4.5)--
+(4.6)), and the pointwise $\prec$ and fundamental $\llcurly$ partial orders
+((8.1)--(8.3)) of Shai Haran, *Meditations on the Farey Fractal*
+(`arXiv:2105.14537v2`).
 
 ## Main declarations
 
@@ -45,20 +45,20 @@ root paths $c_v$, the Stern--Brocot meet $\Lambda$ (``, ``--
 
 ## Source correspondence
 
-- ``: `Papers.arxiv_2105_14537.PosRatPair.TreeLE`,
+- Equation (4.1): `Papers.arxiv_2105_14537.PosRatPair.TreeLE`,
   `Papers.arxiv_2105_14537.PosRatPair.treeLE_iff_exists_mul_toSL2Nat`,
   `Papers.arxiv_2105_14537.FareyVertex.TreeLE`, `Papers.arxiv_2105_14537.FareyVertex.TreeLT`,
   `Papers.arxiv_2105_14537.IsFareyEdge.treeLT_dichotomy`.
-- ``: `Papers.arxiv_2105_14537.PosRatPair.rootPath`,
+- Equation (4.5): `Papers.arxiv_2105_14537.PosRatPair.rootPath`,
   `Papers.arxiv_2105_14537.PosRatPair.mem_rootPath_iff`.
-- ``: `Papers.arxiv_2105_14537.PosRatPair.treeInf`,
+- Equation (4.6): `Papers.arxiv_2105_14537.PosRatPair.treeInf`,
   `Papers.arxiv_2105_14537.PosRatPair.rootPath_treeInf`,
   `Papers.arxiv_2105_14537.PosRatPair.treeInf_assoc`,
   `Papers.arxiv_2105_14537.PosRatPair.treeInf_comm`,
   `Papers.arxiv_2105_14537.PosRatPair.treeInf_idem`,
   `Papers.arxiv_2105_14537.PosRatPair.treeLE_iff_treeInf_eq_left`,
   `Papers.arxiv_2105_14537.PosRatPair.lt_iff_treeInf_child_treeLE`.
-- ``--``: `Papers.arxiv_2105_14537.FareyVertex.PointwiseLE`,
+- Equations (8.1)--(8.3): `Papers.arxiv_2105_14537.FareyVertex.PointwiseLE`,
   `Papers.arxiv_2105_14537.PosRatPair.PointwiseLE`, `Papers.arxiv_2105_14537.PosRatPair.FundLE`,
   `Papers.arxiv_2105_14537.PosRatPair.TreeLE.fundLE`,
   `Papers.arxiv_2105_14537.PosRatPair.FundLE.pointwiseLE`,
@@ -80,7 +80,7 @@ namespace Papers.arxiv_2105_14537
 
 namespace PosRatPair
 
-/-- Stern--Brocot tree partial order $u \unlhd v$ (``), holding iff $u = M^n(v)$
+/-- Stern--Brocot tree partial order $u \unlhd v$ ((4.1)), holding iff $u = M^n(v)$
 for some $n \ge 0$. -/
 def TreeLE (u v : PosRatPair) : Prop :=
   ∃ n : ℕ, PosRatPair.mother^[n] v = u
@@ -192,7 +192,7 @@ private lemma treeLE_iff_isSuffix {u v : PosRatPair} :
     refine ⟨p.length, toBoolList_injective ?_⟩
     rw [toBoolList_iterate_mother, ← hp, List.drop_left]
 
-/-- Matrix characterization of the tree partial order (``):
+/-- Matrix characterization of the tree partial order ((4.1)):
 $u \unlhd v \iff \exists h \in \mathrm{SL}_2(\mathbb{N}),\; g_v = h \cdot g_u$. -/
 theorem treeLE_iff_exists_mul_toSL2Nat {u v : PosRatPair} :
     u.TreeLE v ↔ ∃ h : SL2Nat, v.toSL2Nat = h * u.toSL2Nat := by
@@ -487,7 +487,7 @@ lemma iterate_mother_eq_one_iff_treeDepth_le {k : ℕ} {v : PosRatPair} :
     exact hk
 
 /-- Finite root path $c_v = \{u \in \underline{\mathbb{Q}}^+ \mid u \unlhd v\} =
-\{M^n(v)\}_{n \ge 0}$ (``). -/
+\{M^n(v)\}_{n \ge 0}$ ((4.5)). -/
 noncomputable def rootPath (v : PosRatPair) : Finset PosRatPair :=
   (Finset.range (v.treeDepth + 1)).image (fun k ↦ PosRatPair.mother^[k] v)
 
@@ -495,7 +495,7 @@ lemma rootPath_def (v : PosRatPair) :
     v.rootPath = (Finset.range (v.treeDepth + 1)).image (fun k ↦ PosRatPair.mother^[k] v) := by
   rfl
 
-/-- Membership characterization $u \in c_v \iff u \unlhd v$ (``). -/
+/-- Membership characterization $u \in c_v \iff u \unlhd v$ ((4.5)). -/
 @[simp, grind =] theorem mem_rootPath_iff {u v : PosRatPair} :
     u ∈ v.rootPath ↔ u.TreeLE v := by
   rw [rootPath_def, Finset.mem_image, treeLE_def]
@@ -546,7 +546,7 @@ private lemma isPrefix_listCommonPrefix {p l₁ l₂ : List Bool} :
             rintro ⟨⟨rfl, -⟩, ⟨rfl, -⟩⟩
             exact absurd rfl hab
 
-/-- Stern--Brocot meet $v_1 \Lambda v_2 \in \underline{\mathbb{Q}}^+$ (``), given by
+/-- Stern--Brocot meet $v_1 \Lambda v_2 \in \underline{\mathbb{Q}}^+$ ((4.6)), given by
 the longest common suffix of the binary generator words of $v_1$ and $v_2$. -/
 noncomputable def treeInf (v₁ v₂ : PosRatPair) : PosRatPair :=
   ofBoolList (listCommonPrefix (toBoolList v₁).reverse (toBoolList v₂).reverse).reverse
@@ -564,13 +564,13 @@ lemma treeInf_def (v₁ v₂ : PosRatPair) :
     List.reverse_prefix, List.reverse_prefix]
 
 /-- Root-path intersection identity $c_{v_1} \cap c_{v_2} = c_{v_1 \Lambda v_2}$
-(``). -/
+((4.6)). -/
 @[simp] theorem rootPath_treeInf (v₁ v₂ : PosRatPair) :
     (v₁.treeInf v₂).rootPath = v₁.rootPath ∩ v₂.rootPath := by
   ext u
   simp [treeLE_treeInf_iff]
 
-/-- Associativity of the Stern--Brocot meet $\Lambda$ (``). -/
+/-- Associativity of the Stern--Brocot meet $\Lambda$ ((4.6)). -/
 theorem treeInf_assoc (v₁ v₂ v₃ : PosRatPair) :
     (v₁.treeInf v₂).treeInf v₃ = v₁.treeInf (v₂.treeInf v₃) := by
   apply treeLE_antisymm
@@ -583,7 +583,7 @@ theorem treeInf_assoc (v₁ v₂ v₃ : PosRatPair) :
     have h23 := treeLE_treeInf_iff.mp h.2
     exact ⟨⟨h.1, h23.1⟩, h23.2⟩
 
-/-- Commutativity of the Stern--Brocot meet $\Lambda$ (``). -/
+/-- Commutativity of the Stern--Brocot meet $\Lambda$ ((4.6)). -/
 theorem treeInf_comm (v₁ v₂ : PosRatPair) : v₁.treeInf v₂ = v₂.treeInf v₁ := by
   apply treeLE_antisymm
   · rw [treeLE_treeInf_iff]
@@ -598,7 +598,7 @@ theorem treeInf_comm (v₁ v₂ : PosRatPair) : v₁.treeInf v₂ = v₂.treeInf
   · rw [treeLE_treeInf_iff]
     exact ⟨treeLE_refl v, treeLE_refl v⟩
 
-/-- Meet characterization of the tree partial order (``):
+/-- Meet characterization of the tree partial order ((4.6)):
 $v_1 \unlhd v_2 \iff v_1 \Lambda v_2 = v_1$. -/
 theorem treeLE_iff_treeInf_eq_left {v₁ v₂ : PosRatPair} :
     v₁.TreeLE v₂ ↔ v₁.treeInf v₂ = v₁ := by
@@ -668,7 +668,7 @@ private lemma eq_or_upperChild_treeLE_or_lowerChild_treeLE {v w : PosRatPair}
       rw [treeLE_iff_exists_mul_toSL2Nat, toSL2Nat_lowerChild]
       exact ⟨q, by simpa [mul_assoc] using hk⟩
 
-/-- Linear order characterization via the Stern--Brocot meet (``):
+/-- Linear order characterization via the Stern--Brocot meet ((4.6)):
 $v_1 < v_2 \iff (v + v_+ \unlhd v_2 \lor v + v_- \unlhd v_1)$ where $v = v_1 \Lambda v_2$. -/
 theorem lt_iff_treeInf_child_treeLE (v₁ v₂ : PosRatPair) :
     v₁ < v₂ ↔
@@ -723,7 +723,7 @@ end PosRatPair
 namespace FareyVertex
 
 /-- Pointwise coordinate partial order $(x, y) \prec (x', y')$ on $\mathcal{G}_0$
-(``). -/
+((8.1)). -/
 def PointwiseLE (u w : FareyVertex) : Prop := u.x ≤ w.x ∧ u.y ≤ w.y
 
 lemma pointwiseLE_def (u w : FareyVertex) :
@@ -748,7 +748,7 @@ end FareyVertex
 namespace PosRatPair
 
 /-- Pointwise coordinate partial order $(x, y) \prec (x', y')$ on $\underline{\mathbb{Q}}^+$
-(``). -/
+((8.1)). -/
 def PointwiseLE (u v : PosRatPair) : Prop := u.x ≤ v.x ∧ u.y ≤ v.y
 
 lemma pointwiseLE_def (u v : PosRatPair) :
@@ -772,7 +772,7 @@ theorem pointwiseLE_antisymm {u v : PosRatPair} (huv : u.PointwiseLE v) (hvu : v
     u = v :=
   PosRatPair.ext (le_antisymm huv.1 hvu.1) (le_antisymm huv.2 hvu.2)
 
-/-- Fundamental partial order $u \llcurly v$ on $\underline{\mathbb{Q}}^+$ (``),
+/-- Fundamental partial order $u \llcurly v$ on $\underline{\mathbb{Q}}^+$ ((8.2)),
 requiring $u_+ \prec v_+$ and $u_- \prec v_-$. -/
 def FundLE (u v : PosRatPair) : Prop :=
   u.upperVertex.PointwiseLE v.upperVertex ∧ u.lowerVertex.PointwiseLE v.lowerVertex
@@ -815,7 +815,7 @@ theorem fundLE_antisymm {u v : PosRatPair} (huv : u.FundLE v) (hvu : v.FundLE u)
     simp only [IsFareyEdge.mediant_y] at huy hvy
     rw [← huy, ← hvy, hlo, hup]
 
-/-- Implication $u \llcurly v \implies u \prec v$ (``). -/
+/-- Implication $u \llcurly v \implies u \prec v$ ((8.3)). -/
 theorem FundLE.pointwiseLE {u v : PosRatPair} (h : u.FundLE v) : u.PointwiseLE v := by
   have hu := mediant_isFareyEdge_lower_upper u
   have hv := mediant_isFareyEdge_lower_upper v
@@ -857,7 +857,7 @@ private lemma mother_fundLE (w : PosRatPair) : w.mother.FundLE w := by
       rw [fundLE_def, lowerVertex_lowerChild, upperVertex_lowerChild, FareyVertex.pointwiseLE_def]
       exact ⟨⟨by simp [hmx], by simp [hmy]⟩, FareyVertex.pointwiseLE_refl _⟩
 
-/-- Implication $u \unlhd v \implies u \llcurly v$ (``). -/
+/-- Implication $u \unlhd v \implies u \llcurly v$ ((8.3)). -/
 theorem TreeLE.fundLE {u v : PosRatPair} (h : u.TreeLE v) : u.FundLE v := by
   rcases h with ⟨n, rfl⟩
   induction n with
@@ -866,7 +866,7 @@ theorem TreeLE.fundLE {u v : PosRatPair} (h : u.TreeLE v) : u.FundLE v := by
     rw [Function.iterate_succ_apply']
     exact fundLE_trans (mother_fundLE _) ih
 
-/-- Strictness of $u \unlhd v \implies u \llcurly v$ (``): $u = (1, 2)$ and
+/-- Strictness of $u \unlhd v \implies u \llcurly v$ ((8.3)): $u = (1, 2)$ and
 $v = (3, 2)$ satisfy $u \llcurly v$ ($u_+ = (0, 1) \prec (1, 1) = v_+$,
 $u_- = (1, 1) \prec (2, 1) = v_-$) while $\neg (u \unlhd v)$. -/
 theorem exists_fundLE_and_not_treeLE :
@@ -886,7 +886,7 @@ theorem exists_fundLE_and_not_treeLE :
         at hn
       exact upperChild_ne_one PosRatPair.one hn.symm
 
-/-- Strictness of $u \llcurly v \implies u \prec v$ (``): $u = (1, 3)$ and
+/-- Strictness of $u \llcurly v \implies u \prec v$ ((8.3)): $u = (1, 3)$ and
 $v = (2, 3)$ satisfy $u \prec v$ while $\neg (u \llcurly v)$ since
 $u_- = (1, 2) \not\prec (1, 1) = v_-$. -/
 theorem exists_pointwiseLE_and_not_fundLE :

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhituo Wang, "On the sector counting
-   lemma", arXiv:2109.02135 (v1), https://arxiv.org/abs/2109.02135, DOI:
+   lemma", arXiv:2109.02135 (v3), https://arxiv.org/abs/2109.02135, DOI:
    https://doi.org/10.1007/s11005-021-01463-5. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -37,7 +37,7 @@ wave-packet series in `Papers.arxiv_2109_02135.OscillatoryCurves` under standard
 
 Both curves instantiate all standing hypotheses of Section 3 (`\label{main1}`) and Section 4.1
 (`\label{sec2b}`, `\label{main3}`) of Zhituo Wang, *"On the sector counting lemma"*
-(`arXiv:2109.02135v1`), and serve as the geometric witnesses for the refutations in
+(`arXiv:2109.02135v3`), and serve as the geometric witnesses for the refutations in
 `Papers.arxiv_2109_02135.ParallelogramDisproofs`.
 
 ## Main declarations

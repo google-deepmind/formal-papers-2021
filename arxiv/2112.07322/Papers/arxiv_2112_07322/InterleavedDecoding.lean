@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maxime Bombar, Alain Couvreur, "Right-hand
-   side decoding of Gabidulin code and applications", arXiv:2112.07322 (v1),
+   side decoding of Gabidulin code and applications", arXiv:2112.07322 (v2),
    https://arxiv.org/abs/2112.07322. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 # Right-Hand Side Decoding of Interleaved Gabidulin Codes and LIGA Cryptanalysis
 
 Formalizes Section 3 of Maxime Bombar and Alain Couvreur, *Right-hand side decoding of Gabidulin
-code and applications* (`arXiv:2112.07322v1`):
+code and applications* (`arXiv:2112.07322v2`):
 * `rowSpace_interleavedExtMatrix_eq`, `interleavedRankWeight_eq_rank_interleavedExtMatrix`, and
   `prop_common_row_support`: Proposition 4 (`prop:common_row_support`), identifying the row space
   of the row-wise basis extension matrix $\mathrm{Ext}_{\mathscr{B}}(\mathbf{E})$ with the joint

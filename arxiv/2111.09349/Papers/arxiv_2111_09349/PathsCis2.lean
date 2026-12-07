@@ -18,7 +18,7 @@ public import Papers.arxiv_2111_09349.GraphDist
 Refined, bivariate, and univariate polynomial profiles, total position counts, formal disproof of
 the `n = 2` univariate table typo, recurrences for `n ≥ 4`, and generating functions for `Cis_2`
 played on path graphs `P_n`, following Section 3.3 of *The Polynomial Profile of Distance Games on
-Paths and Cycles* (Svenja Huntemann and Lexi A. Nash, `arXiv:2111.09349v2`), under standard Lean
+Paths and Cycles* (Svenja Huntemann and Lexi A. Nash, `arXiv:2111.09349v1`), under standard Lean
 axioms.
 -/
 

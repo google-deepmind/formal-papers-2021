@@ -19,7 +19,7 @@ public import TauCeti.Data.Finsupp.MonomialOrder.Refinement
 This module formalizes the sound mathematical content of Example 7.6 (``,
 `main.tex`, lines 1956–1981) of Martin Kreuzer, Le Ngoc Long, and
 Lorenzo Robbiano, *Restricted Gröbner fans and re-embeddings of affine algebras*
-(`arXiv:2110.05385v1`), proved under standard Lean axioms.
+(`arXiv:2110.05385v3`), proved under standard Lean axioms.
 
 In $P = \mathbb{Q}[x, y, z, w]$ (`MvPolynomial (Fin 4) ℚ` with $x = X\,0$, $y = X\,1$,
 $z = X\,2$, $w = X\,3$), take $T = \{x, yz\}$, $G = \{g_1, g_2, g_3\}$ where

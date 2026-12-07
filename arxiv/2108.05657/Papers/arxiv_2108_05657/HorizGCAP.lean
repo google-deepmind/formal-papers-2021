@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhi Gu, Zhengchun Zhou, Avik Ranjan
    Adhikary, Yanghe Feng, Pingzhi Fan, "New Constructions of Golay Complementary Pair/Array with
-   Large Zero Correlation Zone", arXiv:2108.05657 (v1), https://arxiv.org/abs/2108.05657.
+   Large Zero Correlation Zone", arXiv:2108.05657 (v2), https://arxiv.org/abs/2108.05657.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2108_05657.Defs
 # Horizontal `s₁ × 4s₂` Golay Complementary Array Pairs (Lemma 2)
 
 This module proves Lemma 2 (``) of Gu, Zhou, Adhikary, Feng, and Fan
-(`arXiv:2108.05657v1`), establishing that horizontal concatenation
+(`arXiv:2108.05657v2`), establishing that horizontal concatenation
 `P = [x₁ A, x₂ B, x₃ A, x₄ B]` and `Q = [x₁ C, x₂ D, x₃ C, x₄ D]` of a Golay complementary
 array pair `(A, B)` of size `s₁ × s₂` and any Golay array mate `(C, D)` of `(A, B)` with binary
 signs `x₁, x₂, x₃, x₄ ∈ {+1, -1}` satisfying `x₁ * x₂ + x₃ * x₄ = 0` forms a Golay
@@ -47,7 +47,7 @@ in Construction 3.
 
 ## Source correspondence
 
-* `GCAP_Gu_Zhi_Avik_zhou.tex` (`arXiv:2108.05657v1`):
+* `GCAP_Gu_Zhi_Avik_zhou.tex` (`arXiv:2108.05657v2`):
   - Section 3, ``: `isGolayComplementaryArrayPair_arrayHorizZCZ` and column-band
     formulas `aperiodicAutoCorr2D_arrayHorizZCZLeft_band0`..`band3`.
 

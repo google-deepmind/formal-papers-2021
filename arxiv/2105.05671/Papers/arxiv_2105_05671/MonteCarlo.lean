@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arkadiusz Bochniak, Leszek Hadasz,
    Piotr Korcyl, Błażej Ruba, "Dynamics of a lattice 2-group gauge theory model",
-   arXiv:2105.05671 (v1), https://arxiv.org/abs/2105.05671, DOI: 10.1007/JHEP09(2021)068.
+   arXiv:2105.05671 (v2), https://arxiv.org/abs/2105.05671, DOI: 10.1007/JHEP09(2021)068.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2105_05671.PhaseDiagram
 # Monte Carlo Simulation Method, Slice Ergodicity, and Local Observables
 
 This module formalizes the mathematical content of Sections 3.1 (`\label{sec:MC1}`,
-`main.tex:368-401`) and 3.2 (`\label{sec:MC2}`, `main.tex:402-464`) of `arXiv:2105.05671v1`:
+`main.tex:368-401`) and 3.2 (`\label{sec:MC2}`, `main.tex:402-464`) of `arXiv:2105.05671v2`:
 - Four-dimensional anisotropic torus geometry $(L, L, L, L_3)$ with volume $V = L^3 L_3$
   (`mcTorusLengths`, `card_mcTorusSite`, `main.tex:373-376`).
 - Metropolis accept/reject probability $p_A(\mu \to \nu) = \min\{1, e^{S(\mu) - S(\nu)}\}$

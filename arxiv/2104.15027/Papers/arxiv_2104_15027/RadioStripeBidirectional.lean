@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lorenzo Miretti, Emil Björnson, David
    Gesbert, "Team MMSE Precoding with Applications to Cell-free Massive MIMO", arXiv:2104.15027
-   (v1), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
+   (v2), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -29,7 +29,7 @@ import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Moments
 /-!
 # Radio Stripe: Bidirectional TMMSE Precoding, Centralized Equivalence, and Non-Vacuity
 
-Formalizes Corollary 1 (`cor:bidirectional_TMMSE`, `ms.tex:362-370`) of `arXiv:2104.15027v1`
+Formalizes Corollary 1 (`cor:bidirectional_TMMSE`, `ms.tex:362-370`) of `arXiv:2104.15027v2`
 under standard Lean axioms: full-CSIT distributed TMMSE precoding via the bidirectional backward
 recursion `P̄_l(ω)`, its pointwise equivalence with centralized MMSE precoding, uniform `√P / 2`
 norm bounds, global team optimality, and a genuine complex Gaussian joint non-vacuity witness
@@ -37,22 +37,22 @@ norm bounds, global team optimality, and a genuine complex Gaussian joint non-va
 
 ## Main declarations
 
-* `Papers.«arxiv-2104.15027».fullCSIT`,
-  `Papers.«arxiv-2104.15027».bidirectionalPBar`,
-  `Papers.«arxiv-2104.15027».bidirectionalV`,
-  `Papers.«arxiv-2104.15027».bidirectionalVBar`,
-  `Papers.«arxiv-2104.15027».bidirectionalTMMSEPrecoder`,
-  `Papers.«arxiv-2104.15027».blockDiagErrorCov`,
-  `Papers.«arxiv-2104.15027».centralizedMMSEPrecoder`,
-  `Papers.«arxiv-2104.15027».bidirectionalTMMSEPrecoder_eq_centralizedMMSE`,
-  `Papers.«arxiv-2104.15027».norm_bidirectionalTMMSEPrecoder_le`,
-  `Papers.«arxiv-2104.15027».bidirectional_TMMSE_isTeamOptimal`
-* `Papers.«arxiv-2104.15027».radioStripe_nonvacuous`
+* `Papers.arxiv_2104_15027.fullCSIT`,
+  `Papers.arxiv_2104_15027.bidirectionalPBar`,
+  `Papers.arxiv_2104_15027.bidirectionalV`,
+  `Papers.arxiv_2104_15027.bidirectionalVBar`,
+  `Papers.arxiv_2104_15027.bidirectionalTMMSEPrecoder`,
+  `Papers.arxiv_2104_15027.blockDiagErrorCov`,
+  `Papers.arxiv_2104_15027.centralizedMMSEPrecoder`,
+  `Papers.arxiv_2104_15027.bidirectionalTMMSEPrecoder_eq_centralizedMMSE`,
+  `Papers.arxiv_2104_15027.norm_bidirectionalTMMSEPrecoder_le`,
+  `Papers.arxiv_2104_15027.bidirectional_TMMSE_isTeamOptimal`
+* `Papers.arxiv_2104_15027.radioStripe_nonvacuous`
 
 ## Source correspondence
 
-* `ms.tex` (`arXiv:2104.15027v1`):
-  * Corollary `\label{cor:bidirectional_TMMSE}` (`ms.tex:362-370`): `fullCSIT`,
+* `ms.tex` (`arXiv:2104.15027v2`):
+  * Corollary 1 (`ms.tex:362-370`): `fullCSIT`,
     `bidirectionalPBar`, `bidirectionalV`, `bidirectionalVBar`, `bidirectionalTMMSEPrecoder`,
     `blockDiagErrorCov`, `centralizedMMSEPrecoder`,
     `bidirectionalTMMSEPrecoder_eq_centralizedMMSE`, `bidirectional_TMMSE_isTeamOptimal`.
@@ -507,7 +507,7 @@ theorem measurable_bidirectionalTMMSEPrecoder_comap
     (measurable_prefixLeftProd_of (fun i ↦ measurable_bidirectionalVBar_comap H_hat Sigma P i m)
       l.1)) stronglyMeasurable_const
 
-/-- **Corollary 1** (`ms.tex:362-370`, `\label{cor:bidirectional_TMMSE}`):
+/-- **Corollary 1** (`ms.tex:362-370`):
 Under full CSIT sharing `S_l = (Ĥ_0, …, Ĥ_{L-1})`, `bidirectionalTMMSEPrecoder` is the
 almost-surely unique optimal TMMSE precoder and coincides everywhere with centralized MMSE
 precoding `centralizedMMSEPrecoder`. -/

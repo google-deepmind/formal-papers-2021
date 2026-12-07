@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Viswanathan Ramachandran, Gabriele Liga,
    Astrid Barreiro, Alex Alvarado, "Capacity Region Bounds for the K user Dispersive Nonlinear
-   Optical WDM Channel with Peak Power Constraints", arXiv:2110.09405 (v1),
+   Optical WDM Channel with Peak Power Constraints", arXiv:2110.09405 (v3),
    https://arxiv.org/abs/2110.09405. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Papers.arxiv_2110_09405.ChannelCodes
 
 Formalization of the operational definitions in Section II-B (`\label{sec:prelims}`, Definitions 1–4
 `\label{achievability}`, and Remarks 2–3) of
-Ramachandran, Liga, Barreiro, and Alvarado (`arXiv:2110.09405v1`), in Lean with standard axioms
+Ramachandran, Liga, Barreiro, and Alvarado (`arXiv:2110.09405v3`), in Lean with standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Main declarations
@@ -47,7 +47,7 @@ Ramachandran, Liga, Barreiro, and Alvarado (`arXiv:2110.09405v1`), in Lean with 
 
 ## Source correspondence
 
-From `arxiv.tex` (`arXiv:2110.09405v1`, Section II-B):
+From `arxiv.tex` (`arXiv:2110.09405v3`, Section II-B):
 - Definition 1: `IsAchievableRateTuple`, `isAchievableRateTuple_zero`,
   `isAchievableRateTuple_mono`.
 - Definition 2 (`\label{CK}`, eq. (11), Remark 2): `capacityRegion`,

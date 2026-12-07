@@ -13,6 +13,7 @@ module
 
 public import PaperLib.NumericalAnalysis.LinearAlgebra.Krylov.BiLanczos
 public import Papers.arxiv_2111_05616.HPreconditioning
+public import Papers.arxiv_2111_05616.HSSIteration
 
 import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 
@@ -21,7 +22,7 @@ import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 
 Formalizes the three-term $H$-orthonormal Lanczos relation $K V_k = V_{k+1} T_{k+1,k}$ and
 shifted tridiagonal factorization
-$(I + K) V_k = V_{k+1} \tilde{T}_{k+1,k}$ in Section 5 of `arXiv:2111.05616v1`:
+$(I + K) V_k = V_{k+1} \tilde{T}_{k+1,k}$ in Section 5 of `arXiv:2111.05616v3`:
 `shiftedLanczosMatrix`, `IsHLanczosDecomp`, Galerkin projections $V_k^* H V_k = I_k$,
 $V_k^* S V_k = T_{k,k}$, $(T_{k,k})^* = -T_{k,k}$, and $V_k^* (H + S) V_k = I_k + T_{k,k}$,
 nonsingularity of $I_k + T_{k,k}$ and $\tilde{T}_{k+1,k}^* \tilde{T}_{k+1,k}$,
@@ -46,16 +47,13 @@ Krylov breakdown via $H^{1/2}$-weighted Gram--Schmidt, and `Fin 2` witnesses.
 
 ## Source correspondence
 
-- `GudLMS21_arxiv.tex`, Section `\label{sec:solvers}`,
-  lines 733--756 and lines 777--798 ($\tilde{T}_{k+1,k}$
+- `glms.tex`, Section 5,
+  lines 714--777 ($H$-orthonormal Lanczos and $\tilde{T}_{k+1,k}$
   least-squares reduction).
 
 ## Formalization Notes
 
-None (line 788 of `GudLMS21_arxiv.tex` has a minor display typo writing $K$ for $H$ in an
-intermediate algebraic step before lines 790--795, whereas the resulting normal equations and
-least-squares problem are exact; see `IsHLanczosDecomp.precondResidual_eq` and
-`IsHLanczosDecomp.energyNorm_precondResidual_eq`).
+None.
 -/
 
 public section

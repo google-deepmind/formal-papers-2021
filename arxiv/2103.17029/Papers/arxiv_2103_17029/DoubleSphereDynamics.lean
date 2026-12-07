@@ -38,8 +38,8 @@ import TauCeti.Analysis.Normed.Algebra.MatrixExponential
 Formalization of the emergent synchronization and gradient-flow parts of
 `main.tex` §2.1 (`ll. 254–294`): positivity-cone trapping and
 exponential pairwise synchronization (`Prop 2.2`, repaired with `0 < κ` and uniform skew
-frequencies), the coupling potential (`\eqref{B-5}`), tangent projection & gradient-flow identity
-(`\eqref{B-4}`), energy dissipation, and a nontrivial `S¹ × S²` synchronization witness.
+frequencies), the coupling potential (`Eq. (2.5)`), tangent projection & gradient-flow identity
+(`Eq. (2.4)`), energy dissipation, and a nontrivial `S¹ × S²` synchronization witness.
 
 ## Main declarations
 
@@ -54,7 +54,7 @@ frequencies), the coupling potential (`\eqref{B-5}`), tangent projection & gradi
 ## Source correspondence
 
 - Repaired Proposition 2.2 (`ll. 254–264`): `prop2_2_pos_cone_and_exp_sync`.
-- `\eqref{B-4}`–`\eqref{B-5}` (`ll. 268–286`): `sdsPotential`, `sphereProj`,
+- `Eq. (2.4)`–`Eq. (2.5)` (`ll. 268–286`): `sdsPotential`, `sphereProj`,
   `hasGradientAt_sdsPotential_u`, `hasGradientAt_sdsPotential_v`, `sds_gradFlow_rhsU`,
   `sds_gradFlow_rhsV`, `sds_gradFlow_rhsU_zeroFreq`, `sds_gradFlow_rhsV_zeroFreq`,
   `sds_hasDerivAt_potential`, `sds_potential_antitone`.
@@ -63,11 +63,11 @@ frequencies), the coupling potential (`\eqref{B-5}`), tangent projection & gradi
 
 1. Proposition 2.2 omits `0 < κ` and uniform frequencies `Ωᵢ = Ω`, `Λᵢ = Λ`
    (counterexample formalized in `Errata.lean`).
-2. `\eqref{B-4}` omits the free-flow skew-symmetric terms `Ωᵢ uᵢ`, `Λᵢ vᵢ`, which vanish only when
+2. `Eq. (2.4)` omits the free-flow skew-symmetric terms `Ωᵢ uᵢ`, `Λᵢ vᵢ`, which vanish only when
    `Ω = Λ = 0` (`sds_gradFlow_rhsU` vs `sds_gradFlow_rhsU_zeroFreq`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2103_17029
 
@@ -410,7 +410,7 @@ section GradientFlow
 variable {N : ℕ} {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂]
 
 /-- Coupling potential `1 - N⁻² ∑ i j, ⟪u i, u j⟫ * ⟪v i, v j⟫` for the SDS model. -/
-noncomputable def sdsPotential (u : Fin N → EuclideanSpace ℝ ι₁)
+@[expose] noncomputable def sdsPotential (u : Fin N → EuclideanSpace ℝ ι₁)
     (v : Fin N → EuclideanSpace ℝ ι₂) : ℝ :=
   1 - ((N : ℝ) ^ 2)⁻¹ * ∑ i : Fin N, ∑ j : Fin N, ⟪u i, u j⟫_ℝ * ⟪v i, v j⟫_ℝ
 
@@ -430,7 +430,8 @@ theorem sdsPotential_nonneg_of_norm_le_one [NeZero N] {u : Fin N → EuclideanSp
       (abs_nonneg _) zero_le_one).trans_eq (one_mul 1)
 
 /-- Orthogonal tangent projection `w - ⟪w, x⟫ x` onto the tangent space at `x`. -/
-def sphereProj {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (w x : E) : E :=
+@[expose] def sphereProj {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (w x : E) : E :=
   w - ⟪w, x⟫_ℝ • x
 
 /-- Defining equality for `sphereProj`. -/

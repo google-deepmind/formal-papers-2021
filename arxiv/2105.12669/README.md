@@ -1,5 +1,7 @@
 # Automorphism Groups and Classification of Gradings of Finite-Dimensional Associative Algebras
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of G. Militaru, *The automorphisms group and the classification of gradings of finite dimensional associative algebras* (`arXiv:2105.12669v1`, *Results in Mathematics* 77, 13 (2022)).
 
 ## Source & Attribution

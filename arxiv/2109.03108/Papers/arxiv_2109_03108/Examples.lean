@@ -18,7 +18,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Hasse
 # Section 2: Sombor Index Examples, Sombor Coindex, and Coindex Examples
 
 Formalization (under standard Lean axioms) of Section 2 of *On Sombor coindex of graphs*
-(`arXiv:2109.03108v1`):
+(`arXiv:2109.03108v2`):
 
 1. **Sombor index examples (Example 2.1(i)–(iii))**: exact formulas for the complete graph
    $K_n$ (`somborIndex_top`), edgeless graph $\overline{K_n}$ (`somborIndex_bot`), cycle graph

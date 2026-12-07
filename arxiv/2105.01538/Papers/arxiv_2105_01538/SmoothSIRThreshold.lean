@@ -24,7 +24,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 Formalization of Proposition 1, Theorem 1,
 Remark 1, and the feedback examples in Section II of
-Alutto, Como, and Fagnani (`arXiv:2105.01538v1`).
+Alutto, Como, and Fagnani (`arXiv:2105.01538v2`).
 
 1. **Effective reproduction threshold dichotomy**: `sirEffReprod` (`R(x, y, z) = x f(x, y) / γ`),
    forward invariance of `{R < 1}` (`sirEffReprod_lt_one_of_nonneg_deriv`, `sirEffReprod_lt_one`),

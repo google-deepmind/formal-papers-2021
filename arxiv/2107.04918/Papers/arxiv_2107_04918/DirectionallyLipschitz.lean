@@ -57,7 +57,7 @@ Burke and Lin (`arXiv:2107.04918`):
   family `f_η(x) = x^{1/3} ± η` (`η ≥ 0`).
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Topology
 open scoped Pointwise InnerProductSpace ENNReal NNReal
@@ -75,6 +75,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 `M : ℝ` such that for all `v ∈ Metric.ball u ε`, `z ∈ Metric.ball x ε` with `f z` finite and
 `|(f z).toReal - (f x).toReal| < ε`, and `t ∈ Set.Ioc 0 ε`,
 `f (z + t • v) ≤ (((f z).toReal + t * M : ℝ) : EReal)`. -/
+@[expose]
 def IsDirectionallyLipschitzAt (f : H → EReal) (x : H) : Prop :=
   f x ≠ ⊥ ∧ f x ≠ ⊤ ∧
     ∃ (u : H) (ε M : ℝ), ‖u‖ = 1 ∧ 0 < ε ∧
@@ -84,6 +85,7 @@ def IsDirectionallyLipschitzAt (f : H → EReal) (x : H) : Prop :=
 
 /-- A function `f : H → EReal` is **directionally Lipschitz** if it is directionally Lipschitz at
 every point `x : H`. -/
+@[expose]
 def IsDirectionallyLipschitz (f : H → EReal) : Prop :=
   ∀ x : H, IsDirectionallyLipschitzAt f x
 
@@ -376,12 +378,11 @@ theorem exists_approximate_mean_value [FiniteDimensional ℝ H]
     {x y : H} (_hxy : x ≠ y) (hx_top : φ x ≠ ⊤) {r : ℝ}
     (hr : (((φ x).toReal + r : ℝ) : EReal) < φ y) :
     ∃ (θ : ℝ) (_ : θ ∈ Set.Ico (0 : ℝ) 1),
-      let xhat : H := (1 - θ) • x + θ • y
       ∀ {ε : ℝ}, 0 < ε → ∃ (xtilde vtilde : H),
         vtilde ∈ VariationalAnalysis.innerFrechetSubdiff φ xtilde ∧
-        ‖xtilde - xhat‖ < ε ∧
-        |(φ xtilde).toReal - (φ xhat).toReal| < ε ∧
-        -ε < ⟪vtilde, xhat - xtilde⟫_ℝ ∧
+        ‖xtilde - ((1 - θ) • x + θ • y)‖ < ε ∧
+        |(φ xtilde).toReal - (φ ((1 - θ) • x + θ • y)).toReal| < ε ∧
+        -ε < ⟪vtilde, ((1 - θ) • x + θ • y) - xtilde⟫_ℝ ∧
         r < ⟪vtilde, y - x⟫_ℝ ∧
         φ xtilde ≤ (((φ x).toReal + |r| + ε : ℝ) : EReal) := by
   let M : ℝ := (φ x).toReal + |r| + 1
@@ -1246,12 +1247,14 @@ theorem isDirectionallyLipschitzAt_iff_isPointedCone [FiniteDimensional ℝ H]
 
 /-- `g : H → ℝ` is **cone-antitone** (`K`-nonincreasing) on `U : Set H` with respect to
 `K : Set H` if `g (y + w) ≤ g y` whenever `y ∈ U`, `y + w ∈ U`, and `w ∈ K`. -/
+@[expose]
 def IsConeAntitoneOn (K U : Set H) (g : H → ℝ) : Prop :=
   ∀ ⦃y w : H⦄, y ∈ U → y + w ∈ U → w ∈ K → g (y + w) ≤ g y
 
 /-- `g : H → ℝ` is **cone-monotone** on `U : Set H` with respect to `K : Set H` if either
 `g (y + w) ≤ g y` (`K`-nonincreasing) or `g y ≤ g (y + w)` (`K`-nondecreasing) for all
 `y, y + w ∈ U` and `w ∈ K`. -/
+@[expose]
 def IsConeMonotoneOn (K U : Set H) (g : H → ℝ) : Prop :=
   IsConeAntitoneOn K U g ∨ IsConeAntitoneOn K U (-g)
 

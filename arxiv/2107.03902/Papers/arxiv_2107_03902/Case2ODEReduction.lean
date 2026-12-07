@@ -26,7 +26,7 @@ import Papers.arxiv_2107_03902.MovingPlanes
 This module derives the Case-2 1D anisotropic ODE reductions for vertical-only solutions of both
 the single integral equation (Section 3, lines 690–699) and the integral system (Section 4,
 lines 834–848) of Yating Niu, *Liouville type theorem of integral equation with anisotropic
-structure* (`arXiv:2107.03902v1`), under standard Lean axioms.
+structure* (`arXiv:2107.03902v2`), under standard Lean axioms.
 -/
 
 public section

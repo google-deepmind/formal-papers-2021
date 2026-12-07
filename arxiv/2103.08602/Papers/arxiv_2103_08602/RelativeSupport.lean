@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Albert T. Schmitz, Nicolas P. D. Sawaya,
 Sonika Johri, and A.Y. Matsuura, "Graph Optimization Perspective for Low-Depth Trotter-Suzuki
-Decomposition", arXiv:2103.08602 (v1), https://arxiv.org/abs/2103.08602.
+Decomposition", arXiv:2103.08602 (v2), https://arxiv.org/abs/2103.08602.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -21,7 +21,7 @@ import Mathlib.Tactic.FinCases
 
 This module formalizes local symplectic coordinates, the relative support $\mathrm{Supp}(p, B)$
 (Eq. 23), single-qubit Clifford alignment, and parts (1), (2), and (3) of Proposition 1 from
-Section 4 of `arXiv:2103.08602v1`.
+Section 4 of `arXiv:2103.08602v2`.
 
 ## Main declarations
 
@@ -40,7 +40,7 @@ Section 4 of `arXiv:2103.08602v1`.
 
 ## Source correspondence
 
-- `circsynth_paper.tex` (`arXiv:2103.08602v1`):
+- `circsynth_paper.tex` (`arXiv:2103.08602v2`):
   - Section 4, Eq. (23) and lines 366–373: `localSupport`, `relSupportFinset`, `relSupport`,
     `relSupport_eq_sum_ite`, `relSupport_originFrame`
   - Section 4, Proposition 1 (`\label{prop1}`), item 1 (line 377): `relSupport_nonneg`,

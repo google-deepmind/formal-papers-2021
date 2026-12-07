@@ -11,7 +11,6 @@ module
 -/
 
 public import Papers.arxiv_2111_04296.TensorQuadFormVariance
-import all Papers.arxiv_2111_04296.Defs
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.Probability.Independence.Integration
@@ -48,12 +47,12 @@ theorem for the symmetric random tensor model in Yaskov (*Electron. Commun. Prob
 ## Source correspondence
 
 * `main.tex`:
-  * Theorem 2.3 (``, ``, lines 141–146):
+  * Theorem 2.3 (equation (3), lines 141–146):
     `HasUniformTruncatedTensorMoments`, `hasUniformTruncatedTensorMoments_iff_forall`,
     `theorem_2_3_sufficient`.
   * Proof of Theorem 2.3 sufficiency (lines 218–273): tail truncation (lines 218–220),
-    telescoping centering bound Step `(a)` (``, ``, lines 228–250),
-    rescaled variance bound Step `(b)` (``, lines 252–266), and diagonal covariance
+    telescoping centering bound Step `(a)` (equations (5)–(6), lines 228–250),
+    rescaled variance bound Step `(b)` (equation (7), lines 252–266), and diagonal covariance
     trace approximation Step `(c)` (lines 268–273), establishing `ConditionA`
     (`conditionA_of_hasUniformTruncatedTensorMoments`).
 

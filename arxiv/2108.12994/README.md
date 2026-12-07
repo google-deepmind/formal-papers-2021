@@ -1,7 +1,9 @@
-# On the Chromatic Vertex Stability Number of Graphs (`arXiv:2108.12994v1`)
+# On the Chromatic Vertex Stability Number of Graphs (`arXiv:2108.12994v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of *On the chromatic vertex stability number of graphs* by Saieed Akbari,
-Arash Beikmohammadi, Sandi Klavžar, and Nazanin Movarraei (`arXiv:2108.12994v1`), inside
+Arash Beikmohammadi, Sandi Klavžar, and Nazanin Movarraei (`arXiv:2108.12994v2`), inside
 `namespace Papers.arxiv_2108_12994` under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`).
 
@@ -9,7 +11,7 @@ Arash Beikmohammadi, Sandi Klavžar, and Nazanin Movarraei (`arXiv:2108.12994v1`
 
 - **Title**: *On the chromatic vertex stability number of graphs*
 - **Authors**: Saieed Akbari, Arash Beikmohammadi, Sandi Klavžar, Nazanin Movarraei
-- **Source**: https://arxiv.org/abs/2108.12994 (`arXiv:2108.12994v1`)
+- **Source**: https://arxiv.org/abs/2108.12994 (`arXiv:2108.12994v2`)
 
 None.
 
@@ -18,7 +20,7 @@ None.
 - **Title**: *On the chromatic vertex stability number of graphs*
 - **Author(s)**: Saieed Akbari, Arash Beikmohammadi, Sandi Klavžar, Nazanin Movarraei
 - **Copyright**: Copyright © 2022 Saieed Akbari, Arash Beikmohammadi, Sandi Klavžar, Nazanin Movarraei (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.12994 (`arXiv:2108.12994`, formalized from `arXiv:2108.12994v1`); DOI: https://doi.org/10.1016/j.ejc.2021.103504; *European Journal of Combinatorics* 102 (2022), 103504
+- **Source**: https://arxiv.org/abs/2108.12994 (`arXiv:2108.12994`, formalized from `arXiv:2108.12994v2`); DOI: https://doi.org/10.1016/j.ejc.2021.103504; *European Journal of Combinatorics* 102 (2022), 103504
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

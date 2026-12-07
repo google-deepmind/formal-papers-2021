@@ -1,5 +1,7 @@
 # A Note on Carmichael Numbers in Residue Classes (`arXiv:2101.09906v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Carl Pomerance, *"A note on Carmichael numbers in residue classes"*,
 `arXiv:2101.09906v1` (`math.NT`, 2021). All definitions, intermediate constructions, sieve and
 group-subproduct lemmas, background sharpness results, and Matomäki's Theorem M are proved

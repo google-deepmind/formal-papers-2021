@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Adel Javanmard and Mohammad Mehrabi, "Adversarial robustness for latent models: Revisiting the
-robust-standard accuracies tradeoff", arXiv:2110.11950 (v1), https://arxiv.org/abs/2110.11950.
+robust-standard accuracies tradeoff", arXiv:2110.11950 (v2), https://arxiv.org/abs/2110.11950.
 Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -22,7 +22,7 @@ import TauCeti.Probability.Distributions.Gaussian.Transforms
 
 This module formalizes Theorem `thm: generative_new` from Section 3.2 and Appendix A.5 of Adel
 Javanmard and Mohammad Mehrabi, *"Adversarial robustness for latent models: Revisiting the
-robust-standard accuracies tradeoff"* (`arXiv:2110.11950v1`):
+robust-standard accuracies tradeoff"* (`arXiv:2110.11950v2`):
 
 1. `Papers.arxiv_2110_11950.boundaryRisk_glmBayesClassifier_le` and
    `Papers.arxiv_2110_11950.lpBoundaryRisk_glmBayesClassifier_le`: non-asymptotic upper bounds on

@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Mengmeng Song, Hongying Liu, Yong Xia,
 "On Local Minimizers of Quadratically Constrained Nonconvex Homogeneous Quadratic Optimization
-with at Most Two Constraints", arXiv:2107.05816 (v1), https://arxiv.org/abs/2107.05816.
+with at Most Two Constraints", arXiv:2107.05816 (v2), https://arxiv.org/abs/2107.05816.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,7 +23,7 @@ import PaperLib.Optimization.Conic.BrickmanPolyak
 # LICQ and First- and Second-Order Necessary Conditions for Local Non-Global Minimizers of (QQ2)
 
 Formalization of Section 3.2 and Section 4.1 of
-`HCDT_20200429.tex` (`arXiv:2107.05816v1`) on `EuclideanSpace ℝ n`:
+`HCDT_20200429.tex` (`arXiv:2107.05816v2`) on `EuclideanSpace ℝ n`:
 
 1. **Indefiniteness of `A₂ - A₁`**: under Slater feasibility
    `HasSlaterQQ2 A₁ A₂` and upper feasibility `HasStrictUpperQQ2 A₁ A₂`, the difference matrix
@@ -70,7 +70,7 @@ Formalizes Section 3.2 (`\label{s3.2}`: Lemma 3.7 `\label{re:indefinite}`, Theor
 `\label{th:LICQ}`, and the reduction when `\eqref{eq:as2ee}` fails) and Section 4.1
 (`\label{s4.1}`: Theorem 4.1 `\label{th:HCDT_l1}`, Theorem 4.2 `\label{th:HCDT_l}`, and
 Remark 4.3 at lines 783–791) of `HCDT_20200429.tex`
-(`arXiv:2107.05816v1`).
+(`arXiv:2107.05816v2`).
 
 ## Formalization Notes
 

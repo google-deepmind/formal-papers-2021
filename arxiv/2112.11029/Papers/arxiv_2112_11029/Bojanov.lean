@@ -23,7 +23,7 @@ import Mathlib.Topology.Semicontinuity.Basic
 
 This module formalizes Theorems 10.1 (`thm:bojanov`) and 10.2 (`thm:BojanovGeneral`) from
 Section 10 (*Preview of further applications*, `sec:preview`) of Bálint Farkas, Béla Nagy, and
-Szilárd Gy. Révész, *A homeomorphism theorem for sums of translates* (`arXiv:2112.11029v1`)
+Szilárd Gy. Révész, *A homeomorphism theorem for sums of translates* (`arXiv:2112.11029v3`)
 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Main declarations

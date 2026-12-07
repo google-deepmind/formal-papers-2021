@@ -1,14 +1,16 @@
 # Formalization of *Unified products for Jordan algebras. Applications*
 
-Formalization in Lean 4 of A. L. Agore and G. Militaru, *Unified products for Jordan algebras. Applications*, Journal of Pure and Applied Algebra (2023), `arXiv:2107.04970` (`arXiv:2107.04970v2`, `main.tex`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with no external axioms or conjecture hypotheses.
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization in Lean 4 of A. L. Agore and G. Militaru, *Unified products for Jordan algebras. Applications*, Journal of Pure and Applied Algebra (2023), `arXiv:2107.04970` (`arXiv:2107.04970v4`, `main.tex`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with no external axioms or conjecture hypotheses.
 
 ## Formalization Notes
 
-The notes below record mathematical statements in A. L. Agore and G. Militaru, *Unified products for Jordan algebras. Applications*, `arXiv:2107.04970v2` (`main.tex`), that do not hold as stated under the paper's standing hypotheses (a field `k` of characteristic `≠ 2`), together with formally verified counterexamples and amended formulations.
+The notes below record mathematical statements in A. L. Agore and G. Militaru, *Unified products for Jordan algebras. Applications*, `arXiv:2107.04970v4` (`main.tex`), that do not hold as stated under the paper's standing hypotheses (a field `k` of characteristic `≠ 2`), together with formally verified counterexamples and amended formulations.
 
 ### 1. Flag classification for abelian Jordan algebras (`main.tex:1033–1075`)
 
-- **Compiled location**: Section 2 (``), Example `A := k^n` immediately following Theorem `` (`main.tex:1033–1075` in `arXiv:2107.04970v2`).
+- **Compiled location**: Section 2 (``), Example `A := k^n` immediately following Theorem `` (`main.tex:1033–1075` in `arXiv:2107.04970v4`).
 - **Issue**:
   1. In defining `\mathcal{F}_1(k^n)` (`main.tex:1038–1040`) and `\mathcal{F}_2(k^n)` (`main.tex:1041–1044`) and stating `\mathcal{J}_{k^n}(k, k^n) \cong (\mathcal{F}_1(k^n)/\equiv_1) \sqcup (\mathcal{F}_1(k^n)/\equiv_2)` (`main.tex:1048–1050`, also miswriting `\mathcal{F}_1` for `\mathcal{F}_2` in the second summand), the example imposes only `(E1)`–`(E7)` and omits the polarization / missing relations `(E8)`.
   2. Over any reduced commutative ring `k` with `2` invertible (in particular, any field of characteristic `≠ 2`), condition `(E8)` forces:
@@ -21,7 +23,7 @@ The notes below record mathematical statements in A. L. Agore and G. Militaru, *
 
 ### 2. Simplicity in the `1`-dimensional base step of iterated crossed products (`main.tex:1228–1244`)
 
-- **Compiled location**: Section 3 (``), Corollary `` and its proof (`main.tex:1228–1244` in `arXiv:2107.04970v2`).
+- **Compiled location**: Section 3 (``), Corollary `` and its proof (`main.tex:1228–1244` in `arXiv:2107.04970v4`).
 - **Issue**:
   1. The proof's base case (`n = 1`, `main.tex:1238`) asserts that every `1`-dimensional Jordan algebra `A` over `k` satisfies `A ≅ k` and is simple.
   2. Over any field `k`, there are two non-isomorphic `1`-dimensional commutative Jordan algebras (`OneDimJordan k 0` with zero multiplication `x * y = 0`, and `OneDimJordan k 1 ≅ k`, proved in `oneDim_jordan_dichotomy` and `isEmpty_oneDimJordan_zero_equiv_one` in [`JordanQuotient.lean`](Papers/arxiv_2107_04970/JordanQuotient.lean)). Under the standard definition of simplicity (`IsSimpleJordanAlgebra`: nontrivial with `∃ x y, x * y ≠ 0` and no proper nonzero Jordan ideals, equivalent to `NonAssocAlgebra.IsSimple` via `isSimpleJordanAlgebra_iff_nonAssocSimple`), `OneDimJordan k 0` is not simple.
@@ -33,7 +35,7 @@ The notes below record mathematical statements in A. L. Agore and G. Militaru, *
 
 ### 3. Omitted `ε` factors and `ε = 0` bijection in `1`-dimensional non-abelian cohomology (`main.tex:1419–1455`, `161–162`, `276`)
 
-- **Compiled location**: Section 3 (``), Example `` (`main.tex:1408–1455`), together with the Abstract (`main.tex:161–162`) and Introduction (`main.tex:273–278`) of `arXiv:2107.04970v2`.
+- **Compiled location**: Section 3 (``), Example `` (`main.tex:1408–1455`), together with the Abstract (`main.tex:161–162`) and Introduction (`main.tex:273–278`) of `arXiv:2107.04970v4`.
 - **Issue**:
   1. The printed system (`main.tex:1419–1425`, captured literally by `SatisfiesPaperOneDimEqs`) includes the spurious equation `ε D(a_0) = D(a_0)` (`main.tex:1420`) and omits factors of `ε` in the `(CP5)` equations (`main.tex:1421–1424`), effectively specializing to `ε = 1` while claiming the system holds for `ε ∈ {0, 1}`.
   2. Setting `A = k^n_0` (abelian `n`-dimensional Jordan algebra) and `ε = 0`, `main.tex:1449–1454` asserts `H^2_nab(k_0, k^n_0) ≅ { D ∈ M_n(k) | 2 D^3 - 3 D^2 + D = 0 }`, claiming `a_0 = 0`, `D(a) + 2 D^2(a) = 3 D^2(a)`, and trivial equivalence `D' = D`. The Abstract (`161–162`) and Introduction (`276`) likewise state `H^2_nab(k, k^n) ≅ { D ∈ M_n(k) | 2 D^3 - 3 D^2 + D = 0 }` without specifying `k_1` (`ε = 1`).
@@ -56,16 +58,16 @@ The notes below record mathematical statements in A. L. Agore and G. Militaru, *
 - **Title**: *Unified products for Jordan algebras. Applications*
 - **Author(s)**: A. L. Agore, G. Militaru
 - **Copyright**: Copyright © 2023 A. L. Agore, G. Militaru (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.04970 (`arXiv:2107.04970v2`); DOI: https://doi.org/10.1016/j.jpaa.2022.107268; Journal of Pure and Applied Algebra
+- **Source**: https://arxiv.org/abs/2107.04970 (`arXiv:2107.04970v4`); DOI: https://doi.org/10.1016/j.jpaa.2022.107268; Journal of Pure and Applied Algebra
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- Every compiled definition, construction, proposition, theorem, corollary, and mathematical example in `main.tex` (`arXiv:2107.04970v2`) is formalized inside `namespace Papers.arxiv_2107_04970` on canonical `Mathlib` and `PaperLib` carriers (`CommJordan.IsRightAction`, `CommJordan.IsLeftAction`, `CommJordan.Abelian`, `CommJordan.IsMatchedPair`, `CommJordan.Bicrossed`, `CommJordan.JordanIdeal`, `SpinFactor`, `NormSymAlg`, `LinearMap.BilinAlg`, `NonAssocAlgebra.IsSimple`).
+- Every compiled definition, construction, proposition, theorem, corollary, and mathematical example in `main.tex` (`arXiv:2107.04970v4`) is formalized inside `namespace Papers.arxiv_2107_04970` on canonical `Mathlib` and `PaperLib` carriers (`CommJordan.IsRightAction`, `CommJordan.IsLeftAction`, `CommJordan.Abelian`, `CommJordan.IsMatchedPair`, `CommJordan.Bicrossed`, `CommJordan.JordanIdeal`, `SpinFactor`, `NormSymAlg`, `LinearMap.BilinAlg`, `NonAssocAlgebra.IsSimple`).
 - All declarations compile cleanly under standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`).
-- Three mathematical inaccuracies in `arXiv:2107.04970v2` (concerning omitted `(E8)` compatibility relations in the abelian flag classification, strict simplicity in the `1`-dimensional base case of iterated crossed products, and omitted `ε` factors / `ε = 0` claims in `1`-dimensional non-abelian cohomology) are formally shown not to hold as stated via counterexample on genuine Jordan algebras and amended in the corresponding modules; see `## Formalization Notes`.
+- Three mathematical inaccuracies in `arXiv:2107.04970v4` (concerning omitted `(E8)` compatibility relations in the abelian flag classification, strict simplicity in the `1`-dimensional base case of iterated crossed products, and omitted `ε` factors / `ε = 0` claims in `1`-dimensional non-abelian cohomology) are formally shown not to hold as stated via counterexample on genuine Jordan algebras and amended in the corresponding modules; see `## Formalization Notes`.
 
 ## Module Map
 

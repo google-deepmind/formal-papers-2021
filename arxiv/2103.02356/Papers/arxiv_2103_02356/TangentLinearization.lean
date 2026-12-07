@@ -14,7 +14,7 @@ public import PaperLib.Analysis.Matrix.SingularSubspacePerturbation
 public import Papers.arxiv_2103_02356.IHTAlgorithms
 
 /-!
-# Fixed-Support Tangent Spaces, Commutation, and Projection Linearization (`arXiv:2103.02356v1`)
+# Fixed-Support Tangent Spaces, Commutation, and Projection Linearization (`arXiv:2103.02356v2`)
 
 Formalizes the fixed-support low-rank variety tangent space `T_{X^*} \mathcal{M}_{k,S^*}`,
 commutation of row-support restriction `D_{S^*}` with the rank-`k` tangent projector
@@ -31,7 +31,7 @@ and first-order quadratic linearization of `\mathbf{P}_{\mathcal{M}_k}` and
 - `norm_sub_lowRankProj_sub_lowRankTangentProj_le`,
   `norm_sub_quasiProj_sub_fixedSupportTangentProj_le`.
 
-## Source correspondence (`main.tex`, `arXiv:2103.02356v1`)
+## Source correspondence (`main.tex`, `arXiv:2103.02356v2`)
 
 - Fixed-support manifold & projection linearization (Proposition 2.6 & Proposition 3.3,
   lines 374–398, 512–525): `fixedSupportTangentSubspace`, `fixedSupportTangentProj`,

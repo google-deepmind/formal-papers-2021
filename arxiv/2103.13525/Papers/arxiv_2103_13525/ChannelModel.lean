@@ -16,7 +16,7 @@ import TauCeti.Probability.Moments.Covariance
 /-!
 # RIS Wireless System and Channel Models
 
-Formalizes Section II (`Lopez_Martinez_WCL2021-0814.tex`, `arXiv:2103.13525v1`) of Vega Sánchez,
+Formalizes Section II (`Lopez_Martinez_WCL2021-0814.tex`, `arXiv:2103.13525v2`) of Vega Sánchez,
 Urquiza-Aguiar, Paredes Paredes, and López-Martínez, modeling a reconfigurable intelligent surface
 (RIS)-assisted wireless link from an `M`-antenna transmitter to a single-antenna receiver through
 an `N`-element RIS, using only standard Lean axioms.

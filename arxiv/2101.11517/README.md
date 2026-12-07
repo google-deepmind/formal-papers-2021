@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2101.11517`: Investigating Bi-Level Optimization for Learning and Vision from a Unified Perspective: A Survey and Beyond
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 1. **Section VIII-B, Property (1) & Theorem 1 (`Clean.tex` lines 1556–1598)**:
@@ -54,7 +56,7 @@
 - **Title**: *Investigating Bi-Level Optimization for Learning and Vision from a Unified Perspective: A Survey and Beyond*
 - **Author(s)**: Risheng Liu, Jiaxin Gao, Jin Zhang, Deyu Meng, Zhouchen Lin
 - **Copyright**: Copyright © 2021 Risheng Liu, Jiaxin Gao, Jin Zhang, Deyu Meng, Zhouchen Lin (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.11517 (`arXiv:2101.11517`, submitted 2021-01-27, updated 2021-09-28); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2101.11517 (`arXiv:2101.11517v3`, submitted 2021-01-27, updated 2021-09-28); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

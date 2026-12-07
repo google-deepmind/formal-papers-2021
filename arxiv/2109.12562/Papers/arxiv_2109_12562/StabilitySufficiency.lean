@@ -74,14 +74,13 @@ def plantList (net : WncsNetwork) (F : Fin net.M → Finset (Fin net.N)) (m : Fi
 
 /-- Definitional unfolding of `plantList`. -/
 lemma plantList_def (net : WncsNetwork) (F : Fin net.M → Finset (Fin net.N)) (m : Fin net.M) :
-    plantList net F m = (List.finRange net.N).filter fun i ↦ decide (i ∈ F m) := by
-  unfold plantList; rfl
+    plantList net F m = (List.finRange net.N).filter fun i ↦ decide (i ∈ F m) := by rfl
 
 @[simp, grind =]
 lemma mem_plantList_iff (net : WncsNetwork) (F : Fin net.M → Finset (Fin net.N))
     (m : Fin net.M) (i : Fin net.N) :
     i ∈ plantList net F m ↔ i ∈ F m := by
-  rw [plantList_def]
+  rw [plantList_def net]
   simp
 
 lemma nodup_plantList (net : WncsNetwork) (F : Fin net.M → Finset (Fin net.N)) (m : Fin net.M) :
@@ -95,8 +94,7 @@ def maxWait (net : WncsNetwork) : ℕ :=
 
 /-- Definitional unfolding of `maxWait`. -/
 lemma maxWait_def (net : WncsNetwork) :
-    maxWait net = Finset.univ.sup fun i : Fin net.N ↦ (net.plants i).v := by
-  unfold maxWait; rfl
+    maxWait net = Finset.univ.sup fun i : Fin net.N ↦ (net.plants i).v := by rfl
 
 lemma le_maxWait (net : WncsNetwork) (i : Fin net.N) : (net.plants i).v ≤ maxWait net := by
   rw [maxWait_def]
@@ -228,20 +226,19 @@ def persistentPolicy (net : WncsNetwork) (F : Fin net.M → Finset (Fin net.N))
 lemma persistentPolicy_def (net : WncsNetwork) (F : Fin net.M → Finset (Fin net.N))
     (hF : IsUnstablePartition net F) :
     persistentPolicy net F hF =
-      ⟨persistentInit net F, persistentAct net F hF, persistentStep net F⟩ := by
-  unfold persistentPolicy; rfl
+      ⟨persistentInit net F, persistentAct net F hF, persistentStep net F⟩ := by rfl
 
 @[simp] lemma persistentPolicy_init (net : WncsNetwork) (F : Fin net.M → Finset (Fin net.N))
     (hF : IsUnstablePartition net F) :
-    (persistentPolicy net F hF).init = persistentInit net F := by rw [persistentPolicy_def]
+    (persistentPolicy net F hF).init = persistentInit net F := by rfl
 
 @[simp] lemma persistentPolicy_act (net : WncsNetwork) (F : Fin net.M → Finset (Fin net.N))
     (hF : IsUnstablePartition net F) :
-    (persistentPolicy net F hF).act = persistentAct net F hF := by rw [persistentPolicy_def]
+    (persistentPolicy net F hF).act = persistentAct net F hF := by rfl
 
 @[simp] lemma persistentPolicy_step (net : WncsNetwork) (F : Fin net.M → Finset (Fin net.N))
     (hF : IsUnstablePartition net F) :
-    (persistentPolicy net F hF).step = persistentStep net F := by rw [persistentPolicy_def]
+    (persistentPolicy net F hF).step = persistentStep net F := by rfl
 
 lemma persistentAct_link_iff (net : WncsNetwork) (F : Fin net.M → Finset (Fin net.N))
     (hF : IsUnstablePartition net F) (s : PersistentState net F) (i : Fin net.N) (m : Fin net.M) :
@@ -310,15 +307,14 @@ lemma freqStep_def (net : WncsNetwork) (F : Fin net.M → Finset (Fin net.N)) (m
 lemma freqRunFrom_zero (net : WncsNetwork) (F : Fin net.M → Finset (Fin net.N))
     (m : Fin net.M) (st₀ : PersistentFreqState (plantList net F m).length (maxWait net))
     (b c : ℕ → Fin net.N → Bool) :
-    freqRunFrom net F m st₀ b c 0 = st₀ := by unfold freqRunFrom; rfl
+    freqRunFrom net F m st₀ b c 0 = st₀ := by rfl
 
 @[simp]
 lemma freqRunFrom_succ (net : WncsNetwork) (F : Fin net.M → Finset (Fin net.N))
     (m : Fin net.M) (st₀ : PersistentFreqState (plantList net F m).length (maxWait net))
     (b c : ℕ → Fin net.N → Bool) (t : ℕ) :
     freqRunFrom net F m st₀ b c (t + 1) =
-      freqStep net F m (freqRunFrom net F m st₀ b c t) (b t) (c t) := by
-  conv_lhs => unfold freqRunFrom
+      freqStep net F m (freqRunFrom net F m st₀ b c t) (b t) (c t) := by rfl
 
 lemma freqStep_eq_of_eq_on (net : WncsNetwork) (F : Fin net.M → Finset (Fin net.N))
     (m : Fin net.M) (st : PersistentFreqState (plantList net F m).length (maxWait net))
@@ -326,7 +322,7 @@ lemma freqStep_eq_of_eq_on (net : WncsNetwork) (F : Fin net.M → Finset (Fin ne
     (hβ : st.stage = .uplink → β₁ (plantList net F m)[st.idx] = β₂ (plantList net F m)[st.idx])
     (hγ : st.stage = .downlink → γ₁ (plantList net F m)[st.idx] = γ₂ (plantList net F m)[st.idx]) :
     freqStep net F m st β₁ γ₁ = freqStep net F m st β₂ γ₂ := by
-  unfold freqStep
+  rw [freqStep_def net F m st β₁ γ₁, freqStep_def net F m st β₂ γ₂]
   cases hst : st.stage with
   | uplink => dsimp only; rw [hβ hst]
   | downlink => dsimp only; rw [hγ hst]
@@ -530,32 +526,29 @@ def localShockFun {net : WncsNetwork} {Ω : Type*} [MeasurableSpace Ω] {P : Mea
 @[simp]
 lemma localShockFun_init {net : WncsNetwork} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     (R : WncsRealization net Ω P) (ω : Ω) :
-    localShockFun R (Sum.inl ()) ω = fun i ↦ (R.x0 i ω, R.es0 i ω) := by
-  unfold localShockFun; rfl
+    localShockFun R (Sum.inl ()) ω = fun i ↦ (R.x0 i ω, R.es0 i ω) := by rfl
 
 @[simp]
 lemma localShockFun_w {net : WncsNetwork} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     (R : WncsRealization net Ω P) (i : Fin net.N) (k : ℕ) (ω : Ω) :
-    localShockFun R (Sum.inr (Sum.inl (i, k))) ω = R.w i k ω := by
-  unfold localShockFun; rfl
+    localShockFun R (Sum.inr (Sum.inl (i, k))) ω = R.w i k ω := by rfl
 
 @[simp]
 lemma localShockFun_v {net : WncsNetwork} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     (R : WncsRealization net Ω P) (i : Fin net.N) (k : ℕ) (ω : Ω) :
-    localShockFun R (Sum.inr (Sum.inr (Sum.inl (i, k)))) ω = R.v i (k + 1) ω := by
-  unfold localShockFun; rfl
+    localShockFun R (Sum.inr (Sum.inr (Sum.inl (i, k)))) ω = R.v i (k + 1) ω := by rfl
 
 @[simp]
 lemma localShockFun_chS {net : WncsNetwork} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     (R : WncsRealization net Ω P) (m : Fin net.M) (i : Fin net.N) (k : ℕ) (ω : Ω) :
-    localShockFun R (Sum.inr (Sum.inr (Sum.inr (Sum.inl (m, i, k))))) ω = R.chS m i k ω := by
-  unfold localShockFun; rfl
+    localShockFun R (Sum.inr (Sum.inr (Sum.inr (Sum.inl (m, i, k))))) ω = R.chS m i k ω :=
+  by rfl
 
 @[simp]
 lemma localShockFun_chC {net : WncsNetwork} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     (R : WncsRealization net Ω P) (m : Fin net.M) (i : Fin net.N) (k : ℕ) (ω : Ω) :
-    localShockFun R (Sum.inr (Sum.inr (Sum.inr (Sum.inr (m, i, k))))) ω = R.chC m i k ω := by
-  unfold localShockFun; rfl
+    localShockFun R (Sum.inr (Sum.inr (Sum.inr (Sum.inr (m, i, k))))) ω = R.chC m i k ω :=
+  by rfl
 
 lemma aemeasurable_localShockFun {net : WncsNetwork} {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} (R : WncsRealization net Ω P) (idx : WncsShockIdx net.N net.M) :

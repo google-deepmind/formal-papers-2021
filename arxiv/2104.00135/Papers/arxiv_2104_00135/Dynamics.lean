@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Amie Albrecht, Phil Howlett, Peter Pudney
    (compiled TeX header order: Phil Howlett, Peter Pudney, Amie Albrecht), "Optimal driving
    strategies for a fleet of trains on level track with prescribed intermediate signal times and
-   safe separation", arXiv:2104.00135v2, https://arxiv.org/abs/2104.00135.
+   safe separation", arXiv:2104.00135v4, https://arxiv.org/abs/2104.00135.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -30,7 +30,7 @@ import Mathlib.Topology.Order.IntermediateValue
 # Track Geometry, Point-Mass Train Equations of Motion, and Auxiliary Speed Functions
 
 This module formalizes the physical and analytical foundations of point-mass train control on a
-partitioned track from `arXiv:2104.00135v2` under standard Lean axioms: track partitions and
+partitioned track from `arXiv:2104.00135v4` under standard Lean axioms: track partitions and
 overlapping signal segments ($\mathfrak{S}_j = [x_{j-1}, x_{j+1}]$), general convex-power
 resistance $r(v)$ with auxiliary functions $\varphi(v) = v r(v)$, $\psi(v) = v^2 r'(v)$ and optimal
 speeds $U_b, U_s, U_s^\dag$, full train performance models $(r, H, K)$ with limiting speed
@@ -49,24 +49,24 @@ speed-domain phase integrals), and the position-to-time bijection `elapsedTimePr
 
 ## Source correspondence
 
-* `arXiv:2104.00135v2` (`tsft_arxiv_20220211.tex`):
-  * §1.1–§1.2 (``, ``), §10 Table `\ref{tab3}`: `TrackPartition`,
+* `arXiv:2104.00135v4` (`tsft_arxiv_20220616.tex`):
+  * §1.1–§1.2 (lines 154–163), §10 Table 3 (lines 611–630): `TrackPartition`,
     `TrackPartition.trackLength`, `TrackPartition.sectionLength`, `TrackPartition.signalSegment`,
     `TrackPartition.signalSegment_eq_union`, `glasgowEdinburghTrack`.
-  * §1.3 (``, `\ref{em:vx}`–`\ref{em:c}`): `TrainResistance`, `TrainResistance.phi`,
+  * §1.3 (lines 164–180), Eqs. (1)–(3): `TrainResistance`, `TrainResistance.phi`,
     `TrainResistance.psi`, `TrainResistance.strictMonoOn_resistance`,
     `TrainResistance.strictMonoOn_psi`, `RealisticTrajectory`, `tractiveCost`.
-  * §1.4 (``, `\ref{dxav}`–`\ref{usd}`), Appendix A.1 (``,
-    `\ref{obs}`–`\ref{ospsd}`): `TrainResistance.brakingSpeed`, `TrainResistance.switchingSpeed`,
+  * §1.4 (lines 181–240), Eqs. (6)–(13), Appendix A.1 (lines 1328–1411), Eqs. (59)–(61):
+    `TrainResistance.brakingSpeed`, `TrainResistance.switchingSpeed`,
     `TrainResistance.rapidSwitchingSpeed`, `TrainResistance.rapidSwitchingSpeed_brakingSpeed`,
     `TrainResistance.psi_eq_rapidTransit_iff`, `TrainResistance.lt_rapidTransit_drivingSpeed_iff`,
     `accelTimeIntegrand`, `accelDistIntegrand`, `accelCostIntegrand`, `coastTimeIntegrand`,
     `coastDistIntegrand`, `brakeTimeIntegrand`, `brakeDistIntegrand`.
-  * §1.10 (``), §10 (``, ``): `TrainPerformance`,
+  * §1.10 (lines 317–334), §10 (lines 606–645): `TrainPerformance`,
     `TrainPerformance.vSup`, `davisResistance`, `powerLimitedBound`, `powerLimitedTrain`,
     `class385Train`, `altTrain`, `class385Train_vSup_bounds`,
     `class385Train_brakingSpeed_thirty_bounds`.
-  * §11.1 (``, `\ref{tet}`): `elapsedTimeProfile`,
+  * §11.1 (lines 1124–1147), Eq. (42): `elapsedTimeProfile`,
     `hasDerivWithinAt_elapsedTimeProfile`, `strictMonoOn_elapsedTimeProfile`,
     `bijOn_elapsedTimeProfile`, `RealisticTrajectory.elapsed_eq_elapsedTimeProfile` (piecewise
     phase integrals and inverse speed profiles in `SectionProfile.lean`).
@@ -76,7 +76,7 @@ speed-domain phase integrals), and the position-to-time bijection `elapsedTimePr
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2104_00135
 
@@ -103,11 +103,11 @@ def segmentMidIdx {n : ℕ} (j : Fin (n - 1)) : Fin (n + 1) := ⟨j.val + 1, by 
 def segmentEndIdx {n : ℕ} (j : Fin (n - 1)) : Fin (n + 1) := ⟨j.val + 2, by omega⟩
 
 @[simp, grind =]
-theorem val_segmentStartIdx {n : ℕ} (j : Fin (n - 1)) : (segmentStartIdx j).val = j.val := rfl
+theorem val_segmentStartIdx {n : ℕ} (j : Fin (n - 1)) : (segmentStartIdx j).val = j.val := by rfl
 @[simp, grind =]
-theorem val_segmentMidIdx {n : ℕ} (j : Fin (n - 1)) : (segmentMidIdx j).val = j.val + 1 := rfl
+theorem val_segmentMidIdx {n : ℕ} (j : Fin (n - 1)) : (segmentMidIdx j).val = j.val + 1 := by rfl
 @[simp, grind =]
-theorem val_segmentEndIdx {n : ℕ} (j : Fin (n - 1)) : (segmentEndIdx j).val = j.val + 2 := rfl
+theorem val_segmentEndIdx {n : ℕ} (j : Fin (n - 1)) : (segmentEndIdx j).val = j.val + 2 := by rfl
 
 /-- Strict ordering between the start and midpoint indices of an interior signal segment. -/
 theorem segmentStartIdx_lt_mid {n : ℕ} (j : Fin (n - 1)) :
@@ -135,7 +135,7 @@ theorem signalPos_castSucc_lt_succ (P : TrackPartition n) (j : Fin n) :
 /-- Total track length $X = x_n$ of the partitioned corridor. -/
 def trackLength (P : TrackPartition n) : ℝ := P.signalPos (Fin.last n)
 /-- Unfolding lemma for `TrackPartition.trackLength`. -/
-theorem trackLength_def (P : TrackPartition n) : P.trackLength = P.signalPos (Fin.last n) := rfl
+theorem trackLength_def (P : TrackPartition n) : P.trackLength = P.signalPos (Fin.last n) := by rfl
 /-- Total track length is always non-negative. -/
 theorem trackLength_nonneg (P : TrackPartition n) : 0 ≤ P.trackLength :=
   P.signalPos_nonneg (Fin.last n)
@@ -153,7 +153,7 @@ def sectionLength (P : TrackPartition n) (j : Fin n) : ℝ :=
   P.signalPos j.succ - P.signalPos j.castSucc
 /-- Unfolding lemma for `TrackPartition.sectionLength`. -/
 theorem sectionLength_def (P : TrackPartition n) (j : Fin n) :
-    P.sectionLength j = P.signalPos j.succ - P.signalPos j.castSucc := rfl
+    P.sectionLength j = P.signalPos j.succ - P.signalPos j.castSucc := by rfl
 /-- Every track section has strictly positive length. -/
 theorem sectionLength_pos (P : TrackPartition n) (j : Fin n) : 0 < P.sectionLength j :=
   sub_pos.mpr (P.signalPos_castSucc_lt_succ j)
@@ -180,7 +180,7 @@ def signalSegment (P : TrackPartition n) (j : Fin (n - 1)) : Set ℝ :=
 /-- Unfolding lemma for `TrackPartition.signalSegment`. -/
 theorem signalSegment_def (P : TrackPartition n) (j : Fin (n - 1)) :
     P.signalSegment j =
-      Set.Icc (P.signalPos (segmentStartIdx j)) (P.signalPos (segmentEndIdx j)) := rfl
+      Set.Icc (P.signalPos (segmentStartIdx j)) (P.signalPos (segmentEndIdx j)) := by rfl
 
 /-- Decomposition $[x_{j-1}, x_j] \cup [x_j, x_{j+1}] = [x_{j-1}, x_{j+1}]$ of each interior
 signal-location segment into its two constituent adjacent track sections. -/
@@ -195,40 +195,40 @@ end TrackPartition
 /-- Nominal station coordinates (in metres) on the Glasgow Queen Street to Edinburgh Waverley
 corridor: GLQ ($0$), BBG ($5140$), LNZ ($9980$), CRO ($18350$), FKK ($34820$), PMT ($40250$),
 LIN ($47590$), WGJ ($55610$), HYM ($73010$), and EDB ($75700$). -/
-def glasgowEdinburghPos : Fin 10 → ℝ :=
+@[expose] def glasgowEdinburghPos : Fin 10 → ℝ :=
   ![0, 5140, 9980, 18350, 34820, 40250, 47590, 55610, 73010, 75700]
 
 /-- Concrete 9-section `TrackPartition` for the Glasgow Queen Street to Edinburgh Waverley
 corridor. -/
-def glasgowEdinburghTrack : TrackPartition 9 where
+@[expose] def glasgowEdinburghTrack : TrackPartition 9 where
   signalPos := glasgowEdinburghPos
   signalPos_zero := by simp [glasgowEdinburghPos]
   strictMono_signalPos := Fin.strictMono_iff_lt_succ.mpr fun j ↦ by
     fin_cases j <;> norm_num [glasgowEdinburghPos]
 
-@[simp, grind =] theorem glasgowEdinburghTrack_signalPos_zero :
-    glasgowEdinburghTrack.signalPos 0 = 0 := rfl
+@[grind =] theorem glasgowEdinburghTrack_signalPos_zero :
+    glasgowEdinburghTrack.signalPos 0 = 0 := by rfl
 @[simp, grind =] theorem glasgowEdinburghTrack_signalPos_one :
-    glasgowEdinburghTrack.signalPos 1 = 5140 := rfl
+    glasgowEdinburghTrack.signalPos 1 = 5140 := by rfl
 @[simp, grind =] theorem glasgowEdinburghTrack_signalPos_two :
-    glasgowEdinburghTrack.signalPos 2 = 9980 := rfl
+    glasgowEdinburghTrack.signalPos 2 = 9980 := by rfl
 @[simp, grind =] theorem glasgowEdinburghTrack_signalPos_three :
-    glasgowEdinburghTrack.signalPos 3 = 18350 := rfl
+    glasgowEdinburghTrack.signalPos 3 = 18350 := by rfl
 @[simp, grind =] theorem glasgowEdinburghTrack_signalPos_four :
-    glasgowEdinburghTrack.signalPos 4 = 34820 := rfl
+    glasgowEdinburghTrack.signalPos 4 = 34820 := by rfl
 @[simp, grind =] theorem glasgowEdinburghTrack_signalPos_five :
-    glasgowEdinburghTrack.signalPos 5 = 40250 := rfl
+    glasgowEdinburghTrack.signalPos 5 = 40250 := by rfl
 @[simp, grind =] theorem glasgowEdinburghTrack_signalPos_six :
-    glasgowEdinburghTrack.signalPos 6 = 47590 := rfl
+    glasgowEdinburghTrack.signalPos 6 = 47590 := by rfl
 @[simp, grind =] theorem glasgowEdinburghTrack_signalPos_seven :
-    glasgowEdinburghTrack.signalPos 7 = 55610 := rfl
+    glasgowEdinburghTrack.signalPos 7 = 55610 := by rfl
 @[simp, grind =] theorem glasgowEdinburghTrack_signalPos_eight :
-    glasgowEdinburghTrack.signalPos 8 = 73010 := rfl
+    glasgowEdinburghTrack.signalPos 8 = 73010 := by rfl
 @[simp, grind =] theorem glasgowEdinburghTrack_signalPos_nine :
-    glasgowEdinburghTrack.signalPos 9 = 75700 := rfl
+    glasgowEdinburghTrack.signalPos 9 = 75700 := by rfl
 /-- Total length of the Glasgow Queen Street to Edinburgh Waverley corridor ($75\,700\text{ m}$). -/
 @[simp, grind =] theorem glasgowEdinburghTrack_trackLength :
-    glasgowEdinburghTrack.trackLength = 75700 := rfl
+    glasgowEdinburghTrack.trackLength = 75700 := by rfl
 
 /-! ### General Resistance Model and Auxiliary Speed Functions -/
 
@@ -257,11 +257,11 @@ noncomputable def psi (R : TrainResistance) (v : ℝ) : ℝ := v ^ 2 * deriv R.r
 /-- Derivative $\varphi'(v)$ of $\varphi(v) = v r(v)$. -/
 noncomputable def phiDeriv (R : TrainResistance) (v : ℝ) : ℝ := deriv R.phi v
 /-- Unfolding lemma for `TrainResistance.phi`. -/
-theorem phi_def (R : TrainResistance) (v : ℝ) : R.phi v = v * R.resistance v := rfl
+theorem phi_def (R : TrainResistance) (v : ℝ) : R.phi v = v * R.resistance v := by rfl
 /-- Unfolding lemma for `TrainResistance.psi`. -/
-theorem psi_def (R : TrainResistance) (v : ℝ) : R.psi v = v ^ 2 * deriv R.resistance v := rfl
+theorem psi_def (R : TrainResistance) (v : ℝ) : R.psi v = v ^ 2 * deriv R.resistance v := by rfl
 /-- Unfolding lemma for `TrainResistance.phiDeriv`. -/
-theorem phiDeriv_def (R : TrainResistance) (v : ℝ) : R.phiDeriv v = deriv R.phi v := rfl
+theorem phiDeriv_def (R : TrainResistance) (v : ℝ) : R.phiDeriv v = deriv R.phi v := by rfl
 @[simp, grind =] theorem phi_zero (R : TrainResistance) : R.phi 0 = 0 := by simp [phi]
 @[simp, grind =] theorem psi_zero (R : TrainResistance) : R.psi 0 = 0 := by simp [psi]
 /-- Continuity of $r$ on $[0, \infty)$. -/
@@ -377,22 +377,31 @@ theorem deriv_resistance_pos (R : TrainResistance) {v : ℝ} (hv : 0 < v) :
 
 /-- Optimal braking speed $U_b(v) = \psi(v) / \varphi'(v)$ at which a long-haul optimal strategy
 switches from coasting to maximum braking. -/
-noncomputable def brakingSpeed (R : TrainResistance) (v : ℝ) : ℝ := R.psi v / R.phiDeriv v
+noncomputable def brakingSpeed (R : TrainResistance) (v : ℝ) : ℝ :=
+  if v = 0 then 0 else R.psi v / R.phiDeriv v
 /-- Unfolding lemma for `TrainResistance.brakingSpeed`. -/
 theorem brakingSpeed_def (R : TrainResistance) (v : ℝ) :
-    R.brakingSpeed v = R.psi v / R.phiDeriv v := rfl
+    R.brakingSpeed v = if v = 0 then 0 else R.psi v / R.phiDeriv v := by rfl
+/-- Positive-speed quotient formula $U_b(v) = \psi(v) / \varphi'(v)$ for $v > 0$. -/
+theorem brakingSpeed_of_pos (R : TrainResistance) {v : ℝ} (hv : 0 < v) :
+    R.brakingSpeed v = R.psi v / R.phiDeriv v := by rw [R.brakingSpeed_def]; simp [hv.ne']
 @[simp, grind =]
-theorem brakingSpeed_zero (R : TrainResistance) : R.brakingSpeed 0 = 0 := by simp [brakingSpeed]
+theorem brakingSpeed_zero (R : TrainResistance) : R.brakingSpeed 0 = 0 := by
+  rw [R.brakingSpeed_def]; simp
 /-- Non-negativity $U_b(v) \ge 0$ for all $v \ge 0$. -/
-theorem brakingSpeed_nonneg (R : TrainResistance) {v : ℝ} (hv : 0 ≤ v) : 0 ≤ R.brakingSpeed v :=
-  div_nonneg (R.psi_nonneg hv) (R.phiDeriv_nonneg hv)
+theorem brakingSpeed_nonneg (R : TrainResistance) {v : ℝ} (hv : 0 ≤ v) : 0 ≤ R.brakingSpeed v := by
+  rcases eq_or_lt_of_le hv with rfl | hv_pos
+  · simp
+  · rw [R.brakingSpeed_of_pos hv_pos]
+    exact div_nonneg (R.psi_nonneg hv) (R.phiDeriv_nonneg hv)
 /-- Strict positivity $U_b(v) > 0$ for every positive driving speed $v > 0$. -/
-theorem brakingSpeed_pos (R : TrainResistance) {v : ℝ} (hv : 0 < v) : 0 < R.brakingSpeed v :=
-  div_pos (R.psi_pos hv) (R.phiDeriv_pos hv)
+theorem brakingSpeed_pos (R : TrainResistance) {v : ℝ} (hv : 0 < v) : 0 < R.brakingSpeed v := by
+  rw [R.brakingSpeed_of_pos hv]
+  exact div_pos (R.psi_pos hv) (R.phiDeriv_pos hv)
 /-- Exact gap formula $v - U_b(v) = \varphi(v) / \varphi'(v)$ for $v > 0$. -/
 theorem sub_brakingSpeed (R : TrainResistance) {v : ℝ} (hv : 0 < v) :
     v - R.brakingSpeed v = R.phi v / R.phiDeriv v := by
-  rw [brakingSpeed, sub_div' (R.phiDeriv_pos hv).ne', ← R.phi_add_psi hv.le]; ring
+  rw [R.brakingSpeed_of_pos hv, sub_div' (R.phiDeriv_pos hv).ne', ← R.phi_add_psi hv.le]; ring
 /-- The optimal braking speed is strictly below the driving speed: $U_b(v) < v$ for $v > 0$. -/
 theorem brakingSpeed_lt_self (R : TrainResistance) {v : ℝ} (hv : 0 < v) :
     R.brakingSpeed v < v := by
@@ -401,7 +410,7 @@ theorem brakingSpeed_lt_self (R : TrainResistance) {v : ℝ} (hv : 0 < v) :
 /-- First-order optimality cancellation $\varphi'(v) U_b(v) - \psi(v) = 0$ for $v > 0$. -/
 theorem phiDeriv_mul_brakingSpeed_sub_psi (R : TrainResistance) {v : ℝ} (hv : 0 < v) :
     R.phiDeriv v * R.brakingSpeed v - R.psi v = 0 := by
-  rw [brakingSpeed, mul_div_cancel₀ _ (R.phiDeriv_pos hv).ne', sub_self]
+  rw [R.brakingSpeed_of_pos hv, mul_div_cancel₀ _ (R.phiDeriv_pos hv).ne', sub_self]
 /-- Reciprocal gap identity $\varphi(v) / (v - U_b(v)) = \varphi'(v)$ for $v > 0$. -/
 theorem phi_div_sub_brakingSpeed (R : TrainResistance) {v : ℝ} (hv : 0 < v) :
     R.phi v / (v - R.brakingSpeed v) = R.phiDeriv v := by
@@ -415,14 +424,14 @@ noncomputable def switchingSpeed (R : TrainResistance) (v w : ℝ) : ℝ :=
 /-- Unfolding lemma for `TrainResistance.switchingSpeed`. -/
 theorem switchingSpeed_def (R : TrainResistance) (v w : ℝ) :
     R.switchingSpeed v w =
-      if v = w then v else (R.psi v - R.psi w) / (R.phiDeriv v - R.phiDeriv w) := rfl
+      if v = w then v else (R.psi v - R.psi w) / (R.phiDeriv v - R.phiDeriv w) := by rfl
 /-- Diagonal identity $U_s(v, v) = v$. -/
 @[simp, grind =] theorem switchingSpeed_self (R : TrainResistance) (v : ℝ) :
     R.switchingSpeed v v = v := by simp [switchingSpeed]
 /-- Distinct-speed quotient formula for `TrainResistance.switchingSpeed`. -/
 theorem switchingSpeed_of_ne (R : TrainResistance) {v w : ℝ} (hvw : v ≠ w) :
     R.switchingSpeed v w = (R.psi v - R.psi w) / (R.phiDeriv v - R.phiDeriv w) := by
-  simp [switchingSpeed, hvw]
+  rw [R.switchingSpeed_def]; simp [hvw]
 /-- Symmetry $U_s(v, w) = U_s(w, v)$ of the section-transition switching speed. -/
 theorem switchingSpeed_comm (R : TrainResistance) (v w : ℝ) :
     R.switchingSpeed v w = R.switchingSpeed w v := by
@@ -478,7 +487,7 @@ noncomputable def rapidSwitchingSpeed (R : TrainResistance) (u v w : ℝ) : ℝ 
 /-- Unfolding lemma for `TrainResistance.rapidSwitchingSpeed`. -/
 theorem rapidSwitchingSpeed_def (R : TrainResistance) (u v w : ℝ) :
     R.rapidSwitchingSpeed u v w =
-      (R.phi w * u / (w - u) - R.psi v) / (R.phi w / (w - u) - R.phiDeriv v) := rfl
+      (R.phi w * u / (w - u) - R.psi v) / (R.phi w / (w - u) - R.phiDeriv v) := by rfl
 /-- Strict positivity of the denominator $\varphi(w) / (w - u) - \varphi'(v) > 0$ when
 $0 \le v < w$ and $U_b(w) \le u < w$. -/
 theorem rapidSwitchingSpeed_denom_pos (R : TrainResistance) {u v w : ℝ}
@@ -512,7 +521,7 @@ theorem rapidSwitchingSpeed_brakingSpeed (R : TrainResistance) {v w : ℝ} (hw :
     calc R.phi w * R.brakingSpeed w / (w - R.brakingSpeed w)
         = (R.phi w / (w - R.brakingSpeed w)) * R.brakingSpeed w := by ring
       _ = R.phiDeriv w * (R.psi w / R.phiDeriv w) := by
-          rw [R.phi_div_sub_brakingSpeed hw, brakingSpeed]
+          rw [R.phi_div_sub_brakingSpeed hw, R.brakingSpeed_of_pos hw]
       _ = R.psi w := mul_div_cancel₀ _ (R.phiDeriv_pos hw).ne'
   rw [rapidSwitchingSpeed, hnum, R.phi_div_sub_brakingSpeed hw, R.switchingSpeed_comm v w,
     R.switchingSpeed_of_ne hvw.symm]
@@ -520,7 +529,7 @@ theorem rapidSwitchingSpeed_brakingSpeed (R : TrainResistance) {v w : ℝ} (hw :
 theorem rapidSwitchingSpeed_linear_cancel (R : TrainResistance) {u v w : ℝ}
     (hden : R.phi w / (w - u) - R.phiDeriv v ≠ 0) :
     (R.phi w / (w - u) - R.phiDeriv v) * R.rapidSwitchingSpeed u v w =
-      R.phi w * u / (w - u) - R.psi v := by rw [rapidSwitchingSpeed, mul_div_cancel₀ _ hden]
+      R.phi w * u / (w - u) - R.psi v := by rw [R.rapidSwitchingSpeed_def, mul_div_cancel₀ _ hden]
 /-- Algebraic equivalence characterizing the optimal driving speed $V > 0$ of a rapid-transit
 strategy with peak speed $v_{\max}$ and braking-onset speed $u \in (0, v_{\max})$. -/
 theorem psi_eq_rapidTransit_iff (R : TrainResistance) {u vMax V : ℝ}
@@ -544,7 +553,7 @@ theorem lt_rapidTransit_drivingSpeed_iff (R : TrainResistance) {u vMax V : ℝ}
     (hpsi : R.psi V = R.phi vMax * u / (vMax - u)) : vMax < V ↔ R.brakingSpeed vMax < u := by
   have hvMax : 0 < vMax := hu.trans huv
   rw [← R.strictMonoOn_psi.lt_iff_lt hvMax.le hV.le, hpsi, lt_div_iff₀ (sub_pos.mpr huv),
-    brakingSpeed, div_lt_iff₀ (R.phiDeriv_pos hvMax)]
+    R.brakingSpeed_of_pos hvMax, div_lt_iff₀ (R.phiDeriv_pos hvMax)]
   have hident := R.phi_add_psi hvMax.le
   constructor <;> intro h
   · exact lt_of_mul_lt_mul_left (a := vMax) (by nlinarith) hvMax.le
@@ -685,7 +694,7 @@ private lemma deriv_davis_phi (r₀ r₁ r₂ z : ℝ) :
 
 /-- Traditional quadratic Davis mechanical resistance $r(v) = r_0 + r_1 v + r_2 v^2$ with
 $r_0 \ge 0$, $r_1 \ge 0$, and $r_2 > 0$. -/
-def davisResistance (r₀ r₁ r₂ : ℝ) (hr₀ : 0 ≤ r₀) (hr₁ : 0 ≤ r₁) (hr₂ : 0 < r₂) :
+@[expose] def davisResistance (r₀ r₁ r₂ : ℝ) (hr₀ : 0 ≤ r₀) (hr₁ : 0 ≤ r₁) (hr₂ : 0 < r₂) :
     TrainResistance where
   resistance v := r₀ + r₁ * v + r₂ * v ^ 2
   differentiableOn_resistance v _ := by fun_prop
@@ -706,7 +715,7 @@ def davisResistance (r₀ r₁ r₂ : ℝ) (hr₀ : 0 ≤ r₀) (hr₁ : 0 ≤ r
 @[simp, grind =]
 theorem davisResistance_apply (r₀ r₁ r₂ : ℝ) (hr₀ : 0 ≤ r₀) (hr₁ : 0 ≤ r₁) (hr₂ : 0 < r₂)
     (v : ℝ) :
-    (davisResistance r₀ r₁ r₂ hr₀ hr₁ hr₂).resistance v = r₀ + r₁ * v + r₂ * v ^ 2 := rfl
+    (davisResistance r₀ r₁ r₂ hr₀ hr₁ hr₂).resistance v = r₀ + r₁ * v + r₂ * v ^ 2 := by rfl
 /-- Exact derivative $r'(v) = r_1 + 2 r_2 v$ of the quadratic Davis resistance formula. -/
 @[simp, grind =]
 theorem deriv_davisResistance (r₀ r₁ r₂ : ℝ) (hr₀ : 0 ≤ r₀) (hr₁ : 0 ≤ r₁) (hr₂ : 0 < r₂)
@@ -731,7 +740,7 @@ theorem davisResistance_phiDeriv (r₀ r₁ r₂ : ℝ) (hr₀ : 0 ≤ r₀) (hr
 
 /-- Continuous extension of the power-limited force-per-unit-mass envelope $\min(P_0, P_1 / v)$:
 equals $P_0$ for $v \le 0$ and $\min(P_0, P_1 / v)$ for $v > 0$. -/
-noncomputable def powerLimitedBound (P₀ P₁ v : ℝ) : ℝ :=
+@[expose] noncomputable def powerLimitedBound (P₀ P₁ v : ℝ) : ℝ :=
   if v ≤ 0 then P₀ else min P₀ (P₁ / v)
 @[simp, grind =]
 theorem powerLimitedBound_of_nonpos {P₀ P₁ v : ℝ} (hv : v ≤ 0) :
@@ -790,7 +799,7 @@ theorem tendsto_powerLimitedBound_atTop {P₀ P₁ : ℝ} (hP₀ : 0 < P₀) (hP
 /-- Standard locomotive / electric-multiple-unit performance model with power-limited traction
 $H(v) = \min(P_0, P_1 / v)$, power-limited braking $K(v) = \min(Q_0, Q_1 / v)$, and quadratic
 Davis resistance $r(v) = r_0 + r_1 v + r_2 v^2$. -/
-noncomputable def powerLimitedTrain (P₀ P₁ Q₀ Q₁ r₀ r₁ r₂ : ℝ)
+@[expose] noncomputable def powerLimitedTrain (P₀ P₁ Q₀ Q₁ r₀ r₁ r₂ : ℝ)
     (hP₀ : 0 < P₀) (hP₁ : 0 < P₁) (hQ₀ : 0 < Q₀) (hQ₁ : 0 < Q₁)
     (hr₀P₀ : r₀ < P₀) (hr₀ : 0 ≤ r₀) (hr₁ : 0 ≤ r₁) (hr₂ : 0 < r₂) :
     TrainPerformance where
@@ -810,14 +819,14 @@ noncomputable def powerLimitedTrain (P₀ P₁ Q₀ Q₁ r₀ r₁ r₂ : ℝ)
 /-- Concrete `TrainPerformance` for the Class 385 AT 200 Hitachi electric multiple unit operated
 on the Glasgow–Edinburgh shuttle ($P_0 = 0.84$, $P_1 = 9.10$, $Q_0 = 1.00$, $Q_1 = 10.83$,
 $r_0 = 0.12$, $r_1 = 0.0001$, $r_2 = 0.00004$). -/
-noncomputable def class385Train : TrainPerformance :=
+@[expose] noncomputable def class385Train : TrainPerformance :=
   powerLimitedTrain (84 / 100) (91 / 10) 1 (1083 / 100) (12 / 100) (1 / 10000) (4 / 100000)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 /-- Concrete `TrainPerformance` for the alternative non-identical fleet train model
 ($P_0 = 1.00$, $P_1 = 7.00$, $Q_0 = 1.50$, $Q_1 = 9.00$, $r_0 = 0.070$, $r_1 = 0$,
 $r_2 = 0.00005$). -/
-noncomputable def altTrain : TrainPerformance :=
+@[expose] noncomputable def altTrain : TrainPerformance :=
   powerLimitedTrain 1 7 (3 / 2) 9 (7 / 100) 0 (5 / 100000)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -842,45 +851,55 @@ theorem class385Train_switchingSpeed_twenty_thirty_bounds :
 /-! ### Speed-Space Differential Integrands and Regularity -/
 
 /-- Time differential integrand $dt_a / dv = 1 / (H(v) - r(v))$ on a maximum-acceleration phase. -/
-noncomputable def accelTimeIntegrand (M : TrainPerformance) (v : ℝ) : ℝ :=
+@[expose] noncomputable def accelTimeIntegrand (M : TrainPerformance) (v : ℝ) : ℝ :=
   1 / (M.tractionBound v - M.resistance v)
 /-- Distance differential integrand $dx_a / dv = v / (H(v) - r(v))$ on maximum acceleration. -/
-noncomputable def accelDistIntegrand (M : TrainPerformance) (v : ℝ) : ℝ :=
+@[expose] noncomputable def accelDistIntegrand (M : TrainPerformance) (v : ℝ) : ℝ :=
   v / (M.tractionBound v - M.resistance v)
 /-- Tractive energy differential integrand $dJ_a / dv = v H(v) / (H(v) - r(v))$ on max accel. -/
-noncomputable def accelCostIntegrand (M : TrainPerformance) (v : ℝ) : ℝ :=
+@[expose] noncomputable def accelCostIntegrand (M : TrainPerformance) (v : ℝ) : ℝ :=
   v * M.tractionBound v / (M.tractionBound v - M.resistance v)
 /-- Positive magnitude $|dt_c / dv| = 1 / r(v)$ of the time differential integrand on coasting. -/
-noncomputable def coastTimeIntegrand (R : TrainResistance) (v : ℝ) : ℝ := 1 / R.resistance v
+@[expose] noncomputable def coastTimeIntegrand (R : TrainResistance) (v : ℝ) : ℝ :=
+  1 / R.resistance v
 /-- Positive magnitude $|dx_c / dv| = v / r(v)$ of the distance integrand on coasting. -/
-noncomputable def coastDistIntegrand (R : TrainResistance) (v : ℝ) : ℝ := v / R.resistance v
+@[expose] noncomputable def coastDistIntegrand (R : TrainResistance) (v : ℝ) : ℝ :=
+  v / R.resistance v
 /-- Signed time differential integrand $dt_c / dv = -1 / r(v)$ on a coasting phase. -/
-noncomputable def signedCoastTimeIntegrand (R : TrainResistance) (v : ℝ) : ℝ := -1 / R.resistance v
+@[expose] noncomputable def signedCoastTimeIntegrand (R : TrainResistance) (v : ℝ) : ℝ :=
+  -1 / R.resistance v
 /-- Signed distance differential integrand $dx_c / dv = -v / r(v)$ on a coasting phase. -/
-noncomputable def signedCoastDistIntegrand (R : TrainResistance) (v : ℝ) : ℝ := -v / R.resistance v
+@[expose] noncomputable def signedCoastDistIntegrand (R : TrainResistance) (v : ℝ) : ℝ :=
+  -v / R.resistance v
 /-- Positive magnitude $|dt_b / dv| = 1 / (K(v) + r(v))$ of the time integrand on maximum brake. -/
-noncomputable def brakeTimeIntegrand (M : TrainPerformance) (v : ℝ) : ℝ :=
+@[expose] noncomputable def brakeTimeIntegrand (M : TrainPerformance) (v : ℝ) : ℝ :=
   1 / (M.brakingBound v + M.resistance v)
 /-- Positive magnitude $|dx_b / dv| = v / (K(v) + r(v))$ of distance integrand on maximum brake. -/
-noncomputable def brakeDistIntegrand (M : TrainPerformance) (v : ℝ) : ℝ :=
+@[expose] noncomputable def brakeDistIntegrand (M : TrainPerformance) (v : ℝ) : ℝ :=
   v / (M.brakingBound v + M.resistance v)
 
 /-- Differential kinematic relation $dx_a(v) = v \, dt_a(v)$. -/
 theorem accelDistIntegrand_eq_mul (M : TrainPerformance) (v : ℝ) :
     accelDistIntegrand M v = v * accelTimeIntegrand M v := by
-  simp [accelDistIntegrand, accelTimeIntegrand, div_eq_mul_inv]
+  change v / (M.tractionBound v - M.resistance v) =
+    v * (1 / (M.tractionBound v - M.resistance v))
+  ring
 /-- Differential cost relation $dJ_a(v) = H(v) \, dx_a(v)$. -/
 theorem accelCostIntegrand_eq_mul (M : TrainPerformance) (v : ℝ) :
     accelCostIntegrand M v = M.tractionBound v * accelDistIntegrand M v := by
-  rw [accelCostIntegrand, accelDistIntegrand]; ring
+  change v * M.tractionBound v / (M.tractionBound v - M.resistance v) =
+    M.tractionBound v * (v / (M.tractionBound v - M.resistance v))
+  ring
 /-- Differential kinematic relation $|dx_c(v)| = v \, |dt_c(v)|$. -/
 theorem coastDistIntegrand_eq_mul (R : TrainResistance) (v : ℝ) :
     coastDistIntegrand R v = v * coastTimeIntegrand R v := by
-  simp [coastDistIntegrand, coastTimeIntegrand, div_eq_mul_inv]
+  change v / R.resistance v = v * (1 / R.resistance v); ring
 /-- Differential kinematic relation $|dx_b(v)| = v \, |dt_b(v)|$. -/
 theorem brakeDistIntegrand_eq_mul (M : TrainPerformance) (v : ℝ) :
     brakeDistIntegrand M v = v * brakeTimeIntegrand M v := by
-  simp [brakeDistIntegrand, brakeTimeIntegrand, div_eq_mul_inv]
+  change v / (M.brakingBound v + M.resistance v) =
+    v * (1 / (M.brakingBound v + M.resistance v))
+  ring
 
 /-- Continuity of `accelTimeIntegrand` on $[0, V_{\sup})$. -/
 theorem continuousOn_accelTimeIntegrand (M : TrainPerformance) :
@@ -1019,7 +1038,7 @@ noncomputable def tractiveCost (u : ℝ → ℝ) (x₀ x₁ : ℝ) : ℝ :=
   ∫ x in x₀..x₁, (1 / 2 : ℝ) * (u x + |u x|)
 /-- Unfolding lemma for `tractiveCost`. -/
 theorem tractiveCost_def (u : ℝ → ℝ) (x₀ x₁ : ℝ) :
-    tractiveCost u x₀ x₁ = ∫ x in x₀..x₁, (1 / 2 : ℝ) * (u x + |u x|) := rfl
+    tractiveCost u x₀ x₁ = ∫ x in x₀..x₁, (1 / 2 : ℝ) * (u x + |u x|) := by rfl
 
 /-- Pointwise identity $\frac{1}{2} (z + |z|) = \max(z, 0)$ for real controls. -/
 theorem half_add_abs_eq_max (z : ℝ) : (1 / 2 : ℝ) * (z + |z|) = max z 0 := by
@@ -1111,7 +1130,7 @@ noncomputable def elapsedTimeProfile (t₀ x₀ : ℝ) (v : ℝ → ℝ) (x : �
   t₀ + ∫ ξ in x₀..x, 1 / v ξ
 /-- Unfolding lemma for `elapsedTimeProfile`. -/
 theorem elapsedTimeProfile_def (t₀ x₀ : ℝ) (v : ℝ → ℝ) (x : ℝ) :
-    elapsedTimeProfile t₀ x₀ v x = t₀ + ∫ ξ in x₀..x, 1 / v ξ := rfl
+    elapsedTimeProfile t₀ x₀ v x = t₀ + ∫ ξ in x₀..x, 1 / v ξ := by rfl
 @[simp, grind =]
 theorem elapsedTimeProfile_self (t₀ x₀ : ℝ) (v : ℝ → ℝ) :
     elapsedTimeProfile t₀ x₀ v x₀ = t₀ := by simp [elapsedTimeProfile]

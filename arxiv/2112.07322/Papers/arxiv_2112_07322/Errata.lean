@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maxime Bombar, Alain Couvreur, "Right-hand
-   side decoding of Gabidulin code and applications", arXiv:2112.07322 (v1),
+   side decoding of Gabidulin code and applications", arXiv:2112.07322 (v2),
    https://arxiv.org/abs/2112.07322. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -13,7 +13,7 @@ module
 public import Papers.arxiv_2112_07322.InterleavedDecoding
 
 /-!
-# Formalized Counterexamples for Minor Prose Slips in `arXiv:2112.07322v1`
+# Formalized Counterexamples for Minor Prose Slips in `arXiv:2112.07322v2`
 
 Formalizes the two counterexamples documented in `README.md#formalization-notes`:
 1. `erratum_zero_vector_no_monic_interpolator_lt` (`main.tex:402-404`): for the zero received

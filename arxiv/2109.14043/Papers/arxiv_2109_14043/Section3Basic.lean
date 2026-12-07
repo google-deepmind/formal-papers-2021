@@ -18,7 +18,7 @@ public import Papers.arxiv_2109_14043.Defs
 
 This module formalizes the first half of Section 3 ("Locally nilpotent submodules") of
 John A. Beachy and Mauricio Medina-Bárcenas, *"The nilpotency of the prime radical of a Goldie
-module"* (`arXiv:2109.14043v1`), proved under standard Lean axioms:
+module"* (`arXiv:2109.14043v2`), proved under standard Lean axioms:
 
 1. **Product-list API**: `submoduleListProd` monotonicity, associativity, sublist vanishing, and
    replicated powers.

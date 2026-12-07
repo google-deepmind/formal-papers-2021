@@ -37,7 +37,7 @@ import TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
 # Videnskii–Chebyshev Systems, Errata Counterexamples, and Parameter Domain
 
 This module formalizes the foundational theory of `C¹` Chebyshev systems with the derivative Haar
-property on `[a, b]` (`arXiv:2112.11029v1`, Section 9, `sec:app`, `thm:vid`), the algebraic
+property on `[a, b]` (`arXiv:2112.11029v3`, Section 9, `sec:app`, `thm:vid`), the algebraic
 monomial instance, counterexamples for the omitted positivity and derivative-zero hypotheses,
 the open convex parameter domain `videnskiiDomain`, and the unique interpolating coefficient map
 `comboCoeff`, unconditionally under standard Lean axioms.
@@ -65,7 +65,7 @@ the open convex parameter domain `videnskiiDomain`, and the unique interpolating
 
 ## Formalization Notes
 
-* In `arXiv:2112.11029v1`, Section 9 (`thm:vid`), the statement omits positivity `v j > 0`
+* In `arXiv:2112.11029v3`, Section 9 (`thm:vid`), the statement omits positivity `v j > 0`
   (`videnskii_counterexample_zero_values`, `videnskii_counterexample_nonpositive_values`), states
   at most `n` zeros on `[a, b]` for `P'` instead of at most `n - 1` on `(a, b)`
   (`videnskii_counterexample_deriv_n_zeros`), and in the special case `i = 1, r = n - 1` writes

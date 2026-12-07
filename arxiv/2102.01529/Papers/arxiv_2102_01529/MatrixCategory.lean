@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arthur J. Parzygnat, "Conditional
-   Distributions for Quantum Systems", arXiv:2102.01529 (v1), https://arxiv.org/abs/2102.01529,
+   Distributions for Quantum Systems", arXiv:2102.01529 (v3), https://arxiv.org/abs/2102.01529,
    DOI: https://doi.org/10.4204/EPTCS.343.1. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -22,7 +22,7 @@ import Mathlib.Algebra.Order.Star.Real
 # Quantum Markov Category of Matrix Algebras (Example 2.7)
 
 This module formalizes Example 2.7 of Arthur J. Parzygnat, *Conditional Distributions for
-Quantum Systems* (`arXiv:2102.01529v1`), constructing the $\mathbb{Z}_2$-graded symmetric
+Quantum Systems* (`arXiv:2102.01529v3`), constructing the $\mathbb{Z}_2$-graded symmetric
 monoidal and quantum Markov category structure on finite-dimensional complex matrix algebras
 $\mathcal{M}_n(\mathbb{C})$ with unital $\mathbb{C}$-linear (even) and unital
 conjugate-linear (odd) maps in opposite composition order.

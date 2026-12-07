@@ -52,7 +52,7 @@ phase-space velocity-marginal moment evolution along `TauCeti.IsContinuityEquati
   `hasDerivAt_measureVariance_snd_of_isContinuityEquation`.
 
 ## Source correspondence
-* `arXiv:2101.01970v1` (`AHKS21.tex`):
+* `arXiv:2101.01970v2` (`AHKS21.tex`):
   * Section 3 (`\label{sec:mean-field}`, lines 263–575): empirical laws, joint continuity-equation
     moment and cross-moment evolution (`\label{lem:sigmaFFA}`, `\label{sigma_CL}`).
   * Section 5.2 (`\eqref{eq:MF_CS}`, lines 808–815): kinetic phase-space velocity-marginal moment

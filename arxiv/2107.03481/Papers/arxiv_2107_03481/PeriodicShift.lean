@@ -41,7 +41,7 @@ import TauCeti.MeasureTheory.Function.Lp.Translation
 Periodic Sobolev spaces `H¹_per(0, L)`, the periodic shift operator `T(p) φ = φ(· - p)` on
 `L²(0, L)` via `AddCircle L`, verification of the shift semigroup generator `-∂_x` and of
 Assumptions 1, 2, and 6, and the directional-derivative counterexample (`Example 2`) on `(0, 2π)`
-from Black–Schulze–Unger (`arXiv:2107.03481v1`). All results use standard Lean axioms.
+from Black–Schulze–Unger (`arXiv:2107.03481v2`). All results use standard Lean axioms.
 
 ## Main declarations
 
@@ -62,7 +62,7 @@ from Black–Schulze–Unger (`arXiv:2107.03481v1`). All results use standard Le
 
 ## Source correspondence
 
-- Compiled source `BlaSU21c.tex` (`arXiv:2107.03481v1`): Remark 1 at L549–555 (uniform
+- Compiled source `BlaSU21c.tex` (`arXiv:2107.03481v2`): Remark 1 at L549–555 (uniform
   boundedness), Example 2 (`ex:counterExampleDirectionalDerivative`, L559–571), and Appendix A
   (`sec:shiftedInnerProducts`, Lemma 1, L1080–1132).
 

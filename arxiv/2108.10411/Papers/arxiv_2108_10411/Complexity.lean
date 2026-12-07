@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andreas Oslandsbotn, Zeljko Kereta,
    Valeriya Naumova, Yoav Freund, Alexander Cloninger, "StreaMRAK a Streaming Multi-Resolution
-   Adaptive Kernel Algorithm", arXiv:2108.10411 (v1), https://arxiv.org/abs/2108.10411. Original
+   Adaptive Kernel Algorithm", arXiv:2108.10411 (v2), https://arxiv.org/abs/2108.10411. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ This module formalizes Section 5.2 (time and memory complexity of the Damped Cov
 linear solver, Propositions 5.1–5.3) and Section 6 (experimental error normalization, synthetic
 multi-resolution and dumbbell targets, and the planar double-pendulum Lagrangian dynamical system)
 of Andreas Oslandsbotn, Željko Kereta, Valeriya Naumova, Yoav Freund, and Alexander Cloninger,
-*StreaMRAK a Streaming Multi-Resolution Adaptive Kernel Algorithm* (`arXiv:2108.10411v1`), under
+*StreaMRAK a Streaming Multi-Resolution Adaptive Kernel Algorithm* (`arXiv:2108.10411v2`), under
 standard Lean axioms:
 
 1. **Time and memory complexity (Section 5.2)**: We define `dctNodeMemory` and `falkonLevelMemory`,
@@ -73,7 +73,7 @@ standard Lean axioms:
 
 ## Source correspondence
 
-`arXiv:2108.10411` (`manuscript.tex` and `Figures/`, `arXiv:2108.10411v1`):
+`arXiv:2108.10411` (`manuscript.tex` and `Figures/`, `arXiv:2108.10411v2`):
 - Section 5.2 (`\label{subsect:memory_usage_analysis}`, `manuscript.tex:513-570`), Proposition
   5.1, Proposition 5.2, Proposition 5.3, and
   multi-region complexity (`manuscript.tex:569`): `dctNodeMemory`, `falkonLevelMemory`,

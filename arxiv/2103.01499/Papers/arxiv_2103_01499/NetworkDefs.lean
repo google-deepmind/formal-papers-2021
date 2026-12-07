@@ -35,7 +35,7 @@ ReLU neural networks with Batch Normalization (scalar and vector outputs).
 
 ## Source correspondence
 
-Corresponds to `iclr2022_conference.tex` (`arXiv:2103.01499v1`):
+Corresponds to `iclr2022_conference.tex` (`arXiv:2103.01499v3`):
 - Generic `L`-layer architecture (`iclr2022_conference.tex:373-382`, `\label{eq:generic_primal}`).
 - Scalar-output primal, scaled, and dual problems (`iclr2022_conference.tex:405-441`,
   `\label{eq:overview_primal}`, `\label{eq:overview_primal_scaled}`, `\label{eq:dual_overview}`,

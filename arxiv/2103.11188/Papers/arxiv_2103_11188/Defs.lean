@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isabella Panaccione, "Attaining Sudan's
-   decoding radius with no genus penalty for algebraic geometry codes", arXiv:2103.11188 (v1),
+   decoding radius with no genus penalty for algebraic geometry codes", arXiv:2103.11188 (v2),
    https://arxiv.org/abs/2103.11188. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import TauCeti.FieldTheory.Separable.Regular
 
 This module formalizes Section 1 and the error-divisor preliminaries of
 Isabella Panaccione, *"Attaining Sudan's decoding radius with no genus penalty for algebraic
-geometry codes"* (`arXiv:2103.11188v1`).
+geometry codes"* (`arXiv:2103.11188v2`).
 
 ## Main declarations
 
@@ -55,7 +55,7 @@ geometry codes"* (`arXiv:2103.11188v1`).
 
 ## Source correspondence
 
-- `ms.tex` (`arXiv:2103.11188v1`):
+- `ms.tex` (`arXiv:2103.11188v2`):
   - Section 1.1 (`ms.tex:172–210`):
     `hammingNorm_eq_hammingDist_zero`, `support_card_eq_hammingNorm`,
     `hammingMinDist_eq_min_weight`, `boundedDecodingSolutions`,

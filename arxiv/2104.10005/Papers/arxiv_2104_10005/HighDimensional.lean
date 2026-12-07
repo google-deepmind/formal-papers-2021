@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Vojtech Dvorak, Ohad Klein, "Probability
-   Mass of Rademacher Sums Beyond One Standard Deviation", arXiv:2104.10005v2,
+   Mass of Rademacher Sums Beyond One Standard Deviation", arXiv:2104.10005v4,
    https://arxiv.org/abs/2104.10005, DOI: https://doi.org/10.1137/21m1428212. Original paper
    copyright (c) 2022 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -21,7 +21,7 @@ import Mathlib.Tactic
 # High-Dimensional Rademacher Sum Bounds and Dimension Constants
 
 This module formalizes the high-dimensional Rademacher sum bounds and dimension-dependent
-Tomaszewski and Oleszkiewicz constants for `arXiv:2104.10005v2` under standard Lean axioms:
+Tomaszewski and Oleszkiewicz constants for `arXiv:2104.10005v4` under standard Lean axioms:
 
 - **Vector Rademacher sums and law bridge**: `vecCubeRademacherSum`, its second-moment identity
   `integral_norm_sq_vecCubeRademacherSum`, and pushforward law equivalence

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Liwei Zhang, Yule Zhang, Jia Wu, Xiantao
    Xiao, "Solving Stochastic Optimization with Expectation Constraints Efficiently by a
-   Stochastic Augmented Lagrangian-Type Algorithm", arXiv:2106.11577v1,
+   Stochastic Augmented Lagrangian-Type Algorithm", arXiv:2106.11577v3,
    https://arxiv.org/abs/2106.11577. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ quadratic program (QCQP) driven by independent fair Bernoulli noise on `(ℕ →
 simultaneously satisfies all domain, Slater, subgradient, i.i.d. sampling, and light-tail
 hypotheses for Liwei Zhang, Yule Zhang, Jia Wu, and Xiantao Xiao, *Solving Stochastic Optimization
 with Expectation Constraints Efficiently by a Stochastic Augmented Lagrangian-Type Algorithm*
-(`arXiv:2106.11577v1`), instantiating the expected and high-probability convergence theorems
+(`arXiv:2106.11577v3`), instantiating the expected and high-probability convergence theorems
 (`expected_constraint_rate`, `expected_objective_rate`, `high_prob_constraint_rate`,
 `high_prob_objective_rate`) on a single genuinely random model with strictly positive
 high-probability confidence lower bounds, together with a `n = 2, p = 1` specialization for the
@@ -64,7 +64,7 @@ omitting `t = 0` in the piecewise drift lemma breaks both its expectation and ta
 ## Formalization Notes
 
 `exists_lemma5_one_le_counterexample` refutes Lemma 5 (``) as stated in
-`arXiv:2106.11577v1` when its step and drift hypotheses are restricted to `t ≥ 1` instead of
+`arXiv:2106.11577v3` when its step and drift hypotheses are restricted to `t ≥ 1` instead of
 `t ≥ 0`. See `README.md#formalization-notes`.
 -/
 

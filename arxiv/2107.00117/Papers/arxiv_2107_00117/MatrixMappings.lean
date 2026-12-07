@@ -24,7 +24,7 @@ import TauCeti.Topology.Instances.Matrix
 # Matrix Mappings (Sections 4.4.1–4.4.2)
 
 This module formalizes symmetric-matrix cones and the first two matrix-mapping examples from
-Section 4.4 (`\label{sec:Ex}`, lines 1579–1663) of `arXiv:2107.00117v1` under standard Lean axioms
+Section 4.4 (lines 1579–1663) of `arXiv:2107.00117v1` under standard Lean axioms
 (Sections 4.4.3–4.4.4 are formalized in `InverseAndEntrywise`):
 
 1. **Gram-matrix map** (Section 4.4.1): $F(X) = \frac{1}{2} X X^T$ on

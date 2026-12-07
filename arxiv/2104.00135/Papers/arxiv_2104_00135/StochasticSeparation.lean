@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Amie Albrecht, Phil Howlett, Peter Pudney
    (compiled TeX header order: Phil Howlett, Peter Pudney, Amie Albrecht), "Optimal driving
    strategies for a fleet of trains on level track with prescribed intermediate signal times and
-   safe separation", arXiv:2104.00135v2, https://arxiv.org/abs/2104.00135.
+   safe separation", arXiv:2104.00135v4, https://arxiv.org/abs/2104.00135.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import TauCeti.Probability.Independence.InfinitePi
 
 This module formalizes the stochastic journey-time evolution model, the Gaussian minimum-separation
 distributions for multi-train shuttle services, and the discrete-step functional invariance and
-uniform step-path approximation theory from `arXiv:2104.00135v2` under standard Lean axioms:
+uniform step-path approximation theory from `arXiv:2104.00135v4` under standard Lean axioms:
 
 1. **Wiener journey-time model and position matching**: formalizes `stochasticElapsedTime` and
    `journeyTimeError` on `W : ℝ≥0 → Ω → ℝ`, proving its centered Gaussian law, mean `0`, variance
@@ -64,34 +64,34 @@ uniform step-path approximation theory from `arXiv:2104.00135v2` under standard 
 
 ## Source correspondence
 
-* `tsft_arxiv_20220211.tex` (`arXiv:2104.00135v2`):
-  * Section 1.10 (``, line 332): `hadamardProd` and `hadamardProd_apply`.
-  * Section 11.1–11.2 (``, ``, Eq. `(\ref{tet})`,
-    Eq. `(\ref{rwdrift})`–`(\ref{simwd})`, lines 1142–1180): `stochasticElapsedTime`,
+* `tsft_arxiv_20220616.tex` (`arXiv:2104.00135v4`):
+  * Section 1.10 (line 332): `hadamardProd` and `hadamardProd_apply`.
+  * Sections 11.1–11.2, Eqs. (42) and (44)–(48) (lines 1142–1180): `stochasticElapsedTime`,
     `journeyTimeError`, `hasLaw_journeyTimeError`, `gaussianPDFReal_journeyTimeError_eq`,
     `existsUnique_stochastic_position`, and `stepWalk`.
-  * Section 11.3 (``, Case Study ``, Eq. `(\ref{h1s})`–`(\ref{h1sa})`,
-    Tables ``–``, lines 1187–1308): `stdNormalCDF`, `cs6ScheduledTimes`,
-    `sqrtIncrements`, `cs6ActualTimes`, `cs6SepDiff`, `cs6RowMin`, `cs6TotalMin`, `cs6StdMatrix`,
-    `cs6RowCDF`, `cs6TotalCDF`, `probReal_cs6RowMin_le`, and `probReal_cs6TotalMin_le`.
-  * Appendix A.3 (``, lines 1568–1585): `piecewiseWalk`,
+  * Section 11.3, Case Study 6, Eqs. (49)–(56), and Tables 10–11 (lines 1187–1308):
+    `stdNormalCDF`, `cs6ScheduledTimes`, `sqrtIncrements`, `cs6ActualTimes`, `cs6SepDiff`,
+    `cs6RowMin`, `cs6TotalMin`, `cs6StdMatrix`, `cs6RowCDF`, `cs6TotalCDF`,
+    `probReal_cs6RowMin_le`, and `probReal_cs6TotalMin_le`.
+  * Appendix A.3 (lines 1568–1585): `piecewiseWalk`,
     `tendstoInDistribution_piecewiseWalk_one`, `tendstoInDistribution_piecewiseWalk_rat`,
     `tendsto_donskerWalk_stdWienerMeasure_of_unit_sq`, `tendsto_map_mul_piecewiseWalk_gaussianReal`,
     and `ae_tendsto_iSup_abs_piecewiseWalk_sub_stepWalk`.
 
 ## Formalization Notes
 
-* Section 11.2, Eq. `(\ref{npd})` (line 1173 of `arXiv:2104.00135v2`, `tsft_arxiv_20220211.tex`):
+* Section 11.2, Eq. (47) (line 1173 of `arXiv:2104.00135v4`, `tsft_arxiv_20220616.tex`):
   the displayed normal density formula `f(ρ) = (1 / (θ √(2 π t))) exp(-ρ² / (θ² t))` omits the
   factor of `2` in the denominator of the Gaussian exponent (and specializes `t - t_{j-1}` to
   `t_0 = 0`). For every `θ > 0` and `t > 0`, `paperUnscaledNormalFormula θ t` integrates over `ℝ`
   to `1 / √2 ≠ 1` (`integral_paperUnscaledNormalFormula`,
   `integral_paperUnscaledNormalFormula_ne_one`), whereas the exact Lebesgue density of
-  `journeyTimeError W θ t₀ t` is `(θ √(2 π (t - t₀)))⁻¹ exp(-ρ² / (2 θ² (t - t₀)))`
+  `journeyTimeError W θ t₀ t` for `t₀ < t` is
+  `(θ √(2 π (t - t₀)))⁻¹ exp(-ρ² / (2 θ² (t - t₀)))`
   (`gaussianPDFReal_journeyTimeError_eq`, `integral_repairedNormalDensity_eq_one`).
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory ProbabilityTheory Set
 open scoped ENNReal NNReal Topology
@@ -112,7 +112,7 @@ noncomputable def stochasticElapsedTime {Ω : Type*} (W : ℝ≥0 → Ω → ℝ
 theorem stochasticElapsedTime_def {Ω : Type*} (W : ℝ≥0 → Ω → ℝ) (θ : ℝ) (t₀ : ℝ≥0)
     (tPrev : ℝ) (t : ℝ≥0) (ω : Ω) :
     stochasticElapsedTime W θ t₀ tPrev t ω =
-      tPrev + ((t : ℝ) - (t₀ : ℝ)) + θ * (W t ω - W t₀ ω) := rfl
+      tPrev + ((t : ℝ) - (t₀ : ℝ)) + θ * (W t ω - W t₀ ω) := by rfl
 
 /-- At `t = t₀`, `stochasticElapsedTime` equals the realized entry time `tPrev`. -/
 @[simp, grind =] theorem stochasticElapsedTime_self {Ω : Type*} (W : ℝ≥0 → Ω → ℝ) (θ : ℝ)
@@ -132,7 +132,7 @@ noncomputable def journeyTimeError {Ω : Type*} (W : ℝ≥0 → Ω → ℝ) (θ
 /-- Definitional expansion of `journeyTimeError`. -/
 theorem journeyTimeError_def {Ω : Type*} (W : ℝ≥0 → Ω → ℝ) (θ : ℝ) (t₀ t : ℝ≥0) (ω : Ω) :
     journeyTimeError W θ t₀ t ω =
-      (stochasticElapsedTime W θ t₀ 0 t ω - 0) - ((t : ℝ) - (t₀ : ℝ)) := rfl
+      (stochasticElapsedTime W θ t₀ 0 t ω - 0) - ((t : ℝ) - (t₀ : ℝ)) := by rfl
 
 /-- `journeyTimeError` equals `(stochasticElapsedTime W θ t₀ tPrev t ω - tPrev) - (t - t₀)` for
 every realized entry time `tPrev`. -/
@@ -198,13 +198,13 @@ theorem variance_journeyTimeError {Ω : Type*} [MeasurableSpace Ω] {P : Measure
     Var[journeyTimeError W θ t₀ t; P] = θ ^ 2 * ((t : ℝ) - (t₀ : ℝ)) := by
   rw [(hasLaw_journeyTimeError hW θ ht).variance_eq, variance_id_gaussianReal, NNReal.coe_mk]
 
-/-- Explicit real Gaussian density formula for `journeyTimeError W θ t₀ t` when `0 < θ`, `t₀ ≤ t`.
+/-- Explicit real Gaussian density formula for `journeyTimeError W θ t₀ t` when `0 < θ`, `t₀ < t`.
 -/
-theorem gaussianPDFReal_journeyTimeError_eq {θ : ℝ} (hθ : 0 < θ) {t₀ t : ℝ≥0} (ht : t₀ ≤ t)
+theorem gaussianPDFReal_journeyTimeError_eq {θ : ℝ} (hθ : 0 < θ) {t₀ t : ℝ≥0} (ht : t₀ < t)
     (ρ : ℝ) :
     gaussianPDFReal 0
         (NNReal.mk (θ ^ 2 * ((t : ℝ) - (t₀ : ℝ)))
-          (mul_nonneg (sq_nonneg θ) (sub_nonneg.mpr (NNReal.coe_le_coe.mpr ht)))) ρ =
+          (mul_nonneg (sq_nonneg θ) (sub_nonneg.mpr (NNReal.coe_le_coe.mpr ht.le)))) ρ =
       (θ * √(2 * Real.pi * ((t : ℝ) - (t₀ : ℝ))))⁻¹ *
         Real.exp (-ρ ^ 2 / (2 * θ ^ 2 * ((t : ℝ) - (t₀ : ℝ)))) := by
   rw [gaussianPDFReal_def]; simp only [NNReal.coe_mk, sub_zero]
@@ -232,7 +232,7 @@ theorem map_journeyTimeError_eq_withDensity {Ω : Type*} [MeasurableSpace Ω] {P
     linarith [mul_pos (sq_pos_of_pos hθ) hdt_pos]
   rw [(hasLaw_journeyTimeError hW θ ht.le).map_eq, gaussianReal_of_var_ne_zero 0 hv]
   congr 1 with ρ; rw [gaussianPDF_def]
-  exact congrArg ENNReal.ofReal (gaussianPDFReal_journeyTimeError_eq hθ ht.le ρ)
+  exact congrArg ENNReal.ofReal (gaussianPDFReal_journeyTimeError_eq hθ ht ρ)
 
 /-- For `0 < θ` and `t₀ < t`, the repaired Gaussian density integrates to `1` over `ℝ`. -/
 theorem integral_repairedNormalDensity_eq_one {θ : ℝ} (hθ : 0 < θ) {t₀ t : ℝ≥0} (ht : t₀ < t) :
@@ -245,7 +245,7 @@ theorem integral_repairedNormalDensity_eq_one {θ : ℝ} (hθ : 0 < θ) {t₀ t 
     linarith [mul_pos (sq_pos_of_pos hθ) hdt_pos]
   have hcongr : (fun ρ : ℝ ↦ (θ * √(2 * Real.pi * ((t : ℝ) - (t₀ : ℝ))))⁻¹ *
       Real.exp (-ρ ^ 2 / (2 * θ ^ 2 * ((t : ℝ) - (t₀ : ℝ))))) = gaussianPDFReal 0 v :=
-    funext fun ρ ↦ (gaussianPDFReal_journeyTimeError_eq hθ ht.le ρ).symm
+    funext fun ρ ↦ (gaussianPDFReal_journeyTimeError_eq hθ ht ρ).symm
   rw [hcongr]; exact integral_gaussianPDFReal_eq_one 0 hv
 
 /-- Unscaled normal formula `(1 / (θ * √(2 * π * t))) * exp(-ρ ^ 2 / (θ ^ 2 * t))` omitting the
@@ -256,7 +256,7 @@ noncomputable def paperUnscaledNormalFormula (θ t ρ : ℝ) : ℝ :=
 /-- Definitional expansion of `paperUnscaledNormalFormula`. -/
 theorem paperUnscaledNormalFormula_def (θ t ρ : ℝ) :
     paperUnscaledNormalFormula θ t ρ =
-      (1 / (θ * √(2 * Real.pi * t))) * Real.exp (-ρ ^ 2 / (θ ^ 2 * t)) := rfl
+      (1 / (θ * √(2 * Real.pi * t))) * Real.exp (-ρ ^ 2 / (θ ^ 2 * t)) := by rfl
 
 /-- Pointwise factoring of `paperUnscaledNormalFormula θ t` as `(1 / √2)` times the centered
 Gaussian density of variance `θ ^ 2 * t / 2` for `0 < θ` and `0 < t`. -/
@@ -365,13 +365,13 @@ abbrev hadamardProd {ι : Type*} (s t : ι → ℝ) : ι → ℝ := s * t
 
 /-- Pointwise evaluation of `hadamardProd`. -/
 @[simp, grind =] theorem hadamardProd_apply {ι : Type*} (s t : ι → ℝ) (j : ι) :
-    hadamardProd s t j = s j * t j := rfl
+    hadamardProd s t j = s j * t j := by rfl
 
 /-- Standard normal cumulative distribution function `Φ(x) = cdf (gaussianReal 0 1) x`. -/
 noncomputable def stdNormalCDF (x : ℝ) : ℝ := cdf (gaussianReal 0 1) x
 
 /-- Definitional expansion of `stdNormalCDF`. -/
-theorem stdNormalCDF_def (x : ℝ) : stdNormalCDF x = cdf (gaussianReal 0 1) x := rfl
+theorem stdNormalCDF_def (x : ℝ) : stdNormalCDF x = cdf (gaussianReal 0 1) x := by rfl
 
 /-- `stdNormalCDF x` is nonnegative. -/
 theorem stdNormalCDF_nonneg (x : ℝ) : 0 ≤ stdNormalCDF x := cdf_nonneg (gaussianReal 0 1) x
@@ -474,7 +474,7 @@ def cs6ScheduledTimes (h : Fin 12 → ℝ) (T : Fin 4 → ℝ) : Fin 5 → Fin 8
 
 /-- Service `4` equals service `0` shifted by `3600` seconds at every station. -/
 @[simp, grind =] theorem cs6ScheduledTimes_four (h : Fin 12 → ℝ) (T : Fin 4 → ℝ) (j : Fin 8) :
-    cs6ScheduledTimes h T 4 j = cs6ScheduledTimes h T 0 j + 3600 := rfl
+    cs6ScheduledTimes h T 4 j = cs6ScheduledTimes h T 0 j + 3600 := by rfl
 
 /-- Square-root section-increment vector `Δ^{1/2} sched` on eight stations: `0` at station `0`
 and `√(sched k.succ - sched k.castSucc)` at station `k.succ` (`k : Fin 7`). -/
@@ -483,14 +483,16 @@ noncomputable def sqrtIncrements (sched : Fin 8 → ℝ) : Fin 8 → ℝ :=
 
 /-- Definitional expansion of `sqrtIncrements`. -/
 theorem sqrtIncrements_def (sched : Fin 8 → ℝ) :
-    sqrtIncrements sched = Fin.cases 0 (fun k : Fin 7 ↦ √(sched k.succ - sched k.castSucc)) := rfl
+    sqrtIncrements sched = Fin.cases 0 (fun k : Fin 7 ↦ √(sched k.succ - sched k.castSucc)) :=
+  by rfl
 
 /-- At station `0`, `sqrtIncrements sched 0 = 0`. -/
-@[simp, grind =] theorem sqrtIncrements_zero (sched : Fin 8 → ℝ) : sqrtIncrements sched 0 = 0 := rfl
+@[simp, grind =] theorem sqrtIncrements_zero (sched : Fin 8 → ℝ) : sqrtIncrements sched 0 = 0 :=
+  by rfl
 
 /-- At station `k.succ`, `sqrtIncrements sched k.succ = √(sched k.succ - sched k.castSucc)`. -/
 @[simp, grind =] theorem sqrtIncrements_succ (sched : Fin 8 → ℝ) (k : Fin 7) :
-    sqrtIncrements sched k.succ = √(sched k.succ - sched k.castSucc) := rfl
+    sqrtIncrements sched k.succ = √(sched k.succ - sched k.castSucc) := by rfl
 
 /-- Shifting a schedule by a constant leaves `sqrtIncrements` invariant. -/
 theorem sqrtIncrements_add_const (sched : Fin 8 → ℝ) (c : ℝ) :
@@ -509,11 +511,11 @@ def liftSectionInnovations {Ω : Type*} (z : Fin 5 × Fin 7 → Ω → ℝ) : Fi
 
 /-- At station `0`, `liftSectionInnovations z i 0 ω = 0`. -/
 @[simp, grind =] theorem liftSectionInnovations_zero {Ω : Type*} (z : Fin 5 × Fin 7 → Ω → ℝ)
-    (i : Fin 5) (ω : Ω) : liftSectionInnovations z i 0 ω = 0 := rfl
+    (i : Fin 5) (ω : Ω) : liftSectionInnovations z i 0 ω = 0 := by rfl
 
 /-- At station `k.succ`, `liftSectionInnovations z i k.succ ω = z (i, k) ω`. -/
 @[simp, grind =] theorem liftSectionInnovations_succ {Ω : Type*} (z : Fin 5 × Fin 7 → Ω → ℝ)
-    (i : Fin 5) (k : Fin 7) (ω : Ω) : liftSectionInnovations z i k.succ ω = z (i, k) ω := rfl
+    (i : Fin 5) (k : Fin 7) (ω : Ω) : liftSectionInnovations z i k.succ ω = z (i, k) ω := by rfl
 
 /-- Realized departure times `cs6ActualTimes h T θ z i j ω` generated by adding the Hadamard
 product `(θ * z_i) ∘ Δ^{1/2} h_{ref(i)}` to `cs6ScheduledTimes h T i` (with `ref(4) = 0`). -/
@@ -529,7 +531,7 @@ theorem cs6ActualTimes_def {Ω : Type*} (h : Fin 12 → ℝ) (T : Fin 4 → ℝ)
     cs6ActualTimes h T θ z i j ω =
       cs6ScheduledTimes h T i j +
         hadamardProd (fun k ↦ θ * z i k ω)
-          (sqrtIncrements (cs6ScheduledTimes h T (if i = 4 then 0 else i))) j := rfl
+          (sqrtIncrements (cs6ScheduledTimes h T (if i = 4 then 0 else i))) j := by rfl
 
 /-- Uniform evaluation `cs6ScheduledTimes h T i j + θ * z i j ω * sqrtIncrements ... j`. -/
 theorem cs6ActualTimes_eq_uniform {Ω : Type*} (h : Fin 12 → ℝ) (T : Fin 4 → ℝ) (θ : ℝ)
@@ -562,15 +564,15 @@ def cs6SepDiffAt (sched : Fin 5 → Fin 8 → ℝ) (row : Fin 3) (col : Fin 4) :
 
 /-- Explicit formula for `cs6SepDiffAt` at row `0`. -/
 @[simp, grind =] theorem cs6SepDiffAt_zero (sched : Fin 5 → Fin 8 → ℝ) (col : Fin 4) :
-    cs6SepDiffAt sched 0 col = sched col.succ 1 - sched col.castSucc 3 := rfl
+    cs6SepDiffAt sched 0 col = sched col.succ 1 - sched col.castSucc 3 := by rfl
 
 /-- Explicit formula for `cs6SepDiffAt` at row `1`. -/
 @[simp, grind =] theorem cs6SepDiffAt_one (sched : Fin 5 → Fin 8 → ℝ) (col : Fin 4) :
-    cs6SepDiffAt sched 1 col = sched col.succ 2 - sched col.castSucc 4 := rfl
+    cs6SepDiffAt sched 1 col = sched col.succ 2 - sched col.castSucc 4 := by rfl
 
 /-- Explicit formula for `cs6SepDiffAt` at row `2`. -/
 @[simp, grind =] theorem cs6SepDiffAt_two (sched : Fin 5 → Fin 8 → ℝ) (col : Fin 4) :
-    cs6SepDiffAt sched 2 col = sched col.succ 5 - sched col.castSucc 6 := rfl
+    cs6SepDiffAt sched 2 col = sched col.succ 5 - sched col.castSucc 6 := by rfl
 
 /-- Stochastic `3 × 4` separation random variables `cs6SepDiff actual row col ω`. -/
 def cs6SepDiff {Ω : Type*} (actual : Fin 5 → Fin 8 → Ω → ℝ) (row : Fin 3) (col : Fin 4) (ω : Ω) :
@@ -578,7 +580,7 @@ def cs6SepDiff {Ω : Type*} (actual : Fin 5 → Fin 8 → Ω → ℝ) (row : Fin
 
 /-- Definitional expansion of `cs6SepDiff`. -/
 theorem cs6SepDiff_def {Ω : Type*} (actual : Fin 5 → Fin 8 → Ω → ℝ) (row : Fin 3) (col : Fin 4)
-    (ω : Ω) : cs6SepDiff actual row col ω = cs6SepDiffAt (fun i j ↦ actual i j ω) row col := rfl
+    (ω : Ω) : cs6SepDiff actual row col ω = cs6SepDiffAt (fun i j ↦ actual i j ω) row col := by rfl
 
 /-- Deterministic row minimum `min_{col : Fin 4} cs6SepDiffAt sched row col`. -/
 def cs6RowMinAt (sched : Fin 5 → Fin 8 → ℝ) (row : Fin 3) : ℝ :=
@@ -625,7 +627,7 @@ theorem cs6StdMatrix_def (h : Fin 12 → ℝ) (θ : ℝ) (row : Fin 3) (col : Fi
       θ * √((cs6ScheduledTimes h 0 col.succ (cs6NextStation row).succ -
           cs6ScheduledTimes h 0 col.succ (cs6NextStation row).castSucc) +
         (cs6ScheduledTimes h 0 col.castSucc (cs6CurrStation row).succ -
-          cs6ScheduledTimes h 0 col.castSucc (cs6CurrStation row).castSucc)) := rfl
+          cs6ScheduledTimes h 0 col.castSucc (cs6CurrStation row).castSucc)) := by rfl
 
 /-- Telescoping cumulative distribution formula `cs6RowCDF s row x` for `row : Fin 3`. -/
 noncomputable def cs6RowCDF (s : Fin 3 → Fin 4 → ℝ) (row : Fin 3) (x : ℝ) : ℝ :=
@@ -642,7 +644,7 @@ theorem cs6RowCDF_def (s : Fin 3 → Fin 4 → ℝ) (row : Fin 3) (x : ℝ) :
           (1 - stdNormalCDF ((x - 60) / s row 0)) +
         stdNormalCDF ((x - 60) / s row 3) * (1 - stdNormalCDF ((x - 60) / s row 2)) *
           (1 - stdNormalCDF ((x - 60) / s row 1)) *
-          (1 - stdNormalCDF ((x - 60) / s row 0)) := rfl
+          (1 - stdNormalCDF ((x - 60) / s row 0)) := by rfl
 
 /-- Telescoping cumulative distribution formula `cs6TotalCDF s x` for `r = min {r₁, r₂, r₃}`. -/
 noncomputable def cs6TotalCDF (s : Fin 3 → Fin 4 → ℝ) (x : ℝ) : ℝ :=
@@ -653,7 +655,7 @@ noncomputable def cs6TotalCDF (s : Fin 3 → Fin 4 → ℝ) (x : ℝ) : ℝ :=
 theorem cs6TotalCDF_def (s : Fin 3 → Fin 4 → ℝ) (x : ℝ) :
     cs6TotalCDF s x =
       cs6RowCDF s 0 x + cs6RowCDF s 1 x * (1 - cs6RowCDF s 0 x) +
-        cs6RowCDF s 2 x * (1 - cs6RowCDF s 1 x) * (1 - cs6RowCDF s 0 x) := rfl
+        cs6RowCDF s 2 x * (1 - cs6RowCDF s 1 x) * (1 - cs6RowCDF s 0 x) := by rfl
 
 /-- Algebraic complement identity factoring `cs6RowCDF` as `1 - ∏ k : Fin 4, (1 - Φ k)`. -/
 theorem cs6RowCDF_eq_one_sub_prod (s : Fin 3 → Fin 4 → ℝ) (row : Fin 3) (x : ℝ) :
@@ -938,7 +940,7 @@ noncomputable def stepWalk {Ω : Type*} (n : ℕ) (ξ : ℕ → Ω → ℝ) (t :
 
 /-- Definitional expansion of `stepWalk`. -/
 theorem stepWalk_def {Ω : Type*} (n : ℕ) (ξ : ℕ → Ω → ℝ) (t : ℝ) (ω : Ω) :
-    stepWalk n ξ t ω = (1 / √(n : ℝ)) * ∑ k ∈ Finset.range ⌊(n : ℝ) * t⌋₊, ξ k ω := rfl
+    stepWalk n ξ t ω = (1 / √(n : ℝ)) * ∑ k ∈ Finset.range ⌊(n : ℝ) * t⌋₊, ξ k ω := by rfl
 
 /-- Piecewise-linear normalized random walk `X_n(t, ω)` interpolating `stepWalk`. -/
 noncomputable def piecewiseWalk {Ω : Type*} (n : ℕ) (ξ : ℕ → Ω → ℝ) (t : ℝ) (ω : Ω) : ℝ :=
@@ -949,7 +951,7 @@ noncomputable def piecewiseWalk {Ω : Type*} (n : ℕ) (ξ : ℕ → Ω → ℝ)
 theorem piecewiseWalk_def {Ω : Type*} (n : ℕ) (ξ : ℕ → Ω → ℝ) (t : ℝ) (ω : Ω) :
     piecewiseWalk n ξ t ω =
       (1 / √(n : ℝ)) * ∑ k ∈ Finset.range ⌊(n : ℝ) * t⌋₊, ξ k ω +
-        ((n : ℝ) * t - (⌊(n : ℝ) * t⌋₊ : ℝ)) * (1 / √(n : ℝ)) * ξ ⌊(n : ℝ) * t⌋₊ ω := rfl
+        ((n : ℝ) * t - (⌊(n : ℝ) * t⌋₊ : ℝ)) * (1 / √(n : ℝ)) * ξ ⌊(n : ℝ) * t⌋₊ ω := by rfl
 
 /-- Pointwise fractional-step difference between `piecewiseWalk` and `stepWalk`. -/
 theorem piecewiseWalk_sub_stepWalk {Ω : Type*} (n : ℕ) (ξ : ℕ → Ω → ℝ) (t : ℝ) (ω : Ω) :
@@ -1051,18 +1053,20 @@ theorem tendstoInDistribution_piecewiseWalk_rat {Ω Ω' : Type*} [MeasurableSpac
         rw [← mul_assoc, hcoef]
     simpa only [Function.comp_def, hfun] using hscaled
 
-/-- For `Z ~ gaussianReal 0 1` and `p, q : ℕ`, `fun ω ↦ √(p / q) * Z ω` has law
+/-- For `Z ~ gaussianReal 0 1` and `p, q : ℕ` with `0 < q`, `fun ω ↦ √(p / q) * Z ω` has law
 `gaussianReal 0 (p / q)`. -/
 theorem hasLaw_sqrt_rat_mul {Ω' : Type*} [MeasurableSpace Ω'] {P' : Measure Ω'} {Z : Ω' → ℝ}
-    (hZ : HasLaw Z (gaussianReal 0 1) P') (p q : ℕ) :
+    (hZ : HasLaw Z (gaussianReal 0 1) P') (p : ℕ) {q : ℕ} (hq : 0 < q) :
     HasLaw (fun ω ↦ √((p : ℝ) / q) * Z ω)
-      (gaussianReal 0 (NNReal.mk ((p : ℝ) / q) (by positivity))) P' := by
+      (gaussianReal 0 (NNReal.mk ((p : ℝ) / q) (div_nonneg p.cast_nonneg q.cast_nonneg))) P' := by
+  have hq_nonneg : (0 : ℝ) ≤ q := (Nat.cast_pos.mpr hq).le
+  have hpq_nonneg : 0 ≤ (p : ℝ) / q := div_nonneg p.cast_nonneg hq_nonneg
   have hmul := gaussianReal_const_mul hZ (√((p : ℝ) / q))
   have hvar : NNReal.mk ((√((p : ℝ) / q)) ^ 2) (sq_nonneg _) * (1 : ℝ≥0) =
-      NNReal.mk ((p : ℝ) / q) (by positivity) := by
+      NNReal.mk ((p : ℝ) / q) (div_nonneg p.cast_nonneg q.cast_nonneg) := by
     apply NNReal.eq
     rw [NNReal.coe_mul, NNReal.coe_mk, NNReal.coe_mk, NNReal.coe_one, mul_one,
-      Real.sq_sqrt (by positivity)]
+      Real.sq_sqrt hpq_nonneg]
   simpa only [mul_zero, hvar] using hmul
 
 private lemma memLp_two_and_variance_eq_one_of_unit_sq {Ω : Type*} [MeasurableSpace Ω]

@@ -31,7 +31,7 @@ All results in this module are proved purely under standard Lean axioms (`propex
 ## Source correspondence
 
 In `Independent_hyperplanes_in_oriented_paving_matroids.tex`,
-Section 2 (`\label{sec:application}`, lines 230–235, Theorem 2 `\label{thm}`; documented in
+Section 2 (lines 230–235, Theorem 2; documented in
 `README.md#formalization-notes` Item 2):
 
 - `unitCubePoints`, `unitCubeMatroid`, `unitCubeMatroid_isRepresentableOver_real`,

@@ -28,7 +28,7 @@ import Mathlib.Topology.MetricSpace.ProperSpace
 This module formalizes the Shuffled Proximal Point Method, its incremental special case,
 existence and first-order optimality of proximal subproblem minimizers, and the approximate descent
 recursion and step-length bound from Xiao Li, Andre Milzarek, and Junwen Qiu, *Convergence of
-Random Reshuffling Under The Kurdyka-{\L}ojasiewicz Inequality* (`arXiv:2110.04926v1`).
+Random Reshuffling Under The Kurdyka-{\L}ojasiewicz Inequality* (`arXiv:2110.04926v4`).
 
 ## Main declarations
 

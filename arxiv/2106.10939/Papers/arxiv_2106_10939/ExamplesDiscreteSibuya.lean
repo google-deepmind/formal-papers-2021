@@ -34,7 +34,7 @@ import TauCeti.Probability.Moments.IntegrableExpMul
 
 This module formalizes Examples 4 and 5 from Section 3 of Thierry Huillet
 and Martin Möhle, *Asymptotic genealogies for a class of generalized Wright–Fisher models*
-(`arXiv:2106.10939v1`):
+(`arXiv:2106.10939v2`):
 
 1. **Example 4 (Sibuya distribution and $\alpha$-stable remark)**: canonical `sibuyaRealMeasure α`
    ($\alpha \in (0, 1)$), exact PMF, PGF $f(s) = 1 - (1 - s)^\alpha$, Laplace transform
@@ -54,7 +54,7 @@ See `Papers/arxiv_2106_10939/ExamplesDiscrete.lean` for Example 3 (Yule–Simon 
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2106.10939v1`), Section 3 (`\label{examples}`,
+* `main.tex` (`arXiv:2106.10939v2`), Section 3 (`\label{examples}`,
   Example 4 lines 674–697, Example 5 lines 698–716).
 
 ## Formalization notes

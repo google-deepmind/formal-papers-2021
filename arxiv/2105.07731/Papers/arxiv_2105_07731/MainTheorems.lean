@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alexander P. Kartun-Giles, Kostas Koufos,
-   Nicolas Privault, "Connectivity of 1d random geometric graphs", arXiv:2105.07731 (v1),
+   Nicolas Privault, "Connectivity of 1d random geometric graphs", arXiv:2105.07731 (v2),
    https://arxiv.org/abs/2105.07731. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -44,7 +44,7 @@ $\mathcal{P}_\lambda \subset [0, 1]$ on `ProbabilityTheory.PointConfig ℝ`, its
 count laws and spatial independence, the conditional spatial-permutation bridge under
 `ProbabilityTheory.cond` to `fixedLensSampleMeasure`, and the conditional and unconditional
 probability mass functions and probability generating functions of the $k$-hop path count
-$\sigma_k$ between $0$ and $1$ (`arXiv:2105.07731v1`).
+$\sigma_k$ between $0$ and $1$ (`arXiv:2105.07731v2`).
 
 ## Main declarations (`namespace Papers.arxiv_2105_07731`)
 
@@ -71,7 +71,7 @@ $\sigma_k$ between $0$ and $1$ (`arXiv:2105.07731v1`).
   `cor2_uncond_threeHop_pgf`, `nonvacuity_fourHop_benchmark`: multi-hop PMF/PGF theorems, three-hop
   Ferrers/$q$-binomial corollaries, and four-hop $[4 \times 4 \times 4]$ benchmark non-vacuity.
 
-## Source correspondence (`1d.tex`, `arXiv:2105.07731v1`)
+## Source correspondence (`1d.tex`, `arXiv:2105.07731v2`)
 
 - Section 3.1 (`1d.tex:300-306`) & Section 4.1.1, Eq. (4.2) (`1d.tex:533-546`):
   `pppUnitInterval`, `intervalCount`, `prob_intervalCount_eq`, `indepFun_intervalCount_of_disjoint`,
@@ -87,7 +87,7 @@ $\sigma_k$ between $0$ and $1$ (`arXiv:2105.07731v1`).
 
 ## Formalization Notes
 
-- In lines 231, 553, and 623 of `1d.tex` (`arXiv:2105.07731v1`), $\sigma_1$ is written
+- In lines 231, 553, and 623 of `1d.tex` (`arXiv:2105.07731v2`), $\sigma_1$ is written
   $\mathbf{1}_{\{r_0 \ge 1\}}$ whereas strict adjacency $|x - y| < r_0$ gives $\sigma_1 = 0$ almost
   surely at $r_0 = 1$ (`oneHopCount_discrepancy_at_one`), and $\sigma_2$ is written
   $\mathrm{Poisson}(2 r_0 - 1)$ omitting $\lambda$ (`twoHopCount_missing_lambda_counterexample`;

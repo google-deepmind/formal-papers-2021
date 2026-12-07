@@ -1,7 +1,9 @@
 # Generalized Larcombe-Fenessey Invariants of Matrix Powers (`arXiv:2109.10343`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization of **Sajal Kumar Mukherjee and Sanjay
-Mukherjee, *Generalized Larcombe-Fenessey invariants of matrix powers*** (`arXiv:2109.10343`).
+Mukherjee, *Generalized Larcombe-Fenessey invariants of matrix powers*** (`arXiv:2109.10343v1`).
 
 ## Formalization Notes
 

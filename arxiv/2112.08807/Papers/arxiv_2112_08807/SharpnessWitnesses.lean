@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Samvel Kh. Darbinyan, Gregory Z. Gutin, "On
-   d-panconnected tournaments with large semidegrees", arXiv:2112.08807 (v2),
+   d-panconnected tournaments with large semidegrees", arXiv:2112.08807 (v1),
    https://arxiv.org/abs/2112.08807, DOI: https://doi.org/10.1016/j.disc.2022.112931. Original
    paper copyright (c) 2022 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -18,7 +18,7 @@ public import Papers.arxiv_2112_08807.FamilyG
 This module constructs the concrete extremal tournaments, compiling literal counterexamples,
 hypothesis-sharpness witnesses, and intended-domain joint non-vacuity witnesses for
 Darbinyan and Gutin's paper *On $d$-panconnected tournaments with large semidegrees*
-(`arXiv:2112.08807v2`, `main.tex`) under standard Lean axioms:
+(`arXiv:2112.08807v1`, `main.tex`) under standard Lean axioms:
 
 1. **Rotational regular tournaments (`Papers.arxiv_2112_08807.cycRegTournament`)** on
    `Fin (2 * m + 1)`.

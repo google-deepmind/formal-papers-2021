@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hoon Hong, Jing Yang, "Subresultant of
-   several univariate polynomials", arXiv:2112.15370 (v1), https://arxiv.org/abs/2112.15370.
+   several univariate polynomials", arXiv:2112.15370 (v4), https://arxiv.org/abs/2112.15370.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Tactic.FinCases
 
 This module completes the formalization of the parametric multiplicity theorem and degree-5
 worked formula from Hoon Hong and Jing Yang, *Subresultant of several univariate polynomials*
-(`arXiv:2112.15370v1`), under standard Lean axioms:
+(`arXiv:2112.15370v4`), under standard Lean axioms:
 
 - **Admissible multiplicity partitions and lexicographic maximum**: `validMultPartitions`,
   `mem_validMultPartitions`, `validMultPartitions_nonempty`, `maxMultPartition`, and its
@@ -34,7 +34,7 @@ worked formula from Hoon Hong and Jing Yang, *Subresultant of several univariate
 
 ## Source correspondence
 
-- Specification file: `paper.tex` (`arXiv:2112.15370v1`)
+- Specification file: `paper.tex` (`arXiv:2112.15370v4`)
 -  and :
   `validMultPartitions`, `maxMultPartition`, `thm_multiplicity_of_isMax`, `thm_multiplicity`,
   `multPartition_eq_conjugate`, and `example_parametric_multiplicity_deg_five`.

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shuo Li, "Zeckendorf expansion, Dirichlet
-   series and infinite series involving the infinite Fibonacci word", arXiv:2106.05672 (v1),
+   series and infinite series involving the infinite Fibonacci word", arXiv:2106.05672 (v2),
    https://arxiv.org/abs/2106.05672. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import TauCeti.Analysis.Meromorphic.Order
 # Meromorphic Continuations, Pole Localization, and Residue Formulas
 
 This module constructs the global meromorphic continuations `meroF`, `meroG`, `meroH`, `meroI`,
-and `meroJ` on `ℂ` for the golden-ratio Dirichlet series from `arXiv:2106.05672v1`, establishes
+and `meroJ` on `ℂ` for the golden-ratio Dirichlet series from `arXiv:2106.05672v2`, establishes
 the half-plane zeta comparison on `{s | 0 < \mathrm{Re}(s)}`, proves the pole localization
 theorems for `meroF` (both on `{s | -2 < \mathrm{Re}(s)}` and across all of `ℂ`), and computes the
 residues of `meroF`, `meroG`, `meroH`, `meroI`, and `meroJ` at `s = 1` in Lean with standard
@@ -64,7 +64,7 @@ axioms.
 
 ## Formalization Notes
 
-* In Theorem 1 (`arXiv:2106.05672v1`, lines 80, 331–332), the claim that all poles of `F` on `ℂ`
+* In Theorem 1 (`arXiv:2106.05672v2`, lines 80, 331–332), the claim that all poles of `F` on `ℂ`
   lie in `{s | 1 - 2 β^{-s} + β^{-3s} = 0}` holds on `{s | -2 < \mathrm{Re}(s)}` (and in
   particular on `{s | -1 ≤ \mathrm{Re}(s)}`), whereas across all of `ℂ` the recursive shifts
   `F(s + m)` in the functional equation can introduce poles shifted by negative integers from the

@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Mengmeng Song, Hongying Liu, Yong Xia,
 "On Local Minimizers of Quadratically Constrained Nonconvex Homogeneous Quadratic Optimization
-with at Most Two Constraints", arXiv:2107.05816 (v1), https://arxiv.org/abs/2107.05816.
+with at Most Two Constraints", arXiv:2107.05816 (v2), https://arxiv.org/abs/2107.05816.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -22,7 +22,7 @@ import PaperLib.Optimization.Conic.FinslerMore
 Global optimality characterizations and absence of local non-global minimizers for single-constraint
 homogeneous quadratically constrained quadratic optimization (`QQ1`) and its immediate consequences
 for `(QQ2)`, generalized Rayleigh quotients `(RQ)`, and total least squares `(TLS)`
-(`arXiv:2107.05816v1`):
+(`arXiv:2107.05816v2`):
 
 1. **Global optimality for `(QQ1)` (`le:HGTRS-g`)**: a feasible vector `x` is globally optimal for
    `(QQ1)` if and only if there exists `α : ℝ` such that `(A₀ + α • A₁) *ᵥ x = 0` and
@@ -65,7 +65,7 @@ for `(QQ2)`, generalized Rayleigh quotients `(RQ)`, and total least squares `(TL
 
 Formalizes Section 3.1 (`\label{sec:qc1qp}`: `\label{le:HGTRS-g}`, and the `\eqref{eq:fhtrs}`
 and `\eqref{eq:TLS1}`
-corollaries) of `HCDT_20200429.tex` (`arXiv:2107.05816v1`).
+corollaries) of `HCDT_20200429.tex` (`arXiv:2107.05816v2`).
 
 ## Formalization Notes
 

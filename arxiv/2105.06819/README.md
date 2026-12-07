@@ -1,5 +1,7 @@
 # Equienergetic and Randić Equienergetic Graphs (`arXiv:2105.06819v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of T K Jahfar and A V Chithra, *"Construction of equienergetic and Randić
 equienergetic graphs"* (`arXiv:2105.06819v1`,
 `subdivision_final.tex`, 2,561 compiled lines through

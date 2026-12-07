@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hoon Hong, Jing Yang, "Subresultant of
-   several univariate polynomials", arXiv:2112.15370 (v1), https://arxiv.org/abs/2112.15370.
+   several univariate polynomials", arXiv:2112.15370 (v4), https://arxiv.org/abs/2112.15370.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 This module formalizes the degree parameters, row-block equivalences, numerator evaluation matrix,
 and universal multivariate Vandermonde quotient underlying the root-based definition of
 multi-polynomial subresultants from Hoon Hong and Jing Yang, *Subresultant of several univariate
-polynomials* (`arXiv:2112.15370v1`), under standard Lean axioms:
+polynomials* (`arXiv:2112.15370v4`), under standard Lean axioms:
 
 - **Degree parameters**: `deltaZero` ($\delta_0$) and `subresultantEpsilon` ($\varepsilon$),
   governing the leading-coefficient power and degree bound of the $\delta$-th subresultant
@@ -53,7 +53,7 @@ polynomials* (`arXiv:2112.15370v1`), under standard Lean axioms:
 
 ## Source correspondence
 
-- Specification file: `paper.tex` (`arXiv:2112.15370v1`)
+- Specification file: `paper.tex` (`arXiv:2112.15370v4`)
 - : multi-polynomial subresultants in terms of roots.
 - : standing tuple notation $F = (F_0, F_1, \dots, F_t)$, $d_i = \deg F_i$,
   roots $\alpha_1, \dots, \alpha_{d_0}$ of $F_0$, and $|\delta| \le d_0$.

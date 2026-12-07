@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Min-Jhe Lu, Wenrui Hao, Chun Liu, John
    Lowengrub, Shuwang Li, "Nonlinear simulation of vascular tumor growth with chemotaxis and the
-   control of necrosis", arXiv:2107.11701, https://arxiv.org/abs/2107.11701, DOI:
+   control of necrosis", arXiv:2107.11701v2, https://arxiv.org/abs/2107.11701, DOI:
    https://doi.org/10.1016/j.jcp.2022.111153. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:

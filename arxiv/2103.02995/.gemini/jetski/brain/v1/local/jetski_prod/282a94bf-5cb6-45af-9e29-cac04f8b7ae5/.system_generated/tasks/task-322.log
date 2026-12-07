@@ -1,5 +1,0 @@
-✔ [11660/11662] Built Papers.arxiv_2103_02995.ApplicationsCoherence (5.7s)
-Build completed successfully (11662 jobs).
-duplicate-declarations: checked 15 local modules and 8231 dependency modules; no duplicate declarations.
-axioms: audited 1821 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 2 valid PaperLib megatheorem(s).
-axioms-used: ["propext","Classical.choice","Quot.sound","PaperLib.Group.isCoherent_of_isOneRelatorGroup_of_isOfFinOrder","PaperLib.SpecialInverseMonoid.isEUnitary_of_isCyclicallyReduced"]

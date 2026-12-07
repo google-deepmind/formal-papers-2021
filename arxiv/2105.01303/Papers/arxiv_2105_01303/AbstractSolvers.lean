@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yue Guo, Felix Dietrich, Tom Bertalan,
    Danimir T. Doncevic, Manuel Dahmen, Ioannis G. Kevrekidis, Qianxiao Li, "Personalized
-   Algorithm Generation: A Case Study in Learning ODE Integrators", arXiv:2105.01303 (v1),
+   Algorithm Generation: A Case Study in Learning ODE Integrators", arXiv:2105.01303 (v3),
    https://arxiv.org/abs/2105.01303, DOI: https://doi.org/10.1137/21M1418629. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -15,14 +15,14 @@ public import PaperLib.NumericalAnalysis.TimeIntegration.AutonomousTaylor
 public import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
-# Abstract Problem Operators, Residual Orders, and Autonomization (`arXiv:2105.01303v1`, §§1–2.1)
+# Abstract Problem Operators, Residual Orders, and Autonomization (`arXiv:2105.01303v3`, §§1–2.1)
 
 Formalization under standard Lean axioms of Section 1 (*Introduction*) and the non-autonomous to
 autonomous initial value problem reduction of Section 2.1 (*Ordinary Differential Equations and
 Integrators*) from *Personalized Algorithm Generation: A Case Study in Learning ODE Integrators* by
 Yue Guo, Felix Dietrich, Tom Bertalan, Danimir T. Doncevic, Manuel Dahmen, Ioannis G. Kevrekidis,
 and Qianxiao Li (`introduction.tex` and
-`formulation.tex`, `arXiv:2105.01303v1`).
+`formulation.tex`, `arXiv:2105.01303v3`).
 
 ## Main declarations
 

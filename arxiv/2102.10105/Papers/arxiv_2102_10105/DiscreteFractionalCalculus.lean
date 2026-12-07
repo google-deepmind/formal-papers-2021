@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Luciano Abadias, Edgardo Alvarez, Stiven
    Díaz, "Subordination principle, Wright functions and large-time behaviour for the discrete in
-   time fractional diffusion equation", arXiv:2102.10105v1, https://arxiv.org/abs/2102.10105.
+   time fractional diffusion equation", arXiv:2102.10105v2, https://arxiv.org/abs/2102.10105.
    Public domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -22,7 +22,7 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Basic
 # Discrete Fractional Calculus on a Uniform Mesh
 
 This module formalizes Section 3 of Abadias, Alvarez, and Díaz
-(`arXiv:2102.10105v1`, `main.tex`), developing Cesàro numbers, the
+(`arXiv:2102.10105v2`, `main.tex`), developing Cesàro numbers, the
 backward difference operator, and the discrete Riemann-Liouville and Caputo fractional sum and
 difference operators on a uniform mesh of step size `h > 0`, proved under standard Lean axioms.
 

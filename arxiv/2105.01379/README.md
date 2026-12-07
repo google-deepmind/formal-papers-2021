@@ -1,5 +1,7 @@
 # Randomized Multiple Model Multiple Hypothesis Tracking (`arXiv:2105.01379v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Randomized Multiple Model Multiple Hypothesis Tracking*
 (`arXiv:2105.01379v1`) by Haiqi Liu, Xiaojing Shen, Zhiguo Wang, Fanqin Meng, Junfeng Wang, and
 Pramod K. Varshney.
@@ -48,12 +50,48 @@ A–D of `arXiv:2105.01379v1` are formalized under standard Lean axioms (`propex
   innovation covariance recursions, four-dimensional Constant Velocity (CV) and Coordinated Turn
   (CT) state transition matrices, continuous white-noise acceleration process noise covariance,
   IMM Markov mode transition probability matrices, and concrete intended-domain benchmark
-  instantiations (the empirical Monte Carlo simulation plots in Figs. 1–3
-  (``–``) of Section 4 are not part of the formal development).
+  instantiations (the empirical Monte Carlo simulation plots in Figs. 1–3 of Section 4 are not part
+  of the formal development).
 
 ## Formalization Notes
 
-None.
+- **Condition 2 causal independence (Section 2.2, `StochasticRCMKF.lean`)**: The manuscript states
+  Condition 2 as mutual independence of $\mathbf{x}_k$ and
+  $\{\mathbf{F}_k, \mathbf{H}_k, k = 0, 1, 2, \dots\}$, which cannot literally hold for past
+  transition matrices $\mathbf{F}_j$ ($j < k$). The formalization models the primitive shocks
+  $(\mathbf{x}_0, \mathbf{F}_k, \mathbf{v}_k, \mathbf{H}_{k+1}, \mathbf{w}_{k+1})$ as mutually
+  independent (`IsRCMKFSystem`) and derives the exact causal independence properties used in
+  Appendix B ($\mathbf{x}_k \perp \boldsymbol{\sigma}_k^F$ and
+  $\mathbf{x}_{k+1} \perp \boldsymbol{\sigma}_k^H$, `indepFun_stateSeq_modeF` and
+  `indepFun_stateSeq_modeH`).
+- **Effective measurement noise time index (Section 2.2)**: Following Eq. (2.16), the manuscript
+  prints $\widetilde{\mathbf{w}}_{k+1} = \mathbf{w}_k + \widetilde{\mathbf{H}}_k \mathbf{x}_{k+1}$
+  with a typographical shift on $\mathbf{w}_k$ and $\widetilde{\mathbf{H}}_k$; `rcmkfEffMeasNoise`
+  uses the consistent $k + 1$ index matching Eq. (2.12), Proposition 1, and Appendix B.
+- **Multi-target effective measurement covariance (Sections 3.2, 3.4, and Appendix D,
+  `MultiTargetTracking.lean` / `Corollary1Wiring.lean`)**: Both the row-wise Section 3.2 /
+  Eq. (3.38) / Appendix D formulation (`rowwiseMultiTargetEffectiveMeasCov`, block-diagonal with
+  $m \times m$ blocks and unit weighting on `Rk`) and the target-wise Section 3.4 Remark expression
+  (`multiTargetEffectiveMeasCov`) are formalized; both yield the Appendix D block-diagonal
+  decoupling and complexity bounds (`corollary_1_partially_shared_rowwise` and
+  `corollary_1_partially_shared`) and coincide with `blockDiagRect Rk` in the unshared IP-optimal
+  regime (`rowwiseMultiTargetEffectiveMeasCov_of_ipFeasible`).
+- **Valid-measurement coverage in Corollary 1 (`Corollary1Wiring.lean`)**:
+  `corollary_1_of_proposition_3` and `corollary_1_of_proposition_3_strict` make explicit the
+  implicit Section 3.4 / Appendix D assumption `hCovMeas` that every retained valid first-scan
+  measurement $r_1 \in \{1, \dots, R_1\}$ is assigned to a confirmed target.
+- **Track initialization hypothesis (Section 3.5, `DataAssociation.lean`)**:
+  `unassociatedTrackProb_sum_eq_one` localizes the unassociated-measurement hypothesis at scan $n$
+  and measurement $r_n$ to tuples satisfying $r(n) = r_n + 1$, preserving compatibility with
+  `HasUnitTargetSum` for $T \ge 1$ (witnessed by `witnessUnassocDummyIP_isIPFeasible_and_trackInit`).
+- **Kinematic process noise and turn rate (Section 4, `MultiTargetTracking.lean`)**: The
+  manuscript prints the $(1, 1)$ entry of the process noise covariance as $\Delta T^3$ instead of
+  $\Delta T^3 / 3$; `processNoiseCov` uses the balanced continuous white-noise acceleration entry
+  $\Delta T^3 / 3$ (yielding strict positive definiteness for $\Delta T, q > 0$), while
+  `processNoiseCovPrinted` preserves the literal printed matrix. For `ctTransitionMatrix`, the
+  expressions $\sin(\omega \Delta T)/\omega$ and $(1 - \cos(\omega \Delta T))/\omega$ represent
+  nonzero turn rates $\omega \ne 0$ as in the Section 4 scenario ($\omega^{(1)} = 1^\circ/\mathrm{s}$,
+  $\omega^{(2)} = -3^\circ/\mathrm{s}$).
 
 ## Section-to-Module Mapping
 

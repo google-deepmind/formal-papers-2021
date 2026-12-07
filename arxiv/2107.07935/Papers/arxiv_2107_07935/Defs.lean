@@ -22,7 +22,7 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 Foundational operator and matrix definitions, algebraic expansions, matrix-to-operator transfer
 identities, and Fréchet differentiation rules for quadratic forms supporting the formalization of
 Frank Hansen, *"A note on the parallel sum"* (`arXiv:2107.07935`, revised November 16, 2021 /
-`arXiv:2107.07935v2`):
+`arXiv:2107.07935v3`):
 
 1. **Quadratic generator operator `parallelSumGen`**:
    `F(C) = C† ∘L A ∘L C + (1 - C†) ∘L B ∘L (1 - C)` on bounded Hilbert-space operators

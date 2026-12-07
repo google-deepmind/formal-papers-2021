@@ -1,9 +1,0 @@
-Build completed successfully (8276 jobs).
-duplicate-declarations: checked 11 local modules and 5839 dependency modules; no duplicate declarations.
-axioms: audited 739 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).
-axioms-used: ["propext","Classical.choice","Quot.sound"]
-[«arxiv-2111-04296»/Papers_arxiv_2111_04296:default] Axiom audit: 3812 declarations checked; axioms used: [Quot.sound, Classical.choice, propext]
--- Linting passed for «arxiv-2111-04296»/Papers_arxiv_2111_04296:default.
-OK   /work/paper/formalization.yaml
-eligible for public
-{"paper_id": "formal-papers-2021/arxiv/2111.04296", "status": "fixed_ready", "resolved_issues": [], "summary": "Updated ShiftedCurvature import and namespace in Papers/arxiv_2111_04296/ElemSymmScaling.lean for PaperLib@9207e598ef4a, fixed README.md module path and broken umbrella link, pinned arxiv_version: v1 and stamped canonical status.axioms [propext, Classical.choice, Quot.sound] in formalization.yaml, verified clean lake build, axioms check (0 megatheorems), and runLinter, and cleared google-status.yaml for use: [public]."}

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhiyan Ding, Qin Li, "Constrained Ensemble
-   Langevin Monte Carlo", arXiv:2102.04279 (v1), https://arxiv.org/abs/2102.04279, DOI:
+   Langevin Monte Carlo", arXiv:2102.04279 (v4), https://arxiv.org/abs/2102.04279, DOI:
    https://doi.org/10.3934/fods.2021034. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -25,7 +25,7 @@ import TauCeti.Probability.Independence.InfinitePi
 # Large-N Neighbor Probability and Iterated Discrepancy Convergence for CEnLMC
 
 Formalizes Lemma `lem:largeN2` (Section 4.3, `pfthm:ratioofcalculation`) of Zhiyan Ding &
-Qin Li, *Constrained Ensemble Langevin Monte Carlo* (`arXiv:2102.04279v1`, `submit_revision.tex`),
+Qin Li, *Constrained Ensemble Langevin Monte Carlo* (`arXiv:2102.04279v4`, `submit_revision.tex`),
 including the Case 1 counterexample refuting `eqn:iterationboundnew2` and the repaired uniform
 iterated-limit convergence theorems.
 
@@ -43,7 +43,7 @@ iterated-limit convergence theorems.
 * `cEnLMC_dist_lmc_iterated_tendsto_zero`: repaired iterated-limit convergence
   `lim_{eta -> 0+} limsup_{N -> infty} sup_{m <= M, i} E‖x^m_i - z^m_i‖ = 0`.
 
-## Source correspondence (`arXiv:2102.04279v1`, `submit_revision.tex`)
+## Source correspondence (`arXiv:2102.04279v4`, `submit_revision.tex`)
 
 * Lemma `lem:largeN2` (`eqn:iterationboundnew2`, `submit_revision.tex:1113-1125`) -> refuted by
   `lem_largeN2_literal_counterexample`; repaired by `cEnLMC_neighbors_le_prob_bound`,

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pedro F. da Silva Júnior, "On the
-   Integrability of Pfaffian Forms on ${\mathbb R}^{n}$", arXiv:2110.08337 (v1),
+   Integrability of Pfaffian Forms on ${\mathbb R}^{n}$", arXiv:2110.08337 (v3),
    https://arxiv.org/abs/2110.08337. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -43,21 +43,21 @@ coordinate lines, and local and global almost-everywhere integrability on open s
 
 ## Source correspondence
 
-* `arXiv:2110.08337v1`, Definition 1.1 (`main.tex:67-72`):
+* `arXiv:2110.08337v3`, Definition 1.1 (`main.tex:67-72`):
   `IsPfaffianFormOn`, `pfaffianComponent`, `pfaffianFormOfComponents`,
   `isPfaffianFormOn_iff_components`.
-* `arXiv:2110.08337v1`, Definition 1.2 (`main.tex:80-85`):
+* `arXiv:2110.08337v3`, Definition 1.2 (`main.tex:80-85`):
   `IsIntegratingFactorOn`, `integratingFactor`, `IsIntegrableOn`, `IsExactOn.isIntegrableOn`.
-* `arXiv:2110.08337v1`, Definition 2.1 (`main.tex:115-116`):
+* `arXiv:2110.08337v3`, Definition 2.1 (`main.tex:115-116`):
   `IsLocallyIntegrableOn`.
-* `arXiv:2110.08337v1`, Lemma 1 (`main.tex:215-223`, formula):
+* `arXiv:2110.08337v3`, Lemma 1 (`main.tex:215-223`, formula):
   `clairautTerm`.
-* `arXiv:2110.08337v1`, Definition 3.1 (`main.tex:514-515`) and Section 3
+* `arXiv:2110.08337v3`, Definition 3.1 (`main.tex:514-515`) and Section 3
   (`main.tex:512`): `surroundingLine`, `IsGloballyIntegrableAEOn`.
 
 ## Formalization notes
 
-In `arXiv:2110.08337v1` (`main.tex:78`), "non-singular in `B`" is parenthetically glossed as
+In `arXiv:2110.08337v3` (`main.tex:78`), "non-singular in `B`" is parenthetically glossed as
 "not identically null on all `B`" (`IsNotIdenticallyNullOn`) rather than the standard geometric
 condition of vanishing at no point of `B` (`IsNonsingularOn`, which the proofs subsequently use at
 `main.tex:143`, `main.tex:506`, and `main.tex:536`). Both predicates are formalized here; companion

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shaojie Tang, Jing Yuan, "Optimal Sampling
-   Gaps for Adaptive Submodular Maximization", arXiv:2104.01750 (v1),
+   Gaps for Adaptive Submodular Maximization", arXiv:2104.01750 (v5),
    https://arxiv.org/abs/2104.01750. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Core Definitions and Independence System Lemmas
 
-This module defines the core mathematical notions of Tang and Yuan (`arXiv:2104.01750v1`) on
+This module defines the core mathematical notions of Tang and Yuan (`arXiv:2104.01750v5`) on
 top of `PaperLib.Optimization.AdaptiveSubmodular`:
 
 1. **Independence systems and upper rank**: `upperRank`, `restrictIndep` ($\mathcal{I}^R_S$), and
@@ -55,7 +55,7 @@ top of `PaperLib.Optimization.AdaptiveSubmodular`:
 
 ## Source correspondence
 
-* `online-nonmonotone.tex` (`arXiv:2104.01750v1`):
+* `online-nonmonotone.tex` (`arXiv:2104.01750v5`):
   * Section 3.1: `upperRank`, `restrictIndep`,
     `restrictIndep_isHereditaryFamily`, `restrictIndep_subset`,
     `upperRank_restrictIndep_singleton_compl_lt`, `restrictIndep_mono_left`.

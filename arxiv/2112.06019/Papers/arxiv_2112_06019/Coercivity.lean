@@ -26,7 +26,7 @@ import Mathlib.Analysis.InnerProductSpace.Adjoint
 This module formalizes two complementary parts of Pascal Steinke's *Inequalities for
 $\mathrm{BV}^{\mathbb{A}}$-Functions* (`arXiv:2112.06019`):
 
-1. **Definition 2 (`\label{bva_def}`, adjoint symbol & operator)**: the matrix representation
+1. **Definition 2 (adjoint symbol & operator)**: the matrix representation
    $\mathbb{A}^* = \sum_{j=1}^d \mathbb{A}_j^\top \partial_j$ for
    $\mathbb{A} = \sum_{j=1}^d \mathbb{A}_j \partial_j$
    (`adjointSymbolCLM_symbolFromMatrices`, `firstOrderApply_adjointSymbolCLM_symbolFromMatrices`).
@@ -55,7 +55,7 @@ namespace Papers.arxiv_2112_06019
 
 section AdjointFormula
 
-/-- **Definition 2 (`\label{bva_def}`, adjoint symbol)**: for
+/-- **Definition 2 (adjoint symbol)**: for
 $\mathbb{A}(\xi) = \sum_{j=1}^d \xi_j \mathbb{A}_j$, the formal adjoint symbol satisfies
 $\mathbb{A}^*(\xi) = \sum_{j=1}^d \xi_j \mathbb{A}_j^\top$. -/
 theorem adjointSymbolCLM_symbolFromMatrices {d : ℕ} {V W : Type*}
@@ -69,7 +69,7 @@ theorem adjointSymbolCLM_symbolFromMatrices {d : ℕ} {V W : Type*}
     symbolFromMatrices_apply, map_sum]
   simp
 
-/-- **Definition 2 (`\label{bva_def}`, formal adjoint operator)**:
+/-- **Definition 2 (formal adjoint operator)**:
 $\mathbb{A}^* \varphi = \sum_{j=1}^d \mathbb{A}_j^\top \partial_j \varphi$. -/
 theorem firstOrderApply_adjointSymbolCLM_symbolFromMatrices {d : ℕ} {V W : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]

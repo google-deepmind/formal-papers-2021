@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Guillermo Gallego and Gerardo Berbeglia, "Bounds and Heuristics for Multi-Product Personalized
-Pricing", arXiv:2102.03038 (v1), https://arxiv.org/abs/2102.03038. Original paper copyright (c)
+Pricing", arXiv:2102.03038 (v2), https://arxiv.org/abs/2102.03038. Original paper copyright (c)
 2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 Formalization of Section 4.2 ("Latent Class MNL", lines 293–305) of Guillermo Gallego and
 Gerardo Berbeglia, "Bounds and Heuristics for Multi-Product Personalized Pricing"
-(`arXiv:2102.03038v1`), proved under standard Lean axioms:
+(`arXiv:2102.03038v2`), proved under standard Lean axioms:
 
 1. **LC-MNL choice probabilities (lines 295–296, 299)**: product choice probability
    `mnlSegmentDemand`, outside-option probability `mnlNoPurchaseProb`, multi-segment `lcMnlDemand`,

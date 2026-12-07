@@ -1,5 +1,7 @@
 # Discrete Two-Contour System with Co-Directional Movement (`arXiv:2104.09544v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free Lean 4 formalization of M. V. Yashina, A. G. Tatashev, and M. J. Fomina,
 *"Discrete two-contour system with co-directional movement"* (`arXiv:2104.09544v1`, source file
 `archiv-2-CM.tex`), proved unconditionally under standard Lean

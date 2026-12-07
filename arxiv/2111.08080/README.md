@@ -1,5 +1,7 @@
 # A Constrained Optimal Control Framework for Vehicle Platoons with Delayed Communication
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of `arXiv:2111.08080v1` under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`), with every paper-specific declaration placed inside
 `namespace Papers.arxiv_2111_08080`.

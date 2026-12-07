@@ -20,7 +20,7 @@ import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 # Basic Definitions and Hyperbolic Reduction for Shafer's `artanh` Inequality
 
 Core definitions and hyperbolic transformations for Yogesh J. Bagul and Ramkrishna M. Dhaigude,
-*Alternative proofs of Shafer's inequality for inverse hyperbolic tangent*, `arXiv:2103.14037v1`.
+*Alternative proofs of Shafer's inequality for inverse hyperbolic tangent*, `arXiv:2103.14037v2`.
 
 ## Main declarations
 
@@ -36,7 +36,7 @@ Core definitions and hyperbolic transformations for Yogesh J. Bagul and Ramkrish
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2103.14037v1`):
+- `main.tex` (`arXiv:2103.14037v2`):
   - Theorem (``, ``, lines 69–74): target inequality
     on $(0, \sqrt{15}/4)$.
   - Section 1 (lines 77–88): definitions of $H(x)$, $A(t)$, corrected $B(t) = t^2 \sinh^2 t$,

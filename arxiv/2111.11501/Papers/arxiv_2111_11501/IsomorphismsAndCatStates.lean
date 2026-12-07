@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roberto Beneduci, Emmanuel Frion,
-   Jean-Pierre Gazeau, "Quantum Description of Angles in the Plane", arXiv:2111.11501 (v1),
+   Jean-Pierre Gazeau, "Quantum Description of Angles in the Plane", arXiv:2111.11501 (v2),
    https://arxiv.org/abs/2111.11501, DOI: https://doi.org/10.14311/AP.2022.62.0008. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -27,7 +27,7 @@ import Mathlib.Tactic.Ring
 
 Formalization of the Section 4 isomorphism chain `ℝ² ⊗ ℝ² ≃ ℝ² × ℝ² ≃ ℝ² ⊕ ℝ² ≃ ℂ²`, the
 Bell-basis change of coordinates, and the flip and cat operators `F` and `C_@` from Beneduci,
-Frion, and Gazeau, *Quantum Description of Angles in the Plane* (`arXiv:2111.11501v1`), under
+Frion, and Gazeau, *Quantum Description of Angles in the Plane* (`arXiv:2111.11501v2`), under
 standard Lean axioms.
 
 ## Main declarations
@@ -43,7 +43,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-`QuantumAnglesPlane.tex` (`arXiv:2111.11501v1`), Section 4:
+`QuantumAnglesPlane.tex` (`arXiv:2111.11501v2`), Section 4:
 - Line 782 & `\eqref{e1e2i}`, `\eqref{R2C}`: `planeToComplex`, `tensorToC2_pureKet_*`.
 - `\eqref{seqiso}`: `tensorToProdL2`, `tensorToProd`, `tensorToDirectSum`, `tensorToC2`.
 - Lines 799–809 & `\eqref{Bellmatcomp}`: `bellTransformMatrix`, `tensorToC2_bellState`,

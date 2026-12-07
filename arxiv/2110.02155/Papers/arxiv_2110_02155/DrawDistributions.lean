@@ -16,7 +16,7 @@ public import Papers.arxiv_2110_02155.MultinomialDraws
 # Hypergeometric and Pólya Draw Distributions
 
 Multivariate hypergeometric and Pólya draw distributions together with their sequential
-frequentist-learning decompositions for Bart Jacobs, *Urns & Tubes* (`arXiv:2110.02155v1`),
+frequentist-learning decompositions for Bart Jacobs, *Urns & Tubes* (`arXiv:2110.02155v2`),
 covering Sections 4.2 and 4.3.
 
 ## Main declarations

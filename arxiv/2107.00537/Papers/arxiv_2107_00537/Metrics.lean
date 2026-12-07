@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Christophe Renaudin, Matthieu Martin,
-   "About evaluation metrics for contextual uplift modeling", arXiv:2107.00537 (v1),
+   "About evaluation metrics for contextual uplift modeling", arXiv:2107.00537 (v3),
    https://arxiv.org/abs/2107.00537v1. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2107_00537.Setting
 This module formalizes the joint and separated discrete responder counts, the separated and joint
 Qini and Uplift curve variants, the local inverse-propensity-scored joint uplift curve, and
 perfect-RCT proportionality from Christophe Renaudin and Matthieu Martin, *About evaluation metrics
-for contextual uplift modeling* (`arXiv:2107.00537v1`), under standard Lean axioms.
+for contextual uplift modeling* (`arXiv:2107.00537v3`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -41,7 +41,7 @@ for contextual uplift modeling* (`arXiv:2107.00537v1`), under standard Lean axio
 
 ## Source correspondence
 
-Source: `main.tex` (`arXiv:2107.00537v1`, Section 4.2, lines
+Source: `main.tex` (`arXiv:2107.00537v3`, Section 4.2, lines
 527–605).
 
 - `\label{sec:defvariants}`, `\label{eq:perm}` (lines 527–556): joint top-$k$ counts
@@ -62,7 +62,7 @@ Source: `main.tex` (`arXiv:2107.00537v1`, Section 4.2, lines
 
 ## Formalization notes
 
-Two minor statement discrepancies in Section 4.2 of `arXiv:2107.00537v1` are documented here with
+Two minor statement discrepancies in Section 4.2 of `arXiv:2107.00537v3` are documented here with
 explicit sample-level counterexamples alongside the repaired theorems (see
 `README.md#formalization-notes`, Items 2 and 3):
 1. In Section 4.2.2 (line 602), the fourth perfect-RCT split identity is printed as

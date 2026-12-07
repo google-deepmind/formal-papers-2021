@@ -1,5 +1,7 @@
 # On the Automorphism Groups of Some Leibniz Algebras (`arXiv:2108.06794`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization under standard Lean axioms of:
 
 > Leonid A. Kurdachenko, Aleksandr A. Pypka, and Igor Ya. Subbotin,
@@ -10,7 +12,9 @@ Complete Lean 4 formalization under standard Lean axioms of:
 
 This formalization covers all definitions, intermediate lemmas, propositions, corollaries, and main
 theorems (Theorems A, B, and C) of `arXiv:2108.06794` (`main.tex`), proved unconditionally under
-standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with Theorem C formalized in its
+sharp subgroup-factor form alongside a concrete 3-dimensional counterexample over $\mathbb{Q}$ to
+the source paper's literal full-group equality claim (see `## Formalization Notes`).
 
 ## Mathematical Overview
 
@@ -29,13 +33,15 @@ mutually exclusive types:
   $(F[X] / (\mathbf{a}(X)))^\times$, where
   $\mathbf{a}(X) = \alpha_2 + \alpha_3 X + \dots + \alpha_n X^{n-2} - X^{n-1}$, and the quotient
   $\mathbf{Aut}_{[,]}(L) / C$ embeds into $F^\times$.
-- **Type (III)**: $\alpha_2 = 0$ and there is a minimal index $t + 1 \ge 3$ ($t \ge 2$ in
+- **Type (III)**: $\alpha_2 = 0$ and there is a minimal $1$-based index $t + 1 \ge 3$ ($t \ge 2$ in
   $0$-based indexing) with $\alpha_{t+1} \neq 0$. After a unipotent change of basis
-  $\{d_1, \dots, d_n\}$, $L$ contains a cyclic nilpotent subalgebra $U = \operatorname{span}\{d_1, \dots, d_{t-1}\}$
-  of type (I) and disjoint characteristic two-sided ideals $[U, U] = \zeta_{t-2}(L)$ and
-  $V = \gamma_t(L)$ ($V \cap [U, U] = \{0\}$) such that $L / V \cong U$ has type (I) and
-  $L / [U, U]$ has type (II). **Theorem C** proves that $\mathbf{Aut}_{[,]}(L)$ embeds as a
-  subdirect product of $G_1 = G / C_G(L / V)$ and $G_2 = G / C_G(L / [U, U])$.
+  $\{d_1, \dots, d_n\}$ ($0$-based $\{d_0, \dots, d_{n-1}\}$ in Lean), $L$ contains a cyclic
+  nilpotent subalgebra $U = \operatorname{span}\{d_1, \dots, d_t\}$ of type (I) and disjoint
+  characteristic two-sided ideals $[U, U] = \zeta_{t-1}(L)$ and $V = \gamma_{t+1}(L)$
+  ($V \cap [U, U] = \{0\}$) such that $L / V \cong U$ has type (I) and $L / [U, U]$ has type (II).
+  **Theorem C** proves that $\mathbf{Aut}_{[,]}(L)$ embeds as a subdirect product of
+  $G_1 = G / C_G(L / V) \le \mathbf{Aut}_{[,]}(L / V)$ and
+  $G_2 = G / C_G(L / [U, U]) = \mathbf{Aut}_{[,]}(L / [U, U])$ (see `## Formalization Notes`).
 
 ## Module Structure
 
@@ -43,21 +49,51 @@ All declarations live in `namespace Papers.arxiv_2108_06794`:
 
 | Module | Source section (`main.tex`) | Key declarations |
 |:--- |:--- |:--- |
-| `Basic.lean` | Section 1 (Lemmas 1.1, 1.3, 1.4, 1.9; Corollary 1.2) | `aut_map_derivedIdeal`, `aut_map_lowerCentralSeries`, `aut_map_upperCentralSeries`, `IsCyclicLeibnizBasis`, `IsTypeI`, `IsTypeII`, `IsTypeIII`, `cyclicLeibniz_trichotomy`, `zeroSquareEndSet_mul_eq_zero`, `unitShiftQuotientEquivRange` |
-| `TypeOne.lean` | Section 1 (Lemma 1.5; Corollaries 1.6–1.8) | `typeIMatrix`, `isTypeI_end_iff`, `typeIEndMulEquiv`, `typeIAutMulEquiv`, `typeI_end_eq_zeroSquare_union_aut` |
-| `TypeOneGroup.lean` | Section 1 (Corollary 1.10; Theorem A ``) | `typeISemidirectComplement`, `TruncatedPolyRing`, `oneUnitSubgroup`, `typeIUnitShiftEquivOneUnit`, `theorem_A` |
-| `ModulesAndSemidirect.lean` | Section 2 | `IsAbelianIdeal`, `abelianIdealLeftMulHom`, `rightCenter_eq_span_typeIIElement`, `isCompl_derivedIdeal_typeIIElement`, `SemidirectLeibniz` |
-| `TypeTwo.lean` | Section 3 (Lemmas 3.1–3.2; Theorem B ``) | `typeIICentralizerAut_normal`, `typeIIPoly`, `typeIIQuotRing`, `lemma_3_2`, `theorem_B_normal_subgroup`, `theorem_B_quotient` |
-| `TypeThreeBasis.lean` | Introduction & Section 4 (adapted basis) | `typeIIICoeff`, `typeIIIVec`, `typeIIITransEquiv`, `typeIIIBasis` |
-| `TypeThreeIdeals.lean` | Introduction & Section 4 (ideals & central series) | `typeIIIUSubalgebra`, `typeIIIDerivedUIdeal`, `typeIIIVIdeal`, `typeIIIVIdeal_disjoint_derivedU`, `typeIIIVIdeal_eq_lowerCentralSeries`, `typeIIIDerivedUIdeal_eq_upperCentralSeries` |
-| `TypeThree.lean` | Section 4 (Theorem C ``) & witnesses | `quotientAutHom`, `injective_prod_quotientAutHom`, `typeIIIProdHom_range_isSubdirectProduct`, `typeIIIQuotV_isTypeI`, `typeIIIQuotU_isTypeII`, `theorem_C`, `nonvacuity_typeI`, `nonvacuity_typeII`, `nonvacuity_typeIII` |
+| `Basic.lean` | Section 1 (Introduction) & Section 2 (Lemmas 2.1, 2.3, 2.4, 2.9; Corollary 2.2) | `aut_map_derivedIdeal`, `aut_map_lowerCentralSeries`, `aut_map_upperCentralSeries`, `IsCyclicLeibnizBasis`, `IsTypeI`, `IsTypeII`, `IsTypeIII`, `cyclicLeibniz_trichotomy`, `zeroSquareEndSet_mul_eq_zero`, `unitShiftQuotientEquivRange` |
+| `TypeOne.lean` | Section 2 (Lemma 2.5; Corollaries 2.6–2.8) | `typeIMatrix`, `isTypeI_end_iff`, `typeIEndMulEquiv`, `typeIAutMulEquiv`, `typeI_end_eq_zeroSquare_union_aut` |
+| `TypeOneGroup.lean` | Section 2 (Corollary 2.10; Theorem A / Theorem 2.11, `main.tex:429-431`) | `typeISemidirectComplement`, `TruncatedPolyRing`, `oneUnitSubgroup`, `typeIUnitShiftEquivOneUnit`, `theorem_A` |
+| `ModulesAndSemidirect.lean` | Section 3 | `IsAbelianIdeal`, `abelianIdealLeftMulHom`, `rightCenter_eq_span_typeIIElement`, `isCompl_derivedIdeal_typeIIElement`, `SemidirectLeibniz` |
+| `TypeTwo.lean` | Section 4 (Lemmas 4.1–4.2; Theorem B / Theorem 4.3, `main.tex:687-691`) | `typeIICentralizerAut_normal`, `typeIIPoly`, `typeIIQuotRing`, `lemma_3_2`, `theorem_B_normal_subgroup`, `theorem_B_quotient` |
+| `TypeThreeBasis.lean` | Section 1 (Introduction) & Section 5 (adapted basis) | `typeIIICoeff`, `typeIIIVec`, `typeIIITransEquiv`, `typeIIIBasis` |
+| `TypeThreeIdeals.lean` | Section 1 (Introduction) & Section 5 (ideals & central series) | `typeIIIUSubalgebra`, `typeIIIDerivedUIdeal`, `typeIIIVIdeal`, `typeIIIVIdeal_disjoint_derivedU`, `typeIIIVIdeal_eq_lowerCentralSeries`, `typeIIIDerivedUIdeal_eq_upperCentralSeries` |
+| `TypeThree.lean` | Section 5 (Theorem C / Theorem 5.1, `main.tex:698-707`) & witnesses | `quotientAutHom`, `injective_prod_quotientAutHom`, `typeIIIProdHom_range_isSubdirectProduct`, `typeIIIQuotV_isTypeI`, `typeIIIQuotU_isTypeII`, `typeIIIQuotU_quotientAutHom_surjective`, `theorem_C`, `nonvacuity_typeI`, `nonvacuity_typeII`, `nonvacuity_typeIII`, `theorem_C_literal_counterexample` |
+
+## Formalization Notes
+
+- **Theorem C (Theorem 5.1, `main.tex:698-707`)**: In `main.tex:698-700`, Theorem C states that
+  $\mathbf{Aut}_{[,]}(L)$ is a subdirect product of $G_1 = G / C_G(L / V)$ and
+  $G_2 = G / C_G(L / [U, U])$ where $G_1$ is a group described in Theorem A (`main.tex:429-431`) and
+  $G_2$ is a group described in Theorem B (`main.tex:687-691`), and `main.tex:704` infers this from
+  $L / V \cong U$ being cyclic of type (I) and $L / [U, U]$ being cyclic of type (II). While the
+  natural quotient homomorphism $G \to \mathbf{Aut}_{[,]}(L / [U, U])$ is always surjective (proved
+  in `Papers.arxiv_2108_06794.typeIIIQuotU_quotientAutHom_surjective`, so
+  $G_2 \cong \mathbf{Aut}_{[,]}(L / [U, U])$ is indeed a group described in Theorem B), the
+  natural quotient homomorphism $G \to \mathbf{Aut}_{[,]}(L / V)$ is not surjective in general, so
+  $G_1 \le \mathbf{Aut}_{[,]}(L / V)$ can be a proper subgroup. Specifically,
+  `Papers.arxiv_2108_06794.theorem_C_literal_counterexample` exhibits the $3$-dimensional cyclic
+  left Leibniz algebra $L$ of type (III) over $\mathbb{Q}$ with $\alpha = (0, 0, 1)$ ($t = 2$ in
+  $0$-based indexing): invariance of $V = \mathbb{Q} d_3$ and the relation $[d_1, d_3] = d_3$ force
+  every $f \in \mathbf{Aut}_{[,]}(L)$ to have leading coefficient $1$ on $L / V$, so
+  $G_1 \cong (\mathbb{Q}, +)$ is a proper torsion-free subgroup of
+  $\mathbf{Aut}_{[,]}(L / V) \cong \mathbb{Q} \rtimes \mathbb{Q}^\times$ (in particular, $G_1$ has
+  no element of order $2$ and is not isomorphic to $\mathbf{Aut}_{[,]}(L')$ for any
+  finite-dimensional cyclic left Leibniz algebra $L'$ of type (I) over $\mathbb{Q}$). Accordingly,
+  `Papers.arxiv_2108_06794.theorem_C` proves the sharp true form: $L / V$ is cyclic of type (I)
+  (`typeIIIQuotV_isTypeI`), $L / [U, U]$ is cyclic of type (II) (`typeIIIQuotU_isTypeII`),
+  $G \to \mathbf{Aut}_{[,]}(L / [U, U])$ is surjective (`typeIIIQuotU_quotientAutHom_surjective`),
+  and $\mathbf{Aut}_{[,]}(L)$ embeds isomorphically into $G_1 \times G_2$ as a subdirect product of
+  $G_1 \le \mathbf{Aut}_{[,]}(L / V)$ and $G_2 = \mathbf{Aut}_{[,]}(L / [U, U])$.
+- **Adapted basis index in Type (III) (`main.tex:95`)**: In `main.tex:95`, the expression for $d_1$
+  prints the final term as $\beta_n a_{n-t+1}$ (with $1$-based $t \ge 3$); comparing with
+  `main.tex:88-94` and the first row of the transition matrix at `main.tex:113`, the final index is
+  $n - t + 2$ (formalized as `b ⟨(i : ℕ) + 1 + r.1 - (t : ℕ), _⟩` in `TypeThreeBasis.lean`).
 
 ## Source & Attribution
 
 - **Title**: *On the automorphism groups of some Leibniz algebras*
 - **Author(s)**: Leonid A. Kurdachenko, Aleksandr A. Pypka, Igor Ya. Subbotin
 - **Copyright**: Copyright © 2021 Leonid A. Kurdachenko, Aleksandr A. Pypka, Igor Ya. Subbotin (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.06794 (`arXiv:2108.06794`); arXiv math.RA (2021)
+- **Source**: https://arxiv.org/abs/2108.06794 (`arXiv:2108.06794v1`); arXiv math.RA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
-- **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
+- **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

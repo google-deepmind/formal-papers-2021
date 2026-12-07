@@ -15,6 +15,7 @@ public import Papers.arxiv_2106_09601.ExplicitDeformation
 public import Papers.arxiv_2106_09601.NSNSAction
 public import Papers.arxiv_2106_09601.OpenFluxAction
 
+import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-!
@@ -69,16 +70,29 @@ Lean axioms:
   `Papers.arxiv_2106_09601.torsionFixedAnchorShift_gauge_eq_zero`,
   `Papers.arxiv_2106_09601.fixedAnchorTorsion_gauge_invariant`,
   `Papers.arxiv_2106_09601.fixedAnchorFluxActionDensity`,
-  `Papers.arxiv_2106_09601.fixedAnchorFluxActionDensity_gauge_invariant`.
+  `Papers.arxiv_2106_09601.fixedAnchorFluxActionDensity_gauge_invariant`,
+  `Papers.arxiv_2106_09601.erratum_sec5_2_nonconstant_metric_torsion_noninvariance`,
+  `Papers.arxiv_2106_09601.erratum_sec5_2_nonconstant_bivector_torsion_noninvariance`.
 
 ## Source correspondence
 
 - `gradedPA_non-geom-fluxes2.tex` (`arXiv:2106.09601v1`):
-  Section 5.2 (`\label{kha}`, lines 704–735, Eqs. (5.6)–(5.9)).
+  Section 5.2 (lines 704–735, Eqs. (5.6)–(5.8)).
 
 ## Formalization Notes
 
-None.
+- Section 5.2 (line 734) asserts fixed-anchor invariance separately for `R` and `𝒳` under
+  `Π ↦ Π + δΠ`. On a constant background `(Ginv₀, Pi₀)`, `R` and `𝒳` shift individually with
+  nonzero opposite-sign values (`erratum_sec5_2_separate_flux_noninvariance` in
+  `ErrataWitnesses.lean`), while their combined torsion `T = 2 R + 4 𝒳` and flux action density
+  `-1/48 √(det G⁻¹) T²` are invariant (`fixedAnchorTorsion_gauge_invariant`,
+  `fixedAnchorFluxActionDensity_gauge_invariant`).
+- When either `G⁻¹(x)` or `Π₀(x)` is non-constant, even the combined fixed-anchor torsion shift
+  `2 δR + 4 δ𝒳` generically fails to vanish
+  (`erratum_sec5_2_nonconstant_metric_torsion_noninvariance`,
+  `erratum_sec5_2_nonconstant_bivector_torsion_noninvariance`), because the coordinate fluxes `Q`
+  and `R` use partial derivatives; hence the invariance theorems above specialize to a constant
+  anchor background `(Ginv₀, Pi₀)`.
 -/
 
 public section
@@ -1097,83 +1111,32 @@ theorem torsionFixedAnchorShift_gauge_eq_zero
     refine Finset.sum_congr rfl fun r _ ↦ ?_
     have hcs := coordDeriv_const_smul m (A a l * Ginv₀ b r - A b l * Ginv₀ a r) (hd_ς_df l r)
     simpa [smul_eq_mul] using hcs
+  let S (a b c r : Fin d) : ℝ := ∑ m : Fin d, ∑ l : Fin d,
+    A a m * A b l * Ginv₀ c r * coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x
   have hpair (a b c : Fin d) :
       (∑ m : Fin d, A a m * coordDeriv m (fun y ↦ δPi y b c) x) =
-        (2⁻¹ : ℝ) * ∑ r : Fin d,
-          ((∑ m : Fin d, ∑ l : Fin d,
-              A a m * A b l * Ginv₀ c r * coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x) -
-            (∑ m : Fin d, ∑ l : Fin d,
-              A a m * A c l * Ginv₀ b r * coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x)) := by
-    simp_rw [hd_δPi]
-    have h1 :
-        (∑ m : Fin d, A a m * ((2⁻¹ : ℝ) * ∑ l : Fin d, ∑ r : Fin d,
-          (A b l * Ginv₀ c r - A c l * Ginv₀ b r) *
-            coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x)) =
-          (2⁻¹ : ℝ) * ∑ r : Fin d, ∑ m : Fin d, ∑ l : Fin d,
-            (A a m * A b l * Ginv₀ c r * coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x -
-              A a m * A c l * Ginv₀ b r * coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x) := by
-      rw [Finset.mul_sum]
-      have hs1 :
-          (∑ m : Fin d, A a m * ((2⁻¹ : ℝ) * ∑ l : Fin d, ∑ r : Fin d,
-            (A b l * Ginv₀ c r - A c l * Ginv₀ b r) *
-              coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x)) =
-            ∑ m : Fin d, ∑ r : Fin d, ∑ l : Fin d,
-              (2⁻¹ : ℝ) * (A a m * A b l * Ginv₀ c r *
-                coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x -
-                A a m * A c l * Ginv₀ b r *
-                coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x) := by
-        refine Finset.sum_congr rfl fun m _ ↦ ?_
-        have hpull : A a m * ((2⁻¹ : ℝ) * ∑ l : Fin d, ∑ r : Fin d,
-              (A b l * Ginv₀ c r - A c l * Ginv₀ b r) *
-                coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x) =
-            ∑ l : Fin d, ∑ r : Fin d, (2⁻¹ : ℝ) *
-              (A a m * A b l * Ginv₀ c r *
-                coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x -
-                A a m * A c l * Ginv₀ b r *
-                coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x) := by
-          rw [Finset.mul_sum, Finset.mul_sum]
-          refine Finset.sum_congr rfl fun l _ ↦ ?_
-          rw [Finset.mul_sum, Finset.mul_sum]
-          exact Finset.sum_congr rfl fun r _ ↦ by ring
-        rw [hpull, Finset.sum_comm]
-      rw [hs1, Finset.sum_comm]
-      refine Finset.sum_congr rfl fun r _ ↦ ?_
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun m _ ↦ ?_
-      rw [Finset.mul_sum]
-    rw [h1]
-    congr 1
-    refine Finset.sum_congr rfl fun r _ ↦ ?_
-    simp_rw [Finset.sum_sub_distrib]
-  have hcomm_sum (a b c r : Fin d) :
-      (∑ m : Fin d, ∑ l : Fin d,
-        A a m * A b l * Ginv₀ c r * coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x) =
-        ∑ m : Fin d, ∑ l : Fin d,
-          A b m * A a l * Ginv₀ c r * coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x := by
-    rw [Finset.sum_comm]
+        (2⁻¹ : ℝ) * ∑ r : Fin d, (S a b c r - S a c b r) := by
+    simp_rw [hd_δPi, S, ← Finset.sum_sub_distrib]
+    trans ∑ m : Fin d, ∑ r : Fin d, ∑ l : Fin d, (2⁻¹ : ℝ) *
+      (A a m * A b l * Ginv₀ c r * coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x -
+        A a m * A c l * Ginv₀ b r * coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x)
+    · refine Finset.sum_congr rfl fun m _ ↦ ?_
+      rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)]
+      simp_rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun l _ ↦ Finset.sum_congr rfl fun r _ ↦ by ring
+    · rw [Finset.sum_comm]; simp_rw [Finset.mul_sum]
+  have hcomm_sum (a b c r : Fin d) : S a b c r = S b a c r := by
+    dsimp only [S]; rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun l _ ↦ Finset.sum_congr rfl fun m _ ↦ ?_
-    rw [coordDeriv_comm (hς_cd r) l m]
-    ring
+    rw [coordDeriv_comm (hς_cd r) l m]; ring
   rw [torsionFixedAnchorShift_eq_anchor_cyclic hdet hδPi_skew i j k]
   simp_rw [Finset.sum_add_distrib]
   rw [hpair i j k, hpair j k i, hpair k i j, ← mul_add, ← mul_add, ← Finset.sum_add_distrib,
     ← Finset.sum_add_distrib]
   have hzero : (∑ r : Fin d,
-      (((∑ m : Fin d, ∑ l : Fin d,
-          A i m * A j l * Ginv₀ k r * coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x) -
-        (∑ m : Fin d, ∑ l : Fin d,
-          A i m * A k l * Ginv₀ j r * coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x)) +
-      ((∑ m : Fin d, ∑ l : Fin d,
-          A j m * A k l * Ginv₀ i r * coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x) -
-        (∑ m : Fin d, ∑ l : Fin d,
-          A j m * A i l * Ginv₀ k r * coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x)) +
-      ((∑ m : Fin d, ∑ l : Fin d,
-          A k m * A i l * Ginv₀ j r * coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x) -
-        (∑ m : Fin d, ∑ l : Fin d,
-          A k m * A j l * Ginv₀ i r * coordDeriv m (coordDeriv l (fun z ↦ ς z r)) x)))) = 0 := by
-    refine Finset.sum_eq_zero fun r _ ↦ ?_
-    rw [hcomm_sum i j k r, hcomm_sum j k i r, hcomm_sum k i j r]
-    ring
+      ((S i j k r - S i k j r) + (S j k i r - S j i k r) + (S k i j r - S k j i r))) = 0 :=
+    Finset.sum_eq_zero fun r _ ↦ by
+      rw [hcomm_sum i j k r, hcomm_sum j k i r, hcomm_sum k i j r]; ring
   rw [hzero, mul_zero, mul_zero]
 
 private lemma openBivectorGaugeVarSkew_const_bg_diffAt
@@ -1212,43 +1175,23 @@ private lemma torsionFixedAnchorShift_add
     ring
   have hq : qTorsionRaisedShift Ginv₀ (fun y ↦ Pi₁ y + Pi₂ y) x i j k =
       qTorsionRaisedShift Ginv₀ Pi₁ x i j k + qTorsionRaisedShift Ginv₀ Pi₂ x i j k := by
-    simp only [qTorsionRaisedShift_def, qTorsionPart_def, qFluxCoord_def, hd]
-    have hterm (p : Fin d) :
-        Ginv₀ k p * ((2⁻¹ : ℝ) * (coordDeriv p (fun y ↦ Pi₁ y i j) x +
-            coordDeriv p (fun y ↦ Pi₂ y i j) x) +
-          (2⁻¹ : ℝ) * ∑ l : Fin d, Ginv₀⁻¹ p l * ∑ m : Fin d,
-            (Ginv₀ i m * (coordDeriv m (fun y ↦ Pi₁ y j l) x +
-                coordDeriv m (fun y ↦ Pi₂ y j l) x) -
-              Ginv₀ j m * (coordDeriv m (fun y ↦ Pi₁ y i l) x +
-                coordDeriv m (fun y ↦ Pi₂ y i l) x))) =
-          Ginv₀ k p * ((2⁻¹ : ℝ) * coordDeriv p (fun y ↦ Pi₁ y i j) x +
-            (2⁻¹ : ℝ) * ∑ l : Fin d, Ginv₀⁻¹ p l * ∑ m : Fin d,
-              (Ginv₀ i m * coordDeriv m (fun y ↦ Pi₁ y j l) x -
-                Ginv₀ j m * coordDeriv m (fun y ↦ Pi₁ y i l) x)) +
-          Ginv₀ k p * ((2⁻¹ : ℝ) * coordDeriv p (fun y ↦ Pi₂ y i j) x +
-            (2⁻¹ : ℝ) * ∑ l : Fin d, Ginv₀⁻¹ p l * ∑ m : Fin d,
-              (Ginv₀ i m * coordDeriv m (fun y ↦ Pi₂ y j l) x -
-                Ginv₀ j m * coordDeriv m (fun y ↦ Pi₂ y i l) x)) := by
-      have hmid :
-          (∑ l : Fin d, Ginv₀⁻¹ p l * ∑ m : Fin d,
-            (Ginv₀ i m * (coordDeriv m (fun y ↦ Pi₁ y j l) x +
-                coordDeriv m (fun y ↦ Pi₂ y j l) x) -
-              Ginv₀ j m * (coordDeriv m (fun y ↦ Pi₁ y i l) x +
-                coordDeriv m (fun y ↦ Pi₂ y i l) x))) =
-            (∑ l : Fin d, Ginv₀⁻¹ p l * ∑ m : Fin d,
-              (Ginv₀ i m * coordDeriv m (fun y ↦ Pi₁ y j l) x -
-                Ginv₀ j m * coordDeriv m (fun y ↦ Pi₁ y i l) x)) +
-            (∑ l : Fin d, Ginv₀⁻¹ p l * ∑ m : Fin d,
-              (Ginv₀ i m * coordDeriv m (fun y ↦ Pi₂ y j l) x -
-                Ginv₀ j m * coordDeriv m (fun y ↦ Pi₂ y i l) x)) := by
-        rw [← Finset.sum_add_distrib]
-        refine Finset.sum_congr rfl fun l _ ↦ ?_
-        rw [← mul_add, ← Finset.sum_add_distrib]
-        congr 1
-        exact Finset.sum_congr rfl fun _ _ ↦ by ring
-      rw [hmid]
-      ring
-    simp_rw [hterm, Finset.sum_add_distrib]
+    simp only [qTorsionRaisedShift_def, qTorsionPart_def, qFluxCoord_def, hd,
+      ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun p _ ↦ ?_
+    have hmid : (∑ l : Fin d, Ginv₀⁻¹ p l * ∑ m : Fin d,
+        (Ginv₀ i m * (coordDeriv m (fun y ↦ Pi₁ y j l) x + coordDeriv m (fun y ↦ Pi₂ y j l) x) -
+          Ginv₀ j m * (coordDeriv m (fun y ↦ Pi₁ y i l) x +
+            coordDeriv m (fun y ↦ Pi₂ y i l) x))) =
+        (∑ l : Fin d, Ginv₀⁻¹ p l * ∑ m : Fin d,
+          (Ginv₀ i m * coordDeriv m (fun y ↦ Pi₁ y j l) x -
+            Ginv₀ j m * coordDeriv m (fun y ↦ Pi₁ y i l) x)) +
+        (∑ l : Fin d, Ginv₀⁻¹ p l * ∑ m : Fin d,
+          (Ginv₀ i m * coordDeriv m (fun y ↦ Pi₂ y j l) x -
+            Ginv₀ j m * coordDeriv m (fun y ↦ Pi₂ y i l) x)) := by
+      rw [← Finset.sum_add_distrib]; refine Finset.sum_congr rfl fun l _ ↦ ?_
+      rw [← mul_add, ← Finset.sum_add_distrib]; congr 1
+      exact Finset.sum_congr rfl fun _ _ ↦ by ring
+    rw [hmid]; ring
   rw [torsionFixedAnchorShift_def, torsionFixedAnchorShift_def, torsionFixedAnchorShift_def,
     hr, hq]
   ring
@@ -1280,9 +1223,7 @@ theorem fixedAnchorTorsionSq_gauge_invariant
     let δPi := openBivectorGaugeVarSkew (fun _ ↦ Ginv₀) (fun _ ↦ Pi₀) ς;
     -(48⁻¹ : ℝ) * fixedAnchorTorsionSq Ginv₀ Pi₀ (fun y ↦ Pi₁ y + δPi y) x =
       -(48⁻¹ : ℝ) * fixedAnchorTorsionSq Ginv₀ Pi₀ Pi₁ x := by
-  intro δPi
-  congr 1
-  simp only [fixedAnchorTorsionSq_def]
+  intro δPi; congr 1; simp only [fixedAnchorTorsionSq_def]
   refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦
     Finset.sum_congr rfl fun k _ ↦ Finset.sum_congr rfl fun a _ ↦
     Finset.sum_congr rfl fun b _ ↦ Finset.sum_congr rfl fun c _ ↦ ?_
@@ -1309,5 +1250,223 @@ theorem fixedAnchorFluxActionDensity_gauge_invariant
   rw [fixedAnchorFluxActionDensity_def, fixedAnchorFluxActionDensity_def, hsq]
 
 end FixedAnchorGaugeInvariance
+
+section NonConstantBackgroundCounterexamples
+
+private abbrev E4G := EuclideanSpace ℝ (Fin 4)
+
+private def ginvNonConst5 (y : E4G) : Matrix (Fin 4) (Fin 4) ℝ :=
+  Matrix.diagonal ![1 + (y 2 + 1) ^ 2, 1, 1, 1]
+
+private def piConst5 : Matrix (Fin 4) (Fin 4) ℝ :=
+  Matrix.of ![![0, 1, 0, 0], ![-1, 0, 0, 0], ![0, 0, 0, 1], ![0, 0, -1, 0]]
+
+private def piNonConst5 (y : E4G) : Matrix (Fin 4) (Fin 4) ℝ :=
+  let s : ℝ := 1 + (y 2 + 1) ^ 2
+  Matrix.of ![![0, s, 0, 0], ![-s, 0, 0, 0], ![0, 0, 0, 1], ![0, 0, -1, 0]]
+
+private def zetaPi5 (y : E4G) (m : Fin 4) : ℝ := if m = 2 then y 0 else 0
+
+private lemma contDiff_coord5 (i : Fin 4) : ContDiff ℝ ∞ (fun y : E4G ↦ y i) :=
+  (EuclideanSpace.proj (𝕜 := ℝ) i).contDiff
+
+private lemma contDiff_sq_nonConst5 : ContDiff ℝ ∞ (fun y : E4G ↦ 1 + (y 2 + 1) ^ 2) :=
+  contDiff_const.add (((contDiff_coord5 2).add contDiff_const).pow 2)
+
+private lemma coordDeriv_const_add_mul_sq5 (k c : ℝ) (m : Fin 4) :
+    coordDeriv m (fun y : E4G ↦ k + c * (1 + (y 2 + 1) ^ 2)) 0 =
+      if m = 2 then 2 * c else 0 := by
+  have h2 := (contDiff_coord5 2).differentiable (by simp) (0 : E4G)
+  have hlin : DifferentiableAt ℝ (fun z : E4G ↦ z 2 + 1) 0 := h2.fun_add (differentiableAt_const 1)
+  have hs := contDiff_sq_nonConst5.differentiable (by simp) (0 : E4G)
+  have hds : coordDeriv m (fun z : E4G ↦ 1 + (z 2 + 1) ^ 2) 0 = if m = 2 then 2 else 0 := by
+    rw [show (fun z : E4G ↦ 1 + (z 2 + 1) ^ 2) = fun z ↦ 1 + (z 2 + 1) * (z 2 + 1) from
+        funext fun z ↦ by ring,
+      coordDeriv_add m (differentiableAt_const 1) (hlin.fun_mul hlin), coordDeriv_const, zero_add,
+      coordDeriv_mul m hlin hlin, coordDeriv_add m h2 (differentiableAt_const 1), coordDeriv_const,
+      add_zero, coordDeriv_coord]
+    fin_cases m <;> simp; ring
+  rw [coordDeriv_add m (differentiableAt_const k) ((differentiableAt_const c).fun_mul hs),
+    coordDeriv_const, zero_add, coordDeriv_mul m (differentiableAt_const c) hs, coordDeriv_const,
+    zero_mul, zero_add, hds]
+  fin_cases m <;> simp; ring
+
+private lemma block2x2_inv_offdiag {a b c d : ℝ} (hdet : a * d - b * c ≠ 0)
+    {M : Matrix (Fin 4) (Fin 4) ℝ}
+    (hM : M = Matrix.of ![![a, b, 0, 0], ![c, d, 0, 0], ![0, 0, 1, -1], ![0, 0, 1, 1]])
+    {i m : Fin 4} (hi : i = 2 ∨ i = 3) (hm : m = 0 ∨ m = 1) : M⁻¹ i m = 0 := by
+  let Δ := a * d - b * c
+  have hΔ : Δ ≠ 0 := hdet
+  let N : Matrix (Fin 4) (Fin 4) ℝ := Matrix.of ![![d / Δ, -b / Δ, 0, 0], ![-c / Δ, a / Δ, 0, 0],
+    ![0, 0, (2⁻¹ : ℝ), (2⁻¹ : ℝ)], ![0, 0, -(2⁻¹ : ℝ), (2⁻¹ : ℝ)]]
+  have h00 : a * (d / Δ) + b * (-c / Δ) = 1 := by field_simp [hΔ]; dsimp only [Δ]; ring
+  have h11 : c * (-b / Δ) + d * (a / Δ) = 1 := by field_simp [hΔ]; dsimp only [Δ]; ring
+  have h01 : a * (-b / Δ) + b * (a / Δ) = 0 := by ring
+  have h10 : c * (d / Δ) + d * (-c / Δ) = 0 := by ring
+  have hhalf : (2⁻¹ : ℝ) + (2⁻¹ : ℝ) = 1 := by norm_num
+  have hinv : M⁻¹ = N := by
+    apply Matrix.inv_eq_right_inv; subst hM; ext r s
+    fin_cases r <;> fin_cases s <;>
+      simp [N, Matrix.mul_apply, Fin.sum_univ_four, h00, h11, h01, h10, hhalf]
+  rw [hinv]; rcases hi with rfl | rfl <;> rcases hm with rfl | rfl <;> simp [N]
+
+private lemma openBivectorGaugeVar_zetaPi5 {Ginv Pi : E4G → Matrix (Fin 4) (Fin 4) ℝ}
+    (hG2 : ∀ y k, Ginv y k 2 = if k = 2 then 1 else 0)
+    (hA2 : ∀ y i, (Ginv y + Pi y) i 2 = if i = 2 then 1 else if i = 3 then -1 else 0)
+    (hinv0 : ∀ y (i m : Fin 4), (i = 2 ∨ i = 3) → (m = 0 ∨ m = 1) → (Ginv y - Pi y)⁻¹ i m = 0)
+    (hdA2 : ∀ y l k, coordDeriv l (fun z ↦ Ginv z 2 k + Pi z 2 k) y = 0)
+    (hdAm23 : ∀ y l m k, (m = 2 ∨ m = 3) → coordDeriv l (fun z ↦ Ginv z m k - Pi z m k) y = 0)
+    (y : E4G) (j k : Fin 4) :
+    openBivectorGaugeVar Ginv Pi zetaPi5 y j k = if k = 2 then (Ginv y + Pi y) j 0 else 0 := by
+  have hdz (l m : Fin 4) :
+      coordDeriv l (fun z ↦ zetaPi5 z m) y = if m = 2 ∧ l = 0 then 1 else 0 := by
+    fin_cases m <;> fin_cases l <;> simp [zetaPi5, coordDeriv_coord, coordDeriv_const]
+  have ht1 (l : Fin 4) :
+      (∑ i : Fin 4, zetaPi5 y i * coordDeriv l (fun z ↦ (Ginv z + Pi z) i k) y) = 0 := by
+    rw [Fin.sum_univ_four]; simp [zetaPi5, hdA2]
+  have ht2 (l : Fin 4) : (∑ i : Fin 4, ∑ m : Fin 4, ((Ginv y + Pi y) *ᵥ zetaPi5 y) i *
+      (Ginv y - Pi y)⁻¹ i m * coordDeriv l (fun z ↦ (Ginv z - Pi z) m k) y) = 0 := by
+    refine Finset.sum_eq_zero fun i _ ↦ Finset.sum_eq_zero fun m _ ↦ ?_
+    have hmv : ((Ginv y + Pi y) *ᵥ zetaPi5 y) i = (Ginv y + Pi y) i 2 * y 0 := by
+      simp [Matrix.mulVec, dotProduct, zetaPi5]
+    rw [hmv, hA2 y i]; fin_cases i <;> fin_cases m <;>
+      simp [hinv0 y 2 0, hinv0 y 2 1, hinv0 y 3 0, hinv0 y 3 1, hdAm23 y l 2 k, hdAm23 y l 3 k]
+  rw [openBivectorGaugeVar_def]; simp_rw [ht1, ht2, sub_zero, zero_add, hdz]
+  rw [Fin.sum_univ_four]; simp [hG2 y k]; split_ifs <;> ring
+
+/-- Counterexample on `EuclideanSpace ℝ (Fin 4)` demonstrating that for a smooth positive-definite
+non-constant inverse metric `Ginv(x)` and smooth invertible skew bivector `Π₀`, the fixed-anchor
+combined torsion shift `2 δR + 4 δ𝒳` induced by `δΠ = openBivectorGaugeVarSkew Ginv Π₀ ς` does
+not vanish identically (whereas `torsionFixedAnchorShift_gauge_eq_zero` proves vanishing on any
+constant background `(Ginv₀, Π₀)`). -/
+theorem erratum_sec5_2_nonconstant_metric_torsion_noninvariance :
+    ∃ (Ginv Pi₀ : EuclideanSpace ℝ (Fin 4) → Matrix (Fin 4) (Fin 4) ℝ)
+      (ς : EuclideanSpace ℝ (Fin 4) → Fin 4 → ℝ),
+      (∀ y, (Ginv y).PosDef ∧ (Pi₀ y)ᵀ = -Pi₀ y ∧ IsUnit (Pi₀ y).det) ∧
+      (∀ a b, ContDiff ℝ ∞ (fun y ↦ Ginv y a b)) ∧
+      (∀ a b, ContDiff ℝ ∞ (fun y ↦ Pi₀ y a b)) ∧
+      (∀ m, ContDiff ℝ ∞ (fun y ↦ ς y m)) ∧
+      (let δPi := openBivectorGaugeVarSkew Ginv Pi₀ ς
+       let rShift : ℝ := rFluxFixedAnchorShift (Pi₀ 0) δPi 0 0 2 3
+       let xShift : ℝ := ∑ p : Fin 4, Ginv 0 3 p * qTorsionPart Ginv δPi 0 0 2 p
+       let tShift : ℝ := 2 * rShift + 4 * xShift
+       (∀ y, (δPi y)ᵀ = -δPi y) ∧ rShift = -1 ∧ xShift = 0 ∧
+         tShift = -2 ∧ tShift ≠ 0) := by
+  refine ⟨ginvNonConst5, fun _ ↦ piConst5, zetaPi5, fun y ↦ ⟨?_, ?_, ?_⟩,
+    fun a b ↦ by fin_cases a <;> fin_cases b <;>
+      simp [ginvNonConst5, contDiff_sq_nonConst5, contDiff_const],
+    fun _ _ ↦ contDiff_const,
+    fun m ↦ by fin_cases m <;> simp [zetaPi5, contDiff_coord5, contDiff_const], ?_⟩
+  · rw [ginvNonConst5, Matrix.posDef_diagonal_iff]; intro i; fin_cases i <;> dsimp <;> positivity
+  · ext i j; fin_cases i <;> fin_cases j <;> simp [piConst5]
+  · have hmul : piConst5 * (-piConst5) = 1 := by
+      ext i j; fin_cases i <;> fin_cases j <;>
+        simp [piConst5, Matrix.mul_apply, Fin.sum_univ_four]
+    exact isUnit_iff_exists_inv.mpr
+      ⟨(-piConst5).det, by rw [← Matrix.det_mul, hmul, Matrix.det_one]⟩
+  · dsimp only
+    have hvar := openBivectorGaugeVar_zetaPi5 (Ginv := ginvNonConst5) (Pi := fun _ ↦ piConst5)
+      (fun y k ↦ by fin_cases k <;> simp [ginvNonConst5])
+      (fun y i ↦ by fin_cases i <;> simp [ginvNonConst5, piConst5])
+      (fun y i m hi hm ↦ block2x2_inv_offdiag
+        (a := 1 + (y 2 + 1) ^ 2) (b := -1) (c := 1) (d := 1) (by nlinarith [sq_nonneg (y 2 + 1)])
+        (by ext r s; fin_cases r <;> fin_cases s <;> simp [ginvNonConst5, piConst5]) hi hm)
+      (fun y l k ↦ by fin_cases k <;> simp [ginvNonConst5, piConst5, coordDeriv_const])
+      (fun y l m k hm ↦ by rcases hm with rfl | rfl <;> fin_cases k <;>
+        simp [ginvNonConst5, piConst5, coordDeriv_const])
+    have hd_dPi (m a b : Fin 4) :
+        coordDeriv m (fun y ↦ openBivectorGaugeVarSkew ginvNonConst5 (fun _ ↦ piConst5)
+            zetaPi5 y a b) 0 =
+          if m = 2 ∧ a = 0 ∧ b = 2 then 1 else if m = 2 ∧ a = 2 ∧ b = 0 then -1 else 0 := by
+      let k0 : ℝ := if a = 1 ∧ b = 2 then -(2⁻¹ : ℝ) else if a = 2 ∧ b = 1 then (2⁻¹ : ℝ) else 0
+      let c : ℝ := if a = 0 ∧ b = 2 then (2⁻¹ : ℝ) else if a = 2 ∧ b = 0 then -(2⁻¹ : ℝ) else 0
+      rw [show (fun y : E4G ↦ openBivectorGaugeVarSkew ginvNonConst5 (fun _ ↦ piConst5)
+            zetaPi5 y a b) = fun y ↦ k0 + c * (1 + (y 2 + 1) ^ 2) from
+          funext fun y ↦ by
+            rw [openBivectorGaugeVarSkew_apply, hvar, hvar]
+            fin_cases a <;> fin_cases b <;> simp [ginvNonConst5, piConst5, k0, c]; ring,
+        coordDeriv_const_add_mul_sq5 k0 c m]
+      fin_cases a <;> fin_cases b <;> fin_cases m <;> simp [c]
+    have hginv0_inv : (ginvNonConst5 0)⁻¹ = Matrix.diagonal ![(2⁻¹ : ℝ), 1, 1, 1] := by
+      apply Matrix.inv_eq_right_inv; ext i j
+      (fin_cases i <;> fin_cases j <;>
+        simp [ginvNonConst5, Matrix.mul_apply, Fin.sum_univ_four]); norm_num
+    have hr : rFluxFixedAnchorShift piConst5
+        (openBivectorGaugeVarSkew ginvNonConst5 (fun _ ↦ piConst5) zetaPi5) 0 0 2 3 = -1 := by
+      rw [rFluxFixedAnchorShift_def, Fin.sum_univ_four]; simp_rw [hd_dPi]; simp [piConst5]
+    have hx : (∑ p : Fin 4, ginvNonConst5 0 3 p * qTorsionPart ginvNonConst5
+        (openBivectorGaugeVarSkew ginvNonConst5 (fun _ ↦ piConst5) zetaPi5) 0 0 2 p) = 0 := by
+      rw [Fin.sum_univ_four]; simp_rw [qTorsionPart_def, qFluxCoord_def, hd_dPi, hginv0_inv]
+      simp [ginvNonConst5, Fin.sum_univ_four]
+    exact ⟨openBivectorGaugeVarSkew_transpose _ _ _, hr, hx,
+      by rw [hr, hx]; norm_num, by rw [hr, hx]; norm_num⟩
+
+/-- Counterexample on `EuclideanSpace ℝ (Fin 4)` demonstrating that even for constant metric
+`Ginv₀ = I₄`, when the smooth invertible skew bivector `Π₀(x)` is non-constant, the fixed-anchor
+combined torsion shift `2 δR + 4 δ𝒳` induced by `δΠ = openBivectorGaugeVarSkew (fun _ ↦ Ginv₀)
+Π₀ ς` does not vanish identically. -/
+theorem erratum_sec5_2_nonconstant_bivector_torsion_noninvariance :
+    ∃ (Ginv₀ : Matrix (Fin 4) (Fin 4) ℝ)
+      (Pi₀ : EuclideanSpace ℝ (Fin 4) → Matrix (Fin 4) (Fin 4) ℝ)
+      (ς : EuclideanSpace ℝ (Fin 4) → Fin 4 → ℝ),
+      Ginv₀.PosDef ∧
+      (∀ y, (Pi₀ y)ᵀ = -Pi₀ y ∧ IsUnit (Pi₀ y).det) ∧
+      (∀ a b, ContDiff ℝ ∞ (fun y ↦ Pi₀ y a b)) ∧
+      (∀ m, ContDiff ℝ ∞ (fun y ↦ ς y m)) ∧
+      (let δPi := openBivectorGaugeVarSkew (fun _ ↦ Ginv₀) Pi₀ ς
+       let rShift : ℝ := rFluxFixedAnchorShift (Pi₀ 0) δPi 0 1 2 3
+       let xShift : ℝ := ∑ p : Fin 4, Ginv₀ 3 p * qTorsionPart (fun _ ↦ Ginv₀) δPi 0 1 2 p
+       let tShift : ℝ := 2 * rShift + 4 * xShift
+       (∀ y, (δPi y)ᵀ = -δPi y) ∧ rShift = 1 ∧ xShift = 0 ∧
+         tShift = 2 ∧ tShift ≠ 0) := by
+  refine ⟨1, piNonConst5, zetaPi5, Matrix.PosDef.one, fun y ↦ ⟨?_, ?_⟩,
+    fun a b ↦ by
+      fin_cases a <;> fin_cases b <;> dsimp [piNonConst5] <;>
+        first | exact contDiff_const | exact contDiff_sq_nonConst5
+              | exact contDiff_sq_nonConst5.neg,
+    fun m ↦ by fin_cases m <;> simp [zetaPi5, contDiff_coord5, contDiff_const], ?_⟩
+  · ext i j; fin_cases i <;> fin_cases j <;> simp [piNonConst5]
+  · let s : ℝ := 1 + (y 2 + 1) ^ 2; have hs : s ≠ 0 := by positivity
+    let invP : Matrix (Fin 4) (Fin 4) ℝ :=
+      Matrix.of ![![0, -s⁻¹, 0, 0], ![s⁻¹, 0, 0, 0], ![0, 0, 0, -1], ![0, 0, 1, 0]]
+    have hmul : piNonConst5 y * invP = 1 := by
+      ext i j; fin_cases i <;> fin_cases j <;>
+        simp [piNonConst5, invP, Matrix.mul_apply, Fin.sum_univ_four, show 1 + (y 2 + 1) ^ 2 = s
+          from rfl, mul_inv_cancel₀ hs]
+    exact isUnit_iff_exists_inv.mpr ⟨invP.det, by rw [← Matrix.det_mul, hmul, Matrix.det_one]⟩
+  · dsimp only
+    have hvar := openBivectorGaugeVar_zetaPi5 (Ginv := fun _ ↦ 1) (Pi := piNonConst5)
+      (fun _ k ↦ by fin_cases k <;> simp [Matrix.one_apply])
+      (fun y i ↦ by fin_cases i <;> simp [piNonConst5])
+      (fun y i m hi hm ↦ block2x2_inv_offdiag
+        (a := 1) (b := -(1 + (y 2 + 1) ^ 2)) (c := 1 + (y 2 + 1) ^ 2) (d := 1)
+        (by nlinarith [sq_nonneg (y 2 + 1)])
+        (by ext r s; fin_cases r <;> fin_cases s <;> simp [piNonConst5]) hi hm)
+      (fun y l k ↦ by fin_cases k <;> simp [piNonConst5, coordDeriv_const])
+      (fun y l m k hm ↦ by rcases hm with rfl | rfl <;> fin_cases k <;>
+        simp [piNonConst5, coordDeriv_const])
+    have hd_dPi (m a b : Fin 4) :
+        coordDeriv m (fun y ↦ openBivectorGaugeVarSkew (fun _ ↦ 1) piNonConst5 zetaPi5 y a b) 0 =
+          if m = 2 ∧ a = 1 ∧ b = 2 then -1 else if m = 2 ∧ a = 2 ∧ b = 1 then 1 else 0 := by
+      let k0 : ℝ := if a = 0 ∧ b = 2 then (2⁻¹ : ℝ) else if a = 2 ∧ b = 0 then -(2⁻¹ : ℝ) else 0
+      let c : ℝ := if a = 1 ∧ b = 2 then -(2⁻¹ : ℝ) else if a = 2 ∧ b = 1 then (2⁻¹ : ℝ) else 0
+      rw [show (fun y : E4G ↦ openBivectorGaugeVarSkew (fun _ ↦ 1) piNonConst5 zetaPi5 y a b) =
+            fun y ↦ k0 + c * (1 + (y 2 + 1) ^ 2) from
+          funext fun y ↦ by
+            rw [openBivectorGaugeVarSkew_apply, hvar, hvar]
+            fin_cases a <;> fin_cases b <;> simp [piNonConst5, k0, c]; ring,
+        coordDeriv_const_add_mul_sq5 k0 c m]
+      fin_cases a <;> fin_cases b <;> fin_cases m <;> simp [c]
+    have hr : rFluxFixedAnchorShift (piNonConst5 0)
+        (openBivectorGaugeVarSkew (fun _ ↦ 1) piNonConst5 zetaPi5) 0 1 2 3 = 1 := by
+      rw [rFluxFixedAnchorShift_def, Fin.sum_univ_four]; simp_rw [hd_dPi]; simp [piNonConst5]
+    have hx : (∑ p : Fin 4, (1 : Matrix (Fin 4) (Fin 4) ℝ) 3 p * qTorsionPart (fun _ ↦ 1)
+        (openBivectorGaugeVarSkew (fun _ ↦ 1) piNonConst5 zetaPi5) 0 1 2 p) = 0 := by
+      rw [Fin.sum_univ_four]; simp_rw [qTorsionPart_def, qFluxCoord_def, hd_dPi]
+      simp [Fin.sum_univ_four]
+    exact ⟨openBivectorGaugeVarSkew_transpose _ _ _, hr, hx,
+      by rw [hr, hx]; norm_num, by rw [hr, hx]; norm_num⟩
+
+end NonConstantBackgroundCounterexamples
 
 end Papers.arxiv_2106_09601

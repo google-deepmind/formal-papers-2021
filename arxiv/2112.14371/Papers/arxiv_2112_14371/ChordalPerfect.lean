@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Seyed Ahmad Mojallal, Ji-Hwan Jung, Gi-Sang
    Cheon, Suh-Ryung Kim, Bumtle Kang, "Structural properties of Toeplitz graphs",
-   arXiv:2112.14371, https://arxiv.org/abs/2112.14371. Original paper copyright (c) 2021 the
+   arXiv:2112.14371v1, https://arxiv.org/abs/2112.14371v1. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -61,21 +61,21 @@ Toeplitz graphs:
 ## Source correspondence
 
 - `Subgraph_characterizations_of_Toeplitz_graphs_R2_.tex`:
-  - `\label{prop:chord}`: `isClosedIntervalRepr_toeplitzGraph_Icc`,
+  - Proposition 3.1: `isClosedIntervalRepr_toeplitzGraph_Icc`,
     `isIntervalGraph_toeplitzGraph_Icc`, `isClosedIntervalRepr_toeplitzGraph_mul`,
     `isIntervalGraph_toeplitzGraph_mul`, `isChordal_toeplitzGraph_mul`,
     `isIntervalGraph_toeplitzGraph_range_of_mul`, `isChordal_toeplitzGraph_range_of_mul`.
-  - `\label{lem:k2cycle}`: `four_le_div_gcd_of_lt_of_ne_two_mul`, `toeplitzPairCycleEmbedding`,
+  - Lemma 3.2: `four_le_div_gcd_of_lt_of_ne_two_mul`, `toeplitzPairCycleEmbedding`,
     `hasInducedCycle_toeplitzGraph_pair`, `exists_isCycle_isChordless_toeplitzGraph_pair`,
     `hasInducedCycle_toeplitzGraph_fin_two`, `exists_isCycle_isChordless_toeplitzGraph_fin_two`.
-  - `\label{thm:chordequiv}` & `\label{sec:open}`: `eq_mul_of_isChordal_toeplitzGraph_range`,
+  - Theorem 3.3 & Section 5: `eq_mul_of_isChordal_toeplitzGraph_range`,
     `tfae_isChordal_toeplitzGraph`, `isChordal_toeplitzGraph_range_iff`,
     `isIntervalGraph_toeplitzGraph_range_iff`, `isIntervalGraph_toeplitzGraph_fin_one`,
     `isChordal_toeplitzGraph_fin_one`, `cliqueNum_toeplitzGraph_fin_one`.
-  - `\label{thm22}`, `\label{thm21}`, `\label{lem:WPGT}`: `SimpleGraph.IsChordal.isPerfect`,
-    `SimpleGraph.IsCograph.isPerfect`, `SimpleGraph.IsBipartite.isPerfect`,
+  - Theorem 3.4, Theorem 3.6, & Theorem 3.8: `SimpleGraph.IsChordal.isPerfect`,
+    `SimpleGraph.IsCograph.isPerfect`, `IsBipartite.isPerfect`,
     `PaperLib.SimpleGraph.isPerfect_iff_isBerge`, `PaperLib.SimpleGraph.isPerfect_compl_iff`.
-  - `\label{theorem:perfectgraph}` & Section 3 corollaries:
+  - Corollary 3.5, Theorem 3.7, & Corollary 3.9:
     `chromaticNumber_toeplitzGraph_mul`, `chromaticNumber_toeplitzGraph_range_of_mul`,
     `colorable_two_toeplitzGraph_pair_of_even`, `tfae_isPerfect_toeplitzGraph_pair`,
     `not_hasOddHole_toeplitzGraph_pair_iff`, `isPerfect_toeplitzGraph_pair_iff`,
@@ -90,15 +90,17 @@ Toeplitz graphs:
 None.
 -/
 
-@[expose] public section
+public section
 
-namespace SimpleGraph
+namespace Papers.arxiv_2112_14371
+
+open SimpleGraph
 
 /-! ### 1. Interval Representations and Chordality of Arithmetic-Progression Toeplitz Graphs -/
 
 /-- Assigning `[u, u + k]` in `ℝ` to `u : Fin m` represents `toeplitzGraph m (Finset.Icc 1 k)`. -/
 theorem isClosedIntervalRepr_toeplitzGraph_Icc (m k : ℕ) :
-    (toeplitzGraph m (Finset.Icc 1 k : Set ℕ)).IsClosedIntervalRepr
+    IsClosedIntervalRepr (toeplitzGraph m (Finset.Icc 1 k : Set ℕ))
       (fun u : Fin m ↦ (u.val : ℝ)) (fun u : Fin m ↦ (u.val : ℝ) + (k : ℝ)) := by
   rw [isClosedIntervalRepr_iff_max_le_min]; have hk0 : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
   refine ⟨fun _ ↦ by linarith, fun u v hne ↦ ?_⟩; have hval := Fin.val_ne_of_ne hne
@@ -113,12 +115,12 @@ theorem isClosedIntervalRepr_toeplitzGraph_Icc (m k : ℕ) :
 
 /-- For any `m, k : ℕ`, `toeplitzGraph m (Finset.Icc 1 k : Set ℕ)` is an interval graph. -/
 theorem isIntervalGraph_toeplitzGraph_Icc (m k : ℕ) :
-    (toeplitzGraph m (Finset.Icc 1 k : Set ℕ)).IsIntervalGraph :=
+    IsIntervalGraph (toeplitzGraph m (Finset.Icc 1 k : Set ℕ)) :=
   (isClosedIntervalRepr_toeplitzGraph_Icc m k).isIntervalGraph
 
 /-- Closed real-interval representation of `toeplitzGraph n ((Finset.Icc 1 k).image (· * t))`. -/
 theorem isClosedIntervalRepr_toeplitzGraph_mul {n t k : ℕ} (ht : 1 ≤ t) :
-    (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).IsClosedIntervalRepr
+    IsClosedIntervalRepr (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ))
       (fun u : Fin n ↦ ((u.val % t : ℕ) : ℝ) * (n + k + 1 : ℝ) + ((u.val / t : ℕ) : ℝ))
       (fun u : Fin n ↦
         ((u.val % t : ℕ) : ℝ) * (n + k + 1 : ℝ) + ((u.val / t : ℕ) : ℝ) + (k : ℝ)) := by
@@ -169,7 +171,7 @@ theorem isClosedIntervalRepr_toeplitzGraph_mul {n t k : ℕ} (ht : 1 ≤ t) :
 
 /-- For `1 ≤ t`, `toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)` is an interval graph. -/
 theorem isIntervalGraph_toeplitzGraph_mul {n t k : ℕ} (ht : 1 ≤ t) :
-    (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).IsIntervalGraph :=
+    IsIntervalGraph (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)) :=
   (isClosedIntervalRepr_toeplitzGraph_mul ht).isIntervalGraph
 
 /-- For `1 ≤ t`, `toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)` is chordal. -/
@@ -188,7 +190,7 @@ private lemma range_eq_image_Icc_mul {k t₀ : ℕ} {t : Fin k → ℕ}
 /-- If `t i = (i.val + 1) * t₀` for `1 ≤ t₀`, `toeplitzGraph n (Set.range t)` is interval. -/
 theorem isIntervalGraph_toeplitzGraph_range_of_mul {n k t₀ : ℕ} {t : Fin k → ℕ} (ht₀ : 1 ≤ t₀)
     (hmul : ∀ i : Fin k, t i = (i.val + 1) * t₀) :
-    (toeplitzGraph n (Set.range t)).IsIntervalGraph :=
+    IsIntervalGraph (toeplitzGraph n (Set.range t)) :=
   range_eq_image_Icc_mul hmul ▸ isIntervalGraph_toeplitzGraph_mul ht₀
 
 /-- If `t i = (i.val + 1) * t₀` for `1 ≤ t₀`, `toeplitzGraph n (Set.range t)` is chordal. -/
@@ -281,7 +283,7 @@ private lemma coprime_pair_cycle_adj_iff {L k₁ k₂ : ℕ} (hL_eq : L = k₁ +
 
 /-- Explicit induced graph embedding of `cycleGraph ((t₁ + t₂) / Nat.gcd t₁ t₂)` into
 `toeplitzGraph n ({t₁, t₂} : Set ℕ)` for `1 ≤ t₁ < t₂`, `t₁ + t₂ ≤ n`, and `t₂ ≠ 2 * t₁`. -/
-def toeplitzPairCycleEmbedding {n t₁ t₂ : ℕ} (ht₁ : 1 ≤ t₁) (hlt : t₁ < t₂)
+@[expose] def toeplitzPairCycleEmbedding {n t₁ t₂ : ℕ} (ht₁ : 1 ≤ t₁) (hlt : t₁ < t₂)
     (hsum : t₁ + t₂ ≤ n) (hne : t₂ ≠ 2 * t₁) :
     cycleGraph ((t₁ + t₂) / Nat.gcd t₁ t₂) ↪g toeplitzGraph n ({t₁, t₂} : Set ℕ) where
   toFun i := ⟨(((t₁ / t₁.gcd t₂) * i.val) % ((t₁ + t₂) / t₁.gcd t₂)) * t₁.gcd t₂, by
@@ -329,7 +331,7 @@ theorem toeplitzPairCycleEmbedding_def {n t₁ t₂ : ℕ} (ht₁ : 1 ≤ t₁) 
     (toeplitzPairCycleEmbedding ht₁ hlt hsum hne i).val =
       (((t₁ / t₁.gcd t₂) * i.val) % ((t₁ + t₂) / t₁.gcd t₂)) * t₁.gcd t₂ := rfl
 
-@[simp, grind =] theorem toeplitzPairCycleEmbedding_apply {n t₁ t₂ : ℕ} (ht₁ : 1 ≤ t₁)
+@[scoped simp, grind =] theorem toeplitzPairCycleEmbedding_apply {n t₁ t₂ : ℕ} (ht₁ : 1 ≤ t₁)
     (hlt : t₁ < t₂) (hsum : t₁ + t₂ ≤ n) (hne : t₂ ≠ 2 * t₁) (i : Fin ((t₁ + t₂) / t₁.gcd t₂)) :
     (toeplitzPairCycleEmbedding ht₁ hlt hsum hne i).val =
       (((t₁ / t₁.gcd t₂) * i.val) % ((t₁ + t₂) / t₁.gcd t₂)) * t₁.gcd t₂ := rfl
@@ -595,7 +597,7 @@ theorem eq_mul_of_isChordal_toeplitzGraph_range {n k : ℕ} (hk : 2 ≤ k) {t : 
 theorem tfae_isChordal_toeplitzGraph {n k : ℕ} (hk : 2 ≤ k) {t : Fin k → ℕ} (ht_mono : StrictMono t)
     (ht1 : ∀ i, 1 ≤ t i) (htn : ∀ i, t i < n)
     (hsum : t ⟨k - 2, by omega⟩ + t ⟨k - 1, by omega⟩ ≤ n) :
-    [(toeplitzGraph n (Set.range t)).IsIntervalGraph, (toeplitzGraph n (Set.range t)).IsChordal,
+    [IsIntervalGraph (toeplitzGraph n (Set.range t)), (toeplitzGraph n (Set.range t)).IsChordal,
      ∀ i : Fin k, t i = (i.val + 1) * t ⟨0, by omega⟩,
      (toeplitzGraph n (Set.range t)).cliqueNum = k + 1].TFAE := by
   tfae_have 1 → 2 := IsIntervalGraph.isChordal
@@ -615,13 +617,13 @@ theorem isChordal_toeplitzGraph_range_iff {n k : ℕ} (hk : 2 ≤ k) {t : Fin k 
 theorem isIntervalGraph_toeplitzGraph_range_iff {n k : ℕ} (hk : 2 ≤ k) {t : Fin k → ℕ}
     (ht_mono : StrictMono t) (ht1 : ∀ i, 1 ≤ t i) (htn : ∀ i, t i < n)
     (hsum : t ⟨k - 2, by omega⟩ + t ⟨k - 1, by omega⟩ ≤ n) :
-    (toeplitzGraph n (Set.range t)).IsIntervalGraph ↔
+    IsIntervalGraph (toeplitzGraph n (Set.range t)) ↔
       ∀ i : Fin k, t i = (i.val + 1) * t ⟨0, by omega⟩ :=
   (tfae_isChordal_toeplitzGraph hk ht_mono ht1 htn hsum).out 1 3
 
 /-- Every single-jump Toeplitz graph (`t : Fin 1 → ℕ`, `1 ≤ t 0`) is an interval graph. -/
 theorem isIntervalGraph_toeplitzGraph_fin_one {n : ℕ} {t : Fin 1 → ℕ} (ht0 : 1 ≤ t 0) :
-    (toeplitzGraph n (Set.range t)).IsIntervalGraph :=
+    IsIntervalGraph (toeplitzGraph n (Set.range t)) :=
   isIntervalGraph_toeplitzGraph_range_of_mul ht0 fun i ↦ by fin_cases i; simp
 
 /-- Every single-jump Toeplitz graph (`t : Fin 1 → ℕ`, `1 ≤ t 0`) is chordal. -/
@@ -715,7 +717,7 @@ theorem tfae_isPerfect_toeplitzGraph_pair {n t₁ t₂ : ℕ} (ht₁ : 1 ≤ t�
     [Even ((t₁ + t₂) / t₁.gcd t₂) ∨ (t₁ + t₂) / t₁.gcd t₂ = 3,
      ¬ PaperLib.SimpleGraph.HasOddHole (toeplitzGraph n ({t₁, t₂} : Set ℕ)),
      (toeplitzGraph n ({t₁, t₂} : Set ℕ)).IsPerfect,
-     (toeplitzGraph n ({t₁, t₂} : Set ℕ)).IsWeaklyPerfect].TFAE := by
+     IsWeaklyPerfect (toeplitzGraph n ({t₁, t₂} : Set ℕ))].TFAE := by
   tfae_have 1 → 3 := fun h ↦ h.elim
     (fun heven ↦ PaperLib.SimpleGraph.Colorable.isPerfect_of_two
       (colorable_two_toeplitzGraph_pair_of_even ht₁ heven))
@@ -761,14 +763,14 @@ theorem isPerfect_toeplitzGraph_pair_iff {n t₁ t₂ : ℕ} (ht₁ : 1 ≤ t₁
 
 /-- Weak-perfection characterization for `toeplitzGraph n ({t₁, t₂} : Set ℕ)`. -/
 theorem isWeaklyPerfect_toeplitzGraph_pair_iff {n t₁ t₂ : ℕ} (ht₁ : 1 ≤ t₁) (hlt : t₁ < t₂)
-    (hsum : t₁ + t₂ ≤ n) : (toeplitzGraph n ({t₁, t₂} : Set ℕ)).IsWeaklyPerfect ↔
+    (hsum : t₁ + t₂ ≤ n) : IsWeaklyPerfect (toeplitzGraph n ({t₁, t₂} : Set ℕ)) ↔
       Even ((t₁ + t₂) / t₁.gcd t₂) ∨ (t₁ + t₂) / t₁.gcd t₂ = 3 :=
   (tfae_isPerfect_toeplitzGraph_pair ht₁ hlt hsum).out 4 1
 
 /-- Equivalence of perfection and weak perfection on `toeplitzGraph n ({t₁, t₂} : Set ℕ)`. -/
 theorem isPerfect_toeplitzGraph_pair_iff_isWeaklyPerfect {n t₁ t₂ : ℕ} (ht₁ : 1 ≤ t₁)
     (hlt : t₁ < t₂) (hsum : t₁ + t₂ ≤ n) : (toeplitzGraph n ({t₁, t₂} : Set ℕ)).IsPerfect ↔
-      (toeplitzGraph n ({t₁, t₂} : Set ℕ)).IsWeaklyPerfect :=
+      IsWeaklyPerfect (toeplitzGraph n ({t₁, t₂} : Set ℕ)) :=
   (tfae_isPerfect_toeplitzGraph_pair ht₁ hlt hsum).out 3 4
 
 /-- `Fin 2` jump-sequence form of `tfae_isPerfect_toeplitzGraph_pair`. -/
@@ -777,7 +779,7 @@ theorem tfae_isPerfect_toeplitzGraph_fin_two {n : ℕ} {t : Fin 2 → ℕ} (ht_m
     [Even ((t 0 + t 1) / Nat.gcd (t 0) (t 1)) ∨ (t 0 + t 1) / Nat.gcd (t 0) (t 1) = 3,
      ¬ PaperLib.SimpleGraph.HasOddHole (toeplitzGraph n (Set.range t)),
      (toeplitzGraph n (Set.range t)).IsPerfect,
-     (toeplitzGraph n (Set.range t)).IsWeaklyPerfect].TFAE :=
+     IsWeaklyPerfect (toeplitzGraph n (Set.range t))].TFAE :=
   range_fin_two t ▸ tfae_isPerfect_toeplitzGraph_pair ht0 (ht_mono (by decide)) hsum
 
 /-- `Fin 2` jump-sequence form of `isPerfect_toeplitzGraph_pair_iff`. -/
@@ -954,8 +956,8 @@ theorem isPerfect_toeplitzGraph_eight_two_six : (toeplitzGraph 8 ({2, 6} : Set �
 
 /-- $G_8\langle 2, 6 \rangle$ is weakly perfect. -/
 theorem isWeaklyPerfect_toeplitzGraph_eight_two_six :
-    (toeplitzGraph 8 ({2, 6} : Set ℕ)).IsWeaklyPerfect :=
-  isPerfect_toeplitzGraph_eight_two_six.isWeaklyPerfect
+    IsWeaklyPerfect (toeplitzGraph 8 ({2, 6} : Set ℕ)) :=
+  IsPerfect.isWeaklyPerfect isPerfect_toeplitzGraph_eight_two_six
 
 /-- $G_8\langle 2, 6 \rangle$ contains an induced `4`-cycle (`(2 + 6) / gcd(2, 6) = 4`). -/
 theorem hasInducedCycle_four_toeplitzGraph_eight_two_six :
@@ -988,7 +990,7 @@ theorem not_isPerfect_toeplitzGraph_five_two_three :
 
 /-- $G_5\langle 2, 3 \rangle$ is not weakly perfect (`χ > ω`). -/
 theorem not_isWeaklyPerfect_toeplitzGraph_five_two_three :
-    ¬ (toeplitzGraph 5 ({2, 3} : Set ℕ)).IsWeaklyPerfect :=
+    ¬ IsWeaklyPerfect (toeplitzGraph 5 ({2, 3} : Set ℕ)) :=
   mt (isWeaklyPerfect_toeplitzGraph_pair_iff (by decide) (by decide) (by decide)).mp (by decide)
 
 /-- $G_8\langle 1, 3, 4, 5, 7 \rangle$ (`s₁ = 2, s₂ = 6`, `2 + 6 ≤ 8`) is Berge-perfect. -/
@@ -1001,7 +1003,7 @@ theorem isPerfect_toeplitzGraph_eight_one_three_four_five_seven :
 
 /-- Multi-component witness $G_{10}\langle 2, 4, 6 \rangle$: interval, chordal, `ω = χ = 4`. -/
 theorem isIntervalGraph_and_chromaticNumber_toeplitzGraph_ten_two_four_six :
-    (toeplitzGraph 10 ({2, 4, 6} : Set ℕ)).IsIntervalGraph ∧
+    IsIntervalGraph (toeplitzGraph 10 ({2, 4, 6} : Set ℕ)) ∧
       (toeplitzGraph 10 ({2, 4, 6} : Set ℕ)).IsChordal ∧
       (toeplitzGraph 10 ({2, 4, 6} : Set ℕ)).cliqueNum = 4 ∧
       (toeplitzGraph 10 ({2, 4, 6} : Set ℕ)).chromaticNumber = 4 := by
@@ -1015,4 +1017,4 @@ theorem isIntervalGraph_and_chromaticNumber_toeplitzGraph_ten_two_four_six :
   exact ⟨hI, hI.isChordal, (cliqueNum_toeplitzGraph_range_eq_iff (by decide) hm ht1 htn).2 hmul,
     chromaticNumber_toeplitzGraph_range_of_mul (by decide) ht1 htn hmul⟩
 
-end SimpleGraph
+end Papers.arxiv_2112_14371

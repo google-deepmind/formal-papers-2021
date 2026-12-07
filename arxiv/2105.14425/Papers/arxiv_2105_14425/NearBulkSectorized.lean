@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Erich Cavalcanti, "Feynman Amplitudes in Periodically Compactified Spaces -- Spin 0",
-arXiv:2105.14425 (v1), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
+arXiv:2105.14425 (v2), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -24,7 +24,7 @@ import Papers.arxiv_2105_14425.SymanzikTwoTrees
 # Near-Bulk Sectorized Proper-Time and Bessel-K Representation
 
 Mathematical results of Section 4.1 (`Change of parametrization`, ``)
-of `arXiv:2105.14425v1` for spin-0 Feynman amplitudes on `ℝ^{D - d} × ∏_{α=1}^d S^1_{L_α}`,
+of `arXiv:2105.14425v2` for spin-0 Feynman amplitudes on `ℝ^{D - d} × ∏_{α=1}^d S^1_{L_α}`,
 proved under standard Lean axioms:
 
 1. **Sectorized integrand and positivity (`Eqs. 607–635`)**: positivity of the sector-averaged
@@ -57,7 +57,7 @@ proved under standard Lean axioms:
 
 ## Source correspondence
 
-`CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v1`):
+`CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v2`):
 - Section 4.1 (``, Change of parametrization), Eqs. (598)–(635):
   `barredMassSq_add_barredV_div_barredU_pos`, `sectorJacobian_mul_nearBulkIntegrand_eq`.
 - Section 4.1, Eqs. (638)–(655), ``:

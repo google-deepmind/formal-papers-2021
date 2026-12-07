@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hamed Sadeghi, Sebastian Banert, Pontus
    Giselsson, "Forward--Backward Splitting with Deviations for Monotone Inclusions",
-   arXiv:2112.00776 (v1), https://arxiv.org/abs/2112.00776. Original paper copyright (c) 2021
+   arXiv:2112.00776 (v2), https://arxiv.org/abs/2112.00776. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -18,7 +18,7 @@ import Mathlib.Topology.MetricSpace.Bounded
 # $M$-Metric Subregularity and Linear Convergence
 
 This module formalizes Section 4.1 (Definition 1, Lemma 3, and Theorem 2) of
-*Forward--Backward Splitting with Deviations for Monotone Inclusions* (`arXiv:2112.00776v1`)
+*Forward--Backward Splitting with Deviations for Monotone Inclusions* (`arXiv:2112.00776v2`)
 under standard Lean axioms.
 
 ## Main declarations
@@ -44,7 +44,7 @@ under standard Lean axioms.
 
 ## Source correspondence
 
-- `ms.tex` (`arXiv:2112.00776v1`), Section 4.1 (lines 661–824):
+- `ms.tex` (`arXiv:2112.00776v2`), Section 4.1 (lines 661–824):
   `def:metric_subreg`, `thm:lin_conv`, `eq:Lyapunov3`, `eq:xn-delta-estimation`,
   `lem:x-p-u-v-ell-estimation`, `eq:linear-delta`, `eq:xn-ell-estimation`, and `eq:linear-Cauchy`.
 

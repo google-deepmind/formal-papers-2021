@@ -1,20 +1,22 @@
 # Under-Approximate Reachability Analysis for a Class of Linear Systems with Inputs
 
-Lean 4 formalization of Mohamed Serry and Jun Liu, *"Under-Approximate Reachability Analysis for a Class of Linear Systems with Inputs"* (`arXiv:2112.13503v1`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Mohamed Serry and Jun Liu, *"Under-Approximate Reachability Analysis for a Class of Linear Systems with Inputs"* (`arXiv:2112.13503v5`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
 
 - **Title**: *Under-Approximate Reachability Analysis for a Class of Linear Systems with Inputs*
 - **Author(s)**: Mohamed Serry, Jun Liu
 - **Copyright**: Copyright © 2021 Mohamed Serry, Jun Liu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.13503 (`arXiv:2112.13503v1`); arXiv eess.SY (2021)
+- **Source**: https://arxiv.org/abs/2112.13503 (`arXiv:2112.13503v5`); arXiv eess.SY (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Formalized version**: `arXiv:2112.13503v1` (`main.tex`).
+- **Formalized version**: `arXiv:2112.13503v5` (`main.tex`).
 - **Non-theorem empirical content**: Sections VI-B (5-D CORA plot comparison) and VI-C (MATLAB random-matrix runtime benchmarks and comparison tables) report empirical software simulations without mathematical theorems or proofs and are outside the formalization scope; Section VI-A's closed-form 2-D double integrator reachable set and its under-approximation/convergence guarantees are fully formalized.
 
 ## Module Architecture

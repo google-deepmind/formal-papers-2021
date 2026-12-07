@@ -19,10 +19,10 @@ import Mathlib.Probability.StrongLaw
 # Law of Large Numbers for Elementary Symmetric Polynomials (`arXiv:2111.04296`)
 
 This module proves the necessity direction `(i) → (ii)` via the saddle-point lower bound
-`\eqref{eq:23}`, Chebyshev variance bounds on truncated sums, Feige's small-deviation inequality,
+(equation (12)), Chebyshev variance bounds on truncated sums, Feige's small-deviation inequality,
 and the `L^1` negative-tail argument, and combines `(i) ↔ (ii)` with `theorem_2_4_ii_iff_iii` to
-establish Theorem 2.4 (``) of Yaskov (*Electron. Commun. Probab.* **28**, 2023,
-`arXiv:2111.04296`) together with a concrete two-point non-vacuity witness.
+establish Theorem 2.4 of Yaskov (*Electron. Commun. Probab.* **28**, 2023, `arXiv:2111.04296`)
+together with a concrete two-point non-vacuity witness.
 
 ## Main declarations
 
@@ -37,10 +37,9 @@ establish Theorem 2.4 (``) of Yaskov (*Electron. Commun. Probab.* **28**, 2023,
 ## Source correspondence
 
 * `main.tex`:
-  * Theorem 2.4 (``, lines 151–160): `theorem_2_4`, `theorem_2_4_i_iff_ii`,
+  * Theorem 2.4 (lines 151–160): `theorem_2_4`, `theorem_2_4_i_iff_ii`,
     `theorem_2_4_i_iff_iii`.
-  * Proof of Theorem 2.4 (`(i) → (ii)`, ``, ``, ``, lines
-    333–364).
+  * Proof of Theorem 2.4 (`(i) → (ii)`, equations (11)–(13), lines 333–364).
 
 ## Formalization Notes
 
@@ -223,7 +222,7 @@ private lemma scaledCenteredTruncBelowSum_memLp_var
   exact ⟨hη_Lp, hη_mean0, hη_var, hη_sq_eq ▸ hη_var⟩
 
 /-- Step 1 of `(i) → (ii)`: along a strictly increasing subsequence `m` with `d(m l) → ∞`,
-`lemma_2_5` yields a remainder `δ_l → 0` in probability satisfying the lower bound `\eqref{eq:23}`
+`lemma_2_5` yields a remainder `δ_l → 0` in probability satisfying the lower bound (equation (12))
 with constant `1 / 9`. -/
 private lemma subseq_exists_saddle_lower_bound
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]

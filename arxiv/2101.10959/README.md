@@ -1,5 +1,7 @@
 # On the Two-Parameter Erdős–Falconer Distance Problem over Finite Fields (`arXiv:2101.10959v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Clément Francois, Hossein Nassajian Mojarrad, Duc Hiep Pham, and Chun-Yen Shen**, *"On the two-parameter Erdős–Falconer distance problem over finite fields"*, `arXiv:2101.10959v1` (2021-01-26).
 
 ## Formalization Notes

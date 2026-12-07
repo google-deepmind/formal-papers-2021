@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -18,9 +18,9 @@ import Mathlib.Tactic
 # Alternating Run-Length Words and Shifted Continued Fractions
 
 Formalization of the alternating run-length word representation in $\mathrm{SL}_2(\mathbb{N})$
-(``) and the shifted continued fraction correspondence on $\underline{\mathbb{Q}}^+$
-(``--``) of Shai Haran, *Meditations on the Farey Fractal*
-(`arXiv:2105.14537v1`).
+((3.6)) and the shifted continued fraction correspondence on $\underline{\mathbb{Q}}^+$
+((3.8)--(3.9)) of Shai Haran, *Meditations on the Farey Fractal*
+(`arXiv:2105.14537v2`).
 
 ## Main declarations
 
@@ -44,15 +44,15 @@ Formalization of the alternating run-length word representation in $\mathrm{SL}_
 
 ## Source correspondence
 
-- ``: `Papers.arxiv_2105_14537.RunLengthWord`,
+- Equation (3.6): `Papers.arxiv_2105_14537.RunLengthWord`,
   `Papers.arxiv_2105_14537.RunLengthWord.length`,
   `Papers.arxiv_2105_14537.RunLengthWord.signBool`,
   `Papers.arxiv_2105_14537.RunLengthWord.signInt`,
   `Papers.arxiv_2105_14537.RunLengthWord.toSL2Nat`,
   `Papers.arxiv_2105_14537.runLengthWordEquivSL2Nat`.
-- ``: `Papers.arxiv_2105_14537.runLengthWordEquivPosRatPair`,
+- Equation (3.8): `Papers.arxiv_2105_14537.runLengthWordEquivPosRatPair`,
   `Papers.arxiv_2105_14537.toRat_runLengthWordEquivPosRatPair`.
-- ``: `Papers.arxiv_2105_14537.evalShiftedCF`,
+- Equation (3.9): `Papers.arxiv_2105_14537.evalShiftedCF`,
   `Papers.arxiv_2105_14537.evalShiftedCF_pos`,
   `Papers.arxiv_2105_14537.evalShiftedCF_injective_on_runLengthWord`,
   `Papers.arxiv_2105_14537.PosRatPair.cfWord`, `Papers.arxiv_2105_14537.PosRatPair.cfSignBool`,
@@ -739,7 +739,7 @@ lemma runLengthWordEquivPosRatPair_def (w : RunLengthWord) :
     runLengthWordEquivPosRatPair RunLengthWord.zero = PosRatPair.one := by
   simp [runLengthWordEquivPosRatPair_def]
 
-/-- Continued fraction evaluation theorem (``--``): the reduced
+/-- Continued fraction evaluation theorem ((3.8)--(3.9)): the reduced
 positive rational pair associated to $(a_0, [a_1, \dots, a_\ell])$ has rational slope
 $\ldbrack a_0, \dots, a_\ell \rdbrack$. -/
 theorem toRat_runLengthWordEquivPosRatPair (w : RunLengthWord) :

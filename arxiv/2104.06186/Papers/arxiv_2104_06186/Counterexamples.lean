@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Romain Raveaux, "On the unification of the
-   graph edit distance and graph matching problems", arXiv:2104.06186 (v1),
+   graph edit distance and graph matching problems", arXiv:2104.06186 (v2),
    https://arxiv.org/abs/2104.06186, DOI: https://doi.org/10.1016/j.patrec.2021.02.014. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -18,7 +18,7 @@ public import Papers.arxiv_2104_06186.ModelF2
 
 Concrete finite-digraph counterexamples (satisfying all standing assumptions including
 nonnegativity of `EditCost` on finite directed graphs) for three statement discrepancies in
-`arXiv:2104.06186v1`, including sharpness of strict edge subadditivity for optimal-solution
+`arXiv:2104.06186v2`, including sharpness of strict edge subadditivity for optimal-solution
 bijections.
 
 ## Main declarations

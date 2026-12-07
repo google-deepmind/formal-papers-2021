@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Armin Moharrer, Khashayar Kamran, Edmund
-   Yeh, Stratis Ioannidis, "Robust Regression via Model Based Methods", arXiv:2106.10759 (v1),
+   Yeh, Stratis Ioannidis, "Robust Regression via Model Based Methods", arXiv:2106.10759 (v4),
    https://arxiv.org/abs/2106.10759. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import TauCeti.Probability.Distributions.Uniform.Finite
 # Counterexamples to Discrepant OADM and SADM Bounds
 
 This module constructs explicit canonical-carrier counterexamples verifying the source statement
-discrepancies identified in `arXiv:2106.10759v1` (`main.tex` and `suppl.tex`), under standard
+discrepancies identified in `arXiv:2106.10759v4` (`main.tex` and `suppl.tex`), under standard
 Lean axioms.
 
 ## Main declarations

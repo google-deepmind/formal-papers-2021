@@ -21,7 +21,7 @@ import Mathlib.Tactic
 This module formalizes the `ProcessLowerStars` algorithm of Robins, Wood, and Sheppard (2011)
 on finite-dimensional cubical complexes, together with the gradient and `1`-locality properties
 established in Lenseth and Goldfarb, *"Merging discrete Morse vector fields: a case of stubborn
-geometric parallelization"*, `arXiv:2111.09295v1` (Definition `klocal` and Example `mki`).
+geometric parallelization"*, `arXiv:2111.09295v2` (Definition `klocal` and Example `mki`).
 
 ## Main declarations
 

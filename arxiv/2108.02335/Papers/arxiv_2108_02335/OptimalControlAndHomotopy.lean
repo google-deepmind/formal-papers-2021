@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Danylo Malyuta, Yue Yu, Purnanand Elango, and Behçet Açıkmeşe, "Advances in Trajectory Optimization
-for Space Vehicle Control", arXiv:2108.02335v1, https://arxiv.org/abs/2108.02335v1.
+for Space Vehicle Control", arXiv:2108.02335v2, https://arxiv.org/abs/2108.02335v2.
 Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -25,7 +25,7 @@ import Mathlib.Analysis.Convex.Extrema
 
 Lean 4 formalization of Sections 1, 2.1, 2.3, 2.4, 2.5 (mixed continuous-binary control split),
 and 2.6 of Malyuta, Yu, Elango, and Açıkmeşe, *Advances in Trajectory Optimization for Space Vehicle
-Control* (`arXiv:2108.02335v1`), over canonical `Mathlib` and `PaperLib` carriers.
+Control* (`arXiv:2108.02335v2`), over canonical `Mathlib` and `PaperLib` carriers.
 
 ## Main declarations
 
@@ -60,7 +60,7 @@ Control* (`arXiv:2108.02335v1`), over canonical `Mathlib` and `PaperLib` carrier
 All declarations are placed inside `namespace Papers.arxiv_2108_02335`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Matrix MeasureTheory Set
 open scoped Topology
@@ -76,7 +76,7 @@ section GeneralOptimization
 /-- Optimal solution predicate for minimizing `J : E → ℝ` over feasible set `C : Set E`. -/
 def IsOptSolution {E : Type*} (J : E → ℝ) (C : Set E) (x : E) : Prop := x ∈ C ∧ IsMinOn J C x
 lemma isOptSolution_def {E : Type*} (J : E → ℝ) (C : Set E) (x : E) :
-    IsOptSolution J C x = (x ∈ C ∧ IsMinOn J C x) := rfl
+    IsOptSolution J C x = (x ∈ C ∧ IsMinOn J C x) := by rfl
 @[simp, grind =] lemma isOptSolution_iff {E : Type*} {J : E → ℝ} {C : Set E} {x : E} :
     IsOptSolution J C x ↔ x ∈ C ∧ IsMinOn J C x := Iff.rfl
 
@@ -89,12 +89,12 @@ theorem isOptSolution_of_isLocalMinOn_of_convexOn {E : Type*} [AddCommGroup E]
 
 /-- Mixed-integer feasible constraint `{0} ∪ {x ∈ ℝ | x ≥ 1}`. -/
 def isExampleMipSet (x : ℝ) : Prop := x = 0 ∨ 1 ≤ x
-lemma isExampleMipSet_def (x : ℝ) : isExampleMipSet x = (x = 0 ∨ 1 ≤ x) := rfl
+lemma isExampleMipSet_def (x : ℝ) : isExampleMipSet x = (x = 0 ∨ 1 ≤ x) := by rfl
 @[simp, grind =] lemma isExampleMipSet_iff (x : ℝ) : isExampleMipSet x ↔ x = 0 ∨ 1 ≤ x := Iff.rfl
 
 /-- Equivalent continuous nonlinear programming constraint `0 ≤ x * (x - 1) ∧ 0 ≤ x`. -/
 def isExampleNlpSet (x : ℝ) : Prop := 0 ≤ x * (x - 1) ∧ 0 ≤ x
-lemma isExampleNlpSet_def (x : ℝ) : isExampleNlpSet x = (0 ≤ x * (x - 1) ∧ 0 ≤ x) := rfl
+lemma isExampleNlpSet_def (x : ℝ) : isExampleNlpSet x = (0 ≤ x * (x - 1) ∧ 0 ≤ x) := by rfl
 @[simp, grind =] lemma isExampleNlpSet_iff (x : ℝ) :
     isExampleNlpSet x ↔ 0 ≤ x * (x - 1) ∧ 0 ≤ x := Iff.rfl
 
@@ -156,7 +156,7 @@ noncomputable def continuousOCPCost (tf : ℝ) (x : ℝ → EuclideanSpace ℝ (
   bolzaCost (fun t y v ↦ L y v t) (fun y ↦ Lf y tf) 0 tf x u
 lemma continuousOCPCost_def (tf : ℝ) (x : ℝ → EuclideanSpace ℝ (Fin nx))
     (u : ℝ → EuclideanSpace ℝ (Fin nu)) :
-    continuousOCPCost L Lf tf x u = bolzaCost (fun t y v ↦ L y v t) (fun y ↦ Lf y tf) 0 tf x u :=
+    continuousOCPCost L Lf tf x u = bolzaCost (fun t y v ↦ L y v t) (fun y ↦ Lf y tf) 0 tf x u := by
   rfl
 @[simp, grind =] lemma continuousOCPCost_apply (tf : ℝ) (x : ℝ → EuclideanSpace ℝ (Fin nx))
     (u : ℝ → EuclideanSpace ℝ (Fin nu)) :
@@ -175,7 +175,7 @@ lemma isContinuousOCPFeasible_def (tf : ℝ) (x : ℝ → EuclideanSpace ℝ (Fi
     IsContinuousOCPFeasible f L g b tf x u =
       (0 ≤ tf ∧ IsPiecewiseAdmissibleProcess (fun t y v ↦ f y v t) (fun t y v ↦ L y v t)
         Set.univ 0 tf (x 0) x u ∧ (∀ t ∈ Set.Icc 0 tf, ∀ j : Fin ng, g (x t) (u t) t j ≤ 0) ∧
-        b (x 0) (x tf) tf = 0) := rfl
+        b (x 0) (x tf) tf = 0) := by rfl
 
 /-- Global optimality predicate for the continuous-time Bolza OCP. -/
 def IsContinuousOCPOptimal (tfStar : ℝ) (xStar : ℝ → EuclideanSpace ℝ (Fin nx))
@@ -188,7 +188,7 @@ lemma isContinuousOCPOptimal_def (tfStar : ℝ) (xStar : ℝ → EuclideanSpace 
     IsContinuousOCPOptimal f L Lf g b tfStar xStar uStar =
       (IsContinuousOCPFeasible f L g b tfStar xStar uStar ∧
         ∀ tf x u, IsContinuousOCPFeasible f L g b tf x u →
-          continuousOCPCost L Lf tfStar xStar uStar ≤ continuousOCPCost L Lf tf x u) := rfl
+          continuousOCPCost L Lf tfStar xStar uStar ≤ continuousOCPCost L Lf tf x u) := by rfl
 end Defs
 
 section Iffs
@@ -235,7 +235,7 @@ section HybridOCP
 def hybridControlSet (nc nz : ℕ) : Set (EuclideanSpace ℝ (Fin nc) × (Fin nz → ℝ)) :=
   {p | ∀ i : Fin nz, Optimization.IsBinary (p.2 i)}
 lemma hybridControlSet_def (nc nz : ℕ) :
-    hybridControlSet nc nz = {p | ∀ i : Fin nz, Optimization.IsBinary (p.2 i)} := rfl
+    hybridControlSet nc nz = {p | ∀ i : Fin nz, Optimization.IsBinary (p.2 i)} := by rfl
 @[simp, grind =] lemma mem_hybridControlSet_iff {nc nz : ℕ}
     {p : EuclideanSpace ℝ (Fin nc) × (Fin nz → ℝ)} :
     p ∈ hybridControlSet nc nz ↔ ∀ i : Fin nz, Optimization.IsBinary (p.2 i) := Iff.rfl
@@ -265,12 +265,12 @@ def hybridControlEquiv (nc nz : ℕ) :
   right_inv u := by ext k; refine Fin.addCases (fun i ↦ by simp) (fun i ↦ by simp) k
 @[simp, grind =] lemma hybridControlEquiv_apply (nc nz : ℕ)
     (p : EuclideanSpace ℝ (Fin nc) × (Fin nz → ℝ)) :
-    hybridControlEquiv nc nz p = WithLp.toLp 2 (Fin.append p.1.ofLp p.2) := rfl
+    hybridControlEquiv nc nz p = WithLp.toLp 2 (Fin.append p.1.ofLp p.2) := by rfl
 @[simp, grind =] lemma hybridControlEquiv_symm_apply (nc nz : ℕ)
     (u : EuclideanSpace ℝ (Fin (nc + nz))) :
     (hybridControlEquiv nc nz).symm u =
       (WithLp.toLp 2 (fun i : Fin nc ↦ u.ofLp (Fin.castAdd nz i)),
-       fun i : Fin nz ↦ u.ofLp (Fin.natAdd nc i)) := rfl
+       fun i : Fin nz ↦ u.ofLp (Fin.natAdd nc i)) := by rfl
 
 section
 variable {nx nc nz ng nb : ℕ}
@@ -292,7 +292,7 @@ lemma isHybridOCPFeasible_def (tf : ℝ) (x : ℝ → EuclideanSpace ℝ (Fin nx
       (0 ≤ tf ∧ IsPiecewiseAdmissibleProcess (fun t y p ↦ f y p t) (fun t y p ↦ L y p t)
         (hybridControlSet nc nz) 0 tf (x 0) x (fun t ↦ (v t, ζ t)) ∧
         (∀ t ∈ Set.Icc 0 tf, ∀ j : Fin ng, g (x t) (v t, ζ t) t j ≤ 0) ∧
-        b (x 0) (x tf) tf = 0) := rfl
+        b (x 0) (x tf) tf = 0) := by rfl
 end
 
 @[simp, grind =] lemma isHybridOCPFeasible_iff {nx nc nz ng nb : ℕ}
@@ -431,23 +431,23 @@ section Homotopy
 def linearHomotopy {E : Type*} [AddCommGroup E] [Module ℝ E]
     (F G : E → E) (y : E) (κ : ℝ) : E := κ • F y + (1 - κ) • G y
 lemma linearHomotopy_def {E : Type*} [AddCommGroup E] [Module ℝ E] (F G : E → E) (y : E) (κ : ℝ) :
-    linearHomotopy F G y κ = κ • F y + (1 - κ) • G y := rfl
+    linearHomotopy F G y κ = κ • F y + (1 - κ) • G y := by rfl
 @[simp, grind =] lemma linearHomotopy_apply {E : Type*} [AddCommGroup E] [Module ℝ E]
-    (F G : E → E) (y : E) (κ : ℝ) : linearHomotopy F G y κ = κ • F y + (1 - κ) • G y := rfl
+    (F G : E → E) (y : E) (κ : ℝ) : linearHomotopy F G y κ = κ • F y + (1 - κ) • G y := by rfl
 
 /-- Newton homotopy auxiliary map `G(y) = F(y) - F(y₀)`. -/
 def newtonHomotopy {E : Type*} [AddCommGroup E] (F : E → E) (y₀ y : E) : E := F y - F y₀
 lemma newtonHomotopy_def {E : Type*} [AddCommGroup E] (F : E → E) (y₀ y : E) :
-    newtonHomotopy F y₀ y = F y - F y₀ := rfl
+    newtonHomotopy F y₀ y = F y - F y₀ := by rfl
 @[simp, grind =] lemma newtonHomotopy_apply {E : Type*} [AddCommGroup E] (F : E → E) (y₀ y : E) :
-    newtonHomotopy F y₀ y = F y - F y₀ := rfl
+    newtonHomotopy F y₀ y = F y - F y₀ := by rfl
 
 /-- Fixed-point homotopy auxiliary map `G(y) = y - y₀`. -/
 def fixedPointHomotopy {E : Type*} [AddCommGroup E] (y₀ y : E) : E := y - y₀
 lemma fixedPointHomotopy_def {E : Type*} [AddCommGroup E] (y₀ y : E) :
-    fixedPointHomotopy y₀ y = y - y₀ := rfl
+    fixedPointHomotopy y₀ y = y - y₀ := by rfl
 @[simp, grind =] lemma fixedPointHomotopy_apply {E : Type*} [AddCommGroup E] (y₀ y : E) :
-    fixedPointHomotopy y₀ y = y - y₀ := rfl
+    fixedPointHomotopy y₀ y = y - y₀ := by rfl
 
 theorem linearHomotopy_zero {E : Type*} [AddCommGroup E] [Module ℝ E]
     (F G : E → E) (y : E) : linearHomotopy F G y 0 = G y := by simp [linearHomotopy]
@@ -572,14 +572,14 @@ lemma isDiscreteConvexOCPFeasible_def (X : Fin (N + 1) → Fin nx → ℝ)
     (U : Fin N → Fin nu → ℝ) : isDiscreteConvexOCPFeasible A B d g B1 B2 b0 X U =
       ((∀ k : Fin N, X k.succ = A k *ᵥ X k.castSucc + B k *ᵥ U k + d k) ∧
         (∀ k : Fin N, ∀ j : Fin ng, g k (X k.castSucc) (U k) j ≤ 0) ∧
-        B1 *ᵥ X 0 + B2 *ᵥ X (Fin.last N) = b0) := rfl
+        B1 *ᵥ X 0 + B2 *ᵥ X (Fin.last N) = b0) := by rfl
 
 /-- Feasible trajectory set `{(X, U) | isDiscreteConvexOCPFeasible ... X U}`. -/
 def discreteConvexOCPFeasibleSet : Set ((Fin (N + 1) → Fin nx → ℝ) × (Fin N → Fin nu → ℝ)) :=
   {p | isDiscreteConvexOCPFeasible A B d g B1 B2 b0 p.1 p.2}
 lemma discreteConvexOCPFeasibleSet_def :
     discreteConvexOCPFeasibleSet A B d g B1 B2 b0 =
-      {p | isDiscreteConvexOCPFeasible A B d g B1 B2 b0 p.1 p.2} := rfl
+      {p | isDiscreteConvexOCPFeasible A B d g B1 B2 b0 p.1 p.2} := by rfl
 
 /-- Objective functional `J X U tf` of the discrete-time convex OCP for a fixed horizon `tf`. -/
 def discreteConvexOCPObjective (J : (Fin (N + 1) → Fin nx → ℝ) → (Fin N → Fin nu → ℝ) → ℝ → ℝ)
@@ -587,11 +587,11 @@ def discreteConvexOCPObjective (J : (Fin (N + 1) → Fin nx → ℝ) → (Fin N 
 lemma discreteConvexOCPObjective_def
     (J : (Fin (N + 1) → Fin nx → ℝ) → (Fin N → Fin nu → ℝ) → ℝ → ℝ)
     (tf : ℝ) (p : (Fin (N + 1) → Fin nx → ℝ) × (Fin N → Fin nu → ℝ)) :
-    discreteConvexOCPObjective J tf p = J p.1 p.2 tf := rfl
+    discreteConvexOCPObjective J tf p = J p.1 p.2 tf := by rfl
 @[simp, grind =] lemma discreteConvexOCPObjective_apply
     (J : (Fin (N + 1) → Fin nx → ℝ) → (Fin N → Fin nu → ℝ) → ℝ → ℝ)
     (tf : ℝ) (p : (Fin (N + 1) → Fin nx → ℝ) × (Fin N → Fin nu → ℝ)) :
-    discreteConvexOCPObjective J tf p = J p.1 p.2 tf := rfl
+    discreteConvexOCPObjective J tf p = J p.1 p.2 tf := by rfl
 end Defs
 
 section Thms
@@ -735,7 +735,8 @@ theorem ltvDoubleIntegrator_convexOCP_witness :
       have h := congrFun (hdyn 1) 0
       simp [A, B, d, Matrix.mulVec, dotProduct, hx10, hx11] at h; linarith
     have hu0 : U 0 0 = 1 := by linarith
-    dsimp only [Set.mem_ofPred_eq, discreteConvexOCPObjective_apply, J]
+    dsimp only [Set.mem_ofPred_eq, J]
+    rw [discreteConvexOCPObjective_apply, discreteConvexOCPObjective_apply]
     simp only [UStar, hu0, Fin.isValue, ↓reduceIte, one_ne_zero]
     nlinarith [sq_nonneg (U 1 0)]
   refine ⟨fun h ↦ by have h01 := congrFun (congrFun h 0) 1; simp [A] at h01,
@@ -762,13 +763,13 @@ lemma linearizedConstraint_def (g : (Fin nx → ℝ) → (Fin nu → ℝ) → (F
     (xBar X : Fin nx → ℝ) (uBar U : Fin nu → ℝ) (j : Fin ng) :
     linearizedConstraint g xBar X uBar U j =
       g xBar uBar j + (fderiv ℝ (fun y ↦ g y uBar) xBar (X - xBar)) j +
-        (fderiv ℝ (fun v ↦ g xBar v) uBar (U - uBar)) j := rfl
+        (fderiv ℝ (fun v ↦ g xBar v) uBar (U - uBar)) j := by rfl
 @[simp, grind =] lemma linearizedConstraint_apply
     {g : (Fin nx → ℝ) → (Fin nu → ℝ) → (Fin ng → ℝ)}
     {xBar X : Fin nx → ℝ} {uBar U : Fin nu → ℝ} {j : Fin ng} :
     linearizedConstraint g xBar X uBar U j =
       g xBar uBar j + (fderiv ℝ (fun y ↦ g y uBar) xBar (X - xBar)) j +
-        (fderiv ℝ (fun v ↦ g xBar v) uBar (U - uBar)) j := rfl
+        (fderiv ℝ (fun v ↦ g xBar v) uBar (U - uBar)) j := by rfl
 theorem linearizedConstraint_self (g : (Fin nx → ℝ) → (Fin nu → ℝ) → (Fin ng → ℝ))
     (xBar : Fin nx → ℝ) (uBar : Fin nu → ℝ) (j : Fin ng) :
     linearizedConstraint g xBar xBar uBar uBar j = g xBar uBar j := by
@@ -781,7 +782,7 @@ def isLinearizedConstraint (g : (Fin nx → ℝ) → (Fin nu → ℝ) → (Fin n
 lemma isLinearizedConstraint_def (g : (Fin nx → ℝ) → (Fin nu → ℝ) → (Fin ng → ℝ))
     (xBar X : Fin nx → ℝ) (uBar U : Fin nu → ℝ) (α : Fin ng → ℝ) :
     isLinearizedConstraint g xBar X uBar U α =
-      (∀ j : Fin ng, linearizedConstraint g xBar X uBar U j ≤ α j) := rfl
+      (∀ j : Fin ng, linearizedConstraint g xBar X uBar U j ≤ α j) := by rfl
 @[simp, grind =] lemma isLinearizedConstraint_iff
     {g : (Fin nx → ℝ) → (Fin nu → ℝ) → (Fin ng → ℝ)}
     {xBar X : Fin nx → ℝ} {uBar U : Fin nu → ℝ} {α : Fin ng → ℝ} :
@@ -798,19 +799,19 @@ lemma ptrObjective_def (J : (Fin (N + 1) → Fin nx → ℝ) → (Fin N → Fin 
     (tf wvc wtr : ℝ) (X : Fin (N + 1) → Fin nx → ℝ) (U : Fin N → Fin nu → ℝ)
     (α : Fin N → Fin ng → ℝ) (η : Fin N → ℝ) :
     ptrObjective J tf wvc wtr X U α η =
-      J X U tf + wvc * (∑ k : Fin N, ∑ j : Fin ng, max 0 (α k j)) + wtr * ∑ k : Fin N, η k := rfl
+      J X U tf + wvc * (∑ k : Fin N, ∑ j : Fin ng, max 0 (α k j)) + wtr * ∑ k : Fin N, η k := by rfl
 @[simp, grind =] lemma ptrObjective_apply
     {J : (Fin (N + 1) → Fin nx → ℝ) → (Fin N → Fin nu → ℝ) → ℝ → ℝ}
     {tf wvc wtr : ℝ} {X : Fin (N + 1) → Fin nx → ℝ} {U : Fin N → Fin nu → ℝ}
     {α : Fin N → Fin ng → ℝ} {η : Fin N → ℝ} :
     ptrObjective J tf wvc wtr X U α η =
-      J X U tf + wvc * (∑ k : Fin N, ∑ j : Fin ng, max 0 (α k j)) + wtr * ∑ k : Fin N, η k := rfl
+      J X U tf + wvc * (∑ k : Fin N, ∑ j : Fin ng, max 0 (α k j)) + wtr * ∑ k : Fin N, η k := by rfl
 
 /-- SCP/PTR stopping criterion at tolerance `ε`: `η_k ≤ ε` and `max 0 (α_{k,j}) ≤ ε`. -/
 def isPtrStopped (ε : ℝ) (α : Fin N → Fin ng → ℝ) (η : Fin N → ℝ) : Prop :=
   ∀ k : Fin N, η k ≤ ε ∧ ∀ j : Fin ng, max 0 (α k j) ≤ ε
 lemma isPtrStopped_def (ε : ℝ) (α : Fin N → Fin ng → ℝ) (η : Fin N → ℝ) :
-    isPtrStopped ε α η = (∀ k : Fin N, η k ≤ ε ∧ ∀ j : Fin ng, max 0 (α k j) ≤ ε) := rfl
+    isPtrStopped ε α η = (∀ k : Fin N, η k ≤ ε ∧ ∀ j : Fin ng, max 0 (α k j) ≤ ε) := by rfl
 @[simp, grind =] lemma isPtrStopped_iff {ε : ℝ} {α : Fin N → Fin ng → ℝ} {η : Fin N → ℝ} :
     isPtrStopped ε α η ↔ ∀ k : Fin N, η k ≤ ε ∧ ∀ j : Fin ng, max 0 (α k j) ≤ ε := Iff.rfl
 end PtrDefs
@@ -835,7 +836,7 @@ lemma isPtrSubproblemFeasible_def (X : Fin (N + 1) → Fin nx → ℝ) (U : Fin 
       ((∀ k : Fin N, X k.succ = A k *ᵥ X k.castSucc + B k *ᵥ U k + d k) ∧
         (∀ k : Fin N, isLinearizedConstraint (g k) (Xbar k.castSucc) (X k.castSucc) (Ubar k) (U k)
           (α k)) ∧
-        (∀ k : Fin N, ‖U k - Ubar k‖ ≤ η k) ∧ B1 *ᵥ X 0 + B2 *ᵥ X (Fin.last N) = b0) := rfl
+        (∀ k : Fin N, ‖U k - Ubar k‖ ≤ η k) ∧ B1 *ᵥ X 0 + B2 *ᵥ X (Fin.last N) = b0) := by rfl
 end PtrFeas
 
 @[simp, grind =] lemma isPtrSubproblemFeasible_iff {N nx nu ng nb : ℕ}
@@ -1027,14 +1028,21 @@ def ltvRolloutAux (U : Fin N → Fin nu → ℝ) : ℕ → Fin nx → ℝ
   | k + 1 => if hk : k < N then
       A ⟨k, hk⟩ *ᵥ ltvRolloutAux U k + B ⟨k, hk⟩ *ᵥ U ⟨k, hk⟩ + d ⟨k, hk⟩
     else ltvRolloutAux U k
+@[simp, grind =] lemma ltvRolloutAux_eq_zero (U : Fin N → Fin nu → ℝ) :
+    ltvRolloutAux A B d xHat U 0 = xHat := by rfl
+lemma ltvRolloutAux_eq_succ (U : Fin N → Fin nu → ℝ) (k : ℕ) :
+    ltvRolloutAux A B d xHat U (k + 1) =
+      if hk : k < N then
+        A ⟨k, hk⟩ *ᵥ ltvRolloutAux A B d xHat U k + B ⟨k, hk⟩ *ᵥ U ⟨k, hk⟩ + d ⟨k, hk⟩
+      else ltvRolloutAux A B d xHat U k := by rfl
 
 /-- Finite-horizon LTV state trajectory on `Fin (N + 1)` rolled out from `xHat` under `U`. -/
 def ltvRollout (U : Fin N → Fin nu → ℝ) (k : Fin (N + 1)) : Fin nx → ℝ :=
   ltvRolloutAux A B d xHat U k.1
 lemma ltvRollout_def (U : Fin N → Fin nu → ℝ) (k : Fin (N + 1)) :
-    ltvRollout A B d xHat U k = ltvRolloutAux A B d xHat U k.1 := rfl
+    ltvRollout A B d xHat U k = ltvRolloutAux A B d xHat U k.1 := by rfl
 @[simp, grind =] lemma ltvRollout_zero (U : Fin N → Fin nu → ℝ) :
-    ltvRollout A B d xHat U 0 = xHat := rfl
+    ltvRollout A B d xHat U 0 = xHat := by rfl
 @[simp, grind =] lemma ltvRollout_succ (U : Fin N → Fin nu → ℝ) (k : Fin N) :
     ltvRollout A B d xHat U k.succ =
       A k *ᵥ ltvRollout A B d xHat U k.castSucc + B k *ᵥ U k + d k := by
@@ -1046,17 +1054,17 @@ def mpcQuadCost (X : Fin (N + 1) → Fin nx → ℝ) (U : Fin N → Fin nu → �
     ∑ k : Fin N, (X k.castSucc ⬝ᵥ (Q *ᵥ X k.castSucc) + U k ⬝ᵥ (R *ᵥ U k))
 lemma mpcQuadCost_def (X : Fin (N + 1) → Fin nx → ℝ) (U : Fin N → Fin nu → ℝ) :
     mpcQuadCost Q Qf R X U = X (Fin.last N) ⬝ᵥ (Qf *ᵥ X (Fin.last N)) +
-      ∑ k : Fin N, (X k.castSucc ⬝ᵥ (Q *ᵥ X k.castSucc) + U k ⬝ᵥ (R *ᵥ U k)) := rfl
+      ∑ k : Fin N, (X k.castSucc ⬝ᵥ (Q *ᵥ X k.castSucc) + U k ⬝ᵥ (R *ᵥ U k)) := by rfl
 @[simp, grind =] lemma mpcQuadCost_apply (X : Fin (N + 1) → Fin nx → ℝ) (U : Fin N → Fin nu → ℝ) :
     mpcQuadCost Q Qf R X U = X (Fin.last N) ⬝ᵥ (Qf *ᵥ X (Fin.last N)) +
-      ∑ k : Fin N, (X k.castSucc ⬝ᵥ (Q *ᵥ X k.castSucc) + U k ⬝ᵥ (R *ᵥ U k)) := rfl
+      ∑ k : Fin N, (X k.castSucc ⬝ᵥ (Q *ᵥ X k.castSucc) + U k ⬝ᵥ (R *ᵥ U k)) := by rfl
 
 /-- Rolled-out MPC cost functional as a function of `U`. -/
 def mpcControlCost (U : Fin N → Fin nu → ℝ) : ℝ := mpcQuadCost Q Qf R (ltvRollout A B d xHat U) U
 lemma mpcControlCost_def (U : Fin N → Fin nu → ℝ) :
-    mpcControlCost A B d Q Qf R xHat U = mpcQuadCost Q Qf R (ltvRollout A B d xHat U) U := rfl
+    mpcControlCost A B d Q Qf R xHat U = mpcQuadCost Q Qf R (ltvRollout A B d xHat U) U := by rfl
 @[simp, grind =] lemma mpcControlCost_apply (U : Fin N → Fin nu → ℝ) :
-    mpcControlCost A B d Q Qf R xHat U = mpcQuadCost Q Qf R (ltvRollout A B d xHat U) U := rfl
+    mpcControlCost A B d Q Qf R xHat U = mpcQuadCost Q Qf R (ltvRollout A B d xHat U) U := by rfl
 
 /-- Control-space feasibility predicate for MPC (`g ≤ 0` and `Bf *ᵥ X_N = bf`). -/
 def isMpcControlFeasible (U : Fin N → Fin nu → ℝ) : Prop :=
@@ -1065,14 +1073,14 @@ def isMpcControlFeasible (U : Fin N → Fin nu → ℝ) : Prop :=
 lemma isMpcControlFeasible_def (U : Fin N → Fin nu → ℝ) :
     isMpcControlFeasible A B d g Bf bf xHat U =
       ((∀ k : Fin N, ∀ j : Fin ng, g k (ltvRollout A B d xHat U k.castSucc) (U k) j ≤ 0) ∧
-        Bf *ᵥ ltvRollout A B d xHat U (Fin.last N) = bf) := rfl
+        Bf *ᵥ ltvRollout A B d xHat U (Fin.last N) = bf) := by rfl
 
 /-- Control-space feasible set `{U | isMpcControlFeasible ... U}` for MPC. -/
 def mpcFeasibleControlSet : Set (Fin N → Fin nu → ℝ) :=
   {U | isMpcControlFeasible A B d g Bf bf xHat U}
 lemma mpcFeasibleControlSet_def :
     mpcFeasibleControlSet A B d g Bf bf xHat =
-      {U | isMpcControlFeasible A B d g Bf bf xHat U} := rfl
+      {U | isMpcControlFeasible A B d g Bf bf xHat U} := by rfl
 
 /-- Optimality predicate for the MPC control sequence problem. -/
 def isMpcOptimalControl (UStar : Fin N → Fin nu → ℝ) : Prop :=
@@ -1082,7 +1090,7 @@ lemma isMpcOptimalControl_def (UStar : Fin N → Fin nu → ℝ) :
     isMpcOptimalControl A B d Q Qf R g Bf bf xHat UStar =
       (UStar ∈ mpcFeasibleControlSet A B d g Bf bf xHat ∧
         IsMinOn (mpcControlCost A B d Q Qf R xHat)
-          (mpcFeasibleControlSet A B d g Bf bf xHat) UStar) := rfl
+          (mpcFeasibleControlSet A B d g Bf bf xHat) UStar) := by rfl
 end RolloutDefs
 
 section RolloutIffs

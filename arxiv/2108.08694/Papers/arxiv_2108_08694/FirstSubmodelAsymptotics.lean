@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Emir Syahreza Fadhilla, Bobby Eka Gunara,
    Ardian Nata Atmaja, "BPS Skyrmions of Generalized Skyrme Model In Higher Dimensions",
-   arXiv:2108.08694 (v1), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
+   arXiv:2108.08694 (v3), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -120,7 +120,7 @@ theorem ordinaryHypergeometricSeries_odd_dim_ne_zero {d : ℕ} (hd : Odd d) {b c
   · exact hc m hm
 
 /-- Non-termination of the `firstSubmodelImplicitNe` hypergeometric series for odd `d` and
-`s < d`. This directly refutes `arXiv:2108.08694v1` line 330 (see `README.md`
+`s < d`. This directly refutes `arXiv:2108.08694v3` line 330 (see `README.md`
 `## Formalization Notes`), which claims
 that the `₂F₁` series in eq. (18) always terminates for every `d ∈ ℕ`. -/
 theorem firstSubmodelImplicitNe_series_odd_dim_ne_zero {d : ℕ} (hd : Odd d) (s : ℝ) (hsd : s < d)
@@ -670,7 +670,7 @@ private lemma bogomolnyiPm_skyrmion_ode_ineq {d : ℕ} {s γ₀ γd r : ℝ} {ξ
     _ = ξ r ^ (d - 1) * (-deriv ξ r) := by field_simp [hrpow_pos.ne']
 
 /-- Rigorous algebraic tail bound for any unit-charge Skyrmion solution `ξ` on `[R, ∞)` taking
-values in `(0, π / 2]` when `d < s`. Unlike `arXiv:2108.08694v1` lines 369–371 (see `README.md`
+values in `(0, π / 2]` when `d < s`. Unlike `arXiv:2108.08694v3` lines 369–371 (see `README.md`
 `## Formalization Notes`), which assert the asymptotic power-law profile itself bounds `ξ` for
 arbitrary `R` and deduce `1 ≤ s ≤ d` finiteness by an unproved monotonicity heuristic, this
 supplies an explicit solution-dependent constant `C > 0` on `[R, ∞)` where `ξ ≤ π / 2`. -/
@@ -786,7 +786,7 @@ private lemma firstSubmodel_pot_le {γ₀ s θ : ℝ} (hγ₀ : 0 ≤ γ₀) (hs
       field_simp [h2s_ne]
 
 /-- Energy density tail integrability on `[R, ∞)` for any genuine Skyrmion solution in `s > d`,
-rigorously proving the tail bound asserted without proof for arbitrary `R` in `arXiv:2108.08694v1`
+rigorously proving the tail bound asserted without proof for arbitrary `R` in `arXiv:2108.08694v3`
 lines 369–371 (see `README.md` `## Formalization Notes`). -/
 theorem integrableOn_firstSubmodelEnergyDensity_tail_of_gt {d : ℕ} {s γ₀ γd R : ℝ} {ξ : ℝ → ℝ}
     (hd : 1 ≤ d) (hsd : (d : ℝ) < s) (hγ₀ : 0 < γ₀) (hγd : 0 < γd) (hR : 0 < R)
@@ -1416,7 +1416,7 @@ private lemma firstSubmodel_eqDim_profile_eq_rpow {d : ℕ} {γ₀ : ℝ} {ξ : 
   rw [Real.sq_sqrt (by norm_num)]
 
 /-- Dimension monotonicity of global critical (`s = d`) Skyrmion profiles with normalized couplings
-`γ₀ = γ_d > 0` (`arXiv:2108.08694v1` line 343, Figure 3): `ξ_{d+1}(r) < ξ_d(r)` and `0 < ξ_{d+1}(r)`
+`γ₀ = γ_d > 0` (`arXiv:2108.08694v3` line 343, Figure 3): `ξ_{d+1}(r) < ξ_d(r)` and `0 < ξ_{d+1}(r)`
 for all `r > 0`, and `ξ_d` is strictly decreasing on `[0, ∞)`. -/
 theorem firstSubmodel_eqDim_profile_strictAnti_dim {d : ℕ} {γ₀ : ℝ} {ξ₁ ξ₂ : ℝ → ℝ}
     (hd : 1 ≤ d) (hγ₀ : 0 < γ₀)

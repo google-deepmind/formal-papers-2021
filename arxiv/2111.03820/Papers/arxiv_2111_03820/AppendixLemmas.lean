@@ -17,12 +17,12 @@ import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
 
 /-!
-# Appendix Lemmas for DPG-RR (`arXiv:2111.03820v1`)
+# Appendix Lemmas for DPG-RR (`arXiv:2111.03820v2`)
 
 Formalizes Appendix A (`Some vital Lemmas`) and the sampling-without-replacement tail-sum bound
 used in Appendix D of Xia Jiang, Xianlin Zeng, Jian Sun, Jie Chen, and Lihua Xie, *Distributed
 stochastic proximal algorithm with random reshuffling for non-smooth finite-sum optimization*
-(`arXiv:2111.03820v1`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+(`arXiv:2111.03820v2`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Main declarations
 
@@ -43,7 +43,7 @@ stochastic proximal algorithm with random reshuffling for non-smooth finite-sum 
 
 ## Source correspondence
 
-Read against `TNNLS-2021-P-19414.R1.tex` (`arXiv:2111.03820v1`):
+Read against `TNNLS-2021-P-19414.R1.tex` (`arXiv:2111.03820v2`):
 
 * `Lemma \ref{pk_lemma}` & `\eqref{pt_range}` (L1073–1080): `pk_lemma_witness`, `pk_lemma`,
   `pk_lemma_sub_smul`.

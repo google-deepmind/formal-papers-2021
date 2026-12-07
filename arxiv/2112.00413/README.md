@@ -1,5 +1,7 @@
 # Formalization of *A derivative-free approach to optimal control problems with a piecewise constant Mayer cost function*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Pierre-Yves Bouchet, Charles Audet, and Loïc Bourdin, *A derivative-free approach to optimal control problems with a piecewise constant Mayer cost function* (`arXiv:2112.00413v1`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes

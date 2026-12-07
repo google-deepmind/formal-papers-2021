@@ -33,7 +33,7 @@ import TauCeti.Analysis.Normed.Ring.ProdSubProd
 
 Formalizes Section 3.2, Part 2 (`Claim 1` and `Theorem 3.3`, ``,
 `L4134–4497`) and Section 3.3 (``, `L4505–4587`) of Daniele Mundici's
-*"De Finetti for mathematics undergraduates"* (`arXiv:2107.00250v1`) under standard Lean axioms:
+*"De Finetti for mathematics undergraduates"* (`arXiv:2107.00250v2`) under standard Lean axioms:
 - Uniform hypergeometric–binomial bound (`hypergeomRatio`, `abs_hypergeomRatio_sub_le`) and
   `exchangeability_claim_one` (`L4134–4446`).
 - Boolean exchangeability theorem (`isClosed_exchangeableStateSpace`,
@@ -53,7 +53,7 @@ Formalizes Section 3.2, Part 2 (`Claim 1` and `Theorem 3.3`, ``,
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2107.00250v1`):
+- `main.tex` (`arXiv:2107.00250v2`):
   - `main.tex` L4134–4446 (`Claim 1`): `abs_hypergeomRatio_sub_le`, `exchangeability_claim_one`.
   - `` (`main.tex` L3959–3971, L4450–4497):
     `exists_convexComb_productState_approx`, `exchangeability_theorem`.

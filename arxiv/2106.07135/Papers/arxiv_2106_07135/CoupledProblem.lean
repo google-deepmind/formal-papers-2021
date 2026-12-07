@@ -25,7 +25,7 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 This module formalizes the tensor-algebraic foundations, coupled completion objectives,
 expectation-maximization (EM) interim-tensor majorization-minimization surrogate, scaling
 invariance and column-norm equilibration, and tensor recovery evaluation metrics for
-multiresolution tensor completion (`arXiv:2106.07135v1`).
+multiresolution tensor completion (`arXiv:2106.07135v2`).
 
 ## Main declarations
 
@@ -66,7 +66,7 @@ multiresolution tensor completion (`arXiv:2106.07135v1`).
 
 ## Source correspondence
 
-Corresponds to the compiled LaTeX source of `arXiv:2106.07135v1`:
+Corresponds to the compiled LaTeX source of `arXiv:2106.07135v2`:
 * `problem.tex` §3.1: `Tensor3`, `idx3`, `eval3`, `of3`, `tensor3Equiv`; §3.1.1 Eq. (1): `outer3`,
   `kruskal`, `cpRank_le_iff_exists_kruskal`, `exists_kruskal_of_cpRank_eq`; §3.1.2 Eq. (2):
   `mode1Prod`, `mode2Prod`, `mode3Prod`, `mode1Prod_kruskal`, `mode2Prod_kruskal`,

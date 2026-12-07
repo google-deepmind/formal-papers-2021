@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: C. Muriel, M. C. Nucci, "Generalized
    symmetries, first integrals, and exact solutions of chains of differential equations",
-   arXiv:2104.04800 (v1), https://arxiv.org/abs/2104.04800, DOI:
+   arXiv:2104.04800 (v2), https://arxiv.org/abs/2104.04800, DOI:
    https://doi.org/10.46298/ocnmp.7360. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -26,7 +26,7 @@ $\partial_{u_l}\partial_{u_i} P_n = \partial_{u_i}\partial_{u_l} P_n$, the recur
 derivative identities for $\partial_{u_r} P_{j+1}$, and the evolutionary prolongation invariance
 $\mathrm{pr}^{(n)}(\rho \partial_u)(P_n) = 0$ along solutions of $P_n = 0$ whenever
 $\mathbf{A}_n(\rho) = (u_1 / u_0 - k m u_0^m) \rho$ (Section 2, Eq. (11)–(17) of
-`arXiv:2104.04800v1`), across all three exponent domains:
+`arXiv:2104.04800v2`), across all three exponent domains:
 
 1. **Real exponents `m : ℝ` on `{u₀ > 0}`**:
    - `hasJetOrder_partialU_chainPoly`, `partialU_chainPoly_contDiffOn`,

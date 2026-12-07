@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. L. Agore, G. Militaru, "Unified products
-   for Jordan algebras. Applications", arXiv:2107.04970v2, https://arxiv.org/abs/2107.04970, DOI:
+   for Jordan algebras. Applications", arXiv:2107.04970v4, https://arxiv.org/abs/2107.04970, DOI:
    https://doi.org/10.1016/j.jpaa.2022.107268. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -18,7 +18,7 @@ public import PaperLib.Algebra.NonAssociative.Division
 # One-Dimensional and Quotient Jordan Algebras
 
 Auxiliary commutative Jordan algebra constructions used across the applications in
-`arXiv:2107.04970v2`, reusing canonical `CommJordan.Abelian` and
+`arXiv:2107.04970v4`, reusing canonical `CommJordan.Abelian` and
 `CommJordan.Abelian.toLinearEquiv` from `PaperLib.Algebra.Jordan.Bimodule`:
 
 1. **One-dimensional Jordan algebras**: `OneDimJordan k ε` with `(x * y).val = ε * x.val * y.val`,

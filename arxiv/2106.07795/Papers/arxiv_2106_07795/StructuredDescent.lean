@@ -23,7 +23,7 @@ import TauCeti.Analysis.Convex.Strong
 
 Formalizes Sections 1 and 2 of Abinash Nayak,
 *Interpretation of Plug-and-Play (PnP) algorithms from a different angle*
-(`arXiv:2106.07795v1`, https://arxiv.org/abs/2106.07795, dedicated to the public domain under
+(`arXiv:2106.07795v2`, https://arxiv.org/abs/2106.07795, dedicated to the public domain under
 CC0 1.0).
 
 ## Main declarations
@@ -105,7 +105,7 @@ CC0 1.0).
 
 ## Formalization Notes
 
-Two minor inequality discrepancies in Section 2.3 of `arXiv:2106.07795v1` are documented with
+Two minor inequality discrepancies in Section 2.3 of `arXiv:2106.07795v2` are documented with
 explicit full-rank counterexamples on `EuclideanSpace ℝ (Fin 2)` and sharp repaired bounds:
 1. Equation `(2.8)` (line 274) omits the Cauchy–Schwarz factor `(k + 1)` when squaring the `k`-step
    sum of step perturbations (`Papers.arxiv_2106_07795.erratum1_proximity_sum_sq_counterexample`,

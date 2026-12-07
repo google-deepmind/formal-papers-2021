@@ -1,12 +1,14 @@
-# On the Coalition Number of Trees (`arXiv:2111.08945v1`)
+# On the Coalition Number of Trees (`arXiv:2111.08945v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-The notes below record two minor discrepancies identified in Section 4 of `arXiv:2111.08945v1` (*On the coalition number of trees* by Davood Bakhshesh, Michael A. Henning, and Dinabandhu Pradhan, `coalition-31-October-2022-R2.tex`), together with the corresponding Lean 4 counterexample theorems and amended statements in `namespace Papers.arxiv_2111_08945`.
+The notes below record two minor discrepancies identified in Section 4 of `arXiv:2111.08945v3` (*On the coalition number of trees* by Davood Bakhshesh, Michael A. Henning, and Dinabandhu Pradhan, `coalition-31-October-2022-R2.tex`), together with the corresponding Lean 4 counterexample theorems and amended statements in `namespace Papers.arxiv_2111_08945`.
 
 ### 1. Definability of $K_2$ by $P_3$ in Table 1 and $\mathrm{NC}(P_3)$ in Theorem 10
 
-- **Location in `arXiv:2111.08945v1`**: Section 4, Table 1 (row $K_2$, column $P_3$) and Theorem 10.
+- **Location in `arXiv:2111.08945v3`**: Section 4, Table 1 (row $K_2$, column $P_3$) and Theorem 10.
 - **Source statement**: Table 1 lists cell $(K_2, P_3)$ as $Y$ (uppercase, indicating a theoretical consequence of Proposition 4, whereas Proposition 4 states that $P_k$ defines $K_2$ for $k \ge 4$). Counting the $Y$ entries in column $P_3$ of Table 1 (`K_2` and `K_1 \cup K_2`), Theorem 10 states $\mathrm{NC}(P_3) = 2$.
 - **Mathematical analysis**: Let $V(P_3) = \{s_1, s_2, s_3\}$ with edges $\{s_1, s_2\}$ and $\{s_2, s_3\}$. In any partition $\Psi$ of $V(P_3)$, the part $A \in \Psi$ containing the central vertex $s_2$ dominates all of $P_3$. By definition of a coalition, no dominating set can form a coalition with another part, so $A$ is an isolated vertex in the coalition graph $\mathrm{CG}(P_3, \Psi)$. Since $K_2$ has no isolated vertex, no coalition partition of $P_3$ has coalition graph isomorphic to $K_2$. Indeed, the only coalition partition of $P_3$ with $|A| = 1$ for every dominating part $A$ is $\{\{s_1\}, \{s_2\}, \{s_3\}\}$, whose coalition graph is $K_1 \cup K_2$; thus $\mathrm{NC}(P_3) = 1$. (Note that Theorem 11 — the non-existence of a universal coalition path — is unaffected because $\mathrm{NC}(P_k) \le 15 < 18$ for all $k \ge 1$.)
 - **Formalized counterexample and amended statements (`CoalitionGraphs.lean`)**:
@@ -15,7 +17,7 @@ The notes below record two minor discrepancies identified in Section 4 of `arXiv
 
 ### 2. Summation Upper Limit in the Proof of Proposition 9 for Odd $k \ge 13$
 
-- **Location in `arXiv:2111.08945v1`**: Section 4, proof of Proposition 9.
+- **Location in `arXiv:2111.08945v3`**: Section 4, proof of Proposition 9.
 - **Source construction**: For $k \ge 12$, the proof defines $A = \{s_1, s_{k-3}, s_{k-1}\}$, $B = \{s_2, s_4, s_k\}$, $C = \left(\bigcup_{i=2}^{\lceil k/2 \rceil - 3} \{s_{2i+1}\}\right) \cup \{s_3\}$, and $D = \left(\bigcup_{i=3}^{\lceil k/2 \rceil - 2} \{s_{2i}\}\right) \cup \{s_{k-2}\}$.
 - **Mathematical analysis**: Proposition 9 itself ($P_k$ defines $2K_2$ for all $k \ge 8$) holds as stated, and the printed sets form a valid partition when $k \ge 12$ is even. When $k \ge 13$ is odd, $\lceil k/2 \rceil - 2 = (k - 3)/2 \ge 5$, so the $i = \lceil k/2 \rceil - 2$ term in $D$ equals $s_{2((k-3)/2)} = s_{k-3}$, which already belongs to $A$ ($A \cap D = \{s_{k-3}\}$). Replacing the upper index $\lceil k/2 \rceil - 2$ in $D$ with $\lfloor k/2 \rfloor - 2$ removes the duplicate element $s_{k-3}$ for odd $k \ge 13$ while leaving even $k \ge 12$ unchanged, yielding a pairwise disjoint coalition partition with coalition graph $2K_2$ for every $k \ge 12$.
 - **Formalized witness and proof (`CoalitionGraphs.lean`, `PathPartitionsLarge.lean`)**:
@@ -27,16 +29,16 @@ The notes below record two minor discrepancies identified in Section 4 of `arXiv
 - **Title**: *On the coalition number of trees*
 - **Author(s)**: Davood Bakhshesh, Michael A. Henning, Dinabandhu Pradhan
 - **Copyright**: Copyright © 2021 Davood Bakhshesh, Michael A. Henning, Dinabandhu Pradhan (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.08945 (`arXiv:2111.08945v1`); arXiv cs.DM (2021)
+- **Source**: https://arxiv.org/abs/2111.08945 (`arXiv:2111.08945v3`); arXiv cs.DM (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-This directory formalizes `arXiv:2111.08945v1` (*On the coalition number of trees*) in Lean 4 inside `namespace Papers.arxiv_2111_08945` on canonical `SimpleGraph` carriers from `Mathlib`, `TauCeti`, and `PaperLib` (`SimpleGraph.IsDominatingSet`, `SimpleGraph.IsCoalition`, `SimpleGraph.IsCoalitionPartition`, `SimpleGraph.coalitionNumber`, `SimpleGraph.coalitionGraph`, `SimpleGraph.IsTree`, `SimpleGraph.IsLeaf`, `pathGraph`, `cycleGraph`, `starGraph`, `doubleStar`, `panGraph`, `diamondGraph`, `twoK2Graph`).
+This directory formalizes `arXiv:2111.08945v3` (*On the coalition number of trees*) in Lean 4 inside `namespace Papers.arxiv_2111_08945` on canonical `SimpleGraph` carriers from `Mathlib`, `TauCeti`, and `PaperLib` (`SimpleGraph.IsDominatingSet`, `SimpleGraph.IsCoalition`, `SimpleGraph.IsCoalitionPartition`, `SimpleGraph.coalitionNumber`, `SimpleGraph.coalitionGraph`, `SimpleGraph.IsTree`, `SimpleGraph.IsLeaf`, `pathGraph`, `cycleGraph`, `starGraph`, `doubleStar`, `panGraph`, `diamondGraph`, `twoK2Graph`).
 
-All definitions, propositions, claims, theorems, and corollaries in the compiled preprint — including the cited background results in Section 1.1 (Theorems 1–3, Propositions 1–2, Corollaries 1–2) and all empirical coalition-partition witnesses in Section 4 — are proved **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero custom or external axioms and zero unproven hypotheses. Two minor discrepancies in Section 4 of `arXiv:2111.08945v1` (`(K_2, P_3)` in Table 1 / $\mathrm{NC}(P_3)$ in Theorem 10, and a ceiling-vs-floor upper limit in the proof of Proposition 9 for odd $k \ge 13$) are documented with formal counterexample theorems in `## Formalization Notes`.
+All definitions, propositions, claims, theorems, and corollaries in the compiled preprint — including the cited background results in Section 1.1 (Theorems 1–3, Propositions 1–2, Corollaries 1–2) and all empirical coalition-partition witnesses in Section 4 — are proved **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero custom or external axioms and zero unproven hypotheses. Two minor discrepancies in Section 4 of `arXiv:2111.08945v3` (`(K_2, P_3)` in Table 1 / $\mathrm{NC}(P_3)$ in Theorem 10, and a ceiling-vs-floor upper limit in the proof of Proposition 9 for odd $k \ge 13$) are documented with formal counterexample theorems in `## Formalization Notes`.
 
 ## Module Map
 

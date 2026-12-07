@@ -21,11 +21,11 @@ public import Mathlib.Analysis.Asymptotics.Defs
 import Mathlib.Analysis.Convex.Jensen
 
 /-!
-# Convergence Analysis and Main Theorem for DPG-RR (`arXiv:2111.03820v1`)
+# Convergence Analysis and Main Theorem for DPG-RR (`arXiv:2111.03820v2`)
 
 Formalizes Section IV-C and `Theorem \ref{con_theo}` of Xia Jiang, Xianlin Zeng, Jian Sun, Jie
 Chen, and Lihua Xie, *Distributed stochastic proximal algorithm with random reshuffling for
-non-smooth finite-sum optimization* (`arXiv:2111.03820v1`), under standard Lean axioms
+non-smooth finite-sum optimization* (`arXiv:2111.03820v2`), under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Main declarations
@@ -54,7 +54,7 @@ non-smooth finite-sum optimization* (`arXiv:2111.03820v1`), under standard Lean 
 
 ## Source correspondence
 
-Read against `TNNLS-2021-P-19414.R1.tex` (`arXiv:2111.03820v1`):
+Read against `TNNLS-2021-P-19414.R1.tex` (`arXiv:2111.03820v2`):
 
 * `Theorem \ref{con_theo}` Part (1) (L639–644, L775–776):
   `summable_sum_norm_outerIterates_sub_epochMean`, `con_theo_consensus`,

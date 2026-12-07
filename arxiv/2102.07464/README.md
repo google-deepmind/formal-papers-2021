@@ -1,10 +1,12 @@
 # Foundations of Multistage Stochastic Programming
 
-Lean 4 formalization of Paul Dommel and Alois Pichler, *Foundations of Multistage Stochastic Programming* (`arXiv:2102.07464v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Paul Dommel and Alois Pichler, *Foundations of Multistage Stochastic Programming* (`arXiv:2102.07464v2`).
 
 ## Formalization Notes
 
-All citations below refer to Paul Dommel and Alois Pichler, *Foundations of Multistage Stochastic Programming*, `arXiv:2102.07464v1` (2021-02-15), source file `dynamicEquations2021Feb.tex`.
+All citations below refer to Paul Dommel and Alois Pichler, *Foundations of Multistage Stochastic Programming*, `arXiv:2102.07464v2` (2021-02-15), source file `dynamicEquations2021Feb.tex`.
 
 ### 1. $\sigma(\mathcal{U})$-measurability of $v(\cdot, u_i(\cdot))$ in Proposition 2.7 (Eq. (2.2))
 
@@ -76,20 +78,20 @@ All citations below refer to Paul Dommel and Alois Pichler, *Foundations of Mult
 - **Title**: *Foundations of Multistage Stochastic Programming*
 - **Author(s)**: Paul Dommel, Alois Pichler
 - **Copyright**: Copyright © 2021 Paul Dommel and Alois Pichler (retained under CC BY 4.0)
-- **Source**: https://arxiv.org/abs/2102.07464 (`arXiv:2102.07464v1`, submitted 2021-02-15, `math.OC`)
+- **Source**: https://arxiv.org/abs/2102.07464 (`arXiv:2102.07464v2`, submitted 2021-02-15, `math.OC`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ (legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided without warranties of any kind, as set forth in Section 5 of CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/legalcode).
-- **Modifications / Adaptation Notice**: This Lean 4 formalization (`Papers/arxiv_2102_07464/*.lean` and `README.md`) is an AI-generated mathematical translation and formalization adapted from `arXiv:2102.07464v1`. No endorsement by or affiliation with the original authors or copyright holders is implied.
+- **Modifications / Adaptation Notice**: This Lean 4 formalization (`Papers/arxiv_2102_07464/*.lean` and `README.md`) is an AI-generated mathematical translation and formalization adapted from `arXiv:2102.07464v2`. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-- **Coverage**: Formalizes Sections 1–5 of `arXiv:2102.07464v1` (`dynamicEquations2021Feb.tex`), including:
+- **Coverage**: Formalizes Sections 1–5 of `arXiv:2102.07464v2` (`dynamicEquations2021Feb.tex`), including:
   - Doob–Dynkin factorization (Lemma 2.1 in Section 2.2, Lemma 3.4 in Section 3.1), stage prefix/suffix spaces, filtrations, and nonanticipativity (Section 3);
   - Decomposable policy sets (Definition 2.6), conditional essential infima (Remarks 2.3–2.5), and interchangeability of expectation and essential infimum (Proposition 2.7, Eq. (2.2), and Proposition 2.8) (Section 2);
   - Intermediate value functions $v_t(x_{:t}, u_{:t})$ and $V_t(x_{:t}, u_{:t-1})$ (Definition 4.1, Eqs. (4.2)–(4.3)), local Hölder regularity via the Kolmogorov–Chentsov theorem (Theorem 4.2, Eq. (4.4), with exponents $\gamma \in (0, \alpha / (t + 2))$ for $v_t$ and $\gamma \in (0, \alpha / (t + 1))$ for $V_t$), and joint Borel measurability via Gowrisankaran's Suslin Carathéodory theorem (Theorem 4.3) (Section 4.1);
   - Value processes $\boldsymbol{v}_t^U$ and $\boldsymbol{V}_t^U$ (Definition 4.6, Eqs. (4.5)–(4.6)), initial and terminal value identities (Eqs. (4.9)–(4.10)), dynamic programming equations (Theorem 4.9, Eqs. (4.11)–(4.12), Corollary 4.11), and martingale verification theorems (Theorem 4.13) (Sections 4.2–4.4);
   - Lag-$\ell$ additive objectives (Eqs. (5.1)–(5.3)), finite-horizon Markov decision processes (Eqs. (5.4)–(5.5), Remark 5.1), infinite-horizon discounted MDPs and continuous Bellman fixed points (Theorem 5.2, Eqs. (5.6)–(5.7)), and SDDP independent-stage reductions (Eq. (5.8)) (Section 5).
-- **Statement refinements**: All refined hypotheses and decoupled-tail formulations relative to `arXiv:2102.07464v1` are backed by compiling counterexamples and documented in `## Formalization Notes`.
+- **Statement refinements**: All refined hypotheses and decoupled-tail formulations relative to `arXiv:2102.07464v2` are backed by compiling counterexamples and documented in `## Formalization Notes`.
 
 ## Module Map
 

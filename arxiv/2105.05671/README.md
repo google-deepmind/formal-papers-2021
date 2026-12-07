@@ -1,4 +1,6 @@
-# Dynamics of a Lattice 2-Group Gauge Theory Model (`arXiv:2105.05671v1`)
+# Dynamics of a Lattice 2-Group Gauge Theory Model (`arXiv:2105.05671v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 This directory contains a complete, `0`-`sorry` Lean 4 formalization of the mathematical definitions,
 constructions, dualities, factorization theorems, renormalization-group fixed-point phase laws,
@@ -6,7 +8,7 @@ Monte Carlo simulation foundations, and CW-complex Wilson surface theory from:
 
 > Arkadiusz Bochniak, Leszek Hadasz, Piotr Korcyl, and Błażej Ruba,
 > *Dynamics of a lattice 2-group gauge theory model*,
-> `arXiv:2105.05671v1` (`hep-lat`, 2021), DOI: `10.1007/JHEP09(2021)068`.
+> `arXiv:2105.05671v2` (`hep-lat`, 2021), DOI: `10.1007/JHEP09(2021)068`.
 
 ## Overview and Module Map
 
@@ -94,7 +96,7 @@ $(0, 0), (\infty, 0), (0, \infty), (\infty, \infty)$ are formalized in full in `
 ## Source & Attribution
 
 - **Source paper**: Arkadiusz Bochniak, Leszek Hadasz, Piotr Korcyl, and Błażej Ruba,
-  *"Dynamics of a lattice 2-group gauge theory model"*, `arXiv:2105.05671v1`,
+  *"Dynamics of a lattice 2-group gauge theory model"*, `arXiv:2105.05671v2`,
   <https://arxiv.org/abs/2105.05671>, DOI: `10.1007/JHEP09(2021)068` (2021).
   Original paper copyright (c) 2021 the author(s).
 - **Source license**: Creative Commons Attribution 4.0 International (`CC-BY-4.0`,

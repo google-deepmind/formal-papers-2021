@@ -25,7 +25,7 @@ import Papers.arxiv_2112_09279.ConjugateLemmas
 
 Formalizes the two-layer ReLU adversarial margin decomposition, `L_p`–`L_q` conjugate reduction,
 first-order linear approximation recovery, closed-form `L_1` robust upper bound, and empirical
-cross-entropy robust training objective of `arXiv:2112.09279v1` (Section 5) under standard Lean
+cross-entropy robust training objective of `arXiv:2112.09279v2` (Section 5) under standard Lean
 axioms.
 
 ## Main declarations
@@ -43,13 +43,13 @@ axioms.
 
 ## Source correspondence
 
-Corresponds to `robustness.tex` (`arXiv:2112.09279v1`), Section 5
+Corresponds to `robustness.tex` (`arXiv:2112.09279v2`), Section 5
 (`sec:RUB`, lines 376–491, Theorem `general-decomposition1`, Corollary `cor:p-norm1`,
 Eq. `linear-approx-vals`, Theorem `last`, and Eq. `eq:upper-bound`).
 
 ## Formalization Notes
 
-Theorem 1 (`\label{general-decomposition1}`, `arXiv:2112.09279v1`, Section 5, lines 378–420)
+Theorem 1 (`\label{general-decomposition1}`, `arXiv:2112.09279v2`, Section 5, lines 378–420)
 applies Lemma 2 along the affine first-layer pre-activation map
 `δ ↦ z^1(θ, x + δ) = W^1 (x + δ) + b^1`, so exact equality holds whenever `U` is nonempty and
 convex (`theorem1_twoLayer_decomposition_ereal`, `theorem1_twoLayer_decomposition`), while `≤`

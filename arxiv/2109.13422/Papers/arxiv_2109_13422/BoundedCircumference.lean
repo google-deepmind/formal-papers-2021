@@ -23,7 +23,7 @@ import Papers.arxiv_2109_13422.DegreeAndIndepSet
 
 This module completes the bounded-circumference hat-guessing theory and guaranteed-cycle
 corollaries of Peter Bradshaw, *On the hat guessing number and guaranteed subgraphs*
-(`arXiv:2109.13422v1`), proved under standard Lean axioms:
+(`arXiv:2109.13422v2`), proved under standard Lean axioms:
 
 1. **List monotonicity and rooted-tree closure bounds**: list-inclusion monotonicity for
    `AdversaryWinsLists` and `AdversaryWinsTwoLists`, positivity and strict monotonicity of

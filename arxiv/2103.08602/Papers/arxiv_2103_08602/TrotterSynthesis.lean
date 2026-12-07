@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Albert T. Schmitz, Nicolas P. D. Sawaya,
 Sonika Johri, and A.Y. Matsuura, "Graph Optimization Perspective for Low-Depth Trotter-Suzuki
-Decomposition", arXiv:2103.08602 (v1), https://arxiv.org/abs/2103.08602.
+Decomposition", arXiv:2103.08602 (v2), https://arxiv.org/abs/2103.08602.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Retracing Trotter Cycles and Exact Four-Qubit Circuit Synthesis
 
-This module completes the formalization of `arXiv:2103.08602v1` by establishing:
+This module completes the formalization of `arXiv:2103.08602v2` by establishing:
 1. **Section 5.1 (`\label{sec:retrace}`, line 463 & Footnote 7)** — completing a Trotter cycle via
    retracing:
    - Gate-list retracing `retraceGates`, exact frame-return identity `applyGateList_retraceGates`,
@@ -94,7 +94,7 @@ This module completes the formalization of `arXiv:2103.08602v1` by establishing:
 
 ## Source correspondence
 
-- `circsynth_paper.tex` & `circeg.tex` (`arXiv:2103.08602v1`):
+- `circsynth_paper.tex` & `circeg.tex` (`arXiv:2103.08602v2`):
   - Section 2, Eqs. (1)–(2), lines 120–139, and Figure 1 (`circeg.tex`): `exZ01`, `exZ12`,
     `exZ23`, `exZ03`, `exZall`, `exZall_eq_exZ01_add_exZ23`, `exFrame1`, `exFrame2`, `exFrame3`,
     `exCircuitSteps`, `exClosingGates`, `isTrotterCycle_exAllGates`, `circuitDepth_exSchedule`,
@@ -112,7 +112,7 @@ This module completes the formalization of `arXiv:2103.08602v1` by establishing:
 
 ## Source notes
 
-- Section 2, line 137 of `circsynth_paper.tex` (`arXiv:2103.08602v1`): after the first parallel
+- Section 2, line 137 of `circsynth_paper.tex` (`arXiv:2103.08602v2`): after the first parallel
   step of Figure 1, the stabilizer frame is `exFrame1` with stabilizers
   $(Z_0, Z_0 Z_1, Z_2 Z_3, Z_3)$. The inline prose writes
   $Z_1 Z_2 = Z_0 \times Z_0 Z_1 \times Z_2$ and $Z_0 Z_3 = Z_0 \times Z_2 \times Z_2 Z_3$ using the

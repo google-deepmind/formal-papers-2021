@@ -1,5 +1,7 @@
 # Formalization of arXiv:2101.01034 (*Sidon sets for linear forms*)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization of Melvyn B. Nathanson, *Sidon sets for linear forms* (`Journal of Number Theory` 239 (2022), 207–227; `main.tex`), exported via [`Papers.arxiv_2101_01034`](Papers/arxiv_2101_01034/) with all paper declarations strictly inside `namespace Papers.arxiv_2101_01034` over the canonical shared carriers in `PaperLib.Combinatorics.LinearFormSidon.{Basic,Extension}` and `PaperLib.Combinatorics.Additive.HigherSidon`.
 
 ## Source & Attribution

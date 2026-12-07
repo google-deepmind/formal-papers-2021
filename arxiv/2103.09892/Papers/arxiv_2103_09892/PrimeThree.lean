@@ -11,8 +11,10 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2103_09892.Sec3_CharacterCases
+public import PaperLib.Combinatorics.MenonDifferenceSet.Drad
 
+import Papers.arxiv_2103_09892.Defs
+import Papers.arxiv_2103_09892.Sec3_CharacterCases
 import Mathlib.GroupTheory.PGroup
 import Mathlib.GroupTheory.Sylow
 import Mathlib.GroupTheory.IndexNormal
@@ -22,8 +24,8 @@ import Mathlib.Tactic.Group
 # Unconditional Elimination for $p = 3$ ($|G| = 36$)
 
 This module supplies the unconditional proof for $p = 3$ ($|G| = 4 \cdot 3^2 = 36$) of Theorem 1.2
-(`\label{thm2}`, `main.tex:122-124`) of Humphries–Nicholson (`arXiv:2103.09892`) under standard
-Lean axioms, covering the case $p = 3$ not covered by Iiams' classification (`\label{thmii}`,
+(`main.tex:122-124`) of Humphries–Nicholson (`arXiv:2103.09892`) under standard
+Lean axioms, covering the case $p = 3$ not covered by Iiams' classification (Theorem 2.1,
 `main.tex:147-152`), which requires $p \ge 5$.
 
 ## Main declarations
@@ -34,8 +36,8 @@ Lean axioms, covering the case $p = 3$ not covered by Iiams' classification (`\l
 ## Source correspondence
 
 - `main.tex` (`arXiv:2103.09892`):
-  - `\label{thm2}` (`main.tex:122-124`): supplies the unconditional $p = 3$, $|G| = 36$ case of
-    Theorem 1.2 (not covered by `\label{thmii}`, which requires $p \ge 5$).
+  - Theorem 1.2 (`main.tex:122-124`): supplies the unconditional $p = 3$, $|G| = 36$ case of
+    Theorem 1.2 (not covered by Theorem 2.1, which requires $p \ge 5$).
 
 ## Formalization notes
 
@@ -527,7 +529,7 @@ private lemma not_isDrad_inv_ext_case {G : Type*} [Group G] [Fintype G] [Decidab
 
 end Helpers
 
-/-- No group `G` of order `36 = 4 * 3 ^ 2` admits a DRAD difference set (`\label{thm2}`,
+/-- No group `G` of order `36 = 4 * 3 ^ 2` admits a DRAD difference set (Theorem 1.2,
 `main.tex:122-124`, unconditional $p = 3$ case). -/
 theorem not_isDradDifferenceSet_order_36 {G : Type*} [Group G] [Fintype G] [DecidableEq G]
     {v k l : ℕ} {H : Subgroup G} {D : Finset G} (hcard : Fintype.card G = 4 * 3 ^ 2) :
@@ -684,7 +686,7 @@ theorem not_isDradDifferenceSet_order_36 {G : Type*} [Group G] [Fintype G] [Deci
     exact not_isDrad_inv_ext_case hcard hD hP_card hP_norm hP_comm hz_notP hz2_notP hz2_ne hz2_sq
       hπz2_ne hz2_comm_P hconj_P_right
 
-/-- No group `G` of order `36 = 4 * 3 ^ 2` is a DRAD difference set group (`\label{thm2}`,
+/-- No group `G` of order `36 = 4 * 3 ^ 2` is a DRAD difference set group (Theorem 1.2,
 `main.tex:122-124`, unconditional $p = 3$ case). -/
 theorem not_isDradGroup_order_36 {G : Type*} [Group G] [Fintype G] [DecidableEq G]
     (v k l : ℕ) (hcard : Fintype.card G = 4 * 3 ^ 2) :

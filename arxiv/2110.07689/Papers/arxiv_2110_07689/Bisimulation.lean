@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xinyu Wang, "First-Order Modal
-   $\xi$-Calculus: On the Aspects of Application and Bisimulation", arXiv:2110.07689 (v1),
+   $\xi$-Calculus: On the Aspects of Application and Bisimulation", arXiv:2110.07689 (v4),
    https://arxiv.org/abs/2110.07689. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2110_07689.Semantics
 
 This module formalizes pointed genealogical Kripke models, vertical-horizontal bisimulation,
 and the bisimulation invariance theorem from Section 4 of Xinyu Wang, *First-Order Modal
-$\xi$-Calculus: On the Aspects of Application and Bisimulation* (`arXiv:2110.07689v1`):
+$\xi$-Calculus: On the Aspects of Application and Bisimulation* (`arXiv:2110.07689v4`):
 
 - **Pointed genealogical Kripke models (`PointedKripkeModel`)**: pairs $(\mathcal{M}, s)$
   consisting of a genealogical Kripke model $\mathcal{M}$ and a designated world

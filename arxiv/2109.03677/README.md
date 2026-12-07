@@ -1,5 +1,7 @@
 # Self-Similar Solutions to the Curvature Flow and its Inverse on the 2-dimensional Light Cone
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Fábio Nunes da Silva and Keti Tenenblat, *"Self-Similar Solutions to
 the Curvature Flow and its Inverse on the 2-dimensional Light Cone"*, `arXiv:2109.03677v1`,
 *Annali di Matematica Pura ed Applicata* (2022), DOI `10.1007/s10231-022-01240-8`.

@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 This module formalizes the Euler-angle matrix parametrization `eulerMat` of `SU(2)`, the exact
 Euler-angle and axis-angle realizations of the loop evolution operator `evolOpMat`, and the
-trajectory average integral of Appendix C (`arXiv:2107.05560v1`) under standard Lean axioms.
+trajectory average integral of Appendix C (`arXiv:2107.05560v3`) under standard Lean axioms.
 
 ## Main declarations
 

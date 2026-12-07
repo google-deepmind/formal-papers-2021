@@ -1,14 +1,16 @@
 # Effective Rate of RIS-aided Networks with Location and Phase Estimation Uncertainty
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 * **Authors**: Long Kong, Steven Kisseleff, Symeon Chatzinotas, Björn Ottersten, and Melike Erol-Kantarci
-* **arXiv**: `arXiv:2112.08985v1` (https://arxiv.org/abs/2112.08985)
+* **arXiv**: `arXiv:2112.08985v2` (https://arxiv.org/abs/2112.08985)
 * **Namespace**: `Papers.arxiv_2112_08985`
 
 ## Source & Attribution
 
 Adapted (AI-generated Lean 4 formalization) from: Long Kong, Steven Kisseleff, Symeon Chatzinotas,
 Björn Ottersten, and Melike Erol-Kantarci, *"Effective Rate of RIS-aided Networks with Location and
-Phase Estimation Uncertainty"*, `arXiv:2112.08985v1` (https://arxiv.org/abs/2112.08985). Original
+Phase Estimation Uncertainty"*, `arXiv:2112.08985v2` (https://arxiv.org/abs/2112.08985). Original
 paper copyright (c) 2021 the authors, licensed under **CC BY 4.0**
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -17,7 +19,7 @@ proofs translated and formalized in Lean 4; no endorsement by the original autho
 ## Scope & Verification
 
 Every formalizable definition, signal and channel model, probability distribution, Meijer-$G$ /
-Fox-$H$ integral transform, proposition, and remark in `arXiv:2112.08985v1` is formalized inside
+Fox-$H$ integral transform, proposition, and remark in `arXiv:2112.08985v2` is formalized inside
 `namespace Papers.arxiv_2112_08985` and proved under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`) on canonical `Mathlib`, `TauCeti`
 (`TauCeti.Analysis.SpecialFunctions.Beta`), and `PaperLib`
@@ -32,7 +34,7 @@ carriers:
   (`Eq. (3)`, `Eq. (8)`), Proposition 2 (`Eq. (9)–(10)`, `Eq. (12)`), and Remark 1 (`Eq. (13)–(14)`).
 * **Remark 2 (`Eq. (15)`) clarification**: Remark 2's asymptotic convergence
   $\mathcal{R} - \mathcal{R}^\infty \to 0$ requires $1 < A$ and $1 < L$, omitted in
-  `arXiv:2112.08985v1`. We formalize the sharp repaired theorem under $1 < A$ and $1 < L$, together
+  `arXiv:2112.08985v2`. We formalize the sharp repaired theorem under $1 < A$ and $1 < L$, together
   with compiling counterexamples for $0 < A < 1$ (including Section IV Fig. 4 parameters), $A = 1$,
   and $L = 1$; see [Formalization Notes](#formalization-notes).
 * **Section IV (Numerical Analysis)**: the Monte-Carlo plots (`10^6` runs in Figs. 2–4, 6) are
@@ -67,7 +69,7 @@ carriers:
 
 ### 1. Remark 2 (Section III, Eq. (15)): Omitted Hypotheses $1 < A$ and $1 < L$
 
-* **Source location**: `ER_RIS_WCNC.tex` (`arXiv:2112.08985v1`), Section III, Remark 2, Eq. (lines 234–245), together with the parameter regime plotted in Section IV, Fig. 4 (lines 291–297).
+* **Source location**: `ER_RIS_WCNC.tex` (`arXiv:2112.08985v2`), Section III, Remark 2, Eq. (lines 234–245), together with the parameter regime plotted in Section IV, Fig. 4 (lines 291–297).
 * **Discrepancy**: Remark 2 states that as $\rho \to \infty$ (hence $\bar{\gamma} \to \infty$), the effective rate from Proposition 2 satisfies
   $$\mathcal{R}^\infty \approx -\frac{1}{A}\log_2\!\left(\frac{R_2^{2+\delta} - R_1^{2+\delta}}{\bar{\gamma}(2\delta + 4)(L - 1)(A - 1)(R_2^2 - R_1^2)}\right),$$
   without assuming $A > 1$ or $L > 1$. Mathematically, the Meijer $G$-function $G_{2,4}^{3,2}$ in Proposition 2 has small-argument Mellin–Barnes poles at $s = 0$, $s = 1 - A$, and $s = 1 - L$; Eq. (15) retains only the $s = 0$ pole contribution $\Gamma(L-1)\Gamma(A-1) = \frac{\Gamma(L)\Gamma(A)}{(L-1)(A-1)}$. Under the paper's standing assumptions ($A > 0$, $L \ge 1$, $\delta > 0$, $0 \le R_1 < R_2$):

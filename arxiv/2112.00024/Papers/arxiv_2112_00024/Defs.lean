@@ -258,7 +258,9 @@ noncomputable def outcomeProb {n : ℕ} (M : SubsetMeas n) (ρ : PureState n) (y
 
 theorem outcomeProb_nonneg {n : ℕ} (M : SubsetMeas n) (ρ : PureState n) (y : List Bool) :
     0 ≤ outcomeProb M ρ y :=
-  sum_nonneg fun _ _ => PureState.diagProb_nonneg ρ _
+  show 0 ≤ ∑ z ∈ Finset.univ.filter (fun z : Fin n → Bool => List.ofFn (z ∘ M.wires) = y),
+      PureState.diagProb ρ z from
+    sum_nonneg fun _ _ => PureState.diagProb_nonneg ρ _
 
 /-- Outcome probability of a unit state vector `ψ` under subset measurement `M`. -/
 theorem outcomeProb_ofUnit {n : ℕ} (M : SubsetMeas n) (ψ : Qubits n) (hψ : ‖ψ‖ = 1)
@@ -266,14 +268,16 @@ theorem outcomeProb_ofUnit {n : ℕ} (M : SubsetMeas n) (ψ : Qubits n) (hψ : �
     outcomeProb M (PureState.ofUnit ψ hψ) y =
       ∑ z ∈ Finset.univ.filter (fun z : Fin n → Bool => List.ofFn (z ∘ M.wires) = y),
         ‖ψ.ofLp z‖ ^ 2 := by
-  simp only [outcomeProb, PureState.diagProb_ofUnit]
+  change (∑ z ∈ Finset.univ.filter (fun z : Fin n → Bool => List.ofFn (z ∘ M.wires) = y),
+      PureState.diagProb (PureState.ofUnit ψ hψ) z) = _
+  simp only [PureState.diagProb_ofUnit]
 
 /-- Measuring a computational basis state `|x⟩` on wires `M` gives `List.ofFn (x ∘ M.wires)`
 with probability `1`. -/
 theorem outcomeProb_ofKet {n : ℕ} (M : SubsetMeas n) (x : Fin n → Bool) (y : List Bool) :
     outcomeProb M (PureState.ofKet x) y = if List.ofFn (x ∘ M.wires) = y then 1 else 0 := by
   classical
-  rw [PureState.ofKet, outcomeProb_ofUnit]
+  rw [PureState.ofKet, outcomeProb_ofUnit M]
   have hterm : ∀ z : Fin n → Bool, ‖(ket x).ofLp z‖ ^ 2 = if z = x then (1 : ℝ) else 0 :=
     fun z => by
       rw [ket_apply]
@@ -285,7 +289,9 @@ theorem outcomeProb_ofKet {n : ℕ} (M : SubsetMeas n) (x : Fin n → Bool) (y :
 theorem outcomePMF_apply {n : ℕ} (M : SubsetMeas n) (ρ : PureState n) (y : List Bool) :
     outcomePMF M ρ y = ENNReal.ofReal (outcomeProb M ρ y) := by
   classical
-  simp only [outcomePMF, PMF.map_apply, tsum_fintype, PureState.basisPMF_apply, outcomeProb]
+  change ((PureState.basisPMF ρ).map (fun z => List.ofFn (z ∘ M.wires))) y =
+    ENNReal.ofReal (outcomeProb M ρ y)
+  simp only [PMF.map_apply, tsum_fintype, PureState.basisPMF_apply, outcomeProb]
   rw [ENNReal.ofReal_sum_of_nonneg (fun z _ => PureState.diagProb_nonneg ρ z)]
   rw [← Finset.sum_filter]
   refine Finset.sum_congr ?_ fun _ _ => rfl
@@ -311,7 +317,9 @@ theorem outcomeProb_eq_trace {n : ℕ} (M : SubsetMeas n) (ρ : PureState n) (y 
 /-- Continuity of `ρ ↦ outcomeProb M ρ y` on `PureState n`. -/
 @[fun_prop] theorem continuous_outcomeProb {n : ℕ} (M : SubsetMeas n) (y : List Bool) :
     Continuous (fun ρ : PureState n => outcomeProb M ρ y) := by
-  unfold outcomeProb
+  change Continuous (fun ρ : PureState n =>
+    ∑ z ∈ Finset.univ.filter (fun z : Fin n → Bool => List.ofFn (z ∘ M.wires) = y),
+      PureState.diagProb ρ z)
   fun_prop
 
 /-- Eq. (1) (`main.tex:207-212`): probability of outcome `y` when running circuit `C` from
@@ -406,13 +414,13 @@ if there exists `tInv` whose concatenations with `t` are operationally indisting
     O.TransEquiv (O.compTrans t tInv) O.idTrans
 
 theorem prepEquiv_refl (O : OperationalCircuitTheory) (p : O.Prep) : O.PrepEquiv p p :=
-  fun _ _ _ => rfl
+  fun t m x => (rfl : O.prob p t m x = O.prob p t m x)
 
 theorem transEquiv_refl (O : OperationalCircuitTheory) (t : O.Trans) : O.TransEquiv t t :=
-  fun _ _ _ _ _ => rfl
+  fun p tPre tPost m x => (rfl : O.prob p (O.compTrans tPost (O.compTrans t tPre)) m x = _)
 
 theorem measEquiv_refl (O : OperationalCircuitTheory) (m : O.Meas) : O.MeasEquiv m m :=
-  fun _ _ _ => rfl
+  fun p t x => (rfl : O.prob p t m x = O.prob p t m x)
 
 end OperationalCircuitTheory
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jehanzeb Chaudhry, Don Estep, Trevor
    Giannini, Zachary Stevens, Simon Tavener, "Error estimation for the time to a threshold value
-   in evolutionary partial differential equations", arXiv:2111.09834,
+   in evolutionary partial differential equations", arXiv:2111.09834v3,
    https://arxiv.org/abs/2111.09834, DOI: https://doi.org/10.1007/s10543-023-00947-1. Original
    paper copyright (c) 2023 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -22,23 +22,23 @@ public import TauCeti.Analysis.Sobolev.W1p.Interval.Trace
 # Formalization Notes Counterexamples and Repairs
 
 Formal counterexamples on canonical `Lp` and `W1p` spaces documenting the mathematical discrepancies
-in `PDE_NSQOI_BIT.tex` (`arXiv:2111.09834`) and verifying the
+in `PDE_NSQOI_BIT.tex` (`arXiv:2111.09834v3`) and verifying the
 repaired statements formalized in `ErrorRepresentation.lean` and `AdjointErrorEstimate.lean`.
 
 ## Main declarations
 
 * `exists_missing_transversality_counterexample`: counterexample to the unguarded division in
-  `\eqref{eq:err_rep}` and `\eqref{eq:err_rep_lin}` (`\S 3.1`, lines 215–272) when the crossing
+  Eq. (15) and Eq. (21) (Section 3.1, lines 215–272) when the crossing
   transversality condition `(w, u_t(t_c)) ≠ 0` fails (`G(u; t) = (t - 1)^2`, `R = 1`, `t_t = 2`,
   `t_c = 1`, `e_Q = 1 ≠ 0`, while `(w, u_t(t_c)) = 0` and `D(U, t_c) = 0`).
 * `exists_missing_adjoint_time_deriv_counterexample`: counterexample showing that the literal weak
-  adjoint equation `\eqref{eq:adj_weak}` in Remark 1 (`\S 3.2`, line 372), which writes
+  adjoint equation Eq. (29) in Remark 1 (Section 3.2, line 372), which writes
   `-(φ, v)` instead of `-(φ_t, v)`, admits no continuous solution satisfying the terminal
   condition `φ(tHat) = ψ ≠ 0` even when `L₁ = L₂ = 0` and `f = 0`.
 * `exists_swe_error_outside_h01_witness`: witness showing that for the 1D linearized shallow water
-  equations (`\S 4.2`, line 537), the weak solution space `W = H¹(0, 1) × H₀¹(0, 1)` contains
+  equations (Section 4.2, line 537), the weak solution space `W = H¹(0, 1) × H₀¹(0, 1)` contains
   error trajectories `e = u - U` whose surface-elevation component lies outside `H₀¹(0, 1)`, so
-  testing `\eqref{eq:adj_weak}` only against `v ∈ H₀¹(Ω)` does not cover `v = e(·, t)`.
+  testing Eq. (29) only against `v ∈ H₀¹(Ω)` does not cover `v = e(·, t)`.
 
 ## Source correspondence
 
@@ -78,11 +78,11 @@ private theorem memLp_continuous_errata {H : Type*} [NormedAddCommGroup H]
       rw [← ofReal_norm]
       exact ENNReal.ofReal_le_ofReal (hC t (Ioo_subset_Icc_self ht)))
 
-/-- **Erratum 1 counterexample (`\S 3.1`, `thm:NS_error_rep` and `cor:lin_err`)**:
+/-- **Erratum 1 counterexample (Section 3.1, Theorem 3.1 and Corollary 1)**:
 For `G(u; t) = (t - 1)^2` and `G(U; t) = t` with threshold `R = 1` on `(0, 3]`, the exact and
 computed crossing times are `t_t = 2` and `t_c = 1`, so `e_Q = t_t - t_c = 1 ≠ 0`. Yet
-`(w, u_t(t_c)) = 0` and `D(U, t_c) = 0`, so the unguarded division in `\eqref{eq:err_rep}` and
-`\eqref{eq:err_rep_lin}` divides by zero (evaluating to `0 ≠ e_Q` in Lean). -/
+`(w, u_t(t_c)) = 0` and `D(U, t_c) = 0`, so the unguarded division in Eq. (15) and
+Eq. (21) divides by zero (evaluating to `0 ≠ e_Q` in Lean). -/
 theorem exists_missing_transversality_counterexample :
     let Ω : Opens ℝ := ⟨Set.Ioo (0 : ℝ) 1, isOpen_Ioo⟩
     let W := Lp ℝ 2 (volume.restrict (Ω : Set ℝ))
@@ -151,8 +151,8 @@ theorem exists_missing_transversality_counterexample :
   rw [hdenom_zero, div_zero, qoiError_def, htt, htc]
   norm_num
 
-/-- **Erratum 2a counterexample (`\S 3.2` Remark 1, `eq:adj_weak`)**:
-The literal weak adjoint equation in `\eqref{eq:adj_weak}` writes `-(φ(·, t), v(·)) +
+/-- **Erratum 2a counterexample (Section 3.2, Remark 1, Eq. (29))**:
+The literal weak adjoint equation in Eq. (29) writes `-(φ(·, t), v(·)) +
 (L₂ φ(·, t), L₁ v(·)) = (φ(·, t), A_{u,U} v(·))` without the time derivative `φ_t`. For
 `L₁ = L₂ = 0` and `f = 0`, any continuous `φ : ℝ → L²(0, 1)` satisfying this literal equation
 for all `t ∈ (0, 1)` vanishes identically on `[0, 1]`, contradicting the terminal condition
@@ -206,12 +206,12 @@ theorem exists_missing_adjoint_time_deriv_counterexample :
   apply hψ_ne
   rw [← heq1, hφ1, map_zero]
 
-/-- **Erratum 2b witness (`\S 3.2` Remark 1, `eq:adj_weak` vs `\S 4.2`, `eq:SWE_weak`)**:
+/-- **Erratum 2b witness (Section 3.2, Remark 1, Eq. (29) vs. Section 4.2 weak form display)**:
 For the 1D linearized shallow water equations on `(0, 1)`, the weak solution and error space is
 `W = H¹(0, 1) × H₀¹(0, 1)` (reflective/free boundary condition on surface elevation `η`, Dirichlet
 condition on momentum `μ`). The affine elevation error `e = (x, 0) ∈ H¹(0, 1) × H₀¹(0, 1)`
 satisfies `e₁ ∉ H₀¹(0, 1)` (its boundary trace is `(0, 1) ≠ (0, 0)`), so testing
-`\eqref{eq:adj_weak}` only against `v ∈ H₀¹(Ω)` fails to cover `v = e(·, t)`. -/
+Eq. (29) only against `v ∈ H₀¹(Ω)` fails to cover `v = e(·, t)`. -/
 theorem exists_swe_error_outside_h01_witness :
     let e₁ : TauCeti.W1p volume ⟨Set.Ioo (0 : ℝ) 1, isOpen_Ioo⟩ 2 := TauCeti.W1p.intervalCoord
     let e₂ : TauCeti.W1p0 volume ⟨Set.Ioo (0 : ℝ) 1, isOpen_Ioo⟩ 2 := 0

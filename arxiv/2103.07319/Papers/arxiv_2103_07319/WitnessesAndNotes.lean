@@ -22,8 +22,8 @@ import Mathlib.LinearAlgebra.Dimension.Finrank
 
 Provides unconditional non-degenerate joint-hypothesis witness theorems for every major theorem
 family in `arXiv:2103.07319v1` (using a `Fin 3` hypergraph with a size-3 hyperedge and the
-saturating concave infection function `f(x) = x / (1 + x)`), together with formal standard-axiom
-counterexamples documenting each source repair recorded in `README.md` (`## Formalization Notes`).
+saturating concave infection function `f(x) = x / (1 + x)`), together with formal counterexamples
+under standard Lean axioms documenting each source repair in `README.md` (`## Formalization Notes`).
 -/
 
 public section
@@ -85,8 +85,15 @@ def triHypergraph : Hypergraph (Fin 3) where
   edgeSet := {univ}
   subset_vertexSet_of_mem_edgeSet' _ _ := subset_univ _
 
+theorem triHypergraph_def : triHypergraph =
+    { vertexSet := univ
+      edgeSet := {univ}
+      subset_vertexSet_of_mem_edgeSet' := fun _ _ ↦ subset_univ _ } := by rfl
+
 /-- Saturating concave infection rate `f(x) = x / (1 + x)`. -/
 noncomputable def satInfection (x : ℝ) : ℝ := x / (1 + x)
+
+theorem satInfection_def (x : ℝ) : satInfection x = x / (1 + x) := by rfl
 
 private lemma satInfection_zero : satInfection 0 = 0 := by simp [satInfection]
 
@@ -173,23 +180,26 @@ private lemma triHypergraph_largestEigenvalue :
       dotProduct_mulVec_le_largestEigenvalue (cooccurrenceMatrix_isHermitian triHypergraph) u
     simpa [hueig, dotProduct_smul, hu1] using hle
 
-private lemma triHypergraph_algebraicConnectivity_ge :
-    3 ≤ algebraicConnectivity (cooccurrenceMatrix_isHermitian triHypergraph) (by decide) := by
-  let L := laplacianMatrix (cooccurrenceMatrix triHypergraph)
-  have hL : L.IsHermitian :=
-    laplacianMatrix_isHermitian (cooccurrenceMatrix_isHermitian triHypergraph)
-  rw [algebraicConnectivity_def, hL.eigenvaluesInc_eq_minMaxFunctional ⟨1, by simp⟩,
+private lemma algebraicConnectivity_ge_of_sum_zero {n : ℕ} (hn : 2 ≤ n)
+    {W : Matrix (Fin n) (Fin n) ℝ} (hW : W.IsHermitian) {c : ℝ}
+    (hc : ∀ u : Fin n → ℝ, ∑ i : Fin n, u i = 0 → laplacianMatrix W *ᵥ u = c • u) :
+    c ≤ algebraicConnectivity hW (by simpa using hn) := by
+  let L := laplacianMatrix W
+  have hL : L.IsHermitian := laplacianMatrix_isHermitian hW
+  rw [algebraicConnectivity_def, hL.eigenvaluesInc_eq_minMaxFunctional ⟨1, by simp; omega⟩,
     Matrix.minMaxFunctional_def]
-  have hne : {r : ℝ | ∃ F : Submodule ℝ (Fin 3 → ℝ),
-      Module.finrank ℝ F = (⟨1, by simp⟩ : Fin (Fintype.card (Fin 3))).1 + 1 ∧
+  have hne : {r : ℝ | ∃ F : Submodule ℝ (Fin n → ℝ),
+      Module.finrank ℝ F = (⟨1, by simp; omega⟩ : Fin (Fintype.card (Fin n))).1 + 1 ∧
       Matrix.subspaceSupNonZero (Matrix.rayleighQuotient L) F = r}.Nonempty := by
-    let v₁ : Fin 3 → ℝ := fun _ ↦ 1
-    let v₂ : Fin 3 → ℝ := ![1, -1, 0]
+    let v₁ : Fin n → ℝ := fun _ ↦ 1
+    let v₂ : Fin n → ℝ := fun i ↦ if i.1 = 0 then 1 else if i.1 = 1 then -1 else 0
     have hlin : LinearIndependent ℝ ![v₁, v₂] := by
       rw [Fintype.linearIndependent_iff]
       intro g hg
-      have h0 : g 0 * 1 + g 1 * 1 = 0 := by simpa [v₁, v₂] using congrFun hg 0
-      have h1 : g 0 * 1 + g 1 * (-1) = 0 := by simpa [v₁, v₂] using congrFun hg 1
+      have h0 : g 0 * 1 + g 1 * 1 = 0 := by
+        simpa [v₁, v₂] using congrFun hg ⟨0, by omega⟩
+      have h1 : g 0 * 1 + g 1 * (-1) = 0 := by
+        simpa [v₁, v₂] using congrFun hg ⟨1, by omega⟩
       have hg0 : g 0 = 0 := by linarith
       have hg1 : g 1 = 0 := by linarith
       intro i; fin_cases i <;> assumption
@@ -198,10 +208,10 @@ private lemma triHypergraph_algebraicConnectivity_ge :
     rw [finrank_span_eq_card hlin]; simp
   refine le_csInf hne ?_
   rintro r ⟨F, hF_dim, rfl⟩
-  let φ : (Fin 3 → ℝ) →ₗ[ℝ] ℝ :=
-    { toFun := fun v ↦ ∑ i : Fin 3, v i
+  let φ : (Fin n → ℝ) →ₗ[ℝ] ℝ :=
+    { toFun := fun v ↦ ∑ i : Fin n, v i
       map_add' := fun u v ↦ Finset.sum_add_distrib
-      map_smul' := fun c u ↦ by simp [Finset.mul_sum] }
+      map_smul' := fun a u ↦ by simp [Finset.mul_sum] }
   let ψ : F →ₗ[ℝ] ℝ := φ.domRestrict F
   have hker_pos : 0 < Module.finrank ℝ (LinearMap.ker ψ) := by
     have hrk := LinearMap.finrank_range_add_finrank_ker ψ
@@ -214,22 +224,27 @@ private lemma triHypergraph_algebraicConnectivity_ge :
     exact lt_irrefl 0 hker_pos
   obtain ⟨⟨u, huF⟩, huker, hu0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hker_ne
   have hu_ne : u ≠ 0 := fun h ↦ hu0 (Subtype.ext h)
-  have husum : ∑ i : Fin 3, u i = 0 := by simpa [ψ, φ] using huker
-  have hLu : L *ᵥ u = (3 : ℝ) • u := by
-    ext i
-    simp only [L, laplacianMatrix_def, degreeMatrix_def, triHypergraph_cooccurrence_one,
-      sum_const, card_fin, nsmul_eq_mul, mul_one, Matrix.sub_apply, Matrix.diagonal_apply,
-      Matrix.mulVec, dotProduct, Pi.smul_apply, smul_eq_mul]
-    have h1 : ∑ x : Fin 3, ((if i = x then ((3 : ℕ) : ℝ) else 0) - 1) * u x =
-        3 * u i - ∑ x : Fin 3, u x := by
-      simp [sub_mul, sum_sub_distrib, ite_mul, Finset.sum_ite_eq, Finset.mem_univ]
-    rw [h1, husum, sub_zero, mul_comm]
-  have hray : Matrix.rayleighQuotient L u = 3 := by
+  have husum : ∑ i : Fin n, u i = 0 := by simpa [ψ, φ] using huker
+  have hLu : L *ᵥ u = c • u := hc u husum
+  have hray : Matrix.rayleighQuotient L u = c := by
     have huu : u ⬝ᵥ u ≠ 0 := fun h ↦ hu_ne (funext fun i ↦ mul_self_eq_zero.mp
       ((sum_eq_zero_iff_of_nonneg fun j _ ↦ mul_self_nonneg (u j)).mp h i (Finset.mem_univ i)))
     rw [Matrix.rayleighQuotient_def, hLu, dotProduct_smul, smul_eq_mul, mul_div_cancel_right₀ _ huu]
   rw [Matrix.subspaceSupNonZero_def, ← hray]
   exact le_csSup (hL.bddAbove_rayleighQuotient F) ⟨u, huF, hu_ne, rfl⟩
+
+private lemma triHypergraph_algebraicConnectivity_ge :
+    3 ≤ algebraicConnectivity (cooccurrenceMatrix_isHermitian triHypergraph) (by decide) := by
+  refine algebraicConnectivity_ge_of_sum_zero (by decide)
+    (cooccurrenceMatrix_isHermitian triHypergraph) fun u husum ↦ ?_
+  ext i
+  simp only [laplacianMatrix_def, degreeMatrix_def, triHypergraph_cooccurrence_one,
+    sum_const, card_fin, nsmul_eq_mul, mul_one, Matrix.sub_apply, Matrix.diagonal_apply,
+    Matrix.mulVec, dotProduct, Pi.smul_apply, smul_eq_mul]
+  have h1 : ∑ x : Fin 3, ((if i = x then ((3 : ℕ) : ℝ) else 0) - 1) * u x =
+      3 * u i - ∑ x : Fin 3, u x := by
+    simp [sub_mul, sum_sub_distrib, ite_mul, Finset.sum_ite_eq, Finset.mem_univ]
+  rw [h1, husum, sub_zero, mul_comm]
 
 /-- Non-degenerate joint witness for `local_asymptotic_stability`, `global_asymptotic_stability`,
 `existsUnique_meanFieldSolution_hypercube`, `exists_local_meanFieldSolution`,
@@ -359,12 +374,17 @@ theorem counterexample_lemma_6_3_nonsymmetric :
     ∃ (A B : Matrix (Fin 2) (Fin 2) ℝ) (Λ : Fin 2 → ℝ),
       (∀ i, 0 ≤ Λ i) ∧
       A = B - Matrix.diagonal Λ ∧
+      Module.End.HasEigenvalue (Matrix.toLin' B) 4 ∧
       (∀ μ : ℝ, Module.End.HasEigenvalue (Matrix.toLin' B) μ → μ ≤ 4) ∧
       Module.End.HasEigenvalue (Matrix.toLin' A) 5 := by
   let B : Matrix (Fin 2) (Fin 2) ℝ := !![0, 2; -4, 6]
   let Λ : Fin 2 → ℝ := ![3, 0]
   let A : Matrix (Fin 2) (Fin 2) ℝ := B - Matrix.diagonal Λ
-  refine ⟨A, B, Λ, fun i ↦ by fin_cases i <;> norm_num [Λ], rfl, fun μ hμ ↦ ?_, ?_⟩
+  refine ⟨A, B, Λ, fun i ↦ by fin_cases i <;> norm_num [Λ], rfl, ?_, fun μ hμ ↦ ?_, ?_⟩
+  · refine Module.End.hasEigenvalue_of_hasEigenvector
+      (x := (![1, 2] : Fin 2 → ℝ)) ⟨?_, fun h ↦ by simpa using congrFun h 0⟩
+    simp only [Module.End.mem_eigenspace_iff, Matrix.toLin'_apply]
+    ext i; fin_cases i <;> simp [B, Matrix.mulVec, dotProduct] <;> norm_num
   · obtain ⟨v, hv_eig, hv_ne⟩ := hμ.exists_hasEigenvector
     have hv : B *ᵥ v = μ • v := by simpa [Module.End.mem_eigenspace_iff] using hv_eig
     have h0 : 2 * v 1 = μ * v 0 := by simpa [B, Matrix.mulVec, dotProduct] using congrFun hv 0
@@ -384,38 +404,140 @@ theorem counterexample_lemma_6_3_nonsymmetric :
     simp only [Module.End.mem_eigenspace_iff, Matrix.toLin'_apply]
     ext i; fin_cases i <;> simp [A, B, Λ, Matrix.mulVec, dotProduct] <;> norm_num
 
-/-- **Counterexample 2 (Theorems 8.3, 9.1, and 9.2, `main.tex:1278,1435,1453`)**: omitting the time
-factor `t` inside `exp(...)` makes the literal displayed bound false at `t = 0`
-(`ℙ(∑ X_i(0) > 0) = 1` exceeds `1 * 1 * exp(-1) < 1`). -/
+private def pairHypergraph : Hypergraph (Fin 2) where
+  vertexSet := univ
+  edgeSet := {univ}
+  subset_vertexSet_of_mem_edgeSet' _ _ := subset_univ _
+
+private lemma pairHypergraph_incidence_one (i : Fin 2) (h : pairHypergraph.edgeSet) :
+    incidenceMatrix pairHypergraph i h = 1 := by
+  have hh : (h : Set (Fin 2)) = univ := Set.mem_singleton_iff.mp h.2
+  classical simp [incidenceMatrix_apply, hh]
+
+private lemma pairHypergraph_cooccurrence_one (i j : Fin 2) :
+    cooccurrenceMatrix pairHypergraph i j = 1 := by
+  rw [cooccurrenceMatrix_apply, sum_edgeSet_singleton pairHypergraph Set.univ
+    (fun h ↦ Set.mem_singleton_iff.mp h.2) rfl,
+    pairHypergraph_incidence_one, pairHypergraph_incidence_one, mul_one]
+
+private lemma pairHypergraph_maxEdgeSize : maxEdgeSize pairHypergraph = 2 := by
+  rw [maxEdgeSize_singleton pairHypergraph Set.univ (fun h ↦ Set.mem_singleton_iff.mp h.2) rfl]
+  simp
+
+private lemma pairHypergraph_largestEigenvalue :
+    largestEigenvalue (cooccurrenceMatrix_isHermitian pairHypergraph) = 2 := by
+  apply le_antisymm
+  · obtain ⟨x, hx1, heig⟩ :=
+      exists_unit_eigenvector_largestEigenvalue (cooccurrenceMatrix_isHermitian pairHypergraph)
+    have hquad : x ⬝ᵥ (cooccurrenceMatrix pairHypergraph *ᵥ x) = (∑ i : Fin 2, x i) ^ 2 := by
+      simp only [dotProduct, Matrix.mulVec, pairHypergraph_cooccurrence_one, one_mul, ← sum_mul, sq]
+    have hcs : (∑ i : Fin 2, x i) ^ 2 ≤ 2 * (x ⬝ᵥ x) := by
+      simpa [dotProduct, sq] using sum_mul_sq_le_sq_mul_sq univ (fun _ : Fin 2 ↦ (1 : ℝ)) x
+    have h1 : largestEigenvalue (cooccurrenceMatrix_isHermitian pairHypergraph) =
+        x ⬝ᵥ (cooccurrenceMatrix pairHypergraph *ᵥ x) := by
+      rw [heig, dotProduct_smul, hx1, smul_eq_mul, mul_one]
+    rw [hx1, mul_one] at hcs; linarith
+  · let u : Fin 2 → ℝ := fun _ ↦ 1 / Real.sqrt 2
+    have hu1 : u ⬝ᵥ u = 1 := by
+      simp only [u, dotProduct, Fin.sum_univ_two]
+      rw [show (1 / Real.sqrt 2 * (1 / Real.sqrt 2) + 1 / Real.sqrt 2 * (1 / Real.sqrt 2)) =
+        2 / (Real.sqrt 2) ^ 2 by ring, Real.sq_sqrt (by norm_num)]
+      norm_num
+    have hueig : cooccurrenceMatrix pairHypergraph *ᵥ u = (2 : ℝ) • u := by
+      ext i; simp [Matrix.mulVec, dotProduct, pairHypergraph_cooccurrence_one, u]
+    have hle := dotProduct_mulVec_le_largestEigenvalue
+      (cooccurrenceMatrix_isHermitian pairHypergraph) u
+    simpa [hueig, dotProduct_smul, hu1] using hle
+
+/-- **Counterexample 2 (Theorems 8.3, 9.1, and 9.2, `main.tex:1278,1435,1453`)**: on the
+non-degenerate 2-vertex hypergraph with edge `{0, 1}` (`e_max = 2`, `λ(W) = 2`) and subcritical
+rates `β = 1/2`, `δ = 2` (`i₀ = 1`), omitting the time factor `t` inside `exp(...)` makes the
+literal displayed bounds of Theorems 8.3 (partitioned `f = id`), 9.1 (`stepContagion 1 1`), and
+9.2 (`hingeContagion (1/2)`) false at `t = 0` (`ℙ(∑ X_i(0) > 0) = 1` exceeds `2 * exp(-1)` and
+`2 * exp(-3/2)`). -/
 theorem counterexample_omitted_time_factor :
-    let H : Hypergraph (Fin 1) := ⊥
-    let Q := sisGenerator H 1 1 id
-    ∃ Λ : ℝ, 0 < Λ ∧
-      (∀ x, Matrix.departureRate Q x ≤ Λ) ∧
-      (Fintype.card (Fin 1) : ℝ) * 1 *
-        Real.exp (1 * largestEigenvalue (cooccurrenceMatrix_isHermitian H) - 1) <
+    ∃ (H : Hypergraph (Fin 2)) (Λ₁ Λ₂ Λ₃ : ℝ),
+      2 ≤ maxEdgeSize H ∧
+      0 < Λ₁ ∧ (∀ x, Matrix.departureRate
+        (partitionedSisGenerator H (fun _ : H.edgeSet ↦ ()) (1 / 2) 2 (fun _ : Unit ↦ id)) x ≤
+        Λ₁) ∧
+      0 < Λ₂ ∧ (∀ x, Matrix.departureRate (sisGenerator H (1 / 2) 2 (stepContagion 1 1)) x ≤
+        Λ₂) ∧
+      0 < Λ₃ ∧ (∀ x, Matrix.departureRate
+        (sisGenerator H (1 / 2) 2 (hingeContagion (1 / 2))) x ≤ Λ₃) ∧
+      (let hWk := weightedCooccurrenceMatrix_isHermitian H (fun _ : H.edgeSet ↦ ())
+         (fun _ : Unit ↦ id)
+       let hW := cooccurrenceMatrix_isHermitian H
+       largestEigenvalue hWk * (1 / 2 : ℝ) / 2 < 1 ∧
+       (Fintype.card (Fin 2) : ℝ) * 1 * Real.exp ((1 / 2 : ℝ) * largestEigenvalue hWk - 2) <
+         (sisMeasure (bernoulliProductDist 1) Λ₁).real
+           {p | 0 < infectedCount (sisProcess
+             (partitionedSisGenerator H (fun _ : H.edgeSet ↦ ()) (1 / 2) 2 (fun _ : Unit ↦ id))
+             Λ₁ 0 p)} ∧
+       largestEigenvalue hW < (1 / 1 : ℝ) * (2 / (1 / 2 : ℝ)) ∧
+       (Fintype.card (Fin 2) : ℝ) * 1 *
+         Real.exp ((1 / 2 : ℝ) * (1 / 1) * largestEigenvalue hW - 2) <
+         (sisMeasure (bernoulliProductDist 1) Λ₂).real
+           {p | 0 < infectedCount (sisProcess (sisGenerator H (1 / 2) 2 (stepContagion 1 1))
+             Λ₂ 0 p)} ∧
+       (1 / 2 : ℝ) < (maxEdgeSize H : ℝ) - 1 ∧
+       largestEigenvalue hW <
+         (((maxEdgeSize H : ℝ) - 1) / ((maxEdgeSize H : ℝ) - 1 - (1 / 2 : ℝ))) *
+           (2 / (1 / 2 : ℝ)) ∧
+       (Fintype.card (Fin 2) : ℝ) * 1 *
+         Real.exp ((1 / 2 : ℝ) * (((maxEdgeSize H : ℝ) - 1 - (1 / 2 : ℝ)) /
+           ((maxEdgeSize H : ℝ) - 1)) * largestEigenvalue hW - 2) <
+         (sisMeasure (bernoulliProductDist 1) Λ₃).real
+           {p | 0 < infectedCount (sisProcess (sisGenerator H (1 / 2) 2 (hingeContagion (1 / 2)))
+             Λ₃ 0 p)}) := by
+  let H := pairHypergraph
+  have hemax : maxEdgeSize H = 2 := pairHypergraph_maxEdgeSize
+  have heig : largestEigenvalue (cooccurrenceMatrix_isHermitian H) = 2 :=
+    pairHypergraph_largestEigenvalue
+  have hWk_eq : weightedCooccurrenceMatrix H (fun _ : H.edgeSet ↦ ()) (fun _ : Unit ↦ id) =
+      cooccurrenceMatrix H := by
+    ext i j
+    simp only [weightedCooccurrenceMatrix_def, Fintype.sum_unique, Matrix.smul_apply,
+      smul_eq_mul, categoryCooccurrenceMatrix_apply, cooccurrenceMatrix_apply]
+    rw [show deriv (id : ℝ → ℝ) 0 = 1 from by simp, one_mul]
+    refine sum_congr rfl fun h _ ↦ ?_
+    classical simp [categoryIncidenceMatrix_apply, incidenceMatrix_apply]
+  have heigWk : largestEigenvalue (weightedCooccurrenceMatrix_isHermitian H
+      (fun _ : H.edgeSet ↦ ()) (fun _ : Unit ↦ id)) = 2 := by
+    rw [largestEigenvalue_congr hWk_eq _ (cooccurrenceMatrix_isHermitian H), heig]
+  let Q₁ := partitionedSisGenerator H (fun _ : H.edgeSet ↦ ()) (1 / 2) 2 (fun _ : Unit ↦ id)
+  let Q₂ := sisGenerator H (1 / 2) 2 (stepContagion 1 1)
+  let Q₃ := sisGenerator H (1 / 2) 2 (hingeContagion (1 / 2))
+  obtain ⟨Λ₁, hΛ₁, hbdd₁⟩ := exists_uniformizationRate Q₁
+  obtain ⟨Λ₂, hΛ₂, hbdd₂⟩ := exists_uniformizationRate Q₂
+  obtain ⟨Λ₃, hΛ₃, hbdd₃⟩ := exists_uniformizationRate Q₃
+  have hQ₁ : Q₁.IsMarkovGenerator :=
+    isMarkovGenerator_partitionedSisGenerator H _ (by norm_num) (by norm_num) fun _ _ h ↦ h
+  have hQ₂ : Q₂.IsMarkovGenerator :=
+    isMarkovGenerator_sisGenerator H (by norm_num) (by norm_num) fun _ _ ↦
+      stepContagion_nonneg zero_le_one _
+  have hQ₃ : Q₃.IsMarkovGenerator :=
+    isMarkovGenerator_sisGenerator H (by norm_num) (by norm_num) fun _ _ ↦ by
+      simp [hingeContagion_apply]
+  let x₁ : Fin 2 → Bool := fun _ ↦ true
+  have hx₁_ne : x₁ ≠ zeroState := fun h ↦ by
+    simpa [x₁, zeroState_apply] using congrFun h 0
+  have hbern : ∀ x₀ : Fin 2 → Bool, bernoulliProductDist 1 x₀ = if x₀ = x₁ then 1 else 0 := by
+    intro x₀; split_ifs with h
+    · subst h; simp [bernoulliProductDist_apply, x₁]
+    · simp only [bernoulliProductDist_apply]
+      have hex : ∃ i : Fin 2, x₀ i = false := by
+        by_contra hall; push Not at hall
+        exact h (funext fun i ↦ Bool.eq_true_of_not_eq_false (hall i))
+      obtain ⟨i, hi⟩ := hex
+      exact prod_eq_zero (Finset.mem_univ i) (by simp [hi])
+  have hprob_one : ∀ {Q : Matrix (Fin 2 → Bool) (Fin 2 → Bool) ℝ} {Λ : ℝ},
+      Q.IsMarkovGenerator → 0 < Λ → (∀ x, Matrix.departureRate Q x ≤ Λ) →
       (sisMeasure (bernoulliProductDist 1) Λ).real
-        {p | 0 < infectedCount (sisProcess Q Λ 0 p)} := by
-  intro H Q
-  obtain ⟨Λ, hΛ, hbdd⟩ := exists_uniformizationRate Q
-  have hQ : Q.IsMarkovGenerator :=
-    isMarkovGenerator_sisGenerator H zero_le_one zero_le_one fun _ h ↦ h
-  have hprob : (sisMeasure (bernoulliProductDist (V := Fin 1) 1) Λ).real
-      {p | 0 < infectedCount (sisProcess Q Λ 0 p)} = 1 := by
+        {p | 0 < infectedCount (sisProcess Q Λ 0 p)} = 1 := by
+    intro Q Λ hQ hΛ hbdd
     rw [sisMeasure_real_infectedCount_pos_eq hQ hΛ hbdd
       (isInitialDist_bernoulliProductDist (by norm_num : (1 : ℝ) ∈ Set.Icc 0 1)) le_rfl]
-    let x₁ : Fin 1 → Bool := fun _ ↦ true
-    have hx₁_ne : x₁ ≠ zeroState := fun h ↦ by
-      simpa [x₁, zeroState_apply] using congrFun h 0
-    have hbern : ∀ x₀ : Fin 1 → Bool,
-        bernoulliProductDist (V := Fin 1) 1 x₀ = if x₀ = x₁ then 1 else 0 := by
-      intro x₀; split_ifs with h
-      · subst h; simp [bernoulliProductDist_apply, x₁]
-      · simp only [bernoulliProductDist_apply]
-        have hfalse : x₀ 0 = false := by
-          by_contra htrue
-          exact h (funext fun i ↦ by fin_cases i; exact Bool.eq_true_of_not_eq_false htrue)
-        exact prod_eq_zero (Finset.mem_univ (0 : Fin 1)) (by simp [hfalse])
     simp only [hbern, ite_mul, one_mul, zero_mul, sum_ite_eq', Finset.mem_univ, ↓reduceIte,
       zero_smul, NormedSpace.exp_zero, Matrix.one_apply]
     rw [Fintype.sum_eq_single x₁ (fun x hx ↦ by
@@ -423,20 +545,34 @@ theorem counterexample_omitted_time_factor :
       · simp [h1]
       · simp [h1, hx.symm])]
     simp [hx₁_ne]
-  have heig0 : largestEigenvalue (cooccurrenceMatrix_isHermitian H) = 0 := by
-    obtain ⟨x, hx1, heig⟩ :=
-      exists_unit_eigenvector_largestEigenvalue (cooccurrenceMatrix_isHermitian H)
-    have hW0 : cooccurrenceMatrix H = 0 := by
-      ext i j; rw [cooccurrenceMatrix_apply]
-      exact Finset.sum_eq_zero fun h _ ↦ absurd h.2 (Set.notMem_empty _)
-    have h1 : largestEigenvalue (cooccurrenceMatrix_isHermitian H) =
-        x ⬝ᵥ (cooccurrenceMatrix H *ᵥ x) := by
-      rw [heig, dotProduct_smul, hx1, smul_eq_mul, mul_one]
-    rw [h1, hW0, Matrix.zero_mulVec, dotProduct_zero]
-  refine ⟨Λ, hΛ, hbdd, ?_⟩
-  rw [hprob, heig0]
-  simp only [Fintype.card_fin, Nat.cast_one, mul_one, one_mul, mul_zero, zero_sub]
-  exact Real.exp_lt_one_iff.mpr (by norm_num : (-1 : ℝ) < 0)
+  have hp₁ := hprob_one hQ₁ hΛ₁ hbdd₁
+  have hp₂ := hprob_one hQ₂ hΛ₂ hbdd₂
+  have hp₃ := hprob_one hQ₃ hΛ₃ hbdd₃
+  have h2e1 : (2 : ℝ) * Real.exp (-1 : ℝ) < 1 := by
+    have h1 : (2 : ℝ) < Real.exp 1 := by linarith [Real.exp_one_gt_d9]
+    rw [Real.exp_neg]
+    have := mul_lt_mul_of_pos_right h1 (inv_pos.mpr (Real.exp_pos 1))
+    rwa [mul_inv_cancel₀ (Real.exp_pos 1).ne'] at this
+  have h2e32 : (2 : ℝ) * Real.exp (-(3 / 2 : ℝ)) < 1 := by
+    have hlt : Real.exp (-(3 / 2 : ℝ)) < Real.exp (-1 : ℝ) :=
+      Real.exp_lt_exp.mpr (by norm_num)
+    linarith
+  refine ⟨H, Λ₁, Λ₂, Λ₃, by rw [hemax], hΛ₁, hbdd₁, hΛ₂, hbdd₂, hΛ₃, hbdd₃, ?_⟩
+  dsimp only
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [heigWk]; norm_num
+  · rw [hp₁, heigWk]
+    simp only [Fintype.card_fin, Nat.cast_ofNat, mul_one]
+    convert h2e1 using 2; norm_num
+  · rw [heig]; norm_num
+  · rw [hp₂, heig]
+    simp only [Fintype.card_fin, Nat.cast_ofNat, mul_one]
+    convert h2e1 using 2; norm_num
+  · rw [hemax]; norm_num
+  · rw [hemax, heig]; norm_num
+  · rw [hp₃, hemax, heig]
+    simp only [Fintype.card_fin, Nat.cast_ofNat, mul_one]
+    convert h2e32 using 2; norm_num
 
 /-- **Counterexample 3 (Section 8.2, `main.tex:1309-1317,1356`)**: on a disconnected hypergraph on
 `Fin 4` with disjoint edges `{0, 1}` and `{2, 3}`, `cheegerConstant H 2 = 0` and
@@ -446,6 +582,9 @@ theorem counterexample_disconnected_smallest_nonzero_laplacian :
     ∃ H : Hypergraph (Fin 4),
       cheegerConstant H (Fintype.card (Fin 4) / 2) = 0 ∧
       algebraicConnectivity (cooccurrenceMatrix_isHermitian H) (by decide) = 0 ∧
+      (∀ μ : ℝ, μ ≠ 0 →
+        Module.End.HasEigenvalue (Matrix.toLin' (laplacianMatrix (cooccurrenceMatrix H))) μ →
+        μ = 2) ∧
       ∃ v : Fin 4 → ℝ, v ≠ 0 ∧
         laplacianMatrix (cooccurrenceMatrix H) *ᵥ v = (2 : ℝ) • v := by
   let e₁ : Set (Fin 4) := {0, 1}
@@ -525,11 +664,46 @@ theorem counterexample_disconnected_smallest_nonzero_laplacian :
         (cooccurrenceMatrix_nonneg H) u) (sum_nonneg fun i _ ↦ mul_self_nonneg (u i))
     rw [Matrix.subspaceSupNonZero_def]
     exact hq.trans (le_csSup (hL.bddAbove_rayleighQuotient F) ⟨u, huF, hu0, rfl⟩)
-  refine ⟨H, hcheeger0, le_antisymm halg_le halg_ge, ![1, -1, 0, 0], ?_, ?_⟩
+  have h01 : #{x : Fin 4 | x = 0 ∨ x = 1} = 2 := by decide
+  have h23 : #{x : Fin 4 | x = 2 ∨ x = 3} = 2 := by decide
+  refine ⟨H, hcheeger0, le_antisymm halg_le halg_ge, fun μ hμ0 hμ ↦ ?_, ![1, -1, 0, 0], ?_, ?_⟩
+  · obtain ⟨w, hw_eig, hw_ne⟩ := hμ.exists_hasEigenvector
+    have hw : laplacianMatrix (cooccurrenceMatrix H) *ᵥ w = μ • w := by
+      simpa [Module.End.mem_eigenspace_iff] using hw_eig
+    have h0 := congrFun hw 0
+    simp only [laplacianMatrix_def, degreeMatrix_def, Matrix.mulVec, dotProduct, hW, e₁, e₂,
+      Fin.sum_univ_four, Matrix.sub_apply, Matrix.diagonal_apply, Pi.smul_apply,
+      smul_eq_mul] at h0
+    have h1 := congrFun hw 1
+    simp only [laplacianMatrix_def, degreeMatrix_def, Matrix.mulVec, dotProduct, hW, e₁, e₂,
+      Fin.sum_univ_four, Matrix.sub_apply, Matrix.diagonal_apply, Pi.smul_apply,
+      smul_eq_mul] at h1
+    have h2 := congrFun hw 2
+    simp only [laplacianMatrix_def, degreeMatrix_def, Matrix.mulVec, dotProduct, hW, e₁, e₂,
+      Fin.sum_univ_four, Matrix.sub_apply, Matrix.diagonal_apply, Pi.smul_apply,
+      smul_eq_mul] at h2
+    have h3 := congrFun hw 3
+    simp only [laplacianMatrix_def, degreeMatrix_def, Matrix.mulVec, dotProduct, hW, e₁, e₂,
+      Fin.sum_univ_four, Matrix.sub_apply, Matrix.diagonal_apply, Pi.smul_apply,
+      smul_eq_mul] at h3
+    norm_num at h0 h1 h2 h3
+    by_contra hμ2
+    have hm0 : μ * (w 0 + w 1) = 0 := by linarith
+    have hm2 : μ * (w 2 + w 3) = 0 := by linarith
+    have hw01 : w 0 + w 1 = 0 := (mul_eq_zero.mp hm0).resolve_left hμ0
+    have hw23 : w 2 + w 3 = 0 := (mul_eq_zero.mp hm2).resolve_left hμ0
+    have hz0 : (2 - μ) * w 0 = 0 := by linarith
+    have hz1 : (2 - μ) * w 1 = 0 := by linarith
+    have hz2 : (2 - μ) * w 2 = 0 := by linarith
+    have hz3 : (2 - μ) * w 3 = 0 := by linarith
+    have h2μ : 2 - μ ≠ 0 := sub_ne_zero.mpr (Ne.symm hμ2)
+    have hw0 : w 0 = 0 := (mul_eq_zero.mp hz0).resolve_left h2μ
+    have hw1 : w 1 = 0 := (mul_eq_zero.mp hz1).resolve_left h2μ
+    have hw2 : w 2 = 0 := (mul_eq_zero.mp hz2).resolve_left h2μ
+    have hw3 : w 3 = 0 := (mul_eq_zero.mp hz3).resolve_left h2μ
+    exact hw_ne (funext fun i ↦ by fin_cases i <;> assumption)
   · intro h; simpa using congrFun h 0
-  · have h01 : #{x : Fin 4 | x = 0 ∨ x = 1} = 2 := by decide
-    have h23 : #{x : Fin 4 | x = 2 ∨ x = 3} = 2 := by decide
-    ext i; fin_cases i
+  · ext i; fin_cases i
     · simp [laplacianMatrix_def, degreeMatrix_def, Matrix.mulVec, dotProduct, hW, e₁, e₂,
         Fin.sum_univ_four, h01]
     · simp [laplacianMatrix_def, degreeMatrix_def, Matrix.mulVec, dotProduct, hW, e₁, e₂,
@@ -540,37 +714,32 @@ theorem counterexample_disconnected_smallest_nonzero_laplacian :
         Fin.sum_univ_four, h23]
 
 /-- **Counterexample 4 (Theorem 8.5, `main.tex:1346-1354`)**:
-(a) Starting at `zeroState` (`i₀ = 0`) makes `ℙ(τ > t) = 0 < (1 - r) / e`;
-(b) Omitting `δ` from the denominator of `⌊r^{-(m-1)}⌋ / (2mδ)` makes the bound fail for large
-`δ` (`β = 200`, `δ = 100`, `r = 1/2`, `T = 1/2`). -/
+With `β = 200`, `δ = 100`, `f = id`, `H` on `Fin 2` with edge `{0, 1}` (`λ_2(Δ) = 2 > 1 =
+2 * (e_max - 1) / f(e_max - 1) * (δ / β)` and `r = 1/2`):
+(a) Starting at `zeroState` (`i₀ = 0`) makes `ℙ(τ > 1/2) = 0 < (1 - r) / e`;
+(b) Omitting `δ` from the denominator of `⌊r^{-(m-1)}⌋ / (2mδ)` gives `T = 1/2`, and even from
+a non-zero initial state `x₀ = ![true, false]`, `ℙ(τ > 1/2) ≤ exp(-50/3) < (1 - r) / e`. -/
 theorem counterexample_theorem_8_5_omitted_delta_and_x0 :
-    ∃ (H : Hypergraph (Fin 2)) (Λ₁ Λ₂ : ℝ),
-      0 < Λ₁ ∧ (∀ x, Matrix.departureRate (sisGenerator H 1 1 id) x ≤ Λ₁) ∧
-      (sisMeasure (fun y : Fin 2 → Bool ↦ if y = zeroState then 1 else 0) Λ₁).real
-        {p | ENNReal.ofReal 1 < extinctionTime (sisGenerator H 1 1 id) Λ₁ p} = 0 ∧
-      0 < Λ₂ ∧ (∀ x, Matrix.departureRate (sisGenerator H 200 100 id) x ≤ Λ₂) ∧
+    ∃ (H : Hypergraph (Fin 2)) (Λ : ℝ),
+      0 < Λ ∧ (∀ x, Matrix.departureRate (sisGenerator H 200 100 id) x ≤ Λ) ∧
       (let m := Fintype.card (Fin 2) / 2
        let M := (maxEdgeSize H : ℝ) - 1
        let r := (M * 100) / (id M * 200 * cheegerConstant H m)
        let x₀ : Fin 2 → Bool := fun i ↦ if i = 0 then true else false
        let ν₀ : (Fin 2 → Bool) → ℝ := fun y ↦ if y = x₀ then 1 else 0
+       (2 * (M / id M)) * (100 / 200 : ℝ) <
+         algebraicConnectivity (cooccurrenceMatrix_isHermitian H) (by decide) ∧
        r = 1 / 2 ∧
-       (sisMeasure ν₀ Λ₂).real
+       (sisMeasure (fun y : Fin 2 → Bool ↦ if y = zeroState then 1 else 0) Λ).real
+         {p | ENNReal.ofReal (1 / 2 : ℝ) <
+           extinctionTime (sisGenerator H 200 100 id) Λ p} = 0 ∧
+       (sisMeasure ν₀ Λ).real
          {p | ENNReal.ofReal ((Nat.floor ((r ^ (m - 1))⁻¹) : ℝ) / (2 * (m : ℝ))) <
-           extinctionTime (sisGenerator H 200 100 id) Λ₂ p} < (1 - r) / Real.exp 1) := by
-  let H : Hypergraph (Fin 2) :=
-    { vertexSet := univ
-      edgeSet := {univ}
-      subset_vertexSet_of_mem_edgeSet' := fun _ _ ↦ subset_univ _ }
-  have hI : ∀ i : Fin 2, ∀ h : H.edgeSet, incidenceMatrix H i h = 1 := fun i h ↦ by
-    have hh : (h : Set (Fin 2)) = univ := Set.mem_singleton_iff.mp h.2
-    classical simp [incidenceMatrix_apply, hh]
-  have hW : ∀ i j : Fin 2, cooccurrenceMatrix H i j = 1 := fun i j ↦ by
-    rw [cooccurrenceMatrix_apply, sum_edgeSet_singleton H Set.univ
-      (fun h ↦ Set.mem_singleton_iff.mp h.2) rfl, hI, hI, mul_one]
-  have hemax : maxEdgeSize H = 2 := by
-    rw [maxEdgeSize_singleton H Set.univ (fun h ↦ Set.mem_singleton_iff.mp h.2) rfl]
-    simp
+           extinctionTime (sisGenerator H 200 100 id) Λ p} < (1 - r) / Real.exp 1) := by
+  let H := pairHypergraph
+  have hI : ∀ i : Fin 2, ∀ h : H.edgeSet, incidenceMatrix H i h = 1 := pairHypergraph_incidence_one
+  have hW : ∀ i j : Fin 2, cooccurrenceMatrix H i j = 1 := pairHypergraph_cooccurrence_one
+  have hemax : maxEdgeSize H = 2 := pairHypergraph_maxEdgeSize
   have hcheeger : cheegerConstant H (Fintype.card (Fin 2) / 2) = 1 := by
     rw [cheegerConstant_def, cheegerFunctional_def]
     have hm : Fintype.card (Fin 2) / 2 = 1 := by decide
@@ -592,44 +761,53 @@ theorem counterexample_theorem_8_5_omitted_delta_and_x0 :
         have hc : ({0} : Finset (Fin 2))ᶜ = {1} := by ext j; fin_cases j <;> simp
         simp [hc, hW]
     rw [hset, csInf_singleton]
-  obtain ⟨Λ₁, hΛ₁, hbdd₁⟩ := exists_uniformizationRate (sisGenerator H 1 1 id)
-  obtain ⟨Λ₂, hΛ₂, hbdd₂⟩ := exists_uniformizationRate (sisGenerator H 200 100 id)
-  have hQ₁ : (sisGenerator H 1 1 id).IsMarkovGenerator :=
-    isMarkovGenerator_sisGenerator H zero_le_one zero_le_one fun _ hx ↦ hx
-  have hzero₁ : ∀ y, sisGenerator H 1 1 id zeroState y = 0 := fun y ↦ by
-    rw [sisGenerator_def]; exact sisGeneratorOfRates_zero_row 1 (infectionRate_zeroState H 1 rfl) y
-  have hν_zero : IsInitialDist (fun y : Fin 2 → Bool ↦ if y = zeroState then 1 else 0) :=
-    (isInitialDist_def _).mpr ⟨fun y ↦ by split_ifs <;> norm_num, by simp⟩
-  have h0_prob : (sisMeasure (fun y : Fin 2 → Bool ↦ if y = zeroState then 1 else 0) Λ₁).real
-      {p | ENNReal.ofReal 1 < extinctionTime (sisGenerator H 1 1 id) Λ₁ p} = 0 := by
-    rw [sisMeasure_real_nonExtinction_eq hQ₁ hΛ₁ hbdd₁ hν_zero hzero₁ zero_le_one,
-      sisMeasure_real_infectedCount_pos_eq hQ₁ hΛ₁ hbdd₁ hν_zero zero_le_one]
-    simp only [ite_mul, one_mul, zero_mul, sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-    refine sum_eq_zero fun y _ ↦ ?_
-    split_ifs with hy
-    · have heq0 : ∀ y' ≠ zeroState, NormedSpace.exp ((1 : ℝ) • sisGenerator H 1 1 id) zeroState y' =
-          0 := by
-        intro y' hy'
-        have hd : ∀ s : ℝ, HasDerivAt
-            (fun u ↦ NormedSpace.exp (u • sisGenerator H 1 1 id) zeroState y') 0 s := fun s ↦ by
-          have h := Matrix.hasDerivAt_exp_smul_const_apply (sisGenerator H 1 1 id) s zeroState y'
-          rw [Matrix.exp_smul_mul_self, Matrix.mul_apply] at h
-          simpa [hzero₁] using h
-        rw [is_const_of_deriv_eq_zero (fun s ↦ (hd s).differentiableAt)
-          (fun s ↦ (hd s).deriv) 1 0, zero_smul, NormedSpace.exp_zero, Matrix.one_apply,
-          ite_eq_right_iff.mpr fun h ↦ absurd h hy'.symm]
-      exact heq0 y hy
-    · rfl
+  have halg_ge :
+      (2 : ℝ) ≤ algebraicConnectivity (cooccurrenceMatrix_isHermitian H) (by decide) := by
+    refine algebraicConnectivity_ge_of_sum_zero (by decide)
+      (cooccurrenceMatrix_isHermitian H) fun u husum ↦ ?_
+    ext i
+    simp only [laplacianMatrix_def, degreeMatrix_def, hW, sum_const, card_fin, nsmul_eq_mul,
+      mul_one, Matrix.sub_apply, Matrix.diagonal_apply, Matrix.mulVec, dotProduct, Pi.smul_apply,
+      smul_eq_mul]
+    have h1 : ∑ x : Fin 2, ((if i = x then ((2 : ℕ) : ℝ) else 0) - 1) * u x =
+        2 * u i - ∑ x : Fin 2, u x := by
+      simp [sub_mul, sum_sub_distrib, ite_mul, Finset.sum_ite_eq, Finset.mem_univ]
+    rw [h1, husum, sub_zero, mul_comm]
   let Q := sisGenerator H 200 100 id
+  obtain ⟨Λ₂, hΛ₂, hbdd₂⟩ := exists_uniformizationRate Q
   have hQ₂ : Q.IsMarkovGenerator :=
     isMarkovGenerator_sisGenerator H (by norm_num) (by norm_num) fun _ hx ↦ hx
   have hzero₂ : ∀ y, Q zeroState y = 0 := fun y ↦ by
     dsimp only [Q]; rw [sisGenerator_def]
     exact sisGeneratorOfRates_zero_row 100 (infectionRate_zeroState H 200 rfl) y
+  have hν_zero : IsInitialDist (fun y : Fin 2 → Bool ↦ if y = zeroState then 1 else 0) :=
+    (isInitialDist_def _).mpr ⟨fun y ↦ by split_ifs <;> norm_num, by simp⟩
+  have h0_prob : (sisMeasure (fun y : Fin 2 → Bool ↦ if y = zeroState then 1 else 0) Λ₂).real
+      {p | ENNReal.ofReal (1 / 2 : ℝ) < extinctionTime Q Λ₂ p} = 0 := by
+    rw [sisMeasure_real_nonExtinction_eq hQ₂ hΛ₂ hbdd₂ hν_zero hzero₂ (by norm_num),
+      sisMeasure_real_infectedCount_pos_eq hQ₂ hΛ₂ hbdd₂ hν_zero (by norm_num)]
+    simp only [ite_mul, one_mul, zero_mul, sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+    refine sum_eq_zero fun y _ ↦ ?_
+    split_ifs with hy
+    · have heq0 : ∀ y' ≠ zeroState, NormedSpace.exp ((1 / 2 : ℝ) • Q) zeroState y' = 0 := by
+        intro y' hy'
+        have hd : ∀ s : ℝ, HasDerivAt
+            (fun u ↦ NormedSpace.exp (u • Q) zeroState y') 0 s := fun s ↦ by
+          have h := Matrix.hasDerivAt_exp_smul_const_apply Q s zeroState y'
+          rw [Matrix.exp_smul_mul_self, Matrix.mul_apply] at h
+          simpa [hzero₂] using h
+        rw [is_const_of_deriv_eq_zero (fun s ↦ (hd s).differentiableAt)
+          (fun s ↦ (hd s).deriv) (1 / 2) 0, zero_smul, NormedSpace.exp_zero, Matrix.one_apply,
+          ite_eq_right_iff.mpr fun h ↦ absurd h hy'.symm]
+      exact heq0 y hy
+    · rfl
   let x₀ : Fin 2 → Bool := fun i ↦ if i = 0 then true else false
   let ν₀ : (Fin 2 → Bool) → ℝ := fun y ↦ if y = x₀ then 1 else 0
   have hν₀ : IsInitialDist ν₀ := (isInitialDist_def ν₀).mpr
     ⟨fun y ↦ by dsimp only [ν₀]; split_ifs <;> norm_num, by simp [ν₀]⟩
+  have hspec_lt : (2 * (((maxEdgeSize H : ℝ) - 1) / id ((maxEdgeSize H : ℝ) - 1))) *
+      (100 / 200 : ℝ) < algebraicConnectivity (cooccurrenceMatrix_isHermitian H) (by decide) := by
+    rw [hemax]; norm_num; linarith
   have hr_eq : ((maxEdgeSize H : ℝ) - 1) * 100 /
       (id ((maxEdgeSize H : ℝ) - 1) * 200 * cheegerConstant H (Fintype.card (Fin 2) / 2)) =
       1 / 2 := by
@@ -752,7 +930,7 @@ theorem counterexample_theorem_8_5_omitted_delta_and_x0 :
       linarith [Real.add_one_le_exp (47 / 3 : ℝ)]
     have hmul := mul_lt_mul_of_pos_right h2 (Real.exp_pos 1)
     rwa [← Real.exp_add, show (47 / 3 : ℝ) + 1 = 50 / 3 by norm_num] at hmul
-  refine ⟨H, Λ₁, Λ₂, hΛ₁, hbdd₁, h0_prob, hΛ₂, hbdd₂, hr_eq, ?_⟩
+  refine ⟨H, Λ₂, hΛ₂, hbdd₂, hspec_lt, hr_eq, h0_prob, ?_⟩
   have hgoal := hprob_le.trans_lt hexp_gap
   have hT : (Nat.floor (((((maxEdgeSize H : ℝ) - 1) * 100 /
       (id ((maxEdgeSize H : ℝ) - 1) * 200 * cheegerConstant H (Fintype.card (Fin 2) / 2))) ^
@@ -775,41 +953,10 @@ theorem counterexample_theorem_9_2_hinge_ge_maxEdgeSize_sub_one :
           largestEigenvalue (cooccurrenceMatrix_isHermitian H) - 1) * 1) <
       (sisMeasure (bernoulliProductDist 1) Λ).real
         {p | 0 < infectedCount (sisProcess (sisGenerator H 1 1 (hingeContagion 2)) Λ 1 p)} := by
-  let H : Hypergraph (Fin 2) :=
-    { vertexSet := univ
-      edgeSet := {univ}
-      subset_vertexSet_of_mem_edgeSet' := fun _ _ ↦ subset_univ _ }
-  have hI : ∀ i : Fin 2, ∀ h : H.edgeSet, incidenceMatrix H i h = 1 := fun i h ↦ by
-    have hh : (h : Set (Fin 2)) = univ := Set.mem_singleton_iff.mp h.2
-    classical simp [incidenceMatrix_apply, hh]
-  have hW : ∀ i j : Fin 2, cooccurrenceMatrix H i j = 1 := fun i j ↦ by
-    rw [cooccurrenceMatrix_apply, sum_edgeSet_singleton H Set.univ
-      (fun h ↦ Set.mem_singleton_iff.mp h.2) rfl, hI, hI, mul_one]
-  have hemax : maxEdgeSize H = 2 := by
-    rw [maxEdgeSize_singleton H Set.univ (fun h ↦ Set.mem_singleton_iff.mp h.2) rfl]
-    simp
-  have heig : largestEigenvalue (cooccurrenceMatrix_isHermitian H) = 2 := by
-    apply le_antisymm
-    · obtain ⟨x, hx1, heig⟩ :=
-        exists_unit_eigenvector_largestEigenvalue (cooccurrenceMatrix_isHermitian H)
-      have hquad : x ⬝ᵥ (cooccurrenceMatrix H *ᵥ x) = (∑ i : Fin 2, x i) ^ 2 := by
-        simp only [dotProduct, Matrix.mulVec, hW, one_mul, ← sum_mul, sq]
-      have hcs : (∑ i : Fin 2, x i) ^ 2 ≤ 2 * (x ⬝ᵥ x) := by
-        simpa [dotProduct, sq] using sum_mul_sq_le_sq_mul_sq univ (fun _ : Fin 2 ↦ (1 : ℝ)) x
-      have h1 : largestEigenvalue (cooccurrenceMatrix_isHermitian H) =
-          x ⬝ᵥ (cooccurrenceMatrix H *ᵥ x) := by
-        rw [heig, dotProduct_smul, hx1, smul_eq_mul, mul_one]
-      rw [hx1, mul_one] at hcs; linarith
-    · let u : Fin 2 → ℝ := fun _ ↦ 1 / Real.sqrt 2
-      have hu1 : u ⬝ᵥ u = 1 := by
-        simp only [u, dotProduct, Fin.sum_univ_two]
-        rw [show (1 / Real.sqrt 2 * (1 / Real.sqrt 2) + 1 / Real.sqrt 2 * (1 / Real.sqrt 2)) =
-          2 / (Real.sqrt 2) ^ 2 by ring, Real.sq_sqrt (by norm_num)]
-        norm_num
-      have hueig : cooccurrenceMatrix H *ᵥ u = (2 : ℝ) • u := by
-        ext i; simp [Matrix.mulVec, dotProduct, hW, u]
-      have hle := dotProduct_mulVec_le_largestEigenvalue (cooccurrenceMatrix_isHermitian H) u
-      simpa [hueig, dotProduct_smul, hu1] using hle
+  let H := pairHypergraph
+  have hemax : maxEdgeSize H = 2 := pairHypergraph_maxEdgeSize
+  have heig : largestEigenvalue (cooccurrenceMatrix_isHermitian H) = 2 :=
+    pairHypergraph_largestEigenvalue
   let Q := sisGenerator H 1 1 (hingeContagion 2)
   obtain ⟨Λ, hΛ, hbdd⟩ := exists_uniformizationRate Q
   have hQ : Q.IsMarkovGenerator :=

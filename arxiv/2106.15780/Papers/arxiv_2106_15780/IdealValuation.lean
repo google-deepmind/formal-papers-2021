@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Matthew de Brecht, "Constructing the space
-   of valuations of a quasi-Polish space as a space of ideals", arXiv:2106.15780 (v1),
+   of valuations of a quasi-Polish space as a space of ideals", arXiv:2106.15780 (v2),
    https://arxiv.org/abs/2106.15780. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -45,7 +45,7 @@ of the correspondence maps `fV : ValuationSpace (IdealSpace r) → IdealSpace (p
 ## Source correspondence
 
 - Source preprint: Matthew de Brecht, "Constructing the space of valuations of a quasi-Polish
-  space as a space of ideals", `arXiv:2106.15780v1`.
+  space as a space of ideals", `arXiv:2106.15780v2`.
 - `Arxiv_Valuations.tex`, `` (lines 175–180):
   `exists_precV_and_precU`.
 - `Arxiv_Valuations.tex`, `` (lines 182–193):
@@ -59,7 +59,7 @@ of the correspondence maps `fV : ValuationSpace (IdealSpace r) → IdealSpace (p
 
 ## Formalization Notes
 
-- In `Arxiv_Valuations.tex` (`arXiv:2106.15780v1`, line 299), the proof of directedness of
+- In `Arxiv_Valuations.tex` (`arXiv:2106.15780v2`, line 299), the proof of directedness of
   $f_V(\nu)$ takes an arbitrary $G \in P$ with $\nu(U_G) = \infty$ and applies (5)
   (`\ref{form:sum3}`), which assumes $h(G) \neq \emptyset$; however, if $\nu(V_G) = \infty$ as
   well, the construction at line 246 sets $h(G) = \emptyset$. Choosing $G_0 \in P$ of maximum

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Kirill Ivanov, Rüdiger Urbanke, "On the
-   efficiency of polar-like decoding for symmetric codes", arXiv:2104.06084 (v1),
+   efficiency of polar-like decoding for symmetric codes", arXiv:2104.06084 (v4),
    https://arxiv.org/abs/2104.06084. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2104_06084.PartiallySymmetricBlocks
 
 This module formalizes Algorithm 1 (``) from Section IV-C ("Code construction")
 of Kirill Ivanov and Rüdiger Urbanke, *"On the efficiency of polar-like decoding for symmetric
-codes"*, `arXiv:2104.06084v1`:
+codes"*, `arXiv:2104.06084v4`:
 
 1. **Algorithm 1 (`alg1Loop1`, `alg1Loop2`, `alg1Loop3`, `alg1MonomialSet`, `alg1Code`)**: the
    three-loop greedy removal procedure from the rate-$1$ code $\mathcal{C}_m$ removing whole

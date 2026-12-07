@@ -1,5 +1,7 @@
 # Kalman Filter from the Mutual Information Perspective (`arXiv:2101.00757v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Yarong Luo, Jianlang Hu, and Chi Guo, *Kalman Filter from the Mutual Information Perspective* (`arXiv:2101.00757v1`), deriving the discrete-time Kalman filter measurement update and optimal Kalman gain from both Shannon and Rényi mutual information maximization.
 
 ## Formalization Notes

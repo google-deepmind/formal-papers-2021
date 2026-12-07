@@ -3,7 +3,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Sahil Gopalkrishna Naik, Edwin Peter Lobo,
    Samrat Sen, Ramkrishna Patra, Mir Alimuddin, Tamal Guha, Some Sankar Bhattacharya, Manik
    Banik, "Composition of multipartite quantum systems: perspective from time-like paradigm",
-   arXiv:2107.08675 (v1), https://arxiv.org/abs/2107.08675. Original paper copyright (c) 2021
+   arXiv:2107.08675 (v2), https://arxiv.org/abs/2107.08675. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -69,7 +69,7 @@ operational vs. information dimension mismatch ($4 < 12$), and the sharp no-go c
 
 ## Source correspondence
 
-- `Manuscript.tex` (`arXiv:2107.08675v1`):
+- `Manuscript.tex` (`arXiv:2107.08675v2`):
   - Theorem 1 (``, lines 223–228) and Supplemental Detailed Proof (lines 473–597):
     `theo1_two_sepBits_win_twelve`, `theo1_three_qubits_cannot_win_twelve`,
     `theo1_four_qubits_win_twelve`, `theo1_twelve_message_game`.

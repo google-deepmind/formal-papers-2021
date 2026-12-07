@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Felix G. Jones, Gideon Simpson, "Iterate
-   Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problem", arXiv:2110.03045,
+   Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problems", arXiv:2110.03045,
    https://arxiv.org/abs/2110.03045. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -11,10 +11,11 @@ module
 -/
 
 public import PaperLib.Statistics.TimeSeries.WhiteNoise
-public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Papers.arxiv_2110_03045.FilterAlgebra
+public import Papers.arxiv_2110_03045.SpectralCalculus
 
 import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -25,10 +26,10 @@ import Mathlib.Tactic.Ring
 # Analysis of the Scalar 3DVAR and Kalman Filter Problems
 
 Formalization of Section 3 of Jones and Simpson (`arXiv:2110.03045`):
-non-convergence of unaveraged scalar 3DVAR (Theorem 1.5 `\label{t:3dvarnoconverge}`), bias and
-variance bounds for iterate-averaged scalar 3DVAR (Propositions 3.1 `\label{p:bias1dbound}`,
-3.2 `\label{p:var1dbound}`, and Theorem 3.3 `\label{scalarbound}`), and bias/variance comparison
-for the iterate-averaged scalar Kalman filter (Theorem 1.10 `\label{t:kalmaniter}`, including a
+non-convergence of unaveraged scalar 3DVAR (Theorem 1.5), bias and
+variance bounds for iterate-averaged scalar 3DVAR (Theorem 3.1,
+Proposition 3.2, and Proposition 3.3), and bias/variance comparison
+for the iterate-averaged scalar Kalman filter (Theorem 1.10, including a
 disproof of the unguarded variance inequality at $n = 2$ and its sharp non-asymptotic repair).
 
 ## Main declarations
@@ -39,11 +40,11 @@ disproof of the unguarded variance inequality at $n = 2$ and its sharp non-asymp
 * `Papers.arxiv_2110_03045.scalarThreeDVar_mse_succ`,
   `Papers.arxiv_2110_03045.scalarThreeDVar_mse_ge`: Theorem 1.5.
 * `Papers.arxiv_2110_03045.scalarThreeDVar_iterateAvg_mse_eq`: exact bias-variance MSE
-  decomposition for iterate-averaged scalar 3DVAR (`\eqref{e:bias1d2}`).
-* `Papers.arxiv_2110_03045.scalarThreeDVar_bias_sq_le`: Proposition 3.1.
-* `Papers.arxiv_2110_03045.scalarThreeDVar_var_mse_le`: Proposition 3.2.
+  decomposition for iterate-averaged scalar 3DVAR (Equation (3.1)).
+* `Papers.arxiv_2110_03045.scalarThreeDVar_bias_sq_le`: Proposition 3.2.
+* `Papers.arxiv_2110_03045.scalarThreeDVar_var_mse_le`: Proposition 3.3.
 * `Papers.arxiv_2110_03045.scalarThreeDVar_iterateAvg_mse_le`:
-  Theorem 3.3.
+  Theorem 3.1.
 * `Papers.arxiv_2110_03045.scalarKalman_iterateAvg_bias_ge`: bias inequality of Theorem 1.10.
 * `Papers.arxiv_2110_03045.not_forall_scalarKalman_iterateAvg_variance_ge`,
   `Papers.arxiv_2110_03045.scalarKalman_iterateAvg_variance_ge_mul`: counterexample ($n = 2$)
@@ -51,12 +52,12 @@ disproof of the unguarded variance inequality at $n = 2$ and its sharp non-asymp
 
 ## Source correspondence
 
-Corresponds to Section 3 (`\label{s:scalar}`, lines 609--741) and Theorems 1.5 and 1.10 of
+Corresponds to Section 3 (lines 609--741) and Theorems 1.5 and 1.10 of
 `main.tex` (`arXiv:2110.03045`).
 
 ## Formalization Notes
 
-In Theorem 1.10 (`\label{t:kalmaniter}`, line 456 of `main.tex`), the inequality
+In Theorem 1.10 (line 456 of `main.tex`), the inequality
 $\mathrm{Var}(\bar{m}_n) \ge \mathrm{Var}(m_n)$ does not hold for all $n \ge 1$: in line 728,
 $\bar{\eta}_k = \frac{1}{k} \sum_{j=1}^k \eta_j$ was expanded without the $1/k$ factor. For
 $A = \Sigma = \alpha = \gamma = 1$, $u^\dagger = m_0 = 0$, and $n = 2$,
@@ -67,7 +68,7 @@ $\mathrm{Var}(\bar{m}_n) \ge \frac{(n+1)(2n+1)}{6n^2} \mathrm{Var}(m_n) \ge
 (`scalarKalman_iterateAvg_variance_ge_mul`).
 -/
 
-@[expose] public section
+public section
 
 open MeasureTheory ProbabilityTheory
 open scoped BigOperators ENNReal NNReal
@@ -314,7 +315,7 @@ theorem scalarThreeDVar_error_eq (K A u₀ u_true : ℝ) (η : ℕ → ℝ) (n :
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
 
-/-- Theorem 1.5 (`\label{t:3dvarnoconverge}`, lines 309--315 & proof lines 620--636):
+/-- Theorem 1.5 (lines 309--315 & proof lines 620--636):
 unaveraged scalar 3DVAR satisfies the exact mean-square recursion
 $\mathbb{E}[|u_{n+1} - u^\dagger|^2] = \mathcal{K}^2 \gamma^2 + (1 - \mathcal{K} A)^2
 \mathbb{E}[|u_n - u^\dagger|^2]$. -/
@@ -366,7 +367,7 @@ theorem scalarThreeDVar_mse_ge (K A u₀ u_true γ : ℝ) {η : ℤ → Ω → �
     mul_nonneg (sq_nonneg _) (integral_nonneg fun _ ↦ sq_nonneg _)
   linarith [show K ^ 2 * γ ^ 2 = γ ^ 2 * K ^ 2 by ring]
 
-/-- Exact mean-square error decomposition (`\eqref{e:bias1d2}` and Section 3.1) for
+/-- Exact mean-square error decomposition (Equation (3.1) and Section 3.1) for
 iterate-averaged scalar 3DVAR with gain $K = \frac{A \Sigma}{\alpha + A^2 \Sigma}$. -/
 theorem scalarThreeDVar_iterateAvg_mse_eq (A sigma α γ u₀ u_true : ℝ)
     (hsigma : 0 < sigma) (hα : 0 < α) {η : ℤ → Ω → ℝ} (hη : IsWhiteNoise η (γ ^ 2) μ)
@@ -530,7 +531,7 @@ theorem scalarThreeDVar_iterateAvg_mse_eq (A sigma α γ u₀ u_true : ℝ)
   rw [hrev]
   ring
 
-/-- Proposition 3.1 (`\label{p:bias1dbound}`, lines 655--661):
+/-- Proposition 3.2 (lines 655--661):
 for $0 \le \tau_{\mathrm{b}} \le 1$,
 $$|\bar{I}_n^{\mathrm{bias}}|^2 \le (A^2 \Sigma)^{-2 \tau_{\mathrm{b}}} |v_0|^2
   \left(\frac{n}{\alpha}\right)^{-2 \tau_{\mathrm{b}}}.$$ -/
@@ -577,7 +578,7 @@ theorem scalarThreeDVar_bias_sq_le (A sigma α v₀ τ_b : ℝ)
         ← Real.rpow_mul (by positivity : (0 : ℝ) ≤ (n : ℝ) / α)]
       ring_nf
 
-/-- Proposition 3.2 (`\label{p:var1dbound}`, lines 665--685):
+/-- Proposition 3.3 (lines 665--685):
 for $\tau_{\mathrm{v}} \in [0, 1]$,
 $$\mathbb{E}[|\bar{I}_n^{\mathrm{var}}|^2] \le \frac{\Sigma \gamma^2}{\alpha}
   (A^2 \Sigma)^{-\tau_{\mathrm{v}}} \left(\frac{n}{\alpha}\right)^{-\tau_{\mathrm{v}}}.$$ -/
@@ -660,7 +661,7 @@ theorem scalarThreeDVar_var_mse_le (A sigma α γ τ_v : ℝ)
       rw [← Real.rpow_add hlam, ← Real.rpow_add (by positivity : (0 : ℝ) < (n : ℝ) / α)]
       ring_nf
 
-/-- Theorem 3.3 (`\label{scalarbound}`, lines 640--646):
+/-- Theorem 3.1 (lines 640--646):
 for iterate-averaged scalar 3DVAR with $\tau_{\mathrm{b}}, \tau_{\mathrm{v}} \in [0, 1]$,
 $$\mathbb{E}[|\bar{u}_n - u^\dagger|^2] \le (A^2 \Sigma)^{-2 \tau_{\mathrm{b}}} |v_0|^2
   \left(\frac{n}{\alpha}\right)^{-2 \tau_{\mathrm{b}}} + \frac{\Sigma \gamma^2}{\alpha}
@@ -868,7 +869,7 @@ theorem variance_iterateAvg_scalarKalmanMean (A sigma α γ m₀ u_true : ℝ)
   rw [hfactor]
   ring
 
-/-- Theorem 1.10 (`\label{t:kalmaniter}`, bias inequality, line 455):
+/-- Theorem 1.10 (bias inequality, line 455):
 for all $n \ge 1$, $|\mathbb{E}[\bar{m}_n] - u^\dagger| \ge |\mathbb{E}[m_n] - u^\dagger|$. -/
 theorem scalarKalman_iterateAvg_bias_ge (A sigma α γ m₀ u_true : ℝ)
     (hsigma : 0 < sigma) (hα : 0 < α) (hγ : 0 < γ) {η : ℤ → Ω → ℝ}
@@ -910,7 +911,7 @@ theorem scalarKalman_iterateAvg_bias_ge (A sigma α γ m₀ u_true : ℝ)
       gcongr
 
 /-- Disproof of the unguarded variance inequality in Theorem 1.10
-(`\label{t:kalmaniter}`, line 456): for $A = \Sigma = \alpha = \gamma = 1$, $m_0 = u^\dagger = 0$,
+(line 456): for $A = \Sigma = \alpha = \gamma = 1$, $m_0 = u^\dagger = 0$,
 and $n = 2$ under Gaussian white noise, $\mathrm{Var}(\bar{m}_2) = \frac{29}{144} < \frac{2}{9} =
 \mathrm{Var}(m_2)$. -/
 theorem not_forall_scalarKalman_iterateAvg_variance_ge :

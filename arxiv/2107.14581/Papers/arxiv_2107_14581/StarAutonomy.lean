@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Matt Wilson and Giulio Chiribella, "Causality in Higher Order Process Theories",
-arXiv:2107.14581 (v1), https://arxiv.org/abs/2107.14581 (DOI: 10.4204/EPTCS.343.12; EPTCS 343,
+arXiv:2107.14581 (v2), https://arxiv.org/abs/2107.14581 (DOI: 10.4204/EPTCS.343.12; EPTCS 343,
 2021, pp. 265-300). Original paper copyright (c) 2021 Matt Wilson and Giulio Chiribella,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ Lean 4 formalization (under standard Lean axioms) of Section 5 ("The emergence o
 Theorems 6–8), Appendix H ("Adjoint dynamics and double duals"), Appendix I ("Lifting isomorphism
 with double dual"), and Erratum 4 (Theorem 8's `[I ⇒ (I ⇒ A)]` typographical error refuted on
 `(Type, ⊤)` and repaired to `[(A ⇒ I) ⇒ I]`) of Matt Wilson and Giulio Chiribella, *Causality in
-Higher Order Process Theories* (`arXiv:2107.14581v1`).
+Higher Order Process Theories* (`arXiv:2107.14581v2`).
 
 ## Main declarations
 

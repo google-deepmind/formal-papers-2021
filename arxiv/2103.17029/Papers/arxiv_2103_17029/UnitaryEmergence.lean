@@ -39,8 +39,8 @@ import TauCeti.Analysis.Normed.Algebra.MatrixExponential
 # DUM Solution Splitting, Critical Thresholds & Section 4 Disproofs (`arXiv:2103.17029` §4)
 
 Formalization of the Section 4.1 homogeneous co-moving solution-splitting reduction, the explicit
-algebraic quantities and remarks in Sections 4.1–4.2 (`\eqref{Z-10}`, Remark 4.1, `\eqref{Z-63}`,
-`\eqref{Z-70}`, `\eqref{Z-71}`), and public standard-Lean-axioms disproofs (paired with joint
+algebraic quantities and remarks in Sections 4.1–4.2 (`Eq. (4.7)`, Remark 4.1, `Eq. (4.15)`,
+`Eq. (4.18)`, `Eq. (4.19)`), and public standard-Lean-axioms disproofs (paired with joint
 standing-hypothesis non-vacuity witnesses) of the irreparably false unitary emergence claims
 (`Theorem 4.1`, `Proposition 4.1`, and `Theorem 4.2(1),(3),(4)`), caused by the opposite-phase
 `U(1)` gauge symmetry `(e^{iθ} U_j, e^{-iθ} V_j)` of `U_j ⊗ V_j` on `U(n) × U(m)`.
@@ -48,8 +48,8 @@ standing-hypothesis non-vacuity witnesses) of the irreparably false unitary emer
 ## Main declarations
 
 - **Homogeneous solution splitting (`§4.1`)**: `isDUMSol_zeroFreq_of_homogeneous`.
-- **Thresholds & remarks (`\eqref{Z-10}`, Remark 4.1, `\eqref{Z-63}`, `\eqref{Z-70}`,
-  `\eqref{Z-71}`)**: `dumAlpha`, `card_gt_sixteen_of_gt_four_sqrt`, `dumAlpha_pos`,
+- **Thresholds & remarks (`Eq. (4.7)`, Remark 4.1, `Eq. (4.15)`, `Eq. (4.18)`,
+  `Eq. (4.19)`)**: `dumAlpha`, `card_gt_sixteen_of_gt_four_sqrt`, `dumAlpha_pos`,
   `dumAlpha_lt_half`, `dumCubicG`, `dumCritS`, `dumKappaC`, `IsLargestPosRootDumCubic`,
   `dumCritS_pos_and_dumCubicG_pos`, `existsUnique_largestPosRoot_dumCubic`.
 - **Refutations & non-vacuity witnesses (`Theorem 4.1`, `Proposition 4.1`,
@@ -62,14 +62,14 @@ standing-hypothesis non-vacuity witnesses) of the irreparably false unitary emer
 ## Source correspondence
 
 - `§4.1` solution splitting (`ll. 742–750`): `isDUMSol_zeroFreq_of_homogeneous`.
-- `\eqref{Z-10}` & Remark 4.1 (`ll. 791–827`): `dumAlpha`, `card_gt_sixteen_of_gt_four_sqrt`,
+- `Eq. (4.7)` & Remark 4.1 (`ll. 791–827`): `dumAlpha`, `card_gt_sixteen_of_gt_four_sqrt`,
   `dumAlpha_pos`, `dumAlpha_lt_half`, `theorem4_1_disproof`, `theorem4_1_nonvacuous`.
-- `\eqref{Z-60}`–`\eqref{Z-71}` & Remark 4.2 (`ll. 892–945`): `dumCubicG`, `dumCritS`,
+- `Eq. (4.13)`–`Eq. (4.19)` & Remark 4.2 (`ll. 892–945`): `dumCubicG`, `dumCritS`,
   `dumKappaC`, `IsLargestPosRootDumCubic`, `existsUnique_largestPosRoot_dumCubic`,
   `prop4_1_disproof`, `prop4_1_nonvacuous`.
 - `Theorem 4.2` (`ll. 963–993`): `theorem4_2_part1_disproof`, `theorem4_2_part3_disproof`,
   `theorem4_2_part4_disproof`, `theorem4_2_nonvacuous` (`Theorem 4.2(2)` omitted as strictly
-  dependent on refuted `Theorem 4.2(1)`, while its underlying bound `\eqref{Z-78}` is proved in
+  dependent on refuted `Theorem 4.2(1)`, while its underlying bound `Eq. (4.22)` is proved in
   `UnitaryRelativeEstimates.lean`).
 
 ## Formalization notes
@@ -215,9 +215,9 @@ theorem isDUMSol_zeroFreq_of_homogeneous {N : ℕ} {n m : Type u}
 
 end SolutionSplitting
 
-/-! ### 2. Thresholds & Remarks in §4.1–§4.2 (`\eqref{Z-10}`, `\eqref{Z-63}`–`\eqref{Z-71}`) -/
+/-! ### 2. Thresholds & Remarks in §4.1–§4.2 (`Eq. (4.7)`, `Eq. (4.15)`–`Eq. (4.19)`) -/
 
-/-- Threshold `α_{n, m}` printed in `\eqref{Z-10}(ii)` (`main.tex` l. 796). -/
+/-- Threshold `α_{n, m}` printed in `Eq. (4.7)(ii)` (`main.tex` l. 796). -/
 noncomputable def dumAlpha (n m : ℕ) : ℝ :=
   (-(12 * (n : ℝ) + 27) +
     Real.sqrt ((12 * (n : ℝ) + 27) ^ 2 +
@@ -243,7 +243,7 @@ theorem card_gt_sixteen_of_gt_four_sqrt {n m : ℕ} (hmn : m ≤ n)
   have h16 : (16 : ℝ) < (n : ℝ) := by nlinarith
   exact_mod_cast h16
 
-/-- Under `4 √n < m`, the threshold `dumAlpha n m` in `\eqref{Z-10}(ii)` is strictly positive. -/
+/-- Under `4 √n < m`, the threshold `dumAlpha n m` in `Eq. (4.7)(ii)` is strictly positive. -/
 theorem dumAlpha_pos {n m : ℕ} (hm : 4 * Real.sqrt (n : ℝ) < (m : ℝ)) :
     0 < dumAlpha n m := by
   rw [dumAlpha_def]
@@ -286,7 +286,7 @@ theorem dumAlpha_lt_half {n m : ℕ} (hmn : m ≤ n) :
     · rw [Real.sqrt_eq_zero_of_nonpos hneg.le]; positivity
   linarith
 
-/-- Auxiliary cubic polynomial `g(s)` from `\eqref{Z-63}` (`main.tex` l. 912). -/
+/-- Auxiliary cubic polynomial `g(s)` from `Eq. (4.15)` (`main.tex` l. 912). -/
 noncomputable def dumCubicG (n m : ℕ) (s : ℝ) : ℝ :=
   2 * ((m : ℝ) - 4 * Real.sqrt (n : ℝ)) * s -
     (4 * (n : ℝ) + 9) * s ^ 2 - (2 * (n : ℝ) + 8 / 3) * s ^ 3
@@ -309,14 +309,14 @@ theorem dumCritS_def (n m : ℕ) :
           2 * (6 * (n : ℝ) + 8) * ((m : ℝ) - 4 * Real.sqrt (n : ℝ)))) /
         (6 * (n : ℝ) + 8) := by rfl
 
-/-- Critical coupling threshold `κ_c` from `\eqref{Z-70}` (`main.tex` l. 939). -/
+/-- Critical coupling threshold `κ_c` from `Eq. (4.18)` (`main.tex` l. 939). -/
 noncomputable def dumKappaC (n m : ℕ) (DH : ℝ) : ℝ :=
   2 * (1 + 3 * Real.sqrt (n : ℝ)) * DH / dumCubicG n m (dumCritS n m)
 
 theorem dumKappaC_def (n m : ℕ) (DH : ℝ) :
     dumKappaC n m DH = 2 * (1 + 3 * Real.sqrt (n : ℝ)) * DH / dumCubicG n m (dumCritS n m) := by rfl
 
-/-- Predicate characterizing `ν₂` in `\eqref{Z-71}` (`main.tex` l. 943) as the largest positive
+/-- Predicate characterizing `ν₂` in `Eq. (4.19)` (`main.tex` l. 943) as the largest positive
 root of `dumCubicG n m s = 2 * (1 + 3 * √n) * DH / κ`. -/
 def IsLargestPosRootDumCubic (n m : ℕ) (DH κ ν₂ : ℝ) : Prop :=
   0 < ν₂ ∧
@@ -354,7 +354,7 @@ private lemma dumCritS_quad_eq {n m : ℕ} (hm : 4 * Real.sqrt (n : ℝ) < (m : 
   · exact absurd h ha
   · linarith
 
-/-- Remark 4.2 (`\eqref{Z-70}`): under `4 √n < m`, `dumCritS n m > 0`, `dumCubicG` attains its
+/-- Remark 4.2 (`Eq. (4.18)`): under `4 √n < m`, `dumCritS n m > 0`, `dumCubicG` attains its
 strict global maximum over `(0, ∞)` at `dumCritS n m`, and `dumCubicG n m (dumCritS n m) > 0`. -/
 theorem dumCritS_pos_and_dumCubicG_pos {n m : ℕ} (hm : 4 * Real.sqrt (n : ℝ) < (m : ℝ)) :
     0 < dumCritS n m ∧ 0 < dumCubicG n m (dumCritS n m) ∧
@@ -426,7 +426,7 @@ private lemma dumCubicG_dumAlpha_eq_zero {n m : ℕ} (hm : 4 * Real.sqrt (n : �
   rw [dumCubicG_def]
   linear_combination -dumAlpha n m * hq
 
-/-- Remark 4.2 (`\eqref{Z-71}`, `main.tex` ll. 938–944): when `4 √n < m`, `0 ≤ DH`, `0 < κ`, and
+/-- Remark 4.2 (`Eq. (4.19)`, `main.tex` ll. 938–944): when `4 √n < m`, `0 ≤ DH`, `0 < κ`, and
 `dumKappaC n m DH < κ`, there exists a unique largest positive root `ν₂` of
 `dumCubicG n m s = 2(1 + 3√n) DH / κ`, satisfying `dumCritS n m < ν₂ ≤ dumAlpha n m`. -/
 theorem existsUnique_largestPosRoot_dumCubic {n m : ℕ}
@@ -757,7 +757,7 @@ private lemma exists_small_phase {n m : Type u}
 
 /-- Disproof of `Theorem 4.1` (`main.tex:791–804`, `arXiv:2103.17029v1`): on `N = 2`,
 `n = m = Fin 17` (`17 ≥ 17 > 4 √17`), for every `κ > 0` there exists a stationary solution
-`(U, V)` of `\eqref{Z-1}` satisfying `U 0 0 ≠ U 0 1` and `0 < L(0) < dumAlpha 17 17` for which
+`(U, V)` of `Eq. (4.4)` satisfying `U 0 0 ≠ U 0 1` and `0 < L(0) < dumAlpha 17 17` for which
 `L(t) = L(0) > 0` for all `t ≥ 0`, so neither `L(t) → 0` nor `ExhibitsCompleteAggregation U V`
 holds. -/
 theorem theorem4_1_disproof :
@@ -838,7 +838,7 @@ theorem theorem4_1_disproof :
   · simpa [Fintype.card_fin] using hgt
   · simpa [Fintype.card_fin] using hlt_α
 
-/-- Standing-hypothesis non-vacuity witness for `Theorem 4.1`: all hypotheses of `\eqref{Z-10}`
+/-- Standing-hypothesis non-vacuity witness for `Theorem 4.1`: all hypotheses of `Eq. (4.7)`
 are jointly satisfied by a non-trivial (`U 0 0 ≠ U 0 1`) global solution on `U(17) × U(17)`. -/
 theorem theorem4_1_nonvacuous :
     Fintype.card (Fin 17) ≤ Fintype.card (Fin 17) ∧
@@ -969,8 +969,8 @@ private lemma dumPhase_zero_ge_seventy_at_odd_pi (k : ℕ) :
 /-- Disproof of `Proposition 4.1` (`main.tex:892–903`, `arXiv:2103.17029v1`): on `N = 2`,
 `n = Fin 18`, `m = Fin 17` (`18 ≥ 17 > 4 √18`), there exist Hermitian natural frequencies `(H, G)`
 with `0 < D_F(G) ≤ D_F(H)` such that for every `DH ≥ 0`, every `κ > dumKappaC 18 17 DH`, and
-the largest positive root `ν₂` of `\eqref{Z-71}`, there exists a global solution `(U_κ, V_κ)` of
-`\eqref{Z-0}` starting at synchronized initial data `L(0) = 0 < ν₂` whose total aggregation
+the largest positive root `ν₂` of `Eq. (4.19)`, there exists a global solution `(U_κ, V_κ)` of
+`Eq. (4.1)` starting at synchronized initial data `L(0) = 0 < ν₂` whose total aggregation
 functional `L(t)` is bounded above on `[0, ∞)` yet satisfies `70 ≤ limsup_{t → ∞} L(t)` for every
 `κ`, so `limsup_{t → ∞} L(t)` does not converge to `0` as `κ → ∞`. -/
 theorem prop4_1_disproof :
@@ -1035,8 +1035,8 @@ theorem prop4_1_disproof :
       (fun t ↦ dmTotalAgg (dumPhaseU (Fin 18) 1 0 t) (dumPhaseV (Fin 17) 1 0 t)) atTop))
   linarith
 
-/-- Standing-hypothesis non-vacuity witness for `Proposition 4.1`: all hypotheses of `\eqref{Z-60}`,
-`\eqref{Z-70}`, and `\eqref{Z-71}` are jointly inhabited on `U(18) × U(17)`. -/
+/-- Standing-hypothesis non-vacuity witness for `Proposition 4.1`: all hypotheses of `Eq. (4.13)`,
+`Eq. (4.18)`, and `Eq. (4.19)` are jointly inhabited on `U(18) × U(17)`. -/
 theorem prop4_1_nonvacuous :
     ∃ (H : Fin 2 → Matrix (Fin 18) (Fin 18) ℂ) (G : Fin 2 → Matrix (Fin 17) (Fin 17) ℂ)
       (κ ν₂ : ℝ) (U : ℝ → Fin 2 → Matrix (Fin 18) (Fin 18) ℂ)
@@ -1067,7 +1067,7 @@ theorem prop4_1_nonvacuous :
 /-- Disproof of `Theorem 4.2(1)` (`main.tex:963–973`, `arXiv:2103.17029v1`): on `N = 2`,
 `n = Fin 18`, `m = Fin 17` (`18 ≥ 17 > 4 √18`), for `(H, G)` with `0 < D_F(G) ≤ D_F(H)` and for
 every `DH ≥ 0`, every threshold `κ_p > dumKappaC 18 17 DH`, every coupling `κ > κ_p`, and the root
-`ν₂` of `\eqref{Z-71}`, there exist two solutions `(U, V)` and `(Ũ, Ṽ)` of `\eqref{Z-0}` with
+`ν₂` of `Eq. (4.19)`, there exist two solutions `(U, V)` and `(Ũ, Ṽ)` of `Eq. (4.1)` with
 `max(L(0), L̃(0)) < ν₂` whose relative functional `F(t)` stays bounded below by a positive constant
 for all `t ≥ 0` (`F(t) ↛ 0`). -/
 theorem theorem4_2_part1_disproof :

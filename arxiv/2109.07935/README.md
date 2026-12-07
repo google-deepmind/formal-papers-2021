@@ -1,5 +1,7 @@
 # A New Upper Bound for the Ramsey Number of Fans
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Vojtěch Dvořák and Harry Metrebian, *"A new upper bound for the Ramsey number of fans"* (`arXiv:2109.07935v1`).
 
 ## Formalization Notes

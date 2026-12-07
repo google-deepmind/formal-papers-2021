@@ -35,7 +35,7 @@ import TauCeti.MeasureTheory.Integral.RpowLaplace
 
 This module formalizes the $\alpha = 2$ boundary Kingman regime (Theorem 1(ii)) of Thierry Huillet
 and Martin Möhle, *Asymptotic genealogies for a class of generalized Wright–Fisher models*
-(`arXiv:2106.10939v1`), proving unconditional Kingman attraction and the $m_2(N)/(\mu^2 N)$
+(`arXiv:2106.10939v2`), proving unconditional Kingman attraction and the $m_2(N)/(\mu^2 N)$
 coalescence-probability asymptotic alongside the divergence characterization
 $\mathbb{E}[X^2] = \infty \iff \ell^*(\infty) = \infty$.
 
@@ -54,7 +54,7 @@ All declarations below belong to namespace `Papers.arxiv_2106_10939`:
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2106.10939v1`), Section 2 (`\label{results}`,
+* `main.tex` (`arXiv:2106.10939v2`), Section 2 (`\label{results}`,
   lines 427–432, 460–461) and Section 4 (`\label{proofs}`, lines 1062–1174).
 
 ## Formalization notes

@@ -1,5 +1,7 @@
 # Limitations on Realistic Hyperbolic Graph Drawing
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of David Eppstein, *"Limitations on Realistic Hyperbolic Graph Drawing"*
 (`arXiv:2108.07441`), proving all 17 compiled results (Lemmas 1–9, Theorems 1–7, and Observation 1)
 unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
@@ -9,7 +11,7 @@ unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot
 - **Title**: *Limitations on Realistic Hyperbolic Graph Drawing*
 - **Author(s)**: David Eppstein
 - **Copyright**: Copyright © 2021 David Eppstein (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.07441 (`arXiv:2108.07441`)
+- **Source**: https://arxiv.org/abs/2108.07441 (`arXiv:2108.07441v1`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

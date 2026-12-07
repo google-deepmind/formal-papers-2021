@@ -1,5 +1,7 @@
 # On the Structure of the Ring of Integer-Valued Entire Functions (`arXiv:2110.12872`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 (`v4.36.0`) of Béchir Amri, *On the structure of the ring of integer-valued entire functions* (`arXiv:2110.12872`, `main.tex`).
 
 ## Formalization Notes
@@ -36,7 +38,7 @@ The notes below record three statement discrepancies encountered while formalizi
 - **Title**: *On the structure of the ring of integer-valued entire functions*
 - **Author(s)**: Béchir Amri (Bechir Amri)
 - **Copyright**: Copyright © 2021 Béchir Amri (retained under CC BY 4.0).
-- **Source**: [https://arxiv.org/abs/2110.12872](https://arxiv.org/abs/2110.12872) (`arXiv:2110.12872`, arXiv `math.CV`, publication date `2021-10-15`, `main.tex`)
+- **Source**: [https://arxiv.org/abs/2110.12872](https://arxiv.org/abs/2110.12872) (`arXiv:2110.12872v1`, arXiv `math.CV`, publication date `2021-10-15`, `main.tex`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`), canonical URL [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/), full legal code [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind as set forth in Section 5 of CC BY 4.0 ([legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)).
 - **Modifications / Adaptation Notice**: This Lean 4 formalization ([`Papers/arxiv_2110_12872.lean`](Papers/arxiv_2110_12872/), the 14 submodules under `Papers/arxiv_2110_12872/`, and `README.md`) is an AI-generated mathematical adaptation translating the definitions, statements, and proofs of the source preprint into Lean 4. No endorsement by or affiliation with the original authors or copyright holders is implied.

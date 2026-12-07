@@ -19,7 +19,7 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 # Singular-Integral Representation of $\Phi_\alpha(x, t; \theta)$ (Section 4.2)
 
 This module formalizes Section 4.2 (Eqs. 34–38) of Nelson Faustino, *On Fundamental Solutions of
-Higher-Order Space-Fractional Dirac equations* (`arXiv:2104.01500v1`):
+Higher-Order Space-Fractional Dirac equations* (`arXiv:2104.01500v2`):
 
 * `rieszKernel_stdBasisVec_apply`: explicit Euclidean formula
   $E_j(x) = \frac{\Gamma((n+1)/2)}{\pi^{(n+1)/2}} \frac{x_j}{|x|^{n+1}}$ (Eq. 35).

@@ -12,7 +12,7 @@ This module establishes the unsigned $r$-Stirling convolution decompositions, th
 alternating binomial-$r$-Stirling expansion, the general $r$-Stirling transform master formulas
 over arbitrary commutative rings, and the polynomial finite-difference and shifted signed-Stirling
 power expansions underlying Takao Komatsu, *Recurrence relations of poly-Cauchy numbers by the
-$r$-Stirling transform* (`main.tex`, `arXiv:2103.15291v1`).
+$r$-Stirling transform* (`main.tex`, `arXiv:2103.15291v2`).
 
 Specifically, we prove:
 1. **Unsigned $r$-Stirling convolution decompositions of Stirling numbers of the first kind**:
@@ -68,7 +68,7 @@ Specifically, we prove:
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2103.15291v1`):
+Source file: `main.tex` (`arXiv:2103.15291v2`):
 
 - Section 3, Remark on $n = r - 1$ (lines 315–321):
   `sum_neg_one_pow_stirlingFirst_mul_choose_pred`.
@@ -96,7 +96,7 @@ Source file: `main.tex` (`arXiv:2103.15291v1`):
 
 ## Formalization Notes
 
-In Section 4 of `main.tex` (`arXiv:2103.15291v1`), line 464 states
+In Section 4 of `main.tex` (`arXiv:2103.15291v2`), line 464 states
 the auxiliary identity `` under $n \ge r$, whereas `` (line 296) applies
 the successor-shifted transform across $n \ge r - 1 \ge 0$; in
 `stirlingFirst_eq_alternating_sum_choose_mul_rStirlingFirst`, the identity is proved for all

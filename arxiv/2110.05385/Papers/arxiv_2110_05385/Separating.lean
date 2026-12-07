@@ -17,7 +17,7 @@ public import Papers.arxiv_2110_05385.Basic
 
 This module formalizes Section 2 (``, lines 383–592) of Kreuzer,
 Long, and Robbiano, *Restricted Gröbner fans and re-embeddings of affine algebras*
-(`arXiv:2110.05385v1`).
+(`arXiv:2110.05385v3`).
 
 ## Main declarations
 

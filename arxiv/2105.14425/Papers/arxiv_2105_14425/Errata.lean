@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Erich Cavalcanti, "Feynman Amplitudes in Periodically Compactified Spaces -- Spin 0",
-arXiv:2105.14425 (v1), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
+arXiv:2105.14425 (v2), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -19,7 +19,7 @@ import Papers.arxiv_2105_14425.ParametricRepresentation
 # Counterexamples for Compiled Source Discrepancies
 
 Formal, compiling genuine-carrier counterexamples under all standing hypotheses of
-`arXiv:2105.14425v1` demonstrating each mathematical error identified in the compiled LaTeX
+`arXiv:2105.14425v2` demonstrating each mathematical error identified in the compiled LaTeX
 source `CompactifiedParametricRepresentation.tex`:
 
 1. **Near-dimensional-reduction rounding (``, lines 460–463)**:
@@ -60,7 +60,7 @@ source `CompactifiedParametricRepresentation.tex`:
 
 ## Source correspondence
 
-`CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v1`),
+`CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v2`),
 lines 460–463, 468–501, 644–655, 722, 730, 738.
 -/
 

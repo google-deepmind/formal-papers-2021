@@ -24,7 +24,7 @@ This module proves **Theorem 4.6 (`thm:disc-to-cont`, line 563)** from Section 4
 (`sec:ConvergenceDiscreteProblem`) of `TDFlows-JSCV6.tex`
 (`arXiv:2106.00953v1`), together with the corresponding uniform $C^m$/Hölder estimates and
 $\mathcal{O}(1/N)$ convergence for the shifted second-component corrector
-`discreteCell2D v σ N (shiftedVel2 v (1 / N))` used in Section 4.4 (`Remark 4.3`):
+`discreteCell2D v σ N (shiftedVel2 v (1 / N))` used in Section 4.4 (`Remark 4.4`):
 
 1. **Exact error representation**: `discreteCell2D_sub_eq_discContResidual` expresses
    `χ_c - discreteCell2D v σ N (v.val c)` as `discreteCell2D v σ N (discContResidual v σ hσ c N)`.
@@ -51,7 +51,7 @@ $\mathcal{O}(1/N)$ convergence for the shifted second-component corrector
 
 * Compiled source `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`),
   Section 4.3 (`sec:ConvergenceDiscreteProblem`), Theorem 4.6 (`thm:disc-to-cont`, line 563),
-  and the Remark 4.2/4.3 second-component cell approximation at line 743.
+  and the Remark 4.4 second-component cell approximation at line 743.
 * Formalization notes: None.
 -/
 
@@ -64,7 +64,7 @@ open scoped ContDiff ENNReal NNReal Real Topology
 
 namespace Papers.arxiv_2106_00953
 
-/-! ### 1. Exact Error Representation and Theorem 4.2 (`thm:disc-to-cont`) -/
+/-! ### 1. Exact Error Representation and Theorem 4.6 (`thm:disc-to-cont`) -/
 
 section Theorem4_2
 
@@ -171,7 +171,7 @@ theorem theorem_4_2 (v : VelocityField 2) {σ : ℝ} (hσ : σ ≠ 0) {α : ℝ�
           discreteCell1 v σ N p) ≤ C / (N : ℝ) := by
   simpa only [discreteCell1_apply] using discreteCell2D_converges_holder v hσ 0 2 6 hα
 
-/-- Uniform $L^\infty$ ($\mathcal{O}(1/N)$) convergence corollary of Theorem 4.2 for
+/-- Uniform $L^\infty$ ($\mathcal{O}(1/N)$) convergence corollary of Theorem 4.6 for
 `discreteCell1 v σ N`. -/
 theorem supNorm_discreteCell1_sub_le (v : VelocityField 2) {σ : ℝ} (hσ : σ ≠ 0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {N : ℕ}, 0 < N →
@@ -195,7 +195,7 @@ theorem discreteCell2D_uniform_norm_iteratedFDeriv_le (v : VelocityField 2) {σ 
 
 end Theorem4_2
 
-/-! ### 2. Shifted Second-Component Cell Approximation (Remark 4.3) -/
+/-! ### 2. Shifted Second-Component Cell Approximation (Remark 4.4) -/
 
 section ShiftedSecondComponent
 
@@ -560,7 +560,7 @@ private lemma norm_iteratedFDeriv_shiftedVel2_sub_lift_le (v : VelocityField 2) 
       ≤ dt * ∫ u : ℝ, L m u ∂ν := mul_le_mul_of_nonneg_left hnorm_int hdt_pos.le
     _ = BD m / (N : ℝ) := by rw [hLm]; dsimp only [dt]; ring
 
-/-- **Shifted second-component cell convergence (`Remark 4.3`)**:
+/-- **Shifted second-component cell convergence (`Remark 4.4`)**:
 `discreteCell2D v σ N (shiftedVel2 v (1 / N))` converges to
 $\chi_2 = \text{continuousCellCorrector } \mathbf{v}\,\sigma\,1$ in
 `spaceTimeHolderNorm 2 6 α` at rate $\mathcal{O}(1/N)$, uniformly in $N \ge 1$. -/
@@ -635,7 +635,7 @@ theorem discreteCell2D_shiftedVel2_converges (v : VelocityField 2) {σ : ℝ} (h
   dsimp only [Ctot]
   ring
 
-/-- Uniform $L^\infty$ ($\mathcal{O}(1/N)$) convergence corollary of Remark 4.3 for
+/-- Uniform $L^\infty$ ($\mathcal{O}(1/N)$) convergence corollary of Remark 4.4 for
 `discreteCell2D v σ N (shiftedVel2 v (1 / N))`. -/
 theorem supNorm_discreteCell2D_shiftedVel2_sub_le (v : VelocityField 2) {σ : ℝ} (hσ : σ ≠ 0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {N : ℕ}, 0 < N →

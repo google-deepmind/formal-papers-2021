@@ -11,10 +11,10 @@ module
    original authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2112_00792.BorderLST
 public import Papers.arxiv_2112_00792.CircuitCompose
 public import Papers.arxiv_2112_00792.DeterminantalHardness
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Papers.arxiv_2112_00792.BorderLST
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Nat.Log
 import Mathlib.Tactic.FieldSimp
@@ -648,13 +648,10 @@ theorem totalDegree_imm_pow {F : Type*} [Field F] {w d : ℕ} [NeZero w] (_hw : 
 @[expose] def immVarEquiv (w d : ℕ) : Fin (d * (w * w)) ≃ Fin d × Fin w × Fin w :=
   finProdFinEquiv.symm.trans (Equiv.prodCongr (Equiv.refl (Fin d)) finProdFinEquiv.symm)
 
-/-- Lifting a border `SPFormula` for a nonzero polynomial `f ∈ determinantalIdeal F n m r` to a
-border `SPFormula` for `IMM_{w, d}` (without any `p^k` Frobenius power!) whenever `char(F) = 0` or
-`f.totalDegree < char(F)`. -/
-theorem proj_to_imm_formula_of_char_zero_or_gt_deg {F : Type*} [Field F] {n m r w d : ℕ}
-    [NeZero w] {f : MvPolynomial (Fin n × Fin m) F}
+private theorem proj_to_imm_formula_of_char_zero_or_gt_deg_div {F : Type*} [Field F]
+    {n m r w d : ℕ} [NeZero w] {f : MvPolynomial (Fin n × Fin m) F}
     (hf_mem : f ∈ determinantalIdeal F n m r) (hf_ne : f ≠ 0)
-    (hchar : ringChar F = 0 ∨ f.totalDegree < ringChar F)
+    (hchar : ringChar F = 0 ∨ f.totalDegree < d * ringChar F)
     (hw : 1 ≤ w) (hd : 1 ≤ d) (hwd : w * (d - 1) + 2 ≤ r)
     {Ψ : SPFormula F⸨X⸩ (n * m)}
     (hΨ_approx : Approximates (rename finProdFinEquiv.symm Ψ.polynomial) f) :
@@ -696,7 +693,7 @@ theorem proj_to_imm_formula_of_char_zero_or_gt_deg {F : Type*} [Field F] {n m r 
       (imm F w d) := by
     by_cases hp0 : ringChar F = 0
     · simpa [hp0] using hΦ_exact
-    · have hlt : f.totalDegree < ringChar F := hchar.resolve_left hp0
+    · have hlt : f.totalDegree < d * ringChar F := hchar.resolve_left hp0
       have hdeg_le : ((imm F w d) ^ ((ringChar F) ^ k)).totalDegree ≤ f.totalDegree := by
         have h1 := totalDegree_le_of_approximates (by simpa [hp0] using hΦ_exact)
         have h2 : (Φ.eval (MvPolynomial.map (HahnSeries.C : F →+* F⸨X⸩) f)).totalDegree ≤
@@ -720,8 +717,8 @@ theorem proj_to_imm_formula_of_char_zero_or_gt_deg {F : Type*} [Field F] {n m r 
           calc ringChar F = (ringChar F) ^ 1 := (pow_one _).symm
             _ ≤ (ringChar F) ^ k :=
               Nat.pow_le_pow_right (Nat.pos_of_ne_zero hp0) (Nat.pos_of_ne_zero hkne)
-        have hmul : ringChar F ≤ d * (ringChar F) ^ k :=
-          hpow.trans (Nat.le_mul_of_pos_left _ hd)
+        have hmul : d * ringChar F ≤ d * (ringChar F) ^ k :=
+          Nat.mul_le_mul_left d hpow
         omega
       simpa [hp0, hk0] using hΦ_exact
   -- Step 3: replace exact oracle `f` by approximate oracle `h` lifting `Ψ`.
@@ -762,6 +759,24 @@ theorem proj_to_imm_formula_of_char_zero_or_gt_deg {F : Type*} [Field F] {n m r 
         Equiv.self_comp_symm, MvPolynomial.rename_id, AlgHom.id_apply]
     rw [hΘ_poly]
     exact happrox
+
+/-- Lifting a border `SPFormula` for a nonzero polynomial `f ∈ determinantalIdeal F n m r` to a
+border `SPFormula` for `IMM_{w, d}` (without any `p^k` Frobenius power!) whenever `char(F) = 0` or
+`f.totalDegree < char(F)`. -/
+theorem proj_to_imm_formula_of_char_zero_or_gt_deg {F : Type*} [Field F] {n m r w d : ℕ}
+    [NeZero w] {f : MvPolynomial (Fin n × Fin m) F}
+    (hf_mem : f ∈ determinantalIdeal F n m r) (hf_ne : f ≠ 0)
+    (hchar : ringChar F = 0 ∨ f.totalDegree < ringChar F)
+    (hw : 1 ≤ w) (hd : 1 ≤ d) (hwd : w * (d - 1) + 2 ≤ r)
+    {Ψ : SPFormula F⸨X⸩ (n * m)}
+    (hΨ_approx : Approximates (rename finProdFinEquiv.symm Ψ.polynomial) f) :
+    ∃ Θ : SPFormula F⸨X⸩ (d * (w * w)),
+      Θ.productDepth ≤ Ψ.productDepth ∧
+      Θ.nodeCount ≤ Ψ.nodeCount * (d * (w * w) + 2) + 2 ∧
+      Approximates (rename (immVarEquiv w d) Θ.polynomial) (imm F w d) :=
+  proj_to_imm_formula_of_char_zero_or_gt_deg_div hf_mem hf_ne
+    (hchar.imp id fun hlt => lt_of_lt_of_le hlt (Nat.le_mul_of_pos_left _ hd))
+    hw hd hwd hΨ_approx
 
 end DetIdealToIMM
 
@@ -844,12 +859,10 @@ private theorem smCost_le_two_pow (d : ℕ) (hd : 1 ≤ d) :
         have h1 : 2 ≤ d + 1 := by omega
         nlinarith
 
-/-- Strong formula lower bound for nonzero elements of `determinantalIdeal F n m r`, with
-explicit exponent `1 + 1 / (4 * 4^Δ)` whenever `32 * Δ * 4^Δ ≤ Nat.log 2 (Nat.log 2 r)`. -/
-theorem const_depth_det_ideal_lb_formula_sharp {F : Type*} [Field F] {n m r Δ : ℕ}
+private theorem const_depth_det_ideal_lb_formula_sharp_aux {F : Type*} [Field F] {n m r Δ : ℕ}
     {f : MvPolynomial (Fin n × Fin m) F}
     (hf_mem : f ∈ determinantalIdeal F n m r) (hf_ne : f ≠ 0)
-    (hchar : ringChar F = 0 ∨ f.totalDegree < ringChar F)
+    (hchar : ringChar F = 0 ∨ f.totalDegree < Nat.sqrt (Nat.log 2 r) * ringChar F)
     (hΔ : 1 ≤ Δ) (hr_large : 32 * Δ * 4 ^ Δ ≤ Nat.log 2 (Nat.log 2 r))
     {Φ : SPFormula F⸨X⸩ (n * m)} (hΦΔ : Φ.productDepth ≤ Δ)
     (hΦ_approx : Approximates (rename finProdFinEquiv.symm Φ.polynomial) f) :
@@ -906,7 +919,8 @@ theorem const_depth_det_ideal_lb_formula_sharp {F : Type*} [Field F] {n m r Δ :
   -- Lift `Φ` to a border formula `Θ` for `IMM_{w, d}`.
   have : NeZero w := ⟨by omega⟩
   obtain ⟨Θ, hΘΔ, hΘ_size, hΘ_approx⟩ :=
-    proj_to_imm_formula_of_char_zero_or_gt_deg hf_mem hf_ne hchar hw_pos hd_pos hwd_le_r hΦ_approx
+    proj_to_imm_formula_of_char_zero_or_gt_deg_div hf_mem hf_ne hchar hw_pos hd_pos hwd_le_r
+      hΦ_approx
   have hlb := lst_border_lb_formula (immVarEquiv w d) hk_ge_10d le_rfl hΔ
     (hΘΔ.trans hΦΔ) hΘ_approx
   -- Bound `smCost d ^ Δ ≤ 2 ^ k` and `Θ.nodeCount ≤ 2 ^ (3 * k) * Φ.nodeCount`.
@@ -1072,6 +1086,25 @@ theorem const_depth_det_ideal_lb_formula_sharp {F : Type*} [Field F] {n m r Δ :
     _ ≤ (k : ℝ) * ((d : ℝ) ^ (1 / ((4 : ℝ) ^ Δ - 1)) / 20 - 9 / 2) := by
         gcongr
 
+/-- Strong formula lower bound for nonzero elements of `determinantalIdeal F n m r`, with
+explicit exponent `1 + 1 / (4 * 4^Δ)` whenever `32 * Δ * 4^Δ ≤ Nat.log 2 (Nat.log 2 r)`. -/
+theorem const_depth_det_ideal_lb_formula_sharp {F : Type*} [Field F] {n m r Δ : ℕ}
+    {f : MvPolynomial (Fin n × Fin m) F}
+    (hf_mem : f ∈ determinantalIdeal F n m r) (hf_ne : f ≠ 0)
+    (hchar : ringChar F = 0 ∨ f.totalDegree < ringChar F)
+    (hΔ : 1 ≤ Δ) (hr_large : 32 * Δ * 4 ^ Δ ≤ Nat.log 2 (Nat.log 2 r))
+    {Φ : SPFormula F⸨X⸩ (n * m)} (hΦΔ : Φ.productDepth ≤ Δ)
+    (hΦ_approx : Approximates (rename finProdFinEquiv.symm Φ.polynomial) f) :
+    (2 : ℝ) ^ ((Nat.log 2 r : ℝ) ^ (1 + 1 / (4 * (4 : ℝ) ^ Δ))) ≤ Φ.nodeCount := by
+  have hd_pos : 1 ≤ Nat.sqrt (Nat.log 2 r) := by
+    have h4 : 4 ≤ 4 ^ Δ := by simpa using (Nat.pow_le_pow_right (by omega : 0 < 4) hΔ)
+    have hlogL : 1 ≤ Nat.log 2 (Nat.log 2 r) := by nlinarith
+    have hL0 : Nat.log 2 r ≠ 0 := by intro h0; simp [h0] at hlogL
+    exact Nat.sqrt_pos.2 (Nat.pos_of_ne_zero hL0)
+  exact const_depth_det_ideal_lb_formula_sharp_aux hf_mem hf_ne
+    (hchar.imp id fun hlt => lt_of_lt_of_le hlt (Nat.le_mul_of_pos_left _ hd_pos))
+    hΔ hr_large hΦΔ hΦ_approx
+
 /-- **Lemma `lem:const depth det ideal lb` (formula form)** (Andrews–Forbes §6.2):
 with universal constant `c = 5`, any product-depth-`Δ` border formula for a nonzero polynomial
 `f ∈ determinantalIdeal F n m r` (with `char(F) = 0` or `deg(f) < char(F)`) has node count at
@@ -1099,21 +1132,17 @@ theorem const_depth_det_ideal_lb_formula {F : Type*} [Field F] {n m r Δ : ℕ}
       (by linarith [show (0 : ℝ) < (4 : ℝ) ^ Δ by positivity])
   linarith
 
-/-- **Lemma `lem:const depth det ideal lb` (simple circuit form)** (Andrews–Forbes §6.2):
-with universal constant `c = 5`, any simple product-depth-`Δ` border `ΣΠ` circuit `C` for a nonzero
-polynomial `f ∈ determinantalIdeal F n m r` (with `char(F) = 0` or `deg(f) < char(F)`) satisfies
-`2 ^ ((log_2 r) ^ (1 + exp(-5 * Δ))) ≤ C.size + n * m + 1`. -/
-theorem const_depth_det_ideal_lb_circuit {F : Type*} [Field F] {n m r Δ : ℕ}
-    {f : MvPolynomial (Fin n × Fin m) F}
+private theorem const_depth_det_ideal_lb_circuit_of_mul_char {F : Type*} [Field F]
+    {n m r Δ : ℕ} {f : MvPolynomial (Fin n × Fin m) F}
     (hf_mem : f ∈ determinantalIdeal F n m r) (hf_ne : f ≠ 0)
-    (hchar : ringChar F = 0 ∨ f.totalDegree < ringChar F)
+    (hchar : ringChar F = 0 ∨ f.totalDegree < Nat.sqrt (Nat.log 2 r) * ringChar F)
     (hΔ : 1 ≤ Δ) (hr_large : 32 * Δ * 4 ^ Δ ≤ Nat.log 2 (Nat.log 2 r))
     {C : SPCircuit F⸨X⸩ (n * m)} (hC : C.IsSimple) (hCΔ : C.productDepth ≤ Δ)
     (hC_approx : Approximates (rename finProdFinEquiv.symm C.polynomial) f) :
     (2 : ℝ) ^ ((Nat.log 2 r : ℝ) ^ (1 + Real.exp (-5 * (Δ : ℝ)))) ≤
       (C.size + n * m + 1 : ℝ) := by
   set L := Nat.log 2 r
-  have hsharp := const_depth_det_ideal_lb_formula_sharp hf_mem hf_ne hchar hΔ hr_large
+  have hsharp := const_depth_det_ideal_lb_formula_sharp_aux hf_mem hf_ne hchar hΔ hr_large
     ((SPCircuit.productDepth_toSPFormula_le C).trans hCΔ)
     (by simpa [SPCircuit.polynomial_toSPFormula] using hC_approx)
   have hnode : (C.toSPFormula.nodeCount : ℝ) ≤ (C.size + n * m + 1 : ℝ) ^ (2 * Δ + 1) := by
@@ -1182,6 +1211,28 @@ theorem const_depth_det_ideal_lb_circuit {F : Type*} [Field F] {n m r Δ : ℕ}
     _ = (L : ℝ) ^ (1 + 1 / (4 * (4 : ℝ) ^ Δ)) := by
         rw [← Real.rpow_add hL_pos]; congr 1; ring
 
+/-- **Lemma `lem:const depth det ideal lb` (simple circuit form)** (Andrews–Forbes §6.2):
+with universal constant `c = 5`, any simple product-depth-`Δ` border `ΣΠ` circuit `C` for a nonzero
+polynomial `f ∈ determinantalIdeal F n m r` (with `char(F) = 0` or `deg(f) < char(F)`) satisfies
+`2 ^ ((log_2 r) ^ (1 + exp(-5 * Δ))) ≤ C.size + n * m + 1`. -/
+theorem const_depth_det_ideal_lb_circuit {F : Type*} [Field F] {n m r Δ : ℕ}
+    {f : MvPolynomial (Fin n × Fin m) F}
+    (hf_mem : f ∈ determinantalIdeal F n m r) (hf_ne : f ≠ 0)
+    (hchar : ringChar F = 0 ∨ f.totalDegree < ringChar F)
+    (hΔ : 1 ≤ Δ) (hr_large : 32 * Δ * 4 ^ Δ ≤ Nat.log 2 (Nat.log 2 r))
+    {C : SPCircuit F⸨X⸩ (n * m)} (hC : C.IsSimple) (hCΔ : C.productDepth ≤ Δ)
+    (hC_approx : Approximates (rename finProdFinEquiv.symm C.polynomial) f) :
+    (2 : ℝ) ^ ((Nat.log 2 r : ℝ) ^ (1 + Real.exp (-5 * (Δ : ℝ)))) ≤
+      (C.size + n * m + 1 : ℝ) := by
+  have hd_pos : 1 ≤ Nat.sqrt (Nat.log 2 r) := by
+    have h4 : 4 ≤ 4 ^ Δ := by simpa using (Nat.pow_le_pow_right (by omega : 0 < 4) hΔ)
+    have hlogL : 1 ≤ Nat.log 2 (Nat.log 2 r) := by nlinarith
+    have hL0 : Nat.log 2 r ≠ 0 := by intro h0; simp [h0] at hlogL
+    exact Nat.sqrt_pos.2 (Nat.pos_of_ne_zero hL0)
+  exact const_depth_det_ideal_lb_circuit_of_mul_char hf_mem hf_ne
+    (hchar.imp id fun hlt => lt_of_lt_of_le hlt (Nat.le_mul_of_pos_left _ hd_pos))
+    hΔ hr_large hC hCΔ hC_approx
+
 end DetIdealLowerBound
 
 /-! ### 4. Lemma `lem:small depth matrix generator` -/
@@ -1205,14 +1256,14 @@ theorem log_matrixGenRank (s Δ : ℕ) :
 /-- **Lemma `lem:small depth matrix generator`** (Andrews–Forbes §6.2):
 with universal constant `c = 10`, let `r = matrixGenRank s Δ` (so
 `r = 2 ^ ⌈(log_2 s + 1) ^ (1 - exp(-10 * Δ))⌉`). Over any field `F` with `char(F) = 0` or
-`(3 * s) ^ ((2 * Δ + 1) * Δ) < char(F)`, for any `n ≤ s` and `M = ceilSqrt n`, whenever `s` is
+`s ^ Δ < char(F)`, for any `n ≤ s` and `M = ceilSqrt n`, whenever `s` is
 large enough that `32 * Δ * 4 ^ Δ ≤ Nat.log 2 (Nat.log 2 r)` and
 `4 ≤ (log_2 s + 1) ^ (exp(-5 * Δ) / 2)`, the degree-2 generator
 `rectMatMulGen F M (r - 1) n (le_ceilSqrt_sq n)` is a hitting set generator for
 `borderSPCircuitClass F n s Δ`. -/
 theorem small_depth_matrix_generator {F : Type*} [Field F] {n s Δ : ℕ}
     (hΔ : 1 ≤ Δ) (hn1 : 1 ≤ n) (hns : n ≤ s)
-    (hchar : ringChar F = 0 ∨ (3 * s) ^ ((2 * Δ + 1) * Δ) < ringChar F)
+    (hchar : ringChar F = 0 ∨ s ^ Δ < ringChar F)
     (hr_large : 32 * Δ * 4 ^ Δ ≤ Nat.log 2 (Nat.log 2 (matrixGenRank s Δ)))
     (hs_large : (4 : ℝ) ≤ ((Nat.log 2 s + 1 : ℕ) : ℝ) ^ (Real.exp (-5 * (Δ : ℝ)) / 2)) :
     IsHittingSetGenerator (borderSPCircuitClass F n s Δ)
@@ -1299,21 +1350,37 @@ theorem small_depth_matrix_generator {F : Type*} [Field F] {n s Δ : ℕ}
   have hCPad_approx : Approximates (rename finProdFinEquiv.symm CPad.polynomial) fPad := by
     rw [hCPad_poly]
     exact approximates_rename _ hC_approx
-  -- 4. Degree bound `fPad.totalDegree ≤ (3 * s) ^ ((2 * Δ + 1) * Δ)`.
-  have hfPad_deg : fPad.totalDegree ≤ (3 * s) ^ ((2 * Δ + 1) * Δ) := by
-    have hbase : C.size + n + 1 ≤ 3 * s := by omega
-    have hexp : (2 * C.productDepth + 1) * C.productDepth ≤ (2 * Δ + 1) * Δ := by nlinarith
+  -- 4. Degree bound `fPad.totalDegree ≤ (2 * s) ^ Δ < Nat.sqrt (Nat.log 2 r) * ringChar F`.
+  have hfPad_deg : fPad.totalDegree ≤ (2 * s) ^ Δ := by
+    have hbase : C.size + n ≤ 2 * s := by omega
     calc fPad.totalDegree ≤ f.totalDegree := MvPolynomial.totalDegree_rename_le _ _
       _ ≤ C.polynomial.totalDegree := totalDegree_le_of_approximates hC_approx
-      _ ≤ (C.size + n + 1) ^ ((2 * C.productDepth + 1) * C.productDepth) :=
-          totalDegree_spCircuit_polynomial_le hC_simple
-      _ ≤ (3 * s) ^ ((2 * Δ + 1) * Δ) :=
-          (Nat.pow_le_pow_left hbase _).trans
-            (Nat.pow_le_pow_right (by omega : 1 ≤ 3 * s) hexp)
-  have hchar_f : ringChar F = 0 ∨ fPad.totalDegree < ringChar F :=
-    hchar.imp id fun hlt => lt_of_le_of_lt hfPad_deg hlt
-  -- 5. Apply `const_depth_det_ideal_lb_circuit` and derive a contradiction with `C.size ≤ s`.
-  have hlb := const_depth_det_ideal_lb_circuit hfPad_mem hfPad_ne hchar_f hΔ hr_large
+      _ ≤ (C.size + n) ^ C.productDepth := totalDegree_spCircuit_polynomial_le hC_simple
+      _ ≤ (2 * s) ^ C.productDepth := Nat.pow_le_pow_left hbase _
+      _ ≤ (2 * s) ^ Δ := Nat.pow_le_pow_right (by omega : 0 < 2 * s) hC_depth
+  have h2Δ_le_sqrt : 2 ^ Δ ≤ Nat.sqrt (Nat.log 2 r) := by
+    set L := Nat.log 2 r
+    have h4Δ_pos : 4 ≤ 4 ^ Δ := by simpa using (Nat.pow_le_pow_right (by omega : 0 < 4) hΔ)
+    have hlogL_ge : 128 ≤ Nat.log 2 L := by nlinarith
+    have hL_ge_pow : 2 ^ (32 * Δ * 4 ^ Δ) ≤ L := by
+      have hL0 : L ≠ 0 := by intro h0; simp [h0] at hlogL_ge
+      exact (Nat.pow_le_pow_right (by omega) hr_large).trans (Nat.pow_log_le_self 2 hL0)
+    have hd_ge_pow : 2 ^ (16 * Δ * 4 ^ Δ) ≤ Nat.sqrt L := by
+      rw [Nat.le_sqrt]
+      calc 2 ^ (16 * Δ * 4 ^ Δ) * 2 ^ (16 * Δ * 4 ^ Δ)
+          = 2 ^ (32 * Δ * 4 ^ Δ) := by rw [← pow_add]; congr 1; ring
+        _ ≤ L := hL_ge_pow
+    exact (Nat.pow_le_pow_right (by omega) (by nlinarith)).trans hd_ge_pow
+  have hchar_f : ringChar F = 0 ∨ fPad.totalDegree < Nat.sqrt (Nat.log 2 r) * ringChar F :=
+    hchar.imp id fun hlt => by
+      have hmul_lt : 2 ^ Δ * s ^ Δ < 2 ^ Δ * ringChar F :=
+        Nat.mul_lt_mul_of_pos_left hlt (Nat.two_pow_pos Δ)
+      have hmul_le : 2 ^ Δ * ringChar F ≤ Nat.sqrt (Nat.log 2 r) * ringChar F :=
+        Nat.mul_le_mul_right _ h2Δ_le_sqrt
+      rw [mul_pow] at hfPad_deg
+      exact lt_of_le_of_lt hfPad_deg (lt_of_lt_of_le hmul_lt hmul_le)
+  -- 5. Apply `const_depth_det_ideal_lb_circuit_of_mul_char` and contradict `C.size ≤ s`.
+  have hlb := const_depth_det_ideal_lb_circuit_of_mul_char hfPad_mem hfPad_ne hchar_f hΔ hr_large
     hCPad_simple hCPad_depth hCPad_approx
   rw [hCPad_size] at hlb
   -- Bound `C.size + M * M + 1 ≤ 6 * s`.

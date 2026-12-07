@@ -1,5 +1,7 @@
 # An Optimal Engagement Zone Avoidance Scenario in 2-D
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the planar engagement-zone avoidance optimal control problems, Pontryagin
 necessary conditions, closed-form boundary and interior feedback laws, cross-scenario comparisons,
 and benchmark trajectory properties from `arXiv:2111.05904`, verified under standard Lean axioms
@@ -139,7 +141,7 @@ trajectories satisfying the paper's standing assumptions and the corresponding a
 - **Title**: *An Optimal Engagement Zone Avoidance Scenario in 2-D*
 - **Author(s)**: Isaac E. Weintraub, Alexander Von Moll, Christian Carrizales, Nicholas Hanlon, Zachariah Fuchs
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2111.05904 (`arXiv:2111.05904`); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2111.05904 (`arXiv:2111.05904v2`); arXiv math.OC (2021)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

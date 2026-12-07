@@ -1,5 +1,7 @@
 # Formalization of *Estimating and increasing the structural robustness of a network*
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Silvia Noschese and Lothar Reichel, *Estimating and increasing the structural robustness of a network* (`arXiv:2103.00247v2`, submitted `2021-02-27`, revised `2021-10-05`).
 
 ## Formalization Notes

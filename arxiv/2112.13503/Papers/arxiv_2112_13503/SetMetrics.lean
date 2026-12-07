@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Serry, Jun Liu, "Under-Approximate
-   Reachability Analysis for a Class of Linear Systems with Inputs", arXiv:2112.13503 (v1),
+   Reachability Analysis for a Class of Linear Systems with Inputs", arXiv:2112.13503 (v5),
    https://arxiv.org/abs/2112.13503. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Topology.MetricSpace.Thickening
 This module formalizes the Hausdorff distance induced by an arbitrary definite seminorm on
 $\mathbb{R}^n$, its closed-ball thickening formula, and Lemma 4 (`lem:HausdorffDistance`) from
 Section II of Mohamed Serry and Jun Liu, *"Under-Approximate Reachability Analysis for a Class of
-Linear Systems with Inputs"* (`arXiv:2112.13503v1`), under standard Lean axioms.
+Linear Systems with Inputs"* (`arXiv:2112.13503v5`), under standard Lean axioms.
 
 ## Main declarations
 

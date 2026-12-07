@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jayadev S. Athreya, David Aulicino, Harry
-   Richman, "Counting Tripods on the Torus", arXiv:2111.01891v7,
+   Richman, "Counting Tripods on the Torus", arXiv:2111.01891v1,
    https://arxiv.org/abs/2111.01891, DOI: https://doi.org/10.1007/s40598-022-00216-z. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -45,11 +45,11 @@ length and argument identities, and boundary and orientation witnesses for trian
 Corresponds to Section 2 (`\label{sec:fermat}`, `\label{sec:inscribed}`,
 `\label{thm:tripod-triangle}`, `\label{lemma:length}`, `\eqref{eq:tripodlength}`,
 `\eqref{eq:tripod-arg}`) of `Tripods_on_the_Torus_v7.tex`
-(`Tripods_on_the_Torus_v7.tex`, `arXiv:2111.01891v7`).
+(`Tripods_on_the_Torus_v7.tex`, `arXiv:2111.01891v1`).
 
 ## Source notes
 
-Two statement discrepancies in Section 2 of `arXiv:2111.01891v7` (`Tripods_on_the_Torus_v7.tex`):
+Two statement discrepancies in Section 2 of `arXiv:2111.01891v1` (`Tripods_on_the_Torus_v7.tex`):
 1. In `\label{thm:tripod-triangle}` (lines 301–322) and `\label{lemma:length}`
    (`\eqref{eq:tripod-arg}`, lines 325–342), allowing an angle equal to `2π / 3` collapses the
    Fermat minimizer to the `2π / 3` vertex, so no strict tripod with `2π / 3` ray angles exists

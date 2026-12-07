@@ -43,13 +43,13 @@ Ceballos and Towers (`arXiv:2105.06797v1`), under standard Lean axioms:
 ## Formalization Notes
 
 - Section 5, concluding remark (`arXiv:2105.06797v1`, `main.tex` line 1039): cites `L_3` of
-  Table 3 (``) as a complex Leibniz algebra with `α ≠ β`,
+  Table 3 as a complex Leibniz algebra with `α ≠ β`,
   whereas `Table3L3.alpha_eq` and `Table3L3.beta_eq` establish `α = β = 2` (consistent with the
   values `α = 2, β = 2` printed in Table 3 itself, whereas Table 1 `L_3` is the table entry
   listing `α = 2 ≠ 1 = β`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_06797
 
@@ -96,6 +96,32 @@ instance : SMul F (Table3L3 F) where
 @[simp] private lemma smul_def (c : F) (a : Table3L3 F) :
     c • a = ⟨c * a.x1, c * a.x2, c * a.x3, c * a.x4, c * a.x5⟩ := rfl
 
+@[simp] theorem zero_x1 : (0 : Table3L3 F).x1 = 0 := rfl
+@[simp] theorem zero_x2 : (0 : Table3L3 F).x2 = 0 := rfl
+@[simp] theorem zero_x3 : (0 : Table3L3 F).x3 = 0 := rfl
+@[simp] theorem zero_x4 : (0 : Table3L3 F).x4 = 0 := rfl
+@[simp] theorem zero_x5 : (0 : Table3L3 F).x5 = 0 := rfl
+@[simp] theorem add_x1 (a b : Table3L3 F) : (a + b).x1 = a.x1 + b.x1 := rfl
+@[simp] theorem add_x2 (a b : Table3L3 F) : (a + b).x2 = a.x2 + b.x2 := rfl
+@[simp] theorem add_x3 (a b : Table3L3 F) : (a + b).x3 = a.x3 + b.x3 := rfl
+@[simp] theorem add_x4 (a b : Table3L3 F) : (a + b).x4 = a.x4 + b.x4 := rfl
+@[simp] theorem add_x5 (a b : Table3L3 F) : (a + b).x5 = a.x5 + b.x5 := rfl
+@[simp] theorem neg_x1 (a : Table3L3 F) : (-a).x1 = -a.x1 := rfl
+@[simp] theorem neg_x2 (a : Table3L3 F) : (-a).x2 = -a.x2 := rfl
+@[simp] theorem neg_x3 (a : Table3L3 F) : (-a).x3 = -a.x3 := rfl
+@[simp] theorem neg_x4 (a : Table3L3 F) : (-a).x4 = -a.x4 := rfl
+@[simp] theorem neg_x5 (a : Table3L3 F) : (-a).x5 = -a.x5 := rfl
+@[simp] theorem sub_x1 (a b : Table3L3 F) : (a - b).x1 = a.x1 - b.x1 := rfl
+@[simp] theorem sub_x2 (a b : Table3L3 F) : (a - b).x2 = a.x2 - b.x2 := rfl
+@[simp] theorem sub_x3 (a b : Table3L3 F) : (a - b).x3 = a.x3 - b.x3 := rfl
+@[simp] theorem sub_x4 (a b : Table3L3 F) : (a - b).x4 = a.x4 - b.x4 := rfl
+@[simp] theorem sub_x5 (a b : Table3L3 F) : (a - b).x5 = a.x5 - b.x5 := rfl
+@[simp] theorem smul_x1 (c : F) (a : Table3L3 F) : (c • a).x1 = c * a.x1 := rfl
+@[simp] theorem smul_x2 (c : F) (a : Table3L3 F) : (c • a).x2 = c * a.x2 := rfl
+@[simp] theorem smul_x3 (c : F) (a : Table3L3 F) : (c • a).x3 = c * a.x3 := rfl
+@[simp] theorem smul_x4 (c : F) (a : Table3L3 F) : (c • a).x4 = c * a.x4 := rfl
+@[simp] theorem smul_x5 (c : F) (a : Table3L3 F) : (c • a).x5 = c * a.x5 := rfl
+
 instance : AddCommGroup (Table3L3 F) where
   add_assoc a b c := by ext <;> simp [add_assoc]
   zero_add a := by ext <;> simp
@@ -129,6 +155,13 @@ instance : Bracket (Table3L3 F) (Table3L3 F) where
         x3 := a.x1 * b.x1 + 2 * (a.x3 * b.x4)
         x4 := 0
         x5 := 0 } := rfl
+
+@[simp] theorem bracket_x1 (a b : Table3L3 F) : ⁅a, b⁆.x1 = a.x1 * b.x4 - a.x4 * b.x1 := rfl
+@[simp] theorem bracket_x2 (a b : Table3L3 F) : ⁅a, b⁆.x2 = a.x2 * b.x5 := rfl
+@[simp] theorem bracket_x3 (a b : Table3L3 F) :
+    ⁅a, b⁆.x3 = a.x1 * b.x1 + 2 * (a.x3 * b.x4) := rfl
+@[simp] theorem bracket_x4 (a b : Table3L3 F) : ⁅a, b⁆.x4 = 0 := rfl
+@[simp] theorem bracket_x5 (a b : Table3L3 F) : ⁅a, b⁆.x5 = 0 := rfl
 
 instance : RightLeibnizRing (Table3L3 F) where
   add_lie a b c := by ext <;> simp <;> ring
@@ -401,6 +434,37 @@ instance : SMul F (Table5L3 F) where
 @[simp] private lemma smul_def (c : F) (a : Table5L3 F) :
     c • a = ⟨c * a.x1, c * a.x2, c * a.x3, c * a.x4, c * a.x5, c * a.x6⟩ := rfl
 
+@[simp] theorem zero_x1 : (0 : Table5L3 F).x1 = 0 := rfl
+@[simp] theorem zero_x2 : (0 : Table5L3 F).x2 = 0 := rfl
+@[simp] theorem zero_x3 : (0 : Table5L3 F).x3 = 0 := rfl
+@[simp] theorem zero_x4 : (0 : Table5L3 F).x4 = 0 := rfl
+@[simp] theorem zero_x5 : (0 : Table5L3 F).x5 = 0 := rfl
+@[simp] theorem zero_x6 : (0 : Table5L3 F).x6 = 0 := rfl
+@[simp] theorem add_x1 (a b : Table5L3 F) : (a + b).x1 = a.x1 + b.x1 := rfl
+@[simp] theorem add_x2 (a b : Table5L3 F) : (a + b).x2 = a.x2 + b.x2 := rfl
+@[simp] theorem add_x3 (a b : Table5L3 F) : (a + b).x3 = a.x3 + b.x3 := rfl
+@[simp] theorem add_x4 (a b : Table5L3 F) : (a + b).x4 = a.x4 + b.x4 := rfl
+@[simp] theorem add_x5 (a b : Table5L3 F) : (a + b).x5 = a.x5 + b.x5 := rfl
+@[simp] theorem add_x6 (a b : Table5L3 F) : (a + b).x6 = a.x6 + b.x6 := rfl
+@[simp] theorem neg_x1 (a : Table5L3 F) : (-a).x1 = -a.x1 := rfl
+@[simp] theorem neg_x2 (a : Table5L3 F) : (-a).x2 = -a.x2 := rfl
+@[simp] theorem neg_x3 (a : Table5L3 F) : (-a).x3 = -a.x3 := rfl
+@[simp] theorem neg_x4 (a : Table5L3 F) : (-a).x4 = -a.x4 := rfl
+@[simp] theorem neg_x5 (a : Table5L3 F) : (-a).x5 = -a.x5 := rfl
+@[simp] theorem neg_x6 (a : Table5L3 F) : (-a).x6 = -a.x6 := rfl
+@[simp] theorem sub_x1 (a b : Table5L3 F) : (a - b).x1 = a.x1 - b.x1 := rfl
+@[simp] theorem sub_x2 (a b : Table5L3 F) : (a - b).x2 = a.x2 - b.x2 := rfl
+@[simp] theorem sub_x3 (a b : Table5L3 F) : (a - b).x3 = a.x3 - b.x3 := rfl
+@[simp] theorem sub_x4 (a b : Table5L3 F) : (a - b).x4 = a.x4 - b.x4 := rfl
+@[simp] theorem sub_x5 (a b : Table5L3 F) : (a - b).x5 = a.x5 - b.x5 := rfl
+@[simp] theorem sub_x6 (a b : Table5L3 F) : (a - b).x6 = a.x6 - b.x6 := rfl
+@[simp] theorem smul_x1 (c : F) (a : Table5L3 F) : (c • a).x1 = c * a.x1 := rfl
+@[simp] theorem smul_x2 (c : F) (a : Table5L3 F) : (c • a).x2 = c * a.x2 := rfl
+@[simp] theorem smul_x3 (c : F) (a : Table5L3 F) : (c • a).x3 = c * a.x3 := rfl
+@[simp] theorem smul_x4 (c : F) (a : Table5L3 F) : (c • a).x4 = c * a.x4 := rfl
+@[simp] theorem smul_x5 (c : F) (a : Table5L3 F) : (c • a).x5 = c * a.x5 := rfl
+@[simp] theorem smul_x6 (c : F) (a : Table5L3 F) : (c • a).x6 = c * a.x6 := rfl
+
 instance : AddCommGroup (Table5L3 F) where
   add_assoc a b c := by ext <;> simp [add_assoc]
   zero_add a := by ext <;> simp
@@ -436,6 +500,13 @@ instance : Bracket (Table5L3 F) (Table5L3 F) where
         x4 := a.x1 * b.x3 - a.x3 * b.x1
         x5 := a.x1 * b.x4 - a.x4 * b.x1
         x6 := a.x1 * b.x1 } := rfl
+
+@[simp] theorem bracket_x1 (a b : Table5L3 F) : ⁅a, b⁆.x1 = 0 := rfl
+@[simp] theorem bracket_x2 (a b : Table5L3 F) : ⁅a, b⁆.x2 = 0 := rfl
+@[simp] theorem bracket_x3 (a b : Table5L3 F) : ⁅a, b⁆.x3 = a.x1 * b.x2 - a.x2 * b.x1 := rfl
+@[simp] theorem bracket_x4 (a b : Table5L3 F) : ⁅a, b⁆.x4 = a.x1 * b.x3 - a.x3 * b.x1 := rfl
+@[simp] theorem bracket_x5 (a b : Table5L3 F) : ⁅a, b⁆.x5 = a.x1 * b.x4 - a.x4 * b.x1 := rfl
+@[simp] theorem bracket_x6 (a b : Table5L3 F) : ⁅a, b⁆.x6 = a.x1 * b.x1 := rfl
 
 instance : RightLeibnizRing (Table5L3 F) where
   add_lie a b c := by ext <;> simp <;> ring

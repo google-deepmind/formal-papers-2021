@@ -33,7 +33,7 @@ Euler-Bernoulli beam equation with a local degenerated Kelvin-Voigt damping* (`a
 
 ## Main declarations
 
-- `decayRate`: the piecewise decay rate $\tau(\alpha)$ on $(0, 5)$ (`\eqref{IBKV3}`,
+- `decayRate`: the piecewise decay rate $\tau(\alpha)$ on $(0, 5)$ (`Theorem 2.1`,
   Figure `DecayRateBeam.pdf`).
 - `one_lt_decayRate`, `decayRate_five_thirds`, `decayRate_one`, `decayRate_three`,
   `decayRate_le_five_halves`, `decayRate_lt_five_halves`, `isMaxOn_decayRate_five_thirds`,
@@ -42,20 +42,18 @@ Euler-Bernoulli beam equation with a local degenerated Kelvin-Voigt damping* (`a
   properties, global maximum, continuity, and boundary limits of $\tau(\alpha)$.
 - `IsFirstDerivHardyExponent`, `IsHardyExponentPair`, `IsValidDelta`, `pZero`, `pMain`,
   `IsAdmissibleParams`: Hardy-weight exponent admissibility predicates and resolvent-estimate
-  exponents (`\eqref{PSBKV31}`, `\eqref{PSBKV33}`, `\eqref{PSBKV30}`, `\eqref{PSBKV108}`,
-  `\eqref{PSBKV109}`, `\eqref{PSBKV51}`, `\eqref{PSBKV86}`, `\eqref{PSBKV65}`, `\eqref{PSBKV87}`).
+  exponents (`(4.28)`, `(4.30)`, `(4.31)`, `(4.54)`, `(4.55)`, `(4.63)`, `(4.38)`, `(4.76)`,
+  `(5.1)`).
 - `exists_isAdmissibleParams_of_gt` and `two_div_decayRate_le_of_isAdmissibleParams`: admissibility
   of $\gamma = 2 / \tau(\alpha) + \varepsilon$ for every $\varepsilon > 0$ across all four regimes
-  of $\alpha \in (0, 5)$ and optimality of the infimum $2 / \tau(\alpha)$ (`\eqref{PSBKV87}`–
-  `\eqref{PSBKV105}`).
+  of $\alpha \in (0, 5)$ and optimality of the infimum $2 / \tau(\alpha)$ (`(5.1)`–`(5.21)`).
 
 ## Source correspondence
 
-- `Beam_KV.tex`, Section 2 (`\label{IBKV}`, `\eqref{IBKV3}`) and Figure 1 (`DecayRateBeam.pdf`).
-- `Beam_KV.tex`, Section 4 (`\label{PSBKV}`, `\eqref{PSBKV31}`, `\eqref{PSBKV33}`,
-  `\eqref{PSBKV30}`, `\eqref{PSBKV108}`, `\eqref{PSBKV109}`, `\eqref{PSBKV51}`, `\eqref{PSBKV86}`,
-  `\eqref{PSBKV65}`, `\eqref{PSBKV85}`).
-- `Beam_KV.tex`, Section 5 (`\label{DTBKV}`, `\eqref{PSBKV87}`–`\eqref{PSBKV105}`).
+- `Beam_KV.tex`, Section 2 (`Theorem 2.1`) and Figure 1 (`DecayRateBeam.pdf`).
+- `Beam_KV.tex`, Section 4 (`(4.28)`, `(4.30)`, `(4.31)`, `(4.38)`, `(4.54)`, `(4.55)`,
+  `(4.63)`, `(4.76)`, `(4.85)`).
+- `Beam_KV.tex`, Section 5 (`(5.1)`–`(5.21)`).
 
 ## Formalization notes
 
@@ -64,7 +62,7 @@ None.
 
 namespace Papers.arxiv_2111_06431
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped Topology
@@ -76,6 +74,7 @@ degeneracy order $\alpha \in (0, 5)$:
 - $(5 - \alpha) / (3 - \alpha)$ for $\alpha \le 5 / 3$,
 - $(5 + \alpha) / (1 + \alpha)$ for $5 / 3 < \alpha \le 3$,
 - $4 / (\alpha - 1)$ for $3 < \alpha$. -/
+@[expose]
 noncomputable def decayRate (α : ℝ) : ℝ :=
   if α ≤ 5 / 3 then (5 - α) / (3 - α)
   else if α ≤ 3 then (5 + α) / (1 + α)
@@ -294,10 +293,9 @@ theorem tendsto_decayRate_five : Tendsto decayRate (𝓝[<] 5) (𝓝 1) := by
 
 /-- Admissibility of a single Hardy-inequality weight exponent $\beta_0$ relative to $\alpha$
 for controlling first-order derivatives from second-order derivatives. -/
-def IsFirstDerivHardyExponent (α β₀ : ℝ) : Prop :=
+@[expose] def IsFirstDerivHardyExponent (α β₀ : ℝ) : Prop :=
   -1 < β₀ ∧ (1 < α → α - 2 ≤ β₀) ∧ (α = 1 → β₀ = 0) ∧ (0 ≤ α → α < 1 → -1 < β₀)
 
-@[simp]
 theorem isFirstDerivHardyExponent_iff {α β₀ : ℝ} :
     IsFirstDerivHardyExponent α β₀ ↔
       -1 < β₀ ∧ (1 < α → α - 2 ≤ β₀) ∧ (α = 1 → β₀ = 0) ∧ (0 ≤ α → α < 1 → -1 < β₀) :=
@@ -305,12 +303,11 @@ theorem isFirstDerivHardyExponent_iff {α β₀ : ℝ} :
 
 /-- Admissibility of an iterated Hardy-inequality exponent pair $(\beta_1, \beta_2)$ relative to
 $\alpha$ for controlling zero-order and first-order derivatives from second-order derivatives. -/
-def IsHardyExponentPair (α β₁ β₂ : ℝ) : Prop :=
+@[expose] def IsHardyExponentPair (α β₁ β₂ : ℝ) : Prop :=
   -1 < β₁ ∧ -1 < β₂ ∧
     (1 < α → α - 2 ≤ β₂) ∧ (α = 1 → β₂ = 0) ∧ (0 ≤ α → α < 1 → -1 < β₂) ∧
     (1 < β₂ → β₂ - 2 ≤ β₁) ∧ (β₂ = 1 → β₁ = 0) ∧ (0 ≤ β₂ → β₂ < 1 → -1 < β₁)
 
-@[simp]
 theorem isHardyExponentPair_iff {α β₁ β₂ : ℝ} :
     IsHardyExponentPair α β₁ β₂ ↔
       -1 < β₁ ∧ -1 < β₂ ∧
@@ -320,10 +317,9 @@ theorem isHardyExponentPair_iff {α β₁ β₂ : ℝ} :
 
 /-- Admissibility of the localization scale exponent $\delta$ guaranteeing normal convergence of
 the Neumann/Volterra series. -/
-def IsValidDelta (α δ : ℝ) : Prop :=
+@[expose] def IsValidDelta (α δ : ℝ) : Prop :=
   (α / (α + 2) < δ ∧ δ < 1 / α ∧ 0 < α ∧ α < 2) ∨ (1 / 2 < δ ∧ 1 / α ≤ δ)
 
-@[simp]
 theorem isValidDelta_iff {α δ : ℝ} :
     IsValidDelta α δ ↔
       (α / (α + 2) < δ ∧ δ < 1 / α ∧ 0 < α ∧ α < 2) ∨ (1 / 2 < δ ∧ 1 / α ≤ δ) :=
@@ -331,7 +327,7 @@ theorem isValidDelta_iff {α δ : ℝ} :
 
 /-- The boundary-value exponent $p_0$ controlling $|v_{2,n}(\xi_n)|$, $|v'_{2,n}(\xi_n)|$,
 $|M_n(\xi_n)|$, and $|M'_n(\xi_n)|$ at the interior matching point $\xi_n$. -/
-noncomputable def pZero (α δ β₀ β' γ : ℝ) : ℝ :=
+@[expose] noncomputable def pZero (α δ β₀ β' γ : ℝ) : ℝ :=
   max (δ / 2 * (1 + β') - γ / 2)
     (max (δ / 2 * (1 + β₀) - γ / 2)
       (max (δ / 2 * (α + 1) - γ / 2 - 1)
@@ -368,7 +364,7 @@ theorem pZero_le_zero_iff {α δ β₀ β' γ : ℝ} :
 
 /-- The main Volterra-iteration exponent $p$ controlling $\max_{x \in [0, \xi_n]} |z_{n,0}^\pm(x)|$,
 branching on $\alpha \delta \ge 1$ versus $\alpha \delta < 1$. -/
-noncomputable def pMain (α δ β₀ β' β γ : ℝ) : ℝ :=
+@[expose] noncomputable def pMain (α δ β₀ β' β γ : ℝ) : ℝ :=
   let p₀ := pZero α δ β₀ β' γ
   if 1 ≤ α * δ then
     max p₀
@@ -423,7 +419,7 @@ theorem pMain_of_mul_lt_one {α δ β₀ β' β γ : ℝ} (h : α * δ < 1) :
 
 /-- Full admissibility predicate for the exponent tuple $(\gamma, \delta, \beta_0, \beta', \beta'',
 \beta, \overline{\beta})$ in the resolvent-exponent optimization problem. -/
-def IsAdmissibleParams (α γ δ β₀ β' β'' β βBar : ℝ) : Prop :=
+@[expose] def IsAdmissibleParams (α γ δ β₀ β' β'' β βBar : ℝ) : Prop :=
   0 < γ ∧ 0 < δ ∧ IsValidDelta α δ ∧ -1 < β ∧ β < 1 ∧
     IsFirstDerivHardyExponent α β₀ ∧
     IsHardyExponentPair α β' β'' ∧
@@ -433,7 +429,6 @@ def IsAdmissibleParams (α γ δ β₀ β' β'' β βBar : ℝ) : Prop :=
     α * δ / 2 - γ / 2 - 1 ≤ 0 ∧
     1 - (1 - β) / 2 * δ - γ / 2 ≤ 0
 
-@[simp]
 theorem isAdmissibleParams_iff {α γ δ β₀ β' β'' β βBar : ℝ} :
     IsAdmissibleParams α γ δ β₀ β' β'' β βBar ↔
       0 < γ ∧ 0 < δ ∧ IsValidDelta α δ ∧ -1 < β ∧ β < 1 ∧
@@ -546,7 +541,7 @@ private lemma exists_admissible_case12
   · refine ⟨δ, if α = 1 then 0 else -1 / 2, β, 0, β, 0, ?_, ?_, Or.inr hwkb⟩
     · have hβ₀ : IsFirstDerivHardyExponent α (if α = 1 then 0 else -1 / 2) := by
         split_ifs with heq
-        · simp [heq]
+        · simp [heq, isFirstDerivHardyExponent_iff]
         · refine ⟨by norm_num, fun h ↦ by linarith, fun h ↦ absurd h heq, fun _ _ ↦ by norm_num⟩
       have hβpair : IsHardyExponentPair α β 0 :=
         ⟨hβ_gt, by norm_num, fun h ↦ by linarith, fun _ ↦ rfl, fun _ _ ↦ by norm_num,

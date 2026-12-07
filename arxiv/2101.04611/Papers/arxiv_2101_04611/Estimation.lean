@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tiandong Wang, Panpan Zhang, "Directed
    Hybrid Random Networks Mixing Preferential Attachment with Uniform Attachment Mechanisms",
-   arXiv:2101.04611 (v1), https://arxiv.org/abs/2101.04611. Public domain dedication under CC0
+   arXiv:2101.04611 (v2), https://arxiv.org/abs/2101.04611. Public domain dedication under CC0
    1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 # Parameter Estimation, Likelihood, and Scenario MLE Consistency
 
 This module formalizes path likelihoods, log-likelihoods, and closed-form scenario maximum
-likelihood estimation from Section 4.1 of Wang and Zhang (`arXiv:2101.04611v1`) under standard
+likelihood estimation from Section 4.1 of Wang and Zhang (`arXiv:2101.04611v2`) under standard
 Lean axioms.
 
 ## Main declarations
@@ -53,11 +53,11 @@ Lean axioms.
 ## Source correspondence
 
 * Section 4 and Section 4.1 (exact likelihood, log-likelihood, and closed-form scenario MLEs) in
-  `HRN-arxiv.tex` (`arXiv:2101.04611v1`).
+  `HRN-arxiv.tex` (`arXiv:2101.04611v2`).
 
 ## Source discrepancies
 
-* In `HRN-arxiv.tex` (`arXiv:2101.04611v1`), Section 4.1
+* In `HRN-arxiv.tex` (`arXiv:2101.04611v2`), Section 4.1
   (lines 588–590), the printed log-likelihood writes $\sum_{k=1}^{n-1} \mathbb{I}_{\{J_k = 2\}}$
   and $\sum_{k=2}^{n} \mathbb{I}_{\{J_k = 3\}}$ instead of summing over all $1 \le k \le n$ as in
   the product likelihood immediately above (lines 562–580). `hrnLogLikelihood` uses the full

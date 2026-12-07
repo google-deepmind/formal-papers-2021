@@ -1,5 +1,7 @@
 # Several Weighted Hardy, Hardy-Sobolev-Maz'ya and Related Inequalities
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of I. Kömbe, S. Bakım, and R. Tellioğlu Balekoğlu, *Several Weighted Hardy, Hardy-Sobolev-Maz'ya and Related Inequalities* (`arXiv:2108.04522v1`, 2021).
 
 All declarations in this formalization live inside `namespace Papers.arxiv_2108_04522` and are proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and no additional axioms. Every theorem, lemma, and corollary across Sections 2, 3, and 4 of `arXiv:2108.04522v1` (Theorems 2.1–2.5, Corollary 2.1, Theorems 3.1–3.3, Corollaries 3.1–3.3, Lemma 4.1, Theorems 4.1–4.2, and Corollaries 4.1–4.5) is formalized, including a formal counterexample and sharp repairs for the omitted back-substitution factor in Corollary 4.1 (Equation `(4.10)`) (see [Formalization Notes](#formalization-notes)).
@@ -22,14 +24,14 @@ In Equation `(1.15)`, the sharp Cabré–Ros-Oton monomial-weight Sobolev inequa
 
 | File | Role |
 | :--- | :--- |
-| [`Papers/arxiv_2108_04522.lean`](Papers/arxiv_2108_04522/) | Umbrella module importing all formalized submodules |
 | [`Preliminaries.lean`](Papers/arxiv_2108_04522/Preliminaries.lean) | Open domains `ℝ_*^n`, `ℝ_+^n`, `B_R ∩ ℝ_*^n`, `B_R ∩ ℝ_+^n`, coordinate weights, Lindqvist convexity `(3.4)`, integration by parts, distributional divergence pairings, and Maz'ya's inequality `(1.3)` |
 | [`MonomialSobolev.lean`](Papers/arxiv_2108_04522/MonomialSobolev.lean) | Monomial cones `monomialDomain A`, weights `x^A`, effective dimension `D = n + ∑ A_i`, sharp Cabré–Ros-Oton constants `S_p(D)`, polar integration, and extremal radial bubbles |
 | [`MonomialTransport.lean`](Papers/arxiv_2108_04522/MonomialTransport.lean) | Mass-transport proof of the sharp Cabré–Ros-Oton monomial-weight Sobolev inequality `(1.15)` on test functions |
 | [`WeightedHardy.lean`](Papers/arxiv_2108_04522/WeightedHardy.lean) | Section 2 weighted Hardy, Hardy–Sobolev, Poincaré, and interpolation inequalities on the first orthant |
-| [`GradientRemainders.lean`](Papers/arxiv_2108_04522/GradientRemainders.lean) | Intermediate gradient-remainder inequalities `(3.10)` and `(4.7)` and the general distributional-divergence remainder bound |
-| [`DifferentialRemainders.lean`](Papers/arxiv_2108_04522/DifferentialRemainders.lean) | Section 3 Theorem 3.3, Corollaries 3.1–3.3, Section 4 Theorem 4.2, Corollaries 4.3–4.5, and joint non-vacuity witness |
-| [`OrthantRemainders.lean`](Papers/arxiv_2108_04522/OrthantRemainders.lean) | Section 3 Theorem 3.1 (`(3.2)`–`(3.3)`), Theorem 3.2 (`(3.11)`), and non-degenerate test-function witnesses |
+| [`GradientRemainders.lean`](Papers/arxiv_2108_04522/GradientRemainders.lean) | Intermediate gradient-remainder inequalities `(3.10)` and `(4.7)` |
+| [`WeightedDeltaRemainder.lean`](Papers/arxiv_2108_04522/WeightedDeltaRemainder.lean) | General weighted distributional-divergence remainder bound for nonnegative `δ ∈ C²(Ω)` |
+| [`DifferentialRemainders.lean`](Papers/arxiv_2108_04522/DifferentialRemainders.lean) | Section 3 Theorem 3.3, Corollaries 3.1–3.3, Section 4 Theorem 4.2, Corollaries 4.3–4.5, and domain nonemptiness |
+| [`OrthantRemainders.lean`](Papers/arxiv_2108_04522/OrthantRemainders.lean) | Section 3 Theorem 3.1 (`(3.2)`–`(3.3)`), Theorem 3.2 (`(3.11)`), and joint non-vacuity witnesses (`orthant_remainders_nonvacuity_witness`, `differential_remainders_nonvacuity_witness`) |
 | [`MazyaRemainders.lean`](Papers/arxiv_2108_04522/MazyaRemainders.lean) | Section 4 Lemma 4.1 (`(4.1)`), Theorem 4.1 (`(4.2)`–`(4.3)`), Corollary 4.1 (`(4.10)`, repaired inequalities and counterexample), and Corollary 4.2 (`(4.11)`) |
 
 ## Statement Correspondence
@@ -64,7 +66,7 @@ In Equation `(1.15)`, the sharp Cabré–Ros-Oton monomial-weight Sobolev inequa
 
 ## Formalization Notes
 
-During formalization of `main.tex` (`arXiv:2108.04522v1`), one literal-text statement discrepancy was identified, refuted by an explicit counterexample under standard Lean axioms, and repaired, and three routine local hypotheses were made explicit:
+During formalization of `main.tex` (`arXiv:2108.04522v1`), one literal-text statement discrepancy was identified, refuted by an explicit counterexample under standard Lean axioms, and repaired, and three implicit local regularity/domain hypotheses were made explicit:
 
 ### 1. Omitted Back-Substitution Factor in Section 4, Corollary 4.1 (Eq. `(4.10)`, `main.tex:613–622`)
 
@@ -81,7 +83,7 @@ During formalization of `main.tex` (`arXiv:2108.04522v1`), one literal-text stat
 - **Source location**: Section 3, Theorem 3.1 (`main.tex:338`).
 - **Mathematical note**: `main.tex` states `p > 2` and `D = 2n` without explicitly stating the subcriticality condition `p < D = 2n`, which is required for `D - p > 0` in the Sobolev exponent `Dp / (D - p)` and for applying the Cabré–Ros-Oton monomial Sobolev inequality `(1.15)`. In Lean, `Papers.arxiv_2108_04522.orthant_hardy_sobolev_mazya_le` and `Papers.arxiv_2108_04522.orthant_hardy_sobolev_mazya_ball_le` (`Papers/arxiv_2108_04522/OrthantRemainders.lean`) include the hypothesis `p < 2n` (along with `0 < R` for the ball domain in Equation `(3.3)`).
 
-### 3. Strict-Positivity Denominator Guard in Theorems 3.3 and 4.2
+### 3. Bochner Integrability Guard for Nonnegative `δ` in Theorems 3.3 and 4.2
 
-- **Source location**: Section 3, Theorem 3.3 (Eq. `(3.13)`, `main.tex:449`) and Section 4, Theorem 4.2 (Eq. `(4.12)`, `main.tex:684`).
-- **Mathematical note**: Both theorems assume `δ ∈ C^2(Ω)` is nonnegative while dividing by `δ^{p-2}` and `δ^p` in the divergence hypothesis and remainder integral. The Lean formalizations `Papers.arxiv_2108_04522.orthant_hardy_remainder_of_nonneg_neg_div` and `Papers.arxiv_2108_04522.mazya_remainder_of_nonneg_neg_div` (`Papers/arxiv_2108_04522/DifferentialRemainders.lean`) make the local strict-positivity guard `∀ x ∈ Ω, 0 < δ x` explicit.
+- **Source location**: Section 3, Theorem 3.3 (Eq. `(3.13)`, `main.tex:448–458`) and Section 4, Theorem 4.2 (Eq. `(4.12)`, `main.tex:645–651`).
+- **Mathematical note**: Both theorems assume `δ ∈ C^2(Ω)` is nonnegative (`∀ x ∈ Ω, 0 ≤ δ x`) while dividing by `δ^{p-2}` and `δ^p` (and introducing `φ := δ^{-1/p} ψ` at `main.tex:467,659`). Because Lean's Bochner integral totalizes non-integrable functions to `0`, `Papers.arxiv_2108_04522.weighted_delta_remainder_le` (`Papers/arxiv_2108_04522/WeightedDeltaRemainder.lean`), `Papers.arxiv_2108_04522.orthant_hardy_remainder_of_nonneg_neg_div`, and `Papers.arxiv_2108_04522.mazya_remainder_of_nonneg_neg_div` (`Papers/arxiv_2108_04522/DifferentialRemainders.lean`) pair `∀ x ∈ Ω, 0 ≤ δ x` with an explicit `IntegrableOn` hypothesis on the remainder integrand over `Ω` (automatically satisfied on all six downstream corollaries `3.1`–`3.3` and `4.3`–`4.5`, and avoiding vacuous non-integrable fallback).

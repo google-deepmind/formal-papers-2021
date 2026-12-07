@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Miroslav Marinov, "Exponentially sized
-   pointsets with angles less than 61 degrees", arXiv:2110.02415 (v1),
+   pointsets with angles less than 61 degrees", arXiv:2110.02415 (v2),
    https://arxiv.org/abs/2110.02415. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 Combines the greedy $k$-uniform hypergraph existence theorem (`HypergraphConstruction`), the
 binary-entropy asymptotic estimates (`HypergraphConstruction`), the characteristic-vector
 hypercube embedding (`HypercubeEmbedding`), and angle monotonicity (`Defs`) to establish the
-exponential lower bounds of `arXiv:2110.02415v1`, together with joint two-sided bounds with
+exponential lower bounds of `arXiv:2110.02415v2`, together with joint two-sided bounds with
 `UpperBound`.
 
 ## Main declarations
@@ -50,7 +50,7 @@ exponential lower bounds of `arXiv:2110.02415v1`, together with joint two-sided 
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2110.02415v1`):
+* `main.tex` (`arXiv:2110.02415v2`):
   - `\label{theorem:exp-bounds}` (lines 195–202, proved at line 337 by combining
     `\label{proposition:uniformhypergraph-construction}`, and
     `\label{proposition:from-hypergraph-to-hypercube}`, extended across $(47/100, \pi/6]$ via

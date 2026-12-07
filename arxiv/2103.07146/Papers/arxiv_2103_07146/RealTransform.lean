@@ -22,11 +22,11 @@ equations, and `Odd&Even (Real)` Cauchy rank halving from Palitta and Lefteriu (
 memory-saving approach for the Loewner framework*, `arXiv:2103.07146v1`,
 `main.tex`) over standard Lean axioms:
 
-1. Unitary change-of-basis matrices (``): `piBlock` and `realBasisMatrix`.
+1. Unitary change-of-basis matrices (Eq. (22)): `piBlock` and `realBasisMatrix`.
 2. Real-transformed Loewner operators, determinant/unit invariance, joint entrywise reality of all
    eight Loewner matrices, complex/real Sylvester & shift equations, and transfer invariance.
 3. Block skew-symmetry of `Λ_r`, squared diagonal identities, and existence/uniqueness for the
-   squared Sylvester equations (``, ``).
+   squared Sylvester equations (Eq. (26), Eq. (27)).
 4. Cauchy rank halving: complex rank `2 * m` versus real squared rank `m` for `Odd&Even (Real)`.
 -/
 

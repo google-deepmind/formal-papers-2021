@@ -1,5 +1,7 @@
 # Several consequences of adding or removing an edge from an electric network (`arXiv:2104.09706v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *Several consequences of adding or removing an edge from an electric network*

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shuo Li, "Zeckendorf expansion, Dirichlet
-   series and infinite series involving the infinite Fibonacci word", arXiv:2106.05672 (v1),
+   series and infinite series involving the infinite Fibonacci word", arXiv:2106.05672 (v2),
    https://arxiv.org/abs/2106.05672. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Papers.arxiv_2106_05672.ZeckendorfDelta
 
 This module establishes concrete compiling counterexamples to the unshifted functional-equation
 corollaries (Eqs. (3)–(5)) and the unshifted global pole-location claim of Theorem 1 in Section 4
-of `arXiv:2106.05672v1`:
+of `arXiv:2106.05672v2`:
 
 1. **Equations (3)–(5) (`g0_5_.tex`, lines 297, 305, 312)**: at `s = 2`, the omitted `β^{-s}` /
    `δ(1)^{-s}` / `(1 - β^{-2s})` factors cause the literal equations to fail (`eq3_false_at_two`,

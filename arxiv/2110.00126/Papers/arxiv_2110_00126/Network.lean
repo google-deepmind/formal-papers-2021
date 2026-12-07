@@ -52,7 +52,7 @@ and Julien M. Hendrickx, *Path-Based Conditions for Local Network Identifiabilit
 
 ## Source correspondence
 
-- `1-intro.tex`: Eq. `(1)` (`\label{eq:networkModel}`), selection
+- `1-intro.tex`: Eq. `(1)`, selection
   matrices $B, C$, partition $E^0, E^\Delta$, and network matrix $G = G^0 + G^\Delta$:
   `NetworkTopology`, `excitationMatrix`, `measurementMatrix`, `knownMatrix`, `unknownMatrix`,
   `NetworkTopology.networkMatrix`, `IsWellPosed`, `transferMatrix`, `closedLoopMatrix`,
@@ -63,7 +63,7 @@ and Julien M. Hendrickx, *Path-Based Conditions for Local Network Identifiabilit
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2110_00126
 
@@ -99,7 +99,7 @@ abbrev KnownEdge (N : NetworkTopology V B C) := {e : V × V // N.knownEdges.Adj 
 namespace NetworkTopology
 
 /-- Total edge digraph of `N`, given by the union of known and unknown edges. -/
-def totalDigraph (N : NetworkTopology V B C) : Digraph V := N.knownEdges ⊔ N.unknownEdges
+@[expose] def totalDigraph (N : NetworkTopology V B C) : Digraph V := N.knownEdges ⊔ N.unknownEdges
 
 lemma totalDigraph_def (N : NetworkTopology V B C) :
     N.totalDigraph = N.knownEdges ⊔ N.unknownEdges := rfl
@@ -109,11 +109,15 @@ lemma totalDigraph_def (N : NetworkTopology V B C) :
 
 /-- Known edges form a spanning subdigraph of `N.totalDigraph`. -/
 theorem knownEdges_le_totalDigraph (N : NetworkTopology V B C) :
-    N.knownEdges ≤ N.totalDigraph := le_sup_left
+    N.knownEdges ≤ N.totalDigraph := by
+  rw [N.totalDigraph_def]
+  exact le_sup_left
 
 /-- Unknown edges form a spanning subdigraph of `N.totalDigraph`. -/
 theorem unknownEdges_le_totalDigraph (N : NetworkTopology V B C) :
-    N.unknownEdges ≤ N.totalDigraph := le_sup_right
+    N.unknownEdges ≤ N.totalDigraph := by
+  rw [N.totalDigraph_def]
+  exact le_sup_right
 
 end NetworkTopology
 
@@ -131,7 +135,7 @@ theorem not_knownEdges_adj_of_unknownEdges_adj {N : NetworkTopology V B C} {u v 
 abbrev TotalEdge (N : NetworkTopology V B C) := {e : V × V // N.totalDigraph.Adj e.1 e.2}
 
 /-- Canonical equivalence splitting `TotalEdge N` into `KnownEdge N ⊕ UnknownEdge N`. -/
-noncomputable def totalEdgeEquivSum (N : NetworkTopology V B C) :
+@[expose] noncomputable def totalEdgeEquivSum (N : NetworkTopology V B C) :
     TotalEdge N ≃ KnownEdge N ⊕ UnknownEdge N where
   toFun e := by
     classical
@@ -152,7 +156,9 @@ noncomputable def totalEdgeEquivSum (N : NetworkTopology V B C) :
 /-- Evaluating `totalEdgeEquivSum N` on a known edge. -/
 theorem totalEdgeEquivSum_of_known (N : NetworkTopology V B C) (e : TotalEdge N)
     (h : N.knownEdges.Adj e.1.1 e.1.2) : totalEdgeEquivSum N e = Sum.inl ⟨e.1, h⟩ := by
-  classical simp [totalEdgeEquivSum, h]
+  classical
+  have hk : N.knownEdges.Adj e.1.1 e.1.2 := h
+  simp [totalEdgeEquivSum, hk]
 
 /-- Evaluating `totalEdgeEquivSum N` on an unknown edge. -/
 theorem totalEdgeEquivSum_of_unknown (N : NetworkTopology V B C) (e : TotalEdge N)
@@ -166,7 +172,7 @@ section SelectionMatrices
 variable {V B C : Type*} [DecidableEq V]
 
 /-- Binary excitation selection matrix `B ∈ ℂ^{V × B}` (`1` at `(N.excNode b, b)`). -/
-def excitationMatrix (N : NetworkTopology V B C) : Matrix V B ℂ :=
+@[expose] def excitationMatrix (N : NetworkTopology V B C) : Matrix V B ℂ :=
   Matrix.of fun v b ↦ if v = N.excNode b then 1 else 0
 
 lemma excitationMatrix_def (N : NetworkTopology V B C) :
@@ -193,7 +199,8 @@ theorem existsUnique_excitationMatrix_eq_one (N : NetworkTopology V B C) (b : B)
     fun _ hv ↦ (excitationMatrix_eq_one_iff N _ _).1 hv⟩
 
 theorem sum_excitationMatrix_col [Fintype V] (N : NetworkTopology V B C) (b : B) :
-    ∑ v : V, excitationMatrix N v b = 1 := by simp [excitationMatrix]
+    ∑ v : V, excitationMatrix N v b = 1 := by
+  simp [excitationMatrix_apply, Fintype.sum_ite_eq' (N.excNode b)]
 
 /-- Each column of `excitationMatrix N` has exactly one `1` entry. -/
 theorem ncard_excitationMatrix_col_eq_one (N : NetworkTopology V B C) (b : B) :
@@ -233,7 +240,7 @@ theorem excitationMatrix_rank [Fintype B] (N : NetworkTopology V B C) :
     Module.finrank_fintype_fun_eq_card]
 
 /-- Binary measurement selection matrix `C ∈ ℂ^{C × V}` (`1` at `(c, N.measNode c)`). -/
-def measurementMatrix (N : NetworkTopology V B C) : Matrix C V ℂ :=
+@[expose] def measurementMatrix (N : NetworkTopology V B C) : Matrix C V ℂ :=
   Matrix.of fun c v ↦ if v = N.measNode c then 1 else 0
 
 lemma measurementMatrix_def (N : NetworkTopology V B C) :
@@ -260,7 +267,8 @@ theorem existsUnique_measurementMatrix_eq_one (N : NetworkTopology V B C) (c : C
     fun _ hv ↦ (measurementMatrix_eq_one_iff N _ _).1 hv⟩
 
 theorem sum_measurementMatrix_row [Fintype V] (N : NetworkTopology V B C) (c : C) :
-    ∑ v : V, measurementMatrix N c v = 1 := by simp [measurementMatrix]
+    ∑ v : V, measurementMatrix N c v = 1 := by
+  simp [measurementMatrix_apply, Fintype.sum_ite_eq' (N.measNode c)]
 
 /-- Each row of `measurementMatrix N` has exactly one `1` entry. -/
 theorem ncard_measurementMatrix_row_eq_one (N : NetworkTopology V B C) (c : C) :
@@ -323,7 +331,8 @@ section NetworkMatrices
 variable {V B C : Type*}
 
 /-- Matrix `G` is supported on `D` if `G i j = 0` whenever `¬ D.Adj j i`. -/
-def IsSupportedOn (D : Digraph V) (G : Matrix V V ℂ) : Prop := ∀ i j, ¬ D.Adj j i → G i j = 0
+@[expose] def IsSupportedOn (D : Digraph V) (G : Matrix V V ℂ) : Prop :=
+  ∀ i j, ¬ D.Adj j i → G i j = 0
 
 lemma isSupportedOn_def (D : Digraph V) (G : Matrix V V ℂ) :
     IsSupportedOn D G ↔ ∀ i j, ¬ D.Adj j i → G i j = 0 := Iff.rfl
@@ -358,12 +367,12 @@ theorem IsSupportedOn.smul {D : Digraph V} {G : Matrix V V ℂ} (c : ℂ) (hG : 
     IsSupportedOn D (c • G) := fun i j hn ↦ by simp [hG i j hn]
 
 /-- `G` has the same zero and known entries as `G0` for topology `N`. -/
-def HasSameKnownAndZero (N : NetworkTopology V B C) (G0 G : Matrix V V ℂ) : Prop :=
+@[expose] def HasSameKnownAndZero (N : NetworkTopology V B C) (G0 G : Matrix V V ℂ) : Prop :=
   IsSupportedOn N.totalDigraph G ∧ ∀ i j, ¬ N.unknownEdges.Adj j i → G i j = G0 i j
 
 lemma hasSameKnownAndZero_def (N : NetworkTopology V B C) (G0 G : Matrix V V ℂ) :
     HasSameKnownAndZero N G0 G ↔
-      IsSupportedOn N.totalDigraph G ∧ ∀ i j, ¬ N.unknownEdges.Adj j i → G i j = G0 i j := Iff.rfl
+      IsSupportedOn N.totalDigraph G ∧ ∀ i j, ¬ N.unknownEdges.Adj j i → G i j = G0 i j := by rfl
 
 /-- Every `N.totalDigraph`-supported matrix satisfies `HasSameKnownAndZero` with itself. -/
 theorem hasSameKnownAndZero_self {N : NetworkTopology V B C} {G : Matrix V V ℂ}
@@ -399,8 +408,8 @@ theorem HasSameKnownAndZero.trans {N : NetworkTopology V B C} {G0 G1 G2 : Matrix
     HasSameKnownAndZero N G0 G2 := ⟨h12.1, fun i j hn ↦ (h12.2 i j hn).trans (h01.2 i j hn)⟩
 
 /-- Matrix supported on `D` with `(i, j)` entry `w ⟨(j, i), h⟩` for `h : D.Adj j i`. -/
-noncomputable def edgeMatrix (D : Digraph V) (w : {e : V × V // D.Adj e.1 e.2} → ℂ) :
-    Matrix V V ℂ := by
+@[expose] noncomputable def edgeMatrix (D : Digraph V)
+    (w : {e : V × V // D.Adj e.1 e.2} → ℂ) : Matrix V V ℂ := by
   classical exact Matrix.of fun i j ↦ if h : D.Adj j i then w ⟨(j, i), h⟩ else 0
 
 lemma edgeMatrix_def (D : Digraph V) (w : {e : V × V // D.Adj e.1 e.2} → ℂ) :
@@ -448,7 +457,7 @@ theorem exists_edgeMatrix_eq_of_isSupportedOn {D : Digraph V} {G : Matrix V V �
   ext i j; by_cases h : D.Adj j i <;> simp [h, hG i j]
 
 /-- Known-edge transfer matrix `G⁰` associated with `g0 : KnownEdge N → ℂ`. -/
-noncomputable def knownMatrix (N : NetworkTopology V B C) (g0 : KnownEdge N → ℂ) :
+@[expose] noncomputable def knownMatrix (N : NetworkTopology V B C) (g0 : KnownEdge N → ℂ) :
     Matrix V V ℂ := edgeMatrix N.knownEdges g0
 
 lemma knownMatrix_def (N : NetworkTopology V B C) (g0 : KnownEdge N → ℂ) :
@@ -485,8 +494,8 @@ theorem knownMatrix_injective (N : NetworkTopology V B C) :
     knownMatrix N (c • g) = c • knownMatrix N g := edgeMatrix_smul N.knownEdges c g
 
 /-- Unknown-edge transfer matrix `G^\Delta` associated with `gDelta : UnknownEdge N → ℂ`. -/
-noncomputable def unknownMatrix (N : NetworkTopology V B C) (gDelta : UnknownEdge N → ℂ) :
-    Matrix V V ℂ := edgeMatrix N.unknownEdges gDelta
+@[expose] noncomputable def unknownMatrix (N : NetworkTopology V B C)
+    (gDelta : UnknownEdge N → ℂ) : Matrix V V ℂ := edgeMatrix N.unknownEdges gDelta
 
 lemma unknownMatrix_def (N : NetworkTopology V B C) (gDelta : UnknownEdge N → ℂ) :
     unknownMatrix N gDelta = edgeMatrix N.unknownEdges gDelta := rfl
@@ -527,7 +536,7 @@ theorem unknownMatrix_injective (N : NetworkTopology V B C) :
     unknownMatrix N (c • g) = c • unknownMatrix N g := edgeMatrix_smul N.unknownEdges c g
 
 /-- Full network matrix `G = G⁰ + G^\Delta` assembled from known and unknown edge weights. -/
-noncomputable def NetworkTopology.networkMatrix (N : NetworkTopology V B C)
+@[expose] noncomputable def NetworkTopology.networkMatrix (N : NetworkTopology V B C)
     (g0 : KnownEdge N → ℂ) (gDelta : UnknownEdge N → ℂ) : Matrix V V ℂ :=
   knownMatrix N g0 + unknownMatrix N gDelta
 
@@ -556,7 +565,7 @@ theorem networkMatrix_apply_of_not_totalAdj {N : NetworkTopology V B C}
 theorem networkMatrix_isSupportedOn (N : NetworkTopology V B C)
     (g0 : KnownEdge N → ℂ) (gDelta : UnknownEdge N → ℂ) :
     IsSupportedOn N.totalDigraph (N.networkMatrix g0 gDelta) :=
-  fun _ _ hn ↦ networkMatrix_apply_of_not_totalAdj g0 gDelta hn
+  fun _ _ hn ↦ networkMatrix_apply_of_not_totalAdj (N := N) g0 gDelta hn
 
 /-- Two network matrices sharing `g0` satisfy `HasSameKnownAndZero`. -/
 theorem networkMatrix_hasSameKnownAndZero (N : NetworkTopology V B C)
@@ -623,7 +632,7 @@ theorem IsWellPosed.eventually_isWellPosed {G : Matrix V V ℂ} (hG : IsWellPose
   isOpen_isWellPosed.mem_nhds hG
 
 /-- The node-to-node transfer matrix `T(G) = (I - G)⁻¹`. -/
-noncomputable def transferMatrix (G : Matrix V V ℂ) : Matrix V V ℂ := (1 - G)⁻¹
+@[expose] noncomputable def transferMatrix (G : Matrix V V ℂ) : Matrix V V ℂ := (1 - G)⁻¹
 
 lemma transferMatrix_def (G : Matrix V V ℂ) : transferMatrix G = (1 - G)⁻¹ := rfl
 
@@ -665,14 +674,15 @@ theorem transferMatrix_sub_transferMatrix' {G Gtilde : Matrix V V ℂ}
           rw [← Matrix.neg_mul, ← Matrix.mul_neg, neg_sub]
 
 /-- Closed-loop input-output transfer matrix `C * T(G) * B`. -/
-noncomputable def closedLoopMatrix (N : NetworkTopology V B C) (G : Matrix V V ℂ) :
+@[expose] noncomputable def closedLoopMatrix (N : NetworkTopology V B C) (G : Matrix V V ℂ) :
     Matrix C B ℂ := measurementMatrix N * transferMatrix G * excitationMatrix N
 
 lemma closedLoopMatrix_def (N : NetworkTopology V B C) (G : Matrix V V ℂ) :
     closedLoopMatrix N G = measurementMatrix N * transferMatrix G * excitationMatrix N := rfl
 
 @[simp] theorem closedLoopMatrix_zero (N : NetworkTopology V B C) :
-    closedLoopMatrix N 0 = measurementMatrix N * excitationMatrix N := by simp [closedLoopMatrix]
+    closedLoopMatrix N 0 = measurementMatrix N * excitationMatrix N := by
+  simp [closedLoopMatrix_def N]
 
 /-- Difference of closed-loop matrices factored via the resolvent identity. -/
 theorem closedLoopMatrix_sub_closedLoopMatrix (N : NetworkTopology V B C)
@@ -680,7 +690,7 @@ theorem closedLoopMatrix_sub_closedLoopMatrix (N : NetworkTopology V B C)
     closedLoopMatrix N Gtilde - closedLoopMatrix N G =
       measurementMatrix N * transferMatrix Gtilde * (Gtilde - G) *
         transferMatrix G * excitationMatrix N := by
-  simp only [closedLoopMatrix, ← Matrix.mul_sub, ← Matrix.sub_mul,
+  simp only [closedLoopMatrix_def N, ← Matrix.mul_sub, ← Matrix.sub_mul,
     transferMatrix_sub_transferMatrix hG hGt, Matrix.mul_assoc]
 
 /-- Deterministic network equation `w = G w + B r` solves to `w = T(G) B r` when well-posed. -/

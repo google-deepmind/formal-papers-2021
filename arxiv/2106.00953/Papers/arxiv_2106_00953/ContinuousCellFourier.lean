@@ -111,9 +111,20 @@ theorem norm_mFourierCoeff_L2_le {d : ℕ} (f : L2ST d) (k : Fin (d + 1) → ℤ
 theorem mFourierCoeff_toLp_vol {n : ℕ} (f : C(UnitAddTorus (Fin n), ℂ)) (k : Fin n → ℤ) :
     UnitAddTorus.mFourierCoeff (ContinuousMap.toLp 2 volume ℂ f) k =
       UnitAddTorus.mFourierCoeff f k := by
-  simp only [TauCeti.UnitAddTorus.mFourierCoeff_eq_integral_volume]
-  exact integral_congr_ae ((ContinuousMap.coeFn_toLp volume f).mono fun z hz ↦ by
-    dsimp only at hz ⊢; rw [hz])
+  have hcoe : (ContinuousMap.toLp 2 volume ℂ f : UnitAddTorus (Fin n) → ℂ) =ᵐ[volume] f :=
+    ContinuousMap.coeFn_toLp volume f
+  have hlhs : UnitAddTorus.mFourierCoeff (ContinuousMap.toLp 2 volume ℂ f) k =
+      ∫ z : UnitAddTorus (Fin n),
+        UnitAddTorus.mFourier (-k) z •
+          (ContinuousMap.toLp 2 volume ℂ f : UnitAddTorus (Fin n) → ℂ) z :=
+    TauCeti.UnitAddTorus.mFourierCoeff_eq_integral_volume _ k
+  have hrhs : UnitAddTorus.mFourierCoeff f k =
+      ∫ z : UnitAddTorus (Fin n), UnitAddTorus.mFourier (-k) z • f z :=
+    TauCeti.UnitAddTorus.mFourierCoeff_eq_integral_volume f k
+  rw [hlhs, hrhs]
+  refine integral_congr_ae (hcoe.mono fun z hz ↦ ?_)
+  dsimp only at hz ⊢
+  rw [hz]
 
 /-- Fourier basis monomial `mFourier k` embedded into `L2ST d`. -/
 def mFourierLpVol (d : ℕ) (k : Fin (d + 1) → ℤ) : L2ST d :=
@@ -630,8 +641,7 @@ def velContinuous {d : ℕ} (v : GeneralVelocityField d) (i : Fin d) :
 /-- Pointwise evaluation of `velContinuous`. -/
 @[simp] theorem velContinuous_apply {d : ℕ} (v : GeneralVelocityField d) (i : Fin d)
     (z : UnitAddTorus (Fin (d + 1))) :
-    velContinuous v i z = liftToTorus (v.val i) z := by
-  rfl
+    velContinuous v i z = liftToTorus (v.val i) z := by rfl
 
 /-- Compact advection perturbation $(\mathbf{v} \cdot \nabla_{\mathbf{x}}) \mathcal{L}_0^{-1}$. -/
 def cellAdvL0Inv {d : ℕ} (v : GeneralVelocityField d) {σ : ℝ} (hσ : σ ≠ 0) :
@@ -643,7 +653,8 @@ theorem cellAdvL0Inv_apply {d : ℕ} (v : GeneralVelocityField d) {σ : ℝ} (h�
     (w : L2ST d) :
     cellAdvL0Inv v hσ w =
       ∑ i : Fin d, mulContCLM (velContinuous v i) (cellDSpaceL0Inv hσ i w) := by
-  rw [cellAdvL0Inv, FunLike.coe_sum, Finset.sum_apply]
+  rw [show cellAdvL0Inv v hσ = ∑ i : Fin d, (mulContCLM (velContinuous v i)).comp
+    (cellDSpaceL0Inv hσ i) from rfl, FunLike.coe_sum, Finset.sum_apply]
   rfl
 
 /-- Compactness of `cellAdvL0Inv v hσ` on `L2ST d`. -/

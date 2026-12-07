@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zahed Shahmoradi, Taewoo Lee,
-   "Optimality-Based Clustering: An Inverse Optimization Approach", arXiv:2107.05351 (v1),
+   "Optimality-Based Clustering: An Inverse Optimization Approach", arXiv:2107.05351 (v3),
    https://arxiv.org/abs/2107.05351, DOI: https://doi.org/10.1016/j.orl.2021.12.012. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -19,7 +19,7 @@ public import PaperLib.Optimization.LinearProgramming.FreeVariableDuality
 This module defines the foundational data structures, linear-programming decision problems,
 well-posedness assumptions, $\ell^p$ distances, $L^1$ normalization sphere, conic hulls, cluster
 partitions, cluster centroids, and binary $L^1$ unit-sphere decompositions for optimality-based
-clustering (Shahmoradi & Lee, `arXiv:2107.05351v1`).
+clustering (Shahmoradi & Lee, `arXiv:2107.05351v3`).
 
 ## Main declarations
 
@@ -47,7 +47,7 @@ All declarations live in `Papers.arxiv_2107_05351.OptimalityClustering`:
 
 ## Source correspondence
 
-Corresponds to Shahmoradi & Lee (`arXiv:2107.05351v1`):
+Corresponds to Shahmoradi & Lee (`arXiv:2107.05351v3`):
 - `DMP_k(c)` (Section 2.2): `DecisionProblem`, `DecisionProblem.feasibleSet`,
   `DecisionProblem.optSet`,
   `DecisionProblem.IsFeasible`, `DecisionProblem.IsOptimal`, `DecisionProblem.IsDualFeasible`,

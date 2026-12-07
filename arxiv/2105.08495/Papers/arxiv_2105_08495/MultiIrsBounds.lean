@@ -18,7 +18,7 @@ public import Papers.arxiv_2105_08495.MultiIrsBeamforming
 
 This module formalizes Sections IV.A–IV.B (`Lemma 1`, `Definition 1`, and `Lemma 2`, eqs.
 `(19)`–`(24)`) of Zhenyu Kang, Changsheng You, and Rui Zhang, *IRS-Aided Wireless Relaying:
-Optimal Deployment and Capacity Scaling*, `arXiv:2105.08495v1`
+Optimal Deployment and Capacity Scaling*, `arXiv:2105.08495v2`
 (`you_WCL.tex`), together with constructive joint satisfiability
 of the favorable channel conditions and a counterexample to the swapped-altitude upper bound in
 eq. `(24)`.
@@ -52,7 +52,7 @@ eq. `(24)`.
 ## Source correspondence
 
 Formalizes Lemma 1 (eqs. `(19)`–`(20)`), Definition 1 (eqs. `(21)`–`(22)`), and Lemma 2
-(eqs. `(23)`–`(24)`) of `arXiv:2105.08495v1`.
+(eqs. `(23)`–`(24)`) of `arXiv:2105.08495v2`.
 
 ## Formalization notes
 
@@ -183,7 +183,7 @@ noncomputable def multiIrsCapacityUpp (g : RelayGeometry) (p : ChannelParams)
   InformationTheory.halfLog2Rate_nonneg (mul_nonneg (snrRatio_pos p).le (sq_nonneg _))
 
 /-- Literal source upper-bound channel gain from Lemma 2 (`\label{lem2}`, eq. `(24)`) of
-`arXiv:2105.08495v1`, which swaps `H₁` and `H₂` in the two single-reflection terms. -/
+`arXiv:2105.08495v2`, which swaps `H₁` and `H₂` in the two single-reflection terms. -/
 noncomputable def paperMultiIrsUppChannelGain (g : RelayGeometry) (p : ChannelParams)
     (M₁ M₂ : ℕ) : ℝ :=
   p.refGain ^ (1 / 2 : ℝ) / g.halfDist ^ (p.pathLossExp / 2 : ℝ) +
@@ -205,7 +205,7 @@ noncomputable def paperMultiIrsUppChannelGain (g : RelayGeometry) (p : ChannelPa
   positivity
 
 /-- Literal source capacity upper bound from Lemma 2 (`\label{lem2}`, eqs. `(23)`–`(24)`) of
-`arXiv:2105.08495v1`. -/
+`arXiv:2105.08495v2`. -/
 noncomputable def paperMultiIrsCapacityUpp (g : RelayGeometry) (p : ChannelParams)
     (M₁ M₂ : ℕ) : ℝ :=
   InformationTheory.halfLog2Rate (snrRatio p * (paperMultiIrsUppChannelGain g p M₁ M₂) ^ 2)
@@ -453,7 +453,7 @@ private lemma half_min_sSup_ge_of_witness (g : RelayGeometry) (p : ChannelParams
     ⟨(Φ₂', Φ₃'), ⟨hΦ₂', hΦ₃'⟩, rfl⟩)
   rw [multiIrsCapacity_def]; linarith [le_min h1 h2]
 
-/-- **Lemma 1** of `arXiv:2105.08495v1` (eqs. `(19)`–`(20)`): when `M₁ = M₃`, the multi-IRS DF
+/-- **Lemma 1** of `arXiv:2105.08495v2` (eqs. `(19)`–`(20)`): when `M₁ = M₃`, the multi-IRS DF
 relay capacity is lower-bounded by `multiIrsCapacityLow g p M₁ M₂`. -/
 theorem lemma1_multiIrs_capacity_ge_low (g : RelayGeometry) (p : ChannelParams)
     {M₁ M₂ M₃ : ℕ} (hM : M₁ = M₃)
@@ -481,7 +481,7 @@ theorem lemma1_multiIrs_capacity_ge_low (g : RelayGeometry) (p : ChannelParams)
     rw [multiIrsRateRD_def, ← two_mul_halfLog2Rate_bounds]
     linarith
 
-/-- **Definition 1** of `arXiv:2105.08495v1` (eqs. `(21)`–`(22)`): favorable channel condition on
+/-- **Definition 1** of `arXiv:2105.08495v2` (eqs. `(21)`–`(22)`): favorable channel condition on
 the `S → R` hop, requiring `(coopPhase₁, coopPhase₂)` to align `h_sr1`, `h_sr2` and all four
 propagation paths (`S → R`, `S → I₁ → I₂ → R`, `S → I₁ → R`, `S → I₂ → R`) to share a common
 phase. -/
@@ -526,7 +526,7 @@ def IsFavorableChannelRD (g : RelayGeometry) (p : ChannelParams)
   Complex.arg h_rd1 = Complex.arg h_rd2 ∧
   Complex.arg h_rd2 = Complex.arg (scalarLosGain p (relayPos g) (destPos g))
 
-/-- **Lemma 2 (Upper Bound)** of `arXiv:2105.08495v1` (eq. `(23)`): universal capacity upper
+/-- **Lemma 2 (Upper Bound)** of `arXiv:2105.08495v2` (eq. `(23)`): universal capacity upper
 bound `multiIrsCapacity ≤ multiIrsCapacityUpp g p M₁ M₂`. -/
 theorem lemma2_multiIrs_capacity_le_upp (g : RelayGeometry) (p : ChannelParams)
     (M₁ M₂ M₃ : ℕ) (s₁ : UpaPartition M₁) (s₂ : UpaPartition M₂) (s₃ : UpaPartition M₃)
@@ -678,7 +678,7 @@ theorem norm_multiIrsChannelRD_coop_eq_upp_of_favorable (g : RelayGeometry) (p :
     singleReflect_alt_gain g p g.altEndIrs, multiIrsUppChannelGain]
   simp only [mul_div_assoc]; ring
 
-/-- **Lemma 2 (Tightness under Favorable Channels)** of `arXiv:2105.08495v1` (eqs. `(23)`–`(24)`):
+/-- **Lemma 2 (Tightness under Favorable Channels)** of `arXiv:2105.08495v2` (eqs. `(23)`–`(24)`):
 when `M₁ = M₃` and both hops satisfy favorable channel conditions (`IsFavorableChannel` and
 `IsFavorableChannelRD`), the multi-IRS DF relay capacity attains `multiIrsCapacityUpp g p M₁ M₂`.
 -/

@@ -6,7 +6,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ziyang Yuan, Hui Zhang, Hongxia Wang,
-   "Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence", arXiv:2101.04807 (v1),
+   "Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence", arXiv:2101.04807 (v2),
    https://arxiv.org/abs/2101.04807, DOI: https://doi.org/10.1002/mma.7990. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
@@ -17,7 +17,7 @@ module
 public import Papers.arxiv_2101_04807.NoisyConvergence
 
 /-!
-# Lean Counterexamples for Main Convergence Statements in `arXiv:2101.04807v1`
+# Lean Counterexamples for Main Convergence Statements in `arXiv:2101.04807v2`
 
 Counterexamples (under standard Lean axioms) establishing that the literal source claims documented
 under `## Formalization Notes` in `Papers/arxiv_2101_04807/README.md` for Theorem `` and
@@ -36,7 +36,7 @@ source claim (alongside `Papers.arxiv_2101_04807.Errata` and
 
 ## Source correspondence
 
-Anchored to `docsiamart.tex` (`arXiv:2101.04807v1`, Theorem
+Anchored to `docsiamart.tex` (`arXiv:2101.04807v2`, Theorem
 `` and its remark, lines 489–500). Every repaired theorem is established in
 `Convergence.lean`.
 -/

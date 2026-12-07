@@ -19,7 +19,7 @@ import Mathlib.Tactic.FinCases
 
 Multivariate negative multinomial, negative hypergeometric, and negative Pólya probability
 weights, concrete benchmarks, and one-tube reductions to shifted negative binomial and bivariate
-draw distributions for Bart Jacobs, *Urns & Tubes* (`arXiv:2110.02155v1`), covering Section 7
+draw distributions for Bart Jacobs, *Urns & Tubes* (`arXiv:2110.02155v2`), covering Section 7
 intro and Section 7.1.
 
 ## Main declarations

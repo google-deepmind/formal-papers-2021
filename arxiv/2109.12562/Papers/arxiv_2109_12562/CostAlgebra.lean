@@ -59,7 +59,7 @@ namespace ExtendedAoiState
 def toAoiState (s : ExtendedAoiState v) : AoiState v :=
   ⟨fun j ↦ s.tau j.castSucc, fun j ↦ s.eta j.castSucc⟩
 lemma toAoiState_def (s : ExtendedAoiState v) : s.toAoiState =
-    ⟨fun j ↦ s.tau j.castSucc, fun j ↦ s.eta j.castSucc⟩ := by unfold toAoiState; rfl
+    ⟨fun j ↦ s.tau j.castSucc, fun j ↦ s.eta j.castSucc⟩ := by rfl
 @[simp, grind =] lemma toAoiState_tau (s : ExtendedAoiState v) (j : Fin (v + 1)) :
     s.toAoiState.tau j = s.tau j.castSucc := by rw [toAoiState_def]
 @[simp, grind =] lemma toAoiState_eta (s : ExtendedAoiState v) (j : Fin (v + 1)) :
@@ -70,7 +70,7 @@ end ExtendedAoiState
 def shiftPreState (s : ExtendedAoiState v) : AoiState v :=
   ⟨fun j ↦ s.tau j.succ, fun j ↦ s.eta j.succ⟩
 lemma shiftPreState_def (s : ExtendedAoiState v) : shiftPreState s =
-    ⟨fun j ↦ s.tau j.succ, fun j ↦ s.eta j.succ⟩ := by unfold shiftPreState; rfl
+    ⟨fun j ↦ s.tau j.succ, fun j ↦ s.eta j.succ⟩ := by rfl
 @[simp, grind =] lemma shiftPreState_tau (s : ExtendedAoiState v) (j : Fin (v + 1)) :
     (shiftPreState s).tau j = s.tau j.succ := by rw [shiftPreState_def]
 @[simp, grind =] lemma shiftPreState_eta (s : ExtendedAoiState v) (j : Fin (v + 1)) :
@@ -106,7 +106,7 @@ lemma etaSum_def (s : AoiState v) (a b : ℕ) :
 (Proposition 1, `Manuscript.tex:571–573`). -/
 def deltaIdx (s : AoiState v) (i j : ℕ) : ℕ := etaSum s i j + s.tauAt j - s.tauAt i
 lemma deltaIdx_def (s : AoiState v) (i j : ℕ) :
-    deltaIdx s i j = etaSum s i j + s.tauAt j - s.tauAt i := by unfold deltaIdx; rfl
+    deltaIdx s i j = etaSum s i j + s.tauAt j - s.tauAt i := by rfl
 @[simp, grind =] lemma deltaIdx_self (s : AoiState v) (i : ℕ) :
     deltaIdx s i i = 0 := by rw [deltaIdx_def, etaSum_self, zero_add, Nat.sub_self]
 lemma deltaIdx_apply (s : AoiState v) {i j : ℕ} (_hij : i ≤ j) (hj : j ≤ v) : deltaIdx s i j =
@@ -143,7 +143,7 @@ lemma paperEtaUpdate_def (eta : Fin (v + 1) → ℕ) (γCur : Bool) : paperEtaUp
 def paperStateStep (s : AoiState v) (βCur γNext : Bool) : AoiState v :=
   ⟨paperTauUpdate s.tau βCur γNext, paperEtaUpdate s.eta γNext⟩
 lemma paperStateStep_def (s : AoiState v) (b g : Bool) : paperStateStep s b g =
-    ⟨paperTauUpdate s.tau b g, paperEtaUpdate s.eta g⟩ := by unfold paperStateStep; rfl
+    ⟨paperTauUpdate s.tau b g, paperEtaUpdate s.eta g⟩ := by rfl
 @[simp, grind =] lemma paperStateStep_tau (s : AoiState v) (b g : Bool) :
     (paperStateStep s b g).tau = paperTauUpdate s.tau b g := by rw [paperStateStep_def]
 @[simp, grind =] lemma paperStateStep_eta (s : AoiState v) (b g : Bool) :
@@ -185,7 +185,7 @@ lemma preEtaUpdate_def (eta : Fin (v + 1) → ℕ) (γ : Bool) : preEtaUpdate et
 def preStateStep (s : AoiState v) (β γ : Bool) : AoiState v :=
   ⟨preTauUpdate s.tau β γ, preEtaUpdate s.eta γ⟩
 lemma preStateStep_def (s : AoiState v) (β γ : Bool) : preStateStep s β γ =
-    ⟨preTauUpdate s.tau β γ, preEtaUpdate s.eta γ⟩ := by unfold preStateStep; rfl
+    ⟨preTauUpdate s.tau β γ, preEtaUpdate s.eta γ⟩ := by rfl
 @[simp, grind =] lemma preStateStep_tau (s : AoiState v) (β γ : Bool) :
     (preStateStep s β γ).tau = preTauUpdate s.tau β γ := by rw [preStateStep_def]
 @[simp, grind =] lemma preStateStep_eta (s : AoiState v) (β γ : Bool) :
@@ -195,7 +195,7 @@ lemma preStateStep_def (s : AoiState v) (β γ : Bool) : preStateStep s β γ =
 def preExtStateStep (s : ExtendedAoiState v) (β γ : Bool) : ExtendedAoiState v :=
   ⟨preTauUpdate s.tau β γ, preEtaUpdate s.eta γ⟩
 lemma preExtStateStep_def (s : ExtendedAoiState v) (β γ : Bool) : preExtStateStep s β γ =
-    ⟨preTauUpdate s.tau β γ, preEtaUpdate s.eta γ⟩ := by unfold preExtStateStep; rfl
+    ⟨preTauUpdate s.tau β γ, preEtaUpdate s.eta γ⟩ := by rfl
 @[simp, grind =] lemma preExtStateStep_tau (s : ExtendedAoiState v) (β γ : Bool) :
     (preExtStateStep s β γ).tau = preTauUpdate s.tau β γ := by rw [preExtStateStep_def]
 @[simp, grind =] lemma preExtStateStep_eta (s : ExtendedAoiState v) (β γ : Bool) :
@@ -235,7 +235,7 @@ noncomputable def matrixD (P : LinearPlant) (s : AoiState P.v) : Matrix (Fin P.n
     P.phi ^ s.etaAt (j - 1)) * P.A ^ s.tauAt j * P.errProp ^ deltaIdx s j P.v
 lemma matrixD_def (P : LinearPlant) (s : AoiState P.v) : matrixD P s = ∑ j ∈ Finset.Icc 1 P.v,
     P.phi ^ etaSum s 0 (j - 1) * (P.A ^ s.etaAt (j - 1) - P.phi ^ s.etaAt (j - 1)) *
-      P.A ^ s.tauAt j * P.errProp ^ deltaIdx s j P.v := by unfold matrixD; rfl
+      P.A ^ s.tauAt j * P.errProp ^ deltaIdx s j P.v := by rfl
 
 /-- Process-noise coefficient $\check{\mathbf{E}}_{(k,n)}^i$ (Eq. (21)). -/
 noncomputable def checkE (P : LinearPlant) (s : AoiState P.v) (n i : ℕ) :
@@ -246,7 +246,7 @@ noncomputable def checkE (P : LinearPlant) (s : AoiState P.v) (n i : ℕ) :
 lemma checkE_def (P : LinearPlant) (s : AoiState P.v) (n i : ℕ) : checkE P s n i =
     P.phi ^ etaSum s 0 n * P.A ^ (s.tauAt n + i) + ∑ j ∈ Finset.Icc 1 n, P.phi ^ etaSum s 0
       (j - 1) * (P.A ^ s.etaAt (j - 1) - P.phi ^ s.etaAt (j - 1)) * P.A ^ s.tauAt j *
-      P.errProp ^ (i + deltaIdx s j n) * (1 - P.steadyGain * P.C) := by unfold checkE; rfl
+      P.errProp ^ (i + deltaIdx s j n) * (1 - P.steadyGain * P.C) := by rfl
 
 /-- Measurement-noise coefficient $\check{\mathbf{F}}_{(k,n)}^i$ (Eq. (21)). -/
 noncomputable def checkF (P : LinearPlant) (s : AoiState P.v) (n i : ℕ) :
@@ -256,7 +256,7 @@ noncomputable def checkF (P : LinearPlant) (s : AoiState P.v) (n i : ℕ) :
 lemma checkF_def (P : LinearPlant) (s : AoiState P.v) (n i : ℕ) : checkF P s n i =
     ∑ j ∈ Finset.Icc 1 n, P.phi ^ etaSum s 0 (j - 1) * (P.A ^ s.etaAt (j - 1) -
       P.phi ^ s.etaAt (j - 1)) * P.A ^ s.tauAt j * P.errProp ^ (deltaIdx s j n + i) *
-      P.steadyGain := by unfold checkF; rfl
+      P.steadyGain := by rfl
 
 /-- Plant state covariance matrix $V(\mathbf{s}_k)$ (Eq. (21)). -/
 noncomputable def paperV (P : LinearPlant) (s : AoiState P.v) : Matrix (Fin P.n) (Fin P.n) ℝ :=
@@ -270,13 +270,13 @@ lemma paperV_def (P : LinearPlant) (s : AoiState P.v) : paperV P s =
       ∑ i ∈ Finset.range (deltaIdx s n (n + 1)), checkE P s n i * P.Qw * (checkE P s n i)ᵀ) +
       (∑ i ∈ Finset.range (s.etaAt 0 + s.tauAt 1), P.A ^ i * P.Qw * (P.A ^ i)ᵀ) +
       (∑ n ∈ Finset.Ico 1 P.v, ∑ i ∈ Finset.range (deltaIdx s n (n + 1)),
-        checkF P s n i * P.Qv * (checkF P s n i)ᵀ) := by unfold paperV; rfl
+        checkF P s n i * P.Qv * (checkF P s n i)ᵀ) := by rfl
 
 /-- Per-step state quadratic cost $J^x(\mathbf{s}) = \mathrm{Tr}(\mathbf{S}^x V(\mathbf{s}))$. -/
 noncomputable def stateCost (P : LinearPlant) (Sx : Matrix (Fin P.n) (Fin P.n) ℝ)
     (s : AoiState P.v) : ℝ := (Sx * paperV P s).trace
 lemma stateCost_def (P : LinearPlant) (Sx : Matrix (Fin P.n) (Fin P.n) ℝ) (s : AoiState P.v) :
-    stateCost P Sx s = (Sx * paperV P s).trace := by unfold stateCost; rfl
+    stateCost P Sx s = (Sx * paperV P s).trace := by rfl
 @[simp, grind =] lemma stateCost_apply (P : LinearPlant) (Sx : Matrix (Fin P.n) (Fin P.n) ℝ)
     (s : AoiState P.v) : stateCost P Sx s = (Sx * paperV P s).trace := by rw [stateCost_def]
 
@@ -284,7 +284,7 @@ lemma stateCost_def (P : LinearPlant) (Sx : Matrix (Fin P.n) (Fin P.n) ℝ) (s :
 noncomputable def tildeD (P : LinearPlant) (s : AoiState P.v) : Matrix (Fin P.n) (Fin P.n) ℝ :=
   matrixD P s - P.A ^ s.tauAt 0 * P.errProp ^ deltaIdx s 0 P.v
 lemma tildeD_def (P : LinearPlant) (s : AoiState P.v) : tildeD P s =
-    matrixD P s - P.A ^ s.tauAt 0 * P.errProp ^ deltaIdx s 0 P.v := by unfold tildeD; rfl
+    matrixD P s - P.A ^ s.tauAt 0 * P.errProp ^ deltaIdx s 0 P.v := by rfl
 
 /-- Literal $\dot{\mathbf{E}}_{(k,n)}^i$ (Proposition 2, `Manuscript.tex:605`) with $-\tau_k^n$. -/
 noncomputable def paperDotE (P : LinearPlant) (s : AoiState P.v) (n i : ℕ) :
@@ -292,7 +292,7 @@ noncomputable def paperDotE (P : LinearPlant) (s : AoiState P.v) (n i : ℕ) :
   P.A ^ s.tauAt 0 * P.errProp ^ (deltaIdx s 0 n - s.tauAt n + i) * (1 - P.steadyGain * P.C)
 lemma paperDotE_def (P : LinearPlant) (s : AoiState P.v) (n i : ℕ) : paperDotE P s n i =
     checkE P s n i - P.A ^ s.tauAt 0 * P.errProp ^ (deltaIdx s 0 n - s.tauAt n + i) *
-      (1 - P.steadyGain * P.C) := by unfold paperDotE; rfl
+      (1 - P.steadyGain * P.C) := by rfl
 
 /-- Repaired $\dot{\mathbf{E}}_{(k,n)}^i$ with exact exponent $\Delta_k(0,n) + i$. -/
 noncomputable def repairedDotE (P : LinearPlant) (s : AoiState P.v) (n i : ℕ) :
@@ -300,7 +300,7 @@ noncomputable def repairedDotE (P : LinearPlant) (s : AoiState P.v) (n i : ℕ) 
   P.A ^ s.tauAt 0 * P.errProp ^ (deltaIdx s 0 n + i) * (1 - P.steadyGain * P.C)
 lemma repairedDotE_def (P : LinearPlant) (s : AoiState P.v) (n i : ℕ) : repairedDotE P s n i =
     checkE P s n i - P.A ^ s.tauAt 0 * P.errProp ^ (deltaIdx s 0 n + i) *
-      (1 - P.steadyGain * P.C) := by unfold repairedDotE; rfl
+      (1 - P.steadyGain * P.C) := by rfl
 
 /-- Literal compiled remote-estimate measurement-noise coefficient $\dot{\mathbf{F}}_{(k,n)}^i$
 (Proposition 2, `Manuscript.tex:606`), with `+\check{\mathbf{F}}`. -/
@@ -308,7 +308,7 @@ noncomputable def dotF (P : LinearPlant) (s : AoiState P.v) (n i : ℕ) :
     Matrix (Fin P.n) (Fin P.p) ℝ :=
   checkF P s n i + P.A ^ s.tauAt 0 * P.errProp ^ (deltaIdx s 0 n + i) * P.steadyGain
 lemma dotF_def (P : LinearPlant) (s : AoiState P.v) (n i : ℕ) : dotF P s n i = checkF P s n i +
-    P.A ^ s.tauAt 0 * P.errProp ^ (deltaIdx s 0 n + i) * P.steadyGain := by unfold dotF; rfl
+    P.A ^ s.tauAt 0 * P.errProp ^ (deltaIdx s 0 n + i) * P.steadyGain := by rfl
 
 /-- Repaired remote-estimate measurement-noise coefficient $\dot{\mathbf{F}}_{(k,n)}^i$ with the
 negated $\check{\mathbf{F}}$ sign matching `sensorError_sub` (Section II-B,
@@ -317,8 +317,7 @@ noncomputable def repairedDotF (P : LinearPlant) (s : AoiState P.v) (n i : ℕ) 
     Matrix (Fin P.n) (Fin P.p) ℝ :=
   P.A ^ s.tauAt 0 * P.errProp ^ (deltaIdx s 0 n + i) * P.steadyGain - checkF P s n i
 lemma repairedDotF_def (P : LinearPlant) (s : AoiState P.v) (n i : ℕ) : repairedDotF P s n i =
-    P.A ^ s.tauAt 0 * P.errProp ^ (deltaIdx s 0 n + i) * P.steadyGain - checkF P s n i := by
-  unfold repairedDotF; rfl
+    P.A ^ s.tauAt 0 * P.errProp ^ (deltaIdx s 0 n + i) * P.steadyGain - checkF P s n i := by rfl
 
 private noncomputable def vHatWith (P : LinearPlant) (s : AoiState P.v)
     (dE : ℕ → ℕ → Matrix (Fin P.n) (Fin P.n) ℝ)

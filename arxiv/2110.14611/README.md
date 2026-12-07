@@ -1,5 +1,7 @@
 # On the Convergence Rate of the "Out-of-Order" Block Gibbs Sampler (`arXiv:2110.14611`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Zhumengmeng Jin and James P. Hobert, *"On the convergence rate of the ``out-of-order'' block Gibbs sampler"* (`arXiv:2110.14611`), proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero additional axioms.
 
 ## Formalization Notes
@@ -20,7 +22,7 @@ No mathematical discrepancies or formalization notes were identified in the comp
 - **Title**: *On the convergence rate of the "out-of-order" block Gibbs sampler*
 - **Author(s)**: Zhumengmeng Jin, James P. Hobert
 - **Copyright**: Copyright © 2021 Zhumengmeng Jin, James P. Hobert (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.14611 (`arXiv:2110.14611`); arXiv math.ST (2021)
+- **Source**: https://arxiv.org/abs/2110.14611 (`arXiv:2110.14611v1`); arXiv math.ST (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

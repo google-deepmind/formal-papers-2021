@@ -24,7 +24,7 @@ import Mathlib.Tactic
 
 This module formalizes Proposition 3.9, equation `(3.56)`, and equations `(3.57)`--`(3.58)` of
 Subsection 3.3 of Pascal Baseilhac, *Freidel--Maillet type presentations of $U_q(sl_2)$*
-(`arXiv:2106.11715v1`, `main.tex` lines 1240--1296) under standard
+(`arXiv:2106.11715v2`, `main.tex` lines 1240--1296) under standard
 Lean axioms.
 
 ## Main declarations

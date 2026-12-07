@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marco Federici, Ryota Tomioka, Patrick
-   Forré, "An Information-theoretic Approach to Distribution Shifts", arXiv:2106.03783 (v1),
+   Forré, "An Information-theoretic Approach to Distribution Shifts", arXiv:2106.03783 (v2),
    https://arxiv.org/abs/2106.03783. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,11 +18,11 @@ import TauCeti.InformationTheory.KullbackLeibler.ChainRule
 import TauCeti.Probability.Kernel.Composition.MeasureCompProd
 
 /-!
-# Core Definitions and Distribution-Shift Decomposition (`arXiv:2106.03783v1`)
+# Core Definitions and Distribution-Shift Decomposition (`arXiv:2106.03783v2`)
 
 This module formalizes the foundational information-theoretic definitions from Sections 1–3 and
 Appendix A of Federici, Tomioka, and Forré, *"An Information-theoretic Approach to Distribution
-Shifts"* (`arXiv:2106.03783v1`), on canonical `Mathlib`, `TauCeti`, and `PaperLib` probability
+Shifts"* (`arXiv:2106.03783v2`), on canonical `Mathlib`, `TauCeti`, and `PaperLib` probability
 and divergence carriers.
 
 ## Main declarations

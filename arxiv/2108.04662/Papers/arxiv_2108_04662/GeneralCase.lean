@@ -1,8 +1,8 @@
 module
 /- Source paper attribution (adapted work):
    Author: Michael P. May, "Properties of Higher-Order Prime Number Sequences",
-   Missouri J. Math. Sci. 32(2) (2020), DOI: 10.35834/2020/3202158, arXiv:2108.04662 (v1),
-   https://arxiv.org/abs/2108.04662v1. Copyright (c) 2020-2021 Michael P. May.
+   Missouri J. Math. Sci. 32(2) (2020), DOI: 10.35834/2020/3202158, arXiv:2108.04662 (v2),
+   https://arxiv.org/abs/2108.04662v2. Copyright (c) 2020-2021 Michael P. May.
    Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/ ; legal code:
    https://creativecommons.org/licenses/by/4.0/legalcode), provided without warranties
    (Section 5 disclaimer of warranties). This Lean 4 file is an AI-generated formalization
@@ -18,7 +18,7 @@ This module completes the formalization of Section 3 (three-way synthesis), Sect
 higher-order N-sieves and prime-tower decompositions), Section 5 (Venn diagram annuli), and
 Section 6 (general self-indexing partition and non-sievability of already sifted classes) of
 Michael P. May, *Properties of Higher-Order Prime Number Sequences*, Missouri J. Math. Sci. 32(2)
-(2020), `arXiv:2108.04662v1`.
+(2020), `arXiv:2108.04662v2`.
 
 Combining `Papers.arxiv_2108_04662.AlternatingSum` and `Papers.arxiv_2108_04662.NSieve`, we
 first record the three equivalent constructions of $\mathbb{P}'$ and $\mathbb{P}''$ via the N-sieve,
@@ -94,7 +94,7 @@ disjointness of each class $\mathbb{P}^{(i)}$ from its prime-indexed image and N
 
 ## Formalization notes
 
-* Section 5, Ring No. 1 (`Higher_Order_Prime_Number_Sequences.tex`, `arXiv:2108.04662v1`, line 429)
+* Section 5, Ring No. 1 (`Higher_Order_Prime_Number_Sequences.tex`, `arXiv:2108.04662v2`, line 429)
   writes $\mathbb{N} - \mathbb{P} = \mathbb{C}$. Under the $1$-based natural-number convention
   $\mathbb{N} = \{1, 2, 3, \dots\}$ (`Nat.posNatSet`) used in Section 3, the unit $1$ belongs to
   $\mathbb{N} \setminus \mathbb{P}$ without being composite

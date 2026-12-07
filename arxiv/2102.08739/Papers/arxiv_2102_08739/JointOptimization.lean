@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Qingqing Wu, Xiaobo Zhou, Robert Schober,
    "IRS-Assisted Wireless Powered NOMA: Do We Really Need Different Phase Shifts in DL and UL?",
-   arXiv:2102.08739 (v1), https://arxiv.org/abs/2102.08739. Original paper copyright (c) 2021
+   arXiv:2102.08739 (v4), https://arxiv.org/abs/2102.08739. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 Formalization of Section III-B (`Proposed Joint Optimization Algorithm`, equations `(7)`--`(10)`)
 and the Section IV-A rank-one spectral equivalence of Qingqing Wu, Xiaobo Zhou, and Robert Schober,
 *IRS-Assisted Wireless Powered NOMA: Do We Really Need Different Phase Shifts in DL and UL?*
-(arXiv:2102.08739v1), in Lean with standard axioms.
+(arXiv:2102.08739v4), in Lean with standard axioms.
 
 ## Main declarations
 
@@ -67,7 +67,7 @@ and the Section IV-A rank-one spectral equivalence of Qingqing Wu, Xiaobo Zhou, 
 
 Corresponds to Section III-B (`Proposed Joint Optimization Algorithm`, lines 369--408) and
 Section IV-A (`Performance Comparison`, lines 481--482) of
-`IRS_WPCN_NOMA2_two_column_arXive.tex` (`arXiv:2102.08739v1`):
+`IRS_WPCN_NOMA2_two_column_arXive.tex` (`arXiv:2102.08739v4`):
 - Slack reformulation `(7)` (`\label{probm:JO:20}`): `IsJOFeasible`, `joObjective`, `joValueSet`,
   `joOptimalVal`, `IsOptimalJO`, `isJOFeasible_exact_slack`, `joObjective_le_staticP1Objective`,
   `joOptimalVal_eq_staticP1OptimalVal`, `eq_slack_upperBound_of_isOptimalJO`,

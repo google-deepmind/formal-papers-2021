@@ -18,24 +18,16 @@ import Mathlib.MeasureTheory.Measure.Count
 import Mathlib.Topology.Algebra.Support
 
 /-!
-# Fourier Analysis, Littlewood--Paley Projections, and $L^p$ Scaling over Local Fields
+# Fourier Analysis over Local Fields
 
-This module develops the harmonic-analytic and $L^p$ foundations of Ashraf and Jahan
-(`arXiv:2111.10741`, Section 2) over a nonarchimedean local field $K$, proved under standard Lean
-axioms:
+This module develops the harmonic-analytic foundations of Ashraf and Jahan
+(`arXiv:2111.10741`, Sections 2.1--2.2) over a nonarchimedean local field $K$, proved under
+standard Lean axioms:
 
 * Exact Fourier and inverse Fourier transforms of fractional ideal indicators
   $\mathbf{1}_{\mathfrak{P}^n}$, two-sided Fourier inversion on Bruhat--Schwartz test functions
   $S(K)$, $L^2$-adjointness, Plancherel isometry, and dilation/translation covariance
   (`Sections 2.1--2.2`).
-* Identity property $f^{\langle 0 \rangle} = f = f_{\langle 0 \rangle}$ of pointwise $p$-type
-  derivatives and integrals at order $\alpha = 0$ (`Remark 2.3`).
-* Scaling, support bounds, pointwise partition of unity, and $p$-type derivative estimates for the
-  canonical dyadic family $\{\phi_j\}_{j \ge 0}$ (`Definition 2.4`).
-* Locally constant function representation and weak-$*$ convergence
-  $u = \sum_{j=0}^\infty \Delta_j u$ in $S'(K)$ (`Proposition 2.6`).
-* Unified `MeasureTheory.eLpNorm` scaling under $T_k$, translation invariance, and finite-support
-  $\ell^t$ cardinality bounds for all $0 < r, t \le \infty$.
 
 ## Main declarations
 
@@ -52,30 +44,12 @@ axioms:
 * `Papers.arxiv_2111_10741.fourierTest_dilate`, `Papers.arxiv_2111_10741.invFourierTest_dilate`,
   `Papers.arxiv_2111_10741.fourierTest_translate`,
   `Papers.arxiv_2111_10741.invFourierTest_translate`: dilation and translation identities.
-* `Papers.arxiv_2111_10741.pTypeDeriv_zero_eq_self`,
-  `Papers.arxiv_2111_10741.pTypeIntegral_zero_eq_self`: $p$-type calculus at $\alpha = 0$.
-* `Papers.arxiv_2111_10741.canonicalDyadic_scaling`,
-  `Papers.arxiv_2111_10741.hasSum_canonicalDyadic`: properties of the canonical dyadic partition.
-* `Papers.arxiv_2111_10741.lpProjFn_represents_lpProjDist`,
-  `Papers.arxiv_2111_10741.lpProjFn_ofLocallyIntegrable`,
-  `Papers.arxiv_2111_10741.tendsto_partialSum_lpProjDist`: Littlewood--Paley representation and
-  convergence (`Proposition 2.6`).
-* `Papers.arxiv_2111_10741.eLpNorm_dilateFn`, `Papers.arxiv_2111_10741.eLpNorm_translateFn`,
-  `Papers.arxiv_2111_10741.eLpNorm_count_finset_le_card_rpow`: unified `eLpNorm` scaling and
-  finite-support $\ell^t$ bounds.
 
 ## Source correspondence
 
 * `main.tex` (`arXiv:2111.10741`):
   - `Sections 2.1--2.2` (lines 285--378): valuation ball transforms, Fourier inversion,
     adjointness, Plancherel, and dilation/translation identities.
-  - `Section 2.3` (`Remark 2.3`, lines 399--401): `pTypeDeriv_zero_eq_self`,
-    `pTypeIntegral_zero_eq_self`.
-  - `Section 2.4` (`Definition 2.4`, lines 429--443): `canonicalDyadic_scaling`,
-    `canonicalDyadic_tsupport_zero`, `canonicalDyadic_tsupport_succ`, `hasSum_canonicalDyadic`,
-    `norm_pTypeDeriv_invFourierTest_canonicalDyadic_le`.
-  - `Section 2.4` (`Proposition 2.6`, lines 462--497): `lpProjFn_represents_lpProjDist`,
-    `lpProjFn_ofLocallyIntegrable`, `tendsto_partialSum_lpProjDist`.
 
 ## Formalization Notes
 

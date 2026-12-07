@@ -10,7 +10,7 @@ module
    authors is implied. See README.md.
 -/
 
-public import Mathlib.Algebra.Polynomial.FieldDivision
+import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.FieldTheory.RatFunc.Basic
 
 import Mathlib.LinearAlgebra.Lagrange
@@ -43,9 +43,9 @@ of Changgui Zhang, *On the positive powers of $q$-analogs of Euler series* (`arX
 ## Source correspondence
 
 * `main.tex` (`arXiv:2107.03536v1`):
-  - `\label{lem:sym}`, `\label{equation:Faj}`: `sym_partial_fraction_poly`,
+  - Lemma 2.2, Eq. (2.10): `sym_partial_fraction_poly`,
     `sym_partial_fraction_eval`.
-  - Section 3, `\label{equation:Pk}`:
+  - Section 3, Eq. (3.7):
     `sym_partial_fraction_poly_by_induction`.
 
 ## Formalization Notes
@@ -53,7 +53,7 @@ of Changgui Zhang, *On the positive powers of $q$-analogs of Euler series* (`arX
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2107_03536
 
@@ -69,7 +69,7 @@ def nodeProd {n : ℕ} (α : Fin (n + 1) → R) (j : Fin (n + 1)) : R :=
   ∏ l ∈ univ.erase j, (α j - α l)
 
 theorem nodeProd_def {n : ℕ} (α : Fin (n + 1) → R) (j : Fin (n + 1)) :
-    nodeProd α j = ∏ l ∈ univ.erase j, (α j - α l) :=
+    nodeProd α j = ∏ l ∈ univ.erase j, (α j - α l) := by
   rfl
 
 @[simp]

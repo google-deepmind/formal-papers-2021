@@ -1,5 +1,7 @@
 # Projecting onto Rectangular Matrices with Prescribed Row and Column Sums
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Heinz H. Bauschke, Shambhavi Singh, and Xianfu Wang**, *"Projecting onto rectangular matrices with prescribed row and column sums"*, `arXiv:2105.12222v3` (October 15, 2021; published in *Fixed Point Theory Algorithms Sci. Eng.* 2021:25, DOI `10.1186/s13663-021-00708-1`).
 
 ## Formalization Notes

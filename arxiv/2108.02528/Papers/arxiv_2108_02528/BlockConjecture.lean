@@ -30,7 +30,7 @@ import TauCeti.LinearAlgebra.Matrix.Rank
 This module formalizes the remaining mathematical statements, motivational constructions,
 intended-domain witnesses, sharpness counterexamples, and compiled-source discrepancy repairs for
 Adam W. Marcus, *"A Determinantal Identity for the Permanent of a Rank 2 Matrix"*
-(`arXiv:2108.02528v1`), under standard Lean axioms:
+(`arXiv:2108.02528v2`), under standard Lean axioms:
 
 1. **Section 1, Theorem 1 (``, `main.tex:102–108`)**: the Carlitz–Levine identity
    $\det[M_{-2}] = \det[M_{-1}]\,\mathrm{per}[M_{-1}]$ stated in the paper's integer
@@ -87,7 +87,7 @@ Adam W. Marcus, *"A Determinantal Identity for the Permanent of a Rank 2 Matrix"
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2108.02528v1`):
+* `main.tex` (`arXiv:2108.02528v2`):
   - Section 1, Theorem 1 (``, `main.tex:102–108`).
   - Section 1.1 (``, `main.tex:148–152`).
   - Section 2 (`main.tex:67, 169, 205`) and Section 3 (`main.tex:495–500`).

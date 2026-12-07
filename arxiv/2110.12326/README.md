@@ -1,15 +1,17 @@
-# Formalization of `arXiv:2110.12326`: *Prescribing discrete Gaussian curvature on polyhedral surfaces*
+# Formalization of `arXiv:2110.12326v1`: *Prescribing discrete Gaussian curvature on polyhedral surfaces*
+
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 - **Authors**: Xu Xu and Chao Zheng (*Calc. Var. Partial Differential Equations* **61** (2022),
   no. 3, Paper No. 80)
-- **Source**: `main.tex`
+- **Source**: `main.tex` (`arXiv:2110.12326v1`)
 - **Lean package**: `Papers.arxiv_2110_12326` (`Papers/arxiv_2110_12326/`)
 - **Formalization notes**: `## Formalization Notes`
 
 ## Formalization Notes
 
 Source paper: Xu Xu and Chao Zheng, *Prescribing discrete Gaussian curvature on polyhedral surfaces*,
-`arXiv:2110.12326` (`main.tex`).
+`arXiv:2110.12326v1` (`main.tex`).
 
 Three statements in `main.tex` require mathematical repairs documented in the Formalization Notes
 below. None of the three affects the validity of the main theorem (Theorem 1.7): each repair matches
@@ -18,10 +20,10 @@ Sections 3–4.
 
 ---
 
-### Note 1 — Theorem 2.4 (`\label{finite cell decomposition}`)
+### Note 1 — Theorem 2.4
 
 1. **Source location**: `main.tex`, Section 2, Theorem 2.4
-   (`\label{finite cell decomposition}`, lines 590–595, specifically line 594):
+   (lines 590–595, specifically line 594):
    > *"Let*
    > *$$J=\{\mathcal{T}\mid \mathcal{A}_\mathcal{T}\ \text{has nonempty interior in}\ \mathbb{R}^V\}.$$*
    > *Then $J$ is a finite set, $\mathbb{R}^V=\cup_{\mathcal{T}_i\in J}\mathcal{A}_{\mathcal{T}_i}$
@@ -73,10 +75,10 @@ Sections 3–4.
 
 ---
 
-### Note 2 — Proposition 3.1 (`\label{ABC proposition}`)
+### Note 2 — Proposition 3.1
 
 1. **Source location**: `main.tex`, Section 3, lines 636–647 and
-   Proposition 3.1 (`\label{ABC proposition}`, lines 652–675):
+   Proposition 3.1 (lines 652–675):
    > *"Suppose $(S, V, d)$ is a marked surface with a PL metric $d$, $\alpha \in \mathbb{R}$ is a
    > non-zero constant and $\overline{R}$ is a given function defined on $V$. Set*
    > $$\mathcal{A} = \{u \in \mathbb{R}^V \mid 0 > \sum_{i \in V} \overline{R}_i e^{\alpha u_i}
@@ -136,10 +138,10 @@ Sections 3–4.
 
 ---
 
-### Note 3 — Theorem 4.1 (`\label{calculus theorem}`)
+### Note 3 — Theorem 4.1
 
 1. **Source location**: `main.tex`, Section 4, Theorem 4.1
-   (`\label{calculus theorem}`, lines 757–761):
+   (lines 757–761):
    > *"Let $A\subseteq \mathbb{R}^m$ be a closed set and $f: A\rightarrow \mathbb{R}$ be a continuous
    > function. If every unbounded sequence $\{u_n\}_{n\in \mathbb{N}}$ in $A$ has a subsequence
    > $\{x_{n_k}\}_{k\in \mathbb{N}}$ such that $\lim_{k\rightarrow +\infty} f(x_{n_k})=+\infty$,
@@ -180,7 +182,7 @@ repair hypotheses:
   in place of the circumradius logarithm term that immediately cancels when differentiating.
 - **Lines 519 and 529 (Section 2, Remark 3)**: write $h(u_i, u_j, u_j)$ for the three-argument
   building block $h(u_i, u_j, u_k)$ (`DiscreteConformal.bpsVertexScalingBlock`).
-- **Line 758 (Theorem 4.1, `\label{calculus theorem}`)**: writes $\{x_{n_k}\}_{k\in\mathbb{N}}$ for a
+- **Line 758 (Theorem 4.1)**: writes $\{x_{n_k}\}_{k\in\mathbb{N}}$ for a
   subsequence of $\{u_n\}_{n\in\mathbb{N}}$.
 
 ## Source & Attribution
@@ -188,7 +190,7 @@ repair hypotheses:
 - **Title**: *Prescribing discrete Gaussian curvature on polyhedral surfaces*
 - **Author(s)**: Xu Xu, Chao Zheng
 - **Copyright**: Copyright © 2021 Xu Xu, Chao Zheng (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.12326 (`arXiv:2110.12326`); Calc. Var. Partial Differential Equations 61 (2022), no. 3, Paper No. 80, 17 pp
+- **Source**: https://arxiv.org/abs/2110.12326v1 (`arXiv:2110.12326v1`); Calc. Var. Partial Differential Equations 61 (2022), no. 3, Paper No. 80, 17 pp
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -235,27 +237,27 @@ notes counterexamples, and all four regimes of Theorem 1.7 live in four modules 
 
 | Module | Lines | Scope |
 |:--- | ---: |:--- |
-| `Papers/arxiv_2110_12326/AlphaCurvature.lean` | 740 | Secs. 1–2 & Sec. 3 eqs. (15)–(17): Theorem 1.4, `alphaCurvature`, scaling/Gauss–Bonnet/Kazdan–Warner sign laws, BPS surface energy, Note 1 refutation & repair, `constraintSetA`/`B`/`C`, `[Nontrivial]` witnesses |
-| `Papers/arxiv_2110_12326/ConstraintVariational.lean` | 1013 | Sec. 3 & Sec. 4.1: `constraintBoundary`, Prop. 3.1 closedness + Note 2 counterexamples & sharp unboundedness, Lemma 3.2, Lagrange multiplier & Theorem 3.3 retraction criticality, Note 3 counterexample & repaired `ProperSpace` Theorem 4.1 |
+| `Papers/arxiv_2110_12326/AlphaCurvature.lean` | 737 | Secs. 1–2 & Sec. 3 eqs. (15)–(17): Theorem 1.4, `alphaCurvature`, scaling/Gauss–Bonnet/Kazdan–Warner sign laws, BPS surface energy, Note 1 refutation & repair, `constraintSetA`/`B`/`C`, `[Nontrivial]` witnesses |
+| `Papers/arxiv_2110_12326/ConstraintVariational.lean` | 1010 | Sec. 3 & Sec. 4.1: `constraintBoundary`, Prop. 3.1 closedness + Note 2 counterexamples & sharp unboundedness, Lemma 3.2, Lagrange multiplier & Theorem 3.3 retraction criticality, Note 3 counterexample & repaired `ProperSpace` Theorem 4.1 |
 | `Papers/arxiv_2110_12326/AsymptoticCoercivity.lean` | 1019 | Sec. 4.2 & Sec. 1 Rem. 2: `SatisfiesKourimskaConvention`, Lemmas 4.4–4.5, Theorem 4.2 asymptotic coercivity on $\mathcal{A}, \mathcal{B}, \mathcal{C}$, and $\alpha \overline{R} \le 0$ uniqueness |
-| `Papers/arxiv_2110_12326/MainTheorem.lean` | 857 | Canonical `glswMetricAt` & `glswEnergy` API, variational engine `exists_alphaCurvature_of_pennerCover`, full Theorem 1.7 Cases (1)–(4), constant $\alpha$-curvature, and `[Nontrivial]` multi-vertex witnesses |
+| `Papers/arxiv_2110_12326/MainTheorem.lean` | 853 | Canonical `glswMetricAt` & `glswEnergy` API, variational engine `exists_alphaCurvature_of_pennerCover`, full Theorem 1.7 Cases (1)–(4), constant $\alpha$-curvature, and `[Nontrivial]` multi-vertex witnesses |
 
 ## Source-to-Lean Correspondence
 
 | Paper Item (`main.tex`) | Lean Declarations | Module |
 |:--- |:--- |:--- |
-| Sec. 1.2 prose & Eq. (1) (`\label{K_i}`, polyhedral surface & curvature $K_i$) | `DiscreteConformal.PolyhedralMetric`, `DiscreteConformal.GeodesicTriangulation.vertexCurvature` | `PaperLib.Geometry.DiscreteConformal.PolyhedralSurface` |
-| Eq. (2) (`\label{discrete Gauss-Bonnet formula}`, $\sum K_i = 2\pi\chi(S)$) | `DiscreteConformal.GeodesicTriangulation.sum_vertexCurvature_eq_two_pi_mul_eulerChar`, `DiscreteConformal.GeodesicTriangulation.sum_scaledCurvature_eq_two_pi_mul_eulerChar` | `PaperLib.Geometry.DiscreteConformal.PolyhedralSurfaceEnergy` |
-| Defs. 1.2–1.3 (`\label{luo's discrete conformal}`, `\label{discrete conformal equivalent}`) | `DiscreteConformal.IsDelaunayVertexStep`, `DiscreteConformal.IsDiscreteConformal` | `PaperLib.Geometry.DiscreteConformal.DiscreteConformality` |
-| Thm. 1.4 (`\label{Euclidean discrete uniformization}`) | `Papers.arxiv_2110_12326.exists_isDiscreteConformal_prescribed_gaussianCurvature`, `Papers.arxiv_2110_12326.exists_glswMetricAt_vertexCurvature`, `Papers.arxiv_2110_12326.eq_add_const_of_glswMetricAt_vertexCurvature_eq` | `AlphaCurvature.lean`, `MainTheorem.lean` |
-| Def. 1.5 (`\label{alpha_curvature definition}`) & Rem. 1 | `Papers.arxiv_2110_12326.alphaCurvature`, `alphaCurvature_scale`, `alphaCurvature_add_log`, `alphaCurvature_scale_add_log`, `alphaCurvature_one_add_log` | `AlphaCurvature.lean` |
-| Sec. 1.2 inline $\alpha$-Gauss–Bonnet, Eq. (3) (`\label{prescribed alpha curvature formula}`) & Kazdan–Warner `(a)`–`(c)` (`\label{discrete KW condition}`) | `Papers.arxiv_2110_12326.sum_alphaCurvature_mul_exp`, `sum_prescribed_alphaCurvature_mul_exp`, `kazdanWarner_sign_pos_of_eulerChar_pos`, `kazdanWarner_sign_change_of_eulerChar_zero`, `kazdanWarner_sign_neg_of_eulerChar_neg` | `AlphaCurvature.lean` |
-| Thm. 1.7 (`\label{main theorem 1}`, Cases (1)–(4)) | `Papers.arxiv_2110_12326.exists_alphaCurvature_of_pennerCover` (standard Lean axioms only), `existsUnique_alphaCurvature_pos_eulerChar`, `isMarkedIsometric_of_alphaCurvature_pos_eulerChar`, `exists_alphaCurvature_neg_eulerChar`, `existsUnique_alphaCurvature_neg_eulerChar_of_pos`, `exists_alphaCurvature_zero_eulerChar`, `exists_alphaCurvature_zero_alpha`, `exists_prescribed_alphaCurvature_main_theorem`, `exists_isDiscreteConformal_prescribed_alphaCurvature` | `MainTheorem.lean` |
+| Sec. 1.2 prose & Eq. (1) (polyhedral surface & curvature $K_i$) | `DiscreteConformal.PolyhedralMetric`, `DiscreteConformal.GeodesicTriangulation.vertexCurvature` | `PaperLib.Geometry.DiscreteConformal.PolyhedralSurface` |
+| Eq. (2) ($\sum K_i = 2\pi\chi(S)$) | `DiscreteConformal.GeodesicTriangulation.sum_vertexCurvature_eq_two_pi_mul_eulerChar`, `DiscreteConformal.GeodesicTriangulation.sum_scaledCurvature_eq_two_pi_mul_eulerChar` | `PaperLib.Geometry.DiscreteConformal.PolyhedralSurfaceEnergy` |
+| Defs. 1.2–1.3 | `DiscreteConformal.IsDelaunayVertexStep`, `DiscreteConformal.IsDiscreteConformal` | `PaperLib.Geometry.DiscreteConformal.DiscreteConformality` |
+| Thm. 1.4 | `Papers.arxiv_2110_12326.exists_isDiscreteConformal_prescribed_gaussianCurvature`, `Papers.arxiv_2110_12326.exists_glswMetricAt_vertexCurvature`, `Papers.arxiv_2110_12326.eq_add_const_of_glswMetricAt_vertexCurvature_eq` | `AlphaCurvature.lean`, `MainTheorem.lean` |
+| Def. 1.5 & Rem. 1 | `Papers.arxiv_2110_12326.alphaCurvature`, `alphaCurvature_scale`, `alphaCurvature_add_log`, `alphaCurvature_scale_add_log`, `alphaCurvature_one_add_log` | `AlphaCurvature.lean` |
+| Sec. 1.2 inline $\alpha$-Gauss–Bonnet, Eq. (3) & Kazdan–Warner `(a)`–`(c)` | `Papers.arxiv_2110_12326.sum_alphaCurvature_mul_exp`, `sum_prescribed_alphaCurvature_mul_exp`, `kazdanWarner_sign_pos_of_eulerChar_pos`, `kazdanWarner_sign_change_of_eulerChar_zero`, `kazdanWarner_sign_neg_of_eulerChar_neg` | `AlphaCurvature.lean` |
+| Thm. 1.7 (Cases (1)–(4)) | `Papers.arxiv_2110_12326.exists_alphaCurvature_of_pennerCover` (standard Lean axioms only), `existsUnique_alphaCurvature_pos_eulerChar`, `isMarkedIsometric_of_alphaCurvature_pos_eulerChar`, `exists_alphaCurvature_neg_eulerChar`, `existsUnique_alphaCurvature_neg_eulerChar_of_pos`, `exists_alphaCurvature_zero_eulerChar`, `exists_alphaCurvature_zero_alpha`, `exists_prescribed_alphaCurvature_main_theorem`, `exists_isDiscreteConformal_prescribed_alphaCurvature` | `MainTheorem.lean` |
 | Sec. 1 Rem. 2 (constant $\overline{R}$ & $\alpha\overline{R} \le 0$ uniqueness) | `Papers.arxiv_2110_12326.exists_constant_alphaCurvature`, `eq_add_const_of_alphaCurvature_eq_of_nonpos`, `eq_of_alphaCurvature_eq_of_nonpos_of_exists_neg`, `isMarkedIsometric_scale_of_alphaCurvature_eq_of_nonpos`, `isMarkedIsometric_of_alphaCurvature_eq_of_nonpos_of_exists_neg`, `glsw_alphaCurvature_uniqueness` | `AsymptoticCoercivity.lean`, `MainTheorem.lean` |
-| Lem. 2.1 (`\label{property on a triangle}`) & Prop. 2.2 | `DiscreteConformal.simplyConnectedSpace_vertexScalingAdmissible`, `euclidTriJacobian_isSymm`, `euclidTriJacobian_posSemidef`, `hasFDerivAt_luoTriangleEnergy`, `luoTriangleEnergy_add_const`, `luoTriangleEnergy_eq_neg_integral_along_path` | `PaperLib.Geometry.DiscreteConformal.EuclideanTriangle`, `EuclideanTriangleEnergy` |
-| Eq. (8) (`\label{E T}`) & Sec. 2 Rem. 3 (BPS vs. Luo energy) | `Papers.arxiv_2110_12326.bpsFaceEnergy`, `bpsSurfaceEnergy`, `bpsSurfaceEnergy_sub_luoSurfaceEnergy_eq_const`, `hasFDerivAt_bpsSurfaceEnergy`, `bpsSurfaceEnergy_add_const` | `AlphaCurvature.lean` |
-| Thms. 2.3–2.5, Rem. 5 & Eq. (14) (`\label{D(d) parameterized by Rv}`, `\label{finite cell decomposition}`, `\label{thm global energy function}`, `\label{relation of W and F_T}`, `\label{property of E globally}`) | `PaperLib.DiscreteConformal.glsw_discrete_uniformization`, `PaperLib.DiscreteConformal.glsw_discrete_uniformization_variational`, `Papers.arxiv_2110_12326.erratum_glsw_cell_not_compact_polytope`, `isPennerPolyhedralCone_not_compact_polytope`, `isPennerPolyhedralCone_univ_fin2_not_compact_polytope`, `glsw_cell_not_compact_polytope_of_surface`, `tetra_glsw_cell_not_compact_polytope_counterexample`, `glswMetricAt`, `glswEnergy`, `contDiff_glswEnergy`, `strictConvexOn_glswEnergy`, `hasFDerivAt_glswEnergy`, `glswEnergy_add_const` | `PaperLib.Geometry.Discrete.DiscreteConformal.DiscreteUniformization`, `AlphaCurvature.lean`, `MainTheorem.lean` |
-| Eqs. (15)–(17) (`\label{A}`, `\label{B}`, `\label{C}`) & Prop. 3.1 (`\label{ABC proposition}`) | `Papers.arxiv_2110_12326.constraintSetA`, `constraintSetB`, `constraintSetC`, `constraintBoundary`, `isClosed_constraintSetA`/`B`/`C`, `isBounded_constraintSetA_tetra_counterexample`, `isBounded_constraintSetB_genusTwo_counterexample`, `isBounded_constraintSetC_tetra_counterexample`, `nonempty_and_not_isBounded_constraintSetA`/`B`/`C` | `AlphaCurvature.lean`, `ConstraintVariational.lean` |
-| Lem. 3.2 (`\label{minimum lies at the boundary}`), Lagrange claim & Thm. 3.3 (`\label{inequality constraints theorem}`) | `Papers.arxiv_2110_12326.mem_constraintBoundary_of_isMinOn_constraintSetA`/`B`/`C`, `lagrange_multiplier_eq_neg_inv`, `exists_lagrange_multiplier_iff_realize`, `realize_of_isMinOn_constraintSetA`/`B`/`C`, `alphaCurvature_eq_of_isMinOn_constraintSetA`/`B`/`C`, `glsw_inequality_constraints_theorem` | `ConstraintVariational.lean` |
-| Thm. 4.1 (`\label{calculus theorem}`) | `Papers.arxiv_2110_12326.not_exists_isMinOn_empty_counterexample`, `exists_isMinOn_of_subseq_tendsto_atTop`, `exists_isMinOn_quad_halfspace_fin_two` | `ConstraintVariational.lean` |
-| Conv. 4.3 (`\label{convention}`), Lems. 4.4–4.5 & Thm. 4.2 (`\label{main theorem 2}`) | `Papers.arxiv_2110_12326.SatisfiesKourimskaConvention`, `subsequence_satisfiesKourimskaConvention_of_not_isBounded`, `kourimska_triangle_two_convergent`, `kourimska_energy_decomposition`, `tendsto_energy_atTop_of_convention_constraintSetA`/`B`/`C`, `exists_subseq_energy_tendsto_atTop_constraintSetA`/`B`/`C`, `exists_subseq_energy_tendsto_atTop_of_pennerCover`, `glsw_exists_subseq_energy_tendsto_atTop` | `AsymptoticCoercivity.lean` |
+| Lem. 2.1 & Prop. 2.2 | `DiscreteConformal.simplyConnectedSpace_vertexScalingAdmissible`, `euclidTriJacobian_isSymm`, `euclidTriJacobian_posSemidef`, `hasFDerivAt_luoTriangleEnergy`, `luoTriangleEnergy_add_const`, `luoTriangleEnergy_eq_neg_integral_along_path` | `PaperLib.Geometry.DiscreteConformal.EuclideanTriangle`, `EuclideanTriangleEnergy` |
+| Eq. (8) & Sec. 2 Rem. 3 (BPS vs. Luo energy) | `Papers.arxiv_2110_12326.bpsFaceEnergy`, `bpsSurfaceEnergy`, `bpsSurfaceEnergy_sub_luoSurfaceEnergy_eq_const`, `hasFDerivAt_bpsSurfaceEnergy`, `bpsSurfaceEnergy_add_const` | `AlphaCurvature.lean` |
+| Thms. 2.3–2.5, Rem. 5 & Eq. (14) | `PaperLib.DiscreteConformal.glsw_discrete_uniformization`, `PaperLib.DiscreteConformal.glsw_discrete_uniformization_variational`, `Papers.arxiv_2110_12326.erratum_glsw_cell_not_compact_polytope`, `isPennerPolyhedralCone_not_compact_polytope`, `isPennerPolyhedralCone_univ_fin2_not_compact_polytope`, `glsw_cell_not_compact_polytope_of_surface`, `tetra_glsw_cell_not_compact_polytope_counterexample`, `glswMetricAt`, `glswEnergy`, `contDiff_glswEnergy`, `strictConvexOn_glswEnergy`, `hasFDerivAt_glswEnergy`, `glswEnergy_add_const` | `PaperLib.Geometry.Discrete.DiscreteConformal.DiscreteUniformization`, `AlphaCurvature.lean`, `MainTheorem.lean` |
+| Eqs. (15)–(17) & Prop. 3.1 | `Papers.arxiv_2110_12326.constraintSetA`, `constraintSetB`, `constraintSetC`, `constraintBoundary`, `isClosed_constraintSetA`/`B`/`C`, `isBounded_constraintSetA_tetra_counterexample`, `isBounded_constraintSetB_genusTwo_counterexample`, `isBounded_constraintSetC_tetra_counterexample`, `nonempty_and_not_isBounded_constraintSetA`/`B`/`C` | `AlphaCurvature.lean`, `ConstraintVariational.lean` |
+| Lem. 3.2, Lagrange claim & Thm. 3.3 | `Papers.arxiv_2110_12326.mem_constraintBoundary_of_isMinOn_constraintSetA`/`B`/`C`, `lagrange_multiplier_eq_neg_inv`, `exists_lagrange_multiplier_iff_realize`, `realize_of_isMinOn_constraintSetA`/`B`/`C`, `alphaCurvature_eq_of_isMinOn_constraintSetA`/`B`/`C`, `glsw_inequality_constraints_theorem` | `ConstraintVariational.lean` |
+| Thm. 4.1 | `Papers.arxiv_2110_12326.not_exists_isMinOn_empty_counterexample`, `exists_isMinOn_of_subseq_tendsto_atTop`, `exists_isMinOn_quad_halfspace_fin_two` | `ConstraintVariational.lean` |
+| Conv. 4.3, Lems. 4.4–4.5 & Thm. 4.2 | `Papers.arxiv_2110_12326.SatisfiesKourimskaConvention`, `subsequence_satisfiesKourimskaConvention_of_not_isBounded`, `kourimska_triangle_two_convergent`, `kourimska_energy_decomposition`, `tendsto_energy_atTop_of_convention_constraintSetA`/`B`/`C`, `exists_subseq_energy_tendsto_atTop_constraintSetA`/`B`/`C`, `exists_subseq_energy_tendsto_atTop_of_pennerCover`, `glsw_exists_subseq_energy_tendsto_atTop` | `AsymptoticCoercivity.lean` |

@@ -1,7 +1,9 @@
 # Layered Area-Proportional Rectangle Contact Representations (`arXiv:2108.10711`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Martin Nöllenburg, Anaïs Villedieu, and Jules Wulms,
-*Layered Area-Proportional Rectangle Contact Representations* (`arXiv:2108.10711`),
+*Layered Area-Proportional Rectangle Contact Representations* (`arXiv:2108.10711v1`),
 verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero
 `sorry`s and zero megatheorem or conjecture axioms.
 
@@ -31,17 +33,6 @@ All three theorems and supporting constructions in `main.tex`
   `ilp_small_M_counterexample`) and a 3-layer (`L = 3`) non-vacuity witness
   (`threeLayerILPWitness_optimal`).
 
-## Refuted Key Results
-
-- **Theorem 2 (`main.tex:202–204`, Appendix B `main.tex:289–329`,
-  `arXiv:2108.10711`):** refuted under all standing and local hypotheses (`0 < ε ≤ 1`,
-  `∀ v, ε < w_v`, `v_{0,0}` a fan, `v_{1,0}` a T-vertex) and both tie-breaking rules by
-  `Papers.arxiv_2108_10711.theorem_2layer_refuted` (with secondary tie-breaking disproof
-  `Papers.arxiv_2108_10711.theorem_2layer_tiebreak_refuted` and standing-hypothesis non-vacuity
-  witness `Papers.arxiv_2108_10711.algA_positive_witness`).
-
-Downstream results not formalized (depend on refuted Theorem 2): none.
-
 ## Module Structure
 
 | Module | Contents |
@@ -64,7 +55,7 @@ Downstream results not formalized (depend on refuted Theorem 2): none.
 | Bounding-box feasibility characterization (`main.tex:174–179`) | `exists_feasibleAreaFlow_iff_exists_validRepr_fitsInBox` | Faithful |
 | Fan / T-vertex dichotomy & planar edge count (`main.tex:188–190, 220, 328`) | `TwoLayerGraph.initial_fan_dichotomy`, `TwoLayerGraph.vertEdge_card`, `TwoLayerGraph.numEdges_eq` | Faithful |
 | Algorithm $\mathcal{A}$ validity (`main.tex:190–197`) | `algA`, `algAWith`, `algA_isValid`, `algAWith_isValid` | Faithful |
-| Theorem 2 (`main.tex:202–204`, Appendix B `main.tex:289–329`) | `theorem_2layer_refuted`, `theorem_2layer_tiebreak_refuted`, `algA_positive_witness` | Refuted (see Refuted Key Results) |
+| Theorem 2 (`main.tex:202–204`, Appendix B `main.tex:289–329`) | `theorem_2layer_refuted`, `theorem_2layer_tiebreak_refuted`, `algA_positive_witness` | Refuted (see Formalization Notes) |
 | ILP formulation Eqs. (1)–(7) (`main.tex:235–257`, Appendix C `main.tex:347–376`) | `ILPSolution`, `ILPSolution.ilpObjective`, `ILPSolution.IsOptimal` | Faithful |
 | Theorem 3 (Appendix C `main.tex:379–381`) | `theorem_ilp_optimal`, `exists_optimal_ilpSolution`, `threeLayerILPWitness_optimal` | Faithful (explicit `∀ v, ε ≤ w_v`, `totalWidth ≤ M`) |
 
@@ -93,20 +84,22 @@ Downstream results not formalized (depend on refuted Theorem 2): none.
    representation (`algA_isValid`, `algAWith_isValid`), it does not always maximize the number of
    realized $\varepsilon$-contacts. On the 7-vertex graph `counterexample7Graph` (`n₀ = 3, n₁ = 4`,
    zig-zag triangulation `lo = (0, 1, 2)`, `hi = (1, 2, 3)`, widths `w₀ = (5/4, 11/4, 5/4)` and
-   `w₁ = (3/4, 5/2, 3/4, 3/4)`, $\varepsilon = 1/2$), all standing hypotheses hold ($0 < \varepsilon
-   \le 1$, $\varepsilon < w_v$ for all $v$, $v_{0,0}$ is a fan, $v_{1,0}$ is a T-vertex). Under
-   both tie-breaking conventions (`preferNewOnTie = true` and `false`), Algorithm $\mathcal{A}$
-   achieves `9` realized contacts because when placing $R_{0,2}$, shifting $R_{1,2}$ (either solo
-   or with its block) by $+3/4$ to reach an $\varepsilon$-contact with $R_{0,2}$ loses two earlier
-   contacts (`7 < 8`). Yet shifting layer `1` rightward by only $+1/4$ forms a zero-length point
-   contact between $R_{1,2}$ and $R_{0,2}$ (valid without creating a false adjacency) and lets
-   $R_{1,3}$ realize both its horizontal contact with $R_{1,2}$ and its vertical contact with
-   $R_{0,2}$, achieving `10` contacts (`theorem_2layer_refuted`). This directly addresses the case
-   analysis in Appendix B (`main.tex:306`), which assumed that moving the earlier fan to improve a
-   subsequent placement requires achieving its own $\varepsilon$-contact. A second 6-vertex
-   instance `counterexample6Graph` (`theorem_2layer_tiebreak_refuted`) further shows that the
-   paper's greedy rightward tie-breaking rule (`main.tex:195, 303`) can turn a 2-vs-2 contact tie
-   at step 2 into a strictly suboptimal final count (`6` vs. `7`).
+   `w₁ = (3/4, 5/2, 3/4, 3/4)`, $\varepsilon = 1/2$), all standing and local hypotheses hold
+   (`0 < ε ≤ 1`, `∀ v, ε < w_v`, `v_{0,0}` a fan, `v_{1,0}` a T-vertex). Under both tie-breaking
+   conventions (`preferNewOnTie = true` and `false`), Algorithm $\mathcal{A}$ achieves `9` realized
+   contacts because when placing $R_{0,2}$, shifting $R_{1,2}$ (either solo or with its block) by
+   $+3/4$ to reach an $\varepsilon$-contact with $R_{0,2}$ loses two earlier contacts (`7 < 8`).
+   Yet shifting layer `1` rightward by only $+1/4$ forms a zero-length point contact between
+   $R_{1,2}$ and $R_{0,2}$ (valid without creating a false adjacency) and lets $R_{1,3}$ realize
+   both its horizontal contact with $R_{1,2}$ and its vertical contact with $R_{0,2}$, achieving
+   `10` contacts (`Papers.arxiv_2108_10711.theorem_2layer_refuted`). This directly addresses the
+   case analysis in Appendix B (`main.tex:306`), which assumed that moving the earlier fan to
+   improve a subsequent placement requires achieving its own $\varepsilon$-contact. A second
+   6-vertex instance `counterexample6Graph` (`Papers.arxiv_2108_10711.theorem_2layer_tiebreak_refuted`)
+   further shows that the paper's greedy rightward tie-breaking rule (`main.tex:195, 303`) can
+   turn a 2-vs-2 contact tie at step 2 into a strictly suboptimal final count (`6` vs. `7`).
+   Standing-hypothesis non-vacuity is witnessed by `Papers.arxiv_2108_10711.algA_positive_witness`.
+   No downstream result in the paper depends on Theorem 2.
 
 3. **Explicit standing hypotheses in Theorem 3 (Appendix C `main.tex:367–390`, `arXiv:2108.10711`):**
    Equations (4)–(5) check only $x_{i+1,j'} \le x_{i,j} + w_{i,j} - \varepsilon$ and

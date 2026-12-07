@@ -57,8 +57,7 @@ disjoint-difference fiber bounds for $B_k[g]$ sets.
 * Section 1 (`main.tex`, lines 49–60): `maxAddSidonCard`,
   `choose_card_add_sub_one_le_of_isAddSidonOfOrder`, `card_pow_le_of_isAddSidonOfOrder`,
   `maxAddSidonCard_le_trivial`.
-* Section `\label{sec upper bound}` (`main.tex`, lines 149–165, 189–199,
-  `\label{eq: unique differences}`, `\label{eq: unique sums}`): `intMean`, `intVariance`,
+* Section 2 (`main.tex`, lines 149–165, 189–199, (2.1), (2.2)): `intMean`, `intVariance`,
   `intVariance_le_sub_one_sq_div_four`, `intVariance_div_sq_le_quarter`, `intVariance_Icc_one`,
   `mul_div_twelve_le_sum_sq_sub_of_fiber_le`, `div_twelve_le_mean_sq_sub_of_fiber_le`,
   `card_sum_fiber_le_of_isAddSidonOfOrder`, `card_disjoint_diff_fiber_le_of_isAddSidonOfOrder`,
@@ -66,7 +65,7 @@ disjoint-difference fiber bounds for $B_k[g]$ sets.
 
 ## Formalization notes
 
-* In `\label{eq: unique differences}`, an equation
+* In (2.1), an equation
   $a_1 + \cdots + a_{\lceil k/2 \rceil} - a_{\lceil k/2 \rceil + 1} - \cdots - a_k = c$ can admit
   cancelation when a positive summand equals a negative summand ($a_i = a_j$); uniqueness up to
   rearranging holds on pairs of tuples or multisets with disjoint supports

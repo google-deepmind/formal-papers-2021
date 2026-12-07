@@ -1,21 +1,23 @@
-# Immortal Branching Processes (`arXiv:2101.04498v2`)
+# Immortal Branching Processes (`arXiv:2101.04498v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of P. L. Krapivsky and S. Redner, *"Immortal Branching Processes"*,
-`arXiv:2101.04498v2` (`Physica A` 571, 125853 (2021)).
+`arXiv:2101.04498v3` (`Physica A` 571, 125853 (2021)).
 
 ## Source & Attribution
 
 - **Title**: *Immortal Branching Processes*
 - **Author(s)**: P. L. Krapivsky, S. Redner
 - **Copyright**: Copyright © 2021 P. L. Krapivsky, S. Redner (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.04498v2 (`arXiv:2101.04498v2`); DOI: https://doi.org/10.1016/j.physa.2021.125853; Physica A 571, 125853 (2021)
+- **Source**: https://arxiv.org/abs/2101.04498v3 (`arXiv:2101.04498v3`); DOI: https://doi.org/10.1016/j.physa.2021.125853; Physica A 571, 125853 (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope & Verification Status
 
-The analytical results across Sections 1–4 and Appendices A and B of `arXiv:2101.04498v2` (Section 5
+The analytical results across Sections 1–4 and Appendices A and B of `arXiv:2101.04498v3` (Section 5
 is narrative discussion) are formalized in Lean 4 under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`) with zero `sorry` placeholders and zero custom axioms. All
 declarations are isolated inside `namespace Papers.arxiv_2101_04498` and stated on canonical
@@ -50,11 +52,11 @@ Key highlights of the formalization:
 
 ## Formalization Notes
 
-Two minor typographical sign/scaling discrepancies in intermediate equations of `arXiv:2101.04498v2`
+Two minor typographical sign/scaling discrepancies in intermediate equations of `arXiv:2101.04498v3`
 were identified, disproved via counterexamples under standard Lean axioms, and repaired in the
 downstream derivations:
 
-1. **Sign of $+z$ in the Laplace-domain generating function ODE (Section 3, Eq. (8) in `arXiv:2101.04498v2`)**:
+1. **Sign of $+z$ in the Laplace-domain generating function ODE (Section 3, Eq. (8) in `arXiv:2101.04498v3`)**:
    - *Discrepancy*: Eq. (8) prints the generating function ODE for
      $\mathcal{P}(s, z) = \sum_{m \ge 1} \widetilde{P}_m(s) z^m$ as
      $$s\,\mathcal{P} = (z - 1)^2 \frac{d\mathcal{P}}{dz} + (z - 1)\widetilde{P}_1(s) - z.$$
@@ -76,7 +78,7 @@ downstream derivations:
        `Papers.arxiv_2101_04498.noExtinctionLaplaceGenFun_ode`
        (`Papers/arxiv_2101_04498/NoExtinctionLaplace.lean`).
 
-2. **Factors of $\gamma^{-1}$ in the general-$\gamma$ Riccati characteristic ODE (Section 4, Eq. (30) in `arXiv:2101.04498v2`)**:
+2. **Factors of $\gamma^{-1}$ in the general-$\gamma$ Riccati characteristic ODE (Section 4, Eq. (30) in `arXiv:2101.04498v3`)**:
    - *Discrepancy*: Under Eq. (28) $y(t) - 1 = (Y - 1)e^{\gamma(t - T)}$ and Eq. (29)
      $u(t) = \gamma(1 - Y)e^{\gamma(t - T)}$, we have $1 - y = u / \gamma$ and
      $\frac{du}{dt} = \gamma u$. Substituting into the first characteristic equation of Eq. (26)

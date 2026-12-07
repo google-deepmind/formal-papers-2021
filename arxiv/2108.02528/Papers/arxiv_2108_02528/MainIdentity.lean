@@ -26,7 +26,7 @@ import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 # Main Determinantal Identity for the Permanent of a Rank-$2$ Matrix
 
 This module formalizes Section 3 of Adam W. Marcus, *"A Determinantal Identity for the
-Permanent of a Rank 2 Matrix"* (`arXiv:2108.02528v1`), under standard Lean axioms: Lemma 4
+Permanent of a Rank 2 Matrix"* (`arXiv:2108.02528v2`), under standard Lean axioms: Lemma 4
 (``), Corollary 6 (``), Corollary 7 (`` in both
 commutative-ring and characteristic-zero field forms), Corollary 8 (``), and
 Theorem 9 (``, proved via the paper's $4n$-variable row/column
@@ -46,7 +46,7 @@ multi-homogeneous monomial specialization argument).
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2108.02528v1`), Section 3
+* `main.tex` (`arXiv:2108.02528v2`), Section 3
   (`main.tex:314–600`).
 -/
 

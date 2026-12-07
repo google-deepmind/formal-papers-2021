@@ -23,7 +23,7 @@ import Mathlib.NumberTheory.Real.Irrational
 
 This module formalizes Section 1 and Section 3 (*A Generalisation of Kapranov's Theorem*) of James
 Maxwell, *Generalising Kapranov's theorem for tropical geometry over hyperfields*
-(`arXiv:2108.01524v2`, *Journal of Algebra* 637 (2024)), together with the genuine-carrier
+(`arXiv:2108.01524v3`, *Journal of Algebra* 637 (2024)), together with the genuine-carrier
 counterexample and sharp surjectivity repair documented in `README.md#formalization-notes`.
 All declarations in this module are proved under standard Lean axioms.
 
@@ -54,7 +54,7 @@ All declarations in this module are proved under standard Lean axioms.
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2108.01524v2`): Section 1 main theorem
+`main.tex` (`arXiv:2108.01524v3`): Section 1 main theorem
 (lines 145–148), Section 3 classical Kapranov theorem (lines 536–540), `\label{pushforwardgeneral}`
 (lines 544–561), Generalised Kapranov's Theorem (lines 566–628), and the `𝕋ℂ → 𝕋` corollary
 (line 632).

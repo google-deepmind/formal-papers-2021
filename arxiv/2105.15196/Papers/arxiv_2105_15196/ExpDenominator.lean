@@ -22,7 +22,7 @@ import TauCeti.MeasureTheory.Constructions.UnitInterval
 Formalization of Proposition 1 (`\label{Proposition1}`, `\eqref{eq:17}`) and unconditional scheme
 existence from Subsection 3.2 of Manh Tuan Hoang, *A novel second-order nonstandard finite
 difference method for solving one-dimensional autonomous dynamical systems*
-(`TuanHM_ver2.tex`, `arXiv:2105.15196v2`), together with exact
+(`TuanHM_ver2.tex`, `arXiv:2105.15196v3`), together with exact
 sharpness and discrepancy counterexamples for `(H1)` and `(H2)` and a positive witness for the
 quotient-bound stability theorem.
 
@@ -71,7 +71,7 @@ quotient-bound stability theorem.
 
 ## Source discrepancies
 
-* In `arXiv:2105.15196v2` (`TuanHM_ver2.tex`, lines 304–308, 340, and 435, Eq. `\eqref{eq:4}` and
+* In `arXiv:2105.15196v3` (`TuanHM_ver2.tex`, lines 304–308, 340, and 435, Eq. `\eqref{eq:4}` and
   condition `(H1)` in Theorem `\ref{Maintheorem}`), the text requires only `\varphi(h, y) \ge 0`
   and omits regularity of `y \mapsto \varphi(h, y)`. Strict positivity `\varphi(h, y) > 0` for
   `h > 0, y \ge 0` (together with continuity of `y \mapsto \varphi(h, y)` for differentiability of
@@ -80,7 +80,7 @@ quotient-bound stability theorem.
   Witness `Papers.«arxiv-2105.15196».not_isElementaryStableOn_cubicVanishDenom` constructs a
   `C^\infty` denominator `\varphi` satisfying `\varphi \ge 0`, `(H1)`, literal `(H2)`, `(H3)`, and
   `(H4)` for `y' = 1 - y^3` where elementary stability fails at `h = 1`.
-* In `arXiv:2105.15196v2` (`TuanHM_ver2.tex`, lines 359, 384–386, 437, and 460–463, Lemma 4
+* In `arXiv:2105.15196v3` (`TuanHM_ver2.tex`, lines 359, 384–386, 437, and 460–463, Lemma 4
   (`\label{Maintheorem2}`), Eq. `\eqref{eq:9}`, condition `(H2)` in Theorem `\ref{Maintheorem}`,
   and Proposition `\ref{Proposition1}`), the paper divides by `2\beta f^-(y^*) - f'(y^*)` and states
   that `\lambda(y^*) > 0` for all `y^* \in \Omega^s`. Because `\lambda(y^*) = 2\beta f^-(y^*) -

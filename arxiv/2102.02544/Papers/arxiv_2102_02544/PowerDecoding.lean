@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Magali Bardet, Rocco Mora, Jean-Pierre
    Tillich, "Decoding Reed-Solomon codes by solving a bilinear system with a Gr\"obner basis
-   approach", arXiv:2102.02544 (v1), https://arxiv.org/abs/2102.02544. Original paper copyright
+   approach", arXiv:2102.02544 (v3), https://arxiv.org/abs/2102.02544. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ This module formalizes the power-decoding polynomials $\chi(s, u)$ and $\chi(s, 
 (`chiPoly`, `chiPolyHigh`), the closed-form product identity for $u < s$
 (`chiPoly_eq_mul_of_lt`), their total-degree, variable-support, and univariate-degree bounds,
 and Lemmas 6 and 7 (`chiPoly_self`, `chiPoly_mul_messagePoly_sub_succ_of_lt`,
-`chiPoly_mul_messagePoly_sub_succ_mod_of_ge`) of Bardet, Mora, and Tillich (`arXiv:2102.02544v1`).
+`chiPoly_mul_messagePoly_sub_succ_mod_of_ge`) of Bardet, Mora, and Tillich (`arXiv:2102.02544v3`).
 
 ## Main declarations
 
@@ -46,7 +46,7 @@ and Lemmas 6 and 7 (`chiPoly_self`, `chiPoly_mul_messagePoly_sub_succ_of_lt`,
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2102.02544v1`, Sections 3.2 and 3.3):
+- `main.tex` (`arXiv:2102.02544v3`, Sections 3.2 and 3.3):
   - Definitions, closed-form product identity ($u < s$), and degree bounds of $\chi(s, u)$ and
     $\chi(s, u)_H$:
     `Papers.«arxiv-2102.02544».chiPoly`,

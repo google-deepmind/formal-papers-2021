@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sergio Albeverio, Alexander K. Motovilov,
-   "Optimal bounds on the speed of subspace evolution", arXiv:2111.05677v1,
+   "Optimal bounds on the speed of subspace evolution", arXiv:2111.05677v2,
    https://arxiv.org/abs/2111.05677, DOI: https://doi.org/10.1088/1751-8121/ac6bcf.
    Copyright © 2021 Sergio Albeverio, Alexander K. Motovilov (retained under CC BY 4.0,
    https://creativecommons.org/licenses/by/4.0/). Provided as-is without warranties
@@ -28,7 +28,7 @@ Given a (possibly unbounded) self-adjoint operator `A : H →ₗ.[ℂ] H` on a c
 and a closed subspace `P₀ : Submodule ℂ H` admitting an orthogonal projection such that `A.domain`
 is invariant under `P₀.starProjection`, this module formalizes the commutator-norm speed bounds
 and off-diagonal / reducing-subspace characterizations from Section 3 of Sergio Albeverio and
-Alexander K. Motovilov, *Optimal bounds on the speed of subspace evolution* (`arXiv:2111.05677v1`):
+Alexander K. Motovilov, *Optimal bounds on the speed of subspace evolution* (`arXiv:2111.05677v2`):
 
 1. **Bounded commutator norm `V_{A, P₀}` and bounded closure `\overline{[A, P_t]}`**:
    when `[A, P₀]` is bounded on `A.domain` (`IsBoundedCommutator`), the closure of `[A, P_t]` at
@@ -106,7 +106,7 @@ All declarations live in `namespace Papers.arxiv_2111_05677`.
 
 ## Source correspondence
 
-Cites `main.tex` (`\label{SBounds}`, `arXiv:2111.05677v1`):
+Cites `main.tex` (`\label{SBounds}`, `arXiv:2111.05677v2`):
 * `\label{Lnaive}`, `\label{VHPdef}`, `\label{HPV}`, `\label{MBound}`, `\label{PPnorm}`,
   `\label{PPnorm1}`, `\label{PPnorm2}` (Lemma 3.1, eqs. (3.2)–(3.7), lines 842–909):
   `IsBoundedCommutator`, `commutatorNorm`,

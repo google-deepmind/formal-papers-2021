@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alex Marchioni, Andriy Enttsel, Mauro
    Mangia, Riccardo Rovatti, Gianluca Setti, "Anomaly Detection based on Compressed Data: an
-   Information Theoretic Characterization", arXiv:2110.02579 (v1),
+   Information Theoretic Characterization", arXiv:2110.02579 (v3),
    https://arxiv.org/abs/2110.02579. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ import TauCeti.Probability.Distributions.Beta.Basic
 # Random Anomalies, Simplex Expectation, and Asymptotic Concentration
 
 This module formalizes the random-anomaly covariance model and high-dimensional concentration
-results from Marchioni, Enttsel, Mangia, Rovatti, and Setti (`arXiv:2110.02579v1`), proved
+results from Marchioni, Enttsel, Mangia, Rovatti, and Setti (`arXiv:2110.02579v3`), proved
 entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 An $n$-dimensional zero-mean Gaussian anomaly with normalized total energy $\mathrm{tr}(\Sigma) = n$
@@ -84,7 +84,7 @@ $45^\circ$ Givens rotations), we establish:
 
 ## Source correspondence
 
-- `main_arXiv_2nd.tex` (`arXiv:2110.02579v1`):
+- `main_arXiv_2nd.tex` (`arXiv:2110.02579v3`):
   - Section IV.A (``, `\eqref{eq:avecovko}`): `simplexProbMeasure`,
     `randomAnomalyCov`, `randomAnomalyLaw`, `ae_mem_scaledSimplex`,
     `randomAnomalyCov_posSemidef_ae`, `randomAnomalyCov_trace_ae`, `expected_randomAnomalyCov`.

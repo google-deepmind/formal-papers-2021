@@ -27,7 +27,7 @@ relation-redundancy theorems, the universal spectral $K$-operator $\tilde{\mathc
 the complete equivalence between the spectral Freidel--Maillet equation and the defining relations
 of $\mathcal{A}$ from Section 4 (`\label{sec4}`, `main.tex` lines
 1515--1588) of Pascal Baseilhac, *Freidel--Maillet type presentations of $U_q(sl_2)$*
-(`arXiv:2106.11715v1`) under standard Lean axioms.
+(`arXiv:2106.11715v2`) under standard Lean axioms.
 
 ## Main declarations
 

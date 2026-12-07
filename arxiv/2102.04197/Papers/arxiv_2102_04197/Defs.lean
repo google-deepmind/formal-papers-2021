@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Michele Caprio, Andrea Aveni, Sayan
-   Mukherjee, "Concerning three classes of non-Diophantine arithmetics", arXiv:2102.04197 (v1),
+   Mukherjee, "Concerning three classes of non-Diophantine arithmetics", arXiv:2102.04197 (v3),
    https://arxiv.org/abs/2102.04197, DOI: https://doi.org/10.2140/involve.2022.15.763. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -17,7 +17,7 @@ public import Mathlib.Data.EReal.Basic
 # Non-Diophantine Prearithmetics: Core Definitions
 
 Core structures and projectivity predicates for Caprio, Aveni, and Mukherjee's formalization of
-non-Diophantine prearithmetics (`arXiv:2102.04197v1`,
+non-Diophantine prearithmetics (`arXiv:2102.04197v3`,
 `Template.tex`).
 
 ## Main declarations
@@ -48,7 +48,7 @@ non-Diophantine prearithmetics (`arXiv:2102.04197v1`,
 
 ## Source correspondence
 
-`Template.tex` (`arXiv:2102.04197v1`):
+`Template.tex` (`arXiv:2102.04197v3`):
 
 - Section 1 (ll. 138–144): `Papers.arxiv_2102_04197.Prearithmetic`,
   `Papers.arxiv_2102_04197.realPrearithmetic`.

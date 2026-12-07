@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Siu A. Chin, Durward Cator, "The anatomy of
    Boris type solvers and the Lie operator formalism for deriving large time-step magnetic field
-   integrators", arXiv:2109.01901 (v1), https://arxiv.org/abs/2109.01901, DOI:
+   integrators", arXiv:2109.01901 (v2), https://arxiv.org/abs/2109.01901, DOI:
    https://doi.org/10.1016/j.jcp.2022.111422. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 # Second-Order Electromagnetic Integrators `EM2` and Buneman–Boris Equivalence
 
 Formalizes the first half of Section 6 (Eqs. (6.1)–(6.21)) of Chin and Cator
-(`arXiv:2109.01901v1`) under standard Lean axioms:
+(`arXiv:2109.01901v2`) under standard Lean axioms:
 - Second-order symmetric Lie-splitting electromagnetic integrators `EM2A` and `EM2B`
   (Eqs. (6.1)–(6.2)) and their exact phase-space `MeasurePreserving` and
   `NumericalAnalysis.IsVolumePreservingMap` volume preservation in arbitrary static fields.

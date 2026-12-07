@@ -27,7 +27,7 @@ public import Papers.arxiv_2111_06975.MonodomainModel
 
 Formalizes Section 2.4 (`eq:fpm_pointmatrices`, `eq:fpm_matrixform`) of Mountris, Dong, Guan,
 Atluri, and Pueyo (*Meshfree implementation of the cardiac monodomain model through the Fragile
-Points Method*, `arXiv:2111.06975v1`, `main.tex` lines 255–277)
+Points Method*, `arXiv:2111.06975v2`, `main.tex` lines 255–277)
 under standard Lean axioms.
 
 ## Main declarations

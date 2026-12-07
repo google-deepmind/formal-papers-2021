@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Zhishuai Guo, Yi Xu, Wotao Yin, Rong Jin, and Tianbao Yang, "A Novel Convergence Analysis for
-Algorithms of the Adam Family and Beyond", arXiv:2104.14840 (v4),
+Algorithms of the Adam Family and Beyond", arXiv:2104.14840 (v7),
 https://arxiv.org/abs/2104.14840. Original paper copyright (c) 2022 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 # Double-Loop Adam-Style Algorithms under the Polyak–Łojasiewicz Condition
 
 Formalizes Section 4's double-loop Polyak–Łojasiewicz (`PL`) analysis from Guo–Xu–Yin–Jin–Yang
-(`arXiv:2104.14840v4`), Algorithm 2 (`\label{alg:adam_PL}`), Theorem 3 (`\label{thm:min_PL}`),
+(`arXiv:2104.14840v7`), Algorithm 2 (`\label{alg:adam_PL}`), Theorem 3 (`\label{thm:min_PL}`),
 the accompanying iteration-complexity remark, and Appendix E, under standard Lean axioms.
 
 ## Main declarations
@@ -50,7 +50,7 @@ the accompanying iteration-complexity remark, and Appendix E, under standard Lea
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2104.14840v4`):
+From `main.tex` (`arXiv:2104.14840v7`):
 
 * Section 4, Algorithm 2 (`\label{alg:adam_PL}`, `lines 598–609`):
   `Papers.«arxiv-2104.14840».doubleLoopState`, `Papers.«arxiv-2104.14840».doubleLoopX`,

@@ -19,7 +19,7 @@ Formalization of Section 4.3 (`Theorem 4.2` / `LevyLeblondSolutions`, eqs.
 `HarmonicConjugatesTheta`, `CauchyFractionalDiracAlpha`, `CauchyFractionalRLt`,
 `CauchySemidiscreteComponentsAlpha`, `CauchySemidiscreteComponentsAlphaRL`, and Figure 2 /
 `MainResultsPicture`) of Nelson Faustino, *On fractional semidiscrete Dirac operators of
-Lévy-Leblond type* (`arXiv:2105.00355v1`), under standard Lean axioms.
+Lévy-Leblond type* (`arXiv:2105.00355v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -66,7 +66,7 @@ Lévy-Leblond type* (`arXiv:2105.00355v1`), under standard Lean axioms.
 
 ## Formalization Notes
 
-* Section 4.3, Theorem 4.2 (`LevyLeblond_Preprint.tex:869-876`, `arXiv:2105.00355v1`): the
+* Section 4.3, Theorem 4.2 (`LevyLeblond_Preprint.tex:869-876`, `arXiv:2105.00355v2`): the
   time-fractional Lévy–Leblond Cauchy problem inherits the $n = 1$ right-sided Riemann–Liouville
   tail-integral divergence from Theorem 4.1 (`Erratum 5`). For $n = 1$, $h > 0$, $\alpha = 4/5$,
   $\theta = 0$, $\Phi_0^{[0]} = \delta_0 \otimes 1$, and $\Phi_0^{[2]} = 0$, the tail integral

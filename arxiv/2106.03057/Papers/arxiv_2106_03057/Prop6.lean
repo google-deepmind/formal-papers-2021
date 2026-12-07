@@ -24,8 +24,8 @@ import Papers.arxiv_2106_03057.Prop6TruncExp
 /-!
 # Twisted Second-Moment Upper Bound for `deriv riemannZeta` (`prop_six_of_rh`, Proposition 3.6)
 
-This module formalizes Proposition 3.6 (``) from Peng Gao's paper *Sharp lower bounds
-for moments of $\zeta'(\rho)$* (`arXiv:2106.03057`, `BoundsDerZetafcn.tex`, Subsection 3.10) under
+This module formalizes Proposition 3.6 from Peng Gao's paper *Sharp lower bounds
+for moments of $\zeta'(\rho)$* (`arXiv:2106.03057v1`, `BoundsDerZetafcn.tex`, Subsection 3.10) under
 `RiemannHypothesis`, bounding
 $$\sum_{0 < \mathrm{Im}\rho \le T} m_\rho |\zeta'(\rho)|^2 |N(\rho, k - 1)|^2
   \ll_k T (\log T)^{k^2 + 3}$$

@@ -1,5 +1,7 @@
 # On the Infinitary van der Waerden Theorem (`arXiv:2106.14383v3`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Shahram Mohsenipour's preprint *"On the infinitary van der Waerden Theorem"*
 (`arXiv:2106.14383v3`, 248 lines, updated 26 July 2023), giving a direct combinatorial proof of the
 uniform and variable-length infinitary van der Waerden theorems via iterated van der Waerden

@@ -42,7 +42,7 @@ This module proves the main weighted boundedness theorem $\mathcal{S}_\alpha : L
   - Section 3 Remark (`main.tex:475-484`): two-weight extension `(u, v)`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2112_05494
 
@@ -77,7 +77,7 @@ private lemma twoWeight_sphericalFracAvg_Lp_Lq {k : ℕ} [MeasurableSpace (KaryT
   have hβ_lt_gap : β < (1 - ε) * (1 - α) :=
     lt_of_le_of_lt (min_le_right _ _) (half_lt_self hgap_pos)
   obtain ⟨C0, hC0, hdist⟩ := twoWeight_sphericalFracAvg_distribution_le hk hp hpq hα0 hα1
-    hβ_pos hβ_lt_1 ⟨hε0, hε1, C_w, hC_w, hW⟩
+    ⟨hε0, hε1, C_w, hC_w, hW⟩
   have h2β_pos : 0 < (2 : ℝ) ^ β - 1 := sub_pos.mpr (Real.one_lt_rpow (by norm_num) hβ_pos)
   have h2qβ_lt1 : (2 : ℝ) ^ (-(q * β)) < 1 :=
     Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by nlinarith)
@@ -105,7 +105,7 @@ private lemma twoWeight_sphericalFracAvg_Lp_Lq {k : ℕ} [MeasurableSpace (KaryT
       simp only [Set.mem_ofPred_eq]
       exact ENNReal.ofReal_lt_ofReal_iff_of_nonneg ht_pos.le
     rw [hset_eq]
-    have hdt := hdist f r ht_pos
+    have hdt := hdist f r ht_pos hβ_pos hβ_lt_1
     calc weightedMeasure k u {y | t < sphericalFracAvg k α f y r} *
             ENNReal.ofReal (t ^ (q - 1))
         ≤ (ENNReal.ofReal K0 *

@@ -1,5 +1,7 @@
 # Topological Invariants of Sorting Networks (`arXiv:2104.12715`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 This document records four mathematical discrepancies identified in the LaTeX source (`Sorting_involve_July.tex`, `arXiv:2104.12715v1`, *Involve* 15 (2022) 39–54) during formalization, together with compiling Lean 4 counterexamples on genuine carriers and the corresponding sharpened or repaired general-`n` statements.

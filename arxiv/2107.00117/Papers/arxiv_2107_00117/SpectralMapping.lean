@@ -21,13 +21,13 @@ import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 /-!
 # Spectral Map and Majorization Cone
 
-This module formalizes Section 4.4.5 (`\label{prop:Spec}`, lines 1752–1810) of
+This module formalizes Section 4.4.5 (Proposition 53, lines 1752–1810) of
 `arXiv:2107.00117v1` under standard Lean axioms:
 
 1. **The spectral map** $\lambda : \mathbb{S}^n \to \mathbb{R}^n$: ordered nonincreasing
    eigenvalues `spectralMap n`, trace identity, range characterization on antitone vectors, and
    continuity via Weyl's perturbation bound.
-2. **The majorization cone** $K_n$ (`\eqref{eq:SpecK}`): `majorizationCone n`, closedness,
+2. **The majorization cone** $K_n$ (Eq. (17)): `majorizationCone n`, closedness,
    convexity, pointedness, and dual/polar cone characterizations via Abel summation.
 3. **$K_n$-convexity and $K_n$-closedness of $\lambda$**: proved directly from the Schur–Horn
    diagonal inequality and Weyl continuity.
@@ -41,13 +41,13 @@ This module formalizes Section 4.4.5 (`\label{prop:Spec}`, lines 1752–1810) of
 - Spectral map: `diagonalSym`, `spectralMap`, `spectralMap_def`, `spectralMap_apply`,
   `spectralMap_antitone`, `sum_spectralMap_eq_trace`, `rangeMap_liftTotal_spectralMap`,
   `continuous_spectralMap`.
-- Majorization cone (`\eqref{eq:SpecK}`, `\label{prop:Spec}` a): `majorizationCone`,
+- Majorization cone (Eq. (17), Proposition 53a): `majorizationCone`,
   `isCone_majorizationCone`, `isClosed_majorizationCone`, `convex_majorizationCone`,
   `isPointedCone_majorizationCone`, `dualCone_majorizationCone_eq`,
   `polarCone_majorizationCone_eq`, `exists_antitone_not_mem_polarCone_majorizationCone`.
-- Convexity/closedness (`\label{prop:Spec}` b): `isKConvex_majorizationCone_spectralMap`,
+- Convexity/closedness (Proposition 53b): `isKConvex_majorizationCone_spectralMap`,
   `isKClosed_majorizationCone_spectralMap`.
-- Epigraph/hull equivalence (`\label{prop:Spec}` c): `subspaceB1`, `mem_subspaceB1_iff`,
+- Epigraph/hull equivalence (Proposition 53c): `subspaceB1`, `mem_subspaceB1_iff`,
   `spectralMap_diagonalTwo_eq`, `scalarize_b1_diagonalTwo_eq`,
   `scalarize_b1_add_charIndicator_mem_gamma0Set`, `not_hasAffineMajorantOn_scalarize_b1`,
   `spectralMap_kEpigraph_eq_closedConvexHull_tfae`, and the three pairwise equivalences.
@@ -190,7 +190,7 @@ theorem continuous_spectralMap (n : ℕ) : Continuous (spectralMap n) := by
 
 /-! ### The majorization cone $K_n$ and its dual/polar cones (part a) -/
 
-/-- The majorization cone $K_n \subset \mathbb{R}^n$ (`\eqref{eq:SpecK}`, line 1758): vectors with
+/-- The majorization cone $K_n \subset \mathbb{R}^n$ (Eq. (17), line 1758): vectors with
 nonnegative prefix sums and zero total sum. -/
 def majorizationCone (n : ℕ) : Set (EuclideanSpace ℝ (Fin n)) :=
   {v | (∀ k : Fin n, 0 ≤ ∑ i : Fin n, if i ≤ k then v.ofLp i else 0) ∧
@@ -331,7 +331,7 @@ private lemma single_sub_single_mem_majorizationCone {n : ℕ} {i j : Fin n} (hi
     · simp only [hik, hjk, ↓reduceIte, sub_self, le_rfl]
   · simp [PiLp.sub_apply, PiLp.single_apply, Finset.sum_sub_distrib]
 
-/-- Part (a) (repaired dual cone, `\label{prop:Spec}` line 1767):
+/-- Part (a) (repaired dual cone, Proposition 53a, line 1767):
 `dualCone (majorizationCone n)` is the cone of nonincreasing vectors
 $\{w \in \mathbb{R}^n \mid w_1 \ge \dots \ge w_n\}$. -/
 theorem dualCone_majorizationCone_eq (n : ℕ) :
@@ -356,7 +356,7 @@ theorem dualCone_majorizationCone_eq (n : ℕ) :
       exact Finset.sum_nonneg fun k _ ↦
         mul_nonneg (hpre k.castSucc) (sub_nonneg.mpr (hw k.castSucc_le_succ))
 
-/-- Part (a) (polar cone, `\label{prop:Spec}` line 1767):
+/-- Part (a) (polar cone, Proposition 53a, line 1767):
 `polarCone (majorizationCone n)` is the cone of nondecreasing vectors
 $\{w \in \mathbb{R}^n \mid w_1 \le \dots \le w_n\}$. -/
 theorem polarCone_majorizationCone_eq (n : ℕ) :
@@ -384,7 +384,7 @@ theorem exists_antitone_not_mem_polarCone_majorizationCone {n : ℕ} (hn : 2 ≤
 
 /-! ### $K_n$-convexity and $K_n$-closedness of the spectral map (part b) -/
 
-/-- Part (b) (`\label{prop:Spec}` line 1768): `spectralMap n` is $K_n$-convex. -/
+/-- Part (b) (Proposition 53b, line 1768): `spectralMap n` is $K_n$-convex. -/
 theorem isKConvex_majorizationCone_spectralMap (n : ℕ) :
     IsKConvex (majorizationCone n) (liftTotal (spectralMap n)) := by
   rw [isKConvex_iff_forall_dualCone (isCone_majorizationCone n)
@@ -432,7 +432,7 @@ theorem isKConvex_majorizationCone_spectralMap (n : ℕ) :
   exact add_le_add (mul_le_mul_of_nonneg_left (hleX A) hα.1.le)
     (mul_le_mul_of_nonneg_left (hleX B) (sub_nonneg.mpr hα.2.le))
 
-/-- Part (b) (`\label{prop:Spec}` line 1768): `spectralMap n` is $K_n$-closed. -/
+/-- Part (b) (Proposition 53b, line 1768): `spectralMap n` is $K_n$-closed. -/
 theorem isKClosed_majorizationCone_spectralMap (n : ℕ) :
     IsKClosed (majorizationCone n) (liftTotal (spectralMap n)) :=
   isKClosed_liftTotal_of_continuous (isClosed_majorizationCone n) (continuous_spectralMap n)
@@ -625,18 +625,18 @@ theorem spectralMap_kEpigraph_eq_closedConvexHull_tfae (n : ℕ) :
     rw [rangeMap_liftTotal_spectralMap, dualCone_majorizationCone_eq]
   tfae_finish
 
-/-- Equivalence between (i) and (ii) in Proposition `prop:Spec`(c). -/
+/-- Equivalence between (i) and (ii) in Proposition 53(c). -/
 theorem majorizationCone_subset_dualCone_iff (n : ℕ) :
     majorizationCone n ⊆ dualCone (majorizationCone n) ↔ n ≤ 2 :=
   (spectralMap_kEpigraph_eq_closedConvexHull_tfae n).out 1 2
 
-/-- Equivalence between (iii) and (ii) in Proposition `prop:Spec`(c). -/
+/-- Equivalence between (iii) and (ii) in Proposition 53(c). -/
 theorem kEpigraph_majorizationCone_spectralMap_eq_closedConvexHull_iff (n : ℕ) :
     kEpigraph (majorizationCone n) (liftTotal (spectralMap n)) =
         closedConvexHull ℝ (graphMap (liftTotal (spectralMap n))) ↔ n ≤ 2 :=
   (spectralMap_kEpigraph_eq_closedConvexHull_tfae n).out 3 2
 
-/-- Equivalence between (iii) and (i) in Proposition `prop:Spec`(c). -/
+/-- Equivalence between (iii) and (i) in Proposition 53(c). -/
 theorem kEpigraph_majorizationCone_spectralMap_eq_closedConvexHull_iff_subset_dualCone (n : ℕ) :
     kEpigraph (majorizationCone n) (liftTotal (spectralMap n)) =
         closedConvexHull ℝ (graphMap (liftTotal (spectralMap n))) ↔

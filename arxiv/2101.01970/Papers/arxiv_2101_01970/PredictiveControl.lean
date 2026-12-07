@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Moment-Driven Predictive Control (MdPC), Uniform Dwell Times, Erratum 3, and Remark 4.1
 
 Formalizes Section 4 of Albi, Herty, Kalise, and Segala, *Moment-Driven Predictive Control of
-Mean-Field Collective Dynamics* (`arXiv:2101.01970v1`), under standard Lean axioms:
+Mean-Field Collective Dynamics* (`arXiv:2101.01970v2`), under standard Lean axioms:
 1. Repaired gap indicators (`mdpcVarianceGap`, `mdpcInexactVarianceGap`, `mdpcMeanDeviation`),
    joint continuity on `[t₀, T] × [t₀, T]`, and mean-field deviation bounds.
 2. Trigger times (`mdpcTriggerSet`, `mdpcNextTime`, `mdpcRecalTime`), uniform dwell times, and
@@ -30,7 +30,7 @@ Mean-Field Collective Dynamics* (`arXiv:2101.01970v1`), under standard Lean axio
    continuous-time diagonal reset variance ODE recovery.
 
 ## Source correspondence
-* `arXiv:2101.01970v1` (`AHKS21.tex`):
+* `arXiv:2101.01970v2` (`AHKS21.tex`):
   * Section 4 (`\eqref{discreteMF_FFA}`, `\eqref{eq:OCctrl_disc}`, `\eqref{eq:chk_bound}`,
     Algorithm 1 `\label{alg:MPCsigma}`, lines 605–633): `mdpcVarianceGap`,
     `abs_sub_le_mdpcVarianceGap_of_openLoop`, `mdpcSigmaNextTime`,

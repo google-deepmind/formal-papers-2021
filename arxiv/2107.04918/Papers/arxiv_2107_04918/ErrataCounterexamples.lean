@@ -13,45 +13,39 @@ module
 public import TauCeti.Analysis.SpecialFunctions.CantorFunction
 public import Papers.arxiv_2107_04918.ConvergenceCorollaries
 
-import PaperLib.Optimization.VariationalAnalysis.MordukhovichSubdiff
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.MeasureTheory.Measure.Lebesgue.CantorSet
 
 /-!
-# Errata Counterexamples and Joint Non-Vacuity Witnesses
+# Errata Counterexamples
 
-Provides compiling Lean 4 counterexamples on genuine carriers satisfying every standing assumption
-for the four mathematical errata in Burke and Lin (`arXiv:2107.04918v1`), together with a joint
-intended-domain non-vacuity witness on a non-Lipschitzian directionally Lipschitz function:
+Provides compiling Lean 4 counterexamples and positive-probability proof-gap witnesses on genuine
+carriers satisfying every standing assumption for four mathematical discrepancies in Burke and Lin
+(`arXiv:2107.04918v1`):
 
-1. `erratum1_cantor_frechet_not_in_gradHull` (`lem:grad and rsg`, Section 2.4, lines 1039–1049):
+1. `erratum_lemma4_stepFun_not_locallyLsc` (`lem:pointed`, Section 2.1, lines 826–832):
+   under Definition 1 (`IsDirectionallyLipschitzAt`), `f(x) = if x ≤ 0 then 1 else -1` is finite
+   and directionally Lipschitz at `0` (with `u = 1`, `ε = 1/2`, `M = 0`), yet fails to be locally
+   lower semicontinuous at `0`.
+2. `erratum1_cantor_frechet_not_in_gradHull` (`lem:grad and rsg`, Section 2.4, lines 1039–1049):
    for the Cantor function `f = TauCeti.cantorFunction` and `Q = B_1(0) \ cantorSet`, `f` is
    continuous on `B_1(0)`, `Q` is open and of full Lebesgue measure in `B_1(0)`, and `f` is `C^∞` on
    `Q` with `∇f ≡ 0` on `Q` (so `G_1(0) = {0}`), yet `1/2 ∈ ∂̂ f(0)`.
-2. `erratum2_large_eps_no_armijo_step` (`lem:stepsize`, Section 3.1, lines 1448–1471): for
+3. `erratum2_large_eps_no_armijo_step` (`lem:stepsize`, Section 3.1, lines 1448–1471): for
    `f(x) = x ^ 2` at `x̄ = 1` with `ε = 2` (violating `ε ≤ η`), all standing assumptions `ℋ` and
-   all three regularity conditions in `(12)` hold, yet for every `δ > 0` and `τ ∈ (0, ε / 3)`
+   all three regularity conditions in `(11)` hold, yet for every `δ > 0` and `τ ∈ (0, ε / 3)`
    there is a nonempty open `Vbar ⊆ ⋂_{x ∈ B_τ(1)} V_ε(1, x, δ)` whose samples yield `d = +1` and
    no Armijo descent step at `x = 1`.
-3. `erratum3_pos_tol_nubar_below_nuOpt` (`cor:convergence1` (c), Section 3.1, line 1688): for
-   `f(x) = if 0 ≤ x then x ^ (1/3) else 10 * (-x) ^ (1/3)` (`D = {0}ᶜ`) with `ε_{opt} = 1`,
-   `ν_{opt} = 1/5`, `ε_0 = 4`, `ν_0 = 1/4`, `θ_ε = 1/2`, `θ_ν = 6/7`, two initial null steps while
-   `ε_k > ε_{opt}` reduce `ν_2 = 9/49 < 1/5 = ν_{opt}`, after which an infinite Armijo trajectory
-   converges to `0` (`∂_C f(0) = ∅`) with `ν_k = 9/49 < ν_{opt}` for all `k ≥ 2`.
-4. `erratum4_fixed_radius_cluster_not_clarke_stationary` (`cor:convergence2` (d), Section 3.1,
-   line 1749): for `f(x₁, x₂) = ((2 x₁ - 1) ^ 3 + 1) / 6 + 100 x₂ ^ 2` on `ℝ²` with
-   `ε_{opt} = ε_0 = 1`, `ν_{opt} = ν_0 = 0`, `θ_ν = 0`, `θ_ε = 1`, `m = 3`, an infinite GS
-   trajectory `x^k = (0, 2^{-(k+2)}) → (0, 0)` has `‖g^k‖ → 0` and
-   `(0, 0) ∈ ⋂_{δ > 0} G_{1 + δ}(0, 0)`, yet `(0, 0) ∉ ∂_C f(0, 0) = {(1, 0)}`.
-5. `joint_nonvacuity_nonlipschitz_witness`: on `f(x) = if x ≤ 0 then x else √x` (`D = {0}ᶜ`),
-   `SatisfiesHypothesisH f D`, `IsDirectionallyLipschitz f`, `IsACOnSegmentsOn f univ`, and all
-   three regularity conditions in `(12)` at `x̄ = 0` hold simultaneously.
+4. `erratum3_pos_tol_nubar_below_nuOpt` (`cor:convergence1` (c), Section 3.1, lines 1670–1716): for
+   `f(x) = x ^ 2 / 8` (`C^∞`, locally Lipschitz, directionally Lipschitz, and `IsACOnSegmentsOn`)
+   with `ε_{opt} = 1`, `ν_{opt} = 1/5`, `ε_0 = 4`, `ν_0 = 1/4`, `θ_ε = 1/2`, `θ_ν = 6/7`, `m = 2`,
+   there is an adapted GS run `IsAdaptedGSRun R` that drops `ν_2 = 9/49 < 1/5 = ν_{opt}` (while
+   `ε_0, ε_1 > ε_{opt}`) on an event of strictly positive `gsProductMeasure` probability,
+   refuting the proof claim at `main.tex:1713–1716` that step `(iv)` keeps `ν_k > ν_{opt}`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Real Set Topology
 open scoped InnerProductSpace Pointwise ENNReal NNReal
@@ -177,15 +171,13 @@ For `f = TauCeti.cantorFunction` and `Q = B_1(0) \ cantorSet`, `f` is continuous
 `Q` is open and of full Lebesgue measure in `B_1(0)`, and `f` is `C^∞` on `Q` with `∇f ≡ 0` on
 `Q` (so `G_1(0) = {0}`), yet `1/2 ∈ ∂̂ f(0)`. -/
 theorem erratum1_cantor_frechet_not_in_gradHull :
-    let f : ℝ → ℝ := TauCeti.cantorFunction
-    let Q : Set ℝ := Metric.ball 0 1 \ cantorSet
-    ContinuousOn f (Metric.ball 0 1) ∧
-    IsOpen Q ∧
-    volume (Metric.ball 0 1 \ Q) = 0 ∧
-    ContDiffOn ℝ 1 f Q ∧
-    (1 / 2 : ℝ) ∈ VariationalAnalysis.innerFrechetSubdiff (fun z ↦ (f z : EReal)) 0 ∧
-    (1 / 2 : ℝ) ∉ gradHull f Q 1 0 := by
-  dsimp only
+    ContinuousOn TauCeti.cantorFunction (Metric.ball 0 1) ∧
+    IsOpen (Metric.ball (0 : ℝ) 1 \ cantorSet) ∧
+    volume (Metric.ball (0 : ℝ) 1 \ (Metric.ball (0 : ℝ) 1 \ cantorSet)) = 0 ∧
+    ContDiffOn ℝ 1 TauCeti.cantorFunction (Metric.ball (0 : ℝ) 1 \ cantorSet) ∧
+    (1 / 2 : ℝ) ∈ VariationalAnalysis.innerFrechetSubdiff
+      (fun z : ℝ ↦ (TauCeti.cantorFunction z : EReal)) 0 ∧
+    (1 / 2 : ℝ) ∉ gradHull TauCeti.cantorFunction (Metric.ball (0 : ℝ) 1 \ cantorSet) 1 0 := by
   refine ⟨TauCeti.continuous_cantorFunction.continuousOn,
     Metric.isOpen_ball.sdiff isClosed_cantorSet, ?_, ?_, ?_, ?_⟩
   · refine measure_mono_null (fun x hx ↦ ?_) TauCeti.volume_cantorSet
@@ -221,29 +213,33 @@ theorem erratum1_cantor_frechet_not_in_gradHull :
 
 /-- **Counterexample to Lemma `lem:stepsize` (`main.tex` lines 1448–1471)**:
 For `f(x) = x ^ 2` at `x̄ = 1` with `β = γ = 1/2`, `m = 2`, and `ε = 2`, all standing assumptions
-`ℋ` and all three regularity conditions in `(12)` hold at `x̄ = 1`, yet for every `δ > 0` and
+`ℋ` and all three regularity conditions in `(11)` hold at `x̄ = 1`, yet for every `δ > 0` and
 every `τ ∈ (0, ε / 3)` there exists a nonempty open set `Vbar ⊆ ⋂_{x ∈ B_τ(1)} V_ε(1, x, δ)`
 such that at `x = 1 ∈ B_τ(1)`, for every `y ∈ Vbar` and every `j : ℕ`, the Armijo inequality
 `f(x + γ^j d) < f(x) - β γ^j ‖g‖` fails. -/
 theorem erratum2_large_eps_no_armijo_step :
-    let f : ℝ → ℝ := fun x ↦ x ^ 2
-    let xbar : ℝ := 1
-    let ε : ℝ := 2
-    let β : ℝ := 1 / 2
-    let γ : ℝ := 1 / 2
-    SatisfiesHypothesisH f univ ∧
-    IsACOnSegmentsOn f univ ∧
-    (0 : ℝ) ∉ VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar ∧
-    (VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar).Nonempty ∧
-    (-projConvex (VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar) 0 ∈
-      interior (polarSet (innerErealClarkeHorizonSubdiff (fun z ↦ (f z : EReal)) xbar))) ∧
-    ∀ δ > 0, ∀ τ ∈ Ioo (0 : ℝ) (ε / 3), ∃ Vbar : Set (Fin 2 → ℝ),
+    SatisfiesHypothesisH (fun x : ℝ ↦ x ^ 2) univ ∧
+    IsACOnSegmentsOn (fun x : ℝ ↦ x ^ 2) univ ∧
+    (0 : ℝ) ∉ VariationalAnalysis.innerErealClarkeSubdiff
+      (fun z : ℝ ↦ ((z ^ 2 : ℝ) : EReal)) 1 ∧
+    (VariationalAnalysis.innerErealClarkeSubdiff
+      (fun z : ℝ ↦ ((z ^ 2 : ℝ) : EReal)) 1).Nonempty ∧
+    (-projConvex (VariationalAnalysis.innerErealClarkeSubdiff
+        (fun z : ℝ ↦ ((z ^ 2 : ℝ) : EReal)) 1) 0 ∈
+      interior (polarSet (innerErealClarkeHorizonSubdiff
+        (fun z : ℝ ↦ ((z ^ 2 : ℝ) : EReal)) 1))) ∧
+    ∀ δ > 0, ∀ τ ∈ Ioo (0 : ℝ) ((2 : ℝ) / 3), ∃ Vbar : Set (Fin 2 → ℝ),
       IsOpen Vbar ∧ Vbar.Nonempty ∧
-      (∀ x ∈ Metric.ball xbar τ, Vbar ⊆ approxDescentSet f univ 2 ε δ xbar x) ∧
-      ∀ y ∈ Vbar,
-        let g := projConvex (convexHull ℝ (range (fun i ↦ gradient f (y i)))) 0
-        ∀ j : ℕ, f (xbar - β * (γ ^ j) * ‖g‖) ≤ f (xbar + (γ ^ j) • (-‖g‖⁻¹ • g)) := by
-  dsimp only
+      (∀ x ∈ Metric.ball (1 : ℝ) τ,
+        Vbar ⊆ approxDescentSet (fun x : ℝ ↦ x ^ 2) univ 2 2 δ 1 x) ∧
+      ∀ y ∈ Vbar, ∀ j : ℕ,
+        (1 : ℝ) ^ 2 - (1 / 2 : ℝ) * ((1 / 2 : ℝ) ^ j) *
+            ‖projConvex (convexHull ℝ
+              (range (fun i : Fin 2 ↦ gradient (fun x : ℝ ↦ x ^ 2) (y i)))) 0‖ ≤
+          (1 + ((1 / 2 : ℝ) ^ j) • (-‖projConvex (convexHull ℝ
+            (range (fun i : Fin 2 ↦ gradient (fun x : ℝ ↦ x ^ 2) (y i)))) 0‖⁻¹ •
+            projConvex (convexHull ℝ
+              (range (fun i : Fin 2 ↦ gradient (fun x : ℝ ↦ x ^ 2) (y i)))) 0)) ^ 2 := by
   have hf_diff : ∀ x : ℝ, HasDerivAt (fun z : ℝ ↦ z ^ 2) (2 * x) x := fun x ↦ by
     simpa using (hasDerivAt_pow 2 x)
   have hf_grad : ∀ x : ℝ, gradient (fun z : ℝ ↦ z ^ 2) x = 2 * x := fun x ↦
@@ -312,17 +308,7 @@ theorem erratum2_large_eps_no_armijo_step :
           have := (hy i (mem_univ i)).2
           linarith
         exact convexHull_min hsub (convex_Iio (0 : ℝ))
-      have hK_gt : ∀ v ∈ K, -1 / 2 < v := by
-        have hsub : range (fun i : Fin 2 ↦ gradient (fun z : ℝ ↦ z ^ 2) (y i)) ⊆ Ioi (-1 / 2) := by
-          rintro _ ⟨i, rfl⟩
-          dsimp only
-          rw [hf_grad, mem_Ioi]
-          have := (hy i (mem_univ i)).1
-          have hr_le : r ≤ 1 / 4 := min_le_left _ _
-          linarith
-        exact convexHull_min hsub (convex_Ioi (-1 / 2 : ℝ))
       have hg_neg : projConvex K 0 < 0 := hK_neg _ hg_mem
-      have hg_gt : -1 / 2 < projConvex K 0 := hK_gt _ hg_mem
       have hg_norm : ‖projConvex K 0‖ = -projConvex K 0 := Real.norm_of_nonpos hg_neg.le
       have hdir : -‖projConvex K 0‖⁻¹ • projConvex K 0 = (1 : ℝ) := by
         rw [smul_eq_mul, hg_norm]
@@ -331,438 +317,831 @@ theorem erratum2_large_eps_no_armijo_step :
       intro j
       rw [hdir, smul_eq_mul, mul_one]
       have ht_nn : (0 : ℝ) ≤ (1 / 2 : ℝ) ^ j := by positivity
-      have ht_le1 : (1 / 2 : ℝ) ^ j ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
-      have hgn_nn : 0 ≤ ‖projConvex K 0‖ := norm_nonneg _
-      have hgn_le : ‖projConvex K 0‖ ≤ 1 / 2 := by linarith
-      let u : ℝ := 1 / 2 * (1 / 2 : ℝ) ^ j * ‖projConvex K 0‖
-      have hu_nn : 0 ≤ u := by positivity
-      have hu_le1 : u ≤ 1 := by
-        change 1 / 2 * (1 / 2 : ℝ) ^ j * ‖projConvex K 0‖ ≤ 1
-        have h1 : 1 / 2 * (1 / 2 : ℝ) ^ j * ‖projConvex K 0‖ ≤ 1 / 2 * 1 * (1 / 2) := by
-          gcongr
-        linarith
-      have hle1 : (1 - u) ^ 2 ≤ 1 := by nlinarith [sq_nonneg u]
       have hge1 : (1 : ℝ) ≤ (1 + (1 / 2) ^ j) ^ 2 := by nlinarith
-      have hle1' : (1 - 1 / 2 * (1 / 2 : ℝ) ^ j * ‖projConvex K 0‖) ^ 2 ≤ 1 := hle1
+      have hpos : 0 ≤ 1 / 2 * (1 / 2 : ℝ) ^ j * ‖projConvex K 0‖ := by positivity
       linarith
 
-/-! ### Erratum 3: `cor:convergence1` (c) (`main.tex` line 1688) -/
+/-! ### Lemma 4 (`lem:pointed`, `main.tex` lines 826–832): Local Lower Semicontinuity Hypothesis -/
 
-private noncomputable def asymCubeRoot (x : ℝ) : ℝ :=
-  if 0 ≤ x then Real.rpow x (1 / 3 : ℝ) else 10 * Real.rpow (-x) (1 / 3 : ℝ)
+/-- **Counterexample to Lemma 4 (`main.tex` lines 826–832) without local lower semicontinuity**:
+Under Definition 1 (`IsDirectionallyLipschitzAt`), `f(x) = if x ≤ 0 then 1 else -1` is finite at
+`0` and directionally Lipschitz at `0` (with `u = 1`, `ε = 1/2`, `M = 0`), yet fails to be locally
+lower semicontinuous at `0`. Hence `isDirectionallyLipschitzAt_iff_isPointedCone` keeps
+`IsLocallyLowerSemicontinuousAt` as an explicit hypothesis rather than asserting it on the RHS. -/
+theorem erratum_lemma4_stepFun_not_locallyLsc :
+    ((fun z : ℝ ↦ ((if z ≤ 0 then (1 : ℝ) else -1 : ℝ) : EReal)) 0 ≠ ⊥) ∧
+    ((fun z : ℝ ↦ ((if z ≤ 0 then (1 : ℝ) else -1 : ℝ) : EReal)) 0 ≠ ⊤) ∧
+    IsDirectionallyLipschitzAt (fun z : ℝ ↦ ((if z ≤ 0 then (1 : ℝ) else -1 : ℝ) : EReal)) 0 ∧
+    ¬ VariationalAnalysis.IsLocallyLowerSemicontinuousAt
+        (fun z : ℝ ↦ ((if z ≤ 0 then (1 : ℝ) else -1 : ℝ) : EReal)) 0 := by
+  refine ⟨EReal.coe_ne_bot _, EReal.coe_ne_top _, ?_, ?_⟩
+  · refine ⟨EReal.coe_ne_bot _, EReal.coe_ne_top _, 1, 1 / 2, 0, norm_one, by norm_num, ?_⟩
+    intro v z t _ _ _ _ hdiff _
+    have h0 : ((fun z : ℝ ↦ ((if z ≤ 0 then (1 : ℝ) else -1 : ℝ) : EReal)) 0).toReal = 1 := by
+      simp
+    have hz_le : z ≤ 0 := by
+      by_contra hgt
+      have hfz :
+          ((fun z : ℝ ↦ ((if z ≤ 0 then (1 : ℝ) else -1 : ℝ) : EReal)) z).toReal = -1 := by
+        simp [hgt]
+      rw [hfz, h0] at hdiff
+      norm_num at hdiff
+    have hfz :
+        ((fun z : ℝ ↦ ((if z ≤ 0 then (1 : ℝ) else -1 : ℝ) : EReal)) z).toReal = 1 := by
+      simp [hz_le]
+    rw [hfz, mul_zero, add_zero, EReal.coe_le_coe_iff]
+    split_ifs <;> norm_num
+  · intro hlsc
+    rcases (VariationalAnalysis.isLocallyLowerSemicontinuousAt_iff.1 hlsc).2.2 with ⟨ε, hε, hcl⟩
+    have hS : IsClosed {v : ℝ | ‖v - 0‖ ≤ ε ∧
+        ((if v ≤ 0 then (1 : ℝ) else -1 : ℝ) : EReal) ≤ ((0 : ℝ) : EReal)} :=
+      hcl 0 (by simp; linarith)
+    let r : ℝ := min ε 1
+    have hr_pos : 0 < r := lt_min hε zero_lt_one
+    have htend : Tendsto (fun n : ℕ ↦ r / ((n : ℝ) + 2)) atTop (𝓝 0) :=
+      tendsto_const_nhds.div_atTop
+        (Filter.tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop)
+    have hmem : ∀ n : ℕ, r / ((n : ℝ) + 2) ∈
+        {v : ℝ | ‖v - 0‖ ≤ ε ∧
+          ((if v ≤ 0 then (1 : ℝ) else -1 : ℝ) : EReal) ≤ ((0 : ℝ) : EReal)} := by
+      intro n
+      have hv_pos : 0 < r / ((n : ℝ) + 2) := div_pos hr_pos (by positivity)
+      have hv_le_r : r / ((n : ℝ) + 2) ≤ r := div_le_self hr_pos.le (by linarith)
+      refine ⟨?_, ?_⟩
+      · rw [sub_zero, Real.norm_of_nonneg hv_pos.le]
+        exact hv_le_r.trans (min_le_left ε 1)
+      · have hnot : ¬ (r / ((n : ℝ) + 2) ≤ 0) := not_le.2 hv_pos
+        simp [hnot]
+    have h0_mem := hS.mem_of_tendsto htend (Eventually.of_forall hmem)
+    simp at h0_mem
+    norm_num at h0_mem
 
-private lemma asymCubeRoot_nonneg (x : ℝ) : 0 ≤ asymCubeRoot x := by
-  dsimp [asymCubeRoot]; split_ifs
-  · exact Real.rpow_nonneg (by linarith) _
-  · exact mul_nonneg (by norm_num) (Real.rpow_nonneg (by linarith) _)
+/-! ### Erratum 3: `cor:convergence1` (c) (`main.tex` lines 1670–1716) -/
 
-private lemma asymCubeRoot_continuous : Continuous asymCubeRoot := by
-  have heq : asymCubeRoot = fun x ↦
-      Real.rpow (max x 0) (1 / 3 : ℝ) + 10 * Real.rpow (max (-x) 0) (1 / 3 : ℝ) := by
-    funext x; dsimp [asymCubeRoot]; split_ifs with hx
-    · have h1 : max x 0 = x := max_eq_left hx
-      have h2 : max (-x) 0 = 0 := max_eq_right (by linarith)
-      simp [h1, h2]
-    · push Not at hx
-      have h1 : max x 0 = 0 := max_eq_right hx.le
-      have h2 : max (-x) 0 = -x := max_eq_left (by linarith)
-      simp [h1, h2]
-  rw [heq]
-  exact ((Real.continuous_rpow_const (by norm_num)).comp (continuous_id.max continuous_const)).add
-    (continuous_const.mul
-      ((Real.continuous_rpow_const (by norm_num)).comp (continuous_neg.max continuous_const)))
+private noncomputable def quadEighth (x : ℝ) : ℝ := x ^ 2 / 8
 
-private lemma asymCubeRoot_hasDerivAt_pos {x : ℝ} (hx : 0 < x) :
-    HasDerivAt asymCubeRoot ((1 / 3 : ℝ) * Real.rpow x (-2 / 3 : ℝ)) x := by
-  have heq : asymCubeRoot =ᶠ[𝓝 x] fun z : ℝ ↦ Real.rpow z (1 / 3 : ℝ) := by
-    filter_upwards [Ioi_mem_nhds hx] with z hz
-    simp [asymCubeRoot, hz.le]
-  have hd :=
-    (Real.hasDerivAt_rpow_const (p := (1 / 3 : ℝ)) (Or.inl hx.ne')).congr_of_eventuallyEq heq
-  refine hd.congr_deriv ?_
-  norm_num
+private lemma quadEighth_contDiff : ContDiff ℝ 1 quadEighth :=
+  ((contDiff_id (𝕜 := ℝ)).pow 2).div_const 8
 
-private lemma asymCubeRoot_hasDerivAt_neg {x : ℝ} (hx : x < 0) :
-    HasDerivAt asymCubeRoot (-(10 / 3 : ℝ) * Real.rpow (-x) (-2 / 3 : ℝ)) x := by
-  have heq : asymCubeRoot =ᶠ[𝓝 x] fun z : ℝ ↦ 10 * Real.rpow (-z) (1 / 3 : ℝ) := by
-    filter_upwards [Iio_mem_nhds hx] with z hz
-    simp [asymCubeRoot, not_le.2 hz]
-  have h1 : HasDerivAt (fun z : ℝ ↦ Real.rpow (-z) (1 / 3 : ℝ))
-      ((1 / 3 : ℝ) * Real.rpow (-x) (1 / 3 - 1) * (-1)) x := by
-    change HasDerivAt ((fun u : ℝ ↦ Real.rpow u (1 / 3 : ℝ)) ∘ fun z : ℝ ↦ -z) _ x
-    exact (Real.hasDerivAt_rpow_const (p := (1 / 3 : ℝ)) (Or.inl (neg_pos.2 hx).ne')).comp
-      x (hasDerivAt_id x).neg
-  refine ((h1.const_mul 10).congr_of_eventuallyEq heq).congr_deriv ?_
-  norm_num; ring
+private lemma quadEighth_hasDerivAt (x : ℝ) : HasDerivAt quadEighth (x / 4) x := by
+  change HasDerivAt (fun z : ℝ ↦ z ^ 2 / 8) (x / 4) x
+  convert (hasDerivAt_pow 2 x).div_const 8 using 1
+  ring
 
-private lemma asymCubeRoot_hypothesisH : SatisfiesHypothesisH asymCubeRoot ({0}ᶜ : Set ℝ) where
-  continuous_f := asymCubeRoot_continuous
-  isOpen_D := isOpen_compl_singleton
-  contDiffOn_D := by
-    intro x hx
-    rw [mem_compl_iff, mem_singleton_iff] at hx
-    rcases lt_trichotomy x 0 with hneg | rfl | hpos
-    · have heq : asymCubeRoot =ᶠ[𝓝 x] fun z : ℝ ↦ 10 * Real.rpow (-z) (1 / 3 : ℝ) := by
-        filter_upwards [Iio_mem_nhds hneg] with z hz
-        simp [asymCubeRoot, not_le.2 hz]
-      have hcd : ContDiffAt ℝ 1 (fun z : ℝ ↦ 10 * Real.rpow (-z) (1 / 3 : ℝ)) x :=
-        contDiffAt_const.mul
-          ((Real.contDiffAt_rpow_const (Or.inl (neg_pos.2 hneg).ne')).comp x contDiffAt_id.neg)
-      exact (hcd.congr_of_eventuallyEq heq).contDiffWithinAt
-    · exact absurd rfl hx
-    · have heq : asymCubeRoot =ᶠ[𝓝 x] fun z : ℝ ↦ Real.rpow z (1 / 3 : ℝ) := by
-        filter_upwards [Ioi_mem_nhds hpos] with z hz
-        simp [asymCubeRoot, hz.le]
-      have hcd : ContDiffAt ℝ 1 (fun z : ℝ ↦ Real.rpow z (1 / 3 : ℝ)) x :=
-        Real.contDiffAt_rpow_const (Or.inl hpos.ne')
-      exact (hcd.congr_of_eventuallyEq heq).contDiffWithinAt
+private lemma quadEighth_gradient (x : ℝ) : gradient quadEighth x = x / 4 := by
+  rw [(quadEighth_hasDerivAt x).hasGradientAt.gradient]
+  simp
+
+private lemma quadEighth_hypothesisH : SatisfiesHypothesisH quadEighth univ where
+  continuous_f := quadEighth_contDiff.continuous
+  isOpen_D := isOpen_univ
+  contDiffOn_D := quadEighth_contDiff.contDiffOn
   ae_mem_D := by simp
 
-private lemma zero_mem_asymCubeRoot_innerErealClarkeSubdiff_zero :
-    (0 : ℝ) ∈ VariationalAnalysis.innerErealClarkeSubdiff
-      (fun z ↦ (asymCubeRoot z : EReal)) 0 := by
-  have h0_frechet : (0 : ℝ) ∈ VariationalAnalysis.innerFrechetSubdiff
-      (fun z ↦ (asymCubeRoot z : EReal)) 0 := by
-    rw [VariationalAnalysis.mem_innerFrechetSubdiff_iff_exists_pos]
-    refine ⟨EReal.coe_ne_bot _, EReal.coe_ne_top _, fun ε hε ↦ ⟨1, zero_lt_one, fun y _ ↦ ?_⟩⟩
-    have h00 : asymCubeRoot 0 = 0 := by simp [asymCubeRoot]
-    rw [h00, EReal.coe_zero, EReal.toReal_zero, zero_add, inner_zero_left, sub_zero, zero_sub]
-    rw [EReal.coe_le_coe_iff]
-    have hnonneg : 0 ≤ asymCubeRoot y := asymCubeRoot_nonneg y
-    have heps_nn : 0 ≤ ε * ‖y‖ := mul_nonneg hε.le (norm_nonneg _)
+private lemma quadEighth_isDirectionallyLipschitz :
+    IsDirectionallyLipschitz (fun z : ℝ ↦ (quadEighth z : EReal)) := by
+  intro x
+  refine ⟨EReal.coe_ne_bot _, EReal.coe_ne_top _, 1, 1, (|x| + 2) / 2, norm_one, zero_lt_one, ?_⟩
+  intro v z t hv hz _ _ _ ht
+  rw [Metric.mem_ball, Real.dist_eq, abs_lt] at hv hz
+  obtain ⟨ht0, ht1⟩ := ht
+  have hv_abs : |v| ≤ 2 := abs_le.2 ⟨by linarith, by linarith⟩
+  have hz_abs : |z| ≤ |x| + 1 := abs_le.2
+    ⟨by linarith [neg_abs_le x], by linarith [le_abs_self x]⟩
+  have htv_abs : |2 * z + t * v| ≤ 2 * |x| + 4 := by
+    calc |2 * z + t * v| ≤ |2 * z| + |t * v| := abs_add_le _ _
+      _ = 2 * |z| + t * |v| := by
+          rw [abs_mul, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2), abs_of_pos ht0]
+      _ ≤ 2 * (|x| + 1) + 1 * 2 := by nlinarith
+      _ = 2 * |x| + 4 := by ring
+  have hprod : |v * (2 * z + t * v)| ≤ 4 * (|x| + 2) := by
+    rw [abs_mul]
+    calc |v| * |2 * z + t * v| ≤ 2 * (2 * |x| + 4) :=
+          mul_le_mul hv_abs htv_abs (abs_nonneg _) (by norm_num)
+      _ = 4 * (|x| + 2) := by ring
+  have hquot : v * (2 * z + t * v) / 8 ≤ (|x| + 2) / 2 := by
+    have hle := le_trans (le_abs_self (v * (2 * z + t * v))) hprod
     linarith
-  have h0_lim : (0 : ℝ) ∈ VariationalAnalysis.innerLimitingSubdiff
-      (fun z ↦ (asymCubeRoot z : EReal)) 0 :=
-    VariationalAnalysis.innerFrechetSubdiff_subset_innerLimitingSubdiff _ _ h0_frechet
-  have h0_hzn : (0 : ℝ) ∈ VariationalAnalysis.innerHorizonSubdiff
-      (fun z ↦ (asymCubeRoot z : EReal)) 0 := by
-    rw [VariationalAnalysis.mem_innerHorizonSubdiff_iff_exists_seq]
-    refine ⟨EReal.coe_ne_bot _, EReal.coe_ne_top _, fun _ ↦ 0, fun _ ↦ 0,
-      fun n ↦ (1 : ℝ) / ((n : ℝ) + 1), fun _ ↦ by positivity,
-      tendsto_one_div_add_atTop_nhds_zero_nat,
-      fun _ ↦ h0_frechet, tendsto_const_nhds, ?_, by simp⟩
-    have h00 : asymCubeRoot 0 = 0 := by simp [asymCubeRoot]
-    simp [h00]
-  have hlsc : VariationalAnalysis.IsLocallyLowerSemicontinuousAt
-      (fun z ↦ (asymCubeRoot z : EReal)) 0 :=
-    isLocallyLowerSemicontinuousAt_coe_of_continuousOn isOpen_univ (mem_univ 0)
-      asymCubeRoot_continuous.continuousOn
-  rw [VariationalAnalysis.innerErealClarkeSubdiff_eq_closure_convexHull_add hlsc]
-  refine subset_closure ?_
-  have hmem : (0 : ℝ) + 0 ∈
-      convexHull ℝ (VariationalAnalysis.innerLimitingSubdiff
-        (fun z ↦ (asymCubeRoot z : EReal)) 0) +
-      convexHull ℝ (VariationalAnalysis.innerHorizonSubdiff
-        (fun z ↦ (asymCubeRoot z : EReal)) 0) :=
-    Set.add_mem_add (subset_convexHull ℝ _ h0_lim) (subset_convexHull ℝ _ h0_hzn)
-  simpa only [add_zero] using hmem
+  have hdiff : quadEighth (z + t • v) =
+      quadEighth z + t * (v * (2 * z + t * v) / 8) := by
+    dsimp [quadEighth]
+    change (z + t * v) ^ 2 / 8 = z ^ 2 / 8 + t * (v * (2 * z + t * v) / 8)
+    ring
+  dsimp only
+  rw [EReal.toReal_coe, hdiff, EReal.coe_le_coe_iff]
+  nlinarith
 
-/-- **Counterexample to Corollary `cor:convergence1` (c) (`main.tex` line 1688)**:
-For `f(x) = if 0 ≤ x then x ^ (1/3) else 10 * (-x) ^ (1/3)` (`D = {0}ᶜ`) with `ε_{opt} = 1`,
-`ν_{opt} = 1/5`, `ε_0 = 4`, `ν_0 = 1/4`, `θ_ε = 1/2`, `θ_ν = 6/7`, and `x^0 = 2`, there exists a
-valid `GSRun f D P` that executes two initial null steps while `ε_k > ε_{opt}` (reducing
-`ν_2 = 9/49 < 1/5 = ν_{opt}`), followed by an infinite Armijo trajectory converging to `0`
-(where `0 ∈ ∂_C f(0)`), so outcomes `(a)` and `(b)` fail while outcome `(c)` holds with
-`ν_k = 9/49 < ν_{opt}` for all `k ≥ 2`. -/
+private noncomputable def quadParams : GSParams ℝ where
+  epsOpt := 1
+  nuOpt := 1 / 5
+  eps0 := 4
+  nu0 := 1 / 4
+  m := 2
+  beta := 1 / 2
+  gamma := 1 / 2
+  thetaEps := 1 / 2
+  thetaNu := 6 / 7
+  hm := by simp
+  hepsOpt := by norm_num
+  hnuOpt := by norm_num
+  heps0 := by norm_num
+  heps0_pos := by norm_num
+  hnu0 := by norm_num
+  hbeta := ⟨by norm_num, by norm_num⟩
+  hgamma := ⟨by norm_num, by norm_num⟩
+  hthetaEps := ⟨by norm_num, by norm_num⟩
+  hthetaNu := ⟨by norm_num, by norm_num⟩
+
+private noncomputable def quadG (x eps : ℝ) (u : StepSample ℝ 2) : ℝ :=
+  let s0 := x / 4
+  let s1 := (x + eps * (u 0).1) / 4
+  let s2 := (x + eps * (u 1).1) / 4
+  max (min s0 (min s1 s2)) (min (max s0 (max s1 s2)) 0)
+
+private lemma measurable_quadG :
+    Measurable (fun p : (ℝ × ℝ) × StepSample ℝ 2 ↦ quadG p.1.1 p.1.2 p.2) := by
+  have hx : Measurable (fun p : (ℝ × ℝ) × StepSample ℝ 2 ↦ p.1.1) :=
+    measurable_fst.comp measurable_fst
+  have heps : Measurable (fun p : (ℝ × ℝ) × StepSample ℝ 2 ↦ p.1.2) :=
+    measurable_snd.comp measurable_fst
+  have hu0 : Measurable (fun p : (ℝ × ℝ) × StepSample ℝ 2 ↦ (p.2 0).1) :=
+    continuous_subtype_val.measurable.comp ((measurable_pi_apply 0).comp measurable_snd)
+  have hu1 : Measurable (fun p : (ℝ × ℝ) × StepSample ℝ 2 ↦ (p.2 1).1) :=
+    continuous_subtype_val.measurable.comp ((measurable_pi_apply 1).comp measurable_snd)
+  have hs0 : Measurable (fun p : (ℝ × ℝ) × StepSample ℝ 2 ↦ p.1.1 / 4) := hx.div_const 4
+  have hs1 : Measurable (fun p : (ℝ × ℝ) × StepSample ℝ 2 ↦
+      (p.1.1 + p.1.2 * (p.2 0).1) / 4) := (hx.add (heps.mul hu0)).div_const 4
+  have hs2 : Measurable (fun p : (ℝ × ℝ) × StepSample ℝ 2 ↦
+      (p.1.1 + p.1.2 * (p.2 1).1) / 4) := (hx.add (heps.mul hu1)).div_const 4
+  exact (hs0.min (hs1.min hs2)).max ((hs0.max (hs1.max hs2)).min measurable_const)
+
+private lemma quadG_eq_projConvex (x eps : ℝ) (u : StepSample ℝ 2) :
+    quadG x eps u = projConvex (convexHull ℝ (insert (gradient quadEighth x)
+      (range (fun i : Fin 2 ↦ gradient quadEighth (x + eps • (u i).1))))) 0 := by
+  let s0 := x / 4
+  let s1 := (x + eps * (u 0).1) / 4
+  let s2 := (x + eps * (u 1).1) / 4
+  let l := min s0 (min s1 s2)
+  let r := max s0 (max s1 s2)
+  let S : Set ℝ := insert (gradient quadEighth x)
+    (range (fun i : Fin 2 ↦ gradient quadEighth (x + eps • (u i).1)))
+  have hs0_mem : s0 ∈ S := Or.inl (quadEighth_gradient x).symm
+  have hs1_mem : s1 ∈ S := by
+    refine Or.inr ⟨0, ?_⟩
+    dsimp only
+    rw [quadEighth_gradient, smul_eq_mul]
+  have hs2_mem : s2 ∈ S := by
+    refine Or.inr ⟨1, ?_⟩
+    dsimp only
+    rw [quadEighth_gradient, smul_eq_mul]
+  have hl_mem : l ∈ convexHull ℝ S := by
+    dsimp only [l]
+    rcases min_choice s0 (min s1 s2) with h | h
+    · rw [h]; exact subset_convexHull ℝ S hs0_mem
+    · rcases min_choice s1 s2 with h' | h'
+      · rw [h, h']; exact subset_convexHull ℝ S hs1_mem
+      · rw [h, h']; exact subset_convexHull ℝ S hs2_mem
+  have hr_mem : r ∈ convexHull ℝ S := by
+    dsimp only [r]
+    rcases max_choice s0 (max s1 s2) with h | h
+    · rw [h]; exact subset_convexHull ℝ S hs0_mem
+    · rcases max_choice s1 s2 with h' | h'
+      · rw [h, h']; exact subset_convexHull ℝ S hs1_mem
+      · rw [h, h']; exact subset_convexHull ℝ S hs2_mem
+  have hS_sub : S ⊆ Icc l r := by
+    rintro w (rfl | ⟨i, rfl⟩)
+    · rw [quadEighth_gradient]
+      exact ⟨min_le_left _ _, le_max_left _ _⟩
+    · dsimp only
+      rw [quadEighth_gradient, smul_eq_mul]
+      fin_cases i
+      · exact ⟨(min_le_right _ _).trans (min_le_left _ _),
+          (le_max_left _ _).trans (le_max_right _ _)⟩
+      · exact ⟨(min_le_right _ _).trans (min_le_right _ _),
+          (le_max_right _ _).trans (le_max_right _ _)⟩
+  have hK_sub : convexHull ℝ S ⊆ Icc l r := convexHull_min hS_sub (convex_Icc l r)
+  have hlr : l ≤ r := (min_le_left _ _).trans (le_max_left _ _)
+  have hg_mem_Icc : quadG x eps u ∈ Icc l r := by
+    change max l (min r 0) ∈ Icc l r
+    exact ⟨le_max_left _ _, max_le hlr (min_le_left _ _)⟩
+  have hg_mem_K : quadG x eps u ∈ convexHull ℝ S := by
+    obtain ⟨hl_g, hg_r⟩ := hg_mem_Icc
+    rcases eq_or_lt_of_le hlr with h_eq | h_lt
+    · have : quadG x eps u = l := le_antisymm (hg_r.trans h_eq.symm.le) hl_g
+      rwa [this]
+    · have hpos : 0 < r - l := sub_pos.2 h_lt
+      let a := (r - quadG x eps u) / (r - l)
+      let b := (quadG x eps u - l) / (r - l)
+      have ha : 0 ≤ a := div_nonneg (sub_nonneg.2 hg_r) hpos.le
+      have hb : 0 ≤ b := div_nonneg (sub_nonneg.2 hl_g) hpos.le
+      have hab : a + b = 1 := by dsimp [a, b]; field_simp [hpos.ne']; ring
+      have heq : a • l + b • r = quadG x eps u := by
+        simp only [a, b, smul_eq_mul]
+        field_simp [hpos.ne']
+        ring
+      rw [← heq]
+      exact (convex_convexHull ℝ S) hl_mem hr_mem ha hb hab
+  have hfin : S.Finite := (Set.finite_range _).insert _
+  have hcl : IsClosed (convexHull ℝ S) := (hfin.isCompact_convexHull (𝕜 := ℝ)).isClosed
+  have hconv : Convex ℝ (convexHull ℝ S) := convex_convexHull ℝ S
+  have hKne : (convexHull ℝ S).Nonempty := ⟨l, hl_mem⟩
+  refine eq_projConvex_of_norm_le_infDist hcl hconv hg_mem_K ?_
+  refine (Metric.le_infDist hKne).2 fun w hw ↦ ?_
+  obtain ⟨hl_w, hw_r⟩ := hK_sub hw
+  rw [dist_zero_left, Real.norm_eq_abs, Real.norm_eq_abs]
+  have hm_eq : quadG x eps u = max l (min r 0) := rfl
+  rw [hm_eq]
+  rcases le_or_gt r 0 with hr0 | hr0
+  · have hm : max l (min r 0) = r := by rw [min_eq_left hr0, max_eq_right hlr]
+    rw [hm, abs_of_nonpos hr0, abs_of_nonpos (hw_r.trans hr0)]
+    linarith
+  · rw [min_eq_right hr0.le]
+    rcases le_or_gt l 0 with hl0 | hl0
+    · rw [max_eq_right hl0, abs_zero]
+      exact abs_nonneg w
+    · rw [max_eq_left hl0.le, abs_of_pos hl0, abs_of_pos (hl0.trans_le hl_w)]
+      exact hl_w
+
+private lemma quadG_bounds_of_ne_zero {x eps : ℝ} {u : StepSample ℝ 2}
+    (hg : quadG x eps u ≠ 0) :
+    |quadG x eps u| ≤ |x| / 4 ∧
+    (0 < quadG x eps u → 0 < x) ∧
+    (quadG x eps u < 0 → x < 0) ∧
+    (0 < 2 * |x| - 4 * |quadG x eps u|) := by
+  let s0 := x / 4
+  let s1 := (x + eps * (u 0).1) / 4
+  let s2 := (x + eps * (u 1).1) / 4
+  let l := min s0 (min s1 s2)
+  let r := max s0 (max s1 s2)
+  have hl_le : l ≤ x / 4 := min_le_left _ _
+  have hle_r : x / 4 ≤ r := le_max_left _ _
+  have hlr : l ≤ r := hl_le.trans hle_r
+  have hg_cases : (0 < quadG x eps u ∧ quadG x eps u ≤ x / 4) ∨
+      (x / 4 ≤ quadG x eps u ∧ quadG x eps u < 0) := by
+    have hm_eq : quadG x eps u = max l (min r 0) := rfl
+    rw [hm_eq] at hg ⊢
+    rcases le_or_gt r 0 with hr0 | hr0
+    · have hmin : min r 0 = r := min_eq_left hr0
+      have hmax : max l (min r 0) = r := by rw [hmin, max_eq_right hlr]
+      rw [hmax] at hg ⊢
+      exact Or.inr ⟨hle_r, lt_of_le_of_ne hr0 hg⟩
+    · rw [min_eq_right hr0.le] at hg ⊢
+      rcases le_or_gt l 0 with hl0 | hl0
+      · rw [max_eq_right hl0] at hg
+        exact absurd rfl hg
+      · rw [max_eq_left hl0.le]
+        exact Or.inl ⟨hl0, hl_le⟩
+  rcases hg_cases with ⟨hg_pos, hg_le⟩ | ⟨hg_ge, hg_neg⟩
+  · have hx_pos : 0 < x := by linarith
+    have habs_g : |quadG x eps u| = quadG x eps u := abs_of_pos hg_pos
+    have habs_x : |x| = x := abs_of_pos hx_pos
+    refine ⟨by rw [habs_g, habs_x]; exact hg_le, fun _ ↦ hx_pos,
+      fun hneg ↦ absurd hneg (not_lt.2 hg_pos.le), ?_⟩
+    rw [habs_g, habs_x]; linarith
+  · have hx_neg : x < 0 := by linarith
+    have habs_g : |quadG x eps u| = -quadG x eps u := abs_of_neg hg_neg
+    have habs_x : |x| = -x := abs_of_neg hx_neg
+    refine ⟨by rw [habs_g, habs_x]; linarith,
+      fun hpos ↦ absurd hpos (not_lt.2 hg_neg.le), fun _ ↦ hx_neg, ?_⟩
+    rw [habs_g, habs_x]; linarith
+
+private lemma exists_half_pow_lt {a : ℝ} (ha : 0 < a) : ∃ j : ℕ, (1 / 2 : ℝ) ^ j < a :=
+  ((tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num)
+    (by norm_num : (1 / 2 : ℝ) < 1)).eventually (Iio_mem_nhds ha)).exists
+
+private noncomputable def quadJ (x g : ℝ) : ℕ := by
+  classical
+  exact if h : 0 < 2 * |x| - 4 * |g| then Nat.find (exists_half_pow_lt h) else 0
+
+private lemma quadJ_eq_iff (x g : ℝ) (j : ℕ) :
+    quadJ x g = j ↔
+      (j = 0 ∧ ¬ (0 < 2 * |x| - 4 * |g|)) ∨
+        (0 < 2 * |x| - 4 * |g| ∧ (1 / 2 : ℝ) ^ j < 2 * |x| - 4 * |g| ∧
+          ∀ j' < j, 2 * |x| - 4 * |g| ≤ (1 / 2 : ℝ) ^ j') := by
+  classical
+  by_cases h : 0 < 2 * |x| - 4 * |g|
+  · have hd : quadJ x g = Nat.find (exists_half_pow_lt h) := by simp [quadJ, h]
+    rw [hd, Nat.find_eq_iff]
+    simp only [h, not_true_eq_false, and_false, false_or, true_and, not_lt]
+  · have hd : quadJ x g = 0 := by simp [quadJ, h]
+    simp only [hd, h, not_false_eq_true, and_true, false_and, or_false, eq_comm]
+
+private lemma measurable_quadJ : Measurable (fun p : ℝ × ℝ ↦ quadJ p.1 p.2) := by
+  intro s _
+  have hpre : (fun p : ℝ × ℝ ↦ quadJ p.1 p.2) ⁻¹' s =
+      ⋃ j ∈ s, {p : ℝ × ℝ | quadJ p.1 p.2 = j} := by
+    ext p; simp
+  rw [hpre]
+  refine MeasurableSet.biUnion s.to_countable fun j _ ↦ ?_
+  have hh : Measurable (fun p : ℝ × ℝ ↦ 2 * |p.1| - 4 * |p.2|) :=
+    ((continuous_abs.comp continuous_fst).const_mul 2 |>.sub
+      ((continuous_abs.comp continuous_snd).const_mul 4)).measurable
+  have hset : {p : ℝ × ℝ | quadJ p.1 p.2 = j} =
+      ({p : ℝ × ℝ | j = 0} ∩ {p : ℝ × ℝ | 2 * |p.1| - 4 * |p.2| ≤ 0}) ∪
+      (({p : ℝ × ℝ | 0 < 2 * |p.1| - 4 * |p.2|} ∩
+        {p : ℝ × ℝ | (1 / 2 : ℝ) ^ j < 2 * |p.1| - 4 * |p.2|}) ∩
+        ⋂ j' ∈ Finset.range j,
+          {p : ℝ × ℝ | 2 * |p.1| - 4 * |p.2| ≤ (1 / 2 : ℝ) ^ j'}) := by
+    ext p
+    simp only [Set.mem_ofPred_eq, quadJ_eq_iff, Set.mem_union, Set.mem_inter_iff, Set.mem_iInter,
+      Finset.mem_range, not_lt, and_assoc]
+  rw [hset]
+  refine MeasurableSet.union ?_ ?_
+  · refine MeasurableSet.inter ?_ (measurableSet_le hh measurable_const)
+    by_cases hj : j = 0 <;> simp [hj]
+  · refine (MeasurableSet.inter (measurableSet_lt measurable_const hh)
+      (measurableSet_lt measurable_const hh)).inter ?_
+    exact Finset.measurableSet_biInter _ fun j' _ ↦ measurableSet_le hh measurable_const
+
+private noncomputable def quadStep (s : Bool × ℝ × ℝ × ℝ) (u : StepSample ℝ 2) :
+    Bool × ℝ × ℝ × ℝ :=
+  let g := quadG s.2.1 s.2.2.1 u
+  if s.1 = true ∧ ¬ (s.2.1 = 0 ∨ (|g| ≤ 1 / 5 ∧ s.2.2.1 ≤ 1)) then
+    if |g| ≤ s.2.2.2 then
+      (true, s.2.1, (1 / 2) * s.2.2.1, (6 / 7) * s.2.2.2)
+    else
+      let t := (1 / 2 : ℝ) ^ quadJ s.2.1 g
+      let d := if 0 < g then (-1 : ℝ) else 1
+      (true, s.2.1 + t * d, s.2.2.1, s.2.2.2)
+  else
+    (false, s.2.1, s.2.2.1, s.2.2.2)
+
+private lemma measurable_quadStep :
+    Measurable (fun p : (Bool × ℝ × ℝ × ℝ) × StepSample ℝ 2 ↦ quadStep p.1 p.2) := by
+  have hs1 : Measurable (fun p : (Bool × ℝ × ℝ × ℝ) × StepSample ℝ 2 ↦ p.1.1) :=
+    measurable_fst.comp measurable_fst
+  have hx : Measurable (fun p : (Bool × ℝ × ℝ × ℝ) × StepSample ℝ 2 ↦ p.1.2.1) :=
+    measurable_fst.comp (measurable_snd.comp measurable_fst)
+  have heps : Measurable (fun p : (Bool × ℝ × ℝ × ℝ) × StepSample ℝ 2 ↦ p.1.2.2.1) :=
+    measurable_fst.comp (measurable_snd.comp (measurable_snd.comp measurable_fst))
+  have hnu : Measurable (fun p : (Bool × ℝ × ℝ × ℝ) × StepSample ℝ 2 ↦ p.1.2.2.2) :=
+    measurable_snd.comp (measurable_snd.comp (measurable_snd.comp measurable_fst))
+  have hg : Measurable (fun p : (Bool × ℝ × ℝ × ℝ) × StepSample ℝ 2 ↦
+      quadG p.1.2.1 p.1.2.2.1 p.2) :=
+    measurable_quadG.comp ((hx.prodMk heps).prodMk measurable_snd)
+  have hg_abs : Measurable (fun p : (Bool × ℝ × ℝ × ℝ) × StepSample ℝ 2 ↦
+      |quadG p.1.2.1 p.1.2.2.1 p.2|) :=
+    continuous_abs.measurable.comp hg
+  have hJ : Measurable (fun p : (Bool × ℝ × ℝ × ℝ) × StepSample ℝ 2 ↦
+      quadJ p.1.2.1 (quadG p.1.2.1 p.1.2.2.1 p.2)) :=
+    measurable_quadJ.comp (hx.prodMk hg)
+  have ht : Measurable (fun p : (Bool × ℝ × ℝ × ℝ) × StepSample ℝ 2 ↦
+      (1 / 2 : ℝ) ^ quadJ p.1.2.1 (quadG p.1.2.1 p.1.2.2.1 p.2)) :=
+    (measurable_const.pow hJ)
+  have hd : Measurable (fun p : (Bool × ℝ × ℝ × ℝ) × StepSample ℝ 2 ↦
+      if 0 < quadG p.1.2.1 p.1.2.2.1 p.2 then (-1 : ℝ) else 1) :=
+    Measurable.ite (measurableSet_lt measurable_const hg) measurable_const measurable_const
+  have hcond_act : MeasurableSet {p : (Bool × ℝ × ℝ × ℝ) × StepSample ℝ 2 |
+      p.1.1 = true ∧ ¬ (p.1.2.1 = 0 ∨
+        (|quadG p.1.2.1 p.1.2.2.1 p.2| ≤ 1 / 5 ∧ p.1.2.2.1 ≤ 1))} :=
+    (hs1 (MeasurableSet.singleton true)).inter
+      (((hx (MeasurableSet.singleton 0)).union
+        ((measurableSet_le hg_abs measurable_const).inter
+          (measurableSet_le heps measurable_const))).compl)
+  have hcond_null : MeasurableSet {p : (Bool × ℝ × ℝ × ℝ) × StepSample ℝ 2 |
+      |quadG p.1.2.1 p.1.2.2.1 p.2| ≤ p.1.2.2.2} :=
+    measurableSet_le hg_abs hnu
+  have hbranch_null : Measurable (fun p : (Bool × ℝ × ℝ × ℝ) × StepSample ℝ 2 ↦
+      (true, p.1.2.1, (1 / 2 : ℝ) * p.1.2.2.1, (6 / 7 : ℝ) * p.1.2.2.2)) :=
+    measurable_const.prodMk (hx.prodMk ((heps.const_mul (1 / 2)).prodMk (hnu.const_mul (6 / 7))))
+  have hbranch_armijo : Measurable (fun p : (Bool × ℝ × ℝ × ℝ) × StepSample ℝ 2 ↦
+      (true, p.1.2.1 + ((1 / 2 : ℝ) ^ quadJ p.1.2.1 (quadG p.1.2.1 p.1.2.2.1 p.2)) *
+        (if 0 < quadG p.1.2.1 p.1.2.2.1 p.2 then (-1 : ℝ) else 1),
+        p.1.2.2.1, p.1.2.2.2)) :=
+    measurable_const.prodMk ((hx.add (ht.mul hd)).prodMk (heps.prodMk hnu))
+  have hbranch_stop : Measurable (fun p : (Bool × ℝ × ℝ × ℝ) × StepSample ℝ 2 ↦
+      (false, p.1.2.1, p.1.2.2.1, p.1.2.2.2)) :=
+    measurable_const.prodMk (hx.prodMk (heps.prodMk hnu))
+  have hinner : Measurable (fun p : (Bool × ℝ × ℝ × ℝ) × StepSample ℝ 2 ↦
+      if |quadG p.1.2.1 p.1.2.2.1 p.2| ≤ p.1.2.2.2 then
+        (true, p.1.2.1, (1 / 2 : ℝ) * p.1.2.2.1, (6 / 7 : ℝ) * p.1.2.2.2)
+      else
+        (true, p.1.2.1 + ((1 / 2 : ℝ) ^ quadJ p.1.2.1 (quadG p.1.2.1 p.1.2.2.1 p.2)) *
+          (if 0 < quadG p.1.2.1 p.1.2.2.1 p.2 then (-1 : ℝ) else 1),
+          p.1.2.2.1, p.1.2.2.2)) :=
+    Measurable.ite hcond_null hbranch_null hbranch_armijo
+  exact Measurable.ite hcond_act hinner hbranch_stop
+
+private noncomputable def quadStateSeq (ω : ℕ → StepSample ℝ 2) : ℕ → Bool × ℝ × ℝ × ℝ
+  | 0 => (true, 1, 4, 1 / 4)
+  | k + 1 => quadStep (quadStateSeq ω k) (ω k)
+
+private lemma measurable_quadStateSeq (k : ℕ) :
+    Measurable (fun ω : ℕ → StepSample ℝ 2 ↦ quadStateSeq ω k) := by
+  induction k with
+  | zero => exact measurable_const
+  | succ k ih => exact measurable_quadStep.comp (ih.prodMk (measurable_pi_apply k))
+
+private lemma quadStateSeq_eps_nu_bounds (ω : ℕ → StepSample ℝ 2) (k : ℕ) :
+    0 < (quadStateSeq ω k).2.2.1 ∧ 0 ≤ (quadStateSeq ω k).2.2.2 := by
+  induction k with
+  | zero => simp [quadStateSeq]
+  | succ k ih =>
+    rcases ih with ⟨heps, hnu⟩
+    dsimp [quadStateSeq, quadStep]
+    split_ifs <;> refine ⟨by positivity, by positivity⟩
+
+private lemma quadEighth_armijo_algebra {x eps t : ℝ} {u : StepSample ℝ 2}
+    (hg : quadG x eps u ≠ 0)
+    (hx_pos : 0 < quadG x eps u → 0 < x) (hx_neg : quadG x eps u < 0 → x < 0)
+    (ht_pos : 0 < t) :
+    let d : ℝ := if 0 < quadG x eps u then -1 else 1
+    (quadEighth (x + t * d) < quadEighth x - (1 / 2 : ℝ) * t * |quadG x eps u| ↔
+      t < 2 * |x| - 4 * |quadG x eps u|) ∧
+    (quadEighth x - (1 / 2 : ℝ) * t * |quadG x eps u| ≤ quadEighth (x + t * d) ↔
+      2 * |x| - 4 * |quadG x eps u| ≤ t) := by
+  intro d
+  have hsq : (x + t * d) ^ 2 = x ^ 2 - 2 * t * |x| + t ^ 2 := by
+    dsimp [d]
+    rcases lt_or_gt_of_ne hg with hlt | hgt
+    · have hx := hx_neg hlt
+      rw [ite_eq_right (not_lt.2 hlt.le), abs_of_neg hx]
+      ring
+    · have hx := hx_pos hgt
+      rw [ite_eq_left hgt, abs_of_pos hx]
+      ring
+  have hdiff : quadEighth (x + t * d) - (quadEighth x - (1 / 2 : ℝ) * t * |quadG x eps u|) =
+      t * (t - (2 * |x| - 4 * |quadG x eps u|)) / 8 := by
+    dsimp [quadEighth]
+    rw [hsq]
+    ring
+  refine ⟨?_, ?_⟩
+  · rw [← sub_neg, hdiff, div_neg_iff]
+    constructor
+    · rintro (⟨_, hden⟩ | ⟨hnum, _⟩)
+      · linarith
+      · exact sub_neg.1 ((mul_neg_iff.1 hnum).elim (fun h1 ↦ h1.2)
+          (fun h2 ↦ absurd h2.1 (not_lt.2 ht_pos.le)))
+    · intro hlt
+      exact Or.inr ⟨mul_neg_of_pos_of_neg ht_pos (sub_neg.2 hlt), by norm_num⟩
+  · rw [← sub_nonneg, hdiff, div_nonneg_iff]
+    constructor
+    · rintro (⟨hnum, _⟩ | ⟨_, hden⟩)
+      · rcases mul_nonneg_iff.1 hnum with ⟨_, h2⟩ | ⟨h1, _⟩
+        · linarith
+        · exact absurd h1 (not_le.2 ht_pos)
+      · linarith
+    · intro hle
+      exact Or.inl ⟨mul_nonneg ht_pos.le (sub_nonneg.2 hle), by norm_num⟩
+
+private noncomputable def quadRun (ω : ℕ → StepSample ℝ quadParams.m) :
+    GSRun quadEighth univ quadParams where
+  x k := (quadStateSeq ω k).2.1
+  sample k i := (quadStateSeq ω k).2.1 + (quadStateSeq ω k).2.2.1 • (ω k i).1
+  g k := quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)
+  eps k := (quadStateSeq ω k).2.2.1
+  nu k := (quadStateSeq ω k).2.2.2
+  t k :=
+    if (quadStateSeq ω (k + 1)).1 = true ∧
+        (quadStateSeq ω k).2.2.2 < |quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)|
+    then (1 / 2 : ℝ) ^ quadJ (quadStateSeq ω k).2.1
+      (quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k))
+    else 0
+  active := {k | (quadStateSeq ω k).1 = true}
+  hx0 := mem_univ _
+  heps0 := rfl
+  hnu0 := rfl
+  hactive0 := rfl
+  hsample_ball := fun k i _ ↦ by
+    rw [Metric.mem_closedBall, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs,
+      Real.norm_eq_abs]
+    have heps : 0 < (quadStateSeq ω k).2.2.1 := (quadStateSeq_eps_nu_bounds ω k).1
+    have hball : |(ω k i).1| ≤ 1 := by
+      have := (ω k i).2
+      rwa [Metric.mem_closedBall, dist_zero_right, Real.norm_eq_abs] at this
+    rw [abs_of_pos heps]
+    nlinarith
+  hg_def := fun k _ ↦ quadG_eq_projConvex _ _ _
+  hactive_succ := fun k ↦ by
+    simp only [Set.mem_ofPred_eq, mem_univ]
+    change (quadStep (quadStateSeq ω k) (ω k)).1 = true ↔ _
+    dsimp [quadStep]
+    have hgrad_iff :
+        gradient quadEighth (quadStateSeq ω k).2.1 = 0 ↔ (quadStateSeq ω k).2.1 = 0 := by
+      rw [quadEighth_gradient]
+      exact div_eq_zero_iff.trans (or_iff_left (by norm_num))
+    simp only [quadParams, hgrad_iff]
+    split_ifs <;> simp_all
+  hstep_null := fun k hk hgn ↦ by
+    have hk_true : (quadStep (quadStateSeq ω k) (ω k)).1 = true := hk
+    dsimp [quadStep] at hk_true
+    by_cases hcond : (quadStateSeq ω k).1 = true ∧ ¬ ((quadStateSeq ω k).2.1 = 0 ∨
+        (|quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)| ≤ 1 / 5 ∧
+          (quadStateSeq ω k).2.2.1 ≤ 1))
+    · have hle : |quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)| ≤
+          (quadStateSeq ω k).2.2.2 := by
+        simpa [Real.norm_eq_abs] using hgn
+      have hst : quadStateSeq ω (k + 1) =
+          (true, (quadStateSeq ω k).2.1, (1 / 2 : ℝ) * (quadStateSeq ω k).2.2.1,
+            (6 / 7 : ℝ) * (quadStateSeq ω k).2.2.2) := by
+        change quadStep (quadStateSeq ω k) (ω k) = _
+        dsimp only [quadStep]
+        rw [ite_eq_left hcond, ite_eq_left hle]
+      refine ⟨?_, ?_, ?_, ?_⟩
+      · rw [hst]; rfl
+      · rw [hst]; rfl
+      · rw [ite_eq_right]
+        intro ⟨_, hlt⟩
+        exact absurd hlt (not_lt.2 hgn)
+      · rw [hst]
+    · rw [ite_eq_right hcond] at hk_true
+      exact absurd hk_true (by simp)
+  hstep_armijo := fun k hk hgt ↦ by
+    have hk_true : (quadStep (quadStateSeq ω k) (ω k)).1 = true := hk
+    dsimp [quadStep] at hk_true
+    by_cases hcond : (quadStateSeq ω k).1 = true ∧ ¬ ((quadStateSeq ω k).2.1 = 0 ∨
+        (|quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)| ≤ 1 / 5 ∧
+          (quadStateSeq ω k).2.2.1 ≤ 1))
+    swap
+    · rw [ite_eq_right hcond] at hk_true
+      exact absurd hk_true (by simp)
+    · have hle : ¬ (|quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)| ≤
+          (quadStateSeq ω k).2.2.2) :=
+        not_le.2 (by simpa [Real.norm_eq_abs] using hgt)
+      have heps : 0 < (quadStateSeq ω k).2.2.1 := (quadStateSeq_eps_nu_bounds ω k).1
+      have hnu : 0 ≤ (quadStateSeq ω k).2.2.2 := (quadStateSeq_eps_nu_bounds ω k).2
+      have hg_pos_abs : 0 < |quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)| :=
+        lt_of_le_of_lt hnu hgt
+      have hg_ne : quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k) ≠ 0 :=
+        abs_pos.1 hg_pos_abs
+      obtain ⟨_, hx_pos, hx_neg, hbound_pos⟩ := quadG_bounds_of_ne_zero hg_ne
+      have ht_eq : (if (quadStateSeq ω (k + 1)).1 = true ∧
+            (quadStateSeq ω k).2.2.2 <
+              |quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)|
+          then (1 / 2 : ℝ) ^ quadJ (quadStateSeq ω k).2.1
+            (quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k))
+          else 0) =
+          (1 / 2 : ℝ) ^ quadJ (quadStateSeq ω k).2.1
+            (quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)) :=
+        ite_eq_left ⟨hk, hgt⟩
+      have hdir :
+          -(‖quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)‖⁻¹ •
+            quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)) =
+            if 0 < quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)
+            then (-1 : ℝ) else 1 := by
+        rw [smul_eq_mul, Real.norm_eq_abs]
+        rcases lt_or_gt_of_ne hg_ne with hlt | hgt'
+        · rw [ite_eq_right (not_lt.2 hlt.le), abs_of_neg hlt]
+          field_simp [hlt.ne]
+        · rw [ite_eq_left hgt', abs_of_pos hgt']
+          field_simp [hgt'.ne']
+      have hdir' :
+          -‖quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)‖⁻¹ •
+            quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k) =
+            if 0 < quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)
+            then (-1 : ℝ) else 1 := by
+        simpa using hdir
+      have hst : quadStateSeq ω (k + 1) =
+          (true,
+            (quadStateSeq ω k).2.1 +
+              ((1 / 2 : ℝ) ^ quadJ (quadStateSeq ω k).2.1
+                (quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k))) *
+                (if 0 < quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)
+                 then (-1 : ℝ) else 1),
+            (quadStateSeq ω k).2.2.1, (quadStateSeq ω k).2.2.2) := by
+        change quadStep (quadStateSeq ω k) (ω k) = _
+        dsimp only [quadStep]
+        rw [ite_eq_left hcond, ite_eq_right hle]
+      have hx_succ : (quadStateSeq ω (k + 1)).2.1 =
+          (quadStateSeq ω k).2.1 +
+            ((1 / 2 : ℝ) ^ quadJ (quadStateSeq ω k).2.1
+              (quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k))) •
+              (-‖quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)‖⁻¹ •
+                quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)) := by
+        rw [hst, hdir', smul_eq_mul]
+      have hj_spec := (quadJ_eq_iff (quadStateSeq ω k).2.1
+        (quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k))
+        (quadJ (quadStateSeq ω k).2.1
+          (quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)))).1 rfl
+      have hj_props :
+          (1 / 2 : ℝ) ^ quadJ (quadStateSeq ω k).2.1
+            (quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)) <
+            2 * |(quadStateSeq ω k).2.1| -
+              4 * |quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)| ∧
+          ∀ j' < quadJ (quadStateSeq ω k).2.1
+            (quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)),
+            2 * |(quadStateSeq ω k).2.1| -
+              4 * |quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)| ≤
+              (1 / 2 : ℝ) ^ j' := by
+        rcases hj_spec with ⟨_, hnot⟩ | ⟨_, hlt_j, hge_j'⟩
+        · exact absurd hbound_pos hnot
+        · exact ⟨hlt_j, hge_j'⟩
+      have harm_j :
+          quadEighth ((quadStateSeq ω k).2.1 +
+            ((1 / 2 : ℝ) ^ quadJ (quadStateSeq ω k).2.1
+              (quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k))) •
+              (-‖quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)‖⁻¹ •
+                quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k))) <
+            quadEighth (quadStateSeq ω k).2.1 -
+              (1 / 2 : ℝ) *
+                ((1 / 2 : ℝ) ^ quadJ (quadStateSeq ω k).2.1
+                  (quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k))) *
+                ‖quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)‖ := by
+        rw [hdir', smul_eq_mul, Real.norm_eq_abs]
+        exact ((quadEighth_armijo_algebra (u := ω k) (eps := (quadStateSeq ω k).2.2.1)
+          hg_ne hx_pos hx_neg (by positivity)).1).2 hj_props.1
+      refine ⟨?_, ?_, ⟨quadJ (quadStateSeq ω k).2.1
+          (quadG (quadStateSeq ω k).2.1 (quadStateSeq ω k).2.2.1 (ω k)),
+          ht_eq, ?_, fun j' hj' ↦ ?_⟩, mem_univ _, fun _ ↦ ?_, ?_, ?_⟩
+      · rw [hst]
+      · rw [hst]
+      · rw [ht_eq]; exact harm_j
+      · rw [hdir', smul_eq_mul, Real.norm_eq_abs]
+        exact ((quadEighth_armijo_algebra (u := ω k) (eps := (quadStateSeq ω k).2.2.1)
+          hg_ne hx_pos hx_neg (pow_pos quadParams.hgamma.1 j')).2).2 (hj_props.2 j' hj')
+      · rw [ht_eq]; exact hx_succ
+      · rw [ht_eq, hx_succ]; exact harm_j
+      · rw [ht_eq, hx_succ, sub_self, norm_zero]
+        exact le_min (by positivity) heps.le
+
+private lemma quadRun_adapted : IsAdaptedGSRun (P := quadParams) quadRun where
+  driven := fun _ _ _ _ ↦ rfl
+  meas_x := fun k ↦ measurable_fst.comp (measurable_snd.comp (measurable_quadStateSeq k))
+  meas_eps := fun k ↦
+    measurable_fst.comp (measurable_snd.comp (measurable_snd.comp (measurable_quadStateSeq k)))
+  meas_nu := fun k ↦
+    measurable_snd.comp (measurable_snd.comp (measurable_snd.comp (measurable_quadStateSeq k)))
+  meas_active := fun k ↦ (measurable_quadStateSeq k) (measurable_fst (MeasurableSet.singleton true))
+  nonanticipating := fun k ω₁ ω₂ hω ↦ by
+    have hseq : quadStateSeq ω₁ k = quadStateSeq ω₂ k := by
+      induction k with
+      | zero => rfl
+      | succ k ih =>
+        dsimp [quadStateSeq]
+        rw [ih (fun j hj ↦ hω j (Nat.lt_succ_of_lt hj)), hω k (Nat.lt_succ_self k)]
+    simp [quadRun, hseq]
+
+private lemma gsProductMeasure_two_cylinder_pos :
+    0 < gsProductMeasure (H := ℝ) 2
+      {ω | (ω 0 0).1 ∈ Ioo (-1 : ℝ) (-1 / 2) ∧ (ω 1 0).1 ∈ Ioo (-1 : ℝ) (-1 / 2)} := by
+  let I : Set (Metric.closedBall (0 : ℝ) 1) := {z | z.1 ∈ Ioo (-1 : ℝ) (-1 / 2)}
+  let J : Set (StepSample ℝ 2) := Set.pi univ (fun i : Fin 2 ↦ if i = 0 then I else univ)
+  let K : Set (Fin 2 → StepSample ℝ 2) := Set.pi univ (fun _ : Fin 2 ↦ J)
+  have hI_meas : MeasurableSet I := measurableSet_Ioo.preimage continuous_subtype_val.measurable
+  have hJ_meas : MeasurableSet J := MeasurableSet.univ_pi fun i ↦ by split_ifs <;> simp [hI_meas]
+  have hK_meas : MeasurableSet K := MeasurableSet.univ_pi fun _ ↦ hJ_meas
+  have hproj_meas : Measurable (fun (ω : ℕ → StepSample ℝ 2) (j : Fin 2) ↦ ω j.1) :=
+    measurable_pi_iff.2 fun j ↦ measurable_pi_apply j.1
+  have hpre :
+      {ω : ℕ → StepSample ℝ 2 |
+        (ω 0 0).1 ∈ Ioo (-1 : ℝ) (-1 / 2) ∧ (ω 1 0).1 ∈ Ioo (-1 : ℝ) (-1 / 2)} =
+        (fun ω (j : Fin 2) ↦ ω j.1) ⁻¹' K := by
+    ext ω
+    simp only [Set.mem_ofPred_eq, mem_preimage, K, J, I, Set.mem_pi, mem_univ, true_implies]
+    constructor
+    · rintro ⟨h0, h1⟩ j i
+      fin_cases j <;> fin_cases i
+      · exact h0
+      · exact trivial
+      · exact h1
+      · exact trivial
+    · intro h
+      exact ⟨by simpa using h 0 0, by simpa using h 1 0⟩
+  have hmap := infinitePi_map_fin (H := ℝ) 2 2
+  have hmeas_eq :
+      gsProductMeasure (H := ℝ) 2
+        {ω | (ω 0 0).1 ∈ Ioo (-1 : ℝ) (-1 / 2) ∧ (ω 1 0).1 ∈ Ioo (-1 : ℝ) (-1 / 2)} =
+        prefixMeasure (H := ℝ) 2 2 K := by
+    rw [hpre, ← Measure.map_apply hproj_meas hK_meas, hmap]
+  rw [hmeas_eq]
+  have hK_val : prefixMeasure (H := ℝ) 2 2 K = (stepSampleMeasure (H := ℝ) 2 J) ^ 2 := by
+    let J₁ : Set (Fin 1 → StepSample ℝ 2) := {u | u 0 ∈ J}
+    have hJ₁_meas : MeasurableSet J₁ := hJ_meas.preimage (measurable_pi_apply 0)
+    have hstep1 : ∀ u : Fin 1 → StepSample ℝ 2,
+        stepSampleMeasure (H := ℝ) 2 {z : StepSample ℝ 2 | Fin.snoc u z ∈ K} =
+          J₁.indicator (fun _ ↦ stepSampleMeasure (H := ℝ) 2 J) u := by
+      intro u
+      by_cases hu : u ∈ J₁
+      · rw [indicator_of_mem hu]
+        congr 1; ext z
+        simp only [Set.mem_ofPred_eq, K, Set.mem_pi, mem_univ, true_implies]
+        constructor
+        · intro h; simpa [Fin.snoc] using h 1
+        · intro hz i; fin_cases i
+          · simpa [J₁, Fin.snoc] using hu
+          · simpa [Fin.snoc] using hz
+      · rw [indicator_of_notMem hu]
+        have hemp : {z : StepSample ℝ 2 | Fin.snoc u z ∈ K} = ∅ := by
+          ext z
+          simp only [Set.mem_ofPred_eq, K, Set.mem_pi, mem_univ, true_implies,
+            mem_empty_iff_false, iff_false]
+          intro h
+          exact hu (by simpa [J₁, Fin.snoc] using h 0)
+        rw [hemp, measure_empty]
+    have hK1 : prefixMeasure (H := ℝ) 2 1 J₁ = stepSampleMeasure (H := ℝ) 2 J := by
+      rw [prefixMeasure_succ_apply 2 0 hJ₁_meas]
+      have hsnoc0 : ∀ u : Fin 0 → StepSample ℝ 2,
+          {z : StepSample ℝ 2 | Fin.snoc u z ∈ J₁} = J := by
+        intro u; ext z
+        simp [J₁, Fin.snoc]
+      simp_rw [hsnoc0, lintegral_const, measure_univ, mul_one]
+    rw [prefixMeasure_succ_apply 2 1 hK_meas]
+    simp_rw [hstep1, lintegral_indicator_const hJ₁_meas, hK1, sq]
+  have hJ_val : stepSampleMeasure (H := ℝ) 2 J = unitBallUniformMeasure (H := ℝ) I := by
+    rw [stepSampleMeasure_def, Measure.pi_pi]
+    simp [Fin.prod_univ_two, measure_univ]
+  have hI_pos : 0 < unitBallUniformMeasure (H := ℝ) I := by
+    rw [unitBallUniformMeasure_def]
+    simp only [smul_apply, smul_eq_mul]
+    have hemb : MeasurableEmbedding (Subtype.val : Metric.closedBall (0 : ℝ) 1 → ℝ) :=
+      MeasurableEmbedding.subtype_coe measurableSet_closedBall
+    rw [hemb.comap_apply]
+    have himg : Subtype.val '' I = Ioo (-1 : ℝ) (-1 / 2) := by
+      ext z
+      refine ⟨?_, fun hz ↦ ?_⟩
+      · rintro ⟨w, hw, rfl⟩; exact hw
+      · have hz_cb : z ∈ Metric.closedBall (0 : ℝ) 1 := by
+          rw [Metric.mem_closedBall, dist_zero_right, Real.norm_eq_abs, abs_le]
+          exact ⟨hz.1.le, by linarith [hz.2]⟩
+        exact ⟨⟨z, hz_cb⟩, hz, rfl⟩
+    rw [himg, Real.volume_Ioo]
+    exact ENNReal.mul_pos (ENNReal.inv_ne_zero.2 measure_closedBall_lt_top.ne) (by norm_num)
+  rw [hK_val, hJ_val]
+  exact ENNReal.pow_pos hI_pos 2
+
+/-- **Proof-Gap Witness for Corollary `cor:convergence1` (c) (`main.tex` lines 1670–1716)**:
+On `f(x) = x ^ 2 / 8` (`C^∞`, hence locally Lipschitz, directionally Lipschitz, and segmentwise
+absolutely continuous) with `D = univ`, `ε_{opt} = 1`, `ν_{opt} = 1/5`, `ε_0 = 4`, `ν_0 = 1/4`,
+`θ_ε = 1/2`, `θ_ν = 6/7`, `m = 2`, there exists an adapted GS run `IsAdaptedGSRun R` that drops
+`ν_2 = 9/49 < 1/5 = ν_{opt}` on an event of strictly positive `gsProductMeasure` probability
+(because null steps while `ε_k > ε_{opt}` update `ν_{k+1} = θ_ν ν_k` without triggering step `(iv)`
+termination), refuting the proof claim at `main.tex:1713–1716` that non-termination keeps
+`ν_k > ν_{opt}`. -/
 theorem erratum3_pos_tol_nubar_below_nuOpt :
-    let f : ℝ → ℝ :=
-      fun x ↦ if 0 ≤ x then Real.rpow x (1 / 3 : ℝ) else 10 * Real.rpow (-x) (1 / 3 : ℝ)
-    let D : Set ℝ := ({0} : Set ℝ)ᶜ
-    let P : GSParams ℝ := {
-      epsOpt := 1, nuOpt := 1 / 5, eps0 := 4, nu0 := 1 / 4, m := 2,
-      beta := 1 / 2, gamma := 1 / 2, thetaEps := 1 / 2, thetaNu := 6 / 7,
-      hm := by simp, hepsOpt := by norm_num, hnuOpt := by norm_num,
-      heps0 := by norm_num, heps0_pos := by norm_num, hnu0 := by norm_num,
-      hbeta := ⟨by norm_num, by norm_num⟩, hgamma := ⟨by norm_num, by norm_num⟩,
-      hthetaEps := ⟨by norm_num, by norm_num⟩, hthetaNu := ⟨by norm_num, by norm_num⟩
-    }
-    ∃ R : GSRun f D P,
-      SatisfiesHypothesisH f D ∧
+    ∃ (P : GSParams ℝ)
+      (R : (ℕ → StepSample ℝ P.m) → GSRun (fun x : ℝ ↦ x ^ 2 / 8) univ P),
+      SatisfiesHypothesisH (fun x : ℝ ↦ x ^ 2 / 8) univ ∧
+      IsDirectionallyLipschitz (fun z : ℝ ↦ ((z ^ 2 / 8 : ℝ) : EReal)) ∧
+      IsACOnSegmentsOn (fun x : ℝ ↦ x ^ 2 / 8) univ ∧
+      P.m = 2 ∧
       0 < P.epsOpt ∧ 0 < P.nuOpt ∧
       P.thetaEps ∈ Ioo (0 : ℝ) 1 ∧ P.thetaNu ∈ Ioo (0 : ℝ) 1 ∧
-      (∀ k i, R.active k → R.sample k i ∈ D) ∧
-      (∀ k, R.active k) ∧
-      (∀ k, 0 ≤ f (R.x k)) ∧
-      Tendsto R.x atTop (𝓝 0) ∧
-      (0 : ℝ) ∈ VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) 0 ∧
-      (∀ k ≥ 2, R.nu k = 9 / 49) ∧
-      (9 / 49 : ℝ) < P.nuOpt := by
-  dsimp only
-  change ∃ R : GSRun asymCubeRoot ({0} : Set ℝ)ᶜ _,
-    SatisfiesHypothesisH asymCubeRoot ({0} : Set ℝ)ᶜ ∧ _
-  let xSeq : ℕ → ℝ := fun k ↦ if k ≤ 2 then 2 else (1 / 2 : ℝ) ^ (k - 3)
-  let epsSeq : ℕ → ℝ := fun k ↦ if k = 0 then 4 else if k = 1 then 2 else 1
-  let nuSeq : ℕ → ℝ := fun k ↦ if k = 0 then 1 / 4 else if k = 1 then 3 / 14 else 9 / 49
-  let tSeq : ℕ → ℝ := fun k ↦ if k ≤ 1 then 0 else if k = 2 then 1 else (1 / 2 : ℝ) ^ (k - 3)
-  let gSeq : ℕ → ℝ := fun k ↦ gradient asymCubeRoot (xSeq k)
-  have hxSeq_pos : ∀ k, 0 < xSeq k := by
-    intro k; dsimp [xSeq]; split_ifs <;> positivity
-  have hgSeq_eq : ∀ k, gSeq k = (1 / 3 : ℝ) * Real.rpow (xSeq k) (-2 / 3 : ℝ) := fun k ↦
-    (asymCubeRoot_hasDerivAt_pos (hxSeq_pos k)).hasGradientAt.gradient
-  have hg2_bounds : 1 / 5 < gradient asymCubeRoot 2 ∧ gradient asymCubeRoot 2 < 3 / 14 := by
-    rw [(asymCubeRoot_hasDerivAt_pos (by norm_num : (0 : ℝ) < 2)).hasGradientAt.gradient]
-    have hrp_pos : 0 < Real.rpow (2 : ℝ) (-2 / 3 : ℝ) := Real.rpow_pos_of_pos (by norm_num) _
-    have hrp_cube : Real.rpow (2 : ℝ) (-2 / 3 : ℝ) ^ (3 : ℕ) = 1 / 4 := by
-      have h1 : Real.rpow (Real.rpow (2 : ℝ) (-2 / 3 : ℝ)) (3 : ℝ) =
-          Real.rpow (2 : ℝ) (-2 / 3 : ℝ) ^ (3 : ℕ) := Real.rpow_natCast _ 3
-      have hm : Real.rpow (Real.rpow (2 : ℝ) (-2 / 3 : ℝ)) (3 : ℝ) =
-          Real.rpow (2 : ℝ) ((-2 / 3 : ℝ) * 3) :=
-        (Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2) (-2 / 3 : ℝ) 3).symm
-      rw [← h1, hm]
-      have heq_exp : (-2 / 3 : ℝ) * 3 = -(2 : ℝ) := by norm_num
-      have hr2 : Real.rpow (2 : ℝ) (-2 : ℝ) = ((2 : ℝ) ^ (2 : ℕ))⁻¹ := by
-        change (2 : ℝ) ^ (-2 : ℝ) = ((2 : ℝ) ^ (2 : ℕ))⁻¹
-        rw [Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2) (2 : ℝ), Real.rpow_two]
-      rw [heq_exp, hr2]; norm_num
-    simp only [starRingEnd_apply, star_trivial]
-    refine ⟨?_, ?_⟩
-    · nlinarith [sq_nonneg (Real.rpow (2 : ℝ) (-2 / 3 : ℝ)),
-        sq_nonneg (Real.rpow (2 : ℝ) (-2 / 3 : ℝ) - 3 / 5)]
-    · nlinarith [sq_nonneg (Real.rpow (2 : ℝ) (-2 / 3 : ℝ)),
-        sq_nonneg (Real.rpow (2 : ℝ) (-2 / 3 : ℝ) - 9 / 14)]
-  have hg_gt_fifth : ∀ k ≥ 2, 1 / 5 < gSeq k := by
-    intro k hk
-    rcases eq_or_lt_of_le hk with rfl | hgt2
-    · dsimp [gSeq, xSeq]; norm_num; exact hg2_bounds.1
-    · rw [hgSeq_eq k]
-      have hx_le1 : xSeq k ≤ 1 := by
-        dsimp [xSeq]; simp only [not_le.2 (by omega : 2 < k), ↓reduceIte]
-        exact pow_le_one₀ (by norm_num) (by norm_num)
-      have hge1 : 1 ≤ Real.rpow (xSeq k) (-2 / 3 : ℝ) := by
-        have hneg_eq : (-2 / 3 : ℝ) = -(2 / 3 : ℝ) := by norm_num
-        have hrneg : Real.rpow (xSeq k) (-(2 / 3 : ℝ)) =
-            (Real.rpow (xSeq k) (2 / 3 : ℝ))⁻¹ :=
-          Real.rpow_neg (hxSeq_pos k).le (2 / 3 : ℝ)
-        rw [hneg_eq, hrneg]
-        exact (one_le_inv₀ (Real.rpow_pos_of_pos (hxSeq_pos k) _)).2
-          (Real.rpow_le_one (hxSeq_pos k).le hx_le1 (by norm_num))
-      linarith
-  let P : GSParams ℝ := {
-    epsOpt := 1, nuOpt := 1 / 5, eps0 := 4, nu0 := 1 / 4, m := 2,
-    beta := 1 / 2, gamma := 1 / 2, thetaEps := 1 / 2, thetaNu := 6 / 7,
-    hm := by simp, hepsOpt := by norm_num, hnuOpt := by norm_num,
-    heps0 := by norm_num, heps0_pos := by norm_num, hnu0 := by norm_num,
-    hbeta := ⟨by norm_num, by norm_num⟩, hgamma := ⟨by norm_num, by norm_num⟩,
-    hthetaEps := ⟨by norm_num, by norm_num⟩, hthetaNu := ⟨by norm_num, by norm_num⟩
-  }
-  let R : GSRun asymCubeRoot ({0} : Set ℝ)ᶜ P := {
-    x := xSeq
-    sample := fun k _ ↦ xSeq k
-    g := gSeq
-    eps := epsSeq
-    nu := nuSeq
-    t := tSeq
-    active := fun _ ↦ True
-    hx0 := by simp [xSeq]
-    heps0 := by simp [epsSeq, P]
-    hnu0 := by simp [nuSeq, P]
-    hactive0 := trivial
-    hsample_ball := fun k _ _ ↦ by
-      rw [Metric.mem_closedBall, dist_self]
-      dsimp [epsSeq]; split_ifs <;> norm_num
-    hg_def := fun k _ ↦ by
-      have hset : insert (gradient asymCubeRoot (xSeq k))
-          (range (fun _ : Fin P.m ↦ gradient asymCubeRoot (xSeq k))) =
-          {gradient asymCubeRoot (xSeq k)} := by
-        ext v; simp
-      rw [hset, convexHull_singleton]
-      exact (projConvex_mem isClosed_singleton (convex_singleton _) (singleton_nonempty _) 0).symm
-    hactive_succ := fun k ↦ by
-      refine ⟨fun _ ↦ ⟨trivial, fun _ ↦ (hxSeq_pos k).ne', ?_⟩, fun _ ↦ trivial⟩
-      rintro (hgrad0 | ⟨hgn, hepsn⟩)
-      · have hpos : 0 < gSeq k := by
-          by_cases hk2 : k ≤ 1
-          · have : xSeq k = 2 := by dsimp [xSeq]; simp [show k ≤ 2 by omega]
-            dsimp [gSeq]; rw [this]; linarith [hg2_bounds.1]
-          · linarith [hg_gt_fifth k (by omega)]
-        exact hpos.ne' hgrad0
-      · by_cases hk0 : k = 0
-        · subst hk0; simp [epsSeq, P] at hepsn
-        · by_cases hk1 : k = 1
-          · subst hk1; simp [epsSeq, P] at hepsn
-          · have hgt := hg_gt_fifth k (by omega)
-            rw [Real.norm_eq_abs, abs_of_pos (by linarith)] at hgn
-            dsimp [P] at hgn
-            linarith
-    hstep_null := fun k _ hgn ↦ by
-      have hk_lt2 : k < 2 := by
-        by_contra hge2
-        push Not at hge2
-        have hgt := hg_gt_fifth k hge2
-        rw [Real.norm_eq_abs, abs_of_pos (by linarith)] at hgn
-        have hnu_le : nuSeq k ≤ 9 / 49 := by
-          dsimp [nuSeq]; split_ifs <;> first | omega | norm_num
-        linarith
-      interval_cases k
-      · simp [nuSeq, epsSeq, tSeq, xSeq, P]; norm_num
-      · simp [nuSeq, epsSeq, tSeq, xSeq, P]; norm_num
-    hstep_armijo := fun k _ hnu_lt ↦ by
-      have hk_ge2 : 2 ≤ k := by
-        by_contra hlt2
-        push Not at hlt2
-        interval_cases k
-        · dsimp [gSeq, xSeq, nuSeq] at hnu_lt
-          norm_num at hnu_lt
-          rw [abs_of_pos (by linarith [hg2_bounds.1])] at hnu_lt
-          linarith [hg2_bounds.2]
-        · dsimp [gSeq, xSeq, nuSeq] at hnu_lt
-          norm_num at hnu_lt
-          rw [abs_of_pos (by linarith [hg2_bounds.1])] at hnu_lt
-          linarith [hg2_bounds.2]
-      have hg_pos : 0 < gSeq k := by linarith [hg_gt_fifth k hk_ge2]
-      have hdir : -‖gSeq k‖⁻¹ • gSeq k = (-1 : ℝ) := by
-        rw [smul_eq_mul, Real.norm_of_nonneg hg_pos.le]
-        field_simp [hg_pos.ne']
-      have hnu_eq : nuSeq (k + 1) = nuSeq k := by
-        dsimp [nuSeq]; split_ifs <;> first | rfl | omega
-      have heps_eq : epsSeq (k + 1) = epsSeq k := by
-        dsimp [epsSeq]; split_ifs <;> first | rfl | omega
-      rcases eq_or_lt_of_le hk_ge2 with rfl | hk_gt2
-      · have hf2 : (5 / 4 : ℝ) ≤ asymCubeRoot 2 := by
-          simp only [asymCubeRoot, show (0 : ℝ) ≤ 2 by norm_num, ↓reduceIte]
-          have hcube : Real.rpow (2 : ℝ) (1 / 3 : ℝ) ^ (3 : ℕ) = 2 := by
-            have h1 : Real.rpow (Real.rpow (2 : ℝ) (1 / 3 : ℝ)) (3 : ℝ) =
-                Real.rpow (2 : ℝ) (1 / 3 : ℝ) ^ (3 : ℕ) := Real.rpow_natCast _ 3
-            have hm : Real.rpow (Real.rpow (2 : ℝ) (1 / 3 : ℝ)) (3 : ℝ) =
-                Real.rpow (2 : ℝ) ((1 / 3 : ℝ) * 3) :=
-              (Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2) (1 / 3 : ℝ) 3).symm
-            rw [← h1, hm]
-            norm_num
-          have hrp_nn : 0 ≤ Real.rpow (2 : ℝ) (1 / 3 : ℝ) := Real.rpow_nonneg (by norm_num) _
-          nlinarith [sq_nonneg (Real.rpow (2 : ℝ) (1 / 3 : ℝ)),
-            sq_nonneg (Real.rpow (2 : ℝ) (1 / 3 : ℝ) - 5 / 4)]
-        have hg2_lt : gSeq 2 < 3 / 14 := by
-          dsimp [gSeq, xSeq]; norm_num; exact hg2_bounds.2
-        refine ⟨hnu_eq, heps_eq, ⟨0, ?_, ?_, fun j' hj' ↦ absurd hj' (Nat.not_lt_zero _)⟩,
-          ?_, fun _ ↦ ?_, ?_, ?_⟩
-        · simp [tSeq, P]
-        · rw [hdir]
-          have ht : tSeq 2 = 1 := by simp [tSeq]
-          have hx2 : xSeq 2 = 2 := by simp [xSeq]
-          rw [ht, hx2, smul_eq_mul, one_mul, Real.norm_of_nonneg hg_pos.le]
-          have hf1 : asymCubeRoot (2 + -1) = 1 := by
-            have : (2 : ℝ) + -1 = 1 := by norm_num
-            rw [this]; simp [asymCubeRoot]
-          dsimp [P]; ring_nf at hf1 ⊢; linarith
-        · exact (hxSeq_pos 3).ne'
-        · rw [hdir]
-          have ht : tSeq 2 = 1 := by simp [tSeq]
-          have hx2 : xSeq 2 = 2 := by simp [xSeq]
-          have hx3 : xSeq 3 = 1 := by simp [xSeq]
-          rw [ht, hx2, hx3, smul_eq_mul]; norm_num
-        · have ht : tSeq 2 = 1 := by simp [tSeq]
-          have hx2 : xSeq 2 = 2 := by simp [xSeq]
-          have hx3 : xSeq 3 = 1 := by simp [xSeq]
-          rw [ht, hx2, hx3, Real.norm_of_nonneg hg_pos.le]
-          have hf1 : asymCubeRoot 1 = 1 := by simp [asymCubeRoot]
-          dsimp [P]; ring_nf at hf1 ⊢; linarith
-        · rw [hdir]
-          have ht : tSeq 2 = 1 := by simp [tSeq]
-          have hx2 : xSeq 2 = 2 := by simp [xSeq]
-          have hx3 : xSeq 3 = 1 := by simp [xSeq]
-          rw [ht, hx2, hx3, smul_eq_mul]
-          norm_num [epsSeq]
-      · have hx_eq : xSeq k = (1 / 2 : ℝ) ^ (k - 3) := by
-          dsimp [xSeq]; simp [not_le.2 hk_gt2]
-        have ht_eq : tSeq k = (1 / 2 : ℝ) ^ (k - 3) := by
-          dsimp [tSeq]; simp [not_le.2 (by omega : 1 < k), show k ≠ 2 by omega]
-        have hx_next : xSeq (k + 1) = (1 / 2 : ℝ) ^ (k - 2) := by
-          dsimp [xSeq]; simp [not_le.2 (by omega : 2 < k + 1), show k + 1 - 3 = k - 2 by omega]
-        have hstep_zero : xSeq k + tSeq k • (-‖gSeq k‖⁻¹ • gSeq k) = 0 := by
-          rw [hdir, hx_eq, ht_eq, smul_eq_mul]; ring
-        have hprod_eq : xSeq k * gSeq k = (1 / 3 : ℝ) * asymCubeRoot (xSeq k) := by
-          rw [hgSeq_eq k]
-          have hxp := hxSeq_pos k
-          simp only [asymCubeRoot, hxp.le, ↓reduceIte]
-          have hrp : xSeq k * Real.rpow (xSeq k) (-2 / 3 : ℝ) = Real.rpow (xSeq k) (1 / 3 : ℝ) := by
-            have h1 : Real.rpow (xSeq k) 1 * Real.rpow (xSeq k) (-2 / 3 : ℝ) =
-                Real.rpow (xSeq k) (1 + (-2 / 3 : ℝ)) := (Real.rpow_add hxp 1 (-2 / 3 : ℝ)).symm
-            have h1' : Real.rpow (xSeq k) (1 : ℝ) = xSeq k := Real.rpow_one (xSeq k)
-            rw [h1'] at h1
-            convert h1 using 2
-            norm_num
-          rw [← mul_assoc, mul_comm (xSeq k) (1 / 3 : ℝ), mul_assoc, hrp]
-        have hf_pos : 0 < asymCubeRoot (xSeq k) := by
-          have hxp := hxSeq_pos k
-          simp only [asymCubeRoot, hxp.le, ↓reduceIte]
-          exact Real.rpow_pos_of_pos hxp _
-        refine ⟨hnu_eq, heps_eq, ⟨k - 3, ?_, ?_, ?_⟩, ?_, fun h0 ↦ ?_, ?_, ?_⟩
-        · dsimp [P]; exact ht_eq
-        · rw [hstep_zero, Real.norm_of_nonneg hg_pos.le, ht_eq, ← hx_eq]
-          have hf0 : asymCubeRoot 0 = 0 := by simp [asymCubeRoot]
-          rw [hf0]; dsimp [P]; ring_nf at hprod_eq ⊢; linarith
-        · intro j' hj'
-          rw [hdir, smul_eq_mul, mul_neg_one, Real.norm_of_nonneg hg_pos.le]
-          dsimp [P]
-          have hpow_ge : 2 * xSeq k ≤ (1 / 2 : ℝ) ^ j' := by
-            rw [hx_eq]
-            have h1 : (1 / 2 : ℝ) ^ (k - 3) ≤ (1 / 2 : ℝ) ^ (j' + 1) :=
-              pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
-            rw [pow_succ'] at h1; linarith
-          have hneg_arg : xSeq k + -((1 / 2 : ℝ) ^ j') < 0 := by linarith [hxSeq_pos k]
-          have harg_ge : xSeq k ≤ -((xSeq k) + -((1 / 2 : ℝ) ^ j')) := by linarith
-          have hf_ge : 10 * asymCubeRoot (xSeq k) ≤
-              asymCubeRoot (xSeq k + -((1 / 2 : ℝ) ^ j')) := by
-            have hxp := hxSeq_pos k
-            simp only [asymCubeRoot, hxp.le, not_le.2 hneg_arg, ↓reduceIte]
-            exact mul_le_mul_of_nonneg_left
-              (Real.rpow_le_rpow hxp.le harg_ge (by norm_num)) (by norm_num)
-          have hnn : 0 ≤ (1 / 2 : ℝ) * (1 / 2 : ℝ) ^ j' * gSeq k := by positivity
-          linarith
-        · exact (hxSeq_pos (k + 1)).ne'
-        · rw [hstep_zero, mem_compl_iff, mem_singleton_iff] at h0
-          exact absurd rfl h0
-        · have hhalf_cbrt : Real.rpow (1 / 2 : ℝ) (1 / 3 : ℝ) ≤ 4 / 5 := by
-            have hcube : Real.rpow (1 / 2 : ℝ) (1 / 3 : ℝ) ^ (3 : ℕ) = 1 / 2 := by
-              have h1 : Real.rpow (Real.rpow (1 / 2 : ℝ) (1 / 3 : ℝ)) (3 : ℝ) =
-                  Real.rpow (1 / 2 : ℝ) (1 / 3 : ℝ) ^ (3 : ℕ) := Real.rpow_natCast _ 3
-              have hm : Real.rpow (Real.rpow (1 / 2 : ℝ) (1 / 3 : ℝ)) (3 : ℝ) =
-                  Real.rpow (1 / 2 : ℝ) ((1 / 3 : ℝ) * 3) :=
-                (Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 1 / 2) (1 / 3 : ℝ) 3).symm
-              rw [← h1, hm]; norm_num
-            have hrp_nn : 0 ≤ Real.rpow (1 / 2 : ℝ) (1 / 3 : ℝ) := Real.rpow_nonneg (by norm_num) _
-            nlinarith [sq_nonneg (Real.rpow (1 / 2 : ℝ) (1 / 3 : ℝ)),
-              sq_nonneg (Real.rpow (1 / 2 : ℝ) (1 / 3 : ℝ) - 4 / 5)]
-          have hx_step : xSeq (k + 1) = (1 / 2 : ℝ) * xSeq k := by
-            rw [hx_next, hx_eq]
-            have hexp : k - 2 = (k - 3) + 1 := by omega
-            rw [hexp, pow_succ']
-          have hf_next_le : asymCubeRoot (xSeq (k + 1)) ≤ (4 / 5 : ℝ) * asymCubeRoot (xSeq k) := by
-            have hxp1 := hxSeq_pos (k + 1)
-            have hxp := hxSeq_pos k
-            simp only [asymCubeRoot, hxp1.le, hxp.le, ↓reduceIte]
-            have hmul_rp : Real.rpow (xSeq (k + 1)) (1 / 3 : ℝ) =
-                Real.rpow (1 / 2 : ℝ) (1 / 3 : ℝ) * Real.rpow (xSeq k) (1 / 3 : ℝ) := by
-              rw [hx_step]
-              exact Real.mul_rpow (by norm_num : (0 : ℝ) ≤ 1 / 2) hxp.le
-            rw [hmul_rp]
-            exact mul_le_mul_of_nonneg_right hhalf_cbrt (Real.rpow_nonneg hxp.le _)
-          rw [Real.norm_of_nonneg hg_pos.le, ht_eq, ← hx_eq]
-          dsimp [P]
-          linarith [hf_next_le, hprod_eq, hf_pos]
-        · rw [hstep_zero, zero_sub, norm_neg, hx_next, ht_eq]
-          have heps_k : epsSeq k = 1 := by
-            dsimp [epsSeq]; simp [show k ≠ 0 by omega, show k ≠ 1 by omega]
-          rw [heps_k]
-          have hle1 : (1 / 2 : ℝ) ^ (k - 2) ≤ (1 / 2 : ℝ) ^ (k - 3) :=
-            pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
-          have hle2 : (1 / 2 : ℝ) ^ (k - 2) ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
-          rw [Real.norm_of_nonneg (by positivity)]
-          exact le_min hle1 hle2
-  }
-  refine ⟨R, asymCubeRoot_hypothesisH, by norm_num, by norm_num,
-    ⟨by norm_num, by norm_num⟩, ⟨by norm_num, by norm_num⟩,
-    fun k _ _ ↦ (hxSeq_pos k).ne', fun _ ↦ trivial,
-    fun k ↦ asymCubeRoot_nonneg (xSeq k), ?_, zero_mem_asymCubeRoot_innerErealClarkeSubdiff_zero,
-    fun k hk ↦ by dsimp [R, nuSeq]; simp [show k ≠ 0 by omega, show k ≠ 1 by omega],
-    by norm_num⟩
-  have ht : Tendsto (fun k : ℕ ↦ (1 / 2 : ℝ) ^ (k - 3)) atTop (𝓝 0) :=
-    (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num : (1 / 2 : ℝ) < 1)).comp
-      (tendsto_sub_atTop_nat 3)
-  refine ht.congr' ?_
-  filter_upwards [eventually_ge_atTop 3] with k hk
-  dsimp [R, xSeq]
-  rw [ite_eq_right_iff.2 (fun h ↦ by omega)]
+      IsAdaptedGSRun R ∧
+      0 < gsProductMeasure (H := ℝ) P.m
+        {ω | 2 ∈ (R ω).active ∧ (R ω).nu 2 < P.nuOpt ∧
+          ∀ k ≥ 2, k ∈ (R ω).active → (R ω).nu k < P.nuOpt} := by
+  have hf_ac : IsACOnSegmentsOn quadEighth univ :=
+    LocallyLipschitz.isACOnSegmentsOn fun z ↦ quadEighth_contDiff.locallyLipschitz z
+  refine ⟨quadParams, quadRun, quadEighth_hypothesisH, quadEighth_isDirectionallyLipschitz, hf_ac,
+    rfl, by dsimp [quadParams]; norm_num, by dsimp [quadParams]; norm_num,
+    ⟨by dsimp [quadParams]; norm_num, by dsimp [quadParams]; norm_num⟩,
+    ⟨by dsimp [quadParams]; norm_num, by dsimp [quadParams]; norm_num⟩,
+    quadRun_adapted, ?_⟩
+  change 0 < gsProductMeasure (H := ℝ) 2 _
+  refine lt_of_lt_of_le gsProductMeasure_two_cylinder_pos (measure_mono ?_)
+  rintro ω ⟨hω0, hω1⟩
+  have hg0 : quadG 1 4 (ω 0) = 0 := by
+    dsimp [quadG]
+    have hlt : (1 + 4 * (ω 0 0).1) / 4 < 0 := by linarith [hω0.2]
+    have hl_le : min (1 / 4 : ℝ) (min ((1 + 4 * (ω 0 0).1) / 4) ((1 + 4 * (ω 0 1).1) / 4)) ≤
+        0 :=
+      (min_le_right _ _).trans ((min_le_left _ _).trans hlt.le)
+    have hr_ge : (0 : ℝ) ≤
+        max (1 / 4 : ℝ) (max ((1 + 4 * (ω 0 0).1) / 4) ((1 + 4 * (ω 0 1).1) / 4)) :=
+      (by norm_num : (0 : ℝ) ≤ 1 / 4).trans (le_max_left _ _)
+    rw [min_eq_right hr_ge, max_eq_right hl_le]
+  have hs1 : quadStateSeq ω 1 = (true, 1, 2, 3 / 14) := by
+    simp only [quadStateSeq, quadStep, hg0]
+    norm_num
+  have hg1 : quadG 1 2 (ω 1) = 0 := by
+    dsimp [quadG]
+    have hlt : (1 + 2 * (ω 1 0).1) / 4 < 0 := by linarith [hω1.2]
+    have hl_le : min (1 / 4 : ℝ) (min ((1 + 2 * (ω 1 0).1) / 4) ((1 + 2 * (ω 1 1).1) / 4)) ≤
+        0 :=
+      (min_le_right _ _).trans ((min_le_left _ _).trans hlt.le)
+    have hr_ge : (0 : ℝ) ≤
+        max (1 / 4 : ℝ) (max ((1 + 2 * (ω 1 0).1) / 4) ((1 + 2 * (ω 1 1).1) / 4)) :=
+      (by norm_num : (0 : ℝ) ≤ 1 / 4).trans (le_max_left _ _)
+    rw [min_eq_right hr_ge, max_eq_right hl_le]
+  have hs2 : quadStateSeq ω 2 = (true, 1, 1, 9 / 49) := by
+    change quadStep (quadStateSeq ω 1) (ω 1) = (true, 1, 1, 9 / 49)
+    rw [hs1]
+    simp only [quadStep, hg1]
+    norm_num
+  have h2_act : 2 ∈ (quadRun ω).active := by
+    change (quadStateSeq ω 2).1 = true
+    rw [hs2]
+  have h2_nu : (quadRun ω).nu 2 = 9 / 49 := by
+    change (quadStateSeq ω 2).2.2.2 = 9 / 49
+    rw [hs2]
+  have hnu_antitone : ∀ k ≥ 2, k ∈ (quadRun ω).active → (quadRun ω).nu k ≤ (quadRun ω).nu 2 := by
+    intro k hk hact
+    obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hk
+    clear hk
+    induction m with
+    | zero => exact le_rfl
+    | succ m ih =>
+      have hm_act : 2 + m ∈ (quadRun ω).active :=
+        ((quadRun ω).hactive_succ (2 + m)).1 hact |>.1
+      have hstep : (quadRun ω).nu (2 + m + 1) ≤ (quadRun ω).nu (2 + m) :=
+        (quadRun ω).nu_antitone (2 + m) (by simpa [add_assoc] using hact)
+      exact hstep.trans (ih hm_act)
+  refine ⟨h2_act, ?_, fun k hk hact ↦ ?_⟩
+  · rw [h2_nu]; dsimp [quadParams]; norm_num
+  · have hle := hnu_antitone k hk hact
+    rw [h2_nu] at hle
+    dsimp [quadParams]
+    linarith
 
 end ErrataAndNonVacuity
 

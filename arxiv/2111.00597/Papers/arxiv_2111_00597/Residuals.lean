@@ -20,7 +20,7 @@ and standard residual error bounds (`eq:st-energy-norm`–`eq:st-energy-norm-bou
 orthogonality on `Y_N`, and the fundamental error-residual equations (`eq:StateResEq`,
 `eq:AdjResEq`, `eq:AdjResEqFinal`) from Section 2.2 of Saskia Dietze and Martin A. Grepl,
 *"Reduced Order Model Predictive Control for Parametrized Parabolic Partial Differential
-Equations"* (`arXiv:2111.00597`, `2021-10-31`, compiled source `rb_mpc_arxiv.tex`).
+Equations"* (`arXiv:2111.00597v2`, updated `2022-10-25`, compiled source `rb_mpc_arxiv.tex`).
 
 ## Main declarations
 
@@ -52,7 +52,7 @@ Equations"* (`arXiv:2111.00597`, `2021-10-31`, compiled source `rb_mpc_arxiv.tex
 None in the residuals or error-residual equations.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -81,7 +81,7 @@ theorem stateResidual_def (y_N : Fin (K + 1) → Y) (u_N : Fin K → EuclideanSp
     (k : Fin K) :
     S.stateResidual y_N u_N k =
       S.controlDual (u_N k) - S.a (y_N k.succ) -
-        (1 / S.τ) • S.embed.gelfandDual (S.embed (y_N k.succ - y_N k.castSucc)) := rfl
+        (1 / S.τ) • S.embed.gelfandDual (S.embed (y_N k.succ - y_N k.castSucc)) := by rfl
 
 @[simp, grind =]
 theorem stateResidual_apply (y_N : Fin (K + 1) → Y) (u_N : Fin K → EuclideanSpace ℝ (Fin m))
@@ -122,7 +122,7 @@ theorem adjointResidual_def (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N :
           (1 / S.τ) • S.embed.gelfandDual (S.embed (p_N k - p_N ⟨k.val + 1, hk⟩))
       else
         (S.σ₁ + S.σ₂ / S.τ) • S.obsDual (y_d k - y_N k.succ) - S.a.flip (p_N k) -
-          (1 / S.τ) • S.embed.gelfandDual (S.embed (p_N k)) := rfl
+          (1 / S.τ) • S.embed.gelfandDual (S.embed (p_N k)) := by rfl
 
 theorem adjointResidual_apply_of_lt (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
     {k : Fin K} (hk : k.val + 1 < K) (φ : Y) :
@@ -171,7 +171,7 @@ def controlResidualCoeff (u_d : Fin K → EuclideanSpace ℝ (Fin m))
 
 theorem controlResidualCoeff_def (u_d : Fin K → EuclideanSpace ℝ (Fin m))
     (p_N : Fin K → Y) (u_N : Fin K → EuclideanSpace ℝ (Fin m)) :
-    S.controlResidualCoeff u_d p_N u_N = S.lam • (u_N - u_d) - S.controlAdjoint p_N := rfl
+    S.controlResidualCoeff u_d p_N u_N = S.lam • (u_N - u_d) - S.controlAdjoint p_N := by rfl
 
 @[simp, grind =]
 theorem controlResidualCoeff_apply (u_d : Fin K → EuclideanSpace ℝ (Fin m))
@@ -189,7 +189,7 @@ def stateEnergyNormSq (v : Fin (K + 1) → Y) (k : Fin K) : ℝ :=
 theorem stateEnergyNormSq_def (v : Fin (K + 1) → Y) (k : Fin K) :
     S.stateEnergyNormSq v k =
       S.mass (v k.succ) (v k.succ) +
-        S.τ * ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ j ≤ k), S.a (v j.succ) (v j.succ) := rfl
+        S.τ * ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ j ≤ k), S.a (v j.succ) (v j.succ) := by rfl
 
 theorem stateEnergyNormSq_last (hK : 0 < K) (v : Fin (K + 1) → Y) :
     S.stateEnergyNormSq v (lastStep hK) =
@@ -218,7 +218,7 @@ def stateEnergyNorm (v : Fin (K + 1) → Y) (k : Fin K) : ℝ :=
   Real.sqrt (S.stateEnergyNormSq v k)
 
 theorem stateEnergyNorm_def (v : Fin (K + 1) → Y) (k : Fin K) :
-    S.stateEnergyNorm v k = Real.sqrt (S.stateEnergyNormSq v k) := rfl
+    S.stateEnergyNorm v k = Real.sqrt (S.stateEnergyNormSq v k) := by rfl
 
 theorem stateEnergyNorm_nonneg (v : Fin (K + 1) → Y) (k : Fin K) :
     0 ≤ S.stateEnergyNorm v k :=
@@ -238,7 +238,7 @@ def adjointEnergyNormSq (v : Fin K → Y) (k : Fin K) : ℝ :=
 theorem adjointEnergyNormSq_def (v : Fin K → Y) (k : Fin K) :
     S.adjointEnergyNormSq v k =
       S.mass (v k) (v k) +
-        S.τ * ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j), S.a (v j) (v j) := rfl
+        S.τ * ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j), S.a (v j) (v j) := by rfl
 
 theorem adjointEnergyNormSq_zero (hK : 0 < K) (v : Fin K → Y) :
     S.adjointEnergyNormSq v ⟨0, hK⟩ =
@@ -264,7 +264,7 @@ def adjointEnergyNorm (v : Fin K → Y) (k : Fin K) : ℝ :=
   Real.sqrt (S.adjointEnergyNormSq v k)
 
 theorem adjointEnergyNorm_def (v : Fin K → Y) (k : Fin K) :
-    S.adjointEnergyNorm v k = Real.sqrt (S.adjointEnergyNormSq v k) := rfl
+    S.adjointEnergyNorm v k = Real.sqrt (S.adjointEnergyNormSq v k) := by rfl
 
 theorem adjointEnergyNorm_nonneg (v : Fin K → Y) (k : Fin K) :
     0 ≤ S.adjointEnergyNorm v k :=
@@ -286,7 +286,7 @@ theorem deltaState_def (y_N : Fin (K + 1) → Y) (u_N : Fin K → EuclideanSpace
     (k : Fin K) :
     S.deltaState y_N u_N k =
       Real.sqrt ((S.τ / S.αLB) *
-        ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ j ≤ k), ‖S.stateResidual y_N u_N j‖ ^ 2) :=
+        ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ j ≤ k), ‖S.stateResidual y_N u_N j‖ ^ 2) := by
   rfl
 
 theorem deltaState_nonneg (y_N : Fin (K + 1) → Y) (u_N : Fin K → EuclideanSpace ℝ (Fin m))
@@ -318,7 +318,7 @@ theorem deltaAdjoint_def (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fi
     S.deltaAdjoint y_d y_N p_N k =
       Real.sqrt ((S.τ / S.αLB) *
         ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j),
-          ‖S.adjointResidual y_d y_N p_N j‖ ^ 2) := rfl
+          ‖S.adjointResidual y_d y_N p_N j‖ ^ 2) := by rfl
 
 theorem deltaAdjoint_nonneg (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
     (k : Fin K) : 0 ≤ S.deltaAdjoint y_d y_N p_N k :=

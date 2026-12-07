@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Theodore P. Papalexopoulos, Christian
    Tjandraatmadja, Ross Anderson, Juan Pablo Vielma, and David Belanger, "Constrained Discrete
-   Black-Box Optimization using Mixed-Integer Programming", arXiv:2110.09569 (v2),
+   Black-Box Optimization using Mixed-Integer Programming", arXiv:2110.09569 (v3),
    https://arxiv.org/abs/2110.09569. Original paper copyright (c) 2022 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.FinCases
 # Constrained Ising Model, Fine-Balance Constraints, ConEvo Mutator, and Rejection Probability
 
 Formalization of the constrained binary Ising black-box optimization benchmark from Papalexopoulos
-et al. (`arXiv:2110.09569v2`), covering the fully-connected binary Ising negative-energy
+et al. (`arXiv:2110.09569v3`), covering the fully-connected binary Ising negative-energy
 objective, fine-balance (subset-equality) constraints, well-definedness and feasibility
 preservation of the `ConEvo` procedural mutator, exact combinatorial counting of the feasible set
 via Vandermonde's identity, and the `< 10^{-6}` rejection-sampling probability bound at
@@ -53,7 +53,7 @@ via Vandermonde's identity, and the `< 10^{-6}` rejection-sampling probability b
 
 ## Source correspondence
 
-Corresponds to `ms.tex` (`arXiv:2110.09569v2`):
+Corresponds to `ms.tex` (`arXiv:2110.09569v3`):
 - Section 4.3 (`\label{sec:exp_constr}`, `ms.tex:365-384`): fine-balance subset-equality
   constraints (`IsFineBalanced`, `isFineBalanced_iff_countOnes`).
 - Appendix B.4 (`\label{sec:appendix_tasks_ising}`, `ms.tex:526-532`): fully-connected binary

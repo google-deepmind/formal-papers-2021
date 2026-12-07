@@ -1,5 +1,7 @@
 # `arxiv-2104.06547`: 3-Colorability of Graphs with Minimum Degree at Least 6
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Nicholas Crawford and Sogol Jahanbekam, *"3-colorability of graphs with
 minimum degree at least 6"* (`arXiv:2104.06547v1`, 2021-04-13). All project-specific declarations
 live inside `namespace Papers.arxiv_2104_06547` and are proved under **standard Lean axioms**

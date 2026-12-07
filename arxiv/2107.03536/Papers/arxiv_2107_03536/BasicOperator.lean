@@ -58,7 +58,7 @@ Zhang, *On the positive powers of $q$-analogs of Euler series* (`arXiv:2107.0353
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2107_03536
 
@@ -74,7 +74,7 @@ noncomputable def negXRescale (q : Rˣ) (f : R⸨X⸩) : R⸨X⸩ :=
   single (1 : ℤ) (-1 : R) * TauCeti.LaurentSeries.rescale q f
 
 theorem negXRescale_def (q : Rˣ) (f : R⸨X⸩) :
-    negXRescale q f = single (1 : ℤ) (-1 : R) * TauCeti.LaurentSeries.rescale q f :=
+    negXRescale q f = single (1 : ℤ) (-1 : R) * TauCeti.LaurentSeries.rescale q f := by
   rfl
 
 private lemma tri_nat_add (k : ℕ) : k + k * (k - 1) / 2 = (k + 1) * k / 2 := by
@@ -111,7 +111,7 @@ noncomputable def PSeq (q : Rˣ) (P : R⸨X⸩) (n : ℕ) : R⸨X⸩ :=
   ∑ k ∈ range n, ((negXRescale q)^[k]) P
 
 theorem PSeq_def (q : Rˣ) (P : R⸨X⸩) (n : ℕ) :
-    PSeq q P n = ∑ k ∈ range n, ((negXRescale q)^[k]) P :=
+    PSeq q P n = ∑ k ∈ range n, ((negXRescale q)^[k]) P := by
   rfl
 
 @[simp]
@@ -225,7 +225,7 @@ noncomputable def iteratedQDiffOp (q : Kˣ) (P : K⸨X⸩) (n : ℕ) : ℕ → L
 
 @[simp]
 theorem iteratedQDiffOp_zero (q : Kˣ) (P : K⸨X⸩) (n : ℕ) :
-    iteratedQDiffOp q P n 0 = 1 :=
+    iteratedQDiffOp q P n 0 = 1 := by
   rfl
 
 theorem iteratedQDiffOp_succ (q : Kˣ) (P : K⸨X⸩) (n k : ℕ) :
@@ -233,7 +233,7 @@ theorem iteratedQDiffOp_succ (q : Kˣ) (P : K⸨X⸩) (n k : ℕ) :
       (OreExtension.C (PSeq q P (k + 1))⁻¹ : LaurentOp K q) *
         ((OreExtension.C (single ((n : ℤ) - (k : ℤ)) (1 : K)) : LaurentOp K q) * OreExtension.X -
           (OreExtension.C (algebraMap K K⸨X⸩ ((-1 : K) ^ (n - k))) : LaurentOp K q)) *
-        iteratedQDiffOp q P n k :=
+        iteratedQDiffOp q P n k := by
   rfl
 
 theorem iteratedQDiffOp_one (q : Kˣ) (P : K⸨X⸩) (n : ℕ) :
@@ -248,7 +248,7 @@ noncomputable def denomProd (q : Kˣ) (P : K⸨X⸩) (k : ℕ) (j : Fin (k + 1))
   nodeProd (fun i : Fin (k + 1) ↦ PSeq q P (i : ℕ)) j
 
 theorem denomProd_def (q : Kˣ) (P : K⸨X⸩) (k : ℕ) (j : Fin (k + 1)) :
-    denomProd q P k j = nodeProd (fun i : Fin (k + 1) ↦ PSeq q P (i : ℕ)) j :=
+    denomProd q P k j = nodeProd (fun i : Fin (k + 1) ↦ PSeq q P (i : ℕ)) j := by
   rfl
 
 theorem denomProd_ne_zero (q : Kˣ) {P : K⸨X⸩} (hP : P ≠ 0) (k : ℕ) (j : Fin (k + 1)) :

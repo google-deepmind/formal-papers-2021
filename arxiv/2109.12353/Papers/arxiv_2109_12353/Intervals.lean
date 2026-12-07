@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Avijit Mandal, Rajarshi Bhattacharjee,
    Abhishek Sinha, "Optimizing Age-of-Information in Adversarial Environments with Channel State
-   Information", arXiv:2109.12353 (v1), https://arxiv.org/abs/2109.12353. Original paper
+   Information", arXiv:2109.12353 (v2), https://arxiv.org/abs/2109.12353. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.Tactic
 # Shared Interval, Sub-Interval, and Trajectory Accounting Infrastructure
 
 This module provides shared building blocks used across the $N = 2$ and $N = 3$ analyses of
-arXiv:2109.12353v1:
+arXiv:2109.12353v2:
 
 - Finite sum decomposition helpers over `Fin 2` and `Fin 3` (`sum_fin_two_pair`,
   `fin_two_eq_or_eq`, `sum_fin_three_triple`, `fin_three_eq_or_eq_or_eq`).

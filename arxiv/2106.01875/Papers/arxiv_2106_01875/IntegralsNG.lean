@@ -28,7 +28,7 @@ This module formalizes the non-geometric asymptotic clique integral $J^{\mathrm{
 truncation $J^{\mathrm{NG}}(\varepsilon)$ and remainder $R^{\mathrm{NG}}(\varepsilon)$, the torus
 marginal star bound, and the convergence and threshold sharpness of $J^{\mathrm{NG}}$ in the
 non-geometric regime $k > 2 / (3 - \tau)$ (Lemma 5(i)) under standard Lean axioms for
-`arXiv:2106.01875v2` (*Cliques in geometric inhomogeneous random graphs*, R. Michielan,
+`arXiv:2106.01875v3` (*Cliques in geometric inhomogeneous random graphs*, R. Michielan,
 C. Stegehuis).
 
 ## Main declarations
@@ -46,7 +46,7 @@ C. Stegehuis).
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2106.01875v2`):
+`main.tex` (`arXiv:2106.01875v3`):
 - ``, Section 4.1 (`J^{\mathrm{NG}}(\varepsilon)`, `R^{\mathrm{NG}}(\varepsilon)`):
   `girgNGMeasure`, `girgNGIntegrand`, `girgJNGLintegral`, `girgJNG`, `girgNGTruncSet`,
   `girgJNGTrunc`, `girgJNGRem`.

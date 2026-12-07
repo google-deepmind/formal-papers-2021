@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2105.00355"
-  description: "Lean 4 formalization of \"On fractional semidiscrete Dirac operators of Lévy-Leblond type\" (arXiv:2105.00355v1)."
+  description: "Lean 4 formalization of \"On fractional semidiscrete Dirac operators of Lévy-Leblond type\" (arXiv:2105.00355v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2105.00355"
     source_category: "arxiv"
     arxiv: "2105.00355"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     doi: "10.1002/mana.202100234"
 
 related_formalizations:
@@ -39,9 +39,9 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 

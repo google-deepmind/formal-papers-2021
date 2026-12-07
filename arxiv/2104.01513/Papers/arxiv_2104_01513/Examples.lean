@@ -10,50 +10,50 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2104_01513.BlowUpTheorem
 public import Papers.arxiv_2104_01513.Defs
 
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Papers.arxiv_2104_01513.BlowUpTheorem
 import TauCeti.Analysis.Sobolev.W1p.Extension
 import TauCeti.Analysis.Sobolev.W1p.VanishingBoundary
 
 /-!
-# Non-Vacuity Witnesses and Remark 2.1 Independence Analysis
+# Non-Vacuity Witnesses and Remark 1 Independence Analysis
 
 This module constructs explicit smooth compactly-supported initial data in `H¹₀(Ω; ℝ³)` on
 the unit disk `Ω = B₁(0) ⊆ ℝ²` to establish:
 
-1. **Joint non-vacuity of Theorem 2.1 (`theorem_main_nonvacuous`)**:
+1. **Joint non-vacuity of Theorem 1 (`theorem_main_nonvacuous`)**:
    On the unit disk `Ω = B₁(0) ⊆ ℝ²` with `H₀ = 1 ≠ 0`, a rescaled smooth Hopf-type bubble
    `u₀ ∈ H¹₀(B₁(0); ℝ³) \ {0}` satisfies the subcritical energy condition
-   `E(u₀) < (λ₁ / 6) ‖u₀‖₂²` (`\eqref{initial}`).
-2. **Remark 2.1 (`remark_2_1_huang_not_implies_initial` and corollaries)**:
+   `E(u₀) < (λ₁ / 6) ‖u₀‖₂²` ((2.4)).
+2. **Remark 1 (`remark_2_1_huang_not_implies_initial` and corollaries)**:
    Comparison with the joint blow-up condition of Huang–Tan–Wang (2011),
    `E(u₀) < 4π / (3 H₀²)` and `|∫_Ω u₀ · (u₀_x ∧ u₀_y)| > 4π / |H₀|³` (with the volume condition
    dropped when `E(u₀) < 0`):
    * `remark_2_1_unitDisk_joint_separation` and `remark_2_1_huang_not_implies_initial`: a spatially
      concentrated zero-extended Hopf-type bubble on `B₁(0)` simultaneously satisfies
      `0 < E(u₀) < 4π / (3 H₀²)` and `|∫_Ω u₀ · (u₀_x ∧ u₀_y)| > 4π / |H₀|³` (hence the full
-     joint condition of `\cite{Huang}`), while failing `E(u₀) < (λ₁ / 6) ‖u₀‖₂²`.
+     joint condition of Huang–Tan–Wang (2011)), while failing `E(u₀) < (λ₁ / 6) ‖u₀‖₂²`.
    * `remark_2_1_huang_energy_not_implies_initial` and
      `remark_2_1_huang_volume_not_implies_initial`: individual subcritical-energy and
      supercritical-volume separation corollaries.
    (The converse direction `remark_2_1_initial_not_implies_huang` is proved in
-   `Papers.«arxiv-2104.01513».MultiDiskExamples`.)
+   `Papers.arxiv_2104_01513.MultiDiskExamples`.)
 
 ## Main declarations
 
-* `Papers.«arxiv-2104.01513».unitDisk2D`: the open unit disk `B₁(0) ⊆ ℝ²`.
-* `Papers.«arxiv-2104.01513».l2NormSq_smul`, `Papers.«arxiv-2104.01513».dirichletNormSq_smul`,
-  `Papers.«arxiv-2104.01513».tripleVolumeIntegral_smul`: scaling identities on `H¹₀(Ω; ℝ³)`.
-* `Papers.«arxiv-2104.01513».theorem_main_nonvacuous`: non-vacuity witness for Theorem 2.1.
-* `Papers.«arxiv-2104.01513».remark_2_1_unitDisk_joint_separation`,
-  `Papers.«arxiv-2104.01513».remark_2_1_huang_not_implies_initial`,
-  `Papers.«arxiv-2104.01513».remark_2_1_huang_energy_not_implies_initial`,
-  `Papers.«arxiv-2104.01513».remark_2_1_huang_volume_not_implies_initial`: Remark 2.1.
+* `Papers.arxiv_2104_01513.unitDisk2D`: the open unit disk `B₁(0) ⊆ ℝ²`.
+* `Papers.arxiv_2104_01513.l2NormSq_smul`, `Papers.arxiv_2104_01513.dirichletNormSq_smul`,
+  `Papers.arxiv_2104_01513.tripleVolumeIntegral_smul`: scaling identities on `H¹₀(Ω; ℝ³)`.
+* `Papers.arxiv_2104_01513.theorem_main_nonvacuous`: non-vacuity witness for Theorem 1.
+* `Papers.arxiv_2104_01513.remark_2_1_unitDisk_joint_separation`,
+  `Papers.arxiv_2104_01513.remark_2_1_huang_not_implies_initial`,
+  `Papers.arxiv_2104_01513.remark_2_1_huang_energy_not_implies_initial`,
+  `Papers.arxiv_2104_01513.remark_2_1_huang_volume_not_implies_initial`: Remark 1.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -65,7 +65,7 @@ open scoped Distributions ENNReal Gradient InnerProductSpace Topology
 /-! ### 1. Unit Disk Domain and Scaling Identities on `H¹₀(Ω; ℝ³)` -/
 
 /-- The open unit disk `B₁(0) ⊆ ℝ²`. -/
-def unitDisk2D : Opens (EuclideanSpace ℝ (Fin 2)) :=
+@[expose] def unitDisk2D : Opens (EuclideanSpace ℝ (Fin 2)) :=
   ⟨Metric.ball 0 1, Metric.isOpen_ball⟩
 
 /-- `unitDisk2D` is bounded. -/
@@ -112,57 +112,8 @@ theorem dirichletNormSq_smul {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
 theorem tripleVolumeIntegral_smul {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
     (s : ℝ) (u : H10Vec3 Omega) :
     tripleVolumeIntegral (s • u) = s ^ 3 * tripleVolumeIntegral u := by
-  rw [tripleVolumeIntegral_def, tripleVolumeIntegral_def, ← integral_const_mul]
-  have hv : ∀ i : Fin 3,
-      (TauCeti.W1p.value ((s • u) i : TauCeti.W1p volume Omega 2) :
-        EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict Omega]
-        fun x ↦ s * TauCeti.W1p.value (u i : TauCeti.W1p volume Omega 2) x := by
-    intro i
-    have hcoe : ((s • u) i : TauCeti.W1p volume Omega 2) =
-        s • (u i : TauCeti.W1p volume Omega 2) := rfl
-    have h1 : TauCeti.W1p.value ((s • u) i : TauCeti.W1p volume Omega 2) =
-        s • TauCeti.W1p.value (u i : TauCeti.W1p volume Omega 2) := by
-      rw [hcoe]
-      simp only [← TauCeti.W1p.valueL_apply]
-      exact map_smul TauCeti.W1p.valueL s (u i : TauCeti.W1p volume Omega 2)
-    rw [h1]
-    filter_upwards [Lp.coeFn_smul s
-      (TauCeti.W1p.value (u i : TauCeti.W1p volume Omega 2))] with x hx
-    simpa [Pi.smul_apply, smul_eq_mul] using hx
-  have hpd (j : Fin 2) (i : Fin 3) :
-      (TauCeti.PDE.w1pPartialDerivL j ((s • u) i : TauCeti.W1p volume Omega 2) :
-        EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict Omega]
-        fun x ↦ s * TauCeti.PDE.w1pPartialDerivL j (u i : TauCeti.W1p volume Omega 2) x := by
-    have hcoe : ((s • u) i : TauCeti.W1p volume Omega 2) =
-        s • (u i : TauCeti.W1p volume Omega 2) := rfl
-    have h1 : TauCeti.PDE.w1pPartialDerivL j ((s • u) i : TauCeti.W1p volume Omega 2) =
-        s • TauCeti.PDE.w1pPartialDerivL j (u i : TauCeti.W1p volume Omega 2) := by
-      rw [hcoe]
-      exact map_smul (TauCeti.PDE.w1pPartialDerivL j) s (u i : TauCeti.W1p volume Omega 2)
-    rw [h1]
-    filter_upwards [Lp.coeFn_smul s
-      (TauCeti.PDE.w1pPartialDerivL j (u i : TauCeti.W1p volume Omega 2))] with x hx
-    simpa [Pi.smul_apply, smul_eq_mul] using hx
-  refine integral_congr_ae ?_
-  filter_upwards [ae_all_iff.2 hv, ae_all_iff.2 (hpd 0), ae_all_iff.2 (hpd 1)] with x h0 hx hy
-  have hval : sobolevValVec (s • u) x = s • sobolevValVec u x := by
-    ext i
-    change TauCeti.W1p.value ((s • u) i : TauCeti.W1p volume Omega 2) x =
-      s * TauCeti.W1p.value (u i : TauCeti.W1p volume Omega 2) x
-    exact h0 i
-  have hpx : sobolevPartialXVec (s • u) x = s • sobolevPartialXVec u x := by
-    ext i
-    change TauCeti.PDE.w1pPartialDerivL 0 ((s • u) i : TauCeti.W1p volume Omega 2) x =
-      s * TauCeti.PDE.w1pPartialDerivL 0 (u i : TauCeti.W1p volume Omega 2) x
-    exact hx i
-  have hpy : sobolevPartialYVec (s • u) x = s • sobolevPartialYVec u x := by
-    ext i
-    change TauCeti.PDE.w1pPartialDerivL 1 ((s • u) i : TauCeti.W1p volume Omega 2) x =
-      s * TauCeti.PDE.w1pPartialDerivL 1 (u i : TauCeti.W1p volume Omega 2) x
-    exact hy i
-  rw [hval, hpx, hpy, vec3Cross_smul_left, vec3Cross_smul_right,
-    inner_smul_left, inner_smul_right, inner_smul_right]
-  simp only [starRingEnd_apply, star_trivial]
+  rw [tripleVolumeIntegral_def, tripleVolumeIntegral_def,
+    wenteTripleBilin_smul_left, wenteTripleBilin_smul_mid, wenteTripleBilin_smul_right]
   ring
 
 /-! ### 2. Smooth Compactly-Vanishing Profiles on the Unit Disk -/
@@ -425,8 +376,13 @@ private lemma integral_bumpDisk_pow_pos (k : ℕ) :
 /-- `bubbleNegSob` has strictly negative triple volume integral. -/
 lemma tripleVolumeIntegral_bubbleNegSob_neg :
     tripleVolumeIntegral bubbleNegSob < 0 := by
+  have hb_bd : ∃ M : ℝ, ∀ x ∈ (unitDisk2D : Set (EuclideanSpace ℝ (Fin 2))),
+      ‖bubbleNeg x‖ ≤ M := by
+    obtain ⟨M, hM⟩ := unitDisk2D_isBounded.isCompact_closure.exists_bound_of_continuousOn
+      contDiff_bubbleNeg.continuous.continuousOn
+    exact ⟨M, fun x hx ↦ hM x (subset_closure hx)⟩
   rw [tripleVolumeIntegral_eq_setIntegral_of_contDiffOn
-    (contDiff_bubbleNeg.contDiffOn.of_le one_le_two) bubbleNegSob_ae]
+    (contDiff_bubbleNeg.contDiffOn.of_le one_le_two) hb_bd bubbleNegSob_ae]
   have hcongr : ∫ x in (unitDisk2D : Set (EuclideanSpace ℝ (Fin 2))),
       ⟪bubbleNeg x, vec3Cross (partialX bubbleNeg x) (partialY bubbleNeg x)⟫_ℝ =
       -(∫ x in (unitDisk2D : Set (EuclideanSpace ℝ (Fin 2))), (bumpDisk x) ^ 3) := by
@@ -452,9 +408,32 @@ lemma l2NormSq_bubbleNegSob_pos : 0 < l2NormSq bubbleNegSob := by
     nlinarith [sq_nonneg (x 0 * bumpDisk x), sq_nonneg (x 1 * bumpDisk x)]
   exact (integral_bumpDisk_pow_pos 2).trans_le hle
 
-/-! ### 3. Joint Non-Vacuity of Theorem 2.1 -/
+/-- `bubbleNegSob 0` has strictly positive `L²` norm squared on `B₁(0)`. -/
+lemma norm_value_bubbleNegSob_zero_pos :
+    0 < ‖TauCeti.W1p.value (bubbleNegSob 0 : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 := by
+  by_contra hle
+  have h0 : TauCeti.W1p.value (bubbleNegSob 0 : TauCeti.W1p volume unitDisk2D 2) = 0 := by
+    have hsq : ‖TauCeti.W1p.value (bubbleNegSob 0 : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 = 0 :=
+      le_antisymm (not_lt.1 hle) (sq_nonneg _)
+    exact norm_eq_zero.1 (sq_eq_zero_iff.1 hsq)
+  have hae : (fun x ↦ (bumpDisk x) ^ 2) =ᵐ[volume.restrict unitDisk2D] 0 := by
+    filter_upwards [bubbleNegSob_ae 0,
+      Lp.coeFn_zero ℝ 2 (volume.restrict (unitDisk2D : Set (EuclideanSpace ℝ (Fin 2))))] with
+      x hx hzero
+    have hval : bubbleNeg x 0 = 0 := by
+      rw [← hx, h0]
+      exact hzero
+    have hbump : bumpDisk x = 0 := by
+      have : -(bumpDisk x) = 0 := by simpa [bubbleNeg] using hval
+      linarith
+    simp [hbump]
+  have hint0 : ∫ x in (unitDisk2D : Set (EuclideanSpace ℝ (Fin 2))), (bumpDisk x) ^ 2 = 0 := by
+    simpa using integral_congr_ae hae
+  linarith [integral_bumpDisk_pow_pos 2]
 
-/-- **Non-vacuity of Theorem 2.1**: on the unit disk `Ω = B₁(0) ⊆ ℝ²` with `H₀ = 1 ≠ 0`, there
+/-! ### 3. Joint Non-Vacuity of Theorem 1 -/
+
+/-- **Non-vacuity of Theorem 1**: on the unit disk `Ω = B₁(0) ⊆ ℝ²` with `H₀ = 1 ≠ 0`, there
 exists a non-zero initial datum `u₀ ∈ H¹₀(B₁(0); ℝ³)` satisfying `E(u₀) < (λ₁ / 6) ‖u₀‖₂²`. -/
 theorem theorem_main_nonvacuous :
     ∃ (Omega : Opens (EuclideanSpace ℝ (Fin 2)))
@@ -495,7 +474,7 @@ theorem theorem_main_nonvacuous :
   exact ⟨unitDisk2D, unitDisk2D_isBounded, unitDisk2D_nonempty, 1, u₀, one_ne_zero,
     (ne_zero_of_init unitDisk2D_isBounded hinit).2, hinit⟩
 
-/-! ### 4. Remark 2.1: Concentrated Bubble and Joint Independence from Huang–Tan–Wang (2011) -/
+/-! ### 4. Remark 1: Concentrated Bubble and Joint Independence from Huang–Tan–Wang (2011) -/
 
 private lemma volume_ball_two_toReal {r : ℝ} (hr : 0 ≤ r) :
     (volume (Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) r)).toReal = Real.pi * r ^ 2 := by
@@ -525,69 +504,269 @@ private lemma dirichletNormSq_extendByZeroVec3 {Omega₁ Omega₂ : Opens (Eucli
     TauCeti.W1p volume Omega₂ 2)‖ ^ 2 = _
   rw [TauCeti.W1p0.norm_gradient_extendByZeroL]
 
-private lemma tripleVolumeIntegral_extendByZeroVec3
+private lemma value_extendByZeroVec3_ae
+    {Omega₁ Omega₂ : Opens (EuclideanSpace ℝ (Fin 2))}
+    (hsub : Omega₁ ≤ Omega₂) (v : H10Vec3 Omega₁) (i : Fin 3) :
+    (TauCeti.W1p.value ((extendByZeroVec3 hsub v) i :
+        TauCeti.W1p volume Omega₂ 2) : EuclideanSpace ℝ (Fin 2) → ℝ)
+      =ᵐ[volume.restrict Omega₂]
+    (Omega₁ : Set (EuclideanSpace ℝ (Fin 2))).indicator
+      (TauCeti.W1p.value (v i : TauCeti.W1p volume Omega₁ 2)) := by
+  have hcoe : ((extendByZeroVec3 hsub v) i) = TauCeti.W1p0.extendByZeroL hsub (v i) := rfl
+  rw [hcoe, TauCeti.W1p0.value_extendByZeroL]
+  exact TauCeti.coeFn_extendByZeroLpₗᵢ ℝ Omega₁.isOpen.nullMeasurableSet
+    (SetLike.coe_subset_coe.mpr hsub) (TauCeti.W1p.value (v i : TauCeti.W1p volume Omega₁ 2))
+
+private lemma gradient_extendByZeroVec3_ae
+    {Omega₁ Omega₂ : Opens (EuclideanSpace ℝ (Fin 2))}
+    (hsub : Omega₁ ≤ Omega₂) (v : H10Vec3 Omega₁) (i : Fin 3) :
+    (TauCeti.W1p.gradient ((extendByZeroVec3 hsub v) i :
+        TauCeti.W1p volume Omega₂ 2) :
+        EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2))
+      =ᵐ[volume.restrict Omega₂]
+    (Omega₁ : Set (EuclideanSpace ℝ (Fin 2))).indicator
+      (TauCeti.W1p.gradient (v i : TauCeti.W1p volume Omega₁ 2)) := by
+  have hcoe : ((extendByZeroVec3 hsub v) i) = TauCeti.W1p0.extendByZeroL hsub (v i) := rfl
+  rw [hcoe, TauCeti.W1p0.gradient_extendByZeroL]
+  exact TauCeti.coeFn_extendByZeroLpₗᵢ ℝ Omega₁.isOpen.nullMeasurableSet
+    (SetLike.coe_subset_coe.mpr hsub) (TauCeti.W1p.gradient (v i : TauCeti.W1p volume Omega₁ 2))
+
+private lemma partialDeriv_extendByZeroVec3_ae
+    {Omega₁ Omega₂ : Opens (EuclideanSpace ℝ (Fin 2))}
+    (hsub : Omega₁ ≤ Omega₂) (v : H10Vec3 Omega₁) (j : Fin 2) (i : Fin 3) :
+    (TauCeti.PDE.w1pPartialDerivL j ((extendByZeroVec3 hsub v) i :
+        TauCeti.W1p volume Omega₂ 2) : EuclideanSpace ℝ (Fin 2) → ℝ)
+      =ᵐ[volume.restrict Omega₂]
+    (Omega₁ : Set (EuclideanSpace ℝ (Fin 2))).indicator
+      (TauCeti.PDE.w1pPartialDerivL j (v i : TauCeti.W1p volume Omega₁ 2)) := by
+  have h1 := TauCeti.PDE.w1pPartialDerivL_apply_ae j
+    ((extendByZeroVec3 hsub v) i : TauCeti.W1p volume Omega₂ 2)
+  have h2 :
+      (fun x ↦ (TauCeti.PDE.w1pPartialDerivL j
+        (v i : TauCeti.W1p volume Omega₁ 2) x : ℝ))
+        =ᵐ[volume.restrict Omega₁]
+      (fun x ↦ ⟪TauCeti.W1p.gradient (v i : TauCeti.W1p volume Omega₁ 2) x,
+        EuclideanSpace.single j 1⟫_ℝ) :=
+    TauCeti.PDE.w1pPartialDerivL_apply_ae j (v i : TauCeti.W1p volume Omega₁ 2)
+  have h2_ind :
+      (Omega₁ : Set (EuclideanSpace ℝ (Fin 2))).indicator
+        (TauCeti.PDE.w1pPartialDerivL j (v i : TauCeti.W1p volume Omega₁ 2))
+        =ᵐ[volume.restrict Omega₂]
+      (Omega₁ : Set (EuclideanSpace ℝ (Fin 2))).indicator
+        (fun x ↦ ⟪TauCeti.W1p.gradient (v i : TauCeti.W1p volume Omega₁ 2) x,
+          EuclideanSpace.single j 1⟫_ℝ) :=
+    ae_restrict_of_ae ((ae_eq_restrict_iff_indicator_ae_eq₀
+      Omega₁.isOpen.nullMeasurableSet).1 h2)
+  filter_upwards [h1, gradient_extendByZeroVec3_ae hsub v i, h2_ind] with x hx1 hxg hx2
+  rw [hx1, hxg, hx2]
+  by_cases hx : x ∈ (Omega₁ : Set (EuclideanSpace ℝ (Fin 2))) <;>
+    simp [Set.indicator, hx]
+
+private lemma extendByZeroVec3_bounded
+    {Omega₁ Omega₂ : Opens (EuclideanSpace ℝ (Fin 2))}
+    (hsub : Omega₁ ≤ Omega₂) (v : H10Vec3 Omega₁)
+    (hv_bd : ∀ i : Fin 3, ∃ M : ℝ, ∀ᵐ x ∂volume.restrict Omega₁,
+      |TauCeti.W1p.value (v i : TauCeti.W1p volume Omega₁ 2) x| ≤ M)
+    (i : Fin 3) : ∃ M : ℝ, ∀ᵐ x ∂volume.restrict Omega₂,
+      |TauCeti.W1p.value ((extendByZeroVec3 hsub v) i :
+        TauCeti.W1p volume Omega₂ 2) x| ≤ M := by
+  obtain ⟨M, hM⟩ := hv_bd i
+  refine ⟨max M 0, ?_⟩
+  have hM_rest : ∀ᵐ x ∂(volume.restrict (Omega₂ : Set (EuclideanSpace ℝ (Fin 2)))).restrict
+      (Omega₁ : Set (EuclideanSpace ℝ (Fin 2))),
+      |TauCeti.W1p.value (v i : TauCeti.W1p volume Omega₁ 2) x| ≤ M := by
+    rwa [Measure.restrict_restrict Omega₁.isOpen.measurableSet, Set.inter_eq_left.mpr hsub]
+  have hM_ind : ∀ᵐ x ∂volume.restrict Omega₂,
+      x ∈ (Omega₁ : Set (EuclideanSpace ℝ (Fin 2))) →
+      |TauCeti.W1p.value (v i : TauCeti.W1p volume Omega₁ 2) x| ≤ M :=
+    (ae_restrict_iff' Omega₁.isOpen.measurableSet).1 hM_rest
+  filter_upwards [value_extendByZeroVec3_ae hsub v i, hM_ind] with x hx_val hxM
+  rw [hx_val]
+  by_cases hx : x ∈ (Omega₁ : Set (EuclideanSpace ℝ (Fin 2)))
+  · simpa [Set.indicator, hx] using (hxM hx).trans (le_max_left M 0)
+  · simp [Set.indicator, hx, le_max_right M 0]
+
+private lemma tripleVolumeIntegral_eq_setIntegral_of_bounded
+    {Omega : Opens (EuclideanSpace ℝ (Fin 2))} (v : H10Vec3 Omega)
+    (hv_bd : ∀ i : Fin 3, ∃ M : ℝ, ∀ᵐ x ∂volume.restrict Omega,
+      |TauCeti.W1p.value (v i : TauCeti.W1p volume Omega 2) x| ≤ M) :
+    tripleVolumeIntegral v =
+      ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))),
+        TauCeti.W1p.value (v 0 : TauCeti.W1p volume Omega 2) x *
+          (TauCeti.PDE.w1pPartialDerivL 0 (v 1 : TauCeti.W1p volume Omega 2) x *
+            TauCeti.PDE.w1pPartialDerivL 1 (v 2 : TauCeti.W1p volume Omega 2) x -
+          TauCeti.PDE.w1pPartialDerivL 1 (v 1 : TauCeti.W1p volume Omega 2) x *
+            TauCeti.PDE.w1pPartialDerivL 0 (v 2 : TauCeti.W1p volume Omega 2) x) +
+        TauCeti.W1p.value (v 1 : TauCeti.W1p volume Omega 2) x *
+          (TauCeti.PDE.w1pPartialDerivL 0 (v 2 : TauCeti.W1p volume Omega 2) x *
+            TauCeti.PDE.w1pPartialDerivL 1 (v 0 : TauCeti.W1p volume Omega 2) x -
+          TauCeti.PDE.w1pPartialDerivL 1 (v 2 : TauCeti.W1p volume Omega 2) x *
+            TauCeti.PDE.w1pPartialDerivL 0 (v 0 : TauCeti.W1p volume Omega 2) x) +
+        TauCeti.W1p.value (v 2 : TauCeti.W1p volume Omega 2) x *
+          (TauCeti.PDE.w1pPartialDerivL 0 (v 0 : TauCeti.W1p volume Omega 2) x *
+            TauCeti.PDE.w1pPartialDerivL 1 (v 1 : TauCeti.W1p volume Omega 2) x -
+          TauCeti.PDE.w1pPartialDerivL 1 (v 0 : TauCeti.W1p volume Omega 2) x *
+            TauCeti.PDE.w1pPartialDerivL 0 (v 1 : TauCeti.W1p volume Omega 2) x) :=
+  (tripleVolumeIntegral_def v).trans (wenteTripleBilin_eq_setIntegral_of_bounded_left_diag hv_bd)
+
+private lemma triple_scalar_congr_ex
+    {a0 a1 a2 ax0 ax1 ax2 ay0 ay1 ay2 b0 b1 b2 bx0 bx1 bx2 by0 by1 by2 : ℝ}
+    (h0 : a0 = b0) (h1 : a1 = b1) (h2 : a2 = b2)
+    (hx0 : ax0 = bx0) (hx1 : ax1 = bx1) (hx2 : ax2 = bx2)
+    (hy0 : ay0 = by0) (hy1 : ay1 = by1) (hy2 : ay2 = by2) :
+    a0 * (ax1 * ay2 - ay1 * ax2) + a1 * (ax2 * ay0 - ay2 * ax0) +
+        a2 * (ax0 * ay1 - ay0 * ax1) =
+      b0 * (bx1 * by2 - by1 * bx2) + b1 * (bx2 * by0 - by2 * bx0) +
+        b2 * (bx0 * by1 - by0 * bx1) := by
+  subst h0 h1 h2 hx0 hx1 hx2 hy0 hy1 hy2
+  rfl
+
+private lemma integral_extendByZeroVec3_eq
     {Omega₁ Omega₂ : Opens (EuclideanSpace ℝ (Fin 2))}
     (hsub : Omega₁ ≤ Omega₂) (v : H10Vec3 Omega₁) :
-    tripleVolumeIntegral (extendByZeroVec3 hsub v) = tripleVolumeIntegral v := by
-  have hO₁ := Omega₁.isOpen.measurableSet
-  have hval (i : Fin 3) :
-      (TauCeti.W1p.value (extendByZeroVec3 hsub v i : TauCeti.W1p volume Omega₂ 2) :
-        EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict Omega₂]
-        (Omega₁ : Set (EuclideanSpace ℝ (Fin 2))).indicator
-          (TauCeti.W1p.value (v i : TauCeti.W1p volume Omega₁ 2)) := by
-    change TauCeti.W1p.value (TauCeti.W1p0.extendByZeroL hsub (v i) :
-      TauCeti.W1p volume Omega₂ 2) =ᵐ[volume.restrict Omega₂] _
-    rw [TauCeti.W1p0.value_extendByZeroL]
-    exact TauCeti.coeFn_extendByZeroLpₗᵢ _ _ _ _
-  have hgrad (i : Fin 3) :
-      (TauCeti.W1p.gradient (extendByZeroVec3 hsub v i : TauCeti.W1p volume Omega₂ 2) :
-        EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) =ᵐ[volume.restrict Omega₂]
-        (Omega₁ : Set (EuclideanSpace ℝ (Fin 2))).indicator
-          (TauCeti.W1p.gradient (v i : TauCeti.W1p volume Omega₁ 2)) := by
-    change TauCeti.W1p.gradient (TauCeti.W1p0.extendByZeroL hsub (v i) :
-      TauCeti.W1p volume Omega₂ 2) =ᵐ[volume.restrict Omega₂] _
-    rw [TauCeti.W1p0.gradient_extendByZeroL]
-    exact TauCeti.coeFn_extendByZeroLpₗᵢ _ _ _ _
-  have hpd₂ (j : Fin 2) (i : Fin 3) :=
-    TauCeti.PDE.w1pPartialDerivL_apply_ae j
-      (extendByZeroVec3 hsub v i : TauCeti.W1p volume Omega₂ 2)
-  have hpd₁ (j : Fin 2) (i : Fin 3) :
-      ∀ᵐ x ∂(volume.restrict Omega₂), x ∈ (Omega₁ : Set (EuclideanSpace ℝ (Fin 2))) →
-        TauCeti.PDE.w1pPartialDerivL j (v i : TauCeti.W1p volume Omega₁ 2) x =
-          ⟪TauCeti.W1p.gradient (v i : TauCeti.W1p volume Omega₁ 2) x,
-            EuclideanSpace.single j 1⟫_ℝ :=
-    ae_restrict_of_ae ((ae_restrict_iff' hO₁).1
-      (TauCeti.PDE.w1pPartialDerivL_apply_ae j (v i : TauCeti.W1p volume Omega₁ 2)))
-  let f₁ : EuclideanSpace ℝ (Fin 2) → ℝ := fun x ↦
-    ⟪sobolevValVec v x, vec3Cross (sobolevPartialXVec v x) (sobolevPartialYVec v x)⟫_ℝ
-  let f₂ : EuclideanSpace ℝ (Fin 2) → ℝ := fun x ↦
-    ⟪sobolevValVec (extendByZeroVec3 hsub v) x,
-      vec3Cross (sobolevPartialXVec (extendByZeroVec3 hsub v) x)
-        (sobolevPartialYVec (extendByZeroVec3 hsub v) x)⟫_ℝ
-  have hind : f₂ =ᵐ[volume.restrict Omega₂]
-      (Omega₁ : Set (EuclideanSpace ℝ (Fin 2))).indicator f₁ := by
-    filter_upwards [ae_all_iff.2 hval, ae_all_iff.2 hgrad, ae_all_iff.2 (hpd₂ 0),
-      ae_all_iff.2 (hpd₂ 1), ae_all_iff.2 (hpd₁ 0), ae_all_iff.2 (hpd₁ 1)]
-      with x hvx hgx hp2x hp2y hp1x hp1y
+    ∫ x in (Omega₂ : Set (EuclideanSpace ℝ (Fin 2))),
+      TauCeti.W1p.value ((extendByZeroVec3 hsub v) 0 : TauCeti.W1p volume Omega₂ 2) x *
+        (TauCeti.PDE.w1pPartialDerivL 0 ((extendByZeroVec3 hsub v) 1 :
+          TauCeti.W1p volume Omega₂ 2) x *
+          TauCeti.PDE.w1pPartialDerivL 1 ((extendByZeroVec3 hsub v) 2 :
+            TauCeti.W1p volume Omega₂ 2) x -
+        TauCeti.PDE.w1pPartialDerivL 1 ((extendByZeroVec3 hsub v) 1 :
+          TauCeti.W1p volume Omega₂ 2) x *
+          TauCeti.PDE.w1pPartialDerivL 0 ((extendByZeroVec3 hsub v) 2 :
+            TauCeti.W1p volume Omega₂ 2) x) +
+      TauCeti.W1p.value ((extendByZeroVec3 hsub v) 1 : TauCeti.W1p volume Omega₂ 2) x *
+        (TauCeti.PDE.w1pPartialDerivL 0 ((extendByZeroVec3 hsub v) 2 :
+          TauCeti.W1p volume Omega₂ 2) x *
+          TauCeti.PDE.w1pPartialDerivL 1 ((extendByZeroVec3 hsub v) 0 :
+            TauCeti.W1p volume Omega₂ 2) x -
+        TauCeti.PDE.w1pPartialDerivL 1 ((extendByZeroVec3 hsub v) 2 :
+          TauCeti.W1p volume Omega₂ 2) x *
+          TauCeti.PDE.w1pPartialDerivL 0 ((extendByZeroVec3 hsub v) 0 :
+            TauCeti.W1p volume Omega₂ 2) x) +
+      TauCeti.W1p.value ((extendByZeroVec3 hsub v) 2 : TauCeti.W1p volume Omega₂ 2) x *
+        (TauCeti.PDE.w1pPartialDerivL 0 ((extendByZeroVec3 hsub v) 0 :
+          TauCeti.W1p volume Omega₂ 2) x *
+          TauCeti.PDE.w1pPartialDerivL 1 ((extendByZeroVec3 hsub v) 1 :
+            TauCeti.W1p volume Omega₂ 2) x -
+        TauCeti.PDE.w1pPartialDerivL 1 ((extendByZeroVec3 hsub v) 0 :
+          TauCeti.W1p volume Omega₂ 2) x *
+          TauCeti.PDE.w1pPartialDerivL 0 ((extendByZeroVec3 hsub v) 1 :
+            TauCeti.W1p volume Omega₂ 2) x) =
+    ∫ x in (Omega₁ : Set (EuclideanSpace ℝ (Fin 2))),
+      TauCeti.W1p.value (v 0 : TauCeti.W1p volume Omega₁ 2) x *
+        (TauCeti.PDE.w1pPartialDerivL 0 (v 1 : TauCeti.W1p volume Omega₁ 2) x *
+          TauCeti.PDE.w1pPartialDerivL 1 (v 2 : TauCeti.W1p volume Omega₁ 2) x -
+        TauCeti.PDE.w1pPartialDerivL 1 (v 1 : TauCeti.W1p volume Omega₁ 2) x *
+          TauCeti.PDE.w1pPartialDerivL 0 (v 2 : TauCeti.W1p volume Omega₁ 2) x) +
+      TauCeti.W1p.value (v 1 : TauCeti.W1p volume Omega₁ 2) x *
+        (TauCeti.PDE.w1pPartialDerivL 0 (v 2 : TauCeti.W1p volume Omega₁ 2) x *
+          TauCeti.PDE.w1pPartialDerivL 1 (v 0 : TauCeti.W1p volume Omega₁ 2) x -
+        TauCeti.PDE.w1pPartialDerivL 1 (v 2 : TauCeti.W1p volume Omega₁ 2) x *
+          TauCeti.PDE.w1pPartialDerivL 0 (v 0 : TauCeti.W1p volume Omega₁ 2) x) +
+      TauCeti.W1p.value (v 2 : TauCeti.W1p volume Omega₁ 2) x *
+        (TauCeti.PDE.w1pPartialDerivL 0 (v 0 : TauCeti.W1p volume Omega₁ 2) x *
+          TauCeti.PDE.w1pPartialDerivL 1 (v 1 : TauCeti.W1p volume Omega₁ 2) x -
+        TauCeti.PDE.w1pPartialDerivL 1 (v 0 : TauCeti.W1p volume Omega₁ 2) x *
+          TauCeti.PDE.w1pPartialDerivL 0 (v 1 : TauCeti.W1p volume Omega₁ 2) x) := by
+  let f : EuclideanSpace ℝ (Fin 2) → ℝ := fun x ↦
+    TauCeti.W1p.value (v 0 : TauCeti.W1p volume Omega₁ 2) x *
+      (TauCeti.PDE.w1pPartialDerivL 0 (v 1 : TauCeti.W1p volume Omega₁ 2) x *
+        TauCeti.PDE.w1pPartialDerivL 1 (v 2 : TauCeti.W1p volume Omega₁ 2) x -
+      TauCeti.PDE.w1pPartialDerivL 1 (v 1 : TauCeti.W1p volume Omega₁ 2) x *
+        TauCeti.PDE.w1pPartialDerivL 0 (v 2 : TauCeti.W1p volume Omega₁ 2) x) +
+    TauCeti.W1p.value (v 1 : TauCeti.W1p volume Omega₁ 2) x *
+      (TauCeti.PDE.w1pPartialDerivL 0 (v 2 : TauCeti.W1p volume Omega₁ 2) x *
+        TauCeti.PDE.w1pPartialDerivL 1 (v 0 : TauCeti.W1p volume Omega₁ 2) x -
+      TauCeti.PDE.w1pPartialDerivL 1 (v 2 : TauCeti.W1p volume Omega₁ 2) x *
+        TauCeti.PDE.w1pPartialDerivL 0 (v 0 : TauCeti.W1p volume Omega₁ 2) x) +
+    TauCeti.W1p.value (v 2 : TauCeti.W1p volume Omega₁ 2) x *
+      (TauCeti.PDE.w1pPartialDerivL 0 (v 0 : TauCeti.W1p volume Omega₁ 2) x *
+        TauCeti.PDE.w1pPartialDerivL 1 (v 1 : TauCeti.W1p volume Omega₁ 2) x -
+      TauCeti.PDE.w1pPartialDerivL 1 (v 0 : TauCeti.W1p volume Omega₁ 2) x *
+        TauCeti.PDE.w1pPartialDerivL 0 (v 1 : TauCeti.W1p volume Omega₁ 2) x)
+  have hind :
+      ∫ x in (Omega₂ : Set (EuclideanSpace ℝ (Fin 2))),
+        TauCeti.W1p.value ((extendByZeroVec3 hsub v) 0 : TauCeti.W1p volume Omega₂ 2) x *
+          (TauCeti.PDE.w1pPartialDerivL 0 ((extendByZeroVec3 hsub v) 1 :
+            TauCeti.W1p volume Omega₂ 2) x *
+            TauCeti.PDE.w1pPartialDerivL 1 ((extendByZeroVec3 hsub v) 2 :
+              TauCeti.W1p volume Omega₂ 2) x -
+          TauCeti.PDE.w1pPartialDerivL 1 ((extendByZeroVec3 hsub v) 1 :
+            TauCeti.W1p volume Omega₂ 2) x *
+            TauCeti.PDE.w1pPartialDerivL 0 ((extendByZeroVec3 hsub v) 2 :
+              TauCeti.W1p volume Omega₂ 2) x) +
+        TauCeti.W1p.value ((extendByZeroVec3 hsub v) 1 : TauCeti.W1p volume Omega₂ 2) x *
+          (TauCeti.PDE.w1pPartialDerivL 0 ((extendByZeroVec3 hsub v) 2 :
+            TauCeti.W1p volume Omega₂ 2) x *
+            TauCeti.PDE.w1pPartialDerivL 1 ((extendByZeroVec3 hsub v) 0 :
+              TauCeti.W1p volume Omega₂ 2) x -
+          TauCeti.PDE.w1pPartialDerivL 1 ((extendByZeroVec3 hsub v) 2 :
+            TauCeti.W1p volume Omega₂ 2) x *
+            TauCeti.PDE.w1pPartialDerivL 0 ((extendByZeroVec3 hsub v) 0 :
+              TauCeti.W1p volume Omega₂ 2) x) +
+        TauCeti.W1p.value ((extendByZeroVec3 hsub v) 2 : TauCeti.W1p volume Omega₂ 2) x *
+          (TauCeti.PDE.w1pPartialDerivL 0 ((extendByZeroVec3 hsub v) 0 :
+            TauCeti.W1p volume Omega₂ 2) x *
+            TauCeti.PDE.w1pPartialDerivL 1 ((extendByZeroVec3 hsub v) 1 :
+              TauCeti.W1p volume Omega₂ 2) x -
+          TauCeti.PDE.w1pPartialDerivL 1 ((extendByZeroVec3 hsub v) 0 :
+            TauCeti.W1p volume Omega₂ 2) x *
+            TauCeti.PDE.w1pPartialDerivL 0 ((extendByZeroVec3 hsub v) 1 :
+              TauCeti.W1p volume Omega₂ 2) x) =
+      ∫ x in (Omega₂ : Set (EuclideanSpace ℝ (Fin 2))),
+        (Omega₁ : Set (EuclideanSpace ℝ (Fin 2))).indicator f x := by
+    refine integral_congr_ae ?_
+    filter_upwards [value_extendByZeroVec3_ae hsub v 0, value_extendByZeroVec3_ae hsub v 1,
+      value_extendByZeroVec3_ae hsub v 2,
+      partialDeriv_extendByZeroVec3_ae hsub v 0 0, partialDeriv_extendByZeroVec3_ae hsub v 0 1,
+      partialDeriv_extendByZeroVec3_ae hsub v 0 2,
+      partialDeriv_extendByZeroVec3_ae hsub v 1 0, partialDeriv_extendByZeroVec3_ae hsub v 1 1,
+      partialDeriv_extendByZeroVec3_ae hsub v 1 2] with x v0 v1 v2 x0 x1 x2 y0 y1 y2
     by_cases hx : x ∈ (Omega₁ : Set (EuclideanSpace ℝ (Fin 2)))
-    · rw [Set.indicator_of_mem hx]
-      dsimp only [f₁, f₂]
-      have hvv : sobolevValVec (extendByZeroVec3 hsub v) x = sobolevValVec v x :=
-        PiLp.ext fun i ↦ (hvx i).trans (Set.indicator_of_mem hx _)
-      have hvpx : sobolevPartialXVec (extendByZeroVec3 hsub v) x = sobolevPartialXVec v x :=
-        PiLp.ext fun i ↦ (hp2x i).trans ((congrArg (⟪·, EuclideanSpace.single 0 1⟫_ℝ)
-          ((hgx i).trans (Set.indicator_of_mem hx _))).trans (hp1x i hx).symm)
-      have hvpy : sobolevPartialYVec (extendByZeroVec3 hsub v) x = sobolevPartialYVec v x :=
-        PiLp.ext fun i ↦ (hp2y i).trans ((congrArg (⟪·, EuclideanSpace.single 1 1⟫_ℝ)
-          ((hgx i).trans (Set.indicator_of_mem hx _))).trans (hp1y i hx).symm)
-      rw [hvv, hvpx, hvpy]
-    · rw [Set.indicator_of_notMem hx]
-      dsimp only [f₂]
-      have hvv : sobolevValVec (extendByZeroVec3 hsub v) x = 0 :=
-        PiLp.ext fun i ↦ (hvx i).trans (Set.indicator_of_notMem hx _)
-      rw [hvv, inner_zero_left]
-  rw [tripleVolumeIntegral_def, integral_congr_ae hind, setIntegral_indicator hO₁,
-    Set.inter_eq_right.2 hsub, ← tripleVolumeIntegral_def]
+    · simp only [Set.indicator_of_mem hx] at v0 v1 v2 x0 x1 x2 y0 y1 y2 ⊢
+      exact triple_scalar_congr_ex v0 v1 v2 x0 x1 x2 y0 y1 y2
+    · simp only [Set.indicator_of_notMem hx] at v0 v1 v2 x0 x1 x2 y0 y1 y2 ⊢
+      exact (triple_scalar_congr_ex v0 v1 v2 x0 x1 x2 y0 y1 y2).trans (by ring)
+  have hset :
+      ∫ x in (Omega₂ : Set (EuclideanSpace ℝ (Fin 2))),
+        (Omega₁ : Set (EuclideanSpace ℝ (Fin 2))).indicator f x =
+      ∫ x in (Omega₁ : Set (EuclideanSpace ℝ (Fin 2))), f x := by
+    rw [setIntegral_indicator Omega₁.isOpen.measurableSet, Set.inter_eq_right.mpr hsub]
+  exact hind.trans hset
+
+private lemma tripleVolumeIntegral_extendByZeroVec3_eq_setIntegral
+    {Omega₁ Omega₂ : Opens (EuclideanSpace ℝ (Fin 2))}
+    (hsub : Omega₁ ≤ Omega₂) (v : H10Vec3 Omega₁)
+    (hv_bd : ∀ i : Fin 3, ∃ M : ℝ, ∀ᵐ x ∂volume.restrict Omega₁,
+      |TauCeti.W1p.value (v i : TauCeti.W1p volume Omega₁ 2) x| ≤ M) :
+    tripleVolumeIntegral (extendByZeroVec3 hsub v) =
+      ∫ x in (Omega₁ : Set (EuclideanSpace ℝ (Fin 2))),
+        TauCeti.W1p.value (v 0 : TauCeti.W1p volume Omega₁ 2) x *
+          (TauCeti.PDE.w1pPartialDerivL 0 (v 1 : TauCeti.W1p volume Omega₁ 2) x *
+            TauCeti.PDE.w1pPartialDerivL 1 (v 2 : TauCeti.W1p volume Omega₁ 2) x -
+          TauCeti.PDE.w1pPartialDerivL 1 (v 1 : TauCeti.W1p volume Omega₁ 2) x *
+            TauCeti.PDE.w1pPartialDerivL 0 (v 2 : TauCeti.W1p volume Omega₁ 2) x) +
+        TauCeti.W1p.value (v 1 : TauCeti.W1p volume Omega₁ 2) x *
+          (TauCeti.PDE.w1pPartialDerivL 0 (v 2 : TauCeti.W1p volume Omega₁ 2) x *
+            TauCeti.PDE.w1pPartialDerivL 1 (v 0 : TauCeti.W1p volume Omega₁ 2) x -
+          TauCeti.PDE.w1pPartialDerivL 1 (v 2 : TauCeti.W1p volume Omega₁ 2) x *
+            TauCeti.PDE.w1pPartialDerivL 0 (v 0 : TauCeti.W1p volume Omega₁ 2) x) +
+        TauCeti.W1p.value (v 2 : TauCeti.W1p volume Omega₁ 2) x *
+          (TauCeti.PDE.w1pPartialDerivL 0 (v 0 : TauCeti.W1p volume Omega₁ 2) x *
+            TauCeti.PDE.w1pPartialDerivL 1 (v 1 : TauCeti.W1p volume Omega₁ 2) x -
+          TauCeti.PDE.w1pPartialDerivL 1 (v 0 : TauCeti.W1p volume Omega₁ 2) x *
+            TauCeti.PDE.w1pPartialDerivL 0 (v 1 : TauCeti.W1p volume Omega₁ 2) x) :=
+  (tripleVolumeIntegral_eq_setIntegral_of_bounded (extendByZeroVec3 hsub v)
+    (extendByZeroVec3_bounded hsub v hv_bd)).trans (integral_extendByZeroVec3_eq hsub v)
+
+private lemma tripleVolumeIntegral_extendByZeroVec3_of_bounded
+    {Omega₁ Omega₂ : Opens (EuclideanSpace ℝ (Fin 2))}
+    (hsub : Omega₁ ≤ Omega₂) (v : H10Vec3 Omega₁)
+    (hv_bd : ∀ i : Fin 3, ∃ M : ℝ, ∀ᵐ x ∂volume.restrict Omega₁,
+      |TauCeti.W1p.value (v i : TauCeti.W1p volume Omega₁ 2) x| ≤ M) :
+    tripleVolumeIntegral (extendByZeroVec3 hsub v) = tripleVolumeIntegral v :=
+  (tripleVolumeIntegral_extendByZeroVec3_eq_setIntegral hsub v hv_bd).trans
+    (tripleVolumeIntegral_eq_setIntegral_of_bounded v hv_bd).symm
 
 private def scaledDisk (δ : ℝ) : Opens (EuclideanSpace ℝ (Fin 2)) :=
   ⟨Metric.ball 0 δ, Metric.isOpen_ball⟩
@@ -740,10 +919,23 @@ private lemma concBubbleSob_bounds {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ ≤ 1) 
     rfl
   have hV_eq : -tripleVolumeIntegral (concBubbleSob δ hδ0 hδ1) =
       ∫ x in B, (δ⁻¹ ^ 2 * (bumpDisk (scaleCLM δ⁻¹ x)) ^ 3) := by
+    have hsb_bd : ∃ M : ℝ, ∀ x ∈ (scaledDisk δ : Set (EuclideanSpace ℝ (Fin 2))),
+        ‖scaledBubble δ x‖ ≤ M := by
+      obtain ⟨M, hM⟩ := (scaledDisk_isBounded δ).isCompact_closure.exists_bound_of_continuousOn
+        (contDiff_scaledBubble δ).continuous.continuousOn
+      exact ⟨M, fun x hx ↦ hM x (subset_closure hx)⟩
+    have hv_bd (i : Fin 3) : ∃ M : ℝ, ∀ᵐ x ∂volume.restrict (scaledDisk δ),
+        |TauCeti.W1p.value (v i : TauCeti.W1p volume (scaledDisk δ) 2) x| ≤ M := by
+      obtain ⟨M, hM⟩ := hsb_bd
+      refine ⟨M, ?_⟩
+      filter_upwards [hv_ae i, ae_restrict_mem (scaledDisk δ).isOpen.measurableSet] with
+        x hval hx
+      rw [hval]
+      exact (Real.norm_eq_abs _).symm.le.trans ((PiLp.norm_apply_le _ i).trans (hM x hx))
     dsimp only [concBubbleSob]
-    rw [tripleVolumeIntegral_extendByZeroVec3,
+    rw [tripleVolumeIntegral_extendByZeroVec3_of_bounded (scaledDisk_le_unitDisk2D hδ1) v hv_bd,
       tripleVolumeIntegral_eq_setIntegral_of_contDiffOn
-        ((contDiff_scaledBubble δ).contDiffOn.of_le one_le_two) hv_ae]
+        ((contDiff_scaledBubble δ).contDiffOn.of_le one_le_two) hsb_bd hv_ae]
     have hcongr : ∫ x in B,
         ⟪scaledBubble δ x,
           vec3Cross (partialX (scaledBubble δ) x) (partialY (scaledBubble δ) x)⟫_ℝ =
@@ -761,14 +953,16 @@ private lemma concBubbleSob_bounds {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ ≤ 1) 
       (scaledDisk_isBounded δ).isCompact_closure).mono_set subset_closure)
   have hint_D : IntegrableOn
       (fun x ↦ ‖partialX (scaledBubble δ) x‖ ^ 2 + ‖partialY (scaledBubble δ) x‖ ^ 2) B := by
-    have hcX : Continuous (partialX (scaledBubble δ)) :=
-      ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3))
+    have hcX : Continuous (partialX (scaledBubble δ)) := by
+      rw [partialX_def]
+      exact (ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3))
         (EuclideanSpace.single 0 1)).continuous.comp
-          ((contDiff_scaledBubble δ).continuous_fderiv two_ne_zero))
-    have hcY : Continuous (partialY (scaledBubble δ)) :=
-      ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3))
+          ((contDiff_scaledBubble δ).continuous_fderiv two_ne_zero)
+    have hcY : Continuous (partialY (scaledBubble δ)) := by
+      rw [partialY_def]
+      exact (ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3))
         (EuclideanSpace.single 1 1)).continuous.comp
-          ((contDiff_scaledBubble δ).continuous_fderiv two_ne_zero))
+          ((contDiff_scaledBubble δ).continuous_fderiv two_ne_zero)
     exact ((((hcX.norm.pow 2).add (hcY.norm.pow 2)).continuousOn.integrableOn_compact
       (scaledDisk_isBounded δ).isCompact_closure).mono_set subset_closure)
   have hint_V : IntegrableOn (fun x ↦ δ⁻¹ ^ 2 * (bumpDisk (scaleCLM δ⁻¹ x)) ^ 3) B := by
@@ -946,10 +1140,10 @@ private lemma concBubbleSob_bounds {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ ≤ 1) 
     linarith
   exact ⟨hL_pos, hL_le, hD_ge, hD_le, hV_ge, hV_le⟩
 
-/-- **Remark 2.1 (concentrated bubble separation on the unit disk)**: on `Ω = B₁(0) ⊆ ℝ²` with
+/-- **Remark 1 (concentrated bubble separation on the unit disk)**: on `Ω = B₁(0) ⊆ ℝ²` with
 `H₀ = 1`, there exists `u₀ ∈ H¹₀(B₁(0); ℝ³) \ {0}` simultaneously satisfying
 `0 < E(u₀) < 4π / (3 H₀²)` and `|∫_Ω u₀ · (u₀_x ∧ u₀_y)| > 4π / |H₀|³`, while violating
-`E(u₀) < (λ₁ / 6) ‖u₀‖₂²` (`\eqref{initial}`). -/
+`E(u₀) < (λ₁ / 6) ‖u₀‖₂²` ((2.4)). -/
 theorem remark_2_1_unitDisk_joint_separation :
     ∃ u₀ : H10Vec3 unitDisk2D,
       u₀ ≠ 0 ∧
@@ -1080,10 +1274,10 @@ theorem remark_2_1_unitDisk_joint_separation :
     linarith
   exact ⟨u₀, hu₀_ne, hE_pos, hE_lt, hvol_gt, hnot_init⟩
 
-/-- **Remark 2.1 (joint criterion of Huang–Tan–Wang vs `\eqref{initial}`)**: there exist `Ω`,
+/-- **Remark 1 (joint criterion of Huang–Tan–Wang vs (2.4))**: there exist `Ω`,
 `H₀ ≠ 0`, and `u₀ ∈ H¹₀(Ω; ℝ³) \ {0}` satisfying the full blow-up condition of Huang–Tan–Wang
 (2011) — `E(u₀) < 4π / (3 H₀²)` and `|∫_Ω u₀ · (u₀_x ∧ u₀_y)| > 4π / |H₀|³` when `E(u₀) ≥ 0` —
-yet failing `E(u₀) < (λ₁ / 6) ‖u₀‖₂²` (`\eqref{initial}`). -/
+yet failing `E(u₀) < (λ₁ / 6) ‖u₀‖₂²` ((2.4)). -/
 theorem remark_2_1_huang_not_implies_initial :
     ∃ (Omega : Opens (EuclideanSpace ℝ (Fin 2)))
       (_hOmega_bdd : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin 2))))
@@ -1097,9 +1291,9 @@ theorem remark_2_1_huang_not_implies_initial :
   exact ⟨unitDisk2D, unitDisk2D_isBounded, unitDisk2D_nonempty, 1, u₀, one_ne_zero, hu₀_ne,
     ⟨hE_lt, fun _ ↦ hvol_gt⟩, hnot_init⟩
 
-/-- **Remark 2.1 (subcritical energy part)**: there exist `Ω`, `H₀ ≠ 0`, and `u₀ ∈ H¹₀(Ω; ℝ³)`
+/-- **Remark 1 (subcritical energy part)**: there exist `Ω`, `H₀ ≠ 0`, and `u₀ ∈ H¹₀(Ω; ℝ³)`
 satisfying the subcritical energy condition `E(u₀) < 4π / (3 H₀²)` of Huang–Tan–Wang (2011), yet
-failing `E(u₀) < (λ₁ / 6) ‖u₀‖₂²` (`\eqref{initial}`). -/
+failing `E(u₀) < (λ₁ / 6) ‖u₀‖₂²` ((2.4)). -/
 theorem remark_2_1_huang_energy_not_implies_initial :
     ∃ (Omega : Opens (EuclideanSpace ℝ (Fin 2)))
       (_hOmega_bdd : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin 2))))
@@ -1112,9 +1306,9 @@ theorem remark_2_1_huang_energy_not_implies_initial :
   exact ⟨unitDisk2D, unitDisk2D_isBounded, unitDisk2D_nonempty, 1, u₀, one_ne_zero, hu₀_ne,
     hE_lt, hnot_init⟩
 
-/-- **Remark 2.1 (supercritical volume part)**: there exist `Ω`, `H₀ ≠ 0`, and `u₀ ∈ H¹₀(Ω; ℝ³)`
+/-- **Remark 1 (supercritical volume part)**: there exist `Ω`, `H₀ ≠ 0`, and `u₀ ∈ H¹₀(Ω; ℝ³)`
 satisfying the supercritical volume condition `|∫_Ω u₀ · (u₀_x ∧ u₀_y)| > 4π / |H₀|³` of
-Huang–Tan–Wang (2011), yet failing `E(u₀) < (λ₁ / 6) ‖u₀‖₂²` (`\eqref{initial}`). -/
+Huang–Tan–Wang (2011), yet failing `E(u₀) < (λ₁ / 6) ‖u₀‖₂²` ((2.4)). -/
 theorem remark_2_1_huang_volume_not_implies_initial :
     ∃ (Omega : Opens (EuclideanSpace ℝ (Fin 2)))
       (_hOmega_bdd : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin 2))))

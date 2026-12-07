@@ -1,6 +1,8 @@
-# My Last Fixed Point Theorem (`arXiv:2107.01022v1`)
+# My Last Fixed Point Theorem (`arXiv:2107.01022v3`)
 
-Lean 4 formalization of Lech Pasicki, *"My last fixed point theorem"* (`arXiv:2107.01022v1`,
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Lech Pasicki, *"My last fixed point theorem"* (`arXiv:2107.01022v3`,
 MSC 54H25).
 
 ## Source & Attribution
@@ -8,7 +10,7 @@ MSC 54H25).
 - **Title**: *My last fixed point theorem*
 - **Author(s)**: Lech Pasicki
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2107.01022 (`arXiv:2107.01022v1`); arXiv math.GM (2021)
+- **Source**: https://arxiv.org/abs/2107.01022 (`arXiv:2107.01022v3`); arXiv math.GM (2021)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -16,7 +18,7 @@ MSC 54H25).
 ## Scope
 
 This formalization covers all definitions, contractive conditions, intermediate convergence steps, the
-main fixed-point theorem, and the Banach contraction corollary of `arXiv:2107.01022v1`. All
+main fixed-point theorem, and the Banach contraction corollary of `arXiv:2107.01022v3`. All
 theorems—including the orbit $0$-Cauchy and $0$-convergence theorem cited from Pasicki
 (*Topology Appl.* 282 (2020), Theorem 6.6)—are proved unconditionally under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`).

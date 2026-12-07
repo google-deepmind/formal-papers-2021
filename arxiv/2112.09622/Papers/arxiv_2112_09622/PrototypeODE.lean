@@ -34,8 +34,8 @@ exponential convergence to constant targets, and the high-gain limit `x_Î±(t) â†
 
 ## Source correspondence
 
-Corresponds to Section 4 (,
-lines 448--457) of `main_arxiv.tex` (`arXiv:2112.09622v1`).
+Corresponds to Section 4 (Equation `(10)`, lines 448--457) of `main_arxiv.tex`
+(`arXiv:2112.09622v1`).
 
 ## Formalization Notes
 

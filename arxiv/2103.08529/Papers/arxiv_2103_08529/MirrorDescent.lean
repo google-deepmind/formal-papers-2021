@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yun Kuen Cheung, Stefanos Leonardos,
    Georgios Piliouras, "Learning in Markets: Greed Leads to Chaos but Following the Price is
-   Right", arXiv:2103.08529 (v1), https://arxiv.org/abs/2103.08529. Original paper copyright (c)
+   Right", arXiv:2103.08529 (v2), https://arxiv.org/abs/2103.08529. Original paper copyright (c)
    2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -24,7 +24,7 @@ import Mathlib.Topology.Compactness.Compact
 # Bregman Mirror Descent, 1-Bregman Convexity, and `PR-QLIN` Convergence
 
 Formalization of Section 4 (`proportionalresponse.tex`), Appendix B (`appendix_PR.tex`), and
-Theorem 4 (`results.tex:21-24`) of `arXiv:2103.08529v1` under standard Lean axioms:
+Theorem 4 (`results.tex:21-24`) of `arXiv:2103.08529v2` under standard Lean axioms:
 negative-entropy Bregman divergence and log-sum refinement, $O(1/t)$ Bregman/KL Mirror Descent
 convergence and interior positivity, Lemma 9 (`lem:one-Bregman-convex`), `PR-QLIN` optimality as
 $\Gamma = 1$ Mirror Descent, and global convergence (`thm:pr-qlin`) with a $2 \times 2$ witness.

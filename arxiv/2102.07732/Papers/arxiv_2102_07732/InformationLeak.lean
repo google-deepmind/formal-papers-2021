@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arindam Mitra, Gautam Sharma, Sibasish
    Ghosh, "Information leak and incompatibility of physical context: A modified approach",
-   arXiv:2102.07732 (v1), https://arxiv.org/abs/2102.07732, DOI:
+   arXiv:2102.07732 (v3), https://arxiv.org/abs/2102.07732, DOI:
    https://doi.org/10.1103/PhysRevA.104.032225. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -17,7 +17,7 @@ public import PaperLib.InformationTheory.QuantumEntropy.ParentChannel
 /-!
 # Modified Information Leak and Parent-Instrument Optimality
 
-This module formalizes Section III.B of Mitra, Sharma, and Ghosh (`arXiv:2102.07732v1`),
+This module formalizes Section III.B of Mitra, Sharma, and Ghosh (`arXiv:2102.07732v3`),
 defining the outcome probabilities and totalization-guarded conditional post-measurement states of
 a quantum instrument, the instrument Holevo quantity, the post-channel Holevo quantity, and the
 modified information leak.

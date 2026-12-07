@@ -26,7 +26,7 @@ Formalizes Section IV.A Step 3 (Lemma 2 and the equivalence between LP P3 and LP
 Remark 2 (optimality of routing for `1 / 3 ≤ β < 1 / 2`), and Appendix B (primal path LP P6,
 dual LP D1, weak duality, KKT optimality, direct-link rerouting, and the analytic optimality
 condition) of Dogan, Ezzeldin, and Fragouli, *On optimal relay placement in directional
-networks* (`arXiv:2102.01174v1`), proved under standard Lean axioms.
+networks* (`arXiv:2102.01174v2`), proved under standard Lean axioms.
 
 ## Main definitions
 - `IsFeasibleP6`, `objP6`: primal path-activation LP P6 for symmetric topologies with

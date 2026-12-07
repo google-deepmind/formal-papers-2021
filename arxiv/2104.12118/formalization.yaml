@@ -22,7 +22,7 @@ sources:
     year: 2021
     url: "https://arxiv.org/abs/2104.12118v1"
     source_category: "arxiv"
-    arxiv: "2104.12118v1"
+    arxiv: "2104.12118"
     arxiv_version: "v1"
     submitted_date: "2021-04-25"
     doi: "10.1016/j.jcp.2021.110800"

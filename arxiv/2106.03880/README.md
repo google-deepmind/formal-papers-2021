@@ -1,15 +1,17 @@
 # Encoding-Dependent Generalization Bounds for Parametrized Quantum Circuits
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All items below concern compiled statements in `draft.tex`
-(`arXiv:2106.03880v1`, *Encoding-dependent generalization bounds for parametrized quantum circuits*)
+(`arXiv:2106.03880v3`, *Encoding-dependent generalization bounds for parametrized quantum circuits*)
 that do not hold as written under the paper's standing assumptions. Each item is backed by a
 compiled counterexample and a proved repair in `Papers/arxiv_2106_03880/`.
 
 ### 1. Layered Neural Network Rademacher Bound (``, Eq. (63), lines 1379–1391)
 
-- **Compiled statement (`arXiv:2106.03880v1`)**: For an odd $L$-Lipschitz activation $\sigma$,
+- **Compiled statement (`arXiv:2106.03880v3`)**: For an odd $L$-Lipschitz activation $\sigma$,
   $\delta$ hidden layers, $\ell^1$-norm weight bound $b > 0$, bias bound $a > 0$, and inputs
   $\|x_r\|_\infty \le C$, Eq. (63) writes
   $$\hat{\mathcal{R}}_x(\mathcal{F}) \le \frac{1}{\sqrt{m}} \left( C b^\delta \sqrt{2 \log(2d)} + a \sum_{i=0}^{\delta-1} b^i \right).$$
@@ -31,7 +33,7 @@ compiled counterexample and a proved repair in `Papers/arxiv_2106_03880/`.
 
 ### 2. Covering Number Upper Bound at Large Radii (``, Eq. (30), lines 903–936)
 
-- **Compiled statement (`arXiv:2106.03880v1`)**: States for every $\varepsilon > 0$ that
+- **Compiled statement (`arXiv:2106.03880v3`)**: States for every $\varepsilon > 0$ that
   $$\mathcal{N}(\mathcal{F}_\Omega^B, \|\cdot\|_\infty, \varepsilon) \le \left( \frac{6 \tilde{B} \sqrt{|\Omega|}}{\varepsilon} \right)^{|\Omega|}.$$
 - **Note**: Because $0 \in \mathcal{F}_\Omega^B$, every $\varepsilon$-covering number of
   $\mathcal{F}_\Omega^B$ is at least $1$. Whenever $\varepsilon > 6 \tilde{B} \sqrt{|\Omega|}$,
@@ -48,7 +50,7 @@ compiled counterexample and a proved repair in `Papers/arxiv_2106_03880/`.
 
 ### 3. Eigenvalue-Difference Count for $\kappa$-Local Hamiltonians (``, lines 1181–1189 and 1198)
 
-- **Compiled statement (`arXiv:2106.03880v1`)**: Claims for any $\kappa$-local Hamiltonian $H$
+- **Compiled statement (`arXiv:2106.03880v3`)**: Claims for any $\kappa$-local Hamiltonian $H$
   that $|\Delta(H)| \le \frac{2^\kappa(2^\kappa - 1)}{2} + 1$, propagating the halved quantity to
   the multi-gate coordinate bound $|\Omega^{(i)}| \le \bigl(\frac{2^\kappa(2^\kappa - 1)}{2} + 1\bigr)^{N^{(i)}}$
   (lines 1187–1188) and to $T \le 2^{\kappa - 2}(2^\kappa - 1)$ (line 1198).
@@ -75,14 +77,14 @@ compiled counterexample and a proved repair in `Papers/arxiv_2106_03880/`.
 - **Title**: *Encoding-dependent generalization bounds for parametrized quantum circuits*
 - **Author(s)**: Matthias C. Caro, Elies Gil-Fuster, Johannes Jakob Meyer, Jens Eisert, Ryan Sweke
 - **Copyright**: Copyright © 2021 Matthias C. Caro, Elies Gil-Fuster, Johannes Jakob Meyer, Jens Eisert, Ryan Sweke (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.03880 (`arXiv:2106.03880v1`); DOI: https://doi.org/10.22331/q-2021-11-17-582; Quantum 5, 582 (2021)
+- **Source**: https://arxiv.org/abs/2106.03880 (`arXiv:2106.03880v3`); DOI: https://doi.org/10.22331/q-2021-11-17-582; Quantum 5, 582 (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-This formalization targets `arXiv:2106.03880v1` (`draft.tex`) and is verified **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) via the umbrella module `Papers.arxiv_2106_03880` (`Papers/arxiv_2106_03880.lean`).
+This formalization targets `arXiv:2106.03880v3` (`draft.tex`) and is verified **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) via the umbrella module `Papers.arxiv_2106_03880` (`Papers/arxiv_2106_03880.lean`).
 
 - **Formalized**: All formal definitions, constructions, lemmas, propositions, theorems, corollaries, and quantitative remarks in Sections 2, 3, 5, 6, 7, and Appendix A of `draft.tex`, including statistical risk and structural risk minimization (single- and multi-dimensional), data-reuploading PQC Fourier representations, Parseval and general-spectrum $\ell^2$ coefficient bounds, Rademacher-based and covering-number/Dudley generalization and sample complexity bounds (for bounded Lipschitz losses, $\alpha$-Hölder continuous losses, and $\ell^p$-coefficient regimes), encoding-dependent frequency counting bounds (Pauli, half-Pauli, repeated single-Hamiltonian, repeated $\kappa$-local, and arbitrary $\kappa$-local encodings in Table 1), the encoding-dependent PQC generalization corollary (``), and auxiliary empirical-process lemmas (``, ``, ``, ``, ``).
 - **Unconditional resolution of Conjecture ``**: Section 5 conjectures that every PQC function class $\mathcal{F}_{\Theta, \mathcal{D}, M}$ with $\|M\|_\infty \le B$ lies in the strengthened GTP class $\tilde{\mathcal{F}}_\Omega^B$ even when frequencies are non-integer. We prove this conjecture unconditionally under standard Lean axioms (`QuantumCircuitArchitecture.pqcFunctionClass_subset_strengthenedGtpClass` in `QuantumFourier.lean`) using a Bohr ergodic line-mean identity along an irrational slope, and consequently prove the general-spectrum analogues of the PQC generalization bounds (`` parts (b)–(d)) unconditionally as well.

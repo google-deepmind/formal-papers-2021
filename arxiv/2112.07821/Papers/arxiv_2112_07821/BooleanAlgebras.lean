@@ -59,7 +59,7 @@ connectedness criterion for a two-element clopen Boolean algebra.
 
 ## Source correspondence
 
-- `main.tex` (arXiv:2112.07821v1, Section 2, lines 129–239):
+- `main.tex` (arXiv:2112.07821v2, Section 2, lines 129–239):
   - Example 2.4 (lines 150–152): `clopenSubalgebra`, `clopenSubalgebra_def`,
     `mem_clopenSubalgebra`, `clopenSubalgebraOrderIsoClopens`,
     `clopenSubalgebraOrderIsoClopens_apply`, `clopenSubalgebraOrderIsoClopens_symm_apply`.

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shuo Li, "Zeckendorf expansion, Dirichlet
-   series and infinite series involving the infinite Fibonacci word", arXiv:2106.05672 (v1),
+   series and infinite series involving the infinite Fibonacci word", arXiv:2106.05672 (v2),
    https://arxiv.org/abs/2106.05672. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ This module formalizes the combinatorial bridges connecting the Zeckendorf suffi
 `zeckSuffixClass`, the morphic sequence `oeisA270788`, the infinite Fibonacci word `fibWord` and
 its first differences `fibDiff`, direct finite automata with output over Zeckendorf words, the
 Section 5 coefficient sequences `seqR`, `seqT`, `seqS`, and the fractional-part representation of
-`delta n` from `arXiv:2106.05672v1` in Lean with standard axioms.
+`delta n` from `arXiv:2106.05672v2` in Lean with standard axioms.
 
 ## Main declarations
 
@@ -68,7 +68,7 @@ Section 5 coefficient sequences `seqR`, `seqT`, `seqS`, and the fractional-part 
 
 ## Formalization Notes
 
-* In Remark 1 (`arXiv:2106.05672v1`, lines 232–246), the TikZ transition diagram depicts only
+* In Remark 1 (`arXiv:2106.05672v2`, lines 232–246), the TikZ transition diagram depicts only
   three edges (`s_0 --1--> s_0`, `s_0 --0--> s_1`, `s_1 --0--> s_0`), omitting the transition from
   state `1` on input `1`. Unlike the `[MSS16]` automaton (which enters state `1` only after `1`, so
   `(1, 1)` cannot occur in valid Zeckendorf words), this swapped automaton enters state `1` after

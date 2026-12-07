@@ -77,10 +77,11 @@ open scoped Distributions ENNReal Gradient InnerProductSpace NNReal Topology
 theorem orthant_hardy_remainder_of_nonneg_neg_div {n : ℕ} (hn : 2 ≤ n) {p : ℝ} (hp : 2 < p)
     {Ω : Opens (EuclideanSpace ℝ (Fin n))} (hΩ : Ω ≤ firstOrthant n)
     {δ : EuclideanSpace ℝ (Fin n) → ℝ} (hδ_diff : ContDiffOn ℝ 2 δ Ω)
-    (hδ_pos : ∀ x ∈ Ω, 0 < δ x)
+    (hδ_nonneg : ∀ x ∈ Ω, 0 ≤ δ x)
     (hδ_div : HasNonnegNegDistributionalDiv Ω
       (fun x ↦ (coordProd x * (‖∇ δ x‖ ^ (p - 2) / δ x ^ (p - 2))) • ∇ δ x))
-    (φ : 𝓓(Ω, ℝ)) :
+    (φ : 𝓓(Ω, ℝ))
+    (h_int : IntegrableOn (fun x ↦ (‖∇ δ x‖ ^ p / δ x ^ p) * |φ x| ^ p) Ω volume) :
     ((1 / p ^ p) * ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))), invPowSum p x * |φ x| ^ p) +
       ((1 / ((2 : ℝ) ^ (p - 1) - 1)) * (1 / p ^ p) *
         ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))), (‖∇ δ x‖ ^ p / δ x ^ p) * |φ x| ^ p) ≤
@@ -88,14 +89,10 @@ theorem orthant_hardy_remainder_of_nonneg_neg_div {n : ℕ} (hn : 2 ≤ n) {p : 
         ‖∇ (φ : EuclideanSpace ℝ (Fin n) → ℝ) x‖ ^ p := by
   have hp0 : 0 < p := by linarith
   have h1 := orthant_hardy_gradient_remainder_le hn hp.le hΩ φ
-  have h2 := weighted_delta_remainder_le (W := coordProd) hp.le
-    contDiff_coordProd.continuous.continuousOn
-    (fun x hx ↦ (coordProd_pos_of_mem_firstOrthant (hΩ hx)).le)
-    hδ_diff hδ_pos hδ_div (orthantTestMul hΩ p φ)
-  have heq : ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
-        coordProd x * (‖∇ δ x‖ ^ p / δ x ^ p) * |orthantTestMul hΩ p φ x| ^ p =
-      ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))), (‖∇ δ x‖ ^ p / δ x ^ p) * |φ x| ^ p := by
-    refine setIntegral_congr_fun Ω.isOpen.measurableSet fun x hx ↦ ?_
+  have hpt_eq : ∀ x ∈ (Ω : Set (EuclideanSpace ℝ (Fin n))),
+      coordProd x * (‖∇ δ x‖ ^ p / δ x ^ p) * |orthantTestMul hΩ p φ x| ^ p =
+        (‖∇ δ x‖ ^ p / δ x ^ p) * |φ x| ^ p := by
+    intro x hx
     have hxf : x ∈ firstOrthant n := hΩ hx
     have hcp : 0 < coordProd x := coordProd_pos_of_mem_firstOrthant hxf
     rw [orthantTestMul_apply hΩ p φ hxf, abs_mul,
@@ -105,6 +102,18 @@ theorem orthant_hardy_remainder_of_nonneg_neg_div {n : ℕ} (hn : 2 ≤ n) {p : 
     calc coordProd x * (‖∇ δ x‖ ^ p / δ x ^ p) * ((coordProd x)⁻¹ * |φ x| ^ p)
         = (coordProd x * (coordProd x)⁻¹) * ((‖∇ δ x‖ ^ p / δ x ^ p) * |φ x| ^ p) := by ring
       _ = (‖∇ δ x‖ ^ p / δ x ^ p) * |φ x| ^ p := by rw [mul_inv_cancel₀ hcp.ne', one_mul]
+  have hF_int : IntegrableOn
+      (fun x ↦ coordProd x * (‖∇ δ x‖ ^ p / δ x ^ p) * |orthantTestMul hΩ p φ x| ^ p)
+      Ω volume :=
+    h_int.congr_fun (fun x hx ↦ (hpt_eq x hx).symm) Ω.isOpen.measurableSet
+  have h2 := weighted_delta_remainder_le (W := coordProd) hp.le
+    contDiff_coordProd.continuous.continuousOn
+    (fun x hx ↦ (coordProd_pos_of_mem_firstOrthant (hΩ hx)).le)
+    hδ_diff hδ_nonneg hδ_div (orthantTestMul hΩ p φ) hF_int
+  have heq : ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
+        coordProd x * (‖∇ δ x‖ ^ p / δ x ^ p) * |orthantTestMul hΩ p φ x| ^ p =
+      ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))), (‖∇ δ x‖ ^ p / δ x ^ p) * |φ x| ^ p :=
+    setIntegral_congr_fun Ω.isOpen.measurableSet hpt_eq
   have hc_nonneg : 0 ≤ (1 / ((2 : ℝ) ^ (p - 1) - 1)) := by
     have h1 : (1 : ℝ) < (2 : ℝ) ^ (p - 1) := by
       have : (2 : ℝ) ^ (0 : ℝ) < (2 : ℝ) ^ (p - 1) :=
@@ -122,11 +131,14 @@ distributions on `Ω ≤ upperHalfSpace n`. -/
 theorem mazya_remainder_of_nonneg_neg_div {n : ℕ} [NeZero n] (hn : 2 ≤ n) {p : ℝ} (hp : 2 ≤ p)
     {Ω : Opens (EuclideanSpace ℝ (Fin n))} (hΩ : Ω ≤ upperHalfSpace n)
     {δ : EuclideanSpace ℝ (Fin n) → ℝ} (hδ_diff : ContDiffOn ℝ 2 δ Ω)
-    (hδ_pos : ∀ x ∈ Ω, 0 < δ x)
+    (hδ_nonneg : ∀ x ∈ Ω, 0 ≤ δ x)
     (hδ_div : HasNonnegNegDistributionalDiv Ω
       (fun x ↦ (x ⟨n - 1, by omega⟩ ^ (p - 1) * lastTwoSqSum hn x ^ (-1 / 2 : ℝ) *
         (‖∇ δ x‖ ^ (p - 2) / δ x ^ (p - 2))) • ∇ δ x))
-    (φ : 𝓓(Ω, ℝ)) :
+    (φ : 𝓓(Ω, ℝ))
+    (h_int : IntegrableOn
+      (fun x ↦ x ⟨n - 1, by omega⟩ ^ (p - 1) * (‖∇ δ x‖ ^ p / δ x ^ p) * |φ x| ^ p)
+      Ω volume) :
     ((1 / p ^ p) *
         ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
           x ⟨n - 1, by omega⟩ ^ (p - 1) / lastTwoSqSum hn x ^ (p / 2) * |φ x| ^ p) +
@@ -153,13 +165,10 @@ theorem mazya_remainder_of_nonneg_neg_div {n : ℕ} [NeZero n] (hn : 2 ≤ n) {p
     mul_nonneg (Real.rpow_nonneg ((mem_upperHalfSpace_iff x).mp (hΩ hx)).le _)
       (Real.rpow_nonneg (lastTwoSqSum_pos_of_mem_upperHalfSpace hn (hΩ hx)).le _)
   have h1 := mazya_gradient_remainder_le hn hp hΩ φ
-  have h2 := weighted_delta_remainder_le (W := W) hp hW_cont hW_nonneg hδ_diff hδ_pos hδ_div
-    (halfSpaceTestMul hn hΩ p φ)
-  have heq : ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
-        W x * (‖∇ δ x‖ ^ p / δ x ^ p) * |halfSpaceTestMul hn hΩ p φ x| ^ p =
-      ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
+  have hpt_eq : ∀ x ∈ (Ω : Set (EuclideanSpace ℝ (Fin n))),
+      W x * (‖∇ δ x‖ ^ p / δ x ^ p) * |halfSpaceTestMul hn hΩ p φ x| ^ p =
         x ⟨n - 1, by omega⟩ ^ (p - 1) * (‖∇ δ x‖ ^ p / δ x ^ p) * |φ x| ^ p := by
-    refine setIntegral_congr_fun Ω.isOpen.measurableSet fun x hx ↦ ?_
+    intro x hx
     have hxu : x ∈ upperHalfSpace n := hΩ hx
     have hρ : 0 < lastTwoSqSum hn x := lastTwoSqSum_pos_of_mem_upperHalfSpace hn hxu
     rw [halfSpaceTestMul_apply hn hΩ p φ hxu, abs_mul,
@@ -175,6 +184,17 @@ theorem mazya_remainder_of_nonneg_neg_div {n : ℕ} [NeZero n] (hn : 2 ≤ n) {p
             (x ⟨n - 1, by omega⟩ ^ (p - 1) * (‖∇ δ x‖ ^ p / δ x ^ p) * |φ x| ^ p) := by ring
       _ = x ⟨n - 1, by omega⟩ ^ (p - 1) * (‖∇ δ x‖ ^ p / δ x ^ p) * |φ x| ^ p := by
           rw [hρ_inv, one_mul]
+  have hF_int : IntegrableOn
+      (fun x ↦ W x * (‖∇ δ x‖ ^ p / δ x ^ p) * |halfSpaceTestMul hn hΩ p φ x| ^ p)
+      Ω volume :=
+    h_int.congr_fun (fun x hx ↦ (hpt_eq x hx).symm) Ω.isOpen.measurableSet
+  have h2 := weighted_delta_remainder_le (W := W) hp hW_cont hW_nonneg hδ_diff hδ_nonneg hδ_div
+    (halfSpaceTestMul hn hΩ p φ) hF_int
+  have heq : ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
+        W x * (‖∇ δ x‖ ^ p / δ x ^ p) * |halfSpaceTestMul hn hΩ p φ x| ^ p =
+      ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
+        x ⟨n - 1, by omega⟩ ^ (p - 1) * (‖∇ δ x‖ ^ p / δ x ^ p) * |φ x| ^ p :=
+    setIntegral_congr_fun Ω.isOpen.measurableSet hpt_eq
   have hc_nonneg : 0 ≤ (1 / ((2 : ℝ) ^ (p - 1) - 1)) := by
     have h1 : (1 : ℝ) < (2 : ℝ) ^ (p - 1) := by
       have : (2 : ℝ) ^ (0 : ℝ) < (2 : ℝ) ^ (p - 1) :=
@@ -828,6 +848,30 @@ private lemma upperHalfSpace_ne_zero {n : ℕ} [NeZero n] {x : EuclideanSpace �
   have hpos := (mem_upperHalfSpace_iff x).mp hx
   simp [h0] at hpos
 
+private lemma integrableOn_mul_abs_rpow_of_continuousOn {n : ℕ}
+    {Ω : Opens (EuclideanSpace ℝ (Fin n))} {w : EuclideanSpace ℝ (Fin n) → ℝ}
+    (hw : ContinuousOn w Ω) {q : ℝ} (hq : 0 < q) (φ : 𝓓(Ω, ℝ)) :
+    IntegrableOn (fun x : EuclideanSpace ℝ (Fin n) ↦ w x * |φ x| ^ q) Ω volume := by
+  let E := EuclideanSpace ℝ (Fin n)
+  let g : E → ℝ := fun x ↦ w x * |φ x| ^ q
+  have hsupp : Function.support g ⊆ tsupport (φ : E → ℝ) := fun x hx ↦ by
+    by_contra hnot
+    apply hx
+    have h0 : φ x = 0 := image_eq_zero_of_notMem_tsupport hnot
+    dsimp only [g]
+    rw [h0, abs_zero, Real.zero_rpow hq.ne', mul_zero]
+  have hts : tsupport g ⊆ (Ω : Set E) :=
+    (closure_minimal hsupp (isClosed_tsupport _)).trans φ.tsupport_subset
+  have hcomp : HasCompactSupport g := HasCompactSupport.of_support_subset_isCompact
+    φ.hasCompactSupport hsupp
+  have hcont : ContinuousOn g Ω :=
+    hw.mul (((φ.contDiff.continuous.abs).rpow_const fun _ ↦ Or.inr hq.le).continuousOn)
+  have hg_int_ts : Integrable g (volume.restrict (tsupport g)) :=
+    ((hcont.mono hts).integrableOn_compact hcomp).integrable
+  have hg_int : Integrable g volume :=
+    (integrableOn_iff_integrable_of_support_subset (subset_tsupport g)).mp hg_int_ts
+  exact hg_int.integrableOn
+
 /-- Orthant Hardy-Poincaré inequality on `orthantBall n R` for `2 < p < n` and
 `R = ((2n - 1) / n) (2^{p-1} - 1)^{-1/p}`. -/
 theorem orthant_hardy_poincare_ball_le {n : ℕ} {p R : ℝ} (hp : 2 < p) (hpn : p < (n : ℝ))
@@ -859,10 +903,15 @@ theorem orthant_hardy_poincare_ball_le {n : ℕ} {p R : ℝ} (hp : 2 < p) (hpn :
     (contDiff_coordProd.contDiffOn.of_le (by simp))
     (fun x hx ↦ (coordProd_pos_of_mem_firstOrthant ((orthantBall_le_firstOrthant n R) hx)).le)
     (fun x _ ↦ euler_coordProd x)
+  have hint_rem : IntegrableOn
+      (fun x ↦ (‖∇ (fun y ↦ Real.exp (-c * ‖y‖)) x‖ ^ p / Real.exp (-c * ‖x‖) ^ p) * |φ x| ^ p)
+      (orthantBall n R) volume :=
+    (integrableOn_mul_abs_rpow_of_continuousOn continuousOn_const hp0 φ).congr_fun
+      (fun x hx ↦ by dsimp; rw [hdiv.2 x hx]) (orthantBall n R).isOpen.measurableSet
   have hmain := orthant_hardy_remainder_of_nonneg_neg_div hn hp (orthantBall_le_firstOrthant n R)
     ((((contDiffOn_const (c := -c)).mul contDiffOn_norm_sq_sub_origin).exp).mono
       (fun x hx ↦ orthantBall_ne_zero hp hpn hx) |>.of_le (by simp))
-    (fun _ _ ↦ Real.exp_pos _) hdiv.1 φ
+    (fun _ _ ↦ (Real.exp_pos _).le) hdiv.1 φ hint_rem
   have hc_pow : c ^ p = ((2 : ℝ) ^ (p - 1) - 1) * (n : ℝ) ^ p := by
     dsimp [c]
     rw [Real.mul_rpow (Real.rpow_nonneg h2p.le _) (by positivity),
@@ -952,12 +1001,30 @@ theorem orthant_hardy_leray_ball_le {n : ℕ} {p R : ℝ} (hp : 2 < p) (hpn : p 
       rw [heq]; exact (Real.contDiffAt_log.2 hxn.ne').neg
     have hpos_log : 0 < Real.log (1 / ‖x‖) := Real.log_pos ((one_lt_div hxn).mpr hlt1)
     exact ((hlog_cd.rpow_const_of_ne hpos_log.ne').comp x hnorm_cd).contDiffWithinAt
+  have hint_rem : IntegrableOn
+      (fun x ↦ (‖∇ (fun y ↦ Real.log (1 / ‖y‖) ^ c) x‖ ^ p / (Real.log (1 / ‖x‖) ^ c) ^ p) *
+        |φ x| ^ p)
+      (orthantBall n R) volume := by
+    have hw : ContinuousOn (fun x : EuclideanSpace ℝ (Fin n) ↦
+        c ^ p / (‖x‖ ^ p * Real.log (1 / ‖x‖) ^ p)) (orthantBall n R) := by
+      refine continuousOn_const.div ?_ fun x hx ↦ ?_
+      · exact (continuous_norm.continuousOn.rpow_const fun _ _ ↦ Or.inr hp0.le).mul
+          (((continuousOn_const.div continuous_norm.continuousOn fun x hx ↦
+            (norm_pos_iff.mpr (orthantBall_ne_zero hp hpn hx)).ne').log fun x hx ↦ by
+            have hxn : 0 < ‖x‖ := norm_pos_iff.mpr (orthantBall_ne_zero hp hpn hx)
+            exact (div_pos one_pos hxn).ne').rpow_const fun _ _ ↦ Or.inr hp0.le)
+      · have hxn : 0 < ‖x‖ := norm_pos_iff.mpr (orthantBall_ne_zero hp hpn hx)
+        have hlt1 : ‖x‖ < 1 := (((mem_orthantBall_iff x).mp hx).1).trans hR_lt1
+        have hlog : 0 < Real.log (1 / ‖x‖) := Real.log_pos ((one_lt_div hxn).mpr hlt1)
+        exact mul_ne_zero (Real.rpow_pos_of_pos hxn p).ne' (Real.rpow_pos_of_pos hlog p).ne'
+    exact (integrableOn_mul_abs_rpow_of_continuousOn hw hp0 φ).congr_fun
+      (fun x hx ↦ by dsimp; rw [hdiv.2 x hx]) (orthantBall n R).isOpen.measurableSet
   have hmain := orthant_hardy_remainder_of_nonneg_neg_div hn hp (orthantBall_le_firstOrthant n R)
     hδ_diff (fun x hx ↦ by
       have hxn : 0 < ‖x‖ := norm_pos_iff.mpr (orthantBall_ne_zero hp hpn hx)
       have hlt1 : ‖x‖ < 1 := (((mem_orthantBall_iff x).mp hx).1).trans hR_lt1
-      exact Real.rpow_pos_of_pos (Real.log_pos ((one_lt_div hxn).mpr hlt1)) _)
-    hdiv.1 φ
+      exact (Real.rpow_pos_of_pos (Real.log_pos ((one_lt_div hxn).mpr hlt1)) _).le)
+    hdiv.1 φ hint_rem
   have hc_pow : c ^ p = ((2 : ℝ) ^ (p - 1) - 1) * (p - 1) ^ p := by
     dsimp [c]
     rw [Real.mul_rpow (Real.rpow_nonneg h2p.le _) (by linarith),
@@ -1017,8 +1084,15 @@ theorem orthant_hardy_radial_remainder_le {n : ℕ} {p : ℝ} (hp : 2 < p) (hpn 
       (contDiffOn_norm_sq_sub_origin.contDiffAt
         (isOpen_compl_singleton.mem_nhds (hΩ_nz x hx))).of_le (by simp)
     exact ((contDiffAt_id.rpow_const_of_ne hxn.ne').comp x hnorm_cd).contDiffWithinAt
+  have hint_rem : IntegrableOn
+      (fun x ↦ (‖∇ (fun y ↦ ‖y‖ ^ (-α)) x‖ ^ p / (‖x‖ ^ (-α)) ^ p) * |φ x| ^ p) Ω volume := by
+    have hw : ContinuousOn (fun x : EuclideanSpace ℝ (Fin n) ↦ α ^ p / ‖x‖ ^ p) Ω :=
+      continuousOn_const.div (continuous_norm.continuousOn.rpow_const fun _ _ ↦ Or.inr hp0.le)
+        fun x hx ↦ (Real.rpow_pos_of_pos (norm_pos_iff.mpr (hΩ_nz x hx)) p).ne'
+    exact (integrableOn_mul_abs_rpow_of_continuousOn hw hp0 φ).congr_fun
+      (fun x hx ↦ by dsimp; rw [hdiv.2 x hx]) Ω.isOpen.measurableSet
   have hmain := orthant_hardy_remainder_of_nonneg_neg_div hn hp hΩ hδ_diff
-    (fun x hx ↦ Real.rpow_pos_of_pos (norm_pos_iff.mpr (hΩ_nz x hx)) _) hdiv.1 φ
+    (fun x hx ↦ (Real.rpow_pos_of_pos (norm_pos_iff.mpr (hΩ_nz x hx)) _).le) hdiv.1 φ hint_rem
   have hα_pow : α ^ p = ((2 : ℝ) ^ (p - 1) - 1) * ((n : ℝ) - p) ^ p := by
     dsimp [α]
     rw [Real.mul_rpow (by linarith) (Real.rpow_nonneg h2p.le _),
@@ -1060,18 +1134,17 @@ private lemma mazyaWeight_contDiffOn {n : ℕ} [NeZero n] (hn : 2 ≤ n) (p : �
 theorem mazya_poincare_ball_le {n : ℕ} [NeZero n] {p R : ℝ} (hp : 2 < p) (hpn : p < (n : ℝ))
     (hR : R = ((n : ℝ) + p - 3) / ((n : ℝ) * ((2 : ℝ) ^ (p - 1) - 1) ^ (1 / p)))
     (φ : 𝓓(halfSpaceBall n R, ℝ)) :
-    have hn : 2 ≤ n := by
-      have h2n : (2 : ℝ) < (n : ℝ) := hp.trans hpn
-      exact_mod_cast h2n.le
     ((1 / p ^ p) *
         ∫ x in (halfSpaceBall n R : Set (EuclideanSpace ℝ (Fin n))),
-          x ⟨n - 1, by omega⟩ ^ (p - 1) / lastTwoSqSum hn x ^ (p / 2) * |φ x| ^ p) +
+          x ⟨n - 1, Nat.sub_lt (NeZero.pos n) one_pos⟩ ^ (p - 1) /
+            lastTwoSqSum (by exact_mod_cast (hp.trans hpn).le : 2 ≤ n) x ^ (p / 2) * |φ x| ^ p) +
       (((n : ℝ) / p) ^ p *
         ∫ x in (halfSpaceBall n R : Set (EuclideanSpace ℝ (Fin n))),
-          x ⟨n - 1, by omega⟩ ^ (p - 1) * |φ x| ^ p) ≤
+          x ⟨n - 1, Nat.sub_lt (NeZero.pos n) one_pos⟩ ^ (p - 1) * |φ x| ^ p) ≤
       ∫ x in (halfSpaceBall n R : Set (EuclideanSpace ℝ (Fin n))),
-        x ⟨n - 1, by omega⟩ ^ (p - 1) * ‖∇ (φ : EuclideanSpace ℝ (Fin n) → ℝ) x‖ ^ p := by
-  intro hn
+        x ⟨n - 1, Nat.sub_lt (NeZero.pos n) one_pos⟩ ^ (p - 1) *
+          ‖∇ (φ : EuclideanSpace ℝ (Fin n) → ℝ) x‖ ^ p := by
+  have hn : 2 ≤ n := by exact_mod_cast (hp.trans hpn).le
   have hp0 : 0 < p := by linarith
   have h2p : 0 < (2 : ℝ) ^ (p - 1) - 1 := two_rpow_sub_one_pos hp
   let c : ℝ := ((2 : ℝ) ^ (p - 1) - 1) ^ (1 / p) * (n : ℝ)
@@ -1093,11 +1166,22 @@ theorem mazya_poincare_ball_le {n : ℕ} [NeZero n] {p R : ℝ} (hp : 2 < p) (hp
       (Real.rpow_nonneg (lastTwoSqSum_pos_of_mem_upperHalfSpace hn
         ((halfSpaceBall_le_upperHalfSpace n R) hx)).le _))
     (fun x hx ↦ euler_mazyaWeight hn ((halfSpaceBall_le_upperHalfSpace n R) hx))
+  have hint_rem : IntegrableOn
+      (fun x ↦ x ⟨n - 1, by omega⟩ ^ (p - 1) *
+        (‖∇ (fun y ↦ Real.exp (-c * ‖y‖)) x‖ ^ p / Real.exp (-c * ‖x‖) ^ p) * |φ x| ^ p)
+      (halfSpaceBall n R) volume := by
+    have hw : ContinuousOn (fun x : EuclideanSpace ℝ (Fin n) ↦
+        x ⟨n - 1, by omega⟩ ^ (p - 1) * c ^ p) (halfSpaceBall n R) :=
+      ((EuclideanSpace.proj (𝕜 := ℝ) (⟨n - 1, by omega⟩ : Fin n)).continuous.continuousOn.rpow_const
+        fun x hx ↦ Or.inl ((mem_upperHalfSpace_iff x).mp
+          ((halfSpaceBall_le_upperHalfSpace n R) hx)).ne').mul continuousOn_const
+    exact (integrableOn_mul_abs_rpow_of_continuousOn hw hp0 φ).congr_fun
+      (fun x hx ↦ by dsimp; rw [hdiv.2 x hx]) (halfSpaceBall n R).isOpen.measurableSet
   have hmain := mazya_remainder_of_nonneg_neg_div hn hp.le (halfSpaceBall_le_upperHalfSpace n R)
     ((((contDiffOn_const (c := -c)).mul contDiffOn_norm_sq_sub_origin).exp).mono
       (fun x hx ↦ upperHalfSpace_ne_zero ((halfSpaceBall_le_upperHalfSpace n R) hx)) |>.of_le
       (by simp))
-    (fun _ _ ↦ Real.exp_pos _) hdiv.1 φ
+    (fun _ _ ↦ (Real.exp_pos _).le) hdiv.1 φ hint_rem
   have hc_pow : c ^ p = ((2 : ℝ) ^ (p - 1) - 1) * (n : ℝ) ^ p := by
     dsimp [c]
     rw [Real.mul_rpow (Real.rpow_nonneg h2p.le _) (by positivity),
@@ -1127,18 +1211,18 @@ theorem mazya_poincare_ball_le {n : ℕ} [NeZero n] {p R : ℝ} (hp : 2 < p) (hp
 theorem mazya_leray_ball_le {n : ℕ} [NeZero n] {p R : ℝ} (hp : 2 < p) (hpn : p < (n : ℝ))
     (hR : R = Real.exp ((1 - p) * (((2 : ℝ) ^ (p - 1) - 1) ^ (1 / p) - 1) / ((n : ℝ) - 2)))
     (φ : 𝓓(halfSpaceBall n R, ℝ)) :
-    have hn : 2 ≤ n := by
-      have h2n : (2 : ℝ) < (n : ℝ) := hp.trans hpn
-      exact_mod_cast h2n.le
     ((1 / p ^ p) *
         ∫ x in (halfSpaceBall n R : Set (EuclideanSpace ℝ (Fin n))),
-          x ⟨n - 1, by omega⟩ ^ (p - 1) / lastTwoSqSum hn x ^ (p / 2) * |φ x| ^ p) +
+          x ⟨n - 1, Nat.sub_lt (NeZero.pos n) one_pos⟩ ^ (p - 1) /
+            lastTwoSqSum (by exact_mod_cast (hp.trans hpn).le : 2 ≤ n) x ^ (p / 2) * |φ x| ^ p) +
       (((p - 1) / p) ^ p *
         ∫ x in (halfSpaceBall n R : Set (EuclideanSpace ℝ (Fin n))),
-          x ⟨n - 1, by omega⟩ ^ (p - 1) * |φ x| ^ p / (‖x‖ ^ p * Real.log (1 / ‖x‖) ^ p)) ≤
+          x ⟨n - 1, Nat.sub_lt (NeZero.pos n) one_pos⟩ ^ (p - 1) * |φ x| ^ p /
+            (‖x‖ ^ p * Real.log (1 / ‖x‖) ^ p)) ≤
       ∫ x in (halfSpaceBall n R : Set (EuclideanSpace ℝ (Fin n))),
-        x ⟨n - 1, by omega⟩ ^ (p - 1) * ‖∇ (φ : EuclideanSpace ℝ (Fin n) → ℝ) x‖ ^ p := by
-  intro hn
+        x ⟨n - 1, Nat.sub_lt (NeZero.pos n) one_pos⟩ ^ (p - 1) *
+          ‖∇ (φ : EuclideanSpace ℝ (Fin n) → ℝ) x‖ ^ p := by
+  have hn : 2 ≤ n := by exact_mod_cast (hp.trans hpn).le
   have hp0 : 0 < p := by linarith
   have h2p : 0 < (2 : ℝ) ^ (p - 1) - 1 := two_rpow_sub_one_pos hp
   have h2p_gt1 : 1 < (2 : ℝ) ^ (p - 1) - 1 := by
@@ -1199,13 +1283,40 @@ theorem mazya_leray_ball_le {n : ℕ} [NeZero n] {p R : ℝ} (hp : 2 < p) (hpn :
       rw [heq]; exact (Real.contDiffAt_log.2 hxn.ne').neg
     have hpos_log : 0 < Real.log (1 / ‖x‖) := Real.log_pos ((one_lt_div hxn).mpr hlt1)
     exact ((hlog_cd.rpow_const_of_ne hpos_log.ne').comp x hnorm_cd).contDiffWithinAt
+  have hint_rem : IntegrableOn
+      (fun x ↦ x ⟨n - 1, by omega⟩ ^ (p - 1) *
+        (‖∇ (fun y ↦ Real.log (1 / ‖y‖) ^ c) x‖ ^ p / (Real.log (1 / ‖x‖) ^ c) ^ p) *
+        |φ x| ^ p)
+      (halfSpaceBall n R) volume := by
+    have hw1 : ContinuousOn (fun x : EuclideanSpace ℝ (Fin n) ↦
+        x ⟨n - 1, by omega⟩ ^ (p - 1)) (halfSpaceBall n R) :=
+      (EuclideanSpace.proj (𝕜 := ℝ) (⟨n - 1, by omega⟩ : Fin n)).continuous.continuousOn.rpow_const
+        fun x hx ↦ Or.inl ((mem_upperHalfSpace_iff x).mp
+          ((halfSpaceBall_le_upperHalfSpace n R) hx)).ne'
+    have hw2 : ContinuousOn (fun x : EuclideanSpace ℝ (Fin n) ↦
+        c ^ p / (‖x‖ ^ p * Real.log (1 / ‖x‖) ^ p)) (halfSpaceBall n R) := by
+      refine continuousOn_const.div ?_ fun x hx ↦ ?_
+      · exact (continuous_norm.continuousOn.rpow_const fun _ _ ↦ Or.inr hp0.le).mul
+          (((continuousOn_const.div continuous_norm.continuousOn fun x hx ↦
+            (norm_pos_iff.mpr (upperHalfSpace_ne_zero
+              ((halfSpaceBall_le_upperHalfSpace n R) hx))).ne').log fun x hx ↦ by
+            have hxn : 0 < ‖x‖ := norm_pos_iff.mpr
+              (upperHalfSpace_ne_zero ((halfSpaceBall_le_upperHalfSpace n R) hx))
+            exact (div_pos one_pos hxn).ne').rpow_const fun _ _ ↦ Or.inr hp0.le)
+      · have hxn : 0 < ‖x‖ := norm_pos_iff.mpr
+          (upperHalfSpace_ne_zero ((halfSpaceBall_le_upperHalfSpace n R) hx))
+        have hlt1 : ‖x‖ < 1 := (((mem_halfSpaceBall_iff x).mp hx).1).trans hR_lt1
+        have hlog : 0 < Real.log (1 / ‖x‖) := Real.log_pos ((one_lt_div hxn).mpr hlt1)
+        exact mul_ne_zero (Real.rpow_pos_of_pos hxn p).ne' (Real.rpow_pos_of_pos hlog p).ne'
+    exact (integrableOn_mul_abs_rpow_of_continuousOn (hw1.mul hw2) hp0 φ).congr_fun
+      (fun x hx ↦ by dsimp; rw [hdiv.2 x hx, mul_assoc]) (halfSpaceBall n R).isOpen.measurableSet
   have hmain := mazya_remainder_of_nonneg_neg_div hn hp.le (halfSpaceBall_le_upperHalfSpace n R)
     hδ_diff (fun x hx ↦ by
       have hxn : 0 < ‖x‖ :=
         norm_pos_iff.mpr (upperHalfSpace_ne_zero ((halfSpaceBall_le_upperHalfSpace n R) hx))
       have hlt1 : ‖x‖ < 1 := (((mem_halfSpaceBall_iff x).mp hx).1).trans hR_lt1
-      exact Real.rpow_pos_of_pos (Real.log_pos ((one_lt_div hxn).mpr hlt1)) _)
-    hdiv.1 φ
+      exact (Real.rpow_pos_of_pos (Real.log_pos ((one_lt_div hxn).mpr hlt1)) _).le)
+    hdiv.1 φ hint_rem
   have hc_pow : c ^ p = ((2 : ℝ) ^ (p - 1) - 1) * (p - 1) ^ p := by
     dsimp [c]
     rw [Real.mul_rpow (Real.rpow_nonneg h2p.le _) (by linarith),
@@ -1237,18 +1348,18 @@ theorem mazya_leray_ball_le {n : ℕ} [NeZero n] {p R : ℝ} (hp : 2 < p) (hpn :
 theorem mazya_radial_remainder_le {n : ℕ} [NeZero n] {p : ℝ} (hnp : (n : ℝ) / 2 + 1 ≤ p)
     (hpn : p < (n : ℝ)) {Ω : Opens (EuclideanSpace ℝ (Fin n))} (hΩ : Ω ≤ upperHalfSpace n)
     (φ : 𝓓(Ω, ℝ)) :
-    have hn : 2 ≤ n := by
-      have h2n : (2 : ℝ) < (n : ℝ) := by linarith
-      exact_mod_cast h2n.le
     ((1 / p ^ p) *
         ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
-          x ⟨n - 1, by omega⟩ ^ (p - 1) / lastTwoSqSum hn x ^ (p / 2) * |φ x| ^ p) +
+          x ⟨n - 1, Nat.sub_lt (NeZero.pos n) one_pos⟩ ^ (p - 1) /
+            lastTwoSqSum (by exact_mod_cast (by linarith : (2 : ℝ) < (n : ℝ)).le : 2 ≤ n) x ^
+              (p / 2) * |φ x| ^ p) +
       ((((n : ℝ) - p) / p) ^ p *
         ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
-          x ⟨n - 1, by omega⟩ ^ (p - 1) * |φ x| ^ p / ‖x‖ ^ p) ≤
+          x ⟨n - 1, Nat.sub_lt (NeZero.pos n) one_pos⟩ ^ (p - 1) * |φ x| ^ p / ‖x‖ ^ p) ≤
       ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
-        x ⟨n - 1, by omega⟩ ^ (p - 1) * ‖∇ (φ : EuclideanSpace ℝ (Fin n) → ℝ) x‖ ^ p := by
-  intro hn
+        x ⟨n - 1, Nat.sub_lt (NeZero.pos n) one_pos⟩ ^ (p - 1) *
+          ‖∇ (φ : EuclideanSpace ℝ (Fin n) → ℝ) x‖ ^ p := by
+  have hn : 2 ≤ n := by exact_mod_cast (by linarith : (2 : ℝ) < (n : ℝ)).le
   have hp2 : 2 < p := by linarith
   have hp0 : 0 < p := by linarith
   have h2p : 0 < (2 : ℝ) ^ (p - 1) - 1 := two_rpow_sub_one_pos hp2
@@ -1273,9 +1384,22 @@ theorem mazya_radial_remainder_le {n : ℕ} [NeZero n] {p : ℝ} (hnp : (n : ℝ
       (contDiffOn_norm_sq_sub_origin.contDiffAt
         (isOpen_compl_singleton.mem_nhds hnz)).of_le (by simp)
     exact ((contDiffAt_id.rpow_const_of_ne hxn.ne').comp x hnorm_cd).contDiffWithinAt
+  have hint_rem : IntegrableOn
+      (fun x ↦ x ⟨n - 1, by omega⟩ ^ (p - 1) *
+        (‖∇ (fun y ↦ ‖y‖ ^ (-α)) x‖ ^ p / (‖x‖ ^ (-α)) ^ p) * |φ x| ^ p) Ω volume := by
+    have hw1 : ContinuousOn (fun x : EuclideanSpace ℝ (Fin n) ↦
+        x ⟨n - 1, by omega⟩ ^ (p - 1)) Ω :=
+      (EuclideanSpace.proj (𝕜 := ℝ) (⟨n - 1, by omega⟩ : Fin n)).continuous.continuousOn.rpow_const
+        fun x hx ↦ Or.inl ((mem_upperHalfSpace_iff x).mp (hΩ hx)).ne'
+    have hw2 : ContinuousOn (fun x : EuclideanSpace ℝ (Fin n) ↦ α ^ p / ‖x‖ ^ p) Ω :=
+      continuousOn_const.div (continuous_norm.continuousOn.rpow_const fun _ _ ↦ Or.inr hp0.le)
+        fun x hx ↦ (Real.rpow_pos_of_pos (norm_pos_iff.mpr (upperHalfSpace_ne_zero (hΩ hx)))
+          p).ne'
+    exact (integrableOn_mul_abs_rpow_of_continuousOn (hw1.mul hw2) hp0 φ).congr_fun
+      (fun x hx ↦ by dsimp; rw [hdiv.2 x hx, mul_assoc]) Ω.isOpen.measurableSet
   have hmain := mazya_remainder_of_nonneg_neg_div hn hp2.le hΩ hδ_diff
-    (fun x hx ↦ Real.rpow_pos_of_pos (norm_pos_iff.mpr (upperHalfSpace_ne_zero (hΩ hx))) _)
-    hdiv.1 φ
+    (fun x hx ↦ (Real.rpow_pos_of_pos (norm_pos_iff.mpr (upperHalfSpace_ne_zero (hΩ hx))) _).le)
+    hdiv.1 φ hint_rem
   have hα_pow : α ^ p = ((2 : ℝ) ^ (p - 1) - 1) * ((n : ℝ) - p) ^ p := by
     dsimp [α]
     rw [Real.mul_rpow (by linarith) (Real.rpow_nonneg h2p.le _),

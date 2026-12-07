@@ -1,5 +1,7 @@
 # Discrepancy Values of Matrices and Bounding Norms of Commutators (`arXiv:2111.11855v3`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Pourya Habib Zadeh and Suvrit Sra, *Introducing Discrepancy Values of
 Matrices with Application to Bounding Norms of Commutators* (`arXiv:2111.11855v3`, *Linear
 Algebra and its Applications*, 2022, DOI: `https://doi.org/10.1016/j.laa.2022.06.026`).

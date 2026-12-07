@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sven Puchinger, Johan Rosenkilde, Grigory
-   Solomatov, "Improved Power Decoding of Algebraic Geometry Codes", arXiv:2105.00178 (v1),
+   Solomatov, "Improved Power Decoding of Algebraic Geometry Codes", arXiv:2105.00178 (v2),
    https://arxiv.org/abs/2105.00178. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -13,10 +13,11 @@ module
 public import Mathlib.FieldTheory.Finite.GaloisField
 public import Papers.arxiv_2105_00178.DecodingRadius
 public import Papers.arxiv_2105_00178.GarciaStichtenoth
-public import Papers.arxiv_2105_00178.Hermitian
 public import Papers.arxiv_2105_00178.Suzuki
+public import TauCeti.FieldTheory.FunctionField.Hermitian.Basic
 
 import PaperLib.FieldTheory.FunctionField.GoppaCode
+import Papers.arxiv_2105_00178.Hermitian
 import TauCeti.FieldTheory.FunctionField.Consequences.HighDegree
 
 /-!
@@ -45,7 +46,7 @@ proved under standard Lean axioms.
 
 ## Source correspondence
 
-- `power-decoding-ag.tex` (`arXiv:2105.00178v1`):
+- `power-decoding-ag.tex` (`arXiv:2105.00178v2`):
   - Section 6, Table 1 Rows 1–2 (`H_4` over `𝔽_{4²}`): `hermitian_H4_table1`.
   - Section 6, Table 1 Rows 3–4 (`H_5` over `𝔽_{5²}`): `hermitian_H5_table1`.
   - Section 6, Table 1 Rows 5–8 (`S_1` over `𝔽_{2⁴}`): `suzuki_S1_table1`.

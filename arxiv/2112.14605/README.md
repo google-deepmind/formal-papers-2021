@@ -1,5 +1,7 @@
 # On the Relational Translation Method for Propositional Modal Logics
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Jian Zhang, *"On the Relational Translation Method for Propositional Modal Logics"* (`arXiv:2112.14605`, 2021).
 
 All theorems, countermodels, decidability proofs, and temporal logic results are formalized unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero megatheorems.
@@ -9,7 +11,7 @@ All theorems, countermodels, decidability proofs, and temporal logic results are
 - **Title**: *On the Relational Translation Method for Propositional Modal Logics*
 - **Author(s)**: Jian Zhang
 - **Copyright**: Copyright © 2021 Jian Zhang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.14605 (`arXiv:2112.14605`)
+- **Source**: https://arxiv.org/abs/2112.14605 (`arXiv:2112.14605v1`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

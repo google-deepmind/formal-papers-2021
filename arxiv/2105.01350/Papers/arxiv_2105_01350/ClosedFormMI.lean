@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Onur Günlü, Ueli Maurer, João Ribeiro,
-   "Effects of Quantization on the Multiple-Round Secret-Key Capacity", arXiv:2105.01350 (v1),
+   "Effects of Quantization on the Multiple-Round Secret-Key Capacity", arXiv:2105.01350 (v3),
    https://arxiv.org/abs/2105.01350. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
 # Closed-Form Evaluation and Positivity of `I(X_q; Y_q | Z_q)`
 
 This module defines the base-2 binary entropy `H_b(p)` and the rational crossover probabilities
-of Section III of Günlü, Maurer, and Ribeiro (`arXiv:2105.01350v1`), establishes the bit-flip
+of Section III of Günlü, Maurer, and Ribeiro (`arXiv:2105.01350v3`), establishes the bit-flip
 symmetry `I(X_q; Y_q | Z_q) = I(X_q; Y_q | Z_q = +w)` (Eq. (8), line 1), derives the exact
 closed-form evaluation of `I(X_q; Y_q | Z_q)` (Eq. (8)), and proves strict positivity for all
 `w > 0, Q > 0`, all under standard Lean axioms.
@@ -37,7 +37,7 @@ closed-form evaluation of `I(X_q; Y_q | Z_q)` (Eq. (8)), and proves strict posit
 
 ## Source correspondence
 
-- `arXiv:2105.01350v1`, Section III (``), Eq. (8)
+- `arXiv:2105.01350v3`, Section III (``), Eq. (8)
   (``).
 
 ## Formalization Notes

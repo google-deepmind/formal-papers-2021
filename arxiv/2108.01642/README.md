@@ -1,5 +1,7 @@
 # Separating Topological Recurrence from Measurable Recurrence (`arXiv:2108.01642v4`)
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of John T. Griesmer, *Separating topological recurrence from measurable recurrence: exposition and extension of Kriz's example* (`arXiv:2108.01642v4`).
 
 ## Formalization Notes

@@ -19,7 +19,7 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 # Connecting Relative Algebraic Closure to the Tropical Complex Hyperfield
 
 This module formalizes Subsection 2.5 (*Connecting RAC to `𝕋ℂ`*) of James Maxwell,
-*Generalising Kapranov's theorem for tropical geometry over hyperfields* (`arXiv:2108.01524v2`,
+*Generalising Kapranov's theorem for tropical geometry over hyperfields* (`arXiv:2108.01524v3`,
 *Journal of Algebra* 637 (2024)), proving root characterizations over `TropComplex` and
 `MaxTropHyper`, establishing that the logarithmic-modulus hyperfield homomorphism
 `eta : TropComplex → MaxTropHyper ℝ` is relatively algebraically closed (RAC), deducing that
@@ -54,7 +54,7 @@ All declarations in this module are proved under standard Lean axioms.
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2108.01524v2`, Subsection 2.5, lines 434–529):
+`main.tex` (`arXiv:2108.01524v3`, Subsection 2.5, lines 434–529):
 - `\label{TCroots}` (Proposition 2.28): `eval_tropComplex_eq_haddLeft_of_max_Icc`,
   `mem_variety_tropComplex_iff_of_max_Icc`, `mem_variety_tropComplex_of_max_Icc`.
 - `\label{prop:trop_roots}` (Proposition 2.29):

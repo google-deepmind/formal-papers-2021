@@ -26,7 +26,7 @@ import TauCeti.Analysis.Matrix.EuclideanLin
 
 This module formalizes the linear-algebraic and probabilistic background and convergence guarantees
 for Randomized Kaczmarz (RK) and Randomized Extended Kaczmarz (REK) from Sections 1 and 2 of
-Jarman, Mankovich, and Moorman (`arXiv:2110.05605v1`), proved under standard Lean axioms.
+Jarman, Mankovich, and Moorman (`arXiv:2110.05605v2`), proved under standard Lean axioms.
 
 ## Main declarations
 

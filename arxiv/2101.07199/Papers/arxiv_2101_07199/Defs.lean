@@ -55,7 +55,7 @@ Igor Protasov, *Selectors of discrete coarse spaces* (`arXiv:2101.07199`):
 
 ## Source correspondence
 
-- `main.tex` (arXiv:2101.07199v1):
+- `main.tex` (arXiv:2101.07199v3):
   - Section 1, lines 140–159: hyperballean `X^\flat`, selectors, 2-selectors, discrete coarse
     spaces `X_ℬ`, and coincidence of discrete connected coarse spaces with `X_ℬ`.
   - Section 2, lines 167–194: right/left well-ordered and bounded linear orders, interval bornology

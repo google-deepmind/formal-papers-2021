@@ -1,5 +1,7 @@
 # Numerical Viscosity Solutions to Hamilton--Jacobi Equations via a Carleman Estimate and the Convexification Method (`arXiv:2104.05870v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *Numerical viscosity solutions to Hamilton-Jacobi equations via a Carleman estimate and the convexification method*
@@ -46,35 +48,6 @@ All formalized definitions, positive theorems, repaired claims, and counterexamp
   (`F_test5_repaired`). Experimental timings, MATLAB `fmincon` runs, and empirical error
   plots/tables (Figures 1--6, Tables 1--5) lie outside formal mathematical theorems.
 
-## Refuted Key Results
-
-Literal Theorem 2.1 and Remark 2.1 of `arXiv:2104.05870v2` are false as stated under the paper's
-standing hypotheses (`VanishingViscosityAssumptions` and $\Omega = (-R, R)^d$):
-
-- **Theorem 2.1** (`paper-revision-no_color.tex:386-406`, `arXiv:2104.05870v2`):
-  refuted by `Papers.arxiv_2104_05870.theorem2_1_noncoercive_counterexample` (in $d = 1$ with
-  $F(x, s, p) = s - \|p\|^2 - 1$, $f \equiv 0$, satisfying Assumption 2.1 yet admitting unique
-  viscosity solution $u \equiv 1$ bounded away from $0$ in $L^\infty$ for every boundary-matching
-  $u^\epsilon \in C([-1, 1])$), `Papers.arxiv_2104_05870.remark2_1_counterexample` (in $d = 1$
-  with $F(x, s, p) = s - 1$, $f \equiv 0$, where the unique viscous solution
-  $u^\epsilon(x) = 1 - \cosh(x/\sqrt{\epsilon})/\cosh(1/\sqrt{\epsilon}) \in C^\infty([-1, 1])$
-  satisfies $\|u^\epsilon - u\|_{L^\infty(\Omega)} = 1$ for all $\epsilon > 0$), and
-  `Papers.arxiv_2104_05870.theorem2_1_corner_counterexample` (in $d \ge 2$ with coercive
-  $F(\mathbf{x}, s, \mathbf{p}) = s + \|\mathbf{p}\|^2 - 1$, $f \equiv 0$, where no
-  $u^\epsilon \in C^2(\overline{\Omega})$ solves the viscous Dirichlet problem at the cube corners).
-- **Remark 2.1** (`paper-revision-no_color.tex:414-420`,
-  `arXiv:2104.05870v2`): refuted by `Papers.arxiv_2104_05870.remark2_1_counterexample` (showing
-  that under Assumption 2.1 for $F(x, s, p) = s - 1$, $f \equiv 0$, neither the unique classical
-  viscous solution $u^\epsilon$ nor any continuous family matching $f$ on $\partial\Omega$ satisfies
-  $\|u^\epsilon - u\|_{L^\infty(\Omega)} \le C \epsilon^{1/2}$ on $\epsilon \in (0, 1)$ for any
-  $C > 0$).
-**Standing-hypothesis non-vacuity**: `Papers.arxiv_2104_05870.vanishingViscosityAssumptions_nonvacuous` constructs an explicit smooth strictly monotone coercive pair $(F, f)$ satisfying all standing hypotheses of Sections 1--2 (including `VanishingViscosityAssumptions d R F f`) with both viscosity and $C^\infty$ viscous solutions for every $d \ge 1$ and $R > 0$.
-
-Downstream results not formalized (depend on refuted Theorem 2.1 / Remark 2.1): None. All theorems in Sections 1, 3, 4, and 5 (including Theorem 3.1, Theorem 4.1, Theorem 4.2 repaired, Theorem 4.3, the combined noisy gradient-descent bound, and Section 5 Tests 1--5) hold independently on their own explicit hypotheses (`HpSpace`, viscous PDE assumption on $u^{\epsilon_0}$) and are formalized in full.
-
-See [Formalization Notes](#formalization-notes) for all compiled-source discrepancies (Sections 2, 4, and 5) verified
-with compiling Lean counterexamples under standard Lean axioms.
-
 ## Module Map
 
 | Module | Contents |
@@ -94,7 +67,7 @@ This file records mathematically verified discrepancies found in the compiled Te
 
 ### 1. Theorem 2.1, Remark 2.1, & Assumption 2.1: Noncoercivity and Cube-Corner Regularity
 
-- **Source location**: `paper-revision-no_color.tex`, Assumption 2.1 (`paper-revision-no_color.tex:370`, lines 370--384), Theorem 2.1 (`paper-revision-no_color.tex:386`, lines 386--406), and Remark 2.1 (`paper-revision-no_color.tex:414`, lines 414--420).
+- **Source location**: `paper-revision-no_color.tex`, Assumption 2.1 (`paper-revision-no_color.tex:370`, lines 370--384), Theorem 2.1 (`paper-revision-no_color.tex:386`, lines 386--406), and Remark 2.1 (`paper-revision-no_color.tex:414`, lines 414--420). Literal Theorem 2.1 and Remark 2.1 of `arXiv:2104.05870v2` do not hold as stated under the paper's standing hypotheses (`VanishingViscosityAssumptions` and $\Omega = (-R, R)^d$).
 - **Discrepancy (1a -- Noncoercive / $\mathbf{p}$-independent Hamiltonians in Theorem 2.1 and Remark 2.1)**: Assumption 2.1(2) requires
   $$\lim_{|\mathbf{p}| \to \infty} \inf_{(\mathbf{x}, s) \in \overline{\Omega} \times \mathbb{R}} \big(F(\mathbf{x}, s, \mathbf{p})^2 + \partial_s F(\mathbf{x}, s, \mathbf{p}) |\mathbf{p}|^2 + \nabla_{\mathbf{x}} F(\mathbf{x}, s, \mathbf{p}) \cdot \mathbf{p}\big) = +\infty$$
   rather than genuine coercivity $\lim_{|\mathbf{p}| \to \infty} \inf_{(\mathbf{x}, s)} F(\mathbf{x}, s, \mathbf{p}) = +\infty$. For $\Omega = (-1, 1) \subset \mathbb{R}^1$ and $f \equiv 0$, both the $C^\infty$ Hamiltonian
@@ -107,8 +80,8 @@ This file records mathematically verified discrepancies found in the compiled Te
 - **Discrepancy (1b -- $C^2(\overline{\Omega})$ corner regularity for $d \ge 2$)**: On the hypercube $\Omega = (-R, R)^d$ with $d \ge 2$, even for the strictly monotone, genuinely coercive $C^\infty$ Hamiltonian
   $$F(\mathbf{x}, s, \mathbf{p}) = s + |\mathbf{p}|^2 - 1$$
   with boundary datum $f \equiv 0$ (which satisfies both Assumption 2.1 with $\phi \equiv 0$ and $\lim_{|\mathbf{p}| \to \infty} F(\mathbf{x}, s, \mathbf{p}) = +\infty$), the viscous Dirichlet problem $-\epsilon \Delta u^\epsilon + F(\mathbf{x}, u^\epsilon, \nabla u^\epsilon) = 0$ in $\Omega$, $u^\epsilon|_{\partial\Omega} = 0$ has **no** solution $u^\epsilon \in C^2(\overline{\Omega})$ for any $\epsilon \in \mathbb{R}$. Vanishing along every boundary edge meeting at the corner $\mathbf{c} = (R, \dots, R) \in \partial\Omega$ forces $u^\epsilon(\mathbf{c}) = 0$, $\nabla u^\epsilon(\mathbf{c}) = 0$, and $\partial_{x_i}^2 u^\epsilon(\mathbf{c}) = 0$ for every $i = 1, \dots, d$, giving the contradictory interior corner limit $-\epsilon \Delta u^\epsilon + F = -1 \neq 0$.
-- **Formalized counterexamples & non-vacuity witness**: `theorem2_1_noncoercive_counterexample`, `theorem2_1_corner_counterexample`, `remark2_1_counterexample`, and `vanishingViscosityAssumptions_nonvacuous` in [ViscosityCounterexamples.lean](Papers/arxiv_2104_05870/ViscosityCounterexamples.lean) (proved under standard Lean axioms).
-- **Repair**: Replace Assumption 2.1(2) with genuine coercivity of $F$ in $\mathbf{p}$ (or restrict to comparison-principle-compatible Hamiltonians) and relax the viscous regularity claim on a hypercube from $C^2(\overline{\Omega})$ to $C^2(\Omega) \cap C(\overline{\Omega})$ (unless boundary corner compatibility holds). Because the remaining theorems in Sections 3, 4, and 5 do not depend on Theorem 2.1 or Remark 2.1, they are formalized directly on their own explicit hypotheses.
+- **Formalized counterexamples & non-vacuity witness**: `Papers.arxiv_2104_05870.theorem2_1_noncoercive_counterexample`, `Papers.arxiv_2104_05870.theorem2_1_corner_counterexample`, `Papers.arxiv_2104_05870.remark2_1_counterexample`, and `Papers.arxiv_2104_05870.vanishingViscosityAssumptions_nonvacuous` in [ViscosityCounterexamples.lean](Papers/arxiv_2104_05870/ViscosityCounterexamples.lean) (proved under standard Lean axioms; `vanishingViscosityAssumptions_nonvacuous` constructs an explicit smooth strictly monotone coercive pair $(F, f)$ satisfying all standing hypotheses of Sections 1--2, including `VanishingViscosityAssumptions d R F f`, with both viscosity and $C^\infty$ viscous solutions for every $d \ge 1$ and $R > 0$).
+- **Repair & downstream results**: Replace Assumption 2.1(2) with genuine coercivity of $F$ in $\mathbf{p}$ (or restrict to comparison-principle-compatible Hamiltonians) and relax the viscous regularity claim on a hypercube from $C^2(\overline{\Omega})$ to $C^2(\Omega) \cap C(\overline{\Omega})$ (unless boundary corner compatibility holds). Downstream results not formalized (depend on Theorem 2.1 / Remark 2.1): None. All theorems in Sections 1, 3, 4, and 5 (including Theorem 3.1, Theorem 4.1, Theorem 4.2 repaired, Theorem 4.3, the combined noisy gradient-descent bound, and Section 5 Tests 1--5) hold independently on their own explicit hypotheses (`HpSpace`, viscous PDE assumption on $u^{\epsilon_0}$) and are formalized in full.
 
 ### 2. Theorem 4.2: Dependence of $\kappa_0$ on $\eta$ and $F$
 

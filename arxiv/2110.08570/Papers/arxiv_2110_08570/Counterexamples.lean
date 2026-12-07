@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Measure.LevyConvergence
 
 This module constructs explicit, verified counterexamples under standard Lean axioms showing that
 three asymptotic statements in Section 2.1 of Ocran, Minkah, and Doku-Amponsah, *A Reduced-bias
-weighted least squares estimation of the Extreme Value Index* (`arXiv:2110.08570v1`), fail under
+weighted least squares estimation of the Extreme Value Index* (`arXiv:2110.08570v2`), fail under
 all standing assumptions of the paper:
 
 1. **Counterexample 1 (``)**: at $\rho = -1 < 0$ and $k \ge 2$, the first slope weight

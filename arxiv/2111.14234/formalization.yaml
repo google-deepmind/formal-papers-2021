@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2111.14234"
     source_category: "arxiv"
     arxiv: "2111.14234"
+    arxiv_version: "v1"
     submitted_date: "2021-11-28"
     venue: "Journal of Integer Sequences, Vol. 24 (2021), Article 21.10.5"
 

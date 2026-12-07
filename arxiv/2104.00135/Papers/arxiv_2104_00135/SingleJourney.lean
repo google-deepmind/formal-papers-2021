@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Amie Albrecht, Phil Howlett, Peter Pudney
    (compiled TeX header order: Phil Howlett, Peter Pudney, Amie Albrecht), "Optimal driving
    strategies for a fleet of trains on level track with prescribed intermediate signal times and
-   safe separation", arXiv:2104.00135v2, https://arxiv.org/abs/2104.00135.
+   safe separation", arXiv:2104.00135v4, https://arxiv.org/abs/2104.00135.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 This module formalizes switching-speed monotonicity and bounds, braking-speed differentiability for
 quadratic Davis resistance models, single-section rapid-transit and long-haul driving strategies of
-optimal type from `arXiv:2104.00135v2`, bridges from `RealisticTrajectory` to rapid-transit and
+optimal type from `arXiv:2104.00135v4`, bridges from `RealisticTrajectory` to rapid-transit and
 long-haul distance/time/cost integrals, the fundamental single-journey cost-time rate law
 $dJ / dT = -\psi(V)$, and a concrete differentiable curve witness on `class385Train` in Lean under
 standard Lean axioms.
@@ -66,8 +66,8 @@ standard Lean axioms.
 
 ## Source correspondence
 
-* `arXiv:2104.00135v2` (`tsft_arxiv_20220211.tex`):
-  * `` (``–``), `` (``):
+* `arXiv:2104.00135v4` (`tsft_arxiv_20220616.tex`):
+  * §1.4 (lines 181–240, Eqs. (4)–(13)), Appendix A.1 (lines 1328–1411, Eqs. (59)–(61)):
     `TrainResistance.strictMonoOn_switchingSpeed_right`,
     `TrainResistance.switchingSpeed_le_rapidSwitchingSpeed_and_lt`,
     `TrainResistance.switchingSpeed_le_rapidSwitchingSpeed`,
@@ -76,7 +76,7 @@ standard Lean axioms.
     `longHaulTime`, `longHaulCost`, `longHaulHoldLengthWithBrake`, `longHaulTimeWithBrake`,
     `longHaulCostWithBrake`, `RealisticTrajectory.longHaul_time_and_cost`,
     `RealisticTrajectory.optimal_longHaul_time_and_cost`.
-  * `` (``):
+  * §1.7 (lines 277–306, Eq. (15)):
     `hasDerivAt_rapidTransitCost`, `hasDerivAt_rapidTransitDist_comp`,
     `hasDerivAt_rapidTransitTime_comp`, `hasDerivAt_rapidTransitCost_of_constraints`,
     `hasDerivAt_rapidTransitCost_eq_neg_psi`, `hasDerivAt_longHaulTime`, `hasDerivAt_longHaulCost`,
@@ -88,7 +88,7 @@ standard Lean axioms.
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2104_00135
 
@@ -177,10 +177,10 @@ theorem hasDerivAt_davisResistance_brakingSpeed (r₀ r₁ r₂ : ℝ)
           8 * r₁ * r₂ * v ^ 3 + 6 * r₂ ^ 2 * v ^ 4) /
         (r₀ + 2 * r₁ * v + 3 * r₂ * v ^ 2) ^ 2) v := by
   have hden : r₀ + 2 * r₁ * v + 3 * r₂ * v ^ 2 ≠ 0 := by positivity
-  have heq : (davisResistance r₀ r₁ r₂ hr₀ hr₁ hr₂).brakingSpeed =
+  have hev : (davisResistance r₀ r₁ r₂ hr₀ hr₁ hr₂).brakingSpeed =ᶠ[nhds v]
       fun w ↦ (r₁ * w ^ 2 + 2 * r₂ * w ^ 3) / (r₀ + 2 * r₁ * w + 3 * r₂ * w ^ 2) := by
-    ext w
-    rw [TrainResistance.brakingSpeed_def, davisResistance_psi, davisResistance_phiDeriv]
+    filter_upwards [isOpen_Ioi.mem_nhds hv] with w (hw : 0 < w)
+    rw [TrainResistance.brakingSpeed_of_pos _ hw, davisResistance_psi, davisResistance_phiDeriv]
     ring
   have hnum : HasDerivAt (fun w : ℝ ↦ r₁ * w ^ 2 + 2 * r₂ * w ^ 3)
       (2 * r₁ * v + 6 * r₂ * v ^ 2) v := by
@@ -196,8 +196,7 @@ theorem hasDerivAt_davisResistance_brakingSpeed (r₀ r₁ r₂ : ℝ)
     have h2 : HasDerivAt (fun w : ℝ ↦ 3 * r₂ * w ^ 2) (6 * r₂ * v) v := by
       convert (hasDerivAt_pow 2 v).const_mul (3 * r₂) using 1; ring
     exact h1.fun_add h2
-  rw [heq]
-  exact (hnum.fun_div hden_d hden).congr_deriv (by congr 1; ring)
+  exact ((hnum.fun_div hden_d hden).congr_of_eventuallyEq hev).congr_deriv (by congr 1; ring)
 
 /-- Differentiability of the optimal braking speed $U_b(v)$ at every positive speed $v > 0$ for the
 quadratic Davis resistance model. -/
@@ -225,25 +224,25 @@ theorem differentiableAt_altTrain_brakingSpeed {v : ℝ} (hv : 0 < v) :
   differentiableAt_powerLimitedTrain_brakingSpeed _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hv
 
 private lemma accelTimeIntegrand_def (M : TrainPerformance) (v : ℝ) :
-    accelTimeIntegrand M v = 1 / (M.tractionBound v - M.resistance v) := rfl
+    accelTimeIntegrand M v = 1 / (M.tractionBound v - M.resistance v) := by rfl
 
 private lemma accelDistIntegrand_def (M : TrainPerformance) (v : ℝ) :
-    accelDistIntegrand M v = v / (M.tractionBound v - M.resistance v) := rfl
+    accelDistIntegrand M v = v / (M.tractionBound v - M.resistance v) := by rfl
 
 private lemma accelCostIntegrand_def (M : TrainPerformance) (v : ℝ) :
-    accelCostIntegrand M v = v * M.tractionBound v / (M.tractionBound v - M.resistance v) := rfl
+    accelCostIntegrand M v = v * M.tractionBound v / (M.tractionBound v - M.resistance v) := by rfl
 
 private lemma coastTimeIntegrand_def (R : TrainResistance) (v : ℝ) :
-    coastTimeIntegrand R v = 1 / R.resistance v := rfl
+    coastTimeIntegrand R v = 1 / R.resistance v := by rfl
 
 private lemma coastDistIntegrand_def (R : TrainResistance) (v : ℝ) :
-    coastDistIntegrand R v = v / R.resistance v := rfl
+    coastDistIntegrand R v = v / R.resistance v := by rfl
 
 private lemma brakeTimeIntegrand_def (M : TrainPerformance) (v : ℝ) :
-    brakeTimeIntegrand M v = 1 / (M.brakingBound v + M.resistance v) := rfl
+    brakeTimeIntegrand M v = 1 / (M.brakingBound v + M.resistance v) := by rfl
 
 private lemma brakeDistIntegrand_def (M : TrainPerformance) (v : ℝ) :
-    brakeDistIntegrand M v = v / (M.brakingBound v + M.resistance v) := rfl
+    brakeDistIntegrand M v = v / (M.brakingBound v + M.resistance v) := by rfl
 
 private lemma hasDerivAt_integral_upper {f : ℝ → ℝ} {a b : ℝ} {s : Set ℝ}
     (hs : IsOpen s) (hmem : b ∈ s) (hcont : ContinuousOn f s)
@@ -302,7 +301,7 @@ theorem rapidTransitDist_def (M : TrainPerformance) (u vMax : ℝ) :
     rapidTransitDist M u vMax =
       (∫ v in 0..vMax, accelDistIntegrand M v) +
         (∫ v in u..vMax, coastDistIntegrand M.toTrainResistance v) +
-        (∫ v in 0..u, brakeDistIntegrand M v) := rfl
+        (∫ v in 0..u, brakeDistIntegrand M v) := by rfl
 
 /-- Total journey time of a rapid-transit strategy with maximum acceleration from rest to peak
 speed $v_{\max}$, coasting from $v_{\max}$ to $u$, and maximum braking from $u$ to rest. -/
@@ -316,7 +315,7 @@ theorem rapidTransitTime_def (M : TrainPerformance) (u vMax : ℝ) :
     rapidTransitTime M u vMax =
       (∫ v in 0..vMax, accelTimeIntegrand M v) +
         (∫ v in u..vMax, coastTimeIntegrand M.toTrainResistance v) +
-        (∫ v in 0..u, brakeTimeIntegrand M v) := rfl
+        (∫ v in 0..u, brakeTimeIntegrand M v) := by rfl
 
 /-- Total tractive energy cost per unit mass of a rapid-transit strategy reaching peak speed
 $v_{\max}$. -/
@@ -325,7 +324,7 @@ noncomputable def rapidTransitCost (M : TrainPerformance) (vMax : ℝ) : ℝ :=
 
 /-- Unfolding lemma for `rapidTransitCost`. -/
 theorem rapidTransitCost_def (M : TrainPerformance) (vMax : ℝ) :
-    rapidTransitCost M vMax = ∫ v in 0..vMax, accelCostIntegrand M v := rfl
+    rapidTransitCost M vMax = ∫ v in 0..vMax, accelCostIntegrand M v := by rfl
 
 /-- Derivative of `rapidTransitCost M` at $v_{\max} \in (0, V_{\sup})$. -/
 theorem hasDerivAt_rapidTransitCost (M : TrainPerformance) {vMax : ℝ}
@@ -454,7 +453,7 @@ theorem longHaulHoldLength_def (M : TrainPerformance) (X V : ℝ) :
     longHaulHoldLength M X V =
       X - ((∫ v in 0..V, accelDistIntegrand M v) +
         (∫ v in M.brakingSpeed V..V, coastDistIntegrand M.toTrainResistance v) +
-        (∫ v in 0..M.brakingSpeed V, brakeDistIntegrand M v)) := rfl
+        (∫ v in 0..M.brakingSpeed V, brakeDistIntegrand M v)) := by rfl
 
 /-- Total journey time of a long-haul strategy over track length $X$ at speedhold speed $V$. -/
 noncomputable def longHaulTime (M : TrainPerformance) (X V : ℝ) : ℝ :=
@@ -469,7 +468,7 @@ theorem longHaulTime_def (M : TrainPerformance) (X V : ℝ) :
       (∫ v in 0..V, accelTimeIntegrand M v) +
         longHaulHoldLength M X V / V +
         (∫ v in M.brakingSpeed V..V, coastTimeIntegrand M.toTrainResistance v) +
-        (∫ v in 0..M.brakingSpeed V, brakeTimeIntegrand M v) := rfl
+        (∫ v in 0..M.brakingSpeed V, brakeTimeIntegrand M v) := by rfl
 
 /-- Total tractive energy cost per unit mass of a long-haul strategy over track length $X$ at
 speedhold speed $V$. -/
@@ -479,7 +478,7 @@ noncomputable def longHaulCost (M : TrainPerformance) (X V : ℝ) : ℝ :=
 /-- Unfolding lemma for `longHaulCost`. -/
 theorem longHaulCost_def (M : TrainPerformance) (X V : ℝ) :
     longHaulCost M X V =
-      (∫ v in 0..V, accelCostIntegrand M v) + M.resistance V * longHaulHoldLength M X V := rfl
+      (∫ v in 0..V, accelCostIntegrand M v) + M.resistance V * longHaulHoldLength M X V := by rfl
 
 /-- Parameterized long-haul speedhold length $\xi(u, V)$ with explicit braking-switch speed $u$. -/
 noncomputable def longHaulHoldLengthWithBrake (M : TrainPerformance) (X u V : ℝ) : ℝ :=
@@ -492,7 +491,7 @@ theorem longHaulHoldLengthWithBrake_def (M : TrainPerformance) (X u V : ℝ) :
     longHaulHoldLengthWithBrake M X u V =
       X - ((∫ v in 0..V, accelDistIntegrand M v) +
         (∫ v in u..V, coastDistIntegrand M.toTrainResistance v) +
-        (∫ v in 0..u, brakeDistIntegrand M v)) := rfl
+        (∫ v in 0..u, brakeDistIntegrand M v)) := by rfl
 
 /-- Parameterized long-haul journey time with explicit braking-switch speed $u$. -/
 noncomputable def longHaulTimeWithBrake (M : TrainPerformance) (X u V : ℝ) : ℝ :=
@@ -507,7 +506,7 @@ theorem longHaulTimeWithBrake_def (M : TrainPerformance) (X u V : ℝ) :
       (∫ v in 0..V, accelTimeIntegrand M v) +
         longHaulHoldLengthWithBrake M X u V / V +
         (∫ v in u..V, coastTimeIntegrand M.toTrainResistance v) +
-        (∫ v in 0..u, brakeTimeIntegrand M v) := rfl
+        (∫ v in 0..u, brakeTimeIntegrand M v) := by rfl
 
 /-- Parameterized long-haul tractive cost with explicit braking-switch speed $u$. -/
 noncomputable def longHaulCostWithBrake (M : TrainPerformance) (X u V : ℝ) : ℝ :=
@@ -517,19 +516,19 @@ noncomputable def longHaulCostWithBrake (M : TrainPerformance) (X u V : ℝ) : �
 theorem longHaulCostWithBrake_def (M : TrainPerformance) (X u V : ℝ) :
     longHaulCostWithBrake M X u V =
       (∫ v in 0..V, accelCostIntegrand M v) +
-        M.resistance V * longHaulHoldLengthWithBrake M X u V := rfl
+        M.resistance V * longHaulHoldLengthWithBrake M X u V := by rfl
 
 @[simp, grind =]
 theorem longHaulHoldLengthWithBrake_brakingSpeed (M : TrainPerformance) (X V : ℝ) :
-    longHaulHoldLengthWithBrake M X (M.brakingSpeed V) V = longHaulHoldLength M X V := rfl
+    longHaulHoldLengthWithBrake M X (M.brakingSpeed V) V = longHaulHoldLength M X V := by rfl
 
 @[simp, grind =]
 theorem longHaulTimeWithBrake_brakingSpeed (M : TrainPerformance) (X V : ℝ) :
-    longHaulTimeWithBrake M X (M.brakingSpeed V) V = longHaulTime M X V := rfl
+    longHaulTimeWithBrake M X (M.brakingSpeed V) V = longHaulTime M X V := by rfl
 
 @[simp, grind =]
 theorem longHaulCostWithBrake_brakingSpeed (M : TrainPerformance) (X V : ℝ) :
-    longHaulCostWithBrake M X (M.brakingSpeed V) V = longHaulCost M X V := rfl
+    longHaulCostWithBrake M X (M.brakingSpeed V) V = longHaulCost M X V := by rfl
 
 /-- Curve derivative of `longHaulHoldLengthWithBrake` along differentiable $(u(s), V(s))$. -/
 theorem hasDerivAt_longHaulHoldLengthWithBrake_comp (M : TrainPerformance) (X : ℝ)
@@ -781,7 +780,7 @@ theorem RealisticTrajectory.longHaul_time_and_cost {M : TrainPerformance}
   have hd₄ := dist_eq_integral_of_maxBrake T (hx₀₁.trans (hx₁₂.trans hx₂₃)) hx₃X le_rfl hbrake
   have ht₁ :=
     elapsed_sub_eq_integral_of_maxAccel T le_rfl hx₀₁ (hx₁₂.trans (hx₂₃.trans hx₃X)) hacc hsup
-  have ht₂ := elapsed_sub_of_speedhold T hx₀₁ hx₁₂ (hx₂₃.trans hx₃X) hhold
+  have ht₂ := elapsed_sub_of_speedhold T hx₀₁ hx₁₂ (hx₂₃.trans hx₃X) hV hhold
   have ht₃ := elapsed_sub_eq_integral_of_coast T (hx₀₁.trans hx₁₂) hx₂₃ hx₃X hcoast hcoast_pos
   have ht₄ :=
     elapsed_sub_eq_integral_of_maxBrake T (hx₀₁.trans (hx₁₂.trans hx₂₃)) hx₃X le_rfl hbrake

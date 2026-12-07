@@ -1,6 +1,8 @@
 # Formalization of arXiv:2106.08016 — *Constraints for the spectra of generators of quantum dynamical semigroups*
 
-- **Paper**: Dariusz Chruściński, Ryohei Fujii, Gen Kimura, and Hiromichi Ohno, *Constraints for the spectra of generators of quantum dynamical semigroups* ([arXiv:2106.08016](https://arxiv.org/abs/2106.08016), `arXiv:2106.08016v1`)
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+- **Paper**: Dariusz Chruściński, Ryohei Fujii, Gen Kimura, and Hiromichi Ohno, *Constraints for the spectra of generators of quantum dynamical semigroups* ([arXiv:2106.08016](https://arxiv.org/abs/2106.08016), `arXiv:2106.08016v2`)
 - **Source**: `RFunctDynamicalSemigroup_LAA.tex`
 - **Root umbrella**: `Papers/arxiv_2106_08016.lean` (`Papers.arxiv_2106_08016`)
 - **Reused `PaperLib` and `TauCeti` foundations**:
@@ -20,7 +22,7 @@
 - **Title**: *Constraints for the spectra of generators of quantum dynamical semigroups*
 - **Author(s)**: Dariusz Chruscinski, Ryohei Fujii, Gen Kimura, Hiromichi Ohno
 - **Copyright**: Copyright © 2021 Dariusz Chruscinski, Ryohei Fujii, Gen Kimura, Hiromichi Ohno (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.08016 (`arXiv:2106.08016v1`); DOI: https://doi.org/10.1016/j.laa.2021.08.012; Linear Algebra and its Applications, 630, 293-305 (2021)
+- **Source**: https://arxiv.org/abs/2106.08016 (`arXiv:2106.08016v2`); DOI: https://doi.org/10.1016/j.laa.2021.08.012; Linear Algebra and its Applications, 630, 293-305 (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` (`## Formalization Notes`) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -57,21 +59,21 @@ All Lean declarations live inside `namespace Papers.arxiv_2106_08016`.
 
 ## Formalization Notes
 
-Five minor typographical or boundary discrepancies in `RFunctDynamicalSemigroup_LAA.tex` (`arXiv:2106.08016v1`) were identified during formalization, accompanied by compiling Lean 4 counterexamples under all standing and local hypotheses and sharp repaired theorems:
+Five minor typographical or boundary discrepancies in `RFunctDynamicalSemigroup_LAA.tex` (`arXiv:2106.08016v2`) were identified during formalization, accompanied by compiling Lean 4 counterexamples under all standing and local hypotheses and sharp repaired theorems:
 
-1. **Reciprocal inequality in `\eqref{eq:TlTT}` (`RFunctDynamicalSemigroup_LAA.tex:393-395`, `arXiv:2106.08016v1`)**:
+1. **Reciprocal inequality in `\eqref{eq:TlTT}` (`RFunctDynamicalSemigroup_LAA.tex:393-395`, `arXiv:2106.08016v2`)**:
    From the qubit relaxation-rate triangle inequality $\Gamma_1 \le \Gamma_2 + \Gamma_3$ (line 391), setting $\Gamma_2 = \Gamma_3 > 0$ with $T_L = 1 / \Gamma_1$ and $T_T = 1 / \Gamma_2 = 1 / \Gamma_3$ (also clarifying the inline parenthetical `(=1/\Gamma_2 = \Gamma_3)` on line 393) gives $\Gamma_1 \le 2 \Gamma_2$, i.e., $T_T \le 2 T_L$ ($2 T_L \ge T_T$), whereas `\eqref{eq:TlTT}` prints $T_L \ge 2 T_T$. On `Matrix.qubitJumpGenerator` ($L = E_{0,1}$), the reduced relaxation rates are $(\Gamma_1, \Gamma_2, \Gamma_3) = (1, \frac{1}{2}, \frac{1}{2})$ (`Papers.arxiv_2106_08016.relaxationRateMultiset_qubitJumpGenerator`), so $T_L = 1$ and $T_T = 2$. This refutes $T_L \ge 2 T_T$ (`Papers.arxiv_2106_08016.exists_qubit_qds_not_two_mul_transverse_le_longitudinal_time`) and saturates the repaired bound $T_T \le 2 T_L$ (`Papers.arxiv_2106_08016.qubit_transverse_le_two_mul_longitudinal_time`, `Papers.arxiv_2106_08016.exists_qubit_qds_transverse_eq_two_mul_longitudinal_time`).
 
-2. **Typographical exponent in Lemma `` (`RFunctDynamicalSemigroup_LAA.tex:497`, `arXiv:2106.08016v1`)**:
+2. **Typographical exponent in Lemma `` (`RFunctDynamicalSemigroup_LAA.tex:497`, `arXiv:2106.08016v2`)**:
    Line 497 states equality at $x = (\sqrt{2} + 1)|{\bm w}|$ when $|{\bm y}|^2 = |{\bm z}|$, whereas the discriminant $-|{\bm w}|^2 (|{\bm y}|^2 - |{\bm z}|^2)^2$ on line 507 vanishes (for ${\bm w} \neq 0$) iff $|{\bm y}| = |{\bm z}|$. Taking ${\bm y} = (2, 0, 0)$, ${\bm z} = (4, 0, 0)$, and ${\bm w} = (1, 0, 0)$ satisfies $|{\bm y}|^2 + |{\bm z}|^2 = 20 \neq 0$ and $|{\bm y}|^2 = 4 = |{\bm z}|$, refuting equality under $|{\bm y}|^2 = |{\bm z}|$ (`Papers.arxiv_2106_08016.not_qubit_lower_quadratic_eq_of_norm_sq_eq`). The repaired condition $|{\bm y}| = |{\bm z}|$ is proved in `Papers.arxiv_2106_08016.qubit_lower_quadratic_eq_of_norm_eq` and `Papers.arxiv_2106_08016.qubit_lower_quadratic_eq_iff`.
 
-3. **Conjugation of $a_0$ in `\eqref{eq:gBex}` and `\eqref{eq:gBex2}` (`RFunctDynamicalSemigroup_LAA.tex:538,555`, `arXiv:2106.08016v1`)**:
+3. **Conjugation of $a_0$ in `\eqref{eq:gBex}` and `\eqref{eq:gBex2}` (`RFunctDynamicalSemigroup_LAA.tex:538,555`, `arXiv:2106.08016v2`)**:
    Under the sesquilinear inner product ${\bm a} \cdot {\bm b} := \sum_{i=1}^3 \overline{a_i} b_i$ (line 468), phase invariance $r(\mathrm{e}^{\mathrm{i}\theta} A, B) = r(A, B)$ requires $a_0$ unconjugated in the cross term (`Papers.arxiv_2106_08016.relaxationFunctional_pauliMatrix` and `Papers.arxiv_2106_08016.relaxationFunctional_pauliMatrix_eq_re_crossProduct`). At $a_0 = \mathrm{i}$, ${\bm a} = (0, 0, \mathrm{i})$, $b_0 = 0$, and ${\bm b} = (1, \mathrm{i}, 0)$, $r(A, B) = 0$ while the printed $\overline{a_0}$ expressions evaluate to $4$ (`Papers.arxiv_2106_08016.not_relaxationFunctional_pauliMatrix_star_im`, `Papers.arxiv_2106_08016.not_relaxationFunctional_pauliMatrix_star_re`), coinciding when $\mathrm{Im}(a_0) = 0$ (`Papers.arxiv_2106_08016.relaxationFunctional_pauliMatrix_of_im_eq_zero`).
 
-4. **Frame orientation in the $2 \times 2$ lower-bound attainment witness (`RFunctDynamicalSemigroup_LAA.tex:581-582`, `arXiv:2106.08016v1`)**:
+4. **Frame orientation in the $2 \times 2$ lower-bound attainment witness (`RFunctDynamicalSemigroup_LAA.tex:581-582`, `arXiv:2106.08016v2`)**:
    Taking a left-handed orthonormal basis $\{{\bm a}, {\bm b}_R, {\bm b}_I\}$ of $\mathbb{R}^3$ gives ${\bm a} \cdot ({\bm b}_R \times {\bm b}_I) = -1$, so at $a_0 = \sqrt{2} + 1$ and $b_0 = 0$, $r(A, B) = 4 + 2\sqrt{2} > 0$ rather than $\frac{1 - \sqrt{2}}{2}\|A\|^2\|B\|^2$ (`Papers.arxiv_2106_08016.qubit_leftHanded_lower_witness_ne_lower_bound`). Using a right-handed orthonormal frame attains the sharp lower bound (`Papers.arxiv_2106_08016.relaxationFunctional_qubitLowerWitness`, `Papers.arxiv_2106_08016.exists_qubit_relaxationFunctional_eq_lower_bound`).
 
-5. **Degenerate $n = 1$ (`[Subsingleton n]`) boundary for best constants, nonzero sharpness, and $1 / n$ formulas (`RFunctDynamicalSemigroup_LAA.tex:118,125,127,133,229,285,327,399`, `arXiv:2106.08016v1`)**:
+5. **Degenerate $n = 1$ (`[Subsingleton n]`) boundary for best constants, nonzero sharpness, and $1 / n$ formulas (`RFunctDynamicalSemigroup_LAA.tex:118,125,127,133,229,285,327,399`, `arXiv:2106.08016v2`)**:
    All bounds for $r(A, A)$ and general $r(A, B)$ hold for all `[Fintype n]`, and the traceless bounds and Theorem `` hold for all `[Fintype n] [Nonempty n]` ($n \ge 1$). For $n = 1$ (`[Subsingleton n]`), $r(A, B) = 0$ identically, every traceless matrix is $0$, and `relaxationRateMultiset ℒ = 0` so `optimalRelaxationBound n = 0 < 1`: thus $\frac{1 \pm \sqrt{2}}{2}$ and $\frac{1 \pm \sqrt{2(1 - 1 / n)}}{2} = \frac{1}{2}$ fail to be the optimal (`IsLeast`/`IsGreatest`) constants claimed on lines 118 and 127, no nonzero matrices attain sharpness, and $\frac{1}{n} \le r_{\mathrm{opt}}(n)$ fails (`Papers.arxiv_2106_08016.not_exists_ne_zero_relaxationFunctional_self_eq_half_norm_pow_four_of_subsingleton`, `Papers.arxiv_2106_08016.not_exists_ne_zero_relaxationFunctional_eq_upper_of_subsingleton`, `Papers.arxiv_2106_08016.not_exists_ne_zero_relaxationFunctional_eq_lower_of_subsingleton`, `Papers.arxiv_2106_08016.not_isLeast_relaxationFunctional_upper_const_of_subsingleton`, `Papers.arxiv_2106_08016.not_isGreatest_relaxationFunctional_lower_const_of_subsingleton`, `Papers.arxiv_2106_08016.not_exists_trace_eq_zero_ne_zero_of_subsingleton`, `Papers.arxiv_2106_08016.not_isLeast_relaxationFunctional_trace_eq_zero_upper_const_of_subsingleton`, `Papers.arxiv_2106_08016.not_isGreatest_relaxationFunctional_trace_eq_zero_lower_const_of_subsingleton`, `Papers.arxiv_2106_08016.optimalRelaxationBound_of_subsingleton`). Nonzero sharpness, `IsLeast`/`IsGreatest` optimality, and $\frac{1}{n} \le r_{\mathrm{opt}}(n)$ hold for all $n \ge 2$ (`[Nontrivial n]`).
 
 ## Module Breakdown

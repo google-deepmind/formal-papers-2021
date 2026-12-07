@@ -24,7 +24,7 @@ import Mathlib.Probability.Process.Filtration
 
 This module formalizes item (iii) of Section 1 (`main.tex`, lines 345--360) of Jae Gil Choi,
 *Cameron--Storvick theorem associated with Gaussian paths on function space*
-(`arXiv:2104.06542v1`):
+(`arXiv:2104.06542v2`):
 
 * The Riemann--Stieltjes integrals `∫_0^T De_n(t) dx(t)` of the dyadic Haar derivatives against
   continuous paths `x ∈ C_{a,b}[0, T]`.
@@ -57,7 +57,7 @@ All results are proved under standard Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2104.06542v1`), Section 1 (item (iii),
+* `main.tex` (`arXiv:2104.06542v2`), Section 1 (item (iii),
   lines 345--360) and Section 2 (`Φ_t`, line 396).
 
 ## Formalization notes

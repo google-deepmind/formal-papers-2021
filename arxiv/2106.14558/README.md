@@ -1,5 +1,7 @@
 # Diophantine Problems Related to Cyclic Cubic and Quartic Fields
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Szabolcs Tengely and Maciej Ulas, *Diophantine problems related to cyclic cubic and quartic fields*, verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) using only compiled source material from `TUCyclic2021Sub.tex` (strictly preceding `\end{document}`).
 
 ## Formalization Notes

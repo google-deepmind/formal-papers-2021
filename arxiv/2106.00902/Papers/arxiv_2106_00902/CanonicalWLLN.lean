@@ -16,8 +16,8 @@ public import Papers.arxiv_2106_00902.CanonicalMartingaleChebyshev
 /-!
 # Canonical Weak Law of Large Numbers (`Theorem 3.1`)
 
-This module formalizes Theorem 3.1 (`\label{th31}`, equations `(3.1)` `\label{llnv}` and `(3.2)`
-`\label{llnp}`) of Li and Zong (`arXiv:2106.00902`), establishing the weak law of large numbers
+This module formalizes Theorem 3.1 (equations `(3.1)` and `(3.2)`) of Li and Zong
+(`arXiv:2106.00902`), establishing the weak law of large numbers
 on the canonical sample space `CanonicalSpace := ℕ → ℝ` under a kernel-generated i.i.d. credal law
 family `canonicalIIDLawSet 𝓟₀` assuming only the first-moment tail vanishing condition
 `n * V(|X₀| ≥ n) → 0`.
@@ -25,19 +25,19 @@ family `canonicalIIDLawSet 𝓟₀` assuming only the first-moment tail vanishin
 ## Main declarations
 
 * `Papers.arxiv_2106_00902.tendsto_lowerProb_canonicalPartialSum_div_mem_Icc`: Theorem 3.1,
-  part 1 (`\label{llnv}`, equation `(3.1)`), proving convergence in lower capacity `v` of
+  part 1 (equation `(3.1)`), proving convergence in lower capacity `v` of
   `Sₙ / n` to the moving interval `[underline{μ}ₙ - ε, overline{μ}ₙ + ε]`.
 * `Papers.arxiv_2106_00902.tendsto_upperExpectation_canonicalPartialSum_div_sub_max`:
-  Theorem 3.1, part 2 (`\label{llnp}`, equation `(3.2)`), proving uniform convergence of
+  Theorem 3.1, part 2 (equation `(3.2)`), proving uniform convergence of
   `𝔼^𝓟[φ(Sₙ / n)]` to `max_{underline{μ}ₙ ≤ μ ≤ overline{μ}ₙ} φ(μ)` for every `φ ∈ C_b(ℝ)`.
 
 ## Source correspondence
 
 Reference: `main.tex` (Section 3, lines 235–249 and 446–505).
 
-* `\label{th31}` (eq. `(3.1)` `\label{llnv}`):
+* `Theorem 3.1` (eq. `(3.1)`):
   `tendsto_lowerProb_canonicalPartialSum_div_mem_Icc`.
-* `\label{th31}` (eq. `(3.2)` `\label{llnp}`):
+* `Theorem 3.1` (eq. `(3.2)`):
   `tendsto_upperExpectation_canonicalPartialSum_div_sub_max`.
 
 ## Formalization Notes
@@ -56,7 +56,7 @@ namespace Papers.arxiv_2106_00902
 
 section CanonicalWLLNSection
 
-/-- **Theorem 3.1, part 1 (`\label{llnv}`, equation `(3.1)`)**:
+/-- **Theorem 3.1, part 1 (equation `(3.1)`)**:
 If `n * V(|X₀| ≥ n) → 0` under `𝓟 = canonicalIIDLawSet 𝓟₀`, then for every `ε > 0`,
 `v(underline{μ}_n - ε ≤ S_n / n ≤ overline{μ}_n + ε) → 1` as `n → ∞`. -/
 theorem tendsto_lowerProb_canonicalPartialSum_div_mem_Icc
@@ -326,7 +326,7 @@ theorem tendsto_lowerProb_canonicalPartialSum_div_mem_Icc
   rw [h_eq]
   simpa using tendsto_const_nhds.sub h_compl_lim
 
-/-- **Theorem 3.1, part 2 (`\label{llnp}`, equation `(3.2)`)**:
+/-- **Theorem 3.1, part 2 (equation `(3.2)`)**:
 Under the hypotheses of Theorem 3.1 together with convexity and narrow compactness of `𝓟₀` and
 uniform boundedness of `lowerTruncMean` and `upperTruncMean`,
 `|𝔼^𝓟[φ(S_n / n)] - max_{underline{μ}_n ≤ μ ≤ overline{μ}_n} φ(μ)| → 0` for every `φ : ℝ →ᵇ ℝ`. -/

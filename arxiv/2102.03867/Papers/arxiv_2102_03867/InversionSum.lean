@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jeffrey B. Remmel and
    Sittipong Thamrongpairoj, "Positional Marked Patterns in Permutations",
-   arXiv:2102.03867 (v1), https://arxiv.org/abs/2102.03867 (DOI: 10.46298/dmtcs.7171).
+   arXiv:2102.03867 (v4), https://arxiv.org/abs/2102.03867 (DOI: 10.46298/dmtcs.7171).
    Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -20,7 +20,7 @@ import Mathlib.Logic.Equiv.Fin.Basic
 /-!
 # Special Coefficients: Linear Coefficient of `P_{n+1, \underline{1}32}(x)` and Inversions
 
-Formalization of the second half of Subsection 3.2 of `arXiv:2102.03867v1`
+Formalization of the second half of Subsection 3.2 of `arXiv:2102.03867v4`
 (`pmp.tex`, lines 665–777): Theorem 13 (`\label{suminv}`)
 establishing `[x^1] P_{n+1, \underline{1}32}(x) = ∑_{σ ∈ S_n(132)} inv(σ)` via the explicit
 bijection `Φ : IMS_n(132) ≃ {σ ∈ S_{n+1} | pmp_{\underline{1}32}(σ) = 1}`

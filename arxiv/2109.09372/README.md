@@ -1,20 +1,22 @@
 # The Geodesic Transversal Problem on Some Networks
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record the boundary-case and notational discrepancies encountered while formalizing:
 
 - **Title**: *The geodesic transversal problem on some networks*
 - **Authors**: Paul Manuel, Boštjan Brešar, Sandi Klavžar
-- **Source**: `arXiv:2109.09372v1` (`https://arxiv.org/abs/2109.09372`, 2021-09-20; sole version on arXiv), `geodesic_transversal_problem_on_networks.tex`
+- **Source**: `arXiv:2109.09372v2` (`https://arxiv.org/abs/2109.09372`, 2021-09-20; sole version on arXiv), `geodesic_transversal_problem_on_networks.tex`
 
 All declarations referenced below live in `namespace Papers.arxiv_2109_09372`.
 
 ---
 
-### 1. Edgeless Graphs in Observation 1 (`arXiv:2109.09372v1`, Section 2, Line 109)
+### 1. Edgeless Graphs in Observation 1 (`arXiv:2109.09372v2`, Section 2, Line 109)
 
-- **Compiled source statement (`geodesic_transversal_problem_on_networks.tex`:109, `arXiv:2109.09372v1`)**:
+- **Compiled source statement (`geodesic_transversal_problem_on_networks.tex`:109, `arXiv:2109.09372v2`)**:
   > If $G$ is a graph, and $X$ is the set of end-vertices of all maximal geodesics of $G$, then $\mathrm{gt}(G) \le |X| - 1$. In addition, if there is a subset $X' \subset X$ such that no maximal geodesic lies between two vertices from $X'$, then $\mathrm{gt}(G) \le |X| - |X'|$.
 - **Note**: On a graph with isolated vertices, each isolated vertex $v$ admits a trivial length-`0` walk `Walk.nil` that cannot be extended to any longer shortest path, so $v$ is itself a maximal geodesic with coincident endpoints $(v, v)$ and must belong to every geodesic transversal. On a nontrivial edgeless graph such as $G = \bot$ on `Fin 2`, every vertex is an end-vertex of a length-`0` maximal geodesic ($|X| = 2$), so $|X| - 1 = 1$, whereas $\mathrm{gt}(G) = 2$. Conversely, as soon as $G$ has at least one edge (`G ≠ ⊥`), extending an edge to a maximal geodesic yields two distinct non-isolated endpoints $a \neq b$ in $X$ (giving $|X| \ge 2$), and $X \setminus \{a\}$ hits both every length-`0` maximal geodesic at isolated vertices and every maximal geodesic of length `≥ 1` — even when $G$ also contains isolated vertices (e.g. $K_2 \sqcup K_1$).
 - **Counterexample & Lean formalization**:
@@ -23,9 +25,9 @@ All declarations referenced below live in `namespace Papers.arxiv_2109_09372`.
 
 ---
 
-### 2. Single-Layer Case $r = 1$ in Proposition 2.1 (`arXiv:2109.09372v1`, Section 2, Line 127)
+### 2. Single-Layer Case $r = 1$ in Proposition 2.1 (`arXiv:2109.09372v2`, Section 2, Line 127)
 
-- **Compiled source statement (`geodesic_transversal_problem_on_networks.tex`:127, `arXiv:2109.09372v1`)**:
+- **Compiled source statement (`geodesic_transversal_problem_on_networks.tex`:127, `arXiv:2109.09372v2`)**:
   > If $G$ is an $r$-layer triangular carbon nanosheet, then $\mathrm{gt}(G) = 3$.
 - **Note**: The proof partitions the vertices of $G$ into three pendant corner vertices $Y = \{u, v, w\}$ of degree `1`, boundary vertices $X'$ of degree `2`, and internal/external vertices of degree `3`, and shows that no two vertices suffice when $r \ge 2$. At $r = 1$, however, the $1$-layer triangular carbon nanosheet (`9` vertices: a central `6`-cycle with three alternating pendant leaves) has no internal hexagons, and the two degree-`3` support vertices `{⟨(0, 1, 0), _⟩, ⟨(0, 0, 1), _⟩}` of two of the three pendant corners hit every maximal geodesic, so $\mathrm{gt}(G) = 2 \neq 3$.
 - **Counterexample & Lean formalization**:
@@ -34,9 +36,9 @@ All declarations referenced below live in `namespace Papers.arxiv_2109_09372`.
 
 ---
 
-### 3. Maximal-Geodesic Endpoints Outside $8$-Cycles in Lemma 3.3 and Theorem 3.4 (`arXiv:2109.09372v1`, Section 3, Lines 199, 218, 221)
+### 3. Maximal-Geodesic Endpoints Outside $8$-Cycles in Lemma 3.3 and Theorem 3.4 (`arXiv:2109.09372v2`, Section 3, Lines 199, 218, 221)
 
-- **Compiled source statement (`geodesic_transversal_problem_on_networks.tex`:199, 218, 221, `arXiv:2109.09372v1`)**:
+- **Compiled source statement (`geodesic_transversal_problem_on_networks.tex`:199, 218, 221, `arXiv:2109.09372v2`)**:
   - Line 199 (proof of Lemma 3.3): *"Similarly as in the proof of Proposition 3.2 we note that no internal vertex of a complete binary tree (blue or red) is an end-vertex of a maximal geodesic of $MoT(r)$. Therefore, end-vertices of any maximal geodesic of $MoT(r)$ must lie in $8$-cycles of $MoT(r)$."*
   - Line 218 (statement of Theorem 3.4): writes $\mathrm{gt}(G) = 2^{2r - 1}$ in place of $\mathrm{gt}(MoT(r)) = 2^{2r - 1}$.
 - **Note**: In a standalone complete binary tree, every internal vertex has degree `2` (the root) or `3` and can be extended toward a leaf; in $MoT(r)$, however, the root `(row, .root)` of a row tree has degree `2` and connects two disjoint subtrees of $2^{r-1}$ leaves each. The root-to-root walk `motRootToRootWalk r` from `(leftmostLeaf r, .root)` down row `leftmostLeaf r` to `(leftmostLeaf r, leftmostLeaf r)` (length `r`), across column `leftmostLeaf r` to `(rightmostLeaf r, leftmostLeaf r)` (length `2 * r`), and up row `rightmostLeaf r` to `(rightmostLeaf r, .root)` (length `r`) has length `4 * r` and is a maximal geodesic for every `1 ≤ r`. For every `2 ≤ r`, neither root endpoint lies in any $8$-cycle (whose red/blue vertices lie at tree depth `r - 1 > 0`).
@@ -46,9 +48,9 @@ All declarations referenced below live in `namespace Papers.arxiv_2109_09372`.
 
 ---
 
-### 4. Isolated Vertices in Proposition 4.1 (`arXiv:2109.09372v1`, Section 4, Line 244)
+### 4. Isolated Vertices in Proposition 4.1 (`arXiv:2109.09372v2`, Section 4, Line 244)
 
-- **Compiled source statement (`geodesic_transversal_problem_on_networks.tex`:244, `arXiv:2109.09372v1`)**:
+- **Compiled source statement (`geodesic_transversal_problem_on_networks.tex`:244, `arXiv:2109.09372v2`)**:
   > If $G$ is a graph, then $\mathrm{gpack}(\mathrm{cor}(G)) = \alpha'(G)$ and $\mathrm{gt}(\mathrm{cor}(G)) = \beta(G)$.
 - **Note**: When $G$ contains an isolated vertex $v$, the attached pendant edge $vv'$ in $\mathrm{cor}(G)$ forms a connected component isomorphic to $K_2$ whose unique maximal geodesic is $(v, v')$. Thus each isolated vertex of $G$ adds `1` to both $\mathrm{gpack}(\mathrm{cor}(G))$ and $\mathrm{gt}(\mathrm{cor}(G))$ without contributing to $\alpha'(G)$ or $\beta(G)$. On the nontrivial graph $G = K_2 \sqcup K_1$ (`edgePlusIsolatedFin3` on `Fin 3`), $\alpha'(G) = \beta(G) = 1$ whereas $\mathrm{gpack}(\mathrm{cor}(G)) = \mathrm{gt}(\mathrm{cor}(G)) = 2$ (and similarly `0` vs. `1` on `⊥ : SimpleGraph (Fin 1)`).
 - **Counterexample & Lean formalization**:
@@ -57,9 +59,9 @@ All declarations referenced below live in `namespace Papers.arxiv_2109_09372`.
 
 ---
 
-### 5. Vertex Cardinality $|V(H)|$ vs. $|V(G)|$ in Section 5 (`arXiv:2109.09372v1`, Line 341)
+### 5. Vertex Cardinality $|V(H)|$ vs. $|V(G)|$ in Section 5 (`arXiv:2109.09372v2`, Line 341)
 
-- **Compiled source statement (`geodesic_transversal_problem_on_networks.tex`:341, `arXiv:2109.09372v1`)**:
+- **Compiled source statement (`geodesic_transversal_problem_on_networks.tex`:341, `arXiv:2109.09372v2`)**:
   > Let $G$ be an $r$-layer hexagonal carbon nanosheet, and $M$ the matching as defined above. Then $|M| = 6(1 + \ldots + r - 1) = 3(r^2 - r)$. In addition, $|V(H)| = 6r^2$, cf. also [ChSh90]. Now, it is straightforward to see: $\mathrm{gt}(H) = |V(H)| - |M| = 6r^2 - 3(r^2 - r) = 3(r^2 + r)$.
 - **Note**: In Proposition 4.3, $\mathrm{gt}(G_M) = |V(G)| - |M|$ is expressed in terms of the vertex count $|V(G)|$ of the base graph $G$ (`hexCarbonNanosheet r`), which indeed equals $6r^2$ (matching Chen–Shin–Kandlur 1990). Line 341 writes $|V(H)| = 6r^2$ in place of $|V(G)| = 6r^2$. The $r$-layer hexagonal silicate sheet $H$ itself has $6r^2$ silicon vertices, $9r^2 - 3r$ degree-`2` oxygen vertices, and $6r^2 + 6r$ pendant oxygen vertices, for a total of $|V(H)| = 21r^2 + 3r$ vertices ($24 \neq 6$ at $r = 1$).
 - **Counterexample & Lean formalization**:
@@ -71,10 +73,10 @@ All declarations referenced below live in `namespace Papers.arxiv_2109_09372`.
 
 - **Title**: *The geodesic transversal problem on some networks*
 - **Authors**: Paul Manuel, Boštjan Brešar, Sandi Klavžar
-- **Source**: `https://arxiv.org/abs/2109.09372` (`arXiv:2109.09372v1`, arXiv `math.CO`, submitted 2021-09-20; sole version on arXiv)
+- **Source**: `https://arxiv.org/abs/2109.09372` (`arXiv:2109.09372v2`, arXiv `math.CO`, submitted 2021-09-20; sole version on arXiv)
 - **Source Paper License**: CC0 1.0 Universal (`https://creativecommons.org/publicdomain/zero/1.0/`, legal code `https://creativecommons.org/publicdomain/zero/1.0/legalcode`) — dedicated to the public domain by the authors
 - **Disclaimer of Warranties**: Pursuant to Section 4(b) of CC0 1.0 Universal, the original work and this formalization are provided "as-is" without warranties of any kind.
-- **Modifications / Adaptation Notice**: This Lean 4 formalization (`Papers/arxiv_2109_09372.lean`, `Papers/arxiv_2109_09372/*.lean`, and `README.md`) is an AI-generated formalization adapted from `arXiv:2109.09372v1`. Mathematical statements, definitions, and proofs have been translated into Lean 4 and verified with explicit parameter bounds and counterexamples documented in `## Formalization Notes`. No endorsement by or affiliation with the original authors is implied.
+- **Modifications / Adaptation Notice**: This Lean 4 formalization (`Papers/arxiv_2109_09372.lean`, `Papers/arxiv_2109_09372/*.lean`, and `README.md`) is an AI-generated formalization adapted from `arXiv:2109.09372v2`. Mathematical statements, definitions, and proofs have been translated into Lean 4 and verified with explicit parameter bounds and counterexamples documented in `## Formalization Notes`. No endorsement by or affiliation with the original authors is implied.
 
 ## Overview & Scope
 

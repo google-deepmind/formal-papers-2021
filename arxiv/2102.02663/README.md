@@ -1,5 +1,7 @@
 # Asymptotics of Some Integrals Involving Modified Bessel and Hyper-Bessel Functions (`arXiv:2102.02663`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of R. B. Paris, *"Asymptotics of some integrals involving modified Bessel and hyper-Bessel functions"* (`arXiv:2102.02663`, `math.CA`, 2021-02-03), compiled from `main.tex` (lines 1–498; post-`\end{document}` lines 499–947 excluded).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of R. B. Paris, *"Asymptotics of some integrals involving m
 - **Title**: *Asymptotics of some integrals involving modified Bessel and hyper-Bessel functions*
 - **Author(s)**: R B Paris
 - **Copyright**: Copyright © 2021 R B Paris (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.02663 (`arXiv:2102.02663`); arXiv math.CA (2021)
+- **Source**: https://arxiv.org/abs/2102.02663 (`arXiv:2102.02663v1`); arXiv math.CA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -24,9 +24,14 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Linear
+import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Pi
+import Mathlib.Analysis.Calculus.FDeriv.Prod
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -37,12 +42,16 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 # Analytical Benchmark Surfaces, Input Laws, Boundary Bias, and Cumulative Regret
 
 Formalizes the synthetic benchmark surfaces (`bertsimasPoly`, `bertsimasObj`, `cliff1D`,
-`cliffObj`, `sine1D`, `sineObj`, `discreteBertsimasObj`, `discreteCliffObj`), Table S1 input
-distributions (`reflectedGammaMeasure`, centered uniform support), infinite-sampling boundary bias
-(`boundaryBias_eq_exterior_integral`, `exists_boundaryBias_nonzero_of_infinite_sampling`), and
+`cliffObj`, `sine1D`, `sineObj`, `discreteBertsimasObj`, `discreteCliffObj`), exact derivatives
+and joint interior stationary points (`exists_hasFDerivAt_bertsimasPoly_eq_zero`,
+`exists_hasFDerivAt_cliffObj_eq_zero`, `exists_hasFDerivAt_sineObj_eq_zero`), discrete global
+optimality (`discreteBertsimasObj_twenty_twenty_le`, `discreteCliffObj_five_five_le`), Table S1
+input distributions (`reflectedGammaMeasure`, centered uniform support), infinite-sampling boundary
+bias (`boundaryBias_eq_exterior_integral`, `exists_boundaryBias_nonzero_of_infinite_sampling`), and
 cumulative robust regret (`cumulativeRobustRegret`, `normalizedRegret`) from SI Sections
-S.2.A–S.2.C of Aldeghi et al. (`arXiv:2103.03716v2`). All declarations live in
-`namespace Papers.«arxiv-2103.03716»` under standard Lean axioms.
+S.2.A–S.2.C of Aldeghi et al. (`arXiv:2103.03716v2`). Continuous global minimality theorems live in
+`Papers.arxiv_2103_03716.GlobalMinima`. All declarations live in `namespace Papers.arxiv_2103_03716`
+under standard Lean axioms.
 -/
 
 public section
@@ -192,6 +201,350 @@ theorem bertsimasPoly_stationary_box_sign :
     obtain ⟨s, hs, hds⟩ := intermediate_value_Ioo (by norm_num : (4008 / 1000 : ℝ) ≤ 4009 / 1000)
       (by fun_prop : Continuous fun s ↦ dy x s).continuousOn ⟨hlo, hhi⟩
     exact ⟨s, hs, hds ▸ hasDerivAt_bertsimasPoly_y x s⟩
+
+/-- Joint 2D Fréchet derivative of `bertsimasPoly` on $\mathbb{R} \times \mathbb{R}$. -/
+theorem hasFDerivAt_bertsimasPoly (p : ℝ × ℝ) :
+    HasFDerivAt (fun q : ℝ × ℝ ↦ bertsimasPoly q.1 q.2)
+      ((12 * p.1 ^ 5 - 61 * p.1 ^ 4 + (848 / 10) * p.1 ^ 3 + (62 / 10) -
+          (192 / 10) * p.1 ^ 2 - (94 / 10) * p.1 - (41 / 10) * p.2 -
+          (2 / 10) * p.2 ^ 2 * p.1 + (4 / 10) * p.2 ^ 2 + (8 / 10) * p.1 * p.2) •
+          ContinuousLinearMap.fst ℝ ℝ ℝ +
+        (6 * p.2 ^ 5 - 55 * p.2 ^ 4 + (1732 / 10) * p.2 ^ 3 - 10 -
+          (2244 / 10) * p.2 ^ 2 + (1138 / 10) * p.2 - (41 / 10) * p.1 -
+          (2 / 10) * p.2 * p.1 ^ 2 + (8 / 10) * p.2 * p.1 + (4 / 10) * p.1 ^ 2) •
+          ContinuousLinearMap.snd ℝ ℝ ℝ) p := by
+  have fx : HasFDerivAt (fun q : ℝ × ℝ ↦ q.1) (ContinuousLinearMap.fst ℝ ℝ ℝ) p :=
+    (ContinuousLinearMap.fst ℝ ℝ ℝ).hasFDerivAt
+  have fy : HasFDerivAt (fun q : ℝ × ℝ ↦ q.2) (ContinuousLinearMap.snd ℝ ℝ ℝ) p :=
+    (ContinuousLinearMap.snd ℝ ℝ ℝ).hasFDerivAt
+  have hall := (((((((((((((((((fx.pow 6).const_mul (2 : ℝ)).sub
+    ((fx.pow 5).const_mul (122 / 10 : ℝ))).add
+    ((fx.pow 4).const_mul (212 / 10 : ℝ))).add
+    (fx.const_mul (62 / 10 : ℝ))).sub
+    ((fx.pow 3).const_mul (64 / 10 : ℝ))).sub
+    ((fx.pow 2).const_mul (47 / 10 : ℝ))).add
+    (fy.pow 6)).sub
+    ((fy.pow 5).const_mul (11 : ℝ))).add
+    ((fy.pow 4).const_mul (433 / 10 : ℝ))).sub
+    (fy.const_mul (10 : ℝ))).sub
+    ((fy.pow 3).const_mul (748 / 10 : ℝ))).add
+    ((fy.pow 2).const_mul (569 / 10 : ℝ))).sub
+    ((fx.mul fy).const_mul (41 / 10 : ℝ))).sub
+    (((fy.pow 2).mul (fx.pow 2)).const_mul (1 / 10 : ℝ))).add
+    (((fy.pow 2).mul fx).const_mul (4 / 10 : ℝ))).add
+    (((fx.pow 2).mul fy).const_mul (4 / 10 : ℝ)))
+  convert hall using 1
+  · ext q; simp [bertsimasPoly_def]; ring
+  · apply ContinuousLinearMap.ext; rintro ⟨u, v⟩; simp; ring
+
+private lemma exists_lt_right_of_hasDerivAt_neg {g : ℝ → ℝ} {a b d : ℝ}
+    (hab : a < b) (hd : HasDerivAt g d a) (hneg : d < 0) :
+    ∃ t ∈ Ioo a b, g t < g a := by
+  have h1 : ∀ᶠ t in nhdsWithin (0 : ℝ) (Ioi 0), t⁻¹ * (g (a + t) - g a) < 0 := by
+    have htend := hd.tendsto_slope_zero_right
+    simpa [slope_def_field, div_eq_inv_mul] using htend.eventually (Iio_mem_nhds hneg)
+  have h2 : ∀ᶠ t in nhdsWithin (0 : ℝ) (Ioi 0), t ∈ Ioo (0 : ℝ) (b - a) :=
+    Ioo_mem_nhdsGT (sub_pos.mpr hab)
+  obtain ⟨t, ht1, ht2⟩ := (h1.and h2).exists
+  have hdiff : g (a + t) - g a < 0 := by
+    have hmul := mul_lt_mul_of_pos_left ht1 ht2.1
+    rw [mul_zero, ← mul_assoc, mul_inv_cancel₀ ht2.1.ne', one_mul] at hmul
+    exact hmul
+  exact ⟨a + t, ⟨by linarith [ht2.1], by linarith [ht2.2]⟩, by linarith⟩
+
+private lemma exists_lt_left_of_hasDerivAt_pos {g : ℝ → ℝ} {a b d : ℝ}
+    (hab : a < b) (hd : HasDerivAt g d b) (hpos : 0 < d) :
+    ∃ t ∈ Ioo a b, g t < g b := by
+  have hd_neg : HasDerivAt (fun s ↦ g (-s)) (-d) (-b) := by
+    have hd' : HasDerivAt g d (-(-b)) := by simpa using hd
+    convert hd'.comp (-b) (hasDerivAt_neg (-b)) using 1
+    · ext s; simp
+    · ring
+  obtain ⟨s, hs, hlt⟩ :=
+    exists_lt_right_of_hasDerivAt_neg (neg_lt_neg hab) hd_neg (neg_lt_zero.mpr hpos)
+  exact ⟨-s, ⟨by linarith [hs.2], by linarith [hs.1]⟩, by simpa using hlt⟩
+
+private lemma hasDerivAt_bertsimas_zero_x_y {x y : ℝ}
+    (hfd : HasFDerivAt (fun p : ℝ × ℝ ↦ bertsimasPoly p.1 p.2) (0 : (ℝ × ℝ) →L[ℝ] ℝ) (x, y)) :
+    HasDerivAt (fun s ↦ bertsimasPoly s y) 0 x ∧
+      HasDerivAt (fun t ↦ bertsimasPoly x t) 0 y := by
+  have hx : HasDerivAt (fun s ↦ bertsimasPoly s y) 0 x := by
+    simpa [Function.comp_def] using (hfd.comp x
+      ((hasFDerivAt_id (𝕜 := ℝ) x).prodMk (hasFDerivAt_const (𝕜 := ℝ) y x))).hasDerivAt
+  have hy : HasDerivAt (fun t ↦ bertsimasPoly x t) 0 y := by
+    simpa [Function.comp_def] using (hfd.comp y
+      ((hasFDerivAt_const (𝕜 := ℝ) x y).prodMk (hasFDerivAt_id (𝕜 := ℝ) y))).hasDerivAt
+  exact ⟨hx, hy⟩
+
+private lemma bertsimas_dx_shift (x0 y0 u v : ℝ) :
+    12 * (x0 + u) ^ 5 - 61 * (x0 + u) ^ 4 + (848 / 10) * (x0 + u) ^ 3 + (62 / 10) -
+      (192 / 10) * (x0 + u) ^ 2 - (94 / 10) * (x0 + u) - (41 / 10) * (y0 + v) -
+      (2 / 10) * (y0 + v) ^ 2 * (x0 + u) + (4 / 10) * (y0 + v) ^ 2 +
+      (8 / 10) * (x0 + u) * (y0 + v) =
+    (12 * x0 ^ 5 - 61 * x0 ^ 4 + (848 / 10) * x0 ^ 3 + (62 / 10) - (192 / 10) * x0 ^ 2 -
+        (94 / 10) * x0 - (41 / 10) * y0 - (2 / 10) * y0 ^ 2 * x0 + (4 / 10) * y0 ^ 2 +
+        (8 / 10) * x0 * y0) +
+      u * ((60 * x0 ^ 4 - 244 * x0 ^ 3 + (2544 / 10) * x0 ^ 2 - (384 / 10) * x0 - (94 / 10) -
+          (2 / 10) * y0 ^ 2 + (8 / 10) * y0) +
+        (120 * x0 ^ 3 - 366 * x0 ^ 2 + (2544 / 10) * x0 - (192 / 10)) * u +
+        (120 * x0 ^ 2 - 244 * x0 + (848 / 10)) * u ^ 2 + (60 * x0 - 61) * u ^ 3 + 12 * u ^ 4) +
+      (-(41 / 10) - (4 / 10) * x0 * y0 + (8 / 10) * y0 + (8 / 10) * x0) * v +
+      (-(4 / 10) * y0 + (8 / 10)) * u * v + (-(2 / 10) * x0 + (4 / 10)) * v ^ 2 -
+      (2 / 10) * u * v ^ 2 := by ring
+
+private lemma bertsimas_dy_shift (x0 y0 u v : ℝ) :
+    6 * (y0 + v) ^ 5 - 55 * (y0 + v) ^ 4 + (1732 / 10) * (y0 + v) ^ 3 - 10 -
+      (2244 / 10) * (y0 + v) ^ 2 + (1138 / 10) * (y0 + v) - (41 / 10) * (x0 + u) -
+      (2 / 10) * (y0 + v) * (x0 + u) ^ 2 + (8 / 10) * (y0 + v) * (x0 + u) +
+      (4 / 10) * (x0 + u) ^ 2 =
+    (6 * y0 ^ 5 - 55 * y0 ^ 4 + (1732 / 10) * y0 ^ 3 - 10 - (2244 / 10) * y0 ^ 2 +
+        (1138 / 10) * y0 - (41 / 10) * x0 - (2 / 10) * y0 * x0 ^ 2 + (8 / 10) * y0 * x0 +
+        (4 / 10) * x0 ^ 2) +
+      v * ((30 * y0 ^ 4 - 220 * y0 ^ 3 + (5196 / 10) * y0 ^ 2 - (4488 / 10) * y0 + (1138 / 10) -
+          (2 / 10) * x0 ^ 2 + (8 / 10) * x0) +
+        (60 * y0 ^ 3 - 330 * y0 ^ 2 + (5196 / 10) * y0 - (2244 / 10)) * v +
+        (60 * y0 ^ 2 - 220 * y0 + (1732 / 10)) * v ^ 2 + (30 * y0 - 55) * v ^ 3 + 6 * v ^ 4) +
+      (-(41 / 10) - (4 / 10) * y0 * x0 + (8 / 10) * y0 + (8 / 10) * x0) * u +
+      (-(4 / 10) * x0 + (8 / 10)) * u * v + (-(2 / 10) * y0 + (4 / 10)) * u ^ 2 -
+      (2 / 10) * v * u ^ 2 := by ring
+
+private lemma bertsimasPoly_dx_neg_left_strip {x y : ℝ}
+    (hx1 : (281 / 100 : ℝ) ≤ x) (hx2 : x ≤ 2815 / 1000)
+    (hy1 : (4 : ℝ) ≤ y) (hy2 : y ≤ 402 / 100) :
+    12 * x ^ 5 - 61 * x ^ 4 + (848 / 10) * x ^ 3 + (62 / 10) - (192 / 10) * x ^ 2 -
+      (94 / 10) * x - (41 / 10) * y - (2 / 10) * y ^ 2 * x + (4 / 10) * y ^ 2 +
+      (8 / 10) * x * y < 0 := by
+  let u : ℝ := x - 2815 / 1000
+  let v : ℝ := y - 401 / 100
+  have hu_le : u ≤ 0 := by dsimp [u]; linarith
+  have hu_ge : -(5 / 1000 : ℝ) ≤ u := by dsimp [u]; linarith
+  have hv_le : v ≤ 1 / 100 := by dsimp [v]; linarith
+  have hv_ge : -(1 / 100 : ℝ) ≤ v := by dsimp [v]; linarith
+  have hu2 : u ^ 2 ≤ (5 / 1000 : ℝ) ^ 2 := by nlinarith only [hu_le, hu_ge]
+  have hu3 : -(5 / 1000 : ℝ) * (5 / 1000) ^ 2 ≤ u ^ 3 := by nlinarith only [hu_le, hu_ge, hu2]
+  have hv2 : v ^ 2 ≤ (1 / 100 : ℝ) ^ 2 := by nlinarith only [hv_le, hv_ge]
+  have h4 : 0 ≤ 12 * u ^ 4 := by positivity
+  have hu_nonpos :
+      u * ((60 * (2815 / 1000 : ℝ) ^ 4 - 244 * (2815 / 1000) ^ 3 +
+          (2544 / 10) * (2815 / 1000) ^ 2 - (384 / 10) * (2815 / 1000) - (94 / 10) -
+          (2 / 10) * (401 / 100) ^ 2 + (8 / 10) * (401 / 100)) +
+        (120 * (2815 / 1000) ^ 3 - 366 * (2815 / 1000) ^ 2 + (2544 / 10) * (2815 / 1000) -
+          (192 / 10)) * u +
+        (120 * (2815 / 1000) ^ 2 - 244 * (2815 / 1000) + (848 / 10)) * u ^ 2 +
+        (60 * (2815 / 1000) - 61) * u ^ 3 + 12 * u ^ 4) ≤ 0 :=
+    mul_nonpos_of_nonpos_of_nonneg hu_le (by nlinarith only [hu_le, hu_ge, hu2, hu3, h4])
+  have hrem : (-(41 / 10) - (4 / 10) * (2815 / 1000 : ℝ) * (401 / 100) +
+        (8 / 10) * (401 / 100) + (8 / 10) * (2815 / 1000)) * v +
+      (-(4 / 10) * (401 / 100) + (8 / 10)) * u * v +
+      (-(2 / 10) * (2815 / 1000) + (4 / 10)) * v ^ 2 - (2 / 10) * u * v ^ 2 < 4 / 100 := by
+    nlinarith only [hu_le, hu_ge, hv_le, hv_ge, hv2]
+  rw [show x = 2815 / 1000 + u by dsimp [u]; ring, show y = 401 / 100 + v by dsimp [v]; ring,
+    bertsimas_dx_shift]
+  linarith [hu_nonpos, hrem, show 12 * (2815 / 1000 : ℝ) ^ 5 - 61 * (2815 / 1000) ^ 4 +
+    (848 / 10) * (2815 / 1000) ^ 3 + (62 / 10) - (192 / 10) * (2815 / 1000) ^ 2 -
+    (94 / 10) * (2815 / 1000) - (41 / 10) * (401 / 100) -
+    (2 / 10) * (401 / 100) ^ 2 * (2815 / 1000) + (4 / 10) * (401 / 100) ^ 2 +
+    (8 / 10) * (2815 / 1000) * (401 / 100) < -(5 / 100) by norm_num]
+
+private lemma bertsimasPoly_dx_pos_right_strip {x y : ℝ}
+    (hx1 : (2816 / 1000 : ℝ) ≤ x) (hx2 : x ≤ 282 / 100)
+    (hy1 : (4 : ℝ) ≤ y) (hy2 : y ≤ 402 / 100) :
+    0 < 12 * x ^ 5 - 61 * x ^ 4 + (848 / 10) * x ^ 3 + (62 / 10) - (192 / 10) * x ^ 2 -
+      (94 / 10) * x - (41 / 10) * y - (2 / 10) * y ^ 2 * x + (4 / 10) * y ^ 2 +
+      (8 / 10) * x * y := by
+  let u : ℝ := x - 2816 / 1000
+  let v : ℝ := y - 401 / 100
+  have hu_ge : 0 ≤ u := by dsimp [u]; linarith
+  have hu_le : u ≤ 4 / 1000 := by dsimp [u]; linarith
+  have hv_le : v ≤ 1 / 100 := by dsimp [v]; linarith
+  have hv_ge : -(1 / 100 : ℝ) ≤ v := by dsimp [v]; linarith
+  have hu2 : 0 ≤ u ^ 2 := sq_nonneg u
+  have hu3 : 0 ≤ u ^ 3 := pow_nonneg hu_ge 3
+  have hv2 : v ^ 2 ≤ (1 / 100 : ℝ) ^ 2 := by nlinarith only [hv_le, hv_ge]
+  have h4 : 0 ≤ 12 * u ^ 4 := by positivity
+  have hu_nonneg :
+      0 ≤ u * ((60 * (2816 / 1000 : ℝ) ^ 4 - 244 * (2816 / 1000) ^ 3 +
+          (2544 / 10) * (2816 / 1000) ^ 2 - (384 / 10) * (2816 / 1000) - (94 / 10) -
+          (2 / 10) * (401 / 100) ^ 2 + (8 / 10) * (401 / 100)) +
+        (120 * (2816 / 1000) ^ 3 - 366 * (2816 / 1000) ^ 2 + (2544 / 10) * (2816 / 1000) -
+          (192 / 10)) * u +
+        (120 * (2816 / 1000) ^ 2 - 244 * (2816 / 1000) + (848 / 10)) * u ^ 2 +
+        (60 * (2816 / 1000) - 61) * u ^ 3 + 12 * u ^ 4) :=
+    mul_nonneg hu_ge (by nlinarith only [hu_ge, hu_le, hu2, hu3, h4])
+  have hrem : -(4 / 100 : ℝ) < (-(41 / 10) - (4 / 10) * (2816 / 1000 : ℝ) * (401 / 100) +
+        (8 / 10) * (401 / 100) + (8 / 10) * (2816 / 1000)) * v +
+      (-(4 / 10) * (401 / 100) + (8 / 10)) * u * v +
+      (-(2 / 10) * (2816 / 1000) + (4 / 10)) * v ^ 2 - (2 / 10) * u * v ^ 2 := by
+    nlinarith only [hu_ge, hu_le, hv_le, hv_ge, hv2]
+  rw [show x = 2816 / 1000 + u by dsimp [u]; ring, show y = 401 / 100 + v by dsimp [v]; ring,
+    bertsimas_dx_shift]
+  linarith [hu_nonneg, hrem, show (15 / 100 : ℝ) < 12 * (2816 / 1000 : ℝ) ^ 5 -
+    61 * (2816 / 1000) ^ 4 + (848 / 10) * (2816 / 1000) ^ 3 + (62 / 10) -
+    (192 / 10) * (2816 / 1000) ^ 2 - (94 / 10) * (2816 / 1000) - (41 / 10) * (401 / 100) -
+    (2 / 10) * (401 / 100) ^ 2 * (2816 / 1000) + (4 / 10) * (401 / 100) ^ 2 +
+    (8 / 10) * (2816 / 1000) * (401 / 100) by norm_num]
+
+private lemma bertsimasPoly_dy_neg_bot_strip {x y : ℝ}
+    (hx1 : (281 / 100 : ℝ) ≤ x) (hx2 : x ≤ 282 / 100)
+    (hy1 : (4 : ℝ) ≤ y) (hy2 : y ≤ 4008 / 1000) :
+    6 * y ^ 5 - 55 * y ^ 4 + (1732 / 10) * y ^ 3 - 10 - (2244 / 10) * y ^ 2 +
+      (1138 / 10) * y - (41 / 10) * x - (2 / 10) * y * x ^ 2 + (8 / 10) * y * x +
+      (4 / 10) * x ^ 2 < 0 := by
+  let u : ℝ := x - 2815 / 1000
+  let v : ℝ := y - 4008 / 1000
+  have hv_le : v ≤ 0 := by dsimp [v]; linarith
+  have hv_ge : -(8 / 1000 : ℝ) ≤ v := by dsimp [v]; linarith
+  have hu_le : u ≤ 5 / 1000 := by dsimp [u]; linarith
+  have hu_ge : -(5 / 1000 : ℝ) ≤ u := by dsimp [u]; linarith
+  have hv2 : v ^ 2 ≤ (8 / 1000 : ℝ) ^ 2 := by nlinarith only [hv_le, hv_ge]
+  have hv3 : -(8 / 1000 : ℝ) * (8 / 1000) ^ 2 ≤ v ^ 3 := by nlinarith only [hv_le, hv_ge, hv2]
+  have hu2 : u ^ 2 ≤ (5 / 1000 : ℝ) ^ 2 := by nlinarith only [hu_le, hu_ge]
+  have h4 : 0 ≤ 6 * v ^ 4 := by positivity
+  have hv_nonpos :
+      v * ((30 * (4008 / 1000 : ℝ) ^ 4 - 220 * (4008 / 1000) ^ 3 +
+          (5196 / 10) * (4008 / 1000) ^ 2 - (4488 / 10) * (4008 / 1000) + (1138 / 10) -
+          (2 / 10) * (2815 / 1000) ^ 2 + (8 / 10) * (2815 / 1000)) +
+        (60 * (4008 / 1000) ^ 3 - 330 * (4008 / 1000) ^ 2 + (5196 / 10) * (4008 / 1000) -
+          (2244 / 10)) * v +
+        (60 * (4008 / 1000) ^ 2 - 220 * (4008 / 1000) + (1732 / 10)) * v ^ 2 +
+        (30 * (4008 / 1000) - 55) * v ^ 3 + 6 * v ^ 4) ≤ 0 :=
+    mul_nonpos_of_nonpos_of_nonneg hv_le (by nlinarith only [hv_le, hv_ge, hv2, hv3, h4])
+  have hrem : (-(41 / 10) - (4 / 10) * (4008 / 1000 : ℝ) * (2815 / 1000) +
+        (8 / 10) * (4008 / 1000) + (8 / 10) * (2815 / 1000)) * u +
+      (-(4 / 10) * (2815 / 1000) + (8 / 10)) * u * v +
+      (-(2 / 10) * (4008 / 1000) + (4 / 10)) * u ^ 2 - (2 / 10) * v * u ^ 2 < 5 / 100 := by
+    nlinarith only [hu_le, hu_ge, hv_le, hv_ge, hu2]
+  rw [show x = 2815 / 1000 + u by dsimp [u]; ring, show y = 4008 / 1000 + v by dsimp [v]; ring,
+    bertsimas_dy_shift]
+  linarith [hv_nonpos, hrem, show 6 * (4008 / 1000 : ℝ) ^ 5 - 55 * (4008 / 1000) ^ 4 +
+    (1732 / 10) * (4008 / 1000) ^ 3 - 10 - (2244 / 10) * (4008 / 1000) ^ 2 +
+    (1138 / 10) * (4008 / 1000) - (41 / 10) * (2815 / 1000) -
+    (2 / 10) * (4008 / 1000) * (2815 / 1000) ^ 2 +
+    (8 / 10) * (4008 / 1000) * (2815 / 1000) + (4 / 10) * (2815 / 1000) ^ 2 < -(20 / 100) by
+    norm_num]
+
+private lemma bertsimasPoly_dy_pos_top_strip {x y : ℝ}
+    (hx1 : (281 / 100 : ℝ) ≤ x) (hx2 : x ≤ 282 / 100)
+    (hy1 : (4009 / 1000 : ℝ) ≤ y) (hy2 : y ≤ 402 / 100) :
+    0 < 6 * y ^ 5 - 55 * y ^ 4 + (1732 / 10) * y ^ 3 - 10 - (2244 / 10) * y ^ 2 +
+      (1138 / 10) * y - (41 / 10) * x - (2 / 10) * y * x ^ 2 + (8 / 10) * y * x +
+      (4 / 10) * x ^ 2 := by
+  let u : ℝ := x - 2815 / 1000
+  let v : ℝ := y - 4009 / 1000
+  have hv_ge : 0 ≤ v := by dsimp [v]; linarith
+  have hv_le : v ≤ 11 / 1000 := by dsimp [v]; linarith
+  have hu_le : u ≤ 5 / 1000 := by dsimp [u]; linarith
+  have hu_ge : -(5 / 1000 : ℝ) ≤ u := by dsimp [u]; linarith
+  have hv2 : 0 ≤ v ^ 2 := sq_nonneg v
+  have hv3 : 0 ≤ v ^ 3 := pow_nonneg hv_ge 3
+  have hu2 : u ^ 2 ≤ (5 / 1000 : ℝ) ^ 2 := by nlinarith only [hu_le, hu_ge]
+  have h4 : 0 ≤ 6 * v ^ 4 := by positivity
+  have hv_nonneg :
+      0 ≤ v * ((30 * (4009 / 1000 : ℝ) ^ 4 - 220 * (4009 / 1000) ^ 3 +
+          (5196 / 10) * (4009 / 1000) ^ 2 - (4488 / 10) * (4009 / 1000) + (1138 / 10) -
+          (2 / 10) * (2815 / 1000) ^ 2 + (8 / 10) * (2815 / 1000)) +
+        (60 * (4009 / 1000) ^ 3 - 330 * (4009 / 1000) ^ 2 + (5196 / 10) * (4009 / 1000) -
+          (2244 / 10)) * v +
+        (60 * (4009 / 1000) ^ 2 - 220 * (4009 / 1000) + (1732 / 10)) * v ^ 2 +
+        (30 * (4009 / 1000) - 55) * v ^ 3 + 6 * v ^ 4) :=
+    mul_nonneg hv_ge (by nlinarith only [hv_ge, hv_le, hv2, hv3, h4])
+  have hrem : -(2 / 100 : ℝ) < (-(41 / 10) - (4 / 10) * (4009 / 1000 : ℝ) * (2815 / 1000) +
+        (8 / 10) * (4009 / 1000) + (8 / 10) * (2815 / 1000)) * u +
+      (-(4 / 10) * (2815 / 1000) + (8 / 10)) * u * v +
+      (-(2 / 10) * (4009 / 1000) + (4 / 10)) * u ^ 2 - (2 / 10) * v * u ^ 2 := by
+    nlinarith only [hu_le, hu_ge, hv_ge, hv_le, hu2]
+  rw [show x = 2815 / 1000 + u by dsimp [u]; ring, show y = 4009 / 1000 + v by dsimp [v]; ring,
+    bertsimas_dy_shift]
+  linarith [hv_nonneg, hrem, show (25 / 1000 : ℝ) < 6 * (4009 / 1000 : ℝ) ^ 5 -
+    55 * (4009 / 1000) ^ 4 + (1732 / 10) * (4009 / 1000) ^ 3 - 10 -
+    (2244 / 10) * (4009 / 1000) ^ 2 + (1138 / 10) * (4009 / 1000) -
+    (41 / 10) * (2815 / 1000) - (2 / 10) * (4009 / 1000) * (2815 / 1000) ^ 2 +
+    (8 / 10) * (4009 / 1000) * (2815 / 1000) + (4 / 10) * (2815 / 1000) ^ 2 by norm_num]
+
+/-- Joint 2D interior stationary point of `bertsimasPoly` in
+$(2.815, 2.816) \times (4.008, 4.009)$: both partial derivatives and the full Fréchet
+derivative vanish simultaneously at the same point $(x^*, y^*)$. -/
+theorem exists_hasFDerivAt_bertsimasPoly_eq_zero :
+    ∃ x ∈ Ioo (2815 / 1000 : ℝ) (2816 / 1000),
+      ∃ y ∈ Ioo (4008 / 1000 : ℝ) (4009 / 1000),
+        HasFDerivAt (fun p : ℝ × ℝ ↦ bertsimasPoly p.1 p.2) (0 : (ℝ × ℝ) →L[ℝ] ℝ) (x, y) ∧
+          HasDerivAt (fun s ↦ bertsimasPoly s y) 0 x ∧
+          HasDerivAt (fun t ↦ bertsimasPoly x t) 0 y := by
+  let R : Set (ℝ × ℝ) :=
+    Icc (2815 / 1000 : ℝ) (2816 / 1000) ×ˢ Icc (4008 / 1000 : ℝ) (4009 / 1000)
+  let f : ℝ × ℝ → ℝ := fun p ↦ bertsimasPoly p.1 p.2
+  have hcomp : IsCompact R := isCompact_Icc.prod isCompact_Icc
+  have hne : R.Nonempty := ⟨(2815 / 1000, 4008 / 1000), by norm_num, by norm_num⟩
+  have hcont : ContinuousOn f R :=
+    (continuous_iff_continuousAt.mpr fun p ↦
+      (hasFDerivAt_bertsimasPoly p).continuousAt).continuousOn
+  obtain ⟨⟨x, y⟩, hxy, hmin⟩ := hcomp.exists_isMinOn hne hcont
+  have hx_mem : x ∈ Icc (2815 / 1000 : ℝ) (2816 / 1000) := hxy.1
+  have hy_mem : y ∈ Icc (4008 / 1000 : ℝ) (4009 / 1000) := hxy.2
+  have hx_ne_lo : x ≠ 2815 / 1000 := by
+    intro hxeq
+    have hd_neg := bertsimasPoly_dx_neg_left_strip (x := 2815 / 1000) (y := y)
+      (by norm_num) le_rfl (by linarith [hy_mem.1]) (by linarith [hy_mem.2])
+    obtain ⟨s, hs, hlt⟩ := exists_lt_right_of_hasDerivAt_neg
+      (by norm_num : (2815 / 1000 : ℝ) < 2816 / 1000)
+      (hasDerivAt_bertsimasPoly_x (2815 / 1000) y) hd_neg
+    have hge := hmin (show (s, y) ∈ R from ⟨Ioo_subset_Icc_self hs, hy_mem⟩)
+    dsimp [f] at hge; rw [hxeq] at hge; linarith
+  have hx_ne_hi : x ≠ 2816 / 1000 := by
+    intro hxeq
+    have hd_pos := bertsimasPoly_dx_pos_right_strip (x := 2816 / 1000) (y := y)
+      le_rfl (by norm_num) (by linarith [hy_mem.1]) (by linarith [hy_mem.2])
+    obtain ⟨s, hs, hlt⟩ := exists_lt_left_of_hasDerivAt_pos
+      (by norm_num : (2815 / 1000 : ℝ) < 2816 / 1000)
+      (hasDerivAt_bertsimasPoly_x (2816 / 1000) y) hd_pos
+    have hge := hmin (show (s, y) ∈ R from ⟨Ioo_subset_Icc_self hs, hy_mem⟩)
+    dsimp [f] at hge; rw [hxeq] at hge; linarith
+  have hy_ne_lo : y ≠ 4008 / 1000 := by
+    intro hyeq
+    have hd_neg := bertsimasPoly_dy_neg_bot_strip (x := x) (y := 4008 / 1000)
+      (by linarith [hx_mem.1]) (by linarith [hx_mem.2]) (by norm_num) le_rfl
+    obtain ⟨t, ht, hlt⟩ := exists_lt_right_of_hasDerivAt_neg
+      (by norm_num : (4008 / 1000 : ℝ) < 4009 / 1000)
+      (hasDerivAt_bertsimasPoly_y x (4008 / 1000)) hd_neg
+    have hge := hmin (show (x, t) ∈ R from ⟨hx_mem, Ioo_subset_Icc_self ht⟩)
+    dsimp [f] at hge; rw [hyeq] at hge; linarith
+  have hy_ne_hi : y ≠ 4009 / 1000 := by
+    intro hyeq
+    have hd_pos := bertsimasPoly_dy_pos_top_strip (x := x) (y := 4009 / 1000)
+      (by linarith [hx_mem.1]) (by linarith [hx_mem.2]) le_rfl (by norm_num)
+    obtain ⟨t, ht, hlt⟩ := exists_lt_left_of_hasDerivAt_pos
+      (by norm_num : (4008 / 1000 : ℝ) < 4009 / 1000)
+      (hasDerivAt_bertsimasPoly_y x (4009 / 1000)) hd_pos
+    have hge := hmin (show (x, t) ∈ R from ⟨hx_mem, Ioo_subset_Icc_self ht⟩)
+    dsimp [f] at hge; rw [hyeq] at hge; linarith
+  have hx_ioo : x ∈ Ioo (2815 / 1000 : ℝ) (2816 / 1000) :=
+    ⟨lt_of_le_of_ne hx_mem.1 hx_ne_lo.symm, lt_of_le_of_ne hx_mem.2 hx_ne_hi⟩
+  have hy_ioo : y ∈ Ioo (4008 / 1000 : ℝ) (4009 / 1000) :=
+    ⟨lt_of_le_of_ne hy_mem.1 hy_ne_lo.symm, lt_of_le_of_ne hy_mem.2 hy_ne_hi⟩
+  have hmem_open : (x, y) ∈ Ioo (2815 / 1000 : ℝ) (2816 / 1000) ×ˢ
+      Ioo (4008 / 1000 : ℝ) (4009 / 1000) := ⟨hx_ioo, hy_ioo⟩
+  have hloc : IsLocalMin f (x, y) := hmin.isLocalMin <|
+    Filter.mem_of_superset ((isOpen_Ioo.prod isOpen_Ioo).mem_nhds hmem_open)
+      (Set.prod_mono Ioo_subset_Icc_self Ioo_subset_Icc_self)
+  have hfd : HasFDerivAt f (0 : (ℝ × ℝ) →L[ℝ] ℝ) (x, y) := by
+    have h0 := hloc.hasFDerivAt_eq_zero (hasFDerivAt_bertsimasPoly (x, y))
+    exact h0 ▸ hasFDerivAt_bertsimasPoly (x, y)
+  exact ⟨x, hx_ioo, y, hy_ioo, hfd, hasDerivAt_bertsimas_zero_x_y hfd⟩
+
+lemma bertsimasPoly_mem_box_of_hasDerivAt_zero {x y : ℝ}
+    (hx1 : (281 / 100 : ℝ) ≤ x) (hx2 : x ≤ 282 / 100)
+    (hy1 : (4 : ℝ) ≤ y) (hy2 : y ≤ 402 / 100)
+    (hfd : HasFDerivAt (fun p : ℝ × ℝ ↦ bertsimasPoly p.1 p.2) (0 : (ℝ × ℝ) →L[ℝ] ℝ) (x, y)) :
+    x ∈ Ioo (2815 / 1000 : ℝ) (2816 / 1000) ∧
+      y ∈ Ioo (4008 / 1000 : ℝ) (4009 / 1000) := by
+  obtain ⟨hdx0, hdy0⟩ := hasDerivAt_bertsimas_zero_x_y hfd
+  have hdx_eq := (hasDerivAt_bertsimasPoly_x x y).unique hdx0
+  have hdy_eq := (hasDerivAt_bertsimasPoly_y x y).unique hdy0
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
+  · by_contra hle; linarith [bertsimasPoly_dx_neg_left_strip hx1 (not_lt.mp hle) hy1 hy2]
+  · by_contra hle; linarith [bertsimasPoly_dx_pos_right_strip (not_lt.mp hle) hx2 hy1 hy2]
+  · by_contra hle; linarith [bertsimasPoly_dy_neg_bot_strip hx1 hx2 hy1 (not_lt.mp hle)]
+  · by_contra hle; linarith [bertsimasPoly_dy_pos_top_strip hx1 hx2 (not_lt.mp hle) hy2]
 
 /-- One-dimensional *Cliff* summand $\frac{10}{1 + 0.3 e^{6 x}} + 0.2 x^2$. -/
 @[expose] noncomputable def cliff1D (x : ℝ) : ℝ :=
@@ -733,10 +1086,11 @@ theorem boundaryBias_eq_exterior_integral {E : Type*} [MeasurableSpace E]
 /-- **Non-vanishing boundary bias witness**: even when $\hat{f} = f$ identically on $[0, 1]$,
 unbounded Gaussian noise $\mathcal{N}(0, 1)$ yields strictly nonzero asymptotic bias. -/
 theorem exists_boundaryBias_nonzero_of_infinite_sampling :
-    ∃ (X : Set ℝ) (f fhat : ℝ → ℝ) (μ : Measure ℝ),
-      MeasurableSet X ∧ IsProbabilityMeasure μ ∧
-      EqOn fhat f X ∧ Integrable f μ ∧ Integrable fhat μ ∧
-      ∫ y, fhat y ∂μ ≠ ∫ y, f y ∂μ := by
+    ∃ (f fhat : ℝ → ℝ),
+      EqOn fhat f (Icc (0 : ℝ) 1) ∧
+      Integrable f (gaussianReal 0 1) ∧
+      Integrable fhat (gaussianReal 0 1) ∧
+      ∫ y, fhat y ∂(gaussianReal 0 1) ≠ ∫ y, f y ∂(gaussianReal 0 1) := by
   let X : Set ℝ := Icc 0 1
   let f : ℝ → ℝ := fun y ↦ if y ∈ X then 0 else 1
   let fhat : ℝ → ℝ := fun _ ↦ 0
@@ -745,8 +1099,7 @@ theorem exists_boundaryBias_nonzero_of_infinite_sampling :
     (Measurable.ite measurableSet_Icc measurable_const measurable_const).aestronglyMeasurable 1
     (ae_of_all _ fun y ↦ by by_cases hy : y ∈ X <;> simp [f, hy])
   have hagree : EqOn fhat f X := fun y hy ↦ by simp [f, fhat, hy]
-  refine ⟨X, f, fhat, μ, measurableSet_Icc, inferInstance, hagree,
-    hintf, integrable_const 0, ?_⟩
+  refine ⟨f, fhat, hagree, hintf, integrable_const 0, ?_⟩
   have hbias :=
     boundaryBias_eq_exterior_integral measurableSet_Icc hagree hintf (integrable_const 0)
   have hcongr : EqOn (fun y ↦ fhat y - f y) (fun _ ↦ (-1 : ℝ)) Xᶜ := fun y hy ↦ by
@@ -840,9 +1193,11 @@ theorem normalizedRegret_mem_Icc {rMin rMax r : ℝ} (hlt : rMin < rMax)
   rw [normalizedRegret_def]; have hpos : 0 < rMax - rMin := sub_pos.mpr hlt
   exact ⟨div_nonneg (sub_nonneg.mpr hlo) hpos.le, (div_le_one hpos).mpr (by linarith)⟩
 
-/-- Min–max normalized regret evaluates to $0$ at $r_{\min}$. -/
-@[simp] theorem normalizedRegret_min {rMin rMax : ℝ} : normalizedRegret rMin rMax rMin = 0 := by
-  simp [normalizedRegret_def]
+/-- Min–max normalized regret evaluates to $0$ at $r_{\min}$ when $r_{\min} \ne r_{\max}$. -/
+theorem normalizedRegret_min {rMin rMax : ℝ} (hne : rMin ≠ rMax) :
+    normalizedRegret rMin rMax rMin = 0 := by
+  have _ := hne
+  rw [normalizedRegret_def, sub_self, zero_div]
 
 /-- Min–max normalized regret evaluates to $1$ at $r_{\max}$ when $r_{\min} \ne r_{\max}$. -/
 theorem normalizedRegret_max {rMin rMax : ℝ} (hne : rMin ≠ rMax) :

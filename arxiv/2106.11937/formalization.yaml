@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Papers/arxiv-2106.11937"
-  description: "Lean 4 formalization of Jiayin Liu's 'On the dimension of Kakeya sets in the first Heisenberg group' (arXiv:2106.11937), proving that every Kakeya set in the first Heisenberg group equipped with the Korányi metric has Hausdorff dimension at least 3 and that this lower bound is sharp (attained by the {xoy}-plane), together with a counterexample and G_δ repair for an intermediate openness assertion in Claim I."
+  description: "Lean 4 formalization of Jiayin Liu's 'On the dimension of Kakeya sets in the first Heisenberg group' (arXiv:2106.11937v2), proving that every Kakeya set in the first Heisenberg group equipped with the Korányi metric has Hausdorff dimension at least 3 and that this lower bound is sharp (attained by the {xoy}-plane), together with a counterexample and G_δ repair for an intermediate openness assertion in Claim I."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2106.11937"
     source_category: "arxiv"
     arxiv: "2106.11937"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     language: "en"
 
 automation:

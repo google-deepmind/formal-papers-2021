@@ -38,7 +38,7 @@ import Mathlib.Tactic.Ring
 
 This module completes the formalization under standard Lean axioms of Sections 1 and 2 of
 Zarif O. Ibragimov and Farrukh Mukhammadiev,
-"On functions whose mean value abscissas are Stolarsky means of endpoints" (`arXiv:2109.04199v1`).
+"On functions whose mean value abscissas are Stolarsky means of endpoints" (`arXiv:2109.04199v2`).
 
 ## Main declarations
 

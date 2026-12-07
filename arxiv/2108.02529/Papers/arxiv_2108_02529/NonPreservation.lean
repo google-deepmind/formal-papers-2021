@@ -17,7 +17,7 @@ public import Papers.arxiv_2108_02529.OrbitSwitching
 # Structural Non-Preservation Theorems under Design Switching
 
 This module proves the structural non-preservation theorems and derived-design separations of
-`arXiv:2108.02529v1` constructively on explicit non-degenerate symmetric `2`-designs under
+`arXiv:2108.02529v2` constructively on explicit non-degenerate symmetric `2`-designs under
 standard Lean axioms.
 
 ## Main declarations
@@ -41,7 +41,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2108.02529v1`):
+- `main.tex` (`arXiv:2108.02529v2`):
   - Remark 4 (lines 161–162) and Section 3 (lines 168–170):
     `exists_nonIso_switchBlocks_of_two_lt_card`,
     `exists_isSwitchingEquivalent_not_nonempty_autMulEquiv`,

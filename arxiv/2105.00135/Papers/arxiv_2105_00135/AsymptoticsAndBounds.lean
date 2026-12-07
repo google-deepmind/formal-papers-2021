@@ -29,7 +29,7 @@ import Papers.arxiv_2105_00135.PerturbationRecurrence
 
 This module formalizes Corollary 1 and the Section 6 analytical claims in
 Aaron Hendrickson and Claude F. Leibovici,
-*Exact and approximate solutions to the minimum of $1+x+\cdots+x^{2n}$* (`arXiv:2105.00135v1`):
+*Exact and approximate solutions to the minimum of $1+x+\cdots+x^{2n}$* (`arXiv:2105.00135v4`):
 
 1. **Finite perturbation approximations and Corollary 1** (`pertApprox`,
    `tendsto_pertCoeff_zero`, `tendsto_pertCoeff_succ`, `tendsto_pertApprox`,
@@ -114,7 +114,7 @@ Aaron Hendrickson and Claude F. Leibovici,
 
 ## Source correspondence
 
-* `hendrickson_leibovici_manuscript.tex` (`arXiv:2105.00135v1`):
+* `hendrickson_leibovici_manuscript.tex` (`arXiv:2105.00135v4`):
   * Section 5, Corollary 1 (``): `pertApprox`,
     `tendsto_pertCoeff_zero`, `tendsto_pertCoeff_succ`, `tendsto_pertApprox`,
     `isEquivalent_pertApprox_minimizer`, `isEquivalent_pertApprox_minimizer_even`.
@@ -127,7 +127,7 @@ Aaron Hendrickson and Claude F. Leibovici,
 ## Formalization notes
 
 * **Section 6 uniqueness remark on $g_m$ (`hendrickson_leibovici_manuscript.tex:396`,
-  `arXiv:2105.00135v1`)**: The prose claim that $x_m$ is the unique real root of
+  `arXiv:2105.00135v4`)**: The prose claim that $x_m$ is the unique real root of
   $g_m(x) = x^m(1 - x + 1/m) - 1/m$ overlooks the double root at $x = 1$ (`gPoly_eval_one`,
   `perturbedPoly_one_eval_one`, `one_ne_minimizer`). For arbitrary $x_{\mathrm{approx}}$,
   unguarded $\le 0$ bracketing fails at $m = 2$, $x_{\mathrm{approx}} = 1/2$, $\delta = 1/2$,

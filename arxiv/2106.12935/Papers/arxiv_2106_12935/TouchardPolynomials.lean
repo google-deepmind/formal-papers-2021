@@ -19,7 +19,7 @@ import Mathlib.Tactic.NormNum
 # $(p, q)$-Deformed Generalized Touchard Polynomials
 
 Formalizes Section 3.2 (up to Remark 3.15) of Lahcen Oussi, *$(p, q)$-analogues of the generalized
-Touchard polynomials and Stirling numbers* (`arXiv:2106.12935v1`,
+Touchard polynomials and Stirling numbers* (`arXiv:2106.12935v2`,
 `main.tex`), under standard Lean axioms.
 
 ## Main declarations

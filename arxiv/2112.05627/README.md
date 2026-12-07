@@ -1,5 +1,7 @@
 # Law of Large Numbers for Permanents of Random Constrained Matrices
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Ghurumuruhan Ganesan, *"Law of Large Numbers for Permanents of Random Constrained Matrices"*, `arXiv:2112.05627` (`perm_bd_fin.tex`, dated `2021-12-10`).
 
 ## Formalization Notes
@@ -37,7 +39,7 @@ Both Proposition 1 and Theorem 1 hold unconditionally as stated in the paper.
 - **Title**: Law of Large Numbers for Permanents of Random Constrained Matrices
 - **Author**: Ghurumuruhan Ganesan (Institute of Mathematical Sciences, HBNI, Chennai)
 - **Copyright**: Copyright © 2021 Ghurumuruhan Ganesan (retained under CC BY 4.0)
-- **Source**: [https://arxiv.org/abs/2112.05627](https://arxiv.org/abs/2112.05627) (`arXiv:2112.05627`, dated `2021-12-10`; staged LaTeX source `perm_bd_fin.tex`)
+- **Source**: [https://arxiv.org/abs/2112.05627](https://arxiv.org/abs/2112.05627) (`arXiv:2112.05627v1`, dated `2021-12-10`; staged LaTeX source `perm_bd_fin.tex`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`) — [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/) (legal code: [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Disclaimer of Warranties**: The source work and this adapted formalization are provided as-is, without warranties of any kind (see Section 5 of [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)).
 - **Modifications / Adaptation Notice**: These Lean 4 modules (`Papers/arxiv_2112_05627.lean`, `Papers/arxiv_2112_05627/*.lean`) and companion documentation (`README.md`) are an AI-generated Lean 4 formalization adapted from the source preprint, translating its definitions, lemmas, propositions, theorems, examples, and proofs into formal Lean 4 proofs.

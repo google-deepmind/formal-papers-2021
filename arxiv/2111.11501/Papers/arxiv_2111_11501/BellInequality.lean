@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roberto Beneduci, Emmanuel Frion,
-   Jean-Pierre Gazeau, "Quantum Description of Angles in the Plane", arXiv:2111.11501 (v1),
+   Jean-Pierre Gazeau, "Quantum Description of Angles in the Plane", arXiv:2111.11501 (v2),
    https://arxiv.org/abs/2111.11501, DOI: https://doi.org/10.14311/AP.2022.62.0008. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 # Bell States, Quantum Correlations, and Bell's Inequality in the Plane
 
 This module formalizes Sections 4.1 and 4.2 of Beneduci, Frion, and Gazeau,
-*Quantum Description of Angles in the Plane* (`arXiv:2111.11501v1`), under standard Lean axioms.
+*Quantum Description of Angles in the Plane* (`arXiv:2111.11501v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -49,7 +49,7 @@ This module formalizes Sections 4.1 and 4.2 of Beneduci, Frion, and Gazeau,
 
 ## Source correspondence
 
-`QuantumAnglesPlane.tex` (`arXiv:2111.11501v1`), Sections 4.1–4.2:
+`QuantumAnglesPlane.tex` (`arXiv:2111.11501v2`), Sections 4.1–4.2:
 - Section 4.1, Eq. `\eqref{tensbas}`: `canonicalTensorBasis`.
 - Section 4.1, Eq. `\eqref{bell2}`: `bellPhiPlus`, `bellPhiMinus`, `bellPsiPlus`,
   `bellPsiMinus`, `bellBasis`, and maximal entanglement / correlation theorems for `|Φ⁺⟩`.

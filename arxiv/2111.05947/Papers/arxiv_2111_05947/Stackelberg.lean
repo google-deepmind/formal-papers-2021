@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Photios A. Stavrou, Serkan Sarıtaş, Mikael
-   Skoglund, "Privacy signaling games with binary alphabets", arXiv:2111.05947 (v1),
+   Skoglund, "Privacy signaling games with binary alphabets", arXiv:2111.05947 (v2),
    https://arxiv.org/abs/2111.05947. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2111_05947.PlateauGeometry
 # Stackelberg Equilibria for Binary Privacy Signaling Games
 
 Formalizes the Stackelberg equilibrium characterization and technical comments of Stavrou,
-Sarıtaş, and Skoglund (`arXiv:2111.05947v1`) under standard Lean axioms across both source-prior
+Sarıtaş, and Skoglund (`arXiv:2111.05947v2`) under standard Lean axioms across both source-prior
 regimes:
 
 - Case (C1) (`IsMinPrivatePrior P`): equilibrium optimality of the anti-diagonal encoder and
@@ -52,10 +52,10 @@ regimes:
 
 ## Source correspondence
 
-- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v1`), Section III:
+- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v2`), Section III:
   Theorem 3.1 (``, Eq. (13) `\eqref{stack:strategies}`) and
   Remark 3.2 (``).
-- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v1`), Appendix D
+- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v2`), Appendix D
   (``).
 
 ## Formalization Notes

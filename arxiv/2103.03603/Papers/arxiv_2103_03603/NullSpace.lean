@@ -17,7 +17,7 @@ public import Papers.arxiv_2103_03603.Defs
 
 This module formalizes Section 2.3 (Null space of a generalized Euclidean distance matrix) of
 R. Balaji, R. B. Bapat, and Shivani Goel, *Generalized Euclidean distance matrices*
-(`arXiv:2103.03603v1`), under standard Lean axioms.
+(`arXiv:2103.03603v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -74,7 +74,7 @@ R. Balaji, R. B. Bapat, and Shivani Goel, *Generalized Euclidean distance matric
 ## Formalization notes
 
 * **Typographical null-space statements in Theorem 2.5 (`\label{nuld}`) and Corollary 2.6
-  (Section 2.3, `arXiv:2103.03603v1`)**:
+  (Section 2.3, `arXiv:2103.03603v2`)**:
   The introductory sentence of Section 2.3 states that the main result on the null space of a
   nonzero generalized Euclidean distance matrix `D` is `\mathrm{nul}(D) \subseteq \mathbf{1}^\perp`,
   and the proof of Theorem 2.5 starts from `D x = 0` and shows `\mathbf{1}' x = 0`, i.e.,

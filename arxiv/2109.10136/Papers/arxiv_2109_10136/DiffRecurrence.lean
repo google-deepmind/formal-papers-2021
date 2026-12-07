@@ -53,9 +53,8 @@ polynomial coefficients (all declarations are proved under standard Lean axioms)
 
 ## Source correspondence
 
-- `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Sections 3.1 and 3.4,
-  `\label{eqrecpkijtechnique}`, `\label{eqdefpkij}`, `\label{eqch0}`, `\label{eqpkdef}`,
-  `\label{eqrnderiv}`).
+- `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Sections 3.2, 3.4, and 3.5, lines 655–701,
+  960–1025, and 1072–1100).
 
 ## Formalization notes
 

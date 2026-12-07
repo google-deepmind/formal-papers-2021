@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Helmut Prodinger, "Weighted unary-binary
-   trees, Hex-trees, marked ordered trees, and related structures", arXiv:2106.14782 (v1),
+   trees, Hex-trees, marked ordered trees, and related structures", arXiv:2106.14782 (v2),
    https://arxiv.org/abs/2106.14782. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
 Formalization of the $\Delta$-domain analytic continuation and tree-count singularity analysis from
 Section 3 (*Asymptotics*, lines 525–605) of Helmut Prodinger, *"Weighted unary-binary trees,
-Hex-trees, marked ordered trees, and related structures"* (`arXiv:2106.14782v1`, text revision
+Hex-trees, marked ordered trees, and related structures"* (`arXiv:2106.14782v2`, text revision
 August 16, 2021), under standard Lean axioms:
 1. Analytic jet homomorphism `analyticJetAtZero` and explicit global $\Delta$-domain continuation
    `analyticUBParam a z` of `unaryBinaryParam ℂ a` onto a Flajolet–Odlyzko $\Delta$-domain around

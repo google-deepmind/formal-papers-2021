@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. L. Agore, G. Militaru, "Unified products
-   for Jordan algebras. Applications", arXiv:2107.04970v2, https://arxiv.org/abs/2107.04970, DOI:
+   for Jordan algebras. Applications", arXiv:2107.04970v4, https://arxiv.org/abs/2107.04970, DOI:
    https://doi.org/10.1016/j.jpaa.2022.107268. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -22,7 +22,7 @@ import Mathlib.LinearAlgebra.Dimension.DivisionRing
 
 Formalization of flag extending structures, flag Jordan algebras, flag data, and the bijection
 with `1`-dimensional Jordan extending structures from Section 2 of A. L. Agore and G. Militaru,
-*Unified products for Jordan algebras. Applications* (`arXiv:2107.04970v2`):
+*Unified products for Jordan algebras. Applications* (`arXiv:2107.04970v4`):
 
 1. **Flag extending structures and flag Jordan algebras**: ascending subalgebra chains of step
    codimension one (`IsFlagChain`), flag extending subalgebras and embeddings

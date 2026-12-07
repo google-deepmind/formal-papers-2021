@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Syo Kamata, Tatsuhiro Misumi, Naohisa
    Sueishi, Mithat Ünsal, "Exact-WKB analysis for SUSY and quantum deformed potentials: Quantum
-   mechanics with Grassmann fields and Wess-Zumino terms", arXiv:2111.05922 (v1),
+   mechanics with Grassmann fields and Wess-Zumino terms", arXiv:2111.05922 (v4),
    https://arxiv.org/abs/2111.05922, DOI: https://doi.org/10.1103/PhysRevD.107.045019. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -35,9 +35,9 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.IntervalCases
 
 /-!
-# Mellin Transforms, Shifted Stirling–Bernoulli Asymptotics, and $\bar{G}$ (arXiv:2111.05922v1)
+# Mellin Transforms, Shifted Stirling–Bernoulli Asymptotics, and $\bar{G}$ (arXiv:2111.05922v4)
 
-Formalization of Appendix A of Kamata–Misumi–Sueishi–Ünsal (`arXiv:2111.05922v1`) under standard
+Formalization of Appendix A of Kamata–Misumi–Sueishi–Ünsal (`arXiv:2111.05922v4`) under standard
 Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 1. **Truncated Mellin transforms (App. A.1, Eqs. (2011)–(2026))**: defines `truncatedMellin`,

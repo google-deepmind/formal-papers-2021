@@ -1,17 +1,19 @@
 # Bounds for the Extremal Eigenvalues of Gain Laplacian Matrices (`arXiv:2102.07560`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of M. Rajesh Kannan, Navish Kumar, and Shivaramakrishna Pragada,
 *Bounds for the extremal eigenvalues of gain Laplacian matrices*,
 *Linear Algebra and its Applications* 624 (2021), 153–176 (`arXiv:2102.07560`, matching
-`arXiv:2102.07560v2`; compiled source `Extremal-eig-lap-03-05.tex`).
+`arXiv:2102.07560v3`; compiled source `Extremal-eig-lap-03-05.tex`).
 
 ## Formalization Notes
 
-### Statement and Proof Discrepancies (`arXiv:2102.07560v2`)
+### Statement and Proof Discrepancies (`arXiv:2102.07560v3`)
 
 Source: M. Rajesh Kannan, Navish Kumar, and Shivaramakrishna Pragada,
 *Bounds for the extremal eigenvalues of gain Laplacian matrices*,
-`arXiv:2102.07560v2` (`Extremal-eig-lap-03-05.tex`).
+`arXiv:2102.07560v3` (`Extremal-eig-lap-03-05.tex`).
 
 Entries 1–9 below document compiled mathematical statements or proof formulas in
 `Extremal-eig-lap-03-05.tex` that are accompanied by compiling finite connected-graph
@@ -219,7 +221,7 @@ Lemma 5.4.
 - **Title**: *Bounds for the extremal eigenvalues of gain Laplacian matrices*
 - **Author(s)**: M. Rajesh Kannan, Navish Kumar, Shivaramakrishna Pragada
 - **Copyright**: Copyright © 2021 M. Rajesh Kannan, Navish Kumar, Shivaramakrishna Pragada (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.07560 (`arXiv:2102.07560`, `arXiv:2102.07560v2`); DOI: https://doi.org/10.1016/j.laa.2021.05.009; *Linear Algebra and its Applications*
+- **Source**: https://arxiv.org/abs/2102.07560 (`arXiv:2102.07560`, `arXiv:2102.07560v3`); DOI: https://doi.org/10.1016/j.laa.2021.05.009; *Linear Algebra and its Applications*
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and this `README.md` (`## Formalization Notes`) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

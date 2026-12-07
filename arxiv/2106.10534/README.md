@@ -1,5 +1,7 @@
 # The Nonzero Gain Coefficients of Sobol's Sequences Are Always Powers of Two
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Zexin Pan and Art B. Owen**, *"The nonzero gain coefficients of Sobol's
 sequences are always powers of two"*, `arXiv:2106.10534v1` (June 2021; published in *Journal of
 Complexity*, 2023).

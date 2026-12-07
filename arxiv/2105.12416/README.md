@@ -1,5 +1,7 @@
 # A Small-Time Approximation for the Solution to the Zakai Equation (`arXiv:2105.12416`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Alberto Lanconelli and Ramiro Scorolli, *"A small time approximation for the solution to the Zakai Equation"*, *Potential Analysis* (2021), [`arXiv:2105.12416v1`](https://arxiv.org/abs/2105.12416v1) (DOI: [`10.1007/s11118-021-09950-z`](https://doi.org/10.1007/s11118-021-09950-z)).
 
 ## Formalization Notes

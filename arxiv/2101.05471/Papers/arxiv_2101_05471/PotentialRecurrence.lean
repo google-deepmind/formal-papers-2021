@@ -19,10 +19,10 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Tactic
 
 /-!
-# Potential Recurrence Bounds (`lem1-004`) for Practical Adam (`arXiv:2101.05471v1`)
+# Potential Recurrence Bounds (`lem1-004`) for Practical Adam (`arXiv:2101.05471v2`)
 
 This module proves Lemma `lem1-004` (`sample.tex:1170-1390`, Equations `2-012` and `2-013`)
-for Chen, Shen, Zou, and Liu (`arXiv:2101.05471v1`) under standard Lean axioms:
+for Chen, Shen, Zou, and Liu (`arXiv:2101.05471v2`) under standard Lean axioms:
 
 1. Coordinatewise Young-inequality bounds for Terms `(III)` and `(IV)` via monotone truncation on
    `{δ_{t,k}^2 ≥ 1 / (n + 1)}` and dominated convergence.

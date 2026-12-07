@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mingyao Cui, Linglong Dai, "Near-Field
-   Wideband Beamforming for Extremely Large Antenna Arrays", arXiv:2109.10054 (v1),
+   Wideband Beamforming for Extremely Large Antenna Arrays", arXiv:2109.10054 (v4),
    https://arxiv.org/abs/2109.10054. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -101,7 +101,7 @@ standard Lean axioms.
 
 ## Formalization Notes
 
-In `arXiv:2109.10054v1`, Section IV, Lemma 3 (line 1347) and the benchmark example immediately
+In `arXiv:2109.10054v4`, Section IV, Lemma 3 (line 1347) and the benchmark example immediately
 following the proof (lines 1429–1432), the threshold equation defining $\beta_\Delta$ is written
 as $\frac{1}{\beta_\Delta} \left|\int_0^{\beta_\Delta} e^{-j \frac{1}{2} \pi t^2} \, dt\right| =
 \Delta$ (i.e. $G(\beta_\Delta) = \Delta$), whereas the proof of Lemma 3 (line 1407) derives the

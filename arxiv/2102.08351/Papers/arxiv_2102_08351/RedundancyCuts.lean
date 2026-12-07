@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jongeun Kim, Sven Leyffer, Prasanna
    Balaprakash, "Learning Symbolic Expressions: Mixed-Integer Formulations, Cuts, and
-   Heuristics", arXiv:2102.08351 (v1), https://arxiv.org/abs/2102.08351. Original paper
+   Heuristics", arXiv:2102.08351 (v2), https://arxiv.org/abs/2102.08351. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 # Redundancy-Eliminating Constraints and Lemma 2.4 (`lem:redundancy`)
 
 Formalizes Section 2.4.3 (`\label{sec:redundancy}`), Appendix A.3 (`\label{sec:form-redun}`), and
-**Lemma 2.4 (`lem:redundancy`)** of `arXiv:2102.08351v1` (sharpness edge cases and Figures 3–4
+**Lemma 2.4 (`lem:redundancy`)** of `arXiv:2102.08351v2` (sharpness edge cases and Figures 3–4
 associativity witnesses appear in `AssociativityWitnesses.lean`):
 
 - **Redundancy-eliminating constraints**: associativity cuts `(9a)--(9b)`, right-constant cut

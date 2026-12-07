@@ -12,14 +12,14 @@ module
 
 public import PaperLib.Analysis.NonlinearKineticDecoupling.BoltzmannCollision
 public import Mathlib.Analysis.Calculus.Gradient.Basic
-public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-public import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
 
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
 
 /-!
 # Hard-Sphere Boltzmann Collision Operator and 3D Maxwellian Witness
@@ -83,12 +83,12 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`).
     `Papers.arxiv_2109_05004.integral_hardSphereCollisionOp_schwartz_eq_zero`,
     `Papers.arxiv_2109_05004.integral_hardSphereCollisionOp_schwartz_mul_coord_eq_zero`,
     `Papers.arxiv_2109_05004.integral_hardSphereCollisionOp_schwartz_mul_norm_sq_eq_zero`.
-  - Section 1, Equation (1.1) and `\label{localization}` (lines 72–75):
+  - Section 1, Equation (1.1) and spatial localization (lines 72–75):
     `Papers.arxiv_2109_05004.gaussianKineticProfile`,
     `Papers.arxiv_2109_05004.gaussianVelocitySlice`, and initial phase-space moment bounds.
 -/
 
-@[expose] public section
+public section
 
 open MeasureTheory
 open scoped ContDiff RealInnerProductSpace
@@ -101,7 +101,7 @@ section HardSphereKernel
 
 /-- The elastic hard-sphere Boltzmann collision kernel
 $B(z, u) = \lvert \langle z, u \rangle \rvert$ on $\mathbb{R}^n \times \mathbb{R}^n$. -/
-noncomputable def hardSphereKernel (n : ℕ) (z u : EuclideanSpace ℝ (Fin n)) : ℝ :=
+@[expose] noncomputable def hardSphereKernel (n : ℕ) (z u : EuclideanSpace ℝ (Fin n)) : ℝ :=
   |inner ℝ z u|
 
 /-- Unfolding identity for `hardSphereKernel`. -/
@@ -273,7 +273,7 @@ section HardSphereOperator
 $Q(f, f)(x, \xi, t) = \int_{\mathbb{R}^n} \int_{\mathbb{S}^{n-1}}
 (f(x, \xi', t) f(x, \xi_*', t) - f(x, \xi, t) f(x, \xi_*, t))
 \lvert \langle \xi - \xi_*, u \rangle \rvert \, du \, d\xi_*$. -/
-noncomputable def hardSphereCollisionOp {n : ℕ}
+@[expose] noncomputable def hardSphereCollisionOp {n : ℕ}
     (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ)
     (x ξ : EuclideanSpace ℝ (Fin n)) (t : ℝ) : ℝ :=
   boltzmannCollisionOp (hardSphereKernel n) (fun v ↦ f x v t) ξ
@@ -371,7 +371,7 @@ section GaussianKineticWitness
 /-- Concrete three-dimensional travelling Gaussian/Maxwellian kinetic phase-space density
 $f(x, \xi, t) = \exp(-\lVert x - t \xi \rVert^2 - \lVert \xi \rVert^2)$ on
 $\mathbb{R}^3 \times \mathbb{R}^3 \times \mathbb{R}$. -/
-noncomputable def gaussianKineticProfile
+@[expose] noncomputable def gaussianKineticProfile
     (x ξ : EuclideanSpace ℝ (Fin 3)) (t : ℝ) : ℝ :=
   Real.exp (-‖x - t • ξ‖ ^ 2 - ‖ξ‖ ^ 2)
 

@@ -25,7 +25,7 @@ import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 This module formalizes Schweinsberg's weight-moment method for $1 \le \alpha < 2$ with
 $\mathbb{E}[X_0] < \infty$ and Theorem 1(iii) ($1 < \alpha < 2$) of Thierry Huillet and
 Martin Möhle, *Asymptotic genealogies for a class of generalized Wright–Fisher models*
-(`arXiv:2106.10939v1`).
+(`arXiv:2106.10939v2`).
 
 ## Main declarations
 
@@ -41,7 +41,7 @@ All declarations below belong to namespace `Papers.arxiv_2106_10939`:
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2106.10939v1`), Section 2
+* `main.tex` (`arXiv:2106.10939v2`), Section 2
   (`\label{main}`(iii), lines 433–440, 460–461) and Section 4 (lines 961–1061).
 
 ## Formalization notes

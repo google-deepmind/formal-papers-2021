@@ -21,10 +21,10 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Tactic
 
 /-!
-# Convergence Theory of Generic Adam (`arXiv:2101.05471v1`)
+# Convergence Theory of Generic Adam (`arXiv:2101.05471v2`)
 
 This module formalizes the main convergence theorems and corollaries for Generic Adam
-(Algorithm 1) in Sections 2 and 3 of Chen, Shen, Zou, and Liu (`arXiv:2101.05471v1`) under
+(Algorithm 1) in Sections 2 and 3 of Chen, Shen, Zou, and Liu (`arXiv:2101.05471v2`) under
 standard Lean axioms:
 
 1. Product-measure representation of the uniform random iterate `τ ~ Unif({1, ..., T})` and

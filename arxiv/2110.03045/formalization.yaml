@@ -4,13 +4,13 @@ version: "v0.4"
 
 project:
   name: "arxiv-2110.03045"
-  description: "Lean 4 formalization of \"Iterate Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problem\" (arXiv:2110.03045)."
+  description: "Lean 4 formalization of \"Iterate Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problems\" (arXiv:2110.03045)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
 
 sources:
-  - title: "Iterate Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problem"
+  - title: "Iterate Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problems"
     authors:
       - "Felix G. Jones"
       - "Gideon Simpson"
@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2110.03045"
     source_category: "arxiv"
     arxiv: "2110.03045"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-10-06"
     updated_date: "2022-05-10"
 
@@ -47,9 +47,9 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 

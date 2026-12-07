@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Davood Bakhshesh, Michael A. Henning,
-   Dinabandhu Pradhan, "On the coalition number of trees", arXiv:2111.08945 (v1),
+   Dinabandhu Pradhan, "On the coalition number of trees", arXiv:2111.08945 (v3),
    https://arxiv.org/abs/2111.08945. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ import Mathlib.Tactic.FinCases
 /-!
 # Large-Order Path Coalition Partitions
 
-Formalizes Propositions 9–11 (`\label{prop6}`–`\label{prop8}`) of `arXiv:2111.08945v1` under
+Formalizes Propositions 9–11 (`\label{prop6}`–`\label{prop8}`) of `arXiv:2111.08945v3` under
 standard Lean axioms:
 
 1. **Paths of order $k \ge 8$**: explicit coalition partitions of $P_k$ defining
@@ -45,7 +45,7 @@ Corresponds to `coalition-31-October-2022-R2.tex`, Section 4:
 
 ## Formalization Notes
 
-In the proof of Proposition 9 in `arXiv:2111.08945v1` for $k \ge 12$, the
+In the proof of Proposition 9 in `arXiv:2111.08945v3` for $k \ge 12$, the
 upper summation limit $\lceil k/2 \rceil - 2$ in $D$ includes $s_{k-3} \in A$ whenever
 $k \ge 13$ is odd (giving $A \cap D = \{s_{k-3}\}$). `definesCPGraph_twoK2Graph_of_eight_le`
 uses the corrected upper bound $\lfloor k/2 \rfloor - 2$ in $D$ for $k \ge 12$, ensuring

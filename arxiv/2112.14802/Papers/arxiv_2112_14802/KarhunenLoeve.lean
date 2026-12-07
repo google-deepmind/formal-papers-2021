@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Trung Pham, Christopher Hoyle,
    "Reliability-based topology optimization under random-field material model",
-   arXiv:2112.14802, https://arxiv.org/abs/2112.14802. Original paper copyright (c) 2021 the
+   arXiv:2112.14802v1, https://arxiv.org/abs/2112.14802. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -30,7 +30,7 @@ import TauCeti.Probability.Distributions.Gaussian.Independence
 
 This module formalizes Section 3.2.1 (Karhunen–Loève expansion) and the Gaussian independence
 property of KL coordinates from Pham and Hoyle (2021), *Reliability-based topology optimization
-under random-field material model* (`arXiv:2112.14802`), under standard Lean axioms.
+under random-field material model* (`arXiv:2112.14802v1`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -64,7 +64,7 @@ under random-field material model* (`arXiv:2112.14802`), under standard Lean axi
 - `Papers.arxiv_2112_14802.expCov2DLiteralLine1`,
   `Papers.arxiv_2112_14802.expCov2DLiteralLine1_ne_expCov2D`,
   `Papers.arxiv_2112_14802.not_posSemidef_expCov2DLiteralLine1`: counterexample demonstrating the
-  discrepancy on the first line of eq. `(\ref{e:covariance})`.
+  discrepancy on the first line of Eq. (7).
 
 ## Source correspondence
 
@@ -91,7 +91,7 @@ under random-field material model* (`arXiv:2112.14802`), under standard Lean axi
   (`not_posSemidef_expCov2DLiteralLine1`).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -136,8 +136,7 @@ theorem isPointwiseFredholmEigenpair_def {D : Type*} [MeasurableSpace D] (μ : M
       ∀ x₁ : D, ∫ x₂ : D, K x₁ x₂ * e x₂ ∂μ = lam * e x₁ :=
   Iff.rfl
 
-/-- Simp characterization of `IsPointwiseFredholmEigenpair`. -/
-@[simp, grind =]
+/-- Characterization of `IsPointwiseFredholmEigenpair`. -/
 theorem isPointwiseFredholmEigenpair_iff {D : Type*} [MeasurableSpace D] (μ : Measure D)
     (K : D → D → ℝ) (lam : ℝ) (e : D → ℝ) :
     IsPointwiseFredholmEigenpair μ K lam e ↔
@@ -262,7 +261,7 @@ def klTruncatedField {D Ω : Type*} {M : ℕ} (mean : D → ℝ) (lam : Fin M �
 theorem klTruncatedField_def {D Ω : Type*} {M : ℕ} (mean : D → ℝ) (lam : Fin M → ℝ)
     (xi : Fin M → Ω → ℝ) (e : Fin M → D → ℝ) (ω : Ω) (x : D) :
     klTruncatedField mean lam xi e ω x =
-      mean x + ∑ i : Fin M, Real.sqrt (lam i) * xi i ω * e i x :=
+      mean x + ∑ i : Fin M, Real.sqrt (lam i) * xi i ω * e i x := by
   rfl
 
 /-- Evaluation of `klTruncatedField`. -/
@@ -270,7 +269,7 @@ theorem klTruncatedField_def {D Ω : Type*} {M : ℕ} (mean : D → ℝ) (lam : 
 theorem klTruncatedField_apply {D Ω : Type*} {M : ℕ} (mean : D → ℝ) (lam : Fin M → ℝ)
     (xi : Fin M → Ω → ℝ) (e : Fin M → D → ℝ) (ω : Ω) (x : D) :
     klTruncatedField mean lam xi e ω x =
-      mean x + ∑ i : Fin M, Real.sqrt (lam i) * xi i ω * e i x :=
+      mean x + ∑ i : Fin M, Real.sqrt (lam i) * xi i ω * e i x := by
   rfl
 
 /-- Zero-term truncation recovers the mean field. -/
@@ -288,14 +287,14 @@ def klCoord {D Ω : Type*} [MeasurableSpace D] (μ : Measure D) (mean : D → �
 /-- Definitional expansion of `klCoord`. -/
 theorem klCoord_def {D Ω : Type*} [MeasurableSpace D] (μ : Measure D) (mean : D → ℝ) (lam : ℝ)
     (e : D → ℝ) (y : Ω → D → ℝ) (ω : Ω) :
-    klCoord μ mean lam e y ω = (1 / Real.sqrt lam) * ∫ x : D, (y ω x - mean x) * e x ∂μ :=
+    klCoord μ mean lam e y ω = (1 / Real.sqrt lam) * ∫ x : D, (y ω x - mean x) * e x ∂μ := by
   rfl
 
 /-- Evaluation of `klCoord`. -/
 @[simp, grind =]
 theorem klCoord_apply {D Ω : Type*} [MeasurableSpace D] (μ : Measure D) (mean : D → ℝ) (lam : ℝ)
     (e : D → ℝ) (y : Ω → D → ℝ) (ω : Ω) :
-    klCoord μ mean lam e y ω = (1 / Real.sqrt lam) * ∫ x : D, (y ω x - mean x) * e x ∂μ :=
+    klCoord μ mean lam e y ω = (1 / Real.sqrt lam) * ∫ x : D, (y ω x - mean x) * e x ∂μ := by
   rfl
 
 /-- Zero mean of the KL random coordinate functional via Fubini's theorem. -/
@@ -733,11 +732,11 @@ section ExponentialCovariance
 def expCov1D (l s t : ℝ) : ℝ := Real.exp (-|s - t| / l)
 
 /-- Definitional expansion of `expCov1D`. -/
-theorem expCov1D_def (l s t : ℝ) : expCov1D l s t = Real.exp (-|s - t| / l) := rfl
+theorem expCov1D_def (l s t : ℝ) : expCov1D l s t = Real.exp (-|s - t| / l) := by rfl
 
 /-- Simp evaluation of `expCov1D`. -/
 @[simp, grind =]
-theorem expCov1D_apply (l s t : ℝ) : expCov1D l s t = Real.exp (-|s - t| / l) := rfl
+theorem expCov1D_apply (l s t : ℝ) : expCov1D l s t = Real.exp (-|s - t| / l) := by rfl
 
 /-- Symmetry of `expCov1D`. -/
 theorem expCov1D_symm (l s t : ℝ) : expCov1D l s t = expCov1D l t s := by
@@ -763,18 +762,18 @@ def expCov2D (l₁ l₂ : ℝ) (s t : EuclideanSpace ℝ (Fin 2)) : ℝ :=
 
 /-- Definitional expansion of `expCov2D`. -/
 theorem expCov2D_def (l₁ l₂ : ℝ) (s t : EuclideanSpace ℝ (Fin 2)) :
-    expCov2D l₁ l₂ s t = Real.exp (-|s 0 - t 0| / l₁) * Real.exp (-|s 1 - t 1| / l₂) :=
+    expCov2D l₁ l₂ s t = Real.exp (-|s 0 - t 0| / l₁) * Real.exp (-|s 1 - t 1| / l₂) := by
   rfl
 
 /-- Simp evaluation of `expCov2D`. -/
 @[simp, grind =]
 theorem expCov2D_apply (l₁ l₂ : ℝ) (s t : EuclideanSpace ℝ (Fin 2)) :
-    expCov2D l₁ l₂ s t = Real.exp (-|s 0 - t 0| / l₁) * Real.exp (-|s 1 - t 1| / l₂) :=
+    expCov2D l₁ l₂ s t = Real.exp (-|s 0 - t 0| / l₁) * Real.exp (-|s 1 - t 1| / l₂) := by
   rfl
 
 /-- Factorization of `expCov2D` into 1D exponential covariances. -/
 theorem expCov2D_eq_mul_expCov1D (l₁ l₂ : ℝ) (s t : EuclideanSpace ℝ (Fin 2)) :
-    expCov2D l₁ l₂ s t = expCov1D l₁ (s 0) (t 0) * expCov1D l₂ (s 1) (t 1) :=
+    expCov2D l₁ l₂ s t = expCov1D l₁ (s 0) (t 0) * expCov1D l₂ (s 1) (t 1) := by
   rfl
 
 /-- Single-exponential form of `expCov2D`:
@@ -981,13 +980,13 @@ def expCov2DLiteralLine1 (l₁ l₂ : ℝ) (s t : EuclideanSpace ℝ (Fin 2)) : 
 
 /-- Definitional expansion of `expCov2DLiteralLine1`. -/
 theorem expCov2DLiteralLine1_def (l₁ l₂ : ℝ) (s t : EuclideanSpace ℝ (Fin 2)) :
-    expCov2DLiteralLine1 l₁ l₂ s t = Real.exp ((-|s 0 - t 0| / l₁) * (-|s 1 - t 1| / l₂)) :=
+    expCov2DLiteralLine1 l₁ l₂ s t = Real.exp ((-|s 0 - t 0| / l₁) * (-|s 1 - t 1| / l₂)) := by
   rfl
 
 /-- Simp evaluation of `expCov2DLiteralLine1`. -/
 @[simp, grind =]
 theorem expCov2DLiteralLine1_apply (l₁ l₂ : ℝ) (s t : EuclideanSpace ℝ (Fin 2)) :
-    expCov2DLiteralLine1 l₁ l₂ s t = Real.exp ((-|s 0 - t 0| / l₁) * (-|s 1 - t 1| / l₂)) :=
+    expCov2DLiteralLine1 l₁ l₂ s t = Real.exp ((-|s 0 - t 0| / l₁) * (-|s 1 - t 1| / l₂)) := by
   rfl
 
 /-- On points $\mathbf{s} = (0, 0)$ and $\mathbf{t} = (1, 1)$ inside the benchmark domain

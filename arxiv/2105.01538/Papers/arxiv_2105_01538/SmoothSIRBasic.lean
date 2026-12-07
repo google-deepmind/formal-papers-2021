@@ -27,7 +27,7 @@ import Mathlib.Topology.Order.MonotoneConvergence
 # Smooth Feedback-Controlled Scalar SIR Model: Simplex, Well-Posedness, and Asymptotics
 
 Foundational dynamics of Section II ("A SIR model with general interaction term") of Alutto,
-Como, and Fagnani (`arXiv:2105.01538v1`), studying the modified deterministic compartmental SIR
+Como, and Fagnani (`arXiv:2105.01538v2`), studying the modified deterministic compartmental SIR
 epidemic system on `ℝ × ℝ × ℝ` with state-dependent contact rate `f : ℝ × ℝ → ℝ` and constant
 recovery rate `γ > 0`:
 $$\dot{x} = -x y f(x, y), \qquad \dot{y} = x y f(x, y) - \gamma y, \qquad \dot{z} = \gamma y.$$

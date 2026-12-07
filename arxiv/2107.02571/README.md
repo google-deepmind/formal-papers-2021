@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2107.02571`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a complete Lean 4 formalization (under standard Lean axioms
 `propext`, `Classical.choice`, and `Quot.sound`) of:
 
@@ -64,7 +66,7 @@ The notes below record mathematical discrepancies observed in the compiled sourc
 - **Title**: *A note on degenerate generalized Laguerre polynomials and Lah numbers*
 - **Author(s)**: Taekyun Kim, Dmitry V. Dolgy, Dae San Kim, Hye Kyung Kim, Seong Ho Park
 - **Copyright**: Copyright © 2021 Taekyun Kim, Dmitry V. Dolgy, Dae San Kim, Hye Kyung Kim, Seong Ho Park (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.02571 (`arXiv:2107.02571`); arXiv math.CA (2021)
+- **Source**: https://arxiv.org/abs/2107.02571 (`arXiv:2107.02571v1`); arXiv math.CA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

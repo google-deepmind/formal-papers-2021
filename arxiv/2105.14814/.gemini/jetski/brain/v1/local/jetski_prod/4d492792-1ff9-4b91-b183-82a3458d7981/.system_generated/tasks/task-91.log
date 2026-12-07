@@ -1,8 +1,0 @@
-✔ [7042/7046] Built Papers.arxiv_2105_14814.Preliminaries (2.2s)
-✔ [7044/7046] Built Papers.arxiv_2105_14814.MainTheorem (12s)
-Build completed successfully (7046 jobs).
-duplicate-declarations: checked 2 local modules and 5936 dependency modules; no duplicate declarations.
-axioms: audited 153 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).
-axioms-used: ["propext","Classical.choice","Quot.sound","LehmerSequence.biluHanrotVoutier_ge_five"]
-[«arxiv-2105-14814»/Papers_arxiv_2105_14814:default] Axiom audit: 1850 declarations checked; axioms used: [Quot.sound, Classical.choice, _private.PaperLib.NumberTheory.LehmerSequence.BiluHanrotVoutier.0.LehmerSequence.biluHanrotVoutier_ge_five.megatheoremAx, propext]
--- Linting passed for «arxiv-2105-14814»/Papers_arxiv_2105_14814:default.

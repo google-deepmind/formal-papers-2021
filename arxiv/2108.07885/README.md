@@ -1,10 +1,12 @@
 # A Note on the Permuted Puzzles Toy Conjecture
 
-Lean 4 formalization of Keller Blackwell and Mary Wootters, *"A Note on the Permuted Puzzles Toy Conjecture"* (`arXiv:2108.07885v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Keller Blackwell and Mary Wootters, *"A Note on the Permuted Puzzles Toy Conjecture"* (`arXiv:2108.07885v2`).
 
 ## Formalization Notes
 
-Source: Keller Blackwell and Mary Wootters, *"A Note on the Permuted Puzzles Toy Conjecture"*, `arXiv:2108.07885v1` (`note.tex`).
+Source: Keller Blackwell and Mary Wootters, *"A Note on the Permuted Puzzles Toy Conjecture"*, `arXiv:2108.07885v2` (`note.tex`).
 
 All compiled theorem, proposition, and claim statements in `note.tex` hold mathematically as stated under the paper's standing parameter regime ($|\mathbb{F}| = q \approx \lambda^2$, $m = \lambda^{100}$). One intermediate inequality step inside the proof of Claim 1 (``) contains a minor equality-versus-disequality transcription slip that does not affect the conclusion of Claim 1 or Proposition 1:
 
@@ -25,14 +27,14 @@ All compiled theorem, proposition, and claim statements in `note.tex` hold mathe
 - **Title**: *A Note on the Permuted Puzzles Toy Conjecture*
 - **Author(s)**: Keller Blackwell, Mary Wootters
 - **Copyright**: Copyright © 2021 Keller Blackwell, Mary Wootters (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.07885 (`arXiv:2108.07885v1`); arXiv cs.CR (2021)
+- **Source**: https://arxiv.org/abs/2108.07885 (`arXiv:2108.07885v2`); arXiv cs.CR (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-All results in `note.tex` (`arXiv:2108.07885v1`) are formalized in `namespace Papers.arxiv_2108_07885` and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no external axiom pillars or unproved hypotheses:
+All results in `note.tex` (`arXiv:2108.07885v2`) are formalized in `namespace Papers.arxiv_2108_07885` and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no external axiom pillars or unproved hypotheses:
 
 1. **Permuted-Puzzle Ensembles and Matrix-Rank Distinguisher (`Section 2`, `note.tex:29–63`)**:
    - The full-graph polynomial ensemble `case1Dist F d m` (drawing $m$ i.i.d. uniform polynomials $p_1, \dots, p_m \in \mathbb{F}[X]$ of degree $\le d$ and a uniform permutation $\pi \in S_{\mathbb{F} \times \mathbb{F}}$, outputting $S_i = \{\pi(x, p_i(x)) : x \in \mathbb{F}\}$) and the random-function ensemble `case2Dist F m` (drawing $m$ i.i.d. uniform functions $q_1, \dots, q_m : \mathbb{F} \to \mathbb{F}$ and uniform $\pi$, outputting $T_i = \{\pi(x, q_i(x)) : x \in \mathbb{F}\}$).

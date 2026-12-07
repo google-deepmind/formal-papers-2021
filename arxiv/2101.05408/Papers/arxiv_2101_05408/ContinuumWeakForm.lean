@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ed Bueler, "The full approximation storage
-   multigrid scheme: A 1D finite element example", arXiv:2101.05408 (v1),
+   multigrid scheme: A 1D finite element example", arXiv:2101.05408 (v3),
    https://arxiv.org/abs/2101.05408. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 Formalizes Section 1 and the continuum Sobolev weak formulation in Section 2 (`fas.tex:81-110`)
 of Ed Bueler, *The full approximation storage multigrid scheme: A 1D finite element example*
-(`arXiv:2101.05408v1`): strong BVP `-u'' - λ exp(u) = g` on `[0, 1]` with `u(0) = u(1) = 0`,
+(`arXiv:2101.05408v3`): strong BVP `-u'' - λ exp(u) = g` on `[0, 1]` with `u(0) = u(1) = 0`,
 method-of-manufactured-solutions witness `u(x) = sin(3 π x)`, the dual weak operator
 `continuumWeakFunctional lam u : StrongDual ℝ UnitIntervalH01` on `UnitIntervalH01 :=
 SobolevH1.IntervalH1Zero 0 1`, right-hand side functional `continuumRhsFunctional g`, and the

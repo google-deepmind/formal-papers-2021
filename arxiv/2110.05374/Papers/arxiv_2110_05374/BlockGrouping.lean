@@ -19,7 +19,7 @@ public import Papers.arxiv_2110_05374.Defs
 
 Dependency, block-factor, path-tree block-grouping, and variance-proxy infrastructure for
 Section 2.3 of *When Janson meets McDiarmid: Bounded difference inequalities under
-graph-dependence* (`arXiv:2110.05374v1`, Rui-Ray Zhang), proved under standard Lean axioms.
+graph-dependence* (`arXiv:2110.05374v2`, Rui-Ray Zhang), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -33,7 +33,7 @@ graph-dependence* (`arXiv:2110.05374v1`, Rui-Ray Zhang), proved under standard L
 
 ## Source correspondence & errata
 
-Corresponds to `main1.tex` (`arXiv:2110.05374v1`), Section 2.3:
+Corresponds to `main1.tex` (`arXiv:2110.05374v2`), Section 2.3:
 Definition `\label{m-dependence result}` (lines 666--671), block factors (lines 673--680),
 block-partition and variance-proxy setup for Corollary `\label{m}` (`\label{m-ie}`,
 lines 685--707), Remark 2.10 (lines 709--739), and path-grouping reduction (lines 759--784).

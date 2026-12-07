@@ -17,7 +17,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 # Quotient Inner Products and Induced Positive-Semidefinite Forms
 
 Formalization of Section 2 (`Preliminaries`, ``) of Shiquan Ren and Chengyuan Wu,
-*Weighted Simplicial Complexes and Weighted Analytic Torsions* (`arXiv:2103.04252v1`), proved
+*Weighted Simplicial Complexes and Weighted Analytic Torsions* (`arXiv:2103.04252v2`), proved
 under standard Lean axioms.
 
 Given a real vector space `W` equipped with a symmetric positive-semidefinite bilinear form `B`,

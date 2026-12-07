@@ -1,5 +1,7 @@
 # The Jacobi Operator and its Donoghue $m$-Functions
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of
 `arXiv:2110.15913v1`, exported under `Papers.arxiv_2110_15913` in
 `namespace Papers.arxiv_2110_15913`.

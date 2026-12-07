@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 # Inadmissible Types and Classification of Lamé-Type Power-Law Stored Energy Functions
 
 Formalization of Lemma 1 (``) and Lemma 2 (``,
-``) of `arXiv:2104.11131v1`. Explicit formulas for type `(2, 2, 2)`, Figure 1
+``) of `arXiv:2104.11131v2`. Explicit formulas for type `(2, 2, 2)`, Figure 1
 degeneration limits, and realizability witnesses for all five Lamé types live in
 `Papers.arxiv_2104_11131.LameExplicit`.
 
@@ -46,7 +46,7 @@ degeneration limits, and realizability witnesses for all five Lamé types live i
 
 ## Source correspondence
 
-- `Power_law_revision.tex` (`arXiv:2104.11131v1`):
+- `Power_law_revision.tex` (`arXiv:2104.11131v2`):
   ``, ``, `` (lines 234–311).
 -/
 

@@ -1,6 +1,8 @@
 # Nonlinear Mixed Jordan Triple $*$-Derivations on $*$-Algebras
 
-Formalization in Lean 4 of Dongfang Zhang and Changjing Li, *"Nonlinear mixed Jordan triple $*$-derivations on $*$-algebras"* (`arXiv:2112.04103`, 2021-12-07).
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization in Lean 4 of Dongfang Zhang and Changjing Li, *"Nonlinear mixed Jordan triple $*$-derivations on $*$-algebras"* (`arXiv:2112.04103v1`, 2021-12-07).
 
 ## Source & Attribution
 

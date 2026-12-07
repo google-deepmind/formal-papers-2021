@@ -1,5 +1,7 @@
 # Kernels and Small Quasi-Kernels in Digraphs (`arXiv:2110.00789`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of `arXiv:2110.00789` (*Kernels and Small Quasi-Kernels in Digraphs* by Allan
 van Hulst, submitted `2021-10-02`, `small_qkernel.tex`).
 
@@ -59,7 +61,7 @@ choice of vertex in the inductive step of Theorem 1.
 - **Author**: Allan van Hulst
 - **Copyright**: Copyright © 2021 Allan van Hulst ("The author. Released under the CC BY license
   (International 4.0).")
-- **Source**: https://arxiv.org/abs/2110.00789 (`arXiv:2110.00789`, submitted `2021-10-02`,
+- **Source**: https://arxiv.org/abs/2110.00789 (`arXiv:2110.00789v1`, submitted `2021-10-02`,
   `small_qkernel.tex`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`) —
   canonical URL: https://creativecommons.org/licenses/by/4.0/, legal code:

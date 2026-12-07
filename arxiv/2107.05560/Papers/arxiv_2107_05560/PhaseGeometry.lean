@@ -41,7 +41,7 @@ invariance of the Schrödinger propagator, Liouville versus dissipative divergen
 entropy ceiling, spin-rotation trajectory geometry, periodic cycle probabilities at stable points,
 Euler-angle Haar density normalization, Hausdorff convergence of finite-degree Fibonacci root sets,
 and 2D phase-space density and cardinality results in Lean under standard Lean axioms, following
-Song, Smith, Luo, and Wang (`arXiv:2107.05560v1`).
+Song, Smith, Luo, and Wang (`arXiv:2107.05560v3`).
 
 ## Main declarations
 

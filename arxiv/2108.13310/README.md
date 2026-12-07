@@ -1,5 +1,7 @@
 # Hyperspaces and Function Graphs in Digital Topology
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of all compiled definitions, theorems, propositions, lemmas, corollaries,
 remarks, and examples in **Laurence Boxer**, *"Hyperspaces and Function Graphs in Digital
 Topology"*, `arXiv:2108.13310` (submitted 2021-08-30, updated 2023-02-06).
@@ -143,7 +145,7 @@ repaired Lean 4 theorems.
 - **Title**: *Hyperspaces and Function Graphs in Digital Topology*
 - **Author**: Laurence Boxer (Niagara University and State University of New York at Buffalo)
 - **Copyright**: Copyright © 2021 Laurence Boxer, retained under the source paper license below.
-- **Source**: https://arxiv.org/abs/2108.13310 (`arXiv:2108.13310`, submitted 2021-08-30, updated 2023-02-06)
+- **Source**: https://arxiv.org/abs/2108.13310 (`arXiv:2108.13310v3`, submitted 2021-08-30, updated 2023-02-06)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`) —
   canonical deed https://creativecommons.org/licenses/by/4.0/, legal code
   https://creativecommons.org/licenses/by/4.0/legalcode

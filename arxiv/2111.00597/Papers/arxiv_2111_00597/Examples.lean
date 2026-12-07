@@ -25,7 +25,8 @@ import Mathlib.Analysis.Real.Pi.Bounds
 Formalizes the Section 5 (`5.1` and `5.2`) PDE variational models, relative error and effectivity
 metrics, and joint main-theorem non-vacuity witnesses of Saskia Dietze and Martin A. Grepl,
 *"Reduced Order Model Predictive Control for Parametrized Parabolic Partial Differential Equations"*
-(`arXiv:2111.00597`, `2021-10-31`, compiled source `rb_mpc_arxiv.tex`), under standard Lean axioms:
+(`arXiv:2111.00597v2`, updated `2022-10-25`, compiled source `rb_mpc_arxiv.tex`), under
+standard Lean axioms:
 
 - Pointwise relative cost/control errors, bounds, and effectivity indices (`1 ≤ η`).
 - Section 5.1 1D reaction–diffusion problem on `Ω = (0, 1)`: mass, stiffness, reaction–diffusion
@@ -105,21 +106,21 @@ theorem relControlError_le_relControlBound {K m : ℕ} {τ delta_u : ℝ}
 
 /-! ### 2. One-Dimensional Reaction–Diffusion Equation on `Ω = (0, 1)` -/
 
-/-- The `L²(0, 1)` mass bilinear form `m(w, v) = ∫ x in 0..1, w x * v x` (`eq. (47a)`). -/
+/-- The `L²(0, 1)` mass bilinear form `m(w, v) = ∫ x in 0..1, w x * v x` (`eq. (91)`). -/
 def reactionDiffusionMass (w v : ℝ → ℝ) : ℝ := ∫ x in (0 : ℝ)..1, w x * v x
 /-- The `H¹(0, 1)` stiffness bilinear form `∫ x in 0..1, deriv w x * deriv v x`. -/
 def reactionDiffusionStiffness (w v : ℝ → ℝ) : ℝ := ∫ x in (0 : ℝ)..1, deriv w x * deriv v x
-/-- Parametrized 1D reaction–diffusion bilinear form `a(w, v; μ₁)` (`eq. (47b)`). -/
+/-- Parametrized 1D reaction–diffusion bilinear form `a(w, v; μ₁)` (`eq. (91)`). -/
 def reactionDiffusionForm (μ₁ : ℝ) (w v : ℝ → ℝ) : ℝ :=
   reactionDiffusionStiffness w v - μ₁ * reactionDiffusionMass w v
-/-- Neumann right-boundary control functional `b(v) = v(1)` (`eq. (47c)`). -/
+/-- Neumann right-boundary control functional `b(v) = v(1)` (`eq. (91)`). -/
 def reactionDiffusionBoundaryControl (v : ℝ → ℝ) : ℝ := v 1
-/-- Benchmark initial profile `y₀(x) = (1 / 5) * sin(π x)` on `Ω = (0, 1)` (`L1201`). -/
+/-- Benchmark initial profile `y₀(x) = (1 / 5) * sin(π x)` on `Ω = (0, 1)` (`L1303`). -/
 def reactionDiffusionInit (x : ℝ) : ℝ := (1 / 5 : ℝ) * Real.sin (Real.pi * x)
 theorem reactionDiffusionInit_zero : reactionDiffusionInit 0 = 0 := by simp [reactionDiffusionInit]
 theorem reactionDiffusionInit_one : reactionDiffusionInit 1 = 0 := by
   simp [reactionDiffusionInit, Real.sin_pi]
-/-- Parameter-affine decomposition (`Q_a = 2`, `Θ_a¹(μ) = 1`, `Θ_a²(μ) = -μ₁`, `L1228`). -/
+/-- Parameter-affine decomposition (`Q_a = 2`, `Θ_a¹(μ) = 1`, `Θ_a²(μ) = -μ₁`, `L1330`). -/
 theorem reactionDiffusionForm_affine (μ₁ : ℝ) (w v : ℝ → ℝ) :
     reactionDiffusionForm μ₁ w v =
       1 * reactionDiffusionStiffness w v + (-μ₁) * reactionDiffusionMass w v := by
@@ -216,7 +217,7 @@ theorem reactionDiffusionForm_mode1 (μ₁ : ℝ) :
     reactionDiffusionForm μ₁ reactionDiffusionMode1 reactionDiffusionMode1 =
       (1 / 2) * (Real.pi ^ 2 / 4 - μ₁) := by
   rw [reactionDiffusionForm, reactionDiffusionStiffness_mode1, reactionDiffusionMass_mode1]; ring
-/-- Open-loop instability criterion (`L1201`): `a(φ, φ; μ₁) ≤ 0 ↔ π² / 4 ≤ μ₁`. -/
+/-- Open-loop instability criterion (`L1303`): `a(φ, φ; μ₁) ≤ 0 ↔ π² / 4 ≤ μ₁`. -/
 theorem reactionDiffusionForm_mode1_nonpos_iff (μ₁ : ℝ) :
     reactionDiffusionForm μ₁ reactionDiffusionMode1 reactionDiffusionMode1 ≤ 0 ↔
       Real.pi ^ 2 / 4 ≤ μ₁ := by
@@ -296,7 +297,7 @@ def reactionDiffusionWeakOcp (μ₁ : ℝ) (hμ₁ : 0 ≤ μ₁) (lam : ℝ) (h
       (EuclideanSpace ℝ (Fin 2)) 1 where
   embed := reactionDiffusionEmbed
   obs := reactionDiffusionEmbed
-  C_D := 2 / Real.pi
+  cD := 2 / Real.pi
   hC_D_nonneg := div_nonneg zero_le_two Real.pi_pos.le
   hobs_le_C_D := norm_reactionDiffusionEmbed_le
   hobs_le_embed := fun _ ↦ le_rfl
@@ -337,7 +338,7 @@ def reactionDiffusionShiftedOcp (μ₁ lam : ℝ) (hlam : 0 < lam) (K : ℕ) :
   { embed := reactionDiffusionEmbed, obs := reactionDiffusionEmbed, a := innerSL ℝ, αLB := 1
     hαLB_pos := zero_lt_one
     ha_coercive := fun v ↦ by rw [one_mul, innerSL_apply_apply, real_inner_self_eq_norm_sq]
-    hobs_le_embed := fun _ ↦ le_rfl, C_D := 2 / Real.pi
+    hobs_le_embed := fun _ ↦ le_rfl, cD := 2 / Real.pi
     hC_D_nonneg := div_nonneg zero_le_two Real.pi_pos.le
     hobs_le_C_D := norm_reactionDiffusionEmbed_le, b := fun _ ↦ reactionDiffusionControlDual
     τ := 1 / 100, hτ_pos := by norm_num
@@ -368,7 +369,7 @@ theorem reactionDiffusionTvOcp_base_components (μ₁ : ℝ) (hμ₁ : 0 ≤ μ�
     change ⟪w, v⟫_ℝ = innerSL ℝ w v
     rw [innerSL_apply_apply]
   · ring_nf
-/-- Continuous space-time `ContinuousParabolicOcp` (`δ = μ₁`, `α_e = 1`) for the 2-mode
+/-- Continuous space-time `ContinuousParabolicOcp` (`δ = μ₁`, `αe = 1`) for the 2-mode
 Section 5.1 reaction–diffusion problem on `Ω = (0, 1)`. -/
 def reactionDiffusionContOcp (μ₁ : ℝ) (hμ₁ : 0 ≤ μ₁) (σ₁ σ₂ lam : ℝ) (hσ₁ : 0 ≤ σ₁)
     (hσ₂ : 0 ≤ σ₂) (hlam : 0 < lam) :
@@ -383,7 +384,7 @@ def reactionDiffusionContOcp (μ₁ : ℝ) (hμ₁ : 0 ≤ μ₁) (σ₁ σ₂ l
     μ₁ • (reactionDiffusionEmbed.gelfandDual.comp reactionDiffusionEmbed)
   δ := μ₁
   hδ_nonneg := hμ₁
-  α_e := 1
+  αe := 1
   hα_pos := zero_lt_one
   ha_garding := fun v ↦ by
     simp only [one_mul, sub_apply, smul_apply, ContinuousLinearMap.comp_apply,
@@ -449,22 +450,22 @@ theorem isCoercive_reactionDiffusionWeakMass_mode0 (μ₁ : ℝ) (hμ₁ : 0 ≤
 
 /-! ### 3. Two-Dimensional Welding Convection–Diffusion Process on `Ω = (0, 5) × (0, 1)` -/
 
-/-- Péclet convective velocity `Pe = 3.65` in Section 5.2 (`L1450`). -/
+/-- Péclet convective velocity `Pe = 3.65` in Section 5.2 (`L1570`). -/
 def weldingPe : ℝ := 365 / 100
-/-- Implicit Euler time step `τ = 0.02` in Section 5.2 (`L1450`). -/
+/-- Implicit Euler time step `τ = 0.02` in Section 5.2 (`L1570`). -/
 def weldingTau : ℝ := 1 / 50
-/-- Multi-step control horizon step count `n = 5` (`L1529`). -/
+/-- Multi-step control horizon step count `n = 5` (`L1649`). -/
 def weldingMultiStepN : ℕ := 5
-/-- Control horizon duration `τ_con = n * τ` (`L1529`). -/
+/-- Control horizon duration `τ_con = n * τ` (`L1649`). -/
 def weldingControlHorizon : ℝ := weldingMultiStepN * weldingTau
 theorem weldingControlHorizon_eq : weldingControlHorizon = 1 / 10 := by
   unfold weldingControlHorizon weldingMultiStepN weldingTau; norm_num
-/-- Gaussian laser heat flux distribution `q(x)` centered at `x^T = (3.5, 1)` (`eq. (48)`). -/
+/-- Gaussian laser heat flux distribution `q(x)` centered at `x^T = (3.5, 1)` (`eq. (98)`). -/
 def weldingTorchSource (x : ℝ × ℝ) : ℝ :=
   (1 / (2 * Real.pi)) * Real.exp (-(1 / 2) * ((x.1 - 7 / 2) ^ 2 + (x.2 - 1) ^ 2))
 theorem weldingTorchSource_pos (x : ℝ × ℝ) : 0 < weldingTorchSource x :=
   mul_pos (div_pos zero_lt_one (mul_pos zero_lt_two Real.pi_pos)) (Real.exp_pos _)
-/-- Area `|Ω_s|` of the measurement subdomain `Ω_s = [1.42, 1.58] × [0.47, 0.53]` (`L1529`). -/
+/-- Area `|Ω_s|` of the measurement subdomain `Ω_s = [1.42, 1.58] × [0.47, 0.53]` (`L1649`). -/
 def weldingObsArea : ℝ := (158 / 100 - 142 / 100) * (53 / 100 - 47 / 100)
 theorem weldingObsArea_eq : weldingObsArea = 96 / 10000 := by unfold weldingObsArea; norm_num
 /-- Average temperature output `s(v) = |Ω_s|⁻¹ ∫_{1.42}^{1.58} ∫_{0.47}^{0.53} v(x₁, x₂) dx₂ dx₁`.
@@ -476,7 +477,7 @@ theorem weldingOutput_const (c : ℝ) : weldingOutput (fun _ ↦ c) = c := by
   rw [weldingOutput, weldingObsArea_eq]; simp only [intervalIntegral.integral_const, smul_eq_mul]
   ring
 theorem weldingOutput_const_one : weldingOutput (fun _ ↦ 1) = 1 := weldingOutput_const 1
-/-- Laser power box-constraint set `U_ad = {u | 0 ≤ u^k ≤ 80}` (`L1535`). -/
+/-- Laser power box-constraint set `U_ad = {u | 0 ≤ u^k ≤ 80}` (`L1655`). -/
 def weldingControlBox (K : ℕ) : Set (Fin K → EuclideanSpace ℝ (Fin 1)) :=
   admissibleSet 0 (fun _ ↦ EuclideanSpace.single 0 80)
 @[simp, grind =]
@@ -508,7 +509,7 @@ theorem weldingForm_affine (vel₁ μ₁ : ℝ) (u v : ℝ × ℝ → ℝ) :
     weldingForm vel₁ μ₁ u v =
       μ₁ * weldingDiffusiveForm u v + 1 * weldingConvectiveForm vel₁ u v := by
   unfold weldingForm weldingDiffusiveForm weldingConvectiveForm; ring
-/-- Reference `Y`-inner product `(u, v)_Y = (1 / 2) * (a(u, v; 1) + a(v, u; 1))` (`L1456`). -/
+/-- Reference `Y`-inner product `(u, v)_Y = (1 / 2) * (a(u, v; 1) + a(v, u; 1))` (`L1576`). -/
 def weldingRefInner (vel₁ : ℝ) (u v : ℝ × ℝ → ℝ) : ℝ :=
   (1 / 2) * (weldingForm vel₁ 1 u v + weldingForm vel₁ 1 v u)
 theorem weldingRefInner_self (vel₁ : ℝ) (u : ℝ × ℝ → ℝ) :
@@ -538,7 +539,7 @@ private lemma deriv_slice_fst_eq_fderiv {u : ℝ × ℝ → ℝ} (hu : ContDiff 
   have hg : HasDerivAt (fun s : ℝ ↦ (s, p.2)) (1, (0 : ℝ)) p.1 :=
     (hasDerivAt_id p.1).prodMk (hasDerivAt_const p.1 p.2)
   exact (((hu.differentiable one_ne_zero) p).hasFDerivAt.comp_hasDerivAt p.1 hg).deriv
-/-- Coercivity lower bound `0 < min(μ₁, 1)` and `min(μ₁, 1) * a(u, u; 1) ≤ a(u, u; μ₁)` (`L1456`).
+/-- Coercivity lower bound `0 < min(μ₁, 1)` and `min(μ₁, 1) * a(u, u; 1) ≤ a(u, u; μ₁)` (`L1576`).
 -/
 theorem weldingForm_coercive_min {u : ℝ × ℝ → ℝ} (hu : ContDiff ℝ 1 u)
     (hD : ∀ x₂ ∈ Set.Icc (0 : ℝ) 1, u (5, x₂) = 0) {μ₁ : ℝ} (hμ₁ : 0 < μ₁) :
@@ -594,7 +595,7 @@ def modelParabolicOcp :
     obs := ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2))
     a := innerSL ℝ, αLB := 1, hαLB_pos := zero_lt_one
     ha_coercive := fun v ↦ by rw [one_mul, innerSL_apply_apply, real_inner_self_eq_norm_sq]
-    hobs_le_embed := fun _ ↦ le_rfl, C_D := 1, hC_D_nonneg := zero_le_one
+    hobs_le_embed := fun _ ↦ le_rfl, cD := 1, hC_D_nonneg := zero_le_one
     hobs_le_C_D := fun v ↦ by simp, b := fun _ ↦ EuclideanSpace.proj 0
     τ := 1, hτ_pos := zero_lt_one, σ₁ := 2, hσ₁_nonneg := zero_le_two
     σ₂ := 0, hσ₂_nonneg := le_rfl, lam := 1, hlam_pos := zero_lt_one }
@@ -647,8 +648,9 @@ private lemma model_isOptimalityTriple_one {U_ad : Set (Fin 1 → E1)} (y₀ : E
       (modelOptAdjoint1 y₀) (modelOptControl1 y₀) := by
   refine ⟨modelParabolicOcp.isStateSolution_stateTrajectory y₀ _, ⟨fun _ hk ↦ by omega, fun φ ↦ ?_⟩,
     hu_mem, fun _ _ ↦ ?_⟩
-  · rw [show ParabolicOcp.lastStep (zero_lt_one : 0 < 1) = 0 from rfl,
-      show (Fin.last 1 : Fin 2) = 1 from rfl, model_stateTrajectory_one_succ]
+  · rw [Subsingleton.elim (ParabolicOcp.lastStep (zero_lt_one : 0 < 1)) 0,
+      show (Fin.last 1 : Fin 2) = 1 from rfl, model_stateTrajectory_one_succ,
+      ParabolicOcp.mass_def, ParabolicOcp.obsInner_def]
     change ⟪φ, -modelNextState y₀⟫_ℝ + 1 * ((innerSL ℝ) φ) (-modelNextState y₀) =
       (1 * 2 + 0) * ⟪0 - modelNextState y₀, φ⟫_ℝ
     rw [innerSL_apply_apply, zero_sub, inner_neg_right, inner_neg_left, real_inner_comm φ]; ring
@@ -679,7 +681,7 @@ private lemma model_costFunctional_eq (y₀ : E2) :
       (1 / 6) * (y₀ 0) ^ 2 + (1 / 4) * (y₀ 1) ^ 2 := by
   rw [ParabolicOcp.costFunctional_def, Fin.sum_univ_one,
     show (0 : Fin 1).succ = (1 : Fin 2) from rfl, model_stateTrajectory_one_succ,
-    controlNormSq_def, Fin.sum_univ_one]
+    controlNormSq_def, Fin.sum_univ_one, ParabolicOcp.obsInner_def]
   change (2 / 2 * 1) * ⟪modelNextState y₀ - 0, modelNextState y₀ - 0⟫_ℝ + 0 / 2 * _ +
     (1 / 2) * (1 * ‖modelOptControl1 y₀ 0 - 0‖ ^ 2) = _
   rw [sub_zero, sub_zero, real_inner_self_eq_norm_sq, norm_sq_fin2, norm_sq_fin1,
@@ -701,6 +703,7 @@ private lemma model_optimalValue_bounds (y : E2) :
     norm_sq_fin2]; exact ⟨by nlinarith [sq_nonneg (y 1)], by nlinarith [sq_nonneg (y 0)]⟩
 private lemma model_runningCost_ge (y : E2) (u : E1) :
     ‖y‖ ^ 2 ≤ modelParabolicOcp.runningCost 0 0 y u := by
+  rw [ParabolicOcp.runningCost_def, ParabolicOcp.obsInner_def]
   change ‖y‖ ^ 2 ≤ (2 / 2 * 1) * ⟪y - 0, y - 0⟫_ℝ + (1 / 2 * 1) * ‖u - 0‖ ^ 2
   rw [sub_zero, sub_zero, real_inner_self_eq_norm_sq]; linarith [sq_nonneg ‖u‖]
 /-- Horizon-`1` unconstrained truth optimal feedback on `modelParabolicOcp`. -/
@@ -720,14 +723,15 @@ private lemma model_univ_step_lyapunov (y : E2) :
     rw [hκ, model_stateStep_eq]; ext i; fin_cases i <;> simp [modelOptControl1, modelNextState]
     ring
   rw [hstep, model_optimalValue_eq _ _ _ (modelNextState y) (Set.mem_univ _),
-    model_optimalValue_eq _ _ _ y (Set.mem_univ _), hκ]
+    model_optimalValue_eq _ _ _ y (Set.mem_univ _), hκ,
+    ParabolicOcp.runningCost_def, ParabolicOcp.obsInner_def]
   change _ + (1 / 10) * ((2 / 2 * 1) * ⟪y - 0, y - 0⟫_ℝ +
     (1 / 2 * 1) * ‖modelOptControl1 y 0 - 0‖ ^ 2) ≤ _
   rw [sub_zero, sub_zero, real_inner_self_eq_norm_sq, norm_sq_fin2, norm_sq_fin1,
     (modelNextState_coords y).1, (modelNextState_coords y).2]
   have hu : modelOptControl1 y 0 0 = -y 0 / 3 := by simp [modelOptControl1]
   rw [hu]; nlinarith [sq_nonneg (y 0), sq_nonneg (y 1)]
-/-- **Witness 1 (`relaxedDpp_globalAsymptoticStability`)**: joint inhabitation of Proposition 1.3
+/-- **Witness 1 (`relaxedDpp_globalAsymptoticStability`)**: joint inhabitation of Proposition 1.8
 on `dim Y = 2` starting at `modelOffSubspaceInit ∉ mode0Subspace`. -/
 theorem witness_relaxedDpp_globalAsymptoticStability :
     let y_d : ℕ → EuclideanSpace ℝ (Fin 2) := 0; let u_d : ℕ → EuclideanSpace ℝ (Fin 1) := 0
@@ -813,11 +817,13 @@ private lemma model_zero_cost_bounds (y₀ : E2) :
     rw [hτ] at h ⊢; simp only [div_one, one_mul] at h ⊢; linarith
   have hrp : ∀ k : Fin 1, modelParabolicOcp.adjointResidual 0 y_N p_N k = 0 := fun k ↦ by
     fin_cases k; ext φ
-    change modelParabolicOcp.adjointResidual 0 y_N p_N (ParabolicOcp.lastStep zero_lt_one) φ = 0
-    rw [modelParabolicOcp.adjointResidual_apply_last zero_lt_one]
+    rw [Subsingleton.elim ((fun i : Fin 1 ↦ i) ⟨0, zero_lt_one⟩)
+        (ParabolicOcp.lastStep zero_lt_one),
+      modelParabolicOcp.adjointResidual_apply_last zero_lt_one, zero_apply]
     have h := hfull.2.1.2 φ
     have hτ : modelParabolicOcp.τ = 1 := rfl; have hσ₂ : modelParabolicOcp.σ₂ = 0 := rfl
-    rw [hτ, hσ₂] at h ⊢; simp only [div_one, one_mul, add_zero] at h ⊢; linarith
+    dsimp only [y_N, p_N] at *; rw [hτ, hσ₂] at h ⊢
+    simp only [div_one, one_mul, add_zero] at h ⊢; linarith
   have hinit : modelParabolicOcp.initErrorNorm y₀ y_N = 0 := by
     simp [ParabolicOcp.initErrorNorm_def, y_N]
   have hsrn : modelParabolicOcp.stateResidualNorm y_N u_N = 0 := by
@@ -929,6 +935,7 @@ private lemma model_rbCandidateDegree_eq (i : ℕ) :
     simp [modelModeState]
   have hrc : modelParabolicOcp.runningCost 0 0 (modelModeState i)
       (modelOptControl1 (modelModeState i) 0) = (19 / 18) * ((1 / 3 : ℝ) ^ i) ^ 2 := by
+    rw [ParabolicOcp.runningCost_def, ParabolicOcp.obsInner_def]
     change (2 / 2 * 1) * ⟪modelModeState i - 0, modelModeState i - 0⟫_ℝ +
       (1 / 2 * 1) * ‖modelOptControl1 (modelModeState i) 0 - 0‖ ^ 2 = _
     rw [sub_zero, sub_zero, real_inner_self_eq_norm_sq, norm_sq_fin2, norm_sq_fin1]

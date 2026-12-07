@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hampus Engsner, "Least Squares Monte Carlo
-   applied to Dynamic Monetary Utility Functions", arXiv:2101.10947 (v1),
+   applied to Dynamic Monetary Utility Functions", arXiv:2101.10947 (v2),
    https://arxiv.org/abs/2101.10947. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,14 +20,14 @@ import TauCeti.Probability.Quantile
 /-!
 # Cash-Flow Risk/Utility, Law Invariance, Noise Smoothing, and Model Extensions
 
-Extends `arXiv:2101.10947v1` with cash-flow dynamic utility and risk measures (Section 2,
+Extends `arXiv:2101.10947v2` with cash-flow dynamic utility and risk measures (Section 2,
 Remark 1), conditional law invariance and dynamic risk/utility structure (Section 2 line 207 &
 Section 3.2 line 396), continuous noise smoothing for quantile continuity (Section 3.2, Remark 4),
-Section 3.2 Infimum-Lipschitz counterexamples (`\label{cor:VaR_Lipschitz}` and
-`\label{thm:phi_Lipschitz}`), and Section 4 Algorithm 1 attainment and model/basis definitions.
+Section 3.2 Infimum-Lipschitz counterexamples (Corollary 1 and
+Theorem 2), and Section 4 Algorithm 1 attainment and model/basis definitions.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory ProbabilityTheory Set Topology
 open scoped ENNReal NNReal BigOperators
@@ -41,7 +41,7 @@ section CashFlowRiskAndUtility
 variable {Ω : Type*} {m0 : MeasurableSpace Ω}
 
 /-- Cash-flow conditional monetary utility $\sum_{s=1}^t L_s + V_t(L, \phi)$ (Remark 1). -/
-noncomputable def cashFlowUtility {Ω : Type*} {T : ℕ}
+@[expose] noncomputable def cashFlowUtility {Ω : Type*} {T : ℕ}
     (φ : Fin T → (Ω → ℝ) → (Ω → ℝ)) (L : Fin T → Ω → ℝ) (t : Fin (T + 1)) (ω : Ω) : ℝ :=
   (∑ s ∈ Finset.univ.filter (fun s : Fin T ↦ s.val < t.val), L s ω) + timePhiValue φ L t ω
 
@@ -53,7 +53,7 @@ lemma cashFlowUtility_def {Ω : Type*} {T : ℕ}
         timePhiValue φ L t ω := rfl
 
 /-- Pointwise evaluation of `cashFlowUtility`. -/
-@[simp] lemma cashFlowUtility_apply {Ω : Type*} {T : ℕ}
+lemma cashFlowUtility_apply {Ω : Type*} {T : ℕ}
     (φ : Fin T → (Ω → ℝ) → (Ω → ℝ)) (L : Fin T → Ω → ℝ) (t : Fin (T + 1)) (ω : Ω) :
     cashFlowUtility φ L t ω =
       (∑ s ∈ Finset.univ.filter (fun s : Fin T ↦ s.val < t.val), L s ω) +
@@ -61,7 +61,7 @@ lemma cashFlowUtility_def {Ω : Type*} {T : ℕ}
 
 /-- Cash-flow conditional monetary risk measure $\sum_{s=1}^t L_s - V_t(-L, -\rho)$
 (Remark 1, using `-ρ`). -/
-noncomputable def cashFlowRiskMeasure {Ω : Type*} {T : ℕ}
+@[expose] noncomputable def cashFlowRiskMeasure {Ω : Type*} {T : ℕ}
     (ρ : Fin T → (Ω → ℝ) → (Ω → ℝ)) (L : Fin T → Ω → ℝ) (t : Fin (T + 1)) (ω : Ω) : ℝ :=
   -cashFlowUtility (fun s Y ↦ -ρ s Y) (fun s ↦ -L s) t ω
 
@@ -72,7 +72,7 @@ lemma cashFlowRiskMeasure_def {Ω : Type*} {T : ℕ}
       fun ω ↦ -cashFlowUtility (fun s Y ↦ -ρ s Y) (fun s ↦ -L s) t ω := rfl
 
 /-- Pointwise evaluation of `cashFlowRiskMeasure`. -/
-@[simp] lemma cashFlowRiskMeasure_apply {Ω : Type*} {T : ℕ}
+lemma cashFlowRiskMeasure_apply {Ω : Type*} {T : ℕ}
     (ρ : Fin T → (Ω → ℝ) → (Ω → ℝ)) (L : Fin T → Ω → ℝ) (t : Fin (T + 1)) (ω : Ω) :
     cashFlowRiskMeasure ρ L t ω =
       -cashFlowUtility (fun s Y ↦ -ρ s Y) (fun s ↦ -L s) t ω := rfl
@@ -235,7 +235,7 @@ theorem cashFlowRiskMeasure_mono_ae {P : Measure Ω} {T : ℕ}
 
 /-- Cash-flow conditional monetary risk measure $-\sum_{s=1}^t L_s - V_t(L, \rho(-\cdot))$ on
 an asset cash-flow process `L` (Remark 1). -/
-noncomputable def assetCashFlowRiskMeasure {Ω : Type*} {T : ℕ}
+@[expose] noncomputable def assetCashFlowRiskMeasure {Ω : Type*} {T : ℕ}
     (ρ : Fin T → (Ω → ℝ) → (Ω → ℝ)) (L : Fin T → Ω → ℝ) (t : Fin (T + 1)) (ω : Ω) : ℝ :=
   -cashFlowUtility (fun s Y ↦ ρ s (-Y)) L t ω
 
@@ -246,7 +246,7 @@ lemma assetCashFlowRiskMeasure_def {Ω : Type*} {T : ℕ}
       fun ω ↦ -cashFlowUtility (fun s Y ↦ ρ s (-Y)) L t ω := rfl
 
 /-- Pointwise evaluation of `assetCashFlowRiskMeasure`. -/
-@[simp] lemma assetCashFlowRiskMeasure_apply {Ω : Type*} {T : ℕ}
+lemma assetCashFlowRiskMeasure_apply {Ω : Type*} {T : ℕ}
     (ρ : Fin T → (Ω → ℝ) → (Ω → ℝ)) (L : Fin T → Ω → ℝ) (t : Fin (T + 1)) (ω : Ω) :
     assetCashFlowRiskMeasure ρ L t ω =
       -cashFlowUtility (fun s Y ↦ ρ s (-Y)) L t ω := rfl
@@ -749,7 +749,7 @@ theorem continuousAt_condVaR_add_of_strictMono_continuous_cdf (P : Measure Ω)
 
 /-- Product probability measure on `Bool × ℝ` pairing `fairCoinBoolMeasure` with the uniform
 distribution on `[0, 1]`. -/
-noncomputable def remark4CounterMeasure : Measure (Bool × ℝ) :=
+@[expose] noncomputable def remark4CounterMeasure : Measure (Bool × ℝ) :=
   fairCoinBoolMeasure.prod (volume.restrict (Set.Icc (0 : ℝ) 1))
 
 /-- Definitional equality for `remark4CounterMeasure`. -/
@@ -912,7 +912,7 @@ end NoiseSmoothingContinuity
 section InfimumLipschitzCounterexamples
 
 /-- Point-mass weights `(7/16, 1/16, 1/2)` on `Fin 3`. -/
-noncomputable def threePointWeight : Fin 3 → ℝ≥0∞ := ![7 / 16, 1 / 16, 1 / 2]
+@[expose] noncomputable def threePointWeight : Fin 3 → ℝ≥0∞ := ![7 / 16, 1 / 16, 1 / 2]
 
 /-- Three-point probability measure on `Fin 3` with weights `7/16`, `1/16`, `1/2`. -/
 noncomputable def threePointMeasure : Measure (Fin 3) :=
@@ -1013,7 +1013,7 @@ private lemma threePointMeasure_L1_dist_XY :
     threePointMeasure[fun ω ↦ |![(0 : ℝ), 0, 100] ω - ![(0 : ℝ), 1, 100] ω| | ⊥] 0 = 1 / 16 := by
   rw [threePointMeasure_condExp_bot_apply]; norm_num
 
-/-- **Counterexample to compiled Corollary 1 (`\label{cor:VaR_Lipschitz}`, line 413)**:
+/-- **Counterexample to compiled Corollary 1 (line 413)**:
 on `Fin 3` with `threePointMeasure` (`7/16, 1/16, 1/2`), `X = ![0, 0, 100]`, `Y = ![0, 1, 100]`,
 `α = 1/2`, and `δ = 1/4`, the infimum over `|ε| < δ` equals `1`, whereas
 `(1 / δ) * E[|X - Y|] = 4 * (1 / 16) = 1 / 4`. -/
@@ -1050,7 +1050,7 @@ theorem erratum_cor_VaR_Lipschitz_counterexample :
   linarith
 
 /-- **Literal positive-argument form of the counterexample to compiled Corollary 1
-(`\label{cor:VaR_Lipschitz}`, line 413)**: with `X = ![0, 0, -100]`, `Y = ![0, -1, -100]`,
+(Corollary 1, line 413)**: with `X = ![0, 0, -100]`, `Y = ![0, -1, -100]`,
 `α = 1/2`, and `δ = 1/4` on `threePointMeasure`, the infimum over `|ε| < δ` still strictly
 exceeds `(1 / δ) * E[|X - Y|]`. -/
 theorem erratum_cor_VaR_Lipschitz_pos_counterexample :
@@ -1070,7 +1070,7 @@ theorem erratum_cor_VaR_Lipschitz_pos_counterexample :
   rw [hdist, hX, hY]
   exact erratum_cor_VaR_Lipschitz_counterexample
 
-/-- **Counterexample to compiled Theorem 2 (`\label{thm:phi_Lipschitz}`, `\eqref{eq:phi_Lipschitz}`,
+/-- **Counterexample to compiled Theorem 2 (Eq. (24),
 line 422)**: with `η = 0` and the same `X, Y, α, δ` on `threePointMeasure`, the infimum over
 `|ε| < δ` equals `9/16`, whereas `(2 / δ) * E[|X - Y|] = 8 * (1 / 16) = 8/16`. -/
 theorem erratum_thm_phi_Lipschitz_counterexample :
@@ -1122,7 +1122,7 @@ end InfimumLipschitzCounterexamples
 
 section AlgorithmAndModelExtensions
 
-/-- **Attainment of the empirical quantile infimum (`\label{alg:LSM}`, line 509)**: for `n > 0`
+/-- **Attainment of the empirical quantile infimum (Algorithm 1, line 509)**: for `n > 0`
 and `α ≤ 1`, the empirical CDF at `empiricalQuantile Y α` is at least `α`. -/
 theorem empiricalQuantile_mem_set {n : ℕ} (hn : 0 < n) (Y : Fin n → ℝ)
     {α : ℝ} (hα : α ≤ 1) :
@@ -1172,7 +1172,7 @@ theorem empiricalQuantile_mem_set {n : ℕ} (hn : 0 < n) (Y : Fin n → ℝ)
         rw [hF] at hjF; exact Finset.notMem_empty j hjF]
       exact hα
 
-/-- **Exact-regression lower bound for $\mathrm{ANDP}^{(i)}_t$ (`\eqref{eq:ANDP}`, line 533)**. -/
+/-- **Exact-regression lower bound for $\mathrm{ANDP}^{(i)}_t$ (Eq. (29), line 533)**. -/
 theorem lsmAndp_ge_alpha_of_exact {d N n : ℕ} (hn : 0 < n)
     (Φt : ℕ → (Fin d → ℝ) → ℝ) (s_i : Fin d → ℝ) (Y_inner_i : Fin n → ℝ)
     (β_R : Fin (N + 1) → ℝ) {α : ℝ} (hα : α ≤ 1)
@@ -1181,8 +1181,8 @@ theorem lsmAndp_ge_alpha_of_exact {d N n : ℕ} (hn : 0 < n)
   rw [lsmAndp_apply, hexact]; exact empiricalQuantile_mem_set hn Y_inner_i hα
 
 /-- Correlated log-normal asset evolution $(Y_t, F_t)$ driven by standard normal increments
-$(w_1, w_2)$ over step length $t$ (`\label{sec:life_model}`, lines 562–569). -/
-noncomputable def logNormalAssetStep (y₀ f₀ μ_Y μ_F σ_Y σ_F ρ t w₁ w₂ : ℝ) : ℝ × ℝ :=
+$(w_1, w_2)$ over step length $t$ (Section 4.1.2, lines 562–569). -/
+@[expose] noncomputable def logNormalAssetStep (y₀ f₀ μ_Y μ_F σ_Y σ_F ρ t w₁ w₂ : ℝ) : ℝ × ℝ :=
   let wY := Real.sqrt t * w₁
   let wF := Real.sqrt t * (ρ * w₁ + Real.sqrt (1 - ρ ^ 2) * w₂)
   (y₀ * Real.exp ((μ_Y - (1 / 2) * σ_Y ^ 2) * t + σ_Y * wY),
@@ -1231,7 +1231,7 @@ theorem logNormalAssetStep_eq_geometricBrownianMotion {Ω : Type*}
 /-- The 5 non-constant monomial basis functions $L_t, \sigma_{t+1}, L_t^2, L_t \sigma_{t+1},
 \sigma_{t+1}^2$ ($0 < i + j \le 2$) for the single AR(1)-GARCH(1,1) model (Section 4.2.1,
 line 589). -/
-def singleGarchBasis : ℕ → (Fin 2 → ℝ) → ℝ
+@[expose] def singleGarchBasis : ℕ → (Fin 2 → ℝ) → ℝ
   | 0, s => s 0
   | 1, s => s 1
   | 2, s => (s 0) ^ 2

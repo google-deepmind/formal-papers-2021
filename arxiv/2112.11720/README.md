@@ -1,5 +1,7 @@
 # Tight bound for independent domination of cubic graphs without $4$-cycles (`arXiv:2112.11720`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization of *Tight bound for independent domination of cubic graphs without $4$-cycles* by Eun-Kyung Cho, Ilkyoo Choi, Hyemin Kwon, and Boram Park (`arXiv:2112.11720`, *J. Graph Theory* 104.2 (2023), 372–386).
 
 All theorems, lemmas, claims, and tightness constructions of the paper are formalized on Mathlib's `SimpleGraph` carrier (together with `SimpleGraph.dominationNumber`, `SimpleGraph.indepDominationNumber`, `SimpleGraph.externalPrivateNeighborSet`, and `SimpleGraph.countDegree` in `PaperLib.Combinatorics.Domination`) and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no `sorry`s and no additional axioms.
@@ -9,7 +11,7 @@ All theorems, lemmas, claims, and tightness constructions of the paper are forma
 - **Title**: *Tight bound for independent domination of cubic graphs without $4$-cycles*
 - **Author(s)**: Eun-Kyung Cho, Ilkyoo Choi, Hyemin Kwon, Boram Park
 - **Copyright**: Copyright © 2021 Eun-Kyung Cho, Ilkyoo Choi, Hyemin Kwon, Boram Park (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.11720 (`arXiv:2112.11720`); DOI: https://doi.org/10.1002/jgt.22968; J. Graph Theory 104.2 (2023) 372-386
+- **Source**: https://arxiv.org/abs/2112.11720 (`arXiv:2112.11720v2`); DOI: https://doi.org/10.1002/jgt.22968; J. Graph Theory 104.2 (2023) 372-386
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

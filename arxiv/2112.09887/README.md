@@ -1,9 +1,11 @@
 # Diffusion Approximation of Controlled Branching Processes Using Limit Theorems for Random Step Processes
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of:
 - **Authors**: Miguel González, Pedro Martín-Chávez, and Inés del Puerto
 - **Title**: *Diffusion approximation of controlled branching processes using limit theorems for random step processes*
-- **Source**: `arXiv:2112.09887` (published in *Stochastic Models* 39(1), 2023, pp. 232–248, DOI: `10.1080/15326349.2022.2066131`)
+- **Source**: `arXiv:2112.09887v1` (published in *Stochastic Models* 39(1), 2023, pp. 232–248, DOI: `10.1080/15326349.2022.2066131`)
 
 ## Overview & Scope
 

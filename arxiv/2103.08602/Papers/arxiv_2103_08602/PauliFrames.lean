@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Albert T. Schmitz, Nicolas P. D. Sawaya,
 Sonika Johri, and A.Y. Matsuura, "Graph Optimization Perspective for Low-Depth Trotter-Suzuki
-Decomposition", arXiv:2103.08602 (v1), https://arxiv.org/abs/2103.08602.
+Decomposition", arXiv:2103.08602 (v2), https://arxiv.org/abs/2103.08602.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -40,7 +40,7 @@ with their unique residual Pauli operators.
 
 ## Source correspondence
 
-- `circsynth_paper.tex` (`arXiv:2103.08602v1`):
+- `circsynth_paper.tex` (`arXiv:2103.08602v2`):
   - Section 3.1, Eqs. (5)–(8) (lines 177–213): `PauliFrame`, `originFrame`, `PauliFrame.toBasis`,
     `pauli_eq_sum_frame_expansion`
   - Section 3.1, Eqs. (9), (11) and lines 244–245: `SymplecticAut`,

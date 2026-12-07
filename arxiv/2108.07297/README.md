@@ -1,5 +1,7 @@
 # Formalization of arXiv:2108.07297 — *$K_4$-free graphs have sparse halves*
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, unconditional, `sorry`-free Lean 4 formalization under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`) of Christian Reiher, *$K_4$-free graphs have sparse
 halves* (`arXiv:2108.07297v2`, revised 2022-11-14; published in *Bulletin of the London

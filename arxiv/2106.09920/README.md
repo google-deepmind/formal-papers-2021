@@ -1,13 +1,15 @@
-# Formalization of *Being Properly Improper* (`arXiv:2106.09920v1`)
+# Formalization of *Being Properly Improper* (`arXiv:2106.09920v2`)
 
-Lean 4 formalization of Tyler Sypherd, Richard Nock, and Lalitha Sankar, *Being Properly Improper* (`arXiv:2106.09920v1`, updated 2022-01-31), covering all compiled theoretical definitions, lemmas, theorems, and remarks in Sections 3–5 and Appendix A (`main.tex`), together with formal counterexamples and sharp repairs for minor source discrepancies, verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Tyler Sypherd, Richard Nock, and Lalitha Sankar, *Being Properly Improper* (`arXiv:2106.09920v2`, updated 2022-01-31), covering all compiled theoretical definitions, lemmas, theorems, and remarks in Sections 3–5 and Appendix A (`main.tex`), together with formal counterexamples and sharp repairs for minor source discrepancies, verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
 
 - **Title**: *Being Properly Improper*
 - **Author(s)**: Tyler Sypherd, Richard Nock, Lalitha Sankar
 - **Copyright**: Copyright © 2021 Tyler Sypherd, Richard Nock, Lalitha Sankar (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.09920 (`arXiv:2106.09920v1`, revised 2022-01-31)
+- **Source**: https://arxiv.org/abs/2106.09920 (`arXiv:2106.09920v2`, revised 2022-01-31)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: This repository contains an AI-generated Lean 4 mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -44,7 +46,7 @@ All declarations live strictly in `namespace Papers.arxiv_2106_09920` across the
 
 ## Formalization Notes
 
-Several minor mathematical discrepancies and edge-case hypotheses in `arXiv:2106.09920v1` (2022-01-31 revision) were identified and formally verified (each repaired sharply in the corresponding Lean theorems):
+Several minor mathematical discrepancies and edge-case hypotheses in `arXiv:2106.09920v2` (2022-01-31 revision) were identified and formally verified (each repaired sharply in the corresponding Lean theorems):
 
 1. **Lemma 1 (Section 3 & Appendix A.1) regularity hypothesis (`main.tex:285`)**: The text minimally assumes partial losses are finite on `(0, 1)`, which is not sufficient to guarantee continuity of the Bayes risk `L̲` at the boundary points `{0, 1}` (a nonnegative partial loss finite on `(0, 1)` can produce a discontinuous `bayesRisk` at `v = 0`). The formalization adds `CPELoss.IsWellBehaved` (continuity of `ℓ₁, ℓ_{-1} : [0, 1] → EReal` on `[0, 1]` with no `-∞` values), under which concavity and continuity of `bayesRisk` and convexity, continuity, and antitonicity of `surrogateLoss` are established.
 2. **Lemma 12 (Appendix A.2), Case `(D)` (`main.tex:997`)**: The paper states `\ell_1'(t_\ell(u)) \le \ell_{-1}'(t_\ell(u)) \iff t_\ell'(u) \ge 0` under `(D)` and differentiability of `t_\ell`. For `C^2` partial losses, `t_\ell'(1/2) = 0` or vanishing second derivative forces `\ell_1'(t_\ell(1/2)) = \ell_{-1}'(t_\ell(1/2))`; however, the biconditional can fail for `C^1` (non-`C^2`) strictly convex partial losses whose second derivative diverges at the stationary point. The witness in `Papers.arxiv_2106_09920.counterexample_proptilt_caseD` uses `|v - 1/2|^{4/3}` (`C^1`, not smooth/`C^2`), whose second derivative diverges to `+\infty` at `v = 1/2`, giving `t(u) = 1/2 + (1 - 2u)^3/2` with `t'(1/2) = 0` while `\ell_1'(t(1/2)) > \ell_{-1}'(t(1/2))`. The unconditional second-order concavity inequality `t'(u)(\ell_1'(t(u)) - \ell_{-1}'(t(u))) \le 0` holds generally (`Papers.arxiv_2106_09920.CPELoss.deriv_tilt_mul_deriv_sub_nonpos`), and the biconditional holds once `C^2` partial losses and strict positive curvature are added (`Papers.arxiv_2106_09920.CPELoss.deriv_lossPos_le_deriv_lossNeg_iff`).

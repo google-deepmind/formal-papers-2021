@@ -1,4 +1,6 @@
-# A New First Order Taylor-like Theorem With An Optimized Reduced Remainder (`arXiv:2112.14162v1`)
+# A New First Order Taylor-like Theorem With An Optimized Reduced Remainder (`arXiv:2112.14162v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
@@ -23,18 +25,18 @@
 - **Title**: *A New First Order Taylor-like Theorem With An Optimized Reduced Remainder*
 - **Author(s)**: Joel Chaskalovic, Hessam Jamshidipour
 - **Copyright**: Copyright © 2021 Joel Chaskalovic, Hessam Jamshidipour (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.14162 (`arXiv:2112.14162v1`); arXiv math.NA (2021-12-28)
+- **Source**: https://arxiv.org/abs/2112.14162 (`arXiv:2112.14162v2`); arXiv math.NA (2021-12-28)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-This formalization covers all mathematical definitions, propositions, lemmas, theorems, corollaries, and remarks in Sections 2 and 3 (Section 2, Subsection 3.1, and Subsection 3.2) of `main.tex` (`arXiv:2112.14162v1`; Sections 1 and 4 are introductory and concluding narrative prose). All declarations are verified under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero custom axioms, built on canonical `Mathlib` and `PaperLib` quadrature/interpolation carriers (`PaperLib.NumericalAnalysis.Approximation.Trapezoidal`, `PaperLib.NumericalAnalysis.Quadrature.LagrangeInterpolation`, and `PaperLib.NumericalAnalysis.Quadrature.CorrectedTrapezoid`).
+This formalization covers all mathematical definitions, propositions, lemmas, theorems, corollaries, and remarks in Sections 2 and 3 (Section 2, Subsection 3.1, and Subsection 3.2) of `main.tex` (`arXiv:2112.14162v2`; Sections 1 and 4 are introductory and concluding narrative prose). All declarations are verified under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero custom axioms, built on canonical `Mathlib` and `PaperLib` quadrature/interpolation carriers (`PaperLib.NumericalAnalysis.Approximation.Trapezoidal`, `PaperLib.NumericalAnalysis.Quadrature.LagrangeInterpolation`, and `PaperLib.NumericalAnalysis.Quadrature.CorrectedTrapezoid`).
 
 ## Module & Source Correspondence
 
-| Paper Reference (`arXiv:2112.14162v1`) | Lean 4 Module | Key Declarations (`namespace Papers.arxiv_2112_14162`) |
+| Paper Reference (`arXiv:2112.14162v2`) | Lean 4 Module | Key Declarations (`namespace Papers.arxiv_2112_14162`) |
 | --- | --- | --- |
 | Sec. 2, Proposition 2.1, Eqs. (1)–(5) | `Papers/arxiv_2112_14162/TaylorLikeFormula.lean` | `classicalTaylorRemainder`, `classical_first_order_taylor_expansion`, `classical_taylor_remainder_eq_integral`, `classical_taylor_remainder_bounds`, `tendsto_classical_taylor_remainder` |
 | Sec. 2, Lemma 2.3, Eq. (11) | `Papers/arxiv_2112_14162/TaylorLikeFormula.lean` | `sum_integral_Icc_tail_eq_sum_integral_unit` |

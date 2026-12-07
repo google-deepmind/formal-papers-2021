@@ -20,7 +20,7 @@ import PaperLib.NumericalAnalysis.LinearAlgebra.LowRankPreconditioning
 This module formalizes the scaled constraint matrix, block decomposition, and Cholesky-based
 preconditioner $P_{NE,(k_c, k_r)}$ from Section 2.1 of Jacek Gondzio, Spyridon Pougkakiotis, and
 John W. Pearson, *"General-purpose preconditioning for regularized interior point methods"*
-(`arXiv:2107.06822v1`), under standard Lean axioms.
+(`arXiv:2107.06822v2`), under standard Lean axioms.
 
 ## Main declarations
 

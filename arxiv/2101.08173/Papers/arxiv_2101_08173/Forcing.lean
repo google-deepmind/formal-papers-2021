@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Asaf Shapira and Mykhaylo Tyomkyn,
-"Quasirandom Graphs and the Pantograph Equation", arXiv:2101.08173 (v1),
+"Quasirandom Graphs and the Pantograph Equation", arXiv:2101.08173 (v2),
 https://arxiv.org/abs/2101.08173. Original paper copyright (c) 2021 Asaf Shapira and
 Mykhaylo Tyomkyn, licensed under Creative Commons Attribution 4.0 International (CC BY 4.0,
 https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
@@ -18,7 +18,7 @@ import TauCeti.Combinatorics.DenseGraphLimits.Kernel.Pullback
 # Chung–Graham–Wilson Equivalence, Quasirandom Sequences, and Forcing Families
 
 This module formalizes the second half of Section 2 of Shapira and Tyomkyn (*Quasirandom Graphs
-and the Pantograph Equation*, `arXiv:2101.08173v1`): the Chung–Graham–Wilson equivalence of `(P1)`,
+and the Pantograph Equation*, `arXiv:2101.08173v2`): the Chung–Graham–Wilson equivalence of `(P1)`,
 `(P2)`, and `(P3)` (``), `p`-quasirandom and quasirandom graph sequences, the
 linear-sized independent-set obstruction to `(P3)`, and forcing graph families together with the
 forcing property of `{K₂, C₄}`.
@@ -66,7 +66,7 @@ forcing property of `{K₂, C₄}`.
 ## Source correspondence
 
 - Section 2 (`Quasirandom graphs and forcing families`) of `main.tex`
-  (`arXiv:2101.08173v1`, lines 120–154):
+  (`arXiv:2101.08173v2`, lines 120–154):
   - `` (Theorem 1, lines 120–139): `chung_graham_wilson_cutDist_tfae`,
     `chung_graham_wilson_tfae`, `quasirandomP1_iff_quasirandomP2`,
     `quasirandomP1_iff_quasirandomP3`, `quasirandomP2_iff_quasirandomP3`, `IsPQuasirandomSeq`,

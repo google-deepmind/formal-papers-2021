@@ -62,14 +62,14 @@ zeta values (all declarations are proved under standard Lean axioms):
 ## Source correspondence
 
 - `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`):
-  - `\label{lemarithgene}` (Section 3.2): `Papers.arxiv_2109_10136.windowProdSet`,
+  - Lemma 2 (Section 3.3, lines 720–726): `Papers.arxiv_2109_10136.windowProdSet`,
     `Papers.arxiv_2109_10136.deltaArith`, `Papers.arxiv_2109_10136.deltaArithFormula`,
     `Papers.arxiv_2109_10136.deltaArith_eq_formula`,
     `Papers.arxiv_2109_10136.log_deltaArith_eq_sum_psi`,
     `Papers.arxiv_2109_10136.tendsto_log_deltaArith_div`,
     `Papers.arxiv_2109_10136.sum_Icc_inv_le_eulerMascheroni_add_log`,
     `Papers.arxiv_2109_10136.eventually_lcmUpto_sq_mul_deltaArith_le`.
-  - `\label{lembinomial}` (Section 3.3): `Papers.arxiv_2109_10136.mul_lcm_choose_eq_lcmUpto`,
+  - Lemma 3 (Section 3.4, lines 785–786): `Papers.arxiv_2109_10136.mul_lcm_choose_eq_lcmUpto`,
     `Papers.arxiv_2109_10136.lcm_choose_eq_lcmUpto_div`,
     `Papers.arxiv_2109_10136.mul_choose_dvd_lcmUpto`.
 

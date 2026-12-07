@@ -19,7 +19,7 @@ import Mathlib.Analysis.Convex.Combination
 # Tightness Example for the Primal Convex Projection Error Bound
 
 Formalization of Example `` (and Figure ``) in Section 3
-(``) of Löhne–Zhao–Shao (`arXiv:2103.06613v1`), showing that the convex-projection
+(``) of Löhne–Zhao–Shao (`arXiv:2103.06613v2`), showing that the convex-projection
 Hausdorff error bound `d_H(Y_outer, Y) ≤ ε √(q^2 + q - 1)` of Theorem `prop_primaldis` is tight in
 every dimension `2 ≤ q`:
 

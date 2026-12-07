@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shaojie Tang, Jing Yuan, "Optimal Sampling
-   Gaps for Adaptive Submodular Maximization", arXiv:2104.01750 (v1),
+   Gaps for Adaptive Submodular Maximization", arXiv:2104.01750 (v5),
    https://arxiv.org/abs/2104.01750. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 # Policy-Adaptive Submodularity, Pool-Based Active Learning, and Independent Items
 
 This module formalizes Section 5 (up to Application 2) and the Appendix proof of Lemma `lem:2` of
-Tang and Yuan (`arXiv:2104.01750v1`):
+Tang and Yuan (`arXiv:2104.01750v5`):
 
 1. **Lemma `lem:2`**: Policy-adaptive submodularity implies both adaptive submodularity
    (`IsPolicyAdaptiveSubmodular.isAdaptiveSubmodular`) and policywise submodularity with respect to
@@ -63,7 +63,7 @@ Tang and Yuan (`arXiv:2104.01750v1`):
 
 ## Source correspondence
 
-* `online-nonmonotone.tex` (`arXiv:2104.01750v1`):
+* `online-nonmonotone.tex` (`arXiv:2104.01750v5`):
   * Section 5 and Appendix
     (`\subsection{Proof of Lemma \ref{lem:2}}`):
     `IsPolicyAdaptiveSubmodular.isAdaptiveSubmodular`,

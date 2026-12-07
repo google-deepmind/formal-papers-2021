@@ -22,7 +22,7 @@ This module proves counterexamples demonstrating the necessity of the two repair
 (*Distributed `ProcessLowerStars` on a 2D Digital Image*, lines 878 and 883 of
 `stubbornly.tex`) in Douglas Lenseth and Boris Goldfarb,
 *"Merging discrete Morse vector fields: a case of stubborn geometric parallelization"*,
-`arXiv:2111.09295v1`.
+`arXiv:2111.09295v2`.
 
 ## Main declarations
 

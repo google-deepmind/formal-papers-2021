@@ -1,5 +1,7 @@
 # Bounds on Negative Binomial Approximation to Call Function (`arXiv:2105.07191`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Amit N. Kumar, *Bounds on Negative Binomial Approximation to Call Function* (`arXiv:2105.07191`, compiled source `NBATCF.tex`).
 
 **Scope and Axioms**: Every definition, auxiliary inequality, Stein equation identity, uniform and non-uniform bound, special case, joint non-vacuity witness, and collateralized debt obligation (CDO) pricing bound in the paper is formalized and proved **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with one Case-1 statement repair for the CDO tranche scaling equation `(8:jjj)` documented in [Formalization Notes](#formalization-notes). All paper declarations live inside `namespace Papers.arxiv_2105_07191` and are exported via [`Papers/arxiv_2105_07191.lean`](Papers/arxiv_2105_07191/).
@@ -9,7 +11,7 @@ Lean 4 formalization of Amit N. Kumar, *Bounds on Negative Binomial Approximatio
 - **Title**: *Bounds on Negative Binomial Approximation to Call Function*
 - **Author(s)**: Amit N. Kumar
 - **Copyright**: Copyright © 2021 Amit N. Kumar (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.07191 (`arXiv:2105.07191`); arXiv math.PR (2021)
+- **Source**: https://arxiv.org/abs/2105.07191 (`arXiv:2105.07191v1`); arXiv math.PR (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -22,10 +22,10 @@ import TauCeti.Probability.Distributions.Gaussian.Affine
 /-!
 # Example 2: Stationary AR(1) Signals, Poisson Kernel, and Non-Vacuity for `arXiv:2104.06355v1`
 
-Formalizes Section 5, Example 2 (`\eqref{example2}`, `\eqref{example2a}`, `\eqref{example2b}`,
-`\eqref{ZP1a}`) of M. V. Burnashev, *"On Minimax Detection of Gaussian Stochastic Sequences and
-Gaussian Stationary Signals"* (`arXiv:2104.06355v1`), plus an unconditional non-degenerate joint
-non-vacuity witness (`headline_nonvacuity`) for all positive headline theorems.
+Formalizes Section 5, Example 2 (Eqs. (100)–(103), `main.tex:1527-1567`) of M. V. Burnashev,
+*"On Minimax Detection of Gaussian Stochastic Sequences and Gaussian Stationary Signals"*
+(`arXiv:2104.06355v1`), plus an unconditional non-degenerate joint non-vacuity witness
+(`headline_nonvacuity`) for all positive headline theorems.
 -/
 
 public section
@@ -36,10 +36,10 @@ open scoped BigOperators ENNReal Matrix MatrixOrder RealInnerProductSpace Topolo
 
 namespace Papers.arxiv_2104_06355
 
-/-! ### 1. Poisson kernel (`\eqref{example2b}`) and AR(1) Toeplitz covariance matrix -/
+/-! ### 1. Poisson kernel (Eq. (102)) and AR(1) Toeplitz covariance matrix -/
 
 /-- Poisson spectral density `f_{S_n}(ω) = (1 - a²) / (1 - 2 a cos ω + a²)` of the stationary
-AR(1) process with innovation parameter `0 ≤ a < 1` (`\eqref{example2b}`). -/
+AR(1) process with innovation parameter `0 ≤ a < 1` (Eq. (102)). -/
 def poissonKernel (a ω : ℝ) : ℝ := (1 - a ^ 2) / (1 - 2 * a * Real.cos ω + a ^ 2)
 
 theorem poissonKernel_def (a ω : ℝ) :
@@ -258,7 +258,7 @@ private lemma real_integral_poissonKernel_mul_cos {a : ℝ} (ha0 : 0 ≤ a) (ha1
     ⟨k, fun _ hN ↦ (integral_partialPoisson_mul_cos a hN).symm⟩))
 
 /-- The `n × n` real Toeplitz matrix of the Poisson kernel `poissonKernel a` equals the AR(1)
-covariance matrix `ar1CovMatrix n a = (a^{|i - j|})` (`\eqref{example2b}`). -/
+covariance matrix `ar1CovMatrix n a = (a^{|i - j|})` (Eq. (102)). -/
 theorem realToeplitzSymbol_poissonKernel_eq_ar1CovMatrix {n : ℕ} {a : ℝ}
     (ha0 : 0 ≤ a) (ha1 : a < 1) :
     Matrix.realToeplitzSymbol n (poissonKernel a) = ar1CovMatrix n a := by
@@ -282,9 +282,9 @@ theorem ar1CovMatrix_posDef {n : ℕ} {a : ℝ} (ha0 : 0 ≤ a) (ha1 : a < 1) :
   exact posDef_realToeplitzSymbol_of_bounds (poissonKernel_mem_Icc ha0 ha1 0).2
     (integrableOn_poissonKernel ha0 ha1) fun ω _ ↦ (poissonKernel_mem_Icc ha0 ha1 ω).1
 
-/-! ### 2. AR(1) stochastic recursion (`\eqref{example2}`) and multivariate Gaussian law -/
+/-! ### 2. AR(1) stochastic recursion (Eq. (100)) and multivariate Gaussian law -/
 
-/-- Stationary AR(1) signal process (`\eqref{example2}`):
+/-- Stationary AR(1) signal process (Eq. (100)):
 `s_0 = s₀`, `s_{k+1} = a * s_k + √(1 - a²) * u_k`. -/
 def ar1Signal {Ω : Type*} (a : ℝ) (s₀ : Ω → ℝ) (u : ℕ → Ω → ℝ) : ℕ → Ω → ℝ
   | 0 => s₀
@@ -296,7 +296,7 @@ theorem ar1Signal_zero {Ω : Type*} (a : ℝ) (s₀ : Ω → ℝ) (u : ℕ → �
 theorem ar1Signal_succ {Ω : Type*} (a : ℝ) (s₀ : Ω → ℝ) (u : ℕ → Ω → ℝ) (k : ℕ) (ω : Ω) :
     ar1Signal a s₀ u (k + 1) ω = a * ar1Signal a s₀ u k ω + √(1 - a ^ 2) * u k ω := by rfl
 
-/-- Closed-form causal expansion of the AR(1) signal process (`\eqref{example2}`):
+/-- Closed-form causal expansion of the AR(1) signal process (Eq. (100)):
 `s_k = a^k s₀ + ∑_{m < k} a^{k - 1 - m} √(1 - a²) u_m`. -/
 theorem ar1Signal_eq_sum {Ω : Type*} (a : ℝ) (s₀ : Ω → ℝ) (u : ℕ → Ω → ℝ) (k : ℕ) (ω : Ω) :
     ar1Signal a s₀ u k ω =
@@ -366,7 +366,7 @@ private lemma ar1Cholesky_mul_transpose {n : ℕ} {a : ℝ} (ha0 : 0 ≤ a) (ha1
       Finset.sum_congr rfl fun k _ ↦ by simp only [Matrix.transpose_apply, mul_comm]
     rw [show Int.natAbs ((i : ℤ) - (j : ℤ)) = (i : ℕ) - (j : ℕ) by omega, hcomm]; exact hsym j i hji
 
-/-- Law of the finite-horizon AR(1) vector `s_0, ..., s_{n-1}` (`\eqref{example2}`):
+/-- Law of the finite-horizon AR(1) vector `s_0, ..., s_{n-1}` (Eq. (100)):
 if `s₀ ~ N(0, 1)` and `u_k ~ N(0, 1)` are jointly independent (`iIndepFun (Option.elim · s₀ u) P`),
 then `(s_0, ..., s_{n-1}) ~ N(0, ar1CovMatrix n a)`. -/
 theorem hasLaw_ar1SignalVec {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
@@ -427,8 +427,8 @@ theorem hasLaw_ar1SignalVec {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
           show (i : ℕ) - k = (i : ℕ) - 1 - (k - 1) by omega])
   rwa [hfun_eq] at hcomp
 
-/-- Law of the signal-plus-white-noise AR(1) observation vector `ξ + s` (`\eqref{mod2}`,
-`\eqref{example2}`): `ξ + s ~ N(0, I_n + ar1CovMatrix n a)`. -/
+/-- Law of the signal-plus-white-noise AR(1) observation vector `ξ + s` (Eqs. (2), (100)):
+`ξ + s ~ N(0, I_n + ar1CovMatrix n a)`. -/
 theorem hasLaw_ar1ObsVec {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {s₀ : Ω → ℝ} {u : ℕ → Ω → ℝ}
     (hs₀ : HasLaw s₀ (gaussianReal 0 1) P) (hu : ∀ k, HasLaw (u k) (gaussianReal 0 1) P)
@@ -440,9 +440,9 @@ theorem hasLaw_ar1ObsVec {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   hasLaw_add_of_indepFun_noise_signal (ar1CovMatrix_posDef ha0 ha1).posSemidef hξ
     (hasLaw_ar1SignalVec hs₀ hu hind_u ha0 ha1 n) hind_ξ
 
-/-! ### 3. Observation spectra (`\eqref{example2a}`) & Zhang--Poor theorems (`\eqref{ZP1a}`) -/
+/-! ### 3. Observation spectra (Eq. (101)) & Zhang--Poor theorems (Eq. (103)) -/
 
-/-- Observation spectra identity (`\eqref{example2a}`):
+/-- Observation spectra identity (Eq. (101)):
 `I_n + ar1CovMatrix n a = T_n(1 + poissonKernel a)`. -/
 theorem ar1Signal_observation_spectra {n : ℕ} {a : ℝ} (ha0 : 0 ≤ a) (ha1 : a < 1) :
     1 + ar1CovMatrix n a = Matrix.realToeplitzSymbol n (fun ω ↦ 1 + poissonKernel a ω) := by
@@ -463,85 +463,100 @@ private lemma poissonKernel_spectral_hyps {a : ℝ} (ha0 : 0 ≤ a) (ha1 : a < 1
     integrableOn_poissonKernel ha0 ha1, fun ω _ ↦ poissonKernel_neg a ω,
     fun ω _ ↦ (poissonKernel_mem_Icc ha0 ha1 ω).1⟩
 
-/-- **Example 2 (singleton competitor Zhang--Poor theorem, `\eqref{ZP1a}`)**:
-for `0 ≤ a < 1`, `0 < α < 1`, and any even integrable competitor `fK` in `[mK, MK]` (`0 < mK`)
-with `0 ≤ stationaryFFactor (poissonKernel a) fK`, the AR(1) singleton family satisfies all
-Zhang--Poor assumptions and minimax/LRT optimality. -/
+/-- **Example 2 (singleton competitor Zhang--Poor theorem, Eq. (103))**:
+for `0 ≤ a < 1`, `0 < α < 1`, and any nonnegative even integrable competitor `fK` with
+positive-definite Toeplitz matrices and `0 ≤ stationaryFFactor (poissonKernel a) fK`, the AR(1)
+singleton family satisfies all Zhang--Poor assumptions and minimax/LRT optimality. -/
 theorem example_2_ar1_zhang_poor_singleton {a α : ℝ} (ha0 : 0 ≤ a) (ha1 : a < 1)
-    (hα0 : 0 < α) (hα1 : α < 1) {fK : ℝ → ℝ} {mK MK : ℝ} (hmK : 0 < mK)
+    (hα0 : 0 < α) (hα1 : α < 1) {fK : ℝ → ℝ}
     (hfK : IntegrableOn fK (Set.Icc (-Real.pi) Real.pi) volume)
     (hevenK : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fK (-ω) = fK ω)
-    (hbndK : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fK ω ∈ Set.Icc mK MK)
+    (hfK_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fK ω)
+    (hposK : ∀ n, (Matrix.realToeplitzSymbol n fK).PosDef)
     (hstat : 0 ≤ stationaryFFactor (poissonKernel a) fK) :
     let fS : ℝ → ℝ := poissonKernel a
     let S : ∀ n, Matrix (Fin n) (Fin n) ℝ := fun n ↦ ar1CovMatrix n a
     let 𝒮 : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ) :=
       fun n ↦ {ar1CovMatrix n a, Matrix.realToeplitzSymbol n fK}
-    AssumptionIII (fun n ↦ {S n})
-      ((2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (fS ω + 1)) ∧
-    AssumptionV (fun _ ↦ {fS})
-      (∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (fS ω + 1)) ∧
-    AssumptionVI (fun _ ↦ {fS}) ∧ Convex ℝ (repairedStationaryClass fS mK MK 0) ∧
+    AssumptionIII (fun (_ : Unit) n ↦ S n)
+      (fun _ ↦ (2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (fS ω + 1)) ∧
+    AssumptionV (fun (_ : Unit) _ ↦ fS)
+      (fun _ ↦ ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (fS ω + 1)) ∧
+    AssumptionVI (fun _ ↦ {fS}) ∧ Convex ℝ (repairedStationaryClass fS 0) ∧
     SignalLRTRateClass α S 𝒮
       (fun n ↦ acceptRegion (1 + S n) (klDivOne (1 + S n) - mu0 α (1 + S n))) ∧
     SignalMinimaxRateClass α S 𝒮 := by
   intro fS S 𝒮
-  obtain ⟨hmS, hmSK, hfS_int, hevenS, hbndS⟩ := poissonKernel_spectral_hyps ha0 ha1
+  obtain ⟨hmS, _, hfS_int, hevenS, hbndS⟩ := poissonKernel_spectral_hyps ha0 ha1
+  have hfS_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fS ω :=
+    fun ω hω ↦ hmS.le.trans (hbndS ω hω).1
+  have hposS : ∀ n, (Matrix.realToeplitzSymbol n fS).PosDef := fun n ↦ by
+    rw [realToeplitzSymbol_poissonKernel_eq_ar1CovMatrix ha0 ha1]
+    exact ar1CovMatrix_posDef ha0 ha1
   have hS_n (n : ℕ) : S n = Matrix.realToeplitzSymbol n (poissonKernel a) :=
     (realToeplitzSymbol_poissonKernel_eq_ar1CovMatrix ha0 ha1).symm
   have h𝒮_n (n : ℕ) : 𝒮 n =
       {Matrix.realToeplitzSymbol n (poissonKernel a), Matrix.realToeplitzSymbol n fK} := by
     dsimp only [𝒮]; rw [← realToeplitzSymbol_poissonKernel_eq_ar1CovMatrix ha0 ha1]
-  have hIII := assumptionIII_singleton_realToeplitzSymbol hmS hfS_int hevenS hbndS
-  have hV := assumptionV_singleton hmS hfS_int hbndS
+  have hIII := assumptionIII_singleton_realToeplitzSymbol hfS_int hevenS hfS_nn hposS
+  have hL_pos : 0 < ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (fS ω + 1) :=
+    pos_of_mul_pos_right
+      (((assumptionI_iff _ _).mp (((assumptionIII_def _ _).mp hIII).2)).1 ())
+      (inv_pos.mpr Real.two_pi_pos).le
+  have hV := assumptionV_singleton hfS_int hfS_nn hL_pos
   have hVI := assumptionVI_of_nonneg (𝒦 := fun _ ↦ {fS})
     (fun _ g hg ↦ (Set.mem_singleton_iff.mp hg) ▸ hfS_int)
-    fun _ g hg ω hω ↦ by rw [Set.mem_singleton_iff.mp hg]; exact hmS.le.trans (hbndS ω hω).1
-  have hconv := convex_repairedStationaryClass hmS hmK.le hfS_int hbndS (mK := mK) (MK := MK)
-    (c := 0)
-  obtain ⟨hLRT, hMM⟩ := repaired_corollary_4_singleton hα0 hα1 hmS hmSK hmK
-    hfS_int hevenS hbndS hfK hevenK hbndK hstat
+    fun _ g hg ω hω ↦ by rw [Set.mem_singleton_iff.mp hg]; exact hfS_nn ω hω
+  have hconv := convex_repairedStationaryClass hfS_int hfS_nn (c := 0)
+  obtain ⟨hLRT, hMM⟩ := repaired_corollary_4_singleton hα0 hα1 hfS_int hevenS hfS_nn hposS
+    hfK hevenK hfK_nn hposK hstat
   simp_rw [← h𝒮_n] at hLRT hMM; simp_rw [← hS_n] at hIII hLRT hMM
   exact ⟨hIII, hV, hVI, hconv, hLRT, hMM⟩
 
-/-- **Example 2 (totally bounded spectral family Zhang--Poor theorem, `\eqref{ZP1a}`)**:
-for `0 ≤ a < 1`, `0 < α < 1`, and any uniformly `L¹`-totally-bounded family `𝒦 n` in `[mK, MK]`
-(`0 ≤ mK`) containing `poissonKernel a` with positive-definite Toeplitz matrices and
-`stationaryFFactor (poissonKernel a) fK ≥ -o(1)` uniformly over `fK ∈ 𝒦 n`. -/
+/-- **Example 2 (totally bounded spectral family Zhang--Poor theorem, Eq. (103))**:
+for `0 ≤ a < 1`, `0 < α < 1`, and any uniformly `L¹`-totally-bounded family `𝒦 n` of
+nonnegative integrable densities containing `poissonKernel a` with positive-definite Toeplitz
+matrices and `stationaryFFactor (poissonKernel a) fK ≥ -o(1)` uniformly over `fK ∈ 𝒦 n`. -/
 theorem example_2_ar1_zhang_poor_totallyBounded {a α : ℝ} (ha0 : 0 ≤ a) (ha1 : a < 1)
-    (hα0 : 0 < α) (hα1 : α < 1) {mK MK : ℝ} (hmK : 0 ≤ mK) {𝒦 : ℕ → Set (ℝ → ℝ)}
+    (hα0 : 0 < α) (hα1 : α < 1) {𝒦 : ℕ → Set (ℝ → ℝ)}
     (hmem : ∀ n, poissonKernel a ∈ 𝒦 n)
     (hfK_int : ∀ n, ∀ f ∈ 𝒦 n, IntegrableOn f (Set.Icc (-Real.pi) Real.pi) volume)
-    (hbndK : ∀ n, ∀ f ∈ 𝒦 n, ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f ω ∈ Set.Icc mK MK)
+    (hfK_nn : ∀ n, ∀ f ∈ 𝒦 n, ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ f ω)
     (hpos_mat : ∀ n, ∀ f ∈ 𝒦 n, (Matrix.realToeplitzSymbol n f).PosDef)
     (htot : ∀ η > 0, ∃ F : Finset (ℝ → ℝ),
       (∀ g ∈ F, IntegrableOn g (Set.Icc (-Real.pi) Real.pi) volume ∧
         (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, g (-ω) = g ω) ∧
-        (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, g ω ∈ Set.Icc mK MK)) ∧
+        (∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ g ω)) ∧
       ∀ n, ∀ f ∈ 𝒦 n, ∃ g ∈ F, ∫ ω in Set.Icc (-Real.pi) Real.pi, |f ω - g ω| < η)
     (hstat : ∀ δ > 0, ∀ᶠ n in atTop, ∀ fK ∈ 𝒦 n,
       -δ ≤ stationaryFFactor (poissonKernel a) fK) :
     let fS : ℝ → ℝ := poissonKernel a
     let S : ∀ n, Matrix (Fin n) (Fin n) ℝ := fun n ↦ ar1CovMatrix n a
     let 𝒮 : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ) := fun n ↦ Matrix.realToeplitzSymbol n '' 𝒦 n
-    AssumptionIII (fun n ↦ {S n})
-      ((2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (fS ω + 1)) ∧
-    AssumptionV (fun _ ↦ {fS})
-      (∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (fS ω + 1)) ∧
-    AssumptionVI 𝒦 ∧ AssumptionIV 𝒮 ∧ Convex ℝ (repairedStationaryClass fS mK MK 0) ∧
+    AssumptionIII (fun (_ : Unit) n ↦ S n)
+      (fun _ ↦ (2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (fS ω + 1)) ∧
+    AssumptionV (fun (_ : Unit) _ ↦ fS)
+      (fun _ ↦ ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (fS ω + 1)) ∧
+    AssumptionVI 𝒦 ∧ AssumptionIV 𝒮 ∧ Convex ℝ (repairedStationaryClass fS 0) ∧
     SignalLRTRateClass α S 𝒮
       (fun n ↦ acceptRegion (1 + S n) (klDivOne (1 + S n) - mu0 α (1 + S n))) ∧
     SignalMinimaxRateClass α S 𝒮 := by
   intro fS S 𝒮
-  obtain ⟨hmS, hmSK, hfS_int, hevenS, hbndS⟩ := poissonKernel_spectral_hyps ha0 ha1
+  obtain ⟨hmS, _, hfS_int, hevenS, hbndS⟩ := poissonKernel_spectral_hyps ha0 ha1
+  have hfS_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fS ω :=
+    fun ω hω ↦ hmS.le.trans (hbndS ω hω).1
   have hS_n (n : ℕ) : S n = Matrix.realToeplitzSymbol n (poissonKernel a) :=
     (realToeplitzSymbol_poissonKernel_eq_ar1CovMatrix ha0 ha1).symm
-  have hIII := assumptionIII_singleton_realToeplitzSymbol hmS hfS_int hevenS hbndS
-  have hV := assumptionV_singleton hmS hfS_int hbndS
-  have hconv := convex_repairedStationaryClass hmS hmK hfS_int hbndS (mK := mK) (MK := MK)
-    (c := 0)
-  obtain ⟨hVI, hIV, hLRT, hMM⟩ := repaired_corollary_4_totallyBounded hα0 hα1 hmS hmSK hmK
-    hfS_int hevenS hbndS hmem hfK_int hbndK hpos_mat htot hstat
+  have hIII := assumptionIII_singleton_realToeplitzSymbol hfS_int hevenS hfS_nn
+    fun n ↦ hpos_mat n (poissonKernel a) (hmem n)
+  have hL_pos : 0 < ∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (fS ω + 1) :=
+    pos_of_mul_pos_right
+      (((assumptionI_iff _ _).mp (((assumptionIII_def _ _).mp hIII).2)).1 ())
+      (inv_pos.mpr Real.two_pi_pos).le
+  have hV := assumptionV_singleton hfS_int hfS_nn hL_pos
+  have hconv := convex_repairedStationaryClass hfS_int hfS_nn (c := 0)
+  obtain ⟨hVI, hIV, hLRT, hMM⟩ := repaired_corollary_4_totallyBounded hα0 hα1 hfS_int hevenS hfS_nn
+    hmem hfK_int hfK_nn hpos_mat htot hstat
   simp_rw [← hS_n] at hIII hLRT hMM
   exact ⟨hIII, hV, hVI, hIV, hconv, hLRT, hMM⟩
 
@@ -563,14 +578,13 @@ private lemma diagTwoTail_inv {c₀ c₁ : ℝ} (hc₀ : c₀ ≠ 0) (hc₁ : c�
   · simp [hij]
 
 private lemma assumptionI_diagTwoTail {c₀ c₁ : ℝ} (hc₀ : 0 < c₀) (hc₁ : 0 < c₁) (hc₁_ne : c₁ ≠ 1) :
-    AssumptionI (fun n ↦ {diagTwoTail c₀ c₁ n}) (klScalarDiv c₁) := by
+    AssumptionI (fun (_ : Unit) n ↦ diagTwoTail c₀ c₁ n) (fun _ ↦ klScalarDiv c₁) := by
   rw [assumptionI_iff]
   have hL : 0 < klScalarDiv c₁ := lt_of_le_of_ne (klScalarDiv_nonneg hc₁)
     fun h ↦ hc₁_ne ((klScalarDiv_eq_zero_iff hc₁).mp h.symm)
-  refine ⟨hL, fun n _ hM ↦ (Set.mem_singleton_iff.mp hM) ▸ diagTwoTail_posDef hc₀ hc₁ n,
-    fun ε hε ↦ ?_⟩
+  refine ⟨fun _ ↦ hL, fun _ n ↦ diagTwoTail_posDef hc₀ hc₁ n, fun ε hε ↦ ?_⟩
   obtain ⟨N0, hN0⟩ := exists_nat_gt (|klScalarDiv c₀ - klScalarDiv c₁| / ε)
-  refine ⟨max N0 1, fun n hn M hM hMpd ↦ ?_⟩; rcases Set.mem_singleton_iff.mp hM with rfl
+  refine ⟨max N0 1, fun n hn _ hMpd ↦ ?_⟩
   have hn1 : 1 ≤ n := le_trans (le_max_right N0 1) hn
   have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn1
   have hK_lt : |klScalarDiv c₀ - klScalarDiv c₁| < (n : ℝ) * ε := (div_lt_iff₀ hε).mp
@@ -660,6 +674,22 @@ private lemma assumptionII_diagWitness : AssumptionII (fun n ↦ {diagTwoTail 2 
   exact (mul_le_mul_of_nonneg_left (eigInvSubOnePowerSum_two_diagWitness n)
     (inv_nonneg.mpr hn_pos.le)).trans_eq (by rw [← mul_assoc, inv_mul_cancel₀ hn_pos.ne', one_mul])
 
+private lemma assumptionI_diagTwoThree :
+    AssumptionI (fun (_ : Unit) n ↦ diagTwoTail 2 3 n) (fun _ ↦ klScalarDiv 3) :=
+  assumptionI_diagTwoTail (by norm_num) (by norm_num) (by norm_num)
+
+private lemma assumptionIII_diagTwoThree :
+    AssumptionIII (fun (_ : Unit) n ↦ diagTwoTail 2 3 n) (fun _ ↦ klScalarDiv 4) := by
+  have h1M_eq : (fun (_ : Unit) n ↦ 1 + diagTwoTail 2 3 n) =
+      fun (_ : Unit) n ↦ diagTwoTail 3 4 n := by
+    funext _; ext n i j; by_cases hij : i = j
+    · subst hij; simp [diagTwoTail]; split_ifs <;> norm_num
+    · simp [diagTwoTail, hij]
+  rw [assumptionIII_def]
+  refine ⟨fun _ n ↦ diagTwoTail_posDef (by norm_num) (by norm_num) n, ?_⟩
+  simpa [h1M_eq] using
+    assumptionI_diagTwoTail (c₀ := 3) (c₁ := 4) (by norm_num) (by norm_num) (by norm_num)
+
 /-- **Unconditional non-degenerate joint non-vacuity witness (`headline_nonvacuity`)**:
 instantiates `a = 1 / 2`, `α = 1 / 4`, `fK ω = poissonKernel (1 / 2) ω + 1 / 2` (with
 non-diagonal AR(1) correlation `ar1CovMatrix 2 (1 / 2) 0 1 = 1 / 2 ≠ 0` and strictly positive
@@ -715,6 +745,10 @@ theorem headline_nonvacuity :
     have hpk := (poissonKernel_mem_Icc ha0 ha1 ω).1
     dsimp only [fK]; exact ⟨by linarith [hpk.1], by linarith [hpk.2]⟩
   have hmK : 0 < (1 - a) / (1 + a) + 1 / 2 := by linarith [(poissonKernel_mem_Icc ha0 ha1 0).2]
+  have hfK_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fK ω :=
+    fun ω hω ↦ hmK.le.trans (hbndK ω hω).1
+  have hposK : ∀ n, (Matrix.realToeplitzSymbol n fK).PosDef :=
+    fun _ ↦ posDef_realToeplitzSymbol_of_bounds hmK hfK_int hbndK
   have hstat_pos : 0 < stationaryFFactor fS fK := by
     rw [stationaryFFactor_def]
     have harg_ge (ω : ℝ) : 1 + 1 / 96 ≤ 1 + fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2 := by
@@ -745,10 +779,9 @@ theorem headline_nonvacuity :
         ENNReal.toReal_ofReal (by linarith [Real.pi_pos])]; ring] at hmono
     exact lt_of_lt_of_le (mul_pos Real.two_pi_pos (Real.log_pos (by norm_num))) hmono
   obtain ⟨_, _, _, _, hLRT_ar1, hMM_ar1⟩ :=
-    example_2_ar1_zhang_poor_singleton ha0 ha1 hα0 hα1 hmK hfK_int hevenK hbndK hstat_pos.le
+    example_2_ar1_zhang_poor_singleton ha0 ha1 hα0 hα1 hfK_int hevenK hfK_nn hposK hstat_pos.le
   have hM_ne : M 2 0 0 ≠ M 2 1 1 := by simp [M]
-  have hI_M : AssumptionI (fun n ↦ {M n}) (klScalarDiv 3) :=
-    assumptionI_diagTwoTail (by norm_num) (by norm_num) (by norm_num)
+  have hI_M := assumptionI_diagTwoThree
   have hII_M : AssumptionII (fun n ↦ {M n}) := assumptionII_diagWitness
   have hM_pd : ∀ n, (M n).PosDef := diagTwoTail_posDef (by norm_num) (by norm_num)
   have hmem_𝒱 : ∀ n, M n ∈ 𝒱 n := fun n ↦ mem_repairedCommClass_self (hM_pd n) le_rfl
@@ -776,16 +809,7 @@ theorem headline_nonvacuity :
   obtain ⟨_, _⟩ := repaired_proposition_1_enlargement hα0 hα1 hI_M hII_M hcompat_𝒱 hf_𝒱
   obtain ⟨hlim_s, hlim_m, hlim_u⟩ :=
     repaired_proposition_1_eq hα0 hα1 hI_M hII_M hmem_𝒱 hcompat_𝒱 hf_𝒱
-  have hIII_M : AssumptionIII (fun n ↦ {M n}) (klScalarDiv 4) := by
-    have h1M_eq : (fun n ↦ ({1 + M n} : Set _)) = fun n ↦ {diagTwoTail 3 4 n} := by
-      ext n X; simp only [Set.mem_singleton_iff]
-      rw [show 1 + M n = diagTwoTail 3 4 n by
-        ext i j; by_cases hij : i = j
-        · subst hij; simp [M, diagTwoTail]; split_ifs <;> norm_num
-        · simp [M, diagTwoTail, hij]]
-    rw [assumptionIII_def]; refine ⟨fun n X hX ↦ (Set.mem_singleton_iff.mp hX) ▸ hM_pd n, ?_⟩
-    simpa [Set.image_singleton, h1M_eq] using
-      assumptionI_diagTwoTail (c₀ := 3) (c₁ := 4) (by norm_num) (by norm_num) (by norm_num)
+  have hIII_M := assumptionIII_diagTwoThree
   have hmem_𝒮 : ∀ n, M n ∈ 𝒮_diag n := fun n ↦ mem_repairedSignalCommClass_self (hM_pd n) le_rfl
   have hcomm_𝒮 : ∀ n, ∀ V ∈ 𝒮_diag n, V.PosDef ∧ Commute (M n) V := fun n V hV ↦ by
     dsimp only [𝒮_diag] at hV; rw [repairedSignalCommClass_def] at hV; exact ⟨hV.1, hV.2.1⟩

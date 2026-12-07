@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ewa M. Bednarczuk, Krzysztof W. Leśniewski,
    Krzysztof E. Rutkowski, "Abadie condition for infinite programming problems under Relaxed
-   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v1,
+   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v5,
    https://arxiv.org/abs/2112.07460. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Analysis.SpecificLimits.Normed
 # Lagrange Multipliers under `RCRCQ+`, Equality Constraints, and `ℓ^2` KKT Witness (§8)
 
 This module completes Section 8 (`\label{section:lagrange_multipliers}`) of
-Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v1`) under standard Lean axioms and establishes
+Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v5`) under standard Lean axioms and establishes
 joint infinite-dimensional nonlinear non-vacuity on `ℓ^2(ℕ, ℝ)`:
 
 1. **Lagrange Multipliers under `RCRCQ+` and `(H1)` (§8, L2717–2731)**:
@@ -63,7 +63,7 @@ joint infinite-dimensional nonlinear non-vacuity on `ℓ^2(ℕ, ℝ)`:
 
 ## Source correspondence
 
-Anchored to `atricle_arxiv.tex` (`arXiv:2112.07460v1`):
+Anchored to `atricle_arxiv.tex` (`arXiv:2112.07460v5`):
 - §8 Proposition 8.4 (L2717–2731): `exists_lagrangeMultiplier_of_holdsRCRCQPlus`,
   `isKKTPoint_of_holdsRCRCQPlus`,
   `exists_lagrangeMultiplier_of_holdsRCRCQPlus_of_union_eq_univ`,

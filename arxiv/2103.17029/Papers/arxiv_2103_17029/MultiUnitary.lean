@@ -34,7 +34,7 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 /-!
 # Multiple Unitary Matrix (MUM) Model and Unitary Tensor Equivalence
 
-Formalization of the multiple unitary matrix (MUM) model `\eqref{C-23}`–`\eqref{C-24}`,
+Formalization of the multiple unitary matrix (MUM) model `Eq. (5.6)`–`Eq. (5.7)`,
 unitary group invariance, global forward existence/uniqueness, Repaired Proposition 5.2
 (unnormalized unitary tensor equivalence and normalized quadratic separability), and a concrete
 non-commuting heterogeneous `U(2) × U(2)` witness from Ha–Kim–Park
@@ -54,7 +54,7 @@ non-commuting heterogeneous `U(2) × U(2)` witness from Ha–Kim–Park
 
 ## Source correspondence
 
-- `\eqref{C-23}`, `\eqref{C-24}` (`main.tex` ll. 1241–1256):
+- `Eq. (5.6)`, `Eq. (5.7)` (`main.tex` ll. 1241–1256):
   `mumRhs`, `IsMUMSol`, `mumLiftFreqTensor`.
 - Repaired `Prop 5.2` (`main.tex` ll. 1258–1276):
   `isLoheTensorSol_tensorProdMatrices_of_isMUMSol`, `isQuadraticallySeparable_of_isMUMSol`,

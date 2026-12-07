@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maria-Florina Balcan, Siddharth Prasad,
    Tuomas Sandholm, Ellen Vitercik, "Improved Sample Complexity Bounds for Branch-and-Cut",
-   arXiv:2111.11207 (v1), https://arxiv.org/abs/2111.11207. Original paper copyright (c) 2021
+   arXiv:2111.11207 (v2), https://arxiv.org/abs/2111.11207. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 # Multiple Knapsack Cover Cuts and Cut-Selection Scoring Rules
 
 Formalization under standard Lean axioms of Balcan, Prasad, Sandholm, and Vitercik,
-"Improved Sample Complexity Bounds for Branch-and-Cut" (`arXiv:2111.11207v1`), Sections 2.1 and
+"Improved Sample Complexity Bounds for Branch-and-Cut" (`arXiv:2111.11207v2`), Sections 2.1 and
 4.2.1:
 
 ## Main declarations
@@ -737,7 +737,7 @@ noncomputable def buildCutSearchTree {Q α : Type*} [LinearOrder α]
       else .leaf q
 
 /-- Step-function theorem for parameterized cut selection (explaining the piecewise-constant tree
-size curves in `cp/*.png` of `arXiv:2111.11207v1`): for any depth limit $\Delta$ and uniform
+size curves in `cp/*.png` of `arXiv:2111.11207v2`): for any depth limit $\Delta$ and uniform
 action-set bound $b \ge 1$, the tuning interval $[0, 1]$ is covered by at most $b^{2^{\Delta} - 1}$
 convex subintervals on each of which `buildCutSearchTree`—and hence its node count—is constant. -/
 theorem cutSearchTree_stepFunction_on_unitInterval {Q α : Type*} [LinearOrder α]

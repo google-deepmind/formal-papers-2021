@@ -44,14 +44,14 @@ axioms.
 
 ## Source correspondence
 
-- `arXiv:2111.09447v1` (`paper_revised_toarxiv.tex`): Section 3 &
+- `arXiv:2111.09447v3` (`paper_revised_toarxiv.tex`): Section 3 &
   Appendix C.1 (`\label{sec:noiseless_limit}`, `\eqref{eq:cb_risk_inf}`,
   `\eqref{eq:cb_risk_inf_expanded}`, `\eqref{eq:cb_noiseless}`,
   `\eqref{eq:by_risk_inf_expanded}`).
 
 ## Formalization Notes
 
-- In `arXiv:2111.09447v1` Section 3 (`\eqref{eq:cb_noiseless}`, line 774), the middle expression
+- In `arXiv:2111.09447v3` Section 3 (`\eqref{eq:cb_noiseless}`, line 774), the middle expression
   `\|Y - g(Y)\|_2^2 + 2\sigma^2 (\nabla \cdot g)(Y)` omits the additive term `- n\sigma^2`
   present in both `\lim_{\alpha \to 0^+} \mathrm{CB}_\alpha^\infty(g)`
   (`\eqref{eq:cb_risk_inf}`) and `\mathrm{SURE}(g)` (`\eqref{eq:sure}`); see

@@ -42,11 +42,11 @@ re-exporting `P2CycleMobiusPre` and formalized in Lean with standard Lean axioms
 
 ## Formalization notes
 
-- At $n = 3$ (`arXiv:2103.01406v1`, `\label{thm-P2Cn}`, line 381),
+- At $n = 3$ (`arXiv:2103.01406v2`, `\label{thm-P2Cn}`, line 381),
   $\gamma_s(P_2 \mathbin{\square} C_3) = 2$ rather than $\lceil (3 \cdot 3 + 1) / 4 \rceil = 3$
   (proved in `P2CycleMobiusPre.secureDominationNumber_pathGraph_two_boxProd_cycleGraph_three` and
   combined in `secureDominationNumber_pathGraph_two_boxProd_cycleGraph_of_three_le`).
-- In the concluding remark of Section 5 (`arXiv:2103.01406v1`, line 389), Winter's four-term
+- In the concluding remark of Section 5 (`arXiv:2103.01406v2`, line 389), Winter's four-term
   expression requires floor brackets rather than ceiling brackets (`winter_floor_formula_eq`;
   the ceiling form fails at $n = 4$, `winter_ceil_formula_ne_at_four`).
 -/
@@ -1278,7 +1278,7 @@ theorem winter_floor_formula_eq (n : ℕ) :
   rcases (show r = 0 ∨ r = 1 ∨ r = 2 ∨ r = 3 ∨ r = 4 ∨ r = 5 ∨ r = 6 ∨ r = 7 by omega) with
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> split_ifs <;> omega
 
-/-- The ceiling-bracket form of Winter's four-term expression printed in `arXiv:2103.01406v1`
+/-- The ceiling-bracket form of Winter's four-term expression printed in `arXiv:2103.01406v2`
 (Section 5, line 389) disagrees with $\gamma_s(P_2 \mathbin{\square} C_n)$ at $n = 4$
 (`2 + 1 + 2 + 2 = 7 ≠ 4`). -/
 theorem winter_ceil_formula_ne_at_four :

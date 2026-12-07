@@ -17,7 +17,7 @@ public import Papers.arxiv_2107_00117.KConvexity
 
 This module formalizes scalarizations $\langle u, F \rangle$, dual characterizations of
 $K$-epigraphs, graphs, $K$-convexity, and $K$-closedness, and the minimal cones $K_F$ and
-$\hat{K}_F$ from Section 3 (`\label{sec:Kcvx}`, lines 565–650 and 880–939) of
+$\hat{K}_F$ from Section 3 (lines 565–650 and 880–939) of
 `arXiv:2107.00117v1` under standard Lean axioms.
 
 ## Main declarations
@@ -34,10 +34,10 @@ $\hat{K}_F$ from Section 3 (`\label{sec:Kcvx}`, lines 565–650 and 880–939) o
 
 ## Source correspondence
 
-- `\label{eq:Scalarize}`, and `\label{p:lsc1}`
+- Eq. (4), Proposition 13, and Proposition 14
   (Section 3, lines 565–650 of `arXiv:2107.00117v1`).
-- `\label{prop:KF}` (Section 3.4, lines 889–906 of `arXiv:2107.00117v1`) and
-  `\label{p:def-of-K_F^hat}` (Section 3.5, lines 931–938 of `arXiv:2107.00117v1`).
+- Proposition 24 (Section 3.4, lines 889–906 of `arXiv:2107.00117v1`) and
+  Proposition 25 (Section 3.5, lines 931–938 of `arXiv:2107.00117v1`).
 
 ## Formalization Notes
 
@@ -185,7 +185,7 @@ end Scalarize
 section EpiCharAndLsc
 variable {E₁ E₂ : Type*} [NormedAddCommGroup E₂] [InnerProductSpace ℝ E₂] [CompleteSpace E₂]
 
-/-- Proposition 13a (`\label{prop:EpiChar}` / `\label{p:cone1}`): for a closed convex cone `K`,
+/-- Proposition 13a: for a closed convex cone `K`,
 `kEpigraph K F` is the intersection over `u ∈ dualCone K` of the preimages of
 `epigraph (scalarize u F)`. -/
 theorem kEpigraph_eq_biInter_scalarize {K : Set E₂} (hK : IsCone K) (hcl : IsClosed K)
@@ -204,7 +204,7 @@ theorem kEpigraph_eq_biInter_scalarize {K : Set E₂} (hK : IsCone K) (hcl : IsC
   subst hy₁
   exact hle
 
-/-- Proposition 13b (`\label{prop:EpiChar}` / `\label{p:cone1}`): for a closed convex pointed cone
+/-- Proposition 13b: for a closed convex pointed cone
 `K`, `graphMap F` is the intersection over `u ∈ dualCone K` of the preimages of
 `graphEReal (scalarize u F)`. -/
 theorem graphMap_eq_biInter_scalarize {K : Set E₂} (hK : IsPointedCone K) (hcl : IsClosed K)
@@ -432,7 +432,7 @@ theorem isConvexFun_scalarize_smul_pos {t : ℝ} (ht : 0 < t)
   rw [isConvexFun_iff, hpre]
   exact (isConvexFun_iff.mp hu).linear_preimage L
 
-/-- Proposition 24b (`\label{prop:KF}`, Pennanen [Pen 99, Lemma 6.1]): when `domMap F` is convex,
+/-- Proposition 24b (Pennanen [Pen 99, Lemma 6.1]): when `domMap F` is convex,
 the dual cone of `kFCone F` is `{u : E₂ | IsConvexFun (scalarize u F)}`. -/
 theorem dualCone_kFCone_eq [CompleteSpace E₂] {F : E₁ → WithTop E₂} (hdom : Convex ℝ (domMap F)) :
     dualCone (kFCone F) = {u : E₂ | IsConvexFun (scalarize u F)} := by

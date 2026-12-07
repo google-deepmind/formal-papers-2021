@@ -20,7 +20,7 @@ import Mathlib.Logic.Relation
 # Support Intervals, Cycle-Component Decomposition, and Interval Symmetric Subgroups
 
 This module formalizes the permutation-interval primitives from Section III of Geiselhart et al.,
-*On the Automorphism Group of Polar Codes* (`arXiv:2101.09679v1`):
+*On the Automorphism Group of Polar Codes* (`arXiv:2101.09679v3`):
 
 * Permutation support extrema `permMin`, `permMax` (`\label{eq:minmax}`) and support interval
   `permInterval`.

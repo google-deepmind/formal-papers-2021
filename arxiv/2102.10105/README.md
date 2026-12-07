@@ -1,10 +1,12 @@
 # Discrete-in-Time Fractional Diffusion Equation (`arXiv:2102.10105`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Luciano Abadias, Edgardo Alvarez, and Stiven Díaz, *Subordination principle, Wright functions and large-time behaviour for the discrete in time fractional diffusion equation* (`arXiv:2102.10105`), proved 100% under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero external megatheorems.
 
 ## Formalization Notes
 
-All compiled mathematical claims in `main.tex` (`arXiv:2102.10105v1`,
+All compiled mathematical claims in `main.tex` (`arXiv:2102.10105v2`,
 2021-02-19) have been checked against Lean 4 proofs under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`). Six statement discrepancies were identified; each is backed by
 a public counterexample theorem inside `namespace Papers.arxiv_2102_10105` together with its
@@ -47,7 +49,7 @@ sharp repaired formalization.
 - **Title**: *Subordination principle, Wright functions and large-time behaviour for the discrete in time fractional diffusion equation*
 - **Author(s)**: Luciano Abadias, Edgardo Alvarez, Stiven Díaz
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2102.10105 (`arXiv:2102.10105v1`); arXiv math.AP (2021-02-19)
+- **Source**: https://arxiv.org/abs/2102.10105 (`arXiv:2102.10105v2`); arXiv math.AP (2021-02-19)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

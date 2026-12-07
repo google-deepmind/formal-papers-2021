@@ -37,7 +37,7 @@ lines 988–1266) of Burke and Lin (`arXiv:2107.04918`):
    `-proj_{∂̄ f(x̄)}(0) ∈ int(∂̄^∞ f(x̄))^*`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 open scoped InnerProductSpace Pointwise
@@ -51,6 +51,7 @@ section ConvexProjection
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
 /-- Metric projection `proj_C(z)` of `z : H` onto a nonempty closed convex subset `C : Set H`. -/
+@[expose]
 noncomputable def projConvex [FiniteDimensional ℝ H] (C : Set H) (z : H) : H := by
   classical
   exact if h : C.Nonempty ∧ IsClosed C ∧ Convex ℝ C then
@@ -136,6 +137,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 /-- A function `f : E → ℝ` is *absolutely continuous on line segments* in `U : Set E` if for
 every `x y : E` with `segment ℝ x y ⊆ U`, the restriction `s ↦ f (x + s • (y - x))` is
 absolutely continuous on `[0, 1]`. -/
+@[expose]
 def IsACOnSegmentsOn (f : E → ℝ) (U : Set E) : Prop :=
   ∀ ⦃x y : E⦄, segment ℝ x y ⊆ U →
     AbsolutelyContinuousOnInterval (fun s : ℝ ↦ f (x + s • (y - x))) 0 1

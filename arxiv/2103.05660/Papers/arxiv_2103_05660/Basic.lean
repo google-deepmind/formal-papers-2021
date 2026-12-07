@@ -85,7 +85,7 @@ Formalizes `arXiv:2103.05660v1`:
   `image_augmentedSystemMatrix_inhomogeneousUnidentifiableClass`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2103_05660
 
@@ -106,7 +106,7 @@ noncomputable def odeTrajectory (A : Matrix (Fin d) (Fin d) ℝ) (x₀ : Fin d �
 
 /-- Matrix-exponential characterization of `odeTrajectory`. -/
 theorem odeTrajectory_def (A : Matrix (Fin d) (Fin d) ℝ) (x₀ : Fin d → ℝ) (t : ℝ) :
-    odeTrajectory A x₀ t = NormedSpace.exp (t • A) *ᵥ x₀ := rfl
+    odeTrajectory A x₀ t = NormedSpace.exp (t • A) *ᵥ x₀ := by rfl
 
 /-- At time $t = 0$, `odeTrajectory A x₀` equals the initial state `x₀`. -/
 @[simp, grind =]
@@ -308,14 +308,14 @@ def IsGloballyIdentifiableOn (Ω : Set (Matrix (Fin d) (Fin d) ℝ)) (T : ℝ) :
 theorem isGloballyIdentifiableOn_def (Ω : Set (Matrix (Fin d) (Fin d) ℝ)) (T : ℝ) :
     IsGloballyIdentifiableOn Ω T =
       (∀ ⦃A⦄, A ∈ Ω → ∀ ⦃B⦄, B ∈ Ω → A ≠ B →
-        ∃ x₀ : Fin d → ℝ, ∃ t ∈ Set.Ioo 0 T, odeTrajectory A x₀ t ≠ odeTrajectory B x₀ t) := rfl
+        ∃ x₀ : Fin d → ℝ, ∃ t ∈ Set.Ioo 0 T, odeTrajectory A x₀ t ≠ odeTrajectory B x₀ t) :=
+  by rfl
 
-@[simp, grind =]
 theorem isGloballyIdentifiableOn_iff {Ω : Set (Matrix (Fin d) (Fin d) ℝ)} {T : ℝ} :
     IsGloballyIdentifiableOn Ω T ↔
       ∀ ⦃A⦄, A ∈ Ω → ∀ ⦃B⦄, B ∈ Ω → A ≠ B →
         ∃ x₀ : Fin d → ℝ, ∃ t ∈ Set.Ioo 0 T, odeTrajectory A x₀ t ≠ odeTrajectory B x₀ t :=
-  Iff.rfl
+  by rfl
 
 /-- Every homogeneous linear ODE system is globally identifiable on $M_{d \times d}(\mathbb{R})$
 over any positive horizon $T > 0$. -/
@@ -353,16 +353,15 @@ theorem isInitIdentifiable_def (x₀ : Fin d → ℝ) (T : ℝ) :
       (∃ Ω : Set (Matrix (Fin d) (Fin d) ℝ), IsOpen Ω ∧ Dense Ω ∧
         ∀ ⦃A⦄, A ∈ Ω → ∀ ⦃B⦄, B ∈ Ω → A ≠ B →
           ∃ δt ∈ Set.Ioo 0 T,
-            ¬ Set.EqOn (odeTrajectory A x₀) (odeTrajectory B x₀) (Set.Ioo 0 δt)) := rfl
+            ¬ Set.EqOn (odeTrajectory A x₀) (odeTrajectory B x₀) (Set.Ioo 0 δt)) := by rfl
 
-@[simp, grind =]
 theorem isInitIdentifiable_iff {x₀ : Fin d → ℝ} {T : ℝ} :
     IsInitIdentifiable x₀ T ↔
       ∃ Ω : Set (Matrix (Fin d) (Fin d) ℝ), IsOpen Ω ∧ Dense Ω ∧
         ∀ ⦃A⦄, A ∈ Ω → ∀ ⦃B⦄, B ∈ Ω → A ≠ B →
           ∃ δt ∈ Set.Ioo 0 T,
             ¬ Set.EqOn (odeTrajectory A x₀) (odeTrajectory B x₀) (Set.Ioo 0 δt) :=
-  Iff.rfl
+  by rfl
 
 /-- Structural identifiability in dimension $d$ over horizon $T$: open dense subsets
 $\Omega \subseteq M_{d \times d}(\mathbb{R})$ and $M^0 \subseteq \mathbb{R}^d$ exist such that
@@ -380,9 +379,8 @@ theorem isStructurallyIdentifiable_def (d : ℕ) (T : ℝ) :
         ∃ M₀ : Set (Fin d → ℝ), IsOpen M₀ ∧ Dense M₀ ∧
           ∀ ⦃A⦄, A ∈ Ω → ∀ ⦃B⦄, B ∈ Ω → A ≠ B → ∀ ⦃x₀⦄, x₀ ∈ M₀ →
             ∃ δt ∈ Set.Ioo 0 T,
-              ¬ Set.EqOn (odeTrajectory A x₀) (odeTrajectory B x₀) (Set.Ioo 0 δt)) := rfl
+              ¬ Set.EqOn (odeTrajectory A x₀) (odeTrajectory B x₀) (Set.Ioo 0 δt)) := by rfl
 
-@[simp, grind =]
 theorem isStructurallyIdentifiable_iff {T : ℝ} :
     IsStructurallyIdentifiable d T ↔
       ∃ Ω : Set (Matrix (Fin d) (Fin d) ℝ), IsOpen Ω ∧ Dense Ω ∧
@@ -390,7 +388,7 @@ theorem isStructurallyIdentifiable_iff {T : ℝ} :
           ∀ ⦃A⦄, A ∈ Ω → ∀ ⦃B⦄, B ∈ Ω → A ≠ B → ∀ ⦃x₀⦄, x₀ ∈ M₀ →
             ∃ δt ∈ Set.Ioo 0 T,
               ¬ Set.EqOn (odeTrajectory A x₀) (odeTrajectory B x₀) (Set.Ioo 0 δt) :=
-  Iff.rfl
+  by rfl
 
 /-- Collective single-trajectory identifiability on $\Omega \subseteq M_{d \times d}(\mathbb{R})$
 for a fixed initial state $\mathbf{x}_0 \in \mathbb{R}^d$ over horizon $(0, T)$. -/
@@ -404,15 +402,14 @@ theorem isSingleTrajectoryIdentifiableOn_def (Ω : Set (Matrix (Fin d) (Fin d) �
     (x₀ : Fin d → ℝ) (T : ℝ) :
     IsSingleTrajectoryIdentifiableOn Ω x₀ T =
       (∀ ⦃A⦄, A ∈ Ω → ∀ ⦃B⦄, B ∈ Ω → A ≠ B →
-        ∃ t ∈ Set.Ioo 0 T, odeTrajectory A x₀ t ≠ odeTrajectory B x₀ t) := rfl
+        ∃ t ∈ Set.Ioo 0 T, odeTrajectory A x₀ t ≠ odeTrajectory B x₀ t) := by rfl
 
-@[simp, grind =]
 theorem isSingleTrajectoryIdentifiableOn_iff {Ω : Set (Matrix (Fin d) (Fin d) ℝ)}
     {x₀ : Fin d → ℝ} {T : ℝ} :
     IsSingleTrajectoryIdentifiableOn Ω x₀ T ↔
       ∀ ⦃A⦄, A ∈ Ω → ∀ ⦃B⦄, B ∈ Ω → A ≠ B →
         ∃ t ∈ Set.Ioo 0 T, odeTrajectory A x₀ t ≠ odeTrajectory B x₀ t :=
-  Iff.rfl
+  by rfl
 
 /-- Unconditional identifiability on $\Omega \subseteq M_{d \times d}(\mathbb{R})$ over $(0, T)$:
 distinct matrices in $\Omega$ produce distinct trajectories from every nonzero $\mathbf{x}_0$. -/
@@ -424,14 +421,13 @@ def IsUnconditionallyIdentifiableOn (Ω : Set (Matrix (Fin d) (Fin d) ℝ)) (T :
 theorem isUnconditionallyIdentifiableOn_def (Ω : Set (Matrix (Fin d) (Fin d) ℝ)) (T : ℝ) :
     IsUnconditionallyIdentifiableOn Ω T =
       (∀ ⦃A⦄, A ∈ Ω → ∀ ⦃B⦄, B ∈ Ω → A ≠ B → ∀ x₀ : Fin d → ℝ, x₀ ≠ 0 →
-        ∃ t ∈ Set.Ioo 0 T, odeTrajectory A x₀ t ≠ odeTrajectory B x₀ t) := rfl
+        ∃ t ∈ Set.Ioo 0 T, odeTrajectory A x₀ t ≠ odeTrajectory B x₀ t) := by rfl
 
-@[simp, grind =]
 theorem isUnconditionallyIdentifiableOn_iff {Ω : Set (Matrix (Fin d) (Fin d) ℝ)} {T : ℝ} :
     IsUnconditionallyIdentifiableOn Ω T ↔
       ∀ ⦃A⦄, A ∈ Ω → ∀ ⦃B⦄, B ∈ Ω → A ≠ B → ∀ x₀ : Fin d → ℝ, x₀ ≠ 0 →
         ∃ t ∈ Set.Ioo 0 T, odeTrajectory A x₀ t ≠ odeTrajectory B x₀ t :=
-  Iff.rfl
+  by rfl
 
 /-- Pointwise $(A, \mathbf{x}_0)$-identifiability of a single matrix $A$ at $\mathbf{x}_0$ over
 $(0, T)$: every $B \ne A$ differs from $A$ along the trajectory from $\mathbf{x}_0$ on $(0, T)$. -/
@@ -443,14 +439,13 @@ def IsIdentifiableAt (A : Matrix (Fin d) (Fin d) ℝ) (x₀ : Fin d → ℝ) (T 
 theorem isIdentifiableAt_def (A : Matrix (Fin d) (Fin d) ℝ) (x₀ : Fin d → ℝ) (T : ℝ) :
     IsIdentifiableAt A x₀ T =
       (∀ B : Matrix (Fin d) (Fin d) ℝ, B ≠ A →
-        ∃ t ∈ Set.Ioo 0 T, odeTrajectory A x₀ t ≠ odeTrajectory B x₀ t) := rfl
+        ∃ t ∈ Set.Ioo 0 T, odeTrajectory A x₀ t ≠ odeTrajectory B x₀ t) := by rfl
 
-@[simp, grind =]
 theorem isIdentifiableAt_iff {A : Matrix (Fin d) (Fin d) ℝ} {x₀ : Fin d → ℝ} {T : ℝ} :
     IsIdentifiableAt A x₀ T ↔
       ∀ B : Matrix (Fin d) (Fin d) ℝ, B ≠ A →
         ∃ t ∈ Set.Ioo 0 T, odeTrajectory A x₀ t ≠ odeTrajectory B x₀ t :=
-  Iff.rfl
+  by rfl
 
 /-- Collective single-trajectory identifiability on `Set.univ` implies pointwise
 $(A, \mathbf{x}_0)$-identifiability for every matrix $A$. -/
@@ -470,13 +465,13 @@ def unidentifiableClass (A : Matrix (Fin d) (Fin d) ℝ) (x₀ : Fin d → ℝ) 
 /-- Defining set expression for `unidentifiableClass`. -/
 theorem unidentifiableClass_def (A : Matrix (Fin d) (Fin d) ℝ) (x₀ : Fin d → ℝ) (T : ℝ) :
     unidentifiableClass A x₀ T =
-      {B | ∀ t ∈ Set.Icc 0 T, odeTrajectory A x₀ t = odeTrajectory B x₀ t} := rfl
+      {B | ∀ t ∈ Set.Icc 0 T, odeTrajectory A x₀ t = odeTrajectory B x₀ t} := by rfl
 
 @[grind =]
 theorem mem_unidentifiableClass_iff {A B : Matrix (Fin d) (Fin d) ℝ} {x₀ : Fin d → ℝ} {T : ℝ} :
     B ∈ unidentifiableClass A x₀ T ↔
       ∀ t ∈ Set.Icc 0 T, odeTrajectory A x₀ t = odeTrajectory B x₀ t :=
-  Iff.rfl
+  by rfl
 
 /-- Every matrix belongs to its own $(A, \mathbf{x}_0)$-unidentifiable class. -/
 @[simp]
@@ -637,12 +632,12 @@ def IsInvariantSubspace (A : Matrix (Fin d) (Fin d) ℝ) (L : Submodule ℝ (Fin
 
 /-- Defining proposition for `IsInvariantSubspace`. -/
 theorem isInvariantSubspace_def (A : Matrix (Fin d) (Fin d) ℝ) (L : Submodule ℝ (Fin d → ℝ)) :
-    IsInvariantSubspace A L = (∀ x ∈ L, A *ᵥ x ∈ L) := rfl
+    IsInvariantSubspace A L = (∀ x ∈ L, A *ᵥ x ∈ L) := by rfl
 
 @[grind =]
 theorem isInvariantSubspace_iff {A : Matrix (Fin d) (Fin d) ℝ} {L : Submodule ℝ (Fin d → ℝ)} :
     IsInvariantSubspace A L ↔ ∀ x ∈ L, A *ᵥ x ∈ L :=
-  Iff.rfl
+  by rfl
 
 /-- A subspace $L \subseteq \mathbb{R}^d$ is a proper invariant subspace of $A$ if it is
 $A$-invariant and $L \ne \top$. -/
@@ -653,20 +648,20 @@ def IsProperInvariantSubspace (A : Matrix (Fin d) (Fin d) ℝ)
 /-- Defining proposition for `IsProperInvariantSubspace`. -/
 theorem isProperInvariantSubspace_def (A : Matrix (Fin d) (Fin d) ℝ)
     (L : Submodule ℝ (Fin d → ℝ)) :
-    IsProperInvariantSubspace A L = (IsInvariantSubspace A L ∧ L ≠ ⊤) := rfl
+    IsProperInvariantSubspace A L = (IsInvariantSubspace A L ∧ L ≠ ⊤) := by rfl
 
-@[simp, grind =]
+@[grind =]
 theorem isProperInvariantSubspace_iff {A : Matrix (Fin d) (Fin d) ℝ}
     {L : Submodule ℝ (Fin d → ℝ)} :
     IsProperInvariantSubspace A L ↔ IsInvariantSubspace A L ∧ L ≠ ⊤ :=
-  Iff.rfl
+  by rfl
 
 /-- Compatibility between `Module.End.invtSubmodule A.mulVecLin` and
 `IsInvariantSubspace`. -/
 theorem mem_invtSubmodule_mulVecLin_iff {A : Matrix (Fin d) (Fin d) ℝ}
     {L : Submodule ℝ (Fin d → ℝ)} :
     L ∈ Module.End.invtSubmodule A.mulVecLin ↔ IsInvariantSubspace A L :=
-  Iff.rfl
+  by rfl
 
 /-- The zero subspace `⊥` is invariant under every matrix $A$. -/
 @[simp]
@@ -1057,7 +1052,7 @@ inhomogeneous state $\mathbf{x} \in \mathbb{R}^d$ into $\mathbb{R}^{d+1}$. -/
 def augmentedState (x : Fin d → ℝ) : Fin (d + 1) → ℝ := Fin.snoc x 1
 
 /-- Defining expression for `augmentedState`. -/
-theorem augmentedState_def (x : Fin d → ℝ) : augmentedState x = Fin.snoc x 1 := rfl
+theorem augmentedState_def (x : Fin d → ℝ) : augmentedState x = Fin.snoc x 1 := by rfl
 
 @[simp, grind =]
 theorem augmentedState_castSucc (x : Fin d → ℝ) (i : Fin d) :
@@ -1086,7 +1081,7 @@ def augmentedSystemMatrix (A : Matrix (Fin d) (Fin d) ℝ) (b : Fin d → ℝ) :
 /-- Defining block entry formula for `augmentedSystemMatrix`. -/
 theorem augmentedSystemMatrix_def (A : Matrix (Fin d) (Fin d) ℝ) (b : Fin d → ℝ) :
     augmentedSystemMatrix A b = Matrix.of fun i j ↦
-      Fin.lastCases 0 (fun i₀ ↦ Fin.lastCases (b i₀) (fun j₀ ↦ A i₀ j₀) j) i := rfl
+      Fin.lastCases 0 (fun i₀ ↦ Fin.lastCases (b i₀) (fun j₀ ↦ A i₀ j₀) j) i := by rfl
 
 @[simp, grind =]
 theorem augmentedSystemMatrix_castSucc_castSucc (A : Matrix (Fin d) (Fin d) ℝ)
@@ -1180,7 +1175,8 @@ noncomputable def inhomogeneousOdeTrajectory (A : Matrix (Fin d) (Fin d) ℝ)
 theorem inhomogeneousOdeTrajectory_def (A : Matrix (Fin d) (Fin d) ℝ)
     (b x₀ : Fin d → ℝ) (t : ℝ) :
     inhomogeneousOdeTrajectory A b x₀ t =
-      fun i ↦ odeTrajectory (augmentedSystemMatrix A b) (augmentedState x₀) t i.castSucc := rfl
+      fun i ↦ odeTrajectory (augmentedSystemMatrix A b) (augmentedState x₀) t i.castSucc :=
+  by rfl
 
 /-- Embedding `inhomogeneousOdeTrajectory A b x₀ t` via `augmentedState` recovers the
 homogeneous trajectory of `augmentedSystemMatrix A b` from `augmentedState x₀`. -/
@@ -1241,12 +1237,11 @@ def lastRowZeroMatrices (d : ℕ) : Set (Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ)
 
 /-- Defining set expression for `lastRowZeroMatrices`. -/
 theorem lastRowZeroMatrices_def (d : ℕ) :
-    lastRowZeroMatrices d = {M | ∀ j : Fin (d + 1), M (Fin.last d) j = 0} := rfl
+    lastRowZeroMatrices d = {M | ∀ j : Fin (d + 1), M (Fin.last d) j = 0} := by rfl
 
-@[simp, grind =]
 theorem mem_lastRowZeroMatrices_iff {M : Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ} :
     M ∈ lastRowZeroMatrices d ↔ ∀ j : Fin (d + 1), M (Fin.last d) j = 0 :=
-  Iff.rfl
+  by rfl
 
 /-- Every `augmentedSystemMatrix A b` belongs to `lastRowZeroMatrices d`. -/
 theorem augmentedSystemMatrix_mem_lastRowZeroMatrices (A : Matrix (Fin d) (Fin d) ℝ)
@@ -1269,13 +1264,13 @@ def augmentedSystemMatrixEquiv (d : ℕ) :
 @[simp, grind =]
 theorem coe_augmentedSystemMatrixEquiv_apply (p : Matrix (Fin d) (Fin d) ℝ × (Fin d → ℝ)) :
     ((augmentedSystemMatrixEquiv d p : lastRowZeroMatrices d) :
-      Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ) = augmentedSystemMatrix p.1 p.2 := rfl
+      Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ) = augmentedSystemMatrix p.1 p.2 := by rfl
 
 @[simp, grind =]
 theorem augmentedSystemMatrixEquiv_symm_apply (M : lastRowZeroMatrices d) :
     (augmentedSystemMatrixEquiv d).symm M =
       (Matrix.of fun i j ↦ M.1 i.castSucc j.castSucc,
-        fun i ↦ M.1 i.castSucc (Fin.last d)) := rfl
+        fun i ↦ M.1 i.castSucc (Fin.last d)) := by rfl
 
 /-- Unidentifiability class $[A, b]_{\mathbf{x}_0}$ of an inhomogeneous linear ODE system
 $(A, b, \mathbf{x}_0)$ over $[0, T]$. -/
@@ -1289,15 +1284,15 @@ theorem inhomogeneousUnidentifiableClass_def (A : Matrix (Fin d) (Fin d) ℝ)
     (b x₀ : Fin d → ℝ) (T : ℝ) :
     inhomogeneousUnidentifiableClass A b x₀ T =
       {p | ∀ t ∈ Set.Icc 0 T,
-        inhomogeneousOdeTrajectory A b x₀ t = inhomogeneousOdeTrajectory p.1 p.2 x₀ t} := rfl
+        inhomogeneousOdeTrajectory A b x₀ t = inhomogeneousOdeTrajectory p.1 p.2 x₀ t} := by rfl
 
-@[simp, grind =]
+@[grind =]
 theorem mem_inhomogeneousUnidentifiableClass_iff_trajectory
     {A A' : Matrix (Fin d) (Fin d) ℝ} {b b' x₀ : Fin d → ℝ} {T : ℝ} :
     (A', b') ∈ inhomogeneousUnidentifiableClass A b x₀ T ↔
       ∀ t ∈ Set.Icc 0 T,
         inhomogeneousOdeTrajectory A b x₀ t = inhomogeneousOdeTrajectory A' b' x₀ t :=
-  Iff.rfl
+  by rfl
 
 /-- Homogenized characterization of the inhomogeneous unidentifiability class:
 $(A', b') \in [A, b]_{\mathbf{x}_0}$ if and only if

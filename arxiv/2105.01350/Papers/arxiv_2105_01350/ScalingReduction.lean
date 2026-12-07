@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Onur Günlü, Ueli Maurer, João Ribeiro,
-   "Effects of Quantization on the Multiple-Round Secret-Key Capacity", arXiv:2105.01350 (v1),
+   "Effects of Quantization on the Multiple-Round Secret-Key Capacity", arXiv:2105.01350 (v3),
    https://arxiv.org/abs/2105.01350. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2105_01350.SatelliteModel
 # General-Variance Scaling Reduction and `{-w, +w}` Quantizer Fidelity
 
 This module formalizes two Section II modeling bridges from Günlü, Maurer, and Ribeiro
-(`arXiv:2105.01350v1`, Section II, lines 276 and 354–356), proved under standard Lean axioms:
+(`arXiv:2105.01350v3`, Section II, lines 276 and 354–356), proved under standard Lean axioms:
 
 1. **General-variance WLOG normalization**: For arbitrary satellite-to-Alice/Bob noise variance
    `σ² ≥ 0` and satellite-to-Eve noise variance `σ_E² > 0`, scaling all three observations
@@ -43,7 +43,7 @@ This module formalizes two Section II modeling bridges from Günlü, Maurer, and
 
 ## Source correspondence
 
-- `arXiv:2105.01350v1`, Section II (lines 276, 354–356).
+- `arXiv:2105.01350v3`, Section II (lines 276, 354–356).
 
 ## Formalization Notes
 

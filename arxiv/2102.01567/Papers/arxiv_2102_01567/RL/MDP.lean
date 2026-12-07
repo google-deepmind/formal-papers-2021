@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zaiwei Chen, Siva Theja Maguluri, Sanjay
    Shakkottai, Karthikeyan Shanmugam, "A Lyapunov Theory for Finite-Sample Guarantees of
-   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v1),
+   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v4),
    https://arxiv.org/abs/2102.01567. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,12 +19,12 @@ public import TauCeti.Probability.Process.MarkovChain
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 /-! # Finite-State Reward MDPs, Geometric Mixing, and Trajectory Chains
 Reward Bellman operators, geometric TV mixing for primitive chains, filtered MDP trajectories,
-sliding-window Markov chains, and matrix $\ell_p$ bounds for `arXiv:2102.01567v1`.
+sliding-window Markov chains, and matrix $\ell_p$ bounds for `arXiv:2102.01567v4`.
 ## Main declarations
 * `bellman_matrix_eq_mdpPolicyCost`, `bellmanRewardQOp`, `optimalRewardQValue`,
   `isOptimalPolicy_iff_greedy_optimalRewardQValue`, `IsMDPTrajectory`, `StepWindow`, `TraceWindow`.
 ## Source correspondence
-`arXiv.tex` (`arXiv:2102.01567v1`): `\label{sec:RL}`, `\label{pf:prop:Q}`, `\label{prop:Vtrace}`,
+`arXiv.tex` (`arXiv:2102.01567v4`): `\label{sec:RL}`, `\label{pf:prop:Q}`, `\label{prop:Vtrace}`,
 `\label{prop:TDn}`, `\label{prop:TDlambda}`, `\label{le:matrix}`, `\label{le:summation}`.
 ## Formalization notes
 None. -/

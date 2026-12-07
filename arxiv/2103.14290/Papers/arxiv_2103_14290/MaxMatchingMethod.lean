@@ -17,7 +17,7 @@ Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Chaoyi Chen, Qing Xu, Mengchi Cai,
 Jiawei Wang, Biao Xu, Xiangbin Wu, Jianqiang Wang, Keqiang Li, and Chunyu Qi,
 "A Graph-based Conflict-free Cooperation Method for Intelligent Electric Vehicles at
-Unsignalized Intersections", arXiv:2103.14290 (v1), https://arxiv.org/abs/2103.14290.
+Unsignalized Intersections", arXiv:2103.14290 (v3), https://arxiv.org/abs/2103.14290.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -35,7 +35,7 @@ This module formalizes the coexisting-graph matching analysis, two-pair lane-ord
 Grundy-monotone spanning-tree realization, global evacuation-depth optimality, and quartic
 step-count asymptotics for the maximum-matching passing-order method in Chaoyi Chen et al.,
 *"A Graph-based Conflict-free Cooperation Method for Intelligent Electric Vehicles at Unsignalized
-Intersections"* (`arXiv:2103.14290v1`, Section III.B).
+Intersections"* (`arXiv:2103.14290v3`, Section III.B).
 
 ## Main declarations
 
@@ -76,7 +76,7 @@ Intersections"* (`arXiv:2103.14290v1`, Section III.B).
 
 ## Source correspondence
 
-Corresponds to `arXiv:2103.14290v1` (`root.tex`):
+Corresponds to `arXiv:2103.14290v3` (`root.tex`):
 * Section III.B (``, Definition 3, Definition 4 ``, Example
   ``, lines 278–293): `SimpleGraph.Subgraph.IsMatching`,
   `SimpleGraph.MaxMatching.IsMaxMatching`, `SimpleGraph.MaxMatching.matchingNumber` on

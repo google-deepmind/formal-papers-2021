@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chen Ling, Jinjie Liu, Chen Ouyang, Liqun
-   Qi, "ST-SVD Factorization and s-Diagonal Tensors", arXiv:2104.05329 (v1),
+   Qi, "ST-SVD Factorization and s-Diagonal Tensors", arXiv:2104.05329 (v3),
    https://arxiv.org/abs/2104.05329. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -76,7 +76,7 @@ explicit two-element equivalence class counterexample on `Tensor3 1 1 p`
 
 ## Source correspondence
 
-Corresponds to `LLOQnew.tex` (`arXiv:2104.05329v1`):
+Corresponds to `LLOQnew.tex` (`arXiv:2104.05329v3`):
 * Section 4, Theorem 4.3 (`\label{t4.4}`, lines 301–312):
   - Clause 1 (partition into orthogonal equivalence classes): `isOrthEquiv_equivalence`,
     `orthEquivSetoid`, `orthEquivClass`, `orthEquivClass_disjoint_or_eq`, `iUnion_orthEquivClass`.
@@ -97,7 +97,7 @@ Corresponds to `LLOQnew.tex` (`arXiv:2104.05329v1`):
 
 ## Formalization notes
 
-In `arXiv:2104.05329v1`, Section 4, Theorem 4.3 (`\label{t4.4}`, lines 303–312), the third sentence
+In `arXiv:2104.05329v3`, Section 4, Theorem 4.3 (`\label{t4.4}`, lines 303–312), the third sentence
 states without restriction on `m, n ≥ 1` (`p ≥ 2`) that all nonzero orthogonal equivalence classes
 in `T(m, n, p)` have the same cardinality. In the proof (lines 307–311), the correspondence
 `U * S₁ * Vᵀ ↔ U * S₂ * Vᵀ` is treated as one-to-one without accounting for differences in the

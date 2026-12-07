@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nathaniel Tucker, Mahnoosh Alizadeh, "An
-   Online Scheduling Algorithm for a Community Energy Storage System", arXiv:2110.02396 (v1),
+   Online Scheduling Algorithm for a Community Energy Storage System", arXiv:2110.02396 (v3),
    https://arxiv.org/abs/2110.02396. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -31,7 +31,7 @@ import Mathlib.Tactic.Ring
 Formal verification of rationalized representative 10-user valuation sequences modeling Sequences
 1–3 of Section 4.1 (`\label{subsec: intuitive example}`, Figure `\label{fig: intuitive}`, Table 1
 `\label{table: FCFS}`) under explicit valuation bounds `intuitiveBounds`, together with a joint
-intended-domain hypothesis witness (`analysis_nondegenerate_witness`) for `arXiv:2110.02396v1`
+intended-domain hypothesis witness (`analysis_nondegenerate_witness`) for `arXiv:2110.02396v3`
 ("An Online Scheduling Algorithm for a Community Energy Storage System" by Nathaniel Tucker and
 Mahnoosh Alizadeh).
 

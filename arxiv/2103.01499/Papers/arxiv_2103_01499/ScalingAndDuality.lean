@@ -24,7 +24,7 @@ import TauCeti.Analysis.Matrix.EuclideanLin
 
 Rescaling invariances for Batch-Normalized ReLU networks, equivalences between weight-decay and
 unit-circle `ℓ₁` / `ℓ_{1,2}`-scaled problems, weak/Fenchel duality, and conic group-lasso duality.
-Corresponds to `iclr2022_conference.tex` (`arXiv:2103.01499v1`),
+Corresponds to `iclr2022_conference.tex` (`arXiv:2103.01499v3`),
 lines 411–440, 504–515, 1051–1150, 1390–1410 (`\label{lemma:scaling_overview}`,
 `\label{sec:effective_reg}`, `\label{lemma:scaling_twolayer_vector}`, `\label{eq:dual_overview}`,
 `\label{eq:twolayer_dual}`, `\label{eq:twolayer_vector_dual}`, `\label{sec:arbitrary_loss}`,

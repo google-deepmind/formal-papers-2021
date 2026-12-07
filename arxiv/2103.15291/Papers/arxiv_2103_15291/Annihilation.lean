@@ -13,7 +13,7 @@ This module formalizes the shifted poly-Cauchy and cycle-index Bell corollaries 
 the negative-index poly-Cauchy annihilation formulas and explicit low-order recurrences of
 Section 7, and the associated statement-discrepancy counterexamples and joint non-vacuity
 witnesses from Takao Komatsu, *Recurrence relations of poly-Cauchy numbers by the $r$-Stirling
-transform* (`main.tex`, `arXiv:2103.15291v1`).
+transform* (`main.tex`, `arXiv:2103.15291v2`).
 
 Specifically, we establish:
 1. **Section 2 specialization separation**: concrete separation at $(n, m) = (3, 1)$ contrasting
@@ -74,7 +74,7 @@ Specifically, we establish:
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2103.15291v1`):
+Source file: `main.tex` (`arXiv:2103.15291v2`):
 
 - Section 2 (lines 203–209): `stirlingSecond_three_one_ne_rStirlingFirst_zero_one` (contrasting
   with `Nat.rStirlingSecond_zero_left` and `Nat.rStirlingSecond_one_left`).
@@ -110,7 +110,7 @@ Source file: `main.tex` (`arXiv:2103.15291v1`):
 
 ## Formalization Notes
 
-In `main.tex` (`arXiv:2103.15291v1`), five statement discrepancies
+In `main.tex` (`arXiv:2103.15291v2`), five statement discrepancies
 in Sections 2, 6, and 7 are documented and accompanied by concrete counterexamples alongside the
 repaired theorems:
 1. Section 2 (lines 204 and 208) writes `\sts{n}{m}=\stf{n}{m}_0` and `\sts{n}{m}=\stf{n}{m}_1`

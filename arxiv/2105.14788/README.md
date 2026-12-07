@@ -1,11 +1,13 @@
-# Hash Function Based on Controlled Alternate Quantum Walks with Memory (`arXiv:2105.14788v1`)
+# Hash Function Based on Controlled Alternate Quantum Walks with Memory (`arXiv:2105.14788v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *Hash function based on controlled alternate quantum walks with memory*
 - **Author(s)**: Qing Zhou, Songfeng Lu
 - **Copyright**: Copyright © 2021 Qing Zhou, Songfeng Lu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.14788 (`arXiv:2105.14788v1`)
+- **Source**: https://arxiv.org/abs/2105.14788 (`arXiv:2105.14788v2`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Formalization License**: Apache License 2.0 (`Apache-2.0`) for the Lean 4 formalization code.
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -13,7 +15,7 @@
 
 ## Scope
 
-This package formalizes in Lean 4 (`v4.36.0`) all mathematical definitions, algebraic derivations, unitarity claims, hash-construction properties, statistical-indicator identities, amplitude recurrences, and classical time/space complexity theorems of `arXiv:2105.14788v1` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). All declarations live inside `namespace Papers.arxiv_2105_14788` across the five modules under `Papers/arxiv_2105_14788/`.
+This package formalizes in Lean 4 (`v4.36.0`) all mathematical definitions, algebraic derivations, unitarity claims, hash-construction properties, statistical-indicator identities, amplitude recurrences, and classical time/space complexity theorems of `arXiv:2105.14788v2` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). All declarations live inside `namespace Papers.arxiv_2105_14788` across the five modules under `Papers/arxiv_2105_14788/`.
 
 Empirical MATLAB simulation measurements reported on the arXiv abstract dataset in Section 4 (hexadecimal example digests in §4.1, Tables 2–4, and Figures 1–2) are experimental outputs rather than mathematical claims and are outside the scope of formal proof; all theoretical formulas, distributions, and identities in §4.2–§4.4 are formalized.
 
@@ -38,5 +40,5 @@ The formalization builds directly on canonical upstream libraries:
 
 ## Formalization Notes
 
-- **Theoretical value of $\overline{T}$ (`main.tex:324`, `arXiv:2105.14788v1`)**: In Section 4.3 (`main.tex:324`), the text states that "The theoretical values of $\overline{T}$ and $Q$ are $(n \times m)/2$ and $50\%$, respectively." Under the paper's standing definitions $\overline{T} = \frac{1}{n \times m}\sum_{j=1}^{n \times m} T_j$ (`main.tex:317`), $Q = \overline{T}/N \times 100\%$ (`main.tex:318`), and $N \times P = \overline{T}$ (`main.tex:338`), an ideal flip proportion $Q = 1/2$ yields $\overline{T} = N / 2$ rather than $(n \times m)/2$ (matching Table 3, where $N = 10000$ and $\overline{T} \approx 5000$). The corrected identity is proved in `Papers.arxiv_2105_14788.meanFlipCount_eq_half_draws_of_meanFlipProb_eq_half`, and the discrepancy for the paper's own `QHFM-195` parameters (`N = 10000`, `n × m = 195`) is witnessed by `Papers.arxiv_2105_14788.meanFlipCount_ideal_ne_half_length`.
+- **Theoretical value of $\overline{T}$ (`main.tex:324`, `arXiv:2105.14788v2`)**: In Section 4.3 (`main.tex:324`), the text states that "The theoretical values of $\overline{T}$ and $Q$ are $(n \times m)/2$ and $50\%$, respectively." Under the paper's standing definitions $\overline{T} = \frac{1}{n \times m}\sum_{j=1}^{n \times m} T_j$ (`main.tex:317`), $Q = \overline{T}/N \times 100\%$ (`main.tex:318`), and $N \times P = \overline{T}$ (`main.tex:338`), an ideal flip proportion $Q = 1/2$ yields $\overline{T} = N / 2$ rather than $(n \times m)/2$ (matching Table 3, where $N = 10000$ and $\overline{T} \approx 5000$). The corrected identity is proved in `Papers.arxiv_2105_14788.meanFlipCount_eq_half_draws_of_meanFlipProb_eq_half`, and the discrepancy for the paper's own `QHFM-195` parameters (`N = 10000`, `n × m = 195`) is witnessed by `Papers.arxiv_2105_14788.meanFlipCount_ideal_ne_half_length`.
 

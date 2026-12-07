@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zaiwei Chen, Siva Theja Maguluri, Sanjay
    Shakkottai, Karthikeyan Shanmugam, "A Lyapunov Theory for Finite-Sample Guarantees of
-   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v1),
+   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v4),
    https://arxiv.org/abs/2102.01567. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -34,7 +34,7 @@ Formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.s
 
 * Zaiwei Chen, Siva Theja Maguluri, Sanjay Shakkottai, and Karthikeyan Shanmugam,
   *A Lyapunov Theory for Finite-Sample Guarantees of Asynchronous Q-Learning and TD-Learning
-  Variants*, `arXiv:2102.01567v1` (2021).
+  Variants*, `arXiv:2102.01567v4` (2021).
 
 ## Scope
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Emir Syahreza Fadhilla, Bobby Eka Gunara,
    Ardian Nata Atmaja, "BPS Skyrmions of Generalized Skyrme Model In Higher Dimensions",
-   arXiv:2108.08694 (v1), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
+   arXiv:2108.08694 (v3), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -49,7 +49,7 @@ import TauCeti.RingTheory.MvPolynomial.Symmetric.Sum
 /-!
 # Diagonal Stress-Energy Tensor via Strain Tensor Eigenvalues (Appendix C)
 
-Formalization of Appendix C (lines 604–672) of Fadhilla–Gunara–Atmaja (`arXiv:2108.08694v1`)
+Formalization of Appendix C (lines 604–672) of Fadhilla–Gunara–Atmaja (`arXiv:2108.08694v3`)
 under standard Lean axioms:
 
 - **Appendix C (`AppendixC`)**: Metric variation `esymm_sub_two_mul_deriv_eq_update_neg` and
@@ -567,7 +567,7 @@ theorem secondSubmodel_skyrmeStressDiag_nonradial_split {N : ℕ} (hN : 1 ≤ N)
   simp
 
 /-- Polar stress-energy component formula for the second submodel (`2 ≤ N`, `1 ≤ k < N`)
-(lines 650–652 of `arXiv:2108.08694v1` give `T^{(2)}_{22}` omitting the coupling factor `γ_N`; see
+(lines 650–652 of `arXiv:2108.08694v3` give `T^{(2)}_{22}` omitting the coupling factor `γ_N`; see
 `README.md` `## Formalization Notes`). -/
 theorem secondSubmodel_skyrmeStressDiag_hedgehogEven_polar {N : ℕ} (hN : 2 ≤ N) (γ : ℕ → ℝ)
     (hγ : ∀ n ∈ Finset.Icc 1 (2 * N), n ≠ N → γ n = 0)
@@ -630,7 +630,7 @@ theorem secondSubmodel_skyrmeStressDiag_hedgehogEven_polar_eq {N : ℕ} (hN : 2 
     mul_assoc (-g k₁), mul_assoc (-g k₂), h1 k₁ hg₁, h1 k₂ hg₂]
 
 /-- Azimuthal stress-energy component formula for the second submodel (`1 ≤ N`, `N ≤ k < 2 * N`)
-(`\eqref{nonvanishTazi}`, lines 657–659 of `arXiv:2108.08694v1`, which omit the coupling factor
+(`\eqref{nonvanishTazi}`, lines 657–659 of `arXiv:2108.08694v3`, which omit the coupling factor
 `γ_N`; see `README.md` `## Formalization Notes`). -/
 theorem secondSubmodel_skyrmeStressDiag_hedgehogEven_azimuth {N : ℕ} (hN : 1 ≤ N) (γ : ℕ → ℝ)
     (hγ : ∀ n ∈ Finset.Icc 1 (2 * N), n ≠ N → γ n = 0)
@@ -722,7 +722,7 @@ theorem secondSubmodel_dimFour_stress_witness (γ : ℕ → ℝ)
 /-! #### 1.3. Special `d = 2` Case (lines 663–672) -/
 
 /-- Explicit `d = 2` diagonal stress-energy tensor components `T_{00}` and `T_{11}`
-(lines 669–670 of `arXiv:2108.08694v1`). -/
+(lines 669–670 of `arXiv:2108.08694v3`). -/
 theorem skyrmeStressDiag_dimTwo_eq (γ₀ : ℝ) (γ : ℕ → ℝ) (V : ℝ) (n₁ : ℤ)
     (xiDeriv sinDivR r : ℝ) :
     let g : Fin 2 → ℝ := ![1, r ^ 2];

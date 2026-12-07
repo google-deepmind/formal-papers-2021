@@ -29,7 +29,7 @@ the repaired DLMF 25.14.5 integral representation with Note 4 witnesses for the 
 $1/\Gamma(s)$ factor in `main.tex` line 303, the exponentially damped transformation formula
 Eq. (4.4) (`expSumPlus` and `expSumMinus`), and its $c = 0$ reductions back to Eqs. (4.2) and
 (4.3) from Section 4 of R. B. Paris, *"A note on some infinite sums of Hurwitz zeta functions"*,
-arXiv:2104.00957v1.
+arXiv:2104.00957v2.
 
 ## Main declarations
 
@@ -64,7 +64,7 @@ arXiv:2104.00957v1.
 
 ## Formalization notes
 
-- Section 4, display above Eq. (4.4) (`main.tex` line 303, `arXiv:2104.00957v1`): omits the
+- Section 4, display above Eq. (4.4) (`main.tex` line 303, `arXiv:2104.00957v2`): omits the
   prefactor $1 / \Gamma(s)$ in the integral representation for $\Phi(z, s, \alpha)$ on
   $\mathbb{C} \setminus [1, \infty)$. Repaired in `hurwitzLerchPhiSlit_eq_integral` across all
   $z \in \mathbb{C} \setminus [1, \infty)$, $\mathrm{Re}(s) > 0$, $\mathrm{Re}(\alpha) > 0$, with

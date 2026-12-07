@@ -22,7 +22,7 @@ import TauCeti.Analysis.Sobolev.W1p.VanishingBoundary
 # Spatial Integration by Parts Identities on `H¹₀(Ω; ℝ³)`
 
 This module establishes the spatial integration-by-parts identities on a bounded open planar domain
-`Ω ⊆ ℝ²` used in Section 2 of arXiv:2104.01513:
+`Ω ⊆ ℝ²` used in Section 2 of arXiv:2104.01513v1:
 
 1. **Green's first identity against `u` itself**: for `u ∈ H¹₀(Ω; ℝ³) ∩ C²(Ω; ℝ³)` with
    `D²u ∈ L²(Ω)`, `∫_Ω ⟪u, Δ u⟫ = -dirichletNormSq uSob`.
@@ -47,7 +47,7 @@ This module establishes the spatial integration-by-parts identities on a bounded
 * Section 2, Lemma 1 and Theorem 1 Step I ((2.5)).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -190,16 +190,16 @@ private lemma inner_gradient_eq_partialX_add_partialY
     dotProduct, Fin.sum_univ_three]
   ring
 
-/-- Green's first identity for the vector Laplacian against `u ∈ H¹₀(Ω; ℝ³) ∩ C²(Ω; ℝ³)`:
-`∫_Ω ⟪u, Δ u⟫ = -dirichletNormSq uSob`. -/
-theorem integral_inner_laplacian_self
+/-- Green's first identity for the vector Laplacian against `u ∈ H¹₀(Ω; ℝ³) ∩ C²(Ω; ℝ³)`
+assuming `Δ(uᵢ) ∈ L²(Ω)`: `∫_Ω ⟪u, Δ u⟫ = -dirichletNormSq uSob`. -/
+theorem integral_inner_laplacian_self_of_memLp_laplacian
     {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
     {uSob : H10Vec3 Omega} {u : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)}
     (hu_cd : ContDiffOn ℝ 2 u (Omega : Set (EuclideanSpace ℝ (Fin 2))))
     (hu_ae : ∀ i : Fin 3,
       (TauCeti.W1p.value (uSob i : TauCeti.W1p volume Omega 2) :
         EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict Omega] fun x ↦ u x i)
-    (hu_h2 : MemLp (iteratedFDeriv ℝ 2 u) 2
+    (hu_Δ : ∀ i : Fin 3, MemLp (Δ (fun y ↦ u y i)) 2
       (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2))))) :
     ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ⟪u x, Δ u x⟫_ℝ =
       -dirichletNormSq uSob := by
@@ -216,7 +216,7 @@ theorem integral_inner_laplacian_self
       TauCeti.PDE.energyFormH1_one_zero_zero_eq_setIntegral_neg_laplacian_mul
         (u := (uSob i : TauCeti.W1p volume Omega 2))
         ((EuclideanSpace.proj i : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ).contDiff.comp_contDiffOn hu_cd)
-        (hu_ae i) (memLp_laplacian_coord_of_memLp_iteratedFDeriv hu_cd hu_h2 i) (uSob i)
+        (hu_ae i) (hu_Δ i) (uSob i)
     have hleft : TauCeti.PDE.energyFormH1 (fun _ ↦ 1) 0 0
         (uSob i : TauCeti.W1p volume Omega 2) (uSob i : TauCeti.W1p volume Omega 2) =
         ‖TauCeti.W1p.gradient (uSob i : TauCeti.W1p volume Omega 2)‖ ^ 2 := by
@@ -240,7 +240,7 @@ theorem integral_inner_laplacian_self
     have h1 : MemLp (fun x ↦ u x i) 2 μ :=
       (Lp.memLp (TauCeti.W1p.value (uSob i : TauCeti.W1p volume Omega 2))).ae_eq (hu_ae i)
     have h2 : MemLp (fun x ↦ Δ u x i) 2 μ := by
-      refine (memLp_laplacian_coord_of_memLp_iteratedFDeriv hu_cd hu_h2 i).ae_eq ?_
+      refine (hu_Δ i).ae_eq ?_
       filter_upwards [ae_restrict_mem hO.measurableSet] with x hxΩ
       exact (laplacian_apply ((hu_cd x hxΩ).contDiffAt (hO.mem_nhds hxΩ)) i).symm
     exact h1.integrable_mul h2
@@ -263,9 +263,26 @@ theorem integral_inner_laplacian_self
   rw [hsum, dirichletNormSq_def]
   simp_rw [hterm, Finset.sum_neg_distrib]
 
+/-- Green's first identity for the vector Laplacian against `u ∈ H¹₀(Ω; ℝ³) ∩ C²(Ω; ℝ³)`:
+`∫_Ω ⟪u, Δ u⟫ = -dirichletNormSq uSob`. -/
+theorem integral_inner_laplacian_self
+    {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
+    {uSob : H10Vec3 Omega} {u : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)}
+    (hu_cd : ContDiffOn ℝ 2 u (Omega : Set (EuclideanSpace ℝ (Fin 2))))
+    (hu_ae : ∀ i : Fin 3,
+      (TauCeti.W1p.value (uSob i : TauCeti.W1p volume Omega 2) :
+        EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict Omega] fun x ↦ u x i)
+    (hu_h2 : MemLp (iteratedFDeriv ℝ 2 u) 2
+      (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2))))) :
+    ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ⟪u x, Δ u x⟫_ℝ =
+      -dirichletNormSq uSob :=
+  integral_inner_laplacian_self_of_memLp_laplacian hu_cd hu_ae
+    (fun i ↦ memLp_laplacian_coord_of_memLp_iteratedFDeriv hu_cd hu_h2 i)
+
 /-- Green's first identity for the vector Laplacian against a `C¹` zero-boundary test field
-`w ∈ H¹₀(Ω; ℝ³)`: `∫_Ω ⟪w, Δ u⟫ = -∫_Ω (⟪u_x, w_x⟫ + ⟪u_y, w_y⟫)`. -/
-theorem integral_inner_laplacian_test
+`w ∈ H¹₀(Ω; ℝ³)` assuming `Δ(uᵢ) ∈ L²(Ω)`:
+`∫_Ω ⟪w, Δ u⟫ = -∫_Ω (⟪u_x, w_x⟫ + ⟪u_y, w_y⟫)`. -/
+theorem integral_inner_laplacian_test_of_memLp_laplacian
     {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
     (hOmega_bdd : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin 2))))
     {uSob : H10Vec3 Omega} {u w : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)}
@@ -274,7 +291,7 @@ theorem integral_inner_laplacian_test
     (hu_ae : ∀ i : Fin 3,
       (TauCeti.W1p.value (uSob i : TauCeti.W1p volume Omega 2) :
         EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict Omega] fun x ↦ u x i)
-    (hu_h2 : MemLp (iteratedFDeriv ℝ 2 u) 2
+    (hu_Δ : ∀ i : Fin 3, MemLp (Δ (fun y ↦ u y i)) 2
       (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))))
     (hw_cd : ContDiffOn ℝ 1 w (Omega : Set (EuclideanSpace ℝ (Fin 2))))
     (hw_cont : ContinuousOn w (closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))))
@@ -350,7 +367,7 @@ theorem integral_inner_laplacian_test
       TauCeti.PDE.energyFormH1_one_zero_zero_eq_setIntegral_neg_laplacian_mul
         (u := (uSob i : TauCeti.W1p volume Omega 2))
         ((EuclideanSpace.proj i : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ).contDiff.comp_contDiffOn hu_cd)
-        (hu_ae i) (memLp_laplacian_coord_of_memLp_iteratedFDeriv hu_cd hu_h2 i) vi
+        (hu_ae i) (hu_Δ i) vi
     have hleft : TauCeti.PDE.energyFormH1 (fun _ ↦ 1) 0 0
         (uSob i : TauCeti.W1p volume Omega 2) (vi : TauCeti.W1p volume Omega 2) =
         ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))),
@@ -380,7 +397,7 @@ theorem integral_inner_laplacian_test
       rw [Real.norm_eq_abs]
       exact (PiLp.norm_apply_le (w x) i).trans ((hSw x (subset_closure hx)).trans (le_max_left _ _))
     have hΔi : MemLp (fun x ↦ Δ u x i) 2 μ := by
-      refine (memLp_laplacian_coord_of_memLp_iteratedFDeriv hu_cd hu_h2 i).ae_eq ?_
+      refine (hu_Δ i).ae_eq ?_
       filter_upwards [ae_restrict_mem hOm] with x hxΩ
       exact (laplacian_apply ((hu_cd x hxΩ).contDiffAt (hO.mem_nhds hxΩ)) i).symm
     exact hwi.integrable_mul hΔi
@@ -453,6 +470,31 @@ theorem integral_inner_laplacian_test
   rw [hsum1, hsum2]
   simp_rw [hcoord, Finset.sum_neg_distrib]
 
+/-- Green's first identity for the vector Laplacian against a `C¹` zero-boundary test field
+`w ∈ H¹₀(Ω; ℝ³)`: `∫_Ω ⟪w, Δ u⟫ = -∫_Ω (⟪u_x, w_x⟫ + ⟪u_y, w_y⟫)`. -/
+theorem integral_inner_laplacian_test
+    {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
+    (hOmega_bdd : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin 2))))
+    {uSob : H10Vec3 Omega} {u w : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)}
+    {dw : EuclideanSpace ℝ (Fin 2) → (EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 3))}
+    (hu_cd : ContDiffOn ℝ 2 u (Omega : Set (EuclideanSpace ℝ (Fin 2))))
+    (hu_ae : ∀ i : Fin 3,
+      (TauCeti.W1p.value (uSob i : TauCeti.W1p volume Omega 2) :
+        EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict Omega] fun x ↦ u x i)
+    (hu_h2 : MemLp (iteratedFDeriv ℝ 2 u) 2
+      (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))))
+    (hw_cd : ContDiffOn ℝ 1 w (Omega : Set (EuclideanSpace ℝ (Fin 2))))
+    (hw_cont : ContinuousOn w (closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))))
+    (hw_zero : ∀ x ∈ frontier (Omega : Set (EuclideanSpace ℝ (Fin 2))), w x = 0)
+    (hdw_cont : ContinuousOn dw (closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))))
+    (hdw_eq : EqOn (fderiv ℝ w) dw (Omega : Set (EuclideanSpace ℝ (Fin 2)))) :
+    ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ⟪w x, Δ u x⟫_ℝ =
+      -(∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))),
+        (⟪partialX u x, partialX w x⟫_ℝ + ⟪partialY u x, partialY w x⟫_ℝ)) :=
+  integral_inner_laplacian_test_of_memLp_laplacian hOmega_bdd hu_cd hu_ae
+    (fun i ↦ memLp_laplacian_coord_of_memLp_iteratedFDeriv hu_cd hu_h2 i)
+    hw_cd hw_cont hw_zero hdw_cont hdw_eq
+
 private lemma hasFDerivAt_inner_vec3Cross_of_contDiffOn
     {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
     {f g : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)}
@@ -469,7 +511,18 @@ private lemma hasFDerivAt_inner_vec3Cross_of_contDiffOn
     ((hf.differentiableOn one_ne_zero x hx).differentiableAt (hO.mem_nhds hx)).hasFDerivAt
   have hdg : HasFDerivAt g (fderiv ℝ g x) x :=
     ((hg.differentiableOn one_ne_zero x hx).differentiableAt (hO.mem_nhds hx)).hasFDerivAt
-  exact (innerSL ℝ c).hasFDerivAt.comp x (vec3CrossBilinL.hasFDerivAt_of_bilinear hdf hdg)
+  simpa only [Function.comp_def, innerSL_apply_apply, vec3CrossBilinL_apply] using
+    (innerSL ℝ c).hasFDerivAt.comp x (vec3CrossBilinL.hasFDerivAt_of_bilinear hdf hdg)
+
+private lemma continuousOn_inner_vec3Cross
+    {s : Set (EuclideanSpace ℝ (Fin 2))}
+    {f g : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)}
+    (hf : ContinuousOn f s) (hg : ContinuousOn g s) (c : EuclideanSpace ℝ (Fin 3)) :
+    ContinuousOn (fun x ↦ ⟪c, vec3Cross (f x) (g x)⟫_ℝ) s := by
+  have h := (innerSL ℝ c).continuous.comp_continuousOn
+    (vec3CrossBilinL.continuous₂.comp_continuousOn (hf.prodMk hg))
+  simpa only [Function.comp_def, Function.uncurry_apply_pair, vec3CrossBilinL_apply,
+    innerSL_apply_apply] using h
 
 private lemma l2_inner_toLp
     {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
@@ -904,11 +957,13 @@ theorem integral_tripleVolume_ibp
       _ ≤ Mdw * 1 := mul_le_mul ((hSdw x (subset_closure hx)).trans (le_max_left _ _))
           norm_basisY2.le (norm_nonneg _) (le_max_right _ _)
       _ = Mdw := mul_one _
-  have hpx_cd : ContDiffOn ℝ 1 (partialX u) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-    (ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisX2).contDiff.comp_contDiffOn
+  have hpx_cd : ContDiffOn ℝ 1 (partialX u) (Omega : Set (EuclideanSpace ℝ (Fin 2))) := by
+    rw [partialX_def]
+    exact (ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisX2).contDiff.comp_contDiffOn
       (hu_cd.fderiv_of_isOpen hO le_rfl)
-  have hpy_cd : ContDiffOn ℝ 1 (partialY u) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-    (ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisY2).contDiff.comp_contDiffOn
+  have hpy_cd : ContDiffOn ℝ 1 (partialY u) (Omega : Set (EuclideanSpace ℝ (Fin 2))) := by
+    rw [partialY_def]
+    exact (ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisY2).contDiff.comp_contDiffOn
       (hu_cd.fderiv_of_isOpen hO le_rfl)
   have hw_diff : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))), DifferentiableAt ℝ w x :=
     fun x hx ↦ (hw_cd.differentiableOn one_ne_zero x hx).differentiableAt (hO.mem_nhds hx)
@@ -927,9 +982,8 @@ theorem integral_tripleVolume_ibp
     have hei : ‖ei‖ = 1 := by simp [ei, PiLp.norm_single]
     have hψ1_mem : MemLp ψ1 2 μ := by
       have hm : AEStronglyMeasurable ψ1 μ :=
-        ((innerSL ℝ ei).continuous.comp_continuousOn
-          (vec3CrossBilinL.continuous₂.comp_continuousOn
-            (hpy_cd.continuousOn.prodMk hu_cd.continuousOn))).aestronglyMeasurable hOm
+        (continuousOn_inner_vec3Cross hpy_cd.continuousOn hu_cd.continuousOn ei
+          |>.aestronglyMeasurable hOm)
       refine MemLp.of_bound hm (Mdu * Mu) ?_
       filter_upwards [ae_restrict_mem hOm] with x hx
       rw [Real.norm_eq_abs]
@@ -941,9 +995,8 @@ theorem integral_tripleVolume_ibp
             exact mul_le_mul (hMduY x hx) (hMu x hx) (norm_nonneg _) (le_max_right _ _)
     have hψ2_mem : MemLp ψ2 2 μ := by
       have hm : AEStronglyMeasurable ψ2 μ :=
-        ((innerSL ℝ ei).continuous.comp_continuousOn
-          (vec3CrossBilinL.continuous₂.comp_continuousOn
-            (hu_cd.continuousOn.prodMk hpx_cd.continuousOn))).aestronglyMeasurable hOm
+        (continuousOn_inner_vec3Cross hu_cd.continuousOn hpx_cd.continuousOn ei
+          |>.aestronglyMeasurable hOm)
       refine MemLp.of_bound hm (Mu * Mdu) ?_
       filter_upwards [ae_restrict_mem hOm] with x hx
       rw [Real.norm_eq_abs]
@@ -955,9 +1008,8 @@ theorem integral_tripleVolume_ibp
             exact mul_le_mul (hMu x hx) (hMduX x hx) (norm_nonneg _) (le_max_right _ _)
     have hρ_mem : MemLp ρ 2 μ := by
       have hm : AEStronglyMeasurable ρ μ :=
-        ((innerSL ℝ ei).continuous.comp_continuousOn
-          (vec3CrossBilinL.continuous₂.comp_continuousOn
-            (hpx_cd.continuousOn.prodMk hpy_cd.continuousOn))).aestronglyMeasurable hOm
+        (continuousOn_inner_vec3Cross hpx_cd.continuousOn hpy_cd.continuousOn ei
+          |>.aestronglyMeasurable hOm)
       refine MemLp.of_bound hm (Mdu * Mdu) ?_
       filter_upwards [ae_restrict_mem hOm] with x hx
       rw [Real.norm_eq_abs]
@@ -1036,8 +1088,9 @@ theorem integral_tripleVolume_ibp
           fderiv ℝ (fderiv ℝ u) x basisX2 basisY2 := by
         have h1 : fderiv ℝ (partialY u) x =
             (ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisY2).comp
-              (fderiv ℝ (fderiv ℝ u) x) :=
-          ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisY2).hasFDerivAt.comp x
+              (fderiv ℝ (fderiv ℝ u) x) := by
+          rw [partialY_def]
+          exact ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisY2).hasFDerivAt.comp x
             hfd_diff.hasFDerivAt).fderiv
         rw [h1]
         rfl
@@ -1045,8 +1098,9 @@ theorem integral_tripleVolume_ibp
           fderiv ℝ (fderiv ℝ u) x basisY2 basisX2 := by
         have h1 : fderiv ℝ (partialX u) x =
             (ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisX2).comp
-              (fderiv ℝ (fderiv ℝ u) x) :=
-          ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisX2).hasFDerivAt.comp x
+              (fderiv ℝ (fderiv ℝ u) x) := by
+          rw [partialX_def]
+          exact ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisX2).hasFDerivAt.comp x
             hfd_diff.hasFDerivAt).fderiv
         rw [h1]
         rfl
@@ -1064,6 +1118,10 @@ theorem integral_tripleVolume_ibp
         ContinuousLinearMap.precompL_apply, ContinuousLinearMap.compL_apply,
         vec3CrossBilinL_apply, basisX2, basisY2]
       rw [← inner_add_right]
+      have hpx_eq : fderiv ℝ u x (EuclideanSpace.single 0 1) = partialX u x := by
+        rw [partialX_def]
+      have hpy_eq : fderiv ℝ u x (EuclideanSpace.single 1 1) = partialY u x := by
+        rw [partialY_def]
       have hanti1' :
           vec3Cross (fderiv ℝ (partialY u) x (EuclideanSpace.single 0 1)) (u x) +
             vec3Cross (u x) (fderiv ℝ (partialX u) x (EuclideanSpace.single 1 1)) = 0 := hanti1
@@ -1084,13 +1142,7 @@ theorem integral_tripleVolume_ibp
           _ = 0 + (-vec3Cross (partialX u x) (partialY u x) +
                 -vec3Cross (partialX u x) (partialY u x)) := by rw [hanti1', hanti2]
           _ = (-2 : ℝ) • vec3Cross (partialX u x) (partialY u x) := by module
-      change ⟪ei,
-          (vec3Cross (partialY u x) (partialX u x) +
-            vec3Cross (fderiv ℝ (partialY u) x (EuclideanSpace.single 0 1)) (u x)) +
-          (vec3Cross (u x) (fderiv ℝ (partialX u) x (EuclideanSpace.single 1 1)) +
-            vec3Cross (partialY u x) (partialX u x))⟫_ℝ =
-        -2 * ⟪ei, vec3Cross (partialX u x) (partialY u x)⟫_ℝ
-      rw [hvec, inner_smul_right]
+      rw [hpx_eq, hpy_eq, hvec, inner_smul_right]
     exact integral_tripleVolume_ibp_coord hOmega_bdd hw_cd hw_cont hw_zero hdw_cont hdw_eq
       hψ1_mem hψ2_mem hρ_mem hd1_on hd2_on hc1 hc2 hdiv_pt i
   have hpt_sum : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
@@ -1147,14 +1199,10 @@ theorem integral_tripleVolume_ibp
       have hpyc : ContinuousOn (partialYReal (fun y ↦ w y i))
           (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
         ((ContinuousLinearMap.apply ℝ ℝ basisY2).continuous.comp_continuousOn hfd)
-      have hc1 := ((innerSL ℝ (EuclideanSpace.single i 1 : EuclideanSpace ℝ (Fin 3))).continuous
-        |>.comp_continuousOn
-          (vec3CrossBilinL.continuous₂.comp_continuousOn
-            (hpy_cd.continuousOn.prodMk hu_cd.continuousOn)))
-      have hc2 := ((innerSL ℝ (EuclideanSpace.single i 1 : EuclideanSpace ℝ (Fin 3))).continuous
-        |>.comp_continuousOn
-          (vec3CrossBilinL.continuous₂.comp_continuousOn
-            (hu_cd.continuousOn.prodMk hpx_cd.continuousOn)))
+      have hc1 := continuousOn_inner_vec3Cross hpy_cd.continuousOn hu_cd.continuousOn
+        (EuclideanSpace.single i 1)
+      have hc2 := continuousOn_inner_vec3Cross hu_cd.continuousOn hpx_cd.continuousOn
+        (EuclideanSpace.single i 1)
       exact ((hpxc.mul hc1).add (hpyc.mul hc2)).aestronglyMeasurable hOm
     refine Integrable.of_bound hm (Mdw * (Mdu * Mu) + Mdw * (Mu * Mdu)) ?_
     filter_upwards [ae_restrict_mem hOm] with x hx
@@ -1204,13 +1252,10 @@ theorem integral_tripleVolume_ibp
         w x i * ⟪EuclideanSpace.single i 1, vec3Cross (partialX u x) (partialY u x)⟫_ℝ) μ := by
     have hm : AEStronglyMeasurable (fun x ↦
         w x i * ⟪EuclideanSpace.single i 1, vec3Cross (partialX u x) (partialY u x)⟫_ℝ) μ := by
-      have hwc :=
-        ((EuclideanSpace.proj i : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ).continuous.comp_continuousOn
-          hw_cd.continuousOn)
-      have hc := ((innerSL ℝ (EuclideanSpace.single i 1 : EuclideanSpace ℝ (Fin 3))).continuous
-        |>.comp_continuousOn
-          (vec3CrossBilinL.continuous₂.comp_continuousOn
-            (hpx_cd.continuousOn.prodMk hpy_cd.continuousOn)))
+      have hwc : ContinuousOn (fun x ↦ w x i) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
+        (PiLp.continuous_apply 2 (fun _ : Fin 3 ↦ ℝ) i).comp_continuousOn hw_cd.continuousOn
+      have hc := continuousOn_inner_vec3Cross hpx_cd.continuousOn hpy_cd.continuousOn
+        (EuclideanSpace.single i 1)
       exact (hwc.mul hc).aestronglyMeasurable hOm
     refine Integrable.of_bound hm (Mw * (Mdu * Mdu)) ?_
     filter_upwards [ae_restrict_mem hOm] with x hx

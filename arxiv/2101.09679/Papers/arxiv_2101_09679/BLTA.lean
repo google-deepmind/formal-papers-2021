@@ -18,7 +18,7 @@ public import Papers.arxiv_2101_09679.MonomialCode
 # Block Partitions, Block Lower-Triangular Matrices, and the BLTA Group
 
 This module formalizes the block-matrix and affine-group structures from Section IV of Geiselhart
-et al., *On the Automorphism Group of Polar Codes* (`arXiv:2101.09679v1`):
+et al., *On the Automorphism Group of Polar Codes* (`arXiv:2101.09679v3`):
 
 * Interval partitions `BlockPartition n` of `[0, n - 1]`, cumulative interval starts `blockStart`,
   the block index function `blockIndex`, and the extreme partitions `singletonsPartition` and

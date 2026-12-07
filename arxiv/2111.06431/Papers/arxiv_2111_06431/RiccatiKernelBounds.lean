@@ -10,10 +10,10 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2111_06431.BeamSemigroup
-public import Papers.arxiv_2111_06431.DecayRateOptimization
-public import Papers.arxiv_2111_06431.HardyInterpolation
+public import Papers.arxiv_2111_06431.BeamOperator
 
+import Papers.arxiv_2111_06431.BeamSemigroup
+import Papers.arxiv_2111_06431.HardyInterpolation
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!

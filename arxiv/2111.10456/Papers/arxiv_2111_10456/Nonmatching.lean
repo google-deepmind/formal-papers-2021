@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Egor Lappo, Noah A. Rosenberg, "A lattice
    structure for ancestral configurations arising from the relationship between gene trees and
-   species trees", arXiv:2111.10456 (v1), https://arxiv.org/abs/2111.10456, DOI:
+   species trees", arXiv:2111.10456 (v3), https://arxiv.org/abs/2111.10456, DOI:
    https://doi.org/10.1016/j.dam.2023.09.033. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -17,7 +17,7 @@ public import Papers.arxiv_2111_10456.HasseDiagrams
 
 This module formalizes Sections 9.1–9.5 (`\label{sec:nonmatching}`, lines 748–823) of Egor Lappo
 (Alimpiev) and Noah A. Rosenberg, *A lattice structure for ancestral configurations arising from
-the relationship between gene trees and species trees* (`arXiv:2111.10456v1`), under standard Lean
+the relationship between gene trees and species trees* (`arXiv:2111.10456v3`), under standard Lean
 axioms: antipodal leaves and lineages, containment $C(G, S) \subseteq C(G, G)$, the bounded
 distributive sublattice $C(G, S)$ and Hasse digraph embedding $D(G, S) \hookrightarrow D(G, G)$
 cut out by directed paths from $c_{\min}$ to $\mathbf{c}$, the 8-leaf nonmatching bicaterpillar

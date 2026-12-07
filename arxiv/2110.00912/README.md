@@ -1,14 +1,16 @@
-# Where Should Traffic Sensors Be Placed on Highways? (`arXiv:2110.00912v1`)
+# Where Should Traffic Sensors Be Placed on Highways? (`arXiv:2110.00912v4`)
+
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the mathematical models, definitions, propositions, optimization
 formulations, and appendix derivations in **Where Should Traffic Sensors Be Placed on Highways?**
 by Sebastian A. Nugroho, Suyash C. Vishnoi, Ahmad F. Taha, Christian G. Claudel, and Taposh
-Banerjee (`arXiv:2110.00912v1`).
+Banerjee (`arXiv:2110.00912v4`).
 
 ## Formalization Notes
 
 The following minor typographical and formula discrepancies in the compiled source
-`arXiv_final_submitted.tex` (`arXiv:2110.00912v1`) were identified
+`arXiv_final_submitted.tex` (`arXiv:2110.00912v4`) were identified
 during formalization and resolved in `namespace Papers.arxiv_2110_00912`, each accompanied by a
 compiling counterexample on genuine model carriers:
 
@@ -33,7 +35,7 @@ compiling counterexample on genuine model carriers:
 - **Title**: *Where Should Traffic Sensors Be Placed on Highways?*
 - **Author(s)**: Sebastian A. Nugroho, Suyash C. Vishnoi, Ahmad F. Taha, Christian G. Claudel, Taposh Banerjee
 - **Copyright**: Copyright © 2021 Sebastian A. Nugroho, Suyash C. Vishnoi, Ahmad F. Taha, Christian G. Claudel, Taposh Banerjee (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.00912 (`arXiv:2110.00912v1`); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2110.00912 (`arXiv:2110.00912v4`); arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint `arXiv:2110.00912v1`. Mathematical statements and proofs have been translated and formalized in Lean 4; no endorsement by or affiliation with the original authors or copyright holders is implied.

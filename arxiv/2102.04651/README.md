@@ -1,5 +1,7 @@
 # A Blurred View of Van der Waerden Type Theorems (`arXiv:2102.04651`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Vojtech Rödl and Marcelo Sales, *A blurred view of Van der Waerden type
 theorems*, `arXiv:2102.04651` (`arXiv:2102.04651v2`, 2021-11-26; *Combinatorics, Probability and
 Computing*, DOI: https://doi.org/10.1017/s0963548321000535).

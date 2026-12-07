@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Ziteng Huang, Weijun Fang, Fang-Wei Fu, "New constructions of MDS self-dual and self-orthogonal
-codes via GRS codes", arXiv:2103.11665 (v1), https://arxiv.org/abs/2103.11665. Original paper
+codes via GRS codes", arXiv:2103.11665 (v2), https://arxiv.org/abs/2103.11665. Original paper
 copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -40,7 +40,7 @@ evaluation-set failure lemmas used in the Example 2 discrepancy analysis.
 
 ## Source correspondence
 
-* `New-constr-of-MDS-self-dual.tex` (`arXiv:2103.11665v1`, Sec. 3):
+* `New-constr-of-MDS-self-dual.tex` (`arXiv:2103.11665v2`, Sec. 3):
   * Eq. (2) (``): `quadraticChar_nodalDeriv_evalSetS_left`.
   * Eq. (3) (``): `quadraticChar_nodalDeriv_evalSetS_right`.
   * Eq. (5) (``): `quadraticChar_nodalDeriv_evalSetT_left`.

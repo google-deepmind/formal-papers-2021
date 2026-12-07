@@ -62,30 +62,28 @@ for Bounded Estimation Error* (arXiv:2106.06906v1).
 
 ## Source correspondence
 
-- `\label{eqn:sensing:D}`, `\label{eqn:augmeas}`: feedthrough measurement equation and lifted
+- Section 4.1 (Eqs. (23)–(24)): feedthrough measurement equation and lifted
   observation identity (`feedthroughMeas`, `liftedFeedthroughMatrix`,
   `liftedFeedthroughMeasVec_eq`).
-- `\label{eqn:coloredNoise}`,
-  `\label{eqn:Mx}`: periodic lifting, colored-noise filter, and augmented state space
+- Section 4.1 (Eqs. (25)–(32)): periodic lifting, colored-noise filter, and augmented state space
   (`coloredNoiseStateMat`, `coloredNoiseInputMat`, `augColoredStateMatrix`,
   `augColoredInputMatrix`, `augColoredObsMatrix`, `stateMask`, `augColoredState_step_eq`,
   `augColoredMeas_eq`).
 
 ## Formalization Notes
 
-- In `\eqnlabel{filter}` and `\eqnlabel{gamDyn}`–`\eqnlabel{Mx}` of
-  `double.tex` (`arXiv:2106.06906v1`), the window length is written
-  as `q` instead of `m`, and `(I_m ⊗ G, I_m ⊗ H)` corresponds to macro-step channelwise
+- In Section 4.1 (Eqs. (26)–(32)) of `double.tex` (`arXiv:2106.06906v1`), the window length is
+  written as `q` instead of `m`, and `(I_m ⊗ G, I_m ⊗ H)` corresponds to macro-step channelwise
   filtering `z_{(k+1)m+j} = G z_{km+j} + H λ_{km+j}` (`macroStepColoredNoiseFilter_eq`), which
   coincides with step-by-step filtering `z_{t+1} = G z_t + H λ_t` when `m = 1`
   (`stepColoredNoiseFilter_one_eq`) but differs by lower-triangular powers when `m ≥ 2`
   (`stepColoredNoiseFilter_two_ne`).
-- In `\eqnlabel{sensing:D}` vs `\eqnlabel{augmeas}`, aligning `Y_k` with `W_k = [w_{km}; ...;
-  w_{km+m-1}]` requires pairing `y_{t+1}` with `w_t` (`liftedFeedthroughMeasVec_eq`), whereas
-  pairing `y_t` with `w_t` shifts `w` by one step (`feedthrough_index_shift_witness`).
+- In Eq. (23) vs Eq. (24), aligning `Y_k` with `W_k = [w_{km}; ...; w_{km+m-1}]` requires pairing
+  `y_{t+1}` with `w_t` (`liftedFeedthroughMeasVec_eq`), whereas pairing `y_t` with `w_t` shifts `w`
+  by one step (`feedthrough_index_shift_witness`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2106_06906
 
@@ -104,13 +102,17 @@ def feedthroughMeas {nx nw ny : ℕ} (C : Matrix (Fin ny) (Fin nx) ℝ)
 lemma feedthroughMeas_def {nx nw ny : ℕ} (C : Matrix (Fin ny) (Fin nx) ℝ)
     (D : Matrix (Fin ny) (Fin nw) ℝ) (x : Fin nx → ℝ) (w : Fin nw → ℝ)
     (n : Fin ny → ℝ) :
-    feedthroughMeas C D x w n = C *ᵥ x + D *ᵥ w + n := rfl
+    feedthroughMeas C D x w n = C *ᵥ x + D *ᵥ w + n := by
+  unfold feedthroughMeas
+  rfl
 
 /-- Coordinate `i` of `feedthroughMeas C D x w n`. -/
 @[simp, grind =] lemma feedthroughMeas_apply {nx nw ny : ℕ}
     (C : Matrix (Fin ny) (Fin nx) ℝ) (D : Matrix (Fin ny) (Fin nw) ℝ)
     (x : Fin nx → ℝ) (w : Fin nw → ℝ) (n : Fin ny → ℝ) (i : Fin ny) :
-    feedthroughMeas C D x w n i = (C *ᵥ x + D *ᵥ w + n) i := rfl
+    feedthroughMeas C D x w n i = (C *ᵥ x + D *ᵥ w + n) i := by
+  unfold feedthroughMeas
+  rfl
 
 /-- Block-diagonal lifted feedthrough matrix
 $\mathcal{D}_k = \mathrm{diag}(D_{km+1}, \dots, D_{(k+1)m})$. -/
@@ -123,14 +125,18 @@ def liftedFeedthroughMatrix {nw : ℕ} {ny : ℕ → ℕ}
 lemma liftedFeedthroughMatrix_def {nw : ℕ} {ny : ℕ → ℕ}
     (D : ∀ t, Matrix (Fin (ny t)) (Fin nw) ℝ) (k m : ℕ) :
     liftedFeedthroughMatrix D k m =
-      Matrix.of fun ji cb ↦ if ji.1 = cb.1 then D (k * m + ji.1.1 + 1) ji.2 cb.2 else 0 := rfl
+      Matrix.of fun ji cb ↦ if ji.1 = cb.1 then D (k * m + ji.1.1 + 1) ji.2 cb.2 else 0 := by
+  unfold liftedFeedthroughMatrix
+  rfl
 
 /-- Entry `(⟨j, a⟩, (c, b))` of `liftedFeedthroughMatrix D k m`. -/
 @[simp, grind =] lemma liftedFeedthroughMatrix_apply {nw : ℕ} {ny : ℕ → ℕ}
     (D : ∀ t, Matrix (Fin (ny t)) (Fin nw) ℝ) (k m : ℕ) (j : Fin m)
     (a : Fin (ny (k * m + j.1 + 1))) (c : Fin m) (b : Fin nw) :
     liftedFeedthroughMatrix D k m ⟨j, a⟩ (c, b) =
-      if j = c then D (k * m + j.1 + 1) a b else 0 := rfl
+      if j = c then D (k * m + j.1 + 1) a b else 0 := by
+  unfold liftedFeedthroughMatrix
+  rfl
 
 /-- Lifted feedthrough observation equation: when $y_{t+1} = C_{t+1} x_{t+1} + D_{t+1} w_t +
 n_{t+1}$ and $x_{t+1} = A_t x_t + B_t w_t$, the stacked $m$-step observation vector satisfies
@@ -185,7 +191,7 @@ theorem liftedFeedthroughMeasVec_eq {nx nw : ℕ} {ny : ℕ → ℕ}
   simp only [Pi.add_apply]
   ring
 
-/-- Index-shift discrepancy between `\eqnlabel{sensing:D}` and `\eqnlabel{augmeas}`: if `y_t =
+/-- Index-shift discrepancy between Eq. (23) and Eq. (24): if `y_t =
 C_t x_t + D_t w_t + n_t` rather than `y_{t+1} = C_{t+1} x_{t+1} + D_{t+1} w_t + n_{t+1}`, then
 even for `m = 1` and `k = 0`, the stacked measurement vector `Y_0` depends on `w_1` rather than
 `W_0 = w_0`. -/
@@ -280,14 +286,18 @@ def periodicMeasIdxEquiv (ny : ℕ → ℕ) (m : ℕ) (hny : ∀ t, ny (t + m) =
     (hny : ∀ t, ny (t + m) = ny t) (k : ℕ) (p : LiftedMeasIdx ny k m) :
     periodicMeasIdxEquiv ny m hny k p = ⟨p.1, Fin.cast (by
       have hidx : k * m + p.1.1 + 1 = (p.1.1 + 1) + k * m := by omega
-      rw [hidx, periodic_add_mul ny m hny (p.1.1 + 1) k]) p.2⟩ := rfl
+      rw [hidx, periodic_add_mul ny m hny (p.1.1 + 1) k]) p.2⟩ := by
+  unfold periodicMeasIdxEquiv
+  rfl
 
 /-- Inverse application of `periodicMeasIdxEquiv`. -/
 @[simp, grind =] lemma periodicMeasIdxEquiv_symm_apply (ny : ℕ → ℕ) (m : ℕ)
     (hny : ∀ t, ny (t + m) = ny t) (k : ℕ) (p : Σ j : Fin m, Fin (ny (j.1 + 1))) :
     (periodicMeasIdxEquiv ny m hny k).symm p = ⟨p.1, Fin.cast (by
       have hidx : k * m + p.1.1 + 1 = (p.1.1 + 1) + k * m := by omega
-      rw [hidx, periodic_add_mul ny m hny (p.1.1 + 1) k]) p.2⟩ := rfl
+      rw [hidx, periodic_add_mul ny m hny (p.1.1 + 1) k]) p.2⟩ := by
+  unfold periodicMeasIdxEquiv
+  rfl
 
 /-- Time-invariant periodic lifted state transition matrix $\mathcal{A}_{0} \in
 \mathbb{R}^{mn_x \times n_x}$. -/
@@ -297,7 +307,9 @@ def periodicLiftedStateMatrix {nx : ℕ} (A : ℕ → Matrix (Fin nx) (Fin nx) �
 
 /-- Definitional unfolding of `periodicLiftedStateMatrix`. -/
 lemma periodicLiftedStateMatrix_def {nx : ℕ} (A : ℕ → Matrix (Fin nx) (Fin nx) ℝ) (m : ℕ) :
-    periodicLiftedStateMatrix A m = liftedStateMatrix A 0 m := rfl
+    periodicLiftedStateMatrix A m = liftedStateMatrix A 0 m := by
+  unfold periodicLiftedStateMatrix
+  rfl
 
 /-- Time-invariant periodic lifted process-noise matrix $\mathcal{B}_{0} \in
 \mathbb{R}^{mn_x \times mn_w}$. -/
@@ -309,7 +321,9 @@ def periodicLiftedProcessMatrix {nx nw : ℕ} (A : ℕ → Matrix (Fin nx) (Fin 
 /-- Definitional unfolding of `periodicLiftedProcessMatrix`. -/
 lemma periodicLiftedProcessMatrix_def {nx nw : ℕ} (A : ℕ → Matrix (Fin nx) (Fin nx) ℝ)
     (B : ℕ → Matrix (Fin nx) (Fin nw) ℝ) (m : ℕ) :
-    periodicLiftedProcessMatrix A B m = liftedProcessMatrix A B 0 m := rfl
+    periodicLiftedProcessMatrix A B m = liftedProcessMatrix A B 0 m := by
+  unfold periodicLiftedProcessMatrix
+  rfl
 
 /-- Time-invariant periodic lifted observation matrix $\mathcal{C}_{0}$ on
 `Σ j : Fin m, Fin (ny (j.1 + 1))`. -/
@@ -322,14 +336,18 @@ def periodicLiftedObsMatrix {nx : ℕ} {ny : ℕ → ℕ}
 lemma periodicLiftedObsMatrix_def {nx : ℕ} {ny : ℕ → ℕ}
     (C : ∀ t, Matrix (Fin (ny t)) (Fin nx) ℝ) (m : ℕ) :
     periodicLiftedObsMatrix C m =
-      Matrix.of fun ji ra ↦ if ji.1 = ra.1 then C (ji.1.1 + 1) ji.2 ra.2 else 0 := rfl
+      Matrix.of fun ji ra ↦ if ji.1 = ra.1 then C (ji.1.1 + 1) ji.2 ra.2 else 0 := by
+  unfold periodicLiftedObsMatrix
+  rfl
 
 /-- Entry `(⟨j, i⟩, (r, a))` of `periodicLiftedObsMatrix C m`. -/
 @[simp, grind =] lemma periodicLiftedObsMatrix_apply {nx : ℕ} {ny : ℕ → ℕ}
     (C : ∀ t, Matrix (Fin (ny t)) (Fin nx) ℝ) (m : ℕ) (j : Fin m)
     (i : Fin (ny (j.1 + 1))) (r : Fin m) (a : Fin nx) :
     periodicLiftedObsMatrix C m ⟨j, i⟩ (r, a) =
-      if j = r then C (j.1 + 1) i a else 0 := rfl
+      if j = r then C (j.1 + 1) i a else 0 := by
+  unfold periodicLiftedObsMatrix
+  rfl
 
 /-- Time-invariant periodic lifted feedthrough matrix $\mathcal{D}_{0}$ on
 `Σ j : Fin m, Fin (ny (j.1 + 1))`. -/
@@ -342,14 +360,18 @@ def periodicLiftedFeedthroughMatrix {nw : ℕ} {ny : ℕ → ℕ}
 lemma periodicLiftedFeedthroughMatrix_def {nw : ℕ} {ny : ℕ → ℕ}
     (D : ∀ t, Matrix (Fin (ny t)) (Fin nw) ℝ) (m : ℕ) :
     periodicLiftedFeedthroughMatrix D m =
-      Matrix.of fun ji ra ↦ if ji.1 = ra.1 then D (ji.1.1 + 1) ji.2 ra.2 else 0 := rfl
+      Matrix.of fun ji ra ↦ if ji.1 = ra.1 then D (ji.1.1 + 1) ji.2 ra.2 else 0 := by
+  unfold periodicLiftedFeedthroughMatrix
+  rfl
 
 /-- Entry `(⟨j, a⟩, (r, b))` of `periodicLiftedFeedthroughMatrix D m`. -/
 @[simp, grind =] lemma periodicLiftedFeedthroughMatrix_apply {nw : ℕ} {ny : ℕ → ℕ}
     (D : ∀ t, Matrix (Fin (ny t)) (Fin nw) ℝ) (m : ℕ) (j : Fin m)
     (a : Fin (ny (j.1 + 1))) (r : Fin m) (b : Fin nw) :
     periodicLiftedFeedthroughMatrix D m ⟨j, a⟩ (r, b) =
-      if j = r then D (j.1 + 1) a b else 0 := rfl
+      if j = r then D (j.1 + 1) a b else 0 := by
+  unfold periodicLiftedFeedthroughMatrix
+  rfl
 
 private lemma periodic_finCast_apply {nc : ℕ} {ny : ℕ → ℕ}
     (M : ∀ t, Matrix (Fin (ny t)) (Fin nc) ℝ) (m : ℕ) (hny : ∀ t, ny (t + m) = ny t)
@@ -425,7 +447,9 @@ def coloredNoiseStateMat (nw m : ℕ) (G : Matrix (Fin nw) (Fin nw) ℝ) :
 
 /-- Definitional unfolding of `coloredNoiseStateMat`. -/
 lemma coloredNoiseStateMat_def (nw m : ℕ) (G : Matrix (Fin nw) (Fin nw) ℝ) :
-    coloredNoiseStateMat nw m G = (1 : Matrix (Fin m) (Fin m) ℝ) ⊗ₖ G := rfl
+    coloredNoiseStateMat nw m G = (1 : Matrix (Fin m) (Fin m) ℝ) ⊗ₖ G := by
+  unfold coloredNoiseStateMat
+  rfl
 
 /-- Entry `((r, a), (c, b))` of `coloredNoiseStateMat nw m G`. -/
 @[simp, grind =] lemma coloredNoiseStateMat_apply (nw m : ℕ)
@@ -440,7 +464,9 @@ def coloredNoiseInputMat (nw m : ℕ) (H : Matrix (Fin nw) (Fin nw) ℝ) :
 
 /-- Definitional unfolding of `coloredNoiseInputMat`. -/
 lemma coloredNoiseInputMat_def (nw m : ℕ) (H : Matrix (Fin nw) (Fin nw) ℝ) :
-    coloredNoiseInputMat nw m H = (1 : Matrix (Fin m) (Fin m) ℝ) ⊗ₖ H := rfl
+    coloredNoiseInputMat nw m H = (1 : Matrix (Fin m) (Fin m) ℝ) ⊗ₖ H := by
+  unfold coloredNoiseInputMat
+  rfl
 
 /-- Entry `((r, a), (c, b))` of `coloredNoiseInputMat nw m H`. -/
 @[simp, grind =] lemma coloredNoiseInputMat_apply (nw m : ℕ)
@@ -531,14 +557,18 @@ def augColoredStateMatrix {nx nw m : ℕ} (Am0 : Matrix (Fin nx) (Fin nx) ℝ)
 lemma augColoredStateMatrix_def {nx nw m : ℕ} (Am0 : Matrix (Fin nx) (Fin nx) ℝ)
     (Bm0 : Matrix (Fin nx) (Fin m × Fin nw) ℝ)
     (Gmat : Matrix (Fin m × Fin nw) (Fin m × Fin nw) ℝ) :
-    augColoredStateMatrix Am0 Bm0 Gmat = Matrix.fromBlocks Am0 Bm0 0 Gmat := rfl
+    augColoredStateMatrix Am0 Bm0 Gmat = Matrix.fromBlocks Am0 Bm0 0 Gmat := by
+  unfold augColoredStateMatrix
+  rfl
 
 /-- Entry `(i, j)` of `augColoredStateMatrix Am0 Bm0 Gmat`. -/
 @[simp, grind =] lemma augColoredStateMatrix_apply {nx nw m : ℕ}
     (Am0 : Matrix (Fin nx) (Fin nx) ℝ) (Bm0 : Matrix (Fin nx) (Fin m × Fin nw) ℝ)
     (Gmat : Matrix (Fin m × Fin nw) (Fin m × Fin nw) ℝ)
     (i j : Fin nx ⊕ (Fin m × Fin nw)) :
-    augColoredStateMatrix Am0 Bm0 Gmat i j = Matrix.fromBlocks Am0 Bm0 0 Gmat i j := rfl
+    augColoredStateMatrix Am0 Bm0 Gmat i j = Matrix.fromBlocks Am0 Bm0 0 Gmat i j := by
+  unfold augColoredStateMatrix
+  rfl
 
 /-- Augmented colored-noise input matrix
 $\mathcal{B}_m = \begin{bmatrix} 0_{n_x \times m n_w} \\ \mathcal{H} \end{bmatrix}$. -/
@@ -550,13 +580,17 @@ def augColoredInputMatrix (nx nw m : ℕ)
 /-- Definitional unfolding of `augColoredInputMatrix`. -/
 lemma augColoredInputMatrix_def (nx nw m : ℕ)
     (Hmat : Matrix (Fin m × Fin nw) (Fin m × Fin nw) ℝ) :
-    augColoredInputMatrix nx nw m Hmat = Matrix.fromRows 0 Hmat := rfl
+    augColoredInputMatrix nx nw m Hmat = Matrix.fromRows 0 Hmat := by
+  unfold augColoredInputMatrix
+  rfl
 
 /-- Entry `(i, j)` of `augColoredInputMatrix nx nw m Hmat`. -/
 @[simp, grind =] lemma augColoredInputMatrix_apply (nx nw m : ℕ)
     (Hmat : Matrix (Fin m × Fin nw) (Fin m × Fin nw) ℝ)
     (i : Fin nx ⊕ (Fin m × Fin nw)) (j : Fin m × Fin nw) :
-    augColoredInputMatrix nx nw m Hmat i j = Matrix.fromRows 0 Hmat i j := rfl
+    augColoredInputMatrix nx nw m Hmat i j = Matrix.fromRows 0 Hmat i j := by
+  unfold augColoredInputMatrix
+  rfl
 
 /-- Augmented colored-noise observation matrix
 $\mathcal{C}_m = \begin{bmatrix} \mathcal{C}\mathcal{A} & \mathcal{C}\mathcal{B} + \mathcal{D}
@@ -569,13 +603,17 @@ def augColoredObsMatrix {nx nw m : ℕ} {ny : Type*} (CA : Matrix ny (Fin nx) �
 /-- Definitional unfolding of `augColoredObsMatrix`. -/
 lemma augColoredObsMatrix_def {nx nw m : ℕ} {ny : Type*} (CA : Matrix ny (Fin nx) ℝ)
     (CBD : Matrix ny (Fin m × Fin nw) ℝ) :
-    augColoredObsMatrix CA CBD = Matrix.fromCols CA CBD := rfl
+    augColoredObsMatrix CA CBD = Matrix.fromCols CA CBD := by
+  unfold augColoredObsMatrix
+  rfl
 
 /-- Entry `(i, j)` of `augColoredObsMatrix CA CBD`. -/
 @[simp, grind =] lemma augColoredObsMatrix_apply {nx nw m : ℕ} {ny : Type*}
     (CA : Matrix ny (Fin nx) ℝ) (CBD : Matrix ny (Fin m × Fin nw) ℝ)
     (i : ny) (j : Fin nx ⊕ (Fin m × Fin nw)) :
-    augColoredObsMatrix CA CBD i j = Matrix.fromCols CA CBD i j := rfl
+    augColoredObsMatrix CA CBD i j = Matrix.fromCols CA CBD i j := by
+  unfold augColoredObsMatrix
+  rfl
 
 /-- Plant-state selection mask $M_x = \begin{bmatrix} I_{n_x} & 0_{n_x \times m n_w}
 \end{bmatrix}$. -/
@@ -584,12 +622,16 @@ def stateMask (nx nw m : ℕ) : Matrix (Fin nx) (Fin nx ⊕ (Fin m × Fin nw)) �
 
 /-- Definitional unfolding of `stateMask`. -/
 lemma stateMask_def (nx nw m : ℕ) :
-    stateMask nx nw m = Matrix.fromCols 1 0 := rfl
+    stateMask nx nw m = Matrix.fromCols 1 0 := by
+  unfold stateMask
+  rfl
 
 /-- Entry `(a, j)` of `stateMask nx nw m`. -/
 @[simp, grind =] lemma stateMask_apply (nx nw m : ℕ)
     (a : Fin nx) (j : Fin nx ⊕ (Fin m × Fin nw)) :
-    stateMask nx nw m a j = Matrix.fromCols (1 : Matrix (Fin nx) (Fin nx) ℝ) 0 a j := rfl
+    stateMask nx nw m a j = Matrix.fromCols (1 : Matrix (Fin nx) (Fin nx) ℝ) 0 a j := by
+  unfold stateMask
+  rfl
 
 /-- Multiplying `stateMask nx nw m` by `Sum.elim x z` extracts the plant state `x`. -/
 @[simp, grind =] theorem stateMask_mulVec_sumElim (nx nw m : ℕ)

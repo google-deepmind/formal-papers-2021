@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sridhar Chellappa, Lihong Feng, Valentin de
    la Rubia, Peter Benner, "Inf-Sup-Constant-Free State Error Estimator for Model Order
-   Reduction of Parametric Systems in Electromagnetics", arXiv:2104.12802 (v1),
+   Reduction of Parametric Systems in Electromagnetics", arXiv:2104.12802 (v3),
    https://arxiv.org/abs/2104.12802. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import TauCeti.Analysis.Matrix.SingularValues
 This module formalizes the parametric full-order model (FOM), Galerkin reduced-order model (ROM),
 multi-input port extension, residual-error identities, and standard singular-value state error
 bounds from Section 2 (`sec:prob` and `subsec:standard_errest`) and the multi-port setup of
-Section 5 (`sec:numer`) of Chellappa, Feng, de la Rubia, and Benner (`arXiv:2104.12802v1`).
+Section 5 (`sec:numer`) of Chellappa, Feng, de la Rubia, and Benner (`arXiv:2104.12802v3`).
 
 ## Main declarations
 
@@ -45,7 +45,7 @@ Section 5 (`sec:numer`) of Chellappa, Feng, de la Rubia, and Benner (`arXiv:2104
 ## Source correspondence
 
 - `InfSup_Free_Error_Estimation_MPITemplate.tex`
-  (`arXiv:2104.12802v1`):
+  (`arXiv:2104.12802v3`):
   - Eq. (`eq:fom`): `IsFomSol`.
   - Eq. (`eq:rom`): `galerkinMatrix`, `galerkinRhs`, `IsGalerkinRomSol`, `liftReducedVec`.
   - Remark 1 & Sec. `\label{sec:numer}` multi-port equations: `galerkinMatrixRhs`,

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Yurii Averboukh, "Control theory approach to
-continuous-time finite state mean field games", arXiv:2103.07493 (v1),
+continuous-time finite state mean field games", arXiv:2103.07493 (v2),
 https://arxiv.org/abs/2103.07493. Original paper copyright (c) 2021 the author(s), licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section
 5 of https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -398,7 +398,7 @@ theorem MeanFieldGame.IsRegular.satisfiesRelaxedMasterInclusion_forall_hasSimple
     (hG.sum_eq_zero_of_mem_relaxedOptimalDriftSet hs hμ hξ_mem)
   exact ⟨ξ, hξ_mem, by rwa [← huniq]⟩
 
-/-- Printed smooth solution predicate (`` in `arXiv:2103.07493v1`),
+/-- Printed smooth solution predicate (`` in `arXiv:2103.07493v2`),
 omitting the terminal condition `Φ(T, μ) = σ(μ)`. -/
 @[expose] def MeanFieldGame.IsPrintedSmoothRelaxedMasterSolution {d : ℕ} {U : Type*}
     [MeasurableSpace U] (G : MeanFieldGame d U)

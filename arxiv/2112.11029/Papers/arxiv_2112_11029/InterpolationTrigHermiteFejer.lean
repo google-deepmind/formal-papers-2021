@@ -22,7 +22,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 # Moving Node Hermite--Fejér Interpolation in the Trigonometric Case
 
 This module formalizes Subsection 9.4 of Bálint Farkas, Béla Nagy, and Szilárd Gy. Révész,
-*A homeomorphism theorem for sums of translates* (`arXiv:2112.11029v1`) under standard Lean axioms,
+*A homeomorphism theorem for sums of translates* (`arXiv:2112.11029v3`) under standard Lean axioms,
 building on `InterpolationHermiteFejer.lean` and `Periodic.lean`.
 
 ## Main declarations
@@ -1262,7 +1262,7 @@ theorem trig_prod_sin_pow_periodic_of_even {n : ℕ} {ν : Fin n → ℕ}
     rw [← hL_prod t, hab t, Finset.mul_sum]
     refine Finset.sum_congr rfl fun m _ ↦ by ring
 
-/-- Erratum counterexample for `arXiv:2112.11029v1`, Subsection 9.4 Corollary part (a)
+/-- Erratum counterexample for `arXiv:2112.11029v3`, Subsection 9.4 Corollary part (a)
 (`homeo-arxiv-revision-final.tex:1859-1869`): without the global interval-maximality condition
 `IsMaxOn`, the stationary-point condition `deriv (w * S) (z_j) = 0` allows a spurious solution
 `(C', y') = (1, ![1/2])` with a non-global stationary point `z'_0 = 1/4`, so uniqueness fails. -/
@@ -1396,7 +1396,7 @@ theorem trigWeightedMP_local_extrema_not_unique :
     have he0 := heq 0; dsimp only at hm he0; rw [hC1, hy1] at hm he0; rw [he0] at hm; exact hm
   rw [hg_112] at hle; norm_num [α] at hle
 
-/-- Erratum counterexample for `arXiv:2112.11029v1`, Subsection 9.4 Corollary part (b)
+/-- Erratum counterexample for `arXiv:2112.11029v3`, Subsection 9.4 Corollary part (b)
 (`homeo-arxiv-revision-final.tex:1876`, sign index typo): for `n = 1`, `w(t) = sin(π t)`,
 `ν = ![1]`, and `α = ![1, 1]`, `(C, y, z) = (2, ![1/2], ![1/4, 3/4])` has
 `w(z_1) * (C * sin(π(z_1 - y_0))) = +1`, whereas `(-1)^(∑_{k=1}^1 ν_k) * α_1 = -1`. -/

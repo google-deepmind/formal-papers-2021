@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shih Yu Chang, Yimin Wei, "T product
-   Tensors Part I: Inequalities", arXiv:2107.06285 (arXiv:2107.06285v1),
+   Tensors Part I: Inequalities", arXiv:2107.06285 (arXiv:2107.06285v2),
    https://arxiv.org/abs/2107.06285. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import TauCeti.Analysis.Matrix.Exponential.Log
 This module formalizes the T-product tensor operator monotonicity, convexity, concavity,
 commutativity of spectrum/functional calculus, Chansangiam's equivalence (repaired), and
 logarithm monotonicity/concavity from Section 2.4 of Shih Yu Chang and Yimin Wei,
-*T-product Tensors—Part I: Inequalities* (`arXiv:2107.06285v1`), under standard Lean axioms.
+*T-product Tensors—Part I: Inequalities* (`arXiv:2107.06285v2`), under standard Lean axioms.
 
 ## Main declarations
 

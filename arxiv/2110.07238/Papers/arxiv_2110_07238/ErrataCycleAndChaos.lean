@@ -25,7 +25,7 @@ import TauCeti.Analysis.Matrix.L2OpNorm
 
 This module re-exports `ErrataCycleHyperplane` (Discrepancy #1) and commits compiling Lean 4
 counterexamples on genuine `PLRNN` and MSE-loss carriers for the second source discrepancy
-documented in `Papers/arxiv_2110_07238/README.md` for `arXiv:2110.07238v1`:
+documented in `Papers/arxiv_2110_07238/README.md` for `arXiv:2110.07238v3`:
 
 - **Discrepancy #2 — Theorem 2(ii) (lines 513--521, 1795--1838)**:
   On `cePLRNNChaos : PLRNN 1 2` (`A = diag(3/2, 1/2)`, `W = Matrix.of ![![-3, 0], ![0, 0]]`,

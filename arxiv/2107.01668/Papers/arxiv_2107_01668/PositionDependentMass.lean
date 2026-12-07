@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Rahul Ghosh,
 "Position-dependent mass Dirac equation and local Fermi velocity",
-arXiv:2107.01668 (v1), https://arxiv.org/abs/2107.01668,
+arXiv:2107.01668 (v2), https://arxiv.org/abs/2107.01668,
 DOI: https://doi.org/10.1088/1751-8121/ac3ce0.
 Original paper copyright (c) 2021 Rahul Ghosh, licensed under Creative Commons
 Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/),
@@ -22,7 +22,7 @@ public import Papers.arxiv_2107_01668.DiracHamiltonian
 
 This module formalizes Section 4 (and the ambiguity-parameter schemes introduced in Section 2,
 line 103) of Rahul Ghosh, *Position-dependent mass Dirac equation and local Fermi velocity*
-(`arXiv:2107.01668v1`, `main.tex`, lines 103–106 and 172–211):
+(`arXiv:2107.01668v2`, `main.tex`, lines 103–106 and 172–211):
 
 1. Von Roos ambiguity-parameter triples $(\eta, \beta, \gamma)$ subject to the balance constraint
    $\eta + \beta + \gamma = -1$ (Eq. (4.2)), together with the BenDaniel–Duke, Bastard,

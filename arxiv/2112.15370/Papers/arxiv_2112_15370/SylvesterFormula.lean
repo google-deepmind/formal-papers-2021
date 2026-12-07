@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hoon Hong, Jing Yang, "Subresultant of
-   several univariate polynomials", arXiv:2112.15370 (v1), https://arxiv.org/abs/2112.15370.
+   several univariate polynomials", arXiv:2112.15370 (v4), https://arxiv.org/abs/2112.15370.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the Sylvester-type determinantal expression for multi-polynomial
 subresultants $S_\delta(F)$ from Hoon Hong and Jing Yang, *Subresultant of several univariate
-polynomials* (`arXiv:2112.15370v1`), under standard Lean axioms:
+polynomials* (`arXiv:2112.15370v4`), under standard Lean axioms:
 
 - `thm_coefficients_sylvester_of_nonneg`: for $\delta \ne 0$, $|\delta| \le d_0$, and
   $\delta_0 \ge 0$, $S_\delta(F) = (-1)^{d_0 \delta_0} \det M_\delta^{\mathrm{Sylvester}}$.
@@ -32,7 +32,7 @@ polynomials* (`arXiv:2112.15370v1`), under standard Lean axioms:
 
 ## Source correspondence
 
-- Specification file: `paper.tex` (`arXiv:2112.15370v1`)
+- Specification file: `paper.tex` (`arXiv:2112.15370v4`)
 -  (part 1): `thm_coefficients_sylvester_of_nonneg` and
   `thm_coefficients_sylvester`.
 

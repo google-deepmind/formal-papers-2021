@@ -887,7 +887,7 @@ theorem riemExpEconomy_def {n p : ℕ}
     riemExpEconomy U Q A R t = riemExp U Q A R t := by rfl
 
 /-- Equality of the full-size and QR economy-size Riemannian exponential formulas (Section 2):
-if $(I_n - U U^T)\Delta = U_\perp B = Q R$ with $Q \in \mathrm{St}(n, p)$ and $U^T Q = 0$, then
+if $(I_n - U U^T)\Delta = U_\perp B = Q R$ with $Q \in \mathrm{St}(n, p)$, then
 $$\begin{pmatrix} U & U_\perp \end{pmatrix}\exp_m\!\left(t\begin{pmatrix} A & -B^T \\ B & 0
 \end{pmatrix}\right)\begin{pmatrix} I_p \\ 0 \end{pmatrix}
 = \begin{pmatrix} U & Q \end{pmatrix}\exp_m\!\left(t\begin{pmatrix} A & -R^T \\ R & 0
@@ -895,49 +895,70 @@ $$\begin{pmatrix} U & U_\perp \end{pmatrix}\exp_m\!\left(t\begin{pmatrix} A & -B
 theorem riemExp_eq_riemExpEconomy {n p q : ℕ}
     {U : Matrix (Fin n) (Fin p) ℝ} {U_perp : Matrix (Fin n) (Fin q) ℝ}
     (hcomp : IsOrthonormalCompletion U U_perp)
-    {Q : Matrix (Fin n) (Fin p) ℝ} (hQ : Q ∈ Stiefel n p) (hUQ : Uᵀ * Q = 0)
+    {Q : Matrix (Fin n) (Fin p) ℝ} (hQ : Q ∈ Stiefel n p)
     {A R : Matrix (Fin p) (Fin p) ℝ} {B : Matrix (Fin q) (Fin p) ℝ}
     (hQR : U_perp * B = Q * R) (t : ℝ) :
     riemExp U U_perp A B t = riemExpEconomy U Q A R t := by
-  let K : Matrix (Fin q) (Fin p) ℝ := U_perpᵀ * Q
-  have hUK : U_perp * K = Q := by
+  let _ : NormedAlgebra ℝ (Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℝ) :=
+    Matrix.l2OpNormedAlgebraReal
+  let _ : NormedAlgebra ℝ (Matrix (Fin p ⊕ Fin p) (Fin p ⊕ Fin p) ℝ) :=
+    Matrix.l2OpNormedAlgebraReal
+  have hRTR : Rᵀ * R = Bᵀ * B := by
     calc
-      U_perp * K = (U_perp * U_perpᵀ) * Q := by rw [Matrix.mul_assoc]
-      _ = (1 - U * Uᵀ) * Q := by rw [hcomp.perp_mul_perp_transpose]
-      _ = Q - U * (Uᵀ * Q) := by rw [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_assoc]
-      _ = Q := by rw [hUQ, Matrix.mul_zero, sub_zero]
-  have hKtK : Kᵀ * K = 1 := by
-    calc
-      Kᵀ * K = Qᵀ * (U_perp * K) := by
-        simp [K, Matrix.transpose_mul, Matrix.mul_assoc]
-      _ = Qᵀ * Q := by rw [hUK]
-      _ = 1 := mem_stiefel_iff.1 hQ
-  have hB : B = K * R := by
-    calc
-      B = (U_perpᵀ * U_perp) * B := by rw [hcomp.2.1, Matrix.one_mul]
-      _ = U_perpᵀ * (U_perp * B) := by rw [Matrix.mul_assoc]
-      _ = U_perpᵀ * (Q * R) := by rw [hQR]
-      _ = K * R := by rw [Matrix.mul_assoc]
-  have hBtK : Bᵀ * K = Rᵀ := by
-    calc
-      Bᵀ * K = Rᵀ * (Kᵀ * K) := by rw [hB, Matrix.transpose_mul, Matrix.mul_assoc]
-      _ = Rᵀ := by rw [hKtK, Matrix.mul_one]
-  let J : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin p) ℝ := Matrix.fromBlocks 1 0 0 K
-  have hXJ :
-      Matrix.fromBlocks A (-Bᵀ) B 0 * J = J * Matrix.fromBlocks A (-Rᵀ) R 0 := by
-    simp only [J, Matrix.fromBlocks_multiply, Matrix.mul_zero, Matrix.zero_mul,
-      Matrix.mul_one, Matrix.one_mul, add_zero, zero_add, Matrix.neg_mul, hBtK]
-    rw [hB]
-  have hexp := exp_smul_mul_eq_mul_exp_smul hXJ t
-  have hJ_right :
-      J * vcatMat (1 : Matrix (Fin p) (Fin p) ℝ) (0 : Matrix (Fin p) (Fin p) ℝ) =
-      vcatMat (1 : Matrix (Fin p) (Fin p) ℝ) (0 : Matrix (Fin q) (Fin p) ℝ) := by
-    simp [J]
-  have hJ_left : hcatMat U U_perp * J = hcatMat U Q := by
-    simp [J, hUK]
-  rw [riemExpEconomy_def, riemExp_def, riemExp_def, ← hJ_right,
-    Matrix.mul_assoc (hcatMat U U_perp), ← Matrix.mul_assoc (NormedSpace.exp _),
-    hexp, Matrix.mul_assoc J, ← Matrix.mul_assoc (hcatMat U U_perp), hJ_left,
-    Matrix.mul_assoc]
+      Rᵀ * R = Rᵀ * (Qᵀ * Q) * R := by rw [mem_stiefel_iff.1 hQ, Matrix.mul_one]
+      _ = (Q * R)ᵀ * (Q * R) := by simp [Matrix.mul_assoc, Matrix.transpose_mul]
+      _ = (U_perp * B)ᵀ * (U_perp * B) := by rw [hQR]
+      _ = Bᵀ * (U_perpᵀ * U_perp) * B := by simp [Matrix.mul_assoc, Matrix.transpose_mul]
+      _ = Bᵀ * B := by rw [hcomp.2.1, Matrix.mul_one]
+  let M₁ : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℝ := Matrix.fromBlocks A (-Bᵀ) B 0
+  let M₂ : Matrix (Fin p ⊕ Fin p) (Fin p ⊕ Fin p) ℝ := Matrix.fromBlocks A (-Rᵀ) R 0
+  have hpow : ∀ k : ℕ, ∃ X Y : Matrix (Fin p) (Fin p) ℝ,
+      M₁ ^ k * vcatMat (1 : Matrix (Fin p) (Fin p) ℝ) (0 : Matrix (Fin q) (Fin p) ℝ) =
+        vcatMat X (B * Y) ∧
+      M₂ ^ k * vcatMat (1 : Matrix (Fin p) (Fin p) ℝ) (0 : Matrix (Fin p) (Fin p) ℝ) =
+        vcatMat X (R * Y) := by
+    intro k
+    induction k with
+    | zero => refine ⟨1, 0, by simp, by simp⟩
+    | succ k ih =>
+      rcases ih with ⟨X, Y, h1, h2⟩
+      refine ⟨A * X - Bᵀ * B * Y, X, ?_, ?_⟩
+      · rw [pow_succ', Matrix.mul_assoc, h1]
+        simp only [M₁, fromBlocks_mul_vcatMat, Matrix.neg_mul, Matrix.zero_mul, add_zero]
+        congr 1; simp [sub_eq_add_neg, Matrix.mul_assoc]
+      · rw [pow_succ', Matrix.mul_assoc, h2]
+        simp only [M₂, fromBlocks_mul_vcatMat, Matrix.neg_mul, Matrix.zero_mul, add_zero]
+        congr 1
+        rw [← Matrix.mul_assoc Rᵀ R Y, hRTR]
+        simp [sub_eq_add_neg, Matrix.mul_assoc]
+  let L₁ : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℝ →L[ℝ] Matrix (Fin n) (Fin p) ℝ :=
+    LinearMap.toContinuousLinearMap
+      { toFun := fun W ↦ hcatMat U U_perp * W *
+          vcatMat (1 : Matrix (Fin p) (Fin p) ℝ) (0 : Matrix (Fin q) (Fin p) ℝ)
+        map_add' := fun W₁ W₂ ↦ by simp [Matrix.mul_add, Matrix.add_mul]
+        map_smul' := fun r W ↦ by simp [Matrix.mul_smul, Matrix.smul_mul] }
+  let L₂ : Matrix (Fin p ⊕ Fin p) (Fin p ⊕ Fin p) ℝ →L[ℝ] Matrix (Fin n) (Fin p) ℝ :=
+    LinearMap.toContinuousLinearMap
+      { toFun := fun W ↦ hcatMat U Q * W *
+          vcatMat (1 : Matrix (Fin p) (Fin p) ℝ) (0 : Matrix (Fin p) (Fin p) ℝ)
+        map_add' := fun W₁ W₂ ↦ by simp [Matrix.mul_add, Matrix.add_mul]
+        map_smul' := fun r W ↦ by simp [Matrix.mul_smul, Matrix.smul_mul] }
+  have hsum₁ : HasSum (fun k : ℕ ↦ L₁ ((k.factorial : ℝ)⁻¹ • (t • M₁) ^ k))
+      (L₁ (NormedSpace.exp (t • M₁))) :=
+    (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℝ) (t • M₁)).map L₁ L₁.continuous
+  have hsum₂ : HasSum (fun k : ℕ ↦ L₂ ((k.factorial : ℝ)⁻¹ • (t • M₂) ^ k))
+      (L₂ (NormedSpace.exp (t • M₂))) :=
+    (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℝ) (t • M₂)).map L₂ L₂.continuous
+  have hterm : (fun k : ℕ ↦ L₁ ((k.factorial : ℝ)⁻¹ • (t • M₁) ^ k)) =
+      (fun k : ℕ ↦ L₂ ((k.factorial : ℝ)⁻¹ • (t • M₂) ^ k)) := by
+    funext k
+    rcases hpow k with ⟨X, Y, h1, h2⟩
+    simp only [L₁, L₂, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk]
+    rw [Matrix.mul_smul, Matrix.smul_mul, smul_pow, Matrix.mul_smul, Matrix.smul_mul,
+      Matrix.mul_assoc, h1, Matrix.mul_smul, Matrix.smul_mul, smul_pow, Matrix.mul_smul,
+      Matrix.smul_mul, Matrix.mul_assoc, h2]
+    simp only [hcatMat_mul_vcatMat, ← Matrix.mul_assoc, hQR]
+  rw [hterm] at hsum₁
+  simpa [riemExpEconomy_def, riemExp_def, L₁, L₂, M₁, M₂] using hsum₁.unique hsum₂
 
 end Papers.arxiv_2105_07017

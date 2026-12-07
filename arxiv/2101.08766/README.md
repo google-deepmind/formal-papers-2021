@@ -1,7 +1,9 @@
-# Supersymmetries in Non-Equilibrium Langevin Dynamics (`arXiv:2101.08766v1`)
+# Supersymmetries in Non-Equilibrium Langevin Dynamics (`arXiv:2101.08766v4`)
+
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Bastien Marguet, Elisabeth Agoritsas, Léonie Canet, and Vivien Lecomte,
-*Supersymmetries in non-equilibrium Langevin dynamics* (`arXiv:2101.08766v1`, Physical Review E
+*Supersymmetries in non-equilibrium Langevin dynamics* (`arXiv:2101.08766v4`, Physical Review E
 104, 044120, 2021), verified **under standard Lean axioms** (`propext`, `Classical.choice`,
 `Quot.sound`) with zero `sorry`s.
 
@@ -10,7 +12,7 @@ Lean 4 formalization of Bastien Marguet, Elisabeth Agoritsas, Léonie Canet, and
 - **Title**: *Supersymmetries in non-equilibrium Langevin dynamics*
 - **Author(s)**: Bastien Marguet, Elisabeth Agoritsas, Léonie Canet, Vivien Lecomte
 - **Copyright**: Copyright © 2021 Bastien Marguet, Elisabeth Agoritsas, Léonie Canet, Vivien Lecomte (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.08766 (`arXiv:2101.08766v1`, updated 2021-10-20); DOI: https://doi.org/10.1103/PhysRevE.104.044120; Physical Review E 104, 044120 (2021)
+- **Source**: https://arxiv.org/abs/2101.08766 (`arXiv:2101.08766v4`, updated 2021-10-20); DOI: https://doi.org/10.1103/PhysRevE.104.044120; Physical Review E 104, 044120 (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and accompanying [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -59,19 +61,19 @@ through their discrete counterparts.
 ## Formalization Notes
 
 Two local statement discrepancies (with counterexamples and sharp repairs) and one implicit
-boundary-term assumption made explicit in `KPZ_symmetries_short_8.tex` (`arXiv:2101.08766v1`) are
+boundary-term assumption made explicit in `KPZ_symmetries_short_8.tex` (`arXiv:2101.08766v4`) are
 documented below:
 - **Footnote 4 (`KPZ_symmetries_short_8.tex:690`)**: printed $\sum_t \det(\delta_{ij} - \Delta t\,\partial_j f_i[h])$ omits the $1/2$ Stratonovich factor and writes a sum instead of a product (`footnote4_literal_formula_counterexample`, repaired by `det_stratonovichGrassmannMatrix`).
 - **Eq. (19) Grassmann boundary term (`KPZ_symmetries_short_8.tex:968–972`)**: the integration by parts $\int_0^{t_{\mathrm{f}}} \bar{\Psi}_i \partial_t \Psi_i\,dt = \int_0^{t_{\mathrm{f}}} \Psi_i \partial_t \bar{\Psi}_i\,dt$ implicitly assumes vanishing or periodic Grassmann boundary conditions; `factorizedAdjointSusyAction_eq_adjointSusyAction_add_sub` explicitly retains `+ ∑ i, (psiBar tf i * ψ tf i - psiBar 0 i * ψ 0 i)`.
 - **Continuum KPZ Laplacian FDR (`KPZ_symmetries_short_8.tex:1462`)**: printed $\langle h_1 \partial_x^2 h_2 \rangle = T\langle h_1 \hat{h}_2 \rangle$ omits the $-\nu$ factor from $\partial_i \mathcal{H}[h]$ (`kpz_literal_laplacian_fdr_counterexample`, repaired by `kpz_modified_fdr_potential_of_causal` and `kpz_adjoint_modified_fdr_potential_of_causal`).
 
 The notes below detail each adjustment against the compiled statements in
-`KPZ_symmetries_short_8.tex` (`arXiv:2101.08766v1`, Bastien Marguet, Elisabeth Agoritsas, Léonie
+`KPZ_symmetries_short_8.tex` (`arXiv:2101.08766v4`, Bastien Marguet, Elisabeth Agoritsas, Léonie
 Canet, and Vivien Lecomte, *Supersymmetries in non-equilibrium Langevin dynamics*). None affects the
 paper's main supersymmetry, time-reversal, or KPZ stationarity results.
 
 1. **Time-discretized Stratonovich Grassmann determinant** (`KPZ_symmetries_short_8.tex:690`,
-   Footnote 4, `arXiv:2101.08766v1`):
+   Footnote 4, `arXiv:2101.08766v4`):
    - **Compiled statement**: Starting from the block lower-triangular matrix
      $$M_{i,t';j,t} = \delta_{ij}(\delta_{t',t} - \delta_{t',t+\Delta t}) - \Delta t\,\partial_j f_i[h_{t'}]\frac{\delta_{t',t}+\delta_{t',t+\Delta t}}{2}$$
      (lines 677–685), line 690 states
@@ -89,7 +91,7 @@ paper's main supersymmetry, time-reversal, or KPZ stationarity results.
      axioms.
 
 2. **Eq. (19) Grassmann integration-by-parts boundary term** (`KPZ_symmetries_short_8.tex:968–972`,
-   Section "Structure of the extended SUSY", `arXiv:2101.08766v1`):
+   Section "Structure of the extended SUSY", `arXiv:2101.08766v4`):
    - **Compiled statement**: In deriving $\mathbb{S}_{\mathrm{SUSY}}^\dagger = S_{\mathrm{SUSY}}^\dagger - \frac{1}{T}[\mathcal{H}[h]]_0^{t_{\mathrm{f}}}$, line 968 writes $\int_t \bar{\Psi}_i \partial_t \Psi_i = \int_t \Psi_i \partial_t \bar{\Psi}_i$ without boundary terms.
    - **Explicit boundary term**: Because $\bar{\Psi}_i$ and $\Psi_i$ anticommute in a supercommutative algebra, $\partial_t(\bar{\Psi}_i \Psi_i) = \bar{\Psi}_i \partial_t \Psi_i + (\partial_t \bar{\Psi}_i)\Psi_i = \bar{\Psi}_i \partial_t \Psi_i - \Psi_i \partial_t \bar{\Psi}_i$. Integrating over $[0, t_{\mathrm{f}}]$ therefore produces the Grassmann boundary difference $+\sum_i (\bar{\Psi}_i(t_{\mathrm{f}})\Psi_i(t_{\mathrm{f}}) - \bar{\Psi}_i(0)\Psi_i(0))$, which vanishes under periodic or homogeneous Grassmann boundary conditions.
    - **Lean verification**: Proved with the exact boundary term retained by
@@ -98,7 +100,7 @@ paper's main supersymmetry, time-reversal, or KPZ stationarity results.
      axioms.
 
 3. **Continuum KPZ Laplacian modified FDR scaling** (`KPZ_symmetries_short_8.tex:1462`,
-   Section "KPZ equation and continuous space", `arXiv:2101.08766v1`):
+   Section "KPZ equation and continuous space", `arXiv:2101.08766v4`):
    - **Compiled statement**: For the 1D KPZ dynamics with quasi-potential
      $\mathcal{H}[h] = \frac{\nu}{2}\sum_i (\nabla_i h)^2$ (line 1405), line 1462 states
      $$\langle h_1 \partial_x^2 h_2 \rangle = T \langle h_1 \hat{h}_2 \rangle \qquad (t_1 > t_2)$$

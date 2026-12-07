@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2107.13950"
     source_category: "arxiv"
     arxiv: "2107.13950"
+    arxiv_version: "v1"
     submitted_date: "2021-07-27"
     doi: "10.1142/S0219887821502236"
     venue: "Int. J. Geom. Methods Mod. Phys.18 (14) (2021), 2150223 (29 pages)"

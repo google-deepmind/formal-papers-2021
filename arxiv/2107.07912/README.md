@@ -1,5 +1,7 @@
 # The Equivalence of Linear Codes Implies Semi-Linear Equivalence
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Simeon Ball and James Dixon**, *"The equivalence of linear codes implies
 semi-linear equivalence"* (`arXiv:2107.07912v1`).
 
@@ -40,18 +42,6 @@ All paper-specific declarations live inside `namespace Papers.arxiv_2107_07912`.
 
 ---
 
-## Refuted Key Results
-
-Two statements in `arXiv:2107.07912v1` omit a support/connectedness hypothesis in their literal
-universal wording and admit explicit counterexamples even under non-degeneracy ($d \ge 2$ and no
-zero columns). Both are formalized as standard-Lean-axioms refutation theorems alongside
-standing-hypothesis non-vacuity witnesses and sharp repaired statements covering every valid regime:
-
-- **Lemma 2 (`main.tex:116–122`, `arXiv:2107.07912v1`)** — `Papers.arxiv_2107_07912.not_additivelemma` and `Papers.arxiv_2107_07912.not_additivelemma_of_two_le_minDist` (witnessed by `Papers.arxiv_2107_07912.exists_counterexample_additivelemma` over `ZMod 5`; standing-hypothesis non-vacuity witness: `Papers.arxiv_2107_07912.nonvacuity_additivelemma`). All downstream results are formalized (Lemma 3 holds unconditionally via `Papers.arxiv_2107_07912.coordShiftMap_image_eq`, and the valid regimes of Theorem 1 hold via the sharp row-incident/heavy-column repairs `shiftPerm_inr_add_of_two_nonzeros`, `shiftPerm_inl_add_iff_shiftPerm_inr_add_of_ne_zero`, and `shiftPerm_add_of_row_incident_heavy_col`).
-- **Theorem 1 (`main.tex:98–100`, `arXiv:2107.07912v1`)** — `Papers.arxiv_2107_07912.not_mainthm`, `Papers.arxiv_2107_07912.not_mainthm_of_two_le_minDist`, `Papers.arxiv_2107_07912.not_mainthm_fin`, and `Papers.arxiv_2107_07912.not_mainthm_fin_of_two_le_minDist` (witnessed by `Papers.arxiv_2107_07912.exists_counterexample_mainthm_decomposable`, a $4$-dimensional decomposable code pair `decompCodeA`, `decompCodeB` of length $36$ over `GaloisField 2 2`; standing-hypothesis non-vacuity witness: `Papers.arxiv_2107_07912.nonvacuity_mainthm`). All downstream results are formalized (Example 5 depends only on $k = 3 \le 3$, proved unconditionally in `isSemilinearEquivalent_iff_isCodeEquivalent_of_finrank_le_three`, and Theorem 1 is proved in full across the connected heavy-column, weight-$\le 1$, all-nonzero parity, MDS, and prime-field regimes).
-
----
-
 ## Formalization Notes
 
 1. **Incidence condition in Lemma 2 (`main.tex:116–206`, `arXiv:2107.07912v1`)**:
@@ -79,11 +69,14 @@ standing-hypothesis non-vacuity witnesses and sharp repaired statements covering
      standard-Lean-axioms refutations `Papers.arxiv_2107_07912.not_additivelemma` and
      `Papers.arxiv_2107_07912.not_additivelemma_of_two_le_minDist`, together with the
      standing-hypothesis non-vacuity witness `Papers.arxiv_2107_07912.nonvacuity_additivelemma`.
-   * **Sharp repaired statements**: `shiftPerm_inr_add_of_two_nonzeros` (additivity on every
-     parity column of weight $\ge 2$), `shiftPerm_inl_add_iff_shiftPerm_inr_add_of_ne_zero`
-     (bidirectional transfer across nonzero entries), `shiftPerm_add_of_row_incident_heavy_col`
-     (sharp global additivity when every parity column is nonzero and every row meets a heavy
-     column), and `shiftPerm_add_of_forall_entry_ne_zero`.
+   * **Sharp repaired statements and downstream results**: `shiftPerm_inr_add_of_two_nonzeros`
+     (additivity on every parity column of weight $\ge 2$),
+     `shiftPerm_inl_add_iff_shiftPerm_inr_add_of_ne_zero` (bidirectional transfer across nonzero
+     entries), `shiftPerm_add_of_row_incident_heavy_col` (sharp global additivity when every parity
+     column is nonzero and every row meets a heavy column), and
+     `shiftPerm_add_of_forall_entry_ne_zero`. All downstream results are formalized (Lemma 3 holds
+     unconditionally via `Papers.arxiv_2107_07912.coordShiftMap_image_eq`, and the valid regimes
+     of Theorem 1 hold via these sharp row-incident/heavy-column repairs).
 
 2. **Heavy-column connectedness in Theorem 1 (`main.tex:98–100` & `247–319`, `arXiv:2107.07912v1`)**:
    In Case 2 of the proof (`main.tex:271–319`), after expanding the additive maps $\sigma_j$ as
@@ -131,7 +124,8 @@ standing-hypothesis non-vacuity witnesses and sharp repaired statements covering
      parity block, matching `main.tex:288–305`),
      `isSemilinearEquivalent_iff_isCodeEquivalent_of_isMDS` (all MDS linear codes),
      `isSemilinearEquivalent_iff_isCodeEquivalent_of_finrank_le_three` (all linear codes of
-     dimension $k \le 3$), and `isMonomialEquivalent_iff_isCodeEquivalent_of_card_eq_prime` /
+     dimension $k \le 3$, which also covers Example 5 unconditionally), and
+     `isMonomialEquivalent_iff_isCodeEquivalent_of_card_eq_prime` /
      `isSemilinearEquivalent_iff_isCodeEquivalent_of_card_eq_prime` (all linear codes over prime
      fields $\mathbb{F}_p$).
 

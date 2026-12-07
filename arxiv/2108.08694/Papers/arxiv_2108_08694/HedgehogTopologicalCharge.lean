@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Emir Syahreza Fadhilla, Bobby Eka Gunara,
    Ardian Nata Atmaja, "BPS Skyrmions of Generalized Skyrme Model In Higher Dimensions",
-   arXiv:2108.08694 (v1), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
+   arXiv:2108.08694 (v3), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -37,7 +37,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 /-!
 # Augmented Hedgehog Jacobians and Radial Topological Charge
 
-This module formalizes Section 2.1 (eq. (168)) and Appendix A of `arXiv:2108.08694v1`
+This module formalizes Section 2.1 (eq. (168)) and Appendix A of `arXiv:2108.08694v3`
 (Fadhilla–Gunara–Atmaja) under standard Lean axioms:
 * augmented target-sphere matrices `augmentedSkyrmeMatrixEven` and `augmentedSkyrmeMatrixOdd`
   and their determinant factorizations;
@@ -715,7 +715,7 @@ theorem integral_hedgehogTopologicalCharge_radial_of_nonneg (d : ℕ) (w : Fin (
   ring
 
 /-- Normalized hedgehog topological charge `B = (Vol(S^{d-1}) / Vol(S^d)) ∫_0^∞ (∏ w_k)
-sin^(d - 1)(ξ r) (-ξ'(r)) dr = ∏_{k=1}^{⌊d/2⌋} w_k` (eq. (168) of `arXiv:2108.08694v1`). -/
+sin^(d - 1)(ξ r) (-ξ'(r)) dr = ∏_{k=1}^{⌊d/2⌋} w_k` (eq. (168) of `arXiv:2108.08694v3`). -/
 theorem hedgehogTopologicalCharge_eq_prod {d : ℕ} (hd : 1 ≤ d) (w : Fin (d / 2) → ℤ) {ξ : ℝ → ℝ}
     (hξ_cont : ContinuousWithinAt ξ (Set.Ici 0) 0) (hξ0 : ξ 0 = Real.pi)
     (hξ_top : Filter.Tendsto ξ Filter.atTop (𝓝 0))

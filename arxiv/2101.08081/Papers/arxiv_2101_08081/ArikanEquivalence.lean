@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Peter Trifonov, "Recursive Trellis
-   Processing of Large Polarization Kernels", arXiv:2101.08081 (v1),
+   Processing of Large Polarization Kernels", arXiv:2101.08081 (v2),
    https://arxiv.org/abs/2101.08081. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2101_08081.SpecialTrellises
 
 This module formalizes the concluding equivalence claim of Section III-B.3 (lines 361–362) of
 Peter Trifonov, *Recursive Trellis Processing of Large Polarization Kernels*
-(`arXiv:2101.08081v1`): for every $\mu \in \mathbb{N}$, the max-log kernel LLR decoder for both
+(`arXiv:2101.08081v2`): for every $\mu \in \mathbb{N}$, the max-log kernel LLR decoder for both
 the pure Arikan Kronecker power $F_2^{\otimes \mu}$ and the bit-reversed Arikan kernel
 $K = B_\mu F_2^{\otimes \mu}$ coincides identically with the recursive min-sum successive
 cancellation (SC) algorithm built from Special Trellises 1 and 2.

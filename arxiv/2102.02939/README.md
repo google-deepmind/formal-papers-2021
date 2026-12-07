@@ -1,20 +1,22 @@
-# Continuous `[0,1]`-Lattices and Injective `[0,1]`-Approach Spaces (`arXiv:2102.02939v1`)
+# Continuous `[0,1]`-Lattices and Injective `[0,1]`-Approach Spaces (`arXiv:2102.02939v2`)
 
-Lean 4 formalization of *Continuous `[0,1]`-lattices and injective `[0,1]`-approach spaces* by Junche Yu and Dexue Zhang (`arXiv:2102.02939`, formalized from `arXiv:2102.02939v1`, 2021-02-04).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of *Continuous `[0,1]`-lattices and injective `[0,1]`-approach spaces* by Junche Yu and Dexue Zhang (`arXiv:2102.02939`, formalized from `arXiv:2102.02939v2`, 2021-02-04).
 
 ## Source & Attribution
 
 - **Title**: *Continuous `[0,1]`-lattices and injective `[0,1]`-approach spaces*
 - **Author(s)**: Junche Yu, Dexue Zhang
 - **Copyright**: Copyright © 2021 Junche Yu, Dexue Zhang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.02939 (`arXiv:2102.02939`, version `arXiv:2102.02939v1`, submitted 2021-02-04); arXiv math.GN (2021)
+- **Source**: https://arxiv.org/abs/2102.02939 (`arXiv:2102.02939`, version `arXiv:2102.02939v2`, submitted 2021-02-04); arXiv math.GN (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-Every definition, example, lemma, proposition, theorem, and corollary in Sections 2–6 of `arXiv:2102.02939v1` is formalized and verified solely under standard Lean axioms (`propext`, `Classical.choice`, and `Quot.sound`), with zero additional axioms or external megatheorems. All paper-specific declarations reside inside `namespace Papers.arxiv_2102_02939`. See [Formalization Notes](#formalization-notes) for a note on the reflexivity and transitivity hypotheses made explicit in Lemma 5.23 (``).
+Every definition, example, lemma, proposition, theorem, and corollary in Sections 2–6 of `arXiv:2102.02939v2` is formalized and verified solely under standard Lean axioms (`propext`, `Classical.choice`, and `Quot.sound`), with zero additional axioms or external megatheorems. All paper-specific declarations reside inside `namespace Papers.arxiv_2102_02939`. See [Formalization Notes](#formalization-notes) for a note on the reflexivity and transitivity hypotheses made explicit in Lemma 5.23 (``).
 
 ### Shared Mathematical Prerequisites (`PaperLib/Order/Lattice/`)
 
@@ -37,13 +39,13 @@ Every definition, example, lemma, proposition, theorem, and corollary in Section
 
 ## Formalization Notes
 
-Source: Junche Yu and Dexue Zhang, *"Continuous `[0,1]`-lattices and injective `[0,1]`-approach spaces"*, `arXiv:2102.02939` (`arXiv:2102.02939v1`, 2021-02-04).
+Source: Junche Yu and Dexue Zhang, *"Continuous `[0,1]`-lattices and injective `[0,1]`-approach spaces"*, `arXiv:2102.02939` (`arXiv:2102.02939v2`, 2021-02-04).
 
 All main theorems, propositions, corollaries, and examples of the paper formalize faithfully as stated under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). One auxiliary lemma in Section 5 omits an implicit preorder (reflexivity and transitivity) hypothesis on a congruence relation; this hypothesis holds automatically at its sole call site in Proposition 5.24, so all downstream results (Proposition 5.24 and Theorem 5.22) hold unconditionally as stated.
 
 ### Section 5, Lemma 5.23 (``, `main.tex:737–743`)
 
-- **Compiled statement (`arXiv:2102.02939v1`, `main.tex:737–743`)**: For a complete `[0,1]`-lattice $X$ and a binary relation $R$ on $X$ closed under (i) directed joins in $X_0 \times X_0$, (ii) arbitrary meets in $X_0 \times X_0$, and (iii) cotensors $(p \rightarrowtail x, p \rightarrowtail y)$ for all $p \in [0,1]$, the map $k(x) = \bigwedge \{y \mid (x, y) \in R\}$ is a `[0,1]`-Scott continuous kernel operator on $X$ (that is, $k$ preserves `[0,1]`-order, $k(x) \le x$ in $X_0$, and $k(k(x)) = k(x)$).
+- **Compiled statement (`arXiv:2102.02939v2`, `main.tex:737–743`)**: For a complete `[0,1]`-lattice $X$ and a binary relation $R$ on $X$ closed under (i) directed joins in $X_0 \times X_0$, (ii) arbitrary meets in $X_0 \times X_0$, and (iii) cotensors $(p \rightarrowtail x, p \rightarrowtail y)$ for all $p \in [0,1]$, the map $k(x) = \bigwedge \{y \mid (x, y) \in R\}$ is a `[0,1]`-Scott continuous kernel operator on $X$ (that is, $k$ preserves `[0,1]`-order, $k(x) \le x$ in $X_0$, and $k(k(x)) = k(x)$).
 - **Statement note**: Conditions (i)–(iii) alone do not force $R$ to be reflexive or transitive:
   1. On the complete `[0,1]`-lattice $([0,1], \alpha_L)$ equipped with the Łukasiewicz continuous t-norm, the transitive relation $R_1 = \{(1, 1)\}$ satisfies (i)–(iii) (including the empty meet $(1, 1)$), yet $\{y \mid (0, y) \in R_1\} = \varnothing$, so $k(0) = 1 \not\le 0$ (`Papers.arxiv_2102_02939.lukasiewiczNonReflRel_counterexample` in `Papers/arxiv_2102_02939/ContinuousLatticeCat.lean`).
   2. On the same complete `[0,1]`-lattice $([0,1], \alpha_L)$ over the Łukasiewicz continuous t-norm, the reflexive relation $R_2 = \{(x, y) \in [0,1]^2 \mid x - y \le 1/2\}$ is topologically closed in $[0,1]^2$ and satisfies (i)–(iii), yet $k(x) = \max(0, x - 1/2)$ satisfies $k(1) = 1/2$ and $k(k(1)) = 0 \ne k(1)$, so $k$ is not idempotent (`Papers.arxiv_2102_02939.lukasiewiczNonTransRel_counterexample` in `Papers/arxiv_2102_02939/ContinuousLatticeCat.lean`).

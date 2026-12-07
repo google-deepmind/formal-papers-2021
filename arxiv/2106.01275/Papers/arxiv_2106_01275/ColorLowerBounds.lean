@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Heather Switzer, Andreas Stathopoulos, Eloy
    Romero, Jesse Laeuchli, Kostas Orginos, "Probing for the Trace Estimation of a Permuted
-   Matrix Inverse Corresponding to a Lattice Displacement", arXiv:2106.01275 (v1),
+   Matrix Inverse Corresponding to a Lattice Displacement", arXiv:2106.01275 (v2),
    https://arxiv.org/abs/2106.01275. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the infinite-lattice chromatic number $col(\mathbb{Z}^d_\infty, p, k)$ and
 the non-overlapping regime $p \ge k$ (``, ``, ``) of
-Section 3.2 (``) and Appendix A of `arXiv:2106.01275v1`:
+Section 3.2 (``) and Appendix A of `arXiv:2106.01275v2`:
 
 - **Chromatic number and clique bound**: `dispChromaticNum`, exact bridge
   `chromaticNumber_dispGraph_eq` to Mathlib's `SimpleGraph.chromaticNumber`, finite colorability
@@ -57,7 +57,7 @@ Section 3.2 (``) and Appendix A of `arXiv:2106.01275v1`:
 
 ## Source correspondence
 
-- `Sections/Probing_w_Displacements.tex` (`arXiv:2106.01275v1`):
+- `Sections/Probing_w_Displacements.tex` (`arXiv:2106.01275v2`):
   `` (lines 112–170), `` (lines 136–139), ``
   (lines 162–165), `` (lines 167–170).
 - `Sections/Appendix.tex`: proofs of `\cref{thm:1}` (lines 4–10),

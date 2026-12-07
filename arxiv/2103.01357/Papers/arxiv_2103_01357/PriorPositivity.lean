@@ -18,7 +18,7 @@ public import Papers.arxiv_2103_01357.CorrectedWhittle
 # Bernstein--Dirichlet Process Prior and Sup-Norm Neighborhood Positivity
 
 This module formalizes Section 3.4.1 and Appendix C of Tang, Kirch, Lee, and Meyer
-(`arXiv:2103.01357v1`):
+(`arXiv:2103.01357v3`):
 
 - **Bernstein--Dirichlet process prior (`Section 3.4.1`)**:
   `dpBin`, `bernsteinDirichletCorrection` (`eq:c`), `bernsteinDirichletSpectral`
@@ -34,7 +34,7 @@ This module formalizes Section 3.4.1 and Appendix C of Tang, Kirch, Lee, and Mey
 
 ## Source correspondence
 
-- `JTSA_arxiv.tex` (`arXiv:2103.01357v1`):
+- `JTSA_arxiv.tex` (`arXiv:2103.01357v3`):
   - Section 3.4.1 (`\label{section:3.4.1}`): `\label{eq_connection_spectral_correction}`,
     `\label{eq_c}`, `\label{eq_ass_param_space}`, `\label{rem_param_space}`,
     `\label{proposition:3.2}`, and `\label{eq:3.3}`.

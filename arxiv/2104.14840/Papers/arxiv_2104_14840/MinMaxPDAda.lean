@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Zhishuai Guo, Yi Xu, Wotao Yin, Rong Jin, and Tianbao Yang, "A Novel Convergence Analysis for
-Algorithms of the Adam Family and Beyond", arXiv:2104.14840 (v4),
+Algorithms of the Adam Family and Beyond", arXiv:2104.14840 (v7),
 https://arxiv.org/abs/2104.14840. Original paper copyright (c) 2022 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -19,7 +19,7 @@ import PaperLib.Optimization.Minimax.DanskinEnvelope
 Formalizes Section 5 (Theorem 4 and condition-number complexity scaling) and Appendices F & G
 (proofs of Theorem 4 for strongly concave and concave dual-side PL objectives), re-exporting the
 one-step recursions from `Papers.«arxiv-2104.14840».MinMaxSteps`, of Guo–Xu–Yin–Jin–Yang
-(`arXiv:2104.14840v4`), over `EuclideanSpace ℝ (Fin d)` and `EuclideanSpace ℝ (Fin d')`, together
+(`arXiv:2104.14840v7`), over `EuclideanSpace ℝ (Fin d)` and `EuclideanSpace ℝ (Fin d')`, together
 with source discrepancy counterexamples and concrete intended-domain witnesses.
 
 ## Main declarations
@@ -34,7 +34,7 @@ with source discrepancy counterexamples and concrete intended-domain witnesses.
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2104.14840v4`):
+From `main.tex` (`arXiv:2104.14840v7`):
 
 * Section 5, Theorem 4 (`\label{thm:PDAda}`), Discussion (`lines 712–714`), & Appendices F–G:
   `pdada_stronglyConcave_convergence`, `pdada_dualSidePL_convergence`,

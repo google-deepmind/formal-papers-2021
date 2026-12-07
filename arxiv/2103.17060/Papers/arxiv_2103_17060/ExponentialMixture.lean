@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Masanari Kimura, Hideitsu Hino,
-   "$\alpha$-Geodesical Skew Divergence", arXiv:2103.17060 (v1),
+   "$\alpha$-Geodesical Skew Divergence", arXiv:2103.17060 (v4),
    https://arxiv.org/abs/2103.17060, DOI: https://doi.org/10.3390/e23050528. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -18,7 +18,7 @@ public import Papers.arxiv_2103_17060.StatisticalManifold
 Formalization of exponential and mixture families (`preprint.tex` lines 329–340, Propositions
 2.1–2.4) and the Section 4 natural $\alpha$-geodesical skew divergence reduction for exponential
 families (`preprint.tex` lines 784–845) of Kimura and Hino, *$\alpha$-Geodesical Skew Divergence*,
-`arXiv:2103.17060v1`, under standard Lean axioms.
+`arXiv:2103.17060v4`, under standard Lean axioms.
 
 ## Main declarations
 

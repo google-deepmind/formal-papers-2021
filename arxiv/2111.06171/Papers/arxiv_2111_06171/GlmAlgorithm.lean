@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Junhyung Lyle Kim, Panos Toulis, Anastasios
    Kyrillidis, "Convergence and Stability of the Stochastic Proximal Point Algorithm with
-   Momentum", arXiv:2111.06171v2, https://arxiv.org/abs/2111.06171. Original paper
+   Momentum", arXiv:2111.06171v5, https://arxiv.org/abs/2111.06171. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -65,15 +65,15 @@ why the momentum-shifted residual is required in the interval bound.
 
 ## Source correspondence
 
-- Section 5 and Algorithm 1 of `arXiv:2111.06171v2`: GLM setup, linear (`h = id`) and Poisson
+- Section 5 and Algorithm 1 of `arXiv:2111.06171v5`: GLM setup, linear (`h = id`) and Poisson
   (`h = Real.exp`) models, scalar fixed-point equation, residual interval bracketing, strong
   convexity of linear regression, and non-`L`-smoothness of Poisson regression.
-- Supplement Section C of `arXiv:2111.06171v2`: algebraic equivalence between the `p`-dimensional
+- Supplement Section C of `arXiv:2111.06171v5`: algebraic equivalence between the `p`-dimensional
   implicit SPPAM step and the 1D scalar equation.
 
 ## Formalization Notes
 
-- **Algorithm 1 (Section 5 of `arXiv:2111.06171v2`)**: Algorithm 1 defines
+- **Algorithm 1 (Section 5 of `arXiv:2111.06171v5`)**: Algorithm 1 defines
   `r_t = η (b_{i_t} - h(⟪a_{i_t}, x_{t-1}⟫))` and brackets the scalar root `ξ_t` in the
   unordered interval `Set.uIcc 0 r_t` (adapted from SPPA where `β = 0`). When `β ≠ 0`, `ξ_t` need
   not lie in `Set.uIcc 0 r_t` (`alg_sppamGlm_interval_counterexample`); the sharp interval is

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shuai Hou, Yunhe Sheng, "Reynolds $n$-Lie
-   algebras and NS-$n$-Lie algebras", arXiv:2108.04407 (v1), https://arxiv.org/abs/2108.04407,
+   algebras and NS-$n$-Lie algebras", arXiv:2108.04407 (v2), https://arxiv.org/abs/2108.04407,
    DOI: https://doi.org/10.1080/00927872.2022.2113403. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -18,7 +18,7 @@ public import Papers.arxiv_2108_04407.ReynoldsOperator
 
 Formalization of Section 3.1 (`main.tex`, lines 736–868) of
 Shuai Hou and Yunhe Sheng, *Reynolds $n$-Lie algebras and NS-$n$-Lie algebras*,
-`arXiv:2108.04407v1`, under standard Lean axioms.
+`arXiv:2108.04407v2`, under standard Lean axioms.
 
 Over a commutative ring `K`, we define NS-$n$-Lie algebras (`NSFilippovAlgebra K n A`) equipped
 with `leftBracket : A [⋀^Fin (n - 1)]→ₗ[K] Module.End K A`, `skewBracket : A [⋀^Fin n]→ₗ[K] A`,

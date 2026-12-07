@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Florent Ygouf, "Isoperiodic Dynamics in
-   Rank 1 Affine Invariant Orbifolds", arXiv:2101.01436, https://arxiv.org/abs/2101.01436, DOI:
+   Rank 1 Affine Invariant Orbifolds", arXiv:2101.01436v1, https://arxiv.org/abs/2101.01436v1, DOI:
    https://doi.org/10.1093/imrn/rnab153. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -21,7 +21,7 @@ import PaperLib.MeasureTheory.Constructions.OpenSection
 
 Formalization of Section 3 and Theorem A of Florent Ygouf,
 *Isoperiodic dynamics in rank 1 affine invariant orbifolds*
-(`isoperiodic_in_rank_1.tex`, `arXiv:2101.01436`):
+(`isoperiodic_in_rank_1.tex`, `arXiv:2101.01436v1`):
 
 - `rankOne_isoperiodic_dichotomy` (under standard Lean axioms on
   `IsRankOneIsoperiodicOrbifold SL(2, ℝ) leaf`): either all leaves are closed in $\mathcal{M}_1$,
@@ -54,7 +54,7 @@ Formalization of Section 3 and Theorem A of Florent Ygouf,
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 

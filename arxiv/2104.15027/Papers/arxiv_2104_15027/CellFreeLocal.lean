@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lorenzo Miretti, Emil Björnson, David
    Gesbert, "Team MMSE Precoding with Applications to Cell-free Massive MIMO", arXiv:2104.15027
-   (v1), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
+   (v2), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -30,7 +30,7 @@ import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Moments
 /-!
 # Cell-Free Massive MIMO: Local TMMSE Precoding with No CSIT Sharing
 
-Formalizes Section IV-A of `arXiv:2104.15027v1` under standard Lean axioms: optimal TMMSE
+Formalizes Section IV-A of `arXiv:2104.15027v2` under standard Lean axioms: optimal TMMSE
 precoding with no CSIT sharing (`th:teamMMSE_local`), its NLoS diagonal specialization
 (`eq:localMMSE`), and a genuine complex Gaussian joint non-vacuity witness.
 
@@ -126,7 +126,7 @@ theorem localTMMSEPrecoder_def (μ : Measure Ω)
       matVec (localMMSEStage H_hat Sigma P l ω * localCoeffMatrix μ H_hat Sigma P l)
         (stdBasisVec K k) := by rfl
 
-/-- Theorem 4 (`ms.tex:255-273`, `\label{th:teamMMSE_local}`):
+/-- Theorem 4 (`ms.tex:255-273`):
 Under no CSIT sharing (`S_l = Ĥ_l`), `t^\star_{l, k}(Ĥ_l) = F_l C_l e_k` is the unique
 TMMSE-optimal precoder and the matrices `C_l` uniquely solve `C_l + ∑_{j ≠ l} Π_j C_j = I`. -/
 theorem teamMMSE_local_isTeamOptimal [StandardBorelSpace Ω]
@@ -371,7 +371,7 @@ theorem row_sign_invariance_of_independent_properComplexGaussian_rows
     ← hjoint_rows, Measure.map_map toRows.symm.measurable (toRows.measurable.comp (hH_hat l))]
   congr 1
 
-/-- NLoS specialization (`ms.tex:275-277`, `\label{eq:localMMSE}`): when every `Π_l` is
+/-- NLoS specialization (`ms.tex:275-277`, Eq. (19)): when every `Π_l` is
 diagonal, `t^\star_{l, k}(Ĥ_l) = c_{l, k} F_l e_k`. -/
 theorem localTMMSE_eq_localMMSE_of_isDiag {μ : Measure Ω} [IsProbabilityMeasure μ]
     {H_hat : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ} (hH_hat : ∀ l, Measurable (H_hat l))

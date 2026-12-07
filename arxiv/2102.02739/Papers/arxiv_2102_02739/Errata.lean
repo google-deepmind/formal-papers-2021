@@ -21,7 +21,7 @@ import Mathlib.Tactic.NormNum
 
 Compiling Lean 4 counterexamples on genuine mathematical carriers for the statement discrepancies
 identified in Niccolò Castronuovo, *On the number of fixed points of the map $\gamma$*
-(`arXiv:2102.02739v1`).
+(`arXiv:2102.02739v4`).
 
 ## Main declarations
 

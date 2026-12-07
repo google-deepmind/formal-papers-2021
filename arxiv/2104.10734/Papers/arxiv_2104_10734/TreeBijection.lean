@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Luz Grisales, Antoine Labelle, Rodrigo
-   Posada, Stoyan Dimitrov, "Digraphs with exactly one Eulerian tour", arXiv:2104.10734v1,
+   Posada, Stoyan Dimitrov, "Digraphs with exactly one Eulerian tour", arXiv:2104.10734v3,
    https://arxiv.org/abs/2104.10734. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,10 +16,10 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 
 /-!
-# Inverse Tree Map, Bijection `L'_n ≃ A_n`, and Section 2 Theorem 1 (`arXiv:2104.10734v1`)
+# Inverse Tree Map, Bijection `L'_n ≃ A_n`, and Section 2 Theorem 1 (`arXiv:2104.10734v3`)
 
 Formalizes `g⁻¹`, `lemma:inverse`, `L'_n ≃ A_n`, and the Section 2 proof of Theorem 1 (`th:main`)
-from Grisales, Labelle, Posada, and Dimitrov (`arXiv:2104.10734v1`, `main.tex:80-83, 311, 389-451`)
+from Grisales, Labelle, Posada, and Dimitrov (`arXiv:2104.10734v3`, `main.tex:80-83, 311, 389-451`)
 under standard Lean axioms:
 
 1. **Canonical cycle traversal**: `cycleFrom` (unique representative list of a simple cycle at `r`).

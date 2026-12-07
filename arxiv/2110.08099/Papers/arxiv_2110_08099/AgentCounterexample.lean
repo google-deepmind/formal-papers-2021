@@ -20,7 +20,7 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 This module formalizes the one-dimensional ($d = 1$, $N = 3$) open-box counterexample to the
 literal statement of Lemma 3.2 (``) in Benedetto–Caglioti–Rossi
-(arXiv:2110.08099v1, Section 3):
+(arXiv:2110.08099v2, Section 3):
 
 For the positive, strictly decreasing, globally Lipschitz communication kernel `erratumKernel`
 ($K(z) = 2 - z / 10$), there exists a nonempty open box `erratumInitialBox` of positive
@@ -48,7 +48,7 @@ lying in the extended iso-rank regular locus $\mathcal{S}_r^*$.
 
 ## Formalization Notes
 
-* Statement discrepancy in Section 3 (``, arXiv:2110.08099v1) for $d = 1$:
+* Statement discrepancy in Section 3 (``, arXiv:2110.08099v2) for $d = 1$:
   Definition 3.1 requires $x_i$, $x_j$, $x_k$ to be pairwise distinct on $\mathcal{S}_r$. When
   $d \ge 2$, pairwise collisions $x_i = x_j$ have codimension $d \ge 2$, whereas for $d = 1$ a
   transverse two-agent crossing $x_1 = x_2 \ne x_3$ has codimension $1$ and automatically satisfies

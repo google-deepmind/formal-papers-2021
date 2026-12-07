@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Mengmeng Song, Hongying Liu, Yong Xia,
 "On Local Minimizers of Quadratically Constrained Nonconvex Homogeneous Quadratic Optimization
-with at Most Two Constraints", arXiv:2107.05816 (v1), https://arxiv.org/abs/2107.05816.
+with at Most Two Constraints", arXiv:2107.05816 (v2), https://arxiv.org/abs/2107.05816.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -22,7 +22,7 @@ import Papers.arxiv_2107_05816.StrictLocalMinimizers
 # Applications to `(TRS)` and Conjecture Bridges
 
 Formalization of the `(TRS)` results in Section 4.3 and the Section 5 conjecture
-bridges of `HCDT_20200429.tex` (`arXiv:2107.05816v1`):
+bridges of `HCDT_20200429.tex` (`arXiv:2107.05816v2`):
 1. Trust-region subproblem `(TRS)` (`\cite{Wang20}`, Theorem 4.6).
 2. Ellipsoid-regularized total least squares `(ETLS)` is exported from `ApplicationsETLS`.
 3. Section 5 open-conjecture bridges and Conjecture 5.8 counterexample.
@@ -37,7 +37,7 @@ bridges of `HCDT_20200429.tex` (`arXiv:2107.05816v1`):
 
 ## Source correspondence & errata
 
-Section 4.3 and Section 5 Conjectures 5.5 and 5.8 (`arXiv:2107.05816v1`).
+Section 4.3 and Section 5 Conjectures 5.5 and 5.8 (`arXiv:2107.05816v2`).
 Errata: Conjecture 5.8 (`HCDT_20200429.tex:1312-1318`) omits `A₀ + α A₁ + β A₂ ⋡ 0`; without it,
 global minimizers with PSD Lagrangian Hessian satisfy all literal hypotheses (even under LICQ),
 disproved in `conjecture58_literal_false_fin_three` and repaired in
@@ -657,7 +657,7 @@ section Section5Conjectures
 
 universe u
 
-/-- **Conjecture 5.5** (`arXiv:2107.05816v1`, Section 5): under
+/-- **Conjecture 5.5** (`arXiv:2107.05816v2`, Section 5): under
 `Matrix.AtMostFourStrictLocalNonGlobalMinHomogQCQP`, for `3 ≤ Fintype.card n` under Polyak's
 assumptions `HasPencilPosDef A₁ A₂` and `HasSlaterQQ2 A₁ A₂`, `(QQ2)` has finitely many strict
 local non-global minimizers and at most `4`. -/
@@ -679,7 +679,7 @@ theorem conjecture55_atMostFour_strictLocalNonGlobalMin
     ext x; change IsStrictLocalNonGlobalMinOn (quadForm A₀) (qq2FeasibleSet A₁ A₂) x ↔ _
     rw [isStrictLocalNonGlobalMinOn_iff_not_isMinOn]; rfl]
 
-/-- **Conjecture 5.8** (`arXiv:2107.05816v1`, Section 5): under
+/-- **Conjecture 5.8** (`arXiv:2107.05816v2`, Section 5): under
 `Matrix.NonStrictLocalNonGlobalMinHomogQCQPConjecture`, KKT + indefiniteness + tangent PSD + a
 nonzero tangent null vector of `A₀ + α A₁ + β A₂` and `A₂ - A₁` suffices for `xStar` to be a
 non-strict local non-global minimizer of `(QQ2)`. -/

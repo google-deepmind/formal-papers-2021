@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jonas Berx, Joseph O. Indekeu, "The BLUES
    function method applied to partial differential equations and analytic approximants for
-   interface growth under shear", arXiv:2103.08356 (v1), https://arxiv.org/abs/2103.08356, DOI:
+   interface growth under shear", arXiv:2103.08356 (v4), https://arxiv.org/abs/2103.08356, DOI:
    https://doi.org/10.1103/PhysRevResearch.3.033113. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -31,7 +31,7 @@ Connects the recursive BLUES iteration operator `bluesIter` at $n = 0, 1, 2$ to 
 periodic approximants $u^{(0)}, u^{(1)}, u^{(2)}$, and computes the exact rational asymptotic
 interface size excess $\Delta^{(n)} = \lim_{t\to\infty} c_0(u^{(n)})(t)$ for $n = 3, 4$ at the
 benchmark parameters $D = \alpha = 1, \beta = -1$ from Section 5.2 of Berx and Indekeu
-(`arXiv:2103.08356v1`) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+(`arXiv:2103.08356v4`) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Main declarations
 

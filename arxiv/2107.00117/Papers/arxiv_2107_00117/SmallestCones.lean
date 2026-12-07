@@ -45,7 +45,7 @@ conditions to omit closures, and Proposition 30 characterizing $K_F = \hat{K}_F$
 
 ## Source correspondence
 
-- `\label{sec:SmallClosed}` (Section 3.5, lines 924–1084 of `arXiv:2107.00117v1`).
+- Section 3.5 (lines 924–1084 of `arXiv:2107.00117v1`).
 
 ## Formalization Notes
 
@@ -88,7 +88,7 @@ theorem not_isKClosed_extendFromDom_Ioc_zero {K : Set ℝ} (hK : IsCone K) :
   exact (lt_self_iff_false (0 : ℝ)).mp h0_mem.1.1
 
 /-- `extendFromDom (Set.Ioc (0 : ℝ) 1) (fun _ ↦ (0 : ℝ))` admits no closed convex cone `K`
-making it $K$-convex and $K$-closed (`\label{sec:SmallClosed}`, line 927). -/
+making it $K$-convex and $K$-closed (Section 3.5, line 927). -/
 theorem not_hasHatKF_extendFromDom_Ioc_zero :
     ¬ HasHatKF (extendFromDom (Set.Ioc (0 : ℝ) 1) (fun _ ↦ (0 : ℝ))) := by
   intro hhat
@@ -1051,7 +1051,7 @@ theorem isClosed_gamma0OnSet_of_local_continuous_kMajorant {E₁ E₂ : Type*}
     obtain ⟨k, hk1, hk2, hk3⟩ := (hle_G.and (hlim_gt.and hlim_lt)).exists
     exact (lt_self_iff_false _).mp ((hk1.trans_lt hk3).trans hk2)
 
-/-- Corollary 29 addendum (`\label{c:dual-cone-of-K_F^hat-part-2}`, line 1046): if `domMap F` is
+/-- Corollary 29 addendum (line 1046): if `domMap F` is
 relatively open (`intrinsicInterior ℝ (domMap F) = domMap F`), then
 `dualCone (hatKFCone F) = {u : E₂ | scalarize u F ∈ gamma0OnSet (domMap F)}`. -/
 theorem dualCone_hatKFCone_eq_gamma0OnSet_of_intrinsicInterior_eq {E₁ E₂ : Type*}

@@ -1,5 +1,7 @@
 # Stability Analysis of Heterogeneous Oligopoly Games of Increasing Players with Quadratic Costs
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Xiaoliang Li, *Stability analysis of heterogeneous oligopoly games of increasing players with quadratic costs*, `arXiv:2112.13844v1`.
 
 ## Source & Attribution

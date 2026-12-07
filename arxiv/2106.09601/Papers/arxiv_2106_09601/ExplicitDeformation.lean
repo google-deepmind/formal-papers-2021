@@ -54,8 +54,7 @@ under standard Lean axioms:
 ## Source correspondence
 
 - `gradedPA_non-geom-fluxes2.tex` (`arXiv:2106.09601v1`):
-  Section 2.3 (`\label{g-syms}`, lines 250–280) and Section 2.4
-  (`\label{trafo_inverse}`, lines 282–354).
+  Section 2.3 (lines 250–280) and Section 2.4 (lines 282–354).
 
 ## Formalization Notes
 
@@ -96,7 +95,7 @@ theorem qExact_gauge_variation_eq_zero {A : Type*} [Ring A] [Algebra ℝ A]
   homologicalVectorField_sq_eq_zero hB hΘ hmaster ϱ
 
 /-- `Q`-exact quadratic degree-2 generator `α^{βγ} = ∑_i ρtilde^{β i} (∂_i ϱ^γ + Γ_{iμ}^γ ϱ^μ)`
-(Eq. (2.19) of `arXiv:2106.09601v1`). -/
+(Eq. (2.21) of `arXiv:2106.09601v1`). -/
 def qExactGenerator {d : ℕ}
     (ρtilde : EuclideanSpace ℝ (Fin d) → Matrix (Fin d ⊕ Fin d) (Fin d) ℝ)
     (Γ : EuclideanSpace ℝ (Fin d) → Fin d → Matrix (Fin d ⊕ Fin d) (Fin d ⊕ Fin d) ℝ)
@@ -118,7 +117,7 @@ theorem qExactGenerator_def {d : ℕ}
 /-- Decomposition of `{ϱ, Θ}` (for `ϱ = ϱ^μ(x) ξ_μ`, `Θ = ξ_α ρtilde^{α i} p_i` and symmetric
 fiber metric `𝒢 x`) into its `p_i`-diffeomorphism coefficient `ρ(ϱ)^i = (ϱ^T 𝒢 ρtilde)^i` and its
 quadratic `ξ`-term `qExactGenerator ρtilde Γ ϱ`. The `p_i`-term vanishes identically iff
-`ρ(ϱ) = 0` (Eq. (2.18)). -/
+`ρ(ϱ) = 0` (Eq. (2.20)). -/
 theorem qExact_bracket_diff_part_eq_zero_iff {d : ℕ}
     (𝒢 : EuclideanSpace ℝ (Fin d) → Matrix (Fin d ⊕ Fin d) (Fin d ⊕ Fin d) ℝ)
     (ρtilde : EuclideanSpace ℝ (Fin d) → Matrix (Fin d ⊕ Fin d) (Fin d) ℝ)
@@ -159,7 +158,7 @@ private lemma deformationFrame_inv_eq {d : ℕ} {g B : Matrix (Fin d) (Fin d) �
   inv_eq_left_inv (deformationFrameInv_mul_self hg hgm)
 
 /-- All four explicit connection blocks of `frameConnMatrix (fun y ↦ deformationFrame (g y) (B y))`
-(Eq. (2.23) `\label{matrix-conn}` of `arXiv:2106.09601v1`). -/
+(Eq. (2.27) of `arXiv:2106.09601v1`). -/
 theorem frameConnMatrix_deformationFrame_blocks {d : ℕ}
     {g B : EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ}
     {x : EuclideanSpace ℝ (Fin d)}
@@ -229,7 +228,7 @@ theorem frameConnMatrix_deformationFrame_blocks {d : ℕ}
     refine Finset.sum_congr rfl fun m _ ↦ by ring
 
 /-- Deformed dual anchor matrix `ρtilde^{α i} = (ℰ⁻¹ ρtilde_can)^{α i}` for the canonical
-projector `ρtilde_can = [[0], [1]]` (Eq. (2.25)–(2.26)). -/
+projector `ρtilde_can = [[0], [1]]` (Eqs. (2.29)–(2.30)). -/
 def deformedDualAnchorMatrix {d : ℕ} (g B : Matrix (Fin d) (Fin d) ℝ) :
     Matrix (Fin d ⊕ Fin d) (Fin d) ℝ :=
   Matrix.of fun α i ↦ match α with
@@ -243,7 +242,7 @@ theorem deformedDualAnchorMatrix_def {d : ℕ} (g B : Matrix (Fin d) (Fin d) ℝ
         | Sum.inl k => -(2⁻¹ : ℝ) * (g⁻¹) k i
         | Sum.inr k => (2⁻¹ : ℝ) * ((g - B) * g⁻¹) k i := by rfl
 
-/-- Deformed anchor matrix `ρ = 𝒢 * ρtilde` (Eq. (2.25) `\label{anch-def}`). -/
+/-- Deformed anchor matrix `ρ = 𝒢 * ρtilde` (Eq. (2.29)). -/
 def deformedAnchorMatrix {d : ℕ} (g B : Matrix (Fin d) (Fin d) ℝ) :
     Matrix (Fin d ⊕ Fin d) (Fin d) ℝ :=
   Matrix.of fun α i ↦ match α with
@@ -268,7 +267,7 @@ theorem deformationFrameInv_mul_canonicalDualAnchor {d : ℕ} (g B : Matrix (Fin
       Matrix.mul_apply, Fintype.sum_sum_type, Matrix.one_apply]
 
 /-- Lowering `deformedDualAnchorMatrix g B` with `deformedPairingMatrix g B` yields
-`deformedAnchorMatrix g B` (Eq. (2.25)–(2.26)). -/
+`deformedAnchorMatrix g B` (Eqs. (2.29)–(2.30)). -/
 theorem deformedPairingMatrix_mul_deformedDualAnchor {d : ℕ}
     {g B : Matrix (Fin d) (Fin d) ℝ} (hg : IsUnit g.det) (hgm : IsUnit (g - B).det) :
     deformedPairingMatrix g B * deformedDualAnchorMatrix g B = deformedAnchorMatrix g B := by
@@ -294,7 +293,7 @@ theorem deformedPairingMatrix_mul_deformedDualAnchor {d : ℕ}
     rw [hsum, openMetricInv_mul_sub_mul_inv hg hgm]
 
 /-- Explicit action `ρ(X, σ)^i = X^i + ∑_k σ_k ((g + B)⁻¹)^{ki}` of the deformed anchor
-(Eq. (2.26) `\label{dual-anchor}`). -/
+(Eq. (2.30)). -/
 theorem deformedAnchor_action {d : ℕ} (g B : Matrix (Fin d) (Fin d) ℝ)
     (X σ : Fin d → ℝ) (i : Fin d) :
     ((deformedAnchorMatrix g B)ᵀ *ᵥ Sum.elim X σ) i =

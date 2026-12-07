@@ -23,7 +23,8 @@ sources:
     year: 2021
     url: "https://arxiv.org/abs/2103.04451v1"
     source_category: "arxiv"
-    arxiv: "2103.04451v1"
+    arxiv: "2103.04451"
+    arxiv_version: "v1"
     submitted_date: "2021-03-07"
     doi: "10.1016/j.dam.2015.02.006"
     venue: "Discrete Applied Mathematics 195, 2015"

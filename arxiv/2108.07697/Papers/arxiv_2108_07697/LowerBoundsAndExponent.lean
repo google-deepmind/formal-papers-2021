@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Keneth Adrian Precillas Dagal, Jose Arnaldo
    Bebita Dris, "On the quantity $I(q^k) + I(n^2)$ where $q^k n^2$ is an odd perfect number --
-   Part II", arXiv:2108.07697 (v1), https://arxiv.org/abs/2108.07697. Original paper copyright
+   Part II", arXiv:2108.07697 (v2), https://arxiv.org/abs/2108.07697. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 # Improved Lower Bounds for $I(q^k) + I(n^2)$ and Explicit Upper Bounds for $k$
 
 Formalization of the main results of Subsection 3.2 (``) in Dagal and Dris
-(`arXiv:2108.07697v1`):
+(`arXiv:2108.07697v2`):
 * the improved lower-bound functions $l_1(q, n)$ (`lowerBoundL1`) and $l_\rho(q, n)$
   (`lowerBoundLRho`), their partial-fraction decompositions, and strict ordering
   $L(q) < l_\rho(q, n) < U(q)$;
@@ -52,7 +52,7 @@ Formalization of the main results of Subsection 3.2 (``) in Dagal and Dris
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2108.07697v1`), Subsection 3.2
+- `main.tex` (`arXiv:2108.07697v2`), Subsection 3.2
   (lines 265--477): Theorem ``, Theorem
   ``, Corollary
   ``, and Remark 2.

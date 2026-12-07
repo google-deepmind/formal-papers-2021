@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Albert T. Schmitz, Nicolas P. D. Sawaya,
 Sonika Johri, and A.Y. Matsuura, "Graph Optimization Perspective for Low-Depth Trotter-Suzuki
-Decomposition", arXiv:2103.08602 (v1), https://arxiv.org/abs/2103.08602.
+Decomposition", arXiv:2103.08602 (v2), https://arxiv.org/abs/2103.08602.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -41,7 +41,7 @@ three-CNOT decomposition of $\mathrm{SWAP}_{ij}$, the embedding $S_N \hookrighta
 
 ## Source correspondence
 
-- `circsynth_paper.tex` (`arXiv:2103.08602v1`):
+- `circsynth_paper.tex` (`arXiv:2103.08602v2`):
   - Section 3.2, Eq. (14) (lines 264–272): `backward_eq_forward_conj`,
     `not_backward_eq_rev_conj_symplectic` (counterexample to the literal conjugation order on
     line 271; see `Papers/arxiv-2103.08602/README.md` `## Formalization Notes`),

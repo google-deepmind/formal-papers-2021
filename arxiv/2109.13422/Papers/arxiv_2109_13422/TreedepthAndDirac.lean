@@ -78,7 +78,7 @@ graphs of bounded circumference under standard Lean axioms:
 ## Source correspondence
 
 Corresponds to Subsection 3.2 (`Hats_forbiddden_tree.tex`, lines 207–241) of Peter Bradshaw,
-*On the hat guessing number and guaranteed subgraphs*, `arXiv:2109.13422v1`:
+*On the hat guessing number and guaranteed subgraphs*, `arXiv:2109.13422v2`:
 - Line 208 (definitions of rooted tree height, closure $\mathrm{cl}(T)$, and treedepth):
   `rootedTreeHeight`, `treeClosure`, `HasTreedepthLe`, `treedepth`, `exists_max_dist_leaf`.
 - Lines 211–215 (`\label{lem:Dirac}`): `two_mul_length_le_circumference_mul_sub_one`,

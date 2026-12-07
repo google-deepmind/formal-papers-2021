@@ -334,9 +334,8 @@ end Erratum1
 
 section Erratum2
 
-/-- **Erratum 2 (`\label{choice_of_trace}` and `\label{trace_poincare_inequality_for_bva}`,
-Remark 7 and Theorem 8, lines 680 and 719)**: the paper's printed boundary assumption
-$\Gamma \subseteq \partial\omega \cap \overline{\Omega}$ is strictly weaker than
+/-- **Erratum 2 (Remark 7 and Theorem 8, lines 680 and 719)**: the paper's printed boundary
+assumption $\Gamma \subseteq \partial\omega \cap \overline{\Omega}$ is strictly weaker than
 $\Gamma \subseteq \partial(\Omega \cap \omega)$ and permits $\Gamma$ to be disjoint from
 $\overline{\Omega \cap \omega}$. On $d = 1$ with $\Omega = (-2, 2)$,
 $\omega = (-3, -2) \cup (1, 2)$, and $\Gamma = \{-2\}$, every standing assumption holds, yet

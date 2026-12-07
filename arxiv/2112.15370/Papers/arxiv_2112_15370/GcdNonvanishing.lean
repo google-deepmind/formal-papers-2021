@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hoon Hong, Jing Yang, "Subresultant of
-   several univariate polynomials", arXiv:2112.15370 (v1), https://arxiv.org/abs/2112.15370.
+   several univariate polynomials", arXiv:2112.15370 (v4), https://arxiv.org/abs/2112.15370.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the Vandermonde block decomposition and the nonvanishing and
 proportionality criteria for the subresultant at $\theta = \mathrm{icdeg}(F)$ from Hoon Hong and
-Jing Yang, *Subresultant of several univariate polynomials* (`arXiv:2112.15370v1`), under
+Jing Yang, *Subresultant of several univariate polynomials* (`arXiv:2112.15370v4`), under
 standard Lean axioms:
 
 - **Vandermonde determinant identities**: `det_vandermonde_snoc` and
@@ -42,7 +42,7 @@ standard Lean axioms:
 
 ## Source correspondence
 
-- Specification file: `paper.tex` (`arXiv:2112.15370v1`)
+- Specification file: `paper.tex` (`arXiv:2112.15370v4`)
 - , : `lem_part_a`,
   `subresultantPoly_icdeg_eq`.
 

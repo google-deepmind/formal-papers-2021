@@ -2,7 +2,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Matija Bucić and Amir Khamseh,
-"The (t-1)-chromatic Ramsey number for paths", arXiv:2101.00779 (v1),
+"The (t-1)-chromatic Ramsey number for paths", arXiv:2101.00779 (v2),
 https://arxiv.org/abs/2101.00779. Original paper copyright (c) 2021 the authors,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode, Section 5).
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 
 Formalization of the lower bound $p(\ell_1, \dots, \ell_t) \ge s(\ell_1, \dots, \ell_t)$ in
 the non-stabilizing regime $\ell_t < p(\ell_1, \dots, \ell_{t-1})$ from Subsection 3.1 of Matija
-Bucić and Amir Khamseh, *The $(t-1)$-chromatic Ramsey number for paths* (`arXiv:2101.00779v1`).
+Bucić and Amir Khamseh, *The $(t-1)$-chromatic Ramsey number for paths* (`arXiv:2101.00779v2`).
 
 ## Main declarations
 

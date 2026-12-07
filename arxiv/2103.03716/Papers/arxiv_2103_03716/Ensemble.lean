@@ -25,7 +25,7 @@ epistemic variance, and coordinate-evaluation scaling bounds for continuous regr
 ensembles (`TreeEnsemble`) from Aldeghi, Häse, Hickman, Tamblyn, and Aspuru-Guzik, *Golem: An
 algorithm for robust experiment and process optimization* (`arXiv:2103.03716v2`, Section III and
 Supplementary Information Sections S.1.A, S.1.D–S.1.F). All results hold under standard Lean axioms
-inside `namespace Papers.«arxiv-2103.03716»`.
+inside `namespace Papers.arxiv_2103_03716`.
 -/
 
 public section
@@ -68,7 +68,7 @@ namespace TreeEnsemble
 always nonnegative. -/
 theorem acrossTreeVariance_nonneg {D : ℕ} (E : TreeEnsemble D) (ν : Fin D → Measure ℝ) :
     0 ≤ E.acrossTreeVariance ν := by
-  rw [acrossTreeVariance_def]
+  rw [E.acrossTreeVariance_def]
   exact mul_nonneg (inv_nonneg.mpr (Nat.cast_nonneg _)) (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _)
 
 /-- Every continuous tree ensemble prediction function is Borel measurable on $\mathbb{R}^D$. -/

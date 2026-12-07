@@ -26,7 +26,7 @@ import TauCeti.Analysis.Normed.Lp.Basic
 Formalization of Remark `\label{rem:algphilog}` and the finite-difference M-matrix gradient
 operator from Section 5 of Ghilli, Lorenz, and Resmerita,
 *Nonconvex flexible sparsity regularization: theory and monotone numerical schemes*
-(`arXiv:2111.06281v2`).
+(`arXiv:2111.06281v1`).
 
 ## Main declarations
 
@@ -54,7 +54,7 @@ operator from Section 5 of Ghilli, Lorenz, and Resmerita,
 
 ## Source correspondence
 
-Read against `Arxiv2.tex` (`arXiv:2111.06281v2`, Section 5):
+Read against `Arxiv2.tex` (`arXiv:2111.06281v1`, Section 5):
 
 * `\label{rem:algphilog}` (lines 901–911): `regObjEpsLog`, `summable_log_psiEps_sq`,
   `logFactorSeq`, `logFactorLinf`, `logFactorOp`, `existsUnique_monotoneLogStep`.

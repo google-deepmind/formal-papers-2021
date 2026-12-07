@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tyler Sypherd, Richard Nock, Lalitha
-   Sankar, "Being Properly Improper", arXiv:2106.09920 (v1), https://arxiv.org/abs/2106.09920.
+   Sankar, "Being Properly Improper", arXiv:2106.09920 (v2), https://arxiv.org/abs/2106.09920.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -38,7 +38,7 @@ Formalizes the concrete logistic instantiation of `genBOOST`, counterexamples re
 literal edge discrepancy display `(729)` and one-sided curvature assumption `(O2)`, unbounded
 global second derivative of the `α`-loss surrogate for `α > 2`, and the band-local convergence
 theorem `genBOOST_alphaLoss_band` for `α ≥ 2.7` with its concrete `α = 3` instantiation, from
-Sypherd, Nock, and Sankar, *Being Properly Improper* (`arXiv:2106.09920v1`), under standard Lean
+Sypherd, Nock, and Sankar, *Being Properly Improper* (`arXiv:2106.09920v2`), under standard Lean
 axioms.
 -/
 

@@ -77,7 +77,7 @@ algebras live in `Papers.arxiv_2105_06797.ClassificationTables`):
   the printed bracket entries fail the right Leibniz identity (or prescribe contradictory values).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_06797
 
@@ -143,6 +143,47 @@ instance : SMul (ZMod 2) FiliformF2Counterexample where
     c • a = ⟨c * a.x1, c * a.x2, c * a.x3, c * a.x4,
       c * a.x5, c * a.x6, c * a.x7, c * a.x8⟩ := rfl
 
+@[simp] theorem zero_x1 : (0 : FiliformF2Counterexample).x1 = 0 := rfl
+@[simp] theorem zero_x2 : (0 : FiliformF2Counterexample).x2 = 0 := rfl
+@[simp] theorem zero_x3 : (0 : FiliformF2Counterexample).x3 = 0 := rfl
+@[simp] theorem zero_x4 : (0 : FiliformF2Counterexample).x4 = 0 := rfl
+@[simp] theorem zero_x5 : (0 : FiliformF2Counterexample).x5 = 0 := rfl
+@[simp] theorem zero_x6 : (0 : FiliformF2Counterexample).x6 = 0 := rfl
+@[simp] theorem zero_x7 : (0 : FiliformF2Counterexample).x7 = 0 := rfl
+@[simp] theorem zero_x8 : (0 : FiliformF2Counterexample).x8 = 0 := rfl
+@[simp] theorem add_x1 (a b : FiliformF2Counterexample) : (a + b).x1 = a.x1 + b.x1 := rfl
+@[simp] theorem add_x2 (a b : FiliformF2Counterexample) : (a + b).x2 = a.x2 + b.x2 := rfl
+@[simp] theorem add_x3 (a b : FiliformF2Counterexample) : (a + b).x3 = a.x3 + b.x3 := rfl
+@[simp] theorem add_x4 (a b : FiliformF2Counterexample) : (a + b).x4 = a.x4 + b.x4 := rfl
+@[simp] theorem add_x5 (a b : FiliformF2Counterexample) : (a + b).x5 = a.x5 + b.x5 := rfl
+@[simp] theorem add_x6 (a b : FiliformF2Counterexample) : (a + b).x6 = a.x6 + b.x6 := rfl
+@[simp] theorem add_x7 (a b : FiliformF2Counterexample) : (a + b).x7 = a.x7 + b.x7 := rfl
+@[simp] theorem add_x8 (a b : FiliformF2Counterexample) : (a + b).x8 = a.x8 + b.x8 := rfl
+@[simp] theorem neg_x1 (a : FiliformF2Counterexample) : (-a).x1 = -a.x1 := rfl
+@[simp] theorem neg_x2 (a : FiliformF2Counterexample) : (-a).x2 = -a.x2 := rfl
+@[simp] theorem neg_x3 (a : FiliformF2Counterexample) : (-a).x3 = -a.x3 := rfl
+@[simp] theorem neg_x4 (a : FiliformF2Counterexample) : (-a).x4 = -a.x4 := rfl
+@[simp] theorem neg_x5 (a : FiliformF2Counterexample) : (-a).x5 = -a.x5 := rfl
+@[simp] theorem neg_x6 (a : FiliformF2Counterexample) : (-a).x6 = -a.x6 := rfl
+@[simp] theorem neg_x7 (a : FiliformF2Counterexample) : (-a).x7 = -a.x7 := rfl
+@[simp] theorem neg_x8 (a : FiliformF2Counterexample) : (-a).x8 = -a.x8 := rfl
+@[simp] theorem sub_x1 (a b : FiliformF2Counterexample) : (a - b).x1 = a.x1 - b.x1 := rfl
+@[simp] theorem sub_x2 (a b : FiliformF2Counterexample) : (a - b).x2 = a.x2 - b.x2 := rfl
+@[simp] theorem sub_x3 (a b : FiliformF2Counterexample) : (a - b).x3 = a.x3 - b.x3 := rfl
+@[simp] theorem sub_x4 (a b : FiliformF2Counterexample) : (a - b).x4 = a.x4 - b.x4 := rfl
+@[simp] theorem sub_x5 (a b : FiliformF2Counterexample) : (a - b).x5 = a.x5 - b.x5 := rfl
+@[simp] theorem sub_x6 (a b : FiliformF2Counterexample) : (a - b).x6 = a.x6 - b.x6 := rfl
+@[simp] theorem sub_x7 (a b : FiliformF2Counterexample) : (a - b).x7 = a.x7 - b.x7 := rfl
+@[simp] theorem sub_x8 (a b : FiliformF2Counterexample) : (a - b).x8 = a.x8 - b.x8 := rfl
+@[simp] theorem smul_x1 (c : ZMod 2) (a : FiliformF2Counterexample) : (c • a).x1 = c * a.x1 := rfl
+@[simp] theorem smul_x2 (c : ZMod 2) (a : FiliformF2Counterexample) : (c • a).x2 = c * a.x2 := rfl
+@[simp] theorem smul_x3 (c : ZMod 2) (a : FiliformF2Counterexample) : (c • a).x3 = c * a.x3 := rfl
+@[simp] theorem smul_x4 (c : ZMod 2) (a : FiliformF2Counterexample) : (c • a).x4 = c * a.x4 := rfl
+@[simp] theorem smul_x5 (c : ZMod 2) (a : FiliformF2Counterexample) : (c • a).x5 = c * a.x5 := rfl
+@[simp] theorem smul_x6 (c : ZMod 2) (a : FiliformF2Counterexample) : (c • a).x6 = c * a.x6 := rfl
+@[simp] theorem smul_x7 (c : ZMod 2) (a : FiliformF2Counterexample) : (c • a).x7 = c * a.x7 := rfl
+@[simp] theorem smul_x8 (c : ZMod 2) (a : FiliformF2Counterexample) : (c • a).x8 = c * a.x8 := rfl
+
 instance : AddCommGroup FiliformF2Counterexample where
   add_assoc a b c := by ext <;> simp [add_assoc]
   zero_add a := by ext <;> simp
@@ -190,6 +231,23 @@ instance : Bracket FiliformF2Counterexample FiliformF2Counterexample where
           (a.x3 * b.x5 - a.x5 * b.x3)
         x8 := (a.x1 * b.x7 - a.x7 * b.x1) + (a.x3 * b.x6 - a.x6 * b.x3) +
           (a.x4 * b.x5 - a.x5 * b.x4) } := rfl
+
+@[simp] theorem bracket_x1 (a b : FiliformF2Counterexample) : ⁅a, b⁆.x1 = 0 := rfl
+@[simp] theorem bracket_x2 (a b : FiliformF2Counterexample) : ⁅a, b⁆.x2 = 0 := rfl
+@[simp] theorem bracket_x3 (a b : FiliformF2Counterexample) :
+    ⁅a, b⁆.x3 = a.x1 * b.x2 - a.x2 * b.x1 := rfl
+@[simp] theorem bracket_x4 (a b : FiliformF2Counterexample) :
+    ⁅a, b⁆.x4 = (a.x1 * b.x3 - a.x3 * b.x1) + (a.x2 * b.x3 - a.x3 * b.x2) := rfl
+@[simp] theorem bracket_x5 (a b : FiliformF2Counterexample) :
+    ⁅a, b⁆.x5 = (a.x1 * b.x4 - a.x4 * b.x1) + (a.x2 * b.x4 - a.x4 * b.x2) := rfl
+@[simp] theorem bracket_x6 (a b : FiliformF2Counterexample) :
+    ⁅a, b⁆.x6 = (a.x2 * b.x5 - a.x5 * b.x2) + (a.x3 * b.x4 - a.x4 * b.x3) := rfl
+@[simp] theorem bracket_x7 (a b : FiliformF2Counterexample) :
+    ⁅a, b⁆.x7 = (a.x1 * b.x6 - a.x6 * b.x1) + (a.x2 * b.x6 - a.x6 * b.x2) +
+      (a.x3 * b.x5 - a.x5 * b.x3) := rfl
+@[simp] theorem bracket_x8 (a b : FiliformF2Counterexample) :
+    ⁅a, b⁆.x8 = (a.x1 * b.x7 - a.x7 * b.x1) + (a.x3 * b.x6 - a.x6 * b.x3) +
+      (a.x4 * b.x5 - a.x5 * b.x4) := rfl
 
 private theorem zmod2_mul_self (a : ZMod 2) : a * a = a := by
   revert a; decide
@@ -635,6 +693,12 @@ instance : SMul F (NullFiliformModel F n) where smul c a := ⟨c • a.vec⟩
 @[simp] private lemma sub_def (a b : NullFiliformModel F n) : a - b = ⟨a.vec - b.vec⟩ := rfl
 @[simp] private lemma smul_def (c : F) (a : NullFiliformModel F n) : c • a = ⟨c • a.vec⟩ := rfl
 
+@[simp] theorem add_vec (a b : NullFiliformModel F n) : (a + b).vec = a.vec + b.vec := rfl
+@[simp] theorem zero_vec : (0 : NullFiliformModel F n).vec = 0 := rfl
+@[simp] theorem neg_vec (a : NullFiliformModel F n) : (-a).vec = -a.vec := rfl
+@[simp] theorem sub_vec (a b : NullFiliformModel F n) : (a - b).vec = a.vec - b.vec := rfl
+@[simp] theorem smul_vec (c : F) (a : NullFiliformModel F n) : (c • a).vec = c • a.vec := rfl
+
 instance : AddCommGroup (NullFiliformModel F n) where
   add_assoc a b c := by ext i; exact add_assoc (a.vec i) (b.vec i) (c.vec i)
   zero_add a := by ext i; exact zero_add (a.vec i)
@@ -660,6 +724,11 @@ instance : Bracket (NullFiliformModel F n) (NullFiliformModel F n) where
 @[simp] private lemma bracket_def (a b : NullFiliformModel F n) :
     ⁅a, b⁆ =
       ⟨fun i ↦ if h : i.val = 0 then 0 else a.vec ⟨i.val - 1, by omega⟩ * b.vec ⟨0, by omega⟩⟩ :=
+  rfl
+
+@[simp] theorem bracket_vec (a b : NullFiliformModel F n) :
+    ⁅a, b⁆.vec =
+      fun i ↦ if h : i.val = 0 then 0 else a.vec ⟨i.val - 1, by omega⟩ * b.vec ⟨0, by omega⟩ :=
   rfl
 
 instance : RightLeibnizRing (NullFiliformModel F n) where
@@ -924,6 +993,22 @@ instance : SMul F (Heisenberg3 F) where smul c a := ⟨c * a.x1, c * a.x2, c * a
 @[simp] private lemma smul_def (c : F) (a : Heisenberg3 F) :
     c • a = ⟨c * a.x1, c * a.x2, c * a.x3⟩ := rfl
 
+@[simp] theorem zero_x1 : (0 : Heisenberg3 F).x1 = 0 := rfl
+@[simp] theorem zero_x2 : (0 : Heisenberg3 F).x2 = 0 := rfl
+@[simp] theorem zero_x3 : (0 : Heisenberg3 F).x3 = 0 := rfl
+@[simp] theorem add_x1 (a b : Heisenberg3 F) : (a + b).x1 = a.x1 + b.x1 := rfl
+@[simp] theorem add_x2 (a b : Heisenberg3 F) : (a + b).x2 = a.x2 + b.x2 := rfl
+@[simp] theorem add_x3 (a b : Heisenberg3 F) : (a + b).x3 = a.x3 + b.x3 := rfl
+@[simp] theorem neg_x1 (a : Heisenberg3 F) : (-a).x1 = -a.x1 := rfl
+@[simp] theorem neg_x2 (a : Heisenberg3 F) : (-a).x2 = -a.x2 := rfl
+@[simp] theorem neg_x3 (a : Heisenberg3 F) : (-a).x3 = -a.x3 := rfl
+@[simp] theorem sub_x1 (a b : Heisenberg3 F) : (a - b).x1 = a.x1 - b.x1 := rfl
+@[simp] theorem sub_x2 (a b : Heisenberg3 F) : (a - b).x2 = a.x2 - b.x2 := rfl
+@[simp] theorem sub_x3 (a b : Heisenberg3 F) : (a - b).x3 = a.x3 - b.x3 := rfl
+@[simp] theorem smul_x1 (c : F) (a : Heisenberg3 F) : (c • a).x1 = c * a.x1 := rfl
+@[simp] theorem smul_x2 (c : F) (a : Heisenberg3 F) : (c • a).x2 = c * a.x2 := rfl
+@[simp] theorem smul_x3 (c : F) (a : Heisenberg3 F) : (c • a).x3 = c * a.x3 := rfl
+
 instance : AddCommGroup (Heisenberg3 F) where
   add_assoc a b c := by ext <;> simp [add_assoc]
   zero_add a := by ext <;> simp
@@ -947,6 +1032,11 @@ instance : Bracket (Heisenberg3 F) (Heisenberg3 F) where
 
 @[simp] private lemma bracket_def (a b : Heisenberg3 F) :
     ⁅a, b⁆ = ⟨0, 0, a.x2 * b.x1 - a.x1 * b.x2⟩ := rfl
+
+@[simp] theorem bracket_x1 (a b : Heisenberg3 F) : ⁅a, b⁆.x1 = 0 := rfl
+@[simp] theorem bracket_x2 (a b : Heisenberg3 F) : ⁅a, b⁆.x2 = 0 := rfl
+@[simp] theorem bracket_x3 (a b : Heisenberg3 F) :
+    ⁅a, b⁆.x3 = a.x2 * b.x1 - a.x1 * b.x2 := rfl
 
 instance : RightLeibnizRing (Heisenberg3 F) where
   add_lie a b c := by ext <;> simp; ring
@@ -1126,7 +1216,8 @@ instance : Zero (FiliformMu1Zero F) where zero := ⟨0, 0, 0, 0⟩
 instance : Neg (FiliformMu1Zero F) where neg a := ⟨-a.x1, -a.x2, -a.x3, -a.x4⟩
 instance : Sub (FiliformMu1Zero F) where
   sub a b := ⟨a.x1 - b.x1, a.x2 - b.x2, a.x3 - b.x3, a.x4 - b.x4⟩
-instance : SMul F (FiliformMu1Zero F) where smul c a := ⟨c * a.x1, c * a.x2, c * a.x3, c * a.x4⟩
+instance : SMul F (FiliformMu1Zero F) where
+  smul c a := ⟨c * a.x1, c * a.x2, c * a.x3, c * a.x4⟩
 
 @[simp] private lemma add_def (a b : FiliformMu1Zero F) :
     a + b = ⟨a.x1 + b.x1, a.x2 + b.x2, a.x3 + b.x3, a.x4 + b.x4⟩ := rfl
@@ -1136,6 +1227,27 @@ instance : SMul F (FiliformMu1Zero F) where smul c a := ⟨c * a.x1, c * a.x2, c
     a - b = ⟨a.x1 - b.x1, a.x2 - b.x2, a.x3 - b.x3, a.x4 - b.x4⟩ := rfl
 @[simp] private lemma smul_def (c : F) (a : FiliformMu1Zero F) :
     c • a = ⟨c * a.x1, c * a.x2, c * a.x3, c * a.x4⟩ := rfl
+
+@[simp] theorem zero_x1 : (0 : FiliformMu1Zero F).x1 = 0 := rfl
+@[simp] theorem zero_x2 : (0 : FiliformMu1Zero F).x2 = 0 := rfl
+@[simp] theorem zero_x3 : (0 : FiliformMu1Zero F).x3 = 0 := rfl
+@[simp] theorem zero_x4 : (0 : FiliformMu1Zero F).x4 = 0 := rfl
+@[simp] theorem add_x1 (a b : FiliformMu1Zero F) : (a + b).x1 = a.x1 + b.x1 := rfl
+@[simp] theorem add_x2 (a b : FiliformMu1Zero F) : (a + b).x2 = a.x2 + b.x2 := rfl
+@[simp] theorem add_x3 (a b : FiliformMu1Zero F) : (a + b).x3 = a.x3 + b.x3 := rfl
+@[simp] theorem add_x4 (a b : FiliformMu1Zero F) : (a + b).x4 = a.x4 + b.x4 := rfl
+@[simp] theorem neg_x1 (a : FiliformMu1Zero F) : (-a).x1 = -a.x1 := rfl
+@[simp] theorem neg_x2 (a : FiliformMu1Zero F) : (-a).x2 = -a.x2 := rfl
+@[simp] theorem neg_x3 (a : FiliformMu1Zero F) : (-a).x3 = -a.x3 := rfl
+@[simp] theorem neg_x4 (a : FiliformMu1Zero F) : (-a).x4 = -a.x4 := rfl
+@[simp] theorem sub_x1 (a b : FiliformMu1Zero F) : (a - b).x1 = a.x1 - b.x1 := rfl
+@[simp] theorem sub_x2 (a b : FiliformMu1Zero F) : (a - b).x2 = a.x2 - b.x2 := rfl
+@[simp] theorem sub_x3 (a b : FiliformMu1Zero F) : (a - b).x3 = a.x3 - b.x3 := rfl
+@[simp] theorem sub_x4 (a b : FiliformMu1Zero F) : (a - b).x4 = a.x4 - b.x4 := rfl
+@[simp] theorem smul_x1 (c : F) (a : FiliformMu1Zero F) : (c • a).x1 = c * a.x1 := rfl
+@[simp] theorem smul_x2 (c : F) (a : FiliformMu1Zero F) : (c • a).x2 = c * a.x2 := rfl
+@[simp] theorem smul_x3 (c : F) (a : FiliformMu1Zero F) : (c • a).x3 = c * a.x3 := rfl
+@[simp] theorem smul_x4 (c : F) (a : FiliformMu1Zero F) : (c • a).x4 = c * a.x4 := rfl
 
 instance : AddCommGroup (FiliformMu1Zero F) where
   add_assoc a b c := by ext <;> simp [add_assoc]
@@ -1160,6 +1272,11 @@ instance : Bracket (FiliformMu1Zero F) (FiliformMu1Zero F) where
 
 @[simp] private lemma bracket_def (a b : FiliformMu1Zero F) :
     ⁅a, b⁆ = ⟨0, 0, a.x2 * b.x1, a.x3 * b.x1⟩ := rfl
+
+@[simp] theorem bracket_x1 (a b : FiliformMu1Zero F) : ⁅a, b⁆.x1 = 0 := rfl
+@[simp] theorem bracket_x2 (a b : FiliformMu1Zero F) : ⁅a, b⁆.x2 = 0 := rfl
+@[simp] theorem bracket_x3 (a b : FiliformMu1Zero F) : ⁅a, b⁆.x3 = a.x2 * b.x1 := rfl
+@[simp] theorem bracket_x4 (a b : FiliformMu1Zero F) : ⁅a, b⁆.x4 = a.x3 * b.x1 := rfl
 
 instance : RightLeibnizRing (FiliformMu1Zero F) where
   add_lie a b c := by ext <;> simp <;> ring

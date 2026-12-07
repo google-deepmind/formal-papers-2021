@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Stephan Mohr, Yuji Nakatsukasa, Carolina
    Urzúa-Torres, "Full operator preconditioning and the accuracy of solving linear systems",
-   arXiv:2105.07963v2, https://arxiv.org/abs/2105.07963v2, DOI:
+   arXiv:2105.07963v1, https://arxiv.org/abs/2105.07963v1, DOI:
    https://doi.org/10.1093/imanum/drad104. Original paper copyright (c) 2024 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -25,7 +25,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 Formalization of the fourth-order weak formulation and continuous boundary-corrected four-fold
 integration preconditioner `R : L²(-1, 1) →L[ℝ] H²₀(-1, 1)` from Section 5.1–5.2 of
 Mohr, Nakatsukasa, and Urzúa-Torres, *Full operator preconditioning and the accuracy of solving
-linear systems* (`arXiv:2105.07963v2`, `main_plain.tex`, lines
+linear systems* (`arXiv:2105.07963v1`, `main_plain.tex`, lines
 1366–1598):
 
 1. **Weak fourth-order formulation & biharmonic coercivity (Sec. 5.1, `eq:pdefourth`)**:

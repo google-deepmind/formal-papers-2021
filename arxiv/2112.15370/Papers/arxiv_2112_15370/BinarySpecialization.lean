@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hoon Hong, Jing Yang, "Subresultant of
-   several univariate polynomials", arXiv:2112.15370 (v1), https://arxiv.org/abs/2112.15370.
+   several univariate polynomials", arXiv:2112.15370 (v4), https://arxiv.org/abs/2112.15370.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 # Classical Binary Specialization of Multi-Polynomial Subresultants
 
 This module formalizes the binary specialization ($t = 1$) remark from Hoon Hong and Jing Yang,
-*Subresultant of several univariate polynomials* (`arXiv:2112.15370v1`), under standard Lean axioms,
+*Subresultant of several univariate polynomials* (`arXiv:2112.15370v4`), under standard Lean axioms,
 bridging the multi-polynomial subresultant $S_{(d_0 - i)}(F_0, F_1)$ and principal subresultant
 $s_{(d_0 - i)}(F_0, F_1)$ to the canonical `TauCeti` binary subresultant `Polynomial.subresultant`
 and principal subresultant coefficient `Polynomial.psc`:
@@ -39,7 +39,7 @@ and principal subresultant coefficient `Polynomial.psc`:
 
 ## Source correspondence
 
-- Specification file: `paper.tex` (`arXiv:2112.15370v1`)
+- Specification file: `paper.tex` (`arXiv:2112.15370v4`)
 -  (binary specialization remark):
   `binary_subresultantPoly_eq_subresultant` and `binary_subresultant_eq_psc`.
 

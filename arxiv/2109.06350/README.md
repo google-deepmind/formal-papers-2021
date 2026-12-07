@@ -1,5 +1,7 @@
 # Controlling Unknown Linear Dynamics with Bounded Multiplicative Regret
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the adaptive finite-horizon stochastic linear-quadratic control problem
 and bounded multiplicative regret theorem of Carruth, Eggl, Fefferman, Rowley, and Weber
 (`arXiv:2109.06350`).
@@ -95,7 +97,7 @@ counterexample and sharp amended bound in `Papers/arxiv_2109_06350/ErrataCounter
 - **Title**: *Controlling unknown linear dynamics with bounded multiplicative regret*
 - **Author(s)**: Jacob Carruth, Maximilian F. Eggl, Charles Fefferman, Clarence W. Rowley, Melanie Weber
 - **Copyright**: Copyright © 2022 Jacob Carruth, Maximilian F. Eggl, Charles Fefferman, Clarence W. Rowley, Melanie Weber (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.06350 (`arXiv:2109.06350`); DOI: https://doi.org/10.4171/rmi/1377; Revista Matemática Iberoamericana
+- **Source**: https://arxiv.org/abs/2109.06350 (`arXiv:2109.06350v1`); DOI: https://doi.org/10.4171/rmi/1377; Revista Matemática Iberoamericana
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

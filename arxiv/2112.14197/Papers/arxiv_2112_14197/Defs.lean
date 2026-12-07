@@ -29,7 +29,7 @@ import Mathlib.Probability.ProbabilityMassFunction.Constructions
 # Foundations for Twins in Finite and Random Words
 
 Foundational definitions and elementary properties for Dudek–Grytczuk–Ruciński, *Long twins in
-random words* (`arXiv:2112.14197v1`), covering:
+random words* (`arXiv:2112.14197v3`), covering:
 
 1. **Deterministic $r$-twins and extremal functions**:
    `IsRTwinFamily`, `HasRTwins`, `maxTwinLen` ($t^{(r)}(w)$ and $t(w) = t^{(2)}(w)$), and
@@ -61,7 +61,7 @@ random words* (`arXiv:2112.14197v1`), covering:
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2112.14197v1`):
+- `main.tex` (`arXiv:2112.14197v3`):
   - Section 1 (`sec:intro`): `IsRTwinFamily`, `HasRTwins`, `maxTwinLen`, `minMaxTwinLen`.
   - Section 2 (`sec:random-models`): `binomialWordPMF`, `binomialWordMeasure`,
     `uniformWordMeasure`, `fixedCountWords`, `fixedCountWordMeasure`,

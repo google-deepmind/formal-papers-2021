@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Seunghyun Kim, Liam Madden, Emiliano
    Dall'Anese, "Online Stochastic Gradient Methods Under Sub-Weibull Noise and the
-   Polyak-{\L}ojasiewicz Condition", arXiv:2108.03285 (v1), https://arxiv.org/abs/2108.03285,
+   Polyak-{\L}ojasiewicz Condition", arXiv:2108.03285 (v2), https://arxiv.org/abs/2108.03285,
    DOI: https://doi.org/10.1109/CDC51059.2022.9993166. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -22,7 +22,7 @@ import Mathlib.Data.Set.Basic
 
 Formalization of Section 2.1 ("Modeling and Definitions") and the deterministic/pathwise descent
 inequalities of Sections 3.3 and 4 of Kim, Madden, and Dall'Anese, *Online Stochastic Gradient
-Methods Under Sub-Weibull Noise and the Polyak-Łojasiewicz Condition* (`arXiv:2108.03285v1`).
+Methods Under Sub-Weibull Noise and the Polyak-Łojasiewicz Condition* (`arXiv:2108.03285v2`).
 
 ## Main declarations
 
@@ -47,17 +47,14 @@ Methods Under Sub-Weibull Noise and the Polyak-Łojasiewicz Condition* (`arXiv:2
 
 ## Source correspondence
 
-* Assumption 1 (`\label{as:f}`), Eq. (`\label{eq:smooth_def}`): `HasSmoothGradOn` and
-  `HasSmoothGradOn.descent_le`.
-* Assumption 2 (`\label{as:g}`): `IsProperConvexLsc`.
-* Assumption 3 (`\label{as:bounded_optimal}`): `HasBoundedOptimalOn`.
-* Eqs. (`\label{eq:variability_optimal}`), (`\label{eq:variability}`): `optimalVariation`,
-  `pointwiseVariation`, `uniformVariation`, `totalVariation`, `pointwiseTotalVariation`,
-  `supTotalVariation`.
-* Definition 1 (`\label{as:def_PL}`, `\label{eq:pl}`): `IsPolyakLojasiewiczOn`.
-* Definition 2 (`\label{as:def_proxPL}`, `\label{eq:prox_pl}`, `\label{eq:defA}`):
-  `proxPLQuantity` and `IsProximalPLOn`.
-* Section 3.2 examples (`\label{sec:errormodel}`): `hasSmoothGradOn_half_norm_sq_sub`,
+* Assumption 1, Eq. (2): `HasSmoothGradOn` and `HasSmoothGradOn.descent_le`.
+* Assumption 2: `IsProperConvexLsc`.
+* Assumption 3: `HasBoundedOptimalOn`.
+* Eqs. (3), (4): `optimalVariation`, `pointwiseVariation`, `uniformVariation`, `totalVariation`,
+  `pointwiseTotalVariation`, `supTotalVariation`.
+* Definition 1, Eq. (5): `IsPolyakLojasiewiczOn`.
+* Definition 2, Eqs. (6), (7): `proxPLQuantity` and `IsProximalPLOn`.
+* Section 3.2 examples: `hasSmoothGradOn_half_norm_sq_sub`,
   `isPolyakLojasiewiczOn_half_norm_sq_sub`, `isPolyakLojasiewiczOn_plNonconvexWitness`.
 
 ## Formalization Notes
@@ -65,9 +62,10 @@ Methods Under Sub-Weibull Noise and the Polyak-Łojasiewicz Condition* (`arXiv:2
 In the proof of Theorem 4.1 (`paper_CDC.tex`, lines 768–778), bounding
 `\frac{1}{2L} |\mathcal{A}_{g_t}(x_t, 1/L) - \tilde{\mathcal{A}}_{g_t}(x_t, 1/L)| \le \|e_t\| D`
 applies an upper bound `A \le \Phi(x_{t+1})` inside an absolute value `|A - B|`. Using both the
-inexact proximal iterate `x_{t+1}` and the exact proximal point `y^* = \mathrm{prox}_{g_t/L}(x_t
-- \nabla f_t(x_t)/L) \in D` yields both `A - B \le \|e_t\| D` and `B - A \le \|e_t\| D`,
-establishing `opgm_perturbation_le` rigorously.
+inexact proximal iterate `x_{t+1}` and the exact proximal point
+`y^* = \mathrm{prox}_{g_t/L}(x_t - \nabla f_t(x_t)/L)` with `‖x_{t+1} - x_t‖ ≤ D_diam` and
+`‖y^* - x_t‖ ≤ D_diam` (automatic whenever `dom(g_t) ⊆ D` or `y^* ∈ D`) yields both
+`A - B \le \|e_t\| D` and `B - A \le \|e_t\| D`, establishing `opgm_perturbation_le` rigorously.
 -/
 
 public section
@@ -80,7 +78,7 @@ namespace Papers.arxiv_2108_03285
 
 section ModelingDefinitions
 
-/-- **Assumption 1** (`\label{as:f}`): `f : H → ℝ` is differentiable on `D` with gradient field
+/-- **Assumption 1**: `f : H → ℝ` is differentiable on `D` with gradient field
 `grad : H → H` that is `L`-Lipschitz on `D` (`L > 0`). -/
 def HasSmoothGradOn {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     (D : Set H) (L : ℝ) (f : H → ℝ) (grad : H → H) : Prop :=
@@ -107,7 +105,7 @@ theorem HasSmoothGradOn.pos {H : Type*} [NormedAddCommGroup H] [InnerProductSpac
     {D : Set H} {L : ℝ} {f : H → ℝ} {grad : H → H}
     (hf : HasSmoothGradOn D L f grad) : 0 < L := hf.1
 
-/-- **Quadratic descent lemma on a convex domain** (`\label{eq:smooth_def}`): if `D` is convex
+/-- **Quadratic descent lemma on a convex domain** (Eq. (2)): if `D` is convex
 and `HasSmoothGradOn D L f grad`, then for all `x, y ∈ D`,
 `f y ≤ f x + ⟪grad x, y - x⟫ + L / 2 * ‖y - x‖ ^ 2`. -/
 theorem HasSmoothGradOn.descent_le {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -156,7 +154,7 @@ theorem HasSmoothGradOn.descent_le {H : Type*} [NormedAddCommGroup H] [InnerProd
   have hB1 : B 1 = f x + ⟪grad x, y - x⟫ + L / 2 * ‖y - x‖ ^ 2 := by simp [B]; ring
   rwa [hφ1, hB1] at hle
 
-/-- **Assumption 2** (`\label{as:g}`): proper, convex-epigraph, lower semicontinuous extended-real
+/-- **Assumption 2**: proper, convex-epigraph, lower semicontinuous extended-real
 regularizer `g : H → EReal`. -/
 def IsProperConvexLsc {H : Type*} [TopologicalSpace H] [AddCommMonoid H] [Module ℝ H]
     (g : H → EReal) : Prop :=
@@ -175,7 +173,7 @@ theorem isProperConvexLsc_iff {H : Type*} [TopologicalSpace H] [AddCommMonoid H]
     IsProperConvexLsc g ↔
       TauCeti.IsProper g ∧ Convex ℝ {p : H × ℝ | g p.1 ≤ p.2} ∧ LowerSemicontinuous g := by rfl
 
-/-- **Assumption 3** (`\label{as:bounded_optimal}`): `F` attains a finite minimum value `FStar`
+/-- **Assumption 3**: `F` attains a finite minimum value `FStar`
 at some point `xStar ∈ D`. -/
 def HasBoundedOptimalOn {H : Type*} (D : Set H) (F : H → ℝ) (FStar : ℝ) : Prop :=
   ∃ xStar ∈ D, F xStar = FStar ∧ ∀ x ∈ D, FStar ≤ F x
@@ -210,7 +208,7 @@ section VariabilityMetrics
 
 variable {H : Type*}
 
-/-- Change in optimal value `σ_t := |F_t^* - F_{t-1}^*|` (`\label{eq:variability_optimal}`). -/
+/-- Change in optimal value `σ_t := |F_t^* - F_{t-1}^*|` (Eq. (3)). -/
 def optimalVariation (FStar : ℕ → ℝ) (t : ℕ) : ℝ :=
   |FStar t - FStar (t - 1)|
 
@@ -234,8 +232,7 @@ theorem pointwiseVariation_def (F : ℕ → H → ℝ) (t : ℕ) (x : H) :
 theorem pointwiseVariation_nonneg (F : ℕ → H → ℝ) (t : ℕ) (x : H) :
     0 ≤ pointwiseVariation F t x := abs_nonneg _
 
-/-- Uniform temporal variation `φ_t := \sup_{x ∈ D} |F_t(x) - F_{t-1}(x)|`
-(`\label{eq:variability}`). -/
+/-- Uniform temporal variation `φ_t := \sup_{x ∈ D} |F_t(x) - F_{t-1}(x)|` (Eq. (4)). -/
 def uniformVariation (F : ℕ → H → ℝ) (D : Set H) (t : ℕ) : ℝ :=
   sSup (pointwiseVariation F t '' D)
 
@@ -321,7 +318,7 @@ end VariabilityMetrics
 
 section PolyakLojasiewiczConditions
 
-/-- **Definition 1** (`\label{as:def_PL}`, `\label{eq:pl}`): Polyak–Łojasiewicz condition on `D`:
+/-- **Definition 1** (Eq. (5)): Polyak–Łojasiewicz condition on `D`:
 `0 < μ` and `fStar ≤ f x ∧ 2 * μ * (f x - fStar) ≤ ‖grad x‖ ^ 2` for all `x ∈ D`. -/
 def IsPolyakLojasiewiczOn {E : Type*} [SeminormedAddCommGroup E]
     (D : Set E) (μ fStar : ℝ) (f : E → ℝ) (grad : E → E) : Prop :=
@@ -356,7 +353,7 @@ theorem IsPolyakLojasiewiczOn.of_tauCeti {E : Type*} [SeminormedAddCommGroup E]
 
 section ProximalPL
 
-/-- Proximal-gradient curvature quantity `\mathcal{A}_g(x, ξ)` (`\label{eq:defA}`):
+/-- Proximal-gradient curvature quantity `\mathcal{A}_g(x, ξ)` (Eq. (7)):
 `-(2 / ξ) * sInf {v | ∃ y, g y ≠ ⊤ ∧ v = ⟪v_grad, y - x⟫ + 1 / (2 * ξ) * ‖y - x‖ ^ 2 +
 (g y).toReal - (g x).toReal}`. -/
 def proxPLQuantity {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -371,7 +368,7 @@ theorem proxPLQuantity_def {H : Type*} [NormedAddCommGroup H] [InnerProductSpace
       -(2 / ξ) * sInf {v : ℝ | ∃ y : H, g y ≠ ⊤ ∧
         v = ⟪vGrad, y - x⟫ + 1 / (2 * ξ) * ‖y - x‖ ^ 2 + (g y).toReal - (g x).toReal} := by rfl
 
-/-- **Definition 2** (`\label{as:def_proxPL}`, `\label{eq:prox_pl}`): composite cost
+/-- **Definition 2** (Eq. (6)): composite cost
 `F(x) = f(x) + (g(x)).toReal` satisfies the proximal-PL condition on `D` with parameter `μ > 0`
 at scale `ξ > 0` if `2 * μ * (F x - FStar) ≤ proxPLQuantity g (grad x) x ξ` for all `x ∈ D`. -/
 def IsProximalPLOn {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -416,7 +413,7 @@ theorem moreau_term_eq_prox_surrogate {H : Type*} [NormedAddCommGroup H] [InnerP
   ring
 
 /-- Evaluation of `proxPLQuantity g v x (1 / L)` via `TauCeti.proximalMap` on a complete inner
-product space (`\label{eq:opgm2}`, `\label{eq:tildeA}`). -/
+product space (Eqs. (23), (24)). -/
 theorem proxPLQuantity_one_div_eq_proximalMap {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] {g : H → EReal}
     (hg : IsProperConvexLsc g) {L : ℝ} (hL : 0 < L) (v x : H) :
@@ -471,7 +468,7 @@ end PolyakLojasiewiczConditions
 
 section PathwiseRecursions
 
-/-- **One-step inexact gradient descent inequality** (`paper_CDC.tex`, Eq. 622):
+/-- **One-step inexact gradient descent inequality** (`paper_CDC.tex`, line 622):
 for `x_{t+1} = x_t - (1 / L) • (grad f x_t + e)`,
 `f x_{t+1} ≤ f x_t - 1 / (2 * L) * ‖grad f x_t‖ ^ 2 + 1 / (2 * L) * ‖e‖ ^ 2`. -/
 theorem ogd_step_descent {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -494,7 +491,7 @@ theorem ogd_step_descent {H : Type*} [NormedAddCommGroup H] [InnerProductSpace �
     ring
   linarith
 
-/-- **One-step pathwise regret recursion for inexact OGD** (`paper_CDC.tex`, Eq. 632):
+/-- **One-step pathwise regret recursion for inexact OGD** (`paper_CDC.tex`, line 632):
 `r_{t+1} ≤ (1 - μ / L) * r_t + 1 / (2 * L) * ‖e_t‖ ^ 2 + \tilde{ψ}_{t+1}(x_{t+1})`. -/
 theorem ogd_regret_step_pointwise_le {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     {D : Set H} {L μ : ℝ} {f : ℕ → H → ℝ}
@@ -556,7 +553,7 @@ theorem linear_recurrence_unravel {r a : ℕ → ℝ} {ζ : ℝ} (hζ : 0 ≤ ζ
       _ = ζ ^ (n + 1) * r 0 + ((∑ τ ∈ Finset.Icc 1 n, ζ ^ (n + 1 - τ) * a τ) + a (n + 1)) := by
           rw [hsum_eq, add_assoc]
 
-/-- **Unraveled pathwise regret bound for inexact OGD** (`\label{eq:randombound}`):
+/-- **Unraveled pathwise regret bound for inexact OGD** (Eq. (18)):
 for `0 ≤ 1 - μ / L`,
 `r t ≤ (1 - μ / L) ^ t * r 0 + ∑ τ ∈ Finset.Icc 1 t, (1 - μ / L) ^ (t - τ) *
   (1 / (2 * L) * ‖e (τ - 1)‖ ^ 2 + ψ τ)`. -/
@@ -582,21 +579,19 @@ theorem ogd_regret_unravel_le {H : Type*} [NormedAddCommGroup H] [InnerProductSp
   linarith
 
 /-- **Symmetric perturbation bound for the proximal-gradient curvature quantity**
-(`paper_CDC.tex`, Eqs. 758–778): on a complete inner product space, for `v = gradx + e` and
-`xNext = TauCeti.proximalMap g (1/L) (x - (1/L) • v)`, if both `xNext` and the exact proximal
-point `yStar = TauCeti.proximalMap g (1/L) (x - (1/L) • gradx)` lie in `D` of diameter `≤ D_diam`,
-then `1 / (2 * L) * |proxPLQuantity g gradx x (1 / L) - proxPLQuantity g v x (1 / L)| ≤
-  ‖e‖ * D_diam`. -/
+(`paper_CDC.tex`, lines 758–778): on a complete inner product space, for `v = gradx + e`,
+`xNext = TauCeti.proximalMap g (1/L) (x - (1/L) • v)`, and exact proximal point
+`yStar = TauCeti.proximalMap g (1/L) (x - (1/L) • gradx)`,
+`1 / (2 * L) * |proxPLQuantity g gradx x (1 / L) - proxPLQuantity g v x (1 / L)| ≤
+  ‖e‖ * max ‖xNext - x‖ ‖yStar - x‖`. -/
 theorem opgm_perturbation_le {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [CompleteSpace H] {D : Set H} {D_diam L : ℝ}
-    {g : H → EReal} (hg : IsProperConvexLsc g) (hL : 0 < L)
-    (hdiam : ∀ y ∈ D, ∀ z ∈ D, ‖y - z‖ ≤ D_diam)
-    {x gradx e : H} (hx : x ∈ D)
-    (hxNext_mem : TauCeti.proximalMap g ⟨1 / L, by positivity⟩ (x - (1 / L) • (gradx + e)) ∈ D)
-    (hyStar_mem : TauCeti.proximalMap g ⟨1 / L, by positivity⟩ (x - (1 / L) • gradx) ∈ D) :
+    [CompleteSpace H] {L : ℝ} {g : H → EReal} (hg : IsProperConvexLsc g) (hL : 0 < L)
+    (x gradx e : H) :
     1 / (2 * L) *
         |proxPLQuantity g gradx x (1 / L) - proxPLQuantity g (gradx + e) x (1 / L)| ≤
-      ‖e‖ * D_diam := by
+      ‖e‖ * max
+        ‖TauCeti.proximalMap g ⟨1 / L, by positivity⟩ (x - (1 / L) • (gradx + e)) - x‖
+        ‖TauCeti.proximalMap g ⟨1 / L, by positivity⟩ (x - (1 / L) • gradx) - x‖ := by
   set γ : ℝ≥0 := ⟨1 / L, by positivity⟩
   have hγ : 0 < γ := NNReal.coe_pos.mp (by change 0 < 1 / L; positivity)
   have hγ_val : (γ : ℝ) = 1 / L := rfl
@@ -616,7 +611,7 @@ theorem opgm_perturbation_le {H : Type*} [NormedAddCommGroup H] [InnerProductSpa
     rw [h1, abs_mul, abs_of_pos (mul_pos two_pos hL)]
     field_simp [hL.ne']
   rw [hdiff_eq]
-  have hBA : ΦA - ΦB ≤ ‖e‖ * D_diam := by
+  have hBA : ΦA - ΦB ≤ ‖e‖ * max ‖xNext - x‖ ‖yStar - x‖ := by
     have hminA := TauCeti.moreauEnvelope_le_toReal_add_div hg.1 hg.2.1 hg.2.2 hγ
       (x - (1 / L) • gradx) hxNext_dom
     rw [TauCeti.moreauEnvelope_eq_toReal_add_div hg.1 hg.2.1 hg.2.2 hγ (x - (1 / L) • gradx),
@@ -636,8 +631,8 @@ theorem opgm_perturbation_le {H : Type*} [NormedAddCommGroup H] [InnerProductSpa
         _ = ⟪-e, xNext - x⟫ := hv_sub
     refine hinner.trans ((real_inner_le_norm (-e) (xNext - x)).trans ?_)
     rw [norm_neg]
-    exact mul_le_mul_of_nonneg_left (hdiam xNext hxNext_mem x hx) (norm_nonneg e)
-  have hAB : ΦB - ΦA ≤ ‖e‖ * D_diam := by
+    exact mul_le_mul_of_nonneg_left (le_max_left _ _) (norm_nonneg e)
+  have hAB : ΦB - ΦA ≤ ‖e‖ * max ‖xNext - x‖ ‖yStar - x‖ := by
     have hminB := TauCeti.moreauEnvelope_le_toReal_add_div hg.1 hg.2.1 hg.2.2 hγ
       (x - (1 / L) • v) hyStar_dom
     rw [TauCeti.moreauEnvelope_eq_toReal_add_div hg.1 hg.2.1 hg.2.2 hγ (x - (1 / L) • v),
@@ -656,10 +651,10 @@ theorem opgm_perturbation_le {H : Type*} [NormedAddCommGroup H] [InnerProductSpa
         _ = ⟪v, yStar - x⟫ - ⟪gradx, yStar - x⟫ := by ring
         _ = ⟪e, yStar - x⟫ := hv_sub
     exact hinner.trans ((real_inner_le_norm e (yStar - x)).trans
-      (mul_le_mul_of_nonneg_left (hdiam yStar hyStar_mem x hx) (norm_nonneg e)))
+      (mul_le_mul_of_nonneg_left (le_max_right _ _) (norm_nonneg e)))
   exact abs_sub_le_iff.mpr ⟨hAB, hBA⟩
 
-/-- **Unraveled pathwise regret bound for inexact OPGM** (`\label{eq:boundF3}`):
+/-- **Unraveled pathwise regret bound for inexact OPGM** (Eq. (35)):
 for `0 ≤ 1 - μ / L`,
 `r t ≤ (1 - μ / L) ^ t * r 0 + ∑ τ ∈ Finset.Icc 1 t, (1 - μ / L) ^ (t - τ) *
   (2 * D_diam * ‖e (τ - 1)‖ + ψ τ)`. -/
@@ -675,8 +670,8 @@ theorem opgm_regret_unravel_le {H : Type*} [NormedAddCommGroup H] [InnerProductS
     (hζ : 0 ≤ 1 - μ / L)
     (hx : ∀ t, x t ∈ D) (hx_dom : ∀ t, g t (x t) ≠ ⊤)
     (hyStar : ∀ t,
-      TauCeti.proximalMap (g t) ⟨1 / L, div_nonneg zero_le_one (hf t).pos.le⟩
-        (x t - (1 / L) • grad t (x t)) ∈ D)
+      ‖TauCeti.proximalMap (g t) ⟨1 / L, div_nonneg zero_le_one (hf t).pos.le⟩
+        (x t - (1 / L) • grad t (x t)) - x t‖ ≤ D_diam)
     (hstep : ∀ t, x (t + 1) =
       TauCeti.proximalMap (g t) ⟨1 / L, div_nonneg zero_le_one (hf t).pos.le⟩
         (x t - (1 / L) • (grad t (x t) + e t)))
@@ -708,8 +703,13 @@ theorem opgm_regret_unravel_le {H : Type*} [NormedAddCommGroup H] [InnerProductS
       rw [hB_eq]
       field_simp [hL.ne']
     linarith
-  have hpert := opgm_perturbation_le (hg k) hL hdiam (hx k)
-    (hstep k ▸ hx (k + 1)) (hyStar k)
+  have hpert : 1 / (2 * L) *
+      |proxPLQuantity (g k) (grad k (x k)) (x k) (1 / L) -
+        proxPLQuantity (g k) v (x k) (1 / L)| ≤ ‖e k‖ * D_diam :=
+    (opgm_perturbation_le (hg k) hL (x k) (grad k (x k)) (e k)).trans
+      (mul_le_mul_of_nonneg_left
+        (max_le (hstep k ▸ hdiam (x (k + 1)) (hx (k + 1)) (x k) (hx k)) (hyStar k))
+        (norm_nonneg (e k)))
   have hA_minus_B : -proxPLQuantity (g k) v (x k) (1 / L) ≤
       -proxPLQuantity (g k) (grad k (x k)) (x k) (1 / L) +
         |proxPLQuantity (g k) (grad k (x k)) (x k) (1 / L) -

@@ -21,7 +21,7 @@ import Mathlib.Topology.Order.IntermediateValue
 
 This module formalizes the intermediate relay placement claim of Footnote 2 (`you_WCL.tex:350`)
 of Zhenyu Kang, Changsheng You, and Rui Zhang, *IRS-Aided Wireless Relaying: Optimal Deployment
-and Capacity Scaling*, `arXiv:2105.08495v1` (`you_WCL.tex`) for the
+and Capacity Scaling*, `arXiv:2105.08495v2` (`you_WCL.tex`) for the
 multi-IRS deployment strategy.
 
 ## Main declarations

@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: K. R. Parthasarathy,
 "A pedagogical note on the computation of relative entropy of two n-mode gaussian states",
-arXiv:2102.06708 (v1), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
+arXiv:2102.06708 (v2), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -19,7 +19,7 @@ public import Papers.arxiv_2102_06708.GaussianEntropyScalar
 Operator-level Section 4 Eq. (4.6) and Section 5 von Neumann entropy, cross-entropy, and relative
 entropy formulas on `BosonFockSpace n` under standard Lean axioms, completing K. R. Parthasarathy,
 *"A pedagogical note on the computation of relative entropy of two $n$-mode gaussian states"*,
-`arXiv:2102.06708v1`.
+`arXiv:2102.06708v2`.
 
 ## Main declarations
 
@@ -37,8 +37,11 @@ entropy formulas on `BosonFockSpace n` under standard Lean axioms, completing K.
   `opRelativeEntropy_gaussianDensityOp_extendedStandardForm_eq`,
   `opRelativeEntropy_gaussianDensityOp_standardForm_eq`,
   `opRelativeEntropy_gaussianDensityOp_eq_classical_add_quantum`,
+  `opRelativeEntropy_gaussianDensityOp_finiteStandardForm_eq`,
+  `opRelativeEntropy_gaussianDensityOp_finite_eq_classical_add_quantum`,
   `exists_opRelativeEntropy_gaussianDensityOp_eq`,
-  `exists_twoMode_entangled_opRelativeEntropy_pos`.
+  `exists_twoMode_entangled_opRelativeEntropy_pos`,
+  `exists_pureMode_gaussian_opRelativeEntropy_eq_classical_add_quantum`.
 
 ## Formalization notes
 
@@ -195,7 +198,7 @@ theorem opVonNeumannEntropy_gaussianDensityOp_standardForm (m : Fin n → ℂ)
     opVonNeumannEntropy_prodThermalOp fun k ↦ EReal.coe_pos.mpr (hs k),
     extendedGaussianVonNeumannEntropy_coe]
 
-/-! ### 2. Operator Lemma 3 (`\label{L3}`, Eq. 5.8–5.10) and pure-vacuum cross entropy -/
+/-! ### 2. Operator Lemma 3 (Eq. 5.8–5.10) and pure-vacuum cross entropy -/
 
 private theorem hasSum_mode1 {α : Type*} [AddCommMonoid α] [TopologicalSpace α]
     {f : (Fin 1 → ℕ) → α} {a : α} (h : HasSum f a) : HasSum (fun k : ℕ ↦ f (fun _ ↦ k)) a :=
@@ -426,7 +429,7 @@ theorem hasSum_photonNumber_gaussianDensityOp (ρ₁ : GaussianState 1) :
     (ρ₁.mean 0) ρ₁.cov_isGaussian)).mp ((ENNReal.ofReal_tsum_of_nonneg hkq_nn hsumm).trans hswap)) ▸
     hsumm.hasSum
 
-/-- **Lemma 3 operator cross-entropy (finite temperature, Eq. 5.8 `\label{313}`)** on
+/-- **Lemma 3 operator cross-entropy (finite temperature, Eq. 5.8)** on
 `BosonFockSpace 1`: for every 1-mode Gaussian state $\rho_1 = \rho(m, T)$ and thermal $\rho(t)$
 ($0 < t < \infty$), $S_{\mathrm{cross}}(\rho_1 \parallel \rho(t)) = -\log(1 - e^{-t}) +
 \frac{t}{2}(\mathrm{Tr}\,T + 2|m|^2 - 1)$. -/
@@ -576,7 +579,7 @@ theorem opCrossEntropy_gaussianDensityOp_thermalOp_top_of_ne {ρ₁ : GaussianSt
       (eq_rankOne_of_re_inner_eq_one (isDensityOp_gaussianDensityOp ρ₁) hvac_norm heq)
     rcases hne with hm | hcov <;> [exact hm hiff.1; exact hcov hiff.2]
 
-/-! ### 3. Lemma 4 (`\label{L4}`, Eq. 5.11–5.15), Observations 1–4, Eq. (5.16)–(5.22) -/
+/-! ### 3. Lemma 4 (Eq. 5.11–5.15), Observations 1–4, Eq. (5.16)–(5.22) -/
 
 private theorem conjCLM_symm_apply {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     (U : H ≃ₗᵢ[ℂ] H) (A : H →L[ℂ] H) : conjCLM U (conjCLM U.symm A) = A := by
@@ -584,7 +587,7 @@ private theorem conjCLM_symm_apply {H : Type*} [NormedAddCommGroup H] [InnerProd
   rw [conjCLM_apply, conjCLM_apply]
   simp only [LinearIsometryEquiv.symm_apply_apply, LinearIsometryEquiv.apply_symm_apply]
 
-/-- **Lemma 4 operator disentanglement (`\label{L4}`, Eq. 5.12–5.15)**: conjugating by the
+/-- **Lemma 4 operator disentanglement (Eq. 5.12–5.15)**: conjugating by the
 unitary symmetry $U = W(\pmb{\ell})\Gamma(L)$ reduces $S(\rho \parallel \sigma)$ to
 $S(\rho' \parallel \rho(t_1) \otimes \dots \otimes \rho(t_n))$ where
 $\rho' = \mathrm{disentangleGaussian}\,\pmb{\ell}\,L\,\rho$. -/
@@ -683,10 +686,58 @@ theorem opRelativeEntropy_gaussianDensityOp_extendedStandardForm_eq
     rw [← Finset.sum_filter, ← ereal_coe_sum, ← EReal.coe_neg, ← EReal.coe_add]
     congr 2; refine Finset.sum_congr rfl fun k _ ↦ ?_; rw [gaussianCrossLogThermal_def]; ring
 
-/-- **Equation (5.17) (`\label{re1}`)**: operator-level relative entropy
-$S(\rho \parallel \sigma)$ of two finite-temperature $n$-mode Gaussian density operators on
-`BosonFockSpace n` ($0 < s_k < \infty$, $0 < t_k < \infty$). -/
+private theorem standardGaussianState_eq_extendedStandardGaussianState
+    (m : Fin n → ℂ) (M : Matrix.symplecticGroup (Fin n) ℝ) {r : Fin n → ℝ}
+    (hr : ∀ k : Fin n, 0 < r k) :
+    standardGaussianState m M r hr = extendedStandardGaussianState m M (fun k ↦ (r k : EReal))
+      (fun k ↦ EReal.coe_pos.mpr (hr k)) := by
+  refine GaussianState.ext
+    (by rw [standardGaussianState_mean, extendedStandardGaussianState_mean]) ?_
+  rw [standardGaussianState_cov, extendedStandardGaussianState_cov]
+  congr 2; ext (i | i) (j | j) <;>
+    simp [extendedThermalDiag_def, Matrix.williamsonDiag_def, extendedCothHalf_coe] <;>
+    by_cases hij : i = j <;> simp [hij]
+
+/-- **Equation (5.17)**: operator-level relative entropy
+$S(\rho \parallel \sigma)$ of two $n$-mode Gaussian density operators on `BosonFockSpace n`
+with extended source inverse temperatures $0 < s_k \le \infty$ (including vacuum modes
+$s_k = \infty$) and finite target inverse temperatures $0 < t_k < \infty$. -/
 theorem opRelativeEntropy_gaussianDensityOp_standardForm_eq
+    (m₁ ℓ : Fin n → ℂ) (L₁ L : Matrix.symplecticGroup (Fin n) ℝ)
+    {s : Fin n → EReal} {t : Fin n → ℝ}
+    (hs : ∀ k : Fin n, (0 : EReal) < s k) (ht : ∀ k : Fin n, 0 < t k) :
+    opRelativeEntropy (gaussianDensityOp (extendedStandardGaussianState m₁ L₁ s hs))
+        (gaussianDensityOp (standardGaussianState ℓ L t ht)) =
+      (extendedSrcGaussianRelativeEntropy s t
+        (disentangleGaussian ℓ L (extendedStandardGaussianState m₁ L₁ s hs)).mean
+        (disentangleGaussian ℓ L
+          (extendedStandardGaussianState m₁ L₁ s hs)).cov : EReal) := by
+  rw [standardGaussianState_eq_extendedStandardGaussianState ℓ L ht,
+    opRelativeEntropy_gaussianDensityOp_extendedStandardForm_eq m₁ ℓ L₁ L hs
+      (fun k ↦ EReal.coe_pos.mpr (ht k)),
+    extendedGaussianRelativeEntropy_coe_right]
+
+/-- **Main Relative Entropy Decomposition (Equation 5.22 and Remark 1)** on
+`BosonFockSpace n`: for $n$-mode Gaussian states with $0 < s_k \le \infty$ (including vacuum source
+modes $s_k = \infty$) and finite target inverse temperatures $0 < t_k < \infty$,
+$S(\rho \parallel \sigma)$ decomposes into its classical Bernoulli and quantum marginal parts. -/
+theorem opRelativeEntropy_gaussianDensityOp_eq_classical_add_quantum
+    (m₁ ℓ : Fin n → ℂ) (L₁ L : Matrix.symplecticGroup (Fin n) ℝ)
+    {s : Fin n → EReal} {t : Fin n → ℝ}
+    (hs : ∀ k : Fin n, (0 : EReal) < s k) (ht : ∀ k : Fin n, 0 < t k) :
+    opRelativeEntropy (gaussianDensityOp (extendedStandardGaussianState m₁ L₁ s hs))
+        (gaussianDensityOp (standardGaussianState ℓ L t ht)) =
+      ((extendedSrcGaussianRelEntropyClassicalPart s t +
+        extendedSrcGaussianRelEntropyQuantumPart s t
+          (disentangleGaussian ℓ L (extendedStandardGaussianState m₁ L₁ s hs)).mean
+          (disentangleGaussian ℓ L
+            (extendedStandardGaussianState m₁ L₁ s hs)).cov : ℝ) : EReal) := by
+  rw [opRelativeEntropy_gaussianDensityOp_standardForm_eq,
+    extendedSrcGaussianRelativeEntropy_eq_classical_add_quantum hs]
+
+/-- Finite-temperature specialization of **Equation (5.17)**: operator-level
+relative entropy $S(\rho \parallel \sigma)$ for $0 < s_k, t_k < \infty$. -/
+theorem opRelativeEntropy_gaussianDensityOp_finiteStandardForm_eq
     (m₁ ℓ : Fin n → ℂ) (L₁ L : Matrix.symplecticGroup (Fin n) ℝ)
     {s t : Fin n → ℝ} (hs : ∀ k : Fin n, 0 < s k) (ht : ∀ k : Fin n, 0 < t k) :
     opRelativeEntropy (gaussianDensityOp (standardGaussianState m₁ L₁ s hs))
@@ -694,25 +745,14 @@ theorem opRelativeEntropy_gaussianDensityOp_standardForm_eq
       (gaussianRelativeEntropy s t
         (disentangleGaussian ℓ L (standardGaussianState m₁ L₁ s hs)).mean
         (disentangleGaussian ℓ L (standardGaussianState m₁ L₁ s hs)).cov : EReal) := by
-  have hext_eq (m : Fin n → ℂ) (M : Matrix.symplecticGroup (Fin n) ℝ) {r : Fin n → ℝ}
-      (hr : ∀ k : Fin n, 0 < r k) :
-      standardGaussianState m M r hr = extendedStandardGaussianState m M (fun k ↦ (r k : EReal))
-        (fun k ↦ EReal.coe_pos.mpr (hr k)) := by
-    refine GaussianState.ext
-      (by rw [standardGaussianState_mean, extendedStandardGaussianState_mean]) ?_
-    rw [standardGaussianState_cov, extendedStandardGaussianState_cov]
-    congr 2; ext (i | i) (j | j) <;>
-      simp [extendedThermalDiag_def, Matrix.williamsonDiag_def, extendedCothHalf_coe] <;>
-      by_cases hij : i = j <;> simp [hij]
-  rw [hext_eq m₁ L₁ hs, hext_eq ℓ L ht,
-    opRelativeEntropy_gaussianDensityOp_extendedStandardForm_eq m₁ ℓ L₁ L
-      (fun k ↦ EReal.coe_pos.mpr (hs k)) (fun k ↦ EReal.coe_pos.mpr (ht k)),
-    extendedGaussianRelativeEntropy_coe]
+  rw [standardGaussianState_eq_extendedStandardGaussianState m₁ L₁ hs,
+    opRelativeEntropy_gaussianDensityOp_standardForm_eq m₁ ℓ L₁ L
+      (fun k ↦ EReal.coe_pos.mpr (hs k)) ht,
+    extendedSrcGaussianRelativeEntropy_coe]
 
-/-- **Main Relative Entropy Decomposition (Equation 5.22 `\label{reE}` and Remark 1)** on
-`BosonFockSpace n`: for finite-temperature $n$-mode Gaussian states ($0 < s_k, t_k < \infty$),
-$S(\rho \parallel \sigma)$ decomposes into its classical Bernoulli and quantum marginal parts. -/
-theorem opRelativeEntropy_gaussianDensityOp_eq_classical_add_quantum
+/-- Finite-temperature specialization of **Equation (5.22) and Remark 1** for
+$0 < s_k, t_k < \infty$. -/
+theorem opRelativeEntropy_gaussianDensityOp_finite_eq_classical_add_quantum
     (m₁ ℓ : Fin n → ℂ) (L₁ L : Matrix.symplecticGroup (Fin n) ℝ)
     {s t : Fin n → ℝ} (hs : ∀ k : Fin n, 0 < s k) (ht : ∀ k : Fin n, 0 < t k) :
     opRelativeEntropy (gaussianDensityOp (standardGaussianState m₁ L₁ s hs))
@@ -720,8 +760,9 @@ theorem opRelativeEntropy_gaussianDensityOp_eq_classical_add_quantum
       ((gaussianRelEntropyClassicalPart s t +
         gaussianRelEntropyQuantumPart s t
           (disentangleGaussian ℓ L (standardGaussianState m₁ L₁ s hs)).mean
-          (disentangleGaussian ℓ L (standardGaussianState m₁ L₁ s hs)).cov : ℝ) : EReal) := by
-  rw [opRelativeEntropy_gaussianDensityOp_standardForm_eq,
+          (disentangleGaussian ℓ L
+            (standardGaussianState m₁ L₁ s hs)).cov : ℝ) : EReal) := by
+  rw [opRelativeEntropy_gaussianDensityOp_finiteStandardForm_eq,
     gaussianRelativeEntropy_eq_classical_add_quantum hs]
 
 /-- **Arbitrary-pair Gaussian relative entropy formula**: for any two $n$-mode quantum Gaussian
@@ -819,6 +860,58 @@ theorem exists_twoMode_entangled_opRelativeEntropy_pos :
   refine ⟨ρ, σ, gaussianRelEntropyClassicalPart s s +
     gaussianRelEntropyQuantumPart s s ρ'.mean ρ'.cov, hcross, hmean, hr_pos,
     hasFiniteVonNeumannEntropy_gaussianDensityOp ρ, ?_⟩
-  exact opRelativeEntropy_gaussianDensityOp_eq_classical_add_quantum m₁ 0 L₁ 1 hs hs
+  exact opRelativeEntropy_gaussianDensityOp_finite_eq_classical_add_quantum m₁ 0 L₁ 1 hs hs
+
+/-- **Boundary non-vacuity witness ($s_k = \infty$, $0 < t_k < \infty$)**: there exists a 2-mode
+Gaussian state $\rho$ with one pure/vacuum normal mode ($s_1 = \infty$, $s_0 = 1$) and nonzero
+cross-mode covariance, and a finite-temperature Gaussian target $\sigma$ ($0 < t_k < \infty$),
+satisfying the classical + quantum decomposition of Eq. (5.22). -/
+theorem exists_pureMode_gaussian_opRelativeEntropy_eq_classical_add_quantum :
+    ∃ (m₁ ℓ : Fin 2 → ℂ) (L₁ L : Matrix.symplecticGroup (Fin 2) ℝ)
+      (s : Fin 2 → EReal) (t : Fin 2 → ℝ)
+      (hs : ∀ k : Fin 2, (0 : EReal) < s k) (ht : ∀ k : Fin 2, 0 < t k),
+      s 1 = ⊤ ∧ s 0 < ⊤ ∧
+        (extendedStandardGaussianState m₁ L₁ s hs).cov (Sum.inl 0) (Sum.inr 1) ≠ 0 ∧
+        opRelativeEntropy (gaussianDensityOp (extendedStandardGaussianState m₁ L₁ s hs))
+            (gaussianDensityOp (standardGaussianState ℓ L t ht)) =
+          ((extendedSrcGaussianRelEntropyClassicalPart s t +
+            extendedSrcGaussianRelEntropyQuantumPart s t
+              (disentangleGaussian ℓ L (extendedStandardGaussianState m₁ L₁ s hs)).mean
+              (disentangleGaussian ℓ L
+                (extendedStandardGaussianState m₁ L₁ s hs)).cov : ℝ) : EReal) := by
+  let Q : Matrix (Fin 2) (Fin 2) ℝ := !![0, 1; 1, 0]
+  have hQ : Q.IsSymm := by ext i j; fin_cases i <;> fin_cases j <;> rfl
+  let L₁ : Matrix.symplecticGroup (Fin 2) ℝ :=
+    ⟨Matrix.fromBlocks 1 0 Q 1, lowerShear_mem_symplecticGroup hQ⟩
+  let s : Fin 2 → EReal := ![1, ⊤]
+  let t : Fin 2 → ℝ := ![2, 3]
+  have hs : ∀ k : Fin 2, (0 : EReal) < s k := fun k ↦ by fin_cases k <;> simp [s]
+  have ht : ∀ k : Fin 2, 0 < t k := fun k ↦ by fin_cases k <;> simp [t]
+  let m₁ : Fin 2 → ℂ := ![1, Complex.I]
+  have hL₁_inv : (L₁⁻¹ : Matrix.symplecticGroup (Fin 2) ℝ).1 =
+      Matrix.fromBlocks 1 0 (-Q) 1 := by
+    have hmul : (⟨Matrix.fromBlocks 1 0 (-Q) 1, lowerShear_mem_symplecticGroup hQ.neg⟩ :
+        Matrix.symplecticGroup (Fin 2) ℝ) * L₁ = 1 := by
+      ext (i | i) (j | j) <;> simp [L₁, Matrix.fromBlocks_multiply]
+    have heq : (L₁⁻¹ : Matrix.symplecticGroup (Fin 2) ℝ) =
+        ⟨Matrix.fromBlocks 1 0 (-Q) 1, lowerShear_mem_symplecticGroup hQ.neg⟩ := by
+      apply mul_right_cancel (b := L₁); rw [inv_mul_cancel, hmul]
+    exact congrArg Subtype.val heq
+  have hL₁_inv_T : ((L₁⁻¹ : Matrix.symplecticGroup (Fin 2) ℝ).1)ᵀ =
+      Matrix.fromBlocks 1 (-Q) 0 1 := by
+    rw [hL₁_inv, Matrix.fromBlocks_transpose, transpose_one, transpose_zero, hQ.neg.eq]
+  have hdiag : extendedThermalDiag s = Matrix.fromBlocks
+      (Matrix.diagonal (fun k ↦ extendedCothHalf (s k))) 0 0
+      (Matrix.diagonal (fun k ↦ extendedCothHalf (s k))) := by
+    ext (i | i) (j | j) <;>
+      simp [extendedThermalDiag_def, Matrix.williamsonDiag_def]
+  have hcross :
+      (extendedStandardGaussianState m₁ L₁ s hs).cov (Sum.inl 0) (Sum.inr 1) ≠ 0 := by
+    rw [extendedStandardGaussianState_cov, hL₁_inv_T, hL₁_inv, hdiag,
+      Matrix.fromBlocks_multiply, Matrix.fromBlocks_multiply, Matrix.fromBlocks_apply₁₂]
+    simp [Q, s, Matrix.vecMul_diagonal]
+  refine ⟨m₁, 0, L₁, 1, s, t, hs, ht, rfl,
+    by dsimp [s]; rw [← EReal.coe_one]; exact EReal.coe_lt_top 1, hcross,
+    opRelativeEntropy_gaussianDensityOp_eq_classical_add_quantum m₁ 0 L₁ 1 hs ht⟩
 
 end Papers.arxiv_2102_06708

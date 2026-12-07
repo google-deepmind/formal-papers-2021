@@ -1,10 +1,12 @@
-# Privacy Signaling Games with Binary Alphabets (`arXiv:2111.05947v1`)
+# Privacy Signaling Games with Binary Alphabets (`arXiv:2111.05947v2`)
 
-Lean 4 formalization of *Privacy Signaling Games with Binary Alphabets* by Photios A. Stavrou, Serkan Sarıtaş, and Mikael Skoglund (`arXiv:2111.05947v1`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) only.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of *Privacy Signaling Games with Binary Alphabets* by Photios A. Stavrou, Serkan Sarıtaş, and Mikael Skoglund (`arXiv:2111.05947v2`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) only.
 
 ## Formalization Notes
 
-The notes below record three statement discrepancies identified while formalizing the compiled LaTeX source (`ecc2022_ps_arxivVersion.tex`, version `arXiv:2111.05947v1`) of Stavrou, Sarıtaş, and Skoglund, *Privacy signaling games with binary alphabets*. Each item includes the exact source location, an explanation of the discrepancy under the paper's standing assumptions, a machine-checked counterexample in [Examples.lean](Papers/arxiv_2111_05947/Examples.lean), and the amended statement proved in [Stackelberg.lean](Papers/arxiv_2111_05947/Stackelberg.lean), [Nash.lean](Papers/arxiv_2111_05947/Nash.lean), and [PureNash.lean](Papers/arxiv_2111_05947/PureNash.lean).
+The notes below record three statement discrepancies identified while formalizing the compiled LaTeX source (`ecc2022_ps_arxivVersion.tex`, version `arXiv:2111.05947v2`) of Stavrou, Sarıtaş, and Skoglund, *Privacy signaling games with binary alphabets*. Each item includes the exact source location, an explanation of the discrepancy under the paper's standing assumptions, a machine-checked counterexample in [Examples.lean](Papers/arxiv_2111_05947/Examples.lean), and the amended statement proved in [Stackelberg.lean](Papers/arxiv_2111_05947/Stackelberg.lean), [Nash.lean](Papers/arxiv_2111_05947/Nash.lean), and [PureNash.lean](Papers/arxiv_2111_05947/PureNash.lean).
 
 ---
 
@@ -39,7 +41,7 @@ The notes below record three statement discrepancies identified while formalizin
 - **Title**: *Privacy signaling games with binary alphabets*
 - **Author(s)**: Photios A. Stavrou, Serkan Sarıtaş, and Mikael Skoglund
 - **Copyright**: Copyright © 2021 Photios A. Stavrou, Serkan Sarıtaş, and Mikael Skoglund (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.05947 (`arXiv:2111.05947v1`, submitted 2021-11-10, updated 2022-03-30); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2111.05947 (`arXiv:2111.05947v2`, submitted 2021-11-10, updated 2022-03-30); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules (`Papers/arxiv_2111_05947.lean` and `Papers/arxiv_2111_05947/*.lean`) and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -49,7 +51,7 @@ The notes below record three statement discrepancies identified while formalizin
 This formalization models the binary-alphabet privacy signaling game on canonical probability mass functions `PMF (Bool × Bool)` for the correlated private/public source $(X, Y)$ and stochastic channels `DiscreteChannel` for the encoder $\gamma^e : \{0, 1\}^2 \to \mathcal{P}(\{0, 1\})$ and decoders $\gamma^{d_y}, \gamma^{d_x} : \{0, 1\} \to \mathcal{P}(\{0, 1\})$, using base-$2$ Shannon mutual information $I(Y; \hat{Y})$ and expected Hamming distortion $\mathbb{E}[d_H(X, \hat{X})]$.
 
 - **Axiom profile**: Verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) only.
-- **Compiled-source scope**: Covers all compiled definitions, lemmas, theorems, and technical comments in Sections II–IV and Appendices A–E of `arXiv:2111.05947v1`. Uncompiled draft comments in the TeX source (such as the commented-out log-loss subsection) are excluded.
+- **Compiled-source scope**: Covers all compiled definitions, lemmas, theorems, and technical comments in Sections II–IV and Appendices A–E of `arXiv:2111.05947v2`. Uncompiled draft comments in the TeX source (such as the commented-out log-loss subsection) are excluded.
 - **Refinements and statement discrepancies**: Three statement discrepancies in Section III (stochastic vs. pure Nash equilibrium existence in Theorem 3.2, the small-$\rho$ $\hat{X}$-decoder best response in Theorem 3.1 Case (C2), and the Theorem 3.2 footnote on uniform priors) are documented with machine-checked counterexamples and sharp amended theorems; see `## Formalization Notes`.
 - **Numerical validation (Section IV)**: In addition to exact symbolic proofs of the global Stackelberg maxima at $\rho = 1$, $\rho = 2$, and $\rho = 20$ on the benchmark prior $(a, b, c, d) = (0.3, 0.1, 0.2, 0.4)$ (Figures 4–5), the best-response properties illustrated over discrete grids in Figures 1–3 are established analytically across the full continuous parameter square $[0, 1]^2$, including the analytic exclusion of $\varepsilon_1\varepsilon_2 = 11$ across all $(\kappa_1, \kappa_2)$.
 

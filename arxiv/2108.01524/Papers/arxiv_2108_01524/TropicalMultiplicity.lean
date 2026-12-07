@@ -21,7 +21,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Order
 This module establishes the root-multiplicity bound over `MaxTropHyper G` for any linearly ordered
 abelian group `G`, together with Proposition 4.2, Lemma 4.3, and the classical tropicalization RAC
 criterion (Example 2.27) of James Maxwell, *Generalising Kapranov's theorem for tropical geometry
-over hyperfields* (`arXiv:2108.01524v2`, *Journal of Algebra* 637 (2024)), under standard Lean
+over hyperfields* (`arXiv:2108.01524v3`, *Journal of Algebra* 637 (2024)), under standard Lean
 axioms.
 
 ## Main declarations
@@ -41,7 +41,7 @@ axioms.
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2108.01524v2`):
+`main.tex` (`arXiv:2108.01524v3`):
 - Section 2.4 (`\label{trop}`, lines 421–423): `isRelAlgClosed_toMaxTropHyperHom`.
 - Section 4 (`\label{propB}` and `\label{localbackinclusion}`, lines 638–662):
   `maxTropHyper_hasMultiplicityBound`, `prop_b_field_rootMult_le`,

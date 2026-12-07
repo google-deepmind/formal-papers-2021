@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 # Affine Polytropic Power-Law Family `(2.18)` and `C(θ)` Display Analysis
 
 Formalization of the affine polytropic power-law family `(2.18)` (``) in
-`arXiv:2104.11131v1`, including admissibility for types `(3, 1)` ($\theta < -1$) and `(1, 3)`
+`arXiv:2104.11131v2`, including admissibility for types `(3, 1)` ($\theta < -1$) and `(1, 3)`
 ($\theta > -1, \theta \ne 0$), exact general-$\beta$ formulas for `affineC`, closed forms at
 $\beta = -1$ and $\beta = 2$, $\beta$-dependence, and erratum disproofs for `(2.15)` and the
 unnumbered `C(θ)` display after `(2.18)` (line 457).
@@ -41,7 +41,7 @@ unnumbered `C(θ)` display after `(2.18)` (line 457).
 
 ## Source correspondence
 
-- `Power_law_revision.tex` (`arXiv:2104.11131v1`):
+- `Power_law_revision.tex` (`arXiv:2104.11131v2`):
   ``, eq. `(2.18)` and the unnumbered `C(θ)` display after `(2.18)` (line 457).
 -/
 

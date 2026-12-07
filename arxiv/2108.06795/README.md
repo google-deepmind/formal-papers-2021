@@ -1,5 +1,7 @@
 # Fragments in Symmetric Configurations with Block Size 3
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Grahame Erskine, Terry Griggs, and Jozef Širáň, *"Fragments in symmetric configurations with block size 3"* (`arXiv:2108.06795`, `arXiv:2108.06795v1`), from `Fragments.tex` and its companion TikZ figure fragments (`FragB1.tex`–`FragB5.tex`, `GraphG.tex`, `GraphGp.tex`, `GraphH.tex`, `EDH.tex`, `Heawood3.tex`).
 
 ## Source & Attribution

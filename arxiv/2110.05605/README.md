@@ -1,16 +1,18 @@
-# Formalization of *Randomized Extended Kaczmarz is a Limit Point of Sketch-and-Project* (`arXiv:2110.05605v1`)
+# Formalization of *Randomized Extended Kaczmarz is a Limit Point of Sketch-and-Project* (`arXiv:2110.05605v2`)
 
-Lean 4 formalization of the mathematical theory in **Benjamin Jarman, Nathan Mankovich, and Jacob D. Moorman**, *"Randomized Extended Kaczmarz is a Limit Point of Sketch-and-Project"*, `arXiv:2110.05605v1` (2021-10-11).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of the mathematical theory in **Benjamin Jarman, Nathan Mankovich, and Jacob D. Moorman**, *"Randomized Extended Kaczmarz is a Limit Point of Sketch-and-Project"*, `arXiv:2110.05605v2` (2021-10-11).
 
 ## Formalization Notes
 
-The notes below record mathematical statement discrepancies encountered while formalizing Benjamin Jarman, Nathan Mankovich, and Jacob D. Moorman, *"Randomized Extended Kaczmarz is a Limit Point of Sketch-and-Project"*, `arXiv:2110.05605v1` (2021-10-11), together with the corresponding Lean 4 counterexamples and amended theorems in `namespace Papers.arxiv_2110_05605`.
+The notes below record mathematical statement discrepancies encountered while formalizing Benjamin Jarman, Nathan Mankovich, and Jacob D. Moorman, *"Randomized Extended Kaczmarz is a Limit Point of Sketch-and-Project"*, `arXiv:2110.05605v2` (2021-10-11), together with the corresponding Lean 4 counterexamples and amended theorems in `namespace Papers.arxiv_2110_05605`.
 
 ---
 
 ### 1. Consistent Randomized Kaczmarz Row-Space Hypothesis (Section 1, Theorem 1.1)
 
-- **Source location**: `main.tex`, lines 218–224 (Theorem 1.1 in `arXiv:2110.05605v1`, citing Strohmer and Vershynin, *Journal of Fourier Analysis and Applications* 15, pp. 262–278, and Zouzias and Freris 2013, *SIAM Journal on Matrix Analysis and Applications* 34(2), pp. 773–793).
+- **Source location**: `main.tex`, lines 218–224 (Theorem 1.1 in `arXiv:2110.05605v2`, citing Strohmer and Vershynin, *Journal of Fourier Analysis and Applications* 15, pp. 262–278, and Zouzias and Freris 2013, *SIAM Journal on Matrix Analysis and Applications* 34(2), pp. 773–793).
 - **Note**: Although the prose immediately preceding Theorem 1.1 (line 217) mentions choosing $\mathbf{x}^0 \in \mathrm{row}(\mathbf{A})$ when targeting the least-norm solution, the standalone statement of Theorem 1.1 quantifies over an arbitrary consistent system $\mathbf{A}\mathbf{x} = \mathbf{b}$ with solution $\mathbf{x}^\star$ and initial iterate $\mathbf{x}^0 \in \mathbb{R}^n$, asserting
   $$\mathbb{E}\!\left[\|\mathbf{x}^k - \mathbf{x}^\star\|^2\right] \le \left(1 - \frac{\sigma_{\min}^2(\mathbf{A})}{\|\mathbf{A}\|_F^2}\right)^k \|\mathbf{x}^0 - \mathbf{x}^\star\|^2$$
   where $\sigma_{\min}(\mathbf{A}) > 0$ denotes the smallest nonzero singular value of $\mathbf{A}$. When $\ker(\mathbf{A}) \neq \{0\}$, every RK update modifies $\mathbf{x}^k$ solely along $\mathrm{range}(\mathbf{A}^T)$, so the orthogonal component of $\mathbf{x}^0 - \mathbf{x}^\star$ in $\ker(\mathbf{A})$ remains invariant across all iterations and cannot contract at rate $1 - \sigma_{\min}^2(\mathbf{A}) / \|\mathbf{A}\|_F^2 < 1$ (Zouzias and Freris 2013).
@@ -21,7 +23,7 @@ The notes below record mathematical statement discrepancies encountered while fo
 
 ### 2. Inconsistent / Noisy Randomized Kaczmarz Horizon Term (Section 1, Theorem 1.2)
 
-- **Source location**: `main.tex`, lines 234–239 (Theorem 1.2 in `arXiv:2110.05605v1`, citing Needell 2010, *"Randomized Kaczmarz solver for noisy linear systems"*, *BIT Numerical Mathematics* 50(2), pp. 395–403).
+- **Source location**: `main.tex`, lines 234–239 (Theorem 1.2 in `arXiv:2110.05605v2`, citing Needell 2010, *"Randomized Kaczmarz solver for noisy linear systems"*, *BIT Numerical Mathematics* 50(2), pp. 395–403).
 - **Note**: Theorem 1.2 states the inconsistent RK error bound relative to $\mathbf{x}^\star = \mathbf{A}^\dagger \mathbf{b}$ as
   $$\mathbb{E}\!\left[\|\mathbf{x}^k - \mathbf{x}^\star\|^2\right] \le \left(1 - \frac{\sigma_{\min}^2(\mathbf{A})}{\|\mathbf{A}\|_F^2}\right)^k \|\mathbf{x}^0 - \mathbf{x}^\star\|^2 + \max_i \frac{|\mathbf{A}_{i:}\mathbf{x}^\star - b_i|}{\|\mathbf{A}_{i:}\|^2},$$
   omitting the row-space condition $\mathbf{x}^0 \in \mathrm{range}(\mathbf{A}^T)$, leaving the numerator $|\mathbf{A}_{i:}\mathbf{x}^\star - b_i|$ unsquared, and omitting the geometric-series conditioning factor $\|\mathbf{A}\|_F^2 / \sigma_{\min}^2(\mathbf{A})$. Under simultaneous rescaling $(\mathbf{A}, \mathbf{b}) \mapsto (c\mathbf{A}, c\mathbf{b})$ ($c > 0$), $\mathbf{x}^\star$ and $\mathbf{x}^k$ are unchanged while $|\mathbf{A}_{i:}\mathbf{x}^\star - b_i| / \|\mathbf{A}_{i:}\|^2$ scales by $c^{-1}$. In Needell (2010), the horizon term is $\frac{\|\mathbf{A}\|_F^2}{\sigma_{\min}^2(\mathbf{A})} \max_i \frac{|\mathbf{A}_{i:}\mathbf{x}^\star - b_i|^2}{\|\mathbf{A}_{i:}\|^2}$ (derived from the exact one-step residual variance $\sum_i |\mathbf{A}_{i:}\mathbf{x}^\star - b_i|^2 / \|\mathbf{A}\|_F^2$ summed against the geometric contraction factor).
@@ -32,7 +34,7 @@ The notes below record mathematical statement discrepancies encountered while fo
 
 ### 3. Residual-Coupling Prefactor in REK Convergence (Section 2.1, Theorem 2.1)
 
-- **Source location**: `main.tex`, lines 356–361 (Theorem 2.1 in `arXiv:2110.05605v1`, citing Du 2019, *"Tight upper bounds for the convergence of the randomized extended Kaczmarz and Gauss–Seidel algorithms"*, *Numerical Linear Algebra with Applications* 26).
+- **Source location**: `main.tex`, lines 356–361 (Theorem 2.1 in `arXiv:2110.05605v2`, citing Du 2019, *"Tight upper bounds for the convergence of the randomized extended Kaczmarz and Gauss–Seidel algorithms"*, *Numerical Linear Algebra with Applications* 26).
 - **Note**: With $\rho_k = (1 - \sigma_{\min}^2(\mathbf{A}) / \|\mathbf{A}\|_F^2)^k$, Theorem 2.1 transcribes Du's bound as
   $$\mathbb{E}\!\left[\|\mathbf{x}^k - \mathbf{x}^\star\|^2\right] \le \rho_k \|\mathbf{x}^0 - \mathbf{x}^\star\|^2 + \frac{\rho_k(1 - \rho_k)}{\sigma_{\min}(\mathbf{A})} \|\mathbf{z}^0 - (\mathbf{I} - \mathbf{A}\mathbf{A}^\dagger)\mathbf{b}\|^2.$$
   For fixed $\mathbf{b} = \mathbf{0}$, $\mathbf{x}^0 = \mathbf{x}^\star = \mathbf{0}$, and a fixed nonzero initial residual $\mathbf{z}^0 \in \mathrm{range}(\mathbf{A})$, rescaling $\mathbf{A} \mapsto c\mathbf{A}$ ($c > 0$) leaves $\rho_k$ and the $\mathbf{z}^k$ distribution unchanged while scaling $\mathbf{x}^k$ by $c^{-1}$ (so $\mathbb{E}[\|\mathbf{x}^k - \mathbf{x}^\star\|^2]$ scales as $c^{-2}$), whereas $\frac{\rho_k(1 - \rho_k)}{\sigma_{\min}(\mathbf{A})} \|\mathbf{z}^0\|^2$ scales as $c^{-1}$. For the $\mathbf{z}^{k+1}$-coupled REK update of Algorithm 1, the tight residual-coupling prefactor from Du (2019) is $\frac{k \rho_k}{\|\mathbf{A}\|_F^2}$.
@@ -43,7 +45,7 @@ The notes below record mathematical statement discrepancies encountered while fo
 
 ### 4. $\mathrm{SAP\text{-}REK}(\epsilon)$ Convergence Display and Full-Row-Rank Eigenvalue Branch (Section 4, Theorem 4.1)
 
-- **Source location**: `main.tex`, lines 772–783 and lines 897–926 (Section 4, Theorem 4.1 and Eq. (11) in `arXiv:2110.05605v1`).
+- **Source location**: `main.tex`, lines 772–783 and lines 897–926 (Section 4, Theorem 4.1 and Eq. (11) in `arXiv:2110.05605v2`).
 - **Discrepancy (a) — Omitted $\perp$ superscript on line 777**: Throughout the paper, the orthogonal residual $\mathbf{z}^\star = \mathrm{proj}_{\ker(\mathbf{A}^T)}(\mathbf{b}) = (\mathbf{I} - \mathbf{A}\mathbf{A}^\dagger)\mathbf{b}$ (lines 242 and 359) is denoted $\mathbf{b}_{\mathrm{row}(\mathbf{A})^\perp}$. In the display of Theorem 4.1 on line 777, the right-hand side omits the $\perp$ superscript and prints $\|\mathbf{z}^0 - \mathbf{b}_{\mathrm{row}(\mathbf{A})}\|^2$, whereas the proof conclusion at Eq. (11) (line 925) writes the intended $\|\mathbf{z}^0 - \mathbf{b}_{\mathrm{row}(\mathbf{A})^\perp}\|^2$. Under Theorem 4.1's initialization $\mathbf{z}^0 = \mathbf{b}$ on a nonzero consistent system ($\mathbf{b} = \mathbf{A}\mathbf{x}^\star$) with $\mathbf{x}^0 = \mathbf{x}^\star$, subtracting the column-space projection $(\mathbf{A}\mathbf{A}^\dagger)\mathbf{b} = \mathbf{b}$ makes the right-hand side vanish identically while the left-hand side is strictly positive. (Similarly, in the motivating display on line 757 of Section 3.2, $\epsilon \|\mathbf{x}^k - \mathbf{x}^\star\|^2$ on the right-hand side is a clerical slip for $\epsilon \|\mathbf{x}^0 - \mathbf{x}^\star\|^2$, formalized with $\mathbf{x}^0$ in `expected_error_sapRekIter_posDef_le` and `expected_error_sapRekIter_sapRekW_le`.)
 - **Lean counterexample for (a)**: `Papers.arxiv_2110_05605.counterexample_sapRek_rhs_missing_perp` in `ConvergenceAnalysis.lean` verifies all standing and local hypotheses of Theorem 4.1 on the tall normalized full-column-rank matrix $\mathbf{A} = \frac{1}{\sqrt{3}}\begin{bmatrix} 1 & 0 \\ 1 & 0 \\ 0 & 1 \end{bmatrix}$ ($\|\mathbf{A}\|_F = 1$, $\mathrm{rank}(\mathbf{A}) = 2$), $\mathbf{b} = (1, 1, 0)^T$, $\mathbf{z}^0 = \mathbf{b}$, $\mathbf{x}^0 = \mathbf{x}^\star \in \mathrm{range}(\mathbf{A}^T)$, and $\epsilon = 1$, showing that the unprojected right-hand side equals $0$ for all $k$ whereas the expected left-hand error equals $2$ at $k = 0$ and is strictly positive at $k = 1$.
 - **Discrepancy (b) — Full-row-rank case $\mathrm{rank}(\mathbf{A}) = m$ for $\lambda_{\min}^+(\mathbf{W}'_\epsilon)$ (lines 780–783 and 897–914)**: Theorem 4.1 quantifies over arbitrary $\mathbf{A} \in \mathbb{R}^{m \times n}$ with $\|\mathbf{A}\|_F = 1$ and states that $\lambda_{\min}^+(\mathbf{W}'_\epsilon)$ equals
@@ -57,14 +59,14 @@ The notes below record mathematical statement discrepancies encountered while fo
 - **Title**: *Randomized Extended Kaczmarz is a Limit Point of Sketch-and-Project*
 - **Author(s)**: Benjamin Jarman, Nathan Mankovich, Jacob D. Moorman
 - **Copyright**: Copyright © 2021 Benjamin Jarman, Nathan Mankovich, Jacob D. Moorman (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.05605 (`arXiv:2110.05605v1`, 2021-10-11); arXiv math.NA (2021)
+- **Source**: https://arxiv.org/abs/2110.05605 (`arXiv:2110.05605v2`, 2021-10-11); arXiv math.NA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-All mathematical definitions, algorithms, propositions, remarks, spectral decompositions, and convergence theorems across Sections 1–4 of `arXiv:2110.05605v1` are formalized inside `namespace Papers.arxiv_2110_05605` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero unproven assumptions or custom axioms:
+All mathematical definitions, algorithms, propositions, remarks, spectral decompositions, and convergence theorems across Sections 1–4 of `arXiv:2110.05605v2` are formalized inside `namespace Papers.arxiv_2110_05605` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero unproven assumptions or custom axioms:
 
 - **Formalized sections (Sections 1–4)**:
   - **Section 1 & Section 2.1**: Euclidean and Frobenius matrix norms, Moore–Penrose least-squares decomposition $\mathbf{b} = \mathbf{A}\mathbf{x}^\star + \mathbf{z}^\star$, Randomized Kaczmarz (RK) consistent linear convergence (Strohmer–Vershynin 2009; Zouzias–Freris 2013), Needell's noisy/inconsistent RK convergence horizon (Needell 2010), and Randomized Extended Kaczmarz (REK, Algorithm 1) together with Du's tight mean-square convergence bound (Du 2019).

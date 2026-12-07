@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2103.00066"
     source_category: "arxiv"
     arxiv: "2103.00066"
+    arxiv_version: "v1"
     submitted_date: "2021-02-26"
     venue: "European Journal of Combinatorics 96 (2021) 103356"
 

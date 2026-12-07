@@ -1,12 +1,14 @@
 # Arithmetic Properties For $(r,s)$-Regular Partition Functions With Distinct Parts
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
-The following two statement discrepancies in `main.tex` (`arXiv:2104.05303v1`, Rinchin Drema and Nipen Saikia, *Arithmetic Properties For $(r,s)$-Regular Partition Functions With Distinct Parts*) were identified during formalization and repaired using the standard bilateral summations. Each discrepancy is accompanied by a compiling counterexample in `Papers/arxiv_2104_05303/Defs.lean`.
+The following two statement discrepancies in `main.tex` (`arXiv:2104.05303v2`, Rinchin Drema and Nipen Saikia, *Arithmetic Properties For $(r,s)$-Regular Partition Functions With Distinct Parts*) were identified during formalization and repaired using the standard bilateral summations. Each discrepancy is accompanied by a compiling counterexample in `Papers/arxiv_2104_05303/Defs.lean`.
 
 ### 1. One-Sided Summation Range in Equation `(2.2)` (`\eqref{e0}`)
 
-- **Source location**: `main.tex`, Section 2, lines 218–221 (`\eqref{e0}` in `arXiv:2104.05303v1`).
+- **Source location**: `main.tex`, Section 2, lines 218–221 (`\eqref{e0}` in `arXiv:2104.05303v2`).
 - **Source statement**:
   $$\phi(q) := f(q, q) = \sum_{n=0}^{\infty} q^{n^2} = (-q; q^2)_\infty^2 (q^2; q^2)_\infty = \frac{f_2^5}{f_1^2 f_4^2}.$$
 - **Note**: Although $f(a, b)$ is defined as a bilateral sum over $n \in \mathbb{Z}$ in `\eqref{eq2}` (line 215), `\eqref{e0}` prints the lower limit $n = 0$ instead of $n = -\infty$, omitting the negative-index contributions $n < 0$ (where $(-n)^2 = n^2$ doubles every positive-degree coefficient).
@@ -20,7 +22,7 @@ The following two statement discrepancies in `main.tex` (`arXiv:2104.05303v1`, R
 
 ### 2. One-Sided Summation Range in Equation `(2.4)` (`\eqref{l2}`)
 
-- **Source location**: `main.tex`, Section 2, lines 226–227 (`\eqref{l2}` in `arXiv:2104.05303v1`).
+- **Source location**: `main.tex`, Section 2, lines 226–227 (`\eqref{l2}` in `arXiv:2104.05303v2`).
 - **Source statement**:
   $$f(-q) := f(-q, -q^2) = \sum_{n=0}^{\infty} (-1)^n q^{n(3n-1)/2} = (q; q)_\infty = f_1.$$
 - **Note**: Euler's pentagonal number theorem requires the bilateral sum over $n \in \mathbb{Z}$: restricting to $n \ge 0$ omits all negative-index generalized pentagonal exponents $n(3n-1)/2$ for $n < 0$ (namely $2, 7, 15, 26, \dots$). Consistent with this, "pentagonal number" in Theorem 1.1 (`\eqref{e2}`) and Theorem 1.7 (`\eqref{i5}`) refers to generalized pentagonal numbers $k(3k-1)/2$ for $k \in \mathbb{Z}$, not solely $k \in \mathbb{N}$.
@@ -38,14 +40,14 @@ The following two statement discrepancies in `main.tex` (`arXiv:2104.05303v1`, R
 - **Title**: *Arithmetic Properties For $(r,s)$-Regular Partition Functions With Distinct Parts*
 - **Author(s)**: Rinchin Drema, Nipen Saikia
 - **Copyright**: Copyright © 2021 Rinchin Drema, Nipen Saikia (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.05303 (`arXiv:2104.05303v1`); *Rend. Mat. Appl. (7)*, Volume 43 (2022), 23–35
+- **Source**: https://arxiv.org/abs/2104.05303 (`arXiv:2104.05303v2`); *Rend. Mat. Appl. (7)*, Volume 43 (2022), 23–35
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Scope
 
-This directory contains a complete, `sorry`-free Lean 4 formalization of `arXiv:2104.05303v1` (Drema–Saikia, *Arithmetic Properties For $(r,s)$-Regular Partition Functions With Distinct Parts*), proved entirely **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with no external axioms or unproven hypotheses.
+This directory contains a complete, `sorry`-free Lean 4 formalization of `arXiv:2104.05303v2` (Drema–Saikia, *Arithmetic Properties For $(r,s)$-Regular Partition Functions With Distinct Parts*), proved entirely **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with no external axioms or unproven hypotheses.
 
 All combinatorial objects, generating series, $q$-series dissections, and congruence families are stated on canonical `Mathlib` and `PaperLib` carriers (`Nat.Partition`, `PowerSeries`, `PowerSeries.dissect`, `PowerSeries.ramanujanPhi`, `PowerSeries.ramanujanPsi`, `PowerSeries.pentagonalSeries`, `pentagonal`, `QAnalogue.jacobiTerm`, `legendreSym`, and `ZMod`) inside `namespace Papers.arxiv_2104_05303`.
 

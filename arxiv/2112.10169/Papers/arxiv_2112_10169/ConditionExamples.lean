@@ -59,7 +59,7 @@ duality, and non-majorization theorems on $[0, 1]$.
 
 ## Source correspondence
 
-Corresponds to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v2`),
+Corresponds to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v3`),
 Section 5 (`\label{sec:necessity}`, lines 1073–1243):
 - Example 5.1 (lines 1092–1146): `Papers.arxiv_2112_10169.nonSingularSqrtKernel`,
   `Papers.arxiv_2112_10169.eightSqrtComplField`, and unique extremal/equioscillation attainment at
@@ -76,7 +76,7 @@ Section 5 (`\label{sec:necessity}`, lines 1073–1243):
 
 ## Formalization Notes
 
-- In `arXiv:2112.10169v2`, Section 5, Example 5.1 (lines 1104 and 1142), the minimax and maximin
+- In `arXiv:2112.10169v3`, Section 5, Example 5.1 (lines 1104 and 1142), the minimax and maximin
   values for $n = 2$, $J(t) = 8\sqrt{1 - t}$, and $K(t) = \sqrt{|t| + 4}$ are stated as
   $M(S) = m(S) = M(\overline{S}) = m(\overline{S}) = -4$. Evaluating the paper's interval maxima
   formulas (lines 1117–1125) at the unique extremal and equioscillation configuration

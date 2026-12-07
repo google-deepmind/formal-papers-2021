@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isabella Panaccione, "Attaining Sudan's
-   decoding radius with no genus penalty for algebraic geometry codes", arXiv:2103.11188 (v1),
+   decoding radius with no genus penalty for algebraic geometry codes", arXiv:2103.11188 (v2),
    https://arxiv.org/abs/2103.11188. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.Tactic.FinCases
 
 This module formalizes Appendix A (`\label{appendixSudan}`, `ms.tex:1024–1053`) of Isabella
 Panaccione, *"Attaining Sudan's decoding radius with no genus penalty for algebraic geometry
-codes"* (`arXiv:2103.11188v1`).
+codes"* (`arXiv:2103.11188v2`).
 
 ## Main declarations
 
@@ -40,7 +40,7 @@ codes"* (`arXiv:2103.11188v1`).
 
 ## Source correspondence
 
-- `ms.tex` (`arXiv:2103.11188v1`):
+- `ms.tex` (`arXiv:2103.11188v2`):
   - Appendix A (`ms.tex:1024–1053`):
     `sudanOriginalPoly`, `sudanOriginalEvalMap`, `sudanOriginal_nontrivial_of_radius_bound`,
     `sudanModifiedPoly`, `sudanModifiedEvalMap`, `sudanModified_to_original`,

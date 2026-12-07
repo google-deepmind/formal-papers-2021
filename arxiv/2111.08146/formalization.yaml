@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2111.08146"
     source_category: "arxiv"
     arxiv: "2111.08146"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-11-15"
     updated_date: "2021-12-06"
 
@@ -48,14 +48,14 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 
 fidelity:
-  divergences: "Example 1 Eq. (11) (main.tex:408-411) printed RHS omits upper-limit baseline 1 in (1 - y^l); see Papers/arxiv-2111.08146/README.md (## Formalization Notes)."
+  divergences: "Section 2.2 Bullet 3 (main.tex:277) fails under strict B_s = [phi > r(s)] cap A since B_1 = empty (repaired with non-strict [phi >= r(1)] cap A); Section 2.2 Bullet 4 (main.tex:278-281) adds non-atomic level-set hypothesis; Example 1 (main.tex:366) requires p > 1 and Eq. (11) (main.tex:408-411) printed RHS omits upper-limit baseline 1 in (1 - y^l); see README.md (## Formalization Notes)."
 
 review:
   status: "agent-reviewed"

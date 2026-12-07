@@ -38,7 +38,7 @@ Lean under standard Lean axioms.
 
 ## Source correspondence
 
-From `arxiv.tex` (`arXiv:2104.02596v1`), Section 4.3:
+From `arxiv.tex` (`arXiv:2104.02596v5`), Section 4.3:
 
 * Section 4.3, equation:
   `tvRho_pow_gamma_ge`, `tvRho_le_one_sub_div`, `inv_one_sub_tvRho_cube_le`.

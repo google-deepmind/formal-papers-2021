@@ -12,6 +12,7 @@ module
 -/
 
 public import Papers.arxiv_2112_00792.LowDepthPIT
+import Papers.arxiv_2112_00792.BorderLST
 import Mathlib.RingTheory.LaurentSeries
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases

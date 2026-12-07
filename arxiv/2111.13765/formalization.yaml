@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2111.13765"
     source_category: "arxiv"
     arxiv: "2111.13765"
+    arxiv_version: "v1"
     submitted_date: "2022-06-01"
     doi: "10.1016/j.laa.2022.02.031"
     venue: "Linear Algebra and its Applications (Rank #116)"

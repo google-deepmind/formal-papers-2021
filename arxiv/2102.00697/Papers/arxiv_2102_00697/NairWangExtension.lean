@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Milad Sefidgaran and Aslan Tchamkerten,
-   "Zero-Error Sum Modulo Two with a Common Observation", arXiv:2102.00697 (v1),
+   "Zero-Error Sum Modulo Two with a Common Observation", arXiv:2102.00697 (v2),
    https://arxiv.org/abs/2102.00697. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -15,7 +15,7 @@ public import Papers.arxiv_2102_00697.Preliminaries
 # Proposition 1: Extension of the Nair–Wang Lower Bound
 
 Formalizes Proposition 1 (``) of Milad Sefidgaran and Aslan Tchamkerten,
-*"Zero-Error Sum Modulo Two with a Common Observation"* (`arXiv:2102.00697v1`):
+*"Zero-Error Sum Modulo Two with a Common Observation"* (`arXiv:2102.00697v2`):
 
 - **Auxiliary Markov couplings and conditional infima (`NairWangDef`)**:
   `AuxiliaryChannelXZ`, `IsMarkovAuxiliaryXZ`, `AuxiliaryChannelYZ`, `IsMarkovAuxiliaryYZ`,

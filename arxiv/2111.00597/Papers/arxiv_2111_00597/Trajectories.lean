@@ -22,7 +22,7 @@ MPC state rollouts via `Dynamics.stateRollout`, finite-horizon state and backwar
 trajectories, and the discrete energy stability estimates shared by truth and reduced-basis
 trajectories from Sections 1.4, 1.5, and 2.2 of Saskia Dietze and Martin A. Grepl, *"Reduced
 Order Model Predictive Control for Parametrized Parabolic Partial Differential Equations"*
-(`arXiv:2111.00597`, `2021-10-31`, compiled source `rb_mpc_arxiv.tex`).
+(`arXiv:2111.00597v2`, updated `2022-10-25`, compiled source `rb_mpc_arxiv.tex`).
 
 ## Main declarations
 
@@ -57,7 +57,7 @@ Order Model Predictive Control for Parametrized Parabolic Partial Differential E
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -126,7 +126,7 @@ def stateStep (y_prev : Y) (u_k : EuclideanSpace ℝ (Fin m)) : Y :=
 
 theorem stateStep_def (y_prev : Y) (u_k : EuclideanSpace ℝ (Fin m)) :
     S.stateStep y_prev u_k = S.isCoercive_stepForm.solutionOfFunctional
-      (S.embed.gelfandDual (S.embed y_prev) + S.τ • S.controlDual u_k) := rfl
+      (S.embed.gelfandDual (S.embed y_prev) + S.τ • S.controlDual u_k) := by rfl
 
 theorem apply_stateStep_eq (y_prev : Y) (u_k : EuclideanSpace ℝ (Fin m)) (φ : Y) :
     S.mass (S.stateStep y_prev u_k - y_prev) φ + S.τ * S.a (S.stateStep y_prev u_k) φ =
@@ -151,25 +151,26 @@ theorem eq_stateStep {y_prev y : Y} {u_k : EuclideanSpace ℝ (Fin m)}
   linarith
 
 /-- Infinite-horizon discrete state trajectory (`eq:FE_PDEConstraint`) implemented via
-`Dynamics.stateRollout`. -/
+`PaperLib.Dynamics.stateRollout`. -/
 def infiniteStateTrajectory (y₀ : Y) (u : ℕ → EuclideanSpace ℝ (Fin m)) : ℕ → Y :=
-  Dynamics.stateRollout (fun _ y v ↦ S.stateStep y v) y₀ u
+  PaperLib.Dynamics.stateRollout (fun _ y v ↦ S.stateStep y v) y₀ u
 
 theorem infiniteStateTrajectory_def (y₀ : Y) (u : ℕ → EuclideanSpace ℝ (Fin m)) :
     S.infiniteStateTrajectory y₀ u =
-      Dynamics.stateRollout (fun _ y v ↦ S.stateStep y v) y₀ u := rfl
+      PaperLib.Dynamics.stateRollout (fun _ y v ↦ S.stateStep y v) y₀ u := by rfl
 
 @[simp, grind =]
 theorem infiniteStateTrajectory_zero (y₀ : Y) (u : ℕ → EuclideanSpace ℝ (Fin m)) :
-    S.infiniteStateTrajectory y₀ u 0 = y₀ := rfl
+    S.infiniteStateTrajectory y₀ u 0 = y₀ := by rfl
 
 @[simp, grind =]
 theorem infiniteStateTrajectory_succ (y₀ : Y) (u : ℕ → EuclideanSpace ℝ (Fin m)) (k : ℕ) :
     S.infiniteStateTrajectory y₀ u (k + 1) =
-      S.stateStep (S.infiniteStateTrajectory y₀ u k) (u k) := rfl
+      S.stateStep (S.infiniteStateTrajectory y₀ u k) (u k) := by rfl
 
 /-- Infinite-horizon discrete PDE state constraint (`eq:FE_PDEConstraint`). -/
-def IsInfiniteStateSolution (y₀ : Y) (u : ℕ → EuclideanSpace ℝ (Fin m)) (y : ℕ → Y) : Prop :=
+@[expose] def IsInfiniteStateSolution (y₀ : Y) (u : ℕ → EuclideanSpace ℝ (Fin m))
+    (y : ℕ → Y) : Prop :=
   y 0 = y₀ ∧
     ∀ (k : ℕ) (φ : Y),
       S.mass (y (k + 1) - y k) φ + S.τ * S.a (y (k + 1)) φ = S.τ * S.controlForm (u k) φ
@@ -177,33 +178,33 @@ def IsInfiniteStateSolution (y₀ : Y) (u : ℕ → EuclideanSpace ℝ (Fin m)) 
 theorem isInfiniteStateSolution_def (y₀ : Y) (u : ℕ → EuclideanSpace ℝ (Fin m)) (y : ℕ → Y) :
     S.IsInfiniteStateSolution y₀ u y =
       (y 0 = y₀ ∧ ∀ (k : ℕ) (φ : Y),
-        S.mass (y (k + 1) - y k) φ + S.τ * S.a (y (k + 1)) φ = S.τ * S.controlForm (u k) φ) :=
+        S.mass (y (k + 1) - y k) φ + S.τ * S.a (y (k + 1)) φ = S.τ * S.controlForm (u k) φ) := by
   rfl
 
 theorem isInfiniteStateSolution_iff_eq (y₀ : Y) (u : ℕ → EuclideanSpace ℝ (Fin m))
     (y : ℕ → Y) :
     S.IsInfiniteStateSolution y₀ u y ↔ y = S.infiniteStateTrajectory y₀ u := by
-  rw [infiniteStateTrajectory_def, ← Dynamics.isStateTrajectory_iff_eq_stateRollout]
+  rw [infiniteStateTrajectory_def, ← PaperLib.Dynamics.isStateTrajectory_iff_eq_stateRollout]
   refine and_congr_right fun _ ↦ forall_congr' fun k ↦ ?_
   exact ⟨fun h ↦ S.eq_stateStep h, fun h φ ↦ h ▸ S.apply_stateStep_eq (y k) (u k) φ⟩
 
 /-- Closed-loop trajectory `y_κ` (`eq:ClosedLoopSystem`) under a feedback law
-`κ : Y → EuclideanSpace ℝ (Fin m)`, defined via `Dynamics.stateRollout`. -/
+`κ : Y → EuclideanSpace ℝ (Fin m)`, defined via `PaperLib.Dynamics.stateRollout`. -/
 def closedLoopTrajectory (κ : Y → EuclideanSpace ℝ (Fin m)) (y₀ : Y) : ℕ → Y :=
-  Dynamics.stateRollout (fun _ y _ ↦ S.stateStep y (κ y)) y₀ (fun _ ↦ 0)
+  PaperLib.Dynamics.stateRollout (fun _ y _ ↦ S.stateStep y (κ y)) y₀ (fun _ ↦ 0)
 
 theorem closedLoopTrajectory_def (κ : Y → EuclideanSpace ℝ (Fin m)) (y₀ : Y) :
     S.closedLoopTrajectory κ y₀ =
-      Dynamics.stateRollout (fun _ y _ ↦ S.stateStep y (κ y)) y₀ (fun _ ↦ 0) := rfl
+      PaperLib.Dynamics.stateRollout (fun _ y _ ↦ S.stateStep y (κ y)) y₀ (fun _ ↦ 0) := by rfl
 
 @[simp, grind =]
 theorem closedLoopTrajectory_zero (κ : Y → EuclideanSpace ℝ (Fin m)) (y₀ : Y) :
-    S.closedLoopTrajectory κ y₀ 0 = y₀ := rfl
+    S.closedLoopTrajectory κ y₀ 0 = y₀ := by rfl
 
 @[simp, grind =]
 theorem closedLoopTrajectory_succ (κ : Y → EuclideanSpace ℝ (Fin m)) (y₀ : Y) (k : ℕ) :
     S.closedLoopTrajectory κ y₀ (k + 1) =
-      S.stateStep (S.closedLoopTrajectory κ y₀ k) (κ (S.closedLoopTrajectory κ y₀ k)) := rfl
+      S.stateStep (S.closedLoopTrajectory κ y₀ k) (κ (S.closedLoopTrajectory κ y₀ k)) := by rfl
 
 theorem closedLoopTrajectory_eq_infiniteStateTrajectory (κ : Y → EuclideanSpace ℝ (Fin m))
     (y₀ : Y) :
@@ -220,7 +221,7 @@ theorem isClosedLoopTrajectory_iff_eq (κ : Y → EuclideanSpace ℝ (Fin m)) (y
         S.mass (y (k + 1) - y k) φ + S.τ * S.a (y (k + 1)) φ =
           S.τ * S.controlForm (κ (y k)) φ) ↔
       y = S.closedLoopTrajectory κ y₀ := by
-  rw [closedLoopTrajectory_def, ← Dynamics.isStateTrajectory_iff_eq_stateRollout]
+  rw [closedLoopTrajectory_def, ← PaperLib.Dynamics.isStateTrajectory_iff_eq_stateRollout]
   refine and_congr_right fun _ ↦ forall_congr' fun k ↦ ?_
   exact ⟨fun h ↦ S.eq_stateStep h, fun h φ ↦ h ▸ S.apply_stateStep_eq (y k) (κ (y k)) φ⟩
 
@@ -231,11 +232,11 @@ def stateTrajectory (y₀ : Y) (u : Fin K → EuclideanSpace ℝ (Fin m)) (k : F
 theorem stateTrajectory_def (y₀ : Y) (u : Fin K → EuclideanSpace ℝ (Fin m)) :
     S.stateTrajectory y₀ u =
       fun k : Fin (K + 1) ↦
-        S.infiniteStateTrajectory y₀ (fun i ↦ if hi : i < K then u ⟨i, hi⟩ else 0) k.val := rfl
+        S.infiniteStateTrajectory y₀ (fun i ↦ if hi : i < K then u ⟨i, hi⟩ else 0) k.val := by rfl
 
 @[simp, grind =]
 theorem stateTrajectory_zero (y₀ : Y) (u : Fin K → EuclideanSpace ℝ (Fin m)) :
-    S.stateTrajectory y₀ u 0 = y₀ := rfl
+    S.stateTrajectory y₀ u 0 = y₀ := by rfl
 
 @[simp, grind =]
 theorem stateTrajectory_succ (y₀ : Y) (u : Fin K → EuclideanSpace ℝ (Fin m)) (k : Fin K) :
@@ -401,7 +402,7 @@ def adjointStep (rhs : StrongDual ℝ Y) : Y :=
   S.isCoercive_stepForm.flip.solutionOfFunctional rhs
 
 theorem adjointStep_def (rhs : StrongDual ℝ Y) :
-    S.adjointStep rhs = S.isCoercive_stepForm.flip.solutionOfFunctional rhs := rfl
+    S.adjointStep rhs = S.isCoercive_stepForm.flip.solutionOfFunctional rhs := by rfl
 
 theorem apply_adjointStep_eq (rhs : StrongDual ℝ Y) (φ : Y) :
     S.mass φ (S.adjointStep rhs) + S.τ * S.a φ (S.adjointStep rhs) = rhs φ := by
@@ -429,7 +430,7 @@ def adjointDesc (hK : 0 < K) (y_d : Fin K → Y) (y : Fin (K + 1) → Y) : ℕ �
 
 theorem adjointDesc_zero (hK : 0 < K) (y_d : Fin K → Y) (y : Fin (K + 1) → Y) :
     S.adjointDesc hK y_d y 0 =
-      S.adjointStep ((S.τ * S.σ₁ + S.σ₂) • S.obsDual (y_d (lastStep hK) - y (Fin.last K))) := rfl
+      S.adjointStep ((S.τ * S.σ₁ + S.σ₂) • S.obsDual (y_d (lastStep hK) - y (Fin.last K))) := by rfl
 
 theorem adjointDesc_succ (hK : 0 < K) (y_d : Fin K → Y) (y : Fin (K + 1) → Y) (d : ℕ) :
     S.adjointDesc hK y_d y (d + 1) =
@@ -437,14 +438,14 @@ theorem adjointDesc_succ (hK : 0 < K) (y_d : Fin K → Y) (y : Fin (K + 1) → Y
         let k : Fin K := ⟨K - 1 - (d + 1), hd⟩
         S.adjointStep (S.embed.gelfandDual (S.embed (S.adjointDesc hK y_d y d)) +
           (S.τ * S.σ₁) • S.obsDual (y_d k - y k.succ))
-      else 0 := rfl
+      else 0 := by rfl
 
 /-- Backward discrete adjoint trajectory solving `IsAdjointSolution hK y_d y`. -/
 def adjointTrajectory (hK : 0 < K) (y_d : Fin K → Y) (y : Fin (K + 1) → Y) (k : Fin K) : Y :=
   S.adjointDesc hK y_d y (K - 1 - k.val)
 
 theorem adjointTrajectory_def (hK : 0 < K) (y_d : Fin K → Y) (y : Fin (K + 1) → Y) (k : Fin K) :
-    S.adjointTrajectory hK y_d y k = S.adjointDesc hK y_d y (K - 1 - k.val) := rfl
+    S.adjointTrajectory hK y_d y k = S.adjointDesc hK y_d y (K - 1 - k.val) := by rfl
 
 theorem apply_adjointTrajectory_last (hK : 0 < K) (y_d : Fin K → Y) (y : Fin (K + 1) → Y)
     (φ : Y) :
@@ -579,14 +580,14 @@ theorem sum_a_adjoint_le_of_adjointEq (hK : 0 < K) {δy : Fin (K + 1) → Y} {δ
         S.τ * S.a (δp (lastStep hK)) (δp (lastStep hK)) =
       (S.τ * S.σ₁ + S.σ₂) * S.obsInner (-δy (Fin.last K)) (δp (lastStep hK))) :
     S.mass (δp ⟨0, hK⟩) (δp ⟨0, hK⟩) + S.τ * ∑ k : Fin K, S.a (δp k) (δp k) ≤
-      (2 * S.C_D ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) *
+      (2 * S.cD ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) *
           ∑ k : Fin K, S.obsInner (δy k.succ) (δy k.succ) +
         S.σ₂ ^ 2 * S.obsInner (δy (Fin.last K)) (δy (Fin.last K)) := by
   have hterm : ∀ k : Fin K,
       (if hk : k.val + 1 < K then
           S.mass (δp k) (δp k) - S.mass (δp ⟨k.val + 1, hk⟩) (δp ⟨k.val + 1, hk⟩)
         else S.mass (δp k) (δp k)) + S.τ * S.a (δp k) (δp k) ≤
-        (2 * S.C_D ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) * S.obsInner (δy k.succ) (δy k.succ) +
+        (2 * S.cD ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) * S.obsInner (δy k.succ) (δy k.succ) +
           if k.val + 1 < K then 0 else S.σ₂ ^ 2 * S.obsInner (δy k.succ) (δy k.succ) := by
     intro k
     have hα := S.hαLB_pos
@@ -595,15 +596,15 @@ theorem sum_a_adjoint_le_of_adjointEq (hK : 0 < K) {δy : Fin (K + 1) → Y} {δ
     have hσ₂ := S.hσ₂_nonneg
     have hCD := S.hC_D_nonneg
     have hobs_p : |S.obsInner (-δy k.succ) (δp k)| ≤
-        Real.sqrt (S.obsInner (δy k.succ) (δy k.succ)) * (S.C_D * ‖δp k‖) := by
+        Real.sqrt (S.obsInner (δy k.succ) (δy k.succ)) * (S.cD * ‖δp k‖) := by
       have h1 := S.abs_obsInner_le (-δy k.succ) (δp k)
       have h2 : ‖S.obs (-δy k.succ)‖ = Real.sqrt (S.obsInner (δy k.succ) (δy k.succ)) := by
         rw [map_neg, norm_neg, obsInner_self, Real.sqrt_sq (norm_nonneg _)]
       rw [h2] at h1
       exact h1.trans (mul_le_mul_of_nonneg_left (S.hobs_le_C_D (δp k)) (Real.sqrt_nonneg _))
     have hyoung1 : 2 * S.τ * S.σ₁ *
-        (Real.sqrt (S.obsInner (δy k.succ) (δy k.succ)) * (S.C_D * ‖δp k‖)) ≤
-        (2 * S.C_D ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) * S.obsInner (δy k.succ) (δy k.succ) +
+        (Real.sqrt (S.obsInner (δy k.succ) (δy k.succ)) * (S.cD * ‖δp k‖)) ≤
+        (2 * S.cD ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) * S.obsInner (δy k.succ) (δy k.succ) +
           S.τ * S.αLB * ‖δp k‖ ^ 2 := by
       have hrt1 : Real.sqrt S.τ ^ 2 = S.τ := Real.sq_sqrt hτ
       have hrt2 : Real.sqrt (S.obsInner (δy k.succ) (δy k.succ)) ^ 2 =
@@ -617,21 +618,21 @@ theorem sum_a_adjoint_le_of_adjointEq (hK : 0 < K) {δy : Fin (K + 1) → Y} {δ
         rw [Real.sqrt_mul hτ, ← mul_assoc, mul_div_cancel_right₀ _ hne,
           ← Real.sqrt_mul hτ, ← pow_two, Real.sqrt_sq hτ]
       have h_ab := two_mul_le_add_sq
-        (Real.sqrt S.τ * S.σ₁ * S.C_D * Real.sqrt (S.obsInner (δy k.succ) (δy k.succ)) /
+        (Real.sqrt S.τ * S.σ₁ * S.cD * Real.sqrt (S.obsInner (δy k.succ) (δy k.succ)) /
           Real.sqrt (S.αLB / 2))
         (Real.sqrt (S.τ * (S.αLB / 2)) * ‖δp k‖)
-      have h_lhs : 2 * (Real.sqrt S.τ * S.σ₁ * S.C_D *
+      have h_lhs : 2 * (Real.sqrt S.τ * S.σ₁ * S.cD *
           Real.sqrt (S.obsInner (δy k.succ) (δy k.succ)) / Real.sqrt (S.αLB / 2)) *
           (Real.sqrt (S.τ * (S.αLB / 2)) * ‖δp k‖) =
           2 * S.τ * S.σ₁ * (Real.sqrt (S.obsInner (δy k.succ) (δy k.succ)) *
-            (S.C_D * ‖δp k‖)) := by
-        calc _ = 2 * S.σ₁ * S.C_D * Real.sqrt (S.obsInner (δy k.succ) (δy k.succ)) * ‖δp k‖ *
+            (S.cD * ‖δp k‖)) := by
+        calc _ = 2 * S.σ₁ * S.cD * Real.sqrt (S.obsInner (δy k.succ) (δy k.succ)) * ‖δp k‖ *
             (Real.sqrt S.τ * Real.sqrt (S.τ * (S.αLB / 2)) / Real.sqrt (S.αLB / 2)) := by ring
           _ = _ := by rw [hprod]; ring
-      have h_rhs : (Real.sqrt S.τ * S.σ₁ * S.C_D *
+      have h_rhs : (Real.sqrt S.τ * S.σ₁ * S.cD *
             Real.sqrt (S.obsInner (δy k.succ) (δy k.succ)) / Real.sqrt (S.αLB / 2)) ^ 2 +
             (Real.sqrt (S.τ * (S.αLB / 2)) * ‖δp k‖) ^ 2 =
-          (2 * S.C_D ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) * S.obsInner (δy k.succ) (δy k.succ) +
+          (2 * S.cD ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) * S.obsInner (δy k.succ) (δy k.succ) +
             (S.τ * S.αLB * ‖δp k‖ ^ 2) / 2 := by
         rw [div_pow, mul_pow, mul_pow, mul_pow, mul_pow, hrt1, hrt2, hrt3, hrt4]; ring
       nlinarith [mul_nonneg hτ (mul_nonneg hα.le (sq_nonneg ‖δp k‖))]
@@ -644,7 +645,7 @@ theorem sum_a_adjoint_le_of_adjointEq (hK : 0 < K) {δy : Fin (K + 1) → Y} {δ
       rw [S.mass_sub_right] at h
       have hm2 := S.two_mul_mass_le (δp k) (δp ⟨k.val + 1, hk⟩)
       have hobs_pos : 2 * S.τ * S.σ₁ * S.obsInner (-δy k.succ) (δp k) ≤
-          2 * S.τ * S.σ₁ * (Real.sqrt (S.obsInner (δy k.succ) (δy k.succ)) * (S.C_D * ‖δp k‖)) :=
+          2 * S.τ * S.σ₁ * (Real.sqrt (S.obsInner (δy k.succ) (δy k.succ)) * (S.cD * ‖δp k‖)) :=
         mul_le_mul_of_nonneg_left ((le_abs_self _).trans hobs_p) (by positivity)
       linarith
     · have hk_eq : k = lastStep hK := by ext; rw [lastStep_val]; omega
@@ -653,7 +654,7 @@ theorem sum_a_adjoint_le_of_adjointEq (hK : 0 < K) {δy : Fin (K + 1) → Y} {δ
       have h := hlast
       have hobs_K : S.obsInner (-δy (Fin.last K)) (δp (lastStep hK)) ≤
           Real.sqrt (S.obsInner (δy (Fin.last K)) (δy (Fin.last K))) *
-            (S.C_D * ‖δp (lastStep hK)‖) := by
+            (S.cD * ‖δp (lastStep hK)‖) := by
         rw [← lastStep_succ hK]
         exact (le_abs_self _).trans hobs_p
       have hobs_last : |S.obsInner (-δy (Fin.last K)) (δp (lastStep hK))| ≤
@@ -689,7 +690,7 @@ theorem sum_a_adjoint_le_of_adjointEq (hK : 0 < K) {δy : Fin (K + 1) → Y} {δ
       rw [h_split] at h
       have hobs_pos : 2 * S.τ * S.σ₁ * S.obsInner (-δy (Fin.last K)) (δp (lastStep hK)) ≤
           2 * S.τ * S.σ₁ * (Real.sqrt (S.obsInner (δy (Fin.last K)) (δy (Fin.last K))) *
-            (S.C_D * ‖δp (lastStep hK)‖)) :=
+            (S.cD * ‖δp (lastStep hK)‖)) :=
         mul_le_mul_of_nonneg_left hobs_K (by positivity)
       rw [lastStep_succ hK] at hyoung1
       linarith

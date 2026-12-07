@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2106.11155` — *Non-archimedean Sendov's Conjecture*
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Title**: *Non-archimedean Sendov's Conjecture*
 - **Authors**: Daebeom Choi and Seewoo Lee
 - **Source**: [arXiv:2106.11155](https://arxiv.org/abs/2106.11155) (`arXiv:2106.11155v2`), *p-Adic Numbers, Ultrametric Analysis and Applications* **14**, 77–80 (2022), DOI: [`10.1134/S2070046622010058`](https://doi.org/10.1134/S2070046622010058)

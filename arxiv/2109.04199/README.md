@@ -1,16 +1,18 @@
 # On Functions Whose Mean Value Abscissas Are Stolarsky Means of Endpoints
 
-Lean 4 formalization (under standard Lean axioms) of the preprint `arXiv:2109.04199v1` by
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization (under standard Lean axioms) of the preprint `arXiv:2109.04199v2` by
 Zarif O. Ibragimov and Farrukh Mukhammadiev.
 
 ## Formalization Notes
 
-All main definitions, Lemma 1, Theorem 1, and Corollary 2 in `arXiv:2109.04199v1`
+All main definitions, Lemma 1, Theorem 1, and Corollary 2 in `arXiv:2109.04199v2`
 (*On functions whose mean value abscissas are Stolarsky means of endpoints* by Zarif O. Ibragimov
 and Farrukh Mukhammadiev) are mathematically valid as stated without hypothesis modifications.
 
 One proof-step discrepancy appears in Section 2 (*Proof of Theorem 1*) of
-`main.tex` (`arXiv:2109.04199v1`, lines 329–378), in the
+`main.tex` (`arXiv:2109.04199v2`, lines 329–378), in the
 intermediate identity `\eqref{eqn.func.1}` and the accompanying expressions and `o(1)` asymptotics
 for $S(r, t)$ and $T(r, t)$.
 
@@ -19,7 +21,7 @@ for $S(r, t)$ and $T(r, t)$.
 ### Proof-step discrepancy in Section 2 (`\eqref{eqn.func.1}`, `S(r, t)`, and `T(r, t)`)
 
 - **Source location**: `main.tex`, Section 2 (*Proof of Theorem 1*),
-  lines 329–378 (`arXiv:2109.04199v1`).
+  lines 329–378 (`arXiv:2109.04199v2`).
 
 #### Mathematical description
 
@@ -89,7 +91,7 @@ for $S(r, t)$ and $T(r, t)$.
 - **Title**: *On functions whose mean value abscissas are Stolarsky means of endpoints*
 - **Author(s)**: Zarif O. Ibragimov, Farrukh Mukhammadiev
 - **Copyright**: Copyright © 2021 Zarif O. Ibragimov, Farrukh Mukhammadiev (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.04199 (`arXiv:2109.04199v1`, 2021-09-08); arXiv math.CA (2021)
+- **Source**: https://arxiv.org/abs/2109.04199 (`arXiv:2109.04199v2`, 2021-09-08); arXiv math.CA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -97,7 +99,7 @@ for $S(r, t)$ and $T(r, t)$.
 ## Mathematical Scope
 
 This formalization covers all definitions, lemmas, theorems, and corollaries of
-`arXiv:2109.04199v1` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`),
+`arXiv:2109.04199v2` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`),
 with zero custom axioms or external megatheorems.
 
 For $\alpha \in \mathbb{R}$ and $a, b > 0$, the Stolarsky mean $S_\alpha(a, b)$ is defined by
@@ -145,7 +147,7 @@ $$
 
 ## Proof Notes
 
-All definitions, Lemma 1, Theorem 1, and Corollary 2 in `arXiv:2109.04199v1` hold verbatim as
+All definitions, Lemma 1, Theorem 1, and Corollary 2 in `arXiv:2109.04199v2` hold verbatim as
 stated. In the Section 2 proof of Theorem 1, the printed intermediate formula `\eqref{eqn.func.1}`
 and its accompanying denominator `S(r, t)` have minor sign/exponent discrepancies (and `S(r, t)`
 vanishes identically at $\alpha = 2$ even after the sign correction); the formalization bypasses this

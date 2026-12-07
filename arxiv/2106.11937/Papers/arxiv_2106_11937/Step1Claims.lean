@@ -2,12 +2,13 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jiayin Liu, "On the dimension of Kakeya
-   sets in the first Heisenberg group", arXiv:2106.11937, https://arxiv.org/abs/2106.11937, DOI:
-   https://doi.org/10.1090/proc/15914. Original paper copyright (c) 2022 the author(s), licensed
-   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
-   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
+   sets in the first Heisenberg group", arXiv:2106.11937v2 (2021),
+   https://arxiv.org/abs/2106.11937, DOI: https://doi.org/10.1090/proc/15914. Original paper
+   copyright (c) 2021 Jiayin Liu, licensed under CC BY 4.0
+   (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
+   https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
+   author is implied. See README.md.
 -/
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -19,16 +20,16 @@ import PaperLib.MeasureTheory.Geometric.FrostmanLemma
 import Mathlib.Topology.Compactness.Compact
 
 /-!
-# Step 1 Claims: Parameter-Space Regularity and Compact Slice Selection
+# Parameter-Space Regularity and Compact Slice Selection (Claims I–III)
 
-This module formalizes Section 3, Step 1 of `arXiv:2106.11937` (*On the Dimension of Kakeya Sets
+This module formalizes Section 3, Step 1 of `arXiv:2106.11937v2` (*On the Dimension of Kakeya Sets
 in the First Heisenberg Group*, by Jiayin Liu) on the quadruple parameter sets `segParams E`
 (`L(E)`) and slice sets `segParamsSlice E c` (`L(E, c)`), under standard Lean axioms:
 
 1. **Euclidean parameter projection `proj123`**: projects `(a, b, d, ε) ∈ ℝ⁴` to `(a, b, d) ∈ ℝ³`
    (`EuclideanSpace ℝ (Fin 3)`), proving continuity and that the second coordinate map `x ↦ x 1`
    is `1`-Lipschitz.
-2. **Erratum 1 counterexample and repair (`Claim I`)**: proves
+2. **Claim I counterexample and repair**: proves
    `not_isOpen_segParamsSlice_of_isOpen`, exhibiting the open Kakeya half-space
    `{w | 0 < coordX w}` for which `segParamsSlice U (1 / 2)` is not open in `ℝ⁴`, and repairs the
    intermediate step via `isGδ_segParamsSlice_of_isOpen` using compact subinterval exhaustion and
@@ -54,12 +55,12 @@ in the First Heisenberg Group*, by Jiayin Liu) on the quadruple parameter sets `
 
 ## Source correspondence
 
-- `Jiayinkakeya.tex` (`arXiv:2106.11937`), Section 3, Step 1:
-  - Claim I (`\eqref{open}`):
+- `Jiayinkakeya.tex` (`arXiv:2106.11937v2`), Section 3, Step 1:
+  - Claim I (Eq. (3.2)):
     `isGδ_segParamsSlice_of_isOpen`, `claim_I_isGδ_segParamsSlice`.
-  - Claim II (`\eqref{cont}`, `\eqref{pr6}`, `\eqref{pr7}`):
+  - Claim II (Eq. (3.5), Eq. (3.6), Eq. (3.7)):
     `segParams_eq_iUnion_rat`, `claim_II_exists_hausdorffMeasure_proj123_pos`.
-  - Claim III (`\eqref{wz0}`, `\eqref{wz01}`, `\eqref{wz1}`, `\eqref{alter}`, `\eqref{dd2}`):
+  - Claim III (Eq. (3.8), Eq. (3.9), Eq. (3.10), Eq. (3.11), Eq. (3.12)):
     `claim_III_exists_compact_subset`, `exists_compact_segParamsSlice_interval`.
 
 ## Formalization Notes
@@ -154,11 +155,11 @@ theorem hausdorffMeasure_one_proj2_le_proj123 (S : Set (ℝ × ℝ × ℝ × ℝ
 
 end ParameterProjection
 
-/-! ### 2. Erratum 1 Counterexample, Open-Set `G_δ` Repair, and Claim I -/
+/-! ### 2. Claim I Counterexample, Open-Set `G_δ` Repair, and Claim I -/
 
 section ClaimI
 
-/-- Erratum 1 counterexample: for the open Kakeya half-space `U = {w | 0 < coordX w}`,
+/-- Claim I counterexample: for the open Kakeya half-space `U = {w | 0 < coordX w}`,
 `(0, 0, 0, 0) ∈ segParamsSlice U (1 / 2)` yet `(0, 0, 0, ε') ∉ segParamsSlice U (1 / 2)` for all
 `ε' < 0`, so `segParamsSlice U (1 / 2)` is not open in `ℝ⁴`. This also witnesses joint
 non-vacuity of `IsOpen`, `IsGδ`, and `IsKakeyaSet` on `TauCeti.HeisenbergGroup.WithKoranyiMetric`.

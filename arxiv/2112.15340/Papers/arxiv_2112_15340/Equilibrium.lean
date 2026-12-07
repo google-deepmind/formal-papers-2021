@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Paolo Piersanti, Kristen White, Bogdan Dragnea, Roger Temam, "Modelling Virus Contact Mechanics
-under Atomic Force Imaging Conditions", arXiv:2112.15340 (v1), https://arxiv.org/abs/2112.15340v1.
+under Atomic Force Imaging Conditions", arXiv:2112.15340 (v4), https://arxiv.org/abs/2112.15340v4.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ import PaperLib.Optimization.GameTheory.ParametricVariationalInequality
 # Admissible Contact Set, Energy Minimization, and Variational Inequalities
 
 This module formalizes the contact mechanics problem of Section 4 and the irreversible-adhesion
-equilibrium restoration problem of Section 6 of `arXiv:2112.15340v1`:
+equilibrium restoration problem of Section 6 of `arXiv:2112.15340v4`:
 
 1. **Admissible displacement set $\mathcal{U}$**: the non-penetration constraint set
    $\mathcal{U} = \{V = (\vec{v}_i)_{i=2}^n \in \mathbb{R}^{2n-2} :
@@ -80,7 +80,7 @@ equilibrium restoration problem of Section 6 of `arXiv:2112.15340v1`:
 ## Source correspondence
 
 Formalizes Section 4 (lines 192--209), Section 5 (uniform downward load setup, lines 213--217),
-and Section 6 (irreversible-adhesion sliding relaxation, lines 236--240) of `arXiv:2112.15340v1`
+and Section 6 (irreversible-adhesion sliding relaxation, lines 236--240) of `arXiv:2112.15340v4`
 (`ApplAnMs.tex`):
 * Admissible set $\mathcal{U}$ and its nonemptiness ($0 \in \mathcal{U}$), closedness, and
   convexity: `Papers.arxiv_2112_15340.admissibleSet`,
@@ -314,7 +314,7 @@ theorem totalPotential_sub_eq {n : ℕ} (hn : 2 ≤ n) (poly : Polygon PlanarVec
 
 /-- Equivalence between global minimization of $V \mapsto J(V) - F^T V$ over a convex set $K$ and
 the variational inequality $((k \Sigma^T \Sigma + \kappa C^2 \Theta^T \Theta) U) \cdot (V - U)
-\ge F \cdot (V - U)$ for all $V \in K$ (Section 4 of `arXiv:2112.15340v1`). -/
+\ge F \cdot (V - U)$ for all $V \in K$ (Section 4 of `arXiv:2112.15340v4`). -/
 theorem isEnergyMinimizer_iff_isVariationalSol {n : ℕ} (hn : 2 ≤ n) (poly : Polygon PlanarVec n)
     {k κ : ℝ} (hk : 0 < k) (hκ : 0 ≤ κ) (C : ℝ) (F : DispSpace n)
     {K : Set (DispSpace n)} (hK : Convex ℝ K) (U : DispSpace n) :
@@ -491,7 +491,7 @@ theorem existsUnique_isEnergyMinimizer {n : ℕ} (hn : 2 ≤ n) (poly : Polygon 
   exact ⟨U, (isEnergyMinimizer_iff_isVariationalSol hn poly hk hκ C F hconv U).mpr hU,
     fun V hV ↦ huniq V ((isEnergyMinimizer_iff_isVariationalSol hn poly hk hκ C F hconv V).mp hV)⟩
 
-/-- **Main Well-Posedness Theorem (Energy Minimization Form, Section 4 of `arXiv:2112.15340v1`)**:
+/-- **Main Well-Posedness Theorem (Energy Minimization Form, Section 4 of `arXiv:2112.15340v4`)**:
 For any regular $n$-gon ($n \ge 3$, $\ell > 0$), elastic constants $k > 0$, $\kappa > 0$, and
 applied body force $F \in \mathbb{R}^{2n-2}$, the quadratic minimization problem
 $\inf_{V \in \mathcal{U}} (J(V) - F^T V)$ over the non-penetration set $\mathcal{U}$ admits a
@@ -506,7 +506,7 @@ theorem existsUnique_isEnergyMinimizer_admissibleSet {n : ℕ} (hn : 3 ≤ n) {�
     (convex_admissibleSet (regularPolygon n ℓ))
 
 /-- **Main Well-Posedness Theorem (Variational Inequality Form, Section 4 of
-`arXiv:2112.15340v1`)**: For any regular $n$-gon ($n \ge 3$, $\ell > 0$), elastic constants
+`arXiv:2112.15340v4`)**: For any regular $n$-gon ($n \ge 3$, $\ell > 0$), elastic constants
 $k > 0$, $\kappa > 0$, and applied body force $F \in \mathbb{R}^{2n-2}$, there exists a unique
 $U \in \mathcal{U}$ satisfying
 $\big((k \Sigma^T \Sigma + \kappa C^2 \Theta^T \Theta) U\big) \cdot (V - U) \ge F \cdot (V - U)$
@@ -598,7 +598,7 @@ theorem convex_adhesionAdmissibleSet {n : ℕ} (poly : Polygon PlanarVec n)
     have hV' : V ∈ admissibleSet poly := (mem_admissibleSet_iff poly).mpr hV.2
     exact (mem_admissibleSet_iff poly).mp (hconv hU' hV' ha hb hab)
 
-/-- **Well-Posedness of Irreversible-Adhesion Relaxation (Section 6 of `arXiv:2112.15340v1`)**:
+/-- **Well-Posedness of Irreversible-Adhesion Relaxation (Section 6 of `arXiv:2112.15340v4`)**:
 After the external body force is removed ($F = 0$), minimizing the total elastic energy $J(V)$
 over the adhesion-constrained sliding set $\mathcal{U}_{\mathrm{adh}}(I)$ for a regular $n$-gon
 ($n \ge 3$, $\ell > 0$) admits a unique equilibrium, equivalently characterized as the unique
@@ -623,7 +623,7 @@ theorem existsUnique_adhesion_equilibrium {n : ℕ} (hn : 3 ≤ n) {ℓ k κ : �
 /-! ### Concrete intended-domain witness: regular decagon under uniform downward pressure -/
 
 /-- Uniform downward normal body force $F = (0, -f, \dots, 0, -f)^T \in \mathbb{R}^{2n-2}$
-modelling uniaxial AFM pressure (Section 5 of `arXiv:2112.15340v1`). -/
+modelling uniaxial AFM pressure (Section 5 of `arXiv:2112.15340v4`). -/
 @[expose, nolint defsWithUnderscore]
 def uniformDownwardForce (n : ℕ) (f : ℝ) : DispSpace n :=
   WithLp.toLp 2 (fun p ↦ if p.2 = 1 then -f else 0)

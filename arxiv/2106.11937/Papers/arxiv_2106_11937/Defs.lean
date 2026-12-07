@@ -2,12 +2,13 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jiayin Liu, "On the dimension of Kakeya
-   sets in the first Heisenberg group", arXiv:2106.11937, https://arxiv.org/abs/2106.11937, DOI:
-   https://doi.org/10.1090/proc/15914. Original paper copyright (c) 2022 the author(s), licensed
-   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
-   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
+   sets in the first Heisenberg group", arXiv:2106.11937v2 (2021),
+   https://arxiv.org/abs/2106.11937, DOI: https://doi.org/10.1090/proc/15914. Original paper
+   copyright (c) 2021 Jiayin Liu, licensed under CC BY 4.0
+   (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
+   https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
+   author is implied. See README.md.
 -/
 
 public import PaperLib.Geometry.SubRiemannian.CayleyHeisenberg.Basic
@@ -21,7 +22,7 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 # First Heisenberg Group Coordinates, Korányi Metric, and Kakeya Sets
 
 This module establishes the coordinate, metric, Borel, and Kakeya-set foundations for
-`arXiv:2106.11937` (*On the Dimension of Kakeya Sets in the First Heisenberg Group*, by Jiayin
+`arXiv:2106.11937v2` (*On the Dimension of Kakeya Sets in the First Heisenberg Group*, by Jiayin
 Liu):
 
 1. **Symmetric-coordinate first Heisenberg group and Korányi metric**: embeds `(x, y, t) ∈ ℝ³`
@@ -57,11 +58,11 @@ Liu):
 
 ## Source correspondence
 
-- `Jiayinkakeya.tex` (`arXiv:2106.11937`):
+- `Jiayinkakeya.tex` (`arXiv:2106.11937v2`):
   - Definition 1.1: `IsOriginUnitSegment`, `isOriginUnitSegment_iff_isometryOn`,
     `IsKakeyaSetN`, `IsOriginHorizUnitSegment`, `isOriginHorizUnitSegment_iff_isometryOn`,
     `IsKakeyaSet`, `isKakeyaSet_iff_crHeisenbergOne`.
-  - Section 2, equations `\eqref{mu}` and `\eqref{ko}`: `ofCoords`, `coordX`, `coordY`, `coordT`,
+  - Section 2, Eq. (2.1) and Eq. (2.2): `ofCoords`, `coordX`, `coordY`, `coordT`,
     `ofCoords_mul`, `inv_ofCoords`, `dist_ofCoords`, `coordsHomeomorph`,
     `crHeisenbergOneMulEquiv`, `crHeisenbergOneIsometryEquiv`.
 

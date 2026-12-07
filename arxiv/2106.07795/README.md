@@ -1,14 +1,16 @@
-# Formalization of arXiv:2106.07795v1 — *Interpretation of Plug-and-Play (PnP) algorithms from a different angle*
+# Formalization of arXiv:2106.07795v2 — *Interpretation of Plug-and-Play (PnP) algorithms from a different angle*
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 - **Namespace**: All declarations in `Papers/arxiv_2106_07795/` live strictly inside `Papers.arxiv_2106_07795`.
 
 ## Formalization Notes
 
-This section records five minor statement discrepancies and three benign domain/regularity clarifications identified while formalizing Abinash Nayak, *Interpretation of Plug-and-Play (PnP) algorithms from a different angle* (`arXiv:2106.07795v1`, `main.tex`). None of these affects the qualitative conclusions of the preprint; each statement discrepancy is accompanied below by a compiling full-rank counterexample on `EuclideanSpace ℝ (Fin 2)` satisfying the paper's standing assumptions together with the corresponding repaired Lean theorem(s).
+This section records five minor statement discrepancies and three benign domain/regularity clarifications identified while formalizing Abinash Nayak, *Interpretation of Plug-and-Play (PnP) algorithms from a different angle* (`arXiv:2106.07795v2`, `main.tex`). None of these affects the qualitative conclusions of the preprint; each statement discrepancy is accompanied below by a compiling full-rank counterexample on `EuclideanSpace ℝ (Fin 2)` satisfying the paper's standing assumptions together with the corresponding repaired Lean theorem(s).
 
 ---
 
-### 1. Cauchy–Schwarz Factor in the Squared Step-Perturbation Sum (`arXiv:2106.07795v1`, Section 2.3, Eq. (2.8), `main.tex` line 274)
+### 1. Cauchy–Schwarz Factor in the Squared Step-Perturbation Sum (`arXiv:2106.07795v2`, Section 2.3, Eq. (2.8), `main.tex` line 274)
 
 - **Source statement**: For $z_i^\delta = z_{i-1}^\delta + e_{i-1}^\delta$ and $x_i^\delta = x_{i-1}^\delta - \tau \nabla_x \mathcal{D}(x_{i-1}^\delta)$ with $\|e_i^\delta + \tau \nabla_x \mathcal{D}(x_i^\delta)\|_2^2 \le \epsilon_i(\delta)$, Eq. (2.8) (`main.tex` line 274) writes the unscaled sum-of-squares bound
   $$\|z_k^\delta - x_k^\delta\|_2^2 \le \|z_0^\delta - x_0^\delta\|_2^2 + \sum_{i=0}^{k-1} \|e_i^\delta + \tau \nabla_x \mathcal{D}(x_i^\delta)\|_2^2 \le \|z_0^\delta - x_0^\delta\|_2^2 + \sum_{i=0}^{k-1} \epsilon_i(\delta)$$
@@ -19,7 +21,7 @@ This section records five minor statement discrepancies and three benign domain/
 
 ---
 
-### 2. Cross Term in the Squared Residual Bound (`arXiv:2106.07795v1`, Section 2.3, Eq. (2.10), `main.tex` line 284)
+### 2. Cross Term in the Squared Residual Bound (`arXiv:2106.07795v2`, Section 2.3, Eq. (2.10), `main.tex` line 284)
 
 - **Source statement**: Under $\|z_k^\delta - x_k^\delta\|_2^2 \le C(k)\,\epsilon(\delta)$ (Eq. (2.9)), Eq. (2.10) writes
   $$\|A z_k^\delta - b_\delta\|_2^2 \le \|A x_k^\delta - b_\delta\|_2^2 + C(k)\,\epsilon(\delta)\,\|A\|_2^2.$$
@@ -29,7 +31,7 @@ This section records five minor statement discrepancies and three benign domain/
 
 ---
 
-### 3. Gradient Evaluation Point in the FBS-PnP Descent Condition (`arXiv:2106.07795v1`, Section 3.1, Eq. (3.4), `main.tex` line 354)
+### 3. Gradient Evaluation Point in the FBS-PnP Descent Condition (`arXiv:2106.07795v2`, Section 3.1, Eq. (3.4), `main.tex` line 354)
 
 - **Source statement**: For the FBS-PnP iteration $x_k^\delta = z_{k-1}^\delta - \tau_k \nabla_x \mathcal{D}(z_{k-1}^\delta)$, $z_k^\delta = H_{\sigma_k}(x_k^\delta)$, and $d_{k-1}^\delta = z_k^\delta - z_{k-1}^\delta$, Eq. (3.4) writes
   $$\|H_{\sigma_k}(x_k^\delta) - x_k^\delta\| < \|-\tau \nabla_x \mathcal{D}(x_{k-1}^\delta)\|,$$
@@ -40,7 +42,7 @@ This section records five minor statement discrepancies and three benign domain/
 
 ---
 
-### 4. Strictness at the Upper Attenuation Boundary $\alpha = \text{ratio}$ / $\gamma = 1$ (`arXiv:2106.07795v1`, Section 3.1.2, Eq. (3.7), `main.tex` lines 422 & 429)
+### 4. Strictness at the Upper Attenuation Boundary $\alpha = \text{ratio}$ / $\gamma = 1$ (`arXiv:2106.07795v2`, Section 3.1.2, Eq. (3.7), `main.tex` lines 422 & 429)
 
 - **Source statement**: When $\|H_{\sigma_k}(x_k^\delta) - x_k^\delta\| > \|-\tau \nabla_x \mathcal{D}(z_{k-1}^\delta)\|$, Eq. (3.7) (`main.tex` line 422) states that for any non-strict
   $$\alpha \le \frac{\|-\tau \nabla_x \mathcal{D}(z_{k-1}^\delta)\|}{\|H_{\sigma_k}(x_k^\delta) - x_k^\delta\|} < 1$$
@@ -51,7 +53,7 @@ This section records five minor statement discrepancies and three benign domain/
 
 ---
 
-### 5. Boundary Equality $\mathcal{I}_4 = \mathcal{I}_3'$ at $\epsilon_1 = \epsilon_2$ and Tikhonov Discrepancy Positivity (`arXiv:2106.07795v1`, Section 4.0, Eqs. (4.3)–(4.4), `main.tex` line 494)
+### 5. Boundary Equality $\mathcal{I}_4 = \mathcal{I}_3'$ at $\epsilon_1 = \epsilon_2$ and Tikhonov Discrepancy Positivity (`arXiv:2106.07795v2`, Section 4.0, Eqs. (4.3)–(4.4), `main.tex` line 494)
 
 - **Source statement**: Line 494 states two boundary claims for the generalized family $\mathcal{I}_4$ (Eq. (4.4)):
   1. When $\epsilon_1(\delta) = \epsilon_2(\delta)$, $\mathcal{I}_4 = \mathcal{I}_3'$;
@@ -77,14 +79,14 @@ This section records five minor statement discrepancies and three benign domain/
 - **Title**: *Interpretation of Plug-and-Play (PnP) algorithms from a different angle*
 - **Author**: Abinash Nayak
 - **Copyright / Public-Domain Dedication**: Dedicated to the public domain by the author under the Creative Commons CC0 1.0 Universal Public Domain Dedication (no separate copyright notice is supplied in `main.tex`).
-- **Source**: [https://arxiv.org/abs/2106.07795](https://arxiv.org/abs/2106.07795) (`arXiv:2106.07795v1`, `math.OC`, 2021-06-14; staged TeX source `main.tex`)
+- **Source**: [https://arxiv.org/abs/2106.07795](https://arxiv.org/abs/2106.07795) (`arXiv:2106.07795v2`, `math.OC`, 2021-06-14; staged TeX source `main.tex`)
 - **Source Paper License**: Creative Commons CC0 1.0 Universal Public Domain Dedication (`https://creativecommons.org/publicdomain/zero/1.0/`, legal code `https://creativecommons.org/publicdomain/zero/1.0/legalcode`)
 - **Disclaimer of Warranties**: The source work is provided "as-is", without warranties of any kind, pursuant to Section 4(b) of the CC0 1.0 Universal legal code (`https://creativecommons.org/publicdomain/zero/1.0/legalcode`).
-- **Modifications / Adaptation Notice**: These Lean 4 modules (`Papers/arxiv_2106_07795/*.lean`) and companion documentation (`README.md`) constitute an AI-generated formalization adapted from `arXiv:2106.07795v1`, translating its mathematical definitions, analytical statements, and proofs into Lean 4. No endorsement by or affiliation with the original author is implied.
+- **Modifications / Adaptation Notice**: These Lean 4 modules (`Papers/arxiv_2106_07795/*.lean`) and companion documentation (`README.md`) constitute an AI-generated formalization adapted from `arXiv:2106.07795v2`, translating its mathematical definitions, analytical statements, and proofs into Lean 4. No endorsement by or affiliation with the original author is implied.
 
 ## Scope
 
-This formalization covers all analytical definitions, equations, inequalities, regularized solution-family inclusions, operator-preconditioned Tikhonov properties and variational gradient-descent convergence, FBS-PnP / Fast FBS-PnP / ADMM-PnP analyses, denoiser reinforcement and attenuation schemes, continuous-time evolution stability bounds, and Remark observations in **Sections 1–4** of `arXiv:2106.07795v1`, together with the **Section 5** min-max denoiser domain rescaling, hold-out cross-validation measurement splitting, and explicit ill-conditioned planar benchmark witnesses jointly instantiating the paper's hypotheses.
+This formalization covers all analytical definitions, equations, inequalities, regularized solution-family inclusions, operator-preconditioned Tikhonov properties and variational gradient-descent convergence, FBS-PnP / Fast FBS-PnP / ADMM-PnP analyses, denoiser reinforcement and attenuation schemes, continuous-time evolution stability bounds, and Remark observations in **Sections 1–4** of `arXiv:2106.07795v2`, together with the **Section 5** min-max denoiser domain rescaling, hold-out cross-validation measurement splitting, and explicit ill-conditioned planar benchmark witnesses jointly instantiating the paper's hypotheses.
 
 The following empirical/computational components in **Section 5** are outside the formal scope:
 - MATLAB numerical experiments using the third-party BM3D denoiser (`GCF-BM3D`) and `IRtools` (`PRtomo` 45-angle fan-beam Radon discretizations of the $128 \times 128$ Shepp–Logan phantom, `Examples 5.1–5.4`);
@@ -94,7 +96,7 @@ General Hilbert-space operator regularization and proximal splitting foundations
 
 ## Source-to-Lean Correspondence
 
-| Paper Item (`main.tex`, `arXiv:2106.07795v1`) | Primary Lean Module(s) | Key Declarations |
+| Paper Item (`main.tex`, `arXiv:2106.07795v2`) | Primary Lean Module(s) | Key Declarations |
 |:--- |:--- |:--- |
 | Sec. 1.1, Linear inverse problem (Eq. (1.1)), least-squares discrepancy (Eq. (1.2)), minimal-norm characterization, and ill-conditioned amplification | `StructuredDescent.lean` | `Papers.arxiv_2106_07795.lsDiscrepancy`, `Papers.arxiv_2106_07795.lsGrad`, `Papers.arxiv_2106_07795.hasGradientAt_lsDiscrepancy`, `Papers.arxiv_2106_07795.isMinOn_lsDiscrepancy_univ_iff`, `Papers.arxiv_2106_07795.isMinNormLeastSquares_iff_mem_orthogonal_ker`, `Papers.arxiv_2106_07795.lsDiscrepancy_eq_zero_unique_iff_ker_eq_bot`, `Papers.arxiv_2106_07795.illConditioned_amplification` |
 | Secs. 1.2–1.3, Variational Tikhonov (Eq. (1.3)), gradient descent (Eq. (1.4)) and convergence, FBS (Eqs. (1.6)–(1.7)), ADMM (Eqs. (1.8)–(1.10)), and non-proximal denoisers | `StructuredDescent.lean`, `OperatorTikhonov.lean` | `Papers.arxiv_2106_07795.tikhonovVarObj`, `Papers.arxiv_2106_07795.hasGradientAt_tikhonovVarObj`, `Papers.arxiv_2106_07795.proxGradStep_tikhonovVarObj_eq_self_iff_isMinOn`, `Papers.arxiv_2106_07795.admmVarStep`, `Papers.arxiv_2106_07795.setOf_exists_admmVarStep_fixedPoint_eq_isMinOn`, `Papers.arxiv_2106_07795.rot90Denoiser`, `Papers.arxiv_2106_07795.rot90Denoiser_ne_proximalOp`, `Papers.arxiv_2106_07795.opTikhonovObj`, `Papers.arxiv_2106_07795.opTikhonovMinimizer`, `Papers.arxiv_2106_07795.tendsto_tikhonovGradIter_opTikhonovMinimizer` |

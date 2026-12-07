@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mohamad T. Shahab and Daniel E. Miller, "Model Reference Adaptive Control with Linear-like
-Closed-loop Behavior", arXiv:2109.10611 (v1), https://arxiv.org/abs/2109.10611. Original paper
+Closed-loop Behavior", arXiv:2109.10611 (v2), https://arxiv.org/abs/2109.10611. Original paper
 copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -12,15 +12,12 @@ See README.md. -/
 public import Papers.arxiv_2109_10611.ExogConvolution
 public import Papers.arxiv_2109_10611.GoodRunHelpers
 public import Papers.arxiv_2109_10611.SpectralBounds
-import all Papers.arxiv_2109_10611.BetterModel
-import all Papers.arxiv_2109_10611.CrudeModel
-import all Papers.arxiv_2109_10611.EstimatorControl
-import all Papers.arxiv_2109_10611.ExogConvolution
-import all Papers.arxiv_2109_10611.GoodModel
-import all Papers.arxiv_2109_10611.GoodRunHelpers
-import all Papers.arxiv_2109_10611.Perturbation
-import all Papers.arxiv_2109_10611.Setup
-import all Papers.arxiv_2109_10611.SpectralBounds
+import Papers.arxiv_2109_10611.BetterModel
+import Papers.arxiv_2109_10611.CrudeModel
+import Papers.arxiv_2109_10611.EstimatorControl
+import Papers.arxiv_2109_10611.GoodModel
+import Papers.arxiv_2109_10611.Perturbation
+import Papers.arxiv_2109_10611.Setup
 
 /-!
 # Section IV (Case 2): Uniform Exponential and Convolution Bound on Good Runs
@@ -29,7 +26,7 @@ This module formalizes the inner-interval perturbation sum estimate, the
 Kreisselmeier LTV transition bound, and the uniform
 Case 2 interval bound `exists_goodRun_threshold_and_bound`
 across any contiguous interval $[k_a, k_b)$ contained in $S_{\mathrm{good}}$ for Theorem 1 of Shahab
-and Miller (`arXiv:2109.10611v1`).
+and Miller (`arXiv:2109.10611v2`).
 
 ## Main declarations
 
@@ -547,7 +544,7 @@ private lemma goodRun_mid_augRegressorVec_bound {n m d n' : ℕ} (hd : 1 ≤ d) 
 
 /-! ### Part 2: Main Case 2 Good-Run Uniform Interval Bound -/
 
-/-- **Case 2 Good-Run Uniform Interval Bound (`\label{good_bd4}`–`\label{good_bd7}`)**:
+/-- **Case 2 Good-Run Uniform Interval Bound (Eqs. (39)–(42), Section IV)**:
 for every $\lambda \in (\underline{\lambda}, 1)$, there exist a threshold $\mathfrak{v} \in (0, 1]$
 and a constant $C_{\mathrm{good}} \ge 1$ (depending only on $n, m, d, n', \mathcal{S}_{ab},
 \mathrm{ref}, \mathcal{S}, \lambda$) such that along every closed-loop trajectory with causal
@@ -735,7 +732,7 @@ theorem exists_goodRun_threshold_and_bound {n m d n' : ℕ} (hn : 1 ≤ n) (hd :
                 stdBasisVec (augDim n m d n')
                   ⟨n + m + d, by
                     have hpos : 0 < n' * (d + 1) := by positivity
-                    have hdim := augDim_eq n m d n'
+                    have hdim := augDim_def n m d n'
                     omega⟩‖ ≤
             ‖matMulVec (crudeMatA2 hd θ ref (θHat (s + 1)) (θHat (s + 2)))
                 (augRegressorVec n m d n' y yStar u s)‖ +
@@ -748,7 +745,7 @@ theorem exists_goodRun_threshold_and_bound {n m d n' : ℕ} (hn : 1 ≤ n) (hd :
                 stdBasisVec (augDim n m d n')
                   ⟨n + m + d, by
                     have hpos : 0 < n' * (d + 1) := by positivity
-                    have hdim := augDim_eq n m d n'
+                    have hdim := augDim_def n m d n'
                     omega⟩‖ :=
         (norm_add_le _ _).trans (add_le_add
           ((norm_add_le _ _).trans (add_le_add

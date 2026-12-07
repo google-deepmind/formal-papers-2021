@@ -3,7 +3,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Sahil Gopalkrishna Naik, Edwin Peter Lobo,
    Samrat Sen, Ramkrishna Patra, Mir Alimuddin, Tamal Guha, Some Sankar Bhattacharya, Manik
    Banik, "Composition of multipartite quantum systems: perspective from time-like paradigm",
-   arXiv:2107.08675 (v1), https://arxiv.org/abs/2107.08675. Original paper copyright (c) 2021
+   arXiv:2107.08675 (v2), https://arxiv.org/abs/2107.08675. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 # No-Hypersignaling Principle for the Bipartite Square-Bit PR and HS Models
 
 Formalizes the NHP separation between the bipartite PR and HS compositions of two square bits
-(`arXiv:2107.08675v1`, Supplemental lines 671–680, citing Dall'Arno *et al.*, PRL 119, 020401,
+(`arXiv:2107.08675v2`, Supplemental lines 671–680, citing Dall'Arno *et al.*, PRL 119, 020401,
 2017) under standard Lean axioms:
 1. **PR model satisfies NHP** ($\kappa(\mathrm{PR}) = 4$): `prModelTheory_hasSignalingDim_four`,
    `prModelTheory_isNoHypersignaling`.
@@ -31,7 +31,7 @@ Formalizes the NHP separation between the bipartite PR and HS compositions of tw
 
 ## Source correspondence
 
-- `Manuscript.tex` (`arXiv:2107.08675v1`):
+- `Manuscript.tex` (`arXiv:2107.08675v2`):
   Supplemental lines 671–680.
 
 ## Formalization notes

@@ -1,6 +1,8 @@
 # Formalization of *Saddle Point Optimization with Approximate Minimization Oracle*
 
-Lean 4 formalization of Youhei Akimoto, *Saddle Point Optimization with Approximate Minimization Oracle* (`arXiv:2103.15985v1`, GECCO '21, DOI: `10.1145/3449639.3459266`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Youhei Akimoto, *Saddle Point Optimization with Approximate Minimization Oracle* (`arXiv:2103.15985v2`, GECCO '21, DOI: `10.1145/3449639.3459266`).
 
 All declarations live inside `namespace Papers.arxiv_2103_15985` across the concrete leaf modules under [`Papers/arxiv_2103_15985/`](Papers/arxiv_2103_15985/).
 
@@ -14,7 +16,7 @@ This formalization covers all mathematical definitions, propositions, theorems, 
 - **Section 4.3 (Discussion):** Optimal learning rate $\eta^*$ and repaired optimal contraction rate $\bar{\gamma}^*$ (Equation (17)), exact-oracle specialization $\bar{\epsilon} = 0$, strictly monotone limiting behavior $\eta^* \downarrow 0$ (for $\bar{\sigma} > 0$) and $\bar{\gamma}^* \uparrow 1$ (for $\bar{\sigma} \ge 0$) as $\bar{\epsilon} \uparrow 1$, halving-iteration bound, exact-oracle necessity $\eta < 2 / (1 + \bar{\sigma}^2)$ and $\eta = 1$ non-convergence on the 1D quadratic model, and eigenvalue characterization of simultaneous gradient descent–ascent.
 - **Section 5.1 (Learning Rate Adaptation):** Oracle-approximated suboptimality gap $F(x, y)$, sharp repaired two-sided quadratic bounds $(1 - \bar{\epsilon}(1 + \bar{\sigma}^2)) G \le F \le G$ (plus the 1D refinement $(1 - \bar{\epsilon}) G \le F \le G$), sharpness witness, and geometric decay transfer from $F$ to $G$.
 - **Section 6 (Analytical Test Functions):** Analytical properties of $f_1$, $f_2$ (including exact general-dimension Hessians, $\delta > b/2$, exclusion from $\mathcal{F}$ at $b = 10$, and repaired local exact-oracle parameters), and $f_3$ (complete critical-point classification showing only $z_1$ is a local saddle point). Empirical numerical experiments, AES/(1+1)-ES and ASLSQP algorithm benchmarks, and plots (Figures 1–4, Sections 5.2–5.3 and Section 6.4) are empirical evaluations rather than mathematical theorems.
-- **Counterexamples:** Six repairable discrepancies in the literal statements of `arXiv:2103.15985v1` are formally refuted with explicit counterexamples under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) and replaced by sharp repaired theorems (see `## Formalization Notes`).
+- **Counterexamples:** Six repairable discrepancies in the literal statements of `arXiv:2103.15985v2` are formally refuted with explicit counterexamples under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) and replaced by sharp repaired theorems (see `## Formalization Notes`).
 
 ## Modules
 
@@ -32,7 +34,7 @@ This formalization covers all mathematical definitions, propositions, theorems, 
 
 ## Formalization Notes
 
-Six literal statements in `arXiv:2103.15985v1` (`gecco.tex`) require repairable adjustments; in each case we formalize an explicit counterexample to the literal statement under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in [`Papers/arxiv_2103_15985/Counterexamples.lean`](Papers/arxiv_2103_15985/Counterexamples.lean) or [`Papers/arxiv_2103_15985/Examples.lean`](Papers/arxiv_2103_15985/Examples.lean) together with the sharp repaired theorem and all downstream consequences.
+Six literal statements in `arXiv:2103.15985v2` (`gecco.tex`) require repairable adjustments; in each case we formalize an explicit counterexample to the literal statement under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in [`Papers/arxiv_2103_15985/Counterexamples.lean`](Papers/arxiv_2103_15985/Counterexamples.lean) or [`Papers/arxiv_2103_15985/Examples.lean`](Papers/arxiv_2103_15985/Examples.lean) together with the sharp repaired theorem and all downstream consequences.
 
 1. **Theorem 4.1 (`gecco.tex:401-438`) and Theorem 4.2 (`gecco.tex:447-469`) for $\bar{\epsilon} > 0$:**
    - *Discrepancy:* Two steps in the Appendix A proof (`gecco.tex:1880` and `gecco.tex:1927-1945`) undercount the oracle error contribution:
@@ -69,7 +71,7 @@ Six literal statements in `arXiv:2103.15985v1` (`gecco.tex`) require repairable 
 - **Title**: *Saddle Point Optimization with Approximate Minimization Oracle*
 - **Author(s)**: Youhei Akimoto
 - **Copyright**: Copyright (c) 2021 Youhei Akimoto
-- **Source**: https://arxiv.org/abs/2103.15985 (`arXiv:2103.15985v1`); DOI: https://doi.org/10.1145/3449639.3459266
+- **Source**: https://arxiv.org/abs/2103.15985 (`arXiv:2103.15985v2`); DOI: https://doi.org/10.1145/3449639.3459266
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

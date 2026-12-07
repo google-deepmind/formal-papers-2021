@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Saieed Akbari, Arash Beikmohammadi, Sandi
    Klavžar, Nazanin Movarraei, "On the chromatic vertex stability number of graphs",
-   arXiv:2108.12994 (arXiv:2108.12994v1), https://arxiv.org/abs/2108.12994, DOI:
+   arXiv:2108.12994 (arXiv:2108.12994v2), https://arxiv.org/abs/2108.12994, DOI:
    https://doi.org/10.1016/j.ejc.2021.103504. Original paper copyright (c) 2022 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -22,7 +22,7 @@ import TauCeti.Combinatorics.SimpleGraph.CycleGraph
 Structural neighborhood, coloring, reinserted-component, and common-neighbor properties for minimum
 chromatic-vertex-stabilizing sets in graphs with $\chi(G) = \Delta(G)$, formalizing the claims in
 Section 2 of Saieed Akbari, Arash Beikmohammadi, Sandi Klavžar, and Nazanin Movarraei, *On the
-Chromatic Vertex Stability Number of Graphs* (`arXiv:2108.12994v1`).
+Chromatic Vertex Stability Number of Graphs* (`arXiv:2108.12994v2`).
 
 ## Main declarations
 
@@ -59,7 +59,7 @@ Chromatic Vertex Stability Number of Graphs* (`arXiv:2108.12994v1`).
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2108.12994v1`), Section 2
+Corresponds to `main.tex` (`arXiv:2108.12994v2`), Section 2
 (`main.tex` lines 149–218):
 - `\label{claim:S}` (`main.tex` lines 151–154):
   `exists_adj_color_eq_of_card_eq_chromaticVertexStability`.

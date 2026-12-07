@@ -32,7 +32,7 @@ remainder lower bounds at `z = 1`.
 * `Papers.arxiv_2109_10136.evalShiftedQ_maxActiveRow_add_eq_zero`,
   `Papers.arxiv_2109_10136.det_shiftedQ_submatrix_eq_zero`: top-row `b + h` vanishing
   (illustrating why full `(b + h + 1) × (b + h + 1)` invertibility fails in general, as discussed
-  in `siegel_arxiv_v3.tex`, Section 4.5 and Remark 1 `\label{remmatnoninv}`).
+  in `siegel_arxiv_v3.tex`, Section 4.5 and Remark 1).
 * `Papers.arxiv_2109_10136.multipoint_multiplicity_le_N`,
   `Papers.arxiv_2109_10136.ratFunc_residue_descent`: multipoint multiplicity bound and residue
   descent lemma.
@@ -42,8 +42,8 @@ remainder lower bounds at `z = 1`.
 
 ## Source correspondence
 
-* `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Section 4.5, Proposition 3 `\label{proplemzero}`,
-  Remark 1 `\label{remmatnoninv}`, lines 1470–1735).
+* `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Section 4.5, Proposition 3 and Remark 1,
+  lines 1470–1735).
 
 ## Formalization notes
 

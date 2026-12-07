@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: K. R. Parthasarathy,
 "A pedagogical note on the computation of relative entropy of two n-mode gaussian states",
-arXiv:2102.06708 (v1), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
+arXiv:2102.06708 (v2), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -28,16 +28,18 @@ import TauCeti.Analysis.OperatorIdeal.Nuclear.Basic
 
 Hilbert-space spectral diagonalization and entropy decomposition $S(\rho \parallel \sigma) =
 -S(\rho) + H(\rho, \sigma)$ for Section 5 of K. R. Parthasarathy, *"A pedagogical note on the
-computation of relative entropy of two $n$-mode gaussian states"*, `arXiv:2102.06708v1`.
+computation of relative entropy of two $n$-mode gaussian states"*, `arXiv:2102.06708v2`.
 
 ## Main declarations
 
 * `isPositive_of_eigenbasis`, `hasSum_re_diag`, `exists_eigenbasis_of_isPositive_mem_traceClass`,
   `exists_eigenbasis_of_isDensityOp`: spectral decomposition and trace summation in orthonormal
   eigenbases.
-* `opCrossEntropy_nonneg`: nonnegativity `0 ≤ opCrossEntropy ρ σ` for density operators.
-* `opRelativeEntropy_eq_neg_entropy_add_opCrossEntropy`: decomposition
-  $S(\rho \parallel \sigma) = -S(\rho) + H(\rho, \sigma)$ whenever `HasFiniteVonNeumannEntropy ρ`.
+* `opCrossEntropy_nonneg`, `opCrossEntropy_eq_top_of_not_hasFiniteVonNeumannEntropy`:
+  nonnegativity `0 ≤ opCrossEntropy ρ σ` and divergence for infinite-entropy density operators.
+* `opRelativeEntropy_eq_neg_entropy_add_opCrossEntropy`,
+  `opRelativeEntropy_add_opVonNeumannEntropyEReal_eq_opCrossEntropy`: conditional and unconditional
+  entropy–cross-entropy decompositions.
 -/
 
 public section
@@ -556,6 +558,228 @@ theorem opRelativeEntropy_eq_neg_entropy_add_opCrossEntropy {ρ σ : H →L[ℂ]
     opRelativeEntropy ρ σ = (-opVonNeumannEntropy ρ : EReal) + opCrossEntropy ρ σ :=
   le_antisymm (opRelativeEntropy_le_neg_entropy_add_opCrossEntropy hρ hσ hfin)
     (neg_entropy_add_opCrossEntropy_le_opRelativeEntropy hρ hσ hfin)
+
+private theorem real_mul_neg_log_ge_negMulLog {lam y : ℝ} (hlam : 0 ≤ lam) (hy : 0 < y) :
+    Real.negMulLog lam + lam - y ≤ lam * (-Real.log y) := by
+  rcases eq_or_lt_of_le hlam with rfl | hlam_pos
+  · simp; linarith
+  · have hlog := Real.log_le_sub_one_of_pos (div_pos hy hlam_pos)
+    rw [Real.log_div hy.ne' hlam_pos.ne'] at hlog
+    have hmul := mul_le_mul_of_nonneg_left hlog hlam_pos.le
+    rw [mul_sub, mul_sub, mul_div_cancel₀ _ hlam_pos.ne', mul_one] at hmul
+    rw [Real.negMulLog]; linarith
+
+/-- If a density operator `ρ` has infinite von Neumann entropy (`¬HasFiniteVonNeumannEntropy ρ`),
+then its regularized quantum cross-entropy `opCrossEntropy ρ σ` with respect to any density
+operator `σ` equals `⊤`. -/
+theorem opCrossEntropy_eq_top_of_not_hasFiniteVonNeumannEntropy {ρ σ : H →L[ℂ] H}
+    (hρ : IsDensityOp ρ) (hσ : IsDensityOp σ) (hnot : ¬HasFiniteVonNeumannEntropy ρ) :
+    opCrossEntropy ρ σ = ⊤ := by
+  obtain ⟨s, b, lam, hlam0, hlam1, _, hTb⟩ := exists_eigenbasis_of_isDensityOp hρ
+  have hnsum : ¬Summable (fun i : s ↦ Real.negMulLog (lam i)) := by
+    rwa [← hasFiniteVonNeumannEntropy_iff_summable_of_eigenbasis
+      hρ.isSelfAdjoint b hlam0 hlam1 hTb]
+  obtain ⟨sσ, e, ν, hν0, hν1, hν_sum, hev⟩ := exists_eigenbasis_of_isDensityOp hσ
+  let p : s → sσ → ℝ := fun i j ↦ ‖⟪b i, e j⟫_ℂ‖ ^ 2
+  have hp0 (i : s) (j : sσ) : 0 ≤ p i j := sq_nonneg _
+  have hp_j (i : s) : HasSum (p i) 1 := by
+    have h1 := hasSum_re_inner_of_eigenbasis e (T := (1 : H →L[ℂ] H))
+      (ν := fun _ ↦ (1 : ℝ)) (fun j ↦ by simp) (b i)
+    rw [one_apply_eq_self, inner_self_eq_norm_sq_to_K, b.orthonormal.1 i] at h1
+    simpa [p, norm_inner_symm] using h1
+  have hp_i (j : sσ) : HasSum (fun i : s ↦ p i j) 1 := by
+    have h1 := hasSum_re_inner_of_eigenbasis b (T := (1 : H →L[ℂ] H))
+      (ν := fun _ ↦ (1 : ℝ)) (fun i ↦ by simp) (e j)
+    rw [one_apply_eq_self, inner_self_eq_norm_sq_to_K, e.orthonormal.1 j] at h1
+    simpa [p] using h1
+  have hdiag_j (j : sσ) :
+      HasSum (fun i : s ↦ lam i * p i j) (RCLike.re ⟪e j, ρ (e j)⟫_ℂ) := by
+    simpa [p, mul_comm] using hasSum_re_inner_of_eigenbasis b hTb (e j)
+  have he_diag : HasSum (fun j : sσ ↦ RCLike.re ⟪e j, ρ (e j)⟫_ℂ) 1 := by
+    have hd := hasSum_re_diag hρ.mem_traceClass e
+    rwa [hρ.operatorTrace, RCLike.one_re] at hd
+  have hμ_sum (i : s) : Summable (fun j : sσ ↦ p i j * ν j) :=
+    (hp_j i).summable.of_nonneg_of_le (fun j ↦ mul_nonneg (hp0 i j) (hν0 j))
+      fun j ↦ mul_le_of_le_one_right (hp0 i j) (hν1 j)
+  let μ : s → ℝ := fun i ↦ ∑' j : sσ, p i j * ν j
+  have hμ0 (i : s) : 0 ≤ μ i := tsum_nonneg fun j ↦ mul_nonneg (hp0 i j) (hν0 j)
+  have hμ_fin_le (F : Finset s) : ∑ i ∈ F, μ i ≤ 1 := by
+    have hswap : ∑ i ∈ F, μ i = ∑' j : sσ, (∑ i ∈ F, p i j) * ν j := by
+      dsimp only [μ]
+      rw [← Summable.tsum_finsetSum (fun i _ ↦ hμ_sum i)]
+      refine tsum_congr fun j ↦ ?_
+      rw [Finset.sum_mul]
+    rw [hswap, ← hν_sum.tsum_eq]
+    have hsum_L : Summable (fun j : sσ ↦ (∑ i ∈ F, p i j) * ν j) :=
+      hν_sum.summable.of_nonneg_of_le
+        (fun j ↦ mul_nonneg (Finset.sum_nonneg fun i _ ↦ hp0 i j) (hν0 j))
+        (fun j ↦ mul_le_of_le_one_left (hν0 j)
+          ((hp_i j).summable.sum_le_tsum F (fun i _ ↦ hp0 i j) |>.trans_eq (hp_i j).tsum_eq))
+    exact hsum_L.tsum_le_tsum (fun j ↦ mul_le_of_le_one_left (hν0 j)
+      ((hp_i j).summable.sum_le_tsum F (fun i _ ↦ hp0 i j) |>.trans_eq (hp_i j).tsum_eq))
+      hν_sum.summable
+  by_contra hne_top
+  have hbot : opCrossEntropy ρ σ ≠ ⊥ := fun hb ↦
+    not_le_of_gt (EReal.bot_lt_coe 0) (hb ▸ opCrossEntropy_nonneg hρ hσ)
+  set C : EReal := opCrossEntropy ρ σ
+  lift C to ℝ using ⟨hne_top, hbot⟩ with M hM
+  have hM' : ∃ F : Finset s, M + 4 < ∑ i ∈ F, Real.negMulLog (lam i) := by
+    by_contra hcon
+    push Not at hcon
+    exact hnsum (summable_of_sum_le (fun i ↦ Real.negMulLog_nonneg (hlam0 i) (hlam1 i))
+      (fun F ↦ hcon F))
+  obtain ⟨F, hF⟩ := hM'
+  let ε : ℝ := min 1 (1 / ((F.card : ℝ) + 1))
+  have hε : 0 < ε := lt_min one_pos (by positivity)
+  have hε1 : ε ≤ 1 := min_le_left _ _
+  have hε_card : (F.card : ℝ) * ε ≤ 1 := by
+    calc (F.card : ℝ) * ε ≤ (F.card : ℝ) * (1 / ((F.card : ℝ) + 1)) :=
+          mul_le_mul_of_nonneg_left (min_le_right _ _) (Nat.cast_nonneg _)
+      _ ≤ 1 := by rw [mul_one_div, div_le_one (by positivity)]; linarith
+  have hlog1ε : Real.log (1 + ε) ≤ 1 :=
+    (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
+  have hj_nonneg (j : sσ) : 0 ≤ -Real.log (ν j + ε) + Real.log (1 + ε) := by
+    have hle : Real.log (ν j + ε) ≤ Real.log (1 + ε) :=
+      Real.log_le_log (by linarith [hν0 j]) (by linarith [hν1 j])
+    linarith
+  have hj_le (j : sσ) :
+      (∑ i ∈ F, lam i * p i j) * (-Real.log (ν j + ε) + Real.log (1 + ε)) ≤
+        RCLike.re ⟪e j, ρ (e j)⟫_ℂ * (-Real.log (ν j + ε) + Real.log (1 + ε)) := by
+    refine mul_le_mul_of_nonneg_right ?_ (hj_nonneg j)
+    rw [← (hdiag_j j).tsum_eq]
+    exact (hdiag_j j).summable.sum_le_tsum F (fun i _ ↦ mul_nonneg (hlam0 i) (hp0 i j))
+  have hsum_R : Summable (fun j : sσ ↦
+      RCLike.re ⟪e j, ρ (e j)⟫_ℂ * (-Real.log (ν j + ε) + Real.log (1 + ε))) := by
+    have h1 := (hasSum_re_diag_mul_log_add hρ hσ.isSelfAdjoint e hν0 hev hε).summable
+    have h2 := he_diag.summable.mul_right (Real.log (1 + ε))
+    exact (h1.add h2).congr fun j ↦ by ring
+  have hsum_L : Summable (fun j : sσ ↦
+      (∑ i ∈ F, lam i * p i j) * (-Real.log (ν j + ε) + Real.log (1 + ε))) :=
+    hsum_R.of_nonneg_of_le (fun j ↦ mul_nonneg
+      (Finset.sum_nonneg fun i _ ↦ mul_nonneg (hlam0 i) (hp0 i j)) (hj_nonneg j)) hj_le
+  have h_tsum_le := hsum_L.tsum_le_tsum hj_le hsum_R
+  have h_rhs :
+      ∑' j : sσ,
+          RCLike.re ⟪e j, ρ (e j)⟫_ℂ * (-Real.log (ν j + ε) + Real.log (1 + ε)) =
+        -RCLike.re (ρ ∘L cfc (fun x : ℝ ↦ Real.log (x + ε)) σ).operatorTrace +
+          Real.log (1 + ε) := by
+    have h1 := hasSum_re_diag_mul_log_add hρ hσ.isSelfAdjoint e hν0 hev hε
+    have h2 := he_diag.mul_right (Real.log (1 + ε))
+    rw [one_mul] at h2
+    rw [← (h1.add h2).tsum_eq]
+    exact tsum_congr fun j ↦ by ring
+  have h_lhs :
+      ∑' j : sσ, (∑ i ∈ F, lam i * p i j) * (-Real.log (ν j + ε) + Real.log (1 + ε)) =
+        ∑ i ∈ F, lam i * ∑' j : sσ, p i j * (-Real.log (ν j + ε) + Real.log (1 + ε)) := by
+    have hpi_sum (i : s) :
+        Summable
+          (fun j : sσ ↦ lam i * (p i j * (-Real.log (ν j + ε) + Real.log (1 + ε)))) := by
+      have hbd := (hp_j i).summable.mul_right (lam i * (-Real.log ε + Real.log (1 + ε)))
+      refine hbd.of_nonneg_of_le
+        (fun j ↦ mul_nonneg (hlam0 i) (mul_nonneg (hp0 i j) (hj_nonneg j))) fun j ↦ ?_
+      have hlog_ge : -Real.log (ν j + ε) ≤ -Real.log ε :=
+        neg_le_neg (Real.log_le_log hε (by linarith [hν0 j]))
+      have h1 :
+          (-Real.log (ν j + ε) + Real.log (1 + ε)) ≤ (-Real.log ε + Real.log (1 + ε)) := by
+        linarith
+      calc lam i * (p i j * (-Real.log (ν j + ε) + Real.log (1 + ε)))
+          ≤ lam i * (p i j * (-Real.log ε + Real.log (1 + ε))) :=
+            mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h1 (hp0 i j)) (hlam0 i)
+        _ = p i j * (lam i * (-Real.log ε + Real.log (1 + ε))) := by ring
+    calc ∑' j : sσ, (∑ i ∈ F, lam i * p i j) * (-Real.log (ν j + ε) + Real.log (1 + ε))
+        = ∑' j : sσ,
+            ∑ i ∈ F, lam i * (p i j * (-Real.log (ν j + ε) + Real.log (1 + ε))) :=
+          tsum_congr fun j ↦ by
+            rw [Finset.sum_mul]; exact Finset.sum_congr rfl fun i _ ↦ by ring
+      _ = ∑ i ∈ F,
+            ∑' j : sσ, lam i * (p i j * (-Real.log (ν j + ε) + Real.log (1 + ε))) :=
+          Summable.tsum_finsetSum (s := F) fun i _ ↦ hpi_sum i
+      _ = ∑ i ∈ F, lam i * ∑' j : sσ, p i j * (-Real.log (ν j + ε) + Real.log (1 + ε)) :=
+          Finset.sum_congr rfl fun i _ ↦ tsum_mul_left
+  have hjensen (i : s) :
+      -Real.log (μ i + ε) ≤
+        ∑' j : sσ, p i j * (-Real.log (ν j + ε) + Real.log (1 + ε)) := by
+    have hsum_j :
+        Summable (fun j : sσ ↦ p i j * (-Real.log (ν j + ε) + Real.log (1 + ε))) := by
+      refine ((hp_j i).summable.mul_right (-Real.log ε + Real.log (1 + ε))).of_nonneg_of_le
+        (fun j ↦ mul_nonneg (hp0 i j) (hj_nonneg j)) fun j ↦ ?_
+      exact mul_le_mul_of_nonneg_left
+        (by linarith [Real.log_le_log hε (by linarith [hν0 j] : ε ≤ ν j + ε)]) (hp0 i j)
+    have htan (j : sσ) :
+        p i j * (-Real.log (μ i + ε) - (ν j - μ i) / (μ i + ε) + Real.log (1 + ε)) ≤
+          p i j * (-Real.log (ν j + ε) + Real.log (1 + ε)) := by
+      refine mul_le_mul_of_nonneg_left ?_ (hp0 i j)
+      have hν_pos : 0 < ν j + ε := by linarith [hν0 j, hε]
+      have hμ_pos : 0 < μ i + ε := by linarith [hμ0 i, hε]
+      have hlog := Real.log_le_sub_one_of_pos (div_pos hν_pos hμ_pos)
+      rw [Real.log_div hν_pos.ne' hμ_pos.ne'] at hlog
+      have hsub : (ν j + ε) / (μ i + ε) - 1 = (ν j - μ i) / (μ i + ε) := by
+        field_simp [hμ_pos.ne']; ring
+      linarith
+    have hsum_tan : HasSum (fun j : sσ ↦
+        p i j * (-Real.log (μ i + ε) - (ν j - μ i) / (μ i + ε) + Real.log (1 + ε)))
+        (-Real.log (μ i + ε) + Real.log (1 + ε)) := by
+      have ha := (hp_j i).mul_right (-Real.log (μ i + ε) + Real.log (1 + ε))
+      have hb := (hμ_sum i).hasSum.sub ((hp_j i).mul_right (μ i))
+      have hc := hb.div_const (μ i + ε)
+      simp only [one_mul] at ha hc
+      have hres := ha.sub hc
+      change HasSum _
+        (-Real.log (μ i + ε) + Real.log (1 + ε) - (μ i - μ i) / (μ i + ε)) at hres
+      simp only [sub_self, zero_div, sub_zero] at hres
+      exact hres.congr_fun fun j ↦ by ring
+    have h1 := hsum_tan.summable.tsum_le_tsum htan hsum_j
+    rw [hsum_tan.tsum_eq] at h1
+    have hlog_nonneg : 0 ≤ Real.log (1 + ε) := Real.log_nonneg (by linarith)
+    linarith
+  have hsum_F_lb :
+      (∑ i ∈ F, Real.negMulLog (lam i)) - 1 - (F.card : ℝ) * ε ≤
+        ∑ i ∈ F, lam i * ∑' j : sσ, p i j * (-Real.log (ν j + ε) + Real.log (1 + ε)) := by
+    have h1 : ∑ i ∈ F, (Real.negMulLog (lam i) + lam i - μ i - ε) ≤
+        ∑ i ∈ F, lam i * (-Real.log (μ i + ε)) :=
+      Finset.sum_le_sum fun i _ ↦ by
+        linarith [real_mul_neg_log_ge_negMulLog (hlam0 i)
+          (by linarith [hμ0 i, hε] : 0 < μ i + ε)]
+    have h2 : ∑ i ∈ F, lam i * (-Real.log (μ i + ε)) ≤
+        ∑ i ∈ F, lam i * ∑' j : sσ, p i j * (-Real.log (ν j + ε) + Real.log (1 + ε)) :=
+      Finset.sum_le_sum fun i _ ↦ mul_le_mul_of_nonneg_left (hjensen i) (hlam0 i)
+    have hlamF : 0 ≤ ∑ i ∈ F, lam i := Finset.sum_nonneg fun i _ ↦ hlam0 i
+    have hμF : ∑ i ∈ F, μ i ≤ 1 := hμ_fin_le F
+    simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul] at h1
+    linarith
+  have h_eval :
+      M + 1 ≤ -RCLike.re (ρ ∘L cfc (fun x : ℝ ↦ Real.log (x + ε)) σ).operatorTrace := by
+    linarith [h_tsum_le, h_rhs, h_lhs, hsum_F_lb]
+  have hle_M : ((M + 1 : ℝ) : EReal) ≤ (M : EReal) := calc
+    ((M + 1 : ℝ) : EReal) ≤ opCrossEntropy ρ σ :=
+      (EReal.coe_le_coe_iff.mpr h_eval).trans
+        (opCrossEntropy_def ρ σ ▸ le_iSup (fun δ : {δ : ℝ // 0 < δ} ↦
+          ((-RCLike.re (ρ ∘L cfc (fun x : ℝ ↦ Real.log (x + δ.1))
+            σ).operatorTrace : ℝ) : EReal))
+          ⟨ε, hε⟩)
+    _ = (M : EReal) := hM.symm
+  linarith [EReal.coe_le_coe_iff.mp hle_M]
+
+/-- Unconditional entropy–cross-entropy identity `S(ρ ‖ σ) + S_ext(ρ) = H(ρ, σ)` for
+**every** pair of density operators `ρ, σ : H →L[ℂ] H`, without assuming
+`HasFiniteVonNeumannEntropy ρ`. -/
+theorem opRelativeEntropy_add_opVonNeumannEntropyEReal_eq_opCrossEntropy {ρ σ : H →L[ℂ] H}
+    (hρ : IsDensityOp ρ) (hσ : IsDensityOp σ) :
+    opRelativeEntropy ρ σ + opVonNeumannEntropyEReal ρ = opCrossEntropy ρ σ := by
+  by_cases hfin : HasFiniteVonNeumannEntropy ρ
+  · rw [opVonNeumannEntropyEReal_of_hasFinite hfin,
+      opRelativeEntropy_eq_neg_entropy_add_opCrossEntropy hρ hσ hfin]
+    rcases eq_or_ne (opCrossEntropy ρ σ) ⊤ with htop | hne_top
+    · rw [htop, ← EReal.coe_neg, EReal.coe_add_top, EReal.top_add_of_ne_bot (EReal.coe_ne_bot _)]
+    · set C : EReal := opCrossEntropy ρ σ
+      lift C to ℝ using ⟨hne_top, fun hb ↦
+        not_le_of_gt (EReal.bot_lt_coe 0) (hb ▸ opCrossEntropy_nonneg hρ hσ)⟩ with c hc
+      rw [← EReal.coe_neg, ← EReal.coe_add, ← EReal.coe_add, EReal.coe_eq_coe_iff]
+      ring
+  · rw [opVonNeumannEntropyEReal_of_not_hasFinite hfin,
+      opCrossEntropy_eq_top_of_not_hasFiniteVonNeumannEntropy hρ hσ hfin]
+    exact EReal.add_top_of_ne_bot fun hb ↦
+      not_le_of_gt (EReal.bot_lt_coe 0) (hb ▸ opRelativeEntropy_nonneg ρ σ)
 
 end Decomposition
 

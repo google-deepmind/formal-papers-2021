@@ -12,11 +12,12 @@ module
 
 public import PaperLib.Analysis.Fourier.HausdorffYoungLp
 public import TauCeti.Analysis.Distribution.Support
-public import Papers.arxiv_2105_11642.DualConjugation
+public import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 
+import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-public import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
+import Papers.arxiv_2105_11642.DualConjugation
 import TauCeti.Analysis.Fourier.Continuous
 import TauCeti.Analysis.Fourier.LpSpace
 import TauCeti.MeasureTheory.Function.Lp.UniformConvex
@@ -61,15 +62,16 @@ of John J. F. Fournier, *Fourier majorants that match norms*
 
 ## Source correspondence
 
-* `main.tex` (`\label{Continuous}`, `\eqref{eq:Integral}`,
-  `\eqref{extremal-continuous}`).
+* `main.tex:1673-1683, 1823-1824, 1906-1910` (Appendix A, Eq. (A.1)).
 
 ## Formalization Notes
 
-None.
+* `EuclideanDualSet` includes `∀ᵐ ξ, (c : E → ℂ) ξ = 0 → d ξ = 0` (omitted in `main.tex:1673-1683`
+  but required for Eq. (A.2) and support inclusion;
+  see `exists_counterexample_euclideanDualSetLiteral`).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -87,20 +89,20 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 /-- A tempered distribution `T : 𝓢'(E, ℂ)` is **nonnegative** if `T φ` is real and nonnegative
 for every Schwartz test function `φ : 𝓢(E, ℂ)` taking nonnegative real values everywhere
 (Appendix A). -/
-def IsNonnegTemperedDist (T : 𝓢'(E, ℂ)) : Prop :=
+@[expose] def IsNonnegTemperedDist (T : 𝓢'(E, ℂ)) : Prop :=
   ∀ φ : 𝓢(E, ℂ), (∀ x : E, (φ x).im = 0 ∧ 0 ≤ (φ x).re) →
     (T φ).im = 0 ∧ 0 ≤ (T φ).re
 
 /-- For `1 ≤ p ≤ 2` and `f, F ∈ L^p(E)`, `F` is a **Fourier majorant** of `f` if
 `𝓕_p F ≥ |𝓕_p f|` almost everywhere (Appendix A). -/
-def IsEuclideanMajorant {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp₂ : p ≤ 2)
+@[expose] def IsEuclideanMajorant {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp₂ : p ≤ 2)
     (f F : Lp ℂ p (volume : Measure E)) : Prop :=
   ∀ᵐ ξ : E, ((fourierTransformLp E p hp₂ F : E → ℂ) ξ).im = 0 ∧
     ‖(fourierTransformLp E p hp₂ f : E → ℂ) ξ‖ ≤ ((fourierTransformLp E p hp₂ F : E → ℂ) ξ).re
 
 /-- For `1 ≤ p ≤ 2` and `c ∈ L^{p'}(E)`, `F ∈ L^p(E)` is a **partial majorant** of `č` if
 `𝓕_p F ≥ |c|` almost everywhere on `{ξ | c ξ ≠ 0}` (Appendix A). -/
-def IsPartialMajorant {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp₂ : p ≤ 2)
+@[expose] def IsPartialMajorant {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp₂ : p ≤ 2)
     (c : Lp ℂ p.conjExponent (volume : Measure E))
     (F : Lp ℂ p (volume : Measure E)) : Prop :=
   ∀ᵐ ξ : E, (c : E → ℂ) ξ ≠ 0 →
@@ -115,14 +117,14 @@ lemma IsEuclideanMajorant.isPartialMajorant {p : ℝ≥0∞} [Fact (1 ≤ p)] (h
 
 /-- A real-valued function `d : E → ℝ` is nonnegative, measurable, bounded, and has bounded
 support. -/
-def IsNonnegBoundedCompactFun (d : E → ℝ) : Prop :=
+@[expose] def IsNonnegBoundedCompactFun (d : E → ℝ) : Prop :=
   Measurable d ∧ (∀ ξ : E, 0 ≤ d ξ) ∧ (∃ M : ℝ, ∀ ξ : E, d ξ ≤ M) ∧
     Bornology.IsBounded (Function.support d)
 
 /-- The **dual test set** `R(c) ⊆ L^{p'}(E)` for `c ∈ L^{p'}(E)` (`1 < p < 2`): functions `w`
 whose Fourier transform is a nonnegative, bounded, measurable function `d` with bounded support
-vanishing off `{c ≠ 0}` and satisfying `∫ |c| d = 1` (`\eqref{eq:Integral}`). -/
-def EuclideanDualSet (p : ℝ≥0∞) (c : Lp ℂ p.conjExponent (volume : Measure E)) :
+vanishing off `{c ≠ 0}` and satisfying `∫ |c| d = 1` (Eq. (A.1), `main.tex:1680`). -/
+@[expose] def EuclideanDualSet (p : ℝ≥0∞) (c : Lp ℂ p.conjExponent (volume : Measure E)) :
     Set (Lp ℂ p.conjExponent (volume : Measure E)) :=
   {w : Lp ℂ p.conjExponent (volume : Measure E) |
     ∃ d : E → ℝ, IsNonnegBoundedCompactFun d ∧
@@ -131,7 +133,7 @@ def EuclideanDualSet (p : ℝ≥0∞) (c : Lp ℂ p.conjExponent (volume : Measu
       (w : E → ℂ) =ᵐ[volume] 𝓕⁻ (fun ξ : E ↦ (d ξ : ℂ))}
 
 /-- The dual infimum `K_p(c) := inf { ‖w‖_{L^{p'}} : w ∈ R(c) }` (Appendix A). -/
-def euclideanDualInf (p : ℝ≥0∞) (c : Lp ℂ p.conjExponent (volume : Measure E)) : ℝ :=
+@[expose] def euclideanDualInf (p : ℝ≥0∞) (c : Lp ℂ p.conjExponent (volume : Measure E)) : ℝ :=
   sInf ((fun w : Lp ℂ p.conjExponent (volume : Measure E) ↦ ‖w‖) '' EuclideanDualSet p c)
 
 /-- Pointwise duality conjugate map `z ↦ z |z|^{q - 2}` (`0` at `z = 0`). -/
@@ -139,7 +141,7 @@ def lpDualConjugate (q : ℝ) (z : ℂ) : ℂ :=
   if z = 0 then 0 else ((‖z‖ ^ (q - 2) : ℝ) : ℂ) * z
 
 theorem lpDualConjugate_def (q : ℝ) (z : ℂ) :
-    lpDualConjugate q z = if z = 0 then 0 else ((‖z‖ ^ (q - 2) : ℝ) : ℂ) * z := rfl
+    lpDualConjugate q z = if z = 0 then 0 else ((‖z‖ ^ (q - 2) : ℝ) : ℂ) * z := by rfl
 
 end EuclideanDefinitions
 
@@ -317,7 +319,7 @@ lemma norm_integral_mul_le_norm_mul_norm {p q : ℝ≥0∞} (hpq : p.HolderConju
     _ = (eLpNorm f p volume).toReal * (eLpNorm g q volume).toReal := by rw [hf_norm, hg_norm]
 
 /-- **Parseval identity for `fourierTransformLp` against `d ∈ R(c)`**
-(`\eqref{extremal-continuous}`): for `1 < p < 2`, `F ∈ L^p(E)`, and `d` with
+(Eq. (A.2), `main.tex:1822`): for `1 < p < 2`, `F ∈ L^p(E)`, and `d` with
 `IsNonnegBoundedCompactFun d` and `w =ᵐ 𝓕⁻ d`,
 `∫ ξ, (𝓕_p F)(ξ) * d(ξ) = ∫ x, F(x) * conj(w(x))`. -/
 theorem parseval_fourierTransformLp {p : ℝ≥0∞} [hp : Fact (1 ≤ p)] (hp1 : 1 < p) (hp₂ : p ≤ 2)
@@ -471,7 +473,7 @@ theorem parseval_fourierTransformLp {p : ℝ≥0∞} [hp : Fact (1 ≤ p)] (hp1 
     SchwartzMap.denseRange_toLpCLM hp_ne_top
   exact congrFun (hdense.equalizer L₁.continuous L₂.continuous (funext hschwartz)) F
 
-/-- **Inequality `\eqref{extremal-continuous}`**: if `F ∈ L^p(E)` is a partial majorant of `č` and
+/-- **Inequality Eq. (A.2) (`main.tex:1822`)**: if `F ∈ L^p(E)` is a partial majorant of `č` and
 `w ∈ R(c)`, then `1 ≤ ‖F‖_{L^p} · ‖w‖_{L^{p'}}`. -/
 theorem one_le_norm_mul_of_isPartialMajorant {p : ℝ≥0∞} [hp : Fact (1 ≤ p)] (hp1 : 1 < p)
     (hp₂ : p ≤ 2) {c : Lp ℂ p.conjExponent (volume : Measure E)}
@@ -530,7 +532,7 @@ theorem one_le_norm_mul_of_isPartialMajorant {p : ℝ≥0∞} [hp : Fact (1 ≤ 
 
 end IntegrabilityAndParseval
 
-section DualSetAndLemmaA1
+section DualSetAndLemmaA2
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
@@ -991,7 +993,7 @@ theorem existsUnique_norm_minimizer_closure_euclideanDualSet {p : ℝ≥0∞} [h
   linarith
 
 /-- For every `h ∈ closure (EuclideanDualSet p c)`, the distributional support of `𝓕 h` is
-included in the distributional support of `c` (Appendix A, Lemma A.1 `\label{continuousnorm}`). -/
+included in the distributional support of `c` (Appendix A, Lemma A.2, `main.tex:1761`). -/
 theorem dsupport_fourier_subset_of_mem_closure_euclideanDualSet {p : ℝ≥0∞} [_hp : Fact (1 ≤ p)]
     (hp1 : 1 < p) (hp₂ : p ≤ 2) {c : Lp ℂ p.conjExponent (volume : Measure E)}
     {h : Lp ℂ p.conjExponent (volume : Measure E)}
@@ -1490,8 +1492,5 @@ theorem hasDerivAt_lpNorm_rpow {p : ℝ≥0∞} [hp : Fact (1 ≤ p)] (hp1 : 1 <
     rw [hx]; rfl
   rw [hcoeff_eq] at hmain
   exact hmain.congr_of_eventuallyEq (Eventually.of_forall hnorm_eq)
-
-end DualSetAndLemmaA1
-
+end DualSetAndLemmaA2
 end Papers.arxiv_2105_11642
-

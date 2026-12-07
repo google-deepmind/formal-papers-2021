@@ -1,5 +1,7 @@
 # Fine-Grained Complexity of Regular Path Queries (`arXiv:2101.01945`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Katrin Casel and Markus L. Schmid, *"Fine-Grained Complexity of Regular Path Queries"* (Logical Methods in Computer Science, Vol. 19, Issue 4, 2023).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 (`v4.36.0`) formalization of Katrin Casel and Markus L. Schmid, *"Fine-Gr
 - **Title**: *Fine-Grained Complexity of Regular Path Queries*
 - **Author(s)**: Katrin Casel, Markus L. Schmid
 - **Copyright**: Copyright © 2023 Katrin Casel, Markus L. Schmid (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.01945 (`arXiv:2101.01945`); DOI: https://doi.org/10.46298/lmcs-19(4:15)2023; Logical Methods in Computer Science, Volume 19, Issue 4 (November 27, 2023) lmcs:8625
+- **Source**: https://arxiv.org/abs/2101.01945 (`arXiv:2101.01945v3`); DOI: https://doi.org/10.46298/lmcs-19(4:15)2023; Logical Methods in Computer Science, Volume 19, Issue 4 (November 27, 2023) lmcs:8625
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

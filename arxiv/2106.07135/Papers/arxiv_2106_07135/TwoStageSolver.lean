@@ -25,7 +25,7 @@ import Mathlib.Topology.Algebra.Monoid
 
 This module formalizes Stage 1 (Jacobi and weighted Jacobi iterative smoothing) and Stage 2
 (Cholesky triangular factorization and back-substitution) of the Coupled-ALS solver in
-`arXiv:2106.07135v1`, assembles the concrete Stage 1 and Stage 2 five-factor sweeps, the
+`arXiv:2106.07135v2`, assembles the concrete Stage 1 and Stage 2 five-factor sweeps, the
 two-stage single-resolution Coupled-ALS optimizer, and the end-to-end recursive multiresolution
 tensor completion (`MTC`) algorithm, and verifies an explicit rank-`2` `4 × 4 × 3` benchmark.
 
@@ -77,7 +77,7 @@ tensor completion (`MTC`) algorithm, and verifies an explicit rank-`2` `4 × 4 �
 
 ## Source correspondence
 
-Corresponds to the compiled LaTeX source of `arXiv:2106.07135v1`:
+Corresponds to the compiled LaTeX source of `arXiv:2106.07135v2`:
 * `problem.tex` §3.4.2 Fig. 1 (``) & `method.tex` §4.1 Steps (1)–(4):
   `mtcSolve`, `mtcSolve_zero`, `mtcSolve_succ`, `isKnownAggConsistent_mtcSolve`.
 * `multigrid.tex` §5.2.1–§5.2.3, `experiment.tex` §6.2.1 & §6.2.3, and `appendix.tex` §B

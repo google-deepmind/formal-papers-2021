@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2102.09128v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record mathematical discrepancies identified in `stochastic_submit.tex` (`arXiv:2102.09128v1`, Jin Cheng, Jiantang Zhang, Min Zhong, *"Extract the information from the big data with randomly distributed noise"*), together with the corresponding compiling counterexamples and amended theorems in `Papers/arxiv-2102.09128/`.

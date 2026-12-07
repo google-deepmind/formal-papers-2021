@@ -42,22 +42,22 @@ import TauCeti.Topology.Algebra.UnitaryGroup
 Formalization of Appendix C (up through Section C.1) of Ha–Kim–Park (*Existence and emergent
 dynamics of quadratically separable states to the Lohe tensor model*, `arXiv:2103.17029`,
 `ll. 1776–1858`):
-- Symmetry of the real Frobenius inner product (`\eqref{Y-0}`, Remark C.1 `\eqref{Y-2}`) and the
+- Symmetry of the real Frobenius inner product (`Eq. (C.1)`, Remark C.1 `Eq. (C.3)`) and the
   isometric embedding `realToComplexMat` bridging `SO(n) × SO(m)` into `U(n) × U(m)`.
-- The DSOM model (`\eqref{Y-1}` / `\eqref{Y-10}`), `SO(n) × SO(m)` forward invariance, global
+- The DSOM model (`Eq. (C.2)` / `Eq. (C.10)`), `SO(n) × SO(m)` forward invariance, global
   forward existence and uniqueness on `[0, ∞)`, and homogeneous co-moving solution splitting.
-- Homogeneous DSOM differential inequalities (`\eqref{Y-6}`–`\eqref{Y-8}`), Repaired Theorem C.1
+- Homogeneous DSOM differential inequalities (`Eq. (C.6)`–`Eq. (C.8)`), Repaired Theorem C.1
   (exponential complete aggregation on `SO(n) × SO(m)` for *every* `1 ≤ m ≤ n`, removing the
   unitary `n > 16` obstruction), and a concrete non-trivial `SO(3) × SO(2)` synchronization witness.
 
 ## Main declarations
 
-- **Bridge & symmetry (`\eqref{Y-0}`, `\eqref{Y-2}`)**: `realToComplexMat`,
+- **Bridge & symmetry (`Eq. (C.1)`, `Eq. (C.3)`)**: `realToComplexMat`,
   `dsom_frobenius_inner_comm`, `realToComplexMat_inner_comm`.
-- **DSOM ODE & well-posedness (`\eqref{Y-1}`, `\eqref{Y-10}`)**: `dsomRhsU`, `dsomRhsV`,
+- **DSOM ODE & well-posedness (`Eq. (C.2)`, `Eq. (C.10)`)**: `dsomRhsU`, `dsomRhsV`,
   `IsDSOMSol`, `isDUMSol_realToComplexMat_of_isDSOMSol`, `mem_specialUnitaryGroup_of_isDSOMSol`,
   `existsUnique_isDSOMSol`, `isDSOMSol_zeroFreq_of_homogeneous`.
-- **Aggregation functionals & Repaired Theorem C.1 (`\eqref{Y-5}`–`\eqref{Y-9}`)**:
+- **Aggregation functionals & Repaired Theorem C.1 (`Eq. (C.5)`–`Eq. (C.9)`)**:
   `ExhibitsDSOMCompleteAggregation`, `TendsToDSOMPhaseLockedState`, `dsomDiam`, `dsomSkew`,
   `dsomTotalAgg`, `dsomDiff`, `dsomSkewDiff`, `dsomRelAgg`, `dsomFreqDiam`, `dsomAlpha`,
   `dsom_homog_totalAgg_hasDerivWithinAt`, `repaired_theoremC_1_complete_aggregation`,
@@ -65,20 +65,21 @@ dynamics of quadratically separable states to the Lohe tensor model*, `arXiv:210
 
 ## Source correspondence
 
-- `\eqref{Y-0}` (`l. 1780`), Remark C.1 `\eqref{Y-2}` (`ll. 1795–1801`):
+- `Eq. (C.1)` (`l. 1780`), Remark C.1 `Eq. (C.3)` (`ll. 1795–1801`):
   `dsom_frobenius_inner_comm`, `realToComplexMat_inner_comm`.
-- `\eqref{Y-1}` (`l. 1783`), `\eqref{Y-10}` (`l. 1870`): `dsomRhsU`, `dsomRhsV`, `IsDSOMSol`,
+- `Eq. (C.2)` (`l. 1783`), `Eq. (C.10)` (`l. 1870`): `dsomRhsU`, `dsomRhsV`, `IsDSOMSol`,
   `mem_specialUnitaryGroup_of_isDSOMSol`, `existsUnique_isDSOMSol`.
-- `\eqref{Y-3}`–`\eqref{Y-9}`, Repaired `Theorem C.1` (`ll. 1805–1857`):
+- `Eq. (C.4)`–`Eq. (C.9)`, Repaired `Theorem C.1` (`ll. 1805–1857`):
   `isDSOMSol_zeroFreq_of_homogeneous`, `dsomAlpha`, `dsom_homog_totalAgg_hasDerivWithinAt`,
   `repaired_theoremC_1_complete_aggregation`.
 
 ## Formalization Notes
 
-- `Theorem C.1` (`\eqref{Y-5}`, `main.tex:1818–1827`) misprints the positive root of
+- `Theorem C.1` (`Eq. (C.5)`, `main.tex:1818–1827`) misprints the positive root of
   `f(s) = (2n + 8/3) s^2 + (4n + 9) s - 2m` as `(-(12n+27) + √((12n+27)^2 + 24m(3n+4))) / (4(4n+3))`
   instead of `(-(12n+27) + √((12n+27)^2 + 48m(3n+4))) / (4(3n+4))`, and omits `0 < κ` and
-  `1 ≤ m ≤ n` (counterexample without `m ≤ n` on `SO(2) × SO(1000)` proved in `Errata.lean`).
+  `1 ≤ m ≤ n` (counterexample without `m ≤ n` on `SO(2) × SO(600)` proved in
+  `ErrataEstimates.lean`).
 -/
 
 public section
@@ -90,7 +91,7 @@ open scoped ComplexConjugate InnerProductSpace Matrix Matrix.Norms.Frobenius
 
 universe u
 
-/-! ### 1. Real Frobenius Symmetry (`\eqref{Y-0}`) and Real-to-Complex Matrix Bridge -/
+/-! ### 1. Real Frobenius Symmetry (`Eq. (C.1)`) and Real-to-Complex Matrix Bridge -/
 
 section Bridge
 
@@ -147,7 +148,7 @@ theorem inner_realToComplexMat {α β : Type*} [Fintype α] [Fintype β]
   refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
   simp
 
-/-- `\eqref{Y-0}` (`main.tex` l. 1780): on real square matrices,
+/-- `Eq. (C.1)` (`main.tex` l. 1780): on real square matrices,
 `⟪A, B⟫_ℝ = tr(A Bᵀ) = tr(B Aᵀ) = ⟪B, A⟫_ℝ`. -/
 theorem dsom_frobenius_inner_comm {α : Type*} [Fintype α] (A B : Matrix α α ℝ) :
     ⟪A, B⟫_ℝ = (A * Bᵀ).trace ∧ (A * Bᵀ).trace = (B * Aᵀ).trace ∧ ⟪A, B⟫_ℝ = ⟪B, A⟫_ℝ := by
@@ -162,7 +163,7 @@ theorem dsom_frobenius_inner_comm {α : Type*} [Fintype α] (A B : Matrix α α 
   refine ⟨h1.trans h2, h3, ?_⟩
   exact real_inner_comm B A
 
-/-- Remark C.1 `\eqref{Y-2}` (`main.tex` l. 1798): complexified real matrices have symmetric
+/-- Remark C.1 `Eq. (C.3)` (`main.tex` l. 1798): complexified real matrices have symmetric
 complex Frobenius inner products `⟪A, B⟫_ℂ = ⟪B, A⟫_ℂ`. -/
 theorem realToComplexMat_inner_comm {α β : Type*} [Fintype α] [Fintype β]
     (A B : Matrix α β ℝ) :
@@ -228,14 +229,14 @@ private noncomputable def conjMatCLM {α β : Type*} [Fintype α] [Fintype β] :
 
 end Bridge
 
-/-! ### 2. DSOM Model (`\eqref{Y-1}` / `\eqref{Y-10}`) and Global Forward Well-Posedness -/
+/-! ### 2. DSOM Model (`Eq. (C.2)` / `Eq. (C.10)`) and Global Forward Well-Posedness -/
 
 section DSOMModel
 
 variable {N : ℕ} {n m : Type u} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
 
 omit [DecidableEq n] [DecidableEq m] in
-/-- Right-hand side of the DSOM model `\eqref{Y-1}` / `\eqref{Y-10}` for `U j`. -/
+/-- Right-hand side of the DSOM model `Eq. (C.2)` / `Eq. (C.10)` for `U j`. -/
 noncomputable def dsomRhsU (Ω : Fin N → Matrix n n ℝ) (κ : ℝ)
     (U : Fin N → Matrix n n ℝ) (V : Fin N → Matrix m m ℝ) (j : Fin N) : Matrix n n ℝ :=
   Ω j * U j + (κ * (N : ℝ)⁻¹) • ∑ k : Fin N, ⟪V j, V k⟫_ℝ • (U k - U j * (U k)ᵀ * U j)
@@ -247,7 +248,7 @@ theorem dsomRhsU_def (Ω : Fin N → Matrix n n ℝ) (κ : ℝ)
       Ω j * U j + (κ * (N : ℝ)⁻¹) • ∑ k : Fin N, ⟪V j, V k⟫_ℝ • (U k - U j * (U k)ᵀ * U j) := by rfl
 
 omit [DecidableEq n] [DecidableEq m] in
-/-- Right-hand side of the DSOM model `\eqref{Y-1}` / `\eqref{Y-10}` for `V j`. -/
+/-- Right-hand side of the DSOM model `Eq. (C.2)` / `Eq. (C.10)` for `V j`. -/
 noncomputable def dsomRhsV (Ψ : Fin N → Matrix m m ℝ) (κ : ℝ)
     (U : Fin N → Matrix n n ℝ) (V : Fin N → Matrix m m ℝ) (j : Fin N) : Matrix m m ℝ :=
   dsomRhsU Ψ κ V U j
@@ -284,7 +285,7 @@ theorem realToComplexMat_dsomRhsU (Ω : Fin N → Matrix n n ℝ) (κ : ℝ)
       ← realToComplexMat_apply (U j * (U k)ᵀ * U j) a b, hmat k, mul_sub]
   rw [hsum, smul_smul]; push_cast; rfl
 
-/-- Forward solution predicate on `[0, ∞)` for the DSOM model `\eqref{Y-10}` on `SO(n) × SO(m)`
+/-- Forward solution predicate on `[0, ∞)` for the DSOM model `Eq. (C.10)` on `SO(n) × SO(m)`
 with skew-symmetric natural frequencies `(Ω j)ᵀ = -Ω j`, `(Ψ j)ᵀ = -Ψ j`. -/
 def IsDSOMSol (Ω : Fin N → Matrix n n ℝ) (Ψ : Fin N → Matrix m m ℝ) (κ : ℝ)
     (U : ℝ → Fin N → Matrix n n ℝ) (V : ℝ → Fin N → Matrix m m ℝ) : Prop :=
@@ -404,7 +405,7 @@ private lemma map_star_dumRhsU (Ω : Fin N → Matrix n n ℝ) (κ : ℝ)
     simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.map_apply, map_sum, map_mul,
       RCLike.star_def]
 
-/-- Global forward existence and uniqueness on `[0, ∞)` for the DSOM model `\eqref{Y-10}` on
+/-- Global forward existence and uniqueness on `[0, ∞)` for the DSOM model `Eq. (C.10)` on
 `SO(n) × SO(m)`. -/
 theorem existsUnique_isDSOMSol
     {Ω : Fin N → Matrix n n ℝ} (hΩ : ∀ j, (Ω j)ᵀ = -Ω j)
@@ -610,7 +611,9 @@ theorem dsomRelAgg_def [NeZero N] [Fintype n] [Fintype m]
       dsomDiff U Utilde + dsomDiff V Vtilde +
         dsomSkewDiff U Utilde + dsomSkewDiff V Vtilde := by rfl
 
-/-- DSOM natural-frequency Frobenius diameter `D_F(Ω) = max_{i, j} ‖Ω_i - Ω_j‖_F`. -/
+/-- DSOM natural-frequency Frobenius diameter `D_F(Ω) = max_{i, j} ‖Ω_i - Ω_j‖_F`, interpreting
+the undefined `‖·‖_∞` notation in `main.tex:1883` as the Frobenius norm from `main.tex:137` to
+match the Cauchy–Schwarz proof in `Lemma B.2` (`main.tex:1703–1709`). -/
 @[expose] noncomputable def dsomFreqDiam [NeZero N] [Fintype n] (Ω : Fin N → Matrix n n ℝ) : ℝ :=
   Finset.univ.sup' Finset.univ_nonempty fun p : Fin N × Fin N ↦ ‖Ω p.1 - Ω p.2‖
 
@@ -692,7 +695,7 @@ private lemma exp_skew_mem_specialUnitaryGroup {α : Type*} [Fintype α] [Decida
   exact Matrix.mem_specialUnitaryGroup_iff.mpr ⟨horth, hdet⟩
 
 attribute [local instance] frobeniusRealCompleteSpace in
-/-- Homogeneous DSOM solution-splitting (`§C.1`, `\eqref{Y-3}`, `ll. 1806–1809`): for identical
+/-- Homogeneous DSOM solution-splitting (`§C.1`, `Eq. (C.4)`, `ll. 1806–1809`): for identical
 skew-symmetric natural frequencies `Ω_j ≡ Ω₀` and `Ψ_j ≡ Ψ₀`, left-multiplying by
 `(e^{-t Ω₀}, e^{-t Ψ₀}) ∈ SO(n) × SO(m)` yields a zero-frequency DSOM trajectory preserving
 `dsomDiam`, `dsomSkew`, and `dsomTotalAgg` identically for all `t : ℝ`. -/
@@ -789,7 +792,7 @@ theorem isDSOMSol_zeroFreq_of_homogeneous [NeZero N] [Fintype n] [Fintype m]
     rw [dsomTotalAgg_def, dsomTotalAgg_def, hdU, hdV, hsU, hsV]
 
 /-- Repaired positive root `α_{m, n}` of `f(s) = (2n + 8/3) s^2 + (4n + 9) s - 2m` in
-`\eqref{Y-5}` / `\eqref{Y-9}` (`main.tex` ll. 1821, 1850). -/
+`Eq. (C.5)` / `Eq. (C.9)` (`main.tex` ll. 1821, 1850). -/
 noncomputable def dsomAlpha (n m : ℕ) : ℝ :=
   (-(12 * (n : ℝ) + 27) +
     Real.sqrt ((12 * (n : ℝ) + 27) ^ 2 + 48 * (m : ℝ) * (3 * (n : ℝ) + 4))) /
@@ -842,7 +845,7 @@ theorem dsomAlpha_quad_eq (n m : ℕ) :
     linarith
   · exact h
 
-/-- `\eqref{Y-8}` (`main.tex` l. 1846): along any homogeneous zero-frequency DSOM trajectory with
+/-- `Eq. (C.8)` (`main.tex` l. 1846): along any homogeneous zero-frequency DSOM trajectory with
 `0 ≤ κ` and `|m| ≤ |n|`, `L(t) = dsomTotalAgg (U t) (V t)` has right-hand derivative bounded by
 `-2 κ |m| L + κ (4 |n| + 9) L^2 + κ (2 |n| + 8 / 3) L^3`. -/
 theorem dsom_homog_totalAgg_hasDerivWithinAt [NeZero N] [Fintype n] [Fintype m]

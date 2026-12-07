@@ -14,6 +14,8 @@ module
 public import Papers.arxiv_2105_07293.TorsionZ2Z6
 public import Papers.arxiv_2105_07293.TwoDescentUpper
 
+import Mathlib.Tactic.NormNum.Prime
+
 /-!
 # Exact Mordell–Weil Ranks for Section 4 Curves (ℤ/2ℤ × ℤ/6ℤ)
 

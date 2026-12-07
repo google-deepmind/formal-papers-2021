@@ -19,7 +19,7 @@ import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 # Basic Continuity Properties, Connectedness of `Y`, and Properness of `Φ`
 
 This module formalizes Sections 3 and 4 of Bálint Farkas, Béla Nagy, and Szilárd Gy. Révész,
-*A homeomorphism theorem for sums of translates* (`arXiv:2112.11029v1`) under standard Lean
+*A homeomorphism theorem for sums of translates* (`arXiv:2112.11029v3`) under standard Lean
 axioms.
 
 ## Main declarations

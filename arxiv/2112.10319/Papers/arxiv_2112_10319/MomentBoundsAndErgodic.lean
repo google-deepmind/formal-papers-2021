@@ -11,7 +11,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Yue Ju, Tianshi Chen, Biqiang Mu, and
 Lennart Ljung, "A Tutorial on Asymptotic Properties of Regularized Least Squares Estimator
-for Finite Impulse Response Model", arXiv:2112.10319 (v1), https://arxiv.org/abs/2112.10319.
+for Finite Impulse Response Model", arXiv:2112.10319 (v2), https://arxiv.org/abs/2112.10319.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -36,7 +36,7 @@ import Papers.arxiv_2112_10319.StochasticBounds
 This module formalizes the ergodic strong law for sample autocovariances and sample cross-means
 of causal filtered fourth-moment innovation processes together with the fourth- and eighth-moment
 decay bounds for normalized cross-products, sample Gram matrices, and sample noise variances in
-`arXiv:2112.10319v1`.
+`arXiv:2112.10319v2`.
 
 ## Main declarations
 

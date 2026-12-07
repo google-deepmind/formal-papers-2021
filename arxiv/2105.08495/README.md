@@ -1,12 +1,14 @@
 # IRS-Aided Wireless Relaying: Optimal Deployment and Capacity Scaling
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
-The notes below record two analytical statement discrepancies identified in Zhenyu Kang, Changsheng You, and Rui Zhang, *IRS-Aided Wireless Relaying: Optimal Deployment and Capacity Scaling*, `arXiv:2105.08495v1` (`you_WCL.tex`), together with constructive Lean 4 counterexamples and the amended statements formalized in `Papers.arxiv_2105_08495`.
+The notes below record two analytical statement discrepancies identified in Zhenyu Kang, Changsheng You, and Rui Zhang, *IRS-Aided Wireless Relaying: Optimal Deployment and Capacity Scaling*, `arXiv:2105.08495v2` (`you_WCL.tex`), together with constructive Lean 4 counterexamples and the amended statements formalized in `Papers.arxiv_2105_08495`.
 
 ### 1. Conjugated Inner-Product Phase in Cooperative Beamforming (Section IV.A, eq. `(18)` and eq. `(20)`)
 
-- **Source statement (`arXiv:2105.08495v1`, Section IV.A, lines 530–557)**:
+- **Source statement (`arXiv:2105.08495v2`, Section IV.A, lines 530–557)**:
   With inter-IRS factorization $\boldsymbol{G}_{\mathrm{I_1, I_2}} = \boldsymbol{t}_1 \boldsymbol{t}_2^H$ (eq. `(15)`), the source defines the diagonal passive beamforming matrices for $\mathrm{I}_1$ and $\mathrm{I}_2$ as
   $$[\hat{\boldsymbol{\Phi}}_1]_{m_1, m_1} \triangleq e^{\jmath\bigl(\arg(\boldsymbol{t}_1^H \boldsymbol{g}_{\mathrm{S, I_2}}) - \arg([\boldsymbol{t}_2^H]_{m_1}) - \arg([\boldsymbol{g}_{\mathrm{S, I_1}}]_{m_1})\bigr)}, \tag{17}$$
   $$[\hat{\boldsymbol{\Phi}}_2]_{m_2, m_2} \triangleq e^{\jmath\bigl(\arg(\boldsymbol{t}_2^H \boldsymbol{g}_{\mathrm{I_1, R}}) - \arg([\boldsymbol{g}_{\mathrm{I_2, R}}^H]_{m_2}) - \arg([\boldsymbol{t}_1]_{m_2})\bigr)}, \tag{18}$$
@@ -28,7 +30,7 @@ The notes below record two analytical statement discrepancies identified in Zhen
 
 ### 2. Swapped $(H_1, H_2)$ Altitudes in the Single-Reflection Upper-Bound Sum (Section IV.B, Lemma 2, eqs. `(23)`–`(24)`)
 
-- **Source statement (`arXiv:2105.08495v1`, Section IV.B, lines 573–593)**:
+- **Source statement (`arXiv:2105.08495v2`, Section IV.B, lines 573–593)**:
   In Lemma 2 and step `(f)` of eq. `(24)`, the source writes the upper bound on $|h^{\mathrm{(M)}}_{\mathrm{S, R}}|$ as
   $$|h^{\mathrm{(M)}}_{\mathrm{S, R, upp}}| = \frac{\beta_0^{\frac{1}{2}}}{L^{\frac{\alpha}{2}}} + \frac{M_1 M_2 \beta_0^{\frac{3}{2}}}{(H_1 H_2 D_{\mathrm{I_1, I_2}})^{\frac{\alpha}{2}}} + \sum_{k=1}^{2} \frac{M_k \beta_0}{H_k^{\frac{\alpha}{2}} (L^2 + H_k^2)^{\frac{\alpha}{4}}}. \tag{24}$$
 
@@ -49,17 +51,17 @@ The notes below record two analytical statement discrepancies identified in Zhen
 - **Title**: *IRS-Aided Wireless Relaying: Optimal Deployment and Capacity Scaling*
 - **Author(s)**: Zhenyu Kang, Changsheng You, Rui Zhang
 - **Copyright**: Copyright © 2021 Zhenyu Kang, Changsheng You, Rui Zhang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.08495 (`arXiv:2105.08495v1`); DOI: https://doi.org/10.1109/LWC.2021.3123075; arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2105.08495 (`arXiv:2105.08495v2`); DOI: https://doi.org/10.1109/LWC.2021.3123075; arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Scope
 
-This directory formalizes in Lean 4 (`v4.36.0`, `module` system, verified under standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`) the analytical system model, optimal passive beamforming designs, non-asymptotic capacity bounds, asymptotic capacity scaling orders, optimal element allocation, and deployment comparisons from Zhenyu Kang, Changsheng You, and Rui Zhang, *IRS-Aided Wireless Relaying: Optimal Deployment and Capacity Scaling* (`arXiv:2105.08495v1`, `you_WCL.tex`).
+This directory formalizes in Lean 4 (`v4.36.0`, `module` system, verified under standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`) the analytical system model, optimal passive beamforming designs, non-asymptotic capacity bounds, asymptotic capacity scaling orders, optimal element allocation, and deployment comparisons from Zhenyu Kang, Changsheng You, and Rui Zhang, *IRS-Aided Wireless Relaying: Optimal Deployment and Capacity Scaling* (`arXiv:2105.08495v2`, `you_WCL.tex`).
 
-- **Analytical scope**: Formalizes all analytical results in Sections II, III, and IV of `arXiv:2105.08495v1` (Propositions 1–3, Corollary 1, Definition 1, and Lemmas 1 and 2), together with Footnote 2 (`you_WCL.tex:350`, generalizing unequal transmit powers $P_{\mathrm{S}} \neq P_{\mathrm{R}}$ and rate-balancing intermediate relay coordinates $x_{\mathrm{R}} \in (0, 2L)$ with scaling orders `1`, `0`, and `2`), Footnote 6 (`you_WCL.tex:483`, boundary reductions and order-1 scaling at $\rho \in \{0, 0.5\}$), the Section V deterministic LoS benchmark (`section5_multiIrs_gt_singleIrs`), and a concrete asymmetric unequal-power benchmark (`footnote2_unequalPower_benchmark`). Prose remarks (Footnotes 1, 3, 4, 5, and 7) and Monte Carlo Rician-fading simulations (Fig. 2(b) and the accompanying simulation prose in Section V) are non-analytical remarks / empirical numerical plots and are not formalized.
-- **Statement discrepancies**: Two literal formulas in `arXiv:2105.08495v1`—the conjugated inner-product phase in eq. `(18)` and the swapped $(H_1, H_2)$ altitudes in Lemma 2 / eq. `(24)`—are refuted by constructive Lean counterexamples and repaired in the formalization; see `## Formalization Notes`.
+- **Analytical scope**: Formalizes all analytical results in Sections II, III, and IV of `arXiv:2105.08495v2` (Propositions 1–3, Corollary 1, Definition 1, and Lemmas 1 and 2), together with Footnote 2 (`you_WCL.tex:350`, generalizing unequal transmit powers $P_{\mathrm{S}} \neq P_{\mathrm{R}}$ and rate-balancing intermediate relay coordinates $x_{\mathrm{R}} \in (0, 2L)$ with scaling orders `1`, `0`, and `2`), Footnote 6 (`you_WCL.tex:483`, boundary reductions and order-1 scaling at $\rho \in \{0, 0.5\}$), the Section V deterministic LoS benchmark (`section5_multiIrs_gt_singleIrs`), and a concrete asymmetric unequal-power benchmark (`footnote2_unequalPower_benchmark`). Prose remarks (Footnotes 1, 3, 4, 5, and 7) and Monte Carlo Rician-fading simulations (Fig. 2(b) and the accompanying simulation prose in Section V) are non-analytical remarks / empirical numerical plots and are not formalized.
+- **Statement discrepancies**: Two literal formulas in `arXiv:2105.08495v2`—the conjugated inner-product phase in eq. `(18)` and the swapped $(H_1, H_2)$ altitudes in Lemma 2 / eq. `(24)`—are refuted by constructive Lean counterexamples and repaired in the formalization; see `## Formalization Notes`.
 
 ## Section-to-Module Mapping
 

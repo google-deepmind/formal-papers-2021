@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Aditya Gopalan, Venkatesh Saligrama,
-   Braghadeesh Lakshminarayanan, "Bandit Quickest Changepoint Detection", arXiv:2107.10492 (v1),
+   Braghadeesh Lakshminarayanan, "Bandit Quickest Changepoint Detection", arXiv:2107.10492 (v3),
    https://arxiv.org/abs/2107.10492. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ concrete admissible window scaling $m(\alpha) = \max(1, \lceil (\log(1/\alpha))^
 asymptotic upper bound $\limsup_{\alpha \to 0^+} \mathbb{E}^{(\nu, \theta^*)}[(\tau - \nu)^+] /
 \log(1/\alpha) \le 8 / ((1 - \epsilon) \max_{a \in \mathcal{A}} D(\theta^*(a) \| \theta_0(a)))$
 for Gopalan, Saligrama, and Lakshminarayanan, *Bandit Quickest Changepoint Detection*
-(`arXiv:2107.10492v1`), proved under standard Lean axioms.
+(`arXiv:2107.10492v3`), proved under standard Lean axioms.
 
 ## Main declarations
 

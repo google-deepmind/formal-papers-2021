@@ -22,6 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2109.09716"
     source_category: "arxiv"
     arxiv: "2109.09716"
+    arxiv_version: "v2"
     submitted_date: "2021-09-20"
     updated_date: "2021-12-15"
     doi: "10.1016/j.topol.2021.107935"

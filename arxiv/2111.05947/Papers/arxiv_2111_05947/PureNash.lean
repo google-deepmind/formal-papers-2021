@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Photios A. Stavrou, Serkan Sarıtaş, Mikael
-   Skoglund, "Privacy signaling games with binary alphabets", arXiv:2111.05947 (v1),
+   Skoglund, "Privacy signaling games with binary alphabets", arXiv:2111.05947 (v2),
    https://arxiv.org/abs/2111.05947. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Papers.arxiv_2111_05947.PlateauGeometry
 Formalizes the non-existence of pure-strategy Nash equilibria in the cross-prior regime
 $\min\{a+d, b+c\} < \min\{a+b, c+d\}$ (`IsStrictMinCrossPrior P`) with positive privacy weight
 $\rho > 0$ for the binary privacy signaling game of Stavrou, Sarıtaş, and Skoglund
-(`arXiv:2111.05947v1`), verified under standard Lean axioms.
+(`arXiv:2111.05947v2`), verified under standard Lean axioms.
 
 ## Main declarations
 
@@ -33,7 +33,7 @@ $\rho > 0$ for the binary privacy signaling game of Stavrou, Sarıtaş, and Skog
 
 ## Source correspondence
 
-- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v1`), Section III (``, lines
+- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v2`), Section III (``, lines
   354–358) and Appendix E (``, lines 653–683).
 
 ## Formalization Notes

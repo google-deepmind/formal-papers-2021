@@ -1,5 +1,7 @@
 # A Stochastic Gradient Descent Theorem and the Back-Propagation Algorithm
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Hao Wu, *"A Stochastic Gradient Descent Theorem and the Back-Propagation Algorithm"* (`arXiv:2104.00539v1`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero custom axioms or megatheorems.
 
 ## Source & Attribution

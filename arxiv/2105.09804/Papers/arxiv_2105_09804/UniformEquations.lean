@@ -24,7 +24,7 @@ import TauCeti.MeasureTheory.Measure.Haar.Lipschitz
 
 Formalization of Theorems 1.1 and 1.2, Lemma 2.1 (``), and the Lebesgue-completed
 extension in Remark 3.1(ii) of Kazuki Okamura, *"Non-existence of measurable solutions of certain
-functional equations via probabilistic approaches"* (`arXiv:2105.09804v2`), building on the
+functional equations via probabilistic approaches"* (`arXiv:2105.09804v1`), building on the
 unit-interval measure-preserving examples and kernels from `Papers.arxiv_2105_09804.UniformMaps`
 and the Dirac characterization from `PaperLib.Probability.Distributions.DiracCharacterization`.
 
@@ -47,7 +47,7 @@ and the Dirac characterization from `PaperLib.Probability.Distributions.DiracCha
 
 ## Source correspondence
 
-- `compare-fe-submit-v2.tex` (`arXiv:2105.09804v2`):
+- `compare-fe-submit-v2.tex` (`arXiv:2105.09804v1`):
   - Section 1, `` (lines 81–88): `no_measurable_sol_minDivIoc`,
     `no_measurable_sol_minDivIoc_real`.
   - Section 1, `` (lines 98–106): `no_measurable_sol_fractAddIco`,

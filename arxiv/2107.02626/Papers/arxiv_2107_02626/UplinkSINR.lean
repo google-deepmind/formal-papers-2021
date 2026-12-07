@@ -24,7 +24,7 @@ This module formalizes Section III of Anastasios Papazafeiropoulos, Cunhua Pan, 
 Van Nguyen, Pandelis Kourtessis, and Symeon Chatzinotas, *Asymptotic Analysis of Max-Min Weighted
 SINR for IRS-Assisted MISO Systems with Hardware Impairments* (`arXiv:2107.02626v1`):
 
-1. **Uplink baseband signal and instantaneous SINR** (`\label{ULTrans}`, Lemma 1 `\label{SINR}`):
+1. **Uplink baseband signal and instantaneous SINR** (Eq. (7), Lemma 1 Eq. (8)):
    received vector $\mathbf{y} = \sum_{i=1}^K \mathbf{h}_i(x_i + \delta_{\mathrm{t},i}) +
    \boldsymbol{\delta}_{\mathrm{r}} + \mathbf{w}$, linear combiner output $\mathbf{v}_j^{\mathsf{H}}
    \mathbf{y}$, interference-plus-noise covariance matrix, positive definiteness, and instantaneous
@@ -36,7 +36,7 @@ SINR for IRS-Assisted MISO Systems with Hardware Impairments* (`arXiv:2107.02626
    `InformationTheory.ofReal_log_le_mutualInfoRV_complexGaussian_add_uncorrelated`, exact complex
    Gaussian capacity equality, and ergodic spectral efficiency lower bounds in nats and bits.
 3. **Problem $(\mathcal{P}1)$ formulation and optimality** (Section III-A,
-   `\label{Maximization1}`–`\label{SINRconstraint}`): feasible set `IsFeasibleP1` and proof that
+   Eqs. (9)–(12)): feasible set `IsFeasibleP1` and proof that
    any optimal power allocation for fixed combiners saturates the weighted sum-power constraint and
    equalizes all users' weighted SINRs $\gamma_1/\eta_1 = \dots = \gamma_K/\eta_K$.
 
@@ -61,7 +61,7 @@ All definitions and proofs are carried out under standard Lean axioms.
 
 ## Source correspondence
 
-- Section III, eq. (6): `uplinkReceivedSignal`, `combinerOutput`,
+- Section III, Eq. (7): `uplinkReceivedSignal`, `combinerOutput`,
   `effectiveNoise`, `lemma1_combinerOutput_decomp`.
 - Section III, Lemma 1 and proof: `interferencePlusNoiseMatrix`,
   `interferencePlusNoiseMatrix_posDef`, `instantaneousSINR`, `lemma1_desired_signal_power_eq`,
@@ -85,7 +85,7 @@ open scoped ComplexOrder ENNReal
 
 /-! ## Section 1: Uplink Baseband Signal, Interference-Plus-Noise Matrix, and Instantaneous SINR -/
 
-/-- Received uplink complex baseband signal vector at the BS (eq. (6)):
+/-- Received uplink complex baseband signal vector at the BS (Eq. (7)):
 $\mathbf{y} = \sum_{i=1}^K \mathbf{h}_i (x_i + \delta_{\mathrm{t},i}) +
 \boldsymbol{\delta}_{\mathrm{r}} + \mathbf{w}$. -/
 def uplinkReceivedSignal {m k : Type*} [Fintype k] (h : k → m → ℂ) (x δt : k → ℂ)
@@ -706,7 +706,6 @@ theorem isFeasibleP1_def {m n k : Type*} [Fintype m] [Fintype k] (β : k → ℝ
   rfl
 
 /-- Equivalential characterization of `IsFeasibleP1`. -/
-@[simp, grind =]
 theorem isFeasibleP1_iff {m n k : Type*} [Fintype m] [Fintype k] (β : k → ℝ) (pmax : ℝ)
     (V : k → m → ℂ) (p : k → ℝ) (ϕ : n → ℂ) :
     IsFeasibleP1 β pmax V p ϕ ↔
@@ -792,7 +791,7 @@ private lemma quadFormReal_interferencePlusNoiseMatrix_mono {m k : Type*} [Finty
   linarith
 
 /-- Optimality characterization for the power allocation subproblem of $(\mathcal{P}1)$
-(Section III-A, `\label{Maximization1}`–`\label{SINRconstraint}`): for fixed receive combiners
+(Section III-A, Eqs. (9)–(12)): for fixed receive combiners
 $\mathbf{V}$ and channels $\mathbf{h}$ with non-vanishing desired couplings
 $\mathbf{v}_i^{\mathsf{H}}\mathbf{h}_i \neq 0$, any feasible power allocation $\mathbf{p}^{\star}$
 maximizing $\min_i \gamma_i/\eta_i$ must

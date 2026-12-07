@@ -22,7 +22,7 @@ import TauCeti.Probability.Distributions.Pareto.Basic
 
 This module formalizes compiling counterexamples and sharpness disproofs under standard Lean axioms
 establishing the necessity of the threshold repairs in `LowerBound.lean` and `SelfAveraging.lean`
-for Section 3 of `arXiv:2106.01875v2` (*Cliques in geometric inhomogeneous random graphs*,
+for Section 3 of `arXiv:2106.01875v3` (*Cliques in geometric inhomogeneous random graphs*,
 R. Michielan, C. Stegehuis), while satisfying all remaining original hypotheses ($d > 0$,
 $w_0 > 0$, $\tau \in (2, 3)$, $\gamma > 1$, $k \ge 3$, $\varepsilon \in (0, 1)$, $\alpha_i \ge 0$,
 $\beta_i^{(h)} \le 0$):
@@ -67,7 +67,7 @@ $\beta_i^{(h)} \le 0$):
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2106.01875v2`):
+`main.tex` (`arXiv:2106.01875v3`):
 - ``(i), ``, ``,
   `` (necessity of $\varepsilon < 1 / 2$):
   `girgLocalizedCliqueCount_integral_eq_zero_of_half_le_eps`,

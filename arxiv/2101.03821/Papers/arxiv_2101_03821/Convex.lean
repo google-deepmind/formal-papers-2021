@@ -11,10 +11,12 @@ module
 -/
 
 public import Papers.arxiv_2101_03821.StronglyConvex
+public import Mathlib.Probability.ProductMeasure
 
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import Mathlib.Probability.Independence.InfinitePi
 import Mathlib.Topology.MetricSpace.Bounded
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 
@@ -32,40 +34,43 @@ Smoothness in Derivative-free Optimization and Continuous Bandit* (`arXiv:2101.0
   `Papers.arxiv_2101_03821.regularizedLipschitzConst`,
   `Papers.arxiv_2101_03821.lipschitzOn_regularizedObj_cthickening`,
   `Papers.arxiv_2101_03821.regularizedObj_sub_min_le`.
-* **Iteration complexity threshold (`eq. (32)`) and main theorem (`Theorem 2`)**:
+* **Iteration complexity threshold and main theorem (`Theorem 2`)**:
   `Papers.arxiv_2101_03821.theorem2IterationBound`,
   `Papers.arxiv_2101_03821.theorem_2`,
   `Papers.arxiv_2101_03821.theorem_2_legendreKernel`.
 * **Discrepancy counterexamples and intended-domain non-vacuity check**:
   `Papers.arxiv_2101_03821.theorem2_unadjusted_intermediate_bound_counterexample`,
   `Papers.arxiv_2101_03821.regularizedObj_zero_not_zero_lipschitz`,
+  `Papers.arxiv_2101_03821.theorem2_gamma_lt_counterexample`,
   `Papers.arxiv_2101_03821.section4QuadraticObj`,
   `Papers.arxiv_2101_03821.section4QuadraticObj_joint_hypotheses`.
 
 ## Source correspondence
 
 * `main.tex` (`arXiv:2101.03821v2`):
-  - Theorem 2 (lines 585–601) and proof Steps 1–2 (`eqs. (29)–(32)`,
+  - Theorem 2 (lines 585–601) and proof Steps 1–2 (`eqs. (37)–(39)`,
     lines 603–639): `theorem2IterationBound`, `theorem_2`, `theorem_2_legendreKernel`.
-  - Section 4 quadratic objective (`lines 644–648`): `section4QuadraticObj`,
+  - Section 4 quadratic objective (lines 644–648): `section4QuadraticObj`,
     `section4QuadraticObj_joint_hypotheses`.
 
 ## Formalization notes
 
-* In Theorem 2 (`main.tex` lines 597 and 626–635), bounding each of the two terms in
-  `eq. (30)` by `γ ε / 2` gives a sum bounded by `γ ε` rather than `γ ε / 2`, and applying
+* In Theorem 2 (`main.tex` lines 597 and 622–635), bounding each of the two terms in
+  `eq. (38)` by `γ ε / 2` gives a sum bounded by `γ ε` rather than `γ ε / 2`, and applying
   Theorem 1 to `f_γ(x) = f(x) + (γ / 2) ‖x - x₀‖^2` on `Metric.cthickening τ₁ Q` requires the
   regularized Lipschitz constant `G_γ = G + γ (diam(Q) + τ₁)` rather than `G`. Replacing the
   factor `2` under the square roots in `N(ε)` by `4` and `G` by `G_γ` yields
-  `𝔼[f(\overline{x}_N) - f(x^*)] ≤ ε` with explicit constant `c' = (ρ + 1) / ρ`. See
-  `theorem2IterationBound`, `theorem2_unadjusted_intermediate_bound_counterexample`, and
-  `regularizedObj_zero_not_zero_lipschitz`.
+  `𝔼[f(\overline{x}_N) - f(x^*)] ≤ ε` with explicit constant `c' = (ρ + 1) / ρ`. Moreover,
+  `Theorem 2` fixes `γ = ε / R^2` (as used in proof Steps 1–2, lines 605 and 625) rather than
+  allowing arbitrarily small `0 < γ < ε / R^2`. See `theorem2IterationBound`,
+  `theorem2_unadjusted_intermediate_bound_counterexample`,
+  `regularizedObj_zero_not_zero_lipschitz`, and `theorem2_gamma_lt_counterexample`.
 -/
 
 noncomputable section
 
 open Finset MeasureTheory Metric Module Real Set
-open scoped InnerProductSpace
+open scoped ENNReal InnerProductSpace
 
 namespace Papers.arxiv_2101_03821
 
@@ -169,7 +174,7 @@ theorem lipschitzOn_regularizedObj_cthickening {E : Type*} [NormedAddCommGroup E
         unfold regularizedLipschitzConst
         ring
 
-/-- Deterministic regularization comparison (`Step 1`, `eq. (29)` of `arXiv:2101.03821v2`):
+/-- Deterministic regularization comparison (`Step 1`, `eq. (37)` of `arXiv:2101.03821v2`):
 if `0 ≤ γ` and `f_γ(x_γ^*) ≤ f_γ(x^*)`, then for every `z`,
 `f(z) - f(x^*) ≤ (f_γ(z) - f_γ(x_γ^*)) + (γ / 2) ‖x₀ - x^*‖^2`. -/
 theorem regularizedObj_sub_min_le {E : Type*} [NormedAddCommGroup E]
@@ -205,7 +210,7 @@ two error terms is bounded by `γ ε / 4`. -/
     ((R * Real.sqrt (4 * c' * A₂)) ^ (2 * (1 + ρ)) *
       ((n : ℝ) ^ (1 + ρ) / ε ^ (2 * (1 + ρ))))
 
-/-- First-branch inequality (`eq. (31)`, first component): when `N ≥ theorem2IterationBound ...`,
+/-- First-branch inequality (`eq. (39)`, first component): when `N ≥ theorem2IterationBound ...`,
 `n ^ (2 - 1 / β) * A₁ / N ^ ((β - 1) / β) ≤ ε ^ 2 / (4 * R ^ 2)`. -/
 theorem theorem2_first_term_le {E : Type*} [PseudoMetricSpace E] {Q : Set E} {K : ℝ → ℝ}
     {β L G σ R ε ρ : ℝ} (hβ : 2 < β) (hL : 0 < L) (hσ : 0 < σ) (hR : 0 < R) (hε : 0 < ε)
@@ -255,7 +260,7 @@ theorem theorem2_first_term_le {E : Type*} [PseudoMetricSpace E] {Q : Set E} {K 
     linarith
   linarith
 
-/-- Second-branch inequality (`eq. (31)`, second component): when `N ≥ theorem2IterationBound ...`,
+/-- Second-branch inequality (`eq. (39)`, second component): when `N ≥ theorem2IterationBound ...`,
 `A₂(G_γ) * (n * (1 + ln N) / N) ≤ ε ^ 2 / (4 * R ^ 2)`. -/
 theorem theorem2_second_term_le {E : Type*} [PseudoMetricSpace E] {Q : Set E} {K : ℝ → ℝ}
     {β L G σ R ε ρ : ℝ} (hR : 0 < R) (hε : 0 < ε) (hρ : 0 < ρ)
@@ -526,7 +531,7 @@ theorem theorem_2_legendreKernel {Ω : Type*} [MeasurableSpace Ω] {P : Measure 
 
 end Theorem2Main
 
-section ErrataAndNonVacuity
+section DiscrepancyWitnessesAndNonVacuity
 
 /-- **Discrepancy witness for `Theorem 2` (`main.tex` lines 597 and 622–635)**:
 when `N_1 = (R √(2 A_1))^{2β/(β-1)} n^{2 + 1/(β-1)} / ε^{2 + 2/(β-1)}` (with factor `2` rather
@@ -609,6 +614,577 @@ theorem regularizedObj_zero_not_zero_lipschitz :
   refine ⟨fun _ _ ↦ by simp [f], left_mem_Icc.mpr zero_le_one,
     right_mem_Icc.mpr zero_le_one, ?_⟩
   simp [f, regularizedObj_apply]
+
+/-- **Discrepancy witness for `γ = ε / R^2` in `Theorem 2` (`main.tex` lines 594, 605, 625)**:
+on `Q = [0, 1]` with `f(x) = x`, `x₀ = 1`, `x^* = 0`, `R = 1`, `ε = 1 / 16`, `β = 3`, `L = 1`,
+`G = 1`, `σ = 100`, `ρ = 1`, `K = polyakTsybakovKernel 3`, and `N ≥ theorem2IterationBound ...`,
+choosing `0 < γ < ε / R^2` sufficiently small causes the `α_k = 2 / (γ k)` step sizes to drive
+iterates to `1` with probability at least `1 / 8` per step, so `𝔼[f(\overline{x}_N) - f(x^*)] > ε`
+even though `γ ≤ ε / R^2` and all other hypotheses of `theorem_2` hold. -/
+theorem theorem2_gamma_lt_counterexample :
+    let E := ℝ
+    let Q : Set E := Icc 0 1
+    let V : Set E := univ
+    let K := Polynomial.polyakTsybakovKernel 3
+    let f : E → ℝ := fun x ↦ x
+    let β : ℝ := 3
+    let L : ℝ := 1
+    let G : ℝ := 1
+    let σ : ℝ := 100
+    let R : ℝ := 1
+    let ε : ℝ := 1 / 16
+    let ρ : ℝ := 1
+    let τ := theorem1Tau K β L σ (finrank ℝ E)
+    let N : ℕ := Nat.ceil (theorem2IterationBound Q K β L G σ R ε ρ (finrank ℝ E)) + 1
+    let γ : ℝ := min (1 / 32 : ℝ) (τ 1 / (200 * (N : ℝ)))
+    let α := theorem1Alpha γ
+    let Ω := ℕ → ℝ × sphere (0 : E) 1
+    let P : Measure Ω :=
+      Measure.infinitePi (fun _ ↦
+        (TauCeti.Probability.uniformMeasure (-1) 1).prod
+          (TauCeti.Probability.uniformSphereMeasure E))
+    let r : ℕ → Ω → ℝ := fun k ω ↦ (ω k).1
+    let e : ℕ → Ω → sphere (0 : E) 1 := fun k ω ↦ (ω k).2
+    let ξ : ℕ → Ω → ℝ := fun _ _ ↦ 100
+    let ξ' : ℕ → Ω → ℝ := fun _ _ ↦ 0
+    let x₁ : Ω → E := fun _ ↦ 1
+    let x := algorithm1Iterate
+      (show Q.Nonempty from ⟨0, left_mem_Icc.mpr zero_le_one⟩)
+      isCompact_Icc.isClosed (convex_Icc 0 1) (finrank ℝ E) (regularizedObj f γ 1) K α τ r ξ ξ' e x₁
+    IsProbabilityMeasure P ∧
+      1 ≤ finrank ℝ E ∧ Q.Nonempty ∧ IsCompact Q ∧ Convex ℝ Q ∧ IsOpen V ∧
+      0 < γ ∧ γ < ε / R ^ 2 ∧
+      ConvexOn ℝ Q f ∧
+      Metric.cthickening (τ 1) Q ⊆ V ∧
+      ContDiffOn ℝ (⌈β⌉₊ - 1) f V ∧
+      IsHigherOrderHolderSmoothOn (Metric.cthickening (τ 1) Q) β L f ∧
+      (∀ y ∈ Metric.cthickening (τ 1) Q, ∀ w ∈ Metric.cthickening (τ 1) Q,
+        |f y - f w| ≤ G * ‖y - w‖) ∧
+      (1 : ℝ) ∈ Q ∧ (0 : ℝ) ∈ Q ∧ ‖(1 : ℝ) - 0‖ ≤ R ∧
+      (∀ ω, x₁ ω ∈ Q) ∧
+      AdversarialNoiseAssumptions P x r ξ ξ' e σ ∧
+      1 ≤ N ∧
+      theorem2IterationBound Q K β L G σ R ε ρ (finrank ℝ E) ≤ (N : ℝ) ∧
+      ε < ∫ ω, (f (averagedIterate x N ω) - f 0) ∂P := by
+  intro E Q V K f β L G σ R ε ρ τ N γ α Ω P r e ξ ξ' x₁ x
+  have : IsProbabilityMeasure (TauCeti.Probability.uniformMeasure (-1 : ℝ) 1) :=
+    TauCeti.Probability.isProbabilityMeasure_uniformMeasure (by norm_num)
+  have : IsProbabilityMeasure
+      ((TauCeti.Probability.uniformMeasure (-1 : ℝ) 1).prod
+        (TauCeti.Probability.uniformSphereMeasure E)) := inferInstance
+  have : IsProbabilityMeasure P := inferInstance
+  have hQ_ne : Q.Nonempty := ⟨0, left_mem_Icc.mpr zero_le_one⟩
+  have hQ_compact : IsCompact Q := isCompact_Icc
+  have hQ_conv : Convex ℝ Q := convex_Icc 0 1
+  have hK : IsPolyakTsybakovKernel β K :=
+    isPolyakTsybakovKernel_polyakTsybakovKernel (by norm_num : (1 : ℝ) < β)
+  have hτ₁_pos : 0 < τ 1 :=
+    theorem1Tau_pos (by norm_num : (2 : ℝ) < β) (by norm_num : (0 : ℝ) < L)
+      (by norm_num : (0 : ℝ) < σ) hK (by dsimp only [E]; simp) le_rfl
+  have hx₁_mem : ∀ ω, x₁ ω ∈ Q := fun _ ↦ by
+    dsimp only [x₁]
+    exact Set.right_mem_Icc.mpr zero_le_one
+  have hN_ge1 : 1 ≤ N := by omega
+  have hN_pos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr (by omega)
+  have hN_ge_bound : theorem2IterationBound Q K β L G σ R ε ρ (finrank ℝ E) ≤ (N : ℝ) := by
+    have h1 := Nat.le_ceil (theorem2IterationBound Q K β L G σ R ε ρ (finrank ℝ E))
+    have h2 : (Nat.ceil (theorem2IterationBound Q K β L G σ R ε ρ (finrank ℝ E)) : ℝ) ≤ (N : ℝ) :=
+      Nat.cast_le.mpr (by omega)
+    exact h1.trans h2
+  have hγ_pos : 0 < γ := lt_min (by norm_num) (by positivity)
+  have hγ_le_32 : γ ≤ 1 / 32 := min_le_left _ _
+  have hγ_lt : γ < ε / R ^ 2 := lt_of_le_of_lt hγ_le_32 (by norm_num [ε, R])
+  have hf_conv : ConvexOn ℝ Q f := convexOn_id hQ_conv
+  have hfV : ContDiffOn ℝ (⌈β⌉₊ - 1) f V := contDiff_id.contDiffOn
+  have hl_eq : ⌈β⌉₊ - 1 = 2 := by
+    have hceil : ⌈(3 : ℝ)⌉₊ = 3 := by rw [Nat.ceil_eq_iff (by norm_num)]; norm_num
+    dsimp only [β]
+    omega
+  have hf_smooth : IsHigherOrderHolderSmoothOn (Metric.cthickening (τ 1) Q) β L f := by
+    refine ⟨hfV.mono (subset_univ _), fun u _ v _ ↦ ?_⟩
+    rw [hl_eq]
+    have h0 : iteratedFDeriv ℝ 0 f u (fun _ : Fin 0 ↦ v - u) = u := by
+      simp [f, iteratedFDeriv_zero_apply]
+    have h1 : iteratedFDeriv ℝ 1 f u (fun _ : Fin 1 ↦ v - u) = v - u := by
+      rw [iteratedFDeriv_one_apply]
+      change fderiv ℝ (id : ℝ → ℝ) u (v - u) = v - u
+      simp
+    have h1_fn : iteratedFDeriv ℝ 1 f =
+        fun _ : ℝ ↦ (continuousMultilinearCurryFin1 ℝ ℝ ℝ).symm (ContinuousLinearMap.id ℝ ℝ) := by
+      funext w
+      apply ContinuousMultilinearMap.ext
+      intro z
+      rw [iteratedFDeriv_one_apply]
+      change fderiv ℝ (id : ℝ → ℝ) w (z 0) = z 0
+      simp
+    have h2 : iteratedFDeriv ℝ 2 f u (fun _ : Fin 2 ↦ v - u) = 0 := by
+      rw [iteratedFDeriv_succ_apply_left, h1_fn, (hasFDerivAt_const _ u).fderiv]
+      simp
+    have hsum : ∑ j ∈ Finset.range 3, (1 / (j.factorial : ℝ)) *
+        iteratedFDeriv ℝ j f u (fun _ : Fin j ↦ v - u) = v := by
+      simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add,
+        Nat.factorial_zero, Nat.factorial_one, Nat.factorial_two, Nat.cast_one, Nat.cast_ofNat]
+      rw [h0, h1, h2]
+      ring
+    rw [hsum, sub_self, abs_zero]
+    positivity
+  have hf_lip : ∀ y ∈ Metric.cthickening (τ 1) Q, ∀ w ∈ Metric.cthickening (τ 1) Q,
+      |f y - f w| ≤ G * ‖y - w‖ := by
+    intro y _ w _
+    dsimp only [E] at y w ⊢
+    simp [f, G, Real.norm_eq_abs]
+  have hmap_eval : ∀ k : ℕ,
+      P.map (fun ω ↦ ω k) =
+        (TauCeti.Probability.uniformMeasure (-1) 1).prod
+          (TauCeti.Probability.uniformSphereMeasure E) :=
+    fun k ↦ Measure.infinitePi_map_eval _ k
+  have hr_meas : ∀ k : ℕ, Measurable (r k) := fun k ↦ measurable_fst.comp (measurable_pi_apply k)
+  have he_meas : ∀ k : ℕ, Measurable (e k) := fun k ↦ measurable_snd.comp (measurable_pi_apply k)
+  let stepMap (k : ℕ) (p : ℝ × (ℝ × sphere (0 : E) 1)) : ℝ :=
+    let δ := (τ (k + 1) * p.2.1) • (p.2.2 : E)
+    let y := regularizedObj f γ 1 (p.1 + δ) + 100
+    let y' := regularizedObj f γ 1 (p.1 - δ) + 0
+    let g := gradientEstimator (finrank ℝ E) K (τ (k + 1)) p.2.1 p.2.2 y y'
+    GameTheory.hilbertProjection Q hQ_ne hQ_compact.isClosed.isComplete hQ_conv
+      (p.1 - α (k + 1) • g)
+  have hstep_meas : ∀ k : ℕ, Measurable (stepMap k) := by
+    intro k
+    refine (GameTheory.continuous_hilbertProjection Q hQ_ne hQ_compact.isClosed.isComplete
+      hQ_conv).measurable.comp ?_
+    have hcont_reg : Continuous (regularizedObj f γ 1) := by
+      have : regularizedObj f γ 1 = fun z : ℝ ↦ z + (γ / 2) * (z - 1) ^ 2 := by
+        ext z
+        dsimp only [E, f]
+        rw [regularizedObj_apply, Real.norm_eq_abs, sq_abs]
+      rw [this]
+      fun_prop
+    have hcont_K : Continuous K := Polynomial.continuous_polyakTsybakovKernel 3
+    have hcont_coe : Continuous (fun u : sphere (0 : E) 1 ↦ (u : E)) := continuous_subtype_val
+    have hp1 : Measurable (fun p : ℝ × (ℝ × sphere (0 : E) 1) ↦ p.1) := measurable_fst
+    have hp21 : Measurable (fun p : ℝ × (ℝ × sphere (0 : E) 1) ↦ p.2.1) :=
+      measurable_fst.comp measurable_snd
+    have hp22 : Measurable (fun p : ℝ × (ℝ × sphere (0 : E) 1) ↦ (p.2.2 : E)) :=
+      hcont_coe.measurable.comp (measurable_snd.comp measurable_snd)
+    have hδ : Measurable (fun p : ℝ × (ℝ × sphere (0 : E) 1) ↦
+        (τ (k + 1) * p.2.1) • (p.2.2 : E)) :=
+      (measurable_const.mul hp21).smul hp22
+    have hy : Measurable (fun p : ℝ × (ℝ × sphere (0 : E) 1) ↦
+        regularizedObj f γ 1 (p.1 + (τ (k + 1) * p.2.1) • (p.2.2 : E)) + 100) :=
+      (hcont_reg.measurable.comp (hp1.add hδ)).add measurable_const
+    have hy' : Measurable (fun p : ℝ × (ℝ × sphere (0 : E) 1) ↦
+        regularizedObj f γ 1 (p.1 - (τ (k + 1) * p.2.1) • (p.2.2 : E)) + 0) :=
+      (hcont_reg.measurable.comp (hp1.sub hδ)).add measurable_const
+    have hg : Measurable (fun p : ℝ × (ℝ × sphere (0 : E) 1) ↦
+        gradientEstimator (finrank ℝ E) K (τ (k + 1)) p.2.1 p.2.2
+          (regularizedObj f γ 1 (p.1 + (τ (k + 1) * p.2.1) • (p.2.2 : E)) + 100)
+          (regularizedObj f γ 1 (p.1 - (τ (k + 1) * p.2.1) • (p.2.2 : E)) + 0)) := by
+      simp only [gradientEstimator_def]
+      exact ((measurable_const.mul (hy.sub hy')).mul (hcont_K.measurable.comp hp21)).smul hp22
+    exact hp1.sub (hg.const_smul (α (k + 1)))
+  have hx_meas : ∀ m : ℕ, Measurable (x m) := by
+    intro m
+    induction m with
+    | zero =>
+      have : x 0 = fun _ ↦ (1 : ℝ) := by ext ω; simp [x, x₁]
+      rw [this]
+      exact measurable_const
+    | succ m ihm =>
+      have hfn : x (m + 1) = fun ω ↦ stepMap m (x m ω, ω (m + 1)) := by
+        ext ω
+        dsimp only [x, stepMap]
+        rw [algorithm1Iterate_succ]
+      rw [hfn]
+      exact (hstep_meas m).comp (ihm.prodMk (measurable_pi_apply (m + 1)))
+  let prefixIter (k : ℕ) : ℕ → (Π _ : Finset.range k, ℝ × sphere (0 : E) 1) → ℝ :=
+    Nat.rec (fun _ ↦ 1) (fun m prev g ↦
+      if hm : m + 1 < k then
+        stepMap m (prev g, g ⟨m + 1, Finset.mem_range.mpr hm⟩)
+      else 0)
+  have hprefix_meas : ∀ (k m : ℕ), Measurable (prefixIter k m) := by
+    intro k m
+    induction m with
+    | zero => exact measurable_const
+    | succ m ihm =>
+      by_cases hm : m + 1 < k
+      · have hfn : prefixIter k (m + 1) = fun g ↦
+            stepMap m (prefixIter k m g, g ⟨m + 1, Finset.mem_range.mpr hm⟩) := by
+          ext g; dsimp only [prefixIter]; split_ifs; rfl
+        rw [hfn]
+        exact (hstep_meas m).comp
+          (ihm.prodMk (measurable_pi_apply (⟨m + 1, Finset.mem_range.mpr hm⟩ : Finset.range k)))
+      · have hfn : prefixIter k (m + 1) = fun _ ↦ 0 := by
+          ext g; dsimp only [prefixIter]; split_ifs; rfl
+        rw [hfn]
+        exact measurable_const
+  have hprefix_eq : ∀ (k m : ℕ), m < k → ∀ (ω : Ω),
+      x m ω = prefixIter k m (fun j ↦ ω j.1) := by
+    intro k m
+    induction m with
+    | zero => intro _ _; simp [x, x₁, prefixIter]
+    | succ m ihm =>
+      intro hm ω
+      have h1 : x (m + 1) ω = stepMap m (x m ω, ω (m + 1)) := by
+        dsimp only [x, stepMap]
+        rw [algorithm1Iterate_succ]
+      rw [h1, ihm (Nat.lt_of_succ_lt hm) ω]
+      dsimp only [prefixIter]
+      split_ifs
+      rfl
+  have hnoise : AdversarialNoiseAssumptions P x r ξ ξ' e σ := by
+    refine ⟨by norm_num [σ], ?_, ?_, hx_meas, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    · intro k _
+      refine ⟨(hr_meas k).aemeasurable, ?_⟩
+      change P.map (Prod.fst ∘ fun ω ↦ ω k) = _
+      rw [← Measure.map_map measurable_fst (measurable_pi_apply k), hmap_eval k,
+        Measure.map_fst_prod, measure_univ, one_smul]
+    · intro k _
+      refine ⟨(he_meas k).aemeasurable, ?_⟩
+      change P.map (Prod.snd ∘ fun ω ↦ ω k) = _
+      rw [← Measure.map_map measurable_snd (measurable_pi_apply k), hmap_eval k,
+        Measure.map_snd_prod, measure_univ, one_smul]
+    · intro k _; exact memLp_const 100
+    · intro k _; exact memLp_const 0
+    · intro k _; norm_num [ξ, σ]
+    · intro k _; norm_num [ξ', σ]
+    · intro k hk
+      have hind :=
+        (ProbabilityTheory.iIndepFun_infinitePi
+          (P := fun _ ↦
+            (TauCeti.Probability.uniformMeasure (-1 : ℝ) 1).prod
+              (TauCeti.Probability.uniformSphereMeasure E))
+          (fun _ ↦ measurable_id)).indepFun_finset
+          {k} (Finset.range k) (Finset.disjoint_singleton_left.mpr (by simp))
+          (fun _ ↦ measurable_pi_apply _)
+      have hkm : k - 1 < k := Nat.sub_lt (by omega) zero_lt_one
+      have hhist_eq : (fun ω ↦ (x (k - 1) ω, ξ k ω, ξ' k ω)) =
+          (fun g : Π _ : Finset.range k, ℝ × sphere (0 : E) 1 ↦
+            (prefixIter k (k - 1) g, (100 : ℝ), (0 : ℝ))) ∘
+            (fun ω (j : Finset.range k) ↦ ω j.1) := by
+        ext ω <;> simp [hprefix_eq k (k - 1) hkm ω, ξ, ξ']
+      have hre_eq : (fun ω ↦ (r k ω, e k ω)) =
+          (fun g : Π _ : ({k} : Finset ℕ), ℝ × sphere (0 : E) 1 ↦
+            g ⟨k, Finset.mem_singleton_self k⟩) ∘
+            (fun ω (j : ({k} : Finset ℕ)) ↦ ω j.1) := by
+        ext ω <;> rfl
+      rw [hre_eq, hhist_eq]
+      exact hind.comp
+        (measurable_pi_apply (⟨k, Finset.mem_singleton_self k⟩ : ({k} : Finset ℕ)))
+        ((hprefix_meas k (k - 1)).prodMk (measurable_const.prodMk measurable_const))
+    · intro k _
+      refine (ProbabilityTheory.indepFun_iff_map_prod_eq_prod_map_map
+        (hr_meas k).aemeasurable (he_meas k).aemeasurable).mpr ?_
+      have hr_map : P.map (r k) = TauCeti.Probability.uniformMeasure (-1) 1 := by
+        change P.map (Prod.fst ∘ fun ω ↦ ω k) = _
+        rw [← Measure.map_map measurable_fst (measurable_pi_apply k), hmap_eval k,
+          Measure.map_fst_prod, measure_univ, one_smul]
+      have he_map : P.map (e k) = TauCeti.Probability.uniformSphereMeasure E := by
+        change P.map (Prod.snd ∘ fun ω ↦ ω k) = _
+        rw [← Measure.map_map measurable_snd (measurable_pi_apply k), hmap_eval k,
+          Measure.map_snd_prod, measure_univ, one_smul]
+      rw [hr_map, he_map]
+      exact hmap_eval k
+  have hK_eq : ∀ u : ℝ, K u = 3 * u := fun u ↦
+    Polynomial.polyakTsybakovKernel_eq_of_mem_Icc_two_three (by norm_num [β] : β ∈ Set.Icc 2 3) u
+  have hκ_eq : Polynomial.polyakTsybakovKappaSq K = 6 :=
+    Polynomial.polyakTsybakovKappaSq_polyakTsybakovKernel_of_mem_Icc_two_three
+      (by norm_num [β] : β ∈ Set.Icc 2 3)
+  have hκβ_eq : Polynomial.polyakTsybakovKappaBeta β K = 6 / 5 := by
+    rw [Polynomial.polyakTsybakovKappaBeta_def]
+    have hfun : (fun u : ℝ ↦ |u| ^ β * |K u|) = fun u : ℝ ↦ (3 : ℝ) * u ^ 4 := by
+      ext u
+      rw [hK_eq u, abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 3)]
+      have hβ3 : β = (3 : ℕ) := by norm_num [β]
+      rw [hβ3, rpow_natCast]
+      have hu4 : |u| ^ 3 * (3 * |u|) = 3 * |u| ^ 4 := by ring
+      rw [hu4]
+      have habs4 : |u| ^ 4 = u ^ 4 := by
+        rw [show (4 : ℕ) = 2 * 2 by rfl, pow_mul, pow_mul, sq_abs]
+      rw [habs4]
+    rw [hfun, intervalIntegral.integral_const_mul, integral_pow]
+    norm_num
+  have hτ₁_lt6 : τ 1 < 6 := by
+    have hτ₁_val : τ 1 = (31250 : ℝ) ^ (1 / 6 : ℝ) := by
+      dsimp only [τ, E]
+      rw [theorem1Tau_def, hκ_eq, hκβ_eq, finrank_self]
+      norm_num [β, L, σ]
+    rw [hτ₁_val]
+    have hpow : (31250 : ℝ) ^ (1 / 6 : ℝ) < ((6 : ℝ) ^ (6 : ℕ)) ^ (1 / 6 : ℝ) := by
+      refine Real.rpow_lt_rpow (by norm_num) (by norm_num) (by norm_num)
+    have h6 : ((6 : ℝ) ^ (6 : ℕ)) ^ (1 / 6 : ℝ) = 6 := by
+      rw [← rpow_natCast (6 : ℝ) 6, ← rpow_mul (by norm_num)]
+      norm_num
+    linarith
+  have hgood_step : ∀ (k : ℕ) (hk : k < N) (ω : Ω),
+      r (k + 1) ω ∈ Icc (1 / 2 : ℝ) 1 → (e (k + 1) ω).1 = -1 → x (k + 1) ω = 1 := by
+    intro k hk ω hr_mem he_eq
+    have hx_mem : x k ω ∈ Q := algorithm1Iterate_mem hQ_ne hQ_compact.isClosed hQ_conv
+      (finrank ℝ E) (regularizedObj f γ 1) K α τ r ξ ξ' e x₁ (hx₁_mem ω) k
+    have hτk_pos : 0 < τ (k + 1) :=
+      theorem1Tau_pos (by norm_num [β]) (by norm_num [L]) (by norm_num [σ]) hK
+        (by dsimp only [E]; simp) (Nat.succ_le_succ (Nat.zero_le k))
+    have hτk_le : τ (k + 1) ≤ τ 1 :=
+      theorem1Tau_antitone (by norm_num [β]) K (finrank ℝ E) le_rfl
+        (Nat.succ_le_succ (Nat.zero_le k))
+    have hτk_lt6 : τ (k + 1) < 6 := lt_of_le_of_lt hτk_le hτ₁_lt6
+    set z := x k ω
+    set δ := τ (k + 1) * r (k + 1) ω * (-1 : ℝ)
+    have hδ_abs : |δ| < 6 := by
+      have hr_abs : |r (k + 1) ω| ≤ 1 := abs_le.mpr ⟨by linarith [hr_mem.1], hr_mem.2⟩
+      rw [show δ = -(τ (k + 1) * r (k + 1) ω) by ring, abs_neg, abs_mul,
+        abs_of_pos hτk_pos]
+      calc τ (k + 1) * |r (k + 1) ω| ≤ τ (k + 1) * 1 := by gcongr
+        _ < 6 := by linarith
+    have hz0 : 0 ≤ z := hx_mem.1
+    have hz1 : z ≤ 1 := hx_mem.2
+    have h1γz : 0 ≤ 1 + γ * (z - 1) ∧ 1 + γ * (z - 1) ≤ 1 := by
+      constructor
+      · have : -1 ≤ z - 1 := by linarith
+        nlinarith [hγ_pos, hγ_le_32]
+      · have : z - 1 ≤ 0 := by linarith
+        nlinarith [hγ_pos]
+    have hdiff_reg : regularizedObj f γ 1 (z + δ) - regularizedObj f γ 1 (z - δ) =
+        2 * δ * (1 + γ * (z - 1)) := by
+      dsimp only [E] at z δ ⊢
+      simp only [regularizedObj_apply, f, Real.norm_eq_abs, sq_abs]
+      ring
+    have hdiff_abs : |regularizedObj f γ 1 (z + δ) - regularizedObj f γ 1 (z - δ)| < 12 := by
+      rw [hdiff_reg, abs_mul, abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2),
+        abs_of_nonneg h1γz.1]
+      nlinarith [hδ_abs, h1γz.1, h1γz.2, abs_nonneg δ]
+    have hy_diff : 88 < (regularizedObj f γ 1 (z + δ) + 100) -
+        (regularizedObj f γ 1 (z - δ) + 0) := by
+      have hlt := abs_lt.mp hdiff_abs
+      linarith [hlt.1]
+    have hK_ge : 3 / 2 ≤ K (r (k + 1) ω) := by
+      rw [hK_eq]
+      linarith [hr_mem.1]
+    have hg_le : gradientEstimator (finrank ℝ E) K (τ (k + 1)) (r (k + 1) ω) (e (k + 1) ω)
+        (regularizedObj f γ 1 (z + δ) + 100) (regularizedObj f γ 1 (z - δ) + 0) ≤ -11 := by
+      rw [gradientEstimator_def, finrank_self, smul_eq_mul, he_eq, mul_neg_one]
+      have hden_pos : 0 < 2 * τ (k + 1) := by positivity
+      have hnum_ge : 88 * (3 / 2 : ℝ) ≤
+          ((1 : ℕ) : ℝ) * ((regularizedObj f γ 1 (z + δ) + 100) -
+            (regularizedObj f γ 1 (z - δ) + 0)) * K (r (k + 1) ω) := by
+        rw [Nat.cast_one, one_mul]
+        calc (88 : ℝ) * (3 / 2 : ℝ) ≤
+              ((regularizedObj f γ 1 (z + δ) + 100) -
+                (regularizedObj f γ 1 (z - δ) + 0)) * (3 / 2 : ℝ) := by gcongr
+          _ ≤ ((regularizedObj f γ 1 (z + δ) + 100) -
+                (regularizedObj f γ 1 (z - δ) + 0)) * K (r (k + 1) ω) := by gcongr
+      have hdiv_ge : 88 * (3 / 2 : ℝ) / (2 * τ (k + 1)) ≤
+          ((1 : ℕ) : ℝ) / (2 * τ (k + 1)) *
+            ((regularizedObj f γ 1 (z + δ) + 100) - (regularizedObj f γ 1 (z - δ) + 0)) *
+            K (r (k + 1) ω) := by
+        rw [div_eq_mul_inv] at ⊢
+        calc 88 * (3 / 2 : ℝ) * (2 * τ (k + 1))⁻¹
+            ≤ ((1 : ℕ) : ℝ) * ((regularizedObj f γ 1 (z + δ) + 100) -
+                (regularizedObj f γ 1 (z - δ) + 0)) * K (r (k + 1) ω) * (2 * τ (k + 1))⁻¹ := by
+              gcongr
+          _ = ((1 : ℕ) : ℝ) * (2 * τ (k + 1))⁻¹ *
+                ((regularizedObj f γ 1 (z + δ) + 100) - (regularizedObj f γ 1 (z - δ) + 0)) *
+                K (r (k + 1) ω) := by ring
+      have h11 : (11 : ℝ) ≤ 88 * (3 / 2 : ℝ) / (2 * τ (k + 1)) := by
+        rw [le_div_iff₀ hden_pos]
+        linarith [hτk_lt6]
+      linarith
+    have hα_ge2 : 2 < α (k + 1) := by
+      dsimp only [α]
+      rw [theorem1Alpha_def]
+      have hγk_pos : 0 < γ * ((k + 1 : ℕ) : ℝ) := by positivity
+      have hγk_lt1 : γ * ((k + 1 : ℕ) : ℝ) < 1 := by
+        have hkN : ((k + 1 : ℕ) : ℝ) ≤ (N : ℝ) := Nat.cast_le.mpr (by omega)
+        have hγ_le2 : γ ≤ τ 1 / (200 * (N : ℝ)) := min_le_right _ _
+        calc γ * ((k + 1 : ℕ) : ℝ) ≤ (τ 1 / (200 * (N : ℝ))) * (N : ℝ) := by gcongr
+          _ = τ 1 / 200 := by field_simp [hN_pos.ne']
+          _ < 6 / 200 := by linarith
+          _ < 1 := by norm_num
+      exact (lt_div_iff₀ hγk_pos).mpr (by linarith)
+    have hz'_ge1 : 1 ≤ z - α (k + 1) •
+        gradientEstimator (finrank ℝ E) K (τ (k + 1)) (r (k + 1) ω) (e (k + 1) ω)
+          (regularizedObj f γ 1 (z + δ) + 100) (regularizedObj f γ 1 (z - δ) + 0) := by
+      rw [smul_eq_mul]
+      nlinarith [hz0, hg_le, hα_ge2]
+    dsimp only [x]
+    rw [algorithm1Iterate_succ]
+    have hδ_eq : (τ (k + 1) * r (k + 1) ω) • (e (k + 1) ω : E) = δ := by
+      rw [smul_eq_mul, he_eq]
+    simp only [hδ_eq]
+    symm
+    refine (GameTheory.eq_hilbertProjection_iff hQ_ne hQ_compact.isClosed.isComplete hQ_conv).mpr
+      ⟨Set.right_mem_Icc.mpr zero_le_one, fun w hw ↦ ?_⟩
+    dsimp only [E] at w ⊢
+    rw [RCLike.inner_apply, conj_trivial]
+    have hw1 : w - 1 ≤ 0 := by linarith [hw.2]
+    change 1 ≤ _ at hz'_ge1
+    exact mul_nonpos_of_nonpos_of_nonneg hw1 (by linarith [hz'_ge1])
+  have hsphere_neg : TauCeti.Probability.uniformSphereMeasure E {u : sphere (0 : E) 1 | u.1 = -1} =
+      1 / 2 := by
+    let negIso : E ≃ₗᵢ[ℝ] E :=
+      { toFun := Neg.neg
+        invFun := Neg.neg
+        left_inv := neg_neg
+        right_inv := neg_neg
+        map_add' := neg_add
+        map_smul' := fun c u ↦ by simp
+        norm_map' := norm_neg }
+    have hmap_neg := negIso.map_uniformSphereMeasure
+    let Spos : Set (sphere (0 : E) 1) := {u | u.1 = 1}
+    let Sneg : Set (sphere (0 : E) 1) := {u | u.1 = -1}
+    have hSneg_meas : MeasurableSet Sneg :=
+      (measurableSet_singleton (-1 : ℝ)).preimage continuous_subtype_val.measurable
+    have hpre : (Subtype.map negIso fun _ h ↦ by simpa [negIso] using h :
+        sphere (0 : E) 1 → sphere (0 : E) 1) ⁻¹' Sneg = Spos := by
+      ext u
+      change -u.1 = -1 ↔ u.1 = 1
+      constructor <;> intro h <;> linarith
+    have hSpos_eq_Sneg : TauCeti.Probability.uniformSphereMeasure E Spos =
+        TauCeti.Probability.uniformSphereMeasure E Sneg := by
+      have h0 := congrArg (fun μ : Measure (sphere (0 : E) 1) ↦ μ Sneg) hmap_neg
+      rw [Measure.map_apply (Continuous.measurable (by fun_prop)) hSneg_meas, hpre] at h0
+      exact h0
+    have huniv : Spos ∪ Sneg = Set.univ := by
+      ext u
+      simp only [Set.mem_union, Set.mem_univ, iff_true]
+      have hu : |u.1| = 1 := by
+        dsimp only [E] at u
+        rw [← Real.norm_eq_abs]
+        exact mem_sphere_zero_iff_norm.mp u.2
+      exact abs_eq zero_le_one |>.mp hu
+    have hdisj : Disjoint Spos Sneg := by
+      rw [Set.disjoint_iff]
+      intro u ⟨h1, h2⟩
+      change (u : ℝ) = 1 at h1
+      change (u : ℝ) = -1 at h2
+      linarith
+    have hsum : TauCeti.Probability.uniformSphereMeasure E Spos +
+        TauCeti.Probability.uniformSphereMeasure E Sneg = 1 := by
+      rw [← measure_union hdisj hSneg_meas, huniv, measure_univ]
+    rw [hSpos_eq_Sneg] at hsum
+    have h2 : (2 : ℝ≥0∞) * TauCeti.Probability.uniformSphereMeasure E Sneg = 1 := by
+      rw [two_mul]; exact hsum
+    calc TauCeti.Probability.uniformSphereMeasure E Sneg
+        = (2 : ℝ≥0∞)⁻¹ * ((2 : ℝ≥0∞) * TauCeti.Probability.uniformSphereMeasure E Sneg) := by
+            rw [← mul_assoc, ENNReal.inv_mul_cancel (by norm_num) (by norm_num), one_mul]
+      _ = (2 : ℝ≥0∞)⁻¹ * 1 := by rw [h2]
+      _ = 1 / 2 := by rw [mul_one, one_div]
+  have hu_ge : ENNReal.ofReal (1 / 4 : ℝ) ≤
+      TauCeti.Probability.uniformMeasure (-1 : ℝ) 1 (Set.Icc (1 / 2) 1) := by
+    have hIci := TauCeti.Probability.uniformMeasure_Ici (a := (-1 : ℝ)) (b := 1) (t := 1 / 2)
+      (by norm_num) (by norm_num)
+    have hval : ((1 : ℝ) - 1 / 2) / (1 - (-1)) = 1 / 4 := by norm_num
+    rw [hval] at hIci
+    rw [← hIci]
+    have hae : TauCeti.Probability.uniformMeasure (-1 : ℝ) 1 (Ici (1 / 2)) =
+        TauCeti.Probability.uniformMeasure (-1 : ℝ) 1 (Ici (1 / 2) ∩ Ioc (-1) 1) := by
+      refine measure_congr ?_
+      filter_upwards [TauCeti.Probability.ae_mem_Ioc_uniformMeasure (a := (-1 : ℝ)) (b := 1)]
+        with u hu
+      exact ⟨fun h ↦ ⟨h, hu⟩, fun h ↦ h.1⟩
+    rw [hae]
+    refine measure_mono fun u ⟨hu1, hu2⟩ ↦ ⟨hu1, hu2.2⟩
+  have hx_int_ge : ∀ m ∈ Finset.range N, 1 / 8 ≤ ∫ ω, x m ω ∂P := by
+    intro m hm
+    have hm_lt : m < N := Finset.mem_range.mp hm
+    cases m with
+    | zero =>
+      have hx0 : ∀ ω, x 0 ω = 1 := fun _ ↦ by simp [x, x₁]
+      simp_rw [hx0]
+      rw [integral_const, probReal_univ, one_smul]
+      norm_num
+    | succ k =>
+      let A : Set Ω := {ω : Ω | r (k + 1) ω ∈ Set.Icc (1 / 2 : ℝ) 1 ∧ (e (k + 1) ω).1 = -1}
+      have hA_eq : A = (fun ω ↦ ω (k + 1)) ⁻¹'
+          (Set.Icc (1 / 2 : ℝ) 1 ×ˢ {u : sphere (0 : E) 1 | u.1 = -1}) := rfl
+      have hS_meas : MeasurableSet
+          (Set.Icc (1 / 2 : ℝ) 1 ×ˢ {u : sphere (0 : E) 1 | u.1 = -1}) :=
+        measurableSet_Icc.prod
+          ((measurableSet_singleton (-1 : ℝ)).preimage continuous_subtype_val.measurable)
+      have hA_meas : MeasurableSet A := by
+        rw [hA_eq]
+        exact hS_meas.preimage (measurable_pi_apply (k + 1))
+      have hPA_ge : (1 / 8 : ℝ) ≤ P.real A := by
+        have hPA_eq : P A =
+            TauCeti.Probability.uniformMeasure (-1 : ℝ) 1 (Set.Icc (1 / 2) 1) *
+              TauCeti.Probability.uniformSphereMeasure E {u : sphere (0 : E) 1 | u.1 = -1} := by
+          rw [hA_eq, ← Measure.map_apply (measurable_pi_apply (k + 1)) hS_meas, hmap_eval (k + 1),
+            Measure.prod_prod]
+        have hPA_enn : ENNReal.ofReal (1 / 8 : ℝ) ≤ P A := by
+          rw [hPA_eq, hsphere_neg]
+          have hhalf : (1 / 2 : ℝ≥0∞) = ENNReal.ofReal (1 / 2 : ℝ) := by
+            rw [show (1 / 2 : ℝ) = (2 : ℝ)⁻¹ by norm_num,
+              ENNReal.ofReal_inv_of_pos zero_lt_two, ENNReal.ofReal_ofNat, one_div]
+          have h18 : ENNReal.ofReal (1 / 8 : ℝ) = ENNReal.ofReal (1 / 4 : ℝ) * (1 / 2 : ℝ≥0∞) := by
+            rw [hhalf, ← ENNReal.ofReal_mul (by norm_num)]
+            norm_num
+          rw [h18]
+          gcongr
+        calc (1 / 8 : ℝ) = (ENNReal.ofReal (1 / 8 : ℝ)).toReal := by norm_num
+          _ ≤ (P A).toReal := ENNReal.toReal_mono (measure_ne_top P A) hPA_enn
+      have hx_mem_k1 : ∀ ω, x (k + 1) ω ∈ Q := fun ω ↦
+        algorithm1Iterate_mem hQ_ne hQ_compact.isClosed hQ_conv (finrank ℝ E)
+          (regularizedObj f γ 1) K α τ r ξ ξ' e x₁ (hx₁_mem ω) (k + 1)
+      have hx_int : Integrable (x (k + 1)) P :=
+        Integrable.of_bound (hx_meas (k + 1)).aestronglyMeasurable 1
+          (ae_of_all P fun ω ↦ by
+            dsimp only [E]
+            rw [Real.norm_eq_abs]
+            exact abs_le.mpr ⟨by linarith [(hx_mem_k1 ω).1], (hx_mem_k1 ω).2⟩)
+      have hg_int : Integrable (A.indicator (fun _ ↦ (1 : ℝ))) P :=
+        (integrable_const (1 : ℝ)).indicator hA_meas
+      have hg_le : ∀ ω, A.indicator (fun _ ↦ (1 : ℝ)) ω ≤ x (k + 1) ω := by
+        intro ω
+        by_cases hω : ω ∈ A
+        · simp only [Set.indicator_of_mem hω]
+          rw [hgood_step k (by omega) ω hω.1 hω.2]
+        · simp only [Set.indicator_of_notMem hω]
+          exact (hx_mem_k1 ω).1
+      have hint_le : ∫ ω, A.indicator (fun _ ↦ (1 : ℝ)) ω ∂P ≤ ∫ ω, x (k + 1) ω ∂P :=
+        integral_mono hg_int hx_int hg_le
+      rw [show (fun ω ↦ A.indicator (fun _ ↦ (1 : ℝ)) ω) = A.indicator 1 from rfl,
+        integral_indicator_one hA_meas] at hint_le
+      exact hPA_ge.trans hint_le
+  have hx_all_int : ∀ m : ℕ, Integrable (x m) P := by
+    intro m
+    refine Integrable.of_bound (hx_meas m).aestronglyMeasurable 1 (ae_of_all P fun ω ↦ ?_)
+    have hm_mem : x m ω ∈ Q := algorithm1Iterate_mem hQ_ne hQ_compact.isClosed hQ_conv
+      (finrank ℝ E) (regularizedObj f γ 1) K α τ r ξ ξ' e x₁ (hx₁_mem ω) m
+    dsimp only [E]
+    rw [Real.norm_eq_abs]
+    exact abs_le.mpr ⟨by linarith [hm_mem.1], hm_mem.2⟩
+  have hsum_range_int : ∀ M : ℕ, Integrable (fun ω ↦ ∑ m ∈ Finset.range M, x m ω) P := by
+    intro M
+    induction M with
+    | zero => simp
+    | succ k ih =>
+      simp only [Finset.sum_range_succ]
+      exact ih.add (hx_all_int k)
+  have hsum_range_integral : ∀ M : ℕ,
+      (∫ ω, (∑ m ∈ Finset.range M, x m ω) ∂P) = ∑ m ∈ Finset.range M, ∫ ω, x m ω ∂P := by
+    intro M
+    induction M with
+    | zero => simp
+    | succ k ih =>
+      simp only [Finset.sum_range_succ]
+      rw [integral_add (hsum_range_int k) (hx_all_int k), ih]
+  have hsum_ge : (N : ℝ) * (1 / 8 : ℝ) ≤ ∑ m ∈ Finset.range N, ∫ ω, x m ω ∂P := by
+    calc (N : ℝ) * (1 / 8 : ℝ)
+        = ∑ _ ∈ Finset.range N, (1 / 8 : ℝ) := by simp
+      _ ≤ ∑ m ∈ Finset.range N, ∫ ω, x m ω ∂P := Finset.sum_le_sum hx_int_ge
+  have hLHS_ge : (1 / 8 : ℝ) ≤ ∫ ω, (f (averagedIterate x N ω) - f 0) ∂P := by
+    have hfun : (fun ω ↦ f (averagedIterate x N ω) - f 0) =
+        fun ω ↦ (1 / (N : ℝ)) * ∑ m ∈ Finset.range N, x m ω := by
+      ext ω
+      simp [f, averagedIterate_def, smul_eq_mul]
+    rw [hfun, integral_const_mul, hsum_range_integral N]
+    calc (1 / 8 : ℝ) = (1 / (N : ℝ)) * ((N : ℝ) * (1 / 8 : ℝ)) := by
+          field_simp [hN_pos.ne']
+      _ ≤ (1 / (N : ℝ)) * ∑ m ∈ Finset.range N, ∫ ω, x m ω ∂P := by
+          gcongr
+  refine ⟨inferInstance, by dsimp only [E]; simp, hQ_ne, hQ_compact, hQ_conv, isOpen_univ,
+    hγ_pos, hγ_lt, hf_conv, subset_univ _, hfV, hf_smooth, hf_lip,
+    Set.right_mem_Icc.mpr zero_le_one, Set.left_mem_Icc.mpr zero_le_one, by norm_num [R],
+    hx₁_mem, hnoise, hN_ge1, hN_ge_bound,
+    by dsimp only [ε]; linarith [hLHS_ge]⟩
 
 /-- The quadratic test objective `f(x) = (1/4) x₁² + x₂² + 4 x₃²` on `EuclideanSpace ℝ (Fin 3)`
 from Section 4 (`main.tex` line 646). -/
@@ -856,7 +1432,7 @@ theorem section4QuadraticObj_joint_hypotheses :
           have : 0 ≤ (1 + τ₁) * ‖y - w‖ := by positivity
           linarith
 
-end ErrataAndNonVacuity
+end DiscrepancyWitnessesAndNonVacuity
 
 end
 

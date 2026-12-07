@@ -18,7 +18,7 @@ public import Mathlib.RingTheory.SimpleRing.Defs
 
 Core definitions (Definitions 2.1), zero-divisor conventions (Remark 3.4), Section 3 Hypotheses
 `(A)` and `(B)`, and Hypotheses 1.2 `(H1)`–`(H3)`, `(T1)`–`(T2)` from Erwin Kleinfeld and Yoav
-Segev, *A short characterization of the Octonions* (`arXiv:2102.09800v1`).
+Segev, *A short characterization of the Octonions* (`arXiv:2102.09800v4`).
 -/
 
 public section

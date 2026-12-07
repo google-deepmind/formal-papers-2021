@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: J. van Waaij, B. J. K. Kleijn, "Uncertainty
    quantification and testing in a stochastic block model with two unequal communities",
-   arXiv:2105.08478 (v1), https://arxiv.org/abs/2105.08478. Original paper copyright (c) 2021 the
+   arXiv:2105.08478 (v2), https://arxiv.org/abs/2105.08478. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -32,7 +32,7 @@ hierarchical prior on $\Theta_n$ along with its mixture integral formula,
 normalization, uniform-`r` (`α = β = 1`) specialization, repaired `(2 e)^n` ratio bound,
 closed-form `n = 2` ratio identity, and sharpness counterexamples (`0 < α, β < 1` and
 `n < α + β - 2`), and introduces the unified square-root prior-ratio bound
-`HasPriorSqrtRatioBound` instantiated across all prior families (`arXiv:2105.08478v1`) under
+`HasPriorSqrtRatioBound` instantiated across all prior families (`arXiv:2105.08478v2`) under
 standard Lean axioms.
 
 ## Main declarations
@@ -55,12 +55,12 @@ standard Lean axioms.
 ## Source correspondence
 
 - `withmorepriors.tex`, Section 3, Sections 4–6 (unified square-root prior-ratio hypothesis),
-  and Appendix C.6, `arXiv:2105.08478v1`.
+  and Appendix C.6, `arXiv:2105.08478v2`.
 
 ## Formalization Notes
 
 - Beta-ratio parameter domain in Lemma D.6 (`withmorepriors.tex:2777-2792`,
-  `arXiv:2105.08478v1`): the `(2 e)^n` ratio bound is stated for `α, β > 0` and
+  `arXiv:2105.08478v2`): the `(2 e)^n` ratio bound is stated for `α, β > 0` and
   `n ≥ α + β - 2`, whereas it fails for `0 < α, β < 1`
   (`betaPrior_ratio_counterexample_of_lt_one`, `n = 2`, `α = β = 1 / 100`) and requires
   `1 ≤ α, β` alongside `α + β - 2 ≤ n` (`betaPrior_ratio_le`). The `n ≥ α + β - 2` threshold is

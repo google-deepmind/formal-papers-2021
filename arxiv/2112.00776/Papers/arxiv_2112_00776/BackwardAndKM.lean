@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hamed Sadeghi, Sebastian Banert, Pontus
    Giselsson, "Forward--Backward Splitting with Deviations for Monotone Inclusions",
-   arXiv:2112.00776 (v1), https://arxiv.org/abs/2112.00776. Original paper copyright (c) 2021
+   arXiv:2112.00776 (v2), https://arxiv.org/abs/2112.00776. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,7 +23,7 @@ import Mathlib.Topology.Order.MonotoneConvergence
 This module formalizes the $\beta = 0$ backward iteration with deviations (Example 5 and
 Remark 1) and the Krasnosel'skii--Mann iteration with deviations (Section 5.2, Algorithm 3,
 and Corollary 2) from *Forward--Backward Splitting with Deviations for Monotone Inclusions*
-(`arXiv:2112.00776v1`), proved under standard Lean axioms.
+(`arXiv:2112.00776v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -52,7 +52,7 @@ and Corollary 2) from *Forward--Backward Splitting with Deviations for Monotone 
 
 ## Source correspondence
 
-- `ms.tex` (`arXiv:2112.00776v1`), Example 5 (`ex:backward`,
+- `ms.tex` (`arXiv:2112.00776v2`), Example 5 (`ex:backward`,
   lines 395–405), Remark 1 (lines 826–828), and Section 5.2 (lines 953–995,
   `alg:KM_corrected`, `cor:KM`, `eq:deviation_bound_KM`).
 

@@ -25,7 +25,7 @@ import Mathlib.Data.Nat.Choose.Multinomial
 
 This module formalizes the Section 2 analytic preliminaries and Section 3.1 Harper–Kirila–Gao
 block Dirichlet polynomial setup from Peng Gao's paper *Sharp lower bounds for moments of
-$\zeta'(\rho)$* (`arXiv:2106.03057`, `BoundsDerZetafcn.tex`, Sections 2 and 3.1), under
+$\zeta'(\rho)$* (`arXiv:2106.03057v1`, `BoundsDerZetafcn.tex`, Sections 2 and 3.1), under
 standard Lean axioms (plus the Gonek–Landau uniform explicit formula pillar from
 `PaperLib.NumberTheory.ZetaDerivativeMoments.GonekLandauPillar` used to prove
 `lem_landau_of_rh`).

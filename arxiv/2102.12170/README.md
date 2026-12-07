@@ -1,5 +1,7 @@
 # On Super-Recurrent Operators (`arXiv:2102.12170v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record mathematical discrepancies observed between the compiled text of Mohamed Amouch and Otmane Benchiheb, *On Super-Recurrent Operators* (`arXiv:2102.12170v1`, `main.tex`), and the formal statements proved under standard Lean axioms. Counterexamples for Items 1–4 are formalized and verified in `Papers/arxiv-2102.12170/ErrataExamples.lean`, the counterexample for Item 5 is formalized and verified in `Papers/arxiv-2102.12170/HyperplaneCounterexample.lean`, and the counterexample for Item 6 is formalized and verified in `Papers/arxiv-2102.12170/NonSeparableCounterexample.lean` (building on `NonSeparableRigidUnitary.lean`, `NonSeparablePhaseEstimates.lean`, `NonSeparableDriftVectors.lean`, `NonSeparableDriftBounds.lean`, and `NonSeparableShifts.lean`).

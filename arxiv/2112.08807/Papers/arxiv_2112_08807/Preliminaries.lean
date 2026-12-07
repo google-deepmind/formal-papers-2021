@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Samvel Kh. Darbinyan, Gregory Z. Gutin, "On
-   d-panconnected tournaments with large semidegrees", arXiv:2112.08807 (v2),
+   d-panconnected tournaments with large semidegrees", arXiv:2112.08807 (v1),
    https://arxiv.org/abs/2112.08807, DOI: https://doi.org/10.1016/j.disc.2022.112931. Original
    paper copyright (c) 2022 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -16,7 +16,7 @@ public import Papers.arxiv_2112_08807.FamilyG
 # Section 3 Preliminaries: Semidegree Criteria and the 3-Path Dichotomy
 
 This module proves the semidegree and deleted-subtournament `3`-path preliminary lemmas
-(`Lemmas 3.1` and `3.2`) of Darbinyan and Gutin (`arXiv:2112.08807v2`,
+(`Lemmas 3.1` and `3.2`) of Darbinyan and Gutin (`arXiv:2112.08807v1`,
 `main.tex`, L208–293) under standard Lean axioms:
 
 1. **Lemma 3.1 (`lemma_3_1`)**: the six classical tournament semidegree and regularity criteria

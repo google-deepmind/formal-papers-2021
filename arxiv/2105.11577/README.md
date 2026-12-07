@@ -1,5 +1,7 @@
 # An Elementary Solution To Lambert's Problem (`arXiv:2105.11577v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Robert W. Easton, Rodney L. Anderson, and Martin W. Lo**, *"An Elementary Solution To Lambert's Problem"* (`arXiv:2105.11577v1`), built on the planar Kepler mechanics modules in `PaperLib.Dynamics.Kepler`. All results are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes

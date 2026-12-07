@@ -23,7 +23,7 @@ import Mathlib.Data.Nat.Find
 This module formalizes, proved under standard Lean axioms, configuration and transition refilling
 (`K → N` with extra processes crashed from the start), preservation of `(PS1)` and `(PS2)`,
 admissible-execution lifting across all timing regimes, and trace equivalence between `𝒢_1`/`𝒢_2`
-and `𝒢_N` for arbitrary symmetric point-to-point algorithms (`arXiv:2112.08826v1`).
+and `𝒢_N` for arbitrary symmetric point-to-point algorithms (`arXiv:2112.08826v4`).
 
 ## Main declarations
 

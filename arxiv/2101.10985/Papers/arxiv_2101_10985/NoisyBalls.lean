@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Péter E. Frenkel, "Classical simulations of
-   communication channels", arXiv:2101.10985 (v1), https://arxiv.org/abs/2101.10985, DOI:
+   communication channels", arXiv:2101.10985 (v4), https://arxiv.org/abs/2101.10985, DOI:
    https://doi.org/10.22331/q-2022-06-29-751. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 # Classical Simulation of Noisy Balls and Ellipsoids
 
 Formalizes Section 1.2 ("Noisy balls") of Péter E. Frenkel, *Classical simulations of
-communication channels* (`arXiv:2101.10985v1`), including the `δ`-noisy channel with state space
+communication channels* (`arXiv:2101.10985v4`), including the `δ`-noisy channel with state space
 `S`, affine image simulation, the symmetric `n`-linear Lorentz bracket on `ℝ ⊕ ℝ^d`, the bipartite
 supply–demand coupling theorem, and Theorem 1.5 (``) for `L_{n/(n-1)}` unit balls
 (`n > 0` even) and ellipsoids of arbitrary affine dimension `≥ 1`.

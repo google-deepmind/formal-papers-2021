@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xinrong Guan, Qingqing Wu, and Rui Zhang,
    "Anchor-Assisted Channel Estimation for Intelligent Reflecting Surface Aided Multiuser
-   Communication", arXiv:2102.10886 (v1), https://arxiv.org/abs/2102.10886. Original paper
+   Communication", arXiv:2102.10886 (v4), https://arxiv.org/abs/2102.10886. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -20,7 +20,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 This module formalizes Section III-A (`Phase I: Estimation of H_{bs} ⊙ H_{bs}`) of Xinrong Guan,
 Qingqing Wu, and Rui Zhang, *"Anchor-Assisted Channel Estimation for Intelligent Reflecting Surface
-Aided Multiuser Communication"* (`arXiv:2102.10886v1`).
+Aided Multiuser Communication"* (`arXiv:2102.10886v4`).
 
 ## Main declarations
 
@@ -519,7 +519,7 @@ theorem isUnit_det_dftRectMatrix_mul_conjTranspose {R L : ℕ} (hL : 0 < L) (hRL
   exact IsUnit.pow _ (Ne.isUnit (Nat.cast_ne_zero.mpr hL.ne'))
 
 /-- Closed-form pseudoinverse of the DFT training matrix
-(Eq. (9) / line 245 of `arXiv:2102.10886v1`):
+(Eq. (9) / line 245 of `arXiv:2102.10886v4`):
 `W^H (W W^H)^{-1} = \frac{1}{L} W^H` whenever `0 < L` and `R ≤ L`. -/
 theorem lsRightInverse_dftRectMatrix {R L : ℕ} (hL : 0 < L) (hRL : R ≤ L) :
     lsRightInverse (dftRectMatrix R L L) = ((1 : ℂ) / (L : ℂ)) • (dftRectMatrix R L L)ᴴ := by

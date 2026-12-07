@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Syo Kamata, Tatsuhiro Misumi, Naohisa
    Sueishi, Mithat Ünsal, "Exact-WKB analysis for SUSY and quantum deformed potentials: Quantum
-   mechanics with Grassmann fields and Wess-Zumino terms", arXiv:2111.05922 (v1),
+   mechanics with Grassmann fields and Wess-Zumino terms", arXiv:2111.05922 (v4),
    https://arxiv.org/abs/2111.05922, DOI: https://doi.org/10.1103/PhysRevD.107.045019. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -32,7 +32,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 
 /-!
-# Double-Well Spectral Transseries and Analytic Residual Engine (arXiv:2111.05922v1)
+# Double-Well Spectral Transseries and Analytic Residual Engine (arXiv:2111.05922v4)
 
 Formalization of the analytic `Asymptotics.IsBigO` Taylor residual infrastructure and the
 nonperturbative energy-shift transseries for the quantum-deformed double-well potential, including
@@ -41,7 +41,7 @@ with its factor-of-2 quadratic-root analysis.
 
 ## Source correspondence
 
-* `SUSYexactWKB.tex` (`arXiv:2111.05922v1`):
+* `SUSYexactWKB.tex` (`arXiv:2111.05922v4`):
   - §V.B Eqs. (73)–(78): double-well Borel transseries and bion shift `ΔE_{p,k}`.
   - §VI.A Eqs. (152)–(153): median-resummed double-well transseries.
 

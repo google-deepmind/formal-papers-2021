@@ -20,7 +20,7 @@ import Mathlib.Algebra.Order.Field.GeomSum
 
 Formalizes the deterministic alternating-layer label decay on bipartite `(1 + η)`-expanders,
 the resulting linear-in-`n` move and comparison bounds for the sequential Auction algorithm with
-arbitrary edge weights (`arXiv:2101.07155v1`, Section 1.1 `Theorem 1(1)`), a concrete weighted
+arbitrary edge weights (`arXiv:2101.07155v1`, Section 1.2 `Theorem 1(1)`), a concrete weighted
 `5 / 4`-expander non-vacuity witness, and the arbitrary-weight sparse random `k`-left-regular
 `Theorem 1(1)` asymptotic almost-sure result.
 

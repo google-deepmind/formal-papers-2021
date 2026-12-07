@@ -18,7 +18,7 @@ public import Papers.arxiv_2106_07795.ExpandedFamilies
 Formalizes the general-operator quadratic Tikhonov model `‖A x - b_δ‖ ^ 2 + ρ * ‖L x - x_bar‖ ^ 2`
 of Section 1.2 and Remark 4.3 of Abinash Nayak,
 *Interpretation of Plug-and-Play (PnP) algorithms from a different angle*
-(`arXiv:2106.07795v1`, https://arxiv.org/abs/2106.07795, dedicated to the public domain under
+(`arXiv:2106.07795v2`, https://arxiv.org/abs/2106.07795, dedicated to the public domain under
 CC0 1.0), together with its Lax–Milgram well-posedness, variational/normal-equation
 characterizations, initial-point-independent variational gradient-descent convergence, `L = I`
 reduction to `tikhonovMinimizer`, and finite-dimensional trivial kernel intersection criterion

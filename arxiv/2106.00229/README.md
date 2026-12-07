@@ -1,5 +1,7 @@
 # Formalization of arXiv:2106.00229 — *Infinitesimals via Cauchy sequences: Refining the classical equivalence*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Paper**: Emanuele Bottazzi and Mikhail G. Katz, *Infinitesimals via Cauchy sequences: Refining the classical equivalence*, De Gruyter *Open Mathematics* **19** (2021), 477–483 ([arXiv:2106.00229](https://arxiv.org/abs/2106.00229), DOI `10.1515/math-2021-0048`)
 - **Source**: `main.tex` (`arXiv:2106.00229v1`)
 - **Root umbrella**: `Papers/arxiv_2106_00229.lean` (`Papers.arxiv_2106_00229`)

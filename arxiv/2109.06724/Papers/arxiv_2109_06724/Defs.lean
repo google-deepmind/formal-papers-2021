@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jose Guadalupe Romero, Bowen Yi, "Immersion
    and invariance orbital stabilization of underactuated mechanical systems with collocated
-   pre-feedback", arXiv:2109.06724 (v1), https://arxiv.org/abs/2109.06724. Original paper
+   pre-feedback", arXiv:2109.06724 (v2), https://arxiv.org/abs/2109.06724. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 This module gathers the canonical Euclidean state-space carriers, Immersion and Invariance (I&I)
 definitions, 2-DOF underactuated Euler-Lagrange system model (Assumption **A1**), constructive
 orbital-stabilizing design structure (Assumptions **A2** and **A3(a)–(c)**), and benchmark
-parameter structures for Romero and Yi (`arXiv:2109.06724v1`).
+parameter structures for Romero and Yi (`arXiv:2109.06724v2`).
 
 ## Main declarations
 
@@ -46,11 +46,11 @@ parameter structures for Romero and Yi (`arXiv:2109.06724v1`).
 ## Source correspondence
 
 - Section 2, Section 3, Section 5, and
-  Appendix of `arXiv:2109.06724v1`.
+  Appendix of `arXiv:2109.06724v2`.
 
 ## Formalization Notes
 
-- Section 2 (`arXiv:2109.06724v1`, lines 412–413 and 418): `Satisfies2DOFEulerLagrange` includes
+- Section 2 (`arXiv:2109.06724v2`, lines 412–413 and 418): `Satisfies2DOFEulerLagrange` includes
   the inertial coupling `+ m_{au}(q_u) q̈_a` omitted from row 1 of `\eqref{newelsys1}` and the
   actuated `c_{act,uu}(q_u) q̇_u^2` Coriolis term present in the benchmarks. See
   `Papers/arxiv_2109_06724/README.md` (`## Formalization Notes`).

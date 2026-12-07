@@ -1,5 +1,7 @@
 # A Quantization of the Loday-Ronco Hopf Algebra (`arXiv:2109.09680v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of João N. Esteves, *A Quantization of the Loday-Ronco Hopf Algebra*
 (`arXiv:2109.09680v2`), from `Loday-Ronco-quantum-revised-arxiv.tex`.
 

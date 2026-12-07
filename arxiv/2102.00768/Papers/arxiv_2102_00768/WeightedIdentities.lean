@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Ali Hamza, Hatem Zaag, "The Blow-Up
-   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v1,
+   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v2,
    https://arxiv.org/abs/2102.00768, DOI: https://doi.org/10.1007/s00205-022-01760-w. Public
    domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
@@ -21,7 +21,7 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 Establishes continuity and parametric differentiation of weighted Gaussian integrals for the
 similarity transformation `w = similarityTransform p a T x₀ u`, the weighted PDE test identity
 against `w ψ^2 ρ` and `w ρ`, and common Gaussian integrability helpers reused by the energy,
-damped-functional, and global-bound modules in Hamza–Zaag (`arXiv:2102.00768v1`).
+damped-functional, and global-bound modules in Hamza–Zaag (`arXiv:2102.00768v2`).
 
 ## Main declarations
 
@@ -38,7 +38,7 @@ damped-functional, and global-bound modules in Hamza–Zaag (`arXiv:2102.00768v1
 
 Formalizes the weighted PDE identities and Gaussian differentiation steps underlying Section 2.1
 (`\eqref{E00}`, `\eqref{j2}`) and Appendix C (`\label{ap:upELc}`) in
-`main.tex` (`arXiv:2102.00768v1`).
+`main.tex` (`arXiv:2102.00768v2`).
 
 ## Formalization notes
 

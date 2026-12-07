@@ -22,7 +22,7 @@ import Mathlib.MeasureTheory.Measure.Dirac.Basic
 import Mathlib.Tactic
 
 /-!
-# Counterexamples to Literal Statements in `arXiv:2101.05471v1`
+# Counterexamples to Literal Statements in `arXiv:2101.05471v2`
 
 This module provides three explicit, `sorry`-free counterexamples on genuine smooth lower-bounded
 objectives in `EuclideanSpace ℝ (Fin d)` under standard Lean axioms:

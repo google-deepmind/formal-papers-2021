@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pourya Habib Zadeh, Suvrit Sra,
    "Introducing discrepancy values of matrices with application to bounding norms of
-   commutators", arXiv:2111.11855v1, https://arxiv.org/abs/2111.11855v1, DOI:
+   commutators", arXiv:2111.11855v3, https://arxiv.org/abs/2111.11855v3, DOI:
    https://doi.org/10.1016/j.laa.2022.06.026. Original paper copyright (c) 2022 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -25,7 +25,7 @@ import TauCeti.Analysis.Matrix.Sqrt
 
 Second half of Section 4.4 (`properties.tex`, lines 443--546) of
 *Introducing Discrepancy Values of Matrices and their Application to Bounding Norms of Commutators*
-by Pourya Habib Zadeh and Suvrit Sra (`arXiv:2111.11855v1`): $2 \times 2$ off-diagonal block
+by Pourya Habib Zadeh and Suvrit Sra (`arXiv:2111.11855v3`): $2 \times 2$ off-diagonal block
 matrices (Corollary 4.17), orthogonal subspace compressions (Corollary 4.18),
 Hermitian and polar matrix exponentials (Lemma 4.19, Corollary 4.20), unitary-polar
 majorization (Proposition 4.21), and the discrepancy values of the modulus $|A| = (A^* A)^{1/2}$

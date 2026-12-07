@@ -1,10 +1,12 @@
 # On the Smallest Non-trivial Action of $\operatorname{SAut}(F_n)$ for Small $n$
 
-Formalization in Lean 4 (`v4.36.0`) of Reemon Spector, *"On the Smallest Non-trivial Action of $\operatorname{SAut}(F_n)$ for Small $n$"* (`arXiv:2108.13152v1`, submitted `2021-08-30`; source file `main.tex`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization in Lean 4 (`v4.36.0`) of Reemon Spector, *"On the Smallest Non-trivial Action of $\operatorname{SAut}(F_n)$ for Small $n$"* (`arXiv:2108.13152v2`, submitted `2021-08-30`; source file `main.tex`).
 
 ## Formalization Notes
 
-The notes below record mathematical discrepancies between the compiled LaTeX source (`main.tex`, `arXiv:2108.13152v1`, Reemon Spector, 2021-08-30) and the formalized Lean 4 statements. Each discrepancy is accompanied by a compiling counterexample on canonical carriers in [`Papers/arxiv_2108_13152/Counterexamples.lean`](Papers/arxiv_2108_13152/Counterexamples.lean) and a verified repair.
+The notes below record mathematical discrepancies between the compiled LaTeX source (`main.tex`, `arXiv:2108.13152v2`, Reemon Spector, 2021-08-30) and the formalized Lean 4 statements. Each discrepancy is accompanied by a compiling counterexample on canonical carriers in [`Papers/arxiv_2108_13152/Counterexamples.lean`](Papers/arxiv_2108_13152/Counterexamples.lean) and a verified repair.
 
 ### 1. Proposition 3.2 Proof (``, `main.tex:135, 143`): Abelianization Kernel at $n = 2$
 
@@ -43,7 +45,7 @@ The notes below record mathematical discrepancies between the compiled LaTeX sou
 
 ## Scope
 
-All definitions, intermediate lemmas, propositions, theorems, corollaries, and the rank-$5$ resolution of Closing Question 4.1 in `arXiv:2108.13152v1` are proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no additional axioms or `sorry`s.
+All definitions, intermediate lemmas, propositions, theorems, corollaries, and the rank-$5$ resolution of Closing Question 4.1 in `arXiv:2108.13152v2` are proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no additional axioms or `sorry`s.
 
 - **Background theory (`PaperLib/`)**: Paper-independent free-group automorphism constructions (`abMatrix`, `abGLHom`, `specialAut`, `toSLModTwo`, `B_n`, `K_n`, `E_n`, `D_n'`, `A_n`, `A_{n+1}`, Gersten transvections and relations $(r_1)$--$(r_4)$, perfection of $\operatorname{SAut}(F_n)$ for $n \ge 3$, and stabilization embeddings) live in `PaperLib.GroupTheory.Automorphism.SpecialAut`, and the presentation and order divisibility properties of $\operatorname{St}_n(\mathbb{F}_2) \simeq^* \operatorname{SL}_n(\mathbb{F}_2)$ live in `PaperLib.GroupTheory.SpecificGroups.SteinbergModTwo`.
 - **Direct Lean proofs of external computational/literature ingredients**:
@@ -51,7 +53,7 @@ All definitions, intermediate lemmas, propositions, theorems, corollaries, and t
   - **Proposition 3.3 (`n = 3, 4`)**: Baumeister--Kielak--Pierro Lemmas 3.1 and 3.3 are proved directly via centralizer analysis in $A_6$ and subgroup-order analysis in $D_4' \le \operatorname{SAut}(F_4)$.
   - **Theorem 3.10 (`n = 5`)**: Rather than calling an external GAP computation, the lower bound $x_5 \ge 18$ is proved purely inside Lean by classifying $E_5$-, $D_5'$-, and $A_6$-orbits on `Fin 17` and applying Gersten's relations $(r_1)$ and $(r_2)$ together with $C_{D_5'}(\rho_{01})$.
   - **Proposition 3.11 (monotonicity)**: Baumeister--Kielak--Pierro Lemma 2.5(3) is proved directly for all $n \ge 3$ (`eq_one_of_alt_central_in_range`).
-- **Notes on compiled-text hypotheses (`## Formalization Notes`)**: Three minor omissions/slips in `arXiv:2108.13152v1` (Proposition 3.2's abelianization injectivity remark at $n = 2$, the missing $n \ge 3$ hypothesis and ordered-pair $A_3$ transitivity claim in Lemma 3.4, and the missing $n \ge 5$ condition in the displayed statement of Corollary 3.12) are repaired and accompanied by compiling counterexamples in `Counterexamples.lean` and `## Formalization Notes`.
+- **Notes on compiled-text hypotheses (`## Formalization Notes`)**: Three minor omissions/slips in `arXiv:2108.13152v2` (Proposition 3.2's abelianization injectivity remark at $n = 2$, the missing $n \ge 3$ hypothesis and ordered-pair $A_3$ transitivity claim in Lemma 3.4, and the missing $n \ge 5$ condition in the displayed statement of Corollary 3.12) are repaired and accompanied by compiling counterexamples in `Counterexamples.lean` and `## Formalization Notes`.
 
 ## Module Map
 
@@ -69,7 +71,7 @@ All definitions, intermediate lemmas, propositions, theorems, corollaries, and t
 - `Papers/arxiv_2108_13152/Monotonicity.lean`: Proposition 3.11 ($x_m \le x_n$ for $2 \le m \le n$) and explicit embeddings $A_6 \hookrightarrow A_{14}$ and $K_5 \hookrightarrow A_{14}$ agreeing on $A_5$.
 - `Papers/arxiv_2108_13152/Counterexamples.lean`: Genuine-carrier counterexamples witnessing the compiled source notes for Proposition 3.2's proof, Lemma 3.4, and Corollary 3.12.
 - `Papers/arxiv_2108_13152/MainResults.lean`: Corollary 3.12 (`18 ≤ smallestActionCard n` for $n \ge 5$), affirmative answer to Question 4.1 at $n = 5$ (`questionFourOne_five`), and small-rank summary bounds.
-- `## Formalization Notes`: Mathematical discrepancy notes and counterexamples for `arXiv:2108.13152v1`.
+- `## Formalization Notes`: Mathematical discrepancy notes and counterexamples for `arXiv:2108.13152v2`.
 
 ## Verification
 

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isabella Panaccione, "Attaining Sudan's
-   decoding radius with no genus penalty for algebraic geometry codes", arXiv:2103.11188 (v1),
+   decoding radius with no genus penalty for algebraic geometry codes", arXiv:2103.11188 (v2),
    https://arxiv.org/abs/2103.11188. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import TauCeti.FieldTheory.FunctionField.RiemannRoch.Uniqueness
 
 This module constructs concrete `RatFunc (ZMod 7)` (`Fin 7 → ZMod 7`) and integer parameter
 counterexamples attesting the remaining statement repairs in Isabella Panaccione, *"Attaining
-Sudan's decoding radius with no genus penalty for algebraic geometry codes"* (`arXiv:2103.11188v1`),
+Sudan's decoding radius with no genus penalty for algebraic geometry codes"* (`arXiv:2103.11188v2`),
 continuing `Papers.arxiv_2103_11188.ErrataDivisor`:
 
 1. **Erratum 2a (`\label{def:Si}`, `ms.tex:844–846`)**: `ms.tex` prints `δ_{y^2}(f)` instead of
@@ -55,7 +55,7 @@ continuing `Papers.arxiv_2103_11188.ErrataDivisor`:
 
 ## Source correspondence
 
-- `ms.tex` (`arXiv:2103.11188v1`):
+- `ms.tex` (`arXiv:2103.11188v2`):
   - Section 3.2 (`ms.tex:681, 691`, Remark 3.10): `remark3_10_sign_typos_counterexample`.
   - Section 4.2 (`ms.tex:844–851`):
     `erratum2_effective_counterexample`, `erratum3_powerKernel_counterexample`.

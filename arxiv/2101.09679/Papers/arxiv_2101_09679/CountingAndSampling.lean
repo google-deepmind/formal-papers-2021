@@ -22,7 +22,7 @@ import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 This module formalizes Section IV-A, Section IV-B, and the exact `BLTA(s, n)` group-order entries
 of Tables I and II in Geiselhart et al., *On the Automorphism Group of Polar Codes*
-(`arXiv:2101.09679v1`):
+(`arXiv:2101.09679v3`):
 
 * Exact cardinality `numInvertibleBLTWhole` and `numInvertibleBLT` of invertible block
   lower-triangular binary matrices (`\label{eq:num_whole_perspective}`,

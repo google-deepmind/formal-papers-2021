@@ -1,5 +1,7 @@
 # Convergence Analysis of Projection Method for Variational Inequalities
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Authors**: Yekini Shehu, Olaniyi S. Iyiola, Xiao-Huan Li, and Qiao-Li Dong
 - **Publication**: *Computational and Applied Mathematics* 38, 161 (2019),
   DOI `10.1007/s40314-019-0955-9`

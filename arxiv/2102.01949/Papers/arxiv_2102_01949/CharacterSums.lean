@@ -80,7 +80,7 @@ All declarations live in `namespace Papers.arxiv_2102_01949`:
   absolute constant $1$.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2102_01949
 
@@ -95,7 +95,7 @@ noncomputable def eExp (t : ℝ) : ℂ :=
   Complex.exp (2 * Real.pi * Complex.I * (t : ℂ))
 
 /-- Unfolding lemma for `eExp`. -/
-theorem eExp_def (t : ℝ) : eExp t = Complex.exp (2 * Real.pi * Complex.I * (t : ℂ)) := rfl
+theorem eExp_def (t : ℝ) : eExp t = Complex.exp (2 * Real.pi * Complex.I * (t : ℂ)) := by rfl
 
 @[simp, grind =] theorem eExp_zero : eExp 0 = 1 := by simp [eExp_def]
 @[simp, grind =] theorem eExp_add (s t : ℝ) : eExp (s + t) = eExp s * eExp t := by
@@ -181,7 +181,7 @@ the group-theoretic order of $(g : \mathrm{ZMod}\ q)$. -/
 noncomputable def multOrder (q : ℕ) (g : ℤ) : ℕ := orderOf (g : ZMod q)
 
 /-- Unfolding lemma for `multOrder`. -/
-theorem multOrder_def (q : ℕ) (g : ℤ) : multOrder q g = orderOf (g : ZMod q) := rfl
+theorem multOrder_def (q : ℕ) (g : ℤ) : multOrder q g = orderOf (g : ZMod q) := by rfl
 
 /-- An integer coprime to `q` casts to a unit in `ZMod q`. -/
 theorem isUnit_zmod_intCast_of_coprime {q : ℕ} {g : ℤ} (h : Nat.Coprime q g.natAbs) :

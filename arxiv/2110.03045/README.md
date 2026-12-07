@@ -1,7 +1,9 @@
-# Iterate Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problem (`arXiv:2110.03045`)
+# Iterate Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problems (`arXiv:2110.03045`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the mathematical results in Felix G. Jones and Gideon Simpson,
-*Iterate Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problem* (`arXiv:2110.03045v1`),
+*Iterate Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problems* (`arXiv:2110.03045v2`),
 formalized in `namespace Papers.arxiv_2110_03045` under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
 
@@ -9,9 +11,9 @@ formalized in `namespace Papers.arxiv_2110_03045` under standard Lean axioms
 
 All citations below refer to the compiled LaTeX source `main.tex`
 of Felix G. Jones and Gideon Simpson, *Iterate Averaging, the Kalman Filter, and 3DVAR for Linear
-Inverse Problem*, `arXiv:2110.03045v1` (`CC BY 4.0`).
+Inverse Problems*, `arXiv:2110.03045v2` (`CC BY 4.0`).
 
-1. **Theorem 1.10 (`t:kalmaniter`, line 456 & proof line 728) — Variance comparison for the
+1. **Theorem 1.10 (line 456 & proof line 728) — Variance comparison for the
    iterate-averaged scalar Kalman filter**:
    - **Note**: Theorem 1.10 states that for all $n \ge 1$,
      $\mathrm{Var}(\bar{m}_n) \ge \mathrm{Var}(m_n)$. In the proof (line 728), the Cesàro average of
@@ -36,7 +38,7 @@ Inverse Problem*, `arXiv:2110.03045v1` (`CC BY 4.0`).
      `Papers.arxiv_2110_03045.scalarKalman_iterateAvg_variance_ge_mul`
      (`Papers/arxiv_2110_03045/ScalarAnalysis.lean`).
 
-2. **Theorem 1.8 (`t:batchminimax1`, line 411 & proof line 983) — Subcritical regime
+2. **Theorem 1.8 (line 411 & proof line 983) — Subcritical regime
    $1 + 2p < t(1 + 2\varepsilon)$ for the batch spectral cutoff estimator**:
    - **Note**: Theorem 1.8 states that at $\alpha_\star(n) = n^{-\frac{2p}{1 + 2p + 2\beta}}$,
      the batch spectral cutoff estimator achieves the mean-square error rate
@@ -55,7 +57,7 @@ Inverse Problem*, `arXiv:2110.03045v1` (`CC BY 4.0`).
      `Papers.arxiv_2110_03045.AssumptionTwoPrime.batchSpectralCutoff_mse_le`
      (`Papers/arxiv_2110_03045/MinimaxRates.lean`).
 
-3. **Lemma 2.8 (`l:avgident2`, Equation (2.4), line 580 & proof line 597) — Power of $\Sigma$ in the bias identity**:
+3. **Lemma 2.8 (Equation (2.4), line 580 & proof line 597) — Power of $\Sigma$ in the bias identity**:
    - **Note**: In the printed statement of Equation (2.4), the rightmost factor is written as
      $\Sigma^{1/2} v_0$, whereas the proof (line 597) and Proposition 4.1 (line 772) establish and
      use $\Sigma^{-1/2} v_0$.
@@ -67,7 +69,7 @@ Inverse Problem*, `arXiv:2110.03045v1` (`CC BY 4.0`).
 
 ## Source & Attribution
 
-- **Title**: *Iterate Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problem*
+- **Title**: *Iterate Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problems*
 - **Author(s)**: Felix G. Jones, Gideon Simpson
 - **Copyright**: Copyright © 2021 Felix G. Jones, Gideon Simpson (retained under CC BY 4.0).
 - **Source**: https://arxiv.org/abs/2110.03045 (`arXiv:2110.03045`); arXiv math.NA (2021)
@@ -78,27 +80,26 @@ Inverse Problem*, `arXiv:2110.03045v1` (`CC BY 4.0`).
 ## Scope & Architecture
 
 All definitions, lemmas, propositions, theorems, and corollaries in Sections 1--4 of
-`main.tex` (`arXiv:2110.03045v1`) are formalized in
+`main.tex` (`arXiv:2110.03045v2`) are formalized in
 `namespace Papers.arxiv_2110_03045` on canonical `Mathlib`, `TauCeti`, and `PaperLib`
 carriers (`HilbertBasis`, `ContinuousLinearMap`, `HilbertBasis.MemHilbertScale`,
 `HilbertBasis.hilbertScaleNorm`, `HilbertBasis.diagonalCLM`, `IsCompactOperator`,
 `ProbabilityTheory.IsWhiteNoise`, `MeasureTheory.Lp`). Two substantive discrepancies in the compiled
-preprint—the missing $1/k$ factor in Theorem 1.10 (`t:kalmaniter`) and the
-$1 + 2p < t(1 + 2\varepsilon)$ exponent in Theorem 1.8 (`t:batchminimax1`)—along with the minor
-power typo in Lemma 2.8 (`l:avgident2`, Equation (2.4)) are documented with adjusted
+preprint—the missing $1/k$ factor in Theorem 1.10 and the
+$1 + 2p < t(1 + 2\varepsilon)$ exponent in Theorem 1.8—along with the minor
+power typo in Lemma 2.8 (Equation (2.4)) are documented with adjusted
 formulations in `## Formalization Notes`.
 Section 5 consists solely of numerical simulation plots and contains no mathematical theorems.
 
 | Paper Section / Result | Lean Module | Key Declarations |
 |---|---|---|
 | Section 2, Lemmas 2.1--2.2 | `Papers/arxiv_2110_03045/SpectralCalculus.lean` | `rFilter`, `qFilter`, `rpow_mul_rFilter_le_of_le`, `rpow_mul_rFilter_le_of_gt`, `rpow_mul_qFilter_le_of_le_one`, `rpow_mul_qFilter_le_of_one_lt`, `rpow_mul_qFilter_le_rpow_sub_one`, `spectralCutoff` |
-| Section 2, Lemmas 2.4, 2.5, 2.8, Corollary 2.6 | `Papers/arxiv_2110_03045/FilterAlgebra.lean` | `iterateAvg`, `kalmanCovOp`, `kalmanGainOp`, `kalmanMeanOp`, `kalmanCovOp_precision_eq`, `kalmanGainOp_eq_inv_mul_adjoint`, `kalmanMeanOp_eq`, `scalarKalmanCov_eq`, `scalarKalmanGain_eq`, `scalarKalmanMean_eq`, `iterateAvg_threeDVarSeq_eq`, `iterateAvg_threeDVarErrorSeq_eq`, `threeDVarBiasTerm_eq_qFilter`, `threeDVarVarTerm_eq_qFilter` |
+| Section 2, Lemmas 2.4, 2.5, 2.8, Corollary 2.6 | `Papers/arxiv_2110_03045/FilterAlgebra.lean` | `iterateAvg`, `kalmanCovOp`, `kalmanGainOp`, `kalmanMeanOp`, `kalmanCovOp_comp_one_add`, `kalmanCovOp_precision_eq`, `kalmanGainOp_eq_inv_mul_adjoint`, `kalmanMeanOp_eq_general`, `kalmanMeanOp_eq`, `kalmanCovOp_isUnit_innovation`, `scalarKalmanCov_eq`, `scalarKalmanGain_eq`, `scalarKalmanMean_eq`, `iterateAvg_threeDVarSeq_eq`, `iterateAvg_threeDVarErrorSeq_eq`, `threeDVarBiasTerm_eq_qFilter`, `threeDVarVarTerm_eq_qFilter` |
 | Sections 1 & 3, Theorems 1.5, 1.10, 3.1, Propositions 3.2--3.3 | `Papers/arxiv_2110_03045/ScalarAnalysis.lean` | `gaussianWhiteNoiseMeasure`, `isWhiteNoise_gaussianWhiteNoiseMeasure`, `scalarThreeDVar_mse_succ`, `scalarThreeDVar_mse_ge`, `scalarThreeDVar_bias_sq_le`, `scalarThreeDVar_var_mse_le`, `scalarThreeDVar_iterateAvg_mse_le`, `scalarKalman_iterateAvg_bias_ge`, `not_forall_scalarKalman_iterateAvg_variance_ge`, `scalarKalman_iterateAvg_variance_ge_mul` |
 | Section 2, Operator Calculus & Cylindrical White Noise | `Papers/arxiv_2110_03045/OperatorCalculus.lean` | `rFilterOp`, `qFilterOp`, `rpowOp`, `opNorm_rpowOp_comp_qFilterOp_le`, `IsCylindricalWhiteNoise`, `cylindricalGaussianMeasure`, `isCylindricalWhiteNoise_cylindricalGaussianMeasure`, `whiteNoiseApply`, `integral_norm_sq_sum_whiteNoiseApply` |
 | Section 2, Proposition 2.3 (Löwner--Heinz) | `Papers/arxiv_2110_03045/LownerHeinz.lean` | `tendsto_tsum_of_nonneg_dominated`, `lowner_heinz_diagonal_pos` |
 | Section 2, Proposition 2.3 | `Papers/arxiv_2110_03045/HilbertScaleEquiv.lean` | `pos_of_hilbertScale_one_equiv`, `hilbertScale_equiv_of_one` |
 | Section 4.1, Assumption 1, Lemma 2.8, Proposition 4.1 | `Papers/arxiv_2110_03045/General3DVAR.lean` | `AssumptionOne`, `AssumptionOne.threeDVarGain`, `AssumptionOne.threeDVarBiasTerm_eq`, `AssumptionOne.threeDVarVarTerm_eq`, `AssumptionOne.exists_auxBias_sol`, `AssumptionOne.general3DVar_bias_norm_sq_le` |
-| Section 4.1, Proposition 4.2, Theorem 1.6 | `Papers/arxiv_2110_03045/General3DVARConvergence.lean` | `AssumptionOne.threeDVarVarTermCyl`, `AssumptionOne.iterateAvgThreeDVarErrorCyl`, `AssumptionOne.general3DVar_var_mse_le`, `AssumptionOne.general3DVar_mse_le` |
+| Section 4.1, Proposition 4.2, Theorem 1.6 | `Papers/arxiv_2110_03045/General3DVARConvergence.lean` | `AssumptionOne.threeDVarVarTermCyl`, `AssumptionOne.iterateAvgThreeDVarErrorCyl`, `AssumptionOne.general3DVar_var_mse_le`, `AssumptionOne.general3DVar_mse_le_of_auxBias`, `AssumptionOne.general3DVar_mse_le` |
 | Section 4.2, Assumption $2'$, Propositions 4.4--4.5, Theorem 1.7 | `Papers/arxiv_2110_03045/SimultaneousDiag.lean` | `AssumptionTwoPrime`, `AssumptionTwoPrime.diag3DVar_bias_norm_sq_le`, `AssumptionTwoPrime.diag3DVar_var_mse_le`, `AssumptionTwoPrime.diag3DVar_mse_le` |
 | Section 4.3, Theorem 1.8, Corollary 1.9 | `Papers/arxiv_2110_03045/MinimaxRates.lean` | `AssumptionTwoPrime.batchSpectralCutoffEst`, `AssumptionTwoPrime.batchSpectralCutoffVarCyl`, `AssumptionTwoPrime.batchSpectralCutoffErrorCyl`, `AssumptionTwoPrime.batchSpectralCutoff_mse_le`, `AssumptionTwoPrime.minimaxDiag3DVar_regime1`, `AssumptionTwoPrime.minimaxDiag3DVar_regime2` |
-| Root Barrel | `Papers/arxiv_2110_03045.lean` | Re-exports all 10 submodules |

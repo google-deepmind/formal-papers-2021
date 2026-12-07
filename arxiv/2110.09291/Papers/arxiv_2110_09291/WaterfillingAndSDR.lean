@@ -13,23 +13,25 @@ module
 
 public import Papers.arxiv_2110_09291.SystemModel
 public import PaperLib.Optimization.Waterfilling
-public import PaperLib.Analysis.CalculusOfVariations.RankOneConvex
-public import PaperLib.Analysis.Matrix.MatrixPinching.WordTrace
-public import Mathlib.Data.Finset.Pi
+public import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Basic
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 
+import PaperLib.Analysis.CalculusOfVariations.RankOneConvex
 import Mathlib.Analysis.Convex.Jensen
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+import Mathlib.Data.Finset.Pi
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Moments
 
 /-!
 # Water-Filling Power Allocation and Semidefinite Relaxation Optimization
 
 Formalization of Section IV (`Joint Transmit Power Allocation and Reflection Pattern
-Optimization`, `bare_jrnl_comsoc.tex` lines 127–207, equations `(14a)`–`(23b)` and Algorithm 1)
+Optimization`, `bare_jrnl_comsoc.tex` lines 127–207, equations `(10a)`–`(18b)` and Algorithm 1)
 of *Reconfigurable Intelligent Surface-Enhanced OFDM Communications via Delay Adjustable
 Metasurface* (`arXiv:2110.09291v1`).
 
@@ -37,56 +39,58 @@ Metasurface* (`arXiv:2110.09291v1`).
 
 - `subcarrierChannelGain`, `waterfillingPower`, `subcarrierWaterfillingAlloc`: effective per-
   subcarrier channel gain `g_n = |d_n|^2 / (Γ σ^2)` and closed-form water-filling power
-  allocation `p_n^o = (c - Γ σ^2 / |d_n|^2)^+` `(eq15)`, together with equivalence to
+  allocation `p_n^o = (c - Γ σ^2 / |d_n|^2)^+` `(11)`, together with equivalence to
   `Optimization.waterfillingAlloc` at water level `λ = c⁻¹`.
 - `existsUnique_waterfillingThreshold`, `isMaxOn_problemP1Obj_waterfilling`,
   `eq_of_isMaxOn_problemP1Obj_waterfilling`, `isMaxOn_achievableRate_waterfilling`,
   `eq_of_isMaxOn_achievableRate_waterfilling`: existence and uniqueness of the positive cut-off
   threshold `c > 0` satisfying `∑ n, p_n^o = P` and global optimality and uniqueness of `p^o`
-  for problem `(P2)` `(14a)`–`(14b)`.
+  for problem `(P2)` `(10a)`–`(10b)`.
 - `jensenRateUpperBound`, `achievableRate_le_jensenUpperBound`, `weightedCFRObj`,
   `jensenRateUpperBound_le_iff_weightedCFRObj_le`,
-  `isMaxOn_jensenRateUpperBound_iff_weightedCFRObj`: Jensen upper bound `(eq17)` on
+  `isMaxOn_jensenRateUpperBound_iff_weightedCFRObj`: Jensen upper bound `(13)` on
   `achievableRate` via concavity of `Real.log` and equivalence of its maximization to `(P3-UB)`
-  `(18a)`–`(18b)`.
+  `(14a)`–`(14b)`.
 - `reflectionVec`, `unvecReflection`, `sdrSystemMatrix`, `sdrSystemMatrix_posSemidef`,
   `weightedCFRObj_eq_quadForm`, `quadForm_eq_trace_vecMulVec`: matrix factorization
-  `R = Tᴴ Fᴴ P F T` for `(P4-E)` `(20a)` and exact equality
+  `R = Tᴴ Fᴴ P F T` for `(P4-E)` `(16a)` and exact equality
   `∑ n, |d_n|^2 p_n = φᴴ R φ = tr(R (φ φᴴ))`.
 - `SDRFeasible`, `sdrObj`, `vecMulVec_mem_sdrFeasible`, `sdrObj_nonneg`,
   `weightedCFRObj_le_sdrObj`, `weightedCFRObj_le_sSup_sdrObj`: semidefinite relaxation
-  `(P4-SDR)` `(22a)`–`(22c)` and upper bound over `{Ψ | SDRFeasible Ψ}`.
+  `(P4-SDR)` `(17a)`–`(17c)` and upper bound over `{Ψ | SDRFeasible Ψ}`.
 - `rankOne_sdr_tight`: exactness of `(P4-SDR)` whenever `Ψ` is feasible and `Ψ.rank ≤ 1`.
-- `gaussianCandidate`, `gaussianRandomization_entrywise_expectation`,
+- `gaussianCandidate`, `integrable_vecMulVec_gaussianCandidate`,
+  `integrable_quadForm_gaussianCandidate`, `gaussianRandomization_entrywise_expectation`,
   `gaussianRandomization_quadForm_expectation`, `unitModulusNormalize`: Gaussian randomization
-  covariance identity `𝔼[v vᴴ] = Ψ` and expected objective identity `𝔼[vᴴ R v] = tr(R Ψ)`,
-  plus unit-modulus normalization restoring `(13d)`.
+  covariance identity `𝔼[v vᴴ] = Ψ` and expected objective identity `𝔼[vᴴ R v] = tr(R Ψ)` under
+  Bochner integration for `δ ~ 𝒞𝒩(0, I)` (`properComplexGaussianMeasure 0 1`), plus unit-modulus
+  normalization restoring `(9d)`.
 - `DelaySearchSpace`, `delaySearchFinset`, `delaySearchSpace_nonempty`,
   `delaySearchSpace_finite`, `exists_isMaxOn_delaySearchSpace`,
-  `ao_step_achievableRate_nondecreasing`: finiteness and nonemptiness of the delay search space
-  `𝒜` `(23b)`, existence of an optimal delay vector `τ̄^o` for `(P5)` `(23a)`–`(23b)`, and
+  `ao_step_feasible_and_monotone`: finiteness and nonemptiness of the delay search space
+  `𝒜` `(18b)`, existence of an optimal delay vector `τ̄^o` for `(P5)` `(18a)`–`(18b)`, and
   monotone rate improvement of one alternating optimization step in Algorithm 1.
 
 ## Source correspondence
 
-- `bare_jrnl_comsoc.tex` Section IV-A: problem `(P2)` `(14a)`–`(14b)` and
-  water-filling formula `(eq15)`.
-- `bare_jrnl_comsoc.tex` Section IV-B: problem `(P3)` `(16a)`–`(16b)`, Jensen bound `(eq17)`,
-  `(P3-UB)` `(18a)`–`(18b)`, `(P4)` `(19a)`–`(19b)`, `(P4-E)` `(20a)`–`(20b)`, `(P4-SDR)`
-  `(22a)`–`(22c)`, Gaussian randomization (`lines 194–198`), `(P5)` `(23a)`–`(23b)`, and
+- `bare_jrnl_comsoc.tex` Section IV-A: problem `(P2)` `(10a)`–`(10b)` and
+  water-filling formula `(11)`.
+- `bare_jrnl_comsoc.tex` Section IV-B: problem `(P3)` `(12a)`–`(12b)`, Jensen bound `(13)`,
+  `(P3-UB)` `(14a)`–`(14b)`, `(P4)` `(15a)`–`(15b)`, `(P4-E)` `(16a)`–`(16b)`, `(P4-SDR)`
+  `(17a)`–`(17c)`, Gaussian randomization (`lines 194–198`), `(P5)` `(18a)`–`(18b)`, and
   Algorithm 1.
 
 ## Formalization Notes
 
-- In `(14b)` (`bare_jrnl_comsoc.tex` line 132), the constraint cross-reference prints
-  `(13a), (13b)` instead of `(13b), (13c)` for the transmit power budget and nonnegativity
-  constraints (`PowerFeasible P p`).
+- In `(10b)` (`bare_jrnl_comsoc.tex` line 132), the constraint cross-reference prints the raw
+  source labels `(13a), (13b)` [compiled `(9a), (9b)`] instead of `(9b), (9c)` for the transmit
+  power budget and nonnegativity constraints (`PowerFeasible P p`).
 - In `bare_jrnl_comsoc.tex` line 196, the Gaussian randomization candidate is written
   `φ_q = U diag(Λ^{1/2}) δ` without explicitly dividing each coordinate by `|φ_{q,i}|`; unit-
-  modulus normalization (`unitModulusNormalize`) is required to enforce `(13d)`.
+  modulus normalization (`unitModulusNormalize`) is required to enforce `(9d)`.
 -/
 
-@[expose] public section
+public section
 
 open scoped BigOperators Matrix ComplexConjugate ComplexOrder
 
@@ -97,7 +101,7 @@ namespace Papers.arxiv_2110_09291
 section WaterfillingP2
 
 /-- Effective per-subcarrier channel-to-noise-and-gap gain `g_n = |d_n|^2 / (Γ σ^2)`
-corresponding to the inverse water-filling step in `bare_jrnl_comsoc.tex` `(eq15)`. -/
+corresponding to the inverse water-filling step in `bare_jrnl_comsoc.tex` eq. `(11)`. -/
 noncomputable def subcarrierChannelGain {K M N : ℕ} (Γ σSq : ℝ) (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) (n : Fin N) : ℝ :=
@@ -107,7 +111,7 @@ theorem subcarrierChannelGain_def {K M N : ℕ} (Γ σSq : ℝ) (L : Fin K → �
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) (n : Fin N) :
     subcarrierChannelGain Γ σSq L h φ τ n =
-      ‖subcarrierCFR L h φ τ n‖ ^ 2 / (Γ * σSq) :=
+      ‖subcarrierCFR L h φ τ n‖ ^ 2 / (Γ * σSq) := by
   rfl
 
 @[simp, grind =]
@@ -115,7 +119,7 @@ theorem subcarrierChannelGain_apply {K M N : ℕ} (Γ σSq : ℝ) (L : Fin K →
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) (n : Fin N) :
     subcarrierChannelGain Γ σSq L h φ τ n =
-      ‖subcarrierCFR L h φ τ n‖ ^ 2 / (Γ * σSq) :=
+      ‖subcarrierCFR L h φ τ n‖ ^ 2 / (Γ * σSq) := by
   rfl
 
 /-- Strict positivity of `subcarrierChannelGain` whenever `Γ > 0`, `σ^2 > 0`, and `d_n ≠ 0`. -/
@@ -128,17 +132,17 @@ theorem subcarrierChannelGain_pos {K M N : ℕ} {Γ σSq : ℝ} (hΓ : 0 < Γ) (
   exact div_pos (sq_pos_of_pos (norm_pos_iff.mpr hd)) (mul_pos hΓ hσ)
 
 /-- Closed-form scalar water-filling power allocation `p_n^o = max 0 (c - Γ σ^2 / dSq)`
-(`bare_jrnl_comsoc.tex` eq. `(eq15)`). -/
+(`bare_jrnl_comsoc.tex` eq. `(11)`). -/
 noncomputable def waterfillingPower (c Γ σSq dSq : ℝ) : ℝ :=
   max 0 (c - Γ * σSq / dSq)
 
 theorem waterfillingPower_def (c Γ σSq dSq : ℝ) :
-    waterfillingPower c Γ σSq dSq = max 0 (c - Γ * σSq / dSq) :=
+    waterfillingPower c Γ σSq dSq = max 0 (c - Γ * σSq / dSq) := by
   rfl
 
 @[simp, grind =]
 theorem waterfillingPower_apply (c Γ σSq dSq : ℝ) :
-    waterfillingPower c Γ σSq dSq = max 0 (c - Γ * σSq / dSq) :=
+    waterfillingPower c Γ σSq dSq = max 0 (c - Γ * σSq / dSq) := by
   rfl
 
 /-- Nonnegativity of `waterfillingPower`. -/
@@ -147,7 +151,7 @@ theorem waterfillingPower_nonneg (c Γ σSq dSq : ℝ) :
   le_max_left _ _
 
 /-- Per-subcarrier water-filling power allocation vector `p^o` at cut-off threshold `c`
-(`bare_jrnl_comsoc.tex` eq. `(eq15)`). -/
+(`bare_jrnl_comsoc.tex` eq. `(11)`). -/
 noncomputable def subcarrierWaterfillingAlloc {K M N : ℕ} (c Γ σSq : ℝ) (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) (n : Fin N) : ℝ :=
@@ -157,7 +161,7 @@ theorem subcarrierWaterfillingAlloc_def {K M N : ℕ} (c Γ σSq : ℝ) (L : Fin
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) :
     subcarrierWaterfillingAlloc c Γ σSq L h φ τ =
-      fun n : Fin N ↦ waterfillingPower c Γ σSq (‖subcarrierCFR L h φ τ n‖ ^ 2) :=
+      fun n : Fin N ↦ waterfillingPower c Γ σSq (‖subcarrierCFR L h φ τ n‖ ^ 2) := by
   rfl
 
 @[simp, grind =]
@@ -165,7 +169,7 @@ theorem subcarrierWaterfillingAlloc_apply {K M N : ℕ} (c Γ σSq : ℝ) (L : F
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) (n : Fin N) :
     subcarrierWaterfillingAlloc c Γ σSq L h φ τ n =
-      waterfillingPower c Γ σSq (‖subcarrierCFR L h φ τ n‖ ^ 2) :=
+      waterfillingPower c Γ σSq (‖subcarrierCFR L h φ τ n‖ ^ 2) := by
   rfl
 
 /-- Nonnegativity of `subcarrierWaterfillingAlloc` on every subcarrier. -/
@@ -248,8 +252,8 @@ private lemma problemP1Obj_eq_sum_logb_gain {K M N : ℕ} (Γ σSq : ℝ) (L : F
   refine Finset.sum_congr rfl fun n _ ↦ ?_
   rw [one_mul, subcarrierChannelGain_apply, div_mul_eq_mul_div]
 
-/-- Global optimality of the water-filling solution `p^o` `(eq15)` for the sum-rate objective
-`(14a)` of problem `(P2)` over `{p | PowerFeasible P p}`. -/
+/-- Global optimality of the water-filling solution `p^o` `(11)` for the sum-rate objective
+`(10a)` of problem `(P2)` over `{p | PowerFeasible P p}`. -/
 theorem isMaxOn_problemP1Obj_waterfilling {K M N : ℕ} {c P Γ σSq : ℝ}
     (hc : 0 < c) (hΓ : 0 < Γ) (hσ : 0 < σSq)
     (L : Fin K → ℕ) (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
@@ -286,7 +290,7 @@ theorem isMaxOn_problemP1Obj_waterfilling {K M N : ℕ} {c P Γ σSq : ℝ}
   rw [problemP1Obj_eq_sum_logb_gain, problemP1Obj_eq_sum_logb_gain]
   exact hle
 
-/-- Uniqueness of the global maximizer `p^o` `(eq15)` of `(14a)` over `{p | PowerFeasible P p}`. -/
+/-- Uniqueness of the global maximizer `p^o` `(11)` of `(10a)` over `{p | PowerFeasible P p}`. -/
 theorem eq_of_isMaxOn_problemP1Obj_waterfilling {K M N : ℕ} {c P Γ σSq : ℝ}
     (hc : 0 < c) (hΓ : 0 < Γ) (hσ : 0 < σSq)
     (L : Fin K → ℕ) (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
@@ -317,7 +321,7 @@ theorem eq_of_isMaxOn_problemP1Obj_waterfilling {K M N : ℕ} {c P Γ σSq : ℝ
   rw [hvec]
   exact funext fun n ↦ heqOn (Finset.mem_univ n)
 
-/-- Global optimality of `p^o` `(eq15)` for the OFDM achievable rate `achievableRate` `(112)`
+/-- Global optimality of `p^o` `(11)` for the OFDM achievable rate `achievableRate` `(8)`
 over `{p | PowerFeasible P p}`. -/
 theorem isMaxOn_achievableRate_waterfilling {K M N : ℕ} (Ncp : ℕ) {c P Γ σSq : ℝ}
     (hc : 0 < c) (hΓ : 0 < Γ) (hσ : 0 < σSq)
@@ -336,7 +340,7 @@ theorem isMaxOn_achievableRate_waterfilling {K M N : ℕ} (Ncp : ℕ) {c P Γ σ
     (isMaxOn_problemP1Obj_waterfilling hc hΓ hσ L h φ τ hd hsum hp)
     (inv_nonneg.mpr (by positivity))
 
-/-- Uniqueness of the global maximizer `p^o` `(eq15)` of `achievableRate` over
+/-- Uniqueness of the global maximizer `p^o` `(11)` of `achievableRate` over
 `{p | PowerFeasible P p}` when `N ≥ 1`. -/
 theorem eq_of_isMaxOn_achievableRate_waterfilling {K M N : ℕ} (hN : 1 ≤ N) (Ncp : ℕ)
     {c P Γ σSq : ℝ} (hc : 0 < c) (hΓ : 0 < Γ) (hσ : 0 < σSq)
@@ -356,12 +360,12 @@ theorem eq_of_isMaxOn_achievableRate_waterfilling {K M N : ℕ} (hN : 1 ≤ N) (
 
 end WaterfillingP2
 
-/-! ### Section IV-B (Part 1): Jensen Upper Bound `(eq17)` and `(P3-UB)` -/
+/-! ### Section IV-B (Part 1): Jensen Upper Bound `(13)` and `(P3-UB)` -/
 
 section JensenUpperBoundP3UB
 
 /-- Weighted sum of squared subcarrier CFRs `∑_{n=0}^{N-1} |d_n|^2 p_n` appearing inside the
-Jensen upper bound `(eq17)` and as the objective `(18a)` / `(19a)` of `(P3-UB)` and `(P4)`. -/
+Jensen upper bound `(13)` and as the objective `(14a)` / `(15a)` of `(P3-UB)` and `(P4)`. -/
 noncomputable def weightedCFRObj {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (p : Fin N → ℝ) (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) : ℝ :=
@@ -370,7 +374,7 @@ noncomputable def weightedCFRObj {K M N : ℕ} (L : Fin K → ℕ)
 theorem weightedCFRObj_def {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (p : Fin N → ℝ) (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) :
-    weightedCFRObj L h p φ τ = ∑ n : Fin N, ‖subcarrierCFR L h φ τ n‖ ^ 2 * p n :=
+    weightedCFRObj L h p φ τ = ∑ n : Fin N, ‖subcarrierCFR L h φ τ n‖ ^ 2 * p n := by
   rfl
 
 /-- Nonnegativity of `weightedCFRObj` under nonnegative transmit powers. -/
@@ -382,7 +386,7 @@ theorem weightedCFRObj_nonneg {K M N : ℕ} (L : Fin K → ℕ)
   Finset.sum_nonneg fun n _ ↦ mul_nonneg (sq_nonneg _) (hp n)
 
 /-- Jensen upper bound `(N / (N + N_CP)) * log_2(1 + (∑ n, |d_n|^2 p_n) / (N Γ σ^2))`
-on the achievable OFDM rate (`bare_jrnl_comsoc.tex` eq. `(eq17)`). -/
+on the achievable OFDM rate (`bare_jrnl_comsoc.tex` eq. `(13)`). -/
 noncomputable def jensenRateUpperBound {K M N : ℕ} (Ncp : ℕ) (Γ σSq : ℝ) (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (p : Fin N → ℝ) (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) : ℝ :=
@@ -394,10 +398,10 @@ theorem jensenRateUpperBound_def {K M N : ℕ} (Ncp : ℕ) (Γ σSq : ℝ) (L : 
     (p : Fin N → ℝ) (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) :
     jensenRateUpperBound Ncp Γ σSq L h p φ τ =
       ((N : ℝ) / (N + Ncp : ℝ)) *
-        Real.logb 2 (1 + weightedCFRObj L h p φ τ / ((N : ℝ) * Γ * σSq)) :=
+        Real.logb 2 (1 + weightedCFRObj L h p φ τ / ((N : ℝ) * Γ * σSq)) := by
   rfl
 
-/-- Jensen's inequality upper bound `(eq17)`: for `N ≥ 1`, `Γ > 0`, `σ^2 > 0`, and `p_n ≥ 0`,
+/-- Jensen's inequality upper bound `(13)`: for `N ≥ 1`, `Γ > 0`, `σ^2 > 0`, and `p_n ≥ 0`,
 `achievableRate Ncp Γ σSq L h p φ τ ≤ jensenRateUpperBound Ncp Γ σSq L h p φ τ`. -/
 theorem achievableRate_le_jensenUpperBound {K M N : ℕ} (hN : 1 ≤ N) (Ncp : ℕ)
     {Γ σSq : ℝ} (hΓ : 0 < Γ) (hσ : 0 < σSq) (L : Fin K → ℕ)
@@ -470,8 +474,8 @@ private lemma jensenRateUpperBound_mono {N : ℕ} (hN : 1 ≤ N) (Ncp : ℕ)
     (add_le_add_right (div_le_div_of_nonneg_right hxy hden_pos.le) 1)
 
 /-- Order equivalence between `jensenRateUpperBound` and `weightedCFRObj`, showing that
-maximizing the Jensen upper bound `(eq17)` subject to `(13d)`–`(13f)` is equivalent to `(P3-UB)`
-`(18a)`–`(18b)`. -/
+maximizing the Jensen upper bound `(13)` subject to `(9d)`–`(9f)` is equivalent to `(P3-UB)`
+`(14a)`–`(14b)`. -/
 theorem jensenRateUpperBound_le_iff_weightedCFRObj_le {K M N : ℕ} (hN : 1 ≤ N) (Ncp : ℕ)
     {Γ σSq : ℝ} (hΓ : 0 < Γ) (hσ : 0 < σSq) (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
@@ -523,13 +527,13 @@ end JensenUpperBoundP3UB
 section MatrixSDRP4
 
 /-- Flatten the RIS reflection coefficient matrix `φ : Fin K → Fin M → ℂ` into a column vector
-`φ : Fin K × Fin M → ℂ` (`bare_jrnl_comsoc.tex` eq. `(20a)`). -/
+`φ : Fin K × Fin M → ℂ` (`bare_jrnl_comsoc.tex` eq. `(16a)`). -/
 def reflectionVec {K M : ℕ} (φ : Fin K → Fin M → ℂ) : Fin K × Fin M → ℂ :=
   fun km ↦ φ km.1 km.2
 
 @[simp, grind =]
 theorem reflectionVec_apply {K M : ℕ} (φ : Fin K → Fin M → ℂ) (km : Fin K × Fin M) :
-    reflectionVec φ km = φ km.1 km.2 :=
+    reflectionVec φ km = φ km.1 km.2 := by
   rfl
 
 /-- Reshape a vector `v : Fin K × Fin M → ℂ` back into per-RIS reflection coefficients
@@ -539,21 +543,21 @@ def unvecReflection {K M : ℕ} (v : Fin K × Fin M → ℂ) : Fin K → Fin M �
 
 @[simp, grind =]
 theorem unvecReflection_apply {K M : ℕ} (v : Fin K × Fin M → ℂ) (k : Fin K) (m : Fin M) :
-    unvecReflection v k m = v (k, m) :=
+    unvecReflection v k m = v (k, m) := by
   rfl
 
 @[simp, grind =]
 theorem reflectionVec_unvecReflection {K M : ℕ} (v : Fin K × Fin M → ℂ) :
-    reflectionVec (unvecReflection v) = v :=
+    reflectionVec (unvecReflection v) = v := by
   rfl
 
 @[simp, grind =]
 theorem unvecReflection_reflectionVec {K M : ℕ} (φ : Fin K → Fin M → ℂ) :
-    unvecReflection (reflectionVec φ) = φ :=
+    unvecReflection (reflectionVec φ) = φ := by
   rfl
 
 /-- Quadratic form kernel matrix `R = Tᴴ Fᴴ P F T` in `(P4-SDR)` (`bare_jrnl_comsoc.tex`
-eq. `(22a)`), where `T = shiftedChannelMatrix L h τ`, `F = dftMatrix N`, and
+eq. `(17a)`), where `T = shiftedChannelMatrix L h τ`, `F = dftMatrix N`, and
 `P = Matrix.diagonal (fun n ↦ (p n : ℂ))`. -/
 noncomputable def sdrSystemMatrix {K M N : ℕ} (p : Fin N → ℝ) (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ) (τ : Fin K → Fin M → ℕ) :
@@ -567,10 +571,10 @@ theorem sdrSystemMatrix_def {K M N : ℕ} (p : Fin N → ℝ) (L : Fin K → ℕ
     sdrSystemMatrix p L h τ =
       (shiftedChannelMatrix (N := N) L h τ)ᴴ * (dftMatrix N)ᴴ *
         Matrix.diagonal (fun n : Fin N ↦ (p n : ℂ)) *
-        dftMatrix N * shiftedChannelMatrix (N := N) L h τ :=
+        dftMatrix N * shiftedChannelMatrix (N := N) L h τ := by
   rfl
 
-/-- Factor `A = P^{1/2} F T` used in `(20a)` `‖P^{1/2} F T φ‖^2` and proving `R = Aᴴ A ⪰ 0`. -/
+/-- Factor `A = P^{1/2} F T` used in `(16a)` `‖P^{1/2} F T φ‖^2` and proving `R = Aᴴ A ⪰ 0`. -/
 noncomputable def halfPowerChannelMatrix {K M N : ℕ} (p : Fin N → ℝ) (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ) (τ : Fin K → Fin M → ℕ) :
     Matrix (Fin N) (Fin K × Fin M) ℂ :=
@@ -623,8 +627,8 @@ theorem sdrSystemMatrix_isHermitian {K M N : ℕ} {p : Fin N → ℝ} (hp : ∀ 
     (sdrSystemMatrix p L h τ).IsHermitian :=
   (sdrSystemMatrix_posSemidef hp L h τ).isHermitian
 
-/-- Equivalence between `(19a)` `∑ n, |d_n|^2 p_n` and the squared Euclidean norm
-`‖P^{1/2} F T φ‖^2` in `(P4-E)` (`bare_jrnl_comsoc.tex` eq. `(20a)`) for `p_n ≥ 0`. -/
+/-- Equivalence between `(15a)` `∑ n, |d_n|^2 p_n` and the squared Euclidean norm
+`‖P^{1/2} F T φ‖^2` in `(P4-E)` (`bare_jrnl_comsoc.tex` eq. `(16a)`) for `p_n ≥ 0`. -/
 theorem weightedCFRObj_eq_sum_norm_sq_halfPower {K M N : ℕ} {p : Fin N → ℝ}
     (hp : ∀ n : Fin N, 0 ≤ p n) (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
@@ -650,7 +654,7 @@ theorem weightedCFRObj_eq_sum_norm_sq_halfPower {K M N : ℕ} {p : Fin N → ℝ
     Real.sq_sqrt (hp n), mul_comm]
 
 /-- Exact quadratic-form identity `∑ n, |d_n|^2 p_n = (φᴴ R φ).re` (`bare_jrnl_comsoc.tex`
-eqs. `(19a)`–`(22a)`). -/
+eqs. `(15a)`–`(17a)`). -/
 theorem weightedCFRObj_eq_quadForm {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (p : Fin N → ℝ) (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) :
@@ -702,8 +706,8 @@ theorem dotProduct_mulVec_eq_trace_mul_vecMulVec {ι : Type*} [Fintype ι]
   refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
   ring
 
-/-- Exact trace reformulation `∑ n, |d_n|^2 p_n = Re(tr(R (φ φᴴ)))` linking `(P4-E)` `(20a)`
-and `(P4-SDR)` `(22a)`. -/
+/-- Exact trace reformulation `∑ n, |d_n|^2 p_n = Re(tr(R (φ φᴴ)))` linking `(P4-E)` `(16a)`
+and `(P4-SDR)` `(17a)`. -/
 theorem quadForm_eq_trace_vecMulVec {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (p : Fin N → ℝ) (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) :
@@ -712,26 +716,26 @@ theorem quadForm_eq_trace_vecMulVec {K M N : ℕ} (L : Fin K → ℕ)
         Matrix.vecMulVec (reflectionVec φ) (star (reflectionVec φ))).trace.re := by
   rw [weightedCFRObj_eq_quadForm, dotProduct_mulVec_eq_trace_mul_vecMulVec]
 
-/-- Semidefinite relaxation feasible set `(22b)`–`(22c)` of `(P4-SDR)`: positive semidefinite
+/-- Semidefinite relaxation feasible set `(17b)`–`(17c)` of `(P4-SDR)`: positive semidefinite
 Hermitian matrices `Ψ ⪰ 0` with unit diagonal entries `Ψ i i = 1`. -/
 def SDRFeasible {ι : Type*} (Ψ : Matrix ι ι ℂ) : Prop :=
   Ψ.PosSemidef ∧ ∀ i : ι, Ψ i i = 1
 
-@[simp, grind =]
+@[grind =]
 theorem sdrFeasible_iff {ι : Type*} (Ψ : Matrix ι ι ℂ) :
     SDRFeasible Ψ ↔ Ψ.PosSemidef ∧ ∀ i : ι, Ψ i i = 1 :=
   Iff.rfl
 
-/-- Objective function `Re(tr(R Ψ))` of `(P4-SDR)` (`bare_jrnl_comsoc.tex` eq. `(22a)`). -/
+/-- Objective function `Re(tr(R Ψ))` of `(P4-SDR)` (`bare_jrnl_comsoc.tex` eq. `(17a)`). -/
 noncomputable def sdrObj {ι : Type*} [Fintype ι] (R Ψ : Matrix ι ι ℂ) : ℝ :=
   (R * Ψ).trace.re
 
 theorem sdrObj_def {ι : Type*} [Fintype ι] (R Ψ : Matrix ι ι ℂ) :
-    sdrObj R Ψ = (R * Ψ).trace.re :=
+    sdrObj R Ψ = (R * Ψ).trace.re := by
   rfl
 
 /-- Every rank-one outer product `v vᴴ` over `ℂ` is positive semidefinite. -/
-theorem posSemidef_vecMulVec_self_star {ι : Type*} [Finite ι] (v : ι → ℂ) :
+theorem posSemidef_vecMulVec_self_star {ι : Type*} (v : ι → ℂ) :
     (Matrix.vecMulVec v (star v)).PosSemidef := by
   let A : Matrix Unit ι ℂ := fun _ j ↦ star (v j)
   have hA : Aᴴ * A = Matrix.vecMulVec v (star v) := by
@@ -1011,6 +1015,8 @@ end MatrixSDRP4
 
 section GaussianRandomization
 
+open MeasureTheory ProbabilityTheory
+
 /-- Gaussian randomization candidate vector `v = U diag(Λ^{1/2}) δ` (`bare_jrnl_comsoc.tex`
 line 196). -/
 noncomputable def gaussianCandidate {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -1020,7 +1026,7 @@ noncomputable def gaussianCandidate {ι : Type*} [Fintype ι] [DecidableEq ι]
 theorem gaussianCandidate_def {ι : Type*} [Fintype ι] [DecidableEq ι]
     (U : Matrix ι ι ℂ) (lam : ι → ℝ) (δ : ι → ℂ) :
     gaussianCandidate U lam δ =
-      (U * Matrix.diagonal (fun r : ι ↦ (Real.sqrt (lam r) : ℂ))) *ᵥ δ :=
+      (U * Matrix.diagonal (fun r : ι ↦ (Real.sqrt (lam r) : ℂ))) *ᵥ δ := by
   rfl
 
 /-- Entrywise expansion of `v vᴴ` for `v = U diag(Λ^{1/2}) δ`. -/
@@ -1031,8 +1037,8 @@ theorem vecMulVec_gaussianCandidate_apply {ι : Type*} [Fintype ι] [DecidableEq
         ((U * Matrix.diagonal (fun q : ι ↦ (Real.sqrt (lam q) : ℂ))) i r *
           star ((U * Matrix.diagonal (fun q : ι ↦ (Real.sqrt (lam q) : ℂ))) j s)) *
         (δ r * star (δ s)) := by
-  dsimp only [Matrix.vecMulVec_apply, gaussianCandidate_def, Matrix.mulVec, dotProduct,
-    Pi.star_apply]
+  rw [Matrix.vecMulVec_apply, gaussianCandidate_def]
+  dsimp only [Matrix.mulVec, dotProduct, Pi.star_apply]
   rw [star_sum, Finset.sum_mul]
   refine Finset.sum_congr rfl fun r _ ↦ ?_
   rw [Finset.mul_sum]
@@ -1068,75 +1074,214 @@ theorem evd_factorization_eq_mul_conjTranspose {ι : Type*} [Fintype ι] [Decida
         rw [Matrix.conjTranspose_mul, hD_conj]
         simp only [Matrix.mul_assoc]
 
-/-- **Gaussian Randomization Covariance Identity**: for any `ℂ`-linear expectation operator `E`,
-if `Ψ = U diag(Λ) Uᴴ` (`0 ≤ lam r`) and `δ` has uncorrelated unit-variance entries
-`E[δ_r * star δ_s] = δ_{rs}`, then `E[(v vᴴ)_{i,j}] = Ψ_{i,j}` for `v = U diag(Λ^{1/2}) δ`. -/
-theorem gaussianRandomization_entrywise_expectation {Ω ι : Type*} [Fintype ι] [DecidableEq ι]
-    (E : (Ω → ℂ) →ₗ[ℂ] ℂ) {Ψ U : Matrix ι ι ℂ} {lam : ι → ℝ}
-    (hlam : ∀ r : ι, 0 ≤ lam r)
-    (hevd : Ψ = U * Matrix.diagonal (fun r : ι ↦ (lam r : ℂ)) * Uᴴ)
-    (δ : Ω → ι → ℂ)
-    (hcov : ∀ r s : ι, E (fun ω ↦ δ ω r * star (δ ω s)) = if r = s then 1 else 0)
-    (i j : ι) :
-    E (fun ω ↦ Matrix.vecMulVec (gaussianCandidate U lam (δ ω))
-      (star (gaussianCandidate U lam (δ ω))) i j) = Ψ i j := by
+private lemma integrable_mul_conj_of_hasLaw_standardComplexGaussian
+    {Ω ι : Type*} [Fintype ι] [DecidableEq ι] [MeasurableSpace Ω]
+    {P : Measure Ω} {δ : Ω → ι → ℂ}
+    (hδ : HasLaw δ
+      (TauCeti.Probability.properComplexGaussianMeasure (0 : ι → ℂ) (1 : Matrix ι ι ℂ)) P)
+    (r s : ι) :
+    Integrable (fun ω ↦ δ ω r * star (δ ω s)) P := by
+  have hint : Integrable (fun z : ι → ℂ ↦ z r * star (z s))
+      (TauCeti.Probability.properComplexGaussianMeasure (0 : ι → ℂ) (1 : Matrix ι ι ℂ)) := by
+    simpa only [Pi.zero_apply, sub_zero] using
+      TauCeti.Probability.integrable_mul_conj_sub_properComplexGaussianMeasure
+        (0 : ι → ℂ) (1 : Matrix ι ι ℂ) r s
+  exact hδ.integrable_fun_comp hint
+
+private lemma integral_mul_conj_of_hasLaw_standardComplexGaussian
+    {Ω ι : Type*} [Fintype ι] [DecidableEq ι] [MeasurableSpace Ω]
+    {P : Measure Ω} {δ : Ω → ι → ℂ}
+    (hδ : HasLaw δ
+      (TauCeti.Probability.properComplexGaussianMeasure (0 : ι → ℂ) (1 : Matrix ι ι ℂ)) P)
+    (r s : ι) :
+    ∫ ω, δ ω r * star (δ ω s) ∂P = if r = s then 1 else 0 := by
+  have hcont : Continuous (fun z : ι → ℂ ↦ z r * star (z s)) :=
+    (continuous_apply r).mul (continuous_star.comp (continuous_apply s))
+  change P[(fun z : ι → ℂ ↦ z r * star (z s)) ∘ δ] = if r = s then 1 else 0
+  rw [hδ.integral_comp hcont.aestronglyMeasurable]
+  have hcov : ∫ z : ι → ℂ, z r * star (z s)
+      ∂TauCeti.Probability.properComplexGaussianMeasure (0 : ι → ℂ) (1 : Matrix ι ι ℂ) =
+      (1 : Matrix ι ι ℂ) r s := by
+    simpa only [Pi.zero_apply, sub_zero] using
+      TauCeti.Probability.integral_mul_conj_sub_properComplexGaussianMeasure
+        (0 : ι → ℂ) Matrix.PosSemidef.one r s
+  rw [hcov]
+  simp [Matrix.one_apply]
+
+private lemma integrable_finset_sum_aux {Ω κ : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    (s : Finset κ) {f : κ → Ω → ℂ} (hf : ∀ i ∈ s, Integrable (f i) P) :
+    Integrable (fun ω ↦ ∑ i ∈ s, f i ω) P := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih =>
+      simp_rw [Finset.sum_insert ha]
+      exact (hf a (Finset.mem_insert_self a s)).add
+        (ih fun i hi ↦ hf i (Finset.mem_insert_of_mem hi))
+
+private lemma integral_finset_sum_aux {Ω κ : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    (s : Finset κ) {f : κ → Ω → ℂ} (hf : ∀ i ∈ s, Integrable (f i) P) :
+    ∫ ω, (∑ i ∈ s, f i ω) ∂P = ∑ i ∈ s, ∫ ω, f i ω ∂P := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih =>
+      simp_rw [Finset.sum_insert ha]
+      rw [integral_add (hf a (Finset.mem_insert_self a s))
+        (integrable_finset_sum_aux s fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)),
+        ih fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)]
+
+/-- Integrability of each entry `(v vᴴ)_{i,j}` for `v = U diag(Λ^{1/2}) δ` when
+`δ ~ 𝒞𝒩(0, I)`. -/
+theorem integrable_vecMulVec_gaussianCandidate {Ω ι : Type*} [Fintype ι] [DecidableEq ι]
+    [MeasurableSpace Ω] {P : Measure Ω} {δ : Ω → ι → ℂ}
+    (hδ : HasLaw δ
+      (TauCeti.Probability.properComplexGaussianMeasure (0 : ι → ℂ) (1 : Matrix ι ι ℂ)) P)
+    (U : Matrix ι ι ℂ) (lam : ι → ℝ) (i j : ι) :
+    Integrable (fun ω ↦ Matrix.vecMulVec (gaussianCandidate U lam (δ ω))
+      (star (gaussianCandidate U lam (δ ω))) i j) P := by
   let B := U * Matrix.diagonal (fun q : ι ↦ (Real.sqrt (lam q) : ℂ))
   have hfun : (fun ω ↦ Matrix.vecMulVec (gaussianCandidate U lam (δ ω))
       (star (gaussianCandidate U lam (δ ω))) i j) =
-      ∑ r ∈ (Finset.univ : Finset ι), ∑ s ∈ (Finset.univ : Finset ι),
-        (B i r * star (B j s)) • (fun ω ↦ δ ω r * star (δ ω s)) := by
+      fun ω ↦ ∑ r : ι, ∑ s : ι, (B i r * star (B j s)) * (δ ω r * star (δ ω s)) := by
     ext ω
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
     exact vecMulVec_gaussianCandidate_apply U lam (δ ω) i j
-  rw [hfun, map_sum]
-  simp_rw [map_sum, map_smul, smul_eq_mul, hcov]
+  rw [hfun]
+  refine integrable_finset_sum_aux _ fun r _ ↦ integrable_finset_sum_aux _ fun s _ ↦ ?_
+  exact (integrable_mul_conj_of_hasLaw_standardComplexGaussian hδ r s).const_mul _
+
+/-- Integrability of the quadratic form `vᴴ R v` for `v = U diag(Λ^{1/2}) δ` when
+`δ ~ 𝒞𝒩(0, I)`. -/
+theorem integrable_quadForm_gaussianCandidate {Ω ι : Type*} [Fintype ι] [DecidableEq ι]
+    [MeasurableSpace Ω] {P : Measure Ω} {δ : Ω → ι → ℂ}
+    (hδ : HasLaw δ
+      (TauCeti.Probability.properComplexGaussianMeasure (0 : ι → ℂ) (1 : Matrix ι ι ℂ)) P)
+    (R U : Matrix ι ι ℂ) (lam : ι → ℝ) :
+    Integrable (fun ω ↦ star (gaussianCandidate U lam (δ ω)) ⬝ᵥ
+      (R *ᵥ gaussianCandidate U lam (δ ω))) P := by
+  have hfun : (fun ω ↦ star (gaussianCandidate U lam (δ ω)) ⬝ᵥ
+      (R *ᵥ gaussianCandidate U lam (δ ω))) =
+      fun ω ↦ ∑ i : ι, ∑ j : ι,
+        R i j * Matrix.vecMulVec (gaussianCandidate U lam (δ ω))
+          (star (gaussianCandidate U lam (δ ω))) j i := by
+    ext ω
+    rw [dotProduct_mulVec_eq_trace_mul_vecMulVec]
+    change ∑ i : ι, (R * Matrix.vecMulVec (gaussianCandidate U lam (δ ω))
+      (star (gaussianCandidate U lam (δ ω)))) i i = _
+    simp only [Matrix.mul_apply]
+  rw [hfun]
+  refine integrable_finset_sum_aux _ fun i _ ↦ integrable_finset_sum_aux _ fun j _ ↦ ?_
+  exact (integrable_vecMulVec_gaussianCandidate hδ U lam j i).const_mul _
+
+/-- **Gaussian Randomization Covariance Identity**: when `δ ~ 𝒞𝒩(0, I)`
+(`HasLaw δ (properComplexGaussianMeasure 0 1) P`) and `Ψ = U diag(Λ) Uᴴ` (`0 ≤ lam r`),
+the Bochner expectation of `v vᴴ` for `v = U diag(Λ^{1/2}) δ` satisfies `𝔼[(v vᴴ)_{i,j}] = Ψ_{i,j}`
+(`bare_jrnl_comsoc.tex` lines 196–198). -/
+theorem gaussianRandomization_entrywise_expectation {Ω ι : Type*} [Fintype ι] [DecidableEq ι]
+    [MeasurableSpace Ω] {P : Measure Ω} {δ : Ω → ι → ℂ}
+    (hδ : HasLaw δ
+      (TauCeti.Probability.properComplexGaussianMeasure (0 : ι → ℂ) (1 : Matrix ι ι ℂ)) P)
+    {Ψ U : Matrix ι ι ℂ} {lam : ι → ℝ} (hlam : ∀ r : ι, 0 ≤ lam r)
+    (hevd : Ψ = U * Matrix.diagonal (fun r : ι ↦ (lam r : ℂ)) * Uᴴ)
+    (i j : ι) :
+    ∫ ω, Matrix.vecMulVec (gaussianCandidate U lam (δ ω))
+      (star (gaussianCandidate U lam (δ ω))) i j ∂P = Ψ i j := by
+  let B := U * Matrix.diagonal (fun q : ι ↦ (Real.sqrt (lam q) : ℂ))
+  have hfun : (fun ω ↦ Matrix.vecMulVec (gaussianCandidate U lam (δ ω))
+      (star (gaussianCandidate U lam (δ ω))) i j) =
+      fun ω ↦ ∑ r : ι, ∑ s : ι, (B i r * star (B j s)) * (δ ω r * star (δ ω s)) := by
+    ext ω
+    exact vecMulVec_gaussianCandidate_apply U lam (δ ω) i j
+  rw [hfun, integral_finset_sum_aux _ fun r _ ↦ integrable_finset_sum_aux _ fun s _ ↦
+    (integrable_mul_conj_of_hasLaw_standardComplexGaussian hδ r s).const_mul _]
   have hrow : ∀ r : ι,
-      (∑ s ∈ (Finset.univ : Finset ι),
-        (B i r * star (B j s)) * (if r = s then (1 : ℂ) else 0)) =
+      (∫ ω, (∑ s : ι, (B i r * star (B j s)) * (δ ω r * star (δ ω s))) ∂P) =
       B i r * star (B j r) := by
     intro r
-    trans ∑ s ∈ (Finset.univ : Finset ι), if s = r then B i r * star (B j r) else 0
-    · refine Finset.sum_congr rfl fun s _ ↦ ?_
+    rw [integral_finset_sum_aux _ fun s _ ↦
+      (integrable_mul_conj_of_hasLaw_standardComplexGaussian hδ r s).const_mul _]
+    have hinner : ∀ s : ι,
+        (∫ ω, (B i r * star (B j s)) * (δ ω r * star (δ ω s)) ∂P) =
+        if s = r then B i r * star (B j r) else 0 := by
+      intro s
+      rw [integral_const_mul, integral_mul_conj_of_hasLaw_standardComplexGaussian hδ r s]
       by_cases hrs : r = s
       · subst hrs; simp
       · simp [hrs, Ne.symm hrs]
-    · simp
+    simp_rw [hinner]
+    simp
   simp_rw [hrow]
   have hfact := congr_fun (congr_fun (evd_factorization_eq_mul_conjTranspose hlam hevd) i) j
   rw [hfact, Matrix.mul_apply]
   refine Finset.sum_congr rfl fun r _ ↦ ?_
   simp [B, Matrix.conjTranspose_apply]
 
-/-- **Gaussian Randomization Expected Value Identity**: under the hypotheses of
-`gaussianRandomization_entrywise_expectation`, the expected quadratic objective satisfies
-`E[vᴴ R v] = tr(R Ψ)` (`bare_jrnl_comsoc.tex` lines 196–198). -/
-theorem gaussianRandomization_quadForm_expectation {Ω ι : Type*} [Fintype ι] [DecidableEq ι]
-    (E : (Ω → ℂ) →ₗ[ℂ] ℂ) (R : Matrix ι ι ℂ) {Ψ U : Matrix ι ι ℂ} {lam : ι → ℝ}
-    (hlam : ∀ r : ι, 0 ≤ lam r)
+/-- Canonical-measure specialization of `gaussianRandomization_entrywise_expectation` on
+`properComplexGaussianMeasure 0 1`. -/
+theorem gaussianRandomization_entrywise_expectation_measure {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {Ψ U : Matrix ι ι ℂ} {lam : ι → ℝ} (hlam : ∀ r : ι, 0 ≤ lam r)
     (hevd : Ψ = U * Matrix.diagonal (fun r : ι ↦ (lam r : ℂ)) * Uᴴ)
-    (δ : Ω → ι → ℂ)
-    (hcov : ∀ r s : ι, E (fun ω ↦ δ ω r * star (δ ω s)) = if r = s then 1 else 0) :
-    E (fun ω ↦ star (gaussianCandidate U lam (δ ω)) ⬝ᵥ
-      (R *ᵥ gaussianCandidate U lam (δ ω))) = (R * Ψ).trace := by
+    (i j : ι) :
+    ∫ δ : ι → ℂ, Matrix.vecMulVec (gaussianCandidate U lam δ)
+        (star (gaussianCandidate U lam δ)) i j
+      ∂TauCeti.Probability.properComplexGaussianMeasure (0 : ι → ℂ) (1 : Matrix ι ι ℂ) = Ψ i j :=
+  gaussianRandomization_entrywise_expectation HasLaw.id hlam hevd i j
+
+/-- **Gaussian Randomization Expected Value Identity**: when `δ ~ 𝒞𝒩(0, I)`
+(`HasLaw δ (properComplexGaussianMeasure 0 1) P`) and `Ψ = U diag(Λ) Uᴴ` (`0 ≤ lam r`),
+the Bochner expectation of the quadratic objective satisfies `𝔼[vᴴ R v] = tr(R Ψ)`
+(`bare_jrnl_comsoc.tex` lines 196–198). -/
+theorem gaussianRandomization_quadForm_expectation {Ω ι : Type*} [Fintype ι] [DecidableEq ι]
+    [MeasurableSpace Ω] {P : Measure Ω} {δ : Ω → ι → ℂ}
+    (hδ : HasLaw δ
+      (TauCeti.Probability.properComplexGaussianMeasure (0 : ι → ℂ) (1 : Matrix ι ι ℂ)) P)
+    (R : Matrix ι ι ℂ) {Ψ U : Matrix ι ι ℂ} {lam : ι → ℝ} (hlam : ∀ r : ι, 0 ≤ lam r)
+    (hevd : Ψ = U * Matrix.diagonal (fun r : ι ↦ (lam r : ℂ)) * Uᴴ) :
+    ∫ ω, star (gaussianCandidate U lam (δ ω)) ⬝ᵥ
+      (R *ᵥ gaussianCandidate U lam (δ ω)) ∂P = (R * Ψ).trace := by
+  let f : ι → Ω → ℂ := fun i ω ↦ ∑ j : ι,
+    R i j * Matrix.vecMulVec (gaussianCandidate U lam (δ ω))
+      (star (gaussianCandidate U lam (δ ω))) j i
   have hfun : (fun ω ↦ star (gaussianCandidate U lam (δ ω)) ⬝ᵥ
       (R *ᵥ gaussianCandidate U lam (δ ω))) =
-      ∑ i ∈ (Finset.univ : Finset ι), ∑ j ∈ (Finset.univ : Finset ι),
-        R i j • (fun ω ↦ Matrix.vecMulVec (gaussianCandidate U lam (δ ω))
-          (star (gaussianCandidate U lam (δ ω))) j i) := by
+      fun ω ↦ ∑ i : ι, f i ω := by
     ext ω
     rw [dotProduct_mulVec_eq_trace_mul_vecMulVec]
     change ∑ i : ι, (R * Matrix.vecMulVec (gaussianCandidate U lam (δ ω))
       (star (gaussianCandidate U lam (δ ω)))) i i = _
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Matrix.mul_apply]
-  rw [hfun, map_sum]
-  simp_rw [map_sum, map_smul, smul_eq_mul,
-    gaussianRandomization_entrywise_expectation E hlam hevd δ hcov]
+    simp only [Matrix.mul_apply, f]
+  have hf_int : ∀ i ∈ (Finset.univ : Finset ι), Integrable (f i) P := fun i _ ↦
+    integrable_finset_sum_aux _ fun j _ ↦
+      (integrable_vecMulVec_gaussianCandidate hδ U lam j i).const_mul _
+  rw [hfun, integral_finset_sum_aux Finset.univ hf_int]
+  have hinner : ∀ i : ι, (∫ ω, f i ω ∂P) = ∑ j : ι, R i j * Ψ j i := by
+    intro i
+    dsimp only [f]
+    rw [integral_finset_sum_aux Finset.univ fun j _ ↦
+      (integrable_vecMulVec_gaussianCandidate hδ U lam j i).const_mul _]
+    refine Finset.sum_congr rfl fun j _ ↦ ?_
+    rw [integral_const_mul, gaussianRandomization_entrywise_expectation hδ hlam hevd j i]
+  simp_rw [hinner]
   simp [Matrix.trace, Matrix.mul_apply]
 
+/-- Canonical-measure specialization of `gaussianRandomization_quadForm_expectation` on
+`properComplexGaussianMeasure 0 1`. -/
+theorem gaussianRandomization_quadForm_expectation_measure {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (R : Matrix ι ι ℂ) {Ψ U : Matrix ι ι ℂ} {lam : ι → ℝ} (hlam : ∀ r : ι, 0 ≤ lam r)
+    (hevd : Ψ = U * Matrix.diagonal (fun r : ι ↦ (lam r : ℂ)) * Uᴴ) :
+    ∫ δ : ι → ℂ, star (gaussianCandidate U lam δ) ⬝ᵥ (R *ᵥ gaussianCandidate U lam δ)
+      ∂TauCeti.Probability.properComplexGaussianMeasure (0 : ι → ℂ) (1 : Matrix ι ι ℂ) =
+      (R * Ψ).trace :=
+  gaussianRandomization_quadForm_expectation HasLaw.id R hlam hevd
+
 /-- Coordinatewise unit-modulus projection `z ↦ z / |z|` (with `0 ↦ 1`) applied to Gaussian
-randomization samples `φ_{q,i}` to enforce `(13d)` `|φ_{k,m}| = 1`. -/
+randomization samples `φ_{q,i}` to enforce `(9d)` `|φ_{k,m}| = 1`. -/
 noncomputable def unitModulusNormalize (z : ℂ) : ℂ :=
   if z = 0 then 1 else z / (‖z‖ : ℂ)
+
+theorem unitModulusNormalize_def (z : ℂ) :
+    unitModulusNormalize z = if z = 0 then 1 else z / (‖z‖ : ℂ) := by
+  rfl
 
 /-- Every value of `unitModulusNormalize` has unit modulus `‖unitModulusNormalize z‖ = 1`. -/
 @[simp, grind =]
@@ -1155,14 +1300,14 @@ end GaussianRandomization
 section DelaySearchP5AndAlgorithm1
 
 /-- Discrete delay search space `𝒜 = [0, τ̄'_1]^M × ⋯ × [0, τ̄'_K]^M` in `(P5)` and Algorithm 1
-(`bare_jrnl_comsoc.tex` eqs. `(23a)`–`(23b)` and line 207), where
+(`bare_jrnl_comsoc.tex` eqs. `(18a)`–`(18b)` and line 207), where
 `τ̄'_k = effectiveDelayBound τMax Ncp (L k) = min τMax (Ncp - L k)`. -/
 def DelaySearchSpace {K M : ℕ} (τMax Ncp : ℕ) (L : Fin K → ℕ) :
     Set (Fin K → Fin M → ℕ) :=
   {τ : Fin K → Fin M → ℕ |
     ∀ k : Fin K, ∀ m : Fin M, τ k m ≤ effectiveDelayBound τMax Ncp (L k)}
 
-@[simp, grind =]
+@[grind =]
 theorem mem_delaySearchSpace_iff {K M : ℕ} (τMax Ncp : ℕ) (L : Fin K → ℕ)
     (τ : Fin K → Fin M → ℕ) :
     τ ∈ DelaySearchSpace (M := M) τMax Ncp L ↔
@@ -1211,7 +1356,7 @@ theorem delaySearchSpace_eq_delayFeasible {K M : ℕ} (τMax Ncp : ℕ)
 /-- **Existence of Optimal Delay Solution `(P5)`**: for any per-delay reflection mapping
 `φOf : (Fin K → Fin M → ℕ) → Fin K → Fin M → ℂ`, there exists a maximizer
 `τ^o ∈ DelaySearchSpace τMax Ncp L` of `weightedCFRObj L h p (φOf τ) τ`
-(`bare_jrnl_comsoc.tex` eqs. `(23a)`–`(23b)`). -/
+(`bare_jrnl_comsoc.tex` eqs. `(18a)`–`(18b)`). -/
 theorem exists_isMaxOn_delaySearchSpace {K M N : ℕ} (τMax Ncp : ℕ)
     (L : Fin K → ℕ) (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (p : Fin N → ℝ) (φOf : (Fin K → Fin M → ℕ) → Fin K → Fin M → ℂ) :

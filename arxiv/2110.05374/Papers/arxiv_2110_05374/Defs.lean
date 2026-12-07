@@ -21,7 +21,7 @@ import Mathlib.Probability.Independence.Basic
 # Hamming Lipschitz Observables, McDiarmid's Inequality, and Dependency Graph Bridges
 
 Foundational definitions and preliminary results for *When Janson meets McDiarmid: Bounded
-difference inequalities under graph-dependence* (`arXiv:2110.05374v1`, Rui-Ray Zhang), proved
+difference inequalities under graph-dependence* (`arXiv:2110.05374v2`, Rui-Ray Zhang), proved
 under standard Lean axioms:
 
 - Hamming `c`-Lipschitz observables (`IsHammingLipschitz`) on product spaces `∀ i, α i` and their
@@ -48,7 +48,7 @@ under standard Lean axioms:
 
 ## Source correspondence
 
-Corresponds to `main1.tex` (`arXiv:2110.05374v1`):
+Corresponds to `main1.tex` (`arXiv:2110.05374v2`):
 - Section 1 (`\label{lip}`, lines 207--218): `IsHammingLipschitz`, `isHammingLipschitz_iff_sum_ite`.
 - Section 1 (`\label{McDiarmid's inequality}`, lines 223--234):
   `mcdiarmid_inequality`.

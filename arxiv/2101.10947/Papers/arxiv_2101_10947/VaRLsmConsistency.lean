@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hampus Engsner, "Least Squares Monte Carlo
-   applied to Dynamic Monetary Utility Functions", arXiv:2101.10947 (v1),
+   applied to Dynamic Monetary Utility Functions", arXiv:2101.10947 (v2),
    https://arxiv.org/abs/2101.10947. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,19 +17,22 @@ import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
 import Mathlib.Probability.Independence.Integration
 
 /-!
-# LSM Sample Consistency for Conditional Value-at-Risk Cost-of-Capital (`arXiv:2101.10947v1`)
+# LSM Sample Consistency for Conditional Value-at-Risk Cost-of-Capital (`arXiv:2101.10947v2`)
 
 This module formalizes the VaR-specific LSM parameter continuity and Monte Carlo sample
-consistency theorems in Section 3.2 of `arXiv:2101.10947v1`:
-- **Lemma 8 (`\label{lem:VaR_L2_continuity}`) and Remark 5**:
+consistency theorems in Section 3.2 of `arXiv:2101.10947v2`:
+- **Lemma 8 and Remark 5**:
   `tendstoInMeasure_condCostOfCapitalVaR_linear_comb` and
   `tendstoInMeasure_condCostOfCapitalVaR_cashflow_plus_linear_comb`, establishing convergence in
   probability $\|\phi_{t,\alpha}(L_{t+1} + \beta^\top \mathbf{\Phi}_{t+1,N}) -
   \phi_{t,\alpha}(L_{t+1} + \beta_n^\top \mathbf{\Phi}_{t+1,N})\|_2 \xrightarrow{\mathbb{P}} 0$
   whenever $\beta_n \xrightarrow{\mathbb{P}} \beta$.
-- **Theorem 3 (`\label{thm:noname3}`)**:
-  `tendstoInMeasure_condL2Norm_idealLsmValue_var_sub_lsmValue`, establishing simulation
-  consistency $\|\widehat{V}_{N,t,\alpha}(L) - \widehat{V}^{(M)}_{N,t,\alpha}(L)\|_2
+- **Theorem 3**:
+  `tendstoInMeasure_condL2Norm_idealLsmValue_var_sub_lsmValue` and
+  `tendstoInMeasure_condL2Norm_idealLsmValue_var_sub_lsmValue_byStep` (with constant-$S_0$
+  companion `tendstoInMeasure_condL2Norm_idealLsmValue_var_const_init` in
+  `ConstInitConsistency.lean`), establishing simulation consistency
+  $\|\widehat{V}_{N,t,\alpha}(L) - \widehat{V}^{(M)}_{N,t,\alpha}(L)\|_2
   \xrightarrow{\mathbb{P}} 0$ as $M \to \infty$.
 -/
 
@@ -55,13 +58,10 @@ private lemma integrable_finset_sum'' {ι : Type*} {P : Measure Ω} (s : Finset 
   induction s using Finset.induction_on with
   | empty => simp
   | @insert a s ha ih =>
-    have h1 : Integrable (f a) P := hf a (Finset.mem_insert_self a s)
-    have h2 : Integrable (fun ω ↦ ∑ i ∈ s, f i ω) P :=
-      ih fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)
-    have heq : (fun ω ↦ ∑ i ∈ insert a s, f i ω) = f a + fun ω ↦ ∑ i ∈ s, f i ω := by
-      ext ω; simp [Finset.sum_insert ha]
-    rw [heq]
-    exact h1.add h2
+    have h : (fun ω ↦ ∑ i ∈ insert a s, f i ω) = f a + fun ω ↦ ∑ i ∈ s, f i ω :=
+      funext fun _ ↦ Finset.sum_insert ha
+    rw [h]
+    exact (hf a (Finset.mem_insert_self a s)).add (ih fun i hi ↦ hf i (Finset.mem_insert_of_mem hi))
 
 private lemma memLp_finset_sum'' {ι : Type*} {P : Measure Ω} (s : Finset ι)
     {f : ι → Ω → ℝ} (hf : ∀ i ∈ s, MemLp (f i) 2 P) :
@@ -70,13 +70,10 @@ private lemma memLp_finset_sum'' {ι : Type*} {P : Measure Ω} (s : Finset ι)
   induction s using Finset.induction_on with
   | empty => simp
   | @insert a s ha ih =>
-    have h1 : MemLp (f a) 2 P := hf a (Finset.mem_insert_self a s)
-    have h2 : MemLp (fun ω ↦ ∑ i ∈ s, f i ω) 2 P :=
-      ih fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)
-    have heq : (fun ω ↦ ∑ i ∈ insert a s, f i ω) = f a + fun ω ↦ ∑ i ∈ s, f i ω := by
-      ext ω; simp [Finset.sum_insert ha]
-    rw [heq]
-    exact h1.add h2
+    have h : (fun ω ↦ ∑ i ∈ insert a s, f i ω) = f a + fun ω ↦ ∑ i ∈ s, f i ω :=
+      funext fun _ ↦ Finset.sum_insert ha
+    rw [h]
+    exact (hf a (Finset.mem_insert_self a s)).add (ih fun i hi ↦ hf i (Finset.mem_insert_of_mem hi))
 
 private lemma condExp_finset_sum'' {ι : Type*} {P : Measure Ω} {m : MeasurableSpace Ω}
     (s : Finset ι) {f : ι → Ω → ℝ} (hf : ∀ i ∈ s, Integrable (f i) P) :
@@ -85,16 +82,13 @@ private lemma condExp_finset_sum'' {ι : Type*} {P : Measure Ω} {m : Measurable
   induction s using Finset.induction_on with
   | empty => simp
   | @insert a s ha ih =>
-    have h1 : Integrable (f a) P := hf a (Finset.mem_insert_self a s)
     have h2 : Integrable (∑ i ∈ s, f i) P := by
-      have hfn : (∑ i ∈ s, f i) = fun ω ↦ ∑ i ∈ s, f i ω := by ext ω; simp
-      rw [hfn]
-      exact integrable_finset_sum'' s fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)
+      simpa only [Finset.sum_fn] using
+        integrable_finset_sum'' s fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)
     simp_rw [Finset.sum_insert ha]
-    filter_upwards [condExp_add h1 h2 m, ih fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)] with
-      ω hadd hih
-    simp only [Pi.add_apply] at hadd ⊢
-    rw [hadd, hih]
+    filter_upwards [condExp_add (hf a (Finset.mem_insert_self a s)) h2 m,
+      ih fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)] with ω hadd hih
+    simp only [Pi.add_apply] at hadd ⊢; rw [hadd, hih]
 
 private lemma integral_finset_sum'' {ι : Type*} {P : Measure Ω} (s : Finset ι)
     {f : ι → Ω → ℝ} (hf : ∀ i ∈ s, Integrable (f i) P) :
@@ -103,11 +97,10 @@ private lemma integral_finset_sum'' {ι : Type*} {P : Measure Ω} (s : Finset ι
   induction s using Finset.induction_on with
   | empty => simp
   | @insert a s ha ih =>
-    have h1 : Integrable (f a) P := hf a (Finset.mem_insert_self a s)
-    have h2 : Integrable (fun ω ↦ ∑ i ∈ s, f i ω) P :=
-      integrable_finset_sum'' s fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)
     simp_rw [Finset.sum_insert ha]
-    rw [integral_add h1 h2, ih fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)]
+    rw [integral_add (hf a (Finset.mem_insert_self a s))
+      (integrable_finset_sum'' s fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)),
+      ih fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)]
 
 private lemma condExp_norm_memLp_two (P : Measure Ω) [IsProbabilityMeasure P]
     {mHt : MeasurableSpace Ω} (hm : mHt ≤ m0) {Z : Ω → ℝ} (hZ : MemLp Z 2 P) :
@@ -329,7 +322,7 @@ section VaRLsmConsistencyTheorems
 
 variable {Ω : Type*} {m0 : MeasurableSpace Ω}
 
-/-- **Remark 5 (`\label{lem:VaR_L2_continuity}`, extended cash-flow + basis form)**:
+/-- **Remark 5 (extended cash-flow + basis form)**:
 if $\beta_n \xrightarrow{\mathbb{P}} \beta$ (`\mathcal{H}_0`-measurable estimators) and
 $u \mapsto \mathrm{VaR}_{t,u}(-L_{t+1} - \beta^\top \mathbf{\Phi}_{t+1,N})$ is a.s. continuous
 at $u = \alpha$, then
@@ -784,7 +777,7 @@ theorem tendstoInMeasure_condCostOfCapitalVaR_cashflow_plus_linear_comb {P : Mea
           _ = γ / 2 + γ / 2 := by rw [hq]
           _ = γ := ENNReal.add_halves γ
 
-/-- **Lemma 8 (`\label{lem:VaR_L2_continuity}`)**: for $\alpha \in (0, 1)$ and $\eta \ge 0$, if
+/-- **Lemma 8**: for $\alpha \in (0, 1)$ and $\eta \ge 0$, if
 $\beta_n \xrightarrow{\mathbb{P}} \beta$ and
 $u \mapsto \mathrm{VaR}_{t,u}(v^\top \mathbf{\Phi}_{t+1,N})$ is a.s. continuous at $u = \alpha$
 for all $v \in \mathbb{R}^{N+1}$, then
@@ -854,11 +847,543 @@ section VaRLsmTheorem3
 
 variable {Ω : Type*} {m0 : MeasurableSpace Ω}
 
-/-- **Theorem 3 (`\label{thm:noname3}`)**: for $\phi_{t,\alpha}$ (`condCostOfCapitalVaR`), if
+/-- **Theorem 3 (per-step basis-count form)**: sample LSM convergence in probability for
+$\phi_{t,\alpha}$ (`condCostOfCapitalVaR`) allowing a step-dependent basis count `N_step s`. -/
+theorem tendstoInMeasure_condL2Norm_idealLsmValue_var_sub_lsmValue_byStep {P : Measure Ω}
+    [IsProbabilityMeasure P] {T d : ℕ}
+    {H : Fin (T + 1) → MeasurableSpace Ω}
+    (Φ : Fin T → ℕ → (Fin d → ℝ) → ℝ) (S : Fin (T + 1) → Ω → Fin d → ℝ)
+    (S_seq : ℕ → Ω → Fin (T + 1) → Fin d → ℝ)
+    (evalSample : (M : ℕ) → Fin T → Ω → Fin M → (Ω → ℝ) → ℝ)
+    (η : Fin T → ℝ) (hη : ∀ t, 0 ≤ η t) {α : ℝ} (hα : α ∈ Set.Ioo (0 : ℝ) 1)
+    (L : Fin T → Ω → ℝ) (N_step : Fin T → ℕ)
+    (hindep_seq : iIndepFun S_seq P)
+    (hident_seq : ∀ (i : ℕ) (t : Fin (T + 1)), IdentDistrib (fun ω ↦ S_seq i ω t) (S t) P P)
+    {mH0 : MeasurableSpace Ω}
+    (hm0t : ∀ t : Fin T, mH0 ≤ H t.castSucc) (hH : ∀ t : Fin (T + 1), H t ≤ m0)
+    (hmH0 : mH0 ≤ m0)
+    (mFuture : Fin T → MeasurableSpace Ω) (hmFut : ∀ t : Fin T, mFuture t ≤ mH0)
+    (hindep_SH0 : ∀ s : Fin T, Indep (MeasurableSpace.comap (S s.castSucc) inferInstance) mH0 P)
+    (hS_meas : ∀ s : Fin T, @Measurable Ω _ m0 _ (S s.castSucc))
+    (hL : ∀ t : Fin T, InCondL2 P (H t.succ) (L t))
+    (hbasis_L2 : ∀ (s : Fin T) (j : Fin (N_step s + 1)),
+      InCondL2 P (H s.castSucc) (fun ω ↦ basisVec (Φ s) (N_step s) (S s.castSucc ω) j))
+    (hbasis_meas : ∀ (s : Fin T) (j : Fin (N_step s + 1)),
+      Measurable (fun x : Fin d → ℝ ↦ basisVec (Φ s) (N_step s) x j))
+    (hgram_pos : ∀ s : Fin T, (idealGramMatrix P (Φ s) (S s.castSucc) (N_step s)).PosDef)
+    (hmarkov_ideal : ∀ t : Fin T, ∃ zt : (Fin d → ℝ) → ℝ,
+      Measurable zt ∧
+      condCostOfCapitalVaR P (H t.castSucc) (η t) α
+        (L t + idealLsmValueByStep P Φ S
+          (fun r ↦ condCostOfCapitalVaR P (H r.castSucc) (η r) α) L N_step t.succ) =
+        fun ω ↦ zt (S t.castSucc ω))
+    (hsample_meas : ∀ (M : ℕ) (s : Fin T) (j : Fin (N_step s + 1)),
+      StronglyMeasurable[mH0]
+        (fun ω ↦ sampleOlsBeta (Φ s) (N_step s) M (fun i : Fin M ↦ S_seq i ω s.castSucc)
+          (fun i ↦ evalSample M s ω i
+            (condCostOfCapitalVaR P (H s.castSucc) (η s) α
+              (L s + lsmValueByStep Φ S (fun r ω' i' ↦ S_seq i' ω' r.castSucc) (evalSample M)
+                (fun r ↦ condCostOfCapitalVaR P (H r.castSucc) (η r) α) L N_step s.succ))) j))
+    (hsample_prod_L2 : ∀ (M : ℕ) (s : Fin T) (j : Fin (N_step s + 1)),
+      InCondL2 P (H s.castSucc)
+        (fun ω ↦ sampleOlsBeta (Φ s) (N_step s) M (fun i : Fin M ↦ S_seq i ω s.castSucc)
+          (fun i ↦ evalSample M s ω i
+            (condCostOfCapitalVaR P (H s.castSucc) (η s) α
+              (L s + lsmValueByStep Φ S (fun r ω' i' ↦ S_seq i' ω' r.castSucc) (evalSample M)
+                (fun r ↦ condCostOfCapitalVaR P (H r.castSucc) (η r) α) L N_step s.succ))) j *
+          basisVec (Φ s) (N_step s) (S s.castSucc ω) j))
+    (hcond_mom_step : ∀ (M : ℕ) (t : Fin T) (zt : (Fin d → ℝ) → ℝ),
+      (condCostOfCapitalVaR P (H t.castSucc) (η t) α
+        (L t + idealLsmValueByStep P Φ S
+          (fun r ↦ condCostOfCapitalVaR P (H r.castSucc) (η r) α) L N_step t.succ) =
+        fun ω ↦ zt (S t.castSucc ω)) →
+      ∀ i : Fin M,
+        MemLp (fun ω ↦ evalSample M t ω i
+          (condCostOfCapitalVaR P (H t.castSucc) (η t) α
+            (L t + lsmValueByStep Φ S (fun r ω' k ↦ S_seq k ω' r.castSucc)
+              (evalSample M)
+              (fun r ↦ condCostOfCapitalVaR P (H r.castSucc) (η r) α) L N_step t.succ)) -
+          zt (S_seq i ω t.castSucc)) 2 P ∧
+        P[fun ω' ↦ (evalSample M t ω' i
+          (condCostOfCapitalVaR P (H t.castSucc) (η t) α
+            (L t + lsmValueByStep Φ S (fun r ω'' k ↦ S_seq k ω'' r.castSucc)
+              (evalSample M)
+              (fun r ↦ condCostOfCapitalVaR P (H r.castSucc) (η r) α) L N_step t.succ)) -
+          zt (S_seq i ω' t.castSucc)) ^ 2 | mFuture t] =ᵐ[P]
+          P[fun ω' ↦ (condCostOfCapitalVaR P (H t.castSucc) (η t) α
+            (L t + lsmValueByStep Φ S (fun r ω'' k ↦ S_seq k ω'' r.castSucc)
+              (evalSample M)
+              (fun r ↦ condCostOfCapitalVaR P (H r.castSucc) (η r) α) L N_step t.succ) ω' -
+            condCostOfCapitalVaR P (H t.castSucc) (η t) α
+              (L t + idealLsmValueByStep P Φ S
+                (fun r ↦ condCostOfCapitalVaR P (H r.castSucc) (η r) α) L N_step t.succ) ω') ^ 2 |
+            mFuture t])
+    (hZM_fut : ∀ (M : ℕ) (t : Fin T),
+      P[fun ω' ↦ (condCostOfCapitalVaR P (H t.castSucc) (η t) α
+          (L t + lsmValueByStep Φ S (fun r ω'' k ↦ S_seq k ω'' r.castSucc)
+            (evalSample M)
+            (fun r ↦ condCostOfCapitalVaR P (H r.castSucc) (η r) α) L N_step t.succ) ω' -
+          condCostOfCapitalVaR P (H t.castSucc) (η t) α
+            (L t + idealLsmValueByStep P Φ S
+              (fun r ↦ condCostOfCapitalVaR P (H r.castSucc)
+                (η r) α) L N_step t.succ) ω') ^ 2 | mH0] =ᵐ[P]
+        P[fun ω' ↦ (condCostOfCapitalVaR P (H t.castSucc) (η t) α
+          (L t + lsmValueByStep Φ S (fun r ω'' k ↦ S_seq k ω'' r.castSucc)
+            (evalSample M)
+            (fun r ↦ condCostOfCapitalVaR P (H r.castSucc) (η r) α) L N_step t.succ) ω' -
+          condCostOfCapitalVaR P (H t.castSucc) (η t) α
+            (L t + idealLsmValueByStep P Φ S
+              (fun r ↦ condCostOfCapitalVaR P (H r.castSucc) (η r) α) L N_step t.succ) ω') ^ 2 |
+          mFuture t])
+    (hcont_all : ∀ (t : Fin T) (ht : t.1 + 1 < T)
+      (v : Fin (N_step ⟨t.1 + 1, ht⟩ + 1) → ℝ), ∀ᵐ ω ∂P,
+      ContinuousAt
+        (fun u ↦ condVaR P (H t.castSucc)
+          (-(fun ω' ↦ L t ω' +
+            ∑ j : Fin (N_step ⟨t.1 + 1, ht⟩ + 1),
+              v j * basisVec (Φ ⟨t.1 + 1, ht⟩) (N_step ⟨t.1 + 1, ht⟩) (S t.succ ω') j)) u ω)
+        α) :
+    ∀ t : Fin (T + 1),
+      TendstoInMeasure P
+        (fun M : ℕ ↦ condL2Norm P mH0
+          (idealLsmValueByStep P Φ S
+              (fun r ↦ condCostOfCapitalVaR P (H r.castSucc) (η r) α) L N_step t -
+            lsmValueByStep Φ S (fun r ω i ↦ S_seq i ω r.castSucc) (evalSample M)
+              (fun r ↦ condCostOfCapitalVaR P (H r.castSucc) (η r) α) L N_step t))
+        atTop 0 := by
+  let φ : Fin T → (Ω → ℝ) → (Ω → ℝ) :=
+    fun r Z ↦ condCostOfCapitalVaR P (H r.castSucc) (η r) α Z
+  let D_sample : (M : ℕ) → Fin T → Ω → Fin M → Fin d → ℝ :=
+    fun M r ω i ↦ S_seq i ω r.castSucc
+  have hV_ideal_L2 :
+      ∀ t : Fin (T + 1), InCondL2 P (H t) (idealLsmValueByStep P Φ S φ L N_step t) := by
+    intro t
+    induction t using Fin.reverseInduction with
+    | last =>
+      rw [idealLsmValueByStep_terminal]
+      exact inCondL2_zero P (H (Fin.last T))
+    | cast s _ =>
+      rw [idealLsmValueByStep_step]
+      have hsum_eq : idealProjection P (Φ s) (S s.castSucc) (N_step s)
+          (φ s (L s + idealLsmValueByStep P Φ S φ L N_step s.succ)) =
+          fun ω ↦ ∑ j : Fin (N_step s + 1),
+            idealBeta P (Φ s) (S s.castSucc) (N_step s)
+              (φ s (L s + idealLsmValueByStep P Φ S φ L N_step s.succ)) j *
+              basisVec (Φ s) (N_step s) (S s.castSucc ω) j := by
+        ext ω; simp [idealProjection_apply]
+      rw [hsum_eq]
+      exact inCondL2_finset_sum_var Finset.univ fun j _ ↦
+        ⟨(hbasis_L2 s j).1.const_mul _, (hbasis_L2 s j).2.const_mul _⟩
+  have hV_lsm_L2 : ∀ (M : ℕ) (t : Fin (T + 1)),
+      InCondL2 P (H t) (lsmValueByStep Φ S (D_sample M) (evalSample M) φ L N_step t) := by
+    intro M t
+    induction t using Fin.reverseInduction with
+    | last =>
+      rw [lsmValueByStep_terminal]
+      exact inCondL2_zero P (H (Fin.last T))
+    | cast s _ =>
+      have hstep : lsmValueByStep Φ S (D_sample M) (evalSample M) φ L N_step s.castSucc =
+          fun ω ↦ ∑ j : Fin (N_step s + 1),
+            sampleOlsBeta (Φ s) (N_step s) M (D_sample M s ω)
+              (fun i : Fin M ↦ evalSample M s ω i
+                (φ s (L s + lsmValueByStep Φ S (D_sample M) (evalSample M) φ L N_step s.succ))) j *
+              basisVec (Φ s) (N_step s) (S s.castSucc ω) j := by
+        ext ω; rw [lsmValueByStep_step]; simp [sampleProjection_apply]
+      rw [hstep]
+      exact inCondL2_finset_sum_var Finset.univ fun j _ ↦ hsample_prod_L2 M s j
+  intro t
+  induction t using Fin.reverseInduction with
+  | last =>
+    rw [tendstoInMeasure_iff_dist]
+    intro ε hε
+    simp [idealLsmValueByStep_terminal, lsmValueByStep_terminal, hε.not_ge]
+  | cast t ih =>
+    let Zt : Ω → ℝ := φ t (L t + idealLsmValueByStep P Φ S φ L N_step t.succ)
+    let ZM : ℕ → Ω → ℝ :=
+      fun M ↦ φ t (L t + lsmValueByStep Φ S (D_sample M) (evalSample M) φ L N_step t.succ)
+    have hZt_L2 : InCondL2 P (H t.castSucc) Zt :=
+      condCostOfCapitalVaR_inCondL2 P (hH t.castSucc) (η t) ((hL t).add (hV_ideal_L2 t.succ)).2 hα
+    have hZ_tend : TendstoInMeasure P (fun M : ℕ ↦ condL2Norm P mH0 (Zt - ZM M)) atTop 0 := by
+      by_cases ht_last : t.succ = Fin.last T
+      · have hconst_zero : ∀ M : ℕ,
+            condL2Norm P mH0 (Zt - ZM M) =ᵐ[P] fun _ ↦ (0 : ℝ) := by
+          intro M
+          have hdiff0 : Zt - ZM M = 0 := by
+            ext ω
+            simp only [Zt, ZM, Pi.sub_apply, Pi.zero_apply, ht_last,
+              idealLsmValueByStep_terminal, lsmValueByStep_terminal, sub_self]
+          rw [hdiff0]
+          exact ae_of_all P fun ω ↦ by simp
+        rw [tendstoInMeasure_iff_dist]
+        intro ε hε
+        refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds tendsto_const_nhds
+          (fun _ ↦ bot_le) fun M ↦ le_of_eq <| measure_mono_null
+          (fun ω hω ↦ ne_of_gt <| lt_of_lt_of_le hε <| by
+            simpa only [mem_ofPred_eq, Real.dist_eq, sub_zero,
+              abs_of_nonneg (condL2Norm_nonneg _ _ _ _)] using hω)
+          (ae_iff.mp <| by filter_upwards [hconst_zero M] with ω hω; simpa using hω)
+      · obtain ⟨s, hs⟩ := Fin.exists_castSucc_eq.mpr ht_last
+        have hs_val : s.1 = t.1 + 1 := by
+          simpa only [Fin.val_castSucc, Fin.val_succ] using congrArg Fin.val hs
+        have ht_lt : t.1 + 1 < T := hs_val ▸ s.2
+        have hs_eq : (⟨t.1 + 1, ht_lt⟩ : Fin T) = s := Fin.ext hs_val.symm
+        let β_ideal : Fin (N_step s + 1) → ℝ :=
+          idealBeta P (Φ s) (S s.castSucc) (N_step s)
+            (φ s (L s + idealLsmValueByStep P Φ S φ L N_step s.succ))
+        let β_samp : ℕ → Ω → Fin (N_step s + 1) → ℝ := fun M ω ↦
+          sampleOlsBeta (Φ s) (N_step s) M (D_sample M s ω)
+            (fun i ↦ evalSample M s ω i
+              (φ s (L s + lsmValueByStep Φ S (D_sample M) (evalSample M) φ L N_step s.succ)))
+        have hbasis_s : ∀ j : Fin (N_step s + 1),
+            MemLp (fun ω ↦ basisVec (Φ s) (N_step s) (S s.castSucc ω) j) 2 P :=
+          fun j ↦ (hbasis_L2 s j).2
+        let G : Matrix (Fin (N_step s + 1)) (Fin (N_step s + 1)) ℝ :=
+          idealGramMatrix P (Φ s) (S s.castSucc) (N_step s)
+        have hG_pos : G.PosDef := hgram_pos s
+        have hG_inv_mul : G⁻¹ * G = 1 :=
+          Matrix.nonsing_inv_mul G ((Matrix.isUnit_iff_isUnit_det _).mp hG_pos.isUnit)
+        have hgram_bound : ∀ (u : Fin (N_step s + 1) → ℝ) (j : Fin (N_step s + 1)) (c : ℝ), 0 < c →
+            |u j| ≤ (c / 2) *
+              (∫ ω', (∑ k : Fin (N_step s + 1),
+                G⁻¹ j k * basisVec (Φ s) (N_step s) (S s.castSucc ω') k) ^ 2 ∂P) +
+              (1 / (2 * c)) *
+              (∫ ω', (∑ l : Fin (N_step s + 1),
+                u l * basisVec (Φ s) (N_step s) (S s.castSucc ω') l) ^ 2 ∂P) := by
+          intro u j c hc
+          let A : Ω → ℝ := fun ω' ↦
+            ∑ k : Fin (N_step s + 1), G⁻¹ j k * basisVec (Φ s) (N_step s) (S s.castSucc ω') k
+          let B : Ω → ℝ :=
+            fun ω' ↦ ∑ l : Fin (N_step s + 1), u l * basisVec (Φ s) (N_step s) (S s.castSucc ω') l
+          have hA_L2 : MemLp A 2 P :=
+            memLp_finset_sum'' Finset.univ fun k _ ↦ (hbasis_s k).const_mul (G⁻¹ j k)
+          have hB_L2 : MemLp B 2 P :=
+            memLp_finset_sum'' Finset.univ fun l _ ↦ (hbasis_s l).const_mul (u l)
+          have hAB_int : Integrable (fun ω' ↦ A ω' * B ω') P := hA_L2.integrable_mul hB_L2
+          have hu_eq : u j = ∫ ω', A ω' * B ω' ∂P := by
+            have h1 : u j =
+                ∑ l : Fin (N_step s + 1),
+                  (1 : Matrix (Fin (N_step s + 1)) (Fin (N_step s + 1)) ℝ) j l * u l := by
+              simp [Matrix.one_apply]
+            rw [h1, ← hG_inv_mul]
+            simp only [Matrix.mul_apply, Finset.sum_mul]
+            rw [Finset.sum_comm]
+            have hterm : ∀ k : Fin (N_step s + 1),
+                (∑ l : Fin (N_step s + 1), G⁻¹ j k * G k l * u l) =
+                  ∫ ω', (G⁻¹ j k * basisVec (Φ s) (N_step s) (S s.castSucc ω') k) * B ω' ∂P := by
+              intro k
+              have hfun : (fun ω' ↦
+                  (G⁻¹ j k * basisVec (Φ s) (N_step s) (S s.castSucc ω') k) * B ω') =
+                  fun ω' ↦ ∑ l : Fin (N_step s + 1), (G⁻¹ j k * u l) *
+                    (basisVec (Φ s) (N_step s) (S s.castSucc ω') k *
+                      basisVec (Φ s) (N_step s) (S s.castSucc ω') l) := by
+                ext ω'; dsimp [B]; rw [Finset.mul_sum]
+                refine Finset.sum_congr rfl fun l _ ↦ by ring
+              rw [hfun, integral_finset_sum'' Finset.univ
+                (f := fun l ω' ↦ (G⁻¹ j k * u l) *
+                  (basisVec (Φ s) (N_step s) (S s.castSucc ω') k *
+                    basisVec (Φ s) (N_step s) (S s.castSucc ω') l))
+                fun l _ ↦ ((hbasis_s k).integrable_mul (hbasis_s l)).const_mul _]
+              refine Finset.sum_congr rfl fun l _ ↦ ?_
+              rw [integral_const_mul]
+              have hGkl : G k l = ∫ ω,
+                  basisVec (Φ s) (N_step s) (S s.castSucc ω) k *
+                    basisVec (Φ s) (N_step s) (S s.castSucc ω) l ∂P := rfl
+              rw [hGkl]; ring
+            simp_rw [hterm]
+            rw [← integral_finset_sum'' Finset.univ
+              (f := fun k ω' ↦
+                (G⁻¹ j k * basisVec (Φ s) (N_step s) (S s.castSucc ω') k) * B ω')
+              (fun k _ ↦ ((hbasis_s k).const_mul _).integrable_mul hB_L2)]
+            congr 1; ext ω'; dsimp [A]; rw [Finset.sum_mul]
+          rw [hu_eq]
+          have hpt_exact : (fun ω' ↦ |A ω' * B ω'|) ≤
+              fun ω' ↦ (c / 2) * (A ω') ^ 2 + (1 / (2 * c)) * (B ω') ^ 2 := by
+            intro ω'
+            have hsq := sq_nonneg (c * |A ω'| - |B ω'|)
+            have hdiv : |A ω'| * |B ω'| ≤ ((c * |A ω'|) ^ 2 + |B ω'| ^ 2) / (2 * c) := by
+              rw [le_div_iff₀ (by positivity)]; nlinarith
+            have heq_div : ((c * |A ω'|) ^ 2 + |B ω'| ^ 2) / (2 * c) =
+                (c / 2) * (A ω') ^ 2 + (1 / (2 * c)) * (B ω') ^ 2 := by
+              rw [mul_pow, sq_abs, sq_abs]; field_simp [hc.ne']
+            simpa only [abs_mul] using hdiv.trans_eq heq_div
+          have hintA := (integrable_sq_of_memLp_two'' hA_L2).const_mul (c / 2)
+          have hintB := (integrable_sq_of_memLp_two'' hB_L2).const_mul (1 / (2 * c))
+          calc |∫ ω', A ω' * B ω' ∂P|
+              ≤ ∫ ω', |A ω' * B ω'| ∂P := abs_integral_le_integral_abs
+            _ ≤ ∫ ω', ((c / 2) * (A ω') ^ 2 + (1 / (2 * c)) * (B ω') ^ 2) ∂P :=
+                integral_mono hAB_int.norm (hintA.add hintB) hpt_exact
+            _ = (c / 2) * (∫ ω', (A ω') ^ 2 ∂P) + (1 / (2 * c)) * (∫ ω', (B ω') ^ 2 ∂P) := by
+                rw [integral_add hintA hintB, integral_const_mul, integral_const_mul]
+        have hcond_sq_eq : ∀ M : ℕ,
+            (fun ω ↦ ∫ ω', (∑ l : Fin (N_step s + 1),
+              (β_ideal l - β_samp M ω l) *
+                basisVec (Φ s) (N_step s) (S s.castSucc ω') l) ^ 2 ∂P) =ᵐ[P]
+            fun ω ↦ (condL2Norm P mH0
+              (idealLsmValueByStep P Φ S φ L N_step t.succ -
+               lsmValueByStep Φ S (D_sample M) (evalSample M) φ L N_step t.succ) ω) ^ 2 := by
+          intro M
+          let diff : Ω → ℝ := idealLsmValueByStep P Φ S φ L N_step t.succ -
+            lsmValueByStep Φ S (D_sample M) (evalSample M) φ L N_step t.succ
+          have hdiff_eq : ∀ ω', diff ω' =
+              ∑ l : Fin (N_step s + 1),
+                (β_ideal l - β_samp M ω' l) * basisVec (Φ s) (N_step s) (S s.castSucc ω') l := by
+            intro ω'
+            dsimp [diff, β_ideal, β_samp]
+            rw [← hs, idealLsmValueByStep_step, lsmValueByStep_step]
+            simp only [idealProjection_apply, sampleProjection_apply, ← Finset.sum_sub_distrib]
+            refine Finset.sum_congr rfl fun l _ ↦ by ring
+          let pairs :=
+            (Finset.univ : Finset (Fin (N_step s + 1))) ×ˢ
+              (Finset.univ : Finset (Fin (N_step s + 1)))
+          let c_p : Fin (N_step s + 1) × Fin (N_step s + 1) → Ω → ℝ := fun p ω ↦
+            (β_ideal p.1 - β_samp M ω p.1) * (β_ideal p.2 - β_samp M ω p.2)
+          let b_p : Fin (N_step s + 1) × Fin (N_step s + 1) → Ω → ℝ := fun p ω' ↦
+            basisVec (Φ s) (N_step s) (S s.castSucc ω') p.1 *
+              basisVec (Φ s) (N_step s) (S s.castSucc ω') p.2
+          have hsq_expand : ∀ ω ω',
+              (∑ l : Fin (N_step s + 1),
+                (β_ideal l - β_samp M ω l) *
+                  basisVec (Φ s) (N_step s) (S s.castSucc ω') l) ^ 2 =
+              ∑ p ∈ pairs, c_p p ω * b_p p ω' := by
+            intro ω ω'
+            rw [sq, Finset.sum_mul]
+            simp_rw [Finset.mul_sum]
+            rw [← Finset.sum_product']
+            refine Finset.sum_congr rfl fun p _ ↦ ?_
+            dsimp [c_p, b_p]; ring
+          have hb_int : ∀ p, Integrable (b_p p) P := fun p ↦
+            (hbasis_s p.1).integrable_mul (hbasis_s p.2)
+          have hcb_int : ∀ p, Integrable (fun ω' ↦ c_p p ω' * b_p p ω') P := by
+            intro p
+            have heq : (fun ω' ↦ c_p p ω' * b_p p ω') = fun ω' ↦
+                ((β_ideal p.1 - β_samp M ω' p.1) *
+                  basisVec (Φ s) (N_step s) (S s.castSucc ω') p.1) *
+                ((β_ideal p.2 - β_samp M ω' p.2) *
+                  basisVec (Φ s) (N_step s) (S s.castSucc ω') p.2) := by
+              ext ω'; dsimp [c_p, b_p]; ring
+            rw [heq]
+            have hterm_s : ∀ q : Fin (N_step s + 1),
+                MemLp (fun ω' ↦ (β_ideal q - β_samp M ω' q) *
+                  basisVec (Φ s) (N_step s) (S s.castSucc ω') q) 2 P := by
+              intro q
+              have hq_eq : (fun ω' ↦ (β_ideal q - β_samp M ω' q) *
+                  basisVec (Φ s) (N_step s) (S s.castSucc ω') q) =
+                  (fun ω' ↦ β_ideal q * basisVec (Φ s) (N_step s) (S s.castSucc ω') q) -
+                  (fun ω' ↦ β_samp M ω' q * basisVec (Φ s) (N_step s) (S s.castSucc ω') q) := by
+                ext ω'; simp only [Pi.sub_apply]; ring
+              rw [hq_eq]
+              exact ((hbasis_s q).const_mul _).sub (hsample_prod_L2 M s q).2
+            exact (hterm_s p.1).integrable_mul (hterm_s p.2)
+          have hce_p : ∀ p,
+              P[fun ω' ↦ c_p p ω' * b_p p ω' | mH0] =ᵐ[P]
+              fun ω ↦ c_p p ω * ∫ ω', b_p p ω' ∂P := by
+            intro p
+            have hc_sm : StronglyMeasurable[mH0] (c_p p) :=
+              (stronglyMeasurable_const.sub (hsample_meas M s p.1)).mul
+                (stronglyMeasurable_const.sub (hsample_meas M s p.2))
+            have hpull := condExp_mul_of_stronglyMeasurable_left (μ := P) (m := mH0)
+              hc_sm (hcb_int p) (hb_int p)
+            let g_p : (Fin d → ℝ) → ℝ := fun x ↦
+              basisVec (Φ s) (N_step s) x p.1 * basisVec (Φ s) (N_step s) x p.2
+            have hg_meas : Measurable g_p :=
+              (hbasis_meas s p.1).mul (hbasis_meas s p.2)
+            have hce_b : (fun _ : Ω ↦ ∫ ω', b_p p ω' ∂P) =ᵐ[P] P[b_p p | mH0] := by
+              refine ae_eq_condExp_of_forall_setIntegral_eq hmH0 (hb_int p)
+                (fun _ _ _ ↦ integrableOn_const (hs := measure_ne_top P _)) ?_
+                (aestronglyMeasurable_const (m := mH0))
+              intro A hA _
+              have hind := (hindep_SH0 s).symm.setIntegral_eq_mul
+                hmH0 ((hS_meas s).aemeasurable (μ := P)) hA hg_meas.aestronglyMeasurable
+              simpa [b_p, g_p, setIntegral_const, smul_eq_mul] using hind.symm
+            filter_upwards [hpull, hce_b] with ω h1 h2
+            change P[c_p p * b_p p | mH0] ω = c_p p ω * ∫ ω', b_p p ω' ∂P
+            rw [h1, Pi.mul_apply, ← h2]
+          have hce_all : ∀ᵐ ω ∂P, ∀ p ∈ pairs,
+              P[fun ω' ↦ c_p p ω' * b_p p ω' | mH0] ω = c_p p ω * ∫ ω', b_p p ω' ∂P :=
+            (ae_ball_iff pairs.countable_toSet).mpr fun p _ ↦ hce_p p
+          have hdiff_sq_eq : (fun ω' ↦ (diff ω') ^ 2) =
+              ∑ p ∈ pairs, fun ω' ↦ c_p p ω' * b_p p ω' := by
+            ext ω'; simp only [Finset.sum_apply, hdiff_eq, hsq_expand]
+          have hce_sum := condExp_finset_sum'' (P := P) (m := mH0) pairs
+            (f := fun p ω' ↦ c_p p ω' * b_p p ω') (fun p _ ↦ hcb_int p)
+          filter_upwards [sq_condL2Norm_ae_eq (P := P) (mH0 := mH0) (Z := diff),
+            hce_sum, hce_all] with ω hsq_norm hsum hpair
+          have hint_lhs : ∫ ω', (∑ l : Fin (N_step s + 1),
+              (β_ideal l - β_samp M ω l) *
+                basisVec (Φ s) (N_step s) (S s.castSucc ω') l) ^ 2 ∂P =
+              ∑ p ∈ pairs, c_p p ω * ∫ ω', b_p p ω' ∂P := by
+            simp_rw [hsq_expand]
+            rw [integral_finset_sum'' _ fun p _ ↦ (hb_int p).const_mul (c_p p ω)]
+            refine Finset.sum_congr rfl fun p _ ↦ integral_const_mul _ _
+          rw [hint_lhs, hsq_norm, hdiff_sq_eq, hsum]
+          simp only [Finset.sum_apply]
+          exact Finset.sum_congr rfl fun p hp ↦ (hpair p hp).symm
+        have hβ_conv : ∀ j : Fin (N_step s + 1),
+            TendstoInMeasure P (fun M ω ↦ β_samp M ω j) atTop (fun _ ↦ β_ideal j) := by
+          intro j
+          let I_A : ℝ :=
+            ∫ ω', (∑ k : Fin (N_step s + 1),
+              G⁻¹ j k * basisVec (Φ s) (N_step s) (S s.castSucc ω') k) ^ 2 ∂P
+          rw [tendstoInMeasure_iff_dist]
+          intro ε hε
+          let c : ℝ := ε / (I_A + 1)
+          have hI_nonneg : 0 ≤ I_A := integral_nonneg fun _ ↦ sq_nonneg _
+          have hc_pos : 0 < c := div_pos hε (by linarith)
+          let η_thresh : ℝ := Real.sqrt (c * ε)
+          have hη_pos : 0 < η_thresh := Real.sqrt_pos.mpr (mul_pos hc_pos hε)
+          have hih := (tendstoInMeasure_iff_dist.mp ih) η_thresh hη_pos
+          refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hih
+            (fun _ ↦ bot_le) (fun M ↦ ?_)
+          refine measure_mono_ae ?_
+          filter_upwards [hcond_sq_eq M] with ω hω hdist
+          simp only [Real.dist_eq, Pi.zero_apply, sub_zero,
+            abs_of_nonneg (condL2Norm_nonneg _ _ _ _)] at hdist ⊢
+          have hbound := hgram_bound (fun l ↦ β_ideal l - β_samp M ω l) j c hc_pos
+          rw [hω] at hbound
+          have hc_half : (c / 2) * I_A < ε / 2 := by
+            have h1 : (c / 2) * I_A = (ε / 2) * (I_A / (I_A + 1)) := by dsimp [c]; ring
+            have h2 : I_A / (I_A + 1) < 1 := (div_lt_one (by linarith)).mpr (by linarith)
+            nlinarith
+          rw [abs_sub_comm] at hdist
+          let dM : ℝ := condL2Norm P mH0 (idealLsmValueByStep P Φ S φ L N_step t.succ -
+            lsmValueByStep Φ S (D_sample M) (evalSample M) φ L N_step t.succ) ω
+          have hhalf_le : ε / 2 ≤ dM ^ 2 / (2 * c) := by
+            have : (1 / (2 * c)) * dM ^ 2 = dM ^ 2 / (2 * c) := by ring
+            linarith
+          have hmul_le : c * ε ≤ dM ^ 2 := by
+            have := (le_div_iff₀ (by positivity)).mp hhalf_le; linarith
+          calc η_thresh = Real.sqrt (c * ε) := rfl
+            _ ≤ Real.sqrt (dM ^ 2) := Real.sqrt_le_sqrt hmul_le
+            _ = dM := Real.sqrt_sq (condL2Norm_nonneg _ _ _ _)
+        have hZt_rew : Zt = condCostOfCapitalVaR P (H t.castSucc) (η t) α
+            (fun ω ↦ L t ω +
+              ∑ j : Fin (N_step s + 1),
+                β_ideal j * basisVec (Φ s) (N_step s) (S s.castSucc ω) j) := by
+          dsimp [Zt, β_ideal]; rw [← hs, idealLsmValueByStep_step]; rfl
+        have hZM_rew : ∀ M : ℕ, ZM M = condCostOfCapitalVaR P (H t.castSucc) (η t) α
+            (fun ω ↦ L t ω +
+              ∑ j : Fin (N_step s + 1),
+                β_samp M ω j * basisVec (Φ s) (N_step s) (S s.castSucc ω) j) := by
+          intro M
+          dsimp [ZM, β_samp, φ]
+          have heq_fn : lsmValueByStep Φ S (D_sample M) (evalSample M) φ L N_step s.castSucc =
+              fun ω ↦ ∑ j : Fin (N_step s + 1),
+                sampleOlsBeta (Φ s) (N_step s) M (D_sample M s ω)
+                  (fun i ↦ evalSample M s ω i
+                    (φ s (L s + lsmValueByStep Φ S (D_sample M)
+                      (evalSample M) φ L N_step s.succ))) j *
+                  basisVec (Φ s) (N_step s) (S s.castSucc ω) j := by
+            ext ω; rw [lsmValueByStep_step]; simp [sampleProjection_apply]
+          rw [← hs, heq_fn]; rfl
+        have hfun_eq : (fun M : ℕ ↦ condL2Norm P mH0 (Zt - ZM M)) =
+            fun M : ℕ ↦ condL2Norm P mH0
+              (condCostOfCapitalVaR P (H t.castSucc) (η t) α
+                  (fun ω ↦ L t ω +
+                    ∑ j : Fin (N_step s + 1),
+                      β_ideal j * basisVec (Φ s) (N_step s) (S s.castSucc ω) j) -
+                condCostOfCapitalVaR P (H t.castSucc) (η t) α
+                  (fun ω ↦ L t ω +
+                    ∑ j : Fin (N_step s + 1),
+                      β_samp M ω j * basisVec (Φ s) (N_step s) (S s.castSucc ω) j)) := by
+          ext M ω; rw [hZt_rew, hZM_rew M]
+        have hZM_L2_sum : ∀ M : ℕ,
+            MemLp (fun ω ↦ L t ω +
+              ∑ j : Fin (N_step s + 1),
+                β_samp M ω j * basisVec (Φ s) (N_step s) (S s.castSucc ω) j) 2 P := by
+          intro M
+          have heq_M : (fun ω ↦ L t ω +
+              ∑ j : Fin (N_step s + 1),
+                β_samp M ω j * basisVec (Φ s) (N_step s) (S s.castSucc ω) j) =
+              L t + lsmValueByStep Φ S (D_sample M) (evalSample M) φ L N_step t.succ := by
+            ext ω; simp only [Pi.add_apply]; dsimp [β_samp]
+            rw [← hs, lsmValueByStep_step, sampleProjection_apply]
+          rw [heq_M]; exact ((hL t).add (hV_lsm_L2 M t.succ)).2
+        have hcont_t : ∀ᵐ ω ∂P, ContinuousAt
+            (fun u ↦ condVaR P (H t.castSucc)
+              (-(fun ω' ↦ L t ω' +
+                ∑ j : Fin (N_step s + 1),
+                  β_ideal j * basisVec (Φ s) (N_step s) (S s.castSucc ω') j)) u ω)
+            α := by
+          have hsum_cast : ∀ {s₁ s₂ : Fin T} (h : s₁ = s₂)
+              (w : Fin (N_step s₂ + 1) → ℝ) (ω' : Ω),
+              (∑ j : Fin (N_step s₁ + 1),
+                w (j.cast (congrArg (· + 1) (congrArg N_step h))) *
+                  basisVec (Φ s₁) (N_step s₁) (S s₁.castSucc ω') j) =
+              ∑ j : Fin (N_step s₂ + 1),
+                w j * basisVec (Φ s₂) (N_step s₂) (S s₂.castSucc ω') j := by
+            intro s₁ s₂ h w ω'; subst h; rfl
+          let v0 : Fin (N_step ⟨t.1 + 1, ht_lt⟩ + 1) → ℝ :=
+            fun j ↦ β_ideal (j.cast (congrArg (· + 1) (congrArg N_step hs_eq)))
+          have heq_sum :
+              (fun ω' ↦ L t ω' + ∑ j : Fin (N_step ⟨t.1 + 1, ht_lt⟩ + 1),
+                v0 j * basisVec (Φ ⟨t.1 + 1, ht_lt⟩) (N_step ⟨t.1 + 1, ht_lt⟩) (S t.succ ω') j) =
+              fun ω' ↦ L t ω' + ∑ j : Fin (N_step s + 1),
+                β_ideal j * basisVec (Φ s) (N_step s) (S s.castSucc ω') j := by
+            ext ω'; congr 1
+            have hS : S t.succ ω' = S (⟨t.1 + 1, ht_lt⟩ : Fin T).castSucc ω' := by rw [hs_eq, hs]
+            rw [hS]; exact hsum_cast hs_eq β_ideal ω'
+          simpa only [heq_sum] using hcont_all t ht_lt v0
+        rw [hfun_eq]
+        exact tendstoInMeasure_condCostOfCapitalVaR_cashflow_plus_linear_comb
+          (hm0t t) (hH t.castSucc) (hη t) hα (N_step s) (Φ s) (S s.castSucc)
+          (L t) (hL t).2 hbasis_s
+          β_ideal β_samp (hsample_meas · s) hZM_L2_sum hβ_conv hcont_t
+    obtain ⟨zt, hzt_meas, hzt_eq⟩ := hmarkov_ideal t
+    have hZt_fun : Zt = fun ω ↦ zt (S t.castSucc ω) := hzt_eq
+    have hindep_t : iIndepFun (fun i ω ↦ S_seq i ω t.castSucc) P :=
+      hindep_seq.comp (fun _ X ↦ X t.castSucc) (fun _ ↦ measurable_pi_apply t.castSucc)
+    have hident_t : ∀ i : ℕ,
+        @IdentDistrib Ω Ω (Fin d → ℝ) m0 m0 inferInstance
+          (fun ω ↦ S_seq i ω t.castSucc) (S t.castSucc) P P :=
+      fun i ↦ hident_seq i t.castSucc
+    have hterm_t : ∀ (M : ℕ) (j : Fin (N_step t + 1)),
+        MemLp (fun ω ↦ (idealBeta P (Φ t) (S t.castSucc) (N_step t)
+          (fun ω' ↦ zt (S t.castSucc ω')) j -
+          sampleOlsBeta (Φ t) (N_step t) M (D_sample M t ω)
+            (fun i : Fin M ↦ evalSample M t ω i (ZM M)) j) *
+          basisVec (Φ t) (N_step t) (S t.castSucc ω) j) 2 P := by
+      intro M j
+      have hdiff_eq : (fun ω ↦ (idealBeta P (Φ t) (S t.castSucc) (N_step t)
+          (fun ω' ↦ zt (S t.castSucc ω')) j -
+          sampleOlsBeta (Φ t) (N_step t) M (D_sample M t ω)
+            (fun i : Fin M ↦ evalSample M t ω i (ZM M)) j) *
+          basisVec (Φ t) (N_step t) (S t.castSucc ω) j) =
+          (fun ω ↦ idealBeta P (Φ t) (S t.castSucc) (N_step t) (fun ω' ↦ zt (S t.castSucc ω')) j *
+            basisVec (Φ t) (N_step t) (S t.castSucc ω) j) -
+          (fun ω ↦ sampleOlsBeta (Φ t) (N_step t) M (D_sample M t ω)
+            (fun i : Fin M ↦ evalSample M t ω i (ZM M)) j *
+            basisVec (Φ t) (N_step t) (S t.castSucc ω) j) :=
+        funext fun ω ↦ by simp only [Pi.sub_apply]; ring
+      rw [hdiff_eq]
+      exact ((hbasis_L2 t j).2.const_mul _).sub (hsample_prod_L2 M t j).2
+    have hstab_t := (tendstoInMeasure_sampleProjection_of_iIndep (Φ t) (S t.castSucc) (N_step t)
+      zt hzt_meas ZM (fun i ω ↦ S_seq i ω t.castSucc)
+      (fun M ω i ↦ evalSample M t ω i (ZM M)) hindep_t hident_t
+      (hbasis_meas t) (fun j ↦ (hbasis_L2 t j).2) (hZt_fun ▸ hZt_L2.2) hmH0 (hmFut t)
+      (hgram_pos t) (fun M j ↦ hsample_meas M t j) hterm_t
+      (fun M i ↦ by have h := hcond_mom_step M t zt hzt_eq i; rw [hzt_eq] at h; exact h)
+      (fun M ↦ by have h := hZM_fut M t; rw [hzt_eq] at h; exact h)
+      (hZt_fun ▸ hZ_tend)).2
+    have hstep_eq : ∀ M : ℕ,
+        idealLsmValueByStep P Φ S φ L N_step t.castSucc -
+          lsmValueByStep Φ S (D_sample M) (evalSample M) φ L N_step t.castSucc =
+        idealProjection P (Φ t) (S t.castSucc) (N_step t) (fun ω ↦ zt (S t.castSucc ω)) -
+          fun ω ↦ sampleProjection (Φ t) (S t.castSucc) (N_step t) M (D_sample M t ω)
+            (fun i : Fin M ↦ evalSample M t ω i (ZM M)) ω := by
+      intro M; ext ω
+      simp only [Pi.sub_apply]
+      rw [idealLsmValueByStep_step, lsmValueByStep_step]
+      change idealProjection P (Φ t) (S t.castSucc) (N_step t) Zt ω - _ = _
+      rw [hZt_fun]
+    convert hstab_t using 2
+    ext ω
+    exact congrArg (condL2Norm P mH0 · ω) (hstep_eq _)
+
+/-- **Theorem 3**: for $\phi_{t,\alpha}$ (`condCostOfCapitalVaR`), if
 $u \mapsto \mathrm{VaR}_{t,u}(-(L_{t+1} + v^\top \mathbf{\Phi}_{t+1,N}))$ is a.s. continuous at
 $u = \alpha$ for every $v \in \mathbb{R}^{N+1}$, the population Gram matrices are positive
 definite, $(S_t)$ is independent of $\mathcal{H}_0$, and the i.i.d. simulated trajectories
-satisfy the conditional second-moment condition `\eqref{eq:independence_condition}`, then for every
+satisfy the conditional second-moment condition Eq. (18), then for every
 $t \in \{0, \dots, T-1\}$,
 $$\big\|\widehat{V}_{N,t,\alpha}(L) - \widehat{V}^{(M)}_{N,t,\alpha}(L)\big\|_2
   \xrightarrow{\mathbb{P}} 0 \quad \text{as } M \to \infty.$$ -/
@@ -960,443 +1485,12 @@ theorem tendstoInMeasure_condL2Norm_idealLsmValue_var_sub_lsmValue {P : Measure 
           (idealLsmValue P Φ S (fun r ↦ condCostOfCapitalVaR P (H r.castSucc) (η r) α) L N t -
             lsmValue Φ S (fun r ω i ↦ S_seq i ω r.castSucc) (evalSample M)
               (fun r ↦ condCostOfCapitalVaR P (H r.castSucc) (η r) α) L N t))
-        atTop 0 := by
-  let φ : Fin T → (Ω → ℝ) → (Ω → ℝ) :=
-    fun r Z ↦ condCostOfCapitalVaR P (H r.castSucc) (η r) α Z
-  let D_sample : (M : ℕ) → Fin T → Ω → Fin M → Fin d → ℝ :=
-    fun M r ω i ↦ S_seq i ω r.castSucc
-  have hV_ideal_L2 : ∀ t : Fin (T + 1), InCondL2 P (H t) (idealLsmValue P Φ S φ L N t) := by
-    intro t
-    induction t using Fin.reverseInduction with
-    | last =>
-      rw [idealLsmValue_terminal]
-      exact inCondL2_zero P (H (Fin.last T))
-    | cast s _ =>
-      rw [idealLsmValue_step]
-      have hsum_eq : idealProjection P (Φ s) (S s.castSucc) N
-          (φ s (L s + idealLsmValue P Φ S φ L N s.succ)) =
-          fun ω ↦ ∑ j : Fin (N + 1),
-            idealBeta P (Φ s) (S s.castSucc) N
-              (φ s (L s + idealLsmValue P Φ S φ L N s.succ)) j *
-              basisVec (Φ s) N (S s.castSucc ω) j := by
-        ext ω; simp [idealProjection_apply]
-      rw [hsum_eq]
-      exact inCondL2_finset_sum_var Finset.univ fun j _ ↦
-        ⟨(hbasis_L2 s j).1.const_mul _, (hbasis_L2 s j).2.const_mul _⟩
-  have hV_lsm_L2 : ∀ (M : ℕ) (t : Fin (T + 1)),
-      InCondL2 P (H t) (lsmValue Φ S (D_sample M) (evalSample M) φ L N t) := by
-    intro M t
-    induction t using Fin.reverseInduction with
-    | last =>
-      rw [lsmValue_terminal]
-      exact inCondL2_zero P (H (Fin.last T))
-    | cast s _ =>
-      have hstep : lsmValue Φ S (D_sample M) (evalSample M) φ L N s.castSucc =
-          fun ω ↦ ∑ j : Fin (N + 1),
-            sampleOlsBeta (Φ s) N M (D_sample M s ω)
-              (fun i : Fin M ↦ evalSample M s ω i
-                (φ s (L s + lsmValue Φ S (D_sample M) (evalSample M) φ L N s.succ))) j *
-              basisVec (Φ s) N (S s.castSucc ω) j := by
-        ext ω
-        simp [lsmValue_step, sampleProjection_apply]
-      rw [hstep]
-      exact inCondL2_finset_sum_var Finset.univ fun j _ ↦ hsample_prod_L2 M s j
-  intro t
-  induction t using Fin.reverseInduction with
-  | last =>
-    rw [tendstoInMeasure_iff_dist]
-    intro ε hε
-    simp [idealLsmValue_terminal, lsmValue_terminal, hε.not_ge]
-  | cast t ih =>
-    let Zt : Ω → ℝ := φ t (L t + idealLsmValue P Φ S φ L N t.succ)
-    let ZM : ℕ → Ω → ℝ := fun M ↦ φ t (L t + lsmValue Φ S (D_sample M) (evalSample M) φ L N t.succ)
-    have hZt_L2 : InCondL2 P (H t.castSucc) Zt :=
-      condCostOfCapitalVaR_inCondL2 P (hH t.castSucc) (η t) ((hL t).add (hV_ideal_L2 t.succ)).2 hα
-    have hZM_L2 : ∀ M : ℕ, InCondL2 P (H t.castSucc) (ZM M) := fun M ↦
-      condCostOfCapitalVaR_inCondL2 P (hH t.castSucc) (η t) ((hL t).add (hV_lsm_L2 M t.succ)).2 hα
-    have hZ_tend : TendstoInMeasure P (fun M : ℕ ↦ condL2Norm P mH0 (Zt - ZM M)) atTop 0 := by
-      by_cases ht_last : t.succ = Fin.last T
-      · have hconst_zero : ∀ M : ℕ,
-            condL2Norm P mH0 (Zt - ZM M) =ᵐ[P] fun _ ↦ (0 : ℝ) := by
-          intro M
-          have hdiff0 : Zt - ZM M = 0 := by
-            ext ω
-            simp only [Zt, ZM, Pi.sub_apply, Pi.zero_apply, ht_last,
-              idealLsmValue_terminal, lsmValue_terminal, sub_self]
-          rw [hdiff0]
-          exact ae_of_all P fun ω ↦ by simp
-        rw [tendstoInMeasure_iff_dist]
-        intro ε hε
-        refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds tendsto_const_nhds
-          (fun _ ↦ bot_le) (fun M ↦ ?_)
-        have hzero_set :
-            P {ω : Ω | ε ≤ dist (condL2Norm P mH0 (Zt - ZM M) ω) 0} = 0 := by
-          refine measure_mono_null (t := {ω : Ω | condL2Norm P mH0 (Zt - ZM M) ω ≠ 0}) ?_ ?_
-          · intro ω hω
-            simp only [mem_ofPred_eq, Real.dist_eq, sub_zero,
-              abs_of_nonneg (condL2Norm_nonneg _ _ _ _)] at hω
-            exact ne_of_gt (lt_of_lt_of_le hε hω)
-          · exact ae_iff.mp (by filter_upwards [hconst_zero M] with ω hω; simpa using hω)
-        exact hzero_set.le
-      · obtain ⟨s, hs⟩ := Fin.exists_castSucc_eq.mpr ht_last
-        have hs_val : s.1 = t.1 + 1 := by
-          simpa only [Fin.val_castSucc, Fin.val_succ] using congrArg Fin.val hs
-        have ht_lt : t.1 + 1 < T := hs_val ▸ s.2
-        have hs_eq : (⟨t.1 + 1, ht_lt⟩ : Fin T) = s := Fin.ext hs_val.symm
-        let β_ideal : Fin (N + 1) → ℝ :=
-          idealBeta P (Φ s) (S s.castSucc) N (φ s (L s + idealLsmValue P Φ S φ L N s.succ))
-        let β_samp : ℕ → Ω → Fin (N + 1) → ℝ := fun M ω ↦
-          sampleOlsBeta (Φ s) N M (D_sample M s ω)
-            (fun i ↦ evalSample M s ω i
-              (φ s (L s + lsmValue Φ S (D_sample M) (evalSample M) φ L N s.succ)))
-        have hbasis_s : ∀ j : Fin (N + 1),
-            MemLp (fun ω ↦ basisVec (Φ s) N (S s.castSucc ω) j) 2 P :=
-          fun j ↦ (hbasis_L2 s j).2
-        let G : Matrix (Fin (N + 1)) (Fin (N + 1)) ℝ :=
-          idealGramMatrix P (Φ s) (S s.castSucc) N
-        have hG_pos : G.PosDef := hgram_pos s
-        have hG_inv_mul : G⁻¹ * G = 1 :=
-          Matrix.nonsing_inv_mul G ((Matrix.isUnit_iff_isUnit_det _).mp hG_pos.isUnit)
-        have hgram_bound : ∀ (u : Fin (N + 1) → ℝ) (j : Fin (N + 1)) (c : ℝ), 0 < c →
-            |u j| ≤ (c / 2) *
-              (∫ ω', (∑ k : Fin (N + 1), G⁻¹ j k * basisVec (Φ s) N (S s.castSucc ω') k) ^ 2 ∂P) +
-              (1 / (2 * c)) *
-              (∫ ω', (∑ l : Fin (N + 1), u l * basisVec (Φ s) N (S s.castSucc ω') l) ^ 2 ∂P) := by
-          intro u j c hc
-          let A : Ω → ℝ := fun ω' ↦
-            ∑ k : Fin (N + 1), G⁻¹ j k * basisVec (Φ s) N (S s.castSucc ω') k
-          let B : Ω → ℝ := fun ω' ↦ ∑ l : Fin (N + 1), u l * basisVec (Φ s) N (S s.castSucc ω') l
-          have hA_L2 : MemLp A 2 P :=
-            memLp_finset_sum'' Finset.univ fun k _ ↦ (hbasis_s k).const_mul (G⁻¹ j k)
-          have hB_L2 : MemLp B 2 P :=
-            memLp_finset_sum'' Finset.univ fun l _ ↦ (hbasis_s l).const_mul (u l)
-          have hAB_int : Integrable (fun ω' ↦ A ω' * B ω') P := hA_L2.integrable_mul hB_L2
-          have hu_eq : u j = ∫ ω', A ω' * B ω' ∂P := by
-            have h1 : u j =
-                ∑ l : Fin (N + 1), (1 : Matrix (Fin (N + 1)) (Fin (N + 1)) ℝ) j l * u l := by
-              simp [Matrix.one_apply]
-            rw [h1, ← hG_inv_mul]
-            simp only [Matrix.mul_apply, Finset.sum_mul]
-            rw [Finset.sum_comm]
-            have hterm : ∀ k : Fin (N + 1),
-                (∑ l : Fin (N + 1), G⁻¹ j k * G k l * u l) =
-                  ∫ ω', (G⁻¹ j k * basisVec (Φ s) N (S s.castSucc ω') k) * B ω' ∂P := by
-              intro k
-              have hint_l : ∀ l : Fin (N + 1),
-                  Integrable (fun ω' ↦ (G⁻¹ j k * basisVec (Φ s) N (S s.castSucc ω') k) *
-                    (u l * basisVec (Φ s) N (S s.castSucc ω') l)) P := fun l ↦
-                ((hbasis_s k).const_mul _).integrable_mul ((hbasis_s l).const_mul _)
-              have hfun : (fun ω' ↦ (G⁻¹ j k * basisVec (Φ s) N (S s.castSucc ω') k) * B ω') =
-                  fun ω' ↦ ∑ l : Fin (N + 1),
-                    (G⁻¹ j k * basisVec (Φ s) N (S s.castSucc ω') k) *
-                      (u l * basisVec (Φ s) N (S s.castSucc ω') l) := by
-                ext ω'; dsimp [B]; rw [Finset.mul_sum]
-              rw [hfun, integral_finset_sum'' _ fun l _ ↦ hint_l l]
-              refine Finset.sum_congr rfl fun l _ ↦ ?_
-              have hmul_rew : (fun ω' ↦ (G⁻¹ j k * basisVec (Φ s) N (S s.castSucc ω') k) *
-                  (u l * basisVec (Φ s) N (S s.castSucc ω') l)) =
-                  fun ω' ↦ (G⁻¹ j k * u l) *
-                    (basisVec (Φ s) N (S s.castSucc ω') k *
-                      basisVec (Φ s) N (S s.castSucc ω') l) := by
-                ext ω'; ring
-              rw [hmul_rew, integral_const_mul]
-              have hGkl : G k l = ∫ ω,
-                  basisVec (Φ s) N (S s.castSucc ω) k *
-                    basisVec (Φ s) N (S s.castSucc ω) l ∂P := rfl
-              rw [hGkl]
-              ring
-            simp_rw [hterm]
-            rw [← integral_finset_sum'' Finset.univ
-              (f := fun k ω' ↦ (G⁻¹ j k * basisVec (Φ s) N (S s.castSucc ω') k) * B ω')
-              (fun k _ ↦ ((hbasis_s k).const_mul _).integrable_mul hB_L2)]
-            congr 1; ext ω'; dsimp [A]; rw [Finset.sum_mul]
-          rw [hu_eq]
-          have hpt_exact : (fun ω' ↦ |A ω' * B ω'|) ≤
-              fun ω' ↦ (c / 2) * (A ω') ^ 2 + (1 / (2 * c)) * (B ω') ^ 2 := by
-            intro ω'
-            dsimp only
-            have hsq := sq_nonneg (c * |A ω'| - |B ω'|)
-            rw [abs_mul, ← sq_abs (A ω'), ← sq_abs (B ω')]
-            have h2c : 0 < 2 * c := by positivity
-            have hdiv : |A ω'| * |B ω'| ≤ ((c * |A ω'|) ^ 2 + |B ω'| ^ 2) / (2 * c) := by
-              rw [le_div_iff₀ h2c]; nlinarith
-            have heq_div : ((c * |A ω'|) ^ 2 + |B ω'| ^ 2) / (2 * c) =
-                (c / 2) * |A ω'| ^ 2 + (1 / (2 * c)) * |B ω'| ^ 2 := by
-              field_simp [hc.ne']
-            linarith
-          calc |∫ ω', A ω' * B ω' ∂P|
-              ≤ ∫ ω', |A ω' * B ω'| ∂P := abs_integral_le_integral_abs
-            _ ≤ ∫ ω', ((c / 2) * (A ω') ^ 2 + (1 / (2 * c)) * (B ω') ^ 2) ∂P :=
-                integral_mono hAB_int.norm
-                  (((integrable_sq_of_memLp_two'' hA_L2).const_mul _).add
-                   ((integrable_sq_of_memLp_two'' hB_L2).const_mul _)) hpt_exact
-            _ = (c / 2) * (∫ ω', (A ω') ^ 2 ∂P) + (1 / (2 * c)) * (∫ ω', (B ω') ^ 2 ∂P) := by
-                rw [integral_add ((integrable_sq_of_memLp_two'' hA_L2).const_mul _)
-                    ((integrable_sq_of_memLp_two'' hB_L2).const_mul _),
-                  integral_const_mul, integral_const_mul]
-        have hcond_sq_eq : ∀ M : ℕ,
-            (fun ω ↦ ∫ ω', (∑ l : Fin (N + 1),
-              (β_ideal l - β_samp M ω l) * basisVec (Φ s) N (S s.castSucc ω') l) ^ 2 ∂P) =ᵐ[P]
-            fun ω ↦ (condL2Norm P mH0
-              (idealLsmValue P Φ S φ L N t.succ -
-               lsmValue Φ S (D_sample M) (evalSample M) φ L N t.succ) ω) ^ 2 := by
-          intro M
-          let diff : Ω → ℝ := idealLsmValue P Φ S φ L N t.succ -
-            lsmValue Φ S (D_sample M) (evalSample M) φ L N t.succ
-          have hdiff_eq : ∀ ω', diff ω' =
-              ∑ l : Fin (N + 1),
-                (β_ideal l - β_samp M ω' l) * basisVec (Φ s) N (S s.castSucc ω') l := by
-            intro ω'
-            dsimp [diff, β_ideal, β_samp]
-            rw [← hs]
-            simp only [idealLsmValue_step, lsmValue_step,
-              idealProjection_apply, sampleProjection_apply, ← Finset.sum_sub_distrib]
-            refine Finset.sum_congr rfl fun l _ ↦ by ring
-          let pairs := (Finset.univ : Finset (Fin (N + 1))) ×ˢ (Finset.univ : Finset (Fin (N + 1)))
-          let c_p : Fin (N + 1) × Fin (N + 1) → Ω → ℝ := fun p ω ↦
-            (β_ideal p.1 - β_samp M ω p.1) * (β_ideal p.2 - β_samp M ω p.2)
-          let b_p : Fin (N + 1) × Fin (N + 1) → Ω → ℝ := fun p ω' ↦
-            basisVec (Φ s) N (S s.castSucc ω') p.1 * basisVec (Φ s) N (S s.castSucc ω') p.2
-          have hsq_expand : ∀ ω ω',
-              (∑ l : Fin (N + 1),
-                (β_ideal l - β_samp M ω l) * basisVec (Φ s) N (S s.castSucc ω') l) ^ 2 =
-              ∑ p ∈ pairs, c_p p ω * b_p p ω' := by
-            intro ω ω'
-            rw [sq, Finset.sum_mul]
-            simp_rw [Finset.mul_sum]
-            rw [← Finset.sum_product']
-            refine Finset.sum_congr rfl fun p _ ↦ ?_
-            dsimp [c_p, b_p]; ring
-          have hb_int : ∀ p, Integrable (b_p p) P := fun p ↦
-            (hbasis_s p.1).integrable_mul (hbasis_s p.2)
-          have hcb_int : ∀ p, Integrable (fun ω' ↦ c_p p ω' * b_p p ω') P := by
-            intro p
-            have heq : (fun ω' ↦ c_p p ω' * b_p p ω') = fun ω' ↦
-                ((β_ideal p.1 - β_samp M ω' p.1) * basisVec (Φ s) N (S s.castSucc ω') p.1) *
-                ((β_ideal p.2 - β_samp M ω' p.2) * basisVec (Φ s) N (S s.castSucc ω') p.2) := by
-              ext ω'; dsimp [c_p, b_p]; ring
-            rw [heq]
-            have hterm_s : ∀ q : Fin (N + 1),
-                MemLp (fun ω' ↦ (β_ideal q - β_samp M ω' q) *
-                  basisVec (Φ s) N (S s.castSucc ω') q) 2 P := by
-              intro q
-              have hq_eq : (fun ω' ↦ (β_ideal q - β_samp M ω' q) *
-                  basisVec (Φ s) N (S s.castSucc ω') q) =
-                  (fun ω' ↦ β_ideal q * basisVec (Φ s) N (S s.castSucc ω') q) -
-                  (fun ω' ↦ β_samp M ω' q * basisVec (Φ s) N (S s.castSucc ω') q) := by
-                ext ω'; simp only [Pi.sub_apply]; ring
-              rw [hq_eq]
-              exact ((hbasis_s q).const_mul _).sub (hsample_prod_L2 M s q).2
-            exact (hterm_s p.1).integrable_mul (hterm_s p.2)
-          have hce_p : ∀ p,
-              P[fun ω' ↦ c_p p ω' * b_p p ω' | mH0] =ᵐ[P]
-              fun ω ↦ c_p p ω * ∫ ω', b_p p ω' ∂P := by
-            intro p
-            have hc_sm : StronglyMeasurable[mH0] (c_p p) :=
-              (stronglyMeasurable_const.sub (hsample_meas M s p.1)).mul
-                (stronglyMeasurable_const.sub (hsample_meas M s p.2))
-            have hpull := condExp_mul_of_stronglyMeasurable_left (μ := P) (m := mH0)
-              hc_sm (hcb_int p) (hb_int p)
-            let g_p : (Fin d → ℝ) → ℝ := fun x ↦
-              basisVec (Φ s) N x p.1 * basisVec (Φ s) N x p.2
-            have hg_meas : Measurable g_p :=
-              (hbasis_meas s p.1).mul (hbasis_meas s p.2)
-            have hce_b : (fun _ : Ω ↦ ∫ ω', b_p p ω' ∂P) =ᵐ[P] P[b_p p | mH0] := by
-              refine ae_eq_condExp_of_forall_setIntegral_eq hmH0 (hb_int p)
-                (fun _ _ _ ↦ integrableOn_const (hs := measure_ne_top P _)) ?_
-                (aestronglyMeasurable_const (m := mH0))
-              intro A hA _
-              have hind := (hindep_SH0 s).symm.setIntegral_eq_mul
-                hmH0 ((hS_meas s).aemeasurable (μ := P)) hA hg_meas.aestronglyMeasurable
-              simpa [b_p, g_p, setIntegral_const, smul_eq_mul] using hind.symm
-            filter_upwards [hpull, hce_b] with ω h1 h2
-            change P[c_p p * b_p p | mH0] ω = c_p p ω * ∫ ω', b_p p ω' ∂P
-            rw [h1, Pi.mul_apply, ← h2]
-          have hce_all : ∀ᵐ ω ∂P, ∀ p ∈ pairs,
-              P[fun ω' ↦ c_p p ω' * b_p p ω' | mH0] ω = c_p p ω * ∫ ω', b_p p ω' ∂P :=
-            (ae_ball_iff pairs.countable_toSet).mpr fun p _ ↦ hce_p p
-          have hdiff_sq_eq : (fun ω' ↦ (diff ω') ^ 2) =
-              ∑ p ∈ pairs, fun ω' ↦ c_p p ω' * b_p p ω' := by
-            ext ω'; simp only [Finset.sum_apply, hdiff_eq, hsq_expand]
-          have hce_sum := condExp_finset_sum'' (P := P) (m := mH0) pairs
-            (f := fun p ω' ↦ c_p p ω' * b_p p ω') (fun p _ ↦ hcb_int p)
-          filter_upwards [sq_condL2Norm_ae_eq (P := P) (mH0 := mH0) (Z := diff),
-            hce_sum, hce_all] with ω hsq_norm hsum hpair
-          have hint_lhs : ∫ ω', (∑ l : Fin (N + 1),
-              (β_ideal l - β_samp M ω l) * basisVec (Φ s) N (S s.castSucc ω') l) ^ 2 ∂P =
-              ∑ p ∈ pairs, c_p p ω * ∫ ω', b_p p ω' ∂P := by
-            simp_rw [hsq_expand]
-            rw [integral_finset_sum'' _ fun p _ ↦ (hb_int p).const_mul (c_p p ω)]
-            refine Finset.sum_congr rfl fun p _ ↦ integral_const_mul _ _
-          rw [hint_lhs, hsq_norm]
-          have hce_rw : P[fun ω' ↦ (diff ω') ^ 2 | mH0] ω =
-              P[∑ p ∈ pairs, fun ω' ↦ c_p p ω' * b_p p ω' | mH0] ω := by
-            rw [hdiff_sq_eq]
-          rw [hce_rw, hsum]
-          simp only [Finset.sum_apply]
-          exact Finset.sum_congr rfl fun p hp ↦ (hpair p hp).symm
-        have hβ_conv : ∀ j : Fin (N + 1),
-            TendstoInMeasure P (fun M ω ↦ β_samp M ω j) atTop (fun _ ↦ β_ideal j) := by
-          intro j
-          let I_A : ℝ :=
-            ∫ ω', (∑ k : Fin (N + 1), G⁻¹ j k * basisVec (Φ s) N (S s.castSucc ω') k) ^ 2 ∂P
-          have hI_A_nonneg : 0 ≤ I_A := integral_nonneg fun _ ↦ sq_nonneg _
-          rw [tendstoInMeasure_iff_dist]
-          intro ε hε
-          let c : ℝ := ε / (I_A + 1)
-          have hc_pos : 0 < c := div_pos hε (by linarith)
-          let η_thresh : ℝ := Real.sqrt (c * ε)
-          have hη_pos : 0 < η_thresh := Real.sqrt_pos.mpr (mul_pos hc_pos hε)
-          have hih := (tendstoInMeasure_iff_dist.mp ih) η_thresh hη_pos
-          refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hih
-            (fun _ ↦ bot_le) (fun M ↦ ?_)
-          refine measure_mono_ae ?_
-          filter_upwards [hcond_sq_eq M] with ω hω hdist
-          simp only [Real.dist_eq, Pi.zero_apply, sub_zero,
-            abs_of_nonneg (condL2Norm_nonneg _ _ _ _)] at hdist ⊢
-          have hbound := hgram_bound (fun l ↦ β_ideal l - β_samp M ω l) j c hc_pos
-          rw [hω] at hbound
-          have hc_half : (c / 2) * I_A < ε / 2 := by
-            dsimp [c]
-            have h1 : (ε / (I_A + 1) / 2) * I_A = (ε / 2) * (I_A / (I_A + 1)) := by ring
-            rw [h1]
-            have h2 : I_A / (I_A + 1) < 1 := by
-              rw [div_lt_one (by linarith)]; linarith
-            nlinarith
-          rw [abs_sub_comm] at hdist
-          have hhalf_le : ε / 2 ≤
-              (1 / (2 * c)) * (condL2Norm P mH0
-                (idealLsmValue P Φ S φ L N t.succ -
-                 lsmValue Φ S (D_sample M) (evalSample M) φ L N t.succ) ω) ^ 2 := by
-            linarith
-          have hmul_le : c * ε ≤ (condL2Norm P mH0
-              (idealLsmValue P Φ S φ L N t.succ -
-               lsmValue Φ S (D_sample M) (evalSample M) φ L N t.succ) ω) ^ 2 := by
-            have h2c : 0 < 2 * c := by positivity
-            have hrew : (1 / (2 * c)) * (condL2Norm P mH0
-                (idealLsmValue P Φ S φ L N t.succ -
-                 lsmValue Φ S (D_sample M) (evalSample M) φ L N t.succ) ω) ^ 2 =
-                ((condL2Norm P mH0
-                  (idealLsmValue P Φ S φ L N t.succ -
-                   lsmValue Φ S (D_sample M) (evalSample M) φ L N t.succ) ω) ^ 2) / (2 * c) := by
-              ring
-            rw [hrew, le_div_iff₀ h2c] at hhalf_le
-            linarith
-          calc η_thresh = Real.sqrt (c * ε) := rfl
-            _ ≤ Real.sqrt ((condL2Norm P mH0
-                  (idealLsmValue P Φ S φ L N t.succ -
-                   lsmValue Φ S (D_sample M) (evalSample M) φ L N t.succ) ω) ^ 2) :=
-                Real.sqrt_le_sqrt hmul_le
-            _ = condL2Norm P mH0
-                  (idealLsmValue P Φ S φ L N t.succ -
-                   lsmValue Φ S (D_sample M) (evalSample M) φ L N t.succ) ω :=
-                Real.sqrt_sq (condL2Norm_nonneg _ _ _ _)
-        have hZt_rew : Zt = condCostOfCapitalVaR P (H t.castSucc) (η t) α
-            (fun ω ↦ L t ω +
-              ∑ j : Fin (N + 1), β_ideal j * basisVec (Φ s) N (S s.castSucc ω) j) := by
-          dsimp [Zt, β_ideal]
-          rw [← hs, idealLsmValue_step]
-          rfl
-        have hZM_rew : ∀ M : ℕ, ZM M = condCostOfCapitalVaR P (H t.castSucc) (η t) α
-            (fun ω ↦ L t ω +
-              ∑ j : Fin (N + 1), β_samp M ω j * basisVec (Φ s) N (S s.castSucc ω) j) := by
-          intro M
-          have hstep : lsmValue Φ S (D_sample M) (evalSample M) φ L N s.castSucc =
-              fun ω ↦ sampleProjection (Φ s) (S s.castSucc) N M (D_sample M s ω)
-                (fun i ↦ evalSample M s ω i
-                  (φ s (L s + lsmValue Φ S (D_sample M) (evalSample M) φ L N s.succ))) ω :=
-            funext (lsmValue_step Φ S (D_sample M) (evalSample M) φ L N s)
-          dsimp [ZM, β_samp]
-          rw [← hs, hstep]
-          rfl
-        have hfun_eq : (fun M : ℕ ↦ condL2Norm P mH0 (Zt - ZM M)) =
-            fun M : ℕ ↦ condL2Norm P mH0
-              (condCostOfCapitalVaR P (H t.castSucc) (η t) α
-                  (fun ω ↦ L t ω +
-                    ∑ j : Fin (N + 1), β_ideal j * basisVec (Φ s) N (S s.castSucc ω) j) -
-                condCostOfCapitalVaR P (H t.castSucc) (η t) α
-                  (fun ω ↦ L t ω +
-                    ∑ j : Fin (N + 1), β_samp M ω j * basisVec (Φ s) N (S s.castSucc ω) j)) := by
-          ext M ω; rw [hZt_rew, hZM_rew M]
-        have hZM_L2_sum : ∀ M : ℕ,
-            MemLp (fun ω ↦ L t ω +
-              ∑ j : Fin (N + 1), β_samp M ω j * basisVec (Φ s) N (S s.castSucc ω) j) 2 P := by
-          intro M
-          have heq_M : (fun ω ↦ L t ω +
-              ∑ j : Fin (N + 1), β_samp M ω j * basisVec (Φ s) N (S s.castSucc ω) j) =
-              L t + lsmValue Φ S (D_sample M) (evalSample M) φ L N t.succ := by
-            ext ω
-            simp only [Pi.add_apply]
-            dsimp [β_samp]
-            rw [← hs, lsmValue_step Φ S (D_sample M) (evalSample M) φ L N s ω,
-              sampleProjection_apply]
-          rw [heq_M]
-          exact ((hL t).add (hV_lsm_L2 M t.succ)).2
-        have hcont_t : ∀ᵐ ω ∂P, ContinuousAt
-            (fun u ↦ condVaR P (H t.castSucc)
-              (-(fun ω' ↦ L t ω' +
-                ∑ j : Fin (N + 1), β_ideal j * basisVec (Φ s) N (S s.castSucc ω') j)) u ω)
-            α := by
-          convert hcont_all t β_ideal using 6
-          ext ω'
-          simp [ht_lt, hs_eq, hs]
-        rw [hfun_eq]
-        exact tendstoInMeasure_condCostOfCapitalVaR_cashflow_plus_linear_comb
-          (hm0t t) (hH t.castSucc) (hη t) hα N (Φ s) (S s.castSucc)
-          (L t) (hL t).2 hbasis_s
-          β_ideal β_samp (hsample_meas · s) hZM_L2_sum hβ_conv hcont_t
-    obtain ⟨zt, hzt_meas, hzt_eq⟩ := hmarkov_ideal t
-    have hZt_fun : Zt = fun ω ↦ zt (S t.castSucc ω) := hzt_eq
-    have hindep_t : iIndepFun (fun i ω ↦ S_seq i ω t.castSucc) P :=
-      hindep_seq.comp (fun _ X ↦ X t.castSucc) (fun _ ↦ measurable_pi_apply t.castSucc)
-    have hident_t : ∀ i : ℕ,
-        @IdentDistrib Ω Ω (Fin d → ℝ) m0 m0 inferInstance
-          (fun ω ↦ S_seq i ω t.castSucc) (S t.castSucc) P P :=
-      fun i ↦ hident_seq i t.castSucc
-    have hterm_t : ∀ (M : ℕ) (j : Fin (N + 1)),
-        MemLp (fun ω ↦ (idealBeta P (Φ t) (S t.castSucc) N (fun ω' ↦ zt (S t.castSucc ω')) j -
-          sampleOlsBeta (Φ t) N M (D_sample M t ω)
-            (fun i : Fin M ↦ evalSample M t ω i (ZM M)) j) *
-          basisVec (Φ t) N (S t.castSucc ω) j) 2 P := by
-      intro M j
-      have hdiff_eq : (fun ω ↦ (idealBeta P (Φ t) (S t.castSucc) N
-          (fun ω' ↦ zt (S t.castSucc ω')) j -
-          sampleOlsBeta (Φ t) N M (D_sample M t ω)
-            (fun i : Fin M ↦ evalSample M t ω i (ZM M)) j) *
-          basisVec (Φ t) N (S t.castSucc ω) j) =
-          (fun ω ↦ idealBeta P (Φ t) (S t.castSucc) N (fun ω' ↦ zt (S t.castSucc ω')) j *
-            basisVec (Φ t) N (S t.castSucc ω) j) -
-          (fun ω ↦ sampleOlsBeta (Φ t) N M (D_sample M t ω)
-            (fun i : Fin M ↦ evalSample M t ω i (ZM M)) j *
-            basisVec (Φ t) N (S t.castSucc ω) j) := by
-        ext ω; simp only [Pi.sub_apply]; ring
-      rw [hdiff_eq]
-      exact ((hbasis_L2 t j).2.const_mul _).sub (hsample_prod_L2 M t j).2
-    have hstab_t := (tendstoInMeasure_sampleProjection_of_iIndep (Φ t) (S t.castSucc) N
-      zt hzt_meas ZM (fun i ω ↦ S_seq i ω t.castSucc)
-      (fun M ω i ↦ evalSample M t ω i (ZM M)) hindep_t hident_t
-      (hbasis_meas t) (fun j ↦ (hbasis_L2 t j).2) (hZt_fun ▸ hZt_L2.2) hmH0 (hmFut t)
-      (hgram_pos t) (fun M j ↦ hsample_meas M t j) hterm_t
-      (fun M i ↦ by
-        have hstep_i := hcond_mom_step M t zt hzt_eq i
-        rw [hzt_eq] at hstep_i
-        exact hstep_i)
-      (fun M ↦ by
-        have hfut := hZM_fut M t
-        rw [hzt_eq] at hfut
-        exact hfut)
-      (hZt_fun ▸ hZ_tend)).2
-    have hstep_eq : ∀ M : ℕ,
-        idealLsmValue P Φ S φ L N t.castSucc -
-          lsmValue Φ S (D_sample M) (evalSample M) φ L N t.castSucc =
-        idealProjection P (Φ t) (S t.castSucc) N (fun ω ↦ zt (S t.castSucc ω)) -
-          fun ω ↦ sampleProjection (Φ t) (S t.castSucc) N M (D_sample M t ω)
-            (fun i : Fin M ↦ evalSample M t ω i (ZM M)) ω := by
-      intro M; ext ω
-      simp only [Pi.sub_apply, idealLsmValue_step, lsmValue_step, Zt, ZM, hZt_fun, D_sample]
-    convert hstab_t using 2
-    ext ω
-    exact congrArg (condL2Norm P mH0 · ω) (hstep_eq _)
+        atTop 0 :=
+  tendstoInMeasure_condL2Norm_idealLsmValue_var_sub_lsmValue_byStep
+    Φ S S_seq evalSample η hη hα L (fun _ ↦ N) hindep_seq hident_seq hm0t hH hmH0
+    mFuture hmFut hindep_SH0 hS_meas hL hbasis_L2 hbasis_meas hgram_pos hmarkov_ideal
+    hsample_meas hsample_prod_L2 hcond_mom_step hZM_fut
+    fun t ht v ↦ by simpa [ht] using hcont_all t v
 
 end VaRLsmTheorem3
 

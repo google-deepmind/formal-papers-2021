@@ -49,9 +49,9 @@ and valuation identities for divided logarithmic powers `X^k / k!` and `(-X)^k /
 
 ## Source correspondence
 
-* `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, `\label{subsecshidenonce}`,
-  `\label{thzerofct}`, `\label{eqdefyyti}`, `\label{eqdefhhti}`): formal logarithmic-Laurent
-  solutions, valuation orders, and local derivations at finite points and at `∞`.
+* `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Section 2.3 (Theorem 3) and Section 4.5,
+  lines 569–596 and 1684–1695): formal logarithmic-Laurent solutions, valuation orders, and
+  local derivations at finite points and at `∞`.
 
 ## Formalization notes
 

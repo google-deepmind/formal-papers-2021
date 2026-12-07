@@ -10,18 +10,18 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
-public import Mathlib.Analysis.SpecialFunctions.Stirling
 public import Papers.arxiv_2105_07700.LegendrePolytope
 
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Stirling
 import Mathlib.Data.Nat.Choose.Vandermonde
 
 /-!
 # Central Binomial Upper Bound on $\chi_n(t)$ and Asymptotic Ratio Bound
 
-Supporting inequalities for Section 3 (eq. `\label{est_norm_P_via_chi_n}`) of Mikhail Nevskii,
+Supporting inequalities for Section 3 (Eq. (11)) of Mikhail Nevskii,
 *On Properties of a Regular Simplex Inscribed into a Ball* (`arXiv:2105.07700`):
 
 * `stdLegendre_le_centralBinom_mul_pow`: $\chi_n(t) \le \frac{1}{2^n}\binom{2n}{n} t^n$ for
@@ -31,11 +31,11 @@ Supporting inequalities for Section 3 (eq. `\label{est_norm_P_via_chi_n}`) of Mi
 
 ## Source correspondence
 
-* Section 3 (`\label{nev_s3}`, eq. `\label{est_norm_P_via_chi_n}`).
+* Section 3, Eq. (11).
 
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -212,6 +212,12 @@ theorem stdLegendre_le_centralBinom_mul_pow (n : ℕ) {t : ℝ} (ht : 1 ≤ t) :
 /-- Nevskii's universal constant $C = \frac{\pi^{1/3}}{\sqrt{12e}\cdot 3^{1/6}} \approx 0.2135$. -/
 def nevskiiConst : ℝ :=
   Real.pi ^ (1 / 3 : ℝ) / (Real.sqrt (12 * Real.exp 1) * (3 : ℝ) ^ (1 / 6 : ℝ))
+
+/-- Definitional unfolding of `nevskiiConst`. -/
+theorem nevskiiConst_def :
+    nevskiiConst =
+      Real.pi ^ (1 / 3 : ℝ) / (Real.sqrt (12 * Real.exp 1) * (3 : ℝ) ^ (1 / 6 : ℝ)) := by
+  unfold nevskiiConst; rfl
 
 theorem nevskiiConst_pos : 0 < nevskiiConst := by
   unfold nevskiiConst

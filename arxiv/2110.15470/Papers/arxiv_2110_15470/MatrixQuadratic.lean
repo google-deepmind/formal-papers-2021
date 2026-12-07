@@ -55,7 +55,7 @@ line 329).
 None.
 -/
 
-@[expose] public section
+public section
 
 open scoped ComplexOrder InnerProductSpace Matrix
 
@@ -65,7 +65,7 @@ section MatrixQuadraticExample
 
 /-- The quadratic form `(1 / 2) * ⟪x, Matrix.toEuclideanLin Q x⟫_ℝ` (`(1 / 2) * xᵀ Q x`) associated
 with a `d × d` real matrix `Q` on `EuclideanSpace ℝ (Fin d)`. -/
-noncomputable def matrixQuadForm {d : ℕ} (Q : Matrix (Fin d) (Fin d) ℝ)
+@[expose] noncomputable def matrixQuadForm {d : ℕ} (Q : Matrix (Fin d) (Fin d) ℝ)
     (x : EuclideanSpace ℝ (Fin d)) : ℝ :=
   (1 / 2) * ⟪x, Matrix.toEuclideanLin Q x⟫_ℝ
 
@@ -94,7 +94,7 @@ theorem matrixQuadForm_eq_dotProduct {d : ℕ} (Q : Matrix (Fin d) (Fin d) ℝ)
 
 /-- The smallest eigenvalue `λ_min(Q)` of a positive semidefinite `d × d` real matrix `Q`
 (`d > 0`). -/
-noncomputable def minEigenvalue {d : ℕ} [NeZero d] {Q : Matrix (Fin d) (Fin d) ℝ}
+@[expose] noncomputable def minEigenvalue {d : ℕ} [NeZero d] {Q : Matrix (Fin d) (Fin d) ℝ}
     (hQ : Q.PosSemidef) : ℝ :=
   Finset.univ.inf' Finset.univ_nonempty hQ.isHermitian.eigenvalues
 

@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2111.05545"
     source_category: "arxiv"
     arxiv: "2111.05545"
+    arxiv_version: "v1"
     submitted_date: "2022-09-01"
     doi: "10.1016/j.tcs.2022.06.021"
 

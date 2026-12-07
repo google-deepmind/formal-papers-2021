@@ -1,5 +1,7 @@
 # Functional Relations for Hyperbolic Cosecant Series (`arXiv:2102.08676`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of M. Buzzegoli, *Functional relations for hyperbolic cosecant series* (`arXiv:2102.08676`, `arXiv:2102.08676v1`).
 
 All definitions, intermediate lemmas, propositions, theorems, corollaries, explicit low-order evaluations, and statement-discrepancy counterexamples are formalized in `namespace Papers.arxiv_2102_08676` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no external megatheorems and no conditional conjecture hypotheses.

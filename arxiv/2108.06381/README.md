@@ -1,13 +1,15 @@
-# Political Districting without Geography (`arXiv:2108.06381v1`)
+# Political Districting without Geography (`arXiv:2108.06381v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Gerdus Benadè, Nam Ho-Nguyen, and J. N. Hooker, *Political districting
-without geography* (`arXiv:2108.06381v1`, 2021).
+without geography* (`arXiv:2108.06381v2`, 2021).
 
 ## Formalization Notes
 
 The notes below record two minor statement discrepancies identified while formalizing Gerdus
 Benadè, Nam Ho-Nguyen, and J. N. Hooker, *Political districting without geography*
-(`arXiv:2108.06381v1`, `main.tex`).
+(`arXiv:2108.06381v2`, `main.tex`).
 
 ### 1. Strict-Majority Control Threshold in Proposition 3 (`main.tex`, lines 726–727)
 
@@ -58,7 +60,7 @@ Benadè, Nam Ho-Nguyen, and J. N. Hooker, *Political districting without geograp
 - **Title**: *Political districting without geography*
 - **Author(s)**: Gerdus Benade, Nam Ho-Nguyen, J. N. Hooker
 - **Copyright**: Copyright © 2021 Gerdus Benade, Nam Ho-Nguyen, J. N. Hooker (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.06381 (`arXiv:2108.06381v1`); arXiv physics.soc-ph (2021)
+- **Source**: https://arxiv.org/abs/2108.06381 (`arXiv:2108.06381v2`); arXiv physics.soc-ph (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -67,7 +69,7 @@ Benadè, Nam Ho-Nguyen, and J. N. Hooker, *Political districting without geograp
 
 This formalization covers all definitions, algebraic identities, propositions (`Proposition 1`
 through `Proposition 8`), tables (`Table 1` and `Table 2`), figures (`Figure 1`), and numerical
-examples from `main.tex` (`arXiv:2108.06381v1`). All declarations
+examples from `main.tex` (`arXiv:2108.06381v2`). All declarations
 are isolated inside `namespace Papers.arxiv_2108_06381` and proved unconditionally under standard
 Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero custom
 axioms.

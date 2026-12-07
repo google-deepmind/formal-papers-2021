@@ -56,7 +56,7 @@ This module formalizes Eq. (9), Corollary 3.1, and Remark 3.1 of Hu, Li, and Li
   assumption.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 

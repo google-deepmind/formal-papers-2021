@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Noah Shutty, Mary Wootters, "Low-bandwidth
-   recovery of linear functions of Reed-Solomon-encoded data", arXiv:2107.11847 (v1),
+   recovery of linear functions of Reed-Solomon-encoded data", arXiv:2107.11847 (v3),
    https://arxiv.org/abs/2107.11847, DOI: https://doi.org/10.4230/LIPIcs.ITCS.2022.117. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -19,7 +19,7 @@ public import Papers.arxiv_2107_11847.MainScheme
 # Shortened Reed–Solomon Codes, Asymptotic Theorem, and Non-Vacuity Witnesses
 
 This module completes Section 5 (`proofs.tex`) and Section 1 (`intro.tex`) of Shutty and Wootters
-(*Low-bandwidth recovery of linear functions of Reed-Solomon-encoded data*, `arXiv:2107.11847v1`):
+(*Low-bandwidth recovery of linear functions of Reed-Solomon-encoded data*, `arXiv:2107.11847v3`):
 
 1. **Shortened Reed–Solomon codes (`exists_faultTolerantEvaluationScheme_shortened`,
    Remark 8, `proofs.tex:89-94`)**: extends Theorem 13 from full-length `n = Q`

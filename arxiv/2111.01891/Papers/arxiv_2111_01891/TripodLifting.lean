@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jayadev S. Athreya, David Aulicino, Harry
-   Richman, "Counting Tripods on the Torus", arXiv:2111.01891v7,
+   Richman, "Counting Tripods on the Torus", arXiv:2111.01891v1,
    https://arxiv.org/abs/2111.01891, DOI: https://doi.org/10.1007/s40598-022-00216-z. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -40,7 +40,7 @@ rigidity along `torusMk Λ` and basic quotient invariants (`length`, `tripodPoin
 ## Source correspondence
 
 Formalizes `\label{sec:intro}`, `\label{def:tripod}`, and `\label{sec:lifting}` of
-`Tripods_on_the_Torus_v7.tex` (`arXiv:2111.01891v7`).
+`Tripods_on_the_Torus_v7.tex` (`arXiv:2111.01891v1`).
 
 ## Source notes
 

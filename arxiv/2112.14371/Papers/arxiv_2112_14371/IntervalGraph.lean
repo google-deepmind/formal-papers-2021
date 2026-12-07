@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Seyed Ahmad Mojallal, Ji-Hwan Jung, Gi-Sang
    Cheon, Suh-Ryung Kim, Bumtle Kang, "Structural properties of Toeplitz graphs",
-   arXiv:2112.14371, https://arxiv.org/abs/2112.14371. Original paper copyright (c) 2021 the
+   arXiv:2112.14371v1, https://arxiv.org/abs/2112.14371v1. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,77 +21,79 @@ import TauCeti.Combinatorics.SimpleGraph.CycleGraph
 # Interval Graphs and Closed-Interval Representations
 
 Foundational definitions and chordality theorem for real interval graphs used in the formalization
-of `arXiv:2112.14371`:
+of `arXiv:2112.14371v1`:
 
-1. `SimpleGraph.IsIntervalRepr`: representation of `G : SimpleGraph V` as the intersection graph
+1. `IsIntervalRepr`: representation of `G : SimpleGraph V` as the intersection graph
    of a family of nonempty order-connected subsets (intervals) of `ℝ`.
-2. `SimpleGraph.IsClosedIntervalRepr`: representation of `G` by closed real intervals
+2. `IsClosedIntervalRepr`: representation of `G` by closed real intervals
    `[l v, r v]`, together with the endpoint overlap criterion `isClosedIntervalRepr_iff_max_le_min`.
-3. `SimpleGraph.IsIntervalGraph`: existence of a real interval representation, implied by
+3. `IsIntervalGraph`: existence of a real interval representation, implied by
    `IsClosedIntervalRepr.isIntervalGraph`.
-4. `SimpleGraph.IsIntervalGraph.isChordal`: every interval graph is chordal (no induced cycle of
+4. `IsIntervalGraph.isChordal`: every interval graph is chordal (no induced cycle of
    length `≥ 4`).
 -/
 
-@[expose] public section
+public section
 
-namespace SimpleGraph
+namespace Papers.arxiv_2112_14371
+
+open SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V}
 
 /-- A family `I : V → Set ℝ` is an **interval representation** of `G` if each `I v` is a nonempty
 order-connected subset (interval) of `ℝ`, and distinct vertices `u ≠ v` are adjacent in `G` iff
 `I u ∩ I v` is nonempty. -/
-def IsIntervalRepr (G : SimpleGraph V) (I : V → Set ℝ) : Prop :=
+@[expose] def IsIntervalRepr (G : SimpleGraph V) (I : V → Set ℝ) : Prop :=
   (∀ v, (I v).Nonempty ∧ Set.OrdConnected (I v)) ∧
     ∀ u v, u ≠ v → (G.Adj u v ↔ (I u ∩ I v).Nonempty)
 
-/-- Definitional expansion of `SimpleGraph.IsIntervalRepr`. -/
+/-- Definitional expansion of `IsIntervalRepr`. -/
 lemma isIntervalRepr_def (G : SimpleGraph V) (I : V → Set ℝ) :
-    G.IsIntervalRepr I =
+    IsIntervalRepr G I =
       ((∀ v, (I v).Nonempty ∧ Set.OrdConnected (I v)) ∧
         ∀ u v, u ≠ v → (G.Adj u v ↔ (I u ∩ I v).Nonempty)) := rfl
 
 /-- Endpoint pair `l r : V → ℝ` is a **closed-interval representation** of `G` if `l v ≤ r v` for
 every `v` and distinct vertices `u ≠ v` are adjacent iff `Set.Icc (l u) (r u)` and
 `Set.Icc (l v) (r v)` intersect. -/
-def IsClosedIntervalRepr (G : SimpleGraph V) (l r : V → ℝ) : Prop :=
+@[expose] def IsClosedIntervalRepr (G : SimpleGraph V) (l r : V → ℝ) : Prop :=
   (∀ v, l v ≤ r v) ∧
     ∀ u v, u ≠ v → (G.Adj u v ↔ (Set.Icc (l u) (r u) ∩ Set.Icc (l v) (r v)).Nonempty)
 
-/-- Definitional expansion of `SimpleGraph.IsClosedIntervalRepr`. -/
+/-- Definitional expansion of `IsClosedIntervalRepr`. -/
 lemma isClosedIntervalRepr_def (G : SimpleGraph V) (l r : V → ℝ) :
-    G.IsClosedIntervalRepr l r =
+    IsClosedIntervalRepr G l r =
       ((∀ v, l v ≤ r v) ∧
         ∀ u v, u ≠ v → (G.Adj u v ↔ (Set.Icc (l u) (r u) ∩ Set.Icc (l v) (r v)).Nonempty)) := rfl
 
 /-- Endpoint characterization of `IsClosedIntervalRepr`: closed intervals `[l u, r u]` and
 `[l v, r v]` intersect iff `max (l u) (l v) ≤ min (r u) (r v)`. -/
 theorem isClosedIntervalRepr_iff_max_le_min {l r : V → ℝ} :
-    G.IsClosedIntervalRepr l r ↔
+    IsClosedIntervalRepr G l r ↔
       (∀ v, l v ≤ r v) ∧ ∀ u v, u ≠ v → (G.Adj u v ↔ max (l u) (l v) ≤ min (r u) (r v)) := by
   simp only [IsClosedIntervalRepr, Set.Icc_inter_Icc, Set.nonempty_Icc]
 
 /-- Every closed-interval representation yields an interval representation. -/
-theorem IsClosedIntervalRepr.isIntervalRepr {l r : V → ℝ} (h : G.IsClosedIntervalRepr l r) :
-    G.IsIntervalRepr (fun v ↦ Set.Icc (l v) (r v)) :=
+theorem IsClosedIntervalRepr.isIntervalRepr {l r : V → ℝ} (h : IsClosedIntervalRepr G l r) :
+    IsIntervalRepr G (fun v ↦ Set.Icc (l v) (r v)) :=
   ⟨fun v ↦ ⟨Set.nonempty_Icc.mpr (h.1 v), Set.ordConnected_Icc⟩, h.2⟩
 
 /-- A simple graph `G` is an **interval graph** if it admits a real interval representation. -/
-def IsIntervalGraph (G : SimpleGraph V) : Prop :=
-  ∃ I : V → Set ℝ, G.IsIntervalRepr I
+@[expose] def IsIntervalGraph (G : SimpleGraph V) : Prop :=
+  ∃ I : V → Set ℝ, IsIntervalRepr G I
 
-/-- Definitional expansion of `SimpleGraph.IsIntervalGraph`. -/
+/-- Definitional expansion of `IsIntervalGraph`. -/
 lemma isIntervalGraph_def (G : SimpleGraph V) :
-    G.IsIntervalGraph = ∃ I : V → Set ℝ, G.IsIntervalRepr I := rfl
+    IsIntervalGraph G = ∃ I : V → Set ℝ, IsIntervalRepr G I := rfl
 
 /-- Any graph admitting a closed-interval representation is an interval graph. -/
-theorem IsClosedIntervalRepr.isIntervalGraph {l r : V → ℝ} (h : G.IsClosedIntervalRepr l r) :
-    G.IsIntervalGraph :=
+theorem IsClosedIntervalRepr.isIntervalGraph {l r : V → ℝ} (h : IsClosedIntervalRepr G l r) :
+    IsIntervalGraph G :=
   ⟨fun v ↦ Set.Icc (l v) (r v), h.isIntervalRepr⟩
 
-private lemma isIntervalRepr_neg {I : V → Set ℝ} (hI : G.IsIntervalRepr I) :
-    G.IsIntervalRepr (fun v ↦ Neg.neg '' I v) := by
+private lemma isIntervalRepr_neg {I : V → Set ℝ} (hI : IsIntervalRepr G I) :
+    IsIntervalRepr G (fun v ↦ Neg.neg '' I v) := by
   refine ⟨fun v ↦ ⟨(hI.1 v).1.image _, ⟨?_⟩⟩, fun u v huv ↦ ?_⟩
   · rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ x hx
     refine ⟨-x, (hI.1 v).2.out hb ha ⟨le_neg.mp hx.2, neg_le.mp hx.1⟩, neg_neg x⟩
@@ -135,7 +137,7 @@ private lemma cycleGraph_adj_last_zero {L : ℕ} (hL : 4 ≤ L) :
   exact heq ▸ TauCeti.cycleGraph_adj_add_one (by omega) ⟨L - 1, by omega⟩
 
 private lemma not_cycleGraph_embedding_of_isIntervalRepr {L : ℕ} (hL : 4 ≤ L)
-    (f : cycleGraph L ↪g G) {I : V → Set ℝ} (hI : G.IsIntervalRepr I) : False := by
+    (f : cycleGraph L ↪g G) {I : V → Set ℝ} (hI : IsIntervalRepr G I) : False := by
   have hJ_adj : ∀ {i j : Fin L}, i ≠ j → ((I (f i) ∩ I (f j)).Nonempty ↔ (cycleGraph L).Adj i j) :=
     fun {i j} hij ↦ (hI.2 (f i) (f j) (f.injective.ne hij)).symm.trans f.map_rel_iff'
   let v₀ : Fin L := ⟨0, by omega⟩
@@ -210,9 +212,9 @@ private lemma not_cycleGraph_embedding_of_isIntervalRepr {L : ℕ} (hL : 4 ≤ L
   exact Set.disjoint_left.mp hdisj02 ((hI.1 (f v₀)).2.out hy0 hz0 ⟨hyx.le, hxz.le⟩) hx2
 
 /-- Every real interval graph is chordal. -/
-theorem IsIntervalGraph.isChordal (hG : G.IsIntervalGraph) : G.IsChordal := by
+theorem IsIntervalGraph.isChordal (hG : IsIntervalGraph G) : G.IsChordal := by
   rcases hG with ⟨I, hI⟩
   rw [isChordal_iff_forall_isEmpty_cycleGraph_embedding]
   exact fun L hL ↦ ⟨fun f ↦ not_cycleGraph_embedding_of_isIntervalRepr hL f hI⟩
 
-end SimpleGraph
+end Papers.arxiv_2112_14371

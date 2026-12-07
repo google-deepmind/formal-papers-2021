@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Florent Ygouf, "Isoperiodic Dynamics in
-   Rank 1 Affine Invariant Orbifolds", arXiv:2101.01436, https://arxiv.org/abs/2101.01436, DOI:
+   Rank 1 Affine Invariant Orbifolds", arXiv:2101.01436v1, https://arxiv.org/abs/2101.01436v1, DOI:
    https://doi.org/10.1093/imrn/rnab153. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -21,7 +21,7 @@ import PaperLib.Dynamics.HomogeneousTeichmullerRigidity.SpinOppenheim
 Concrete intended-domain inhabitation and separation witnesses under standard Lean axioms for the
 foliation predicates and both branches of Theorem A in Florent Ygouf,
 *Isoperiodic dynamics in rank 1 affine invariant orbifolds*
-(`isoperiodic_in_rank_1.tex`, `arXiv:2101.01436`):
+(`isoperiodic_in_rank_1.tex`, `arXiv:2101.01436v1`):
 
 - Positive and negative witnesses for `IsFoliationErgodic` on `Bool` with
   `ProbabilityTheory.symmetricBoolMeasure`.
@@ -46,14 +46,14 @@ foliation predicates and both branches of Theorem A in Florent Ygouf,
 ## Source correspondence
 
 - Joint non-vacuity and branch separation witnesses for Theorem A of
-  `isoperiodic_in_rank_1.tex` (`arXiv:2101.01436`).
+  `isoperiodic_in_rank_1.tex` (`arXiv:2101.01436v1`).
 
 ## Formalization notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -111,6 +111,7 @@ theorem nontrivial_unitAreaTorusStratum : Nontrivial UnitAreaTorusStratum := by
   exact hnot_int ⟨γ.1 0 1, h01⟩
 
 /-- Product leaf foliation `{x} ×ˢ Set.univ` on `UnitAreaTorusStratum × UnitAreaTorusStratum`. -/
+@[expose]
 def unitAreaTorusStratumProdLeaf (p : UnitAreaTorusStratum × UnitAreaTorusStratum) :
     Set (UnitAreaTorusStratum × UnitAreaTorusStratum) :=
   {p.1} ×ˢ Set.univ

@@ -1,10 +1,12 @@
-# A Tutorial on Asymptotic Properties of Regularized Least Squares Estimator for Finite Impulse Response Model (`arXiv:2112.10319v1`)
+# A Tutorial on Asymptotic Properties of Regularized Least Squares Estimator for Finite Impulse Response Model (`arXiv:2112.10319v2`)
 
-Lean 4 formalization of Ju, Chen, Mu, and Ljung (*A Tutorial on Asymptotic Properties of Regularized Least Squares Estimator for Finite Impulse Response Model*, `arXiv:2112.10319v1`), developed under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero custom axioms and zero `sorry`s.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Ju, Chen, Mu, and Ljung (*A Tutorial on Asymptotic Properties of Regularized Least Squares Estimator for Finite Impulse Response Model*, `arXiv:2112.10319v2`), developed under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero custom axioms and zero `sorry`s.
 
 ## Formalization Notes
 
-All notes below refer to the compiled LaTeX source of `arXiv:2112.10319v1` (`Tutorial_ls_estimator.tex`, up to `\end{document}`, excluding commented-out text).
+All notes below refer to the compiled LaTeX source of `arXiv:2112.10319v2` (`Tutorial_ls_estimator.tex`, up to `\end{document}`, excluding commented-out text).
 
 1. **Section IV, Theorem 7 Part 2**:
    - *Source text*: States `"such that \|\hat{S}^{-1}\|_F < \|P^{-1}\|_F is bounded"`, using strict inequality `<` and omitting the hypothesis that $\hat{\eta}_N \in \widetilde{\Omega}$ eventually almost surely (which is explicitly required in Lemma B.17).
@@ -19,7 +21,7 @@ All notes below refer to the compiled LaTeX source of `arXiv:2112.10319v1` (`Tut
 3. **Appendix B, Lemma B.27**:
    - *Source text*: Assumes only the prefix-sum bound $\mathbb{E}[(\sum_{t=1}^N \tilde{s}(t))^2] \le C_s N$, while the proof applies a uniform bound to shifted block sums $\sum_{t = N^2 + 1}^{k_N} \tilde{s}(t)$ and treats the random maximizer $k_N \in [N^2, (N+1)^2]$ as deterministic inside the expectation.
    - *Counterexample*: `FIRLeastSquares.exists_prefix_sum_sq_le_not_tendstoAE_avg_zero` in [`StochasticBounds.lean`](Papers/arxiv_2112_10319/StochasticBounds.lean) constructs zero-mean $L^2$ random variables satisfying $\mathbb{E}[(\sum_{t=1}^N s_t)^2] \le N$ for all $N \ge 1$ whose sample averages $N^{-1} \sum_{t=1}^N s_t$ fail to converge almost surely to $0$.
-   - *Repaired formalization*: Formalized under the uniform shifted-block second-moment hypothesis $\mathbb{E}[(\sum_{t=M+1}^{M+N} \tilde{s}(t))^2] \le C_s N$ (`tendstoAE_avg_zero_of_shifted_sum_sq_le` and `tendstoAE_avg_zero_of_shifted_sum_sq_le_int` in [`StochasticBounds.lean`](Papers/arxiv_2112_10319/StochasticBounds.lean)), verified to hold for all applications in `arXiv:2112.10319v1` via the shift-invariant Lemma B.25 bounds (`FilteredNoiseMoments.lean`).
+   - *Repaired formalization*: Formalized under the uniform shifted-block second-moment hypothesis $\mathbb{E}[(\sum_{t=M+1}^{M+N} \tilde{s}(t))^2] \le C_s N$ (`tendstoAE_avg_zero_of_shifted_sum_sq_le` and `tendstoAE_avg_zero_of_shifted_sum_sq_le_int` in [`StochasticBounds.lean`](Papers/arxiv_2112_10319/StochasticBounds.lean)), verified to hold for all applications in `arXiv:2112.10319v2` via the shift-invariant Lemma B.25 bounds (`FilteredNoiseMoments.lean`).
 
 4. **Appendix B, Lemma B.28**:
    - *Source text*: States $\mathbb{E}\|X\|_2^{2+\delta} \le C_{\beta\gamma}$ for $X_i = \beta_i \gamma_i - \mathbb{E}[\beta_i \gamma_i]$ assuming only bounded $(4+\delta)$-th moments of $\beta_i$ and $\gamma_i$ without independence, whereas eq. (B.21) uses $\mathbb{E}|\beta_i \gamma_i|^{2+\delta} \le [\mathbb{E}|\beta_i|^{4+2\delta} \mathbb{E}|\gamma_i|^{4+2\delta}]^{1/2}$.
@@ -46,7 +48,7 @@ All notes below refer to the compiled LaTeX source of `arXiv:2112.10319v1` (`Tut
 - **Title**: *Tutorial on Asymptotic Properties of Regularized Least Squares Estimator for Finite Impulse Response Model* (printed in `Tutorial_ls_estimator.tex` as *A Tutorial on Asymptotic Properties of Regularized Least Squares Estimator for Finite Impulse Response Model*)
 - **Author(s)**: Yue Ju, Tianshi Chen, Biqiang Mu, Lennart Ljung
 - **Copyright**: Copyright © 2021 Yue Ju, Tianshi Chen, Biqiang Mu, Lennart Ljung (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.10319 (`arXiv:2112.10319v1`, 2021-12-19); arXiv math.ST (2021)
+- **Source**: https://arxiv.org/abs/2112.10319 (`arXiv:2112.10319v2`, 2021-12-19); arXiv math.ST (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -54,7 +56,7 @@ All notes below refer to the compiled LaTeX source of `arXiv:2112.10319v1` (`Tut
 ## Scope & Summary
 
 - **Axiom foundation**: All declarations in `Papers.arxiv_2112_10319` are proved strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), verified by `lake exe axioms`.
-- **Compiled TeX fidelity**: Every formalizable definition, standing assumption, remark, theorem, and lemma compiled in `Tutorial_ls_estimator.tex` (`arXiv:2112.10319v1`) is formalized in `namespace Papers.arxiv_2112_10319.FIRLeastSquares`, covering:
+- **Compiled TeX fidelity**: Every formalizable definition, standing assumption, remark, theorem, and lemma compiled in `Tutorial_ls_estimator.tex` (`arXiv:2112.10319v2`) is formalized in `namespace Papers.arxiv_2112_10319.FIRLeastSquares`, covering:
   - **Section I & III Setup & Assumptions 1–5** (`Section I`, `eqs. (1)–(7)`, Assumptions 1–3; `Section III`, Assumptions 4–5): pre-windowed FIR design matrix $\Phi$ (`firDesignMatrix`, $u(t) = 0$ for $t < 0$) and stationary FIR design matrix $\Phi_{\mathrm{stat}}$ (`stationaryDesignMatrix`), OLS estimator `lsEstimator` and residual variance estimator `lsNoiseVarEstimator`, Toeplitz input covariance $\Sigma$ (`inputCovMatrix`), standing process assumptions (`IsFIRInputProcess`, `IsFIRNoiseProcess`, `IsIndependentFIRInputNoise`, `HasBoundedEighthMoments`, `HasBoundedSixteenthMoments`), and Remark 1 Gaussian moment witnesses.
   - **Section II Theorems 1–3**: building-block a.s. convergence, Kronecker second-moment limit, explicit Bartlett covariance $C_\Gamma$, joint Gaussian CLT, and Gaussian covariance identities (`Theorem 1`, eqs. (9)–(21b)); OLS parameter and noise-variance a.s. consistency and joint asymptotic normality (`Theorem 2`, eqs. (22)–(26)); and all seven $O_p(\cdot)$ boundedness-in-probability rates (`Theorem 3`, eqs. (27)–(33)), for both pre-windowed and stationary designs.
   - **Section III Theorems 4–6**: finite-$N$ uniform polynomial decay rates for $\mathbb{E}\|\Phi^\top V / N\|_2^4 \le \widetilde{M} N^{-2}$, $\mathbb{E}\|\Phi^\top V / N\|_2^8 \le \widetilde{M} N^{-4}$, $\mathbb{E}\|\Phi^\top \Phi / N - \Sigma\|_F^4 \le \widetilde{M} N^{-2}$, $\mathbb{E}|V^\top V / N - \sigma^2|^4 \le \widetilde{M} N^{-2}$, $\mathbb{E}\|\Phi^\top \Phi / N - \Sigma\|_F^8 \le \widetilde{M} N^{-4}$, and $\mathbb{E}|V^\top V / N - \sigma^2|^8 \le \widetilde{M} N^{-4}$, for both design matrices.

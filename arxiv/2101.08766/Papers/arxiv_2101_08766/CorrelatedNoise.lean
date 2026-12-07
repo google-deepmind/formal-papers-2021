@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bastien Marguet, Elisabeth Agoritsas,
    Léonie Canet, Vivien Lecomte, "Supersymmetries in non-equilibrium Langevin dynamics",
-   arXiv:2101.08766 (v1), https://arxiv.org/abs/2101.08766, DOI:
+   arXiv:2101.08766 (v4), https://arxiv.org/abs/2101.08766, DOI:
    https://doi.org/10.1103/PhysRevE.104.044120. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -23,7 +23,7 @@ import Papers.arxiv_2101_08766.WitnessEvaluators
 /-!
 # Correlated White Noise Supersymmetries and Modified FDRs
 
-Formalization of Section 6 (`arXiv:2101.08766v1`): correlated additive white noise with
+Formalization of Section 6 (`arXiv:2101.08766v4`): correlated additive white noise with
 symmetric invertible matrix $D$, $\mathrm{BRST}$ (Footnote 7), $\mathrm{PS}_{1,2}$, and
 $\mathrm{PS}_{\mathrm{OM}}$ invariances, and discrete-time Berezin–Lebesgue modified
 fluctuation-dissipation relations (Eqs. 29–30), under standard Lean axioms.

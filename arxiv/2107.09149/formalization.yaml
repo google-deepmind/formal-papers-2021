@@ -14,17 +14,17 @@ sources:
     authors:
       - "Faqruddin Ali Azam"
       - "Edward Richmond"
-    id: "https://arxiv.org/abs/2107.09149v3"
+    id: "https://arxiv.org/abs/2107.09149v1"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2023
-    url: "https://arxiv.org/abs/2107.09149v3"
+    url: "https://arxiv.org/abs/2107.09149v1"
     source_category: "arxiv"
     arxiv: "2107.09149"
-    arxiv_version: "v3"
+    arxiv_version: "v1"
     doi: "https://doi.org/10.37236/11407"
     submitted_date: "2021-07-19"
 

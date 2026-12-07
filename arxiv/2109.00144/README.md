@@ -1,13 +1,15 @@
 # Hitting Distribution of a Correlated Planar Brownian Motion in a Disk
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Manfred Marvin Marchione and Enzo Orsingher**, *Hitting distribution of a
-correlated planar Brownian motion in a disk*, `arXiv:2109.00144v1` (2021).
+correlated planar Brownian motion in a disk*, `arXiv:2109.00144v3` (2021).
 
 ## Formalization Notes
 
 The notes below record statement-level discrepancies identified while formalizing Manfred Marvin
 Marchione and Enzo Orsingher, *Hitting distribution of a correlated planar Brownian motion in a
-disk*, `arXiv:2109.00144v1` (DOI: `10.3390/math10040536`, licensed under CC BY 4.0; see
+disk*, `arXiv:2109.00144v3` (DOI: `10.3390/math10040536`, licensed under CC BY 4.0; see
 `Papers/arxiv_2109_00144/README.md` for full source and attribution details). Routine formalization
 hypotheses (such as $R > 0$, $\rho \in (-1, 1) \setminus \{0\}$ for a non-degenerate canonical
 ellipse $0 < b < a$, and continuity/$2\pi$-periodicity of the boundary function $h$) are stated
@@ -15,7 +17,7 @@ explicitly in the Lean signatures without being treated as formalization notes.
 
 ---
 
-### 1. Section 4, Theorem 3 (``, `MarchioneOrsingherManuscript.tex` lines 280–283, `arXiv:2109.00144v1`)
+### 1. Section 4, Theorem 3 (``, `MarchioneOrsingherManuscript.tex` lines 280–283, `arXiv:2109.00144v3`)
 
 - **Source statement (`MarchioneOrsingherManuscript.tex`, lines 280–283)**:
   In Theorem 3 (``), the solution of the elliptic-coordinate Dirichlet problem
@@ -72,7 +74,7 @@ explicitly in the Lean signatures without being treated as formalization notes.
 
 ---
 
-### 2. Section 5, Angular Inversion Formula (``, `MarchioneOrsingherManuscript.tex` line 332, `arXiv:2109.00144v1`)
+### 2. Section 5, Angular Inversion Formula (``, `MarchioneOrsingherManuscript.tex` line 332, `arXiv:2109.00144v3`)
 
 - **Source statement (`MarchioneOrsingherManuscript.tex`, line 332)**:
   For $(w, z)$ given by Ghizzetti's transformation (``, line 141, with
@@ -105,7 +107,7 @@ explicitly in the Lean signatures without being treated as formalization notes.
 - **Title**: *Hitting distribution of a correlated planar Brownian motion in a disk*
 - **Author(s)**: Manfred Marvin Marchione, Enzo Orsingher
 - **Copyright**: Copyright © 2021 Manfred Marvin Marchione, Enzo Orsingher (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.00144 (`arXiv:2109.00144v1`); DOI: https://doi.org/10.3390/math10040536; arXiv math.PR (2021)
+- **Source**: https://arxiv.org/abs/2109.00144 (`arXiv:2109.00144v3`); DOI: https://doi.org/10.3390/math10040536; arXiv math.PR (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -113,7 +115,7 @@ explicitly in the Lean signatures without being treated as formalization notes.
 ## Scope
 
 All definitions, intermediate derivations, theorems, coordinate inversions, and probabilistic
-exit-distribution formulas in Sections 1–5 of `arXiv:2109.00144v1` are formalized inside
+exit-distribution formulas in Sections 1–5 of `arXiv:2109.00144v3` are formalized inside
 `namespace Papers.arxiv_2109_00144` under **standard Lean axioms** (`propext`,
 `Classical.choice`, `Quot.sound`), with zero additional axioms or external megatheorems and zero
 open-conjecture hypotheses.
@@ -126,7 +128,7 @@ documented alongside compiling counterexamples and sharp amended theorems in
 
 ## Section-to-Module Mapping
 
-| Source Section (`arXiv:2109.00144v1`) | Lean Module | Mathematical Content |
+| Source Section (`arXiv:2109.00144v3`) | Lean Module | Mathematical Content |
 |:--- |:--- |:--- |
 | Sections 1–2 (``, ``, ``, ``, ``, ``) | [`CholeskyTransform.lean`](Papers/arxiv_2109_00144/CholeskyTransform.lean) | Canonical ellipse $E$ with semi-axes $a = R/\sqrt{1 - \|\rho\|}$ and $b = R/\sqrt{1 + \|\rho\|}$; Cholesky-rotation factorization $T(\rho) = M(\rho)N(\rho)$ (`choleskyMatrix_eq_mul`) with rotation angle $\alpha = \mathrm{sgn}(\rho)\arctan\sqrt{(1-\|\rho\|)/(1+\|\rho\|)}$; pullback of $\partial_x^2 + 2\rho\partial_{xy} + \partial_y^2$ to the planar Laplacian (`correlatedLaplacian_eq_laplacian_comp_choleskyLinearMap`); Dirichlet uniqueness (`eqOn_of_correlatedLaplacian_eq_zero`); Brownian decorrelation (`IsCorrelatedBrownian.isIndepBrownian_choleskyDecorrelatedBM`) and exit-time invariance (`firstExitTime_ball_eq_firstExitTime_canonicalEllipse`). |
 | Section 3, Part 1 (``, ``, ``, ``, ``) | [`GhizzettiMap.lean`](Papers/arxiv_2109_00144/GhizzettiMap.lean) | Ghizzetti annulus map $(r, \theta) \mapsto (w, z)$ with inner radius $q = \sqrt{(a-b)/(a+b)}$ and rescaled Joukowsky bijection (`joukowskyMap_bijOn_annulus`); confocal ellipses and hyperbolas (`ghizzettiVec_mem_confocal_ellipse`, `ghizzetti_mem_hyperbola`); polar-annulus Laplacian pullback (`polarLaplacian_comp_ghizzettiVec`) and transformed Kolmogorov PDE (`kolmogorov_pde_comp_ghizzettiVec`); interfocal evenness and odd radial slope (`ghizzetti_focal_even`, `ghizzetti_focal_deriv_odd`); focal-crossing jump discontinuity of Euclidean distance $2q\sin\theta_0$ (`ghizzetti_focal_jump_discontinuity`). |

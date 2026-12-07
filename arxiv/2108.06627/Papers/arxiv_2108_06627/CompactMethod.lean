@@ -2,9 +2,9 @@ module
 
 public import Papers.arxiv_2108_06627.ClassicalFEM
 public import Papers.arxiv_2108_06627.Interpolation
-public import Papers.arxiv_2108_06627.IntervalBridges
 public import Papers.arxiv_2108_06627.SturmLiouville
 
+import Papers.arxiv_2108_06627.IntervalBridges
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
@@ -14,7 +14,7 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Bilinear.Holder
 /-!
 # Compact Third-Order Variable-Coefficient Finite Element Method (`V_h^{new}` and Theorem 2)
 
-Formalization of Section 4 (`\label{femnew}`, `\label{femnew2}`, lines 254–303) of
+Formalization of Section 4 (lines 254–303) of
 Baiying Dong and Zhilin Li, *A simple third order compact finite element method for 1D BVP*
 (`arXiv:2108.06627v1`, https://arxiv.org/abs/2108.06627), building on the global `P¹` Galerkin
 framework in `Papers.arxiv_2108_06627.ClassicalFEM`:
@@ -42,18 +42,19 @@ framework in `Papers.arxiv_2108_06627.ClassicalFEM`:
 ## Source correspondence
 
 * `Third_order_1D_FEM_v1.tex` (`arXiv:2108.06627v1`), Section 4
-  (`\label{femnew}`, `\label{femnew2}`, lines 254–303).
+  (Section 4, lines 254–303).
 
 ## Formalization notes
 
-* Section 4 (`\label{femnew2}`, lines 284–287) includes the inhomogeneous `-(1/2)(f/\beta) b_h`
+* Section 4 (lines 284–287) includes the inhomogeneous `-(1/2)(f/\beta) b_h`
   term inside every basis function `\phi_i^{new}`, which would make `V_h^{new}` affine rather than
   linear when `f ≠ 0`; separating the source bubble `\psi_f` from the homogeneous modified basis
   functions `\tilde{\phi}_i` preserves the `N`-dimensional linear test/trial space `V_h^{new}` and
-  reproduces the exact ansatz `u_h^{new} = \psi_f + \sum_i c_i \tilde{\phi}_i` in `\label{femnew}`.
+  reproduces the exact ansatz `u_h^{new} = \psi_f + \sum_i c_i \tilde{\phi}_i` in Section 4
+  (lines 269–272).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -96,7 +97,7 @@ theorem subdivisionCellBubbleDeriv_def {N : ℕ} (mesh : Fin (N + 2) → ℝ) (x
       ∑ k : Fin (N + 1),
         if x ∈ Ioo (mesh k.castSucc) (mesh k.succ) then
           2 * x - mesh k.castSucc - mesh k.succ
-        else 0 :=
+        else 0 := by
   rfl
 
 /-- Cellwise formula for `subdivisionCellBubbleDeriv` on open cell `k`. -/
@@ -293,8 +294,8 @@ private lemma exists_w1p0_mul_subdivision_piecewise {N : ℕ} {xl xr M Mp : ℝ}
   · exact value_liftSubdivisionH10_ae hlr hmesh hprod_cont hgrad_lp hcell _ _
   · exact gradient_liftSubdivisionH10_ae hlr hmesh hprod_cont hgrad_lp hcell _ _
 
-/-- Homogeneous modified basis function `\tilde{\phi}_i` (`\label{femnew2}` without the source
-term):
+/-- Homogeneous modified basis function `\tilde{\phi}_i` (Section 4, lines 284–287, without the
+source term):
 `\tilde{\phi}_i(x) = \phi_i(x) - \frac{1}{2} \frac{\beta'(x)}{\beta(x)} b_h(x) \phi'_i(x)`
 `+ \frac{1}{2} \frac{q(x)}{\beta(x)} b_h(x) \phi_i(x)`. -/
 def modifiedHatBasisFun {N : ℕ} (β q : ℝ → ℝ) (mesh : Fin (N + 2) → ℝ)
@@ -313,7 +314,7 @@ theorem modifiedHatBasisFun_def {N : ℕ} (β q : ℝ → ℝ) (mesh : Fin (N + 
         (1 / 2) * (deriv β x / β x) * subdivisionCellBubble mesh x *
           globalHatBasisDeriv mesh i.succ.castSucc x +
         (1 / 2) * (q x / β x) * subdivisionCellBubble mesh x *
-          globalHatBasis mesh i.succ.castSucc x :=
+          globalHatBasis mesh i.succ.castSucc x := by
   rfl
 
 /-- At every mesh node `mesh m`, `modifiedHatBasisFun` agrees with the Kronecker delta
@@ -582,7 +583,7 @@ theorem exists_modifiedBasis_terms {N : ℕ} {xl xr β₀ : ℝ} {β q : ℝ →
 
 /-- Homogeneous modified basis function `\tilde{\phi}_i` lifted into
 `H¹₀(xl, xr) = W1p0 volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2`. -/
-def modifiedBasisH10 {N : ℕ} {xl xr β₀ : ℝ} {β q : ℝ → ℝ}
+@[expose] def modifiedBasisH10 {N : ℕ} {xl xr β₀ : ℝ} {β q : ℝ → ℝ}
     (hlr : xl < xr) (hβ₀ : 0 < β₀) (hβ_ge : ∀ x ∈ Ioo xl xr, β₀ ≤ β x)
     (hβ_cd : ContDiffOn ℝ 1 β (Ioo xl xr))
     (hB : ∃ B : Wkp volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2 2,
@@ -632,12 +633,6 @@ theorem intervalRepresentativeL_modifiedBasisH10_node {N : ℕ} {xl xr β₀ : �
       fun x hx ↦ (hβ₀.trans_le (hβ_ge x hx)).ne'
   have hqβ_cont : ContinuousOn (fun x ↦ q x / β x) (Ioo xl xr) :=
     hq_cont.div hβ_cd.continuousOn fun x hx ↦ (hβ₀.trans_le (hβ_ge x hx)).ne'
-  have hi0 : i.succ.castSucc ≠ 0 := fun h ↦ by
-    have hv := congrArg Fin.val h; simp at hv
-  have hil : i.succ.castSucc ≠ Fin.last (N + 1) := fun h ↦ by
-    have hv := congrArg Fin.val h
-    simp only [Fin.val_castSucc, Fin.val_succ, Fin.val_last] at hv
-    omega
   have hmod_cont : ContinuousOn (modifiedHatBasisFun β q mesh i) (Ioo xl xr) := by
     have h1 : ContinuousOn (fun x ↦ globalHatBasis mesh i.succ.castSucc x) (Ioo xl xr) :=
       (continuousOn_globalHatBasis hmesh i.succ.castSucc).mono Ioo_subset_Icc_self
@@ -657,8 +652,7 @@ theorem intervalRepresentativeL_modifiedBasisH10_node {N : ℕ} {xl xr β₀ : �
         continuousOn_const.mul hqβ_cont
       have hb : ContinuousOn (fun x ↦ subdivisionCellBubble mesh x *
           globalHatBasis mesh i.succ.castSucc x) (Ioo xl xr) :=
-        ((continuous_subdivisionCellBubble mesh).mul
-          (continuous_globalHatBasis hmesh.strictMono hi0 hil)).continuousOn
+        ((continuous_subdivisionCellBubble mesh).continuousOn.mono Ioo_subset_Icc_self).mul h1
       exact (ha.mul hb).congr fun x _ ↦ by dsimp only [Pi.mul_apply]; ring
     exact (h1.sub h2).add h3
   have heqOn := eqOn_intervalRepresentativeL_of_continuousOn hlr hmod_cont
@@ -677,8 +671,9 @@ theorem intervalRepresentativeL_modifiedBasisH10_node {N : ℕ} {xl xr β₀ : �
       hij (Fin.succ_injective _ (Fin.castSucc_injective _ h))
     simp [hij]
 
-/-- Compact modified finite element subspace `V_h^{new} ⊂ H¹₀(xl, xr)` (`\label{femnew2}`). -/
-def modifiedDirichletSubmodule {N : ℕ} {xl xr β₀ : ℝ} {β q : ℝ → ℝ}
+/-- Compact modified finite element subspace `V_h^{new} ⊂ H¹₀(xl, xr)`
+(Section 4, lines 289–292). -/
+@[expose] def modifiedDirichletSubmodule {N : ℕ} {xl xr β₀ : ℝ} {β q : ℝ → ℝ}
     (hlr : xl < xr) (hβ₀ : 0 < β₀) (hβ_ge : ∀ x ∈ Ioo xl xr, β₀ ≤ β x)
     (hβ_cd : ContDiffOn ℝ 1 β (Ioo xl xr))
     (hB : ∃ B : Wkp volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2 2,
@@ -689,6 +684,20 @@ def modifiedDirichletSubmodule {N : ℕ} {xl xr β₀ : ℝ} {β q : ℝ → ℝ
     {mesh : Fin (N + 2) → ℝ} (hmesh : Order.IsStrictIntervalSubdivision mesh xl xr) :
     Submodule ℝ (W1p0 volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2) :=
   Submodule.span ℝ (Set.range (modifiedBasisH10 hlr hβ₀ hβ_ge hβ_cd hB hq_cont hQ hmesh))
+
+/-- Definitional unfolding of `modifiedDirichletSubmodule`. -/
+theorem modifiedDirichletSubmodule_def {N : ℕ} {xl xr β₀ : ℝ} {β q : ℝ → ℝ}
+    (hlr : xl < xr) (hβ₀ : 0 < β₀) (hβ_ge : ∀ x ∈ Ioo xl xr, β₀ ≤ β x)
+    (hβ_cd : ContDiffOn ℝ 1 β (Ioo xl xr))
+    (hB : ∃ B : Wkp volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2 2,
+      Wkp.value 2 B =ᵐ[volume.restrict (Ioo xl xr)] β)
+    (hq_cont : ContinuousOn q (Ioo xl xr))
+    (hQ : ∃ Q : W1p volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2,
+      W1p.value Q =ᵐ[volume.restrict (Ioo xl xr)] q)
+    {mesh : Fin (N + 2) → ℝ} (hmesh : Order.IsStrictIntervalSubdivision mesh xl xr) :
+    modifiedDirichletSubmodule hlr hβ₀ hβ_ge hβ_cd hB hq_cont hQ hmesh =
+      Submodule.span ℝ (Set.range (modifiedBasisH10 hlr hβ₀ hβ_ge hβ_cd hB hq_cont hQ hmesh)) := by
+  rfl
 
 /-- Linear independence of `{modifiedBasisH10 ... i}_{i : Fin N}` via nodal Kronecker property. -/
 theorem linearIndependent_modifiedBasisH10 {N : ℕ} {xl xr β₀ : ℝ} {β q : ℝ → ℝ}
@@ -841,13 +850,13 @@ theorem modifiedStiffnessMatrix_eq_zero_of_far {N : ℕ} {xl xr β₀ : ℝ} {β
   rw [integral_congr_ae hae, MeasureTheory.integral_zero]
 
 /-- Particular source bubble function `\psi_f(x) = -\frac{1}{2} \frac{f(x)}{\beta(x)} b_h(x)`
-(`\label{femnew}`). -/
+(Section 4, lines 269–274). -/
 def sourceBubbleFun {N : ℕ} (β f : ℝ → ℝ) (mesh : Fin (N + 2) → ℝ) (x : ℝ) : ℝ :=
   -(1 / 2) * (f x / β x) * subdivisionCellBubble mesh x
 
 /-- Definitional unfolding of `sourceBubbleFun`. -/
 theorem sourceBubbleFun_def {N : ℕ} (β f : ℝ → ℝ) (mesh : Fin (N + 2) → ℝ) (x : ℝ) :
-    sourceBubbleFun β f mesh x = -(1 / 2) * (f x / β x) * subdivisionCellBubble mesh x :=
+    sourceBubbleFun β f mesh x = -(1 / 2) * (f x / β x) * subdivisionCellBubble mesh x := by
   rfl
 
 /-- Existence and weak-gradient specification of the particular source bubble `\psi_f` in `H¹₀`. -/
@@ -908,7 +917,7 @@ theorem exists_sourceBubble_data {N : ℕ} {xl xr β₀ : ℝ} {β : ℝ → ℝ
     ring
 
 /-- Particular source bubble `\psi_f` lifted into `H¹₀(xl, xr)` for `F ∈ H¹(xl, xr)`. -/
-def sourceBubbleH10 {N : ℕ} {xl xr β₀ : ℝ} {β : ℝ → ℝ}
+@[expose] def sourceBubbleH10 {N : ℕ} {xl xr β₀ : ℝ} {β : ℝ → ℝ}
     (hlr : xl < xr) (hβ₀ : 0 < β₀) (hβ_ge : ∀ x ∈ Ioo xl xr, β₀ ≤ β x)
     (hβ_cd : ContDiffOn ℝ 1 β (Ioo xl xr))
     (hB : ∃ B : Wkp volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2 2,
@@ -941,8 +950,8 @@ theorem value_sourceBubbleH10_ae {N : ℕ} {xl xr β₀ : ℝ} {β f : ℝ → �
   rw [h1, sourceBubbleFun_def, sourceBubbleFun_def, h2]
 
 /-- Compact third-order FEM solution `u_h^{new} = \psi_f + \tilde{u}_h ∈ \psi_f + V_h^{new}`
-(`\label{femnew}`). -/
-def compactFemSol {N : ℕ} {xl xr β₀ : ℝ} {β q f : ℝ → ℝ}
+(Section 4, lines 269–274). -/
+@[expose] def compactFemSol {N : ℕ} {xl xr β₀ : ℝ} {β q f : ℝ → ℝ}
     (hlr : xl < xr) (hβ₀ : 0 < β₀) (hβ_ge : ∀ x ∈ Ioo xl xr, β₀ ≤ β x)
     (hβ_cd : ContDiffOn ℝ 1 β (Ioo xl xr))
     (hB : ∃ B : Wkp volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2 2,

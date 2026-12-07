@@ -48,7 +48,7 @@ objectives.
 
 ## Source correspondence
 
-From `PIAG1.tex` (`arXiv:2109.04522v1`, Section
+From `PIAG1.tex` (`arXiv:2109.04522v2`, Section
 `` and Appendix ``):
 
 * `` and Section 2 synchronous strongly convex rate (`PIAG1.tex`,

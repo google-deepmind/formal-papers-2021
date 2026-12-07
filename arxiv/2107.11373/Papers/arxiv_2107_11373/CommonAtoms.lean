@@ -6,7 +6,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhenan Fan, Huang Fang, Michael P.
-   Friedlander, "Cardinality-constrained structured data-fitting problems", arXiv:2107.11373v1
+   Friedlander, "Cardinality-constrained structured data-fitting problems", arXiv:2107.11373v2
    (2021-07-23), https://arxiv.org/abs/2107.11373. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -51,14 +51,14 @@ supports, and atomic cardinalities.
 
 ## Source correspondence
 
-Read against `main.tex` (`arXiv:2107.11373v1`):
+Read against `main.tex` (`arXiv:2107.11373v2`):
 * `\label{tab:common-atoms}` (Rows 1 and 2) and `\label{eq-signed-e}`:
   `Papers.arxiv_2107_11373.signedUnitVectors`, `Papers.arxiv_2107_11373.nonnegCanonicalCone`,
   and their gauge, support, exposed atom, atomic support, and cardinality formulas.
 
 ## Formalization Notes
 
-* In `arXiv:2107.11373v1`, Table 1 Row 1 (`main.tex:308-309`) lists
+* In `arXiv:2107.11373v2`, Table 1 Row 1 (`main.tex:308-309`) lists
   `\mathrm{supp}_{\mathcal{A}}(x) = \mathrm{cone}(\{e_i \mid x_i > 0\})` for
   `\mathcal{A} = \mathrm{cone}(\{e_1, \dots, e_n\})`. Since `\gamma_{\mathcal{A}}(x) = 0` for
   `x \ge 0`, no nonzero nonnegative `x` admits an atomic support

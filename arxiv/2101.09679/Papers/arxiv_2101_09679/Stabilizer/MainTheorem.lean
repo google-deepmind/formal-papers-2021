@@ -16,7 +16,7 @@ public import Papers.arxiv_2101_09679.Stabilizer.CycleDecomp
 # Variable-Permutation Stabilizer Theorem and Appendix A Characterization
 
 This module formalizes **Theorem 1** and **Appendix A** of Geiselhart et al.,
-*On the Automorphism Group of Polar Codes* (`arXiv:2101.09679v1`):
+*On the Automorphism Group of Polar Codes* (`arXiv:2101.09679v3`):
 
 * The operating index union `operatingUnion π`, the Appendix A equivalence relation
   `sameDegAndResidual π` (`\label{eq:operating interval}`), and the conjugate-shift ("crazy

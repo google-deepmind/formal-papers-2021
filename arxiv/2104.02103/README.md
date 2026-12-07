@@ -1,5 +1,7 @@
 # Exact Algorithms for No-Rainbow Coloring and Phylogenetic Decisiveness (`arXiv:2104.02103v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *Exact Algorithms for No-Rainbow Coloring and Phylogenetic Decisiveness*
@@ -29,33 +31,6 @@ Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
   amplification identities are proved under standard Lean axioms. However, the success-probability
   lower bounds claimed in **Lemma 4** (`lem:localSearch`) and **Theorem 2** do not hold as stated
   and are formally refuted under standard Lean axioms (detailed below).
-
-## Refuted Key Results
-
-Under all standing and local hypotheses of `arXiv:2104.02103v1` (jointly inhabited by
-`Papers.arxiv_2104_02103.exists_nonvacuous_cycleBlock_standing_hyps`), the following compiled
-claims in Section 4 are refuted under standard Lean axioms:
-
-- **Lemma 4 (`lem:localSearch`, `main.tex:348–350`, `arXiv:2104.02103v1`)**:
-  Refuted by `Papers.arxiv_2104_02103.refute_lemma_localSearch_r4` (`r = 4`, `n = 28`,
-  `|F| = 4 = r`, satisfying both the literal `|F| = 4` text and the intended `|F| = r`) and
-  `Papers.arxiv_2104_02103.refute_lemma_localSearch_r3` (`r = 3`, `n = 18`, `|F| = 3 = r`),
-  both derived from the general upper bound `Papers.arxiv_2104_02103.randLocalSearchPMF_cycleBlock_le`
-  on the cyclic-block hypergraph family `cycleBlockHypergraph r s`. The literal `for i = 1 to n - r`
-  loop bound (`main.tex:316`) is additionally refuted at `r = 4, n = 4` by
-  `Papers.arxiv_2104_02103.refute_lemma_localSearch_literal_offByOne`.
-- **Theorem 2 — success-probability bound (`main.tex:376–379`, `arXiv:2104.02103v1`)**:
-  Refuted by `Papers.arxiv_2104_02103.refute_theorem_randNRC_r4` (`r = 4`, `n = 60`, `α = 2`)
-  and `Papers.arxiv_2104_02103.refute_theorem_randNRC_r3` (`r = 3`, `n = 42`, `α = 2`), holding
-  for every valid edge-selection rule, every step budget `k` (covering both the literal `n - r`
-  loop and repaired `n - r + 1`/arbitrary-fuel runs), and both one-bijection-per-`F` (`canonSeeds`)
-  and all-`r!`-bijections-per-`F` (`allSeeds`) inner loops.
-
-Downstream results not formalized (depend on refuted Lemma 4): the `1 - 1 / e^α`
-success-probability guarantee of Theorem 2 (`main.tex:376–379`, directly refuted by
-`Papers.arxiv_2104_02103.refute_theorem_randNRC_r4` and
-`Papers.arxiv_2104_02103.refute_theorem_randNRC_r3`; its independent one-sided soundness and
-`O*((r / 2)^n)` running-time claim are formalized in `Randomized.lean`).
 
 ## Formalization Notes
 
@@ -96,12 +71,13 @@ All discrepancies below refer strictly to the compiled text of `main.tex`
      (`detLocalSearchWith_time_le`). Because `DetNRC` invokes `DetLocalSearch` solely on initial
      candidate pairs, **Theorem 1 holds unconditionally as written**.
 
-3. **Algorithm 2 (`main.tex:293–335`), Lemma 4 (`main.tex:348–350`), and Theorem 2 (`main.tex:376–379`)**:
+3. **Algorithm 2 (`main.tex:293–335`), Lemma 4 (`lem:localSearch`, `main.tex:348–350`), and Theorem 2 (`main.tex:376–379`)**:
    - Lemma 4 states `|F| = 4` (intended `|F| = r`, matching `m = n - r` at `main.tex:357`), and
      the proof at `main.tex:355` writes "rainbow coloring" where "no-rainbow coloring" is intended.
    - Line 316 runs `for i = 1 to n - r` and returns `0` after the loop (`main.tex:331`), omitting a
      final check after the `(n - r)`-th recoloring (and executing `0` iterations when `n = r`,
-     refuted by `Papers.arxiv_2104_02103.refute_lemma_localSearch_literal_offByOne`).
+     refuted at `r = 4, n = 4` by
+     `Papers.arxiv_2104_02103.refute_lemma_localSearch_literal_offByOne`).
    - More fundamentally, unlike `DetNRC`, `RandNRC` assigns unfrozen vertices independent uniform
      random colors (`main.tex:303`), so `ConstOutside` does not hold. Consequently, the four-way
      case split in the proof of Lemma 4 (`main.tex:353`) misses a fifth case in which no rainbow
@@ -113,15 +89,25 @@ All discrepancies below refer strictly to the compiled text of `main.tex`
      `CycleBlock.lean`), every accepting run can only recolor bad vertices adjacent along `C_s` to
      the seed vertices; any bad vertex trapped between two initially good vertices yields success
      probability `0` (`randLocalSearchFuel_eq_zero_of_hasBarrier`), and any wrong recoloring
-     immediately creates a rainbow edge inside `F` (`inducesRainbowEdgeIn_of_wrong_recolor`). This
-     gives `Pr[RandLocalSearch = true] ≤ (1 + s(s - 1) / 2)^r / r^(r(s - 1))`
-     (`randLocalSearchPMF_cycleBlock_le`), refuting Lemma 4 via
-     `Papers.arxiv_2104_02103.refute_lemma_localSearch_r4` and
-     `Papers.arxiv_2104_02103.refute_lemma_localSearch_r3`, and refuting Theorem 2's
-     success-probability bound via `Papers.arxiv_2104_02103.refute_theorem_randNRC_r4` and
-     `Papers.arxiv_2104_02103.refute_theorem_randNRC_r3` regardless of edge selection or step
-     budget (with joint standing-hypothesis witness
-     `Papers.arxiv_2104_02103.exists_nonvacuous_cycleBlock_standing_hyps`).
+     immediately creates a rainbow edge inside `F` (`inducesRainbowEdgeIn_of_wrong_recolor`). Under
+     all standing and local hypotheses of `arXiv:2104.02103v1` (jointly inhabited by
+     `Papers.arxiv_2104_02103.exists_nonvacuous_cycleBlock_standing_hyps`), this gives
+     `Pr[RandLocalSearch = true] ≤ (1 + s(s - 1) / 2)^r / r^(r(s - 1))`
+     (`Papers.arxiv_2104_02103.randLocalSearchPMF_cycleBlock_le`), refuting **Lemma 4**
+     (`lem:localSearch`, `main.tex:348–350`, `arXiv:2104.02103v1`) via
+     `Papers.arxiv_2104_02103.refute_lemma_localSearch_r4` (`r = 4`, `n = 28`, `|F| = 4 = r`,
+     satisfying both the literal `|F| = 4` text and the intended `|F| = r`) and
+     `Papers.arxiv_2104_02103.refute_lemma_localSearch_r3` (`r = 3`, `n = 18`, `|F| = 3 = r`).
+   - It likewise refutes the `1 - 1 / e^α` success-probability bound of **Theorem 2**
+     (`main.tex:376–379`, `arXiv:2104.02103v1`) via
+     `Papers.arxiv_2104_02103.refute_theorem_randNRC_r4` (`r = 4`, `n = 60`, `α = 2`) and
+     `Papers.arxiv_2104_02103.refute_theorem_randNRC_r3` (`r = 3`, `n = 42`, `α = 2`), holding
+     for every valid edge-selection rule, every step budget `k` (covering both the literal `n - r`
+     loop and repaired `n - r + 1`/arbitrary-fuel runs), and both one-bijection-per-`F` (`canonSeeds`)
+     and all-`r!`-bijections-per-`F` (`allSeeds`) inner loops. Consequently, the `1 - 1 / e^α`
+     success-probability guarantee of Theorem 2 (`main.tex:376–379`, which depends on Lemma 4) is
+     not formalized; its independent one-sided soundness and `O*((r / 2)^n)` running-time claim
+     are formalized in `Randomized.lean`.
 
 ## Module Structure & Source Map
 

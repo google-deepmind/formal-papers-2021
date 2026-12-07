@@ -15,7 +15,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Yue Ju, Tianshi Chen, Biqiang Mu, and
 Lennart Ljung, "A Tutorial on Asymptotic Properties of Regularized Least Squares Estimator
-for Finite Impulse Response Model", arXiv:2112.10319 (v1), https://arxiv.org/abs/2112.10319.
+for Finite Impulse Response Model", arXiv:2112.10319 (v2), https://arxiv.org/abs/2112.10319.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -37,7 +37,7 @@ import TauCeti.Probability.Independence.DisjointBlocks
 This module defines the sample lag-`τ` autocovariance estimator `sampleAutocovariance`, proves
 absolute summability of the two-sided Bartlett autocovariance series, and establishes the exact
 pairwise fourth-cumulant and autocovariance identity `cov_causalLinearProcess_pair_eq` underlying
-Lemma B.18 of `arXiv:2112.10319v1`.
+Lemma B.18 of `arXiv:2112.10319v2`.
 
 ## Main declarations
 

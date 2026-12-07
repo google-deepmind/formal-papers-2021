@@ -20,7 +20,7 @@ public import TauCeti.Geometry.Neuromanifold.MLP.Basic
 # Feed-Forward ReLU Networks, Matrix Splittings, and Empirical Risk Objectives
 
 Core algebraic and architectural definitions for feed-forward ReLU neural networks under input
-uncertainty (`arXiv:2112.09279v1`, Section 3), proved under standard Lean axioms:
+uncertainty (`arXiv:2112.09279v2`, Section 3), proved under standard Lean axioms:
 
 1. **Coordinatewise ReLU, matrix positive/negative parts, Hadamard product, and unit box**:
    `reluScalar`, `reluVec`, `posPartMatrix`, `negPartMatrix`, `hadamard`, `unitBox`, and
@@ -42,7 +42,7 @@ uncertainty (`arXiv:2112.09279v1`, Section 3), proved under standard Lean axioms
 
 ## Source correspondence
 
-Corresponds to `robustness.tex` (`arXiv:2112.09279v1`), Section 3
+Corresponds to `robustness.tex` (`arXiv:2112.09279v2`), Section 3
 (`sec:optimization-problem`, lines 201–220, Eqs. `eq:nominal` and `minmax-problem`) and algebraic
 primitives used in Sections 4–5 and Appendices A–B.
 

@@ -17,7 +17,7 @@ public import Papers.arxiv_2107_07935.Inequalities
 
 Formalization of the harmonic-mean power inequalities, open power-mean/harmonic-mean conjecture
 predicates, and Bhagwat–Subramanian power-mean inequalities in Frank Hansen, *"A note on the
-parallel sum"* (`arXiv:2107.07935`, revised November 16, 2021 / `arXiv:2107.07935v2`, Section 3
+parallel sum"* (`arXiv:2107.07935`, revised November 16, 2021 / `arXiv:2107.07935v3`, Section 3
 and Subsection 3.1, lines 345–383):
 
 1. **Harmonic-mean inequalities and conjectures (`main.tex:345-368`)**:

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 John T. Griesmer, "Separating topological recurrence from measurable recurrence: exposition and
-extension of Kriz's example", arXiv:2108.01642 (v2), https://arxiv.org/abs/2108.01642.
+extension of Kriz's example", arXiv:2108.01642 (v4), https://arxiv.org/abs/2108.01642.
 Original paper copyright (c) 2021 John T. Griesmer, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -24,7 +24,7 @@ import Mathlib.Topology.Algebra.Group.Neighborhood
 
 This module formalizes Section 5 of John T. Griesmer,
 *Separating topological recurrence from measurable recurrence: exposition and extension of Kriz's
-example* (`arXiv:2108.01642v2`), under standard Lean axioms: given an abelian group `G`, a
+example* (`arXiv:2108.01642v4`), under standard Lean axioms: given an abelian group `G`, a
 Hausdorff topological abelian group
 `K`, a homomorphism `ρ : G →+ K`, a subset `E : Set G` with `Dense (ρ '' E)`, and an open subset
 `U : Set K`, every finite graph admitting a copy in `SimpleGraph.addCayley U` (in particular,
@@ -59,7 +59,7 @@ subgraphs of `SimpleGraph.addCayley U` lift to `SimpleGraph.addCayley (S₀ : Se
 ## Source correspondence
 
 Corresponds to John T. Griesmer, *Separating topological recurrence from measurable recurrence:
-exposition and extension of Kriz's example*, `arXiv:2108.01642v2`
+exposition and extension of Kriz's example*, `arXiv:2108.01642v4`
 (`KrizInDiff_revised_denseness.tex`):
   - Section 5 (`\label{sec:CopyCayley}`, lines 730–756):
     - Lemma `\label{lem:CopyCayley}` (first assertion, `Copy` and `Subgraph` forms):

@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 Closed-form removable-singularity formulas, hyperbolicity and sign bounds, boundary radial
 pressure crossing inequalities, and local Lipschitz regularity on compact boxes in $(0, \infty)^2$
 for the Saint Venant–Kirchhoff (SVK), quasi-linear John ($\varepsilon = 0$), and Hadamard material
-models of `arXiv:2104.11131v1`.
+models of `arXiv:2104.11131v2`.
 
 ## Main declarations
 
@@ -51,7 +51,7 @@ models of `arXiv:2104.11131v1`.
 
 ## Source correspondence
 
-- `Power_law_revision.tex` (`arXiv:2104.11131v1`):
+- `Power_law_revision.tex` (`arXiv:2104.11131v2`):
   Section 3.1 (``, ``), Section 3.2 (``,
   ``), Section 3.3 (``, ``).
 -/

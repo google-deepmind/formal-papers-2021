@@ -23,7 +23,7 @@ import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Map
 # Intermediate Frozen-Rank Particle System (`\eqref{eq:flussoeffe}`)
 
 This module formalizes the intermediate `N`-particle system `\eqref{eq:flussoeffe}` introduced at
-the start of Section 5 (`main.tex:1120-1138`) of Benedetto–Caglioti–Rossi (`arXiv:2110.08099v1`),
+the start of Section 5 (`main.tex:1120-1138`) of Benedetto–Caglioti–Rossi (`arXiv:2110.08099v2`),
 where communication weights are evaluated using the spatial marginal $Sf_t$ of the PDE solution
 while velocity alignment averages over the empirical measure
 $\nu^N_t = \frac{1}{N} \sum_{k=1}^N \delta_{(X^f_k(t), V^f_k(t))}$:

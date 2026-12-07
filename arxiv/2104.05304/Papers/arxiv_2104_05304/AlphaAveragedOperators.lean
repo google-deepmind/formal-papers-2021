@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arian Bërdëllima, Gabriele Steidl, "On
-   α-Firmly Nonexpansive Operators in r-Uniformly Convex Spaces", arXiv:2104.05304v1,
+   α-Firmly Nonexpansive Operators in r-Uniformly Convex Spaces", arXiv:2104.05304v3,
    https://arxiv.org/abs/2104.05304, DOI: https://doi.org/10.1007/s00025-021-01481-8. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -16,11 +16,11 @@ public import Papers.arxiv_2104_05304.Defs
 import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
-# $\alpha$-Averaged Operators, Hilbert Equivalence, and Separation Examples (`arXiv:2104.05304v1`)
+# $\alpha$-Averaged Operators, Hilbert Equivalence, and Separation Examples (`arXiv:2104.05304v3`)
 
 This module formalizes Subsection 3.3 (Remark 3.4, Propositions 3.5–3.6, Examples 3.7–3.8) and
 Appendix A of Arian Bërdëllima and Gabriele Steidl, *On $\alpha$-Firmly Nonexpansive Operators in
-$r$-Uniformly Convex Spaces* (`arXiv:2104.05304v1`):
+$r$-Uniformly Convex Spaces* (`arXiv:2104.05304v3`):
 
 1. **Remark 3.4**: equivalence between $\alpha$-averaged operators and
    $\alpha$-firmly nonexpansive operators (`r = 2`, `c_2 = 2`) on real inner product spaces.
@@ -86,7 +86,7 @@ $r$-Uniformly Convex Spaces* (`arXiv:2104.05304v1`):
 
 ## Formalization Notes
 
-* In Example 3.8 (lines 581–586 of `arXiv:2104.05304v1`), the intermediate strict inequality
+* In Example 3.8 (lines 581–586 of `arXiv:2104.05304v3`), the intermediate strict inequality
   $\|x - y\|^r < \|R x - R y\|^r$ is stated for all $x, y \neq 0$, whereas when
   $(I - T) x = (I - T) y$ (for instance at the distinct nonzero pair $x = 2 e_0$ and $y = e_0$,
   see `norm_companion_of_lpFirstCoordProj_eq_on_firstCoord`), the penalty term vanishes and

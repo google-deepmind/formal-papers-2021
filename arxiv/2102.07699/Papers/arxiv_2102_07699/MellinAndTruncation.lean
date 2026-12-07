@@ -42,32 +42,30 @@ kernel $L_{\theta,\tau}(t)$ from Michelen and Sahasrabudhe (`arXiv:2102.07699`,
 
 ## Main declarations
 
-* `Papers.«arxiv-2102.07699».logKernelAngle_neg`, `Papers.«arxiv-2102.07699».logKernelAngle_abs`,
-  and `Papers.«arxiv-2102.07699».logKernelAngle_inv` — angle parity and inversion symmetry of
+* `Papers.arxiv_2102_07699.logKernelAngle_neg`, `Papers.arxiv_2102_07699.logKernelAngle_abs`,
+  and `Papers.arxiv_2102_07699.logKernelAngle_inv` — angle parity and inversion symmetry of
   $L_{\theta,\tau}(t)$.
-* `Papers.«arxiv-2102.07699».tendsto_mellinCosCombination_nhdsGT_zero` — small-$s$ Mellin cosine
+* `Papers.arxiv_2102_07699.tendsto_mellinCosCombination_nhdsGT_zero` — small-$s$ Mellin cosine
   limit equal to $\tau^2$.
-* `Papers.«arxiv-2102.07699».polyB_sub_polyA` and
-  `Papers.«arxiv-2102.07699».logKernelAngle_eq_half_log` — rational representation of
+* `Papers.arxiv_2102_07699.polyB_sub_polyA` and
+  `Papers.arxiv_2102_07699.logKernelAngle_eq_half_log` — rational representation of
   $L_{\theta,\tau}(t)$.
-* `Papers.«arxiv-2102.07699».lem_sign_change` — single sign-change threshold for
+* `Papers.arxiv_2102_07699.lem_sign_change` — single sign-change threshold for
   $\theta \in (\tau, \pi/2)$ and global non-negativity for $\theta \in [\pi/2, \pi]$.
-* `Papers.«arxiv-2102.07699».obs_bound_on_A` and
-  `Papers.«arxiv-2102.07699».obs_bound_on_A_explicit` — asymptotic and explicit quadratic lower
+* `Papers.arxiv_2102_07699.obs_bound_on_A` and
+  `Papers.arxiv_2102_07699.obs_bound_on_A_explicit` — asymptotic and explicit quadratic lower
   bounds on $-A_{\theta,\tau}(t)$ for $|\theta| \in [\pi/4, \pi]$.
-* `Papers.«arxiv-2102.07699».lem_small_log_bound_quad`,
-  `Papers.«arxiv-2102.07699».lem_small_log_bound`, and
-  `Papers.«arxiv-2102.07699».lem_small_log_bound_explicit` — asymptotic $\varepsilon \tau^2 / 2^9$
+* `Papers.arxiv_2102_07699.lem_small_log_bound_quad`,
+  `Papers.arxiv_2102_07699.lem_small_log_bound`, and
+  `Papers.arxiv_2102_07699.lem_small_log_bound_explicit` — asymptotic $\varepsilon \tau^2 / 2^9$
   and explicit $\tau \le 1/2$ lower bounds for the local integral over $[1 - \varepsilon, 1]$.
 
 ## Source correspondence
 
-Formalizes the small-$s$ cosine limit in `\label{lem:whole-log-int}` (Section 5,
-`\label{sec:mellin-comp}`), `\label{obs:symmetry}` of `\label{obs:L-stuff}` (Section 6,
-`\label{sec:truncation}`), `\label{lem:sign-change}`, `\label{obs:bound-on-A}`, and
-`\label{lem:small-log-bound}` (Section 6 & Appendix B, `\label{sec:trunc-appendix}`) of Michelen
-and Sahasrabudhe, *Anti-concentration of random variables from zero-free regions*,
-`arXiv:2102.07699` (*Discrete Analysis* 2022:13, `DOI: 10.19086/da.38590`).
+Formalizes the small-$s$ cosine limit in Lemma 15 (Section 5), the symmetry part of Observation 20
+(Section 6), Lemma 22, Observation 30, and Lemma 23 (Section 6 & Appendix B) of Michelen and
+Sahasrabudhe, *Anti-concentration of random variables from zero-free regions*, `arXiv:2102.07699`
+(*Discrete Analysis* 2022:13, `DOI: 10.19086/da.38590`).
 
 ## Formalization notes
 
@@ -381,7 +379,8 @@ theorem logKernelAngle_eq_half_log {τ θ t : ℝ} (hτ0 : 0 < τ) (hτπ : τ <
   push_cast
   ring
 
-/-- Sign-change classification of $L_{\theta,\tau}(t)$ on $(0, \infty)$ for $\tau \in (0, \pi)$:
+/-- Lemma 22 (Section 6): sign-change classification of
+$L_{\theta,\tau}(t)$ on $(0, \infty)$ for $\tau \in (0, \pi)$.
 1. If $\theta \in (\tau, \pi/2)$, there exists $\lambda > 1$ such that $L_{\theta,\tau}(t) \geq 0$
    for all $t \in [1, \lambda]$ and $L_{\theta,\tau}(t) \leq 0$ for all $t \geq \lambda$.
 2. If $\theta \in [\pi/2, \pi]$, then $L_{\theta,\tau}(t) \geq 0$ for all $t > 0$. -/
@@ -685,8 +684,9 @@ theorem obs_bound_on_A_explicit {τ θ t : ℝ} (hτ0 : 0 < τ) (hτ_half : τ �
     mul_le_mul hprod1 hinner_ge (by norm_num) (by positivity)
   nlinarith [sq_nonneg τ]
 
-/-- Asymptotic quadratic lower bound $-A_{\theta,\tau}(t) \geq \tau^2 (1 - C\tau^2)$ on
-$t \in [1, 3/2]$ for all $\tau \in (0, \pi)$ and $|\theta| \in [\pi/4, \pi]$. -/
+/-- Observation 30 (Appendix B): asymptotic quadratic lower bound
+$-A_{\theta,\tau}(t) \geq \tau^2 (1 - C\tau^2)$ on $t \in [1, 3/2]$ for all $\tau \in (0, \pi)$
+and $|\theta| \in [\pi/4, \pi]$. -/
 theorem obs_bound_on_A :
     ∃ C : ℝ, 0 < C ∧
       ∀ {τ θ t : ℝ}, 0 < τ → τ < Real.pi →
@@ -909,8 +909,9 @@ theorem lem_small_log_bound_quad {τ θ s ε : ℝ} (hτ0 : 0 < τ)
       exact mul_nonneg hnn (Real.rpow_nonneg ht_pos.le _)
     exact le_trans hneg hnn_int
 
-/-- Local integral lower bound on $(1 - \varepsilon, 1]$: there exists a function $f : \mathbb{R}
-\to \mathbb{R}$ with $\lim_{\tau \to 0^+} f(\tau) = 0$ such that for all $\tau \in (0, \pi)$,
+/-- Lemma 23 (Section 6): local integral lower bound on
+$(1 - \varepsilon, 1]$. There exists a function $f : \mathbb{R} \to \mathbb{R}$ with
+$\lim_{\tau \to 0^+} f(\tau) = 0$ such that for all $\tau \in (0, \pi)$,
 $|\theta| \in [\pi/4, \pi]$, $s \geq -1$, and $\varepsilon \in (0, 1/2)$ with
 $L_{\theta,\tau}(t) \geq 0$ on $(1, (1 - \varepsilon)^{-1})$,
 $$\int_{1-\varepsilon}^1 L_{\theta,\tau}(t) t^{-(s+1)}\,dt \geq

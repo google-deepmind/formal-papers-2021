@@ -28,7 +28,7 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Basic
 # Euclidean Geometric Algebras, Duality, Reflections, and Unit-Vector Rotors
 
 This module formalizes Section 3 (Subsections 3.1–3.3) of Hrdina, Návrat, Vašík, and Zalabová,
-*A note on geometric algebras and control problems with SO(3)-symmetries* (`arXiv:2111.11088v1`):
+*A note on geometric algebras and control problems with SO(3)-symmetries* (`arXiv:2111.11088v2`):
 
 - The real Euclidean geometric algebra $\mathbb{G}_m = \mathrm{Cl}(\mathbb{R}^m, Q_m)$ built on
   `TauCeti.realCliffordForm m 0`, with orthonormal basis generators $e_i$, geometric product

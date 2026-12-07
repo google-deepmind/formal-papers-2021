@@ -23,7 +23,7 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 
 This module verifies that the explicit anisotropic bubble profiles from Theorems 1.1 and 1.2 of
 Yating Niu, *Liouville type theorem of integral equation with anisotropic structure*
-(`arXiv:2107.03902v1`), genuinely satisfy both the anisotropic PDE and the integral equation
+(`arXiv:2107.03902v2`), genuinely satisfy both the anisotropic PDE and the integral equation
 and system, and proves the counterexample showing that the quotient $g(t) = f(t)/t^{\tilde{\tau}}$
 in Theorem 1.1 need only be constant on $(0, \sup u]$ rather than on all of $(0, +\infty)$.
 -/

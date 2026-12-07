@@ -1,10 +1,12 @@
 # Budget-Constrained Rail Electrification Modeling Using Symmetric Traffic Assignment
 
-Lean 4 formalization of the mathematical model, cost formulations, Jacobian symmetry and positive-semidefiniteness analysis, static traffic assignment uniqueness, Algorithm B flow-shift optimality derivation, and corridor pruning characterization in Priyadarshan N. Patil, Rydell Walthall, and Stephen D. Boyles, *Budget-constrained rail electrification modeling using symmetric traffic assignment -- a North American case study* (`arXiv:2110.03832v1`, `Revised_manuscript_v1.tex`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of the mathematical model, cost formulations, Jacobian symmetry and positive-semidefiniteness analysis, static traffic assignment uniqueness, Algorithm B flow-shift optimality derivation, and corridor pruning characterization in Priyadarshan N. Patil, Rydell Walthall, and Stephen D. Boyles, *Budget-constrained rail electrification modeling using symmetric traffic assignment -- a North American case study* (`arXiv:2110.03832v2`, `Revised_manuscript_v1.tex`).
 
 ## Formalization Notes
 
-Recorded for `Revised_manuscript_v1.tex` (`arXiv:2110.03832v1`).
+Recorded for `Revised_manuscript_v1.tex` (`arXiv:2110.03832v2`).
 
 1. **Omitted shift increment in the separable link integral (`Revised_manuscript_v1.tex`, Section 5, unnumbered display for $F(\Delta x)$, line 372)**:
    - **Compiled statement**: In the expression for the Beckmann potential after a flow shift $\Delta x$, the third summation over separable links $k \in A_3$ is written as
@@ -36,7 +38,7 @@ Recorded for `Revised_manuscript_v1.tex` (`arXiv:2110.03832v1`).
 - **Title**: *Budget-constrained rail electrification modeling using symmetric traffic assignment -- a North American case study*
 - **Author(s)**: Priyadarshan N. Patil, Rydell Walthall, Stephen D. Boyles
 - **Copyright**: Copyright © 2021 Priyadarshan N. Patil, Rydell Walthall, Stephen D. Boyles (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.03832 (`arXiv:2110.03832v1`, `Revised_manuscript_v1.tex`); DOI: https://doi.org/10.1061/(ASCE)IS.1943-555X.0000682; arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2110.03832 (`arXiv:2110.03832v2`, `Revised_manuscript_v1.tex`); DOI: https://doi.org/10.1061/(ASCE)IS.1943-555X.0000682; arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

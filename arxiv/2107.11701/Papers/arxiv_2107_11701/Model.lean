@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Min-Jhe Lu, Wenrui Hao, Chun Liu, John
    Lowengrub, Shuwang Li, "Nonlinear simulation of vascular tumor growth with chemotaxis and the
-   control of necrosis", arXiv:2107.11701, https://arxiv.org/abs/2107.11701, DOI:
+   control of necrosis", arXiv:2107.11701v2, https://arxiv.org/abs/2107.11701, DOI:
    https://doi.org/10.1016/j.jcp.2022.111153. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -619,7 +619,7 @@ theorem nondim_nutrient_rde {d : ℕ} (D lam chiBar sigInf : ℝ)
 Helmholtz equation `Δ̃ σ̃ = σ̃`. -/
 theorem nondim_nutrient_quasiSteady {d : ℕ} (D lam sigInf : ℝ)
     {σ : EuclideanSpace ℝ (Fin d) → ℝ} {x' : EuclideanSpace ℝ (Fin d)}
-    (hD : 0 < D) (hlam : 0 < lam)
+    (hD : 0 < D) (hlam : 0 < lam) (hsig : sigInf ≠ 0)
     (hσ : ContDiffAt ℝ 2 σ (diffusionLength D lam • x'))
     (hNut : D * Δ σ (diffusionLength D lam • x') = lam * σ (diffusionLength D lam • x')) :
     Δ (rescaledSpatial (diffusionLength D lam) sigInf σ) x' =
@@ -630,14 +630,14 @@ theorem nondim_nutrient_quasiSteady {d : ℕ} (D lam sigInf : ℝ)
     field_simp [hD.ne']
     linarith
   rw [hΔ]
-  field_simp [hD.ne', hlam.ne']
+  field_simp [hD.ne', hlam.ne', hsig]
 
 /-- Non-dimensionalization of the necrotic Dirichlet boundary condition `σ = σ^N`. -/
 theorem nondim_nutrient_dirichlet_bc {d : ℕ} (L sigN sigInf : ℝ)
     {σ : EuclideanSpace ℝ (Fin d) → ℝ} {x' : EuclideanSpace ℝ (Fin d)}
-    (hBC : σ (L • x') = sigN) :
+    (hsig : sigInf ≠ 0) (hBC : σ (L • x') = sigN) :
     rescaledSpatial L sigInf σ x' = dimlessSigmaUnder sigN sigInf := by
-  rw [rescaledSpatial_apply, dimlessSigmaUnder_apply, hBC]
+  rw [rescaledSpatial_apply, dimlessSigmaUnder_apply, div_eq_div_iff hsig hsig, hBC]
 
 /-- Non-dimensionalization of the tumor-boundary Robin condition `∂σ/∂n + β(σ - σ^∞) = 0` into
 `∂σ̃/∂n = β̃(1 - σ̃)`. -/
@@ -743,7 +743,7 @@ theorem normalVelocityDimless_apply {d : ℕ} (chi : ℝ)
 `λ_χ L`. -/
 theorem nondim_normalVelocity_from_dim {d : ℕ} (μ χ_σ chiBar sigInf D lam : ℝ)
     {p σ : EuclideanSpace ℝ (Fin d) → ℝ} {x' n : EuclideanSpace ℝ (Fin d)}
-    (hD : 0 < D) (hlam : 0 < lam) (hchiBar : chiBar ≠ 0) (hsig : sigInf ≠ 0)
+    (hD : 0 < D) (hlam : 0 < lam) (hμ : μ ≠ 0) (hchiBar : chiBar ≠ 0) (hsig : sigInf ≠ 0)
     (hp : DifferentiableAt ℝ p (diffusionLength D lam • x'))
     (hσ : DifferentiableAt ℝ σ (diffusionLength D lam • x')) :
     normalVelocityDim μ χ_σ p σ (diffusionLength D lam • x') n /
@@ -752,10 +752,13 @@ theorem nondim_normalVelocity_from_dim {d : ℕ} (μ χ_σ chiBar sigInf D lam :
         (rescaledSpatial (diffusionLength D lam) (charPressure chiBar sigInf μ) p)
         (rescaledSpatial (diffusionLength D lam) sigInf σ) x' n := by
   have hLpos : 0 < diffusionLength D lam := diffusionLength_pos hD hlam
+  have hps : charPressure chiBar sigInf μ ≠ 0 := div_ne_zero (mul_ne_zero hchiBar hsig) hμ
   rw [normalVelocityDim_eq_fderiv, normalVelocityDimless_apply,
     fderiv_rescaledSpatial _ _ hp, fderiv_rescaledSpatial _ _ hσ,
-    charPressure_apply, dimlessChi_apply, taxisRate_apply]
-  field_simp [hLpos.ne', hchiBar, hsig]
+    dimlessChi_apply, taxisRate_apply]
+  field_simp [hLpos.ne', hps, hchiBar, hsig]
+  rw [charPressure_apply]
+  field_simp [hμ]
 
 /-- Substituting the Robin boundary condition `∂σ̃/∂n = β̃(1 - σ̃)` into the dimensionless normal
 velocity yields `Ṽ = -∂p̃/∂n + χ̃_σ β̃(1 - σ̃)`. -/

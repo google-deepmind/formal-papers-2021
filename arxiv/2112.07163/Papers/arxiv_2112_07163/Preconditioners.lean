@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hideaki Iiduka, "Minimization of Stochastic
    First-order Oracle Complexity of Adaptive Methods for Nonconvex Optimization",
-   arXiv:2112.07163 (v1), https://arxiv.org/abs/2112.07163. Original paper copyright (c) 2021
+   arXiv:2112.07163 (v2), https://arxiv.org/abs/2112.07163. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -17,7 +17,7 @@ import Mathlib.Analysis.Real.Sqrt
 # Non-Bias-Corrected Adaptive Preconditioner Families (Table 1)
 
 Formalization of the SGD, Momentum, AMSGrad, and AMSBound preconditioner families from Table 1
-(`table:ex`) of `arXiv:2112.07163v1`, together with coordinate-wise clipping monotonicity, strict
+(`table:ex`) of `arXiv:2112.07163v2`, together with coordinate-wise clipping monotonicity, strict
 positivity, condition `(A1)` monotonicity, and condition `(A2)` expectation bounds.
 
 ## Main declarations

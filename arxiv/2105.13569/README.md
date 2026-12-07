@@ -1,5 +1,7 @@
 # Superfloe Parameterization with Physics Constraints for Uncertainty Quantification of Sea Ice Floes
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization (under standard Lean axioms) of Nan Chen, Quanling Deng, and Samuel N.
 Stechmann, *Superfloe Parameterization with Physics Constraints for Uncertainty Quantification of
 Sea Ice Floes*, `arXiv:2105.13569` (staged 2021 preprint source).
@@ -11,7 +13,7 @@ Sea Ice Floes*, `arXiv:2105.13569` (staged 2021 preprint source).
 * **Authors**: Nan Chen, Quanling Deng, and Samuel N. Stechmann
 * **Copyright**: Copyright © 2021 Nan Chen, Quanling Deng, and Samuel N. Stechmann (retained under
   the source license)
-* **Source**: https://arxiv.org/abs/2105.13569 (`arXiv:2105.13569`, 2021-05-27 preprint staged in
+* **Source**: https://arxiv.org/abs/2105.13569 (`arXiv:2105.13569v3`, 2021-05-27 preprint staged in
   `superfloe_arXiv.tex`)
 * **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`) —
   canonical deed https://creativecommons.org/licenses/by/4.0/, legal code

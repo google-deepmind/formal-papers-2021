@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Peter Trifonov, "Recursive Trellis
-   Processing of Large Polarization Kernels", arXiv:2101.08081 (v1),
+   Processing of Large Polarization Kernels", arXiv:2101.08081 (v2),
    https://arxiv.org/abs/2101.08081. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2101_08081.ExtendedKernel
 
 This module formalizes the second part of Section III-B.1 ("Reusing the CBTs": successive
 maximization, maximization forests, Condition (7), Lemma 2, Equation (9), and Remark 1) of Peter
-Trifonov, *Recursive Trellis Processing of Large Polarization Kernels* (`arXiv:2101.08081v1`).
+Trifonov, *Recursive Trellis Processing of Large Polarization Kernels* (`arXiv:2101.08081v2`).
 
 ## Main declarations
 

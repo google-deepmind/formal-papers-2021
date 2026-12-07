@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Xiang Zhang, Kai Wan, Hua Sun, Mingyue Ji, and Giuseppe Caire, "A New Design of Cache-aided
-Multiuser Private Information Retrieval with Uncoded Prefetching", arXiv:2102.01643 (v1),
+Multiuser Private Information Retrieval with Uncoded Prefetching", arXiv:2102.01643 (v2),
 https://arxiv.org/abs/2102.01643. Original paper copyright (c) 2021 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import TauCeti.Probability.ProbabilityMassFunction.Finite
 Formalization of the finite-blocklength rational memory-sharing combinator for cache-aided
 multiuser private information retrieval (MuPIR) with uncoded prefetching and the complete proof of
 Theorem 1 (``) across `M ∈ [0, 2]` from Zhang, Wan, Sun, Ji, and Caire
-(`arXiv:2102.01643v1`), proved under standard Lean axioms.
+(`arXiv:2102.01643v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -43,7 +43,7 @@ Theorem 1 (``) across `M ∈ [0, 2]` from Zhang, Wan, Sun, Ji, and Caire
 
 ## Source correspondence
 
-Corresponds to `Uncoded_MuPIR_ISIT_arXIV_v1.tex` (`arXiv:2102.01643v1`), Section III
+Corresponds to `Uncoded_MuPIR_ISIT_arXIV_v1.tex` (`arXiv:2102.01643v2`), Section III
 (``, ``). Source discrepancies: none in this module.
 -/
 

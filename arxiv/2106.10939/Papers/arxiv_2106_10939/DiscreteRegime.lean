@@ -27,7 +27,7 @@ import Mathlib.Probability.Independence.Integration
 
 This module formalizes parts `(v)` and `(vi)` of Theorem 1 of Thierry Huillet and
 Martin Möhle, *Asymptotic genealogies for a class of generalized Wright–Fisher models*
-(`arXiv:2106.10939v1`):
+(`arXiv:2106.10939v2`):
 
 * **Theorem 1(v) ($\alpha \in (0, 1)$, discrete-time $\mathrm{PD}(\alpha, 0)$-coalescent regime)**:
   existence of an asymptotic scaling sequence `a N` with
@@ -44,7 +44,7 @@ Martin Möhle, *Asymptotic genealogies for a class of generalized Wright–Fishe
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2106.10939v1`), Section 2, Theorem 1(v)–(vi),
+* `main.tex` (`arXiv:2106.10939v2`), Section 2, Theorem 1(v)–(vi),
   lines 448–459; Section 4, lines 1178–1298 and 1439–1486.
 
 ## Formalization notes

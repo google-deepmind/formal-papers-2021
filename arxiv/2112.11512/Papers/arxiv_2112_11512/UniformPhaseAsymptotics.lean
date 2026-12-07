@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tianxiong Wang, Mihai-Alin Badiu, Gaojie
    Chen, Justin P. Coon, "Performance Analysis of IOS-Assisted NOMA System with Channel
-   Correlation and Phase Errors", arXiv:2112.11512 (v1), https://arxiv.org/abs/2112.11512.
+   Correlation and Phase Errors", arXiv:2112.11512 (v2), https://arxiv.org/abs/2112.11512.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import TauCeti.MeasureTheory.Constructions.Pi
 # Uniform-Phase Fourier Moments, Relative Variance & $R_t \not\sim R_t^+$ ($\epsilon_t = 0$)
 
 Formalization in Lean under standard Lean axioms of the uniform-phase-error ($\epsilon_t = 0$,
-`uniformSinglePhaseMeasure`) foundation for Wang, Badiu, Chen, and Coon (`arXiv:2112.11512v1`):
+`uniformSinglePhaseMeasure`) foundation for Wang, Badiu, Chen, and Coon (`arXiv:2112.11512v2`):
 exact Fourier orthogonality and fourth-moment formulas on the uniform phase product law, the
 unconditional relative variance lower bound $\mathrm{Var}[H_t]/\mathbb{E}[H_t]^2 \ge 1 - 4/N$
 confirming Appendix F's condition fails, $R_t > 0$ versus $R_t^+ = 0$ ($R_t \not\sim R_t^+$), and

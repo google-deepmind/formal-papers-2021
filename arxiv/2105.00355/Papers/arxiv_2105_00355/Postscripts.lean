@@ -25,7 +25,7 @@ import TauCeti.MeasureTheory.Integral.NormRpow
 # Postscripts (Section 5.1): Space-Fractional Factorization and Riesz Transform
 
 Formalization of Section 5.1 of Nelson Faustino, *On fractional semidiscrete Dirac operators of
-Lévy-Leblond type* (`arXiv:2105.00355v1`), under standard Lean axioms (`HelmholtzLeray.lean` covers
+Lévy-Leblond type* (`arXiv:2105.00355v2`), under standard Lean axioms (`HelmholtzLeray.lean` covers
 Sections 5.2–5.3 and Figure 3): Eulerian Gamma integral & $L_1(Q_h)$ integrability for
 $(d_h(\xi)^2)^\sigma$ ($\sigma > -n/2$), convolution kernel `deltaKernel`, $\sigma \to 0^+$ limit,
 Erratum 6 counterexample (`LevyLeblond_Preprint.tex:994`), fractional Riesz transform
@@ -583,7 +583,7 @@ theorem tendsto_deltaKernel_zero_right {n : ℕ} (hn : 1 ≤ n) {h : ℝ} (hh : 
       Complex.ofReal_inv, Complex.ofReal_pow, zpow_neg, zpow_natCast] using h0] at hfull
   simpa only [deltaKernel_def, F, G] using hfull
 
-/-- Erratum 6 counterexample (`LevyLeblond_Preprint.tex:994`, `arXiv:2105.00355v1`): for every
+/-- Erratum 6 counterexample (`LevyLeblond_Preprint.tex:994`, `arXiv:2105.00355v2`): for every
 $n \ge 1$, $h > 0$, and $0 < \sigma < n/4$, $(-\Delta_h)^{-\sigma} \delta_0 \notin
 \mathcal{S}(h\mathbb{Z}^n; \mathbb{C} \otimes \mathcal{C}\ell_{n,n})$. -/
 theorem fractionalLaplacian_neg_not_rapidDecay_counterexample {n : ℕ} (hn : 1 ≤ n) {h σ : ℝ}

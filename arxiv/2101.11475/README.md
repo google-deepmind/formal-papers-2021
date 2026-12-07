@@ -1,5 +1,7 @@
 # Improved Wall-Normal Derivative Formulae for Anisotropic Adaptive Simplex-Element Grids (`arXiv:2101.11475v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, simplex boundary geometry, finite-volume and
 least-squares reconstruction operators, wall-normal derivative estimators, truncation-error and
 variance-filtering analyses, and laminar flat-plate similarity relations from Hiroaki Nishikawa's

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yadollah AryaNejad, Nishteman Zandi, "2D
-   viscoelastic equation from the perspective of Lie groups", arXiv:2110.06849 (v1),
+   viscoelastic equation from the perspective of Lie groups", arXiv:2110.06849 (v2),
    https://arxiv.org/abs/2110.06849. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 Reusable on-shell jet parameterization and partial-derivative integration infrastructure for the
 determining PDE analysis of `viscoelasticPde a b` in Section 2 of Yadollah AryaNejad and
 Nishteman Zandi, *2D viscoelastic equation from the perspective of Lie groups*
-(`arXiv:2110.06849v1`, `ViscoelasticEQ.tex`, lines 148–185):
+(`arXiv:2110.06849v2`, `ViscoelasticEQ.tex`, lines 148–185):
 
 1. **On-shell 3-jets and unit perturbations**: defines the remaining order-2 and order-3 jet
    multi-indices `idxXXX`, `idxYYY`, `idxXXY`, `idxXYY`, `idxXTT`, `idxYTT`, `idxXYT`, `idxXT`,
@@ -43,7 +43,7 @@ Nishteman Zandi, *2D viscoelastic equation from the perspective of Lie groups*
 
 ## Source correspondence
 
-`ViscoelasticEQ.tex` (`arXiv:2110.06849v1`, staged snapshot `2021-10-13`), lines 148–167:
+`ViscoelasticEQ.tex` (`arXiv:2110.06849v2`, staged snapshot `2021-10-13`), lines 148–167:
 - On-shell invariance condition `Pr^{(3)} V [...] = 0`: `V_prolongAction_onShellJet`.
 - Extraction of individual determining coefficients on `onShellJet`: `probe_order3_diff` and
   `probe_totalDeriv_of_order3`.

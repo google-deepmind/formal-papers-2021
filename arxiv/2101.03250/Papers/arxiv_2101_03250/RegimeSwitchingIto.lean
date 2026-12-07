@@ -21,33 +21,30 @@ import Mathlib.Tactic.Positivity
 /-!
 # Regime-Switching Itô Formula and Stratonovich Integral Limit
 
-Telescoping decomposition along jump epochs (`\label{eq:RSitoaux1}`), Theorem 2.2
-(`\label{th:itoRS1}`, `\label{eq:RSito1}`) for `C¹` / bounded-variation drivers and continuous
-Brownian Itô processes, and Remark 2.3 (`\label{eq:faux01}`, `\label{eq:RSSI01}`) establishing
-the Wong--Zakai / Stratonovich integral limit with regime switching, formalizing Section 2
-(lines 318--376) of `On_Wong_Zakai_approximations_for_MMSDE.tex`
-(`arXiv:2101.03250v1`).
+Telescoping decomposition along jump epochs (Eq. (2.2)), Theorem 2.3 (Eq. (2.1)) for `C¹` /
+bounded-variation drivers and continuous Brownian Itô processes, and Remark 2.4 (Eqs. (2.3)–(2.4))
+establishing the Wong--Zakai / Stratonovich integral limit with regime switching, formalizing
+Section 2 (lines 318--376) of `On_Wong_Zakai_approximations_for_MMSDE.tex` (`arXiv:2101.03250v2`).
 
 ## Main declarations
 
-* `regimeSwitching_telescoping`: pathwise jump-epoch telescoping identity (`\label{eq:RSitoaux1}`).
+* `regimeSwitching_telescoping`: pathwise jump-epoch telescoping identity (Eq. (2.2)).
 * `IsC12.comp_sub_eq_integral_of_hasDerivWithinAt_Ici`,
   `regimeSwitching_ito_formula_of_hasDerivWithinAt`, `regimeSwitching_ito_formula_of_hasDerivAt`,
   `regimeSwitching_ito_formula_of_differentiable`, `regimeSwitching_ito_bv_stieltjes`,
   `regimeSwitching_ito_bv_pathwise`: finite-variation / `C¹` regime-switching Itô formulas.
 * `predictableJumpLeftLimit`, `isFilteredPreBrownianReal_regimeSwitching_ito_formula`,
-  `regimeSwitching_ito_formula`: Brownian Itô process regime-switching Itô formula
-  (Theorem 2.2, `\label{th:itoRS1}`).
+  `regimeSwitching_ito_formula`: Brownian Itô process regime-switching Itô formula (Theorem 2.3).
 * `partial2_integral_zero_left`, `partial22_integral_zero_left`, `partial1_integral_zero_left`,
   `isC12_integral_zero_left`, `regimeSwitching_stratonovich_limit`: `𝒞^{1,2}` antiderivative
-  regularity and Stratonovich integral limit (Remark 2.3, `\label{eq:RSSI01}`).
+  regularity and Stratonovich integral limit (Remark 2.4, Eq. (2.4)).
 
 ## Formalization notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -56,11 +53,11 @@ open scoped NNReal ENNReal Topology
 
 namespace Papers.arxiv_2101_03250
 
-/-! ### 1. Telescoping Decomposition Along Jump Epochs (`\label{eq:RSitoaux1}`) -/
+/-! ### 1. Telescoping Decomposition Along Jump Epochs (Eq. (2.2)) -/
 
 section TelescopingAndSplitting
 
-/-- **Jump-epoch telescoping identity (`\label{eq:RSitoaux1}`)**: decomposes
+/-- **Jump-epoch telescoping identity (Eq. (2.2))**: decomposes
 `f (J t) t (Z t) - f (J 0) 0 (Z 0)` into continuous-regime increments on `[t_k, t_{k+1})` and
 `[t_{N_t}, t]` plus jump terms across `jumpTimesFinset J t`. -/
 theorem regimeSwitching_telescoping {E : Type*} {J : ℝ≥0 → E} (hJ : IsCadlagJumpPath J)
@@ -245,7 +242,7 @@ theorem IsC12.comp_sub_eq_integral_of_hasDerivWithinAt_Ici {f : ℝ → ℝ → 
   exact hf.isC11.hasDerivAt_comp
     ((hZ r (Ioo_subset_Icc_self hr)).hasDerivAt (Ici_mem_nhds (ha.trans_lt hr.1)))
 
-/-- **Theorem 2.2 (`\label{th:itoRS1}`, right-differentiable `C¹` driver on `[0, t]`)**:
+/-- **Theorem 2.3 (right-differentiable `C¹` driver on `[0, t]`)**:
 regime-switching chain rule for `f_i ∈ 𝒞^{1,2}`, a càdlàg jump path `J`, and a path `Z : ℝ≥0 → ℝ`
 differentiable within `Ici 0` on `[0, t]` with continuous derivative `Z'`. -/
 theorem regimeSwitching_ito_formula_of_hasDerivWithinAt {E : Type*} {f : E → ℝ → ℝ → ℝ}
@@ -287,7 +284,7 @@ theorem regimeSwitching_ito_formula_of_hasDerivWithinAt {E : Type*} {f : E → �
   obtain ⟨_, hsum_int⟩ := integral_add_jumpEpochs hJ (fun k ↦ (hsub k).1) hlast.1
   rw [regimeSwitching_telescoping hJ Z f t]; simp_rw [fun k ↦ (hsub k).2, hlast.2]; rw [hsum_int]
 
-/-- **Theorem 2.2 (`\label{th:itoRS1}`, `C¹` driver version)**: regime-switching chain rule for
+/-- **Theorem 2.3 (`C¹` driver version)**: regime-switching chain rule for
 `f_i ∈ 𝒞^{1,2}`, a càdlàg jump path `J`, and a path `Z : ℝ≥0 → ℝ` differentiable on `[0, t]` with
 continuous derivative `Z'`. -/
 theorem regimeSwitching_ito_formula_of_hasDerivAt {E : Type*} {f : E → ℝ → ℝ → ℝ}
@@ -314,7 +311,7 @@ theorem regimeSwitching_ito_formula_of_differentiable {E : Type*} {f : E → ℝ
       ∑ s ∈ jumpTimesFinset J t, (f (J s) (s : ℝ) (Z s) - f (jumpLeftLimit J s) (s : ℝ) (Z s)) :=
   regimeSwitching_ito_formula_of_hasDerivAt hf hJ (fun r hr ↦ (hZ r hr).hasDerivAt) hZ'
 
-/-- **Theorem 2.2 (`\label{th:itoRS1}`, Eq. (2.4) for continuous bounded-variation drivers)**:
+/-- **Theorem 2.3 (Eq. (2.4) for continuous bounded-variation drivers)**:
 for `f_i ∈ 𝒞^{1,2}`, a càdlàg jump path `J`, and a continuous bounded-variation path `Z` on
 `[0, t]`, `f_{J_t}(t, Z_t) - f_{J_0}(0, Z_0)` equals
 `∫_0^t ∂₁ f_{J_s}(s, Z_s) ds + ∫_0^t ∂₂ f_{J_{s-}}(s, Z_s) dZ_s + ∑_{s ≤ t} Δ f_{J_s}(s, Z_s)`
@@ -420,7 +417,7 @@ theorem regimeSwitching_ito_bv_stieltjes {E : Type*} {f : E → ℝ → ℝ → 
   dsimp only [g1, g2, Vp, Vn] at hsum_g1 hsum_vp hsum_vn htel ⊢
   linarith [htel, hsum_g1, hsum_vp, hsum_vn]
 
-/-- **Theorem 2.2 (`\label{th:itoRS1}`, continuous bounded-variation driver)**: along vanishing-mesh
+/-- **Theorem 2.3 (continuous bounded-variation driver)**: along vanishing-mesh
 monotone partitions of each jump-free subinterval `[t_k, t_{k+1}]` and `[t_{N_t}, t]`, the spatial
 Riemann--Stieltjes sums of `∂₂ f_{J_s}(s, Z_s)` converge to
 `f_{J_t}(t, Z_t) - f_{J_0}(0, Z_0) - ∫_0^t ∂₁ f_{J_s}(s, Z_s) ds - ∑_{s ≤ t} Δ f_{J_s}(s, Z_s)`. -/
@@ -495,7 +492,7 @@ theorem regimeSwitching_ito_bv_pathwise {E : Type*} {f : E → ℝ → ℝ → �
 
 end PathwiseRegimeSwitchingIto
 
-/-! ### 3. Brownian Itô Process Regime-Switching Itô Formula (Theorem 2.2) -/
+/-! ### 3. Brownian Itô Process Regime-Switching Itô Formula (Theorem 2.3) -/
 
 section BrownianRegimeSwitchingIto
 
@@ -658,7 +655,9 @@ theorem predictableJumpLeftLimit_eq_jumpLeftLimit {Ω E : Type*} [Nonempty E]
     rw [predictableJumpLeftLimit, predictableLeftSample_apply]
     exact (tendsto_const_nhds.congr' (hev.mono fun _ h ↦ h.symm)).limUnder_eq
 
-private lemma measurableSet_predictable_predictableJumpLeftLimit_eq {Ω E : Type*}
+/-- Predictable measurability of the level sets of `predictableJumpLeftLimit J` for any
+adapted process `J : ℝ≥0 → Ω → E` in a countable state space `E`. -/
+theorem measurableSet_predictable_predictableJumpLeftLimit_eq {Ω E : Type*}
     {mΩ : MeasurableSpace Ω} [Countable E] [Nonempty E]
     [MeasurableSpace E] [MeasurableSingletonClass E]
     {ℱ : Filtration ℝ≥0 mΩ} {J : ℝ≥0 → Ω → E} (hJ_ad : Adapted ℱ J) (i : E) :
@@ -749,6 +748,42 @@ private lemma measurableSet_predictable_predictableJumpLeftLimit_eq {Ω E : Type
       · exact fun hpC ↦ hC_lim hpC
     rw [hset]; exact hC i
 
+/-- Strong predictability of `s ↦ g (predictableJumpLeftLimit J s ω) s (X s ω)` for half-plane
+continuous coefficients `g i` (`IsC00HalfPlane (g i)`), an adapted jump process `J` in a countable
+state space `E`, and a strongly predictable process `X`. -/
+theorem isStronglyPredictable_predictableJumpLeftLimit_comp {Ω E : Type*}
+    {mΩ : MeasurableSpace Ω} [Countable E] [Nonempty E]
+    [MeasurableSpace E] [MeasurableSingletonClass E]
+    {ℱ : Filtration ℝ≥0 mΩ} {J : ℝ≥0 → Ω → E} {X : ℝ≥0 → Ω → ℝ}
+    {g : E → ℝ → ℝ → ℝ} (hg : ∀ i : E, IsC00HalfPlane (g i))
+    (hJ_ad : Adapted ℱ J) (hX : IsStronglyPredictable ℱ X) :
+    IsStronglyPredictable ℱ (fun s ω ↦ g (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω)) := by
+  have hcoe : Measurable[ℱ.predictable] (fun p : ℝ≥0 × Ω ↦ (p.1 : ℝ)) :=
+    (StronglyAdapted.isStronglyPredictable_of_continuous (ℱ := ℱ)
+      (fun _ ↦ stronglyMeasurable_const) fun _ ↦ NNReal.continuous_coe).measurable
+  have hg_meas : ∀ i : E, Measurable (fun q : ℝ × ℝ ↦ g i (max q.1 0) q.2) := fun i ↦
+    ((hg i).comp_continuous
+      ((continuous_fst.max continuous_const).prodMk continuous_snd)
+      fun q ↦ ⟨le_max_right q.1 0, trivial⟩).measurable
+  have hgi_pred : ∀ i : E,
+      Measurable[ℱ.predictable] (fun p : ℝ≥0 × Ω ↦ g i (p.1 : ℝ) (X p.1 p.2)) := fun i ↦ by
+    have heq : (fun p : ℝ≥0 × Ω ↦ g i (p.1 : ℝ) (X p.1 p.2)) =
+        fun p : ℝ≥0 × Ω ↦ g i (max (p.1 : ℝ) 0) (X p.1 p.2) := by
+      ext p; rw [max_eq_left p.1.coe_nonneg]
+    rw [heq]
+    exact (hg_meas i).comp (hcoe.prodMk hX.measurable)
+  refine Measurable.stronglyMeasurable fun A hA ↦ ?_
+  change MeasurableSet[ℱ.predictable]
+    ((fun p : ℝ≥0 × Ω ↦ g (predictableJumpLeftLimit J p.1 p.2) (p.1 : ℝ) (X p.1 p.2)) ⁻¹' A)
+  have hpre : (fun p : ℝ≥0 × Ω ↦
+        g (predictableJumpLeftLimit J p.1 p.2) (p.1 : ℝ) (X p.1 p.2)) ⁻¹' A =
+      ⋃ i : E, {p : ℝ≥0 × Ω | predictableJumpLeftLimit J p.1 p.2 = i} ∩
+        ((fun p : ℝ≥0 × Ω ↦ g i (p.1 : ℝ) (X p.1 p.2)) ⁻¹' A) := by
+    ext p; simp
+  rw [hpre]
+  exact MeasurableSet.iUnion fun i ↦
+    (measurableSet_predictable_predictableJumpLeftLimit_eq hJ_ad i).inter ((hgi_pred i) hA)
+
 private lemma memLp_finset_sum_nn {α : Type*} {mα : MeasurableSpace α} {μ : Measure α}
     {ι : Type*} (s : Finset ι) {f : ι → α → ℝ} (hf : ∀ i ∈ s, MemLp (f i) 2 μ) :
     MemLp (fun x ↦ ∑ i ∈ s, f i x) 2 μ := by
@@ -837,7 +872,7 @@ lemma locallyBrownianIntegrable_jumpLeftLimit_comp {Ω E : Type*}
         rw [hll]; exact Finset.mem_image_of_mem _ (Finset.mem_univ _)
   exact Finset.single_le_sum (f := fun i ↦ ‖G i s ω‖) (fun _ _ ↦ norm_nonneg _) hll_mem
 
-/-- **Theorem 2.2 (`\label{th:itoRS1}`, `\label{eq:RSito1}`, Brownian semimartingale version)**:
+/-- **Theorem 2.3 (Eq. (2.1), Brownian semimartingale version)**:
 for `f_i ∈ 𝒞^{1,2}`, a continuous adapted Brownian semimartingale `X`, and an adapted càdlàg
 jump process `J` in a countable state space `E`, `P`-a.s. for all `t ≥ 0`,
 `f_{J_t}(t, X_t) - f_{J_0}(0, X_0)` equals the Lebesgue drift integral plus the localized
@@ -953,7 +988,7 @@ theorem isFilteredPreBrownianReal_regimeSwitching_ito_formula {Ω E : Type*}
   dsimp only [Jω, dω, H, Pi.zero_apply] at hsub hlast htel_t hsum_d hH0
   simp only [fun k ↦ (hsub k).2, hlast.2]; rw [Finset.sum_add_distrib]; linarith
 
-/-- **Theorem 2.2 (`\label{th:itoRS1}`, `\label{eq:RSito1}`, `IsItoProcess` version)**:
+/-- **Theorem 2.3 (Eq. (2.1), `IsItoProcess` version)**:
 for `f_i ∈ 𝒞^{1,2}`, a continuous Brownian Itô process `X`, and an adapted càdlàg jump process
 `J` in a countable state space `E`, `P`-a.s. for all `t ≥ 0`, `f_{J_t}(t, X_t) - f_{J_0}(0, X_0)`
 equals the Lebesgue drift integral plus the localized Brownian Itô integral and jump sum. -/
@@ -1020,7 +1055,7 @@ theorem regimeSwitching_ito_formula {Ω E : Type*} {mΩ : MeasurableSpace Ω}
 
 end BrownianRegimeSwitchingIto
 
-/-! ### 4. `𝒞^{1,2}` Antiderivatives and Stratonovich Limit (Remark 2.3, `\label{eq:RSSI01}`) -/
+/-! ### 4. `𝒞^{1,2}` Antiderivatives and Stratonovich Limit (Remark 2.4, Eq. (2.4)) -/
 
 section StratonovichLimit
 
@@ -1166,7 +1201,7 @@ private lemma continuousOn_nnreal_of_continuousOn_Icc {g : ℝ≥0 → ℝ} {t :
       ⟨NNReal.coe_nonneg _, NNReal.coe_le_coe.mpr hu.2⟩
   exact hcomp.congr fun u _ ↦ by simp
 
-/-- **Remark 2.3 (`\label{eq:RSSI01}`, Stratonovich limit for continuous BV approximations)**:
+/-- **Remark 2.4 (Eq. (2.4), Stratonovich limit for continuous BV approximations)**:
 for `ψ_i ∈ 𝒞^{1,1}`, an adapted càdlàg jump process `J` in a countable state space `E`, and a
 family `F^λ` of continuous bounded-variation paths converging uniformly on `[0, t]` to `W`,
 `∫_0^t ψ_{J_{s-}}(s, F^λ_s) dF^λ_s` converges `P`-a.s. as `λ → ∞` to
@@ -1297,8 +1332,10 @@ theorem regimeSwitching_stratonovich_limit {Ω E : Type*} {mΩ : MeasurableSpace
       ((le_max_left _ _).trans (Finset.single_le_sum (fun _ _ ↦ le_max_right _ _) hJ_mem))
   refine ((((hflim (Jω t) t le_rfl).sub (hflim (Jω 0) 0 zero_le)).sub hp1_lim).sub
     (tendsto_finset_sum_rs (jumpTimesFinset Jω t) fun s hs ↦
-      (hflim _ s ((mem_jumpTimesFinset_iff hJω).mp hs).2.1).sub
-        (hflim _ s ((mem_jumpTimesFinset_iff hJω).mp hs).2.1))).congr' (.of_forall fun lam ↦ by
+      (hflim _ s (mem_jumpTimesSet_iff.mp ((mem_jumpTimesFinset_iff hJω).mp hs)).2.1).sub
+        (hflim _ s
+          (mem_jumpTimesSet_iff.mp ((mem_jumpTimesFinset_iff hJω).mp hs)).2.1))).congr'
+            (.of_forall fun lam ↦ by
       have h0 := regimeSwitching_ito_bv_stieltjes hf hJω
         (Z := fun r : ℝ ↦ F lam r.toNNReal ω) (hF_contω lam) (hF_bvω lam)
       simp_rw [Real.toNNReal_coe, Real.toNNReal_zero, hp2] at h0

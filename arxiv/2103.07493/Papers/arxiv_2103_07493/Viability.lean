@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Yurii Averboukh, "Control theory approach to
-continuous-time finite state mean field games", arXiv:2103.07493 (v1),
+continuous-time finite state mean field games", arXiv:2103.07493 (v2),
 https://arxiv.org/abs/2103.07493. Original paper copyright (c) 2021 the author(s), licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section
 5 of https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -27,7 +27,7 @@ mean field game: auxiliary scalar viability ODE, viable sets, integral represent
 monotonicity of the auxiliary state `z`, sufficiency of viability for value multifunctions,
 backward attainability domain `𝒜_*` and characterization of `𝒲(t₀, m₀)`, intended-domain
 inhabitation on `twoStateBenchmarkMFG`, and compiling counterexamples witnessing two statement
-discrepancies in `arXiv:2103.07493v1`.
+discrepancies in `arXiv:2103.07493v2`.
 
 ## Main declarations
 
@@ -112,7 +112,7 @@ discrepancies in `arXiv:2103.07493v1`.
 
 ## Formalization Notes
 
-* In `` (line 315 of `arXiv:2103.07493v1`), the Hamiltonian term in the
+* In `` (line 315 of `arXiv:2103.07493v2`), the Hamiltonian term in the
   auxiliary ODE for `z` is printed with a minus sign (`- \mu(t) H(t, m(t), \phi(t))`) because line
   344 in the proof of `` writes `\frac{d}{dt}[\mu(t)\phi(t)] =
   \mu(t)\mathcal{Q}(t, m(t), \nu(t))\phi(t) + \mu(t)H(t, m(t), \phi(t))` instead of
@@ -124,7 +124,7 @@ discrepancies in `arXiv:2103.07493v1`.
   `z(s) = -(\mu(s)\phi(s) - \mu(T)\sigma(m(T)) - \int_s^T \mu(t)g(t, m(t), \nu(t))\,dt)` rather
   than without the leading minus sign (along an equilibrium trajectory both expressions are `0`).
 * On line 363 (``) and in `` (line 372 of
-  `arXiv:2103.07493v1`), `\hat{\vartheta} = (1/\sqrt{d}, \dots, 1/\sqrt{d})` has Euclidean norm `1`
+  `arXiv:2103.07493v2`), `\hat{\vartheta} = (1/\sqrt{d}, \dots, 1/\sqrt{d})` has Euclidean norm `1`
   rather than coordinate sum `1` (`\sum_{i=1}^d 1/\sqrt{d} = \sqrt{d} \neq 1` for `d \ge 2`),
   whereas `\mathcal{A}_*` (lines 367–368) requires `\mu` to solve `` in
   `\Sigma^d` with terminal boundary condition `\mu(T) \in \Sigma^d` (and even if `\mu(t) \in
@@ -894,7 +894,7 @@ end ViabilityAndAttainabilityTheorems
 section ErrataAndWitnesses
 
 /-- Auxiliary viability drift written with `- μ(t) H(t, m(t), φ(t))` as printed on line 315 of
-`arXiv:2103.07493v1` (contrasting with `+ μ(t) H(t, m(t), φ(t))` in
+`arXiv:2103.07493v2` (contrasting with `+ μ(t) H(t, m(t), φ(t))` in
 `MeanFieldGame.viabilityDrift`). -/
 def MeanFieldGame.printedViabilityDrift {d : ℕ} {U : Type*} [MeasurableSpace U]
     (G : MeanFieldGame d U) (t : ℝ) (φ m μ : EuclideanSpace ℝ (Fin d))
@@ -1058,7 +1058,7 @@ theorem exists_mfg_printedViabilityZ_counterexample :
   exact ⟨φ, m, m, ν, z, hsol, hm_lin, rfl, hz_sol, by norm_num [z], hz_lt, hnot_mono, hneq⟩
 
 /-- Unit-Euclidean-norm constant vector `(1 / √d, …, 1 / √d)` printed as `\hat{\vartheta}` on
-line 363 of `arXiv:2103.07493v1`. -/
+line 363 of `arXiv:2103.07493v2`. -/
 def printedThetaHat (d : ℕ) : EuclideanSpace ℝ (Fin d) :=
   WithLp.toLp 2 (fun _ : Fin d ↦ 1 / Real.sqrt d)
 

@@ -22,7 +22,7 @@ import Mathlib.MeasureTheory.Function.Floor
 Formalization of the unit-interval measure-preserving examples (the doubling map and mod-`1`
 rotations on `(0, 1)`) and the quotient-minimum and fractional-sum kernels from Kazuki Okamura,
 *"Non-existence of measurable solutions of certain functional equations via probabilistic
-approaches"* (`arXiv:2105.09804v2`).
+approaches"* (`arXiv:2105.09804v1`).
 
 ## Main declarations
 
@@ -40,7 +40,7 @@ approaches"* (`arXiv:2105.09804v2`).
 
 ## Source correspondence
 
-- `compare-fe-submit-v2.tex` (`arXiv:2105.09804v2`):
+- `compare-fe-submit-v2.tex` (`arXiv:2105.09804v1`):
   - Section 1, examples (lines 90–96): `Papers.arxiv_2105_09804.doublingUnit`,
     `Papers.arxiv_2105_09804.rotateUnit`,
     `Papers.arxiv_2105_09804.measurePreserving_doublingUnit`,

@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes Section 3.1 (`subsec:PCA`, `pbca.tex:26-56`) of Bhadane, Wagner, and
 Acharya (2021), *Principal Bit Analysis: Autoencoding with Schur-Concave Loss*
-(`arXiv:2106.02796v1`):
+(`arXiv:2106.02796v2`):
 
 1. **Indicator rate proxy (`eq:PCA_F`)**: `pcaRate v := ∑ i, pcaRateFn (v i)` counts active
    latent coordinates (`0 < v i`). We verify `pcaRate` is Schur-concave on `nonnegOrthant d`,

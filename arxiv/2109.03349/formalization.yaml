@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2109.03349"
     source_category: "arxiv"
     arxiv: "2109.03349"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-09-07"
     updated_date: "2022-05-29"
     venue: "IEEE Transactions on Pattern Analysis and Machine Intelligence, 2022"

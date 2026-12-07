@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yong Chen, Wu-Jun Gao, Lu-Yao Qiao, Ying
    Sheng, "The limit of mesoscopic one-way fluxes in a nonequilibrium chemical reaction with
-   complex mechanism", arXiv:2111.07497, https://arxiv.org/abs/2111.07497. Original paper
+   complex mechanism", arXiv:2111.07497 (v1), https://arxiv.org/abs/2111.07497. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -11,20 +11,21 @@ module
    authors is implied. See README.md.
 -/
 
+public import Papers.arxiv_2111_07497.PropensityAsymptotics
 public import Papers.arxiv_2111_07497.ReactionCycleMap
 
 /-!
 # Macroscopic One-Way Reaction Cycle Fluxes and the Large-Volume Limit
 
-Formalization of Lemma 3.3 and the Main Theorem of Yong Chen, Wu-Jun Gao, Lu-Yao Qiao, and Ying
+Formalization of Lemma 3.5 and Theorem 3.6 of Yong Chen, Wu-Jun Gao, Lu-Yao Qiao, and Ying
 Sheng, *The limit of mesoscopic one-way fluxes in a nonequilibrium chemical reaction with complex
-mechanism* (`arXiv:2111.07497`):
+mechanism* (`arXiv:2111.07497v1`):
 * Macroscopic transition rate matrix `macroGenerator` ($\hat{Q}$) and large-volume scaling limit
   `tendsto_inv_smul_scaledCMEGenerator` ($V^{-1} Q(V) \to \hat{Q}$);
-* Lemma 3.3: cycle-edge product asymptotics `macroCycleFactor`,
+* Lemma 3.5: cycle-edge product asymptotics `macroCycleFactor`,
   `cycleEdgeProd_macroGenerator_eq_macroCycleFactor`, and
   `cycleEdgeProd_scaledCMEGenerator_div_pow_sub_isBigO`;
-* Main Theorem (Section 3): macroscopic reaction cycle flux `macroReactionCycleFlux`
+* Theorem 3.6 (Section 3 Main Theorem): macroscopic reaction cycle flux `macroReactionCycleFlux`
   ($\mathcal{J}_{\tilde{c}}$), explicit factor expansion
   `macroReactionCycleFlux_eq_sum_macroCycleFactor`, and large-volume limit
   `tendsto_scaledReactionCycleFlux_div_vol`, instantiated on `catalyticThreeCycleCRN`.
@@ -34,9 +35,11 @@ mechanism* (`arXiv:2111.07497`):
 * In `Papers.arxiv_2111_07497.ChemicalReactionNetwork.MassActionKinetics`:
   `macroOffDiagRate`, `macroGenerator`, `isMarkovGenerator_macroGenerator`,
   `macroGenerator_apply_add_colY`, `macroGenerator_apply_sub_colY`, `scaledCMEGenerator`,
-  `scaledCMEGenerator_eq_cmeGenerator`, `inv_smul_scaledCMEGenerator_sub_isBigO`,
-  `tendsto_inv_smul_scaledCMEGenerator`, `macroCycleFactor`,
-  `cycleEdgeProd_macroGenerator_eq_macroCycleFactor`,
+  `scaledCMEGenerator_eq_cmeGenerator`,
+  `isMarkovGenerator_scaledCMEGenerator_of_fallingProd_nonneg`,
+  `scaledCMEGenerator_apply_add_colY`, `scaledCMEGenerator_apply_sub_colY`,
+  `inv_smul_scaledCMEGenerator_sub_isBigO`, `tendsto_inv_smul_scaledCMEGenerator`,
+  `macroCycleFactor`, `cycleEdgeProd_macroGenerator_eq_macroCycleFactor`,
   `cycleEdgeProd_scaledCMEGenerator_div_pow_sub_isBigO`, `scaledReactionCycleFlux`,
   `macroReactionCycleFlux`, `macroReactionCycleFlux_eq_sum_macroCycleFactor`,
   `tendsto_scaledReactionCycleFlux_div_vol`.
@@ -47,19 +50,23 @@ mechanism* (`arXiv:2111.07497`):
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2111.07497`, Section 3):
-* `\label{q_yy}` (lines 520–595): `MassActionKinetics.macroCycleFactor`,
+`main.tex` (`arXiv:2111.07497v1`, Section 3):
+* Lemma 3.5 (lines 520–595): `MassActionKinetics.macroCycleFactor`,
   `MassActionKinetics.cycleEdgeProd_scaledCMEGenerator_div_pow_sub_isBigO`.
-* Main Theorem & Remark (lines 597–796): `MassActionKinetics.macroGenerator`,
+* Theorem 3.6 & Remark 3.7 (lines 597–796): `MassActionKinetics.macroGenerator`,
   `MassActionKinetics.macroReactionCycleFlux`,
   `MassActionKinetics.tendsto_scaledReactionCycleFlux_div_vol`.
 
 ## Formalization Notes
 
-* Section 3 Main Theorem (lines 597–796) requires non-degeneracy `D(\hat{Q}) ≠ 0`
+* Theorem 3.6 (lines 597–796) requires non-degeneracy `D(\hat{Q}) ≠ 0`
   (`macroGenerator.cycleFluxDenominator ≠ 0`) and signed internal-column uniqueness
   `HasDistinctSignedInternalColumns`; see `ErrataCounterexamples.lean` and
   `README.md#formalization-notes`.
+* `scaledCMEGenerator` and `scaledReactionCycleFlux` decouple the fixed finite graph `S` from
+  a `V`-indexed count profile `ny V u` satisfying `ny V u j / (V * N_A) - β u j = O(V⁻¹)`,
+  reconciling `main.tex`'s fixed finite `S` with nonzero limiting concentrations `β` (reducing
+  to `cmeGenerator` / `reactionCycleFlux` when `ny V u j = u.1 j`); see `README.md`.
 * Lines 603, 738, 752, 766 write `\sum_{s=1}^N` instead of `\sum_{s=2}^N` (simple cycles have
   length `s ≥ 2`, matching Lemma 3.1 line 410).
 * Lines 529–530 and 617–621 write `\alpha_i` factors on `r_{+M}` and `r_{-1}` even under the
@@ -67,7 +74,7 @@ mechanism* (`arXiv:2111.07497`):
   `productX`/`reactantX` vanish).
 -/
 
-@[expose] public section
+public section
 
 open Asymptotics Filter MeasureTheory ProbabilityTheory
 open scoped BigOperators Matrix Topology NNReal
@@ -98,7 +105,7 @@ theorem macroOffDiagRate_def (kin : MassActionKinetics crn) (α : Fin N₁ → �
         ((if (fun j ↦ (v j : ℤ)) = (fun j ↦ (u j : ℤ)) + crn.colY ℓ then
             kin.macroForwardRate ℓ α (β u) else 0) +
          (if (fun j ↦ (v j : ℤ)) = (fun j ↦ (u j : ℤ)) - crn.colY ℓ then
-            kin.macroBackwardRate ℓ α (β u) else 0)) := rfl
+            kin.macroBackwardRate ℓ α (β u) else 0)) := by rfl
 
 /-- Macroscopic transition rate matrix `Q̂` (denoted `\hat{Q}` / `\tilde{Q}` in Section 3)
 on `S`. -/
@@ -109,6 +116,14 @@ def macroGenerator (kin : MassActionKinetics crn) (S : Finset (Fin N₂ → ℕ)
       if hx : x ∈ S then β ⟨x, hx⟩ else 0) u.1 w.1
     else kin.macroOffDiagRate α (fun x ↦ if hx : x ∈ S then β ⟨x, hx⟩ else 0) u.1 v.1
 
+theorem macroGenerator_def (kin : MassActionKinetics crn) (S : Finset (Fin N₂ → ℕ))
+    (α : Fin N₁ → ℝ) (β : S → Fin N₂ → ℝ) :
+    kin.macroGenerator S α β = Matrix.of fun u v ↦
+      if u = v then -∑ w ∈ Finset.univ.erase u, kin.macroOffDiagRate α (fun x ↦
+        if hx : x ∈ S then β ⟨x, hx⟩ else 0) u.1 w.1
+      else kin.macroOffDiagRate α (fun x ↦ if hx : x ∈ S then β ⟨x, hx⟩ else 0) u.1 v.1 :=
+  by rfl
+
 theorem macroGenerator_apply_of_ne (kin : MassActionKinetics crn) (S : Finset (Fin N₂ → ℕ))
     (α : Fin N₁ → ℝ) (β : S → Fin N₂ → ℝ) {u v : S} (huv : u ≠ v) :
     kin.macroGenerator S α β u v =
@@ -117,13 +132,15 @@ theorem macroGenerator_apply_of_ne (kin : MassActionKinetics crn) (S : Finset (F
             kin.macroForwardRate ℓ α (β u) else 0) +
          (if (fun j ↦ (v.1 j : ℤ)) = (fun j ↦ (u.1 j : ℤ)) - crn.colY ℓ then
             kin.macroBackwardRate ℓ α (β u) else 0)) := by
-  simp [macroGenerator, huv, macroOffDiagRate_def]
+  rw [kin.macroGenerator_def]
+  simp [huv, kin.macroOffDiagRate_def]
 
 theorem macroGenerator_diag (kin : MassActionKinetics crn) (S : Finset (Fin N₂ → ℕ))
     (α : Fin N₁ → ℝ) (β : S → Fin N₂ → ℝ) (u : S) :
     kin.macroGenerator S α β u u =
       -∑ w ∈ Finset.univ.erase u, kin.macroGenerator S α β u w := by
-  simp only [macroGenerator, Matrix.of_apply, ↓reduceIte]
+  rw [kin.macroGenerator_def]
+  simp only [Matrix.of_apply, ↓reduceIte]
   congr 1
   refine Finset.sum_congr rfl fun w hw ↦ ?_
   rw [ite_eq_right (Finset.ne_of_mem_erase hw).symm]
@@ -161,17 +178,17 @@ theorem macroGenerator_apply_add_colY (kin : MassActionKinetics crn)
   · have hne : (fun j ↦ (v.1 j : ℤ)) ≠ (fun j ↦ (u.1 j : ℤ)) - crn.colY ℓ := fun hn ↦ by
       have h1 : (fun j ↦ (v.1 j : ℤ)) - (fun j ↦ (u.1 j : ℤ)) = -crn.colY ℓ := by
         ext j; have hj := congrFun hn j; dsimp at hj ⊢; omega
-      exact huniq.2.2 ℓ ℓ (hsub.symm.trans h1)
+      exact huniq.colY_ne_neg ℓ ℓ (hsub.symm.trans h1)
     rw [ite_eq_left hstep, ite_eq_right hne, add_zero]
   · intro m _ hmℓ
     have h1 : (fun j ↦ (v.1 j : ℤ)) ≠ (fun j ↦ (u.1 j : ℤ)) + crn.colY m := fun hp ↦ by
       have hs : (fun j ↦ (v.1 j : ℤ)) - (fun j ↦ (u.1 j : ℤ)) = crn.colY m := by
         ext j; have hj := congrFun hp j; dsimp at hj ⊢; omega
-      exact hmℓ (huniq.2.1 (hs.symm.trans hsub))
+      exact hmℓ (huniq.colY_injective (hs.symm.trans hsub))
     have h2 : (fun j ↦ (v.1 j : ℤ)) ≠ (fun j ↦ (u.1 j : ℤ)) - crn.colY m := fun hn ↦ by
       have hs : (fun j ↦ (v.1 j : ℤ)) - (fun j ↦ (u.1 j : ℤ)) = -crn.colY m := by
         ext j; have hj := congrFun hn j; dsimp at hj ⊢; omega
-      exact huniq.2.2 ℓ m (hsub.symm.trans hs)
+      exact huniq.colY_ne_neg ℓ m (hsub.symm.trans hs)
     rw [ite_eq_right h1, ite_eq_right h2, add_zero]
   · intro h; exact absurd (Finset.mem_univ ℓ) h
 
@@ -190,17 +207,17 @@ theorem macroGenerator_apply_sub_colY (kin : MassActionKinetics crn)
   · have hne : (fun j ↦ (v.1 j : ℤ)) ≠ (fun j ↦ (u.1 j : ℤ)) + crn.colY ℓ := fun hp ↦ by
       have h1 : (fun j ↦ (v.1 j : ℤ)) - (fun j ↦ (u.1 j : ℤ)) = crn.colY ℓ := by
         ext j; have hj := congrFun hp j; dsimp at hj ⊢; omega
-      exact huniq.2.2 ℓ ℓ (h1.symm.trans hsub)
+      exact huniq.colY_ne_neg ℓ ℓ (h1.symm.trans hsub)
     rw [ite_eq_right hne, ite_eq_left hstep, zero_add]
   · intro m _ hmℓ
     have h1 : (fun j ↦ (v.1 j : ℤ)) ≠ (fun j ↦ (u.1 j : ℤ)) + crn.colY m := fun hp ↦ by
       have hs : (fun j ↦ (v.1 j : ℤ)) - (fun j ↦ (u.1 j : ℤ)) = crn.colY m := by
         ext j; have hj := congrFun hp j; dsimp at hj ⊢; omega
-      exact huniq.2.2 m ℓ (hs.symm.trans hsub)
+      exact huniq.colY_ne_neg m ℓ (hs.symm.trans hsub)
     have h2 : (fun j ↦ (v.1 j : ℤ)) ≠ (fun j ↦ (u.1 j : ℤ)) - crn.colY m := fun hn ↦ by
       have hs : (fun j ↦ (v.1 j : ℤ)) - (fun j ↦ (u.1 j : ℤ)) = -crn.colY m := by
         ext j; have hj := congrFun hn j; dsimp at hj ⊢; omega
-      exact hmℓ (huniq.2.1 (neg_inj.mp (hs.symm.trans hsub)))
+      exact hmℓ (huniq.colY_injective (neg_inj.mp (hs.symm.trans hsub)))
     rw [ite_eq_right h1, ite_eq_right h2, add_zero]
   · intro h; exact absurd (Finset.mem_univ ℓ) h
 
@@ -224,6 +241,23 @@ noncomputable def scaledCMEGenerator (kin : MassActionKinetics crn) (S : Finset 
          (if (fun j ↦ (v.1 j : ℤ)) = (fun j ↦ (u.1 j : ℤ)) - crn.colY ℓ then
             kin.backwardRate ℓ nx (ny u) V else 0))
 
+theorem scaledCMEGenerator_def (kin : MassActionKinetics crn) (S : Finset (Fin N₂ → ℕ))
+    (nx : Fin N₁ → ℝ) (ny : S → Fin N₂ → ℝ) (V : ℝ) :
+    kin.scaledCMEGenerator S nx ny V = Matrix.of fun u v ↦
+      if u = v then
+        -∑ w ∈ Finset.univ.erase u,
+          ∑ ℓ : Fin M,
+            ((if (fun j ↦ (w.1 j : ℤ)) = (fun j ↦ (u.1 j : ℤ)) + crn.colY ℓ then
+                kin.forwardRate ℓ nx (ny u) V else 0) +
+             (if (fun j ↦ (w.1 j : ℤ)) = (fun j ↦ (u.1 j : ℤ)) - crn.colY ℓ then
+                kin.backwardRate ℓ nx (ny u) V else 0))
+      else
+        ∑ ℓ : Fin M,
+          ((if (fun j ↦ (v.1 j : ℤ)) = (fun j ↦ (u.1 j : ℤ)) + crn.colY ℓ then
+              kin.forwardRate ℓ nx (ny u) V else 0) +
+           (if (fun j ↦ (v.1 j : ℤ)) = (fun j ↦ (u.1 j : ℤ)) - crn.colY ℓ then
+              kin.backwardRate ℓ nx (ny u) V else 0)) := by rfl
+
 /-- When `ny u = fun j ↦ (u.1 j : ℝ)`, `scaledCMEGenerator` coincides identically with
 `cmeGenerator`. -/
 theorem scaledCMEGenerator_eq_cmeGenerator (kin : MassActionKinetics crn)
@@ -232,10 +266,113 @@ theorem scaledCMEGenerator_eq_cmeGenerator (kin : MassActionKinetics crn)
   ext u v
   by_cases huv : u = v
   · subst huv
-    rw [cmeGenerator_diag]
-    simp [scaledCMEGenerator, cmeOffDiagRate_def]
-  · rw [cmeGenerator_apply_of_ne _ _ _ _ huv]
-    simp [scaledCMEGenerator, cmeOffDiagRate_def, huv]
+    rw [kin.cmeGenerator_diag, kin.scaledCMEGenerator_def]
+    simp [kin.cmeOffDiagRate_def]
+  · rw [kin.cmeGenerator_apply_of_ne _ _ _ huv, kin.scaledCMEGenerator_def]
+    simp [kin.cmeOffDiagRate_def, huv]
+
+theorem scaledCMEGenerator_apply_of_ne (kin : MassActionKinetics crn) (S : Finset (Fin N₂ → ℕ))
+    (nx : Fin N₁ → ℝ) (ny : S → Fin N₂ → ℝ) (V : ℝ) {u v : S} (huv : u ≠ v) :
+    kin.scaledCMEGenerator S nx ny V u v =
+      ∑ ℓ : Fin M,
+        ((if (fun j ↦ (v.1 j : ℤ)) = (fun j ↦ (u.1 j : ℤ)) + crn.colY ℓ then
+            kin.forwardRate ℓ nx (ny u) V else 0) +
+         (if (fun j ↦ (v.1 j : ℤ)) = (fun j ↦ (u.1 j : ℤ)) - crn.colY ℓ then
+            kin.backwardRate ℓ nx (ny u) V else 0)) := by
+  rw [kin.scaledCMEGenerator_def]
+  simp [huv]
+
+theorem scaledCMEGenerator_diag (kin : MassActionKinetics crn) (S : Finset (Fin N₂ → ℕ))
+    (nx : Fin N₁ → ℝ) (ny : S → Fin N₂ → ℝ) (V : ℝ) (u : S) :
+    kin.scaledCMEGenerator S nx ny V u u =
+      -∑ w ∈ Finset.univ.erase u, kin.scaledCMEGenerator S nx ny V u w := by
+  rw [kin.scaledCMEGenerator_def]
+  simp only [Matrix.of_apply, ↓reduceIte]
+  congr 1
+  refine Finset.sum_congr rfl fun w hw ↦ ?_
+  rw [ite_eq_right (Finset.ne_of_mem_erase hw).symm]
+
+/-- `scaledCMEGenerator` is a conservative Markov generator when `0 < V` and all external and
+internal falling products are nonnegative. -/
+theorem isMarkovGenerator_scaledCMEGenerator_of_fallingProd_nonneg (kin : MassActionKinetics crn)
+    (S : Finset (Fin N₂ → ℕ)) {nx : Fin N₁ → ℝ} {ny : S → Fin N₂ → ℝ}
+    (hfx : ∀ ℓ, 0 ≤ fallingProd nx (fun i ↦ crn.reactantX i ℓ))
+    (hbx : ∀ ℓ, 0 ≤ fallingProd nx (fun i ↦ crn.productX i ℓ))
+    (hfy : ∀ u ℓ, 0 ≤ fallingProd (ny u) (fun j ↦ crn.reactantY j ℓ))
+    (hby : ∀ u ℓ, 0 ≤ fallingProd (ny u) (fun j ↦ crn.productY j ℓ))
+    {V : ℝ} (hV : 0 < V) : (kin.scaledCMEGenerator S nx ny V).IsMarkovGenerator := by
+  rw [Matrix.isMarkovGenerator_iff, Matrix.isMetzler_iff]
+  refine ⟨fun u v huv ↦ ?_, fun u ↦ ?_⟩
+  · rw [kin.scaledCMEGenerator_apply_of_ne S nx ny V huv]
+    refine Finset.sum_nonneg fun ℓ _ ↦ add_nonneg ?_ ?_
+    · split_ifs
+      · rw [kin.forwardRate_def]
+        exact mul_nonneg (mul_nonneg (kin.mesoscopicRatePos_nonneg ℓ hV) (hfx ℓ)) (hfy u ℓ)
+      · exact le_rfl
+    · split_ifs
+      · rw [kin.backwardRate_def]
+        exact mul_nonneg (mul_nonneg (kin.mesoscopicRateNeg_nonneg ℓ hV) (hbx ℓ)) (hby u ℓ)
+      · exact le_rfl
+  · rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ u), kin.scaledCMEGenerator_diag,
+      neg_add_cancel]
+
+/-- Under `HasDistinctSignedInternalColumns`, off-diagonal entries of `scaledCMEGenerator` along
+`+colY ℓ` equal `forwardRate ℓ`. -/
+theorem scaledCMEGenerator_apply_add_colY (kin : MassActionKinetics crn)
+    (huniq : crn.HasDistinctSignedInternalColumns) (S : Finset (Fin N₂ → ℕ))
+    (nx : Fin N₁ → ℝ) (ny : S → Fin N₂ → ℝ) (V : ℝ) {u v : S} {ℓ : Fin M}
+    (hstep : (fun j ↦ (v.1 j : ℤ)) = (fun j ↦ (u.1 j : ℤ)) + crn.colY ℓ) :
+    kin.scaledCMEGenerator S nx ny V u v = kin.forwardRate ℓ nx (ny u) V := by
+  have hsub : (fun j ↦ (v.1 j : ℤ)) - (fun j ↦ (u.1 j : ℤ)) = crn.colY ℓ := by
+    ext j; have hj := congrFun hstep j; dsimp at hj ⊢; omega
+  have huv : u ≠ v := fun heq ↦ by
+    subst heq; apply huniq.colY_ne_zero ℓ; rw [← hsub]; simp
+  rw [kin.scaledCMEGenerator_apply_of_ne S nx ny V huv, Finset.sum_eq_single ℓ]
+  · have hne : (fun j ↦ (v.1 j : ℤ)) ≠ (fun j ↦ (u.1 j : ℤ)) - crn.colY ℓ := fun hn ↦ by
+      have h1 : (fun j ↦ (v.1 j : ℤ)) - (fun j ↦ (u.1 j : ℤ)) = -crn.colY ℓ := by
+        ext j; have hj := congrFun hn j; dsimp at hj ⊢; omega
+      exact huniq.colY_ne_neg ℓ ℓ (hsub.symm.trans h1)
+    rw [ite_eq_left hstep, ite_eq_right hne, add_zero]
+  · intro m _ hmℓ
+    have h1 : (fun j ↦ (v.1 j : ℤ)) ≠ (fun j ↦ (u.1 j : ℤ)) + crn.colY m := fun hp ↦ by
+      have hs : (fun j ↦ (v.1 j : ℤ)) - (fun j ↦ (u.1 j : ℤ)) = crn.colY m := by
+        ext j; have hj := congrFun hp j; dsimp at hj ⊢; omega
+      exact hmℓ (huniq.colY_injective (hs.symm.trans hsub))
+    have h2 : (fun j ↦ (v.1 j : ℤ)) ≠ (fun j ↦ (u.1 j : ℤ)) - crn.colY m := fun hn ↦ by
+      have hs : (fun j ↦ (v.1 j : ℤ)) - (fun j ↦ (u.1 j : ℤ)) = -crn.colY m := by
+        ext j; have hj := congrFun hn j; dsimp at hj ⊢; omega
+      exact huniq.colY_ne_neg ℓ m (hsub.symm.trans hs)
+    rw [ite_eq_right h1, ite_eq_right h2, add_zero]
+  · intro h; exact absurd (Finset.mem_univ ℓ) h
+
+/-- Under `HasDistinctSignedInternalColumns`, off-diagonal entries of `scaledCMEGenerator` along
+`-colY ℓ` equal `backwardRate ℓ`. -/
+theorem scaledCMEGenerator_apply_sub_colY (kin : MassActionKinetics crn)
+    (huniq : crn.HasDistinctSignedInternalColumns) (S : Finset (Fin N₂ → ℕ))
+    (nx : Fin N₁ → ℝ) (ny : S → Fin N₂ → ℝ) (V : ℝ) {u v : S} {ℓ : Fin M}
+    (hstep : (fun j ↦ (v.1 j : ℤ)) = (fun j ↦ (u.1 j : ℤ)) - crn.colY ℓ) :
+    kin.scaledCMEGenerator S nx ny V u v = kin.backwardRate ℓ nx (ny u) V := by
+  have hsub : (fun j ↦ (v.1 j : ℤ)) - (fun j ↦ (u.1 j : ℤ)) = -crn.colY ℓ := by
+    ext j; have hj := congrFun hstep j; dsimp at hj ⊢; omega
+  have huv : u ≠ v := fun heq ↦ by
+    subst heq; apply huniq.colY_ne_zero ℓ; exact neg_eq_zero.mp (by rw [← hsub]; simp)
+  rw [kin.scaledCMEGenerator_apply_of_ne S nx ny V huv, Finset.sum_eq_single ℓ]
+  · have hne : (fun j ↦ (v.1 j : ℤ)) ≠ (fun j ↦ (u.1 j : ℤ)) + crn.colY ℓ := fun hp ↦ by
+      have h1 : (fun j ↦ (v.1 j : ℤ)) - (fun j ↦ (u.1 j : ℤ)) = crn.colY ℓ := by
+        ext j; have hj := congrFun hp j; dsimp at hj ⊢; omega
+      exact huniq.colY_ne_neg ℓ ℓ (h1.symm.trans hsub)
+    rw [ite_eq_right hne, ite_eq_left hstep, zero_add]
+  · intro m _ hmℓ
+    have h1 : (fun j ↦ (v.1 j : ℤ)) ≠ (fun j ↦ (u.1 j : ℤ)) + crn.colY m := fun hp ↦ by
+      have hs : (fun j ↦ (v.1 j : ℤ)) - (fun j ↦ (u.1 j : ℤ)) = crn.colY m := by
+        ext j; have hj := congrFun hp j; dsimp at hj ⊢; omega
+      exact huniq.colY_ne_neg m ℓ (hs.symm.trans hsub)
+    have h2 : (fun j ↦ (v.1 j : ℤ)) ≠ (fun j ↦ (u.1 j : ℤ)) - crn.colY m := fun hn ↦ by
+      have hs : (fun j ↦ (v.1 j : ℤ)) - (fun j ↦ (u.1 j : ℤ)) = -crn.colY m := by
+        ext j; have hj := congrFun hn j; dsimp at hj ⊢; omega
+      exact hmℓ (huniq.colY_injective (neg_inj.mp (hs.symm.trans hsub)))
+    rw [ite_eq_right h1, ite_eq_right h2, add_zero]
+  · intro h; exact absurd (Finset.mem_univ ℓ) h
 
 private lemma isBigO_finset_sum {ι : Type*} (s : Finset ι) (f : ι → ℝ → ℝ) (g : ℝ → ℝ)
     (hf : ∀ i ∈ s, f i =O[atTop] g) :
@@ -311,7 +448,7 @@ theorem tendsto_inv_smul_scaledCMEGenerator (kin : MassActionKinetics crn)
     ((kin.inv_smul_scaledCMEGenerator_sub_isBigO S hnx hny u v).trans_tendsto
       tendsto_inv_atTop_zero)
 
-/-- Explicit macroscopic cycle factor from Lemma 3.3 and the Main Theorem:
+/-- Explicit macroscopic cycle factor from Lemma 3.5 and Theorem 3.6:
 `N_A^{|c|} * ∏_ℓ k_{+ℓ}^{c_ℓ^+} * (∏_i α_i^{\Xi_{+ℓ}^{i,X}})^{c_ℓ^+} *
 (∏_{e ∈ E_+(c,ℓ)} ∏_j β_{e.1,j}^{\Xi_{+ℓ}^{j,Y}}) * k_{-ℓ}^{c_ℓ^-} *
 (∏_i α_i^{\Xi_{-ℓ}^{i,X}})^{c_ℓ^-} * (∏_{e ∈ E_-(c,ℓ)} ∏_j β_{e.1,j}^{\Xi_{-ℓ}^{j,Y}})`. -/
@@ -339,7 +476,7 @@ private lemma multiset_prod_const_mul {α : Type*} (m : Multiset α) (a : ℝ) (
 
 /-- Under `HasDistinctSignedInternalColumns`, for any reaction-graph cycle `c`, the cycle edge
 product `(macroGenerator S α β).cycleEdgeProd c` equals the explicit factored expression
-`macroCycleFactor α β c` from Lemma 3.3. -/
+`macroCycleFactor α β c` from Lemma 3.5. -/
 theorem cycleEdgeProd_macroGenerator_eq_macroCycleFactor (kin : MassActionKinetics crn)
     (huniq : crn.HasDistinctSignedInternalColumns) {S : Finset (Fin N₂ → ℕ)}
     (α : Fin N₁ → ℝ) (β : S → Fin N₂ → ℝ) {c : Cycle S} (hc : crn.IsReactionGraphCycle c) :
@@ -351,14 +488,14 @@ theorem cycleEdgeProd_macroGenerator_eq_macroCycleFactor (kin : MassActionKineti
               kin.macroForwardRate ℓ α (β e.1) else 1) *
            (if (fun j ↦ (e.2.1 j : ℤ)) = (fun j ↦ (e.1.1 j : ℤ)) - crn.colY ℓ then
               kin.macroBackwardRate ℓ α (β e.1) else 1)) := fun e he ↦ by
-    obtain ⟨ℓ₀, hℓ₀ | hℓ₀⟩ := hc e he
+    obtain ⟨ℓ₀, hℓ₀ | hℓ₀⟩ := (crn.isReactionGraphCycle_def c).mp hc e he
     · rw [kin.macroGenerator_apply_add_colY huniq S α β hℓ₀, Finset.prod_eq_single ℓ₀]
       · have hsub0 : (fun j ↦ (e.2.1 j : ℤ)) - (fun j ↦ (e.1.1 j : ℤ)) = crn.colY ℓ₀ := by
           ext j; have hj := congrFun hℓ₀ j; dsimp at hj ⊢; omega
         have hne : (fun j ↦ (e.2.1 j : ℤ)) ≠ (fun j ↦ (e.1.1 j : ℤ)) - crn.colY ℓ₀ := fun hn ↦ by
           have hs : (fun j ↦ (e.2.1 j : ℤ)) - (fun j ↦ (e.1.1 j : ℤ)) = -crn.colY ℓ₀ := by
             ext j; have hj := congrFun hn j; dsimp at hj ⊢; omega
-          exact huniq.2.2 ℓ₀ ℓ₀ (hsub0.symm.trans hs)
+          exact huniq.colY_ne_neg ℓ₀ ℓ₀ (hsub0.symm.trans hs)
         rw [ite_eq_left hℓ₀, ite_eq_right hne, mul_one]
       · intro m _ hmℓ
         have hsub0 : (fun j ↦ (e.2.1 j : ℤ)) - (fun j ↦ (e.1.1 j : ℤ)) = crn.colY ℓ₀ := by
@@ -366,11 +503,11 @@ theorem cycleEdgeProd_macroGenerator_eq_macroCycleFactor (kin : MassActionKineti
         have h1 : (fun j ↦ (e.2.1 j : ℤ)) ≠ (fun j ↦ (e.1.1 j : ℤ)) + crn.colY m := fun hp ↦ by
           have hs : (fun j ↦ (e.2.1 j : ℤ)) - (fun j ↦ (e.1.1 j : ℤ)) = crn.colY m := by
             ext j; have hj := congrFun hp j; dsimp at hj ⊢; omega
-          exact hmℓ (huniq.2.1 (hs.symm.trans hsub0))
+          exact hmℓ (huniq.colY_injective (hs.symm.trans hsub0))
         have h2 : (fun j ↦ (e.2.1 j : ℤ)) ≠ (fun j ↦ (e.1.1 j : ℤ)) - crn.colY m := fun hn ↦ by
           have hs : (fun j ↦ (e.2.1 j : ℤ)) - (fun j ↦ (e.1.1 j : ℤ)) = -crn.colY m := by
             ext j; have hj := congrFun hn j; dsimp at hj ⊢; omega
-          exact huniq.2.2 ℓ₀ m (hsub0.symm.trans hs)
+          exact huniq.colY_ne_neg ℓ₀ m (hsub0.symm.trans hs)
         rw [ite_eq_right h1, ite_eq_right h2, mul_one]
       · intro h; exact absurd (Finset.mem_univ ℓ₀) h
     · rw [kin.macroGenerator_apply_sub_colY huniq S α β hℓ₀, Finset.prod_eq_single ℓ₀]
@@ -379,7 +516,7 @@ theorem cycleEdgeProd_macroGenerator_eq_macroCycleFactor (kin : MassActionKineti
         have hne : (fun j ↦ (e.2.1 j : ℤ)) ≠ (fun j ↦ (e.1.1 j : ℤ)) + crn.colY ℓ₀ := fun hp ↦ by
           have hs : (fun j ↦ (e.2.1 j : ℤ)) - (fun j ↦ (e.1.1 j : ℤ)) = crn.colY ℓ₀ := by
             ext j; have hj := congrFun hp j; dsimp at hj ⊢; omega
-          exact huniq.2.2 ℓ₀ ℓ₀ (hs.symm.trans hsub0)
+          exact huniq.colY_ne_neg ℓ₀ ℓ₀ (hs.symm.trans hsub0)
         rw [ite_eq_right hne, ite_eq_left hℓ₀, one_mul]
       · intro m _ hmℓ
         have hsub0 : (fun j ↦ (e.2.1 j : ℤ)) - (fun j ↦ (e.1.1 j : ℤ)) = -crn.colY ℓ₀ := by
@@ -387,11 +524,11 @@ theorem cycleEdgeProd_macroGenerator_eq_macroCycleFactor (kin : MassActionKineti
         have h1 : (fun j ↦ (e.2.1 j : ℤ)) ≠ (fun j ↦ (e.1.1 j : ℤ)) + crn.colY m := fun hp ↦ by
           have hs : (fun j ↦ (e.2.1 j : ℤ)) - (fun j ↦ (e.1.1 j : ℤ)) = crn.colY m := by
             ext j; have hj := congrFun hp j; dsimp at hj ⊢; omega
-          exact huniq.2.2 m ℓ₀ (hs.symm.trans hsub0)
+          exact huniq.colY_ne_neg m ℓ₀ (hs.symm.trans hsub0)
         have h2 : (fun j ↦ (e.2.1 j : ℤ)) ≠ (fun j ↦ (e.1.1 j : ℤ)) - crn.colY m := fun hn ↦ by
           have hs : (fun j ↦ (e.2.1 j : ℤ)) - (fun j ↦ (e.1.1 j : ℤ)) = -crn.colY m := by
             ext j; have hj := congrFun hn j; dsimp at hj ⊢; omega
-          exact hmℓ (huniq.2.1 (neg_inj.mp (hs.symm.trans hsub0)))
+          exact hmℓ (huniq.colY_injective (neg_inj.mp (hs.symm.trans hsub0)))
         rw [ite_eq_right h1, ite_eq_right h2, mul_one]
       · intro h; exact absurd (Finset.mem_univ ℓ₀) h
   have hprod_comm : ∀ (m : Multiset (S × S)) (f : Fin M → S × S → ℝ),
@@ -452,7 +589,7 @@ theorem cycleEdgeProd_macroGenerator_eq_macroCycleFactor (kin : MassActionKineti
   rw [macroCycleFactor]
   simp only [Finset.prod_mul_distrib]
 
-/-- **Lemma 3.3**: for any reaction-graph cycle `c` of length `s = c.length` under
+/-- **Lemma 3.5**: for any reaction-graph cycle `c` of length `s = c.length` under
 `HasDistinctSignedInternalColumns`, the cycle edge product of `scaledCMEGenerator` satisfies
 `q_{y₁ y₂} ⋯ q_{y_s y₁} / V^s = macroCycleFactor α β c + O(V⁻¹)`. -/
 theorem cycleEdgeProd_scaledCMEGenerator_div_pow_sub_isBigO (kin : MassActionKinetics crn)
@@ -507,7 +644,7 @@ theorem scaledReactionCycleFlux_eq_reactionCycleFlux (kin : MassActionKinetics c
     (S : Finset (Fin N₂ → ℕ)) (nx : Fin N₁ → ℝ) (V : ℝ) (ctilde : Fin M → ℤ) :
     kin.scaledReactionCycleFlux S nx (fun u j ↦ (u.1 j : ℝ)) V ctilde =
       kin.reactionCycleFlux S nx V ctilde := by
-  rw [scaledReactionCycleFlux, reactionCycleFlux_def, scaledCMEGenerator_eq_cmeGenerator]
+  rw [scaledReactionCycleFlux, kin.reactionCycleFlux_def, kin.scaledCMEGenerator_eq_cmeGenerator]
 
 /-- Macroscopic reaction cycle flux `J_{c̃}`: sum of macroscopic directed cycle fluxes
 `(macroGenerator S α β).cycleFlux c` over all simple cycles `c` in `S` with `φ(c) = c̃`. -/
@@ -522,7 +659,7 @@ theorem macroReactionCycleFlux_def (kin : MassActionKinetics crn) (S : Finset (F
     kin.macroReactionCycleFlux S α β ctilde =
       ∑ c : {c : Cycle S // c.IsSimpleCycle},
         if crn.netCycleCount c.1 = ctilde then (kin.macroGenerator S α β).cycleFlux c.1 else 0 :=
-  rfl
+  by rfl
 
 /-- Explicit expansion of `macroReactionCycleFlux` matching the right-hand side of the Section 3
 Main Theorem (using `macroCycleFactor` on reaction-graph cycles and `0` on non-reaction-graph
@@ -590,10 +727,12 @@ theorem macroReactionCycleFlux_eq_sum_macroCycleFactor (kin : MassActionKinetics
   · intro s _ hne; exact ite_eq_right (Ne.symm hne)
   · intro hnot; exact absurd (Finset.mem_Icc.mpr ⟨hlen2, hlenS⟩) hnot
 
-/-- **Main Theorem (Section 3, repaired with explicit non-degeneracy `D(Q̂) ≠ 0`)**:
-as `V → ∞`, the volume-normalized mesoscopic reaction cycle flux `ω_{c̃}(V) / V` converges to the
-macroscopic reaction cycle flux `J_{c̃}` (`macroReactionCycleFlux`), provided `D(Q̂) ≠ 0`
-(for example whenever `Q̂` is an irreducible Markov generator). -/
+/-- **Theorem 3.6 (Section 3 Main Theorem, repaired with explicit non-degeneracy `D(Q̂) ≠ 0`)**:
+as `V → ∞`, the volume-normalized mesoscopic reaction cycle flux `ω_{c̃}(V) / V` (modeled via
+`scaledReactionCycleFlux` / `scaledCMEGenerator` so that the fixed finite state graph `S` is
+decoupled from the `V`-indexed count profile `ny V u` approximating `V * N_A * β u`) converges
+to `J_{c̃}` (`macroReactionCycleFlux`), provided `D(Q̂) ≠ 0` (for example whenever `Q̂` is an
+irreducible Markov generator). -/
 theorem tendsto_scaledReactionCycleFlux_div_vol (kin : MassActionKinetics crn)
     (S : Finset (Fin N₂ → ℕ)) {nx : ℝ → Fin N₁ → ℝ} {ny : ℝ → S → Fin N₂ → ℝ}
     {α : Fin N₁ → ℝ} {β : S → Fin N₂ → ℝ}
@@ -644,9 +783,15 @@ catalytic three-cycle network (`β u j = (j.1 : ℝ) + 5` uniformly, matching
 def catalyticThreeCycleConc : catalyticThreeCycleStates → Fin 3 → ℝ :=
   fun _ j ↦ (j.1 : ℝ) + 5
 
+theorem catalyticThreeCycleConc_def (u : catalyticThreeCycleStates) (j : Fin 3) :
+    catalyticThreeCycleConc u j = (j.1 : ℝ) + 5 := by rfl
+
 /-- External concentration profile `α = (2, 3)` for `catalyticThreeCycleCRN`. -/
 def catalyticThreeCycleExtConc : Fin 2 → ℝ :=
   fun i ↦ (i.1 : ℝ) + 2
+
+theorem catalyticThreeCycleExtConc_def (i : Fin 2) :
+    catalyticThreeCycleExtConc i = (i.1 : ℝ) + 2 := by rfl
 
 private def catState0 : catalyticThreeCycleStates :=
   ⟨fun j ↦ if j = 0 then 1 else 0, mem_catalyticThreeCycleStates_iff _ |>.mpr (Or.inl rfl)⟩
@@ -730,9 +875,10 @@ theorem isIrreducible_macroGenerator_catalyticThreeCycle :
     · exact Relation.ReflTransGen.refl⟩
   exact ⟨hirr, Matrix.cycleFluxDenominator_ne_zero hirr⟩
 
-/-- End-to-end Main Theorem instantiation on the genuine open catalytic three-cycle network
-`catalyticThreeCycleCRN` with integer floor particle counts: the volume-normalized mesoscopic
-reaction cycle flux for `c̃ = (1, 1, 1)` converges to `J_{(1,1,1)} > 0` as `V → ∞`. -/
+/-- End-to-end Theorem 3.6 instantiation on the genuine open catalytic three-cycle network
+`catalyticThreeCycleCRN` with integer floor particle counts (`scaledReactionCycleFlux` at
+`ny V u j = ⌊2 * V * β u j⌋₊`): the volume-normalized mesoscopic reaction cycle flux for
+`c̃ = (1, 1, 1)` converges to `J_{(1,1,1)} > 0` as `V → ∞`. -/
 theorem tendsto_reactionCycleFlux_div_vol_catalyticThreeCycle :
     let ctilde : Fin 3 → ℤ := fun _ ↦ 1
     let nx : ℝ → Fin 2 → ℝ := fun V i ↦

@@ -1,8 +1,10 @@
 # Local and Global Comparison of Nonsymmetric Generalized Bajraktarević Means
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
-Reference source: `main.tex` (`arXiv:2112.11871v1`, submitted 2021-12-22; Richárd Grünwald and Zsolt Páles, *"Local and global comparison of nonsymmetric generalized Bajraktarević means"*).
+Reference source: `main.tex` (`arXiv:2112.11871v2`, submitted 2021-12-22; Richárd Grünwald and Zsolt Páles, *"Local and global comparison of nonsymmetric generalized Bajraktarević means"*).
 
 ### 1. Typographical Misprint in Section 2, Corollary 3 (`main.tex:359–360`)
 
@@ -28,14 +30,14 @@ Reference source: `main.tex` (`arXiv:2112.11871v1`, submitted 2021-12-22; Richá
 - **Title**: *Local and global comparison of nonsymmetric generalized Bajraktarević means*
 - **Author(s)**: Richárd Grünwald, Zsolt Páles
 - **Copyright**: Copyright © 2021 Richárd Grünwald, Zsolt Páles (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.11871 (`arXiv:2112.11871v1`, submitted 2021-12-22); J. Math. Anal. Appl. 512 (2022) Paper No. 126172
+- **Source**: https://arxiv.org/abs/2112.11871 (`arXiv:2112.11871v2`, submitted 2021-12-22); J. Math. Anal. Appl. 512 (2022) Paper No. 126172
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Scope
 
-This formalization covers all definitions, preliminary theorems, main theorems, remarks, and corollaries in Sections 1–3 of `main.tex` (`arXiv:2112.11871v1`) completely and **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero extra axioms or `sorry`s.
+This formalization covers all definitions, preliminary theorems, main theorems, remarks, and corollaries in Sections 1–3 of `main.tex` (`arXiv:2112.11871v2`) completely and **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero extra axioms or `sorry`s.
 
 - **Section 1 & Preliminaries** (`Defs.lean`): generalized Bajraktarević means $A_{f,p}$ (`genBajraktarevicMean`), weight sums $p_0$ (`weightSum`), local and global comparison (`IsLocallySmaller`, `IsGloballySmaller`), power weights (`powerWeight`), power-logarithmic generators (`powerLogGen`), Stolarsky difference quotients (`stolarskyDiffQuot`), the strict mean property (`genBajraktarevicMean_strictMean`), global-to-local implication (`isLocallySmaller_of_isGloballySmaller`), the Páles–Zakaria local comparison theorem (`thmPZ17` and components), and the Grünwald–Páles diagonal derivative formulas and $C^\ell$ regularity (`lemDB_part1`, `lemDB_part2a`, `lemDB_part2b`, `lemDB_contDiffOn`).
 - **Section 2 — Local Comparison** (`LocalComparison.lean`): first- and second-order necessary and sufficient conditions for local comparison (`thm1NC_necessary_weights`, `thm1NC_necessary_monotone`, `thm1NC_sufficient`, `thm1NC`), specializations to power-weight families (`corLCp_*`, `corLCp`) and generalized power means (`corLCpp_*`, `corLCpp`), counterexamples refuting a typographical misprint in Corollary 3 (`corLCpp_literal_counterexample`, `corLCpp_literal_counterexample_identical`), and a concrete 3-variable separation witness showing local comparability without global comparability (`localComparison_not_globalComparison_witness`).

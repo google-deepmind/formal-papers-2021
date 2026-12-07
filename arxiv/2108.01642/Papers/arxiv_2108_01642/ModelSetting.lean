@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 John T. Griesmer, "Separating topological recurrence from measurable recurrence: exposition and
-extension of Kriz's example", arXiv:2108.01642 (v2), https://arxiv.org/abs/2108.01642.
+extension of Kriz's example", arXiv:2108.01642 (v4), https://arxiv.org/abs/2108.01642.
 Original paper copyright (c) 2021 John T. Griesmer, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -29,7 +29,7 @@ import Mathlib.Analysis.Real.Sqrt
 # Model Setting in $(\mathbb{Z}/2\mathbb{Z})^d$: Chromatic Recurrence vs. Density Recurrence
 
 Section 2 of John T. Griesmer, *Separating topological recurrence from
-measurable recurrence: exposition and extension of Kriz's example* (`arXiv:2108.01642v2`),
+measurable recurrence: exposition and extension of Kriz's example* (`arXiv:2108.01642v4`),
 formalized under standard Lean axioms:
 
 1. **Lovász's Kneser theorem and chromatic lower bound**:
@@ -74,7 +74,7 @@ formalized under standard Lean axioms:
 ## Source correspondence
 
 Corresponds to John T. Griesmer, *Separating topological recurrence from measurable recurrence:
-exposition and extension of Kriz's example*, `arXiv:2108.01642v2`:
+exposition and extension of Kriz's example*, `arXiv:2108.01642v4`:
 
 - `\label{thm:KrizF2}`: `exists_isChromaticRecurrentK_and_isFinNonrecurrent_zmodTwo`.
 - `\label{sec:CayleyKneser}`, `\label{thm:Lovasz}`: `lovasz_kneser_chromaticNumber`.

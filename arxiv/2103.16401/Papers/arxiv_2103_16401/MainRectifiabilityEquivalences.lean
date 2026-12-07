@@ -19,7 +19,7 @@ import Mathlib.MeasureTheory.Measure.RegularityCompacts
 This module completes Section 5 (`\label{Paradiff}`, lines 704–744), Theorem 1.1 (`\label{main}`,
 lines 141–150), Theorem 4.12 (`\label{main1}`, lines 586–594), and Corollary 4.13 (lines 598–600) of
 Pertti Mattila's *Parabolic rectifiability, tangent planes and tangent measures*
-(`arXiv:2103.16401v2`):
+(`arXiv:2103.16401v4`):
 
 1. **Equivalence of $C^1G$ and LG rectifiability (`(1) ⇔ (2)`, lines 710–715)**: Lusin-type $C^1$
    exhaustion on compact domains via Theorem 5.2 (`\label{diffthm}`), establishing `(1) ⇔ (2)` in
@@ -33,7 +33,7 @@ Pertti Mattila's *Parabolic rectifiability, tangent planes and tangent measures*
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2103.16401v2`):
+* `main.tex` (`arXiv:2103.16401v4`):
   * Section 1, Theorem 1.1 `\label{main}` (lines 141–150) & Section 5 completion (lines 710–715):
     `ParabolicSpace.isC1GRectifiable_iff_isLGRectifiable`,
     `ParabolicSpace.parabolicRectifiable_tfae`.

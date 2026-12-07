@@ -68,7 +68,7 @@ two-landmark strict monotonicity properties of constructive shape and scene embe
 
 Formalizes the analytic regularity, asymptotic, recovery, and monotonicity results of Vladimir
 García-Morales, *A constructive theory of shape*
-(`shapetheory.tex`, `arXiv:2106.13709v1`):
+(`shapetheory.tex`, `arXiv:2106.13709v2`):
 
 * Section I (line 100) and Section V.A (lines 346, 351): $C^\infty$ smoothness in $t$ and joint
   $C^\infty$ smoothness on $\{(\kappa, t) \in \mathbb{R}^2 \mid 0 < \kappa\}$ for open and closed
@@ -86,7 +86,7 @@ García-Morales, *A constructive theory of shape*
 
 ## Formalization notes
 
-* **Section II, line 211 (`arXiv:2106.13709v1`, Eq. (21))**:
+* **Section II, line 211 (`arXiv:2106.13709v2`, Eq. (21))**:
   In the type-II $\eta$-family scene formula
   $\mathbf{S}_\eta(t, q) = \frac{\sum_{j=0}^{M-1} \mathbf{r}_{\kappa_j}(t, j)
   \Pi_\eta(q - j, 1/2; M)}{\sum_{j=0}^{M-1} \Pi_\eta(t - j, 1/2; M)}$, the printed denominator

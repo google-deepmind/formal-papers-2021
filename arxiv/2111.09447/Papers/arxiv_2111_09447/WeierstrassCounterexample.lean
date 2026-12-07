@@ -37,7 +37,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2111.09447v1` (`paper_revised_toarxiv.tex`): Section 4.2
+- `arXiv:2111.09447v3` (`paper_revised_toarxiv.tex`): Section 4.2
   (`\label{prop:cb_rvar}`, `\eqref{eq:cb_rvar_bd}`).
 
 ## Formalization Notes

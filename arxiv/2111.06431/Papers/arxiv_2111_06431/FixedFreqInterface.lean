@@ -12,6 +12,7 @@ module
 
 public import Papers.arxiv_2111_06431.BeamOperator
 
+import Papers.arxiv_2111_06431.BeamRegularity
 import Papers.arxiv_2111_06431.BeamWeightedHardy
 import Papers.arxiv_2111_06431.ContradictionEstimates
 import Papers.arxiv_2111_06431.HardyInterpolation
@@ -20,10 +21,10 @@ import Papers.arxiv_2111_06431.RiccatiEquations
 import Papers.arxiv_2111_06431.RiccatiKernelBounds
 
 /-!
-# Fixed-Frequency Interior Point and Interface Trace Bounds (`\label{PSBKV}`)
+# Fixed-Frequency Interior Point and Interface Trace Bounds (Section 4)
 
 This module establishes the interior sampling point and interface trace bounds at fixed positive
-frequency `ω₀ > 0` (`\label{PSBKV}`) used in the imaginary-axis resolvent estimate of Fathi
+frequency `ω₀ > 0` (Section 4) used in the imaginary-axis resolvent estimate of Fathi
 Hassine, *Stabilization for Euler-Bernoulli beam equation with a local degenerated Kelvin-Voigt
 damping* (`arXiv:2111.06431v1`, `Beam_KV.tex`).
 
@@ -37,8 +38,7 @@ damping* (`arXiv:2111.06431v1`, `Beam_KV.tex`).
 
 ## Source correspondence
 
-* `Beam_KV.tex` (`arXiv:2111.06431v1`, Section 4 `\label{PSBKV}`,
-  `\eqref{PSBKV34}`–`\eqref{PSBKV73}`).
+* `Beam_KV.tex` (`arXiv:2111.06431v1`, Section 4, `(4.32)`–`(4.39)`).
 
 ## Formalization notes
 

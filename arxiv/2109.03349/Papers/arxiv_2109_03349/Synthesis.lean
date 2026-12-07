@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Heng Yang, Luca Carlone, "Certifiably
    Optimal Outlier-Robust Geometric Perception: Semidefinite Relaxations and Scalable Global
-   Optimization", arXiv:2109.03349 (v1), https://arxiv.org/abs/2109.03349. Original paper
+   Optimization", arXiv:2109.03349 (v2), https://arxiv.org/abs/2109.03349. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -30,7 +30,7 @@ import Mathlib.Tactic.NormNum
 This module provides a joint non-vacuity and end-to-end synthesis on a concrete non-degenerate 3D
 single rotation averaging instance (`singleRotAvg3DTLS`, `N = 3`) from Heng Yang and Luca Carlone,
 *Certifiably Optimal Outlier-Robust Geometric Perception: Semidefinite Relaxations and Scalable
-Global Optimization* (`arXiv:2109.03349v1`), verified under standard Lean axioms:
+Global Optimization* (`arXiv:2109.03349v2`), verified under standard Lean axioms:
 
 - **End-to-end non-degenerate `SO(3)` synthesis (`singleRotAvg3DTLS`, `N = 3`)**: an explicit
   outlier-contaminated `SO(3)` instance with non-identity true rotation `diag(-1, -1, 1)` and
@@ -42,7 +42,7 @@ Global Optimization* (`arXiv:2109.03349v1`), verified under standard Lean axioms
 
 ## Source correspondence
 
-Corresponds to `arXiv:2109.03349v1` across `\label{prop:polynomialExpressibility}`, and
+Corresponds to `arXiv:2109.03349v2` across `\label{prop:polynomialExpressibility}`, and
 `\label{sec:app-admmplus}`:
 - `synthTrueRot`, `synthOutlierRot`, `synthMeas`, `synthBeta`, `synthProb`, `synthTLS`,
   `synthXStar`, `synthThetaStar`, `synthTLS_optVal_and_ssr_exact`, `synthTLS_hasPrimalSlater`,

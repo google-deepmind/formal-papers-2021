@@ -11,11 +11,13 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2103_09892.Defs
+public import PaperLib.Combinatorics.MenonDifferenceSet.Drad
+public import PaperLib.Combinatorics.MenonDifferenceSet.PresentedGroups
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.RingTheory.Ideal.Span
 
+import Papers.arxiv_2103_09892.Defs
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Group
 import Mathlib.Tactic.Ring
@@ -27,8 +29,8 @@ import Mathlib.Tactic.Tauto
 Formalizes `main.tex:312-576` of Humphries–Nicholson (`arXiv:2103.09892`) under standard Lean
 axioms: normal forms, subgroups, true normal-form inverses with the $p = 5, f = 2$ errata
 counterexample (`main.tex:380-381`), $R / \mathcal{I}$, $\mathcal{E}$-nontriviality, $Z_k$,
-$\Sigma_{\mathcal{Y}}$, dual-pairing coset evaluations (`\label{lem1111}`), and orbit-sum
-identities (`\label{lemUU}`).
+$\Sigma_{\mathcal{Y}}$, dual-pairing coset evaluations (Lemma 4.2), and orbit-sum
+identities (Lemma 4.3).
 
 ## Main declarations
 
@@ -54,8 +56,8 @@ identities (`\label{lemUU}`).
     `g15_inv_errata_counterexample_p5_f2`.
   - `main.tex:397-445`: `g15Subgroup{Y,N,A}`, `g15Z`, `g15SigmaY`, `g15IdealE`,
     `g15_quot_idealE_nontrivial`, `g15Z1`–`g15Z6`, `g15Z_{x,xz2,xp2z2}_eq`.
-  - `\label{lem1111}` (`main.tex:457-535`): `g15Z1_eq_one`, `g15Z2_eq_zero`, `g15Z3_eq_zero`.
-  - `\label{lemUU}` (`main.tex:547-575`): `g15SigmaY_add_inv_of_notMem`, `g15SigmaY_of_mem`,
+  - Lemma 4.2 (`main.tex:457-535`): `g15Z1_eq_one`, `g15Z2_eq_zero`, `g15Z3_eq_zero`.
+  - Lemma 4.3 (`main.tex:547-575`): `g15SigmaY_add_inv_of_notMem`, `g15SigmaY_of_mem`,
     `g15SigmaY_mul_inv`.
 
 ## Formalization notes
@@ -326,7 +328,7 @@ abbrev g15PolyRing (p f : ℕ) : Type := MvPolynomial (IiamsG15 p f) ℤ
 /-- Polynomial indeterminate $\varepsilon_g \in \mathbb{Z}[\varepsilon_g]_{g \in G_{15}}$. -/
 noncomputable def g15Eps (p f : ℕ) (g : IiamsG15 p f) : g15PolyRing p f := MvPolynomial.X g
 theorem g15Eps_def (p f : ℕ) (g : IiamsG15 p f) : g15Eps p f g = MvPolynomial.X g := by rfl
-/-- Ideal $\mathcal{I} \subset \mathbb{Z}[\varepsilon_g]$ (`\label{eqD1}`, `main.tex:343-350`). -/
+/-- Ideal $\mathcal{I} \subset \mathbb{Z}[\varepsilon_g]$ (Eq. (4.2), `main.tex:343-350`). -/
 noncomputable def g15IdealI (p f : ℕ) : Ideal (g15PolyRing p f) := Ideal.span
   ({(2 : g15PolyRing p f)} ∪ {r | ∃ g : IiamsG15 p f, r = g15Eps p f g ^ 2 - g15Eps p f g} ∪
    {r | ∃ g : IiamsG15 p f, g ∉ g15SubgroupH p f ∧ r = g15Eps p f g + g15Eps p f g⁻¹ - 1} ∪
@@ -393,7 +395,7 @@ theorem g15EpsBar_inv_of_notMem {p f : ℕ} {g : IiamsG15 p f} (hg : g ∉ g15Su
     g15EpsBar p f g = 0 := by
   simpa [g15EpsBar_def] using g15IdealI_mem (p := p) (f := f) (r := _) (Or.inr ⟨g, hg, rfl⟩)
 
-/-- Difference-set polynomial $E_k$ (`\label{eqek}`, `main.tex:368`). -/
+/-- Difference-set polynomial $E_k$ (Eq. (4.4), `main.tex:368`). -/
 noncomputable def g15PolyE (p f : ℕ) [Fintype (IiamsG15 p f)] (k : IiamsG15 p f) :
     g15PolyRing p f :=
   (∑ h : IiamsG15 p f, g15Eps p f (k * h) * g15Eps p f h) - ((p ^ 2 - p : ℕ) : g15PolyRing p f)
@@ -463,7 +465,7 @@ end PolynomialSetup
 
 section DualAndSigmaY
 
-/-- Coset-sum polynomial $Z_k$ (`\label{eqdef}`, `main.tex:406-408`). -/
+/-- Coset-sum polynomial $Z_k$ (Eq. (4.5), `main.tex:406-408`). -/
 noncomputable def g15Z (p f : ℕ) [Fintype (IiamsG15 p f)] (k : IiamsG15 p f) : g15QuotRing p f :=
   ∑ i ∈ Finset.range p, ∑ h : IiamsG15 p f,
     g15EpsBar p f ((IiamsG15.y p f) ^ i * k * h) * g15EpsBar p f h
@@ -679,18 +681,18 @@ private lemma g15CosetSumOn_G_sdiff_N_eq {p f : ℕ} (hp : p.Prime) (hp_odd : Od
     rw [sum_zmod_swap3]; simp_rw [hpair]; rw [← sum_zmod_swap3]
     simp_rw [hi, g15_sum_zmod_const hp_odd]
 
-/-- Dual-pairing evaluation over $G \setminus N$ (`\label{lem1111}`, `main.tex:457`):
+/-- Dual-pairing evaluation over $G \setminus N$ (Lemma 4.2, `main.tex:457`):
 $Z_1 = 1$. -/
 theorem g15Z1_eq_one {p f : ℕ} (hp : p.Prime) (hp_odd : Odd p) (hf : (f ^ 2 + 1) % p = 0)
     [Fintype (IiamsG15 p f)] : g15Z1 p f = 1 := by
   rw [g15Z1_def, g15Elem_x_one hp hf]; simpa using g15CosetSumOn_G_sdiff_N_eq hp hp_odd hf 1 false
-/-- Dual-pairing evaluation over $G \setminus N$ (`\label{lem1111}`, `main.tex:457`):
+/-- Dual-pairing evaluation over $G \setminus N$ (Lemma 4.2, `main.tex:457`):
 $Z_2 = 0$. -/
 theorem g15Z2_eq_zero {p f : ℕ} (hp : p.Prime) (hp_odd : Odd p) (hf : (f ^ 2 + 1) % p = 0)
     [Fintype (IiamsG15 p f)] : g15Z2 p f = 0 := by
   rw [g15Z2_def, g15Elem_x_one hp hf, g15Elem_z_two hp hf, g15Elem_mul_zero hp hf]
   simpa using g15CosetSumOn_G_sdiff_N_eq hp hp_odd hf 1 true
-/-- Dual-pairing evaluation over $G \setminus N$ (`\label{lem1111}`, `main.tex:457`):
+/-- Dual-pairing evaluation over $G \setminus N$ (Lemma 4.2, `main.tex:457`):
 $Z_3 = 0$. -/
 theorem g15Z3_eq_zero {p f : ℕ} (hp : p.Prime) (hp_odd : Odd p) (hf : (f ^ 2 + 1) % p = 0)
     [Fintype (IiamsG15 p f)] : g15Z3 p f = 0 := by
@@ -725,7 +727,7 @@ private lemma g15SigmaY_eq_sum_right {p f : ℕ} (hp : p.Prime) (hf : (f ^ 2 + 1
   · rw [hrw (zmod_neg_f_mul_f hf)]; exact Finset.sum_congr rfl fun i _ ↦ congrArg _
       (by simp [g15Elem_mul_zero hp hf, g15Elem_mul_three hp hf]; ring_nf)
 
-/-- Orbit-sum inversion relation for $g \in G \setminus H$ (`\label{lemUU}`(i), `main.tex:547`):
+/-- Orbit-sum inversion relation for $g \in G \setminus H$ (Lemma 4.3(i), `main.tex:547`):
 $\Sigma_{\mathcal{Y}}(g) + \Sigma_{\mathcal{Y}}(g^{-1}) = 1 \pmod{\mathcal{I}}$. -/
 theorem g15SigmaY_add_inv_of_notMem {p f : ℕ} (hp : p.Prime) (hp_odd : Odd p)
     (hf : (f ^ 2 + 1) % p = 0) {g : IiamsG15 p f} (hg : g ∉ g15SubgroupH p f) :
@@ -748,7 +750,7 @@ theorem g15SigmaY_inv_of_notMem {p f : ℕ} (hp : p.Prime) (hp_odd : Odd p)
     g15SigmaY p f g⁻¹ = 1 + g15SigmaY p f g := by
   rw [← zero_add (g15SigmaY p f g⁻¹), ← g15QuotRing.add_self_eq_zero (g15SigmaY p f g),
     add_assoc, g15SigmaY_add_inv_of_notMem hp hp_odd hf hg, add_comm]
-/-- Vanishing of the orbit sum on $H$ (`\label{lemUU}`(ii), `main.tex:549`): for $h \in H$,
+/-- Vanishing of the orbit sum on $H$ (Lemma 4.3(ii), `main.tex:549`): for $h \in H$,
 $\Sigma_{\mathcal{Y}}(h) = 0 \pmod{\mathcal{I}}$. -/
 theorem g15SigmaY_of_mem {p f : ℕ} {h : IiamsG15 p f} (hh : h ∈ g15SubgroupH p f) :
     g15SigmaY p f h = 0 :=
@@ -757,7 +759,7 @@ theorem g15SigmaY_of_mem {p f : ℕ} {h : IiamsG15 p f} (hh : h ∈ g15SubgroupH
       hh)
 theorem g15SigmaY_sq {p f : ℕ} (g : IiamsG15 p f) : g15SigmaY p f g ^ 2 = g15SigmaY p f g := by
   rw [g15SigmaY_def, g15QuotRing.sum_sq_eq_sum]; exact Finset.sum_congr rfl fun i _ ↦ g15EpsBar_sq _
-/-- Orbit-sum product vanishing (`\label{lemUU}`(iii), `main.tex:551`): for all $g \in G$,
+/-- Orbit-sum product vanishing (Lemma 4.3(iii), `main.tex:551`): for all $g \in G$,
 $\Sigma_{\mathcal{Y}}(g) \cdot \Sigma_{\mathcal{Y}}(g^{-1}) = 0 \pmod{\mathcal{I}}$. -/
 theorem g15SigmaY_mul_inv {p f : ℕ} (hp : p.Prime) (hp_odd : Odd p)
     (hf : (f ^ 2 + 1) % p = 0) (g : IiamsG15 p f) :

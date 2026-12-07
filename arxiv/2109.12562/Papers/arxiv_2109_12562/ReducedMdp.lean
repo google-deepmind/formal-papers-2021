@@ -284,8 +284,7 @@ lemma reducedMdpKernel_def (net : WncsNetwork) (s : ReducedMdpState net)
     (ra : ReducedSchedAction net.N net.M) :
     reducedMdpKernel net s ra =
       pmfPiFin fun i ↦
-        reducedMdpPlantKernel net (reducedToSchedAction (fun j ↦ (s j).2) ra) i (s i) := by
-  unfold reducedMdpKernel; rfl
+        reducedMdpPlantKernel net (reducedToSchedAction (fun j ↦ (s j).2) ra) i (s i) := by rfl
 
 /-- Exact marginal law identity: projecting `reducedMdpKernel` onto pre-decision AoI states
 equals `wncsMdpKernel` evaluated at the lifted action `reducedToSchedAction`. -/
@@ -293,7 +292,7 @@ lemma reducedMdpKernel_map_fst (net : WncsNetwork) (s : ReducedMdpState net)
     (ra : ReducedSchedAction net.N net.M) :
     (reducedMdpKernel net s ra).map (fun s' i ↦ (s' i).1) =
       wncsMdpKernel net (fun i ↦ (s i).1) (reducedToSchedAction (fun j ↦ (s j).2) ra) := by
-  rw [reducedMdpKernel_def, wncsMdpKernel_def, pmfPiFin_map]
+  rw [reducedMdpKernel_def net s ra, wncsMdpKernel_def net _ _, pmfPiFin_map]
   refine congrArg pmfPiFin (funext fun i ↦ reducedMdpPlantKernel_map_fst net _ i (s i))
 
 /-- Per-step expected cost of the reduced-action MDP (Section V-B). -/
@@ -308,8 +307,8 @@ lemma reducedMdpCost_def (net : WncsNetwork)
     (Su : ∀ i : Fin net.N, Matrix (Fin (net.plants i).m) (Fin (net.plants i).m) ℝ)
     (s : ReducedMdpState net) (ra : ReducedSchedAction net.N net.M) :
     reducedMdpCost net Sx Su s ra =
-      wncsMdpCost net Sx Su (fun i ↦ (s i).1) (reducedToSchedAction (fun j ↦ (s j).2) ra) := by
-  unfold reducedMdpCost; rfl
+      wncsMdpCost net Sx Su (fun i ↦ (s i).1) (reducedToSchedAction (fun j ↦ (s j).2) ra) :=
+  by rfl
 
 end FullReducedMdp
 
@@ -387,8 +386,7 @@ lemma truncReducedMdpKernel_def (net : WncsNetwork) (L : ℕ) (hL : 1 ≤ L)
     (s : TruncatedReducedMdpState net L) (ra : ReducedSchedAction net.N net.M) :
     truncReducedMdpKernel net L hL s ra =
       (reducedMdpKernel net (fun i ↦ ((s i).1.1, (s i).2)) ra).map
-        (clampTruncatedReducedMdpState net L hL) := by
-  unfold truncReducedMdpKernel; rfl
+        (clampTruncatedReducedMdpState net L hL) := by rfl
 
 /-- Exact marginal pushforward equality between `truncReducedMdpKernel` and `truncMdpKernel`. -/
 lemma truncReducedMdpKernel_map_fst (net : WncsNetwork) (L : ℕ) (hL : 1 ≤ L)
@@ -413,8 +411,8 @@ lemma truncReducedMdpCost_def (net : WncsNetwork)
     (Su : ∀ i : Fin net.N, Matrix (Fin (net.plants i).m) (Fin (net.plants i).m) ℝ)
     (L : ℕ) (s : TruncatedReducedMdpState net L) (ra : ReducedSchedAction net.N net.M) :
     truncReducedMdpCost net Sx Su L s ra =
-      truncMdpCost net Sx Su L (fun i ↦ (s i).1) (reducedToSchedAction (fun i ↦ (s i).2) ra) := by
-  unfold truncReducedMdpCost; rfl
+      truncMdpCost net Sx Su L (fun i ↦ (s i).1) (reducedToSchedAction (fun i ↦ (s i).2) ra) :=
+  by rfl
 
 /-- Uniform stage-cost bound for the truncated reduced-action MDP whenever `1 ≤ L`. -/
 theorem exists_abs_truncReducedMdpCost_le (net : WncsNetwork)

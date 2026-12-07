@@ -31,15 +31,15 @@ for `C¹` integrators.
 ## Source correspondence
 
 * `On_Wong_Zakai_approximations_for_MMSDE.tex`
-  (`arXiv:2101.03250v1`): Section 2 (Remark after Theorem 2.1, Theorem 2.2 `\label{eq:RSito1}`,
-  Remark 2.3 `\label{eq:RSSI01}`) and Section 4.1 (`\label{eq:RSSDEXlambda3}`).
+  (`arXiv:2101.03250v2`): Section 2 (Remark 2.2 after Theorem 2.1, Theorem 2.3 / Eq. (2.1),
+  Remark 2.4 / Eq. (2.4)) and Section 4 (Proposition 4.1 / Eq. (4.1)).
 
 ## Formalization notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -243,12 +243,12 @@ theorem riemannStieltjesBVIntegralOn_def (f Z : ℝ → ℝ) (a b : ℝ) (hab : 
         (Classical.propDecidable _)
         (fun h ↦ (∫ s in Ioc a b, f s ∂(jordanPosStieltjes Z a b hab h.1 h.2).measure) -
           (∫ s in Ioc a b, f s ∂(jordanNegStieltjes Z a b hab h.1 h.2).measure))
-        (fun _ ↦ 0) := rfl
+        (fun _ ↦ 0) := by rfl
 
 theorem riemannStieltjesBVIntegral_def (f Z : ℝ → ℝ) (a b : ℝ) :
     riemannStieltjesBVIntegral f Z a b =
       if hab : a ≤ b then riemannStieltjesBVIntegralOn f Z a b hab
-      else -riemannStieltjesBVIntegralOn f Z b a (le_of_not_ge hab) := rfl
+      else -riemannStieltjesBVIntegralOn f Z b a (le_of_not_ge hab) := by rfl
 
 @[simp]
 theorem riemannStieltjesBVIntegral_self (f Z : ℝ → ℝ) (a : ℝ) :

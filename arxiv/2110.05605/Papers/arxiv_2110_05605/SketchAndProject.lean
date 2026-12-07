@@ -27,7 +27,7 @@ import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 
 This module formalizes the Sketch-and-Project (SAP) framework of Gower and Richtárik (2015) as
 presented in Section 1.2, Section 2.2, and Section 4 of Jarman, Mankovich, and Moorman,
-*Randomized Extended Kaczmarz is a Limit Point of Sketch-and-Project* (`arXiv:2110.05605v1`), in
+*Randomized Extended Kaczmarz is a Limit Point of Sketch-and-Project* (`arXiv:2110.05605v2`), in
 standard Lean axioms.
 
 All declarations are polymorphic over finite index types (`[Fintype m]`, `[Fintype n]`,

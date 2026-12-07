@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hanna Okrasińska-Płociniczak, Łukasz
    Płociniczak, "Second order scheme for self-similar solutions of a time-fractional porous
-   medium equation on the half-line", arXiv:2106.05138v1, https://arxiv.org/abs/2106.05138, DOI:
+   medium equation on the half-line", arXiv:2106.05138v2, https://arxiv.org/abs/2106.05138, DOI:
    https://doi.org/10.1016/j.amc.2022.127033. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -54,7 +54,7 @@ PDE-level Theorem 1 uniqueness are proved in `Papers.arxiv_2106_05138.PdeUniquen
 
 ## Source correspondence
 
-* `arXiv:2106.05138v1` (`main3.tex`, Section 1–2):
+* `arXiv:2106.05138v2` (`main3.tex`, Section 1–2):
   - `\label{tab:AB}`: `neumannExponents_bounds_pos`, `robinExponents_bounds_pos`,
     `dirichletWettingFront`, `neumannWettingFront`, `neumannWettingFront_eq_derivWithin`,
     `robinWettingFront`, `robinWettingFront_eq_derivWithin`.

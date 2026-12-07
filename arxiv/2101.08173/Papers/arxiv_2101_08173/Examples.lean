@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Asaf Shapira and Mykhaylo Tyomkyn,
-"Quasirandom Graphs and the Pantograph Equation", arXiv:2101.08173 (v1),
+"Quasirandom Graphs and the Pantograph Equation", arXiv:2101.08173 (v2),
 https://arxiv.org/abs/2101.08173. Original paper copyright (c) 2021 Asaf Shapira and
 Mykhaylo Tyomkyn, licensed under Creative Commons Attribution 4.0 International (CC BY 4.0,
 https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
@@ -26,7 +26,7 @@ import TauCeti.Combinatorics.DenseGraphLimits.Sampling.CutDistance
 This module formalizes Examples 1–3 (``, ``, ``)
 and the high-probability satisfaction of Chung–Graham–Wilson properties `(P1)` and `(P3)` by the
 binomial random graph `G(n, p)` from Section 2 of Shapira and Tyomkyn (*Quasirandom Graphs and the
-Pantograph Equation*, `arXiv:2101.08173v1`, lines 88–132).
+Pantograph Equation*, `arXiv:2101.08173v2`, lines 88–132).
 
 ## Main declarations
 
@@ -62,7 +62,7 @@ Pantograph Equation*, `arXiv:2101.08173v1`, lines 88–132).
 ## Source correspondence
 
 - Section 2 (`Quasirandom graphs and forcing families`) of `main.tex`
-  (`arXiv:2101.08173v1`, lines 88–132):
+  (`arXiv:2101.08173v2`, lines 88–132):
   - `` (Example 1, lines 88–93): `starGraphZeroIsoCompleteBipartite`,
     `natCard_edgeSet_starGraph_zero`, `natCard_edgeSet_completeBipartiteGraph_one`,
     `labelledCopyCount_completeBipartiteGraph_star_parts`,

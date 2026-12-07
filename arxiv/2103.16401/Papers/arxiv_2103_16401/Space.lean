@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pertti Mattila, "Parabolic rectifiability,
-   tangent planes and tangent measures", arXiv:2103.16401 (v2), https://arxiv.org/abs/2103.16401.
+   tangent planes and tangent measures", arXiv:2103.16401 (v4), https://arxiv.org/abs/2103.16401.
    Original paper copyright (c) 2021 Pertti Mattila, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -42,7 +42,7 @@ parabolic $s$-densities.
   positivity and finiteness of $\mathcal{H}^{n+2}(B(0, 1))$, and metric blow-up maps $T_{a, r}$.
 ## Source correspondence
 
-* `main.tex` (`arXiv:2103.16401v2`):
+* `main.tex` (`arXiv:2103.16401v4`):
   * Section 1 (lines 136–158): parabolic gauge $\|(x, t)\| = \sqrt{|x|^2 + |t|}$, metric
     $d(p, q) = \|p - q\|$, dilations $\delta_r(x, t) = (r x, r^2 t)$, and Hausdorff dimension
     $\dim_{\mathrm{H}}(\mathbb{P}^n) = n + 2$ (`ParabolicSpace`, `ParabolicSpace.homNorm`,

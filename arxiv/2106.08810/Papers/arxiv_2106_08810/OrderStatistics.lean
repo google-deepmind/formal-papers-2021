@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: S. M. S. Shahriyer, A. S. M. Badrudduza, S.
    Shabab, M. K. Kundu, H. Yu, "Opportunistic Relay in Multicast Channels with Generalized
-   Shadowed Fading Effects: A Physical Layer Security Perspective", arXiv:2106.08810 (v1),
+   Shadowed Fading Effects: A Physical Layer Security Perspective", arXiv:2106.08810 (v2),
    https://arxiv.org/abs/2106.08810. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -52,7 +52,7 @@ This module formalizes:
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2106.08810v1`, Section II and Section III):
+* `main.tex` (`arXiv:2106.08810v2`, Section II and Section III):
   - Table 1: `tendsto_kappaMuShadowedPDFHypergeom_atTop_ricianSnrPDF`.
   - Eqs. (19) and (24): `dualHopSNR`, `bestRelaySNR`.
   - Eqs. (28)–(35): `minReceiverSNR`, `minReceiverPDFOrderStat_eq_series`.
@@ -63,7 +63,7 @@ This module formalizes:
 
 ## Formalization notes
 
-* In `main.tex` (`arXiv:2106.08810v1`), Eq. (31)
+* In `main.tex` (`arXiv:2106.08810v2`), Eq. (31)
   (line 397) writes $\Gamma(e_5 + \mu_a)$ instead of $\Gamma(s_3 + \mu_a)$ in $\lambda_{e_{11}}$;
   `receiverBranch2CoeffRaw_ne_receiverBranch2Coeff` proves that `receiverBranch2CoeffRaw` and
   `receiverBranch2Coeff` disagree at unit fading parameters when $s_3 = 2, e_5 = 0, e_{11} = 0$.

@@ -2,7 +2,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Roudy El Haddad,
-"Explicit Formula for the n-th Derivative of a Quotient", arXiv:2104.07024 (v1),
+"Explicit Formula for the n-th Derivative of a Quotient", arXiv:2104.07024 (v4),
 https://arxiv.org/abs/2104.07024 (DOI: 10.30538/psrp-oma2022.0117).
 Original paper copyright (c) 2021 Roudy El Haddad, licensed under Creative Commons
 Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/),
@@ -23,7 +23,7 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 # Explicit Formulas for the $n$-th Derivative of a Reciprocal and of a Quotient
 
 This module formalizes Sections 2 and 3 of Roudy El Haddad, *Explicit Formula for the $n$-th
-Derivative of a Quotient* (`arXiv:2104.07024v1`), over an arbitrary characteristic-zero
+Derivative of a Quotient* (`arXiv:2104.07024v4`), over an arbitrary characteristic-zero
 nontrivially normed field `𝕜` under minimal pointwise $n$-th order differentiability
 (`IteratedDifferentiableAt 𝕜 n`) inside `namespace Papers.arxiv_2104_07024`:
 
@@ -75,7 +75,7 @@ All public declarations live in `namespace Papers.arxiv_2104_07024`:
 
 ## Source correspondence
 
-Source file: `DerivativeOfAQuotient.tex` (`arXiv:2104.07024v1`):
+Source file: `DerivativeOfAQuotient.tex` (`arXiv:2104.07024v4`):
 
 - Section 2, Eq. (5) (``, lines 141–146):
   `Papers.arxiv_2104_07024.reciprocalDerivFactor`,

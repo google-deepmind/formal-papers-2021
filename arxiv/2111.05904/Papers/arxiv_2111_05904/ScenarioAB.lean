@@ -26,7 +26,7 @@ This module formalizes the Pontryagin minimum-principle analysis, closed-form op
 active engagement-zone boundary kinematics, structural arc properties, and global minimum-time
 comparisons for Scenario A (unconstrained minimum-time arrival) and Scenario B (minimum-time
 arrival subject to hard engagement-zone avoidance) from Weintraub et al., *An Optimal Engagement
-Zone Avoidance Scenario in 2-D* (`arXiv:2111.05904v1`), under standard Lean axioms.
+Zone Avoidance Scenario in 2-D* (`arXiv:2111.05904v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -52,7 +52,7 @@ Zone Avoidance Scenario in 2-D* (`arXiv:2111.05904v1`), under standard Lean axio
   closed-form boundary headings, and complete degenerate-locus characterization (`σ₁ = x_T`).
 - `Papers.arxiv_2111_05904.paperPrintedBoundaryHeading`,
   `Papers.arxiv_2111_05904.paperPrintedBoundaryHeading_counterexample`: formal counterexample
-  showing that the printed numerator `-(σ₁ + x_T) ± √Δ` in `arXiv:2111.05904v1` fails to maintain
+  showing that the printed numerator `-(σ₁ + x_T) ± √Δ` in `arXiv:2111.05904v2` fails to maintain
   `ezPathConstraint = 0` at `R_max = 10`, `x = (3, 4)ᵀ`.
 - `Papers.arxiv_2111_05904.ezPathConstraint_zero_on_boundary_feedback`,
   `Papers.arxiv_2111_05904.half_Rmax_le_targetRange_of_ezAvoiding`,
@@ -66,7 +66,7 @@ Zone Avoidance Scenario in 2-D* (`arXiv:2111.05904v1`), under standard Lean axio
 
 ## Source correspondence
 
-Section IV.A and Section IV.B (`sec:optimal-target-vehicle-strategy`) of `arXiv:2111.05904v1`:
+Section IV.A and Section IV.B (`sec:optimal-target-vehicle-strategy`) of `arXiv:2111.05904v2`:
 - Scenario A Mayer Hamiltonian, heading stationarity, and zero state-gradient costate dynamics
   (`eq:HamiltonianA1`, lines 311–336): `hamiltonianA`, `hamiltonianA_eq_coord`,
   `hamiltonianA_eq_pontryaginHamiltonian`, `hasDerivAt_hamiltonianA_heading`,
@@ -103,7 +103,7 @@ Section IV.A and Section IV.B (`sec:optimal-target-vehicle-strategy`) of `arXiv:
 
 ## Formalization notes
 
-In Section IV.B of `arXiv:2111.05904v1`, the Weierstrass half-angle reduction of the active
+In Section IV.B of `arXiv:2111.05904v2`, the Weierstrass half-angle reduction of the active
 engagement-zone boundary equation `x_T cos ψ_T + y_T sin ψ_T + σ₁ = 0` (`eq:simpleRhoD`)
 yields `(x_T + σ₁) + 2 y_T τ + (σ₁ - x_T) τ² = 0` for `τ = tan(ψ_T / 2)` (printed with a minor
 subscript typo `2 y_2 τ` in `eq:quadraticStep`). When applying the quadratic formula in
@@ -1102,7 +1102,7 @@ theorem ezPathConstraint_eq_zero_iff_of_sigma1_eq {Rmax : ℝ} (hR : 0 < Rmax)
       rw [hhalf, Real.tan_arctan]; field_simp [hx1]; ring
 
 /-- Literal boundary-heading formula `2 arctan ((-(σ₁ + x_T) + sign * √Δ) / (σ₁ - x_T))` as
-printed in `arXiv:2111.05904v1` (with `sign = 1` or `sign = -1`). -/
+printed in `arXiv:2111.05904v2` (with `sign = 1` or `sign = -1`). -/
 noncomputable def paperPrintedBoundaryHeading (Rmax : ℝ) (x : EuclideanSpace ℝ (Fin 2))
     (sign : ℝ) : ℝ :=
   2 * Real.arctan

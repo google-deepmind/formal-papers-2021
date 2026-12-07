@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 /-!
 # Barycentric $\ell^1$-Ball Volume Formula
 
-Section 3 (eq. `\label{est_norm_P_via_chi_n}`) of Mikhail Nevskii, *On Properties of a Regular
+Section 3 (Eq. (11)) of Mikhail Nevskii, *On Properties of a Regular
 Simplex Inscribed into a Ball* (`arXiv:2105.07700`):
 
 * `barycentricL1Ball`: the barycentric $\ell^1$-sublevel set
@@ -31,11 +31,11 @@ Simplex Inscribed into a Ball* (`arXiv:2105.07700`):
 
 ## Source correspondence
 
-* Section 3 (`\label{nev_s3}`, eq. `\label{est_norm_P_via_chi_n}`).
+* Section 3, Eq. (11).
 
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -49,6 +49,7 @@ namespace Papers.arxiv_2105_07700
 /-- The barycentric $\ell^1$-sublevel set
 $\{x \in \mathbb{R}^n : \sum_{j=0}^n |\lambda_j(x)| \le t\}$ associated with a nondegenerate
 $n$-simplex $S$. -/
+@[expose]
 def barycentricL1Ball {n : ℕ} (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n) (t : ℝ) :
     Set (EuclideanSpace ℝ (Fin n)) :=
   {x | lebesgueFun s x ≤ t}
@@ -66,7 +67,7 @@ theorem mem_barycentricL1Ball_iff {n : ℕ} {s : Affine.Simplex ℝ (EuclideanSp
   Iff.rfl
 
 /-- Standard barycentric coordinates on $\mathbb{R}^n$ with respect to the coordinate simplex. -/
-def stdBaryCoord (n : ℕ) (j : Fin (n + 1)) (x : Fin n → ℝ) : ℝ :=
+@[expose] def stdBaryCoord (n : ℕ) (j : Fin (n + 1)) (x : Fin n → ℝ) : ℝ :=
   Fin.lastCases (1 - ∑ i : Fin n, x i) (fun i ↦ x i) j
 
 /-- Definitional unfolding of `stdBaryCoord`. -/
@@ -1241,7 +1242,7 @@ private theorem volume_stdL1Ball {n : ℕ} (hn : 1 ≤ n) {u : ℝ} (hu : 0 ≤ 
     rw [hsum_const, Finset.sum_const, hcard_filter, nsmul_eq_mul]
   rw [hgroup, sum_choose_chamberVol_eq_stdLegendre hn u]
 
-/-- **Volume of the barycentric $\ell^1$-ball** (Section 3, eq. `\label{est_norm_P_via_chi_n}`):
+/-- **Volume of the barycentric $\ell^1$-ball** (Section 3, Eq. (11)):
 For any nondegenerate $n$-simplex $S$ in $\mathbb{R}^n$ ($n \ge 1$) and any $t \ge 1$,
 $\mathrm{vol}(\{x \in \mathbb{R}^n : \sum_{j=0}^n |\lambda_j(x)| \le t\}) =
 \chi_n(t) \mathrm{vol}(S)$. -/
@@ -1343,7 +1344,7 @@ theorem volume_barycentricL1Ball_eq_stdLegendre_mul {n : ℕ} (hn : 1 ≤ n)
         hlag_coord, mul_zero, add_zero]
     rw [hpre] at hpres
     rw [← hball_one, ← hpres, h1, mul_zero, add_zero, stdLegendre_one, mul_one]
-  obtain ⟨F, ⟨hF_pts, _, _⟩, _⟩ := existsUnique_affineEquiv_simplex s_coord s
+  obtain ⟨F, hF_pts, _⟩ := (existsUnique_affineEquiv_simplex s_coord s).1
   have hmap : s_coord.map F.toAffineMap F.injective = s := Affine.Simplex.ext hF_pts
   have hlag_F (j : Fin (n + 1)) (x : EuclideanSpace ℝ (Fin n)) :
       lagrangePoly s j (F x) = lagrangePoly s_coord j x := by

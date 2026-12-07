@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: K. R. Parthasarathy,
 "A pedagogical note on the computation of relative entropy of two n-mode gaussian states",
-arXiv:2102.06708 (v1), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
+arXiv:2102.06708 (v2), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -31,7 +31,7 @@ Hilbert spaces, continuous functional calculus evaluation on eigenvectors, and c
 trace-class operators in the multi-mode Fock number basis `fockBasis n` on `BosonFockSpace n`,
 providing operator-theoretic foundations for Sections 4–6 of K. R. Parthasarathy,
 *"A pedagogical note on the computation of relative entropy of two $n$-mode gaussian states"*,
-`arXiv:2102.06708v1`.
+`arXiv:2102.06708v2`.
 
 ## Main declarations
 
@@ -64,7 +64,7 @@ providing operator-theoretic foundations for Sections 4–6 of K. R. Parthasarat
 
 * Section 4, Eq. (4.1), (4.3): diagonal Fock-basis series and unitary symmetries underlying
   `thermalOp`, `prodThermalOp`, and `gaussianDensityOp` in `ThermalOperators.lean`.
-* Section 5, Lemma 4 (`\label{L4}`, Eq. 5.11–5.15) & Section 6, Eq. (6.4), (6.9)–(6.10):
+* Section 5, Lemma 4 (Eq. 5.11–5.15) & Section 6, Eq. (6.4), (6.9)–(6.10):
   `cfc_conjCLM`, `operatorTrace_conjCLM`, `IsDensityOp.conjCLM`, `cfc_fockDiagOp`.
 
 ## Formalization notes

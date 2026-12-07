@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2101.01466v1`: Quickest Detection of Deception Attacks in Networked Control Systems with Physical Watermarking
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the system model, LQG watermarking cost, sequential change-point detection
 analysis, MIMO and MISO CUSUM detectors, convex/primal-dual watermark optimization, and numerical
 benchmark systems from:

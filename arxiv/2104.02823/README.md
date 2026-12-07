@@ -1,5 +1,7 @@
 # Accelerated Derivative-Free Nonlinear Least-Squares Applied to the Estimation of Manning Coefficients
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 **Authors**: E. G. Birgin and J. M. Martínez  
 **Publication**: *Computational Optimization and Applications* **81** (2022), 689–715, DOI `10.1007/s10589-021-00344-w`  
 **arXiv Version**: `arXiv:2104.02823v1` (dated April 6, 2021)  

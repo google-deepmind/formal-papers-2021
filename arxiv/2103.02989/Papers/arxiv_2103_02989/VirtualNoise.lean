@@ -21,7 +21,7 @@ import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 
 This module formalizes the foundational objects and structural theorems for convex experimental
 design under correlated observations via virtual noise, following Pázman, Hainy, and Müller
-(`arXiv:2103.02989v1`):
+(`arXiv:2103.02989v3`):
 
 1. **Minimal eigenvalue and shifted covariance positivity**: defines `minEigenvalue` for a finite
    real symmetric covariance matrix `C` as a transparent abbreviation for
@@ -72,7 +72,7 @@ design under correlated observations via virtual noise, following Pázman, Hainy
 
 ## Source correspondence
 
-Corresponds to `phm.tex` (`arXiv:2103.02989v1`):
+Corresponds to `phm.tex` (`arXiv:2103.02989v3`):
 - `\label{subsec:setup}`, `\label{setup}`, `\label{FIMuncorr}` (Section 2.1, lines 130–185) and
   Appendix A.3 (line 958): `exactCovMatrix`, `exactDesignMatrix`, `exactInfoMatrix`,
   `blueWeightMatrix`, `kieferInfoMatrix`, `uncorrInfoMatrix`.
@@ -85,7 +85,7 @@ Corresponds to `phm.tex` (`arXiv:2103.02989v1`):
 
 ## Formalization notes
 
-In Section 2.3 (`phm.tex`, line 286, `arXiv:2103.02989v1`), the prose states that for uncorrelated
+In Section 2.3 (`phm.tex`, line 286, `arXiv:2103.02989v3`), the prose states that for uncorrelated
 observations with constant variance `C = σ^2 I` and `κ = σ^2` one obtains `M(ξ) = M_ξ`, the
 information matrix from Kiefer's design theory. Direct evaluation gives
 `C + W(ξ) = (σ^2 / n) diag(ξ⁻¹)` on `Ξ_+`, so

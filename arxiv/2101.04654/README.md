@@ -1,5 +1,7 @@
 # On the Growth and Zeros of Polynomials Attached to Arithmetic Functions
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Bernhard Heim and Markus Neuhauser, *"On the growth and zeros of
 polynomials attached to arithmetic functions"* (`arXiv:2101.04654v1`, 2021-01-12, latest
 non-withdrawn version), proved under standard Lean axioms (`propext`, `Classical.choice`,

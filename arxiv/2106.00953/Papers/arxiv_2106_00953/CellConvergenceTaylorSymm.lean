@@ -22,7 +22,7 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 Establishes odd-derivative cancellation (`integral_stepDiffFun_odd_deriv_eq_zero`) and the
 exact second-order `s`-derivative Gaussian expectation identity
 `integral_stepDiffFun_deriv2_eq_two_kolmogorovOp` for `stepDiffFun`, supporting the Taylor residual
-analysis of Theorem 4.2 (`thm:disc-to-cont`) in Section 4.3 (`sec:ConvergenceDiscreteProblem`) of
+analysis of Theorem 4.6 (`thm:disc-to-cont`) in Section 4.3 (`sec:ConvergenceDiscreteProblem`) of
 `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`).
 
 ## Main declarations
@@ -30,11 +30,14 @@ analysis of Theorem 4.2 (`thm:disc-to-cont`) in Section 4.3 (`sec:ConvergenceDis
 * `Papers.«arxiv-2106.00953».integral_stepDiffFun_odd_deriv_eq_zero`
 * `Papers.«arxiv-2106.00953».integral_stepDiffFun_deriv2_eq_two_kolmogorovOp`
 
-## Source correspondence & errata
+## Source correspondence
 
 * Compiled source `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`),
-  Section 4.3 (`sec:ConvergenceDiscreteProblem`), consistency expansion `(573)`–`(609)`.
-* Errata: None.
+  Section 4.3 (`sec:ConvergenceDiscreteProblem`), consistency expansion (lines 573–609).
+
+## Formalization notes
+
+None.
 -/
 
 public section

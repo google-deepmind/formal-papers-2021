@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2108.06253`: *The Typical Approximate Structure of Sets with Bounded Sumset*
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Marcelo Campos, Matthew Coulson, Oriol Serra, and Maximilian Wötzel, *"The Typical Approximate Structure of Sets with Bounded Sumset"* (`arXiv:2108.06253`), inside `namespace Papers.arxiv_2108_06253`.
 
 All definitions, intermediate constructions, lemmas, propositions, theorems, and corollaries in `main.tex` are formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Seven minor statement discrepancies in the source text are repaired alongside compiling genuine-carrier counterexamples; see [Formalization Notes](#formalization-notes).
@@ -9,7 +11,7 @@ All definitions, intermediate constructions, lemmas, propositions, theorems, and
 - **Title**: *The Typical Approximate Structure of Sets with Bounded Sumset*
 - **Author(s)**: Marcelo Campos, Matthew Coulson, Oriol Serra, Maximilian Wötzel
 - **Copyright**: Copyright © 2023 Marcelo Campos, Matthew Coulson, Oriol Serra, Maximilian Wötzel (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.06253 (`arXiv:2108.06253v1`, submitted August 2021); published in *SIAM Journal on Discrete Mathematics* (2023-07-10), DOI: https://doi.org/10.1137/22m1511801
+- **Source**: https://arxiv.org/abs/2108.06253 (`arXiv:2108.06253v2`, submitted August 2021); published in *SIAM Journal on Discrete Mathematics* (2023-07-10), DOI: https://doi.org/10.1137/22m1511801
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

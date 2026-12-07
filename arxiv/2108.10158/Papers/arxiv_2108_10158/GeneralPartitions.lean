@@ -25,8 +25,8 @@ import Mathlib.Data.Finset.Sort
 /-!
 # General Ordered Alternating Partitions and Multinomial Expansions
 
-This module formalizes Section 4 (``) and Proposition `\ref{multinomial}`
-(`\eqref{IF-1}`) of Pavle Saksida's *Nonlinear Fourier transform and probability distributions*
+This module formalizes Section 4 (`main.tex:858–1025`) and Proposition 2
+(`Eq. (22)`) of Pavle Saksida's *Nonlinear Fourier transform and probability distributions*
 (`arXiv:2108.10158v1`).
 
 ## Main declarations
@@ -36,13 +36,13 @@ This module formalizes Section 4 (``) and Proposition `\ref{multinomial}`
   `AP_N(l, d)` of ordered alternating partitions of `l` into `d` non-distinct parts in
   `{0, ..., N - 1}`.
 * `Papers.arxiv_2108_10158.alt_eq_of_even_zero`, `alt_replace_odd_one`,
-  `card_piAntidiag_filter_alt_eq_AP`: Proposition `\ref{alt}` characterizing `\mathrm{alt}` and
+  `card_piAntidiag_filter_alt_eq_AP`: Proposition 5 characterizing `\mathrm{alt}` and
   relating its fibers on the `L^1`-sphere `S^d_1` to `AP_N(l, d)`.
 * `Papers.arxiv_2108_10158.dirDerivG`, `dirDerivG_eq_sum_piAntidiag`: `d`-th directional
   derivative `D^d \mathcal{G}_N[\vec{u}](n)` of Definition 2's transform `discreteG` and its
-  multinomial expansion (`\eqref{F-1}`, `\eqref{F-2}`).
-* `Papers.arxiv_2108_10158.inv_dft_dirDerivG`, `inv_dft_dirDerivG_simplex`: Proposition
-  `\ref{multinomial}` expressing the event probability `P_{\mathrm{alt}}(l)` of the multinomial
+  multinomial expansion (`Eq. (19)`, `Eq. (20)`).
+* `Papers.arxiv_2108_10158.inv_dft_dirDerivG`, `inv_dft_dirDerivG_simplex`: Proposition 2
+  expressing the event probability `P_{\mathrm{alt}}(l)` of the multinomial
   distribution on `Convexity.StdSimplex NNReal (Fin N)` as the inverse discrete Fourier transform
   of `D^d \mathcal{G}_N[\vec{u}](n) J^{-d}` scaled by `N^{d - 1}`.
 -/
@@ -607,8 +607,8 @@ private lemma card_antitoneTuples_filter_altTupleSum :
         rw [hfiltL, hfiltR]
         rfl
 
-/-- Proposition `\ref{alt}` (part 3): the number of vectors `k` in the `L^1`-sphere `S^d_1`
-with `alt k = l` equals `AP N l d`. -/
+/-- Proposition 5 (`main.tex:943–954`, part 3): the number of vectors `k` in the
+`L^1`-sphere `S^d_1` with `alt k = l` equals `AP N l d`. -/
 theorem card_piAntidiag_filter_alt_eq_AP (N l d : ℕ) :
     ((Finset.piAntidiag (Finset.univ : Finset (Fin N)) d).filter fun k ↦ alt k = l).card =
       AP N l d := by
@@ -1021,7 +1021,7 @@ private lemma prod_smul_list_finRange :
     rw [prod_smul_list_finRange (fun i : Fin M ↦ c i.castSucc) (fun i : Fin M ↦ A i.castSucc),
       smul_mul_smul_comm, mul_comm (c (Fin.last M))]
 
-/-- Multinomial expansion (`\eqref{F-1}`, `\eqref{F-2}`) of `D^d \mathcal{G}_N[\vec{u}](n)`
+/-- Multinomial expansion (`Eq. (19)`, `Eq. (20)`) of `D^d \mathcal{G}_N[\vec{u}](n)`
 for Definition 2's transform `discreteG`. -/
 theorem dirDerivG_eq_sum_piAntidiag (N d : ℕ) (u : Fin N → ℝ) (n : Fin N) :
     dirDerivG N d u n =
@@ -1105,10 +1105,10 @@ theorem multinomialTerm_apply {N : ℕ} (u : Fin N → ℝ) (k : Fin N → ℕ) 
       (Nat.multinomial (Finset.univ : Finset (Fin N)) k : ℝ) * ∏ j : Fin N, u j ^ k j := by
   simp [multinomialTerm]
 
-/-- Proposition `\ref{multinomial}` for general real vectors `u : Fin N → ℝ` (`1 ≤ d`, `l : Fin N`):
-scaling the inverse discrete Fourier transform of `D^d \mathcal{G}_N[\vec{u}](n) J^{-d}` (with
-phase `E_δ(2l - N, n)` cancelling `E_δ(N, n)`) by `N^{d - 1}` isolates the sum of
-`P_{N, d}(\vec{u}, \vec{k})` over `k ∈ S^d_1` with `alt k = l`. -/
+/-- Proposition 2 (`main.tex:341–362`, `Eq. (22)`) for general real vectors `u : Fin N → ℝ`
+(`1 ≤ d`, `l : Fin N`): scaling the inverse discrete Fourier transform of
+`D^d \mathcal{G}_N[\vec{u}](n) J^{-d}` (with phase `E_δ(2l - N, n)` cancelling `E_δ(N, n)`) by
+`N^{d - 1}` isolates the sum of `P_{N, d}(\vec{u}, \vec{k})` over `k ∈ S^d_1` with `alt k = l`. -/
 theorem inv_dft_dirDerivG {N : ℕ} (d : ℕ) (hd : 1 ≤ d) (u : Fin N → ℝ) (l : Fin N) :
     ((N : ℂ) ^ (d - 1) •
       (∑ n : Fin N,
@@ -1196,7 +1196,7 @@ theorem inv_dft_dirDerivG {N : ℕ} (d : ℕ) (hd : 1 ≤ d) (u : Fin N → ℝ)
   rw [Finset.sum_congr rfl hcancel, ← Finset.sum_smul]
   simp [Matrix.smul_apply, one_eq_mat2]
 
-/-- Proposition `\ref{multinomial}` specialized to a probability vector
+/-- Proposition 2 (`main.tex:341–362`, `Eq. (22)`) specialized to a probability vector
 `p : Convexity.StdSimplex NNReal (Fin N)` and `TauCeti.Probability.multinomialWeightReal`. -/
 theorem inv_dft_dirDerivG_simplex {N : ℕ} (d : ℕ) (hd : 1 ≤ d)
     (p : Convexity.StdSimplex NNReal (Fin N)) (l : Fin N) :

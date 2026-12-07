@@ -1,17 +1,19 @@
-# A Sandwich in Thin Lie Algebras (`arXiv:2102.12662v1`)
+# A Sandwich in Thin Lie Algebras (`arXiv:2102.12662v2`)
 
-Lean 4 formalization of Sandro Mattarei, *A sandwich in thin Lie algebras* (`arXiv:2102.12662v1`,
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Sandro Mattarei, *A sandwich in thin Lie algebras* (`arXiv:2102.12662v2`,
 published in *Proc. Edinb. Math. Soc., II. Ser.* 65 (2022), 136–145).
 
 ## Formalization Notes
 
-Source: Sandro Mattarei, *A sandwich in thin Lie algebras*, `arXiv:2102.12662v1`
+Source: Sandro Mattarei, *A sandwich in thin Lie algebras*, `arXiv:2102.12662v2`
 (`Sandwiches.tex`, published in *Proc. Edinb. Math. Soc., II. Ser.*
 65 (2022), 136–145).
 
 ### 1. Homogeneity Qualifier for Nonzero Ideals in the Abstract (Lines 108–110)
 
-- **Location in `arXiv:2102.12662v1`**: Abstract, lines 108–110 of `Sandwiches.tex`:
+- **Location in `arXiv:2102.12662v2`**: Abstract, lines 108–110 of `Sandwiches.tex`:
   > *"A thin Lie algebra is a Lie algebra $L$, graded over the positive integers, with its first
   > homogeneous component $L_1$ of dimension two and generating $L$, and such that each nonzero
   > ideal of $L$ lies between consecutive terms of its lower central series."*
@@ -19,7 +21,7 @@ Source: Sandro Mattarei, *A sandwich in thin Lie algebras*, `arXiv:2102.12662v1`
   nonzero ideal $I$ satisfies $\gamma_m(L) \subseteq I$ for sufficiently large $m$, so *every*
   nonzero ideal (graded or ungraded) indeed lies between consecutive terms of the lower central
   series. However, for the **infinite-dimensional** thin Lie algebras studied throughout
-  `arXiv:2102.12662v1` (line 131), an ungraded nonzero ideal need not contain any term of the
+  `arXiv:2102.12662v2` (line 131), an ungraded nonzero ideal need not contain any term of the
   lower central series. Specifically, for an infinite-dimensional thin cyclic loop algebra
   $L = L(S, N)$ of a finite-dimensional non-nilpotent simple Lie algebra $S$, the evaluation
   homomorphism $t \mapsto 1 : L(S, N) \to S$ is surjective with nonzero (non-homogeneous) kernel
@@ -33,7 +35,7 @@ Source: Sandro Mattarei, *A sandwich in thin Lie algebras*, `arXiv:2102.12662v1`
     `Papers/arxiv-2102.12662/WittLoop.lean`: exhibits a nonzero `LieIdeal` in the
     infinite-dimensional thin Witt loop algebra $L(W_1(7), 6)$ over $\mathbb{F}_7$ (whose second
     diamond is $L_7$ with $k = 7 > 5$, satisfying all standing and main-theorem hypotheses of
-    `arXiv:2102.12662v1`) that contains no term of `LieModule.lowerCentralSeries` (and more
+    `arXiv:2102.12662v2`) that contains no term of `LieModule.lowerCentralSeries` (and more
     generally `WittLoop.exists_lieIdeal_not_lowerCentralSeries_le` for all primes $p \ge 3$).
   - `Papers.arxiv_2102_12662.exists_lieIdeal_not_lowerCentralSeries_le_sl2Loop_rat` in
     `Papers/arxiv-2102.12662/Sl2Loop.lean`: exhibits a nonzero `LieIdeal` in the untwisted thin
@@ -56,7 +58,7 @@ Source: Sandro Mattarei, *A sandwich in thin Lie algebras*, `arXiv:2102.12662v1`
 - **Title**: *A sandwich in thin Lie algebras*
 - **Author**: Sandro Mattarei
 - **Copyright**: Copyright © 2021 Sandro Mattarei (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.12662 (`arXiv:2102.12662v1`, submitted 2021-02-24;
+- **Source**: https://arxiv.org/abs/2102.12662 (`arXiv:2102.12662v2`, submitted 2021-02-24;
   published in *Proc. Edinb. Math. Soc., II. Ser.* 65 (2022), 136–145)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
   (https://creativecommons.org/licenses/by/4.0/, legal code:
@@ -122,7 +124,7 @@ Prose literature remarks in `Sandwiches.tex` citing external classification pape
 $k \in \{3, 5, q, 2q - 1\}$ from Avitabile–Jurman and Mattarei, Premet's theorem on strong
 degeneration of non-classical finite-dimensional modular simple Lie algebras, exceptional classical
 algebras $G_2, F_4, E_6, E_7, E_8$, and uncountable characteristic-$3$ constructions) provide
-background context rather than theorems proved in `arXiv:2102.12662v1`.
+background context rather than theorems proved in `arXiv:2102.12662v2`.
 
 ## Module Map
 

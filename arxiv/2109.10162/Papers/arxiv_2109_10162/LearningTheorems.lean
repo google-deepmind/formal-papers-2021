@@ -20,7 +20,7 @@ import Mathlib.Analysis.SpecialFunctions.Exponential
 
 Formalizes the main learning-theoretic results from Section 1 and Section 2 (Equations (18)–(20),
 Theorem 2, the Low-Degree Algorithm of Linial, Mansour, and Nisan, and Theorem 1) of Eskenazis and
-Ivanisvili (`arXiv:2109.10162v1`), together with boundary counterexamples at $n = 1$ and $d = 1$
+Ivanisvili (`arXiv:2109.10162v3`), together with boundary counterexamples at $n = 1$ and $d = 1$
 and an intended-domain non-vacuity witness.
 
 ## Main declarations

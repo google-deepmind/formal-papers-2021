@@ -1,5 +1,7 @@
 # Spark Deficient Gabor Frames for Inverse Problems (`arXiv:2110.09296`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Spark Deficient Gabor Frames for Inverse Problems* by Vasiliki Kouni and Holger Rauhut (`Online-ICCHA2021`, `arXiv:2110.09296`).
 
 ## Formalization Notes
@@ -57,7 +59,7 @@ All references below target compiled LaTeX strictly before `\end{document}` in `
 - **Title**: *Spark Deficient Gabor Frames for Inverse Problems*
 - **Authors**: Vasiliki Kouni and Holger Rauhut
 - **Copyright**: Copyright © 2021 the authors (retained under the Creative Commons Attribution 4.0 International license; no explicit copyright notice appears in `bare_conf_ICCHA.tex`)
-- **Source**: [https://arxiv.org/abs/2110.09296](https://arxiv.org/abs/2110.09296) (`arXiv:2110.09296`, publication date `2021-10-13`, `2021 Online International Conference on Computational Harmonic Analysis (Online-ICCHA2021)`) — note that `SOURCE_LICENSE.txt` records the unversioned identifier `arXiv:2110.09296` (`2021-10-13`) with no separate `arxiv_metadata.json` version manifest
+- **Source**: [https://arxiv.org/abs/2110.09296](https://arxiv.org/abs/2110.09296) (`arXiv:2110.09296v1`, publication date `2021-10-13`, `2021 Online International Conference on Computational Harmonic Analysis (Online-ICCHA2021)`) — note that `SOURCE_LICENSE.txt` records the unversioned identifier `arXiv:2110.09296` (`2021-10-13`) with no separate `arxiv_metadata.json` version manifest
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) — canonical URL: [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/), full legal code: [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: The source work and this adaptation are provided without warranties of any kind, as described in Section 5 of CC BY 4.0 ([https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Modifications / Adaptation Notice**: This Lean 4 formalization (`Papers/arxiv_2110_09296.lean`, `Papers/arxiv_2110_09296/*.lean`, and `README.md`) is an AI-generated adaptation of the source preprint. Mathematical definitions, theorem statements, and proofs have been translated and formalized in Lean 4; Theorem 2.5 (``) is proved on the unit time-frequency lattice `(a, b) = (1, 1)` without requiring `Squarefree L`, and verified counterexamples and repairs for three source statement discrepancies are documented in [Formalization Notes](#formalization-notes). No endorsement by or affiliation with the original authors or copyright holders is implied.

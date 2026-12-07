@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sidak Pal Singh, Gregor Bachmann, Thomas
    Hofmann, "Analytic Insights into Structure and Rank of Neural Network Hessian Maps",
-   arXiv:2106.16225 (v1), https://arxiv.org/abs/2106.16225. Original paper copyright (c) 2021
+   arXiv:2106.16225 (v2), https://arxiv.org/abs/2106.16225. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -25,7 +25,7 @@ This module formalizes the softmax and multiclass cross-entropy loss rank reduct
 ($K \mapsto K - 1$) from Appendix S9.1.2 (`supplementary.tex:1613-1618`) and the zero-mean
 empirical expectation bridge for affine deep linear networks from Section 7.2 / Appendix S7.1
 (`main.tex:538-557`, `supplementary.tex:1335-1352`) of S. P. Singh, G. Bachmann, and T. Hofmann,
-*Analytic Insights into Structure and Rank of Neural Network Hessian Maps* (`arXiv:2106.16225v1`)
+*Analytic Insights into Structure and Rank of Neural Network Hessian Maps* (`arXiv:2106.16225v2`)
 under standard Lean axioms.
 
 ## Main declarations

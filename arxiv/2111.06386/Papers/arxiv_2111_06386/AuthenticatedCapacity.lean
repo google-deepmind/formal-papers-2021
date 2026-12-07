@@ -100,14 +100,14 @@ namespace Papers.arxiv_2111_06386
 theorem adversaryFalseAuthEventProb_nonneg {M : Type*} [MeasurableSpace M] {n : ℕ}
     (H : StochasticCode M n) (ρDec ρAdv : ℝ) (Z : (Fin n → ℝ) × M → (Fin n → ℝ)) (a : M) :
     0 ≤ adversaryFalseAuthEventProb H ρDec ρAdv Z a := by
-  rw [adversaryFalseAuthEventProb_def]
+  rw [adversaryFalseAuthEventProb_def H ρDec ρAdv Z a]
   exact measureReal_nonneg
 
 /-- Upper bound `≤ 1` on `adversaryFalseAuthEventProb`. -/
 theorem adversaryFalseAuthEventProb_le_one {M : Type*} [MeasurableSpace M] {n : ℕ}
     (H : StochasticCode M n) (ρDec ρAdv : ℝ) (Z : (Fin n → ℝ) × M → (Fin n → ℝ)) (a : M) :
     adversaryFalseAuthEventProb H ρDec ρAdv Z a ≤ 1 := by
-  rw [adversaryFalseAuthEventProb_def]
+  rw [adversaryFalseAuthEventProb_def H ρDec ρAdv Z a]
   exact measureReal_le_one
 
 /-- Nonnegativity of `adversarySuccessProb`. -/
@@ -115,7 +115,7 @@ theorem adversarySuccessProb_nonneg {M : Type*} [MeasurableSpace M] {n : ℕ}
     (H : StochasticCode M n) (ρDec ρAdv : ℝ)
     (Z : (Fin n → ℝ) × M → (Fin n → ℝ)) (a b : M) :
     0 ≤ adversarySuccessProb H ρDec ρAdv Z a b := by
-  rw [adversarySuccessProb_def]
+  rw [adversarySuccessProb_def H ρDec ρAdv Z a b]
   exact measureReal_nonneg
 
 /-- Upper bound `≤ 1` on `adversarySuccessProb`. -/
@@ -123,7 +123,7 @@ theorem adversarySuccessProb_le_one {M : Type*} [MeasurableSpace M] {n : ℕ}
     (H : StochasticCode M n) (ρDec ρAdv : ℝ)
     (Z : (Fin n → ℝ) × M → (Fin n → ℝ)) (a b : M) :
     adversarySuccessProb H ρDec ρAdv Z a b ≤ 1 := by
-  rw [adversarySuccessProb_def]
+  rw [adversarySuccessProb_def H ρDec ρAdv Z a b]
   exact measureReal_le_one
 
 /-- Nonnegativity of `falseAuthProb`. -/
@@ -250,7 +250,7 @@ theorem targetedFalseAuthProb_le_falseAuthProb {M : Type*} [MeasurableSpace M] {
 theorem codeErrorProb_nonneg {M : Type*} [MeasurableSpace M] [Fintype M] {n : ℕ}
     (H : StochasticCode M n) (ρDec : ℝ) :
     0 ≤ codeErrorProb H ρDec := by
-  rw [codeErrorProb_def]
+  rw [codeErrorProb_def H ρDec]
   exact div_nonneg (Finset.sum_nonneg fun _ _ ↦ measureReal_nonneg) (Nat.cast_nonneg _)
 
 /-- Upper bound `≤ 1` on `codeErrorProb`. -/
@@ -645,7 +645,7 @@ private lemma exists_base_code_seq {a ρDec bHi rMid : ℝ} {L : ℕ} {ρDelta :
           C_awgn * Real.exp (-c_awgn * (n : ℝ))) := by
   classical
   intro K γ rOv
-  obtain ⟨N_awgn, C_awgn, c_awgn, _, hC_awgn_pos, hc_awgn_pos, hawgn⟩ :=
+  obtain ⟨N_awgn, C_awgn, c_awgn, hN_awgn, hC_awgn_pos, hc_awgn_pos, hawgn⟩ :=
     awgn_shannon_achievability_uniform_noise ha_pos hρDec hb_lt.le hrMid_pos hb_cap
   have hγ1 : (1 / 2 : ℝ) < γ := by norm_num
   have hγ2 : γ < 1 := by norm_num
@@ -684,9 +684,7 @@ private lemma exists_base_code_seq {a ρDec bHi rMid : ℝ} {L : ℕ} {ρDelta :
       hawgn n (ρDec + ρDelta n) hn_awgn (by linarith [hρDelta_pos n]) hb_n
     obtain ⟨M_ov, instFin_ov, instDec_ov, f_ov, hf_ov⟩ := hov n hn_ov
     have hn_pos : (0 : ℝ) < (n : ℝ) := by
-      by_contra hle; push Not at hle
-      have hn0 : n = 0 := Nat.eq_zero_of_le_zero (by exact_mod_cast hle)
-      rw [hn0, Nat.cast_zero, div_zero] at hlog4_n; linarith
+      exact_mod_cast lt_of_lt_of_le hN_awgn hn_awgn
     have hrate_pos : 0 < codeRate H.toStochasticCode := hrMid_pos.trans_le hr_lo
     have hrate_lt_ov : codeRate H.toStochasticCode < rOv := by
       dsimp only [rOv]; linarith
@@ -699,11 +697,12 @@ private lemma exists_base_code_seq {a ρDec bHi rMid : ℝ} {L : ℕ} {ρDelta :
       have hM_pos : (0 : ℝ) < (Fintype.card M : ℝ) := Nat.cast_pos.mpr Fintype.card_pos
       have hMov_pos : (0 : ℝ) < (Fintype.card M_ov : ℝ) := by
         by_contra h0
-        have h0' : Fintype.card M_ov = 0 :=
-          Nat.eq_zero_of_le_zero (by exact_mod_cast not_lt.mp h0)
-        have hle := hf_ov.rate_ge
-        rw [h0', Nat.cast_zero, Real.log_zero, zero_div] at hle
-        linarith [hrOv_pos]
+        have h1 : (Fintype.card M_ov : ℝ) ≤ 1 := by linarith [not_lt.mp h0]
+        have hlog_le : Real.log (Fintype.card M_ov : ℝ) ≤ 0 :=
+          Real.log_nonpos (Nat.cast_nonneg _) h1
+        have hrate_le : Real.log (Fintype.card M_ov : ℝ) / (n : ℝ) ≤ 0 :=
+          div_nonpos_of_nonpos_of_nonneg hlog_le hn_pos.le
+        linarith [hf_ov.rate_ge, hrOv_pos]
       exact_mod_cast (Real.log_le_log_iff hM_pos hMov_pos).mp hlog_le
     obtain ⟨ι⟩ := Function.Embedding.nonempty_of_card_le hcard_le
     let f : M → Fin n → ℝ := fun m ↦ f_ov (ι m)

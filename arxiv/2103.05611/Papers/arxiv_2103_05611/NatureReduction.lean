@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Amine Allouah, Achraf Bahamou, and Omar Besbes, "Optimal Pricing with a Single Point",
-arXiv:2103.05611 (v1), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
+arXiv:2103.05611 (v2), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
 statements and proofs translated and formalized in Lean 4; no endorsement by the original authors
@@ -13,48 +13,48 @@ public import Papers.arxiv_2103_05611.TwoPiecePareto
 /-!
 # Reduction of Nature's Adversarial Pricing Problem to a One-Dimensional Family
 
-This module formalizes Section 3 and Appendix B (`section:naturepbreduction` and
+This module formalizes Section 3 and Appendix C (`section:naturepbreduction` and
 `apx:naturepbreduction`) of Amine Allouah, Achraf Bahamou, and Omar Besbes, *Optimal Pricing with
-a Single Point* (`arXiv:2103.05611v1`), reducing Nature's worst-case minimization over
+a Single Point* (`arXiv:2103.05611v2`), reducing Nature's worst-case minimization over
 $\mathcal{F}_\alpha(w, \{q\})$ to the one-parameter family $\mathcal{S}_{\alpha, w, q}$.
 
 ## Main definitions
 
-* `Papers.«arxiv-2103.05611».rLower`, `Papers.«arxiv-2103.05611».rUpper`: envelope bounds
+* `Papers.arxiv_2103_05611.rLower`, `Papers.arxiv_2103_05611.rUpper`: envelope bounds
   $\underline{r}_\alpha(w, q) = w / (\Gamma_\alpha^{-1}(q) + 1)$ and
   $\overline{r}_\alpha(w, q) \in \mathrm{WithTop}\ \mathbb{R}$.
-* `Papers.«arxiv-2103.05611».worstCaseDistF`, `Papers.«arxiv-2103.05611».reducedParamSet`,
-  `Papers.«arxiv-2103.05611».reducedDistSet`: one-parameter extremal generalized Pareto laws
+* `Papers.arxiv_2103_05611.worstCaseDistF`, `Papers.arxiv_2103_05611.reducedParamSet`,
+  `Papers.arxiv_2103_05611.reducedDistSet`: one-parameter extremal generalized Pareto laws
   $F_{\alpha, r, w, q}$ and candidate set $\mathcal{S}_{\alpha, w, q}$.
-* `Papers.«arxiv-2103.05611».feasibleReservePairSet`: feasible optimal-reserve/quantity pairs
+* `Papers.arxiv_2103_05611.feasibleReservePairSet`: feasible optimal-reserve/quantity pairs
   $\mathcal{B}_\alpha(w, q)$.
 
 ## Main results
 
-* `Papers.«arxiv-2103.05611».mem_feasibleReservePairSet_iff_twoPiece`: two-piece sufficiency
+* `Papers.arxiv_2103_05611.mem_feasibleReservePairSet_iff_twoPiece`: two-piece sufficiency
   theorem (`lem:G`) avoiding any reserve-price uniqueness assumption.
-* `Papers.«arxiv-2103.05611».competitiveRatio_twoPieceMeasure_antitoneOn_q`: monotonicity of the
+* `Papers.arxiv_2103_05611.competitiveRatio_twoPieceMeasure_antitoneOn_q`: monotonicity of the
   competitive ratio in $q^*$ on $\{q^* : (r, q^*) \in \mathcal{B}_\alpha(w, q)\}$
   (`lem:decreasingqs`).
-* `Papers.«arxiv-2103.05611».mem_feasibleReservePairSet_iff`: repaired characterization of
+* `Papers.arxiv_2103_05611.mem_feasibleReservePairSet_iff`: repaired characterization of
   $\mathcal{B}_\alpha(w, q)$ (`lem:opt_feas`).
-* `Papers.«arxiv-2103.05611».maximinRatio_alphaRegularDistSet_eq_reduced`: Fundamental Reduction
+* `Papers.arxiv_2103_05611.maximinRatio_alphaRegularDistSet_eq_reduced`: Fundamental Reduction
   $\mathcal{R}(\mathcal{P}', \mathcal{F}_\alpha(w, \{q\})) =
   \mathcal{R}(\mathcal{P}', \mathcal{S}_{\alpha, w, q})$ (`thm:LB_1D`), plus explicit
   epigraph integral representations.
 
 ## Formalization notes
 
-* In `eq:subset` (l. 754), $[\underline{r}_\alpha(w, q), \overline{r}_\alpha(w, q)]$ omits
-  $(\overline{r}_\alpha(w, q), w)$ when $\alpha > 0$ and $q < \Gamma_\alpha(1/\alpha)$; here
-  `reducedParamSet` uses $\{r \ge \underline{r}_\alpha(w, q) : r < w \lor r \le
-  \overline{r}_\alpha(w, q)\}$.
-* In l. 741--745, `worstCaseDistF` repairs the variable typos ($u$/$v$) and continuous value at
+* `eq:subset` (`Main_MS_paper_R1.tex:924`) uses $[\underline{r}_\alpha, w) \cup [w,
+  \overline{r}_\alpha]$ (empty right branch when $\overline{r}_\alpha < w$); `reducedParamSet`
+  encodes `{r ≥ rLower α w q | r < w ∨ r ≤ rUpper α w q}` directly.
+* `worstCaseDistF` uses the two-piece form of `eq:F_al` (`l. 900--905`) with continuous value at
   $r = w$.
-* In `lem:opt_feas` (l. 1563), $(w, 1) \in \mathcal{B}_l$ fails when $q < 1$; the $r = w$ case
-  requires $q^* = q$ and $w \le \overline{r}_\alpha(w, q)$.
-* In the proof of `lem:G` (l. 1663), reserve-price uniqueness is false in general and is replaced
-  by direct comparison of expected revenues.
+* `lem:opt_feas` (`l. 2688--2689`) moves $r^* = w$ to $\mathcal{B}_h$ in `v2` without the
+  condition $w \le \overline{r}_\alpha(w, q)$; `mem_feasibleReservePairSet_iff` includes
+  $q^* = q \land w \le \overline{r}_\alpha(w, q)$ at $r^* = w$.
+* In the proof of `lem:G` (`l. 2643`), reserve-price uniqueness is false in general and is
+  replaced by direct comparison of expected revenues.
 -/
 
 public section
@@ -439,7 +439,6 @@ theorem reducedParamSet_def (α w q : ℝ) :
       {r : ℝ | rLower α w q ≤ r ∧ (r < w ∨ (r : WithTop ℝ) ≤ rUpper α w q)} := by
   rfl
 
-@[simp]
 theorem mem_reducedParamSet_iff {α w q r : ℝ} :
     r ∈ reducedParamSet α w q ↔
       rLower α w q ≤ r ∧ (r < w ∨ (r : WithTop ℝ) ≤ rUpper α w q) :=

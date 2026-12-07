@@ -1,5 +1,7 @@
 # When a System of Real Quadratic Equations Has a Solution
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Alexander Barvinok** and **Mark Rudelson**, *"When a system of real quadratic equations has a solution"*, `arXiv:2106.08119v2` (October 3, 2021; *Advances in Mathematics* **403** (2022), 108391).
 
 ## Source & Attribution

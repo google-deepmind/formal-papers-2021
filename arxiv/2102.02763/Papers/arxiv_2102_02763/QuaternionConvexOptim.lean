@@ -20,7 +20,7 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 /-!
 # Convex Optimization with Quaternion Variables
 
-Formalizes Section IV of Flamant, Miron, and Brie (`arXiv:2102.02763v1`) under standard Lean
+Formalizes Section IV of Flamant, Miron, and Brie (`arXiv:2102.02763v2`) under standard Lean
 axioms:
 
 - Quaternion convex sets, cones (`IsQuatCone`), and convex cones (`IsQuatConvexCone`), their

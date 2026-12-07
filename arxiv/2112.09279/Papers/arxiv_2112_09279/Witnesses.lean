@@ -50,7 +50,7 @@ witnesses exercising all principal definitions and theorems on non-degenerate Re
 
 ## Source correspondence
 
-Corresponds to `robustness.tex` (`arXiv:2112.09279v1`) Section 5
+Corresponds to `robustness.tex` (`arXiv:2112.09279v2`) Section 5
 (Lemma `concave-bound`), Appendix B (Theorem `general-decomposition`, Corollary `cor:p-norm`),
 and Appendix D (Lemma `conjugate-computation-cnn`), as analyzed in
 `README.md#formalization-notes`.

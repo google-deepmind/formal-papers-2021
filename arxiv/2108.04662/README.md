@@ -1,16 +1,18 @@
 # Properties of Higher-Order Prime Number Sequences
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Michael P. May**, *Properties of Higher-Order Prime Number Sequences*,
 Missouri Journal of Mathematical Sciences, Vol. 32, No. 2 (Fall 2020), DOI
-`10.35834/2020/3202158`, `arXiv:2108.04662v1`.
+`10.35834/2020/3202158`, `arXiv:2108.04662v2`.
 
 ## Formalization Notes
 
 Source: Michael P. May, *Properties of Higher-Order Prime Number Sequences*, Missouri Journal of
 Mathematical Sciences, Vol. 32, No. 2 (Fall 2020), DOI `10.35834/2020/3202158`,
-`arXiv:2108.04662v1` (`Higher_Order_Prime_Number_Sequences.tex`).
+`arXiv:2108.04662v2` (`Higher_Order_Prime_Number_Sequences.tex`).
 
-All numbered theorems of `arXiv:2108.04662v1` (Theorem 1.1, Theorem 2.1, and Theorem 6.1) hold as
+All numbered theorems of `arXiv:2108.04662v2` (Theorem 1.1, Theorem 2.1, and Theorem 6.1) hold as
 stated without additional hypotheses. Below we record three minor proof and notation discrepancies
 encountered during formalization, together with their verified Lean counterexamples and repaired
 formulations.
@@ -19,7 +21,7 @@ formulations.
 
 ### 1. Intermediate Inequality $q > p_{q_n}$ in the Proofs of Theorems 1.1 and 6.1
 
-- **Source location (`arXiv:2108.04662v1`)**:
+- **Source location (`arXiv:2108.04662v2`)**:
   - Section 1, proof of Theorem 1.1 (`Higher_Order_Prime_Number_Sequences.tex`, line 135).
   - Section 6, proof of Theorem 6.1 (`Higher_Order_Prime_Number_Sequences.tex`, line 477).
 - **Observation**:
@@ -53,7 +55,7 @@ formulations.
 
 ### 2. Zero-Valued Rows in Lateral Cross-Summation Set Expressions
 
-- **Source location (`arXiv:2108.04662v1`)**:
+- **Source location (`arXiv:2108.04662v2`)**:
   - Section 2, Table 1 discussion (`Higher_Order_Prime_Number_Sequences.tex`, lines 209–218).
   - Section 3, N-sieve summary (`Higher_Order_Prime_Number_Sequences.tex`, line 310).
   - Section 4, N-sieve of $\mathbb{P}$ (`Higher_Order_Prime_Number_Sequences.tex`, line 353).
@@ -87,7 +89,7 @@ formulations.
 
 ### 3. Unit $1$ in Ring No. 1 of the Venn Diagram Description
 
-- **Source location (`arXiv:2108.04662v1`)**:
+- **Source location (`arXiv:2108.04662v2`)**:
   - Section 5, Venn diagram description (`Higher_Order_Prime_Number_Sequences.tex`, lines 422 and
     429).
 - **Observation**:
@@ -110,8 +112,8 @@ formulations.
 - **Title**: *Properties of Higher-Order Prime Number Sequences*
 - **Author / Creator**: Michael P. May
 - **Copyright**: Copyright © 2020–2021 Michael P. May (retained under the source license)
-- **Source**: [https://arxiv.org/abs/2108.04662v1](https://arxiv.org/abs/2108.04662v1)
-  (`arXiv:2108.04662v1`); published in *Missouri Journal of Mathematical Sciences*, Vol. 32, No. 2
+- **Source**: [https://arxiv.org/abs/2108.04662v2](https://arxiv.org/abs/2108.04662v2)
+  (`arXiv:2108.04662v2`); published in *Missouri Journal of Mathematical Sciences*, Vol. 32, No. 2
   (Fall 2020), DOI [https://doi.org/10.35834/2020/3202158](https://doi.org/10.35834/2020/3202158)
 - **Source License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`) — canonical
   summary [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/),
@@ -122,13 +124,13 @@ formulations.
   `CC BY 4.0`.
 - **Adaptation / Modification Notice**: The Lean 4 modules under `Papers/arxiv_2108_04662/`,
   together with `README.md`, are an AI-generated formalization adapted and modified from the
-  `arXiv:2108.04662v1` LaTeX preprint.
+  `arXiv:2108.04662v2` LaTeX preprint.
 - **Non-Endorsement**: Nothing in this formalization constitutes or implies endorsement by Michael
   P. May or any licensor of the original article.
 
 ## Mathematical Scope
 
-This formalization covers all six mathematical sections of `arXiv:2108.04662v1` unconditionally in
+This formalization covers all six mathematical sections of `arXiv:2108.04662v2` unconditionally in
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no external
 megatheorems and no unproven conjecture hypotheses:
 
@@ -168,7 +170,7 @@ witnesses in `## Formalization Notes`.
 
 ## Section-to-Module Mapping
 
-| Paper Section (`arXiv:2108.04662v1`) | Lean Module | Key Declarations |
+| Paper Section (`arXiv:2108.04662v2`) | Lean Module | Key Declarations |
 |:--- |:--- |:--- |
 | Section 1 & Eqs. (2.3)–(2.7): Higher-order primes & Theorem 1.1 | `Papers/arxiv_2108_04662/Defs.lean` | `Nat.oneIndexedPrime`, `Nat.primeSubseq`, `Nat.higherOrderPrimeSet`, `Nat.primeOrder`, `Nat.existsUnique_primeIndexPartition`, `Nat.primeIndexSet`, `Nat.primeComplementSet` |
 | Section 2: Alternating set sums, Table 1 lateral sums & Theorem 2.1 | `Papers/arxiv_2108_04662/AlternatingSum.lean` | `Set.partialAlternatingSum`, `Set.alternatingSum`, `Nat.alternatingPrimeClass`, `Nat.primeIndexSet_eq_alternatingSum`, `Nat.primeComplementSet_eq_alternatingSum`, `Nat.primeRowAlternatingSum`, `Nat.primeIndexSet_eq_pos_primeRowAlternatingSum` |

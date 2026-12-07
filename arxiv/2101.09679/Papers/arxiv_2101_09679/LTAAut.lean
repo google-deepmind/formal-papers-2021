@@ -17,7 +17,7 @@ public import Papers.arxiv_2101_09679.BLTA
 # Containment of LTA(2, n) in the Automorphism Group of Decreasing Monomial Codes
 
 This module formalizes the inclusion `LTA(2, n) ⊆ Aut(C)` (Section II-D of Geiselhart et al.,
-*On the Automorphism Group of Polar Codes*, `arXiv:2101.09679v1`, originally due to Bardet et
+*On the Automorphism Group of Polar Codes*, `arXiv:2101.09679v3`, originally due to Bardet et
 al.):
 
 * Elementary translations `x ↦ x + e_k` and lower transvections `x ↦ (I + E_{i,j}) x` (`j < i`)

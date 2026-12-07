@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ivan Y. Tyukin, Alexander N. Gorban,
    Muhammad H. Alkhudaydi, Qinghua Zhou, "Demystification of Few-shot and One-shot Learning",
-   arXiv:2104.12174 (v1), https://arxiv.org/abs/2104.12174, DOI:
+   arXiv:2104.12174 (v2), https://arxiv.org/abs/2104.12174, DOI:
    https://doi.org/10.1109/IJCNN52387.2021.9534395.. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Measure.Real
 /-!
 # High-Dimensional Pairwise Quasi-Orthogonality of Random Samples
 
-Formalization of Lemma 1 and Remark 4 of Section III.B of `arXiv:2104.12174v1`: pairwise
+Formalization of Lemma 1 and Remark 4 of Section III.B of `arXiv:2104.12174v2`: pairwise
 quasi-orthogonality and spherical-shell concentration of $k$ i.i.d. random vectors drawn from a
 bounded-density ball distribution `IsBoundedBallDensityMeasure` (in all three valid scaling
 regimes and under both `Measure.pi` and `ProbabilityTheory.iIndepFun`), together with cosine
@@ -67,7 +67,7 @@ sample cardinality $k(n)$.
 
 ## Source correspondence
 
-- `geomtery_few_shot_learning_v2.tex` (`arXiv:2104.12174v1`):
+- `geomtery_few_shot_learning_v2.tex` (`arXiv:2104.12174v2`):
   - Section III.B, Lemma 1 (`\label{lem:orthogonality}`, lines 319–450):
     `measureReal_quasiOrthogonalEvent_ge_of_le_one`,
     `measureReal_quasiOrthogonal_and_annulus_ge_of_le_one`,

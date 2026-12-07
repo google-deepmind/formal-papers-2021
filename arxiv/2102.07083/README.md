@@ -1,5 +1,7 @@
 # Semicomplete Arithmetic Sequences, Division of Hypercubes, and the Pell Constant
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Zachary Hoelscher, *Semicomplete Arithmetic Sequences, Division of
 Hypercubes, and the Pell Constant*, `arXiv:2102.07083v1` (*The PUMP Journal of Undergraduate
 Research*, 4 (2021), 108–116).

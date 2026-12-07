@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shuo Li, "Zeckendorf expansion, Dirichlet
-   series and infinite series involving the infinite Fibonacci word", arXiv:2106.05672 (v1),
+   series and infinite series involving the infinite Fibonacci word", arXiv:2106.05672 (v2),
    https://arxiv.org/abs/2106.05672. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import TauCeti.Analysis.Meromorphic.Order
 # Golden-Ratio Dirichlet Series, Functional Relations, and Characteristic Multiplier
 
 This module defines the golden-ratio Dirichlet series `F(s)`, `G(s)`, `H(s)`, `I(s)`, `J(s)`,
-and parametric difference series `K_{a,b}^{(i)}(s)` (`i = 0, 1, 2, 3`) from `arXiv:2106.05672v1`,
+and parametric difference series `K_{a,b}^{(i)}(s)` (`i = 0, 1, 2, 3`) from `arXiv:2106.05672v2`,
 proves their absolute convergence and analyticity on `{s | 1 < \mathrm{Re}(s)}`, analyzes the
 characteristic multiplier `1 - 2 β^{-s} + β^{-3s}`, and establishes the exact functional equations
 connecting `F`, `G`, `H`, `I`, and `J` on `{s | 1 < \mathrm{Re}(s)}` in Lean with standard axioms.
@@ -54,7 +54,7 @@ connecting `F`, `G`, `H`, `I`, and `J` on `{s | 1 < \mathrm{Re}(s)}` in Lean wit
 
 ## Formalization Notes
 
-* In Section 4, Eq. (3) (`arXiv:2106.05672v1`, lines 295–297) writes
+* In Section 4, Eq. (3) (`arXiv:2106.05672v2`, lines 295–297) writes
   `F(s) = β^{-s} F(s) + G(s) + δ(1)^{-s}` by summing over `{n ≥ 1 | d(n) = 0}` together with a
   separate `n = 1` term even though `d(1) = 0`, and Eq. (4) (line 303) omits `- δ(1)^{-s}` when
   equating `H(s) - J(s)` with `G(s)`. Consequently Eq. (5) (line 312) and Eq. (7) (line 328) carry

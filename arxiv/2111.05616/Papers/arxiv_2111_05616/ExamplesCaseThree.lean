@@ -21,24 +21,23 @@ import TauCeti.Analysis.InnerProductSpace.SingularValues
 # Linear dHDAE Cases: Case 3 (Index 2), Quasi-Stationary Poroelasticity, and Unstabilized Stokes
 
 Formalization under standard Lean axioms of Section 3 Case 3 (index 2), Example 3.5
-(`\label{ex:poro2}`, `\eqref{eqn:twoField:opMatrixstat}`), and Example 3.6
-(`\label{ex:stokeswostab}`, `\eqref{eqn:stokesstair}`) for Candan Güdücü, Jörg Liesen, Volker
+(equation (3.6)), and Example 3.6
+(equation (3.7)) for Candan Güdücü, Jörg Liesen, Volker
 Mehrmann, and Daniel B. Szyld, *On Non-Hermitian Positive (Semi)Definite Linear Algebraic Systems
-Arising from Dissipative Hamiltonian DAEs* (`arXiv:2111.05616v1`):
+Arising from Dissipative Hamiltonian DAEs* (`arXiv:2111.05616v3`):
 
 1. **Example 3.5**: full row rank of `[D^*  -A]`, `quasiStationaryPoroDHDAE`,
    constructive Householder QR reduction (`exists_staircaseForm_quasiStationaryPoroDHDAE`),
    regularity and index 2 (`isRegular_quasiStationaryPoroDHDAE`,
    `diffIndex_quasiStationaryPoroDHDAE`), and `Fin 1` non-vacuity witness.
-2. **Example 3.6 (`\label{ex:stokeswostab}`, `\eqref{eqn:stokesstair}`)**: dimension inequality
+2. **Example 3.6 (equation (3.7))**: dimension inequality
    `card_le_of_injective_mulVec`, `stokesUnstabDHDAE`, constructive SVD staircase reduction
    (`exists_stokesUnstab_svd_staircase`), regularity and index 2, and `Fin 2 ⊕ Fin 1` witness
    showing `midpointHermPart τ` is never positive definite.
 
 ## Source correspondence
 
-- `GudLMS21_arxiv.tex`: Section 3 Case 3, lines 411--449
-  (excluding `%`-commented `ex:gas` lines 451--510).
+- `glms.tex`: Section 3 Case 3, lines 393--431.
 -/
 
 public section
@@ -238,7 +237,7 @@ private lemma linearIsometryEquiv_to_unitaryMatrix {m : ℕ} {𝕜 : Type*} [RCL
 
 end CaseThreeHelpers
 
-/-! ### 1. Case 3 (index 2) and Example 3.5 (`ex:poro2`, QR staircase reduction) -/
+/-! ### 1. Case 3 (index 2) and Example 3.5 (QR staircase reduction) -/
 
 section CaseThree
 
@@ -247,7 +246,7 @@ variable {I_p I_u 𝕜 : Type*} [Fintype I_p] [DecidableEq I_p] [Fintype I_u] [D
   [RCLike 𝕜]
 
 omit [DecidableEq I_p] [DecidableEq I_u] in
-/-- Full row rank of `[D^*  -A]` (`GudLMS21_arxiv.tex`, line 431) and injectivity of `[D; -A]`. -/
+/-- Full row rank of `[D^*  -A]` (`glms.tex`, line 412) and injectivity of `[D; -A]`. -/
 theorem surjective_mulVec_quasiStationaryPoro_coupling {A : Matrix I_u I_u 𝕜} (hA : A.PosDef)
     (D : Matrix I_p I_u 𝕜) :
     Function.Surjective (Matrix.fromCols Dᴴ (-A)).mulVec ∧
@@ -265,7 +264,7 @@ section Poro2API
 variable {M K : Matrix I_p I_p 𝕜} {A : Matrix I_u I_u 𝕜} (hM : M.PosDef) (hA : A.PosDef)
   (hK : K.PosSemidef) (D : Matrix I_p I_u 𝕜)
 
-/-- **Example 3.5** (`\label{ex:poro2}`, `\eqref{eqn:twoField:opMatrixstat}`, lines 414--433):
+/-- **Example 3.5** (equation (3.6), `glms.tex`, lines 396--415):
 quasi-stationary poroelasticity dHDAE (`Y = 0`) on `(I_p ⊕ I_u) ⊕ I_u`. -/
 def quasiStationaryPoroDHDAE : DHDAESystem ((I_p ⊕ I_u) ⊕ I_u) 𝕜 where
   E := Matrix.fromBlocks3 M 0 0 0 A 0 0 0 0
@@ -289,8 +288,8 @@ theorem quasiStationaryPoroDHDAE_J :
 theorem quasiStationaryPoroDHDAE_R :
     (quasiStationaryPoroDHDAE hM hA hK D).R = Matrix.fromBlocks3 K 0 0 0 0 0 0 0 0 := by rfl
 
-/-- Constructive unitary QR reduction of `quasiStationaryPoroDHDAE` (`\label{ex:poro2}`,
-lines 429--432): uses `Matrix.exists_qr_factorization` on `[D₀; -A₀]` to build an explicit
+/-- Constructive unitary QR reduction of `quasiStationaryPoroDHDAE` (Example 3.5, `glms.tex`,
+lines 411--413): uses `Matrix.exists_qr_factorization` on `[D₀; -A₀]` to build an explicit
 `DHDAESystem.StaircaseForm` with `n₁ = |I_u|`, `n₂ = |I_p|`, `n₃ = 0`, `n₄ = |I_u|`, `n₅ = 0`,
 and upper-triangular `-st.J₁₄`. -/
 theorem exists_staircaseForm_quasiStationaryPoroDHDAE :
@@ -423,8 +422,9 @@ theorem isRegular_quasiStationaryPoroDHDAE :
 theorem diffIndex_quasiStationaryPoroDHDAE :
     (quasiStationaryPoroDHDAE hM hA hK D).diffIndex =
       if 0 < Fintype.card I_u then 2 else 0 := by
-  obtain ⟨st, hn1, -, hn3, -, -, -⟩ := exists_staircaseForm_quasiStationaryPoroDHDAE hM hA hK D
-  rw [st.diffIndex_eq, hn1, hn3]; by_cases hpos : 0 < Fintype.card I_u
+  obtain ⟨st, hn1, -, hn3, -, hn5, -⟩ := exists_staircaseForm_quasiStationaryPoroDHDAE hM hA hK D
+  rw [st.diffIndex_eq (st.isRegular_iff_n₅_eq_zero.mpr hn5), hn1, hn3]
+  by_cases hpos : 0 < Fintype.card I_u
   · simp [hpos]
   · simp [hpos]
 
@@ -450,7 +450,7 @@ theorem exists_quasiStationaryPoroDHDAE_witness :
 
 end Example35QuasiStationaryPoro
 
-/-! ### 2. Example 3.6: Unstabilized Stokes (`ex:stokeswostab`, SVD staircase reduction) -/
+/-! ### 2. Example 3.6: Unstabilized Stokes (SVD staircase reduction) -/
 
 section Example36UnstabilizedStokes
 variable {I_v I_p 𝕜 : Type*} [Fintype I_v] [DecidableEq I_v] [Fintype I_p] [DecidableEq I_p]
@@ -479,7 +479,7 @@ section StokesUnstabAPI
 variable {M A_S A_H : Matrix I_v I_v 𝕜} (hM : M.PosDef) (hAS : A_S = -A_Sᴴ)
   (hAH : (-A_H).PosSemidef) (B : Matrix I_v I_p 𝕜)
 
-/-- **Example 3.6** (`\label{ex:stokeswostab}`, lines 436--449): unstabilized unsteady Stokes /
+/-- **Example 3.6** (`glms.tex`, lines 418--431): unstabilized unsteady Stokes /
 linearized Navier--Stokes dHDAE (`C = 0`) on `I_v ⊕ I_p`. -/
 def stokesUnstabDHDAE : DHDAESystem (I_v ⊕ I_p) 𝕜 where
   E := Matrix.fromBlocks M 0 0 0
@@ -502,9 +502,9 @@ theorem stokesUnstabDHDAE_J :
 theorem stokesUnstabDHDAE_R :
     (stokesUnstabDHDAE hM hAS hAH B).R = Matrix.fromBlocks (-A_H) 0 0 0 := by rfl
 
-/-- **Constructive SVD staircase reduction of `stokesUnstabDHDAE`** (`\label{ex:stokeswostab}`,
-`\eqref{eqn:stokesstair}`, lines 439--446): computes an SVD $B_0^* = U_B [\Sigma\; 0] V_B^*$,
-conjugates `(E, J - R)` via `diag(V_B, U_B)` to `\eqref{eqn:stokesstair}`, and constructs a
+/-- **Constructive SVD staircase reduction of `stokesUnstabDHDAE`** (Example 3.6, equation (3.7),
+`glms.tex`, lines 421--428): computes an SVD $B_0^* = U_B [\Sigma\; 0] V_B^*$,
+conjugates `(E, J - R)` via `diag(V_B, U_B)` to equation (3.7), and constructs a
 `DHDAESystem.StaircaseForm` with `n₁ = |I_p|`, `n₂ = |I_v| - |I_p|`, `n₃ = 0`, `n₄ = |I_p|`,
 `n₅ = 0`. -/
 theorem exists_stokesUnstab_svd_staircase (hB : Function.Injective B.mulVec)
@@ -689,9 +689,10 @@ theorem isRegular_stokesUnstabDHDAE (hB : Function.Injective B.mulVec) :
 /-- Differentiation index of `stokesUnstabDHDAE` (`2` if `Nonempty I_p`, `0` otherwise). -/
 theorem diffIndex_stokesUnstabDHDAE (hB : Function.Injective B.mulVec) :
     (stokesUnstabDHDAE hM hAS hAH B).diffIndex = if 0 < Fintype.card I_p then 2 else 0 := by
-  obtain ⟨st, -, -, -, hn1, -, -, hn3, -⟩ := exists_stokesUnstab_svd_staircase
+  obtain ⟨st, -, -, -, hn1, -, -, hn3, hn5, -⟩ := exists_stokesUnstab_svd_staircase
     hM hAS hAH B hB (Fintype.equivFin I_v).symm (Fintype.equivFin I_p).symm
-  rw [st.diffIndex_eq, hn1, hn3]; by_cases hpos : 0 < Fintype.card I_p
+  rw [st.diffIndex_eq (st.isRegular_iff_n₅_eq_zero.mpr hn5), hn1, hn3]
+  by_cases hpos : 0 < Fintype.card I_p
   · simp [hpos]
   · simp [hpos]
 

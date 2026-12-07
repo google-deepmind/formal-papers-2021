@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Antonios Mitsopoulos, Michael Tsamparlis,
-   "Integrable time-dependent central potentials", arXiv:2111.08624 (v1),
+   "Integrable time-dependent central potentials", arXiv:2111.08624 (v2),
    https://arxiv.org/abs/2111.08624, DOI: https://doi.org/10.1016/j.physleta.2021.127825.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -22,7 +22,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 # Foundations for Time-Dependent Quadratic First Integrals
 
 Foundational definitions and general-dimension (`n`-DOF) direct-method results for conservative
-time-dependent Newtonian systems on `ℝⁿ` (`arXiv:2111.08624v1`):
+time-dependent Newtonian systems on `ℝⁿ` (`arXiv:2111.08624v2`):
 
 1. Coordinate partial derivatives (`timeDeriv`, `coordDeriv`, and velocity-space jet partials
    `jetTimeDeriv`, `jetPosDeriv`, `jetVelDeriv`), trajectory chain rules, and `C²` mixed-partial

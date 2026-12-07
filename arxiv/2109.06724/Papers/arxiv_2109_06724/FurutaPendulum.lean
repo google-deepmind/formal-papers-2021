@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jose Guadalupe Romero, Bowen Yi, "Immersion
    and invariance orbital stabilization of underactuated mechanical systems with collocated
-   pre-feedback", arXiv:2109.06724 (v1), https://arxiv.org/abs/2109.06724. Original paper
+   pre-feedback", arXiv:2109.06724 (v2), https://arxiv.org/abs/2109.06724. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ public import Papers.arxiv_2109_06724.UnderactuatedMechanical
 /-!
 # Furuta Pendulum Benchmark: Mechanical Model, Constructive Design, and Orbital Stabilization
 
-Formalizes Section 5.1 of Romero and Yi (`arXiv:2109.06724v1`) on the Furuta pendulum around its
+Formalizes Section 5.1 of Romero and Yi (`arXiv:2109.06724v2`) on the Furuta pendulum around its
 upright equilibrium `q_u = 0` on `(-π/2, π/2)`.
 
 ## Main declarations
@@ -46,11 +46,11 @@ upright equilibrium `q_u = 0` on `(-π/2, π/2)`.
 
 ## Source correspondence
 
-- Section 5.1 (lines 964–1058) and `\eqref{Ud}` of `arXiv:2109.06724v1`.
+- Section 5.1 (lines 964–1058) and `\eqref{Ud}` of `arXiv:2109.06724v2`.
 
 ## Formalization Notes
 
-- Section 5.1 (`arXiv:2109.06724v1`, lines 990, 1001, 1007–1008): matching `\mathcal{K}'(x₁)` in
+- Section 5.1 (`arXiv:2109.06724v2`, lines 990, 1001, 1007–1008): matching `\mathcal{K}'(x₁)` in
   `\eqref{maths}` for `𝒥 ≠ 1` requires `𝔰 = -𝒥 k₁` (`furutaS`), giving `ρ = -(a₃ / (𝒥 k₁)) sin x₁`
   (`furutaRho`), `m = cos(x₁)^{-2 κ₁}` (`furutaM`), and `U = (a₃ / (𝒥 κ₂)) (cos(x₁)^{-κ₂ / k₁} - 1)`
   (`furutaU`); also `c_{act,uu}(q_u) = -𝒥 a₁ sin q_u ≠ 0`. See `Papers/arxiv_2109_06724/README.md`

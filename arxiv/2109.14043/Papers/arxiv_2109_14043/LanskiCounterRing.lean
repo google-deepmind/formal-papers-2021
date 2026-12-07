@@ -338,8 +338,7 @@ noncomputable def single (u : BWord) (c : ZMod 2) : LanskiAlg :=
 
 @[simp]
 theorem single_toFinsupp (u : BWord) (c : ZMod 2) :
-    (single u c).toFinsupp = Finsupp.single u c := by
-  rfl
+    (single u c).toFinsupp = Finsupp.single u c := by rfl
 
 @[simp]
 theorem single_zero (u : BWord) : single u 0 = 0 := by
@@ -602,12 +601,10 @@ noncomputable instance : AddCommGroup LanskiRing where
   add_comm x y := by apply LanskiRing.ext <;> exact add_comm _ _
 
 @[simp]
-theorem zero_scalar : (0 : LanskiRing).scalar = 0 := by
-  rfl
+theorem zero_scalar : (0 : LanskiRing).scalar = 0 := by rfl
 
 @[simp]
-theorem zero_alg : (0 : LanskiRing).alg = 0 := by
-  rfl
+theorem zero_alg : (0 : LanskiRing).alg = 0 := by rfl
 
 @[simp]
 theorem add_scalar (x y : LanskiRing) : (x + y).scalar = x.scalar + y.scalar := by
@@ -618,12 +615,10 @@ theorem add_alg (x y : LanskiRing) : (x + y).alg = x.alg + y.alg := by
   rfl
 
 @[simp]
-theorem neg_scalar (x : LanskiRing) : (-x).scalar = -x.scalar := by
-  rfl
+theorem neg_scalar (x : LanskiRing) : (-x).scalar = -x.scalar := by rfl
 
 @[simp]
-theorem neg_alg (x : LanskiRing) : (-x).alg = -x.alg := by
-  rfl
+theorem neg_alg (x : LanskiRing) : (-x).alg = -x.alg := by rfl
 
 @[simp]
 theorem sub_scalar (x y : LanskiRing) : (x - y).scalar = x.scalar - y.scalar := by
@@ -700,12 +695,10 @@ noncomputable instance : Ring LanskiRing where
       abel
 
 @[simp]
-theorem one_scalar : (1 : LanskiRing).scalar = 1 := by
-  rfl
+theorem one_scalar : (1 : LanskiRing).scalar = 1 := by rfl
 
 @[simp]
-theorem one_alg : (1 : LanskiRing).alg = 0 := by
-  rfl
+theorem one_alg : (1 : LanskiRing).alg = 0 := by rfl
 
 @[simp]
 theorem mul_scalar (x y : LanskiRing) : (x * y).scalar = x.scalar * y.scalar := by
@@ -728,9 +721,11 @@ theorem ofAlg_mul_ofAlg (a b : LanskiAlg) :
   · simp
 
 @[simp]
-theorem pow_scalar (x : LanskiRing) : ∀ k : ℕ, (x ^ k).scalar = x.scalar ^ k
-  | 0 => rfl
-  | k + 1 => by simp [pow_succ, pow_scalar x k]
+theorem pow_scalar (x : LanskiRing) : ∀ k : ℕ, (x ^ k).scalar = x.scalar ^ k := by
+  intro k
+  induction k with
+  | zero => exact one_scalar
+  | succ k ih => rw [pow_succ, mul_scalar (x ^ k) x, ih, pow_succ]
 
 private theorem ofAlg_pow_support (a : LanskiAlg) :
     ∀ k : ℕ, ((ofAlg a) ^ (k + 1)).scalar = 0 ∧
@@ -859,20 +854,16 @@ noncomputable instance : AddCommGroup TriRing where
   add_comm x y := by apply TriRing.ext <;> exact add_comm _ _
 
 @[simp]
-theorem zero_r11 : (0 : TriRing).r11 = 0 := by
-  rfl
+theorem zero_r11 : (0 : TriRing).r11 = 0 := by rfl
 
 @[simp]
-theorem zero_r12 : (0 : TriRing).r12 = 0 := by
-  rfl
+theorem zero_r12 : (0 : TriRing).r12 = 0 := by rfl
 
 @[simp]
-theorem zero_a21 : (0 : TriRing).a21 = 0 := by
-  rfl
+theorem zero_a21 : (0 : TriRing).a21 = 0 := by rfl
 
 @[simp]
-theorem zero_r22 : (0 : TriRing).r22 = 0 := by
-  rfl
+theorem zero_r22 : (0 : TriRing).r22 = 0 := by rfl
 
 @[simp]
 theorem add_r11 (x y : TriRing) : (x + y).r11 = x.r11 + y.r11 := by
@@ -891,20 +882,16 @@ theorem add_r22 (x y : TriRing) : (x + y).r22 = x.r22 + y.r22 := by
   rfl
 
 @[simp]
-theorem neg_r11 (x : TriRing) : (-x).r11 = -x.r11 := by
-  rfl
+theorem neg_r11 (x : TriRing) : (-x).r11 = -x.r11 := by rfl
 
 @[simp]
-theorem neg_r12 (x : TriRing) : (-x).r12 = -x.r12 := by
-  rfl
+theorem neg_r12 (x : TriRing) : (-x).r12 = -x.r12 := by rfl
 
 @[simp]
-theorem neg_a21 (x : TriRing) : (-x).a21 = -x.a21 := by
-  rfl
+theorem neg_a21 (x : TriRing) : (-x).a21 = -x.a21 := by rfl
 
 @[simp]
-theorem neg_r22 (x : TriRing) : (-x).r22 = -x.r22 := by
-  rfl
+theorem neg_r22 (x : TriRing) : (-x).r22 = -x.r22 := by rfl
 
 @[simp]
 theorem sub_r11 (x y : TriRing) : (x - y).r11 = x.r11 - y.r11 := by
@@ -1044,20 +1031,16 @@ noncomputable instance : Ring TriRing where
       simp only [LanskiRing.ofAlg_add, add_mul]; abel
 
 @[simp]
-theorem one_r11 : (1 : TriRing).r11 = 1 := by
-  rfl
+theorem one_r11 : (1 : TriRing).r11 = 1 := by rfl
 
 @[simp]
-theorem one_r12 : (1 : TriRing).r12 = 0 := by
-  rfl
+theorem one_r12 : (1 : TriRing).r12 = 0 := by rfl
 
 @[simp]
-theorem one_a21 : (1 : TriRing).a21 = 0 := by
-  rfl
+theorem one_a21 : (1 : TriRing).a21 = 0 := by rfl
 
 @[simp]
-theorem one_r22 : (1 : TriRing).r22 = 1 := by
-  rfl
+theorem one_r22 : (1 : TriRing).r22 = 1 := by rfl
 
 @[simp]
 theorem mul_r11 (x y : TriRing) :

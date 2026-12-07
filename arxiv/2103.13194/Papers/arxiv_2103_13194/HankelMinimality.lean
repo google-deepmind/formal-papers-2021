@@ -29,7 +29,7 @@ import TauCeti.Analysis.Matrix.Sqrt
 # Hankel Singular Value Minimality, Bounded-Real Möbius Bounds, and Linear Poroelasticity
 
 This module formalizes three parts of Tobias Breiten and Benjamin Unger, *Passivity preserving
-model reduction via spectral factorization* (`arXiv:2103.13194v1`):
+model reduction via spectral factorization* (`arXiv:2103.13194v3`):
 
 1. **Theorem 3.6 (`thm:HankelSingularValuesSpectralFactor`)**: For a minimal, Hurwitz-stable
    passive system `(A, B, C, D)`, the Hankel singular values of the spectral factor `(A, B, L, M)`
@@ -67,7 +67,7 @@ model reduction via spectral factorization* (`arXiv:2103.13194v1`):
 
 ## Source correspondence
 
-Corresponds to `BreU21.tex` (`arXiv:2103.13194v1`):
+Corresponds to `BreU21.tex` (`arXiv:2103.13194v3`):
 * Section 3, `\label{thm:HankelSingularValuesSpectralFactor}` (lines 791–824):
   `hankelSingularValues`, `thm_HankelSingularValuesSpectralFactor`,
   `thm_HankelSingularValuesSpectralFactor_of_passive`.

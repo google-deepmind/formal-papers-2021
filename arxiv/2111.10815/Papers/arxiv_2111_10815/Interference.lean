@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: F. Baccelli, B. Liu, L. Decreusefond, R.
-   Song, "A User Centric Blockage Model for Wireless Networks", arXiv:2111.10815 (v1),
+   Song, "A User Centric Blockage Model for Wireless Networks", arXiv:2111.10815 (v2),
    https://arxiv.org/abs/2111.10815. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ import TauCeti.Probability.Distributions.Exponential.Basic
 /-!
 # Omnidirectional Cascade Interference and Laplace Functional Equations
 
-Formalizes Sections II.B and III.A of Baccelli–Liu–Decreusefond–Song (`arXiv:2111.10815v1`):
+Formalizes Sections II.B and III.A of Baccelli–Liu–Decreusefond–Song (`arXiv:2111.10815v2`):
 unit-mean Rayleigh fading, `θ`-coverage probability (Eq. (8)), compound-Poisson box interference
 and spatial PPP realization (Eq. (3)), stochastic cascade recursion and `N`-stage realization
 (Eqs. (4)–(5) and (7)), iterative convergence and fixed-point theorem for `Q^{(n)}` (Eq. (6)), and

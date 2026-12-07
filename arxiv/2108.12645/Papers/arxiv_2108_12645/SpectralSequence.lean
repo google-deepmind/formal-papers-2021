@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tobias Ekholm, Piotr Kucharski, Pietro
-   Longhi, "Knot homologies and generalized quiver partition functions", arXiv:2108.12645 (v1),
+   Longhi, "Knot homologies and generalized quiver partition functions", arXiv:2108.12645 (v2),
    https://arxiv.org/abs/2108.12645. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -54,7 +54,7 @@ on symmetrically colored HOMFLY-PT homology models, under standard Lean axioms.
 ## Source correspondence and errata
 
 Formalizes Section 2.4, Sections 3.6.2–3.6.3 (Remarks 3.10 and 3.12), Section 5.2, and Sections
-5.3, 5.3.1, and 5.3.2 of `arXiv:2108.12645v1`. In Section 5.3 (line 2061), replacing `a_{2i+1}` by
+5.3, 5.3.1, and 5.3.2 of `arXiv:2108.12645v2`. In Section 5.3 (line 2061), replacing `a_{2i+1}` by
 `a_{2i}` at the start of a word shifts `n` to `n - d_{2i}` rather than `n - 2 d_{2i}`
 (`spectralDiffDown_deg_shift`); in Section 5.3.2 (lines 2206, 2217, 2229), `(Z_1 + Z_{sl_1})^2`
 carries `Z_{sl_1}^2` (`tildePrSeries_step_two`) and `d_{r, l}` leaves `Z_1^l P_{r - l}`

@@ -34,24 +34,23 @@ tail extension bound used in quantitative cumulant domination.
 
 ## Main declarations
 
-* `Papers.«arxiv-2102.07699».exists_symm_holomorphic_ball` — conjugate-symmetric holomorphic
+* `Papers.arxiv_2102_07699.exists_symm_holomorphic_ball` — conjugate-symmetric holomorphic
   completion of $u - u(c)$ on $B(c, R)$ for real centers $c = \bar{c}$.
-* `Papers.«arxiv-2102.07699».exists_analytic_cumulant_series` — holomorphic completion $G$ of
+* `Papers.arxiv_2102_07699.exists_analytic_cumulant_series` — holomorphic completion $G$ of
   $w \mapsto u(e^w) - u(1)$ on $B(0, R)$ with Taylor coefficients `normalizedCumulant u j`,
   convergent real-part power series, and absolute summability on compact subdisks.
-* `Papers.«arxiv-2102.07699».trigAvg` and `Papers.«arxiv-2102.07699».besTestKernel` — normalized
+* `Papers.arxiv_2102_07699.trigAvg` and `Papers.arxiv_2102_07699.besTestKernel` — normalized
   $[0, 2\pi]$ trigonometric average and nonnegative Fourier test kernel for cumulant isolation.
-* `Papers.«arxiv-2102.07699».bes_term_two_avg_bounds`,
-  `Papers.«arxiv-2102.07699».bes_term_ne_avg_abs_le`,
-  `Papers.«arxiv-2102.07699».bes_term_diag_avg_le`, and
-  `Papers.«arxiv-2102.07699».tail_domination_from_head` — diagonal and off-diagonal trigonometric
+* `Papers.arxiv_2102_07699.bes_term_two_avg_bounds`,
+  `Papers.arxiv_2102_07699.bes_term_ne_avg_abs_le`,
+  `Papers.arxiv_2102_07699.bes_term_diag_avg_le`, and
+  `Papers.arxiv_2102_07699.tail_domination_from_head` — diagonal and off-diagonal trigonometric
   moment bounds and head-to-tail cumulant domination transfer.
 
 ## Source correspondence
 
-Formalizes the holomorphic cumulant series expansion (`\eqref{eq:U-series}`) and the Fourier
-kernel estimates underlying quantitative cumulant domination (`\label{lem:BES}`) in Section 3
-(`\label{sec:Var-and-phi}`) of Michelen and Sahasrabudhe,
+Formalizes the holomorphic cumulant series expansion (Eq. (4)) and the Fourier kernel estimates
+underlying quantitative cumulant domination (Lemma 9) in Section 3 of Michelen and Sahasrabudhe,
 *Anti-concentration of random variables from zero-free regions*, `arXiv:2102.07699`
 (*Discrete Analysis* 2022:13, `DOI: 10.19086/da.38590`).
 

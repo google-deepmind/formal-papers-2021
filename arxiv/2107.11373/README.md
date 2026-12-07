@@ -1,13 +1,15 @@
 # Cardinality-Constrained Structured Data-Fitting Problems
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical theory and structured optimization formulations in
 Zhenan Fan, Huang Fang, and Michael P. Friedlander, *"Cardinality-constrained structured
-data-fitting problems"*, `arXiv:2107.11373v1` (2021-07-23).
+data-fitting problems"*, `arXiv:2107.11373v2` (2021-07-23).
 
 ## Formalization Notes
 
 Notes on mathematical statements and proof steps in Zhenan Fan, Huang Fang, and Michael P.
-Friedlander, *"Cardinality-constrained structured data-fitting problems"*, `arXiv:2107.11373v1`,
+Friedlander, *"Cardinality-constrained structured data-fitting problems"*, `arXiv:2107.11373v2`,
 together with the corresponding counterexample and amended theorem declarations in
 `namespace Papers.arxiv_2107_11373` (all verified under standard Lean axioms).
 
@@ -141,7 +143,7 @@ together with the corresponding counterexample and amended theorem declarations 
 - **Title**: *Cardinality-constrained structured data-fitting problems*
 - **Author(s)**: Zhenan Fan, Huang Fang, Michael P. Friedlander
 - **Copyright**: Copyright © 2021 Zhenan Fan, Huang Fang, Michael P. Friedlander (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.11373 (`arXiv:2107.11373v1`); arXiv math.OC (2021-07-23)
+- **Source**: https://arxiv.org/abs/2107.11373 (`arXiv:2107.11373v2`); arXiv math.OC (2021-07-23)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -154,7 +156,7 @@ axioms, zero megatheorems, and zero conjecture hypotheses.
 
 - **Formalized mathematical content**: Every mathematical definition, optimization formulation,
   table entry, example model, lemma, proposition, theorem, corollary, and appendix proof in
-  Sections 1–6, Section 7.3 (RPCA), and Appendices A–F of `arXiv:2107.11373v1` is formalized,
+  Sections 1–6, Section 7.3 (RPCA), and Appendices A–F of `arXiv:2107.11373v2` is formalized,
   together with concrete counterexamples and adjusted formulations for seven minor mathematical
   adjustments documented in `## Formalization Notes`.
 - **Empirical benchmark boundary**: The empirical Julia benchmark tables and figures in Section 7
@@ -177,7 +179,7 @@ Reusable paper-independent convex-analytic foundations developed alongside this 
 
 ## Module Map (`Papers/arxiv_2107_11373/`)
 
-| Module | Main Contents | Source Sections (`arXiv:2107.11373v1`) |
+| Module | Main Contents | Source Sections (`arXiv:2107.11373v2`) |
 |:--- |:--- |:--- |
 | `Defs.lean` | Main cardinality-constrained problem `(P)`, convex relaxations `(P₁)`–`(P₃)` and duals `(D₁)`–`(D₃)`, weak duality, blanket feasibility (Assumption 3), atomic operator norm `‖M‖_A`, tolerances `ε₁`–`ε₃`, top-`k` polyhedral cones/spans, centrosymmetry, `δ`-nondegeneracy (Definition 7), reduced cone recovery, and stopping criterion | §§1–5, §6.1, Alg. 1 |
 | `CommonAtoms.lean` | Signed canonical unit vectors (`ℓ¹`/`ℓ^∞`) and nonnegative canonical cone (`ℝ^n_+`), support/gauge/cardinality/exposed-face formulas, and Table 1 Row 1 support counterexample | §3 (Table 1 Rows 1–2), §6.1 |

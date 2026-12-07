@@ -1,14 +1,16 @@
 # A General Descent Aggregation Framework for Gradient-based Bi-level Optimization
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical theory of **Bi-level Descent Aggregation (BDA)** from
-`arXiv:2102.07976v1`.
+`arXiv:2102.07976v3`.
 
 ## Formalization Notes
 
 The notes below record two minor statement discrepancies encountered while formalizing
 Risheng Liu, Pan Mu, Xiaoming Yuan, Shangzhi Zeng, and Jin Zhang,
 *"A General Descent Aggregation Framework for Gradient-based Bi-level Optimization"*
-(`arXiv:2102.07976v1`, `bda_final.tex`), together with the
+(`arXiv:2102.07976v3`, `bda_final.tex`), together with the
 corresponding repairs and compiling counterexamples under standard Lean axioms.
 
 ### 1. Theorem 2 (``, `bda_final.tex` lines 323–332): Vanishing Tolerance $\varepsilon_K \to 0$
@@ -77,14 +79,14 @@ corresponding repairs and compiling counterexamples under standard Lean axioms.
 - **Title**: *A General Descent Aggregation Framework for Gradient-based Bi-level Optimization*
 - **Author(s)**: Risheng Liu, Pan Mu, Xiaoming Yuan, Shangzhi Zeng, Jin Zhang
 - **Copyright**: Copyright © 2021 Risheng Liu, Pan Mu, Xiaoming Yuan, Shangzhi Zeng, Jin Zhang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.07976 (`arXiv:2102.07976v1`); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2102.07976 (`arXiv:2102.07976v3`); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Mathematical coverage**: Covers Sections 1–7 of `bda_final.tex` (`arXiv:2102.07976v1`) inside
+- **Mathematical coverage**: Covers Sections 1–7 of `bda_final.tex` (`arXiv:2102.07976v3`) inside
   `namespace Papers.arxiv_2102_07976` on canonical Euclidean spaces
   `EuclideanSpace ℝ (Fin n)` and `EuclideanSpace ℝ (Fin m)`:
   - Optimistic bi-level optimization formulation, lower-level and inner simple bi-level solution
@@ -124,7 +126,7 @@ corresponding repairs and compiling counterexamples under standard Lean axioms.
 
 ## Module Map
 
-| Module | Contents (`bda_final.tex`, `arXiv:2102.07976v1`) |
+| Module | Contents (`bda_final.tex`, `arXiv:2102.07976v3`) |
 |:--- |:--- |
 | `Papers/arxiv_2102_07976/Defs.lean` | Problem formulation (`lowerSolSet`, `lowerOptVal`, `simpleBilevelSolSet`, `optimisticVal`, `approxVal`), USC of $f^*$, `ULObjConvergence`, `LLObjConvergence`, `IsUniformlyLevelBounded`, `Assumption1`, `Assumption2` |
 | `Papers/arxiv_2102_07976/Operators.lean` | `bdaStep`, `bdaIter`, `bdaZUpper`, `bdaZLower`, `bdaOuterStep`, `bdaOneStage`, Baillon–Haddad co-coercivity, nonexpansiveness, strong-convexity contraction, firm nonexpansiveness |

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted from Noam Benson-Tilsen, Samuel Brock, Brandon Faunce, Monish Kumar, Noah Dokko Stein,
    and Joshua Zelinsky, "Total Difference Chromatic Numbers of Regular Infinite Graphs" ("Total
-   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v1 (arXiv:2107.11706),
+   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v3 (arXiv:2107.11706),
    https://arxiv.org/abs/2107.11706 (DOI: 10.2140/involve.2023.16.765).
    Copyright © 2021 the authors. Licensed under Creative Commons Attribution 4.0 International
    (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ and
@@ -17,7 +17,7 @@ public import Papers.arxiv_2107_11706.BoundedDegreeInfinite
 /-!
 # Cartesian Products with Complete Graphs (Theorem 18)
 
-This module formalizes Theorem 18 from Section 4 ("Cloning and hypercubes") of `arXiv:2107.11706v1`
+This module formalizes Theorem 18 from Section 4 ("Cloning and hypercubes") of `arXiv:2107.11706v3`
 under standard Lean axioms (Questions 19 and 20 live in
 `Papers.arxiv_2107_11706.ProductQuestions`):
 
@@ -34,7 +34,7 @@ under standard Lean axioms (Questions 19 and 20 live in
 
 ## Source correspondence
 
-Corresponds to Section 4 (lines 1196–1207) of `arXiv:2107.11706v1`
+Corresponds to Section 4 (lines 1196–1207) of `arXiv:2107.11706v3`
 (`main.tex`):
 - Theorem 18 (lines 1205–1206): `totalDiffChromaticNumber_completeGraph_boxProd_le`,
   `totalDiffChromaticNumber_top_boxProd_le`, `totalDiffChromaticNumber_boxProd_completeGraph_le`.

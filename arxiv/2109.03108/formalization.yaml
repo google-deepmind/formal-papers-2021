@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2109.03108"
     source_category: "arxiv"
     arxiv: "2109.03108"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     doi: "10.22049/CCO.2022.27751.1343"
     venue: "Communications in Combinatorics and Optimization, 2022"
 

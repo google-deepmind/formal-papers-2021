@@ -23,7 +23,8 @@ sources:
     year: 2021
     url: "https://arxiv.org/abs/2109.00464v2"
     source_category: "arxiv"
-    arxiv: "2109.00464v2"
+    arxiv: "2109.00464"
+    arxiv_version: "v2"
     submitted_date: "2021-09-01"
     updated_date: "2021-09-03"
     doi: "10.1093/biomet/asab065"

@@ -21,7 +21,7 @@ import TauCeti.Geometry.Euclidean.Volume.Measure
 
 This module formalizes the horizontal and vertical graph results of Section 3 (`\label{Lipgraph}`)
 and Proposition 4.11 (`main.tex:578`) in Pertti Mattila's *Parabolic rectifiability, tangent planes
-and tangent measures* (`arXiv:2103.16401v2`):
+and tangent measures* (`arXiv:2103.16401v4`):
 
 1. **Horizontal & Euclidean graph correspondences (Remarks 3.2(2)–(3), Prop 4.11)**:
    * `ParabolicSpace.volume_image_t_eq_zero_of_isHorizontalLipschitzGraph`: for $1 \le m \le 2$,

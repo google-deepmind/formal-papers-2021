@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrey Sarantsev, "Optimal Portfolio with
-   Power Utility of Absolute and Relative Wealth", arXiv:2105.08139 (v1),
+   Power Utility of Absolute and Relative Wealth", arXiv:2105.08139 (v2),
    https://arxiv.org/abs/2105.08139. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,9 +18,9 @@ public import Papers.arxiv_2105_08139.WealthProcess
 This module formalizes the quadratic drift, diffusion, and Girsanov Hamiltonian functionals `F`,
 `v`, `G`, and `H = F + G / 2`, the exact completing-the-square decomposition and strict
 concavity bounds under uniform ellipticity, and the unconstrained optimal portfolio `π*` from
-`arXiv:2105.08139v1` (Andrey Sarantsev, "Optimal Portfolio with Power Utility of Absolute and
-Relative Wealth"), Section 2.2 and Section 3.1 (Equations `(259)`–`(294)`), in
-standard Lean axioms.
+`arXiv:2105.08139v2` (Andrey Sarantsev, "Optimal Portfolio with Power Utility of Absolute and
+Relative Wealth"), Section 2.2 (Eq. (4)) and Section 3.1 (Eqs. (17)–(18) and surrounding displays),
+in standard Lean axioms.
 
 ## Main declarations
 
@@ -47,15 +47,15 @@ standard Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2105.08139v1`):
-  Section 2.2 (Equation `(111)`) and Section 3.1 (Equations `(259)`–`(294)`).
+* `main.tex` (`arXiv:2105.08139v2`):
+  Section 2.2 (Eq. (4)) and Section 3.1 (Eqs. (17)–(18) and surrounding displays).
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -77,13 +77,13 @@ def quadDriftSlice {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (g : Fin N → ℝ
       (ρ j ⬝ᵥ g + (1 - ∑ i : Fin N, ρ j i) * r - (1 / 2 : ℝ) * (ρ j ⬝ᵥ A.mulVec (ρ j)))
 
 /-- Definitional formula for `quadDriftSlice`. -/
-@[simp, grind =]
+@[grind =]
 theorem quadDriftSlice_def {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (g : Fin N → ℝ) (r γ : ℝ)
     {k : ℕ} (γBench : Fin k → ℝ) (ρ : Fin k → Fin N → ℝ) (p : Fin N → ℝ) :
     quadDriftSlice A g r γ γBench ρ p =
       (1 - γ) * (p ⬝ᵥ g + (1 - ∑ i : Fin N, p i) * r - (1 / 2 : ℝ) * (p ⬝ᵥ A.mulVec p)) -
         ∑ j : Fin k, γBench j *
-          (ρ j ⬝ᵥ g + (1 - ∑ i : Fin N, ρ j i) * r - (1 / 2 : ℝ) * (ρ j ⬝ᵥ A.mulVec (ρ j))) :=
+          (ρ j ⬝ᵥ g + (1 - ∑ i : Fin N, ρ j i) * r - (1 / 2 : ℝ) * (ρ j ⬝ᵥ A.mulVec (ρ j))) := by
   rfl
 
 /-- Pointwise Girsanov diffusion weight vector
@@ -96,7 +96,7 @@ def quadDiffVecSlice {N : ℕ} (γ : ℝ) {k : ℕ} (γBench : Fin k → ℝ) (�
 @[simp, grind =]
 theorem quadDiffVecSlice_apply {N : ℕ} (γ : ℝ) {k : ℕ} (γBench : Fin k → ℝ)
     (ρ : Fin k → Fin N → ℝ) (p : Fin N → ℝ) (i : Fin N) :
-    quadDiffVecSlice γ γBench ρ p i = (1 - γ) * p i - ∑ j : Fin k, γBench j * ρ j i := rfl
+    quadDiffVecSlice γ γBench ρ p i = (1 - γ) * p i - ∑ j : Fin k, γBench j * ρ j i := by rfl
 
 /-- Pointwise quadratic variation rate $G(\mathbf{p}) = \mathbf{v}(\mathbf{p}) \cdot A
 \mathbf{v}(\mathbf{p})$. -/
@@ -105,11 +105,11 @@ def quadDiffSlice {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (γ : ℝ) {k : ℕ
   quadDiffVecSlice γ γBench ρ p ⬝ᵥ A.mulVec (quadDiffVecSlice γ γBench ρ p)
 
 /-- Definitional formula for `quadDiffSlice`. -/
-@[simp, grind =]
+@[grind =]
 theorem quadDiffSlice_def {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (γ : ℝ) {k : ℕ}
     (γBench : Fin k → ℝ) (ρ : Fin k → Fin N → ℝ) (p : Fin N → ℝ) :
     quadDiffSlice A γ γBench ρ p =
-      quadDiffVecSlice γ γBench ρ p ⬝ᵥ A.mulVec (quadDiffVecSlice γ γBench ρ p) := rfl
+      quadDiffVecSlice γ γBench ρ p ⬝ᵥ A.mulVec (quadDiffVecSlice γ γBench ρ p) := by rfl
 
 /-- Pointwise Girsanov Hamiltonian $H(\mathbf{p}) = F(\mathbf{p}) + \frac{1}{2} G(\mathbf{p})$. -/
 def quadHamiltonianSlice {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (g : Fin N → ℝ) (r γ : ℝ)
@@ -117,11 +117,11 @@ def quadHamiltonianSlice {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (g : Fin N �
   quadDriftSlice A g r γ γBench ρ p + (1 / 2 : ℝ) * quadDiffSlice A γ γBench ρ p
 
 /-- Definitional formula for `quadHamiltonianSlice`. -/
-@[simp, grind =]
+@[grind =]
 theorem quadHamiltonianSlice_def {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (g : Fin N → ℝ) (r γ : ℝ)
     {k : ℕ} (γBench : Fin k → ℝ) (ρ : Fin k → Fin N → ℝ) (p : Fin N → ℝ) :
     quadHamiltonianSlice A g r γ γBench ρ p =
-      quadDriftSlice A g r γ γBench ρ p + (1 / 2 : ℝ) * quadDiffSlice A γ γBench ρ p := rfl
+      quadDriftSlice A g r γ γBench ρ p + (1 / 2 : ℝ) * quadDiffSlice A γ γBench ρ p := by rfl
 
 private lemma dotProduct_mulVec_symm {N : ℕ} {A : Matrix (Fin N) (Fin N) ℝ} (hSymm : A.IsSymm)
     (u v : Fin N → ℝ) : u ⬝ᵥ A.mulVec v = v ⬝ᵥ A.mulVec u := by
@@ -257,7 +257,7 @@ theorem terminalDriftTerm_apply {N M : ℕ} (mkt : ContinuousMarket N M) {k : �
     (γ : ℝ) (γBench : Fin k → ℝ) (ρ : Fin k → ℝ≥0 → Fin N → ℝ)
     (s : ℝ≥0) (p : Fin N → ℝ) :
     terminalDriftTerm mkt γ γBench ρ s p =
-      quadDriftSlice (mkt.cov s) (mkt.drift s) (mkt.rate s) γ γBench (fun j ↦ ρ j s) p := rfl
+      quadDriftSlice (mkt.cov s) (mkt.drift s) (mkt.rate s) γ γBench (fun j ↦ ρ j s) p := by rfl
 
 /-- Time-indexed Girsanov diffusion weight vector $\mathbf{v}(s, \mathbf{p})$. -/
 def terminalDiffVector {k N : ℕ} (γ : ℝ) (γBench : Fin k → ℝ) (ρ : Fin k → ℝ≥0 → Fin N → ℝ)
@@ -268,7 +268,7 @@ def terminalDiffVector {k N : ℕ} (γ : ℝ) (γBench : Fin k → ℝ) (ρ : Fi
 @[simp, grind =]
 theorem terminalDiffVector_apply {k N : ℕ} (γ : ℝ) (γBench : Fin k → ℝ)
     (ρ : Fin k → ℝ≥0 → Fin N → ℝ) (s : ℝ≥0) (p : Fin N → ℝ) (i : Fin N) :
-    terminalDiffVector γ γBench ρ s p i = (1 - γ) * p i - ∑ j : Fin k, γBench j * ρ j s i :=
+    terminalDiffVector γ γBench ρ s p i = (1 - γ) * p i - ∑ j : Fin k, γBench j * ρ j s i := by
   rfl
 
 /-- Time-indexed quadratic variation rate $G(s, \mathbf{p})$. -/
@@ -283,7 +283,7 @@ theorem terminalDiffTerm_apply {N M : ℕ} (mkt : ContinuousMarket N M) {k : ℕ
     (γ : ℝ) (γBench : Fin k → ℝ) (ρ : Fin k → ℝ≥0 → Fin N → ℝ)
     (s : ℝ≥0) (p : Fin N → ℝ) :
     terminalDiffTerm mkt γ γBench ρ s p =
-      quadDiffSlice (mkt.cov s) γ γBench (fun j ↦ ρ j s) p := rfl
+      quadDiffSlice (mkt.cov s) γ γBench (fun j ↦ ρ j s) p := by rfl
 
 /-- Time-indexed Girsanov Hamiltonian $H(s, \mathbf{p}) = F(s, \mathbf{p}) +
 \frac{1}{2} G(s, \mathbf{p})$. -/
@@ -299,7 +299,7 @@ theorem terminalHamiltonian_apply {N M : ℕ} (mkt : ContinuousMarket N M) {k : 
     (s : ℝ≥0) (p : Fin N → ℝ) :
     terminalHamiltonian mkt γ γBench ρ s p =
       quadHamiltonianSlice (mkt.cov s) (mkt.drift s) (mkt.rate s) γ γBench (fun j ↦ ρ j s) p :=
-  rfl
+  by rfl
 
 /-- Explicit optimal portfolio from Theorem 1:
 $\pi^*(s) = \frac{1}{\gamma}\mathbf{A}^{-1}(s)[\mathbf{g}(s) - r(s)\mathbf{1}]
@@ -315,7 +315,7 @@ theorem optimalTerminalPortfolio_def {N M : ℕ} (mkt : ContinuousMarket N M) {k
     (γ : ℝ) (γBench : Fin k → ℝ) (ρ : Fin k → ℝ≥0 → Fin N → ℝ) :
     optimalTerminalPortfolio mkt γ γBench ρ = fun s i ↦
       (1 / γ) * ((mkt.cov s)⁻¹.mulVec (fun l ↦ mkt.drift s l - mkt.rate s)) i -
-        (1 / γ) * ∑ j : Fin k, γBench j * ρ j s i := rfl
+        (1 / γ) * ∑ j : Fin k, γBench j * ρ j s i := by rfl
 
 /-- Pointwise evaluation of `optimalTerminalPortfolio`. -/
 @[simp, grind =]
@@ -324,14 +324,14 @@ theorem optimalTerminalPortfolio_apply {N M : ℕ} (mkt : ContinuousMarket N M) 
     (s : ℝ≥0) (i : Fin N) :
     optimalTerminalPortfolio mkt γ γBench ρ s i =
       (1 / γ) * ((mkt.cov s)⁻¹.mulVec (fun l ↦ mkt.drift s l - mkt.rate s)) i -
-        (1 / γ) * ∑ j : Fin k, γBench j * ρ j s i := rfl
+        (1 / γ) * ∑ j : Fin k, γBench j * ρ j s i := by rfl
 
 /-- Uniform entrywise bound on `(mkt.cov s)⁻¹` from uniform ellipticity. -/
 theorem abs_inv_cov_entry_le {N M : ℕ} (mkt : ContinuousMarket N M) (s : ℝ≥0) (i l : Fin N) :
     |(mkt.cov s)⁻¹ i l| ≤ mkt.ellipticityConst⁻¹ := by
   let e : Fin N → ℝ := Pi.single l 1
   have hle := dotProduct_self_inv_mulVec_le (mkt.cov_isSymm s) mkt.ellipticityConst_pos
-    (mkt.uniformElliptic s) e
+    (fun x ↦ by rw [ContinuousMarket.cov_def]; exact mkt.uniformElliptic s x) e
   have hmul_eq : (mkt.cov s)⁻¹.mulVec e i = (mkt.cov s)⁻¹ i l := by
     simp [Matrix.mulVec, dotProduct, e, Pi.single_apply]
   have hy_sq : ((mkt.cov s)⁻¹ i l) ^ 2 ≤ ((mkt.cov s)⁻¹.mulVec e) ⬝ᵥ ((mkt.cov s)⁻¹.mulVec e) := by
@@ -351,6 +351,7 @@ theorem isDeterministicBoundedPortfolio_optimalTerminalPortfolio {N M : ℕ}
     (mkt : ContinuousMarket N M) {k : ℕ} (γ : ℝ) (γBench : Fin k → ℝ)
     {ρ : Fin k → ℝ≥0 → Fin N → ℝ} (hρ : ∀ j : Fin k, IsDeterministicBoundedPortfolio N (ρ j)) :
     IsDeterministicBoundedPortfolio N (optimalTerminalPortfolio mkt γ γBench ρ) := by
+  rw [isDeterministicBoundedPortfolio_iff]
   refine ⟨fun i ↦ ?_, ?_⟩
   · have hinv : Measurable (fun s ↦ (mkt.cov s)⁻¹) :=
       measurable_inv_of_posDef mkt.measurable_cov mkt.cov_posDef
@@ -361,11 +362,12 @@ theorem isDeterministicBoundedPortfolio_optimalTerminalPortfolio {N M : ℕ}
         ((measurable_pi_apply l).comp ((measurable_pi_apply i).comp hinv)).mul
           (((measurable_pi_apply l).comp mkt.measurable_drift).sub mkt.measurable_rate)
     have hbench : Measurable (fun s ↦ ∑ j : Fin k, γBench j * ρ j s i) :=
-      Finset.measurable_sum Finset.univ fun j _ ↦ ((hρ j).1 i).const_mul (γBench j)
+      Finset.measurable_sum Finset.univ fun j _ ↦
+        (((isDeterministicBoundedPortfolio_iff _ _).mp (hρ j)).1 i).const_mul (γBench j)
     exact (hmul.const_mul (1 / γ)).sub (hbench.const_mul (1 / γ))
   · obtain ⟨Cg, hCg⟩ := mkt.bounded_drift
     obtain ⟨Cr, hCr⟩ := mkt.bounded_rate
-    choose Cρ hCρ using fun j : Fin k ↦ (hρ j).2
+    choose Cρ hCρ using fun j : Fin k ↦ ((isDeterministicBoundedPortfolio_iff _ _).mp (hρ j)).2
     let Cg' := max 0 Cg
     let Cr' := max 0 Cr
     let Cρ' := fun j : Fin k ↦ max 0 (Cρ j)
@@ -403,14 +405,13 @@ theorem isDeterministicBoundedPortfolio_optimalTerminalPortfolio {N M : ℕ}
           |1 / γ| * ∑ j : Fin k, |γBench j| * Cρ' j := by
           gcongr
 
-/-- The optimal terminal portfolio lifted to `MultiWienerSpace (Fin M)` is a bounded
-portfolio. -/
+/-- The optimal terminal portfolio lifted to an arbitrary filtration `ℱ` is a bounded portfolio. -/
 theorem isBoundedPortfolio_optimalTerminalPortfolio {N M : ℕ}
+    {Ω : Type*} {mΩ : MeasurableSpace Ω} (ℱ : Filtration ℝ≥0 mΩ)
     (mkt : ContinuousMarket N M) {k : ℕ} (γ : ℝ) (γBench : Fin k → ℝ)
     {ρ : Fin k → ℝ≥0 → Fin N → ℝ} (hρ : ∀ j : Fin k, IsDeterministicBoundedPortfolio N (ρ j)) :
-    IsBoundedPortfolio N
-      (fun s (_ : MultiWienerSpace (Fin M)) ↦ optimalTerminalPortfolio mkt γ γBench ρ s) :=
-  (isDeterministicBoundedPortfolio_optimalTerminalPortfolio mkt γ γBench hρ).isBoundedPortfolio
+    IsBoundedPortfolio ℱ N (fun s (_ : Ω) ↦ optimalTerminalPortfolio mkt γ γBench ρ s) :=
+  (isDeterministicBoundedPortfolio_optimalTerminalPortfolio mkt γ γBench hρ).isBoundedPortfolio ℱ
 
 /-- Pointwise Lagrangian equation for `optimalTerminalPortfolio`: for any `p : Fin N → ℝ`,
 `p - optimalTerminalPortfolio mkt γ γBench ρ s` is orthogonal to the unconstrained Lagrangian

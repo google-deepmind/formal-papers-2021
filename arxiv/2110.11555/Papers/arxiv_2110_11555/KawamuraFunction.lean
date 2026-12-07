@@ -20,7 +20,7 @@ import Mathlib.Analysis.Normed.Group.InfiniteSum
 # Kawamura's Function, Functional Equation, Oddness, and Nowhere Differentiability
 
 This module formalizes the second half of Section 2 of Dalaklis, Kawamura, Mathis, and Paizanis
-(`arXiv:2110.11555v1`), establishing:
+(`arXiv:2110.11555v2`), establishing:
 
 1. **Sawtooth generator $\Phi(x)$ and Kawamura's function $K(x)$**: the $1$-periodic sawtooth
    function `phiSawtooth` ($\Phi(x) = 3x$ on $[0, 1/3]$, $3(1 - 2x)$ on $[1/3, 2/3]$,
@@ -50,7 +50,7 @@ This module formalizes the second half of Section 2 of Dalaklis, Kawamura, Mathi
 
 ## Source correspondence
 
-* `Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v1`):
+* `Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v2`):
   * `` & `` — `phiSawtooth`, `kawamuraFun`,
     `kawamuraFun_functional_eq`, `hasDerivAt_okamotoFun_kawamuraFun`
   * `` — `yamagutiHataSeries`, `yamaguti_hata_unique_bounded_solution`

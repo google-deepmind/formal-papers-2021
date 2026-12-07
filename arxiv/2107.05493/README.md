@@ -1,5 +1,7 @@
 # Integrating an Automated Prover for Projective Geometry as a New Tactic in the Coq Proof Assistant (`arXiv:2107.05493`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical foundations, rank-space axiomatization, synthetic-vs-combinatorial incidence equivalence, statement-translation and point-reordering soundness, `Bip` rank-interval saturation engine, and concrete example theorems from Nicolas Magaud, *Integrating an Automated Prover for Projective Geometry as a New Tactic in the Coq Proof Assistant* (`arXiv:2107.05493`, PxTP 2021).
 
 All definitions and theorems are proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s, reusing canonical `Mathlib` and `PaperLib` matroid and projective-geometry carriers (`Matroid`, `Matroid.rk`, `Matroid.ofSubmodularRank`, `Matroid.vectorMatroid`, `Projectivization`).
@@ -9,7 +11,7 @@ All definitions and theorems are proved unconditionally under standard Lean axio
 - **Title**: *Integrating an Automated Prover for Projective Geometry as a New Tactic in the Coq Proof Assistant*
 - **Author(s)**: Nicolas Magaud
 - **Copyright**: Copyright © 2021 Nicolas Magaud (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.05493 (`arXiv:2107.05493`); DOI: https://doi.org/10.4204/EPTCS.336.4
+- **Source**: https://arxiv.org/abs/2107.05493 (`arXiv:2107.05493v1`); DOI: https://doi.org/10.4204/EPTCS.336.4
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

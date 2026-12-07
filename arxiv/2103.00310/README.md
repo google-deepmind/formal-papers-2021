@@ -1,5 +1,7 @@
 # Alternative Proof of Upper Bound for Spanning Trees in a Graph (`arXiv:2103.00310v3`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of K. V. Chelpanov, *"Alternative proof of upper bound for spanning trees in a graph"* (`arXiv:2103.00310v3`), verifying every definition, lemma, proposition, theorem, statement, corollary, remark, and proof in `main.tex` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes

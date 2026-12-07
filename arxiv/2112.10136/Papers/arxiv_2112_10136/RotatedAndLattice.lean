@@ -16,13 +16,13 @@ public import Papers.arxiv_2112_10136.MainResults
 import Mathlib.Analysis.PSeries
 
 /-!
-# Sampled Gabor Phase Retrieval: Rotated Frames and Rectangular Lattices (`arXiv:2112.10136v1`)
+# Sampled Gabor Phase Retrieval: Rotated Frames and Rectangular Lattices (`arXiv:2112.10136v4`)
 
 Formalization of Theorem 3.2 (`thm:generalised_main_thm`, Section 3) and Theorem 1.1
 (`thm:simplemaintheorem`, Section 1), together with joint non-vacuity and critical-density
 sharpness witnesses, for:
 - Matthias Wellershoff, *Injectivity of sampled Gabor phase retrieval in spaces with general
-  integrability conditions*, J. Math. Anal. Appl. 530 (2024), 127692, `arXiv:2112.10136v1`
+  integrability conditions*, J. Math. Anal. Appl. 530 (2024), 127692, `arXiv:2112.10136v4`
   (source distributed under CC BY 4.0).
 
 ## Main declarations
@@ -826,7 +826,7 @@ theorem nonvacuity_simple_main_theorem :
     hF_ne0, hG_ne0, hnot_pe, hdiff⟩
 
 /-- Disproof of the literal printed statement of Theorem 3.2 (`thm:generalised_main_thm`,
-`arXiv:2112.10136v1`, line 629) under all standing hypotheses: at `B = 1`, `θ = π / 4`,
+`arXiv:2112.10136v4`, line 629) under all standing hypotheses: at `B = 1`, `θ = π / 4`,
 `X = (1 / 5) • ℤ` (a uniqueness set for `PW_2^1`), and `Ω = ℕ` (`∑ n⁻¹ = ∞`), there exist
 distributions `f, g` belonging to `𝓕_{π/4} L^p([-1, 1])` for **every** `1 ≤ p ≤ ∞` such that
 `‖𝒢f(u)‖ = ‖𝒢g(u)‖` for all `u ∈ R_{π/4}(Ω × X)`, yet `¬ PhaseEquiv f g`. -/

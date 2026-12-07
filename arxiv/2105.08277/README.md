@@ -1,6 +1,8 @@
 # Asymmetric Circular Graph with Hosoya Index and Negative Continued Fractions
 
-Lean 4 formalization of `arXiv:2105.08277v1` (*Carpathian Math. Publ.* 10 (2021), No. 3, 608–618),
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of `arXiv:2105.08277v2` (*Carpathian Math. Publ.* 10 (2021), No. 3, 608–618),
 verified under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero
 external megatheorems and zero unproved conjecture hypotheses.
 
@@ -8,7 +10,7 @@ external megatheorems and zero unproved conjecture hypotheses.
 
 The notes below record statement discrepancies and typographical notes encountered while formalizing
 Takao Komatsu, *"Asymmetric Circular Graph with Hosoya Index and Negative Continued Fractions"*
-(`arXiv:2105.08277v1`, `main.tex`), together with their Lean 4
+(`arXiv:2105.08277v2`, `main.tex`), together with their Lean 4
 counterexamples on finite loopless multigraphs and amended statements proved under standard Lean
 axioms.
 
@@ -116,7 +118,7 @@ the exact Hosoya index and root-deleted denominator at every spine index `0 ≤ 
 - **Title**: *Asymmetric Circular Graph with Hosoya Index and Negative Continued Fractions*
 - **Author(s)**: Takao Komatsu
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2105.08277 (`arXiv:2105.08277v1` / `arXiv:2105.08277`); Carpathian Math. Publ. 10 (2021), No.3, 608--618
+- **Source**: https://arxiv.org/abs/2105.08277 (`arXiv:2105.08277v2` / `arXiv:2105.08277`); Carpathian Math. Publ. 10 (2021), No.3, 608--618
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -124,7 +126,7 @@ the exact Hosoya index and root-deleted denominator at every spine index `0 ≤ 
 ## Scope
 
 Every compiled definition, lemma, theorem, remark transformation, worked chemical/crystal example,
-and proof step in `main.tex` (`arXiv:2105.08277v1`) is formalized on
+and proof step in `main.tex` (`arXiv:2105.08277v2`) is formalized on
 Mathlib's canonical `Graph` multigraph and `SimpleGraph` carriers under **standard Lean axioms**
 (`propext`, `Classical.choice`, `Quot.sound`). Statement discrepancies in Lemma 2(2) and Lemma 3
 (together with two minor typographical notes in Section 4's worked illustrations) are documented

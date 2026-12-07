@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ritajit Majumdar, Dhiraj Madan, Debasmita
    Bhoumik, Dhinakaran Vinayagamurthy, Shesha S. Raghunathan, Susmita Sur-Kolay, "Optimizing Ansatz
-   Design in QAOA for Max-cut", arXiv:2106.02812v1, https://arxiv.org/abs/2106.02812v1. Original
+   Design in QAOA for Max-cut", arXiv:2106.02812v4, https://arxiv.org/abs/2106.02812v4. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -44,7 +44,9 @@ Vinayagamurthy, Raghunathan, and Sur-Kolay, *Optimizing Ansatz Design in QAOA fo
   `n - 2` (`dfs_depth_bound_increase`), threshold equivalence `dfs_useful_lambda_iff`, asymptotic
   limit `lambda_threshold_tendsto_one`, sufficiency of `λ ≥ 1` (`dfs_useful_of_one_le_lambda`),
   verification of the four IBM Quantum devices in Table 1 (`ibm_devices_satisfy_dfs_threshold`),
-  and a joint intended-domain non-vacuity witness (`joint_nonvacuity_witness_c4`).
+  and a joint intended-domain non-vacuity witness (`joint_nonvacuity_witness_c4`). Formalizes the
+  authors' updated Vizing-layer derivation (`main.tex:485–527`), replacing the erroneous
+  ceiling-depth formulas printed in `arXiv:2106.02812v4`.
 -/
 
 public section
@@ -304,7 +306,9 @@ theorem edgeColorable_sdiff_spanningTree (G T : SimpleGraph V)
 /-- **Eq. (14) (`eq:cond2`, `main.tex:496`)**: difference between the worst-case DFS edge-layer
 depth bound `(n - 1) + Δ` and the Vizing edge-coloring depth bound `Δ + 1` is `n - 2`; likewise
 the CNOT-layer bound increase vs edge-coloring-optimized `(1 + 2Δ)` is `n - 2`, and vs traditional
-`(2Δ + 2)` is `n - 3 ≤ n - 2`. -/
+`(2Δ + 2)` is `n - 3 ≤ n - 2`. (Replaces the erroneous `arXiv:2106.02812v4` ceiling-depth
+formula `n - 1 + ⌈(m - n + 1)/Δ⌉ - ⌈m/(Δ + 1)⌉`, which underestimated residual triangle layers
+such as `K₄`.) -/
 theorem dfs_depth_bound_increase (n Δ : ℕ) (hn : 2 ≤ n) :
     ((n - 1) + Δ) - (Δ + 1) = n - 2 ∧
     ((n - 1) + 2 * Δ) - (1 + 2 * Δ) = n - 2 ∧
@@ -313,7 +317,9 @@ theorem dfs_depth_bound_increase (n Δ : ℕ) (hn : 2 ≤ n) :
   omega
 
 /-- **Eq. (15) (`eq:condition`, `main.tex:501–504`)**: for every `n ≥ 2`, the depth-vs-CNOT
-trade-off inequality `n - 2 ≤ λ · (n - 1)` is equivalent to `(n - 2) / (n - 1) ≤ λ`. -/
+trade-off inequality `n - 2 ≤ λ · (n - 1)` is equivalent to `(n - 2) / (n - 1) ≤ λ`. (Formalizes
+the authors' updated Vizing-layer threshold, replacing `arXiv:2106.02812v4`'s erroneous ceiling
+inequality `n ≥ 1 + m/((Δ + 1)(Δ(λ - 1) + 1))`.) -/
 theorem dfs_useful_lambda_iff {n : ℕ} (hn : 2 ≤ n) (lam : ℝ) :
     ((n - 2 : ℕ) : ℝ) ≤ lam * ((n - 1 : ℕ) : ℝ) ↔
       ((n : ℝ) - 2) / ((n : ℝ) - 1) ≤ lam := by

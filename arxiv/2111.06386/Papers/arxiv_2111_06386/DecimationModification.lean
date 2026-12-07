@@ -1053,6 +1053,7 @@ theorem DecimationGoodCode_def {M : Type*} [MeasurableSpace M] [MeasurableSingle
         (2 * (n : ℝ) + 1 / (2 * Real.sqrt ((n : ℝ) * ρDec))) *
           Real.exp (-(1 - γ) / 8 * (overlayBlockSize K n : ℝ) *
             (targetedAuthExponentParam ρDec ρDelta ρAdv δ K γ) ^ 2)) := by
+  show DecimationGoodCode H ρDec ρDelta ρAdv δ γ K f t MDagger = _
   unfold DecimationGoodCode; rfl
 
 /-- Finset of decimated message subsets of size `β` satisfying `DecimationGoodCode`. -/
@@ -1073,7 +1074,8 @@ theorem mem_decimationGoodSubsets {M : Type*} [MeasurableSpace M] [MeasurableSin
       MDagger ∈ (Finset.univ : Finset M).powersetCard β ∧
       DecimationGoodCode H ρDec ρDelta ρAdv δ γ K f t MDagger := by
   classical
-  unfold decimationGoodSubsets
+  change MDagger ∈ ((Finset.univ : Finset M).powersetCard β).filter
+    (fun MDagger : Finset M ↦ DecimationGoodCode H ρDec ρDelta ρAdv δ γ K f t MDagger) ↔ _
   exact Finset.mem_filter
 
 /-- Conditional on any shift realization `t` satisfying the Code Modification 1 full-detector

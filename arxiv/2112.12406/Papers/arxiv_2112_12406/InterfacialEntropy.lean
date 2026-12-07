@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amrita Ghosh, Barbara Niethammer, Juan J.
    L. Velazquez, "Revisiting Shikhmurzaev's approach to the contact line problem",
-   arXiv:2112.12406 (v1), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
+   arXiv:2112.12406 (v4), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,7 +23,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 Tangential/normal surface symmetric-gradient and divergence splittings, exact interfacial entropy
 production derivations on liquid-adjacent (`Σ₁, Σ₂`) and gas-solid (`Σ₃`) interfaces, exact
 algebraic discrepancy formulas against source equations `(2.50)`–`(2.51)`, and curved circular-
-cylinder Weingarten/mean-curvature witnesses and errata counterexamples (`arXiv:2112.12406v1`,
+cylinder Weingarten/mean-curvature witnesses and errata counterexamples (`arXiv:2112.12406v4`,
 Section 2.3.1), proved under standard Lean axioms.
 
 ## Main declarations
@@ -51,12 +51,11 @@ Section 2.3.1), proved under standard Lean axioms.
 
 ## Source correspondence
 
-* `new.tex`, Section 2.3.1 (`\label{25.}`,
-  lines 610–628).
+* `Revision_new.tex`, Section 2.3.1 (`(2.50)`–`(2.51)`, lines 618–634).
 
 ## Formalization Notes
 
-* Equations `(2.50)`–`(2.51)` (`\label{25.}`, lines 617–624) write `D v^s_{i,τ}`
+* Equations `(2.50)`–`(2.51)` (lines 625–632) write `D v^s_{i,τ}`
   in place of `D v^s_i = D v^s_{i,τ} + v^s_{i,n} D n_i` (omitting Weingarten normal-speed coupling
   `v^s_{i,n} T⁻¹ ⟪S̃^s_i, D n_i⟫_ℝ`), and `(2.50)` omits
   `-(2T)⁻¹ ρ^L (v^L_n - v^s_{i,n}) |v^L - v^s_i|²`
@@ -283,7 +282,7 @@ theorem liquidInterfaceEntropyProductionExact_def :
         (T x)⁻¹ * dotProduct (tangentialComp ((SL - Sξ) *ᵥ nField x) (nField x))
           (tangentialComp (vs x - (2 : ℝ)⁻¹ • (vL + vξ)) (nField x)) := by rfl
 
-/-- Exact source text of `(2.50)` (`\label{25.}`, lines 617–619). -/
+/-- Exact source text of `(2.50)` (lines 625–627). -/
 def liquidInterfaceEntropyProductionSource : ℝ :=
   dotProduct (Jqs x) (TangentialCalculus.scalarTangentialGrad (nField x) (fun y ↦ (T y)⁻¹) x) +
     (T x)⁻¹ * ⟪surfaceTracelessStress (nField x) (Ss x), surfaceSymmGrad (nField x) vτ x⟫_ℝ +
@@ -387,7 +386,7 @@ theorem gasSolidInterfaceEntropyProductionExact_def :
         (T x)⁻¹ * dotProduct (tangentialComp ((SG - SS) *ᵥ nField x) (nField x))
           (tangentialComp (vs x - (2 : ℝ)⁻¹ • (vG + vS)) (nField x)) := by rfl
 
-/-- Exact source text of `(2.51)` (`\label{25...}`, lines 623–624). -/
+/-- Exact source text of `(2.51)` (lines 631–632). -/
 def gasSolidInterfaceEntropyProductionSource : ℝ :=
   dotProduct (Jqs x) (TangentialCalculus.scalarTangentialGrad (nField x) (fun y ↦ (T y)⁻¹) x) +
     (T x)⁻¹ * ⟪surfaceTracelessStress (nField x) (Ss x), surfaceSymmGrad (nField x) vτ x⟫_ℝ +

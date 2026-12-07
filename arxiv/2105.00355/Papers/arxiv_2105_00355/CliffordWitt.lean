@@ -27,7 +27,7 @@ This module formalizes the complexified Clifford algebra $\mathbb{C} \otimes \ma
 its numbered generators and Witt nilpotent basis for signature $(n + 1, n + 1)$, the four-component
 $\mathcal{C}\ell_{1,1} \otimes \mathcal{C}\ell_{n,n}$ ansatz decomposition, and the $\dagger$-norm
 Hilbert space structure from Section 2.1 of Nelson Faustino, *On fractional semidiscrete Dirac
-operators of Lévy-Leblond type* (`arXiv:2105.00355v1`), under standard Lean axioms.
+operators of Lévy-Leblond type* (`arXiv:2105.00355v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -58,7 +58,7 @@ operators of Lévy-Leblond type* (`arXiv:2105.00355v1`), under standard Lean axi
 
 ## Formalization Notes
 
-* Section 2.1 (`LevyLeblond_Preprint.tex:326-327`, `arXiv:2105.00355v1`) writes that
+* Section 2.1 (`LevyLeblond_Preprint.tex:326-327`, `arXiv:2105.00355v2`) writes that
   $\mathbf{a}^\dagger \mathbf{a} = \mathbf{a}\mathbf{a}^\dagger$ is a non-negative real number and
   sets $\|\mathbf{a}\| := \sqrt{\mathbf{a}^\dagger \mathbf{a}}$. For the 1-vector
   $\mathbf{a} = \mathbf{e}_0 + \mathbf{e}_{n+1}$, `dagConj_mul_self_counterexample` shows

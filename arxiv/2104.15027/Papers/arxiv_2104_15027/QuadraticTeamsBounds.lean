@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lorenzo Miretti, Emil Björnson, David
    Gesbert, "Team MMSE Precoding with Applications to Cell-free Massive MIMO", arXiv:2104.15027
-   (v1), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
+   (v2), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -30,7 +30,7 @@ import TauCeti.Topology.Instances.Matrix
 
 Necessity of linear stationarity (`lem:necessity`), repaired sufficiency (`lem:sufficiency`),
 repaired `th:quadratic_teams_new`, unconditional `th:quadratic_teams`, and repaired `lem:bound`
-for `arXiv:2104.15027v1`.
+for `arXiv:2104.15027v2`.
 
 ## Main declarations
 
@@ -270,8 +270,8 @@ theorem personByPersonOptimal_of_isTeamOptimal {μ : Measure Ω}
   · simpa [hjl] using isTeamPrecoder_iff.mp ht_star.1 j
 
 /-- Unconditional necessity of linear stationarity (`IsStationaryLinear`,
-`\eqref{eq:stationary_evaluated}`) for globally optimal team precoders
-(`ms.tex:566-591`, `\label{lem:necessity}`). -/
+Eq. (9)) for globally optimal team precoders
+(Lemma 6, `ms.tex:566-591`). -/
 theorem isStationaryLinear_of_isTeamOptimal {μ : Measure Ω} [IsProbabilityMeasure μ]
     {S : ∀ l, Ω → α l} (hS : ∀ l, Measurable (S l))
     {H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ} {P : ℝ}
@@ -635,7 +635,7 @@ theorem hasBlockGramL2_of_ae_gram_posDef {μ : Measure Ω}
   exact hasBlockGramL2_of_ae_norm_le hS hH hnorm_bd ht
 
 /-- Repaired sufficiency of linear stationarity under block-Gram square-integrability
-`HasBlockGramL2 μ H t_star` (`ms.tex:549-563`, `\label{lem:sufficiency}`; see `README.md`). -/
+`HasBlockGramL2 μ H t_star` (Lemma 5, `ms.tex:549-563`; see `README.md`). -/
 theorem isTeamOptimal_of_isStationaryLinear {μ : Measure Ω} [IsProbabilityMeasure μ]
     {S : ∀ l, Ω → α l} (hS : ∀ l, Measurable (S l))
     {H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ} {P : ℝ}
@@ -687,7 +687,7 @@ theorem isTeamOptimal_iff_isStationaryLinear_of_hasBlockGramL2 {μ : Measure Ω}
   ⟨isStationaryLinear_of_isTeamOptimal hS hQ hP, fun hs ↦
     isTeamOptimal_of_isStationaryLinear hS hQ hP hs hL2⟩
 
-/-- Repaired Theorem 3 (`ms.tex:179-183`, `\label{th:quadratic_teams_new}`; see `README.md`). -/
+/-- Repaired Theorem 3 (`ms.tex:179-183`; see `README.md`). -/
 theorem quadratic_teams_new {μ : Measure Ω} [IsProbabilityMeasure μ]
     {S : ∀ l, Ω → α l} (hS : ∀ l, Measurable (S l))
     {H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ} {P : ℝ}
@@ -703,9 +703,9 @@ theorem quadratic_teams_new {μ : Measure Ω} [IsProbabilityMeasure μ]
       ae_eq_of_isTeamOptimal hS hH_meas hP
         (isTeamOptimal_of_isStationaryLinear hS hQ hP hs hL2) ht_star l⟩
 
-/-- Unconditional Theorem 2 (`ms.tex:164-167`, `\label{th:quadratic_teams}`): when
-`Q ≺ B I` almost surely, Problem `\eqref{eq:team_prob}` admits a unique optimal solution,
-which is also the unique stationary solution solving `\eqref{eq:stationary_evaluated}`. -/
+/-- Unconditional Theorem 2 (`ms.tex:164-167`): when
+`Q ≺ B I` almost surely, Problem (5) admits a unique optimal solution,
+which is also the unique stationary solution solving Eq. (9). -/
 theorem quadratic_teams_bounded {μ : Measure Ω} [IsProbabilityMeasure μ]
     {S : ∀ l, Ω → α l} (hS : ∀ l, Measurable (S l))
     {H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ} (hH : ∀ l, Measurable (H l))
@@ -753,7 +753,7 @@ theorem weightedInvNormSq_eq_inv_sqrt_norm_sq (μ : Measure Ω)
         (flattenPrecoder (fun l ↦ z l ω))‖ ^ 2 ∂μ := by
   simp_rw [weightedInvNormSq_def, norm_sq_inv_cfc_sqrt_matVec_prod (posDef_fullGramMatrix H hP _)]
 
-/-- Repaired Lemma 1 (`ms.tex:187-194`, `\label{lem:bound}`; see `README.md`): suboptimality
+/-- Repaired Lemma 1 (`ms.tex:187-194`; see `README.md`): suboptimality
 bounds `MSE_k(t) - MSE_k(t^\star) ≤ 𝔼[‖Q^{-1/2} z‖^2] ≤ P 𝔼[‖z‖^2]` for any precoder
 `t ∈ 𝒯` with block-Gram square-integrability `HasBlockGramL2 μ H t`. -/
 theorem suboptimality_bound {μ : Measure Ω} [IsProbabilityMeasure μ]

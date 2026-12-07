@@ -18,7 +18,7 @@ public import Mathlib.MeasureTheory.Category.MeasCat
 # Categorical Products in Set and Meas
 
 Formalization of Chapter 3, Section "Products" of Gabriel Granda and Miguel Flores, *Category
-theory with examples in probability theory* (`arXiv:2111.13837v1`, lines 1053–1194 of
+theory with examples in probability theory* (`arXiv:2111.13837v2`, lines 1053–1194 of
 `Capitulos/03Categorias.tex`), covering binary products, uniqueness up to isomorphism, the
 repaired Category **2** / discrete two-object counterexample, binary products in **Set** (`Type u`),
 and binary products in **Meas** (`MeasCat`), all inside `namespace Papers.arxiv_2111_13837`.

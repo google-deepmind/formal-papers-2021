@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 Formalizes the anisotropic discrete Hilbert-curve ordering, balanced contiguous 1D partitioning,
 and `q`-per-subdomain algebraic coarse restriction of Section 3 (`method.tex`) from M. Griebel,
 M. A. Schweitzer, and L. Troska, *"A dimension-oblivious domain decomposition method based on
-space-filling curves"*, SISC 2023 (`arXiv:2110.11211v2`) under standard Lean axioms:
+space-filling curves"*, SISC 2023 (`arXiv:2110.11211v3`) under standard Lean axioms:
 
 1. **Anisotropic interior grid embedding and discrete Hilbert ordering**: interior grid carrier
    `Papers.arxiv_2110_11211.AnisoInteriorGrid`, finest isotropic resolution

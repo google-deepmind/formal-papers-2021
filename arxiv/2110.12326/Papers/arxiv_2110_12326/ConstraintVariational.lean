@@ -2,12 +2,12 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xu Xu, Chao Zheng, "Prescribing discrete
-   Gaussian curvature on polyhedral surfaces", arXiv:2110.12326,
-   https://arxiv.org/abs/2110.12326. Original paper copyright (c) 2021 the author(s), licensed
-   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
-   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
-   statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
+   Gaussian curvature on polyhedral surfaces", arXiv:2110.12326v1,
+   https://arxiv.org/abs/2110.12326v1. Original paper copyright (c) 2021 Xu Xu, Chao Zheng,
+   licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
+   warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
+   mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
+   original authors is implied. See README.md.
 -/
 
 public import Papers.arxiv_2110_12326.AlphaCurvature
@@ -17,7 +17,7 @@ public import Papers.arxiv_2110_12326.AlphaCurvature
 
 This module formalizes Section 3 (Proposition 3.1, Lemma 3.2, Theorem 3.3, and the Lagrange
 multiplier claim) and Section 4 (Theorem 4.1) of Xu Xu and Chao Zheng, *Prescribing discrete
-Gaussian curvature on polyhedral surfaces* (`arXiv:2110.12326`), building on
+Gaussian curvature on polyhedral surfaces* (`arXiv:2110.12326v1`), building on
 `Papers.arxiv_2110_12326.AlphaCurvature`:
 
 1. **Equality constraint boundary hypersurface**: `Papers.arxiv_2110_12326.constraintBoundary` with
@@ -66,10 +66,10 @@ Gaussian curvature on polyhedral surfaces* (`arXiv:2110.12326`), building on
 ## Source correspondence
 
 - Specification file: `main.tex`
-- Section 3 (`\label{section 3}`, lines 632–748):
+- Section 3 (lines 632–748):
   - Boundary hypersurface (line 685): `Papers.arxiv_2110_12326.constraintBoundary`,
     `Papers.arxiv_2110_12326.exists_mem_and_notMem_constraintBoundary_tetra`
-  - Proposition 3.1 (`\label{ABC proposition}`, lines 652–675):
+  - Proposition 3.1 (lines 652–675):
     `Papers.arxiv_2110_12326.isClosed_constraintSetA`,
     `Papers.arxiv_2110_12326.isClosed_constraintSetB`,
     `Papers.arxiv_2110_12326.isClosed_constraintSetC`,
@@ -80,12 +80,11 @@ Gaussian curvature on polyhedral surfaces* (`arXiv:2110.12326`), building on
     `Papers.arxiv_2110_12326.nonempty_and_not_isBounded_constraintSetA`,
     `Papers.arxiv_2110_12326.nonempty_and_not_isBounded_constraintSetB`,
     `Papers.arxiv_2110_12326.nonempty_and_not_isBounded_constraintSetC`
-  - Lemma 3.2 (`\label{minimum lies at the boundary}`, lines 678–701):
+  - Lemma 3.2 (lines 678–701):
     `Papers.arxiv_2110_12326.mem_constraintBoundary_of_isMinOn_constraintSetA`,
     `Papers.arxiv_2110_12326.mem_constraintBoundary_of_isMinOn_constraintSetB`,
     `Papers.arxiv_2110_12326.mem_constraintBoundary_of_isMinOn_constraintSetC`
-  - Theorem 3.3 and Lagrange-Multiplier Claim (`\label{inequality constraints theorem}`,
-    lines 705–747):
+  - Theorem 3.3 and Lagrange-Multiplier Claim (lines 705–747):
     `Papers.arxiv_2110_12326.lagrange_multiplier_eq_neg_inv`,
     `Papers.arxiv_2110_12326.exists_lagrange_multiplier_iff_realize`,
     `Papers.arxiv_2110_12326.realize_of_isMinOn_constraintSetA`,
@@ -95,35 +94,33 @@ Gaussian curvature on polyhedral surfaces* (`arXiv:2110.12326`), building on
     `Papers.arxiv_2110_12326.alphaCurvature_eq_of_isMinOn_constraintSetB`,
     `Papers.arxiv_2110_12326.alphaCurvature_eq_of_isMinOn_constraintSetC`,
     `Papers.arxiv_2110_12326.glsw_inequality_constraints_theorem`
-- Section 4 (`\label{section 4}`, lines 757–761):
-  - Theorem 4.1 (`\label{calculus theorem}`):
+- Section 4 (lines 757–761):
+  - Theorem 4.1:
     `Papers.arxiv_2110_12326.not_exists_isMinOn_empty_counterexample`,
     `Papers.arxiv_2110_12326.exists_isMinOn_of_subseq_tendsto_atTop`,
     `Papers.arxiv_2110_12326.exists_isMinOn_quad_halfspace_fin_two`
 
 ## Formalization notes
 
-1. `main.tex`, Proposition 3.1 (`\label{ABC proposition}`,
-   lines 652–675): asserts unconditionally that $\mathcal{A}$, $\mathcal{B}$, and $\mathcal{C}$
-   are unbounded closed subsets of $\mathbb{R}^V$ for any marked polyhedral surface $(S, V, d)$,
-   nonzero $\alpha \in \mathbb{R}$, and $\overline{R} : V \to \mathbb{R}$. While closedness holds
-   unconditionally (`isClosed_constraintSetA`, `isClosed_constraintSetB`,
-   `isClosed_constraintSetC`), unboundedness fails whenever the Euler-characteristic or curvature
-   sign hypotheses are violated, in which case the set is empty and hence bounded. Concrete
-   `[Nontrivial]` counterexamples: on `tetraRibbonGraph` ($\chi = 2 > 0$) with $\overline{R} \equiv
-   -1$, both $\mathcal{A}$ and $\mathcal{C}$ equal $\emptyset$ and satisfy `Bornology.IsBounded`
-   (`isBounded_constraintSetA_tetra_counterexample`,
-   `isBounded_constraintSetC_tetra_counterexample`); on `genusTwoTriRibbonGraph` ($\chi = -2 < 0$)
-   with $\overline{R} \equiv 1$, $\mathcal{B}$ equals $\emptyset$ and satisfies
+1. `main.tex`, Proposition 3.1 (lines 652–675): asserts unconditionally that $\mathcal{A}$,
+   $\mathcal{B}$, and $\mathcal{C}$ are unbounded closed subsets of $\mathbb{R}^V$ for any marked
+   polyhedral surface $(S, V, d)$, nonzero $\alpha \in \mathbb{R}$, and $\overline{R} : V \to
+   \mathbb{R}$. While closedness holds unconditionally (`isClosed_constraintSetA`,
+   `isClosed_constraintSetB`, `isClosed_constraintSetC`), unboundedness fails whenever the
+   Euler-characteristic or curvature sign hypotheses are violated, in which case the set is empty
+   and hence bounded. Concrete `[Nontrivial]` counterexamples: on `tetraRibbonGraph`
+   ($\chi = 2 > 0$) with $\overline{R} \equiv -1$, both $\mathcal{A}$ and $\mathcal{C}$ equal
+   $\emptyset$ and satisfy `Bornology.IsBounded` (`isBounded_constraintSetA_tetra_counterexample`,
+   `isBounded_constraintSetC_tetra_counterexample`); on `genusTwoTriRibbonGraph`
+   ($\chi = -2 < 0$) with $\overline{R} \equiv 1$, $\mathcal{B}$ equals $\emptyset$ and satisfies
    `Bornology.IsBounded` (`isBounded_constraintSetB_genusTwo_counterexample`). Repaired under the
    sharp regime hypotheses (`nonempty_and_not_isBounded_constraintSetA`,
    `nonempty_and_not_isBounded_constraintSetB`, `nonempty_and_not_isBounded_constraintSetC`).
-2. `main.tex`, Theorem 4.1 (`\label{calculus theorem}`,
-   lines 757–761): omits the nonemptiness hypothesis $A \neq \emptyset$. On $\mathbb{R}^2$ with
-   $A = \emptyset$ and $f = 0$, $A$ is closed, $f$ is continuous on $A$, and every unbounded
-   sequence in $A$ vacuously admits a subsequence along which $f \to +\infty$, yet $f$ attains no
-   minimum on $A$ (`not_exists_isMinOn_empty_counterexample`). Repaired by requiring `A.Nonempty`
-   (`exists_isMinOn_of_subseq_tendsto_atTop`).
+2. `main.tex`, Theorem 4.1 (lines 757–761): omits the nonemptiness hypothesis $A \neq \emptyset$.
+   On $\mathbb{R}^2$ with $A = \emptyset$ and $f = 0$, $A$ is closed, $f$ is continuous on $A$,
+   and every unbounded sequence in $A$ vacuously admits a subsequence along which $f \to +\infty$,
+   yet $f$ attains no minimum on $A$ (`not_exists_isMinOn_empty_counterexample`). Repaired by
+   requiring `A.Nonempty` (`exists_isMinOn_of_subseq_tendsto_atTop`).
 -/
 
 public section

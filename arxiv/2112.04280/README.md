@@ -1,5 +1,7 @@
 # A Proof of Sanov's Theorem via Discretizations (`arXiv:2112.04280`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Source audited: Rangel Baldasso, Roberto I. Oliveira, Alan Pereira, and Guilherme Reis,
@@ -113,7 +115,7 @@ mechanically verified in [Errata.lean](Papers/arxiv_2112_04280/Errata.lean), [Ma
 - **Title**: *A proof of Sanov's Theorem via discretizations*
 - **Author(s)**: Rangel Baldasso, Roberto I. Oliveira, Alan Pereira, Guilherme Reis
 - **Copyright**: Copyright © 2021 Rangel Baldasso, Roberto I. Oliveira, Alan Pereira, Guilherme Reis (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.04280v1 (`arXiv:2112.04280v1`); DOI: https://doi.org/10.1007/s10959-022-01174-0; Journal of Theoretical Probability (2022)
+- **Source**: https://arxiv.org/abs/2112.04280v2 (`arXiv:2112.04280v2`); DOI: https://doi.org/10.1007/s10959-022-01174-0; Journal of Theoretical Probability (2022)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

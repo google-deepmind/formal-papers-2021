@@ -22,7 +22,7 @@ import TauCeti.MeasureTheory.Integral.NormRpow
 
 This module formalizes the moving-plane lemmas of Section 4 (*Integral system*, lines 702–789) of
 Yating Niu, *Liouville type theorem of integral equation with anisotropic structure*
-(`arXiv:2107.03902v1`), building on `Papers/arxiv-2107.03902/Symmetry.lean` under standard Lean
+(`arXiv:2107.03902v2`), building on `Papers/arxiv-2107.03902/Symmetry.lean` under standard Lean
 axioms:
 
 - **Lemma 4.1** (`\label{lem4}`, `lemma_4_1_system_reflection_identity`, lines 728–739): coupled
@@ -126,7 +126,7 @@ z(x) - z_\lambda(x) &= \int_{\Sigma_\lambda} (K_b(x,y) - K_b(x^\lambda, y)) y_n^
     k(w(y^\lambda)|y^\lambda|^{n+b-2}) w(y^\lambda)^{\tilde{\tau}}\right] dy.
 \end{aligned}$$
 
-*Source correspondence*: Lemma 4.1 (`\label{lem4}`), lines 728–739 of `arXiv:2107.03902v1`. -/
+*Source correspondence*: Lemma 4.1 (`\label{lem4}`), lines 728–739 of `arXiv:2107.03902v2`. -/
 theorem lemma_4_1_system_reflection_identity [NeZero n] (hn : 3 ≤ n) (b lam : ℝ) (h k : ℝ → ℝ)
     (w z : EuclideanSpace ℝ (Fin n) → ℝ) (hwz : SatisfiesKelvinIntegralSystem b h k w z)
     {x : EuclideanSpace ℝ (Fin n)} (hx : x ∈ upperHalfSpace n) :
@@ -152,7 +152,7 @@ $$w(x) - w_\lambda(x) \le \tilde{\tau} \int_{\Sigma_\lambda^z} K_b(x,y) y_n^b
   h(z(y)|y|^{n+b-2}) z(y)^{\tilde{\tau}-1} (z(y) - z_\lambda(y)) \, dy.$$
 
 *Source correspondence*: Proof of Lemma 4.2 (`\label{lem5}`), lines 743–749 of
-`arXiv:2107.03902v1`. -/
+`arXiv:2107.03902v2`. -/
 theorem sub_reflectedFun_le_setIntegral_cross [NeZero n] (hn : 3 ≤ n)
     {b lam : ℝ} (hb : 0 < b) (hlam : 0 < lam) {f : ℝ → ℝ}
     (hf : IsAdmissibleNonlinearity n b f) {w z : EuclideanSpace ℝ (Fin n) → ℝ}
@@ -555,7 +555,7 @@ $$\|w - w_\lambda\|_{L^{2n}(\Sigma_\lambda^w)} \le
   \|z - z_\lambda\|_{L^{2n}(\Sigma_\lambda^z)}.$$
 
 *Source correspondence*: Proof of Lemma 4.2 (`\label{lem5}`), lines 745–750 of
-`arXiv:2107.03902v1`. -/
+`arXiv:2107.03902v2`. -/
 theorem exists_cross_movingPlane_hls_le [NeZero n] (hn : 3 ≤ n) {b : ℝ} (hb : 0 < b) :
     ∃ C_MP > 0, ∀ {lam M_h : ℝ} (_hlam : 0 < lam) (_hMh_nn : 0 ≤ M_h) {f : ℝ → ℝ}
       (_hf : IsAdmissibleNonlinearity n b f) {w z : EuclideanSpace ℝ (Fin n) → ℝ}
@@ -740,7 +740,7 @@ $$\begin{aligned}
 \end{aligned}$$
 
 *Source correspondence*: Equations (4.3)–(4.4) (`\eqref{s15}`, `\eqref{s16}`), lines 751–760 of
-`arXiv:2107.03902v1`. -/
+`arXiv:2107.03902v2`. -/
 theorem exists_system_movingPlane_hls_contraction [NeZero n] (hn : 3 ≤ n) {b : ℝ} (hb : 0 < b) :
     ∃ C_SYS > 0, ∀ {lam M_h M_k : ℝ} (_hlam : 0 < lam) (_hMh_nn : 0 ≤ M_h) (_hMk_nn : 0 ≤ M_k)
       {f g : ℝ → ℝ} (_hf : IsAdmissibleNonlinearity n b f) (_hg : IsAdmissibleNonlinearity n b g)

@@ -1,5 +1,7 @@
 # Common Values of a Class of Linear Recurrences (`arXiv:2111.11081`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record two minor missing side-conditions in the theorem statements of Attila Pethő,

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrej Bauer, "Instance reducibility and
-   Weihrauch degrees", arXiv:2106.01734 (v2), https://arxiv.org/abs/2106.01734, DOI:
+   Weihrauch degrees", arXiv:2106.01734 (v5), https://arxiv.org/abs/2106.01734, DOI:
    https://doi.org/10.46298/lmcs-18(3:20)2022. Original paper copyright (c) 2022 Andrej Bauer,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (Section 5; see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -16,7 +16,7 @@ public import Papers.arxiv_2106_01734.RealizabilityModel
 # Instance Degrees in Assemblies
 
 This file formalizes Section 3.3 of Andrej Bauer, *Instance reducibility and Weihrauch degrees*
-(`arXiv:2106.01734v2`, `realizability.tex`), under standard Lean axioms. Given bundled realizability
+(`arXiv:2106.01734v5`, `realizability.tex`), under standard Lean axioms. Given bundled realizability
 predicates `P = (S, φ)` and `Q = (T, ψ)` on assemblies over a partial combinatory algebra `A`, we
 establish the equivalence between the single-realizer realizability interpretation of
 `∀ x : S, ∃ y : T, ψ(y) → φ(x)` and the two-realizer reduction `RzInstanceLe A' P Q`, construct the

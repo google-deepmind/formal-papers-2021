@@ -21,7 +21,7 @@ public import Papers.arxiv_2104_09366.ZariskiTopology
 This module formalizes the structure sheaf `sheafSpec` (`𝒪` on `Spec R`) of an explicit-carrier
 commutative ring `(R, add, mul, zero, one)` from Section 3 (*The Spectrum of a Ring*) of Bordg,
 Paulson, and Li, *Simple Type Theory is not too Simple: Grothendieck's Schemes without Dependent
-Types* (`arXiv:2104.09366v2`).
+Types* (`arXiv:2104.09366v3`).
 
 ## Main declarations
 

@@ -29,8 +29,8 @@ import Mathlib.Topology.Algebra.InfiniteSum.Real
 Formalizes the $O(1 / k^2)$ dual KL divergence rate, dual iterate convergence $s^{(k)} \to s^*$,
 primal–dual residual criterion $\lim_{k \to \infty} \|A\theta^{(k)} - \nabla\psi(s^{(k)})\|_2 = 0$,
 and full primal–dual iterate convergence $(\theta^{(k)}, s^{(k)}) \to (\theta^\infty, s^*)$ to a
-saddle point for the adaptive Lasso nonlinear PDHG algorithm (`\eqref{eq:kl-lasso-alg}`,
-`\eqref{eq:alg_l1}` repaired), together with the concrete $m = 6, n = 2$ joint intended-domain
+saddle point for the adaptive Lasso nonlinear PDHG algorithm (Eq. (13),
+Eq. (14) repaired), together with the concrete $m = 6, n = 2$ joint intended-domain
 non-vacuity witness.
 
 ## Main declarations
@@ -59,11 +59,11 @@ non-vacuity witness.
 ## Formalization Notes
 
 See `README.md#formalization-notes` and `Papers/arxiv_2111_15426/Counterexamples.lean`
-for the formal counterexamples establishing why the $4/m$ Pinsker factor and $m/2$ step-size
-scaling in `\eqref{eq:alg_l1}` are required.
+for the formal counterexamples establishing why the $4/m$ Pinsker factor and $2/m$ step-size
+scaling in Eq. (14) are required.
 -/
 
-@[expose] public section
+public section
 
 open Filter Matrix Metric Set
 open scoped BigOperators ENNReal NNReal RealInnerProductSpace Topology
@@ -187,7 +187,7 @@ private lemma lasso_lyapunov_descent_of_saddlePoint {m n : ℕ} (hm : 0 < m)
   exact ⟨hstep_k, hcoerc, ⟨_, tendsto_atTop_ciInf hanti hbdd⟩⟩
 
 /-- **$O(1 / k^2)$ dual KL divergence convergence rate** for adaptive Lasso nonlinear PDHG
-(`\eqref{eq:kl-lasso-alg}`, `\eqref{eq:alg_l1}` repaired): whenever
+(Eq. (13), Eq. (14) repaired): whenever
 $\tau^{(0)} \sigma^{(0)} \|A\|_{\mathrm{op}}^2 < \frac{4}{m}$ and $(\theta^*, s^*)$ is a saddle
 point, letting $c = \frac{1}{2}(1 - \frac{m \tau^{(0)}\sigma^{(0)}\|A\|_{\mathrm{op}}^2}{4}) > 0$,
 $$\frac{c}{\sigma^{(0)}}\bigl(1 + (\sqrt{1 + \sigma^{(0)}} - 1) N\bigr)^2 D_H(s^*, s^{(N)}) \le
@@ -685,7 +685,7 @@ theorem lasso_tendsto_residual_zero {m n : ℕ} (hm : 0 < m) (A : Matrix (Fin m)
 /-- **Full primal–dual iterate convergence** (`2_methodology.tex`, line 132):
 whenever $\tau^{(0)} \sigma^{(0)} \|A\|_{\mathrm{op}}^2 < \frac{4}{m}$ and a saddle point
 $(\theta^*, s^*)$ exists, the entire sequence $(\theta^{(k)}, s^{(k)})$ converges to a saddle
-point $(\theta^\infty, s^*)$ of `\eqref{eq:binary_LR_saddle_l1}` with
+point $(\theta^\infty, s^*)$ of Eq. (12) with
 $\|A\theta^{(k)} - \nabla\psi(s^{(k)})\|_2 \to 0$. -/
 theorem lasso_tendsto_saddlePoint {m n : ℕ} (hm : 0 < m) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) {lam ρ0 σ0 τ0 : ℝ}
@@ -1025,7 +1025,7 @@ theorem lasso_tendsto_saddlePoint {m n : ℕ} (hm : 0 < m) (A : Matrix (Fin m) (
   exact ⟨ms, hms_lim⟩
 
 /-- **Canonical full iterate convergence** for the repaired adaptive Lasso nonlinear PDHG
-algorithm (`\eqref{eq:alg_l1}` repaired with
+algorithm (Eq. (14) repaired with
 $\sigma^{(0)} = \frac{2}{m \tau^{(0)} \|A\|_{\mathrm{op}}^2}$
 whenever $A \ne 0$, $\lambda > 0$, $y \in \{0, 1\}^m$, $\rho^{(0)} > 0$, and $\tau^{(0)} > 0$). -/
 theorem lasso_tendsto_saddlePoint_canonical {m n : ℕ} (hm : 0 < m)
@@ -1062,7 +1062,7 @@ theorem lasso_tendsto_saddlePoint_canonical {m n : ℕ} (hm : 0 < m)
 /-! ### 4. Joint intended-domain non-vacuity witness ($m = 6, n = 2$) -/
 
 /-- Explicit non-degenerate $6 \times 2$ design matrix for joint non-vacuity verification. -/
-noncomputable def witnessMatrix : Matrix (Fin 6) (Fin 2) ℝ :=
+@[expose] noncomputable def witnessMatrix : Matrix (Fin 6) (Fin 2) ℝ :=
   Matrix.of fun i j ↦
     match i.1, j.1 with
     | 0, 0 => 1
@@ -1074,7 +1074,7 @@ noncomputable def witnessMatrix : Matrix (Fin 6) (Fin 2) ℝ :=
     | _, _ => 0
 
 /-- Explicit balanced binary label vector $y = (1, 0, 1, 0, 1, 0) \in \{0, 1\}^6$. -/
-noncomputable def witnessLabels : EuclideanSpace ℝ (Fin 6) :=
+@[expose] noncomputable def witnessLabels : EuclideanSpace ℝ (Fin 6) :=
   WithLp.toLp 2 ![1, 0, 1, 0, 1, 0]
 
 /-- Joint intended-domain non-vacuity witness for the formalization:

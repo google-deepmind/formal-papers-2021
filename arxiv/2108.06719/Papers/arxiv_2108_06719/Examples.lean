@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 /-!
 # Numerical Examples: Planar Frequency-Modulated Oscillators and Hindmarsh–Rose Neurons
 
-Formalizes Section VI (``, lines 1539–1713) and Remark 5.2 (lines
+Formalizes Section VI (Numerical Examples, lines 1539–1713) and Remark 5.2 (lines
 1225–1233) of Zhiyong Chen, *Synchronization of Frequency Modulated Multi-Agent Systems*,
 `arXiv:2108.06719v1`, under standard Lean axioms.
 
@@ -29,7 +29,7 @@ Formalizes Section VI (``, lines 1539–1713) and Remark 5.2 (lines
 
 * `exampleAdjacency`, `exampleAdjacency_isNetworkAdjacency`,
   `exampleAdjacency_hasDirectedSpanningTree`, `exampleAdjacency_laplacianH_eigenvalues`:
-  six-agent directed network adjacency matrix from Fig. `\ref{fig.topo}` (`topo.jpg`),
+  six-agent directed network adjacency matrix from Fig. 2 (`topo.jpg`),
   spanning-tree connectivity, and exact reduced $H$-matrix eigenvalue spectrum
   $\{2, 3, \frac{3 \pm i\sqrt{3}}{2}\}$.
 * `example1S`, `example1B`, `example1E`, `example1OmegaC`, `example1F`, `example1Fo`, `example1M`,
@@ -37,7 +37,7 @@ Formalizes Section VI (``, lines 1539–1713) and Remark 5.2 (lines
   `example1_observerError_isHurwitzStable`, `example1_consensusMatrix_isHurwitzStable`,
   `example1_joint_synchronization_theorem`: Section VI Example 1 planar frequency-modulated
   sinusoidal oscillators, Hurwitz stability of observer error and $A_\zeta$, and joint
-  intended-domain satisfaction of all Theorem 5.1 (``) hypotheses.
+  intended-domain satisfaction of all Theorem 5.1 hypotheses.
 * `example1SyncSigma`, `example1SyncPhase`, `example1SyncX`,
   `remark_5_2_freq_sync_without_phase_sync`: Remark 5.2 non-degenerate closed-loop trajectory
   achieving state and frequency synchronization with time-varying frequency while maintaining
@@ -46,18 +46,18 @@ Formalizes Section VI (``, lines 1539–1713) and Remark 5.2 (lines
   `example2F_contDiff`, `example2F_norm_ge_two`, `example2F_ne_zero`,
   `example2_consensusMatrix_isHurwitzStable`, `example2_joint_synchronization_theorem`: Section VI
   Example 2 Hindmarsh–Rose neuronal oscillators and joint intended-domain satisfaction of all
-  Theorem 5.1 (``) hypotheses.
+  Theorem 5.1 hypotheses.
 
 ## Source correspondence
 
 * `FMMAS.tex` and `topo.jpg`:
   - Remark 5.2 (lines 1225–1233): `example1SyncSigma`, `example1SyncPhase`, `example1SyncX`,
     `remark_5_2_freq_sync_without_phase_sync`.
-  - Section VI (``, Fig. `\ref{fig.topo}` / `topo.jpg`, lines 1539–1602,
+  - Section VI (Fig. 2 / `topo.jpg`, lines 1539–1602,
     Example 1): `exampleAdjacency`, `example1S`–`example1Ko`,
     `example1_observerError_isHurwitzStable`, `example1_consensusMatrix_isHurwitzStable`,
     `example1_joint_synchronization_theorem`.
-  - Section VI (``, lines 1667–1713, Example 2): `example2S`–`example2Fo`,
+  - Section VI (lines 1667–1713, Example 2): `example2S`–`example2Fo`,
     `example2F_contDiff`, `example2F_norm_ge_two`, `example2F_ne_zero`,
     `example2_consensusMatrix_isHurwitzStable`, `example2_joint_synchronization_theorem`.
 
@@ -78,7 +78,7 @@ open scoped Kronecker Matrix.Norms.L2Operator RealInnerProductSpace
 
 /-! ### 1. Six-Agent Directed Network Topology (`topo.jpg`) and Reduced Spectrum -/
 
-/-- Six-agent directed communication adjacency matrix from Fig. `\ref{fig.topo}` (`topo.jpg`),
+/-- Six-agent directed communication adjacency matrix from Fig. 2 (`topo.jpg`),
 with directed information-flow edges `6 → 1`, `2 → 1`, `2 → 6`, `1 → 3`, `3 → 2`, `4 → 2`,
 `3 → 4`, `3 → 5`, `4 → 5`, and `5 → 4` in 1-based indexing (`a_{ij} = 1` when agent `i`
 receives $x_j$ from neighbor $j \in \mathcal{N}_i$, represented on `Fin 6`). -/

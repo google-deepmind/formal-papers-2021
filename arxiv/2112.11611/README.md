@@ -1,8 +1,10 @@
-# Continuous Optimization-Based Drift Counteraction Optimal Control: A Spacecraft Attitude Control Case Study (`arXiv:2112.11611v2`)
+# Continuous Optimization-Based Drift Counteraction Optimal Control: A Spacecraft Attitude Control Case Study (`arXiv:2112.11611v1`)
+
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Sunbochen Tang, Nan Li, Robert A. E. Zidek, and Ilya Kolmanovsky,
 *Continuous Optimization-Based Drift Counteraction Optimal Control: A Spacecraft Attitude Control
-Case Study* (`arXiv:2112.11611v2`), inside `namespace Papers.arxiv_2112_11611` under standard
+Case Study* (`arXiv:2112.11611v1`), inside `namespace Papers.arxiv_2112_11611` under standard
 Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 All compiled definitions, constructions, lemmas, theorems, and spacecraft case-study models in
@@ -16,7 +18,7 @@ global repairs under directional ray feasibility (see `## Formalization Notes`).
 ## Formalization Notes
 
 This file records mathematically verifiable discrepancies identified in the compiled LaTeX source
-`main_v2.tex` (`arXiv:2112.11611v2`, Sunbochen Tang, Nan Li,
+`main_v2.tex` (`arXiv:2112.11611v1`, Sunbochen Tang, Nan Li,
 Robert A. E. Zidek, and Ilya Kolmanovsky, *Continuous Optimization-Based Drift Counteraction
 Optimal Control: A Spacecraft Attitude Control Case Study*), together with our machine-checked
 counterexample and adjusted formulations under standard Lean axioms (`propext`, `Classical.choice`,
@@ -24,7 +26,7 @@ counterexample and adjusted formulations under standard Lean axioms (`propext`, 
 
 ### 1. Local vs. Global Exact-Penalty Equivalence in Lemma 2, Lemma 3, and Theorem 1
 
-- **Affected statements (`arXiv:2112.11611v2`)**:
+- **Affected statements (`arXiv:2112.11611v1`)**:
   - **Lemma 2** (`main_v2.tex:236-241`): claims that under Assumptions 1
     and 2, there exists $\theta_0 > 1$ such that for all $\theta \ge \theta_0$, Problem (7) at
     $\eta = \mathbf{0}$ and Problem (8) share the same set of (local and global) minimizers.
@@ -102,15 +104,15 @@ counterexample and adjusted formulations under standard Lean axioms (`propext`, 
 - **Title**: Continuous Optimization-Based Drift Counteraction Optimal Control: A Spacecraft Attitude Control Case Study
 - **Authors / Creators**: Sunbochen Tang, Nan Li, Robert A. E. Zidek, Ilya Kolmanovsky
 - **Copyright**: Copyright © 2021 Sunbochen Tang, Nan Li, Robert A. E. Zidek, Ilya Kolmanovsky
-- **Source**: `arXiv:2112.11611v2` (`https://arxiv.org/abs/2112.11611`)
+- **Source**: `arXiv:2112.11611v1` (`https://arxiv.org/abs/2112.11611`)
 - **License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`, `https://creativecommons.org/licenses/by/4.0/`, full legal code at `https://creativecommons.org/licenses/by/4.0/legalcode`)
 - **Disclaimer of Warranties**: The original work is provided "as-is" without warranties of any kind, as set forth in Section 5 of the Creative Commons Attribution 4.0 International Public License (`https://creativecommons.org/licenses/by/4.0/legalcode`).
-- **Adaptation Notice**: This directory and `Papers/arxiv_2112_11611.lean` constitute an AI-generated Lean 4 formalization and accompanying documentation adapted from the `arXiv:2112.11611v2` preprint. Mathematical definitions, problem formulations, lemmas, theorems, and proofs have been translated into Lean 4.
+- **Adaptation Notice**: This directory and `Papers/arxiv_2112_11611.lean` constitute an AI-generated Lean 4 formalization and accompanying documentation adapted from the `arXiv:2112.11611v1` preprint. Mathematical definitions, problem formulations, lemmas, theorems, and proofs have been translated into Lean 4.
 - **Non-Endorsement**: No endorsement by the original authors or copyright holders of this adaptation or its use is implied.
 
 ## Module Structure
 
-- `Papers/arxiv_2112_11611.lean` (`Papers.arxiv_2112_11611`): Top-level umbrella module re-exporting all formalization modules for `arXiv:2112.11611v2`.
+- `Papers/arxiv_2112_11611.lean` (`Papers.arxiv_2112_11611`): Top-level umbrella module re-exporting all formalization modules for `arXiv:2112.11611v1`.
 - `Papers/arxiv_2112_11611/Defs.lean` (`Papers.arxiv_2112_11611.Defs`): Section 2 problem formulation (`main_v2.tex:116-163`) and Section 3 auxiliary optimization definitions (`main_v2.tex:171-209`):
   - Discrete-time trajectory recursion $x_{k+1} = f_d(x_k, u_k)$ (`stateTrajectory`) on `EuclideanSpace ℝ (Fin n_x)`.
   - Time-varying state constraint sets $X(k) = \{x \in \mathbb{R}^{n_x} : H_k(x) \le h_k\}$ (`stateConstraintSet`), integer first-exit time $\kappa(x_0, \{u_k\}_{k=0}^{N-1})$ (`timeBeforeExit`), admissible control sequences (`IsAdmissibleControl`), maximum survival time $\kappa^*(x_0)$ (`maxTimeBeforeExit`), and discrete-time DCOC Problem (5) (`IsDCOCGlobalOptimizer`, `exists_isDCOCGlobalOptimizer`).

@@ -70,7 +70,7 @@ built over `Papers.arxiv_2105_08417.CoreAlgorithm`:
 
 ## Source correspondence
 
-Anchored to `main.tex` (Section 4, `arXiv:2105.08417v1`):
+Anchored to `main.tex` (Section 4, `arXiv:2105.08417v2`):
 - Algorithm 4.1: `Papers.arxiv_2105_08417.IsFeasFiniteTrace`.
 - Algorithm 4.2 (Eq. (4.1)): `Papers.arxiv_2105_08417.IsSeqAlgoTrace`.
 - Lemma 4.3 (Eq. (4.2), Eq. (4.3)): `Papers.arxiv_2105_08417.feasFinite_terminates`,

@@ -1,14 +1,16 @@
 # Regularized Frank-Wolfe for Dense CRFs: Generalizing Mean Field and Beyond
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
-The notes below record four literal discrepancies observed while formalizing Đ. Khuê Lê-Huu and Karteek Alahari, *Regularized Frank-Wolfe for Dense CRFs: Generalizing Mean Field and Beyond* (`arXiv:2110.14759v1`). Every item includes a compiling Lean 4 counterexample satisfying every standing assumption of the paper, together with sharp amended statements.
+The notes below record four literal discrepancies observed while formalizing Đ. Khuê Lê-Huu and Karteek Alahari, *Regularized Frank-Wolfe for Dense CRFs: Generalizing Mean Field and Beyond* (`arXiv:2110.14759v2`). Every item includes a compiling Lean 4 counterexample satisfying every standing assumption of the paper, together with sharp amended statements.
 
 ---
 
 ### 1. Theorem 1 Convergence Table, Cell (2, 3): `k(ω)` Step-Size Cutoff (`< 2ω` vs. `≤ ω`)
 
-- **Source location (`arXiv:2110.14759v1`)**: Section 4.1, Theorem 1 (`lines 407–428`), Cell `(2, 3)` of the inline convergence-rate table (diminishing non-summable step sizes with strongly convex regularizer $\sigma_g > 0$).
+- **Source location (`arXiv:2110.14759v2`)**: Section 4.1, Theorem 1 (`lines 407–428`), Cell `(2, 3)` of the inline convergence-rate table (diminishing non-summable step sizes with strongly convex regularizer $\sigma_g > 0$).
 - **Note**: Theorem 1 defines $\omega = \sigma_g / (L_f + \sigma_g)$ and
   $$k(\omega) = \min \{k : \alpha_i < 2\omega \text{ for all } i \ge k\},$$
   and states in Cell `(2, 3)` that for all $k \ge k(\omega)$,
@@ -26,7 +28,7 @@ The notes below record four literal discrepancies observed while formalizing Đ.
 
 ### 2. Appendix A.1, Convex QP Relaxation: Missing Absolute Values in `c_{is}`
 
-- **Source location (`arXiv:2110.14759v1`)**: Appendix A.1, Convex QP relaxation (Eqs. (15) and (16), `lines 695–703`).
+- **Source location (`arXiv:2110.14759v2`)**: Appendix A.1, Convex QP relaxation (Eqs. (15) and (16), `lines 695–703`).
 - **Note**: The quadratic energy shift $E_c(x) = \tfrac{1}{2} x^\top (2\,\mathrm{diag}(c) + P) x + (u - c)^\top x$ agrees with $E(x)$ on binary vectors $\{0, 1\}^{V \times S}$, and Eq. (16) sets
   $$c_{is} = \frac{1}{2} \sum_{j, t} P_{is, jt}.$$
   Because absolute values around $P_{is, jt}$ are omitted, negative pairwise potentials can produce $c_{is} < 0$ (which also violates $c \ge 0$ in the Ravikumar–Lafferty regularizer) and leave $2\,\mathrm{diag}(c) + P$ indefinite rather than positive semidefinite, so $E_c$ fails to be convex even on the CRF product simplex $\mathcal{X}$.
@@ -37,7 +39,7 @@ The notes below record four literal discrepancies observed while formalizing Đ.
 
 ### 3. Appendix B.2.5 & Theorem 1 Cell (1, 3): Non-Monotonicity of `(F_k)` and Asymptotic `S_k → 0` Scope
 
-- **Source location (`arXiv:2110.14759v1`)**: Section 4.1, Theorem 1 (Cell `(1, 3)` of the inline convergence-rate table and the asymptotic sentence "For the non-highlighted cases, we have $\lim_{k\to\infty}S(x^{(k)}) = 0$ and any limit point of the sequence $(x^{(k)})_{k\ge 0}$ is a stationary point", `lines 417, 427`), and Appendix B.2.4–B.2.5 (Table 5 and "Convergence of $S(\mathbf{x}^{k})$", `lines 1148–1170`).
+- **Source location (`arXiv:2110.14759v2`)**: Section 4.1, Theorem 1 (Cell `(1, 3)` of the inline convergence-rate table and the asymptotic sentence "For the non-highlighted cases, we have $\lim_{k\to\infty}S(x^{(k)}) = 0$ and any limit point of the sequence $(x^{(k)})_{k\ge 0}$ is a stationary point", `lines 417, 427`), and Appendix B.2.4–B.2.5 (Table 5 and "Convergence of $S(\mathbf{x}^{k})$", `lines 1148–1170`).
 - **Note**: Appendix B.2.5 states that for all non-highlighted cases of Theorem 1, $(F_k)_{k \ge 0}$ is a decreasing sequence because $F_k - F_{k+1} \ge \delta_k \ge 0$ for the decrease lower bound $\delta_k$ in Table 5, and deduces $\lim_{k \to \infty} S(x^{(k)}) = 0$ directly from $\delta_k \to 0$. In Cell `(1, 3)` ($\sigma_g = 0$, $\sum \alpha_k = \infty$, $\alpha_k \to 0$), Table 5 gives $\delta_k = \alpha_k S_k - \tfrac{1}{2} L_f \Omega^2 \alpha_k^2$, which can be strictly negative, so $(F_k)_{k \ge 0}$ need not be decreasing even when $\sum \alpha_k^2 < \infty$; moreover, when $\sum \alpha_k^2 = \infty$, even in smooth finite-dimensional problems satisfying every standing hypothesis of Theorem 1, $S(x^{(k)})$ need not converge to $0$ and $(x^{(k)})$ can admit a non-stationary cluster point.
 - **Counterexamples**:
   1. (`Papers/arxiv_2110_14759/ConvergenceRates.lean`, `theorem1_cell13_nonmonotone_counterexample`): On $E = \mathbb{R}$ with $f(z) = \tfrac{1}{2} z^2$ ($L_f = 1$), $g = \delta_{[-1, 1]}$ ($\sigma_g = 0$, $\Omega = 2$), $\alpha_{2m} = \tfrac{1}{m+2}$, $\alpha_{2m+1} = \tfrac{1}{m+3}$, $x^{(2m)} = 0$, $x^{(2m+1)} = \tfrac{1}{m+2}$, $p^{(2m)} = 1$, and $p^{(2m+1)} = -1$, every standing hypothesis of Cell `(1, 3)` holds, yet for every $m \in \mathbb{N}$:
@@ -54,7 +56,7 @@ The notes below record four literal discrepancies observed while formalizing Đ.
 
 ### 4. Section 4.1, Appendix A.2 & Table 4 Rows 9–11: Boundary Non-Differentiability of Bethe/TRW Entropies and Sign Convention
 
-- **Source location (`arXiv:2110.14759v1`)**: Section 3.2 (`line 293`), Section 3.4 (`line 359`), Section 4.1 (`line 432`), Appendix A.2 (`lines 741, 755, 759, 775, 777`), and Appendix A.4, Table 4 (Rows 9–11, `lines 850–855`).
+- **Source location (`arXiv:2110.14759v2`)**: Section 3.2 (`line 293`), Section 3.4 (`line 359`), Section 4.1 (`line 432`), Appendix A.2 (`lines 741, 755, 759, 775, 777`), and Appendix A.4, Table 4 (Rows 9–11, `lines 850–855`).
 - **Note**:
   1. Section 4.1 (`line 432`) states that all special-case instantiations in §3.4 (which include the Bethe, TRW, and $\rho$-reweighted LP Frank-Wolfe instantiations detailed in Appendix A.2) satisfy Assumptions 1 and 2, requiring $f$ to be differentiable on an open domain $\mathrm{dom}\,f \supseteq \mathrm{dom}\,g = \mathcal{X}_{\mathrm{LP}}$. However, the Bethe and TRW entropy approximations $\tilde{H}_{\mathrm{Bethe}}$ and $\tilde{H}_{\mathrm{TRW}}$ (and $\tilde{H}_\eta^\rho$ at $\eta = 0$) involve $z \mapsto z \log z$, which has infinite right-hand derivative at $z = 0$, whereas $\mathcal{X}_{\mathrm{LP}}$ contains discrete vertices with zero coordinates.
   2. Appendix A.2 specifies the regularizer as $r(x) = -\tilde{H}(x)$ (`lines 741, 777`, giving $E_{\mathrm{LP}} + r = E_{\mathrm{LP}} - \tilde{H}$), whereas Table 4 Rows 9–11 (`lines 851–855`) list $f(x) = E_{\mathrm{LP}}(x) + \tilde{H}(x)$ with $g(x) - \delta_{\mathcal{X}_{\mathrm{LP}}}(x) = 0$.
@@ -68,7 +70,7 @@ The notes below record four literal discrepancies observed while formalizing Đ.
 - **Title**: *Regularized Frank-Wolfe for Dense CRFs: Generalizing Mean Field and Beyond*
 - **Author(s)**: Đ. Khuê Lê-Huu, Karteek Alahari
 - **Copyright**: Copyright © 2021 Đ. Khuê Lê-Huu, Karteek Alahari (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.14759 (`arXiv:2110.14759v1`); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2110.14759 (`arXiv:2110.14759v2`); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -78,12 +80,12 @@ The notes below record four literal discrepancies observed while formalizing Đ.
 
 ## Scope
 
-This formalization covers the analytical definitions, theorems, lemmas, propositions, corollaries, special-case reductions, and algorithm equivalences across **Sections 1–4**, the convergence-rate table of **Theorem 1**, **Table 4**, **Table 5**, and **Appendices A–D** of `arXiv:2110.14759v1`. Every declaration is proved **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s, no custom axioms, and no external hypotheses.
+This formalization covers the analytical definitions, theorems, lemmas, propositions, corollaries, special-case reductions, and algorithm equivalences across **Sections 1–4**, the convergence-rate table of **Theorem 1**, **Table 4**, **Table 5**, and **Appendices A–D** of `arXiv:2110.14759v2`. Every declaration is proved **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s, no custom axioms, and no external hypotheses.
 
 - **Empirical section boundary**: Section 5 (including empirical Tables 1–3) and Appendices E–F present empirical image-segmentation benchmarks, CNN training recipes, runtime measurements, and parameter sweeps on PASCAL VOC and Cityscapes, which are empirical evaluations rather than mathematical theorems.
 - **Theorem 1 Cell (1, 3) asymptotic scope**: For diminishing non-summable step sizes with convex regularizer ($\sigma_g = 0$, $\sum \alpha_k = \infty$, $\alpha_k \to 0$), `ConvergenceRates.lean` proves $\min_{0 \le i \le k} S(x^{(i)}) \to 0$ (`tendsto_min_condGradNorm_zero_of_nonsummable_diminishing`) and existence of a stationary limit point of $(x^{(k)})$ (`exists_stationary_subseq_of_nonsummable_diminishing`) unconditionally, $S(x^{(k)}) \to 0$ unconditionally under $\sum \alpha_k^2 < \infty$ (`tendsto_condGradNorm_zero_of_nonsummable_sq_summable`), and $S(x^{(k)}) \to 0$ under general $\alpha_k \to 0$ whenever $(F(x^{(k)}))$ converges (`tendsto_condGradNorm_zero_of_nonsummable_diminishing_convergent_obj`), while `theorem1_cell13_nonmonotone_counterexample` shows that Appendix B.2.5's monotonicity claim for $(F_k)$ and nonnegativity claim for $\delta_k$ in Table 5 fail in general. Complementing this, `Cell13Counterexample.lean` proves `theorem1_cell13_asymptotic_counterexample` refuting unconditional full-sequence $S(x^{(k)}) \to 0$ and limit-point stationarity on a genuine $C^{1,1}$ semi-concave box-constrained problem in $\mathbb{R}^3$, together with the sharp sufficient condition `tendsto_condGradNorm_zero_of_empty_interior_stationaryValues` when `interior (stationaryValues f gradf g) = ∅`.
 - **Table 4 Rows 9–11 (Bethe, TRW, and Tang LP Frank-Wolfe) scope**: For Tang et al.'s smoothed entropy $\tilde{H}_\eta^\rho$ with $\eta > 0$, `LPRelaxation.lean` and `SpecialCases.lean` prove global `IsGFWAssumptions` on `Set.univ` over the full local polytope $\mathcal{X}_{\mathrm{LP}}$ for both $E_{\mathrm{LP}} + \tilde{H}_\eta^\rho$ (Table 4) and $E_{\mathrm{LP}} - \tilde{H}_\eta^\rho$ (Appendix A.2). For Bethe and TRW ($\eta = 0$), `LPRelaxation.lean` proves on a connected $2$-node, $1$-edge CRF that $E_{\mathrm{LP}} \pm \tilde{H}$ fails Fréchet differentiability at discrete boundary vertices of $\mathcal{X}_{\mathrm{LP}}$, and proves `IsGFWAssumptions` on every strictly positive compact interior slice $\mathcal{X}_{\mathrm{LP}} \cap \{x : \forall p,\, 2\eta \le x_p\}$ ($\eta > 0$).
-- **Formalization notes**: Four literal discrepancies in `arXiv:2110.14759v1` are counterexampled on genuine objects and given adjusted formulations in `## Formalization Notes`.
+- **Formalization notes**: Four literal discrepancies in `arXiv:2110.14759v2` are counterexampled on genuine objects and given adjusted formulations in `## Formalization Notes`.
 
 ## Canonical Shared Carriers Reused
 

@@ -1,12 +1,14 @@
-# Rational Approximations to Two Irrational Numbers (`arXiv:2104.03405v1`)
+# Rational Approximations to Two Irrational Numbers (`arXiv:2104.03405v2`)
 
-Lean 4 formalization of Nikita Shulga's paper *"Rational approximations to two irrational numbers"* (`arXiv:2104.03405v1`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero external megatheorems and zero conditional conjecture hypotheses.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Nikita Shulga's paper *"Rational approximations to two irrational numbers"* (`arXiv:2104.03405v2`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero external megatheorems and zero conditional conjecture hypotheses.
 
 ## Formalization Notes
 
 - **Title**: *Rational approximations to two irrational numbers*
 - **Author**: Nikita Shulga
-- **Source**: `arXiv:2104.03405v1` (https://arxiv.org/abs/2104.03405; DOI: https://doi.org/10.2140/moscow.2022.11.1)
+- **Source**: `arXiv:2104.03405v2` (https://arxiv.org/abs/2104.03405; DOI: https://doi.org/10.2140/moscow.2022.11.1)
 
 None.
 
@@ -15,14 +17,14 @@ None.
 - **Title**: *Rational approximations to two irrational numbers*
 - **Author(s)**: Nikita Shulga
 - **Copyright**: Copyright © 2021 Nikita Shulga (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.03405 (`arXiv:2104.03405` / `arXiv:2104.03405v1`); DOI: https://doi.org/10.2140/moscow.2022.11.1; Moscow J. Comb. Number Th. 11 (2022) 1-10 (Rank #128)
+- **Source**: https://arxiv.org/abs/2104.03405 (`arXiv:2104.03405` / `arXiv:2104.03405v2`); DOI: https://doi.org/10.2140/moscow.2022.11.1; Moscow J. Comb. Number Th. 11 (2022) 1-10 (Rank #128)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-Every definition, auxiliary lemma, introductory theorem/corollary, and main result of `arXiv:2104.03405v1` is formalized inside `namespace Papers.arxiv_2104_03405` on canonical `Mathlib`, `TauCeti`, and `PaperLib` continued-fraction and Diophantine-approximation carriers (`Real.distInt`, `Real.convergent`, `Real.goldenRatio`, `Dynamics.convDen`, `Dynamics.cfPartQuotNat`, `Dynamics.cfIter`, `GenContFract.continuant`, `GenContFract.infEvalInt`). All declarations depend only on the standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+Every definition, auxiliary lemma, introductory theorem/corollary, and main result of `arXiv:2104.03405v2` is formalized inside `namespace Papers.arxiv_2104_03405` on canonical `Mathlib`, `TauCeti`, and `PaperLib` continued-fraction and Diophantine-approximation carriers (`Real.distInt`, `Real.convergent`, `Real.goldenRatio`, `Dynamics.convDen`, `Dynamics.cfPartQuotNat`, `Dynamics.cfIter`, `GenContFract.continuant`, `GenContFract.infEvalInt`). All declarations depend only on the standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 In addition to Shulga's main theorem (both the sharp lower bound with constant $C = \sqrt{5}(1 - \sqrt{\phi})$ and its optimality construction), the formalization proves the introductory results of Dubickas (`Theorem A`) and Moshchevitin (`Theorem B` and `Corollary A`) directly under standard Lean axioms.
 

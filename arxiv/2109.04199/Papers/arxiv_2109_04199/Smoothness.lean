@@ -24,7 +24,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 # Infinite Differentiability Bootstrap on `(0, ∞)` (Lemma 1)
 
 This module formalizes Lemma 1 of Ibragimov and Mukhammadiev ("On functions whose mean value
-abscissas are Stolarsky means of endpoints", `arXiv:2109.04199v1`): every differentiable function
+abscissas are Stolarsky means of endpoints", `arXiv:2109.04199v2`): every differentiable function
 `f : ℝ → ℝ` on `(0, ∞)` satisfying the Stolarsky mean-value functional-differential equation for
 some parameter `α : ℝ` is infinitely differentiable (`ContDiffOn ℝ ∞ f (Set.Ioi 0)`).
 

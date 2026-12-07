@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alexander P. Kartun-Giles, Kostas Koufos,
-   Nicolas Privault, "Connectivity of 1d random geometric graphs", arXiv:2105.07731 (v1),
+   Nicolas Privault, "Connectivity of 1d random geometric graphs", arXiv:2105.07731 (v2),
    https://arxiv.org/abs/2105.07731. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -30,7 +30,7 @@ This module formalizes under standard Lean axioms the exact combinatorial probab
 function and probability generating function formulas for multi-hop path counts via
 multidimensional box lattice paths, restricted partition sequences, and partition degeneracies,
 together with three-hop Gaussian $q$-binomial specializations, the four-hop $[4 \times 4 \times 4]$
-worked benchmark, and the boundary analysis at $k = 2$ (`arXiv:2105.07731v1`).
+worked benchmark, and the boundary analysis at $k = 2$ (`arXiv:2105.07731v2`).
 
 ## Main declarations (`namespace Papers.arxiv_2105_07731`)
 
@@ -62,7 +62,7 @@ worked benchmark, and the boundary analysis at $k = 2$ (`arXiv:2105.07731v1`).
   boundary analysis showing that for $m_1 \ge 1$ and $S_0 = 0$, the coefficient-extraction product
   carries a strictly positive $q^0$ constant term and strictly exceeds $q^{m_1}$ on $q \in (0, 1)$.
 
-## Source correspondence (`1d.tex`, `arXiv:2105.07731v1`)
+## Source correspondence (`1d.tex`, `arXiv:2105.07731v2`)
 
 - Section 2.2 (Theorem 1, Eq. (2.6), `1d.tex:232-238`) and Section 4.1.3 (Eq. (4.9),
   `1d.tex:581-583`): `prefixCounts`, `partitionDegeneracy`, `partitionDegeneracy_eq_prod_count`,

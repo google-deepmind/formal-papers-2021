@@ -40,15 +40,13 @@ Section 4.4).
 
 - **Compartments (`SIRCCompartment`)**:
   - `SIRCCompartment`, `instFintypeSIRCCompartment`, `card_sircCompartment`, `sum_sircCompartment`.
-- **Macroscopic SIRC reaction vector field and ODE (`\eqref{eq_1}`,
-  `\eqref{eq_41}`)**:
+- **Macroscopic SIRC reaction vector field and ODE (Eqs. (1), (40))**:
   - `sircReaction`, `sum_sircReaction`.
   - `IsSIRCODESolution`, `IsSIRCODESolution.sum_eq_initial` (conservation of total population mass),
     `IsSIRCODESolution.nonneg` (forward invariance of the nonnegative orthant on $[0, T]$), and
     `IsSIRCODESolution.sirs_reduction_of_eps_eq_one` (absence-of-cross-immunity reduction to a
     three-group SIRS ODE at $\varepsilon = 1$).
-- **Mean Field Game running strategy cost and unique optimality inversion (`\eqref{eq_12}`,
-  `\eqref{eq_13}`, `\eqref{eq_25}`)**:
+- **Mean Field Game running strategy cost and unique optimality inversion (Eqs. (12)–(13), (25))**:
   - `strategyCost`, `strategyCostField`, `strategyCostDeriv`.
   - `hasDerivAt_strategyCost`, `deriv_strategyCost`, `differentiable_strategyCost`,
     `continuous_strategyCost`, `continuous_strategyCostDeriv`, `strictMono_strategyCostDeriv`,
@@ -56,17 +54,15 @@ Section 4.4).
   - `invStrategyCostDeriv`, `strategyCostDeriv_invStrategyCostDeriv`,
     `invStrategyCostDeriv_strategyCostDeriv`, `invStrategyCostDeriv_zero`,
     `strictMono_invStrategyCostDeriv`, `continuous_invStrategyCostDeriv`.
-- **State payment and external corrective control (`\eqref{eq_14}`, ,
-  `\eqref{eq_26}`, `\eqref{eq_27}`, `\eqref{eq_29}`)**:
+- **State payment and external corrective control (Eqs. (14), (26)–(27), (29))**:
   - `statePayment`, `statePaymentDerivM`, `hasDerivAt_statePayment`,
     `hasDerivAt_statePayment_of_nonneg`.
   - `correctiveControl`, `totalControlWithExternal`,
     `totalControlWithExternal_correctiveControl_eq_zero_of_eq_zero`,
     `totalControlWithExternal_correctiveControl_boundary`,
     `hasDerivAt_correctiveControl_of_neg`, `hasDerivAt_correctiveControl_of_pos`.
-- **Benchmark initial spatial distribution and Novosibirsk dataset (`\eqref{eq_init}`,
-  `\eqref{eq_65}`, Tables , ,
-  )**:
+- **Benchmark initial spatial distribution and Novosibirsk dataset (Eqs. (65)–(66),
+  Tables 1–3)**:
   - `initCoeffA`, `initCoeffB`, `initBracket`, `initNormFactor`, `initDensity`.
   - `initBracket_pos`, `initNormFactor_pos`, `initDensity_nonneg`, `integral_initDensity`,
     `contDiff_initDensity`, `deriv_initDensity_zero`, `deriv_initDensity_one`.
@@ -79,18 +75,16 @@ Section 4.4).
 
 ## Source correspondence
 
-- Section 2.1 (`\eqref{eq_1}`), Section 2.2 (`\eqref{eq_12}`–`\eqref{eq_14}`), Section 2.3
-  (`\eqref{eq_20}`, `\eqref{eq_25}`),
-  Section 3 (`\eqref{eq_26}`–`\eqref{eq_29}`), Section 4.1
-  (`\eqref{eq_41}`), and Section 4.4 (`\eqref{eq_init}`, `\eqref{eq_65}`,
-  Tables , , ).
+- Section 2.1 (Eq. (1)), Section 2.2 (Eqs. (12)–(14)), Section 2.3 (Eqs. (20), (25)),
+  Section 3 (Eqs. (26)–(29)), Section 4.1 (Eq. (40)), and Section 4.4 (Eqs. (65)–(66),
+  Tables 1–3).
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2112_12313
 
@@ -144,23 +138,23 @@ theorem sircReaction_def (β μ ε γ δ : ℝ) (u : SIRCCompartment → ℝ) (i
       | .S => -β * u .S * u .I + μ * u .C
       | .I => β * u .S * u .I + ε * β * u .C * u .I - γ * u .I
       | .R => (1 - ε) * β * u .C * u .I + γ * u .I - δ * u .R
-      | .C => δ * u .R - β * u .C * u .I - μ * u .C := rfl
+      | .C => δ * u .R - β * u .C * u .I - μ * u .C := by rfl
 
 @[simp, grind =]
 theorem sircReaction_S (β μ ε γ δ : ℝ) (u : SIRCCompartment → ℝ) :
-    sircReaction β μ ε γ δ u .S = -β * u .S * u .I + μ * u .C := rfl
+    sircReaction β μ ε γ δ u .S = -β * u .S * u .I + μ * u .C := by rfl
 
 @[simp, grind =]
 theorem sircReaction_I (β μ ε γ δ : ℝ) (u : SIRCCompartment → ℝ) :
-    sircReaction β μ ε γ δ u .I = β * u .S * u .I + ε * β * u .C * u .I - γ * u .I := rfl
+    sircReaction β μ ε γ δ u .I = β * u .S * u .I + ε * β * u .C * u .I - γ * u .I := by rfl
 
 @[simp, grind =]
 theorem sircReaction_R (β μ ε γ δ : ℝ) (u : SIRCCompartment → ℝ) :
-    sircReaction β μ ε γ δ u .R = (1 - ε) * β * u .C * u .I + γ * u .I - δ * u .R := rfl
+    sircReaction β μ ε γ δ u .R = (1 - ε) * β * u .C * u .I + γ * u .I - δ * u .R := by rfl
 
 @[simp, grind =]
 theorem sircReaction_C (β μ ε γ δ : ℝ) (u : SIRCCompartment → ℝ) :
-    sircReaction β μ ε γ δ u .C = δ * u .R - β * u .C * u .I - μ * u .C := rfl
+    sircReaction β μ ε γ δ u .C = δ * u .R - β * u .C * u .I - μ * u .C := by rfl
 
 /-- Pointwise mass balance: the sum of the four SIRC reaction rates vanishes identically for all
 parameter values and compartment states. -/
@@ -183,7 +177,7 @@ theorem isSIRCODESolution_def (β μ ε γ δ : ℝ) (u₀ : SIRCCompartment →
     (u : ℝ → SIRCCompartment → ℝ) (T : ℝ) :
     IsSIRCODESolution β μ ε γ δ u₀ u T =
       (u 0 = u₀ ∧ ∀ t ∈ Set.Icc 0 T, ∀ i : SIRCCompartment,
-        HasDerivAt (fun s ↦ u s i) (sircReaction β μ ε γ δ (u t) i) t) := rfl
+        HasDerivAt (fun s ↦ u s i) (sircReaction β μ ε γ δ (u t) i) t) := by rfl
 
 @[simp, grind =]
 theorem isSIRCODESolution_iff {β μ ε γ δ : ℝ} {u₀ : SIRCCompartment → ℝ}
@@ -469,7 +463,7 @@ noncomputable def strategyCostDeriv (α : ℝ) : ℝ :=
   if α ≤ 0 then α * (100 + 2 * α ^ 2) else α * (20 + 2 * α ^ 2)
 
 theorem strategyCost_def (α : ℝ) :
-    strategyCost α = if α ≤ 0 then α ^ 2 * (100 + α ^ 2) / 2 else α ^ 2 * (20 + α ^ 2) / 2 := rfl
+    strategyCost α = if α ≤ 0 then α ^ 2 * (100 + α ^ 2) / 2 else α ^ 2 * (20 + α ^ 2) / 2 := by rfl
 
 theorem strategyCost_of_nonpos {α : ℝ} (hα : α ≤ 0) :
     strategyCost α = α ^ 2 * (100 + α ^ 2) / 2 := by
@@ -480,15 +474,15 @@ theorem strategyCost_of_pos {α : ℝ} (hα : 0 < α) :
   simp only [strategyCost_def, hα.not_ge, ↓reduceIte]
 
 theorem strategyCostField_def (i : SIRCCompartment) (α t x : ℝ) :
-    strategyCostField i α t x = strategyCost α := rfl
+    strategyCostField i α t x = strategyCost α := by rfl
 
 @[simp, grind =]
 theorem strategyCostField_apply (i : SIRCCompartment) (α t x : ℝ) :
-    strategyCostField i α t x = strategyCost α := rfl
+    strategyCostField i α t x = strategyCost α := by rfl
 
 theorem strategyCostDeriv_def (α : ℝ) :
     strategyCostDeriv α =
-      if α ≤ 0 then α * (100 + 2 * α ^ 2) else α * (20 + 2 * α ^ 2) := rfl
+      if α ≤ 0 then α * (100 + 2 * α ^ 2) else α * (20 + 2 * α ^ 2) := by rfl
 
 theorem strategyCostDeriv_of_nonpos {α : ℝ} (hα : α ≤ 0) :
     strategyCostDeriv α = α * (100 + 2 * α ^ 2) := by
@@ -644,7 +638,7 @@ noncomputable def invStrategyCostDeriv (z : ℝ) : ℝ :=
   Classical.choose (existsUnique_strategyCostDeriv_eq z).exists
 
 theorem invStrategyCostDeriv_def (z : ℝ) :
-    invStrategyCostDeriv z = Classical.choose (existsUnique_strategyCostDeriv_eq z).exists := rfl
+    invStrategyCostDeriv z = Classical.choose (existsUnique_strategyCostDeriv_eq z).exists := by rfl
 
 @[simp, grind =]
 theorem strategyCostDeriv_invStrategyCostDeriv (z : ℝ) :
@@ -704,45 +698,45 @@ theorem statePayment_def (c₁ c₂ : SIRCCompartment → ℝ) (i : SIRCCompartm
     statePayment c₁ c₂ i t x m =
       match i with
       | .I => c₁ .I * m * x
-      | _ => c₁ i * (1 - x) * m / (1 + c₂ i * m) := rfl
+      | _ => c₁ i * (1 - x) * m / (1 + c₂ i * m) := by rfl
 
 @[simp, grind =]
 theorem statePayment_S (c₁ c₂ : SIRCCompartment → ℝ) (t x m : ℝ) :
-    statePayment c₁ c₂ .S t x m = c₁ .S * (1 - x) * m / (1 + c₂ .S * m) := rfl
+    statePayment c₁ c₂ .S t x m = c₁ .S * (1 - x) * m / (1 + c₂ .S * m) := by rfl
 
 @[simp, grind =]
 theorem statePayment_I (c₁ c₂ : SIRCCompartment → ℝ) (t x m : ℝ) :
-    statePayment c₁ c₂ .I t x m = c₁ .I * m * x := rfl
+    statePayment c₁ c₂ .I t x m = c₁ .I * m * x := by rfl
 
 @[simp, grind =]
 theorem statePayment_R (c₁ c₂ : SIRCCompartment → ℝ) (t x m : ℝ) :
-    statePayment c₁ c₂ .R t x m = c₁ .R * (1 - x) * m / (1 + c₂ .R * m) := rfl
+    statePayment c₁ c₂ .R t x m = c₁ .R * (1 - x) * m / (1 + c₂ .R * m) := by rfl
 
 @[simp, grind =]
 theorem statePayment_C (c₁ c₂ : SIRCCompartment → ℝ) (t x m : ℝ) :
-    statePayment c₁ c₂ .C t x m = c₁ .C * (1 - x) * m / (1 + c₂ .C * m) := rfl
+    statePayment c₁ c₂ .C t x m = c₁ .C * (1 - x) * m / (1 + c₂ .C * m) := by rfl
 
 theorem statePaymentDerivM_def (c₁ c₂ : SIRCCompartment → ℝ) (i : SIRCCompartment) (t x m : ℝ) :
     statePaymentDerivM c₁ c₂ i t x m =
       match i with
       | .I => c₁ .I * x
-      | _ => c₁ i * (1 - x) / (1 + c₂ i * m) ^ 2 := rfl
+      | _ => c₁ i * (1 - x) / (1 + c₂ i * m) ^ 2 := by rfl
 
 @[simp, grind =]
 theorem statePaymentDerivM_S (c₁ c₂ : SIRCCompartment → ℝ) (t x m : ℝ) :
-    statePaymentDerivM c₁ c₂ .S t x m = c₁ .S * (1 - x) / (1 + c₂ .S * m) ^ 2 := rfl
+    statePaymentDerivM c₁ c₂ .S t x m = c₁ .S * (1 - x) / (1 + c₂ .S * m) ^ 2 := by rfl
 
 @[simp, grind =]
 theorem statePaymentDerivM_I (c₁ c₂ : SIRCCompartment → ℝ) (t x m : ℝ) :
-    statePaymentDerivM c₁ c₂ .I t x m = c₁ .I * x := rfl
+    statePaymentDerivM c₁ c₂ .I t x m = c₁ .I * x := by rfl
 
 @[simp, grind =]
 theorem statePaymentDerivM_R (c₁ c₂ : SIRCCompartment → ℝ) (t x m : ℝ) :
-    statePaymentDerivM c₁ c₂ .R t x m = c₁ .R * (1 - x) / (1 + c₂ .R * m) ^ 2 := rfl
+    statePaymentDerivM c₁ c₂ .R t x m = c₁ .R * (1 - x) / (1 + c₂ .R * m) ^ 2 := by rfl
 
 @[simp, grind =]
 theorem statePaymentDerivM_C (c₁ c₂ : SIRCCompartment → ℝ) (t x m : ℝ) :
-    statePaymentDerivM c₁ c₂ .C t x m = c₁ .C * (1 - x) / (1 + c₂ .C * m) ^ 2 := rfl
+    statePaymentDerivM c₁ c₂ .C t x m = c₁ .C * (1 - x) / (1 + c₂ .C * m) ^ 2 := by rfl
 
 private lemma hasDerivAt_rational_payment (a b m : ℝ) (hden : 1 + b * m ≠ 0) :
     HasDerivAt (fun y : ℝ ↦ a * y / (1 + b * y)) (a / (1 + b * m) ^ 2) m := by
@@ -793,7 +787,7 @@ noncomputable def totalControlWithExternal (ρ : SIRCCompartment → ℝ → ℝ
   αHat i t x + ρ i (αHat i t x) t x
 
 theorem correctiveControl_def (c₃ : SIRCCompartment → ℝ) (i : SIRCCompartment) (αHat t x : ℝ) :
-    correctiveControl c₃ i αHat t x = if αHat ≤ 0 then 0 else -c₃ i * αHat := rfl
+    correctiveControl c₃ i αHat t x = if αHat ≤ 0 then 0 else -c₃ i * αHat := by rfl
 
 @[simp, grind =]
 theorem correctiveControl_of_nonpos (c₃ : SIRCCompartment → ℝ) (i : SIRCCompartment)
@@ -815,12 +809,12 @@ theorem correctiveControl_zero (c₃ : SIRCCompartment → ℝ) (i : SIRCCompart
 
 theorem totalControlWithExternal_def (ρ : SIRCCompartment → ℝ → ℝ → ℝ → ℝ)
     (αHat : SIRCCompartment → ℝ → ℝ → ℝ) (i : SIRCCompartment) (t x : ℝ) :
-    totalControlWithExternal ρ αHat i t x = αHat i t x + ρ i (αHat i t x) t x := rfl
+    totalControlWithExternal ρ αHat i t x = αHat i t x + ρ i (αHat i t x) t x := by rfl
 
 @[simp, grind =]
 theorem totalControlWithExternal_apply (ρ : SIRCCompartment → ℝ → ℝ → ℝ → ℝ)
     (αHat : SIRCCompartment → ℝ → ℝ → ℝ) (i : SIRCCompartment) (t x : ℝ) :
-    totalControlWithExternal ρ αHat i t x = αHat i t x + ρ i (αHat i t x) t x := rfl
+    totalControlWithExternal ρ αHat i t x = αHat i t x + ρ i (αHat i t x) t x := by rfl
 
 /-- Zero-preservation of `correctiveControl`: wherever `αHat i t x = 0`, the total control
 `totalControlWithExternal (correctiveControl c₃) αHat i t x` also vanishes. -/
@@ -896,23 +890,23 @@ noncomputable def initDensity (A xc σc x : ℝ) : ℝ :=
 theorem initCoeffA_def (xc σc : ℝ) :
     initCoeffA xc σc =
       Real.exp (-(1 - xc) ^ 2 / (2 * σc ^ 2)) * (1 - xc) /
-        (2 * σc ^ 3 * Real.sqrt (2 * Real.pi)) := rfl
+        (2 * σc ^ 3 * Real.sqrt (2 * Real.pi)) := by rfl
 
 theorem initCoeffB_def (xc σc : ℝ) :
     initCoeffB xc σc =
       Real.exp (-xc ^ 2 / (2 * σc ^ 2)) * xc /
-        (2 * σc ^ 3 * Real.sqrt (2 * Real.pi)) := rfl
+        (2 * σc ^ 3 * Real.sqrt (2 * Real.pi)) := by rfl
 
 theorem initBracket_def (xc σc x : ℝ) :
     initBracket xc σc x =
       Real.exp (-(x - xc) ^ 2 / (2 * σc ^ 2)) / (σc * Real.sqrt (2 * Real.pi)) +
-        initCoeffA xc σc * x ^ 2 + initCoeffB xc σc * (1 - x) ^ 2 := rfl
+        initCoeffA xc σc * x ^ 2 + initCoeffB xc σc * (1 - x) ^ 2 := by rfl
 
 theorem initNormFactor_def (xc σc : ℝ) :
-    initNormFactor xc σc = ∫ x in (0 : ℝ)..1, initBracket xc σc x := rfl
+    initNormFactor xc σc = ∫ x in (0 : ℝ)..1, initBracket xc σc x := by rfl
 
 theorem initDensity_def (A xc σc x : ℝ) :
-    initDensity A xc σc x = (A / initNormFactor xc σc) * initBracket xc σc x := rfl
+    initDensity A xc σc x = (A / initNormFactor xc σc) * initBracket xc σc x := by rfl
 
 private lemma initCoeffA_nonneg {xc σc : ℝ} (hσ : 0 < σc) (hxc : xc ≤ 1) :
     0 ≤ initCoeffA xc σc := by
@@ -1153,31 +1147,31 @@ noncomputable def novosibirskInitPropPeriod1 (i : SIRCCompartment) : ℝ :=
 noncomputable def novosibirskInitDensityPeriod1 (i : SIRCCompartment) (x : ℝ) : ℝ :=
   initDensity (novosibirskInitPropPeriod1 i) (novosibirskInitCenter i) (novosibirskInitSpread i) x
 
-theorem novosibirskBetaPeriod1_def : novosibirskBetaPeriod1 = (2821 : ℝ) / 10000 := rfl
-theorem novosibirskGammaPeriod1_def : novosibirskGammaPeriod1 = (2530 : ℝ) / 10000 := rfl
-theorem novosibirskDeltaPeriod1_def : novosibirskDeltaPeriod1 = (3657 : ℝ) / 10000 := rfl
-theorem novosibirskMuPeriod1_def : novosibirskMuPeriod1 = (60 : ℝ) / 10000 := rfl
-theorem novosibirskEpsPeriod1_def : novosibirskEpsPeriod1 = (361 : ℝ) / 10000 := rfl
-theorem novosibirskHorizonT_def : novosibirskHorizonT = (100 : ℝ) := rfl
-theorem novosibirskSigma_def : novosibirskSigma = Real.sqrt ((2 : ℝ) / 10) := rfl
+theorem novosibirskBetaPeriod1_def : novosibirskBetaPeriod1 = (2821 : ℝ) / 10000 := by rfl
+theorem novosibirskGammaPeriod1_def : novosibirskGammaPeriod1 = (2530 : ℝ) / 10000 := by rfl
+theorem novosibirskDeltaPeriod1_def : novosibirskDeltaPeriod1 = (3657 : ℝ) / 10000 := by rfl
+theorem novosibirskMuPeriod1_def : novosibirskMuPeriod1 = (60 : ℝ) / 10000 := by rfl
+theorem novosibirskEpsPeriod1_def : novosibirskEpsPeriod1 = (361 : ℝ) / 10000 := by rfl
+theorem novosibirskHorizonT_def : novosibirskHorizonT = (100 : ℝ) := by rfl
+theorem novosibirskSigma_def : novosibirskSigma = Real.sqrt ((2 : ℝ) / 10) := by rfl
 
 theorem novosibirskC1_def (i : SIRCCompartment) :
-    novosibirskC1 i = match i with | .I => 2 | _ => 6 := rfl
+    novosibirskC1 i = match i with | .I => 2 | _ => 6 := by rfl
 
-@[simp, grind =] theorem novosibirskC1_S : novosibirskC1 .S = 6 := rfl
-@[simp, grind =] theorem novosibirskC1_I : novosibirskC1 .I = 2 := rfl
-@[simp, grind =] theorem novosibirskC1_R : novosibirskC1 .R = 6 := rfl
-@[simp, grind =] theorem novosibirskC1_C : novosibirskC1 .C = 6 := rfl
+@[simp, grind =] theorem novosibirskC1_S : novosibirskC1 .S = 6 := by rfl
+@[simp, grind =] theorem novosibirskC1_I : novosibirskC1 .I = 2 := by rfl
+@[simp, grind =] theorem novosibirskC1_R : novosibirskC1 .R = 6 := by rfl
+@[simp, grind =] theorem novosibirskC1_C : novosibirskC1 .C = 6 := by rfl
 
-theorem novosibirskC2_def (i : SIRCCompartment) : novosibirskC2 i = (9 : ℝ) / 10 := rfl
-
-@[simp, grind =]
-theorem novosibirskC2_apply (i : SIRCCompartment) : novosibirskC2 i = (9 : ℝ) / 10 := rfl
-
-theorem novosibirskC3_def (i : SIRCCompartment) : novosibirskC3 i = (7 : ℝ) / 10 := rfl
+theorem novosibirskC2_def (i : SIRCCompartment) : novosibirskC2 i = (9 : ℝ) / 10 := by rfl
 
 @[simp, grind =]
-theorem novosibirskC3_apply (i : SIRCCompartment) : novosibirskC3 i = (7 : ℝ) / 10 := rfl
+theorem novosibirskC2_apply (i : SIRCCompartment) : novosibirskC2 i = (9 : ℝ) / 10 := by rfl
+
+theorem novosibirskC3_def (i : SIRCCompartment) : novosibirskC3 i = (7 : ℝ) / 10 := by rfl
+
+@[simp, grind =]
+theorem novosibirskC3_apply (i : SIRCCompartment) : novosibirskC3 i = (7 : ℝ) / 10 := by rfl
 
 theorem novosibirskInitCenter_def (i : SIRCCompartment) :
     novosibirskInitCenter i =
@@ -1185,12 +1179,12 @@ theorem novosibirskInitCenter_def (i : SIRCCompartment) :
       | .S => (8 : ℝ) / 10
       | .I => (2 : ℝ) / 10
       | .R => (7 : ℝ) / 10
-      | .C => (3 : ℝ) / 10 := rfl
+      | .C => (3 : ℝ) / 10 := by rfl
 
-@[simp, grind =] theorem novosibirskInitCenter_S : novosibirskInitCenter .S = (8 : ℝ) / 10 := rfl
-@[simp, grind =] theorem novosibirskInitCenter_I : novosibirskInitCenter .I = (2 : ℝ) / 10 := rfl
-@[simp, grind =] theorem novosibirskInitCenter_R : novosibirskInitCenter .R = (7 : ℝ) / 10 := rfl
-@[simp, grind =] theorem novosibirskInitCenter_C : novosibirskInitCenter .C = (3 : ℝ) / 10 := rfl
+@[simp, grind =] theorem novosibirskInitCenter_S : novosibirskInitCenter .S = (8 : ℝ) / 10 := by rfl
+@[simp, grind =] theorem novosibirskInitCenter_I : novosibirskInitCenter .I = (2 : ℝ) / 10 := by rfl
+@[simp, grind =] theorem novosibirskInitCenter_R : novosibirskInitCenter .R = (7 : ℝ) / 10 := by rfl
+@[simp, grind =] theorem novosibirskInitCenter_C : novosibirskInitCenter .C = (3 : ℝ) / 10 := by rfl
 
 theorem novosibirskInitSpread_def (i : SIRCCompartment) :
     novosibirskInitSpread i =
@@ -1198,12 +1192,12 @@ theorem novosibirskInitSpread_def (i : SIRCCompartment) :
       | .S => (1 : ℝ) / 10
       | .I => (1 : ℝ) / 10
       | .R => (2 : ℝ) / 10
-      | .C => (2 : ℝ) / 10 := rfl
+      | .C => (2 : ℝ) / 10 := by rfl
 
-@[simp, grind =] theorem novosibirskInitSpread_S : novosibirskInitSpread .S = (1 : ℝ) / 10 := rfl
-@[simp, grind =] theorem novosibirskInitSpread_I : novosibirskInitSpread .I = (1 : ℝ) / 10 := rfl
-@[simp, grind =] theorem novosibirskInitSpread_R : novosibirskInitSpread .R = (2 : ℝ) / 10 := rfl
-@[simp, grind =] theorem novosibirskInitSpread_C : novosibirskInitSpread .C = (2 : ℝ) / 10 := rfl
+@[simp, grind =] theorem novosibirskInitSpread_S : novosibirskInitSpread .S = (1 : ℝ) / 10 := by rfl
+@[simp, grind =] theorem novosibirskInitSpread_I : novosibirskInitSpread .I = (1 : ℝ) / 10 := by rfl
+@[simp, grind =] theorem novosibirskInitSpread_R : novosibirskInitSpread .R = (2 : ℝ) / 10 := by rfl
+@[simp, grind =] theorem novosibirskInitSpread_C : novosibirskInitSpread .C = (2 : ℝ) / 10 := by rfl
 
 theorem novosibirskInitPropPeriod1_def (i : SIRCCompartment) :
     novosibirskInitPropPeriod1 i =
@@ -1211,24 +1205,25 @@ theorem novosibirskInitPropPeriod1_def (i : SIRCCompartment) :
       | .S => (999757 : ℝ) / 1000000
       | .I => (204 : ℝ) / 1000000
       | .R => (39 : ℝ) / 1000000
-      | .C => 0 := rfl
+      | .C => 0 := by rfl
 
 @[simp, grind =]
-theorem novosibirskInitPropPeriod1_S : novosibirskInitPropPeriod1 .S = (999757 : ℝ) / 1000000 := rfl
+theorem novosibirskInitPropPeriod1_S : novosibirskInitPropPeriod1 .S = (999757 : ℝ) / 1000000 :=
+  by rfl
 
 @[simp, grind =]
-theorem novosibirskInitPropPeriod1_I : novosibirskInitPropPeriod1 .I = (204 : ℝ) / 1000000 := rfl
+theorem novosibirskInitPropPeriod1_I : novosibirskInitPropPeriod1 .I = (204 : ℝ) / 1000000 := by rfl
 
 @[simp, grind =]
-theorem novosibirskInitPropPeriod1_R : novosibirskInitPropPeriod1 .R = (39 : ℝ) / 1000000 := rfl
+theorem novosibirskInitPropPeriod1_R : novosibirskInitPropPeriod1 .R = (39 : ℝ) / 1000000 := by rfl
 
 @[simp, grind =]
-theorem novosibirskInitPropPeriod1_C : novosibirskInitPropPeriod1 .C = 0 := rfl
+theorem novosibirskInitPropPeriod1_C : novosibirskInitPropPeriod1 .C = 0 := by rfl
 
 theorem novosibirskInitDensityPeriod1_def (i : SIRCCompartment) (x : ℝ) :
     novosibirskInitDensityPeriod1 i x =
       initDensity (novosibirskInitPropPeriod1 i) (novosibirskInitCenter i)
-        (novosibirskInitSpread i) x := rfl
+        (novosibirskInitSpread i) x := by rfl
 
 @[simp]
 theorem novosibirskSigma_sq : novosibirskSigma ^ 2 = (2 : ℝ) / 10 := by

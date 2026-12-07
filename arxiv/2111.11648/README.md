@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2111.11648` in Lean 4
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the analytical definitions, variational derivations, traveling-wave reductions, supersonic obstruction theorems, augmented phase-field regularizations, and Maxwell stress correspondences in Janel Chua, Vaibhav Agrawal, Timothy Breitzman, George Gazonas, and Kaushik Dayal, *"Phase-Field Modeling and Peridynamics for Defect Dynamics, and an Augmented Phase-Field Model with Viscous Stresses"* (`arXiv:2111.11648`, published in *Journal of the Mechanics and Physics of Solids*, 2022).
 
 ## Formalization Notes
@@ -33,7 +35,7 @@ Formalization notes and statement discrepancies identified in the compiled LaTeX
 - **Title**: *Phase-Field Modeling and Peridynamics for Defect Dynamics, and an Augmented Phase-Field Model with Viscous Stresses*
 - **Author(s)**: Janel Chua, Vaibhav Agrawal, Timothy Breitzman, George Gazonas, Kaushik Dayal
 - **Copyright**: Copyright © 2021 Janel Chua, Vaibhav Agrawal, Timothy Breitzman, George Gazonas, Kaushik Dayal (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.11648 (`arXiv:2111.11648`); DOI: https://doi.org/10.1016/j.jmps.2021.104716; *Journal of the Mechanics and Physics of Solids* (Elsevier)
+- **Source**: https://arxiv.org/abs/2111.11648 (`arXiv:2111.11648v1`); DOI: https://doi.org/10.1016/j.jmps.2021.104716; *Journal of the Mechanics and Physics of Solids* (Elsevier)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

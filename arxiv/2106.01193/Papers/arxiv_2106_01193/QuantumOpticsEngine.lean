@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohit Lal Bera, Sergi Julià-Farré, Maciej
    Lewenstein, Manabendra Nath Bera, "Quantum Heat Engines with Carnot Efficiency at Maximum
-   Power", arXiv:2106.01193 (v1), https://arxiv.org/abs/2106.01193, DOI:
+   Power", arXiv:2106.01193 (v3), https://arxiv.org/abs/2106.01193, DOI:
    https://doi.org/10.1103/PhysRevResearch.4.013157. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -22,7 +22,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Ring
 /-!
 # Quantum-Optics Heat Engine Thermal Ensemble, Partial Trace, and Carnot-at-Maximum-Power
 
-This module completes Section IV of `arXiv:2106.01193v1` on `CavityTwoLevelSpace`, proving
+This module completes Section IV of `arXiv:2106.01193v3` on `CavityTwoLevelSpace`, proving
 infinite-series bosonic Gibbs bath summability and partition-function divergence as `β₁ → 0⁺`,
 well-definedness and density-matrix properties of the infinite-Fock reduced atomic state
 `atomReducedMatrix`, intermediate atom–cavity entanglement (`purity < 1`), exact ensemble state
@@ -48,7 +48,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-`QuantSup_PowerEff_PRR_V22.tex` (`arXiv:2106.01193v1`), Section IV
+`QuantSup_PowerEff_PRR_V22.tex` (`arXiv:2106.01193v3`), Section IV
 (`\label{sec:QObasedHE}`, lines 290–306).
 
 ## Formalization Notes

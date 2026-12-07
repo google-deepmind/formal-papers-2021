@@ -1,20 +1,22 @@
 # On the Hat Guessing Number and Guaranteed Subgraphs
 
-Lean 4 formalization of Peter Bradshaw, *On the hat guessing number and guaranteed subgraphs* (`arXiv:2109.13422v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Peter Bradshaw, *On the hat guessing number and guaranteed subgraphs* (`arXiv:2109.13422v2`).
 
 ## Source & Attribution
 
 - **Title**: *Hat guessing number and guaranteed subgraphs* (compiled TeX title: *On the hat guessing number and guaranteed subgraphs*)
 - **Author(s)**: Peter Bradshaw
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2109.13422 (`arXiv:2109.13422v1` / `arXiv:2109.13422`); arXiv math.CO (2021)
+- **Source**: https://arxiv.org/abs/2109.13422 (`arXiv:2109.13422v2` / `arXiv:2109.13422`); arXiv math.CO (2021)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview and Mathematical Scope
 
-Every theorem, lemma, quantitative upper bound, guaranteed-subgraph corollary, and open-question implication in Sections 1–4 of `arXiv:2109.13422v1` is formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero external megatheorems. All paper-specific declarations live in `namespace Papers.«arxiv-2109.13422»` on Mathlib's `SimpleGraph V` carrier:
+Every theorem, lemma, quantitative upper bound, guaranteed-subgraph corollary, and open-question implication in Sections 1–4 of `arXiv:2109.13422v2` is formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero external megatheorems. All paper-specific declarations live in `namespace Papers.«arxiv-2109.13422»` on Mathlib's `SimpleGraph V` carrier:
 
 1. **Forbidden tree subgraphs (Section 1, Theorem 1.1; Section 2, Lemma 2.1, Theorem 2.2, and Equation (1))**:
    - Bounded-degree independent-set peeling: if $U \subseteq V(G)$ is an independent set of vertices of degree at most $r \ge 1$ and $\mathrm{HG}(G \setminus U) < \ell$ ($\ell \ge 2$), then $\mathrm{HG}(G) \le \ell^r$.
@@ -34,11 +36,11 @@ Every theorem, lemma, quantitative upper bound, guaranteed-subgraph corollary, a
 | Module | Contents |
 |:--- |:--- |
 | `Papers/arxiv-2109.13422.lean` | Top-level umbrella re-exporting all five modules |
-| `Papers/arxiv-2109.13422/DegreeAndIndepSet.lean` | Coloring characterization of $\mathrm{HG}(G) < q$, $\mathrm{HG}(K_n) = n$, forest bound $\mathrm{HG}(G) \le 2$, Farnik's LLL degree bound $\mathrm{HG}(G) < e t$, Lemma 2.1 independent-set peeling, and paw-graph witness |
-| `Papers/arxiv-2109.13422/ForbiddenTree.lean` | Folklore tree-chromatic bound, perfect $t$-ary trees (`perfectKaryTree`, `IsKaryTreeOfHeight`), Theorem 2.2, Equation (1), Theorem 1.1, guaranteed tree/forest subgraphs, Section 4 open questions & girth reduction, and $C_4$ claw-free witness |
-| `Papers/arxiv-2109.13422/TwoGuessAndBlocks.lean` | Modified two-guess hat game (`TwoHatStrategy`, `twoHatGuessingNumber`), list-cardinality invariance, Lemmas 3.1–3.3, two-guess LLL bound, cactus bound $\mathrm{HG}(G) \le 16$, and two-triangle cactus witness |
-| `Papers/arxiv-2109.13422/TreedepthAndDirac.lean` | Rooted tree height & ancestor closure $\mathrm{cl}(T)$, `treedepth`, DFS spanning trees, Lemma 3.4 (Dirac), Lemma 3.5 (treedepth $\le \frac{1}{2} c^2$), Sylvester & two-guess Sylvester sequences, Golomb's constant $\theta$, Equation (2), and $K_{2,3}$ witness |
-| `Papers/arxiv-2109.13422/BoundedCircumference.lean` | He–Li single-guess treedepth bound, Theorem 3.6 ($\mathrm{HG}_2(G) < a_d$), Theorem 1.2 (all `c : ℕ` `rpow`/`floor`, natural-power, Golomb-constant, and existential forms), guaranteed cycle subgraphs, and $K_{2,3}$ / cactus witnesses |
+| `Papers/arxiv_2109_13422/DegreeAndIndepSet.lean` | Coloring characterization of $\mathrm{HG}(G) < q$, $\mathrm{HG}(K_n) = n$, forest bound $\mathrm{HG}(G) \le 2$, Farnik's LLL degree bound $\mathrm{HG}(G) < e t$, Lemma 2.1 independent-set peeling, and paw-graph witness |
+| `Papers/arxiv_2109_13422/ForbiddenTree.lean` | Folklore tree-chromatic bound, perfect $t$-ary trees (`perfectKaryTree`, `IsKaryTreeOfHeight`), Theorem 2.2, Equation (1), Theorem 1.1, guaranteed tree/forest subgraphs, Section 4 open questions & girth reduction, and $C_4$ claw-free witness |
+| `Papers/arxiv_2109_13422/TwoGuessAndBlocks.lean` | Modified two-guess hat game (`TwoHatStrategy`, `twoHatGuessingNumber`), list-cardinality invariance, Lemmas 3.1–3.3, two-guess LLL bound, cactus bound $\mathrm{HG}(G) \le 16$, and two-triangle cactus witness |
+| `Papers/arxiv_2109_13422/TreedepthAndDirac.lean` | Rooted tree height & ancestor closure $\mathrm{cl}(T)$, `treedepth`, DFS spanning trees, Lemma 3.4 (Dirac), Lemma 3.5 (treedepth $\le \frac{1}{2} c^2$), Sylvester & two-guess Sylvester sequences, Golomb's constant $\theta$, Equation (2), and $K_{2,3}$ witness |
+| `Papers/arxiv_2109_13422/BoundedCircumference.lean` | He–Li single-guess treedepth bound, Theorem 3.6 ($\mathrm{HG}_2(G) < a_d$), Theorem 1.2 (all `c : ℕ` `rpow`/`floor`, natural-power, Golomb-constant, and existential forms), guaranteed cycle subgraphs, and $K_{2,3}$ / cactus witnesses |
 
 ## Source-to-Lean Correspondence
 

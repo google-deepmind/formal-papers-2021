@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2110.13328"
-  description: "Lean 4 formalization of \"Eigenvalue Bounds for Double Saddle-Point Systems\" (arXiv:2110.13328v1)."
+  description: "Lean 4 formalization of \"Eigenvalue Bounds for Double Saddle-Point Systems\" (arXiv:2110.13328v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -13,17 +13,17 @@ sources:
     authors:
       - "Susanne Bradley"
       - "Chen Greif"
-    id: "https://arxiv.org/abs/2110.13328v1"
+    id: "https://arxiv.org/abs/2110.13328v2"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2021
-    url: "https://arxiv.org/abs/2110.13328v1"
+    url: "https://arxiv.org/abs/2110.13328v2"
     source_category: "arxiv"
     arxiv: "2110.13328"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     doi: "10.1093/imanum/drac077"
     venue: "arXiv math.NA"
 

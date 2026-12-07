@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Song Liu, "Estimating the Arc Length of the
-   Optimal ROC Curve and Lower Bounding the Maximal AUC", arXiv:2110.09651v1,
+   Optimal ROC Curve and Lower Bounding the Maximal AUC", arXiv:2110.09651v3,
    https://arxiv.org/abs/2110.09651. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ Formalizes the population gradient and Hessian integral operator (Appendix G), s
 and local-interior criteria (Section 4.3, Propositions 4 and 5, Appendices D and F),
 fractional-power range condition (Assumption 3), log-ratio sample objective (Appendix J), and a
 two-point witness on `EuclideanSpace ℝ (Fin 2)` for Song Liu, *Estimating the Arc Length of the
-Optimal ROC Curve and Lower Bounding the Maximal AUC* (`arXiv:2110.09651v1`,
+Optimal ROC Curve and Lower Bounding the Maximal AUC* (`arXiv:2110.09651v3`,
 `neurips_2022.tex`).
 
 ## Main declarations

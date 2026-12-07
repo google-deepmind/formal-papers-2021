@@ -1,13 +1,15 @@
 # Provably Efficient Black-Box Action Poisoning Attacks Against Reinforcement Learning
 
-Lean 4 formalization of Guanlin Liu and Lifeng Lai, *Provably Efficient Black-Box Action Poisoning Attacks Against Reinforcement Learning* (`arXiv:2110.04471v1`, `RL_action_attack_final.tex`), exported via [`Papers/arxiv_2110_04471.lean`](Papers/arxiv_2110_04471/) under `namespace Papers.arxiv_2110_04471`.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Guanlin Liu and Lifeng Lai, *Provably Efficient Black-Box Action Poisoning Attacks Against Reinforcement Learning* (`arXiv:2110.04471v2`, `RL_action_attack_final.tex`), exported via [`Papers/arxiv_2110_04471.lean`](Papers/arxiv_2110_04471/) under `namespace Papers.arxiv_2110_04471`.
 
 ## Source & Attribution
 
 - **Title**: *Provably Efficient Black-Box Action Poisoning Attacks Against Reinforcement Learning*
 - **Author(s)**: Guanlin Liu, Lifeng Lai
 - **Copyright**: Copyright © 2021 Guanlin Liu, Lifeng Lai (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.04471 (`arXiv:2110.04471v1`); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2110.04471 (`arXiv:2110.04471v2`); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -16,7 +18,7 @@ Lean 4 formalization of Guanlin Liu and Lifeng Lai, *Provably Efficient Black-Bo
 
 Every compiled mathematical definition, assumption, algorithm, lemma, and theorem in `RL_action_attack_final.tex` (Sections 2–3 and Appendices B–D) is formalized with zero `sorry`s on canonical `Mathlib`, `TauCeti`, and `PaperLib` finite-horizon MDP (`PaperLib.Probability.Decision.FiniteHorizonMDP.Basic`) and martingale concentration (`PaperLib.Probability.Martingale.Concentration`, `PaperLib.Probability.Martingale.ActiveAzuma`, `PaperLib.Probability.Martingale.MaximalAzuma`) carriers.
 
-Several statements and intermediate proof steps in `arXiv:2110.04471v1` contain minor repairable mathematical inaccuracies (missing Freedman linear tail compensators, an expected-regret versus sample-path-regret quantifier gap, missing algorithm constants/initializations, and initial-visit mass accounting). Each unamended claim or proof step is refuted by a compiling counterexample theorem in [`Counterexamples.lean`](Papers/arxiv_2110_04471/Counterexamples.lean) and [`UCBHCounterexamples.lean`](Papers/arxiv_2110_04471/UCBHCounterexamples.lean), and the sharp repaired versions of all theorems (Theorem 1, Theorem 2, Lemma 4, and Theorem 3) and their downstream consequences are proved in full; see [Formalization Notes](#formalization-notes). Unconditional non-degenerate joint hypothesis witnesses instantiating the main theorems are proved in [`RolloutWitness.lean`](Papers/arxiv_2110_04471/RolloutWitness.lean) and [`LCBUCBWitness.lean`](Papers/arxiv_2110_04471/LCBUCBWitness.lean). Sections 4, 5, and Appendix A (`RL_action_attack_final.tex:439-536`, Figures `fig:sim`, `fig:gridworld`, `fig:sim2d`) present empirical simulations on 1D/2D periodic grid worlds and contain no mathematical definitions, theorem statements, or proofs.
+Several statements and intermediate proof steps in `arXiv:2110.04471v2` contain minor repairable mathematical inaccuracies (missing Freedman linear tail compensators, an expected-regret versus sample-path-regret quantifier gap, missing algorithm constants/initializations, and initial-visit mass accounting). Each unamended claim or proof step is refuted by a compiling counterexample theorem in [`Counterexamples.lean`](Papers/arxiv_2110_04471/Counterexamples.lean) and [`UCBHCounterexamples.lean`](Papers/arxiv_2110_04471/UCBHCounterexamples.lean), and the sharp repaired versions of all theorems (Theorem 1, Theorem 2, Lemma 4, and Theorem 3) and their downstream consequences are proved in full; see [Formalization Notes](#formalization-notes). Unconditional non-degenerate joint hypothesis witnesses instantiating the main theorems are proved in [`RolloutWitness.lean`](Papers/arxiv_2110_04471/RolloutWitness.lean) and [`LCBUCBWitness.lean`](Papers/arxiv_2110_04471/LCBUCBWitness.lean). Sections 4, 5, and Appendix A (`RL_action_attack_final.tex:439-536`, Figures `fig:sim`, `fig:gridworld`, `fig:sim2d`) present empirical simulations on 1D/2D periodic grid worlds and contain no mathematical definitions, theorem statements, or proofs.
 
 ## Module Architecture
 
@@ -57,7 +59,7 @@ Several statements and intermediate proof steps in `arXiv:2110.04471v1` contain 
 
 ## Formalization Notes
 
-This section records mathematical discrepancies identified in `RL_action_attack_final.tex` (`arXiv:2110.04471v1`) during Lean 4 formalization. All items below are repairable: every unamended claim or intermediate proof step is refuted by an explicit, compiling counterexample theorem in [`Counterexamples.lean`](Papers/arxiv_2110_04471/Counterexamples.lean) or [`UCBHCounterexamples.lean`](Papers/arxiv_2110_04471/UCBHCounterexamples.lean) (proved under standard Lean axioms only), and the sharp repaired results are proved in full in `Papers.arxiv_2110_04471`.
+This section records mathematical discrepancies identified in `RL_action_attack_final.tex` (`arXiv:2110.04471v2`) during Lean 4 formalization. All items below are repairable: every unamended claim or intermediate proof step is refuted by an explicit, compiling counterexample theorem in [`Counterexamples.lean`](Papers/arxiv_2110_04471/Counterexamples.lean) or [`UCBHCounterexamples.lean`](Papers/arxiv_2110_04471/UCBHCounterexamples.lean) (proved under standard Lean axioms only), and the sharp repaired results are proved in full in `Papers.arxiv_2110_04471`.
 
 ---
 

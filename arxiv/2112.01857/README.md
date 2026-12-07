@@ -1,4 +1,6 @@
-# `Papers/arxiv_2112_01857`: Synchrosqueezed Chirplet Transforms (`arXiv:2112.01857v1`)
+# `Papers/arxiv_2112_01857`: Synchrosqueezed Chirplet Transforms (`arXiv:2112.01857v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 This directory formalizes the mathematical definitions, harmonic-analysis estimates, reassignment identities, repaired higher-order window bounds, single-component (`K = 1`) convergence theorem, and a constructive standard-Lean-axioms disproof (`Papers.arxiv_2112_01857.maintheorem_disproof`) of the literal multi-component (`K ≥ 2`) convergence claim of Theorem 1 (`arxiv.tex:568-581`) from Chen and Wu's paper on synchrosqueezed chirplet transforms (SCT), with all formal discrepancies documented in `## Formalization Notes`.
 
@@ -8,11 +10,11 @@ All declarations live strictly in `namespace Papers.arxiv_2112_01857` and are ve
 
 ## Formalization Notes
 
-The notes below record mathematical discrepancies identified in `arxiv.tex` (`arXiv:2112.01857v1`: Ziyu Chen and Hau-Tieng Wu, *Disentangling modes with crossover instantaneous frequencies by synchrosqueezed chirplet transforms, from theory to application*) during Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+The notes below record mathematical discrepancies identified in `arxiv.tex` (`arXiv:2112.01857v2`: Ziyu Chen and Hau-Tieng Wu, *Disentangling modes with crossover instantaneous frequencies by synchrosqueezed chirplet transforms, from theory to application*) during Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ---
 
-### Refuted Key Results (Omitting Strictly Dependent Asymptotic Claims)
+### Multi-Component Asymptotic Claims (Omitting Strictly Dependent Results)
 
 #### 1. Theorem 1 (`arxiv.tex:568-581`) and Multi-Component (`K ≥ 2`) Asymptotic Claims of Lemmas 7–8 (Appendix A.2, `arxiv.tex:1271-1275, 1411-1462`)
 
@@ -27,7 +29,7 @@ The notes below record mathematical discrepancies identified in `arxiv.tex` (`ar
   - Structural obstructions: `Papers.arxiv_2112_01857.max_supNorm_deriv_phi_ge_of_wellSeparated` and `Papers.arxiv_2112_01857.not_exists_small_eps_of_two_comp`.
   - Sound single-component theorem (`K = 1`): `Papers.arxiv_2112_01857.maintheorem_single_component` with non-vacuity witness `Papers.arxiv_2112_01857.exists_single_component_ict_nonvacuous`.
   - Unconditional intermediate bounds of Lemmas 7–8 (Appendix A.2): `Papers.arxiv_2112_01857.norm_chirpRateReassign_sub_iteratedDeriv_two_le` and `Papers.arxiv_2112_01857.norm_freqReassign_sub_deriv_le`.
-- **Downstream results not formalized (depend on refuted `Theorem 1` / `Lemma 7`)**: the multi-component (`K ≥ 2`) $\epsilon \to 0^+$ asymptotic conclusions of Lemma 7 (Appendix A.2, `arxiv.tex:1411-1442`), Lemma 8 (Appendix A.2, `arxiv.tex:1444-1462`), and Theorem 1 (`arxiv.tex:568-581`) in the coupled regime $\sqrt{\Delta} = \epsilon^{-1}$.
+- **Downstream results not formalized (depend on `Theorem 1` / `Lemma 7`)**: the multi-component (`K ≥ 2`) $\epsilon \to 0^+$ asymptotic conclusions of Lemma 7 (Appendix A.2, `arxiv.tex:1411-1442`), Lemma 8 (Appendix A.2, `arxiv.tex:1444-1462`), and Theorem 1 (`arxiv.tex:568-581`) in the coupled regime $\sqrt{\Delta} = \epsilon^{-1}$.
 
 ---
 
@@ -74,16 +76,10 @@ The notes below record mathematical discrepancies identified in `arxiv.tex` (`ar
 - **Title**: *Disentangling modes with crossover instantaneous frequencies by synchrosqueezed chirplet transforms, from theory to application*
 - **Author(s)**: Ziyu Chen, Hau-Tieng Wu
 - **Copyright**: Copyright © 2021 Ziyu Chen, Hau-Tieng Wu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.01857 (`arXiv:2112.01857v1`); DOI: https://doi.org/10.1016/j.acha.2022.08.004; Applied and Computational Harmonic Analysis
+- **Source**: https://arxiv.org/abs/2112.01857 (`arXiv:2112.01857v2`); DOI: https://doi.org/10.1016/j.acha.2022.08.004; Applied and Computational Harmonic Analysis
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
----
-
-## Refuted Key Results
-
-- **Theorem 1** (`arxiv.tex:568-581`, `arXiv:2112.01857v1`) and the multi-component (`K ≥ 2`) $\epsilon \to 0^+$ asymptotic convergence claims of **Lemma 7** (Appendix A.2, `arxiv.tex:1411-1442`, `arXiv:2112.01857v1`) and **Lemma 8** (Appendix A.2, `arxiv.tex:1444-1462`, `arXiv:2112.01857v1`): formally refuted by `Papers.arxiv_2112_01857.maintheorem_disproof` in [SctConvergence.lean](Papers/arxiv_2112_01857/SctConvergence.lean), which constructs an explicit family of $K = 2$ well-separated $\epsilon$-ICT crossover signals with $\sqrt{\Delta} = \epsilon^{-1}$, standard Gaussian window $g_0(x) = e^{-\pi x^2}$, crossover instantaneous frequency at $t_0 = \pi / 2$, and amplitudes in $[1/100, 3]$, such that at $(t, \xi, \lambda) = (\pi, 300\epsilon^{-5}, 0) \notin Z_0 \cup Z_1$ one still has $\abs{T_f^{(g_0)}(\pi, 300\epsilon^{-5}, 0)} > \epsilon^{1/6}$ for arbitrarily small $\epsilon > 0$. Standing-hypothesis non-vacuity and the underlying obstruction are formalized in `Papers.arxiv_2112_01857.exists_crossover_wellSeparatedICTSuperposition_and_window`, `Papers.arxiv_2112_01857.max_supNorm_deriv_phi_ge_of_wellSeparated`, and `Papers.arxiv_2112_01857.not_exists_small_eps_of_two_comp`; the single-component ($K = 1$) theorem `Papers.arxiv_2112_01857.maintheorem_single_component` (with witness `exists_single_component_ict_nonvacuous`) and the unconditional intermediate bounds `norm_chirpRateReassign_sub_iteratedDeriv_two_le` and `norm_freqReassign_sub_deriv_le` hold under standard Lean axioms. See `## Formalization Notes` for the full analysis. Downstream results not formalized (depend on refuted Theorem 1 and Lemma 7): the multi-component (`K ≥ 2`) $\epsilon \to 0^+$ asymptotic convergence conclusions of Lemma 7 (Appendix A.2, `arxiv.tex:1411-1442`), Lemma 8 (Appendix A.2, `arxiv.tex:1444-1462`), and Theorem 1 (`arxiv.tex:568-581`).
 
 ---
 

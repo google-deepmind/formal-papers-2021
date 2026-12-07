@@ -24,7 +24,7 @@ import TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.Basic
 
 PDE and boundary-value theory for `hyperbolicLaplacian` (`Δ₀`) and `hyperbolicPoissonKernel` on
 the unit ball `Bⁿ ⊂ ℝⁿ` from Section 4 of M. Mateljević and N. Mutavdžić, *"The Boundary Schwarz
-lemma for harmonic and pluriharmonic mappings and some generalisations"* (`arXiv:2111.02384v1`,
+lemma for harmonic and pluriharmonic mappings and some generalisations"* (`arXiv:2111.02384v5`,
 source `SchNM_MM_Malay.tex`):
 
 1. Algebraic rules, `LinearIsometryEquiv` invariance, non-divergence rewrite, and weak maximum,

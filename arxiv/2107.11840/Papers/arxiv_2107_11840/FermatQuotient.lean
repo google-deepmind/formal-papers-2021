@@ -28,13 +28,13 @@ $\ell^1$ spectral norm bounds for `arXiv:2107.11840v1`.
 
 ## Main declarations
 
-- `Papers.«arxiv-2107.11840».fermatQuotient`: Fermat quotient $q_p(u) \in \{0, \dots, p - 1\}$
+- `Papers.arxiv_2107_11840.fermatQuotient`: Fermat quotient $q_p(u) \in \{0, \dots, p - 1\}$
   modulo $p$, with `fermatQuotient_lt`, `fermatQuotient_mul_prime`,
   `fermatQuotient_add_mul_prime`, and `fermatQuotient_periodic`.
-- `Papers.«arxiv-2107.11840».fermatThresholdSeq`: binary threshold sequence
+- `Papers.arxiv_2107_11840.fermatThresholdSeq`: binary threshold sequence
   $e_u = \mathbf{1}_{q_p(u) / p \ge 1/2}$, with `fermatThresholdSeq_periodic` and
   `fermatThresholdSeq_zero_one`.
-- `Papers.«arxiv-2107.11840».thresholdFourierCoeff`: discrete Fourier coefficients of
+- `Papers.arxiv_2107_11840.thresholdFourierCoeff`: discrete Fourier coefficients of
   $(-1)^{e_u}$ in $q_p(u) \bmod p$, with Fourier inversion
   `neg_one_pow_fermatThresholdSeq_eq_fourier`, Parseval identity
   `sum_norm_sq_thresholdFourierCoeff`, and $\ell^1$ bounds `sum_norm_thresholdFourierCoeff_le`
@@ -42,8 +42,7 @@ $\ell^1$ spectral norm bounds for `arXiv:2107.11840v1`.
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2107.11840v1`,
-Section 3 `\label{sec:applications}`, "Fermat quotient threshold sequence"):
+`main.tex` (`arXiv:2107.11840v1`, Section 3, "Fermat quotient threshold sequence"):
 - Fermat quotient $q_p(u)$: `fermatQuotient`, `fermatQuotient_lt`, `fermatQuotient_mul_prime`,
   `fermatQuotient_add_mul_prime`, `fermatQuotient_periodic`.
 - Binary threshold sequence $\mathcal{E} = (e_n)_{n=0}^\infty$: `fermatThresholdSeq`,

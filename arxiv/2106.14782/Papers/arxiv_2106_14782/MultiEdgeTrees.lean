@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Helmut Prodinger, "Weighted unary-binary
-   trees, Hex-trees, marked ordered trees, and related structures", arXiv:2106.14782 (v1),
+   trees, Hex-trees, marked ordered trees, and related structures", arXiv:2106.14782 (v2),
    https://arxiv.org/abs/2106.14782. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ Formalization of ordered planar multi-edge trees, their generating series, and t
 vertical unary-chain bijection with uncoloured unary-binary trees from Section 6 ("A bijection
 between multi-edge trees and 3-coloured Motzkin paths", lines 929–940 and 1404–1809) of Helmut
 Prodinger, *"Weighted unary-binary trees, Hex-trees, marked ordered trees, and related structures"*
-(`arXiv:2106.14782v1`, text revision August 16, 2021), under standard Lean axioms.
+(`arXiv:2106.14782v2`, text revision August 16, 2021), under standard Lean axioms.
 
 ## Main declarations
 

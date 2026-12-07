@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dylanger S. Pittman, "A constructive proof of
-   the Bollobás-Varopoulos theorem", arXiv:2110.11336v1, https://arxiv.org/abs/2110.11336.
+   the Bollobás-Varopoulos theorem", arXiv:2110.11336v2, https://arxiv.org/abs/2110.11336.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Measure.Real
 # Background on Non-Atomic Measures and Weighted Hall Generalizations
 
 This module formalizes the measure-theoretic and combinatorial preliminaries for Pittman's
-constructive proof of the finite Bollobás–Varopoulos theorem (`arXiv:2110.11336v1`, Section 2):
+constructive proof of the finite Bollobás–Varopoulos theorem (`arXiv:2110.11336v2`, Section 2):
 
 1. Finiteness of atoms under $\sigma$-finite measures and the real-valued splitting
    characterization of `MeasureTheory.IsAtomless` on finite measure spaces.

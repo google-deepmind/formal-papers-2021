@@ -1,5 +1,7 @@
 # Coupled Asymmetric Oscillators at Resonance (`arXiv:2103.06699v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of A. Boscaggin, W. Dambrosio, and D. Papini, *Unbounded solutions to a system of coupled asymmetric oscillators at resonance* (`arXiv:2103.06699v1`, `main.tex`).
 
 **Verification scope**: All compiled definitions, lemmas, theorems, remarks, and corollaries of Sections 2–4 are proved in full inside `namespace Papers.arxiv_2103_06699` strictly under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry` and zero additional axioms. Three minor statement and proof discrepancies in the source preprint are documented, disproved on concrete witnesses, and proved in repaired form under `## Formalization Notes` below; all downstream theorems hold in full.

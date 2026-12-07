@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Matthew de Brecht, "Constructing the space
-   of valuations of a quasi-Polish space as a space of ideals", arXiv:2106.15780 (v1),
+   of valuations of a quasi-Polish space as a space of ideals", arXiv:2106.15780 (v2),
    https://arxiv.org/abs/2106.15780. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -45,7 +45,7 @@ standard axioms.
 ## Source correspondence
 
 - Source preprint: Matthew de Brecht, "Constructing the space of valuations of a quasi-Polish
-  space as a space of ideals", `arXiv:2106.15780v1`.
+  space as a space of ideals", `arXiv:2106.15780v2`.
 - `Arxiv_Valuations.tex`, lines 128–138: `precV`, `isTrans_precV`, `zero_precV`,
   `exists_rel_of_precV`, `sum_le_sum_of_precV`, `isQuasiPolishSpace_idealSpace_precV`.
 - `Arxiv_Valuations.tex`, lines 141–148: `fVSet`, `gVFun`.

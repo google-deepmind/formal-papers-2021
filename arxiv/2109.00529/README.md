@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2109.00529v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of R. B. Paris, *The asymptotic expansion of the Bateman and Havelock
 functions of large order and argument* (`arXiv:2109.00529v1`), carried out inside
 `namespace Papers.arxiv_2109_00529` and exported by `Papers/arxiv_2109_00529.lean`.

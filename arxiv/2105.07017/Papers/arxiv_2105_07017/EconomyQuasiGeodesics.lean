@@ -51,13 +51,14 @@ open scoped Matrix.Norms.L2Operator
 
 /-! ### 1. Retraction and Three Representations -/
 
-/-- A smooth retraction on $\mathrm{St}(n, p)$: for every $U \in \mathrm{St}(n, p)$, $R_U$ is
-smooth, maps $T_U \mathrm{St}(n, p)$ into $\mathrm{St}(n, p)$, fixes $U$ at $0$, and has
-directional derivative $\Delta$ at $0$ along every $\Delta \in T_U \mathrm{St}(n, p)$. -/
+/-- A smooth retraction on $\mathrm{St}(n, p)$: $R$ is jointly smooth in $(U, \Delta)$, and for
+every $U \in \mathrm{St}(n, p)$, $R_U$ maps $T_U \mathrm{St}(n, p)$ into $\mathrm{St}(n, p)$,
+fixes $U$ at $0$, and has directional derivative $\Delta$ at $0$ along every
+$\Delta \in T_U \mathrm{St}(n, p)$. -/
 def IsStiefelRetraction {n p : ℕ}
     (R : Matrix (Fin n) (Fin p) ℝ → Matrix (Fin n) (Fin p) ℝ → Matrix (Fin n) (Fin p) ℝ) : Prop :=
+  ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry R) ∧
   ∀ U ∈ Stiefel n p,
-    ContDiff ℝ (⊤ : ℕ∞) (R U) ∧
     (∀ Δ ∈ StiefelTangent U, R U Δ ∈ Stiefel n p) ∧
     R U 0 = U ∧
     (∀ Δ ∈ StiefelTangent U, HasDerivAt (fun t : ℝ ↦ R U (t • Δ)) Δ 0)
@@ -66,8 +67,9 @@ def IsStiefelRetraction {n p : ℕ}
 theorem isStiefelRetraction_def {n p : ℕ}
     (R : Matrix (Fin n) (Fin p) ℝ → Matrix (Fin n) (Fin p) ℝ → Matrix (Fin n) (Fin p) ℝ) :
     IsStiefelRetraction R ↔
+      ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry R) ∧
       ∀ U ∈ Stiefel n p,
-        ContDiff ℝ (⊤ : ℕ∞) (R U) ∧ (∀ Δ ∈ StiefelTangent U, R U Δ ∈ Stiefel n p) ∧
+        (∀ Δ ∈ StiefelTangent U, R U Δ ∈ Stiefel n p) ∧
         R U 0 = U ∧ (∀ Δ ∈ StiefelTangent U, HasDerivAt (fun t : ℝ ↦ R U (t • Δ)) Δ 0) :=
   Iff.rfl
 
@@ -83,7 +85,7 @@ theorem simpleRetraction_def {n p : ℕ} (U Δ : Matrix (Fin n) (Fin p) ℝ) :
       NormedSpace.exp ((1 - U * Uᵀ) * Δ * Uᵀ - U * Δᵀ * (1 - U * Uᵀ)) * U *
         NormedSpace.exp (Uᵀ * Δ) := by rfl
 
-/-- Compact-SVD representation of the economy-size quasi-geodesic (eq. (5)). -/
+/-- Compact-SVD representation of the economy-size quasi-geodesic (eq. (3)). -/
 noncomputable def simpleQuasiGeodesicSVD {n p : ℕ}
     (U Q : Matrix (Fin n) (Fin p) ℝ) (σ : Fin p → ℝ)
     (V A : Matrix (Fin p) (Fin p) ℝ) (t : ℝ) : Matrix (Fin n) (Fin p) ℝ :=
@@ -165,11 +167,11 @@ private lemma hasDerivAt_matMul {m k l : Type*} [Finite m] [Fintype k] [Finite l
         (hasDerivAt_matrix_iff.1 hf i r).mul (hasDerivAt_matrix_iff.1 hg r j)
 
 private lemma contDiff_matMul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {n p : ℕ} {f : E → Matrix (Fin n) (Fin p) ℝ} {h : E → Matrix (Fin p) (Fin p) ℝ}
+    {m k l : ℕ} {f : E → Matrix (Fin m) (Fin k) ℝ} {h : E → Matrix (Fin k) (Fin l) ℝ}
     (hf : ContDiff ℝ (⊤ : ℕ∞) f) (hh : ContDiff ℝ (⊤ : ℕ∞) h) :
     ContDiff ℝ (⊤ : ℕ∞) (fun x ↦ f x * h x) := by
-  let B : Matrix (Fin n) (Fin p) ℝ →L[ℝ] Matrix (Fin p) (Fin p) ℝ →L[ℝ]
-      Matrix (Fin n) (Fin p) ℝ :=
+  let B : Matrix (Fin m) (Fin k) ℝ →L[ℝ] Matrix (Fin k) (Fin l) ℝ →L[ℝ]
+      Matrix (Fin m) (Fin l) ℝ :=
     LinearMap.toContinuousLinearMap
       { toFun := fun M ↦ LinearMap.toContinuousLinearMap
           { toFun := fun N ↦ M * N
@@ -178,6 +180,16 @@ private lemma contDiff_matMul {E : Type*} [NormedAddCommGroup E] [NormedSpace �
         map_add' := fun M₁ M₂ ↦ by ext N i j; simp [Matrix.add_mul]
         map_smul' := fun r M ↦ by ext N i j; simp [Matrix.smul_mul] }
   exact B.isBoundedBilinearMap.contDiff.comp (hf.prodMk hh)
+
+private lemma contDiff_transpose {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {m k : ℕ} {f : E → Matrix (Fin m) (Fin k) ℝ} (hf : ContDiff ℝ (⊤ : ℕ∞) f) :
+    ContDiff ℝ (⊤ : ℕ∞) (fun x ↦ (f x)ᵀ) := by
+  let T : Matrix (Fin m) (Fin k) ℝ →L[ℝ] Matrix (Fin k) (Fin m) ℝ :=
+    LinearMap.toContinuousLinearMap
+      { toFun := Matrix.transpose
+        map_add' := fun _ _ ↦ Matrix.transpose_add _ _
+        map_smul' := fun _ _ ↦ Matrix.transpose_smul _ _ }
+  exact T.contDiff.comp hf
 
 theorem simpleRetraction_zero {n p : ℕ} (U : Matrix (Fin n) (Fin p) ℝ) :
     simpleRetraction U 0 = U := by
@@ -204,32 +216,50 @@ theorem simpleRetraction_mem_stiefel {n p : ℕ} {U Δ : Matrix (Fin n) (Fin p) 
             NormedSpace.exp (Uᵀ * Δ) := by simp only [Matrix.transpose_mul, Matrix.mul_assoc]
     _ = 1 := by rw [h1, Matrix.mul_one, mem_stiefel_iff.1 hU, Matrix.mul_one, h2]
 
+/-- `simpleRetraction` is jointly smooth (`ContDiff ℝ ⊤`) in `(U, Δ)`. -/
+theorem contDiff_uncurry_simpleRetraction {n p : ℕ} :
+    ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry (simpleRetraction (n := n) (p := p))) := by
+  let _ : NormedAlgebra ℝ (Matrix (Fin n) (Fin n) ℝ) := Matrix.l2OpNormedAlgebraReal
+  let _ : NormedAlgebra ℝ (Matrix (Fin p) (Fin p) ℝ) := Matrix.l2OpNormedAlgebraReal
+  have hU : ContDiff ℝ (⊤ : ℕ∞)
+      (fun P : Matrix (Fin n) (Fin p) ℝ × Matrix (Fin n) (Fin p) ℝ ↦ P.1) := contDiff_fst
+  have hΔ : ContDiff ℝ (⊤ : ℕ∞)
+      (fun P : Matrix (Fin n) (Fin p) ℝ × Matrix (Fin n) (Fin p) ℝ ↦ P.2) := contDiff_snd
+  have hUt := contDiff_transpose hU
+  have hΔt := contDiff_transpose hΔ
+  have hP : ContDiff ℝ (⊤ : ℕ∞)
+      (fun P : Matrix (Fin n) (Fin p) ℝ × Matrix (Fin n) (Fin p) ℝ ↦ 1 - P.1 * P.1ᵀ) :=
+    contDiff_const.sub (contDiff_matMul hU hUt)
+  have hK : ContDiff ℝ (⊤ : ℕ∞)
+      (fun P : Matrix (Fin n) (Fin p) ℝ × Matrix (Fin n) (Fin p) ℝ ↦
+        (1 - P.1 * P.1ᵀ) * P.2 * P.1ᵀ - P.1 * P.2ᵀ * (1 - P.1 * P.1ᵀ)) :=
+    (contDiff_matMul (contDiff_matMul hP hΔ) hUt).sub
+      (contDiff_matMul (contDiff_matMul hU hΔt) hP)
+  have h1 : ContDiff ℝ (⊤ : ℕ∞)
+      (fun P : Matrix (Fin n) (Fin p) ℝ × Matrix (Fin n) (Fin p) ℝ ↦
+        NormedSpace.exp
+          ((1 - P.1 * P.1ᵀ) * P.2 * P.1ᵀ - P.1 * P.2ᵀ * (1 - P.1 * P.1ᵀ)) * P.1) :=
+    contDiff_matMul ((NormedSpace.contDiff_exp (𝕂 := ℝ)).comp hK) hU
+  have h2 : ContDiff ℝ (⊤ : ℕ∞)
+      (fun P : Matrix (Fin n) (Fin p) ℝ × Matrix (Fin n) (Fin p) ℝ ↦
+        NormedSpace.exp (P.1ᵀ * P.2)) :=
+    (NormedSpace.contDiff_exp (𝕂 := ℝ)).comp (contDiff_matMul hUt hΔ)
+  exact contDiff_matMul h1 h2
+
 theorem contDiff_simpleRetraction {n p : ℕ} (U : Matrix (Fin n) (Fin p) ℝ) :
     ContDiff ℝ (⊤ : ℕ∞) (simpleRetraction U) := by
   let _ : NormedAlgebra ℝ (Matrix (Fin n) (Fin n) ℝ) := Matrix.l2OpNormedAlgebraReal
   let _ : NormedAlgebra ℝ (Matrix (Fin p) (Fin p) ℝ) := Matrix.l2OpNormedAlgebraReal
-  let L₁ : Matrix (Fin n) (Fin p) ℝ →L[ℝ] Matrix (Fin n) (Fin n) ℝ :=
-    LinearMap.toContinuousLinearMap
-      { toFun := fun Δ ↦ (1 - U * Uᵀ) * Δ * Uᵀ - U * Δᵀ * (1 - U * Uᵀ)
-        map_add' := fun _ _ ↦ by
-          simp only [Matrix.transpose_add, Matrix.mul_add, Matrix.add_mul]; abel
-        map_smul' := fun _ _ ↦ by
-          simp only [Matrix.transpose_smul, Matrix.mul_smul, Matrix.smul_mul, RingHom.id_apply,
-            smul_sub] }
-  let L₂ : Matrix (Fin n) (Fin p) ℝ →L[ℝ] Matrix (Fin p) (Fin p) ℝ :=
-    LinearMap.toContinuousLinearMap
-      { toFun := fun Δ ↦ Uᵀ * Δ
-        map_add' := fun _ _ ↦ Matrix.mul_add Uᵀ _ _
-        map_smul' := fun _ _ ↦ Matrix.mul_smul Uᵀ _ _ }
-  let RU : Matrix (Fin n) (Fin n) ℝ →L[ℝ] Matrix (Fin n) (Fin p) ℝ :=
-    LinearMap.toContinuousLinearMap
-      { toFun := fun M ↦ M * U
-        map_add' := fun _ _ ↦ Matrix.add_mul _ _ U
-        map_smul' := fun _ _ ↦ Matrix.smul_mul _ _ U }
-  have h1 : ContDiff ℝ (⊤ : ℕ∞) (fun Δ ↦ RU (NormedSpace.exp (L₁ Δ))) :=
-    RU.contDiff.comp ((NormedSpace.contDiff_exp (𝕂 := ℝ)).comp L₁.contDiff)
-  have h2 : ContDiff ℝ (⊤ : ℕ∞) (fun Δ ↦ NormedSpace.exp (L₂ Δ)) :=
-    (NormedSpace.contDiff_exp (𝕂 := ℝ)).comp L₂.contDiff
+  have hU : ContDiff ℝ (⊤ : ℕ∞) (fun _ : Matrix (Fin n) (Fin p) ℝ ↦ U) := contDiff_const
+  have hΔ : ContDiff ℝ (⊤ : ℕ∞) (fun Δ : Matrix (Fin n) (Fin p) ℝ ↦ Δ) := contDiff_id
+  have hUt := contDiff_transpose hU
+  have hΔt := contDiff_transpose hΔ
+  have hP : ContDiff ℝ (⊤ : ℕ∞) (fun _ : Matrix (Fin n) (Fin p) ℝ ↦ 1 - U * Uᵀ) :=
+    contDiff_const.sub (contDiff_matMul hU hUt)
+  have hK := (contDiff_matMul (contDiff_matMul hP hΔ) hUt).sub
+    (contDiff_matMul (contDiff_matMul hU hΔt) hP)
+  have h1 := contDiff_matMul ((NormedSpace.contDiff_exp (𝕂 := ℝ)).comp hK) hU
+  have h2 := (NormedSpace.contDiff_exp (𝕂 := ℝ)).comp (contDiff_matMul hUt hΔ)
   exact contDiff_matMul h1 h2
 
 theorem hasDerivAt_simpleRetraction_smul_zero {n p : ℕ} {U Δ : Matrix (Fin n) (Fin p) ℝ}
@@ -262,8 +292,9 @@ theorem hasDerivAt_simpleRetraction_smul_zero {n p : ℕ} {U Δ : Matrix (Fin n)
 /-- `simpleRetraction` is a smooth retraction on $\mathrm{St}(n, p)$. -/
 theorem isStiefelRetraction_simpleRetraction {n p : ℕ} :
     IsStiefelRetraction (simpleRetraction (n := n) (p := p)) :=
-  fun _ hU ↦ ⟨contDiff_simpleRetraction _, fun _ hΔ ↦ simpleRetraction_mem_stiefel hU hΔ,
-    simpleRetraction_zero _, fun _ _ ↦ hasDerivAt_simpleRetraction_smul_zero hU⟩
+  ⟨contDiff_uncurry_simpleRetraction, fun _ hU ↦
+    ⟨fun _ hΔ ↦ simpleRetraction_mem_stiefel hU hΔ,
+     simpleRetraction_zero _, fun _ _ ↦ hasDerivAt_simpleRetraction_smul_zero hU⟩⟩
 
 /-- Equivalence of $t \mapsto R_U^{\mathrm{s}}(t\Delta)$ and `simpleQuasiGeodesicBlock`. -/
 theorem simpleRetraction_smul_eq_block {n p q : ℕ}

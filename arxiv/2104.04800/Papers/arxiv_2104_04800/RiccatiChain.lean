@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: C. Muriel, M. C. Nucci, "Generalized
    symmetries, first integrals, and exact solutions of chains of differential equations",
-   arXiv:2104.04800 (v1), https://arxiv.org/abs/2104.04800, DOI:
+   arXiv:2104.04800 (v2), https://arxiv.org/abs/2104.04800, DOI:
    https://doi.org/10.46298/ocnmp.7360. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -34,7 +34,7 @@ import Mathlib.Tactic.Ring
 Formalizes Section 5.1–5.2 (Equations (42)–(48), Table 1,
 and Theorem 4) of C. Muriel and M. C. Nucci, *Generalized
 symmetries, first integrals, and exact solutions of chains of differential equations*
-(`arXiv:2104.04800v1`):
+(`arXiv:2104.04800v2`):
 
 1. **Riccati chain polynomials `R_n` (`m = 1`, Eq. (42)) and Table 1**: explicit
 jet-polynomial expansions `R_1, R_2, R_3, R_4` and
@@ -317,7 +317,7 @@ theorem table1_riccati_equations (k : ℝ) (p : JetPoint) :
 
 /-! ### 2. Additional Generalized Symmetry and Complete First Integrals for `R_n = 0` -/
 
-/-- Seed term `R_{-1} = 1 / k` from Eq. (43) of `arXiv:2104.04800v1`. -/
+/-- Seed term `R_{-1} = 1 / k` from Eq. (43) of `arXiv:2104.04800v2`. -/
 @[expose, nolint defsWithUnderscore]
 noncomputable def riccatiMinusOne (k : ℝ) (_ : JetPoint) : ℝ := 1 / k
 

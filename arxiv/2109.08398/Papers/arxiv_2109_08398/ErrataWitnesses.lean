@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Reinhard Diestel, Christian Elbracht, Joshua Erde, and Maximilian Teegen,
-"Duality and tangles of set separations", arXiv:2109.08398 (arXiv:2109.08398v1),
+"Duality and tangles of set separations", arXiv:2109.08398 (arXiv:2109.08398v2),
 https://arxiv.org/abs/2109.08398. Original paper copyright (c) 2021 the author(s),
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -15,10 +15,10 @@ public import Mathlib.Combinatorics.SimpleGraph.Basic
 import Mathlib.Tactic.FinCases
 
 /-!
-# Errata Witnesses and Intended-Domain Non-Vacuity for `arXiv:2109.08398v1`
+# Errata Witnesses and Intended-Domain Non-Vacuity for `arXiv:2109.08398v2`
 
 Formalizes compiling counterexamples on genuine carriers (`SetSeparation (Fin 2)`) for the two
-literal partial-order/lattice typos in Section 2 (`Prelim`) of `arXiv:2109.08398v1`
+literal partial-order/lattice typos in Section 2 (`Prelim`) of `arXiv:2109.08398v2`
 (`DualityASS.tex`), alongside the repaired lattice identities and concrete intended-domain
 non-vacuity witnesses on `completeBipartiteGraph (Fin 4) (Fin 4)`.
 
@@ -44,7 +44,7 @@ non-vacuity witnesses on `completeBipartiteGraph (Fin 4) (Fin 4)`.
 
 ## Source correspondence
 
-- `DualityASS.tex` (`arXiv:2109.08398v1`, Section 2 `Prelim`):
+- `DualityASS.tex` (`arXiv:2109.08398v2`, Section 2 `Prelim`):
   - Line 225 (`(A, B) ≤ (C, D)` literal `D ⊆ C`): `erratum_order_literal_fails_refl`,
     `erratum_order_literal_fails_antisymm`.
   - Line 227 (supremum `(A ∪ B, C ∩ D)` and infimum `(A ∩ B, C ∪ D)`):
@@ -55,7 +55,7 @@ non-vacuity witnesses on `completeBipartiteGraph (Fin 4) (Fin 4)`.
 ## Formalization Notes
 
 Documents the two Section 2 typographical discrepancies recorded in
-`README.md#formalization-notes` (`arXiv:2109.08398v1`, lines 225 and 227), with counterexamples
+`README.md#formalization-notes` (`arXiv:2109.08398v2`, lines 225 and 227), with counterexamples
 on `SetSeparation (Fin 2)` and repaired statements on `SetSeparation V`.
 -/
 
@@ -69,7 +69,7 @@ open Combinatorics
 
 section OrderErratum
 
-/-- Literal order predicate written in `DualityASS.tex` (`arXiv:2109.08398v1`, line 225):
+/-- Literal order predicate written in `DualityASS.tex` (`arXiv:2109.08398v2`, line 225):
 `r.fst ⊆ s.fst ∧ s.snd ⊆ s.fst` (with typo `D ⊆ C` in place of `D ⊆ B`). -/
 def literalPrelimLE {V : Type*} (r s : SetSeparation V) : Prop :=
   r.fst ⊆ s.fst ∧ s.snd ⊆ s.fst
@@ -126,12 +126,12 @@ end OrderErratum
 section LatticeErratum
 
 /-- Literal supremum pair `(r.fst ∪ r.snd, s.fst ∩ s.snd)` written in `DualityASS.tex`
-(`arXiv:2109.08398v1`, line 227). -/
+(`arXiv:2109.08398v2`, line 227). -/
 def literalPrelimSup {V : Type*} (r s : SetSeparation V) : Set V × Set V :=
   (r.fst ∪ r.snd, s.fst ∩ s.snd)
 
 /-- Literal infimum pair `(r.fst ∩ r.snd, s.fst ∪ s.snd)` written in `DualityASS.tex`
-(`arXiv:2109.08398v1`, line 227). -/
+(`arXiv:2109.08398v2`, line 227). -/
 def literalPrelimInf {V : Type*} (r s : SetSeparation V) : Set V × Set V :=
   (r.fst ∩ r.snd, s.fst ∪ s.snd)
 

@@ -17,7 +17,11 @@ public import TauCeti.Probability.Distributions.Gaussian.Density
 public import TauCeti.Probability.Kernel.Composition.Power
 
 import PaperLib.Analysis.Matrix.SymmetricAdjoint
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Analysis.Normed.Group.FunctionSeries
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import TauCeti.Analysis.Calculus.SmoothSeries
 import TauCeti.Analysis.SpecialFunctions.Gaussian.LatticeSum
 import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.Probability.Distributions.Gaussian.Affine
@@ -26,14 +30,17 @@ import TauCeti.Topology.Instances.AddCircle.UnitAddTorus
 /-!
 # Periodized Gaussian Density and Doeblin Mixing for `(772)` in `arxiv-2106.00953`
 
-Formalization of the smoothness, strict positivity, Radon–Nikodym kernel representation, and
-Doeblin geometric mixing for the $d$-dimensional shear-splitting scheme `(772)` from Section 4.5 of
-Wang, Xin, and Zhang (2021) (`arXiv:2106.00953v1`):
+Formalization of the $C^\infty$ smoothness, strict positivity, Radon–Nikodym kernel
+representation, and Doeblin geometric mixing for the $d$-dimensional shear-splitting scheme `(772)`
+from Section 4.5 of Wang, Xin, and Zhang (2021) (`arXiv:2106.00953v1`):
 
 1. **Periodized Gaussian density**: `periodizeGaussianDensity` summing
    `TauCeti.Probability.multivariateGaussianPDFReal` over $\mathbb{Z}^d$, with lattice tail
-   bounds, summability, and joint continuity on `UnitAddTorus (Fin d) × UnitAddTorus (Fin d)` when
-   `IsUnit M.det` and `0 < dt` (`torusTransitionDensityMultiD`, `torusTransitionDensityMultiD_pos`,
+   bounds, summability, joint continuity on `UnitAddTorus (Fin d) × UnitAddTorus (Fin d)`, and
+   joint $C^\infty$ smoothness of its Euclidean lift (`contDiff_periodizeGaussianDensity_coe`,
+   `contDiff_torusTransitionDensityMultiD_lift`,
+   `contDiff_torusTransitionDensityMultiD_spatial_lift`) when `IsUnit M.det` and `0 < dt`
+   (`torusTransitionDensityMultiD`, `torusTransitionDensityMultiD_pos`,
    `continuous_torusTransitionDensityMultiD`, `exists_pos_le_torusTransitionDensityMultiD`).
 2. **Kernel density & Doeblin geometric ergodicity**: `stepKernelMultiD_eq_withDensity`, global
    Doeblin minorization (`isDoeblinMinorized_stepKernelMultiD`,
@@ -43,22 +50,28 @@ Wang, Xin, and Zhang (2021) (`arXiv:2106.00953v1`):
 ## Main declarations
 
 * `Papers.«arxiv-2106.00953».periodizeGaussianDensity`,
+  `Papers.«arxiv-2106.00953».contDiff_periodizeGaussianDensity_coe`,
   `Papers.«arxiv-2106.00953».torusTransitionDensityMultiD`,
   `Papers.«arxiv-2106.00953».torusTransitionDensityMultiD_pos`,
   `Papers.«arxiv-2106.00953».continuous_torusTransitionDensityMultiD`,
+  `Papers.«arxiv-2106.00953».contDiff_torusTransitionDensityMultiD_lift`,
+  `Papers.«arxiv-2106.00953».contDiff_torusTransitionDensityMultiD_spatial_lift`,
   `Papers.«arxiv-2106.00953».exists_pos_le_torusTransitionDensityMultiD`
 * `Papers.«arxiv-2106.00953».stepKernelMultiD_eq_withDensity`,
   `Papers.«arxiv-2106.00953».isDoeblinMinorized_stepKernelMultiD`,
   `Papers.«arxiv-2106.00953».isDoeblinMinorized_periodKernelMultiD`,
   `Papers.«arxiv-2106.00953».periodKernelMultiD_doeblin_mixing`
 
-## Source correspondence & errata
+## Source correspondence
 
 * Compiled source `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`),
   Section 4.5 (`sec:HighDimensionalCases`), lines 783–788 (non-singular $\Sigma$, smoothness and
   strict positivity of the torus transition density, and uniqueness of the uniform invariant
   measure).
-* Errata: None.
+
+## Formalization notes
+
+None.
 -/
 
 public section
@@ -66,7 +79,7 @@ public section
 noncomputable section
 
 open MeasureTheory ProbabilityTheory Filter Set
-open scoped Topology ENNReal RealInnerProductSpace Matrix
+open scoped Topology ENNReal RealInnerProductSpace Matrix ContDiff
 
 namespace Papers.arxiv_2106_00953
 
@@ -246,6 +259,299 @@ def periodizeGaussianDensity {d : ℕ} (S : Matrix (Fin d) (Fin d) ℝ)
   refine tsum_congr fun m ↦ congrArg (TauCeti.Probability.multivariateGaussianPDFReal 0 S) ?_
   ext i; simp [add_assoc]
 
+private lemma one_add_norm_le_prod {d : ℕ} (m : Fin d → ℤ) :
+    1 + ‖(fun i ↦ (m i : ℝ))‖ ≤ ∏ i : Fin d, (1 + |(m i : ℝ)|) := by
+  have hprod_ge_one : 1 ≤ ∏ i : Fin d, (1 + |(m i : ℝ)|) :=
+    Finset.prod_induction _ (fun p ↦ 1 ≤ p)
+      (fun _ _ ha hb ↦ one_le_mul_of_one_le_of_one_le ha hb) le_rfl
+      fun i _ ↦ le_add_of_nonneg_right (abs_nonneg _)
+  have hnorm_le : ‖(fun i ↦ (m i : ℝ))‖ ≤ (∏ i : Fin d, (1 + |(m i : ℝ)|)) - 1 := by
+    refine (pi_norm_le_iff_of_nonneg (sub_nonneg.mpr hprod_ge_one)).mpr fun j ↦ ?_
+    have herase : 1 ≤ ∏ i ∈ Finset.univ.erase j, (1 + |(m i : ℝ)|) :=
+      Finset.prod_induction _ (fun p ↦ 1 ≤ p)
+        (fun _ _ ha hb ↦ one_le_mul_of_one_le_of_one_le ha hb) le_rfl
+        fun i _ ↦ le_add_of_nonneg_right (abs_nonneg _)
+    have hsingle : 1 + |(m j : ℝ)| ≤ ∏ i : Fin d, (1 + |(m i : ℝ)|) := by
+      calc 1 + |(m j : ℝ)|
+          = (1 + |(m j : ℝ)|) * 1 := (mul_one _).symm
+        _ ≤ (1 + |(m j : ℝ)|) * ∏ i ∈ Finset.univ.erase j, (1 + |(m i : ℝ)|) :=
+            mul_le_mul_of_nonneg_left herase (by positivity)
+        _ = ∏ i : Fin d, (1 + |(m i : ℝ)|) :=
+            Finset.mul_prod_erase Finset.univ (fun i ↦ 1 + |(m i : ℝ)|) (Finset.mem_univ j)
+    rw [Real.norm_eq_abs]
+    linarith
+  linarith
+
+private lemma iteratedFDeriv_id_ge_two {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {j : ℕ} (hj : 2 ≤ j) (u : E) : iteratedFDeriv ℝ j (id : E → E) u = 0 := by
+  obtain ⟨m, rfl⟩ : ∃ m : ℕ, j = m + 2 := ⟨j - 2, by omega⟩
+  rw [iteratedFDeriv_succ_eq_comp_right, Function.comp_apply]
+  have hfderiv : fderiv ℝ (id : E → E) = fun _ ↦ ContinuousLinearMap.id ℝ E := by
+    ext y v; simp
+  rw [hfderiv, iteratedFDeriv_const_of_ne (Nat.succ_ne_zero m)]
+  simp
+
+private lemma contDiff_periodizedGaussianPDFReal {d : ℕ} {S : Matrix (Fin d) (Fin d) ℝ}
+    (hS : S.PosDef) :
+    ContDiff ℝ ∞ (fun z : Fin d → ℝ ↦ ∑' m : Fin d → ℤ,
+      TauCeti.Probability.multivariateGaussianPDFReal 0 S
+        (WithLp.toLp 2 (z + fun i ↦ (m i : ℝ)))) := by
+  obtain ⟨c, hc, hcoerc⟩ := posDef_coercive hS.inv
+  let C₀ : ℝ := (2 * Real.pi) ^ (-(Fintype.card (Fin d) : ℝ) / 2) * S.det ^ (-(1 : ℝ) / 2)
+  have hC₀ : 0 ≤ C₀ := mul_nonneg (Real.rpow_nonneg (mul_pos two_pos Real.pi_pos).le _)
+    (Real.rpow_nonneg hS.det_pos.le _)
+  let B₀ : (Fin d → ℝ) →ₗ[ℝ] (Fin d → ℝ) →ₗ[ℝ] ℝ :=
+    { toFun := fun u ↦
+        { toFun := fun v ↦
+            -(1 / 2 : ℝ) * ⟪WithLp.toLp 2 u, S⁻¹.toEuclideanLin (WithLp.toLp 2 v)⟫
+          map_add' := fun v₁ v₂ ↦ by simp [map_add, inner_add_right, mul_add]
+          map_smul' := fun r v ↦ by simp [map_smul, real_inner_smul_right]; ring }
+      map_add' := fun u₁ u₂ ↦ by ext v; simp [inner_add_left, mul_add]
+      map_smul' := fun r u ↦ by ext v; simp [real_inner_smul_left]; ring }
+  let B₁ : (Fin d → ℝ) →ₗ[ℝ] ((Fin d → ℝ) →L[ℝ] ℝ) :=
+    { toFun := fun u ↦ (B₀ u).toContinuousLinearMap
+      map_add' := fun u₁ u₂ ↦ by ext v; simp [B₀, inner_add_left, mul_add]; ring
+      map_smul' := fun r u ↦ by ext v; simp [B₀] }
+  let B : (Fin d → ℝ) →L[ℝ] (Fin d → ℝ) →L[ℝ] ℝ := B₁.toContinuousLinearMap
+  have hB_apply (u v : Fin d → ℝ) :
+      B u v = -(1 / 2 : ℝ) * ⟪WithLp.toLp 2 u, S⁻¹.toEuclideanLin (WithLp.toLp 2 v)⟫ := rfl
+  let q : (Fin d → ℝ) → ℝ := fun u ↦ B u u
+  have hq_cd : ContDiff ℝ ∞ q := B.contDiff.clm_apply contDiff_id
+  let f₀ : (Fin d → ℝ) → ℝ := fun u ↦ C₀ * Real.exp (q u)
+  have hf₀_eq (u : Fin d → ℝ) :
+      TauCeti.Probability.multivariateGaussianPDFReal 0 S (WithLp.toLp 2 u) = f₀ u := by
+    rw [TauCeti.Probability.multivariateGaussianPDFReal_def]
+    dsimp only [f₀, q, C₀]; rw [sub_zero, hB_apply]
+    congr 2; ring
+  have hf₀_cd : ContDiff ℝ ∞ f₀ := contDiff_const.mul (Real.contDiff_exp.comp hq_cd)
+  let D₀ : ℝ := 2 * ‖B‖ + 1
+  have hD₀_ge_one : 1 ≤ D₀ := by linarith [norm_nonneg B]
+  have hq_bound : ∀ u : Fin d → ℝ, ∀ i : ℕ, 1 ≤ i →
+      ‖iteratedFDeriv ℝ i q u‖ ≤ (D₀ * (1 + ‖u‖)) ^ i := fun u i hi ↦ by
+    have hbil := B.norm_iteratedFDeriv_le_of_bilinear contDiff_id contDiff_id u (n := i)
+      (WithTop.coe_le_coe.mpr le_top)
+    have hD_ge_one : 1 ≤ D₀ * (1 + ‖u‖) :=
+      one_le_mul_of_one_le_of_one_le hD₀_ge_one (by linarith [norm_nonneg u])
+    rcases eq_or_ne i 1 with rfl | hi1
+    · have h0 : ‖iteratedFDeriv ℝ 0 (id : (Fin d → ℝ) → Fin d → ℝ) u‖ = ‖u‖ := by
+        simp [norm_iteratedFDeriv_zero]
+      have hid : ‖ContinuousLinearMap.id ℝ (Fin d → ℝ)‖ ≤ 1 := ContinuousLinearMap.norm_id_le
+      have hsum : (∑ l ∈ Finset.range 2, (Nat.choose 1 l : ℝ) *
+          ‖iteratedFDeriv ℝ l (id : (Fin d → ℝ) → Fin d → ℝ) u‖ *
+          ‖iteratedFDeriv ℝ (1 - l) (id : (Fin d → ℝ) → Fin d → ℝ) u‖) ≤ 2 * ‖u‖ := by
+        rw [Finset.sum_range_succ, Finset.sum_range_one]
+        change (Nat.choose 1 0 : ℝ) * ‖iteratedFDeriv ℝ 0 (id : (Fin d → ℝ) → Fin d → ℝ) u‖ *
+            ‖iteratedFDeriv ℝ 1 (id : (Fin d → ℝ) → Fin d → ℝ) u‖ +
+          (Nat.choose 1 1 : ℝ) * ‖iteratedFDeriv ℝ 1 (id : (Fin d → ℝ) → Fin d → ℝ) u‖ *
+            ‖iteratedFDeriv ℝ 0 (id : (Fin d → ℝ) → Fin d → ℝ) u‖ ≤ 2 * ‖u‖
+        rw [h0]
+        norm_num
+        nlinarith [norm_nonneg u]
+      have h1 : ‖iteratedFDeriv ℝ 1 q u‖ ≤ 2 * ‖B‖ * ‖u‖ :=
+        hbil.trans ((mul_le_mul_of_nonneg_left hsum (norm_nonneg B)).trans_eq (by ring))
+      have h2 : 2 * ‖B‖ * ‖u‖ ≤ D₀ * (1 + ‖u‖) := by
+        nlinarith [norm_nonneg B, norm_nonneg u]
+      simpa using h1.trans h2
+    · rcases eq_or_ne i 2 with rfl | hi2
+      · have h0 : ‖iteratedFDeriv ℝ 0 (id : (Fin d → ℝ) → Fin d → ℝ) u‖ = ‖u‖ := by
+          simp [norm_iteratedFDeriv_zero]
+        have hid : ‖ContinuousLinearMap.id ℝ (Fin d → ℝ)‖ ≤ 1 := ContinuousLinearMap.norm_id_le
+        have h2_id : ‖iteratedFDeriv ℝ 2 (id : (Fin d → ℝ) → Fin d → ℝ) u‖ = 0 := by
+          rw [iteratedFDeriv_id_ge_two (le_refl 2) u, norm_zero]
+        have hsum : (∑ l ∈ Finset.range 3, (Nat.choose 2 l : ℝ) *
+              ‖iteratedFDeriv ℝ l (id : (Fin d → ℝ) → Fin d → ℝ) u‖ *
+              ‖iteratedFDeriv ℝ (2 - l) (id : (Fin d → ℝ) → Fin d → ℝ) u‖) ≤ 2 := by
+          rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_one]
+          change ((Nat.choose 2 0 : ℝ) *
+                ‖iteratedFDeriv ℝ 0 (id : (Fin d → ℝ) → Fin d → ℝ) u‖ *
+                ‖iteratedFDeriv ℝ 2 (id : (Fin d → ℝ) → Fin d → ℝ) u‖ +
+              (Nat.choose 2 1 : ℝ) *
+                ‖iteratedFDeriv ℝ 1 (id : (Fin d → ℝ) → Fin d → ℝ) u‖ *
+                ‖iteratedFDeriv ℝ 1 (id : (Fin d → ℝ) → Fin d → ℝ) u‖) +
+            (Nat.choose 2 2 : ℝ) *
+              ‖iteratedFDeriv ℝ 2 (id : (Fin d → ℝ) → Fin d → ℝ) u‖ *
+              ‖iteratedFDeriv ℝ 0 (id : (Fin d → ℝ) → Fin d → ℝ) u‖ ≤ 2
+          rw [h0, h2_id]
+          norm_num
+          nlinarith [norm_nonneg (ContinuousLinearMap.id ℝ (Fin d → ℝ))]
+        have h1 : ‖iteratedFDeriv ℝ 2 q u‖ ≤ 2 * ‖B‖ :=
+          hbil.trans ((mul_le_mul_of_nonneg_left hsum (norm_nonneg B)).trans_eq (by ring))
+        have h2 : 2 * ‖B‖ ≤ D₀ * (1 + ‖u‖) := by
+          nlinarith [norm_nonneg B, norm_nonneg u]
+        have h3 : D₀ * (1 + ‖u‖) ≤ (D₀ * (1 + ‖u‖)) ^ 2 := by nlinarith
+        exact h1.trans (h2.trans h3)
+      · have hi3 : 3 ≤ i := by omega
+        have hsum0 : (∑ l ∈ Finset.range (i + 1), (Nat.choose i l : ℝ) *
+            ‖iteratedFDeriv ℝ l (id : (Fin d → ℝ) → Fin d → ℝ) u‖ *
+            ‖iteratedFDeriv ℝ (i - l) (id : (Fin d → ℝ) → Fin d → ℝ) u‖) = 0 := by
+          refine Finset.sum_eq_zero fun l hl ↦ ?_
+          rcases le_or_gt 2 l with hl2 | hl2
+          · simp [iteratedFDeriv_id_ge_two hl2 u]
+          · have hil : 2 ≤ i - l := by omega
+            simp [iteratedFDeriv_id_ge_two hil u]
+        rw [hsum0, mul_zero] at hbil
+        exact hbil.trans (pow_nonneg (by linarith) i)
+  have hexp_iter (j : ℕ) (t : ℝ) : ‖iteratedFDeriv ℝ j Real.exp t‖ = Real.exp t := by
+    rw [norm_iteratedFDeriv_eq_norm_iteratedDeriv, iteratedDeriv_eq_iterate, Real.iter_deriv_exp,
+      Real.norm_of_nonneg (Real.exp_pos t).le]
+  have hf₀_bound : ∀ (j : ℕ) (u : Fin d → ℝ),
+      ‖iteratedFDeriv ℝ j f₀ u‖ ≤
+        C₀ * (Nat.factorial j : ℝ) * D₀ ^ j * (1 + ‖u‖) ^ j * Real.exp (q u) := fun j u ↦ by
+    have hf₀_smul : f₀ = C₀ • (Real.exp ∘ q) := by ext y; simp [f₀, smul_eq_mul]
+    have hsmul : iteratedFDeriv ℝ j f₀ u = C₀ • iteratedFDeriv ℝ j (Real.exp ∘ q) u := by
+      rw [hf₀_smul, iteratedFDeriv_const_smul_apply
+        (((Real.contDiff_exp.comp hq_cd).of_le (WithTop.coe_le_coe.mpr le_top)).contDiffAt)]
+    rw [hsmul, norm_smul, Real.norm_of_nonneg hC₀]
+    calc C₀ * ‖iteratedFDeriv ℝ j (Real.exp ∘ q) u‖
+        ≤ C₀ * ((Nat.factorial j : ℝ) * Real.exp (q u) * (D₀ * (1 + ‖u‖)) ^ j) := by
+          refine mul_le_mul_of_nonneg_left ?_ hC₀
+          exact norm_iteratedFDeriv_comp_le Real.contDiff_exp hq_cd
+            (WithTop.coe_le_coe.mpr le_top) u (C := Real.exp (q u)) (D := D₀ * (1 + ‖u‖))
+            (fun i _ ↦ (hexp_iter i (q u)).le) (fun i hi1 _ ↦ hq_bound u i hi1)
+      _ = C₀ * (Nat.factorial j : ℝ) * D₀ ^ j * (1 + ‖u‖) ^ j * Real.exp (q u) := by
+          rw [mul_pow]; ring
+  refine TauCeti.contDiff_tsum_of_locally_summable (N := (⊤ : ℕ∞)) (fun m ↦ ?_) fun z₀ ↦ ?_
+  · simp_rw [hf₀_eq]
+    exact hf₀_cd.comp (contDiff_id.add contDiff_const)
+  · refine ⟨1, zero_lt_one, fun k _ ↦ ?_⟩
+    let R₀ : ℝ := ‖z₀‖ + 1
+    have hR₀_nn : 0 ≤ R₀ := by positivity
+    let K_lat : ℝ := (2 * Real.pi) ^ (-(Fintype.card (Fin d) : ℝ) / 2) * S.det ^ (-(1 : ℝ) / 2) *
+      Real.exp (c * (d : ℝ) * R₀ ^ 2 / 2)
+    have hK_lat_nn : 0 ≤ K_lat := mul_nonneg (mul_nonneg
+      (Real.rpow_nonneg (mul_pos two_pos Real.pi_pos).le _)
+      (Real.rpow_nonneg hS.det_pos.le _)) (Real.exp_pos _).le
+    let A : ℝ := (Nat.factorial k : ℝ) ^ 2 * D₀ ^ k * (1 + R₀) ^ k * K_lat
+    have hA_nn : 0 ≤ A := by positivity
+    let g1d : ℤ → ℝ := fun r ↦ (1 + |(r : ℝ)|) ^ k * Real.exp (-(c / 4) * (r : ℝ) ^ 2)
+    have hg1d_nn (r : ℤ) : 0 ≤ g1d r := mul_nonneg (pow_nonneg (by positivity) k)
+      (Real.exp_pos _).le
+    have hg1d_sum : Summable g1d := by
+      have hdom : Summable fun r : ℤ ↦
+          (2 : ℝ) ^ k * (Real.exp (-(c / 4) * (r : ℝ) ^ 2) +
+            |(r : ℝ)| ^ k * Real.exp (-(c / 4) * (r : ℝ) ^ 2)) := by
+        have hs0 : Summable fun r : ℤ ↦ Real.exp (-(c / 4) * (r : ℝ) ^ 2) :=
+          summable_exp_neg_mul_sq (by linarith)
+        have hsk : Summable fun r : ℤ ↦ |(r : ℝ)| ^ k * Real.exp (-(c / 4) * (r : ℝ) ^ 2) := by
+          refine (Real.summable_abs_pow_mul_exp_neg_sub_sq_div k 0 (b := 4 / c)
+            (by positivity)).congr fun r ↦ ?_
+          congr 2; rw [sub_zero, neg_div, div_div_eq_mul_div]; field_simp [hc.ne']
+        exact (hs0.add hsk).mul_left ((2 : ℝ) ^ k)
+      refine hdom.of_nonneg_of_le hg1d_nn fun r ↦ ?_
+      have h1 : (1 + |(r : ℝ)|) ^ k ≤ (2 : ℝ) ^ k * (1 + |(r : ℝ)| ^ k) := by
+        have hmax : 1 + |(r : ℝ)| ≤ 2 * max 1 |(r : ℝ)| := by
+          linarith [le_max_left 1 |(r : ℝ)|, le_max_right 1 |(r : ℝ)|]
+        have hpow : (1 + |(r : ℝ)|) ^ k ≤ (2 * max 1 |(r : ℝ)|) ^ k :=
+          pow_le_pow_left₀ (by positivity) hmax k
+        rw [mul_pow] at hpow
+        have hmp : (max 1 |(r : ℝ)|) ^ k ≤ 1 + |(r : ℝ)| ^ k := by
+          rcases le_total 1 |(r : ℝ)| with hr | hr
+          · rw [max_eq_right hr]; linarith
+          · rw [max_eq_left hr, one_pow]; linarith [pow_nonneg (abs_nonneg (r : ℝ)) k]
+        exact hpow.trans (mul_le_mul_of_nonneg_left hmp (by positivity))
+      calc g1d r
+          = (1 + |(r : ℝ)|) ^ k * Real.exp (-(c / 4) * (r : ℝ) ^ 2) := rfl
+        _ ≤ ((2 : ℝ) ^ k * (1 + |(r : ℝ)| ^ k)) * Real.exp (-(c / 4) * (r : ℝ) ^ 2) :=
+            mul_le_mul_of_nonneg_right h1 (Real.exp_pos _).le
+        _ = (2 : ℝ) ^ k * (Real.exp (-(c / 4) * (r : ℝ) ^ 2) +
+              |(r : ℝ)| ^ k * Real.exp (-(c / 4) * (r : ℝ) ^ 2)) := by ring
+    refine ⟨fun m ↦ A * ∏ i : Fin d, g1d (m i),
+      (summable_pi_prod_of_nonneg hg1d_nn hg1d_sum).mul_left A, fun m z hz ↦ ?_⟩
+    have hz_norm : ‖z‖ ≤ R₀ := by
+      have h1 : ‖z‖ ≤ ‖z - z₀‖ + ‖z₀‖ := by
+        simpa only [sub_add_cancel] using norm_add_le (z - z₀) z₀
+      have h2 : ‖z - z₀‖ < 1 := by simpa [Metric.mem_ball, dist_eq_norm] using hz
+      linarith
+    have hz_coord (i : Fin d) : |z i| ≤ R₀ := by
+      have h := norm_le_pi_norm z i
+      rw [Real.norm_eq_abs] at h
+      exact h.trans hz_norm
+    let mR : Fin d → ℝ := fun i ↦ (m i : ℝ)
+    let shift : (Fin d → ℝ) → (Fin d → ℝ) := fun y ↦ y + mR
+    have hshift_cd : ContDiff ℝ ∞ shift := contDiff_id.add contDiff_const
+    have hshift_fderiv (y : Fin d → ℝ) :
+        fderiv ℝ shift y = ContinuousLinearMap.id ℝ (Fin d → ℝ) := by
+      dsimp only [shift]; rw [fderiv_add_const, fderiv_fun_id]
+    have hshift_deriv1 (y : Fin d → ℝ) : ‖iteratedFDeriv ℝ 1 shift y‖ ≤ 1 := by
+      rw [norm_iteratedFDeriv_one, hshift_fderiv]
+      exact ContinuousLinearMap.norm_id_le
+    have hshift_deriv_ge2 {i : ℕ} (hi : 2 ≤ i) (y : Fin d → ℝ) :
+        iteratedFDeriv ℝ i shift y = 0 := by
+      obtain ⟨j, rfl⟩ : ∃ j : ℕ, i = j + 2 := ⟨i - 2, by omega⟩
+      rw [iteratedFDeriv_succ_eq_comp_right, Function.comp_apply]
+      have hf : fderiv ℝ shift = fun _ ↦ ContinuousLinearMap.id ℝ (Fin d → ℝ) :=
+        funext hshift_fderiv
+      rw [hf, iteratedFDeriv_const_of_ne (Nat.succ_ne_zero j)]
+      simp
+    have hshift_D : ∀ i : ℕ, 1 ≤ i → i ≤ k → ‖iteratedFDeriv ℝ i shift z‖ ≤ (1 : ℝ) ^ i := by
+      intro i hi1 _
+      rw [one_pow]
+      rcases eq_or_ne i 1 with rfl | hi
+      · exact hshift_deriv1 z
+      · have hi2 : 2 ≤ i := by omega
+        rw [hshift_deriv_ge2 hi2 z, norm_zero]
+        exact zero_le_one
+    have hfun_eq : (fun y : Fin d → ℝ ↦ TauCeti.Probability.multivariateGaussianPDFReal 0 S
+        (WithLp.toLp 2 (y + fun i ↦ (m i : ℝ)))) = f₀ ∘ shift := funext fun y ↦ hf₀_eq (y + mR)
+    have h1zm : 1 + ‖z + mR‖ ≤ (1 + R₀) * ∏ i : Fin d, (1 + |(m i : ℝ)|) := by
+      have h1 : 1 + ‖z + mR‖ ≤ 1 + ‖z‖ + ‖mR‖ := by linarith [norm_add_le z mR]
+      have h2 : 1 + ‖z‖ + ‖mR‖ ≤ (1 + R₀) * (1 + ‖mR‖) := by nlinarith [norm_nonneg mR]
+      have h3 : (1 + R₀) * (1 + ‖mR‖) ≤ (1 + R₀) * ∏ i : Fin d, (1 + |(m i : ℝ)|) :=
+        mul_le_mul_of_nonneg_left (one_add_norm_le_prod m) (by positivity)
+      exact h1.trans (h2.trans h3)
+    have hC_bound : ∀ i : ℕ, i ≤ k →
+        ‖iteratedFDeriv ℝ i f₀ (shift z)‖ ≤
+          C₀ * (Nat.factorial k : ℝ) * D₀ ^ k * (1 + R₀) ^ k *
+            (∏ j : Fin d, (1 + |(m j : ℝ)|) ^ k) * Real.exp (q (z + mR)) := fun i hik ↦ by
+      have hi_le := hf₀_bound i (z + mR)
+      have hfac : (Nat.factorial i : ℝ) ≤ (Nat.factorial k : ℝ) :=
+        Nat.cast_le.mpr (Nat.factorial_le hik)
+      have hD_pow : D₀ ^ i ≤ D₀ ^ k := pow_le_pow_right₀ hD₀_ge_one hik
+      have hnorm_pow : (1 + ‖z + mR‖) ^ i ≤ (1 + ‖z + mR‖) ^ k :=
+        pow_le_pow_right₀ (by linarith [norm_nonneg (z + mR)]) hik
+      have hnorm_prod : (1 + ‖z + mR‖) ^ k ≤
+          (1 + R₀) ^ k * ∏ j : Fin d, (1 + |(m j : ℝ)|) ^ k := by
+        have hp := pow_le_pow_left₀ (by positivity) h1zm k
+        simpa [mul_pow, Finset.prod_pow] using hp
+      have hexp_nn : 0 ≤ Real.exp (q (z + mR)) := (Real.exp_pos _).le
+      calc ‖iteratedFDeriv ℝ i f₀ (shift z)‖
+          ≤ C₀ * (Nat.factorial i : ℝ) * D₀ ^ i * (1 + ‖z + mR‖) ^ i * Real.exp (q (z + mR)) :=
+              hi_le
+        _ ≤ C₀ * (Nat.factorial k : ℝ) * D₀ ^ k * (1 + ‖z + mR‖) ^ k * Real.exp (q (z + mR)) := by
+            gcongr
+        _ ≤ C₀ * (Nat.factorial k : ℝ) * D₀ ^ k *
+              ((1 + R₀) ^ k * ∏ j : Fin d, (1 + |(m j : ℝ)|) ^ k) * Real.exp (q (z + mR)) := by
+            gcongr
+        _ = C₀ * (Nat.factorial k : ℝ) * D₀ ^ k * (1 + R₀) ^ k *
+              (∏ j : Fin d, (1 + |(m j : ℝ)|) ^ k) * Real.exp (q (z + mR)) := by ring
+    have hcomp_z := norm_iteratedFDeriv_comp_le hf₀_cd hshift_cd
+      (WithTop.coe_le_coe.mpr le_top) z hC_bound hshift_D
+    have hlat := gaussianPDFReal_lattice_bound hS hc hcoerc R₀ z hz_coord m
+    have hlat' : C₀ * Real.exp (q (z + mR)) ≤
+        K_lat * ∏ i : Fin d, Real.exp (-(c / 4) * (m i : ℝ) ^ 2) := by
+      simpa only [hf₀_eq, f₀, C₀, K_lat] using hlat
+    rw [hfun_eq]
+    calc ‖iteratedFDeriv ℝ k (f₀ ∘ shift) z‖
+        ≤ (Nat.factorial k : ℝ) * (C₀ * (Nat.factorial k : ℝ) * D₀ ^ k * (1 + R₀) ^ k *
+            (∏ j : Fin d, (1 + |(m j : ℝ)|) ^ k) * Real.exp (q (z + mR))) * (1 : ℝ) ^ k :=
+            hcomp_z
+      _ = ((Nat.factorial k : ℝ) ^ 2 * D₀ ^ k * (1 + R₀) ^ k *
+            (∏ j : Fin d, (1 + |(m j : ℝ)|) ^ k)) * (C₀ * Real.exp (q (z + mR))) := by ring
+      _ ≤ ((Nat.factorial k : ℝ) ^ 2 * D₀ ^ k * (1 + R₀) ^ k *
+            (∏ j : Fin d, (1 + |(m j : ℝ)|) ^ k)) *
+            (K_lat * ∏ i : Fin d, Real.exp (-(c / 4) * (m i : ℝ) ^ 2)) :=
+            mul_le_mul_of_nonneg_left hlat' (by positivity)
+      _ = A * ∏ i : Fin d, g1d (m i) := by
+            simp only [A, g1d, Finset.prod_mul_distrib]; ring
+
+/-- Smoothness of `z ↦ periodizeGaussianDensity S (fun i ↦ (z i : UnitAddCircle))` on
+$\mathbb{R}^d$ when `S` is positive definite. -/
+theorem contDiff_periodizeGaussianDensity_coe {d : ℕ} {S : Matrix (Fin d) (Fin d) ℝ}
+    (hS : S.PosDef) :
+    ContDiff ℝ ∞ (fun z : Fin d → ℝ ↦
+      periodizeGaussianDensity S (fun i ↦ (z i : UnitAddCircle))) := by
+  simpa only [periodizeGaussianDensity_coe] using contDiff_periodizedGaussianPDFReal hS
+
 /-! ### 2. Pushforward Density, Transition Density, and Doeblin Mixing -/
 
 private theorem map_coe_withDensity_pi {d : ℕ} {f : (Fin d → ℝ) → ℝ≥0∞} (hf : Measurable f) :
@@ -375,6 +681,69 @@ theorem continuous_torusTransitionDensityMultiD {d : ℕ} (v : VelocityField d)
       continuous_periodizedGaussianPDFReal hS
   exact hcont_p.comp (continuous_snd.sub ((continuous_torusStepDetMultiD v dt).comp
     (continuous_const.prodMk continuous_fst)))
+
+private theorem contDiff_liftStepSeq {d : ℕ} (v : VelocityField d) (dt : ℝ) (k : ℕ) :
+    ContDiff ℝ ∞ (fun p : ℝ × (Fin d → ℝ) ↦ liftStepSeq v dt p.1 k p.2) := by
+  induction k with
+  | zero => simpa only [liftStepSeq_zero] using contDiff_snd
+  | succ k ih =>
+      by_cases hk : k < d
+      · have hstep : (fun p : ℝ × (Fin d → ℝ) ↦ liftStepSeq v dt p.1 (k + 1) p.2) =
+            fun p j ↦ if j = ⟨k, hk⟩ then
+              liftStepSeq v dt p.1 k p.2 ⟨k, hk⟩ +
+                dt * v.val ⟨k, hk⟩ (spaceTimeLift (p.1 + dt / 2) (liftStepSeq v dt p.1 k p.2))
+            else liftStepSeq v dt p.1 k p.2 j := by
+          ext p j
+          simp [liftStepSeq_succ, hk, Function.update_apply]
+        rw [hstep, contDiff_pi]
+        intro j
+        by_cases hj : j = ⟨k, hk⟩
+        · simp only [hj, ↓reduceIte]
+          have hv : ContDiff ℝ ∞ fun q : ℝ × (Fin d → ℝ) ↦
+              v.val ⟨k, hk⟩ (spaceTimeLift q.1 q.2) :=
+            isSmoothSpaceTime_iff.mp (v.smooth ⟨k, hk⟩)
+          exact ((contDiff_apply ℝ (fun _ : Fin d ↦ ℝ) ⟨k, hk⟩).comp ih).add
+            (contDiff_const.mul (hv.comp ((contDiff_fst.add contDiff_const).prodMk ih)))
+        · simp only [hj, ↓reduceIte]
+          exact (contDiff_apply ℝ (fun _ : Fin d ↦ ℝ) j).comp ih
+      · simpa only [liftStepSeq_succ, hk, ↓reduceDIte] using ih
+
+/-- Joint $C^\infty$ smoothness of the lifted deterministic step `liftStepDetMultiD` in `(τ, x)`. -/
+theorem contDiff_liftStepDetMultiD {d : ℕ} (v : VelocityField d) (dt : ℝ) :
+    ContDiff ℝ ∞ (fun p : ℝ × (Fin d → ℝ) ↦ liftStepDetMultiD v dt p.1 p.2) := by
+  simpa only [liftStepDetMultiD_def] using contDiff_liftStepSeq v dt d
+
+/-- Joint $C^\infty$ smoothness of the lifted transition density `torusTransitionDensityMultiD` in
+`(τ, x, y)` on $\mathbb{R} \times \mathbb{R}^d \times \mathbb{R}^d$ when `IsUnit M.det` and
+`0 < dt`. -/
+theorem contDiff_torusTransitionDensityMultiD_lift {d : ℕ} (v : VelocityField d)
+    {M : Matrix (Fin d) (Fin d) ℝ} (hM : IsUnit M.det) {dt : ℝ} (hdt : 0 < dt) :
+    ContDiff ℝ ∞ fun q : ℝ × (Fin d → ℝ) × (Fin d → ℝ) ↦
+      torusTransitionDensityMultiD v M dt (q.1 : UnitAddCircle)
+        ((fun i ↦ (q.2.1 i : UnitAddCircle)), (fun i ↦ (q.2.2 i : UnitAddCircle))) := by
+  have hS : (dt • (M * Mᵀ)).PosDef := (Matrix.posDef_mul_transpose_of_isUnit_det hM).smul hdt
+  have heq : (fun q : ℝ × (Fin d → ℝ) × (Fin d → ℝ) ↦
+        torusTransitionDensityMultiD v M dt (q.1 : UnitAddCircle)
+          ((fun i ↦ (q.2.1 i : UnitAddCircle)), (fun i ↦ (q.2.2 i : UnitAddCircle)))) =
+      fun q ↦ periodizeGaussianDensity (dt • (M * Mᵀ))
+        (fun i ↦ ((q.2.2 i - liftStepDetMultiD v dt q.1 q.2.1 i : ℝ) : UnitAddCircle)) := by
+    ext q
+    rw [torusTransitionDensityMultiD_apply, torusStepDetMultiD_coe]
+    rfl
+  rw [heq]
+  exact (contDiff_periodizeGaussianDensity_coe hS).comp
+    ((contDiff_snd.comp contDiff_snd).sub
+      ((contDiff_liftStepDetMultiD v dt).comp
+        (contDiff_fst.prodMk (contDiff_fst.comp contDiff_snd))))
+
+/-- Joint spatial $C^\infty$ smoothness of `torusTransitionDensityMultiD` in `(x, y)` for fixed
+`τ` when `IsUnit M.det` and `0 < dt`. -/
+theorem contDiff_torusTransitionDensityMultiD_spatial_lift {d : ℕ} (v : VelocityField d)
+    {M : Matrix (Fin d) (Fin d) ℝ} (hM : IsUnit M.det) {dt : ℝ} (hdt : 0 < dt) (τ : ℝ) :
+    ContDiff ℝ ∞ fun q : (Fin d → ℝ) × (Fin d → ℝ) ↦
+      torusTransitionDensityMultiD v M dt (τ : UnitAddCircle)
+        ((fun i ↦ (q.1 i : UnitAddCircle)), (fun i ↦ (q.2 i : UnitAddCircle))) :=
+  (contDiff_torusTransitionDensityMultiD_lift v hM hdt).comp (contDiff_const.prodMk contDiff_id)
 
 /-- Uniform positive lower bound `δ > 0` for `torusTransitionDensityMultiD` on the compact torus. -/
 theorem exists_pos_le_torusTransitionDensityMultiD {d : ℕ} (v : VelocityField d)

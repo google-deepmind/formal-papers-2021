@@ -21,7 +21,7 @@ import Mathlib.LinearAlgebra.Dimension.Finrank
 /-!
 # Case Study: Spacecraft Attitude Control Dynamics and Actuation Analysis
 
-Formalizes Section 4 of Tang, Li, Zidek, and Kolmanovsky (`arXiv:2112.11611v2`):
+Formalizes Section 4 of Tang, Li, Zidek, and Kolmanovsky (`arXiv:2112.11611v1`):
 
 1. **Spacecraft state and control vectors (Eq. (11), `main_v2.tex:310-318`)**: State vector
    $x = [\phi, \theta, \psi, \omega_1, \omega_2, \omega_3, \nu_1, \dots, \nu_p]^\top \in

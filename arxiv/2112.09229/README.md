@@ -1,5 +1,7 @@
 # Generation of Wheel Lockup Attacks on Nonlinear Dynamics of Vehicle Traction (`arXiv:2112.09229v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Formalization notes for the compiled version `arXiv:2112.09229v2` (*Generation of Wheel Lockup Attacks on Nonlinear Dynamics of Vehicle Traction*, Alireza Mohammadi, Hafiz Malik, and Masoud Abbaszadeh, 2021).

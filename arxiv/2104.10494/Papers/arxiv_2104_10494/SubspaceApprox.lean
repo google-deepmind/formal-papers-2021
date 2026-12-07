@@ -10,7 +10,8 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2104_10494.Defs
+public import PaperLib.Analysis.BanachLocalTheory.AsymptoticConvexity
+public import PaperLib.Analysis.BanachLocalTheory.BundleGraphEmbedding
 
 import Mathlib.Analysis.LocallyConvex.WeakDual
 import Mathlib.Analysis.Normed.Module.FiniteDimension

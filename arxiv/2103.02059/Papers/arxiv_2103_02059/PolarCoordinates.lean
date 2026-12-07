@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: C. Yalçın Kaya, "Observer Path Planning for
-   Maximum Information", arXiv:2103.02059v1, https://arxiv.org/abs/2103.02059, DOI:
+   Maximum Information", arXiv:2103.02059v2, https://arxiv.org/abs/2103.02059, DOI:
    https://doi.org/10.1080/02331934.2021.2011868. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Polar Coordinate Formulation and Bearing-Angle ODE Repair
 
 This module formalizes the polar coordinate formulation `(r, β)` from Section 4 of
-C. Yalçın Kaya, *Observer Path Planning for Maximum Information* (`arXiv:2103.02059v1`), proving
+C. Yalçın Kaya, *Observer Path Planning for Maximum Information* (`arXiv:2103.02059v2`), proving
 the exact differential equations `ṙ = v cos(β - θ)`,
 `β̇ = (v / r) sin(θ - β) = -(v / r) sin(β - θ)`, and the polar Fisher integrand formulas, together
 with global `C¹` polar lifts along any `(P3)`-admissible trajectory and a genuine

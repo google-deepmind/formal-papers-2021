@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ilias Kotsireas, Christoph Koutschan,
-   "Legendre pairs of lengths $\ell \equiv 0$ (mod $3$)", arXiv:2101.03116v1,
+   "Legendre pairs of lengths $\ell \equiv 0$ (mod $3$)", arXiv:2101.03116v3,
    https://arxiv.org/abs/2101.03116, DOI: https://doi.org/10.1002/jcd.21806. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -18,7 +18,7 @@ import Mathlib.Tactic.FinCases
 /-!
 # Legendre Pairs of Length 147
 
-Formalizes Section 4.3 (``, `main.tex:665-721`) of `arXiv:2101.03116v1` on
+Formalizes Section 4.3 (``, `main.tex:665-721`) of `arXiv:2101.03116v3` on
 Legendre pairs of length $\ell = 147 = 3 \cdot 49$ under standard Lean axioms: uniqueness of the
 order-`3` subgroup `H = {1, 67, 79}` of `(ZMod 147)ˣ`, the `50`-orbit decomposition (`48` of size
 `3` and `{49}, {98}` of size `1`) and `32`-trillion search space, the combined Algorithm 1 and
@@ -52,7 +52,7 @@ of the explicit `[148, 148]` Legendre pair and all three `[4, 292]` LexRank Lege
 
 ## Source correspondence
 
-- `arXiv:2101.03116v1`, Section 4.3 (``):
+- `arXiv:2101.03116v3`, Section 4.3 (``):
   - `main.tex:672-676`: `subgroup147H`, `listOrder3Triples_147`,
     `card_eq_three_iff_eq_subgroup147H`, `mod_three_subgroup147H`.
   - `main.tex:677-699, 720`: `expectedOrbits147`, `fastNonzeroOrbits_147`,

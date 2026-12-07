@@ -23,7 +23,7 @@ import TauCeti.Analysis.Convex.Intrinsic
 /-!
 # Extended-Real Convex Functions, Epigraphical Closure, Relative Closedness, and Support Duality
 
-Extended-real convex-analytic preliminaries from Section 2 (`\label{sec:Prelim}`, lines 334–414),
+Extended-real convex-analytic preliminaries from Section 2 (lines 334–414),
 affine majorization from Section 4.2–4.3, and support-function / indicator conjugacy bridges from
 Section 4.1 (lines 1100–1118) of `arXiv:2107.00117v1` under standard Lean axioms:
 `horizonCone_closedConvexHull_eq`, `effDom`, `IsProperFun`, `epigraph`, `strictEpigraph`,
@@ -214,7 +214,7 @@ theorem isConvexFun_iff_secant {f : E → EReal} (hf_bot : ∀ x, f x ≠ ⊥) :
           ← EReal.coe_mul, ← EReal.coe_add, EReal.coe_le_coe_iff] at hle
         dsimp only [smul_eq_mul]; exact hle
 
-/-- Pointwise convergence preserves convexity (`\label{lem:Ptw}`, Lemma 2). -/
+/-- Pointwise convergence preserves convexity (Lemma 2). -/
 theorem isConvexFun_of_tendsto {fseq : ℕ → E → EReal} {f : E → EReal}
     (hlim : ∀ x, Tendsto (fun k ↦ fseq k x) atTop (𝓝 (f x)))
     (hconv : ∀ᶠ k in atTop, IsConvexFun (fseq k)) : IsConvexFun f := by

@@ -19,7 +19,7 @@ public import PaperLib.NumericalAnalysis.LinearAlgebra.LeastSquares
 Canonical Lean 4 definitions on Mathlib and `PaperLib` matrix carriers for the factorizations,
 deflated pivoted QR, `randUBV` state invariants, and truncated-SVD postprocessing studied in Eric
 Hallman, *A Block Bidiagonalization Method for Fixed-Accuracy Low-Rank Matrix Approximation*
-(`arXiv:2101.01247v1`).
+(`arXiv:2101.01247v2`).
 
 ## Main declarations
 
@@ -43,7 +43,7 @@ Hallman, *A Block Bidiagonalization Method for Fixed-Accuracy Low-Rank Matrix Ap
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2101.01247v1`):
+- `main.tex` (`arXiv:2101.01247v2`):
   - Section 1, Eqs. (1.1)–(1.2) & Section 2.1, Algorithm 2.1 (`alg:randqb`, `randqb_ei`):
     `IsExactQB`, `IsExactRandQBEI`.
   - Section 3.3, Algorithm 3.1 (`alg:deflqr`, `deflQR`): `IsDeflQR`, `deflQRError`.

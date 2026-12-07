@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chen Ling, Jinjie Liu, Chen Ouyang, Liqun
-   Qi, "ST-SVD Factorization and s-Diagonal Tensors", arXiv:2104.05329 (v1),
+   Qi, "ST-SVD Factorization and s-Diagonal Tensors", arXiv:2104.05329 (v3),
    https://arxiv.org/abs/2104.05329. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ Discrete Fourier Transform (DFT) matrix algebra, bridges to `Matrix.posDFTMatrix
 `Matrix.blockCirculantFreq`, Kronecker block-circulant diagonalization (`Matrix.blockDiagRect`)
 and inverse synthesis, conjugate-even reality and one-dimensional Parseval identities,
 conjugate-symmetric unitary singular value decompositions, and partial squared-entry singular-value
-bounds under standard Lean axioms for `arXiv:2104.05329v1`.
+bounds under standard Lean axioms for `arXiv:2104.05329v3`.
 
 ## Main declarations
 
@@ -54,7 +54,7 @@ bounds under standard Lean axioms for `arXiv:2104.05329v1`.
 
 ## Source correspondence
 
-* `LLOQnew.tex` (`arXiv:2104.05329v1`):
+* `LLOQnew.tex` (`arXiv:2104.05329v3`):
   - Section 3 (equations (3.1)–(3.3)): `omegaRoot`, `dftMatrix`, `invDftMatrix`, `blockDiagMatrix`,
     `kronecker_dftMatrix_mul_blockCirculant_mul`, `kronecker_invDftMatrix_mul_blockDiagMatrix_mul`,
     `dft_map_ofReal_neg`, `idft_im_eq_zero_of_conjSymm`, `map_ofReal_map_re_idft_of_conjSymm`,

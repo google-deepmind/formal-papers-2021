@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Benyamin Khanzadeh Holasou, "Collatz
-   mapping on $\mathbb{Z}/10\mathbb{Z}$", arXiv:2102.02650 (v1),
+   mapping on $\mathbb{Z}/10\mathbb{Z}$", arXiv:2102.02650 (v2),
    https://arxiv.org/abs/2102.02650. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 # Closed Loops, the Absorbing Map $\mathrm{Col}_*$, and Preimage Fibers
 
 This module formalizes Section 1 and Subsection 2.1 of Benyamin Khanzadeh Holasou,
-*Collatz mapping on $\mathbb{Z}/10\mathbb{Z}$* (`arXiv:2102.02650v1`), using the canonical
+*Collatz mapping on $\mathbb{Z}/10\mathbb{Z}$* (`arXiv:2102.02650v2`), using the canonical
 Collatz map `PNat.collatzStep : ℕ+ → ℕ+` and open conjecture `NumberTheory.CollatzConjecture`.
 
 ## Main declarations
@@ -50,7 +50,7 @@ Collatz map `PNat.collatzStep : ℕ+ → ℕ+` and open conjecture `NumberTheory
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2102.02650v1`):
+* `main.tex` (`arXiv:2102.02650v2`):
   * Section 1 (`main.tex:53–56`): `PNat.collatzStep`, `NumberTheory.CollatzConjecture`,
     `collatzConjecture_iff_exists_pos`.
   * Subsection 2.1 (`main.tex:68–70`): `IsClosedLoop`, `IsClosedLoop.iterate_eq`,

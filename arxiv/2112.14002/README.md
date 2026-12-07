@@ -1,19 +1,21 @@
 # Optimal Polynomial Approximants in $L^p$
 
-Formalization in Lean 4 (`v4.36.0`, module system) of Raymond Centner's paper *"Optimal Polynomial Approximants in $L^p$"* ([arXiv:2112.14002v1](https://arxiv.org/abs/2112.14002)).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization in Lean 4 (`v4.36.0`, module system) of Raymond Centner's paper *"Optimal Polynomial Approximants in $L^p$"* ([arXiv:2112.14002v3](https://arxiv.org/abs/2112.14002)).
 
 ## Source & Attribution
 
 - **Title:** Optimal Polynomial Approximants in $L^p$
 - **Author:** Raymond Centner
-- **Source:** [https://arxiv.org/abs/2112.14002](https://arxiv.org/abs/2112.14002) (`arXiv:2112.14002v1`)
+- **Source:** [https://arxiv.org/abs/2112.14002](https://arxiv.org/abs/2112.14002) (`arXiv:2112.14002v3`)
 - **Copyright & License:** Original paper copyright © 2021 Raymond Centner, licensed under Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)).
 - **Warranty Disclaimer (CC BY 4.0 §5):** The original work is provided without warranties of any kind ("as-is").
 - **Adaptation Notice:** This directory contains an independent, AI-generated Lean 4 formalization adapting and formalizing the mathematical definitions, theorem statements, examples, and proofs into Lean 4 under the Apache 2.0 license. No endorsement by the original author is implied.
 
 ## Overview & Module Map
 
-Every mathematical definition, proposition, theorem, corollary, conjecture, and computational example in `arXiv:2112.14002v1` is formalized in `namespace Papers.arxiv_2112_14002` on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers:
+Every mathematical definition, proposition, theorem, corollary, conjecture, and computational example in `arXiv:2112.14002v3` is formalized in `namespace Papers.arxiv_2112_14002` on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers:
 
 - [Papers/arxiv-2112.14002.lean](Papers/arxiv_2112_14002/): top-level umbrella module exporting all formalization leaves.
 - [Defs.lean](Papers/arxiv_2112_14002/Defs.lean): normalized circle measure `circleMeasure` (`Complex.PolydiscHardyCore.unitCircleMeasure`), circle coordinate character `circleZ` (`Complex.PolydiscHardyCore.circleChar`), $L^p(\mathbb{T})$ carrier `LpCircle`, polynomial subspaces `polySubspace`, multiplication operators `polyMulLp`, best-approximation predicate `IsOPA`, **Proposition 2.1** (`exists_isOPA`), **Proposition 2.2** (`existsUnique_isOPA`), **Definition 2.5** (`opa`), Hardy-space compatibility (`polyMulHardy`, `boundaryLp_polyMulHardy`), complex signum `complexSgn`, and $L^2$ weight `opaWeight` / `opaWeightMul`.
@@ -28,11 +30,11 @@ Every mathematical definition, proposition, theorem, corollary, conjecture, and 
 
 ## Formalization Notes
 
-1. **Theorem 4.3 (`main.tex:560-565` in `arXiv:2112.14002v1`):**
+1. **Theorem 4.3 (`main.tex:560-565` in `arXiv:2112.14002v3`):**
    - **Observation:** Theorem 4.3 states that for $2 \le p < \infty$, $f \in L^p(\mathbb{T}) \setminus \{0\}$, and $n \in \mathbb{N}$, if $g := \{q_{n,p}[f, 1] f - 1\}^{(p-2)/2} \not\equiv 0$, then $q_{n,p}[f, 1] = q_{n,2}[f g, g]$. However, $q_{n,2}[f g, g]$ is only well-defined (unique) when the multiplier $f g \in L^2(\mathbb{T})$ is nonzero (`f * g ≠ 0`), which is not guaranteed by $f \not\equiv 0$ and $g \not\equiv 0$ alone when $f$ vanishes on a set of positive measure.
    - **Formalized counterexample & sharp repair:** In [Orthogonality.lean](Papers/arxiv_2112_14002/Orthogonality.lean), `cor4_counterexample_fg_eq_zero` constructs $p = 4$, $n = 0$, and $f = \mathbf{1}_{\{\mathrm{Im}(z) > 0\}} \in L^4(\mathbb{T}) \setminus \{0\}$, proving $q_{0,4}[f, 1] = 1$ and $g = q_{0,4}[f, 1] f - 1 = -\mathbf{1}_{\{\mathrm{Im}(z) \le 0\}} \neq 0$, yet $f g = 0$ almost everywhere so every $q \in \mathcal{P}_0$ minimizes $\|q f g - g\|_2 = \|g\|_2$. Adding the sharp hypothesis $f g \neq 0$ (`hfg : opaWeightMul p hp2 n f hf ≠ 0`) yields the complete proof `opa_eq_opaTwo_weightMul`. Every downstream invocation in the paper—**Theorem 4.5** ($f \in H^p(\mathbb{D}) \setminus \{0\}$, which vanishes at most on a null set by Szegő integrability `ae_ne_zero_boundaryLp_of_ne_zero`), **Open Question 3**, and **Proposition 5.5** ($f \ge 0$ in $L^p(\mathbb{T}) \setminus \{0\}$, where $\{q_{1,p}[f, 1] f - 1\} f = 0$ a.e. would force $f = 0$ a.e.)—satisfies $f g \neq 0$ automatically and is formalized without extra hypotheses.
 
-2. **Example 6.4(vi)–(vii) (`main.tex:922-923` in `arXiv:2112.14002v1`):**
+2. **Example 6.4(vi)–(vii) (`main.tex:922-923` in `arXiv:2112.14002v3`):**
    - **Observation:** For $f(z) = 1 - z$ and any real $1 < p < \infty$, the reflection $Q^*(z) = z \overline{Q(1/\bar{z})} = (1 - \bar{a}_0) z + (1 - \bar{a}_1) \in \mathcal{P}_1$ has identical approximation error $\|Q^* f - 1\|_p = \|Q f - 1\|_p$, so uniqueness forces $a_0 + a_1 = 1$ (`example_one_sub_X_deg_one_real_and_sum_eq_one`). While the numerical approximations printed for Parts (i)–(v) ($p = 2, 4, 6, 8, 10$) match this identity (up to $10^{-10}$ rounding in $a_0$ for $p = 4$, where the true value rounds to $0.6265611581$), the numerical values printed in Example 6.4(vi) ($p = 20$: $0.4336619002 z + 0.5313377953$, sum $0.9649996955 \neq 1$, $z_0 \approx -1.22524$) and Example 6.4(vii) ($p = 30$: $0.2117474393 z + 0.2701449218$, sum $0.4818923611 \neq 1$, $z_0 \approx -1.27578$) are inaccurate.
    - **Formalized verification:** In [ExampleComputationsEven.lean](Papers/arxiv_2112_14002/ExampleComputationsEven.lean), `example_one_sub_X_deg_one_parts_vi_vii_erratum` proves that the printed approximations violate $a_0 + a_1 = 1$ and establishes exact rational brackets giving $q_{1,20}[1 - z, 1](z) \approx 0.4507588820 z + 0.5492411180$ ($z_0 \approx -1.21848$) and $q_{1,30}[1 - z, 1](z) \approx 0.4631054204 z + 0.5368945796$ ($z_0 \approx -1.15934$).
 

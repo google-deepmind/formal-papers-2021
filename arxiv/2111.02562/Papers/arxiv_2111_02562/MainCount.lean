@@ -26,7 +26,7 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 
 This file proves Theorem 4.3 (`maincount`, `main.tex:538-619`) and its `5 / 24` specialization
 (`Example \ref{-3n2}`, `main.tex:463-464`) from Nuno Arala's paper
-*"On the density of a set of primes associated to an elliptic curve"* (`arXiv:2111.02562v1`,
+*"On the density of a set of primes associated to an elliptic curve"* (`arXiv:2111.02562v3`,
 *Journal of Number Theory*, 2023):
 
 1. **`maincount_part_i`**: Case `D ≡ 0 (mod 4)` giving natural density `deltaFinset S`.

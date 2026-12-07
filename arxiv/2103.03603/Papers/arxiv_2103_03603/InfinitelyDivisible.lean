@@ -24,7 +24,7 @@ import TauCeti.LinearAlgebra.Matrix.PosSemidef
 
 This module formalizes Section 3 (Application, Section 3.1: Constructing infinitely divisible
 matrices) and the introductory elliptic-matrix reciprocal theorem of R. Balaji, R. B. Bapat, and
-Shivani Goel, *Generalized Euclidean distance matrices* (`arXiv:2103.03603v1`), in Lean with
+Shivani Goel, *Generalized Euclidean distance matrices* (`arXiv:2103.03603v2`), in Lean with
 standard axioms.
 
 ## Main declarations
@@ -68,7 +68,7 @@ standard axioms.
 
 ## Formalization notes
 
-* **Distinct-parameter and order hypotheses in Section 3.1, Theorem 3.1 (`arXiv:2103.03603v1`)**:
+* **Distinct-parameter and order hypotheses in Section 3.1, Theorem 3.1 (`arXiv:2103.03603v2`)**:
   For an `n × n` generalized Laplacian `S` of rank `n - 1` and parameters `a, b > 0`, Theorem 3.1
   defines `d_{ij} = a^2 s_{ii} + b^2 s_{jj} - 2ab s_{ij}` and `f_{ij} = \max(d_{ij}, d_{ji})`, and
   asserts that every `f_{ij} > 0` and `[1 / f_{ij}]` is infinitely divisible. In the proof, strict

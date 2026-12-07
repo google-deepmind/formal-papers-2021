@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gourab Ghatak, "Binomial Line Processes:
-   Distance Distributions", arXiv:2108.03804 (v1), https://arxiv.org/abs/2108.03804. Original
+   Distance Distributions", arXiv:2108.03804 (v2), https://arxiv.org/abs/2108.03804. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -14,7 +14,7 @@ public import PaperLib.Geometry.Integral.BuffonNeedle
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
 /-!
-# Planar Lines, Hesse Normal Coordinates, and Arc-Length Parametrization (`arXiv:2108.03804v1`)
+# Planar Lines, Hesse Normal Coordinates, and Arc-Length Parametrization (`arXiv:2108.03804v2`)
 
 Unoriented 1-dimensional affine lines in `EuclideanSpace ℝ (Fin 2)`, canonical Hesse normal
 coordinates on the half-cylinder $[0, \pi) \times \mathbb{R}$, Borel measurable embedding

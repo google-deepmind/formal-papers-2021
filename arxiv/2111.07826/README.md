@@ -1,8 +1,10 @@
-# Formalization of `arXiv:2111.07826v1`: Upper Hybrid Oscillations of Cold Plasma
+# Formalization of `arXiv:2111.07826v3`: Upper Hybrid Oscillations of Cold Plasma
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-The notes below record mathematical and typographical discrepancies observed in the compiled source Hybrid2.tex (`arXiv:2111.07826v1`, lines 1–651 up to `\end{document}`), together with compiling counterexamples and amended formulations in the Lean 4 formalization.
+The notes below record mathematical and typographical discrepancies observed in the compiled source Hybrid2.tex (`arXiv:2111.07826v3`, lines 1–651 up to `\end{document}`), together with compiling counterexamples and amended formulations in the Lean 4 formalization.
 
 1. **Block matrix label misprint in `\eqref{M}` (`Hybrid2.tex`, line 313)**
    - **Source statement**: Equation `\eqref{M}` defines `M_{21} = (0, 0, 0)^T` at lines 301–305 and then writes `M_{21} = (1 \ 0 \ 0)` at lines 313–315, leaving `M_{12}` unprinted.
@@ -65,7 +67,7 @@ The notes below record mathematical and typographical discrepancies observed in 
 - **Title**: *The Interplay of Regularizing Factors in the Model of Upper Hybrid Oscillations of Cold Plasma*
 - **Author(s)**: Maria I. Delova, Olga S. Rozanova
 - **Copyright**: Copyright © 2021 Maria I. Delova, Olga S. Rozanova (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.07826 (`arXiv:2111.07826v1`); DOI: https://doi.org/10.1016/j.jmaa.2022.126449; Journal of Mathematical Analysis and Applications
+- **Source**: https://arxiv.org/abs/2111.07826 (`arXiv:2111.07826v3`); DOI: https://doi.org/10.1016/j.jmaa.2022.126449; Journal of Mathematical Analysis and Applications
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -74,7 +76,7 @@ The notes below record mathematical and typographical discrepancies observed in 
 
 All declarations in `Papers.arxiv_2111_07826` (exported by [Papers/arxiv_2111_07826.lean](Papers/arxiv_2111_07826/)) and the supporting matrix Riccati foundation in [PaperLib/Analysis/ODE/RadonRiccati.lean](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Analysis/ODE/RadonRiccati.lean) are proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero custom axioms, zero megatheorems, and zero `sorry`s.
 
-- **Exact source pinned**: `arXiv:2111.07826v1`, compiled source Hybrid2.tex lines 1–651 (`\end{document}`), together with Figures 1 (`Pic1.ps.png`) and 2 (`Pic3_1.ps.png`).
+- **Exact source pinned**: `arXiv:2111.07826v3`, compiled source Hybrid2.tex lines 1–651 (`\end{document}`), together with Figures 1 (`Pic1.ps.png`) and 2 (`Pic3_1.ps.png`).
 - **Amended hypotheses and edge cases**: Where literal statements in the preprint fail on unbounded initial data, defective repeated eigenvalues (`(B₀, ν) = (0, 2)`), boundary denominators (`B₀ = 0` or `ν = 0`), negative `B₀` in threshold denominators, or `K > 0` monotonic non-eigenvector trajectories (`(B₀, ν) = (1, 2)`), both compiling counterexamples and amended theorems under sharp hypotheses are provided; see `## Formalization Notes`.
 - **Numerical experiments scope**: Section 3's Maple optimization plots for the standard laser pulse at $k \in \{0.6, 0.7, 0.8\}$ (`Pic1.ps`, Figure 1) and the unplotted 3D slice remark at line 445, as well as the numerical plot in Figure 2 (`Pic3_1.ps`), are numerical illustrations in the paper. The formalization proves the analytical results underlying those plots (including `uhQ_neg_B0_zero_q2`, `exists_uhQ_eq_zero_of_le`, `uhCritPulseK`, `isUpperHybridSol_uhStandardPulse_of_lt_half`, `uhB0Crit`, `uhNuMinus`, `uhNuPlus`, and `corollary_one_thresholds_dichotomy`), without modeling Maple's floating-point numerical root-finding routines.
 

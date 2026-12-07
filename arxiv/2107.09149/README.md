@@ -1,16 +1,18 @@
-# On the Generating Function for Intervals in Young's Lattice (`arXiv:2107.09149v3`)
+# On the Generating Function for Intervals in Young's Lattice (`arXiv:2107.09149v1`)
 
-Lean 4 formalization of *"On the Generating Function for Intervals in Young's Lattice"* by Faqruddin Ali Azam and Edward Richmond (`arXiv:2107.09149v3`, `main_v3.tex`). All definitions, intermediate lemmas, propositions, main theorems, worked examples, and homological applications are formalized inside `namespace Papers.arxiv_2107_09149` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no external megatheorems or conditional hypotheses.
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of *"On the Generating Function for Intervals in Young's Lattice"* by Faqruddin Ali Azam and Edward Richmond (`arXiv:2107.09149v1`, `main_v3.tex`). All definitions, intermediate lemmas, propositions, main theorems, worked examples, and homological applications are formalized inside `namespace Papers.arxiv_2107_09149` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no external megatheorems or conditional hypotheses.
 
 ## Formalization Notes
 
-The notes below record minor statement discrepancies observed in the compiled LaTeX source `main_v3.tex` (`arXiv:2107.09149v3`), together with the adjusted formulations proved in `namespace Papers.arxiv_2107_09149` and the accompanying Lean counterexample or non-equality witnesses. None of these items affect the main theorems of the paper (Theorem 2.1 and Theorem 2.3).
+The notes below record minor statement discrepancies observed in the compiled LaTeX source `main_v3.tex` (`arXiv:2107.09149v1`), together with the adjusted formulations proved in `namespace Papers.arxiv_2107_09149` and the accompanying Lean counterexample or non-equality witnesses. None of these items affect the main theorems of the paper (Theorem 2.1 and Theorem 2.3).
 
 ---
 
 ### 1. Jump Condition in the Schubert Cell Display (`main_v3.tex`, Section 2.1, line 322)
 
-- **Compiled source statement (`arXiv:2107.09149v3`)**: For a partition $\lambda$ contained in the $k \times (n - k)$ rectangle, line 322 writes
+- **Compiled source statement (`arXiv:2107.09149v1`)**: For a partition $\lambda$ contained in the $k \times (n - k)$ rectangle, line 322 writes
   $$X^\circ_\lambda := \{V \in \mathrm{Gr}(k, n) \mid \dim(V \cap E_{i + \lambda_{k + 1 - i}}) = i,\ \text{for } 1 \le i \le k\}$$
   and states that the sets $X^\circ_\lambda$ form the cells of a CW decomposition of $\mathrm{Gr}(k, \mathbb{C}^n)$.
 - **Mathematical note**: Prescribing $\dim(V \cap E_{p_i}) = i$ only at the pivot indices $p_i = i + \lambda_{k + 1 - i}$ omits the jump requirement $\dim(V \cap E_{p_i - 1}) = i - 1$ (equivalently, full determination of the dimension profile $j \mapsto \dim(V \cap E_j)$ for all $0 \le j \le n$; cf. Fulton, *Young Tableaux*, §9.4). Without the jump condition at $E_{p_i - 1}$, the sets overlap for distinct partitions: in $\mathrm{Gr}(1, \mathbb{C}^3)$, the line $V = \mathbb{C} e_1$ satisfies $\dim(V \cap E_1) = 1$ ($\lambda = \emptyset$), $\dim(V \cap E_2) = 1$ ($\lambda = (1)$), and $\dim(V \cap E_3) = 1$ ($\lambda = (2)$).
@@ -20,7 +22,7 @@ The notes below record minor statement discrepancies observed in the compiled La
 
 ### 2. Typographical Subscript in Example 3.3 (`main_v3.tex`, Section 3, line 386)
 
-- **Compiled source statement (`arXiv:2107.09149v3`)**: For $\mu = (3, 2, 2, 1)$, $\lambda = (5, 5, 4, 2, 2)$, and $r = 3$, line 386 writes
+- **Compiled source statement (`arXiv:2107.09149v1`)**: For $\mu = (3, 2, 2, 1)$, $\lambda = (5, 5, 4, 2, 2)$, and $r = 3$, line 386 writes
   $$P_{(3, 2, 2, 1), (5, 5, 4, 2, 2)}(y) = P_{(3, 2, 2, 1), (5, 5, 3, 2, 2)}(y) + P_{(3, 3, 3, 1), (5, 5, 4, 2, 2)}(y).$$
 - **Mathematical note**: Since $\lambda_3 = 4$, Lemma 3.2 gives $\overleftarrow{\lambda} = (5, 5, 3, 2, 2)$ and $\overrightarrow{\mu}_i = \max(\mu_i, \lambda_3) = 4$ for $1 \le i \le 3$ with $\overrightarrow{\mu}_4 = \mu_4 = 1$, hence $\overrightarrow{\mu} = (4, 4, 4, 1)$ (matching the shaded cells in rows $1$–$3$ of the third diagram on lines 407–409, though row $4$ on line 410 draws $3$ cells rather than $\lambda_4 = 2$). Writing $(3, 3, 3, 1)$ in place of $(4, 4, 4, 1)$ double-counts every partition in $[(3, 3, 3, 1), (5, 5, 3, 2, 2)]$, including $(3, 3, 3, 1)$ in degree $10$.
 - **Formalization resolution & Lean witness**: `Subpartitions.lean` proves the exact identity with $\overrightarrow{\mu} = (4, 4, 4, 1)$ in `skewIntervalPoly_example_sum` and records the inequality against the $(3, 3, 3, 1)$ subscript in `skewIntervalPoly_example_sum_typo_ne`.
@@ -29,7 +31,7 @@ The notes below record minor statement discrepancies observed in the compiled La
 
 ### 3. First-Summand Specialization in Equation (4.2) at $k = 1, m \ge 1$ (`main_v3.tex`, Section 4, line 638)
 
-- **Compiled source statement (`arXiv:2107.09149v3`)**: Under $X_m := (x^{m+1}, x, \dots, x, 1)$, Equation (4.2) writes
+- **Compiled source statement (`arXiv:2107.09149v1`)**: Under $X_m := (x^{m+1}, x, \dots, x, 1)$, Equation (4.2) writes
   $$Q_k(X_m) = \frac{x \cdot Q_{k-1}(X_m)}{1 - x^{k+m}} + \sum_{0 \le i < r \le k} \frac{x^{k+m} \cdot Q_{k-r}(X_{r+m}) \cdot Q_i(X_m)}{(1 - x^{k+m})(1 - x^{r+m})}.$$
 - **Mathematical note**: In Theorem 2.1, the numerator of the first summand is $x_k \cdot Q_{k-1}$. Under $X_m = (x^{m+1}, x, \dots, x, 1)$, the $k$-th variable $x_k$ maps to $x$ whenever $k \ge 2$ (or $k = 1$ and $m = 0$), whereas for $k = 1$ and $m \ge 1$ the variable $x_1$ maps to $x^{m+1}$. For instance, at $k = 1, m = 1$, $Q_1(X_1)(x) = \frac{2x^2 - x^4}{(1 - x^2)^2}$ evaluates to $7/9$ at $x = 1/2$, while writing $x \cdot Q_0(X_1)$ in the first summand gives $\frac{x + x^2 - x^3}{(1 - x^2)^2}$, which evaluates to $10/9$ at $x = 1/2$.
 - **Formalization resolution & Lean witness**: `Poles.lean` proves the general formula with `(if k = 1 then X ^ (m + 1) else X)` for all $k \ge 1, m \ge 0$ (`singleVarRatFunc_recursion_general`), its specialization with `X` whenever `2 ≤ k ∨ (k = 1 ∧ m = 0)` (`singleVarRatFunc_recursion`, `singleVarRatFunc_recursion_of_two_le`), and the $k = 1, m = 1$ witness `erratum_singleVarRatFunc_recursion_one_one_ne`. Notice that at $x = 1$ both $x$ and $x^{m+1}$ evaluate to $1$, so Propositions 4.3 and 4.4 are unaffected.
@@ -38,7 +40,7 @@ The notes below record minor statement discrepancies observed in the compiled La
 
 ### 4. Auxiliary Closed Form for $Q_2(X_m)$ in the Proof of Proposition 4.3 (`main_v3.tex`, Section 4, line 657)
 
-- **Compiled source statement (`arXiv:2107.09149v3`)**: In the base case $k = 2$ of the proof of Proposition 4.3(2), line 657 displays
+- **Compiled source statement (`arXiv:2107.09149v1`)**: In the base case $k = 2$ of the proof of Proposition 4.3(2), line 657 displays
   $$Q_2(X_m) = \frac{3x^{m+2} - 2x^{2m+3} - 2x^{2m+4} + x^{3m+6}}{(1 - x)^2 (1 - x^{m+2})^3}.$$
 - **Mathematical note**: Substituting $X_m = (x^{m+1}, x, 1)$ into the closed form of $Q_2(x_1, x_2, y)$ (or applying Equation (4.2) at $k = 2$) yields $(1 - x^{m+1})^2$ rather than $(1 - x)^2$ in the denominator, and numerator $3x^{m+2} - x^{2m+3} - 3x^{2m+4} + x^{3m+6}$:
   $$Q_2(X_m) = \frac{3x^{m+2} - x^{2m+3} - 3x^{2m+4} + x^{3m+6}}{(1 - x^{m+1})^2 (1 - x^{m+2})^3}.$$
@@ -49,7 +51,7 @@ The notes below record minor statement discrepancies observed in the compiled La
 
 ### 5. Hypothesis $k \ge 2 \lor m = 0$ on the Shifted Coefficient Asymptotic (`main_v3.tex`, Section 4, line 664)
 
-- **Compiled source statement (`arXiv:2107.09149v3`)**: Immediately after Proposition 4.3, line 664 writes
+- **Compiled source statement (`arXiv:2107.09149v1`)**: Immediately after Proposition 4.3, line 664 writes
   $$C_{k, n}^m \sim \frac{B(k, m) \cdot n^{2k - 1}}{(2k - 1)!}$$
   without repeating Proposition 4.3(2)'s condition $k \ge 2$ (or $m = 0$).
 - **Mathematical note**: When $k = 1$ and $m \ge 1$, Proposition 4.3(1)'s proof notes on line 653 that $Q_1(X_m)(x) = \frac{2x^{m+1} - x^{2m+2}}{(1 - x^{m+1})^2}$ has poles of equal order $2$ at *all* $(m + 1)$-st roots of unity, so $x = 1$ is not a unique dominant pole on the unit circle. In particular, for $k = 1$ and $m = 1$, every partition $\lambda \in \Lambda(1)$ has $|\lambda| + \lambda_1 = 2\lambda_1$ even, so $C_{1, 2n + 1}^1 = 0$ for all $n \ge 0$, whereas $\frac{B(1, 1) \cdot (2n + 1)}{1!} = \frac{2n + 1}{4} > 0$. Downstream (line 697), the paper only invokes this asymptotic at $m = 0$ ($C_{k, n} = C_{k, n}^0$), where $Q_1(X_0)(x) = \frac{2x - x^2}{(1 - x)^2}$ has its sole pole at $x = 1$ and the asymptotic holds for every $k \ge 1$.
@@ -59,7 +61,7 @@ The notes below record minor statement discrepancies observed in the compiled La
 
 ### 6. Upper-Endpoint Clipping in Lemma 4.5 (`main_v3.tex`, Section 4, lines 719–734)
 
-- **Compiled source statement (`arXiv:2107.09149v3`)**: Given $\lambda \in \Lambda(k)$, $\mu \le \lambda$, and $r > 0$ with $\mu_r < \mu_{r - 1}$ and $\mu_r < \lambda_r$, Lemma 4.5 defines $\bar\lambda_i := \lambda_i$ for $1 \le i < r$ and $\bar\lambda_i := \mu_r$ for $r \le i \le k$, and states $[\mu, \lambda] = [\bar\mu, \lambda] \sqcup [\mu, \bar\lambda]$.
+- **Compiled source statement (`arXiv:2107.09149v1`)**: Given $\lambda \in \Lambda(k)$, $\mu \le \lambda$, and $r > 0$ with $\mu_r < \mu_{r - 1}$ and $\mu_r < \lambda_r$, Lemma 4.5 defines $\bar\lambda_i := \lambda_i$ for $1 \le i < r$ and $\bar\lambda_i := \mu_r$ for $r \le i \le k$, and states $[\mu, \lambda] = [\bar\mu, \lambda] \sqcup [\mu, \bar\lambda]$.
 - **Mathematical note**: Unlike Lemma 3.2 (which clips $\hat\mu_i = \max(\mu_i, \lambda_r)$), the literal formula $\bar\lambda_i = \mu_r$ for $r \le i \le k$ can exceed $\lambda_i$ when $\lambda_k < \mu_r$. For example, when $k = 3$, $r = 2$, $\mu = (3, 2, 1) \in \Lambda(3)$, and $\lambda = (3, 3, 1) \in \Lambda(3)$, we have $\mu \le \lambda$, $\mu_2 = 2 < 3 = \mu_1$, and $\mu_2 = 2 < 3 = \lambda_2$, yet $\bar\lambda = (3, 2, 2) \not\le (3, 3, 1) = \lambda$, so $\bar\lambda \in [\mu, \bar\lambda] \setminus [\mu, \lambda]$. In the paper's sole application of Lemma 4.5 (line 759), the upper endpoint is the rectangular partition $\beta_{k, m}(1) = (m + k)^k$, for which $\mu_r < m + k = \lambda_k$ holds automatically.
 - **Formalization resolution & Lean witness**: `IntervalDecomp.lean` proves the unconditional interval partition `icc_eq_union_barLowerDiagram_clippedBarUpperDiagram` using the meet-clipped diagram $\min(\lambda_i, \mu_r)$ (`clippedBarUpperDiagram`), proves the exact characterization `icc_eq_union_barLowerDiagram_barUpperDiagram_iff` (`$\mu_r \le \lambda_k$`) for the unclipped `barUpperDiagram`, and records the $k = 3$ witness in `counterexample_icc_barUpperDiagram_literal`.
 
@@ -68,10 +70,10 @@ The notes below record minor statement discrepancies observed in the compiled La
 - **Title**: *On the Generating Function for Intervals in Young's Lattice*
 - **Author(s)**: Faqruddin Ali Azam, Edward Richmond
 - **Copyright**: Copyright © 2023 Faqruddin Ali Azam, Edward Richmond (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.09149 (`arXiv:2107.09149v3`); DOI: https://doi.org/10.37236/11407; *The Electronic Journal of Combinatorics*, Volume 30, Issue 2 (2023), Paper #P2.16
+- **Source**: https://arxiv.org/abs/2107.09149 (`arXiv:2107.09149v1`); DOI: https://doi.org/10.37236/11407; *The Electronic Journal of Combinatorics*, Volume 30, Issue 2 (2023), Paper #P2.16
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
-- **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint `arXiv:2107.09149v3`. No endorsement by or affiliation with the original authors or copyright holders is implied.
+- **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint `arXiv:2107.09149v1`. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope & Canonical Carriers
 

@@ -20,7 +20,7 @@ import Mathlib.Topology.Algebra.Order.Field
 # Cross-Scenario Synthesis, Penalty Asymptotics, and Planar Avoidance Benchmark
 
 This module synthesizes the four optimal control formulations (Scenarios A, B, C, and D) of
-Weintraub et al., *An Optimal Engagement Zone Avoidance Scenario in 2-D* (`arXiv:2111.05904v1`),
+Weintraub et al., *An Optimal Engagement Zone Avoidance Scenario in 2-D* (`arXiv:2111.05904v2`),
 establishing the cross-scenario value bounds, zero-weight reduction to Scenario A, large-weight
 penalty decay toward Scenario B, repaired arrival-time interval bounds, collapse of Scenario D at
 minimum arrival time to the Scenario A straight-line trajectory, and complete joint verification on

@@ -18,7 +18,7 @@ public import PaperLib.RingTheory.Groebner.Schreyer.Buchberger
 
 This module formalizes Section 7 (``, lines 1732–2030) of Martin Kreuzer,
 Le Ngoc Long, and Lorenzo Robbiano, *Restricted Gröbner fans and re-embeddings of affine algebras*
-(`arXiv:2110.05385v1`), generalizing $Z$-restricted Gröbner fans from sets of indeterminates $Z$
+(`arXiv:2110.05385v3`), generalizing $Z$-restricted Gröbner fans from sets of indeterminates $Z$
 to finite sets of non-unit terms $T \subseteq \mathbb{T}^n \setminus \{1\}$.
 
 ## Main declarations

@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 # Grid-Shift Covering of $[N] \times [N]$ via Greedy Fractional Set Cover
 
 This module formalizes the planar grid-shift set-cover reduction used in the proof of
-Proposition 2.1 (`\label{smear}`) of Linial and Shraibman (`arXiv:2102.00421v1`), under standard
+Proposition 2.1 (`\label{smear}`) of Linial and Shraibman (`arXiv:2102.00421v2`), under standard
 Lean axioms:
 
 1. **Integer grid square and shift boxes (`Papers.«arxiv-2102.00421»`)**:
@@ -63,7 +63,7 @@ Lean axioms:
 
 ## Source correspondence
 
-Corresponds to `shraibman2021.tex` (`arXiv:2102.00421v1`), proof of
+Corresponds to `shraibman2021.tex` (`arXiv:2102.00421v2`), proof of
 Proposition `\label{smear}` (lines 474–498):
 * Lines 475–481: shift covering family $F$ such that $\bigcup_{\Delta \in F} (S + \Delta) \supseteq
   [N] \times [N]$, i.e., $(x - \Delta_1, y - \Delta_2) \in S$.

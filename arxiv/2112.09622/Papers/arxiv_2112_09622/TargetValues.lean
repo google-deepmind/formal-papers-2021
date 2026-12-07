@@ -48,10 +48,9 @@ target-value controllability, and pushing target value existence and direction u
 ## Source correspondence
 
 Corresponds to `main_arxiv.tex` (`arXiv:2112.09622v1`, 2021-12-17):
-- Sections 3.2–3.3 (,
-  ): target values, priorities, directions, forcing, check valve, `minQ`,
-  and target value existence (`HasControllableTargetValues`).
-- Sections 5.1–5.3 (, ): mode indicators, pushing
+- Sections 3.2–3.3 (Table 1, lines 364--435): target values, priorities, directions, forcing,
+  check valve, `minQ`, and target value existence (`HasControllableTargetValues`).
+- Sections 5.1–5.3 (Equations `(14a)`–`(14e)` and `(15a)`–`(15e)`): mode indicators, pushing
   target values, operation point map `o_t`, weak MILP bounds, and `ε`-tolerance tightness.
 
 ## Formalization Notes
@@ -268,7 +267,9 @@ lemma isNotCheckValveClosed_def (s : OperationPoint) :
     s.IsNotCheckValveClosed ↔ s.pRight ≤ s.pLeft := Iff.rfl
 /-- A regulator state is not check-valve closed iff `p_r ≤ p_ℓ`. -/
 theorem not_isCheckValveClosed_iff (s : OperationPoint) :
-    ¬ s.IsCheckValveClosed ↔ s.IsNotCheckValveClosed := not_lt
+    ¬ s.IsCheckValveClosed ↔ s.IsNotCheckValveClosed := by
+  rw [isCheckValveClosed_iff s, isNotCheckValveClosed_iff s]
+  exact not_lt
 
 /-- Operation point projection `o(x)` selecting `p_ℓ`, `p_r`, or `q` according to `x`. -/
 @[expose] def eval (s : OperationPoint) : TargetValueType → ℝ
@@ -394,7 +395,7 @@ end EpsDef
 /-- Absolute-value characterization of relative `ε`-tolerance tightness. -/
 theorem isEpsTight_iff_abs_sub_le (ε : ℝ) (tv : TargetValueType → ℝ) (s : OperationPoint)
     (x : TargetValueType) : IsEpsTight ε tv s x ↔ |tv x - s.eval x| ≤ ε * s.eval x := by
-  rw [isEpsTight_iff, abs_le, neg_mul]
+  rw [isEpsTight_iff ε tv s x, abs_le, neg_mul]
 /-- Zero-tolerance tightness `IsEpsTight 0 tv s x` is equivalent to `tv x = s.eval x`. -/
 theorem isEpsTight_zero_iff_eq (tv : TargetValueType → ℝ) (s : OperationPoint)
     (x : TargetValueType) : IsEpsTight 0 tv s x ↔ tv x = s.eval x := by
@@ -480,7 +481,8 @@ theorem OperationPoint.IsPhysical.openMode_isTVSatisfied {s : OperationPoint} (h
 /-- Under `openModeTargetValues`, `minQ` is violated at every operation point `s`. -/
 theorem openMode_minQ_isTVViolated (s : OperationPoint) :
     IsTVViolated openModeTargetValues s .minQ :=
-  isTVViolated_top_of_isLowerBound TargetValueType.isLowerBound_minQ openModeTargetValues_minQ
+  isTVViolated_top_of_isLowerBound (s := s) TargetValueType.isLowerBound_minQ
+    openModeTargetValues_minQ
 /-- On any physical state, `openModeTargetValues` satisfies `x` if and only if `x ≠ .minQ`. -/
 theorem OperationPoint.IsPhysical.openMode_isTVSatisfied_iff {s : OperationPoint}
     (hs : s.IsPhysical) (x : TargetValueType) :
@@ -489,7 +491,8 @@ theorem OperationPoint.IsPhysical.openMode_isTVSatisfied_iff {s : OperationPoint
 /-- Under `closedModeTargetValues`, `minPin` is violated at every operation point `s`. -/
 theorem closedMode_minPin_isTVViolated (s : OperationPoint) :
     IsTVViolated closedModeTargetValues s .minPin :=
-  isTVViolated_top_of_isLowerBound TargetValueType.isLowerBound_minPin closedModeTargetValues_minPin
+  isTVViolated_top_of_isLowerBound (s := s) TargetValueType.isLowerBound_minPin
+    closedModeTargetValues_minPin
 /-- Under `closedModeTargetValues`, `minQ`, `maxPin`, and `minPout` hold on physical `s`. -/
 theorem OperationPoint.IsPhysical.closedMode_isTVSatisfied {s : OperationPoint} (hs : s.IsPhysical)
     {x : TargetValueType} (hx : x = .minQ ∨ x = .maxPin ∨ x = .minPout) :

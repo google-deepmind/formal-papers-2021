@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amélie Lambert, "A tight compact
    quadratically constrained convex relaxation of the Optimal Power Flow problem",
-   arXiv:2105.00453, https://arxiv.org/abs/2105.00453. Original paper copyright (c) 2021 the
+   arXiv:2105.00453v1, https://arxiv.org/abs/2105.00453. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 # Sections 2–3: Compact Convexification, Equivalent Family, and McCormick Relaxation
 
 Formalizes Sections 2 and 3 of Amélie Lambert, *A tight compact quadratically constrained convex
-relaxation of the Optimal Power Flow problem* (`arXiv:2105.00453`), inside
+relaxation of the Optimal Power Flow problem* (`arXiv:2105.00453v1`), inside
 `namespace Papers.arxiv_2105_00453`:
 
 1. **Objective and quadratic-form convexity**: convexity of `opfObjective` under `∀ i, 0 ≤ C_{i,i}`,
@@ -132,7 +132,7 @@ theorem OPFProblem.isBestRelaxParamFeasible_zero (P : OPFProblem Ng Nd)
     {γ' : XVar Ng Nd → ℝ} (hγ : ∀ k : XVar Ng Nd, 0 ≤ γ' k) :
     P.IsBestRelaxParamFeasible 0 γ' := by
   classical
-  rw [OPFProblem.isBestRelaxParamFeasible_iff]
+  rw [P.isBestRelaxParamFeasible_iff]
   simp only [Pi.zero_apply, zero_smul, Finset.sum_const_zero, zero_add, diagMatrix_eq_diagonal]
   exact Matrix.PosSemidef.diagonal hγ
 

@@ -19,12 +19,14 @@ This module formalizes Section 2 (*Preliminaries and notation*) of Fatemeh Esmae
 *The square integrable representations on generalized Weyl-Heisenberg groups*
 (`arXiv:2102.08719v1`).
 
-Given locally compact Hausdorff topological groups $H$ and $K$ with $K$ abelian and a jointly
-continuous twisting homomorphism $\tau : H \to* \mathrm{MulAut}\ K$, we construct:
+Given locally compact Hausdorff topological groups $H$ and $K$ and a jointly continuous twisting
+homomorphism $\tau : H \to* \mathrm{MulAut}\ K$ (with $K$ abelian from Section 2.2 onward for
+Pontryagin duality), we construct:
 1. The semidirect product group $G_\tau = H \times_\tau K$ (`GTau H K τ`), its multiplication and
    inversion laws, the Haar modulus homomorphism $\delta_H(h) = \delta(\tau_h)^{-1}$ (`deltaH`),
    the change-of-variables identities for $\mu_K$, the product left Haar measure `gTauHaarMeasure`,
-   and its modular character formula `modularCharacter_gTau_eq`.
+   and its modular character formulas `modularCharacter_gTau_eq` and
+   `modularCharacter_inv_gTau_eq`.
 2. The dual action $\hat{\tau} : H \to* \mathrm{MulAut}(\widehat{K})$ (`dualAction`) defined by
    $\hat{\tau}_h(\omega) = \omega \circ \tau_{h^{-1}}$, proof of joint continuity on
    $H \times \widehat{K}$ (`instContinuousActionDualAction`), the dual Haar scaling identity
@@ -46,10 +48,10 @@ continuous twisting homomorphism $\tau : H \to* \mathrm{MulAut}\ K$, we construc
   `Papers.«arxiv-2102.08719».gTau_inv_right`: semidirect product $G_\tau = H \times_\tau K$.
 - `Papers.«arxiv-2102.08719».deltaH`, `Papers.«arxiv-2102.08719».measure_preimage_tau_eq`,
   `Papers.«arxiv-2102.08719».integral_comp_tau_eq`, `Papers.«arxiv-2102.08719».gTauHaarMeasure`,
-  `Papers.«arxiv-2102.08719».modularCharacter_gTau_eq`: Haar modulus $\delta_H$, Haar measure, and
-  modular character of $G_\tau$.
-- `Papers.«arxiv-2102.08719».counterexample_modularCharacter_gTau_sec2`: dyadic affine witness
-  refuting the missing $-1$ exponent on $\delta_H$ in Section 2 line 63.
+  `Papers.«arxiv-2102.08719».modularCharacter_gTau_eq`,
+  `Papers.«arxiv-2102.08719».modularCharacter_inv_gTau_eq`,
+  `Papers.«arxiv-2102.08719».counterexample_modularCharacter_gTau_sec2`: Haar modulus $\delta_H$,
+  Haar measure, modular character of $G_\tau$, and dyadic affine convention-comparison witness.
 - `Papers.«arxiv-2102.08719».dualChar`, `Papers.«arxiv-2102.08719».dualAction`,
   `Papers.«arxiv-2102.08719».mulEquivHaarChar_dualAction`,
   `Papers.«arxiv-2102.08719».instContinuousActionDualAction`, `Papers.«arxiv-2102.08719».dualGTau`,
@@ -71,7 +73,7 @@ continuous twisting homomorphism $\tau : H \to* \mathrm{MulAut}\ K$, we construc
     `gTau_inl_range_normal`, `isClosed_gTau_inl_range`, `isClosed_gTau_inr_range`,
     `gTau_eq_inl_mul_inr`, `gTau_eq_inr_mul_inl`, `deltaH`, `measure_preimage_tau_eq`,
     `integral_comp_tau_eq`, `gTauHaarMeasure`, `modularCharacter_gTau_eq`,
-    `counterexample_modularCharacter_gTau_sec2`.
+    `modularCharacter_inv_gTau_eq`, `counterexample_modularCharacter_gTau_sec2`.
   - Lines 64–69: `dualChar`, `dualChar_mul`, `dualAction`, `mulEquivHaarChar_dualAction`,
     `instContinuousActionDualAction`, `measure_preimage_dualAction_eq`, `dualGTau`,
     `dualGTauHaarMeasure`, `lintegral_dualGTauHaarMeasure`.
@@ -82,13 +84,17 @@ continuous twisting homomorphism $\tau : H \to* \mathrm{MulAut}\ K$, we construc
 ## Formalization notes
 
 - Section 2 (`ssquar.int._GWH.tex`, line 63) writes
-  $\Delta_{G_\tau} = \delta_H(h)\Delta_H(h)\Delta_K(k)$, omitting the $-1$ exponent on
-  $\delta_H(h)$ (cf. line 211 $\delta_{H \times_\tau K}(h, k) = \delta_H(h)^{-1}$ and
-  `modularCharacter_gTau_eq`). Refuted in `counterexample_modularCharacter_gTau_sec2` via the
-  dyadic affine group.
+  $\Delta_{G_\tau}(h, k) = \delta_H(h)\,\Delta_H(h)\,\Delta_K(k)$ under the standard
+  harmonic-analysis convention $\mu_L(E \cdot x) = \Delta_G(x)\,\mu_L(E)$, whereas Mathlib's
+  `Measure.modularCharacter` uses the reciprocal convention
+  $\mu_L(E \cdot x^{-1}) = \mathrm{modularCharacter}(x)\,\mu_L(E)$ (so
+  $\Delta^{\mathrm{paper}} = (\mathrm{Measure.modularCharacter})^{-1}$). This is proved in
+  both conventions via `modularCharacter_gTau_eq` and `modularCharacter_inv_gTau_eq`, and
+  illustrated on the dyadic affine group in `counterexample_modularCharacter_gTau_sec2`
+  (where `Measure.modularCharacter x = 2` while the paper-convention product equals `2⁻¹`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2102_08719
 
@@ -101,10 +107,10 @@ section GTauGroup
 
 /-- The semidirect product group $G_\tau = H \times_\tau K$, realized on `SemidirectProduct K H τ`
 so that `x.left : K` corresponds to $k \in K$ and `x.right : H` corresponds to $h \in H$. -/
-abbrev GTau (H K : Type*) [Group H] [CommGroup K] (τ : H →* MulAut K) : Type _ :=
+abbrev GTau (H K : Type*) [Group H] [Group K] (τ : H →* MulAut K) : Type _ :=
   SemidirectProduct K H τ
 
-variable {H K : Type*} [Group H] [CommGroup K] {τ : H →* MulAut K}
+variable {H K : Type*} [Group H] [Group K] {τ : H →* MulAut K}
 
 /-- Left coordinate of multiplication in $G_\tau$: `(x * y).left = x.left * τ x.right y.left`. -/
 @[simp, grind =]
@@ -158,7 +164,7 @@ end GTauGroup
 section DeltaH
 
 variable {H K : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
-  [CommGroup K] [TopologicalSpace K] [IsTopologicalGroup K] [LocallyCompactSpace K]
+  [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [LocallyCompactSpace K]
   [MeasurableSpace K] [BorelSpace K]
   (τ : H →* MulAut K) [SemidirectProduct.ContinuousAction τ]
 
@@ -175,7 +181,7 @@ noncomputable def deltaH : H →ₜ* ℝ≥0ˣ where
 
 /-- Definitional unfolding of `deltaH`. -/
 theorem deltaH_def (h : H) :
-    deltaH τ h = (SemidirectProduct.haarCharContinuousMonoidHom τ h)⁻¹ := rfl
+    deltaH τ h = (SemidirectProduct.haarCharContinuousMonoidHom τ h)⁻¹ := by rfl
 
 /-- Value of `deltaH τ h` in `ℝ≥0` as the inverse Haar scaling factor of `τ h`. -/
 @[simp]
@@ -235,7 +241,7 @@ omit [IsTopologicalGroup H] in
 theorem gTauHaarMeasure_def
     [MeasurableSpace H] [MeasurableSpace (GTau H K τ)]
     (μK : Measure K) (μH : Measure H) :
-    gTauHaarMeasure τ μK μH = SemidirectProduct.prodHaarMeasure τ μK μH := rfl
+    gTauHaarMeasure τ μK μH = SemidirectProduct.prodHaarMeasure τ μK μH := by rfl
 
 /-- `gTauHaarMeasure τ μK μH` is a $\sigma$-finite measure on $G_\tau$. -/
 instance sigmaFinite_gTauHaarMeasure
@@ -257,21 +263,38 @@ instance isHaarMeasure_gTauHaarMeasure [LocallyCompactSpace H]
     (gTauHaarMeasure τ μK μH).IsHaarMeasure :=
   SemidirectProduct.isHaarMeasure_prodHaarMeasure τ μK μH
 
-/-- Modular character of $G_\tau$:
-$\Delta_{G_\tau}(k, h) = \Delta_K(k)\,\delta_H(h)^{-1}\,\Delta_H(h) = \delta_H(h)^{-1}\,\Delta_H(h)$
-since $K$ is abelian. -/
+/-- Mathlib modular character of $G_\tau$ (`Measure.modularCharacter`, defined by
+$\mu_L(E \cdot x^{-1}) = \mathrm{modularCharacter}(x)\,\mu_L(E)$, the reciprocal of the paper's
+$\Delta_{G_\tau}$):
+$\mathrm{modularCharacter}(k, h) = \mathrm{modularCharacter}_K(k)\,\delta_H(h)^{-1}\,
+\mathrm{modularCharacter}_H(h)$. -/
 theorem modularCharacter_gTau_eq [LocallyCompactSpace H]
     (x : GTau H K τ) :
     Measure.modularCharacter x =
-      ((deltaH τ x.right : ℝ≥0))⁻¹ * Measure.modularCharacter x.right := by
-  rw [SemidirectProduct.modularCharacter_eq τ x,
-    MeasureTheory.modularCharacter_eq_one_of_commGroup x.left, one_mul, val_deltaH_apply, inv_inv]
+      Measure.modularCharacter x.left * ((deltaH τ x.right : ℝ≥0))⁻¹ *
+        Measure.modularCharacter x.right := by
+  rw [SemidirectProduct.modularCharacter_eq τ x, val_deltaH_apply, inv_inv]
 
-/-- **Section 2 erratum witness**: on the dyadic affine group
+/-- Paper-convention modular function of $G_\tau$ ($\Delta^{\mathrm{paper}}_{G_\tau}(x) :=
+(\mathrm{Measure.modularCharacter}\ x)^{-1}$, characterized by
+$\mu_L(E \cdot x) = \Delta^{\mathrm{paper}}_{G_\tau}(x)\,\mu_L(E)$):
+$\Delta_{G_\tau}(h, k) = \delta_H(h)\,\Delta_H(h)\,\Delta_K(k)$, matching Section 2
+(`ssquar.int._GWH.tex`, line 63). -/
+theorem modularCharacter_inv_gTau_eq [LocallyCompactSpace H]
+    (x : GTau H K τ) :
+    (Measure.modularCharacter x)⁻¹ =
+      (deltaH τ x.right : ℝ≥0) * (Measure.modularCharacter x.right)⁻¹ *
+        (Measure.modularCharacter x.left)⁻¹ := by
+  rw [modularCharacter_gTau_eq, mul_inv, mul_inv, inv_inv]
+  ac_rfl
+
+/-- **Modular-character convention comparison witness**: on the dyadic affine group
 $G_\tau = \mathbb{Z} \times_\tau \mathbb{R}$ (`SemidirectProduct.DyadicAffineGroup`), at
-$x = (1, 0)$ we have $\Delta_{G_\tau}(x) = 2$ and $\delta_H(1) = 2^{-1}$, refuting the display
-$\Delta_{G_\tau} = \delta_H(h)\Delta_H(h)\Delta_K(k)$ on line 63 of `ssquar.int._GWH.tex`
-(which omits the $-1$ exponent on $\delta_H(h)$ present in line 211). -/
+$x = (1, 0)$ Mathlib's reciprocal `Measure.modularCharacter` evaluates to $2$, whereas
+$\delta_H(1)\,\mathrm{modularCharacter}(1)\,\mathrm{modularCharacter}(0) = 2^{-1}$ (which
+equals $(\mathrm{Measure.modularCharacter}\ x)^{-1}$, matching the paper's Folland/Bourbaki
+convention $\Delta_{G_\tau}(x)$ in `modularCharacter_inv_gTau_eq` rather than
+`Measure.modularCharacter x` itself). -/
 theorem counterexample_modularCharacter_gTau_sec2 :
     let τ := SemidirectProduct.dyadicAffineAction
     let x : GTau (Multiplicative ℤ) (Multiplicative ℝ) τ :=
@@ -311,7 +334,7 @@ variable {H K : Type*} [Group H] [TopologicalSpace H]
 
 /-- Dual action $\hat{\tau}_h(\omega) = \omega \circ \tau_{h^{-1}}$ of $h \in H$ on a character
 $\omega \in \widehat{K}$. -/
-noncomputable def dualChar (h : H) (ω : PontryaginDual K) : PontryaginDual K :=
+@[expose] noncomputable def dualChar (h : H) (ω : PontryaginDual K) : PontryaginDual K :=
   PontryaginDual.map
     (SemidirectProduct.continuousMulEquivOfContinuousAction τ h⁻¹ : K ≃ₜ* K) ω
 
@@ -347,7 +370,7 @@ theorem dualChar_apply_inv (h : H) (ω : PontryaginDual K) :
 
 /-- The dual twisting homomorphism $\hat{\tau} : H \to* \mathrm{MulAut}(\widehat{K})$ sending
 $h \mapsto (\omega \mapsto \omega \circ \tau_{h^{-1}})$. -/
-noncomputable def dualAction : H →* MulAut (PontryaginDual K) where
+@[expose] noncomputable def dualAction : H →* MulAut (PontryaginDual K) where
   toFun h :=
     { toFun := dualChar τ h
       invFun := dualChar τ h⁻¹
@@ -359,12 +382,12 @@ noncomputable def dualAction : H →* MulAut (PontryaginDual K) where
 
 /-- Definitional unfolding of `dualAction`. -/
 theorem dualAction_def (h : H) :
-    (dualAction τ h : PontryaginDual K → PontryaginDual K) = dualChar τ h := rfl
+    (dualAction τ h : PontryaginDual K → PontryaginDual K) = dualChar τ h := by rfl
 
 /-- Evaluation of `dualAction τ h` on a character $\omega \in \widehat{K}$. -/
 @[simp, grind =]
 theorem dualAction_apply (h : H) (ω : PontryaginDual K) :
-    dualAction τ h ω = dualChar τ h ω := rfl
+    dualAction τ h ω = dualChar τ h ω := by rfl
 
 /-- Pointwise evaluation `(dualAction τ h ω) k = ω (τ h⁻¹ k)`. -/
 theorem dualAction_apply_apply (h : H) (ω : PontryaginDual K) (k : K) :
@@ -492,7 +515,7 @@ theorem dualGTauHaarMeasure_def
     [MeasurableSpace H] [MeasurableSpace (dualGTau H K τ)]
     (μKhat : Measure (PontryaginDual K)) (μH : Measure H) :
     dualGTauHaarMeasure τ μKhat μH =
-      SemidirectProduct.prodHaarMeasure (dualAction τ) μKhat μH := rfl
+      SemidirectProduct.prodHaarMeasure (dualAction τ) μKhat μH := by rfl
 
 /-- `dualGTauHaarMeasure` is $\sigma$-finite on $G_{\hat{\tau}}$. -/
 instance sigmaFinite_dualGTauHaarMeasure
@@ -551,7 +574,7 @@ variable {H K : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 
 /-- Continuous automorphism $\theta_{(h, k)} : \widehat{K} \times \mathbb{T} \simeqₜ^*
 \widehat{K} \times \mathbb{T}$ sending $(\omega, z) \mapsto (\omega_h, \omega_h(k) z)$. -/
-noncomputable def gwhTwistAut (x : GTau H K τ) :
+@[expose] noncomputable def gwhTwistAut (x : GTau H K τ) :
     (PontryaginDual K × Circle) ≃ₜ* (PontryaginDual K × Circle) where
   toFun p := (dualAction τ x.right p.1, dualAction τ x.right p.1 x.left * p.2)
   invFun p := (dualAction τ x.right⁻¹ p.1, (p.1 x.left)⁻¹ * p.2)
@@ -588,12 +611,12 @@ noncomputable def gwhTwistAut (x : GTau H K τ) :
 /-- Pointwise evaluation of `gwhTwistAut`. -/
 @[simp, grind =]
 theorem gwhTwistAut_apply (x : GTau H K τ) (ω : PontryaginDual K) (z : Circle) :
-    gwhTwistAut τ x (ω, z) = (dualAction τ x.right ω, dualAction τ x.right ω x.left * z) := rfl
+    gwhTwistAut τ x (ω, z) = (dualAction τ x.right ω, dualAction τ x.right ω x.left * z) := by rfl
 
 /-- Pointwise evaluation of `(gwhTwistAut τ x).symm`. -/
 @[simp, grind =]
 theorem gwhTwistAut_symm_apply (x : GTau H K τ) (ω : PontryaginDual K) (z : Circle) :
-    (gwhTwistAut τ x).symm (ω, z) = (dualAction τ x.right⁻¹ ω, (ω x.left)⁻¹ * z) := rfl
+    (gwhTwistAut τ x).symm (ω, z) = (dualAction τ x.right⁻¹ ω, (ω x.left)⁻¹ * z) := by rfl
 
 /-- At the identity $1 \in G_\tau$, `gwhTwistAut τ 1` is the identity automorphism. -/
 @[simp]
@@ -620,7 +643,7 @@ theorem gwhTwistAut_mul (x₁ x₂ : GTau H K τ) :
 
 /-- The twisting homomorphism $\theta : G_\tau \to* \mathrm{MulAut}(\widehat{K} \times \mathbb{T})$
 defining the generalized Weyl–Heisenberg group $\mathbb{H}(G_\tau)$. -/
-noncomputable def gwhTwist : GTau H K τ →* MulAut (PontryaginDual K × Circle) where
+@[expose] noncomputable def gwhTwist : GTau H K τ →* MulAut (PontryaginDual K × Circle) where
   toFun x := (gwhTwistAut τ x).toMulEquiv
   map_one' := MulEquiv.ext fun p ↦ DFunLike.congr_fun (gwhTwistAut_one τ) p
   map_mul' x₁ x₂ := MulEquiv.ext fun p ↦ DFunLike.congr_fun (gwhTwistAut_mul τ x₁ x₂) p
@@ -628,7 +651,7 @@ noncomputable def gwhTwist : GTau H K τ →* MulAut (PontryaginDual K × Circle
 /-- Evaluation of `gwhTwist τ x` on `(ω, z)`. -/
 @[simp, grind =]
 theorem gwhTwist_apply (x : GTau H K τ) (ω : PontryaginDual K) (z : Circle) :
-    gwhTwist τ x (ω, z) = (dualAction τ x.right ω, dualAction τ x.right ω x.left * z) := rfl
+    gwhTwist τ x (ω, z) = (dualAction τ x.right ω, dualAction τ x.right ω x.left * z) := by rfl
 
 /-- Joint continuity of the twisting action $\theta$ on
 $G_\tau \times (\widehat{K} \times \mathbb{T})$. -/
@@ -665,45 +688,45 @@ variable {H K : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 
 /-- Construct an element $(h, k, \omega, z) \in \mathbb{H}(G_\tau)$ from coordinates
 $h \in H$, $k \in K$, $\omega \in \widehat{K}$, and $z \in \mathbb{T}$. -/
-def mkGWH (h : H) (k : K) (ω : PontryaginDual K) (z : Circle) : GWHGroup H K τ :=
+@[expose] def mkGWH (h : H) (k : K) (ω : PontryaginDual K) (z : Circle) : GWHGroup H K τ :=
   ⟨(ω, z), ⟨k, h⟩⟩
 
 /-- The $H$-coordinate of an element of $\mathbb{H}(G_\tau)$. -/
-def gwhH (x : GWHGroup H K τ) : H := x.right.right
+@[expose] def gwhH (x : GWHGroup H K τ) : H := x.right.right
 
 /-- The $K$-coordinate of an element of $\mathbb{H}(G_\tau)$. -/
-def gwhK (x : GWHGroup H K τ) : K := x.right.left
+@[expose] def gwhK (x : GWHGroup H K τ) : K := x.right.left
 
 /-- The $\widehat{K}$-coordinate of an element of $\mathbb{H}(G_\tau)$. -/
-def gwhOmega (x : GWHGroup H K τ) : PontryaginDual K := x.left.1
+@[expose] def gwhOmega (x : GWHGroup H K τ) : PontryaginDual K := x.left.1
 
 /-- The $\mathbb{T}$-coordinate of an element of $\mathbb{H}(G_\tau)$. -/
-def gwhZ (x : GWHGroup H K τ) : Circle := x.left.2
+@[expose] def gwhZ (x : GWHGroup H K τ) : Circle := x.left.2
 
 @[simp, grind =]
 theorem gwhH_mkGWH (h : H) (k : K) (ω : PontryaginDual K) (z : Circle) :
-    gwhH (mkGWH (τ := τ) h k ω z) = h := rfl
+    gwhH (mkGWH (τ := τ) h k ω z) = h := by rfl
 
 @[simp, grind =]
 theorem gwhK_mkGWH (h : H) (k : K) (ω : PontryaginDual K) (z : Circle) :
-    gwhK (mkGWH (τ := τ) h k ω z) = k := rfl
+    gwhK (mkGWH (τ := τ) h k ω z) = k := by rfl
 
 @[simp, grind =]
 theorem gwhOmega_mkGWH (h : H) (k : K) (ω : PontryaginDual K) (z : Circle) :
-    gwhOmega (mkGWH (τ := τ) h k ω z) = ω := rfl
+    gwhOmega (mkGWH (τ := τ) h k ω z) = ω := by rfl
 
 @[simp, grind =]
 theorem gwhZ_mkGWH (h : H) (k : K) (ω : PontryaginDual K) (z : Circle) :
-    gwhZ (mkGWH (τ := τ) h k ω z) = z := rfl
+    gwhZ (mkGWH (τ := τ) h k ω z) = z := by rfl
 
 /-- Reconstruction of any element of $\mathbb{H}(G_\tau)$ from its four coordinates. -/
 @[simp]
 theorem mkGWH_eta (x : GWHGroup H K τ) :
-    mkGWH (gwhH x) (gwhK x) (gwhOmega x) (gwhZ x) = x := rfl
+    mkGWH (gwhH x) (gwhK x) (gwhOmega x) (gwhZ x) = x := by rfl
 
 /-- Identity element of $\mathbb{H}(G_\tau)$ in coordinates: `(1 : GWHGroup H K τ) = mkGWH 1 1 1 1`.
 -/
-theorem mkGWH_one : (1 : GWHGroup H K τ) = mkGWH 1 1 1 1 := rfl
+theorem mkGWH_one : (1 : GWHGroup H K τ) = mkGWH 1 1 1 1 := by rfl
 
 /-- Explicit group multiplication law in $\mathbb{H}(G_\tau)$:
 $(h_1, k_1, \omega_1, z_1) \cdot (h_2, k_2, \omega_2, z_2) =
@@ -731,8 +754,8 @@ theorem mkGWH_inv (h : H) (k : K) (ω : PontryaginDual K) (z : Circle) :
     SemidirectProduct.ext (gTau_inv_left _) rfl
   refine SemidirectProduct.ext ?_ hinv
   rw [SemidirectProduct.inv_left]
-  have hright : (mkGWH (τ := τ) h k ω z).right = ⟨k, h⟩ := rfl
-  have hleft : (mkGWH (τ := τ) h k ω z).left = (ω, z) := rfl
+  have hright : (mkGWH (τ := τ) h k ω z).right = ⟨k, h⟩ := by rfl
+  have hleft : (mkGWH (τ := τ) h k ω z).left = (ω, z) := by rfl
   rw [hright, hleft, hinv]
   dsimp only [mkGWH]
   exact Prod.ext rfl rfl
@@ -868,7 +891,7 @@ theorem gwhHaarMeasure_def
     (μKhat : Measure (PontryaginDual K)) (μK : Measure K) (μH : Measure H) :
     gwhHaarMeasure τ μKhat μK μH =
       SemidirectProduct.prodHaarMeasure (gwhTwist τ)
-        (μKhat.prod (TauCeti.haarProb Circle)) (gTauHaarMeasure τ μK μH) := rfl
+        (μKhat.prod (TauCeti.haarProb Circle)) (gTauHaarMeasure τ μK μH) := by rfl
 
 /-- `gwhHaarMeasure` is a left Haar measure on $\mathbb{H}(G_\tau)$. -/
 instance isHaarMeasure_gwhHaarMeasure [LocallyCompactSpace H]

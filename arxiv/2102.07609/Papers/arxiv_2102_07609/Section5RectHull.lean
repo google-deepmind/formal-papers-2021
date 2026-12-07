@@ -7,7 +7,7 @@ module
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without
    warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See
-   Papers/arxiv-2102.07609/README.md.
+   README.md.
 -/
 
 public import PaperLib.Analysis.LipschitzSelection.Defs
@@ -27,41 +27,41 @@ Low Dimensional Set-Valued Mapping*, `arXiv:2102.07609v2`.
 
 ## Main declarations
 
-All declarations live in `namespace Papers.«arxiv-2102.07609»`:
+All declarations live in `namespace Papers.arxiv_2102_07609`:
 
 - **Axis-aligned rectangles and rectangular hulls**:
-  `Papers.«arxiv-2102.07609».IsAxisAlignedRect`,
-  `Papers.«arxiv-2102.07609».isAxisAlignedRect_def`,
-  `Papers.«arxiv-2102.07609».isAxisAlignedRect_iff`,
-  `Papers.«arxiv-2102.07609».IsAxisAlignedRect.nonempty`,
-  `Papers.«arxiv-2102.07609».IsAxisAlignedRect.isCompact`,
-  `Papers.«arxiv-2102.07609».IsAxisAlignedRect.isClosed`,
-  `Papers.«arxiv-2102.07609».IsAxisAlignedRect.convex`,
-  `Papers.«arxiv-2102.07609».rectHull`, `Papers.«arxiv-2102.07609».rectHull_def`,
-  `Papers.«arxiv-2102.07609».subset_rectHull`, `Papers.«arxiv-2102.07609».rectHull_mono`,
-  `Papers.«arxiv-2102.07609».rectHull_empty`, `Papers.«arxiv-2102.07609».rectHull_univ`,
-  `Papers.«arxiv-2102.07609».IsAxisAlignedRect.rectHull_eq`,
-  `Papers.«arxiv-2102.07609».rectHull_eq_prod_Icc`,
-  `Papers.«arxiv-2102.07609».isAxisAlignedRect_rectHull`,
-  `Papers.«arxiv-2102.07609».isCompact_rectHull`,
-  `Papers.«arxiv-2102.07609».convex_rectHull`.
+  `Papers.arxiv_2102_07609.IsAxisAlignedRect`,
+  `Papers.arxiv_2102_07609.isAxisAlignedRect_def`,
+  `Papers.arxiv_2102_07609.isAxisAlignedRect_iff`,
+  `Papers.arxiv_2102_07609.IsAxisAlignedRect.nonempty`,
+  `Papers.arxiv_2102_07609.IsAxisAlignedRect.isCompact`,
+  `Papers.arxiv_2102_07609.IsAxisAlignedRect.isClosed`,
+  `Papers.arxiv_2102_07609.IsAxisAlignedRect.convex`,
+  `Papers.arxiv_2102_07609.rectHull`, `Papers.arxiv_2102_07609.rectHull_def`,
+  `Papers.arxiv_2102_07609.subset_rectHull`, `Papers.arxiv_2102_07609.rectHull_mono`,
+  `Papers.arxiv_2102_07609.rectHull_empty`, `Papers.arxiv_2102_07609.rectHull_univ`,
+  `Papers.arxiv_2102_07609.IsAxisAlignedRect.rectHull_eq`,
+  `Papers.arxiv_2102_07609.rectHull_eq_prod_Icc`,
+  `Papers.arxiv_2102_07609.isAxisAlignedRect_rectHull`,
+  `Papers.arxiv_2102_07609.isCompact_rectHull`,
+  `Papers.arxiv_2102_07609.convex_rectHull`.
 - **Coordinate projections, axis-strip representation, and ball commutation**:
-  `Papers.«arxiv-2102.07609».mem_rectHull_iff_exists_coord`,
-  `Papers.«arxiv-2102.07609».rectHull_eq_inter_axes`,
-  `Papers.«arxiv-2102.07609».rectHull_add_closedBall`,
-  `Papers.«arxiv-2102.07609».inter_isAxisAlignedRect_add_closedBall`,
-  `Papers.«arxiv-2102.07609».inter_add_closedBall_eq_inter_rectHull`,
-  `Papers.«arxiv-2102.07609».inter_closedThickening_eq_inter_rectHull`.
+  `Papers.arxiv_2102_07609.mem_rectHull_iff_exists_coord`,
+  `Papers.arxiv_2102_07609.rectHull_eq_inter_axes`,
+  `Papers.arxiv_2102_07609.rectHull_add_closedBall`,
+  `Papers.arxiv_2102_07609.inter_isAxisAlignedRect_add_closedBall`,
+  `Papers.arxiv_2102_07609.inter_add_closedBall_eq_inter_rectHull`,
+  `Papers.arxiv_2102_07609.inter_closedThickening_eq_inter_rectHull`.
 
 ## Source correspondence
 
-- `\label{DF-RH}`, `\label{H-DP}`: `Papers.«arxiv-2102.07609».IsAxisAlignedRect`,
-  `Papers.«arxiv-2102.07609».rectHull`, `Papers.«arxiv-2102.07609».rectHull_eq_prod_Icc`,
-  `Papers.«arxiv-2102.07609».mem_rectHull_iff_exists_coord`,
-  `Papers.«arxiv-2102.07609».rectHull_eq_inter_axes`.
-- `\label{2K-H}`, `\label{K-12}`:
-  `Papers.«arxiv-2102.07609».inter_add_closedBall_eq_inter_rectHull`,
-  `Papers.«arxiv-2102.07609».inter_closedThickening_eq_inter_rectHull`.
+- Definition 5.3, Eq. (5.6): `Papers.arxiv_2102_07609.IsAxisAlignedRect`,
+  `Papers.arxiv_2102_07609.rectHull`, `Papers.arxiv_2102_07609.rectHull_eq_prod_Icc`,
+  `Papers.arxiv_2102_07609.mem_rectHull_iff_exists_coord`,
+  `Papers.arxiv_2102_07609.rectHull_eq_inter_axes`.
+- Lemma 5.4, Eq. (5.7):
+  `Papers.arxiv_2102_07609.inter_add_closedBall_eq_inter_rectHull`,
+  `Papers.arxiv_2102_07609.inter_closedThickening_eq_inter_rectHull`.
 
 ## Formalization notes
 
@@ -75,7 +75,7 @@ public section
 open Set Convex Metric
 open scoped NNReal ENNReal Pointwise
 
-/-! ### Rectangular hulls of plane convex sets (`\label{DF-RH}`, `\label{H-DP}`, `\label{2K-H}`) -/
+/-! ### Rectangular hulls of plane convex sets (Definition 5.3, Eq. (5.6), Lemma 5.4) -/
 
 section RectHull
 
@@ -143,12 +143,12 @@ private lemma inter_Icc_add_closedBall {a₁ b₁ a₂ b₂ τ : ℝ}
     y₁ + u₁ - y, hy_ball, add_sub_cancel y (y₁ + u₁)⟩
 
 /-- A nonempty bounded closed axis-aligned rectangle `[a₁, b₁] × [a₂, b₂]` in `ℓ_∞^2`
-(`\label{DF-RH}`). -/
+(Definition 5.3). -/
 @[expose] def IsAxisAlignedRect (R : Set (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ))) : Prop :=
   ∃ a₁ b₁ a₂ b₂ : ℝ, a₁ ≤ b₁ ∧ a₂ ≤ b₂ ∧
     R = {x | x 0 ∈ Set.Icc a₁ b₁ ∧ x 1 ∈ Set.Icc a₂ b₂}
 
-/-- Definitional expansion of `Papers.«arxiv-2102.07609».IsAxisAlignedRect`. -/
+/-- Definitional expansion of `Papers.arxiv_2102_07609.IsAxisAlignedRect`. -/
 theorem isAxisAlignedRect_def (R : Set (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ))) :
     IsAxisAlignedRect R = ∃ a₁ b₁ a₂ b₂ : ℝ, a₁ ≤ b₁ ∧ a₂ ≤ b₂ ∧
       R = {x | x 0 ∈ Set.Icc a₁ b₁ ∧ x 1 ∈ Set.Icc a₂ b₂} := rfl
@@ -189,12 +189,12 @@ theorem IsAxisAlignedRect.convex {R : Set (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ))}
     ⟨by simpa using convex_Icc a₁ b₁ hx.1 hy.1 hu hv huv,
      by simpa using convex_Icc a₂ b₂ hx.2 hy.2 hu hv huv⟩
 
-/-- **Rectangular hull** `H[S]` of a subset `S ⊆ ℓ_∞^2` (`\label{DF-RH}`): the intersection of all
+/-- **Rectangular hull** `H[S]` of a subset `S ⊆ ℓ_∞^2` (Definition 5.3): the intersection of all
 bounded closed axis-aligned rectangles containing `S`. -/
 @[expose] def rectHull (S : Set (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ))) : Set (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ)) :=
   ⋂₀ {R | IsAxisAlignedRect R ∧ S ⊆ R}
 
-/-- Definitional expansion of `Papers.«arxiv-2102.07609».rectHull`. -/
+/-- Definitional expansion of `Papers.arxiv_2102_07609.rectHull`. -/
 theorem rectHull_def (S : Set (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ))) :
     rectHull S = ⋂₀ {R | IsAxisAlignedRect R ∧ S ⊆ R} := rfl
 
@@ -202,7 +202,7 @@ theorem rectHull_def (S : Set (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ))) :
 theorem subset_rectHull (S : Set (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ))) : S ⊆ rectHull S :=
   fun _ hx ↦ Set.mem_sInter.mpr fun _ hR ↦ hR.2 hx
 
-/-- Monotonicity of `Papers.«arxiv-2102.07609».rectHull`. -/
+/-- Monotonicity of `Papers.arxiv_2102_07609.rectHull`. -/
 theorem rectHull_mono {S₁ S₂ : Set (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ))} (h : S₁ ⊆ S₂) :
     rectHull S₁ ⊆ rectHull S₂ := Set.sInter_subset_sInter fun _ hR ↦ ⟨hR.1, h.trans hR.2⟩
 
@@ -303,7 +303,7 @@ theorem mem_rectHull_iff_exists_coord {S : Set (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ)
     ← coord_image_eq_Icc_of_isCompact_convex hne hcomp hconv 1]
   rfl
 
-/-- **Axis-strip intersection formula for the rectangular hull** (`\label{H-DP}`): for every
+/-- **Axis-strip intersection formula for the rectangular hull** (Eq. (5.6)): for every
 nonempty compact convex `S ⊆ ℓ_∞^2`,
 `rectHull S = (S + Ox₁) ∩ (S + Ox₂)`, where `Ox₁ = {v | v 1 = 0}` and `Ox₂ = {v | v 0 = 0}`. -/
 theorem rectHull_eq_inter_axes {S : Set (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ))}
@@ -361,7 +361,7 @@ theorem rectHull_add_closedBall {S : Set (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ))}
         by simpa [u'] using hxy1⟩⟩
 
 /-- **Intersection-ball commutation for two axis-aligned rectangles** (coordinatewise application
-of `\label{H-R}`, part (b)): if `H₁, H₂` are axis-aligned rectangles with `(H₁ ∩ H₂).Nonempty` and
+of Lemma 5.2, part (b)): if `H₁, H₂` are axis-aligned rectangles with `(H₁ ∩ H₂).Nonempty` and
 `0 ≤ τ`, then `(H₁ ∩ H₂) + B(0, τ) = (H₁ + B(0, τ)) ∩ (H₂ + B(0, τ))`. -/
 theorem inter_isAxisAlignedRect_add_closedBall
     {H₁ H₂ : Set (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ))}
@@ -401,7 +401,7 @@ private lemma convex_coord_strip (i : Fin 2) (a : PiLp ⊤ (fun _ : Fin 2 ↦ �
         add_le_add (mul_le_mul_of_nonneg_left hx hu) (mul_le_mul_of_nonneg_left hy hv)
     _ = τ := by linear_combination huv * τ
 
-/-- **Two-set neighborhood-rectangular-hull identity in `ℓ_∞^2`** (`\label{2K-H}`, `\label{K-12}`):
+/-- **Two-set neighborhood-rectangular-hull identity in `ℓ_∞^2`** (Lemma 5.4, Eq. (5.7)):
 for any convex sets `K₁, K₂ ⊆ ℓ_∞^2` whose intersection `K₁ ∩ K₂` is nonempty and compact, and any
 `0 ≤ τ`,
 `(K₁ ∩ K₂) + B(0, τ) = (K₁ + B(0, τ)) ∩ (K₂ + B(0, τ)) ∩ rectHull ((K₁ ∩ K₂) + B(0, τ))`. -/
@@ -477,7 +477,7 @@ theorem inter_add_closedBall_eq_inter_rectHull
     add_sub_cancel y a⟩
 
 /-- Extended-radius (`r : ℝ≥0∞`) version of
-`Papers.«arxiv-2102.07609».inter_add_closedBall_eq_inter_rectHull` (`\label{2K-H}`, `\label{K-12}`),
+`Papers.arxiv_2102_07609.inter_add_closedBall_eq_inter_rectHull` (Lemma 5.4, Eq. (5.7)),
 covering both finite radii and `r = ⊤`. -/
 theorem inter_closedThickening_eq_inter_rectHull
     {K₁ K₂ : Set (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ))}

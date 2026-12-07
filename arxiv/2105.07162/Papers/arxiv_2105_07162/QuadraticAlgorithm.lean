@@ -22,7 +22,7 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 # Section 3 (Part 1): Quadratic SR1 Algorithm, Linear Rate, and Secant Stability
 
 Formalization of Algorithm 1 and Lemmas 6–8 of Haishan Ye, Dachao Lin, Zhihua Zhang, and
-Xiangyu Chang, *Explicit Superlinear Convergence Rates of The SR1 Algorithm* (`arXiv:2105.07162v1`),
+Xiangyu Chang, *Explicit Superlinear Convergence Rates of The SR1 Algorithm* (`arXiv:2105.07162v3`),
 in Lean with standard axioms:
 
 1. **Quadratic objective and gradient norm**: `quadraticObj`, exact Fréchet derivative, gradient,
@@ -49,7 +49,7 @@ in Lean with standard axioms:
 
 ## Source correspondence
 
-Read against `sr1.tex` (`arXiv:2105.07162v1`):
+Read against `sr1.tex` (`arXiv:2105.07162v3`):
 
 - Section 3 (``, ``): `quadraticObj`, `gradient_quadraticObj`,
   `hessianMat_quadraticObj`, `strictConvexOn_quadraticObj`, `isMinOn_quadraticObj_iff`,

@@ -11,9 +11,9 @@ module
 -/
 
 public import Papers.arxiv_2112_00024.Defs
-public import CslibFrontier.Computability.Complexity.Classes.QMA.MA
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
+import CslibFrontier.Computability.Complexity.Classes.QMA.MA
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 
@@ -84,8 +84,7 @@ def opStateStep (O : OperationalCircuitTheory) (t : O.Trans) : OpState O → OpS
 
 @[simp] theorem opStateStep_mk (O : OperationalCircuitTheory) (t : O.Trans) (p : O.Prep)
     (t₀ : O.Trans) :
-    opStateStep O t (⟦(p, t₀)⟧ : OpState O) = ⟦(p, O.compTrans t t₀)⟧ := by
-  rfl
+    opStateStep O t (⟦(p, t₀)⟧ : OpState O) = ⟦(p, O.compTrans t t₀)⟧ := by rfl
 
 private lemma measurable_opStateStep (O : OperationalCircuitTheory) (t : O.Trans) :
     @Measurable (OpState O) (OpState O) ⊤ ⊤ (opStateStep O t) :=

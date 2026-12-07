@@ -19,7 +19,7 @@ This module formalizes the external `n`-field functions, open and closed node si
 nodes and node intervals, relative interiors in `[0, 1]`, pure and weighted sums of translates,
 singularity sets, interval maxima, regularity set, and interval maxima difference function for
 Bálint Farkas, Béla Nagy, and Szilárd Gy. Révész, *A homeomorphism theorem for sums of
-translates* (`arXiv:2112.11029v1`) under standard Lean axioms.
+translates* (`arXiv:2112.11029v3`) under standard Lean axioms.
 
 ## Main declarations
 

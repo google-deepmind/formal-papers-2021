@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Cameron R. Wolfe, Anastasios Kyrillidis,
-   "i-SpaSP: Structured Neural Pruning via Sparse Signal Recovery", arXiv:2112.04905 (v1),
+   "i-SpaSP: Structured Neural Pruning via Sparse Signal Recovery", arXiv:2112.04905 (v2),
    https://arxiv.org/abs/2112.04905. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2112_04905.TwoLayerConvergence
 # Multi-Layer Network Extension and Greedy Layer-by-Layer i-SpaSP Convergence
 
 This module formalizes the multi-layer ReLU feed-forward extension (Theorem 5
-`\label{T:multi_layer}` and Appendix B.5 `\label{A:multi_layer}`) of `arXiv:2112.04905v1`:
+`\label{T:multi_layer}` and Appendix B.5 `\label{A:multi_layer}`) of `arXiv:2112.04905v2`:
 
 1. **Multi-layer ReLU forward pass and greedy layer-by-layer pruning**: `multiLayerDenseHidden`,
    `multiLayerDenseOutput`, `multiLayerPrunedHidden`, `multiLayerPrunedOutput`, and
@@ -57,7 +57,7 @@ All declarations are proved under standard Lean axioms inside
 
 ## Source correspondence
 
-Corresponds to `i-SpaSP_l4dc2022.tex` (`arXiv:2112.04905v1`):
+Corresponds to `i-SpaSP_l4dc2022.tex` (`arXiv:2112.04905v2`):
 - Section 5 `\label{T:multi_layer}` and `\label{eq:multi_layer}` (lines 415–436):
   `multiLayerErrorSumCausal`, `multiLayerErrorSumWritten`, `multiLayer_causal_bound`,
   `multiLayer_written_bound`, `multiLayer_p_quarter_decay`.
@@ -225,7 +225,7 @@ end MultiLayerArchitecture
 
 section ReluCounterexampleAndLipschitz
 
-/-- Counterexample to step `(ii)` of Appendix B.5 (line 1149) of `arXiv:2112.04905v1`:
+/-- Counterexample to step `(ii)` of Appendix B.5 (line 1149) of `arXiv:2112.04905v2`:
 for $U = [0]$ and $U' = [1]$ in $\mathbb{R}^{1 \times 1}$,
 $\|\mu(\sigma(U - U'))\|_1 = 0 < 1 = \|\mu(\sigma(U) - \sigma(U'))\|_1$. -/
 theorem relu_colSum_sub_not_le_relu_sub :

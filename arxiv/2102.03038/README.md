@@ -1,10 +1,12 @@
 # Bounds and Heuristics for Multi-Product Personalized Pricing
 
-Lean 4 formalization of Guillermo Gallego and Gerardo Berbeglia, *Bounds and Heuristics for Multi-Product Personalized Pricing* (`arXiv:2102.03038v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Guillermo Gallego and Gerardo Berbeglia, *Bounds and Heuristics for Multi-Product Personalized Pricing* (`arXiv:2102.03038v2`).
 
 ## Formalization Notes
 
-The notes below record mathematical statement discrepancies identified while formalizing Guillermo Gallego and Gerardo Berbeglia, *Bounds and Heuristics for Multi-Product Personalized Pricing* (`arXiv:2102.03038v1`, `PPV9.tex`), together with the corresponding compiling counterexamples and amended statements in `Papers/arxiv_2102_03038/`.
+The notes below record mathematical statement discrepancies identified while formalizing Guillermo Gallego and Gerardo Berbeglia, *Bounds and Heuristics for Multi-Product Personalized Pricing* (`arXiv:2102.03038v2`, `PPV9.tex`), together with the corresponding compiling counterexamples and amended statements in `Papers/arxiv_2102_03038/`.
 
 ### 1. Differentiable Jacobian Sign and Weak-vs-Strict Monotonicity (Section 2, line 169)
 
@@ -57,16 +59,16 @@ The notes below record mathematical statement discrepancies identified while for
 - **Title**: *Bounds and Heuristics for Multi-Product Personalized Pricing*
 - **Author(s)**: Guillermo Gallego, Gerardo Berbeglia
 - **Copyright**: Copyright © 2021 Guillermo Gallego, Gerardo Berbeglia (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.03038 (`arXiv:2102.03038v1`); arXiv econ.TH (2021)
+- **Source**: https://arxiv.org/abs/2102.03038 (`arXiv:2102.03038v2`); arXiv econ.TH (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Scope
 
-All definitions, assumptions, propositions, theorems, corollaries, and worked examples in `PPV9.tex` (`arXiv:2102.03038v1`) are formalized and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Computational experiment plots (`Figures 1–5`) are empirical simulations and are outside the formal mathematical scope.
+All definitions, assumptions, propositions, theorems, corollaries, and worked examples in `PPV9.tex` (`arXiv:2102.03038v2`) are formalized and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Computational experiment plots (`Figures 1–5`) are empirical simulations and are outside the formal mathematical scope.
 
-Five minor statement discrepancies in `arXiv:2102.03038v1` are documented in `## Formalization Notes`, together with compiling counterexamples and amended theorem statements in the modules below.
+Five minor statement discrepancies in `arXiv:2102.03038v2` are documented in `## Formalization Notes`, together with compiling counterexamples and amended theorem statements in the modules below.
 
 ## Module Map
 
@@ -84,4 +86,4 @@ Five minor statement discrepancies in `arXiv:2102.03038v1` are documented in `##
 - `Papers/arxiv_2102_03038/LinearDemandLCP.lean` — Section 4.1 (lines 234, 253–264): representative consumer linear complementarity (LCP) demand, Proposition 2 (`pᵀ d_LCP(p) = pᵀ d_lin(p) + pᵀ B y ≥ pᵀ d_lin(p)`), global single-factor guarantees under LCP adjustment, and the multi-segment joint LCP program.
 - `Papers/arxiv_2102_03038/MNL.lean` — Section 4.2 (lines 293–305): Latent Class Multinomial Logit (LC-MNL) demand, Jacobian formula, exact `P2` characterization, equal-sensitivity equivalence of economic and robust factors to uniform pricing, and Corollary 3.
 - `Papers/arxiv_2102_03038/NonlinearAndBundling.lean` — Sections 4.3–4.4 (lines 331–361): linear versus non-linear bundle-size pricing (Corollary 4 and M-matrix valuation spread) and bundle-size, component, and uniform pricing approximations to mixed bundling.
-- `## Formalization Notes` — Summary of statement discrepancies in `arXiv:2102.03038v1` and their formal counterexamples and repairs.
+- `## Formalization Notes` — Summary of statement discrepancies in `arXiv:2102.03038v2` and their formal counterexamples and repairs.

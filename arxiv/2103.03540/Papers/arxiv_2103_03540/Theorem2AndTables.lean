@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Seong-Joon Park, Yongwoo Lee, Jong-Seon No,
    "Iterative DNA Coding Scheme With GC Balance and Run-Length Constraints Using a Greedy
-   Algorithm", arXiv:2103.03540 (v1), https://arxiv.org/abs/2103.03540, DOI:
+   Algorithm", arXiv:2103.03540 (v3), https://arxiv.org/abs/2103.03540, DOI:
    https://doi.org/10.23919/JCN.2022.000008. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -29,7 +29,7 @@ This module formalizes the computable polynomial evaluation bridge, algebraic th
 equivalences, **Theorem 2** (`main.tex:870–891`), **Table 4** (`main.tex:811–823`), and
 **Table 6** (`main.tex:1008–1024`) of Seong-Joon Park, Yongwoo Lee, and Jong-Seon No, *"Iterative
 DNA Coding Scheme With GC Balance and Run-Length Constraints Using a Greedy Algorithm"*
-(`arXiv:2103.03540v1`):
+(`arXiv:2103.03540v3`):
 
 1. **Computable list-convolution bridge**:
    - Exact coefficient-list arithmetic (`polyAddNat`, `polyScaleAddNat`, `polyMulNat`,
@@ -78,11 +78,11 @@ DNA Coding Scheme With GC Balance and Run-Length Constraints Using a Greedy Algo
 
 ## Source correspondence
 
-- `arXiv:2103.03540v1`, Section III-C (`main.tex:824–895`), Equation (5) (`main.tex:885–888`),
+- `arXiv:2103.03540v3`, Section III-C (`main.tex:824–895`), Equation (5) (`main.tex:885–888`),
   and Theorem 2 (`main.tex:870–891`) — `one_sub_pow_four_ge_iff_real`,
   `singleIterGCBalanceProb_200_at_005`, `thm_randomization_gc_balance_200`,
   `thm_randomization_gc_balance_200_prob`, `singleIterGCBalanceProb_200_lt_at_0045`.
-- `arXiv:2103.03540v1`, Section III-C Table 4 (`main.tex:811–823`) and Section IV-B Table 6
+- `arXiv:2103.03540v3`, Section III-C Table 4 (`main.tex:811–823`) and Section IV-B Table 6
   (`main.tex:1004–1024`) — `table4_min_alpha_I4`, `table4_min_alpha_I8`,
   `table4_min_alpha_sharp`, `table4_n100_literal_disproof`, `table4_n100_literal_repair`,
   `table4_n100_exact_I4`, `table4_n100_exact_I8_disproof_and_repair`, `table4_min_alpha_n100`,
@@ -91,7 +91,7 @@ DNA Coding Scheme With GC Balance and Run-Length Constraints Using a Greedy Algo
 
 ## Formalization notes
 
-In Table 4 (`main.tex:815–823`, `arXiv:2103.03540v1`), because $6 \nmid 100$, the exponent $n / 6$
+In Table 4 (`main.tex:815–823`, `arXiv:2103.03540v3`), because $6 \nmid 100$, the exponent $n / 6$
 in Equation (3) is non-integer. Under the literal truncated polynomial `multiIterGCBalanceProb`
 (exponent $\lfloor 100 / 6 \rfloor = 16$, window centered at $n / 2 = 50$), both reported $n = 100$
 values fail (`table4_n100_literal_disproof`), with sharp thresholds $\alpha = 0.08$ ($I = 4$) and
@@ -1065,7 +1065,7 @@ theorem table4_min_alpha_sharp :
           (by norm_num) (by norm_num) (by norm_num) (by norm_num) j)
         (by decide)))⟩
 
-/-- Disproof of Table 4 (`main.tex:815–823`, `arXiv:2103.03540v1`) at $n = 100$ under the literal
+/-- Disproof of Table 4 (`main.tex:815–823`, `arXiv:2103.03540v3`) at $n = 100$ under the literal
 Eq. (3)–(4) truncated polynomial `multiIterGCBalanceProb` (exponent $\lfloor 100/6 \rfloor = 16$,
 window centered at $n/2 = 50$): both reported entries $\alpha = 0.07$ ($I = 4$) and
 $\alpha = 0.04$ ($I = 8$) strictly fail $p_{GC} \ge 1 - 10^{-4}$. -/
@@ -1141,7 +1141,7 @@ theorem table4_n100_exact_I4 :
     linarith
 
 /-- Exact length-$100$ strand prefix disproof and sharp repair for Table 4 at $I = 8$
-(`main.tex:815–823`, `arXiv:2103.03540v1`): under `exactMultiIterGCBalanceProb`, $\alpha = 0.04$
+(`main.tex:815–823`, `arXiv:2103.03540v3`): under `exactMultiIterGCBalanceProb`, $\alpha = 0.04$
 strictly fails $p_{GC} \ge 1 - 10^{-4}$ ($\approx 0.999897$), while $\alpha = 0.05$ succeeds. -/
 theorem table4_n100_exact_I8_disproof_and_repair :
     exactMultiIterGCBalanceProb (4 / 100) 100 8 < 1 - 1 / 10000 ∧

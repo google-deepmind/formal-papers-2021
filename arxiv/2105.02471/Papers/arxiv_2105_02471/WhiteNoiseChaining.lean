@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Subhroshekhar Ghosh, Meixia Lin, Dongfang
    Sun, "Signal Analysis via the Stochastic Geometry of Spectrogram Level Sets",
-   arXiv:2105.02471 (v1), https://arxiv.org/abs/2105.02471, DOI:
+   arXiv:2105.02471 (v2), https://arxiv.org/abs/2105.02471, DOI:
    https://doi.org/10.1109/TSP.2022.3153596. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties under
    Section 4(b) of CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/legalcode).
@@ -22,7 +22,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 
 This module bounds Talagrand's $\gamma_2(\mathbb{B}_L, d)$ complexity on `gaborBox L` in terms of
 the Dudley entropy integral bound proved in `WhiteNoiseEntropy.lean` (`\cite{adler2009random}`,
-Section 7.3 of Ghosh, Lin, and Sun, `arXiv:2105.02471v1`):
+Section 7.3 of Ghosh, Lin, and Sun, `arXiv:2105.02471v2`):
 
 1. **Admissible Entropy Bounds (`entropyNumber_gaborBox_admissible_le`,
    `summable_dudley_gaborBox`)**:

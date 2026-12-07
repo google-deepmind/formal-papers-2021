@@ -1,17 +1,19 @@
-# Analytical Minimum Length-Scale Relationships in Robust Topology Optimization (`arXiv:2101.08605v1`)
+# Analytical Minimum Length-Scale Relationships in Robust Topology Optimization (`arXiv:2101.08605v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the analytical definitions, closed-form integral-convolution formulas,
 parameter selection bounds, error estimates, and optimization invariance theorems from
 Denis Trillet, Pierre Duysinx, and Eduardo Fernández, *Note on the minimum length scale and its
 defining parameters* (subtitle: *Analytical relationships for Topology Optimization based on
-uniform manufacturing uncertainties*, `arXiv:2101.08605v1`, submitted 2021-01-21; retitled in v2 as
+uniform manufacturing uncertainties*, `arXiv:2101.08605v2`, submitted 2021-01-21; retitled in v2 as
 *Analytical relationships for imposing minimum length scale in the robust Topology Optimization
 formulation*).
 
 ## Formalization Notes
 
 Formalization notes for Denis Trillet, Pierre Duysinx, and Eduardo Fernández, *Note on the minimum
-length scale and its defining parameters* (`arXiv:2101.08605v1`, submitted 2021-01-21).
+length scale and its defining parameters* (`arXiv:2101.08605v2`, submitted 2021-01-21).
 
 1. **Smoothed Heaviside projection (`Article.tex:150–154`, Eq. 3, and `Article.tex:659–663`, Eq. 18)**
    - **Compiled text**: Both equations print a product in the numerator and denominator:
@@ -30,7 +32,7 @@ length scale and its defining parameters* (`arXiv:2101.08605v1`, submitted 2021-
 - **Title**: *Note on the minimum length scale and its defining parameters* (subtitle: *Analytical relationships for Topology Optimization based on uniform manufacturing uncertainties*; v2 title on arXiv: *Analytical relationships for imposing minimum length scale in the robust Topology Optimization formulation*)
 - **Author(s)**: Denis Trillet, Pierre Duysinx, Eduardo Fernández
 - **Copyright**: Copyright © 2021 Denis Trillet, Pierre Duysinx, Eduardo Fernández (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.08605v1 (`arXiv:2101.08605v1`, submitted 2021-01-21); arXiv `math.OC`
+- **Source**: https://arxiv.org/abs/2101.08605v2 (`arXiv:2101.08605v2`, submitted 2021-01-21); arXiv `math.OC`
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -59,4 +61,4 @@ and zero extra axioms.
 | `Papers/arxiv_2101_08605/ErrorAnalysis.lean` | Section 5 (Eqs. 17–20) | `normalizedDiameterError_le`, `cutoffPostProcess`, `exactCutoffThreshold`, `approxCutoffThreshold`, `tendsto_exactCutoffThreshold`, `nonInfinitesimalPulseRatio`, `nonInfinitesimalPulseRatio_ge_zero` |
 | `Papers/arxiv_2101_08605/RobustFormulation.lean` | Section 2 (Eq. 4) & Section 6.3 (Eq. 23) | `fullRobustObjective`, `simplifiedObjective`, `problemIFeasible`, `problemIIFeasible`, `problemI_feasible_invariant_etaDil`, `problemI_eq_problemII_at_etaInt`, `problemI_vs_problemII_separation` |
 | `Papers/arxiv_2101_08605.lean` | Umbrella export | Re-exports all five modules above |
-| `## Formalization Notes` | Source discrepancies | Details the two typographical formula discrepancies in `arXiv:2101.08605v1` |
+| `## Formalization Notes` | Source discrepancies | Details the two typographical formula discrepancies in `arXiv:2101.08605v2` |

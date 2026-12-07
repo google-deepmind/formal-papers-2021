@@ -15,6 +15,7 @@ public import Papers.arxiv_2103_05660.Basic
 public import Papers.arxiv_2103_05660.RealJordan
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 import Mathlib.Analysis.Calculus.Deriv.Prod
@@ -701,17 +702,69 @@ private lemma quadratic_discriminant_le {a b c : ℝ} (ha : 0 ≤ a)
     rw [h2] at h1
     exact ((div_le_iff₀ hapos).mp (by linarith)).trans_eq (mul_comm c a)
 
-private lemma intervalIntegral_linear_sq {T s : ℝ} {u v : ℝ → ℝ}
-    (hu : Continuous u) (hv : Continuous v) :
+private lemma memLp_Icc_of_continuous {d : ℕ} {T : ℝ} {f : ℝ → Fin d → ℝ}
+    (hf : Continuous f) : MemLp f 2 (volume.restrict (Set.Icc 0 T)) := by
+  refine (memLp_two_iff_integrable_sq_norm
+    (hf.aestronglyMeasurable.restrict)).mpr ?_
+  exact ((hf.norm.pow 2).continuousOn.integrableOn_compact isCompact_Icc)
+
+private lemma memLp_coord_of_memLp {d : ℕ} {T : ℝ} {f : ℝ → Fin d → ℝ}
+    (hf : MemLp f 2 (volume.restrict (Set.Icc 0 T))) (i : Fin d) :
+    MemLp (fun t ↦ f t i) 2 (volume.restrict (Set.Icc 0 T)) :=
+  (ContinuousLinearMap.proj (R := ℝ) (ι := Fin d) (φ := fun _ ↦ ℝ) i).comp_memLp' hf
+
+private lemma intervalIntegrable_mul_of_memLp {T : ℝ} (hT : 0 ≤ T) {u v : ℝ → ℝ}
+    (hu : MemLp u 2 (volume.restrict (Set.Icc 0 T)))
+    (hv : MemLp v 2 (volume.restrict (Set.Icc 0 T))) :
+    IntervalIntegrable (fun t ↦ u t * v t) volume 0 T := by
+  have hint : Integrable (fun t ↦ u t * v t) (volume.restrict (Set.Icc 0 T)) := by
+    refine ((hu.integrable_sq.add hv.integrable_sq).div_const 2).mono'
+      (hu.aestronglyMeasurable.mul hv.aestronglyMeasurable)
+      (Filter.Eventually.of_forall fun t ↦ ?_)
+    rw [Real.norm_eq_abs, Pi.add_apply]
+    have hsq : 0 ≤ (|u t| - |v t|) ^ 2 := sq_nonneg _
+    nlinarith [abs_nonneg (u t), abs_nonneg (v t), abs_mul (u t) (v t), sq_abs (u t), sq_abs (v t)]
+  exact (intervalIntegrable_iff_integrableOn_Icc_of_le hT).mpr hint
+
+private lemma intervalIntegrable_sq_of_memLp {T : ℝ} (hT : 0 ≤ T) {u : ℝ → ℝ}
+    (hu : MemLp u 2 (volume.restrict (Set.Icc 0 T))) :
+    IntervalIntegrable (fun t ↦ (u t) ^ 2) volume 0 T :=
+  (intervalIntegrable_iff_integrableOn_Icc_of_le hT).mpr hu.integrable_sq
+
+private lemma l2InnerMatrix_sub_left_memLp {d d' : ℕ} {T : ℝ} (hT : 0 ≤ T)
+    {x₁ x₂ : ℝ → Fin d → ℝ} {y : ℝ → Fin d' → ℝ}
+    (hx₁ : MemLp x₁ 2 (volume.restrict (Set.Icc 0 T)))
+    (hx₂ : MemLp x₂ 2 (volume.restrict (Set.Icc 0 T)))
+    (hy : MemLp y 2 (volume.restrict (Set.Icc 0 T))) :
+    l2InnerMatrix T (x₁ - x₂) y = l2InnerMatrix T x₁ y - l2InnerMatrix T x₂ y := by
+  ext i j; simp only [l2InnerMatrix_apply, Matrix.sub_apply, Pi.sub_apply, sub_mul]
+  exact intervalIntegral.integral_sub
+    (intervalIntegrable_mul_of_memLp hT (memLp_coord_of_memLp hx₁ i) (memLp_coord_of_memLp hy j))
+    (intervalIntegrable_mul_of_memLp hT (memLp_coord_of_memLp hx₂ i) (memLp_coord_of_memLp hy j))
+
+private lemma l2InnerMatrix_sub_right_memLp {d d' : ℕ} {T : ℝ} (hT : 0 ≤ T)
+    {x : ℝ → Fin d → ℝ} {y₁ y₂ : ℝ → Fin d' → ℝ}
+    (hx : MemLp x 2 (volume.restrict (Set.Icc 0 T)))
+    (hy₁ : MemLp y₁ 2 (volume.restrict (Set.Icc 0 T)))
+    (hy₂ : MemLp y₂ 2 (volume.restrict (Set.Icc 0 T))) :
+    l2InnerMatrix T x (y₁ - y₂) = l2InnerMatrix T x y₁ - l2InnerMatrix T x y₂ := by
+  ext i j; simp only [l2InnerMatrix_apply, Matrix.sub_apply, Pi.sub_apply, mul_sub]
+  exact intervalIntegral.integral_sub
+    (intervalIntegrable_mul_of_memLp hT (memLp_coord_of_memLp hx i) (memLp_coord_of_memLp hy₁ j))
+    (intervalIntegrable_mul_of_memLp hT (memLp_coord_of_memLp hx i) (memLp_coord_of_memLp hy₂ j))
+
+private lemma intervalIntegral_linear_sq {T s : ℝ} (hT : 0 ≤ T) {u v : ℝ → ℝ}
+    (hu : MemLp u 2 (volume.restrict (Set.Icc 0 T)))
+    (hv : MemLp v 2 (volume.restrict (Set.Icc 0 T))) :
     (∫ t in (0 : ℝ)..T, (s * u t + v t) ^ 2) =
       (∫ t in (0 : ℝ)..T, (u t) ^ 2) * s ^ 2 +
         2 * (∫ t in (0 : ℝ)..T, u t * v t) * s + ∫ t in (0 : ℝ)..T, (v t) ^ 2 := by
   have h1 : IntervalIntegrable (fun t ↦ s ^ 2 * (u t) ^ 2) volume 0 T :=
-    (continuous_const.mul (hu.pow 2)).intervalIntegrable 0 T
+    (intervalIntegrable_sq_of_memLp hT hu).const_mul (s ^ 2)
   have h2 : IntervalIntegrable (fun t ↦ (2 * s) * (u t * v t)) volume 0 T :=
-    (continuous_const.mul (hu.mul hv)).intervalIntegrable 0 T
+    (intervalIntegrable_mul_of_memLp hT hu hv).const_mul (2 * s)
   have h3 : IntervalIntegrable (fun t ↦ (v t) ^ 2) volume 0 T :=
-    (hv.pow 2).intervalIntegrable 0 T
+    intervalIntegrable_sq_of_memLp hT hv
   have hfun : (fun t ↦ (s * u t + v t) ^ 2) =
       fun t ↦ (s ^ 2 * (u t) ^ 2 + (2 * s) * (u t * v t)) + (v t) ^ 2 := funext fun t ↦ by ring
   rw [hfun, intervalIntegral.integral_add (h1.add h2) h3, intervalIntegral.integral_add h1 h2,
@@ -719,16 +772,18 @@ private lemma intervalIntegral_linear_sq {T s : ℝ} {u v : ℝ → ℝ}
   ring
 
 private lemma intervalIntegral_mul_sq_le {T : ℝ} (hT : 0 ≤ T) {u v : ℝ → ℝ}
-    (hu : Continuous u) (hv : Continuous v) :
+    (hu : MemLp u 2 (volume.restrict (Set.Icc 0 T)))
+    (hv : MemLp v 2 (volume.restrict (Set.Icc 0 T))) :
     (∫ t in (0 : ℝ)..T, u t * v t) ^ 2 ≤
       (∫ t in (0 : ℝ)..T, (u t) ^ 2) * (∫ t in (0 : ℝ)..T, (v t) ^ 2) :=
   quadratic_discriminant_le (intervalIntegral.integral_nonneg hT fun _ _ ↦ sq_nonneg _) fun s ↦ by
-    rw [← intervalIntegral_linear_sq hu hv]
+    rw [← intervalIntegral_linear_sq hT hu hv]
     exact intervalIntegral.integral_nonneg hT fun _ _ ↦ sq_nonneg _
 
-/-- Triangle inequality for `vecL2Norm`. -/
+/-- Triangle inequality for `vecL2Norm` on $L^2([0, T])$. -/
 theorem vecL2Norm_add_le {d : ℕ} {T : ℝ} {f g : ℝ → Fin d → ℝ}
-    (hf : Continuous f) (hg : Continuous g) (hT : 0 ≤ T) :
+    (hf : MemLp f 2 (volume.restrict (Set.Icc 0 T)))
+    (hg : MemLp g 2 (volume.restrict (Set.Icc 0 T))) (hT : 0 ≤ T) :
     vecL2Norm T (f + g) ≤ vecL2Norm T f + vecL2Norm T g := by
   have hcross : (∑ i : Fin d, ∫ t in (0 : ℝ)..T, f t i * g t i) ≤
       vecL2Norm T f * vecL2Norm T g := by
@@ -744,7 +799,7 @@ theorem vecL2Norm_add_le {d : ℕ} {T : ℝ} {f g : ℝ → Fin d → ℝ}
       have hterm (i : Fin d) : (∫ t in (0 : ℝ)..T, (s * f t i + g t i) ^ 2) =
           (∫ t in (0 : ℝ)..T, (f t i) ^ 2) * s ^ 2 +
             2 * (∫ t in (0 : ℝ)..T, f t i * g t i) * s + ∫ t in (0 : ℝ)..T, (g t i) ^ 2 :=
-        intervalIntegral_linear_sq ((continuous_apply i).comp hf) ((continuous_apply i).comp hg)
+        intervalIntegral_linear_sq hT (memLp_coord_of_memLp hf i) (memLp_coord_of_memLp hg i)
       simp_rw [hterm, Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.mul_sum]
     rw [← hexp]
     exact Finset.sum_nonneg fun _ _ ↦ intervalIntegral.integral_nonneg hT fun _ _ ↦ sq_nonneg _
@@ -753,50 +808,57 @@ theorem vecL2Norm_add_le {d : ℕ} {T : ℝ} {f g : ℝ → Fin d → ℝ}
   have hterm (i : Fin d) : (∫ t in (0 : ℝ)..T, (f t i + g t i) ^ 2) =
       (∫ t in (0 : ℝ)..T, (f t i) ^ 2) + 2 * (∫ t in (0 : ℝ)..T, f t i * g t i) +
         ∫ t in (0 : ℝ)..T, (g t i) ^ 2 := by
-    simpa using intervalIntegral_linear_sq (T := T) (s := 1) ((continuous_apply i).comp hf)
-      ((continuous_apply i).comp hg)
+    simpa using intervalIntegral_linear_sq (T := T) (s := 1) hT (memLp_coord_of_memLp hf i)
+      (memLp_coord_of_memLp hg i)
   simp_rw [Pi.add_apply, hterm, Finset.sum_add_distrib, ← Finset.mul_sum]
   nlinarith [vecL2Norm_sq f hT, vecL2Norm_sq g hT]
 
 /-- Cauchy–Schwarz bound $\|\langle \mathbf{f}, \mathbf{g} \rangle\|_F \le
-\|\mathbf{f}\|_{L^2} \|\mathbf{g}\|_{L^2}$. -/
+\|\mathbf{f}\|_{L^2} \|\mathbf{g}\|_{L^2}$ on $L^2([0, T])$. -/
 theorem frobeniusNorm_l2InnerMatrix_le {d d' : ℕ} {T : ℝ} {f : ℝ → Fin d → ℝ}
-    {g : ℝ → Fin d' → ℝ} (hf : Continuous f) (hg : Continuous g) (hT : 0 ≤ T) :
+    {g : ℝ → Fin d' → ℝ} (hf : MemLp f 2 (volume.restrict (Set.Icc 0 T)))
+    (hg : MemLp g 2 (volume.restrict (Set.Icc 0 T))) (hT : 0 ≤ T) :
     frobeniusNorm (l2InnerMatrix T f g) ≤ vecL2Norm T f * vecL2Norm T g := by
   refine le_of_sq_le_sq ?_ (mul_nonneg (vecL2Norm_nonneg T f) (vecL2Norm_nonneg T g))
   rw [frobeniusNorm_sq, mul_pow, vecL2Norm_sq f hT, vecL2Norm_sq g hT, Finset.sum_mul_sum]
   exact Finset.sum_le_sum fun i _ ↦ Finset.sum_le_sum fun j _ ↦
-    intervalIntegral_mul_sq_le hT ((continuous_apply i).comp hf) ((continuous_apply j).comp hg)
+    intervalIntegral_mul_sq_le hT (memLp_coord_of_memLp hf i) (memLp_coord_of_memLp hg j)
 
-/-- Perturbation bound for the trajectory Gram matrix:
+/-- Perturbation bound for the trajectory Gram matrix on $L^2([0, T])$:
 $\|\Sigma_{\hat{\mathbf{x}}\hat{\mathbf{x}}} - \Sigma_{\mathbf{x}\mathbf{x}}\|_F \le
 \|\hat{\mathbf{x}} - \mathbf{x}\|_{L^2} (\|\hat{\mathbf{x}}\|_{L^2} + \|\mathbf{x}\|_{L^2})$. -/
 theorem frobeniusNorm_gramTrajectoryMatrix_sub_le {d : ℕ} {T : ℝ} {x xhat : ℝ → Fin d → ℝ}
-    (hx : Continuous x) (hxhat : Continuous xhat) (hT : 0 ≤ T) :
+    (hx : MemLp x 2 (volume.restrict (Set.Icc 0 T)))
+    (hxhat : MemLp xhat 2 (volume.restrict (Set.Icc 0 T))) (hT : 0 ≤ T) :
     frobeniusNorm (gramTrajectoryMatrix T xhat - gramTrajectoryMatrix T x) ≤
       vecL2Norm T (xhat - x) * (vecL2Norm T xhat + vecL2Norm T x) := by
   have hdecomp : gramTrajectoryMatrix T xhat - gramTrajectoryMatrix T x =
       l2InnerMatrix T (xhat - x) xhat + l2InnerMatrix T x (xhat - x) := by
     rw [gramTrajectoryMatrix_def, gramTrajectoryMatrix_def,
-      l2InnerMatrix_sub_left hxhat hx hxhat, l2InnerMatrix_sub_right hx hxhat hx]; abel
+      l2InnerMatrix_sub_left_memLp hT hxhat hx hxhat,
+      l2InnerMatrix_sub_right_memLp hT hx hxhat hx]; abel
   rw [hdecomp]
   exact ((frobeniusNorm_add_le _ _).trans <|
     add_le_add (frobeniusNorm_l2InnerMatrix_le (hxhat.sub hx) hxhat hT)
       (frobeniusNorm_l2InnerMatrix_le hx (hxhat.sub hx) hT)).trans_eq (by ring)
 
-/-- Perturbation bound for the derivative-state inner product matrix:
+/-- Perturbation bound for the derivative-state inner product matrix on $L^2([0, T])$:
 $\|\Sigma_{D\hat{\mathbf{x}}, \hat{\mathbf{x}}} - \Sigma_{D\mathbf{x}, \mathbf{x}}\|_F \le
 \|D\hat{\mathbf{x}} - D\mathbf{x}\|_{L^2} \|\hat{\mathbf{x}}\|_{L^2} +
 \|D\mathbf{x}\|_{L^2} \|\hat{\mathbf{x}} - \mathbf{x}\|_{L^2}$. -/
 theorem frobeniusNorm_l2InnerMatrix_sub_le {d : ℕ} {T : ℝ}
-    {x Dx xhat Dxhat : ℝ → Fin d → ℝ} (hx : Continuous x) (hDx : Continuous Dx)
-    (hxhat : Continuous xhat) (hDxhat : Continuous Dxhat) (hT : 0 ≤ T) :
+    {x Dx xhat Dxhat : ℝ → Fin d → ℝ}
+    (hx : MemLp x 2 (volume.restrict (Set.Icc 0 T)))
+    (hDx : MemLp Dx 2 (volume.restrict (Set.Icc 0 T)))
+    (hxhat : MemLp xhat 2 (volume.restrict (Set.Icc 0 T)))
+    (hDxhat : MemLp Dxhat 2 (volume.restrict (Set.Icc 0 T))) (hT : 0 ≤ T) :
     frobeniusNorm (l2InnerMatrix T Dxhat xhat - l2InnerMatrix T Dx x) ≤
       vecL2Norm T (Dxhat - Dx) * vecL2Norm T xhat +
         vecL2Norm T Dx * vecL2Norm T (xhat - x) := by
   have hdecomp : l2InnerMatrix T Dxhat xhat - l2InnerMatrix T Dx x =
       l2InnerMatrix T (Dxhat - Dx) xhat + l2InnerMatrix T Dx (xhat - x) := by
-    rw [l2InnerMatrix_sub_left hDxhat hDx hxhat, l2InnerMatrix_sub_right hDx hxhat hx]; abel
+    rw [l2InnerMatrix_sub_left_memLp hT hDxhat hDx hxhat,
+      l2InnerMatrix_sub_right_memLp hT hDx hxhat hx]; abel
   rw [hdecomp]
   exact (frobeniusNorm_add_le _ _).trans <|
     add_le_add (frobeniusNorm_l2InnerMatrix_le (hDxhat.sub hDx) hxhat hT)
@@ -854,14 +916,17 @@ theorem frobeniusNorm_inv_add_le {d : ℕ} {G E : Matrix (Fin d) (Fin d) ℝ}
       (mul_le_mul_of_nonneg_right (frobeniusNorm_mul_le G⁻¹ E) (frobeniusNorm_nonneg _))
   linarith [mul_le_mul_of_nonneg_right hsmall (frobeniusNorm_nonneg (G + E)⁻¹)]
 
-/-- Explicit global perturbation bound for the functional two-stage estimator whenever
+/-- Explicit global perturbation bound for the functional two-stage estimator for arbitrary
+$L^2([0, T])$ estimates $(\hat{\mathbf{x}}, D\hat{\mathbf{x}})$ whenever
 $\Sigma_{\hat{\mathbf{x}}\hat{\mathbf{x}}}$ is invertible, showing the dependence on
 $\|\hat{\mathbf{x}}\|_{L^2}$, $\|D\hat{\mathbf{x}}\|_{L^2}$,
 $\|\Sigma_{\mathbf{x}\mathbf{x}}^{-1}\|_F$, and
 $\|\Sigma_{\hat{\mathbf{x}}\hat{\mathbf{x}}}^{-1}\|_F$. -/
 theorem frobeniusNorm_twoStage_sub_le_global {d : ℕ} {A : Matrix (Fin d) (Fin d) ℝ}
     {x₀ : Fin d → ℝ} {T : ℝ} (hT : 0 < T) (hId : IsIdentifiableAt A x₀ T)
-    {xhat Dxhat : ℝ → Fin d → ℝ} (hxhat : Continuous xhat) (hDxhat : Continuous Dxhat)
+    {xhat Dxhat : ℝ → Fin d → ℝ}
+    (hxhat : MemLp xhat 2 (volume.restrict (Set.Icc 0 T)))
+    (hDxhat : MemLp Dxhat 2 (volume.restrict (Set.Icc 0 T)))
     (hhatUnit : IsUnit (gramTrajectoryMatrix T xhat)) :
     let x := odeTrajectory A x₀
     let Dx := fun t ↦ A *ᵥ x t
@@ -874,8 +939,10 @@ theorem frobeniusNorm_twoStage_sub_le_global {d : ℕ} {A : Matrix (Fin d) (Fin 
         vecL2Norm T Dxhat * vecL2Norm T xhat * (vecL2Norm T xhat + vecL2Norm T x) *
           frobeniusNorm Ghat⁻¹) * frobeniusNorm G⁻¹ * δ := by
   intro x Dx G Ghat Ahat δ
-  have hx : Continuous x := continuous_odeTrajectory A x₀
-  have hDx : Continuous Dx := continuous_mulVec_const A hx
+  have hx : MemLp x 2 (volume.restrict (Set.Icc 0 T)) :=
+    memLp_Icc_of_continuous (continuous_odeTrajectory A x₀)
+  have hDx : MemLp Dx 2 (volume.restrict (Set.Icc 0 T)) :=
+    memLp_Icc_of_continuous (continuous_mulVec_const A (continuous_odeTrajectory A x₀))
   have hGUnit : IsUnit G := (isIdentifiableAt_iff_isUnit_gramTrajectoryMatrix hT).mp hId
   let B := l2InnerMatrix T Dx x; let Bhat := l2InnerMatrix T Dxhat xhat
   have hA_eq : A = B * G⁻¹ := by
@@ -944,7 +1011,7 @@ theorem frobeniusNorm_twoStage_sub_le_global {d : ℕ} {A : Matrix (Fin d) (Fin 
 
 /-- Sharp local Lipschitz stability of the functional two-stage estimator: for any identifiable
 system $(A, \mathbf{x}_0)$ on $[0, T]$ ($T > 0$), there exist $\delta_0 > 0$ and $C > 0$ such
-that every continuous estimate $(\hat{\mathbf{x}}, D\hat{\mathbf{x}})$ within $L^2$-error
+that every $L^2([0, T])$ estimate $(\hat{\mathbf{x}}, D\hat{\mathbf{x}})$ within $L^2$-error
 $\delta \le \delta_0$ has invertible Gram matrix $\Sigma_{\hat{\mathbf{x}}\hat{\mathbf{x}}}$ and
 satisfies $\|\hat{A} - A\|_F \le C \delta$. -/
 theorem exists_local_lipschitz_twoStage {d : ℕ} {A : Matrix (Fin d) (Fin d) ℝ}
@@ -952,14 +1019,17 @@ theorem exists_local_lipschitz_twoStage {d : ℕ} {A : Matrix (Fin d) (Fin d) �
     let x := odeTrajectory A x₀
     let Dx := fun t ↦ A *ᵥ x t
     ∃ δ₀ > 0, ∃ C > 0, ∀ (xhat Dxhat : ℝ → Fin d → ℝ),
-      Continuous xhat → Continuous Dxhat →
+      MemLp xhat 2 (volume.restrict (Set.Icc 0 T)) →
+      MemLp Dxhat 2 (volume.restrict (Set.Icc 0 T)) →
       max (vecL2Norm T (xhat - x)) (vecL2Norm T (Dxhat - Dx)) ≤ δ₀ →
       IsUnit (gramTrajectoryMatrix T xhat) ∧
         frobeniusNorm (l2InnerMatrix T Dxhat xhat * (gramTrajectoryMatrix T xhat)⁻¹ - A) ≤
           C * max (vecL2Norm T (xhat - x)) (vecL2Norm T (Dxhat - Dx)) := by
   intro x Dx
-  have hx : Continuous x := continuous_odeTrajectory A x₀
-  have hDx : Continuous Dx := continuous_mulVec_const A hx
+  have hx : MemLp x 2 (volume.restrict (Set.Icc 0 T)) :=
+    memLp_Icc_of_continuous (continuous_odeTrajectory A x₀)
+  have hDx : MemLp Dx 2 (volume.restrict (Set.Icc 0 T)) :=
+    memLp_Icc_of_continuous (continuous_mulVec_const A (continuous_odeTrajectory A x₀))
   let G := gramTrajectoryMatrix T x
   have hGUnit : IsUnit G := (isIdentifiableAt_iff_isUnit_gramTrajectoryMatrix hT).mp hId
   let rx := vecL2Norm T x; let rDx := vecL2Norm T Dx; let mInv := frobeniusNorm G⁻¹

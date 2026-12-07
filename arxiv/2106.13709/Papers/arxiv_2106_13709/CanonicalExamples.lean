@@ -18,7 +18,7 @@ public import Papers.arxiv_2106_13709.ShapeEmbedding
 This module develops under standard Lean axioms the concrete shape-level parametric equations,
 interval and convex-set confinement bounds, dihedral group symmetries, and topological
 origin-crossing versus origin-avoidance dichotomies for the canonical landmark configurations of
-Vladimir García-Morales, *A constructive theory of shape* (`arXiv:2106.13709v1`, Section V):
+Vladimir García-Morales, *A constructive theory of shape* (`arXiv:2106.13709v2`, Section V):
 1D logistic-map time series and periodic waveforms, planar triangles and origin-weighted
 deformations, regular $P$-gons, $P$-pointed stars, connected planar hexagon graphs, four-point and
 six-point Bernoulli lemniscate models, recursive $4^Q$-point Hilbert space-filling curves, 3D
@@ -85,7 +85,7 @@ trefoil knots, and forward-Euler Lorenz trajectories.
 ## Source correspondence
 
 Formalizes Section V (lines 312–693) of Vladimir García-Morales, *A constructive theory of shape*
-(`shapetheory.tex`, `arXiv:2106.13709v1`):
+(`shapetheory.tex`, `arXiv:2106.13709v2`):
 
 * Section V.A (lines 314–352, Eqs. (34)–(35), (37), Figs. 1–2): scalar open and closed
   $\kappa$-shape formulas (`openShape_real_eq_sum`, `closedShape_real_eq_div`), 150-landmark

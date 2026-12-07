@@ -1,12 +1,14 @@
-# Duality and Tangles of Set Separations (`arXiv:2109.08398v1`)
+# Duality and Tangles of Set Separations (`arXiv:2109.08398v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Reinhard Diestel, Christian Elbracht, Joshua Erde, and Maximilian Teegen,
-*Duality and tangles of set separations*, `arXiv:2109.08398v1` (2021).
+*Duality and tangles of set separations*, `arXiv:2109.08398v2` (2021).
 
 ## Formalization Notes
 
 The notes below record the discrepancies between the compiled LaTeX source
-`DualityASS.tex` (`arXiv:2109.08398v1`) and the repaired Lean 4
+`DualityASS.tex` (`arXiv:2109.08398v2`) and the repaired Lean 4
 formalizations in `Papers/arxiv_2109_08398/`, each accompanied by a compiling counterexample on a
 genuine domain object satisfying all standing assumptions of the paper.
 
@@ -60,7 +62,7 @@ genuine domain object satisfying all standing assumptions of the paper.
 - **Copyright**: Copyright © 2021 Reinhard Diestel, Christian Elbracht, Joshua Erde, Maximilian
   Teegen (retained under CC BY 4.0).
 - **Source**: https://arxiv.org/abs/2109.08398 (`arXiv:2109.08398`, formalized from
-  `arXiv:2109.08398v1`); arXiv math.CO (2021).
+  `arXiv:2109.08398v2`); arXiv math.CO (2021).
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
   (https://creativecommons.org/licenses/by/4.0/, legal code:
   https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -74,7 +76,7 @@ genuine domain object satisfying all standing assumptions of the paper.
 ## Scope
 
 All formalizable compiled mathematical definitions, lemmas, propositions, theorems, and
-corollaries from `DualityASS.tex` (`arXiv:2109.08398v1`,
+corollaries from `DualityASS.tex` (`arXiv:2109.08398v2`,
 Sections 2–5) are formalized and proved under **standard Lean axioms** (`propext`,
 `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero extra axioms.
 
@@ -102,7 +104,7 @@ Sections 2–5) are formalized and proved under **standard Lean axioms** (`prope
 
 ## Module Map
 
-| Module | Coverage (`DualityASS.tex`, `arXiv:2109.08398v1`) |
+| Module | Coverage (`DualityASS.tex`, `arXiv:2109.08398v2`) |
 |:--- |:--- |
 | `Papers/arxiv_2109_08398.lean` | Root umbrella importing all nine paper modules |
 | [`DualityBasics.lean`](Papers/arxiv_2109_08398/DualityBasics.lean) | Section 3.1–3.3: bipartite duality `(*)`, partition dualization `(**)`, separation dualization `(***)` |

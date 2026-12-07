@@ -1,6 +1,8 @@
-# Generalized T-Product Tensor Bernstein Bounds (`arXiv:2109.10880v1`)
+# Generalized T-Product Tensor Bernstein Bounds (`arXiv:2109.10880v2`)
 
-Lean 4 formalization of Shih Yu Chang and Yimin Wei, *"Generalized T-product Tensor Bernstein Bounds"* (`arXiv:2109.10880v1`, compiled source `TProd_Major_Ind_v3.tex`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Shih Yu Chang and Yimin Wei, *"Generalized T-product Tensor Bernstein Bounds"* (`arXiv:2109.10880v2`, compiled source `TProd_Major_Ind_v3.tex`).
 
 ## Source & Attribution
 
@@ -84,7 +86,7 @@ Lean 4 formalization of Shih Yu Chang and Yimin Wei, *"Generalized T-product Ten
 
 ## Formalization Notes
 
-Statement discrepancies, typographical slips, and omitted hypotheses observed in the compiled source `TProd_Major_Ind_v3.tex` of Shih Yu Chang and Yimin Wei, *"Generalized T-product Tensor Bernstein Bounds"* (`arXiv:2109.10880v1`), together with their sharp repairs and counterexamples under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in [`ErrataWitnesses.lean`](Papers/arxiv_2109_10880/ErrataWitnesses.lean). Every item listed below corresponds to a compiled statement discrepancy; all 28 core paper items are formally proved in their repaired or sharp forms.
+Statement discrepancies, typographical slips, and omitted hypotheses observed in the compiled source `TProd_Major_Ind_v3.tex` of Shih Yu Chang and Yimin Wei, *"Generalized T-product Tensor Bernstein Bounds"* (`arXiv:2109.10880v2`), together with their sharp repairs and counterexamples under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in [`ErrataWitnesses.lean`](Papers/arxiv_2109_10880/ErrataWitnesses.lean). Every item listed below corresponds to a compiled statement discrepancy; all 28 core paper items are formally proved in their repaired or sharp forms.
 
 ### 1. T-Product Definition and DFT Block-Diagonalization (§2.1)
 

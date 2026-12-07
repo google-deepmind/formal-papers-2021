@@ -24,9 +24,9 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 This module formalizes the continuous ordered simplex `Δ_d(x)`, the alternating-sum polytopes
 `\widehat{D}_d(l)` and `D_d(l)`, the Dyson series terms for the gauged AKNS–ZS initial value
-problem (`\eqref{Dyson}`), their specialization to real-valued potentials (`\eqref{Fexpansion1}`),
-and their constant-potential factorization (`\eqref{expansion by volumes}`) from Sections 1–2 of
-Pavle Saksida's *Nonlinear Fourier transform and probability distributions* (`arXiv:2108.10158`).
+problem (`Eq. (6)`), their specialization to real-valued potentials (`Eq. (9)`),
+and their constant-potential factorization (`Eq. (10)`) from Sections 1–2 of
+Pavle Saksida's *Nonlinear Fourier transform and probability distributions* (`arXiv:2108.10158v1`).
 
 ## Main declarations
 
@@ -37,11 +37,10 @@ Pavle Saksida's *Nonlinear Fourier transform and probability distributions* (`ar
   orthogonal projection `D_d(l)` onto `x_d = 0`.
 * `Papers.arxiv_2108_10158.volume_orderedSimplex`: `volume (Δ_d(x)) = ENNReal.ofReal (x^d / d!)`.
 * `Papers.arxiv_2108_10158.dysonTerm`, `dysonSeries`: iterated simplex integrals and Dyson
-  series (`\eqref{Dyson}`).
-* `Papers.arxiv_2108_10158.dysonTerm_ofReal_entry`: real-potential reduction
-  (`\eqref{Fexpansion1}`).
+  series (`Eq. (6)`).
+* `Papers.arxiv_2108_10158.dysonTerm_ofReal_entry`: real-potential reduction (`Eq. (9)`).
 * `Papers.arxiv_2108_10158.dysonTerm_const_entry`: constant-potential term factorization
-  (`\eqref{expansion by volumes}`).
+  (`Eq. (10)`).
 -/
 
 public section
@@ -69,6 +68,24 @@ def polytopeHat (d : ℕ) (l : ℝ) : Set (Fin d → ℝ) :=
 def polytopeProj (d : ℕ) (l : ℝ) : Set (Fin (d - 1) → ℝ) :=
   {y | ∃ t ∈ polytopeHat d l,
     ∀ i : Fin (d - 1), t ⟨i.1, Nat.lt_of_lt_of_le i.2 (Nat.sub_le d 1)⟩ = y i}
+
+theorem mem_orderedSimplex_iff {d : ℕ} {x : ℝ} {t : Fin d → ℝ} :
+    t ∈ orderedSimplex d x ↔ (∀ i : Fin d, 0 ≤ t i ∧ t i ≤ x) ∧ Antitone t := by
+  rfl
+
+theorem mem_polytopeHat_iff {d : ℕ} {l : ℝ} {t : Fin d → ℝ} :
+    t ∈ polytopeHat d l ↔ t ∈ orderedSimplex d 1 ∧ altSumReal t = l := by
+  rfl
+
+theorem mem_polytopeProj_iff {d : ℕ} {l : ℝ} {y : Fin (d - 1) → ℝ} :
+    y ∈ polytopeProj d l ↔
+      ∃ t ∈ polytopeHat d l,
+        ∀ i : Fin (d - 1), t ⟨i.1, Nat.lt_of_lt_of_le i.2 (Nat.sub_le d 1)⟩ = y i := by
+  rfl
+
+theorem altSumReal_apply {d : ℕ} (t : Fin d → ℝ) :
+    altSumReal t = ∑ j : Fin d, (-1 : ℝ) ^ (j : ℕ) * t j := by
+  rfl
 
 @[simp]
 theorem orderedSimplex_zero (x : ℝ) : orderedSimplex 0 x = univ := by
@@ -331,7 +348,7 @@ theorem setIntegral_orderedSimplex_succ (d : ℕ) {x : ℝ} (hx : 0 ≤ x)
   rw [integral_indicator measurableSet_Icc, integral_Icc_eq_integral_Ioc,
     ← intervalIntegral.integral_of_le hx]
 
-/-! ### Dyson Series Expansion (`\eqref{Dyson}`) and Potential Specializations -/
+/-! ### Dyson Series Expansion (`Eq. (6)`) and Potential Specializations -/
 
 /-- Ordered matrix product `L^G(t_0, n) ⋯ L^G(t_{d-1}, n)` on `Fin d → ℝ`. -/
 noncomputable def orderedAknsGaugeProd (u : ℝ → ℂ) (n : ℤ) (d : ℕ) (t : Fin d → ℝ) :
@@ -373,7 +390,7 @@ theorem dysonTerm_succ_zero (u : ℝ → ℂ) (n : ℤ) (d : ℕ) : dysonTerm u 
   rw [setIntegral_measure_zero _ hvol]
   rfl
 
-/-- Real-potential reduction (`\eqref{Fexpansion1}` integrand): for `u : ℝ → ℝ`,
+/-- Real-potential reduction (`Eq. (9)` integrand): for `u : ℝ → ℝ`,
     `L^G(t_0, n) ⋯ L^G(t_{d-1}, n) = (∏ u(t_j)) • (E(-2 altSumReal t, n) * J^d)`. -/
 theorem orderedAknsGaugeProd_ofReal (u : ℝ → ℝ) (n : ℤ) (d : ℕ) (t : Fin d → ℝ) :
     orderedAknsGaugeProd (fun s ↦ (u s : ℂ)) n d t =
@@ -400,15 +417,14 @@ theorem orderedAknsGaugeProd_ofReal (u : ℝ → ℝ) (n : ℤ) (d : ℕ) (t : F
           rw [← E_add_left, ← pow_succ', altSumReal_succ]
           congr 2; ring
 
-/-- Integrated real-potential Dyson term (`\eqref{Fexpansion1}`). -/
+/-- Integrated real-potential Dyson term (`Eq. (9)`). -/
 theorem dysonTerm_ofReal_entry (u : ℝ → ℝ) (n : ℤ) (d : ℕ) (i j : Fin 2) :
     dysonTerm (fun s ↦ (u s : ℂ)) n d 1 i j =
       ∫ t in orderedSimplex d 1,
         (((∏ k : Fin d, u (t k) : ℝ) : ℂ) • (E (-2 * altSumReal t) (n : ℝ) * J ^ d)) i j := by
   simp only [dysonTerm, Matrix.of_apply, orderedAknsGaugeProd_ofReal]
 
-/-- Constant-potential Dyson term (`u_c(x) ≡ u`) factored out by `u ^ d`
-    (`\eqref{expansion by volumes}`). -/
+/-- Constant-potential Dyson term (`u_c(x) ≡ u`) factored out by `u ^ d` (`Eq. (10)`). -/
 theorem dysonTerm_const_entry (u : ℝ) (n : ℤ) (d : ℕ) (i j : Fin 2) :
     dysonTerm (fun _ ↦ (u : ℂ)) n d 1 i j =
       (u : ℂ) ^ d * ∫ t in orderedSimplex d 1, (E (-2 * altSumReal t) (n : ℝ) * J ^ d) i j := by

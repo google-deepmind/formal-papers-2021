@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: J. van Waaij, B. J. K. Kleijn, "Uncertainty
    quantification and testing in a stochastic block model with two unequal communities",
-   arXiv:2105.08478 (v1), https://arxiv.org/abs/2105.08478. Original paper copyright (c) 2021 the
+   arXiv:2105.08478 (v2), https://arxiv.org/abs/2105.08478. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -29,7 +29,7 @@ import Mathlib.Tactic.Ring
 Formalizes general finite-sample posterior concentration bounds on parameter subsets separated by
 edge disagreements, specializations to Hamming shells, parameter-space complements, and
 symmetrized Hamming ball complements, and the binomial-exponential tail sum inequality for
-almost-exact recovery in the planted bi-section stochastic block model (`arXiv:2105.08478v1`),
+almost-exact recovery in the planted bi-section stochastic block model (`arXiv:2105.08478v2`),
 proved under standard Lean axioms.
 
 ## Main declarations
@@ -46,7 +46,7 @@ proved under standard Lean axioms.
 ## Source correspondence
 
 * `withmorepriors.tex`, Section 2, Appendix B.1, Appendix B.3, Appendix B.4, and Appendix C
-  (Lemma D.1, `withmorepriors.tex:2537-2542` application), `arXiv:2105.08478v1`.
+  (Lemma D.1, `withmorepriors.tex:2537-2542` application), `arXiv:2105.08478v2`.
 
 ## Formalization Notes
 

@@ -1,5 +1,7 @@
 # Freidel-Maillet type presentations of $U_q(sl_2)$ (`arXiv:2106.11715v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Pascal Baseilhac, *Freidel-Maillet type presentations of $U_q(sl_2)$*, Nuclear Physics B 975 (2022) 115682 (`arXiv:2106.11715v2`), covering Notation 1.1 and Sections 2–4 (`main.tex` lines 499–1881). All definitions, lemmas, propositions, theorems, remarks, and explicit spin-0 and spin-1/2 representations are formalized and proved **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero additional axioms. Ten local formula and parameter-side-condition discrepancies in the compiled preprint are formally refuted by genuine-carrier counterexamples over arbitrary fields and over $\mathbb{C}(q)$ (`RatFunc ℂ`), repaired sharply, and all downstream results proved in full (see [Formalization Notes](#formalization-notes)).
 
 ## Source & Attribution

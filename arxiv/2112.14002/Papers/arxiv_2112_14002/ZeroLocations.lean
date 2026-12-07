@@ -6,7 +6,7 @@ Authors: The Formal Papers contributors
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Raymond Centner, "Optimal Polynomial
-   Approximants in $L^p$", arXiv:2112.14002v1, https://arxiv.org/abs/2112.14002. Original paper
+   Approximants in $L^p$", arXiv:2112.14002v3, https://arxiv.org/abs/2112.14002. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -32,7 +32,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 # Optimal Polynomial Approximants in $L^p$: Location of Zeros in $H^p(\mathbb{D})$
 
 This module formalizes Section 5.1–5.4 (Propositions 5.1, 5.2, 5.4, and Theorem 5.3) of
-Raymond Centner's paper *Optimal Polynomial Approximants in $L^p$* (`arXiv:2112.14002v1`)
+Raymond Centner's paper *Optimal Polynomial Approximants in $L^p$* (`arXiv:2112.14002v3`)
 under standard Lean axioms:
 
 - **Proposition 5.1 (`sqrt_one_sub_norm_rpow_le_norm_zero`)**: For $1 < p < \infty$,

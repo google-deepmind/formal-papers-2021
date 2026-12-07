@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Vojtech Dvorak, Ohad Klein, "Probability
-   Mass of Rademacher Sums Beyond One Standard Deviation", arXiv:2104.10005v2,
+   Mass of Rademacher Sums Beyond One Standard Deviation", arXiv:2104.10005v4,
    https://arxiv.org/abs/2104.10005, DOI: https://doi.org/10.1137/21m1428212. Original paper
    copyright (c) 2022 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -17,7 +17,7 @@ import Mathlib.Tactic
 /-!
 # Near-Extremal `7 / 64` Analysis: Family `F₁(10⁻⁹)` Non-Uniform Case and Proposition 6.3
 
-This module completes the formalization of Section 6.1 of `arXiv:2104.10005v2`
+This module completes the formalization of Section 6.1 of `arXiv:2104.10005v4`
 under standard Lean axioms, building on the uniform-case analysis in `NearExtremalF1Uniform` and
 parameterized only by the three numerical lower bounds `D(0.34, 1.42)`, `D(0.43, 1.42)`, and
 `Pr[X ≥ 1] ≥ 3 / 32`:

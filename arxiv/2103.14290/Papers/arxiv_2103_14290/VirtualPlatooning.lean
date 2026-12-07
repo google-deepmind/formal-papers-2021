@@ -17,7 +17,7 @@ Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Chaoyi Chen, Qing Xu, Mengchi Cai,
 Jiawei Wang, Biao Xu, Xiangbin Wu, Jianqiang Wang, Keqiang Li, and Chunyu Qi,
 "A Graph-based Conflict-free Cooperation Method for Intelligent Electric Vehicles at
-Unsignalized Intersections", arXiv:2103.14290 (v1), https://arxiv.org/abs/2103.14290.
+Unsignalized Intersections", arXiv:2103.14290 (v3), https://arxiv.org/abs/2103.14290.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -39,7 +39,7 @@ velocity alignment along spanning trees, conflict-free simultaneous intersection
 equal-depth vehicles, and the closed-loop second-order longitudinal vehicle dynamics under linear
 proportional-derivative feedback control from Chaoyi Chen et al., *"A Graph-based Conflict-free
 Cooperation Method for Intelligent Electric Vehicles at Unsignalized Intersections"*
-(`arXiv:2103.14290v1`).
+(`arXiv:2103.14290v3`).
 
 ## Main declarations
 
@@ -65,7 +65,7 @@ Cooperation Method for Intelligent Electric Vehicles at Unsignalized Intersectio
 
 ## Source correspondence
 
-Corresponds to `arXiv:2103.14290v1` (`root.tex`):
+Corresponds to `arXiv:2103.14290v3` (`root.tex`):
 * Section III.C (`Virtual Platooning Topology`, lines 324–332, Equation (1)):
   `IsVirtualPlatoon`, `isVirtualPlatoon_iff`, `IsVirtualPlatoon.tendsto_norm_vel_sub_of_adj`,
   `IsVirtualPlatoon.tendsto_pos_sub_des_of_adj`.

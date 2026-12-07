@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: R B Paris, "The asymptotic expansion of a
-   Mathieu-exponential series", arXiv:2111.09623 (v1), https://arxiv.org/abs/2111.09623. Original
+   Mathieu-exponential series", arXiv:2111.09623 (v2), https://arxiv.org/abs/2111.09623. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -53,12 +53,12 @@ polygamma integral machinery used for the asymptotic moment coefficients of $S_\
 
 ## Formalization Notes
 
-* Section 2.1, line 209 (`arXiv:2111.09623v1`): the Maclaurin expansion of
+* Section 2.1, line 209 (`arXiv:2111.09623v2`): the Maclaurin expansion of
   $\sin(\lambda x) / \sinh(\pi x)$ is stated for $|x| < \infty$, whereas for $\lambda > 0$
   simple poles at $x = \pm i$ restrict convergence to $|x| < 1$;
   in fact $A_k(\lambda) \to \frac{2\sinh\lambda}{\lambda} > 0$ as $k \to \infty$ for $\lambda > 0$,
   so the series diverges whenever $|x| \ge 1$ (`not_summable_sinSinhCoeff_of_one_le_abs`).
-* Section 2.1, line 213 (`arXiv:2111.09623v1`): the coefficient $A_3$ prints $-31\pi^6$ in place
+* Section 2.1, line 213 (`arXiv:2111.09623v2`): the coefficient $A_3$ prints $-31\pi^6$ in place
   of $+31\pi^6$ (`sinSinhCoeff_three`, `sinSinhCoeff_three_ne_sub`).
 -/
 

@@ -1,5 +1,7 @@
 # Reconfigurable Intelligent Surface-Enhanced OFDM Communications via Delay Adjustable Metasurface
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical system model, optimization algorithms, and theoretical rate and coherent-superposition results from Jiancheng An, Chao Xu, Derrick Wing Kwan Ng, Chau Yuen, Lu Gan, and Lajos Hanzo, *"Reconfigurable Intelligent Surface-Enhanced OFDM Communications via Delay Adjustable Metasurface"* (`arXiv:2110.09291v1`).
 
 ## Formalization Notes
@@ -23,9 +25,14 @@ The notes below record verified mathematical and editorial discrepancies identif
    - **Source text**: From `2√2 (√M - 1) d < c / (2 f_s)`, the text deduces `M < (c / (4√2 f_s d) + 1)² ≈ c² / (32 f_s² d²)` and reports `M_max = 450` at `f_c = 3 GHz`, `f_s = 50 MHz`, and `d = λ/2 = 0.05 m`.
    - **Clarification & formalization**: Dropping `+ 1` yields the leading-term estimate `c² / (32 f_s² d²) = 450`, whereas the exact equivalence `2√2 (√M - 1) d < c / (2 f_s) ↔ M < (c / (4√2 f_s d) + 1)²` (`squareRIS_delayTolerance_iff` in [`CoherentSuperposition.lean`](Papers/arxiv_2110_09291/CoherentSuperposition.lean)) evaluates to `M < (15√2 + 1)² = 451 + 30√2 ∈ (493, 494)` (`squareRIS_delayTolerance_example`), so `M = 450` (and every integer `M ≤ 493`) satisfies the delay-spread condition.
 
-5. **Unit-modulus normalization in Gaussian randomization (`bare_jrnl_comsoc.tex`, Section IV-B, lines 196–198)**
+5. **Unit-modulus normalization and Gaussian randomization (`bare_jrnl_comsoc.tex`, Section IV-B, lines 196–198)**
    - **Source text**: Section IV-B (lines 196–198) generates candidate reflection vectors via `φ_q = U diag(Λ^{1/2}) δ` with `δ ~ 𝒞𝒩(0, I_{KM})` and selects the candidate maximizing Eq. `(16a)` subject to Eq. `(9d)` (`|φ_{q,i}| = 1`).
-   - **Clarification & formalization**: The unnormalized Gaussian vector `v = U diag(Λ^{1/2}) δ` satisfies `𝔼[v vᴴ] = Ψ^o` and `𝔼[vᴴ R v] = tr(R Ψ^o)` in expectation (`gaussianRandomization_entrywise_expectation` and `gaussianRandomization_quadForm_expectation` in [`WaterfillingAndSDR.lean`](Papers/arxiv_2110_09291/WaterfillingAndSDR.lean)), whereas satisfying the deterministic unit-modulus constraint Eq. `(9d)` requires elementwise modulus normalization `φ_{q,i} / |φ_{q,i}|` (`unitModulusNormalize`, `norm_unitModulusNormalize`).
+   - **Clarification & formalization**: Modeling `δ ~ 𝒞𝒩(0, I)` via Bochner integration against `TauCeti.Probability.properComplexGaussianMeasure 0 1`, the unnormalized Gaussian vector `v = U diag(Λ^{1/2}) δ` satisfies `𝔼[v vᴴ] = Ψ^o` and `𝔼[vᴴ R v] = tr(R Ψ^o)` (`gaussianRandomization_entrywise_expectation` and `gaussianRandomization_quadForm_expectation` in [`WaterfillingAndSDR.lean`](Papers/arxiv_2110_09291/WaterfillingAndSDR.lean)), whereas satisfying the deterministic unit-modulus constraint Eq. `(9d)` requires elementwise modulus normalization `φ_{q,i} / |φ_{q,i}|` (`unitModulusNormalize`, `norm_unitModulusNormalize`).
+
+6. **Explicit non-degeneracy and delay-margin hypotheses (`bare_jrnl_comsoc.tex`, Sections IV-A, V-A, V-B)**
+   - **Water-filling (`(P2)`, Section IV-A, Eq. `(11)`)**: Theorems `existsUnique_waterfillingThreshold`, `isMaxOn_achievableRate_waterfilling`, and `eq_of_isMaxOn_achievableRate_waterfilling` in [`WaterfillingAndSDR.lean`](Papers/arxiv_2110_09291/WaterfillingAndSDR.lean) explicitly assume `∀ n, subcarrierCFR L h φ τ n ≠ 0` (`d_n ≠ 0`), which is implicitly assumed in `Γ σ² / |d_n|²` (without it, division by `0` in Lean would allocate positive power to dead subcarriers).
+   - **STA feasible tap scope (Section V-A, Eq. `(21)`)**: Theorems in [`StrongestTapAlignment.lean`](Papers/arxiv_2110_09291/StrongestTapAlignment.lean) explicitly require `(feasibleTapScope τMax Ncp L (maxStrongestTap h hL) k).Nonempty`, equivalently `l̂_max - τ̄'_k < L_k` (`feasibleTapScope_nonempty_iff`).
+   - **Lemma 1 delay margin (Section V-B, lines 244–255)**: `lemma1Delay_feasible` and `lemma1_coherent_superposition` in [`CoherentSuperposition.lean`](Papers/arxiv_2110_09291/CoherentSuperposition.lean) state the sharp delay-range hypothesis `∀ k, Finset.univ.sup tap - tap k ≤ τMax` (`L_K - L_k ≤ τ̄_max`), matching Eq. `(9e)`.
 
 ## Source & Attribution
 
@@ -39,7 +46,7 @@ The notes below record verified mathematical and editorial discrepancies identif
 
 ## Module Map
 
-All declarations live in `namespace Papers.arxiv_2110_09291` and are exported through [`Papers/arxiv_2110_09291.lean`](Papers/arxiv_2110_09291/):
+All declarations live in `namespace Papers.arxiv_2110_09291` across the modules in [`Papers/arxiv_2110_09291/`](Papers/arxiv_2110_09291/):
 
 - [`SystemModel.lean`](Papers/arxiv_2110_09291/SystemModel.lean) (Sections II–III, Eqs. `(1)`–`(9f)`): Discrete linear convolution (`linearConv`), DAM element impulse response (`damFilter`), zero-padded CIRs (`zeroPad`), unitary cyclic shift matrices (`cyclicShiftMatrix`), unnormalized `N × N` DFT matrix (`dftMatrix`) and Parseval scaling (`sum_norm_sq_dftMatrix_mulVec`), composite RIS and superimposed CIRs (`compositeElementCIR`, `risCompositeCIR`, `compositeCIR`) with Kronecker-product and block-shift matrix factorizations, subcarrier channel frequency response (`subcarrierCFR`), achievable OFDM rate (`achievableRate`), and feasibility predicates for joint problem `(P1)` (`PowerFeasible`, `ReflectionFeasible`, `DelayFeasible`, `ProblemP1Feasible`).
 - [`WaterfillingAndSDR.lean`](Papers/arxiv_2110_09291/WaterfillingAndSDR.lean) (Section IV, Eqs. `(10a)`–`(18b)`, Algorithm 1):
@@ -52,7 +59,7 @@ All declarations live in `namespace Papers.arxiv_2110_09291` and are exported th
   - Unconstrained strongest taps (`unconstrainedStrongestTap`), CP-constrained feasible tap scopes (`feasibleTapScope`), scoped strongest taps (`scopedStrongestTap`), and STA reflection/delay assignments (`staReflection`, `staDelay`).
   - Unit-modulus and cyclic-prefix feasibility (`reflectionFeasible_staReflection`, `delayFeasible_staDelay`), constructive in-phase superposition at tap `l̃_max` (`compositeCIR_sta_aligned_tap`), and delay-domain energy lower bound (`delayDomainEnergy_sta_ge_aligned_sq`).
   - Scalar "sum of maxima ≥ maximum of sum" inequalities (`norm_sum_norm_le_sum_max_sq`, `sum_norm_le_scoped_sq`) and an explicit two-RIS counterexample (`counterH`, `not_noDam_le_sta_energy`) showing why the full multi-tap delay-domain energy under no-DAM does not universally lower-bound STA.
-- [`CoherentSuperposition.lean`](Papers/arxiv_2110_09291/CoherentSuperposition.lean) (Section V-B Lemma 1, Eqs. `(23)`–`(24)`, lines 256–263, and Section VI-D Eq. `(29)`):
+- [`CoherentSuperposition.lean`](Papers/arxiv_2110_09291/CoherentSuperposition.lean) (Section V-B Lemma 1, Eqs. `(23)`–`(24)`, lines 256–263, and Section VI-D `p_decay = η^{τ̄}`):
   - Single-RIS one-tap CFR (`singleRISOneTapCFR_eq`), subcarrier-dependent alignment ratio `κ_{n,k}` (`alignmentRatio_eq`), and characterization that `κ_{n,k}` is subcarrier-independent if and only if all taps coincide (`alignmentRatio_indep_iff_tap_eq`).
   - **Lemma 1** (`lemma1_coherent_superposition`, `subcarrierCFR_oneTap_norm_le_sum_amp`): proof that `φ_k = e^{-j ∠h_k}` and `τ̄_k = L_K - L_k` achieve perfect frequency-flat coherent superposition `‖d_n‖ = ∑_{k=1}^K |h_k|` simultaneously on all `N` subcarriers, attaining the global upper bound.
   - Square RIS array delay tolerance equivalence (`squareRIS_delayTolerance_iff`) and the `f_c = 3 GHz, f_s = 50 MHz, d = λ/2` numerical instantiation (`squareRIS_delayTolerance_example`, `M_max = 450` vs. exact upper threshold `451 + 30√2 ∈ (493, 494)`).

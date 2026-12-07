@@ -58,7 +58,7 @@ and finite signed-digit list-sum interfaces used to formalize limits of binary s
 
 ## Source correspondence
 
-- `limit.tex` (`arXiv:2103.15702v1`):
+- `limit.tex` (`arXiv:2103.15702v5`):
   - Section ``, Subsection 2.4 (`Cauchy reals and signed digit streams`):
     - ``: `RatCauchy` (`data Rea = RealConstr (Nat -> Rational) (Pos -> Nat)`),
       `RatCauchy.Represents`, `CauchyRealSet` (`x ∈ R`).

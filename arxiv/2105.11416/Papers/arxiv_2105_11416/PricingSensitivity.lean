@@ -21,7 +21,7 @@ import Mathlib.Tactic
 # Space-Time Pricing Bounds, Virtual-Link Congestion, and Capacity Sensitivity
 
 Pricing properties and parametric virtual-link capacity sensitivity of the space-time electricity
-market clearing formulation from Section 3.2 of Zhang and Zavala (`arXiv:2105.11416v1`).
+market clearing formulation from Section 3.2 of Zhang and Zavala (`arXiv:2105.11416v3`).
 
 ## Main declarations
 
@@ -76,7 +76,7 @@ market clearing formulation from Section 3.2 of Zhang and Zavala (`arXiv:2105.11
 
 ## Formalization Notes
 
-- In `arXiv:2105.11416v1` Section 3.2, the third bullet of the `\omega_{n,t}` sign interpretation
+- In `arXiv:2105.11416v3` Section 3.2, the third bullet of the `\omega_{n,t}` sign interpretation
   writes `\omega^l_{n,t} < 0` in place of `\omega^l_{n,t} > 0`; `st_omega_trichotomy` states the
   positivity condition `0 < y.ωl n t` and `exists_counterexample_omega_lower_sign` exhibits a
   competitive equilibrium where `y.omega () () < 0` and `0 < y.ωl () ()`.

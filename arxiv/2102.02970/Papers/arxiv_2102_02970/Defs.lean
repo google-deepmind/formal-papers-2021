@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hussein A. Ammar, Raviraj Adve, Shahram
    Shahbazpanahi, Gary Boudreau, "Optimizing RRH Placement Under a Noise-Limited Point-to-Point
-   Wireless Backhaul", arXiv:2102.02970 (v1), https://arxiv.org/abs/2102.02970. Original paper
+   Wireless Backhaul", arXiv:2102.02970 (v2), https://arxiv.org/abs/2102.02970. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 Extracts the planar coordinate representation, network configuration parameters, CU/RRH spatial
 deployment structure, Euclidean access/backhaul distances, large-scale path-loss law, and
-hotspot traffic mixture parameters from Ammar et al. (`arXiv:2102.02970v1`, `Section II` and
+hotspot traffic mixture parameters from Ammar et al. (`arXiv:2102.02970v2`, `Section II` and
 `Section III.A`).
 -/
 

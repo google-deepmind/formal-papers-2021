@@ -1,5 +1,7 @@
 # Formalization of arXiv:2103.08156 — *The lifespan of classical solutions of semilinear wave equations with spatial weights and compactly supported data in one space dimension*
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 ### 1. Theorem-Level Formalization notes (Requiring Hypothesis Repair)
@@ -56,7 +58,7 @@ validity of any theorem statement and are handled cleanly in our Lean proofs:
 - **Title**: *The lifespan of classical solutions of semilinear wave equations with spatial weights and compactly supported data in one space dimension*
 - **Author(s)**: Shunsuke Kitamura, Katsuaki Morisawa, Hiroyuki Takamura
 - **Copyright**: Copyright © 2022 Shunsuke Kitamura, Katsuaki Morisawa, Hiroyuki Takamura (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.08156 (`arXiv:2103.08156`); DOI: https://doi.org/10.1016/j.jde.2021.10.062; Journal of Differential Equations (Rank #69)
+- **Source**: https://arxiv.org/abs/2103.08156 (`arXiv:2103.08156v2`); DOI: https://doi.org/10.1016/j.jde.2021.10.062; Journal of Differential Equations (Rank #69)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

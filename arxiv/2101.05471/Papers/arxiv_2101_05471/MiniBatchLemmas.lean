@@ -24,10 +24,10 @@ import Mathlib.Probability.Kernel.Condexp
 import Mathlib.Tactic
 
 /-!
-# Mini-Batch Gradient Lemmas for Practical Adam (`arXiv:2101.05471v1`)
+# Mini-Batch Gradient Lemmas for Practical Adam (`arXiv:2101.05471v2`)
 
 This module establishes the mini-batch stochastic gradient foundations for Chen, Shen, Zou, and
-Liu (`arXiv:2101.05471v1`) under standard Lean axioms:
+Liu (`arXiv:2101.05471v2`) under standard Lean axioms:
 
 1. `MiniBatchAssumptions.of_condIndepFun`: constructs `MiniBatchAssumptions` (including the
    conditional uncorrelatedness field `sample_cond_orthog`) from pairwise conditional independence

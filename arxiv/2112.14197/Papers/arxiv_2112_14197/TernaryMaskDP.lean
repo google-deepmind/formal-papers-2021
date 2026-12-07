@@ -20,7 +20,7 @@ Evaluable bitmask-vectorized queue-trie dynamic programming (`MaskTrie`, `stepMT
 `collectPairs`, `dcCountTree`, `pop256`, `evalRightChunk`, `evalAllChunks`) and exactness of
 the SWAR popcount (`pop256_eq`, `pop243_eq`) used for Table 3 and
 Theorem 1.1 of Dudek–Grytczuk–Ruciński, *Long twins in random words*
-(`arXiv:2112.14197v1`).
+(`arXiv:2112.14197v3`).
 -/
 
 public section

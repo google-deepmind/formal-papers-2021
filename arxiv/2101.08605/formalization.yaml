@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2101.08605"
-  description: "Lean 4 formalization of \"Note on the minimum length scale and its defining parameters\" (arXiv:2101.08605v1; v2 title: \"Analytical relationships for imposing minimum length scale in the robust Topology Optimization formulation\")."
+  description: "Lean 4 formalization of \"Note on the minimum length scale and its defining parameters\" (arXiv:2101.08605v2; v2 title: \"Analytical relationships for imposing minimum length scale in the robust Topology Optimization formulation\")."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -15,18 +15,19 @@ sources:
       - "Denis Trillet"
       - "Pierre Duysinx"
       - "Eduardo Fernández"
-    id: "https://arxiv.org/abs/2101.08605v1"
+    id: "https://arxiv.org/abs/2101.08605v2"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2021
-    url: "https://arxiv.org/abs/2101.08605v1"
+    url: "https://arxiv.org/abs/2101.08605v2"
     source_category: "arxiv"
     arxiv: "2101.08605"
+    arxiv_version: "v2"
     submitted_date: "2021-01-21"
-    updated_date: "2021-01-21"
+    updated_date: "2021-04-15"
 
 classification:
   arxiv:

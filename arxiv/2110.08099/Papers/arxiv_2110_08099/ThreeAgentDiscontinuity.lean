@@ -20,7 +20,7 @@ public import Papers.arxiv_2110_08099.Model
 
 This module formalizes the three-agent discontinuity counterexample and the phase-space
 partition $\mathcal{R}, \mathcal{S}, \mathcal{S}_r, \mathcal{S}_r^*$ from Section 3 of
-Benedetto–Caglioti–Rossi (arXiv:2110.08099v1):
+Benedetto–Caglioti–Rossi (arXiv:2110.08099v2):
 
 1. **Three-agent trajectory and empirical-measure discontinuity**: explicit closed-form trajectories
    (`threeAgentPos`, `threeAgentVel`) for $N = 3$ agents on $\mathrm{EuclideanSpace}\ \mathbb{R}\

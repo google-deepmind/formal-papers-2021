@@ -29,7 +29,7 @@ import TauCeti.Probability.Distributions.OrderStatistic.Basic
 /-! # Tail Quantile Second-Order Variation, Rényi Spacings, and Approximation
 
 This module bridges the Pareto-type tail model `(E2)`, tail quantile model `(E4)`, and second-order
-slow variation condition `(E10)` of Ocran, Minkah, and Doku-Amponsah (`arXiv:2110.08570v1`) to
+slow variation condition `(E10)` of Ocran, Minkah, and Doku-Amponsah (`arXiv:2110.08570v2`) to
 the weighted log-spacing representation of Beirlant et al. (2002) via Rényi's exponential spacing
 representation, Abel summation, and uniform second-order remainder bounds under standard Lean
 axioms.

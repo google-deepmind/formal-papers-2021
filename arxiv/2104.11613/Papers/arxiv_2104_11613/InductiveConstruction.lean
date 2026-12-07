@@ -15,7 +15,7 @@ public import Papers.arxiv_2104_11613.FiniteCuts
 import Mathlib.Data.Nat.Pairing
 
 /-!
-# Section 5 Inductive Corrigendum Construction for Erdős–Milner (`arXiv:2104.11613v1`)
+# Section 5 Inductive Corrigendum Construction for Erdős–Milner (`arXiv:2104.11613v2`)
 
 This module implements the countable inductive construction from Section 5 of Paulson's
 formalization (`theorem-partition.tex`), following the Erdős–Milner

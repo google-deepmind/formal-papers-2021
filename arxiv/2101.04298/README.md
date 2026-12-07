@@ -1,5 +1,7 @@
 # Weighted Sylvester Sums on the Frobenius Set in More Variables (`arXiv:2101.04298v3`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Takao Komatsu and Yuan Zhang, *Weighted Sylvester sums on the Frobenius set in more variables* (`arXiv:2101.04298v3`, DOI: `10.2206/kyushujm.76.163`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes

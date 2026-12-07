@@ -23,7 +23,7 @@ import Papers.arxiv_2109_10880.LogMajorizationApprox
 # Strong Log-Majorization with Integral Average
 
 Formalizes Lemma 15 and Theorem 10 of
-`arXiv:2109.10880v1` over any `[RCLike 𝕜]`:
+`arXiv:2109.10880v2` over any `[RCLike 𝕜]`:
 
 1. **Lemma 15**: `integrable_log_re_tDet_of_inv_integrable` and
    `tendsto_inv_mul_log_integral_schatten_one_tRpow_neg`, proved without L'Hôpital via
@@ -225,7 +225,7 @@ theorem integrable_log_re_tDet_of_inv_integrable {Ω : Type*} [MeasurableSpace �
   refine ⟨hlog_coord, hint_det, ?_⟩
   rw [integral_congr_ae hdet_ae, finset_integral_sum_s fun j _ ↦ hlog_coord j]
 
-/-- **Lemma 15** of `arXiv:2109.10880v1`: for bounded a.e.-TPD tensors `D_τ`
+/-- **Lemma 15** of `arXiv:2109.10880v2`: for bounded a.e.-TPD tensors `D_τ`
 over `[RCLike 𝕜]` with `∀ q > 0`, `‖D_τ ^ (-q)‖₁` integrable,
 `q⁻¹ log (∫ ‖D_τ ^ (-q)‖₁ dν / (p * m)) → -(p * m)⁻¹ ∫ log (re (tDet D_τ)) dν` as `q → 0⁺`. -/
 theorem tendsto_inv_mul_log_integral_schatten_one_tRpow_neg {Ω : Type*} [MeasurableSpace Ω]
@@ -715,7 +715,7 @@ theorem strongLogMajorized_integral_tUINorm_le_of_pos_of_tendsto {Ω : Type*} [M
     exact le_expIntegralLog_of_tendsto ν hh_meas hn_meas hB_nn hh_bdd hn_bdd h_lim hL_lim hstep
 
 /-- Forward implication `(1) ⟹ (2)` of Theorem 10 on
-`(0, ∞)` (`arXiv:2109.10880v1`). -/
+`(0, ∞)` (`arXiv:2109.10880v2`). -/
 theorem strongLogMajorized_integral_tUINorm_le_of_pos {Ω : Type*} [MeasurableSpace Ω]
     (ν : Measure Ω) [IsProbabilityMeasure ν] {p m : ℕ} [NeZero p] {𝕜 : Type*} [RCLike 𝕜]
     {C : Tensor3D (Fin m) (Fin m) p 𝕜} (hC : IsTPD C)
@@ -963,7 +963,7 @@ theorem strongLogMajorized_integral_tUINorm_add_le_of_pos_of_tendsto {Ω : Type*
   exact ⟨hh_int, le_of_tendsto_of_tendsto hL_lim hint_lim (Eventually.of_forall hstep)⟩
 
 /-- Forward implication `(1) ⟹ (3)` of Theorem 10 on
-`(0, ∞)` (`arXiv:2109.10880v1`). -/
+`(0, ∞)` (`arXiv:2109.10880v2`). -/
 theorem strongLogMajorized_integral_tUINorm_add_le_of_pos {Ω : Type*} [MeasurableSpace Ω]
     (ν : Measure Ω) [IsProbabilityMeasure ν] {p m : ℕ} [NeZero p] {𝕜 : Type*} [RCLike 𝕜]
     {C : Tensor3D (Fin m) (Fin m) p 𝕜} (hC : IsTPD C)

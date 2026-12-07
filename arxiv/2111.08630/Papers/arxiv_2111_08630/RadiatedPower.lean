@@ -49,9 +49,9 @@ to the aperture pattern power budget under standard Lean axioms.
 
 ## Source correspondence
 
-* `arXiv:2111.08630v1`, Section II, equations `\label{eqn:js}`,
+* `arXiv:2111.08630v3`, Section II, equations `\label{eqn:js}`,
   and Lemma 1.
-* `arXiv:2111.08630v1`, Appendix A, equations `\label{eqn:Prad}`, and `\label{eqn:Prad_inequality}`.
+* `arXiv:2111.08630v3`, Appendix A, equations `\label{eqn:Prad}`, and `\label{eqn:Prad_inequality}`.
 -/
 
 namespace Papers.arxiv_2111_08630

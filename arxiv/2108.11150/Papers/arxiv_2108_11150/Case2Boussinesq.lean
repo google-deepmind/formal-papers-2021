@@ -19,7 +19,7 @@ public import Papers.arxiv_2108_11150.VelocityPotential
 
 This module formalizes the bottom boundary expansion, Laplace remainder bound, second-order
 (2+1)-dimensional Boussinesq system, and (1+1)-dimensional reductions in Section 4
-(``, lines 253–276 and 373–386) of `arXiv:2108.11150v1` (Anna Karczewska and
+(``, lines 253–276 and 373–386) of `arXiv:2108.11150v3` (Anna Karczewska and
 Piotr Rozmej, *Boussinesq's equations for (2+1)-dimensional surface gravity waves in an ideal
 fluid model*). All proofs rely exclusively on standard Lean axioms.
 
@@ -67,12 +67,12 @@ fluid model*). All proofs rely exclusively on standard Lean axioms.
 
 ## Formalization Notes
 
-- In `` (Section 4, lines 269–270) of `arXiv:2108.11150v1`, the sixth-order dispersion
+- In `` (Section 4, lines 269–270) of `arXiv:2108.11150v3`, the sixth-order dispersion
   terms are printed with minus signs ($-\frac{1}{120}\beta^2 f_{6x}$ and
   $-\frac{1}{40}\beta\gamma[\cdots]$) instead of plus signs (restored in ``), and
   $-\frac{1}{2}\frac{\alpha\gamma^2}{\beta}(\eta f_{3y})_y$ is omitted
   (`r7c3_misprint_counterexample`, `r7c3_omitted_y_term_counterexample`).
-- In `` (Section 4, line 274) of `arXiv:2108.11150v1`, inside $\alpha\gamma[\cdots]$
+- In `` (Section 4, line 274) of `arXiv:2108.11150v3`, inside $\alpha\gamma[\cdots]$
   the term $+\eta f_{yyt}$ is printed instead of $-\eta f_{yyt}$ (corrected in `` on
   line 279), and $+\frac{\gamma}{\beta}(f_{yy}^2 - f_y f_{3y})$ omits the factor $\frac{1}{2}$
   (`r8c3_eta_yyt_sign_counterexample`, `r8c3_misprint_counterexample`).

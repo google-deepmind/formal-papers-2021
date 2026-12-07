@@ -32,7 +32,7 @@ import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 
 This module establishes the global symmetry and structural ingredients connecting the local
 moving-plane analysis, 1D ODE nonexistence, and dimension lifting in Sections 2–4 of Yating Niu,
-*Liouville type theorem of integral equation with anisotropic structure* (`arXiv:2107.03902v1`),
+*Liouville type theorem of integral equation with anisotropic structure* (`arXiv:2107.03902v2`),
 under standard Lean axioms:
 
 - **Part 1 (Zero-vs-Strictly-Positive Dichotomy)**: any nonnegative continuous solution of the

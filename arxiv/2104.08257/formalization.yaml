@@ -22,6 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2104.08257"
     source_category: "arxiv"
     arxiv: "2104.08257"
+    arxiv_version: "v2"
     submitted_date: "2021-04-16"
     updated_date: "2022-01-28"
     venue: "Electron. J. Combin. 29 (2022), Paper 1.6, 18pp"

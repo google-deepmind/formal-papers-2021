@@ -22,6 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2102.07842"
     source_category: "arxiv"
     arxiv: "2102.07842"
+    arxiv_version: "v5"
     submitted_date: "2021-02-15"
     updated_date: "2021-09-07"
 

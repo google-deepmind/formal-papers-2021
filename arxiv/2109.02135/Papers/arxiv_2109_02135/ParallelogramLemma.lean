@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhituo Wang, "On the sector counting
-   lemma", arXiv:2109.02135 (v1), https://arxiv.org/abs/2109.02135, DOI:
+   lemma", arXiv:2109.02135 (v3), https://arxiv.org/abs/2109.02135, DOI:
    https://doi.org/https://doi.org/10.1007/s11005-021-01463-5. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -36,7 +36,7 @@ import TauCeti.MeasureTheory.Measure.Haar.Lipschitz
 Formalization of `F × F`, bi-Lipschitzness of `unitTangent`, Lipschitzness of `antipodal`,
 nullity of `Gra(a)`, the strongly asymmetric parallelogram lemma (`\label{para}`, FKT Lemma XX.7),
 the central-symmetry parallelogram bound (`C = 2`), and Remarks 3.1–3.2 of Zhituo Wang,
-*"On the sector counting lemma"* (`arXiv:2109.02135v1`), under standard Lean axioms.
+*"On the sector counting lemma"* (`arXiv:2109.02135v3`), under standard Lean axioms.
 
 ## Main declarations
 

@@ -22,6 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2104.08905"
     source_category: "arxiv"
     arxiv: "2104.08905"
+    arxiv_version: "v6"
     language: "en"
 
 classification:

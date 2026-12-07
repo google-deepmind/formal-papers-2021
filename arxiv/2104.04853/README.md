@@ -1,16 +1,18 @@
 # Non-Monotone Adaptive Submodular Maximization subject to Knapsack and $k$-System Constraints
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Author**: Shaojie Tang
 - **Title**: *Beyond Pointwise Submodularity: Non-Monotone Adaptive Submodular Maximization subject to Knapsack and $k$-System Constraints*
 - **Publication**: *Theoretical Computer Science* **936** (2022), 195–203 (DOI: `10.1016/j.tcs.2022.09.022`)
-- **e-Print & Staged Source**: `arXiv:2104.04853v1` (post-ICML-2021 revision `monotoneandnonmonotone-knapsack-k-system.tex`, staged with unversioned `NOTICE` identifier `2104.04853` and published in *Theoretical Computer Science* **936**, 195–203, 2022, DOI: `10.1016/j.tcs.2022.09.022`)
+- **e-Print & Staged Source**: `arXiv:2104.04853v4` (post-ICML-2021 revision `monotoneandnonmonotone-knapsack-k-system.tex`, staged with unversioned `NOTICE` identifier `2104.04853` and published in *Theoretical Computer Science* **936**, 195–203, 2022, DOI: `10.1016/j.tcs.2022.09.022`)
 
 ## Source & Attribution
 
 - **Title**: *Beyond Pointwise Submodularity: Non-Monotone Adaptive Submodular Maximization subject to Knapsack and $k$-System Constraints*
 - **Author(s)**: Shaojie Tang
 - **Copyright**: Copyright © 2021 Shaojie Tang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.04853 (`arXiv:2104.04853v1`); arXiv cs.DS (2021)
+- **Source**: https://arxiv.org/abs/2104.04853 (`arXiv:2104.04853v4`); arXiv cs.DS (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -38,9 +40,9 @@ This directory formalizes Shaojie Tang's randomized approximation policies for m
 
 ## Formalization Notes
 
-- **Source provenance**: The staged bundle `arXiv:2104.04853` carries an unversioned `NOTICE` identifier (`arXiv:2104.04853v1`, `DOI: 10.1016/j.tcs.2022.09.022`, *Theoretical Computer Science* **936**, 2022), and `monotoneandnonmonotone-knapsack-k-system.bbl` cites the July 2021 ICML PMLR proceedings pagination (`2222--2232`) for Cui et al. (2021), identifying `monotoneandnonmonotone-knapsack-k-system.tex` as the post-ICML-2021 revised manuscript.
+- **Source provenance**: The staged bundle `arXiv:2104.04853` carries an unversioned `NOTICE` identifier (`arXiv:2104.04853v4`, `DOI: 10.1016/j.tcs.2022.09.022`, *Theoretical Computer Science* **936**, 2022), and `monotoneandnonmonotone-knapsack-k-system.bbl` cites the July 2021 ICML PMLR proceedings pagination (`2222--2232`) for Cui et al. (2021), identifying `monotoneandnonmonotone-knapsack-k-system.tex` as the post-ICML-2021 revised manuscript.
 - **Standing domain guards**: Following Golovin and Krause (2011), adaptive submodularity (`IsAdaptiveSubmodular`) compares $\Delta(e \mid \psi') \le \Delta(e \mid \psi)$ across subrealizations $\psi \subseteq \psi'$ with positive prior probability $\Pr[\psi' \prec \Phi] > 0$ (`0 < probConsistent p ψ'`) and $e \notin \mathrm{dom}(\psi')$. Standard standing assumptions for knapsack instances ($E \neq \emptyset$ and $0 < c_e \le b$ for all $e \in E$, ensuring singleton feasibility of $\pi^1$ and well-defined positive densities $\Delta(e \mid \psi) / c_e$), integer $k$-system bounds ($1 \le k$), and sampling probabilities ($0 < \sigma \le 1$, $0 < \delta_0 \le 1$, $0 \le \delta_0 < 1$) are stated explicitly.
 - **Greedy candidate filtering, tie-breaking, and source indexing conventions**: At each adaptive round $t$ with current observation $\psi_{t-1}$, the greedy candidate pools follow the mathematical specifications of Sections 3.1 and 4.1 (`insert e ψ.dom` feasible and $\Delta(e \mid \psi_{t-1}) > 0$), with deterministic tie-breaking via a single fixed canonical linear order on $E$ (`argmaxScore`) so that pre-sampled and deferred-decision executions agree pathwise without imposing a `[LinearOrder E]` binder on theorem statements. In Algorithm 1 and Algorithm 2 pseudocode, initial candidate filtering writes $f(e) > 0$ (matching $\Delta(e \mid \emptyset) > 0$ when $f(\emptyset) = 0$) and updates $F_1, F_2$ with $\psi_{t-1}$ right before incrementing $t \leftarrow t + 1$; our definitions formalize the prose specification of Sections 3.1 and 4.1 (`\Delta(e \mid \psi_{t-1}) > 0`), and `knapsackCandidate3` formalizes Algorithm 1's selection from $E \setminus S_1$ (where Section 3.1 prose briefly prints $S_1$).
 - **Non-empirical scope**: Table 1 (``) summarizes related literature approximation ratios and requires no separate Lean theorems.
 
-Formalized source: `arXiv:2104.04853v1` (post-ICML-2021 revision `monotoneandnonmonotone-knapsack-k-system.tex`, staged with unversioned `NOTICE` identifier `2104.04853` and published in *Theoretical Computer Science* **936**, 195–203, 2022, DOI: `10.1016/j.tcs.2022.09.022`).
+Formalized source: `arXiv:2104.04853v4` (post-ICML-2021 revision `monotoneandnonmonotone-knapsack-k-system.tex`, staged with unversioned `NOTICE` identifier `2104.04853` and published in *Theoretical Computer Science* **936**, 195–203, 2022, DOI: `10.1016/j.tcs.2022.09.022`).

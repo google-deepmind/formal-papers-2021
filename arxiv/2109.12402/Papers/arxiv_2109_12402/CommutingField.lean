@@ -26,7 +26,7 @@ coordinates, its commutation with the vector field $Y = t c'(K)\partial_Q - \par
 invariance along characteristics $t \mapsto (t, Q + c(K)t, K)$, and the abstract $(Q, K)$
 origin-integral $O(\langle t \rangle^{-2})$ decay estimate from Sanchit Chaturvedi and
 Jonathan Luk, *Phase mixing for solutions to 1D transport equation in a confining potential*
-(`arXiv:2109.12402v1`).
+(`arXiv:2109.12402v2`).
 
 ## Main definitions
 

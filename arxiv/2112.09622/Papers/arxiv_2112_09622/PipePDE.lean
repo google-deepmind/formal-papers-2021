@@ -45,15 +45,15 @@ space-continuous pipe ODE discretizations, and flow-pressure sensitivity inequal
 ## Source correspondence
 
 Corresponds to `main_arxiv.tex` (`arXiv:2112.09622v1`, 2021-12-17):
-- Section 2.1 (, ,
-  , , lines 169--212).
-- Section 2.3 (, lines 244--264).
-- Section 3.1 (,
-  lines 273--306, 356--363).
+- Section 2.1 (Equations `(1a)`–`(1b)`, `(2)`, `(3)`, and `(1b'')`, lines 169--212).
+- Section 2.3 (Equations `(6a)`–`(6b)` and `(7a)`–`(7b)`, lines 244--264).
+- Section 3.1 (Equations `(8a)`–`(8b)` and `(9a)`–`(9b)`, lines 273--306, 356--363).
 
 ## Formalization Notes
 
-None.
+- `bracketTerm_pos_iff` includes the physical non-vanishing hypothesis `z.eval p ≠ 0` (sharpness
+  is proved in `bracketTerm_linear_zero_sharpness`: for $z(p) = 1 - p$ at $p = 1$,
+  $p \cdot \partial_p z(p) < z(p)$ holds while `bracketTerm z 1 = 0`).
 -/
 
 public section
@@ -138,7 +138,7 @@ def IsPhysical (P : GasPipe) : Prop :=
 @[simp, grind =]
 theorem isPhysical_iff (P : GasPipe) :
     P.IsPhysical ↔ 0 < P.length ∧ 0 < P.diameter ∧ 0 < P.roughness ∧
-      P.roughness / P.diameter < 3.71 ∧ 0 < P.gasConst ∧ 0 < P.temperature := Iff.rfl
+      P.roughness / P.diameter < 3.71 ∧ 0 < P.gasConst ∧ 0 < P.temperature := by rfl
 
 /-- Under `P.IsPhysical`, the pipe cross-sectional area `P.area` is strictly positive. -/
 theorem area_pos {P : GasPipe} (hP : P.IsPhysical) : 0 < P.area :=
@@ -169,7 +169,7 @@ theorem isRealGasState_def (P : GasPipe) (p q ρ v : ℝ) :
 @[simp, grind =]
 theorem isRealGasState_iff (P : GasPipe) (p q ρ v : ℝ) :
     P.IsRealGasState p q ρ v ↔
-      p = P.gasConst * P.temperature * ρ * P.zEval p ∧ q = P.area * ρ * v := Iff.rfl
+      p = P.gasConst * P.temperature * ρ * P.zEval p ∧ q = P.area * ρ * v := by rfl
 
 /-- From `P.IsRealGasState p q ρ v` under positive diameter, gas constant, temperature, pressure,
 density, and gas factor, the speed satisfies $|v| = z(p) \kappa |q| / p$. -/
@@ -374,7 +374,7 @@ theorem isIsothermalEulerSolOn_iff (P : GasPipe) (χ : ℝ) (I : Set ℝ) (p q :
         HasDerivWithinAt (fun ξ ↦ p ξ t) dpDx (Set.Icc 0 P.length) x ∧
         HasDerivWithinAt (fun ξ ↦ q ξ t) dqDx (Set.Icc 0 P.length) x ∧
         dpDt = P.continuityRHS (p x t) dqDx ∧ χ * dqDt = P.momentumRHS (p x t) (q x t) dpDx :=
-  Iff.rfl
+  by rfl
 
 /-- Solution predicate on `[0, P.length] × I` for the velocity-linearized pipe PDE with
 prescribed velocity profile `vBar`. -/
@@ -396,7 +396,7 @@ theorem isLinearizedPipeSolOn_iff (P : GasPipe) (vBar : ℝ → ℝ → ℝ) (I 
         HasDerivWithinAt (fun ξ ↦ p ξ t) dpDx (Set.Icc 0 P.length) x ∧
         HasDerivWithinAt (fun ξ ↦ q ξ t) dqDx (Set.Icc 0 P.length) x ∧
         dpDt = P.continuityRHS (p x t) dqDx ∧
-        0 = P.linearizedMomentumRHS |vBar x t| (p x t) (q x t) dpDx := Iff.rfl
+        0 = P.linearizedMomentumRHS |vBar x t| (p x t) (q x t) dpDx := by rfl
 
 /-- Equivalence between the `χ = 0` isothermal Euler PDE and the velocity-linearized pipe PDE
 when `P.IsRealGasState (p x t) (q x t) (ρ x t) (vBar x t)` holds pointwise with positive diameter,
@@ -502,7 +502,7 @@ theorem isLeftRightODESolOn_iff (P : GasPipe) (I : Set ℝ) (pL pR qL qR : ℝ �
     P.IsLeftRightODESolOn I pL pR qL qR ↔
       ∀ t ∈ I, ∃ dpR : ℝ, HasDerivWithinAt pR dpR I t ∧
         dpR = P.continuityRHS (pR t) ((qR t - qL t) / P.length) ∧
-        0 = P.momentumRHS (pL t) (qL t) ((pR t - pL t) / P.length) := Iff.rfl
+        0 = P.momentumRHS (pL t) (qL t) ((pR t - pL t) / P.length) := by rfl
 
 /-- Trapezoidal spatial discretization of the pipe equations on time set `I`. -/
 def IsTrapezoidalODESolOn (P : GasPipe) (I : Set ℝ) (pL pR qL qR : ℝ → ℝ) : Prop :=
@@ -527,7 +527,7 @@ theorem isTrapezoidalODESolOn_iff (P : GasPipe) (I : Set ℝ) (pL pR qL qR : ℝ
             (P.zEval (pL t) * (IsothermalFlow.signedSq (qL t) / pL t) +
               P.zEval (pR t) * (IsothermalFlow.signedSq (qR t) / pR t)) +
           P.secantSlope * (P.gravity / P.kappa) *
-            (pL t / P.zEval (pL t) + pR t / P.zEval (pR t)) := Iff.rfl
+            (pL t / P.zEval (pL t) + pR t / P.zEval (pR t)) := by rfl
 
 /-- Space-continuous precursor DAE on `[0, P.length] × I` using endpoint secant differences. -/
 def IsSpaceContinuousODESolOn (P : GasPipe) (I : Set ℝ) (p q : ℝ → ℝ → ℝ) : Prop :=
@@ -542,7 +542,7 @@ theorem isSpaceContinuousODESolOn_iff (P : GasPipe) (I : Set ℝ) (p q : ℝ →
       ∀ x ∈ Set.Icc 0 P.length, ∀ t ∈ I, ∃ dpDt : ℝ,
         HasDerivWithinAt (fun τ ↦ p x τ) dpDt I t ∧
         dpDt = P.continuityRHS (p x t) ((q P.length t - q 0 t) / P.length) ∧
-        0 = P.momentumRHS (p x t) (q x t) ((p P.length t - p 0 t) / P.length) := Iff.rfl
+        0 = P.momentumRHS (p x t) (q x t) ((p P.length t - p 0 t) / P.length) := by rfl
 
 private lemma neg_mul_div_pos_of_lt {B κ L qL qR : ℝ}
     (hB : 0 < B) (hκ : 0 < κ) (hL : 0 < L) (hq : qR < qL) :

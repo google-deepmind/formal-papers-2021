@@ -1,18 +1,20 @@
 # Instance Reducibility and Weihrauch Degrees
 
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Andrej Bauer**, *Instance reducibility and Weihrauch degrees*,
-`arXiv:2106.01734v2` (*Logical Methods in Computer Science*, Vol. 18, Issue 3, Paper 20, 2022;
+`arXiv:2106.01734v5` (*Logical Methods in Computer Science*, Vol. 18, Issue 3, Paper 20, 2022;
 DOI: https://doi.org/10.46298/lmcs-18(3:20)2022).
 
 ## Formalization Notes
 
 The notes below record mathematically substantive discrepancies identified in the compiled LaTeX source
-of Andrej Bauer, *Instance reducibility and Weihrauch degrees* (`arXiv:2106.01734v2`).
+of Andrej Bauer, *Instance reducibility and Weihrauch degrees* (`arXiv:2106.01734v5`).
 
 ### 1. Section 4.3, Item 2 (`examples.tex`, lines 93–96): Characterization of `(φ, ∇ℕ) ≤_I (ψ, N)`
 
 - **Source location**: Section 4.3 (*Reductions to and from non-modest degrees*), item 2
-  (``, `examples.tex`, lines 94–96 of `arXiv:2106.01734v2`).
+  (``, `examples.tex`, lines 94–96 of `arXiv:2106.01734v5`).
 - **Source statement**: After correctly characterizing `(φ, ∇ℕ) ≤_I (ψ, N)` by the existence of
   `ℓ₂ ∈ A'` and `n ∈ ℕ` such that `ℓ₂ ⊩ ψ(n) ⇒ φ(m)` for all `m ∈ ℕ`, line 96 states:
   > *"This case is somewhat pathological, as it happens precisely when `ψ ≡_I ⊤⊤` or `φ ≡_I ⊤_1`."*
@@ -50,7 +52,7 @@ of Andrej Bauer, *Instance reducibility and Weihrauch degrees* (`arXiv:2106.0173
 - **Title**: *Instance reducibility and Weihrauch degrees*
 - **Author(s)**: Andrej Bauer
 - **Copyright**: Copyright © 2022 Andrej Bauer (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.01734 (`arXiv:2106.01734v2`); DOI:
+- **Source**: https://arxiv.org/abs/2106.01734 (`arXiv:2106.01734v5`); DOI:
   https://doi.org/10.46298/lmcs-18(3:20)2022; *Logical Methods in Computer Science*, Vol. 18,
   Issue 3, Paper 20 (2022).
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
@@ -65,7 +67,7 @@ of Andrej Bauer, *Instance reducibility and Weihrauch degrees* (`arXiv:2106.0173
 ## Scope
 
 All definitions, constructions, lemmas, propositions, theorems, corollaries, and examples from
-Sections 1–4 of `arXiv:2106.01734v2` (`introduction.tex`, `reducibility.tex`, `realizability.tex`,
+Sections 1–4 of `arXiv:2106.01734v5` (`introduction.tex`, `reducibility.tex`, `realizability.tex`,
 and `examples.tex`) are formalized inside `namespace Papers.arxiv_2106_01734` and verified under
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no megatheorems or
 unproved conjecture hypotheses. All core Section 1–2 constructions and theorems avoid

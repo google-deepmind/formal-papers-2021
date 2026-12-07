@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Reinhard Diestel, Christian Elbracht, Joshua Erde, and Maximilian Teegen,
-"Duality and tangles of set separations", arXiv:2109.08398 (arXiv:2109.08398v1),
+"Duality and tangles of set separations", arXiv:2109.08398 (arXiv:2109.08398v2),
 https://arxiv.org/abs/2109.08398. Original paper copyright (c) 2021 the author(s),
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -13,10 +13,10 @@ public import PaperLib.Combinatorics.SeparationSystem.SetSeparation
 public import Mathlib.Combinatorics.SimpleGraph.Maps
 
 /-!
-# Duality of Set Partitions and Set Separations (`arXiv:2109.08398v1`, Section 3)
+# Duality of Set Partitions and Set Separations (`arXiv:2109.08398v2`, Section 3)
 
 Formalizes Section 3 (`SetPartitions`, Subsections 3.1–3.3) of Diestel, Elbracht, Erde, and
-Teegen (*Duality and tangles of set separations*, `arXiv:2109.08398v1`):
+Teegen (*Duality and tangles of set separations*, `arXiv:2109.08398v2`):
 
 - **Subsection 3.1 (`example`)**: For a bipartite graph `G : SimpleGraph (X ⊕ Y)` (i.e.,
   `G ≤ completeBipartiteGraph X Y`), the oriented vertex-neighborhood partitions
@@ -58,7 +58,7 @@ Teegen (*Duality and tangles of set separations*, `arXiv:2109.08398v1`):
 
 ## Source correspondence
 
-- `DualityASS.tex` (`arXiv:2109.08398v1`, Section 3):
+- `DualityASS.tex` (`arXiv:2109.08398v2`, Section 3):
   - Subsection 3.1 (``, formula `(*)`): `leftNeighborPartition`,
     `rightNeighborPartition`, `mem_rightNeighborPartition_iff_mem_leftNeighborPartition`,
     `leftDualPartitions`, `rightDualPartitions`.

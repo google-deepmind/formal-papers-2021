@@ -19,7 +19,7 @@ import Mathlib.LinearAlgebra.Vandermonde
 # $(p, q)$-Deformed Generalized Stirling Numbers of the Second Kind
 
 Formalizes Section 2 (Proposition 2.1) and Section 3.1 of Lahcen Oussi, *$(p, q)$-analogues of
-the generalized Touchard polynomials and Stirling numbers* (`arXiv:2106.12935v1`,
+the generalized Touchard polynomials and Stirling numbers* (`arXiv:2106.12935v2`,
 `main.tex`), under standard Lean axioms.
 
 ## Main declarations

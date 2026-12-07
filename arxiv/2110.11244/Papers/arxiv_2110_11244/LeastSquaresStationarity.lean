@@ -36,15 +36,15 @@ both variable-`Q` and PQ-bus networks.
 
 Anchored to `arXiv:2110.11244` (`arXiv:2110.11244`, `v1`):
 
-- `Methodology.tex` (``, ``–``,
-  lines 33, 58): first-order stationarity conditions of the least-squares TPIA Lagrangian.
+- `Methodology.tex` (lines 33, 58): first-order stationarity conditions of the least-squares TPIA
+  Lagrangian.
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Optimization
 open scoped Topology BigOperators Matrix
@@ -58,7 +58,7 @@ variable {ι : Type*} [Fintype ι]
 
 /-- Network-variable KKT stationarity equations `(8c)`–`(8e)` for `(vR, vI, q)` with dual
 variables `(lamR, lamI)`. -/
-def IsNetworkStationary (net : ACNetwork ι) (vR vI q lamR lamI : ι → ℝ) : Prop :=
+@[expose] def IsNetworkStationary (net : ACNetwork ι) (vR vI q lamR lamI : ι → ℝ) : Prop :=
   nonlinearCurrentRealDerivQ vR vI * lamR + nonlinearCurrentImagDerivQ vR vI * lamI = 0 ∧
   net.conductance.transpose *ᵥ lamR + nonlinearCurrentRealDerivVR net.activePower vR vI q * lamR +
     net.susceptance.transpose *ᵥ lamI +
@@ -81,7 +81,7 @@ theorem isNetworkStationary_def (net : ACNetwork ι) (vR vI q lamR lamI : ι →
          net.conductance.transpose *ᵥ lamI +
          nonlinearCurrentImagDerivVI net.activePower vR vI q * lamI = 0) := rfl
 
-@[simp, grind =] theorem isNetworkStationary_iff (net : ACNetwork ι)
+@[grind =] theorem isNetworkStationary_iff (net : ACNetwork ι)
     (vR vI q lamR lamI : ι → ℝ) :
     IsNetworkStationary net vR vI q lamR lamI ↔
       nonlinearCurrentRealDerivQ vR vI * lamR + nonlinearCurrentImagDerivQ vR vI * lamI = 0 ∧
@@ -105,13 +105,13 @@ theorem isNetworkStationary_iff_matrix [DecidableEq ι] (net : ACNetwork ι)
       (-net.susceptance.transpose + nonlinearCurrentRealJacVI net.activePower vR vI q) *ᵥ lamR +
         (net.conductance.transpose + nonlinearCurrentImagJacVI net.activePower vR vI q) *ᵥ lamI =
           0 := by
-  simp only [isNetworkStationary_iff, Matrix.add_mulVec, Matrix.neg_mulVec,
+  simp only [isNetworkStationary_iff net, Matrix.add_mulVec, Matrix.neg_mulVec,
     nonlinearCurrentRealJacQ_mulVec, nonlinearCurrentImagJacQ_mulVec,
     nonlinearCurrentRealJacVR_mulVec, nonlinearCurrentImagJacVR_mulVec,
     nonlinearCurrentRealJacVI_mulVec, nonlinearCurrentImagJacVI_mulVec, add_assoc]
 
 /-- PQ-bus network stationarity equations `(8d)`–`(8e)` at fixed `q = net.reactivePower`. -/
-def IsPQNetworkStationary (net : ACNetwork ι) (vR vI lamR lamI : ι → ℝ) : Prop :=
+@[expose] def IsPQNetworkStationary (net : ACNetwork ι) (vR vI lamR lamI : ι → ℝ) : Prop :=
   net.conductance.transpose *ᵥ lamR +
     nonlinearCurrentRealDerivVR net.activePower vR vI net.reactivePower * lamR +
     net.susceptance.transpose *ᵥ lamI +
@@ -133,7 +133,7 @@ theorem isPQNetworkStationary_def (net : ACNetwork ι) (vR vI lamR lamI : ι →
         net.conductance.transpose *ᵥ lamI +
         nonlinearCurrentImagDerivVI net.activePower vR vI net.reactivePower * lamI = 0) := rfl
 
-@[simp, grind =] theorem isPQNetworkStationary_iff (net : ACNetwork ι)
+@[grind =] theorem isPQNetworkStationary_iff (net : ACNetwork ι)
     (vR vI lamR lamI : ι → ℝ) :
     IsPQNetworkStationary net vR vI lamR lamI ↔
       net.conductance.transpose *ᵥ lamR +
@@ -158,7 +158,7 @@ theorem isPQNetworkStationary_iff_matrix [DecidableEq ι] (net : ACNetwork ι)
           nonlinearCurrentRealJacVI net.activePower vR vI net.reactivePower) *ᵥ lamR +
         (net.conductance.transpose +
           nonlinearCurrentImagJacVI net.activePower vR vI net.reactivePower) *ᵥ lamI = 0 := by
-  simp only [isPQNetworkStationary_iff, Matrix.add_mulVec, Matrix.neg_mulVec,
+  simp only [isPQNetworkStationary_iff net, Matrix.add_mulVec, Matrix.neg_mulVec,
     nonlinearCurrentRealJacVR_mulVec, nonlinearCurrentImagJacVR_mulVec,
     nonlinearCurrentRealJacVI_mulVec, nonlinearCurrentImagJacVI_mulVec, add_assoc]
 

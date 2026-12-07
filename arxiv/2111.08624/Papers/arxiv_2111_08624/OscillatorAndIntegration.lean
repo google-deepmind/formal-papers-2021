@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Antonios Mitsopoulos, Michael Tsamparlis,
-   "Integrable time-dependent central potentials", arXiv:2111.08624 (v1),
+   "Integrable time-dependent central potentials", arXiv:2111.08624 (v2),
    https://arxiv.org/abs/2111.08624, DOI: https://doi.org/10.1016/j.physleta.2021.127825.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -26,7 +26,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 # Time-Dependent Oscillator, Case a Integration, and Yukawa / Interatomic Potentials
 
 Formalization of Subsections 3.1 (`sec.app1`, `osc.1`–`osc.5`), 3.3 (`sec.app4`, `eq.cl3`–`eq.cl4`),
-and 3.6 (`sec.app6`, `eq.Y1`, `eq.A1`, `eq.R1`–`eq.R6`) of `arXiv:2111.08624v1`:
+and 3.6 (`sec.app6`, `eq.Y1`, `eq.A1`, `eq.R1`–`eq.R6`) of `arXiv:2111.08624v2`:
 
 1. **Time-dependent oscillator (`sec.app1`, `osc.1`–`osc.5`)**:
    - Case a specialization ($g = 0$, $L_3 = 0$, implying constant angle $\theta$ along connected
@@ -80,7 +80,7 @@ and 3.6 (`sec.app6`, `eq.Y1`, `eq.A1`, `eq.R1`–`eq.R6`) of `arXiv:2111.08624v1
 
 ## Formalization Notes
 
-* **Missing parentheses in `eq.cl3` (`arXiv:2111.08624v1`)**: `eq.cl3` is printed as
+* **Missing parentheses in `eq.cl3` (`arXiv:2111.08624v2`)**: `eq.cl3` is printed as
   $r(t) = g_2 \int \frac{I - g}{g_2^2}\,dt + c$ instead of
   $r(t) = g_2 \left(\int \frac{I - g}{g_2^2}\,dt + c\right)$. Since integrating
   $\frac{d}{dt}(r / g_2) = (I - g) / g_2^2$ yields $r / g_2 = \int (I - g)/g_2^2\,dt + c$,

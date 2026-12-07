@@ -569,7 +569,7 @@ lemma totalLeaves_def {D C : ℕ} (E : CategoricalTreeEnsemble D C) :
 theorem acrossTreeVariance_nonneg {D C : ℕ} (E : CategoricalTreeEnsemble D C)
     (p : Fin D → StdSimplex ℝ≥0 (Fin C)) :
     0 ≤ E.acrossTreeVariance p := by
-  rw [acrossTreeVariance_def]
+  rw [E.acrossTreeVariance_def]
   exact mul_nonneg (inv_nonneg.mpr (Nat.cast_nonneg _)) (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _)
 
 /-- **Main Golem identity for categorical tree ensembles**: under independent categorical simplex

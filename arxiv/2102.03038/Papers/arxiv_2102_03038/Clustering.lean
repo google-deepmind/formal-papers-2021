@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Guillermo Gallego and Gerardo Berbeglia, "Bounds and Heuristics for Multi-Product Personalized
-Pricing", arXiv:2102.03038 (v1), https://arxiv.org/abs/2102.03038. Original paper copyright (c)
+Pricing", arXiv:2102.03038 (v2), https://arxiv.org/abs/2102.03038. Original paper copyright (c)
 2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -16,7 +16,7 @@ public import Papers.arxiv_2102_03038.Factors
 
 Formalization of Section 3 (``, lines 198–224) of Guillermo Gallego and
 Gerardo Berbeglia, "Bounds and Heuristics for Multi-Product Personalized Pricing"
-(`arXiv:2102.03038v1`):
+(`arXiv:2102.03038v2`):
 
 1. **Cluster-restricted profit functionals, spread, and per-cluster robust factor**:
    cluster weight `clusterSegmentWeight`, cluster personalized profit `clusterPersonalizedProfit`,
@@ -78,7 +78,7 @@ Gerardo Berbeglia, "Bounds and Heuristics for Multi-Product Personalized Pricing
 
 ## Source correspondence
 
-- `PPV9.tex` (`arXiv:2102.03038v1`), Section 3
+- `PPV9.tex` (`arXiv:2102.03038v2`), Section 3
   (``, lines 198–224):
   - Cluster single-factor pricing and cluster robust factor (lines 200–203):
     `clusterPersonalizedProfit`, `clusterSingleFactorProfit`, `clusterBoundFactor`,

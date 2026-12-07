@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sarth Chavan,
-   "An elementary proof of Ramanujan's identity for odd zeta values", arXiv:2104.13223v1
+   "An elementary proof of Ramanujan's identity for odd zeta values", arXiv:2104.13223v4
    (2021-04-26), https://arxiv.org/abs/2104.13223. Original paper copyright (c) 2021 Sarth Chavan,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -19,7 +19,7 @@ import Papers.arxiv_2104_13223.BernoulliConvolution
 
 This module formalizes Proposition `` (Eq. ``, lines 223–228)
 and its Section 3 derivation (lines 256–309) in Sarth Chavan, *An elementary proof of Ramanujan's
-identity for odd zeta values* (`arXiv:2104.13223v1`, `2021-04-26`,
+identity for odd zeta values* (`arXiv:2104.13223v4`, `2021-04-26`,
 `main.tex`), establishing Lerch's identity
 $$\sum_{n=1}^\infty \frac{\coth(\pi n)}{n^{4m+3}} =
   2^{4m+2} \pi^{4m+3} \sum_{k=0}^{2m+2} \frac{(-1)^{k+1} B_{2k} B_{4m+4-2k}}{(2k)! (4m+4-2k)!}$$

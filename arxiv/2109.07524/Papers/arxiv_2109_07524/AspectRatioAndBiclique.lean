@@ -242,8 +242,7 @@ def BicliqueInstance.coverSize (inst : BicliqueInstance nS nT) : ℕ :=
   (inst.cliques.map fun b => b.P.card + b.Q.card).sum
 
 theorem BicliqueInstance.coverSize_eq (inst : BicliqueInstance nS nT) :
-    inst.coverSize = (inst.cliques.map fun b => b.P.card + b.Q.card).sum := by
-  rfl
+    inst.coverSize = (inst.cliques.map fun b => b.P.card + b.Q.card).sum := by rfl
 
 /-- Edge indicator `G_𝒞 : LeftV nS nT × RightV nS nT → Bool` induced by a `BicliqueInstance`. -/
 def BicliqueInstance.graph (inst : BicliqueInstance nS nT) :
@@ -256,21 +255,23 @@ def BicliqueInstance.graph (inst : BicliqueInstance nS nT) :
 @[simp]
 theorem BicliqueInstance.graph_inl_inl (inst : BicliqueInstance nS nT) (u : Fin nS) (v : Fin nT) :
     inst.graph (Sum.inl u, Sum.inl v) = true ↔ ∃ b ∈ inst.cliques, u ∈ b.P ∧ v ∈ b.Q := by
-  simp [BicliqueInstance.graph]
+  change (inst.cliques.any fun b => decide (u ∈ b.P ∧ v ∈ b.Q)) = true ↔ _
+  simp
 
 @[simp]
 theorem BicliqueInstance.graph_inr_inr (inst : BicliqueInstance nS nT) (v : Fin nT) (u : Fin nS) :
-    inst.graph (Sum.inr v, Sum.inr u) = true := by
-  rfl
+    inst.graph (Sum.inr v, Sum.inr u) = true := by rfl
 
 @[simp]
 theorem BicliqueInstance.graph_inl_inr (inst : BicliqueInstance nS nT) (u u' : Fin nS) :
     inst.graph (Sum.inl u, Sum.inr u') = true ↔ u = u' := by
+  cases inst
   simp [BicliqueInstance.graph]
 
 @[simp]
 theorem BicliqueInstance.graph_inr_inl (inst : BicliqueInstance nS nT) (v' v : Fin nT) :
     inst.graph (Sum.inr v', Sum.inl v) = true ↔ v' = v := by
+  cases inst
   simp [BicliqueInstance.graph]
 
 /-- Every edge of `inst.graph` is an edge of `reductionGraph nS nT`. -/
@@ -358,29 +359,39 @@ def BicliqueInstance.natCost (inst : BicliqueInstance nS nT) :
   | (Sum.inl u, Sum.inr _) => inst.wE2 u
   | (Sum.inr _, Sum.inl v) => inst.wE3 v
 
+@[simp]
+theorem minBicliqueWeight_nil (u : Fin nS) (v : Fin nT) (fallback : ℕ) :
+    minBicliqueWeight u v fallback [] = fallback := by rfl
+
+theorem minBicliqueWeight_cons (u : Fin nS) (v : Fin nT) (fallback : ℕ)
+    (b : Biclique nS nT) (bs : List (Biclique nS nT)) :
+    minBicliqueWeight u v fallback (b :: bs) =
+      let rest := minBicliqueWeight u v fallback bs
+      if u ∈ b.P ∧ v ∈ b.Q then min b.weight rest else rest := by rfl
+
+theorem BicliqueInstance.natCost_inl_inl (inst : BicliqueInstance nS nT) (u : Fin nS)
+    (v : Fin nT) :
+    inst.natCost (Sum.inl u, Sum.inl v) = minBicliqueWeight u v inst.wMax inst.cliques := by rfl
+
 /-- Integer edge weight `c : LeftV nS nT × RightV nS nT → ℤ` of a `BicliqueInstance`. -/
 def BicliqueInstance.cost (inst : BicliqueInstance nS nT) (e : LeftV nS nT × RightV nS nT) : ℤ :=
   (inst.natCost e : ℤ)
 
 theorem BicliqueInstance.cost_eq_natCost (inst : BicliqueInstance nS nT)
     (e : LeftV nS nT × RightV nS nT) :
-    inst.cost e = (inst.natCost e : ℤ) := by
-  rfl
+    inst.cost e = (inst.natCost e : ℤ) := by rfl
 
 @[simp]
 theorem BicliqueInstance.cost_inr_inr (inst : BicliqueInstance nS nT) (v : Fin nT) (u : Fin nS) :
-    inst.cost (Sum.inr v, Sum.inr u) = (inst.wE1 : ℤ) := by
-  rfl
+    inst.cost (Sum.inr v, Sum.inr u) = (inst.wE1 : ℤ) := by rfl
 
 @[simp]
 theorem BicliqueInstance.cost_inl_inr (inst : BicliqueInstance nS nT) (u u' : Fin nS) :
-    inst.cost (Sum.inl u, Sum.inr u') = (inst.wE2 u : ℤ) := by
-  rfl
+    inst.cost (Sum.inl u, Sum.inr u') = (inst.wE2 u : ℤ) := by rfl
 
 @[simp]
 theorem BicliqueInstance.cost_inr_inl (inst : BicliqueInstance nS nT) (v' v : Fin nT) :
-    inst.cost (Sum.inr v', Sum.inl v) = (inst.wE3 v : ℤ) := by
-  rfl
+    inst.cost (Sum.inr v', Sum.inl v) = (inst.wE3 v : ℤ) := by rfl
 
 theorem BicliqueInstance.natCost_inl_inl_le (inst : BicliqueInstance nS nT)
     {b : Biclique nS nT} (hb : b ∈ inst.cliques) {u : Fin nS} {v : Fin nT}
@@ -449,7 +460,8 @@ def BicliqueInstance.scaleShift (inst : BicliqueInstance nS nT) (factor shift : 
 /-- `scaleShift` preserves the bi-clique cover size exactly. -/
 theorem BicliqueInstance.coverSize_scaleShift (inst : BicliqueInstance nS nT) (factor shift : ℕ) :
     (inst.scaleShift factor shift).coverSize = inst.coverSize := by
-  simp [BicliqueInstance.coverSize, BicliqueInstance.scaleShift, List.map_map, Function.comp_def]
+  change ((inst.cliques.map _).map _).sum = (inst.cliques.map fun b => b.P.card + b.Q.card).sum
+  simp [List.map_map, Function.comp_def]
 
 /-- `scaleShift` preserves the underlying graph exactly. -/
 theorem BicliqueInstance.graph_scaleShift (inst : BicliqueInstance nS nT) (factor shift : ℕ)
@@ -783,13 +795,13 @@ private theorem scaleBicliques_weight_le {s : Fin nS → Point2D} {t : Fin nT �
   refine max_le (by simp [gridWMax]) ?_
   exact Nat.ceil_le.mpr htot
 
-/-- **Constructive Planar Dyadic-Grid Bi-Clique Instance** (`main.tex:682, 725`):
-builds a `BicliqueInstance nS nT` directly from the planar points `(s, t)`, the 2-approximation
-cost `C > 0`, and accuracy parameter `q ≥ 1`. -/
-noncomputable def gridBicliqueInstance (hnS : 0 < nS) (hnT : 0 < nT)
+/-- **Constructive Planar Dyadic-Grid Bi-Clique Instance** (`main.tex:682, 725`)
+parameterized by 2-approximation cost `C > 0` and precomputed nearest-neighbor weights
+`e2w, e3w`. -/
+noncomputable def gridBicliqueInstanceOf (hnS : 0 < nS) (hnT : 0 < nT)
     (s : Fin nS → Point2D) (t : Fin nT → Point2D) (q : ℕ) (hq : 1 ≤ q)
-    (hC : 0 < twoApproxCost hnS hnT s t) : BicliqueInstance nS nT :=
-  let C := twoApproxCost hnS hnT s t
+    (C : ℝ) (hC : 0 < C) (e2w : Fin nS → ℝ) (e3w : Fin nT → ℝ) :
+    BicliqueInstance nS nT :=
   let α := gridAlpha nS nT q C
   let L := gridNumScales nS nT q
   let cliques : List (Biclique nS nT) :=
@@ -797,12 +809,10 @@ noncomputable def gridBicliqueInstance (hnS : 0 < nS) (hnT : 0 < nT)
   { cliques := cliques
     wE1 := 1
     wE1_pos := Nat.zero_lt_one
-    wE2 := fun u =>
-      min (gridWMax nS nT q) (max 1 (Nat.ceil (α * nnIdxDist hnT t (s u))))
+    wE2 := fun u => min (gridWMax nS nT q) (max 1 (Nat.ceil (α * e2w u)))
     wE2_pos := fun _ =>
       lt_min (by simp [gridWMax]) (lt_of_lt_of_le Nat.zero_lt_one (le_max_left _ _))
-    wE3 := fun v =>
-      min (gridWMax nS nT q) (max 1 (Nat.ceil (α * nnIdxDist hnS s (t v))))
+    wE3 := fun v => min (gridWMax nS nT q) (max 1 (Nat.ceil (α * e3w v)))
     wE3_pos := fun _ =>
       lt_min (by simp [gridWMax]) (lt_of_lt_of_le Nat.zero_lt_one (le_max_left _ _))
     wMax := gridWMax nS nT q
@@ -814,12 +824,112 @@ noncomputable def gridBicliqueInstance (hnS : 0 < nS) (hnT : 0 < nT)
     wE2_le := fun _ => min_le_left _ _
     wE3_le := fun _ => min_le_left _ _ }
 
+/-- **Constructive Planar Dyadic-Grid Bi-Clique Instance** (`main.tex:682, 725`):
+builds a `BicliqueInstance nS nT` directly from the planar points `(s, t)`, the 2-approximation
+cost `C > 0`, and accuracy parameter `q ≥ 1`. -/
+noncomputable def gridBicliqueInstance (hnS : 0 < nS) (hnT : 0 < nT)
+    (s : Fin nS → Point2D) (t : Fin nT → Point2D) (q : ℕ) (hq : 1 ≤ q)
+    (hC : 0 < twoApproxCost hnS hnT s t) : BicliqueInstance nS nT :=
+  gridBicliqueInstanceOf hnS hnT s t q hq (twoApproxCost hnS hnT s t) hC
+    (fun u => nnIdxDist hnT t (s u)) (fun v => nnIdxDist hnS s (t v))
+
+theorem gridBicliqueInstance_eq_of (hnS : 0 < nS) (hnT : 0 < nT)
+    (s : Fin nS → Point2D) (t : Fin nT → Point2D) (q : ℕ) (hq : 1 ≤ q)
+    (hC : 0 < twoApproxCost hnS hnT s t) :
+    gridBicliqueInstance hnS hnT s t q hq hC =
+      gridBicliqueInstanceOf hnS hnT s t q hq (twoApproxCost hnS hnT s t) hC
+        (fun u => nnIdxDist hnT t (s u)) (fun v => nnIdxDist hnS s (t v)) := by
+  rfl
+
+/-- Maximum integer weight parameter of `gridBicliqueInstanceOf`. -/
+theorem gridBicliqueInstanceOf_wMax (hnS : 0 < nS) (hnT : 0 < nT)
+    (s : Fin nS → Point2D) (t : Fin nT → Point2D) (q : ℕ) (hq : 1 ≤ q)
+    (C : ℝ) (hC : 0 < C) (e2w : Fin nS → ℝ) (e3w : Fin nT → ℝ) :
+    (gridBicliqueInstanceOf hnS hnT s t q hq C hC e2w e3w).wMax = 52 * q * (nS + nT) + 2 := by
+  rfl
+
 /-- Maximum integer weight parameter of `gridBicliqueInstance`. -/
 theorem gridBicliqueInstance_wMax (hnS : 0 < nS) (hnT : 0 < nT)
     (s : Fin nS → Point2D) (t : Fin nT → Point2D) (q : ℕ) (hq : 1 ≤ q)
     (hC : 0 < twoApproxCost hnS hnT s t) :
     (gridBicliqueInstance hnS hnT s t q hq hC).wMax = 52 * q * (nS + nT) + 2 := by
   rfl
+
+theorem gridNumScales_eq (nS nT q : ℕ) :
+    gridNumScales nS nT q = Nat.log 2 (4 * q * (nS + nT)) + 1 := by rfl
+
+theorem gridWMax_eq (nS nT q : ℕ) :
+    gridWMax nS nT q = 52 * q * (nS + nT) + 2 := by rfl
+
+theorem scaleBicliques_eq (s : Fin nS → Point2D) (t : Fin nT → Point2D)
+    (α : ℝ) (q k : ℕ) :
+    scaleBicliques s t α q k =
+      let δ := gridDelta α q k
+      let cellsS : Finset (ℤ × ℤ) := Finset.univ.image fun u => gridCell δ (s u)
+      let cellsT : Finset (ℤ × ℤ) := Finset.univ.image fun v => gridCell δ (t v)
+      let pairs : Finset ((ℤ × ℤ) × (ℤ × ℤ)) :=
+        (cellsS ×ˢ cellsT).filter fun p => (p.1.1 - p.2.1, p.1.2 - p.2.2) ∈ offsetBox q
+      pairs.toList.map fun p =>
+        let P := Finset.univ.filter fun u => gridCell δ (s u) = p.1
+        let Q := Finset.univ.filter fun v => gridCell δ (t v) = p.2
+        let w := max 1 (Nat.ceil (α * dist (gridCenter δ p.1) (gridCenter δ p.2) +
+          (2 : ℝ) ^ k / (2 * (q : ℝ))))
+        ⟨P, Q, w, lt_of_lt_of_le Nat.zero_lt_one (le_max_left _ _)⟩ := by
+  rfl
+
+theorem gridBicliqueInstanceOf_cliques (hnS : 0 < nS) (hnT : 0 < nT)
+    (s : Fin nS → Point2D) (t : Fin nT → Point2D) (q : ℕ) (hq : 1 ≤ q)
+    (C : ℝ) (hC : 0 < C) (e2w : Fin nS → ℝ) (e3w : Fin nT → ℝ) :
+    (gridBicliqueInstanceOf hnS hnT s t q hq C hC e2w e3w).cliques =
+      (List.range (gridNumScales nS nT q + 1)).flatMap
+        (fun k => scaleBicliques s t (gridAlpha nS nT q C) q k) := by
+  rfl
+
+theorem gridBicliqueInstance_cliques (hnS : 0 < nS) (hnT : 0 < nT)
+    (s : Fin nS → Point2D) (t : Fin nT → Point2D) (q : ℕ) (hq : 1 ≤ q)
+    (hC : 0 < twoApproxCost hnS hnT s t) :
+    (gridBicliqueInstance hnS hnT s t q hq hC).cliques =
+      (List.range (gridNumScales nS nT q + 1)).flatMap
+        (fun k => scaleBicliques s t (gridAlpha nS nT q (twoApproxCost hnS hnT s t)) q k) := by
+  rfl
+
+theorem gridBicliqueInstanceOf_wE1 (hnS : 0 < nS) (hnT : 0 < nT)
+    (s : Fin nS → Point2D) (t : Fin nT → Point2D) (q : ℕ) (hq : 1 ≤ q)
+    (C : ℝ) (hC : 0 < C) (e2w : Fin nS → ℝ) (e3w : Fin nT → ℝ) :
+    (gridBicliqueInstanceOf hnS hnT s t q hq C hC e2w e3w).wE1 = 1 := by rfl
+
+theorem gridBicliqueInstanceOf_wE2 (hnS : 0 < nS) (hnT : 0 < nT)
+    (s : Fin nS → Point2D) (t : Fin nT → Point2D) (q : ℕ) (hq : 1 ≤ q)
+    (C : ℝ) (hC : 0 < C) (e2w : Fin nS → ℝ) (e3w : Fin nT → ℝ) (u : Fin nS) :
+    (gridBicliqueInstanceOf hnS hnT s t q hq C hC e2w e3w).wE2 u =
+      min (gridWMax nS nT q) (max 1 (Nat.ceil (gridAlpha nS nT q C * e2w u))) := by rfl
+
+theorem gridBicliqueInstanceOf_wE3 (hnS : 0 < nS) (hnT : 0 < nT)
+    (s : Fin nS → Point2D) (t : Fin nT → Point2D) (q : ℕ) (hq : 1 ≤ q)
+    (C : ℝ) (hC : 0 < C) (e2w : Fin nS → ℝ) (e3w : Fin nT → ℝ) (v : Fin nT) :
+    (gridBicliqueInstanceOf hnS hnT s t q hq C hC e2w e3w).wE3 v =
+      min (gridWMax nS nT q) (max 1 (Nat.ceil (gridAlpha nS nT q C * e3w v))) := by rfl
+
+theorem gridBicliqueInstance_wE1 (hnS : 0 < nS) (hnT : 0 < nT)
+    (s : Fin nS → Point2D) (t : Fin nT → Point2D) (q : ℕ) (hq : 1 ≤ q)
+    (hC : 0 < twoApproxCost hnS hnT s t) :
+    (gridBicliqueInstance hnS hnT s t q hq hC).wE1 = 1 := by rfl
+
+theorem gridBicliqueInstance_wE2 (hnS : 0 < nS) (hnT : 0 < nT)
+    (s : Fin nS → Point2D) (t : Fin nT → Point2D) (q : ℕ) (hq : 1 ≤ q)
+    (hC : 0 < twoApproxCost hnS hnT s t) (u : Fin nS) :
+    (gridBicliqueInstance hnS hnT s t q hq hC).wE2 u =
+      min (gridWMax nS nT q)
+        (max 1 (Nat.ceil (gridAlpha nS nT q (twoApproxCost hnS hnT s t) *
+          nnIdxDist hnT t (s u)))) := by rfl
+
+theorem gridBicliqueInstance_wE3 (hnS : 0 < nS) (hnT : 0 < nT)
+    (s : Fin nS → Point2D) (t : Fin nT → Point2D) (q : ℕ) (hq : 1 ≤ q)
+    (hC : 0 < twoApproxCost hnS hnT s t) (v : Fin nT) :
+    (gridBicliqueInstance hnS hnT s t q hq hC).wE3 v =
+      min (gridWMax nS nT q)
+        (max 1 (Nat.ceil (gridAlpha nS nT q (twoApproxCost hnS hnT s t) *
+          nnIdxDist hnS s (t v)))) := by rfl
 
 private theorem sum_map_flatMap {α β : Type*} (l : List α) (f : α → List β) (g : β → ℕ) :
     ((l.flatMap f).map g).sum = (l.map fun a => ((f a).map g).sum).sum := by
@@ -829,16 +939,16 @@ private theorem sum_map_flatMap {α β : Type*} (l : List α) (f : α → List �
 
 /-- **Exact bi-clique cover size bound**:
 `coverSize ≤ (24 q + 1)² · (nS + nT) · (⌊log₂(4 q (nS + nT))⌋ + 2) = O((1/ε²) n log(n/ε))`. -/
-theorem gridBicliqueInstance_coverSize_le (hnS : 0 < nS) (hnT : 0 < nT)
+theorem gridBicliqueInstanceOf_coverSize_le (hnS : 0 < nS) (hnT : 0 < nT)
     (s : Fin nS → Point2D) (t : Fin nT → Point2D) (q : ℕ) (hq : 1 ≤ q)
-    (hC : 0 < twoApproxCost hnS hnT s t) :
-    (gridBicliqueInstance hnS hnT s t q hq hC).coverSize ≤
+    (C : ℝ) (hC : 0 < C) (e2w : Fin nS → ℝ) (e3w : Fin nT → ℝ) :
+    (gridBicliqueInstanceOf hnS hnT s t q hq C hC e2w e3w).coverSize ≤
       (24 * q + 1) ^ 2 * (nS + nT) * (Nat.log 2 (4 * q * (nS + nT)) + 2) := by
   rw [BicliqueInstance.coverSize_eq]
-  dsimp only [gridBicliqueInstance]
+  dsimp only [gridBicliqueInstanceOf]
   rw [sum_map_flatMap]
   have hle : ∀ x ∈ (List.range (gridNumScales nS nT q + 1)).map
-      (fun k => ((scaleBicliques s t (gridAlpha nS nT q (twoApproxCost hnS hnT s t)) q k).map
+      (fun k => ((scaleBicliques s t (gridAlpha nS nT q C) q k).map
         fun b => b.P.card + b.Q.card).sum),
       x ≤ (24 * q + 1) ^ 2 * (nS + nT) := by
     intro x hx
@@ -847,25 +957,58 @@ theorem gridBicliqueInstance_coverSize_le (hnS : 0 < nS) (hnT : 0 < nT)
   have hsum := List.sum_le_length_nsmul _ ((24 * q + 1) ^ 2 * (nS + nT)) hle
   simp only [List.length_map, List.length_range, smul_eq_mul, gridNumScales] at hsum
   calc ((List.range (gridNumScales nS nT q + 1)).map
-          (fun k => ((scaleBicliques s t (gridAlpha nS nT q (twoApproxCost hnS hnT s t)) q k).map
+          (fun k => ((scaleBicliques s t (gridAlpha nS nT q C) q k).map
             fun b => b.P.card + b.Q.card).sum)).sum
       ≤ (Nat.log 2 (4 * q * (nS + nT)) + 1 + 1) * ((24 * q + 1) ^ 2 * (nS + nT)) := hsum
     _ = (24 * q + 1) ^ 2 * (nS + nT) * (Nat.log 2 (4 * q * (nS + nT)) + 2) := by ring
 
-/-- **Lower-bound soundness**: for every edge `e` of `gridBicliqueInstance`, its unscaled weight
-`(inst.cost e : ℝ) / α` is at least the true reduction cost `reductionCost e` (never
-underestimates true distances in `I`). -/
-theorem gridBicliqueInstance_sound (hnS : 0 < nS) (hnT : 0 < nT)
+theorem gridBicliqueInstance_coverSize_le (hnS : 0 < nS) (hnT : 0 < nT)
     (s : Fin nS → Point2D) (t : Fin nT → Point2D) (q : ℕ) (hq : 1 ≤ q)
-    (hC : 0 < twoApproxCost hnS hnT s t)
+    (hC : 0 < twoApproxCost hnS hnT s t) :
+    (gridBicliqueInstance hnS hnT s t q hq hC).coverSize ≤
+      (24 * q + 1) ^ 2 * (nS + nT) * (Nat.log 2 (4 * q * (nS + nT)) + 2) :=
+  gridBicliqueInstanceOf_coverSize_le hnS hnT s t q hq _ hC _ _
+
+private theorem nnIdxDist_left_le_reductionOptCost {nS nT : ℕ} (hnS : 0 < nS) (hnT : 0 < nT)
+    (s : Fin nS → Point2D) (t : Fin nT → Point2D) (u : Fin nS) :
+    nnIdxDist hnT t (s u) ≤ reductionOptCost hnS hnT s t := by
+  obtain ⟨Mstar, hMstar, hcost⟩ := exists_m2mIdx_eq_optCost hnS hnT s t
+  rw [← m2mIdxOptCost_eq_reductionOptCost, ← hcost]
+  obtain ⟨v, hv⟩ := (isManyToManyIdx_iff.mp hMstar).1 u
+  have hsingle : dist (s u) (t v) ≤ m2mIdxCost s t Mstar := by
+    rw [m2mIdxCost_eq_sum]
+    simpa using Finset.single_le_sum (f := fun e : Fin nS × Fin nT => dist (s e.1) (t e.2))
+      (fun _ _ => dist_nonneg) hv
+  exact (nnIdxDist_le_dist hnT t (s u) v).trans hsingle
+
+private theorem nnIdxDist_right_le_reductionOptCost {nS nT : ℕ} (hnS : 0 < nS) (hnT : 0 < nT)
+    (s : Fin nS → Point2D) (t : Fin nT → Point2D) (v : Fin nT) :
+    nnIdxDist hnS s (t v) ≤ reductionOptCost hnS hnT s t := by
+  obtain ⟨Mstar, hMstar, hcost⟩ := exists_m2mIdx_eq_optCost hnS hnT s t
+  rw [← m2mIdxOptCost_eq_reductionOptCost, ← hcost]
+  obtain ⟨u, hu⟩ := (isManyToManyIdx_iff.mp hMstar).2 v
+  have hsingle : dist (s u) (t v) ≤ m2mIdxCost s t Mstar := by
+    rw [m2mIdxCost_eq_sum]
+    simpa using Finset.single_le_sum (f := fun e : Fin nS × Fin nT => dist (s e.1) (t e.2))
+      (fun _ _ => dist_nonneg) hu
+  rw [dist_comm] at hsingle
+  exact (nnIdxDist_le_dist hnS s (t v) u).trans hsingle
+
+/-- **Lower-bound soundness** for `gridBicliqueInstanceOf`: every edge's unscaled weight is at
+least its true reduction cost. -/
+theorem gridBicliqueInstanceOf_sound (hnS : 0 < nS) (hnT : 0 < nT)
+    (s : Fin nS → Point2D) (t : Fin nT → Point2D) (q : ℕ) (hq : 1 ≤ q)
+    (C : ℝ) (hC : 0 < C) (e2w : Fin nS → ℝ) (e3w : Fin nT → ℝ)
+    (hOPT : reductionOptCost hnS hnT s t ≤ C)
+    (he2 : ∀ u, e2w u = nnIdxDist hnT t (s u))
+    (he3 : ∀ v, e3w v = nnIdxDist hnS s (t v))
     {e : LeftV nS nT × RightV nS nT}
-    (he : (gridBicliqueInstance hnS hnT s t q hq hC).graph e = true) :
-    let α := gridAlpha nS nT q (twoApproxCost hnS hnT s t)
+    (he : (gridBicliqueInstanceOf hnS hnT s t q hq C hC e2w e3w).graph e = true) :
+    let α := gridAlpha nS nT q C
     reductionCost hnS hnT s t e ≤
-      ((gridBicliqueInstance hnS hnT s t q hq hC).cost e : ℝ) / α := by
+      ((gridBicliqueInstanceOf hnS hnT s t q hq C hC e2w e3w).cost e : ℝ) / α := by
   classical
   intro α
-  set C := twoApproxCost hnS hnT s t
   have hα : 0 < α := by
     have hqp : (0 : ℝ) < q := by exact_mod_cast (by omega : 0 < q)
     have hnp : (0 : ℝ) < (nS + nT : ℕ) := by exact_mod_cast (by omega : 0 < nS + nT)
@@ -873,7 +1016,7 @@ theorem gridBicliqueInstance_sound (hnS : 0 < nS) (hnT : 0 < nT)
   rw [le_div_iff₀ hα, BicliqueInstance.cost_eq_natCost, Int.cast_natCast]
   rcases e with ⟨u | v, v' | u'⟩
   · obtain ⟨b, hb, hu, hv, hEq⟩ :=
-      (gridBicliqueInstance hnS hnT s t q hq hC).exists_biclique_eq_natCost he
+      (gridBicliqueInstanceOf hnS hnT s t q hq C hC e2w e3w).exists_biclique_eq_natCost he
     rw [hEq]
     obtain ⟨k, _, hbk⟩ := List.mem_flatMap.mp hb
     simp only [scaleBicliques, List.mem_map] at hbk
@@ -917,16 +1060,12 @@ theorem gridBicliqueInstance_sound (hnS : 0 < nS) (hnT : 0 < nT)
         exact_mod_cast le_max_right 1 _
       exact (Nat.le_ceil _).trans hle1
     simpa [reductionCost_inl_inl] using hbound.trans hceil
-  · -- E₂ edge: nnIdxDist ≤ C so α * nnIdxDist ≤ 4 q n < gridWMax.
-    have hnn_le_C : nnIdxDist hnT t (s u) ≤ C := by
-      have hmem := mem_twoApproxMatchingIdx_left hnS hnT s t u
-      have hs := Finset.single_le_sum (f := fun e : Fin nS × Fin nT => dist (s e.1) (t e.2))
-        (fun _ _ => dist_nonneg) hmem
-      simpa [C, twoApproxCost, m2mIdxCost_eq_sum, nnIdxDist_eq_dist] using hs
+  · have hnn_le_C : nnIdxDist hnT t (s u) ≤ C :=
+      (nnIdxDist_left_le_reductionOptCost hnS hnT s t u).trans hOPT
     have hαnn_le : α * nnIdxDist hnT t (s u) ≤ (gridWMax nS nT q : ℝ) := by
       have h1 : α * nnIdxDist hnT t (s u) ≤ α * C := mul_le_mul_of_nonneg_left hnn_le_C hα.le
       have h2 : α * C = 4 * (q : ℝ) * ((nS + nT : ℕ) : ℝ) := by
-        dsimp only [α, gridAlpha, C]; field_simp [hC.ne']
+        dsimp only [α, gridAlpha]; field_simp [hC.ne']
       simp only [gridWMax]
       push_cast at h2 ⊢
       have hqn : (0 : ℝ) ≤ (q : ℝ) * ((nS : ℝ) + (nT : ℝ)) := by positivity
@@ -935,23 +1074,19 @@ theorem gridBicliqueInstance_sound (hnS : 0 < nS) (hnT : 0 < nT)
         max 1 (Nat.ceil (α * nnIdxDist hnT t (s u))) :=
       min_eq_right (max_le (by simp [gridWMax]) (Nat.ceil_le.mpr hαnn_le))
     change reductionCost hnS hnT s t (Sum.inl u, Sum.inr u') * α ≤
-      ((min (gridWMax nS nT q) (max 1 (Nat.ceil (α * nnIdxDist hnT t (s u)))) : ℕ) : ℝ)
-    rw [reductionCost_inl_inr, hmin_eq]
+      ((min (gridWMax nS nT q) (max 1 (Nat.ceil (α * e2w u))) : ℕ) : ℝ)
+    rw [he2 u, reductionCost_inl_inr, hmin_eq]
     have hceil := Nat.le_ceil (α * nnIdxDist hnT t (s u))
     have hmax : (Nat.ceil (α * nnIdxDist hnT t (s u)) : ℝ) ≤
         ((max 1 (Nat.ceil (α * nnIdxDist hnT t (s u))) : ℕ) : ℝ) := by
       exact_mod_cast le_max_right 1 _
     linarith
-  · -- E₃ edge: symmetrically nnIdxDist ≤ C.
-    have hnn_le_C : nnIdxDist hnS s (t v') ≤ C := by
-      have hmem := mem_twoApproxMatchingIdx_right hnS hnT s t v'
-      have hs := Finset.single_le_sum (f := fun e : Fin nS × Fin nT => dist (s e.1) (t e.2))
-        (fun _ _ => dist_nonneg) hmem
-      simpa [C, twoApproxCost, m2mIdxCost_eq_sum, nnIdxDist_eq_dist, dist_comm] using hs
+  · have hnn_le_C : nnIdxDist hnS s (t v') ≤ C :=
+      (nnIdxDist_right_le_reductionOptCost hnS hnT s t v').trans hOPT
     have hαnn_le : α * nnIdxDist hnS s (t v') ≤ (gridWMax nS nT q : ℝ) := by
       have h1 : α * nnIdxDist hnS s (t v') ≤ α * C := mul_le_mul_of_nonneg_left hnn_le_C hα.le
       have h2 : α * C = 4 * (q : ℝ) * ((nS + nT : ℕ) : ℝ) := by
-        dsimp only [α, gridAlpha, C]; field_simp [hC.ne']
+        dsimp only [α, gridAlpha]; field_simp [hC.ne']
       simp only [gridWMax]
       push_cast at h2 ⊢
       have hqn : (0 : ℝ) ≤ (q : ℝ) * ((nS : ℝ) + (nT : ℝ)) := by positivity
@@ -959,25 +1094,45 @@ theorem gridBicliqueInstance_sound (hnS : 0 < nS) (hnT : 0 < nT)
     have hmin_eq : min (gridWMax nS nT q) (max 1 (Nat.ceil (α * nnIdxDist hnS s (t v')))) =
         max 1 (Nat.ceil (α * nnIdxDist hnS s (t v'))) :=
       min_eq_right (max_le (by simp [gridWMax]) (Nat.ceil_le.mpr hαnn_le))
-    change reductionCost hnS hnT s t (Sum.inr v, Sum.inl v') * α ≤
-      ((min (gridWMax nS nT q) (max 1 (Nat.ceil (α * nnIdxDist hnS s (t v')))) : ℕ) : ℝ)
-    rw [reductionCost_inr_inl, hmin_eq]
-    have hceil := Nat.le_ceil (α * nnIdxDist hnS s (t v'))
-    have hmax : (Nat.ceil (α * nnIdxDist hnS s (t v')) : ℝ) ≤
-        ((max 1 (Nat.ceil (α * nnIdxDist hnS s (t v'))) : ℕ) : ℝ) := by
+    have hvv' : v = v' := (reductionGraph_inr_inl nS nT v v').mp
+      ((gridBicliqueInstanceOf hnS hnT s t q hq C hC e2w e3w).graph_imp_reductionGraph he)
+    subst hvv'
+    change reductionCost hnS hnT s t (Sum.inr v, Sum.inl v) * α ≤
+      ((min (gridWMax nS nT q) (max 1 (Nat.ceil (α * e3w v))) : ℕ) : ℝ)
+    rw [he3 v, reductionCost_inr_inl, hmin_eq]
+    have hceil := Nat.le_ceil (α * nnIdxDist hnS s (t v))
+    have hmax : (Nat.ceil (α * nnIdxDist hnS s (t v)) : ℝ) ≤
+        ((max 1 (Nat.ceil (α * nnIdxDist hnS s (t v))) : ℕ) : ℝ) := by
       exact_mod_cast le_max_right 1 _
     linarith
-  · simp [BicliqueInstance.natCost, gridBicliqueInstance]
+  · simp [BicliqueInstance.natCost, gridBicliqueInstanceOf]
 
-/-- **Approximation guarantee on `gridBicliqueInstance`**: any optimal perfect matching `M*` of
-`I` is a valid perfect matching of `gridBicliqueInstance` with unscaled cost at most
-`(1 + 2 / q) * OPT`, and consequently **every** minimum-cost perfect matching `M` of
-`gridBicliqueInstance` is a `(1 + 2 / q)`-approximate perfect matching of `I`! -/
-theorem gridBicliqueInstance_approx_opt (hnS : 0 < nS) (hnT : 0 < nT)
+/-- **Lower-bound soundness**: for every edge `e` of `gridBicliqueInstance`, its unscaled weight
+`(inst.cost e : ℝ) / α` is at least the true reduction cost `reductionCost e` (never
+underestimates true distances in `I`). -/
+theorem gridBicliqueInstance_sound (hnS : 0 < nS) (hnT : 0 < nT)
     (s : Fin nS → Point2D) (t : Fin nT → Point2D) (q : ℕ) (hq : 1 ≤ q)
-    (hC : 0 < twoApproxCost hnS hnT s t) :
-    let inst := gridBicliqueInstance hnS hnT s t q hq hC
+    (hC : 0 < twoApproxCost hnS hnT s t)
+    {e : LeftV nS nT × RightV nS nT}
+    (he : (gridBicliqueInstance hnS hnT s t q hq hC).graph e = true) :
     let α := gridAlpha nS nT q (twoApproxCost hnS hnT s t)
+    reductionCost hnS hnT s t e ≤
+      ((gridBicliqueInstance hnS hnT s t q hq hC).cost e : ℝ) / α :=
+  gridBicliqueInstanceOf_sound hnS hnT s t q hq (twoApproxCost hnS hnT s t) hC _ _
+    (twoApproxCost_bounds hnS hnT s t).1 (fun _ => rfl) (fun _ => rfl) he
+
+/-- **Approximation guarantee on `gridBicliqueInstanceOf`**: for any `C > 0` with
+`OPT ≤ C ≤ 2 * OPT` and exact nearest-neighbor weights `e2w, e3w`, every minimum-cost perfect
+matching of `gridBicliqueInstanceOf` is a `(1 + 2 / q)`-approximate perfect matching of `I`. -/
+theorem gridBicliqueInstanceOf_approx_opt (hnS : 0 < nS) (hnT : 0 < nT)
+    (s : Fin nS → Point2D) (t : Fin nT → Point2D) (q : ℕ) (hq : 1 ≤ q)
+    (C : ℝ) (hC : 0 < C) (e2w : Fin nS → ℝ) (e3w : Fin nT → ℝ)
+    (hOPT_le : reductionOptCost hnS hnT s t ≤ C)
+    (hC_le : C ≤ 2 * reductionOptCost hnS hnT s t)
+    (he2 : ∀ u, e2w u = nnIdxDist hnT t (s u))
+    (he3 : ∀ v, e3w v = nnIdxDist hnS s (t v)) :
+    let inst := gridBicliqueInstanceOf hnS hnT s t q hq C hC e2w e3w
+    let α := gridAlpha nS nT q C
     (∃ Mstar, IsPerfectMatching inst.graph Mstar ∧
       ((matchingCost inst.cost Mstar : ℤ) : ℝ) / α ≤
         (1 + 2 / (q : ℝ)) * reductionOptCost hnS hnT s t) ∧
@@ -987,17 +1142,13 @@ theorem gridBicliqueInstance_approx_opt (hnS : 0 < nS) (hnT : 0 < nT)
         (1 + 2 / (q : ℝ)) * reductionOptCost hnS hnT s t) := by
   classical
   intro inst α
-  set C := twoApproxCost hnS hnT s t
   set OPT := reductionOptCost hnS hnT s t
-  have hbounds := twoApproxCost_bounds hnS hnT s t
   have hα : 0 < α := by
     have hqp : (0 : ℝ) < q := by exact_mod_cast (by omega : 0 < q)
     have hnp : (0 : ℝ) < (nS + nT : ℕ) := by exact_mod_cast (by omega : 0 < nS + nT)
     exact div_pos (by positivity) hC
   have hαC : α * C = 4 * (q : ℝ) * ((nS + nT : ℕ) : ℝ) := by
-    dsimp only [α, gridAlpha, C]; field_simp [hC.ne']
-  -- Step 1: Show every edge e of I with cost ≤ C is in inst.graph with
-  -- (inst.natCost e : ℝ) ≤ (1 + 1/q) * (α * c e) + 2.
+    dsimp only [α, gridAlpha]; field_simp [hC.ne']
   have hedge_approx : ∀ e : LeftV nS nT × RightV nS nT,
       reductionGraph nS nT e = true →
       reductionCost hnS hnT s t e ≤ C →
@@ -1005,8 +1156,7 @@ theorem gridBicliqueInstance_approx_opt (hnS : 0 < nS) (hnT : 0 < nT)
         (inst.natCost e : ℝ) ≤ (1 + 1 / (q : ℝ)) * (α * reductionCost hnS hnT s t e) + 2 := by
     intro e hG heC
     rcases e with ⟨u | v, v' | u'⟩
-    · -- E₀ edge: choose dyadic scale k = 0 if α*d < 1, else k = Nat.log 2 ⌊α*d⌋.
-      rw [reductionCost_inl_inl] at heC ⊢
+    · rw [reductionCost_inl_inl] at heC ⊢
       set d := dist (s u) (t v')
       have hd_nn : 0 ≤ d := dist_nonneg
       have hαd_le : α * d ≤ 4 * (q : ℝ) * ((nS + nT : ℕ) : ℝ) := by
@@ -1043,7 +1193,6 @@ theorem gridBicliqueInstance_approx_opt (hnS : 0 < nS) (hnT : 0 < nT)
           have hpow := Nat.pow_log_le_self 2 hfl_ne
           have hpow' : ((2 : ℝ) ^ Nat.log 2 ⌊α * d⌋₊) ≤ (⌊α * d⌋₊ : ℝ) := by exact_mod_cast hpow
           exact (hpow'.trans (Nat.floor_le (by positivity))).trans (le_max_right _ _)
-      -- Show cell(s u) and cell(t v') differ by at most 12 q in each coordinate.
       let δ := gridDelta α q k
       have hδ : 0 < δ := by
         have hqp : (0 : ℝ) < q := by exact_mod_cast (by omega : 0 < q)
@@ -1060,7 +1209,6 @@ theorem gridBicliqueInstance_approx_opt (hnS : 0 < nS) (hnT : 0 < nT)
           (gridCell δ (s u)).2 - (gridCell δ (t v')).2) ∈ offsetBox q := by
         rw [mem_offsetBox_iff]
         exact ⟨hbox_raw.1.trans (by push_cast; omega), hbox_raw.2.trans (by push_cast; omega)⟩
-      -- Exhibit the bi-clique at scale k containing (u, v').
       have hmem_pair : (gridCell δ (s u), gridCell δ (t v')) ∈
           ((Finset.univ.image fun a : Fin nS => gridCell δ (s a)) ×ˢ
             (Finset.univ.image fun b : Fin nT => gridCell δ (t b))).filter
@@ -1083,7 +1231,6 @@ theorem gridBicliqueInstance_approx_opt (hnS : 0 < nS) (hnT : 0 < nT)
       refine ⟨(inst.graph_inl_inl u v').mpr ⟨b0, hb0_mem, hu_b0, hv_b0⟩, ?_⟩
       have hcost_le : (inst.natCost (Sum.inl u, Sum.inl v') : ℝ) ≤ (b0.weight : ℝ) := by
         exact_mod_cast inst.natCost_inl_inl_le hb0_mem hu_b0 hv_b0
-      -- Bound b0.weight using triangle inequality + h2k_lower.
       have htri_c : dist (gridCenter δ (gridCell δ (s u))) (gridCenter δ (gridCell δ (t v'))) ≤
           d + 2 * δ := by
         have ht1 := dist_triangle (gridCenter δ (gridCell δ (s u))) (s u) (t v')
@@ -1131,13 +1278,12 @@ theorem gridBicliqueInstance_approx_opt (hnS : 0 < nS) (hnT : 0 < nT)
         have hnn : 0 ≤ (1 + 1 / (q : ℝ)) * (α * d) := by positivity
         linarith
       exact hcost_le.trans hb0_le
-    · -- E₂ edge.
-      have hu : u = u' := (reductionGraph_inl_inr nS nT u u').mp hG
+    · have hu : u = u' := (reductionGraph_inl_inr nS nT u u').mp hG
       refine ⟨(inst.graph_inl_inr u u').mpr hu, ?_⟩
       have h1 : (inst.natCost (Sum.inl u, Sum.inr u') : ℝ) ≤
-          ((max 1 (Nat.ceil (α * nnIdxDist hnT t (s u))) : ℕ) : ℝ) := by
+          ((max 1 (Nat.ceil (α * e2w u)) : ℕ) : ℝ) := by
         exact_mod_cast min_le_right _ _
-      rw [Nat.cast_max, Nat.cast_one] at h1
+      rw [he2 u, Nat.cast_max, Nat.cast_one] at h1
       have hceil := (Nat.ceil_lt_add_one (mul_nonneg hα.le (nnIdxDist_nonneg hnT t (s u)))).le
       have hnn : 0 ≤ (1 / (q : ℝ)) * (α * nnIdxDist hnT t (s u)) := by
         have := nnIdxDist_nonneg hnT t (s u); positivity
@@ -1145,24 +1291,22 @@ theorem gridBicliqueInstance_approx_opt (hnS : 0 < nS) (hnT : 0 < nT)
           (1 + 1 / (q : ℝ)) * (α * nnIdxDist hnT t (s u)) + 2 :=
         max_le (by linarith [mul_nonneg hα.le (nnIdxDist_nonneg hnT t (s u))]) (by linarith)
       simpa [reductionCost_inl_inr] using h1.trans h2
-    · -- E₃ edge.
-      have hv : v = v' := (reductionGraph_inr_inl nS nT v v').mp hG
-      refine ⟨(inst.graph_inr_inl v v').mpr hv, ?_⟩
-      have h1 : (inst.natCost (Sum.inr v, Sum.inl v') : ℝ) ≤
-          ((max 1 (Nat.ceil (α * nnIdxDist hnS s (t v'))) : ℕ) : ℝ) := by
+    · have hv : v = v' := (reductionGraph_inr_inl nS nT v v').mp hG
+      subst hv
+      refine ⟨(inst.graph_inr_inl v v).mpr rfl, ?_⟩
+      have h1 : (inst.natCost (Sum.inr v, Sum.inl v) : ℝ) ≤
+          ((max 1 (Nat.ceil (α * e3w v)) : ℕ) : ℝ) := by
         exact_mod_cast min_le_right _ _
-      rw [Nat.cast_max, Nat.cast_one] at h1
-      have hceil := (Nat.ceil_lt_add_one (mul_nonneg hα.le (nnIdxDist_nonneg hnS s (t v')))).le
-      have hnn : 0 ≤ (1 / (q : ℝ)) * (α * nnIdxDist hnS s (t v')) := by
-        have := nnIdxDist_nonneg hnS s (t v'); positivity
-      have h2 : max 1 (Nat.ceil (α * nnIdxDist hnS s (t v')) : ℝ) ≤
-          (1 + 1 / (q : ℝ)) * (α * nnIdxDist hnS s (t v')) + 2 :=
-        max_le (by linarith [mul_nonneg hα.le (nnIdxDist_nonneg hnS s (t v'))]) (by linarith)
+      rw [he3 v, Nat.cast_max, Nat.cast_one] at h1
+      have hceil := (Nat.ceil_lt_add_one (mul_nonneg hα.le (nnIdxDist_nonneg hnS s (t v)))).le
+      have hnn : 0 ≤ (1 / (q : ℝ)) * (α * nnIdxDist hnS s (t v)) := by
+        have := nnIdxDist_nonneg hnS s (t v); positivity
+      have h2 : max 1 (Nat.ceil (α * nnIdxDist hnS s (t v)) : ℝ) ≤
+          (1 + 1 / (q : ℝ)) * (α * nnIdxDist hnS s (t v)) + 2 :=
+        max_le (by linarith [mul_nonneg hα.le (nnIdxDist_nonneg hnS s (t v))]) (by linarith)
       simpa [reductionCost_inr_inl] using h1.trans h2
-    · -- E₁ edge: cost 0 in I, weight 1 in inst.
-      refine ⟨inst.graph_inr_inr v u', ?_⟩
-      simp [inst, gridBicliqueInstance, BicliqueInstance.natCost]
-  -- Step 2: Apply hedge_approx to an optimal perfect matching M* of I.
+    · refine ⟨inst.graph_inr_inr v u', ?_⟩
+      simp [inst, gridBicliqueInstanceOf, BicliqueInstance.natCost]
   obtain ⟨Mstar, hMstar_perf, hMstar_cost⟩ :=
     exists_perfectMatching_eq_reductionOptCost hnS hnT s t
   have hMstar_edge : ∀ e ∈ Mstar,
@@ -1173,7 +1317,7 @@ theorem gridBicliqueInstance_approx_opt (hnS : 0 < nS) (hnT : 0 < nT)
       have hle : reductionCost hnS hnT s t e ≤ matchingCost (reductionCost hnS hnT s t) Mstar := by
         rw [matchingCost]
         exact Finset.single_le_sum (fun x _ => reductionCost_nonneg hnS hnT s t x) he
-      linarith [hbounds.1]
+      linarith [hOPT_le]
     exact hedge_approx e (hMstar_perf.1.1 e he) he_le
   have hMstar_inst : IsPerfectMatching inst.graph Mstar :=
     ⟨⟨fun e he => (hMstar_edge e he).1, hMstar_perf.1.2.1, hMstar_perf.1.2.2⟩,
@@ -1203,9 +1347,9 @@ theorem gridBicliqueInstance_approx_opt (hnS : 0 < nS) (hnT : 0 < nT)
           have hq0 : (q : ℝ) ≠ 0 := by exact_mod_cast (by omega : q ≠ 0)
           have h2n : 2 * ((nS + nT : ℕ) : ℝ) = (1 / (2 * (q : ℝ))) * (α * C) := by
             rw [hαC]; field_simp [hq0]; ring
-          have hC_le : (1 / (2 * (q : ℝ))) * (α * C) ≤ (1 / (q : ℝ)) * (α * OPT) := by
+          have hC_le' : (1 / (2 * (q : ℝ))) * (α * C) ≤ (1 / (q : ℝ)) * (α * OPT) := by
             have hqp : (0 : ℝ) < q := by exact_mod_cast (by omega : 0 < q)
-            have h1 : α * C ≤ α * (2 * OPT) := mul_le_mul_of_nonneg_left hbounds.2 hα.le
+            have h1 : α * C ≤ α * (2 * OPT) := mul_le_mul_of_nonneg_left hC_le hα.le
             have h2 : (1 / (2 * (q : ℝ))) * (α * (2 * OPT)) = (1 / (q : ℝ)) * (α * OPT) := by
               field_simp [hq0]
             calc (1 / (2 * (q : ℝ))) * (α * C)
@@ -1226,12 +1370,32 @@ theorem gridBicliqueInstance_approx_opt (hnS : 0 < nS) (hnT : 0 < nT)
     push_cast
     rw [Finset.sum_div]
     exact Finset.sum_le_sum fun e he =>
-      gridBicliqueInstance_sound hnS hnT s t q hq hC (hM.1.1.1 e he)
+      gridBicliqueInstanceOf_sound hnS hnT s t q hq C hC e2w e3w hOPT_le he2 he3 (hM.1.1.1 e he)
   have hopt_le : ((matchingCost inst.cost M : ℤ) : ℝ) / α ≤
       ((matchingCost inst.cost Mstar : ℤ) : ℝ) / α := by
     apply div_le_div_of_nonneg_right _ hα.le
     exact_mod_cast hM.2 Mstar hMstar_inst
   exact hsound.trans (hopt_le.trans hMstar_bound)
+
+/-- **Approximation guarantee on `gridBicliqueInstance`**: any optimal perfect matching `M*` of
+`I` is a valid perfect matching of `gridBicliqueInstance` with unscaled cost at most
+`(1 + 2 / q) * OPT`, and consequently **every** minimum-cost perfect matching `M` of
+`gridBicliqueInstance` is a `(1 + 2 / q)`-approximate perfect matching of `I`! -/
+theorem gridBicliqueInstance_approx_opt (hnS : 0 < nS) (hnT : 0 < nT)
+    (s : Fin nS → Point2D) (t : Fin nT → Point2D) (q : ℕ) (hq : 1 ≤ q)
+    (hC : 0 < twoApproxCost hnS hnT s t) :
+    let inst := gridBicliqueInstance hnS hnT s t q hq hC
+    let α := gridAlpha nS nT q (twoApproxCost hnS hnT s t)
+    (∃ Mstar, IsPerfectMatching inst.graph Mstar ∧
+      ((matchingCost inst.cost Mstar : ℤ) : ℝ) / α ≤
+        (1 + 2 / (q : ℝ)) * reductionOptCost hnS hnT s t) ∧
+    (∀ M, IsMinCostPerfectMatching inst.graph inst.cost M →
+      IsPerfectMatching (reductionGraph nS nT) M ∧
+      matchingCost (reductionCost hnS hnT s t) M ≤
+        (1 + 2 / (q : ℝ)) * reductionOptCost hnS hnT s t) :=
+  gridBicliqueInstanceOf_approx_opt hnS hnT s t q hq (twoApproxCost hnS hnT s t) hC _ _
+    (twoApproxCost_bounds hnS hnT s t).1 (twoApproxCost_bounds hnS hnT s t).2
+    (fun _ => rfl) (fun _ => rfl)
 
 end DyadicGridCover
 

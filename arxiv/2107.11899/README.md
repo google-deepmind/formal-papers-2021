@@ -1,12 +1,14 @@
-# On characters of wreath products (`arXiv:2107.11899v2`)
+# On characters of wreath products (`arXiv:2107.11899v3`)
 
-Lean 4 formalization of Ron M. Adin and Yuval Roichman, *On characters of wreath products* (`arXiv:2107.11899v2`). All statements and proofs are verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no additional axioms.
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Ron M. Adin and Yuval Roichman, *On characters of wreath products* (`arXiv:2107.11899v3`). All statements and proofs are verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no additional axioms.
 
 ## Formalization Notes
 
 ### 1. Parity of Arbitrary Distinct-Value Transposition Paths on Row-Color Words (Section 3, Observation 3.8)
 
-- **Source location**: `main.tex`, lines 946–949 (`arXiv:2107.11899v2`, Section 3, Observation 3.8).
+- **Source location**: `main.tex`, lines 946–949 (`arXiv:2107.11899v3`, Section 3, Observation 3.8).
 - **Source statement**: Observation 3.8 states that $\mathrm{sign}_r^{(k)}(\lambda) = -1$ if and only if the length of some (equivalently, each) sequence of transpositions switching two distinct values that transforms $a^{(k)}(\lambda)$ into $a^{(k)}(\varnothing)$ is odd.
 - **Note**: When $k > r$, the row-color word $a^{(k)}(\lambda) \in \{0, \dots, r-1\}^k$ necessarily contains repeated entries. In the presence of repeated entries, non-adjacent transpositions of two distinct values can change the inversion count by an even integer rather than an odd integer, so arbitrary distinct-value transposition paths between $a^{(k)}(\lambda)$ and $a^{(k)}(\varnothing)$ do not all have the same length parity.
 - **Concrete counterexample**: For $r = 2$, $\lambda = (3, 1) \vdash 4$ (which has an empty $2$-core), and $k = 3$, one has $a^{(3)}(\lambda) = (1, 0, 0)$, $a^{(3)}(\varnothing) = (0, 1, 0)$, and $\mathrm{sign}_2^{(3)}(\lambda) = -1$. However, $(1, 0, 0) \mapsto (0, 0, 1) \mapsto (0, 1, 0)$ is a valid sequence of $2$ distinct-value transpositions (even length), whereas $(1, 0, 0) \mapsto (0, 1, 0)$ has length $1$ (odd). Formally verified on genuine carriers in `Papers.arxiv_2107_11899.counterexample_distinctSwap_parity` (`Papers/arxiv_2107_11899/RowColorSign.lean`).
@@ -14,21 +16,21 @@ Lean 4 formalization of Ron M. Adin and Yuval Roichman, *On characters of wreath
 
 ### 2. Extension to $n = 0$ (Theorems 3.1 and 4.2)
 
-- Theorems 3.1 and 4.2, stated in `arXiv:2107.11899v2` for a positive integer $n$, also hold identically at $n = 0$ and are formalized for all $n \in \mathbb{N}$.
+- Theorems 3.1 and 4.2, stated in `arXiv:2107.11899v3` for a positive integer $n$, also hold identically at $n = 0$ and are formalized for all $n \in \mathbb{N}$.
 
 ## Source & Attribution
 
 - **Title**: *On characters of wreath products*
 - **Author(s)**: Ron M. Adin, Yuval Roichman
 - **Copyright**: Copyright © 2022 Ron M. Adin, Yuval Roichman (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.11899 (`arXiv:2107.11899v2`); DOI: https://doi.org/10.5070/c62257894; *Combinatorial Theory* 2(2) (2022)
+- **Source**: https://arxiv.org/abs/2107.11899 (`arXiv:2107.11899v3`); DOI: https://doi.org/10.5070/c62257894; *Combinatorial Theory* 2(2) (2022)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Verified**: Every compiled definition, observation, lemma, proposition, theorem, corollary, and concrete example in `main.tex` (`arXiv:2107.11899v2`), including:
+- **Verified**: Every compiled definition, observation, lemma, proposition, theorem, corollary, and concrete example in `main.tex` (`arXiv:2107.11899v3`), including:
   - Theorem 1.1 (`lubeck_prasad_hyperoctahedral_character_identity`, Lübeck–Prasad character identity for the hyperoctahedral group $B_n \cong \mathbb{Z}_2 \wr S_n$).
   - Theorem 2.2 (`TauCeti.WreathProduct.character_spechtKerberFDRepOfSize_cyclic`, Murnaghan–Nakayama rule for $\mathbb{Z}_r \wr S_n$), Observation 2.3 (`isBoundaryPeelingStep_iff_isRimHook`), Example 2.4 (`example_peeling_steps`), Definition 2.5 & Observation 2.6 (`boundaryBalance`, `anchorIndex`, `existsUnique_boundaryBalance_eq_zero`), Definition 2.8 & Remark 2.9 (`phiQuotient`, interlaced $r$-quotient map $\varphi_r$, padding independence, injectivity, cardinality scaling, and peeling bijection), Theorem 2.11 (`character_spechtKerberFDRepOfSize_cyclic_inr_compositionPerm_eq_sum_boundaryPeeling`, boundary-peeling Murnaghan–Nakayama rule), and Example 2.13 (`example_peelingAlgorithm_r3`).
   - Theorem 3.1 (`character_spechtKerberFDRepOfSize_cyclic_eq_rSign_mul_spechtCharValue`, main character identity for $\mathbb{Z}_r \wr S_n$, holding for all $n \in \mathbb{N}$), Observation 3.2 (`getElem_paddedBoundarySeq_betaNumber`), Definition 3.3 (`rowColorSeq`), Lemma 3.5 (`perm_rowColorSeq_of_hasEmptyCore`), Definition 3.7 (`rInvNum`, `rSignK`), Observation 3.8 (repaired parity characterizations `neg_one_pow_eq_of_adjSwapPathLen` and `neg_one_pow_eq_of_swapPathLen_nodup`, together with counterexample `counterexample_distinctSwap_parity` documented in `## Formalization Notes`), Lemma 3.9 (`rSignK_eq_rSign`), and Proposition 3.10 (`onePeelingSign_eq_rSign_mul_rPeelingSign`).

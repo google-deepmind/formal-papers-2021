@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 # Trigonometric Lagrange Interpolation
 
 This module formalizes Subsection 9.2 of Bálint Farkas, Béla Nagy, and Szilárd Gy. Révész,
-*A homeomorphism theorem for sums of translates* (`arXiv:2112.11029v1`) under standard Lean axioms,
+*A homeomorphism theorem for sums of translates* (`arXiv:2112.11029v3`) under standard Lean axioms,
 applying Theorems 9.2 and 9.6 (`abstract_logConcave_interpolation` and
 `abstract_logConcave_interpolation_periodic` in `InterpolationLagrange.lean`) to the
 trigonometric factors `L_k(t) = |sin(a_k * π * t)| ^ ν_k`.

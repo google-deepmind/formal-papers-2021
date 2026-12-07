@@ -24,7 +24,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 This module formalizes the polynomial diminishing step-size analysis and nonlinear sequence
 convergence-rate machinery from Li, Milzarek, and Qiu, *Convergence of Random Reshuffling Under
-The Kurdyka-{\L}ojasiewicz Inequality* (`arXiv:2110.04926v1`), proved under standard Lean axioms.
+The Kurdyka-{\L}ojasiewicz Inequality* (`arXiv:2110.04926v4`), proved under standard Lean axioms.
 
 ## Main declarations
 

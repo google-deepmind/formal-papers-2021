@@ -3,7 +3,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Sahil Gopalkrishna Naik, Edwin Peter Lobo,
    Samrat Sen, Ramkrishna Patra, Mir Alimuddin, Tamal Guha, Some Sankar Bhattacharya, Manik
    Banik, "Composition of multipartite quantum systems: perspective from time-like paradigm",
-   arXiv:2107.08675 (v1), https://arxiv.org/abs/2107.08675. Original paper copyright (c) 2021
+   arXiv:2107.08675 (v2), https://arxiv.org/abs/2107.08675. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 # Square Bit Model and Bipartite PR / HS Compositions
 
 Supplemental section *Time-like paradigm: two different scenarios* (`Manuscript.tex` lines
-637 and 656–680) of Naik *et al.* (`arXiv:2107.08675v1`), formalized under standard Lean axioms:
+637 and 656–680) of Naik *et al.* (`arXiv:2107.08675v2`), formalized under standard Lean axioms:
 
 1. **Single square-bit GPT**: pure states `squareBitPureState`, ray effects `squareBitRayEffect`,
    unit `squareBitUnit`, cone $|x_0| + |x_1| \le x_2$, operational/signaling dimension $2$,
@@ -46,7 +46,7 @@ Supplemental section *Time-like paradigm: two different scenarios* (`Manuscript.
 
 ## Source correspondence
 
-- `Manuscript.tex` (`arXiv:2107.08675v1`):
+- `Manuscript.tex` (`arXiv:2107.08675v2`):
   - Single square-bit model and measurement/signaling dimension $2$ (lines 637, 656–670).
   - Bipartite square-bit compositions (PR and HS models), super-multiplicativity
     $\mathcal{I}(\mathrm{PR}) = 24$, and $\mathcal{I}(\mathrm{HS}) = 16$ (lines 666–680).

@@ -22,7 +22,7 @@ true-time delay (TTD) solution and prior fixed-PS TTD precoding, the antenna-cou
 selection criteria (13)--(14) together with their worst-case and angle-spread reductions, and
 the numerical simulation benchmark witness from Sections V and VI of Dang Qua
 Nguyen and Taejoon Kim, *Joint Delay and Phase Precoding Under True-Time Delay Constraints for
-THz Massive MIMO* (`arXiv:2111.10365v1`), under standard Lean axioms.
+THz Massive MIMO* (`arXiv:2111.10365v4`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -50,7 +50,7 @@ THz Massive MIMO* (`arXiv:2111.10365v1`), under standard Lean axioms.
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2111.10365v1`):
+Corresponds to `main.tex` (`arXiv:2111.10365v4`):
 * Section V: `priorPSPhase`, `priorTTDDelay`, `priorNormDelay`,
   `clippedPriorTTDDelay`, `optTTDDelay_lt_priorTTDDelay`,
   `optTTDDelay_eq_unclipped_of_priorTTDDelay_le`, `hybridArrayGain_opt_eq_subarraySum`,

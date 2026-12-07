@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dragomir Ž. Đoković, "Some new symmetric
-   Hadamard matrices", arXiv:2101.05429 (v1), https://arxiv.org/abs/2101.05429, DOI:
+   Hadamard matrices", arXiv:2101.05429 (v2), https://arxiv.org/abs/2101.05429, DOI:
    https://doi.org/10.31799/1684-8853-2022-2-2-10. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -19,7 +19,7 @@ public import Mathlib.LinearAlgebra.Matrix.Symmetric
 # Goethals–Seidel Difference Families and Hadamard Arrays
 
 This module formalizes the foundational definitions and algebraic constructions from Section 1 of
-Dragomir Ž. Đoković, *"Some new symmetric Hadamard matrices"* (`arXiv:2101.05429v1`):
+Dragomir Ž. Đoković, *"Some new symmetric Hadamard matrices"* (`arXiv:2101.05429v2`):
 
 - `IsDifferenceFamily`: 4-block difference families with parameter set `(v; k₁, k₂, k₃, k₄; λ)` in
   a finite additive group `G`, together with the counting identity `∑ k_i (k_i - 1) = λ(v - 1)`.

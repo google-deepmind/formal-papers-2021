@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Mengmeng Song, Hongying Liu, Yong Xia,
 "On Local Minimizers of Quadratically Constrained Nonconvex Homogeneous Quadratic Optimization
-with at Most Two Constraints", arXiv:2107.05816 (v1), https://arxiv.org/abs/2107.05816.
+with at Most Two Constraints", arXiv:2107.05816 (v2), https://arxiv.org/abs/2107.05816.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -19,7 +19,7 @@ public import Mathlib.Analysis.Matrix.Spectrum
 # Homogenized (TRS) and (GCDT) Counterexamples to Second-Order Necessity
 
 Formalization of the first half of Section 5 of
-`HCDT_20200429.tex` (`arXiv:2107.05816v1`):
+`HCDT_20200429.tex` (`arXiv:2107.05816v2`):
 1. Theorem `\ref{th:trsFL}`: characterization of when homogenized `(TRS)` has a strict global
    minimizer failing the standard second-order sufficient condition
    (`trs_homog_strictGlobalMin_not_ssoc_iff`).
@@ -42,7 +42,7 @@ Formalization of the first half of Section 5 of
 ## Source correspondence & formalization notes
 
 Formalizes Theorem `\ref{th:trsFL}`, Observation 5.2, and Example `\ref{ex:cdt}` in Section 5
-(`arXiv:2107.05816v1`). Note: at `HCDT_20200429.tex:1234`, `q₀(x*) = -13 / 8` rather than `-1`
+(`arXiv:2107.05816v2`). Note: at `HCDT_20200429.tex:1234`, `q₀(x*) = -13 / 8` rather than `-1`
 (omitting `-10 * (1 / 4)² = -5 / 8`); `-13 / 8 > -45 / 8` and non-globality remain valid.
 -/
 

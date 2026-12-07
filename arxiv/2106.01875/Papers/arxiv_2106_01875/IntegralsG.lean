@@ -29,7 +29,7 @@ $J^{\mathrm{G}}(\varepsilon)$ and remainder $R^{\mathrm{G}}(\varepsilon)$, the E
 marginal integral bounds, Lemma 5(ii) (`lemma:integralconvergence`(ii)) establishing
 $J^{\mathrm{G}} < \infty$ in the geometric regime $k < 2 / (3 - \tau)$ with sharpness at
 $k \ge 2 / (3 - \tau)$, and divergence of the literal printed $w_1 w_j$ formula for all $k \ge 3$
-for `arXiv:2106.01875v2` (*Cliques in geometric inhomogeneous random graphs*, R. Michielan,
+for `arXiv:2106.01875v3` (*Cliques in geometric inhomogeneous random graphs*, R. Michielan,
 C. Stegehuis).
 
 ## Main declarations
@@ -45,12 +45,12 @@ C. Stegehuis).
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2106.01875v2`): ``, Section 4.4, and
+`main.tex` (`arXiv:2106.01875v3`): ``, Section 4.4, and
 ``(ii) (``, Parts 1–3).
 
 ## Formalization Notes
 
-In `arXiv:2106.01875v2`, Eq. `\eqref{eq:JG}` (line 237) and Lemma 5(ii) (line 547) print $w_1 w_j$
+In `arXiv:2106.01875v3`, Eq. `\eqref{eq:JG}` (line 237) and Lemma 5(ii) (line 547) print $w_1 w_j$
 in the connection-probability numerator across all pairs $i < j$, whereas Section 4.4
 (lines 765–781) and Lemma 5(ii) Part 1 (line 609) use the pairwise product $w_i w_j$ with $z_1 = 0$.
 `girgJGTypoLintegral_eq_top` proves the literal $w_1 w_j$ integral diverges for all $k \ge 3$ and

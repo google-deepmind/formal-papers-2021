@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2105.13875"
     source_category: "arxiv"
     arxiv: "2105.13875"
+    arxiv_version: "v2"
     submitted_date: "2021-05-28"
     updated_date: "2022-04-10"
     venue: "Int. J. Number Theory, 2022"

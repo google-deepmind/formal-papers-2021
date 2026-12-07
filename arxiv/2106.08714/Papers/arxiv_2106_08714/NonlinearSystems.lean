@@ -23,15 +23,21 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 Formalization of Sections 3.2 and 3.3 of Uwe Naumann, *Numerical Stability of Tangents and
 Adjoints of Implicit Functions* (`arXiv:2106.08714`, v1), covering first-order state-perturbation
 linear deltas, operator-norm and condition-number relative error bounds
-(Eqs. `(3.10)`, `(3.11)`), `C²` nonlinear solver remainder bounds, convex
-unconstrained optimization specializations (Eqs. `(3.12)`, `(3.13)`), and a concrete
-`Fin 2` non-vacuity witness.
+(both in `Matrix.l2CondNumber` and for arbitrary submultiplicative norms via
+`Seminorm`/`AlgebraNorm`, Eqs. `(3.10)`, `(3.11)`), `C²` nonlinear solver remainder bounds,
+convex unconstrained optimization specializations (Eqs. `(3.12)`, `(3.13)`), and a concrete `Fin 2`
+non-vacuity witness.
 
 ## Main declarations
 
 - `symTangentStateLinearDelta`, `symAdjointAuxStateLinearDelta`, `symAdjointStateLinearDelta`,
   `symTangentStateLinearDelta_eq_fderiv`, `symAdjointAuxStateLinearDelta_eq_fderiv`,
   `symAdjointStateLinearDelta_eq_fderiv`.
+- `symTangentStateLinearDelta_relErrorWith_le`, `symAdjointAuxStateLinearDelta_relErrorWith_le`,
+  `symAdjointStateLinearDelta_relErrorWith_le`,
+  `symTangentStateLinearDelta_relErrorWith_le_cond`,
+  `symAdjointAuxStateLinearDelta_relErrorWith_le_cond`,
+  `symAdjointStateLinearDelta_relErrorWith_le_cond`.
 - `symTangentStateLinearDelta_relErrorNorm_le`, `symAdjointAuxStateLinearDelta_relErrorNorm_le`,
   `symAdjointStateLinearDelta_relErrorNorm_le`,
   `symTangentStateLinearDelta_relErrorNorm_le_cond`,
@@ -41,10 +47,16 @@ unconstrained optimization specializations (Eqs. `(3.12)`, `(3.13)`), and a conc
   `symTangent_solver_finite_perturbation_bound`, `symAdjoint_solver_finite_perturbation_bound`.
 - `jacX_gradX_eq_hessXX`, `jacP_gradX_eq_hessXP`, `deltaTanJacX_gradX_eq_deltaTanHessXX`,
   `deltaTanJacP_gradX_eq_deltaTanHessXP`, `deltaAdjJacX_gradX_eq_deltaAdjHessXX`,
-  `deltaAdjJacP_gradX_eq_deltaAdjHessXP`, `objSymTangentStateLinearDelta_relErrorNorm_le`,
+  `deltaAdjJacP_gradX_eq_deltaAdjHessXP`,
+  `objSymTangentStateLinearDelta_relErrorWith_le`,
+  `objSymTangentStateLinearDelta_relErrorWith_le_cond`,
+  `objSymAdjointStateLinearDelta_relErrorWith_le`,
+  `objSymAdjointStateLinearDelta_relErrorWith_le_cond`,
+  `objSymTangentStateLinearDelta_relErrorNorm_le`,
   `objSymTangentStateLinearDelta_relErrorNorm_le_cond`,
   `objSymAdjointStateLinearDelta_relErrorNorm_le`,
-  `objSymAdjointStateLinearDelta_relErrorNorm_le_cond`, `convexObj_stability_witness_fin_two`.
+  `objSymAdjointStateLinearDelta_relErrorNorm_le_cond`,
+  `convexObj_stability_witness_fin_two`.
 
 ## Source correspondence
 
@@ -57,9 +69,10 @@ unconstrained optimization specializations (Eqs. `(3.12)`, `(3.13)`), and a conc
 - Section 3.2, lines 401–405 and 439–446 (`arXiv:2106.08714`, v1): Eqs. `(3.10)` and
   `(3.11)` (and likewise `(3.12)` and `(3.13)` in Section 3.3) are written with `\approx` because in
   general nonlinear systems `‖x‖` and `‖ẋ‖`, `‖z‖`, `‖p̄‖` differ by scale ratios; we prove both
-  unconditional operator-norm bounds (`*_relErrorNorm_le`) and condition-number product bounds
-  (`*_relErrorNorm_le_cond`) under explicit scale-normalization hypotheses (and `m = n` for
-  adjoints).
+  unconditional operator-norm bounds (`*_relErrorNorm_le`, `*_relErrorWith_le`) and
+  condition-number product bounds (`*_relErrorNorm_le_cond`, `*_relErrorWith_le_cond`) under
+  explicit scale-normalization hypotheses (and `m = n` for adjoints), and verify necessity via
+  `erratum_nonlinear_cond_counterexample`.
 -/
 
 public section
@@ -237,38 +250,295 @@ theorem symAdjointStateLinearDelta_eq_fderiv {n m : ℕ}
 
 /-! ### Section 3.2: Nonlinear Tangent & Adjoint Bounds (Eqs. `(3.10)`, `(3.11)`) -/
 
+private noncomputable def l2OpAlgebraNorm (n : ℕ) :
+    AlgebraNorm ℝ (Matrix (Fin n) (Fin n) ℝ) where
+  toFun := norm
+  map_zero' := norm_zero
+  add_le' := norm_add_le
+  neg' := norm_neg
+  mul_le' := norm_mul_le
+  eq_zero_of_map_eq_zero' _ := norm_eq_zero.mp
+  smul' r M := norm_smul r M
+
+/-- Arbitrary submultiplicative-norm unconditional relative error bound for `symTangent`. -/
+theorem symTangentStateLinearDelta_relErrorWith_le {n m : ℕ}
+    (ν : Seminorm ℝ (EuclideanSpace ℝ (Fin n)))
+    (μ : AlgebraNorm ℝ (Matrix (Fin n) (Fin n) ℝ))
+    (hν : ∀ v, ν v = 0 → v = 0)
+    (hcompat : ∀ (M : Matrix (Fin n) (Fin n) ℝ) (v : EuclideanSpace ℝ (Fin n)),
+      ν (M.toEuclideanLin v) ≤ μ M * ν v)
+    (R : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin n))
+    (x : EuclideanSpace ℝ (Fin n)) (p : EuclideanSpace ℝ (Fin m))
+    (pdot : EuclideanSpace ℝ (Fin m)) (dx : EuclideanSpace ℝ (Fin n))
+    (_hdet : (jacX R x p).det ≠ 0)
+    (hxdot : symTangent R x p pdot ≠ 0) (hx : x ≠ 0) :
+    relErrorWith ν (symTangent R x p pdot) (symTangentStateLinearDelta R x p pdot dx) ≤
+      ((μ (jacX R x p)⁻¹ *
+          μ (deltaTanJacX R x p (symTangent R x p pdot) + deltaTanJacP R x p pdot) *
+          ν x) / ν (symTangent R x p pdot)) * relErrorWith ν x dx := by
+  set xdot := symTangent R x p pdot
+  set M := deltaTanJacX R x p xdot + deltaTanJacP R x p pdot
+  have hx_pos : 0 < ν x := lt_of_le_of_ne (apply_nonneg ν x) (fun h ↦ hx (hν x h.symm))
+  have hxdot_pos : 0 < ν xdot :=
+    lt_of_le_of_ne (apply_nonneg ν xdot) (fun h ↦ hxdot (hν xdot h.symm))
+  have hnum : ν (symTangentStateLinearDelta R x p pdot dx) ≤
+      μ (jacX R x p)⁻¹ * μ M * ν dx := by
+    rw [symTangentStateLinearDelta_def, map_neg_eq_map, toEuclideanLin_mul_apply]
+    calc
+      ν ((jacX R x p)⁻¹.toEuclideanLin (M.toEuclideanLin dx)) ≤
+          μ (jacX R x p)⁻¹ * ν (M.toEuclideanLin dx) := hcompat _ _
+      _ ≤ μ (jacX R x p)⁻¹ * (μ M * ν dx) :=
+          mul_le_mul_of_nonneg_left (hcompat M dx) (apply_nonneg μ _)
+      _ = μ (jacX R x p)⁻¹ * μ M * ν dx := by ring
+  rw [relErrorWith_def, relErrorWith_def]
+  have hdiv : ν (symTangentStateLinearDelta R x p pdot dx) / ν xdot ≤
+      (μ (jacX R x p)⁻¹ * μ M * ν dx) / ν xdot :=
+    div_le_div_of_nonneg_right hnum hxdot_pos.le
+  refine hdiv.trans_eq ?_
+  have hx_ne : ν x ≠ 0 := hx_pos.ne'
+  field_simp
+
+/-- Arbitrary submultiplicative-norm condition-number product bound (Eq. `(3.10)`) for
+`symTangent`:
+`relErrorWith ν ẋ Δẋ ≤ condWith μ R_x * condWith μ (ΔṘ_x + ΔṘ_p) * relErrorWith ν x Δx`. -/
+theorem symTangentStateLinearDelta_relErrorWith_le_cond {n m : ℕ}
+    (ν : Seminorm ℝ (EuclideanSpace ℝ (Fin n)))
+    (μ : AlgebraNorm ℝ (Matrix (Fin n) (Fin n) ℝ))
+    (hν : ∀ v, ν v = 0 → v = 0)
+    (hcompat : ∀ (M : Matrix (Fin n) (Fin n) ℝ) (v : EuclideanSpace ℝ (Fin n)),
+      ν (M.toEuclideanLin v) ≤ μ M * ν v)
+    (R : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin n))
+    (x : EuclideanSpace ℝ (Fin n)) (p : EuclideanSpace ℝ (Fin m))
+    (pdot : EuclideanSpace ℝ (Fin m)) (dx : EuclideanSpace ℝ (Fin n))
+    (hdet : (jacX R x p).det ≠ 0)
+    (_hM : IsUnit (deltaTanJacX R x p (symTangent R x p pdot) + deltaTanJacP R x p pdot))
+    (hxdot : symTangent R x p pdot ≠ 0) (hx : x ≠ 0)
+    (hscale : ν x ≤
+      μ (deltaTanJacX R x p (symTangent R x p pdot) + deltaTanJacP R x p pdot)⁻¹ *
+        ν (symTangent R x p pdot) * μ (jacX R x p)) :
+    relErrorWith ν (symTangent R x p pdot) (symTangentStateLinearDelta R x p pdot dx) ≤
+      condWith μ (jacX R x p) *
+        condWith μ (deltaTanJacX R x p (symTangent R x p pdot) + deltaTanJacP R x p pdot) *
+        relErrorWith ν x dx := by
+  set xdot := symTangent R x p pdot
+  set M := deltaTanJacX R x p xdot + deltaTanJacP R x p pdot
+  have hxdot_pos : 0 < ν xdot :=
+    lt_of_le_of_ne (apply_nonneg ν xdot) (fun h ↦ hxdot (hν xdot h.symm))
+  have hcoeff : (μ (jacX R x p)⁻¹ * μ M * ν x) / ν xdot ≤
+      condWith μ (jacX R x p) * condWith μ M := by
+    rw [div_le_iff₀ hxdot_pos, condWith_def, condWith_def]
+    have h1 := mul_le_mul_of_nonneg_left hscale
+      (mul_nonneg (apply_nonneg μ (jacX R x p)⁻¹) (apply_nonneg μ M))
+    linarith [h1]
+  have hbase := symTangentStateLinearDelta_relErrorWith_le
+    ν μ hν hcompat R x p pdot dx hdet hxdot hx
+  exact hbase.trans (mul_le_mul_of_nonneg_right hcoeff (relErrorWith_nonneg ν x dx))
+
+/-- Arbitrary submultiplicative-norm unconditional relative error bound for `symAdjointAux`. -/
+theorem symAdjointAuxStateLinearDelta_relErrorWith_le {n m : ℕ}
+    (ν : Seminorm ℝ (EuclideanSpace ℝ (Fin n)))
+    (μ : AlgebraNorm ℝ (Matrix (Fin n) (Fin n) ℝ))
+    (hν : ∀ v, ν v = 0 → v = 0)
+    (hcompat : ∀ (M : Matrix (Fin n) (Fin n) ℝ) (v : EuclideanSpace ℝ (Fin n)),
+      ν (M.toEuclideanLin v) ≤ μ M * ν v)
+    (R : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin n))
+    (x : EuclideanSpace ℝ (Fin n)) (p : EuclideanSpace ℝ (Fin m))
+    (xbar : EuclideanSpace ℝ (Fin n)) (dx : EuclideanSpace ℝ (Fin n))
+    (_hdet : (jacX R x p).det ≠ 0)
+    (hz : symAdjointAux R x p xbar ≠ 0) (hx : x ≠ 0) :
+    relErrorWith ν (symAdjointAux R x p xbar) (symAdjointAuxStateLinearDelta R x p xbar dx) ≤
+      ((μ ((jacX R x p)ᵀ)⁻¹ * μ (deltaAdjJacX R x p (symAdjointAux R x p xbar)) * ν x) /
+          ν (symAdjointAux R x p xbar)) *
+        relErrorWith ν x dx := by
+  set z := symAdjointAux R x p xbar
+  set Mx := deltaAdjJacX R x p z
+  have hx_pos : 0 < ν x := lt_of_le_of_ne (apply_nonneg ν x) (fun h ↦ hx (hν x h.symm))
+  have hz_pos : 0 < ν z := lt_of_le_of_ne (apply_nonneg ν z) (fun h ↦ hz (hν z h.symm))
+  have hnum : ν (symAdjointAuxStateLinearDelta R x p xbar dx) ≤
+      μ ((jacX R x p)ᵀ)⁻¹ * μ Mx * ν dx := by
+    rw [symAdjointAuxStateLinearDelta_def, map_neg_eq_map, toEuclideanLin_mul_apply]
+    calc
+      ν (((jacX R x p)ᵀ)⁻¹.toEuclideanLin (Mx.toEuclideanLin dx)) ≤
+          μ ((jacX R x p)ᵀ)⁻¹ * ν (Mx.toEuclideanLin dx) := hcompat _ _
+      _ ≤ μ ((jacX R x p)ᵀ)⁻¹ * (μ Mx * ν dx) :=
+          mul_le_mul_of_nonneg_left (hcompat Mx dx) (apply_nonneg μ _)
+      _ = μ ((jacX R x p)ᵀ)⁻¹ * μ Mx * ν dx := by ring
+  rw [relErrorWith_def, relErrorWith_def]
+  have hdiv : ν (symAdjointAuxStateLinearDelta R x p xbar dx) / ν z ≤
+      (μ ((jacX R x p)ᵀ)⁻¹ * μ Mx * ν dx) / ν z :=
+    div_le_div_of_nonneg_right hnum hz_pos.le
+  refine hdiv.trans_eq ?_
+  have hx_ne : ν x ≠ 0 := hx_pos.ne'
+  field_simp
+
+/-- Arbitrary transpose-invariant submultiplicative-norm condition-number product bound
+(line 423 of `paper.tex`) for `symAdjointAux`. -/
+theorem symAdjointAuxStateLinearDelta_relErrorWith_le_cond {n m : ℕ}
+    (ν : Seminorm ℝ (EuclideanSpace ℝ (Fin n)))
+    (μ : AlgebraNorm ℝ (Matrix (Fin n) (Fin n) ℝ))
+    (hν : ∀ v, ν v = 0 → v = 0)
+    (hcompat : ∀ (M : Matrix (Fin n) (Fin n) ℝ) (v : EuclideanSpace ℝ (Fin n)),
+      ν (M.toEuclideanLin v) ≤ μ M * ν v)
+    (htrans : ∀ M : Matrix (Fin n) (Fin n) ℝ, μ Mᵀ = μ M)
+    (R : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin n))
+    (x : EuclideanSpace ℝ (Fin n)) (p : EuclideanSpace ℝ (Fin m))
+    (xbar : EuclideanSpace ℝ (Fin n)) (dx : EuclideanSpace ℝ (Fin n))
+    (hdet : (jacX R x p).det ≠ 0)
+    (_hMx : IsUnit (deltaAdjJacX R x p (symAdjointAux R x p xbar)))
+    (hz : symAdjointAux R x p xbar ≠ 0) (hx : x ≠ 0)
+    (hscale : ν x ≤
+      μ (deltaAdjJacX R x p (symAdjointAux R x p xbar))⁻¹ *
+        ν (symAdjointAux R x p xbar) * μ (jacX R x p)) :
+    relErrorWith ν (symAdjointAux R x p xbar) (symAdjointAuxStateLinearDelta R x p xbar dx) ≤
+      condWith μ (jacX R x p) *
+        condWith μ (deltaAdjJacX R x p (symAdjointAux R x p xbar)) *
+        relErrorWith ν x dx := by
+  set z := symAdjointAux R x p xbar
+  set Mx := deltaAdjJacX R x p z
+  have hz_pos : 0 < ν z := lt_of_le_of_ne (apply_nonneg ν z) (fun h ↦ hz (hν z h.symm))
+  have hinvT : μ ((jacX R x p)ᵀ)⁻¹ = μ (jacX R x p)⁻¹ := by
+    rw [← Matrix.transpose_nonsing_inv (jacX R x p), htrans]
+  have hcoeff : (μ ((jacX R x p)ᵀ)⁻¹ * μ Mx * ν x) / ν z ≤
+      condWith μ (jacX R x p) * condWith μ Mx := by
+    rw [hinvT, div_le_iff₀ hz_pos, condWith_def, condWith_def]
+    have h1 := mul_le_mul_of_nonneg_left hscale
+      (mul_nonneg (apply_nonneg μ (jacX R x p)⁻¹) (apply_nonneg μ Mx))
+    linarith [h1]
+  have hbase := symAdjointAuxStateLinearDelta_relErrorWith_le
+    ν μ hν hcompat R x p xbar dx hdet hz hx
+  exact hbase.trans (mul_le_mul_of_nonneg_right hcoeff (relErrorWith_nonneg ν x dx))
+
+/-- Arbitrary submultiplicative-norm unconditional relative error bound for `symAdjoint` for
+general `(n, m)`. -/
+theorem symAdjointStateLinearDelta_relErrorWith_le {n m : ℕ}
+    (νn : Seminorm ℝ (EuclideanSpace ℝ (Fin n)))
+    (νm : Seminorm ℝ (EuclideanSpace ℝ (Fin m)))
+    (μnn : AlgebraNorm ℝ (Matrix (Fin n) (Fin n) ℝ))
+    (μmn : Seminorm ℝ (Matrix (Fin m) (Fin n) ℝ))
+    (hνn : ∀ v, νn v = 0 → v = 0) (hνm : ∀ v, νm v = 0 → v = 0)
+    (hcompat_nn : ∀ (M : Matrix (Fin n) (Fin n) ℝ) (v : EuclideanSpace ℝ (Fin n)),
+      νn (M.toEuclideanLin v) ≤ μnn M * νn v)
+    (hcompat_mn : ∀ (B : Matrix (Fin m) (Fin n) ℝ) (v : EuclideanSpace ℝ (Fin n)),
+      νm (B.toEuclideanLin v) ≤ μmn B * νn v)
+    (R : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin n))
+    (x : EuclideanSpace ℝ (Fin n)) (p : EuclideanSpace ℝ (Fin m))
+    (xbar : EuclideanSpace ℝ (Fin n)) (dx : EuclideanSpace ℝ (Fin n))
+    (_hdet : (jacX R x p).det ≠ 0)
+    (hpbar : symAdjoint R x p xbar ≠ 0) (hx : x ≠ 0) :
+    relErrorWith νm (symAdjoint R x p xbar) (symAdjointStateLinearDelta R x p xbar dx) ≤
+      (((μmn (deltaAdjJacP R x p (symAdjointAux R x p xbar)) +
+           μmn (jacP R x p)ᵀ * μnn ((jacX R x p)ᵀ)⁻¹ *
+             μnn (deltaAdjJacX R x p (symAdjointAux R x p xbar))) *
+         νn x) / νm (symAdjoint R x p xbar)) * relErrorWith νn x dx := by
+  let z := symAdjointAux R x p xbar
+  let Mp := deltaAdjJacP R x p z
+  let Mx := deltaAdjJacX R x p z
+  have hx_pos : 0 < νn x := lt_of_le_of_ne (apply_nonneg νn x) (fun h ↦ hx (hνn x h.symm))
+  have hpbar_pos : 0 < νm (symAdjoint R x p xbar) :=
+    lt_of_le_of_ne (apply_nonneg νm _) (fun h ↦ hpbar (hνm _ h.symm))
+  have hnum : νm (symAdjointStateLinearDelta R x p xbar dx) ≤
+      (μmn Mp + μmn (jacP R x p)ᵀ * μnn ((jacX R x p)ᵀ)⁻¹ * μnn Mx) * νn dx := by
+    rw [symAdjointStateLinearDelta_def, toEuclideanLin_sub_apply, toEuclideanLin_mul_apply,
+      toEuclideanLin_mul_apply]
+    set v₁ := Mx.toEuclideanLin dx
+    set v₂ := ((jacX R x p)ᵀ)⁻¹.toEuclideanLin v₁
+    have h1 : νn v₁ ≤ μnn Mx * νn dx := hcompat_nn Mx dx
+    have h2 : νn v₂ ≤ μnn ((jacX R x p)ᵀ)⁻¹ * νn v₁ := hcompat_nn _ v₁
+    have h3 : νm ((jacP R x p)ᵀ.toEuclideanLin v₂) ≤ μmn (jacP R x p)ᵀ * νn v₂ := hcompat_mn _ v₂
+    have h4 : νm (Mp.toEuclideanLin dx) ≤ μmn Mp * νn dx := hcompat_mn Mp dx
+    have h12 : μnn ((jacX R x p)ᵀ)⁻¹ * νn v₁ ≤ μnn ((jacX R x p)ᵀ)⁻¹ * (μnn Mx * νn dx) :=
+      mul_le_mul_of_nonneg_left h1 (apply_nonneg μnn _)
+    have h123 : μmn (jacP R x p)ᵀ * νn v₂ ≤
+        μmn (jacP R x p)ᵀ * (μnn ((jacX R x p)ᵀ)⁻¹ * (μnn Mx * νn dx)) :=
+      mul_le_mul_of_nonneg_left (h2.trans h12) (apply_nonneg μmn _)
+    calc
+      νm (Mp.toEuclideanLin dx - (jacP R x p)ᵀ.toEuclideanLin v₂)
+        ≤ νm (Mp.toEuclideanLin dx) + νm ((jacP R x p)ᵀ.toEuclideanLin v₂) :=
+          map_sub_le_add νm _ _
+      _ ≤ μmn Mp * νn dx + μmn (jacP R x p)ᵀ * (μnn ((jacX R x p)ᵀ)⁻¹ * (μnn Mx * νn dx)) :=
+          add_le_add h4 (h3.trans h123)
+      _ = (μmn Mp + μmn (jacP R x p)ᵀ * μnn ((jacX R x p)ᵀ)⁻¹ * μnn Mx) * νn dx := by ring
+  rw [relErrorWith_def, relErrorWith_def]
+  have hdiv : νm (symAdjointStateLinearDelta R x p xbar dx) / νm (symAdjoint R x p xbar) ≤
+      ((μmn Mp + μmn (jacP R x p)ᵀ * μnn ((jacX R x p)ᵀ)⁻¹ * μnn Mx) * νn dx) /
+        νm (symAdjoint R x p xbar) :=
+    div_le_div_of_nonneg_right hnum hpbar_pos.le
+  refine hdiv.trans_eq ?_
+  have hx_ne : νn x ≠ 0 := hx_pos.ne'
+  rw [div_mul_div_comm, mul_right_comm _ (νn x), mul_div_mul_right _ _ hx_ne]
+
+/-- Arbitrary transpose-invariant submultiplicative-norm condition-number product bound
+(Eq. `(3.11)`) for symbolic adjoints of square nonlinear systems (`m = n`). -/
+theorem symAdjointStateLinearDelta_relErrorWith_le_cond {n : ℕ}
+    (ν : Seminorm ℝ (EuclideanSpace ℝ (Fin n)))
+    (μ : AlgebraNorm ℝ (Matrix (Fin n) (Fin n) ℝ))
+    (hν : ∀ v, ν v = 0 → v = 0)
+    (hcompat : ∀ (M : Matrix (Fin n) (Fin n) ℝ) (v : EuclideanSpace ℝ (Fin n)),
+      ν (M.toEuclideanLin v) ≤ μ M * ν v)
+    (htrans : ∀ M : Matrix (Fin n) (Fin n) ℝ, μ Mᵀ = μ M)
+    (R : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))
+    (x p xbar dx : EuclideanSpace ℝ (Fin n))
+    (hdet : (jacX R x p).det ≠ 0)
+    (_hJP : IsUnit (jacP R x p))
+    (_hMx : IsUnit (deltaAdjJacX R x p (symAdjointAux R x p xbar)))
+    (_hMp : IsUnit (deltaAdjJacP R x p (symAdjointAux R x p xbar)))
+    (hpbar : symAdjoint R x p xbar ≠ 0) (hx : x ≠ 0)
+    (hscaleP : ν x ≤
+      μ (deltaAdjJacP R x p (symAdjointAux R x p xbar))⁻¹ * ν (symAdjoint R x p xbar))
+    (hscaleX : ν x ≤
+      μ (jacP R x p)⁻¹ * μ (jacX R x p) *
+        μ (deltaAdjJacX R x p (symAdjointAux R x p xbar))⁻¹ * ν (symAdjoint R x p xbar)) :
+    relErrorWith ν (symAdjoint R x p xbar) (symAdjointStateLinearDelta R x p xbar dx) ≤
+      (condWith μ (deltaAdjJacP R x p (symAdjointAux R x p xbar)) +
+        condWith μ (jacP R x p) * condWith μ (jacX R x p) *
+          condWith μ (deltaAdjJacX R x p (symAdjointAux R x p xbar))) *
+        relErrorWith ν x dx := by
+  let z := symAdjointAux R x p xbar
+  let pbar := symAdjoint R x p xbar
+  let Mx := deltaAdjJacX R x p z
+  let Mp := deltaAdjJacP R x p z
+  have hpbar_pos : 0 < ν pbar :=
+    lt_of_le_of_ne (apply_nonneg ν pbar) (fun h ↦ hpbar (hν pbar h.symm))
+  have hinvT : μ ((jacX R x p)ᵀ)⁻¹ = μ (jacX R x p)⁻¹ := by
+    rw [← Matrix.transpose_nonsing_inv, htrans]
+  have hPT : μ (jacP R x p)ᵀ = μ (jacP R x p) := htrans _
+  have hcoeff :
+      ((μ Mp + μ (jacP R x p)ᵀ * μ ((jacX R x p)ᵀ)⁻¹ * μ Mx) * ν x) / ν pbar ≤
+        condWith μ Mp + condWith μ (jacP R x p) * condWith μ (jacX R x p) * condWith μ Mx := by
+    rw [hinvT, hPT, div_le_iff₀ hpbar_pos, condWith_def, condWith_def, condWith_def, condWith_def]
+    have h1 : μ Mp * ν x ≤ (μ Mp * μ Mp⁻¹) * ν pbar := by
+      have h := mul_le_mul_of_nonneg_left hscaleP (apply_nonneg μ Mp)
+      linarith [h]
+    have h2 : μ (jacP R x p) * μ (jacX R x p)⁻¹ * μ Mx * ν x ≤
+        ((μ (jacP R x p) * μ (jacP R x p)⁻¹) *
+          (μ (jacX R x p) * μ (jacX R x p)⁻¹) * (μ Mx * μ Mx⁻¹)) * ν pbar := by
+      have h := mul_le_mul_of_nonneg_left hscaleX
+        (mul_nonneg (mul_nonneg (apply_nonneg μ (jacP R x p)) (apply_nonneg μ (jacX R x p)⁻¹))
+          (apply_nonneg μ Mx))
+      linarith [h]
+    linarith [h1, h2]
+  have hbase := symAdjointStateLinearDelta_relErrorWith_le
+    ν ν μ μ.toSeminorm hν hν hcompat hcompat R x p xbar dx hdet hpbar hx
+  exact hbase.trans (mul_le_mul_of_nonneg_right hcoeff (relErrorWith_nonneg ν x dx))
+
 /-- Unconditional operator-norm relative error bound for the symbolic tangent `ẋ` under a state
 perturbation `Δx`. -/
 theorem symTangentStateLinearDelta_relErrorNorm_le {n m : ℕ}
     (R : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin n))
     (x : EuclideanSpace ℝ (Fin n)) (p : EuclideanSpace ℝ (Fin m))
     (pdot : EuclideanSpace ℝ (Fin m)) (dx : EuclideanSpace ℝ (Fin n))
-    (_hdet : (jacX R x p).det ≠ 0)
+    (hdet : (jacX R x p).det ≠ 0)
     (hxdot : symTangent R x p pdot ≠ 0) (hx : x ≠ 0) :
     relErrorNorm (symTangent R x p pdot) (symTangentStateLinearDelta R x p pdot dx) ≤
       ((‖(jacX R x p)⁻¹‖ *
           ‖deltaTanJacX R x p (symTangent R x p pdot) + deltaTanJacP R x p pdot‖ *
           ‖x‖) / ‖symTangent R x p pdot‖) * relErrorNorm x dx := by
-  set xdot := symTangent R x p pdot
-  set M := deltaTanJacX R x p xdot + deltaTanJacP R x p pdot
-  have hx_pos : 0 < ‖x‖ := norm_pos_iff.mpr hx
-  have hxdot_pos : 0 < ‖xdot‖ := norm_pos_iff.mpr hxdot
-  have h1 : ‖(jacX R x p)⁻¹.toEuclideanLin (M.toEuclideanLin dx)‖ ≤
-      ‖(jacX R x p)⁻¹‖ * ‖M.toEuclideanLin dx‖ :=
-    (jacX R x p)⁻¹.l2_opNorm_mulVec (M.toEuclideanLin dx)
-  have h2 : ‖(jacX R x p)⁻¹‖ * ‖M.toEuclideanLin dx‖ ≤ ‖(jacX R x p)⁻¹‖ * (‖M‖ * ‖dx‖) :=
-    mul_le_mul_of_nonneg_left (M.l2_opNorm_mulVec dx) (norm_nonneg _)
-  have hnum : ‖symTangentStateLinearDelta R x p pdot dx‖ ≤
-      ‖(jacX R x p)⁻¹‖ * ‖M‖ * ‖dx‖ := by
-    rw [symTangentStateLinearDelta_def, norm_neg, toEuclideanLin_mul_apply]
-    linarith [h1, h2]
-  rw [relErrorNorm_def, relErrorNorm_def]
-  have hdiv : ‖symTangentStateLinearDelta R x p pdot dx‖ / ‖xdot‖ ≤
-      (‖(jacX R x p)⁻¹‖ * ‖M‖ * ‖dx‖) / ‖xdot‖ :=
-    div_le_div_of_nonneg_right hnum hxdot_pos.le
-  refine hdiv.trans_eq ?_
-  have hx_ne : ‖x‖ ≠ 0 := hx_pos.ne'
-  field_simp
+  have h := symTangentStateLinearDelta_relErrorWith_le
+    (normSeminorm ℝ (EuclideanSpace ℝ (Fin n))) (l2OpAlgebraNorm n)
+    (fun _ hv ↦ norm_eq_zero.mp hv) (fun M v ↦ M.l2_opNorm_mulVec v)
+    R x p pdot dx hdet hxdot hx
+  rw [relErrorWith_normSeminorm, relErrorWith_normSeminorm] at h
+  exact h
 
 /-- Unconditional operator-norm relative error bound for the auxiliary adjoint state `z` under a
 state perturbation `Δx`. -/
@@ -276,55 +546,18 @@ theorem symAdjointAuxStateLinearDelta_relErrorNorm_le {n m : ℕ}
     (R : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin n))
     (x : EuclideanSpace ℝ (Fin n)) (p : EuclideanSpace ℝ (Fin m))
     (xbar : EuclideanSpace ℝ (Fin n)) (dx : EuclideanSpace ℝ (Fin n))
-    (_hdet : (jacX R x p).det ≠ 0)
+    (hdet : (jacX R x p).det ≠ 0)
     (hz : symAdjointAux R x p xbar ≠ 0) (hx : x ≠ 0) :
     relErrorNorm (symAdjointAux R x p xbar) (symAdjointAuxStateLinearDelta R x p xbar dx) ≤
       ((‖((jacX R x p)ᵀ)⁻¹‖ *
           ‖deltaAdjJacX R x p (symAdjointAux R x p xbar)‖ *
           ‖x‖) / ‖symAdjointAux R x p xbar‖) * relErrorNorm x dx := by
-  set z := symAdjointAux R x p xbar
-  set Mx := deltaAdjJacX R x p z
-  have hx_pos : 0 < ‖x‖ := norm_pos_iff.mpr hx
-  have hz_pos : 0 < ‖z‖ := norm_pos_iff.mpr hz
-  have h1 : ‖((jacX R x p)ᵀ)⁻¹.toEuclideanLin (Mx.toEuclideanLin dx)‖ ≤
-      ‖((jacX R x p)ᵀ)⁻¹‖ * ‖Mx.toEuclideanLin dx‖ :=
-    ((jacX R x p)ᵀ)⁻¹.l2_opNorm_mulVec (Mx.toEuclideanLin dx)
-  have h2 : ‖((jacX R x p)ᵀ)⁻¹‖ * ‖Mx.toEuclideanLin dx‖ ≤
-      ‖((jacX R x p)ᵀ)⁻¹‖ * (‖Mx‖ * ‖dx‖) :=
-    mul_le_mul_of_nonneg_left (Mx.l2_opNorm_mulVec dx) (norm_nonneg _)
-  have hnum : ‖symAdjointAuxStateLinearDelta R x p xbar dx‖ ≤
-      ‖((jacX R x p)ᵀ)⁻¹‖ * ‖Mx‖ * ‖dx‖ := by
-    rw [symAdjointAuxStateLinearDelta_def, norm_neg, toEuclideanLin_mul_apply]
-    linarith [h1, h2]
-  rw [relErrorNorm_def, relErrorNorm_def]
-  have hdiv : ‖symAdjointAuxStateLinearDelta R x p xbar dx‖ / ‖z‖ ≤
-      (‖((jacX R x p)ᵀ)⁻¹‖ * ‖Mx‖ * ‖dx‖) / ‖z‖ :=
-    div_le_div_of_nonneg_right hnum hz_pos.le
-  refine hdiv.trans_eq ?_
-  have hx_ne : ‖x‖ ≠ 0 := hx_pos.ne'
-  field_simp
-
-private lemma norm_sub_mul3_toEuclideanLin_le {n m : ℕ}
-    (A B : Matrix (Fin m) (Fin n) ℝ) (C D : Matrix (Fin n) (Fin n) ℝ)
-    (dx : EuclideanSpace ℝ (Fin n)) :
-    ‖(A - B * C * D).toEuclideanLin dx‖ ≤ (‖A‖ + ‖B‖ * ‖C‖ * ‖D‖) * ‖dx‖ := by
-  rw [toEuclideanLin_sub_apply, toEuclideanLin_mul_apply, toEuclideanLin_mul_apply]
-  set v₁ : EuclideanSpace ℝ (Fin n) := D.toEuclideanLin dx
-  set v₂ : EuclideanSpace ℝ (Fin n) := C.toEuclideanLin v₁
-  have hD : ‖v₁‖ ≤ ‖D‖ * ‖dx‖ := D.l2_opNorm_mulVec dx
-  have hC : ‖v₂‖ ≤ ‖C‖ * ‖v₁‖ := C.l2_opNorm_mulVec v₁
-  have hB : ‖B.toEuclideanLin v₂‖ ≤ ‖B‖ * ‖v₂‖ := B.l2_opNorm_mulVec v₂
-  have hA : ‖A.toEuclideanLin dx‖ ≤ ‖A‖ * ‖dx‖ := A.l2_opNorm_mulVec dx
-  have hCD : ‖C‖ * ‖v₁‖ ≤ ‖C‖ * (‖D‖ * ‖dx‖) :=
-    mul_le_mul_of_nonneg_left hD (norm_nonneg C)
-  have hBCD : ‖B‖ * ‖v₂‖ ≤ ‖B‖ * (‖C‖ * (‖D‖ * ‖dx‖)) :=
-    mul_le_mul_of_nonneg_left (hC.trans hCD) (norm_nonneg B)
-  calc
-    ‖A.toEuclideanLin dx - B.toEuclideanLin v₂‖
-      ≤ ‖A.toEuclideanLin dx‖ + ‖B.toEuclideanLin v₂‖ := norm_sub_le _ _
-    _ ≤ ‖A‖ * ‖dx‖ + ‖B‖ * (‖C‖ * (‖D‖ * ‖dx‖)) := add_le_add hA (hB.trans hBCD)
-    _ = (‖A‖ + ‖B‖ * ‖C‖ * ‖D‖) * ‖dx‖ := by
-          rw [add_mul, mul_assoc ‖B‖, mul_assoc ‖B‖, mul_assoc ‖C‖]
+  have h := symAdjointAuxStateLinearDelta_relErrorWith_le
+    (normSeminorm ℝ (EuclideanSpace ℝ (Fin n))) (l2OpAlgebraNorm n)
+    (fun _ hv ↦ norm_eq_zero.mp hv) (fun M v ↦ M.l2_opNorm_mulVec v)
+    R x p xbar dx hdet hz hx
+  rw [relErrorWith_normSeminorm, relErrorWith_normSeminorm] at h
+  exact h
 
 /-- Unconditional operator-norm relative error bound for the symbolic adjoint `p̄` under a state
 perturbation `Δx`. -/
@@ -332,33 +565,21 @@ theorem symAdjointStateLinearDelta_relErrorNorm_le {n m : ℕ}
     (R : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin n))
     (x : EuclideanSpace ℝ (Fin n)) (p : EuclideanSpace ℝ (Fin m))
     (xbar : EuclideanSpace ℝ (Fin n)) (dx : EuclideanSpace ℝ (Fin n))
-    (_hdet : (jacX R x p).det ≠ 0)
+    (hdet : (jacX R x p).det ≠ 0)
     (hpbar : symAdjoint R x p xbar ≠ 0) (hx : x ≠ 0) :
     relErrorNorm (symAdjoint R x p xbar) (symAdjointStateLinearDelta R x p xbar dx) ≤
       (((‖deltaAdjJacP R x p (symAdjointAux R x p xbar)‖ +
            ‖(jacP R x p)ᵀ‖ * ‖((jacX R x p)ᵀ)⁻¹‖ *
              ‖deltaAdjJacX R x p (symAdjointAux R x p xbar)‖) *
          ‖x‖) / ‖symAdjoint R x p xbar‖) * relErrorNorm x dx := by
-  have hx_pos : 0 < ‖x‖ := norm_pos_iff.mpr hx
-  have hpbar_pos : 0 < ‖symAdjoint R x p xbar‖ := norm_pos_iff.mpr hpbar
-  have hnum : ‖symAdjointStateLinearDelta R x p xbar dx‖ ≤
-      (‖deltaAdjJacP R x p (symAdjointAux R x p xbar)‖ +
-        ‖(jacP R x p)ᵀ‖ * ‖((jacX R x p)ᵀ)⁻¹‖ *
-          ‖deltaAdjJacX R x p (symAdjointAux R x p xbar)‖) * ‖dx‖ := by
-    rw [symAdjointStateLinearDelta_def]
-    exact norm_sub_mul3_toEuclideanLin_le
-      (deltaAdjJacP R x p (symAdjointAux R x p xbar)) (jacP R x p)ᵀ
-      ((jacX R x p)ᵀ)⁻¹ (deltaAdjJacX R x p (symAdjointAux R x p xbar)) dx
-  rw [relErrorNorm_def, relErrorNorm_def]
-  have hdiv : ‖symAdjointStateLinearDelta R x p xbar dx‖ / ‖symAdjoint R x p xbar‖ ≤
-      ((‖deltaAdjJacP R x p (symAdjointAux R x p xbar)‖ +
-           ‖(jacP R x p)ᵀ‖ * ‖((jacX R x p)ᵀ)⁻¹‖ *
-             ‖deltaAdjJacX R x p (symAdjointAux R x p xbar)‖) * ‖dx‖) /
-        ‖symAdjoint R x p xbar‖ :=
-    div_le_div_of_nonneg_right hnum hpbar_pos.le
-  refine hdiv.trans_eq ?_
-  have hx_ne : ‖x‖ ≠ 0 := hx_pos.ne'
-  rw [div_mul_div_comm, mul_right_comm _ ‖x‖, mul_div_mul_right _ _ hx_ne]
+  have h := symAdjointStateLinearDelta_relErrorWith_le
+    (normSeminorm ℝ (EuclideanSpace ℝ (Fin n))) (normSeminorm ℝ (EuclideanSpace ℝ (Fin m)))
+    (l2OpAlgebraNorm n) (normSeminorm ℝ (Matrix (Fin m) (Fin n) ℝ))
+    (fun _ hv ↦ norm_eq_zero.mp hv) (fun _ hv ↦ norm_eq_zero.mp hv)
+    (fun M v ↦ M.l2_opNorm_mulVec v) (fun B v ↦ B.l2_opNorm_mulVec v)
+    R x p xbar dx hdet hpbar hx
+  rw [relErrorWith_normSeminorm, relErrorWith_normSeminorm] at h
+  exact h
 
 /-- Sufficient residual-action bound `‖x‖ ≤ ‖M⁻¹‖ * ‖R_x v‖` implying the scale-normalization
 condition `‖x‖ ≤ ‖M⁻¹‖ * ‖v‖ * ‖R_x‖`. -/
@@ -379,7 +600,7 @@ theorem symTangentStateLinearDelta_relErrorNorm_le_cond {n m : ℕ}
     (x : EuclideanSpace ℝ (Fin n)) (p : EuclideanSpace ℝ (Fin m))
     (pdot : EuclideanSpace ℝ (Fin m)) (dx : EuclideanSpace ℝ (Fin n))
     (hdet : (jacX R x p).det ≠ 0)
-    (_hM : IsUnit (deltaTanJacX R x p (symTangent R x p pdot) + deltaTanJacP R x p pdot))
+    (hM : IsUnit (deltaTanJacX R x p (symTangent R x p pdot) + deltaTanJacP R x p pdot))
     (hxdot : symTangent R x p pdot ≠ 0) (hx : x ≠ 0)
     (hscale : ‖x‖ ≤
       ‖(deltaTanJacX R x p (symTangent R x p pdot) + deltaTanJacP R x p pdot)⁻¹‖ *
@@ -388,16 +609,13 @@ theorem symTangentStateLinearDelta_relErrorNorm_le_cond {n m : ℕ}
       (jacX R x p).l2CondNumber *
         (deltaTanJacX R x p (symTangent R x p pdot) + deltaTanJacP R x p pdot).l2CondNumber *
         relErrorNorm x dx := by
-  set xdot := symTangent R x p pdot
-  set M := deltaTanJacX R x p xdot + deltaTanJacP R x p pdot
-  have hxdot_pos : 0 < ‖xdot‖ := norm_pos_iff.mpr hxdot
-  have hcoeff : (‖(jacX R x p)⁻¹‖ * ‖M‖ * ‖x‖) / ‖xdot‖ ≤
-      (jacX R x p).l2CondNumber * M.l2CondNumber := by
-    rw [div_le_iff₀ hxdot_pos, Matrix.l2CondNumber_def, Matrix.l2CondNumber_def]
-    have h1 := mul_le_mul_of_nonneg_left hscale (show 0 ≤ ‖(jacX R x p)⁻¹‖ * ‖M‖ by positivity)
-    linarith [h1]
-  exact (symTangentStateLinearDelta_relErrorNorm_le R x p pdot dx hdet hxdot hx).trans
-    (mul_le_mul_of_nonneg_right hcoeff (relErrorNorm_nonneg x dx))
+  have h := symTangentStateLinearDelta_relErrorWith_le_cond
+    (normSeminorm ℝ (EuclideanSpace ℝ (Fin n))) (l2OpAlgebraNorm n)
+    (fun _ hv ↦ norm_eq_zero.mp hv) (fun M v ↦ M.l2_opNorm_mulVec v)
+    R x p pdot dx hdet hM hxdot hx hscale
+  rw [relErrorWith_normSeminorm, relErrorWith_normSeminorm, condWith_def, condWith_def] at h
+  rw [Matrix.l2CondNumber_def, Matrix.l2CondNumber_def]
+  exact h
 
 /-- Condition-number product relative error bound for the auxiliary adjoint state `z`:
 `‖δz‖ ≤ κ₂(R_x) * κ₂(ΔR̄_x) * ‖δx‖` under scale normalization. -/
@@ -406,7 +624,7 @@ theorem symAdjointAuxStateLinearDelta_relErrorNorm_le_cond {n m : ℕ}
     (x : EuclideanSpace ℝ (Fin n)) (p : EuclideanSpace ℝ (Fin m))
     (xbar : EuclideanSpace ℝ (Fin n)) (dx : EuclideanSpace ℝ (Fin n))
     (hdet : (jacX R x p).det ≠ 0)
-    (_hMx : IsUnit (deltaAdjJacX R x p (symAdjointAux R x p xbar)))
+    (hMx : IsUnit (deltaAdjJacX R x p (symAdjointAux R x p xbar)))
     (hz : symAdjointAux R x p xbar ≠ 0) (hx : x ≠ 0)
     (hscale : ‖x‖ ≤
       ‖(deltaAdjJacX R x p (symAdjointAux R x p xbar))⁻¹‖ *
@@ -415,18 +633,13 @@ theorem symAdjointAuxStateLinearDelta_relErrorNorm_le_cond {n m : ℕ}
       (jacX R x p).l2CondNumber *
         (deltaAdjJacX R x p (symAdjointAux R x p xbar)).l2CondNumber *
         relErrorNorm x dx := by
-  set z := symAdjointAux R x p xbar
-  set Mx := deltaAdjJacX R x p z
-  have hz_pos : 0 < ‖z‖ := norm_pos_iff.mpr hz
-  have hinvT : ‖((jacX R x p)ᵀ)⁻¹‖ = ‖(jacX R x p)⁻¹‖ := by
-    rw [← Matrix.transpose_nonsing_inv (jacX R x p), l2_opNorm_transpose_eq]
-  have hcoeff : (‖((jacX R x p)ᵀ)⁻¹‖ * ‖Mx‖ * ‖x‖) / ‖z‖ ≤
-      (jacX R x p).l2CondNumber * Mx.l2CondNumber := by
-    rw [hinvT, div_le_iff₀ hz_pos, Matrix.l2CondNumber_def, Matrix.l2CondNumber_def]
-    have h1 := mul_le_mul_of_nonneg_left hscale (show 0 ≤ ‖(jacX R x p)⁻¹‖ * ‖Mx‖ by positivity)
-    linarith [h1]
-  exact (symAdjointAuxStateLinearDelta_relErrorNorm_le R x p xbar dx hdet hz hx).trans
-    (mul_le_mul_of_nonneg_right hcoeff (relErrorNorm_nonneg x dx))
+  have h := symAdjointAuxStateLinearDelta_relErrorWith_le_cond
+    (normSeminorm ℝ (EuclideanSpace ℝ (Fin n))) (l2OpAlgebraNorm n)
+    (fun _ hv ↦ norm_eq_zero.mp hv) (fun M v ↦ M.l2_opNorm_mulVec v) l2_opNorm_transpose_eq
+    R x p xbar dx hdet hMx hz hx hscale
+  rw [relErrorWith_normSeminorm, relErrorWith_normSeminorm, condWith_def, condWith_def] at h
+  rw [Matrix.l2CondNumber_def, Matrix.l2CondNumber_def]
+  exact h
 
 /-- Condition-number product relative error bound (Eq. `(3.11)`) for symbolic adjoints of
 square nonlinear systems (`m = n`):
@@ -435,9 +648,9 @@ theorem symAdjointStateLinearDelta_relErrorNorm_le_cond {n : ℕ}
     (R : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))
     (x p xbar dx : EuclideanSpace ℝ (Fin n))
     (hdet : (jacX R x p).det ≠ 0)
-    (_hJP : IsUnit (jacP R x p))
-    (_hMx : IsUnit (deltaAdjJacX R x p (symAdjointAux R x p xbar)))
-    (_hMp : IsUnit (deltaAdjJacP R x p (symAdjointAux R x p xbar)))
+    (hJP : IsUnit (jacP R x p))
+    (hMx : IsUnit (deltaAdjJacX R x p (symAdjointAux R x p xbar)))
+    (hMp : IsUnit (deltaAdjJacP R x p (symAdjointAux R x p xbar)))
     (hpbar : symAdjoint R x p xbar ≠ 0) (hx : x ≠ 0)
     (hscaleP : ‖x‖ ≤
       ‖(deltaAdjJacP R x p (symAdjointAux R x p xbar))⁻¹‖ * ‖symAdjoint R x p xbar‖)
@@ -449,32 +662,15 @@ theorem symAdjointStateLinearDelta_relErrorNorm_le_cond {n : ℕ}
         (jacP R x p).l2CondNumber * (jacX R x p).l2CondNumber *
           (deltaAdjJacX R x p (symAdjointAux R x p xbar)).l2CondNumber) *
         relErrorNorm x dx := by
-  let z := symAdjointAux R x p xbar
-  let pbar := symAdjoint R x p xbar
-  let Mx := deltaAdjJacX R x p z
-  let Mp := deltaAdjJacP R x p z
-  have hpbar_pos : 0 < ‖pbar‖ := norm_pos_iff.mpr hpbar
-  have hinvT : ‖((jacX R x p)ᵀ)⁻¹‖ = ‖(jacX R x p)⁻¹‖ := by
-    rw [← Matrix.transpose_nonsing_inv, l2_opNorm_transpose_eq]
-  have hPT : ‖(jacP R x p)ᵀ‖ = ‖jacP R x p‖ := l2_opNorm_transpose_eq _
-  have hcoeff :
-      ((‖Mp‖ + ‖(jacP R x p)ᵀ‖ * ‖((jacX R x p)ᵀ)⁻¹‖ * ‖Mx‖) * ‖x‖) / ‖pbar‖ ≤
-        Mp.l2CondNumber +
-          (jacP R x p).l2CondNumber * (jacX R x p).l2CondNumber * Mx.l2CondNumber := by
-    rw [hinvT, hPT, div_le_iff₀ hpbar_pos, Matrix.l2CondNumber_def, Matrix.l2CondNumber_def,
-      Matrix.l2CondNumber_def, Matrix.l2CondNumber_def]
-    have h1 : ‖Mp‖ * ‖x‖ ≤ (‖Mp‖ * ‖Mp⁻¹‖) * ‖pbar‖ := by
-      have h := mul_le_mul_of_nonneg_left hscaleP (norm_nonneg Mp)
-      linarith [h]
-    have h2 : ‖jacP R x p‖ * ‖(jacX R x p)⁻¹‖ * ‖Mx‖ * ‖x‖ ≤
-        ((‖jacP R x p‖ * ‖(jacP R x p)⁻¹‖) *
-          (‖jacX R x p‖ * ‖(jacX R x p)⁻¹‖) * (‖Mx‖ * ‖Mx⁻¹‖)) * ‖pbar‖ := by
-      have h := mul_le_mul_of_nonneg_left hscaleX
-        (show 0 ≤ ‖jacP R x p‖ * ‖(jacX R x p)⁻¹‖ * ‖Mx‖ by positivity)
-      linarith [h]
-    linarith [h1, h2]
-  exact (symAdjointStateLinearDelta_relErrorNorm_le R x p xbar dx hdet hpbar hx).trans
-    (mul_le_mul_of_nonneg_right hcoeff (relErrorNorm_nonneg x dx))
+  have h := symAdjointStateLinearDelta_relErrorWith_le_cond
+    (normSeminorm ℝ (EuclideanSpace ℝ (Fin n))) (l2OpAlgebraNorm n)
+    (fun _ hv ↦ norm_eq_zero.mp hv) (fun M v ↦ M.l2_opNorm_mulVec v) l2_opNorm_transpose_eq
+    R x p xbar dx hdet hJP hMx hMp hpbar hx hscaleP hscaleX
+  rw [relErrorWith_normSeminorm, relErrorWith_normSeminorm,
+    condWith_def, condWith_def, condWith_def, condWith_def] at h
+  rw [Matrix.l2CondNumber_def, Matrix.l2CondNumber_def, Matrix.l2CondNumber_def,
+    Matrix.l2CondNumber_def]
+  exact h
 
 /-! ### Section 3.2: Nonlinear Solver `C²` Remainder Bounds -/
 
@@ -787,6 +983,171 @@ theorem objSymAdjointStateLinearDelta_relErrorNorm_le_cond {n : ℕ}
     deltaAdjJacP_gradX_eq_deltaAdjHessXP, deltaAdjHessXX_eq_deltaTanHessXX hf] at h
   exact h
 
+/-- Arbitrary submultiplicative-norm unconditional relative error bound for symbolic tangents of
+the optimality residual `gradX f x p = 0`. -/
+theorem objSymTangentStateLinearDelta_relErrorWith_le {n m : ℕ}
+    (ν : Seminorm ℝ (EuclideanSpace ℝ (Fin n)))
+    (μ : AlgebraNorm ℝ (Matrix (Fin n) (Fin n) ℝ))
+    (hν : ∀ v, ν v = 0 → v = 0)
+    (hcompat : ∀ (M : Matrix (Fin n) (Fin n) ℝ) (v : EuclideanSpace ℝ (Fin n)),
+      ν (M.toEuclideanLin v) ≤ μ M * ν v)
+    (f : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m) → ℝ)
+    (x : EuclideanSpace ℝ (Fin n)) (p : EuclideanSpace ℝ (Fin m))
+    (pdot : EuclideanSpace ℝ (Fin m)) (dx : EuclideanSpace ℝ (Fin n))
+    (hdet : (hessXX f x p).det ≠ 0)
+    (hxdot : symTangent (fun qp ↦ gradX f qp.1 qp.2) x p pdot ≠ 0) (hx : x ≠ 0) :
+    relErrorWith ν (symTangent (fun qp ↦ gradX f qp.1 qp.2) x p pdot)
+        (symTangentStateLinearDelta (fun qp ↦ gradX f qp.1 qp.2) x p pdot dx) ≤
+      ((μ (hessXX f x p)⁻¹ *
+          μ (deltaTanHessXX f x p (symTangent (fun qp ↦ gradX f qp.1 qp.2) x p pdot) +
+            deltaTanHessXP f x p pdot) *
+          ν x) / ν (symTangent (fun qp ↦ gradX f qp.1 qp.2) x p pdot)) * relErrorWith ν x dx := by
+  have hdet' : (jacX (fun qp ↦ gradX f qp.1 qp.2) x p).det ≠ 0 := by
+    rwa [jacX_gradX_eq_hessXX]
+  have h := symTangentStateLinearDelta_relErrorWith_le ν μ hν hcompat
+    (fun qp ↦ gradX f qp.1 qp.2) x p pdot dx hdet' hxdot hx
+  rwa [jacX_gradX_eq_hessXX, deltaTanJacX_gradX_eq_deltaTanHessXX,
+    deltaTanJacP_gradX_eq_deltaTanHessXP] at h
+
+/-- Arbitrary submultiplicative-norm condition-number product bound (Eq. `(3.12)`) for symbolic
+tangents of convex unconstrained objectives. -/
+theorem objSymTangentStateLinearDelta_relErrorWith_le_cond {n m : ℕ}
+    (ν : Seminorm ℝ (EuclideanSpace ℝ (Fin n)))
+    (μ : AlgebraNorm ℝ (Matrix (Fin n) (Fin n) ℝ))
+    (hν : ∀ v, ν v = 0 → v = 0)
+    (hcompat : ∀ (M : Matrix (Fin n) (Fin n) ℝ) (v : EuclideanSpace ℝ (Fin n)),
+      ν (M.toEuclideanLin v) ≤ μ M * ν v)
+    (f : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m) → ℝ)
+    (x : EuclideanSpace ℝ (Fin n)) (p : EuclideanSpace ℝ (Fin m))
+    (pdot : EuclideanSpace ℝ (Fin m)) (dx : EuclideanSpace ℝ (Fin n))
+    (hdet : (hessXX f x p).det ≠ 0)
+    (hM : IsUnit
+      (deltaTanHessXX f x p (symTangent (fun qp ↦ gradX f qp.1 qp.2) x p pdot) +
+        deltaTanHessXP f x p pdot))
+    (hxdot : symTangent (fun qp ↦ gradX f qp.1 qp.2) x p pdot ≠ 0) (hx : x ≠ 0)
+    (hscale : ν x ≤
+      μ (deltaTanHessXX f x p (symTangent (fun qp ↦ gradX f qp.1 qp.2) x p pdot) +
+          deltaTanHessXP f x p pdot)⁻¹ *
+        ν (symTangent (fun qp ↦ gradX f qp.1 qp.2) x p pdot) * μ (hessXX f x p)) :
+    relErrorWith ν (symTangent (fun qp ↦ gradX f qp.1 qp.2) x p pdot)
+        (symTangentStateLinearDelta (fun qp ↦ gradX f qp.1 qp.2) x p pdot dx) ≤
+      condWith μ (hessXX f x p) *
+        condWith μ (deltaTanHessXX f x p (symTangent (fun qp ↦ gradX f qp.1 qp.2) x p pdot) +
+          deltaTanHessXP f x p pdot) *
+        relErrorWith ν x dx := by
+  have hdet' : (jacX (fun qp ↦ gradX f qp.1 qp.2) x p).det ≠ 0 := by
+    rwa [jacX_gradX_eq_hessXX]
+  have hM' : IsUnit
+      (deltaTanJacX (fun qp ↦ gradX f qp.1 qp.2) x p
+          (symTangent (fun qp ↦ gradX f qp.1 qp.2) x p pdot) +
+        deltaTanJacP (fun qp ↦ gradX f qp.1 qp.2) x p pdot) := by
+    rwa [deltaTanJacX_gradX_eq_deltaTanHessXX, deltaTanJacP_gradX_eq_deltaTanHessXP]
+  have hscale' : ν x ≤
+      μ (deltaTanJacX (fun qp ↦ gradX f qp.1 qp.2) x p
+            (symTangent (fun qp ↦ gradX f qp.1 qp.2) x p pdot) +
+          deltaTanJacP (fun qp ↦ gradX f qp.1 qp.2) x p pdot)⁻¹ *
+        ν (symTangent (fun qp ↦ gradX f qp.1 qp.2) x p pdot) *
+        μ (jacX (fun qp ↦ gradX f qp.1 qp.2) x p) := by
+    rwa [jacX_gradX_eq_hessXX, deltaTanJacX_gradX_eq_deltaTanHessXX,
+      deltaTanJacP_gradX_eq_deltaTanHessXP]
+  have h := symTangentStateLinearDelta_relErrorWith_le_cond ν μ hν hcompat
+    (fun qp ↦ gradX f qp.1 qp.2) x p pdot dx hdet' hM' hxdot hx hscale'
+  rwa [jacX_gradX_eq_hessXX, deltaTanJacX_gradX_eq_deltaTanHessXX,
+    deltaTanJacP_gradX_eq_deltaTanHessXP] at h
+
+/-- Arbitrary submultiplicative-norm unconditional relative error bound for symbolic adjoints of
+the optimality residual `gradX f x p = 0` for general `(n, m)`. -/
+theorem objSymAdjointStateLinearDelta_relErrorWith_le {n m : ℕ}
+    (νn : Seminorm ℝ (EuclideanSpace ℝ (Fin n)))
+    (νm : Seminorm ℝ (EuclideanSpace ℝ (Fin m)))
+    (μnn : AlgebraNorm ℝ (Matrix (Fin n) (Fin n) ℝ))
+    (μmn : Seminorm ℝ (Matrix (Fin m) (Fin n) ℝ))
+    (hνn : ∀ v, νn v = 0 → v = 0) (hνm : ∀ v, νm v = 0 → v = 0)
+    (hcompat_nn : ∀ (M : Matrix (Fin n) (Fin n) ℝ) (v : EuclideanSpace ℝ (Fin n)),
+      νn (M.toEuclideanLin v) ≤ μnn M * νn v)
+    (hcompat_mn : ∀ (B : Matrix (Fin m) (Fin n) ℝ) (v : EuclideanSpace ℝ (Fin n)),
+      νm (B.toEuclideanLin v) ≤ μmn B * νn v)
+    {f : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m) → ℝ}
+    {x : EuclideanSpace ℝ (Fin n)} {p : EuclideanSpace ℝ (Fin m)}
+    (hf : ContDiffAt ℝ 2 (fun x' ↦ f (x', p)) x)
+    (xbar : EuclideanSpace ℝ (Fin n)) (dx : EuclideanSpace ℝ (Fin n))
+    (hdet : (hessXX f x p).det ≠ 0)
+    (hpbar : symAdjoint (fun qp ↦ gradX f qp.1 qp.2) x p xbar ≠ 0) (hx : x ≠ 0) :
+    relErrorWith νm (symAdjoint (fun qp ↦ gradX f qp.1 qp.2) x p xbar)
+        (symAdjointStateLinearDelta (fun qp ↦ gradX f qp.1 qp.2) x p xbar dx) ≤
+      (((μmn (deltaAdjHessXP f x p (symAdjointAux (fun qp ↦ gradX f qp.1 qp.2) x p xbar)) +
+           μmn (hessXP f x p)ᵀ * μnn (hessXX f x p)⁻¹ *
+             μnn (deltaTanHessXX f x p (symAdjointAux (fun qp ↦ gradX f qp.1 qp.2) x p xbar))) *
+         νn x) / νm (symAdjoint (fun qp ↦ gradX f qp.1 qp.2) x p xbar)) * relErrorWith νn x dx := by
+  have hdet' : (jacX (fun qp ↦ gradX f qp.1 qp.2) x p).det ≠ 0 := by
+    rwa [jacX_gradX_eq_hessXX]
+  have h := symAdjointStateLinearDelta_relErrorWith_le νn νm μnn μmn hνn hνm hcompat_nn
+    hcompat_mn (fun qp ↦ gradX f qp.1 qp.2) x p xbar dx hdet' hpbar hx
+  rwa [jacX_gradX_eq_hessXX, jacP_gradX_eq_hessXP, deltaAdjJacX_gradX_eq_deltaAdjHessXX,
+    deltaAdjJacP_gradX_eq_deltaAdjHessXP, (hessXX_isSymm hf).eq,
+    deltaAdjHessXX_eq_deltaTanHessXX hf] at h
+
+/-- Arbitrary transpose-invariant submultiplicative-norm condition-number product bound
+(Eq. `(3.13)`) for symbolic adjoints of convex unconstrained objectives (`m = n`). -/
+theorem objSymAdjointStateLinearDelta_relErrorWith_le_cond {n : ℕ}
+    (ν : Seminorm ℝ (EuclideanSpace ℝ (Fin n)))
+    (μ : AlgebraNorm ℝ (Matrix (Fin n) (Fin n) ℝ))
+    (hν : ∀ v, ν v = 0 → v = 0)
+    (hcompat : ∀ (M : Matrix (Fin n) (Fin n) ℝ) (v : EuclideanSpace ℝ (Fin n)),
+      ν (M.toEuclideanLin v) ≤ μ M * ν v)
+    (htrans : ∀ M : Matrix (Fin n) (Fin n) ℝ, μ Mᵀ = μ M)
+    {f : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) → ℝ}
+    {x p : EuclideanSpace ℝ (Fin n)}
+    (hf : ContDiffAt ℝ 2 (fun x' ↦ f (x', p)) x)
+    (xbar dx : EuclideanSpace ℝ (Fin n))
+    (hdet : (hessXX f x p).det ≠ 0)
+    (hHXP : IsUnit (hessXP f x p))
+    (hMx : IsUnit (deltaTanHessXX f x p (symAdjointAux (fun qp ↦ gradX f qp.1 qp.2) x p xbar)))
+    (hMp : IsUnit (deltaAdjHessXP f x p (symAdjointAux (fun qp ↦ gradX f qp.1 qp.2) x p xbar)))
+    (hpbar : symAdjoint (fun qp ↦ gradX f qp.1 qp.2) x p xbar ≠ 0) (hx : x ≠ 0)
+    (hscaleP : ν x ≤
+      μ (deltaAdjHessXP f x p (symAdjointAux (fun qp ↦ gradX f qp.1 qp.2) x p xbar))⁻¹ *
+        ν (symAdjoint (fun qp ↦ gradX f qp.1 qp.2) x p xbar))
+    (hscaleX : ν x ≤
+      μ (hessXP f x p)⁻¹ * μ (hessXX f x p) *
+        μ (deltaTanHessXX f x p (symAdjointAux (fun qp ↦ gradX f qp.1 qp.2) x p xbar))⁻¹ *
+        ν (symAdjoint (fun qp ↦ gradX f qp.1 qp.2) x p xbar)) :
+    relErrorWith ν (symAdjoint (fun qp ↦ gradX f qp.1 qp.2) x p xbar)
+        (symAdjointStateLinearDelta (fun qp ↦ gradX f qp.1 qp.2) x p xbar dx) ≤
+      (condWith μ (deltaAdjHessXP f x p (symAdjointAux (fun qp ↦ gradX f qp.1 qp.2) x p xbar)) +
+        condWith μ (hessXP f x p) * condWith μ (hessXX f x p) *
+          condWith μ (deltaTanHessXX f x p
+            (symAdjointAux (fun qp ↦ gradX f qp.1 qp.2) x p xbar))) *
+        relErrorWith ν x dx := by
+  have hdet' : (jacX (fun qp ↦ gradX f qp.1 qp.2) x p).det ≠ 0 := by
+    rwa [jacX_gradX_eq_hessXX]
+  have hHXP' : IsUnit (jacP (fun qp ↦ gradX f qp.1 qp.2) x p) := by
+    rwa [jacP_gradX_eq_hessXP]
+  have hMx' : IsUnit (deltaAdjJacX (fun qp ↦ gradX f qp.1 qp.2) x p
+      (symAdjointAux (fun qp ↦ gradX f qp.1 qp.2) x p xbar)) := by
+    rw [deltaAdjJacX_gradX_eq_deltaAdjHessXX, deltaAdjHessXX_eq_deltaTanHessXX hf]
+    exact hMx
+  have hMp' : IsUnit (deltaAdjJacP (fun qp ↦ gradX f qp.1 qp.2) x p
+      (symAdjointAux (fun qp ↦ gradX f qp.1 qp.2) x p xbar)) := by
+    rwa [deltaAdjJacP_gradX_eq_deltaAdjHessXP]
+  have hscaleP' : ν x ≤
+      μ (deltaAdjJacP (fun qp ↦ gradX f qp.1 qp.2) x p
+          (symAdjointAux (fun qp ↦ gradX f qp.1 qp.2) x p xbar))⁻¹ *
+        ν (symAdjoint (fun qp ↦ gradX f qp.1 qp.2) x p xbar) := by
+    rwa [deltaAdjJacP_gradX_eq_deltaAdjHessXP]
+  have hscaleX' : ν x ≤
+      μ (jacP (fun qp ↦ gradX f qp.1 qp.2) x p)⁻¹ * μ (jacX (fun qp ↦ gradX f qp.1 qp.2) x p) *
+        μ (deltaAdjJacX (fun qp ↦ gradX f qp.1 qp.2) x p
+          (symAdjointAux (fun qp ↦ gradX f qp.1 qp.2) x p xbar))⁻¹ *
+        ν (symAdjoint (fun qp ↦ gradX f qp.1 qp.2) x p xbar) := by
+    rw [jacP_gradX_eq_hessXP, jacX_gradX_eq_hessXX, deltaAdjJacX_gradX_eq_deltaAdjHessXX,
+      deltaAdjHessXX_eq_deltaTanHessXX hf]
+    exact hscaleX
+  have h := symAdjointStateLinearDelta_relErrorWith_le_cond ν μ hν hcompat htrans
+    (fun qp ↦ gradX f qp.1 qp.2) x p xbar dx hdet' hHXP' hMx' hMp' hpbar hx hscaleP' hscaleX'
+  rwa [jacP_gradX_eq_hessXP, jacX_gradX_eq_hessXX, deltaAdjJacX_gradX_eq_deltaAdjHessXX,
+    deltaAdjJacP_gradX_eq_deltaAdjHessXP, deltaAdjHessXX_eq_deltaTanHessXX hf] at h
+
 /-! ### Section 3.3: Concrete `Fin 2` Intended-Domain Non-Vacuity Witness -/
 
 private noncomputable def fin2Coord0 : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ :=
@@ -826,7 +1187,7 @@ convex smooth objective
 `f(x, p) = (1/4) x₀⁴ - x₀ p₀ + (1/12) x₁⁴ p₁ - (1/3) x₁ p₁²` at `(x₀, p₀) = ((1, 1), (1, 1))`,
 `gradX f x₀ p₀ = 0`, `x₀` is a global minimizer, `κ₂(f_{x,x}) = 3`, `κ₂(f_{x,p}) = 3`,
 `κ₂(Δḟ_{x,x} + Δḟ_{x,p}) = 18 / 5`, scale normalization holds jointly, and the Eq. `(3.12)`
-condition-number product bound holds strictly. -/
+condition-number product bound holds. -/
 theorem convexObj_stability_witness_fin_two :
     let f : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2) → ℝ := fun qp ↦
       (1 / 4 : ℝ) * (qp.1.ofLp 0) ^ 4 - (qp.1.ofLp 0) * (qp.2.ofLp 0) +

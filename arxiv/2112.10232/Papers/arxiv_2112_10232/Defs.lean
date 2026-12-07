@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Leonardo Cella, Ryan Martin, "Direct and
    approximately valid probabilistic inference on a class of statistical functionals",
-   arXiv:2112.10232 (v1), https://arxiv.org/abs/2112.10232, DOI:
+   arXiv:2112.10232 (v2), https://arxiv.org/abs/2112.10232, DOI:
    https://doi.org/10.1016/j.ijar.2022.09.011. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -22,7 +22,7 @@ public import PaperLib.Statistics.InferentialModel.Extension
 
 This module formalizes the parametric inferential model validity definitions, model-free i.i.d.
 M- and Z-estimation setups, discrepancy rankings, and oracle generalized inferential model (IM)
-operators of Sections 2, 3.1, and 3.2 of `arXiv:2112.10232v1` under standard Lean axioms:
+operators of Sections 2, 3.1, and 3.2 of `arXiv:2112.10232v2` under standard Lean axioms:
 
 1. **Parametric IM background and validity**: `IsParametricValidIM`, conjugate lower-probability
    equivalence, supremum calibration bounds, and pullback preservation under parameter-to-feature

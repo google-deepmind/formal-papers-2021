@@ -1,10 +1,12 @@
-# Formalization of `arXiv:2102.00768v1`
+# Formalization of `arXiv:2102.00768v2`
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Complete Lean 4 formalization of Mohamed Ali Hamza and Hatem Zaag, *The Blow-Up Rate for a Non-Scaling Invariant Semilinear Heat Equation*, proving all compiled results of the paper — including Theorem 1 (existence of a similarity-variable Lyapunov functional), Theorem 2 (sharp Type I blow-up rate and absence of Type II blow-up), all intermediate Section 2–3 lemmas, propositions, and corollaries, the ODE comparison lower bound (Remark 1.2), and all Appendix A–C estimates — under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero extra axioms.
 
 ## Formalization Notes
 
-Source: Mohamed Ali Hamza and Hatem Zaag, *The Blow-Up Rate for a Non-Scaling Invariant Semilinear Heat Equation*, `arXiv:2102.00768v1` (`main.tex`, published in *Archive for Rational Mechanics and Analysis*, 2022, DOI `10.1007/s00205-022-01760-w`).
+Source: Mohamed Ali Hamza and Hatem Zaag, *The Blow-Up Rate for a Non-Scaling Invariant Semilinear Heat Equation*, `arXiv:2102.00768v2` (`main.tex`, published in *Archive for Rational Mechanics and Analysis*, 2022, DOI `10.1007/s00205-022-01760-w`).
 
 All counterexample and repair theorems below are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
@@ -76,7 +78,7 @@ All counterexample and repair theorems below are proved under standard Lean axio
 - **Title**: *The Blow-Up Rate for a Non-Scaling Invariant Semilinear Heat Equation*
 - **Author(s)**: Mohamed Ali Hamza, Hatem Zaag
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2102.00768 (`arXiv:2102.00768v1`); DOI: https://doi.org/10.1007/s00205-022-01760-w; Archive for Rational Mechanics and Analysis (2022)
+- **Source**: https://arxiv.org/abs/2102.00768 (`arXiv:2102.00768v2`); DOI: https://doi.org/10.1007/s00205-022-01760-w; Archive for Rational Mechanics and Analysis (2022)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion README.md are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

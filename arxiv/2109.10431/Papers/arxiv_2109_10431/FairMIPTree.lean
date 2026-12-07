@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Haewon Jeong, Hao Wang, Flavio P. Calmon,
    "Fairness without Imputation: A Decision Tree Approach for Fair Prediction with Missing
-   Values", arXiv:2109.10431 (v1), https://arxiv.org/abs/2109.10431. Original paper copyright
+   Values", arXiv:2109.10431 (v2), https://arxiv.org/abs/2109.10431. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ public import PaperLib.Computability.DecisionTree.QueryDecisionTree
 This module formalizes decision trees using "Missing Incorporated in Attribute" (MIA) splitting,
 the Fair MIP Forest ensemble classifier, empirical group fairness regularizers, the
 fairness-regularized training objective, and the worked depth-2 tree example from Section 4 and
-Appendix B of Jeong, Wang, and Calmon (`arXiv:2109.10431v1`):
+Appendix B of Jeong, Wang, and Calmon (`arXiv:2109.10431v2`):
 
 - One-hot feature-selection row predicates (`IsOneHotVec`, `oneHotVec`, `oneHotFeature`) bridging
   binary feature-selection rows $p_v \in \{0, 1\}^d$ to coordinate indices in `Fin d`.

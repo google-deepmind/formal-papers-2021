@@ -846,12 +846,23 @@ every column-stochastic matrix invertibly mapping a pair of distributions `{μ�
 globally invertible column-stochastic matrix agreeing on `μ₀`. -/
 theorem not_forall_restrictively_invertible_extension :
     ¬ ∀ (A B : Matrix (Fin 3) (Fin 3) ℝ) (μ₀ μ₁ : Fin 3 → ℝ),
+      (∀ i, 0 ≤ μ₀ i) → (∑ i, μ₀ i = 1) →
+      (∀ i, 0 ≤ μ₁ i) → (∑ i, μ₁ i = 1) →
       A ∈ Matrix.colStochastic ℝ (Fin 3) → B ∈ Matrix.colStochastic ℝ (Fin 3) →
       A *ᵥ μ₀ = μ₁ → B *ᵥ μ₁ = μ₀ →
       ∃ S ∈ Matrix.colStochastic ℝ (Fin 3),
         (∃ T ∈ Matrix.colStochastic ℝ (Fin 3), T * S = 1 ∧ S * T = 1) ∧ S *ᵥ μ₀ = μ₁ := by
   intro hall
   obtain ⟨hA, hB, hAB, hBA, hno⟩ := not_restrictively_invertible_extension
-  exact hno (hall counterexampleA counterexampleB counterexampleMu0 counterexampleMu1 hA hB hAB hBA)
+  have hμ₀_nonneg : ∀ i, 0 ≤ counterexampleMu0 i := fun i => by
+    fin_cases i <;> norm_num [counterexampleMu0]
+  have hμ₀_sum : ∑ i, counterexampleMu0 i = 1 := by
+    norm_num [Fin.sum_univ_three, counterexampleMu0]
+  have hμ₁_nonneg : ∀ i, 0 ≤ counterexampleMu1 i := fun i => by
+    fin_cases i <;> norm_num [counterexampleMu1]
+  have hμ₁_sum : ∑ i, counterexampleMu1 i = 1 := by
+    norm_num [Fin.sum_univ_three, counterexampleMu1]
+  exact hno (hall counterexampleA counterexampleB counterexampleMu0 counterexampleMu1
+    hμ₀_nonneg hμ₀_sum hμ₁_nonneg hμ₁_sum hA hB hAB hBA)
 
 end Papers.arxiv_2112_00024

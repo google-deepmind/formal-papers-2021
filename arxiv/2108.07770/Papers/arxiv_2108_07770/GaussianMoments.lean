@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammad Javad Latifi Jebelli, "Lattice
-   models and super telescoping formula", arXiv:2108.07770 (v1),
+   models and super telescoping formula", arXiv:2108.07770 (v2),
    https://arxiv.org/abs/2108.07770. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -36,7 +36,7 @@ import TauCeti.Probability.Distributions.Exponential.Basic
 # Gaussian Free Field Measure and Intermediate Sequence Moments
 
 Formalizes the multi-index calculus and Gaussian free field (GFF) moment calculations in
-Appendix I of `main.tex` (`arXiv:2108.07770v1`):
+Appendix I of `main.tex` (`arXiv:2108.07770v2`):
 
 * Multi-index notation $p!$, $|p|$, $\deg(p)$, and finite degree classes (`main.tex:776`).
 * Radial polar-coordinate angular vanishing lemma `integral_radial_mul_pow_mul_conj_pow`.

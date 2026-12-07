@@ -13,11 +13,11 @@ module
 public import Papers.arxiv_2106_03057.Prop4LogSums
 
 /-!
-# Single-Prime Off-Diagonal Series and Smooth-Box Factorization for Proposition 3.3
+# Single-Prime Off-Diagonal Series and Smooth-Box Factorization for Proposition 3.4
 
 This module formalizes single-prime off-diagonal factorial series (`primeOffDiagSum`,
 `primePairConst`), smooth prime-exponent boxes (`boxFinset`), and block-level tail bounds
-(`sum_smooth_box_tail_bound`) used in `Prop4OffDiag.lean` for Proposition 3.3 (``)
+(`sum_smooth_box_tail_bound`) used in `Prop4OffDiag.lean` for Proposition 3.4
 in Peng Gao's paper *Sharp lower bounds for moments of $\zeta'(\rho)$* (`arXiv:2106.03057v1`),
 under standard Lean axioms.
 -/

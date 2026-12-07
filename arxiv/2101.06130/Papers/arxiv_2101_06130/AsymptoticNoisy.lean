@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 # Asymptotic Threshold Expansion for Noisy Group Testing with up to $L$ Lies
 
 This module formalizes Section 5.5 (`\label{sec:noisy_as}`, `\eqref{eq:51dn}`) of
-`arXiv:2101.06130v1`, proving under standard Lean axioms that when up to $L$ lies are permitted in
+`arXiv:2101.06130v2`, proving under standard Lean axioms that when up to $L$ lies are permitted in
 the group testing model, the existence threshold
 $$N(n) = \min\left\{k \ge \max(1, 2L) :
   \sum_i q_{i,n} \sum_{l=0}^{2L} \binom{k}{l} r_{i,n}^{k-l} (1 - r_{i,n})^l < 1\right\}$$
@@ -55,7 +55,7 @@ $c_1 = \max_{j \in \mathcal{J}} 2L / (-\log r_j)$, and the remainder $c_0(n)$ is
 
 ## Source correspondence
 
-Corresponds to `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.tex`):
+Corresponds to `arXiv:2101.06130v2` (`Group-testing-revision-submission-second.tex`):
 - Section 2.3 (`\label{sec:exist}`, `\label{eq:N_0L}`) and Section 5.5 (`\label{sec:noisy_as}`,
   `\label{eq:51dn}`) — `thresholdLiesSum`, `thresholdLiesNat`, `noisyLogLogCoeff`,
   `noisyRemainder`, `thresholdLiesNat_eq_expansion`, `isBigO_noisyRemainder_one`,

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Péter E. Frenkel, "Classical simulations of
-   communication channels", arXiv:2101.10985 (v1), https://arxiv.org/abs/2101.10985, DOI:
+   communication channels", arXiv:2101.10985 (v4), https://arxiv.org/abs/2101.10985, DOI:
    https://doi.org/10.22331/q-2022-06-29-751. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -25,7 +25,7 @@ import TauCeti.Analysis.Convex.Majorization
 # Noiseless Classical Simulation of Noisy Channels
 
 Formalizes Section 3 (``, ``) in Péter E. Frenkel,
-*Classical simulations of communication channels* (`arXiv:2101.10985v1`), including the equivalence
+*Classical simulations of communication channels* (`arXiv:2101.10985v4`), including the equivalence
 of noiseless quantum and classical channels (`[FW, Theorem 3]`), Theorem 3.1 characterizing when a
 `K`-noisy channel can be simulated by a noiseless `d`-state classical or `d`-level quantum channel,
 and Corollary 3.2 computing the signalling dimension of `δ`-noisy channels.

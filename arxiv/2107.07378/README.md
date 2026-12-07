@@ -1,5 +1,7 @@
 # Best-Approximation Error for Parametric Quantum Circuits (`arXiv:2107.07378`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Lena Funcke, Tobias Hartung, Karl Jansen, Stefan Kühn, Manuel Schneider,
 and Paolo Stornati, *"Best-approximation error for parametric quantum circuits"*
 (`arXiv:2107.07378`), covering Sections 2–13 (Eqs. (1)–(64)) from
@@ -12,7 +14,7 @@ convergence plots (scrambled Sobol' point experiments) and are not formalized as
 - **Title**: *Best-approximation error for parametric quantum circuits*
 - **Author(s)**: Lena Funcke, Tobias Hartung, Karl Jansen, Stefan Kühn, Manuel Schneider, Paolo Stornati
 - **Copyright**: Copyright © 2021 the author(s) (proceedings header notes © 2021 IEEE)
-- **Source**: https://arxiv.org/abs/2107.07378 (`arXiv:2107.07378`); DOI: https://doi.org/10.1109/ICWS53863.2021.00096
+- **Source**: https://arxiv.org/abs/2107.07378 (`arXiv:2107.07378v1`); DOI: https://doi.org/10.1109/ICWS53863.2021.00096
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

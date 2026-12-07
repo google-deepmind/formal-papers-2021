@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2106.03317"
     source_category: "arxiv"
     arxiv: "2106.03317"
+    arxiv_version: "v1"
     submitted_date: "2021-06-06"
     doi: "10.1016/j.cma.2021.114288"
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shaojie Tang, Jing Yuan, "Optimal Sampling
-   Gaps for Adaptive Submodular Maximization", arXiv:2104.01750 (v1),
+   Gaps for Adaptive Submodular Maximization", arXiv:2104.01750 (v5),
    https://arxiv.org/abs/2104.01750. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Tactic.Ring
 # Conditioned Policywise Submodularity, Branching Policy, and Inductive Sampling Bound
 
 This module proves the core structural ingredients for the sampling-gap upper bound in Section 4.1
-and the Appendix of Tang and Yuan (`arXiv:2104.01750v1`):
+and the Appendix of Tang and Yuan (`arXiv:2104.01750v5`):
 
 1. **Conditioned utility & preservation of policywise submodularity (`lem:5`)**:
    `condUtility`, `condPolicyMarginal_condUtility_eq`, and `IsPolicywiseSubmodular.condUtility`.
@@ -41,7 +41,7 @@ and the Appendix of Tang and Yuan (`arXiv:2104.01750v1`):
 
 ## Source correspondence
 
-* `online-nonmonotone.tex` (`arXiv:2104.01750v1`):
+* `online-nonmonotone.tex` (`arXiv:2104.01750v5`):
   * Section 4.1 & Appendix: `condUtility`,
     `condPolicyMarginal_condUtility_eq`, `IsPolicywiseSubmodular.condUtility`.
   * Section 4.1 & Appendix: `sampledBranchDetPolicy`,

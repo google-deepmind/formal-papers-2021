@@ -93,7 +93,7 @@ Counterexamples on the paper's own Section 5.5 distribution are proved below; se
 `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_05373
 
@@ -110,7 +110,7 @@ def singleCell {K : ℕ} (j : Fin K) : ObservedHistory K :=
 
 /-- Definitional unfolding of `singleCell`. -/
 lemma singleCell_val {K : ℕ} (j : Fin K) (k : Fin K) :
-    (singleCell j).1 k = decide (k = j) := rfl
+    (singleCell j).1 k = decide (k = j) := by rfl
 
 /-- The observable capture history with samples $j$ and $m$ equal to `true` and all other samples
 `false`. -/
@@ -121,7 +121,7 @@ def pairCell {K : ℕ} (j m : Fin K) : ObservedHistory K :=
 
 /-- Definitional unfolding of `pairCell`. -/
 lemma pairCell_val {K : ℕ} (j m : Fin K) (k : Fin K) :
-    (pairCell j m).1 k = decide (k = j ∨ k = m) := rfl
+    (pairCell j m).1 k = decide (k = j ∨ k = m) := by rfl
 
 /-- `pairCell` is symmetric in `j` and `m`. -/
 theorem pairCell_comm {K : ℕ} (j m : Fin K) : pairCell j m = pairCell m j := by
@@ -153,7 +153,7 @@ noncomputable def condIndepConstraint {K : ℕ} (j m : Fin K) (Pstar : CaptureHi
 lemma condIndepConstraint_def {K : ℕ} (j m : Fin K) (Pstar : CaptureHistory K → ℝ) :
     condIndepConstraint j m Pstar =
       Pstar (singleCell j).1 / (Pstar (zeroHistory K) + Pstar (singleCell j).1) -
-      Pstar (pairCell j m).1 / (Pstar (singleCell m).1 + Pstar (pairCell j m).1) := rfl
+      Pstar (pairCell j m).1 / (Pstar (singleCell m).1 + Pstar (pairCell j m).1) := by rfl
 
 /-- Membership in the full-data conditional independence model ${\cal M}^F_{\Phi_{CI}}$ with
 positive probabilities on the three identifying cells $(1_j, 0)$, $(0, 1_m)$, $(1_j, 1_m)$ so that
@@ -172,7 +172,7 @@ lemma inCondIndepModel_def {K : ℕ} (j m : Fin K) (Pstar : CaptureHistory K →
         0 < Pstar (pairCell j m).1 ∧
         0 < Pstar (singleCell j).1 + Pstar (zeroHistory K) ∧
         0 < Pstar (singleCell m).1 + Pstar (pairCell j m).1 ∧
-        condIndepConstraint j m Pstar = 0) := rfl
+        condIndepConstraint j m Pstar = 0) := by rfl
 
 /-- Exact cross-product equivalence of $\Phi_{CI,(j,m)}(P^*) = 0$:
 $P^*(0) P^*(1_{j,m}) = P^*(1_j) P^*(1_m)$ (Appendix A.4 eq. ``). -/
@@ -191,7 +191,7 @@ def condIndepDenom {K : ℕ} (j m : Fin K) (P : ObservedHistory K → ℝ) : ℝ
 
 /-- Definitional unfolding of `condIndepDenom`. -/
 lemma condIndepDenom_def {K : ℕ} (j m : Fin K) (P : ObservedHistory K → ℝ) :
-    condIndepDenom j m P = P (pairCell j m) + P (singleCell j) * P (singleCell m) := rfl
+    condIndepDenom j m P = P (pairCell j m) + P (singleCell j) * P (singleCell m) := by rfl
 
 /-- The conditional independence target parameter (eq. ``, Appendix A.4):
 $\Psi_{CI}(P) = \frac{P(1_{j,m})}{P(1_{j,m}) + P(1_j) P(1_m)}$. -/
@@ -201,7 +201,7 @@ noncomputable def psiCondIndep {K : ℕ} (j m : Fin K) (P : ObservedHistory K �
 /-- Definitional unfolding of `psiCondIndep`. -/
 lemma psiCondIndep_def {K : ℕ} (j m : Fin K) (P : ObservedHistory K → ℝ) :
     psiCondIndep j m P =
-      P (pairCell j m) / (P (pairCell j m) + P (singleCell j) * P (singleCell m)) := rfl
+      P (pairCell j m) / (P (pairCell j m) + P (singleCell j) * P (singleCell m)) := by rfl
 
 /-- **Identifiability under conditional independence** (Section 2.3 eq. ``,
 Appendix A.4): for every $P^* \in {\cal M}^F_{\Phi_{CI}}$,
@@ -285,7 +285,7 @@ lemma eifCondIndep_def {K : ℕ} (j m : Fin K) (P : ObservedHistory K → ℝ)
           ((if B = singleCell j then 1 else 0) - P (singleCell j)) -
         P (singleCell j) * P (pairCell j m) *
           ((if B = singleCell m then 1 else 0) - P (singleCell m))) /
-        condIndepDenom j m P ^ 2 := rfl
+        condIndepDenom j m P ^ 2 := by rfl
 
 /-- Exact directional derivative of $\Psi_{CI}$ at $P$ in direction $h$ when
 `condIndepDenom ≠ 0`. -/

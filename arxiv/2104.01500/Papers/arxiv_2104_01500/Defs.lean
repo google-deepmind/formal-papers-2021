@@ -31,7 +31,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 This module formalizes the preliminary algebraic and analytic structures from Sections 1.1, 2.1,
 and 2.2 of Nelson Faustino, *On Fundamental Solutions of Higher-Order Space-Fractional Dirac
-equations* (`arXiv:2104.01500v1`):
+equations* (`arXiv:2104.01500v2`):
 
 * `cliffordForm`, `RealClifford`, `ComplexClifford`: the universal Clifford algebra
   $\mathcal{C}\ell_{0,n}$ of signature $(0, n)$ over $\mathbb{R}^n$ (`EuclideanSpace ℝ (Fin n)`),

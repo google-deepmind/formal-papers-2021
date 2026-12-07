@@ -8,7 +8,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ajil Jalal, Marius Arvinte, Giannis Daras,
    Eric Price, Alexandros G. Dimakis, Jonathan I. Tamir, "Robust Compressed Sensing MRI with
-   Deep Generative Priors", arXiv:2108.01368 (v1), https://arxiv.org/abs/2108.01368. Original
+   Deep Generative Priors", arXiv:2108.01368 (v2), https://arxiv.org/abs/2108.01368. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import TauCeti.Probability.Distributions.Gaussian.Affine
 
 This module formalizes the core componentwise posterior error estimate in the proof of
 Theorem 3.3 (`\label{thm: main}`, Appendix B, `main.tex:1037-1080`) of Jalal et al.
-(`arXiv:2108.01368v1`):
+(`arXiv:2108.01368v2`):
 
 * `component_posterior_failure_expectation_le`: if `Γ₀` is supported in the `η`-ball around
   `xTilde` (`η ≥ σ`) and `(1 - α) q • Γ₀ ≤ ν` with `q > 0` and `α < 1`, then

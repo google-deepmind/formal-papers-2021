@@ -2,14 +2,14 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mohamad T. Shahab and Daniel E. Miller, "Model Reference Adaptive Control with Linear-like
-Closed-loop Behavior", arXiv:2109.10611 (v1), https://arxiv.org/abs/2109.10611. Original paper
+Closed-loop Behavior", arXiv:2109.10611 (v2), https://arxiv.org/abs/2109.10611. Original paper
 copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
 proofs translated and formalized in Lean 4; no endorsement by the original authors is implied.
 See README.md. -/
 
-public import PaperLib.Optimization.Control.DiscreteLyapunov.Stein
+import PaperLib.Optimization.Control.DiscreteLyapunov.Stein
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 
 /-!
@@ -18,7 +18,7 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 This module formalizes discrete-time linear time-varying (LTV) state transition matrices,
 discrete Duhamel (variation-of-constants) formulas, Kreisselmeier's LTV perturbation theorem,
 uniform power bounds on compact families of Schur-stable matrices, and discrete-time $\ell_2$
-exponential convolution bounds from Section III of Shahab and Miller (`arXiv:2109.10611v1`).
+exponential convolution bounds from Section III of Shahab and Miller (`arXiv:2109.10611v2`).
 
 ## Main declarations
 
@@ -64,7 +64,7 @@ exponential convolution bounds from Section III of Shahab and Miller (`arXiv:210
   `Papers.arxiv_2109_10611.sum_sq_le_of_exp_conv_bound`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped BigOperators Matrix Matrix.Norms.L2Operator Topology
@@ -76,7 +76,7 @@ namespace Papers.arxiv_2109_10611
 /-- Step-indexed state transition product $\prod_{j=0}^{k-1} A(\tau + j)$ ordered with later time
 indices on the left: `stateTransitionSteps A τ 0 = 1` and
 `stateTransitionSteps A τ (k + 1) = A (τ + k) * stateTransitionSteps A τ k`. -/
-def stateTransitionSteps {N : ℕ} (A : ℤ → Matrix (Fin N) (Fin N) ℝ) (τ : ℤ) :
+@[expose] def stateTransitionSteps {N : ℕ} (A : ℤ → Matrix (Fin N) (Fin N) ℝ) (τ : ℤ) :
     ℕ → Matrix (Fin N) (Fin N) ℝ
   | 0 => 1
   | k + 1 => A (τ + k) * stateTransitionSteps A τ k

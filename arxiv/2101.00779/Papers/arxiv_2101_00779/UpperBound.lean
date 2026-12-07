@@ -2,7 +2,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Matija Bucić and Amir Khamseh,
-"The (t-1)-chromatic Ramsey number for paths", arXiv:2101.00779 (v1),
+"The (t-1)-chromatic Ramsey number for paths", arXiv:2101.00779 (v2),
 https://arxiv.org/abs/2101.00779. Original paper copyright (c) 2021 the authors,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode, Section 5).
@@ -22,7 +22,7 @@ import Papers.arxiv_2101_00779.UpperBoundSurgery
 # Asymmetric $(t-1)$-Chromatic Path Ramsey Upper Bound
 
 This module completes the inductive upper bound from Matija Bucić and Amir Khamseh, *The
-$(t-1)$-chromatic Ramsey number for paths* (`arXiv:2101.00779v1`, Section 2 and Subsection 3.2),
+$(t-1)$-chromatic Ramsey number for paths* (`arXiv:2101.00779v2`, Section 2 and Subsection 3.2),
 building on `Papers.arxiv_2101_00779.UpperBoundReductions` and
 `Papers.arxiv_2101_00779.UpperBoundSurgery`.
 
@@ -57,7 +57,7 @@ full cycle-partition and maximum-degree rotation forcing statements.
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2101.00779v1`):
+Source file: `main.tex` (`arXiv:2101.00779v2`):
 
 - Subsection 3.2, Eq. (1):
   `Papers.arxiv_2101_00779.pathChromaticRamsey_le_max_pathRamseyBound`.

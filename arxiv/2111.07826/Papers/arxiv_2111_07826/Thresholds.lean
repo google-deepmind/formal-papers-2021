@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maria I. Delova, Olga S. Rozanova,
    "The Interplay of Regularizing Factors in the Model of Upper Hybrid Oscillations of Cold
-   Plasma", arXiv:2111.07826 (v1), https://arxiv.org/abs/2111.07826, DOI:
+   Plasma", arXiv:2111.07826 (v3), https://arxiv.org/abs/2111.07826, DOI:
    https://doi.org/10.1016/j.jmaa.2022.126449. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -22,7 +22,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 Sharp amplitude and density estimates for the Section 3 standard pulse (`\eqref{ddd}`), universal
 global smoothness for `0 ≤ k < 1 / 2`, and the Section 4 Corollary 1 collision-intensity
-thresholds `ν₁(B₀) = uhNuMinus B₀` and `ν₂(B₀) = uhNuPlus B₀` (`arXiv:2111.07826v1`,
+thresholds `ν₁(B₀) = uhNuMinus B₀` and `ν₂(B₀) = uhNuPlus B₀` (`arXiv:2111.07826v3`,
 `Hybrid2.tex`).
 
 ## Main declarations & source correspondence (`Hybrid2.tex`)

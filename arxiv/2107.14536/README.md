@@ -1,5 +1,7 @@
 # Diophantine Inequalities of Fractional Degree (`arXiv:2107.14536v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization of Constantinos Poulias, *Diophantine Inequalities of Fractional
 Degree*, *Mathematika* (2021), `arXiv:2107.14536v1`, exported from
 [Papers/arxiv_2107_14536.lean](Papers/arxiv_2107_14536/) strictly inside

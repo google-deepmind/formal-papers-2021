@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2102.12883` — *Totally real Thue inequalities over imaginary quadratic fields: an improvement*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Paper**: István Gaál, Borka Jadrijević, and László Remete, *Totally real Thue inequalities over
   imaginary quadratic fields: an improvement*
   ([arXiv:2102.12883v1](https://arxiv.org/abs/2102.12883), *Glasnik Matematički* 55(2), 2020,

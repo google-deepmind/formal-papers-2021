@@ -1,5 +1,7 @@
 # Feedback Equivalence and Uniform Ensemble Reachability (`arXiv:2106.00658`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 During the Lean 4 formalization of `main.tex` (*Feedback equivalence and uniform ensemble reachability*, Michael Schönlein, `arXiv:2106.00658`; staged source without explicit version suffix), several minor typographical slips and omitted hypotheses were identified. In each case below, the intended mathematical theorem holds after a natural local repair, and we provide a compiling Lean 4 counterexample demonstrating why the literal un-repaired expression or proof step requires adjustment.
@@ -64,7 +66,7 @@ During the Lean 4 formalization of `main.tex` (*Feedback equivalence and uniform
 - **Title**: *Feedback equivalence and uniform ensemble reachability*
 - **Author**: Michael Schönlein
 - **Venue**: *Linear Algebra and its Applications* (published August 2022), DOI: [https://doi.org/10.1016/j.laa.2022.03.026](https://doi.org/10.1016/j.laa.2022.03.026)
-- **arXiv**: `arXiv:2106.00658` ([https://arxiv.org/abs/2106.00658](https://arxiv.org/abs/2106.00658); staged source in `main.tex` without explicit `vN` tag in `NOTICE`)
+- **arXiv**: `arXiv:2106.00658v1` ([https://arxiv.org/abs/2106.00658](https://arxiv.org/abs/2106.00658); staged source in `main.tex` without explicit `vN` tag in `NOTICE`)
 - **License**: Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [legal code](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Adaptation notice**: Adapted (AI-generated Lean 4 formalization) from the source paper above. Original paper copyright (c) 2022 the author(s), provided without warranties under CC BY 4.0. Mathematical statements and proofs have been translated and formalized in Lean 4 (with minor repairs to typographical and missing-hypothesis errata documented in `## Formalization Notes`); no endorsement by the original author is implied.
 

@@ -41,7 +41,7 @@ display of Remark 3.1,
   as demonstrated by `exists_counterexample_remark_r1`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -49,6 +49,8 @@ open Filter Finset MeasureTheory Set
 open scoped ENNReal NNReal ProbabilityTheory Topology
 
 namespace Papers.arxiv_2107_02465
+
+open scoped Papers.arxiv_2107_02465
 
 section CounterexampleRemark31
 

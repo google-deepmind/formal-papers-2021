@@ -17,7 +17,7 @@ Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Chaoyi Chen, Qing Xu, Mengchi Cai,
 Jiawei Wang, Biao Xu, Xiangbin Wu, Jianqiang Wang, Keqiang Li, and Chunyu Qi,
 "A Graph-based Conflict-free Cooperation Method for Intelligent Electric Vehicles at
-Unsignalized Intersections", arXiv:2103.14290 (v1), https://arxiv.org/abs/2103.14290.
+Unsignalized Intersections", arXiv:2103.14290 (v3), https://arxiv.org/abs/2103.14290.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -37,7 +37,7 @@ This module defines the Euclidean three-lane four-arm intersection geometry, lan
 coexistence graphs, arriving vehicle scenarios, crossing and diverging conflict sets, the conflict
 directed graph (`CDG`), and the coexisting undirected graph (`CUG`) from Chaoyi Chen et al.,
 *"A Graph-based Conflict-free Cooperation Method for Intelligent Electric Vehicles at Unsignalized
-Intersections"* (`arXiv:2103.14290v1`, Sections II–III).
+Intersections"* (`arXiv:2103.14290v3`, Sections II–III).
 
 ## Main declarations
 
@@ -71,7 +71,7 @@ Intersections"* (`arXiv:2103.14290v1`, Sections II–III).
 
 ## Source correspondence
 
-Corresponds to `arXiv:2103.14290v1` (`root.tex`):
+Corresponds to `arXiv:2103.14290v3` (`root.tex`):
 * Section II (``, ``, lines 121–172): `IntersectionLane`,
   `exitLane_bijective`, `laneTrajectory`, `LanesCross`, `card_edgeFinset_laneCrossingGraph`,
   `crossingPointSet`, `existsUnique_mem_inter_range_laneTrajectory_of_lanesCross`,

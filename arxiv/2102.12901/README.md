@@ -1,5 +1,7 @@
 # Pointless Proofs of the Menger and Rothberger Games (`arXiv:2102.12901`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a complete, `sorry`-free Lean 4 formalization of Renan Maneli Mezabarba's paper *"Pointless proofs of the Menger and Rothberger games"* (`arXiv:2102.12901`), covering all definitions, theorems, propositions, lemmas, and examples in the compiled manuscript (`lattices.tex`), together with the classical topological Hurewicz and Pawlikowski corollaries on open-set lattices and compiling counterexamples and sharp repairs documented under [Formalization Notes](#formalization-notes).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ This directory contains a complete, `sorry`-free Lean 4 formalization of Renan M
 - **Title**: Pointless proofs of the Menger and Rothberger games
 - **Author**: Renan Maneli Mezabarba (listed as R. M. Mezabarba in `lattices.tex` and Renan Maneli Mezabarba in arXiv metadata)
 - **Copyright**: Copyright © 2021 Renan Maneli Mezabarba (retained under CC BY 4.0)
-- **Source**: <https://arxiv.org/abs/2102.12901> (`arXiv:2102.12901`, submitted `2021-02-25`, updated `2021-03-14`, `arXiv math.GN`; local source bundle consists of `lattices.tex` and `lattices.bbl`, with provenance metadata recorded in `formalization.yaml`)
+- **Source**: <https://arxiv.org/abs/2102.12901> (`arXiv:2102.12901v2`, submitted `2021-02-25`, updated `2021-03-14`, `arXiv math.GN`; local source bundle consists of `lattices.tex` and `lattices.bbl`, with provenance metadata recorded in `formalization.yaml`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0), <https://creativecommons.org/licenses/by/4.0/> (legal code: <https://creativecommons.org/licenses/by/4.0/legalcode>)
 - **Disclaimer of Warranties**: Provided on an "as-is" basis without warranties or conditions of any kind (see Section 5 of CC BY 4.0 at <https://creativecommons.org/licenses/by/4.0/legalcode>)
 - **Modification / Adaptation Notice**: These Lean 4 modules and `README.md` are an AI-generated formalization adapted from the original preprint by translating its definitions, theorems, and proofs into Lean 4 (including explicit sharp repairs and compiling counterexamples documented under `## Formalization Notes`). No endorsement by, or affiliation with, the original author or copyright holder is implied.

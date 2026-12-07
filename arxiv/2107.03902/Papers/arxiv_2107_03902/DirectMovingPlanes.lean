@@ -26,7 +26,7 @@ import TauCeti.MeasureTheory.Integral.NormRpow
 
 This module formalizes the direct method of moving planes (without Kelvin transform) used in
 Sections 3 and 4 (lines 680 and 824) of Yating Niu, *Liouville type theorem of integral equation
-with anisotropic structure* (`arXiv:2107.03902v1`), under standard Lean axioms:
+with anisotropic structure* (`arXiv:2107.03902v2`), under standard Lean axioms:
 
 - `direct_system_moving_plane_symmetry`: any positive continuous solution pair $(u, v)$ of the
   critical-power integral system on $\overline{\mathbb{R}^m_+}$ ($m \ge 3$, $\beta > 0$) with
@@ -881,7 +881,7 @@ Any positive continuous solution pair $(u, v)$ of the critical-power integral sy
 $\overline{\mathbb{R}^m_+}$ ($m \ge 3$, $\beta > 0$) with $O(|x|^{-(m+\beta-2)})$ decay at infinity
 is symmetric across some hyperplane $x_1 = \lambda_1 \in \mathbb{R}$.
 
-*Source correspondence*: Section 4 (line 824) of `arXiv:2107.03902v1`. -/
+*Source correspondence*: Section 4 (line 824) of `arXiv:2107.03902v2`. -/
 theorem direct_system_moving_plane_symmetry [NeZero m] (hm : 3 ≤ m) {β c₁ c₂ : ℝ}
     (hβ : 0 < β) (hc₁ : 0 < c₁) (hc₂ : 0 < c₂)
     {u v : EuclideanSpace ℝ (Fin m) → ℝ}
@@ -1229,7 +1229,7 @@ Any positive continuous solution $u$ of the critical-power integral equation on
 $\overline{\mathbb{R}^m_+}$ ($m \ge 3$, $\beta > 0$) with $O(|x|^{-(m+\beta-2)})$ decay at infinity
 is symmetric across some hyperplane $x_1 = \lambda_1 \in \mathbb{R}$.
 
-*Source correspondence*: Section 3 (line 680) of `arXiv:2107.03902v1`. -/
+*Source correspondence*: Section 3 (line 680) of `arXiv:2107.03902v2`. -/
 theorem direct_moving_plane_symmetry [NeZero m] (hm : 3 ≤ m) {β cBar : ℝ}
     (hβ : 0 < β) (hcBar : 0 < cBar)
     {u : EuclideanSpace ℝ (Fin m) → ℝ}

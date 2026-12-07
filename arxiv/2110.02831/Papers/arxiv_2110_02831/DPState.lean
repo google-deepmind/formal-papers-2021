@@ -20,7 +20,7 @@ arch-lift transitions (`dpConcat`, `dpLiftArch`), proving exact agreement with
 `SkewMotzkinPath.patternHeight`, pattern-occurrence presence, and `π.length - 1` boundary prefix
 and suffix windows across concatenations, flat steps, and `up`-`down`/`up`-`left` arches.
 
-## Source correspondence (`arXiv:2110.02831v1`)
+## Source correspondence (`arXiv:2110.02831v2`)
 
 - Sections 3.1–3.2 (first-return decomposition state tracking for Tables 1–4): `PathFamily`,
   `DPState`, `stateOfPath`, `dpConcat`, `dpLiftArch`, `stateOfPath_concat`, `stateOfPath_arch`.

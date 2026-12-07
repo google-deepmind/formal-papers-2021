@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pourya Habib Zadeh, Suvrit Sra,
    "Introducing discrepancy values of matrices with application to bounding norms of
-   commutators", arXiv:2111.11855v1, https://arxiv.org/abs/2111.11855v1, DOI:
+   commutators", arXiv:2111.11855v3, https://arxiv.org/abs/2111.11855v3, DOI:
    https://doi.org/10.1016/j.laa.2022.06.026. Original paper copyright (c) 2022 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -19,7 +19,7 @@ import TauCeti.Analysis.Matrix.EuclideanLin
 
 Section 4.3 classes $\Psi(n)$, $r^\delta(A)$, and $\Psi_k(n)$ (`properties.tex`, lines 251--312)
 of *Introducing discrepancy values of matrices with application to bounding norms of commutators*
-(`arXiv:2111.11855v1`): Theorem 4.11, discrepancy-rank characterizations
+(`arXiv:2111.11855v3`): Theorem 4.11, discrepancy-rank characterizations
 at $r^\delta = 0, 1$, median-shift rank inequality, Definition 4.12 ($\Psi_k(n)$), and Lemma 4.13
 ($\mathcal{P}_k^0(n) \subseteq \Psi_k(n)$).
 

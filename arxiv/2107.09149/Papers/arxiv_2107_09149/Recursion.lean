@@ -47,7 +47,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-Source file: `main_v3.tex` (`arXiv:2107.09149v3`):
+Source file: `main_v3.tex` (`arXiv:2107.09149v1`):
 - Section 2, Example 2.2 (p. 3, lines 251–256): `cleared_genSeries_one`, `genSeries_one_eq_div`,
   `genRatFunc_one`, `cleared_genSeries_two`, `genSeries_two_eq_div`, `genRatFunc_two`.
 - Section 2, `\label{Eq:y_is_0_recursion}` and finite $y = 0$ specializations (pp. 3–4,

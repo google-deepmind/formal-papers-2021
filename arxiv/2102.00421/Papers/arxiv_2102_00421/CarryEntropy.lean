@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 # Carry Entropy, Binary Entropy Integral, and Typical Carry Concentration
 
 This module formalizes the entropy and typicality estimates of Section 2 of Linial and Shraibman
-("Larger Corner-Free Sets from Better NOF Exactly-$N$ Protocols", `arXiv:2102.00421v1`) under
+("Larger Corner-Free Sets from Better NOF Exactly-$N$ Protocols", `arXiv:2102.00421v2`) under
 standard Lean axioms:
 
 1. **Base-2 binary entropy and $\lambda = (\log_2 e)/2$**: `binEntropy2`, `linialShraibmanLambda`,

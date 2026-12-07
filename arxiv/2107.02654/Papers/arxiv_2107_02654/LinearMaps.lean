@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Fasma Diele, Carmela Marangi, Cristiano Tamborrino, Cristina Tarantino,
 "Novel energy-preserving splitting integration for Hamiltonian Monte Carlo method",
-arXiv:2107.02654 (v1), https://arxiv.org/abs/2107.02654.
+arXiv:2107.02654 (v3), https://arxiv.org/abs/2107.02654.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -22,7 +22,7 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 
 Formalization of Sections 2 and 3.1 of Fasma Diele, Carmela Marangi, Cristiano Tamborrino, and
 Cristina Tarantino, *Novel energy-preserving splitting integration for Hamiltonian Monte Carlo
-method* (`arXiv:2107.02654v1`, `SplittingHMC_New.tex`).
+method* (`arXiv:2107.02654v3`, `SplittingHMC_New.tex`).
 
 ## Main declarations
 

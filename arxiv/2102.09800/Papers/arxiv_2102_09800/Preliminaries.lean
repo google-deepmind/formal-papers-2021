@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Erwin Kleinfeld, Yoav Segev, "A short
-   characterization of the Octonions", arXiv:2102.09800v2, https://arxiv.org/abs/2102.09800, DOI:
+   characterization of the Octonions", arXiv:2102.09800v4, https://arxiv.org/abs/2102.09800, DOI:
    https://doi.org/10.1080/00927872.2021.1943425. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -21,7 +21,7 @@ import TauCeti.Algebra.Ring.Associator
 
 Bridge lemmas for Definitions 2.1 and Hypotheses 1.2, Remark 3.4, Facts 2.2, Lemmas 2.3–2.6, and
 Proposition 1.4(1)–(2) from Erwin Kleinfeld and Yoav Segev, *A short characterization of the
-Octonions* (`arXiv:2102.09800v2`).
+Octonions* (`arXiv:2102.09800v4`).
 -/
 
 public section

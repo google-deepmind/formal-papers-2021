@@ -1,10 +1,12 @@
 # Sequential Convergence on the Space of Borel Measures (`arXiv:2102.05840v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Liangang Ma, *Sequential convergence on the space of Borel measures*
 (`arXiv:2102.05840v2`), proved entirely under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`). Two source claims over Zariski spaces (`Proposition 4.8` and
 `Proposition 5.8`) are irreparably false and are formally disproved under all standing hypotheses
-(see [Refuted Key Results](#refuted-key-results) and [Formalization Notes](#formalization-notes)).
+(see [Formalization Notes](#formalization-notes)).
 
 ## Source & Attribution
 
@@ -21,25 +23,6 @@ Lean 4 formalization of Liangang Ma, *Sequential convergence on the space of Bor
   (`## Formalization Notes`) are an AI-generated mathematical formalization adapted from the source
   preprint. No endorsement by or affiliation with the original authors or copyright holders is
   implied.
-
-## Refuted Key Results
-
-Two propositions in `main.tex` (`arXiv:2102.05840v2`) are false
-under all standing hypotheses and are formally disproved under standard Lean axioms in
-[`ZariskiMeasures.lean`](Papers/arxiv_2102_05840/ZariskiMeasures.lean) (see [Formalization Notes](#formalization-notes)
-items 6–7 for full mathematical details):
-
-- **Proposition 4.8 (`main.tex:803-813`, `arXiv:2102.05840v2`)**: `Papers.arxiv_2102_05840.not_exists_prop48_zariski_counterexample`, `Papers.arxiv_2102_05840.prop48_zariski_affine_tendstoWeak_always`, `Papers.arxiv_2102_05840.prop48_zariski_projective_tendstoWeak_always`, and `Papers.arxiv_2102_05840.prop48_hypotheses_nonempty`.
-  Over every algebraically closed field $K$, both $\mathbb{A}_K^n$ and $\mathbb{P}_K^n$ are
-  preirreducible in the Zariski topology, so every continuous real-valued function is constant and
-  every sequence of Borel probability measures converges weakly (`TendstoWeak`) to every Borel
-  probability measure (no downstream results in the paper depend on Proposition 4.8).
-- **Proposition 5.8 (`main.tex:1113-1123`, `arXiv:2102.05840v2`)**: `Papers.arxiv_2102_05840.not_exists_prop58_zariski_counterexample`, `Papers.arxiv_2102_05840.prop58_zariski_affine_tendstoTV_of_uniform_closed`, and `Papers.arxiv_2102_05840.prop58_zariski_projective_tendstoTV_of_uniform_closed`.
-  Over every algebraically closed field $K$ and $n \ge 2$, $\mathbb{A}_K^n$ and $\mathbb{P}_K^n$ are
-  non-metrizable Noetherian spaces in the Zariski topology, so uniform convergence of Borel
-  probability measures on all Zariski closed sets implies total variation convergence
-  (`TendstoTV`, proved via `TopologicalSpace.NoetherianSpace.tendsto_tvDist_of_tendsto_sSup_isClosed`;
-  no downstream results in the paper depend on Proposition 5.8).
 
 ## Scope & Overview
 
@@ -187,7 +170,7 @@ Lean axioms:
    Over every algebraically closed field $K$, both $\mathbb{A}_K^n$ and $\mathbb{P}_K^n$ are
    preirreducible in the Zariski topology, so every continuous real-valued function is constant and
    every sequence of Borel probability measures converges weakly (`TendstoWeak`) to every Borel
-   probability measure.
+   probability measure (no downstream results in the paper depend on Proposition 4.8).
    - **Disproofs & non-vacuity witness**:
      `Papers.arxiv_2102_05840.not_exists_prop48_zariski_counterexample`,
      `Papers.arxiv_2102_05840.prop48_zariski_affine_tendstoWeak_always`,
@@ -201,7 +184,8 @@ Lean axioms:
    countable sum of $\{0, 1\}$-valued generic measures on irreducible closed subsets whose weights
    are continuous under uniform convergence on closed sets, so by Scheffé's lemma uniform
    convergence on closed sets implies total variation convergence
-   (`TopologicalSpace.NoetherianSpace.tendsto_tvDist_of_tendsto_sSup_isClosed`).
+   (`TopologicalSpace.NoetherianSpace.tendsto_tvDist_of_tendsto_sSup_isClosed`; no downstream
+   results in the paper depend on Proposition 5.8).
    - **Disproofs**:
      `Papers.arxiv_2102_05840.not_exists_prop58_zariski_counterexample`,
      `Papers.arxiv_2102_05840.prop58_zariski_affine_tendstoTV_of_uniform_closed`, and

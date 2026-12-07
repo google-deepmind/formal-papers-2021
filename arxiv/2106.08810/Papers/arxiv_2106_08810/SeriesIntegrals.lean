@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: S. M. S. Shahriyer, A. S. M. Badrudduza, S.
    Shabab, M. K. Kundu, H. Yu, "Opportunistic Relay in Multicast Channels with Generalized
-   Shadowed Fading Effects: A Physical Layer Security Perspective", arXiv:2106.08810 (v1),
+   Shadowed Fading Effects: A Physical Layer Security Perspective", arXiv:2106.08810 (v2),
    https://arxiv.org/abs/2106.08810. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -48,7 +48,7 @@ $\Pr(\mathcal{C}_{s,m} > 0) = 1 - P_{\mathrm{out}}(0)$ (Eqs. (45), (46)).
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2106.08810v1`, Section III):
+* `main.tex` (`arXiv:2106.08810v2`, Section III):
   - Eqs. (45) and (46): `pnsmcIntegral_eq_one_sub_sopmIntegral_zero`, `sopmTermPair_zero_eq`.
   - Eqs. (42), (43), and (47): `sopmSeriesIntegral`, `sopmDoubleIntegralRaw`,
     `esmcSeriesIntegral`, `sopmIntegral_eq_sopmSeriesIntegral`,
@@ -56,7 +56,7 @@ $\Pr(\mathcal{C}_{s,m} > 0) = 1 - P_{\mathrm{out}}(0)$ (Eqs. (45), (46)).
 
 ## Formalization notes
 
-* In `main.tex` (`arXiv:2106.08810v1`), Eq. (43)
+* In `main.tex` (`arXiv:2106.08810v2`), Eq. (43)
   (lines 614–626) omits the leading `1 -` present in Eq. (42) (yielding
   $1 - P_{\mathrm{out}}(\xi_s)$ whenever $P_{\mathrm{out}}(\xi_s) \neq 1/2$) and prints the
   differentials in reversed order `d\lambda_c^* d\lambda_b^*`; `sopmSeriesIntegral` restores `1 -`

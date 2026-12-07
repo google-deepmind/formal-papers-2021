@@ -54,7 +54,7 @@ non-vacuity witness.
 ## Source correspondence
 
 From `PIAG1.tex` (Subsection `` and Appendix E
-``, `arXiv:2109.04522v1`):
+``, `arXiv:2109.04522v2`):
 
 * Lemma 4.19 (``, Appendix ``):
   `arock_lyapunov_recurrence` (for `0 < τ`, guarding `2 * γ ^ 2 / ((m : ℝ) * (τ : ℝ))`) and

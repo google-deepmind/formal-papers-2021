@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isabella Panaccione, "Attaining Sudan's
-   decoding radius with no genus penalty for algebraic geometry codes", arXiv:2103.11188 (v1),
+   decoding radius with no genus penalty for algebraic geometry codes", arXiv:2103.11188 (v2),
    https://arxiv.org/abs/2103.11188. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2103_11188.ResidueDuality
 This module formalizes the error-locator inclusion, Ehrhard-type adaptation, empirical 3-drop
 criterion, and decoding-radius estimate of Section 3.2 of Isabella Panaccione,
 *"Attaining Sudan's decoding radius with no genus penalty for algebraic geometry codes"*
-(`arXiv:2103.11188v1`).
+(`arXiv:2103.11188v2`).
 
 The nonspecialty complementary-dimension lemma and Weil residue duality
 equivalence `ev_P(S_m(F₀)) = K_y^{(m)}` are factored into `Papers.arxiv_2103_11188.ResidueDuality`.
@@ -48,7 +48,7 @@ equivalence `ev_P(S_m(F₀)) = K_y^{(m)}` are factored into `Papers.arxiv_2103_1
 
 ## Source correspondence
 
-- `ms.tex` (`arXiv:2103.11188v1`):
+- `ms.tex` (`arXiv:2103.11188v2`):
   - Section 3.2 (`ms.tex:606–777`):
     `riemannRochSpace_sub_errorDivisor_le_powerLocatorSpace`,
     `card_error_filter_powerLocatorSpace_two_le`,

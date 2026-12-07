@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Felix G. Jones, Gideon Simpson, "Iterate
-   Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problem", arXiv:2110.03045,
+   Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problems", arXiv:2110.03045,
    https://arxiv.org/abs/2110.03045. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -37,11 +37,11 @@ used to establish Proposition 2.3 in `HilbertScaleEquiv.lean`.
 
 ## Source correspondence
 
-Supports Proposition 2.3 (`\label{p:hilbertscale}`, lines 524--537) of
+Supports Proposition 2.3 (lines 524--537) of
 `main.tex` (`arXiv:2110.03045`).
 -/
 
-@[expose] public section
+public section
 
 open Filter Topology
 open scoped BigOperators RealInnerProductSpace

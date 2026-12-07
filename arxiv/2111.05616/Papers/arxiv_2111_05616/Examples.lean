@@ -24,14 +24,14 @@ Formalization under standard Lean axioms of Section 3 Case 1 ($E > 0$, index 0),
 Example 3.2, and Section 6.1 for
 Candan Güdücü, Jörg Liesen, Volker Mehrmann, and Daniel B. Szyld, *On Non-Hermitian Positive
 (Semi)Definite Linear Algebraic Systems Arising from Dissipative Hamiltonian DAEs*
-(`arXiv:2111.05616v1`):
+(`arXiv:2111.05616v3`):
 
 1. **Case 1 ($E > 0$, index 0)**: `caseOne_isRegular_diffIndex_and_midpointHermPart`.
 2. **Example 3.1**: `mechanicalState`, `mechanicalDHDAE`,
    ODE equivalences (`mechanicalODE_iff_dhdae`, `mechanicalODE_hasDerivAt_iff_dhdae`,
    `mechanicalDHDAE_solution_iff_secondOrderODE`), and `Fin 2` brake-squeal witness
    `exists_mechanicalDHDAE_brake_fin_two_witness`.
-3. **Example 3.2**: `poroelasticDHDAE` (`\eqref{eqn:twoField:opMatrix3}`),
+3. **Example 3.2**: `poroelasticDHDAE` (equation (3.3)),
    regularity, index 0, positive definite midpoint Hermitian part, block-equation equivalence,
    and `Fin 2 ⊕ Fin 2 ⊕ Fin 1` witness.
 
@@ -39,8 +39,7 @@ Cases 2 and 3 are formalized in `ExamplesCaseTwo.lean` and `ExamplesCaseThree.le
 
 ## Source correspondence
 
-- `GudLMS21_arxiv.tex`: `\label{sec:examples}` Case 1,
-  lines 297--341; `\label{num:Brake}`, lines 926--935.
+- `glms.tex`: Section 3 Case 1, lines 283--323; Section 6.1, lines 905--925.
 -/
 
 public section
@@ -119,11 +118,11 @@ private lemma posSemidef_fromBlocks3_diag {I₁ I₂ I₃ 𝕜 : Type*} [Finite 
 
 end PrivateHelpers
 
-/-! ### 1. Case 1 ($E > 0$, index 0), Example 3.1 (`ex:MDK`, `num:Brake`), and Example 3.2 -/
+/-! ### 1. Case 1 ($E > 0$, index 0), Example 3.1 (Section 6.1), and Example 3.2 -/
 
 section CaseOne
 
-/-- **Case 1** (`GudLMS21_arxiv.tex`, lines 301--303): if `sys.E.PosDef`, then `sys` is regular,
+/-- **Case 1** (`glms.tex`, lines 283--285): if `sys.E.PosDef`, then `sys` is regular,
 has index `0`, every staircase form has `n₂ = Fintype.card I`, and `sys.midpointHermPart τ` is
 positive definite for `τ ≥ 0`. -/
 theorem caseOne_isRegular_diffIndex_and_midpointHermPart {I 𝕜 : Type*} [Fintype I] [DecidableEq I]
@@ -134,13 +133,13 @@ theorem caseOne_isRegular_diffIndex_and_midpointHermPart {I 𝕜 : Type*} [Finty
       (∀ τ : ℝ, 0 ≤ τ → (sys.midpointHermPart τ).PosDef) := by
   obtain ⟨hreg, h0⟩ := sys.posDef_E_iff_isRegular_and_diffIndex_eq_zero.mp hE
   refine ⟨hreg, h0, fun st ↦ ?_, fun τ hτ ↦ sys.posDef_midpointHermPart_of_posDef_E hE hτ⟩
-  obtain ⟨hn1, hn4, hn3⟩ := st.diffIndex_eq_zero_iff.mp h0
+  obtain ⟨hn1, hn4, hn3⟩ := (st.diffIndex_eq_zero_iff hreg).mp h0
   exact ⟨hn1, (st.diffIndex_eq_zero_iff_n₂_eq_card hreg).mp h0, hn3, hn4,
     st.isRegular_iff_n₅_eq_zero.mp hreg⟩
 
 section Example31Mechanical
 
-/-- Block state vector `[x₁; x₂]` in `EuclideanSpace 𝕜 (I ⊕ I)` for `\eqref{eq_brake_dae}`. -/
+/-- Block state vector `[x₁; x₂]` in `EuclideanSpace 𝕜 (I ⊕ I)` for equation (3.2). -/
 def mechanicalState {I 𝕜 : Type*} (x₁ x₂ : EuclideanSpace 𝕜 I) : EuclideanSpace 𝕜 (I ⊕ I) :=
   WithLp.toLp 2 (Sum.elim x₁.ofLp x₂.ofLp)
 /-- Definitional formula for `mechanicalState`. -/
@@ -159,8 +158,8 @@ section MechAPI
 variable {I 𝕜 : Type*} [Fintype I] [DecidableEq I] [RCLike 𝕜]
 variable {M D K : Matrix I I 𝕜} (hM : M.PosDef) (hK : K.PosDef) (hD : D.PosSemidef)
 
-/-- **Example 3.1** (`\label{ex:MDK}`, `\eqref{eq_brake_dae}`, lines 305--324;
-`\label{num:Brake}`, lines 926--935): first-order dHDAE on `I ⊕ I` of
+/-- **Example 3.1** (equation (3.2), `glms.tex`, lines 287--306;
+Section 6.1, lines 905--925): first-order dHDAE on `I ⊕ I` of
 $M \ddot{x} + D \dot{x} + K x = f$. -/
 def mechanicalDHDAE : DHDAESystem (I ⊕ I) 𝕜 where
   E := Matrix.fromBlocks M 0 0 K
@@ -208,7 +207,7 @@ private lemma mechanicalDHDAE_mulVec_iff (x₁' x₂' x₁ x₂ f : I → 𝕜) 
   · have h1' : M *ᵥ x₁' = (-D) *ᵥ x₁ + (-K) *ᵥ x₂ + f := by rw [← h1]; simp [neg_mulVec]; abel
     ext (i | j); exacts [by simpa using congrFun h1' i, by simpa using congrFun h2 j]
 
-/-- Pointwise equivalence between `\eqref{MDK_eq}` and `\eqref{eq_brake_dae}` for
+/-- Pointwise equivalence between equation (3.1) and equation (3.2) for
 `(x_dot, x)`. -/
 theorem mechanicalODE_iff_dhdae (x x_dot x_ddot f : EuclideanSpace 𝕜 I) :
     M *ᵥ x_ddot.ofLp + D *ᵥ x_dot.ofLp + K *ᵥ x.ofLp = f.ofLp ↔
@@ -221,7 +220,7 @@ theorem mechanicalODE_iff_dhdae (x x_dot x_ddot f : EuclideanSpace 𝕜 I) :
       Sum.elim x_dot.ofLp x.ofLp + Sum.elim f.ofLp 0
   rw [mechanicalDHDAE_mulVec_iff hM hK hD]; exact ⟨fun h ↦ ⟨h, rfl⟩, And.left⟩
 
-/-- Trajectory equivalence between `\eqref{MDK_eq}` and `\eqref{eq_brake_dae}`. -/
+/-- Trajectory equivalence between equation (3.1) and equation (3.2). -/
 theorem mechanicalODE_hasDerivAt_iff_dhdae {x x_dot x_ddot f : ℝ → EuclideanSpace 𝕜 I} {t : ℝ}
     (hx : HasDerivAt x (x_dot t) t) (hx_dot : HasDerivAt x_dot (x_ddot t) t) :
     HasDerivAt (fun s ↦ mechanicalState (x_dot s) (x s))
@@ -237,8 +236,8 @@ theorem mechanicalODE_hasDerivAt_iff_dhdae {x x_dot x_ddot f : ℝ → Euclidean
   exact ⟨L.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt t (hx_dot.prodMk hx),
     mechanicalODE_iff_dhdae hM hK hD (x t) (x_dot t) (x_ddot t) (f t)⟩
 
-/-- Every solution `(x₁, x₂)` of `\eqref{eq_brake_dae}` has `x₂' = x₁` and solves
-`\eqref{MDK_eq}`. -/
+/-- Every solution `(x₁, x₂)` of equation (3.2) has `x₂' = x₁` and solves
+equation (3.1). -/
 theorem mechanicalDHDAE_solution_iff_secondOrderODE
     {x₁ x₂ x₁' x₂' f : ℝ → EuclideanSpace 𝕜 I} {t : ℝ} :
     (mechanicalDHDAE hM hK hD).E.toEuclideanLin (mechanicalState (x₁' t) (x₂' t)) =
@@ -280,7 +279,7 @@ variable {I_u I_p 𝕜 : Type*} [Fintype I_u] [DecidableEq I_u] [Fintype I_p] [D
   [RCLike 𝕜] {Y A : Matrix I_u I_u 𝕜} {M K : Matrix I_p I_p 𝕜} (hY : Y.PosDef) (hA : A.PosDef)
   (hM : M.PosDef) (hK : K.PosSemidef) (D : Matrix I_p I_u 𝕜)
 
-/-- **Example 3.2** (`\label{ex:poro}`, `\eqref{eqn:twoField:opMatrix3}`, lines 326--341):
+/-- **Example 3.2** (equation (3.3), `glms.tex`, lines 308--323):
 poroelasticity dHDAE on `(I_u ⊕ I_u) ⊕ I_p` with `E = diag(Y, A, M) > 0` and `K ≥ 0`. -/
 def poroelasticDHDAE : DHDAESystem ((I_u ⊕ I_u) ⊕ I_p) 𝕜 where
   E := Matrix.fromBlocks3 Y 0 0 0 A 0 0 0 M
@@ -315,7 +314,7 @@ theorem posDef_midpointHermPart_poroelasticDHDAE {τ : ℝ} (hτ : 0 ≤ τ) :
   (caseOne_isRegular_diffIndex_and_midpointHermPart
     (posDef_E_poroelasticDHDAE hY hA hM hK D)).2.2.2 τ hτ
 
-/-- Block-equation equivalence for `\eqref{eqn:twoField:opMatrix3}`. -/
+/-- Block-equation equivalence for equation (3.3). -/
 theorem poroelasticDHDAE_mulVec_iff (w w' u u' f : I_u → 𝕜) (p p' g : I_p → 𝕜) :
     let sys := poroelasticDHDAE hY hA hM hK D
     sys.E *ᵥ Matrix.vec3 w' u' p' = (sys.J - sys.R) *ᵥ Matrix.vec3 w u p +

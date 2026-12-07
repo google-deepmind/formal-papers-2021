@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shuo Li, "Zeckendorf expansion, Dirichlet
-   series and infinite series involving the infinite Fibonacci word", arXiv:2106.05672 (v1),
+   series and infinite series involving the infinite Fibonacci word", arXiv:2106.05672 (v2),
    https://arxiv.org/abs/2106.05672. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Topology.Order.Real
 
 This module formalizes the Zeckendorf bit and binary word representations, the golden-ratio real
 sequences `δ(n)` and `δ'(n)`, the trailing-zero parity classification `d(n)`, and the Fibonacci
-index-shift maps `τ_0` (`Nat.fibSuccShift`) and `τ_1` from `arXiv:2106.05672v1` in Lean with
+index-shift maps `τ_0` (`Nat.fibSuccShift`) and `τ_1` from `arXiv:2106.05672v2` in Lean with
 standard axioms, reusing `Nat.zeckendorfDigit` and `Nat.fibSuccShift`.
 
 ## Main declarations
@@ -66,7 +66,7 @@ standard axioms, reusing `Nat.zeckendorfDigit` and `Nat.fibSuccShift`.
 
 ## Formalization Notes
 
-* In Corollary 1 (`arXiv:2106.05672v1`, line 272), the right-hand side of the union identity is
+* In Corollary 1 (`arXiv:2106.05672v2`, line 272), the right-hand side of the union identity is
   printed as `{δ(n) | n ∈ ℕ⁺, n ≥ 1}`, whereas Proposition 6 (line 261) gives
   `{τ_0(n) | n ∈ ℕ⁺} ∪ {τ_1(n) | n ∈ ℕ⁺} = {n ∈ ℕ⁺ | n ≥ 2}` (and eq. (3) at line 295 splits off
   `n = 1` via `∑_{n ≥ 2} δ(n)^{-s} + δ(1)^{-s}`). Since `δ` is strictly increasing, `δ(1)` is

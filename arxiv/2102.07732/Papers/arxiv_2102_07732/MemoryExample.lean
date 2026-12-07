@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arindam Mitra, Gautam Sharma, Sibasish
    Ghosh, "Information leak and incompatibility of physical context: A modified approach",
-   arXiv:2102.07732 (v1), https://arxiv.org/abs/2102.07732, DOI:
+   arXiv:2102.07732 (v3), https://arxiv.org/abs/2102.07732, DOI:
    https://doi.org/10.1103/PhysRevA.104.032225. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -25,7 +25,7 @@ import TauCeti.Analysis.Matrix.Spectrum
 This module formalizes the bipartite qubit memory example (Section IV, Example 2,
 Equations (33)–(35)), the `σ_y`-eigenbasis closed forms, Wootters concurrence, Figure 1
 (`Plot.pdf`) verification, and the disproof and family-restricted repair of Conjecture 1 from
-Mitra, Sharma, and Ghosh (`arXiv:2102.07732v1`) under standard Lean axioms.
+Mitra, Sharma, and Ghosh (`arXiv:2102.07732v3`) under standard Lean axioms.
 
 ## Main declarations
 
@@ -342,7 +342,7 @@ theorem partialTraceRight_memPostState₁_pauliZPOVM {n_M : Type*} [Fintype n_M]
     exact Complex.ofReal_re _ |>.symm ▸ rfl
   rw [← Complex.coe_smul, hprob]
 
-/-- **Erratum #3 (`arXiv:2102.07732v1`, Sec. IV Example 2)**: the paper claims
+/-- **Erratum #3 (`arXiv:2102.07732v3`, Sec. IV Example 2)**: the paper claims
 `σ_A = p ∑ i p'_i |i⟩⟨i| + ((1 - p)/2) I`, whereas the true post-`S_z` marginal is
 `∑ i p'_i |i⟩⟨i|`. At `U_A = 1`, `U_M = 1`, `p = 1/2`, `α' = 1`, `β' = 0`, the true `(0,0)`
 entry is `3/4` while the claimed `(0,0)` entry is `5/8`. -/
@@ -1181,7 +1181,7 @@ theorem strictMonoOn_example2ConcurrenceClosed_threshold :
     (by nlinarith [hp1_gt, hlt] : 4 * p₁ ^ 2 - 1 < 4 * p₂ ^ 2 - 1)
   linarith
 
-/-- **Erratum #4 (`arXiv:2102.07732v1`, Fig. 1 / `Plot.pdf` caption)**: although the caption
+/-- **Erratum #4 (`arXiv:2102.07732v3`, Fig. 1 / `Plot.pdf` caption)**: although the caption
 claims all three plotted curves are normalized by their maximum values, at `p = 1` the plotted
 quantities in bits equal `I(A:M)/log 2 > 1`, `C(1) < 1`, and `(I - I^M)/log 2 < 1`. -/
 theorem plot_not_normalized :
@@ -1205,7 +1205,7 @@ theorem plot_not_normalized :
     rw [show (16 : ℝ) = 2 ^ 4 by norm_num, show (27 : ℝ) = 3 ^ 3 by norm_num,
       Real.log_pow, Real.log_pow] at h16; norm_num at h16; linarith
 
-/-- **Erratum #5 (`arXiv:2102.07732v1`, Sec. IV Example 2 text)**: the paper claims the
+/-- **Erratum #5 (`arXiv:2102.07732v3`, Sec. IV Example 2 text)**: the paper claims the
 leakage difference is a monotonically increasing function of concurrence, whereas concurrence is
 identically `0` on `[1/2, p_*]` while the leakage difference strictly increases from `0` to
 `example2LeakageDiffClosed p_* > 0`. -/
@@ -1228,7 +1228,7 @@ end Example2PauliY
 
 section Conjecture1
 
-/-- **Conjecture 1** (`arXiv:2102.07732v1`, Sec. IV): across arbitrary bipartite states `σ₁`, `σ₂`
+/-- **Conjecture 1** (`arXiv:2102.07732v3`, Sec. IV): across arbitrary bipartite states `σ₁`, `σ₂`
 with the same input marginal `Tr_M[σ₁] = Tr_M[σ₂]` and rank-one sharp measurements `X, Y`,
 increasing initial quantum mutual information `I(A : M)_{σ₁} ≤ I(A : M)_{σ₂}` is claimed to
 monotonically decrease the memory-assisted modified IPC `modifiedIPCMemory`. -/

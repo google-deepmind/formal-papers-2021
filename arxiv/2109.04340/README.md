@@ -1,5 +1,7 @@
 # Online Search for a Hyperplane in High-Dimensional Euclidean Space (`arXiv:2109.04340`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This package formalizes Antonios Antoniadis, Ruben Hoeksma, Sándor Kisfaludi-Bak, and Kevin Schewior, *"Online Search for a Hyperplane in High-Dimensional Euclidean Space"* (`arXiv:2109.04340`) in Lean 4 (`v4.36.0`). All definitions, intermediate lemmas, theorems, and sharpness counterexamples live inside `namespace Papers.arxiv_2109_04340` and are proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Two boundary/regularity hypotheses omitted in the source text—closedness of `convexHull ℝ V` in the converse of Lemma 3 (`lem:aux`) and `d ≥ 2` in Lemma 6 (`lem:hamiltonian`) and Theorem 2 (`thm:upper`)—are documented in `## Formalization Notes` together with compiling counterexamples.
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ This package formalizes Antonios Antoniadis, Ruben Hoeksma, Sándor Kisfaludi-Ba
 - **Title**: *Online Search for a Hyperplane in High-Dimensional Euclidean Space*
 - **Author(s)**: Antonios Antoniadis, Ruben Hoeksma, Sándor Kisfaludi-Bak, Kevin Schewior
 - **Copyright**: Copyright © 2021 Antonios Antoniadis, Ruben Hoeksma, Sándor Kisfaludi-Bak, Kevin Schewior (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.04340 (`arXiv:2109.04340`)
+- **Source**: https://arxiv.org/abs/2109.04340 (`arXiv:2109.04340v1`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

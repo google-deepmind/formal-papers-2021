@@ -20,9 +20,9 @@ import Mathlib.Data.Nat.Choose.Multinomial
 /-!
 # Moment Upper Bounds for Block Dirichlet Polynomial Products and Fourth Powers
 
-This module formalizes Proposition 3.5 (``) and the fourth-moment estimate
-`\eqref{N2k2bound}` from Peng Gao's paper *Sharp lower bounds for moments of $\zeta'(\rho)$*
-(`arXiv:2106.03057`, `BoundsDerZetafcn.tex`, Subsections 3.9 and 3.10) under `RiemannHypothesis`,
+This module formalizes Proposition 3.5 and the fourth-moment estimate Eq. (3.37)
+from Peng Gao's paper *Sharp lower bounds for moments of $\zeta'(\rho)$*
+(`arXiv:2106.03057v1`, `BoundsDerZetafcn.tex`, Subsections 3.9 and 3.10) under `RiemannHypothesis`,
 using `sum_Ioc_norm_dirichletPoly_sq_le`, Euler-product factorizations over disjoint dyadic prime
 blocks, and dyadic summation over nontrivial zeros `0 < Im ρ ≤ T`.
 

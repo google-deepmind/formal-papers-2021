@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "Papers.arxiv_2101_06576"
-  description: "Lean 4 formalization of \"Telescopers for differential forms with one parameter\" (arXiv:2101.06576v1)."
+  description: "Lean 4 formalization of \"Telescopers for differential forms with one parameter\" (arXiv:2101.06576v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -24,9 +24,10 @@ sources:
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2021
-    url: "https://arxiv.org/abs/2101.06576v1"
+    url: "https://arxiv.org/abs/2101.06576v2"
     source_category: "arxiv"
-    arxiv: "2101.06576v1"
+    arxiv: "2101.06576"
+    arxiv_version: "v2"
     language: "en"
     note: "Formalizes arXiv:2101.06576v1 (January 2021), open-access under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)."
 

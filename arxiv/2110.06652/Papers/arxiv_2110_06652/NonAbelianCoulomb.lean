@@ -34,13 +34,13 @@ axioms.
   `Papers.arxiv_2110_06652.nonneg_sum_pullbackCutSign_div_attractorCurrent`,
   `Papers.arxiv_2110_06652.weakCut_weighted_sum_le_compl_of_isScalingSolution`,
   `Papers.arxiv_2110_06652.weakCut_weighted_sum_le_compl_of_isAttractorSolution`:
-  the lifted-cycle polygon inequality (``) and the dimension-weighted weak-cut
+  the lifted-cycle polygon inequality (Eq. (2.19)) and the dimension-weighted weak-cut
   inequality $\sum_{(a : i \to j) \in I} d_i d_j \le \sum_{(a : i \to j) \in Q_1 \setminus I}
-  d_i d_j$ (``) under non-negative lifted-cycle current decomposition.
+  d_i d_j$ (Eq. (2.20)) under non-negative lifted-cycle current decomposition.
 * `Papers.arxiv_2110_06652.TriangularNode`,
   `Papers.arxiv_2110_06652.isBiconnectedQuiver_triangularNode`,
   `Papers.arxiv_2110_06652.all_simpleCycles_lifted_of_cyclic3_unit`: unconditional verification
-  of $p^{-1}(Q_2) = Q^d_2$ and `` on 3-node cyclic quivers when $d_0 = 1$.
+  of $p^{-1}(Q_2) = Q^d_2$ and Eq. (2.20) on 3-node cyclic quivers when $d_0 = 1$.
 * `Papers.arxiv_2110_06652.isBiconnectedQuiver_abelianized`: preservation of biconnectedness
   under Abelianization when $|Q_0| \ge 3$ and $d_i \ge 1$.
 * `Papers.arxiv_2110_06652.triangularWitnessDim`,
@@ -52,8 +52,8 @@ axioms.
 
 ## Source correspondence
 
-* Section 2.5 (``, ``, ``), Appendix A.4
-  (``).
+* Section 2.5 (Eq. (2.18), Eq. (2.19), Eq. (2.20)), Appendix A.4
+  (Lemma A.7).
 
 ## Formalization notes
 
@@ -74,7 +74,7 @@ open scoped BigOperators
 
 universe u v
 
-/-! ### 1. Lifted Simple Cycles $p^{-1}(Q_2)$ and Weak-Cut Constraints (``) -/
+/-! ### 1. Lifted Simple Cycles $p^{-1}(Q_2)$ and Weak-Cut Constraints (Eqs. (2.19)–(2.20)) -/
 
 private theorem toTotalList_mapPath {Q : Type*} [Quiver Q] {R : Type*} [Quiver R] (φ : Q ⥤q R) :
     ∀ {a b : Q} (p : Path a b), (φ.mapPath p).toTotalList = p.toTotalList.map φ.mapTotal
@@ -133,7 +133,7 @@ theorem isLiftedSimpleCycle_iff (w : SimpleCycle (AbelianizedNode V d)) :
       ∃ w₀ : SimpleCycle V,
         (∀ e ∈ w.arrows, (abelianizedProj V d).mapTotal e ∈ w₀.arrows) ∧
           Set.InjOn (abelianizedProj V d).mapTotal
-            (w.arrows : Set (Total (AbelianizedNode V d))) := Iff.rfl
+            (w.arrows : Set (Total (AbelianizedNode V d))) := by rfl
 
 /-- A simple cycle `w` of `AbelianizedNode V d` is a lifted simple cycle if and only if every
 closed cycle path representing `w` projects under `abelianizedProj V d` to a vertex-simple cycle

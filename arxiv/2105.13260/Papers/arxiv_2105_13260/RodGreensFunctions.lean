@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marcus Khuri, Gilbert Weinstein, Sumio
    Yamada, "Balancing Static Vacuum Black Holes with Signed Masses in 4 and 5 Dimensions",
-   arXiv:2105.13260 (v1), https://arxiv.org/abs/2105.13260, DOI:
+   arXiv:2105.13260 (v2), https://arxiv.org/abs/2105.13260, DOI:
    https://doi.org/10.1103/PhysRevD.104.044063. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -49,7 +49,7 @@ identities, and axisymmetric and 3D Euclidean harmonicity.
 
 ## Source correspondence
 
-`Khuri_Weinstein_Yamada_NegativeMass.tex` (`arXiv:2105.13260v1`):
+`Khuri_Weinstein_Yamada_NegativeMass.tex` (`arXiv:2105.13260v2`):
 - Section 2.1 ("Green's functions on $\mathbb{R}^3$"), equations (2.8)–(2.12).
 
 ## Formalization Notes

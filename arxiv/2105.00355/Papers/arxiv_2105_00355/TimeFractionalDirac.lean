@@ -11,7 +11,6 @@ module
 -/
 
 public import Papers.arxiv_2105_00355.BrillouinZone
-public import Papers.arxiv_2105_00355.RiemannLiouville
 
 /-!
 # Spatial Discrete Dirac Operator, Discrete Laplacian, and Fourier Multipliers
@@ -21,7 +20,7 @@ $\mathbb{C} \otimes \mathcal{C}\ell_{n+1,n+1}$, discrete Laplacian $\Delta_h$, W
 anticommutation relations and algebraic factorization $(D_h)^2 = -\Delta_h$, discrete Schwartz
 continuity on $\mathcal{S}(h\mathbb{Z}^n)$, $\ell_1$ summability bounds, and discrete Fourier
 multiplier identities from Sections 3.1 and 3.2 of Nelson Faustino, *On fractional semidiscrete
-Dirac operators of Lévy-Leblond type* (`arXiv:2105.00355v1`), under standard Lean axioms.
+Dirac operators of Lévy-Leblond type* (`arXiv:2105.00355v2`), under standard Lean axioms.
 
 ## Main declarations
 

@@ -10,6 +10,7 @@ module
    authors is implied. See README.md.
 -/
 
+public import Papers.arxiv_2105_11642.DualConjugation
 public import Papers.arxiv_2105_11642.EuclideanDual
 
 import Mathlib.Analysis.Fourier.Convolution
@@ -25,20 +26,21 @@ This module completes Appendix A of John J. F. Fournier,
 *Fourier majorants that match norms* (`arXiv:2105.11642`), building on the dual test cone
 $R(c)$ and variational ingredients in `Papers.arxiv_2105_11642.EuclideanDual`:
 
-1. **Lemma A.1 (`\label{continuousnorm}`, `lemma_continuous_norm`)**: for $1 < p < 2$ and a
-   nontrivial $c \in L^{p'}(E)$, $\check{c}$ admits a partial majorant in $L^p(E)$ if and only
-   if $K_p(c) > 0$. In that case, the unique minimal-norm partial majorant is
-   $F_0 = K_p(c)^{-p'} h |h|^{p'-2}$, where $h \in \overline{R(c)}$ is the unique element of
-   minimal $L^{p'}$ norm, $\|F_0\|_p = 1 / K_p(c)$, and
-   $\mathrm{supp} \widehat{h} \subseteq \mathrm{supp} c$.
-2. **Theorem A.2 (`\label{real-th}`, `theorem_euclidean_majorant`)**: for $p = 2j/(2j-1)$ with
-   an integer $j > 1$ and any $f \in L^p(E)$, $f$ has a minimal-norm majorant of the form
-   $F = G^j (\overline{G})^{j-1}$ with $G \in L^{2j}(E)$, $\widehat{G} \ge 0$ as a tempered
-   distribution, $\mathrm{supp} \widehat{G} \subseteq \mathrm{supp} \widehat{f}$,
+1. **Theorem A.1 (`main.tex:1617`, proved in `EuclideanFullMajorant`)**:
+   for $p = 2j/(2j-1)$ with an integer $j > 1$ and any $f \in L^p(E)$, $f$ has a minimal-norm
+   majorant of the form $F = G^j (\overline{G})^{j-1}$ with $G \in L^{2j}(E)$,
+   $\widehat{G} \ge 0$ as a tempered distribution,
+   $\mathrm{supp} \widehat{G} \subseteq \mathrm{supp} \widehat{f}$,
    $\|G\|_{2j} \le \|f\|_p^{1/(2j-1)}$, $\|F\|_p \le \|f\|_p$, and
    $\mathrm{supp} \widehat{F} \subseteq \overline{j S + (j-1)(-S)}$ where
    $S = \mathrm{supp} \widehat{f}$.
-3. **Remark A.3 (`\label{rm:MissingContinuity}`, `exists_same_norm_euclidean_majorant`)**:
+2. **Lemma A.2 (`main.tex:1761`, `lemma_continuous_norm`)**: for
+   $1 < p < 2$ and a nontrivial $c \in L^{p'}(E)$, $\check{c}$ admits a partial majorant in
+   $L^p(E)$ if and only if $K_p(c) > 0$. In that case, the unique minimal-norm partial majorant
+   is $F_0 = K_p(c)^{-p'} h |h|^{p'-2}$, where $h \in \overline{R(c)}$ is the unique element of
+   minimal $L^{p'}$ norm, $\|F_0\|_p = 1 / K_p(c)$, and
+   $\mathrm{supp} \widehat{h} \subseteq \mathrm{supp} c$.
+3. **Remark A.3 (`main.tex:2118`)**:
    rescaling the minimal majorant produces a Euclidean majorant $F_1 = G_1^j (\overline{G_1})^{j-1}$
    with $\|F_1\|_p = \|f\|_p$.
 
@@ -46,27 +48,30 @@ $R(c)$ and variational ingredients in `Papers.arxiv_2105_11642.EuclideanDual`:
 
 * `Papers.arxiv_2105_11642.exists_isPartialMajorant_iff_pos`: existence criterion $K_p(c) > 0$
   for partial majorants in $L^p(E)$.
-* `Papers.arxiv_2105_11642.lemma_continuous_norm`: Appendix A Lemma A.1.
+* `Papers.arxiv_2105_11642.lemma_continuous_norm`: Appendix A Lemma A.2 (`main.tex:1761`).
 * `Papers.arxiv_2105_11642.lpIntegerMajorantPower`,
   `Papers.arxiv_2105_11642.lpIntegerMajorantPowerLp`,
   `Papers.arxiv_2105_11642.iterateSumSet`: pointwise $G^j \overline{G}^{j-1}$ operator and
   iterated Minkowski sumset.
-* `Papers.arxiv_2105_11642.theorem_euclidean_majorant`: Appendix A Theorem A.2
-  (`\label{real-th}`, proved in `Papers.arxiv_2105_11642.EuclideanFullMajorant`).
-* `Papers.arxiv_2105_11642.exists_same_norm_euclidean_majorant`: Appendix A Remark A.3
-  (`\label{rm:MissingContinuity}`, proved in `Papers.arxiv_2105_11642.EuclideanFullMajorant`).
+* `Papers.arxiv_2105_11642.EuclideanDualSetLiteral`,
+  `Papers.arxiv_2105_11642.exists_counterexample_euclideanDualSetLiteral`: counterexample
+  showing why the a.e. support condition in `EuclideanDualSet` is required for Eq. (A.2)
+  (`main.tex:1823-1824`) and support inclusion (`main.tex:1906-1910`).
 
 ## Source correspondence
 
-* `main.tex`: Lemma A.1,
-  Theorem A.2, Remark A.3.
+* `main.tex:1617-1915, 2118-2138`: Theorem A.1, Lemma A.2, and Remark A.3.
 
 ## Formalization Notes
 
-None.
+* `EuclideanDualSet` makes explicit the condition `∀ᵐ ξ, (c : E → ℂ) ξ = 0 → d ξ = 0`
+  omitted from the prose definition of $R(c)$ (`main.tex:1673-1683`);
+  `exists_counterexample_euclideanDualSetLiteral` proves that omitting it breaks both
+  Eq. (A.2) (`main.tex:1823-1824`) and the distributional support inclusion
+  (`main.tex:1906-1910`).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -76,7 +81,7 @@ open scoped ComplexConjugate ENNReal NNReal InnerProductSpace RealInnerProductSp
 
 namespace Papers.arxiv_2105_11642
 
-section LemmaA1
+section LemmaA2
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
@@ -549,7 +554,7 @@ private lemma isPartialMajorant_minimizer_dualConjugate {p : ℝ≥0∞} [hp : F
   filter_upwards [him_zero, hdom_ae] with ξ him hdom hc0
   exact ⟨him, hdom hc0⟩
 
-/-- **Appendix A, Lemma A.1 (`\label{continuousnorm}`, existence criterion)**:
+/-- **Appendix A, Lemma A.2 (`main.tex:1761-1787`, existence criterion)**:
 for `1 < p < 2` and `c ∈ L^{p'}(E)` with `‖c‖ ≠ 0`, `č` admits a partial majorant in `L^p(E)`
 if and only if `0 < euclideanDualInf p c`. -/
 theorem exists_isPartialMajorant_iff_pos {p : ℝ≥0∞} [hp : Fact (1 ≤ p)] (hp1 : 1 < p) (hp₂ : p < 2)
@@ -576,7 +581,7 @@ theorem exists_isPartialMajorant_iff_pos {p : ℝ≥0∞} [hp : Fact (1 ≤ p)] 
       existsUnique_norm_minimizer_closure_euclideanDualSet hp1 hp₂ hc
     exact ⟨_, isPartialMajorant_minimizer_dualConjugate hp1 hp₂ hK_pos hh_cl hh_min hh_norm⟩
 
-/-- **Appendix A, Lemma A.1**:
+/-- **Appendix A, Lemma A.2**:
 for `1 < p < 2` and `c ∈ L^{p'}(E)` with `‖c‖ ≠ 0` and `0 < K_p(c)`, there exists a unique
 minimal-norm partial majorant `F₀ ∈ L^p(E)` of `č`, given by
 `F₀ = K_p(c)^{-p'} h |h|^{p'-2}` where `h ∈ \overline{R(c)}` is the unique element of minimal
@@ -689,9 +694,9 @@ theorem lemma_continuous_norm {p : ℝ≥0∞} [hp : Fact (1 ≤ p)] (hp1 : 1 < 
   exact ⟨h, F₀, hh_cl, hh_min, hh_norm, rfl, hF₀_maj, hF₀_min, hF₀_uniq, hF₀_norm,
     dsupport_fourier_subset_of_mem_closure_euclideanDualSet hp1 hp₂.le hh_cl⟩
 
-end LemmaA1
+end LemmaA2
 
-section TheoremA2
+section TheoremA1
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
@@ -711,9 +716,8 @@ lemma specialExponent_le_two {j : ℕ} (hj : 2 ≤ j) : specialExponent j ≤ 2 
 def lpIntegerMajorantPower (j : ℕ) (z : ℂ) : ℂ :=
   z ^ j * (starRingEnd ℂ z) ^ (j - 1)
 
-@[simp]
 theorem lpIntegerMajorantPower_apply (j : ℕ) (z : ℂ) :
-    lpIntegerMajorantPower j z = z ^ j * (starRingEnd ℂ z) ^ (j - 1) := rfl
+    lpIntegerMajorantPower j z = z ^ j * (starRingEnd ℂ z) ^ (j - 1) := by rfl
 
 lemma lpIntegerMajorantPower_eq_primalOfDualPointwise {j : ℕ} (hj : 1 ≤ j) (z : ℂ) :
     lpIntegerMajorantPower j z = primalOfDualPointwise j z := by
@@ -940,7 +944,7 @@ omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [Bo
 theorem iterateSumSet_def (j : ℕ) (S : Set E) :
     iterateSumSet j S =
       Nat.rec {(0 : E)} (fun _ acc ↦ acc + S) j +
-        Nat.rec {(0 : E)} (fun _ acc ↦ acc + (-S)) (j - 1) := rfl
+        Nat.rec {(0 : E)} (fun _ acc ↦ acc + (-S)) (j - 1) := by rfl
 
 /-- If `f ∈ L^p(E)` (`1 ≤ p ≤ 2`) has `‖f‖ ≠ 0`, then `‖𝓕_p f‖ ≠ 0`. -/
 lemma fourierTransformLp_ne_zero_of_ne_zero {p : ℝ≥0∞} [hp : Fact (1 ≤ p)] (hp₂ : p ≤ 2)
@@ -968,6 +972,342 @@ lemma fourierTransformLp_ne_zero_of_ne_zero {p : ℝ≥0∞} [hp : Fact (1 ≤ p
   have hf0 : f = 0 := Lp.ext (hae0.trans (Lp.coeFn_zero ℂ p volume).symm)
   exact hf (by simp [hf0])
 
-end TheoremA2
+end TheoremA1
+
+section DualSetCounterexample
+
+/-- Literal prose test set `R_lit(c)` from `main.tex:1673-1683` without the implicit condition
+that `d = 0` almost everywhere on `{c = 0}`. -/
+@[expose] def EuclideanDualSetLiteral {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    (p : ℝ≥0∞) (c : Lp ℂ p.conjExponent (volume : Measure E)) :
+    Set (Lp ℂ p.conjExponent (volume : Measure E)) :=
+  {w : Lp ℂ p.conjExponent (volume : Measure E) |
+    ∃ d : E → ℝ, IsNonnegBoundedCompactFun d ∧
+      (∫ ξ : E, ‖(c : E → ℂ) ξ‖ * d ξ = 1) ∧
+      (w : E → ℂ) =ᵐ[volume] 𝓕⁻ (fun ξ : E ↦ (d ξ : ℂ))}
+
+/-- **Counterexample to literal `R(c)` without the a.e.-support condition (`main.tex:1673-1683`,
+`1823-1824`, `1906-1910`)**: for `E = ℝ` and `p = 4/3` (`j = 2`), there exist `c ∈ L^4(ℝ)` with
+`‖c‖ ≠ 0`, a partial majorant `F ∈ L^{4/3}(ℝ)` of `č`, and `w ∈ R_lit(c)` (with Fourier transform
+`d`) such that Eq. (A.2) fails (`∫ ξ, (𝓕_p F ξ).re * d ξ < 1`) and
+`¬ (Distribution.dsupport (𝓕 (Lp.toTemperedDistribution w)) ⊆
+  Distribution.dsupport (Lp.toTemperedDistribution c))`. -/
+theorem exists_counterexample_euclideanDualSetLiteral :
+    ∃ (c : Lp ℂ (specialExponent 2).conjExponent (volume : Measure ℝ))
+      (F : Lp ℂ (specialExponent 2) (volume : Measure ℝ))
+      (w : Lp ℂ (specialExponent 2).conjExponent (volume : Measure ℝ))
+      (d : ℝ → ℝ),
+      ‖c‖ ≠ 0 ∧
+      (by
+        have : Fact (1 ≤ specialExponent 2) :=
+          ⟨(one_lt_specialExponent (by decide : 2 ≤ 2)).le⟩
+        exact IsPartialMajorant (specialExponent_le_two (by decide : 2 ≤ 2)) c F) ∧
+      IsNonnegBoundedCompactFun d ∧
+      (∫ ξ : ℝ, ‖(c : ℝ → ℂ) ξ‖ * d ξ = 1) ∧
+      (w : ℝ → ℂ) =ᵐ[volume] 𝓕⁻ (fun ξ : ℝ ↦ (d ξ : ℂ)) ∧
+      (∫ ξ : ℝ, ((by
+        have : Fact (1 ≤ specialExponent 2) :=
+          ⟨(one_lt_specialExponent (by decide : 2 ≤ 2)).le⟩
+        exact ⇑(fourierTransformLp ℝ (specialExponent 2)
+          (specialExponent_le_two (by decide : 2 ≤ 2)) F) : ℝ → ℂ) ξ).re * d ξ < 1) ∧
+      ¬ (Distribution.dsupport (𝓕 (Lp.toTemperedDistribution w) : 𝓢'(ℝ, ℂ)) ⊆
+        Distribution.dsupport (Lp.toTemperedDistribution c : 𝓢'(ℝ, ℂ))) := by
+  have hj2 : 2 ≤ 2 := le_rfl
+  have hp1 : (1 : ℝ≥0∞) < specialExponent 2 := one_lt_specialExponent (by decide : 2 ≤ 2)
+  have hp2 : specialExponent 2 ≤ 2 := specialExponent_le_two hj2
+  have : Fact (1 ≤ specialExponent 2) := ⟨hp1.le⟩
+  have : Fact (1 ≤ (specialExponent 2).conjExponent) :=
+    ⟨one_le_two.trans (two_le_conjExponent_of_le_two hp1 hp2)⟩
+  let b₁ : ContDiffBump (0 : ℝ) := ⟨1 / 2, 1, by norm_num, by norm_num⟩
+  let b₂ : ContDiffBump (3 : ℝ) := ⟨1 / 2, 1, by norm_num, by norm_num⟩
+  let φ₁ : ℝ → ℝ := fun x ↦ b₁ x
+  let φ₂ : ℝ → ℝ := fun x ↦ b₂ x
+  have hdisj : ∀ x : ℝ, φ₁ x * φ₂ x = 0 := by
+    intro x
+    by_cases hx₁ : φ₁ x = 0
+    · simp [hx₁]
+    · have hball₁ : x ∈ ball (0 : ℝ) 1 := by rwa [← b₁.support_eq]
+      have hx_lt : |x| < 1 := by simpa [Real.dist_eq] using hball₁
+      have hnot₂ : x ∉ ball (3 : ℝ) 1 := by
+        rw [Metric.mem_ball, Real.dist_eq, abs_lt]
+        intro ⟨h1, _⟩
+        have := (abs_lt.mp hx_lt).2
+        linarith
+      have hx₂ : φ₂ x = 0 := by
+        by_contra hne
+        exact hnot₂ (b₂.support_eq ▸ hne)
+      simp [hx₂]
+  have hφ₁_int_sq : Integrable (fun x : ℝ ↦ φ₁ x * φ₁ x) volume :=
+    (b₁.continuous.mul b₁.continuous).integrable_of_hasCompactSupport
+      (b₁.hasCompactSupport.mul_right)
+  have hφ₂_int_sq : Integrable (fun x : ℝ ↦ φ₂ x * φ₂ x) volume :=
+    (b₂.continuous.mul b₂.continuous).integrable_of_hasCompactSupport
+      (b₂.hasCompactSupport.mul_right)
+  let I₁ : ℝ := ∫ x : ℝ, φ₁ x * φ₁ x
+  let I₂ : ℝ := ∫ x : ℝ, φ₂ x * φ₂ x
+  have hI₁_pos : 0 < I₁ := by
+    have hpos_pt : 0 < φ₁ 0 * φ₁ 0 := by
+      have h0 : (0 : ℝ) ∈ closedBall (0 : ℝ) (1 / 2) := by simp
+      have hb : φ₁ 0 = 1 := b₁.one_of_mem_closedBall h0
+      rw [hb]; norm_num
+    exact (b₁.continuous.mul b₁.continuous).integral_pos_of_hasCompactSupport_nonneg_ne_zero
+      b₁.hasCompactSupport.mul_right (fun x ↦ mul_nonneg (b₁.nonneg' x) (b₁.nonneg' x))
+      hpos_pt.ne'
+  have hI₂_pos : 0 < I₂ := by
+    have hpos_pt : 0 < φ₂ 3 * φ₂ 3 := by
+      have h3 : (3 : ℝ) ∈ closedBall (3 : ℝ) (1 / 2) := by simp
+      have hb : φ₂ 3 = 1 := b₂.one_of_mem_closedBall h3
+      rw [hb]; norm_num
+    exact (b₂.continuous.mul b₂.continuous).integral_pos_of_hasCompactSupport_nonneg_ne_zero
+      b₂.hasCompactSupport.mul_right (fun x ↦ mul_nonneg (b₂.nonneg' x) (b₂.nonneg' x))
+      hpos_pt.ne'
+  let cS : 𝓢(ℝ, ℂ) :=
+    (b₁.hasCompactSupport.comp_left Complex.ofReal_zero).toSchwartzMap
+      (Complex.ofRealCLM.contDiff.comp b₁.contDiff)
+  let d : ℝ → ℝ := fun x ↦ I₁⁻¹ * φ₁ x + I₂⁻¹ * φ₂ x
+  have hd_cs : HasCompactSupport d :=
+    (b₁.hasCompactSupport.comp_left (mul_zero I₁⁻¹)).add
+      (b₂.hasCompactSupport.comp_left (mul_zero I₂⁻¹))
+  have hd_cd : ContDiff ℝ (⊤ : ℕ∞) d :=
+    (b₁.contDiff.const_smul I₁⁻¹).add (b₂.contDiff.const_smul I₂⁻¹)
+  let wHatS : 𝓢(ℝ, ℂ) :=
+    (hd_cs.comp_left Complex.ofReal_zero).toSchwartzMap (Complex.ofRealCLM.contDiff.comp hd_cd)
+  let fHatFun : ℝ → ℝ := fun x ↦ φ₁ x - 2 * φ₂ x
+  have hfHat_cs : HasCompactSupport fHatFun :=
+    b₁.hasCompactSupport.sub (b₂.hasCompactSupport.comp_left (mul_zero 2))
+  have hfHat_cd : ContDiff ℝ (⊤ : ℕ∞) fHatFun :=
+    b₁.contDiff.sub (contDiff_const.mul b₂.contDiff)
+  let fHatS : 𝓢(ℝ, ℂ) :=
+    (hfHat_cs.comp_left Complex.ofReal_zero).toSchwartzMap
+      (Complex.ofRealCLM.contDiff.comp hfHat_cd)
+  let c : Lp ℂ (specialExponent 2).conjExponent (volume : Measure ℝ) :=
+    cS.toLp (specialExponent 2).conjExponent volume
+  let F : Lp ℂ (specialExponent 2) (volume : Measure ℝ) :=
+    (𝓕⁻ fHatS).toLp (specialExponent 2) volume
+  let w : Lp ℂ (specialExponent 2).conjExponent (volume : Measure ℝ) :=
+    (𝓕⁻ wHatS).toLp (specialExponent 2).conjExponent volume
+  refine ⟨c, F, w, d, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro hc0
+    have hnorm0 : ‖c‖ = 0 := hc0
+    have hcz : c = 0 := norm_eq_zero.mp hnorm0
+    have hcae : (cS : ℝ → ℂ) =ᵐ[volume] 0 := by
+      filter_upwards [cS.coeFn_toLp (specialExponent 2).conjExponent volume,
+        Lp.coeFn_zero ℂ (specialExponent 2).conjExponent volume,
+        Lp.ext_iff.mp hcz] with x h1 h2 h3
+      rw [← h1, h3, h2]
+    have hnull : volume {x : ℝ | (cS x : ℂ) ≠ 0} = 0 := ae_iff.mp hcae
+    have hsub_supp : ball (0 : ℝ) (1 / 2) ⊆ {x : ℝ | (cS x : ℂ) ≠ 0} := by
+      intro x hx
+      have hx_cb : x ∈ closedBall (0 : ℝ) (1 / 2) := ball_subset_closedBall hx
+      have hb1x : φ₁ x = 1 := b₁.one_of_mem_closedBall hx_cb
+      change ((φ₁ x : ℝ) : ℂ) ≠ 0
+      rw [hb1x]
+      norm_num
+    have hvol_pos : (0 : ℝ≥0∞) < volume (ball (0 : ℝ) (1 / 2)) :=
+      Metric.measure_ball_pos volume (0 : ℝ) (by norm_num)
+    exact hvol_pos.ne' (le_antisymm ((measure_mono hsub_supp).trans hnull.le) bot_le)
+  · have hFour_F : (fourierTransformLp ℝ (specialExponent 2) hp2 F : ℝ → ℂ) =ᵐ[volume]
+        (fHatS : ℝ → ℂ) := by
+      have h1 := fourierTransformLp_toLp_schwartz hp2 (𝓕⁻ fHatS)
+      have h2 : 𝓕 (𝓕⁻ fHatS) = fHatS := FourierInvPair.fourier_fourierInv_eq fHatS
+      rw [h1, h2]
+      exact fHatS.coeFn_toLp _ _
+    filter_upwards [hFour_F, cS.coeFn_toLp (specialExponent 2).conjExponent volume] with ξ hFξ hcξ
+    intro hne
+    rw [hcξ] at hne ⊢
+    change ((φ₁ ξ : ℝ) : ℂ) ≠ 0 at hne
+    have hφ₁_ne : φ₁ ξ ≠ 0 := fun h0 ↦ hne (by simp [h0])
+    have hφ₂_0 : φ₂ ξ = 0 := by
+      have := hdisj ξ
+      exact (mul_eq_zero.mp this).resolve_left hφ₁_ne
+    rw [hFξ]
+    change (((φ₁ ξ - 2 * φ₂ ξ : ℝ) : ℂ)).im = 0 ∧
+      ‖((φ₁ ξ : ℝ) : ℂ)‖ ≤ (((φ₁ ξ - 2 * φ₂ ξ : ℝ) : ℂ)).re
+    rw [hφ₂_0, mul_zero, sub_zero, Complex.ofReal_im, Complex.ofReal_re, Complex.norm_real,
+      Real.norm_of_nonneg (b₁.nonneg' ξ)]
+    exact ⟨rfl, le_rfl⟩
+  · refine ⟨hd_cd.continuous.measurable, fun ξ ↦ ?_, ?_, ?_⟩
+    · exact add_nonneg (mul_nonneg (inv_nonneg.mpr hI₁_pos.le) (b₁.nonneg' ξ))
+        (mul_nonneg (inv_nonneg.mpr hI₂_pos.le) (b₂.nonneg' ξ))
+    · refine ⟨I₁⁻¹ * 1 + I₂⁻¹ * 1, fun ξ ↦ ?_⟩
+      exact add_le_add
+        (mul_le_mul_of_nonneg_left (b₁.le_one) (inv_nonneg.mpr hI₁_pos.le))
+        (mul_le_mul_of_nonneg_left (b₂.le_one) (inv_nonneg.mpr hI₂_pos.le))
+    · exact hd_cs.isCompact.isBounded.subset (subset_tsupport d)
+  · have hae : (fun ξ : ℝ ↦ ‖(c : ℝ → ℂ) ξ‖ * d ξ) =ᵐ[volume]
+        fun ξ : ℝ ↦ I₁⁻¹ * (φ₁ ξ * φ₁ ξ) := by
+      filter_upwards [cS.coeFn_toLp (specialExponent 2).conjExponent volume] with ξ hcξ
+      rw [hcξ]
+      change ‖((φ₁ ξ : ℝ) : ℂ)‖ * (I₁⁻¹ * φ₁ ξ + I₂⁻¹ * φ₂ ξ) = I₁⁻¹ * (φ₁ ξ * φ₁ ξ)
+      rw [Complex.norm_real, Real.norm_of_nonneg (b₁.nonneg' ξ), mul_add,
+        mul_left_comm (φ₁ ξ) I₂⁻¹ (φ₂ ξ), hdisj ξ, mul_zero, add_zero]
+      ring
+    rw [integral_congr_ae hae, integral_const_mul, inv_mul_cancel₀ hI₁_pos.ne']
+  · filter_upwards [(𝓕⁻ wHatS).coeFn_toLp (specialExponent 2).conjExponent volume] with x hx
+    rw [hx, SchwartzMap.fourierInv_coe]
+    rfl
+  · have hFour_F : (fourierTransformLp ℝ (specialExponent 2) hp2 F : ℝ → ℂ) =ᵐ[volume]
+        (fHatS : ℝ → ℂ) := by
+      have h1 := fourierTransformLp_toLp_schwartz hp2 (𝓕⁻ fHatS)
+      rw [FourierInvPair.fourier_fourierInv_eq] at h1
+      rw [h1]
+      exact fHatS.coeFn_toLp _ _
+    have hae : (fun ξ : ℝ ↦ ((fourierTransformLp ℝ (specialExponent 2) hp2 F :
+        ℝ → ℂ) ξ).re * d ξ) =ᵐ[volume]
+        fun ξ : ℝ ↦ I₁⁻¹ * (φ₁ ξ * φ₁ ξ) - 2 * I₂⁻¹ * (φ₂ ξ * φ₂ ξ) := by
+      filter_upwards [hFour_F] with ξ hξ
+      rw [hξ]
+      change ((φ₁ ξ - 2 * φ₂ ξ : ℝ) : ℂ).re * (I₁⁻¹ * φ₁ ξ + I₂⁻¹ * φ₂ ξ) =
+        I₁⁻¹ * (φ₁ ξ * φ₁ ξ) - 2 * I₂⁻¹ * (φ₂ ξ * φ₂ ξ)
+      rw [Complex.ofReal_re]
+      have h0 := hdisj ξ
+      have h0' : φ₂ ξ * φ₁ ξ = 0 := by rw [mul_comm]; exact h0
+      calc (φ₁ ξ - 2 * φ₂ ξ) * (I₁⁻¹ * φ₁ ξ + I₂⁻¹ * φ₂ ξ)
+          = I₁⁻¹ * (φ₁ ξ * φ₁ ξ) + I₂⁻¹ * (φ₁ ξ * φ₂ ξ) -
+              2 * I₁⁻¹ * (φ₂ ξ * φ₁ ξ) - 2 * I₂⁻¹ * (φ₂ ξ * φ₂ ξ) := by ring
+        _ = I₁⁻¹ * (φ₁ ξ * φ₁ ξ) - 2 * I₂⁻¹ * (φ₂ ξ * φ₂ ξ) := by
+            rw [h0, h0', mul_zero, mul_zero, add_zero, sub_zero]
+    rw [integral_congr_ae hae, integral_sub (hφ₁_int_sq.const_mul _)
+        (hφ₂_int_sq.const_mul _), integral_const_mul, integral_const_mul,
+      inv_mul_cancel₀ hI₁_pos.ne', mul_assoc, inv_mul_cancel₀ hI₂_pos.ne', mul_one]
+    norm_num
+  · intro hsub
+    have hnot_c : (3 : ℝ) ∉ Distribution.dsupport (Lp.toTemperedDistribution c : 𝓢'(ℝ, ℂ)) := by
+      rw [notMem_dsupport_iff]
+      refine ⟨Set.Ioi (1 : ℝ), ?_, isOpen_Ioi, by norm_num⟩
+      intro ψ hψ
+      rw [Lp.toTemperedDistribution_apply]
+      refine integral_eq_zero_of_ae ?_
+      filter_upwards [cS.coeFn_toLp (specialExponent 2).conjExponent volume] with ξ hcξ
+      rw [hcξ]
+      by_cases hξ1 : (1 : ℝ) < ξ
+      · have hnot1 : ξ ∉ ball (0 : ℝ) 1 := by
+          rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_lt]
+          intro ⟨_, h2⟩; linarith
+        have hφ₁0 : φ₁ ξ = 0 := by
+          by_contra hne
+          exact hnot1 (b₁.support_eq ▸ hne)
+        change ψ ξ • ((φ₁ ξ : ℝ) : ℂ) = 0
+        rw [hφ₁0, Complex.ofReal_zero, smul_zero]
+      · have hψ0 : ψ ξ = 0 := image_eq_zero_of_notMem_tsupport fun hm ↦ hξ1 (hψ hm)
+        change ψ ξ • ((φ₁ ξ : ℝ) : ℂ) = 0
+        rw [hψ0, zero_smul]
+    have hmem_w : (3 : ℝ) ∈ Distribution.dsupport
+        (𝓕 (Lp.toTemperedDistribution w) : 𝓢'(ℝ, ℂ)) := by
+      by_contra hnot_w
+      rw [notMem_dsupport_iff] at hnot_w
+      obtain ⟨V, hVw, hV_open, h3V⟩ := hnot_w
+      obtain ⟨r, hr_pos, hrV⟩ := Metric.isOpen_iff.mp hV_open 3 h3V
+      let r' : ℝ := min r (1 / 2) / 2
+      have hmin_pos : 0 < min r (1 / 2) := lt_min hr_pos (by norm_num)
+      have hr'_pos : 0 < r' := half_pos hmin_pos
+      have hr'_lt : r' < r := by
+        have hle := min_le_left r (1 / 2)
+        dsimp only [r']
+        linarith
+      let b₃ : ContDiffBump (3 : ℝ) := ⟨r' / 2, r', half_pos hr'_pos, by linarith⟩
+      let ψ : 𝓢(ℝ, ℂ) := (b₃.hasCompactSupport.comp_left Complex.ofReal_zero).toSchwartzMap
+        (Complex.ofRealCLM.contDiff.comp b₃.contDiff)
+      have hψ_tsupp : tsupport (ψ : ℝ → ℂ) ⊆ V := by
+        have h1 : Function.support (ψ : ℝ → ℂ) ⊆ closedBall (3 : ℝ) r' := by
+          intro x hx
+          have hx' : b₃ x ≠ 0 := by
+            intro h0
+            apply hx
+            change ((b₃ x : ℝ) : ℂ) = 0
+            rw [h0, Complex.ofReal_zero]
+          exact ball_subset_closedBall (b₃.support_eq ▸ hx')
+        exact (closure_minimal h1 isClosed_closedBall).trans
+          ((closedBall_subset_ball hr'_lt).trans hrV)
+      have hVw0 : (𝓕 (Lp.toTemperedDistribution w) : 𝓢'(ℝ, ℂ)) ψ = 0 := hVw ψ hψ_tsupp
+      have hw_ae : (w : ℝ → ℂ) =ᵐ[volume] 𝓕⁻ (fun ξ : ℝ ↦ (d ξ : ℂ)) := by
+        filter_upwards [(𝓕⁻ wHatS).coeFn_toLp (specialExponent 2).conjExponent volume] with x hx
+        rw [hx, SchwartzMap.fourierInv_coe]
+        rfl
+      have hpair : (𝓕 (Lp.toTemperedDistribution w) : 𝓢'(ℝ, ℂ)) ψ =
+          ∫ ξ : ℝ, ψ ξ * (d ξ : ℂ) := by
+        rw [TemperedDistribution.fourier_apply, Lp.toTemperedDistribution_apply]
+        have hw_int : ∫ x : ℝ, (𝓕 ψ) x • (w : ℝ → ℂ) x =
+            ∫ x : ℝ, (𝓕 ψ) x • 𝓕⁻ (fun ξ : ℝ ↦ (d ξ : ℂ)) x :=
+          integral_congr_ae (hw_ae.mono fun y hy ↦ by dsimp only; rw [hy])
+        rw [hw_int, SchwartzMap.fourier_coe]
+        have hneg_fourier : ∀ y : ℝ,
+            𝓕⁻ (fun ξ : ℝ ↦ (d ξ : ℂ)) y = 𝓕 (fun ξ : ℝ ↦ (d ξ : ℂ)) (-y) := by
+          intro y
+          rw [Real.fourierInv_eq, Real.fourier_eq]
+          refine integral_congr_ae (Eventually.of_forall fun ξ ↦ ?_)
+          simp
+        simp_rw [smul_eq_mul, hneg_fourier]
+        have hchg := integral_neg_eq_self (μ := volume)
+          (fun y : ℝ ↦ (𝓕 (ψ : ℝ → ℂ)) (-y) * 𝓕 (fun ξ : ℝ ↦ (d ξ : ℂ)) y)
+        simp_rw [neg_neg] at hchg
+        rw [hchg]
+        have hL : Continuous fun p : ℝ × ℝ ↦ (innerₗ ℝ) p.1 p.2 := by
+          simp only [innerₗ_apply_apply]; fun_prop
+        have hd_int : Integrable (fun ξ : ℝ ↦ (d ξ : ℂ)) volume :=
+          (Complex.continuous_ofReal.comp hd_cd.continuous).integrable_of_hasCompactSupport
+            (hd_cs.comp_left Complex.ofReal_zero)
+        have hfub := VectorFourier.integral_fourierIntegral_smul_eq_flip
+          Real.continuous_fourierChar hL
+          ((Measure.measurePreserving_neg (volume : Measure ℝ)).integrable_comp_of_integrable
+            ((𝓕 ψ).integrable (μ := volume)))
+          hd_int
+        rw [flip_innerₗ] at hfub
+        have hfour_inv : VectorFourier.fourierIntegral Real.fourierChar volume (innerₗ ℝ)
+            (⇑(𝓕 ψ : 𝓢(ℝ, ℂ)) ∘ Neg.neg) = (ψ : ℝ → ℂ) := by
+          ext ξ
+          have h1 : VectorFourier.fourierIntegral Real.fourierChar volume (innerₗ ℝ)
+              (⇑(𝓕 ψ : 𝓢(ℝ, ℂ)) ∘ Neg.neg) ξ = (𝓕⁻ (𝓕 (ψ : ℝ → ℂ))) ξ := by
+            rw [Real.fourierInv_eq, SchwartzMap.fourier_coe]
+            change ∫ y : ℝ, Real.fourierChar (-⟪y, ξ⟫) • 𝓕 (ψ : ℝ → ℂ) (-y) =
+              ∫ y : ℝ, Real.fourierChar ⟪y, ξ⟫ • 𝓕 (ψ : ℝ → ℂ) y
+            have hchg2 := integral_neg_eq_self (μ := volume)
+              (fun y : ℝ ↦ Real.fourierChar ⟪y, ξ⟫ • 𝓕 (ψ : ℝ → ℂ) y)
+            rw [← hchg2]
+            refine integral_congr_ae (Eventually.of_forall fun y ↦ ?_)
+            simp
+          rw [h1, ψ.continuous.fourierInv_fourier_eq
+            (ψ.integrable (μ := volume)) ((𝓕 ψ).integrable (μ := volume))]
+        rw [hfour_inv] at hfub
+        simp_rw [Function.comp_apply, SchwartzMap.fourier_coe,
+          smul_eq_mul, mul_comm _ (d _ : ℂ), mul_comm (d _ : ℂ) (ψ _)] at hfub
+        exact hfub.symm
+      have hb3d_cont : Continuous (fun ξ : ℝ ↦ b₃ ξ * d ξ) := b₃.continuous.mul hd_cd.continuous
+      have hb3d_supp : HasCompactSupport (fun ξ : ℝ ↦ b₃ ξ * d ξ) :=
+        b₃.hasCompactSupport.mul_right
+      have hreal_int : (∫ ξ : ℝ, ψ ξ * (d ξ : ℂ)) = ((∫ ξ : ℝ, b₃ ξ * d ξ : ℝ) : ℂ) := by
+        have hcoe : (fun ξ : ℝ ↦ ψ ξ * (d ξ : ℂ)) =
+            fun ξ : ℝ ↦ ((b₃ ξ * d ξ : ℝ) : ℂ) := by
+          funext ξ
+          change ((b₃ ξ : ℝ) : ℂ) * (d ξ : ℂ) = ((b₃ ξ * d ξ : ℝ) : ℂ)
+          rw [Complex.ofReal_mul]
+        rw [hcoe]
+        exact Complex.ofRealCLM.integral_comp_comm
+          (hb3d_cont.integrable_of_hasCompactSupport hb3d_supp)
+      have hpos_int : 0 < ∫ ξ : ℝ, b₃ ξ * d ξ := by
+        have hb3d_nonneg : ∀ ξ : ℝ, 0 ≤ b₃ ξ * d ξ := fun ξ ↦
+          mul_nonneg (b₃.nonneg' ξ) (add_nonneg (mul_nonneg (inv_nonneg.mpr hI₁_pos.le)
+            (b₁.nonneg' ξ)) (mul_nonneg (inv_nonneg.mpr hI₂_pos.le) (b₂.nonneg' ξ)))
+        have hpos3 : 0 < b₃ 3 * d 3 := by
+          have hb3_3 : b₃ 3 = 1 := b₃.one_of_mem_closedBall (mem_closedBall_self b₃.rIn_pos.le)
+          have hb2_3 : φ₂ 3 = 1 := b₂.one_of_mem_closedBall (mem_closedBall_self b₂.rIn_pos.le)
+          have hd3_pos : 0 < d 3 := by
+            dsimp only [d]
+            have h1nn : 0 ≤ I₁⁻¹ * φ₁ 3 :=
+              mul_nonneg (inv_nonneg.mpr hI₁_pos.le) (b₁.nonneg' 3)
+            have h2pos : 0 < I₂⁻¹ * φ₂ 3 := by
+              rw [hb2_3, mul_one]
+              exact inv_pos.mpr hI₂_pos
+            linarith
+          rw [hb3_3, one_mul]
+          exact hd3_pos
+        exact hb3d_cont.integral_pos_of_hasCompactSupport_nonneg_ne_zero
+          hb3d_supp hb3d_nonneg hpos3.ne'
+      rw [hpair, hreal_int, Complex.ofReal_eq_zero] at hVw0
+      exact hpos_int.ne' hVw0
+    exact hnot_c (hsub hmem_w)
+
+end DualSetCounterexample
 
 end Papers.arxiv_2105_11642

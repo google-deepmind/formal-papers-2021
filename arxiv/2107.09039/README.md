@@ -1,6 +1,8 @@
 # Engineering Geometrically Flat Chern Bands with Fubini–Study Kähler Structure
 
-Lean 4 formalization of Bruno Mera and Tomoki Ozawa, *"Engineering geometrically flat Chern bands with Fubini-Study Kähler structure"*, `arXiv:2107.09039v1` (`Phys. Rev. B 104, 115160 (2021)`, DOI: `10.1103/PhysRevB.104.115160`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Bruno Mera and Tomoki Ozawa, *"Engineering geometrically flat Chern bands with Fubini-Study Kähler structure"*, `arXiv:2107.09039v2` (`Phys. Rev. B 104, 115160 (2021)`, DOI: `10.1103/PhysRevB.104.115160`).
 
 All mathematical definitions, lemmas, identities, asymptotic flatness theorems, discretization formulas, and the finite-band no-go theorem in `main.tex` are formalized without `sorry` and proved solely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), including a complete self-contained proof of large-`p` asymptotic flatness for the explicit theta-function model via 2D Poisson summation.
 
@@ -48,13 +50,13 @@ The umbrella module [Papers/arxiv-2107.09039.lean](Papers/arxiv_2107_09039/) re-
 
 ## Formalization Notes
 
-During formalization of `arXiv:2107.09039v1` (`main.tex`), two repairable prefactor slips in intermediate display equations and five minor typographical slips were identified and resolved while proving all downstream results intact:
+During formalization of `arXiv:2107.09039v2` (`main.tex`), two repairable prefactor slips in intermediate display equations and five minor typographical slips were identified and resolved while proving all downstream results intact:
 
-1. **Prefactor in the projected confining potential decomposition (`main.tex:142–161`, `arXiv:2107.09039v1`)**:
+1. **Prefactor in the projected confining potential decomposition (`main.tex:142–161`, `arXiv:2107.09039v2`)**:
    In `eq: eta and tau` (`main.tex:135`), the modular parameter $\tau = \tau_1 + i\tau_2 \in \mathcal{H}$ is defined by $\eta^{ij}\,dk_i\,dk_j = \eta^{11}|dk_1 + \tau\,dk_2|^2$ for a unimodular metric $\eta = (\eta_{ij})$ with inverse $(\eta^{ij}) = \eta^{-1}$, which gives $\eta^{11} = 1/\tau_2$ (so $(\eta^{11})^{-1} = \tau_2$) and $\eta_{11} = |\tau|^2/\tau_2$. In `main.tex:142–161`, $\eta_{11}$ is printed in place of $(\eta^{11})^{-1} = \tau_2$, yielding $\overline{V}(\mathbf{k}) = -2\lambda\eta_{11}\nabla_z\nabla_{\bar z} + \lambda(\frac{i\eta_{11}}{2\tau_2}F_{12} + \frac{1}{2}\eta_{ij}g_{ij})$, which agrees with the true identity iff $\mathrm{Re}(\tau) = 0$. The counterexample on a $2\pi$-periodic smooth Bloch section at $\tau = 1 + i$ is proved in `Papers.arxiv_2107_09039.erratum_hol_V_eta11_counterexample`, and the repaired formulas with $\tau_2$ are proved in `Papers.arxiv_2107_09039.projectedConfiningPotential_hol` and `Papers.arxiv_2107_09039.projectedConfiningPotential_antihol` (`KahlerBands.lean`).
-2. **Normalization factor in the gauge field $A$ for the line bundle $L$ (`main.tex:427, 432`, `arXiv:2107.09039v1`)**:
+2. **Normalization factor in the gauge field $A$ for the line bundle $L$ (`main.tex:427, 432`, `arXiv:2107.09039v2`)**:
    For $L \to \mathrm{BZ}^2$ with multipliers $e^L_{2\pi(m,n)}(z) = e^{-i\pi\tau n^2 - 2\pi i n(z/(2\pi))}$ (`main.tex:419`) and fiber metric $h = e^{-\mathrm{Im}(\tau)k_2^2/(2\pi)}$ (`main.tex:430`), `eq: gauge field for L` (`main.tex:427`) prints $A = 2\pi i k_2\,dz$ (and `main.tex:432` prints $F = -2\pi i\,dk_1\wedge dk_2$), which shifts under $\mathbf{G} = 2\pi(0,1)$ by $4\pi^2 i\,dz$ rather than $-d\log e^L_{\mathbf{G}} = i\,dz$ (whereas Appendix A, `main.tex:658`, writes the consistent $A_p = i p k_2\,\frac{dz}{2\pi}$). The counterexample to the $2\pi$ prefactor is proved in `Papers.arxiv_2107_09039.erratum_gauge_field_two_pi_counterexample`, and the repaired gauge form, cocycle identity, curvature $F = -\frac{i}{2\pi}dk_1\wedge dk_2$, and Chern number $\mathcal{C} = 1$ are proved in `Papers.arxiv_2107_09039.explicitGaugeFormCoeff_eq`, `Papers.arxiv_2107_09039.explicitGaugeFormCoeff_cocycle`, and `Papers.arxiv_2107_09039.explicitCurvature_and_chernNumber` (`ExplicitModel.lean`).
-3. **Minor typographical clarifications in `main.tex` (`arXiv:2107.09039v1`)**:
+3. **Minor typographical clarifications in `main.tex` (`arXiv:2107.09039v2`)**:
    - `main.tex:457`: $\vartheta[\begin{smallmatrix}a\\b\end{smallmatrix}](z + m + n i, \tau)$ is printed with $i$ instead of $\tau$ while the RHS uses $\tau$ (`thetaChar_quasiPeriodic` uses $z + m + n\tau$).
    - `main.tex:492`: the $L^2$-inner product weight prints $e^{-p k_2^2/(2\pi)}$ omitting $\tau_2$ present in `main.tex:401, 658` (`explicitThetaBasis_l2_orthogonality` uses $e^{-p\tau_2 k_2^2/(2\pi)}$).
    - `main.tex:647`: an intermediate line prints $\theta(p\frac{z}{2\pi} + j\tau, pi)$ in place of $p\tau$ (`explicitThetaBasis_quasiPeriodic` uses $p\tau$).
@@ -66,7 +68,7 @@ During formalization of `arXiv:2107.09039v1` (`main.tex`), two repairable prefac
 - **Title**: *Engineering geometrically flat Chern bands with Fubini-Study Kähler structure*
 - **Author(s)**: Bruno Mera, Tomoki Ozawa
 - **Copyright**: Copyright © 2021 Bruno Mera, Tomoki Ozawa (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.09039 (`arXiv:2107.09039v1`); DOI: https://doi.org/10.1103/PhysRevB.104.115160; Phys. Rev. B 104, 115160 (2021)
+- **Source**: https://arxiv.org/abs/2107.09039 (`arXiv:2107.09039v2`); DOI: https://doi.org/10.1103/PhysRevB.104.115160; Phys. Rev. B 104, 115160 (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and this `README.md` (including `## Formalization Notes`) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

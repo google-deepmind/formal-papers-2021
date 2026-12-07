@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Keller Blackwell, Mary Wootters, "A Note on
-   the Permuted Puzzles Toy Conjecture", arXiv:2108.07885 (v1),
+   the Permuted Puzzles Toy Conjecture", arXiv:2108.07885 (v2),
    https://arxiv.org/abs/2108.07885. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 # Permuted Puzzles Ensembles, Rank Distinguisher, and Kernel Subspace
 
 Core definitions and algebraic/probabilistic API for the formalization of Keller Blackwell and
-Mary Wootters, "A Note on the Permuted Puzzles Toy Conjecture" (`arXiv:2108.07885v1`), proved
+Mary Wootters, "A Note on the Permuted Puzzles Toy Conjecture" (`arXiv:2108.07885v2`), proved
 under standard Lean axioms.
 
 ## Main declarations
@@ -50,7 +50,7 @@ under standard Lean axioms.
 
 ## Source correspondence
 
-- `note.tex` (`arXiv:2108.07885v1`):
+- `note.tex` (`arXiv:2108.07885v2`):
   - Section 2 (``, lines 29--63): permuted puzzle ensembles, indicator matrix `M`,
     rank threshold `q^2 - q + 1`, rank distinguisher, unpermuted graph matrix `A`, column
     permutation invariance, and `(q - 1)`-dimensional row-constant subspace `K`.

@@ -14,8 +14,9 @@ module
 public import Papers.arxiv_2112_00792.Straightening
 public import Papers.arxiv_2112_00792.SubOperators
 public import Papers.arxiv_2112_00792.NewtonDegeneration
-public import Papers.arxiv_2112_00792.MatrixRank
 public import Mathlib.RingTheory.Ideal.Span
+
+import Papers.arxiv_2112_00792.MatrixRank
 
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith

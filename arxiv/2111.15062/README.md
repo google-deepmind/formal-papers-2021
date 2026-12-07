@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2111.15062v2`
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *A continuous version of multiple zeta functions and multiple zeta values*
@@ -18,19 +20,13 @@ under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with ze
 declarations are isolated inside `namespace Papers.arxiv_2111_15062` and re-exported by
 `Papers/arxiv_2111_15062.lean`.
 
-**Refuted Key Result:** The literal pole-locus formula in Proposition 2.3
-(`main.tex:267–308`, `arXiv:2111.15062v2`) is refuted by
+The literal pole-locus formula in Proposition 2.3
+(`main.tex:267–308`, `arXiv:2111.15062v2`) admits a counterexample in Lean as
 `Papers.arxiv_2111_15062.prop_ac_literal_counterexample` (and
 `Papers.arxiv_2111_15062.prop_ac_literal_no_continuation_on_compl`, with standing-hypothesis
 non-vacuity witness `Papers.arxiv_2111_15062.prop_ac_standing_hypotheses_nonvacuous`); see
 `## Formalization Notes` below. Both the repaired chamber continuation and Theorem 1.1
 are proved unconditionally using the corrected pole locus.
-
-## Refuted Key Results
-
-- Proposition 2.3 (`main.tex:267`, `arXiv:2111.15062v2`): refuted by `Papers.arxiv_2111_15062.prop_ac_literal_no_continuation_on_compl` and `Papers.arxiv_2111_15062.prop_ac_literal_counterexample` (with standing-hypothesis witness `Papers.arxiv_2111_15062.prop_ac_standing_hypotheses_nonvacuous`, proved in `Papers/arxiv_2111_15062/MeromorphicContinuation.lean` under standard Lean axioms only). Literally claims that for every $\sigma \in S_r$ with prefix minima $m_i = \min_{1 \le j \le i} \{\sigma(j)\}$, $I_\sigma(s_1, \dots, s_r)$ continues meromorphically to $\mathbb{C}^r$ with possible poles only along $\sum_{i=1}^q m_i s_i = (q + 1) - k_q$ ($1 \le q \le r$, $k_q \ge 1$). At $r = 2$, $\sigma = \mathrm{swap}\;0\;1$, and $z_0 = (2, 1)$, $z_0$ avoids `propAcLiteralPoleSet σ` yet $\|I_\sigma(2, t)\| \to +\infty$ as $t \to 1^+$.
-
-Dependent downstream claims: All downstream results are formalized unconditionally — the literal pole-locus claim of Proposition 2.3 is refuted as stated, while the repaired chamber continuation (`Papers.arxiv_2111_15062.contMZVSimplexCont_meromorphic_simplePoles`) and Theorem 1.1 (`Papers.arxiv_2111_15062.contMZVCont_meromorphic_simplePoles`) are proved cleanly using `sigmaTruePoleSet σ` and `cmzvPoleSet r`.
 
 ## Formalization Notes
 
@@ -60,12 +56,12 @@ $$
 
   and summing over $\sigma \in S_r$ gives simple poles of $\zeta^{\mathcal{C}}(s_1, \dots, s_r)$ along the tail-sum hyperplanes $\sum_{j = a}^{r} s_j = (r - a + 1) - n$ ($1 \le a \le r$, $n \in \mathbb{N}$). Theorem 1.1 (`lines 120–125`) remains valid with this corrected pole locus.
 
-- **Counterexample in Lean**: For $r = 2$ and $\sigma = \mathrm{swap}\;0\;1$ (in 0-based `Fin 2`), $m_1 = 2$ and $m_2 = 1$. At $z_0 = (2, 1) \in \mathbb{C}^2$, the literal claimed pole hyperplanes $2 s_1 = 2 - k_1$ and $2 s_1 + s_2 = 3 - k_2$ ($k_i \ge 1$) avoid $z_0$ since $4 > 1$ and $5 > 2$, whereas on the ray $s(t) = (2, t)$ ($t > 1$) in `cmzvConvRegion 2`, the true $y_1$-exponent is $t - 2$, giving $\|I_\sigma(2, t)\| \ge (4 t (t - 1))^{-1} \to +\infty$ as $t \to 1^+$. Formalized under standard Lean axioms in `Papers/arxiv_2111_15062/MeromorphicContinuation.lean` as `Papers.arxiv_2111_15062.prop_ac_literal_counterexample`, `Papers.arxiv_2111_15062.prop_ac_literal_no_continuation_on_compl`, and `Papers.arxiv_2111_15062.prop_ac_standing_hypotheses_nonvacuous`.
+- **Counterexample in Lean**: For $r = 2$ and $\sigma = \mathrm{swap}\;0\;1$ (in 0-based `Fin 2`), $m_1 = 2$ and $m_2 = 1$. At $z_0 = (2, 1) \in \mathbb{C}^2$, the literal claimed pole locus `propAcLiteralPoleSet σ` (the hyperplanes $2 s_1 = 2 - k_1$ and $2 s_1 + s_2 = 3 - k_2$, $k_i \ge 1$) avoids $z_0$ since $4 > 1$ and $5 > 2$, whereas on the ray $s(t) = (2, t)$ ($t > 1$) in `cmzvConvRegion 2`, the true $y_1$-exponent is $t - 2$, giving $\|I_\sigma(2, t)\| \ge (4 t (t - 1))^{-1} \to +\infty$ as $t \to 1^+$. Formalized under standard Lean axioms in `Papers/arxiv_2111_15062/MeromorphicContinuation.lean` as `Papers.arxiv_2111_15062.prop_ac_literal_counterexample`, `Papers.arxiv_2111_15062.prop_ac_literal_no_continuation_on_compl`, and `Papers.arxiv_2111_15062.prop_ac_standing_hypotheses_nonvacuous`.
 
-- **Repaired formalization**:
+- **Repaired formalization**: All downstream results are formalized unconditionally using `sigmaTruePoleSet σ` and `cmzvPoleSet r`:
   - `Papers.arxiv_2111_15062.contMZVSimplexIntegral_eq_cube_integral` (`MeromorphicContinuation.lean`) proves the exact cube-integral transformation with exponents `sigmaYExponent σ p s - 1`.
-  - `Papers.arxiv_2111_15062.contMZVSimplexCont`, `analyticOnNhd_contMZVSimplexCont`, and `contMZVSimplexCont_meromorphic_simplePoles` (`MeromorphicTheorem.lean`) prove the repaired Proposition 2.3 with simple poles along `sigmaTruePoleSet σ`.
-  - `Papers.arxiv_2111_15062.contMZVCont`, `contMZVCont_eq_contMZV`, `analyticOnNhd_contMZVCont`, `contMZVCont_meromorphic_simplePoles`, and `contMZVCont_unique` (`MeromorphicTheorem.lean`) prove Theorem 1.1 with simple poles along `cmzvPoleSet r`.
+  - `Papers.arxiv_2111_15062.contMZVSimplexCont`, `analyticOnNhd_contMZVSimplexCont`, and `Papers.arxiv_2111_15062.contMZVSimplexCont_meromorphic_simplePoles` (`MeromorphicTheorem.lean`) prove the repaired Proposition 2.3 with simple poles along `sigmaTruePoleSet σ`.
+  - `Papers.arxiv_2111_15062.contMZVCont`, `contMZVCont_eq_contMZV`, `analyticOnNhd_contMZVCont`, `Papers.arxiv_2111_15062.contMZVCont_meromorphic_simplePoles`, and `contMZVCont_unique` (`MeromorphicTheorem.lean`) prove Theorem 1.1 with simple poles along `cmzvPoleSet r`.
 
 ### 2. Minor display and convention notes (`main.tex`, `arXiv:2111.15062v2`)
 

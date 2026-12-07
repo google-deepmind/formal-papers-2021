@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tyler Chen, Thomas Trogdon, Shashanka
    Ubaru, "Analysis of stochastic Lanczos quadrature for spectrum approximation",
-   arXiv:2105.06595 (v1), https://arxiv.org/abs/2105.06595. Original paper copyright (c) 2021
+   arXiv:2105.06595 (v2), https://arxiv.org/abs/2105.06595. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -18,7 +18,7 @@ public import Papers.arxiv_2105_06595.Defs
 Gaussian quadrature definitions, uniqueness (`IsGaussQuadRule.unique`), upper/lower interlacing
 envelopes (`gaussQuadLowerRules`, `gaussQuadUpperRules`), and sign-change predicates
 (`HasSignChange`, `HasSignChangeOn`, `signChangeCountOn`, `weak_sign_iff`) for
-`arXiv:2105.06595v1`, formalized under standard Lean axioms.
+`arXiv:2105.06595v2`, formalized under standard Lean axioms.
 
 ## Source correspondence
 

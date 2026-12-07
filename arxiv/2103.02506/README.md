@@ -1,5 +1,7 @@
 # Stochastic Cutting Planes for Data-Driven Optimization (`arXiv:2103.02506v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of Dimitris Bertsimas and Michael Lingzhi Li, *"Stochastic Cutting Planes for Data-Driven Optimization"* (`arXiv:2103.02506v1`, 2021-03-03; compiled source `Stochastic_Cutting_Planes.tex`).
 
 All formal definitions, lemmas, repaired statements, pure-integer deterministic convergence results, application reformulations, standing-hypothesis non-vacuity witnesses, and counterexample proofs reside in `namespace Papers.arxiv_2103_02506`. Five key compiled statements—specifically Theorem 3.1, Appendix B Lemma 6, Section 2.2 Lemma 2, Appendix A Lemma 2, and Appendix A Lemma 3—do not hold as stated even under the paper's standing assumptions and are formally refuted under standard Lean axioms in [`ConvergenceRefutation.lean`](Papers/arxiv_2103_02506/ConvergenceRefutation.lean), [`Concentration.lean`](Papers/arxiv_2103_02506/Concentration.lean), and [`Applications.lean`](Papers/arxiv_2103_02506/Applications.lean); four additional statements (Section 2.1 Lemma 1, Appendix A Lemma 1, Appendix A Proposition 1, and Appendix B Lemma 5) together with the Section 4.2 SVM subgradient are refuted in their literal formulations and formally repaired (details in [Formalization Notes](#formalization-notes)).
@@ -13,30 +15,6 @@ All formal definitions, lemmas, repaired statements, pure-integer deterministic 
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-Each refuted compiled statement below is disproved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) while preserving the paper's standing hypotheses (whose joint non-vacuity on a genuine mixed-integer nonlinear instance is proved in `Papers.arxiv_2103_02506.standing_assumptions_nonvacuous`). See [Formalization Notes](#formalization-notes) for mathematical explanations and local repairs.
-
-- **Theorem 3.1 (`Stochastic_Cutting_Planes.tex:391-398`, `arXiv:2103.02506v1`)**:
-  Refuted by `Papers.arxiv_2103_02506.not_theo_convergence_nonconvex_theta` (non-convex compact $\Theta$), `Papers.arxiv_2103_02506.not_theo_convergence_no_cq` (convex compact $\Theta$ lacking constraint qualification), and `Papers.arxiv_2103_02506.not_theo_convergence_optimality_tail` (a $K = 2$ pure-integer convex instance satisfying `AssConvexity`, `AssCompact`, convex $\Theta$, `AssRandom`, `AssRandomRepaired`, `lb ≤ f`, optimal-solution existence, and feasible warm start, with exact failure probability $1/10$ exceeding $(2K+1)\exp(-n\epsilon^2/((2+\sqrt{p_1+p_2})^2 J))$ for arbitrarily large $n$). See [Formalization Notes](#formalization-notes).
-  Downstream results not formalized (depend on refuted Theorem 3.1): None (no subsequent compiled theorem, proposition, lemma, or corollary in `Stochastic_Cutting_Planes.tex` deduces a formal result from Theorem 3.1).
-
-- **Appendix B, Lemma 6 (`Stochastic_Cutting_Planes.tex:1045-1051`, `arXiv:2103.02506v1`)**:
-  Refuted by `Papers.arxiv_2103_02506.not_lem_lower_bound_literal` on the same $K = 2$ pure-integer convex instance for every universal constant $D > 0$. See [Formalization Notes](#formalization-notes).
-  Downstream results not formalized (depend on refuted Appendix B, Lemma 6): Theorem 3.1 (whose optimality-gap tail bound is itself formally refuted by `Papers.arxiv_2103_02506.not_theo_convergence_optimality_tail` rather than conditionally assumed).
-
-- **Section 2.2, Lemma 2 (`Stochastic_Cutting_Planes.tex:318-322`, `arXiv:2103.02506v1`)**:
-  Refuted by `Papers.arxiv_2103_02506.not_lem_sparsereg_literal` (failure of $\log(1/\epsilon)$ concentration as $\epsilon \to 1^-$) and `Papers.arxiv_2103_02506.not_lem_sparsereg_unbounded_y` (failure of universal constants independent of $\bm{y}$ even with $\log(2/\epsilon)$). See [Formalization Notes](#formalization-notes).
-  Downstream results not formalized (depend on refuted Section 2.2, Lemma 2): None (no subsequent compiled theorem, proposition, lemma, or corollary proves a formal statement from Section 2.2, Lemma 2).
-
-- **Appendix A, Lemma 2 (`Stochastic_Cutting_Planes.tex:885-890`, `arXiv:2103.02506v1`)**:
-  Refuted by `Papers.arxiv_2103_02506.not_lem_matrix_ineq_literal`, `Papers.arxiv_2103_02506.not_lem_matrix_ineq_unbounded_N`, and `Papers.arxiv_2103_02506.not_lem_matrix_ineq_full_rank` (the mismatched regularization terms $(n\gamma)^{-1} I_k$ and $(N\gamma)^{-1} I_k$ create an unbounded-in-$N$ discrepancy even for full-column-rank $\bm{V}$ with bounded entries). See [Formalization Notes](#formalization-notes).
-  Downstream results not formalized (depend on refuted Appendix A, Lemma 2): Section 2.2, Lemma 2 (itself formally refuted by `Papers.arxiv_2103_02506.not_lem_sparsereg_literal` and `Papers.arxiv_2103_02506.not_lem_sparsereg_unbounded_y`).
-
-- **Appendix A, Lemma 3 (`Stochastic_Cutting_Planes.tex:892-903`, `arXiv:2103.02506v1`)**:
-  Refuted by `Papers.arxiv_2103_02506.not_lem_matrix_chernoff_literal_le` (`≤` instead of `≥` in the upper tail) and `Papers.arxiv_2103_02506.not_lem_matrix_chernoff_literal_tail` (for $\delta = 49$, the quadratic exponent $-\delta^2 \mu_{\max}/(4D)$ is invalid even with `≥`). See [Formalization Notes](#formalization-notes).
-  Downstream results not formalized (depend on refuted Appendix A, Lemma 3): Appendix A, Lemma 2 and Section 2.2, Lemma 2 (both formally refuted above).
 
 ## Locally Repaired Statements
 
@@ -113,11 +91,15 @@ The joint satisfiability of the paper's standing assumptions—convexity and dif
 
 The paper's proof of finiteness also invokes a sample-ordering symmetry argument at lines 993–996 that overlooks the conditioning event $z_{l_1} = \dots = z_{l_q}$, while Appendix B's optimality proof relies directly on Appendix B, Lemma 5 and Appendix B, Lemma 6. In the deterministic pure-integer case ($p_2 = 0$), finite convergence in at most $|\mathcal{Z}|$ steps is formally verified in `Papers.arxiv_2103_02506.deterministic_cutting_plane_pure_integer_converges`.
 
+Downstream results not formalized (depend on Theorem 3.1): None (no subsequent compiled theorem, proposition, lemma, or corollary in `Stochastic_Cutting_Planes.tex` deduces a formal result from Theorem 3.1).
+
 #### 2. Appendix B, Lemma 6 (`Stochastic_Cutting_Planes.tex:1045-1051`, `arXiv:2103.02506v1`)
 
 **Compiled statement**: Asserts that for some absolute constant $D$, $\mathbb{P}(\eta^*(\bm{z}^*, \bm{\theta}^*) - f(\bm{z}^*, \bm{\theta}^*; [N]) \le \epsilon) \ge 1 - 2K \exp(-n\epsilon^2 / ((1 + \sqrt{p_1 + p_2})^2 D))$.
 
 **Discrepancy and counterexample**: On the same $K = 2$ pure-integer convex instance above, when $0 \in S_0$ (probability $1/10$), the sampled cut at $z_0 = 0$ evaluates at $z^* = 4n$ to $3$, giving $\eta^*(z^*) - f(z^*; [N]) = 3 > 1/2$, so $\mathbb{P}(\eta^*(z^*) - f(z^*; [N]) \le 1/2) = 9/10 < 1 - 4\exp(-n(1/2)^2/(4D))$ for large $n$ and every $D > 0$ (`Papers.arxiv_2103_02506.not_lem_lower_bound_literal`). In addition, Assumption 3 bounds gradient errors without controlling the diameter $\|\bm{z}^* - \bm{z}_i\|$, which scales like $4n$ in this example.
+
+Downstream results not formalized (depend on Appendix B, Lemma 6): Theorem 3.1 (whose optimality-gap tail bound is itself formally refuted by `Papers.arxiv_2103_02506.not_theo_convergence_optimality_tail` rather than conditionally assumed).
 
 #### 3. Section 2.2, Lemma 2 (`Stochastic_Cutting_Planes.tex:318-322`, `arXiv:2103.02506v1`)
 
@@ -127,11 +109,15 @@ The paper's proof of finiteness also invokes a sample-ordering symmetry argument
 1. With $N = 2$, $p = 1$, $k = 1$, $n = 1$, $\gamma = 1$, $\bm{X} = 0$, and $\bm{y} = (0, 1)$, all single-sample subsets yield $|f(\bm{z}; S) - f(\bm{z}; [2])| = 1/2$, so the $\log(1/\epsilon)$ threshold in `AssRandom` drops below $1/2$ as $\epsilon \to 1^-$ and fails for every $(M, M')$ (`Papers.arxiv_2103_02506.not_lem_sparsereg_literal`).
 2. Even after replacing $\log(1/\epsilon)$ by $\log(2/\epsilon)$ (`AssRandomRepaired`), taking $\bm{y} = (0, c)$ with growing $c$ makes the deviation $c^2/2$ arbitrarily large, so no $\bm{y}$-independent constants $(M, M')$ exist (`Papers.arxiv_2103_02506.not_lem_sparsereg_unbounded_y`).
 
+Downstream results not formalized (depend on Section 2.2, Lemma 2): None (no subsequent compiled theorem, proposition, lemma, or corollary proves a formal statement from Section 2.2, Lemma 2).
+
 #### 4. Appendix A, Lemma 2 (`Stochastic_Cutting_Planes.tex:885-890`, `arXiv:2103.02506v1`)
 
 **Compiled statement**: Asserts $\mathbb{P}(\|(I_k/(n\gamma) + \bm{V}_S^T \bm{V}_S / n)^{-1} - (I_k/(N\gamma) + \bm{V}^T \bm{V}/N)^{-1}\| \le \sqrt{H \log(1/\epsilon)/n}) \ge 1 - \epsilon$.
 
 **Discrepancy and counterexamples**: The regularization terms $(n\gamma)^{-1} I_k$ and $(N\gamma)^{-1} I_k$ differ deterministically rather than concentrating around a shared mean. For $\bm{V} = 0$ ($k = 1, \gamma = 1, n = 1, N = 2$), the difference of inverses equals $-I_1$ of operator norm $1$ (`Papers.arxiv_2103_02506.not_lem_matrix_ineq_literal`); for varying $N$ and $\bm{V} = 0$, the norm is $N - 1$ (`Papers.arxiv_2103_02506.not_lem_matrix_ineq_unbounded_N`). Even for full-column-rank matrices $\bm{V} \in \mathbb{R}^{N \times 1}$ with $V_{i,0} = N^{-1}$ (satisfying $\bm{V}^T\bm{V} \neq 0$, $\bm{V}^T\bm{V} \succ 0$, and $|V_{i,0}| \le 1$), the exact difference has norm $\frac{N^2}{N+1} - \frac{N^2}{N^2+1} \ge \frac{N}{2} - 1$, refuting any $N$-independent constant $H$ even with $\log(2/\epsilon)$ (`Papers.arxiv_2103_02506.not_lem_matrix_ineq_full_rank`). Notice also that Equation (A1) in Appendix A uses $\frac{I_k}{\gamma} + \bm{V}^T \bm{V}$ (not $\frac{I_k}{N\gamma} + \frac{\bm{V}^T\bm{V}}{N}$), which would require dividing by $N$ vs. $n$ differently in line 851.
+
+Downstream results not formalized (depend on Appendix A, Lemma 2): Section 2.2, Lemma 2 (itself formally refuted by `Papers.arxiv_2103_02506.not_lem_sparsereg_literal` and `Papers.arxiv_2103_02506.not_lem_sparsereg_unbounded_y`).
 
 #### 5. Appendix A, Lemma 3 (`Stochastic_Cutting_Planes.tex:892-903`, `arXiv:2103.02506v1`)
 
@@ -140,6 +126,8 @@ The paper's proof of finiteness also invokes a sample-ordering symmetry argument
 **Discrepancies and counterexamples**:
 1. Line 901 prints `\leq (1+\delta)\mu_{\max}` instead of `\geq`; at $N = 1$, $\ell = 1$, $k = 1$, $X_0 = 1$, $D = 1$, $\delta = 3$, the literal probability is $1 > \exp(-9/4)$ (`Papers.arxiv_2103_02506.not_lem_matrix_chernoff_literal_le`).
 2. Even after correcting `≤` to `≥`, the quadratic exponent $-\delta^2 \mu_{\max}/(4D)$ does not hold for all $\delta \ge 0$ (in Tropp 2012, Theorem 1.1 / Section 2.2, the quadratic bound holds for bounded $\delta$, while the general bound decays like $(e^\delta / (1+\delta)^{1+\delta})^{\mu_{\max}/D}$, linear in $\delta \log \delta$ for large $\delta$). At $N = 100$, $\ell = 2$, $k = 1$, $D = 1$, $\delta = 49$ with $X_0 = X_1 = I_1$ and $X_i = 0$ for $i \ge 2$ ($\mu_{\max} = 1/25$), sampling $\{0, 1\}$ has probability $1/4950 > \exp(-2401/100)$ (`Papers.arxiv_2103_02506.not_lem_matrix_chernoff_literal_tail`).
+
+Downstream results not formalized (depend on Appendix A, Lemma 3): Appendix A, Lemma 2 and Section 2.2, Lemma 2 (both formally refuted above).
 
 ---
 

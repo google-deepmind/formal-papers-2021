@@ -23,7 +23,7 @@ import TauCeti.Analysis.Fourier.LpSpace
 
 This module formalizes Section 1.2 (Theorem 1, Remarks 1 and 2) and Section 4.1 of Nelson
 Faustino, *On Fundamental Solutions of Higher-Order Space-Fractional Dirac equations*
-(`arXiv:2104.01500v1`):
+(`arXiv:2104.01500v2`):
 
 * `spaceFracDiracSymbol`: the Fourier-space symbol
   $e^{-t e^{i\pi\theta/2}|\xi|^\alpha} \chi_-(\xi) +

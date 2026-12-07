@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mohamad T. Shahab and Daniel E. Miller, "Model Reference Adaptive Control with Linear-like
-Closed-loop Behavior", arXiv:2109.10611 (v1), https://arxiv.org/abs/2109.10611. Original paper
+Closed-loop Behavior", arXiv:2109.10611 (v2), https://arxiv.org/abs/2109.10611. Original paper
 copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -10,13 +10,12 @@ proofs translated and formalized in Lean 4; no endorsement by the original autho
 See README.md. -/
 
 public import Papers.arxiv_2109_10611.Setup
-import all Papers.arxiv_2109_10611.Setup
 
 /-!
 # Section VI Benchmark Simulation System and Standing-Assumption Verification
 
 This module formalizes the second-order benchmark system ($n = 2$, $m = 1$, $d = 1$, $n' = 2$) from
-Section VI of Shahab and Miller (`arXiv:2109.10611v1`) and proves that all standing assumptions on
+Section VI of Shahab and Miller (`arXiv:2109.10611v2`) and proves that all standing assumptions on
 the reference model, admissible plant parameter set $\mathcal{S}_{ab}$, and predictor parameter box
 $\mathcal{S} = \mathcal{S}_{\alpha\beta}$ are satisfied. In addition to formalizing the Section VI
 example, this benchmark system provides a concrete, non-degenerate intended-domain witness for all
@@ -62,7 +61,7 @@ main theorems of the paper.
 
 ## Source correspondence
 
-- Section VI (`\label{fig1}`, lines 1917–2030):
+- Section VI (Figure 1, lines 1917–2030):
   `Papers.arxiv_2109_10611.simRefModel`, `Papers.arxiv_2109_10611.refPolyL_simRefModel`,
   `Papers.arxiv_2109_10611.hasRootsInOpenUnitDisk_simRefModel`,
   `Papers.arxiv_2109_10611.simPlantSet`,
@@ -84,14 +83,14 @@ main theorems of the paper.
 
 ## Formalization notes
 
-In Section VI (`MRAC_cdc_vARXIV_upload.tex:1937-1938`, `arXiv:2109.10611v1`), the display formulas
+In Section VI (`MRAC_cdc_vARXIV_upload.tex:1937-1938`, `arXiv:2109.10611v2`), the display formulas
 for the predictor coefficients contain a sign typo ($\alpha_0 = a_1 - l_1$, $\alpha_1 = a_2 - l_2$),
-whereas the long-division relation `\label{alpha1}` gives $\alpha_i = l_{i+1} - a_{i+1}$, which
+whereas the long-division relation Eq. (5) gives $\alpha_i = l_{i+1} - a_{i+1}$, which
 matches the paper's own box $\alpha_1 \in [-\frac{5}{2}, \frac{3}{2}]$ at line 1959 (witnessed by
 `sim_alphaCoeff_sign_counterexample`).
 -/
 
-@[expose] public section
+public section
 
 open Filter Polynomial Set
 open scoped BigOperators Matrix RealInnerProductSpace Topology
@@ -460,8 +459,8 @@ theorem predictorParamSet_simPlantSet_eq :
         rfl
       · simp [θ]
 
-/-- Case 1 counterexample to the Section VI sign typo (`MRAC_cdc_vARXIV_upload.tex:1937-1938`,
-`arXiv:2109.10611v1`): the display text writes $\alpha_1 = a_2 - l_2$, whereas long division
+/-- Counterexample to the Section VI sign typo (`MRAC_cdc_vARXIV_upload.tex:1937-1938`,
+`arXiv:2109.10611v2`): the display text writes $\alpha_1 = a_2 - l_2$, whereas long division
 gives $\alpha_1 = l_2 - a_2$. For the admissible plant with $a_1 = 0$, $a_2 = 2$,
 $b_0 = 2$, $b_1 = 0$, the sign-flipped expression $a_2 - l_2 = \frac{5}{2}$ falls outside the
 paper's box $[-\frac{5}{2}, \frac{3}{2}]$, while `alphaCoeff θ simRefModel 1 = -5/2` lies inside
@@ -632,7 +631,7 @@ theorem linftyNorm_simDisturbance_le : linftyNorm simDisturbance ≤ 1 / 10 :=
   linftyNorm_le_of_forall_le (by norm_num) abs_simDisturbance_le
 
 /-- The unit square-wave reference command $r(t) \in \{-1, 1\}$ with period $200$ steps. -/
-def simSquareWaveRef (t : ℤ) : ℝ :=
+@[expose] def simSquareWaveRef (t : ℤ) : ℝ :=
   if t % 200 < 100 then 1 else -1
 
 /-- Definitional unfolding of `simSquareWaveRef`. -/

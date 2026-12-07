@@ -1,7 +1,9 @@
 # Extremal Convex Polygons Inscribed in a Given Convex Polygon
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Csenge Lili Ködmön and Zsolt Lángi,
-*Extremal convex polygons inscribed in a given convex polygon* (`arXiv:2101.03061v1`,
+*Extremal convex polygons inscribed in a given convex polygon* (`arXiv:2101.03061v3`,
 staged source `arxiv_re_revised.tex`).
 
 ## Scope & Verification
@@ -129,7 +131,7 @@ Root import: `Papers.arxiv_2101_03061` (`Papers/arxiv_2101_03061.lean`).
 ## Formalization Notes
 
 This section records four mathematical discrepancies identified in the compiled LaTeX source
-`arxiv_re_revised.tex` of `arXiv:2101.03061v1` (submitted
+`arxiv_re_revised.tex` of `arXiv:2101.03061v3` (submitted
 2021-01-08). Each item cites the exact compiled location, states a formal counterexample verified in
 Lean 4 under standard Lean axioms and all standing assumptions of the paper, and notes the
 repaired result proved in the formalization (where applicable). No downstream theorem depends on
@@ -137,7 +139,7 @@ Remark 7, so no paper results are omitted.
 
 ### 1. Vertex Count of a Minimum-Perimeter Inscribed Polygon (Section 3.1, line 249)
 
-- **Compiled statement** (`arxiv_re_revised.tex:249`, `arXiv:2101.03061v1`):
+- **Compiled statement** (`arxiv_re_revised.tex:249`, `arXiv:2101.03061v3`):
   > *"Note that if $s(Q)$ contains exactly $k$ $U$s, then $Q$ has exactly $(n-k)$ vertices."*
 - **Issue**: Each edge $p_i p_{i+1}$ of $C$ whose endpoints are both unused ($NN$) contributes one
   interior vertex of $Q$, whereas each used vertex $p_i$ ($U$) contributes one vertex of $Q$. By
@@ -160,7 +162,7 @@ Remark 7, so no paper results are omitted.
 
 ### 2. Regular Midpoint Polygon Wording in Remark 5 (``, line 307)
 
-- **Compiled statement** (`arxiv_re_revised.tex:307`, `arXiv:2101.03061v1`):
+- **Compiled statement** (`arxiv_re_revised.tex:307`, `arXiv:2101.03061v3`):
   > *"Let $C$ be a regular $n$-gon, and let $Q$ be the convex hull of the midpoints of the edges of
   > $C$. From Theorem~\ref{thm:perim_struct} and Remark~\ref{rem:alln} it follows that $Q$ is a
   > minimum area convex polygon inscribed in $C$."*
@@ -182,7 +184,7 @@ Remark 7, so no paper results are omitted.
 
 ### 3. Concavity Sign in the Proof of Theorem 5 (``, lines 434–438)
 
-- **Compiled proof step** (`arxiv_re_revised.tex:435-436`, `arXiv:2101.03061v1`):
+- **Compiled proof step** (`arxiv_re_revised.tex:435-436`, `arXiv:2101.03061v3`):
   > *"An elementary computation shows that $|q_i p_j| + |p_j q_{i+1}| = \frac{d_{i-1}}{\sin\beta_i}
   > + \frac{d_{i+1}}{\sin\beta_{i+1}}$. Now, let us change $Q$ by rotating $L_i$ around $p_j$. Then
   > the above expression can be regarded as a function $f(\beta_i)$, with
@@ -218,7 +220,7 @@ Remark 7, so no paper results are omitted.
 
 ### 4. Non-Uniqueness of $q_{i+1}$ in Remark 7 (``, lines 443–445)
 
-- **Compiled statement** (`arxiv_re_revised.tex:443-445`, `arXiv:2101.03061v1`):
+- **Compiled statement** (`arxiv_re_revised.tex:443-445`, `arXiv:2101.03061v3`):
   > *"Consider some point $q_i$ such that the line $L$ through $q_i p_j$ supports $C$. Then it can
   > be shown that $L$ contains at most one point $q_{i+1}$ satisfying the condition in
   > (\ref{eq:circum_perim}), and the coordinates of this point can be computed from the coordinates
@@ -247,7 +249,7 @@ Remark 7, so no paper results are omitted.
 - **Title**: *Extremal convex polygons inscribed in a given convex polygon*
 - **Author(s)**: Csenge Lili Ködmön, Zsolt Lángi
 - **Copyright**: Copyright © 2021 Csenge Lili Ködmön, Zsolt Lángi (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.03061 (`arXiv:2101.03061v1`); arXiv math.MG (2021)
+- **Source**: https://arxiv.org/abs/2101.03061 (`arXiv:2101.03061v3`); arXiv math.MG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` (`## Formalization Notes`) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

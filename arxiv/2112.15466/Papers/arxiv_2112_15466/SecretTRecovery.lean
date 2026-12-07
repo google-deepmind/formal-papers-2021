@@ -26,7 +26,7 @@ $T$", lines 283–319: Equation (4) `\label{equation2}`, Remark 3 `\label{remark
 minimal-dimension attack assumption, and Algorithm 1 `\label{algorithm1}`)
 together with the Section 4.4 normal-basis circulant substitution for Algorithm 1 (line 351) of
 Wenshuo Guo and Fang-Wei Fu, *Polynomial-Time Key Recovery Attack on the Lau-Tan Cryptosystem
-Based on Gabidulin Codes* (`arXiv:2112.15466v1`), under standard Lean axioms.
+Based on Gabidulin Codes* (`arXiv:2112.15466v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -56,7 +56,7 @@ Based on Gabidulin Codes* (`arXiv:2112.15466v1`), under standard Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2112.15466v1`):
+* `main.tex` (`arXiv:2112.15466v2`):
   - Section 4.2, lines 283–288, Equation (4): linearization $Y = X {T^*}^T$
     and Subfield Expanding Transform ($m k (n - k)$ equations in $2 m n$ variables over $F$).
   - Section 4.2, lines 289–291, Remark 3: $\ge q^m$ linearized solutions and

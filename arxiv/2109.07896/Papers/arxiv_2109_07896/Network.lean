@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Adrián Esteban-Pérez and Juan M. Morales, "Distributionally Robust Optimal Power Flow with
-Contextual Information", arXiv:2109.07896v2 (2021), https://arxiv.org/abs/2109.07896.
+Contextual Information", arXiv:2109.07896v3 (2021), https://arxiv.org/abs/2109.07896.
 Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Mathlib.Analysis.Normed.Lp.PiLp
 Formalization of the DC optimal power flow (DC-OPF) network equations, affine reserve control
 policy, piecewise-linear convex generation cost functions, contextual forecast-error support sets,
 and Appendix B real-time re-dispatch program from Adrián Esteban-Pérez and Juan M. Morales,
-*Distributionally Robust Optimal Power Flow with Contextual Information* (`arXiv:2109.07896v2`).
+*Distributionally Robust Optimal Power Flow with Contextual Information* (`arXiv:2109.07896v3`).
 
 ## Main declarations
 

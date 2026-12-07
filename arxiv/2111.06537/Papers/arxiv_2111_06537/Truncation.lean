@@ -16,7 +16,9 @@ public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Papers.arxiv_2111_06537.MDP
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Tactic
+import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.Probability.Distributions.Gaussian.Cdf
+import TauCeti.Probability.Distributions.Gaussian.Moments
 
 /-!
 # Policy Value Functions, Look-Ahead Truncation, and Random-Horizon Convergence
@@ -32,32 +34,37 @@ Unknown Evaluation Costs* (`arXiv:2111.06537v1`), under standard Lean axioms.
 
 - `Papers.arxiv_2111_06537.BOInstance.policyValue` and
   `Papers.arxiv_2111_06537.BOInstance.optimalValue`: value functions $V^\pi(\mathcal{D}_0)$ and
-  $V^*(\mathcal{D}_0) = \sup_{\pi \in \Pi} V^\pi(\mathcal{D}_0)$ (Equation (1)).
+  $V^*(\mathcal{D}_0) = \sup_{\pi \in \Pi} V^\pi(\mathcal{D}_0)$ over measurable policies
+  (Equation (1)).
 - `Papers.arxiv_2111_06537.BOInstance.truncatedPolicyValue` and
   `Papers.arxiv_2111_06537.BOInstance.truncatedOptimalValue`: $N$-step truncated value functions
-  $V_N^\pi(\mathcal{D}_0)$ and $V_N(\mathcal{D}_0)$ (Equation (3)).
+  $V_N^\pi(\mathcal{D}_0)$ and $V_N(\mathcal{D}_0)$ over measurable policies (Equation (3)).
 - `Papers.arxiv_2111_06537.BOInstance.optimalValue_eq_iSup_integral_tsum`: infinite-series
   telescoping representation (Equation (2)).
-- `Papers.arxiv_2111_06537.BOInstance.tendsto_truncatedPolicyValue_of_pointwise` and
-  `Papers.arxiv_2111_06537.BOInstance.tendsto_truncatedOptimalValue_of_pointwise`: genuine
+- `Papers.arxiv_2111_06537.BOInstance.tendsto_truncatedPolicyValue_of_pointwise`,
+  `Papers.arxiv_2111_06537.BOInstance.tendsto_truncatedOptimalValue_of_pointwise`, and
+  `Papers.arxiv_2111_06537.BOInstance.tendsto_truncatedOptimalValue_of_jointMeasurable`: genuine
   random-horizon truncation convergence $\lim_{N \to \infty} V_N(\mathcal{D}_0) =
   V^*(\mathcal{D}_0)$ via dominated convergence when each cost realization $c_\omega$ admits a
   realization-dependent positive lower bound $c_{\min}(\omega) > 0$.
 - `Papers.arxiv_2111_06537.BOInstance.tendsto_truncatedPolicyValue` and
   `Papers.arxiv_2111_06537.BOInstance.tendsto_truncatedOptimalValue`: uniform-cost-lower-bound
   specialization.
-- `Papers.arxiv_2111_06537.benchmarkBOInstance` and
-  `Papers.arxiv_2111_06537.logNormalCostBOInstance`: concrete deterministic and log-normal
-  unbounded-horizon non-vacuity witnesses.
+- `Papers.arxiv_2111_06537.benchmarkBOInstance`,
+  `Papers.arxiv_2111_06537.logNormalCostBOInstance`, and
+  `Papers.arxiv_2111_06537.twoArmLogNormalCostBOInstance`: concrete deterministic, single-arm
+  log-normal, and multi-arm continuous-prior Gaussian/log-normal unbounded-horizon non-vacuity
+  witnesses.
 
 ## Source correspondence
 
-- Section 3.1 (``): `BOInstance.policyValue`, `BOInstance.optimalValue`.
-- Section 3.3 (``, ``):
+- Section 3.1: `BOInstance.policyValue`, `BOInstance.optimalValue`.
+- Section 3.3:
   `BOInstance.policyValue_eq_ite_integral_tsum`, `BOInstance.optimalValue_eq_iSup_integral_tsum`,
   `BOInstance.truncatedPolicyValue`, `BOInstance.truncatedOptimalValue`,
   `BOInstance.tendsto_truncatedPolicyValue_of_pointwise`,
   `BOInstance.tendsto_truncatedOptimalValue_of_pointwise`,
+  `BOInstance.tendsto_truncatedOptimalValue_of_jointMeasurable`,
   `BOInstance.tendsto_truncatedOptimalValue`.
 
 ## Formalization Notes
@@ -92,13 +99,15 @@ theorem BOInstance.policyValue_def {X Ω : Type*} [MeasurableSpace Ω]
           datasetUtility P.initData) ∂P.prior
       else 0 := by rfl
 
-/-- The optimal value function $V^*(\mathcal{D}_0) = \sup_{\pi \in \Pi} V^\pi(\mathcal{D}_0)$. -/
-noncomputable def BOInstance.optimalValue {X Ω : Type*} [MeasurableSpace Ω]
-    (P : BOInstance X Ω) : ℝ := ⨆ π : Policy X, P.policyValue π
+/-- The optimal value function $V^*(\mathcal{D}_0) = \sup_{\pi \in \Pi} V^\pi(\mathcal{D}_0)$
+over measurable policies $\pi \in \Pi$. -/
+noncomputable def BOInstance.optimalValue {X Ω : Type*} [MeasurableSpace X] [MeasurableSpace Ω]
+    (P : BOInstance X Ω) : ℝ := ⨆ π : MeasurablePolicy X, P.policyValue π.1
 
 /-- Unfolding definition of `BOInstance.optimalValue`. -/
-theorem BOInstance.optimalValue_def {X Ω : Type*} [MeasurableSpace Ω] (P : BOInstance X Ω) :
-    P.optimalValue = ⨆ π : Policy X, P.policyValue π := by rfl
+theorem BOInstance.optimalValue_def {X Ω : Type*} [MeasurableSpace X] [MeasurableSpace Ω]
+    (P : BOInstance X Ω) :
+    P.optimalValue = ⨆ π : MeasurablePolicy X, P.policyValue π.1 := by rfl
 
 /-- The $N$-step truncated policy value function $V_N^\pi(\mathcal{D}_0) =
 \mathbb{E}^\pi\bigl[\sum_{n=1}^N r(\mathcal{D}_{n-1}, \mathcal{D}_n)
@@ -125,14 +134,16 @@ theorem BOInstance.truncatedPolicyValue_def {X Ω : Type*} [MeasurableSpace Ω]
       else 0 := by rfl
 
 /-- The $N$-step truncated optimal value function
-$V_N(\mathcal{D}_0) = \sup_{\pi \in \Pi} V_N^\pi(\mathcal{D}_0)$. -/
-noncomputable def BOInstance.truncatedOptimalValue {X Ω : Type*} [MeasurableSpace Ω]
-    (P : BOInstance X Ω) (N : ℕ) : ℝ := ⨆ π : Policy X, P.truncatedPolicyValue N π
+$V_N(\mathcal{D}_0) = \sup_{\pi \in \Pi} V_N^\pi(\mathcal{D}_0)$ over measurable policies
+$\pi \in \Pi$. -/
+noncomputable def BOInstance.truncatedOptimalValue {X Ω : Type*}
+    [MeasurableSpace X] [MeasurableSpace Ω]
+    (P : BOInstance X Ω) (N : ℕ) : ℝ := ⨆ π : MeasurablePolicy X, P.truncatedPolicyValue N π.1
 
 /-- Unfolding definition of `BOInstance.truncatedOptimalValue`. -/
-theorem BOInstance.truncatedOptimalValue_def {X Ω : Type*} [MeasurableSpace Ω]
-    (P : BOInstance X Ω) (N : ℕ) :
-    P.truncatedOptimalValue N = ⨆ π : Policy X, P.truncatedPolicyValue N π := by rfl
+theorem BOInstance.truncatedOptimalValue_def {X Ω : Type*}
+    [MeasurableSpace X] [MeasurableSpace Ω] (P : BOInstance X Ω) (N : ℕ) :
+    P.truncatedOptimalValue N = ⨆ π : MeasurablePolicy X, P.truncatedPolicyValue N π.1 := by rfl
 
 /-- When $s(\mathcal{D}_0) > B$, `P.policyValue π = 0` for every policy $\pi$. -/
 theorem BOInstance.policyValue_of_budget_lt {X Ω : Type*} [MeasurableSpace Ω]
@@ -143,7 +154,7 @@ theorem BOInstance.policyValue_of_budget_lt {X Ω : Type*} [MeasurableSpace Ω]
   simp [hnot]
 
 /-- When $s(\mathcal{D}_0) > B$, the optimal value function vanishes. -/
-theorem BOInstance.optimalValue_of_budget_lt {X Ω : Type*} [MeasurableSpace Ω]
+theorem BOInstance.optimalValue_of_budget_lt {X Ω : Type*} [MeasurableSpace X] [MeasurableSpace Ω]
     {P : BOInstance X Ω} (hB : P.budget < datasetCost P.initData) : P.optimalValue = 0 := by
   unfold BOInstance.optimalValue; simp [P.policyValue_of_budget_lt hB]
 
@@ -156,7 +167,8 @@ theorem BOInstance.truncatedPolicyValue_of_budget_lt {X Ω : Type*} [MeasurableS
   simp [hnot]
 
 /-- When $s(\mathcal{D}_0) > B$, the $N$-step truncated optimal value function vanishes. -/
-theorem BOInstance.truncatedOptimalValue_of_budget_lt {X Ω : Type*} [MeasurableSpace Ω]
+theorem BOInstance.truncatedOptimalValue_of_budget_lt {X Ω : Type*}
+    [MeasurableSpace X] [MeasurableSpace Ω]
     {P : BOInstance X Ω} (hB : P.budget < datasetCost P.initData) (N : ℕ) :
     P.truncatedOptimalValue N = 0 := by
   unfold BOInstance.truncatedOptimalValue; simp [P.truncatedPolicyValue_of_budget_lt hB N]
@@ -167,7 +179,8 @@ theorem BOInstance.truncatedOptimalValue_of_budget_lt {X Ω : Type*} [Measurable
   simp [BOInstance.truncatedPolicyValue]
 
 /-- At look-ahead horizon $N = 0$, the truncated optimal value function vanishes. -/
-@[simp, grind =] theorem BOInstance.truncatedOptimalValue_zero {X Ω : Type*} [MeasurableSpace Ω]
+@[simp, grind =] theorem BOInstance.truncatedOptimalValue_zero {X Ω : Type*}
+    [MeasurableSpace X] [MeasurableSpace Ω]
     (P : BOInstance X Ω) : P.truncatedOptimalValue 0 = 0 := by
   simp [BOInstance.truncatedOptimalValue]
 
@@ -191,17 +204,18 @@ theorem BOInstance.policyValue_eq_ite_integral_tsum {X Ω : Type*} [MeasurableSp
 /-- Infinite-series telescoping decomposition of the optimal value function:
 $V^*(\mathcal{D}_0) = \sup_{\pi \in \Pi} \mathbb{E}^\pi\bigl[\sum_{n=1}^{\infty}
 r(\mathcal{D}_{n-1}, \mathcal{D}_n) \mathbf{1}\{n \le N_B\} \mid \mathcal{D}_0\bigr]$. -/
-theorem BOInstance.optimalValue_eq_iSup_integral_tsum {X Ω : Type*} [MeasurableSpace Ω]
+theorem BOInstance.optimalValue_eq_iSup_integral_tsum {X Ω : Type*}
+    [MeasurableSpace X] [MeasurableSpace Ω]
     {P : BOInstance X Ω} (hB : datasetCost P.initData ≤ P.budget) :
     P.optimalValue =
-      ⨆ π : Policy X,
+      ⨆ π : MeasurablePolicy X,
         ∫ ω, (∑' n : ℕ,
-          if n + 1 ≤ P.trajStoppingTime π ω then
-            stepReward (P.trajectory π ω n) (P.trajectory π ω (n + 1))
+          if n + 1 ≤ P.trajStoppingTime π.1 ω then
+            stepReward (P.trajectory π.1 ω n) (P.trajectory π.1 ω (n + 1))
           else 0) ∂P.prior := by
   unfold BOInstance.optimalValue
   refine iSup_congr (fun π ↦ ?_)
-  rw [P.policyValue_eq_ite_integral_tsum π, ite_eq_left_iff.mpr (fun h ↦ (h hB).elim)]
+  rw [P.policyValue_eq_ite_integral_tsum π.1, ite_eq_left_iff.mpr (fun h ↦ (h hB).elim)]
 
 /-- If $\mathcal{D}_0$ is nonempty, $V^\pi(\mathcal{D}_0) \ge 0$ for every policy $\pi$. -/
 theorem BOInstance.policyValue_nonneg {X Ω : Type*} [MeasurableSpace Ω]
@@ -224,16 +238,21 @@ theorem BOInstance.truncatedPolicyValue_nonneg {X Ω : Type*} [MeasurableSpace �
     · exact le_rfl
   · exact le_rfl
 
-/-- Every policy value is bounded above by $V^*(\mathcal{D}_0)$ when policy values are bounded. -/
-theorem BOInstance.le_optimalValue {X Ω : Type*} [MeasurableSpace Ω]
-    {P : BOInstance X Ω} (hbdd : BddAbove (Set.range P.policyValue)) (π : Policy X) :
-    P.policyValue π ≤ P.optimalValue := le_ciSup hbdd π
+/-- Every measurable policy's value is bounded above by $V^*(\mathcal{D}_0)$ when measurable
+policy values are bounded. -/
+theorem BOInstance.le_optimalValue {X Ω : Type*} [MeasurableSpace X] [MeasurableSpace Ω]
+    {P : BOInstance X Ω}
+    (hbdd : BddAbove (Set.range fun π : MeasurablePolicy X ↦ P.policyValue π.1))
+    {π : Policy X} (hπ : IsMeasurablePolicy π) :
+    P.policyValue π ≤ P.optimalValue := le_ciSup hbdd ⟨π, hπ⟩
 
-/-- Every $N$-step truncated policy value is bounded above by $V_N(\mathcal{D}_0)$ when bounded. -/
-theorem BOInstance.le_truncatedOptimalValue {X Ω : Type*} [MeasurableSpace Ω]
+/-- Every $N$-step truncated measurable policy value is bounded above by $V_N(\mathcal{D}_0)$
+when bounded. -/
+theorem BOInstance.le_truncatedOptimalValue {X Ω : Type*} [MeasurableSpace X] [MeasurableSpace Ω]
     {P : BOInstance X Ω} {N : ℕ}
-    (hbdd : BddAbove (Set.range (P.truncatedPolicyValue N))) (π : Policy X) :
-    P.truncatedPolicyValue N π ≤ P.truncatedOptimalValue N := le_ciSup hbdd π
+    (hbdd : BddAbove (Set.range fun π : MeasurablePolicy X ↦ P.truncatedPolicyValue N π.1))
+    {π : Policy X} (hπ : IsMeasurablePolicy π) :
+    P.truncatedPolicyValue N π ≤ P.truncatedOptimalValue N := le_ciSup hbdd ⟨π, hπ⟩
 
 /-! ### Per-Realization Cost Lower Bounds and Random-Horizon Convergence (Section 3.3) -/
 
@@ -410,22 +429,75 @@ private lemma tendsto_ciSup_of_le_of_tendsto {ι : Type*} [Nonempty ι]
 
 /-- **Random-Horizon Truncation Convergence for Optimal Value** (Section 3.3): when each cost
 realization $c_\omega$ admits a positive lower bound $c_{\min}(\omega) > 0$ over $\mathbb{X}$ and
-the optimal value $V^*(\mathcal{D}_0)$ is finite,
+the optimal value $V^*(\mathcal{D}_0)$ over measurable policies is finite,
 $\lim_{N \to \infty} V_N(\mathcal{D}_0) = V^*(\mathcal{D}_0)$. -/
-theorem BOInstance.tendsto_truncatedOptimalValue_of_pointwise {X Ω : Type*} [MeasurableSpace Ω]
-    [Nonempty X] {P : BOInstance X Ω} (hinit : P.initData ≠ []) {c_min : Ω → ℝ}
+theorem BOInstance.tendsto_truncatedOptimalValue_of_pointwise {X Ω : Type*}
+    [MeasurableSpace X] [MeasurableSpace Ω] [Nonempty X] {P : BOInstance X Ω}
+    (hinit : P.initData ≠ []) {c_min : Ω → ℝ}
     (hc : ∀ ω, 0 < c_min ω) (hmin : ∀ ω x, c_min ω ≤ P.cost ω x)
-    (hbdd : BddAbove (Set.range P.policyValue))
-    (hmeas : ∀ (π : Policy X) (N : ℕ), AEStronglyMeasurable
+    (hbdd : BddAbove (Set.range fun π : MeasurablePolicy X ↦ P.policyValue π.1))
+    (hmeas : ∀ (π : Policy X), IsMeasurablePolicy π → ∀ (N : ℕ), AEStronglyMeasurable
       (fun ω ↦ datasetUtility (P.trajectory π ω (min N (P.trajStoppingTime π ω))) -
         datasetUtility P.initData) P.prior)
-    (hint : ∀ π : Policy X, Integrable
+    (hint : ∀ π : Policy X, IsMeasurablePolicy π → Integrable
       (fun ω ↦ datasetUtility (P.trajectory π ω (P.trajStoppingTime π ω)) -
         datasetUtility P.initData) P.prior) :
     Tendsto P.truncatedOptimalValue atTop (nhds P.optimalValue) :=
   tendsto_ciSup_of_le_of_tendsto hbdd
-    (fun N π ↦ P.truncatedPolicyValue_le_policyValue hinit hc hmin N π (hmeas π N) (hint π))
-    (fun π ↦ P.tendsto_truncatedPolicyValue_of_pointwise hinit hc hmin π (hmeas π) (hint π))
+    (fun N π ↦ P.truncatedPolicyValue_le_policyValue hinit hc hmin N π.1
+      (hmeas π.1 π.2 N) (hint π.1 π.2))
+    (fun π ↦ P.tendsto_truncatedPolicyValue_of_pointwise hinit hc hmin π.1
+      (hmeas π.1 π.2) (hint π.1 π.2))
+
+/-- **Random-Horizon Truncation Convergence under Joint Measurability and Integrable Envelope**
+(Section 3.3): whenever `(ω, x) ↦ P.obj ω x` and `(ω, x) ↦ P.cost ω x` are jointly measurable,
+each cost realization has a positive lower bound $c_{\min}(\omega) > 0$, and the utility gain
+$(f_\omega(x) - u(\mathcal{D}_0))$ is uniformly bounded over $x \in \mathbb{X}$ by a nonnegative
+prior-integrable envelope $G(\omega)$, all measurable policies automatically satisfy the
+measurability and integrability hypotheses and $\lim_{N \to \infty} V_N(\mathcal{D}_0) =
+V^*(\mathcal{D}_0)$. -/
+theorem BOInstance.tendsto_truncatedOptimalValue_of_jointMeasurable {X Ω : Type*}
+    [MeasurableSpace X] [MeasurableSpace Ω] [Nonempty X] {P : BOInstance X Ω}
+    (hinit : P.initData ≠ []) {c_min : Ω → ℝ}
+    (hc : ∀ ω, 0 < c_min ω) (hmin : ∀ ω x, c_min ω ≤ P.cost ω x)
+    (hobj : Measurable (Function.uncurry P.obj))
+    (hcost : Measurable (Function.uncurry P.cost))
+    {G : Ω → ℝ} (hGint : Integrable G P.prior) (hGnonneg : ∀ ω, 0 ≤ G ω)
+    (hGbound : ∀ ω x, P.obj ω x - datasetUtility P.initData ≤ G ω) :
+    Tendsto P.truncatedOptimalValue atTop (nhds P.optimalValue) := by
+  have hgain_le : ∀ (π : Policy X) (ω : Ω) (k : ℕ),
+      datasetUtility (P.trajectory π ω k) - datasetUtility P.initData ≤ G ω := by
+    intro π ω k
+    induction k with
+    | zero => simpa using hGnonneg ω
+    | succ k ih =>
+      have hne := P.trajectory_ne_nil hinit π ω k
+      rw [BOInstance.trajectory_succ, datasetUtility_append_singleton_of_ne_nil hne,
+        BOInstance.obsAt_objective]
+      exact sub_le_iff_le_add.mpr (max_le (sub_le_iff_le_add.mp ih)
+        (sub_le_iff_le_add.mp (hGbound ω _)))
+  have hmeas : ∀ (π : Policy X), IsMeasurablePolicy π → ∀ (N : ℕ), AEStronglyMeasurable
+      (fun ω ↦ datasetUtility (P.trajectory π ω (min N (P.trajStoppingTime π ω))) -
+        datasetUtility P.initData) P.prior := fun π hπ N ↦
+    ((P.measurable_utilityGain_of_measurablePolicy hobj hcost hc hmin hπ).1 N).aestronglyMeasurable
+  have hint : ∀ π : Policy X, IsMeasurablePolicy π → Integrable
+      (fun ω ↦ datasetUtility (P.trajectory π ω (P.trajStoppingTime π ω)) -
+        datasetUtility P.initData) P.prior := by
+    intro π hπ
+    refine hGint.mono'
+      ((P.measurable_utilityGain_of_measurablePolicy hobj hcost hc hmin hπ).2).aestronglyMeasurable
+      (ae_of_all _ fun ω ↦ ?_)
+    rw [Real.norm_of_nonneg (sub_nonneg.mpr (P.initData_utility_le_trajectory hinit π ω _))]
+    exact hgain_le π ω _
+  have hbdd : BddAbove (Set.range fun π : MeasurablePolicy X ↦ P.policyValue π.1) := by
+    refine ⟨max 0 (∫ ω, G ω ∂P.prior), ?_⟩
+    rintro _ ⟨π, rfl⟩
+    dsimp only
+    rw [BOInstance.policyValue_def]
+    split_ifs with hB
+    · exact (integral_mono (hint π.1 π.2) hGint (fun ω ↦ hgain_le π.1 ω _)).trans (le_max_right _ _)
+    · exact le_max_left _ _
+  exact P.tendsto_truncatedOptimalValue_of_pointwise hinit hc hmin hbdd hmeas hint
 
 /-! ### Uniform Cost Lower Bound Specialization -/
 
@@ -463,12 +535,12 @@ theorem BOInstance.truncatedPolicyValue_eq_policyValue_of_ge_floor {X Ω : Type*
 /-- Under a uniform lower bound $c_{\min} > 0$ on costs, for all $N \ge \lfloor (B -
 s(\mathcal{D}_0)) / c_{\min} \rfloor$, $V_N(\mathcal{D}_0) = V^*(\mathcal{D}_0)$. -/
 theorem BOInstance.truncatedOptimalValue_eq_optimalValue_of_ge_floor
-    {X Ω : Type*} [MeasurableSpace Ω]
+    {X Ω : Type*} [MeasurableSpace X] [MeasurableSpace Ω]
     {P : BOInstance X Ω} {c_min : ℝ} (hc : 0 < c_min) (hmin : ∀ ω x, c_min ≤ P.cost ω x) {N : ℕ}
     (hN : Nat.floor ((P.budget - datasetCost P.initData) / c_min) ≤ N) :
     P.truncatedOptimalValue N = P.optimalValue := by
   unfold BOInstance.truncatedOptimalValue BOInstance.optimalValue
-  exact iSup_congr (fun π ↦ P.truncatedPolicyValue_eq_policyValue_of_ge_floor hc hmin hN π)
+  exact iSup_congr (fun π ↦ P.truncatedPolicyValue_eq_policyValue_of_ge_floor hc hmin hN π.1)
 
 /-- Under a uniform positive lower bound $c_{\min} > 0$ on evaluation costs,
 $\lim_{N \to \infty} V_N^\pi(\mathcal{D}_0) = V^\pi(\mathcal{D}_0)$. -/
@@ -483,7 +555,8 @@ theorem BOInstance.tendsto_truncatedPolicyValue {X Ω : Type*} [MeasurableSpace 
 
 /-- Under a uniform positive lower bound $c_{\min} > 0$ on evaluation costs,
 $\lim_{N \to \infty} V_N(\mathcal{D}_0) = V^*(\mathcal{D}_0)$. -/
-theorem BOInstance.tendsto_truncatedOptimalValue {X Ω : Type*} [MeasurableSpace Ω]
+theorem BOInstance.tendsto_truncatedOptimalValue {X Ω : Type*}
+    [MeasurableSpace X] [MeasurableSpace Ω]
     {P : BOInstance X Ω} {c_min : ℝ} (hc : 0 < c_min) (hmin : ∀ ω x, c_min ≤ P.cost ω x) :
     Tendsto P.truncatedOptimalValue atTop (nhds P.optimalValue) := by
   refine tendsto_const_nhds.congr' ?_
@@ -586,10 +659,11 @@ theorem benchmarkBOInstance_values :
     change max 1 (if queryOnePolicy 0 benchmarkBOInstance.initData = 0 then (1 : ℝ) else 4) - 1 = 3
     simp [queryOnePolicy]; norm_num
   have hopt : benchmarkBOInstance.optimalValue = 3 := by
-    refine le_antisymm (ciSup_le benchmarkBOInstance_policyValue_le) ?_
+    refine le_antisymm (ciSup_le fun π ↦ benchmarkBOInstance_policyValue_le π.1) ?_
     rw [← hpol]
     exact benchmarkBOInstance.le_optimalValue
-      ⟨3, by rintro _ ⟨π, rfl⟩; exact benchmarkBOInstance_policyValue_le π⟩ queryOnePolicy
+      ⟨3, by rintro _ ⟨π, rfl⟩; exact benchmarkBOInstance_policyValue_le π.1⟩
+      (isMeasurablePolicy_const 1)
   have htrunc : benchmarkBOInstance.truncatedOptimalValue 1 = 3 := by
     rw [benchmarkBOInstance.truncatedOptimalValue_eq_optimalValue_of_ge_floor
       (c_min := 1) (by norm_num) (fun _ _ ↦ le_rfl)]
@@ -723,11 +797,11 @@ theorem logNormalCostBOInstance_tendsto_truncatedOptimalValue :
     · have h0 : logNormalCostBOInstance.trajStoppingTime π ω = 0 := by
         have hnot := mt (hstop_pos π ω).mp hω; omega
       simp [h0, Set.indicator_of_notMem (show ω ∉ Set.Iic (0 : ℝ) from hω)]
-  have hmeasN : ∀ (π : Policy Unit) (N : ℕ), AEStronglyMeasurable
+  have hmeasN : ∀ (π : Policy Unit), IsMeasurablePolicy π → ∀ (N : ℕ), AEStronglyMeasurable
       (fun ω ↦ datasetUtility (logNormalCostBOInstance.trajectory π ω
           (min N (logNormalCostBOInstance.trajStoppingTime π ω))) -
         datasetUtility logNormalCostBOInstance.initData) logNormalCostBOInstance.prior := by
-    intro π N
+    intro π _ N
     cases N with
     | zero =>
       have heq : (fun ω ↦ datasetUtility (logNormalCostBOInstance.trajectory π ω
@@ -751,11 +825,11 @@ theorem logNormalCostBOInstance_tendsto_truncatedOptimalValue :
           simp [h0, Set.indicator_of_notMem (show ω ∉ Set.Iic (0 : ℝ) from hω)]
       rw [heq]
       exact (aestronglyMeasurable_const).indicator measurableSet_Iic
-  have hint : ∀ π : Policy Unit, Integrable
+  have hint : ∀ π : Policy Unit, IsMeasurablePolicy π → Integrable
       (fun ω ↦ datasetUtility (logNormalCostBOInstance.trajectory π ω
           (logNormalCostBOInstance.trajStoppingTime π ω)) -
         datasetUtility logNormalCostBOInstance.initData) logNormalCostBOInstance.prior := by
-    intro π; rw [hterm_eq]
+    intro π _; rw [hterm_eq]
     exact (integrable_const (1 : ℝ)).indicator measurableSet_Iic
   have hval : ∀ π : Policy Unit, logNormalCostBOInstance.policyValue π = 1 / 2 := by
     intro π
@@ -766,9 +840,224 @@ theorem logNormalCostBOInstance_tendsto_truncatedOptimalValue :
   have hopt : logNormalCostBOInstance.optimalValue = 1 / 2 := by
     rw [BOInstance.optimalValue_def]
     simp [hval]
-  have hbdd : BddAbove (Set.range logNormalCostBOInstance.policyValue) :=
-    ⟨1 / 2, by rintro _ ⟨π, rfl⟩; rw [hval π]⟩
+  have hbdd : BddAbove (Set.range fun π : MeasurablePolicy Unit ↦
+      logNormalCostBOInstance.policyValue π.1) :=
+    ⟨1 / 2, by rintro _ ⟨π, rfl⟩; dsimp only; rw [hval π.1]⟩
   exact ⟨logNormalCostBOInstance.tendsto_truncatedOptimalValue_of_pointwise hinit
     Real.exp_pos (fun _ _ ↦ le_rfl) hbdd hmeasN hint, hopt⟩
+
+/-- Multi-arm (`Fin 2`) continuous-prior Bayesian optimization instance with independent standard
+Gaussian objective prior $f(x) \sim \mathcal{N}(0, 1)$ and independent log-normal cost prior
+$\ln c(x) \sim \mathcal{N}(0, 1)$ across arms $x \in \{0, 1\}$, budget $B = 2$, and initial
+observation $(0, 0, 1)$. -/
+noncomputable def twoArmLogNormalCostBOInstance :
+    BOInstance (Fin 2) ((Fin 2 → ℝ) × (Fin 2 → ℝ)) where
+  prior := (Measure.pi fun _ : Fin 2 ↦ gaussianReal 0 1).prod
+    (Measure.pi fun _ : Fin 2 ↦ gaussianReal 0 1)
+  obj := fun ω x ↦ ω.1 x
+  cost := fun ω x ↦ Real.exp (ω.2 x)
+  cost_pos := fun ω x ↦ Real.exp_pos _
+  budget := 2
+  initData := [⟨0, 0, 1, by norm_num⟩]
+
+/-- `twoArmLogNormalCostBOInstance` admits no uniform positive deterministic lower bound on
+evaluation costs. -/
+theorem twoArmLogNormalCostBOInstance_no_uniform_cost_lower_bound :
+    ¬ ∃ c_min : ℝ, 0 < c_min ∧
+      ∀ ω x, c_min ≤ twoArmLogNormalCostBOInstance.cost ω x := by
+  rintro ⟨c_min, hc, hmin⟩
+  have h := hmin (fun _ ↦ 0, fun _ ↦ Real.log (c_min / 2)) 0
+  dsimp [twoArmLogNormalCostBOInstance] at h
+  rw [Real.exp_log (half_pos hc)] at h
+  linarith
+
+/-- Non-vacuity of `BOInstance.tendsto_truncatedOptimalValue_of_pointwise` and
+`BOInstance.tendsto_truncatedOptimalValue_of_jointMeasurable` on the multi-arm continuous-prior
+instance `twoArmLogNormalCostBOInstance`: $V_N(\mathcal{D}_0) \to V^*(\mathcal{D}_0)$ as
+$N \to \infty$ with strictly positive optimal value $0 < V^*(\mathcal{D}_0)$. -/
+theorem twoArmLogNormalCostBOInstance_tendsto_truncatedOptimalValue :
+    Tendsto twoArmLogNormalCostBOInstance.truncatedOptimalValue atTop
+      (nhds twoArmLogNormalCostBOInstance.optimalValue) ∧
+    0 < twoArmLogNormalCostBOInstance.optimalValue := by
+  let P := twoArmLogNormalCostBOInstance
+  have hinit : P.initData ≠ [] := by simp [P, twoArmLogNormalCostBOInstance]
+  let c_min : (Fin 2 → ℝ) × (Fin 2 → ℝ) → ℝ :=
+    fun ω ↦ min (Real.exp (ω.2 0)) (Real.exp (ω.2 1))
+  have hc : ∀ ω, 0 < c_min ω := fun ω ↦ lt_min (Real.exp_pos _) (Real.exp_pos _)
+  have hmin : ∀ ω x, c_min ω ≤ P.cost ω x := by
+    intro ω x
+    fin_cases x
+    · exact min_le_left _ _
+    · exact min_le_right _ _
+  have hobj : Measurable (Function.uncurry P.obj) := by
+    have heq : Function.uncurry P.obj = fun p : ((Fin 2 → ℝ) × (Fin 2 → ℝ)) × Fin 2 ↦
+        if p.2 = 0 then p.1.1 0 else p.1.1 1 := by
+      ext ⟨ω, x⟩; fin_cases x <;> rfl
+    rw [heq]
+    refine Measurable.ite ((measurableSet_singleton (0 : Fin 2)).preimage measurable_snd) ?_ ?_
+    · exact (measurable_pi_apply 0).comp (measurable_fst.comp measurable_fst)
+    · exact (measurable_pi_apply 1).comp (measurable_fst.comp measurable_fst)
+  have hcost : Measurable (Function.uncurry P.cost) := by
+    have heq : Function.uncurry P.cost = fun p : ((Fin 2 → ℝ) × (Fin 2 → ℝ)) × Fin 2 ↦
+        if p.2 = 0 then Real.exp (p.1.2 0) else Real.exp (p.1.2 1) := by
+      ext ⟨ω, x⟩; fin_cases x <;> rfl
+    rw [heq]
+    refine Measurable.ite ((measurableSet_singleton (0 : Fin 2)).preimage measurable_snd) ?_ ?_
+    · exact Real.measurable_exp.comp
+        ((measurable_pi_apply 0).comp (measurable_snd.comp measurable_fst))
+    · exact Real.measurable_exp.comp
+        ((measurable_pi_apply 1).comp (measurable_snd.comp measurable_fst))
+  let G : (Fin 2 → ℝ) × (Fin 2 → ℝ) → ℝ := fun ω ↦ |ω.1 0| + |ω.1 1|
+  have hGnonneg : ∀ ω, 0 ≤ G ω := fun ω ↦ add_nonneg (abs_nonneg _) (abs_nonneg _)
+  have hGbound : ∀ ω x, P.obj ω x - datasetUtility P.initData ≤ G ω := by
+    intro ω x
+    have hu0 : datasetUtility P.initData = 0 := by simp [P, twoArmLogNormalCostBOInstance]
+    rw [hu0, sub_zero]
+    fin_cases x
+    · exact (le_abs_self _).trans (le_add_of_nonneg_right (abs_nonneg _))
+    · exact (le_abs_self _).trans (le_add_of_nonneg_left (abs_nonneg _))
+  have hmp_fst : MeasurePreserving Prod.fst P.prior
+      (Measure.pi fun _ : Fin 2 ↦ gaussianReal 0 1) := measurePreserving_fst
+  have hint_abs : ∀ i : Fin 2,
+      Integrable (fun ω : (Fin 2 → ℝ) × (Fin 2 → ℝ) ↦ |ω.1 i|) P.prior := fun i ↦ by
+    have hmp := (measurePreserving_eval (fun _ : Fin 2 ↦ gaussianReal 0 1) i).comp hmp_fst
+    have habs := TauCeti.Probability.integrable_abs_gaussianReal 0 1
+    have hcomp : (fun ω : (Fin 2 → ℝ) × (Fin 2 → ℝ) ↦ |ω.1 i|) =
+        (fun x : ℝ ↦ |x|) ∘ (Function.eval i ∘ Prod.fst) := rfl
+    rw [hcomp]
+    exact (hmp.integrable_comp habs.aestronglyMeasurable).mpr habs
+  have hGint : Integrable G P.prior := (hint_abs 0).add (hint_abs 1)
+  have htend := P.tendsto_truncatedOptimalValue_of_jointMeasurable hinit hc hmin hobj hcost
+    hGint hGnonneg hGbound
+  have hopt_pos : 0 < P.optimalValue := by
+    let π₁ : Policy (Fin 2) := fun _ _ ↦ 1
+    have hπ₁ : IsMeasurablePolicy π₁ := isMeasurablePolicy_const 1
+    have hB : datasetCost P.initData ≤ P.budget := by
+      change datasetCost [⟨0, 0, 1, by norm_num⟩] ≤ 2
+      rw [datasetCost_singleton]; norm_num
+    have hgain_le : ∀ (π : Policy (Fin 2)) (ω : (Fin 2 → ℝ) × (Fin 2 → ℝ)) (k : ℕ),
+        datasetUtility (P.trajectory π ω k) - datasetUtility P.initData ≤ G ω := by
+      intro π ω k
+      induction k with
+      | zero => simpa using hGnonneg ω
+      | succ k ih =>
+        have hne := P.trajectory_ne_nil hinit π ω k
+        rw [BOInstance.trajectory_succ, datasetUtility_append_singleton_of_ne_nil hne,
+          BOInstance.obsAt_objective]
+        exact sub_le_iff_le_add.mpr (max_le (sub_le_iff_le_add.mp ih)
+          (sub_le_iff_le_add.mp (hGbound ω _)))
+    have hmeas_π₁ : AEStronglyMeasurable
+        (fun ω ↦ datasetUtility (P.trajectory π₁ ω (P.trajStoppingTime π₁ ω)) -
+          datasetUtility P.initData) P.prior :=
+      ((P.measurable_utilityGain_of_measurablePolicy hobj hcost hc hmin hπ₁).2).aestronglyMeasurable
+    have hint_π₁ : Integrable
+        (fun ω ↦ datasetUtility (P.trajectory π₁ ω (P.trajStoppingTime π₁ ω)) -
+          datasetUtility P.initData) P.prior :=
+      hGint.mono' hmeas_π₁ (ae_of_all _ fun ω ↦ by
+        rw [Real.norm_of_nonneg (sub_nonneg.mpr (P.initData_utility_le_trajectory hinit π₁ ω _))]
+        exact hgain_le π₁ ω _)
+    have hbdd : BddAbove (Set.range fun π : MeasurablePolicy (Fin 2) ↦ P.policyValue π.1) := by
+      refine ⟨max 0 (∫ ω, G ω ∂P.prior), ?_⟩
+      rintro _ ⟨π, rfl⟩
+      dsimp only
+      rw [BOInstance.policyValue_def]
+      split_ifs
+      have hmeas_π : AEStronglyMeasurable
+          (fun ω ↦ datasetUtility (P.trajectory π.1 ω (P.trajStoppingTime π.1 ω)) -
+            datasetUtility P.initData) P.prior :=
+        ((P.measurable_utilityGain_of_measurablePolicy
+          hobj hcost hc hmin π.2).2).aestronglyMeasurable
+      have hint_π : Integrable
+          (fun ω ↦ datasetUtility (P.trajectory π.1 ω (P.trajStoppingTime π.1 ω)) -
+            datasetUtility P.initData) P.prior :=
+        hGint.mono' hmeas_π (ae_of_all _ fun ω ↦ by
+          rw [Real.norm_of_nonneg
+            (sub_nonneg.mpr (P.initData_utility_le_trajectory hinit π.1 ω _))]
+          exact hgain_le π.1 ω _)
+      exact (integral_mono hint_π hGint (fun ω ↦ hgain_le π.1 ω _)).trans (le_max_right _ _)
+    let A : Set ((Fin 2 → ℝ) × (Fin 2 → ℝ)) :=
+      {ω | 0 < ω.1 1} ∩ {ω | ω.2 1 ≤ 0}
+    have hA_pos : 0 < P.prior A := by
+      have hA_prod : A = ((fun f : Fin 2 → ℝ ↦ f 1) ⁻¹' Set.Ioi 0) ×ˢ
+          ((fun g : Fin 2 → ℝ ↦ g 1) ⁻¹' Set.Iic 0) := by
+        ext ω; simp [A]
+      have hIic : (gaussianReal 0 1) (Set.Iic 0) = ENNReal.ofReal (1 / 2) := by
+        rw [← ofReal_measureReal, ← cdf_eq_real,
+          TauCeti.Probability.cdf_gaussianReal_self 0 one_ne_zero]
+      have hIoi : (gaussianReal 0 1) (Set.Ioi 0) = ENNReal.ofReal (1 / 2) := by
+        have hcompl : Set.Ioi (0 : ℝ) = (Set.Iic 0)ᶜ := by ext x; simp
+        rw [hcompl, measure_compl measurableSet_Iic (measure_ne_top _ _), measure_univ, hIic,
+          ← ENNReal.ofReal_one, ← ENNReal.ofReal_sub _ (by norm_num)]
+        norm_num
+      have h1 : 0 < (Measure.pi fun _ : Fin 2 ↦ gaussianReal 0 1)
+          ((fun f : Fin 2 → ℝ ↦ f 1) ⁻¹' Set.Ioi 0) := by
+        have hmp := measurePreserving_eval (fun _ : Fin 2 ↦ gaussianReal 0 1) 1
+        rw [hmp.measure_preimage measurableSet_Ioi.nullMeasurableSet, hIoi]
+        norm_num
+      have h2 : 0 < (Measure.pi fun _ : Fin 2 ↦ gaussianReal 0 1)
+          ((fun g : Fin 2 → ℝ ↦ g 1) ⁻¹' Set.Iic 0) := by
+        have hmp := measurePreserving_eval (fun _ : Fin 2 ↦ gaussianReal 0 1) 1
+        rw [hmp.measure_preimage measurableSet_Iic.nullMeasurableSet, hIic]
+        norm_num
+      rw [hA_prod]
+      change 0 < ((Measure.pi fun _ : Fin 2 ↦ gaussianReal 0 1).prod
+          (Measure.pi fun _ : Fin 2 ↦ gaussianReal 0 1))
+          (((fun f : Fin 2 → ℝ ↦ f 1) ⁻¹' Set.Ioi 0) ×ˢ
+            ((fun g : Fin 2 → ℝ ↦ g 1) ⁻¹' Set.Iic 0))
+      rw [Measure.prod_prod]
+      exact ENNReal.mul_pos h1.ne' h2.ne'
+    have hpol_pos : 0 < P.policyValue π₁ := by
+      rw [BOInstance.policyValue_def, ite_eq_left_iff.mpr (fun h ↦ (h hB).elim)]
+      have hnonneg : 0 ≤ᵐ[P.prior] fun ω ↦
+          datasetUtility (P.trajectory π₁ ω (P.trajStoppingTime π₁ ω)) -
+            datasetUtility P.initData :=
+        ae_of_all _ fun ω ↦ sub_nonneg.mpr (P.initData_utility_le_trajectory hinit π₁ ω _)
+      by_contra hle
+      push Not at hle
+      have hnonneg_int : 0 ≤ ∫ ω,
+          (datasetUtility (P.trajectory π₁ ω (P.trajStoppingTime π₁ ω)) -
+            datasetUtility P.initData) ∂P.prior :=
+        integral_nonneg_of_ae hnonneg
+      have heq_zero : ∫ ω,
+          (datasetUtility (P.trajectory π₁ ω (P.trajStoppingTime π₁ ω)) -
+            datasetUtility P.initData) ∂P.prior = 0 :=
+        le_antisymm hle hnonneg_int
+      have hae_zero : (fun ω ↦
+          datasetUtility (P.trajectory π₁ ω (P.trajStoppingTime π₁ ω)) -
+            datasetUtility P.initData) =ᵐ[P.prior] 0 :=
+        (integral_eq_zero_iff_of_nonneg_ae hnonneg hint_π₁).mp heq_zero
+      have hzero_A : P.prior {ω |
+          datasetUtility (P.trajectory π₁ ω (P.trajStoppingTime π₁ ω)) -
+            datasetUtility P.initData ≠ 0} = 0 :=
+        ae_iff.mp hae_zero
+      have hsub : A ⊆ {ω |
+          datasetUtility (P.trajectory π₁ ω (P.trajStoppingTime π₁ ω)) -
+            datasetUtility P.initData ≠ 0} := by
+        intro ω hω
+        rcases hω with ⟨hobj1, hcost1⟩
+        have hcost0 : datasetCost P.initData = 1 := by
+          simp [P, twoArmLogNormalCostBOInstance]
+        have hcost_le : datasetCost (P.trajectory π₁ ω 1) ≤ P.budget := by
+          rw [BOInstance.trajectory_succ, BOInstance.trajectory_zero, datasetCost_append,
+            hcost0, datasetCost_singleton, BOInstance.obsAt_cost]
+          change 1 + Real.exp (ω.2 1) ≤ 2
+          linarith [Real.exp_le_one_iff.mpr hcost1]
+        have h1_le : 1 ≤ P.trajStoppingTime π₁ ω :=
+          (P.le_trajStoppingTime_iff_datasetCost_le_of_pointwise hc hmin hB π₁ ω 1).mpr hcost_le
+        have hutil1 : ω.1 1 ≤ datasetUtility (P.trajectory π₁ ω 1) := by
+          rw [BOInstance.trajectory_succ, BOInstance.trajectory_zero,
+            datasetUtility_append_singleton_of_ne_nil hinit, BOInstance.obsAt_objective]
+          exact le_max_right _ _
+        have hu0 : datasetUtility P.initData = 0 := by simp [P, twoArmLogNormalCostBOInstance]
+        have hmono := P.datasetUtility_trajectory_mono hinit π₁ ω h1_le
+        change _ ≠ 0
+        have hpos_diff : 0 < datasetUtility (P.trajectory π₁ ω (P.trajStoppingTime π₁ ω)) -
+            datasetUtility P.initData := by
+          have hobj1' : 0 < ω.1 1 := hobj1
+          linarith
+        exact ne_of_gt hpos_diff
+      exact hA_pos.ne' (measure_mono_null hsub hzero_A)
+    exact hpol_pos.trans_le (P.le_optimalValue hbdd hπ₁)
+  exact ⟨htend, hopt_pos⟩
 
 end Papers.arxiv_2111_06537

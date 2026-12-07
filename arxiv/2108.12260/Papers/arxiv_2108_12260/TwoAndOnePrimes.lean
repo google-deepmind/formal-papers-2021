@@ -66,7 +66,7 @@ All references are to `arXiv:2108.12260v1`:
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2108_12260
 

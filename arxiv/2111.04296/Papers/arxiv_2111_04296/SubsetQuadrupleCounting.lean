@@ -26,7 +26,7 @@ For `i, j, k, l ∈ [n]_d`, we define the exact coverage multiplicity `coverCoun
 level sets `Λ_c(i, j, k, l)` (`lambdaSet`), the quadruple family `Γ(s, t)` (`quadrupleSet`), its
 `(i, j)`-fibers (`quadrupleSlice`), and their common cardinality `γ(s, t)` (`gammaCount`) via
 `Equiv.Perm (Fin n)` symmetry, then establish the exact combinatorial sum formula and the upper
-bound of Lemma 3.1 (``).
+bound of Lemma 3.1.
 
 ## Main declarations
 
@@ -39,7 +39,7 @@ bound of Lemma 3.1 (``).
 * `Papers.arxiv_2111_04296.card_quadrupleSlice_eq_gammaCount`: `Equiv.Perm (Fin n)` invariance
   showing every `(i, j)`-fiber with `|i ∩ j| = t` has cardinality `γ(s, t)`.
 * `Papers.arxiv_2111_04296.card_quadrupleSet_eq`: fiber-counting identity for `|Γ(s, t)|`.
-* `Papers.arxiv_2111_04296.lemma_3_1`: upper bound on `γ(s, t)` (``).
+* `Papers.arxiv_2111_04296.lemma_3_1`: upper bound on `γ(s, t)` (Lemma 3.1).
 
 ## Source correspondence
 
@@ -48,7 +48,7 @@ bound of Lemma 3.1 (``).
     (lines 190–200): `coverCount`, `lambdaSet`, `quadrupleSet`, `quadrupleSlice`, `gammaCount`,
     `symmetricTensorVector_mul_four_eq_prod_lambdaSet`, `card_quadrupleSlice_eq_gammaCount`,
     `card_quadrupleSet_eq`, `sum_quadrupleSet_fst_eq`.
-  * Lemma 3.1 (``, lines 203–205) and its proof (``, lines 422–459):
+  * Lemma 3.1 (lines 203–205) and its proof (equation (15), lines 422–459):
     `gammaCount_eq_sum`, `lemma_3_1`.
 
 ## Formalization Notes

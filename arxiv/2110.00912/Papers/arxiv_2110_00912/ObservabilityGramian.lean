@@ -35,7 +35,7 @@ This module formalizes the discrete-time nonlinear state rollout, binary sensor 
 stacked measurement mapping, uniform observability, chain-rule state sensitivity, Kronecker
 observability Jacobian, nonlinear observability Gramian, local $C^1$ initial-state
 identifiability, and linear time-invariant Kalman observability reduction from
-`arXiv:2110.00912v1` under standard Lean axioms:
+`arXiv:2110.00912v4` under standard Lean axioms:
 
 1. **Nonlinear state-space dynamics and binary sensor selection**: `nonlinearStateStep`,
    `nonlinearStateRollout`, `sensorSelectionMatrix`, `IsBinarySensorConfig`, and `sensorOutput`.
@@ -84,7 +84,7 @@ identifiability, and linear time-invariant Kalman observability reduction from
 
 ## Source correspondence
 
-In `arXiv:2110.00912v1` (``):
+In `arXiv:2110.00912v4` (``):
 - `\eqref{eq:state_space_general}` (`\eqref{eq:state_space_general_a}`,
   `\eqref{eq:state_space_general_b}`): `nonlinearStateStep`, `nonlinearStateRollout`,
   `sensorSelectionMatrix`, `IsBinarySensorConfig`, `sensorOutput`.
@@ -109,7 +109,7 @@ In `arXiv:2110.00912v1` (``):
 
 ## Formalization Notes
 
-In `arXiv:2110.00912v1` Section III (unnumbered display at line 466), the sensitivity derivative
+In `arXiv:2110.00912v4` Section III (unnumbered display at line 466), the sensitivity derivative
 is written as $\frac{\partial x[k]}{\partial x[0]} = \prod_{j=0}^{k-1} A + G
 \frac{\partial f}{\partial x}(x, u, j)$ without parentheses around the factor
 $M_j = A + G \frac{\partial f}{\partial x}(x[j], u[j], j)$

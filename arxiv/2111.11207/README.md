@@ -1,13 +1,15 @@
-# Improved Sample Complexity Bounds for Branch-and-Cut (`arXiv:2111.11207v1`)
+# Improved Sample Complexity Bounds for Branch-and-Cut (`arXiv:2111.11207v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of *Improved Sample Complexity Bounds for Branch-and-Cut* by Maria-Florina
-Balcan, Siddharth Prasad, Tuomas Sandholm, and Ellen Vitercik (`arXiv:2111.11207v1`).
+Balcan, Siddharth Prasad, Tuomas Sandholm, and Ellen Vitercik (`arXiv:2111.11207v2`).
 
 ## Formalization Notes
 
-Source: Maria-Florina Balcan, Siddharth Prasad, Tuomas Sandholm, and Ellen Vitercik, *Improved Sample Complexity Bounds for Branch-and-Cut*, `arXiv:2111.11207v1` (2021).
+Source: Maria-Florina Balcan, Siddharth Prasad, Tuomas Sandholm, and Ellen Vitercik, *Improved Sample Complexity Bounds for Branch-and-Cut*, `arXiv:2111.11207v2` (2021).
 
-### 1. Section 4.1.1, Theorem 4.1 (`arxiv.tex`, lines 205–211, `arXiv:2111.11207v1`)
+### 1. Section 4.1.1, Theorem 4.1 (`arxiv.tex`, lines 205–211, `arXiv:2111.11207v2`)
 
 - **Compiled statement**: Theorem 4.1 states:
   > *"For any $n$, there is an IP with two constraints and $n$ variables such that with only single variable branches, B&C builds a tree of size $2^{(n-1)/2}$, while with a suitable multivariable branch, B&C builds a tree of size three."*
@@ -21,7 +23,7 @@ Source: Maria-Florina Balcan, Siddharth Prasad, Tuomas Sandholm, and Ellen Viter
   - `Papers.arxiv_2111_11207.jeroslow_theorem41_counterexample` and `Papers.arxiv_2111_11207.jeroslow_singleVar_nodeCount_eq` in `Papers/arxiv_2111_11207/JeroslowBranching.lean` prove the exact node-count formula $2\binom{2k + 2}{k + 1} - 1$ and refute the literal equality $2^{(n - 1) / 2}$ (including concrete disproofs $3 \ne 1$ at $n = 1$ and $11 \ne 2$ at $n = 3$).
   - `Papers.arxiv_2111_11207.jeroslow_theorem41_repaired` (`Papers/arxiv_2111_11207/JeroslowBranching.lean`) and `Papers.arxiv_2111_11207.jeroslow_multivarEngine_three_nodes` (`Papers/arxiv_2111_11207/BranchCut.lean`) establish the sharp amended statement for all odd $n$: Jeroslow's binary IP is integer-infeasible, every valid single-variable branch-and-bound tree explores strictly more than $2^{(n - 1) / 2}$ nodes (at least $2^{(n + 1) / 2} - 1$), and branching on the full variable set at the root produces two LP-infeasible child subproblems and a terminated search tree of exact size $3$ under `runTreeSearch`.
 
-### 2. Section 4.2 continuum CG cut waves (`arxiv.tex`, lines 225–226, `arXiv:2111.11207v1`)
+### 2. Section 4.2 continuum CG cut waves (`arxiv.tex`, lines 225–226, `arXiv:2111.11207v2`)
 
 - **Source prose**: Section 4.2 states that when `w` rounds of arbitrary continuum Chvátal–Gomory cuts are applied at each node of a branch-and-cut tree of depth $\Delta = O(n)$ starting from an integer program with $m$ constraints, $\|A\|_{1, 1} \le \alpha$, and $\|b\|_1 \le \beta$, the pseudo-dimension is $O(n^2 w^3 m \log(\alpha + \beta + n))$.
 - **Norm growth under inherited cuts**: When each node inherits the cuts generated at ancestor nodes (`inheritedArbCGCutEngine`), each $w$-round CG cut wave can multiply $\|A\|_{1, 1}$ and $\|b\|_1$ by $2^w$, yielding $2^{w\Delta}$ norm growth across depth $\Delta$ rather than preserving root bounds $(\alpha, \beta)$ down the tree. Theorem `Papers.arxiv_2111_11207.exists_inherited_cgWave_norm_growth` (`CuttingPlanes.lean`) constructs an explicit 1-constraint root IP $q_0 : \alpha x_0 \le 0$ ($\alpha \ge 2$) and valid $w$-round CG cut waves with $x_0 \le 0$ branching achieving $\|A_{q_\Delta}\|_{1, 1} \ge 2^{w\Delta}(\alpha - 1) + 1 > \alpha$ for all $w \ge 1, \Delta \ge 1$.
@@ -36,14 +38,14 @@ Source: Maria-Florina Balcan, Siddharth Prasad, Tuomas Sandholm, and Ellen Viter
 - **Title**: *Improved Sample Complexity Bounds for Branch-and-Cut*
 - **Author(s)**: Maria-Florina Balcan, Siddharth Prasad, Tuomas Sandholm, Ellen Vitercik
 - **Copyright**: Copyright © 2021 Maria-Florina Balcan, Siddharth Prasad, Tuomas Sandholm, Ellen Vitercik (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.11207 (`arXiv:2111.11207v1`); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2111.11207 (`arXiv:2111.11207v2`); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-All definitions, lemmas, propositions, and theorems in `arXiv:2111.11207v1` are formalized inside
+All definitions, lemmas, propositions, and theorems in `arXiv:2111.11207v2` are formalized inside
 `namespace Papers.arxiv_2111_11207` under **standard Lean axioms** (`propext`,
 `Classical.choice`, `Quot.sound`), with no external megatheorem axioms or unproved conjecture
 hypotheses:

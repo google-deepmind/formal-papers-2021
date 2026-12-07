@@ -36,10 +36,10 @@ This module assembles the Section 4.2 (`sec:ProbabilisticProof`) results and Rem
    `discreteCell1_timeIndep`, the Markov-kernel form `discreteCell1_timeIndep_stepKernel_eq`, and
    the pathwise conditional-expectation form `discreteCell1_timeIndep_condExp_eq` along
    `schemePath2D`.
-3. **Remark 4.1 coordinate-dependence erratum**: `remark_4_1_x1_dependence_counterexample` exhibits
-   a smooth separable-Hamiltonian `VelocityField 2` for which `discreteCell1 v 1 1` genuinely
-   depends on $x_1$.
-4. **Shifted second-component velocity approximation (Remark 4.2)**: `abs_shiftedVel2_sub_le`
+3. **Remark 4.1 coordinate-dependence discrepancy**: `remark_4_1_x1_dependence_counterexample`
+   exhibits a smooth separable-Hamiltonian `VelocityField 2` for which `discreteCell1 v 1 1`
+   genuinely depends on $x_1$.
+4. **Shifted second-component velocity approximation (Remark 4.4)**: `abs_shiftedVel2_sub_le`
    and `supNorm_shiftedVel2_sub_le` establishing $|\tilde v_2 - v_2| = \mathcal{O}(\Delta t)$
    uniformly on `SpaceTimeTorus 2`.
 
@@ -59,8 +59,8 @@ This module assembles the Section 4.2 (`sec:ProbabilisticProof`) results and Rem
 
 Compiled source `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`):
 * Section 4.2 (`sec:ProbabilisticProof`), Lemma 4.5 (`lem:existenceofcellpro`, line 490), and
-  line 531 (second remark after Lemma 4.5).
-* Remark on $\tilde v_2$ at the end of Section 4.4 (`Remark 4.2`/`4.3`).
+  line 531 (Remark 4.2 after Lemma 4.5).
+* Remark 4.4 on $\tilde v_2$ at the end of Section 4.4 (lines 743–745).
 
 ## Formalization notes
 
@@ -502,7 +502,7 @@ private theorem sin2pi_coe (r : ℝ) : sin2pi (r : UnitAddCircle) = Real.sin (2 
     ring
   rw [h, Complex.exp_ofReal_mul_I_im]
 
-/-- **Remark 4.1 erratum counterexample**: although `v₁` is independent of $x_1$, the
+/-- **Remark 4.1 discrepancy counterexample**: although `v₁` is independent of $x_1$, the
 discrete cell solution `discreteCell1 v σ N` in general depends on $x_1$ because the
 symplectic Euler update for $x_2^n$ depends on $x_1^{n-1}$ through $v_2$. -/
 theorem remark_4_1_x1_dependence_counterexample :
@@ -882,9 +882,9 @@ theorem remark_4_1_x1_dependence_counterexample :
 
 end Remark4_1Counterexample
 
-/-! ### 4. Shifted Second-Component Velocity Approximation (Remark 4.2) -/
+/-! ### 4. Shifted Second-Component Velocity Approximation (Remark 4.4) -/
 
-section Remark4_2
+section Remark4_4
 
 private theorem isSmoothSpaceTime_partialSpace {d : ℕ} (i : Fin d) {f : SpaceTimeTorus d → ℝ}
     (hf : IsSmoothSpaceTime d f) : IsSmoothSpaceTime d (partialSpace i f) := by
@@ -918,7 +918,7 @@ private theorem isSmoothSpaceTime_partialSpace {d : ℕ} (i : Fin d) {f : SpaceT
     (hf.fderiv_right (by decide : (∞ : ℕ∞ω) + 1 ≤ ∞)).clm_apply contDiff_const
   exact hfderiv
 
-/-- **Remark 4.2 ($\mathcal{O}(\Delta t)$ approximation)**: uniform bound
+/-- **Remark 4.4 ($\mathcal{O}(\Delta t)$ approximation)**: uniform bound
 $|\tilde v_2(p) - v_2(p)| \le |\Delta t| \cdot \|\partial_{x_1} v_2\|_\infty \cdot$
 $\|v_1\|_\infty$. -/
 theorem abs_shiftedVel2_sub_le (v : VelocityField 2) (dt : ℝ) (p : SpaceTimeTorus 2) :
@@ -980,7 +980,7 @@ theorem abs_shiftedVel2_sub_le (v : VelocityField 2) (dt : ℝ) (p : SpaceTimeTo
         exact supNorm_nonneg _
     _ = |dt| * supNorm (partialSpace 0 (v.val 1)) * supNorm (v.val 0) := by ring
 
-/-- Uniform sup-norm form of Remark 4.2:
+/-- Uniform sup-norm form of Remark 4.4:
 `supNorm (fun p ↦ shiftedVel2 v dt p - v.val 1 p) ≤ |dt| * supNorm (partialSpace 0 (v.val 1)) *`
 `supNorm (v.val 0)`. -/
 theorem supNorm_shiftedVel2_sub_le (v : VelocityField 2) (dt : ℝ) :
@@ -989,6 +989,6 @@ theorem supNorm_shiftedVel2_sub_le (v : VelocityField 2) (dt : ℝ) :
   supNorm_le (mul_nonneg (mul_nonneg (abs_nonneg _) (supNorm_nonneg _)) (supNorm_nonneg _))
     fun p ↦ abs_shiftedVel2_sub_le v dt p
 
-end Remark4_2
+end Remark4_4
 
 end Papers.arxiv_2106_00953

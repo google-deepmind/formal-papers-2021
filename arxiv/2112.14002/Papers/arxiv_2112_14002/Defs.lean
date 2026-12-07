@@ -6,7 +6,7 @@ Authors: The Formal Papers contributors
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Raymond Centner, "Optimal Polynomial
-   Approximants in $L^p$", arXiv:2112.14002v1, https://arxiv.org/abs/2112.14002. Original paper
+   Approximants in $L^p$", arXiv:2112.14002v3, https://arxiv.org/abs/2112.14002. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -31,7 +31,7 @@ import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
 # Optimal Polynomial Approximants in $L^p$: Core Definitions, Existence, and Uniqueness
 
 This module sets up the canonical carriers and core API for Raymond Centner's paper
-*Optimal Polynomial Approximants in $L^p$* (`arXiv:2112.14002v1`), formalizing Section 1
+*Optimal Polynomial Approximants in $L^p$* (`arXiv:2112.14002v3`), formalizing Section 1
 (canonical $L^p(\mathbb{T})$ and $H^p(\mathbb{D})$ spaces) and Section 2 (Propositions 2.1
 and 2.2, and Definition 2.5):
 

@@ -17,18 +17,18 @@ import Mathlib.Topology.Order.IntermediateValue
 /-!
 # The Butterfly Quiver and Non-Abelian Coulomb Branch Counterexamples
 
-This module formalizes the 5-node butterfly quiver (``) with dimension vector
+This module formalizes the 5-node butterfly quiver (Section 2.5) with dimension vector
 $d = (2, 1, 1, 1, 1)$, its non-biconnectedness vs. biconnectedness of its Abelianization $Q^d$,
 the figure-eight non-lifted simple cycle obstructing lifted-cycle current decomposition, and the
-rectangular non-Abelian scaling and attractor solutions (``) violating the
-dimension-weighted weak-cut inequality `\eqref{ineqsnonab}` from Section 2.5 of Pierre Descombes
+rectangular non-Abelian scaling and attractor solutions (Eq. 2.17) violating the
+dimension-weighted weak-cut inequality Eq. (2.20) from Section 2.5 of Pierre Descombes
 and Boris Pioline, *On the existence of scaling multi-centered black holes* (`arXiv:2110.06652v3`),
 verified under standard Lean axioms.
 
 ## Main declarations
 
 * `Papers.arxiv_2110_06652.ButterflyNode`, `Papers.arxiv_2110_06652.butterflyDim`,
-  `Papers.arxiv_2110_06652.butterflyCut`: the butterfly quiver (``), dimension
+  `Papers.arxiv_2110_06652.butterflyCut`: the butterfly quiver (Section 2.5), dimension
   vector $d = (2, 1, 1, 1, 1)$, and cut $I = \{2 \to 3, 4 \to 5\}$ of weighted size $2p$.
 * `Papers.arxiv_2110_06652.not_isBiconnectedQuiver_butterflyNode`,
   `Papers.arxiv_2110_06652.isBiconnectedQuiver_abelianized_butterfly`: `ButterflyNode p` is not
@@ -46,12 +46,12 @@ verified under standard Lean axioms.
   `Papers.arxiv_2110_06652.exists_butterfly_isAttractorSolution`,
   `Papers.arxiv_2110_06652.exists_butterfly_scaling_violating_weighted_cut`,
   `Papers.arxiv_2110_06652.exists_butterfly_attractor_violating_weighted_cut`: rectangular
-  Coulomb scaling and attractor solutions (``) for all $p \ge 1$, refuting
-  `\eqref{ineqsnonab}` for $p \ge 5$.
+  Coulomb scaling and attractor solutions (Section 2.5, lines 1311–1321) for all $p \ge 1$,
+  refuting Eq. (2.20) for $p \ge 5$.
 
 ## Source correspondence
 
-* Section 2.5 (``, ``, ``, lines 1163,
+* Section 2.5 (Figure 7, Figure 8, Eq. (2.20), lines 1163,
   1191–1323).
 
 ## Formalization notes
@@ -66,9 +66,9 @@ namespace Papers.arxiv_2110_06652
 open Quiver
 open scoped BigOperators
 
-/-! ### 1. The Butterfly Quiver, Simple Cycles, and Cut Sums (``) -/
+/-! ### 1. The Butterfly Quiver, Simple Cycles, and Cut Sums (Section 2.5) -/
 
-/-- Vertices of the 5-node butterfly quiver (``) with multiplicity parameter
+/-- Vertices of the 5-node butterfly quiver (Figure 7) with multiplicity parameter
 `p : ℕ`, indexed by `Fin 5` corresponding to paper nodes `1, 2, 3, 4, 5` (`⟨0⟩` is the central
 node `1`, `⟨0⟩ → ⟨1⟩ → ⟨2⟩ → ⟨0⟩` is the right wing with `p` arrows `⟨1⟩ → ⟨2⟩`, and
 `⟨0⟩ → ⟨3⟩ → ⟨4⟩ → ⟨0⟩` is the left wing with `p` arrows `⟨3⟩ → ⟨4⟩`). -/
@@ -460,8 +460,8 @@ noncomputable def sumEquivSimpleCycle (p : ℕ) :
 
 end ButterflyNode
 
-/-- Dimension vector $d = (2, 1, 1, 1, 1)$ on `ButterflyNode p` (``,
-``). -/
+/-- Dimension vector $d = (2, 1, 1, 1, 1)$ on `ButterflyNode p` (Section 2.5,
+line 1311). -/
 @[expose] def butterflyDim (p : ℕ) (i : ButterflyNode p) : ℕ :=
   if i.val = 0 then 2 else 1
 
@@ -621,7 +621,7 @@ theorem isStronglyConnected_butterflyNode {p : ℕ} (hp : 1 ≤ p) :
     let ⟨p₁⟩ := kto0 u; let ⟨p₂⟩ := kfrom0 v; ⟨p₁.comp p₂⟩⟩
 
 /-- `ButterflyNode p` is not biconnected: removing the central vertex `v1` disconnects the right
-wing `{v2, v3}` from the left wing `{v4, v5}` (``). -/
+wing `{v2, v3}` from the left wing `{v4, v5}` (Section 2.5). -/
 theorem not_isBiconnectedQuiver_butterflyNode (p : ℕ) :
     ¬ IsBiconnectedQuiver (ButterflyNode p) := by
   intro hbi
@@ -822,7 +822,7 @@ theorem not_isLiftedSimpleCycle_butterflyFigureEight {p : ℕ} (hp : 1 ≤ p) :
   simp [a₁, a₂, butterflyHamNode] at hcopy
 
 /-- The current of `butterflyFigureEightCycle hp` does not lie in
-`liftedCycleSpan (ButterflyNode p) (butterflyDim p)`, showing that Lemma A.7 (``)
+`liftedCycleSpan (ButterflyNode p) (butterflyDim p)`, showing that Lemma A.7 (Appendix A.4)
 fails without biconnectedness of $Q$. -/
 theorem butterflyFigureEight_not_mem_liftedCycleSpan {p : ℕ} (hp : 1 ≤ p) :
     cycleCurrent (AbelianizedNode (ButterflyNode p) (butterflyDim p))
@@ -931,7 +931,7 @@ theorem butterflyFigureEight_not_mem_liftedCycleSpan {p : ℕ} (hp : 1 ≤ p) :
     · exact absurd (butterflyHamNode_injective p (Total.mk.inj h).1) (by decide)
   simp [cycleCurrent_apply, he12_mem, he31_not] at heq_eval
 
-/-! ### 4. Rectangular Non-Abelian Scaling and Attractor Solutions (``) -/
+/-! ### 4. Rectangular Non-Abelian Scaling and Attractor Solutions (Section 2.5) -/
 
 /-- Planar point `(x, y, 0)` in `Space3`. -/
 noncomputable def butterflyPlanePt (x y : ℝ) : Space3 :=
@@ -954,7 +954,7 @@ private theorem norm_planePt_sub (x₁ y₁ x₂ y₂ : ℝ) :
   exact (Real.sqrt_sq (norm_nonneg _)).symm.trans (by rw [hsq])
 
 /-- Rectangular center configuration in `Space3` for `AbelianizedNode (ButterflyNode p)
-(butterflyDim p)` with width `2x` and height `y` (``). -/
+(butterflyDim p)` with width `2x` and height `y` (Figure 8). -/
 noncomputable def butterflyRectPos (p : ℕ) (x y : ℝ)
     (z : AbelianizedNode (ButterflyNode p) (butterflyDim p)) : Space3 :=
   match z.node.val with
@@ -1099,7 +1099,7 @@ private theorem attractorZeta_butterfly (p : ℕ) (m : Fin 6) :
   fin_cases m <;> simp [butterflyHamNode]
 
 /-- Characterization of rectangular non-Abelian scaling solutions on the butterfly quiver
-(``, Eq. 2.16a): for `0 < x` and `0 < y`, `butterflyRectPos p x y` solves
+(Section 2.5, lines 1312–1316): for `0 < x` and `0 < y`, `butterflyRectPos p x y` solves
 `IsScalingSolution` iff $p / y = 1 / x + 1 / \sqrt{x^2 + y^2}$. -/
 theorem isScalingSolution_butterflyRectPos_iff (p : ℕ) {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
     IsScalingSolution (butterflyRectPos p x y) ↔
@@ -1122,7 +1122,7 @@ theorem isScalingSolution_butterflyRectPos_iff (p : ℕ) {x y : ℝ} (hx : 0 < x
     fin_cases m <;> dsimp <;> linarith
 
 /-- Characterization of rectangular non-Abelian attractor solutions on the butterfly quiver
-(``, Eq. 2.16b): for `0 < x` and `0 < y`, `butterflyRectPos p x y` solves
+(Section 2.5, lines 1312–1316): for `0 < x` and `0 < y`, `butterflyRectPos p x y` solves
 `IsAttractorSolution` iff $p (1 + 1 / y) = 2 + 1 / x + 1 / \sqrt{x^2 + y^2}$. -/
 theorem isAttractorSolution_butterflyRectPos_iff (p : ℕ) {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
     IsAttractorSolution (butterflyRectPos p x y) ↔
@@ -1182,7 +1182,7 @@ private theorem exists_pos_inv_add_inv_sqrt_eq {c y : ℝ} (hc : 1 ≤ c) (hy : 
   exact ⟨x, lt_of_lt_of_le ha_pos hx_mem.1, hfx⟩
 
 /-- For every `1 ≤ p`, the butterfly quiver with dimension vector `d = (2, 1, 1, 1, 1)` admits a
-rectangular non-Abelian scaling solution (``). -/
+rectangular non-Abelian scaling solution (Section 2.5). -/
 theorem exists_butterfly_isScalingSolution {p : ℕ} (hp : 1 ≤ p) :
     ∃ r : AbelianizedNode (ButterflyNode p) (butterflyDim p) → Space3, IsScalingSolution r := by
   have hpR : (1 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hp
@@ -1191,7 +1191,7 @@ theorem exists_butterfly_isScalingSolution {p : ℕ} (hp : 1 ≤ p) :
   rw [div_one]; exact heq.symm
 
 /-- For every `1 ≤ p`, the butterfly quiver with dimension vector `d = (2, 1, 1, 1, 1)` admits a
-rectangular non-Abelian attractor solution (``). -/
+rectangular non-Abelian attractor solution (Section 2.5). -/
 theorem exists_butterfly_isAttractorSolution {p : ℕ} (hp : 1 ≤ p) :
     ∃ r : AbelianizedNode (ButterflyNode p) (butterflyDim p) → Space3, IsAttractorSolution r := by
   have hpR : (1 : ℝ) ≤ 3 * (p : ℝ) - 2 := by
@@ -1203,7 +1203,7 @@ theorem exists_butterfly_isAttractorSolution {p : ℕ} (hp : 1 ≤ p) :
   linarith
 
 /-- Non-biconnected counterexample to the non-Abelian Coulomb weak-cut inequality
-`\eqref{ineqsnonab}` (``, Eq. 2.17): for every `5 ≤ p`, `ButterflyNode p` admits
+Eq. (2.20) (Section 2.5, lines 1317–1321): for every `5 ≤ p`, `ButterflyNode p` admits
 a non-Abelian scaling solution at `d = (2, 1, 1, 1, 1)` while the cut `butterflyCut p` violates
 $\sum_{a \in I} d_{s(a)} d_{t(a)} \le \sum_{a \in Q_1 \setminus I} d_{s(a)} d_{t(a)}$. -/
 theorem exists_butterfly_scaling_violating_weighted_cut {p : ℕ} (hp : 5 ≤ p) :
@@ -1216,8 +1216,8 @@ theorem exists_butterfly_scaling_violating_weighted_cut {p : ℕ} (hp : 5 ≤ p)
     exists_butterfly_isScalingSolution (by omega), ?_⟩
   rw [sum_compl_butterflyCut_dim, sum_butterflyCut_dim]; omega
 
-/-- Non-biconnected attractor counterexample to `\eqref{ineqsnonab}` (``,
-Eq. 2.17): for every `5 ≤ p`, `ButterflyNode p` admits a non-Abelian attractor solution at
+/-- Non-biconnected attractor counterexample to Eq. (2.20) (Section 2.5,
+lines 1317–1321): for every `5 ≤ p`, `ButterflyNode p` admits a non-Abelian attractor solution at
 `d = (2, 1, 1, 1, 1)` while the cut `butterflyCut p` violates
 $\sum_{a \in I} d_{s(a)} d_{t(a)} \le \sum_{a \in Q_1 \setminus I} d_{s(a)} d_{t(a)}$. -/
 theorem exists_butterfly_attractor_violating_weighted_cut {p : ℕ} (hp : 5 ≤ p) :

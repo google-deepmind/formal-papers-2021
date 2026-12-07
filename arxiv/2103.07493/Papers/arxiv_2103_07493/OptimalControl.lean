@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Yurii Averboukh, "Control theory approach to
-continuous-time finite state mean field games", arXiv:2103.07493 (v1),
+continuous-time finite state mean field games", arXiv:2103.07493 (v2),
 https://arxiv.org/abs/2103.07493. Original paper copyright (c) 2021 the author(s), licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section
 5 of https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -98,7 +98,7 @@ two-state counterexample witnessing the running-payoff sign discrepancy in the p
 
 ## Formalization Notes
 
-* In `` (line 193 of `arXiv:2103.07493v1`), the running-payoff integral in
+* In `` (line 193 of `arXiv:2103.07493v2`), the running-payoff integral in
   `J` is printed with a plus sign (`+ \int_{t_0}^T \mu(t) g(t, m(t), \nu(t))\,dt`), whereas the
   coordinate objective `` (line 225), the superposition identity
   `` (line 235), the reduced objective `J'` (line 293), and the viability
@@ -1226,7 +1226,7 @@ end EquivalenceTheorem
 section SignDiscrepancyCounterexample
 
 /-- Control objective functional written with `+ ∫_{t₀}^T μ(t) g(t, m(t), ν(t)) dt` as printed on
-line 193 of `arXiv:2103.07493v1` (contrasting with `- ∫` in `MeanFieldGame.controlObjective`). -/
+line 193 of `arXiv:2103.07493v2` (contrasting with `- ∫` in `MeanFieldGame.controlObjective`). -/
 def MeanFieldGame.printedControlObjective {d : ℕ} {U : Type*} [MeasurableSpace U]
     (G : MeanFieldGame d U) (t₀ : ℝ) (φ m μ : ℝ → EuclideanSpace ℝ (Fin d))
     (ν : ℝ → Fin d → ProbabilityMeasure U) : ℝ :=

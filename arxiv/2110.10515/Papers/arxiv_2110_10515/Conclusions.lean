@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Conclusions, Open Conjectures, and Lower-Bound Constructions (`arXiv:2110.10515`, Section 8)
 
-Formalizes Section 8 (`\section{Conclusions}`) of Ghosh–Győri–Paulos–Xiao (`arXiv:2110.10515v1`)
+Formalizes Section 8 (`\section{Conclusions}`) of Ghosh–Győri–Paulos–Xiao (`arXiv:2110.10515v3`)
 under standard Lean axioms on canonical `SimpleGraph`, `SimpleGraph.doubleStar`,
 `SimpleGraph.IsTopologicallyPlanar`, `SimpleGraph.planarExtremalNumber`, and
 `SimpleGraph.icosahedronGraph` carriers.

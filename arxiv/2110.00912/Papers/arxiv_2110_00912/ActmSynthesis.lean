@@ -64,7 +64,7 @@ under standard Lean axioms, together with concrete intended-domain highway witne
 
 ## Source correspondence
 
-In `arXiv:2110.00912v1`:
+In `arXiv:2110.00912v4`:
 - Sections `\ref{sec:nonlinearmodel}`–`\ref{sec:traffic_ssp}` and Appendices
   `\ref{apdx:state_space_parameters}`–`\ref{apdx:calc_jacobian}` (Proposition 1
   `\eqref{eq:state_space_gen}`, stacked output `\eqref{eq:w_function}`, Jacobian

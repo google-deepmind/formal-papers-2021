@@ -377,7 +377,7 @@ theorem kolmogorovOp_sub {d : ℕ} (v : GeneralVelocityField d) (σ : ℝ)
       funext fun q ↦ partialSpace_sub i hu hw q
     rw [hfn, partialSpace_sub i (isSmoothSpaceTime_partialSpace i hu)
       (isSmoothSpaceTime_partialSpace i hw) p]
-  simp only [kolmogorovOp_apply, laplacianSpace_apply, partialTau_sub hu hw p,
+  simp only [kolmogorovOp_apply v, laplacianSpace_apply, partialTau_sub hu hw p,
     partialSpace_sub _ hu hw p, h2, mul_sub, Finset.sum_sub_distrib]
   ring
 

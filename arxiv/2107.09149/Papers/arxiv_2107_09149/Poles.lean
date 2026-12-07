@@ -17,7 +17,7 @@ public import Papers.arxiv_2107_09149.Recursion
 # Multivariate Summands $R_{i, r}$ and Single-Variable Specializations $Q_k(X_m)$
 
 This module formalizes the first part of Section 4 (pp. 9–10) of Azam–Richmond
-(`arXiv:2107.09149v3`), under standard Lean axioms:
+(`arXiv:2107.09149v1`), under standard Lean axioms:
 
 1. **Multivariate summands $R_{i, r}$ and denominator polynomiality**: we define `summandRir` in
    `FractionRing (MvPolynomial (Fin (k + 1)) K)`, prove the divided rational recursion for
@@ -52,7 +52,7 @@ This module formalizes the first part of Section 4 (pp. 9–10) of Azam–Richmo
 
 ## Source correspondence
 
-Source file: `main_v3.tex` (`arXiv:2107.09149v3`):
+Source file: `main_v3.tex` (`arXiv:2107.09149v1`):
 - Section 4 (p. 9, lines 604–624, `\label{Eq:Main_theorem_summands}`, `\label{P:denominator}`):
   `summandRir`, `genRatFunc_eq_add_sum_summandRir`, `genSeries_eq_add_sum_summandRir`,
   `exists_poly_genDenPoly_mul_genSeries`.
@@ -66,14 +66,14 @@ Source file: `main_v3.tex` (`arXiv:2107.09149v3`):
 
 ## Formalization notes
 
-- In `arXiv:2107.09149v3`, Section 4, Equation (4.2) (`\label{Eq:single_variable_recursion}`,
+- In `arXiv:2107.09149v1`, Section 4, Equation (4.2) (`\label{Eq:single_variable_recursion}`,
   line 638), the first summand on the right-hand side is written $\frac{x \cdot Q_{k-1}(X_m)}
   {1 - x^{k+m}}$. Under $X_m = (x^{m+1}, x, \dots, x, 1)$, the $k$-th variable $x_k$ specializes to
   $x$ when $k \ge 2$ or $m = 0$, but to $x^{m+1}$ when $k = 1$ and $m \ge 1$
   (`erratum_singleVarRatFunc_recursion_one_one_ne` witnesses $Q_1(X_1)(1/2) = 7/9 \ne 10/9$).
   `singleVarRatFunc_recursion_general` states the exact numerator
   `if k = 1 then X ^ (m + 1) else X` for all $k \ge 1, m \ge 0$.
-- In `arXiv:2107.09149v3`, Section 4, proof of Proposition 4.3 (line 657), $Q_2(X_m)$ is displayed
+- In `arXiv:2107.09149v1`, Section 4, proof of Proposition 4.3 (line 657), $Q_2(X_m)$ is displayed
   as $\frac{3x^{m+2} - 2x^{2m+3} - 2x^{2m+4} + x^{3m+6}}{(1 - x)^2 (1 - x^{m+2})^3}$. Substituting
   $X_m$ into $Q_2(x_1, x_2, y)$ gives $\frac{3x^{m+2} - x^{2m+3} - 3x^{2m+4} + x^{3m+6}}
   {(1 - x^{m+1})^2 (1 - x^{m+2})^3}$ (`singleVarRatFunc_two`), which is distinct in `RatFunc ℝ` for

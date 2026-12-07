@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2102.03030"
     source_category: "arxiv"
     arxiv: "2102.03030"
+    arxiv_version: "v2"
     submitted_date: "2021-02-05"
     updated_date: "2021-03-27"
     doi: "10.9734/AJPAS/2021/v11i330267"

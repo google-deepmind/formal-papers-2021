@@ -36,26 +36,26 @@ black holes* (`arXiv:2110.06652v3`).
   `Papers.arxiv_2110_06652.totalEquivSigmaBlockArrows`,
   `Papers.arxiv_2110_06652.simpleCycleEquivSigmaBlockCycles`,
   `Papers.arxiv_2110_06652.blockCutGraph_isTree_iff_isWeaklyConnected`: Lemma A.2
-  (``).
+  (Appendix A.2, line 1560).
 * `Papers.arxiv_2110_06652.isStronglyConnected_iff_subsingleton_scc`,
   `Papers.arxiv_2110_06652.CondensationRel`,
   `Papers.arxiv_2110_06652.not_transGen_condensationRel_self`: SCC condensation poset
-  (``).
+  (Section 2.2, Figure 2).
 * `Papers.arxiv_2110_06652.restrictCurrent`,
   `Papers.arxiv_2110_06652.boundaryMap₁_eq_sum_blocks`,
   `Papers.arxiv_2110_06652.isConservedCurrent_iff_forall_block`: Lemma A.3
-  (``).
+  (Appendix A.2, line 1579).
 * `Papers.arxiv_2110_06652.isStronglyConnected_iff_forall_block`,
   `Papers.arxiv_2110_06652.CycleShareEquiv`,
   `Papers.arxiv_2110_06652.arrowBlock_eq_iff_cycleShareEquiv`,
   `Papers.arxiv_2110_06652.IncidentCycleEquiv`,
   `Papers.arxiv_2110_06652.incidentCycleEquiv_of_isBiconnected_of_isStronglyConnected`:
-  Lemma A.4 (``) and Appendix A.4 incident-arrow cycle equivalence.
+  Lemma A.4 (Appendix A.2, line 1584) and Appendix A.4 incident-arrow cycle equivalence.
 
 ## Source correspondence
 
-* Section 1 (``), Section 2.2 (``), Appendix A.2
-  (``, ``, ``), Appendix A.4.
+* Section 1 (Eq. (1.1)), Section 2.2 (Figure 1, Figure 2), Appendix A.2
+  (Lemma A.2, Lemma A.3, Lemma A.4), Appendix A.4.
 
 ## Formalization notes
 
@@ -310,7 +310,7 @@ section DSZQuiver
 
 /-- Node carrier of the Dirac–Schwinger–Zwanziger quiver attached to an integer pairing
 $\kappa : V \to V \to \mathbb{Z}$, with $\max(\kappa_{ij}, 0)$ arrows from $i$ to $j$
-(``). -/
+(Section 1, Eq. (1.1)). -/
 @[ext] structure DSZCenter {V : Type u} (κ : V → V → ℤ) : Type u where
   /-- Underlying center index in `V`. -/
   val : V
@@ -401,7 +401,7 @@ end DSZCenter
 
 end DSZQuiver
 
-/-! ### 2. Biconnected Quivers, Blocks, and the Block-Cut Tree (``) -/
+/-! ### 2. Biconnected Quivers, Blocks, and the Block-Cut Tree (Section 2.2, Appendix A.2) -/
 
 section BiconnectedAndBlocks
 
@@ -497,14 +497,14 @@ theorem isBiconnectedQuiver_block (b : (TauCeti.Quiver.underlyingGraph V).BlockV
     IsBiconnectedQuiver b.val :=
   ((isBlock_underlyingGraph_iff_maximal_isBiconnectedQuiver b.val).mp b.2).prop
 
-/-- **Lemma A.2(i), vertex intersection (``)**: Two distinct biconnected
+/-- **Lemma A.2(i), vertex intersection (Appendix A.2)**: Two distinct biconnected
 components of a quiver share at most one node. -/
 theorem inter_subsingleton_of_ne_blockVertex
     {b₁ b₂ : (TauCeti.Quiver.underlyingGraph V).BlockVertex} (hne : b₁ ≠ b₂) :
     (b₁.val ∩ b₂.val).Subsingleton :=
   b₁.2.inter_subsingleton b₂.2 fun h ↦ hne (Subtype.ext h)
 
-/-- **Lemma A.2(i), unique block of an arrow (``)**: On a loopless quiver,
+/-- **Lemma A.2(i), unique block of an arrow (Appendix A.2)**: On a loopless quiver,
 every bundled arrow belongs to a unique biconnected component. -/
 theorem existsUnique_block_of_arrow (hloop : IsLoopless V) (a : Total V) :
     ∃! b : (TauCeti.Quiver.underlyingGraph V).BlockVertex,
@@ -539,7 +539,7 @@ theorem arrowBlock_eq_iff (hloop : IsLoopless V) {a : Total V}
     arrowBlock hloop a = b ↔ a.left ∈ b.val ∧ a.right ∈ b.val :=
   ⟨fun h ↦ h ▸ arrowBlock_spec hloop a, fun ⟨hl, hr⟩ ↦ (eq_arrowBlock_of_mem hloop hl hr).symm⟩
 
-/-- **Lemma A.2(i), arrow partition (``)**: Canonical bijection partitioning
+/-- **Lemma A.2(i), arrow partition (Appendix A.2)**: Canonical bijection partitioning
 the bundled arrows `Total V` of a loopless quiver across `Total b.val` of its blocks. -/
 noncomputable def totalEquivSigmaBlockArrows (hloop : IsLoopless V) :
     Total V ≃ Σ b : (TauCeti.Quiver.underlyingGraph V).BlockVertex, Total b.val where
@@ -838,13 +838,13 @@ noncomputable def simpleCycleEquivSigmaBlockCycles (hloop : IsLoopless V) :
     (simpleCycleEquivSigmaBlockCycles hloop).symm s =
       pushSimpleCycle (· ∈ s.1.val) s.2 := by rfl
 
-/-- **Lemma A.2(ii) (``)**: For any quiver `V`, its block-cut incidence graph
+/-- **Lemma A.2(ii) (Appendix A.2)**: For any quiver `V`, its block-cut incidence graph
 $K$ is a connected tree if and only if `V` is weakly connected. -/
 theorem blockCutGraph_isTree_iff_isWeaklyConnected :
     (TauCeti.Quiver.underlyingGraph V).blockCutGraph.IsTree ↔ IsWeaklyConnected V := by
   rw [SimpleGraph.blockCutGraph_isTree_iff, isWeaklyConnected_def]
 
-/-- **Lemma A.2(ii) (``)**: The block-cut incidence graph $K$ of a weakly
+/-- **Lemma A.2(ii) (Appendix A.2)**: The block-cut incidence graph $K$ of a weakly
 connected quiver is a connected tree. -/
 theorem IsWeaklyConnected.blockCutGraph_isTree (h : IsWeaklyConnected V) :
     (TauCeti.Quiver.underlyingGraph V).blockCutGraph.IsTree :=
@@ -852,14 +852,14 @@ theorem IsWeaklyConnected.blockCutGraph_isTree (h : IsWeaklyConnected V) :
 
 end BiconnectedAndBlocks
 
-/-! ### 3. Strongly Connected Component Condensation Poset (``) -/
+/-! ### 3. Strongly Connected Component Condensation Poset (Section 2.2) -/
 
 section CondensationPoset
 
 variable {V : Type u} [Quiver.{v} V]
 
 /-- A nonempty quiver `V` is strongly connected iff `Quiver.StronglyConnectedComponent V` is a
-subsingleton (``). -/
+subsingleton (Section 2.2). -/
 theorem isStronglyConnected_iff_subsingleton_scc [Nonempty V] :
     IsStronglyConnected V ↔ Subsingleton (Quiver.StronglyConnectedComponent V) := by
   rw [isStronglyConnected_def]
@@ -879,7 +879,7 @@ theorem isStronglyConnected_iff_subsingleton_scc [Nonempty V] :
 variable (V) in
 /-- Directed condensation relation $\Gamma$ on `Quiver.StronglyConnectedComponent V`: there is an
 edge from distinct component `C₁` to `C₂` if `V` has an arrow from a vertex in `C₁` to a vertex in
-`C₂` (``). -/
+`C₂` (Section 2.2, Figure 2). -/
 def CondensationRel (C₁ C₂ : Quiver.StronglyConnectedComponent V) : Prop :=
   C₁ ≠ C₂ ∧ ∃ u v : V, Quiver.StronglyConnectedComponent.mk u = C₁ ∧
     Quiver.StronglyConnectedComponent.mk v = C₂ ∧ Nonempty (u ⟶ v)
@@ -905,14 +905,14 @@ theorem transGen_condensationRel_lt {C₁ C₂ : Quiver.StronglyConnectedCompone
   | tail _ h ih => exact ih.trans h.lt
 
 /-- The condensation graph $\Gamma$ of strongly connected components has no directed cycles
-(``). -/
+(Section 2.2). -/
 theorem not_transGen_condensationRel_self (C : Quiver.StronglyConnectedComponent V) :
     ¬ Relation.TransGen (CondensationRel V) C C :=
   fun h ↦ lt_irrefl C (transGen_condensationRel_lt h)
 
 end CondensationPoset
 
-/-! ### 4. Current Conservation Across Biconnected Components (``) -/
+/-! ### 4. Current Conservation Across Biconnected Components (Appendix A.2) -/
 
 section BlockCurrentConservation
 
@@ -981,7 +981,7 @@ theorem boundaryMap₁_eq_sum_blocks [Fintype V] [∀ a b : V, Fintype (a ⟶ b)
       Finset.sum_eq_zero fun a _ ↦ ite_eq_right_iff.mpr fun h ↦ (hi (h ▸ a.left.2)).elim
     exact sub_eq_zero.mpr (hR0.trans hL0.symm)
 
-/-- **Lemma A.3 (``)**: On a finite loopless quiver, a current is conserved iff
+/-- **Lemma A.3 (Appendix A.2)**: On a finite loopless quiver, a current is conserved iff
 its restriction to each biconnected component is conserved. -/
 theorem isConservedCurrent_iff_forall_block [Fintype V] [∀ a b : V, Fintype (a ⟶ b)]
     (hloop : IsLoopless V) {lam : Total V → ℝ} :
@@ -1091,7 +1091,7 @@ theorem isPosConservedCurrent_iff_forall_block [Fintype V] [∀ a b : V, Fintype
 
 end BlockCurrentConservation
 
-/-! ### 5. Strong Connectivity and Simple-Cycle Equivalences (``) -/
+/-! ### 5. Strong Connectivity and Simple-Cycle Equivalences (Appendix A.2, Appendix A.4) -/
 
 section StrongConnectivityAndCycleEquiv
 
@@ -1129,7 +1129,7 @@ theorem IsStronglyConnected.exists_isPosConservedCurrent [Fintype V]
     ⟨w₀, Finset.mem_univ w₀, by simp [hw₀]⟩
 
 /-- For a finite weakly connected quiver, strong connectivity is equivalent to the existence of a
-strictly positive conserved current (``). -/
+strictly positive conserved current (Lemma A.1). -/
 theorem isStronglyConnected_iff_exists_isPosConservedCurrent [Fintype V]
     [∀ a b : V, Fintype (a ⟶ b)] (hconn : IsWeaklyConnected V) :
     IsStronglyConnected V ↔ ∃ lam : Total V → ℝ, IsPosConservedCurrent lam :=
@@ -1155,7 +1155,7 @@ theorem IsStronglyConnected.block (hsc : IsStronglyConnected V)
   have hb_eq := b.2.eq_of_subset hconn_union hcut_union Set.subset_union_left
   exact ⟨liftPathToSet q fun z hz ↦ hb_eq ▸ Or.inr (hwq ▸ hz)⟩
 
-/-- **Lemma A.4(i) (``)**: A weakly connected quiver is strongly connected
+/-- **Lemma A.4(i) (Appendix A.2)**: A weakly connected quiver is strongly connected
 if and only if all of its biconnected components are strongly connected. -/
 theorem isStronglyConnected_iff_forall_block (hconn : IsWeaklyConnected V) :
     IsStronglyConnected V ↔
@@ -1379,7 +1379,7 @@ theorem sharesSimpleCycle_def (a b : Total V) :
 
 variable (V) in
 /-- Equivalence relation $\sim$ on bundled arrows `Total V` generated by sharing a simple oriented
-cycle $w \in Q_2$ (``). -/
+cycle $w \in Q_2$ (Lemma A.4(ii)). -/
 @[expose] def CycleShareEquiv : Total V → Total V → Prop :=
   Relation.EqvGen (SharesSimpleCycle V)
 
@@ -1406,7 +1406,7 @@ theorem IncidentCycleEquiv.cycleShareEquiv {i : V} {a b : IncidentArrow V i}
   | trans _ _ _ _ _ ih₁ ih₂ => exact Relation.EqvGen.trans _ _ _ ih₁ ih₂
 
 /-- On a loopless biconnected strongly connected quiver, any two bundled arrows are connected by a
-chain of simple oriented cycles (``, ``). -/
+chain of simple oriented cycles (Lemma A.4(ii), Appendix A.2). -/
 theorem cycleShareEquiv_of_isBiconnected_of_isStronglyConnected
     (hloop : IsLoopless V) (hbi : IsBiconnectedQuiver V) (hsc : IsStronglyConnected V)
     (a b : Total V) : CycleShareEquiv V a b := by
@@ -1446,7 +1446,7 @@ private theorem cycleShareEquiv_mapTotal_subtypeIncl (P : V → Prop)
   | symm _ _ _ ih => exact Relation.EqvGen.symm _ _ ih
   | trans _ _ _ _ _ ih₁ ih₂ => exact Relation.EqvGen.trans _ _ _ ih₁ ih₂
 
-/-- **Lemma A.4(ii) (``)**: On a loopless strongly connected quiver, two
+/-- **Lemma A.4(ii) (Appendix A.2)**: On a loopless strongly connected quiver, two
 bundled arrows lie in the same biconnected component iff they are equivalent under
 `CycleShareEquiv V`. -/
 theorem arrowBlock_eq_iff_cycleShareEquiv (hloop : IsLoopless V)
@@ -1472,7 +1472,7 @@ theorem arrowBlock_eq_iff_cycleShareEquiv (hloop : IsLoopless V)
     | symm _ _ _ ih => exact ih.symm
     | trans _ _ _ _ _ ih₁ ih₂ => exact ih₁.trans ih₂
 
-/-- **Section 2.2 Characterization (``)**: A loopless strongly connected quiver is
+/-- **Section 2.2 Characterization (Lemma A.4(ii))**: A loopless strongly connected quiver is
 biconnected iff all of its arrows lie in a single `CycleShareEquiv V` class. -/
 theorem isBiconnectedQuiver_iff_forall_cycleShareEquiv (hloop : IsLoopless V)
     (hsc : IsStronglyConnected V) :

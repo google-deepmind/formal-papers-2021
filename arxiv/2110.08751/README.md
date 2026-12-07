@@ -1,7 +1,9 @@
 # Petals and Books: The Largest Laplacian Spectral Gap from 1
 
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Jürgen Jost, Raffaella Mulas, and Dong Zhang, *Petals and books: The
-largest Laplacian spectral gap from 1* (`arXiv:2110.08751v2` / `arXiv:2110.08751`, v2, 2023-07-05,
+largest Laplacian spectral gap from 1* (`arXiv:2110.08751v5` / `arXiv:2110.08751`, v2, 2023-07-05,
 *Journal of Graph Theory*, DOI `10.1002/jgt.22999`), proved under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero additional axioms.
 
@@ -10,7 +12,7 @@ largest Laplacian spectral gap from 1* (`arXiv:2110.08751v2` / `arXiv:2110.08751
 None.
 
 All compiled definitions, propositions, lemmas, and theorems in Jürgen Jost, Raffaella Mulas, and
-Dong Zhang, *Petals and books: The largest Laplacian spectral gap from 1* (`arXiv:2110.08751v2`,
+Dong Zhang, *Petals and books: The largest Laplacian spectral gap from 1* (`arXiv:2110.08751v5`,
 2023-07-05, *Journal of Graph Theory*, DOI `10.1002/jgt.22999`,
 `Gap1.tex`) are mathematically accurate as stated. Minor
 typographical variable-label slips in intermediate proof prose (such as writing
@@ -24,7 +26,7 @@ of the proof strategy.
 - **Title**: *Petals and books: The largest Laplacian spectral gap from 1*
 - **Author(s)**: Jürgen Jost, Raffaella Mulas, Dong Zhang
 - **Copyright**: Copyright © 2023 Jürgen Jost, Raffaella Mulas, Dong Zhang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.08751 (`arXiv:2110.08751v2`, `arXiv:2110.08751`, v2); DOI: https://doi.org/10.1002/jgt.22999; Journal of Graph Theory
+- **Source**: https://arxiv.org/abs/2110.08751 (`arXiv:2110.08751v5`, `arXiv:2110.08751`, v2); DOI: https://doi.org/10.1002/jgt.22999; Journal of Graph Theory
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -36,7 +38,7 @@ and stated on canonical `SimpleGraph` and normalized-Laplacian spectral carriers
 (`ascNormLapEigenvalue`, `normLapMatrix`, `rwNormLap`, `friendshipGraph`, `cycleGraph`,
 `pathGraph`).
 
-Every definition, remark, proposition, lemma, and theorem in `Gap1.tex` (`arXiv:2110.08751v2`) is
+Every definition, remark, proposition, lemma, and theorem in `Gap1.tex` (`arXiv:2110.08751v5`) is
 proved under standard Lean axioms:
 
 1. **Extremal bound and classification (Theorem 1, ``)**: for every finite

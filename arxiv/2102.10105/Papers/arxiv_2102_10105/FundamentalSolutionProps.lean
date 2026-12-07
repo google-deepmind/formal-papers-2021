@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Luciano Abadias, Edgardo Alvarez, Stiven
    Díaz, "Subordination principle, Wright functions and large-time behaviour for the discrete in
-   time fractional diffusion equation", arXiv:2102.10105v1, https://arxiv.org/abs/2102.10105.
+   time fractional diffusion equation", arXiv:2102.10105v2, https://arxiv.org/abs/2102.10105.
    Public domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -27,7 +27,7 @@ import TauCeti.Analysis.PDE.HeatKernel.Bounds
 
 This module formalizes Proposition 5.3, Proposition 5.4(i), (iii), and (iv),
 and the Section 5 formalization notes of Abadias, Alvarez, and Díaz
-(`arXiv:2102.10105v1`, `main.tex`, lines 903, 980, 1001–1128) on a
+(`arXiv:2102.10105v2`, `main.tex`, lines 903, 980, 1001–1128) on a
 finite-dimensional real inner product space `E`, proved under standard Lean axioms.
 
 ## Main Results

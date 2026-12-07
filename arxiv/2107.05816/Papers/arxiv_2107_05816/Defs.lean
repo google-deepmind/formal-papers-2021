@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Mengmeng Song, Hongying Liu, Yong Xia,
 "On Local Minimizers of Quadratically Constrained Nonconvex Homogeneous Quadratic Optimization
-with at Most Two Constraints", arXiv:2107.05816 (v1), https://arxiv.org/abs/2107.05816.
+with at Most Two Constraints", arXiv:2107.05816 (v2), https://arxiv.org/abs/2107.05816.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -28,7 +28,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 Core definitions, problem reformulations, regularity/Polyak conditions, LICQ bridge, and standard
 second-order optimality conditions on `EuclideanSpace ℝ n` for quadratically constrained
-nonconvex homogeneous quadratic optimization with at most two constraints (`arXiv:2107.05816v1`):
+nonconvex homogeneous quadratic optimization with at most two constraints (`arXiv:2107.05816v2`):
 
 1. **Quadratic forms & calculus**: `quadForm` on `EuclideanSpace ℝ n`, algebraic expansion and
    positivity APIs, $C^\infty$ regularity, Fréchet derivatives, Hilbert gradients, and coordinate
@@ -80,7 +80,7 @@ nonconvex homogeneous quadratic optimization with at most two constraints (`arXi
 Formalizes Section 1 (`\eqref{eq:HQCQP_2}`–`\eqref{eq:TLS}`) and Section 2 (`\eqref{eq:PolyakA2}`–
 `\eqref{eq:as2ee}`), plus the generalized Charnes–Cooper
 transformations (`\eqref{eq:CG}`, `\eqref{eq:CG-Q}`) and homogenized `(TRS)` matrices
-(`\eqref{eq:trsJZ}`) of `HCDT_20200429.tex` (`arXiv:2107.05816v1`).
+(`\eqref{eq:trsJZ}`) of `HCDT_20200429.tex` (`arXiv:2107.05816v2`).
 
 ## Formalization Notes
 

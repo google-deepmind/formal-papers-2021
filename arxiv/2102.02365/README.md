@@ -1,5 +1,7 @@
 # Wind Field Reconstruction with Adaptive Random Fourier Features (`arXiv:2102.02365v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization of the mathematical definitions, algorithms,
 identities, generalization bounds, optimal sampling density theorem, and benchmark model properties
 from Kiessling, Ström, and Tempone (`arXiv:2102.02365v1`, manuscript dated January 2021; published
@@ -8,14 +10,7 @@ in *Proceedings of the Royal Society A*, 2021-11-17), proved **under standard Le
 that unamended Appendix Proposition 2(a) (`main.tex:469`) is refuted as stated due to an omitted
 $\lambda(1 - K^{-1})\|\mathcal{L}f\|_{L^2(X)}^2$ off-diagonal term (formally disproved by
 `Papers.arxiv_2102_02365.counterexample_unamended_proposition_a`), and is formalized in repaired
-and divergence-free ($\mathcal{L}f = 0$) forms; see [Refuted Key Results](#refuted-key-results) and
-[Formalization Notes](#formalization-notes).
-
-## Refuted Key Results
-
-- Unamended Appendix Proposition 2(a) (`main.tex:469`, `arXiv:2102.02365v1`): refuted by `Papers.arxiv_2102_02365.counterexample_unamended_proposition_a` and `Papers.arxiv_2102_02365.counterexample_line508_repeated_frequencies` (intermediate step at `main.tex:508`), in `Papers/arxiv_2102_02365/WitnessesAndErrata.lean`, under all standing and local hypotheses (including Eq. (6) $\rho = \rho^* \in \mathcal{P}(C, d)$ and $f \in W^{4d, 2}(X)$). Standing non-vacuity with positive noise ($\sigma = 1 > 0$) is witnessed in `Papers.arxiv_2102_02365.exists_joint_prop_a_b_witness`.
-
-Downstream results not formalized (depend on refuted unamended Appendix Proposition 2(a)): None (the repaired bound `Papers.arxiv_2102_02365.rff_expected_min_loss_le`, the $\mathcal{L}f = 0$ specialization `Papers.arxiv_2102_02365.rff_expected_min_loss_le_of_diffOp_zero`, and Appendix Proposition 2(b) `Papers.arxiv_2102_02365.rff_upperBound_minimized_at_optimal` / `Papers.arxiv_2102_02365.rff_upperBound_eq_optimal_iff` are all formalized).
+and divergence-free ($\mathcal{L}f = 0$) forms; see [Formalization Notes](#formalization-notes).
 
 ## Formalization Notes
 
@@ -46,10 +41,10 @@ Features*, Jonas Kiessling, Emanuel Ström, and Raúl Tempone, `arXiv:2102.02365
     instantiates $K = 2$, $\omega_0 = \omega_1 = (0, 0)$, and scalar amplitudes $a_0 = a_1 = 1$,
     giving $\int_X \lvert\sum_{k=1}^2 a_k e^{i \omega_k \cdot x}\rvert^2 \mathrm{d}x = 4(2\pi)^2 > 2(2\pi)^2 = \sum_{k=1}^2 (2\pi)^2 \lvert a_k\rvert^2$.
   - `Papers.arxiv_2102_02365.counterexample_unamended_proposition_a` (`Papers/arxiv_2102_02365/WitnessesAndErrata.lean`):
-    constructs concrete non-degenerate data satisfying every standing assumption of lines 440–473
+    constructs concrete non-degenerate data satisfying all standing and local hypotheses of lines 440–473
     ($d = 1$, $C = 3\,000\,000$, $\lambda = 1$, $\sigma = 0$, $\mathcal{L} = \nabla \cdot$,
-    $\hat{f}(\omega) = (2^{-\lvert\omega_0\rvert-\lvert\omega_1\rvert}, 0)$, $\rho = \rho^* \in \mathcal{P}(C, d)$
-    per Eq. (6), $X = [0, 2\pi]^2$ normalized, $\varepsilon = 0$), where the expected minimum loss is bounded
+    $\hat{f}(\omega) = (2^{-\lvert\omega_0\rvert-\lvert\omega_1\rvert}, 0)$, Eq. (6) $\rho = \rho^* \in \mathcal{P}(C, d)$,
+    $f \in W^{4d, 2}(X)$, $X = [0, 2\pi]^2$ normalized, $\varepsilon = 0$), where the expected minimum loss is bounded
     below by $(32\pi^2)^{-1}$ for all $K \ge 1$ while the unamended bound decays as $O(1/K)$,
     falsifying the unamended Proposition 2(a) inequality for every $\overline{C} \in \mathbb{R}$ and
     sufficiently large $K$.
@@ -63,10 +58,11 @@ Features*, Jonas Kiessling, Emanuel Ström, and Raúl Tempone, `arXiv:2102.02365
   - `Papers.arxiv_2102_02365.rff_expected_min_loss_le_of_diffOp_zero` shows that the unamended
     inequality on line 471 holds whenever $\mathcal{L}f = 0$ (for example, divergence-free velocity
     fields, instantiated in `Papers.arxiv_2102_02365.exists_joint_divFree_witness`), while
-    `Papers.arxiv_2102_02365.exists_joint_prop_a_b_witness` witnesses non-vacuity of all standing
-    hypotheses jointly with Appendix Proposition 2(b)
+    `Papers.arxiv_2102_02365.exists_joint_prop_a_b_witness` witnesses standing non-vacuity with
+    positive noise ($\sigma = 1 > 0$) jointly with Appendix Proposition 2(b)
     (`Papers.arxiv_2102_02365.rff_upperBound_minimized_at_optimal`,
     `Papers.arxiv_2102_02365.rff_upperBound_eq_optimal_iff`).
+  - Downstream results not formalized: None (the repaired bound `Papers.arxiv_2102_02365.rff_expected_min_loss_le`, the $\mathcal{L}f = 0$ specialization `Papers.arxiv_2102_02365.rff_expected_min_loss_le_of_diffOp_zero`, and Appendix Proposition 2(b) `Papers.arxiv_2102_02365.rff_upperBound_minimized_at_optimal` / `Papers.arxiv_2102_02365.rff_upperBound_eq_optimal_iff` are all formalized).
 
 ### 2. Appendix Proposition 2(a): Constant $\overline{C}$, Boundary Orders, and Moment Summability
 

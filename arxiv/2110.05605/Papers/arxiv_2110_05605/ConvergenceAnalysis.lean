@@ -22,7 +22,7 @@ import Mathlib.Probability.Independence.InfinitePi
 This module completes the convergence analysis of the $\epsilon$-regularized Sketch-and-Project
 approximation $\mathrm{SAP\text{-}REK}(\epsilon)$ to Randomized Extended Kaczmarz (REK) from
 Sections 3.2 and 4 of Jarman, Mankovich, and Moorman, *Randomized Extended Kaczmarz is a Limit
-Point of Sketch-and-Project* (`arXiv:2110.05605v1`), proved under standard Lean axioms.
+Point of Sketch-and-Project* (`arXiv:2110.05605v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -47,10 +47,10 @@ Point of Sketch-and-Project* (`arXiv:2110.05605v1`), proved under standard Lean 
 ## Source correspondence
 
 - `main.tex`, Section 3.2 (`\label{SAP-REKlimit}`, lines 755–759 of
-  `arXiv:2110.05605v1`): `posDef_expected_sapRekZ_of_injective`,
+  `arXiv:2110.05605v2`): `posDef_expected_sapRekZ_of_injective`,
   `expected_error_sapRekIter_posDef_le`, `expected_error_sapRekIter_sapRekW_le`.
 - `main.tex`, Section 4 (`\label{SAP-REKanalysis}`, Theorem 4.1 and
-  Eq. `\label{eq:convergence_result}`, lines 772–926 of `arXiv:2110.05605v1`): `sapRekW`,
+  Eq. `\label{eq:convergence_result}`, lines 772–926 of `arXiv:2110.05605v2`): `sapRekW`,
   `posSemidef_sapRekNormalizedProj_sub_surrogate`, `posSemidef_sapRekW_sub_sapRekWPrime`,
   `sapRekIter_sqrt_sub_opt_orthog_ker_sapRekWPrime`, `expected_error_sapRekIter_le`,
   `expected_error_sapRekIter_rateFormula_le`, `expected_error_sapRekIter_init_b_le`,
@@ -58,7 +58,7 @@ Point of Sketch-and-Project* (`arXiv:2110.05605v1`), proved under standard Lean 
 
 ## Formalization notes
 
-1. **Theorem 4.1 display (`main.tex`, line 777 of `arXiv:2110.05605v1`)**: the right-hand side
+1. **Theorem 4.1 display (`main.tex`, line 777 of `arXiv:2110.05605v2`)**: the right-hand side
    prints $\|\mathbf{z}^0 - \mathbf{b}_{\mathrm{row}(\mathbf{A})}\|^2$ (omitting $\perp$), whereas
    the proof derivation at Eq. `\label{eq:convergence_result}` (line 925) writes the intended
    orthogonal residual $\|\mathbf{z}^0 - \mathbf{b}_{\mathrm{row}(\mathbf{A})^\perp}\|^2$. On any
@@ -67,7 +67,7 @@ Point of Sketch-and-Project* (`arXiv:2110.05605v1`), proved under standard Lean 
    positive at $k = 0$ and $k = 1$; `counterexample_sapRek_rhs_missing_perp` witnesses this on a
    normalized $3 \times 2$ full-column-rank system, and `expected_error_sapRekIter_init_b_le` proves
    the corrected bound of Eq. `\label{eq:convergence_result}`.
-2. **Section 3.2 display (`main.tex`, line 757 of `arXiv:2110.05605v1`)**: the right-hand side
+2. **Section 3.2 display (`main.tex`, line 757 of `arXiv:2110.05605v2`)**: the right-hand side
    prints $\epsilon \|\mathbf{x}^k - \mathbf{x}^\star\|^2$ as a clerical slip for the initial error
    $\epsilon \|\mathbf{x}^0 - \mathbf{x}^\star\|^2$, and invokes $\lambda_{\min}$ (requiring
    $\ker(\mathbf{A}) = \{0\}$); `expected_error_sapRekIter_posDef_le` formalizes the
@@ -75,7 +75,7 @@ Point of Sketch-and-Project* (`arXiv:2110.05605v1`), proved under standard Lean 
    extends it to arbitrary rectangular matrices via $\lambda_{\min}^+(\mathbf{W}_\epsilon)$ when
    $\mathbf{x}^0 \in \mathrm{range}(\mathbf{A}^T)$.
 3. **Theorem 4.1 eigenvalue formula (`main.tex`, lines 780–783 and 897–914 of
-   `arXiv:2110.05605v1`)**: $\lambda_{\min}^+(\mathbf{W}'_\epsilon)$ equals
+   `arXiv:2110.05605v2`)**: $\lambda_{\min}^+(\mathbf{W}'_\epsilon)$ equals
    $\min(1 / (m + 1 / \epsilon), \lambda_-(\sigma_{\min}(\mathbf{A})))$ whenever
    $\mathrm{rank}(\mathbf{A}) < m$ (including all tall systems $n < m$), and is unconditionally at
    least that minimum for every $(m, n)$, so `expected_error_sapRekIter_rateFormula_le` and

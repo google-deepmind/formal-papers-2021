@@ -1,5 +1,7 @@
 # Formalization of *Ultra-Reliable and Low-Latency Short-Packet Communications for Multihop MIMO Relaying* (`arXiv:2112.10529v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 No mathematical discrepancies were found in the compiled mathematical formulas or propositions of Ngo Hoang Tu and Kyungchun Lee, *Ultra-Reliable and Low-Latency Short-Packet Communications for Multihop MIMO Relaying* (`arXiv:2112.10529v1`, `Main.tex`). All equations (Eqs. (2)–(4), (7)–(10), (14)–(17), (19)), propositions (Propositions 1–3), and Remark 1 hold as stated in the source preprint.

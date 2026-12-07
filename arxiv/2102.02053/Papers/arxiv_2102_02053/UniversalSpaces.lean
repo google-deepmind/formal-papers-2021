@@ -14,7 +14,7 @@ permutation-group base characterization of $\mathcal{F}$ ([7, Theorem 3]), the e
 compatible well-order and global selector on $(\mathbb{N}, \Lambda)$, the non-existence of a
 $2$-selector on $(\mathbb{N}, \mathcal{F})$, and the strict refinement and selector separation
 witnesses on $\mathbb{N}$ from Igor Protasov, *Selectors and orderings of coarse spaces*
-(`main.tex`, arXiv:2102.02053v1, Section 4).
+(`main.tex`, arXiv:2102.02053v3, Section 4).
 
 ## Main declarations
 
@@ -49,7 +49,7 @@ witnesses on $\mathbb{N}$ from Igor Protasov, *Selectors and orderings of coarse
 
 ## Source correspondence
 
-- Specification file: `main.tex` (arXiv:2102.02053v1,
+- Specification file: `main.tex` (arXiv:2102.02053v3,
   Section 4, *Selectors of universal spaces*):
   - Locally finite and finitary entourages: `Papers.arxiv_2102_02053.IsLocallyFiniteEntourage`,
     `Papers.arxiv_2102_02053.IsFinitaryEntourage`, closure under `SetRel.inv` and `SetRel.comp`.

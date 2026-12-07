@@ -1,13 +1,15 @@
-# Algebra of Data Reconciliation (`arXiv:2110.06313v1`)
+# Algebra of Data Reconciliation (`arXiv:2110.06313v3`)
 
-Lean 4 formalization of *Algebra of Data Reconciliation* (`arXiv:2110.06313v1`, compiled source `reconciliation-v2.tex`) strictly inside `namespace Papers.arxiv_2110_06313` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of *Algebra of Data Reconciliation* (`arXiv:2110.06313v3`, compiled source `reconciliation-v2.tex`) strictly inside `namespace Papers.arxiv_2110_06313` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
 
 - **Title**: *Algebra of Data Reconciliation*
 - **Author(s)**: Elod P. Csirmaz, Laszlo Csirmaz
 - **Copyright**: Copyright © 2021 Elod P. Csirmaz, Laszlo Csirmaz (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.06313 (`arXiv:2110.06313v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2110.06313 (`arXiv:2110.06313v3`); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -16,7 +18,7 @@ Lean 4 formalization of *Algebra of Data Reconciliation* (`arXiv:2110.06313v1`, 
 
 Every theorem, lemma, proposition, and corollary in the compiled source (`reconciliation-v2.tex`), together with the two-stage state-based and operation-based synchronization pipelines in Figure `` (`sync_process_pipeline`, `sync_process_state_based`, `sync_process_state_based_exists`, `sync_process_op_based`), is proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero external `axiom`/`megatheorem` declarations.
 
-Seven literal statements in `arXiv:2110.06313v1` that fail at boundary cases under the paper's standing assumptions are documented with compiling genuine-carrier counterexamples and sharp repaired theorems; see [Formalization Notes](#formalization-notes). Standing value assumptions `[Nonempty D] [Nonempty E] [Nontrivial F]` (and `[Nontrivial D] [Nontrivial E]` in `thm:simple-completeness` part (b), matching the paper's single-element counterexample `simple_completeness_subsingleton_counterexample`) are passed explicitly where mathematically needed.
+Seven literal statements in `arXiv:2110.06313v3` that fail at boundary cases under the paper's standing assumptions are documented with compiling genuine-carrier counterexamples and sharp repaired theorems; see [Formalization Notes](#formalization-notes). Standing value assumptions `[Nonempty D] [Nonempty E] [Nontrivial F]` (and `[Nontrivial D] [Nontrivial E]` in `thm:simple-completeness` part (b), matching the paper's single-element counterexample `simple_completeness_subsingleton_counterexample`) are passed explicitly where mathematically needed.
 
 ## Canonical Upstream Carriers Reused
 
@@ -50,7 +52,7 @@ Root import module: [`Papers/arxiv_2110_06313.lean`](Papers/arxiv_2110_06313/) (
 
 ## Formalization Notes
 
-This note documents seven literal boundary discrepancies found during the Lean 4 formalization of Elod P. Csirmaz and Laszlo Csirmaz, *Algebra of Data Reconciliation* (`arXiv:2110.06313v1`, compiled source `reconciliation-v2.tex`). Each entry cites the exact compiled location, supplies a compiling counterexample on genuine `NodeStructure` and `Filesystem` types under the paper's standing assumptions, and points to the sharp formal theorem proved in the codebase.
+This note documents seven literal boundary discrepancies found during the Lean 4 formalization of Elod P. Csirmaz and Laszlo Csirmaz, *Algebra of Data Reconciliation* (`arXiv:2110.06313v3`, compiled source `reconciliation-v2.tex`). Each entry cites the exact compiled location, supplies a compiling counterexample on genuine `NodeStructure` and `Filesystem` types under the paper's standing assumptions, and points to the sharp formal theorem proved in the codebase.
 
 ### 1. Compactness of Semantic Consequence on Infinite Node Structures
 - **Compiled location**: Proposition `` (d), `reconciliation-v2.tex`, lines 512–513 ("$\Delta \models \alpha$ iff $\Delta' \models \alpha$ for some finite subset $\Delta' \subseteq \Delta$").

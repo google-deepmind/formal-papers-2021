@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2105.08116"
     source_category: "arxiv"
     arxiv: "2105.08116"
-    arxiv_version: "v4"
+    arxiv_version: "v3"
     language: "en"
     note: "arXiv open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Post-August 2021 revision citing the August 2021 TAOCP exercises."
 

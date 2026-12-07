@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 # Subset Families, Group Testing Observation Functions, and Multinomial Tools
 
 This module formalizes the basic combinatorial set families and observation functions on an `n`-item
-universe `Fin n` for `arXiv:2101.06130v1`, together with guarded integer-argument binomial and
+universe `Fin n` for `arXiv:2101.06130v2`, together with guarded integer-argument binomial and
 4-part multinomial coefficients used throughout the intersection-profile and Rényi computations.
 
 ## Main declarations
@@ -47,7 +47,7 @@ universe `Fin n` for `arXiv:2101.06130v1`, together with guarded integer-argumen
 
 ## Source correspondence
 
-Corresponds to `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.tex`):
+Corresponds to `arXiv:2101.06130v2` (`Group-testing-revision-submission-second.tex`):
 - Section 1, `\label{eq:f(X,T)}` and Section 4.1, `\label{eq:f(X,T)b}` — `truncTestFun`,
   `additiveTestFun`, `binaryTestFun`, `truncTestFun_one_eq_binaryTestFun`,
   `truncTestFun_eq_additiveTestFun_of_ge`.

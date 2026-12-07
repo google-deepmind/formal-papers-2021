@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Zhishuai Guo, Yi Xu, Wotao Yin, Rong Jin, and Tianbao Yang, "A Novel Convergence Analysis for
-Algorithms of the Adam Family and Beyond", arXiv:2104.14840 (v4),
+Algorithms of the Adam Family and Beyond", arXiv:2104.14840 (v7),
 https://arxiv.org/abs/2104.14840. Original paper copyright (c) 2022 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.Function.Holder
 
 Formalizes Section 3 (Notations and Preliminaries, Definitions 1–3, SEMA update, and Lemma 1
 on variance recursion of SEMA) and Appendix A (equivalence between SEMA and the Stochastic
-Heavy-Ball method) of Guo–Xu–Yin–Jin–Yang (`arXiv:2104.14840v4`), together with reusable
+Heavy-Ball method) of Guo–Xu–Yin–Jin–Yang (`arXiv:2104.14840v7`), together with reusable
 Young-inequality and geometric-decay telescoping helpers on complete real inner product spaces
 and probability spaces.
 
@@ -75,7 +75,7 @@ and probability spaces.
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2104.14840v4`):
+From `main.tex` (`arXiv:2104.14840v7`):
 
 * Section 3, Definition 1 (`lines 411–413`): `Papers.«arxiv-2104.14840».IsEpsStationary`,
   `Papers.«arxiv-2104.14840».isEpsStationary_of_integral_sq_le`,

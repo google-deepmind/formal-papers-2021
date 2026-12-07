@@ -1,5 +1,7 @@
 # Absolute Stability and Absolute Hyperbolicity in Systems with Discrete Time-Delays
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Serhiy Yanchuk, Matthias Wolfrum, Tiago Pereira, and Dmitry Turaev**,
 *"Absolute stability and absolute hyperbolicity in systems with discrete time-delays"*,
 `arXiv:2103.11670v1` (published in *Journal of Differential Equations*, 2022).

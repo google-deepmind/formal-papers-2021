@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Luciano Abadias, Edgardo Alvarez, Stiven
    Díaz, "Subordination principle, Wright functions and large-time behaviour for the discrete in
-   time fractional diffusion equation", arXiv:2102.10105v1, https://arxiv.org/abs/2102.10105.
+   time fractional diffusion equation", arXiv:2102.10105v2, https://arxiv.org/abs/2102.10105.
    Public domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -20,7 +20,7 @@ import Mathlib.Analysis.SpecificLimits.Normed
 # Discrete Mittag-Leffler Sequences
 
 This module formalizes the first part of Section 4 (Eq. (4.1)) of
-Abadias, Alvarez, and Díaz (`arXiv:2102.10105v1`, `main.tex`,
+Abadias, Alvarez, and Díaz (`arXiv:2102.10105v2`, `main.tex`,
 lines 610–677), defining the complex and real discrete Mittag-Leffler sequences and proving
 Proposition 4.1 (Caputo fractional eigen-sequences) under standard Lean axioms.
 

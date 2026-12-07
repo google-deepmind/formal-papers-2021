@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -16,8 +16,8 @@ import Mathlib.Tactic
 /-!
 # Local Extrema and Intertwining Theorem for Triangle Ideals
 
-Formalization of the local extrema characterizations (``--``) of
-Section 5 of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v1`).
+Formalization of the local extrema characterizations ((5.1)--(5.4)) of
+Section 5 of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v2`).
 
 ## Main declarations
 
@@ -26,26 +26,26 @@ Section 5 of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v1
   orientation of consecutive boundary edges in $\partial c$.
 - `Papers.arxiv_2105_14537.IdealSet.mem_maxSet_iff_adjacent_treeLT`,
   `Papers.arxiv_2105_14537.IdealSet.mem_maxSet_iff_eq_add_adjacent`: boundary-tree-maxima
-  and mediant characterizations of $c^{\max}$ (``).
+  and mediant characterizations of $c^{\max}$ ((5.1)).
 - `Papers.arxiv_2105_14537.IdealSet.Phi`,
   `Papers.arxiv_2105_14537.IdealSet.mem_Phi_iff_adjacent_treeLT`,
   `Papers.arxiv_2105_14537.IdealSet.exists_not_closed_Phi`,
   `Papers.arxiv_2105_14537.IdealSet.minSet`: local $\lideal$-minima $\Phi c$ and boundary
   extension $c^{\min} = \Phi c \amalg \{\underline{0}, \underline{\infty}\}$
-  (``--``).
+  ((5.2)--(5.3)).
 - `Papers.arxiv_2105_14537.IdealSet.card_maxSet_eq_card_Phi_add_one`,
   `Papers.arxiv_2105_14537.IdealSet.intertwining_maxSet_minSet`: strict intertwining of
   $c^{\max}$ and $c^{\min}$ along the boundary ordering for nonempty $\lideal$-sets
-  (``).
+  ((5.4)).
 
 ## Source correspondence
 
-- ``: `Papers.arxiv_2105_14537.IdealSet.mem_maxSet_iff_adjacent_treeLT`,
+- Equation (5.1): `Papers.arxiv_2105_14537.IdealSet.mem_maxSet_iff_adjacent_treeLT`,
   `Papers.arxiv_2105_14537.IdealSet.mem_maxSet_iff_eq_add_adjacent`.
-- ``: `Papers.arxiv_2105_14537.IdealSet.Phi`,
+- Equation (5.2): `Papers.arxiv_2105_14537.IdealSet.Phi`,
   `Papers.arxiv_2105_14537.IdealSet.mem_Phi_iff_adjacent_treeLT`.
-- ``: `Papers.arxiv_2105_14537.IdealSet.minSet`.
-- ``: `Papers.arxiv_2105_14537.IdealSet.card_maxSet_eq_card_Phi_add_one`,
+- Equation (5.3): `Papers.arxiv_2105_14537.IdealSet.minSet`.
+- Equation (5.4): `Papers.arxiv_2105_14537.IdealSet.card_maxSet_eq_card_Phi_add_one`,
   `Papers.arxiv_2105_14537.IdealSet.intertwining_maxSet_minSet`.
 
 ## Formalization Notes
@@ -53,7 +53,7 @@ Section 5 of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v1
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_14537
 
@@ -247,7 +247,7 @@ private lemma interior_bounds_of_vertex_eq {c : IdealSet} {i : Fin (c.m + 1)} {v
     exact PosRatPair.toVertex_ne_infty v hi.symm
   exact ⟨hi0, him⟩
 
-/-- Boundary-tree-maxima characterization (``): for $c_i = v \in c$,
+/-- Boundary-tree-maxima characterization ((5.1)): for $c_i = v \in c$,
 $v \in c^{\max} \iff c_{i+1} \lhd c_i \land c_{i-1} \lhd c_i$. -/
 theorem mem_maxSet_iff_adjacent_treeLT (c : IdealSet) {i : Fin (c.m + 1)} {v : PosRatPair}
     (hv : v ∈ c) (hi : c.vertex i = (v : FareyVertex)) :
@@ -319,7 +319,7 @@ private lemma eq_lowerVertex_upperVertex_of_mediant {u w : FareyVertex} (h : IsF
   rw [← PosRatPair.upperVertex_def] at hw
   exact ⟨hu.symm, hw.symm⟩
 
-/-- Mediant characterization of maximal leaves (``): for $c_i = v \in c$,
+/-- Mediant characterization of maximal leaves ((5.1)): for $c_i = v \in c$,
 $v \in c^{\max} \iff c_i = c_{i+1} + c_{i-1}$ (coordinatewise $v = c_{i-1} + c_{i+1}$). -/
 theorem mem_maxSet_iff_eq_add_adjacent (c : IdealSet) {i : Fin (c.m + 1)} {v : PosRatPair}
     (hv : v ∈ c) (hi : c.vertex i = (v : FareyVertex)) :
@@ -397,8 +397,8 @@ theorem mem_maxSet_iff_eq_add_adjacent (c : IdealSet) {i : Fin (c.m + 1)} {v : P
 /-! ### Part 2: Local Minima $\Phi c$ and $c^{\min}$ -/
 
 /-- Local $\lideal$-minima $\Phi c = \{v \in c \mid v + v_+ \in c \land v + v_- \in c\}$
-(``). -/
-noncomputable def Phi (c : IdealSet) : Finset PosRatPair :=
+((5.2)). -/
+@[expose] noncomputable def Phi (c : IdealSet) : Finset PosRatPair :=
   c.carrier.filter fun v ↦ v.upperChild ∈ c.carrier ∧ v.lowerChild ∈ c.carrier
 
 lemma Phi_def (c : IdealSet) :
@@ -425,7 +425,7 @@ lemma disjoint_maxSet_Phi (c : IdealSet) : Disjoint c.maxSet c.Phi := by
   rw [mem_Phi] at hvphi
   exact hvmax.2.1 hvphi.2.1
 
-/-- Boundary-tree-minima characterization (``): for $c_i = v \in c$,
+/-- Boundary-tree-minima characterization ((5.2)): for $c_i = v \in c$,
 $v \in \Phi c \iff c_i \lhd c_{i+1} \land c_i \lhd c_{i-1}$. -/
 theorem mem_Phi_iff_adjacent_treeLT (c : IdealSet) {i : Fin (c.m + 1)} {v : PosRatPair}
     (hv : v ∈ c) (hi : c.vertex i = (v : FareyVertex)) :
@@ -471,8 +471,8 @@ theorem exists_not_closed_Phi :
 
 /-- Extended local-minima boundary set
 $c^{\min} = \Phi c \amalg \{\underline{0}, \underline{\infty}\}$ inside $\mathcal{G}_0$
-(``). -/
-noncomputable def minSet (c : IdealSet) : Finset FareyVertex :=
+((5.3)). -/
+@[expose] noncomputable def minSet (c : IdealSet) : Finset FareyVertex :=
   insert FareyVertex.zero (insert FareyVertex.infty (c.Phi.image PosRatPair.toVertex))
 
 lemma minSet_def (c : IdealSet) :
@@ -877,7 +877,7 @@ private lemma length_switchMinIdxs_eq_card_Phi (c : IdealSet) (hc : c.carrier.No
     exact hi
 
 /-- For every nonempty $\lideal$-set $c \ne \emptyset$, $\#c^{\max} = \#\Phi c + 1$
-(``). -/
+((5.4)). -/
 theorem card_maxSet_eq_card_Phi_add_one {c : IdealSet} (hc : c.carrier.Nonempty) :
     c.maxSet.card = c.Phi.card + 1 := by
   have h := (bool_switches_aux (edgeUpDir c) (edgeUpDir_zero c hc) (c.m - 1)).2
@@ -886,7 +886,7 @@ theorem card_maxSet_eq_card_Phi_add_one {c : IdealSet} (hc : c.carrier.Nonempty)
     ← length_switchMinIdxs_eq_card_Phi c hc]
   exact h.1
 
-/-- Intertwining of $c^{\max}$ and $c^{\min}$ (``): for every nonempty $\lideal$-set
+/-- Intertwining of $c^{\max}$ and $c^{\min}$ ((5.4)): for every nonempty $\lideal$-set
 $c \in \mathcal{C}_m$ ($m \ge 2$) with $\ell = \#\Phi c$, there exist strictly increasing boundary
 indices $0 < i_0 < j_1 < i_1 < \dots < j_\ell < i_\ell < m$ enumerating $c^{\max}$ (via $i_r$)
 and the interior points of $c^{\min}$ (via $j_r$, completed by $j_0 = 0 \mapsto \underline{0}$ and

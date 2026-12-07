@@ -58,11 +58,11 @@ Irregularly-Sampled Time Series* (J. Lee, E. De Brouwer, B. Hamzi, H. Owhadi,
 
 ## Source correspondence
 
-* Section 2.2 (`\eqref{mean_gp}`, `submitted2.tex`): `regSampleGramMatrix*`,
+* Section 2.2 (Eq. (3), `submitted2.tex`): `regSampleGramMatrix*`,
   `posDef_regSampleGramMatrix*`, `isUnit_regSampleGramMatrix`, `krrDualWeights*`,
   `krrPredictor*`, `krrVecPredictor*`, `krrQuadForm*`.
-* Section 2.2--2.3 (`\eqref{eqkhgeuyeg}`, `submitted2.tex`): `krrElement*`, `krrRegLoss*`.
-* Section 2.3 (`\eqref{eq:rho}`, Properties (a)--(c), Step 4, `submitted2.tex`) and
+* Section 2.2--2.3 (Eq. (4), `submitted2.tex`): `krrElement*`, `krrRegLoss*`.
+* Section 2.3 (Eq. (5), Properties (a)--(c), Step 4, `submitted2.tex`) and
   Appendix 5.2 (`submitted2.tex`): `kernelFlowsRho*`, `subsampleEmbedMatrix*`,
   `quadForm_sub_submatrix_eq_quadForm`, `quadForm_submatrix_le`, `krrQuadForm_subsample_le`,
   `rkhsOptimalRecovery_subsample_eq`, `kernelFlowsGradStep*`,

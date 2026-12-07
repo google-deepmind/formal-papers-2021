@@ -30,7 +30,7 @@ import Mathlib.Tactic.Ring
 
 Formalization of Step 2 of Section 5 and the mathematical equations of
 Section 6 of Mohammadi, Malik, and Abbaszadeh, *Generation of Wheel Lockup
-Attacks on Nonlinear Dynamics of Vehicle Traction* (`arXiv:2112.09229v1`):
+Attacks on Nonlinear Dynamics of Vehicle Traction* (`arXiv:2112.09229v2`):
 
 1. **NDOB-augmented attack policy (`\eqref{eq:attPolicyDob}`–`\eqref{eq:errorDyn3}`)**:
    - `ndobOutput` ($\hat{d}_a = z_a + L_d e_L$), `ndobAux` ($p_a = L_d e_L$),
@@ -80,7 +80,7 @@ Attacks on Nonlinear Dynamics of Vehicle Traction* (`arXiv:2112.09229v1`):
 
 ## Source correspondence
 
-From `arXiv:2112.09229v1`:
+From `arXiv:2112.09229v2`:
 - `section/AttackDesign.tex` (`\label{sec:attackDesign}`, Step 2):
   - `\eqref{eq:attPolicyDob}`: `attackTorqueDob`.
   - `\eqref{eq:dobDyn}`: `ndobAux`, `ndobOutput`, `ndobStateDeriv`, `ndobStateDerivMatched`,

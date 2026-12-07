@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chen Ling, Jinjie Liu, Chen Ouyang, Liqun
-   Qi, "ST-SVD Factorization and s-Diagonal Tensors", arXiv:2104.05329 (v1),
+   Qi, "ST-SVD Factorization and s-Diagonal Tensors", arXiv:2104.05329 (v3),
    https://arxiv.org/abs/2104.05329. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -65,7 +65,7 @@ closed in `T(m, n, p)`.
 
 ## Source correspondence
 
-Corresponds to `LLOQnew.tex` (`arXiv:2104.05329v1`), Section 6
+Corresponds to `LLOQnew.tex` (`arXiv:2104.05329v3`), Section 6
 ("Sufficient and Necessary Conditions for s-Diagonal Tensors", lines 417–472) and Section 1
 (line 147):
 * Theorem 6.1, first part (`\label{t6.1}`, lines 421–426 and 438–458):

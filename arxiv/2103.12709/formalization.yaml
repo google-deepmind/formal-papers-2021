@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2103.12709"
     source_category: "arxiv"
     arxiv: "2103.12709"
+    arxiv_version: "v1"
     submitted_date: "2021-03-23"
     doi: "10.1007/s11225-015-9638-8"
     venue: "Published in Studia Logica, vol 104, November 2015"

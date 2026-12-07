@@ -28,6 +28,7 @@ sources:
     url: "https://arxiv.org/abs/2102.00218"
     source_category: "arxiv"
     arxiv: "2102.00218"
+    arxiv_version: "v5"
     submitted_date: "2021-01-30"
     updated_date: "2021-10-26"
     venue: "NeurIPS 2021"

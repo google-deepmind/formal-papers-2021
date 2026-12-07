@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Allen G. Hart, Kevin R. Olding, A. M. G.
    Cox, Olga Isupova, J. H. P. Dawes, "Using Echo State Networks to Approximate Value Functions
-   for Control", arXiv:2102.06258 (v1), https://arxiv.org/abs/2102.06258. Original paper
+   for Control", arXiv:2102.06258 (v2), https://arxiv.org/abs/2102.06258. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -30,7 +30,7 @@ import Mathlib.Probability.Independence.Integration
 
 This module constructs genuine intended-domain benchmark input processes on `SeqSpace 1` and
 compiling Lean counterexamples for all five mathematical discrepancies documented in
-`Papers/arxiv_2102_06258/README.md` (`## Formalization Notes`) for `arXiv:2102.06258v1`. Joint
+`Papers/arxiv_2102_06258/README.md` (`## Formalization Notes`) for `arXiv:2102.06258v2`. Joint
 intended-domain non-vacuity witnesses inhabiting the main theorems live in
 `Papers/arxiv_2102_06258/NonVacuity.lean`.
 
@@ -43,7 +43,7 @@ intended-domain non-vacuity witnesses inhabiting the main theorems live in
 - `altSeqPos`, `altSeqNeg`, `alternatingSeqMeasure`: non-trivial deterministic two-cycle
   stationary ergodic compactly supported process on `SeqSpace 1`.
 
-### Part 2: Compiling counterexamples for `arXiv:2102.06258v1` discrepancies
+### Part 2: Compiling counterexamples for `arXiv:2102.06258v2` discrepancies
 - `counterexample_td_bellman_identity_fails` and `counterexample_offline_q_learning_td_bias`:
   sample temporal-difference bias on `rademacherSeqMeasure` (`main.tex:696-798`, Theorem 3.6 and
   the identity at `main.tex:771`), giving a uniform positive lower bound on the true Bellman

@@ -15,11 +15,12 @@ public import Papers.arxiv_2105_07700.VolumeConstants
 
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.RingTheory.Polynomial.ShiftedLegendre
+import Mathlib.Topology.Algebra.Polynomial
 
 /-!
-# Standardized Legendre Polynomial $\chi_n$, Inverse $\chi_n^{-1}$, and Barycentric Polytope Volume
+# Standardized Legendre Polynomial $\chi_n$ and Inverse $\chi_n^{-1}$
 
-Supporting identities for Section 3 (eq. `\label{est_norm_P_via_chi_n}`) of Mikhail Nevskii,
+Supporting identities for Section 3 (Eq. (11)) of Mikhail Nevskii,
 *On Properties of a Regular Simplex Inscribed into a Ball* (`arXiv:2105.07700`):
 
 * `stdLegendrePoly` and `stdLegendre` ($\chi_n(t) = \frac{1}{2^n n!}[(t^2-1)^n]^{(n)}$), shown to
@@ -27,17 +28,14 @@ Supporting identities for Section 3 (eq. `\label{est_norm_P_via_chi_n}`) of Mikh
   $\sum_{p=0}^n \binom{n}{p}^2 (\frac{t+1}{2})^p (\frac{t-1}{2})^{n-p}$.
 * Strict monotonicity of $\chi_n$ on $[1, \infty)$ for $n \ge 1$ and its inverse `legendreInv`
   ($\chi_n^{-1}$).
-* The exact volume formula $\mathrm{vol}(\{x \in \mathbb{R}^n : \sum_{j=0}^n |\lambda_j(x)|
-  \le t\}) = \chi_n(t) \mathrm{vol}(S)$ for any nondegenerate $n$-simplex $S$ and $t \ge 1$.
 
 ## Source correspondence
 
-* Section 3 (`\label{nev_s3}`, definition of $\chi_n(t)$ and lower bound
-  `\label{est_norm_P_via_chi_n}`).
+* Section 3 (definition of $\chi_n(t)$ and lower bound Eq. (11)).
 
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -248,6 +246,11 @@ theorem pow_le_stdLegendre {n : ℕ} {t : ℝ} (ht : 1 ≤ t) :
 /-- The inverse $\chi_n^{-1}(y)$ of the standardized Legendre polynomial on $[1, \infty)$. -/
 def legendreInv (n : ℕ) (y : ℝ) : ℝ :=
   sSup {t : ℝ | 1 ≤ t ∧ stdLegendre n t ≤ y}
+
+/-- Definitional unfolding of `legendreInv`. -/
+theorem legendreInv_def (n : ℕ) (y : ℝ) :
+    legendreInv n y = sSup {t : ℝ | 1 ≤ t ∧ stdLegendre n t ≤ y} := by
+  unfold legendreInv; rfl
 
 /-- For $n \ge 1$ and $y \ge 1$, $\chi_n^{-1}(y) \ge 1$ and $\chi_n(\chi_n^{-1}(y)) = y$. -/
 theorem stdLegendre_legendreInv {n : ℕ} (hn : 1 ≤ n) {y : ℝ} (hy : 1 ≤ y) :

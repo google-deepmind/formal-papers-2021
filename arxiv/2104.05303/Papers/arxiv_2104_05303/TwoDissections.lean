@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Rinchin Drema, Nipen Saikia, "Arithmetic
-   Properties For $(r,s)$-Regular Partition Functions With Distinct Parts", arXiv:2104.05303 (v1),
+   Properties For $(r,s)$-Regular Partition Functions With Distinct Parts", arXiv:2104.05303 (v2),
    https://arxiv.org/abs/2104.05303. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -38,7 +38,7 @@ $2$-dissections for moduli $5$ and $7$ appear in
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2104.05303v1`, Section 2, Lemma 2.4):
+Source file: `main.tex` (`arXiv:2104.05303v2`, Section 2, Lemma 2.4):
 
 * `\eqref{t1}` (lines 264–265): `two_dissection_inv_eulerProd_one_sq`.
 * `\eqref{t5}` (lines 275–276): `two_dissection_eulerProd_three_cube_div_one`.

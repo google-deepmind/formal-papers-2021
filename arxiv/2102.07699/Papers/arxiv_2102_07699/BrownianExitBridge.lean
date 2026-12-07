@@ -33,54 +33,53 @@ wrap-around counterexample) from Michelen and Sahasrabudhe (`arXiv:2102.07699`,
 
 ## Main declarations
 
-* `Papers.«arxiv-2102.07699».lem_upper_bound` and
-  `Papers.«arxiv-2102.07699».lem_upper_bound_printed_exponent` — polynomial decay bound on the
+* `Papers.arxiv_2102_07699.lem_upper_bound` and
+  `Papers.arxiv_2102_07699.lem_upper_bound_printed_exponent` — polynomial decay bound on the
   probability that planar Brownian motion exits $S_R(0, \delta)$ along its circular arcs.
-* `Papers.«arxiv-2102.07699».obs_B_motion_hits_side` and
-  `Papers.«arxiv-2102.07699».obs_B_motion_hits_side_counterexample_four_pi` — uniform positive
+* `Papers.arxiv_2102_07699.obs_B_motion_hits_side` and
+  `Papers.arxiv_2102_07699.obs_B_motion_hits_side_counterexample_four_pi` — uniform positive
   lower bound for exiting $R(\delta, \eta\delta)$ along the top ray for $\delta \in (0, 2\pi]$
   and its zero-probability counterexample at $\delta = 4\pi$, $\eta = 1/4$.
-* `Papers.«arxiv-2102.07699».exitPt`, `Papers.«arxiv-2102.07699».exitPt_def`,
-  `Papers.«arxiv-2102.07699».probReal_mono_ae`, `Papers.«arxiv-2102.07699».coe_untopD_zero`,
-  `Papers.«arxiv-2102.07699».coe_untopD_zero_le`,
-  `Papers.«arxiv-2102.07699».exists_clean_planarDisplacedBM`,
-  `Papers.«arxiv-2102.07699».integral_stopped_planarDisplacedBM_eq`,
-  `Papers.«arxiv-2102.07699».integral_stopped_planarDisplacedBM_of_exhaustion`,
-  `Papers.«arxiv-2102.07699».exitPt_probReal_eq`,
-  `Papers.«arxiv-2102.07699».planarExit_probReal_le_of_harmonic`,
-  `Papers.«arxiv-2102.07699».planarExit_probReal_ge_of_harmonic`,
-  `Papers.«arxiv-2102.07699».harmonicAt_comp_analyticAt`,
-  `Papers.«arxiv-2102.07699».ofReal_mul_cpow`, `Papers.«arxiv-2102.07699».polar_cpow_eq`,
-  `Papers.«arxiv-2102.07699».rot_norm_mul_exp_arg`, `Papers.«arxiv-2102.07699».arg_mul_exp_I`,
-  `Papers.«arxiv-2102.07699».rot_neg_half_slit`,
-  `Papers.«arxiv-2102.07699».norm_and_arg_polar`,
-  `Papers.«arxiv-2102.07699».interior_annulus_eq`, `Papers.«arxiv-2102.07699».interior_sector_eq`,
-  `Papers.«arxiv-2102.07699».im_pos_iff_arg_in_zero_pi`,
-  `Papers.«arxiv-2102.07699».interior_sector_zero_eq`,
-  `Papers.«arxiv-2102.07699».isCompact_sector_annulus`,
-  `Papers.«arxiv-2102.07699».isCompact_truncSector`,
-  `Papers.«arxiv-2102.07699».interior_truncSector_eq`,
-  `Papers.«arxiv-2102.07699».ae_exit_sector_zero`,
-  `Papers.«arxiv-2102.07699».isCompact_polarRect`, and
-  `Papers.«arxiv-2102.07699».polarRect_eq_sector_inter` — shared Brownian exit bridge, complex
+* `Papers.arxiv_2102_07699.exitPt`, `Papers.arxiv_2102_07699.exitPt_def`,
+  `Papers.arxiv_2102_07699.probReal_mono_ae`, `Papers.arxiv_2102_07699.coe_untopD_zero`,
+  `Papers.arxiv_2102_07699.coe_untopD_zero_le`,
+  `Papers.arxiv_2102_07699.exists_clean_planarDisplacedBM`,
+  `Papers.arxiv_2102_07699.integral_stopped_planarDisplacedBM_eq`,
+  `Papers.arxiv_2102_07699.integral_stopped_planarDisplacedBM_of_exhaustion`,
+  `Papers.arxiv_2102_07699.exitPt_probReal_eq`,
+  `Papers.arxiv_2102_07699.planarExit_probReal_le_of_harmonic`,
+  `Papers.arxiv_2102_07699.planarExit_probReal_ge_of_harmonic`,
+  `Papers.arxiv_2102_07699.harmonicAt_comp_analyticAt`,
+  `Papers.arxiv_2102_07699.ofReal_mul_cpow`, `Papers.arxiv_2102_07699.polar_cpow_eq`,
+  `Papers.arxiv_2102_07699.rot_norm_mul_exp_arg`, `Papers.arxiv_2102_07699.arg_mul_exp_I`,
+  `Papers.arxiv_2102_07699.rot_neg_half_slit`,
+  `Papers.arxiv_2102_07699.norm_and_arg_polar`,
+  `Papers.arxiv_2102_07699.interior_annulus_eq`, `Papers.arxiv_2102_07699.interior_sector_eq`,
+  `Papers.arxiv_2102_07699.im_pos_iff_arg_in_zero_pi`,
+  `Papers.arxiv_2102_07699.interior_sector_zero_eq`,
+  `Papers.arxiv_2102_07699.isCompact_sector_annulus`,
+  `Papers.arxiv_2102_07699.isCompact_truncSector`,
+  `Papers.arxiv_2102_07699.interior_truncSector_eq`,
+  `Papers.arxiv_2102_07699.ae_exit_sector_zero`,
+  `Papers.arxiv_2102_07699.isCompact_polarRect`, and
+  `Papers.arxiv_2102_07699.polarRect_eq_sector_inter` — shared Brownian exit bridge, complex
   polar/power identities, and sector/polar-rectangle topology lemmas.
 
 ## Source correspondence
 
-Formalizes `\label{obs:B-motion-hits-side}` (`\label{sec:connection-to-mellin}`) and
-`\label{lem:upper-bound}` (`\label{sec:mellin-appendix}`) of Michelen and Sahasrabudhe,
+Formalizes Observation 11 (Section 4.1) and Lemma 29 (Appendix A) of Michelen and Sahasrabudhe,
 *Anti-concentration of random variables from zero-free regions*, `arXiv:2102.07699`
 (*Discrete Analysis* 2022:13, `DOI: 10.19086/da.38590`).
 
 ## Formalization notes
 
-See also `Papers/arxiv-2102.07699/README.md` (`## Formalization Notes`):
-* `\label{lem:upper-bound}` prints $(r / R)^{-c/\delta}$ for $r < R$; the decaying bound needed as
-  $R \to \infty$ has positive exponent $C (r / R)^{c/\delta}$ (`lem_upper_bound`), which implies
-  the printed negative-exponent display (`lem_upper_bound_printed_exponent`).
-* `\label{obs:B-motion-hits-side}` requires $\delta \leq 2\pi$ (`obs_B_motion_hits_side`); at
-  $\delta = 4\pi, \eta = 1/4$, $(\delta - \gamma)/2 = 3\pi/2 > \pi$ and $R(4\pi, \pi)$ wraps into
-  a closed annulus meeting the top ray in two harmonic-measure-zero points
+See also `README.md` (`## Formalization Notes`):
+* Lemma 29 (`michelen2022.tex:875`) prints $(r / R)^{-c/\delta}$ for $r < R$; the decaying bound
+  needed as $R \to \infty$ has positive exponent $C (r / R)^{c/\delta}$ (`lem_upper_bound`), which
+  implies the printed negative-exponent display (`lem_upper_bound_printed_exponent`).
+* Observation 11 (`michelen2022.tex:498`) requires $\delta \leq 2\pi$ (`obs_B_motion_hits_side`);
+  at $\delta = 4\pi, \eta = 1/4$, $(\delta - \gamma)/2 = 3\pi/2 > \pi$ and $R(4\pi, \pi)$ wraps
+  into a closed annulus meeting the top ray in two harmonic-measure-zero points
   (`obs_B_motion_hits_side_counterexample_four_pi`).
 -/
 
@@ -546,9 +545,9 @@ private lemma sector_arc_exit_le {Ω : Type*} [MeasurableSpace Ω] {P : Measure 
   exact hprob.trans ((mul_le_mul_of_nonneg_left hHz_le hsc_pos.le).trans_eq <| by
     dsimp only [sc]; rw [Real.rpow_neg hR0.le]; ring)
 
-/-- Polynomial decay bound on the probability that planar Brownian motion started at $z$ with
-$\|z\| = r \in (1, R)$ exits the truncated sector $S_R(0, \delta)$ along its circular arcs
-$S_R^*(0, \delta)$ for $\delta \in (0, \pi]$. -/
+/-- Lemma 29 (Appendix A): polynomial decay bound on the probability
+that planar Brownian motion started at $z$ with $\|z\| = r \in (1, R)$ exits the truncated
+sector $S_R(0, \delta)$ along its circular arcs $S_R^*(0, \delta)$ for $\delta \in (0, \pi]$. -/
 theorem lem_upper_bound :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
@@ -819,9 +818,10 @@ lemma polarRect_eq_sector_inter {δ γ : ℝ}
     exact mem_polarRect_iff.mpr ⟨‖z‖, ⟨h1, h2⟩, Complex.arg z, ⟨h3, h4⟩,
       by simp [mul_comm Complex.I]⟩
 
-/-- Uniform positive lower bound depending only on $\eta \in (0, 1/2)$ for the probability that
-planar Brownian motion started at $1$ exits the polar rectangle $R(\delta, \eta\delta)$ along the
-top ray $\arg(z) = (\delta - \eta\delta)/2$ when $\delta \in (0, 2\pi]$. -/
+/-- Observation 11 (Section 4.1): uniform positive lower bound
+depending only on $\eta \in (0, 1/2)$ for the probability that planar Brownian motion started at
+$1$ exits the polar rectangle $R(\delta, \eta\delta)$ along the top ray
+$\arg(z) = (\delta - \eta\delta)/2$ when $\delta \in (0, 2\pi]$. -/
 theorem obs_B_motion_hits_side {η : ℝ} (hη0 : 0 < η) (hη_half : η < 1 / 2) :
     ∃ cη : ℝ, 0 < cη ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {W : Fin 2 → ℝ≥0 → Ω → ℝ} {δ : ℝ},

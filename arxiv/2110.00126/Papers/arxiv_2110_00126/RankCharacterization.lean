@@ -10,13 +10,13 @@ module
    authors is implied. See README.md.
 -/
 
-public import PaperLib.AlgebraicGeometry.Variety.ComplexRationalFiber
-public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.LinearAlgebra.Matrix.Vec
 public import Papers.arxiv_2110_00126.Identifiability
 public import Papers.arxiv_2110_00126.Network
 
+import PaperLib.AlgebraicGeometry.Variety.ComplexRationalFiber
 import Mathlib.Data.Fintype.Prod
+import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.RingTheory.MvPolynomial.Basic
 import Mathlib.Topology.Algebra.Monoid
@@ -41,18 +41,19 @@ Julien M. Hendrickx, *Path-Based Conditions for Local Network Identifiability --
   `Papers.arxiv_2110_00126.identifiabilityMatrix_rank_eq_card_iff`,
   `Papers.arxiv_2110_00126.identifiabilityMatrix_rank_eq_card_iff_unknown_vec`.
 - **Generic rank dichotomy (`Proposition II.1`)**:
+  `Papers.arxiv_2110_00126.exists_poly_ne_zero_fullRank_and_isLocallyIdentifiableAt`,
   `Papers.arxiv_2110_00126.isGenericallyLocallyIdentifiable_of_exists_fullRank`,
   `Papers.arxiv_2110_00126.not_isLocallyIdentifiableAt_of_forall_rank_lt`,
   `Papers.arxiv_2110_00126.network_identif_rank_dichotomy`,
+  `Papers.arxiv_2110_00126.network_identif_rank_poly_dichotomy`,
   `Papers.arxiv_2110_00126.isGenericallyLocallyIdentifiable_iff_almostAllOn_fullRank`,
+  `Papers.arxiv_2110_00126.isGenericallyLocallyIdentifiable_iff_exists_poly_ne_zero_fullRank`,
   `Papers.arxiv_2110_00126.isGenericProperty_isLocallyIdentifiableAt`.
 
 ## Source correspondence
 
-- `2-local-identif.tex`: Equations `(4)`–`(5)`
-  (`\label{eq:def_K}`, `\label{eq:IGDelta}`): `identifiabilityMatrix`, `unknownEdgeSelector`.
-  Proposition II.1 (`\label{prop:network_identif_rank_condition}`, Eq. `(6)`
-  `\label{eq:CTDeltaTB_Delta_net}`): `identifiabilityMatrix_rank_eq_card_iff`,
+- `2-local-identif.tex`: Equations `(4)`–`(5)`: `identifiabilityMatrix`, `unknownEdgeSelector`.
+  Proposition II.1 (Eq. `(6)`): `identifiabilityMatrix_rank_eq_card_iff`,
   `network_identif_rank_dichotomy`, `isGenericallyLocallyIdentifiable_iff_almostAllOn_fullRank`.
 
 ## Implementation notes
@@ -91,7 +92,9 @@ omit [Fintype V] in
     (α : UnknownEdge N) :
     unknownEdgeSelector N p α =
       by classical exact Matrix.vec (unknownMatrix N (Pi.single α 1)) p := by
-  classical rfl
+  classical
+  rw [unknownEdgeSelector_def N]
+  rfl
 
 omit [Fintype V] in
 /-- Multiplying `unknownEdgeSelector N` by a vector `δ : UnknownEdge N → ℂ` yields
@@ -138,7 +141,7 @@ theorem identifiabilityMatrix_mulVec (N : NetworkTopology V B C) [Fintype (Unkno
     identifiabilityMatrix N G *ᵥ δ =
       Matrix.vec (measurementMatrix N * transferMatrix G *
         unknownMatrix N δ * transferMatrix G * excitationMatrix N) := by
-  rw [identifiabilityMatrix_def, ← Matrix.mulVec_mulVec, unknownEdgeSelector_mulVec,
+  rw [identifiabilityMatrix_def N G, ← Matrix.mulVec_mulVec, unknownEdgeSelector_mulVec,
     Matrix.kronecker_mulVec_vec, Matrix.transpose_mul, Matrix.transpose_transpose,
     Matrix.transpose_transpose]
   simp only [Matrix.mul_assoc]
@@ -825,17 +828,19 @@ private lemma identifiabilityMatrix_rank_le_card
         LinearMap.finrank_range_le (identifiabilityMatrix N G).mulVecLin
     _ = Fintype.card (UnknownEdge N) := Module.finrank_fintype_fun_eq_card ℂ
 
-/-- **Proposition 2.1 (Case (i))**: If `K(G(x₀))` has full column rank at some well-posed
-`G(x₀) = G⁰ + G^Δ(x₀)`, then `K(G(x))` has full column rank for almost all `x` and the network is
-generically locally identifiable. -/
-theorem isGenericallyLocallyIdentifiable_of_exists_fullRank [Finite B] [Finite C]
+/-- Polynomial (Zariski-open) refinement of **Proposition 2.1 (Case (i))**: if `K(G(x₀))` has full
+column rank at some well-posed `G(x₀) = G⁰ + G^Δ(x₀)`, then there exists a nonzero complex
+multivariate polynomial `Q` whose nonvanishing locus guarantees well-posedness, full column rank
+of `K(G(x))`, and local identifiability at `G(x)`. -/
+theorem exists_poly_ne_zero_fullRank_and_isLocallyIdentifiableAt [Finite B] [Finite C]
     {N : NetworkTopology V B C} [Fintype (UnknownEdge N)] (g0 : KnownEdge N → ℂ)
     (hex : ∃ x₀ : UnknownEdge N → ℂ, IsWellPosed (N.networkMatrix g0 x₀) ∧
       (identifiabilityMatrix N (N.networkMatrix g0 x₀)).rank = Fintype.card (UnknownEdge N)) :
-    (AlmostAllOn fun x : UnknownEdge N → ℂ ↦
-      IsWellPosed (N.networkMatrix g0 x) ∧
-        (identifiabilityMatrix N (N.networkMatrix g0 x)).rank = Fintype.card (UnknownEdge N)) ∧
-      IsGenericallyLocallyIdentifiable N g0 := by
+    ∃ Q : MvPolynomial (UnknownEdge N) ℂ, Q ≠ 0 ∧
+      ∀ x : UnknownEdge N → ℂ, MvPolynomial.eval x Q ≠ 0 →
+        IsWellPosed (N.networkMatrix g0 x) ∧
+          (identifiabilityMatrix N (N.networkMatrix g0 x)).rank = Fintype.card (UnknownEdge N) ∧
+          IsLocallyIdentifiableAt N (N.networkMatrix g0 x) := by
   classical
   obtain ⟨x₀, hwp₀, hrk₀⟩ := hex
   have hdet₀ : MvPolynomial.eval x₀ (detPoly N g0) ≠ 0 := by
@@ -854,32 +859,43 @@ theorem isGenericallyLocallyIdentifiable_of_exists_fullRank [Finite B] [Finite C
     rw [RingHom.map_det, RingHom.mapMatrix_apply, ← Matrix.submatrix_map]
     exact hminor₀
   have hm_ne : m ≠ 0 := fun h0 ↦ hm₀ (by simp [h0])
-  have haa_det : AlmostAllOn fun x : UnknownEdge N → ℂ ↦ MvPolynomial.eval x (detPoly N g0) ≠ 0 :=
-    almostAllOn_of_volume_eq_zero (by
-      simpa using MvPolynomial.volume_setOf_eval_complex_eq_zero hdet_ne)
-  have haa_m : AlmostAllOn fun x : UnknownEdge N → ℂ ↦ MvPolynomial.eval x m ≠ 0 :=
-    almostAllOn_of_volume_eq_zero (by
-      simpa using MvPolynomial.volume_setOf_eval_complex_eq_zero hm_ne)
-  have haa_full : AlmostAllOn fun x : UnknownEdge N → ℂ ↦
+  refine ⟨detPoly N g0 * m, mul_ne_zero hdet_ne hm_ne, fun x hQx ↦ ?_⟩
+  rw [map_mul] at hQx
+  have hdx : MvPolynomial.eval x (detPoly N g0) ≠ 0 := left_ne_zero_of_mul hQx
+  have hmx : MvPolynomial.eval x m ≠ 0 := right_ne_zero_of_mul hQx
+  have hwpx : IsWellPosed (N.networkMatrix g0 x) := by
+    rw [isWellPosed_iff, ← eval_detPoly]; exact hdx
+  have hminor_x : (((identifiabilityNumPolyMatrix N g0).map
+      (MvPolynomial.eval x)).submatrix r c).det ≠ 0 := by
+    rw [Matrix.submatrix_map, ← RingHom.mapMatrix_apply, ← RingHom.map_det]
+    exact hmx
+  have hrk_num_x : Fintype.card (UnknownEdge N) ≤
+      ((identifiabilityNumPolyMatrix N g0).map (MvPolynomial.eval x)).rank :=
+    Matrix.le_rank_iff_exists_det_submatrix_ne_zero.mpr ⟨r, c, hminor_x⟩
+  rw [eval_identifiabilityNumPolyMatrix N g0 x hdx,
+    Matrix.rank_smul_of_mem_nonZeroDivisors _
+      ((IsUnit.mk0 _ (pow_ne_zero 2 hdx)).mem_nonZeroDivisors)] at hrk_num_x
+  have hrkx :
+      (identifiabilityMatrix N (N.networkMatrix g0 x)).rank = Fintype.card (UnknownEdge N) :=
+    le_antisymm (identifiabilityMatrix_rank_le_card _) hrk_num_x
+  exact ⟨hwpx, hrkx, isLocallyIdentifiableAt_of_fullRank hwpx hrkx⟩
+
+/-- **Proposition 2.1 (Case (i))**: If `K(G(x₀))` has full column rank at some well-posed
+`G(x₀) = G⁰ + G^Δ(x₀)`, then `K(G(x))` has full column rank for almost all `x` and the network is
+generically locally identifiable. -/
+theorem isGenericallyLocallyIdentifiable_of_exists_fullRank [Finite B] [Finite C]
+    {N : NetworkTopology V B C} [Fintype (UnknownEdge N)] (g0 : KnownEdge N → ℂ)
+    (hex : ∃ x₀ : UnknownEdge N → ℂ, IsWellPosed (N.networkMatrix g0 x₀) ∧
+      (identifiabilityMatrix N (N.networkMatrix g0 x₀)).rank = Fintype.card (UnknownEdge N)) :
+    (AlmostAllOn fun x : UnknownEdge N → ℂ ↦
       IsWellPosed (N.networkMatrix g0 x) ∧
-        (identifiabilityMatrix N (N.networkMatrix g0 x)).rank = Fintype.card (UnknownEdge N) := by
-    refine (haa_det.and haa_m).mono fun x ⟨hdx, hmx⟩ ↦ ?_
-    have hwpx : IsWellPosed (N.networkMatrix g0 x) := by
-      rw [isWellPosed_iff, ← eval_detPoly]; exact hdx
-    have hminor_x : (((identifiabilityNumPolyMatrix N g0).map
-        (MvPolynomial.eval x)).submatrix r c).det ≠ 0 := by
-      rw [Matrix.submatrix_map, ← RingHom.mapMatrix_apply, ← RingHom.map_det]
-      exact hmx
-    have hrk_num_x : Fintype.card (UnknownEdge N) ≤
-        ((identifiabilityNumPolyMatrix N g0).map (MvPolynomial.eval x)).rank :=
-      Matrix.le_rank_iff_exists_det_submatrix_ne_zero.mpr ⟨r, c, hminor_x⟩
-    rw [eval_identifiabilityNumPolyMatrix N g0 x hdx,
-      Matrix.rank_smul_of_mem_nonZeroDivisors _
-        ((IsUnit.mk0 _ (pow_ne_zero 2 hdx)).mem_nonZeroDivisors)] at hrk_num_x
-    exact ⟨hwpx, le_antisymm (identifiabilityMatrix_rank_le_card _) hrk_num_x⟩
-  refine ⟨haa_full, ?_⟩
+        (identifiabilityMatrix N (N.networkMatrix g0 x)).rank = Fintype.card (UnknownEdge N)) ∧
+      IsGenericallyLocallyIdentifiable N g0 := by
+  obtain ⟨Q, hQ_ne, hQ⟩ := exists_poly_ne_zero_fullRank_and_isLocallyIdentifiableAt g0 hex
+  refine ⟨almostAllOn_of_mvPolynomial_ne_zero Q hQ_ne fun x hx ↦
+    ⟨(hQ x hx).1, (hQ x hx).2.1⟩, ?_⟩
   rw [isGenericallyLocallyIdentifiable_iff]
-  exact haa_full.mono fun x ⟨hwpx, hrkx⟩ ↦ isLocallyIdentifiableAt_of_fullRank hwpx hrkx
+  exact almostAllOn_of_mvPolynomial_ne_zero Q hQ_ne fun x hx ↦ (hQ x hx).2.2
 
 section NonIsolation
 
@@ -967,7 +983,7 @@ theorem not_isLocallyIdentifiableAt_of_forall_rank_lt [Finite B] [Finite C]
 
 end NonIsolation
 
-/-- **Proposition 2.1 (`\label{prop:network_identif_rank_condition}`)**:
+/-- **Proposition 2.1**:
 For any network topology `N` and known edge weights `g0`, either:
 - `(i)` `K(G(x))` has full column rank `|E^Δ|` for almost all `x` and `N` is generically locally
   identifiable, or
@@ -1024,6 +1040,65 @@ theorem isGenericProperty_isLocallyIdentifiableAt [Finite B] [Finite C]
   · rw [isGenericallyLocallyIdentifiable_iff] at hloc
     exact Or.inl hloc
   · exact Or.inr hnot
+
+/-- Polynomial (Zariski-open) dichotomy form of **Proposition 2.1**:
+For any network topology `N` and known edge weights `g0`, either:
+- `(i)` there exists a nonzero polynomial `Q` whose nonvanishing guarantees well-posedness, full
+  column rank `|E^Δ|` of `K(G(x))`, and local identifiability at `G(x)`, or
+- `(ii)` `K(G(x))` has rank `< |E^Δ|` at every well-posed `G(x)` and `N` is locally identifiable
+  at no `G(x)`. -/
+theorem network_identif_rank_poly_dichotomy [Finite B] [Finite C]
+    {N : NetworkTopology V B C} [Fintype (UnknownEdge N)] (g0 : KnownEdge N → ℂ) :
+    Xor
+      (∃ Q : MvPolynomial (UnknownEdge N) ℂ, Q ≠ 0 ∧
+        ∀ x : UnknownEdge N → ℂ, MvPolynomial.eval x Q ≠ 0 →
+          IsWellPosed (N.networkMatrix g0 x) ∧
+            (identifiabilityMatrix N (N.networkMatrix g0 x)).rank = Fintype.card (UnknownEdge N) ∧
+            IsLocallyIdentifiableAt N (N.networkMatrix g0 x))
+      ((∀ x : UnknownEdge N → ℂ, IsWellPosed (N.networkMatrix g0 x) →
+          (identifiabilityMatrix N (N.networkMatrix g0 x)).rank < Fintype.card (UnknownEdge N)) ∧
+        ∀ x : UnknownEdge N → ℂ, ¬ IsLocallyIdentifiableAt N (N.networkMatrix g0 x)) := by
+  by_cases hex : ∃ x₀ : UnknownEdge N → ℂ, IsWellPosed (N.networkMatrix g0 x₀) ∧
+      (identifiabilityMatrix N (N.networkMatrix g0 x₀)).rank = Fintype.card (UnknownEdge N)
+  · refine Or.inl ⟨exists_poly_ne_zero_fullRank_and_isLocallyIdentifiableAt g0 hex,
+      fun ⟨hlt, _⟩ ↦ ?_⟩
+    obtain ⟨x₀, hwp₀, hrk₀⟩ := hex
+    exact (hlt x₀ hwp₀).ne hrk₀
+  · push Not at hex
+    have hlt : ∀ x : UnknownEdge N → ℂ, IsWellPosed (N.networkMatrix g0 x) →
+        (identifiabilityMatrix N (N.networkMatrix g0 x)).rank < Fintype.card (UnknownEdge N) :=
+      fun x hwp ↦ lt_of_le_of_ne (identifiabilityMatrix_rank_le_card _) (hex x hwp)
+    refine Or.inr ⟨⟨hlt, not_isLocallyIdentifiableAt_of_forall_rank_lt g0 hlt⟩,
+      fun ⟨Q, hQ, himp⟩ ↦ ?_⟩
+    obtain ⟨x₀, hx₀⟩ := (almostAllOn_of_mvPolynomial_ne_zero Q hQ fun _ h ↦ h).exists
+    exact hex x₀ (himp x₀ hx₀).1 (himp x₀ hx₀).2.1
+
+/-- Polynomial witness equivalence for **Proposition 2.1**: `N` is generically locally identifiable
+at `g0` iff there exists a nonzero polynomial `Q` whose nonvanishing guarantees well-posedness and
+full column rank `|E^Δ|` of `K(G(x))`. -/
+theorem isGenericallyLocallyIdentifiable_iff_exists_poly_ne_zero_fullRank [Finite B] [Finite C]
+    {N : NetworkTopology V B C} [Fintype (UnknownEdge N)] (g0 : KnownEdge N → ℂ) :
+    IsGenericallyLocallyIdentifiable N g0 ↔
+      ∃ Q : MvPolynomial (UnknownEdge N) ℂ, Q ≠ 0 ∧
+        ∀ x : UnknownEdge N → ℂ, MvPolynomial.eval x Q ≠ 0 →
+          IsWellPosed (N.networkMatrix g0 x) ∧
+            (identifiabilityMatrix N (N.networkMatrix g0 x)).rank =
+              Fintype.card (UnknownEdge N) := by
+  rcases network_identif_rank_poly_dichotomy g0 with ⟨⟨Q, hQ, himp⟩, _⟩ | ⟨⟨_, hnot⟩, _⟩
+  · constructor
+    · intro _
+      exact ⟨Q, hQ, fun x hx ↦ ⟨(himp x hx).1, (himp x hx).2.1⟩⟩
+    · intro _
+      rw [isGenericallyLocallyIdentifiable_iff]
+      exact almostAllOn_of_mvPolynomial_ne_zero Q hQ fun x hx ↦ (himp x hx).2.2
+  · constructor
+    · intro hloc
+      rw [isGenericallyLocallyIdentifiable_iff] at hloc
+      obtain ⟨x, hx⟩ := hloc.exists
+      exact absurd hx (hnot x)
+    · rintro ⟨Q, hQ, himp⟩
+      obtain ⟨x, hx⟩ := (almostAllOn_of_mvPolynomial_ne_zero Q hQ fun _ h ↦ h).exists
+      exact absurd (isLocallyIdentifiableAt_of_fullRank (himp x hx).1 (himp x hx).2) (hnot x)
 
 end Proposition21
 

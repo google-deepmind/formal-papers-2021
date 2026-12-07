@@ -24,7 +24,7 @@ import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 Foundational carriers and Section 1, Section 2, and Section 4.0 definitions and theorems for
 Candan Güdücü, Jörg Liesen, Volker Mehrmann, and Daniel B. Szyld, *On Non-Hermitian Positive
 (Semi)Definite Linear Algebraic Systems Arising from Dissipative Hamiltonian DAEs*
-(`arXiv:2111.05616v1`):
+(`arXiv:2111.05616v3`):
 
 1. **Hermitian and skew-Hermitian matrix splitting and Bendixson's rectangle theorem**:
    `hermPart`, `skewPart`, unique decomposition $A = H + S$, bridges to
@@ -35,8 +35,7 @@ Candan Güdücü, Jörg Liesen, Volker Mehrmann, and Daniel B. Szyld, *On Non-He
    Hamiltonian energy $\mathcal{H}(x) = \frac{1}{2} \mathrm{Re}\langle x, Q^* E x \rangle \ge
    0$, `DHDAESystem`, energy-dissipation balance,
    matrix pencil $\lambda E - (J - R)$ and regularity, implicit midpoint algebraic system
-   `\label{eqn:dHDAE-basic}`--`\label{eqn:dHDAE-lin-sys}`, and $\tau \to 0$ convergence $H \to E$,
-   $S \to 0$.
+   (4.1)--(4.2), and $\tau \to 0$ convergence $H \to E$, $S \to 0$.
 
 ## Main declarations
 
@@ -59,13 +58,12 @@ Candan Güdücü, Jörg Liesen, Volker Mehrmann, and Daniel B. Szyld, *On Non-He
 
 ## Source correspondence
 
-- `GudLMS21_arxiv.tex`:
-  - Section 1, lines 156--165 (`\label{eqn:split}`, Bendixson--Householder--Wielandt rectangle).
-  - Section `\label{sec:dHDAE}`, lines 188--217 (`\label{eqn:dHDAE-1}`--`\label{eqn:dHDAE-final}`)
-    and lines 258--260 (regularity of $\lambda E - (J - R)$).
-  - Section `\label{sec:lin-sys}`, lines 518--533 (`\label{eqn:dHDAE-basic}`, $H \to E$ and $S
-    \to 0$ as $\tau \to 0$) and line 598
-    (inversion of matrices with positive definite Hermitian part).
+- `glms.tex`:
+  - Section 1, lines 139--146 (equation (1.1), Bendixson--Householder--Wielandt rectangle).
+  - Section 2, lines 172--198 (equations (2.1)--(2.4)) and line 240 (regularity of
+    $\lambda E - (J - R)$).
+  - Section 4, lines 501--515 (equations (4.1)--(4.2), $H \to E$ and $S \to 0$ as
+    $\tau \to 0$) and line 580 (inversion of matrices with positive definite Hermitian part).
 
 ## Formalization Notes
 

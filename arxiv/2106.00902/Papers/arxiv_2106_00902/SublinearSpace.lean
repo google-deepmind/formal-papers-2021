@@ -24,9 +24,10 @@ including bounded Lipschitz function spaces $C_{b,\mathrm{Lip}}$, identical dist
 
 ## Main declarations
 
-* `Papers.arxiv_2106_00902.IsBoundedLip`: bounded Lipschitz functions $C_{b,\mathrm{Lip}}$ on a
-  pseudometric space, with algebraic, lattice, composition, ramp cutoff, and conditional slice
-  closure properties.
+* `Papers.arxiv_2106_00902.IsBoundedLip`,
+  `Papers.arxiv_2106_00902.exists_isBoundedLip_approx_on_Icc`: bounded Lipschitz functions
+  $C_{b,\mathrm{Lip}}$ on a pseudometric space, with algebraic, lattice, composition, ramp
+  cutoff, conditional slice closure, and compact-interval inf-convolution approximation.
 * `Papers.arxiv_2106_00902.SublinearExpectationSpace`: Peng's triple $(\Omega, \mathcal{H},
   \mathbb{E})$ (`Definition 4.1`), bridged to `ProbabilityTheory.IsSublinearExpectation` and
   instantiated on $L^1_{\mathcal{P}}$ credal families (`SublinearExpectationSpace.ofCredal`) and
@@ -42,7 +43,7 @@ including bounded Lipschitz function spaces $C_{b,\mathrm{Lip}}$, identical dist
 * Section 4, `Definition 4.1` (`main.tex` lines 271–295): `IsBoundedLip`,
   `SublinearExpectationSpace`, `SublinearExpectationSpace.isSublinearExpectation`,
   `SublinearExpectationSpace.ofCredal`.
-* Section 4, `Definition 4.2` & `Definition 4.3` (`\label{new-de1}`, `main.tex` lines 297–322):
+* Section 4, `Definition 4.2` & `Definition 4.3` (`main.tex` lines 297–322):
   `sublinearDistSpace`, `SublinearExpectationSpace.ofDist`, `IsIdenticallyDistributed`,
   `IsIndepNext`, `IsIndepSeq`, `IsIIDSeq`, `IsBoundedLip.exp_snoc`.
 
@@ -259,6 +260,95 @@ theorem isBoundedLip_rampDown (M : ℝ) :
       rw [abs_le] at h1 ⊢ <;>
       constructor <;>
       linarith
+
+/-- Uniform bounded-Lipschitz inf-convolution approximation of `f : ℝ →ᵇ ℝ` on `[-R, R]`:
+for any `R : ℝ` and `ε > 0`, there exists `φ ∈ C_{b,Lip}(ℝ)` bounded by `‖f‖` that agrees with
+`f` within `ε` on `[-R, R]`. -/
+theorem exists_isBoundedLip_approx_on_Icc (f : ℝ →ᵇ ℝ) (R : ℝ) {ε : ℝ} (hε : 0 < ε) :
+    ∃ φ : ℝ → ℝ, IsBoundedLip φ ∧ (∀ x : ℝ, |φ x| ≤ ‖f‖) ∧
+      ∀ x : ℝ, |x| ≤ R → |f x - φ x| ≤ ε := by
+  let M : ℝ := ‖f‖
+  have hM0 : 0 ≤ M := norm_nonneg f
+  have hf_bdd : ∀ x : ℝ, |f x| ≤ M := fun x ↦ by
+    simpa [Real.norm_eq_abs, M] using f.norm_coe_le_norm x
+  let R' : ℝ := max R 0 + 1
+  have huc : UniformContinuousOn (⇑f) (Set.Icc (-R') R') :=
+    isCompact_Icc.uniformContinuousOn_of_continuous f.continuous.continuousOn
+  rw [Metric.uniformContinuousOn_iff] at huc
+  obtain ⟨δ, hδ_pos, hδ⟩ := huc ε hε
+  let η : ℝ := min (δ / 2) 1
+  have hη_pos : 0 < η := lt_min (half_pos hδ_pos) zero_lt_one
+  have hη_le1 : η ≤ 1 := min_le_right _ _
+  have hη_ltδ : η < δ := (min_le_left _ _).trans_lt (half_lt_self hδ_pos)
+  let L : ℝ≥0 := ⟨(2 * M + 1) / η, by positivity⟩
+  have hL_val : (L : ℝ) = (2 * M + 1) / η := rfl
+  let φ : ℝ → ℝ := fun x ↦ ⨅ y : ℝ, (f y + (L : ℝ) * |x - y|)
+  have hbdd : ∀ x : ℝ, BddBelow (Set.range fun y : ℝ ↦ f y + (L : ℝ) * |x - y|) := fun x ↦ by
+    refine ⟨-M, ?_⟩
+    rintro _ ⟨y, rfl⟩
+    have h1 : -M ≤ f y := (abs_le.mp (hf_bdd y)).1
+    have h2 : 0 ≤ (L : ℝ) * |x - y| := by positivity
+    linarith
+  have hφ_le_f : ∀ x : ℝ, φ x ≤ f x := fun x ↦ by
+    have h := ciInf_le (hbdd x) x
+    simpa using h
+  have hφ_ge : ∀ x : ℝ, -M ≤ φ x := fun x ↦ by
+    refine le_ciInf fun y ↦ ?_
+    have h1 : -M ≤ f y := (abs_le.mp (hf_bdd y)).1
+    have h2 : 0 ≤ (L : ℝ) * |x - y| := by positivity
+    linarith
+  have hφ_abs : ∀ x : ℝ, |φ x| ≤ M := fun x ↦
+    abs_le.mpr ⟨hφ_ge x, (hφ_le_f x).trans (abs_le.mp (hf_bdd x)).2⟩
+  have hφ_lip : LipschitzWith L φ := by
+    refine LipschitzWith.of_dist_le_mul fun x₁ x₂ ↦ ?_
+    rw [Real.dist_eq, Real.dist_eq, abs_le]
+    have hstep : ∀ a b : ℝ, φ a - φ b ≤ (L : ℝ) * |a - b| := fun a b ↦ by
+      rw [sub_le_iff_le_add']
+      have hle : φ a - (L : ℝ) * |a - b| ≤ φ b := by
+        refine le_ciInf fun y ↦ ?_
+        have h1 : φ a ≤ f y + (L : ℝ) * |a - y| := ciInf_le (hbdd a) y
+        have htri : |a - y| ≤ |a - b| + |b - y| := by
+          simpa [sub_add_sub_cancel] using abs_add_le (a - b) (b - y)
+        have h2 : (L : ℝ) * |a - y| ≤ (L : ℝ) * |a - b| + (L : ℝ) * |b - y| := by
+          calc (L : ℝ) * |a - y| ≤ (L : ℝ) * (|a - b| + |b - y|) :=
+                mul_le_mul_of_nonneg_left htri L.coe_nonneg
+            _ = (L : ℝ) * |a - b| + (L : ℝ) * |b - y| := mul_add _ _ _
+        linarith
+      linarith
+    refine ⟨?_, hstep x₁ x₂⟩
+    have h := hstep x₂ x₁
+    rw [abs_sub_comm] at h
+    linarith
+  refine ⟨φ, ⟨⟨M, hφ_abs⟩, ⟨L, hφ_lip⟩⟩, hφ_abs, fun x hx ↦ ?_⟩
+  have hlow : f x - ε ≤ φ x := by
+    refine le_ciInf fun y ↦ ?_
+    rcases le_or_gt |x - y| η with hle | hgt
+    · have hx_mem : x ∈ Set.Icc (-R') R' := by
+        rw [Set.mem_Icc, ← abs_le]
+        exact hx.trans (by dsimp only [R']; linarith [le_max_left R 0])
+      have hy_mem : y ∈ Set.Icc (-R') R' := by
+        rw [Set.mem_Icc, ← abs_le]
+        have hy_tri : |y| ≤ |x| + |x - y| := by
+          have hsub : |y| - |x| ≤ |y - x| := abs_sub_abs_le_abs_sub y x
+          rw [abs_sub_comm] at hsub
+          linarith
+        dsimp only [R']
+        linarith [le_max_left R 0]
+      have hdist : dist x y < δ := by
+        rw [Real.dist_eq]; exact hle.trans_lt hη_ltδ
+      have hfy := hδ x hx_mem y hy_mem hdist
+      rw [Real.dist_eq, abs_lt] at hfy
+      have hnonneg : 0 ≤ (L : ℝ) * |x - y| := by positivity
+      linarith
+    · have hLη : (L : ℝ) * η = 2 * M + 1 := by
+        rw [hL_val, div_mul_cancel₀ _ hη_pos.ne']
+      have hLgt : 2 * M + 1 ≤ (L : ℝ) * |x - y| := by
+        rw [← hLη]; exact mul_le_mul_of_nonneg_left hgt.le L.coe_nonneg
+      have hfx : f x ≤ M := (abs_le.mp (hf_bdd x)).2
+      have hfy : -M ≤ f y := (abs_le.mp (hf_bdd y)).1
+      linarith
+  rw [abs_le]
+  exact ⟨by linarith [hφ_le_f x], by linarith⟩
 
 end BoundedLip
 

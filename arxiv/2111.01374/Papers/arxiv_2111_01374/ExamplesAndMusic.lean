@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Raghavendra Bhat, "A Game of Primes",
-   arXiv:2111.01374 (v1), https://arxiv.org/abs/2111.01374. Original paper copyright (c) 2021
+   arXiv:2111.01374 (v5), https://arxiv.org/abs/2111.01374. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 # Concrete Examples, Conjectures 5.1–5.2, and Musical Encoding in the Game of Primes
 
 This module formalizes Sections 2, 5, and 6 of Raghavendra N. Bhat's
-"A Game of Primes" (`arXiv:2111.01374v1`):
+"A Game of Primes" (`arXiv:2111.01374v5`):
 
 - **Section 2 (`3 × 3` NGOPM Example)**: exact prime neighbor counts, Days `0–5` configurations,
   eventual period-`2` cycle (`state 5 = state 3`, `cyclePreperiod = 3`, `cyclePeriod = 2`,

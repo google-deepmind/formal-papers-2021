@@ -24,7 +24,7 @@ import TauCeti.Analysis.Matrix.SingularValues
 /-!
 # Ky Fan `k`-Norm Inequalities for T-Product Tensors
 
-Deterministic §4.1 Ky Fan `k`-norm and T-singular value majorization bounds (`arXiv:2109.10880v1`):
+Deterministic §4.1 Ky Fan `k`-norm and T-singular value majorization bounds (`arXiv:2109.10880v2`):
 1. `\label{lma:singular values major relation}`: `tSingVec_add_isWeaklyMajorizedBy`,
    `tSingVec_add_weaklySubmajorizedBy`, `tSingVec_sum_isWeaklyMajorizedBy`, `tSingMax_add_le`,
    `stiefel_trace_max_sum_blockSing`, `sum_blockSing_add_le`, `sum_tBlockEigVec_add_le_of_isTPSD`.

@@ -28,7 +28,7 @@ All results are proved under standard Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2104.06542v1`), Section 1 (lines 346--356)
+* `main.tex` (`arXiv:2104.06542v2`), Section 1 (lines 346--356)
   and Section 2 (`Φ_t`, line 396).
 -/
 

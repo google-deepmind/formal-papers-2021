@@ -1,13 +1,15 @@
 # Effects of Quantization on the Multiple-Round Secret-Key Capacity
 
-Lean 4 formalization of `arXiv:2105.01350v1` in `namespace Papers.arxiv_2105_01350`.
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of `arXiv:2105.01350v3` in `namespace Papers.arxiv_2105_01350`.
 
 ## Source & Attribution
 
 - **Title**: *Effects of Quantization on the Multiple-Round Secret-Key Capacity*
 - **Author(s)**: Onur Günlü, Ueli Maurer, João Ribeiro
 - **Copyright**: Copyright © 2021 Onur Günlü, Ueli Maurer, João Ribeiro (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.01350 (`arXiv:2105.01350v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2105.01350 (`arXiv:2105.01350v3`); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -15,7 +17,7 @@ Lean 4 formalization of `arXiv:2105.01350v1` in `namespace Papers.arxiv_2105_013
 ## Scope
 
 Every mathematical definition, protocol model, intermediate expansion, equation, theorem, remark,
-and corollary of `arXiv:2105.01350v1` is formalized and proved under standard Lean axioms
+and corollary of `arXiv:2105.01350v3` is formalized and proved under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`), with no external megatheorems or unproved
 conjecture hypotheses. The concluding discussion in Section IV regarding the conjectured linear
 decay of the unquantized secret-key capacity is prose discussion rather than a theorem statement
@@ -36,7 +38,7 @@ explicitly and linked by the data-processing inequality
 
 | Module | Contents |
 | :--- | :--- |
-| `Papers/arxiv_2105_01350.lean` | Top-level umbrella re-exporting all modules for `arXiv:2105.01350v1`. |
+| `Papers/arxiv_2105_01350.lean` | Top-level umbrella re-exporting all modules for `arXiv:2105.01350v3`. |
 | `Papers/arxiv_2105_01350/SatelliteModel.lean` | BPSK+AWGN satellite source measures (`satelliteSingleMeasure`, `satelliteBlockMeasure`, Fig. 1), one-bit uniform quantizer (`quantize`, `quantizeVec`), Gaussian-to-BSC crossover probabilities `aliceCrossover` ($\varepsilon$, Eq. (6)) and `eveCrossover` ($\gamma$, Eq. (7)), exact joint quantized PMF, and base-2 conditional mutual information (`condMutualInfoBits`). |
 | `Papers/arxiv_2105_01350/ScalingReduction.lean` | General-variance `(σ², σ², σ_E²)` satellite source (`satelliteGeneralSingleMeasure`), WLOG scaling reduction `satelliteGeneralSingleMeasure_map_div_eq` and `condMutualInfoBits_general_eq` (Section II, line 354), almost-sure `w · sgn` agreement (`quantize_singleX_eq_mul_sign_ae`), and `{-w, +w}` alphabet invariance (`condMutualInfoBits_bpskVal_eq`, Section II, line 356). |
 | `Papers/arxiv_2105_01350/Defs.lean` | Multi-round interactive SK agreement protocol structure (`SKProtocol`), joint probability space (`ProtocolSpace`, `protocolMeasure`), and round-by-round public transcripts and output keys (Section II, Fig. 1, Definition 1). |

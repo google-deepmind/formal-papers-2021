@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Amine Allouah, Achraf Bahamou, and Omar Besbes, "Optimal Pricing with a Single Point",
-arXiv:2103.05611 (v1), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
+arXiv:2103.05611 (v2), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -9,7 +9,6 @@ no endorsement by the original authors is implied. See README.md. -/
 
 public import PaperLib.Probability.Cdf.Basic
 public import PaperLib.Statistics.Survival.Defs
-public import Papers.arxiv_2103_05611.ParetoKernel
 
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Integral.Prod
@@ -19,58 +18,58 @@ import Mathlib.Topology.Order.LeftRightLim
 # Single-Point Pricing Model, Objectives, and $\alpha$-Strong Regularity
 
 This module formalizes Section 2 (Problem Formulation and Approach Overview) of Amine Allouah,
-Achraf Bahamou, and Omar Besbes, *Optimal Pricing with a Single Point* (`arXiv:2103.05611v1`).
+Achraf Bahamou, and Omar Besbes, *Optimal Pricing with a Single Point* (`arXiv:2103.05611v2`).
 
 ## Main definitions
 
-* `Papers.«arxiv-2103.05611».survival`: left-continuous complementary cumulative
-  distribution function $\overline{F}_\mu(v) = \mathbb{P}_\mu[V \ge v] =
-  (\mu(\mathrm{Ici}\ v)).\mathrm{toReal}$.
-* `Papers.«arxiv-2103.05611».mechSet`, `Papers.«arxiv-2103.05611».detMechSet`,
-  `Papers.«arxiv-2103.05611».scaleMeasure`: general randomized pricing mechanisms $\mathcal{P}$,
+* `Papers.arxiv_2103_05611.survival`: left-continuous complementary cumulative distribution
+  function $\overline{F}_\mu(v) = \mathbb{P}_\mu[V \ge v] = (\mu(\mathrm{Ici}\ v)).\mathrm{toReal}$.
+* `Papers.arxiv_2103_05611.mechSet`, `Papers.arxiv_2103_05611.detMechSet`,
+  `Papers.arxiv_2103_05611.scaleMeasure`: general randomized pricing mechanisms $\mathcal{P}$,
   deterministic posted-price mechanisms $\mathcal{P}_d$, and positive price rescaling
   $\hat{\Psi}(u) = \Psi(u w)$.
-* `Papers.«arxiv-2103.05611».expectedRevenue`, `Papers.«arxiv-2103.05611».oracleOpt`,
-  `Papers.«arxiv-2103.05611».IsOptimalReserve`, `Papers.«arxiv-2103.05611».competitiveRatio`,
-  `Papers.«arxiv-2103.05611».worstCaseRatio`, `Papers.«arxiv-2103.05611».maximinRatio`: seller
+* `Papers.arxiv_2103_05611.expectedRevenue`, `Papers.arxiv_2103_05611.oracleOpt`,
+  `Papers.arxiv_2103_05611.IsOptimalReserve`, `Papers.arxiv_2103_05611.competitiveRatio`,
+  `Papers.arxiv_2103_05611.worstCaseRatio`, `Papers.arxiv_2103_05611.maximinRatio`: seller
   expected revenue, full-information benchmark $\mathrm{opt}(F)$, competitive ratio $R(\Psi, F)$,
   and maximin ratio $\mathcal{R}(\mathcal{P}', \mathcal{F})$.
-* `Papers.«arxiv-2103.05611».generalDistSet`,
-  `Papers.«arxiv-2103.05611».IsAlphaStronglyRegular`,
-  `Papers.«arxiv-2103.05611».alphaRegularDistSet`: nonparametric class $\mathcal{G}(w, I)$ and
+* `Papers.arxiv_2103_05611.generalDistSet`,
+  `Papers.arxiv_2103_05611.IsAlphaStronglyRegular`,
+  `Papers.arxiv_2103_05611.alphaRegularDistSet`: nonparametric class $\mathcal{G}(w, I)$ and
   $\alpha$-strongly regular subclass $\mathcal{F}_\alpha(w, I)$ ($\alpha = 0$ regular,
   $\alpha = 1$ monotone hazard rate).
 
 ## Main results
 
-* `Papers.«arxiv-2103.05611».survival_eq_leftLim_survivalFun`: identification of `survival μ` with
+* `Papers.arxiv_2103_05611.survival_eq_leftLim_survivalFun`: identification of `survival μ` with
   the left limit of `ProbabilityTheory.survivalFun μ`.
-* `Papers.«arxiv-2103.05611».expectedRevenue_eq_integral_indicator`: Fubini revenue identity
+* `Papers.arxiv_2103_05611.expectedRevenue_eq_integral_indicator`: Fubini revenue identity
   $\int p \, \overline{F}_\mu(p) \, d\Psi(p) =
   \int (\int p \mathbf{1}_{v \ge p} \, d\mu(v)) \, d\Psi(p)$.
-* `Papers.«arxiv-2103.05611».exists_isOptimalReserve`: attainment of
+* `Papers.arxiv_2103_05611.exists_isOptimalReserve`: attainment of
   $\mathrm{opt}(\mu) \in (0, \infty)$ at a positive optimal reserve price $r > 0$ for every
   $\mu \in \mathcal{G}(w, I)$.
-* `Papers.«arxiv-2103.05611».maximinRatio_eq_sSup_feasible`: epigraph linear-program equivalence
+* `Papers.arxiv_2103_05611.maximinRatio_eq_sSup_feasible`: epigraph linear-program equivalence
   for $\mathcal{R}(\mathcal{P}', \mathcal{F})$.
-* `Papers.«arxiv-2103.05611».alphaRegularDistSet_antitone`: nesting
+* `Papers.arxiv_2103_05611.alphaRegularDistSet_antitone`: nesting
   $\mathcal{F}_{\alpha_2}(w, I) \subseteq \mathcal{F}_{\alpha_1}(w, I)$ for
   $0 \le \alpha_1 \le \alpha_2 \le 1$, with canonical witnesses
-  `Papers.«arxiv-2103.05611».dirac_mem_alphaRegularDistSet` and
-  `Papers.«arxiv-2103.05611».unitExpMeasure_mem_alphaRegularDistSet`.
-* `Papers.«arxiv-2103.05611».maximinRatio_le_finset_avg`,
-  `Papers.«arxiv-2103.05611».maximinRatio_le_integral`: Yao's minimax upper bounds for finite
+  `Papers.arxiv_2103_05611.dirac_mem_alphaRegularDistSet` and
+  `Papers.arxiv_2103_05611.unitExpMeasure_mem_alphaRegularDistSet`.
+* `Papers.arxiv_2103_05611.maximinRatio_le_finset_avg`,
+  `Papers.arxiv_2103_05611.maximinRatio_le_integral`: Yao's minimax upper bounds for finite
   and continuous adversarial mixtures.
 
 ## Formalization notes
 
-* Section 2 (l. 693) writes $(1 - \alpha)v - f(v)/\overline{F}(v)$ non-increasing; consistent
-  with l. 689 and Appendix A (l. 1302), `Papers.«arxiv-2103.05611».IsAlphaStronglyRegular` uses
-  the monotone non-decreasing $\alpha$-virtual value $(1 - \alpha)v - \overline{F}(v)/f(v)$ on the
-  open support interval.
+* Section 2 (`Main_MS_paper_R1.tex:779,860`) writes $(1 - \alpha)v - \overline{F}(v)/f(v)$
+  (and $(1 - \alpha)v - f(v)/\overline{F}(v)$) non-increasing; consistent with l. 775 and
+  Appendix A (`l. 2203`), `Papers.arxiv_2103_05611.IsAlphaStronglyRegular` uses the monotone
+  non-decreasing $\alpha$-virtual value $(1 - \alpha)v - \overline{F}(v)/f(v)$ on the open
+  support interval.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -83,6 +82,7 @@ namespace Papers.arxiv_2103_05611
 
 /-- Left-continuous survival (complementary cumulative distribution) function
 $\overline{F}_\mu(v) = \mathbb{P}_\mu[V \ge v] = (\mu(\mathrm{Ici}\ v)).\mathrm{toReal}$. -/
+@[expose]
 def survival (μ : Measure ℝ) (v : ℝ) : ℝ :=
   (μ (Set.Ici v)).toReal
 
@@ -244,6 +244,7 @@ theorem measure_Iio_zero_of_isCdf {F : ℝ → ℝ} (hF : IsCdf F) (h0 : ∀ x <
 
 /-- General randomized pricing mechanisms $\mathcal{P}$: Borel probability measures on
 $\mathbb{R}$ supported on $[0, \infty)$. -/
+@[expose]
 def mechSet : Set (Measure ℝ) :=
   {Ψ | IsProbabilityMeasure Ψ ∧ Ψ (Set.Iio 0) = 0}
 
@@ -251,7 +252,6 @@ theorem mechSet_def :
     mechSet = {Ψ | IsProbabilityMeasure Ψ ∧ Ψ (Set.Iio 0) = 0} :=
   rfl
 
-@[simp]
 theorem mem_mechSet_iff {Ψ : Measure ℝ} :
     Ψ ∈ mechSet ↔ IsProbabilityMeasure Ψ ∧ Ψ (Set.Iio 0) = 0 :=
   Iff.rfl
@@ -263,6 +263,7 @@ private lemma ae_nonneg_of_mem_mechSet {μ : Measure ℝ} (hμ : μ ∈ mechSet)
   exact hμ.2
 
 /-- Deterministic posted-price mechanisms $\mathcal{P}_d = \{\delta_\gamma : \gamma \ge 0\}$. -/
+@[expose]
 def detMechSet : Set (Measure ℝ) :=
   {Ψ | ∃ γ ≥ 0, Ψ = Measure.dirac γ}
 
@@ -270,7 +271,6 @@ theorem detMechSet_def :
     detMechSet = {Ψ | ∃ γ ≥ 0, Ψ = Measure.dirac γ} :=
   rfl
 
-@[simp]
 theorem mem_detMechSet_iff {Ψ : Measure ℝ} :
     Ψ ∈ detMechSet ↔ ∃ γ ≥ 0, Ψ = Measure.dirac γ :=
   Iff.rfl
@@ -295,6 +295,7 @@ theorem nonempty_mechSet : mechSet.Nonempty :=
 
 /-- Rescaled measure $x \mapsto c x$, used to normalize prices by the historical price $w > 0$
 via $\hat{\Psi}(u) = \Psi(u w)$. -/
+@[expose]
 def scaleMeasure (c : ℝ) (μ : Measure ℝ) : Measure ℝ :=
   Measure.map (fun x ↦ c * x) μ
 
@@ -332,6 +333,7 @@ theorem integral_scaleMeasure {c : ℝ} (μ : Measure ℝ) {g : ℝ → ℝ} (hg
 
 /-- Seller's expected revenue $\int_{[0, \infty)} p \, \overline{F}_\mu(p) \, d\Psi(p)$ under
 mechanism $\Psi$ and value distribution $\mu$. -/
+@[expose]
 def expectedRevenue (Ψ μ : Measure ℝ) : ℝ :=
   ∫ p, p * survival μ p ∂Ψ
 
@@ -365,6 +367,7 @@ theorem expectedRevenue_eq_integral_indicator {Ψ μ : Measure ℝ}
 
 /-- Full-information oracle benchmark
 $\mathrm{opt}(\mu) = \sup_{p \ge 0} p \, \overline{F}_\mu(p)$. -/
+@[expose]
 def oracleOpt (μ : Measure ℝ) : ℝ :=
   sSup ((fun p : ℝ ↦ p * survival μ p) '' Set.Ici 0)
 
@@ -444,6 +447,7 @@ theorem oracleOpt_dirac {r : ℝ} (hr : 0 ≤ r) : oracleOpt (Measure.dirac r) =
 
 /-- Predicate asserting that $r \ge 0$ is an optimal oracle reserve price for distribution
 $\mu$. -/
+@[expose]
 def IsOptimalReserve (μ : Measure ℝ) (r : ℝ) : Prop :=
   0 ≤ r ∧ r * survival μ r = oracleOpt μ
 
@@ -586,6 +590,7 @@ theorem expectedRevenue_le_oracleOpt {Ψ : Measure ℝ} (hΨ : Ψ ∈ mechSet)
 /-- Competitive ratio
 $R(\Psi, \mu) = \frac{\mathbb{E}_\Psi[p \, \overline{F}_\mu(p)]}{\mathrm{opt}(\mu)}$
 of mechanism $\Psi$ against value distribution $\mu$. -/
+@[expose]
 def competitiveRatio (Ψ μ : Measure ℝ) : ℝ :=
   expectedRevenue Ψ μ / oracleOpt μ
 
@@ -614,6 +619,7 @@ theorem competitiveRatio_dirac {γ : ℝ} (hγ : 0 ≤ γ) (μ : Measure ℝ) :
 
 /-- Nature's worst-case ratio $\inf_{\mu \in \mathcal{F}} R(\Psi, \mu)$ for a fixed mechanism
 $\Psi$ against distribution class $\mathcal{F}$. -/
+@[expose]
 def worstCaseRatio (Ψ : Measure ℝ) (F : Set (Measure ℝ)) : ℝ :=
   sInf ((fun μ ↦ competitiveRatio Ψ μ) '' F)
 
@@ -648,6 +654,7 @@ theorem worstCaseRatio_antitone {Ψ : Measure ℝ} (hΨ : Ψ ∈ mechSet)
 
 /-- Seller's maximin competitive ratio $\mathcal{R}(\mathcal{P}', \mathcal{F}) =
 \sup_{\Psi \in \mathcal{P}'} \inf_{\mu \in \mathcal{F}} R(\Psi, \mu)$. -/
+@[expose]
 def maximinRatio (P' F : Set (Measure ℝ)) : ℝ :=
   sSup ((fun Ψ ↦ worstCaseRatio Ψ F) '' P')
 
@@ -777,10 +784,11 @@ theorem competitiveRatio_scaleMeasure {c : ℝ} (hc : 0 < c) (Ψ : Measure ℝ)
 
 /-! ### Nonparametric distribution classes $\mathcal{G}(w, I)$ and $\mathcal{F}_\alpha(w, I)$ -/
 
-/-- General distribution class $\mathcal{G}(w, I)$ (Section 2, l. 666): Borel probability
-distributions supported on $[0, \infty)$ with finite positive mean
-$0 < \mathbb{E}_\mu[V] < \infty$ and conversion rate $\overline{F}_\mu(w) \in I$ at the
-incumbent price $w$. -/
+/-- General distribution class $\mathcal{G}(w, I)$ (Section 2, `eq:GwI`,
+`Main_MS_paper_R1.tex:744`): Borel probability distributions supported on $[0, \infty)$ with finite
+positive mean $0 < \mathbb{E}_\mu[V] < \infty$ and conversion rate $\overline{F}_\mu(w) \in I$ at
+the incumbent price $w$. -/
+@[expose]
 def IsGeneralPricingDist (w : ℝ) (I : Set ℝ) (μ : Measure ℝ) : Prop :=
   μ ∈ mechSet ∧ Integrable id μ ∧ 0 < ∫ v, v ∂μ ∧ survival μ w ∈ I
 
@@ -790,6 +798,7 @@ theorem isGeneralPricingDist_def (w : ℝ) (I : Set ℝ) (μ : Measure ℝ) :
   Iff.rfl
 
 /-- Set $\mathcal{G}(w, I)$ of admissible distributions with conversion rate in $I$ at $w$. -/
+@[expose]
 def generalDistSet (w : ℝ) (I : Set ℝ) : Set (Measure ℝ) :=
   {μ | IsGeneralPricingDist w I μ}
 
@@ -810,6 +819,7 @@ at finite $b$), $f$ is locally integrable on $[a, b)$ with
 $\overline{F}_\mu(x) - \overline{F}_\mu(y) = \int_x^y f(t)\,dt$ for all
 $a \le x \le y < b$, and the $\alpha$-virtual value
 $v \mapsto (1 - \alpha)v - \overline{F}_\mu(v)/f(v)$ is monotone non-decreasing on $(a, b)$. -/
+@[expose]
 def IsAlphaStronglyRegular (α : ℝ) (μ : Measure ℝ) : Prop :=
   μ ∈ mechSet ∧
   ∃ (a : ℝ) (b : WithTop ℝ) (f : ℝ → ℝ),
@@ -842,6 +852,7 @@ theorem isAlphaStronglyRegular_def (α : ℝ) (μ : Measure ℝ) :
 
 /-- Focal class $\mathcal{F}_\alpha(w, I) =
 \{\mu \in \mathcal{G}(w, I) : \mu \text{ is }\alpha\text{-strongly regular}\}$. -/
+@[expose]
 def alphaRegularDistSet (α w : ℝ) (I : Set ℝ) : Set (Measure ℝ) :=
   {μ | IsGeneralPricingDist w I μ ∧ IsAlphaStronglyRegular α μ}
 
@@ -849,7 +860,6 @@ theorem alphaRegularDistSet_def (α w : ℝ) (I : Set ℝ) :
     alphaRegularDistSet α w I = {μ | IsGeneralPricingDist w I μ ∧ IsAlphaStronglyRegular α μ} :=
   rfl
 
-@[simp]
 theorem mem_alphaRegularDistSet_iff {α w : ℝ} {I : Set ℝ} {μ : Measure ℝ} :
     μ ∈ alphaRegularDistSet α w I ↔ IsGeneralPricingDist w I μ ∧ IsAlphaStronglyRegular α μ :=
   Iff.rfl

@@ -47,8 +47,8 @@ nominal network and strict TPF infeasibility on the overloaded network:
 
 Anchored to `arXiv:2110.11244` (`arXiv:2110.11244`, `v1`):
 
-- `Introduction.tex` (``): unbalanced 4-bus three-phase network model with
-  nodal infeasibility current sources.
+- `Introduction.tex`: unbalanced 4-bus three-phase network model with nodal infeasibility
+  current sources.
 - `Results.tex` (line 57): zero-slack TPIA equivalence on nominal feasible feeders vs. TPF
   infeasibility under increased load.
 
@@ -57,7 +57,7 @@ Anchored to `arXiv:2110.11244` (`arXiv:2110.11244`, `v1`):
 None.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Optimization
 open scoped Topology BigOperators Matrix
@@ -68,7 +68,7 @@ namespace Papers.arxiv_2110_11244
 
 /-- Grounded 4-bus tridiagonal chain conductance matrix
 `[[2, -1, 0, 0], [-1, 2, -1, 0], [0, -1, 2, -1], [0, 0, -1, 2]]`. -/
-def chainG : Matrix (Fin 4) (Fin 4) ℝ :=
+@[expose] def chainG : Matrix (Fin 4) (Fin 4) ℝ :=
   Matrix.of fun i j : Fin 4 ↦
     if i = j then 2 else if i.1 + 1 = j.1 ∨ j.1 + 1 = i.1 then -1 else 0
 
@@ -79,7 +79,7 @@ theorem chainG_def :
 
 /-- Unbalanced three-phase conductance matrix on `Fin 4 × ThreePhase` with distinct per-phase
 line conductances and symmetric cross-phase coupling between phases `B` and `C`. -/
-noncomputable def fourBusG : Matrix (Fin 4 × ThreePhase) (Fin 4 × ThreePhase) ℝ :=
+@[expose] noncomputable def fourBusG : Matrix (Fin 4 × ThreePhase) (Fin 4 × ThreePhase) ℝ :=
   Matrix.of fun p q : Fin 4 × ThreePhase ↦
     match p.2, q.2 with
     | .A, .A => chainG p.1 q.1
@@ -102,7 +102,7 @@ theorem fourBusG_def :
 
 /-- Unbalanced symmetric three-phase susceptance matrix on `Fin 4 × ThreePhase` with nonzero
 line susceptances and cross-phase coupling between phases `B` and `C`. -/
-noncomputable def fourBusB : Matrix (Fin 4 × ThreePhase) (Fin 4 × ThreePhase) ℝ :=
+@[expose] noncomputable def fourBusB : Matrix (Fin 4 × ThreePhase) (Fin 4 × ThreePhase) ℝ :=
   Matrix.of fun p q : Fin 4 × ThreePhase ↦
     match p.2, q.2 with
     | .B, .B => -(1 / 2 : ℝ) * chainG p.1 q.1
@@ -122,7 +122,7 @@ theorem fourBusB_def :
       | _, _ => 0 := rfl
 
 /-- Feasible unbalanced 4-bus three-phase `ACNetwork` admitting flat-voltage TPF dispatch. -/
-noncomputable def feasibleFourBusNet : ACNetwork (Fin 4 × ThreePhase) where
+@[expose] noncomputable def feasibleFourBusNet : ACNetwork (Fin 4 × ThreePhase) where
   conductance := fourBusG
   susceptance := fourBusB
   activePower := fun p ↦ match p.2 with
@@ -150,7 +150,7 @@ theorem feasibleFourBusNet_def :
 
 /-- Overloaded unbalanced 4-bus three-phase `ACNetwork` with heavy active demand `5 / 4` at
 bus `(0, .A)`, rendering TPF unconditionally infeasible. -/
-noncomputable def overloadedFourBusNet : ACNetwork (Fin 4 × ThreePhase) where
+@[expose] noncomputable def overloadedFourBusNet : ACNetwork (Fin 4 × ThreePhase) where
   conductance := fourBusG
   susceptance := fourBusB
   activePower := fun p ↦ match p.2 with
@@ -441,7 +441,7 @@ theorem overloadedFourBusNet_not_exists_isPQTPFSolution :
     ⟨vR, vI, overloadedFourBusNet.reactivePower, hsol⟩
 
 /-- Linear Green's-function weight `(4 - k) / 4` on the 4-bus chain. -/
-noncomputable def phaseAWeight (k : Fin 4) : ℝ := (4 - (k : ℝ)) / 4
+@[expose] noncomputable def phaseAWeight (k : Fin 4) : ℝ := (4 - (k : ℝ)) / 4
 
 /-- Definitional unfolding of `phaseAWeight`. -/
 theorem phaseAWeight_def (k : Fin 4) : phaseAWeight k = (4 - (k : ℝ)) / 4 := rfl

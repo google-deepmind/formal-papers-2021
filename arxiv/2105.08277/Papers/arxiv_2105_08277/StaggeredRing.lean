@@ -28,7 +28,7 @@ decomposition into two alternating caterpillar-bond multigraphs, the auxiliary r
 and `g_k`, the negative continued fraction and Binet-type closed-form identities of Theorem 1
 (``), the positive caterpillar-bond conversion of Remark (2), and explicit
 evaluations for `U_{2,3}^{(1,5)}`, Kekulé benzene `C_6H_6 = U_{3,1}^{(2,1)}`, and OEIS sequences
-from Sections 2–3 of Komatsu (`arXiv:2105.08277v1`), proved under standard Lean axioms.
+from Sections 2–3 of Komatsu (`arXiv:2105.08277v2`), proved under standard Lean axioms.
 
 ## Main declarations
 

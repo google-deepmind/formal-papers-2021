@@ -39,7 +39,7 @@ Lemma `lem:loc uniformity`, Lemma `lem:stepsize`, Theorem `thm:convergence`, Cor
    Lipschitz.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 open scoped InnerProductSpace Pointwise
@@ -72,7 +72,8 @@ lemma SatisfiesHypothesisH.continuousOn_gradient [MeasureSpace H] [CompleteSpace
     hH.contDiffOn_D.continuousOn_fderiv_of_isOpen hH.isOpen_D le_rfl
   exact (InnerProductSpace.toDual ℝ H).symm.continuous.comp_continuousOn hfderiv
 
-/-- Burke–Lin Equation `(13)`: `ρ_ε(x) := dist(0 | G_ε(x))`. -/
+/-- Burke–Lin Equation `(14)`: `ρ_ε(x) := dist(0 | G_ε(x))`. -/
+@[expose]
 noncomputable def rhoEps [CompleteSpace H] (f : H → ℝ) (D : Set H) (ε : ℝ) (x : H) : ℝ :=
   Metric.infDist 0 (gradHull f D ε x)
 
@@ -81,12 +82,14 @@ lemma rhoEps_def [CompleteSpace H] (f : H → ℝ) (D : Set H) (ε : ℝ) (x : H
 
 /-- Product sampling domain
 `\mathcal{D}_\epsilon^m(x) := \prod_{i=1}^m ((x + \epsilon \mathbb{B}) \cap \mathcal{D})`. -/
+@[expose]
 def sampleDomain (D : Set H) (m : ℕ) (ε : ℝ) (x : H) : Set (Fin m → H) :=
   Set.pi univ (fun _ : Fin m ↦ Metric.closedBall x ε ∩ D)
 
 /-- Approximate descent sample set
 `V_\epsilon(\bar{x}, x, \delta)`: tuples `(y^1, ..., y^m) ∈ \mathcal{D}_\epsilon^m(x)` with
 `dist(0 | conv{∇f(y^i)}_{i=1}^m) ≤ ρ_ε(x̄) + δ`. -/
+@[expose]
 noncomputable def approxDescentSet [CompleteSpace H] (f : H → ℝ) (D : Set H) (m : ℕ) (ε δ : ℝ)
     (xbar x : H) : Set (Fin m → H) :=
   {y ∈ sampleDomain D m ε x |
@@ -135,6 +138,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDim
 
 /-- Normalized Lebesgue uniform probability measure on the closed unit ball
 `Metric.closedBall (0 : H) 1`. -/
+@[expose]
 noncomputable def unitBallUniformMeasure [MeasureSpace H] :
     Measure (Metric.closedBall (0 : H) 1) :=
   (volume (Metric.closedBall (0 : H) 1))⁻¹ • (volume.comap Subtype.val)
@@ -159,6 +163,7 @@ instance instIsProbabilityMeasureUnitBallUniform [MeasureSpace H] [BorelSpace H]
 
 /-- Single-iteration independent uniform product probability measure on
 `Fin m → Metric.closedBall (0 : H) 1`. -/
+@[expose]
 noncomputable def stepSampleMeasure [MeasureSpace H] (m : ℕ) :
     Measure (Fin m → Metric.closedBall (0 : H) 1) :=
   Measure.pi (fun _ : Fin m ↦ unitBallUniformMeasure)
@@ -175,6 +180,7 @@ instance instIsProbabilityMeasureStepSample [MeasureSpace H] [BorelSpace H]
 
 /-- Canonical infinite product probability measure `ℙ` on the sequence space of unit-ball sample
 directions `ℕ → (Fin m → Metric.closedBall (0 : H) 1)`. -/
+@[expose]
 noncomputable def gsProductMeasure [MeasureSpace H] (m : ℕ) :
     Measure (ℕ → (Fin m → Metric.closedBall (0 : H) 1)) :=
   Measure.infinitePi (fun _ : ℕ ↦ stepSampleMeasure m)
@@ -189,7 +195,7 @@ instance instIsProbabilityMeasureGSProduct [MeasureSpace H] [BorelSpace H]
     IsProbabilityMeasure (gsProductMeasure (H := H) m) := by
   dsimp [gsProductMeasure]; infer_instance
 
-/-- **Remark 1** (`\label{rem}`, line 1366): when `f : H → ℝ` is differentiable at `x` with
+/-- **Remark 1** (Section 3, `main.tex` line 1366): when `f : H → ℝ` is differentiable at `x` with
 `gradient f x ≠ 0`, `g : H` satisfies `⟪g, gradient f x⟫_ℝ > 0` and `‖g‖ ^ 2 ≤ ⟪gradient f x, g⟫_ℝ`
 (as holds for the minimum-norm element `g^k` of a convex hull containing `gradient f x^k`),
 `d := -‖g‖⁻¹ • g`, and `β, γ ∈ (0, 1)`, the Armijo backtracking condition
@@ -251,23 +257,23 @@ structure GSRun (f : H → ℝ) (D : Set H) (P : GSParams H) where
   nu : ℕ → ℝ
   /-- Armijo stepsizes `t_k` (`0` on null steps). -/
   t : ℕ → ℝ
-  /-- Predicate recording that the algorithm has not terminated before iteration `k`. -/
-  active : ℕ → Prop
+  /-- Set of iteration indices `k` before which the algorithm has not terminated. -/
+  active : Set ℕ
   hx0 : x 0 ∈ D
   heps0 : eps 0 = P.eps0
   hnu0 : nu 0 = P.nu0
-  hactive0 : active 0
-  hsample_ball : ∀ k i, active k → sample k i ∈ Metric.closedBall (x k) (eps k)
-  hg_def : ∀ k, active k →
+  hactive0 : 0 ∈ active
+  hsample_ball : ∀ k i, k ∈ active → sample k i ∈ Metric.closedBall (x k) (eps k)
+  hg_def : ∀ k, k ∈ active →
     g k = projConvex (convexHull ℝ (insert (gradient f (x k))
       (range (fun i ↦ gradient f (sample k i))))) 0
-  hactive_succ : ∀ k, active (k + 1) ↔
-    active k ∧ (∀ i, sample k i ∈ D) ∧
+  hactive_succ : ∀ k, k + 1 ∈ active ↔
+    k ∈ active ∧ (∀ i, sample k i ∈ D) ∧
     ¬ (gradient f (x k) = 0 ∨ (‖g k‖ ≤ P.nuOpt ∧ eps k ≤ P.epsOpt))
-  hstep_null : ∀ k, active (k + 1) → ‖g k‖ ≤ nu k →
+  hstep_null : ∀ k, k + 1 ∈ active → ‖g k‖ ≤ nu k →
     nu (k + 1) = P.thetaNu * nu k ∧ eps (k + 1) = P.thetaEps * eps k ∧
     t k = 0 ∧ x (k + 1) = x k
-  hstep_armijo : ∀ k, active (k + 1) → nu k < ‖g k‖ →
+  hstep_armijo : ∀ k, k + 1 ∈ active → nu k < ‖g k‖ →
     nu (k + 1) = nu k ∧ eps (k + 1) = eps k ∧
     (∃ j : ℕ, t k = P.gamma ^ j ∧
       f (x k + t k • (-‖g k‖⁻¹ • g k)) < f (x k) - P.beta * t k * ‖g k‖ ∧
@@ -280,19 +286,20 @@ structure GSRun (f : H → ℝ) (D : Set H) (P : GSParams H) where
 
 /-- A `GSRun` is *driven by* `ω : ℕ → (Fin P.m → Metric.closedBall (0 : H) 1)` if at every
 active iteration `k`, the sampled points are `x^k + ε_k • ω(k, i)`. -/
+@[expose]
 def GSRun.DrivenBy {f : H → ℝ} {D : Set H} {P : GSParams H} (R : GSRun f D P)
     (ω : ℕ → (Fin P.m → Metric.closedBall (0 : H) 1)) : Prop :=
-  ∀ k i, R.active k → R.sample k i = R.x k + R.eps k • (ω k i).1
+  ∀ k i, k ∈ R.active → R.sample k i = R.x k + R.eps k • (ω k i).1
 
 lemma GSRun.eps_pos {f : H → ℝ} {D : Set H} {P : GSParams H} (R : GSRun f D P) :
-    ∀ k, R.active k → 0 < R.eps k := by
+    ∀ k, k ∈ R.active → 0 < R.eps k := by
   intro k
   induction k with
   | zero =>
     intro _; rw [R.heps0]; exact P.heps0_pos
   | succ k ih =>
     intro hact
-    have hact_k : R.active k := (R.hactive_succ k).1 hact |>.1
+    have hact_k : k ∈ R.active := (R.hactive_succ k).1 hact |>.1
     have heps_k := ih hact_k
     by_cases hle : ‖R.g k‖ ≤ R.nu k
     · rw [(R.hstep_null k hact hle).2.1]
@@ -302,13 +309,13 @@ lemma GSRun.eps_pos {f : H → ℝ} {D : Set H} {P : GSParams H} (R : GSRun f D 
       exact heps_k
 
 lemma GSRun.eps_le_eps0 {f : H → ℝ} {D : Set H} {P : GSParams H} (R : GSRun f D P) :
-    ∀ k, R.active k → R.eps k ≤ P.eps0 := by
+    ∀ k, k ∈ R.active → R.eps k ≤ P.eps0 := by
   intro k
   induction k with
   | zero => intro _; rw [R.heps0]
   | succ k ih =>
     intro hact
-    have hact_k : R.active k := (R.hactive_succ k).1 hact |>.1
+    have hact_k : k ∈ R.active := (R.hactive_succ k).1 hact |>.1
     have heps_k := ih hact_k
     by_cases hle : ‖R.g k‖ ≤ R.nu k
     · rw [(R.hstep_null k hact hle).2.1]
@@ -320,13 +327,13 @@ lemma GSRun.eps_le_eps0 {f : H → ℝ} {D : Set H} {P : GSParams H} (R : GSRun 
       exact heps_k
 
 lemma GSRun.nu_nonneg {f : H → ℝ} {D : Set H} {P : GSParams H} (R : GSRun f D P) :
-    ∀ k, R.active k → 0 ≤ R.nu k := by
+    ∀ k, k ∈ R.active → 0 ≤ R.nu k := by
   intro k
   induction k with
   | zero => intro _; rw [R.hnu0]; linarith [P.hnuOpt, P.hnu0]
   | succ k ih =>
     intro hact
-    have hact_k : R.active k := (R.hactive_succ k).1 hact |>.1
+    have hact_k : k ∈ R.active := (R.hactive_succ k).1 hact |>.1
     have hnu_k := ih hact_k
     by_cases hle : ‖R.g k‖ ≤ R.nu k
     · rw [(R.hstep_null k hact hle).1]
@@ -336,9 +343,9 @@ lemma GSRun.nu_nonneg {f : H → ℝ} {D : Set H} {P : GSParams H} (R : GSRun f 
       exact hnu_k
 
 lemma GSRun.nu_antitone {f : H → ℝ} {D : Set H} {P : GSParams H} (R : GSRun f D P) :
-    ∀ k, R.active (k + 1) → R.nu (k + 1) ≤ R.nu k := by
+    ∀ k, k + 1 ∈ R.active → R.nu (k + 1) ≤ R.nu k := by
   intro k hact
-  have hact_k : R.active k := (R.hactive_succ k).1 hact |>.1
+  have hact_k : k ∈ R.active := (R.hactive_succ k).1 hact |>.1
   by_cases hle : ‖R.g k‖ ≤ R.nu k
   · rw [(R.hstep_null k hact hle).1]
     exact mul_le_of_le_one_left (R.nu_nonneg k hact_k) P.hthetaNu.2
@@ -346,9 +353,9 @@ lemma GSRun.nu_antitone {f : H → ℝ} {D : Set H} {P : GSParams H} (R : GSRun 
     rw [(R.hstep_armijo k hact hle).1]
 
 lemma GSRun.eps_antitone {f : H → ℝ} {D : Set H} {P : GSParams H} (R : GSRun f D P) :
-    ∀ k, R.active (k + 1) → R.eps (k + 1) ≤ R.eps k := by
+    ∀ k, k + 1 ∈ R.active → R.eps (k + 1) ≤ R.eps k := by
   intro k hact
-  have hact_k : R.active k := (R.hactive_succ k).1 hact |>.1
+  have hact_k : k ∈ R.active := (R.hactive_succ k).1 hact |>.1
   by_cases hle : ‖R.g k‖ ≤ R.nu k
   · rw [(R.hstep_null k hact hle).2.1]
     exact mul_le_of_le_one_left (R.eps_pos k hact_k).le P.hthetaEps.2
@@ -356,20 +363,20 @@ lemma GSRun.eps_antitone {f : H → ℝ} {D : Set H} {P : GSParams H} (R : GSRun
     rw [(R.hstep_armijo k hact hle).2.1]
 
 lemma GSRun.x_mem_D {f : H → ℝ} {D : Set H} {P : GSParams H} (R : GSRun f D P) :
-    ∀ k, R.active k → R.x k ∈ D := by
+    ∀ k, k ∈ R.active → R.x k ∈ D := by
   intro k
   induction k with
   | zero => intro _; exact R.hx0
   | succ k ih =>
     intro hact
-    have hact_k : R.active k := (R.hactive_succ k).1 hact |>.1
+    have hact_k : k ∈ R.active := (R.hactive_succ k).1 hact |>.1
     by_cases hle : ‖R.g k‖ ≤ R.nu k
     · rw [(R.hstep_null k hact hle).2.2.2]; exact ih hact_k
     · push Not at hle
       exact (R.hstep_armijo k hact hle).2.2.2.1
 
 lemma GSRun.descent_and_step_bound {f : H → ℝ} {D : Set H} {P : GSParams H}
-    (R : GSRun f D P) (k : ℕ) (hact : R.active (k + 1)) :
+    (R : GSRun f D P) (k : ℕ) (hact : k + 1 ∈ R.active) :
     f (R.x (k + 1)) ≤ f (R.x k) - P.beta * R.t k * ‖R.g k‖ ∧
     ‖R.x (k + 1) - R.x k‖ ≤ 2 * R.t k ∧ 0 ≤ R.t k := by
   by_cases hle : ‖R.g k‖ ≤ R.nu k
@@ -381,7 +388,7 @@ lemma GSRun.descent_and_step_bound {f : H → ℝ} {D : Set H} {P : GSParams H}
     have htj_nn : 0 ≤ R.t k := by rw [htj]; exact pow_nonneg P.hgamma.1.le j
     have hg_ne : R.g k ≠ 0 := by
       intro hg0
-      have hact_k : R.active k := (R.hactive_succ k).1 hact |>.1
+      have hact_k : k ∈ R.active := (R.hactive_succ k).1 hact |>.1
       have hnn := R.nu_nonneg k hact_k
       rw [hg0, norm_zero] at hle
       linarith
@@ -832,9 +839,11 @@ theorem exists_stepsize_lower_bound [MeasureSpace H] [BorelSpace H]
       IsOpen Vbar ∧ Vbar.Nonempty ∧
       (∀ x ∈ Metric.ball xbar τ, Vbar ⊆ approxDescentSet f D m ε δ xbar x) ∧
       ∀ x ∈ Metric.ball xbar τ, ∀ y ∈ Vbar,
-        let g := projConvex (convexHull ℝ (range (fun i ↦ gradient f (y i)))) 0
         ∃ j : ℕ, min 1 (γ * ε / 3) ≤ γ ^ j ∧
-          f (x + (γ ^ j) • (-‖g‖⁻¹ • g)) < f x - β * (γ ^ j) * ‖g‖ := by
+          f (x + (γ ^ j) • (-‖projConvex (convexHull ℝ (range (fun i ↦ gradient f (y i)))) 0‖⁻¹ •
+            projConvex (convexHull ℝ (range (fun i ↦ gradient f (y i)))) 0)) <
+            f x - β * (γ ^ j) *
+              ‖projConvex (convexHull ℝ (range (fun i ↦ gradient f (y i)))) 0‖ := by
   obtain ⟨η, hη, hη_prop⟩ := exists_gradHull_delta_of_radius hH hf_ac hzero_not hne hint hβ
   refine ⟨η, hη, fun ε hε ↦ ?_⟩
   obtain ⟨δ, hδ, hzero_not_ε, hbd⟩ := hη_prop ε hε
@@ -848,7 +857,6 @@ theorem exists_stepsize_lower_bound [MeasureSpace H] [BorelSpace H]
     fun x hx ↦
       hV_sub x (Metric.ball_subset_ball ((min_le_left _ _).trans (half_le_self hτ₀.le)) hx),
     fun x hx y hy ↦ ?_⟩
-  dsimp only
   let Ghat : Set H := convexHull ℝ (range (fun i ↦ gradient f (y i)))
   have hm_pos : 0 < m := Nat.lt_of_lt_of_le (Nat.succ_pos _) hm
   have hGhat_ne : Ghat.Nonempty := ⟨gradient f (y (⟨0, hm_pos⟩ : Fin m)),

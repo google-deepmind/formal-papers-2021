@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amélie Lambert, "A tight compact
    quadratically constrained convex relaxation of the Optimal Power Flow problem",
-   arXiv:2105.00453, https://arxiv.org/abs/2105.00453. Original paper copyright (c) 2021 the
+   arXiv:2105.00453v1, https://arxiv.org/abs/2105.00453. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -27,15 +27,15 @@ import Mathlib.Tactic.Ring
 # Definitions for Compact Quadratically Constrained OPF Relaxations
 
 Core definitions and equational APIs for Amélie Lambert, *A tight compact quadratically
-constrained convex relaxation of the Optimal Power Flow problem* (`arXiv:2105.00453`), placed in
+constrained convex relaxation of the Optimal Power Flow problem* (`arXiv:2105.00453v1`), placed in
 `namespace Papers.arxiv_2105_00453`:
 
-1. **Problem data & `(OPF)` (`\label{real_eq_g}`–`\label{setR}`)**: `OPFProblem`, `diagR`,
-   `diagI`, `activeFlow`, `reactiveFlow`, `opfObjective`, `IsOPFFeasible`, `opfOptVal`.
-2. **Compact representation & Section 2–3 formulations (`\label{compact_ineg_1}`–`\label{setMC}`)**:
-   `quadMat`, `linVec`, `rhsVal`, `lambdaMinPos`, `lambdaMinNeg`, `compactIneqOne`,
-   `compactIneqTwo`, `paramObj`, `IsOPFFamilyFeasible`, `opfFamilyOptVal`, `InOPFMcCormick`,
-   `IsRelaxedOPFFeasible`, `relaxedOPFOptVal`.
+1. **Problem data & `(OPF)` (Eqs. (1)–(8))**: `OPFProblem`, `diagR`, `diagI`, `activeFlow`,
+   `reactiveFlow`, `opfObjective`, `IsOPFFeasible`, `opfOptVal`.
+2. **Compact representation & Section 2–3 formulations (Eqs. (28)–(31))**: `quadMat`, `linVec`,
+   `rhsVal`, `lambdaMinPos`, `lambdaMinNeg`, `compactIneqOne`, `compactIneqTwo`, `paramObj`,
+   `IsOPFFamilyFeasible`, `opfFamilyOptVal`, `InOPFMcCormick`, `IsRelaxedOPFFeasible`,
+   `relaxedOPFOptVal`.
 3. **Best relaxation, rank SDP & dual (`(P)`, `(SDP)`, `(D)`)**: `IsBestRelaxParamFeasible`,
    `bestRelaxOptVal`, `liftYBlock`, `sdpObjective`, `IsSDPFeasible`, `sdpOptVal`,
    `HasSDPPrimalSlater`, `OPFDualVars`, `dualBlockMatrix`, `IsSDPDualFeasible`,
@@ -349,7 +349,7 @@ private lemma OPFProblem.quadMat_def (P : OPFProblem Ng Nd) (r : Constr Ng Nd) :
 /-- Symmetry of `P.quadMat r`. -/
 theorem OPFProblem.isSymm_quadMat (P : OPFProblem Ng Nd) (r : Constr Ng Nd) :
     (P.quadMat r).IsSymm := by
-  rw [OPFProblem.quadMat_def, Matrix.IsSymm, Matrix.transpose_smul, Matrix.transpose_add,
+  rw [P.quadMat_def r, Matrix.IsSymm, Matrix.transpose_smul, Matrix.transpose_add,
     Matrix.transpose_transpose, add_comm]
 
 /-- Hermitianness of `P.quadMat r`. -/
@@ -917,7 +917,7 @@ theorem OPFProblem.paramObj_symm_eq (P : OPFProblem Ng Nd) (φ : Constr Ng Nd �
         ∑ b : Bus Ng Nd, γ b * (x (Sum.inl b) ^ 2 + x (Sum.inr b) ^ 2 -
           z (Sum.inl b) - z (Sum.inr b)) := by
   classical
-  rw [OPFProblem.paramObj_def, diagMatrix_eq_diagonal, Matrix.symmTraceInner_add_left,
+  rw [P.paramObj_def, diagMatrix_eq_diagonal, Matrix.symmTraceInner_add_left,
     Matrix.symmTraceInner_sum_left, symmTraceInner_vecMulVec (Matrix.isSymm_diagonal _)]
   simp only [Matrix.symmTraceInner_smul_left]
   have hdiag : x ⬝ᵥ (Matrix.diagonal (Sum.elim γ γ) *ᵥ x) =
@@ -1008,7 +1008,7 @@ lemma OPFProblem.mcUpper_def (P : OPFProblem Ng Nd) (k : XVar Ng Nd) :
 lemma OPFProblem.mcLower_mul_mcUpper (P : OPFProblem Ng Nd) (k : XVar Ng Nd)
     (hv : 0 ≤ P.vMax (busOfXVar k)) :
     -(P.mcLower k * P.mcUpper k) = P.vMax (busOfXVar k) := by
-  rw [OPFProblem.mcLower_def, OPFProblem.mcUpper_def, neg_mul, neg_neg, Real.mul_self_sqrt hv]
+  rw [P.mcLower_def, P.mcUpper_def, neg_mul, neg_neg, Real.mul_self_sqrt hv]
 
 /-- McCormick convex envelope set `D` (`CompactRelaxationsOfOPF.tex:343-346`) defined via
 `Optimization.IsQuadEnvelope`. -/
@@ -1115,9 +1115,8 @@ noncomputable def OPFProblem.bestRelaxOptVal (P : OPFProblem Ng Nd) : EReal :=
   sSup {v : EReal | ∃ φ γ', P.IsBestRelaxParamFeasible φ γ' ∧ P.relaxedOPFOptVal φ γ' = v}
 
 lemma OPFProblem.bestRelaxOptVal_def (P : OPFProblem Ng Nd) :
-    P.bestRelaxOptVal =
-      sSup {v : EReal | ∃ φ γ', P.IsBestRelaxParamFeasible φ γ' ∧ P.relaxedOPFOptVal φ γ' = v} := by
-  rfl
+    P.bestRelaxOptVal = sSup {v : EReal |
+      ∃ φ γ', P.IsBestRelaxParamFeasible φ γ' ∧ P.relaxedOPFOptVal φ γ' = v} := by rfl
 
 theorem OPFProblem.relaxedOPFOptVal_le_bestRelaxOptVal {P : OPFProblem Ng Nd}
     {φ : Constr Ng Nd → ℝ} {γ' : XVar Ng Nd → ℝ} (h : P.IsBestRelaxParamFeasible φ γ') :
@@ -1364,8 +1363,7 @@ noncomputable def OPFProblem.dualLinSlack (P : OPFProblem Ng Nd) (d : OPFDualVar
 
 lemma OPFProblem.dualLinSlack_def (P : OPFProblem Ng Nd) (d : OPFDualVars Ng Nd) :
     P.dualLinSlack d =
-      P.costVec + d.thetaBar - d.thetaUnderline + ∑ r : Constr Ng Nd, d.phi r • P.linVec r := by
-  rfl
+      P.costVec + d.thetaBar - d.thetaUnderline + ∑ r : Constr Ng Nd, d.phi r • P.linVec r := by rfl
 
 @[simp, grind =] lemma OPFProblem.dualLinSlack_apply (P : OPFProblem Ng Nd)
     (d : OPFDualVars Ng Nd) (k : YVar Ng) :
@@ -1406,8 +1404,7 @@ noncomputable def OPFProblem.dualBotBlock (P : OPFProblem Ng Nd) (d : OPFDualVar
   ∑ r : Constr Ng Nd, d.phi r • P.quadMat r + diagMatrix d.gammaPrime
 
 lemma OPFProblem.dualBotBlock_def (P : OPFProblem Ng Nd) (d : OPFDualVars Ng Nd) :
-    P.dualBotBlock d = ∑ r : Constr Ng Nd, d.phi r • P.quadMat r + diagMatrix d.gammaPrime := by
-  rfl
+    P.dualBotBlock d = ∑ r : Constr Ng Nd, d.phi r • P.quadMat r + diagMatrix d.gammaPrime := by rfl
 
 /-- Full symmetric LMI block matrix `W` of dual `(D)` (`CompactRelaxationsOfOPF.tex:461-465`). -/
 noncomputable def OPFProblem.dualBlockMatrix (P : OPFProblem Ng Nd) (d : OPFDualVars Ng Nd) :

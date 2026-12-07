@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the algebraic vector-addition protocol and base-$q$ digit/carry calculus
 from Section 2 of Linial and Shraibman ("Larger Corner-Free Sets from Better NOF Exactly-$N$
-Protocols", `arXiv:2102.00421v1`) under standard Lean axioms:
+Protocols", `arXiv:2102.00421v2`) under standard Lean axioms:
 
 1. **Binary encoding of bounded integers**: `encodeNatBits` and `decodeNatBits` provide an explicit
    $b$-bit blackboard encoding and decoding for natural numbers below $2^b$.

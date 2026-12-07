@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Paul Dommel and Alois Pichler, "Foundations of Multistage Stochastic Programming",
-arXiv:2102.07464 (v1), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
+arXiv:2102.07464 (v2), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -18,7 +18,7 @@ import Papers.arxiv_2102_07464.ConditionalEssInf
 
 This module formalizes Section 4.3 (initial value identity Eq. (4.9), Theorem 4.9,
 Corollary 4.11, and Remark 4.12) of Paul Dommel and Alois Pichler, *Foundations of Multistage
-Stochastic Programming* (`arXiv:2102.07464v1`).
+Stochastic Programming* (`arXiv:2102.07464v2`).
 
 ## Main declarations
 
@@ -35,7 +35,7 @@ Stochastic Programming* (`arXiv:2102.07464v1`).
 
 ## Source correspondence
 
-Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v1`,
+Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v2`,
 Section 4.3):
 
 - Eq. (4.9): `integral_valueProcessBig_zero_le_multistageFunctionalOptVal`,

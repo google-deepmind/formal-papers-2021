@@ -556,19 +556,18 @@ def paperG (P : LinearPlant) (st : AoiState P.v) (t : Fin (P.v + 2) → ℕ)
 lemma paperG_def (P : LinearPlant) (st : AoiState P.v) (t : Fin (P.v + 2) → ℕ)
     (w : ℕ → Fin P.n → ℝ) (m δ₁ δ₂ : ℕ) : paperG P st t w m δ₁ δ₂ =
     (P.phi ^ etaSum st 0 m) *ᵥ
-      ∑ i ∈ Finset.Ico δ₁ δ₂, (P.A ^ (tsAt t m - 1 - i)) *ᵥ w i := by
-  unfold paperG; rfl
+      ∑ i ∈ Finset.Ico δ₁ δ₂, (P.A ^ (tsAt t m - 1 - i)) *ᵥ w i := by rfl
 
 @[simp, grind =]
 lemma paperG_self (P : LinearPlant) (st : AoiState P.v) (t : Fin (P.v + 2) → ℕ)
     (w : ℕ → Fin P.n → ℝ) (m δ : ℕ) : paperG P st t w m δ δ = 0 := by
-  rw [paperG_def, Finset.Ico_self, Finset.sum_empty, mulVec_zero]
+  rw [paperG_def P st, Finset.Ico_self, Finset.sum_empty, mulVec_zero]
 
 /-- Additivity of `paperG` over contiguous time intervals. -/
 theorem G_additivity (P : LinearPlant) (st : AoiState P.v) (t : Fin (P.v + 2) → ℕ)
     (w : ℕ → Fin P.n → ℝ) (m : ℕ) {δ₁ δ₂ δ₃ : ℕ} (h12 : δ₁ ≤ δ₂) (h23 : δ₂ ≤ δ₃) :
     paperG P st t w m δ₁ δ₂ + paperG P st t w m δ₂ δ₃ = paperG P st t w m δ₁ δ₃ := by
-  rw [paperG_def, paperG_def, paperG_def, ← mulVec_add,
+  rw [paperG_def P st, paperG_def P st, paperG_def P st, ← mulVec_add,
     Finset.sum_Ico_consecutive _ h12 h23]
 
 /-- Auxiliary disturbance remainder $\mathbf{R}$ from Appendix B (line 1113). -/
@@ -583,8 +582,7 @@ lemma paperR_def (P : LinearPlant) (st : AoiState P.v) (t : Fin (P.v + 2) → �
     paperR P st t s w = ∑ j ∈ Finset.Icc 1 P.v,
       (paperG P st t w (j - 1) (tsAt t j) (tsAt t (j - 1)) +
         paperG P st t w (j - 1) (tsAt s j) (tsAt t j) -
-        paperG P st t w j (tsAt s j) (tsAt t j)) := by
-  unfold paperR; rfl
+        paperG P st t w j (tsAt s j) (tsAt t j)) := by rfl
 
 /-- First backward expansion of $\mathbf{x}_k$ into $\mathbf{w}' + \mathbf{e}'$
 (Section IV-B, `Manuscript.tex:541–551`). -/

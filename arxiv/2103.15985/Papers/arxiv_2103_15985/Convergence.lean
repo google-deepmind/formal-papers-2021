@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Youhei Akimoto, "Saddle Point Optimization
-   with Approximate Minimization Oracle", arXiv:2103.15985 (v1),
+   with Approximate Minimization Oracle", arXiv:2103.15985 (v2),
    https://arxiv.org/abs/2103.15985, DOI: https://doi.org/10.1145/3449639.3459266. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -22,7 +22,7 @@ import Mathlib.Topology.Instances.Matrix
 
 This module proves the global and local linear convergence theorems (Theorems 4.1 and 4.2,
 `gecco.tex:401-469`) from Youhei Akimoto, *Saddle Point Optimization
-with Approximate Minimization Oracle* (`arXiv:2103.15985v1`), including both the repaired
+with Approximate Minimization Oracle* (`arXiv:2103.15985v2`), including both the repaired
 approximate-oracle rates (`thm_glc_repaired`, `thm_llc_repaired`) and the exact-oracle
 specializations matching the literal paper statements (`thm_glc_exact_oracle`,
 `thm_llc_exact_oracle`).

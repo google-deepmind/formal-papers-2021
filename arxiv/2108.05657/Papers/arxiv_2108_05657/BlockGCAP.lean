@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhi Gu, Zhengchun Zhou, Avik Ranjan
    Adhikary, Yanghe Feng, Pingzhi Fan, "New Constructions of Golay Complementary Pair/Array with
-   Large Zero Correlation Zone", arXiv:2108.05657 (v1), https://arxiv.org/abs/2108.05657.
+   Large Zero Correlation Zone", arXiv:2108.05657 (v2), https://arxiv.org/abs/2108.05657.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2108_05657.HorizGCAP
 # Two-Dimensional `(4s₁) × (4s₂)` GCAPs with ZCZ `(s₁ + 1) × (s₂ + 1)` (Theorem 3)
 
 This module proves Theorem 3 (`GCAP_Gu_Zhi_Avik_zhou.tex:624-626`) of Gu, Zhou, Adhikary, Feng,
-and Fan (`arXiv:2108.05657v1`), establishing that the `(4 * s₁) × (4 * s₂)` block array pair
+and Fan (`arXiv:2108.05657v2`), establishing that the `(4 * s₁) × (4 * s₂)` block array pair
 `(P, Q)` built via Construction 3 (``) from a Golay complementary
 array pair `(A, B)` of size `s₁ × s₂` (`s₁, s₂ ≥ 1`) and any Golay array mate `(C, D)` of
 `(A, B)` is a Golay complementary array pair with rectangular two-dimensional periodic zero
@@ -42,7 +42,7 @@ correlation zone `(s₁ + 1) × (s₂ + 1)`.
 
 ## Source correspondence
 
-* `GCAP_Gu_Zhi_Avik_zhou.tex` (`arXiv:2108.05657v1`):
+* `GCAP_Gu_Zhi_Avik_zhou.tex` (`arXiv:2108.05657v2`):
   - Section 4, `` and Theorem 3 (lines 600–629):
     `isGolayComplementaryArrayPair_arrayBlockZCZ`,
     `isGolayComplementaryArrayPairRectZCZ_arrayBlockZCZ`.

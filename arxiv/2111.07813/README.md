@@ -1,12 +1,14 @@
 # Remarks on Fixed Point Assertions in Digital Topology, 5
 
-Lean 4 formalization of Laurence Boxer, *Remarks on Fixed Point Assertions in Digital Topology, 5* (`arXiv:2111.07813v1`, accepted for *Applied General Topology*), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Laurence Boxer, *Remarks on Fixed Point Assertions in Digital Topology, 5* (`arXiv:2111.07813v3`, accepted for *Applied General Topology*), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
 ### 1. Point of Coincidence vs. Coincidence Point in Theorem 4.2 (``)
 
-- **Source location**: `4-4-22notInAGTformat.tex` (`arXiv:2111.07813v1`), Section 4.1, Theorem 4.2 (``, lines 910–919) and proof (lines 969–973).
+- **Source location**: `4-4-22notInAGTformat.tex` (`arXiv:2111.07813v3`), Section 4.1, Theorem 4.2 (``, lines 910–919) and proof (lines 969–973).
 - **Note**: In Theorem 4.2, Boxer proves that any mappings $G, H : N \to X$ and $P, Q : N \to N$ satisfying the hypotheses of Theorem 3.1 of Barve, Kabir, and Daheriya (2019) satisfy $P(x) = Q(y)$ for all $x, y \in N$ and $G(x) = P(x) = Q(x) = H(x)$ for all $x \in N$, so all four maps coincide and take a single constant value $z_0 \in X$ across the nonempty set $N$. The theorem statement then concludes that $(P, G)$ and $(Q, H)$ have a unique common *point of coincidence* if and only if $N$ consists of a single point.
   - Under standard fixed-point terminology, $z \in X$ is a *point of coincidence* of $(P, G)$ if $z = P(x) = G(x)$ for some $x \in N$, whereas $x \in N$ is a *coincidence point* if $P(x) = G(x)$.
   - Because $P, Q, G, H$ all send every point of the nonempty set $N$ to the same element $z_0 \in X$, the pairs $(P, G)$ and $(Q, H)$ **always** have a unique common *point of coincidence* $z_0 \in X$ regardless of the cardinality of $N$. What holds if and only if $N$ is a singleton is uniqueness of the common *coincidence point* $x \in N$ (since every point of $N$ is a coincidence point).
@@ -21,14 +23,14 @@ Lean 4 formalization of Laurence Boxer, *Remarks on Fixed Point Assertions in Di
 - **Title**: *Remarks on Fixed Point Assertions in Digital Topology, 5*
 - **Author(s)**: Laurence Boxer
 - **Copyright**: Copyright © 2021 Laurence Boxer (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.07813 (`arXiv:2111.07813v1`); arXiv math.GT
+- **Source**: https://arxiv.org/abs/2111.07813 (`arXiv:2111.07813v3`); arXiv math.GT
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Scope
 
-This formalization covers all definitions, theorems, proof analyses, and counterexamples in the compiled manuscript `4-4-22notInAGTformat.tex` (`arXiv:2111.07813v1`, excluding `\begin{comment}` blocks) together with the 15 quoted definitions, examples, and assertions embedded as figures in the paper, reusing canonical carriers and contraction theorems from `PaperLib`:
+This formalization covers all definitions, theorems, proof analyses, and counterexamples in the compiled manuscript `4-4-22notInAGTformat.tex` (`arXiv:2111.07813v3`, excluding `\begin{comment}` blocks) together with the 15 quoted definitions, examples, and assertions embedded as figures in the paper, reusing canonical carriers and contraction theorems from `PaperLib`:
 
 1. **Digital images and digital metric spaces** (`Preliminaries.lean`): reuses `SimpleGraph.DigitalImage`, `Combinatorics.Grid.cuAdj`, `Combinatorics.Grid.cuAdjGraph`, `Combinatorics.Grid.intInterval`, and `SimpleGraph.IsDigitalContinuous` (`PaperLib.Combinatorics.DigitalTopology.Basic`); defines `DigitalMetricSpace` and `DigitalMetricSpace.ofDigitalImage`, canonical `ℓ_p` metrics (`lpLatticeMetric`, `euclideanLatticeMetric`, `1 ≤ p ≤ ∞`) on `ℤ^n`, completeness and closedness of any subset `X ⊆ ℤ^n` (`lpLattice_completeSpace`, `lpLattice_isClosed`), and attainment of the minimum positive `ℓ_p` distance on any subset `X ⊆ ℤ^n` with at least two distinct points (`exists_min_pos_lpLattice_dist`).
 2. **Contraction assertions in Jyoti and Rani (2018)** (`Contractions.lean`, Section 3, Figures 1–8):

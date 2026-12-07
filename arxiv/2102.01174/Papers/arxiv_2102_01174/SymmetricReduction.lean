@@ -20,7 +20,7 @@ import Mathlib.Tactic.Ring
 # Projection Reduction and Symmetry Lemma (Section IV.A and Appendix A)
 
 Formalizes Section IV.A (Steps 1–2) and Appendix A (Lemma 1) of Dogan, Ezzeldin, and Fragouli,
-*On optimal relay placement in directional networks* (`arXiv:2102.01174v1`).
+*On optimal relay placement in directional networks* (`arXiv:2102.01174v2`).
 
 ## Main definitions
 - `ValidTwoRelayPos`: validity predicate stating that the source, destination, and two relays

@@ -1,5 +1,7 @@
 # Universal Consistency of Deep Convolutional Neural Networks (`arXiv:2106.12498`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical theory in Shao-Bo Lin, Kaidong Wang, Yao Wang, and Ding-Xuan Zhou, *Universal Consistency of Deep Convolutional Neural Networks* (`arXiv:2106.12498`, *IEEE Transactions on Information Theory*, 2022). All results are proved completely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of the mathematical theory in Shao-Bo Lin, Kaidong Wang, Ya
 - **Title**: *Universal Consistency of Deep Convolutional Neural Networks*
 - **Author(s)**: Shao-Bo Lin, Kaidong Wang, Yao Wang, Ding-Xuan Zhou
 - **Copyright**: Copyright © 2022 Shao-Bo Lin, Kaidong Wang, Yao Wang, Ding-Xuan Zhou (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.12498 (`arXiv:2106.12498`); DOI: https://doi.org/10.1109/tit.2022.3151753; IEEE Transactions on Information Theory (Rank #113)
+- **Source**: https://arxiv.org/abs/2106.12498 (`arXiv:2106.12498v1`); DOI: https://doi.org/10.1109/tit.2022.3151753; IEEE Transactions on Information Theory (Rank #113)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

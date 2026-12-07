@@ -1,7 +1,7 @@
 module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Ashwin Nayak, "Deterministic Algorithms for the Hidden Subgroup Problem", arXiv:2104.14436 (v1),
+Ashwin Nayak, "Deterministic Algorithms for the Hidden Subgroup Problem", arXiv:2104.14436 (v3),
 https://arxiv.org/abs/2104.14436 (DOI: 10.26421/QIC22.9-10-3). Original paper copyright (c)
 2021-2022 the author, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -16,10 +16,10 @@ import Mathlib.Data.Finset.Powerset
 import Mathlib.Tactic.FinCases
 
 /-!
-# Deterministic Complexity of the Simon Problem (`arXiv:2104.14436v1`)
+# Deterministic Complexity of the Simon Problem (`arXiv:2104.14436v3`)
 
 This module formalizes Section 2 (Theorem 2.1, ``, and Equations (2.1)--(2.2))
-of Ashwin Nayak, *"Deterministic Algorithms for the Hidden Subgroup Problem"*, `arXiv:2104.14436v1`
+of Ashwin Nayak, *"Deterministic Algorithms for the Hidden Subgroup Problem"*, `arXiv:2104.14436v3`
 (`main.tex`), establishing tight upper and lower bounds for the
 deterministic query complexity of Simon's problem over `(Fin k → ZMod 2) → S`.
 

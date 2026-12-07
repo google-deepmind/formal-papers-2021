@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Donniell E. Fishkind, Felix Parker,
    Hamilton Sawczuk, Lingyao Meng, Eric Bridgeford, Avanti Athreya, Carey E. Priebe, Vince
    Lyzinski, "The Phantom Alignment Strength Conjecture: Practical use of graph matching
-   alignment strength to indicate a meaningful graph match", arXiv:2103.00624v1,
+   alignment strength to indicate a meaningful graph match", arXiv:2103.00624v2,
    https://arxiv.org/abs/2103.00624, DOI: https://doi.org/10.1007/s41109-021-00398-z. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -29,7 +29,7 @@ matchability threshold theorem of Vince Lyzinski, Donniell E. Fishkind, and Care
 as formulated in terms of total correlation $\varrho_T$ in Section 5.3 (`\label{sec:comp}`) of
 Donniell E. Fishkind, Felix Parker, Hamilton Sawczuk, Lingyao Meng, Eric Bridgeford, Avanti Athreya,
 Carey Priebe, and Vince Lyzinski, *"The Phantom Alignment Strength Conjecture: Practical use of
-graph matching alignment strength to indicate a meaningful graph match"* (`arXiv:2103.00624v1`):
+graph matching alignment strength to indicate a meaningful graph match"* (`arXiv:2103.00624v2`):
 
 1. **Threshold constants** (`Papers.«arxiv-2103.00624».matchabilityUpperConst`,
    `Papers.«arxiv-2103.00624».matchabilityLowerConst`): explicit positive constants
@@ -72,7 +72,7 @@ graph matching alignment strength to indicate a meaningful graph match"* (`arXiv
 
 ## Source correspondence
 
-`manuscript.tex` (`arXiv:2103.00624v1`, `\label{sec:comp}`,
+`manuscript.tex` (`arXiv:2103.00624v2`, `\label{sec:comp}`,
 Section 5.3, lines 978–990):
 - Theoretical matchability threshold theorem for unseeded ($s = 0$) correlated Erdős–Rényi random
   graphs in terms of total correlation $\varrho_T = \varrho_e$:
@@ -1254,7 +1254,7 @@ section CombinedAndWitnesses
 universe u v
 
 /-- **Correlated Erdős–Rényi theoretical matchability threshold theorem** (Lyzinski, Fishkind, and
-Priebe 2014; Section 5.3 of `arXiv:2103.00624v1`): for any fixed edge probability $p \in (0, 1)$,
+Priebe 2014; Section 5.3 of `arXiv:2103.00624v2`): for any fixed edge probability $p \in (0, 1)$,
 there exist positive real constants $c_1, c_2 > 0$ such that on any probability space carrying a
 sequence of $n$-vertex correlated Erdős–Rényi random graphs ($s = 0$ seeds, ground truth
 `Equiv.refl (V n)`):

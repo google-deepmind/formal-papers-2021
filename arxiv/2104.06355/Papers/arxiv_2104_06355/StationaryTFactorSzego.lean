@@ -16,6 +16,8 @@ public import Papers.arxiv_2104_06355.ToeplitzSzegoBridge
 
 import PaperLib.Analysis.Matrix.LogDet
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import TauCeti.Analysis.Matrix.Sqrt
+import Papers.arxiv_2104_06355.StationaryTFactorSzegoHelpers
 
 /-!
 # Unconditional `tFactor` Szegő Limit and `L¹`-Lipschitz Stability for `arXiv:2104.06355v1`
@@ -23,12 +25,14 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 This module establishes:
 
 * **Unconditional `tFactor` Szegő asymptotics** (`tendsto_log_tFactor_realToeplitzSymbol_div_n`):
-  for even integrable power spectral densities `0 < m_S ≤ f_S ≤ M_S` and `0 ≤ m_K ≤ f_K ≤ M_K`
-  on `[-π, π]`,
+  for nonnegative even integrable power spectral densities `f_S, f_K` on `[-π, π]`,
   `n⁻¹ ln tFactor (T_n(f_S)) (T_n(f_K)) → (2 * π)⁻¹ * stationaryFFactor f_S f_K`
-  without assuming Toeplitz commutativity.
-* **Parseval-trace identity and five `L¹`-Lipschitz bounds**:
-  `abs_log_det_realToeplitzSymbol_sub_le`, `abs_log_tFactor_realToeplitzSymbol_sub_le`,
+  without assuming Toeplitz commutativity or upper/positive-lower spectral bounds.
+* **Parseval-trace identity and `L¹`-Lipschitz bounds**:
+  `abs_log_det_realToeplitzSymbol_sub_le`,
+  `abs_log_tFactor_realToeplitzSymbol_sub_le_right`,
+  `abs_log_tFactor_realToeplitzSymbol_sub_le_left`,
+  `abs_log_tFactor_realToeplitzSymbol_sub_le`,
   `abs_two_mul_klDivOne_realToeplitzSymbol_sub_le`, `abs_stationaryFFactor_sub_le`, and
   `abs_integral_klScalarDiv_sub_le`.
 -/
@@ -42,379 +46,7 @@ open scoped BigOperators Matrix MatrixOrder RealInnerProductSpace Topology
 
 namespace Papers.arxiv_2104_06355
 
-private lemma neg_pi_le_pi_sf : -Real.pi ≤ Real.pi := by linarith [Real.pi_pos]
-
-private lemma integrableOn_log_Icc_of_bounds {g : ℝ → ℝ} {a b : ℝ} (ha : 0 < a)
-    (hg : IntegrableOn g (Set.Icc (-Real.pi) Real.pi) volume)
-    (hbnd : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, g ω ∈ Set.Icc a b) :
-    IntegrableOn (fun ω ↦ Real.log (g ω)) (Set.Icc (-Real.pi) Real.pi) volume := by
-  have : IsFiniteMeasure (volume.restrict (Set.Icc (-Real.pi) Real.pi)) := ⟨by simp⟩
-  have hmeas : AEStronglyMeasurable (fun ω ↦ Real.log (g ω))
-      (volume.restrict (Set.Icc (-Real.pi) Real.pi)) :=
-    AEMeasurable.aestronglyMeasurable (Real.measurable_log.comp_aemeasurable hg.aemeasurable)
-  refine Integrable.of_bound hmeas (max |Real.log a| |Real.log b|) ?_
-  refine ae_restrict_of_forall_mem measurableSet_Icc fun ω hω ↦ ?_
-  have hmem := hbnd ω hω
-  have hlow : Real.log a ≤ Real.log (g ω) := Real.log_le_log ha hmem.1
-  have hupp : Real.log (g ω) ≤ Real.log b :=
-    Real.log_le_log (ha.trans_le hmem.1) hmem.2
-  rw [Real.norm_eq_abs, abs_le]
-  exact ⟨by linarith [neg_abs_le (Real.log a), le_max_left |Real.log a| |Real.log b|],
-    by linarith [le_abs_self (Real.log b), le_max_right |Real.log a| |Real.log b|]⟩
-
-/-- **Unconditional `tFactor` Szegő limit**: without assuming Toeplitz commutativity,
-`n⁻¹ ln tFactor (T_n(f_S)) (T_n(f_K)) → (2 * π)⁻¹ * stationaryFFactor f_S f_K`. -/
-theorem tendsto_log_tFactor_realToeplitzSymbol_div_n {fS fK : ℝ → ℝ}
-    {mS MS mK MK : ℝ} (hmS : 0 < mS) (hmSK : mS ≤ MS) (hmK : 0 ≤ mK)
-    (hfS : IntegrableOn fS (Set.Icc (-Real.pi) Real.pi) volume)
-    (hevenS : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fS (-ω) = fS ω)
-    (hbndS : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fS ω ∈ Set.Icc mS MS)
-    (hfK : IntegrableOn fK (Set.Icc (-Real.pi) Real.pi) volume)
-    (hevenK : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fK (-ω) = fK ω)
-    (hbndK : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fK ω ∈ Set.Icc mK MK) :
-    Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ *
-        Real.log (tFactor (Matrix.realToeplitzSymbol n fS) (Matrix.realToeplitzSymbol n fK)))
-      atTop (𝓝 ((2 * Real.pi)⁻¹ * stationaryFFactor fS fK)) := by
-  have hS_pd (n : ℕ) : (Matrix.realToeplitzSymbol n fS).PosDef :=
-    posDef_realToeplitzSymbol_of_bounds hmS hfS hbndS
-  let B : ∀ n, Matrix (Fin n) (Fin n) ℝ := fun n ↦
-    (Matrix.realToeplitzSymbol n fS)⁻¹ + (2 : ℝ) • 1 + Matrix.realToeplitzSymbol n fK
-  have hB_herm (n : ℕ) : (B n).IsHermitian :=
-    isHermitian_inv_add_two_add_realToeplitzSymbol n fK hmS hfS hbndS
-  have hB_eig (n : ℕ) (i : Fin n) :
-      (hB_herm n).eigenvalues i ∈ Set.Icc (2 : ℝ) (mS⁻¹ + 2 + MK) :=
-    eigenvalues_inv_add_two_add_realToeplitzSymbol_mem_Icc hmS hmSK hmK hfS hbndS hfK hbndK i
-  have hB_pd (n : ℕ) : (B n).PosDef :=
-    (hB_herm n).posDef_iff_eigenvalues_pos.mpr fun i ↦ by linarith [(hB_eig n i).1]
-  let f1S : ℝ → ℝ := fun ω ↦ 1 + fS ω
-  have hf1S_int : IntegrableOn f1S (Set.Icc (-Real.pi) Real.pi) volume :=
-    (integrableOn_const (C := (1 : ℝ)) (hs := measure_Icc_lt_top.ne)).add hfS
-  have heven1S : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f1S (-ω) = f1S ω := fun ω hω ↦ by
-    simp only [f1S, hevenS ω hω]
-  have hbnd1S : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f1S ω ∈ Set.Icc (1 + mS) (1 + MS) :=
-    fun ω hω ↦ ⟨by linarith [(hbndS ω hω).1], by linarith [(hbndS ω hω).2]⟩
-  have hS1_pd (n : ℕ) : (1 + Matrix.realToeplitzSymbol n fS).PosDef :=
-    posDef_one_add_of_posSemidef (hS_pd n).posSemidef
-  have hlim_S := tendsto_log_det_realToeplitzSymbol_div_n hmS hmSK hfS hevenS hbndS
-  have hlim_1S := tendsto_log_det_realToeplitzSymbol_div_n
-    (by linarith : 0 < 1 + mS) (by linarith : 1 + mS ≤ 1 + MS) hf1S_int heven1S hbnd1S
-  let gB : ℝ → ℝ := fun ω ↦ (fS ω)⁻¹ + 2 + fK ω
-  have hgB_int : IntegrableOn gB (Set.Icc (-Real.pi) Real.pi) volume := by
-    have : IsFiniteMeasure (volume.restrict (Set.Icc (-Real.pi) Real.pi)) := ⟨by simp⟩
-    have hinv : IntegrableOn (fun ω ↦ (fS ω)⁻¹) (Set.Icc (-Real.pi) Real.pi) volume := by
-      refine Integrable.of_bound
-        hfS.aestronglyMeasurable.aemeasurable.inv.aestronglyMeasurable mS⁻¹ ?_
-      refine ae_restrict_of_forall_mem measurableSet_Icc fun ω hω ↦ ?_
-      rw [Real.norm_eq_abs, abs_of_pos (inv_pos.mpr (hmS.trans_le (hbndS ω hω).1))]
-      exact inv_anti₀ hmS (hbndS ω hω).1
-    exact (hinv.add (integrableOn_const (C := (2 : ℝ)) (hs := measure_Icc_lt_top.ne))).add hfK
-  have hgB_bnd : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, gB ω ∈ Set.Icc (2 : ℝ) (mS⁻¹ + 2 + MK) := by
-    intro ω hω
-    have hS0 : 0 < fS ω := hmS.trans_le (hbndS ω hω).1
-    have hSinv : (fS ω)⁻¹ ≤ mS⁻¹ := inv_anti₀ hmS (hbndS ω hω).1
-    have hSinv_pos : 0 < (fS ω)⁻¹ := inv_pos.mpr hS0
-    have hK0 : 0 ≤ fK ω := hmK.trans (hbndK ω hω).1
-    exact ⟨by linarith, by linarith [(hbndK ω hω).2]⟩
-  have hm_le_B : (2 : ℝ) ≤ mS⁻¹ + 2 + MK := by
-    have h0 : (0 : ℝ) ∈ Set.Icc (-Real.pi) Real.pi := ⟨by linarith [Real.pi_pos], Real.pi_pos.le⟩
-    have h := hgB_bnd 0 h0
-    exact h.1.trans h.2
-  have hlogB_cont : ContinuousOn Real.log (Set.Icc (2 : ℝ) (mS⁻¹ + 2 + MK)) := fun x hx ↦
-    (Real.continuousAt_log (by linarith [hx.1] : x ≠ 0)).continuousWithinAt
-  have hdistB := hasSymbolEigenvalueDist_inv_add_two_add_realToeplitzSymbol
-    hmS hmSK hfS hevenS hbndS hfK hevenK
-  have hdistB' : Matrix.HasSymbolEigenvalueDist atTop id
-      (fun n ↦ (B n).map Complex.ofReal) (MeasureTheory.symmPiBox 1)
-      (fun θ ↦ (gB (θ 0) : ℂ)) := by
-    convert hdistB using 2
-    simp only [gB]; push_cast; rfl
-  have hlim_B_raw := tendsto_avg_hermitian_comp_of_hasSymbolEigenvalueDist
-    hB_herm hgB_int hdistB' hm_le_B (Eventually.of_forall hB_eig) hgB_bnd hlogB_cont
-  have hlim_B : Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ * Real.log (B n).det) atTop
-      (𝓝 ((2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, Real.log (gB ω))) := by
-    refine hlim_B_raw.congr fun n ↦ ?_
-    have hdet : (B n).det = ∏ i : Fin n, (hB_herm n).eigenvalues i := by
-      simpa using (hB_herm n).det_eq_prod_eigenvalues
-    rw [hdet, Real.log_prod fun i _ ↦
-      (by linarith [(hB_eig n i).1] : (hB_herm n).eigenvalues i ≠ 0)]
-  have hlogS_int : IntegrableOn (fun ω ↦ Real.log (fS ω)) (Set.Icc (-Real.pi) Real.pi) volume :=
-    integrableOn_log_Icc_of_bounds hmS hfS hbndS
-  have hlogB_int : IntegrableOn (fun ω ↦ Real.log (gB ω)) (Set.Icc (-Real.pi) Real.pi) volume :=
-    integrableOn_log_Icc_of_bounds (by norm_num) hgB_int hgB_bnd
-  have hlog1S_int :
-      IntegrableOn (fun ω ↦ Real.log (f1S ω)) (Set.Icc (-Real.pi) Real.pi) volume :=
-    integrableOn_log_Icc_of_bounds (by linarith) hf1S_int hbnd1S
-  have hcomb_lim := (hlim_S.add hlim_B).sub (hlim_1S.const_mul 2)
-  have hseq_eq : (fun n : ℕ ↦ (n : ℝ)⁻¹ * Real.log (Matrix.realToeplitzSymbol n fS).det +
-        (n : ℝ)⁻¹ * Real.log (B n).det -
-        2 * ((n : ℝ)⁻¹ * Real.log (Matrix.realToeplitzSymbol n f1S).det)) =
-      fun n : ℕ ↦ (n : ℝ)⁻¹ *
-        Real.log (tFactor (Matrix.realToeplitzSymbol n fS) (Matrix.realToeplitzSymbol n fK)) := by
-    funext n
-    rw [tFactor_eq_mul_det_inv_add_two_add (hS_pd n), ← realToeplitzSymbol_one_add n hfS]
-    change _ = (n : ℝ)⁻¹ * Real.log ((Matrix.realToeplitzSymbol n fS).det * (B n).det /
-      (1 + Matrix.realToeplitzSymbol n fS).det ^ 2)
-    have hSdet : (Matrix.realToeplitzSymbol n fS).det ≠ 0 := (hS_pd n).det_pos.ne'
-    have hBdet : (B n).det ≠ 0 := (hB_pd n).det_pos.ne'
-    have h1Sdet : (1 + Matrix.realToeplitzSymbol n fS).det ≠ 0 := (hS1_pd n).det_pos.ne'
-    have h1S_sq : (1 + Matrix.realToeplitzSymbol n fS).det ^ 2 ≠ 0 := pow_ne_zero 2 h1Sdet
-    rw [Real.log_div (mul_ne_zero hSdet hBdet) h1S_sq,
-      Real.log_mul hSdet hBdet, Real.log_pow]
-    change (n : ℝ)⁻¹ * Real.log (Matrix.realToeplitzSymbol n fS).det +
-        (n : ℝ)⁻¹ * Real.log (B n).det -
-        2 * ((n : ℝ)⁻¹ * Real.log (1 + Matrix.realToeplitzSymbol n fS).det) = _
-    ring
-  have hcomb_lim' : Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ *
-        Real.log (tFactor (Matrix.realToeplitzSymbol n fS) (Matrix.realToeplitzSymbol n fK)))
-      atTop (𝓝 ((2 * Real.pi)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, Real.log (fS ω)) +
-        (2 * Real.pi)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, Real.log (gB ω)) -
-        2 * ((2 * Real.pi)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, Real.log (f1S ω))))) :=
-    hcomb_lim.congr (congrFun hseq_eq)
-  have hrhs_eq :
-      (2 * Real.pi)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, Real.log (fS ω)) +
-        (2 * Real.pi)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, Real.log (gB ω)) -
-        2 * ((2 * Real.pi)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, Real.log (f1S ω))) =
-      (2 * Real.pi)⁻¹ * stationaryFFactor fS fK := by
-    have hlin1 :
-        (2 * Real.pi)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, Real.log (fS ω)) +
-          (2 * Real.pi)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, Real.log (gB ω)) -
-          2 * ((2 * Real.pi)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, Real.log (f1S ω))) =
-        (2 * Real.pi)⁻¹ * (((∫ ω in Set.Icc (-Real.pi) Real.pi, Real.log (fS ω)) +
-            (∫ ω in Set.Icc (-Real.pi) Real.pi, Real.log (gB ω))) -
-          2 * (∫ ω in Set.Icc (-Real.pi) Real.pi, Real.log (f1S ω))) := by ring
-    have hsum_int :
-        (∫ ω in Set.Icc (-Real.pi) Real.pi, Real.log (fS ω)) +
-          (∫ ω in Set.Icc (-Real.pi) Real.pi, Real.log (gB ω)) =
-        ∫ ω in Set.Icc (-Real.pi) Real.pi, (Real.log (fS ω) + Real.log (gB ω)) :=
-      (integral_add hlogS_int hlogB_int).symm
-    have hmul_int :
-        2 * (∫ ω in Set.Icc (-Real.pi) Real.pi, Real.log (f1S ω)) =
-        ∫ ω in Set.Icc (-Real.pi) Real.pi, (2 * Real.log (f1S ω)) :=
-      (integral_const_mul 2 _).symm
-    have hsub_int :
-        (∫ ω in Set.Icc (-Real.pi) Real.pi, (Real.log (fS ω) + Real.log (gB ω))) -
-          (∫ ω in Set.Icc (-Real.pi) Real.pi, (2 * Real.log (f1S ω))) =
-        ∫ ω in Set.Icc (-Real.pi) Real.pi,
-          ((Real.log (fS ω) + Real.log (gB ω)) - 2 * Real.log (f1S ω)) :=
-      (integral_sub (hlogS_int.add hlogB_int) (hlog1S_int.const_mul 2)).symm
-    rw [hlin1, hsum_int, hmul_int, hsub_int, stationaryFFactor_def]
-    congr 1
-    refine setIntegral_congr_fun measurableSet_Icc fun ω hω ↦ ?_
-    have hS0 : 0 < fS ω := hmS.trans_le (hbndS ω hω).1
-    have hB0 : 0 < gB ω := by linarith [(hgB_bnd ω hω).1]
-    have h1S0 : 0 < f1S ω := by linarith
-    have hid : 1 + fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2 = fS ω * gB ω / (f1S ω) ^ 2 := by
-      dsimp only [gB, f1S]; field_simp [hS0.ne', h1S0.ne']; ring
-    rw [hid, Real.log_div (mul_ne_zero hS0.ne' hB0.ne') (pow_ne_zero 2 h1S0.ne'),
-      Real.log_mul hS0.ne' hB0.ne', Real.log_pow]
-    push_cast; ring
-  rwa [hrhs_eq] at hcomb_lim'
-
-/-! ### 2. Parseval-trace identity and trace bounds for `Matrix.realToeplitzSymbol` -/
-
-private lemma trace_mul_realToeplitzSymbol {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) {h : ℝ → ℝ}
-    (hh : IntegrableOn h (Set.Icc (-Real.pi) Real.pi) volume) :
-    (M * Matrix.realToeplitzSymbol n h).trace =
-      (2 * Real.pi)⁻¹ * ∫ ω in -Real.pi..Real.pi, h ω *
-        ((fun i : Fin n ↦ Real.cos ((i : ℝ) * ω)) ⬝ᵥ
-            (M *ᵥ (fun i : Fin n ↦ Real.cos ((i : ℝ) * ω))) +
-          (fun i : Fin n ↦ Real.sin ((i : ℝ) * ω)) ⬝ᵥ
-            (M *ᵥ (fun i : Fin n ↦ Real.sin ((i : ℝ) * ω)))) := by
-  have hh_int := intervalIntegrable_of_integrableOn_Icc hh
-  have hint_term (i j : Fin n) : IntervalIntegrable
-      (fun ω ↦ M i j * (h ω * Real.cos (((j : ℝ) - (i : ℝ)) * ω)))
-      volume (-Real.pi) Real.pi :=
-    (hh_int.mul_continuousOn (by fun_prop)).const_mul (M i j)
-  have hint_inner (i : Fin n) : IntervalIntegrable
-      (fun ω ↦ ∑ j : Fin n, M i j * (h ω * Real.cos (((j : ℝ) - (i : ℝ)) * ω)))
-      volume (-Real.pi) Real.pi := by
-    have hsum : (fun ω ↦ ∑ j : Fin n, M i j * (h ω * Real.cos (((j : ℝ) - (i : ℝ)) * ω))) =
-        ∑ j : Fin n, fun ω ↦ M i j * (h ω * Real.cos (((j : ℝ) - (i : ℝ)) * ω)) := by
-      ext ω; simp
-    rw [hsum]
-    exact IntervalIntegrable.sum Finset.univ fun j _ ↦ hint_term i j
-  calc (M * Matrix.realToeplitzSymbol n h).trace
-      = ∑ i : Fin n, ∑ j : Fin n, M i j * Matrix.realToeplitzSymbol n h j i := by
-        simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]
-    _ = ∑ i : Fin n, ∑ j : Fin n,
-          (2 * Real.pi)⁻¹ * ∫ ω in -Real.pi..Real.pi,
-            M i j * (h ω * Real.cos (((j : ℝ) - (i : ℝ)) * ω)) := by
-        refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
-        rw [Matrix.realToeplitzSymbol_apply, intervalIntegral.integral_const_mul]
-        ring
-    _ = (2 * Real.pi)⁻¹ * ∑ i : Fin n, ∑ j : Fin n,
-          ∫ ω in -Real.pi..Real.pi, M i j * (h ω * Real.cos (((j : ℝ) - (i : ℝ)) * ω)) := by
-        simp_rw [← Finset.mul_sum]
-    _ = (2 * Real.pi)⁻¹ * ∑ i : Fin n, ∫ ω in -Real.pi..Real.pi,
-          ∑ j : Fin n, M i j * (h ω * Real.cos (((j : ℝ) - (i : ℝ)) * ω)) := by
-        congr 1
-        refine Finset.sum_congr rfl fun i _ ↦ ?_
-        exact (intervalIntegral.integral_finsetSum fun j _ ↦ hint_term i j).symm
-    _ = (2 * Real.pi)⁻¹ * ∫ ω in -Real.pi..Real.pi,
-          ∑ i : Fin n, ∑ j : Fin n, M i j * (h ω * Real.cos (((j : ℝ) - (i : ℝ)) * ω)) := by
-        congr 1
-        exact (intervalIntegral.integral_finsetSum fun i _ ↦ hint_inner i).symm
-    _ = _ := by
-        congr 1
-        refine intervalIntegral.integral_congr fun ω _ ↦ ?_
-        have hdot :
-            (fun i : Fin n ↦ Real.cos ((i : ℝ) * ω)) ⬝ᵥ
-                (M *ᵥ (fun i : Fin n ↦ Real.cos ((i : ℝ) * ω))) +
-              (fun i : Fin n ↦ Real.sin ((i : ℝ) * ω)) ⬝ᵥ
-                (M *ᵥ (fun i : Fin n ↦ Real.sin ((i : ℝ) * ω))) =
-              ∑ i : Fin n, ∑ j : Fin n, M i j * Real.cos (((j : ℝ) - (i : ℝ)) * ω) := by
-          simp only [dotProduct, Matrix.mulVec, Finset.mul_sum, ← Finset.sum_add_distrib]
-          refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
-          rw [show ((j : ℝ) - (i : ℝ)) * ω = (j : ℝ) * ω - (i : ℝ) * ω by ring, Real.cos_sub]
-          ring
-        rw [hdot, Finset.mul_sum]
-        refine Finset.sum_congr rfl fun i _ ↦ ?_
-        rw [Finset.mul_sum]
-        exact Finset.sum_congr rfl fun j _ ↦ by ring
-
-private lemma abs_dotProduct_mulVec_le {n : ℕ} {M : Matrix (Fin n) (Fin n) ℝ} {C : ℝ} (hC : 0 ≤ C)
-    (hM : ∀ x : Fin n → ℝ, (M *ᵥ x) ⬝ᵥ (M *ᵥ x) ≤ C ^ 2 * (x ⬝ᵥ x)) (x : Fin n → ℝ) :
-    |x ⬝ᵥ (M *ᵥ x)| ≤ C * (x ⬝ᵥ x) := by
-  have hxx : 0 ≤ x ⬝ᵥ x := Finset.sum_nonneg fun _ _ ↦ mul_self_nonneg _
-  have hcs : (x ⬝ᵥ (M *ᵥ x)) ^ 2 ≤ (x ⬝ᵥ x) * ((M *ᵥ x) ⬝ᵥ (M *ᵥ x)) := by
-    simpa only [dotProduct, sq] using Finset.sum_mul_sq_le_sq_mul_sq Finset.univ x (M *ᵥ x)
-  have hsq : (x ⬝ᵥ (M *ᵥ x)) ^ 2 ≤ (C * (x ⬝ᵥ x)) ^ 2 := by
-    calc (x ⬝ᵥ (M *ᵥ x)) ^ 2
-        ≤ (x ⬝ᵥ x) * ((M *ᵥ x) ⬝ᵥ (M *ᵥ x)) := hcs
-      _ ≤ (x ⬝ᵥ x) * (C ^ 2 * (x ⬝ᵥ x)) := mul_le_mul_of_nonneg_left (hM x) hxx
-      _ = (C * (x ⬝ᵥ x)) ^ 2 := by ring
-  exact abs_le.mpr (abs_le_of_sq_le_sq' hsq (mul_nonneg hC hxx))
-
-private lemma abs_trace_mul_realToeplitzSymbol_le {n : ℕ} {M : Matrix (Fin n) (Fin n) ℝ}
-    {C : ℝ} (hC : 0 ≤ C)
-    (hM : ∀ x : Fin n → ℝ, (M *ᵥ x) ⬝ᵥ (M *ᵥ x) ≤ C ^ 2 * (x ⬝ᵥ x))
-    {h : ℝ → ℝ} (hh : IntegrableOn h (Set.Icc (-Real.pi) Real.pi) volume) :
-    |(M * Matrix.realToeplitzSymbol n h).trace| ≤
-      (n : ℝ) * ((2 * Real.pi)⁻¹ * C * ∫ ω in Set.Icc (-Real.pi) Real.pi, |h ω|) := by
-  rw [trace_mul_realToeplitzSymbol M hh, abs_mul,
-    abs_of_pos (inv_pos.mpr Real.two_pi_pos)]
-  let Q : ℝ → ℝ := fun ω ↦
-    (fun i : Fin n ↦ Real.cos ((i : ℝ) * ω)) ⬝ᵥ
-        (M *ᵥ (fun i : Fin n ↦ Real.cos ((i : ℝ) * ω))) +
-      (fun i : Fin n ↦ Real.sin ((i : ℝ) * ω)) ⬝ᵥ
-        (M *ᵥ (fun i : Fin n ↦ Real.sin ((i : ℝ) * ω)))
-  have hQ_cont : Continuous Q := by
-    dsimp only [Q, dotProduct, Matrix.mulVec]; fun_prop
-  have hQ_bound (ω : ℝ) : |Q ω| ≤ C * (n : ℝ) := by
-    let vc : Fin n → ℝ := fun i ↦ Real.cos ((i : ℝ) * ω)
-    let vs : Fin n → ℝ := fun i ↦ Real.sin ((i : ℝ) * ω)
-    have hdot_sum : vc ⬝ᵥ vc + vs ⬝ᵥ vs = (n : ℝ) := by
-      simp only [dotProduct, vc, vs, ← Finset.sum_add_distrib]
-      have hterm (i : Fin n) :
-          Real.cos ((i : ℝ) * ω) * Real.cos ((i : ℝ) * ω) +
-            Real.sin ((i : ℝ) * ω) * Real.sin ((i : ℝ) * ω) = 1 := by
-        simpa [sq] using Real.cos_sq_add_sin_sq ((i : ℝ) * ω)
-      simp [hterm]
-    calc |Q ω|
-        ≤ |vc ⬝ᵥ (M *ᵥ vc)| + |vs ⬝ᵥ (M *ᵥ vs)| := abs_add_le _ _
-      _ ≤ C * (vc ⬝ᵥ vc) + C * (vs ⬝ᵥ vs) :=
-          add_le_add (abs_dotProduct_mulVec_le hC hM vc) (abs_dotProduct_mulVec_le hC hM vs)
-      _ = C * (vc ⬝ᵥ vc + vs ⬝ᵥ vs) := by ring
-      _ = C * (n : ℝ) := by rw [hdot_sum]
-  have h_abs_int : IntervalIntegrable (fun ω ↦ |h ω|) volume (-Real.pi) Real.pi :=
-    (intervalIntegrable_of_integrableOn_Icc hh).abs
-  have h_prod_int : IntervalIntegrable (fun ω ↦ |h ω * Q ω|) volume (-Real.pi) Real.pi :=
-    ((intervalIntegrable_of_integrableOn_Icc hh).mul_continuousOn hQ_cont.continuousOn).abs
-  have h_rhs_int : IntervalIntegrable (fun ω ↦ |h ω| * (C * (n : ℝ))) volume (-Real.pi) Real.pi :=
-    h_abs_int.mul_const (C * (n : ℝ))
-  have h_abs := intervalIntegral.abs_integral_le_integral_abs
-    (μ := volume) (f := fun ω ↦ h ω * Q ω) neg_pi_le_pi_sf
-  have h_mono := intervalIntegral.integral_mono_on neg_pi_le_pi_sf h_prod_int h_rhs_int
-    fun ω _ ↦ by rw [abs_mul]; exact mul_le_mul_of_nonneg_left (hQ_bound ω) (abs_nonneg _)
-  rw [intervalIntegral.integral_mul_const] at h_mono
-  have h_icc : ∫ ω in -Real.pi..Real.pi, |h ω| = ∫ ω in Set.Icc (-Real.pi) Real.pi, |h ω| := by
-    rw [intervalIntegral.integral_of_le neg_pi_le_pi_sf, MeasureTheory.integral_Icc_eq_integral_Ioc]
-  rw [h_icc] at h_mono
-  have hstep := mul_le_mul_of_nonneg_left (h_abs.trans h_mono) (inv_pos.mpr Real.two_pi_pos).le
-  exact hstep.trans_eq (by ring)
-
-private lemma log_det_realToeplitzSymbol_sub_le_aux {n : ℕ}
-    {f₁ f₂ : ℝ → ℝ} {m M : ℝ} (hm : 0 < m)
-    (hf₁ : IntegrableOn f₁ (Set.Icc (-Real.pi) Real.pi) volume)
-    (hbnd₁ : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f₁ ω ∈ Set.Icc m M)
-    (hf₂ : IntegrableOn f₂ (Set.Icc (-Real.pi) Real.pi) volume)
-    (hbnd₂ : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f₂ ω ∈ Set.Icc m M) :
-    |(n : ℝ)⁻¹ * Real.log (Matrix.realToeplitzSymbol n f₁).det -
-        (n : ℝ)⁻¹ * Real.log (Matrix.realToeplitzSymbol n f₂).det| ≤
-      (2 * Real.pi * m)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω| := by
-  rcases Nat.eq_zero_or_pos n with rfl | hn
-  · simp only [CharP.cast_eq_zero, inv_zero, zero_mul, sub_self, abs_zero]
-    exact mul_nonneg (inv_nonneg.mpr (by positivity))
-      (integral_nonneg fun _ ↦ abs_nonneg _)
-  have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn
-  let A₁ := Matrix.realToeplitzSymbol n f₁
-  let A₂ := Matrix.realToeplitzSymbol n f₂
-  have hA₁ := posDef_realToeplitzSymbol_of_bounds hm hf₁ hbnd₁ (n := n)
-  have hA₂ := posDef_realToeplitzSymbol_of_bounds hm hf₂ hbnd₂ (n := n)
-  have hsub12 : A₁ - A₂ = Matrix.realToeplitzSymbol n (f₁ - f₂) :=
-    (Matrix.realToeplitzSymbol_sub n (intervalIntegrable_of_integrableOn_Icc hf₁)
-      (intervalIntegrable_of_integrableOn_Icc hf₂)).symm
-  have hsub21 : A₂ - A₁ = Matrix.realToeplitzSymbol n (f₂ - f₁) :=
-    (Matrix.realToeplitzSymbol_sub n (intervalIntegrable_of_integrableOn_Icc hf₂)
-      (intervalIntegrable_of_integrableOn_Icc hf₁)).symm
-  have htr12 := abs_trace_mul_realToeplitzSymbol_le (inv_nonneg.mpr hm.le)
-    (inv_mulVec_dot_le_of_eigenvalues_ge hA₂ hm fun i ↦
-      (eigenvalues_realToeplitzSymbol_mem_Icc hf₂ hbnd₂ i).1)
-    (hf₁.sub hf₂)
-  have htr21 := abs_trace_mul_realToeplitzSymbol_le (inv_nonneg.mpr hm.le)
-    (inv_mulVec_dot_le_of_eigenvalues_ge hA₁ hm fun i ↦
-      (eigenvalues_realToeplitzSymbol_mem_Icc hf₁ hbnd₁ i).1)
-    (hf₂.sub hf₁)
-  have hlog12 : Real.log A₁.det - Real.log A₂.det ≤ (A₂⁻¹ * (A₁ - A₂)).trace := by
-    linarith [Matrix.log_det_le_add_trace_mul_sub hA₂ hA₁]
-  have hlog21 : Real.log A₂.det - Real.log A₁.det ≤ (A₁⁻¹ * (A₂ - A₁)).trace := by
-    linarith [Matrix.log_det_le_add_trace_mul_sub hA₁ hA₂]
-  have habs_int_sym :
-      ∫ ω in Set.Icc (-Real.pi) Real.pi, |(f₂ - f₁) ω| =
-        ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω| :=
-    setIntegral_congr_fun measurableSet_Icc fun ω _ ↦ abs_sub_comm (f₂ ω) (f₁ ω)
-  have hdiff_abs : |Real.log A₁.det - Real.log A₂.det| ≤
-      (n : ℝ) * ((2 * Real.pi * m)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω|) := by
-    have hcoeff : (2 * Real.pi)⁻¹ * m⁻¹ = (2 * Real.pi * m)⁻¹ := by ring
-    change |(A₁⁻¹ * Matrix.realToeplitzSymbol n (f₂ - f₁)).trace| ≤ _ at htr21
-    change |(A₂⁻¹ * Matrix.realToeplitzSymbol n (f₁ - f₂)).trace| ≤ _ at htr12
-    rw [abs_le]; constructor
-    · have h1 : Real.log A₂.det - Real.log A₁.det ≤
-          (n : ℝ) * ((2 * Real.pi * m)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω|) :=
-        calc Real.log A₂.det - Real.log A₁.det
-            ≤ (A₁⁻¹ * (A₂ - A₁)).trace := hlog21
-          _ = (A₁⁻¹ * Matrix.realToeplitzSymbol n (f₂ - f₁)).trace := by rw [hsub21]
-          _ ≤ |(A₁⁻¹ * Matrix.realToeplitzSymbol n (f₂ - f₁)).trace| := le_abs_self _
-          _ ≤ (n : ℝ) * ((2 * Real.pi)⁻¹ * m⁻¹ *
-                ∫ ω in Set.Icc (-Real.pi) Real.pi, |(f₂ - f₁) ω|) := htr21
-          _ = (n : ℝ) * ((2 * Real.pi * m)⁻¹ *
-                ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω|) := by
-              rw [habs_int_sym, hcoeff]
-      linarith
-    · have h2 : Real.log A₁.det - Real.log A₂.det ≤
-          (n : ℝ) * ((2 * Real.pi * m)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω|) :=
-        calc Real.log A₁.det - Real.log A₂.det
-            ≤ (A₂⁻¹ * (A₁ - A₂)).trace := hlog12
-          _ = (A₂⁻¹ * Matrix.realToeplitzSymbol n (f₁ - f₂)).trace := by rw [hsub12]
-          _ ≤ |(A₂⁻¹ * Matrix.realToeplitzSymbol n (f₁ - f₂)).trace| := le_abs_self _
-          _ ≤ (n : ℝ) * ((2 * Real.pi)⁻¹ * m⁻¹ *
-                ∫ ω in Set.Icc (-Real.pi) Real.pi, |(f₁ - f₂) ω|) := htr12
-          _ = (n : ℝ) * ((2 * Real.pi * m)⁻¹ *
-                ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω|) := by
-              dsimp only [Pi.sub_apply]; rw [hcoeff]
-      linarith
-  have hscaled : (n : ℝ)⁻¹ * |Real.log A₁.det - Real.log A₂.det| ≤
-      (2 * Real.pi * m)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω| := by
-    calc (n : ℝ)⁻¹ * |Real.log A₁.det - Real.log A₂.det|
-        ≤ (n : ℝ)⁻¹ * ((n : ℝ) * ((2 * Real.pi * m)⁻¹ *
-            ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω|)) :=
-          mul_le_mul_of_nonneg_left hdiff_abs (inv_nonneg.mpr hn_pos.le)
-      _ = (2 * Real.pi * m)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω| := by
-          rw [← mul_assoc, inv_mul_cancel₀ hn_pos.ne', one_mul]
-  rw [← mul_sub, abs_mul, abs_of_pos (inv_pos.mpr hn_pos)]
-  exact hscaled
-
-/-! ### 3. Five `L¹`-Lipschitz bounds -/
+/-! ### 1. `L¹`-Lipschitz bounds -/
 
 /-- `L¹`-Lipschitz bound on normalized log-determinants of `Matrix.realToeplitzSymbol`. -/
 theorem abs_log_det_realToeplitzSymbol_sub_le (n : ℕ) {f₁ f₂ : ℝ → ℝ} {m M : ℝ} (hm : 0 < m)
@@ -427,99 +59,464 @@ theorem abs_log_det_realToeplitzSymbol_sub_le (n : ℕ) {f₁ f₂ : ℝ → ℝ
       (2 * Real.pi * m)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω| :=
   log_det_realToeplitzSymbol_sub_le_aux hm hf₁ hbnd₁ hf₂ hbnd₂
 
-private lemma abs_log_det_B_sub_fK_le (n : ℕ) {fS fK₁ fK₂ : ℝ → ℝ} {mS MS mK MK : ℝ}
-    (hmS : 0 < mS) (hmSK : mS ≤ MS) (hmK : 0 ≤ mK)
+private lemma eigenvalues_one_add_posSemidef_ge_one {n : ℕ} {S : Matrix (Fin n) (Fin n) ℝ}
+    (hS : S.PosSemidef) (i : Fin n) :
+    1 ≤ (posDef_one_add_of_posSemidef hS).1.eigenvalues i := by
+  let hM := posDef_one_add_of_posSemidef hS
+  let v := hM.1.eigenvectorBasis i
+  have hv_dot : v.ofLp ⬝ᵥ v.ofLp = 1 := by
+    have hv : ⟪v, v⟫ = 1 := by
+      rw [real_inner_self_eq_norm_sq, hM.1.eigenvectorBasis.orthonormal.1 i, one_pow]
+    simpa only [EuclideanSpace.inner_eq_star_dotProduct, star_trivial, dotProduct_comm] using hv
+  have heig : v.ofLp ⬝ᵥ ((1 + S) *ᵥ v.ofLp) = hM.1.eigenvalues i := by
+    simpa only [v, star_trivial, RCLike.re_to_real] using (hM.1.eigenvalues_eq i).symm
+  have hsplit : v.ofLp ⬝ᵥ ((1 + S) *ᵥ v.ofLp) =
+      v.ofLp ⬝ᵥ v.ofLp + v.ofLp ⬝ᵥ (S *ᵥ v.ofLp) := by
+    simp only [Matrix.add_mulVec, Matrix.one_mulVec, dotProduct_add]
+  have hSnn : 0 ≤ v.ofLp ⬝ᵥ (S *ᵥ v.ofLp) := by
+    simpa only [star_trivial] using hS.dotProduct_mulVec_nonneg v.ofLp
+  linarith
+
+private lemma inv_mulVec_dot_le_one_add_posSemidef {n : ℕ} {S : Matrix (Fin n) (Fin n) ℝ}
+    (hS : S.PosSemidef) (x : Fin n → ℝ) :
+    ((1 + S)⁻¹ *ᵥ x) ⬝ᵥ ((1 + S)⁻¹ *ᵥ x) ≤ 1 ^ 2 * (x ⬝ᵥ x) := by
+  simpa only [inv_one] using
+    inv_mulVec_dot_le_of_eigenvalues_ge (posDef_one_add_of_posSemidef hS) one_pos
+      (eigenvalues_one_add_posSemidef_ge_one hS) x
+
+private lemma cfcSqrt_mulVec_dot {n : ℕ} {M : Matrix (Fin n) (Fin n) ℝ}
+    (hM : M.PosSemidef) (x : Fin n → ℝ) :
+    (CFC.sqrt M *ᵥ x) ⬝ᵥ (CFC.sqrt M *ᵥ x) = x ⬝ᵥ (M *ᵥ x) := by
+  have hH : (CFC.sqrt M).IsHermitian :=
+    (Matrix.nonneg_iff_posSemidef.1 (CFC.sqrt_nonneg M)).isHermitian
+  have hT : (CFC.sqrt M)ᵀ = CFC.sqrt M := by
+    rw [← Matrix.conjTranspose_eq_transpose_of_trivial, hH.eq]
+  calc (CFC.sqrt M *ᵥ x) ⬝ᵥ (CFC.sqrt M *ᵥ x)
+      = (x ᵥ* (CFC.sqrt M)ᵀ) ⬝ᵥ (CFC.sqrt M *ᵥ x) := by rw [Matrix.vecMul_transpose]
+    _ = x ⬝ᵥ ((CFC.sqrt M)ᵀ *ᵥ (CFC.sqrt M *ᵥ x)) :=
+        (Matrix.dotProduct_mulVec x (CFC.sqrt M)ᵀ (CFC.sqrt M *ᵥ x)).symm
+    _ = x ⬝ᵥ ((CFC.sqrt M * CFC.sqrt M) *ᵥ x) := by rw [← Matrix.mulVec_mulVec, hT]
+    _ = x ⬝ᵥ (M *ᵥ x) := by rw [CFC.sqrt_mul_sqrt_self M hM.nonneg]
+
+private lemma posSemidef_sandwich_cfcSqrt {n : ℕ} {A B : Matrix (Fin n) (Fin n) ℝ}
+    (_hA : A.PosSemidef) (hB : B.PosSemidef) :
+    (CFC.sqrt A * B * CFC.sqrt A).PosSemidef := by
+  refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg
+    (Matrix.isHermitian_sqrt_mul_mul_sqrt A hB.1) fun x ↦ ?_
+  have hH : (CFC.sqrt A).IsHermitian :=
+    (Matrix.nonneg_iff_posSemidef.1 (CFC.sqrt_nonneg A)).isHermitian
+  have hT : (CFC.sqrt A)ᵀ = CFC.sqrt A := by
+    rw [← Matrix.conjTranspose_eq_transpose_of_trivial, hH.eq]
+  have hquad : x ⬝ᵥ ((CFC.sqrt A * B * CFC.sqrt A) *ᵥ x) =
+      (CFC.sqrt A *ᵥ x) ⬝ᵥ (B *ᵥ (CFC.sqrt A *ᵥ x)) := by
+    calc x ⬝ᵥ ((CFC.sqrt A * B * CFC.sqrt A) *ᵥ x)
+        = x ⬝ᵥ (CFC.sqrt A *ᵥ (B *ᵥ (CFC.sqrt A *ᵥ x))) := by
+          rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec]
+      _ = (x ᵥ* CFC.sqrt A) ⬝ᵥ (B *ᵥ (CFC.sqrt A *ᵥ x)) := Matrix.dotProduct_mulVec _ _ _
+      _ = (CFC.sqrt A *ᵥ x) ⬝ᵥ (B *ᵥ (CFC.sqrt A *ᵥ x)) := by
+          rw [← Matrix.mulVec_transpose, hT]
+  rw [star_trivial, hquad]
+  simpa only [star_trivial] using hB.dotProduct_mulVec_nonneg (CFC.sqrt A *ᵥ x)
+
+private lemma det_one_add_mul_comm_real {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℝ) :
+    (1 + A * B).det = (1 + B * A).det := by
+  have h := Matrix.det_one_sub_mul_comm (-A) B
+  simpa only [Matrix.neg_mul, Matrix.mul_neg, sub_neg_eq_add] using h
+
+private lemma tFactor_mul_det_eq_sandwich {n : ℕ} {S V : Matrix (Fin n) (Fin n) ℝ}
+    (hS : S.PosSemidef) (hV : V.PosSemidef) :
+    let A2S : Matrix (Fin n) (Fin n) ℝ := 1 + (2 : ℝ) • S
+    let T : Matrix (Fin n) (Fin n) ℝ := (2 : ℝ)⁻¹ • (1 - A2S⁻¹)
+    tFactor S V * (1 + S).det ^ 2 = (1 + CFC.sqrt T * V * CFC.sqrt T).det * A2S.det ∧
+      tFactor S V * (1 + S).det ^ 2 = (1 + CFC.sqrt V * T * CFC.sqrt V).det * A2S.det := by
+  intro A2S T
+  have hS1 := posDef_one_add_of_posSemidef hS
+  have hS2 : ((2 : ℝ) • S).PosSemidef := hS.smul (by norm_num)
+  have hA2S := posDef_one_add_of_posSemidef hS2
+  have hT : T.PosSemidef := (posSemidef_one_sub_one_add_inv hS2).smul (by norm_num)
+  have hS1_inv : (1 + S)⁻¹ * (1 + S) = 1 :=
+    Matrix.nonsing_inv_mul (1 + S) (isUnit_iff_ne_zero.mpr hS1.det_pos.ne')
+  have hA2S_inv : A2S⁻¹ * A2S = 1 :=
+    Matrix.nonsing_inv_mul A2S (isUnit_iff_ne_zero.mpr hA2S.det_pos.ne')
+  have hTA2S : T * A2S = S := by
+    dsimp only [T, A2S]
+    rw [Matrix.smul_mul, Matrix.sub_mul, Matrix.one_mul, hA2S_inv,
+      show (1 + (2 : ℝ) • S) - (1 : Matrix (Fin n) (Fin n) ℝ) = (2 : ℝ) • S by abel,
+      smul_smul]
+    norm_num
+  have hmat : (1 + S + (V - S) * S * (1 + S)⁻¹) * (1 + S) = (1 + V * T) * A2S := by
+    calc (1 + S + (V - S) * S * (1 + S)⁻¹) * (1 + S)
+        = (1 + S) * (1 + S) + (V - S) * S * ((1 + S)⁻¹ * (1 + S)) := by
+          rw [add_mul, Matrix.mul_assoc]
+      _ = (1 + S) * (1 + S) + (V - S) * S := by rw [hS1_inv, Matrix.mul_one]
+      _ = 1 + (2 : ℝ) • S + V * S := by
+          simp only [add_mul, mul_add, sub_mul, Matrix.mul_one, Matrix.one_mul, two_smul]; abel
+      _ = A2S + V * (T * A2S) := by rw [hTA2S]
+      _ = (1 + V * T) * A2S := by rw [add_mul, Matrix.one_mul, Matrix.mul_assoc]
+  have hdet0 : (1 + S + (V - S) * S * (1 + S)⁻¹).det * (1 + S).det =
+      (1 + V * T).det * A2S.det := by
+    rw [← Matrix.det_mul, ← Matrix.det_mul, hmat]
+  have hdet_base : tFactor S V * (1 + S).det ^ 2 = (1 + V * T).det * A2S.det := by
+    rw [tFactor_def, sq, ← mul_assoc, div_mul_cancel₀ _ hS1.det_pos.ne', hdet0]
+  have hsqrtT : (1 + CFC.sqrt T * V * CFC.sqrt T).det = (1 + V * T).det := by
+    have h := hT.det_one_sub_smul_sqrt_mul_mul_sqrt_eq_det_one_sub_smul_mul V (-1 : ℝ)
+    simpa only [neg_one_smul, sub_neg_eq_add] using h
+  have hsqrtV : (1 + CFC.sqrt V * T * CFC.sqrt V).det = (1 + V * T).det := by
+    have h := hV.det_one_sub_smul_sqrt_mul_mul_sqrt_eq_det_one_sub_smul_mul T (-1 : ℝ)
+    simp only [neg_one_smul, sub_neg_eq_add] at h
+    rw [h, det_one_add_mul_comm_real]
+  exact ⟨hdet_base.trans (by rw [hsqrtT]), hdet_base.trans (by rw [hsqrtV])⟩
+
+/-- Bound-free `L¹`-Lipschitz stability of `n⁻¹ ln tFactor (T_n(f_S)) (T_n(f_K))` in `f_K`
+with universal constant `(4π)⁻¹`. -/
+theorem abs_log_tFactor_realToeplitzSymbol_sub_le_right (n : ℕ) {fS fK₁ fK₂ : ℝ → ℝ}
     (hfS : IntegrableOn fS (Set.Icc (-Real.pi) Real.pi) volume)
-    (hbndS : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fS ω ∈ Set.Icc mS MS)
+    (hfS_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fS ω)
     (hfK₁ : IntegrableOn fK₁ (Set.Icc (-Real.pi) Real.pi) volume)
-    (hbndK₁ : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fK₁ ω ∈ Set.Icc mK MK)
+    (hfK₁_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fK₁ ω)
     (hfK₂ : IntegrableOn fK₂ (Set.Icc (-Real.pi) Real.pi) volume)
-    (hbndK₂ : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fK₂ ω ∈ Set.Icc mK MK) :
-    let B : (ℝ → ℝ) → Matrix (Fin n) (Fin n) ℝ :=
-      fun fK ↦ (Matrix.realToeplitzSymbol n fS)⁻¹ + (2 : ℝ) • 1 + Matrix.realToeplitzSymbol n fK
-    |(n : ℝ)⁻¹ * Real.log (B fK₁).det - (n : ℝ)⁻¹ * Real.log (B fK₂).det| ≤
+    (hfK₂_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fK₂ ω) :
+    |(n : ℝ)⁻¹ * Real.log (tFactor (Matrix.realToeplitzSymbol n fS)
+          (Matrix.realToeplitzSymbol n fK₁)) -
+        (n : ℝ)⁻¹ * Real.log (tFactor (Matrix.realToeplitzSymbol n fS)
+          (Matrix.realToeplitzSymbol n fK₂))| ≤
       (4 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |fK₁ ω - fK₂ ω| := by
-  intro B
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simp only [CharP.cast_eq_zero, inv_zero, zero_mul, sub_self, abs_zero]
     exact mul_nonneg (inv_nonneg.mpr (by positivity)) (integral_nonneg fun _ ↦ abs_nonneg _)
   have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn
-  have hB_herm (fK : ℝ → ℝ) : (B fK).IsHermitian :=
-    isHermitian_inv_add_two_add_realToeplitzSymbol n fK hmS hfS hbndS
-  have hB₁_eig (i : Fin n) :
-      (hB_herm fK₁).eigenvalues i ∈ Set.Icc (2 : ℝ) (mS⁻¹ + 2 + MK) :=
-    eigenvalues_inv_add_two_add_realToeplitzSymbol_mem_Icc hmS hmSK hmK hfS hbndS hfK₁ hbndK₁ i
-  have hB₂_eig (i : Fin n) :
-      (hB_herm fK₂).eigenvalues i ∈ Set.Icc (2 : ℝ) (mS⁻¹ + 2 + MK) :=
-    eigenvalues_inv_add_two_add_realToeplitzSymbol_mem_Icc hmS hmSK hmK hfS hbndS hfK₂ hbndK₂ i
-  have hB₁_pd : (B fK₁).PosDef :=
-    (hB_herm fK₁).posDef_iff_eigenvalues_pos.mpr fun i ↦ by linarith [(hB₁_eig i).1]
-  have hB₂_pd : (B fK₂).PosDef :=
-    (hB_herm fK₂).posDef_iff_eigenvalues_pos.mpr fun i ↦ by linarith [(hB₂_eig i).1]
-  have hsub12 : B fK₁ - B fK₂ = Matrix.realToeplitzSymbol n (fK₁ - fK₂) := by
-    dsimp only [B]
-    rw [show ((Matrix.realToeplitzSymbol n fS)⁻¹ + (2 : ℝ) • 1 + Matrix.realToeplitzSymbol n fK₁) -
-        ((Matrix.realToeplitzSymbol n fS)⁻¹ + (2 : ℝ) • 1 + Matrix.realToeplitzSymbol n fK₂) =
-        Matrix.realToeplitzSymbol n fK₁ - Matrix.realToeplitzSymbol n fK₂ from by abel]
-    exact (Matrix.realToeplitzSymbol_sub n (intervalIntegrable_of_integrableOn_Icc hfK₁)
-      (intervalIntegrable_of_integrableOn_Icc hfK₂)).symm
-  have hsub21 : B fK₂ - B fK₁ = Matrix.realToeplitzSymbol n (fK₂ - fK₁) := by
-    dsimp only [B]
-    rw [show ((Matrix.realToeplitzSymbol n fS)⁻¹ + (2 : ℝ) • 1 + Matrix.realToeplitzSymbol n fK₂) -
-        ((Matrix.realToeplitzSymbol n fS)⁻¹ + (2 : ℝ) • 1 + Matrix.realToeplitzSymbol n fK₁) =
-        Matrix.realToeplitzSymbol n fK₂ - Matrix.realToeplitzSymbol n fK₁ from by abel]
-    exact (Matrix.realToeplitzSymbol_sub n (intervalIntegrable_of_integrableOn_Icc hfK₂)
-      (intervalIntegrable_of_integrableOn_Icc hfK₁)).symm
-  have htr12 := abs_trace_mul_realToeplitzSymbol_le (by positivity : (0 : ℝ) ≤ (2 : ℝ)⁻¹)
-    (inv_mulVec_dot_le_of_eigenvalues_ge hB₂_pd (by norm_num) fun i ↦ (hB₂_eig i).1)
-    (hfK₁.sub hfK₂)
-  have htr21 := abs_trace_mul_realToeplitzSymbol_le (by positivity : (0 : ℝ) ≤ (2 : ℝ)⁻¹)
-    (inv_mulVec_dot_le_of_eigenvalues_ge hB₁_pd (by norm_num) fun i ↦ (hB₁_eig i).1)
-    (hfK₂.sub hfK₁)
-  have hlog12 : Real.log (B fK₁).det - Real.log (B fK₂).det ≤
-      ((B fK₂)⁻¹ * (B fK₁ - B fK₂)).trace := by
-    linarith [Matrix.log_det_le_add_trace_mul_sub hB₂_pd hB₁_pd]
-  have hlog21 : Real.log (B fK₂).det - Real.log (B fK₁).det ≤
-      ((B fK₁)⁻¹ * (B fK₂ - B fK₁)).trace := by
-    linarith [Matrix.log_det_le_add_trace_mul_sub hB₁_pd hB₂_pd]
-  have habs_int_sym :
-      ∫ ω in Set.Icc (-Real.pi) Real.pi, |(fK₂ - fK₁) ω| =
-        ∫ ω in Set.Icc (-Real.pi) Real.pi, |fK₁ ω - fK₂ ω| :=
-    setIntegral_congr_fun measurableSet_Icc fun ω _ ↦ abs_sub_comm (fK₂ ω) (fK₁ ω)
-  have hcoeff : (2 * Real.pi)⁻¹ * (2 : ℝ)⁻¹ = (4 * Real.pi)⁻¹ := by ring
-  have hdiff_abs : |Real.log (B fK₁).det - Real.log (B fK₂).det| ≤
+  let S := Matrix.realToeplitzSymbol n fS
+  let V₁ := Matrix.realToeplitzSymbol n fK₁
+  let V₂ := Matrix.realToeplitzSymbol n fK₂
+  have hS : S.PosSemidef := Matrix.posSemidef_realToeplitzSymbol_of_nonneg
+    (intervalIntegrable_of_integrableOn_Icc hfS) hfS_nn
+  have hV₁ : V₁.PosSemidef := Matrix.posSemidef_realToeplitzSymbol_of_nonneg
+    (intervalIntegrable_of_integrableOn_Icc hfK₁) hfK₁_nn
+  have hV₂ : V₂.PosSemidef := Matrix.posSemidef_realToeplitzSymbol_of_nonneg
+    (intervalIntegrable_of_integrableOn_Icc hfK₂) hfK₂_nn
+  let A2S : Matrix (Fin n) (Fin n) ℝ := 1 + (2 : ℝ) • S
+  let T : Matrix (Fin n) (Fin n) ℝ := (2 : ℝ)⁻¹ • (1 - A2S⁻¹)
+  have hS2 : ((2 : ℝ) • S).PosSemidef := hS.smul (by norm_num)
+  have hA2S := posDef_one_add_of_posSemidef hS2
+  have hS1 := posDef_one_add_of_posSemidef hS
+  have hT : T.PosSemidef := (posSemidef_one_sub_one_add_inv hS2).smul (by norm_num)
+  let Q₁ := CFC.sqrt T * V₁ * CFC.sqrt T
+  let Q₂ := CFC.sqrt T * V₂ * CFC.sqrt T
+  have hQ₁ : Q₁.PosSemidef := posSemidef_sandwich_cfcSqrt hT hV₁
+  have hQ₂ : Q₂.PosSemidef := posSemidef_sandwich_cfcSqrt hT hV₂
+  have hM₁ := posDef_one_add_of_posSemidef hQ₁
+  have hM₂ := posDef_one_add_of_posSemidef hQ₂
+  have hlog_sub_eq : Real.log (tFactor S V₁) - Real.log (tFactor S V₂) =
+      Real.log (1 + Q₁).det - Real.log (1 + Q₂).det := by
+    have hfac₁ := (tFactor_mul_det_eq_sandwich hS hV₁).1
+    have hfac₂ := (tFactor_mul_det_eq_sandwich hS hV₂).1
+    have ht₁ := tFactor_pos hS hV₁
+    have ht₂ := tFactor_pos hS hV₂
+    have hlog₁ : Real.log (tFactor S V₁) + 2 * Real.log (1 + S).det =
+        Real.log (1 + Q₁).det + Real.log A2S.det := by
+      have h1 := congrArg Real.log hfac₁
+      rwa [Real.log_mul ht₁.ne' (pow_ne_zero 2 hS1.det_pos.ne'), Real.log_pow,
+        Real.log_mul hM₁.det_pos.ne' hA2S.det_pos.ne', Nat.cast_ofNat] at h1
+    have hlog₂ : Real.log (tFactor S V₂) + 2 * Real.log (1 + S).det =
+        Real.log (1 + Q₂).det + Real.log A2S.det := by
+      have h2 := congrArg Real.log hfac₂
+      rwa [Real.log_mul ht₂.ne' (pow_ne_zero 2 hS1.det_pos.ne'), Real.log_pow,
+        Real.log_mul hM₂.det_pos.ne' hA2S.det_pos.ne', Nat.cast_ofNat] at h2
+    linarith
+  have hT_quad (x : Fin n → ℝ) : x ⬝ᵥ (T *ᵥ x) ≤ (2 : ℝ)⁻¹ * (x ⬝ᵥ x) := by
+    have hA2S_inv_nn : 0 ≤ x ⬝ᵥ (A2S⁻¹ *ᵥ x) := by
+      simpa only [star_trivial] using hA2S.inv.posSemidef.dotProduct_mulVec_nonneg x
+    have hmul : T *ᵥ x = (2 : ℝ)⁻¹ • (x - A2S⁻¹ *ᵥ x) := by
+      dsimp only [T]
+      rw [Matrix.smul_mulVec, Matrix.sub_mulVec, Matrix.one_mulVec]
+    rw [hmul, dotProduct_smul, smul_eq_mul, dotProduct_sub]
+    linarith
+  have hstep {X Y : Matrix (Fin n) (Fin n) ℝ} {fX fY : ℝ → ℝ}
+      (hX : X.PosSemidef) (hY : Y.PosSemidef)
+      (hfX : IntegrableOn fX (Set.Icc (-Real.pi) Real.pi) volume)
+      (hfY : IntegrableOn fY (Set.Icc (-Real.pi) Real.pi) volume)
+      (hX_eq : X = Matrix.realToeplitzSymbol n fX)
+      (hY_eq : Y = Matrix.realToeplitzSymbol n fY) :
+      Real.log (1 + CFC.sqrt T * X * CFC.sqrt T).det -
+          Real.log (1 + CFC.sqrt T * Y * CFC.sqrt T).det ≤
+        (n : ℝ) * ((4 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |fX ω - fY ω|) := by
+    let QX := CFC.sqrt T * X * CFC.sqrt T
+    let QY := CFC.sqrt T * Y * CFC.sqrt T
+    have hQX : QX.PosSemidef := posSemidef_sandwich_cfcSqrt hT hX
+    have hQY : QY.PosSemidef := posSemidef_sandwich_cfcSqrt hT hY
+    have hMX := posDef_one_add_of_posSemidef hQX
+    have hMY := posDef_one_add_of_posSemidef hQY
+    have hlog := Matrix.log_det_le_add_trace_mul_sub hMY hMX
+    let W : Matrix (Fin n) (Fin n) ℝ := CFC.sqrt T * (1 + QY)⁻¹ * CFC.sqrt T
+    have hsub_eq : (1 + QX) - (1 + QY) = CFC.sqrt T * Matrix.realToeplitzSymbol n (fX - fY) *
+        CFC.sqrt T := by
+      rw [add_sub_add_left_eq_sub, show QX - QY = CFC.sqrt T * (X - Y) * CFC.sqrt T by
+        dsimp only [QX, QY]; rw [Matrix.mul_sub, Matrix.sub_mul], hX_eq, hY_eq,
+        ← Matrix.realToeplitzSymbol_sub n (intervalIntegrable_of_integrableOn_Icc hfX)
+          (intervalIntegrable_of_integrableOn_Icc hfY)]
+    have htr_eq : ((1 + QY)⁻¹ * ((1 + QX) - (1 + QY))).trace =
+        (W * Matrix.realToeplitzSymbol n (fX - fY)).trace := by
+      rw [hsub_eq]
+      calc ((1 + QY)⁻¹ * (CFC.sqrt T * Matrix.realToeplitzSymbol n (fX - fY) *
+              CFC.sqrt T)).trace
+          = (((1 + QY)⁻¹ * CFC.sqrt T * Matrix.realToeplitzSymbol n (fX - fY)) *
+              CFC.sqrt T).trace := by simp only [Matrix.mul_assoc]
+        _ = (CFC.sqrt T * ((1 + QY)⁻¹ * CFC.sqrt T *
+              Matrix.realToeplitzSymbol n (fX - fY))).trace := Matrix.trace_mul_comm _ _
+        _ = (W * Matrix.realToeplitzSymbol n (fX - fY)).trace := by
+            simp only [W, Matrix.mul_assoc]
+    have hW_bound (x : Fin n → ℝ) : (W *ᵥ x) ⬝ᵥ (W *ᵥ x) ≤ (2 : ℝ)⁻¹ ^ 2 * (x ⬝ᵥ x) := by
+      have hW_mul : W *ᵥ x = CFC.sqrt T *ᵥ ((1 + QY)⁻¹ *ᵥ (CFC.sqrt T *ᵥ x)) := by
+        dsimp only [W]; rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec]
+      rw [hW_mul, cfcSqrt_mulVec_dot hT]
+      have h1 := hT_quad ((1 + QY)⁻¹ *ᵥ (CFC.sqrt T *ᵥ x))
+      have h2 := inv_mulVec_dot_le_one_add_posSemidef hQY (CFC.sqrt T *ᵥ x)
+      rw [one_pow, one_mul, cfcSqrt_mulVec_dot hT] at h2
+      have h3 := hT_quad x
+      calc ((1 + QY)⁻¹ *ᵥ (CFC.sqrt T *ᵥ x)) ⬝ᵥ (T *ᵥ ((1 + QY)⁻¹ *ᵥ (CFC.sqrt T *ᵥ x)))
+          ≤ (2 : ℝ)⁻¹ * (((1 + QY)⁻¹ *ᵥ (CFC.sqrt T *ᵥ x)) ⬝ᵥ
+              ((1 + QY)⁻¹ *ᵥ (CFC.sqrt T *ᵥ x))) := h1
+        _ ≤ (2 : ℝ)⁻¹ * (x ⬝ᵥ (T *ᵥ x)) := mul_le_mul_of_nonneg_left h2 (by positivity)
+        _ ≤ (2 : ℝ)⁻¹ * ((2 : ℝ)⁻¹ * (x ⬝ᵥ x)) := mul_le_mul_of_nonneg_left h3 (by positivity)
+        _ = (2 : ℝ)⁻¹ ^ 2 * (x ⬝ᵥ x) := by ring
+    have htr_le := abs_trace_mul_realToeplitzSymbol_le (by positivity : (0 : ℝ) ≤ (2 : ℝ)⁻¹)
+      hW_bound (hfX.sub hfY)
+    rw [← htr_eq] at htr_le
+    have htr_le' := (le_abs_self _).trans htr_le
+    rw [show (2 * Real.pi)⁻¹ * (2 : ℝ)⁻¹ = (4 * Real.pi)⁻¹ by ring] at htr_le'
+    exact (sub_le_iff_le_add'.mpr hlog).trans htr_le'
+  have h12 := hstep hV₁ hV₂ hfK₁ hfK₂ rfl rfl
+  have h21 := hstep hV₂ hV₁ hfK₂ hfK₁ rfl rfl
+  have habs_sym : ∫ ω in Set.Icc (-Real.pi) Real.pi, |fK₂ ω - fK₁ ω| =
+      ∫ ω in Set.Icc (-Real.pi) Real.pi, |fK₁ ω - fK₂ ω| :=
+    setIntegral_congr_fun measurableSet_Icc fun ω _ ↦ abs_sub_comm _ _
+  rw [habs_sym] at h21
+  have hdiff_abs : |Real.log (tFactor S V₁) - Real.log (tFactor S V₂)| ≤
       (n : ℝ) * ((4 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |fK₁ ω - fK₂ ω|) := by
-    rw [abs_le]; constructor
-    · have h1 : Real.log (B fK₂).det - Real.log (B fK₁).det ≤
-          (n : ℝ) * ((4 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |fK₁ ω - fK₂ ω|) :=
-        calc Real.log (B fK₂).det - Real.log (B fK₁).det
-            ≤ ((B fK₁)⁻¹ * (B fK₂ - B fK₁)).trace := hlog21
-          _ = ((B fK₁)⁻¹ * Matrix.realToeplitzSymbol n (fK₂ - fK₁)).trace := by rw [hsub21]
-          _ ≤ |((B fK₁)⁻¹ * Matrix.realToeplitzSymbol n (fK₂ - fK₁)).trace| := le_abs_self _
-          _ ≤ (n : ℝ) * ((2 * Real.pi)⁻¹ * (2 : ℝ)⁻¹ *
-                ∫ ω in Set.Icc (-Real.pi) Real.pi, |(fK₂ - fK₁) ω|) := htr21
-          _ = (n : ℝ) * ((4 * Real.pi)⁻¹ *
-                ∫ ω in Set.Icc (-Real.pi) Real.pi, |fK₁ ω - fK₂ ω|) := by
-              rw [habs_int_sym, hcoeff]
-      linarith
-    · have h2 : Real.log (B fK₁).det - Real.log (B fK₂).det ≤
-          (n : ℝ) * ((4 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |fK₁ ω - fK₂ ω|) :=
-        calc Real.log (B fK₁).det - Real.log (B fK₂).det
-            ≤ ((B fK₂)⁻¹ * (B fK₁ - B fK₂)).trace := hlog12
-          _ = ((B fK₂)⁻¹ * Matrix.realToeplitzSymbol n (fK₁ - fK₂)).trace := by rw [hsub12]
-          _ ≤ |((B fK₂)⁻¹ * Matrix.realToeplitzSymbol n (fK₁ - fK₂)).trace| := le_abs_self _
-          _ ≤ (n : ℝ) * ((2 * Real.pi)⁻¹ * (2 : ℝ)⁻¹ *
-                ∫ ω in Set.Icc (-Real.pi) Real.pi, |(fK₁ - fK₂) ω|) := htr12
-          _ = (n : ℝ) * ((4 * Real.pi)⁻¹ *
-                ∫ ω in Set.Icc (-Real.pi) Real.pi, |fK₁ ω - fK₂ ω|) := by
-              dsimp only [Pi.sub_apply]; rw [hcoeff]
-      linarith
+    rw [hlog_sub_eq, abs_le]
+    exact ⟨by linarith, h12⟩
   rw [← mul_sub, abs_mul, abs_of_pos (inv_pos.mpr hn_pos)]
-  calc (n : ℝ)⁻¹ * |Real.log (B fK₁).det - Real.log (B fK₂).det|
+  calc (n : ℝ)⁻¹ * |Real.log (tFactor S V₁) - Real.log (tFactor S V₂)|
       ≤ (n : ℝ)⁻¹ * ((n : ℝ) * ((4 * Real.pi)⁻¹ *
           ∫ ω in Set.Icc (-Real.pi) Real.pi, |fK₁ ω - fK₂ ω|)) :=
         mul_le_mul_of_nonneg_left hdiff_abs (inv_nonneg.mpr hn_pos.le)
     _ = (4 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |fK₁ ω - fK₂ ω| := by
+        rw [← mul_assoc, inv_mul_cancel₀ hn_pos.ne', one_mul]
+
+/-- One-sided `L¹`-Lipschitz bound for `n⁻¹ ln tFactor (T_n(f_S)) (T_n(f_K))` in `f_S` when
+`0 ≤ f_K ≤ K` on `[-π, π]`, without lower/upper bounds on `f_S`. -/
+theorem abs_log_tFactor_realToeplitzSymbol_sub_le_left (n : ℕ) {fS₁ fS₂ fK : ℝ → ℝ} {K : ℝ}
+    (hK : 0 ≤ K)
+    (hfS₁ : IntegrableOn fS₁ (Set.Icc (-Real.pi) Real.pi) volume)
+    (hfS₁_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fS₁ ω)
+    (hfS₂ : IntegrableOn fS₂ (Set.Icc (-Real.pi) Real.pi) volume)
+    (hfS₂_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fS₂ ω)
+    (hfK : IntegrableOn fK (Set.Icc (-Real.pi) Real.pi) volume)
+    (hbndK : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fK ω ∈ Set.Icc 0 K) :
+    |(n : ℝ)⁻¹ * Real.log (tFactor (Matrix.realToeplitzSymbol n fS₁)
+          (Matrix.realToeplitzSymbol n fK)) -
+        (n : ℝ)⁻¹ * Real.log (tFactor (Matrix.realToeplitzSymbol n fS₂)
+          (Matrix.realToeplitzSymbol n fK))| ≤
+      (2 * Real.pi)⁻¹ * (K + 4) * ∫ ω in Set.Icc (-Real.pi) Real.pi, |fS₁ ω - fS₂ ω| := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simp only [CharP.cast_eq_zero, inv_zero, zero_mul, sub_self, abs_zero]
+    exact mul_nonneg (by positivity) (integral_nonneg fun _ ↦ abs_nonneg _)
+  have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn
+  let S₁ := Matrix.realToeplitzSymbol n fS₁
+  let S₂ := Matrix.realToeplitzSymbol n fS₂
+  let V := Matrix.realToeplitzSymbol n fK
+  have hS₁ : S₁.PosSemidef := Matrix.posSemidef_realToeplitzSymbol_of_nonneg
+    (intervalIntegrable_of_integrableOn_Icc hfS₁) hfS₁_nn
+  have hS₂ : S₂.PosSemidef := Matrix.posSemidef_realToeplitzSymbol_of_nonneg
+    (intervalIntegrable_of_integrableOn_Icc hfS₂) hfS₂_nn
+  have hV : V.PosSemidef := Matrix.posSemidef_realToeplitzSymbol_of_nonneg
+    (intervalIntegrable_of_integrableOn_Icc hfK) fun ω hω ↦ (hbndK ω hω).1
+  have hV_ray (x : Fin n → ℝ) : x ⬝ᵥ (V *ᵥ x) ≤ K * (x ⬝ᵥ x) :=
+    (rayleigh_realToeplitzSymbol_bounds (intervalIntegrable_of_integrableOn_Icc hfK) hbndK x).2
+  let A2 (S : Matrix (Fin n) (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ := 1 + (2 : ℝ) • S
+  let T (S : Matrix (Fin n) (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ := (2 : ℝ)⁻¹ • (1 - (A2 S)⁻¹)
+  have hN_step {X Y : Matrix (Fin n) (Fin n) ℝ} {fX fY : ℝ → ℝ}
+      (hX : X.PosSemidef) (hY : Y.PosSemidef)
+      (hfX : IntegrableOn fX (Set.Icc (-Real.pi) Real.pi) volume)
+      (hfY : IntegrableOn fY (Set.Icc (-Real.pi) Real.pi) volume)
+      (hX_eq : X = Matrix.realToeplitzSymbol n fX)
+      (hY_eq : Y = Matrix.realToeplitzSymbol n fY) :
+      Real.log (1 + CFC.sqrt V * T X * CFC.sqrt V).det -
+          Real.log (1 + CFC.sqrt V * T Y * CFC.sqrt V).det ≤
+        (n : ℝ) * ((2 * Real.pi)⁻¹ * K * ∫ ω in Set.Icc (-Real.pi) Real.pi, |fX ω - fY ω|) ∧
+      Real.log (A2 X).det - Real.log (A2 Y).det ≤
+        (n : ℝ) * ((2 * Real.pi)⁻¹ * 2 * ∫ ω in Set.Icc (-Real.pi) Real.pi, |fX ω - fY ω|) ∧
+      Real.log (1 + Y).det - Real.log (1 + X).det ≤
+        (n : ℝ) * ((2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |fY ω - fX ω|) := by
+    have hX2 : ((2 : ℝ) • X).PosSemidef := hX.smul (by norm_num)
+    have hY2 : ((2 : ℝ) • Y).PosSemidef := hY.smul (by norm_num)
+    have hTX : (T X).PosSemidef := (posSemidef_one_sub_one_add_inv hX2).smul (by norm_num)
+    have hTY : (T Y).PosSemidef := (posSemidef_one_sub_one_add_inv hY2).smul (by norm_num)
+    have hQX : (CFC.sqrt V * T X * CFC.sqrt V).PosSemidef := posSemidef_sandwich_cfcSqrt hV hTX
+    have hQY : (CFC.sqrt V * T Y * CFC.sqrt V).PosSemidef := posSemidef_sandwich_cfcSqrt hV hTY
+    have hNX := posDef_one_add_of_posSemidef hQX
+    have hNY := posDef_one_add_of_posSemidef hQY
+    have hA2X := posDef_one_add_of_posSemidef hX2
+    have hA2Y := posDef_one_add_of_posSemidef hY2
+    have h1X := posDef_one_add_of_posSemidef hX
+    have h1Y := posDef_one_add_of_posSemidef hY
+    have hT_diff : T X - T Y = (A2 Y)⁻¹ * (X - Y) * (A2 X)⁻¹ := by
+      have hinvY : (A2 Y)⁻¹ * A2 Y = 1 :=
+        Matrix.nonsing_inv_mul (A2 Y) (isUnit_iff_ne_zero.mpr hA2Y.det_pos.ne')
+      have hmulX : A2 X * (A2 X)⁻¹ = 1 :=
+        Matrix.mul_nonsing_inv (A2 X) (isUnit_iff_ne_zero.mpr hA2X.det_pos.ne')
+      have hA_diff : A2 X - A2 Y = (2 : ℝ) • (X - Y) := by dsimp [A2]; rw [smul_sub]; abel
+      have hinv_sub : (A2 Y)⁻¹ - (A2 X)⁻¹ = (A2 Y)⁻¹ * (A2 X - A2 Y) * (A2 X)⁻¹ := by
+        rw [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_assoc, hmulX, Matrix.mul_one, hinvY,
+          Matrix.one_mul]
+      calc T X - T Y
+          = (2 : ℝ)⁻¹ • ((A2 Y)⁻¹ - (A2 X)⁻¹) := by
+            dsimp only [T]; rw [← smul_sub]; congr 1; abel
+        _ = (2 : ℝ)⁻¹ • ((A2 Y)⁻¹ * ((2 : ℝ) • (X - Y)) * (A2 X)⁻¹) := by
+            rw [hinv_sub, hA_diff]
+        _ = (A2 Y)⁻¹ * (X - Y) * (A2 X)⁻¹ := by
+            rw [Matrix.mul_smul, Matrix.smul_mul, smul_smul]; norm_num
+    let M := (A2 X)⁻¹ * CFC.sqrt V * (1 + CFC.sqrt V * T Y * CFC.sqrt V)⁻¹ * CFC.sqrt V *
+      (A2 Y)⁻¹
+    have hN_log : Real.log (1 + CFC.sqrt V * T X * CFC.sqrt V).det -
+        Real.log (1 + CFC.sqrt V * T Y * CFC.sqrt V).det ≤
+        (M * Matrix.realToeplitzSymbol n (fX - fY)).trace := by
+      have h1 := Matrix.log_det_le_add_trace_mul_sub hNY hNX
+      have hsub : (1 + CFC.sqrt V * T X * CFC.sqrt V) - (1 + CFC.sqrt V * T Y * CFC.sqrt V) =
+          CFC.sqrt V * (A2 Y)⁻¹ * Matrix.realToeplitzSymbol n (fX - fY) *
+            (A2 X)⁻¹ * CFC.sqrt V := by
+        rw [add_sub_add_left_eq_sub,
+          show CFC.sqrt V * T X * CFC.sqrt V - CFC.sqrt V * T Y * CFC.sqrt V =
+            CFC.sqrt V * (T X - T Y) * CFC.sqrt V by rw [Matrix.mul_sub, Matrix.sub_mul],
+          hT_diff, hX_eq, hY_eq,
+          ← Matrix.realToeplitzSymbol_sub n (intervalIntegrable_of_integrableOn_Icc hfX)
+            (intervalIntegrable_of_integrableOn_Icc hfY)]
+        simp only [Matrix.mul_assoc]
+      have htr : ((1 + CFC.sqrt V * T Y * CFC.sqrt V)⁻¹ *
+            ((1 + CFC.sqrt V * T X * CFC.sqrt V) - (1 + CFC.sqrt V * T Y * CFC.sqrt V))).trace =
+          (M * Matrix.realToeplitzSymbol n (fX - fY)).trace := by
+        rw [hsub]
+        calc ((1 + CFC.sqrt V * T Y * CFC.sqrt V)⁻¹ *
+              (CFC.sqrt V * (A2 Y)⁻¹ * Matrix.realToeplitzSymbol n (fX - fY) *
+                (A2 X)⁻¹ * CFC.sqrt V)).trace
+            = (((1 + CFC.sqrt V * T Y * CFC.sqrt V)⁻¹ *
+                CFC.sqrt V * (A2 Y)⁻¹ * Matrix.realToeplitzSymbol n (fX - fY) *
+                (A2 X)⁻¹) * CFC.sqrt V).trace := by simp only [Matrix.mul_assoc]
+          _ = (CFC.sqrt V * ((1 + CFC.sqrt V * T Y * CFC.sqrt V)⁻¹ *
+                CFC.sqrt V * (A2 Y)⁻¹ * Matrix.realToeplitzSymbol n (fX - fY) *
+                (A2 X)⁻¹)).trace := Matrix.trace_mul_comm _ _
+          _ = ((CFC.sqrt V * (1 + CFC.sqrt V * T Y * CFC.sqrt V)⁻¹ *
+                CFC.sqrt V * (A2 Y)⁻¹ * Matrix.realToeplitzSymbol n (fX - fY)) *
+                (A2 X)⁻¹).trace := by simp only [Matrix.mul_assoc]
+          _ = ((A2 X)⁻¹ * (CFC.sqrt V * (1 + CFC.sqrt V * T Y * CFC.sqrt V)⁻¹ *
+                CFC.sqrt V * (A2 Y)⁻¹ * Matrix.realToeplitzSymbol n (fX - fY))).trace :=
+              Matrix.trace_mul_comm _ _
+          _ = (M * Matrix.realToeplitzSymbol n (fX - fY)).trace := by
+              simp only [M, Matrix.mul_assoc]
+      linarith
+    have hM_bound (x : Fin n → ℝ) : (M *ᵥ x) ⬝ᵥ (M *ᵥ x) ≤ K ^ 2 * (x ⬝ᵥ x) := by
+      let y₁ := (A2 Y)⁻¹ *ᵥ x
+      let y₂ := CFC.sqrt V *ᵥ y₁
+      let y₃ := (1 + CFC.sqrt V * T Y * CFC.sqrt V)⁻¹ *ᵥ y₂
+      let y₄ := CFC.sqrt V *ᵥ y₃
+      have hMy : M *ᵥ x = (A2 X)⁻¹ *ᵥ y₄ := by
+        dsimp only [M, y₄, y₃, y₂, y₁]
+        simp only [← Matrix.mulVec_mulVec]
+      have h1 : y₁ ⬝ᵥ y₁ ≤ x ⬝ᵥ x := by
+        simpa only [one_pow, one_mul] using inv_mulVec_dot_le_one_add_posSemidef hY2 x
+      have h2 : y₂ ⬝ᵥ y₂ ≤ K * (y₁ ⬝ᵥ y₁) := by
+        dsimp only [y₂]; rw [cfcSqrt_mulVec_dot hV]; exact hV_ray y₁
+      have h3 : y₃ ⬝ᵥ y₃ ≤ y₂ ⬝ᵥ y₂ := by
+        simpa only [one_pow, one_mul] using inv_mulVec_dot_le_one_add_posSemidef hQY y₂
+      have h4 : y₄ ⬝ᵥ y₄ ≤ K * (y₃ ⬝ᵥ y₃) := by
+        dsimp only [y₄]; rw [cfcSqrt_mulVec_dot hV]; exact hV_ray y₃
+      have h5 : ((A2 X)⁻¹ *ᵥ y₄) ⬝ᵥ ((A2 X)⁻¹ *ᵥ y₄) ≤ y₄ ⬝ᵥ y₄ := by
+        simpa only [one_pow, one_mul] using inv_mulVec_dot_le_one_add_posSemidef hX2 y₄
+      rw [hMy]
+      calc ((A2 X)⁻¹ *ᵥ y₄) ⬝ᵥ ((A2 X)⁻¹ *ᵥ y₄)
+          ≤ y₄ ⬝ᵥ y₄ := h5
+        _ ≤ K * (y₃ ⬝ᵥ y₃) := h4
+        _ ≤ K * (y₂ ⬝ᵥ y₂) := mul_le_mul_of_nonneg_left h3 hK
+        _ ≤ K * (K * (y₁ ⬝ᵥ y₁)) := mul_le_mul_of_nonneg_left h2 hK
+        _ ≤ K * (K * (x ⬝ᵥ x)) := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h1 hK) hK
+        _ = K ^ 2 * (x ⬝ᵥ x) := by ring
+    have hN_res := hN_log.trans ((le_abs_self _).trans
+      (abs_trace_mul_realToeplitzSymbol_le hK hM_bound (hfX.sub hfY)))
+    have hA2_log : Real.log (A2 X).det - Real.log (A2 Y).det ≤
+        (n : ℝ) * ((2 * Real.pi)⁻¹ * 2 * ∫ ω in Set.Icc (-Real.pi) Real.pi, |fX ω - fY ω|) := by
+      have h1 := Matrix.log_det_le_add_trace_mul_sub hA2Y hA2X
+      have hsub : A2 X - A2 Y = (2 : ℝ) • Matrix.realToeplitzSymbol n (fX - fY) := by
+        dsimp only [A2]; rw [add_sub_add_left_eq_sub, ← smul_sub, hX_eq, hY_eq,
+          ← Matrix.realToeplitzSymbol_sub n (intervalIntegrable_of_integrableOn_Icc hfX)
+            (intervalIntegrable_of_integrableOn_Icc hfY)]
+      have htr : ((A2 Y)⁻¹ * (A2 X - A2 Y)).trace =
+          (((2 : ℝ) • (A2 Y)⁻¹) * Matrix.realToeplitzSymbol n (fX - fY)).trace := by
+        rw [hsub, Matrix.mul_smul, Matrix.smul_mul]
+      have hB (x : Fin n → ℝ) :
+          (((2 : ℝ) • (A2 Y)⁻¹) *ᵥ x) ⬝ᵥ (((2 : ℝ) • (A2 Y)⁻¹) *ᵥ x) ≤ 2 ^ 2 * (x ⬝ᵥ x) := by
+        rw [Matrix.smul_mulVec, dotProduct_smul, smul_dotProduct, smul_eq_mul, smul_eq_mul]
+        have hi := inv_mulVec_dot_le_one_add_posSemidef hY2 x
+        rw [one_pow, one_mul] at hi
+        calc 2 * (2 * (((A2 Y)⁻¹ *ᵥ x) ⬝ᵥ ((A2 Y)⁻¹ *ᵥ x)))
+            ≤ 2 * (2 * (x ⬝ᵥ x)) := mul_le_mul_of_nonneg_left
+              (mul_le_mul_of_nonneg_left hi (by norm_num)) (by norm_num)
+          _ = 2 ^ 2 * (x ⬝ᵥ x) := by ring
+      have htr_le := abs_trace_mul_realToeplitzSymbol_le (by norm_num : (0 : ℝ) ≤ 2) hB
+        (hfX.sub hfY)
+      rw [← htr] at htr_le
+      exact (sub_le_iff_le_add'.mpr h1).trans ((le_abs_self _).trans htr_le)
+    have h1_log : Real.log (1 + Y).det - Real.log (1 + X).det ≤
+        (n : ℝ) * ((2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |fY ω - fX ω|) := by
+      have h1 := Matrix.log_det_le_add_trace_mul_sub h1X h1Y
+      have hsub : (1 + Y) - (1 + X) = Matrix.realToeplitzSymbol n (fY - fX) := by
+        rw [add_sub_add_left_eq_sub, hX_eq, hY_eq,
+          ← Matrix.realToeplitzSymbol_sub n (intervalIntegrable_of_integrableOn_Icc hfY)
+            (intervalIntegrable_of_integrableOn_Icc hfX)]
+      have htr_le := abs_trace_mul_realToeplitzSymbol_le zero_le_one
+        (inv_mulVec_dot_le_one_add_posSemidef hX) (hfY.sub hfX)
+      rw [← hsub, mul_one] at htr_le
+      exact (sub_le_iff_le_add'.mpr h1).trans ((le_abs_self _).trans htr_le)
+    exact ⟨hN_res, hA2_log, h1_log⟩
+  have hlog_eq (S : Matrix (Fin n) (Fin n) ℝ) (hS : S.PosSemidef) :
+      Real.log (tFactor S V) =
+        Real.log (1 + CFC.sqrt V * T S * CFC.sqrt V).det +
+          Real.log (A2 S).det - 2 * Real.log (1 + S).det := by
+    have hfac := (tFactor_mul_det_eq_sandwich hS hV).2
+    have hS1 := posDef_one_add_of_posSemidef hS
+    have hA2 := posDef_one_add_of_posSemidef (hS.smul (by norm_num : (0 : ℝ) ≤ 2))
+    have hN := posDef_one_add_of_posSemidef
+      (posSemidef_sandwich_cfcSqrt hV ((posSemidef_one_sub_one_add_inv
+        (hS.smul (by norm_num : (0 : ℝ) ≤ 2))).smul (by norm_num : (0 : ℝ) ≤ 2⁻¹)))
+    have h := congrArg Real.log hfac
+    rw [Real.log_mul (tFactor_pos hS hV).ne' (pow_ne_zero 2 hS1.det_pos.ne'), Real.log_pow,
+      Real.log_mul hN.det_pos.ne' hA2.det_pos.ne', Nat.cast_ofNat] at h
+    dsimp only [A2, T]
+    linarith
+  obtain ⟨hN12, hA12, h1_12⟩ := hN_step hS₁ hS₂ hfS₁ hfS₂ rfl rfl
+  obtain ⟨hN21, hA21, h1_21⟩ := hN_step hS₂ hS₁ hfS₂ hfS₁ rfl rfl
+  have habs_sym : ∫ ω in Set.Icc (-Real.pi) Real.pi, |fS₂ ω - fS₁ ω| =
+      ∫ ω in Set.Icc (-Real.pi) Real.pi, |fS₁ ω - fS₂ ω| :=
+    setIntegral_congr_fun measurableSet_Icc fun ω _ ↦ abs_sub_comm _ _
+  rw [habs_sym] at hN21 hA21 h1_12
+  have hupper : Real.log (tFactor S₁ V) - Real.log (tFactor S₂ V) ≤
+      (n : ℝ) * ((2 * Real.pi)⁻¹ * (K + 4) *
+        ∫ ω in Set.Icc (-Real.pi) Real.pi, |fS₁ ω - fS₂ ω|) := by
+    rw [hlog_eq S₁ hS₁, hlog_eq S₂ hS₂]
+    linarith
+  have hlower : Real.log (tFactor S₂ V) - Real.log (tFactor S₁ V) ≤
+      (n : ℝ) * ((2 * Real.pi)⁻¹ * (K + 4) *
+        ∫ ω in Set.Icc (-Real.pi) Real.pi, |fS₁ ω - fS₂ ω|) := by
+    rw [hlog_eq S₁ hS₁, hlog_eq S₂ hS₂]
+    linarith
+  have hdiff_abs : |Real.log (tFactor S₁ V) - Real.log (tFactor S₂ V)| ≤
+      (n : ℝ) * ((2 * Real.pi)⁻¹ * (K + 4) * ∫ ω in Set.Icc (-Real.pi) Real.pi, |fS₁ ω - fS₂ ω|) :=
+    abs_le.mpr ⟨by linarith, by linarith⟩
+  rw [← mul_sub, abs_mul, abs_of_pos (inv_pos.mpr hn_pos)]
+  calc (n : ℝ)⁻¹ * |Real.log (tFactor S₁ V) - Real.log (tFactor S₂ V)|
+      ≤ (n : ℝ)⁻¹ * ((n : ℝ) * ((2 * Real.pi)⁻¹ * (K + 4) *
+          ∫ ω in Set.Icc (-Real.pi) Real.pi, |fS₁ ω - fS₂ ω|)) :=
+        mul_le_mul_of_nonneg_left hdiff_abs (inv_nonneg.mpr hn_pos.le)
+    _ = (2 * Real.pi)⁻¹ * (K + 4) * ∫ ω in Set.Icc (-Real.pi) Real.pi, |fS₁ ω - fS₂ ω| := by
         rw [← mul_assoc, inv_mul_cancel₀ hn_pos.ne', one_mul]
 
 private lemma abs_log_det_B_sub_fS_le (n : ℕ) {fS₁ fS₂ fK : ℝ → ℝ} {mS MS mK MK : ℝ}
@@ -659,34 +656,30 @@ theorem abs_log_tFactor_realToeplitzSymbol_sub_le (n : ℕ) {fS₁ fS₂ fK₁ f
         (4 * Real.pi)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, |fK₁ ω - fK₂ ω|) := by
   let S₁ := Matrix.realToeplitzSymbol n fS₁
   let S₂ := Matrix.realToeplitzSymbol n fS₂
-  let K₁ := Matrix.realToeplitzSymbol n fK₁
-  let K₂ := Matrix.realToeplitzSymbol n fK₂
   have hS₁ := posDef_realToeplitzSymbol_of_bounds hmS hfS₁ hbndS₁ (n := n)
   have hS₂ := posDef_realToeplitzSymbol_of_bounds hmS hfS₂ hbndS₂ (n := n)
   have h1S₁ := posDef_one_add_of_posSemidef hS₁.posSemidef
   have h1S₂ := posDef_one_add_of_posSemidef hS₂.posSemidef
-  let B : (ℝ → ℝ) → (ℝ → ℝ) → Matrix (Fin n) (Fin n) ℝ :=
-    fun fS fK ↦ (Matrix.realToeplitzSymbol n fS)⁻¹ + (2 : ℝ) • 1 + Matrix.realToeplitzSymbol n fK
-  have hB_pd (fS fK : ℝ → ℝ) (hfS : IntegrableOn fS (Set.Icc (-Real.pi) Real.pi) volume)
-      (hbS : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fS ω ∈ Set.Icc mS MS)
-      (hfK : IntegrableOn fK (Set.Icc (-Real.pi) Real.pi) volume)
-      (hbK : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fK ω ∈ Set.Icc mK MK) :
-      (B fS fK).PosDef :=
-    (isHermitian_inv_add_two_add_realToeplitzSymbol n fK hmS hfS hbS).posDef_iff_eigenvalues_pos.mpr
-      fun i ↦ by
-        linarith [(eigenvalues_inv_add_two_add_realToeplitzSymbol_mem_Icc hmS hmSK hmK hfS hbS
-          hfK hbK i).1]
-  have hB₁₁ := hB_pd fS₁ fK₁ hfS₁ hbndS₁ hfK₁ hbndK₁
-  have hB₂₂ := hB_pd fS₂ fK₂ hfS₂ hbndS₂ hfK₂ hbndK₂
-  have hlog_eq (fS fK : ℝ → ℝ) (hS : (Matrix.realToeplitzSymbol n fS).PosDef)
-      (h1S : (1 + Matrix.realToeplitzSymbol n fS).PosDef) (hB : (B fS fK).PosDef) :
+  let B : (ℝ → ℝ) → Matrix (Fin n) (Fin n) ℝ :=
+    fun fS ↦ (Matrix.realToeplitzSymbol n fS)⁻¹ + (2 : ℝ) • 1 + Matrix.realToeplitzSymbol n fK₂
+  have hB_pd (fS : ℝ → ℝ) (hfS : IntegrableOn fS (Set.Icc (-Real.pi) Real.pi) volume)
+      (hbS : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fS ω ∈ Set.Icc mS MS) :
+      (B fS).PosDef :=
+    (isHermitian_inv_add_two_add_realToeplitzSymbol n fK₂ hmS hfS
+        hbS).posDef_iff_eigenvalues_pos.mpr fun i ↦ by
+      linarith [(eigenvalues_inv_add_two_add_realToeplitzSymbol_mem_Icc hmS hmSK hmK hfS hbS
+        hfK₂ hbndK₂ i).1]
+  have hB₁ := hB_pd fS₁ hfS₁ hbndS₁
+  have hB₂ := hB_pd fS₂ hfS₂ hbndS₂
+  have hlog_eq (fS : ℝ → ℝ) (hS : (Matrix.realToeplitzSymbol n fS).PosDef)
+      (h1S : (1 + Matrix.realToeplitzSymbol n fS).PosDef) (hB : (B fS).PosDef) :
       (n : ℝ)⁻¹ * Real.log (tFactor (Matrix.realToeplitzSymbol n fS)
-          (Matrix.realToeplitzSymbol n fK)) =
+          (Matrix.realToeplitzSymbol n fK₂)) =
         (n : ℝ)⁻¹ * Real.log (Matrix.realToeplitzSymbol n fS).det +
-        (n : ℝ)⁻¹ * Real.log (B fS fK).det -
+        (n : ℝ)⁻¹ * Real.log (B fS).det -
         2 * ((n : ℝ)⁻¹ * Real.log (1 + Matrix.realToeplitzSymbol n fS).det) := by
     rw [tFactor_eq_mul_det_inv_add_two_add hS]
-    change (n : ℝ)⁻¹ * Real.log ((Matrix.realToeplitzSymbol n fS).det * (B fS fK).det /
+    change (n : ℝ)⁻¹ * Real.log ((Matrix.realToeplitzSymbol n fS).det * (B fS).det /
         (1 + Matrix.realToeplitzSymbol n fS).det ^ 2) = _
     rw [Real.log_div (mul_ne_zero hS.det_pos.ne' hB.det_pos.ne') (pow_ne_zero 2 h1S.det_pos.ne'),
       Real.log_mul hS.det_pos.ne' hB.det_pos.ne', Real.log_pow]
@@ -708,69 +701,67 @@ theorem abs_log_tFactor_realToeplitzSymbol_sub_le (n : ℕ) {fS₁ fS₂ fK₁ f
         ∫ ω in Set.Icc (-Real.pi) Real.pi, |fS₁ ω - fS₂ ω| :=
     setIntegral_congr_fun measurableSet_Icc fun ω _ ↦ by ring_nf
   rw [h1S_int_eq] at h1S_term
-  have hBK_term := abs_log_det_B_sub_fK_le n hmS hmSK hmK hfS₁ hbndS₁ hfK₁ hbndK₁ hfK₂ hbndK₂
   have hBS_term := abs_log_det_B_sub_fS_le n hmS hmSK hmK hfS₁ hbndS₁ hfS₂ hbndS₂ hfK₂ hbndK₂
-  dsimp only at hBK_term hBS_term
-  have hB_tot : |(n : ℝ)⁻¹ * Real.log (B fS₁ fK₁).det - (n : ℝ)⁻¹ * Real.log (B fS₂ fK₂).det| ≤
-      (2 * Real.pi)⁻¹ * (2⁻¹ * mS⁻¹ ^ 2) * (∫ ω in Set.Icc (-Real.pi) Real.pi, |fS₁ ω - fS₂ ω|) +
-        (4 * Real.pi)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, |fK₁ ω - fK₂ ω|) := by
-    have htri := abs_sub_le ((n : ℝ)⁻¹ * Real.log (B fS₁ fK₁).det)
-      ((n : ℝ)⁻¹ * Real.log (B fS₁ fK₂).det) ((n : ℝ)⁻¹ * Real.log (B fS₂ fK₂).det)
-    have hBK' :
-        |(n : ℝ)⁻¹ * Real.log (B fS₁ fK₁).det - (n : ℝ)⁻¹ * Real.log (B fS₁ fK₂).det| ≤
-          (4 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |fK₁ ω - fK₂ ω| := hBK_term
-    have hBS' :
-        |(n : ℝ)⁻¹ * Real.log (B fS₁ fK₂).det - (n : ℝ)⁻¹ * Real.log (B fS₂ fK₂).det| ≤
+  dsimp only at hBS_term
+  have hK_term := abs_log_tFactor_realToeplitzSymbol_sub_le_right n hfS₁
+    (fun ω hω ↦ hmS.le.trans (hbndS₁ ω hω).1) hfK₁ (fun ω hω ↦ hmK.trans (hbndK₁ ω hω).1)
+    hfK₂ (fun ω hω ↦ hmK.trans (hbndK₂ ω hω).1)
+  have hS_var :
+      |(n : ℝ)⁻¹ * Real.log (tFactor S₁ (Matrix.realToeplitzSymbol n fK₂)) -
+          (n : ℝ)⁻¹ * Real.log (tFactor S₂ (Matrix.realToeplitzSymbol n fK₂))| ≤
+        (2 * Real.pi)⁻¹ * (mS⁻¹ + 2⁻¹ * mS⁻¹ ^ 2 + 2 * (1 + mS)⁻¹) *
+          ∫ ω in Set.Icc (-Real.pi) Real.pi, |fS₁ ω - fS₂ ω| := by
+    rw [hlog_eq fS₁ hS₁ h1S₁ hB₁, hlog_eq fS₂ hS₂ h1S₂ hB₂]
+    have hdiff_split :
+        ((n : ℝ)⁻¹ * Real.log S₁.det + (n : ℝ)⁻¹ * Real.log (B fS₁).det -
+            2 * ((n : ℝ)⁻¹ * Real.log (1 + S₁).det)) -
+          ((n : ℝ)⁻¹ * Real.log S₂.det + (n : ℝ)⁻¹ * Real.log (B fS₂).det -
+            2 * ((n : ℝ)⁻¹ * Real.log (1 + S₂).det)) =
+        ((n : ℝ)⁻¹ * Real.log S₁.det - (n : ℝ)⁻¹ * Real.log S₂.det) +
+          ((n : ℝ)⁻¹ * Real.log (B fS₁).det - (n : ℝ)⁻¹ * Real.log (B fS₂).det) +
+          -(2 * ((n : ℝ)⁻¹ * Real.log (1 + S₁).det - (n : ℝ)⁻¹ * Real.log (1 + S₂).det)) := by
+      ring
+    rw [hdiff_split]
+    have htri1 : |((n : ℝ)⁻¹ * Real.log S₁.det - (n : ℝ)⁻¹ * Real.log S₂.det) +
+          ((n : ℝ)⁻¹ * Real.log (B fS₁).det - (n : ℝ)⁻¹ * Real.log (B fS₂).det) +
+          -(2 * ((n : ℝ)⁻¹ * Real.log (1 + S₁).det - (n : ℝ)⁻¹ * Real.log (1 + S₂).det))| ≤
+        |(n : ℝ)⁻¹ * Real.log S₁.det - (n : ℝ)⁻¹ * Real.log S₂.det| +
+          |(n : ℝ)⁻¹ * Real.log (B fS₁).det - (n : ℝ)⁻¹ * Real.log (B fS₂).det| +
+          2 * |(n : ℝ)⁻¹ * Real.log (1 + S₁).det - (n : ℝ)⁻¹ * Real.log (1 + S₂).det| := by
+      have h1 := abs_add_le
+        (((n : ℝ)⁻¹ * Real.log S₁.det - (n : ℝ)⁻¹ * Real.log S₂.det) +
+          ((n : ℝ)⁻¹ * Real.log (B fS₁).det - (n : ℝ)⁻¹ * Real.log (B fS₂).det))
+        (-(2 * ((n : ℝ)⁻¹ * Real.log (1 + S₁).det - (n : ℝ)⁻¹ * Real.log (1 + S₂).det)))
+      have h2 := abs_add_le ((n : ℝ)⁻¹ * Real.log S₁.det - (n : ℝ)⁻¹ * Real.log S₂.det)
+        ((n : ℝ)⁻¹ * Real.log (B fS₁).det - (n : ℝ)⁻¹ * Real.log (B fS₂).det)
+      rw [abs_neg, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)] at h1
+      linarith
+    have hcomb_eq :
+        (2 * Real.pi * mS)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, |fS₁ ω - fS₂ ω|) +
           (2 * Real.pi)⁻¹ * (2⁻¹ * mS⁻¹ ^ 2) *
-            ∫ ω in Set.Icc (-Real.pi) Real.pi, |fS₁ ω - fS₂ ω| := hBS_term
-    linarith [htri, hBK', hBS']
-  rw [hlog_eq fS₁ fK₁ hS₁ h1S₁ hB₁₁, hlog_eq fS₂ fK₂ hS₂ h1S₂ hB₂₂]
-  have hdiff_split :
-      ((n : ℝ)⁻¹ * Real.log S₁.det + (n : ℝ)⁻¹ * Real.log (B fS₁ fK₁).det -
-          2 * ((n : ℝ)⁻¹ * Real.log (1 + S₁).det)) -
-        ((n : ℝ)⁻¹ * Real.log S₂.det + (n : ℝ)⁻¹ * Real.log (B fS₂ fK₂).det -
-          2 * ((n : ℝ)⁻¹ * Real.log (1 + S₂).det)) =
-      ((n : ℝ)⁻¹ * Real.log S₁.det - (n : ℝ)⁻¹ * Real.log S₂.det) +
-        ((n : ℝ)⁻¹ * Real.log (B fS₁ fK₁).det - (n : ℝ)⁻¹ * Real.log (B fS₂ fK₂).det) +
-        -(2 * ((n : ℝ)⁻¹ * Real.log (1 + S₁).det - (n : ℝ)⁻¹ * Real.log (1 + S₂).det)) := by
-    ring
-  rw [hdiff_split]
-  have htri1 : |((n : ℝ)⁻¹ * Real.log S₁.det - (n : ℝ)⁻¹ * Real.log S₂.det) +
-        ((n : ℝ)⁻¹ * Real.log (B fS₁ fK₁).det - (n : ℝ)⁻¹ * Real.log (B fS₂ fK₂).det) +
-        -(2 * ((n : ℝ)⁻¹ * Real.log (1 + S₁).det - (n : ℝ)⁻¹ * Real.log (1 + S₂).det))| ≤
-      |(n : ℝ)⁻¹ * Real.log S₁.det - (n : ℝ)⁻¹ * Real.log S₂.det| +
-        |(n : ℝ)⁻¹ * Real.log (B fS₁ fK₁).det - (n : ℝ)⁻¹ * Real.log (B fS₂ fK₂).det| +
-        2 * |(n : ℝ)⁻¹ * Real.log (1 + S₁).det - (n : ℝ)⁻¹ * Real.log (1 + S₂).det| := by
-    have h1 := abs_add_le
-      (((n : ℝ)⁻¹ * Real.log S₁.det - (n : ℝ)⁻¹ * Real.log S₂.det) +
-        ((n : ℝ)⁻¹ * Real.log (B fS₁ fK₁).det - (n : ℝ)⁻¹ * Real.log (B fS₂ fK₂).det))
-      (-(2 * ((n : ℝ)⁻¹ * Real.log (1 + S₁).det - (n : ℝ)⁻¹ * Real.log (1 + S₂).det)))
-    have h2 := abs_add_le ((n : ℝ)⁻¹ * Real.log S₁.det - (n : ℝ)⁻¹ * Real.log S₂.det)
-      ((n : ℝ)⁻¹ * Real.log (B fS₁ fK₁).det - (n : ℝ)⁻¹ * Real.log (B fS₂ fK₂).det)
-    rw [abs_neg, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)] at h1
-    linarith
-  have hcomb_eq :
-      (2 * Real.pi * mS)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, |fS₁ ω - fS₂ ω|) +
-        ((2 * Real.pi)⁻¹ * (2⁻¹ * mS⁻¹ ^ 2) *
             (∫ ω in Set.Icc (-Real.pi) Real.pi, |fS₁ ω - fS₂ ω|) +
-          (4 * Real.pi)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, |fK₁ ω - fK₂ ω|)) +
-        2 * ((2 * Real.pi * (1 + mS))⁻¹ *
-          (∫ ω in Set.Icc (-Real.pi) Real.pi, |fS₁ ω - fS₂ ω|)) =
-      (2 * Real.pi)⁻¹ * (mS⁻¹ + 2⁻¹ * mS⁻¹ ^ 2 + 2 * (1 + mS)⁻¹) *
-          (∫ ω in Set.Icc (-Real.pi) Real.pi, |fS₁ ω - fS₂ ω|) +
-        (4 * Real.pi)⁻¹ * (∫ ω in Set.Icc (-Real.pi) Real.pi, |fK₁ ω - fK₂ ω|) := by
-    have ha : (2 * Real.pi * mS)⁻¹ = (2 * Real.pi)⁻¹ * mS⁻¹ := by rw [mul_inv_rev, mul_comm]
-    have hb : (2 * Real.pi * (1 + mS))⁻¹ = (2 * Real.pi)⁻¹ * (1 + mS)⁻¹ := by
-      rw [mul_inv_rev, mul_comm]
-    rw [ha, hb]; ring
-  linarith [htri1, hS_term, hB_tot, h1S_term, hcomb_eq]
+          2 * ((2 * Real.pi * (1 + mS))⁻¹ *
+            (∫ ω in Set.Icc (-Real.pi) Real.pi, |fS₁ ω - fS₂ ω|)) =
+        (2 * Real.pi)⁻¹ * (mS⁻¹ + 2⁻¹ * mS⁻¹ ^ 2 + 2 * (1 + mS)⁻¹) *
+          (∫ ω in Set.Icc (-Real.pi) Real.pi, |fS₁ ω - fS₂ ω|) := by
+      have ha : (2 * Real.pi * mS)⁻¹ = (2 * Real.pi)⁻¹ * mS⁻¹ := by rw [mul_inv_rev, mul_comm]
+      have hb : (2 * Real.pi * (1 + mS))⁻¹ = (2 * Real.pi)⁻¹ * (1 + mS)⁻¹ := by
+        rw [mul_inv_rev, mul_comm]
+      rw [ha, hb]; ring
+    linarith [htri1, hS_term, hBS_term, h1S_term, hcomb_eq]
+  have htri := abs_sub_le
+    ((n : ℝ)⁻¹ * Real.log (tFactor S₁ (Matrix.realToeplitzSymbol n fK₁)))
+    ((n : ℝ)⁻¹ * Real.log (tFactor S₁ (Matrix.realToeplitzSymbol n fK₂)))
+    ((n : ℝ)⁻¹ * Real.log (tFactor S₂ (Matrix.realToeplitzSymbol n fK₂)))
+  linarith [htri, hK_term, hS_var]
 
-/-- `L¹`-Lipschitz bound for normalized `2 * klDivOne (1 + T_n(f))` with constant `π⁻¹`. -/
-theorem abs_two_mul_klDivOne_realToeplitzSymbol_sub_le (n : ℕ) {f₁ f₂ : ℝ → ℝ} {M : ℝ}
+/-- `L¹`-Lipschitz bound for normalized `2 * klDivOne (1 + T_n(f))` with constant `π⁻¹`
+for arbitrary nonnegative integrable symbols on `[-π, π]`. -/
+theorem abs_two_mul_klDivOne_realToeplitzSymbol_sub_le (n : ℕ) {f₁ f₂ : ℝ → ℝ}
     (hf₁ : IntegrableOn f₁ (Set.Icc (-Real.pi) Real.pi) volume)
-    (hbnd₁ : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f₁ ω ∈ Set.Icc 0 M)
+    (hf₁_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ f₁ ω)
     (hf₂ : IntegrableOn f₂ (Set.Icc (-Real.pi) Real.pi) volume)
-    (hbnd₂ : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, f₂ ω ∈ Set.Icc 0 M) :
+    (hf₂_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ f₂ ω) :
     |(n : ℝ)⁻¹ * (2 * klDivOne (1 + Matrix.realToeplitzSymbol n f₁)) -
         (n : ℝ)⁻¹ * (2 * klDivOne (1 + Matrix.realToeplitzSymbol n f₂))| ≤
       Real.pi⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω| := by
@@ -778,35 +769,63 @@ theorem abs_two_mul_klDivOne_realToeplitzSymbol_sub_le (n : ℕ) {f₁ f₂ : �
   · simp only [CharP.cast_eq_zero, inv_zero, zero_mul, sub_self, abs_zero]
     exact mul_nonneg (inv_nonneg.mpr Real.pi_pos.le) (integral_nonneg fun _ ↦ abs_nonneg _)
   have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn
-  have hf1_int₁ : IntegrableOn (fun ω ↦ 1 + f₁ ω) (Set.Icc (-Real.pi) Real.pi) volume :=
-    (integrableOn_const (C := (1 : ℝ)) (hs := measure_Icc_lt_top.ne)).add hf₁
-  have hf1_int₂ : IntegrableOn (fun ω ↦ 1 + f₂ ω) (Set.Icc (-Real.pi) Real.pi) volume :=
-    (integrableOn_const (C := (1 : ℝ)) (hs := measure_Icc_lt_top.ne)).add hf₂
-  have hbnd1₁ : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 1 + f₁ ω ∈ Set.Icc 1 (1 + M) :=
-    fun ω hω ↦ ⟨by linarith [(hbnd₁ ω hω).1], by linarith [(hbnd₁ ω hω).2]⟩
-  have hbnd1₂ : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 1 + f₂ ω ∈ Set.Icc 1 (1 + M) :=
-    fun ω hω ↦ ⟨by linarith [(hbnd₂ ω hω).1], by linarith [(hbnd₂ ω hω).2]⟩
-  let A₁ := 1 + Matrix.realToeplitzSymbol n f₁
-  let A₂ := 1 + Matrix.realToeplitzSymbol n f₂
-  have hA₁_eq : A₁ = Matrix.realToeplitzSymbol n (fun ω ↦ 1 + f₁ ω) :=
-    realToeplitzSymbol_one_add n hf₁
-  have hA₂_eq : A₂ = Matrix.realToeplitzSymbol n (fun ω ↦ 1 + f₂ ω) :=
-    realToeplitzSymbol_one_add n hf₂
-  have hA₁_pd := posDef_realToeplitzSymbol_of_bounds one_pos hf1_int₁ hbnd1₁ (n := n)
-  have hA₂_pd := posDef_realToeplitzSymbol_of_bounds one_pos hf1_int₂ hbnd1₂ (n := n)
-  have hA₁ : A₁.PosDef := hA₁_eq ▸ hA₁_pd
-  have hA₂ : A₂.PosDef := hA₂_eq ▸ hA₂_pd
-  have hlog_le := abs_log_det_realToeplitzSymbol_sub_le n one_pos hf1_int₁ hbnd1₁ hf1_int₂ hbnd1₂
-  rw [← hA₁_eq, ← hA₂_eq, mul_one,
-    show ∫ ω in Set.Icc (-Real.pi) Real.pi, |(1 + f₁ ω) - (1 + f₂ ω)| =
-      ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω| from
-      setIntegral_congr_fun measurableSet_Icc fun ω _ ↦ by ring_nf] at hlog_le
+  let S₁ := Matrix.realToeplitzSymbol n f₁
+  let S₂ := Matrix.realToeplitzSymbol n f₂
+  have hS₁ : S₁.PosSemidef := Matrix.posSemidef_realToeplitzSymbol_of_nonneg
+    (intervalIntegrable_of_integrableOn_Icc hf₁) hf₁_nn
+  have hS₂ : S₂.PosSemidef := Matrix.posSemidef_realToeplitzSymbol_of_nonneg
+    (intervalIntegrable_of_integrableOn_Icc hf₂) hf₂_nn
+  let A₁ := 1 + S₁
+  let A₂ := 1 + S₂
+  have hA₁ : A₁.PosDef := posDef_one_add_of_posSemidef hS₁
+  have hA₂ : A₂.PosDef := posDef_one_add_of_posSemidef hS₂
+  have hlog12 : Real.log A₁.det - Real.log A₂.det ≤
+      (n : ℝ) * ((2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω|) := by
+    have h1 := Matrix.log_det_le_add_trace_mul_sub hA₂ hA₁
+    have hsub : A₁ - A₂ = Matrix.realToeplitzSymbol n (f₁ - f₂) := by
+      dsimp only [A₁, A₂, S₁, S₂]
+      rw [add_sub_add_left_eq_sub, Matrix.realToeplitzSymbol_sub n
+        (intervalIntegrable_of_integrableOn_Icc hf₁)
+        (intervalIntegrable_of_integrableOn_Icc hf₂)]
+    have htr := abs_trace_mul_realToeplitzSymbol_le zero_le_one
+      (inv_mulVec_dot_le_one_add_posSemidef hS₂) (hf₁.sub hf₂)
+    rw [← hsub, mul_one] at htr
+    exact (sub_le_iff_le_add'.mpr h1).trans ((le_abs_self _).trans htr)
+  have hlog21 : Real.log A₂.det - Real.log A₁.det ≤
+      (n : ℝ) * ((2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω|) := by
+    have h1 := Matrix.log_det_le_add_trace_mul_sub hA₁ hA₂
+    have hsub : A₂ - A₁ = Matrix.realToeplitzSymbol n (f₂ - f₁) := by
+      dsimp only [A₁, A₂, S₁, S₂]
+      rw [add_sub_add_left_eq_sub, Matrix.realToeplitzSymbol_sub n
+        (intervalIntegrable_of_integrableOn_Icc hf₂)
+        (intervalIntegrable_of_integrableOn_Icc hf₁)]
+    have htr := abs_trace_mul_realToeplitzSymbol_le zero_le_one
+      (inv_mulVec_dot_le_one_add_posSemidef hS₁) (hf₂.sub hf₁)
+    have habs_sym : ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₂ ω - f₁ ω| =
+        ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω| :=
+      setIntegral_congr_fun measurableSet_Icc fun ω _ ↦ abs_sub_comm _ _
+    rw [← hsub, mul_one] at htr
+    dsimp only [Pi.sub_apply] at htr
+    rw [habs_sym] at htr
+    exact (sub_le_iff_le_add'.mpr h1).trans ((le_abs_self _).trans htr)
+  have hlog_le : |(n : ℝ)⁻¹ * Real.log A₁.det - (n : ℝ)⁻¹ * Real.log A₂.det| ≤
+      (2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω| := by
+    rw [← mul_sub, abs_mul, abs_of_pos (inv_pos.mpr hn_pos)]
+    have hdiff : |Real.log A₁.det - Real.log A₂.det| ≤
+        (n : ℝ) * ((2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω|) :=
+      abs_le.mpr ⟨by linarith, by linarith⟩
+    calc (n : ℝ)⁻¹ * |Real.log A₁.det - Real.log A₂.det|
+        ≤ (n : ℝ)⁻¹ * ((n : ℝ) * ((2 * Real.pi)⁻¹ *
+            ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω|)) :=
+          mul_le_mul_of_nonneg_left hdiff (inv_nonneg.mpr hn_pos.le)
+      _ = (2 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω| := by
+          rw [← mul_assoc, inv_mul_cancel₀ hn_pos.ne', one_mul]
   have hinv_sub : A₁⁻¹ - A₂⁻¹ = A₁⁻¹ * (A₂ - A₁) * A₂⁻¹ := by
     have h1 : A₁⁻¹ * A₁ = 1 := Matrix.nonsing_inv_mul A₁ (isUnit_iff_ne_zero.mpr hA₁.det_pos.ne')
     have h2 : A₂ * A₂⁻¹ = 1 := Matrix.mul_nonsing_inv A₂ (isUnit_iff_ne_zero.mpr hA₂.det_pos.ne')
     rw [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_assoc, h2, Matrix.mul_one, h1, Matrix.one_mul]
   have hA_sub : A₂ - A₁ = Matrix.realToeplitzSymbol n (f₂ - f₁) := by
-    change (1 + Matrix.realToeplitzSymbol n f₂) - (1 + Matrix.realToeplitzSymbol n f₁) = _
+    dsimp only [A₁, A₂, S₁, S₂]
     rw [add_sub_add_left_eq_sub, Matrix.realToeplitzSymbol_sub n
       (intervalIntegrable_of_integrableOn_Icc hf₂) (intervalIntegrable_of_integrableOn_Icc hf₁)]
   have htr_eq : A₁⁻¹.trace - A₂⁻¹.trace =
@@ -817,25 +836,17 @@ theorem abs_two_mul_klDivOne_realToeplitzSymbol_sub_le (n : ℕ) {f₁ f₂ : �
           Matrix.trace_mul_comm _ _
       _ = ((A₂⁻¹ * A₁⁻¹) * Matrix.realToeplitzSymbol n (f₂ - f₁)).trace := by
           simp only [Matrix.mul_assoc]
-  have heig₁ : ∀ i, 1 ≤ hA₁_pd.1.eigenvalues i := fun i ↦
-    (eigenvalues_realToeplitzSymbol_mem_Icc hf1_int₁ hbnd1₁ i (n := n)).1
-  have heig₂ : ∀ i, 1 ≤ hA₂_pd.1.eigenvalues i := fun i ↦
-    (eigenvalues_realToeplitzSymbol_mem_Icc hf1_int₂ hbnd1₂ i (n := n)).1
   have hM_bound (x : Fin n → ℝ) :
       ((A₂⁻¹ * A₁⁻¹) *ᵥ x) ⬝ᵥ ((A₂⁻¹ * A₁⁻¹) *ᵥ x) ≤ 1 ^ 2 * (x ⬝ᵥ x) := by
-    have h1 := inv_mulVec_dot_le_of_eigenvalues_ge hA₁_pd one_pos heig₁ x
-    rw [← hA₁_eq] at h1
-    have h2 := inv_mulVec_dot_le_of_eigenvalues_ge hA₂_pd one_pos heig₂ (A₁⁻¹ *ᵥ x)
-    rw [← hA₂_eq] at h2
-    rw [← Matrix.mulVec_mulVec]
-    have h3 : ((1 : ℝ)⁻¹ ^ 2) * ((A₁⁻¹ *ᵥ x) ⬝ᵥ (A₁⁻¹ *ᵥ x)) ≤
-        ((1 : ℝ)⁻¹ ^ 2) * ((1 : ℝ)⁻¹ ^ 2 * (x ⬝ᵥ x)) :=
-      mul_le_mul_of_nonneg_left h1 (by positivity)
-    simpa only [inv_one, one_pow, one_mul] using h2.trans h3
+    have h1 : (A₁⁻¹ *ᵥ x) ⬝ᵥ (A₁⁻¹ *ᵥ x) ≤ x ⬝ᵥ x := by
+      simpa only [one_pow, one_mul] using inv_mulVec_dot_le_one_add_posSemidef hS₁ x
+    have h2 : (A₂⁻¹ *ᵥ (A₁⁻¹ *ᵥ x)) ⬝ᵥ (A₂⁻¹ *ᵥ (A₁⁻¹ *ᵥ x)) ≤ (A₁⁻¹ *ᵥ x) ⬝ᵥ (A₁⁻¹ *ᵥ x) := by
+      simpa only [one_pow, one_mul] using inv_mulVec_dot_le_one_add_posSemidef hS₂ (A₁⁻¹ *ᵥ x)
+    rw [← Matrix.mulVec_mulVec, one_pow, one_mul]
+    exact h2.trans h1
   have htr_le := abs_trace_mul_realToeplitzSymbol_le zero_le_one hM_bound (hf₂.sub hf₁)
-  have habs_sym :
-      ∫ ω in Set.Icc (-Real.pi) Real.pi, |(f₂ - f₁) ω| =
-        ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω| :=
+  have habs_sym : ∫ ω in Set.Icc (-Real.pi) Real.pi, |(f₂ - f₁) ω| =
+      ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω| :=
     setIntegral_congr_fun measurableSet_Icc fun ω _ ↦ abs_sub_comm (f₂ ω) (f₁ ω)
   rw [← htr_eq, habs_sym, mul_one] at htr_le
   have htr_scaled : |(n : ℝ)⁻¹ * (A₁⁻¹.trace - A₂⁻¹.trace)| ≤
@@ -850,7 +861,8 @@ theorem abs_two_mul_klDivOne_realToeplitzSymbol_sub_le (n : ℕ) {f₁ f₂ : �
   have hkl_eq (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.PosDef) :
       2 * klDivOne A = Real.log A.det + A⁻¹.trace - (n : ℝ) := by
     rw [klDivOne_eq_closed_form hA]; ring
-  rw [hkl_eq A₁ hA₁, hkl_eq A₂ hA₂]
+  rw [show 1 + Matrix.realToeplitzSymbol n f₁ = A₁ from rfl,
+    show 1 + Matrix.realToeplitzSymbol n f₂ = A₂ from rfl, hkl_eq A₁ hA₁, hkl_eq A₂ hA₂]
   have hdiff_kl :
       (n : ℝ)⁻¹ * (Real.log A₁.det + A₁⁻¹.trace - (n : ℝ)) -
         (n : ℝ)⁻¹ * (Real.log A₂.det + A₂⁻¹.trace - (n : ℝ)) =
@@ -871,88 +883,78 @@ theorem abs_two_mul_klDivOne_realToeplitzSymbol_sub_le (n : ℕ) {f₁ f₂ : �
           (∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω|) := by rw [add_mul]
     _ = Real.pi⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |f₁ ω - f₂ ω| := by rw [hpi_sum]
 
-/-- `L¹`-Lipschitz bound on `(2π)⁻¹ stationaryFFactor fS fK` with respect to `fK`. -/
-theorem abs_stationaryFFactor_sub_le {fS fK₁ fK₂ : ℝ → ℝ} {mS MS mK MK : ℝ}
-    (hmS : 0 < mS) (hmK : 0 ≤ mK)
+private lemma abs_log_stationary_arg_le {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
+    |Real.log (1 + x * (y - x) / (1 + x) ^ 2)| ≤ 2 * x + y := by
+  have h1x : (0 : ℝ) < 1 + x := by linarith
+  have hid : 1 + x * (y - x) / (1 + x) ^ 2 = (1 + 2 * x + x * y) / (1 + x) ^ 2 := by
+    field_simp [h1x.ne']; ring
+  rw [hid]
+  have hnum_ge : 1 ≤ 1 + 2 * x + x * y := by nlinarith
+  have harg_ge : ((1 + x) ^ 2)⁻¹ ≤ (1 + 2 * x + x * y) / (1 + x) ^ 2 := by
+    rw [inv_eq_one_div]
+    exact div_le_div_of_nonneg_right hnum_ge (sq_nonneg _)
+  have hlow : -(2 * x) ≤ Real.log ((1 + 2 * x + x * y) / (1 + x) ^ 2) := by
+    have hlog1 := Real.log_le_sub_one_of_pos h1x
+    have h1 : Real.log (((1 + x) ^ 2)⁻¹) = -2 * Real.log (1 + x) := by
+      rw [Real.log_inv, Real.log_pow, Nat.cast_ofNat]; ring
+    have h2 : Real.log (((1 + x) ^ 2)⁻¹) ≤ Real.log ((1 + 2 * x + x * y) / (1 + x) ^ 2) :=
+      Real.log_le_log (by positivity) harg_ge
+    linarith
+  have harg_le : (1 + 2 * x + x * y) / (1 + x) ^ 2 ≤ 1 + y := by
+    rw [div_le_iff₀ (sq_pos_of_pos h1x)]
+    nlinarith [sq_nonneg x, mul_nonneg (sq_nonneg x) hy]
+  have hupp : Real.log ((1 + 2 * x + x * y) / (1 + x) ^ 2) ≤ y := by
+    have h1 := Real.log_le_log (div_pos (by linarith) (sq_pos_of_pos h1x)) harg_le
+    have h2 := Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < 1 + y)
+    linarith
+  rw [abs_le]
+  exact ⟨by linarith, by linarith⟩
+
+/-- Integrability of the `stationaryFFactor` integrand on `[-π, π]` for any nonnegative
+integrable symbols `fS, fK` (with no upper or positive-lower spectral bounds). -/
+theorem integrableOn_log_stationary_arg {fS fK : ℝ → ℝ}
     (hfS : IntegrableOn fS (Set.Icc (-Real.pi) Real.pi) volume)
-    (hbndS : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fS ω ∈ Set.Icc mS MS)
+    (hfS_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fS ω)
+    (hfK : IntegrableOn fK (Set.Icc (-Real.pi) Real.pi) volume)
+    (hfK_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fK ω) :
+    IntegrableOn (fun ω ↦ Real.log (1 + fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2))
+      (Set.Icc (-Real.pi) Real.pi) volume := by
+  have hmeas : AEStronglyMeasurable
+      (fun ω ↦ Real.log (1 + fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2))
+      (volume.restrict (Set.Icc (-Real.pi) Real.pi)) :=
+    AEMeasurable.aestronglyMeasurable
+      (Real.measurable_log.comp_aemeasurable
+        (aemeasurable_const.add ((hfS.aemeasurable.mul (hfK.aemeasurable.sub
+          hfS.aemeasurable)).div ((aemeasurable_const.add hfS.aemeasurable).pow_const 2))))
+  refine ((hfS.const_mul 2).add hfK).mono' hmeas ?_
+  refine ae_restrict_of_forall_mem measurableSet_Icc fun ω hω ↦ ?_
+  simpa only [Real.norm_eq_abs, Pi.add_apply] using
+    abs_log_stationary_arg_le (hfS_nn ω hω) (hfK_nn ω hω)
+
+/-- Bound-free `L¹`-Lipschitz bound on `(2π)⁻¹ stationaryFFactor fS fK` with respect to `fK`. -/
+theorem abs_stationaryFFactor_sub_le {fS fK₁ fK₂ : ℝ → ℝ}
+    (hfS : IntegrableOn fS (Set.Icc (-Real.pi) Real.pi) volume)
+    (hfS_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fS ω)
     (hfK₁ : IntegrableOn fK₁ (Set.Icc (-Real.pi) Real.pi) volume)
-    (hbndK₁ : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fK₁ ω ∈ Set.Icc mK MK)
+    (hfK₁_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fK₁ ω)
     (hfK₂ : IntegrableOn fK₂ (Set.Icc (-Real.pi) Real.pi) volume)
-    (hbndK₂ : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fK₂ ω ∈ Set.Icc mK MK) :
+    (hfK₂_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fK₂ ω) :
     |(2 * Real.pi)⁻¹ * stationaryFFactor fS fK₁ -
         (2 * Real.pi)⁻¹ * stationaryFFactor fS fK₂| ≤
       (4 * Real.pi)⁻¹ * ∫ ω in Set.Icc (-Real.pi) Real.pi, |fK₁ ω - fK₂ ω| := by
-  have h0_mem : (0 : ℝ) ∈ Set.Icc (-Real.pi) Real.pi := ⟨by linarith [Real.pi_pos], Real.pi_pos.le⟩
-  have hMS_pos : 0 < MS := hmS.trans_le ((hbndS 0 h0_mem).1.trans (hbndS 0 h0_mem).2)
-  have hMK_nn : 0 ≤ MK := hmK.trans ((hbndK₁ 0 h0_mem).1.trans (hbndK₁ 0 h0_mem).2)
-  have hint_pt (fK : ℝ → ℝ) (hfK : IntegrableOn fK (Set.Icc (-Real.pi) Real.pi) volume)
-      (hbndK : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fK ω ∈ Set.Icc mK MK) :
-      IntegrableOn (fun ω ↦ Real.log (1 + fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2))
-        (Set.Icc (-Real.pi) Real.pi) volume := by
-    have : IsFiniteMeasure (volume.restrict (Set.Icc (-Real.pi) Real.pi)) := ⟨by simp⟩
-    have hlow_val (ω : ℝ) (hω : ω ∈ Set.Icc (-Real.pi) Real.pi) :
-        2 * mS / (1 + MS) ^ 2 ≤ 1 + fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2 := by
-      have hS0 : 0 < fS ω := hmS.trans_le (hbndS ω hω).1
-      have hK0 : 0 ≤ fK ω := hmK.trans (hbndK ω hω).1
-      have hid : 1 + fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2 =
-          (1 + 2 * fS ω + fS ω * fK ω) / (1 + fS ω) ^ 2 := by
-        field_simp [(by linarith : 1 + fS ω ≠ 0)]; ring
-      rw [hid]
-      have hnum : 2 * mS ≤ 1 + 2 * fS ω + fS ω * fK ω := by
-        nlinarith [(hbndS ω hω).1]
-      have hden : (1 + fS ω) ^ 2 ≤ (1 + MS) ^ 2 := by
-        nlinarith [(hbndS ω hω).2]
-      exact (div_le_div_of_nonneg_left (by positivity) (by positivity) hden).trans
-        (div_le_div_of_nonneg_right hnum (by positivity))
-    have hupp_val (ω : ℝ) (hω : ω ∈ Set.Icc (-Real.pi) Real.pi) :
-        1 + fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2 ≤ 1 + MS * MK / (1 + mS) ^ 2 := by
-      have hS0 : 0 < fS ω := hmS.trans_le (hbndS ω hω).1
-      have hK0 : 0 ≤ fK ω := hmK.trans (hbndK ω hω).1
-      have hnum : fS ω * (fK ω - fS ω) ≤ MS * MK := by
-        nlinarith [(hbndS ω hω).2, (hbndK ω hω).2]
-      have hden : (1 + mS) ^ 2 ≤ (1 + fS ω) ^ 2 := by nlinarith [(hbndS ω hω).1]
-      have hdiv : fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2 ≤ MS * MK / (1 + mS) ^ 2 := by
-        by_cases hneg : fK ω - fS ω ≤ 0
-        · have h1 : fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2 ≤ 0 :=
-            div_nonpos_of_nonpos_of_nonneg
-              (mul_nonpos_of_nonneg_of_nonpos hS0.le hneg) (sq_nonneg _)
-          exact h1.trans (div_nonneg (mul_nonneg hMS_pos.le hMK_nn) (sq_nonneg _))
-        · push Not at hneg
-          have hpos_num : 0 ≤ fS ω * (fK ω - fS ω) := mul_nonneg hS0.le hneg.le
-          exact (div_le_div_of_nonneg_left hpos_num (by positivity) hden).trans
-            (div_le_div_of_nonneg_right hnum (by positivity))
-      linarith
-    have harg_meas : AEStronglyMeasurable
-        (fun ω ↦ 1 + fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2)
-        (volume.restrict (Set.Icc (-Real.pi) Real.pi)) :=
-      AEMeasurable.aestronglyMeasurable
-        (aemeasurable_const.add ((hfS.aemeasurable.mul (hfK.aemeasurable.sub
-          hfS.aemeasurable)).div ((aemeasurable_const.add hfS.aemeasurable).pow_const 2)))
-    refine integrableOn_log_Icc_of_bounds (a := 2 * mS / (1 + MS) ^ 2)
-      (b := 1 + MS * MK / (1 + mS) ^ 2) (by positivity) ?_ fun ω hω ↦
-        ⟨hlow_val ω hω, hupp_val ω hω⟩
-    let a0 : ℝ := 2 * mS / (1 + MS) ^ 2
-    let b0 : ℝ := 1 + MS * MK / (1 + mS) ^ 2
-    refine Integrable.of_bound harg_meas (max (|a0|) (|b0|)) ?_
-    refine ae_restrict_of_forall_mem measurableSet_Icc fun ω hω ↦ ?_
-    rw [Real.norm_eq_abs, abs_le]
-    have h1 := hlow_val ω hω
-    have h2 := hupp_val ω hω
-    have hp1 : 0 ≤ a0 := by dsimp only [a0]; positivity
-    exact ⟨by linarith [abs_of_nonneg hp1, le_max_left (|a0|) (|b0|)],
-      by linarith [le_abs_self b0, le_max_right (|a0|) (|b0|)]⟩
-  have hint₁ := hint_pt fK₁ hfK₁ hbndK₁
-  have hint₂ := hint_pt fK₂ hfK₂ hbndK₂
+  have hint₁ := integrableOn_log_stationary_arg hfS hfS_nn hfK₁ hfK₁_nn
+  have hint₂ := integrableOn_log_stationary_arg hfS hfS_nn hfK₂ hfK₂_nn
   rw [stationaryFFactor_def, stationaryFFactor_def, ← mul_sub, abs_mul,
     abs_of_pos (inv_pos.mpr Real.two_pi_pos), ← integral_sub hint₁ hint₂]
   have hpt : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi,
       |Real.log (1 + fS ω * (fK₁ ω - fS ω) / (1 + fS ω) ^ 2) -
         Real.log (1 + fS ω * (fK₂ ω - fS ω) / (1 + fS ω) ^ 2)| ≤ (2 : ℝ)⁻¹ * |fK₁ ω - fK₂ ω| := by
     intro ω hω
-    have hS0 : 0 < fS ω := hmS.trans_le (hbndS ω hω).1
-    have hK₁0 : 0 ≤ fK₁ ω := hmK.trans (hbndK₁ ω hω).1
-    have hK₂0 : 0 ≤ fK₂ ω := hmK.trans (hbndK₂ ω hω).1
+    rcases eq_or_lt_of_le (hfS_nn ω hω) with hS0_eq | hS0
+    · simp only [← hS0_eq, zero_mul, zero_div, add_zero, sub_self, abs_zero]
+      exact mul_nonneg (by positivity) (abs_nonneg _)
+    have hK₁0 : 0 ≤ fK₁ ω := hfK₁_nn ω hω
+    have hK₂0 : 0 ≤ fK₂ ω := hfK₂_nn ω hω
     have harg_pos (v : ℝ) (hv : 0 ≤ v) :
         0 < 1 + fS ω * (v - fS ω) / (1 + fS ω) ^ 2 := by
       have hid : 1 + fS ω * (v - fS ω) / (1 + fS ω) ^ 2 =
@@ -1012,6 +1014,241 @@ theorem abs_stationaryFFactor_sub_le {fS fK₁ fK₂ : ℝ → ℝ} {mS MS mK MK
   rw [integral_const_mul] at hmono_int
   have hstep := mul_le_mul_of_nonneg_left hmono_int (inv_pos.mpr Real.two_pi_pos).le
   exact hstep.trans_eq (by ring)
+
+/-- `L¹` convergence of nonnegative symbol truncations `min (f ω) M → f ω` on `[-π, π]`. -/
+theorem tendsto_integral_sub_min_nat {f : ℝ → ℝ}
+    (hf : IntegrableOn f (Set.Icc (-Real.pi) Real.pi) volume)
+    (hf_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ f ω) :
+    Tendsto (fun M : ℕ ↦ ∫ ω in Set.Icc (-Real.pi) Real.pi, |f ω - min (f ω) (M : ℝ)|)
+      atTop (𝓝 0) := by
+  have h_meas (M : ℕ) : AEStronglyMeasurable (fun ω ↦ |f ω - min (f ω) (M : ℝ)|)
+      (volume.restrict (Set.Icc (-Real.pi) Real.pi)) :=
+    continuous_abs.comp_aestronglyMeasurable
+      (hf.aemeasurable.sub (hf.aemeasurable.min aemeasurable_const)).aestronglyMeasurable
+  have h_le (M : ℕ) : ∀ᵐ ω ∂(volume.restrict (Set.Icc (-Real.pi) Real.pi)),
+      ‖|f ω - min (f ω) (M : ℝ)|‖ ≤ f ω := by
+    refine ae_restrict_of_forall_mem measurableSet_Icc fun ω hω ↦ ?_
+    have h0 := hf_nn ω hω
+    have hmin_nn : 0 ≤ min (f ω) (M : ℝ) := le_min h0 (Nat.cast_nonneg M)
+    have hmin_le : min (f ω) (M : ℝ) ≤ f ω := min_le_left _ _
+    rw [Real.norm_eq_abs, abs_abs, abs_of_nonneg (sub_nonneg.mpr hmin_le)]
+    linarith
+  have h_lim : ∀ᵐ ω ∂(volume.restrict (Set.Icc (-Real.pi) Real.pi)),
+      Tendsto (fun M : ℕ ↦ |f ω - min (f ω) (M : ℝ)|) atTop (𝓝 (0 : ℝ)) := by
+    refine Eventually.of_forall fun ω ↦ ?_
+    obtain ⟨N, hN⟩ := exists_nat_ge (f ω)
+    refine tendsto_const_nhds.congr' (eventually_atTop.mpr ⟨N, fun M hM ↦ ?_⟩)
+    dsimp only
+    rw [min_eq_left (hN.trans (Nat.cast_le.mpr hM)), sub_self, abs_zero]
+  simpa using MeasureTheory.tendsto_integral_of_dominated_convergence f h_meas hf h_le h_lim
+
+/-- **Unconditional `tFactor` Szegő limit (bound-free)**: without Toeplitz commutativity or
+upper/positive-lower spectral bounds, for any nonnegative even integrable symbols `f_S, f_K` on
+`[-π, π]`,
+`n⁻¹ ln tFactor (T_n(f_S)) (T_n(f_K)) → (2 * π)⁻¹ * stationaryFFactor f_S f_K`. -/
+theorem tendsto_log_tFactor_realToeplitzSymbol_div_n {fS fK : ℝ → ℝ}
+    (hfS : IntegrableOn fS (Set.Icc (-Real.pi) Real.pi) volume)
+    (hevenS : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fS (-ω) = fS ω)
+    (hfS_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fS ω)
+    (hfK : IntegrableOn fK (Set.Icc (-Real.pi) Real.pi) volume)
+    (hevenK : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fK (-ω) = fK ω)
+    (hfK_nn : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, 0 ≤ fK ω) :
+    Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ *
+        Real.log (tFactor (Matrix.realToeplitzSymbol n fS) (Matrix.realToeplitzSymbol n fK)))
+      atTop (𝓝 ((2 * Real.pi)⁻¹ * stationaryFFactor fS fK)) := by
+  refine Metric.tendsto_atTop.mpr fun ε hε ↦ ?_
+  let fKt : ℕ → ℝ → ℝ := fun K ω ↦ min (fK ω) (K : ℝ)
+  have hfKt_int (K : ℕ) : IntegrableOn (fKt K) (Set.Icc (-Real.pi) Real.pi) volume := by
+    have : IsFiniteMeasure (volume.restrict (Set.Icc (-Real.pi) Real.pi)) := ⟨by simp⟩
+    refine Integrable.of_bound
+      (AEMeasurable.aestronglyMeasurable (hfK.aemeasurable.min aemeasurable_const)) (K : ℝ) ?_
+    refine ae_restrict_of_forall_mem measurableSet_Icc fun ω hω ↦ ?_
+    rw [Real.norm_eq_abs, abs_of_nonneg (le_min (hfK_nn ω hω) (Nat.cast_nonneg K))]
+    exact min_le_right _ _
+  have hfKt_even (K : ℕ) : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fKt K (-ω) = fKt K ω := by
+    intro ω hω; dsimp only [fKt]; rw [hevenK ω hω]
+  have hfKt_bnd (K : ℕ) : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, fKt K ω ∈ Set.Icc 0 (K : ℝ) :=
+    fun ω hω ↦ ⟨le_min (hfK_nn ω hω) (Nat.cast_nonneg K), min_le_right _ _⟩
+  have hlim_K : Tendsto (fun K : ℕ ↦ (4 * Real.pi)⁻¹ *
+      ∫ ω in Set.Icc (-Real.pi) Real.pi, |fK ω - fKt K ω|) atTop (𝓝 0) := by
+    simpa using (tendsto_integral_sub_min_nat hfK hfK_nn).const_mul (4 * Real.pi)⁻¹
+  obtain ⟨K, hK_lt⟩ := eventually_atTop.mp
+    (hlim_K.eventually (gt_mem_nhds (by linarith : 0 < ε / 4)))
+  let g : ℕ → ℝ → ℝ := fun M ω ↦ min (fS ω) (M : ℝ) + ((M : ℝ) + 1)⁻¹
+  have hg_int (M : ℕ) : IntegrableOn (g M) (Set.Icc (-Real.pi) Real.pi) volume := by
+    have hmin_int : IntegrableOn (fun ω ↦ min (fS ω) (M : ℝ))
+        (Set.Icc (-Real.pi) Real.pi) volume := by
+      have : IsFiniteMeasure (volume.restrict (Set.Icc (-Real.pi) Real.pi)) := ⟨by simp⟩
+      refine Integrable.of_bound
+        (AEMeasurable.aestronglyMeasurable (hfS.aemeasurable.min aemeasurable_const)) (M : ℝ) ?_
+      refine ae_restrict_of_forall_mem measurableSet_Icc fun ω hω ↦ ?_
+      rw [Real.norm_eq_abs, abs_of_nonneg (le_min (hfS_nn ω hω) (Nat.cast_nonneg M))]
+      exact min_le_right _ _
+    exact hmin_int.add (integrableOn_const (hs := measure_Icc_lt_top.ne))
+  have hg_even (M : ℕ) : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi, g M (-ω) = g M ω := fun ω hω ↦ by
+    dsimp only [g]; rw [hevenS ω hω]
+  have hg_bnd (M : ℕ) : ∀ ω ∈ Set.Icc (-Real.pi) Real.pi,
+      g M ω ∈ Set.Icc (((M : ℝ) + 1)⁻¹) ((M : ℝ) + ((M : ℝ) + 1)⁻¹) := fun ω hω ↦ by
+    have h1 := le_min (hfS_nn ω hω) (Nat.cast_nonneg M)
+    have h2 : min (fS ω) (M : ℝ) ≤ (M : ℝ) := min_le_right _ _
+    exact ⟨by dsimp [g]; linarith, by dsimp [g]; linarith⟩
+  have hS_L1_lim : Tendsto (fun M : ℕ ↦ (2 * Real.pi)⁻¹ * ((K : ℝ) + 4) *
+      ∫ ω in Set.Icc (-Real.pi) Real.pi, |fS ω - g M ω|) atTop (𝓝 0) := by
+    have hadd_lim : Tendsto (fun M : ℕ ↦
+        (∫ ω in Set.Icc (-Real.pi) Real.pi, |fS ω - min (fS ω) (M : ℝ)|) +
+          2 * Real.pi * ((M : ℝ) + 1)⁻¹) atTop (𝓝 0) := by
+      have h0 : Tendsto (fun M : ℕ ↦ 2 * Real.pi * ((M : ℝ) + 1)⁻¹) atTop (𝓝 0) := by
+        have ht := tendsto_inv_atTop_zero.comp
+          ((tendsto_natCast_atTop_atTop (R := ℝ)).atTop_add (tendsto_const_nhds (x := (1 : ℝ))))
+        simpa using ht.const_mul (2 * Real.pi)
+      simpa using (tendsto_integral_sub_min_nat hfS hfS_nn).add h0
+    have hle (M : ℕ) : ∫ ω in Set.Icc (-Real.pi) Real.pi, |fS ω - g M ω| ≤
+        (∫ ω in Set.Icc (-Real.pi) Real.pi, |fS ω - min (fS ω) (M : ℝ)|) +
+          2 * Real.pi * ((M : ℝ) + 1)⁻¹ := by
+      have hint1 : IntegrableOn (fun ω ↦ |fS ω - min (fS ω) (M : ℝ)|)
+          (Set.Icc (-Real.pi) Real.pi) volume :=
+        (hfS.sub (Integrable.of_bound (AEMeasurable.aestronglyMeasurable
+          (hfS.aemeasurable.min aemeasurable_const)) (M : ℝ) (by
+            have : IsFiniteMeasure (volume.restrict (Set.Icc (-Real.pi) Real.pi)) := ⟨by simp⟩
+            refine ae_restrict_of_forall_mem measurableSet_Icc fun ω hω ↦ ?_
+            rw [Real.norm_eq_abs, abs_of_nonneg (le_min (hfS_nn ω hω) (Nat.cast_nonneg M))]
+            exact min_le_right _ _))).abs
+      have hint2 : IntegrableOn (fun _ : ℝ ↦ ((M : ℝ) + 1)⁻¹)
+          (Set.Icc (-Real.pi) Real.pi) volume := integrableOn_const (hs := measure_Icc_lt_top.ne)
+      have hmono := setIntegral_mono_on (hfS.sub (hg_int M)).abs (hint1.add hint2)
+        measurableSet_Icc fun ω _ ↦ by
+          have hinv_nn : 0 ≤ ((M : ℝ) + 1)⁻¹ := by positivity
+          have htri2 := abs_sub_le (fS ω) (min (fS ω) (M : ℝ)) (g M ω)
+          rw [show min (fS ω) (M : ℝ) - g M ω = -((M : ℝ) + 1)⁻¹ by dsimp [g]; ring,
+            abs_neg, abs_of_nonneg hinv_nn] at htri2
+          exact htri2
+      have hadd := integral_add hint1 hint2
+      have hconst : ∫ _ω in Set.Icc (-Real.pi) Real.pi, ((M : ℝ) + 1)⁻¹ =
+          2 * Real.pi * ((M : ℝ) + 1)⁻¹ := by
+        rw [setIntegral_const, smul_eq_mul, MeasureTheory.measureReal_def, Real.volume_Icc,
+          ENNReal.toReal_ofReal (by linarith [Real.pi_pos])]
+        ring
+      dsimp only [Pi.sub_apply, Pi.add_apply] at hmono
+      linarith
+    have hlow_zero (M : ℕ) : (0 : ℝ) ≤ (2 * Real.pi)⁻¹ * ((K : ℝ) + 4) *
+        ∫ ω in Set.Icc (-Real.pi) Real.pi, |fS ω - g M ω| :=
+      mul_nonneg (by positivity) (integral_nonneg fun _ ↦ abs_nonneg _)
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
+      (by simpa using hadd_lim.const_mul ((2 * Real.pi)⁻¹ * ((K : ℝ) + 4)))
+      (Eventually.of_forall hlow_zero)
+      (Eventually.of_forall fun M ↦ mul_le_mul_of_nonneg_left (hle M) (by positivity))
+  have hstat_M_lim : Tendsto (fun M : ℕ ↦ (2 * Real.pi)⁻¹ * stationaryFFactor (g M) (fKt K))
+      atTop (𝓝 ((2 * Real.pi)⁻¹ * stationaryFFactor fS (fKt K))) := by
+    refine Tendsto.const_mul (2 * Real.pi)⁻¹ ?_
+    simp_rw [stationaryFFactor_def]
+    let bound : ℝ → ℝ := fun ω ↦ 2 * (fS ω + 1) + (K : ℝ)
+    have hbound_int : IntegrableOn bound (Set.Icc (-Real.pi) Real.pi) volume :=
+      ((hfS.add (integrableOn_const (hs := measure_Icc_lt_top.ne))).const_mul 2).add
+        (integrableOn_const (hs := measure_Icc_lt_top.ne))
+    have hmeas (M : ℕ) : AEStronglyMeasurable
+        (fun ω ↦ Real.log (1 + g M ω * (fKt K ω - g M ω) / (1 + g M ω) ^ 2))
+        (volume.restrict (Set.Icc (-Real.pi) Real.pi)) :=
+      (integrableOn_log_stationary_arg (hg_int M)
+        (fun ω hω ↦ (by positivity : (0 : ℝ) ≤ ((M : ℝ) + 1)⁻¹).trans (hg_bnd M ω hω).1)
+        (hfKt_int K) (fun ω hω ↦ (hfKt_bnd K ω hω).1)).aestronglyMeasurable
+    have hle (M : ℕ) : ∀ᵐ ω ∂(volume.restrict (Set.Icc (-Real.pi) Real.pi)),
+        ‖Real.log (1 + g M ω * (fKt K ω - g M ω) / (1 + g M ω) ^ 2)‖ ≤ bound ω := by
+      refine ae_restrict_of_forall_mem measurableSet_Icc fun ω hω ↦ ?_
+      have hg_nn : 0 ≤ g M ω :=
+        (by positivity : (0 : ℝ) ≤ ((M : ℝ) + 1)⁻¹).trans (hg_bnd M ω hω).1
+      have hg_le : g M ω ≤ fS ω + 1 := by
+        dsimp only [g]
+        have hmin := min_le_left (fS ω) (M : ℝ)
+        have hinv : ((M : ℝ) + 1)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by linarith)
+        linarith
+      have hkt_bnd := hfKt_bnd K ω hω
+      rw [Real.norm_eq_abs]
+      exact (abs_log_stationary_arg_le hg_nn hkt_bnd.1).trans
+        (by dsimp only [bound]; linarith [hkt_bnd.2])
+    have hpt_lim : ∀ᵐ ω ∂(volume.restrict (Set.Icc (-Real.pi) Real.pi)),
+        Tendsto (fun M : ℕ ↦ Real.log (1 + g M ω * (fKt K ω - g M ω) / (1 + g M ω) ^ 2))
+          atTop (𝓝 (Real.log (1 + fS ω * (fKt K ω - fS ω) / (1 + fS ω) ^ 2))) := by
+      refine ae_restrict_of_forall_mem measurableSet_Icc fun ω hω ↦ ?_
+      have hg_lim : Tendsto (fun M : ℕ ↦ g M ω) atTop (𝓝 (fS ω)) := by
+        obtain ⟨N, hN⟩ := exists_nat_ge (fS ω)
+        have hmin_lim : Tendsto (fun M : ℕ ↦ min (fS ω) (M : ℝ)) atTop (𝓝 (fS ω)) :=
+          tendsto_const_nhds.congr' (eventually_atTop.mpr ⟨N, fun M hM ↦
+            (min_eq_left (hN.trans (Nat.cast_le.mpr hM))).symm⟩)
+        have hinv_lim : Tendsto (fun M : ℕ ↦ ((M : ℝ) + 1)⁻¹) atTop (𝓝 0) :=
+          tendsto_inv_atTop_zero.comp
+            ((tendsto_natCast_atTop_atTop (R := ℝ)).atTop_add tendsto_const_nhds)
+        simpa using hmin_lim.add hinv_lim
+      have h1S : 1 + fS ω ≠ 0 := by linarith [hfS_nn ω hω]
+      have harg_pos : 0 < 1 + fS ω * (fKt K ω - fS ω) / (1 + fS ω) ^ 2 := by
+        have hid : 1 + fS ω * (fKt K ω - fS ω) / (1 + fS ω) ^ 2 =
+            (1 + 2 * fS ω + fS ω * fKt K ω) / (1 + fS ω) ^ 2 := by
+          field_simp [h1S]; ring
+        rw [hid]
+        exact div_pos (by nlinarith [hfS_nn ω hω, (hfKt_bnd K ω hω).1])
+          (sq_pos_of_pos (by linarith [hfS_nn ω hω]))
+      have harg_cont : ContinuousAt
+          (fun x : ℝ ↦ 1 + x * (fKt K ω - x) / (1 + x) ^ 2) (fS ω) := by
+        refine continuousAt_const.add ((continuousAt_id.mul
+          (continuousAt_const.sub continuousAt_id)).div
+            ((continuousAt_const.add continuousAt_id).pow 2) (pow_ne_zero 2 h1S))
+      exact (Real.continuousAt_log harg_pos.ne').tendsto.comp (harg_cont.tendsto.comp hg_lim)
+    exact MeasureTheory.tendsto_integral_of_dominated_convergence bound hmeas hbound_int hle
+      hpt_lim
+  obtain ⟨M1, hM1⟩ := eventually_atTop.mp
+    (hS_L1_lim.eventually (gt_mem_nhds (by linarith : 0 < ε / 6)))
+  obtain ⟨M2, hM2⟩ := Metric.tendsto_atTop.mp hstat_M_lim (ε / 6) (by linarith)
+  let M := max M1 M2
+  have hM_t : (2 * Real.pi)⁻¹ * ((K : ℝ) + 4) *
+      ∫ ω in Set.Icc (-Real.pi) Real.pi, |fS ω - g M ω| < ε / 6 := hM1 M (le_max_left _ _)
+  have hM_st : |(2 * Real.pi)⁻¹ * stationaryFFactor (g M) (fKt K) -
+      (2 * Real.pi)⁻¹ * stationaryFFactor fS (fKt K)| < ε / 6 := by
+    simpa [Real.dist_eq] using hM2 M (le_max_right _ _)
+  have hM_m : (0 : ℝ) < ((M : ℝ) + 1)⁻¹ := by positivity
+  have hM_mm : ((M : ℝ) + 1)⁻¹ ≤ (M : ℝ) + ((M : ℝ) + 1)⁻¹ := by
+    linarith [Nat.cast_nonneg (α := ℝ) M]
+  obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp
+    (tendsto_log_tFactor_realToeplitzSymbol_div_n_of_bounds hM_m hM_mm le_rfl
+      (hg_int M) (hg_even M) (hg_bnd M) (hfKt_int K) (hfKt_even K) (hfKt_bnd K))
+    (ε / 6) (by linarith)
+  refine ⟨N, fun n hn ↦ ?_⟩
+  rw [Real.dist_eq]
+  have h1 := abs_log_tFactor_realToeplitzSymbol_sub_le_right n hfS hfS_nn hfK hfK_nn
+    (hfKt_int K) (fun ω hω ↦ (hfKt_bnd K ω hω).1)
+  have h2 := abs_log_tFactor_realToeplitzSymbol_sub_le_left n (Nat.cast_nonneg K)
+    hfS hfS_nn (hg_int M) (fun ω hω ↦ hM_m.le.trans (hg_bnd M ω hω).1)
+    (hfKt_int K) (hfKt_bnd K)
+  have h3 := hN n hn
+  rw [Real.dist_eq] at h3
+  have h4 := hM_st
+  have h5 := abs_stationaryFFactor_sub_le hfS hfS_nn (hfKt_int K) (fun ω hω ↦ (hfKt_bnd K ω hω).1)
+    hfK hfK_nn
+  have hK_sym : ∫ ω in Set.Icc (-Real.pi) Real.pi, |fKt K ω - fK ω| =
+      ∫ ω in Set.Icc (-Real.pi) Real.pi, |fK ω - fKt K ω| :=
+    setIntegral_congr_fun measurableSet_Icc fun ω _ ↦ abs_sub_comm _ _
+  rw [hK_sym] at h5
+  have htri1 := abs_sub_le
+    ((n : ℝ)⁻¹ * Real.log (tFactor (Matrix.realToeplitzSymbol n fS)
+      (Matrix.realToeplitzSymbol n fK)))
+    ((n : ℝ)⁻¹ * Real.log (tFactor (Matrix.realToeplitzSymbol n fS)
+      (Matrix.realToeplitzSymbol n (fKt K))))
+    ((2 * Real.pi)⁻¹ * stationaryFFactor fS fK)
+  have htri2 := abs_sub_le
+    ((n : ℝ)⁻¹ * Real.log (tFactor (Matrix.realToeplitzSymbol n fS)
+      (Matrix.realToeplitzSymbol n (fKt K))))
+    ((n : ℝ)⁻¹ * Real.log (tFactor (Matrix.realToeplitzSymbol n (g M))
+      (Matrix.realToeplitzSymbol n (fKt K))))
+    ((2 * Real.pi)⁻¹ * stationaryFFactor fS fK)
+  have htri3 := abs_sub_le
+    ((n : ℝ)⁻¹ * Real.log (tFactor (Matrix.realToeplitzSymbol n (g M))
+      (Matrix.realToeplitzSymbol n (fKt K))))
+    ((2 * Real.pi)⁻¹ * stationaryFFactor (g M) (fKt K))
+    ((2 * Real.pi)⁻¹ * stationaryFFactor fS fK)
+  have htri4 := abs_sub_le
+    ((2 * Real.pi)⁻¹ * stationaryFFactor (g M) (fKt K))
+    ((2 * Real.pi)⁻¹ * stationaryFFactor fS (fKt K))
+    ((2 * Real.pi)⁻¹ * stationaryFFactor fS fK)
+  have hK_lt' := hK_lt K le_rfl
+  linarith [htri1, htri2, htri3, htri4, h1, hK_lt', h2, hM_t, h3, h4, h5]
 
 private lemma klScalarDiv_one_add_lipschitz {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
     |klScalarDiv (1 + x) - klScalarDiv (1 + y)| ≤ (1 / 4 : ℝ) * |x - y| := by

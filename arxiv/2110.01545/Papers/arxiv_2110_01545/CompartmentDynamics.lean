@@ -33,7 +33,7 @@ Compartmental structure, 7D-to-8D zero-rituximab reduction, lymphocyte conversio
 forward invariance of the nonnegative orthant and tumor subspace, homeostasis states, half-life
 decay, steady-state parameter derivations, and rituximab pharmacokinetics for Bitsouni and Tsilidis
 (*Mathematical modeling of tumor–immune system interactions: the effect of rituximab on breast
-cancer immune response*, `arXiv:2110.01545v1`), proved under standard Lean axioms.
+cancer immune response*, `arXiv:2110.01545v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -51,7 +51,7 @@ cancer immune response*, `arXiv:2110.01545v1`), proved under standard Lean axiom
   `rituximabDoseFn_nonneg`, `intervalIntegral_rituximabDoseFn`,
   `rituximab_sol_on_const_infusion_Icc`, `rituximab_clearance_off_standardDomain`.
 
-## Source correspondence (`BT_2021.tex`, `arXiv:2110.01545v1`)
+## Source correspondence (`BT_2021.tex`, `arXiv:2110.01545v2`)
 
 * `\label{LargeModelEquations}` (`\label{LargeModeldT}`–`\label{LargeModeldX}`),
   `\label{Model_ICs}`: 7D–8D reduction, conversion cancellations, and orthant invariance.

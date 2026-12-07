@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xinrong Guan, Qingqing Wu, and Rui Zhang,
    "Anchor-Assisted Channel Estimation for Intelligent Reflecting Surface Aided Multiuser
-   Communication", arXiv:2102.10886 (v1), https://arxiv.org/abs/2102.10886. Original paper
+   Communication", arXiv:2102.10886 (v4), https://arxiv.org/abs/2102.10886. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -19,7 +19,7 @@ public import Mathlib.LinearAlgebra.Matrix.DotProduct
 
 This module formalizes Section II (`System Model`) of Xinrong Guan, Qingqing Wu, and Rui Zhang,
 *"Anchor-Assisted Channel Estimation for Intelligent Reflecting Surface Aided Multiuser
-Communication"* (`arXiv:2102.10886v1`).
+Communication"* (`arXiv:2102.10886v4`).
 
 ## Main declarations
 

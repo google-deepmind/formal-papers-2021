@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: K. R. Parthasarathy,
 "A pedagogical note on the computation of relative entropy of two n-mode gaussian states",
-arXiv:2102.06708 (v1), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
+arXiv:2102.06708 (v2), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -22,13 +22,13 @@ import TauCeti.Analysis.Calculus.FDeriv.Det.Basic
 This module formalizes the matrix, eigenvalue, and analytic limit results of Section 6
 (*Petz-Rényi relative entropy $S_\alpha(\rho \parallel \sigma)$, $0 < \alpha < 1$ of two gaussian
 states*) of K. R. Parthasarathy, *"A pedagogical note on the computation of relative entropy of two
-$n$-mode gaussian states"*, `arXiv:2102.06708v1`.
+$n$-mode gaussian states"*, `arXiv:2102.06708v2`.
 
 ## Main declarations
 
 * `Papers.«arxiv-2102.06708».matrixPetzRenyiRelativeEntropy_unitary_conj`,
   `Papers.«arxiv-2102.06708».disentangleGaussian_standardForm_left`:
-  **Equations (6.1)–(6.8)** (`\label{d0s}`) — unitary conjugation invariance of the finite-matrix
+  **Equations (6.1)–(6.8)** — unitary conjugation invariance of the finite-matrix
   Petz–Rényi relative entropy and reduction of two $n$-mode Gaussian states in standard form.
 * `Papers.«arxiv-2102.06708».thermalNormProd_pos`, `Papers.«arxiv-2102.06708».thermalFockProb_rpow`,
   `Papers.«arxiv-2102.06708».prodThermalFockProb_rpow`,
@@ -39,48 +39,47 @@ $n$-mode gaussian states"*, `arXiv:2102.06708v1`.
   $\widetilde{\mathbf{m}}_\rho$, and positivity of the Wigner Gaussian overlap formula.
 * `Papers.«arxiv-2102.06708».gaussianPetzRenyi_eq_neg_inv_one_sub_mul_log_overlap`,
   `Papers.«arxiv-2102.06708».gaussianPetzRenyi_eq_inv_sub_one_mul_log_overlap`:
-  **Equations (6.12)–(6.16)** (`\label{prE}`–`\label{prE4}`) — four-term decomposition
+  **Equations (6.12)–(6.16)** — four-term decomposition
   $S_\alpha(\rho \parallel \sigma) = \mathcal{R}_\alpha^I + \mathcal{R}_\alpha^{II} +
   \mathcal{R}_\alpha^{III} + \mathcal{R}_\alpha^{IV}$.
 * `Papers.«arxiv-2102.06708».tendsto_inv_mul_log_det_one_add_smul`:
-  **Lemma 5** (`\label{L5}`, Eq. 6.28–6.30; `\label{l5r}` Eq. 6.29) — determinant-derivative limit
+  **Lemma 5** (Eq. 6.28–6.30; Eq. 6.29) — determinant-derivative limit
   $\lim_{\theta \to 0^+} \frac{1}{\theta}\log\det(I + \theta F_\theta) = \mathrm{Tr}\,F$.
 * `Papers.«arxiv-2102.06708».tendsto_petzRenyiTermI_nhdsLT_one`,
   `Papers.«arxiv-2102.06708».tendsto_petzRenyiTermIII_nhdsLT_one`,
   `Papers.«arxiv-2102.06708».petzRenyiTermII_add_petzRenyiTermIV`,
   `Papers.«arxiv-2102.06708».tendsto_petzRenyiTermII_add_petzRenyiTermIV_nhdsLT_one`,
   `Papers.«arxiv-2102.06708».tendsto_gaussianPetzRenyi_nhdsLT_one`:
-  **Equations (6.17)–(6.37)** and unnumbered lines 699–708 (`\label{r1fin}`, `\label{r2fin}`,
-  `\label{r3}`, `\label{r3fin}`, `\label{r4d}`–`\label{r4t2}`, `\label{limr4}`–`\label{r4fin}`) —
+  **Equations (6.17)–(6.37)** and unnumbered lines 699–708 —
   the $\alpha \to 1^-$ limits and the main convergence theorem
   $\lim_{\alpha \to 1^-} S_\alpha(\rho \parallel \sigma) = S(\rho \parallel \sigma)$.
 
 ## Source correspondence
 
-* Section 6, Eq. (6.1)–(6.8) (`\label{d0s}`): `matrixPetzRenyiRelativeEntropy_unitary_conj`,
+* Section 6, Eq. (6.1)–(6.8): `matrixPetzRenyiRelativeEntropy_unitary_conj`,
   `disentangleGaussian_standardForm_left`.
 * Section 6, Eq. (6.9)–(6.11): `thermalNormProd_pos`, `thermalFockProb_rpow`,
   `prodThermalFockProb_rpow`, `tildeMean_eq_neg_symplecticJ_mulVec`, `tildeMean_sq_add_sq`,
   `dotProduct_tildeMean_diagonal_mulVec`, `posDef_petzRenyiCovSum`, `det_petzRenyiCovSum_pos`,
   `gaussianOverlapTrace_pos`.
-* Section 6, Eq. (6.12)–(6.16) (`\label{prE}`–`\label{prE4}`):
+* Section 6, Eq. (6.12)–(6.16):
   `gaussianPetzRenyi_eq_neg_inv_one_sub_mul_log_overlap`,
   `gaussianPetzRenyi_eq_inv_sub_one_mul_log_overlap`.
-* Section 6, Eq. (6.17) (`\label{r1fin}`): `tendsto_petzRenyiTermI_nhdsLT_one`.
-* Section 6, Eq. (6.18)–(6.20) (`\label{r2fin}`) & Eq. (6.27) (`\label{r4t2}`):
+* Section 6, Eq. (6.17): `tendsto_petzRenyiTermI_nhdsLT_one`.
+* Section 6, Eq. (6.18)–(6.20) & Eq. (6.27):
   `tendsto_inv_one_sub_mul_log_one_sub_exp_atBot`,
   `tendsto_neg_inv_one_sub_mul_log_one_sub_exp_atTop`, `tendsto_petzRenyiTermII_atBot`,
   `petzRenyiTermII_add_petzRenyiTermIV`.
-* Section 6, Eq. (6.21)–(6.22) (`\label{r3}`, `\label{r3fin}`):
+* Section 6, Eq. (6.21)–(6.22):
   `tendsto_inv_one_sub_mul_cothHalf_nhdsLT_one`, `tendsto_one_sub_mul_cothHalf_nhdsLT_one`,
   `petzRenyiTermIII_eq_dotProduct_smul_inv`, `tendsto_petzRenyiTermIII_nhdsLT_one`.
-* Section 6, Eq. (6.23)–(6.26) (`\label{r4d}`, `\label{balpha}`, `\label{r41}`, `\label{r4t1}`):
+* Section 6, Eq. (6.23)–(6.26):
   `petzRenyiB_mul_thermalDiag_mul_petzRenyiB`, `det_petzRenyiCovSum_eq`, `det_thermalDiag`,
   `petzRenyiTermIV_eq_add_log_det`, `tendsto_inv_one_sub_mul_log_one_add_exp_div_two_nhdsLT_one`.
-* Section 6, Lemma 5 (`\label{L5}`, Eq. 6.28–6.30; `\label{l5r}` Eq. 6.29):
+* Section 6, Lemma 5 (Eq. 6.28–6.30; Eq. 6.29):
   `tendsto_inv_mul_log_det_one_add_smul`.
-* Section 6, Eq. (6.35)–(6.37) (`\label{limr4}`, `\label{dmlim}`, `\label{r4pfin}`) & lines
-  699–708 (`\label{r4fin}`): `tendsto_inv_one_sub_smul_inv_thermalDiag_nhdsLT_one`,
+* Section 6, Eq. (6.35)–(6.37) & lines 699–708:
+  `tendsto_inv_one_sub_smul_inv_thermalDiag_nhdsLT_one`,
   `trace_diagonal_mul_eq_sum_marginalCov`, `half_trace_diagonal_mul_lt_sum_marginalCov`,
   `tendsto_half_inv_one_sub_mul_log_det_one_add_petzRenyiB_nhdsLT_one`,
   `tendsto_petzRenyiTermII_add_petzRenyiTermIV_nhdsLT_one`,
@@ -88,18 +87,18 @@ $n$-mode gaussian states"*, `arXiv:2102.06708v1`.
 
 ## Formalization notes
 
-* **Equations (6.18)–(6.20) (`\label{r2fin}`) and Equation (6.27) (`\label{r4t2}`)**: In
-  `arXiv:2102.06708v1`, L'Hôpital's rule is applied separately to
+* **Equations (6.18)–(6.20) and Equation (6.27)**: In
+  `arXiv:2102.06708v2`, L'Hôpital's rule is applied separately to
   $\frac{1}{1-\alpha}\log(1 - e^{-t_k(1-\alpha)})$ in $\mathcal{R}_\alpha^{II}$ and its opposite in
   $\mathcal{R}_\alpha^{IV}$. For $t_k > 0$, these ratios have form $-\infty / 0^+$ and $+\infty /
   0^+$ as $\alpha \to 1^-$ and diverge individually (`tendsto_inv_one_sub_mul_log_one_sub_exp_atBot`
   and `tendsto_neg_inv_one_sub_mul_log_one_sub_exp_atTop`), while cancelling identically in
   $\mathcal{R}_\alpha^{II} + \mathcal{R}_\alpha^{IV}$ (`petzRenyiTermII_add_petzRenyiTermIV`).
-* **Equation (6.37) (`\label{r4pfin}`, line 696)**: The printed second line
+* **Equation (6.37) (line 696)**: The printed second line
   $\sum_{k=1}^n t_k\,\mathrm{Tr}\,T_k$ omits the factor $\frac{1}{2}$ from
   $\frac{1}{2}\mathrm{Tr}\,\mathrm{diag}(t, t)C_\rho$, which actually equals
   $\sum_{k=1}^n \frac{t_k}{2}\,\mathrm{Tr}\,T_k$ (`half_trace_diagonal_mul_lt_sum_marginalCov`),
-  and line 701 (`\label{r4fin}`) restores the $\frac{1}{2}$ factor. See
+  and line 701 restores the $\frac{1}{2}$ factor. See
   `README.md#formalization-notes`.
 -/
 
@@ -266,7 +265,7 @@ theorem tildeMean_sq_add_sq (m_ρ : Fin n → ℂ) (k : Fin n) :
   rw [tildeMean_inl, tildeMean_inr, Complex.normSq_apply]
   ring
 
-/-- **Equation (6.22) (`\label{r3fin}`) quadratic identity**:
+/-- **Equation (6.22) quadratic identity**:
 $\widetilde{\mathbf{m}}_\rho^T \mathrm{diag}(t_1, \dots, t_n; t_1, \dots, t_n)
 \widetilde{\mathbf{m}}_\rho = \sum_{k=1}^n t_k |(m_\rho)_k|^2$. -/
 theorem dotProduct_tildeMean_diagonal_mulVec (m_ρ : Fin n → ℂ) (t : Fin n → ℝ) :
@@ -320,7 +319,7 @@ theorem gaussianOverlapTrace_pos {α : ℝ} (hα : 0 < α) (hα1 : α < 1)
 /-! ### 3. Four-term decomposition $S_\alpha(\rho \parallel \sigma) = \mathcal{R}_\alpha^I + \dots +
 \mathcal{R}_\alpha^{IV}$ (Eq. 6.12–6.16) -/
 
-/-- **Derivation of Equations (6.12)–(6.16) (`\label{prE}`–`\label{prE4}`) from Equation
+/-- **Derivation of Equations (6.12)–(6.16) from Equation
 (6.11)**: taking $-\frac{1}{1-\alpha}\log$ of the Wigner Gaussian overlap formula
 `gaussianOverlapTrace` yields $\mathcal{R}_\alpha^I + \mathcal{R}_\alpha^{II} +
 \mathcal{R}_\alpha^{III} + \mathcal{R}_\alpha^{IV}$. -/
@@ -405,9 +404,9 @@ theorem gaussianPetzRenyi_eq_inv_sub_one_mul_log_overlap {α : ℝ}
   rw [show (1 : ℝ) / (α - 1) = -(1 / (1 - α)) by field_simp [h1, h2]; ring]
   exact gaussianPetzRenyi_eq_neg_inv_one_sub_mul_log_overlap hα hα1 hs ht m_ρ L_ρ
 
-/-! ### 4. Limit of $\mathcal{R}_\alpha^I$ as $\alpha \to 1^-$ (Eq. 6.17 `\label{r1fin}`) -/
+/-! ### 4. Limit of $\mathcal{R}_\alpha^I$ as $\alpha \to 1^-$ (Eq. 6.17) -/
 
-/-- **Equation (6.17) (`\label{r1fin}`)**: as $\alpha \to 1^-$,
+/-- **Equation (6.17)**: as $\alpha \to 1^-$,
 $\lim_{\alpha \to 1^-} \mathcal{R}_\alpha^I = \sum_{k=1}^n \left[\log(1 - e^{-s_k}) -
 \frac{s_k e^{-s_k}}{1 - e^{-s_k}}\right] = -\sum_{k=1}^n \frac{H(e^{-s_k})}{1 - e^{-s_k}} =
 -S(\rho)$. -/
@@ -450,8 +449,8 @@ theorem tendsto_petzRenyiTermI_nhdsLT_one {s : Fin n → ℝ} (hs : ∀ k : Fin 
 /-! ### 5. Divergence of individual singular log terms and exact cancellation in
 $\mathcal{R}_\alpha^{II} + \mathcal{R}_\alpha^{IV}$ (Eq. 6.18–6.20, 6.23–6.27) -/
 
-/-- **Divergence witness for the printed intermediate limit in Equations (6.18)–(6.20)
-(`\label{r2fin}`)** (`README.md#formalization-notes`): for any $t > 0$, as $\alpha \to 1^-$,
+/-- **Divergence witness for the printed intermediate limit in Equations (6.18)–(6.20)**
+(`README.md#formalization-notes`): for any $t > 0$, as $\alpha \to 1^-$,
 $\frac{1}{1-\alpha}\log(1 - e^{-t(1-\alpha)}) \to -\infty$ (`atBot`), rather than $-t$. -/
 theorem tendsto_inv_one_sub_mul_log_one_sub_exp_atBot {t : ℝ} (ht : 0 < t) :
     Tendsto (fun α : ℝ ↦ (1 / (1 - α)) * Real.log (1 - Real.exp (-t * (1 - α))))
@@ -472,7 +471,7 @@ theorem tendsto_inv_one_sub_mul_log_one_sub_exp_atBot {t : ℝ} (ht : 0 < t) :
       exact one_sub_exp_neg_pos (mul_pos ht (sub_pos.mpr hα))
   exact Filter.Tendsto.atTop_mul_atBot₀ hinv (Real.tendsto_log_nhdsGT_zero.comp hinner)
 
-/-- **Divergence witness for the printed intermediate limit in Equation (6.27) (`\label{r4t2}`)**
+/-- **Divergence witness for the printed intermediate limit in Equation (6.27)**
 (`README.md#formalization-notes`): for any $t > 0$, as $\alpha \to 1^-$,
 $\frac{-1}{1-\alpha}\log(1 - e^{-t(1-\alpha)}) \to +\infty$ (`atTop`), rather than $+t$. -/
 theorem tendsto_neg_inv_one_sub_mul_log_one_sub_exp_atTop {t : ℝ} (ht : 0 < t) :
@@ -483,7 +482,7 @@ theorem tendsto_neg_inv_one_sub_mul_log_one_sub_exp_atTop {t : ℝ} (ht : 0 < t)
   simp only [Function.comp_apply]; ring
 
 /-- For $n \ge 1$ and $t_k > 0$, the isolated second Petz–Rényi term $\mathcal{R}_\alpha^{II}$
-diverges to $-\infty$ as $\alpha \to 1^-$ (Equations 6.18–6.20 `\label{r2fin}`,
+diverges to $-\infty$ as $\alpha \to 1^-$ (Equations 6.18–6.20,
 `README.md#formalization-notes`). -/
 theorem tendsto_petzRenyiTermII_atBot [NeZero n] {t : Fin n → ℝ} (ht : ∀ k : Fin n, 0 < t k) :
     Tendsto (fun α : ℝ ↦ petzRenyiTermII α t) (𝓝[<] 1) atBot := by
@@ -502,7 +501,7 @@ theorem tendsto_petzRenyiTermII_atBot [NeZero n] {t : Fin n → ℝ} (ht : ∀ k
       exact (hterm k).atBot_add_atBot ih
   simpa only [petzRenyiTermII_def] using hrest Finset.univ ⟨0, Finset.mem_univ 0⟩
 
-/-- **Equation (6.24) (`\label{balpha}`)**: $B_\alpha D((1-\alpha)\mathbf{t}) B_\alpha = I_{2n}$
+/-- **Equation (6.24)**: $B_\alpha D((1-\alpha)\mathbf{t}) B_\alpha = I_{2n}$
 for $\alpha < 1$ and $t_k > 0$. -/
 theorem petzRenyiB_mul_thermalDiag_mul_petzRenyiB {α : ℝ} (hα1 : α < 1)
     {t : Fin n → ℝ} (ht : ∀ k : Fin n, 0 < t k) :
@@ -525,7 +524,7 @@ theorem petzRenyiB_mul_thermalDiag_mul_petzRenyiB {α : ℝ} (hα1 : α < 1)
   congr 1
   ext (k | k) <;> simpa using hscalar k
 
-/-- **Determinant factorization for Equation (6.23) (`\label{r4d}`)**:
+/-- **Determinant factorization for Equation (6.23)**:
 $\det(L_\rho^T D(\alpha\mathbf{s}) L_\rho + D((1-\alpha)\mathbf{t})) =
 \det(D((1-\alpha)\mathbf{t})) \cdot \det(I_{2n} + B_\alpha L_\rho^T D(\alpha\mathbf{s}) L_\rho
 B_\alpha)$. -/
@@ -566,7 +565,7 @@ theorem det_thermalDiag (r : Fin n → ℝ) :
     ← Finset.prod_mul_distrib]
   exact Finset.prod_congr rfl fun k _ ↦ by simp [sq]
 
-/-- **Equations (6.23) and (6.25) (`\label{r4d}`, `\label{r41}`)**: expansion of
+/-- **Equations (6.23) and (6.25)**: expansion of
 $\mathcal{R}_\alpha^{IV}$ by factoring out $\det(D((1-\alpha)\mathbf{t}))$. -/
 theorem petzRenyiTermIV_eq_add_log_det {α : ℝ} (hα : 0 < α) (hα1 : α < 1)
     {s t : Fin n → ℝ} (hs : ∀ k : Fin n, 0 < s k) (ht : ∀ k : Fin n, 0 < t k)
@@ -605,8 +604,7 @@ theorem petzRenyiTermIV_eq_add_log_det {α : ℝ} (hα : 0 < α) (hα1 : α < 1)
 
 /-- **Exact algebraic cancellation of the divergent terms $\pm \frac{1}{1-\alpha}\log(1 -
 e^{-t_k(1-\alpha)})$ in $\mathcal{R}_\alpha^{II} + \mathcal{R}_\alpha^{IV}$**: for every
-$0 < \alpha < 1$, the opposite singular terms in Equations (6.14) (`\label{prE2}`) and (6.25)
-(`\label{r41}`) cancel identically. -/
+$0 < \alpha < 1$, the opposite singular terms in Equations (6.14) and (6.25) cancel identically. -/
 theorem petzRenyiTermII_add_petzRenyiTermIV {α : ℝ} (hα : 0 < α) (hα1 : α < 1)
     {s t : Fin n → ℝ} (hs : ∀ k : Fin n, 0 < s k) (ht : ∀ k : Fin n, 0 < t k)
     (L_ρ : Matrix.symplecticGroup (Fin n) ℝ) :
@@ -633,7 +631,7 @@ theorem petzRenyiTermII_add_petzRenyiTermIV {α : ℝ} (hα : 0 < α) (hα1 : α
     field_simp [h1α]; ring
   linear_combination hsum
 
-/-- **Equation (6.26) (`\label{r4t1}`)**: for every $t_k \in \mathbb{R}$,
+/-- **Equation (6.26)**: for every $t_k \in \mathbb{R}$,
 $\lim_{\alpha \to 1^-} \frac{1}{1-\alpha}\log\left(\frac{1 + e^{-t_k(1-\alpha)}}{2}\right) =
 -\frac{t_k}{2}$. -/
 theorem tendsto_inv_one_sub_mul_log_one_add_exp_div_two_nhdsLT_one (t : ℝ) :
@@ -722,7 +720,7 @@ private theorem tendsto_matrix_inv {ι : Type*} [Fintype ι] [DecidableEq ι]
     rw [Matrix.inv_def, Ring.inverse_eq_inv']
   simpa only [hinv_eq] using (hdet_tendsto.inv₀ hdet).smul hadj_tendsto
 
-/-- **Equation (6.21) (`\label{r3}`)**: for $0 < \alpha < 1$, bringing the factor
+/-- **Equation (6.21)**: for $0 < \alpha < 1$, bringing the factor
 $\frac{1}{1-\alpha}$ inside the matrix inverse gives
 $\mathcal{R}_\alpha^{III} = \widetilde{\mathbf{m}}_\rho^T
 \{(1-\alpha) L_\rho^T D(\alpha\mathbf{s}) L_\rho + (1-\alpha) D((1-\alpha)\mathbf{t})\}^{-1}
@@ -761,7 +759,7 @@ private theorem tendsto_thermalDiag {α₀ : ℝ} {s : Fin n → ℝ}
   refine tendsto_matrix_diagonal ?_
   rintro (k | k) <;> exact hcoth k
 
-/-- **Equations (6.21)–(6.22) (`\label{r3}`, `\label{r3fin}`)**: as $\alpha \to 1^-$,
+/-- **Equations (6.21)–(6.22)**: as $\alpha \to 1^-$,
 $\lim_{\alpha \to 1^-} \mathcal{R}_\alpha^{III} = \sum_{k=1}^n t_k |(m_\rho)_k|^2$. -/
 theorem tendsto_petzRenyiTermIII_nhdsLT_one {s t : Fin n → ℝ}
     (hs : ∀ k : Fin n, 0 < s k) (ht : ∀ k : Fin n, 0 < t k)
@@ -820,10 +818,10 @@ theorem tendsto_petzRenyiTermIII_nhdsLT_one {s t : Fin n → ℝ}
   filter_upwards [hev] with α ⟨hα0, hα1⟩
   exact (petzRenyiTermIII_eq_dotProduct_smul_inv hα0 hα1 hs ht m_ρ L_ρ).symm
 
-/-! ### 7. Lemma 5 (`\label{L5}`) and main limit $\lim_{\alpha \to 1^-} S_\alpha(\rho \parallel
+/-! ### 7. Lemma 5 and main limit $\lim_{\alpha \to 1^-} S_\alpha(\rho \parallel
 \sigma) = S(\rho \parallel \sigma)$ -/
 
-/-- **Lemma 5 (`\label{L5}`, Eq. 6.28–6.30; `\label{l5r}` Eq. 6.29)**: Let $F : \mathbb{R} \to
+/-- **Lemma 5 (Eq. 6.28–6.30; Eq. 6.29)**: Let $F : \mathbb{R} \to
 \mathrm{Matrix}\,\iota\,\iota\,\mathbb{R}$ be a family of finite square matrices such that
 $\lim_{\theta \to 0^+} F_\theta = F_0$. Then
 $$\lim_{\theta \to 0^+} \frac{1}{\theta}\log\det(I + \theta F_\theta) = \mathrm{Tr}\,F_0.$$ -/
@@ -855,7 +853,7 @@ theorem tendsto_inv_mul_log_det_one_add_smul {ι : Type*} [Fintype ι] [Decidabl
   refine hsl.congr fun θ ↦ ?_
   simp only [g, slope_def_field, hg0, Matrix.det_one, Real.log_one, sub_zero]; ring
 
-/-- **Equation (6.36) (`\label{dmlim}`)**: for $t_k > 0$,
+/-- **Equation (6.36)**: for $t_k > 0$,
 $\lim_{\alpha \to 1^-} \frac{1}{1-\alpha} D((1-\alpha)\mathbf{t})^{-1} =
 \mathrm{diag}(t_1, \dots, t_n; t_1, \dots, t_n)$. -/
 theorem tendsto_inv_one_sub_smul_inv_thermalDiag_nhdsLT_one
@@ -882,7 +880,7 @@ theorem tendsto_inv_one_sub_smul_inv_thermalDiag_nhdsLT_one
   rw [hinv_D]
   ext (i | i) (j | j) <;> simp [Matrix.diagonal_apply, mul_comm]
 
-/-- **Equation (6.37) (`\label{r4pfin}`) trace identity**:
+/-- **Equation (6.37) trace identity**:
 $\mathrm{Tr}(\mathrm{diag}(t_1, \dots, t_n; t_1, \dots, t_n) C') =
 \sum_{k=1}^n t_k\,\mathrm{Tr}\,T_k$ where $T_k = \mathrm{marginalCov}\,C'\,k$. -/
 theorem trace_diagonal_mul_eq_sum_marginalCov (t : Fin n → ℝ)
@@ -895,12 +893,12 @@ theorem trace_diagonal_mul_eq_sum_marginalCov (t : Fin n → ℝ)
   rw [← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun k _ ↦ by ring
 
-/-- **Equation (6.37) (`\label{r4pfin}`, line 696) missing-factor witness
+/-- **Equation (6.37) (line 696) missing-factor witness
 (`README.md#formalization-notes`)**: for
 every $n \ge 1$, $t_k > 0$, and Gaussian covariance matrix $C'$, the left-hand side
 $\frac{1}{2}\mathrm{Tr}(\mathrm{diag}(t, t) C')$ equals
 $\sum_{k=1}^n \frac{t_k}{2}\,\mathrm{Tr}\,T_k$, which is strictly smaller than the expression
-$\sum_{k=1}^n t_k\,\mathrm{Tr}\,T_k$ printed on line 696 of `arXiv:2102.06708v1`. -/
+$\sum_{k=1}^n t_k\,\mathrm{Tr}\,T_k$ printed on line 696 of `arXiv:2102.06708v2`. -/
 theorem half_trace_diagonal_mul_lt_sum_marginalCov [NeZero n] {t : Fin n → ℝ}
     (ht : ∀ k : Fin n, 0 < t k) {C' : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ}
     (hC' : IsGaussianCovariance C') :
@@ -925,8 +923,8 @@ theorem half_trace_diagonal_mul_lt_sum_marginalCov [NeZero n] {t : Fin n → ℝ
   rw [← trace_diagonal_mul_eq_sum_marginalCov] at hsum_pos ⊢
   linarith
 
-/-- **Equations (6.35)–(6.37) (`\label{limr4}`, `\label{dmlim}`, `\label{r4pfin}`)**: applying
-Lemma 5 (`\label{L5}`) to $\theta = 1 - \alpha$ and $B_\alpha = D((1-\alpha)\mathbf{t})^{-1/2}$
+/-- **Equations (6.35)–(6.37)**: applying
+Lemma 5 to $\theta = 1 - \alpha$ and $B_\alpha = D((1-\alpha)\mathbf{t})^{-1/2}$
 yields
 $$\lim_{\alpha \to 1^-} \frac{1}{2(1-\alpha)}\log\det\left(I_{2n} +
 B_\alpha L_\rho^T D(\alpha\mathbf{s}) L_\rho B_\alpha\right) =
@@ -1019,8 +1017,8 @@ theorem tendsto_half_inv_one_sub_mul_log_det_one_add_petzRenyiB_nhdsLT_one
   rw [hsmul_B]; field_simp [hθ.ne']
 
 /-- **Combined limit of $\mathcal{R}_\alpha^{II} + \mathcal{R}_\alpha^{IV}$ as $\alpha \to 1^-$**
-(combining Eq. 6.18–6.20 `\label{r2fin}`, Eq. 6.23–6.27 `\label{r4d}`–`\label{r4t2}`, Eq.
-6.35–6.37, and lines 699–702 `\label{limr4}`–`\label{r4fin}`):
+(combining Eq. 6.18–6.20, Eq. 6.23–6.27, Eq.
+6.35–6.37, and lines 699–702):
 $$\lim_{\alpha \to 1^-} (\mathcal{R}_\alpha^{II} + \mathcal{R}_\alpha^{IV}) =
 \sum_{k=1}^n \left[-\log(1 - e^{-t_k}) + \frac{t_k}{2}(\mathrm{Tr}\,T_k - 1)\right].$$ -/
 theorem tendsto_petzRenyiTermII_add_petzRenyiTermIV_nhdsLT_one

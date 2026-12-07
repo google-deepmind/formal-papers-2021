@@ -29,7 +29,7 @@ extension of Hilbert-ball automorphisms to the closed unit ball $\overline{B}$ t
 projective eigenvector characterization of fixed points, the Hayden–Suffridge boundary fixed-point
 theorem, and the elliptic / hyperbolic / parabolic dynamical classification (including normal and
 involutory elements of $G$), following Sections 2 and 3 of Mukund Madhav Mishra and Rachna Aggarwal,
-*"Group of isometries of Hilbert ball equipped with the Carathéodory metric"*, `arXiv:2108.05703v1`.
+*"Group of isometries of Hilbert ball equipped with the Carathéodory metric"*, `arXiv:2108.05703v2`.
 
 ## Main declarations
 
@@ -63,7 +63,7 @@ involutory elements of $G$), following Sections 2 and 3 of Mukund Madhav Mishra 
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2108.05703v1`):
+From `main.tex` (`arXiv:2108.05703v2`):
 * Section 2, Theorem 2.1 and Remark 1 (lines 79–99): `kreinMoebiusMap`, `kreinToBallAut`,
   `kreinToBallAut_surjective`, `kreinToBallAut_ker_eq_center`, `kreinQuotientCenterEquiv`.
 * Section 3, Theorem 3.2 and dynamical definitions/observation (lines 154–166):

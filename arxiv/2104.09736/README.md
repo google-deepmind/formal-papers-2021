@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2104.09736v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization of *Hypervolume-Optimal $\mu$-Distributions on Line/Plane-based Pareto Fronts in Three Dimensions* by Ke Shang, Hisao Ishibuchi, Weiyu Chen, Yang Nan, and Weiduo Liao (`arXiv:2104.09736v1`, DOI `10.1109/TEVC.2021.3093114`).
 
 ## Source & Attribution

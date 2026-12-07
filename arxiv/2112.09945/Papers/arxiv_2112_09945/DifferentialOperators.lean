@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Štěpán Hudeček and Svatopluk Krýsl,
-   "Separation and symmetry on two dimensional manifolds", arXiv:2112.09945 (v1),
+   "Separation and symmetry on two dimensional manifolds", arXiv:2112.09945 (v2),
    https://arxiv.org/abs/2112.09945. Original paper copyright (c) 2021 Štěpán Hudeček and
    Svatopluk Krýsl, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode, Sec. 5).
@@ -35,34 +35,34 @@ uniqueness and commutator identities.
 ## Main declarations
 
 * **Differential operator algebra & left `C^∞(M, ℂ)`-module**:
-  * `Papers.«arxiv-2112.09945».SmoothCFun`: abbreviation for `C^∞⟮𝓡 n, M; 𝓘(ℝ, ℂ), ℂ⟯`.
-  * `Papers.«arxiv-2112.09945».diffOpSubalgebra` and `Papers.«arxiv-2112.09945».DiffOp`: the
+  * `Papers.arxiv_2112_09945.SmoothCFun`: abbreviation for `C^∞⟮𝓡 n, M; 𝓘(ℝ, ℂ), ℂ⟯`.
+  * `Papers.arxiv_2112_09945.diffOpSubalgebra` and `Papers.arxiv_2112_09945.DiffOp`: the
     filtered subalgebra `DO(M)` of finite-order `ℂ`-linear differential operators on
     `SmoothCFun n M`.
-  * `Papers.«arxiv-2112.09945».smul_mem_diffOp`, `Papers.«arxiv-2112.09945».leftMulDiffOp`,
-    `Papers.«arxiv-2112.09945».smulDiffOp`: left `SmoothCFun n M`-module action on `DiffOp n M`.
+  * `Papers.arxiv_2112_09945.smul_mem_diffOp`, `Papers.arxiv_2112_09945.leftMulDiffOp`,
+    `Papers.arxiv_2112_09945.smulDiffOp`: left `SmoothCFun n M`-module action on `DiffOp n M`.
 * **Symmetries, kernel preservation, and vector fields (`Definition 3`, `Lemma 1`)**:
-  * `Papers.«arxiv-2112.09945».IsSymmetryOp`, `Papers.«arxiv-2112.09945».IsSimpleSymmetryOp`,
-    `Papers.«arxiv-2112.09945».isSymmetryOp_of_isSimpleSymmetryOp`,
-    `Papers.«arxiv-2112.09945».symmetryOp_mapsTo_ker`.
-  * `Papers.«arxiv-2112.09945».IsFirstOrderHomogeneous`,
-    `Papers.«arxiv-2112.09945».IsRealPreserving`,
-    `Papers.«arxiv-2112.09945».vectorFieldDiffOp`,
-    `Papers.«arxiv-2112.09945».exists_vectorFieldDiffOp_of_isFirstOrderHomogeneous`.
+  * `Papers.arxiv_2112_09945.IsSymmetryOp`, `Papers.arxiv_2112_09945.IsSimpleSymmetryOp`,
+    `Papers.arxiv_2112_09945.isSymmetryOp_of_isSimpleSymmetryOp`,
+    `Papers.arxiv_2112_09945.symmetryOp_mapsTo_ker`.
+  * `Papers.arxiv_2112_09945.IsFirstOrderHomogeneous`,
+    `Papers.arxiv_2112_09945.IsRealPreserving`,
+    `Papers.arxiv_2112_09945.vectorFieldDiffOp`,
+    `Papers.arxiv_2112_09945.exists_vectorFieldDiffOp_of_isFirstOrderHomogeneous`.
 * **Locality, open restriction, and generation (`Definition 3`)**:
-  * `Papers.«arxiv-2112.09945».diffOp_apply_eq_zero_of_eventuallyEq`,
-    `Papers.«arxiv-2112.09945».restrictFun`, `Papers.«arxiv-2112.09945».restrictDiffOp`,
-    `Papers.«arxiv-2112.09945».GeneratesOp`.
+  * `Papers.arxiv_2112_09945.diffOp_apply_eq_zero_of_eventuallyEq`,
+    `Papers.arxiv_2112_09945.restrictFun`, `Papers.arxiv_2112_09945.restrictDiffOp`,
+    `Papers.arxiv_2112_09945.GeneratesOp`.
 * **Local chart coordinates, multi-indices, and uniqueness**:
-  * `Papers.«arxiv-2112.09945».chartOpens`, `Papers.«arxiv-2112.09945».coordFun`,
-    `Papers.«arxiv-2112.09945».coordPartial`, `Papers.«arxiv-2112.09945».coordDiffOp`,
-    `Papers.«arxiv-2112.09945».coordDiffOp_eq_zero_iff`,
-    `Papers.«arxiv-2112.09945».comm_coordPartial_coordDiffOp`.
+  * `Papers.arxiv_2112_09945.chartOpens`, `Papers.arxiv_2112_09945.coordFun`,
+    `Papers.arxiv_2112_09945.coordPartial`, `Papers.arxiv_2112_09945.coordDiffOp`,
+    `Papers.arxiv_2112_09945.coordDiffOp_eq_zero_iff`,
+    `Papers.arxiv_2112_09945.comm_coordPartial_coordDiffOp`.
 
 ## Source correspondence
 
 * Source paper: Štěpán Hudeček and Svatopluk Krýsl, *Separation and symmetry on two dimensional
-  manifolds*, `arXiv:2112.09945v1`.
+  manifolds*, `arXiv:2112.09945v2`.
 * Section 2, algebraic preliminaries (`main.tex`, lines 86–142): `DiffOp`,
   `IsFirstOrderHomogeneous`, `vectorFieldDiffOp`, `coordFun`, `coordPartial`, `coordDiffOp`, and
   coefficient uniqueness `coordDiffOp_eq_zero_iff`.

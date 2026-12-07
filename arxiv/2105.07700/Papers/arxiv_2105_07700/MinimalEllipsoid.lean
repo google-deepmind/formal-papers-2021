@@ -10,47 +10,45 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
-public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-public import Mathlib.Data.Nat.Factorial.DoubleFactorial
-public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import Papers.arxiv_2105_07700.MaxPoints
-public import TauCeti.Analysis.InnerProductSpace.Gram.Hadamard
 public import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
 
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Geometry.Euclidean.Volume.Basic
 import Mathlib.Geometry.Euclidean.Volume.MeasureSimplex
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import TauCeti.Analysis.InnerProductSpace.Gram.Hadamard
 
 /-!
-# Minimal Ellipsoid of a Simplex and Volume Ratio $K_n$
+# Minimal Ellipsoid of a Simplex
 
 Section 3 (part 1) of Mikhail Nevskii, *On Properties of a Regular Simplex Inscribed into a Ball*
 (`arXiv:2105.07700`): the unique minimal-volume ellipsoid $E$ circumscribed around a nondegenerate
-$n$-simplex $S$, its volume-minimality and uniqueness (John–Löwner characterization), the volume
-constants $\varkappa_n = \mathrm{vol}(B_n)$, $\sigma_n$, and $K_n = \varkappa_n / \sigma_n$,
-Corollary 1 ($\|P\|_E = \|P'\|_{B_n}$), and the boundary maximum-point characterization on $E$.
+$n$-simplex $S$, its center coinciding with the centroid of $S$, the regularity equivalence
+($E = B(x^{(0)}; R) \iff S$ is regular inscribed), and its volume-minimality and uniqueness
+(John–Löwner characterization).
 
 ## Main declarations
 
 * `IsEllipsoid`: predicate that a subset $E \subset \mathbb{R}^n$ is the image of $B_n$ under an
   invertible affine transformation.
-* `minimalEllipsoid`: the unique minimal-volume ellipsoid circumscribed around an $n$-simplex $S$.
+* `minimalEllipsoidAff`, `minimalEllipsoid`: the canonical affine map and minimal-volume ellipsoid
+  circumscribed around an $n$-simplex $S$.
+* `minimalEllipsoid_center_eq_centroid`: the center of $E$ equals the centroid of $S$.
+* `minimalEllipsoid_eq_closedBall_of_isRegularInscribedSimplex` and
+  `isRegularInscribedSimplex_of_minimalEllipsoid_eq_closedBall`: $E = B(x^{(0)}; R) \iff S$ is
+  regular inscribed in $B(x^{(0)}; R)$.
 * `minimalEllipsoid_volume_le_and_unique`: John–Löwner volume minimality and uniqueness of
   `minimalEllipsoid`.
-* `kappa`, `sigma`, `volRatioK`: the unit-ball volume $\varkappa_n$, inscribed regular simplex
-  volume $\sigma_n$, and universal volume ratio $K_n = \varkappa_n / \sigma_n$.
-* `corollary_1_norm_minimalEllipsoid` (Corollary 1): $\|P\|_E = \|P'\|_{B_n}$.
-* `remark_max_points_minimalEllipsoid`: boundary maximum points of $\lambda(x)$ on $E$.
 
 ## Source correspondence
 
-* Section 3 (`\label{nev_s3}`): minimal ellipsoid of a simplex, $\varkappa_n$, $\sigma_n$, $K_n$,
-  $\mathrm{vol}(E) = K_n \mathrm{vol}(S)$, Corollary 1 (`\label{corol_1}`), and the
-  remark following Corollary 1.
+* Section 3: minimal ellipsoid of a simplex, its center, regularity characterization, and
+  volume-minimality / uniqueness.
 
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -63,7 +61,7 @@ namespace Papers.arxiv_2105_07700
 
 /-- A subset $E \subseteq \mathbb{R}^n$ is a nondegenerate *ellipsoid* if it is the image of the
 closed unit Euclidean ball $B_n$ under an invertible affine transformation. -/
-def IsEllipsoid {n : ℕ} (E : Set (EuclideanSpace ℝ (Fin n))) : Prop :=
+@[expose] def IsEllipsoid {n : ℕ} (E : Set (EuclideanSpace ℝ (Fin n))) : Prop :=
   ∃ F : EuclideanSpace ℝ (Fin n) ≃ᵃ[ℝ] EuclideanSpace ℝ (Fin n),
     F '' unitBall n = E
 
@@ -103,56 +101,27 @@ theorem isEllipsoid_closedBall {n : ℕ} (x₀ : EuclideanSpace ℝ (Fin n)) {R 
 
 /-- The canonical affine equivalence mapping `unitBallRegSimplex n hn` onto a given nondegenerate
 $n$-simplex $S$ ($n \ge 1$). -/
-def minimalEllipsoidAff {n : ℕ} (hn : 1 ≤ n)
+@[expose] def minimalEllipsoidAff {n : ℕ} (hn : 1 ≤ n)
     (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n) :
     EuclideanSpace ℝ (Fin n) ≃ᵃ[ℝ] EuclideanSpace ℝ (Fin n) :=
-  (existsUnique_affineEquiv_simplex (unitBallRegSimplex n hn) s).choose
+  (existsUnique_affineEquiv_simplex (unitBallRegSimplex n hn) s).1.choose
 
 theorem minimalEllipsoidAff_apply_vertex {n : ℕ} (hn : 1 ≤ n)
     (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n) (j : Fin (n + 1)) :
     minimalEllipsoidAff hn s ((unitBallRegSimplex n hn).points j) = s.points j :=
-  (existsUnique_affineEquiv_simplex (unitBallRegSimplex n hn) s).choose_spec.1.1 j
+  (existsUnique_affineEquiv_simplex (unitBallRegSimplex n hn) s).1.choose_spec.1 j
 
 theorem minimalEllipsoidAff_unique {n : ℕ} (hn : 1 ≤ n)
     (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n)
     {F : EuclideanSpace ℝ (Fin n) ≃ᵃ[ℝ] EuclideanSpace ℝ (Fin n)}
     (hF : ∀ j : Fin (n + 1), F ((unitBallRegSimplex n hn).points j) = s.points j) :
-    F = minimalEllipsoidAff hn s := by
-  have hunique := (existsUnique_affineEquiv_simplex (unitBallRegSimplex n hn) s).choose_spec.2
-  have hlag : ∀ x : EuclideanSpace ℝ (Fin n),
-      F x = ∑ j : Fin (n + 1), lagrangePoly (unitBallRegSimplex n hn) j x • s.points j := by
-    intro x
-    let hb := FiniteElement.simplexAffineBasis (unitBallRegSimplex n hn)
-    have hx := hb.affineCombination_coord_eq_self x
-    have hw := sum_lagrangePoly_eq_one (unitBallRegSimplex n hn) x
-    have hmap := Finset.univ.map_affineCombination hb
-      (fun j ↦ hb.coord j x) hw F.toAffineMap
-    have hFx : F x = F.toAffineMap
-        (Finset.univ.affineCombination ℝ hb fun j ↦ hb.coord j x) :=
-      congr_arg F hx.symm
-    rw [hFx, hmap,
-      Finset.affineCombination_eq_linear_combination Finset.univ
-        (⇑F.toAffineMap ∘ ⇑hb) (fun j ↦ hb.coord j x) hw]
-    refine Finset.sum_congr rfl fun j _ ↦ ?_
-    have hbj : F (hb j) = s.points j := hF j
-    have hcj : hb.coord j x = lagrangePoly (unitBallRegSimplex n hn) j x := rfl
-    rw [Function.comp_apply, hcj]
-    exact congr_arg _ hbj
-  have hmat : ∀ (x : EuclideanSpace ℝ (Fin n)) (i : Fin n),
-      F x i = ∑ k : Fin (n + 1),
-        (∑ j : Fin (n + 1), s.points j i * (vertexMatrix (unitBallRegSimplex n hn))⁻¹ k j) *
-          Fin.lastCases (1 : ℝ) (fun m ↦ x m) k := by
-    intro x i
-    exact (existsUnique_affineEquiv_simplex (unitBallRegSimplex n hn) s).choose_spec.1.2.2 x i ▸
-      congr_arg (fun g : EuclideanSpace ℝ (Fin n) ↦ g i)
-        ((hlag x).trans
-          ((existsUnique_affineEquiv_simplex (unitBallRegSimplex n hn) s).choose_spec.1.2.1 x).symm)
-  exact hunique F ⟨hF, hlag, hmat⟩
+    F = minimalEllipsoidAff hn s :=
+  (existsUnique_affineEquiv_simplex (unitBallRegSimplex n hn) s).1.choose_spec.2 F hF
 
 /-- The *minimal ellipsoid* $E$ of a nondegenerate $n$-simplex $S$ ($n \ge 1$): the unique
 minimum-volume ellipsoid circumscribed around $S$, obtained as the image of $B_n$ under the unique
 affine transformation sending the inscribed regular simplex to $S$. -/
-def minimalEllipsoid {n : ℕ} (hn : 1 ≤ n)
+@[expose] def minimalEllipsoid {n : ℕ} (hn : 1 ≤ n)
     (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n) :
     Set (EuclideanSpace ℝ (Fin n)) :=
   (minimalEllipsoidAff hn s) '' unitBall n

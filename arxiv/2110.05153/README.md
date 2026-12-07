@@ -1,5 +1,7 @@
 # Decentralized Sliding-Mode Control Laws for the Bearing-Based Formation Tracking Problem
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Dung Van Vu and Minh Hoang Trinh, *"Decentralized sliding-mode control laws
 for the bearing-based formation tracking problem"* (`arXiv:2110.05153v1`).
 

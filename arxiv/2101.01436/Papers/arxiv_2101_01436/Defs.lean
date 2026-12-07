@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Florent Ygouf, "Isoperiodic Dynamics in
-   Rank 1 Affine Invariant Orbifolds", arXiv:2101.01436, https://arxiv.org/abs/2101.01436, DOI:
+   Rank 1 Affine Invariant Orbifolds", arXiv:2101.01436v1, https://arxiv.org/abs/2101.01436v1, DOI:
    https://doi.org/10.1093/imrn/rnab153. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -21,7 +21,7 @@ public import Mathlib.Topology.Algebra.Group.Matrix
 
 Foundational definitions for the formalization of Florent Ygouf,
 *Isoperiodic dynamics in rank 1 affine invariant orbifolds*
-(`isoperiodic_in_rank_1.tex`, `arXiv:2101.01436`):
+(`isoperiodic_in_rank_1.tex`, `arXiv:2101.01436v1`):
 
 1. **Absolute period projection and standard symplectic form**: `absPeriodLinearProj`,
    `absPeriodProj`, `stdSymplecticForm`, and compatibility with `Dynamics.prodMatTwoRealAct` and
@@ -71,7 +71,7 @@ Foundational definitions for the formalization of Florent Ygouf,
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -86,6 +86,7 @@ section AbsolutePeriods
 
 /-- Linear projection `(Fin d → ℝ) →ₗ[ℝ] (Fin (2 * g) → ℝ)` onto the first `2 * g` absolute
 homology period coordinates when `2 * g ≤ d`. -/
+@[expose]
 def absPeriodLinearProj {g d : ℕ} (hgd : 2 * g ≤ d) : (Fin d → ℝ) →ₗ[ℝ] (Fin (2 * g) → ℝ) where
   toFun v i := v (Fin.castLE hgd i)
   map_add' _ _ := rfl
@@ -107,6 +108,7 @@ lemma absPeriodLinearProj_def {g d : ℕ} (hgd : 2 * g ≤ d) (v : Fin d → ℝ
 
 /-- Projection `PeriodSpace d → PeriodSpace (2 * g)` onto the first `2 * g` real and imaginary
 absolute period coordinates when `2 * g ≤ d`. -/
+@[expose]
 def absPeriodProj {g d : ℕ} (hgd : 2 * g ≤ d) (p : PeriodSpace d) : PeriodSpace (2 * g) :=
   (absPeriodLinearProj hgd p.1, absPeriodLinearProj hgd p.2)
 
@@ -149,7 +151,7 @@ lemma absPeriodProj_def {g d : ℕ} (hgd : 2 * g ≤ d) (p : PeriodSpace d) :
 
 /-- Standard symplectic bilinear form on `Fin (2 * g) → ℝ` matching `Dynamics.riemannBilinearArea`
 in the `(A_k, B_k)` coordinate splitting `k` and `g + k`. -/
-def stdSymplecticForm (g : ℕ) : LinearMap.BilinForm ℝ (Fin (2 * g) → ℝ) :=
+@[expose] def stdSymplecticForm (g : ℕ) : LinearMap.BilinForm ℝ (Fin (2 * g) → ℝ) :=
   LinearMap.mk₂ ℝ
     (fun u v ↦ ∑ k : Fin g, (u ⟨k.1, by omega⟩ * v ⟨g + k.1, by omega⟩ -
       u ⟨g + k.1, by omega⟩ * v ⟨k.1, by omega⟩))
@@ -234,6 +236,7 @@ section MIsoperiodicFoliation
 isoperiodic leaf assignment `F : X → Set X`, a sublocus `M : Set X`, and a point `x : M`, the leaf
 `mIsoperiodicLeaf F M x : Set M` is the connected component of `x` in the intersection
 `(Subtype.val : M → X) ⁻¹' F x.1`. -/
+@[expose]
 def mIsoperiodicLeaf {X : Type*} [TopologicalSpace X] (F : X → Set X) (M : Set X) (x : M) :
     Set M :=
   connectedComponentIn ((Subtype.val : M → X) ⁻¹' F x.1) x
@@ -394,7 +397,7 @@ class IsRankOneIsoperiodicOrbifold (G : Type*) [Group G] [TopologicalSpace G]
 
 /-- Equivalence setoid on `M₁` induced by a partition `leaf : M₁ → Set M₁` with reflexivity and
 overlap consistency. -/
-def leafSetoid {M₁ : Type*} (leaf : M₁ → Set M₁) (hself : ∀ x : M₁, x ∈ leaf x)
+@[expose] def leafSetoid {M₁ : Type*} (leaf : M₁ → Set M₁) (hself : ∀ x : M₁, x ∈ leaf x)
     (heq : ∀ {x y : M₁}, y ∈ leaf x → leaf y = leaf x) : Setoid M₁ where
   r x y := y ∈ leaf x
   iseqv :=
@@ -405,7 +408,7 @@ def leafSetoid {M₁ : Type*} (leaf : M₁ → Set M₁) (hself : ∀ x : M₁, 
       trans := fun {x y z} hxy hyz ↦ by rwa [heq hxy] at hyz }
 
 /-- The topological quotient leaf space `M₁ / leaf`. -/
-def LeafSpace {M₁ : Type*} (leaf : M₁ → Set M₁) (hself : ∀ x : M₁, x ∈ leaf x)
+@[expose] def LeafSpace {M₁ : Type*} (leaf : M₁ → Set M₁) (hself : ∀ x : M₁, x ∈ leaf x)
     (heq : ∀ {x y : M₁}, y ∈ leaf x → leaf y = leaf x) : Type _ :=
   Quotient (leafSetoid leaf hself heq)
 
@@ -415,7 +418,7 @@ variable {M₁ : Type*} (leaf : M₁ → Set M₁)
   (hself : ∀ x : M₁, x ∈ leaf x) (heq : ∀ {x y : M₁}, y ∈ leaf x → leaf y = leaf x)
 
 /-- Quotient projection `M₁ → LeafSpace leaf hself heq`. -/
-def leafQuotientMk : M₁ → LeafSpace leaf hself heq :=
+@[expose] def leafQuotientMk : M₁ → LeafSpace leaf hself heq :=
   Quotient.mk (leafSetoid leaf hself heq)
 
 /-- Definitional formula for `leafQuotientMk`. -/
@@ -444,7 +447,8 @@ variable {M₁ : Type*} [TopologicalSpace M₁] (leaf : M₁ → Set M₁)
   (hself : ∀ x : M₁, x ∈ leaf x) (heq : ∀ {x y : M₁}, y ∈ leaf x → leaf y = leaf x)
 
 /-- Quotient topology on `LeafSpace`. -/
-scoped instance instTopologicalSpaceLeafSpace : TopologicalSpace (LeafSpace leaf hself heq) :=
+scoped instance instTopologicalSpaceLeafSpace :
+    TopologicalSpace (LeafSpace leaf hself heq) :=
   inferInstanceAs (TopologicalSpace (Quotient (leafSetoid leaf hself heq)))
 
 /-- Continuity of `leafQuotientMk`. -/
@@ -462,7 +466,7 @@ section LeafSpaceAction
 variable (G : Type*) [Group G] {M₁ : Type*} [MulAction G M₁] (leaf : M₁ → Set M₁)
 
 /-- Induced left `G`-action on `LeafSpace leaf` whenever `G` permutes the leaves. -/
-@[instance_reducible] def leafSpaceMulAction (hself : ∀ x : M₁, x ∈ leaf x)
+@[expose, instance_reducible] def leafSpaceMulAction (hself : ∀ x : M₁, x ∈ leaf x)
     (heq : ∀ {x y : M₁}, y ∈ leaf x → leaf y = leaf x)
     (hsmul : ∀ (g : G) (x : M₁), leaf (g • x) = (g • ·) '' leaf x) :
     MulAction G (LeafSpace leaf hself heq) where
@@ -480,7 +484,7 @@ variable (G : Type*) [Group G] {M₁ : Type*} [MulAction G M₁] (leaf : M₁ �
     rw [mul_smul]
 
 /-- Stabilizer subgroup in `G` of the leaf `leaf x` (equivalently `{g : G | g • x ∈ leaf x}`). -/
-def leafStabilizer (hself : ∀ x : M₁, x ∈ leaf x)
+@[expose] def leafStabilizer (hself : ∀ x : M₁, x ∈ leaf x)
     (heq : ∀ {x y : M₁}, y ∈ leaf x → leaf y = leaf x)
     (hsmul : ∀ (g : G) (x : M₁), leaf (g • x) = (g • ·) '' leaf x) (x : M₁) : Subgroup G :=
   @MulAction.stabilizer G (LeafSpace leaf hself heq) _
@@ -568,7 +572,7 @@ end FoliationClasses
 section SaturationDefs
 
 /-- The leaf saturation $\bigcup_{y \in U} \mathcal{F}_y$ of a subset `U ⊆ M₁`. -/
-def leafSaturation {M₁ : Type*} (leaf : M₁ → Set M₁) (U : Set M₁) : Set M₁ :=
+@[expose] def leafSaturation {M₁ : Type*} (leaf : M₁ → Set M₁) (U : Set M₁) : Set M₁ :=
   ⋃ y ∈ U, leaf y
 
 /-- Definitional formula for `leafSaturation`. -/
@@ -583,7 +587,7 @@ lemma leafSaturation_def {M₁ : Type*} (leaf : M₁ → Set M₁) (U : Set M₁
 
 /-- The $\sigma$-algebra $\mathcal{A}_{\mathrm{sat}}$ of `m₁`-measurable subsets of `M₁` that are
 saturated by the leaves `leaf : M₁ → Set M₁`. -/
-@[instance_reducible]
+@[expose, instance_reducible]
 def leafSaturatedMeasurableSpace {M₁ : Type*} (m₁ : MeasurableSpace M₁) (leaf : M₁ → Set M₁)
     (hself : ∀ x : M₁, x ∈ leaf x) (heq : ∀ {x y : M₁}, y ∈ leaf x → leaf y = leaf x) :
     MeasurableSpace M₁ where
@@ -612,7 +616,7 @@ lemma leafSaturatedMeasurableSpace_le {M₁ : Type*} (m₁ : MeasurableSpace M�
 
 /-- A foliation `leaf : M₁ → Set M₁` is *ergodic* with respect to a measure `m` on `M₁` if every
 measurable leaf-saturated set is either `m`-null or `m`-conull (`m S = 0 ∨ m Sᶜ = 0`). -/
-def IsFoliationErgodic {M₁ : Type*} [MeasurableSpace M₁] (leaf : M₁ → Set M₁)
+@[expose] def IsFoliationErgodic {M₁ : Type*} [MeasurableSpace M₁] (leaf : M₁ → Set M₁)
     (m : Measure M₁) : Prop :=
   ∀ S : Set M₁, MeasurableSet S →
     Dynamics.IsLeafSaturated (fun x y ↦ y ∈ leaf x) S →

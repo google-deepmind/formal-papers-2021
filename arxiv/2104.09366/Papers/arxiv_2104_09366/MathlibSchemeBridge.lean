@@ -20,7 +20,7 @@ public import Papers.arxiv_2104_09366.Scheme
 
 This module connects Mathlib's `AlgebraicGeometry.Scheme` and `AlgebraicGeometry.IsAffine` to
 the explicit-carrier `IsAffineSchemeIn` and `IsSchemeIn` predicates from Anthony Bordg, Lawrence
-Paulson, and Wenda Li (`arXiv:2104.09366v2`), and proves that the countable disjoint union
+Paulson, and Wenda Li (`arXiv:2104.09366v3`), and proves that the countable disjoint union
 `∐_{n : ℕ} Spec ℤ` satisfies `IsSchemeIn` while failing `IsAffineSchemeIn`.
 
 ## Main declarations
@@ -37,7 +37,7 @@ Paulson, and Wenda Li (`arXiv:2104.09366v2`), and proves that the countable disj
 
 ## Source correspondence
 
-- Complements Section 3 (*Schemes*) of `arXiv:2104.09366v2`
+- Complements Section 3 (*Schemes*) of `arXiv:2104.09366v3`
   (`article.tex`, `\label{sec:schemes}`, lines 1193–1261).
 -/
 

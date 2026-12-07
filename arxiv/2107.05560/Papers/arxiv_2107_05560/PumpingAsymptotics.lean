@@ -29,7 +29,7 @@ import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
 
 This module formalizes the finite-cycle pumping probability, ergodic subgroup and Kronecker–Weyl
 trajectory deduction, asymptotic Cesàro limit `pInf`, and phase-averaged geometric pumping ceiling
-`pGeom ≤ 1 / 2` for the spin-1/2 model of Song, Smith, Luo, and Wang (`arXiv:2107.05560v1`) in Lean
+`pGeom ≤ 1 / 2` for the spin-1/2 model of Song, Smith, Luo, and Wang (`arXiv:2107.05560v3`) in Lean
 under standard Lean axioms.
 
 ## Main declarations

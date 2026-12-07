@@ -1,5 +1,7 @@
 # Switching Equivalence of Hermitian Adjacency Matrices of Mixed Graphs
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Monu Kadyan and Bikash Bhattacharjya, *Switching equivalence of Hermitian adjacency matrices of mixed graphs* (`arXiv:2103.13632`, revised `2023-02-16`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with no `sorry`s and no additional axioms.
 
 ## Formalization Notes
@@ -30,7 +32,7 @@ The notes below record two hypotheses omitted in theorem statements of Monu Kady
 - **Title**: *Switching equivalence of Hermitian adjacency matrices of mixed graphs*
 - **Author(s)**: Monu Kadyan, Bikash Bhattacharjya
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2103.13632 (`arXiv:2103.13632`); arXiv math.CO (submitted 2021-03-25, revised 2023-02-16)
+- **Source**: https://arxiv.org/abs/2103.13632 (`arXiv:2103.13632v2`); arXiv math.CO (submitted 2021-03-25, revised 2023-02-16)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

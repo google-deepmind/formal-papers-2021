@@ -1,5 +1,7 @@
 # Bijections for Ranked Tree-Child Networks (`arXiv:2105.10137v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Alessandra Caraceni, Michael Fuchs, and Guan-Ru Yu, *Bijections for Ranked
 Tree-Child Networks*, `arXiv:2105.10137v2` (*Discrete Mathematics* 345(9), 112944, 2022), exported
 by `Papers.arxiv_2105_10137` (`Papers/arxiv_2105_10137.lean`).

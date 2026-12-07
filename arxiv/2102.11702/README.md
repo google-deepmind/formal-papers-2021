@@ -1,15 +1,17 @@
 # Lower bounds for corner-free sets
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 (`module` system, under standard Lean axioms `propext`,
 `Classical.choice`, and `Quot.sound`) of Ben Green's paper *"Lower bounds for corner-free sets"*
-(`arXiv:2102.11702v1`).
+(`arXiv:2102.11702v2`).
 
 ## Source & Attribution
 
 - **Title**: *Lower bounds for corner-free sets*
 - **Author(s)**: Ben Green
 - **Copyright**: Copyright © 2021 Ben Green (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.11702 (`arXiv:2102.11702v1`, submitted 2021-02-23); arXiv math.CO (2021)
+- **Source**: https://arxiv.org/abs/2102.11702 (`arXiv:2102.11702v2`, submitted 2021-02-23); arXiv math.CO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -25,11 +27,11 @@ via an elementary base-$q$ digit-expansion and sphere-slicing construction witho
 communication complexity.
 
 All statements, intermediate claims, asymptotic calculations, and the concluding remark of
-`arXiv:2102.11702v1` are formalized unconditionally under standard Lean axioms.
+`arXiv:2102.11702v2` are formalized unconditionally under standard Lean axioms.
 
 ## Module Mapping
 
-| Source Component (`arXiv:2102.11702v1`) | Lean Module | Key Declarations |
+| Source Component (`arXiv:2102.11702v2`) | Lean Module | Key Declarations |
 |:--- |:--- |:--- |
 | Corners in $\mathbb{Z}^2$, base-$q$ digits $\pi(x)$, slice box, and $A_r$ | `Papers.arxiv_2102_11702.Defs` | `IsZCorner`, `IsZCornerFree`, `isZCornerFree_iff_isCornerFree`, `digitsVec`, `eval_digitsVec_eq`, `piVec`, `piVec_injOn`, `sliceBox`, `cornerFreeSet` |
 | Cocycle identity and parallelogram rigidity | `Papers.arxiv_2102_11702.CornerFree` | `digitsVec_add_eq_of_slice`, `piVec_add_eq_of_mem_cornerFreeSet`, `parallelogram_norm_sq_eq_zero`, `isCornerFree_cornerFreeSet`, `isZCornerFree_cornerFreeSet` |

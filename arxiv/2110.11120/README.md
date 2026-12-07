@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2110.11120`: Exploring New Solutions to Tingley's Problem for Function Algebras
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *Exploring new solutions to Tingley's problem for function algebras*

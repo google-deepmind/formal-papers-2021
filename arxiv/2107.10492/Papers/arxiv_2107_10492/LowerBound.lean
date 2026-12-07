@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Aditya Gopalan, Venkatesh Saligrama,
-   Braghadeesh Lakshminarayanan, "Bandit Quickest Changepoint Detection", arXiv:2107.10492 (v1),
+   Braghadeesh Lakshminarayanan, "Bandit Quickest Changepoint Detection", arXiv:2107.10492 (v3),
    https://arxiv.org/abs/2107.10492. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2107_10492.StoppedDivergence
 
 This module formalizes the universal information-theoretic detection delay lower bounds for causal
 bandit changepoint detection algorithms in Gopalan, Saligrama, and Lakshminarayanan,
-*Bandit Quickest Changepoint Detection* (`arXiv:2107.10492v1`), including the anytime conditional
+*Bandit Quickest Changepoint Detection* (`arXiv:2107.10492v3`), including the anytime conditional
 detection delay lower bound, the changepoint-at-round-`1` stopping-time lower bound, and the sharp
 asymptotic lower bound as $\alpha \to 0^+$, under standard Lean axioms.
 

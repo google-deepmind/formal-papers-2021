@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sarper Aydın, Sina Arefizadeh, Ceyhun
    Eksin, "Decentralized Fictitious Play in Near-Potential Games with Time-Varying Communication
-   Networks", arXiv:2103.09845, https://arxiv.org/abs/2103.09845. Original paper copyright (c)
+   Networks", arXiv:2103.09845v1, https://arxiv.org/abs/2103.09845v1. Original paper copyright (c)
    2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -16,20 +16,27 @@ public import Papers.arxiv_2103_09845.Defs
 # Counterexamples for Source Discrepancies
 
 Formalizes compiling counterexamples on genuine carriers satisfying all standing paper
-assumptions for the three typographical issues documented in `README.md#formalization-notes`:
+assumptions for the four typographical/index issues documented in `README.md#formalization-notes`:
 
 1. **`exists_assumption3_self_weight_inconsistency`** (Assumption 3(i), `main.tex:292`):
    If the uniform lower bound $w_{jl,t}^i \ge \eta > 0$ for all $l \in \mathcal{N}_{i,t} \cup \{i\}$
    is applied without the restriction $j \neq i$, it is incompatible with $w_{ii,t}^i = 1$
-   (Assumption 3(ii)) and $\sum_{l \in \iota} w_{jl,t}^i = 1$ (Assumption 3(iii)) whenever
-   $\mathcal{N}_{i,t} \neq \emptyset$.
-2. **`exists_existential_delta_trivial_satisfaction`** (Theorem 1, `main.tex:392`):
+   (Assumption 3(ii)) and $\sum_{l \in \mathcal{N}_{i,t} \cup \{i\}} w_{jl,t}^i = 1$
+   (Assumption 3(iii)) whenever $\mathcal{N}_{i,t} \neq \emptyset$.
+2. **`exists_simultaneous_eq6_counterexample`** (eq. (6), `main.tex:221`):
+   If the local estimate update
+   $\upsilon_{j,t}^i = \sum_{l \in \mathcal{N}} w_{jl,t}^i \upsilon_{j,t}^l$ is imposed
+   simultaneously at time $t$ rather than with the lagged right-hand side $\upsilon_{j,t-1}^l$,
+   then on a two-player game satisfying Assumptions 1–4 and $\upsilon_{j,0}^i = f_{j,0}$,
+   $\mathcal{E}_t = \emptyset$ at odd steps turns eq. (6) into
+   $\upsilon_{j,t}^i = \upsilon_{j,t}^i$, violating Lemma 1 (`main.tex:303-305`).
+3. **`exists_existential_delta_trivial_satisfaction`** (Theorem 1, `main.tex:392`):
    If $\delta > 0$ were existentially quantified in the conclusion of Theorem 1 rather than
    fixed as the near-potential parameter of the game $\Gamma$, any finite game would satisfy
    $f_t \in C_{N\delta + \varepsilon}$ trivially for every strategy profile (even non-equilibrium
    profiles outside $C_0$) by choosing $\delta$ larger than the payoff span.
-3. **`exists_lemma3_beta_zero_counterexample`** (Lemma 3, `appendix.tex:12`):
-   Appendix Lemma 3 (`\label{lem_sigma_ab}`) states that for $\alpha \ge 0$ and $\beta \ge 0$,
+4. **`exists_lemma3_beta_zero_counterexample`** (Lemma 3, `appendix.tex:12`):
+   Appendix Lemma 3 (`appendix.tex:11-13`) states that for $\alpha \ge 0$ and $\beta \ge 0$,
    $\|\sigma' - \sigma''\| \le \xi$ for small enough $\xi > 0$ and $\sigma' \in \Delta_\alpha$
    imply $\sigma'' \in \Delta_{\alpha + \beta}$. At $\beta = 0$ (with $\alpha = 0$), for every
    $\xi > 0$ there exist profiles $\sigma' \in \Delta_0$ and $\sigma'' \notin \Delta_{0 + 0}$
@@ -39,6 +46,8 @@ assumptions for the three typographical issues documented in `README.md#formaliz
 
 - `exists_assumption3_self_weight_inconsistency`: counterexample to omitting $j \neq i$ in
   Assumption 3(i).
+- `exists_simultaneous_eq6_counterexample`: counterexample to the literal simultaneous time index
+  in eq. (6).
 - `exists_existential_delta_trivial_satisfaction`: counterexample to existential quantification
   of $\delta > 0$ in Theorem 1.
 - `exists_lemma3_beta_zero_counterexample`: counterexample to allowing $\beta = 0$ with
@@ -46,12 +55,10 @@ assumptions for the three typographical issues documented in `README.md#formaliz
 
 ## Source correspondence
 
-- Assumption 3(i) (`\label{as_com_weights}`, `main.tex:292`):
-  `exists_assumption3_self_weight_inconsistency`.
-- Theorem 1 (`\label{thm_min}`, `main.tex:392`):
-  `exists_existential_delta_trivial_satisfaction`.
-- Lemma 3 (`\label{lem_sigma_ab}`, `appendix.tex:12`):
-  `exists_lemma3_beta_zero_counterexample`.
+- Assumption 3(i) (`main.tex:292`): `exists_assumption3_self_weight_inconsistency`.
+- Eq. (6) (`main.tex:221`): `exists_simultaneous_eq6_counterexample`.
+- Theorem 1 (`main.tex:392`): `exists_existential_delta_trivial_satisfaction`.
+- Lemma 3 (`appendix.tex:12`): `exists_lemma3_beta_zero_counterexample`.
 
 ## Formalization notes
 
@@ -109,6 +116,165 @@ theorem exists_assumption3_self_weight_inconsistency :
       have := hsum 0 0 0
       simpa [Fin.sum_univ_two] using this
     linarith
+
+/-- Counterexample to the literal simultaneous time index in eq. (6) (`main.tex:221`):
+if $\upsilon_{j,t+1}^i = \sum_{l \in \iota} w_{jl,t+1}^i \upsilon_{j,t+1}^l$ is imposed
+simultaneously at time $t+1$ instead of with the lagged right-hand side $\upsilon_{j,t}^l$,
+then even on a genuine two-player exact potential game satisfying Assumptions 1–4 ($T_B = 2$,
+$\eta = 1/2$), best-response actions, and initial agreement $\upsilon_{j,0}^i = f_{j,0}$ for all
+$i, j$, the local estimates $\upsilon_{j,t}^i$ fail to converge to $f_{j,t}$ (refuting Lemma 1 at
+`main.tex:303-305`): at every odd step $t$, $\mathcal{E}_t = \emptyset$ makes eq. (6) an
+identity $\upsilon_{j,t}^i = \upsilon_{j,t}^i$, allowing persistent unit error
+$|\upsilon_{1,t}^0(0) - f_{1,t}(0)| = 1$. -/
+theorem exists_simultaneous_eq6_counterexample :
+    ∃ (u : Fin 2 → (Fin 2 → Fin 2) → ℝ) (Φ : (Fin 2 → Fin 2) → ℝ)
+      (E : TimeVaryingGraph (Fin 2)) (w : ℕ → Fin 2 → Fin 2 → Fin 2 → ℝ)
+      (f : ℕ → MixedProfile (Fin 2) (fun _ ↦ Fin 2))
+      (υ : ℕ → Fin 2 → MixedProfile (Fin 2) (fun _ ↦ Fin 2))
+      (σ : ℕ → MixedProfile (Fin 2) (fun _ ↦ Fin 2)),
+      IsPotentialGame u Φ ∧
+      HasBoundedPotential Φ ∧
+      HasConnectedPersistentGraph E ∧
+      HasBoundedCommInterval E 2 ∧
+      HasValidCommWeights E w (1 / 2) ∧
+      IsEmpiricalFrequencySeq f σ ∧
+      (∀ i j : Fin 2, υ 0 i j = f 0 j) ∧
+      (∀ (t : ℕ) (i : Fin 2), υ t i i = f t i) ∧
+      (∀ (t : ℕ) (i j a : Fin 2),
+        (υ (t + 1) i j).weights a =
+          ∑ l : Fin 2, w (t + 1) j i l * (υ (t + 1) l j).weights a) ∧
+      (∀ (t : ℕ) (i : Fin 2),
+        GameTheory.IsBestResponse (GameTheory.mixedPayoff u) i (υ t i) (σ (t + 1) i)) ∧
+      (∀ T : ℕ, ∃ t ≥ T, |(υ t 0 1).weights 0 - (f t 1).weights 0| = 1) := by
+  let Φ : (Fin 2 → Fin 2) → ℝ :=
+    fun a ↦ (if a 0 = 0 then (1 : ℝ) else 0) + (if a 1 = 0 then 1 else 0)
+  let u : Fin 2 → (Fin 2 → Fin 2) → ℝ := fun _ ↦ Φ
+  let E : TimeVaryingGraph (Fin 2) := fun t ↦ if t % 2 = 0 then {(0, 1), (1, 0)} else ∅
+  let w : ℕ → Fin 2 → Fin 2 → Fin 2 → ℝ :=
+    fun t j i l ↦
+      if j = i then (if l = i then 1 else 0)
+      else if t % 2 = 0 then 1 / 2
+      else if l = i then 1 else 0
+  let s₀ : Convexity.StdSimplex ℝ (Fin 2) := Convexity.StdSimplex.single 0
+  let s₁ : Convexity.StdSimplex ℝ (Fin 2) := Convexity.StdSimplex.single 1
+  let f : ℕ → MixedProfile (Fin 2) (fun _ ↦ Fin 2) := fun _ _ ↦ s₀
+  let σ : ℕ → MixedProfile (Fin 2) (fun _ ↦ Fin 2) := fun _ _ ↦ s₀
+  let υ : ℕ → Fin 2 → MixedProfile (Fin 2) (fun _ ↦ Fin 2) :=
+    fun t i j ↦ if j = i ∨ t % 2 = 0 then s₀ else s₁
+  have hpot : IsPotentialGame u Φ := isPotentialGame_iff.mpr fun _ _ _ ↦ rfl
+  have hpers : ∀ e ∈ ({(0, 1), (1, 0)} : Set (Fin 2 × Fin 2)), e ∈ persistentEdges E := by
+    intro e he
+    rw [mem_persistentEdges_iff, Set.infinite_iff_exists_gt]
+    intro n
+    refine ⟨2 * (n + 1), ?_, by omega⟩
+    have hmod : (2 * (n + 1)) % 2 = 0 := by omega
+    simp [E, hmod, he]
+  refine ⟨u, Φ, E, w, f, υ, σ, hpot, hasBoundedPotential_of_finite Φ,
+    ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [hasConnectedPersistentGraph_iff]
+    intro i j
+    fin_cases i <;> fin_cases j
+    · exact Relation.ReflTransGen.refl
+    · exact Relation.ReflTransGen.single (hpers (0, 1) (by simp))
+    · exact Relation.ReflTransGen.single (hpers (1, 0) (by simp))
+    · exact Relation.ReflTransGen.refl
+  · rw [hasBoundedCommInterval_iff]
+    refine ⟨by norm_num, fun e he t _ ↦ ?_⟩
+    rw [mem_persistentEdges_iff] at he
+    obtain ⟨t₀, ht₀⟩ := he.nonempty
+    have he_pair : e ∈ ({(0, 1), (1, 0)} : Set (Fin 2 × Fin 2)) := by
+      by_cases hmod : t₀ % 2 = 0
+      · simpa [E, hmod] using ht₀
+      · simp [E, hmod] at ht₀
+    by_cases ht_even : t % 2 = 0
+    · exact ⟨0, by norm_num, by simp [E, ht_even, he_pair]⟩
+    · have ht1_even : (t + 1) % 2 = 0 := by omega
+      exact ⟨1, by norm_num, by simp [E, ht1_even, he_pair]⟩
+  · rw [hasValidCommWeights_iff]
+    refine ⟨by norm_num, by norm_num, fun t j i ↦ ?_⟩
+    by_cases ht_even : t % 2 = 0
+    · fin_cases j <;> fin_cases i
+      · refine ⟨fun _ hne _ ↦ (hne rfl).elim, fun _ hne _ ↦ (hne rfl).elim,
+          fun l _ ↦ by fin_cases l <;> simp [w], by simp [w]⟩
+      · refine ⟨fun l _ _ ↦ by fin_cases l <;> simp [w, ht_even],
+          fun l _ hl ↦ by fin_cases l <;> simp [E, ht_even, mem_neighbors_iff] at hl,
+          fun _ hji ↦ by simp at hji, by simp [w, ht_even]⟩
+      · refine ⟨fun l _ _ ↦ by fin_cases l <;> simp [w, ht_even],
+          fun l _ hl ↦ by fin_cases l <;> simp [E, ht_even, mem_neighbors_iff] at hl,
+          fun _ hji ↦ by simp at hji, by simp [w, ht_even]⟩
+      · refine ⟨fun _ hne _ ↦ (hne rfl).elim, fun _ hne _ ↦ (hne rfl).elim,
+          fun l _ ↦ by fin_cases l <;> simp [w], by simp [w]⟩
+    · fin_cases j <;> fin_cases i
+      · refine ⟨fun _ hne _ ↦ (hne rfl).elim, fun _ hne _ ↦ (hne rfl).elim,
+          fun l _ ↦ by fin_cases l <;> simp [w], by simp [w]⟩
+      · refine ⟨fun l _ hl ↦ ?_, fun l _ hl ↦ ?_, fun _ hji ↦ by simp at hji,
+          by simp [w, ht_even]⟩
+        · have hl1 : l = 1 := by simpa [E, ht_even, mem_neighbors_iff] using hl
+          subst hl1; norm_num [w, ht_even]
+        · have hl1 : l ≠ 1 := by simpa [E, ht_even, mem_neighbors_iff] using hl
+          simp [w, ht_even, hl1]
+      · refine ⟨fun l _ hl ↦ ?_, fun l _ hl ↦ ?_, fun _ hji ↦ by simp at hji,
+          by simp [w, ht_even]⟩
+        · have hl0 : l = 0 := by simpa [E, ht_even, mem_neighbors_iff] using hl
+          subst hl0; norm_num [w, ht_even]
+        · have hl0 : l ≠ 0 := by simpa [E, ht_even, mem_neighbors_iff] using hl
+          simp [w, ht_even, hl0]
+      · refine ⟨fun _ hne _ ↦ (hne rfl).elim, fun _ hne _ ↦ (hne rfl).elim,
+          fun l _ ↦ by fin_cases l <;> simp [w], by simp [w]⟩
+  · rw [isEmpiricalFrequencySeq_iff]
+    intro t i a
+    have ht1 : ((t : ℝ) + 1) ≠ 0 := by positivity
+    simp only [f, σ]
+    field_simp [ht1]
+  · intro i j
+    simp [υ, f]
+  · intro t i
+    simp [υ, f]
+  · intro t i j a
+    by_cases ht_even : (t + 1) % 2 = 0
+    · fin_cases i <;> fin_cases j <;> simp [υ, w, ht_even]
+    · fin_cases i <;> fin_cases j <;> simp [υ, w, ht_even]
+  · intro t i z
+    let c : Fin 2 := if t % 2 = 0 then 0 else 1
+    have hbase : Function.update (υ t i) i (σ (t + 1) i) =
+        fun j ↦ Convexity.StdSimplex.single (if j = i then 0 else c) := by
+      ext j
+      by_cases hji : j = i
+      · subst hji; simp [σ, s₀]
+      · by_cases ht_even : t % 2 = 0
+        · simp [υ, c, s₀, ht_even, hji]
+        · simp [υ, c, s₁, ht_even, hji]
+    have hpure : ∀ b : Fin 2,
+        Function.update (υ t i) i (.single b) =
+          fun j ↦ Convexity.StdSimplex.single (if j = i then b else c) := by
+      intro b
+      ext j
+      by_cases hjk : j = i
+      · subst hjk; simp
+      · by_cases ht_even : t % 2 = 0
+        · simp [υ, c, s₀, ht_even, hjk]
+        · simp [υ, c, s₁, ht_even, hjk]
+    rw [GameTheory.mixedPayoff_update_eq_sum]
+    have hle_b : ∀ b : Fin 2,
+        GameTheory.mixedPayoff u i (Function.update (υ t i) i (.single b)) ≤
+          GameTheory.mixedPayoff u i (Function.update (υ t i) i (σ (t + 1) i)) := by
+      intro b
+      rw [hpure b, hbase, GameTheory.mixedPayoff_single, GameTheory.mixedPayoff_single]
+      fin_cases i <;> fin_cases b <;> by_cases ht_even : t % 2 = 0 <;> simp [u, Φ, c, ht_even]
+    calc
+      ∑ b : Fin 2, z.weights b *
+          GameTheory.mixedPayoff u i (Function.update (υ t i) i (.single b))
+        ≤ ∑ b : Fin 2, z.weights b *
+            GameTheory.mixedPayoff u i (Function.update (υ t i) i (σ (t + 1) i)) :=
+          Finset.sum_le_sum fun b _ ↦ mul_le_mul_of_nonneg_left (hle_b b) (z.nonneg b)
+      _ = (∑ b : Fin 2, z.weights b) *
+            GameTheory.mixedPayoff u i (Function.update (υ t i) i (σ (t + 1) i)) :=
+          (Finset.sum_mul _ _ _).symm
+      _ = GameTheory.mixedPayoff u i (Function.update (υ t i) i (σ (t + 1) i)) := by simp
+  · intro T
+    refine ⟨2 * T + 1, by omega, ?_⟩
+    have h01 : (1 : Fin 2) ≠ 0 := by decide
+    simp [υ, f, s₀, s₁, h01]
 
 /-- Counterexample to existential quantification of $\delta > 0$ in the conclusion of Theorem 1
 (`main.tex:392`): on a two-player exact potential coordination game ($N = 2$, true $\delta = 0$)
@@ -201,8 +367,8 @@ theorem exists_existential_delta_trivial_satisfaction :
     rw [huniv] at hsub
     exact hsub (Set.mem_univ σ_mis)
 
-/-- Counterexample to allowing $\beta = 0$ with $\xi > 0$ in Appendix Lemma 3
-(`\label{lem_sigma_ab}`, `appendix.tex:12`): on the two-player exact potential coordination game,
+/-- Counterexample to allowing $\beta = 0$ with $\xi > 0$ in Appendix Lemma 3 (`appendix.tex:12`):
+on the two-player exact potential coordination game,
 for every $\xi > 0$ the pure equilibrium $\sigma' = (0, 0) \in \Delta_0$ and the perturbed profile
 $\sigma'' = ((1 - p)\delta_0 + p\delta_1, \delta_0)$ with $p = \min(\xi / 4, 1 / 2) > 0$ satisfy
 $\mathrm{profileDist}(\sigma', \sigma'') = 2p \le \xi$, while player $0$ gains $p > 0$ by

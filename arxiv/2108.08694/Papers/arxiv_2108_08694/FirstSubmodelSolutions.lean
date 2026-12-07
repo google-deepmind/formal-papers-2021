@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Emir Syahreza Fadhilla, Bobby Eka Gunara,
    Ardian Nata Atmaja, "BPS Skyrmions of Generalized Skyrme Model In Higher Dimensions",
-   arXiv:2108.08694 (v1), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
+   arXiv:2108.08694 (v3), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -226,7 +226,7 @@ private lemma hasDerivAt_rpow_div_mul_ordinaryHypergeometric {a b x : ℝ}
   rw [← hcomb, show a + 1 + 1 = a + 2 by ring, hxa]; field_simp [ha]
 
 /-- Derivative of `firstSubmodelImplicitNe d s` on `(0, π)` when `s ≠ d` and `(2 + d - s) / 2`
-is not a non-positive integer. Note that `arXiv:2108.08694v1` line 330 overlooks non-termination
+is not a non-positive integer. Note that `arXiv:2108.08694v3` line 330 overlooks non-termination
 of the `₂F₁` series for odd `d` (`s < d`) and hypergeometric poles `(2 + d - s) / 2 ∈ ℤ_{≤ 0}`
 when `s > d`, so the pole-avoidance hypothesis `hc` is required outside `s < d` (see
 `README.md` `## Formalization Notes`). -/
@@ -415,7 +415,7 @@ private lemma bogomolnyiPm_radial_deriv_identity {σ : ℝ} {d : ℕ} {s γ₀ �
   field_simp [h2d_ne, hsins_ne, hsin_pos.ne']
 
 /-- Conservation law along signed unit-charge Bogomolnyi solutions for `s ≠ d` and
-`(2 + d - s) / 2 ∉ -ℕ`. Because `arXiv:2108.08694v1` line 330 overlooks non-termination for odd
+`(2 + d - s) / 2 ∉ -ℕ`. Because `arXiv:2108.08694v3` line 330 overlooks non-termination for odd
 `d` (`s < d`) and hypergeometric poles `(2 + d - s) / 2 ∈ ℤ_{≤ 0}` when `s > d`, the
 pole-avoidance hypothesis `hc` is required outside `s < d` (see `README.md`). -/
 theorem firstSubmodelImplicitNe_const_of_bogomolnyiPm {σ : ℝ} {d : ℕ} {s γ₀ γd a b : ℝ}
@@ -451,7 +451,7 @@ theorem firstSubmodelImplicitNe_const_of_bogomolnyiPm {σ : ℝ} {d : ℕ} {s γ
     (fun r hr ↦ (hhas r hr).deriv)
 
 /-- Conservation law along unit-charge Bogomolnyi solutions for `s ≠ d` and
-`(2 + d - s) / 2 ∉ -ℕ`. Because `arXiv:2108.08694v1` line 330 overlooks non-termination for odd
+`(2 + d - s) / 2 ∉ -ℕ`. Because `arXiv:2108.08694v3` line 330 overlooks non-termination for odd
 `d` (`s < d`) and hypergeometric poles `(2 + d - s) / 2 ∈ ℤ_{≤ 0}` when `s > d`, the
 pole-avoidance hypothesis `hc` is required outside `s < d` (see `README.md`). -/
 theorem firstSubmodelImplicitNe_const_of_bogomolnyi {d : ℕ} {s γ₀ γd a b : ℝ} {ξ : ℝ → ℝ}

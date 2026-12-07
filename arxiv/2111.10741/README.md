@@ -1,5 +1,7 @@
 # Dilation Operators in Besov Spaces over Local Fields (`arXiv:2111.10741v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Salman Ashraf and Qaiser Jahan, *Dilation Operators in Besov Spaces over Local Fields* (`arXiv:2111.10741v1`).
 
 ## Scope
@@ -11,7 +13,6 @@ Lean 4 formalization of Salman Ashraf and Qaiser Jahan, *Dilation Operators in B
 
 | Module | Contents |
 |:--- |:--- |
-| [Papers/arxiv_2111_10741.lean](Papers/arxiv_2111_10741/) | Umbrella module re-exporting all formalization leaves |
 | [Defs.lean](Papers/arxiv_2111_10741/Defs.lean) | Valuation, Japanese bracket $\langle \xi \rangle$, fundamental characters $\chi$, $S(K)$, $S'(K)$, $\mathcal{F}$, $\mathcal{F}^{-1}$, $p$-type derivatives/integrals (`Section 2.3`), dyadic partitions $A(\Gamma)$ (`Definition 2.8`), $\Delta_j$ (`Definition 2.9`), $B_{rt}^s(K)$, $S^\Omega(K)$, $L_r^\Omega(K)$, $H^s_2(K)$, $T_k$ (`Eq. (1.5)`) |
 | [CosetGeometry.lean](Papers/arxiv_2111_10741/CosetGeometry.lean) | Countable coset enumeration $z^{k,i}$ of $K/\mathfrak{P}^i$, overlap multiplicity bounds, discrete $\ell^r(\ell^t)$ Minkowski inequality, and conductor-$0$ characters on $\mathbb{Q}_p$ |
 | [FourierAnalysis.lean](Papers/arxiv_2111_10741/FourierAnalysis.lean) | Fractional ideal Fourier transforms, two-sided Fourier inversion, adjointness, and Plancherel isometry on $S(K)$ |
@@ -50,7 +51,7 @@ During the Lean 4 formalization of Salman Ashraf and Qaiser Jahan, *Dilation Ope
   $$(\widecheck{\phi}_j)^{\langle s \rangle}(0) = \int_{\Gamma^j \setminus \Gamma^{j-1}} \langle \xi \rangle^s \, d\xi = q^{js}(q^j - q^{j-1}) = (1 - q^{-1}) q^{j(1 + s)},$$
   which grows as $q^{j + js}$ rather than $q^{-j + js}$.
 - **Counterexample and formalization**:
-  - `Papers.arxiv_2111_10741.errata_canonicalDyadic_pTypeDeriv_counterexample` (`Papers/arxiv_2111_10741/FrequencySeries.lean`) exhibits an explicit violation on $\mathbb{Q}_2$ at $s = 1$, $x = 0$, for every $j \ge 2$ and every constant $c_1 > 0$.
+  - `Papers.arxiv_2111_10741.errata_canonicalDyadic_pTypeDeriv_counterexample` (`Papers/arxiv_2111_10741/FrequencySeries.lean`) exhibits an explicit violation on $\mathbb{Q}_2$ at $s = 1$, $x = 0$, $c_1 = 1$, and every $j \ge 2$ (growing as $2^{2j - 1}$ while $q^{-j + j\cdot 1} = 1$, ruling out any uniform $c_1 > 0$).
   - `Papers.arxiv_2111_10741.norm_pTypeDeriv_invFourierTest_canonicalDyadic_le` (`Papers/arxiv_2111_10741/LittlewoodPaley.lean`) proves the sharp upper bound $|(\widecheck{\phi}_j)^{\langle s \rangle}(x)| \le q^{j + js}$ for all $s \ge 0$, $j \in \mathbb{N}_0$, and $x \in K$.
 
 ### 2. Sobolev $H^\sigma_2(K)$ Norms of Dyadic Indicators (`Section 3`, lines 628 and 656; `Section 4`, `Eq. (4.5)`, line 722)
@@ -68,7 +69,7 @@ During the Lean 4 formalization of Salman Ashraf and Qaiser Jahan, *Dilation Ope
      which is independent of $\lambda$ and grows exponentially as $q^{k/2}$ rather than decaying as $q^{-(k - 1)(\lambda - 1/2)}$ for $\lambda > 1/2$.
 - **Counterexample and formalization**:
   - `Papers.arxiv_2111_10741.erratum_sobolevH2Norm_dilate_zero_ne` and `Papers.arxiv_2111_10741.erratum_sobolevH2Norm_dilate_succ_ne` (`Papers/arxiv_2111_10741/SobolevAndBesovEmbedding.lean`) prove the strict inequality on every local field $K$ at $k = j = 1$, $\sigma = 1$, while `sobolevH2Norm_dilate_canonicalDyadic_zero_le` and `sobolevH2Norm_dilate_canonicalDyadic_succ_le` prove the sharp upper bounds for all $\sigma \ge 0$, which suffice for `Theorem 3.1`.
-  - `Papers.arxiv_2111_10741.errata_canonicalDyadic_sobolevH2_counterexample` (`Papers/arxiv_2111_10741/FrequencySeries.lean`) refutes `Eq. (4.5)` on $\mathbb{Q}_2$ at $\lambda = 1$ for every $k \ge 2$ and every $c > 0$, while `Papers.arxiv_2111_10741.besov_tsum_bound_of_frequency_localized` (`Papers/arxiv_2111_10741/FrequencySeries.lean`) proves `Proposition 4.1` directly with sharp constant $c = 1$ via frequency-annulus orthogonality $\Delta_k u_k = u_k$.
+  - `Papers.arxiv_2111_10741.errata_canonicalDyadic_sobolevH2_counterexample` (`Papers/arxiv_2111_10741/FrequencySeries.lean`) refutes `Eq. (4.5)` on $\mathbb{Q}_2$ at $\lambda = 1$, $c = 1$, and every $k \ge 2$ (showing growth $\ge 2^{(k-2)/2} \to \infty$ while $2^{-(k-1)/2} \to 0$), while `Papers.arxiv_2111_10741.besov_tsum_bound_of_frequency_localized` (`Papers/arxiv_2111_10741/FrequencySeries.lean`) proves `Proposition 4.1` directly with sharp constant $c = 1$ via frequency-annulus orthogonality $\Delta_k u_k = u_k$.
 
 ### 3. Coset Localization in `Theorem 4.1` (`Section 4`, `Eq. (4.2)`, line 689)
 

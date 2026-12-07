@@ -19,7 +19,7 @@ public import Papers.arxiv_2104_09366.MathlibLocallyRingedSpaceBridge
 
 This module builds the forward bridge from the explicit-carrier prime spectrum
 `(specCarrier R, isZariskiOpen R, sheafSpec R)` of Anthony Bordg, Lawrence Paulson, and Wenda Li
-(`arXiv:2104.09366v2`) to Mathlib's
+(`arXiv:2104.09366v3`) to Mathlib's
 `AlgebraicGeometry.Spec.locallyRingedSpaceObj (CommRingCat.of ↥R)`.
 
 ## Main declarations
@@ -37,7 +37,7 @@ This module builds the forward bridge from the explicit-carrier prime spectrum
 
 ## Source correspondence
 
-- Complements Section 3 (*The Spectrum of a Ring* and *Schemes*) of `arXiv:2104.09366v2`
+- Complements Section 3 (*The Spectrum of a Ring* and *Schemes*) of `arXiv:2104.09366v3`
   (`article.tex`, `\label{sec:schemes}`, lines 745–805, 1193–1261).
 -/
 

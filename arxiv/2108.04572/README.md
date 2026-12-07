@@ -1,5 +1,7 @@
 # Formalization of *"A Note on Squares in Binary Words"* (`arXiv:2108.04572`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Tero Harju, *"A Note on Squares in Binary Words"* (`arXiv:2108.04572`), covering all compiled definitions, lemmas, theorems, and constructions (`Overlap2021.tex`, lines `1–452`; post-`\end{document}` notes at lines `453–1211` are excluded). All proofs verify **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with no custom axioms or open conjectures.
 
 Three minor statement discrepancies in the source preprint (each repaired without affecting the main theorems) are proved via concrete counterexamples and sharpest repairs in the Lean modules and documented in [Formalization Notes](#formalization-notes):
@@ -12,7 +14,7 @@ Three minor statement discrepancies in the source preprint (each repaired withou
 - **Title**: *A Note on Squares in Binary Words*
 - **Author(s)**: Tero Harju
 - **Copyright**: Copyright © 2021 Tero Harju (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.04572 (`arXiv:2108.04572`); arXiv math.CO (2021)
+- **Source**: https://arxiv.org/abs/2108.04572 (`arXiv:2108.04572v1`); arXiv math.CO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

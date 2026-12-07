@@ -26,7 +26,7 @@ sources:
     url: "https://arxiv.org/abs/2110.01133"
     source_category: "arxiv"
     arxiv: "2110.01133"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-10-03"
     updated_date: "2021-10-29"
     venue: "arXiv cs.IT (2021)"

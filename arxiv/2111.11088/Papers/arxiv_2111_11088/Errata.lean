@@ -26,11 +26,11 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Vectors
 import TauCeti.LinearAlgebra.Matrix.CrossProduct
 
 /-!
-# Statement Discrepancies, Counterexamples, and Repaired Cross-References (`arXiv:2111.11088v1`)
+# Statement Discrepancies, Counterexamples, and Repaired Cross-References (`arXiv:2111.11088v2`)
 
 Compiling counterexamples on the genuine Carnot, sub-Riemannian, and Euclidean geometric-algebra
 carriers for the seven statement and proof discrepancies in *A note on geometric algebras and
-control problems with SO(3)-symmetries* (`arXiv:2111.11088v1`), paired with cross-references to
+control problems with SO(3)-symmetries* (`arXiv:2111.11088v2`), paired with cross-references to
 the repaired results proved under standard Lean axioms:
 
 1. **$(4,7)$ Carnot law (`\eqref{grupa2}`, L484)**: $\frac{1}{2}\ell \times \ell'$ gives
@@ -71,7 +71,7 @@ the repaired results proved under standard Lean axioms:
   `compiledBarV_stdVec_counterexample`, `repaired_barV_so3_alignment`.
 
 ## Source correspondence
-- `arxiv_version.tex` (`arXiv:2111.11088v1`): Sections 2.2, 3.4,
+- `arxiv_version.tex` (`arXiv:2111.11088v2`): Sections 2.2, 3.4,
   4.1, and 4.2 (`README.md#formalization-notes`).
 -/
 

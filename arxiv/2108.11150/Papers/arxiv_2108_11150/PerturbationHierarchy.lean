@@ -18,7 +18,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 /-!
 # Perturbation Hierarchy for the Single Wave Equation and End-to-End Solution Witness
 
-This module formalizes Appendix B (``, lines 531–577) of `arXiv:2108.11150v1`
+This module formalizes Appendix B (``, lines 531–577) of `arXiv:2108.11150v3`
 (Anna Karczewska and Piotr Rozmej, *Boussinesq's equations for (2+1)-dimensional surface gravity
 waves in an ideal fluid model*) under standard Lean axioms, together with an explicit smooth
 anisotropic `(2+1)`-dimensional uneven-bottom solution witness verifying joint satisfaction of the

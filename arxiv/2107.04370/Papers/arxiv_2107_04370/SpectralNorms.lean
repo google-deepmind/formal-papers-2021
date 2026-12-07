@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xiaomeng Chen, Lingying Huang, Lidong He,
    Subhrakanti Dey, Ling Shi, "A Differential Private Method for Distributed Optimization in
-   Directed Networks via State Decomposition", arXiv:2107.04370 (v1),
+   Directed Networks via State Decomposition", arXiv:2107.04370 (v2),
    https://arxiv.org/abs/2107.04370. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ Formalizes Perron-Frobenius eigenvectors (`\label{lem1}`), contracting vector no
 (`\label{lemma4}`), induced matrix-operator norm bounds (`\label{lemma5}`), norm equivalence
 constants (`\label{lemma6}`), Young-type norm-squared inequalities (Lemma 8, `\label{lm8}`,
 `(12)`), and the spectral-radius bridge `realSpectralRadius_eq_perronRoot` from Sections II–III
-and Appendix A of Chen, Huang, He, Dey, and Shi (`arXiv:2107.04370v1`). -/
+and Appendix A of Chen, Huang, He, Dey, and Shi (`arXiv:2107.04370v2`). -/
 @[expose] public section
 open scoped BigOperators Matrix InnerProductSpace NNReal
 open Filter Topology

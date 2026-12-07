@@ -10,6 +10,7 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import Papers.arxiv_2107_04999.Defs
 public import Papers.arxiv_2107_04999.StabilityForm
 import PaperLib.Analysis.PDE.HalfBallDivergence
@@ -23,7 +24,7 @@ import TauCeti.Geometry.Euclidean.Volume.Measure
 /-!
 # A Priori Energy Estimates for Stable Solutions in the Half-Space
 
-Formalizes Proposition 1.1 and Remark 1.2 from
+Formalizes Proposition 1.1 and Remark 1.3 from
 Mtiri–Selmi–Zaidi (`arXiv:2107.04999`).
 
 ## Main declarations
@@ -33,19 +34,22 @@ Mtiri–Selmi–Zaidi (`arXiv:2107.04999`).
   `Papers.arxiv_2107_04999.integral_estimate_annulus_of_isStableSol`,
   `Papers.arxiv_2107_04999.integral_estimate_radius_of_isStableSol`: a priori integral energy
   estimates on $B_R^+$ and $\Sigma_1 \cap B_R$.
-* `Papers.arxiv_2107_04999.bounded_stable_eq_zero`: Liouville rigidity for stable solutions with
-  doubling $L^2$ half-ball growth.
+* `Papers.arxiv_2107_04999.exists_l2_doubling_seq_of_bounded`,
+  `Papers.arxiv_2107_04999.doubling_stable_eq_zero`,
+  `Papers.arxiv_2107_04999.bounded_stable_eq_zero`: $L^2$-doubling sequence from $L^\infty$
+  boundedness and Liouville rigidity for bounded stable solutions.
 
 ## Source correspondence
 
 From `main.tex`:
 
-* Proposition 1.1 (`\label{pp}`, `\eqref{int1}`, `\eqref{int11}`) —
+* Proposition 1.1 (Eqs. (1.5)–(1.6)) —
   `integral_estimate_annulus_of_isStableOutsideCompact`,
   `integral_estimate_radius_of_isStableOutsideCompact`,
   `integral_estimate_annulus_of_isStableSol`,
   `integral_estimate_radius_of_isStableSol`.
-* Remark 1.2 — `bounded_stable_eq_zero`.
+* Remark 1.3 (Eq. (1.7)) — `exists_l2_doubling_seq_of_bounded`,
+  `doubling_stable_eq_zero`, `bounded_stable_eq_zero`.
 
 ## Formalization Notes
 
@@ -299,9 +303,10 @@ private lemma energy_weighted_bound_of_cutoff {N : ℕ} (hN : 2 ≤ N) {p q lam 
     _ = (2 * α / (α - 1)) * J := by ring
 
 private lemma young_weighted_annulus_bound {N : ℕ} (hN : 2 ≤ N) {p : ℝ} (hp : 1 < p)
-    {u : EuclideanSpace ℝ (Fin N) → ℝ} (hu_cont : ContinuousOn u (closedUpperHalfSpace hN))
     {C₁ : ℝ} (hC₁ : 0 < C₁) :
-    ∃ C₂ : ℝ, 0 < C₂ ∧ ∀ {R : ℝ}, 0 < R →
+    ∃ C₂ : ℝ, 0 < C₂ ∧
+      ∀ {u : EuclideanSpace ℝ (Fin N) → ℝ}, ContinuousOn u (closedUpperHalfSpace hN) →
+      ∀ {R : ℝ}, 0 < R →
       ∀ {ψ : EuclideanSpace ℝ (Fin N) → ℝ}, ContDiff ℝ ∞ ψ →
         (∀ x, 0 ≤ ψ x ∧ ψ x ≤ 1) →
         C₁ * R ^ (-2 : ℝ) *
@@ -328,7 +333,7 @@ private lemma young_weighted_annulus_bound {N : ℕ} (hN : 2 ≤ N) {p : ℝ} (h
   have hV₁_pos : 0 < V₁ := by
     dsimp [V₁]; rw [Measure.real]
     exact ENNReal.toReal_pos (measure_ball_pos volume 0 zero_lt_one).ne' measure_ball_lt_top.ne
-  refine ⟨K₂ * V₁ * (2 : ℝ) ^ N, by positivity, fun {R} hR {ψ} hψ_cd hψ_range ↦ ?_⟩
+  refine ⟨K₂ * V₁ * (2 : ℝ) ^ N, by positivity, fun {u} hu_cont {R} hR {ψ} hψ_cd hψ_range ↦ ?_⟩
   have hpt : ∀ x : EuclideanSpace ℝ (Fin N),
       C₁ * R ^ (-2 : ℝ) * (u x ^ 2 * ψ x ^ (2 * m - 2)) ≤
         1 / 2 * (|u x| ^ (p + 1) * ψ x ^ (2 * m)) + K₂ * R ^ (-2 * m) := by
@@ -612,23 +617,21 @@ private lemma joint_estimate_from_weighted {N : ℕ} (hN : 2 ≤ N) {p q lam R C
       mul_le_mul_of_nonneg_right (le_max_right _ _) hrpow_nn
     linarith
 
-private lemma exterior_joint_estimate {N : ℕ} (hN : 2 ≤ N)
-    {p q lam R₀ : ℝ} (hp : 1 < p) (hq : 1 < q) (hlam : 0 < lam) (hR₀ : 0 < R₀)
-    {u : EuclideanSpace ℝ (Fin N) → ℝ} {K : Set (EuclideanSpace ℝ (Fin N))}
-    (hu : IsStableOutsideCompact hN p q lam u K) (hK_ball : K ⊆ Metric.ball 0 R₀) :
-    ∃ C C₀ : ℝ, 0 < C ∧ 0 ≤ C₀ ∧ ∀ {R : ℝ}, 2 * R₀ < R →
-      ((∫ x in halfBall hN R, ‖gradient u x‖ ^ 2) +
-        (∫ x in halfBall hN R, lam * u x ^ 2) +
-        (∫ x in halfBall hN R, |u x| ^ (p + 1)) +
-        (∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1]) ≤
-        C₀ + C * R ^ (-2 : ℝ) * ∫ x in halfAnnulus hN R, u x ^ 2) ∧
-      ((∫ x in halfBall hN R, ‖gradient u x‖ ^ 2) +
-        (∫ x in halfBall hN R, lam * u x ^ 2) +
-        (∫ x in halfBall hN R, |u x| ^ (p + 1)) +
-        (∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1]) ≤
-        C₀ + C * R ^ ((N : ℝ) - 2 * ((p + 1) / (p - 1)))) := by
-  have hsol := hu.isHalfSpaceMixedSol
-  have hu_cont := hsol.contDiffOn.continuousOn
+private lemma exterior_joint_estimate {N : ℕ} (hN : 2 ≤ N) {p q : ℝ} (hp : 1 < p) (hq : 1 < q) :
+    ∃ C : ℝ, 0 < C ∧ ∀ {lam R₀ : ℝ}, 0 < lam → 0 < R₀ →
+      ∀ {u : EuclideanSpace ℝ (Fin N) → ℝ} {K : Set (EuclideanSpace ℝ (Fin N))},
+      IsStableOutsideCompact hN p q lam u K → K ⊆ Metric.ball 0 R₀ →
+      ∃ C₀ : ℝ, 0 < C₀ ∧ ∀ {R : ℝ}, 2 * R₀ < R →
+        ((∫ x in halfBall hN R, ‖gradient u x‖ ^ 2) +
+          (∫ x in halfBall hN R, lam * u x ^ 2) +
+          (∫ x in halfBall hN R, |u x| ^ (p + 1)) +
+          (∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1]) ≤
+          C₀ + C * R ^ (-2 : ℝ) * ∫ x in halfAnnulus hN R, u x ^ 2) ∧
+        ((∫ x in halfBall hN R, ‖gradient u x‖ ^ 2) +
+          (∫ x in halfBall hN R, lam * u x ^ 2) +
+          (∫ x in halfBall hN R, |u x| ^ (p + 1)) +
+          (∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1]) ≤
+          C₀ + C * R ^ ((N : ℝ) - 2 * ((p + 1) / (p - 1)))) := by
   let m : ℝ := (p + 1) / (p - 1)
   have hm : 1 < m := by dsimp [m]; rw [one_lt_div (sub_pos.mpr hp)]; linarith
   let α : ℝ := min p q
@@ -636,6 +639,13 @@ private lemma exterior_joint_estimate {N : ℕ} (hN : 2 ≤ N)
   have hα_pos : 0 < α - 1 := sub_pos.mpr hα
   obtain ⟨C_cut, hC_cut_pos, hcut⟩ :=
     EllipticPDE.exists_annular_radial_cutoff (E := EuclideanSpace ℝ (Fin N))
+  let C₁ : ℝ := (2 * α / (α - 1)) * (m ^ 2 * C_cut ^ 2)
+  have hC₁_pos : 0 < C₁ := by positivity
+  obtain ⟨C₂, hC₂_pos, hyoung_ann⟩ := young_weighted_annulus_bound hN hp hC₁_pos
+  refine ⟨max C₁ (2 * C₂), lt_of_lt_of_le hC₁_pos (le_max_left _ _),
+    fun {lam R₀} hlam hR₀ {u K} hu hK_ball ↦ ?_⟩
+  have hsol := hu.isHalfSpaceMixedSol
+  have hu_cont := hsol.contDiffOn.continuousOn
   let R_in := 2 * R₀ + 1
   let C_inner : ℝ :=
     (∫ x in halfBall hN (2 * R₀), ‖gradient u x‖ ^ 2) +
@@ -657,11 +667,7 @@ private lemma exterior_joint_estimate {N : ℕ} (hN : 2 ≤ N)
   have hC_ann₀_nonneg : 0 ≤ C_ann₀ :=
     mul_nonneg (by positivity)
       (setIntegral_nonneg (μ := volume) (measurableSet_halfBall hN _) fun _ _ ↦ sq_nonneg _)
-  let C₁ : ℝ := (2 * α / (α - 1)) * (m ^ 2 * C_cut ^ 2)
-  have hC₁_pos : 0 < C₁ := by positivity
-  obtain ⟨C₂, hC₂_pos, hyoung_ann⟩ := young_weighted_annulus_bound hN hp hu_cont hC₁_pos
-  refine ⟨max C₁ (2 * C₂), C_inner + 2 * C_ann₀, lt_of_lt_of_le hC₁_pos (le_max_left _ _),
-    by linarith, fun {R} hR₀R ↦ ?_⟩
+  refine ⟨C_inner + 2 * C_ann₀ + 1, by linarith, fun {R} hR₀R ↦ ?_⟩
   have hR : 0 < R := by linarith
   obtain ⟨ψ, hψ_cd, _, hψ_range, _, hψ_one, hψ_zero, hψ_gradR, hψ_gradR₀⟩ := hcut hR₀ hR₀R.le
   obtain ⟨hpm_cd, hpm_grad⟩ := contDiff_one_rpow_cutoff hm hψ_cd fun x ↦ (hψ_range x).1
@@ -873,65 +879,72 @@ private lemma exterior_joint_estimate {N : ℕ} (hN : 2 ≤ N)
       _ = C_ann₀ + C₁ * R ^ (-2 : ℝ) *
             ∫ x in halfAnnulus hN R, u x ^ 2 * ψ x ^ (2 * m - 2) := by
           dsimp [C_ann₀, C₁]; ring
-  refine joint_estimate_from_weighted hN hp hlam hR hC₁_pos hC_ann₀_nonneg
-    hu_cont hψ_cd hψ_range ?_ (hweighted.trans hJ_bound) (hyoung_ann hR hψ_cd hψ_range)
+  have hjoint := joint_estimate_from_weighted (C_in := C_inner) hN hp hlam hR hC₁_pos
+    hC_ann₀_nonneg hu_cont hψ_cd hψ_range ?_ (hweighted.trans hJ_bound)
+    (hyoung_ann hu_cont hR hψ_cd hψ_range)
+  · exact ⟨le_trans hjoint.1 (by linarith), le_trans hjoint.2 (by linarith)⟩
   dsimp only [C_inner, w₁, m, Pi.mul_apply, Pi.pow_apply] at h1_le h2_le h3_le h4_le ⊢
   simp only [halfBall_def]
   linarith [h1_le, h2_le, h3_le, h4_le]
 
-/-- **Proposition 1.1 (`\label{pp}`, `\eqref{int1}`), exterior stability.** For any classical
-solution $u$ of the mixed Neumann or Dirichlet–Neumann problem that is stable outside a compact
-set $\mathcal{K} \subset B_{R_0}$, there exist $C > 0$ and $C_0 \ge 0$ independent of $R$ such
-that for all $R > 2R_0$,
+/-- **Proposition 1.1 (Eq. (1.5)), exterior stability.** There exists
+$C = C(N, p, q) > 0$ such that for any classical solution $u$ of the mixed Neumann or
+Dirichlet–Neumann problem that is stable outside a compact set $\mathcal{K} \subset B_{R_0}$
+($R_0 > 0$), there exists $C_0 > 0$ independent of $R$ such that for all $R > 2R_0$,
 $$\int_{B_R^+} |\nabla u|^2 + \int_{B_R^+} \lambda u^2 + \int_{B_R^+} |u|^{p+1}
   + \int_{\Sigma_1 \cap B_R} |u|^{q+1} \le C_0 + C R^{-2} \int_{A_R^+} u^2.$$ -/
 theorem integral_estimate_annulus_of_isStableOutsideCompact {N : ℕ} (hN : 2 ≤ N)
-    {p q lam R₀ : ℝ} (hp : 1 < p) (hq : 1 < q) (hlam : 0 < lam) (hR₀ : 0 < R₀)
-    {u : EuclideanSpace ℝ (Fin N) → ℝ} {K : Set (EuclideanSpace ℝ (Fin N))}
-    (hu : IsStableOutsideCompact hN p q lam u K) (hK_ball : K ⊆ Metric.ball 0 R₀) :
-    ∃ C C₀ : ℝ, 0 < C ∧ 0 ≤ C₀ ∧ ∀ {R : ℝ}, 2 * R₀ < R →
-      (∫ x in halfBall hN R, ‖gradient u x‖ ^ 2) +
-        (∫ x in halfBall hN R, lam * u x ^ 2) +
-        (∫ x in halfBall hN R, |u x| ^ (p + 1)) +
-        (∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1]) ≤
-        C₀ + C * R ^ (-2 : ℝ) * ∫ x in halfAnnulus hN R, u x ^ 2 := by
-  obtain ⟨C, C₀, hC, hC₀, h⟩ := exterior_joint_estimate hN hp hq hlam hR₀ hu hK_ball
-  exact ⟨C, C₀, hC, hC₀, fun hR ↦ (h hR).1⟩
+    {p q : ℝ} (hp : 1 < p) (hq : 1 < q) :
+    ∃ C : ℝ, 0 < C ∧ ∀ {lam R₀ : ℝ}, 0 < lam → 0 < R₀ →
+      ∀ {u : EuclideanSpace ℝ (Fin N) → ℝ} {K : Set (EuclideanSpace ℝ (Fin N))},
+      IsStableOutsideCompact hN p q lam u K → K ⊆ Metric.ball 0 R₀ →
+      ∃ C₀ : ℝ, 0 < C₀ ∧ ∀ {R : ℝ}, 2 * R₀ < R →
+        (∫ x in halfBall hN R, ‖gradient u x‖ ^ 2) +
+          (∫ x in halfBall hN R, lam * u x ^ 2) +
+          (∫ x in halfBall hN R, |u x| ^ (p + 1)) +
+          (∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1]) ≤
+          C₀ + C * R ^ (-2 : ℝ) * ∫ x in halfAnnulus hN R, u x ^ 2 := by
+  obtain ⟨C, hC, h⟩ := exterior_joint_estimate hN hp hq
+  refine ⟨C, hC, fun {lam R₀} hlam hR₀ {u K} hu hK_ball ↦ ?_⟩
+  obtain ⟨C₀, hC₀, hR⟩ := h hlam hR₀ hu hK_ball
+  exact ⟨C₀, hC₀, fun hgt ↦ (hR hgt).1⟩
 
-/-- **Proposition 1.1 (`\label{pp}`, `\eqref{int11}`), exterior stability.** Under the assumptions
-of `integral_estimate_annulus_of_isStableOutsideCompact`, there exist $C > 0$ and $C_0 \ge 0$
-independent of $R$ such that for all $R > 2R_0$,
+/-- **Proposition 1.1 (Eq. (1.6)), exterior stability.** There exists
+$C = C(N, p, q) > 0$ such that under the assumptions of
+`integral_estimate_annulus_of_isStableOutsideCompact`, there exists $C_0 > 0$ independent of $R$
+such that for all $R > 2R_0$,
 $$\int_{B_R^+} |\nabla u|^2 + \int_{B_R^+} \lambda u^2 + \int_{B_R^+} |u|^{p+1}
   + \int_{\Sigma_1 \cap B_R} |u|^{q+1} \le C_0 + C R^{N - 2\frac{p+1}{p-1}}.$$ -/
 theorem integral_estimate_radius_of_isStableOutsideCompact {N : ℕ} (hN : 2 ≤ N)
-    {p q lam R₀ : ℝ} (hp : 1 < p) (hq : 1 < q) (hlam : 0 < lam) (hR₀ : 0 < R₀)
-    {u : EuclideanSpace ℝ (Fin N) → ℝ} {K : Set (EuclideanSpace ℝ (Fin N))}
-    (hu : IsStableOutsideCompact hN p q lam u K) (hK_ball : K ⊆ Metric.ball 0 R₀) :
-    ∃ C C₀ : ℝ, 0 < C ∧ 0 ≤ C₀ ∧ ∀ {R : ℝ}, 2 * R₀ < R →
-      (∫ x in halfBall hN R, ‖gradient u x‖ ^ 2) +
-        (∫ x in halfBall hN R, lam * u x ^ 2) +
-        (∫ x in halfBall hN R, |u x| ^ (p + 1)) +
-        (∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1]) ≤
-        C₀ + C * R ^ ((N : ℝ) - 2 * ((p + 1) / (p - 1))) := by
-  obtain ⟨C, C₀, hC, hC₀, h⟩ := exterior_joint_estimate hN hp hq hlam hR₀ hu hK_ball
-  exact ⟨C, C₀, hC, hC₀, fun hR ↦ (h hR).2⟩
+    {p q : ℝ} (hp : 1 < p) (hq : 1 < q) :
+    ∃ C : ℝ, 0 < C ∧ ∀ {lam R₀ : ℝ}, 0 < lam → 0 < R₀ →
+      ∀ {u : EuclideanSpace ℝ (Fin N) → ℝ} {K : Set (EuclideanSpace ℝ (Fin N))},
+      IsStableOutsideCompact hN p q lam u K → K ⊆ Metric.ball 0 R₀ →
+      ∃ C₀ : ℝ, 0 < C₀ ∧ ∀ {R : ℝ}, 2 * R₀ < R →
+        (∫ x in halfBall hN R, ‖gradient u x‖ ^ 2) +
+          (∫ x in halfBall hN R, lam * u x ^ 2) +
+          (∫ x in halfBall hN R, |u x| ^ (p + 1)) +
+          (∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1]) ≤
+          C₀ + C * R ^ ((N : ℝ) - 2 * ((p + 1) / (p - 1))) := by
+  obtain ⟨C, hC, h⟩ := exterior_joint_estimate hN hp hq
+  refine ⟨C, hC, fun {lam R₀} hlam hR₀ {u K} hu hK_ball ↦ ?_⟩
+  obtain ⟨C₀, hC₀, hR⟩ := h hlam hR₀ hu hK_ball
+  exact ⟨C₀, hC₀, fun hgt ↦ (hR hgt).2⟩
 
-private lemma stable_joint_estimate {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
-    (hp : 1 < p) (hq : 1 < q) (hlam : 0 < lam)
-    {u : EuclideanSpace ℝ (Fin N) → ℝ} (hu : IsStableSol hN p q lam u) :
-    ∃ C : ℝ, 0 < C ∧ ∀ {R : ℝ}, 0 < R →
-      ((∫ x in halfBall hN R, ‖gradient u x‖ ^ 2) +
-        (∫ x in halfBall hN R, lam * u x ^ 2) +
-        (∫ x in halfBall hN R, |u x| ^ (p + 1)) +
-        (∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1]) ≤
-        C * R ^ (-2 : ℝ) * ∫ x in halfAnnulus hN R, u x ^ 2) ∧
-      ((∫ x in halfBall hN R, ‖gradient u x‖ ^ 2) +
-        (∫ x in halfBall hN R, lam * u x ^ 2) +
-        (∫ x in halfBall hN R, |u x| ^ (p + 1)) +
-        (∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1]) ≤
-        C * R ^ ((N : ℝ) - 2 * ((p + 1) / (p - 1)))) := by
-  have hsol := hu.isHalfSpaceMixedSol
-  have hu_cont := hsol.contDiffOn.continuousOn
+private lemma stable_joint_estimate {N : ℕ} (hN : 2 ≤ N) {p q : ℝ} (hp : 1 < p) (hq : 1 < q) :
+    ∃ C : ℝ, 0 < C ∧ ∀ {lam : ℝ}, 0 < lam →
+      ∀ {u : EuclideanSpace ℝ (Fin N) → ℝ}, IsStableSol hN p q lam u →
+      ∀ {R : ℝ}, 0 < R →
+        ((∫ x in halfBall hN R, ‖gradient u x‖ ^ 2) +
+          (∫ x in halfBall hN R, lam * u x ^ 2) +
+          (∫ x in halfBall hN R, |u x| ^ (p + 1)) +
+          (∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1]) ≤
+          C * R ^ (-2 : ℝ) * ∫ x in halfAnnulus hN R, u x ^ 2) ∧
+        ((∫ x in halfBall hN R, ‖gradient u x‖ ^ 2) +
+          (∫ x in halfBall hN R, lam * u x ^ 2) +
+          (∫ x in halfBall hN R, |u x| ^ (p + 1)) +
+          (∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1]) ≤
+          C * R ^ ((N : ℝ) - 2 * ((p + 1) / (p - 1)))) := by
   let m : ℝ := (p + 1) / (p - 1)
   have hm : 1 < m := by dsimp [m]; rw [one_lt_div (sub_pos.mpr hp)]; linarith
   let α : ℝ := min p q
@@ -941,8 +954,11 @@ private lemma stable_joint_estimate {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
     EllipticPDE.exists_smooth_radial_ball_cutoff (E := EuclideanSpace ℝ (Fin N))
   let C₁ : ℝ := (2 * α / (α - 1)) * (m ^ 2 * C_cut ^ 2)
   have hC₁_pos : 0 < C₁ := by positivity
-  obtain ⟨C₂, hC₂_pos, hyoung_ann⟩ := young_weighted_annulus_bound hN hp hu_cont hC₁_pos
-  refine ⟨max C₁ (2 * C₂), lt_of_lt_of_le hC₁_pos (le_max_left _ _), fun {R} hR ↦ ?_⟩
+  obtain ⟨C₂, hC₂_pos, hyoung_ann⟩ := young_weighted_annulus_bound hN hp hC₁_pos
+  refine ⟨max C₁ (2 * C₂), lt_of_lt_of_le hC₁_pos (le_max_left _ _),
+    fun {lam} hlam {u} hu {R} hR ↦ ?_⟩
+  have hsol := hu.isHalfSpaceMixedSol
+  have hu_cont := hsol.contDiffOn.continuousOn
   obtain ⟨ψ, hψ_cd, _, hψ_range, _, hψ_one, hψ_zero, hψ_grad⟩ := hcut hR
   obtain ⟨hpm_cd, hpm_grad⟩ := contDiff_one_rpow_cutoff hm hψ_cd fun x ↦ (hψ_range x).1
   obtain ⟨hp2m_cd, _⟩ := contDiff_one_rpow_cutoff (by linarith : 1 < 2 * m) hψ_cd
@@ -1102,60 +1118,70 @@ private lemma stable_joint_estimate {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
     dsimp only [m, Pi.mul_apply, Pi.pow_apply] at h2_le h3_le ⊢
     linarith [h1_le, h2_le, h3_le, h4_le]
   simpa using joint_estimate_from_weighted (C_in := 0) hN hp hlam hR hC₁_pos le_rfl
-    hu_cont hψ_cd hψ_range hsum_le (hweighted.trans hJ_bound) (hyoung_ann hR hψ_cd hψ_range)
+    hu_cont hψ_cd hψ_range hsum_le (hweighted.trans hJ_bound)
+    (hyoung_ann hu_cont hR hψ_cd hψ_range)
 
-/-- **Proposition 1.1 (`\label{pp}`, `\eqref{int1}`), global stability.** For any globally
-stable classical solution $u$ of the mixed Neumann or Dirichlet–Neumann problem, there exists
-$C > 0$ independent of $R$ such that for all $R > 0$,
+/-- **Proposition 1.1 (Eq. (1.5)), global stability.** There exists
+$C = C(N, p, q) > 0$ such that for any globally stable classical solution $u$ of the mixed
+Neumann or Dirichlet–Neumann problem with $\lambda > 0$ and all $R > 0$,
 $$\int_{B_R^+} |\nabla u|^2 + \int_{B_R^+} \lambda u^2 + \int_{B_R^+} |u|^{p+1}
   + \int_{\Sigma_1 \cap B_R} |u|^{q+1} \le C R^{-2} \int_{A_R^+} u^2.$$ -/
-theorem integral_estimate_annulus_of_isStableSol {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
-    (hp : 1 < p) (hq : 1 < q) (hlam : 0 < lam)
-    {u : EuclideanSpace ℝ (Fin N) → ℝ} (hu : IsStableSol hN p q lam u) :
-    ∃ C : ℝ, 0 < C ∧ ∀ {R : ℝ}, 0 < R →
-      (∫ x in halfBall hN R, ‖gradient u x‖ ^ 2) +
-        (∫ x in halfBall hN R, lam * u x ^ 2) +
-        (∫ x in halfBall hN R, |u x| ^ (p + 1)) +
-        (∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1]) ≤
-        C * R ^ (-2 : ℝ) * ∫ x in halfAnnulus hN R, u x ^ 2 := by
-  obtain ⟨C, hC, h⟩ := stable_joint_estimate hN hp hq hlam hu
-  exact ⟨C, hC, fun hR ↦ (h hR).1⟩
+theorem integral_estimate_annulus_of_isStableSol {N : ℕ} (hN : 2 ≤ N)
+    {p q : ℝ} (hp : 1 < p) (hq : 1 < q) :
+    ∃ C : ℝ, 0 < C ∧ ∀ {lam : ℝ}, 0 < lam →
+      ∀ {u : EuclideanSpace ℝ (Fin N) → ℝ}, IsStableSol hN p q lam u →
+      ∀ {R : ℝ}, 0 < R →
+        (∫ x in halfBall hN R, ‖gradient u x‖ ^ 2) +
+          (∫ x in halfBall hN R, lam * u x ^ 2) +
+          (∫ x in halfBall hN R, |u x| ^ (p + 1)) +
+          (∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1]) ≤
+          C * R ^ (-2 : ℝ) * ∫ x in halfAnnulus hN R, u x ^ 2 := by
+  obtain ⟨C, hC, h⟩ := stable_joint_estimate hN hp hq
+  exact ⟨C, hC, fun {lam} hlam {u} hu {R} hR ↦ (h hlam hu hR).1⟩
 
-/-- **Proposition 1.1 (`\label{pp}`, `\eqref{int11}`), global stability.** Under the assumptions
-of `integral_estimate_annulus_of_isStableSol`, there exists $C > 0$ independent of $R$ such that
-for all $R > 0$,
+/-- **Proposition 1.1 (Eq. (1.6)), global stability.** There exists
+$C = C(N, p, q) > 0$ such that under the assumptions of
+`integral_estimate_annulus_of_isStableSol`, for all $R > 0$,
 $$\int_{B_R^+} |\nabla u|^2 + \int_{B_R^+} \lambda u^2 + \int_{B_R^+} |u|^{p+1}
   + \int_{\Sigma_1 \cap B_R} |u|^{q+1} \le C R^{N - 2\frac{p+1}{p-1}}.$$ -/
-theorem integral_estimate_radius_of_isStableSol {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
-    (hp : 1 < p) (hq : 1 < q) (hlam : 0 < lam)
-    {u : EuclideanSpace ℝ (Fin N) → ℝ} (hu : IsStableSol hN p q lam u) :
-    ∃ C : ℝ, 0 < C ∧ ∀ {R : ℝ}, 0 < R →
-      (∫ x in halfBall hN R, ‖gradient u x‖ ^ 2) +
-        (∫ x in halfBall hN R, lam * u x ^ 2) +
-        (∫ x in halfBall hN R, |u x| ^ (p + 1)) +
-        (∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1]) ≤
-        C * R ^ ((N : ℝ) - 2 * ((p + 1) / (p - 1))) := by
-  obtain ⟨C, hC, h⟩ := stable_joint_estimate hN hp hq hlam hu
-  exact ⟨C, hC, fun hR ↦ (h hR).2⟩
+theorem integral_estimate_radius_of_isStableSol {N : ℕ} (hN : 2 ≤ N)
+    {p q : ℝ} (hp : 1 < p) (hq : 1 < q) :
+    ∃ C : ℝ, 0 < C ∧ ∀ {lam : ℝ}, 0 < lam →
+      ∀ {u : EuclideanSpace ℝ (Fin N) → ℝ}, IsStableSol hN p q lam u →
+      ∀ {R : ℝ}, 0 < R →
+        (∫ x in halfBall hN R, ‖gradient u x‖ ^ 2) +
+          (∫ x in halfBall hN R, lam * u x ^ 2) +
+          (∫ x in halfBall hN R, |u x| ^ (p + 1)) +
+          (∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1]) ≤
+          C * R ^ ((N : ℝ) - 2 * ((p + 1) / (p - 1))) := by
+  obtain ⟨C, hC, h⟩ := stable_joint_estimate hN hp hq
+  exact ⟨C, hC, fun {lam} hlam {u} hu {R} hR ↦ (h hlam hu hR).2⟩
 
 end Proposition1_1
 
-/-! ### Remark 1.2: Liouville Rigidity for Solutions with Doubling $L^2$ Growth -/
+/-! ### Remark 1.3: Liouville Rigidity for Bounded and $L^2$-Doubling Stable Solutions -/
 
-section Remark1_2
+section Remark1_3
 
-/-- **Remark 1.2.** If $u$ is a globally stable classical solution of the
-mixed Neumann or Dirichlet–Neumann problem with $\lambda > 0$, $p > 1$, $q > 1$, and there exist
-$C > 0$ and radii $R_n \to \infty$ with $R_n > 0$ and
+/-- **Remark 1.3 (Eq. (1.7) $\implies u \equiv 0$).** If $u$ is a globally stable classical
+solution of the mixed Neumann or Dirichlet–Neumann problem with $\lambda > 0$, $p > 1$, $q > 1$,
+and there exist $C > 0$ and radii $R_n \to \infty$ with $R_n > 0$ and
 $\int_{B_{2R_n}^+} u^2 \le C \int_{B_{R_n}^+} u^2$ for all $n$, then $u \equiv 0$ on
 $\overline{\mathbb{R}^N_+}$. -/
-theorem bounded_stable_eq_zero {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
+theorem doubling_stable_eq_zero {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
     (hp : 1 < p) (hq : 1 < q) (hlam : 0 < lam)
     {u : EuclideanSpace ℝ (Fin N) → ℝ} (hu : IsStableSol hN p q lam u)
     (hdoub : ∃ C : ℝ, 0 < C ∧ ∃ R : ℕ → ℝ, Tendsto R atTop atTop ∧ (∀ n, 0 < R n) ∧
       ∀ n, ∫ x in halfBall hN (2 * R n), u x ^ 2 ≤ C * ∫ x in halfBall hN (R n), u x ^ 2) :
     ∀ x ∈ closedUpperHalfSpace hN, u x = 0 := by
-  obtain ⟨C₁, _, hest⟩ := integral_estimate_annulus_of_isStableSol hN hp hq hlam hu
+  obtain ⟨C₁, _, hest_all⟩ := integral_estimate_annulus_of_isStableSol hN hp hq
+  have hest : ∀ {R : ℝ}, 0 < R →
+      (∫ x in halfBall hN R, ‖gradient u x‖ ^ 2) +
+        (∫ x in halfBall hN R, lam * u x ^ 2) +
+        (∫ x in halfBall hN R, |u x| ^ (p + 1)) +
+        (∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1]) ≤
+        C₁ * R ^ (-2 : ℝ) * ∫ x in halfAnnulus hN R, u x ^ 2 :=
+    fun {R} hR ↦ hest_all hlam hu hR
   obtain ⟨C, _, R, hR_lim, hR_pos, hR_doub⟩ := hdoub
   have hu_cont := hu.isHalfSpaceMixedSol.contDiffOn.continuousOn
   have h_small : ∀ᶠ n : ℕ in atTop, C₁ * C * (R n) ^ (-2 : ℝ) < lam / 2 := by
@@ -1235,6 +1261,158 @@ theorem bounded_stable_eq_zero {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
       linarith [(mem_closedUpperHalfSpace_iff hN).mp hxC, ht.1]
   exact tendsto_nhds_unique ht_lim (tendsto_const_nhds.congr' ht_zero.symm)
 
-end Remark1_2
+/-- **Remark 1.3 (Eq. (1.7) from $L^\infty$ boundedness).** Any continuous function $u$ on
+$\overline{\mathbb{R}^N_+}$ belonging to $L^\infty(\mathbb{R}^N_+)$ admits a constant $C > 0$
+and radii $R_n \to \infty$ with $R_n > 0$ such that
+$$\int_{B_{2R_n}^+} u^2 \le C \int_{B_{R_n}^+} u^2 \qquad \text{for all } n.$$ -/
+theorem exists_l2_doubling_seq_of_bounded {N : ℕ} (hN : 2 ≤ N)
+    {u : EuclideanSpace ℝ (Fin N) → ℝ} (hu_cont : ContinuousOn u (closedUpperHalfSpace hN))
+    (hlinf : eLpNorm u ⊤ (volume.restrict (upperHalfSpace hN)) ≠ ⊤) :
+    ∃ C : ℝ, 0 < C ∧ ∃ R : ℕ → ℝ, Tendsto R atTop atTop ∧ (∀ n, 0 < R n) ∧
+      ∀ n, ∫ x in halfBall hN (2 * R n), u x ^ 2 ≤ C * ∫ x in halfBall hN (R n), u x ^ 2 := by
+  let M : ℝ := (eLpNorm u ⊤ (volume.restrict (upperHalfSpace hN))).toReal
+  have hu_aemeas : AEStronglyMeasurable u (volume.restrict (upperHalfSpace hN)) :=
+    (hu_cont.mono (upperHalfSpace_subset_closedUpperHalfSpace hN)).aestronglyMeasurable
+      (isOpen_upperHalfSpace hN).measurableSet
+  have hae_le : ∀ᵐ x ∂(volume.restrict (upperHalfSpace hN)), |u x| ≤ M := by
+    have h := ae_le_eLpNormEssSup (f := u) (μ := volume.restrict (upperHalfSpace hN))
+    refine h.mono fun x hx ↦ ?_
+    rw [eLpNorm_exponent_top hu_aemeas] at hlinf
+    dsimp [M]
+    rw [eLpNorm_exponent_top hu_aemeas, ← Real.norm_eq_abs]
+    refine (ENNReal.ofReal_le_iff_le_toReal hlinf).mp ?_
+    rwa [ofReal_norm]
+  let V₁ : ℝ := volume.real (Metric.ball (0 : EuclideanSpace ℝ (Fin N)) 1)
+  have hI_bound : ∀ {r : ℝ}, 0 ≤ r →
+      ∫ x in halfBall hN r, u x ^ 2 ≤ M ^ 2 * V₁ * r ^ N := by
+    intro r hr
+    have hu2_int : IntegrableOn (fun x ↦ u x ^ 2) (halfBall hN r) :=
+      integrableOn_halfBall_of_continuousOn hN r (hu_cont.pow 2)
+    have hfin : volume (halfBall hN r) < ⊤ :=
+      lt_of_le_of_lt (measure_mono inter_subset_left) measure_ball_lt_top
+    have hc_int : IntegrableOn (fun _ : EuclideanSpace ℝ (Fin N) ↦ M ^ 2) (halfBall hN r) :=
+      integrableOn_const (hs := hfin.ne)
+    have hae_hb : ∀ᵐ x ∂(volume.restrict (halfBall hN r)), u x ^ 2 ≤ M ^ 2 := by
+      refine (ae_restrict_of_ae_restrict_of_subset inter_subset_right hae_le).mono fun x hx ↦ ?_
+      simpa [sq_abs] using pow_le_pow_left₀ (abs_nonneg (u x)) hx 2
+    have hle₁ : ∫ x in halfBall hN r, u x ^ 2 ≤ ∫ _ in halfBall hN r, M ^ 2 :=
+      setIntegral_mono_ae_restrict hu2_int hc_int hae_hb
+    rw [setIntegral_const, smul_eq_mul, mul_comm (volume.real _)] at hle₁
+    have : Nontrivial (EuclideanSpace ℝ (Fin N)) :=
+      ⟨⟨inwardUnitNormal hN, 0, fun h ↦ by have := congrArg norm h; simp at this⟩⟩
+    have hball_vol : volume (Metric.ball (0 : EuclideanSpace ℝ (Fin N)) r) =
+        ENNReal.ofReal (r ^ N) * volume (Metric.ball (0 : EuclideanSpace ℝ (Fin N)) 1) := by
+      simpa using MeasureTheory.Measure.addHaar_ball
+        (volume : Measure (EuclideanSpace ℝ (Fin N))) (0 : EuclideanSpace ℝ (Fin N)) hr
+    have hvol_le : volume.real (halfBall hN r) ≤ V₁ * r ^ N := by
+      have hreal := ENNReal.toReal_mono (measure_ball_lt_top (μ := volume)).ne
+        (measure_mono (inter_subset_left : halfBall hN r ⊆ Metric.ball 0 r))
+      rw [hball_vol, ENNReal.toReal_mul, ENNReal.toReal_ofReal (pow_nonneg hr N)] at hreal
+      calc volume.real (halfBall hN r) ≤ r ^ N * V₁ := hreal
+        _ = V₁ * r ^ N := mul_comm _ _
+    calc ∫ x in halfBall hN r, u x ^ 2 ≤ M ^ 2 * volume.real (halfBall hN r) := hle₁
+      _ ≤ M ^ 2 * (V₁ * r ^ N) := mul_le_mul_of_nonneg_left hvol_le (sq_nonneg M)
+      _ = M ^ 2 * V₁ * r ^ N := by ring
+  by_cases hzero : ∀ r : ℝ, 0 < r → ∫ x in halfBall hN r, u x ^ 2 = 0
+  · refine ⟨1, zero_lt_one, fun n ↦ (n : ℝ) + 1, ?_, fun n ↦ by positivity, fun n ↦ ?_⟩
+    · refine tendsto_atTop.mpr fun b ↦ eventually_atTop.mpr ⟨Nat.ceil b, fun n hn ↦ ?_⟩
+      have : b ≤ (n : ℝ) := (Nat.le_ceil b).trans (Nat.cast_le.mpr hn)
+      linarith
+    · rw [hzero _ (by positivity), hzero _ (by positivity), mul_zero]
+  · push Not at hzero
+    obtain ⟨R₀, hR₀, hI₀_ne⟩ := hzero
+    have hI_nn : ∀ r : ℝ, 0 ≤ ∫ x in halfBall hN r, u x ^ 2 := fun r ↦
+      setIntegral_nonneg (measurableSet_halfBall hN r) fun _ _ ↦ sq_nonneg _
+    have hI₀_pos : 0 < ∫ x in halfBall hN R₀, u x ^ 2 :=
+      lt_of_le_of_ne (hI_nn R₀) (Ne.symm hI₀_ne)
+    have hI_mono : ∀ {r₁ r₂ : ℝ}, r₁ ≤ r₂ →
+        ∫ x in halfBall hN r₁, u x ^ 2 ≤ ∫ x in halfBall hN r₂, u x ^ 2 := fun {r₁ r₂} hr ↦
+      setIntegral_mono_set (integrableOn_halfBall_of_continuousOn hN r₂ (hu_cont.pow 2))
+        (ae_of_all _ fun _ ↦ sq_nonneg _)
+        (inter_subset_inter_left _ (Metric.ball_subset_ball hr)).eventuallySubset
+    let C : ℝ := (2 : ℝ) ^ (N + 1)
+    have hC : 0 < C := by positivity
+    have hstep : ∀ k₀ : ℕ, ∃ k ≥ k₀,
+        ∫ x in halfBall hN ((2 : ℝ) ^ (k + 1) * R₀), u x ^ 2 ≤
+          C * ∫ x in halfBall hN ((2 : ℝ) ^ k * R₀), u x ^ 2 := by
+      intro k₀
+      by_contra hno
+      push Not at hno
+      have hind : ∀ m : ℕ,
+          C ^ m * ∫ x in halfBall hN ((2 : ℝ) ^ k₀ * R₀), u x ^ 2 ≤
+            ∫ x in halfBall hN ((2 : ℝ) ^ (k₀ + m) * R₀), u x ^ 2 := by
+        intro m
+        induction m with
+        | zero => simp
+        | succ m ih =>
+          have h1 := (hno (k₀ + m) (Nat.le_add_right k₀ m)).le
+          rw [show k₀ + (m + 1) = (k₀ + m) + 1 by ring]
+          calc C ^ (m + 1) * ∫ x in halfBall hN ((2 : ℝ) ^ k₀ * R₀), u x ^ 2
+              = C * (C ^ m * ∫ x in halfBall hN ((2 : ℝ) ^ k₀ * R₀), u x ^ 2) := by ring
+            _ ≤ C * ∫ x in halfBall hN ((2 : ℝ) ^ (k₀ + m) * R₀), u x ^ 2 :=
+                mul_le_mul_of_nonneg_left ih hC.le
+            _ ≤ _ := h1
+      have hI_k₀ : ∫ x in halfBall hN R₀, u x ^ 2 ≤
+          ∫ x in halfBall hN ((2 : ℝ) ^ k₀ * R₀), u x ^ 2 :=
+        hI_mono (le_mul_of_one_le_left hR₀.le (one_le_pow₀ (by norm_num)))
+      have h_upper : ∀ m : ℕ,
+          (2 : ℝ) ^ m * ∫ x in halfBall hN R₀, u x ^ 2 ≤
+            M ^ 2 * V₁ * ((2 : ℝ) ^ k₀ * R₀) ^ N := by
+        intro m
+        have hbd := hI_bound (r := (2 : ℝ) ^ (k₀ + m) * R₀) (by positivity)
+        have hC_eq : C ^ m = (2 : ℝ) ^ m * ((2 : ℝ) ^ N) ^ m := by
+          dsimp [C]; rw [pow_add, mul_pow, pow_right_comm, pow_right_comm (2 : ℝ) m N]; ring
+        have hpow_eq : ((2 : ℝ) ^ (k₀ + m) * R₀) ^ N =
+            ((2 : ℝ) ^ N) ^ m * ((2 : ℝ) ^ k₀ * R₀) ^ N := by
+          rw [pow_add, mul_pow, mul_pow, pow_right_comm (2 : ℝ) m N]; ring
+        have h2N_pos : (0 : ℝ) < ((2 : ℝ) ^ N) ^ m := by positivity
+        have hle_m :
+            ((2 : ℝ) ^ N) ^ m * ((2 : ℝ) ^ m * ∫ x in halfBall hN R₀, u x ^ 2) ≤
+              ((2 : ℝ) ^ N) ^ m * (M ^ 2 * V₁ * ((2 : ℝ) ^ k₀ * R₀) ^ N) := by
+          calc ((2 : ℝ) ^ N) ^ m * ((2 : ℝ) ^ m * ∫ x in halfBall hN R₀, u x ^ 2)
+              = C ^ m * ∫ x in halfBall hN R₀, u x ^ 2 := by rw [hC_eq]; ring
+            _ ≤ C ^ m * ∫ x in halfBall hN ((2 : ℝ) ^ k₀ * R₀), u x ^ 2 :=
+                mul_le_mul_of_nonneg_left hI_k₀ (by positivity)
+            _ ≤ ∫ x in halfBall hN ((2 : ℝ) ^ (k₀ + m) * R₀), u x ^ 2 := hind m
+            _ ≤ M ^ 2 * V₁ * ((2 : ℝ) ^ (k₀ + m) * R₀) ^ N := hbd
+            _ = ((2 : ℝ) ^ N) ^ m * (M ^ 2 * V₁ * ((2 : ℝ) ^ k₀ * R₀) ^ N) := by
+                rw [hpow_eq]; ring
+        exact le_of_mul_le_mul_left hle_m h2N_pos
+      have htend :
+          Tendsto (fun m : ℕ ↦ (2 : ℝ) ^ m * ∫ x in halfBall hN R₀, u x ^ 2) atTop atTop :=
+        (tendsto_pow_atTop_atTop_of_one_lt one_lt_two).atTop_mul_const hI₀_pos
+      obtain ⟨m, hm⟩ :=
+        (tendsto_atTop.mp htend (M ^ 2 * V₁ * ((2 : ℝ) ^ k₀ * R₀) ^ N + 1)).exists
+      linarith [h_upper m]
+    let k : ℕ → ℕ :=
+      Nat.rec (Classical.choose (hstep 0)) (fun _ prev ↦ Classical.choose (hstep (prev + 1)))
+    have hk_spec : ∀ n,
+        ∫ x in halfBall hN ((2 : ℝ) ^ (k n + 1) * R₀), u x ^ 2 ≤
+          C * ∫ x in halfBall hN ((2 : ℝ) ^ (k n) * R₀), u x ^ 2 := fun n ↦ by
+      cases n with
+      | zero => exact (Classical.choose_spec (hstep 0)).2
+      | succ n => exact (Classical.choose_spec (hstep (k n + 1))).2
+    have hk_mono : StrictMono k :=
+      strictMono_nat_of_lt_succ fun n ↦
+        Nat.lt_of_succ_le (Classical.choose_spec (hstep (k n + 1))).1
+    refine ⟨C, hC, fun n ↦ (2 : ℝ) ^ (k n) * R₀, ?_, fun n ↦ by positivity, fun n ↦ ?_⟩
+    · exact ((tendsto_pow_atTop_atTop_of_one_lt one_lt_two).comp
+        hk_mono.tendsto_atTop).atTop_mul_const hR₀
+    · rw [show 2 * ((2 : ℝ) ^ (k n) * R₀) = (2 : ℝ) ^ (k n + 1) * R₀ by ring]
+      exact hk_spec n
+
+/-- **Remark 1.3: Classification of bounded stable solutions.**
+For all $N \ge 2$, $p > 1$, $q > 1$, and $\lambda > 0$, any globally stable classical solution
+$u \in C^2(\overline{\mathbb{R}^N_+}) \cap L^\infty(\mathbb{R}^N_+)$ of Eq. (1.2) or
+Eq. (1.3) satisfies $u \equiv 0$ on $\overline{\mathbb{R}^N_+}$. -/
+theorem bounded_stable_eq_zero {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
+    (hp : 1 < p) (hq : 1 < q) (hlam : 0 < lam)
+    {u : EuclideanSpace ℝ (Fin N) → ℝ} (hu : IsStableSol hN p q lam u)
+    (hlinf : eLpNorm u ⊤ (volume.restrict (upperHalfSpace hN)) ≠ ⊤) :
+    ∀ x ∈ closedUpperHalfSpace hN, u x = 0 :=
+  doubling_stable_eq_zero hN hp hq hlam hu
+    (exists_l2_doubling_seq_of_bounded hN hu.isHalfSpaceMixedSol.contDiffOn.continuousOn hlinf)
+
+end Remark1_3
 
 end Papers.arxiv_2107_04999

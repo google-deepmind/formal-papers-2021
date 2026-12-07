@@ -1,5 +1,7 @@
 # Improved upper bounds on the stabilizer rank of magic states (`arXiv:2106.07740`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free Lean 4 (`v4.36.0`) formalization of Hammam Qassim, Hakop Pashayan, and
 David Gosset's paper *Improved upper bounds on the stabilizer rank of magic states*
 (`arXiv:2106.07740v2`, published in *Quantum* 5, 606 (2021)), proved unconditionally under

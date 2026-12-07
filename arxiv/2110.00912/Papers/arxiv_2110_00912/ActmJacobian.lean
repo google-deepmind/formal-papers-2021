@@ -60,7 +60,7 @@ non-vacuity inside the physical operating region.
 
 ## Source correspondence
 
-In `arXiv:2110.00912v1`:
+In `arXiv:2110.00912v4`:
 - Section `\ref{sec:traffic_ssp}` (Jacobian reference $\frac{\partial f}{\partial x}$ in the
   chain-rule state sensitivity): `actmNonlinJacobian`, `hasFDerivAt_actmNonlinMap`,
   `hasFDerivAt_actmNextState`.
@@ -78,7 +78,7 @@ In `arXiv:2110.00912v1`:
 
 ## Formalization Notes
 
-In `arXiv:2110.00912v1`, Appendix `\ref{apdx:calc_jacobian}` contains two minor items in the
+In `arXiv:2110.00912v4`, Appendix `\ref{apdx:calc_jacobian}` contains two minor items in the
 compiled text:
 1. In the introductory sentence of the worked example (`i \in \Omega_I`), the prose writes
    "the element $f_{2,i}$ in $f_i, i \in \Omega_I$" before immediately displaying and

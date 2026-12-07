@@ -1,5 +1,7 @@
 # A Markov Process for an Infinite Age-Structured Population (`arXiv:2112.04992v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Dominika Jasińska and Yuri Kozitsky, *A Markov process for an infinite
 age-structured population* (`arXiv:2112.04992v1`). All definitions, intermediate propositions and
 lemmas, Kolmogorov Cauchy-problem semigroup theory, Fokker–Planck uniqueness, martingale-problem

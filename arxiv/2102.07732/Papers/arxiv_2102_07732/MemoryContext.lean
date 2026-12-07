@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arindam Mitra, Gautam Sharma, Sibasish
    Ghosh, "Information leak and incompatibility of physical context: A modified approach",
-   arXiv:2102.07732 (v1), https://arxiv.org/abs/2102.07732, DOI:
+   arXiv:2102.07732 (v3), https://arxiv.org/abs/2102.07732, DOI:
    https://doi.org/10.1103/PhysRevA.104.032225. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -17,7 +17,7 @@ public import Papers.arxiv_2102_07732.ModifiedIPC
 # Incompatibility of Physical Context in the Presence of Memory
 
 This module formalizes the memory-assisted sequential measurement analysis in Section IV
-(Equations (29)–(32) and unnumbered displays) of Mitra, Sharma, and Ghosh (`arXiv:2102.07732v1`)
+(Equations (29)–(32) and unnumbered displays) of Mitra, Sharma, and Ghosh (`arXiv:2102.07732v3`)
 under standard Lean axioms.
 
 ## Main declarations
@@ -758,7 +758,7 @@ private lemma maxMixedProduct_mem_summary :
     ring
   exact ⟨hσ, hunw51, hunw50, hmod⟩
 
-/-- Counterexample to the literal unweighted Eq. (31) (line 4) in `arXiv:2102.07732v1`: on the
+/-- Counterexample to the literal unweighted Eq. (31) (line 4) in `arXiv:2102.07732v3`: on the
 maximally mixed two-qubit state `((2⁻¹) • 1) ⊗ₖ ((2⁻¹) • 1)` with `X = pauliZPOVM` and
 `Y = pauliXPOVM`, the unweighted formula gives `2 * log 2` whereas `modifiedIPCMemory` equals
 `log 2`. -/
@@ -783,7 +783,7 @@ theorem exists_unweighted_memory_incompatibility_ne :
   have hlog : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
   linarith
 
-/-- Counterexample to the literal unweighted Eq. (31) (line 3) in `arXiv:2102.07732v1` on the same
+/-- Counterexample to the literal unweighted Eq. (31) (line 3) in `arXiv:2102.07732v3` on the same
 two-qubit state `((2⁻¹) • 1) ⊗ₖ ((2⁻¹) • 1)` with `X = pauliZPOVM` and `Y = pauliXPOVM`. -/
 theorem exists_unweighted_memory_condState_ne :
     ∃ (σ_in_M : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)

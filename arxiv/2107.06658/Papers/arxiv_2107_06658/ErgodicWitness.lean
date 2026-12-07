@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Matthew E. Levine and Andrew M. Stuart, "A Framework for Machine Learning of Model Error in
-Dynamical Systems", arXiv:2107.06658 (v1), https://arxiv.org/abs/2107.06658. Original paper
+Dynamical Systems", arXiv:2107.06658 (v3), https://arxiv.org/abs/2107.06658. Original paper
 copyright (c) 2021 Matthew E. Levine and Andrew M. Stuart, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -24,7 +24,7 @@ import TauCeti.Topology.MetricSpace.Holder
 Constructs an explicit intended-domain witness inhabiting all hypotheses of Lemma 8.1
 (`\label{lem:1}`), Lemma 8.2 (`\label{lem:2}`), and Theorem 5.2 (`\label{t:erge}`) of Matthew E.
 Levine and Andrew M. Stuart, *A Framework for Machine Learning of Model Error in Dynamical Systems*
-(`arXiv:2107.06658v1`):
+(`arXiv:2107.06658v3`):
 
 Uniform unit-speed planar rotation `Φ_t(x₀, x₁) = (cos t x₀ - sin t x₁, sin t x₀ + cos t x₁)` on
 the compact unit-circle attractor `𝒜 = S¹ ⊆ ℝ²` with normalized arc-length Haar measure `μ` pushed
@@ -43,7 +43,7 @@ forward from `AddCircle (2π)`, paired with dictionary basis `f₀(x) = x` (`p =
 
 Supports the non-vacuity of Section 5.2 (`\label{asp:1}`, `\label{asp:2}`, `\label{t:erge}`) and
 Section 8.1 / Appendix (`\label{lem:1}`, `\label{lem:2}`) in
-`main.tex` (`arXiv:2107.06658v1`).
+`main.tex` (`arXiv:2107.06658v3`).
 -/
 
 @[expose] public section

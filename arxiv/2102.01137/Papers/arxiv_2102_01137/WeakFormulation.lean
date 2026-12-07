@@ -45,7 +45,7 @@ wave equation from `Papers/arxiv_2102_01137/Defs.lean`:
 
 ## Source correspondence
 
-* `arXiv:2102.01137v1`:
+* `arXiv:2102.01137v2`:
   - ``, ``:
     `Papers.arxiv_2102_01137.IsEnergySolution.integrableOn_utJoint_rpow`,
     `Papers.arxiv_2102_01137.isEnergySolution_zero`

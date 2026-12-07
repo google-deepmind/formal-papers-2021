@@ -11,6 +11,7 @@ module
 -/
 
 public import PaperLib.Analysis.EllipticBoundarySystems.VectorSobolev
+public import Papers.arxiv_2104_01513.Wente
 public import Mathlib.Analysis.InnerProductSpace.Laplacian
 public import Mathlib.LinearAlgebra.CrossProduct
 public import TauCeti.Analysis.PDE.Spectrum.Basic
@@ -53,7 +54,7 @@ problem on a bounded open domain `Ω ⊆ ℝ²`.
   `firstDirichletEigenvalue2D`, `nehariFunctional_eq_three_mul`, `nehariFunctional_le_three_mul`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -73,11 +74,11 @@ def vec3Cross (a b : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
 
 /-- Unfolding equality for `vec3Cross`. -/
 theorem vec3Cross_def (a b : EuclideanSpace ℝ (Fin 3)) :
-    vec3Cross a b = WithLp.toLp 2 (crossProduct (WithLp.ofLp a) (WithLp.ofLp b)) := rfl
+    vec3Cross a b = WithLp.toLp 2 (crossProduct (WithLp.ofLp a) (WithLp.ofLp b)) := by rfl
 
 @[simp, grind =]
 theorem vec3Cross_apply (a b : EuclideanSpace ℝ (Fin 3)) (i : Fin 3) :
-    vec3Cross a b i = (WithLp.ofLp a ⨯₃ WithLp.ofLp b) i := rfl
+    vec3Cross a b i = (WithLp.ofLp a ⨯₃ WithLp.ofLp b) i := by rfl
 
 @[simp]
 theorem vec3Cross_zero_left (a : EuclideanSpace ℝ (Fin 3)) : vec3Cross 0 a = 0 := by
@@ -171,7 +172,7 @@ def vec3CrossBilinL :
 
 @[simp]
 theorem vec3CrossBilinL_apply (a b : EuclideanSpace ℝ (Fin 3)) :
-    vec3CrossBilinL a b = vec3Cross a b := rfl
+    vec3CrossBilinL a b = vec3Cross a b := by rfl
 
 /-- First spatial partial derivative `u_x = D u (e₀)` for a map `u : ℝ² → ℝ³`. -/
 def partialX (u : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3))
@@ -185,11 +186,11 @@ def partialY (u : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3))
 
 /-- Unfolding equality for `partialX`. -/
 theorem partialX_def (u : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)) :
-    partialX u = fun x ↦ fderiv ℝ u x (EuclideanSpace.single 0 1) := rfl
+    partialX u = fun x ↦ fderiv ℝ u x (EuclideanSpace.single 0 1) := by rfl
 
 /-- Unfolding equality for `partialY`. -/
 theorem partialY_def (u : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)) :
-    partialY u = fun x ↦ fderiv ℝ u x (EuclideanSpace.single 1 1) := rfl
+    partialY u = fun x ↦ fderiv ℝ u x (EuclideanSpace.single 1 1) := by rfl
 
 /-- Coordinate projection commutes with `partialX` on differentiable maps. -/
 theorem partialX_apply {u : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)}
@@ -257,7 +258,7 @@ def l2NormSq {Omega : Opens (EuclideanSpace ℝ (Fin 2))} (u : H10Vec3 Omega) : 
 
 /-- Unfolding equality for `l2NormSq`. -/
 theorem l2NormSq_def {Omega : Opens (EuclideanSpace ℝ (Fin 2))} (u : H10Vec3 Omega) :
-    l2NormSq u = ∑ i : Fin 3, ‖TauCeti.W1p.value (u i : TauCeti.W1p volume Omega 2)‖ ^ 2 := rfl
+    l2NormSq u = ∑ i : Fin 3, ‖TauCeti.W1p.value (u i : TauCeti.W1p volume Omega 2)‖ ^ 2 := by rfl
 
 @[simp]
 theorem l2NormSq_zero {Omega : Opens (EuclideanSpace ℝ (Fin 2))} :
@@ -276,7 +277,7 @@ def dirichletNormSq {Omega : Opens (EuclideanSpace ℝ (Fin 2))} (u : H10Vec3 Om
 /-- Unfolding equality for `dirichletNormSq`. -/
 theorem dirichletNormSq_def {Omega : Opens (EuclideanSpace ℝ (Fin 2))} (u : H10Vec3 Omega) :
     dirichletNormSq u =
-      ∑ i : Fin 3, ‖TauCeti.W1p.gradient (u i : TauCeti.W1p volume Omega 2)‖ ^ 2 := rfl
+      ∑ i : Fin 3, ‖TauCeti.W1p.gradient (u i : TauCeti.W1p volume Omega 2)‖ ^ 2 := by rfl
 
 @[simp]
 theorem dirichletNormSq_zero {Omega : Opens (EuclideanSpace ℝ (Fin 2))} :
@@ -288,48 +289,41 @@ theorem dirichletNormSq_nonneg {Omega : Opens (EuclideanSpace ℝ (Fin 2))} (u :
   Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
 
 /-- Pointwise `ℝ³`-valued representative of `u ∈ H¹₀(Ω; ℝ³)`. -/
-def sobolevValVec {Omega : Opens (EuclideanSpace ℝ (Fin 2))} (u : H10Vec3 Omega)
+@[expose] def sobolevValVec {Omega : Opens (EuclideanSpace ℝ (Fin 2))} (u : H10Vec3 Omega)
     (x : EuclideanSpace ℝ (Fin 2)) : EuclideanSpace ℝ (Fin 3) :=
   WithLp.toLp 2 (fun i : Fin 3 ↦ TauCeti.W1p.value (u i : TauCeti.W1p volume Omega 2) x)
 
 /-- Pointwise `ℝ³`-valued weak `x`-partial derivative `u_x` of `u ∈ H¹₀(Ω; ℝ³)`. -/
-def sobolevPartialXVec {Omega : Opens (EuclideanSpace ℝ (Fin 2))} (u : H10Vec3 Omega)
+@[expose] def sobolevPartialXVec {Omega : Opens (EuclideanSpace ℝ (Fin 2))} (u : H10Vec3 Omega)
     (x : EuclideanSpace ℝ (Fin 2)) : EuclideanSpace ℝ (Fin 3) :=
   WithLp.toLp 2 (fun i : Fin 3 ↦
     TauCeti.PDE.w1pPartialDerivL 0 (u i : TauCeti.W1p volume Omega 2) x)
 
 /-- Pointwise `ℝ³`-valued weak `y`-partial derivative `u_y` of `u ∈ H¹₀(Ω; ℝ³)`. -/
-def sobolevPartialYVec {Omega : Opens (EuclideanSpace ℝ (Fin 2))} (u : H10Vec3 Omega)
+@[expose] def sobolevPartialYVec {Omega : Opens (EuclideanSpace ℝ (Fin 2))} (u : H10Vec3 Omega)
     (x : EuclideanSpace ℝ (Fin 2)) : EuclideanSpace ℝ (Fin 3) :=
   WithLp.toLp 2 (fun i : Fin 3 ↦
     TauCeti.PDE.w1pPartialDerivL 1 (u i : TauCeti.W1p volume Omega 2) x)
 
-/-- The scalar triple product integral `∫_Ω u · (u_x ∧ u_y)` for `u ∈ H¹₀(Ω; ℝ³)`. -/
+/-- The signed scalar triple product volume integral `∫_Ω u · (u_x ∧ u_y)` extended continuously
+to all of `H¹₀(Ω; ℝ³)` via Wente's compensated-compactness trilinear form `wenteTripleBilin`. -/
 def tripleVolumeIntegral {Omega : Opens (EuclideanSpace ℝ (Fin 2))} (u : H10Vec3 Omega) : ℝ :=
-  ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-    ⟪sobolevValVec u x, vec3Cross (sobolevPartialXVec u x) (sobolevPartialYVec u x)⟫_ℝ
+  wenteTripleBilin Omega u u u
 
 /-- Unfolding equality for `tripleVolumeIntegral`. -/
 theorem tripleVolumeIntegral_def {Omega : Opens (EuclideanSpace ℝ (Fin 2))} (u : H10Vec3 Omega) :
-    tripleVolumeIntegral u =
-      ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-        ⟪sobolevValVec u x, vec3Cross (sobolevPartialXVec u x) (sobolevPartialYVec u x)⟫_ℝ := rfl
+    tripleVolumeIntegral u = wenteTripleBilin Omega u u u := by rfl
 
 @[simp]
 theorem tripleVolumeIntegral_zero {Omega : Opens (EuclideanSpace ℝ (Fin 2))} :
     tripleVolumeIntegral (0 : H10Vec3 Omega) = 0 := by
-  rw [tripleVolumeIntegral_def]
-  refine integral_eq_zero_of_ae ?_
-  have hval (i : Fin 3) :
-      (TauCeti.W1p.value ((0 : H10Vec3 Omega) i : TauCeti.W1p volume Omega 2) :
-        EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict Omega] 0 := by
-    change TauCeti.W1p.value (0 : TauCeti.W1p volume Omega 2) =ᵐ[volume.restrict Omega] 0
-    rw [← TauCeti.W1p.valueL_apply, map_zero]
-    exact Lp.coeFn_zero ℝ 2 _
-  filter_upwards [ae_all_iff.2 hval] with x hx
-  have hv0 : sobolevValVec (0 : H10Vec3 Omega) x = 0 := by
-    ext i; exact hx i
-  simp [hv0]
+  rw [tripleVolumeIntegral_def, ← zero_smul ℝ (0 : H10Vec3 Omega),
+    wenteTripleBilin_smul_left, zero_mul]
+
+/-- Continuity of `tripleVolumeIntegral` on `H¹₀(Ω; ℝ³)`. -/
+theorem continuous_tripleVolumeIntegral {Omega : Opens (EuclideanSpace ℝ (Fin 2))} :
+    Continuous (fun u : H10Vec3 Omega ↦ tripleVolumeIntegral u) :=
+  wenteTripleBilin_continuous_diag Omega
 
 /-- The potential energy functional `E(u) = (1/2) ‖u‖² + (2 H₀ / 3) ∫_Ω u · (u_x ∧ u_y)`
 associated with the constant mean curvature `H₀` surface flow. -/
@@ -341,7 +335,7 @@ def potentialEnergy (H₀ : ℝ) {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
 theorem potentialEnergy_def (H₀ : ℝ) {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
     (u : H10Vec3 Omega) :
     potentialEnergy H₀ u =
-      (1 / 2 : ℝ) * dirichletNormSq u + (2 * H₀ / 3 : ℝ) * tripleVolumeIntegral u := rfl
+      (1 / 2 : ℝ) * dirichletNormSq u + (2 * H₀ / 3 : ℝ) * tripleVolumeIntegral u := by rfl
 
 @[simp]
 theorem potentialEnergy_zero (H₀ : ℝ) {Omega : Opens (EuclideanSpace ℝ (Fin 2))} :
@@ -357,7 +351,7 @@ def nehariFunctional (H₀ : ℝ) {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
 /-- Unfolding equality for `nehariFunctional`. -/
 theorem nehariFunctional_def (H₀ : ℝ) {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
     (u : H10Vec3 Omega) :
-    nehariFunctional H₀ u = dirichletNormSq u + 2 * H₀ * tripleVolumeIntegral u := rfl
+    nehariFunctional H₀ u = dirichletNormSq u + 2 * H₀ * tripleVolumeIntegral u := by rfl
 
 @[simp]
 theorem nehariFunctional_zero (H₀ : ℝ) {Omega : Opens (EuclideanSpace ℝ (Fin 2))} :
@@ -384,7 +378,7 @@ theorem firstDirichletEigenvalue2D_def (Omega : Opens (EuclideanSpace ℝ (Fin 2
     firstDirichletEigenvalue2D Omega =
       sSup {C : ℝ | ∀ u : TauCeti.W1p0 volume Omega 2,
         C * ‖TauCeti.W1p.value (u : TauCeti.W1p volume Omega 2)‖ ^ 2 ≤
-          ‖TauCeti.W1p.gradient (u : TauCeti.W1p volume Omega 2)‖ ^ 2} := rfl
+          ‖TauCeti.W1p.gradient (u : TauCeti.W1p volume Omega 2)‖ ^ 2} := by rfl
 
 private lemma energyFormH1_one_zero_zero_eq_norm_gradient_sq
     {Omega : Opens (EuclideanSpace ℝ (Fin 2))} (u : TauCeti.W1p0 volume Omega 2) :
@@ -601,12 +595,25 @@ theorem dirichletNormSq_eq_setIntegral_of_contDiffOn
   filter_upwards [ae_restrict_mem hO.measurableSet] with x hx
   exact norm_fderiv_sq_eq_partialX_add_partialY (hdiff x hx)
 
-/-- When `u ∈ H¹₀(Ω; ℝ³)` represents a `C¹` map `w : ℝ² → ℝ³` on `Ω`, `tripleVolumeIntegral u`
-equals `∫_Ω w · (w_x ∧ w_y)`. -/
+private lemma triple_scalar_congr
+    {a0 a1 a2 b0 b1 b2 ax0 ax1 ax2 bx0 bx1 bx2 ay0 ay1 ay2 by0 by1 by2 : ℝ}
+    (h0 : a0 = b0) (h1 : a1 = b1) (h2 : a2 = b2)
+    (hx0 : ax0 = bx0) (hx1 : ax1 = bx1) (hx2 : ax2 = bx2)
+    (hy0 : ay0 = by0) (hy1 : ay1 = by1) (hy2 : ay2 = by2) :
+    a0 * (ax1 * ay2 - ay1 * ax2) + a1 * (ax2 * ay0 - ay2 * ax0) +
+        a2 * (ax0 * ay1 - ay0 * ax1) =
+      b0 * (bx1 * by2 - by1 * bx2) + b1 * (bx2 * by0 - by2 * bx0) +
+        b2 * (bx0 * by1 - by0 * bx1) := by
+  subst h0 h1 h2 hx0 hx1 hx2 hy0 hy1 hy2
+  rfl
+
+/-- When `u ∈ H¹₀(Ω; ℝ³)` represents a bounded `C¹` map `w : ℝ² → ℝ³` on `Ω`,
+`tripleVolumeIntegral u` equals `∫_Ω w · (w_x ∧ w_y)`. -/
 theorem tripleVolumeIntegral_eq_setIntegral_of_contDiffOn
     {Omega : Opens (EuclideanSpace ℝ (Fin 2))} {u : H10Vec3 Omega}
     {w : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)}
     (hw_cd : ContDiffOn ℝ 1 w (Omega : Set (EuclideanSpace ℝ (Fin 2))))
+    (hw_bd : ∃ M : ℝ, ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖w x‖ ≤ M)
     (hw_ae : ∀ i : Fin 3,
       (TauCeti.W1p.value (u i : TauCeti.W1p volume Omega 2) :
         EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict Omega] fun x ↦ w x i) :
@@ -642,20 +649,34 @@ theorem tripleVolumeIntegral_eq_setIntegral_of_contDiffOn
     filter_upwards [TauCeti.PDE.w1pPartialDerivL_apply_ae j (u i : TauCeti.W1p volume Omega 2),
       hgrad_ae i] with x hx1 hx2
     rw [hx1, hx2, ← toDual_apply_apply, toDual_gradient]
-  rw [tripleVolumeIntegral_def]
+  obtain ⟨M, hM⟩ := hw_bd
+  have hu_bd (i : Fin 3) : ∃ M' : ℝ, ∀ᵐ x ∂volume.restrict Omega,
+      |TauCeti.W1p.value (u i : TauCeti.W1p volume Omega 2) x| ≤ M' := by
+    refine ⟨M, ?_⟩
+    filter_upwards [hw_ae i, ae_restrict_mem hO.measurableSet] with x hval hxΩ
+    rw [hval]
+    exact (Real.norm_eq_abs (w x i)).symm.le.trans ((PiLp.norm_apply_le (w x) i).trans (hM x hxΩ))
+  rw [tripleVolumeIntegral_def, wenteTripleBilin_eq_setIntegral_of_bounded_left_diag hu_bd]
   refine integral_congr_ae ?_
   filter_upwards [ae_all_iff.2 hw_ae, ae_all_iff.2 (hpd_ae 0), ae_all_iff.2 (hpd_ae 1),
     ae_restrict_mem hO.measurableSet] with x hval hpx hpy hxΩ
-  have hv : sobolevValVec u x = w x := by ext i; exact hval i
-  have hx' : sobolevPartialXVec u x = partialX w x := by
-    ext i; rw [sobolevPartialXVec, WithLp.ofLp_toLp, hpx i, partialX_apply (hdiff x hxΩ) i]
-  have hy' : sobolevPartialYVec u x = partialY w x := by
-    ext i; rw [sobolevPartialYVec, WithLp.ofLp_toLp, hpy i, partialY_apply (hdiff x hxΩ) i]
-  rw [hv, hx', hy']
+  have hd := hdiff x hxΩ
+  have h1 := triple_scalar_congr (hval 0) (hval 1) (hval 2)
+    ((hpx 0).trans (partialX_apply hd 0).symm)
+    ((hpx 1).trans (partialX_apply hd 1).symm)
+    ((hpx 2).trans (partialX_apply hd 2).symm)
+    ((hpy 0).trans (partialY_apply hd 0).symm)
+    ((hpy 1).trans (partialY_apply hd 1).symm)
+    ((hpy 2).trans (partialY_apply hd 2).symm)
+  refine h1.trans ?_
+  rw [EuclideanSpace.inner_eq_star_dotProduct, star_trivial, dotProduct, Fin.sum_univ_three]
+  simp only [vec3Cross_apply, cross_apply, Matrix.head_cons, Matrix.tail_cons,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two]
+  ring
 
 /-- A `C²` map `u : ℝ² → ℝ³` on an open set `Ω ⊆ ℝ²` is an `H`-surface (parameterized over `Ω`)
 for a continuous function `H : ℝ³ → ℝ` if `Δ u = 2 H(u) (u_x ∧ u_y)` throughout `Ω`. -/
-def IsHSurface (H : EuclideanSpace ℝ (Fin 3) → ℝ)
+@[expose] def IsHSurface (H : EuclideanSpace ℝ (Fin 3) → ℝ)
     (Omega : Opens (EuclideanSpace ℝ (Fin 2)))
     (u : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)) : Prop :=
   ContDiffOn ℝ 2 u (Omega : Set (EuclideanSpace ℝ (Fin 2))) ∧
@@ -663,7 +684,7 @@ def IsHSurface (H : EuclideanSpace ℝ (Fin 3) → ℝ)
       Δ u x = (2 * H (u x)) • vec3Cross (partialX u x) (partialY u x)
 
 /-- Unfolding equivalence for `IsHSurface`. -/
-@[simp, grind =]
+@[grind =]
 theorem isHSurface_iff (H : EuclideanSpace ℝ (Fin 3) → ℝ)
     (Omega : Opens (EuclideanSpace ℝ (Fin 2)))
     (u : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)) :
@@ -672,65 +693,43 @@ theorem isHSurface_iff (H : EuclideanSpace ℝ (Fin 3) → ℝ)
         ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
           Δ u x = (2 * H (u x)) • vec3Cross (partialX u x) (partialY u x) := Iff.rfl
 
-/-- A map `u : ℝ² → ℝ³` is conformal on `Ω` if `⟪u_x, u_y⟫ = 0` and `‖u_x‖² = ‖u_y‖²` on `Ω`. -/
-def IsConformalMap (Omega : Opens (EuclideanSpace ℝ (Fin 2)))
+/-- A differentiable map `u : ℝ² → ℝ³` is conformal on `Ω` if `⟪u_x, u_y⟫ = 0` and
+`‖u_x‖² = ‖u_y‖²` on `Ω`. -/
+@[expose] def IsConformalMap (Omega : Opens (EuclideanSpace ℝ (Fin 2)))
     (u : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)) : Prop :=
-  ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-    ⟪partialX u x, partialY u x⟫_ℝ = 0 ∧ ‖partialX u x‖ ^ 2 = ‖partialY u x‖ ^ 2
+  DifferentiableOn ℝ u (Omega : Set (EuclideanSpace ℝ (Fin 2))) ∧
+    ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
+      ⟪partialX u x, partialY u x⟫_ℝ = 0 ∧ ‖partialX u x‖ ^ 2 = ‖partialY u x‖ ^ 2
 
 /-- Unfolding equivalence for `IsConformalMap`. -/
-@[simp, grind =]
+@[grind =]
 theorem isConformalMap_iff (Omega : Opens (EuclideanSpace ℝ (Fin 2)))
     (u : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)) :
     IsConformalMap Omega u ↔
-      ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-        ⟪partialX u x, partialY u x⟫_ℝ = 0 ∧ ‖partialX u x‖ ^ 2 = ‖partialY u x‖ ^ 2 := Iff.rfl
+      DifferentiableOn ℝ u (Omega : Set (EuclideanSpace ℝ (Fin 2))) ∧
+        ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
+          ⟪partialX u x, partialY u x⟫_ℝ = 0 ∧ ‖partialX u x‖ ^ 2 = ‖partialY u x‖ ^ 2 := Iff.rfl
 
 /-- A regular solution `u : ℝ → ℝ² → ℝ³` on `Ω × [0, T)` (`T > 0`) to the initial-boundary
 value problem for the constant mean curvature `H₀` surface heat flow with homogeneous Dirichlet
 boundary condition `u = 0` on `∂Ω × (0, T)` and initial datum `u₀ ∈ H¹₀(Ω; ℝ³)`:
 `u_t = Δ u - 2 H₀ (u_x ∧ u_y)` on `Ω × (0, T)`. -/
-def IsRegularHSurfaceFlow (H₀ : ℝ) (Omega : Opens (EuclideanSpace ℝ (Fin 2)))
+@[expose] def IsRegularHSurfaceFlow (H₀ : ℝ) (Omega : Opens (EuclideanSpace ℝ (Fin 2)))
     (u₀ : H10Vec3 Omega) (T : ℝ)
     (u : ℝ → EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)) : Prop :=
   0 < T ∧
-    ∃ (uSob : ℝ → H10Vec3 Omega)
-      (ut : ℝ → EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3))
-      (du dut : ℝ → EuclideanSpace ℝ (Fin 2) →
-        (EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 3))),
+    ∃ (uSob utSob : ℝ → H10Vec3 Omega)
+      (ut : ℝ → EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)),
       uSob 0 = u₀ ∧
       ContinuousOn uSob (Ico 0 T) ∧
-      ContinuousWithinAt (fun t ↦ tripleVolumeIntegral (uSob t)) (Ici 0) 0 ∧
       (∀ t ∈ Ico 0 T, ∀ i : Fin 3,
         (TauCeti.W1p.value (uSob t i : TauCeti.W1p volume Omega 2) :
           EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict Omega] fun x ↦ u t x i) ∧
       (∀ t ∈ Ioo 0 T,
+        HasDerivAt uSob (utSob t) t ∧
         ContDiffOn ℝ 2 (u t) (Omega : Set (EuclideanSpace ℝ (Fin 2))) ∧
-        ContinuousOn (u t) (closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))) ∧
-        (∀ x ∈ frontier (Omega : Set (EuclideanSpace ℝ (Fin 2))), u t x = 0) ∧
-        ContinuousOn (du t) (closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))) ∧
-        EqOn (fderiv ℝ (u t)) (du t) (Omega : Set (EuclideanSpace ℝ (Fin 2))) ∧
-        MemLp (iteratedFDeriv ℝ 2 (u t)) 2
-          (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) ∧
-        ContDiffOn ℝ 1 (ut t) (Omega : Set (EuclideanSpace ℝ (Fin 2))) ∧
-        ContinuousOn (ut t) (closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))) ∧
-        (∀ x ∈ frontier (Omega : Set (EuclideanSpace ℝ (Fin 2))), ut t x = 0) ∧
-        ContinuousOn (dut t) (closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))) ∧
-        EqOn (fderiv ℝ (ut t)) (dut t) (Omega : Set (EuclideanSpace ℝ (Fin 2))) ∧
         (∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
           HasDerivAt (fun s ↦ u s x) (ut t x) t ∧
-          HasDerivAt (fun s ↦ fderiv ℝ (u s) x) (fderiv ℝ (ut t) x) t ∧
-          ut t x = Δ (u t) x - (2 * H₀) • vec3Cross (partialX (u t) x) (partialY (u t) x))) ∧
-      ContinuousOn (fun p : ℝ × EuclideanSpace ℝ (Fin 2) ↦ u p.1 p.2)
-        (Ioo 0 T ×ˢ closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))) ∧
-      ContinuousOn (fun p : ℝ × EuclideanSpace ℝ (Fin 2) ↦ du p.1 p.2)
-        (Ioo 0 T ×ˢ closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))) ∧
-      ContinuousOn (fun p : ℝ × EuclideanSpace ℝ (Fin 2) ↦ ut p.1 p.2)
-        (Ioo 0 T ×ˢ closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))) ∧
-      ContinuousOn (fun p : ℝ × EuclideanSpace ℝ (Fin 2) ↦ dut p.1 p.2)
-        (Ioo 0 T ×ˢ closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))) ∧
-      ∀ t ∈ Ico 0 T,
-        IntegrableOn (fun s ↦ ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2)
-          (Ioc 0 t)
+          ut t x = Δ (u t) x - (2 * H₀) • vec3Cross (partialX (u t) x) (partialY (u t) x)))
 
 end Papers.arxiv_2104_01513

@@ -24,7 +24,7 @@ import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Nonnegative
 # Generalized Euclidean Distance Matrices: Spectrum and Fractional Powers
 
 This module formalizes Sections 2.1 and 2.2 of R. Balaji, R. B. Bapat, and Shivani Goel,
-*Generalized Euclidean distance matrices* (`arXiv:2103.03603v1`), under standard Lean axioms.
+*Generalized Euclidean distance matrices* (`arXiv:2103.03603v2`), under standard Lean axioms.
 
 ## Main declarations
 

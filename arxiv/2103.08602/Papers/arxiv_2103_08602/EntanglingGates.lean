@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Albert T. Schmitz, Nicolas P. D. Sawaya,
 Sonika Johri, and A.Y. Matsuura, "Graph Optimization Perspective for Low-Depth Trotter-Suzuki
-Decomposition", arXiv:2103.08602 (v1), https://arxiv.org/abs/2103.08602.
+Decomposition", arXiv:2103.08602 (v2), https://arxiv.org/abs/2103.08602.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Group
 # The Nine Two-Qubit Entangling Gates, Non-Normality of $\cancel{E}_N$, and Coordination Number
 
 This module formalizes Section 4.0.1 (`circsynth_paper.tex` lines 386–446 and Figure 3 /
-`2qEdef.tex`) of `arXiv:2103.08602v1`: the nine two-qubit entangling (TQE) gates, commutation of
+`2qEdef.tex`) of `arXiv:2103.08602v2`: the nine two-qubit entangling (TQE) gates, commutation of
 $\mathrm{P}_i$, $\mathrm{K}_j$, and $\mathrm{SWAP}_{uv}$ with $\mathrm{CX}_{ij}$, non-normality of
 $\cancel{E}_N$ ($N \ge 2$), explicit $\mathrm{CX}_{01}(B_0)$ vs. $\mathrm{CZ}_{01}(B_0)$ EEF
 separation (Eqs. 24–25), and `tqeMoveEquivNeighborSet` proving `(coarsePFG N).degree c =
@@ -40,7 +40,7 @@ separation (Eqs. 24–25), and `tqeMoveEquivNeighborSet` proving `(coarsePFG N).
 
 ## Source correspondence
 
-- `circsynth_paper.tex` & `2qEdef.tex` (`arXiv:2103.08602v1`):
+- `circsynth_paper.tex` & `2qEdef.tex` (`arXiv:2103.08602v2`):
   - Section 4.0.1, line 388: `pGate_cxGate_control`, `kGate_cxGate_target`, `swapGate_cxGate`,
     `not_normal_nonEntanglingSubgroup`, `tqeMoveEquivNeighborSet`, `degree_coarsePFG`
   - Section 4.0.1, lines 389–446 & Figure 3 (`2qEdef.tex`, Eqs. 24–25): `PauliAxisType`,

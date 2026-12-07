@@ -87,7 +87,7 @@ In `autosam.tex`:
 
 ## Formalization Notes
 
-In `autosam.tex` (arXiv:2112.04355v1),  states
+In `autosam.tex` (arXiv:2112.04355v2),  states
 an unconditional equivalence between `(i)` `(A ⪰ 0, B ⪰ 0, and ∀ v ∈ Ker(B) \ {0}, vᵀ A v > 0)`
 and `(ii)` `A + B ≻ 0`, noting in line 339 that `(ii) ⇒ (i)` uses that `A` and `B` are positive
 semidefinite. Without ambient `A ⪰ 0` and `B ⪰ 0`, `(ii) ⇒ (i)(a)` does not hold: for symmetric

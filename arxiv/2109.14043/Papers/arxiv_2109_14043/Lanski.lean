@@ -21,7 +21,7 @@ public import PaperLib.RingTheory.OreLocalization.UniformDimension
 This module proves Lanski's Lemma 8 and Lanski's Theorem 1 (1969) for right Goldie rings under
 standard Lean axioms, together with the prime-radical and nil-right-ideal nilpotency corollaries
 used in Section 5 of John A. Beachy and Mauricio Medina-Bárcenas, *"The nilpotency of the prime
-radical of a Goldie module"* (`arXiv:2109.14043v1`):
+radical of a Goldie module"* (`arXiv:2109.14043v2`):
 
 1. **Lanski's Lemma 8 (`not_exists_lanski_seq`, `not_exists_lanski_seq_zero`)**: A right Goldie
    ring admits no sequence `(f_n)` whose cumulative left products `u_n = f_n * ... * f_0` are all

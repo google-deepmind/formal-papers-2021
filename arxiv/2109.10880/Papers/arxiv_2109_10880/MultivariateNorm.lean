@@ -28,7 +28,7 @@ import TauCeti.Analysis.Normed.Algebra.MatrixExponential
 /-!
 # Multivariate T-Product Tensor Norm Inequalities
 
-Formalizes §§3–4 of `\label{thm:Multivaraite Tensor Norm Inequalities}` (`arXiv:2109.10880v1`,
+Formalizes §§3–4 of `\label{thm:Multivaraite Tensor Norm Inequalities}` (`arXiv:2109.10880v2`,
 lines 1406–1500):
 
 1. **Complex `θ → 0⁺` product-power limit**:

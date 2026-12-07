@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shailesh Trivedi,
    "Bounded point evaluation for operators with the wandering subspace property",
-   arXiv:2109.10846 (v1), https://arxiv.org/abs/2109.10846.
+   arXiv:2109.10846 (v2), https://arxiv.org/abs/2109.10846.
    Original paper copyright (c) 2021 Shailesh Trivedi, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,7 +23,7 @@ import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 
 Formalization under standard Lean axioms of Theorems and Propositions 2.5–2.10 from Section 2 of
 Shailesh Trivedi, *Bounded point evaluation for operators with the wandering subspace property*
-(`arXiv:2109.10846v1`):
+(`arXiv:2109.10846v2`):
 
 1. **Characterization of $\mathrm{bpe}(T)$ for left-invertible operators** (`partialCyclicSpan`,
    `cauchyDualPartialSum`, `projCauchyDualPartialSum`,
@@ -88,22 +88,22 @@ Shailesh Trivedi, *Bounded point evaluation for operators with the wandering sub
 
 ## Source correspondence
 
-* Theorem 2.5 (`arXiv:2109.10846v1`, `main.tex`, lines 567–603):
+* Theorem 2.5 (`arXiv:2109.10846v2`, `main.tex`, lines 567–603):
   `partialCyclicSpan`, `cauchyDualPartialSum`, `projCauchyDualPartialSum`,
   `IsLeftInvertible.mem_bpe_iff_bddAbove_norm_proj_cauchyDualPartialSum`,
   `IsLeftInvertible.norm_adjoint_bpeEval_eq_iSup`.
-* Corollary 2.6 (`arXiv:2109.10846v1`, `main.tex`, lines 607–613):
+* Corollary 2.6 (`arXiv:2109.10846v2`, `main.tex`, lines 607–613):
   `invLocalSpectralRadiusInf`, `IsLeftInvertible.eball_invLocalSpectralRadiusInf_subset_bpe`,
   `IsLeftInvertible.eball_inv_spectralRadius_subset_bpe`,
   `IsLeftInvertible.hasSum_adjoint_bpeEval_apply`.
-* Proposition 2.7 (`arXiv:2109.10846v1`, `main.tex`, lines 617–663):
+* Proposition 2.7 (`arXiv:2109.10846v2`, `main.tex`, lines 617–663):
   `bpeRangeSubmodule`, `orthogonal_bpeRangeSubmodule_eq_iInf_ker`, and `(i)`–`(v)`.
-* Corollary 2.8 (`arXiv:2109.10846v1`, `main.tex`, lines 667–669):
+* Corollary 2.8 (`arXiv:2109.10846v2`, `main.tex`, lines 667–669):
   `IsCircular.spectrum_eq_closedBall_of_isAnalyticOperator`,
   `HasWanderingSubspaceProperty`
   `.spectrum_restrictSubmodule_bpeRangeSubmodule_orthogonal_eq_closedBall`,
   `cor2_8_nontrivial_witness`.
-* Proposition 2.10 (`arXiv:2109.10846v1`, `main.tex`, lines 679–701):
+* Proposition 2.10 (`arXiv:2109.10846v2`, `main.tex`, lines 679–701):
   `IsLeftInvertible.eq_zero_of_isAnalyticOperator_of_mem_closure_range_eball`,
   `IsLeftInvertible.iSup_range_adjoint_bpeEval_eball_eq_top`,
   `IsLeftInvertible.bpeRangeSubmodule_eq_top`.

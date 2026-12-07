@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lyuben Lichev, "The giant component after
-   percolation of product graphs", arXiv:2103.07325v2, https://arxiv.org/abs/2103.07325, DOI:
+   percolation of product graphs", arXiv:2103.07325v3, https://arxiv.org/abs/2103.07325, DOI:
    https://doi.org/10.1002/jgt.22758. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Papers.arxiv_2103_07325.Defs
 Vertex-degree concentration in `piBoxProd` (Equation (3)), coordinate subcube slice embeddings,
 bond-percolation restriction and sprinkling bridges, Harris–FKG monotonicity and conditional lower
 bounds, and the disjoint neighbor-seeded coordinate slice family for Lyuben Lichev, *The giant
-component after percolation of product graphs* (`arXiv:2103.07325v2`,
+component after percolation of product graphs* (`arXiv:2103.07325v3`,
 `main.tex`), proved under standard Lean axioms.
 
 ## Main declarations
@@ -48,7 +48,7 @@ component after percolation of product graphs* (`arXiv:2103.07325v2`,
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2103.07325v2`): Section 3 (Equation (3), lines 273–277) and
+`main.tex` (`arXiv:2103.07325v3`): Section 3 (Equation (3), lines 273–277) and
 Section 4 (lines 312–316, 358–401, 455–487).
 -/
 

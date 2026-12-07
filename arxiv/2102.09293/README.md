@@ -1,5 +1,7 @@
 # Convolution of a Symmetric Log-Concave Distribution and a Symmetric Bimodal Distribution Can Have Any Number of Modes
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All main results of `arXiv:2102.09293` (Theorem 1.1 and Theorem 1.2, together with Lemma 4.2 and the continuity, piecewise-affinity, and integer-restriction parts of Lemma 4.1) hold as stated. Below we record one formalization note on the closing mode-correspondence sentence of Lemma 4.1.
@@ -19,7 +21,7 @@ All main results of `arXiv:2102.09293` (Theorem 1.1 and Theorem 1.2, together wi
 - **Title**: *Convolution of a symmetric log-concave distribution and a symmetric bimodal distribution can have any number of modes*
 - **Author(s)**: Charles Arnal
 - **Copyright**: Copyright © 2021 Charles Arnal (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.09293 (`arXiv:2102.09293`); DOI: https://doi.org/10.1016/j.spl.2021.109082; Elsevier Mathematics Journals (Rank #180)
+- **Source**: https://arxiv.org/abs/2102.09293 (`arXiv:2102.09293v1`); DOI: https://doi.org/10.1016/j.spl.2021.109082; Elsevier Mathematics Journals (Rank #180)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -30,7 +30,7 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 /-!
 # Multi-Matrix (MM) Model and Rank-`2m` Tensor Separability
 
-Formalization of the multi-matrix (MM) model `\eqref{C-15-1}`, `\eqref{C-18}`, `\eqref{C-18-1}`,
+Formalization of the multi-matrix (MM) model `Eq. (5.1)`, `Eq. (5.3)`, `Eq. (5.4)`,
 norm conservation, global forward existence/uniqueness, and Repaired Proposition 5.1 from
 Ha–Kim–Park (*Existence and emergent dynamics of quadratically separable states to the Lohe
 tensor model*, `arXiv:2103.17029`, Section 5).
@@ -46,7 +46,7 @@ tensor model*, `arXiv:2103.17029`, Section 5).
 
 ## Source correspondence
 
-- `\eqref{C-15-1}`, `\eqref{C-18}`, `\eqref{C-18-1}`
+- `Eq. (5.1)`, `Eq. (5.3)`, `Eq. (5.4)`
   (`main.tex` ll. 1125–1164):
   `mmRhs`, `mmKappa`, `mmLiftFreqTensor`.
 - Repaired `Prop 5.1` (`main.tex` ll. 1217–1235):
@@ -56,7 +56,7 @@ tensor model*, `arXiv:2103.17029`, Section 5).
 ## Formalization Notes
 
 - `Prop 5.1(1)` omits unit-norm initial data `‖U₀ i p‖ = 1` (needed for `Def 1.1` QSS, though
-  unnormalized tensor separability holds unconditionally) and the `\eqref{C-18}` coupling
+  unnormalized tensor separability holds unconditionally) and the `Eq. (5.3)` coupling
   conditions; both the unconditional unnormalized and normalized QSS statements are proved.
 -/
 
@@ -251,7 +251,7 @@ private lemma contDiff_pi_matrix_coord {N m : ℕ} {d₁ d₂ : Fin m → Type u
         (ContinuousLinearMap.proj (R := ℝ)
           (φ := fun _ : Fin N ↦ (r : Fin m) → Matrix (d₁ r) (d₂ r) ℂ) k))))).contDiff
 
-/-! ### 1. Multi-Matrix (MM) Model (`\eqref{C-15-1}`) -/
+/-! ### 1. Multi-Matrix (MM) Model (`Eq. (5.1)`) -/
 
 section MultiMatrixModel
 
@@ -493,7 +493,7 @@ theorem existsUnique_isMMSol {B : Fin N → (p : Fin m) → Matrix (d₁ p × d�
 
 end MultiMatrixModel
 
-/-! ### 2. Coupling Mask `\eqref{C-18}`, Lifted Frequency `\eqref{C-18-1}`, and Prop. 5.1 -/
+/-! ### 2. Coupling Mask `Eq. (5.3)`, Lifted Frequency `Eq. (5.4)`, and Prop. 5.1 -/
 
 section MMLiftDef
 

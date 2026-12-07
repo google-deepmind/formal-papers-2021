@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Yurii Averboukh, "Control theory approach to
-continuous-time finite state mean field games", arXiv:2103.07493 (v1),
+continuous-time finite state mean field games", arXiv:2103.07493 (v2),
 https://arxiv.org/abs/2103.07493. Original paper copyright (c) 2021 the author(s), licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section
 5 of https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements

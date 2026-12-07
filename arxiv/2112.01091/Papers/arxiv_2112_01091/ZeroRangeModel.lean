@@ -31,7 +31,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 Formalization of the macroscopic zero-range model, boundary reversibility, quasi-potential formula,
 and Poisson witnesses from Section 8 (`\label{sec2}`, *Zero range dynamics*, lines 2286–2390) of
 Angèle Bouley and Claudio Landim, *Thermodynamics of nonequilibrium driven diffusive systems in weak
-contact with boundary reservoirs* (`arXiv:2112.01091v1`), proved under standard Lean axioms:
+contact with boundary reservoirs* (`arXiv:2112.01091v2`), proved under standard Lean axioms:
 
 1. **Macroscopic zero-range medium & boundary reversibility** (`zrPhi`, `zeroRangeMedium`,
    `isDiffusiveMedium_zeroRangeMedium`, `hasScalarDiffusivity_zeroRangeMedium`,

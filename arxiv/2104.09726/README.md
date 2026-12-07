@@ -1,17 +1,19 @@
-# Stirling numbers with level $2$ and poly-Bernoulli numbers with level $2$ (`arXiv:2104.09726v1`)
+# Stirling numbers with level $2$ and poly-Bernoulli numbers with level $2$ (`arXiv:2104.09726v3`)
 
-Lean 4 formalization of Takao Komatsu, *Stirling numbers with level $2$ and poly-Bernoulli numbers with level $2$* (`arXiv:2104.09726v1`, April 19, 2021).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Takao Komatsu, *Stirling numbers with level $2$ and poly-Bernoulli numbers with level $2$* (`arXiv:2104.09726v3`, April 19, 2021).
 
 ## Scope
 
-All definitions, explicit formulas, generating-function identities, integral representations, congruences, numerical tables, and von Staudt–Clausen / denominator results in Sections 1–8 of `arXiv:2104.09726v1` are formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no `sorry`s or external axioms. Section 9 (*Open problems*) consists of informal commentary without formal theorem statements and is excluded. Five minor typographical or algebraic discrepancies in the source preprint are documented with compiling Lean counterexamples and repaired statements in [Formalization Notes](#formalization-notes).
+All definitions, explicit formulas, generating-function identities, integral representations, congruences, numerical tables, and von Staudt–Clausen / denominator results in Sections 1–8 of `arXiv:2104.09726v3` are formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no `sorry`s or external axioms. Section 9 (*Open problems*) consists of informal commentary without formal theorem statements and is excluded. Five minor typographical or algebraic discrepancies in the source preprint are documented with compiling Lean counterexamples and repaired statements in [Formalization Notes](#formalization-notes).
 
 ## Source & Attribution
 
 - **Title**: *Stirling numbers with level $2$ and poly-Bernoulli numbers with level $2$*
 - **Author(s)**: Takao Komatsu
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2104.09726 (`arXiv:2104.09726v1`); arXiv math.NT (submitted April 19, 2021)
+- **Source**: https://arxiv.org/abs/2104.09726 (`arXiv:2104.09726v3`); arXiv math.NT (submitted April 19, 2021)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -36,7 +38,7 @@ All definitions, explicit formulas, generating-function identities, integral rep
 
 ## Formalization Notes
 
-Formalization notes for compiled statements in Takao Komatsu, *Stirling numbers with level $2$ and poly-Bernoulli numbers with level $2$* (`arXiv:2104.09726v1`, `main.tex`). Only active compiled LaTeX statements before `\end{document}` are considered.
+Formalization notes for compiled statements in Takao Komatsu, *Stirling numbers with level $2$ and poly-Bernoulli numbers with level $2$* (`arXiv:2104.09726v3`, `main.tex`). Only active compiled LaTeX statements before `\end{document}` are considered.
 
 ### 1. Sign of central factorial numbers of the first kind (`Section 1`, `main.tex` line 96)
 

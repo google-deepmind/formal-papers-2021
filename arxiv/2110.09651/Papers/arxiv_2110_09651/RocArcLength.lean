@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Song Liu, "Estimating the Arc Length of the
-   Optimal ROC Curve and Lower Bounding the Maximal AUC", arXiv:2110.09651v1,
+   Optimal ROC Curve and Lower Bounding the Maximal AUC", arXiv:2110.09651v3,
    https://arxiv.org/abs/2110.09651. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import TauCeti.Probability.Density
 
 Formalization of Sections 2.2, 2.3, and Appendix A (plus shared ROC divergence definitions from
 Section 3) of Song Liu, *Estimating the Arc Length of the Optimal ROC Curve and Lower Bounding the
-Maximal AUC* (`arXiv:2110.09651v1`, `neurips_2022.tex`):
+Maximal AUC* (`arXiv:2110.09651v3`, `neurips_2022.tex`):
 
 * **Score survival (`ProbabilityTheory.survivalFun`)**: $\tilde{F}(\tau) = 1 - F(\tau)$,
   derivative $-f(\tau)$, inverse bridge to `genInvSurvival` / `Measure.quantile`, and inverse
@@ -67,7 +67,7 @@ Maximal AUC* (`arXiv:2110.09651v1`, `neurips_2022.tex`):
 
 ## Source correspondence
 
-Anchored to `neurips_2022.tex` (`arXiv:2110.09651v1`):
+Anchored to `neurips_2022.tex` (`arXiv:2110.09651v3`):
 * Section 2.2: `rocCurve`, `rocCurve_eq_one_sub_cdf_quantile`,
   `monotoneOn_rocCurve_Ioo`, `tendsto_rocCurve_nhdsGT_zero`, `tendsto_rocCurve_nhdsLT_one`.
 * Section 2.3 (`\label{eq.length00}`): `rocArcLength`,

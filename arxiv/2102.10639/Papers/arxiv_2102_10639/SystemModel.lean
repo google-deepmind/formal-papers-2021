@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sina Rezaei Aghdam, Ehsan Amid, Marija
    Furdek, Alexandre Graell i Amat, "Privacy-Preserving Wireless Federated Learning Exploiting
-   Inherent Hardware Impairments", arXiv:2102.10639 (v1), https://arxiv.org/abs/2102.10639.
+   Inherent Hardware Impairments", arXiv:2102.10639 (v2), https://arxiv.org/abs/2102.10639.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.MeasureTheory.Constructions.Pi
 
 This module formalizes Sections II-A and II-B (and the signaling definitions of Section II-C) of
 Sina Rezaei Aghdam, Ehsan Amid, Marija Furdek, and Alexandre Graell i Amat
-(`arXiv:2102.10639v1`), covering the federated empirical risk objective, Fréchet gradient bridges,
+(`arXiv:2102.10639v2`), covering the federated empirical risk objective, Fréchet gradient bridges,
 adaptive $T$-round distributed stochastic gradient descent trajectories, and over-the-air fading
 uplink signaling with power-dependent hardware distortion.
 
@@ -45,7 +45,7 @@ uplink signaling with power-dependent hardware distortion.
 
 ## Source correspondence
 
-From `CAMAD_v1.tex` (`arXiv:2102.10639v1`, Section II,
+From `CAMAD_v1.tex` (`arXiv:2102.10639v2`, Section II,
 compiled Eqs. (1)–(10)):
 
 - Eqs. (1)–(5) (`\label{eq:dataset}`, `\label{eq:min_global}`, line 223, `\label{eq:local_grad}`,

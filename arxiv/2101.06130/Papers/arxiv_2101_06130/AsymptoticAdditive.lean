@@ -29,7 +29,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Asymptotic Thresholds for Additive Group Testing
 
-This module formalizes Section 5.2 (`\label{sec:add_exact}`) of `arXiv:2101.06130v1`: limiting
+This module formalizes Section 5.2 (`\label{sec:add_exact}`) of `arXiv:2101.06130v2`: limiting
 collision ratios and strict optimality of $\lambda = 1/2$ for constant-weight additive group
 testing, the denominator function $F(d) = 2d - \log_2((2d)!) + 2\log_2(d!)$ and its monotonicity
 and $O(1/d)$ Stirling asymptotics, unique maximizing intersection indices for weak and exact
@@ -65,7 +65,7 @@ Stirling expansions for $0 < \beta < 1$.
 
 ## Source correspondence
 
-Corresponds to `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.tex`):
+Corresponds to `arXiv:2101.06130v2` (`Group-testing-revision-submission-second.tex`):
 - Section 5.2 (`\label{sec:add_exact}`), line 2515 — `additiveLimRatio`, `additiveGenLimRatio`,
   `additiveLimRatio_lt_additiveGenLimRatio`, `leadingExpC_additiveExact_lt_of_ne_half`,
   `leadingExpC_additiveWeak_lt_of_ne_half`, `maximizerSet_additiveWeak`,

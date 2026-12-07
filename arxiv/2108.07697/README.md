@@ -1,8 +1,10 @@
 # On the Quantity $I(q^k) + I(n^2)$ Where $q^k n^2$ Is an Odd Perfect Number — Part II
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`) of the preprint *"On the quantity $I(q^k) + I(n^2)$ where $q^k n^2$ is an odd
-perfect number -- Part II"* (`arXiv:2108.07697v1`), continuing the study of the abundancy sum
+perfect number -- Part II"* (`arXiv:2108.07697v2`), continuing the study of the abundancy sum
 $I(q^k) + I(n^2)$ for an odd perfect number $m = q^k n^2$ in Euler's prime-power form.
 
 ## Source & Attribution
@@ -10,7 +12,7 @@ $I(q^k) + I(n^2)$ for an odd perfect number $m = q^k n^2$ in Euler's prime-power
 - **Title**: *On the quantity $I(q^k) + I(n^2)$ where $q^k n^2$ is an odd perfect number -- Part II*
 - **Author(s)**: Keneth Adrian Precillas Dagal, Jose Arnaldo Bebita Dris
 - **Copyright**: Copyright © 2021 Keneth Adrian Precillas Dagal, Jose Arnaldo Bebita Dris (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.07697 (`arXiv:2108.07697v1`); Octogon Mathematical Magazine, Vol. 30 No. 1, April 2022, pp.   30--47 (ISSN 1222-5657)
+- **Source**: https://arxiv.org/abs/2108.07697 (`arXiv:2108.07697v2`); Octogon Mathematical Magazine, Vol. 30 No. 1, April 2022, pp.   30--47 (ISSN 1222-5657)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -18,7 +20,7 @@ $I(q^k) + I(n^2)$ for an odd perfect number $m = q^k n^2$ in Euler's prime-power
 ## Scope & External Dependencies
 
 All definitions, algebraic identities, analytic monotonicity arguments, and main theorems from
-Sections 1–3 of `arXiv:2108.07697v1` are formalized unconditionally under standard Lean axioms
+Sections 1–3 of `arXiv:2108.07697v2` are formalized unconditionally under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`) inside `namespace Papers.arxiv_2108_07697` on
 canonical arithmetic-function and abundancy carriers (`ArithmeticFunction.sigma 1`, `Nat.Perfect`,
 `Nat.abundancyIndex`, and `PaperLib.NumberTheory.ExplicitPrimeAbundancy.OddEulerFactor`):

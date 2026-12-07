@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Luofeng Liao, Li Shen, Jia Duan, Mladen
    Kolar, Dacheng Tao, "Local AdaGrad-Type Algorithm for Stochastic Convex-Concave
-   Optimization", arXiv:2106.10022 (v1), https://arxiv.org/abs/2106.10022. Original paper
+   Optimization", arXiv:2106.10022 (v2), https://arxiv.org/abs/2106.10022. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ Constructs compiling counterexamples on genuine `ConvexConcaveProblem` and
 `StochasticGradientOracle` instances satisfying all standing paper assumptions, witnessing the
 remaining compiled source discrepancies in Luofeng Liao, Li Shen, Jia Duan, Mladen Kolar, and
 Dacheng Tao, *"Local AdaGrad-Type Algorithm for Stochastic Convex-Concave Optimization"*
-(`arXiv:2106.10022v1`), under standard Lean axioms.
+(`arXiv:2106.10022v2`), under standard Lean axioms.
 
 ## Main declarations
 - `not_termII_le_paper_step3`: refutes Step 3 `termII(z) ≤ ∑_m (D² / η₁^m + D² / η_T^m)` under
@@ -43,7 +43,7 @@ Dacheng Tao, *"Local AdaGrad-Type Algorithm for Stochastic Convex-Concave Optimi
   upper bound `5 γ G D M / α + 6 L D² M`.
 
 ## Source correspondence
-Anchored to `sn-article.tex` (`arXiv:2106.10022v1`):
+Anchored to `sn-article.tex` (`arXiv:2106.10022v2`):
 - Section 4.1 (`\eqref{spp-bilinear}` lines 892-897): `bilinearSymmKKTResidual`.
 - Appendix C.1 Step 2 (line 1186), Step 3 (lines 1208-1215).
 - Appendix C.2 stopping time (line 1286) and Step c (lines 1406-1410).
@@ -51,7 +51,7 @@ Anchored to `sn-article.tex` (`arXiv:2106.10022v1`):
 
 ## Formalization Notes
 All five items above are concrete compiling refutations of literal inequalities/identities in
-`arXiv:2106.10022v1`; the repaired versions (`4 D²` in `termII_le`, `1 / (2 L) ≤ η` in
+`arXiv:2106.10022v2`; the repaired versions (`4 D²` in `termII_le`, `1 / (2 L) ≤ η` in
 `stopTime`, `√2 * D` in `integral_sSup_termI_le`, `Aᵀ` in `bilinearKKTResidual`, and `η_t^m` in
 `termAHead`) are proved in `StepBounds.lean`, `StochasticAnalysis.lean`, and `BilinearGame.lean`.
 -/
@@ -374,7 +374,7 @@ theorem not_termII_le_paper_step3 :
   linarith
 
 /-- Non-standard stopping time matching the inverted condition `1 / η_t^m ≤ 1 / (2 L)` printed in
-Appendix C.2 (line 1286) of `arXiv:2106.10022v1`. -/
+Appendix C.2 (line 1286) of `arXiv:2106.10022v2`. -/
 noncomputable def invertedStopTime (η : ℕ → ℝ) (L : ℝ) (T : ℕ) : ℕ :=
   ((Finset.range T).filter (fun t ↦ 1 / η t ≤ 1 / (2 * L))).card
 
@@ -470,7 +470,7 @@ theorem exists_bilinearSymmKKTResidual_eq_zero_not_isSaddlePointOn :
     linarith
 
 /-- Refutation of the `(η_t^m)^2` exponent in Eq. `\eqref{eq:defcA}` (lines 1484-1520 of
-`arXiv:2106.10022v1`): replacing `η_t^m` by `(η_t^m)^2` falsifies both the defining identity
+`arXiv:2106.10022v2`): replacing `η_t^m` by `(η_t^m)^2` falsifies both the defining identity
 `(D/α) (Z_t^m)² / √(G₀² + ∑ Z²) = (1/α²) (η_t^m)² (Z_t^m)²` and the Step a head bound
 `5 γ G D M / α + 6 L D² M`. -/
 theorem not_termAHead_sq_stepSize_le :

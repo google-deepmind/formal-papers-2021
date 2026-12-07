@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Matt Wilson and Giulio Chiribella, "Causality in Higher Order Process Theories",
-arXiv:2107.14581 (v1), https://arxiv.org/abs/2107.14581 (DOI: 10.4204/EPTCS.343.12; EPTCS 343,
+arXiv:2107.14581 (v2), https://arxiv.org/abs/2107.14581 (DOI: 10.4204/EPTCS.343.12; EPTCS 343,
 2021, pp. 265-300). Original paper copyright (c) 2021 Matt Wilson and Giulio Chiribella,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import TauCeti.CategoryTheory.Monoidal.Rigid.DoubleDual
 
 This module formalizes Section 4.1 ("Causality and determinism") and Appendix D ("Enough effects
 entails injective dualisation") of Wilson and Chiribella, *Causality in Higher Order Process
-Theories* (`arXiv:2107.14581v1`), modelling higher order process theories (HOPTs) as closed
+Theories* (`arXiv:2107.14581v2`), modelling higher order process theories (HOPTs) as closed
 symmetric monoidal categories and their canonical dualising morphisms via `TauCeti.doubleDualMap`.
 
 ## Main declarations
@@ -58,9 +58,9 @@ symmetric monoidal categories and their canonical dualising morphisms via `TauCe
 ## Source correspondence
 
 * Section 2.2 / Section 3 (`d_A`, enough effects, injective dualisation, `*`-autonomy) and
-  Appendix D (`arXiv:2107.14581v1`).
+  Appendix D (`arXiv:2107.14581v2`).
 * Section 4.1: determinism, causal objects and categories, monoidal subcategory remark, Theorem 2,
-  and the enough-states causality proposition (`arXiv:2107.14581v1`).
+  and the enough-states causality proposition (`arXiv:2107.14581v2`).
 
 ## Formalization Notes
 

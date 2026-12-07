@@ -100,7 +100,7 @@ Infrastructure supporting `arXiv:2108.12260v1` (Theorem 1.1 and Lemmas 2.4–2.7
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2108_12260
 
@@ -112,6 +112,7 @@ open PaperLib.SimpleGraph (HasOddHole)
 section CycleSymmetries
 
 /-- Cyclic shift `i ↦ i + s` as an automorphism of `cycleGraph t`. -/
+@[expose]
 def cycleGraphRotate {t : ℕ} (s : Fin t) : cycleGraph t ≃g cycleGraph t where
   toFun i := i + s
   invFun i := i - s
@@ -135,6 +136,7 @@ theorem cycleGraphRotate_symm_apply {t : ℕ} (s i : Fin t) :
     (cycleGraphRotate s).symm i = i - s := rfl
 
 /-- Reflection `i ↦ -i` as an automorphism of `cycleGraph t`. -/
+@[expose]
 def cycleGraphReflect {t : ℕ} : cycleGraph t ≃g cycleGraph t where
   toFun i := -i
   invFun i := -i
@@ -158,6 +160,7 @@ theorem cycleGraphReflect_symm_apply {t : ℕ} (i : Fin t) :
     (cycleGraphReflect (t := t)).symm i = -i := rfl
 
 /-- Rotating an induced cycle embedding `cycleGraph t ↪g G` by `s : Fin t`. -/
+@[expose]
 def embeddingRotate {V : Type*} {G : SimpleGraph V} {t : ℕ}
     (f : cycleGraph t ↪g G) (s : Fin t) : cycleGraph t ↪g G :=
   f.comp (cycleGraphRotate s).toEmbedding
@@ -168,6 +171,7 @@ theorem embeddingRotate_apply {V : Type*} {G : SimpleGraph V} {t : ℕ}
     (f : cycleGraph t ↪g G) (s i : Fin t) : embeddingRotate f s i = f (i + s) := rfl
 
 /-- Reflecting an induced cycle embedding `cycleGraph t ↪g G` via `i ↦ -i`. -/
+@[expose]
 def embeddingReflect {V : Type*} {G : SimpleGraph V} {t : ℕ}
     (f : cycleGraph t ↪g G) : cycleGraph t ↪g G :=
   f.comp cycleGraphReflect.toEmbedding

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ivan Y. Tyukin, Alexander N. Gorban,
    Muhammad H. Alkhudaydi, Qinghua Zhou, "Demystification of Few-shot and One-shot Learning",
-   arXiv:2104.12174 (v1), https://arxiv.org/abs/2104.12174, DOI:
+   arXiv:2104.12174 (v2), https://arxiv.org/abs/2104.12174, DOI:
    https://doi.org/10.1109/IJCNN52387.2021.9534395.. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Measure.Real
 # Few-Shot Generalization: Learning a New Class from Few Examples
 
 Formalization of the realization-level and sample-distribution forms of Theorem 2 in Section III.B
-of `arXiv:2104.12174v1`: hyperplane separation geometry, conditional new-class classification
+of `arXiv:2104.12174v2`: hyperplane separation geometry, conditional new-class classification
 bounds, realization-level solutions to Problem 2 under centering and factor-sign guards, and
 sample-distribution bounds over i.i.d. $k$-shot draws (`Measure.pi` and `iIndepFun`).
 
@@ -51,7 +51,7 @@ sample-distribution bounds over i.i.d. $k$-shot draws (`Measure.pi` and `iIndepF
 
 ## Source correspondence
 
-- `geomtery_few_shot_learning_v2.tex` (`arXiv:2104.12174v1`):
+- `geomtery_few_shot_learning_v2.tex` (`arXiv:2104.12174v2`):
   - Section III.B, Theorem 2 (`\label{thm:learning_from_few_examples}`,
     lines 512–570): `inner_normalize_empiricalMean_center_ge`,
     `mem_openBallSphericalCap_neg_of_lt_threshold`, `learning_from_few_examples_cond`,

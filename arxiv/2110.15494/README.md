@@ -1,4 +1,6 @@
-# Extended Source Inversion for an Acoustic Transmission Inverse Problem (`arXiv:2110.15494v1`)
+# Extended Source Inversion for an Acoustic Transmission Inverse Problem (`arXiv:2110.15494v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 (`v4.36.0`) formalization of William W. Symes, *Error bounds for extended source
 inversion applied to an acoustic transmission inverse problem*.
@@ -8,7 +10,7 @@ inversion applied to an acoustic transmission inverse problem*.
 - **Title**: *Error bounds for extended source inversion applied to an acoustic transmission inverse problem*
 - **Author(s)**: William W. Symes
 - **Copyright**: Copyright © 2022 William W. Symes (retained under CC BY 4.0).
-- **Source**: Preprint `arXiv:2110.15494v1` (2021), https://arxiv.org/abs/2110.15494; published in *Inverse Problems* (2022-09-14), DOI: https://doi.org/10.1088/1361-6420/ac8cac
+- **Source**: Preprint `arXiv:2110.15494v2` (2021), https://arxiv.org/abs/2110.15494; published in *Inverse Problems* (2022-09-14), DOI: https://doi.org/10.1088/1361-6420/ac8cac
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and this companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -49,7 +51,7 @@ lake exe axioms --module Papers.arxiv_2110_15494.FWI --module Papers.arxiv_2110_
 ## Formalization Notes
 
 Formalization target: William W. Symes, *Error bounds for extended source inversion applied to an
-acoustic transmission inverse problem*, `arXiv:2110.15494v1` (2021 preprint; published in *Inverse
+acoustic transmission inverse problem*, `arXiv:2110.15494v2` (2021 preprint; published in *Inverse
 Problems*, 2022-09-14, DOI `10.1088/1361-6420/ac8cac`).
 
 ### Substantive Statement and Proof Discrepancies (with Lean Counterexamples)

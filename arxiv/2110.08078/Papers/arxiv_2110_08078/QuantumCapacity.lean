@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daryus Chandra, Marcello Caleffi, Angela
    Sara Cacciapuoti, "The Entanglement-Assisted Communication Capacity over Quantum
-   Trajectories", arXiv:2110.08078 (v1), https://arxiv.org/abs/2110.08078. Original paper
+   Trajectories", arXiv:2110.08078 (v2), https://arxiv.org/abs/2110.08078. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2110_08078.BitPhaseFlip
 /-!
 # Entanglement-Assisted Quantum Capacity over Classical and Quantum Trajectories
 
-This module formalizes Section V.B, Corollaries 7–8, and Figures 12–13 of `arXiv:2110.08078v1`
+This module formalizes Section V.B, Corollaries 7–8, and Figures 12–13 of `arXiv:2110.08078v2`
 under standard Lean axioms:
 
 1. **Superdense coding vs. quantum teleportation trade-off (Eq. 48)**:
@@ -74,7 +74,7 @@ In `main.tex` (Section V.B, lines 666–756):
 ## Formalization Notes
 
 In `main.tex` (Section V.B, Corollary 7, line 678,
-`arXiv:2110.08078v1`), the prose sentence mislabels $Q_{\mathrm{E, C}}$ as $Q_{\mathrm{E, Q}}$,
+`arXiv:2110.08078v2`), the prose sentence mislabels $Q_{\mathrm{E, C}}$ as $Q_{\mathrm{E, Q}}$,
 whereas Eq. (49) (line 680) writes $Q_{\mathrm{E, C}} = C_{\mathrm{E, C}} / 2$.
 -/
 

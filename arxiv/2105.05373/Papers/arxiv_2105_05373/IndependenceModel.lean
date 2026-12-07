@@ -85,7 +85,7 @@ Counterexamples on the paper's Section 5.4 distribution are proved in
 `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_05373
 
@@ -100,7 +100,7 @@ def fullZeroProb {K : ℕ} (j : Fin K) (Pstar : CaptureHistory K → ℝ) : ℝ 
 
 /-- Definitional unfolding of `fullZeroProb`. -/
 lemma fullZeroProb_def {K : ℕ} (j : Fin K) (Pstar : CaptureHistory K → ℝ) :
-    fullZeroProb j Pstar = ∑ b : CaptureHistory K, if b j = false then Pstar b else 0 := rfl
+    fullZeroProb j Pstar = ∑ b : CaptureHistory K, if b j = false then Pstar b else 0 := by rfl
 
 /-- Full-data joint zero probability $P^*(B^*(j_1) = 0, B^*(j_2) = 0)$. -/
 def fullZeroPairProb {K : ℕ} (j₁ j₂ : Fin K) (Pstar : CaptureHistory K → ℝ) : ℝ :=
@@ -109,7 +109,7 @@ def fullZeroPairProb {K : ℕ} (j₁ j₂ : Fin K) (Pstar : CaptureHistory K →
 /-- Definitional unfolding of `fullZeroPairProb`. -/
 lemma fullZeroPairProb_def {K : ℕ} (j₁ j₂ : Fin K) (Pstar : CaptureHistory K → ℝ) :
     fullZeroPairProb j₁ j₂ Pstar =
-      ∑ b : CaptureHistory K, if b j₁ = false ∧ b j₂ = false then Pstar b else 0 := rfl
+      ∑ b : CaptureHistory K, if b j₁ = false ∧ b j₂ = false then Pstar b else 0 := by rfl
 
 /-- Pairwise independence constraint $\Phi_{II, j_1, j_2}(P^*) =
 P^*(B^*(j_1) = 0, B^*(j_2) = 0) - P^*(B^*(j_1) = 0) P^*(B^*(j_2) = 0)$ (eq. ``). -/
@@ -119,7 +119,7 @@ def indepConstraint {K : ℕ} (j₁ j₂ : Fin K) (Pstar : CaptureHistory K → 
 /-- Definitional unfolding of `indepConstraint`. -/
 lemma indepConstraint_def {K : ℕ} (j₁ j₂ : Fin K) (Pstar : CaptureHistory K → ℝ) :
     indepConstraint j₁ j₂ Pstar =
-      fullZeroPairProb j₁ j₂ Pstar - fullZeroProb j₁ Pstar * fullZeroProb j₂ Pstar := rfl
+      fullZeroPairProb j₁ j₂ Pstar - fullZeroProb j₁ Pstar * fullZeroProb j₂ Pstar := by rfl
 
 /-- Membership in the full-data pairwise independence model ${\cal M}^F_{\Phi_{II}}$ for samples
 $j_1, j_2$. -/
@@ -128,12 +128,13 @@ def InIndepModel {K : ℕ} (j₁ j₂ : Fin K) (Pstar : CaptureHistory K → ℝ
 
 /-- Definitional unfolding of `InIndepModel`. -/
 lemma inIndepModel_def {K : ℕ} (j₁ j₂ : Fin K) (Pstar : CaptureHistory K → ℝ) :
-    InIndepModel j₁ j₂ Pstar = (IsFullDist Pstar ∧ indepConstraint j₁ j₂ Pstar = 0) := rfl
+    InIndepModel j₁ j₂ Pstar = (IsFullDist Pstar ∧ indepConstraint j₁ j₂ Pstar = 0) := by rfl
 
 /-- Characterization of `InIndepModel`. -/
 @[simp, grind =]
 theorem inIndepModel_iff {K : ℕ} {j₁ j₂ : Fin K} {Pstar : CaptureHistory K → ℝ} :
-    InIndepModel j₁ j₂ Pstar ↔ IsFullDist Pstar ∧ indepConstraint j₁ j₂ Pstar = 0 := Iff.rfl
+    InIndepModel j₁ j₂ Pstar ↔ IsFullDist Pstar ∧ indepConstraint j₁ j₂ Pstar = 0 :=
+  by exact Iff.rfl
 
 /-- Observed-data marginal probability $P(B(j) = 0)$. -/
 def obsZeroProb {K : ℕ} (j : Fin K) (P : ObservedHistory K → ℝ) : ℝ :=
@@ -141,7 +142,7 @@ def obsZeroProb {K : ℕ} (j : Fin K) (P : ObservedHistory K → ℝ) : ℝ :=
 
 /-- Definitional unfolding of `obsZeroProb`. -/
 lemma obsZeroProb_def {K : ℕ} (j : Fin K) (P : ObservedHistory K → ℝ) :
-    obsZeroProb j P = ∑ b : ObservedHistory K, if b.1 j = false then P b else 0 := rfl
+    obsZeroProb j P = ∑ b : ObservedHistory K, if b.1 j = false then P b else 0 := by rfl
 
 /-- Observed-data joint zero probability $P(B(j_1) = 0, B(j_2) = 0)$. -/
 def obsZeroPairProb {K : ℕ} (j₁ j₂ : Fin K) (P : ObservedHistory K → ℝ) : ℝ :=
@@ -150,7 +151,7 @@ def obsZeroPairProb {K : ℕ} (j₁ j₂ : Fin K) (P : ObservedHistory K → ℝ
 /-- Definitional unfolding of `obsZeroPairProb`. -/
 lemma obsZeroPairProb_def {K : ℕ} (j₁ j₂ : Fin K) (P : ObservedHistory K → ℝ) :
     obsZeroPairProb j₁ j₂ P =
-      ∑ b : ObservedHistory K, if b.1 j₁ = false ∧ b.1 j₂ = false then P b else 0 := rfl
+      ∑ b : ObservedHistory K, if b.1 j₁ = false ∧ b.1 j₂ = false then P b else 0 := by rfl
 
 /-- Under `reconstructFullDist P ψ`, $P^*(B^*(j) = 0) = (1 - \psi) + \psi P(B(j) = 0)$. -/
 theorem fullZeroProb_reconstructFullDist {K : ℕ} (j : Fin K) (P : ObservedHistory K → ℝ)
@@ -182,7 +183,7 @@ def indepQuadA {K : ℕ} (j₁ j₂ : Fin K) (P : ObservedHistory K → ℝ) : �
 
 /-- Definitional unfolding of `indepQuadA`. -/
 lemma indepQuadA_def {K : ℕ} (j₁ j₂ : Fin K) (P : ObservedHistory K → ℝ) :
-    indepQuadA j₁ j₂ P = -(1 - obsZeroProb j₁ P) * (1 - obsZeroProb j₂ P) := rfl
+    indepQuadA j₁ j₂ P = -(1 - obsZeroProb j₁ P) * (1 - obsZeroProb j₂ P) := by rfl
 
 /-- Linear quadratic coefficient $b_{II}(P) = 1 - P(B(j_1)=0) - P(B(j_2)=0) + P(B(j_1)=B(j_2)=0)$
 (matching Section 2.3 lines 236–237). -/
@@ -192,7 +193,7 @@ def indepQuadB {K : ℕ} (j₁ j₂ : Fin K) (P : ObservedHistory K → ℝ) : �
 /-- Definitional unfolding of `indepQuadB`. -/
 lemma indepQuadB_def {K : ℕ} (j₁ j₂ : Fin K) (P : ObservedHistory K → ℝ) :
     indepQuadB j₁ j₂ P =
-      1 - obsZeroProb j₁ P - obsZeroProb j₂ P + obsZeroPairProb j₁ j₂ P := rfl
+      1 - obsZeroProb j₁ P - obsZeroProb j₂ P + obsZeroPairProb j₁ j₂ P := by rfl
 
 /-- Exact quadratic identity for the pairwise independence constraint:
 $\Phi_{II}(P^*_{P,\psi}) = a_{II}(P) \psi^2 + b_{II}(P) \psi$ (Section 2.3, line 230;
@@ -214,7 +215,7 @@ def indepDenom {K : ℕ} (j₁ j₂ : Fin K) (P : ObservedHistory K → ℝ) : �
 /-- Definitional unfolding of `indepDenom`. -/
 lemma indepDenom_def {K : ℕ} (j₁ j₂ : Fin K) (P : ObservedHistory K → ℝ) :
     indepDenom j₁ j₂ P =
-      1 - obsZeroProb j₁ P - obsZeroProb j₂ P + obsZeroProb j₁ P * obsZeroProb j₂ P := rfl
+      1 - obsZeroProb j₁ P - obsZeroProb j₂ P + obsZeroProb j₁ P * obsZeroProb j₂ P := by rfl
 
 /-- Factorization of `indepDenom`: it equals $(1 - P(B(j_1)=0))(1 - P(B(j_2)=0)) = -a_{II}(P)$. -/
 theorem indepDenom_eq_mul {K : ℕ} (j₁ j₂ : Fin K) (P : ObservedHistory K → ℝ) :
@@ -237,7 +238,7 @@ noncomputable def psiIndep {K : ℕ} (j₁ j₂ : Fin K) (P : ObservedHistory K 
 lemma psiIndep_def {K : ℕ} (j₁ j₂ : Fin K) (P : ObservedHistory K → ℝ) :
     psiIndep j₁ j₂ P =
       (1 - obsZeroProb j₁ P - obsZeroProb j₂ P + obsZeroPairProb j₁ j₂ P) /
-        (1 - obsZeroProb j₁ P - obsZeroProb j₂ P + obsZeroProb j₁ P * obsZeroProb j₂ P) := rfl
+        (1 - obsZeroProb j₁ P - obsZeroProb j₂ P + obsZeroProb j₁ P * obsZeroProb j₂ P) := by rfl
 
 /-- **Identifiability under pairwise independence** (Section 2.3 eq. ``,
 Appendix Lemma ``): for any $P^* \in {\cal M}^F_{\Phi_{II}}$ with
@@ -341,7 +342,7 @@ noncomputable def dPsiIndepDp1 {K : ℕ} (j₁ j₂ : Fin K) (P : ObservedHistor
 lemma dPsiIndepDp1_def {K : ℕ} (j₁ j₂ : Fin K) (P : ObservedHistory K → ℝ) :
     dPsiIndepDp1 j₁ j₂ P =
       (1 - obsZeroProb j₂ P) * (obsZeroPairProb j₁ j₂ P - obsZeroProb j₂ P) /
-        indepDenom j₁ j₂ P ^ 2 := rfl
+        indepDenom j₁ j₂ P ^ 2 := by rfl
 
 /-- Exact partial derivative $\frac{\partial \Psi_{II}}{\partial p_2}(P)$ with respect to
 $p_2 = P(B(j_2) = 0)$, equal to $\frac{(1 - p_1)(p_{12} - p_1)}{((1 - p_1)(1 - p_2))^2}$. -/
@@ -353,7 +354,7 @@ noncomputable def dPsiIndepDp2 {K : ℕ} (j₁ j₂ : Fin K) (P : ObservedHistor
 lemma dPsiIndepDp2_def {K : ℕ} (j₁ j₂ : Fin K) (P : ObservedHistory K → ℝ) :
     dPsiIndepDp2 j₁ j₂ P =
       (1 - obsZeroProb j₁ P) * (obsZeroPairProb j₁ j₂ P - obsZeroProb j₁ P) /
-        indepDenom j₁ j₂ P ^ 2 := rfl
+        indepDenom j₁ j₂ P ^ 2 := by rfl
 
 /-- Exact partial derivative $\frac{\partial \Psi_{II}}{\partial p_{12}}(P)$ with respect to
 $p_{12} = P(B(j_1) = 0, B(j_2) = 0)$, equal to $\frac{1}{(1 - p_1)(1 - p_2)}$. -/
@@ -362,7 +363,7 @@ noncomputable def dPsiIndepDp12 {K : ℕ} (j₁ j₂ : Fin K) (P : ObservedHisto
 
 /-- Definitional unfolding of `dPsiIndepDp12`. -/
 lemma dPsiIndepDp12_def {K : ℕ} (j₁ j₂ : Fin K) (P : ObservedHistory K → ℝ) :
-    dPsiIndepDp12 j₁ j₂ P = 1 / indepDenom j₁ j₂ P := rfl
+    dPsiIndepDp12 j₁ j₂ P = 1 / indepDenom j₁ j₂ P := by rfl
 
 /-- The exact efficient influence function $D^*_{\Phi_{II}}(P)(B)$ of $\Psi_{II}$ (Appendix A.2
 lines 1387–1394, repairing the typos in Section 2.5 eq. `` and line 1376). -/
@@ -379,7 +380,7 @@ lemma eifIndep_def {K : ℕ} (j₁ j₂ : Fin K) (P : ObservedHistory K → ℝ)
       dPsiIndepDp1 j₁ j₂ P * ((if B.1 j₁ = false then 1 else 0) - obsZeroProb j₁ P) +
       dPsiIndepDp2 j₁ j₂ P * ((if B.1 j₂ = false then 1 else 0) - obsZeroProb j₂ P) +
       dPsiIndepDp12 j₁ j₂ P *
-        ((if B.1 j₁ = false ∧ B.1 j₂ = false then 1 else 0) - obsZeroPairProb j₁ j₂ P) := rfl
+        ((if B.1 j₁ = false ∧ B.1 j₂ = false then 1 else 0) - obsZeroPairProb j₁ j₂ P) := by rfl
 
 /-- Exact directional derivative of $\Psi_{II}$ at $P$ in direction $h$ whenever
 `indepDenom ≠ 0`. -/

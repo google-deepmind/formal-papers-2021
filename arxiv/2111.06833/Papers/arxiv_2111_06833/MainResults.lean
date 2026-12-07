@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Qiyao Luo, Yilei Wang, Ke Yi, "Frequency
-   Estimation in the Shuffle Model with Almost a Single Message", arXiv:2111.06833,
-   https://arxiv.org/abs/2111.06833. Original paper copyright (c) 2021 the author(s), licensed
+   Estimation in the Shuffle Model with (Almost) a Single Message", arXiv:2111.06833v1,
+   https://arxiv.org/abs/2111.06833v1. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 # Main Theorems, Asymptotic Corollaries, Robust Shuffle-DP, and Non-Vacuity Witnesses
 
 This module completes the formalization of Qiyao Luo, Yilei Wang, and Ke Yi,
-*Frequency Estimation in the Shuffle Model with Almost a Single Message* (`arXiv:2111.06833`):
+*Frequency Estimation in the Shuffle Model with (Almost) a Single Message* (`arXiv:2111.06833v1`):
 Theorem 2.8 (`the:fe1`, `main.tex:449-451`), Corollary 2.8.1 (`main.tex:453-456`), the
 robust `(ε, δ, γ)` shuffle-DP guarantee (`main.tex:488`), and concrete non-degenerate
 joint-hypothesis non-vacuity witnesses for Theorems 2.1, 2.4, and 2.8.

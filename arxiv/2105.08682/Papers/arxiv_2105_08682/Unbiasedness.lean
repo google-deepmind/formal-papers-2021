@@ -445,9 +445,11 @@ private lemma measurable_nnBallIndicator
             · exact ⟨fun h ↦ ⟨le_of_eq h, not_lt_of_ge (le_of_eq h.symm)⟩,
                 fun ⟨h1, h2⟩ ↦ le_antisymm h1 (not_lt.mp h2)⟩
           have hc1 : strictInnerCount y h i =
-              (Finset.univ.filter fun k ↦ dist (y i) (y k) < kthRadius y h i).card := rfl
+              (Finset.univ.filter fun k ↦ dist (y i) (y k) < kthRadius y h i).card :=
+            strictInnerCount_def y h i
           have hc2 : boundaryCount y h i =
-              (Finset.univ.filter fun k ↦ dist (y i) (y k) = kthRadius y h i).card := rfl
+              (Finset.univ.filter fun k ↦ dist (y i) (y k) = kthRadius y h i).card :=
+            boundaryCount_def y h i
           omega
         exact hball.trans (Finset.card_le_card fun k hk ↦ Finset.mem_filter.mpr
           ⟨Finset.mem_univ _, (mem_nnBall y h i k).mp hk |>.trans hle⟩)
@@ -500,7 +502,6 @@ theorem integral_unbiasedMIEstimate_eq_zero
     (hMeasX : Measurable X) (hMeasY : AEMeasurable Y P)
     (hExch : ∀ σ : Equiv.Perm (Fin n), P.map (fun ω ↦ X ω ∘ σ) = P.map X)
     (hTie : ∀ᵐ ω ∂P, IsTieFreeAt (Y ω) h)
-    (hInt : MeasureTheory.Integrable (fun ω ↦ unbiasedMIEstimate (X ω) (Y ω) h) P)
     (hh1 : 1 ≤ h) (hhn : h ≤ n) :
     ∫ ω, unbiasedMIEstimate (X ω) (Y ω) h ∂P = 0 := by
   classical
@@ -546,7 +547,11 @@ theorem integral_unbiasedMIEstimate_eq_zero
   have hae_id : (fun ω ↦ unbiasedMIEstimate (X ω) (Y ω) h) =ᵐ[P]
       fun ω ↦ discreteEst (X ω, nnBallIndicator (Y ω) h) := hae_eq_σ 1
   have hInt_d : MeasureTheory.Integrable (fun ω ↦ discreteEst (X ω, nnBallIndicator (Y ω) h)) P :=
-    hInt.congr hae_id
+    MeasureTheory.Integrable.of_bound
+      (hd_meas.comp_aemeasurable (hMeasX.aemeasurable.prodMk hB_meas)).aestronglyMeasurable
+      (∑ p : (Fin n → 𝒳) × (Fin n → Fin n → Bool), ‖discreteEst p‖)
+      (Filter.Eventually.of_forall fun ω ↦ Finset.single_le_sum
+        (fun p _ ↦ norm_nonneg (discreteEst p)) (Finset.mem_univ _))
   have hperm_int_eq : ∀ σ : Equiv.Perm (Fin n),
       ∫ ω, unbiasedMIEstimate (X ω ∘ σ) (Y ω) h ∂P =
         ∫ ω, unbiasedMIEstimate (X ω) (Y ω) h ∂P := fun σ ↦ by

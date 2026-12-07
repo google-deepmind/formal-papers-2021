@@ -1,5 +1,7 @@
 # Slow and Fast Minimal Speed Traveling Waves of the FKPP Equation with Chemotaxis (`arXiv:2102.06065v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Christopher Henderson, *"Slow and fast minimal speed traveling waves of the FKPP equation with chemotaxis"*, `arXiv:2102.06065v2` (*Journal de Mathématiques Pures et Appliquées*, 2022, DOI: https://doi.org/10.1016/j.matpur.2022.09.004).
 
 All definitions, kernel examples, intermediate lemmas, propositions, and main theorems from `negative_chemo.tex` are formalized inside `namespace Papers.arxiv_2102_06065` and verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no additional megatheorem axioms or unproved external hypotheses.

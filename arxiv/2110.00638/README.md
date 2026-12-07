@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2110.00638v1`: Generalized Dirichlet Integrals via Tempered Distributions
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 ### 1. Sign of the Formal Convention $0^{m-1}\ln(i \cdot 0)$ at $m = 1$ (Remark 2.1, Line 274)

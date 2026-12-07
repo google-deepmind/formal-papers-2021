@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daryus Chandra, Marcello Caleffi, Angela
    Sara Cacciapuoti, "The Entanglement-Assisted Communication Capacity over Quantum
-   Trajectories", arXiv:2110.08078 (v1), https://arxiv.org/abs/2110.08078. Original paper
+   Trajectories", arXiv:2110.08078 (v2), https://arxiv.org/abs/2110.08078. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2110_08078.QuantumSwitch
 # Entanglement-Assisted Capacity of Bit-Flip and Phase-Flip Trajectories
 
 This module formalizes Section V.A.1, Corollaries 1–2, Remark 5, and Figures 6–7 of
-`arXiv:2110.08078v1` under standard Lean axioms:
+`arXiv:2110.08078v2` under standard Lean axioms:
 
 1. **Bit-flip and phase-flip channels**: probability distributions (`bitFlipProb`,
    `phaseFlipProb`), Kraus operators and quantum channels (`bitFlipChannel`, `phaseFlipChannel`),

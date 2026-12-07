@@ -32,7 +32,7 @@ marginal `GUE(m)` slice law, negation symmetry, product-space inhabitation, and 
 
 ## Source correspondence
 
-Read against `TProd_Major_Ind_v3.tex` (`arXiv:2109.10880v1`):
+Read against `TProd_Major_Ind_v3.tex` (`arXiv:2109.10880v2`):
 * `\label{def:Random structure of discussed random symmetric T-product tensor}`:
   `IsGUETensorEnsemble`, `gueTensorOfCoords`, `exists_iIndepFun_gueTensorEnsemble`.
 * Aubrun (2005, Proposition 1, Equations (2) and (8)) invoked in

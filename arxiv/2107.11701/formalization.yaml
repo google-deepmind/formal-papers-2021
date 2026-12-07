@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2107.11701"
-  description: "Lean 4 formalization of \"Nonlinear simulation of vascular tumor growth with chemotaxis and the control of necrosis\" (arXiv:2107.11701)."
+  description: "Lean 4 formalization of \"Nonlinear simulation of vascular tumor growth with chemotaxis and the control of necrosis\" (arXiv:2107.11701v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -26,7 +26,7 @@ sources:
     url: "https://arxiv.org/abs/2107.11701"
     source_category: "arxiv"
     arxiv: "2107.11701"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     doi: "10.1016/j.jcp.2022.111153"
     venue: "Journal of Computational Physics Volume 459, 15 June 2022, 111153"
 
@@ -44,9 +44,9 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 

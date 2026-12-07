@@ -7,7 +7,7 @@ module
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without
    warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See
-   Papers/arxiv-2102.07609/README.md.
+   README.md.
 -/
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -29,25 +29,25 @@ Dimensional Set-Valued Mapping*, `arXiv:2102.07609v2`
 ## Main declarations
 
 - **Two-dimensional Helly theorems and three-set neighborhood inclusions**:
-  `Papers.«arxiv-2102.07609».helly_theorem_fin_two`,
-  `Papers.«arxiv-2102.07609».helly_theorem_bounded_two`,
-  `Papers.«arxiv-2102.07609».helly_theorem_two`,
-  `Papers.«arxiv-2102.07609».inter_three_add_closedBall_subset_modulusOfSquareness`,
-  `Papers.«arxiv-2102.07609».inter_three_add_closedBall_subset_banach`,
-  `Papers.«arxiv-2102.07609».inter_three_add_closedBall_subset_banach_of_finrank_eq_two`,
-  `Papers.«arxiv-2102.07609».inter_three_add_closedBall_subset_hilbert`,
-  `Papers.«arxiv-2102.07609».inter_three_add_closedBall_subset_hilbert_of_finrank_eq_two`,
-  `Papers.«arxiv-2102.07609».inter_three_add_closedBall_subset_hilbert_three`.
+  `Papers.arxiv_2102_07609.helly_theorem_fin_two`,
+  `Papers.arxiv_2102_07609.helly_theorem_bounded_two`,
+  `Papers.arxiv_2102_07609.helly_theorem_two`,
+  `Papers.arxiv_2102_07609.inter_three_add_closedBall_subset_modulusOfSquareness`,
+  `Papers.arxiv_2102_07609.inter_three_add_closedBall_subset_banach`,
+  `Papers.arxiv_2102_07609.inter_three_add_closedBall_subset_banach_of_finrank_eq_two`,
+  `Papers.arxiv_2102_07609.inter_three_add_closedBall_subset_hilbert`,
+  `Papers.arxiv_2102_07609.inter_three_add_closedBall_subset_hilbert_of_finrank_eq_two`,
+  `Papers.arxiv_2102_07609.inter_three_add_closedBall_subset_hilbert_three`.
 
 ## Source correspondence
 
-- `\label{H-TH}`, `\label{P-F3}`:
-  `Papers.«arxiv-2102.07609».helly_theorem_fin_two`,
-  `Papers.«arxiv-2102.07609».helly_theorem_bounded_two`,
-  `Papers.«arxiv-2102.07609».helly_theorem_two`,
-  `Papers.«arxiv-2102.07609».inter_three_add_closedBall_subset_banach`,
-  `Papers.«arxiv-2102.07609».inter_three_add_closedBall_subset_hilbert`,
-  `Papers.«arxiv-2102.07609».inter_three_add_closedBall_subset_hilbert_three`.
+- Theorem 2.5, Proposition 2.6:
+  `Papers.arxiv_2102_07609.helly_theorem_fin_two`,
+  `Papers.arxiv_2102_07609.helly_theorem_bounded_two`,
+  `Papers.arxiv_2102_07609.helly_theorem_two`,
+  `Papers.arxiv_2102_07609.inter_three_add_closedBall_subset_banach`,
+  `Papers.arxiv_2102_07609.inter_three_add_closedBall_subset_hilbert`,
+  `Papers.arxiv_2102_07609.inter_three_add_closedBall_subset_hilbert_three`.
 -/
 
 namespace Papers.arxiv_2102_07609
@@ -57,13 +57,13 @@ public section
 open Convex
 open scoped ENNReal Pointwise
 
-/-! ### 5. Two-dimensional Helly intersection theorem (`\label{H-TH}`) -/
+/-! ### 5. Two-dimensional Helly intersection theorem (Theorem 2.5) -/
 
 section HellyTwo
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
 
-/-- **Two-dimensional Helly theorem for finite families** (`\label{H-TH}`, finite branch): in a
+/-- **Two-dimensional Helly theorem for finite families** (Theorem 2.5, finite branch): in a
 real normed vector space of dimension at most `2`, if every subfamily of at most `3` sets from a
 finite family of convex sets has nonempty intersection, then the whole finite family has nonempty
 intersection. -/
@@ -72,7 +72,7 @@ theorem helly_theorem_fin_two {ι : Type*} {F : ι → Set X} {s : Finset ι}
     (h_inter : ∀ I ⊆ s, I.card ≤ 3 → (⋂ i ∈ I, F i).Nonempty) : (⋂ i ∈ s, F i).Nonempty :=
   Convex.helly_theorem' h_convex fun I hI_sub hI_card ↦ h_inter I hI_sub (by omega)
 
-/-- **Two-dimensional Helly theorem with a bounded member** (`\label{H-TH}`, bounded branch): in a
+/-- **Two-dimensional Helly theorem with a bounded member** (Theorem 2.5, bounded branch): in a
 real normed vector space of dimension at most `2`, if `F` is an indexed family of closed convex
 sets at least one of which is bounded, and every finite subfamily of at most `3` indices has
 nonempty intersection, then `⋂ i, F i` is nonempty. -/
@@ -88,7 +88,7 @@ theorem helly_theorem_bounded_two {ι : Type*} {F : ι → Set X} (hdim : Module
   simpa [Finset.set_biInter_insert] using
     (helly_theorem_fin_two (s := insert i₀ I) hdim (fun i _ ↦ h_convex i) fun J _ ↦ h_inter J)
 
-/-- **Unified two-dimensional Helly intersection theorem** (`\label{H-TH}`): for any collection
+/-- **Unified two-dimensional Helly intersection theorem** (Theorem 2.5): for any collection
 `𝒦` of closed convex sets in a real normed vector space of dimension at most `2` such that `𝒦` is
 finite or contains at least one bounded member, if every subfamily of at most `3` sets has nonempty
 intersection, then `⋂₀ 𝒦` is nonempty. -/
@@ -116,7 +116,7 @@ theorem helly_theorem_two {𝒦 : Set (Set X)} (hdim : Module.finrank ℝ X ≤ 
 
 end HellyTwo
 
-/-! ### 6. Three-set neighborhood inclusions in dimension at most two (`\label{P-F3}`) -/
+/-! ### 6. Three-set neighborhood inclusions in dimension at most two (Proposition 2.6) -/
 
 private lemma one_add_two_mul_banachSquarenessBound_inv {L : ℝ} (hL : 1 < L) :
     1 + 2 * banachSquarenessBound (1 / L) = banachBallInterFactor L := by
@@ -218,7 +218,7 @@ private lemma inter_three_add_closedBall_subset_of_ball_inter
   exact Metric.mem_closedBall.mp hy_ball
 
 /-- Modulus-of-squareness master form of the two-dimensional three-set neighborhood inclusion
-(`\label{P-F3}`). -/
+(Proposition 2.6). -/
 theorem inter_three_add_closedBall_subset_modulusOfSquareness (hdim : Module.finrank ℝ X ≤ 2)
     {C C₁ C₂ : Set X} (hC : Convex ℝ C) (hC₁ : Convex ℝ C₁) (hC₂ : Convex ℝ C₂) {r L ε : ℝ}
     (hr : 0 < r) (hne : (C₁ ∩ C₂ ∩ (C + Metric.closedBall (0 : X) r)).Nonempty)
@@ -231,7 +231,7 @@ theorem inter_three_add_closedBall_subset_modulusOfSquareness (hdim : Module.fin
   inter_three_add_closedBall_subset_of_ball_inter hdim hC hC₁ hC₂ hr hne hL
     fun x hCx ↦ inter_add_closedBall_subset_modulusOfSquareness hC x hr.le hCx hε hL
 
-/-- **Two-dimensional Banach three-set neighborhood inclusion** (`\label{P-F3}`). -/
+/-- **Two-dimensional Banach three-set neighborhood inclusion** (Proposition 2.6). -/
 theorem inter_three_add_closedBall_subset_banach (hdim : Module.finrank ℝ X ≤ 2)
     {C C₁ C₂ : Set X} (hC : Convex ℝ C) (hC₁ : Convex ℝ C₁) (hC₂ : Convex ℝ C₂) {r L ε : ℝ}
     (hr : 0 < r) (hne : (C₁ ∩ C₂ ∩ (C + Metric.closedBall (0 : X) r)).Nonempty)
@@ -249,7 +249,7 @@ theorem inter_three_add_closedBall_subset_banach (hdim : Module.finrank ℝ X �
   linarith [one_add_two_mul_banachSquarenessBound_inv hL]
 
 /-- Exact two-dimensional specialization (`Module.finrank ℝ X = 2`) of
-`Papers.«arxiv-2102.07609».inter_three_add_closedBall_subset_banach` (`\label{P-F3}`). -/
+`Papers.arxiv_2102_07609.inter_three_add_closedBall_subset_banach` (Proposition 2.6). -/
 theorem inter_three_add_closedBall_subset_banach_of_finrank_eq_two (hdim : Module.finrank ℝ X = 2)
     {C C₁ C₂ : Set X} (hC : Convex ℝ C) (hC₁ : Convex ℝ C₁) (hC₂ : Convex ℝ C₂) {r L ε : ℝ}
     (hr : 0 < r) (hne : (C₁ ∩ C₂ ∩ (C + Metric.closedBall (0 : X) r)).Nonempty)
@@ -267,7 +267,7 @@ section HilbertThreeSetInclusion
 
 variable {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
 
-/-- **Two-dimensional Euclidean three-set neighborhood inclusion** (`\label{P-F3}`, Euclidean
+/-- **Two-dimensional Euclidean three-set neighborhood inclusion** (Proposition 2.6, Euclidean
 case). -/
 theorem inter_three_add_closedBall_subset_hilbert (hdim : Module.finrank ℝ X ≤ 2)
     {C C₁ C₂ : Set X} (hC : Convex ℝ C) (hC₁ : Convex ℝ C₁) (hC₂ : Convex ℝ C₂) {r L ε : ℝ}
@@ -286,7 +286,7 @@ theorem inter_three_add_closedBall_subset_hilbert (hdim : Module.finrank ℝ X �
   linarith [one_add_two_mul_hilbertSquarenessBound_inv hL]
 
 /-- Exact two-dimensional specialization (`Module.finrank ℝ X = 2`) of
-`Papers.«arxiv-2102.07609».inter_three_add_closedBall_subset_hilbert` (`\label{P-F3}`). -/
+`Papers.arxiv_2102_07609.inter_three_add_closedBall_subset_hilbert` (Proposition 2.6). -/
 theorem inter_three_add_closedBall_subset_hilbert_of_finrank_eq_two (hdim : Module.finrank ℝ X = 2)
     {C C₁ C₂ : Set X} (hC : Convex ℝ C) (hC₁ : Convex ℝ C₁) (hC₂ : Convex ℝ C₂) {r L ε : ℝ}
     (hr : 0 < r) (hne : (C₁ ∩ C₂ ∩ (C + Metric.closedBall (0 : X) r)).Nonempty)
@@ -298,9 +298,9 @@ theorem inter_three_add_closedBall_subset_hilbert_of_finrank_eq_two (hdim : Modu
         Metric.closedBall (0 : X) (hilbertBallInterFactor L * ε) :=
   inter_three_add_closedBall_subset_hilbert hdim.le hC hC₁ hC₂ hr hne hL hε
 
-/-- Sharp two-dimensional Euclidean three-set neighborhood inclusion at `L = 3` (`\label{P-F3}`),
+/-- Sharp two-dimensional Euclidean three-set neighborhood inclusion at `L = 3` (Proposition 2.6),
 improving the outer Minkowski-ball factor from $\theta(3) = 1 + 3 / \sqrt{2}$ to $5 / 2$ via
-`Papers.«arxiv-2102.07609».inter_add_closedBall_subset_hilbert_three`. -/
+`Papers.arxiv_2102_07609.inter_add_closedBall_subset_hilbert_three`. -/
 theorem inter_three_add_closedBall_subset_hilbert_three (hdim : Module.finrank ℝ X ≤ 2)
     {C C₁ C₂ : Set X} (hC : Convex ℝ C) (hC₁ : Convex ℝ C₁) (hC₂ : Convex ℝ C₂) {r ε : ℝ}
     (hr : 0 < r) (hne : (C₁ ∩ C₂ ∩ (C + Metric.closedBall (0 : X) r)).Nonempty) (hε : 0 < ε) :

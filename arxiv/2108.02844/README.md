@@ -1,5 +1,7 @@
 # A Moser/Bernstein Type Theorem in a Lie Group with a Left-Invariant Metric (`arXiv:2108.02844v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *A Moser/Bernstein type theorem in a Lie group with a left invariant metric under a gradient decay condition*

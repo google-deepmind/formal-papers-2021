@@ -20,7 +20,7 @@ This module formalizes Section VII (`Algorithm:iteration`) and the threshold uni
 monotonicity lemmas of Appendix E (`app:Partition`) of:
 Ru-Han Chen, Longguang Li, Jian Zhang, Wenyi Zhang, and Jing Zhou,
 *On the Capacity of MISO Optical Intensity Channels With Per-Antenna Intensity Constraints*
-(`arXiv:2111.11637v3`).
+(`arXiv:2111.11637v2`).
 
 ## Main declarations
 
@@ -38,7 +38,7 @@ Ru-Han Chen, Longguang Li, Jian Zhang, Wenyi Zhang, and Jing Zhou,
 ## Source correspondence
 
 * Section VII (`sec: signaling`, `Algorithm:iteration`, lines 1501-1525) of
-  `revisionV3_black.tex` (`arXiv:2111.11637v3`)
+  `revisionV3_black.tex` (`arXiv:2111.11637v2`)
 * Appendix E (`app:Partition`, Lemma 1 and Lemma 2, lines 2026-2088) of `revisionV3_black.tex`
 
 ## Formalization notes

@@ -12,6 +12,7 @@ module
 
 public import Papers.arxiv_2105_11642.DualConjugation
 
+import PaperLib.Analysis.Fourier.MajorantLower
 import TauCeti.MeasureTheory.Function.Lp.UniformConvex
 
 /-!
@@ -51,7 +52,7 @@ This module formalizes Theorem 2.1 and its variational proof in Section 3 of Joh
   Theorem 2.1 and equations (3.1), (3.2), and (3.3).
 -/
 
-@[expose] public section
+public section
 
 open AddCircle Filter MeasureTheory Metric Set Topology
 open scoped ComplexConjugate ENNReal Finset NNReal

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sergio Albeverio, Alexander K. Motovilov,
-   "Optimal bounds on the speed of subspace evolution", arXiv:2111.05677v1,
+   "Optimal bounds on the speed of subspace evolution", arXiv:2111.05677v2,
    https://arxiv.org/abs/2111.05677, DOI: https://doi.org/10.1088/1751-8121/ac6bcf.
    Copyright © 2021 Sergio Albeverio, Alexander K. Motovilov (retained under CC BY 4.0,
    https://creativecommons.org/licenses/by/4.0/). Provided as-is without warranties
@@ -18,7 +18,7 @@ public import Papers.arxiv_2111_05677.ProjectionPath
 # Two-Level Quantum System Evolution and Sharpness of Subspace Speed Limits
 
 This module formalizes Example 3.10 (`\label{exmpl}`, eqs. (3.25)–(3.31)) of Sergio Albeverio and
-Alexander K. Motovilov, *Optimal bounds on the speed of subspace evolution* (`arXiv:2111.05677v1`):
+Alexander K. Motovilov, *Optimal bounds on the speed of subspace evolution* (`arXiv:2111.05677v2`):
 
 1. **Two-level quantum system Hamiltonian and initial state (`\label{exmpl}`, lines 1121–1134)**:
    given orthonormal vectors `e₁, e₂` in a complex Hilbert space `H` and real binding energies
@@ -98,7 +98,7 @@ All declarations live in `namespace Papers.arxiv_2111_05677`.
 ## Source correspondence
 
 Cites `main.tex` (Example 3.10, `\label{exmpl}`,
-`arXiv:2111.05677v1`, lines 1121–1180):
+`arXiv:2111.05677v2`, lines 1121–1180):
 * `\label{exmpl}` (lines 1121–1134): `twoLevelHamiltonianCLM`,
   `twoLevelHamiltonianPMap`, `isSelfAdjoint_twoLevelHamiltonianCLM`,
   `isSelfAdjoint_twoLevelHamiltonianPMap`, `twoLevelInitialState`,

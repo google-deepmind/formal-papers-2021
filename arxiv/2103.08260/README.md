@@ -1,5 +1,7 @@
 # `arXiv:2103.08260` — Boundary Exact Controllability of 1D Wave Equations with Interior Degeneration
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All citations below refer to `arXiv:2103.08260v1` (*On Boundary Exact Controllability of One-Dimensional Wave Equations with Weak and Strong Interior Degeneration*, Peter I. Kogut, Olha P. Kupenko, Günter Leugering) and line numbers in `main.tex`, using the compiled `siamltex` numbering (Introduction = Section 1, Preliminaries = Section 2, Well-posedness = Section 3, Observability = Section 4, Controllability = Section 5, with independent per-section counters for Remarks and Examples).

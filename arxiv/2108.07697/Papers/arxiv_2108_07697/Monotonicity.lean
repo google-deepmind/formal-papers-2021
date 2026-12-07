@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Keneth Adrian Precillas Dagal, Jose Arnaldo
    Bebita Dris, "On the quantity $I(q^k) + I(n^2)$ where $q^k n^2$ is an odd perfect number --
-   Part II", arXiv:2108.07697 (v1), https://arxiv.org/abs/2108.07697. Original paper copyright
+   Part II", arXiv:2108.07697 (v2), https://arxiv.org/abs/2108.07697. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ import Mathlib.Topology.Order.IntermediateValue
 # Monotonicity of $g(x) = I(q^x) + I(n^2)$ and Exponent Equivalence Theorems
 
 Formalization of Subsection 3.1 (``) and the equivalence theorem of
-Subsection 3.2 (``) in Dagal and Dris (`arXiv:2108.07697v1`):
+Subsection 3.2 (``) in Dagal and Dris (`arXiv:2108.07697v2`):
 * continuous interpolation functions $f_q(x) = 3 - g_q(x)$ (`excessDiff`) and
   $g_q(x) = \frac{q^{x+1}-1}{q^x(q-1)} + \frac{2 q^x(q-1)}{q^{x+1}-1}$ (`abundancySumFn`);
 * partial-fraction decomposition, evaluation $g_q(1) = U(q)$, and limit
@@ -53,7 +53,7 @@ Subsection 3.2 (``) in Dagal and Dris (`arXiv:2108.07697v1`):
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2108.07697v1`), Subsection 3.1
+- `main.tex` (`arXiv:2108.07697v2`), Subsection 3.1
   (lines 197--238, Theorem ``) and Subsection 3.2 (lines 240--263,
   Theorem ``).
 

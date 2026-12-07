@@ -12,7 +12,9 @@ module
 
 public import PaperLib.Probability.FreeProbability.STransform
 public import PaperLib.Probability.SpikedSampleCovariance.MarchenkoPastur
+public import PaperLib.Probability.SpikedSampleCovariance.MarchenkoPasturProof
 public import Papers.arxiv_2107_01352.Estimators
+public import Papers.arxiv_2107_01352.SandwichModel
 public import Papers.arxiv_2107_01352.Transforms
 
 import Mathlib.Tactic.FieldSimp
@@ -30,32 +32,45 @@ Z. Burda and A. Jarosz, *"Cleaning large-dimensional covariance matrices for cor
 
 ## Main declarations
 
-* Appendix A (``): `sSeries_freePoisson_wishart`, `sSeries_rect_formal`,
+* Appendix A (Eq. (64)): `sSeries_freePoisson_wishart`, `sSeries_rect_formal`,
   `sSeries_sandwich_appendixA`, `sSeries_sandwich_appendixA_of_rect`.
-* Analytic Marchenko--Pastur & subordination (``--``):
+* Analytic Marchenko--Pastur & subordination (Eq. (38)--Eq. (40)):
   `hasCompactNonzeroMean_marchenkoPasturMeasure`, `eventually_sTransform_marchenkoPasturMeasure`,
   `mpSubordZ`, `mp_scalar_one_iff_subordZ`, `scalarMTransform_mpSubordZ_of_mp_scalar_one`,
   `eventually_scalarMTransform_mpSubordZ_of_sTransform_eq`, `mpSubord_iff_paulSilverstein`,
   `silverstein_single_eq_of_paulSilverstein`.
-* Isotropic specialization & bulk density (``): `isotropic_mp_quadratic_iff`,
+* Isotropic specialization & bulk density (Eq. (41)): `isotropic_mp_quadratic_iff`,
   `isotropic_mp_quadratic_erratum_counterexample`, `mpBoundaryM`,
   `sokhotski_mpBoundaryM_eq_marchenkoPasturDensity`.
-* Matrix generalized Marchenko--Pastur (``, ``):
+* Matrix generalized Marchenko--Pastur (Eq. (42), Eq. (46)):
   `finiteMTransform_eq_of_matrixMTransform_eq`, `mpDetResolvent`,
   `matrixResolvent_eq_mpDetResolvent`, `dotProduct_star_mpDetResolvent_mulVec`,
-  `dotProduct_star_matrixResolvent_of_matrixMTransform_eq`.
+  `dotProduct_star_matrixResolvent_of_matrixMTransform_eq`, `exists_matrixMTransform_eq_witness`.
+* Uncorrelated finite-$N$ random-matrix bridge ($A = \mathbb{I}_T$):
+  `sampleEstimator_sandwichData_one`, `scalarMTransform_generalizedMarchenkoPasturMeasure_subord`,
+  `sandwichData_one_tendsto_ae_generalizedMarchenkoPastur`,
+  `tendsto_integral_finiteMTransform_sandwichData_one`.
 
 ## Source correspondence
 
 Corresponds to `main.tex` (`arXiv:2107.01352`), Section III.D
-(lines 282–323), Section IV.A (``, lines 344–347), and Appendix A (lines 677–699).
+(lines 282–323), Section IV.A (Eq. (46), lines 344–347), and Appendix A (lines 677–699).
 
 ## Formalization Notes
 
 * Section III.D, line 310 (`arXiv:2107.01352`): prints $q m^2 + m (1 + q - z^2) + 1 = 0$ with
   $z^2$ instead of $z$. Substituting $Z = z / (1 + q m)$ into $m_C(Z) = 1 / (Z - 1)$ yields
-  $q m^2 + m (1 + q - z) + 1 = 0$, recovering `` (`isotropic_mp_quadratic_iff`,
+  $q m^2 + m (1 + q - z) + 1 = 0$, recovering Eq. (41) (`isotropic_mp_quadratic_iff`,
   `isotropic_mp_quadratic_erratum_counterexample`).
+* Cited random-matrix assumptions (`[V, BJW, BBP, JNPWZ]`): for uncorrelated samples
+  ($A = \mathbb{I}_T$), `sandwichData_one_tendsto_ae_generalizedMarchenkoPastur` and
+  `scalarMTransform_generalizedMarchenkoPasturMeasure_subord` derive almost-sure bulk spectral
+  convergence and the scalar generalized Marchenko--Pastur subordination equation directly from
+  finite-$N$ random sandwich matrices via `PaperLib`'s Silverstein resolvent proof. For general
+  correlated samples ($A \neq \mathbb{I}_T$), asymptotic freeness and the matrix deterministic
+  equivalent $M_E(z) = M_C(Z)$ are cited rather than proved in `main.tex` and accordingly enter as
+  explicit hypotheses in `sSeries_sandwich_appendixA_of_rect` and
+  `dotProduct_star_matrixResolvent_of_matrixMTransform_eq`.
 -/
 
 public section
@@ -63,7 +78,8 @@ public section
 noncomputable section
 
 open Complex Filter Finset MeasureTheory ProbabilityTheory Set
-open scoped ComplexConjugate ENNReal InnerProductSpace Matrix NNReal PowerSeries Real Topology
+open scoped ComplexConjugate ENNReal InnerProductSpace Matrix MatrixOrder NNReal PowerSeries Real
+  Topology
 
 namespace Papers.arxiv_2107_01352
 
@@ -326,7 +342,10 @@ theorem eventually_sTransform_marchenkoPasturMeasure {q : ℝ} (hq : 0 < q) :
     (by fun_prop : ContinuousAt (fun w : ℂ ↦ 1 + (q : ℂ) * w) 0).eventually_ne (by simp)
   filter_upwards [eventually_chiTransform_marchenkoPasturMeasure hq, h1w, h1qw] with w hχ hw1 hqw
   by_cases hw0 : w = 0
-  · subst hw0; simp [sTransform_zero, measureMoment_one_marchenkoPasturMeasure hq.le]
+  · subst hw0
+    rw [sTransform_zero (hasCompactNonzeroMean_marchenkoPasturMeasure hq),
+      measureMoment_one_marchenkoPasturMeasure hq.le]
+    simp
   · rw [sTransform_of_ne_zero _ hw0, hχ]; field_simp [hw0, hw1, hqw]
 
 /-! ### 2. Subordination Variable, Equivalences, and Paul--Silverstein Coupled System -/
@@ -411,7 +430,7 @@ private lemma eventually_ne_zero_of_hasStrictDerivAt {f : ℂ → ℂ} {d : ℂ}
   exact hu (by rw [hfu, mul_zero])
 
 /-- **Unconditional germ derivation of the scalar generalized Marchenko--Pastur equation**
-(`` from ``): for compactly supported probability
+(Eq. (39) from Eq. (38)): for compactly supported probability
 measures $\rho_E, \rho_C$ with nonzero first moments (`HasCompactNonzeroMean`) and $q \neq 0$, the
 germs of $\chi_{\rho_E}$ and $\chi_{\rho_C}$ near $0$ automatically discharge inversion, so the
 $S$-transform product law near $0$ implies $m_E(z) = m_C(Z(z))$ for $z = u^{-1}$ near $\infty$. -/
@@ -436,13 +455,13 @@ theorem eventually_scalarMTransform_mpSubordZ_of_sTransform_eq {ρ_E ρ_C ρ_A :
       (gt_mem_nhds (by simp))
   have hw_ballC : ∀ᶠ w in 𝓝 (0 : ℂ), ‖chiTransform ρ_C w‖ * R_C < 1 :=
     ((continuous_norm.continuousAt.comp hcont_chiC).mul continuousAt_const).eventually
-      (gt_mem_nhds (by simp [chiTransform_zero]))
+      (gt_mem_nhds (by simp [chiTransform_zero hρ_C]))
   have hm_ne_neg1 : ∀ᶠ w in 𝓝 (0 : ℂ), w ≠ -1 :=
     continuousAt_id.eventually_ne (by norm_num)
   have hqm_ne_neg1 : ∀ᶠ w in 𝓝 (0 : ℂ), (q : ℂ) * w ≠ -1 :=
     (continuousAt_const.mul continuousAt_id).eventually_ne (by simp)
   have hchiC_ne0 : ∀ᶠ w in 𝓝[≠] (0 : ℂ), chiTransform ρ_C w ≠ 0 :=
-    eventually_ne_zero_of_hasStrictDerivAt hderiv_chiC (chiTransform_zero ρ_C)
+    eventually_ne_zero_of_hasStrictDerivAt hderiv_chiC (chiTransform_zero hρ_C)
       (inv_ne_zero (Complex.ofReal_ne_zero.mpr hm1_C))
   have hmC_inv : ∀ᶠ w in 𝓝[≠] (0 : ℂ), scalarMTransform ρ_C (chiTransform ρ_C w)⁻¹ = w := by
     filter_upwards [hchiC_ne0,
@@ -757,7 +776,7 @@ theorem sokhotski_mpBoundaryM_eq_marchenkoPasturDensity {q lam : ℝ} (hq : 0 < 
 /-! ### 4. Matrix Generalized Marchenko--Pastur Equation and Resolvent Quadratic Form -/
 
 /-- Taking normalized trace of the matrix generalized Marchenko--Pastur equation
-$M_E(z) = M_C(Z)$ (``) recovers $m_E(z) = m_C(Z)$ (`main.tex` line 322). -/
+$M_E(z) = M_C(Z)$ (Eq. (42)) recovers $m_E(z) = m_C(Z)$ (`main.tex` line 322). -/
 theorem finiteMTransform_eq_of_matrixMTransform_eq {N : ℕ} {E C : Matrix (Fin N) (Fin N) ℂ}
     {z Z : ℂ} (hM : matrixMTransform E z = matrixMTransform C Z) :
     finiteMTransform E z = finiteMTransform C Z := by
@@ -799,7 +818,7 @@ theorem dotProduct_star_mpDetResolvent_mulVec {N : ℕ} {C : Matrix (Fin N) (Fin
   rw [mpDetResolvent_def, Matrix.smul_mulVec, dotProduct_smul,
     dotProduct_star_matrixResolvent_mulVec_of_mulVec_eq_smul hv hnorm hZc hu, smul_eq_mul]
 
-/-- Population eigenvector resolvent identity (``, `main.tex` line 346):
+/-- Population eigenvector resolvent identity (Eq. (46), `main.tex` line 346):
 when $M_E(z) = M_C(Z)$ and $z \neq 0$,
 $\langle v | G_E(z) | v \rangle = \frac{Z}{z} \langle v | G_C(Z) | v \rangle =
 \frac{Z}{z} (Z - c)^{-1}$. -/
@@ -814,6 +833,269 @@ theorem dotProduct_star_matrixResolvent_of_matrixMTransform_eq {N : ℕ}
   rw [matrixResolvent_eq_mpDetResolvent hz hM]
   refine ⟨?_, dotProduct_star_mpDetResolvent_mulVec hv hnorm hZc hu⟩
   rw [mpDetResolvent_def, Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul]
+
+/-! ### 5. Uncorrelated Finite-N Random-Matrix Bridge ($A = \mathbb{I}_T$) and Witness -/
+
+/-- Uncorrelated-sample ($A = \mathbb{I}_T$) sandwich estimator specialization:
+`sampleEstimator (sandwichData C 1 X)` equals `Matrix.anisotropicSampleCovariance C X`. -/
+theorem sampleEstimator_sandwichData_one {N T : ℕ} (C : Matrix (Fin N) (Fin N) ℝ)
+    (X : Matrix (Fin N) (Fin T) ℝ) :
+    sampleEstimator (sandwichData C (1 : Matrix (Fin T) (Fin T) ℝ) X) =
+      Matrix.anisotropicSampleCovariance C X := by
+  rw [sampleEstimator_sandwichData C Matrix.PosSemidef.one X, Matrix.mul_one,
+    Matrix.anisotropicSampleCovariance_def, ← sampleEstimator_eq_sampleCovariance,
+    sampleEstimator_def, Matrix.mul_smul, Matrix.smul_mul]
+  simp only [Matrix.mul_assoc]
+
+private lemma scalarMTransform_eq_neg_add_mul_resolventTransform (μ : Measure ℝ) {z : ℂ} :
+    scalarMTransform μ z = -(z * MeasureTheory.resolventTransform μ z + 1) := by
+  have hst : stieltjesTransform μ z = -MeasureTheory.resolventTransform μ z := by
+    rw [stieltjesTransform_eq_integral, MeasureTheory.resolventTransform_apply, ← integral_neg]
+    refine integral_congr_ae (ae_of_all _ fun x ↦ ?_)
+    simp [resolvent, Ring.inverse_eq_inv', Complex.coe_algebraMap, ← inv_neg, neg_sub]
+  rw [scalarMTransform_def, hst]; ring
+
+/-- **Unconditional scalar generalized Marchenko--Pastur subordination** ($A = \mathbb{I}_T$,
+Eq. (39)--Eq. (40)): for any `0 < q`, any compactly supported nonnegative probability measure `H`,
+and any `z ∈ ℂ⁺`, setting `m := scalarMTransform (generalizedMarchenkoPasturMeasure q H) z` gives
+`1 + q * m ≠ 0`, `0 < (z / (1 + q * m)).im`, and `m = scalarMTransform H (z / (1 + q * m))`. -/
+theorem scalarMTransform_generalizedMarchenkoPasturMeasure_subord {q : ℝ} (hq : 0 < q)
+    {H : Measure ℝ} (hH : ProbabilityTheory.IsCompactNonnegProbMeasure H) {z : ℂ}
+    (hz : 0 < z.im) :
+    let m : ℂ := scalarMTransform (ProbabilityTheory.generalizedMarchenkoPasturMeasure q H) z
+    1 + (q : ℂ) * m ≠ 0 ∧
+      0 < (z / (1 + (q : ℂ) * m)).im ∧
+      m = scalarMTransform H (z / (1 + (q : ℂ) * m)) := by
+  have _ : IsProbabilityMeasure H := hH.isProbabilityMeasure
+  have _ : IsProbabilityMeasure (ProbabilityTheory.generalizedMarchenkoPasturMeasure q H) :=
+    (ProbabilityTheory.isCompactNonnegProbMeasure_generalizedMarchenkoPasturMeasure hq hH
+      ).isProbabilityMeasure
+  intro m
+  set v : ℂ := ProbabilityTheory.generalizedCompanionMPStieltjes q H z
+  have hv_im : 0 < v.im :=
+    ProbabilityTheory.im_generalizedCompanionMPStieltjes_pos hq.le hH hz
+  have hv0 : v ≠ 0 := fun h ↦ hv_im.ne' (by simp [h])
+  have hz0 : z ≠ 0 := fun h ↦ hz.ne' (by simp [h])
+  have hqc : (q : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hq.ne'
+  have hrel : v = (q : ℂ) * MeasureTheory.resolventTransform
+      (ProbabilityTheory.generalizedMarchenkoPasturMeasure q H) z + ((q : ℂ) - 1) / z := by
+    dsimp only [v]
+    rw [← ProbabilityTheory.resolventTransform_generalizedCompanionMPMeasure hq.le hH hz]
+    exact ProbabilityTheory.resolventTransform_generalizedCompanionMPMeasure_eq_add_div hq hH hz
+  have hm_rel : m = -(z * MeasureTheory.resolventTransform
+      (ProbabilityTheory.generalizedMarchenkoPasturMeasure q H) z + 1) :=
+    scalarMTransform_eq_neg_add_mul_resolventTransform _
+  have hzv : z * v = -(1 + (q : ℂ) * m) := by
+    rw [hm_rel, hrel]
+    field_simp [hz0]
+    ring
+  have h1qm : 1 + (q : ℂ) * m ≠ 0 := by
+    rw [show 1 + (q : ℂ) * m = -(z * v) by rw [hzv, neg_neg]]
+    exact neg_ne_zero.mpr (mul_ne_zero hz0 hv0)
+  have hZ_eq : z / (1 + (q : ℂ) * m) = -v⁻¹ := by
+    rw [show 1 + (q : ℂ) * m = -(z * v) by rw [hzv, neg_neg]]
+    field_simp [hz0, hv0]
+  have hZ_im : 0 < (z / (1 + (q : ℂ) * m)).im := by
+    simp only [hZ_eq, neg_im, Complex.inv_im, neg_div, neg_neg]
+    exact div_pos hv_im (Complex.normSq_pos.mpr hv0)
+  refine ⟨h1qm, hZ_im, ?_⟩
+  have hsilv := ProbabilityTheory.neg_inv_generalizedCompanionMPStieltjes_eq hq.le hH hz
+  change -v⁻¹ = z - (q : ℂ) * ∫ t : ℝ, (t : ℂ) / (1 + (t : ℂ) * v) ∂H at hsilv
+  have hZ_sub_ne : ∀ t : ℝ, -v⁻¹ - (t : ℂ) ≠ 0 := fun t h0 ↦ by
+    have him := congrArg Complex.im h0
+    rw [← hZ_eq] at him
+    simp only [sub_im, ofReal_im, sub_zero, zero_im] at him
+    exact hZ_im.ne' him
+  have hqm_eq : (q : ℂ) * m =
+      (q : ℂ) * ∫ t : ℝ, (t : ℂ) / (z / (1 + (q : ℂ) * m) - (t : ℂ)) ∂H := by
+    have hvmul : -1 = z * v - (q : ℂ) * ∫ t : ℝ, v * ((t : ℂ) / (1 + (t : ℂ) * v)) ∂H := by
+      have h1 := congrArg (v * ·) hsilv
+      rw [mul_neg, mul_inv_cancel₀ hv0, mul_sub, mul_comm v z,
+        mul_left_comm v (q : ℂ), ← integral_const_mul] at h1
+      exact h1
+    have hqint : (q : ℂ) * m =
+        (q : ℂ) * ∫ t : ℝ, -(v * ((t : ℂ) / (1 + (t : ℂ) * v))) ∂H := by
+      have hzv1 : z * v + 1 = (q : ℂ) * ∫ t : ℝ, v * ((t : ℂ) / (1 + (t : ℂ) * v)) ∂H := by
+        rw [show z * v + 1 = (z * v - -1) by ring, hvmul]; ring
+      rw [integral_neg, mul_neg, ← hzv1, hzv]; ring
+    nth_rw 1 [hqint]
+    congr 1
+    refine integral_congr_ae (ae_of_all _ fun t ↦ ?_)
+    have h1tv : 1 + (t : ℂ) * v ≠ 0 := fun h0 ↦ by
+      by_cases ht : t = 0
+      · simp [ht] at h0
+      · exact mul_ne_zero ht hv_im.ne' (by simpa using congrArg Complex.im h0)
+    have hZt := hZ_sub_ne t
+    rw [hZ_eq]
+    field_simp [hv0, h1tv, hZt]
+    rw [show (-1 - v * (t : ℂ)) = -(1 + v * (t : ℂ)) by ring, div_neg]
+  rw [scalarMTransform_eq_integral H hZ_im.ne']
+  exact mul_left_cancel₀ hqc hqm_eq
+
+/-- **Almost-sure bulk spectral convergence for the $A = \mathbb{I}_T$ random sandwich model**:
+for any Marchenko--Pastur schedule `p n q` with `∑_k (n k)⁻² < ∞`, standardized fourth-moment
+noise `X k`, and bounded PSD population matrices `C k` whose empirical spectral measures converge
+weakly to `H`, the empirical spectral measure of `sampleEstimator (sandwichData (C k) 1 (X k ω))`
+converges almost surely weakly to `generalizedMarchenkoPasturMeasure q H`. -/
+theorem sandwichData_one_tendsto_ae_generalizedMarchenkoPastur
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {p n : ℕ → ℕ} [∀ k, Nonempty (Fin (p k))] {q M₄ : ℝ}
+    (hS : ProbabilityTheory.IsMarchenkoPasturSchedule p n q)
+    (hsum : Summable (fun k : ℕ ↦ ((n k : ℝ) ^ 2)⁻¹)) (hM₄ : 0 < M₄)
+    {C : ∀ k, Matrix (Fin (p k)) (Fin (p k)) ℝ} {H : Measure ℝ}
+    (hH : ProbabilityTheory.IsCompactNonnegProbMeasure H)
+    {R : ℝ} (hR : 0 ≤ R)
+    (hC_bound : open scoped Matrix.Norms.L2Operator in ∀ᶠ k in atTop, ‖C k‖ ≤ R)
+    (hpsd : ∀ k, (C k).PosSemidef)
+    (hspec : Tendsto (fun k ↦ (C k).spectralMeasure (hpsd k).isHermitian)
+      atTop (𝓝 ⟨H, hH.isProbabilityMeasure⟩))
+    {X : ∀ k, Ω → Matrix (Fin (p k)) (Fin (n k)) ℝ}
+    (hX : ∀ k, ProbabilityTheory.IsStandardizedFourthMomentMatrix (X k) P M₄) :
+    ∀ᵐ ω ∂P, Tendsto
+      (fun k ↦ (sampleEstimator (sandwichData (C k) 1 (X k ω))).spectralMeasure
+        (isHermitian_sampleEstimator _))
+      atTop
+      (𝓝 ⟨ProbabilityTheory.generalizedMarchenkoPasturMeasure q H,
+        (ProbabilityTheory.isCompactNonnegProbMeasure_generalizedMarchenkoPasturMeasure
+          hS.aspectRatio_pos hH).isProbabilityMeasure⟩) := by
+  have hmp :=
+    anisotropic_sampleCovariance_tendsto_ae_generalizedMarchenkoPastur_of_posSemidef
+      hS hsum hM₄ hH hR hC_bound hpsd hspec hX
+  filter_upwards [hmp] with ω hω
+  simpa only [sampleEstimator_sandwichData_one] using hω
+
+/-- **Expected finite-$N$ $M$-transform convergence for the $A = \mathbb{I}_T$ random sandwich
+model**: under the same population and standardized fourth-moment noise assumptions, at every
+`z ∈ ℂ⁺`, `𝔼[m_E(z)] → scalarMTransform (generalizedMarchenkoPasturMeasure q H) z`. -/
+theorem tendsto_integral_finiteMTransform_sandwichData_one
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {p n : ℕ → ℕ} [∀ k, Nonempty (Fin (p k))] {q M₄ : ℝ}
+    (hS : ProbabilityTheory.IsMarchenkoPasturSchedule p n q) (hM₄ : 0 < M₄)
+    {C : ∀ k, Matrix (Fin (p k)) (Fin (p k)) ℝ} {H : Measure ℝ}
+    (hH : ProbabilityTheory.IsCompactNonnegProbMeasure H)
+    {R : ℝ} (hR : 0 ≤ R)
+    (hC_bound : open scoped Matrix.Norms.L2Operator in ∀ᶠ k in atTop, ‖C k‖ ≤ R)
+    (hpsd : ∀ k, (C k).PosSemidef)
+    (hspec : Tendsto (fun k ↦ (C k).spectralMeasure (hpsd k).isHermitian)
+      atTop (𝓝 ⟨H, hH.isProbabilityMeasure⟩))
+    {X : ∀ k, Ω → Matrix (Fin (p k)) (Fin (n k)) ℝ}
+    (hX : ∀ k, ProbabilityTheory.IsStandardizedFourthMomentMatrix (X k) P M₄)
+    {z : ℂ} (hz : 0 < z.im) :
+    Tendsto
+      (fun k ↦ ∫ ω, finiteMTransform
+        ((sampleEstimator (sandwichData (C k) 1 (X k ω))).map Complex.ofReal) z ∂P)
+      atTop
+      (𝓝 (scalarMTransform (ProbabilityTheory.generalizedMarchenkoPasturMeasure q H) z)) := by
+  have _ : IsProbabilityMeasure (ProbabilityTheory.generalizedMarchenkoPasturMeasure q H) :=
+    (ProbabilityTheory.isCompactNonnegProbMeasure_generalizedMarchenkoPasturMeasure
+      hS.aspectRatio_pos hH).isProbabilityMeasure
+  have hres :=
+    ProbabilityTheory.tendsto_integral_resolventTransform_anisotropicSampleCovariance
+      hS hM₄ hH hR hC_bound hpsd hspec hX hz
+  have htend : Tendsto
+      (fun k ↦ -(z * (∫ ω, MeasureTheory.resolventTransform
+          ((Matrix.anisotropicSampleCovariance (C k) (X k ω)).spectralMeasure
+            (Matrix.isHermitian_anisotropicSampleCovariance (C k) (X k ω)) : Measure ℝ) z ∂P) +
+        1))
+      atTop
+      (𝓝 (scalarMTransform (ProbabilityTheory.generalizedMarchenkoPasturMeasure q H) z)) := by
+    rw [scalarMTransform_eq_neg_add_mul_resolventTransform _]
+    exact ((hres.const_mul z).add_const 1).neg
+  refine htend.congr fun k ↦ ?_
+  have _ : NeZero (p k) := ⟨Fin.pos_iff_nonempty.mpr (‹∀ k, Nonempty (Fin (p k))› k) |>.ne'⟩
+  have hr_eq : (fun ω ↦ MeasureTheory.resolventTransform
+        ((Matrix.anisotropicSampleCovariance (C k) (X k ω)).spectralMeasure
+          (Matrix.isHermitian_anisotropicSampleCovariance (C k) (X k ω)) : Measure ℝ) z) =
+      fun ω ↦ ProbabilityTheory.stieltjesOfCols ((CFC.sqrt (C k)).map Complex.ofReal) z
+        (fun j i ↦ X k ω i j) := funext fun ω ↦
+    ProbabilityTheory.resolventTransform_anisotropicSampleCovariance_eq_stieltjesOfCols
+      (C k) (X k ω) hz.ne'
+  have hr_int : Integrable (fun ω ↦ MeasureTheory.resolventTransform
+      ((Matrix.anisotropicSampleCovariance (C k) (X k ω)).spectralMeasure
+        (Matrix.isHermitian_anisotropicSampleCovariance (C k) (X k ω)) : Measure ℝ) z) P := by
+    rw [hr_eq]
+    have hmeas : AEStronglyMeasurable (fun ω ↦ ProbabilityTheory.stieltjesOfCols
+        ((CFC.sqrt (C k)).map Complex.ofReal) z (fun j i ↦ X k ω i j)) P :=
+      ((ProbabilityTheory.measurable_stieltjesOfCols _ z).comp_aemeasurable
+        (ProbabilityTheory.aemeasurable_cols (hX k))).aestronglyMeasurable
+    exact (integrable_const z.im⁻¹).mono' hmeas
+      (.of_forall fun ω ↦ ProbabilityTheory.norm_stieltjesOfCols_le _ hz _)
+  have h1 : (1 : ℂ) = ∫ _ : Ω, (1 : ℂ) ∂P := by rw [integral_const, probReal_univ, one_smul]
+  rw [← integral_const_mul, h1, ← integral_add (hr_int.const_mul z) (integrable_const 1),
+    ← integral_neg]
+  refine integral_congr_ae (ae_of_all _ fun ω ↦ ?_)
+  dsimp only
+  have hspec_eq :
+      (sampleEstimator (sandwichData (C k) 1 (X k ω))).spectralMeasure
+          (isHermitian_sampleEstimator _) =
+        (Matrix.anisotropicSampleCovariance (C k) (X k ω)).spectralMeasure
+          (Matrix.isHermitian_anisotropicSampleCovariance (C k) (X k ω)) := by
+    simp only [sampleEstimator_sandwichData_one]
+  rw [finiteMTransform_map_ofReal_eq_scalarMTransform (isHermitian_sampleEstimator _) hz.ne',
+    hspec_eq, scalarMTransform_eq_neg_add_mul_resolventTransform _]
+
+/-- Non-vacuity witness for the matrix generalized Marchenko--Pastur equation
+`matrixMTransform E z = matrixMTransform C Z` on nontrivial `2 × 2` Hermitian matrices with
+distinct eigenvalues, `E ≠ C`, `z ≠ Z`, `Im z ≠ 0`, and `Im Z ≠ 0`, also discharging all
+hypotheses of `dotProduct_star_matrixResolvent_of_matrixMTransform_eq`. -/
+theorem exists_matrixMTransform_eq_witness :
+    ∃ (E C : Matrix (Fin 2) (Fin 2) ℂ) (v : Fin 2 → ℂ) (c z Z : ℂ),
+      E ≠ C ∧ z ≠ Z ∧ z.im ≠ 0 ∧ Z.im ≠ 0 ∧ z ≠ 0 ∧
+      matrixMTransform E z = matrixMTransform C Z ∧
+      C *ᵥ v = c • v ∧ dotProduct (star v) v = 1 ∧ Z ≠ c ∧
+      IsUnit (Z • (1 : Matrix (Fin 2) (Fin 2) ℂ) - C) := by
+  let C : Matrix (Fin 2) (Fin 2) ℂ := Matrix.diagonal ![1, 3]
+  let E : Matrix (Fin 2) (Fin 2) ℂ := Matrix.diagonal ![2, 6]
+  let v : Fin 2 → ℂ := ![1, 0]
+  let z : ℂ := 4 * Complex.I
+  let Z : ℂ := 2 * Complex.I
+  have hEC : E ≠ C := fun h ↦ by
+    have h0 := congr_fun (congr_fun h 0) 0
+    simp [E, C] at h0
+  have hzZ : z ≠ Z := fun h ↦ by
+    have him := congrArg Complex.im h
+    simp [z, Z] at him
+  have hz_im : z.im ≠ 0 := by simp [z]
+  have hZ_im : Z.im ≠ 0 := by simp [Z]
+  have hz0 : z ≠ 0 := fun h ↦ hz_im (by simp [h])
+  have hZc : Z ≠ (1 : ℂ) := fun h ↦ hZ_im (by simp [h])
+  have hZ3 : Z - 3 ≠ 0 := fun h ↦ hZ_im (by simpa using congrArg Complex.im h)
+  have hZ1 : Z - 1 ≠ 0 := sub_ne_zero.mpr hZc
+  have hz2 : z - 2 ≠ 0 := fun h ↦ hz_im (by simpa using congrArg Complex.im h)
+  have hz6 : z - 6 ≠ 0 := fun h ↦ hz_im (by simpa using congrArg Complex.im h)
+  have hZE : matrixMTransform E z = matrixMTransform C Z := by
+    have hresE : matrixResolvent E z = Matrix.diagonal ![(z - 2)⁻¹, (z - 6)⁻¹] := by
+      have hsubE : z • (1 : Matrix (Fin 2) (Fin 2) ℂ) - E = Matrix.diagonal ![z - 2, z - 6] := by
+        ext i j; fin_cases i <;> fin_cases j <;> simp [E, z]
+      rw [matrixResolvent_def]
+      refine Matrix.inv_eq_right_inv ?_
+      rw [hsubE, Matrix.diagonal_mul_diagonal]
+      ext i j; fin_cases i <;> fin_cases j <;> simp [hz2, hz6]
+    have hresC : matrixResolvent C Z = Matrix.diagonal ![(Z - 1)⁻¹, (Z - 3)⁻¹] := by
+      have hsubC : Z • (1 : Matrix (Fin 2) (Fin 2) ℂ) - C = Matrix.diagonal ![Z - 1, Z - 3] := by
+        ext i j; fin_cases i <;> fin_cases j <;> simp [C, Z]
+      rw [matrixResolvent_def]
+      refine Matrix.inv_eq_right_inv ?_
+      rw [hsubC, Matrix.diagonal_mul_diagonal]
+      ext i j; fin_cases i <;> fin_cases j <;> simp [hZ1, hZ3]
+    have h00 : z * (z - 2)⁻¹ = Z * (Z - 1)⁻¹ := by
+      simp only [z, Z]
+      rw [show (4 * I - 2 : ℂ) = 2 * (2 * I - 1) by ring, mul_inv]; ring
+    have h11 : z * (z - 6)⁻¹ = Z * (Z - 3)⁻¹ := by
+      simp only [z, Z]
+      rw [show (4 * I - 6 : ℂ) = 2 * (2 * I - 3) by ring, mul_inv]; ring
+    rw [matrixMTransform_def, matrixMTransform_def, hresE, hresC]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [h00, h11]
+  have hCv : C *ᵥ v = (1 : ℂ) • v := by
+    ext i; fin_cases i <;> simp [C, v, Matrix.mulVec, dotProduct]
+  have hv_norm : dotProduct (star v) v = 1 := by
+    simp [v, dotProduct]
+  have hu : IsUnit (Z • (1 : Matrix (Fin 2) (Fin 2) ℂ) - C) := by
+    have hsubC : Z • (1 : Matrix (Fin 2) (Fin 2) ℂ) - C = Matrix.diagonal ![Z - 1, Z - 3] := by
+      ext i j; fin_cases i <;> fin_cases j <;> simp [C, Z]
+    rw [hsubC, Matrix.isUnit_iff_isUnit_det, Matrix.det_diagonal]
+    simpa [Fin.prod_univ_two] using (Ne.isUnit hZ1).mul (Ne.isUnit hZ3)
+  exact ⟨E, C, v, 1, z, Z, hEC, hzZ, hz_im, hZ_im, hz0, hZE, hCv, hv_norm, hZc, hu⟩
 
 end Papers.arxiv_2107_01352
 end

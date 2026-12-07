@@ -1,5 +1,7 @@
 # The Singularities for a Periodic Transport Equation (`arXiv:2108.11741v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Yong Zhang, Fei Xu, and Fengquan Li**, *"The singularities for a periodic transport equation"* (`arXiv:2108.11741v1`), analyzing local well-posedness and finite-time singularity formation for the one-dimensional periodic nonlocal transport equation with fractional dissipation
 $$
 u_t - (H u)_x u_x + \kappa \Lambda^\alpha u = 0, \qquad x \in (-\pi, \pi], \quad t > 0,

@@ -20,7 +20,7 @@ public import Mathlib.Algebra.MvPolynomial.Eval
 This module sets up the polynomial-Gaussian function space `P(z, \bar z) \Psi_0(z)` for arbitrary
 polynomial potentials `F(\bar z)` and complex parameters `a` with `0 < a.re`, proves full
 bilinearity of `polarBilinear` on this space, and computes the exact norms and orthogonality
-relations for all eigenstates `\Psi_{n,0}` (Section 3.1 of `arXiv:2111.01617v1`).
+relations for all eigenstates `\Psi_{n,0}` (Section 3.1 of `arXiv:2111.01617v3`).
 
 ## Main declarations
 

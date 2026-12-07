@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dominik Kirst, Dominique Larchey-Wendling,
    "Trakhtenbrot's Theorem in Coq: Finite Model Theory through the Constructive Lens",
-   arXiv:2104.14445 (v1), https://arxiv.org/abs/2104.14445, DOI:
+   arXiv:2104.14445 (v5), https://arxiv.org/abs/2104.14445, DOI:
    https://doi.org/10.46298/lmcs-18(2:17)2022. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -16,7 +16,7 @@ public import «Papers».arxiv_2104_14445.Defs
 /-!
 # Equality-Free Constructive First-Order Logic
 
-This module formalizes Section 2.4 of Kirst and Larchey-Wendling (`arXiv:2104.14445v1`):
+This module formalizes Section 2.4 of Kirst and Larchey-Wendling (`arXiv:2104.14445v5`):
 first-order signatures `S = (Funcs; Preds)`, unscoped de Bruijn terms and formulas with primitive
 connectives (`⊥`, `→`, `∧`, `∨`) and quantifiers (`∀`, `∃`), free variables and symbol lists,
 Tarski-style semantics, decidability of satisfaction in finite decidable models (Fact 2.11),

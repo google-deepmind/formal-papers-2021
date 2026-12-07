@@ -12,6 +12,7 @@ module
 
 public import Papers.arxiv_2111_06431.BeamOperator
 
+import Papers.arxiv_2111_06431.BeamRegularity
 import Papers.arxiv_2111_06431.BeamWeightedHardy
 import Papers.arxiv_2111_06431.ContradictionEstimates
 import Papers.arxiv_2111_06431.FixedFreqInterface
@@ -19,10 +20,10 @@ import Papers.arxiv_2111_06431.InterfaceEstimates
 import Papers.arxiv_2111_06431.RightHeadBound
 
 /-!
-# Fixed-Frequency Imaginary-Axis Resolvent Lower Bound (`\label{PSBKV}`)
+# Fixed-Frequency Imaginary-Axis Resolvent Lower Bound (Section 4)
 
 This module proves the fixed-frequency imaginary-axis resolvent lower bound
-`‖U‖_ℋ ≤ K ‖(i ω₀ I - 𝒜) U‖_ℋ` for every `ω₀ > 0` (`\label{PSBKV}`) in Fathi Hassine,
+`‖U‖_ℋ ≤ K ‖(i ω₀ I - 𝒜) U‖_ℋ` for every `ω₀ > 0` (Section 4) in Fathi Hassine,
 *Stabilization for Euler-Bernoulli beam equation with a local degenerated Kelvin-Voigt damping*
 (`arXiv:2111.06431v1`, `Beam_KV.tex`).
 
@@ -33,8 +34,7 @@ This module proves the fixed-frequency imaginary-axis resolvent lower bound
 
 ## Source correspondence
 
-* `Beam_KV.tex` (`arXiv:2111.06431v1`, Section 4 `\label{PSBKV}`,
-  `\eqref{PSBKV3}`–`\eqref{PSBKV73}`).
+* `Beam_KV.tex` (`arXiv:2111.06431v1`, Section 4, `(4.1)`–`(4.39)`).
 
 ## Formalization notes
 
@@ -145,7 +145,7 @@ private lemma integral_Ioo_neg_one_one_three_parts' {f : ℝ → ℝ}
 
 end Helpers
 
-/-! ### Section 1: Fixed-frequency resolvent lower bound (`\label{PSBKV}`) -/
+/-! ### Section 1: Fixed-frequency resolvent lower bound (Section 4) -/
 
 section FixedFreqBound
 

@@ -25,9 +25,8 @@ import TauCeti.GroupTheory.PresentedGroup
 /-!
 # Section 3 (Part 2B): Families Free for Substitutions into Arbitrary Presentations
 
-Formalizes conditions `(F1)`–`(F3)` (`\label{it:F1}`, `\label{it:F2}`, `\label{it:F3}`,
-L1409–1421), Theorem 3.14 (`\label{thm:FreeInAny}`, L1430–1528), and Corollary 3.15
-(`\label{cor:ourMakanin1}`, L1532–1545) of Gray and Ruškuc, *On groups of units of special and
+Formalizes conditions `(F1)`–`(F3)` (L1409–1421), Theorem 3.14 (L1430–1528), and Corollary 3.15
+(L1532–1545) of Gray and Ruškuc, *On groups of units of special and
 one-relator inverse monoids* (`arXiv:2103.02995v2`), under standard Lean axioms.
 
 ## Main declarations
@@ -57,14 +56,14 @@ one-relator inverse monoids* (`arXiv:2103.02995v2`), under standard Lean axioms.
 
 ## Source correspondence
 
-- Conditions `(F1)` (`\label{it:F1}`, L1412–1414), `(F2)` (`\label{it:F2}`, L1416–1417), and
-  `(F3)` (`\label{it:F3}`, L1419–1420) in `main.tex` (with
+- Conditions `(F1)` (L1412–1414), `(F2)` (L1416–1417), and
+  `(F3)` (L1419–1420) in `main.tex` (with
   nontriviality `p i ≠ 1` in `(F1)`/`(F2)`, matching `{p_i}` being a free basis and Magnus–Karrass–
   Solitar Corollary 4.4.11 at L1468).
-- Theorem 3.14 (`\label{thm:FreeInAny}`, L1430–1528) and equations `\eqref{eq:FIA1}` (L1443–1444),
-  `\eqref{eq:FIA12}` (L1501–1502), `\eqref{eq:FIA13}` (L1506–1507), and `\eqref{eq:FIA11}`
+- Theorem 3.14 (L1430–1528) and equations `(19)` (L1443–1444),
+  `(20)` (L1501–1502), `(21)` (L1506–1507), and `(22)`
   (L1511–1513).
-- Corollary 3.15 (`\label{cor:ourMakanin1}`, L1532–1545); note the harmless prose slip writing
+- Corollary 3.15 (L1532–1545); note the harmless prose slip writing
   "generators `$A$`" at L1535 for the basis-indexed generators `$\{x_1, \dots, x_n\}$` explicitly
   displayed in L1539.
 -/
@@ -78,7 +77,7 @@ open scoped Monoid.Coprod
 
 universe u v w
 
-/-! ## 1. Conditions `(F1)`, `(F2)`, and `(F3)` (`\label{it:F1}`–`\label{it:F3}`, L1409–1421) -/
+/-! ## 1. Conditions `(F1)`, `(F2)`, and `(F3)` (L1409–1421) -/
 
 /-- A family `p : β → FreeGroup α` consists of nonzero powers of distinct generators from `α`. -/
 def IsGeneratorPowerFamily {α : Type u} {β : Type v} (p : β → FreeGroup α) : Prop :=
@@ -1298,8 +1297,7 @@ theorem freeForOneRelator_of_F1_or_F2_or_F3 {α : Type u} [DecidableEq α]
     FreeForOneRelator p :=
   (freeForAllPresentations_of_F1_or_F2_or_F3 hp).freeForOneRelator
 
-/-! ## 5. Corollary 3.15: Unit Presentations of Special Inverse Monoids
-(`\label{cor:ourMakanin1}`, L1532–1545) -/
+/-! ## 5. Corollary 3.15: Unit Presentations of Special Inverse Monoids (L1532–1545) -/
 
 private lemma sandwichedToGroupHom_injective_of_freeForAllPresentations
     {α : Type u} {ι : Type v} {β : Type w} (r : ι → FreeMonoid (α × Bool))

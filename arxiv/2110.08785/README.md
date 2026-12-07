@@ -1,5 +1,7 @@
 # Correct Probabilistic Model Checking with Floating-Point Arithmetic (`arXiv:2110.08785v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Arnd Hartmanns, *"Correct Probabilistic Model Checking with Floating-Point Arithmetic"* (`arXiv:2110.08785v1`, 2021). All formalizable mathematical definitions, examples, algorithms, and theorems from the compiled source (`main.tex`) are proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s, zero custom axioms, and zero megatheorems. Three minor pseudocode/termination discrepancies in Algorithms 1 and 2 are documented in [`## Formalization Notes`](#formalization-notes), each paired with a compiling counterexample and a verified sharp repair. Empirical x86-64 hardware runtime measurements (Section 5 scatter plots on systems I11w, AMDw, I4x, and IPx) lie outside the scope of mathematical formalization.
 
 ## Source & Attribution

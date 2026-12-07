@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tyler Sypherd, Richard Nock, Lalitha
-   Sankar, "Being Properly Improper", arXiv:2106.09920 (v1), https://arxiv.org/abs/2106.09920.
+   Sankar, "Being Properly Improper", arXiv:2106.09920 (v2), https://arxiv.org/abs/2106.09920.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 This module establishes the analytical regularity, pointwise Bayes risk, Bayes tilted estimates,
 canonical link derivative, and twist-properness of the extended `α`-loss family on
 `α ∈ [-∞, +∞]` (`EReal`) for Sypherd, Nock, and Sankar, *Being Properly Improper*
-(`arXiv:2106.09920v1`), proved under standard Lean axioms.
+(`arXiv:2106.09920v2`), proved under standard Lean axioms.
 
 ## Main declarations
 

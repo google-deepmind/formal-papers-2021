@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alexey Muranov, "Proof of Cayley-Hamilton
-   theorem using polynomials over the algebra of module endomorphisms", arXiv:2105.09285 (v1),
+   theorem using polynomials over the algebra of module endomorphisms", arXiv:2105.09285 (v2),
    https://arxiv.org/abs/2105.09285, DOI: https://doi.org/10.1016/j.laa.2022.03.012. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -25,7 +25,7 @@ import Mathlib.Algebra.Polynomial.AlgebraMap
 
 This module formalizes the two core algebraic ingredients of Alexey Muranov, *Proof of
 Cayley-Hamilton theorem using polynomials over the algebra of module endomorphisms*
-(`arXiv:2105.09285v1`):
+(`arXiv:2105.09285v2`):
 
 1. **Canonical base-change algebra isomorphisms** (Sections 1, 2, 4):
    For a finite-rank free `R`-module `M` and any commutative `R`-algebra `S`,
@@ -63,7 +63,7 @@ Cayley-Hamilton theorem using polynomials over the algebra of module endomorphis
 ## Source correspondence
 
 Corresponds to Sections 1–4 (`paper_2021-poCHtupotaome.tex`, lines 90–97, 130–145, 192–239,
-252–280) of `arXiv:2105.09285v1`.
+252–280) of `arXiv:2105.09285v2`.
 
 ## Formalization Notes
 

@@ -1,10 +1,12 @@
 # Capacity Region Bounds for the $K$-user Dispersive Nonlinear Optical WDM Channel with Peak Power Constraints
 
-Formalization in Lean 4 (`v4.36.0`) of Viswanathan Ramachandran, Gabriele Liga, Astrid Barreiro, and Alex Alvarado, *"Capacity Region Bounds for the K user Dispersive Nonlinear Optical WDM Channel with Peak Power Constraints"* (`arXiv:2110.09405v1`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization in Lean 4 (`v4.36.0`) of Viswanathan Ramachandran, Gabriele Liga, Astrid Barreiro, and Alex Alvarado, *"Capacity Region Bounds for the K user Dispersive Nonlinear Optical WDM Channel with Peak Power Constraints"* (`arXiv:2110.09405v3`).
 
 ## Formalization Notes
 
-The following notes document minor technical clarifications and conventions adopted in the Lean 4 formalization of `arXiv:2110.09405v1`:
+The following notes document minor technical clarifications and conventions adopted in the Lean 4 formalization of `arXiv:2110.09405v3`:
 
 1. **Interior boundary guards in Lemma 1 (Eq. (17))**: In Lemma 1, the upper bound Eq. (16) holds at every symbol index $i \in \{0, \dots, n-1\}$, whereas the constant-amplitude equality Eq. (17) ($|x_w[i-m]|^2 = P_w$ for all $m \in \mathcal{M}$) does not hold at boundary slots $i < M$ or $i + M \ge n$ because out-of-range symbols are zero-padded per Footnote 2 ($X_w[i-l] = 0$ for $i-l < 1$ or $i-l > n$). Consistent with Appendix A ($M \le l \le n - M$), the formalization adds the interior guards `M ≤ i.1` and `i.1 + M < n` to `interfererWeightedSum_eq_of_constAmp`, `nliPhaseShift_eq_max_of_constAmp`, and `nliPhaseShift_eq_max_of_psk` without weakening Theorems 1 or 2.
 2. **Guard-interval scaling and closure in Definition 5 (Eq. (13))**: Because the perturbative channel model (Eq. (7)) has finite memory $2M$, concatenating length-$n_1$ and length-$n_2$ block codes (`concatWDMCode`) requires a $2M$-symbol guard interval, and integer blocklength rounding introduces small rate-rounding overhead. Direct block concatenation therefore yields achievability of $\theta \cdot \mathrm{timeShareTuple}(t, R_1, R_2)$ for all $\theta \in (0, 1)$ (`smul_timeShareTuple_isAchievable`), and membership of the exact convex combination in $\mathcal{C}_K$ (`timeShareTuple_mem_capacityRegion`, `convex_capacityRegion`) follows from the topological closure in Definition 2.
@@ -16,7 +18,7 @@ The following notes document minor technical clarifications and conventions adop
 - **Title**: *Capacity Region Bounds for the K user Dispersive Nonlinear Optical WDM Channel with Peak Power Constraints*
 - **Author(s)**: Viswanathan Ramachandran, Gabriele Liga, Astrid Barreiro, Alex Alvarado
 - **Copyright**: Copyright © 2021 Viswanathan Ramachandran, Gabriele Liga, Astrid Barreiro, Alex Alvarado (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.09405 (`arXiv:2110.09405v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2110.09405 (`arXiv:2110.09405v3`); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the accompanying [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

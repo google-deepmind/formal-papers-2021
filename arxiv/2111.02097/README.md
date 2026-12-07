@@ -1,5 +1,7 @@
 # Mitigating Long Queues and Waiting Times with Service Resetting
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Mitigating long queues and waiting times with service resetting* (`arXiv:2111.02097v1`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with no new axioms or `sorry`s.
 
 ## Source & Attribution

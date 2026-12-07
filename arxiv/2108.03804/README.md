@@ -1,10 +1,12 @@
-# Binomial Line Processes: Distance Distributions (`arXiv:2108.03804v1`)
+# Binomial Line Processes: Distance Distributions (`arXiv:2108.03804v2`)
 
-Formalization in Lean 4 of Gourab Ghatak, *"Binomial Line Processes: Distance Distributions"* (`arXiv:2108.03804v1`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization in Lean 4 of Gourab Ghatak, *"Binomial Line Processes: Distance Distributions"* (`arXiv:2108.03804v2`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-The notes below record statement discrepancies identified while formalizing Gourab Ghatak, *"Binomial Line Processes: Distance Distributions"* (`arXiv:2108.03804v1`), together with the exact repairs and compiling counterexamples in `Papers/arxiv_2108_03804/`.
+The notes below record statement discrepancies identified while formalizing Gourab Ghatak, *"Binomial Line Processes: Distance Distributions"* (`arXiv:2108.03804v2`), together with the exact repairs and compiling counterexamples in `Papers/arxiv_2108_03804/`.
 
 ### 1. Domain-Band Area Formula for Negative $x_t$ and Full-Cylinder Saturation (Theorem 1)
 
@@ -44,7 +46,7 @@ The notes below record statement discrepancies identified while formalizing Gour
 - **Title**: *Binomial Line Processes: Distance Distributions*
 - **Author(s)**: Gourab Ghatak
 - **Copyright**: Copyright © 2021 Gourab Ghatak (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.03804 (`arXiv:2108.03804v1`); arXiv physics.soc-ph (2021)
+- **Source**: https://arxiv.org/abs/2108.03804 (`arXiv:2108.03804v2`); arXiv physics.soc-ph (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -52,8 +54,8 @@ The notes below record statement discrepancies identified while formalizing Gour
 ## Scope & Formalization Notes
 
 - **Axioms**: Every theorem and lemma is proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
-- **Mathematical scope**: All compiled definitions, lemmas, propositions, corollaries, and theorems in `main.tex` (`arXiv:2108.03804v1`) are formalized in `namespace Papers.arxiv_2108_03804`. Empirical figures and Monte Carlo simulation plots (Figs. 1, 2, 7, 9) are visual illustrations rather than formal theorems, whereas geometric diagrams defining objects and proof regions (Figs. 3, 4, 5, 6, 8) are incorporated into the definitions and proofs.
-- **Amended statement discrepancies**: Several printed expressions in `arXiv:2108.03804v1` (Theorem 1's domain-band area for negative $x_t$ and for full-cylinder saturation $t - |x_t| > R$, Corollary 2's omitted $\lambda$ factor in the Poisson hitting-count parameter, and Theorem 2's integration limits, intensity symbol, omitted binomial coefficient $\binom{n_B - 1}{n}$, and boundary-chord factor $\mathcal{P}_C$) have precise formalization notes and Lean counterexamples documented in `## Formalization Notes`.
+- **Mathematical scope**: All compiled definitions, lemmas, propositions, corollaries, and theorems in `main.tex` (`arXiv:2108.03804v2`) are formalized in `namespace Papers.arxiv_2108_03804`. Empirical figures and Monte Carlo simulation plots (Figs. 1, 2, 7, 9) are visual illustrations rather than formal theorems, whereas geometric diagrams defining objects and proof regions (Figs. 3, 4, 5, 6, 8) are incorporated into the definitions and proofs.
+- **Amended statement discrepancies**: Several printed expressions in `arXiv:2108.03804v2` (Theorem 1's domain-band area for negative $x_t$ and for full-cylinder saturation $t - |x_t| > R$, Corollary 2's omitted $\lambda$ factor in the Poisson hitting-count parameter, and Theorem 2's integration limits, intensity symbol, omitted binomial coefficient $\binom{n_B - 1}{n}$, and boundary-chord factor $\mathcal{P}_C$) have precise formalization notes and Lean counterexamples documented in `## Formalization Notes`.
 
 ## Module Map
 

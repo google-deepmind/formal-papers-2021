@@ -20,7 +20,7 @@ This module formalizes the direct limit (filtered colimit) of an explicit-carrie
 (not necessarily commutative) rings over a downward-directed family of open subsets, together with
 its ring structure, canonical cocone morphisms, and universal property from Section 3 (*Direct
 Limit of a Presheaf of Rings*) of Anthony Bordg, Lawrence Paulson, and Wenda Li, *Simple Type
-Theory is not too Simple: Grothendieck's Schemes without Dependent Types* (`arXiv:2104.09366v2`).
+Theory is not too Simple: Grothendieck's Schemes without Dependent Types* (`arXiv:2104.09366v3`).
 
 Given a presheaf of rings `ℱ` with restriction maps `ρ` on `(S, isOpen)` and a downward-directed
 collection `I` of open subsets of `S`, pairs `(U, s)` with `U ∈ I` and `s ∈ ℱ U` are identified

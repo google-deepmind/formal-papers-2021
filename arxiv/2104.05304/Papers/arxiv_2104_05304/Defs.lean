@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arian Bërdëllima, Gabriele Steidl, "On
-   α-Firmly Nonexpansive Operators in r-Uniformly Convex Spaces", arXiv:2104.05304v1,
+   α-Firmly Nonexpansive Operators in r-Uniformly Convex Spaces", arXiv:2104.05304v3,
    https://arxiv.org/abs/2104.05304, DOI: https://doi.org/10.1007/s00025-021-01481-8. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -13,11 +13,11 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# Core Operator Classes and Finite Combinators (`arXiv:2104.05304v1`)
+# Core Operator Classes and Finite Combinators (`arXiv:2104.05304v3`)
 
 This module defines the operator classes, finite operator combinators, and asymptotic regularity
 predicates studied in Arian Bërdëllima and Gabriele Steidl, *On $\alpha$-Firmly Nonexpansive
-Operators in $r$-Uniformly Convex Spaces* (`arXiv:2104.05304v1`):
+Operators in $r$-Uniformly Convex Spaces* (`arXiv:2104.05304v3`):
 
 1. Pointwise-on-$D \times E$ and global $\alpha$-firmly nonexpansive operators
    (`IsAlphaFirmlyNonexpansiveOn`, `IsAlphaFirmlyNonexpansive`), monotonicity in the parameter

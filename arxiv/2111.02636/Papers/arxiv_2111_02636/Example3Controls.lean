@@ -26,7 +26,7 @@ import TauCeti.Analysis.Calculus.Gradient
 
 Formalizes the softmax Lipschitz bound, Assumption 1(i) and Assumption 2 verifications,
 non-monotone Theorem 2 optimal-control reduction, and Algorithm 2 Case-2 stationarity
-characterizations for Example 3 (`L1106-1143`) of `arXiv:2111.02636v1` under standard Lean
+characterizations for Example 3 (`L1106-1143`) of `arXiv:2111.02636v2` under standard Lean
 axioms.
 
 ## Main declarations

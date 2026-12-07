@@ -1,5 +1,7 @@
 # Variational Problems Involving Capacity, Torsional Rigidity, Perimeter, and Measure (`arXiv:2109.04915v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Michiel van den Berg and Andrea Malchiodi, *"On some variational problems involving capacity, torsional rigidity, perimeter and measure"* (`arXiv:2109.04915v2`, dated 24 January 2022; published in *Advances in Calculus of Variations*, 2022, DOI: `10.1515/acv-2021-0076`).
 
 ## Source & Attribution

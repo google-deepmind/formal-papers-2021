@@ -24,7 +24,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 This module establishes the headline regularity and Liouville-type classification results of
 Yating Niu, *Liouville type theorem of integral equation with anisotropic structure*
-(`arXiv:2107.03902v1`), under standard Lean axioms:
+(`arXiv:2107.03902v2`), under standard Lean axioms:
 
 - `lemma_3_1_regularity` (Lemma 3.1, `\label{lem8}`): $C^2(\overline{\mathbb{R}^n_+})$ regularity
   of positive critical-power solutions with decay $O(|x|^{-(n+b-2)})$ at infinity.

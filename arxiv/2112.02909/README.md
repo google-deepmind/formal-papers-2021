@@ -1,5 +1,7 @@
 # Dirac-Type Results for Tilings and Coverings in Ordered Graphs (`arXiv:2112.02909`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Andrea Freschi and Andrew Treglown**, *"Dirac-type results for tilings and coverings in ordered graphs"* (`arXiv:2112.02909v2`; published in *Forum of Mathematics, Sigma* **10** (2022), e104).
 
 ## Source & Attribution

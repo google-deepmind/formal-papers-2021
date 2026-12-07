@@ -23,7 +23,7 @@ import Papers.arxiv_2112_10169.GeneralPerturbation
 This module establishes the minimax-maximin duality, unique equioscillation characterizations,
 the Sandwich Property, and the Intertwining and Non-Majorization theorems for weighted sums of
 translates $F(\mathbf{y}, t) = J(t) + \sum_{j=0}^{n-1} r_j K(t - y_j)$ on $[0, 1]$ for
-`arXiv:2112.10169v2`:
+`arXiv:2112.10169v3`:
 
 1. **Strict minimax-maximin equality and unique equioscillation**:
    `Papers.arxiv_2112_10169.existsUnique_equioscillation_of_strictlyMonotone` shows that for any
@@ -91,7 +91,7 @@ translates $F(\mathbf{y}, t) = J(t) + \sum_{j=0}^{n-1} r_j K(t - y_j)$ on $[0, 1
 
 ## Source correspondence
 
-Anchored to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v2`):
+Anchored to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v3`):
 
 - `\label{cor:minimaxmaximin-spec}` (lines 722–742):
   `Papers.arxiv_2112_10169.existsUnique_equioscillation_minimax_maximin`,

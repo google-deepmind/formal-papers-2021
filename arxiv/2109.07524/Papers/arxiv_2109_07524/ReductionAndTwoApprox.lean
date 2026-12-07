@@ -1033,24 +1033,229 @@ theorem nnChargeTotal_isBigO_n_log_n (C : ℕ) :
       Nat.le_mul_of_pos_right _ (Nat.succ_pos _)
     nlinarith
 
-/-- **Theorem 2 (`thm:2approx`, `main.tex:563-565`)**: `twoApproxMatching` is a 2-approximation
-algorithm for planar minimum-cost many-to-many matching, requiring `O(n log n)` nearest-neighbor
-operation cost. -/
-theorem thm_twoApprox (C : ℕ) :
-    (∀ (S T : Finset Point2D) (hS : S.Nonempty) (hT : T.Nonempty),
-      IsManyToManyMatching S T (twoApproxMatching S T hS hT) ∧
-      m2mCost (twoApproxMatching S T hS hT) ≤ 2 * m2mOptCost S T hS hT) ∧
+/-- **Lemma 1 (`lem:equiv-many-perfect`, `main.tex:485-486`)**: executing
+`mkImplicitReductionWithNN` on any planar nearest-neighbor structures `nnS`, `nnT` satisfying
+`O(k log k)` build and `O(log k)` query bounds incurs `O(n log n)` total executed cost. -/
+theorem lemma1_reduction_withNN_time_bound (C : ℕ) :
     ∃ f : ℕ → ℕ, Monotone f ∧
       (fun n : ℕ => (f n : ℝ)) =O[Filter.atTop] (fun n : ℕ => (n * Nat.log 2 n : ℝ)) ∧
       ∀ (prepCost queryCost : ℕ → ℕ),
         (∀ k, prepCost k ≤ C * k * (Nat.log 2 k + 1)) →
         (∀ k, queryCost k ≤ C * (Nat.log 2 k + 1)) →
-        ∀ nS nT, nnChargeTotal prepCost queryCost nS nT ≤ f (nS + nT) := by
-  refine ⟨fun S T hS hT => ⟨isManyToManyMatching_twoApproxMatching S T hS hT, ?_⟩,
-    nnChargeTotal_isBigO_n_log_n C⟩
-  obtain ⟨Mstar, hMstar, hcost⟩ := exists_m2m_eq_optCost S T hS hT
+        ∀ {nS nT : ℕ} (hnS : 0 < nS) (hnT : 0 < nT)
+          (s : Fin nS → Point2D) (t : Fin nT → Point2D)
+          (nnS : PlanarNN hnS s) (nnT : PlanarNN hnT t),
+          nnS.HasCostBounds prepCost queryCost →
+          nnT.HasCostBounds prepCost queryCost →
+          (mkImplicitReductionWithNN nnS nnT).2 ≤ f (nS + nT) := by
+  obtain ⟨f, hf1, hf2, hf3⟩ := nnChargeTotal_isBigO_n_log_n C
+  exact ⟨f, hf1, hf2, fun prepCost queryCost hprep hquery nS nT hnS hnT s t nnS nnT hS hT =>
+    (mkImplicitReductionWithNN_snd_le nnS nnT hS hT).trans
+      (hf3 prepCost queryCost hprep hquery nS nT)⟩
+
+/-- Executed nearest-neighbor 2-approximation (`main.tex:563-568`) driven by abstract
+planar nearest-neighbor structures `nnS`, `nnT` (Voronoi diagram + Kirkpatrick point location),
+returning `(M, executedCost)`. -/
+noncomputable def twoApproxIdxWithNN {hnS : 0 < nS} {hnT : 0 < nT}
+    {s : Fin nS → Point2D} {t : Fin nT → Point2D}
+    (nnS : PlanarNN hnS s) (nnT : PlanarNN hnT t) :
+    Finset (Fin nS × Fin nT) × ℕ :=
+  let bT := nnT.build
+  let bS := nnS.build
+  let qT := fun u : Fin nS => nnT.query bT.1 (s u)
+  let qS := fun v : Fin nT => nnS.query bS.1 (t v)
+  let M := (Finset.univ.image fun u : Fin nS => (u, (qT u).1)) ∪
+    (Finset.univ.image fun v : Fin nT => ((qS v).1, v))
+  let cost := bT.2 + (∑ u : Fin nS, (qT u).2) + bS.2 + (∑ v : Fin nT, (qS v).2) + (nS + nT)
+  (M, cost)
+
+theorem isManyToManyIdx_twoApproxIdxWithNN {hnS : 0 < nS} {hnT : 0 < nT}
+    {s : Fin nS → Point2D} {t : Fin nT → Point2D}
+    (nnS : PlanarNN hnS s) (nnT : PlanarNN hnT t) :
+    IsManyToManyIdx (twoApproxIdxWithNN nnS nnT).1 := by
+  refine isManyToManyIdx_iff.mpr ⟨fun u => ⟨(nnT.query nnT.build.1 (s u)).1, ?_⟩,
+    fun v => ⟨(nnS.query nnS.build.1 (t v)).1, ?_⟩⟩
+  · exact Finset.mem_union_left _ (Finset.mem_image.mpr ⟨u, Finset.mem_univ u, rfl⟩)
+  · exact Finset.mem_union_right _ (Finset.mem_image.mpr ⟨v, Finset.mem_univ v, rfl⟩)
+
+theorem twoApproxIdxWithNN_cost_le_two_mul {hnS : 0 < nS} {hnT : 0 < nT}
+    {s : Fin nS → Point2D} {t : Fin nT → Point2D}
+    (nnS : PlanarNN hnS s) (nnT : PlanarNN hnT t)
+    {Mstar : Finset (Fin nS × Fin nT)} (hMstar : IsManyToManyIdx Mstar) :
+    m2mIdxCost s t (twoApproxIdxWithNN nnS nnT).1 ≤ 2 * m2mIdxCost s t Mstar := by
+  obtain ⟨hMstarL, hMstarR⟩ := isManyToManyIdx_iff.mp hMstar
+  let bT := nnT.build
+  let bS := nnS.build
+  let qT := fun u : Fin nS => nnT.query bT.1 (s u)
+  let qS := fun v : Fin nT => nnS.query bS.1 (t v)
+  have h1 : m2mIdxCost s t (twoApproxIdxWithNN nnS nnT).1 ≤
+      (∑ u : Fin nS, nnIdxDist hnT t (s u)) + ∑ v : Fin nT, nnIdxDist hnS s (t v) := by
+    have hu := m2mIdxCost_union_le s t
+      (Finset.univ.image fun u : Fin nS => (u, (qT u).1))
+      (Finset.univ.image fun v : Fin nT => ((qS v).1, v))
+    have hL : m2mIdxCost s t (Finset.univ.image fun u : Fin nS => (u, (qT u).1)) =
+        ∑ u : Fin nS, nnIdxDist hnT t (s u) := by
+      rw [m2mIdxCost_eq_sum, Finset.sum_image (fun a _ b _ h => (Prod.mk.inj h).1)]
+      exact Finset.sum_congr rfl fun u _ => nnT.dist_query_eq_nnIdxDist (s u)
+    have hR : m2mIdxCost s t (Finset.univ.image fun v : Fin nT => ((qS v).1, v)) =
+        ∑ v : Fin nT, nnIdxDist hnS s (t v) := by
+      rw [m2mIdxCost_eq_sum, Finset.sum_image (fun a _ b _ h => (Prod.mk.inj h).2)]
+      refine Finset.sum_congr rfl fun v _ => ?_
+      rw [dist_comm]
+      exact nnS.dist_query_eq_nnIdxDist (t v)
+    change m2mIdxCost s t (_ ∪ _) ≤ _
+    linarith
+  let fL : Fin nS → Fin nT := fun u => (hMstarL u).choose
+  have hfL : ∀ u, (u, fL u) ∈ Mstar := fun u => (hMstarL u).choose_spec
+  let fR : Fin nT → Fin nS := fun v => (hMstarR v).choose
+  have hfR : ∀ v, (fR v, v) ∈ Mstar := fun v => (hMstarR v).choose_spec
+  have hS_le : ∑ u : Fin nS, nnIdxDist hnT t (s u) ≤ m2mIdxCost s t Mstar := by
+    calc ∑ u : Fin nS, nnIdxDist hnT t (s u)
+        ≤ ∑ u : Fin nS, dist (s u) (t (fL u)) :=
+          Finset.sum_le_sum fun u _ => nnIdxDist_le_dist hnT t (s u) (fL u)
+      _ = ∑ e ∈ Finset.univ.image (fun u : Fin nS => (u, fL u)), dist (s e.1) (t e.2) := by
+          rw [Finset.sum_image (fun a _ b _ h => (Prod.mk.inj h).1)]
+      _ ≤ m2mIdxCost s t Mstar := by
+          rw [m2mIdxCost_eq_sum]
+          refine Finset.sum_le_sum_of_subset_of_nonneg ?_ (fun _ _ _ => dist_nonneg)
+          intro e he
+          obtain ⟨u, _, rfl⟩ := Finset.mem_image.mp he
+          exact hfL u
+  have hT_le : ∑ v : Fin nT, nnIdxDist hnS s (t v) ≤ m2mIdxCost s t Mstar := by
+    calc ∑ v : Fin nT, nnIdxDist hnS s (t v)
+        ≤ ∑ v : Fin nT, dist (s (fR v)) (t v) :=
+          Finset.sum_le_sum fun v _ => by
+            simpa only [dist_comm] using nnIdxDist_le_dist hnS s (t v) (fR v)
+      _ = ∑ e ∈ Finset.univ.image (fun v : Fin nT => (fR v, v)), dist (s e.1) (t e.2) := by
+          rw [Finset.sum_image (fun a _ b _ h => (Prod.mk.inj h).2)]
+      _ ≤ m2mIdxCost s t Mstar := by
+          rw [m2mIdxCost_eq_sum]
+          refine Finset.sum_le_sum_of_subset_of_nonneg ?_ (fun _ _ _ => dist_nonneg)
+          intro e he
+          obtain ⟨v, _, rfl⟩ := Finset.mem_image.mp he
+          exact hfR v
+  linarith
+
+theorem twoApproxIdxWithNN_opt_bounds {hnS : 0 < nS} {hnT : 0 < nT}
+    {s : Fin nS → Point2D} {t : Fin nT → Point2D}
+    (nnS : PlanarNN hnS s) (nnT : PlanarNN hnT t) :
+    m2mIdxOptCost hnS hnT s t ≤ m2mIdxCost s t (twoApproxIdxWithNN nnS nnT).1 ∧
+      m2mIdxCost s t (twoApproxIdxWithNN nnS nnT).1 ≤ 2 * m2mIdxOptCost hnS hnT s t := by
+  refine ⟨m2mIdxOptCost_le hnS hnT s t (isManyToManyIdx_twoApproxIdxWithNN nnS nnT), ?_⟩
+  obtain ⟨Mstar, hMstar, hcost⟩ := exists_m2mIdx_eq_optCost hnS hnT s t
   rw [← hcost]
-  exact twoApproxMatching_cost_le_two_mul S T hS hT hMstar
+  exact twoApproxIdxWithNN_cost_le_two_mul nnS nnT hMstar
+
+theorem twoApproxIdxWithNN_snd_le {hnS : 0 < nS} {hnT : 0 < nT}
+    {s : Fin nS → Point2D} {t : Fin nT → Point2D}
+    (nnS : PlanarNN hnS s) (nnT : PlanarNN hnT t)
+    {prepCost queryCost : ℕ → ℕ}
+    (hS : nnS.HasCostBounds prepCost queryCost)
+    (hT : nnT.HasCostBounds prepCost queryCost) :
+    (twoApproxIdxWithNN nnS nnT).2 ≤ nnChargeTotal prepCost queryCost nS nT := by
+  have hsumT : ∑ u : Fin nS, (nnT.query nnT.build.1 (s u)).2 ≤ nS * queryCost nT := by
+    calc ∑ u : Fin nS, (nnT.query nnT.build.1 (s u)).2
+        ≤ ∑ _u : Fin nS, queryCost nT := Finset.sum_le_sum fun u _ => hT.query_le (s u)
+      _ = nS * queryCost nT := by simp
+  have hsumS : ∑ v : Fin nT, (nnS.query nnS.build.1 (t v)).2 ≤ nT * queryCost nS := by
+    calc ∑ v : Fin nT, (nnS.query nnS.build.1 (t v)).2
+        ≤ ∑ _v : Fin nT, queryCost nS := Finset.sum_le_sum fun v _ => hS.query_le (t v)
+      _ = nT * queryCost nS := by simp
+  dsimp only [twoApproxIdxWithNN]
+  rw [nnChargeTotal_eq]
+  linarith [hS.build_le, hT.build_le, hsumT, hsumS]
+
+/-- Executed `Finset Point2D` version of the 2-approximation algorithm driven by `PlanarNN`. -/
+noncomputable def twoApproxWithNN (S T : Finset Point2D) (hS : S.Nonempty) (hT : T.Nonempty)
+    (nnS : PlanarNN hS.card_pos (finsetPoints S))
+    (nnT : PlanarNN hT.card_pos (finsetPoints T)) : Finset (Point2D × Point2D) × ℕ :=
+  let res := twoApproxIdxWithNN nnS nnT
+  (idxToFinsetMatching S T res.1, res.2)
+
+theorem twoApproxWithNN_spec (S T : Finset Point2D) (hS : S.Nonempty) (hT : T.Nonempty)
+    (nnS : PlanarNN hS.card_pos (finsetPoints S))
+    (nnT : PlanarNN hT.card_pos (finsetPoints T)) :
+    IsManyToManyMatching S T (twoApproxWithNN S T hS hT nnS nnT).1 ∧
+      m2mCost (twoApproxWithNN S T hS hT nnS nnT).1 ≤ 2 * m2mOptCost S T hS hT := by
+  dsimp only [twoApproxWithNN]
+  refine ⟨isManyToManyMatching_idxToFinsetMatching
+    (isManyToManyIdx_twoApproxIdxWithNN nnS nnT), ?_⟩
+  rw [m2mCost_idxToFinsetMatching, m2mOptCost_eq_m2mIdxOptCost]
+  exact (twoApproxIdxWithNN_opt_bounds nnS nnT).2
+
+/-- **Theorem 2 (`thm:2approx`, `main.tex:563-565`)**: `twoApproxMatching` and the `PlanarNN`-wired
+`twoApproxWithNN` / `twoApproxIdxWithNN` compute a 2-approximate planar many-to-many matching, and
+for any Voronoi/Kirkpatrick `PlanarNN` structures satisfying `O(k log k)` build and `O(log k)`
+query bounds, the executed operation cost is `O(n log n)`. -/
+theorem thm_twoApprox (C : ℕ) :
+    (∀ (S T : Finset Point2D) (hS : S.Nonempty) (hT : T.Nonempty),
+      IsManyToManyMatching S T (twoApproxMatching S T hS hT) ∧
+      m2mCost (twoApproxMatching S T hS hT) ≤ 2 * m2mOptCost S T hS hT) ∧
+    (∀ (S T : Finset Point2D) (hS : S.Nonempty) (hT : T.Nonempty)
+      (nnS : PlanarNN hS.card_pos (finsetPoints S))
+      (nnT : PlanarNN hT.card_pos (finsetPoints T)),
+      IsManyToManyMatching S T (twoApproxWithNN S T hS hT nnS nnT).1 ∧
+      m2mCost (twoApproxWithNN S T hS hT nnS nnT).1 ≤ 2 * m2mOptCost S T hS hT) ∧
+    ∃ f : ℕ → ℕ, Monotone f ∧
+      (fun n : ℕ => (f n : ℝ)) =O[Filter.atTop] (fun n : ℕ => (n * Nat.log 2 n : ℝ)) ∧
+      ∀ (prepCost queryCost : ℕ → ℕ),
+        (∀ k, prepCost k ≤ C * k * (Nat.log 2 k + 1)) →
+        (∀ k, queryCost k ≤ C * (Nat.log 2 k + 1)) →
+        (∀ {nS nT : ℕ} (hnS : 0 < nS) (hnT : 0 < nT)
+          (s : Fin nS → Point2D) (t : Fin nT → Point2D)
+          (nnS : PlanarNN hnS s) (nnT : PlanarNN hnT t),
+          nnS.HasCostBounds prepCost queryCost →
+          nnT.HasCostBounds prepCost queryCost →
+          (twoApproxIdxWithNN nnS nnT).2 ≤ f (nS + nT)) ∧
+        (∀ (S T : Finset Point2D) (hS : S.Nonempty) (hT : T.Nonempty)
+          (nnS : PlanarNN hS.card_pos (finsetPoints S))
+          (nnT : PlanarNN hT.card_pos (finsetPoints T)),
+          nnS.HasCostBounds prepCost queryCost →
+          nnT.HasCostBounds prepCost queryCost →
+          (twoApproxWithNN S T hS hT nnS nnT).2 ≤ f (S.card + T.card)) := by
+  refine ⟨fun S T hS hT => ⟨isManyToManyMatching_twoApproxMatching S T hS hT, ?_⟩,
+    fun S T hS hT nnS nnT => twoApproxWithNN_spec S T hS hT nnS nnT, ?_⟩
+  · obtain ⟨Mstar, hMstar, hcost⟩ := exists_m2m_eq_optCost S T hS hT
+    rw [← hcost]
+    exact twoApproxMatching_cost_le_two_mul S T hS hT hMstar
+  · obtain ⟨f, hf1, hf2, hf3⟩ := nnChargeTotal_isBigO_n_log_n C
+    refine ⟨f, hf1, hf2, fun prepCost queryCost hprep hquery => ⟨?_, ?_⟩⟩
+    · intro nS nT hnS hnT s t nnS nnT hS hT
+      exact (twoApproxIdxWithNN_snd_le nnS nnT hS hT).trans
+        (hf3 prepCost queryCost hprep hquery nS nT)
+    · intro S T hS hT nnS nnT hSn hTn
+      exact (twoApproxIdxWithNN_snd_le nnS nnT hSn hTn).trans
+        (hf3 prepCost queryCost hprep hquery S.card T.card)
+
+/-- Non-vacuity witness for `twoApproxWithNN` using `PlanarNN.canonical` (`C = 1`). -/
+theorem twoApproxWithNN_nonvacuity (S T : Finset Point2D) (hS : S.Nonempty) (hT : T.Nonempty) :
+    let nnS := PlanarNN.canonical hS.card_pos (finsetPoints S)
+    let nnT := PlanarNN.canonical hT.card_pos (finsetPoints T)
+    IsManyToManyMatching S T (twoApproxWithNN S T hS hT nnS nnT).1 ∧
+      m2mCost (twoApproxWithNN S T hS hT nnS nnT).1 ≤ 2 * m2mOptCost S T hS hT ∧
+      (twoApproxWithNN S T hS hT nnS nnT).2 ≤
+        3 * (S.card + T.card) * (Nat.log 2 (S.card + T.card) + 1) := by
+  dsimp only
+  set nnS := PlanarNN.canonical hS.card_pos (finsetPoints S)
+  set nnT := PlanarNN.canonical hT.card_pos (finsetPoints T)
+  have hspec := twoApproxWithNN_spec S T hS hT nnS nnT
+  refine ⟨hspec.1, hspec.2, ?_⟩
+  have hle := twoApproxIdxWithNN_snd_le nnS nnT
+    (PlanarNN.canonical_hasCostBounds hS.card_pos (finsetPoints S))
+    (PlanarNN.canonical_hasCostBounds hT.card_pos (finsetPoints T))
+  have hlogS : Nat.log 2 S.card ≤ Nat.log 2 (S.card + T.card) :=
+    Nat.log_mono_right (Nat.le_add_right _ _)
+  have hlogT : Nat.log 2 T.card ≤ Nat.log 2 (S.card + T.card) :=
+    Nat.log_mono_right (Nat.le_add_left _ _)
+  have h1 := Nat.mul_le_mul_left S.card (Nat.add_le_add_right hlogT 1)
+  have h2 := Nat.mul_le_mul_left T.card (Nat.add_le_add_right hlogS 1)
+  have h3 := Nat.mul_le_mul_left S.card (Nat.add_le_add_right hlogS 1)
+  have h4 := Nat.mul_le_mul_left T.card (Nat.add_le_add_right hlogT 1)
+  have hlin : S.card + T.card ≤ (S.card + T.card) * (Nat.log 2 (S.card + T.card) + 1) :=
+    Nat.le_mul_of_pos_right _ (Nat.succ_pos _)
+  dsimp only [twoApproxWithNN]
+  rw [nnChargeTotal_eq] at hle
+  nlinarith
 
 end TwoApprox
 

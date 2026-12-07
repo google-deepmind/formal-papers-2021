@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Erich Cavalcanti, "Feynman Amplitudes in Periodically Compactified Spaces -- Spin 0",
-arXiv:2105.14425 (v1), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
+arXiv:2105.14425 (v2), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -28,7 +28,7 @@ import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 Convergence and Poisson-resummation modular transformation for `n`-dimensional shifted lattice
 theta series associated with a real positive-definite matrix `Y`, together with the Matsubara
-loop-sum specialization used in the near-bulk parametric representation (`arXiv:2105.14425v1`).
+loop-sum specialization used in the near-bulk parametric representation (`arXiv:2105.14425v2`).
 
 ## Main declarations
 
@@ -42,7 +42,7 @@ loop-sum specialization used in the near-bulk parametric representation (`arXiv:
 
 ## Source correspondence
 
-* `CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v1`):
+* `CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v2`):
   - Section 4 (``), Eqs. (508)–(515) and (519)–(538):
     `summable_cexp_neg_quadraticForm`, `tsum_cexp_neg_quadraticForm`,
     `tsum_cexp_neg_matsubara_quadraticForm`.

@@ -11,6 +11,7 @@ module
 
 public import PaperLib.Optimization.TrustRegion.ProjectedGradient
 public import PaperLib.Optimization.VariationalAnalysis.HorizonClarke
+public import Mathlib.Analysis.Convex.Intrinsic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.Algebra.AsymptoticCone
 public import TauCeti.Analysis.Convex.Recession.Basic
@@ -30,7 +31,8 @@ product and Euclidean spaces:
 2. **Pointedness and projection estimates**: characterization of pointed closed convex cones via
    `K ∩ (-K) = {0}` and `interior (polarSet K) ≠ ∅`, strict inner-product separation on `K`,
    the projection inner-product lower bound under `z - proj_C(z) ∈ interior (C^∞)^*`, and the
-   normal/barrier/horizon cone identities (`C^∞ = (bar C)^*`, `cl(bar C) = (C^∞)^*`).
+   normal/barrier/horizon cone identities (`ri(bar C) ⊆ K ⊆ bar C`, `C^∞ = (bar C)^*`,
+   `cl K = cl(bar C) = (C^∞)^*`).
 3. **Subdifferential relationships**: Clarke horizon subdifferential
    `innerErealClarkeHorizonSubdiff`, `ε`-approximate Clarke subdifferential `epsClarkeSubdiff`,
    regular tangent cone `regularTangentCone`, regular subderivative `regularSubderiv`, horizon
@@ -47,6 +49,7 @@ product and Euclidean spaces:
   `Papers.arxiv_2107_04918.mem_interior_polarSet_iff_exists_pos`,
   `Papers.arxiv_2107_04918.isPointedCone_iff_nonempty_interior_polarSet`,
   `Papers.arxiv_2107_04918.inner_sub_gt_mul_norm_sq_of_sub_proj_mem_interior_polar`,
+  `Papers.arxiv_2107_04918.intrinsicInterior_barrierCone_subset_normalUnion`,
   `Papers.arxiv_2107_04918.horizonCone_eq_polarSet_barrierCone`,
   `Papers.arxiv_2107_04918.closure_barrierCone_eq_polarSet_horizonCone`,
   `Papers.arxiv_2107_04918.closure_normalUnion_eq_polarSet_horizonCone`.
@@ -70,11 +73,12 @@ Anchored to `main.tex`:
 - Section 2.2: `isPointedCone_iff_inter_neg_eq_singleton_zero`,
   `mem_interior_polarSet_iff_exists_pos`, `isPointedCone_iff_nonempty_interior_polarSet`,
   `inner_sub_gt_mul_norm_sq_of_sub_proj_mem_interior_polar`,
+  `intrinsicInterior_barrierCone_subset_normalUnion`,
   `horizonCone_eq_polarSet_barrierCone`, `closure_barrierCone_eq_polarSet_horizonCone`,
   `closure_normalUnion_eq_polarSet_horizonCone`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Topology
 open scoped InnerProductSpace Pointwise
@@ -89,6 +93,7 @@ variable {E : Type*}
 
 /-- A subset `K : Set E` is a cone if it contains `0` and is closed under multiplication by
 nonnegative scalars `t ≥ 0`. -/
+@[expose]
 def IsCone [AddCommMonoid E] [Module ℝ E] (K : Set E) : Prop :=
   (0 : E) ∈ K ∧ ∀ x ∈ K, ∀ t : ℝ, 0 ≤ t → t • x ∈ K
 
@@ -97,12 +102,13 @@ theorem isCone_def [AddCommMonoid E] [Module ℝ E] (K : Set E) :
     IsCone K ↔ (0 : E) ∈ K ∧ ∀ x ∈ K, ∀ t : ℝ, 0 ≤ t → t • x ∈ K := Iff.rfl
 
 /-- Membership characterization for `IsCone`. -/
-@[simp, grind =]
+@[grind =]
 theorem isCone_iff [AddCommMonoid E] [Module ℝ E] {K : Set E} :
     IsCone K ↔ (0 : E) ∈ K ∧ ∀ x ∈ K, ∀ t : ℝ, 0 ≤ t → t • x ∈ K := Iff.rfl
 
 /-- A cone `K : Set E` is pointed if for every `k ≥ 2` and `x : Fin k → E` in `K`,
 `∑ i, x i = 0` holds if and only if `x i = 0` for all `i`. -/
+@[expose]
 def IsPointedCone [AddCommMonoid E] [Module ℝ E] (K : Set E) : Prop :=
   IsCone K ∧ ∀ (k : ℕ) (x : Fin k → E), 2 ≤ k → (∀ i, x i ∈ K) →
     (∑ i, x i = 0 ↔ ∀ i, x i = 0)
@@ -113,7 +119,7 @@ theorem isPointedCone_def [AddCommMonoid E] [Module ℝ E] (K : Set E) :
       (∑ i, x i = 0 ↔ ∀ i, x i = 0) := Iff.rfl
 
 /-- Logical characterization for `IsPointedCone`. -/
-@[simp, grind =]
+@[grind =]
 theorem isPointedCone_iff [AddCommMonoid E] [Module ℝ E] {K : Set E} :
     IsPointedCone K ↔ IsCone K ∧ ∀ (k : ℕ) (x : Fin k → E), 2 ≤ k → (∀ i, x i ∈ K) →
       (∑ i, x i = 0 ↔ ∀ i, x i = 0) := Iff.rfl
@@ -168,6 +174,7 @@ theorem isPointedCone_iff_inter_neg_eq_singleton_zero [AddCommGroup E] [Module �
   rwa [hinter, mem_singleton_iff] at hmem
 
 /-- The horizon cone `C^∞` of `C : Set E`, defined via Mathlib's `asymptoticCone ℝ C`. -/
+@[expose]
 noncomputable def horizonCone [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
     (C : Set E) : Set E :=
   asymptoticCone ℝ C
@@ -271,6 +278,7 @@ theorem horizonCone_eq_singleton_zero_of_isBounded [NormedAddCommGroup E] [Norme
     (singleton_subset_iff.2 (zero_mem_asymptoticCone.2 hne))
 
 /-- The polar set `C^* = {v | ∀ x ∈ C, ⟪v, x⟫_ℝ ≤ 1}` in a real inner product space. -/
+@[expose]
 def polarSet [NormedAddCommGroup E] [InnerProductSpace ℝ E] (C : Set E) : Set E :=
   {v | ∀ x ∈ C, ⟪v, x⟫_ℝ ≤ 1}
 
@@ -279,14 +287,14 @@ theorem polarSet_def [NormedAddCommGroup E] [InnerProductSpace ℝ E] (C : Set E
     polarSet C = {v | ∀ x ∈ C, ⟪v, x⟫_ℝ ≤ 1} := rfl
 
 /-- Membership characterization for `polarSet`. -/
-@[simp, grind =]
+@[grind =]
 theorem mem_polarSet_iff [NormedAddCommGroup E] [InnerProductSpace ℝ E] {C : Set E} {v : E} :
     v ∈ polarSet C ↔ ∀ x ∈ C, ⟪v, x⟫_ℝ ≤ 1 := Iff.rfl
 
 /-- `polarSet C` is always closed. -/
 theorem isClosed_polarSet [NormedAddCommGroup E] [InnerProductSpace ℝ E] (C : Set E) :
     IsClosed (polarSet C) := by
-  rw [show polarSet C = ⋂ x ∈ C, {v : E | ⟪v, x⟫_ℝ ≤ 1} by ext v; simp]
+  rw [show polarSet C = ⋂ x ∈ C, {v : E | ⟪v, x⟫_ℝ ≤ 1} by ext v; simp [mem_polarSet_iff]]
   exact isClosed_biInter fun _ _ ↦
     isClosed_le (continuous_id.inner continuous_const) continuous_const
 
@@ -328,6 +336,7 @@ theorem polarSet_horizonCone_eq_univ_of_isBounded [NormedAddCommGroup E] [InnerP
   simp [mem_singleton_iff.1 hw0]
 
 /-- The barrier cone `bar C = {v | ∃ M : ℝ, ∀ x ∈ C, ⟪v, x⟫_ℝ ≤ M}` of `C : Set E`. -/
+@[expose]
 def barrierCone [NormedAddCommGroup E] [InnerProductSpace ℝ E] (C : Set E) : Set E :=
   {v | ∃ M : ℝ, ∀ x ∈ C, ⟪v, x⟫_ℝ ≤ M}
 
@@ -336,7 +345,7 @@ theorem barrierCone_def [NormedAddCommGroup E] [InnerProductSpace ℝ E] (C : Se
     barrierCone C = {v | ∃ M : ℝ, ∀ x ∈ C, ⟪v, x⟫_ℝ ≤ M} := rfl
 
 /-- Membership characterization for `barrierCone`. -/
-@[simp, grind =]
+@[grind =]
 theorem mem_barrierCone_iff [NormedAddCommGroup E] [InnerProductSpace ℝ E] {C : Set E} {v : E} :
     v ∈ barrierCone C ↔ ∃ M : ℝ, ∀ x ∈ C, ⟪v, x⟫_ℝ ≤ M := Iff.rfl
 
@@ -357,6 +366,7 @@ theorem convex_barrierCone [NormedAddCommGroup E] [InnerProductSpace ℝ E] (C :
     (mul_le_mul_of_nonneg_left (hM₂ x hx) hb)
 
 /-- Extended-real support function `δ^*_C(v) = ⨆ x ∈ C, (⟪v, x⟫_ℝ : EReal)`. -/
+@[expose]
 noncomputable def supportFunEReal [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (C : Set E) (v : E) : EReal :=
   ⨆ x ∈ C, (⟪v, x⟫_ℝ : EReal)
@@ -366,6 +376,7 @@ theorem supportFunEReal_def [NormedAddCommGroup E] [InnerProductSpace ℝ E] (C 
     supportFunEReal C v = ⨆ x ∈ C, (⟪v, x⟫_ℝ : EReal) := rfl
 
 /-- Convex indicator function `δ_C : E → EReal`, equal to `0` on `C` and `⊤` off `C`. -/
+@[expose]
 noncomputable def indicatorEReal (C : Set E) (x : E) : EReal :=
   Optimization.erealIndicator C x
 
@@ -877,6 +888,196 @@ theorem closure_normalUnion_eq_polarSet_horizonCone [CompleteSpace H] {C : Set H
   rw [closure_normalUnion_eq_closure_barrierCone hne hclosed hconv,
     closure_barrierCone_eq_polarSet_horizonCone hne hclosed hconv]
 
+/-- For a nonempty set `C`, `barrierCone C = {v | supportFunEReal C v < ⊤}`, matching
+`bar C := dom(σ_C)` in `lem:nbh cones`. -/
+theorem barrierCone_eq_dom_supportFunEReal {C : Set H} (hne : C.Nonempty) :
+    barrierCone C = {v : H | supportFunEReal C v < ⊤} := by
+  ext v
+  simp only [mem_barrierCone_iff, mem_ofPred_eq, supportFunEReal, lt_top_iff_ne_top]
+  constructor
+  · rintro ⟨M, hM⟩
+    refine ne_top_of_le_ne_top (EReal.coe_ne_top M) ?_
+    exact iSup₂_le fun x hx ↦ EReal.coe_le_coe_iff.2 (hM x hx)
+  · intro hne_top
+    have hbot : (⨆ x ∈ C, (⟪v, x⟫_ℝ : EReal)) ≠ ⊥ := by
+      obtain ⟨x₀, hx₀⟩ := hne
+      exact ne_bot_of_gt (lt_of_lt_of_le (EReal.bot_lt_coe _)
+        (le_iSup₂ (f := fun y (_ : y ∈ C) ↦ (⟪v, y⟫_ℝ : EReal)) x₀ hx₀))
+    refine ⟨(⨆ x ∈ C, (⟪v, x⟫_ℝ : EReal)).toReal, fun x hx ↦ ?_⟩
+    have hle : (⟪v, x⟫_ℝ : EReal) ≤ ⨆ y ∈ C, (⟪v, y⟫_ℝ : EReal) :=
+      le_iSup₂ (f := fun y (_ : y ∈ C) ↦ (⟪v, y⟫_ℝ : EReal)) x hx
+    exact EReal.coe_le_coe_iff.1 (by rwa [EReal.coe_toReal hne_top hbot])
+
+/-- **Relative Interior of Barrier Cone in Normal-Cone Union** (`lem:nbh cones`): for a nonempty
+closed convex set `C` in a finite-dimensional real inner product space,
+`intrinsicInterior ℝ (barrierCone C) ⊆ ⋃ x ∈ C, Optimization.normalCone C x`. -/
+theorem intrinsicInterior_barrierCone_subset_normalUnion [FiniteDimensional ℝ H] {C : Set H}
+    (hne : C.Nonempty) (hclosed : IsClosed C) (hconv : Convex ℝ C) :
+    intrinsicInterior ℝ (barrierCone C) ⊆ ⋃ x ∈ C, Optimization.normalCone C x := by
+  intro v hv
+  obtain ⟨y, hy_int, rfl⟩ := mem_intrinsicInterior.1 hv
+  have hv_bar : (y : H) ∈ barrierCone C := intrinsicInterior_subset hv
+  obtain ⟨M, hM⟩ := hv_bar
+  rw [mem_interior_iff_mem_nhds, Metric.mem_nhds_iff] at hy_int
+  obtain ⟨r, hr_pos, hr_ball⟩ := hy_int
+  set L : Submodule ℝ H := (affineSpan ℝ (barrierCone C)).direction
+  have hbar_sub_L : ∀ w ∈ barrierCone C, w ∈ L := fun w hw ↦ by
+    have h0 : (0 : H) ∈ barrierCone C := (isCone_barrierCone C).1
+    simpa [L, vsub_eq_sub] using
+      AffineSubspace.vsub_mem_direction (subset_affineSpan ℝ _ hw) (subset_affineSpan ℝ _ h0)
+  have hproj_mem_C : ∀ z ∈ C, (L.starProjection z : H) ∈ C := fun z hz ↦ by
+    have horth : z - L.starProjection z ∈ Lᗮ := L.sub_starProjection_mem_orthogonal z
+    have hneg_hor : -(z - L.starProjection z) ∈ horizonCone C := by
+      rw [horizonCone_eq_polarSet_barrierCone hne hclosed hconv, mem_polarSet_iff]
+      intro w hw
+      have hwL : w ∈ L := hbar_sub_L w hw
+      have h0 : ⟪w, z - L.starProjection z⟫_ℝ = 0 :=
+        (Submodule.mem_orthogonal L _).1 horth w hwL
+      rw [inner_neg_left, real_inner_comm, h0, neg_zero]
+      exact zero_le_one
+    rw [horizonCone_eq_recessionCone hconv hclosed hne, SetLike.mem_coe,
+      Set.mem_recessionCone] at hneg_hor
+    have hmem := hneg_hor z hz 1 zero_le_one
+    simpa [one_smul, sub_eq_add_neg, add_assoc] using hmem
+  have hproj_inner : ∀ z : H, ⟪(y : H), L.starProjection z⟫_ℝ = ⟪(y : H), z⟫_ℝ := fun z ↦ by
+    have horth : z - L.starProjection z ∈ Lᗮ := L.sub_starProjection_mem_orthogonal z
+    have hyL : (y : H) ∈ L := hbar_sub_L (y : H) (intrinsicInterior_subset hv)
+    have h0 : ⟪(y : H), z - L.starProjection z⟫_ℝ = 0 :=
+      (Submodule.mem_orthogonal L _).1 horth (y : H) hyL
+    rw [inner_sub_right] at h0
+    linarith
+  let S : Set ℝ := (fun z : H ↦ ⟪(y : H), z⟫_ℝ) '' C
+  have hSne : S.Nonempty := hne.image _
+  have hSbdd : BddAbove S := ⟨M, by rintro _ ⟨z, hz, rfl⟩; exact hM z hz⟩
+  set α : ℝ := sSup S
+  have hseq : ∀ k : ℕ, ∃ z : H, z ∈ C ∧ z ∈ L ∧
+      α - 1 / ((k : ℝ) + 1) < ⟪(y : H), z⟫_ℝ ∧ ⟪(y : H), z⟫_ℝ ≤ α := fun k ↦ by
+    have hlt : α - 1 / ((k : ℝ) + 1) < α := by
+      linarith [show (0 : ℝ) < 1 / ((k : ℝ) + 1) by positivity]
+    obtain ⟨_, ⟨z₀, hz₀, rfl⟩, hgt⟩ := exists_lt_of_lt_csSup hSne hlt
+    refine ⟨L.starProjection z₀, hproj_mem_C z₀ hz₀, L.starProjection_apply_mem z₀, ?_, ?_⟩
+    · rw [hproj_inner]; exact hgt
+    · rw [hproj_inner]; exact le_csSup hSbdd ⟨z₀, hz₀, rfl⟩
+  choose z hzC hzL hz_gt hz_le using hseq
+  have hzbdd : Bornology.IsBounded (range z) := by
+    by_contra hunbdd
+    rw [Metric.isBounded_iff_subset_closedBall (0 : H)] at hunbdd
+    push Not at hunbdd
+    have hstep : ∀ (N : ℕ) (R : ℝ), ∃ n ≥ N, R < ‖z n‖ := fun N R ↦ by
+      let B₀ : ℝ := (Finset.range (N + 1)).sup'
+        ⟨0, Finset.mem_range.2 (Nat.succ_pos N)⟩ (fun i ↦ ‖z i‖)
+      let M₀ : ℝ := max R B₀
+      obtain ⟨_, ⟨n, rfl⟩, hnot⟩ := Set.not_subset.1 (hunbdd M₀)
+      rw [Metric.mem_closedBall, dist_zero_right, not_le] at hnot
+      have hnN : N ≤ n := by
+        by_contra hlt; push Not at hlt
+        have hle1 : ‖z n‖ ≤ B₀ := Finset.le_sup' (fun i ↦ ‖z i‖)
+          (Finset.mem_range.2 (Nat.lt_succ_of_lt hlt))
+        linarith [le_max_right R B₀]
+      exact ⟨n, hnN, lt_of_le_of_lt (le_max_left R B₀) hnot⟩
+    let φ : ℕ → ℕ := Nat.rec
+      (Classical.choose (hstep 0 1))
+      (fun k prev ↦ Classical.choose (hstep (prev + 1) ((k : ℝ) + 2)))
+    have hφ_mono : StrictMono φ := strictMono_nat_of_lt_succ fun k ↦
+      Nat.lt_of_succ_le (Classical.choose_spec (hstep (φ k + 1) ((k : ℝ) + 2))).1
+    have hφ_gt : ∀ k : ℕ, (k : ℝ) + 1 < ‖z (φ k)‖ := fun k ↦ by
+      cases k with
+      | zero =>
+        simpa [φ] using (Classical.choose_spec (hstep 0 1)).2
+      | succ k =>
+        have h := (Classical.choose_spec (hstep (φ k + 1) ((k : ℝ) + 2))).2
+        have hcast : ((k + 1 : ℕ) : ℝ) + 1 = (k : ℝ) + 2 := by push_cast; ring
+        rw [hcast]
+        exact h
+    have hφ_pos : ∀ k : ℕ, 0 < ‖z (φ k)‖ := fun k ↦
+      lt_trans (by positivity) (hφ_gt k)
+    have hnorm_top : Tendsto (fun k ↦ ‖z (φ k)‖) atTop atTop :=
+      tendsto_atTop_mono (fun k ↦ (hφ_gt k).le)
+        (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds)
+    let u : ℕ → H := fun k ↦ ‖z (φ k)‖⁻¹ • z (φ k)
+    have hu_sph : ∀ k, u k ∈ Metric.sphere (0 : H) 1 := fun k ↦ by
+      rw [Metric.mem_sphere, dist_zero_right, norm_smul, Real.norm_of_nonneg
+        (inv_nonneg.2 (hφ_pos k).le), inv_mul_cancel₀ (hφ_pos k).ne']
+    obtain ⟨ubar, hubar_sph, ψ, hψ_mono, hu_lim⟩ :=
+      (isCompact_sphere (0 : H) 1).tendsto_subseq hu_sph
+    have hubar_n : ‖ubar‖ = 1 := by
+      simpa [Metric.mem_sphere, dist_zero_right] using hubar_sph
+    have hubar_L : ubar ∈ L := by
+      have hL_closed : IsClosed (L : Set H) := Submodule.isClosed_of_finiteDimensional L
+      exact hL_closed.mem_of_tendsto hu_lim (Eventually.of_forall fun k ↦
+        L.smul_mem _ (hzL (φ (ψ k))))
+    have hubar_hor : ubar ∈ horizonCone C := by
+      rw [mem_horizonCone_iff_exists_seq]
+      exact ⟨fun k ↦ z (φ (ψ k)), fun k ↦ ‖z (φ (ψ k))‖⁻¹,
+        fun k ↦ hzC _, fun k ↦ inv_pos.2 (hφ_pos _),
+        tendsto_inv_atTop_zero.comp (hnorm_top.comp hψ_mono.tendsto_atTop), hu_lim⟩
+    have hy_ubar : ⟪(y : H), ubar⟫_ℝ = 0 := by
+      have h_inner_lim : Tendsto (fun k ↦ ⟪(y : H), u (ψ k)⟫_ℝ) atTop (𝓝 ⟪(y : H), ubar⟫_ℝ) :=
+        (continuous_const.inner continuous_id).continuousAt.tendsto.comp hu_lim
+      have h_inner_zero : Tendsto (fun k ↦ ⟪(y : H), u (ψ k)⟫_ℝ) atTop (𝓝 0) := by
+        have h_eq : (fun k ↦ ⟪(y : H), u (ψ k)⟫_ℝ) =
+            fun k ↦ ‖z (φ (ψ k))‖⁻¹ * ⟪(y : H), z (φ (ψ k))⟫_ℝ := by
+          ext k; simp [u, real_inner_smul_right]
+        rw [h_eq]
+        refine squeeze_zero_norm' (a := fun k ↦ ‖z (φ (ψ k))‖⁻¹ * max |α - 1| |α|)
+          (Eventually.of_forall fun k ↦ ?_) ?_
+        · rw [norm_mul, Real.norm_of_nonneg (inv_nonneg.2 (hφ_pos _).le)]
+          refine mul_le_mul_of_nonneg_left ?_ (inv_nonneg.2 (hφ_pos _).le)
+          have h1 : α - 1 < ⟪(y : H), z (φ (ψ k))⟫_ℝ := by
+            have hle1 : 1 / ((Nat.cast (φ (ψ k)) : ℝ) + 1) ≤ 1 := by
+              rw [div_le_one (by positivity)]
+              exact le_add_of_nonneg_left (Nat.cast_nonneg _)
+            linarith [hz_gt (φ (ψ k))]
+          have h2 := hz_le (φ (ψ k))
+          rw [Real.norm_eq_abs]
+          exact abs_le.2
+            ⟨by linarith [neg_abs_le (α - 1), le_max_left |α - 1| |α|],
+             by linarith [le_abs_self α, le_max_right |α - 1| |α|]⟩
+        · simpa using (tendsto_inv_atTop_zero.comp
+            (hnorm_top.comp hψ_mono.tendsto_atTop)).mul_const (max |α - 1| |α|)
+      exact tendsto_nhds_unique h_inner_lim h_inner_zero
+    have hy_pert_mem_aff : (y : H) + (r / 2) • ubar ∈ affineSpan ℝ (barrierCone C) := by
+      have hvadd := AffineSubspace.vadd_mem_of_mem_direction (L.smul_mem (r / 2) hubar_L) y.2
+      simpa [vadd_eq_add, add_comm] using hvadd
+    have hy_pert_bar : (y : H) + (r / 2) • ubar ∈ barrierCone C := by
+      have hdist : dist (⟨(y : H) + (r / 2) • ubar, hy_pert_mem_aff⟩ :
+          affineSpan ℝ (barrierCone C)) y < r := by
+        rw [Subtype.dist_eq, dist_eq_norm, add_sub_cancel_left, norm_smul,
+          Real.norm_of_nonneg (half_pos hr_pos).le, hubar_n, mul_one]
+        linarith
+      exact hr_ball hdist
+    have hpol : ubar ∈ polarSet (barrierCone C) := by
+      rwa [← horizonCone_eq_polarSet_barrierCone hne hclosed hconv]
+    rw [polarSet_eq_polarCone_of_isCone (isCone_barrierCone C),
+      Optimization.mem_polarCone_iff] at hpol
+    have hle0 := hpol ((y : H) + (r / 2) • ubar) hy_pert_bar
+    have heq_pos : ⟪ubar, (y : H) + (r / 2) • ubar⟫_ℝ = r / 2 := by
+      rw [inner_add_right, real_inner_smul_right, real_inner_comm, hy_ubar,
+        real_inner_self_eq_norm_sq, hubar_n]
+      ring
+    linarith
+  obtain ⟨R, hR⟩ := (Metric.isBounded_iff_subset_closedBall (0 : H)).1 hzbdd
+  obtain ⟨x, _, φ, hφ_mono, hx_lim⟩ :=
+    (isCompact_closedBall (0 : H) R).tendsto_subseq (fun k ↦ hR (mem_range_self k))
+  have hxC : x ∈ C := hclosed.mem_of_tendsto hx_lim (Eventually.of_forall fun k ↦ hzC (φ k))
+  have hx_inner : ⟪(y : H), x⟫_ℝ = α := by
+    have h_lim : Tendsto (fun k ↦ ⟪(y : H), z (φ k)⟫_ℝ) atTop (𝓝 ⟪(y : H), x⟫_ℝ) :=
+      (continuous_const.inner continuous_id).continuousAt.tendsto.comp hx_lim
+    have h_inv0 : Tendsto (fun k : ℕ ↦ α - 1 / ((φ k : ℝ) + 1)) atTop (𝓝 (α - 0)) := by
+      refine tendsto_const_nhds.sub ?_
+      have h_nat : Tendsto (fun k : ℕ ↦ (φ k : ℝ) + 1) atTop atTop :=
+        (tendsto_natCast_atTop_atTop.comp hφ_mono.tendsto_atTop).atTop_add tendsto_const_nhds
+      have h_inv : Tendsto (fun k : ℕ ↦ ((φ k : ℝ) + 1)⁻¹) atTop (𝓝 0) :=
+        tendsto_inv_atTop_zero.comp h_nat
+      simpa [one_div] using h_inv
+    rw [sub_zero] at h_inv0
+    exact tendsto_nhds_unique h_lim (tendsto_of_tendsto_of_tendsto_of_le_of_le h_inv0
+      tendsto_const_nhds (fun k ↦ (hz_gt (φ k)).le) (fun k ↦ hz_le (φ k)))
+  refine mem_iUnion₂.2 ⟨x, hxC, hxC, fun w hw ↦ ?_⟩
+  rw [inner_sub_right]
+  have hw_le : ⟪(y : H), w⟫_ℝ ≤ α := le_csSup hSbdd ⟨w, hw, rfl⟩
+  linarith
+
 end PointednessAndProjections
 
 /-! ### Subdifferential Relationships -/
@@ -886,6 +1087,7 @@ section SubdifferentialRelationships
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
 /-- The primal Clarke horizon subdifferential `∂̄^∞ f(x) = {v | (v, 0) ∈ N̄_{epi f}(x, f(x))}`. -/
+@[expose]
 def innerErealClarkeHorizonSubdiff (f : H → EReal) (x : H) : Set H :=
   {g | f x ≠ ⊥ ∧ f x ≠ ⊤ ∧
     (innerSL ℝ g).comp (ContinuousLinearMap.fst ℝ H ℝ) ∈
@@ -901,7 +1103,7 @@ theorem innerErealClarkeHorizonSubdiff_def (f : H → EReal) (x : H) :
             (VariationalAnalysis.epigraph f) (x, (f x).toReal)))} := rfl
 
 /-- Membership characterization for `innerErealClarkeHorizonSubdiff`. -/
-@[simp, grind =]
+@[grind =]
 theorem mem_innerErealClarkeHorizonSubdiff_iff {f : H → EReal} {x g : H} :
     g ∈ innerErealClarkeHorizonSubdiff f x ↔ f x ≠ ⊥ ∧ f x ≠ ⊤ ∧
       (innerSL ℝ g).comp (ContinuousLinearMap.fst ℝ H ℝ) ∈
@@ -919,7 +1121,7 @@ theorem isClosed_innerErealClarkeHorizonSubdiff (f : H → EReal) (x : H) :
         (fun g : H ↦ (innerSL ℝ g).comp (ContinuousLinearMap.fst ℝ H ℝ)) ⁻¹'
           closure (convexHull ℝ (VariationalAnalysis.limitingNormalCone
             (VariationalAnalysis.epigraph f) (x, (f x).toReal))) by
-      ext g; simp [hfin.1, hfin.2]]
+      ext g; simp [mem_innerErealClarkeHorizonSubdiff_iff, hfin.1, hfin.2]]
     exact isClosed_closure.preimage hc
   · rw [show innerErealClarkeHorizonSubdiff f x = ∅ from
       eq_empty_of_forall_notMem fun _ h ↦ hfin ⟨h.1, h.2.1⟩]
@@ -988,6 +1190,7 @@ theorem isCone_innerErealClarkeHorizonSubdiff_of_nonempty {f : H → EReal} {x :
     ext <;> simp [innerSL_apply_apply]
 
 /-- `ε`-approximate Clarke subdifferential `∂̄_ε f(x̄) = ⋃ x ∈ x̄ + ε B, ∂̄ f(x)`. -/
+@[expose]
 def epsClarkeSubdiff (f : H → ℝ) (ε : ℝ) (x : H) : Set H :=
   {v | ∃ y ∈ Metric.closedBall x ε,
     v ∈ VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) y}
@@ -999,12 +1202,13 @@ theorem epsClarkeSubdiff_def (f : H → ℝ) (ε : ℝ) (x : H) :
         v ∈ VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) y} := rfl
 
 /-- Membership characterization for `epsClarkeSubdiff`. -/
-@[simp, grind =]
+@[grind =]
 theorem mem_epsClarkeSubdiff_iff {f : H → ℝ} {ε : ℝ} {x v : H} :
     v ∈ epsClarkeSubdiff f ε x ↔ ∃ y ∈ Metric.closedBall x ε,
       v ∈ VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) y := Iff.rfl
 
 /-- Regular tangent cone `T̂_S(p) = (N̄_S(p))^*` as the dual polar of the limiting normal cone. -/
+@[expose]
 def regularTangentCone {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (S : Set E) (p : E) : Set E :=
   {v : E | ∀ Φ ∈ VariationalAnalysis.limitingNormalCone S p, Φ v ≤ 0}
@@ -1018,6 +1222,7 @@ theorem regularTangentCone_def {E : Type*} [NormedAddCommGroup E] [NormedSpace �
 
 /-- Regular subderivative `d̂ f(x)(d) : EReal`, whose epigraph equals
 `regularTangentCone (epigraph f) (x, (f x).toReal)`. -/
+@[expose]
 noncomputable def regularSubderiv (f : H → EReal) (x : H) (d : H) : EReal :=
   sInf ((fun μ : ℝ ↦ (μ : EReal)) ''
     {μ : ℝ | (d, μ) ∈ regularTangentCone (VariationalAnalysis.epigraph f) (x, (f x).toReal)})

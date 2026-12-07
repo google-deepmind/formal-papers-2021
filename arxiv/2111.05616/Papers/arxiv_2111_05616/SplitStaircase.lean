@@ -11,8 +11,9 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2111_05616.Defs
+public import Mathlib.Analysis.Matrix.PosDef
 
+import Papers.arxiv_2111_05616.Defs
 import TauCeti.Analysis.InnerProductSpace.SingularValues
 
 /-!
@@ -22,14 +23,14 @@ Dependent block-partitioned matrix carriers (`SigmaBlockIdx`, `sigmaBlock`, `sig
 the simultaneous unitary reduction of a pair $(H, S)$ with $0 \ne H = H^* \ge 0$ and $S = -S^*$ to
 the split staircase form (`SplitStaircaseForm`) for Candan Güdücü, Jörg Liesen, Volker Mehrmann,
 and Daniel B. Szyld, *On Non-Hermitian Positive (Semi)Definite Linear Algebraic Systems Arising
-from Dissipative Hamiltonian DAEs* (`arXiv:2111.05616v1`), proved under standard Lean axioms.
+from Dissipative Hamiltonian DAEs* (`arXiv:2111.05616v3`), proved under standard Lean axioms.
 
 ## Main declarations
 
 - `SigmaBlockIdx`, `sigmaBlock`, `sigmaBlock_ext`, `sigmaBlock_mul`, `sigmaBlockDiag`,
   `sigmaBlockDiag_mul`, `isUnit_sigmaBlockDiag_iff`: dependent $\Sigma$-indexed block matrix
   extractions, block-diagonal matrices, and blockwise unit characterization.
-- `SplitStaircaseForm`, `SplitStaircaseForm.H_blk`, `SplitStaircaseForm.S_blk`,
+- `SplitStaircaseForm`, `SplitStaircaseForm.hBlk`, `SplitStaircaseForm.sBlk`,
   `SplitStaircaseForm.reindex_conj_add_eq`: simultaneous unitary staircase decomposition with
   $U^* H U = \mathrm{diag}(H_{11}, 0)$, $H_{11} > 0$, and block-tridiagonal skew-Hermitian
   $U^* S U$ having full-row-rank subdiagonal blocks $[\Sigma_{i,i-1}\; 0]$.
@@ -41,10 +42,9 @@ from Dissipative Hamiltonian DAEs* (`arXiv:2111.05616v1`), proved under standard
 
 ## Source correspondence
 
-- `GudLMS21_arxiv.tex`:
-  - Section `\label{sec:lin-sys}`, Lemma `\label{lem:sts}` and `\eqref{eq:stcform}`,
-    lines 537--594 (including the nonsingular $U = I$, $r = 2$, $n_1 = n$, $n_2 = 0$ case at
-    line 560).
+- `glms.tex`:
+  - Section 4, Lemma 2 and equation (4.3), lines 521--576 (including the nonsingular $U = I$,
+    $r = 2$, $n_1 = n$, $n_2 = 0$ case at line 542).
 
 ## Formalization Notes
 
@@ -303,26 +303,26 @@ namespace SplitStaircaseForm
 variable {n : ℕ} {𝕜 : Type*} [RCLike 𝕜] {H S : Matrix (Fin n) (Fin n) 𝕜}
 
 /-- Transformed Hermitian part $U^* H U$ reindexed onto `SigmaBlockIdx st.dims`. -/
-@[expose] noncomputable def H_blk (st : SplitStaircaseForm H S) :
+@[expose] noncomputable def hBlk (st : SplitStaircaseForm H S) :
     Matrix (SigmaBlockIdx st.dims) (SigmaBlockIdx st.dims) 𝕜 :=
   (((st.U : Matrix (Fin n) (Fin n) 𝕜)ᴴ * H * (st.U : Matrix (Fin n) (Fin n) 𝕜)).reindex
     st.equiv.symm st.equiv.symm)
 
-/-- Definitional formula for `SplitStaircaseForm.H_blk`. -/
+/-- Definitional formula for `SplitStaircaseForm.hBlk`. -/
 theorem H_blk_def (st : SplitStaircaseForm H S) :
-    st.H_blk = (((st.U : Matrix (Fin n) (Fin n) 𝕜)ᴴ * H *
+    st.hBlk = (((st.U : Matrix (Fin n) (Fin n) 𝕜)ᴴ * H *
       (st.U : Matrix (Fin n) (Fin n) 𝕜)).reindex st.equiv.symm st.equiv.symm) := by
   rfl
 
 /-- Transformed skew-Hermitian part $U^* S U$ reindexed onto `SigmaBlockIdx st.dims`. -/
-@[expose] noncomputable def S_blk (st : SplitStaircaseForm H S) :
+@[expose] noncomputable def sBlk (st : SplitStaircaseForm H S) :
     Matrix (SigmaBlockIdx st.dims) (SigmaBlockIdx st.dims) 𝕜 :=
   (((st.U : Matrix (Fin n) (Fin n) 𝕜)ᴴ * S * (st.U : Matrix (Fin n) (Fin n) 𝕜)).reindex
     st.equiv.symm st.equiv.symm)
 
-/-- Definitional formula for `SplitStaircaseForm.S_blk`. -/
+/-- Definitional formula for `SplitStaircaseForm.sBlk`. -/
 theorem S_blk_def (st : SplitStaircaseForm H S) :
-    st.S_blk = (((st.U : Matrix (Fin n) (Fin n) 𝕜)ᴴ * S *
+    st.sBlk = (((st.U : Matrix (Fin n) (Fin n) 𝕜)ᴴ * S *
       (st.U : Matrix (Fin n) (Fin n) 𝕜)).reindex st.equiv.symm st.equiv.symm) := by
   rfl
 
@@ -330,7 +330,7 @@ theorem S_blk_def (st : SplitStaircaseForm H S) :
 `SigmaBlockIdx st.dims`. -/
 theorem reindex_conj_add_eq (st : SplitStaircaseForm H S) :
     (((st.U : Matrix (Fin n) (Fin n) 𝕜)ᴴ * (H + S) * (st.U : Matrix (Fin n) (Fin n) 𝕜)).reindex
-      st.equiv.symm st.equiv.symm) = st.H_blk + st.S_blk := by
+      st.equiv.symm st.equiv.symm) = st.hBlk + st.sBlk := by
   rw [H_blk_def, S_blk_def, Matrix.mul_add, Matrix.add_mul]; ext x y; simp
 
 end SplitStaircaseForm
@@ -1148,10 +1148,10 @@ theorem exists_splitStaircaseForm {n : ℕ} {H S : Matrix (Fin n) (Fin n) 𝕜}
     subdiag_sigma := fun k hk ↦ by rw [hUSU_eq]; exact hsub k hk }⟩
 
 /-- Nonzero skew-Hermitian refinement of `exists_splitStaircaseForm`: when in addition $S \ne 0$,
-the transformed skew-Hermitian staircase matrix `st.S_blk` is also nonzero. -/
+the transformed skew-Hermitian staircase matrix `st.sBlk` is also nonzero. -/
 theorem exists_splitStaircaseForm_of_ne_zero {n : ℕ} {H S : Matrix (Fin n) (Fin n) 𝕜}
     (hH : H.PosSemidef) (hH_ne : H ≠ 0) (hS : S = -Sᴴ) (hS_ne : S ≠ 0) :
-    ∃ st : SplitStaircaseForm H S, st.S_blk ≠ 0 := by
+    ∃ st : SplitStaircaseForm H S, st.sBlk ≠ 0 := by
   obtain ⟨st⟩ := exists_splitStaircaseForm hH hH_ne hS
   refine ⟨st, fun h0 ↦ hS_ne ?_⟩
   have hconj0 :

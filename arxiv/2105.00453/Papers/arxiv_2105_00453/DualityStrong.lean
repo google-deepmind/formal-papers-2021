@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amélie Lambert, "A tight compact
    quadratically constrained convex relaxation of the Optimal Power Flow problem",
-   arXiv:2105.00453, https://arxiv.org/abs/2105.00453. Original paper copyright (c) 2021 the
+   arXiv:2105.00453v1, https://arxiv.org/abs/2105.00453. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 
 Formalizes strong duality between `(SDP)` and `(D)` and **Theorem 1** (`v(P) = v(SDP)`) from
 Section 4 of Amélie Lambert, *A tight compact quadratically constrained convex relaxation of the
-Optimal Power Flow problem* (`arXiv:2105.00453`), inside `namespace Papers.arxiv_2105_00453`:
+Optimal Power Flow problem* (`arXiv:2105.00453v1`), inside `namespace Papers.arxiv_2105_00453`:
 
 1. **Dual feasibility & box-empty divergence**: constructs an explicit `(D)`-feasible dual
    solution whenever `∀ i, 0 ≤ C_{i,i}`, and proves `sdpDualOptVal = ⊤` whenever any generation

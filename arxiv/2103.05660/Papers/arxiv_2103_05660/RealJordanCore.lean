@@ -161,7 +161,9 @@ theorem realCol_def (D : RealJordanDecomp A) (i : Fin D.kReal) :
 @[simp, grind =] theorem val_realCol (D : RealJordanDecomp A) (i : Fin D.kReal) :
     (D.realCol i).1 = i.1 := by rfl
 theorem realCol_injective (D : RealJordanDecomp A) : Function.Injective D.realCol :=
-  fun _ _ h ↦ Fin.ext (by simpa using congrArg Fin.val h)
+  fun _ _ h ↦ Fin.ext (by
+    have hv := congrArg Fin.val h
+    simpa [D.val_realCol] using hv)
 /-- First column index `kReal + 2 * j` in `Fin d` of the `j`-th `2 × 2` complex block. -/
 def complexColFst (D : RealJordanDecomp A) (j : Fin D.kComplex) : Fin d :=
   ⟨D.kReal + 2 * j.1, by have := D.dim_eq; omega⟩
@@ -170,7 +172,8 @@ theorem complexColFst_def (D : RealJordanDecomp A) (j : Fin D.kComplex) :
 @[simp, grind =] theorem val_complexColFst (D : RealJordanDecomp A) (j : Fin D.kComplex) :
     (D.complexColFst j).1 = D.kReal + 2 * j.1 := by rfl
 theorem complexColFst_injective (D : RealJordanDecomp A) : Function.Injective D.complexColFst :=
-  fun _ _ h ↦ Fin.ext (by have hv := congrArg Fin.val h; simp only [val_complexColFst] at hv; omega)
+  fun _ _ h ↦ Fin.ext (by
+    have hv := congrArg Fin.val h; simp only [D.val_complexColFst] at hv; omega)
 /-- Second column index `kReal + 2 * j + 1` in `Fin d` of the `j`-th `2 × 2` complex block. -/
 def complexColSnd (D : RealJordanDecomp A) (j : Fin D.kComplex) : Fin d :=
   ⟨D.kReal + 2 * j.1 + 1, by have := D.dim_eq; omega⟩
@@ -179,19 +182,20 @@ theorem complexColSnd_def (D : RealJordanDecomp A) (j : Fin D.kComplex) :
 @[simp, grind =] theorem val_complexColSnd (D : RealJordanDecomp A) (j : Fin D.kComplex) :
     (D.complexColSnd j).1 = D.kReal + 2 * j.1 + 1 := by rfl
 theorem complexColSnd_injective (D : RealJordanDecomp A) : Function.Injective D.complexColSnd :=
-  fun _ _ h ↦ Fin.ext (by have hv := congrArg Fin.val h; simp only [val_complexColSnd] at hv; omega)
+  fun _ _ h ↦ Fin.ext (by
+    have hv := congrArg Fin.val h; simp only [D.val_complexColSnd] at hv; omega)
 
 @[simp] theorem complexColFst_ne_complexColSnd (D : RealJordanDecomp A) (j₁ j₂ : Fin D.kComplex) :
     D.complexColFst j₁ ≠ D.complexColSnd j₂ := fun h ↦ by
-  have hv := congrArg Fin.val h; simp only [val_complexColFst, val_complexColSnd] at hv; omega
+  have hv := congrArg Fin.val h; simp only [D.val_complexColFst, D.val_complexColSnd] at hv; omega
 
 @[simp] theorem realCol_ne_complexColFst (D : RealJordanDecomp A) (i : Fin D.kReal)
     (j : Fin D.kComplex) : D.realCol i ≠ D.complexColFst j := fun h ↦ by
-  have hv := congrArg Fin.val h; simp only [val_realCol, val_complexColFst] at hv; omega
+  have hv := congrArg Fin.val h; simp only [D.val_realCol, D.val_complexColFst] at hv; omega
 
 @[simp] theorem realCol_ne_complexColSnd (D : RealJordanDecomp A) (i : Fin D.kReal)
     (j : Fin D.kComplex) : D.realCol i ≠ D.complexColSnd j := fun h ↦ by
-  have hv := congrArg Fin.val h; simp only [val_realCol, val_complexColSnd] at hv; omega
+  have hv := congrArg Fin.val h; simp only [D.val_realCol, D.val_complexColSnd] at hv; omega
 
 /-- Block index in `Fin D.numBlocks` of the `i`-th real block. -/
 def realBlock (D : RealJordanDecomp A) (i : Fin D.kReal) : Fin D.numBlocks :=
@@ -201,7 +205,9 @@ theorem realBlock_def (D : RealJordanDecomp A) (i : Fin D.kReal) :
 @[simp, grind =] theorem val_realBlock (D : RealJordanDecomp A) (i : Fin D.kReal) :
     (D.realBlock i).1 = i.1 := by rfl
 theorem realBlock_injective (D : RealJordanDecomp A) : Function.Injective D.realBlock :=
-  fun _ _ h ↦ Fin.ext (by simpa using congrArg Fin.val h)
+  fun _ _ h ↦ Fin.ext (by
+    have hv := congrArg Fin.val h
+    simpa [D.val_realBlock] using hv)
 /-- Block index in `Fin D.numBlocks` of the `j`-th complex block. -/
 def complexBlock (D : RealJordanDecomp A) (j : Fin D.kComplex) : Fin D.numBlocks :=
   ⟨D.kReal + j.1, by rw [numBlocks_def]; omega⟩
@@ -210,10 +216,11 @@ theorem complexBlock_def (D : RealJordanDecomp A) (j : Fin D.kComplex) :
 @[simp, grind =] theorem val_complexBlock (D : RealJordanDecomp A) (j : Fin D.kComplex) :
     (D.complexBlock j).1 = D.kReal + j.1 := by rfl
 theorem complexBlock_injective (D : RealJordanDecomp A) : Function.Injective D.complexBlock :=
-  fun _ _ h ↦ Fin.ext (by have hv := congrArg Fin.val h; simp only [val_complexBlock] at hv; omega)
+  fun _ _ h ↦ Fin.ext (by
+    have hv := congrArg Fin.val h; simp only [D.val_complexBlock] at hv; omega)
 @[simp] theorem realBlock_ne_complexBlock (D : RealJordanDecomp A) (i : Fin D.kReal)
     (j : Fin D.kComplex) : D.realBlock i ≠ D.complexBlock j := fun h ↦ by
-  have hv := congrArg Fin.val h; simp only [val_realBlock, val_complexBlock] at hv; omega
+  have hv := congrArg Fin.val h; simp only [D.val_realBlock, D.val_complexBlock] at hv; omega
 /-- Dimension-to-block index map (`eq:i-k-functions`). -/
 def blockOfDim (D : RealJordanDecomp A) (r : Fin d) : Fin D.numBlocks :=
   if h : r.1 < D.kReal then ⟨r.1, by rw [numBlocks_def]; omega⟩
@@ -371,7 +378,7 @@ theorem hasDistinctEigenvalues_def (D : RealJordanDecomp A) :
           D.complexRe j₂ + D.complexIm j₂ * Complex.I ∧
         (D.complexRe j₁ : ℂ) + D.complexIm j₁ * Complex.I ≠
           D.complexRe j₂ - D.complexIm j₂ * Complex.I)) := by rfl
-@[simp, grind =] theorem hasDistinctEigenvalues_iff {D : RealJordanDecomp A} :
+theorem hasDistinctEigenvalues_iff {D : RealJordanDecomp A} :
     D.HasDistinctEigenvalues ↔ Function.Injective D.realEig ∧ (∀ j, D.complexIm j ≠ 0) ∧
       (∀ j₁ j₂, j₁ ≠ j₂ →
         (D.complexRe j₁ : ℂ) + D.complexIm j₁ * Complex.I ≠
@@ -427,7 +434,7 @@ private lemma charpoly_modalDampedMatrix_neg {κ : Type*} [Fintype κ] [Decidabl
 theorem jordanMatrix_charpoly (D : RealJordanDecomp A) :
     D.jordanMatrix.charpoly = (∏ i : Fin D.kReal, (X - C (D.realEig i))) *
       ∏ j : Fin D.kComplex, ((X - C (D.complexRe j)) ^ 2 + C (D.complexIm j ^ 2)) := by
-  rw [jordanMatrix_def, mkJordanMatrix_def, charpoly_reindex, charpoly_fromBlocks_zero₂₁,
+  rw [D.jordanMatrix_def, mkJordanMatrix_def, charpoly_reindex, charpoly_fromBlocks_zero₂₁,
     charpoly_diagonal, charpoly_modalDampedMatrix_neg]
 
 theorem charpoly_eq (D : RealJordanDecomp A) :
@@ -527,13 +534,13 @@ def IsComplexUnitNormalized (D : RealJordanDecomp A) : Prop :=
 theorem isComplexUnitNormalized_def (D : RealJordanDecomp A) :
     D.IsComplexUnitNormalized = ((∀ i : Fin D.kReal, ∑ r : Fin d, (D.Q r (D.realCol i)) ^ 2 = 1) ∧
       (∀ j : Fin D.kComplex,
-        ∑ r : Fin d, ((D.Q r (D.complexColFst j)) ^ 2 + (D.Q r (D.complexColSnd j)) ^ 2) = 1)) := by
-  rfl
-@[simp, grind =] theorem isComplexUnitNormalized_iff {D : RealJordanDecomp A} :
+        ∑ r : Fin d, ((D.Q r (D.complexColFst j)) ^ 2 + (D.Q r (D.complexColSnd j)) ^ 2) = 1)) :=
+  by rfl
+theorem isComplexUnitNormalized_iff {D : RealJordanDecomp A} :
     D.IsComplexUnitNormalized ↔ (∀ i : Fin D.kReal, ∑ r : Fin d, (D.Q r (D.realCol i)) ^ 2 = 1) ∧
       (∀ j : Fin D.kComplex,
-        ∑ r : Fin d, ((D.Q r (D.complexColFst j)) ^ 2 + (D.Q r (D.complexColSnd j)) ^ 2) = 1) := by
-  rfl
+        ∑ r : Fin d, ((D.Q r (D.complexColFst j)) ^ 2 + (D.Q r (D.complexColSnd j)) ^ 2) = 1) :=
+  by rfl
 
 theorem isComplexUnitNormalized_of_mem_orthogonalGroup {D : RealJordanDecomp A}
     (hk : D.kComplex = 0) (hQ : D.Q ∈ Matrix.orthogonalGroup (Fin d) ℝ) :
@@ -933,8 +940,8 @@ def coordBlockSubspace (D : RealJordanDecomp A) (k : Fin D.numBlocks) :
   Submodule.span ℝ {v : Fin d → ℝ | ∃ r : Fin d, D.blockOfDim r = k ∧ v = Pi.single r 1}
 theorem coordBlockSubspace_def (D : RealJordanDecomp A) (k : Fin D.numBlocks) :
     D.coordBlockSubspace k =
-      Submodule.span ℝ {v : Fin d → ℝ | ∃ r : Fin d, D.blockOfDim r = k ∧ v = Pi.single r 1} := by
-  rfl
+      Submodule.span ℝ {v : Fin d → ℝ | ∃ r : Fin d, D.blockOfDim r = k ∧ v = Pi.single r 1} :=
+  by rfl
 theorem mem_coordBlockSubspace_iff {D : RealJordanDecomp A} {k : Fin D.numBlocks}
     {x : Fin d → ℝ} : x ∈ D.coordBlockSubspace k ↔ ∀ r : Fin d, D.blockOfDim r ≠ k → x r = 0 := by
   constructor
@@ -992,10 +999,11 @@ def qLinearEquiv (D : RealJordanDecomp A) : (Fin d → ℝ) ≃ₗ[ℝ] (Fin d �
 @[simp, grind =] theorem qLinearEquiv_symm_apply (D : RealJordanDecomp A) (x : Fin d → ℝ) :
     D.qLinearEquiv.symm x = D.Q⁻¹ *ᵥ x := by simp [qLinearEquiv]
 theorem coe_qLinearEquiv (D : RealJordanDecomp A) :
-    (D.qLinearEquiv : (Fin d → ℝ) →ₗ[ℝ] (Fin d → ℝ)) = D.Q.mulVecLin := by ext x r; simp
+    (D.qLinearEquiv : (Fin d → ℝ) →ₗ[ℝ] (Fin d → ℝ)) = D.Q.mulVecLin := by
+  ext x r; simp [D.qLinearEquiv_apply]
 theorem blockSubspace_eq_map_qLinearEquiv (D : RealJordanDecomp A) (k : Fin D.numBlocks) :
     D.blockSubspace k = (D.coordBlockSubspace k).map D.qLinearEquiv.toLinearMap := by
-  rw [blockSubspace_def, coe_qLinearEquiv]
+  rw [D.blockSubspace_def, D.coe_qLinearEquiv]
 theorem qLinearEquiv_symm_conj (D : RealJordanDecomp A) :
     D.qLinearEquiv.symm.conj A.mulVecLin = D.jordanMatrix.mulVecLin := by
   ext x r; simp [LinearEquiv.conj_apply, mulVec_mulVec, ← D.Q_inv_mul_A_mul_Q]
@@ -1264,7 +1272,7 @@ def coordProj (D : RealJordanDecomp A) (k : Fin D.numBlocks) : Module.End ℝ (F
 
 theorem coordProj_mem_coordBlockSubspace (D : RealJordanDecomp A) (k : Fin D.numBlocks)
     (x : Fin d → ℝ) : D.coordProj k x ∈ D.coordBlockSubspace k := by
-  rw [mem_coordBlockSubspace_iff]; intro r hr; simp [hr]
+  rw [D.mem_coordBlockSubspace_iff]; intro r hr; simp [D.coordProj_apply, hr]
 
 theorem sum_coordProj (D : RealJordanDecomp A) (x : Fin d → ℝ) :
     ∑ k : Fin D.numBlocks, D.coordProj k x = x := by

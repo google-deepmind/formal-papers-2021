@@ -1,18 +1,20 @@
-# Self-supervised Representation Learning with Relative Predictive Coding (`arXiv:2103.11275v1`)
+# Self-supervised Representation Learning with Relative Predictive Coding (`arXiv:2103.11275v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *Self-supervised Representation Learning with Relative Predictive Coding*
 - **Author(s)**: Yao-Hung Hubert Tsai, Martin Q. Ma, Muqiao Yang, Han Zhao, Louis-Philippe Morency, Ruslan Salakhutdinov
 - **Copyright**: Copyright © 2021 Yao-Hung Hubert Tsai, Martin Q. Ma, Muqiao Yang, Han Zhao, Louis-Philippe Morency, Ruslan Salakhutdinov (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.11275 (`arXiv:2103.11275v1`); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2103.11275 (`arXiv:2103.11275v3`); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-All mathematical definitions, assumptions, lemmas, propositions, and proofs in `arXiv:2103.11275v1` (Sections 1–2, Appendix proofs `proof_lemma1.tex`, `proof_chi_RPC.tex`, `proof_prop1.tex`, `proof_prop2_asymp.tex`, `proof_prop2.tex`, and the normalization-free batch-loss lower bounds in `sections/experiment/vision.tex` and `sections/experiment/speech.tex`) are formalized inside `namespace Papers.arxiv_2103_11275` and verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero external axioms, zero `sorry`s, and zero unproven hypotheses.
+All mathematical definitions, assumptions, lemmas, propositions, and proofs in `arXiv:2103.11275v3` (Sections 1–2, Appendix proofs `proof_lemma1.tex`, `proof_chi_RPC.tex`, `proof_prop1.tex`, `proof_prop2_asymp.tex`, `proof_prop2.tex`, and the normalization-free batch-loss lower bounds in `sections/experiment/vision.tex` and `sections/experiment/speech.tex`) are formalized inside `namespace Papers.arxiv_2103_11275` and verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero external axioms, zero `sorry`s, and zero unproven hypotheses.
 
 Section 3, Section 5, and the empirical benchmark figures and tables (`tab:objectives` empirical checkmarks, CIFAR/ImageNet/LibriSpeech evaluations, hyperparameter ablations, and Gaussian MI plots) contain no further mathematical theorems. Where compiled mathematical statements or proof displays require sharpened exponents, explicit approximation-bias separation, or regular M-estimation hypotheses, those points are documented with compiling counterexamples and proved repairs in [Formalization Notes](#formalization-notes).
 
@@ -35,7 +37,7 @@ Section 3, Section 5, and the empirical benchmark figures and tables (`tab:objec
 
 ## Source-to-Lean Correspondence
 
-| Compiled Source Item (`arXiv:2103.11275v1`) | Lean Declaration(s) | Notes |
+| Compiled Source Item (`arXiv:2103.11275v3`) | Lean Declaration(s) | Notes |
 | :--- | :--- | :--- |
 | `sections/2_method.tex` (``, ``, ``) | `jDV`, `jNWJ`, `jJS`, `jCPC`, `jWPC`, `jDV_eq_toReal_klDiv`, `jNWJ_eq_toReal_klDiv`, `jJS_eq_two_mul_jensenShannonDiv_sub_log_two`, `jCPC_le_toReal_klDiv`, `jWPC_le_toReal_klDiv`, `jWPC_le_toReal_wassersteinEDist`, `jCPC_le_log`, `jWPC_le_jCPC` | Proved unconditionally for probability measures via truncated log-ratio / midpoint Radon–Nikodym approximants, KL chain rule, tilted measures, and Kantorovich–Rubinstein Wasserstein-1 duality. |
 | `sections/2_method.tex` (``) & `sections/proofs/proof_lemma1.tex` (``, ``) | `relativeRatioScalar`, `relativeDensityRatio`, `admissibleCritics`, `rpcPopulationScore`, `jRPC`, `relativeDensityRatio_bounds`, `isGreatest_rpcPopulationScore_relativeDensityRatio`, `jRPC_eq_rpcPopulationScore_relativeDensityRatio`, `inverseRelativeRatioScalar_relativeDensityRatio` | Exact pointwise quadratic completion over `L²(P_XY) ∩ L²(P_X ⊗ P_Y)`. |
@@ -52,20 +54,20 @@ Section 3, Section 5, and the empirical benchmark figures and tables (`tab:objec
 
 ## Formalization Notes
 
-### Mathematical Discrepancies and Formalization Notes (`arXiv:2103.11275v1`)
+### Mathematical Discrepancies and Formalization Notes (`arXiv:2103.11275v3`)
 
-The following discrepancies were identified and resolved during the Lean 4 formalization of *Self-supervised Representation Learning with Relative Predictive Coding* (`arXiv:2103.11275v1`). Each entry cites the exact compiled location in the source TeX, gives a compiling counterexample on genuine domain carriers satisfying all standing assumptions, and points to the proved sharp repair.
+The following discrepancies were identified and resolved during the Lean 4 formalization of *Self-supervised Representation Learning with Relative Predictive Coding* (`arXiv:2103.11275v3`). Each entry cites the exact compiled location in the source TeX, gives a compiling counterexample on genuine domain carriers satisfying all standing assumptions, and points to the proved sharp repair.
 
 ### 1. Quadratic Hoeffding Denominator in `sections/proofs/proof_prop1.tex` (``)
 
-- **Source location (`arXiv:2103.11275v1`)**: `sections/proofs/proof_prop1.tex`, Lemma (``, lines 67–76 and proof lines 133–146).
+- **Source location (`arXiv:2103.11275v3`)**: `sections/proofs/proof_prop1.tex`, Lemma (``, lines 67–76 and proof lines 133–146).
 - **Discrepancy**: For bounded critics $C_L \le f_\theta \le C_U$ with $U = \max\{|C_U|, |C_L|\}$, applying Hoeffding's inequality to the squared terms $f_\theta^2(x, y) \in [0, U^2]$ yields range width $U^2 - 0 = U^2$. Consequently, the squared range denominators in the last two exponential tail terms ($\beta |P_n(f_\theta^2) - P(f_\theta^2)| \ge \epsilon / 8$ and $\gamma |Q_m(f_\theta^2) - Q(f_\theta^2)| \ge \epsilon / 8$) are $32 U^4 \beta^2$ and $32 U^4 \gamma^2$, rather than $32 U^2 \beta^2$ and $32 U^2 \gamma^2$ as written in `` (which only matches when $U \le 1$).
 - **Compiling counterexample**: [`exists_counterexample_lemm_estimation_u_sq`](Papers/arxiv_2103_11275/SigmoidApproximation.lean) constructs the continuous non-atomic product measure `unifEuclid1.prod unifEuclid1` on `ℝ¹ × ℝ¹` (`α = β = γ = 1`, `cL = 0`, `cU = 100`, `U = 100`), a compact non-singleton three-layer sigmoid `NeuralNetwork.ANN` family `Θ` with Lipschitz constant `ρ = 25`, `n = m = 1`, and `ε = 4000`, where the `32 U²` upper bound evaluates to `8 exp(-50) < 1/16` while the true discrepancy tail probability is at least `1/16`.
 - **Sharp repair**: [`measureReal_rpcUniformDiscrepancy_ge_le_covering`](Papers/arxiv_2103_11275/CoveringEstimation.lean) proves the covering-number tail inequality with exact quadratic denominators `32 * criticSupBound cL cU ^ 4 * β ^ 2` and `32 * criticSupBound cL cU ^ 4 * γ ^ 2`, and [`measureReal_rpcUniformDiscrepancy_ge_le_covering_of_supBound_le_one`](Papers/arxiv_2103_11275/CoveringEstimation.lean) proves that the paper's `32 * criticSupBound cL cU ^ 2` formula holds whenever `criticSupBound cL cU ≤ 1`.
 
 ### 2. Model-Approximation Bias on Fixed Compact Parameter Sets (``, ``)
 
-- **Source location (`arXiv:2103.11275v1`)**: `sections/2_method.tex` (``, lines 108–110) and `sections/proofs/proof_prop1.tex` (``, lines 165–200).
+- **Source location (`arXiv:2103.11275v3`)**: `sections/2_method.tex` (``, lines 108–110) and `sections/proofs/proof_prop1.tex` (``, lines 165–200).
 - **Discrepancy**: In `sections/proofs/proof_prop1.tex` (`` and ``), a single fixed compact parameter set $\Theta \subseteq \mathbb{R}^d$ is shared between estimation and approximation, and `` writes $\exists \theta^* \in \Theta, |J_{\mathrm{RPC}} - \hat{J}^{m,n}_{\mathrm{RPC},\theta}| = O(\sqrt{(d + \log(1/\delta))/n'})$ without an explicit approximation-bias term (also writing $\hat{J}^{m,n}_{\mathrm{RPC},\theta}$ with an unbound subscript $\theta$ in place of $\hat{J}^{m,n}_{\mathrm{RPC}}$ or $\hat{J}^{m,n}_{\mathrm{RPC},\theta^*}$). On a fixed compact set $\Theta \subseteq \mathbb{R}^d$, unless $J_{\mathrm{RPC}}$ is realizable within $\Theta$ (`rpcApproxBias = 0`), a non-vanishing misspecification gap persists for arbitrarily large $n, m$.
 - **Compiling counterexample**: [`exists_compact_sigmoid_family_not_vanishing_error`](Papers/arxiv_2103_11275/ConsistencyBounds.lean) constructs a continuous non-atomic correlated measure on `[-1, 1] × [-1, 1]` mutually absolutely continuous with `marginalProd` and the compact non-singleton three-layer sigmoid `ANN` family `rpcSigmoidBox 1 1 1 (1 / 100) (-1) 1` (`d = 7`, `ρ = 2`, outputs in `[-1, 1]`), proves `7 / 150 ≤ rpcApproxBias 1 1 1 P_XY Θ F`, and shows that at `δ = 1 / 2` for every constant `C > 0` and all sufficiently large `n, m`, both `|jRPC - jRPCEmpirical|` and `inf_{θ ∈ Θ} |jRPC - rpcEmpiricalScore θ|` fail the un-biased `C √((d + log(1/δ)) / min n m)` bound with probability exceeding `δ`.
 - **Sharp repair**:
@@ -75,7 +77,7 @@ The following discrepancies were identified and resolved during the Lean 4 forma
 
 ### 3. Rearrangement Sign and Summation Bounds in `sections/proofs/proof_prop2.tex`
 
-- **Source location (`arXiv:2103.11275v1`)**: `sections/proofs/proof_prop2.tex`, unnumbered display (line 7, immediately preceding line 10 and ``).
+- **Source location (`arXiv:2103.11275v3`)**: `sections/proofs/proof_prop2.tex`, unnumbered display (line 7, immediately preceding line 10 and ``).
 - **Discrepancy**: When grouping the empirical RPC terms into positive-sample and negative-sample quadratic expressions, line 7 writes `+ \frac{1}{m} \sum_{j=m}^n (\alpha f_\theta(x'_j, y'_j) + \frac{\gamma}{2} f_\theta^2(x'_j, y'_j))` in place of `- \frac{1}{m} \sum_{j=1}^m (\alpha f_\theta(x'_j, y'_j) + \frac{\gamma}{2} f_\theta^2(x'_j, y'_j))` (both reversing the minus sign and setting the summation range to $j = m, \dots, n$). The Proposition statement `` (``) itself is unaffected and holds as stated.
 - **Compiling counterexample**: [`exists_counterexample_proof_prop2_rearrangement`](Papers/arxiv_2103_11275/AsymptoticVariance.lean) exhibits the continuous non-atomic correlated measure `corrRealMeas` on `ℝ × ℝ` and a compact nontrivial bounded `1`-smooth critic family at `α = β = γ = 1` under aligned 1-based sample indexing (`xs (i.1 + 1)`, `ys (j.1 + 1)` with `ys 2 = ys 1`), where the true empirical objective equals `0` while the displayed sum with `+ (1 / m) ∑_{j=m}^n` evaluates to `2` at `n = m = 1` (sign reversal alone) and `7 / 2` at `n = 2, m = 1` (combined sign and index-range discrepancy).
 - **Sharp repair**: [`rpcEmpiricalScore_eq_quadTerms`](Papers/arxiv_2103_11275/VarianceBounds.lean) establishes the exact decomposition `rpcEmpiricalScore α β γ xs ys f = (n : ℝ)⁻¹ * ∑ i, posQuadTerm β (f (xs i)) - (m : ℝ)⁻¹ * ∑ j, negQuadTerm α γ (f (ys j))`, from which [`variance_jRPCEmpirical_le`](Papers/arxiv_2103_11275/VarianceBounds.lean) proves `` via Efron–Stein–Popoviciu bounded differences.

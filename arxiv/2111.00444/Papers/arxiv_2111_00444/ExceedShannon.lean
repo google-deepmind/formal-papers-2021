@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jieao Zhu, Zijian Zhang, Zhongzhichao Wan,
-   Linglong Dai, "Finite-Time Capacity: Making Exceed-Shannon Possible?", arXiv:2111.00444 (v1),
+   Linglong Dai, "Finite-Time Capacity: Making Exceed-Shannon Possible?", arXiv:2111.00444 (v3),
    https://arxiv.org/abs/2111.00444. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -28,7 +28,7 @@ import Papers.arxiv_2111_00444.MercerCapacity
 
 Formalizes Section IV-A (`Theorem 2`, `Theorem 3`, `Remark 3`, `Remark 4`, Eq. (20)),
 Appendix C (`L453–499`), and Appendix D (`L501–526`) of Jieao Zhu, Zijian Zhang, Zhongzhichao Wan,
-and Linglong Dai, *"Finite-Time Capacity: Making Exceed-Shannon Possible?"* (`arXiv:2111.00444v1`,
+and Linglong Dai, *"Finite-Time Capacity: Making Exceed-Shannon Possible?"* (`arXiv:2111.00444v3`,
 `journal.tex`), plus Eq. (7) spectral duality, end-to-end Theorem 1
 -> Theorems 2–3 AWGN sample-limit Exceed-Shannon theorems, and a joint channel witness.
 
@@ -51,7 +51,7 @@ and Linglong Dai, *"Finite-Time Capacity: Making Exceed-Shannon Possible?"* (`ar
   `P = 1, α = 1, n₀ = 1, T = 1` stationary channel witness.
 
 ## Source correspondence
-`journal.tex` (`arXiv:2111.00444v1`),
+`journal.tex` (`arXiv:2111.00444v3`),
 Remarks 3–4 (`L356–367`), Appendix C (`L453–499`), and Appendix D (`L501–526`).
 
 ## Formalization Notes

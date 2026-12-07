@@ -1,7 +1,7 @@
 module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Ashwin Nayak, "Deterministic Algorithms for the Hidden Subgroup Problem", arXiv:2104.14436 (v1),
+Ashwin Nayak, "Deterministic Algorithms for the Hidden Subgroup Problem", arXiv:2104.14436 (v3),
 https://arxiv.org/abs/2104.14436 (DOI: 10.26421/QIC22.9-10-3). Original paper copyright (c)
 2021-2022 the author, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -17,10 +17,10 @@ import Mathlib.GroupTheory.SemidirectProduct
 import Mathlib.Tactic.FinCases
 
 /-!
-# Finding the Hidden Subgroup via Collision Oracles (`arXiv:2104.14436v1`, Section 6)
+# Finding the Hidden Subgroup via Collision Oracles (`arXiv:2104.14436v3`, Section 6)
 
 This module formalizes Section 6 of Ashwin Nayak, *"Deterministic Algorithms for the Hidden
-Subgroup Problem"*, `arXiv:2104.14436v1` (`main.tex`), extending
+Subgroup Problem"*, `arXiv:2104.14436v3` (`main.tex`), extending
 `Papers.arxiv_2104_14436.findCollision` and `Papers.arxiv_2104_14436.findNewCollision` to
 deterministic subgroup-finding algorithms:
 

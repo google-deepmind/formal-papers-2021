@@ -12,9 +12,10 @@ module
 -/
 
 public import Papers.arxiv_2112_00792.RowColTransform
-public import Papers.arxiv_2112_00792.Laplace
 public import Papers.arxiv_2112_00792.Straightening
 public import Papers.arxiv_2112_00792.MatrixRank
+
+import Papers.arxiv_2112_00792.Laplace
 
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith

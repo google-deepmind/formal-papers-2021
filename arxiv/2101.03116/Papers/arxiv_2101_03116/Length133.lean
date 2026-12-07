@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ilias Kotsireas, Christoph Koutschan,
-   "Legendre pairs of lengths $\ell \equiv 0$ (mod $3$)", arXiv:2101.03116v1,
+   "Legendre pairs of lengths $\ell \equiv 0$ (mod $3$)", arXiv:2101.03116v3,
    https://arxiv.org/abs/2101.03116, DOI: https://doi.org/10.1002/jcd.21806. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -19,7 +19,7 @@ import Mathlib.Tactic.Linarith
 /-!
 # Legendre Pairs of Length 133 and Order-268 Hadamard Matrices
 
-This module formalizes Section 4.4 (``, `main.tex:724-780`) of `arXiv:2101.03116v1`
+This module formalizes Section 4.4 (``, `main.tex:724-780`) of `arXiv:2101.03116v3`
 on Legendre pairs of length $\ell = 133 = 7 \cdot 19$ under standard Lean axioms:
 
 1. Construction and cardinality of the order-$3$ subgroup $H = \{1, 11, 121\} \le
@@ -59,7 +59,7 @@ on Legendre pairs of length $\ell = 133 = 7 \cdot 19$ under standard Lean axioms
 
 ## Source correspondence
 
-- `arXiv:2101.03116v1`, Section 4.4 (``, `main.tex:724-780`):
+- `arXiv:2101.03116v3`, Section 4.4 (``, `main.tex:724-780`):
   - Subgroup $H = \{1, 11, 121\} \le \mathbb{Z}_{133}^\star$, $44$ size-$3$ orbits, and search space
     $\binom{44}{22} = 2{,}104{,}098{,}963{,}720$ (`main.tex:727-729`): `subgroup133H`,
     `listOrder3Triples_133`, `fastNonzeroOrbits_133`, `nonzeroOrbitCount_133`,

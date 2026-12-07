@@ -1,5 +1,7 @@
 # Multi-rate Control Design under Input Constraints via Fixed-Time Barrier Functions
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of the multi-rate control design framework and closed-loop periodic safety
 theory of Kunal Garg, Ryan K. Cosner, Ugo Rosolia, Aaron D. Ames, and Dimitra Panagou,
 proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).

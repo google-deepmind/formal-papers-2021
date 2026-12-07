@@ -1,5 +1,7 @@
 # Frequency Estimation in the Shuffle Model with (Almost) a Single Message (`arXiv:2111.06833`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Qiyao Luo, Yilei Wang, and Ke Yi, *Frequency Estimation in the Shuffle Model with (Almost) a Single Message* (`arXiv:2111.06833v1`). All definitions, protocols (Algorithms 1–5), theorems (Theorems 2.1, 2.4, and 2.8), lemmas (Lemmas 2.2, 2.3, 2.5, 2.6, and 2.7), asymptotic corollaries (Corollaries 2.4.1 and 2.8.1), robust `(ε, δ, γ)` shuffle-DP guarantees, and non-degenerate joint-hypothesis non-vacuity witnesses are formally proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in `namespace Papers.arxiv_2111_06833`, with zero `sorry`s and zero external axioms.
 
 ## Source & Attribution
@@ -14,7 +16,6 @@ Lean 4 (`v4.36.0`) formalization of Qiyao Luo, Yilei Wang, and Ke Yi, *Frequency
 
 ## Module Structure
 
-- `Papers/arxiv_2111_06833.lean`: Root export module importing all submodules below.
 - `Papers/arxiv_2111_06833/Defs.lean`: Frequency counting (`trueFreq`), `(α, β)`-accuracy (`IsAccurate`), shuffle-model multiset composition (`shuffleMechanism`), Bernoulli-uniform message draws (`optionalUniformPMF`), and reusable privacy-loss tail and two-sided Chernoff lemmas built on `Cslib.Privacy.DifferentiallyPrivate`, `Cslib.Privacy.HammingAdjacent`, `Cslib.Probability.PMF.pi`, and `CslibFrontier.Probability.Chernoff`.
 - `Papers/arxiv_2111_06833/UniversalHash.lean`: Pairwise-independent Carter–Wegman hash family `h_{u,v}(x) = ((u x + v) mod q) mod b` (`HashKey`, `hashEval`), exact collision probability `p_col = (q - (q mod b)) (q + (q mod b) - b) / (q (q - 1) b) < 1 / b` (`pCol`, `hashEval_collision_prob`, `pCol_lt_inv_b`), Bertrand's postulate prime existence in `[B, 2 B)` (`exists_prime_in_range`), and explicit preimage enumeration `X(u, v, w)` (`preimageSet`, `preimageSet_eq_formula`, `card_preimageSet_le_ceil`, `expected_card_preimageSet_real`).
 - `Papers/arxiv_2111_06833/BallsIntoBins.lean`: Balls-into-bins mechanism `M^BIB` (Algorithm 1, `bibMechanism`), exact probability-ratio identity (`bibMechanism_ratio_identity`), and Theorem 2.1 (`bibMechanism_differentiallyPrivate`).

@@ -57,7 +57,7 @@ built over `Papers.arxiv_2105_08417.CoreAlgorithm`:
 
 ## Source correspondence
 
-Anchored to `main.tex` (Section 5, `arXiv:2105.08417v1`):
+Anchored to `main.tex` (Section 5, `arXiv:2105.08417v2`):
 - Algorithm 5.1: `Papers.arxiv_2105_08417.IsSimultAlgoTrace`,
   `Papers.arxiv_2105_08417.IsSimultAlgoTrace.εSeq_pos`,
   `Papers.arxiv_2105_08417.IsSimultAlgoTrace.εSeq_antitone`.

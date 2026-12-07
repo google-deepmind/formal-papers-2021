@@ -28,7 +28,7 @@ This module develops the one-sided derivative calculus for concave functions on 
 intervals `(a, b)` together with the theory of kernel functions on `(-1, 0) ∪ (0, 1)` and their
 continuous extended-real extensions `kernelExt K : [-1, 1] → EReal` for the formalization of
 Bálint Farkas, Béla Nagy, and Szilárd Gy. Révész, *A homeomorphism theorem for sums of
-translates* (`arXiv:2112.11029v1`) under standard Lean axioms.
+translates* (`arXiv:2112.11029v3`) under standard Lean axioms.
 
 ## Main declarations
 

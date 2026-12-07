@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shaojie Xu, Joel Vaughan, Jie Chen, Aijun
    Zhang, Agus Sudjianto, "Traversing the Local Polytopes of ReLU Neural Networks: A Unified
-   Approach for Network Verification", arXiv:2111.08922 (v1), https://arxiv.org/abs/2111.08922.
+   Approach for Network Verification", arXiv:2111.08922 (v2), https://arxiv.org/abs/2111.08922.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import PaperLib.Optimization.Convex.ReluPolytope.Multilayer
 
 Formalizes Sections 2 and 3 of Xu, Vaughan, Chen, Zhang, and Sudjianto (*Traversing the Local
 Polytopes of ReLU Neural Networks: A Unified Approach for Network Verification*,
-`arXiv:2111.08922v1`) on canonical `TauCeti.Neuromanifold.MLPSpec` and `Optimization` polyhedral
+`arXiv:2111.08922v2`) on canonical `TauCeti.Neuromanifold.MLPSpec` and `Optimization` polyhedral
 carriers:
 
 - **One-hidden-layer ReLU networks (§2.1)**: `oneHiddenLayerNN` (`eq:relu_nn_I`), exact bridge to
@@ -37,7 +37,7 @@ carriers:
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2111.08922v1`):
+- `main.tex` (`arXiv:2111.08922v2`):
   - §2.1 (``, lines 185–239): `oneHiddenLayerNN`, `oneHiddenParams`,
     `oneHiddenLayerNN_eq_realize`, `oneHiddenCode`, `oneHiddenPolytope`,
     `oneHiddenCode_unique_of_strict`, `oneHiddenMaskedWeight`, `oneHiddenMaskedBias`,

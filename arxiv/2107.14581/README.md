@@ -1,4 +1,6 @@
-# Causality in Higher Order Process Theories (`arXiv:2107.14581v1`)
+# Causality in Higher Order Process Theories (`arXiv:2107.14581v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Matt Wilson and Giulio Chiribella, *Causality in Higher Order Process
 Theories*, under standard Lean axioms.
@@ -6,7 +8,7 @@ Theories*, under standard Lean axioms.
 ## Formalization Notes
 
 The notes below record mathematical discrepancies identified in the compiled source of Matt Wilson
-and Giulio Chiribella, *Causality in Higher Order Process Theories*, `arXiv:2107.14581v1`
+and Giulio Chiribella, *Causality in Higher Order Process Theories*, `arXiv:2107.14581v2`
 (`main_matt_29072021.tex`), together with the corresponding
 counterexamples and amended theorems formalized under standard Lean axioms in
 `Papers/arxiv_2107_14581/`.
@@ -149,7 +151,7 @@ counterexamples and amended theorems formalized under standard Lean axioms in
 - **Title**: *Causality in Higher Order Process Theories*
 - **Author(s)**: Matt Wilson, Giulio Chiribella
 - **Copyright**: Copyright © 2021 Matt Wilson, Giulio Chiribella (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.14581 (`arXiv:2107.14581v1`); DOI: https://doi.org/10.4204/EPTCS.343.12; EPTCS 343, 2021, pp. 265-300
+- **Source**: https://arxiv.org/abs/2107.14581 (`arXiv:2107.14581v2`); DOI: https://doi.org/10.4204/EPTCS.343.12; EPTCS 343, 2021, pp. 265-300
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -157,7 +159,7 @@ counterexamples and amended theorems formalized under standard Lean axioms in
 ## Scope
 
 - All definitions, propositions, theorems, corollaries, diagrammatic identities, and counterexamples
-  from Sections 1–6 and Appendices A–J of `arXiv:2107.14581v1` (`main_matt_29072021.tex` and
+  from Sections 1–6 and Appendices A–J of `arXiv:2107.14581v2` (`main_matt_29072021.tex` and
   `figs/*.tikz`) are formalized under standard Lean axioms (`propext`, `Classical.choice`,
   `Quot.sound`), with no `sorry`s and no additional axiomatized pillars.
 - Five discrepancies in the compiled preprint—concerning missing nonemptiness hypotheses in

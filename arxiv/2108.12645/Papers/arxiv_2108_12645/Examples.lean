@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tobias Ekholm, Piotr Kucharski, Pietro
-   Longhi, "Knot homologies and generalized quiver partition functions", arXiv:2108.12645 (v1),
+   Longhi, "Knot homologies and generalized quiver partition functions", arXiv:2108.12645 (v2),
    https://arxiv.org/abs/2108.12645. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 # Concrete Geometries and Knot Examples: Trefoil, `ℝℙ¹ ⊂ ℝℙ³`, and `9_{42}`
 
 Formalizes the concrete geometric and knot-homology examples from Section 5.1.1 and Sections
-6.1–6.2 of `arXiv:2108.12645v1`, under standard Lean axioms.
+6.1–6.2 of `arXiv:2108.12645v2`, under standard Lean axioms.
 
 ## Main declarations
 
@@ -45,7 +45,7 @@ Formalizes the concrete geometric and knot-homology examples from Section 5.1.1 
 Formalizes Section 5.1.1 (`eq:3_1 quiver`, `eq:3_1 prequiver`, lines 1872–1907), Section 6.1
 (`sec:orbifold example`, `eq:conifold-orbifold`, lines 2246–2269), and Section 6.2 (`eq:942-P1`,
 `eq:once-around-disks-942`, `eq:942-P2`, `eq:942-level-2-difference`, lines 2270–2448) of
-`arXiv:2108.12645v1`.
+`arXiv:2108.12645v2`.
 
 ## Formalization Notes notes
 

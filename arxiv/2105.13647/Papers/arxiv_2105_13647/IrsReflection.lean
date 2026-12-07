@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sung Hyuck Hong, Jaeyong Park, Sung-Jin
    Kim, Junil Choi, "Hybrid Beamforming for Intelligent Reflecting Surface Aided Millimeter Wave
-   MIMO Systems", arXiv:2105.13647 (v1), https://arxiv.org/abs/2105.13647, DOI:
+   MIMO Systems", arXiv:2105.13647 (v5), https://arxiv.org/abs/2105.13647, DOI:
    https://doi.org/10.1109/TWC.2022.3157880. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -20,7 +20,7 @@ import TauCeti.Analysis.Matrix.Spectrum
 # IRS Reflection Matrix Design: Lemma 1, Appendix A, and Proposition 1
 
 This module formalizes the single-path IRS phase-alignment design of Section III.B and Appendix A
-of `arXiv:2105.13647v1`:
+of `arXiv:2105.13647v5`:
 
 - `vecNormSq_qVec_eq_re_quadratic`: quadratic-form identity `‖q‖₂² = Re((Φ a)ᴴ (H_IRᴴ H_IR) (Φ a))`
   (Eq. (50)).

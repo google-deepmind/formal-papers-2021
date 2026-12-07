@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yadollah AryaNejad, Nishteman Zandi, "2D
-   viscoelastic equation from the perspective of Lie groups", arXiv:2110.06849 (v1),
+   viscoelastic equation from the perspective of Lie groups", arXiv:2110.06849 (v2),
    https://arxiv.org/abs/2110.06849. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 
 Formalization in Lean 4 under standard Lean axioms of the determining PDE extraction and
 integration of `ξ = (ξ¹, ξ², ξ³)` from Section 2 of Yadollah AryaNejad and Nishteman Zandi,
-*2D viscoelastic equation from the perspective of Lie groups* (`arXiv:2110.06849v1`,
+*2D viscoelastic equation from the perspective of Lie groups* (`arXiv:2110.06849v2`,
 `ViscoelasticEQ.tex`, lines 148–185):
 
 1. **Determining PDEs for `ξ` and `φ¹` (`a ≠ 0`)**: extracts vanishing of `∂_t ξ¹`, `∂_u ξ^k`,
@@ -41,7 +41,7 @@ integration of `ξ = (ξ¹, ξ², ξ³)` from Section 2 of Yadollah AryaNejad an
 
 ## Source correspondence
 
-`ViscoelasticEQ.tex` (`arXiv:2110.06849v1`, staged snapshot `2021-10-13`), lines 148–185:
+`ViscoelasticEQ.tex` (`arXiv:2110.06849v2`, staged snapshot `2021-10-13`), lines 148–185:
 - Excerpted determining equations (lines 157–163): `determining_system_excerpt`.
 - Partial determining equation `∂_f φ¹ = 0` (`a ≠ 0`): `phi0_f_partial_zero_of_ne_zero`.
 - Infinitesimal forms for `ξ¹, ξ², ξ³` (`a ≠ 0`): `xi_classification_of_ne_zero`.

@@ -1,5 +1,7 @@
 # Sinkless Orientation Made Simple
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Sinkless Orientation Made Simple* (`arXiv:2108.02655`), proving an
 exponential separation between the deterministic `LOCAL` and deterministic `SLOCAL` models for the
 sinkless orientation problem:
@@ -19,7 +21,7 @@ documented together with compiling counterexamples in [Formalization Notes](#for
 - **Title**: *Sinkless Orientation Made Simple*
 - **Author(s)**: Alkida Balliu, Janne H. Korhonen, Fabian Kuhn, Henrik Lievonen, Dennis Olivetti, Shreyas Pai, Ami Paz, Joel Rybicki, Stefan Schmid, Jan Studený, Jukka Suomela, Jara Uitto
 - **Copyright**: \Copyright{Alkida Balliu, Janne H.\ Korhonen, Fabian Kuhn, Henrik Lievonen, Dennis Olivetti, Shreyas Pai, Ami Paz, Joel Rybicki, Stefan Schmid, Jan Studený, Jukka Suomela, and Jara Uitto}
-- **Source**: https://arxiv.org/abs/2108.02655 (`arXiv:2108.02655`)
+- **Source**: https://arxiv.org/abs/2108.02655 (`arXiv:2108.02655v2`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

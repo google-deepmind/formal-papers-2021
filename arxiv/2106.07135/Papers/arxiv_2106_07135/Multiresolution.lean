@@ -16,7 +16,7 @@ public import Papers.arxiv_2106_07135.CoupledProblem
 # Multiresolution Factorization: Aspect Subsampling and Factor Interpolation
 
 This module formalizes the multiresolution outer-loop operators of multiresolution tensor
-completion (`arXiv:2106.07135v1`) under standard Lean axioms, covering multi-aspect tensor and
+completion (`arXiv:2106.07135v2`) under standard Lean axioms, covering multi-aspect tensor and
 aggregation subsampling, resolution-level coupled objectives with known-aggregation propagation,
 continuous stride-2 subsampling and neighborhood-averaging interpolation, categorical slab-density
 ranking and copy/fill interpolation, and aggregated-mode coarse-to-fine transitions.
@@ -54,7 +54,7 @@ ranking and copy/fill interpolation, and aggregated-mode coarse-to-fine transiti
 
 ## Source correspondence
 
-Corresponds to Section 4 (``) in `method.tex` of `arXiv:2106.07135v1`:
+Corresponds to Section 4 (``) in `method.tex` of `arXiv:2106.07135v2`:
 * `method.tex` §4.1 Steps (1)–(3), Eqs. (8)–(13) (``): `ResolutionInstance`,
   `CoupledFactors`, `resolutionInterim`, `resolutionInterim_eq_interimTensor`, `resolutionLoss`,
   `IsKnownAggConsistent`, `withPropagatedQ₂`.

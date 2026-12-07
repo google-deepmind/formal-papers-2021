@@ -20,8 +20,8 @@ import Mathlib.Probability.Independence.Integration
 /-!
 # Scaling and Lower-Tail Inequalities for Elementary Symmetric Polynomials (`arXiv:2111.04296`)
 
-This module establishes the foundational inequalities needed in the proof of Theorem 2.4
-(``) of Yaskov (*Electron. Commun. Probab.* **28**, 2023, `arXiv:2111.04296`):
+This module establishes the foundational inequalities needed in the proof of Theorem 2.4 of
+Yaskov (*Electron. Commun. Probab.* **28**, 2023, `arXiv:2111.04296`):
 Maclaurin's inequality comparing `(S_n^{(d)} / n.choose d)^(1/d)` with `S_n / n`, the
 nondegeneracy criterion `P {Z = 1} < 1` for unit-mean variables, elementary logarithmic and
 convergence-in-probability helpers, and the Kolmogorov–Rogozin–Feige argument proving `d^2 = o(n)`
@@ -46,8 +46,8 @@ from any of conditions `(i)`, `(ii)`, or `(iii)`.
 ## Source correspondence
 
 * `main.tex`:
-  * Theorem 2.4 (``, lines 151–159): scaling preliminaries and `(iv)`.
-  * Proof of Theorem 2.4 (lines 282–295, ``): `d^2 = o(n)` from `(i)`, `(ii)`, `(iii)`.
+  * Theorem 2.4 (lines 151–159): scaling preliminaries and `(iv)`.
+  * Proof of Theorem 2.4 (equation (8), lines 282–295): `d^2 = o(n)` from `(i)`, `(ii)`, `(iii)`.
 
 ## Formalization Notes
 

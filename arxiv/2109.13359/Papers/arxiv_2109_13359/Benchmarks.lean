@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Nathan Gaby, Fumin Zhang, and Xiaojing Ye,
 "Lyapunov-Net: A Deep Neural Network Architecture for Lyapunov Function Approximation",
-arXiv:2109.13359 (v1), https://arxiv.org/abs/2109.13359. Original paper copyright (c) 2021
+arXiv:2109.13359 (v2), https://arxiv.org/abs/2109.13359. Original paper copyright (c) 2021
 Nathan Gaby, Fumin Zhang, and Xiaojing Ye, licensed under Creative Commons Attribution 4.0
 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,7 +23,7 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 
 This module formalizes Section IV-A, Section IV-B, and Section IV-C of Gaby, Zhang, and Ye,
 *"Lyapunov-Net: A Deep Neural Network Architecture for Lyapunov Function Approximation"*
-(`arXiv:2109.13359v1`).
+(`arXiv:2109.13359v2`).
 
 We formalize:
 1. **Benchmark dynamical systems**: the two-dimensional curve-tracking dynamical system
@@ -60,7 +60,7 @@ From `lyapunov_net.tex`:
 
 ## Formalization Notes
 
-- Section IV-C, Equation (9) (``, lines 653–657 of `arXiv:2109.13359v1`):
+- Section IV-C, Equation (9) (``, lines 653–657 of `arXiv:2109.13359v2`):
   the second and third hinge penalty terms in the printed Deep Lyapunov loss are written with
   reversed signs as `(20 ‖x_i‖^2 - V^{DL}_θ(x_i))_+^2 + (V^{DL}_θ(x_i) - 0.2 ‖x_i‖^2)_+^2`,
   which would require `V^{DL}_θ(x_i) ≥ 20 ‖x_i‖^2` and `V^{DL}_θ(x_i) ≤ 0.2 ‖x_i‖^2` to vanish.

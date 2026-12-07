@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Amine Allouah, Achraf Bahamou, and Omar Besbes, "Optimal Pricing with a Single Point",
-arXiv:2103.05611 (v1), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
+arXiv:2103.05611 (v2), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
 statements and proofs translated and formalized in Lean 4; no endorsement by the original authors
@@ -15,18 +15,18 @@ import Mathlib.Analysis.Calculus.MeanValue
 # Constructive $O(1/\sqrt{N})$ Convergence of the Lower-Bound LPs
 
 This module formalizes Part (ii) of `thm:LB_LP` and `thm:LB_LP_robust` from Sections 5.1, 6, and
-Appendix D (`apx:LP_q`) of Amine Allouah, Achraf Bahamou, and Omar Besbes, *Optimal Pricing with a
-Single Point* (`arXiv:2103.05611v1`), constructing grids $\mathbb{A}$ of size $2N + 2$ on which
-both the tail-repaired LP value `lpLowerValTail` and the truncation-penalized LP objective
+Appendices E–F (`apx:LP_q`) of Amine Allouah, Achraf Bahamou, and Omar Besbes, *Optimal Pricing
+with a Single Point* (`arXiv:2103.05611v2`), constructing grids $\mathbb{A}$ of size $2N + 2$ on
+which both the tail-repaired LP value `lpLowerValTail` and the truncation-penalized LP objective
 approximate $\mathcal{R}(\mathcal{P}, \mathcal{F}_\alpha(w, I))$ within $O(1/\sqrt{N})$.
 
 ## Main results
 
-* `Papers.«arxiv-2103.05611».exists_grid_maximinRatio_Icc_le_lpLowerValTail_add_div_sqrt`,
-  `Papers.«arxiv-2103.05611».exists_grid_maximinRatio_singleton_le_lpLowerValTail_add_div_sqrt`:
+* `Papers.arxiv_2103_05611.exists_grid_maximinRatio_Icc_le_lpLowerValTail_add_div_sqrt`,
+  `Papers.arxiv_2103_05611.exists_grid_maximinRatio_singleton_le_lpLowerValTail_add_div_sqrt`:
   constructive $O(1/\sqrt{N})$ convergence for `lpLowerValTail` (`thm:LB_LP_robust` (ii),
   `thm:LB_LP` (ii)).
-* `Papers.«arxiv-2103.05611».exists_grid_maximinRatio_Icc_le_lpLowerVal_sub_trunc_add_div_sqrt`
+* `Papers.arxiv_2103_05611.exists_grid_maximinRatio_Icc_le_lpLowerVal_sub_trunc_add_div_sqrt`
   (and `_singleton` specialization): matching $O(1/\sqrt{N})$ convergence for the
   truncation-penalized `lpLowerVal` objective.
 -/

@@ -26,7 +26,7 @@ This module formalizes the global matrix-resolvent representation, continuity on
 concavity of the virtual-noise Fisher information matrix `M(ξ)`, Theorem 1 on concavity of
 `ξ ↦ Φ(M(ξ))`, automatic Loewner monotonicity of nonnegative concave criteria, existence and
 optimal information-matrix uniqueness, and sharpness of `κ < λ_min(C)`, following Pázman, Hainy,
-and Müller (`arXiv:2103.02989v1`, Sections 2.3, 2.5, and Appendices A.1, A.5):
+and Müller (`arXiv:2103.02989v3`, Sections 2.3, 2.5, and Appendices A.1, A.5):
 
 1. **Auxiliary matrices `Z(ξ)`, `T(ξ)`, `L(ξ)` and `L(ξ) = M(ξ)`**: defines `auxZMatrix`,
    `auxTMatrix`, and `auxLMatrix`; proves transpose duality `T(ξ) = (Z(ξ)ᵀ)⁻¹`, invertibility
@@ -75,7 +75,7 @@ and Müller (`arXiv:2103.02989v1`, Sections 2.3, 2.5, and Appendices A.1, A.5):
 
 ## Source correspondence
 
-Corresponds to `phm.tex` (`arXiv:2103.02989v1`):
+Corresponds to `phm.tex` (`arXiv:2103.02989v3`):
 - Section 2.5 (lines 481–483) and Appendix A.5, Lemma A4 (`\label{eq:L_xi}`, lines 1169–1285,
   1301–1302): `auxZMatrix`, `auxTMatrix`, `auxLMatrix`, `auxLMatrix_eq_infoMatrix`,
   `auxLMatrix_eq_infoMatrix_of_lt_minEigenvalue`, `auxLMatrix_eq_infoMatrix_of_posDef`,

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Romain Raveaux, "On the unification of the
-   graph edit distance and graph matching problems", arXiv:2104.06186 (v1),
+   graph edit distance and graph matching problems", arXiv:2104.06186 (v2),
    https://arxiv.org/abs/2104.06186, DOI: https://doi.org/10.1016/j.patrec.2021.02.014. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -16,7 +16,7 @@ public import Papers.arxiv_2104_06186.Unification
 /-!
 # Strict-Subadditive Solution Bijections and Converse GM-to-GED Unification
 
-Continuation of Section 5 of `arXiv:2104.06186v1`, establishing the 1-to-1 bijections between
+Continuation of Section 5 of `arXiv:2104.06186v2`, establishing the 1-to-1 bijections between
 optimal solutions of the Graph Matching Model (`GMM`) and the Graph Edit Distance formulations
 (`F2`, `F1`, and complete edit paths) under strict edge subadditivity, together with the converse
 reduction from nonnegative-edge (and strictly positive-edge) Graph Matching instances to Graph

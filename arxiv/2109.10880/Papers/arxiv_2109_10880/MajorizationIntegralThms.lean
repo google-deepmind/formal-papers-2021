@@ -27,7 +27,7 @@ import Papers.arxiv_2109_10880.LogMajorizationApprox
 /-!
 # Integral-Average Majorization Theorems and Convex Spectral Bridges
 
-Formalizes Section 3.2 of `arXiv:2109.10880v1`, together with shared spectral
+Formalizes Section 3.2 of `arXiv:2109.10880v2`, together with shared spectral
 measurability, convex `g ∘ exp` monotonicity, and log-integral approximation lemmas used by
 `WeakLogMajorizationIntegral` and `StrongLogMajorizationIntegral`.
 -/

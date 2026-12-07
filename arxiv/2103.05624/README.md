@@ -1,8 +1,10 @@
 # Formalization of `arXiv:2103.05624` — *Characterizing total positivity: single vector tests via Linear Complementarity, sign non-reversal, and variation diminution*
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Paper**: Projesh Nath Choudhury, *Characterizing total positivity: single vector tests via
   Linear Complementarity, sign non-reversal, and variation diminution*,
-  [arXiv:2103.05624](https://arxiv.org/abs/2103.05624) (published in *Bulletin of the London
+  [arXiv:2103.05624v4](https://arxiv.org/abs/2103.05624) (published in *Bulletin of the London
   Mathematical Society*, 2022, DOI: [10.1112/blms.12601](https://doi.org/10.1112/blms.12601))
 - **Root module**: `Papers/arxiv_2103_05624.lean` (`Papers.arxiv_2103_05624`)
 - **Build**: `lake build`

@@ -26,7 +26,7 @@ import TauCeti.MeasureTheory.Integral.NormRpow
 
 This module proves the Green's representation formula and PDE-to-integral equivalence results
 from Yating Niu, *Liouville type theorem of integral equation with anisotropic structure*
-(`arXiv:2107.03902v1`), under standard Lean axioms:
+(`arXiv:2107.03902v2`), under standard Lean axioms:
 
 - `pde_to_integral_general`: any $C^2(\overline{\mathbb{R}^d_+})$ solution of
   $\Delta u + \frac{\beta}{y_d} \partial_{y_d} u + F = 0$ in $\mathbb{R}^d_+$ ($d \ge 3$,

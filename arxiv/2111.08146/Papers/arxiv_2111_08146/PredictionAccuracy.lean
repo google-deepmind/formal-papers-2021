@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: J. Galvis, Freddy Hernández-Romero,
    Francisco Gómez, "A note on averaging prediction accuracy, Green's functions and other
-   kernels", arXiv:2111.08146 (v1), https://arxiv.org/abs/2111.08146. Original paper copyright
+   kernels", arXiv:2111.08146 (v2), https://arxiv.org/abs/2111.08146. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ public import Mathlib.MeasureTheory.Integral.Prod
 
 This module formalizes Section 2 ("Averaging prediction accuracy") of J. Galvis,
 F. Hernández-Romero, and F. Gómez, *"A note on averaging prediction accuracy, Green's functions
-and other kernels"*, `arXiv:2111.08146v1`, under standard Lean axioms.
+and other kernels"*, `arXiv:2111.08146v2`, under standard Lean axioms.
 
 ## Main declarations
 
@@ -74,31 +74,38 @@ and other kernels"*, `arXiv:2111.08146v1`, under standard Lean axioms.
   `maximizerSet`, `pai_eq_div_setAverage_of_subset_maximizerSet`,
   `pai_le_pai_of_subset_maximizerSet`, `pai_strict_subregion_of_superlevel_slice`,
   `exists_strict_subregion_pai_lt`, `ppai`, `ppaiPow`, `ppaiPow_eq_rpow_one_sub_mul_pai`,
-  `avgPPAI`, `layeredKernel`, `layeredKernel_eq_on_layer`, and Equation (2) (``,
-  `main.tex:232-234`) in `avgPPAI_eq_integral_layeredKernel`.
-* Section 2.2 (`main.tex:245-297`): Equation (3) (``, `main.tex:250-253`) in
-  `levelThreshold`, Equation (4) (``, `main.tex:255-257`) in `levelSubregion`,
-  Equation (5) (`main.tex:259-262`) in `levelPPAI` and `levelPPAI_eq`, the five bulleted
-  observations (`main.tex:273-286`), Equation (6) (`main.tex:290`) in `discreteAvgPPAI`, and
-  Equation (7) (``, `main.tex:295-297`) in `avgLevelPPAI`.
-* Section 2.3 (`main.tex:306-426`): `densityKernel`, Equation (8)
-  (``, `main.tex:345-348`) in
+  `avgPPAI`, `layeredKernel`, `layeredKernel_eq_on_layer`, and Equation (2)
+  (`main.tex:232-234`) in `avgPPAI_eq_integral_layeredKernel`.
+* Section 2.2 (`main.tex:245-297`): Equation (3) (`main.tex:250-253`) in `levelThreshold`,
+  Equation (4) (`main.tex:255-257`) in `levelSubregion`, Equation (5) (`main.tex:259-262`) in
+  `levelPPAI` and `levelPPAI_eq`, the five bulleted observations (`main.tex:273-286`),
+  Equation (6) (`main.tex:290`) in `discreteAvgPPAI`, and Equation (7) (`main.tex:295-297`) in
+  `avgLevelPPAI`.
+* Section 2.3 (`main.tex:306-426`): `densityKernel`, Equation (8) (`main.tex:345-348`) in
   `avgLevelPPAI_eq_integral_densityKernel`, `densityKernel_eq_setIntegral_Icc`, and Example 1
-  (`main.tex:365-419`, Equation (11) ``).
+  (`main.tex:365-419`, Equation (11)).
 
 ## Formalization Notes
 
-* In Example 1 (`main.tex:408-411`, Equation (11) ``), the definite integral
-  $$K_\psi(y) = \int_0^{(1 - y)^p} \frac{1}{2(1 - s^{1/p})} \, ds$$
-  for integer $p \ge 1$ and $y \in (0, 1]$ evaluates under the substitution $u = 1 - s^{1/p} \in
-  [y, 1]$ to
-  $$\frac{1}{2} p \left( -\log y + \sum_{\ell=1}^{p-1} \binom{p-1}{\ell} \frac{(-1)^\ell}{\ell}
-    (1 - y^\ell) \right),$$
-  proved in `example1KernelIntegral_eq_example1KernelFormula`. In the printed right-hand side of
-  Equation (11) (`example1KernelPrintedRHS`), the factor $(1 - y^\ell)$ from the upper and lower
-  limits of integration is written as $x^\ell$ (with $x$ standing for $y$), omitting the baseline
-  value at the endpoint $y = 1$; at $y = 1 \in (0, 1]$, the integral is $0$ whereas the printed
-  right-hand side evaluates to $-1$ for $p = 2$ and $-9/4$ for $p = 3$
+* In Section 2.2 Bullet 3 (`main.tex:277`), the paper claims that $|B^*| > 0 \implies
+  p(1; \phi, \phi) = R / \fint_A \phi$. Under the strict-inequality definition $B_s = [\psi > r(s)]
+  \cap A$ of Equation (4), when $0 \le \phi \le R$ on $A$, $R > 0$, and $|B^*| > 0$, one has
+  $r(1) = R$ (`levelThreshold_one_eq_of_maximizerSet_pos`), whence $B_1(\phi) = [\phi > R] \cap A =
+  \emptyset$ (`levelSubregion_one_eq_empty_of_maximizerSet_pos`) and $p(1; \phi, \phi)$ is
+  undefined ($0/0$, evaluating to $0$ in Lean) rather than $R / \fint_A \phi$
+  (`levelPPAI_one_self_ne_of_maximizerSet_pos`, `example_levelPPAI_one_self_ne`). Replacing
+  $B_1$ by the non-strict superlevel set $[\phi \ge r(1)] \cap A = B^*$ restores the identity
+  (`pai_nonstrictLevelSubregion_one_eq`).
+* In Section 2.2 Bullet 4 (`main.tex:278-281`), existence of $\varepsilon > 0$ with
+  $B_s \subsetneq B_{s - \varepsilon}$ and $p(s - \varepsilon; \phi, \phi) < p(s; \phi, \phi)$ is
+  proved in `exists_eps_levelPPAI_self_lt` under level-set nullness
+  $\forall r \in [0, R],\, |[\phi = r] \cap A| = 0$ (which prevents jump discontinuities in
+  $r \mapsto \int_{[\phi > r] \cap A} \phi$).
+* In Example 1 (`main.tex:365-419`, Equation (11)), the prose writes $p > 0$ while the closed-form
+  inversion $(2r/p)^{1/(p-1)}$ and maximum $p/2$ require $p > 1$; Equation (11) evaluates under
+  $u = 1 - s^{1/p} \in [y, 1]$ to `example1KernelFormula`
+  (`example1KernelIntegral_eq_example1KernelFormula`), whereas the printed RHS
+  (`example1KernelPrintedRHS`) writes $x^\ell$ in place of $1 - y^\ell$
   (`example1KernelIntegral_ne_example1KernelPrintedRHS_at_one`,
   `example1KernelIntegral_ne_example1KernelPrintedRHS_three_at_one`).
 -/
@@ -629,6 +636,83 @@ theorem levelPPAI_eq_of_levelSubregion_subset_maximizerSet {A : Set α} {ϕ : α
   rw [levelPPAI_one]
   exact pai_eq_div_setAverage_of_subset_maximizerSet hmeas hsub hvol
 
+/-- Under strict superlevel sets $B_s = [\phi > r(s)] \cap A$, if $|B^*| > 0$, $0 \le \phi \le R$
+on $A$, and $R > 0$, then $r(1) = R$. -/
+theorem levelThreshold_one_eq_of_maximizerSet_pos {A : Set α} {ϕ : α → ℝ} {R : ℝ}
+    (hmeasA : MeasurableSet A) (hϕ_meas : Measurable ϕ)
+    (hvol_max : 0 < volume.real (maximizerSet A ϕ R)) (hϕ_int : IntegrableOn ϕ A)
+    (hϕ_nonneg : ∀ z ∈ A, 0 ≤ ϕ z) (hϕ_le : ∀ z ∈ A, ϕ z ≤ R) (hR : 0 < R) :
+    levelThreshold A ϕ 1 = R := by
+  rw [levelThreshold_def, sub_self, zero_mul]
+  have hmeas_max : MeasurableSet (maximizerSet A ϕ R) :=
+    (hϕ_meas (measurableSet_singleton R)).inter hmeasA
+  have hset : {r : ℝ | 0 ≤ r ∧ ∫ z in superlevelSet ϕ r ∩ A, ϕ z = 0} = Set.Ici R := by
+    ext r; refine ⟨fun ⟨_, hr⟩ ↦ ?_, fun hr ↦ ⟨hR.le.trans hr, ?_⟩⟩
+    · by_contra hnot
+      have hlt : r < R := lt_of_not_ge hnot
+      have hsub : maximizerSet A ϕ R ⊆ superlevelSet ϕ r ∩ A :=
+        fun z hz ↦ ⟨show r < ϕ z from hz.1.symm ▸ hlt, hz.2⟩
+      have h_int_max : ∫ z in maximizerSet A ϕ R, ϕ z = R * volume.real (maximizerSet A ϕ R) := by
+        rw [setIntegral_congr_fun hmeas_max fun _ hz ↦ hz.1, setIntegral_const, smul_eq_mul,
+          mul_comm]
+      have hm := (measurableSet_superlevelSet hϕ_meas r).inter hmeasA
+      have hle := setIntegral_mono_set (hϕ_int.mono_set inter_subset_right)
+        (ae_restrict_of_forall_mem hm fun _ hz ↦ hϕ_nonneg _ hz.2)
+        (Eventually.of_forall fun _ hz ↦ hsub hz)
+      exact ((mul_pos hR hvol_max).trans_le (h_int_max ▸ hle)).ne' hr
+    · have hempty : superlevelSet ϕ r ∩ A = ∅ := by
+        ext z; simp only [mem_inter_iff, mem_superlevelSet_iff, mem_empty_iff_false, iff_false,
+          not_and]; exact fun hz hA ↦ (hϕ_le z hA).not_gt (lt_of_le_of_lt hr hz)
+      rw [hempty, setIntegral_empty]
+  rw [hset, csInf_Ici]
+
+/-- Consequently $B_1(\phi) = [\phi > r(1)] \cap A = \emptyset$ whenever $|B^*| > 0$,
+$0 \le \phi \le R$ on $A$, and $R > 0$. -/
+theorem levelSubregion_one_eq_empty_of_maximizerSet_pos {A : Set α} {ϕ : α → ℝ} {R : ℝ}
+    (hmeasA : MeasurableSet A) (hϕ_meas : Measurable ϕ)
+    (hvol_max : 0 < volume.real (maximizerSet A ϕ R)) (hϕ_int : IntegrableOn ϕ A)
+    (hϕ_nonneg : ∀ z ∈ A, 0 ≤ ϕ z) (hϕ_le : ∀ z ∈ A, ϕ z ≤ R) (hR : 0 < R) :
+    levelSubregion A ϕ 1 = ∅ := by
+  rw [levelSubregion_def,
+    levelThreshold_one_eq_of_maximizerSet_pos hmeasA hϕ_meas hvol_max hϕ_int hϕ_nonneg hϕ_le hR]
+  ext z; simp only [mem_inter_iff, mem_superlevelSet_iff, mem_empty_iff_false, iff_false, not_and]
+  exact fun hz hA ↦ (hϕ_le z hA).not_gt hz
+
+/-- Refutation of Section 2.2 Bullet 3 under strict superlevel sets: when $|B^*| > 0$,
+$0 \le \phi \le R$ on $A$, $R > 0$, and $\fint_A \phi > 0$, we have
+$p(1; \phi, \phi) = 0 \ne R / \fint_A \phi$. -/
+theorem levelPPAI_one_self_ne_of_maximizerSet_pos {A : Set α} {ϕ : α → ℝ} {R : ℝ}
+    (hmeasA : MeasurableSet A) (hϕ_meas : Measurable ϕ)
+    (hvol_max : 0 < volume.real (maximizerSet A ϕ R)) (hϕ_int : IntegrableOn ϕ A)
+    (hϕ_nonneg : ∀ z ∈ A, 0 ≤ ϕ z) (hϕ_le : ∀ z ∈ A, ϕ z ≤ R) (hR : 0 < R)
+    (hA : 0 < ⨍ z in A, ϕ z) :
+    levelPPAI A (fun _ ↦ 1) ϕ ϕ 1 = 0 ∧
+      levelPPAI A (fun _ ↦ 1) ϕ ϕ 1 ≠ R / (⨍ z in A, ϕ z) := by
+  have hempty := levelSubregion_one_eq_empty_of_maximizerSet_pos
+    hmeasA hϕ_meas hvol_max hϕ_int hϕ_nonneg hϕ_le hR
+  have h0 : levelPPAI A (fun _ ↦ 1) ϕ ϕ 1 = 0 := by
+    simp [levelPPAI_one, pai_def, hitRate_def, hempty]
+  exact ⟨h0, h0.symm ▸ (div_pos hR hA).ne⟩
+
+/-- Sharp repair of Section 2.2 Bullet 3: using the non-strict superlevel set
+$[\phi \ge r(1)] \cap A$ recovers $B^*$ and $\mathrm{PAI}_\phi([\phi \ge r(1)] \cap A) =
+R / \fint_A \phi$. -/
+theorem pai_nonstrictLevelSubregion_one_eq {A : Set α} {ϕ : α → ℝ} {R : ℝ}
+    (hmeasA : MeasurableSet A) (hϕ_meas : Measurable ϕ)
+    (hvol_max : 0 < volume.real (maximizerSet A ϕ R)) (hϕ_int : IntegrableOn ϕ A)
+    (hϕ_nonneg : ∀ z ∈ A, 0 ≤ ϕ z) (hϕ_le : ∀ z ∈ A, ϕ z ≤ R) (hR : 0 < R) :
+    {z ∈ A | levelThreshold A ϕ 1 ≤ ϕ z} = maximizerSet A ϕ R ∧
+      pai A ϕ {z ∈ A | levelThreshold A ϕ 1 ≤ ϕ z} = R / (⨍ z in A, ϕ z) := by
+  have hr1 :=
+    levelThreshold_one_eq_of_maximizerSet_pos hmeasA hϕ_meas hvol_max hϕ_int hϕ_nonneg hϕ_le hR
+  have hset : {z ∈ A | levelThreshold A ϕ 1 ≤ ϕ z} = maximizerSet A ϕ R := by
+    ext z; simp only [mem_ofPred_eq, mem_maximizerSet_iff, hr1]
+    exact ⟨fun ⟨hzA, hzR⟩ ↦ ⟨le_antisymm (hϕ_le z hzA) hzR, hzA⟩,
+      fun ⟨hzR, hzA⟩ ↦ ⟨hzA, hzR.ge⟩⟩
+  have hmeas_max : MeasurableSet (maximizerSet A ϕ R) :=
+    (hϕ_meas (measurableSet_singleton R)).inter hmeasA
+  exact ⟨hset, hset ▸ pai_eq_div_setAverage_of_subset_maximizerSet hmeas_max Subset.rfl hvol_max⟩
+
 /-- If $B_s(\phi) \subsetneq B_{s-\varepsilon}(\phi)$ with both $B_s(\phi)$ and the difference
 $B_{s-\varepsilon}(\phi) \setminus B_s(\phi)$ having positive finite volume, then
 $p(s - \varepsilon; \phi, \phi) < p(s; \phi, \phi)$. -/
@@ -1152,7 +1236,7 @@ theorem example1KernelFormula_def (p : ℕ) (y : ℝ) :
             (Nat.choose (p - 1) l : ℝ) * ((-1 : ℝ) ^ l / (l : ℝ)) * (1 - y ^ l)) := by
   rfl
 
-/-- The literal printed right-hand side of Equation (11) (``) in the source
+/-- The literal printed right-hand side of Equation (11) in the source
 paper, which writes $y^\ell$ in place of $1 - y^\ell$. -/
 noncomputable def example1KernelPrintedRHS (p : ℕ) (y : ℝ) : ℝ :=
   (1 / 2 : ℝ) * (p : ℝ) *

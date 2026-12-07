@@ -24,7 +24,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 # Product States and Exchangeable States on Free Boolean Algebras
 
 This module formalizes Section 3.1 (*Product states and exchangeable states*) of Daniele
-Mundici's *"De Finetti for mathematics undergraduates"* (`arXiv:2107.00250v1`) under standard
+Mundici's *"De Finetti for mathematics undergraduates"* (`arXiv:2107.00250v2`) under standard
 Lean axioms.
 
 ## Main declarations
@@ -40,7 +40,7 @@ Lean axioms.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2107.00250v1`):
+- `main.tex` (`arXiv:2107.00250v2`):
   - ``, ``, ``,
     ``: `omegaMiniterm`, `posCount`, `negCount`, `productState`,
     `IsExchangeable`.

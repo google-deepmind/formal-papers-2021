@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Khodr Shamseddine, "On the analyticity of
    WLUD^\infty functions of one variable and WLUD^\infty functions of several variables in a
-   complete non-Archimedean valued field", arXiv:2108.12933 (v1),
+   complete non-Archimedean valued field", arXiv:2108.12933 (v2),
    https://arxiv.org/abs/2108.12933. Original paper copyright (c) 2021 Khodr Shamseddine,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -22,7 +22,7 @@ import Papers.arxiv_2108_12933.OneVariableWLUDOrder
 This module formalizes the one-variable analyticity theorem and power-series differentiation theory
 from Section 3 of Khodr Shamseddine, *"On the analyticity of $\mathrm{WLUD}^\infty$ functions of
 one variable and $\mathrm{WLUD}^\infty$ functions of several variables in a complete
-non-Archimedean valued field"* (`arXiv:2108.12933v1`), proved under standard Lean axioms,
+non-Archimedean valued field"* (`arXiv:2108.12933v2`), proved under standard Lean axioms,
 together with a concrete non-polynomial witness on the canonical real-closed Hahn field
 `Lex (HahnSeries ℚ ℝ)`:
 
@@ -61,10 +61,10 @@ together with a concrete non-polynomial witness on the canonical real-closed Hah
 ## Source correspondence
 
 * Section 3, proof of `` (lines 290, 332–351, `` of
-  `arXiv:2108.12933v1`): `Nonarchimedean.exists_hasSum_powerSeries_of_limsup_lt`,
+  `arXiv:2108.12933v2`): `Nonarchimedean.exists_hasSum_powerSeries_of_limsup_lt`,
   `Nonarchimedean.hasOrderedDerivAt_powerSeries_on_Ioo`,
   `Nonarchimedean.iterOrderedDeriv_powerSeries_on_Ioo`.
-* Section 3, `` (lines 273–366 of `arXiv:2108.12933v1`):
+* Section 3, `` (lines 273–366 of `arXiv:2108.12933v2`):
   `Nonarchimedean.analytic_of_isWLUDInftyAt`,
   `Nonarchimedean.inv_one_sub_analytic_witness_lex_hahnSeries`.
 

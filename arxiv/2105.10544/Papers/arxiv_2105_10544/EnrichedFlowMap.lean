@@ -21,7 +21,7 @@ import Mathlib.Analysis.Calculus.Taylor
 # Enriched Stochastic Flow Maps and Dimension-Independent Subspace Bounds
 
 Formalizes Sections 5.1--5.3 and Appendix A (Table 1) of Esquivel, Prakash, and Lin
-(`arXiv:2105.10544v1`): standard-form acceleration laws, the order-`M` stochastic flow map and
+(`arXiv:2105.10544v2`): standard-form acceleration laws, the order-`M` stochastic flow map and
 quantitative `O(|h|^{M+1})` Taylor remainder bounds on `[a, b]` and in `Lp ℝ 2 μ`, higher total
 time derivatives along second-order ODE solutions (counterexamples and exact state-affine and
 nonlinear chain-rule formulas), the order-`M` enriched stochastic flow map, and the

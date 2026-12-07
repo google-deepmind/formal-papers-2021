@@ -17,7 +17,7 @@ import TauCeti.LinearAlgebra.Matrix.Rank
 /-!
 # Preliminaries on `2`-Designs, Symmetric Designs, Duality, and `p`-Rank
 
-This module formalizes the design-theoretic preliminaries of `arXiv:2108.02529v1` (Section 1) on
+This module formalizes the design-theoretic preliminaries of `arXiv:2108.02529v2` (Section 1) on
 indexed finite block families `blocks : B → Finset P`, together with Hamada's prime-field `p`-rank
 divisibility lower bound.
 
@@ -61,7 +61,7 @@ divisibility lower bound.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2108.02529v1`):
+- `main.tex` (`arXiv:2108.02529v2`):
   - Section 1 (lines 72–88): `IsTwoDesign`, `IsTwoDesign.card_pointPencil_eq`,
     `IsTwoDesign.isOneDesign`, `IsTwoDesign.card_points_le_card_blocks`, `IsSymmetricTwoDesign`,
     `dualBlocks`, `IsSymmetricTwoDesign.dual`, `IsTwoDesign.dual_isTwoDesign_iff_isSymmetric`,

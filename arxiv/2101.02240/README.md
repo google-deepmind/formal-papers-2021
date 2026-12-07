@@ -1,5 +1,7 @@
 # Formalization of *The Problem with Grover-Rudolph State Preparation for Quantum Monte-Carlo*
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 A complete Lean 4 (`v4.36.0`) formalization under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`) of Steven Herbert, *The Problem with Grover-Rudolph State
 Preparation for Quantum Monte-Carlo* (`arXiv:2101.02240`).

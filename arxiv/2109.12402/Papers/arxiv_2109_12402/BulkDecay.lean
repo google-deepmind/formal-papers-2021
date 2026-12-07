@@ -21,7 +21,7 @@ Formalization of the phase-space parity identity and the full $O((1 + t^2)^{-1})
 for the bulk velocity-weighted spatial integral
 $\int_0^{x'}\!\int_{\mathbb{R}} v f(t, y, v)\,dv\,dy$ (Proposition 5.7) from
 Sanchit Chaturvedi and Jonathan Luk, *Phase mixing for solutions to 1D transport equation in a
-confining potential* (`arXiv:2109.12402v1`,
+confining potential* (`arXiv:2109.12402v2`,
 `Glassey.VP.210924.tex`), under standard Lean axioms.
 
 ## Main declarations

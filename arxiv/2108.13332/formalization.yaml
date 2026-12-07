@@ -25,7 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2108.13332"
     source_category: "arxiv"
     arxiv: "2108.13332"
-    arxiv_version: "v2"
+    arxiv_version: "v3"
     submitted_date: "2021-08-30"
     updated_date: "2022-08-27"
     doi: "10.1109/TCOMM.2022.3194138"

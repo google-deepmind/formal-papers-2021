@@ -19,7 +19,7 @@ public import Papers.arxiv_2106_07795.StructuredDescent
 Formalizes the remaining analytical observations of Remark 2.3 (lines 328–331) together with
 Section 3 (lines 336–463) of Abinash Nayak,
 *Interpretation of Plug-and-Play (PnP) algorithms from a different angle*
-(`arXiv:2106.07795v1`, https://arxiv.org/abs/2106.07795, dedicated to the public domain under
+(`arXiv:2106.07795v2`, https://arxiv.org/abs/2106.07795, dedicated to the public domain under
 CC0 1.0).
 
 ## Main declarations
@@ -102,7 +102,7 @@ CC0 1.0).
 
 ## Formalization Notes
 
-Two statement discrepancies in Section 3.1 of `arXiv:2106.07795v1` are documented with
+Two statement discrepancies in Section 3.1 of `arXiv:2106.07795v2` are documented with
 explicit counterexamples on `EuclideanSpace ℝ (Fin 2)` using firmly nonexpansive denoisers and sharp
 repaired theorems:
 1. Equation `(3.4)` (line 354) writes `‖H_{σ_k}(x_k^δ) - x_k^δ‖ <

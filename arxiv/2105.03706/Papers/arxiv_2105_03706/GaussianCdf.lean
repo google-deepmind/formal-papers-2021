@@ -45,67 +45,75 @@ cardinality of $B_k[g]$ sets in `arXiv:2105.03706v2`:
 
 ## Main declarations
 
-* `Papers.«arxiv-2105.03706».cdf_gaussianReal_zero_eq_cdf_std`,
-  `Papers.«arxiv-2105.03706».cdf_gaussianReal_zero_eq_std`,
-  `Papers.«arxiv-2105.03706».cdf_gaussianReal_zero_neg_add`: centered Gaussian CDF
+* `Papers.arxiv_2105_03706.cdf_gaussianReal_zero_eq_cdf_std`,
+  `Papers.arxiv_2105_03706.cdf_gaussianReal_zero_eq_std`,
+  `Papers.arxiv_2105_03706.cdf_gaussianReal_zero_neg_add`: centered Gaussian CDF
   standardization and reflection symmetry.
-* `Papers.«arxiv-2105.03706».abs_measureReal_sum_le_sub_cdf_gaussianReal_zero_le`,
-  `Papers.«arxiv-2105.03706».abs_cdf_sum_sub_cdf_gaussianReal_le`,
-  `Papers.«arxiv-2105.03706».sSup_abs_measureReal_sum_le_sub_cdf_gaussianReal_zero_le`,
-  `Papers.«arxiv-2105.03706».sSup_abs_cdf_sum_sub_cdf_gaussianReal_le`,
-  `Papers.«arxiv-2105.03706».abs_measureReal_fintypeSum_le_sub_cdf_gaussianReal_le`,
-  `Papers.«arxiv-2105.03706».sSup_abs_measureReal_fintypeSum_le_sub_cdf_gaussianReal_le`,
-  `Papers.«arxiv-2105.03706».sSup_abs_cdf_fintypeSum_sub_cdf_gaussianReal_le`:
-  unstandardized non-i.i.d. Berry–Esseen bounds over `Finset.range n` and arbitrary `Fintype`
-  index types.
-* `Papers.«arxiv-2105.03706».abs_cdf_conv_sub_cdf_conv_le`,
-  `Papers.«arxiv-2105.03706».sSup_abs_cdf_conv_sub_cdf_conv_le`,
-  `Papers.«arxiv-2105.03706».abs_measureReal_sub_le_sub_cdf_gaussianReal_add_le`,
-  `Papers.«arxiv-2105.03706».sSup_abs_measureReal_sub_le_sub_cdf_gaussianReal_add_le`:
+* `Papers.arxiv_2105_03706.abs_measureReal_sum_le_sub_cdf_gaussianReal_zero_le`,
+  `Papers.arxiv_2105_03706.abs_cdf_sum_sub_cdf_gaussianReal_le`,
+  `Papers.arxiv_2105_03706.sSup_abs_measureReal_sum_le_sub_cdf_gaussianReal_zero_le`,
+  `Papers.arxiv_2105_03706.sSup_abs_cdf_sum_sub_cdf_gaussianReal_le`,
+  `Papers.arxiv_2105_03706.abs_measureReal_fintypeSum_le_sub_cdf_gaussianReal_le`,
+  `Papers.arxiv_2105_03706.sSup_abs_measureReal_fintypeSum_le_sub_cdf_gaussianReal_le`,
+  `Papers.arxiv_2105_03706.sSup_abs_cdf_fintypeSum_sub_cdf_gaussianReal_le`:
+  auxiliary unstandardized non-i.i.d. Berry–Esseen bounds (constant `27`) over `Finset.range n`
+  and arbitrary `Fintype` index types.
+* `Papers.arxiv_2105_03706.abs_cdf_conv_sub_cdf_conv_le`,
+  `Papers.arxiv_2105_03706.sSup_abs_cdf_conv_sub_cdf_conv_le`,
+  `Papers.arxiv_2105_03706.abs_measureReal_sub_le_sub_cdf_gaussianReal_add_le`,
+  `Papers.arxiv_2105_03706.sSup_abs_measureReal_sub_le_sub_cdf_gaussianReal_add_le`:
   discrete-safe measure-convolution CDF difference inequalities and Gaussian difference
   specialization.
-* `Papers.«arxiv-2105.03706».measureReal_neg_lt_and_le_eq_sub`,
-  `Papers.«arxiv-2105.03706».mul_exp_div_le_cdf_gaussianReal_sub_neg`,
-  `Papers.«arxiv-2105.03706».mul_exp_div_sub_two_mul_sSup_le_measureReal_neg_lt_and_le`: half-open
+* `Papers.arxiv_2105_03706.measureReal_neg_lt_and_le_eq_sub`,
+  `Papers.arxiv_2105_03706.mul_exp_div_le_cdf_gaussianReal_sub_neg`,
+  `Papers.arxiv_2105_03706.mul_exp_div_sub_two_mul_sSup_le_measureReal_neg_lt_and_le`: half-open
   symmetric interval probability identity and Gaussian density lower bounds.
 
 ## Source correspondence
 
-Corresponds to Section 2 (`\label{sec upper bound}`) of `arXiv:2105.03706v2`:
-* `\label{berry esseen theorem}` (`main.tex:205-214`):
-  `Papers.«arxiv-2105.03706».abs_measureReal_sum_le_sub_cdf_gaussianReal_zero_le`,
-  `Papers.«arxiv-2105.03706».abs_cdf_sum_sub_cdf_gaussianReal_le`,
-  `Papers.«arxiv-2105.03706».sSup_abs_measureReal_sum_le_sub_cdf_gaussianReal_zero_le`,
-  `Papers.«arxiv-2105.03706».sSup_abs_cdf_sum_sub_cdf_gaussianReal_le`,
-  `Papers.«arxiv-2105.03706».abs_measureReal_fintypeSum_le_sub_cdf_gaussianReal_le`,
-  `Papers.«arxiv-2105.03706».sSup_abs_measureReal_fintypeSum_le_sub_cdf_gaussianReal_le`,
-  `Papers.«arxiv-2105.03706».sSup_abs_cdf_fintypeSum_sub_cdf_gaussianReal_le`.
-* `\label{lemma: berry esseen lemma}` (`main.tex:247-279`, convolution step):
-  `Papers.«arxiv-2105.03706».abs_cdf_conv_sub_cdf_conv_le`,
-  `Papers.«arxiv-2105.03706».sSup_abs_cdf_conv_sub_cdf_conv_le`,
-  `Papers.«arxiv-2105.03706».abs_measureReal_sub_le_sub_cdf_gaussianReal_add_le`,
-  `Papers.«arxiv-2105.03706».sSup_abs_measureReal_sub_le_sub_cdf_gaussianReal_add_le`.
-* `\label{thm: normal upper bound}` (`main.tex:290-309`, symmetric interval probability lower
-  bound): `Papers.«arxiv-2105.03706».cdf_gaussianReal_zero_eq_cdf_std`,
-  `Papers.«arxiv-2105.03706».cdf_gaussianReal_zero_eq_std`,
-  `Papers.«arxiv-2105.03706».cdf_gaussianReal_zero_neg_add`,
-  `Papers.«arxiv-2105.03706».measureReal_neg_lt_and_le_eq_sub`,
-  `Papers.«arxiv-2105.03706».mul_exp_div_le_cdf_gaussianReal_sub_neg`,
-  `Papers.«arxiv-2105.03706».mul_exp_div_sub_two_mul_sSup_le_measureReal_neg_lt_and_le`.
+Corresponds to Section 2 of `arXiv:2105.03706v2`:
+* Auxiliary non-i.i.d. Berry–Esseen infrastructure (constant `27` via
+  `PaperLib.Probability.CentralLimitTheorem.BerryEsseen.Rate`, used for the small-cardinality
+  Rademacher-split bounds and constant-`27` normal approximations; independent of recalled
+  external Theorem 2.4 at constant `0.56`, whose i.i.d. applications in Lemma 2.6 are proved at
+  exact `0.56` in `UpperBoundStats.lean` via `PaperLib`'s `0.4748` i.i.d. Shevtsova theorem):
+  `Papers.arxiv_2105_03706.abs_measureReal_sum_le_sub_cdf_gaussianReal_zero_le`,
+  `Papers.arxiv_2105_03706.abs_cdf_sum_sub_cdf_gaussianReal_le`,
+  `Papers.arxiv_2105_03706.sSup_abs_measureReal_sum_le_sub_cdf_gaussianReal_zero_le`,
+  `Papers.arxiv_2105_03706.sSup_abs_cdf_sum_sub_cdf_gaussianReal_le`,
+  `Papers.arxiv_2105_03706.abs_measureReal_fintypeSum_le_sub_cdf_gaussianReal_le`,
+  `Papers.arxiv_2105_03706.sSup_abs_measureReal_fintypeSum_le_sub_cdf_gaussianReal_le`,
+  `Papers.arxiv_2105_03706.sSup_abs_cdf_fintypeSum_sub_cdf_gaussianReal_le`.
+* Lemma 2.6 (`main.tex:247-279`, convolution step):
+  `Papers.arxiv_2105_03706.abs_cdf_conv_sub_cdf_conv_le`,
+  `Papers.arxiv_2105_03706.sSup_abs_cdf_conv_sub_cdf_conv_le`,
+  `Papers.arxiv_2105_03706.abs_measureReal_sub_le_sub_cdf_gaussianReal_add_le`,
+  `Papers.arxiv_2105_03706.sSup_abs_measureReal_sub_le_sub_cdf_gaussianReal_add_le`.
+* Theorem 1.6 (`main.tex:290-309`, symmetric interval probability lower bound):
+  `Papers.arxiv_2105_03706.cdf_gaussianReal_zero_eq_cdf_std`,
+  `Papers.arxiv_2105_03706.cdf_gaussianReal_zero_eq_std`,
+  `Papers.arxiv_2105_03706.cdf_gaussianReal_zero_neg_add`,
+  `Papers.arxiv_2105_03706.measureReal_neg_lt_and_le_eq_sub`,
+  `Papers.arxiv_2105_03706.mul_exp_div_le_cdf_gaussianReal_sub_neg`,
+  `Papers.arxiv_2105_03706.mul_exp_div_sub_two_mul_sSup_le_measureReal_neg_lt_and_le`.
 
 ## Formalization notes
 
-* In `\label{berry esseen theorem}` (`main.tex:205-214`), the paper cites the Berry–Esseen bound
-  with numerical constant `0.56` without requiring `σ > 0` explicitly; we include the nondegeneracy
-  hypothesis `0 < ∑ j, ∫ ω, X j ω ^ 2 ∂P` and derive the unstandardized inequality from the proved
-  Berry–Esseen theorem in `PaperLib.Probability.CentralLimitTheorem.BerryEsseen.Rate` with
-  explicit universal constant `27`, which yields the identical $O(k^{-1/3})$ asymptotic upper bound.
-* In the proof of `\label{lemma: berry esseen lemma}` (`main.tex:247-279`), the discrete sums
-  $Y_1$ and $-Y_2$ do not possess Lebesgue probability density functions $f_{Y_1}, f_{-Y_2}$;
-  additionally, lines 257–267 pull $\int_{-\infty}^\infty \varphi_2(z - y)\,dz$ out of
-  $\int_{-\infty}^x dz$ as if the outer integration limit were $\infty$. Formulating the identity
-  directly via measure convolution `Measure.conv` (`∗`) and `Measure.cdf_conv` avoids densities
-  entirely and yields the sharper two-term bound `sup_1 + sup_2`.
+* Theorem 2.4 (`main.tex:205-214`) recalls the external non-i.i.d. Berry–Esseen theorem at
+  Shevtsova's constant `0.56` without proof and is applied in the paper solely to i.i.d. sums in
+  (2.5) and Lemma 2.6. Those i.i.d. applications are proved at the exact `0.56` constant in
+  `UpperBoundStats.lean` via `PaperLib.Probability.CentralLimitTheorem.BerryEsseen.SharpConstant`.
+  Separately, the auxiliary unstandardized non-i.i.d. lemmas in this module include the
+  nondegeneracy hypothesis `0 < ∑ j, ∫ ω, X j ω ^ 2 ∂P` and wrap
+  `PaperLib.Probability.CentralLimitTheorem.BerryEsseen.Rate` at explicit universal constant `27`,
+  which suffices for the small-cardinality Rademacher-split bounds and yields the identical
+  $O(k^{-1/3})$ asymptotic upper bound in Theorem 1.6.
+* In the proof of Lemma 2.6 (`main.tex:247-279`), the discrete sums $Y_1$ and $-Y_2$ do not
+  possess Lebesgue probability density functions $f_{Y_1}, f_{-Y_2}$; additionally, lines 257–267
+  pull $\int_{-\infty}^\infty \varphi_2(z - y)\,dz$ out of $\int_{-\infty}^x dz$ as if the outer
+  integration limit were $\infty$. Formulating the identity directly via measure convolution
+  `Measure.conv` (`∗`) and `Measure.cdf_conv` avoids densities entirely and yields the sharper
+  two-term bound `sup_1 + sup_2`.
 -/
 
 public section
@@ -208,7 +216,7 @@ theorem abs_cdf_sum_sub_cdf_gaussianReal_le
 
 /-- **Unstandardized non-i.i.d. Berry–Esseen inequality (Kolmogorov `sSup` `Measure.real` form)**:
 supremum over `x : ℝ` of
-`Papers.«arxiv-2105.03706».abs_measureReal_sum_le_sub_cdf_gaussianReal_zero_le`. -/
+`Papers.arxiv_2105_03706.abs_measureReal_sum_le_sub_cdf_gaussianReal_zero_le`. -/
 theorem sSup_abs_measureReal_sum_le_sub_cdf_gaussianReal_zero_le
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {n : ℕ} {X : ℕ → Ω → ℝ} (hX : ∀ j < n, AEMeasurable (X j) P)
@@ -227,7 +235,7 @@ theorem sSup_abs_measureReal_sum_le_sub_cdf_gaussianReal_zero_le
 
 /-- **Unstandardized non-i.i.d. Berry–Esseen inequality (Kolmogorov `sSup` pushforward `cdf`
 form)**: supremum over `x : ℝ` of
-`Papers.«arxiv-2105.03706».abs_cdf_sum_sub_cdf_gaussianReal_le`. -/
+`Papers.arxiv_2105_03706.abs_cdf_sum_sub_cdf_gaussianReal_le`. -/
 theorem sSup_abs_cdf_sum_sub_cdf_gaussianReal_le
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {n : ℕ} {X : ℕ → Ω → ℝ} (hX : ∀ j < n, AEMeasurable (X j) P)
@@ -300,7 +308,7 @@ theorem abs_measureReal_fintypeSum_le_sub_cdf_gaussianReal_le
 
 /-- **Unstandardized non-i.i.d. Berry–Esseen inequality (`Fintype`-indexed `sSup` `Measure.real`
 form)**: supremum over `x : ℝ` of
-`Papers.«arxiv-2105.03706».abs_measureReal_fintypeSum_le_sub_cdf_gaussianReal_le`. -/
+`Papers.arxiv_2105_03706.abs_measureReal_fintypeSum_le_sub_cdf_gaussianReal_le`. -/
 theorem sSup_abs_measureReal_fintypeSum_le_sub_cdf_gaussianReal_le
     {Ω ι : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] [Fintype ι]
     {X : ι → Ω → ℝ} (hX : ∀ i, AEMeasurable (X i) P) (hind : iIndepFun X P)
@@ -373,7 +381,7 @@ theorem abs_cdf_conv_sub_cdf_conv_le (μ₁ μ₂ ν₁ ν₂ : Measure ℝ) [Is
             (abs_cdf_conv_sub_cdf_conv_right_le μ₁ μ₂ ν₂ x)
 
 /-- **Two-measure CDF convolution difference inequality (Kolmogorov `sSup` form)**: supremum over
-`x : ℝ` of `Papers.«arxiv-2105.03706».abs_cdf_conv_sub_cdf_conv_le`. -/
+`x : ℝ` of `Papers.arxiv_2105_03706.abs_cdf_conv_sub_cdf_conv_le`. -/
 theorem sSup_abs_cdf_conv_sub_cdf_conv_le (μ₁ μ₂ ν₁ ν₂ : Measure ℝ) [IsProbabilityMeasure μ₁]
     [IsProbabilityMeasure μ₂] [IsProbabilityMeasure ν₁] [IsProbabilityMeasure ν₂] :
     sSup (Set.range fun x : ℝ ↦ |cdf (μ₁ ∗ μ₂) x - cdf (ν₁ ∗ ν₂) x|) ≤
@@ -421,7 +429,7 @@ theorem abs_measureReal_sub_le_sub_cdf_gaussianReal_add_le
 
 /-- **Gaussian difference CDF approximation for independent random variables (Kolmogorov `sSup`
 form)**: supremum over `x : ℝ` of
-`Papers.«arxiv-2105.03706».abs_measureReal_sub_le_sub_cdf_gaussianReal_add_le`. -/
+`Papers.arxiv_2105_03706.abs_measureReal_sub_le_sub_cdf_gaussianReal_add_le`. -/
 theorem sSup_abs_measureReal_sub_le_sub_cdf_gaussianReal_add_le
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {Y₁ Y₂ : Ω → ℝ} (hY₁ : AEMeasurable Y₁ P) (hY₂ : AEMeasurable Y₂ P)

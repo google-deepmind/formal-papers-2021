@@ -1,5 +1,7 @@
 # Formalization of Pasini (`arXiv:2105.12616v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record statement discrepancies identified while formalizing Antonio Pasini, *"Computations regarding certain graphs associated to finite polar spaces"* (`arXiv:2105.12616v1`, `main.tex`). All six discrepancies below admit concrete counterexamples on classical finite polar spaces proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in [`Papers/arxiv_2105_12616/ErrataCounterexamples.lean`](Papers/arxiv_2105_12616/ErrataCounterexamples.lean), together with adjusted formulations and full proofs of all downstream theorems and corollaries in the paper.

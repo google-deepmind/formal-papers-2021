@@ -23,7 +23,8 @@ sources:
     year: 2021
     url: "https://arxiv.org/abs/2105.01815v1"
     source_category: "arxiv"
-    arxiv: "2105.01815v1"
+    arxiv: "2105.01815"
+    arxiv_version: "v1"
     doi: "10.1016/j.array.2021.100065"
     language: "en"
     note: "arXiv:2105.01815v1 open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)."

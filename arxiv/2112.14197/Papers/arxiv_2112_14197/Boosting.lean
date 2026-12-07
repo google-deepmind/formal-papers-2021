@@ -22,7 +22,7 @@ import Mathlib.Probability.Moments.Variance
 # Boosting Lemma and Single-Variable Variant
 
 Formalization of Section 3.3 (Lemma 3.4 `\label{k2k+1}` and Remark 3.6 `\label{simpler}`) of
-Dudek–Grytczuk–Ruciński, *Long twins in random words* (`arXiv:2112.14197v1`), under standard Lean
+Dudek–Grytczuk–Ruciński, *Long twins in random words* (`arXiv:2112.14197v3`), under standard Lean
 axioms.
 
 In the Round-2 Chebyshev concentration (`boosting_round2_uniform`), `s`-providers are summed over

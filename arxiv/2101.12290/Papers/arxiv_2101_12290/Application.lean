@@ -44,7 +44,7 @@ standard Lean axioms.
 ## Source correspondence
 
 In `Independent_hyperplanes_in_oriented_paving_matroids.tex`,
-Section 2 (`\label{sec:application}`) and Figure 3 (`\label{fig:AG32}`):
+Section 2 and Figure 3:
 
 - Paving and simple structure: `ag32CubePrimeMatroid_isPaving`, `ag32CubePrimeMatroid_simple`,
   `ag32PrimeMatroid_isPaving`, `ag32PrimeMatroid_simple`.
@@ -83,7 +83,7 @@ theorem ag32CubePrimeMatroid_simple : ag32CubePrimeMatroid.Simple :=
 
 /-- The canonical `Matroid.ag32PrimeMatroid` is a paving matroid. -/
 theorem ag32PrimeMatroid_isPaving : Matroid.ag32PrimeMatroid.IsPaving :=
-  ag32CubePrimeMatroid_isPaving.iso ag32CubePrimeMatroid_iso_ag32PrimeMatroid
+  ag32CubePrimeMatroid_isPaving.iso ag32CubePrimeMatroidIsoAg32PrimeMatroid
 
 /-- The canonical `Matroid.ag32PrimeMatroid` is simple. -/
 theorem ag32PrimeMatroid_simple : Matroid.ag32PrimeMatroid.Simple :=

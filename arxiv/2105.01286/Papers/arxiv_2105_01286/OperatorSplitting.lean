@@ -24,7 +24,7 @@ import TauCeti.Analysis.Convex.EffectiveDomain
 # Operator Splitting and ADMM for Radiation Treatment Planning
 
 This module formalizes Sections 6.1 and 6.2 (``, ``,
-``) of Fu, Xing, and Boyd (arXiv:2105.01286v1): the consensus reformulation
+``) of Fu, Xing, and Boyd (arXiv:2105.01286v2): the consensus reformulation
 Problem (12) (``) and the distributed alternating direction method of
 multipliers (Algorithm 6.1, ``) bridged to `ADMM.IsAdmmSaddlePoint`,
 `ADMM.IsAdmmZMin`, `ADMM.admmDualUpdate`, and $O(1/N)$ ergodic convergence at $\beta_t = 0$.

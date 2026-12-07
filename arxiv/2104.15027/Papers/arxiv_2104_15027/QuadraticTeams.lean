@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lorenzo Miretti, Emil Björnson, David
    Gesbert, "Team MMSE Precoding with Applications to Cell-free Massive MIMO", arXiv:2104.15027
-   (v1), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
+   (v2), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -35,20 +35,20 @@ import TauCeti.Topology.Instances.Matrix
 
 Formalization of Section III-B (Remark 1, second-moment comparison, gradient-vs-linear
 stationarity equivalence, and a.s. positive definiteness of `𝔼[Q_{l, l} | S_l]`) for
-`arXiv:2104.15027v1`.
+`arXiv:2104.15027v2`.
 
 ## Main declarations
 
-* `Papers.«arxiv-2104.15027».mseIntegrand_eq_unitWeights_weightedChannel`,
-  `Papers.«arxiv-2104.15027».mseENNReal_eq_unitWeights_weightedChannel`,
-  `Papers.«arxiv-2104.15027».mseObjective_eq_unitWeights_weightedChannel`,
-  `Papers.«arxiv-2104.15027».hasFiniteMSE_iff_unitWeights_weightedChannel`,
-  `Papers.«arxiv-2104.15027».isTeamOptimal_iff_unitWeights_weightedChannel`,
-  `Papers.«arxiv-2104.15027».mseIntegrand_unitWeights_eq_quadraticTeamCost`,
-  `Papers.«arxiv-2104.15027».hasFiniteFadingPower_of_hasFiniteGramSecondMoment`
-* `Papers.«arxiv-2104.15027».fderiv_condQuadraticFunctional`,
-  `Papers.«arxiv-2104.15027».isStationaryGradient_iff_isStationaryLinear`,
-  `Papers.«arxiv-2104.15027».posDef_ae_condExpMatrix_gramBlock_diag`
+* `Papers.arxiv_2104_15027.mseIntegrand_eq_unitWeights_weightedChannel`,
+  `Papers.arxiv_2104_15027.mseENNReal_eq_unitWeights_weightedChannel`,
+  `Papers.arxiv_2104_15027.mseObjective_eq_unitWeights_weightedChannel`,
+  `Papers.arxiv_2104_15027.hasFiniteMSE_iff_unitWeights_weightedChannel`,
+  `Papers.arxiv_2104_15027.isTeamOptimal_iff_unitWeights_weightedChannel`,
+  `Papers.arxiv_2104_15027.mseIntegrand_unitWeights_eq_quadraticTeamCost`,
+  `Papers.arxiv_2104_15027.hasFiniteFadingPower_of_hasFiniteGramSecondMoment`
+* `Papers.arxiv_2104_15027.fderiv_condQuadraticFunctional`,
+  `Papers.arxiv_2104_15027.isStationaryGradient_iff_isStationaryLinear`,
+  `Papers.arxiv_2104_15027.posDef_ae_condExpMatrix_gramBlock_diag`
 -/
 
 public section
@@ -522,7 +522,7 @@ theorem isTeamOptimal_iff_unitWeights_weightedChannel {α : Fin L → Type*} [Me
     exact h'
 
 /-- Pointwise quadratic team cost identity `‖H t - e_k‖^2 + ‖t‖^2 / P = c_k(H, t_1, …, t_L)`
-(`ms.tex:148`, `\label{eq:quadratic_teams}`). -/
+(`ms.tex:148`, Eq. (7)). -/
 theorem mseIntegrand_unitWeights_eq_quadraticTeamCost (H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ)
     (P : ℝ) (k : Fin K) (t : Fin L → Ω → EuclideanSpace ℂ (Fin N)) (ω : Ω) :
     mseIntegrand (unitWeights K) H P k t ω =
@@ -769,7 +769,7 @@ theorem fderiv_condQuadraticFunctional (μ : Measure Ω) (S : ∀ l, Ω → α l
     rw [← mul_add, ← Complex.add_re, ← inner_add_left, add_sub_assoc]
 
 /-- Equivalence between gradient stationarity (`IsStationaryGradient`, Definition 1) and linear
-feasibility (`IsStationaryLinear`, `\eqref{eq:stationary_evaluated}`) (`ms.tex:151-162`). -/
+feasibility (`IsStationaryLinear`, Eq. (9)) (`ms.tex:151-162`). -/
 theorem isStationaryGradient_iff_isStationaryLinear {μ : Measure Ω} [IsProbabilityMeasure μ]
     {S : ∀ l, Ω → α l} (_hS : ∀ l, Measurable (S l))
     {H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ} (hH : HasFiniteFadingPower μ H)
@@ -780,7 +780,7 @@ theorem isStationaryGradient_iff_isStationaryLinear {μ : Measure Ω} [IsProbabi
   have hherm : ∀ᵐ ω ∂μ, (condExpMatrix (infoSubfield (S l)) μ (gramBlock H P l l) ω).IsHermitian :=
     isHermitian_ae_condExpMatrix_gramBlock_diag hH P l
   refine ⟨fun hgrad ↦ ?_, fun hlin ↦ ?_⟩
-  · filter_upwards [hgrad, hherm] with ω h0 hHω
+  · filter_upwards [hgrad, hherm] with ω ⟨_, h0⟩ hHω
     have hfd := fderiv_condQuadraticFunctional μ S H P k t_star l ω hHω
     rw [hfd.fderiv] at h0
     have hu := congrFun (congrArg DFunLike.coe h0) (stationarityResidual μ S H P k t_star l ω)
@@ -790,6 +790,7 @@ theorem isStationaryGradient_iff_isStationaryLinear {μ : Measure Ω} [IsProbabi
     exact norm_eq_zero.mp (by nlinarith)
   · filter_upwards [hlin, hherm] with ω h0 hHω
     have hfd := fderiv_condQuadraticFunctional μ S H P k t_star l ω hHω
+    refine ⟨hfd.differentiableAt, ?_⟩
     rw [hfd.fderiv]
     ext u
     simp [h0]

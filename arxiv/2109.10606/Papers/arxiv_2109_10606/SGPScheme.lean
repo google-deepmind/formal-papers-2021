@@ -33,8 +33,9 @@ import Mathlib.Tactic.Ring
 This module formalizes the symmetric private-key quadratic functional encryption scheme (SGP)
 used in Andolfo et al., *Privacy-preserving Credit Scoring via Functional Encryption*
 (`arXiv:2109.10606`, Section 2.2, `main.tex:94-107`, and Section 4.1 Steps 3–8, `main.tex:163-196`),
-constructed over asymmetric bilinear pairing groups and instantiated directly against
-`Cslib.Crypto.FE` and `Cslib.Crypto.PairingGroupFamily`.
+constructed over asymmetric bilinear pairing groups and instantiated via a symmetric-key
+functional encryption interface (`SymmetricFE`) reusing `Cslib.Crypto.FE.Functionality` and
+`Cslib.Crypto.PairingGroupFamily`.
 
 ## Main definitions
 
@@ -48,8 +49,12 @@ constructed over asymmetric bilinear pairing groups and instantiated directly ag
   the four SGP primitives (`main.tex:102-107`).
 * `Papers.arxiv_2109_10606.projectEncryption`, `Papers.arxiv_2109_10606.projectSecKey`:
   ciphertext and secret-key linear projection primitives (Steps 5 and 6, `main.tex:173-182`).
+* `Papers.arxiv_2109_10606.SymmetricFE`, `Papers.arxiv_2109_10606.SymmetricFE.ssExperiment`,
+  `Papers.arxiv_2109_10606.SymmetricFE.indCpaExperiment`: symmetric private-key functional
+  encryption scheme record and its single-challenge and adaptive multi-challenge IND-CPA games
+  (never exposing `msk` to the adversary).
 * `Papers.arxiv_2109_10606.sgpFunctionality`, `Papers.arxiv_2109_10606.sgpFE`,
-  `Papers.arxiv_2109_10606.sgpFEOfPairingFamily`: `Cslib.Crypto.FE` instantiation for SGP.
+  `Papers.arxiv_2109_10606.sgpFEOfPairingFamily`: `SymmetricFE` instantiation for SGP.
 * `Papers.arxiv_2109_10606.boundedDlog`: computable bounded integer discrete-logarithm recovery
   in the target group `GT` for integer-quantized data (Step 1(f), `main.tex:149`).
 
@@ -58,7 +63,7 @@ constructed over asymmetric bilinear pairing groups and instantiated directly ag
 * `Papers.arxiv_2109_10606.sgpDecryptGroup_encryptDet`: exact algebraic correctness in `GT`,
   recovering `bilinearPoly F x y • gT`.
 * `Papers.arxiv_2109_10606.sgpFE_correct`,
-  `Papers.arxiv_2109_10606.sgpFEOfPairingFamily_correct`: `Cslib.Crypto.FE.Correct` for SGP.
+  `Papers.arxiv_2109_10606.sgpFEOfPairingFamily_correct`: `SymmetricFE.Correct` for SGP.
 * `Papers.arxiv_2109_10606.projectEncryption_sgpEncryptDet`: exact homomorphism
   `projectEncryption (Encrypt(x, x, msk)) Pr = Encrypt(Prᵀ *ᵥ x, Prᵀ *ᵥ x, projectSecKey msk Pr)`.
 * `Papers.arxiv_2109_10606.eval_projectEncryption_sgpEncrypt`: distributional projection
@@ -352,9 +357,339 @@ theorem eval_projectEncryption_sgpEncrypt {q n d : ℕ} [NeZero q] {G₀ G₁ : 
   refine congrArg _ (funext fun γ => congrArg _ (funext fun W => ?_))
   rw [projectEncryption_sgpEncryptDet]
 
-/-! ### `Cslib.Crypto.FE` and `Cslib.Crypto.PairingGroupFamily` Instantiations -/
+/-! ### Symmetric Private-Key FE Interface and `PairingGroupFamily` Instantiation -/
 
-section CslibFE
+section SymmetricFEInterface
+
+/-- A symmetric (private-key) functional encryption scheme (`main.tex:72, 94-107`):
+* `setup` (`GenerateMasterKey`) samples a single master secret key `msk` (with no public
+  encryption key).
+* `keyGen` (`DeriveKey`) derives a functional decryption key for function identifier `f` from
+  `msk`.
+* `encrypt` (`Encrypt`) encrypts a message `m` using the secret master key `msk`.
+* `decrypt` (`Decrypt`) deterministically evaluates a functional key on a ciphertext, returning
+  `none` for `⊥` or rejection. -/
+structure SymmetricFE (MSK Fn SK M C Y : Type) where
+  /-- Setup algorithm (`GenerateMasterKey`): sample a master secret key `msk`. -/
+  setup : ProbComp MSK
+  /-- Key generation algorithm (`DeriveKey`): derive a secret key for function identifier `f`
+  from `msk`. -/
+  keyGen : MSK → Fn → ProbComp SK
+  /-- Symmetric encryption algorithm (`Encrypt`): encrypt a message using the master secret key
+  `msk`. -/
+  encrypt : MSK → M → ProbComp C
+  /-- Deterministic decryption algorithm (`Decrypt`): evaluate a functional key on a ciphertext,
+  returning `none` for `⊥` or rejection. -/
+  decrypt : SK → C → Option Y
+
+namespace SymmetricFE
+
+variable {MSK Fn SK M C Y σ : Type}
+
+/-- Correctness of a symmetric functional encryption scheme for a `Cslib.Crypto.FE.Functionality`
+`F`: for every supported master secret key `msk`, function identifier `f`, message `m`, and
+output `y` with `F.eval f m = some y`, decrypting any supported encryption of `m` under `msk`
+with any supported functional key for `f` yields `some y`. -/
+@[expose]
+def Correct (E : SymmetricFE MSK Fn SK M C Y) (F : FE.Functionality Fn M Y) : Prop :=
+  ∀ msk ∈ (ProbComp.eval E.setup).support, ∀ f m y, F.eval f m = some y →
+    ∀ sk ∈ (ProbComp.eval (E.keyGen msk f)).support,
+      ∀ c ∈ (ProbComp.eval (E.encrypt msk m)).support, E.decrypt sk c = some y
+
+/-- Combined oracle specification for single-challenge symmetric FE semantic security:
+`Sum.inl f` queries `E.keyGen msk f`, and `Sum.inr m` queries `E.encrypt msk m`. -/
+@[expose, reducible]
+def ssOracleSpec (Fn SK M C : Type) : Fn ⊕ M → Type
+  | .inl _ => SK
+  | .inr _ => C
+
+/-- Two-stage adversary in the single-challenge symmetric FE semantic-security experiment:
+neither stage receives `msk`; both stages receive only `skNull` (or saved state) and may
+adaptively query the key-generation oracle (`Sum.inl f`) and encryption oracle (`Sum.inr m`). -/
+structure Adversary (Fn SK M C σ : Type) where
+  /-- Stage 1: given `skNull`, query `keyGen` / `encrypt` oracles and output a challenge pair
+  and saved state `σ`. -/
+  choose : SK → ProbOracleComp (ssOracleSpec Fn SK M C) (MessagePair M × σ)
+  /-- Stage 2: given saved state and challenge ciphertext, query `keyGen` / `encrypt` oracles
+  and output a Boolean guess. -/
+  guess : σ → C → ProbOracleComp (ssOracleSpec Fn SK M C) Bool
+
+/-- Stateful challenger oracle answering `.inl f` via `E.keyGen msk f` (and logging `f`) and
+`.inr m` via `E.encrypt msk m` (leaving the key-query log unchanged). -/
+@[expose]
+def ssOracle (E : SymmetricFE MSK Fn SK M C Y) (msk : MSK) :
+    (q : Fn ⊕ M) → StateT (List Fn) ProbComp (ssOracleSpec Fn SK M C q)
+  | .inl f => fun log => (fun sk => (sk, log ++ [f])) <$> E.keyGen msk f
+  | .inr m => fun log => (fun c => (c, log)) <$> E.encrypt msk m
+
+/-- Single-challenge symmetric FE semantic-security experiment `b`: draws `msk ← E.setup` and
+`skNull ← E.keyGen msk F.null`, runs `A.choose skNull` and `A.guess state challenge` against
+`ssOracle E msk` (never passing `msk` to `A`), and gates the guess by `F.admissible` on all
+queried function identifiers. -/
+@[expose]
+def ssExperiment [DecidableEq Y] (E : SymmetricFE MSK Fn SK M C Y)
+    (F : FE.Functionality Fn M Y) (A : Adversary Fn SK M C σ) (b : Bool) : Experiment := do
+  let msk ← E.setup
+  let skNull ← E.keyGen msk F.null
+  let ((pair, state), log₁) ← ((A.choose skNull).runState (ssOracle E msk)).run []
+  let challenge ← E.encrypt msk (pair.select b)
+  let (guess, log₂) ← ((A.guess state challenge).runState (ssOracle E msk)).run log₁
+  return guess && F.admissible log₂ pair
+
+/-- Combined oracle specification for adaptive multi-challenge symmetric FE IND-CPA security
+(`main.tex:100`): `Sum.inl f` queries `E.keyGen msk f`, and `Sum.inr pair` queries the
+left-or-right encryption oracle `E.encrypt msk (pair.select b)`. -/
+@[expose, reducible]
+def indCpaOracleSpec (Fn SK M C : Type) : Fn ⊕ MessagePair M → Type
+  | .inl _ => SK
+  | .inr _ => C
+
+/-- Stateful challenger oracle for adaptive left-or-right IND-CPA security of a symmetric FE
+scheme: logs every function query `f` and every challenge pair `pair` while answering
+`.inl f` with `E.keyGen msk f` and `.inr pair` with `E.encrypt msk (pair.select b)`. -/
+@[expose]
+def indCpaOracle (E : SymmetricFE MSK Fn SK M C Y) (msk : MSK) (b : Bool) :
+    (q : Fn ⊕ MessagePair M) →
+      StateT (List Fn × List (MessagePair M)) ProbComp (indCpaOracleSpec Fn SK M C q)
+  | .inl f => fun (fns, pairs) =>
+      (fun sk => (sk, (fns ++ [f], pairs))) <$> E.keyGen msk f
+  | .inr pair => fun (fns, pairs) =>
+      (fun c => (c, (fns, pairs ++ [pair]))) <$> E.encrypt msk (pair.select b)
+
+/-- Adaptive left-or-right IND-CPA experiment `b` for a symmetric FE scheme (`main.tex:100`):
+the adversary receives only `skNull` (never `msk`), adaptively queries key-generation and
+left-or-right encryption oracles, and wins only if every queried pair is admissible with
+respect to all queried functions (and `F.null`). -/
+@[expose]
+def indCpaExperiment [DecidableEq Y] (E : SymmetricFE MSK Fn SK M C Y)
+    (F : FE.Functionality Fn M Y)
+    (A : SK → ProbOracleComp (indCpaOracleSpec Fn SK M C) Bool) (b : Bool) : Experiment := do
+  let msk ← E.setup
+  let skNull ← E.keyGen msk F.null
+  let (guess, (fns, pairs)) ← ((A skNull).runState (indCpaOracle E msk b)).run ([], [])
+  return guess && pairs.all (F.admissible fns)
+
+/-- Key-generation query evaluation of `SymmetricFE.ssOracle`. -/
+theorem ssOracle_inl (E : SymmetricFE MSK Fn SK M C Y) (msk : MSK) (f : Fn) (log : List Fn) :
+    E.ssOracle msk (.inl f) log = (fun sk => (sk, log ++ [f])) <$> E.keyGen msk f := rfl
+
+/-- Encryption query evaluation of `SymmetricFE.ssOracle`. -/
+theorem ssOracle_inr (E : SymmetricFE MSK Fn SK M C Y) (msk : MSK) (m : M) (log : List Fn) :
+    E.ssOracle msk (.inr m) log = (fun c => (c, log)) <$> E.encrypt msk m := rfl
+
+/-- Expansion of `SymmetricFE.ssExperiment` into its monadic bind sequence. -/
+theorem ssExperiment_eq [DecidableEq Y] (E : SymmetricFE MSK Fn SK M C Y)
+    (F : FE.Functionality Fn M Y) (A : Adversary Fn SK M C σ) (b : Bool) :
+    E.ssExperiment F A b = do
+      let msk ← E.setup
+      let skNull ← E.keyGen msk F.null
+      let ((pair, state), log₁) ← ((A.choose skNull).runState (E.ssOracle msk)).run []
+      let challenge ← E.encrypt msk (pair.select b)
+      let (guess, log₂) ← ((A.guess state challenge).runState (E.ssOracle msk)).run log₁
+      return guess && F.admissible log₂ pair := rfl
+
+/-- Key-generation query evaluation of `SymmetricFE.indCpaOracle`. -/
+theorem indCpaOracle_inl (E : SymmetricFE MSK Fn SK M C Y) (msk : MSK) (b : Bool) (f : Fn)
+    (fns : List Fn) (pairs : List (MessagePair M)) :
+    E.indCpaOracle msk b (.inl f) (fns, pairs) =
+      (fun sk => (sk, (fns ++ [f], pairs))) <$> E.keyGen msk f := rfl
+
+/-- Left-or-right challenge encryption query evaluation of `SymmetricFE.indCpaOracle`. -/
+theorem indCpaOracle_inr (E : SymmetricFE MSK Fn SK M C Y) (msk : MSK) (b : Bool)
+    (pair : MessagePair M) (fns : List Fn) (pairs : List (MessagePair M)) :
+    E.indCpaOracle msk b (.inr pair) (fns, pairs) =
+      (fun c => (c, (fns, pairs ++ [pair]))) <$> E.encrypt msk (pair.select b) := rfl
+
+/-- Expansion of `SymmetricFE.indCpaExperiment` into its monadic bind sequence. -/
+theorem indCpaExperiment_eq [DecidableEq Y] (E : SymmetricFE MSK Fn SK M C Y)
+    (F : FE.Functionality Fn M Y)
+    (A : SK → ProbOracleComp (indCpaOracleSpec Fn SK M C) Bool) (b : Bool) :
+    E.indCpaExperiment F A b = do
+      let msk ← E.setup
+      let skNull ← E.keyGen msk F.null
+      let (guess, (fns, pairs)) ← ((A skNull).runState (E.indCpaOracle msk b)).run ([], [])
+      return guess && pairs.all (F.admissible fns) := rfl
+
+private theorem pmf_bind_congr {α β : Type*} (p : PMF α) {f g : α → PMF β}
+    (h : ∀ a ∈ p.support, f a = g a) : p.bind f = p.bind g := by
+  ext b
+  simp only [PMF.bind_apply]
+  refine tsum_congr fun a => ?_
+  by_cases ha : p a = 0
+  · simp [ha]
+  · rw [h a (Function.mem_support.mpr ha)]
+
+/-- If every supported challenge pair emitted by `A.choose` induces identically distributed
+ciphertexts under `E.encrypt msk`, then the single-challenge semantic-security experiments
+`b = false` and `b = true` have identical output distributions. -/
+theorem eval_ssExperiment_eq_of_encrypt_congr [DecidableEq Y]
+    (E : SymmetricFE MSK Fn SK M C Y) (F : FE.Functionality Fn M Y)
+    (A : Adversary Fn SK M C σ)
+    (hA : ∀ msk ∈ (ProbComp.eval E.setup).support,
+      ∀ skNull ∈ (ProbComp.eval (E.keyGen msk F.null)).support,
+      ∀ out ∈ (ProbComp.eval (((A.choose skNull).runState (E.ssOracle msk)).run [])).support,
+      ProbComp.eval (E.encrypt msk out.1.1.msg₀) = ProbComp.eval (E.encrypt msk out.1.1.msg₁)) :
+    ProbComp.eval (E.ssExperiment F A false) = ProbComp.eval (E.ssExperiment F A true) := by
+  simp only [ssExperiment, ProbComp.eval_bind]
+  refine pmf_bind_congr (ProbComp.eval E.setup) fun msk hmsk => ?_
+  refine pmf_bind_congr (ProbComp.eval (E.keyGen msk F.null)) fun skNull hskNull => ?_
+  refine pmf_bind_congr
+    (ProbComp.eval (((A.choose skNull).runState (E.ssOracle msk)).run []))
+    fun out hout => ?_
+  have henc :
+      ProbComp.eval (E.encrypt msk out.1.1.msg₀) =
+        ProbComp.eval (E.encrypt msk out.1.1.msg₁) :=
+    hA msk hmsk skNull hskNull out hout
+  simp only [MessagePair.select, Bool.cond_false, Bool.cond_true]
+  rw [henc]
+
+private theorem subset_pairs_of_mem_support_runWith_indCpaOracle {α : Type}
+    (E : SymmetricFE MSK Fn SK M C Y) (msk : MSK) (b : Bool) :
+    ∀ (p : ProbOracleComp (indCpaOracleSpec Fn SK M C) α)
+      (fns : List Fn) (pairs : List (MessagePair M))
+      {out : α × (List Fn × List (MessagePair M))},
+      out ∈ (ProbOracleComp.runWith
+        (fun q s => ProbComp.eval (E.indCpaOracle msk b q s)) p (fns, pairs)).support →
+      pairs ⊆ out.2.2 := by
+  intro p
+  induction p using OracleComp.induction with
+  | pure a =>
+    intro fns pairs out hout
+    simp only [ProbOracleComp.runWith, OracleComp.runWith_pure, PMF.support_pure,
+      Set.mem_singleton_iff] at hout
+    subst hout
+    exact List.Subset.refl _
+  | query_bind q cont ih =>
+    intro fns pairs out hout
+    simp only [ProbOracleComp.runWith] at hout
+    rw [OracleComp.runWith_freeMBind, OracleComp.runWith_query, PMF.mem_support_bind_iff] at hout
+    rcases hout with ⟨⟨r, fns', pairs'⟩, hr, hcont⟩
+    have hstep : pairs ⊆ pairs' := by
+      rcases q with n | (f | pair)
+      · simp only [OracleComp.sumHandler, PMF.mem_support_map_iff, Prod.mk.injEq] at hr
+        rcases hr with ⟨_, _, _, hpair_eq⟩
+        exact hpair_eq.2 ▸ List.Subset.refl _
+      · let r' : SK := r
+        have hr' : (r', fns', pairs') ∈
+            (ProbComp.eval ((fun sk => (sk, (fns ++ [f], pairs))) <$> E.keyGen msk f)).support :=
+          hr
+        rw [ProbComp.eval_map, PMF.mem_support_map_iff] at hr'
+        rcases hr' with ⟨_, _, hpair_eq⟩
+        simp only [Prod.mk.injEq] at hpair_eq
+        exact hpair_eq.2.2 ▸ List.Subset.refl _
+      · let r' : C := r
+        have hr' : (r', fns', pairs') ∈
+            (ProbComp.eval
+              ((fun c => (c, (fns, pairs ++ [pair]))) <$> E.encrypt msk (pair.select b))).support :=
+          hr
+        rw [ProbComp.eval_map, PMF.mem_support_map_iff] at hr'
+        rcases hr' with ⟨_, _, hpair_eq⟩
+        simp only [Prod.mk.injEq] at hpair_eq
+        exact hpair_eq.2.2 ▸ List.subset_append_left pairs [pair]
+    exact List.Subset.trans hstep (ih r fns' pairs' hcont)
+
+private theorem eval_runState_indCpaOracle_eq_of_encrypt_congr {α : Type}
+    (E : SymmetricFE MSK Fn SK M C Y) (msk : MSK) :
+    ∀ (p : ProbOracleComp (indCpaOracleSpec Fn SK M C) α)
+      (fns : List Fn) (pairs : List (MessagePair M)),
+      (∀ out ∈ (ProbComp.eval ((p.runState (E.indCpaOracle msk false)).run
+          (fns, pairs))).support,
+        ∀ pair ∈ out.2.2,
+          ProbComp.eval (E.encrypt msk pair.msg₀) = ProbComp.eval (E.encrypt msk pair.msg₁)) →
+      ProbComp.eval ((p.runState (E.indCpaOracle msk false)).run (fns, pairs)) =
+      ProbComp.eval ((p.runState (E.indCpaOracle msk true)).run (fns, pairs)) := by
+  intro p
+  induction p using OracleComp.induction with
+  | pure a =>
+    intro fns pairs _
+    simp only [ProbOracleComp.runState_pure, StateT.run_pure, ProbComp.eval_pure]
+  | query_bind qu cont ih =>
+    intro fns pairs hp
+    simp only [ProbOracleComp.eval_runState, ProbOracleComp.runWith] at hp ⊢
+    rw [OracleComp.runWith_freeMBind, OracleComp.runWith_query,
+      OracleComp.runWith_freeMBind, OracleComp.runWith_query]
+    have hstep_eval :
+        OracleComp.sumHandler
+          (m := fun β => (List Fn × List (MessagePair M)) →
+            PMF (β × (List Fn × List (MessagePair M))))
+          (fun n state => PMF.map (fun x => (x, state)) (ProbComp.unifOracle n))
+          (fun q state => (E.indCpaOracle msk false q state).eval) qu (fns, pairs) =
+        OracleComp.sumHandler
+          (m := fun β => (List Fn × List (MessagePair M)) →
+            PMF (β × (List Fn × List (MessagePair M))))
+          (fun n state => PMF.map (fun x => (x, state)) (ProbComp.unifOracle n))
+          (fun q state => (E.indCpaOracle msk true q state).eval) qu (fns, pairs) := by
+      rcases qu with m | (f | pair)
+      · rfl
+      · rfl
+      · simp only [OracleComp.sumHandler, indCpaOracle, indCpaOracleSpec, ProbComp.eval_map]
+        have hc₀ : (ProbComp.eval (E.encrypt msk (pair.select false))).support.Nonempty :=
+          PMF.support_nonempty _
+        rcases hc₀ with ⟨c₀, hc₀⟩
+        have hz : (ProbOracleComp.runWith
+            (fun q s => ProbComp.eval (E.indCpaOracle msk false q s))
+            (cont c₀) (fns, pairs ++ [pair])).support.Nonempty :=
+          PMF.support_nonempty _
+        rcases hz with ⟨z, hz⟩
+        have hmem_z : z ∈ (OracleComp.runWith
+            (OracleComp.sumHandler
+              (m := fun β => (List Fn × List (MessagePair M)) →
+                PMF (β × (List Fn × List (MessagePair M))))
+              (fun n state => PMF.map (fun x => (x, state)) (ProbComp.unifOracle n))
+              (fun q state => (E.indCpaOracle msk false q state).eval))
+            (PFunctor.FreeM.bind (OracleComp.query (Sum.inr (Sum.inr pair))) cont)
+            (fns, pairs)).support := by
+          rw [OracleComp.runWith_freeMBind, OracleComp.runWith_query, PMF.mem_support_bind_iff]
+          refine ⟨(c₀, (fns, pairs ++ [pair])), ?_, hz⟩
+          have hmem_c₀ : (c₀, (fns, pairs ++ [pair])) ∈
+              (ProbComp.eval ((fun c => (c, (fns, pairs ++ [pair]))) <$>
+                E.encrypt msk (pair.select false))).support := by
+            rw [ProbComp.eval_map, PMF.mem_support_map_iff]
+            exact ⟨c₀, hc₀, rfl⟩
+          exact hmem_c₀
+        have hsub := subset_pairs_of_mem_support_runWith_indCpaOracle E msk false (cont c₀) fns
+          (pairs ++ [pair]) hz
+        have hpair_mem : pair ∈ z.2.2 := hsub (by simp)
+        have henc := hp z hmem_z pair hpair_mem
+        simp only [MessagePair.select, Bool.cond_false, Bool.cond_true] at henc ⊢
+        rw [henc]
+    rw [hstep_eval]
+    refine pmf_bind_congr _ fun x hx => ?_
+    rcases x with ⟨r, fns', pairs'⟩
+    have hcont_p : ∀ out ∈ (ProbComp.eval (((ProbOracleComp.runState (cont r)
+        (E.indCpaOracle msk false))).run (fns', pairs'))).support,
+        ∀ pair ∈ out.2.2,
+          ProbComp.eval (E.encrypt msk pair.msg₀) = ProbComp.eval (E.encrypt msk pair.msg₁) := by
+      intro out hout pair hpair
+      refine hp out ?_ pair hpair
+      rw [OracleComp.runWith_freeMBind, OracleComp.runWith_query, PMF.mem_support_bind_iff]
+      rw [hstep_eval]
+      rw [ProbOracleComp.eval_runState, ProbOracleComp.runWith] at hout
+      exact ⟨(r, fns', pairs'), hx, hout⟩
+    simpa only [ProbOracleComp.eval_runState, ProbOracleComp.runWith] using
+      ih r fns' pairs' hcont_p
+
+/-- If every queried challenge pair emitted by `A` induces identically distributed ciphertexts
+under `E.encrypt msk`, then the adaptive multi-challenge left-or-right IND-CPA experiments
+`b = false` and `b = true` have identical output distributions. -/
+theorem eval_indCpaExperiment_eq_of_encrypt_congr [DecidableEq Y]
+    (E : SymmetricFE MSK Fn SK M C Y) (F : FE.Functionality Fn M Y)
+    (A : SK → ProbOracleComp (indCpaOracleSpec Fn SK M C) Bool)
+    (hA : ∀ msk ∈ (ProbComp.eval E.setup).support,
+      ∀ skNull ∈ (ProbComp.eval (E.keyGen msk F.null)).support,
+      ∀ out ∈ (ProbComp.eval (((A skNull).runState (E.indCpaOracle msk false)).run
+        ([], []))).support,
+      ∀ pair ∈ out.2.2,
+        ProbComp.eval (E.encrypt msk pair.msg₀) = ProbComp.eval (E.encrypt msk pair.msg₁)) :
+    ProbComp.eval (E.indCpaExperiment F A false) =
+      ProbComp.eval (E.indCpaExperiment F A true) := by
+  simp only [indCpaExperiment, ProbComp.eval_bind]
+  refine pmf_bind_congr _ fun msk hmsk => ?_
+  refine pmf_bind_congr _ fun skNull hskNull => ?_
+  rw [eval_runState_indCpaOracle_eq_of_encrypt_congr E msk (A skNull) [] []
+    (hA msk hmsk skNull hskNull)]
+
+end SymmetricFE
 
 /-- The two-variable quadratic polynomial functionality of Equation (1) (`main.tex:95-97`) as a
 `Cslib.Crypto.FE.Functionality`, with the zero matrix as null identifier. -/
@@ -364,24 +699,23 @@ def sgpFunctionality (q m n : ℕ) :
   eval F xy := some (bilinearPoly F xy.1 xy.2)
   null := 0
 
-/-- The symmetric-key SGP scheme instantiated as a `Cslib.Crypto.FE` scheme over any bilinear
-pairing `e : G₀ →ₗ[ZMod q] G₁ →ₗ[ZMod q] GT` with bijective target generator map. -/
+/-- The symmetric private-key SGP scheme (`main.tex:94-107`) instantiated as a `SymmetricFE`
+scheme over any bilinear pairing `e : G₀ →ₗ[ZMod q] G₁ →ₗ[ZMod q] GT` with bijective target
+generator map. -/
 noncomputable def sgpFE {q m n : ℕ} [NeZero q] {G₀ G₁ GT : Type}
     [AddCommGroup G₀] [AddCommGroup G₁] [AddCommGroup GT]
     [Module (ZMod q) G₀] [Module (ZMod q) G₁] [Module (ZMod q) GT]
     (e : G₀ →ₗ[ZMod q] G₁ →ₗ[ZMod q] GT) (g₀ : G₀) (g₁ : G₁) (gT : GT)
     (hbij : Function.Bijective fun α : ZMod q => α • gT) :
-    FE (SGPMasterKey q m n) (SGPMasterKey q m n)
+    SymmetricFE (SGPMasterKey q m n)
       (Matrix (Fin m) (Fin n) (ZMod q)) (SGPFunctionalKey G₁ q m n)
       ((Fin m → ZMod q) × (Fin n → ZMod q)) (SGPCiphertext G₀ G₁ m n) (ZMod q) where
-  setup := do
-    let msk ← sgpGenerateMasterKey q m n
-    return (msk, msk)
+  setup := sgpGenerateMasterKey q m n
   keyGen msk F := pure ⟨F, sgpDeriveKey g₁ msk F⟩
   encrypt msk xy := sgpEncrypt g₀ g₁ msk xy.1 xy.2
   decrypt sk c := some (sgpDecryptScalar e gT hbij c sk.keyElem sk.funcMatrix)
 
-/-- `Cslib.Crypto.FE.Correct` for the bilinear-pairing SGP scheme (`main.tex:95-107`). -/
+/-- `SymmetricFE.Correct` for the bilinear-pairing SGP scheme (`main.tex:95-107`). -/
 theorem sgpFE_correct {q m n : ℕ} [NeZero q] {G₀ G₁ GT : Type}
     [AddCommGroup G₀] [AddCommGroup G₁] [AddCommGroup GT]
     [Module (ZMod q) G₀] [Module (ZMod q) G₁] [Module (ZMod q) GT]
@@ -389,15 +723,14 @@ theorem sgpFE_correct {q m n : ℕ} [NeZero q] {G₀ G₁ GT : Type}
     (he : e g₀ g₁ = gT)
     (hbij : Function.Bijective fun α : ZMod q => α • gT) :
     (sgpFE (m := m) (n := n) e g₀ g₁ gT hbij).Correct (sgpFunctionality q m n) := by
-  intro keys hkeys F xy y hy sk hsk c hc
+  intro msk hmsk F xy y hy sk hsk c hc
   simp only [sgpFunctionality, Option.some.injEq] at hy
   subst hy
   simp only [sgpFE, sgpGenerateMasterKey, sgpEncrypt, ProbComp.eval_bind, ProbComp.eval_pure,
-    PMF.mem_support_bind_iff, PMF.support_pure, Set.mem_singleton_iff] at hkeys hsk hc
-  rcases hkeys with ⟨msk, ⟨s, _, t, _, hmsk_eq⟩, hkeys_eq⟩
+    PMF.mem_support_bind_iff, PMF.support_pure, Set.mem_singleton_iff] at hmsk hsk hc
+  rcases hmsk with ⟨s, _, t, _, hmsk_eq⟩
   rcases hc with ⟨γ, _, W, _, hc_eq⟩
   subst hmsk_eq
-  subst hkeys_eq
   subst hsk
   subst hc_eq
   exact congrArg some (sgpDecryptScalar_encryptDet e he hbij ⟨s, t⟩ xy.1 xy.2 γ W F)
@@ -405,7 +738,7 @@ theorem sgpFE_correct {q m n : ℕ} [NeZero q] {G₀ G₁ GT : Type}
 /-- Direct instantiation of SGP over an upstream `Cslib.Crypto.PairingGroupFamily` `P` at group
 parameters `dP : P.G₀.Desc`. -/
 noncomputable def sgpFEOfPairingFamily (P : PairingGroupFamily) (dP : P.G₀.Desc) (m n : ℕ) :
-    FE (SGPMasterKey (P.G₀.order dP) m n) (SGPMasterKey (P.G₀.order dP) m n)
+    SymmetricFE (SGPMasterKey (P.G₀.order dP) m n)
       (Matrix (Fin m) (Fin n) (ZMod (P.G₀.order dP)))
       (SGPFunctionalKey (P.G₁.Carrier dP) (P.G₀.order dP) m n)
       ((Fin m → ZMod (P.G₀.order dP)) × (Fin n → ZMod (P.G₀.order dP)))
@@ -413,13 +746,13 @@ noncomputable def sgpFEOfPairingFamily (P : PairingGroupFamily) (dP : P.G₀.Des
   sgpFE (P.pair dP) (P.G₀.generator dP) (P.G₁.generator dP) (P.GT.generator dP)
     (P.GT.toFamily.smul_generator_bijective dP)
 
-/-- `Cslib.Crypto.FE.Correct` for `sgpFEOfPairingFamily` on any
+/-- `SymmetricFE.Correct` for `sgpFEOfPairingFamily` on any
 `Cslib.Crypto.PairingGroupFamily`. -/
 theorem sgpFEOfPairingFamily_correct (P : PairingGroupFamily) (dP : P.G₀.Desc) (m n : ℕ) :
     (sgpFEOfPairingFamily P dP m n).Correct (sgpFunctionality (P.G₀.order dP) m n) :=
   sgpFE_correct (P.pair dP) (P.pair_generator dP) (P.GT.toFamily.smul_generator_bijective dP)
 
-end CslibFE
+end SymmetricFEInterface
 
 /-! ### Bounded Integer Discrete-Logarithm Recovery (Step 1(f), `main.tex:149`) -/
 

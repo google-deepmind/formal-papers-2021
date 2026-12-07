@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gerdus Benade, Nam Ho-Nguyen, J. N. Hooker,
-   "Political districting without geography", arXiv:2108.06381 (v1),
+   "Political districting without geography", arXiv:2108.06381 (v2),
    https://arxiv.org/abs/2108.06381. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 # Gerrymandering via Packing and Cracking
 
 This module formalizes Section 3 ("Gerrymandering") of Benadè, Ho-Nguyen, and Hooker
-(`arXiv:2108.06381v1`), analyzing how a minority party B ($0 < \beta < 1/2$) can maximize its
+(`arXiv:2108.06381v2`), analyzing how a minority party B ($0 < \beta < 1/2$) can maximize its
 legislative seat count $n - m$ under equal-population districting by cracking party-B voters to
 win $n - m$ districts by an arbitrarily small margin $\epsilon > 0$ while packing party-A
 voters into the remaining $m$ districts.
@@ -54,7 +54,7 @@ voters into the remaining $m$ districts.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2108.06381v1`): Equations `eq:20` (lines
+- `main.tex` (`arXiv:2108.06381v2`): Equations `eq:20` (lines
   693–696), `eq:07` (lines 702–705), ceiling/floor calculation (lines 708–721), Proposition 3
   (lines 725–727), and numerical examples (line 729).
 

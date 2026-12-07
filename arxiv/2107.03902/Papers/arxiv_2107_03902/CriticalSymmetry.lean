@@ -25,7 +25,7 @@ $$\lambda_1 = \inf\{\lambda \ge 0 \mid \forall \mu \ge \lambda,\;
 proves the limiting inequality at $\lambda_1$ and the strict interior inequality when
 $v \not\equiv v_\lambda$ on $\Sigma_\lambda$, and establishes **Lemma 2.3** (`\label{lem3}`,
 lines 337–389) of Yating Niu, *Liouville type theorem of integral equation with anisotropic
-structure* (`arXiv:2107.03902v1`), under standard Lean axioms.
+structure* (`arXiv:2107.03902v2`), under standard Lean axioms.
 -/
 
 public section
@@ -184,7 +184,7 @@ $\Sigma_\lambda$, then $v(x) < v_\lambda(x)$ strictly in the interior
 $\{x \in \mathbb{R}^n_+ \mid x_1 > \lambda\}$.
 
 *Source correspondence*: Proof of Lemma 2.3 (`\label{lem3}`), line 354 of
-`arXiv:2107.03902v1`. -/
+`arXiv:2107.03902v2`. -/
 theorem lt_reflectedFun_interior_of_ne [NeZero n] (hn : 3 ≤ n) {b lam : ℝ} (hb : 0 < b)
     (hlam : 0 < lam) {f : ℝ → ℝ} (hf : IsAdmissibleNonlinearity n b f)
     {u : EuclideanSpace ℝ (Fin n) → ℝ} (hu : IsPositiveIntegralSolution b f u)
@@ -601,7 +601,7 @@ private theorem exists_small_violation_measure_inter_closedBall [NeZero n] (hn :
 If $\lambda_1 > 0$, then $v(x) = v_{\lambda_1}(x)$ for all $x \in \Sigma_{\lambda_1}$, where
 $v = \mathrm{anisotropicKelvin}\, b\, u$.
 
-*Source correspondence*: Lemma 2.3 (`\label{lem3}`), lines 337–389 of `arXiv:2107.03902v1`. -/
+*Source correspondence*: Lemma 2.3 (`\label{lem3}`), lines 337–389 of `arXiv:2107.03902v2`. -/
 theorem lemma_2_3_critical_symmetry [NeZero n] (hn : 3 ≤ n) {b : ℝ} (hb : 0 < b)
     {f : ℝ → ℝ} (hf : IsAdmissibleNonlinearity n b f)
     {u : EuclideanSpace ℝ (Fin n) → ℝ} (hu : IsPositiveIntegralSolution b f u)

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Ali Hamza, Hatem Zaag, "The Blow-Up
-   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v1,
+   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v2,
    https://arxiv.org/abs/2102.00768, DOI: https://doi.org/10.1007/s00205-022-01760-w. Public
    domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 
 Combines the monotonicity and universal lower bound of the similarity-variable Lyapunov functional
 with the Giga–Matsui–Sasayama bootstrap and interior parabolic De Giorgi `L^∞` regularity to
-establish the main theorems of Hamza–Zaag (`arXiv:2102.00768v1`) under standard Lean axioms.
+establish the main theorems of Hamza–Zaag (`arXiv:2102.00768v2`) under standard Lean axioms.
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ establish the main theorems of Hamza–Zaag (`arXiv:2102.00768v1`) under standar
 
 Formalizes Theorem 1 (`\label{t1}`), Theorem 2 (`\label{t2}`), Corollary 4 (`\label{4dec1}`),
 Proposition 3.5 (`\label{19dec3bis}`), and Section 3.3 of
-`main.tex` (`arXiv:2102.00768v1`).
+`main.tex` (`arXiv:2102.00768v2`).
 
 ## Formalization notes
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Syo Kamata, Tatsuhiro Misumi, Naohisa
    Sueishi, Mithat Ünsal, "Exact-WKB analysis for SUSY and quantum deformed potentials: Quantum
-   mechanics with Grassmann fields and Wess-Zumino terms", arXiv:2111.05922 (v1),
+   mechanics with Grassmann fields and Wess-Zumino terms", arXiv:2111.05922 (v4),
    https://arxiv.org/abs/2111.05922, DOI: https://doi.org/10.1103/PhysRevD.107.045019. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -31,7 +31,7 @@ import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 
 /-!
-# Grassmann Fields, Topological Wess-Zumino Terms, SUSY, and QES Sectors (arXiv:2111.05922v1)
+# Grassmann Fields, Topological Wess-Zumino Terms, SUSY, and QES Sectors (arXiv:2111.05922v4)
 
 Formalization of the fermion-sector decomposition, Matsubara determinant products, Wess-Zumino
 spin localization, Clebsch–Gordan spin–Grassmann equivalence, $\mathcal{N}=1$ supersymmetric
@@ -63,7 +63,7 @@ solvable (QES) polynomial invariant subspaces, proved under standard Lean axioms
 
 ## Source correspondence
 
-* `SUSYexactWKB.tex` (`arXiv:2111.05922v1`, Section III):
+* `SUSYexactWKB.tex` (`arXiv:2111.05922v4`, Section III):
   - `\eqref{useful}`, `\eqref{decom}`, `\eqref{decom2}`, `\eqref{c+q}`, `\eqref{directsum-0}`,
     `\eqref{Bose-Fermi}`: `grassmannSectorParam`, `grassmannDegeneracy`, `thermalPartitionNf`,
     `gradedPartitionNf`, `two_mul_cosh_pow_eq_sum`, `two_mul_sinh_pow_eq_sum`,

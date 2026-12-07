@@ -31,27 +31,27 @@ on non-degenerate 3-package (`Fin 3`) problem instances.
 
 ## Main declarations
 
-* `ProbabilityTheory.PackageDelivery.epochRiskRatio`: epoch risk ratio
+* `Papers.arxiv_2110_09917.epochRiskRatio`: epoch risk ratio
   $\epsilon(C) = E(C \mid \alpha = 1) / (1 - \bar{\rho}(C))$.
-* `ProbabilityTheory.PackageDelivery.ihrExpectedReward_const_summable`,
-  `ProbabilityTheory.PackageDelivery.ihrExpectedReward_const_eq_epochRiskRatio`,
-  `ProbabilityTheory.PackageDelivery.ihrExpectedReward_const_empty`: evaluates any stationary
+* `Papers.arxiv_2110_09917.ihrExpectedReward_const_summable`,
+  `Papers.arxiv_2110_09917.ihrExpectedReward_const_eq_epochRiskRatio`,
+  `Papers.arxiv_2110_09917.ihrExpectedReward_const_empty`: evaluates any stationary
   `IHRSPD` plan via `epochRiskRatio` (and `0` on the empty plan).
-* `ProbabilityTheory.PackageDelivery.maxR2RPackage`,
-  `ProbabilityTheory.PackageDelivery.epochRiskRatio_le_singleton_maxR2RPackage`: package maximizing
-  `rewardToRiskRatioReal P` and proof that every nonempty plan has `epochRiskRatio` at most
+* `Papers.arxiv_2110_09917.maxR2RPackage`,
+  `Papers.arxiv_2110_09917.epochRiskRatio_le_singleton_maxR2RPackage`: package maximizing
+  `rewardToRiskRatio P` and proof that every nonempty plan has `epochRiskRatio` at most
   `epochRiskRatio P [maxR2RPackage P]`.
-* `ProbabilityTheory.PackageDelivery.not_optimal_singleton_of_maxR2R_lt_failureCost`,
-  `ProbabilityTheory.PackageDelivery.solveIHRSPD`,
-  `ProbabilityTheory.PackageDelivery.ihrExpectedReward_solveIHRSPD`,
-  `ProbabilityTheory.PackageDelivery.solveIHRSPD_optimal`,
-  `ProbabilityTheory.PackageDelivery.exists_ihrOptimal_stationary_plan`: counterexample when
+* `Papers.arxiv_2110_09917.not_optimal_singleton_of_maxR2R_lt_failureCost`,
+  `Papers.arxiv_2110_09917.solveIHRSPD`,
+  `Papers.arxiv_2110_09917.ihrExpectedReward_solveIHRSPD`,
+  `Papers.arxiv_2110_09917.solveIHRSPD_optimal`,
+  `Papers.arxiv_2110_09917.exists_ihrOptimal_stationary_plan`: counterexample when
   $\gamma_{\max} < \theta$, the threshold-gated solver `solveIHRSPD` returning `[maxR2RPackage P]`
   if $\gamma_{\max} > \theta$ and `[]` otherwise, and global optimality attaining
   $\max(0, \gamma_{\max} - \theta)$ over all non-stationary plans.
-* `ProbabilityTheory.PackageDelivery.finThreeProblem`,
-  `ProbabilityTheory.PackageDelivery.finThree_strictly_nested_and_ihr_optimal`,
-  `ProbabilityTheory.PackageDelivery.finThree_idle_ihr_optimal`: concrete `Fin 3` intended-domain
+* `Papers.arxiv_2110_09917.finThreeProblem`,
+  `Papers.arxiv_2110_09917.finThree_strictly_nested_and_ihr_optimal`,
+  `Papers.arxiv_2110_09917.finThree_idle_ihr_optimal`: concrete `Fin 3` intended-domain
   checks exhibiting strictly nested 3-epoch plans and both $\gamma_{\max} > \theta$ and
   $\gamma_{\max} < \theta$ infinite-horizon regimes.
 
@@ -61,18 +61,18 @@ Corresponds to the final part of Subsection III-B (`variants.tex` lines 240–28
 `arXiv:2110.09917v1`:
 * Definition 8 (`variants.tex` lines 243–248, Epoch Risk Ratio): `epochRiskRatio`,
   `epochRiskRatio_singleton`, `epochRiskRatio_eq_gross_div_sub`.
-* Lemma 6 (``): `ihrExpectedReward_const_summable`,
+* Lemma 6 (`variants.tex` lines 253–266): `ihrExpectedReward_const_summable`,
   `ihrExpectedReward_const_eq_epochRiskRatio`, `ihrExpectedReward_const_empty`.
-* Lemma 7 (``): `maxR2RPackage`,
+* Lemma 7 (`variants.tex` lines 269–282, Eq. (22)): `maxR2RPackage`,
   `epochRiskRatio_le_singleton_maxR2RPackage`.
-* Corollary 5 (`` and $O(n)$ algorithm remark): counterexample
+* Corollary 5 (`variants.tex` lines 284–287 and $O(n)$ algorithm remark): counterexample
   `not_optimal_singleton_of_maxR2R_lt_failureCost`, repaired threshold-gated solver `solveIHRSPD`,
   `ihrExpectedReward_solveIHRSPD`, `solveIHRSPD_optimal`, `exists_ihrOptimal_stationary_plan`
-  (correctness and optimality formalized; asymptotic $O(n)$ runtime claim informal).
+  (linear-time `TimeM ℕ` solver and $O(n)$ `CostIsBigO` bound in `AlgorithmComplexity`).
 
 ## Formalization Notes
 
-* Corollary 5 (``) asserts unconditionally that repeating the highest
+* Corollary 5 (`variants.tex` lines 284–287) asserts unconditionally that repeating the highest
   reward-to-risk package `{W_max}` every epoch solves `IHRSPD`. When $\gamma_{\max} < \theta$,
   `epochRiskRatio P [W_max] = γ_max - θ < 0`, so repeating `{W_max}` yields strictly negative
   expected reward while the empty plan yields `0`
@@ -80,12 +80,12 @@ Corresponds to the final part of Subsection III-B (`variants.tex` lines 240–28
   \theta$ (`solveIHRSPD`, `solveIHRSPD_optimal`).
 -/
 
-@[expose] public section
+public section
 noncomputable section
 
 open scoped BigOperators
 
-namespace ProbabilityTheory.PackageDelivery
+namespace Papers.arxiv_2110_09917
 
 /-! ### Epoch Risk Ratio and Stationary Plan Evaluation -/
 
@@ -100,7 +100,7 @@ def epochRiskRatio (C : List ι) : ℝ :=
   epochExpectedReward P C / (1 - epochSurvProb P C)
 
 lemma epochRiskRatio_def (C : List ι) :
-    epochRiskRatio P C = epochExpectedReward P C / (1 - epochSurvProb P C) := rfl
+    epochRiskRatio P C = epochExpectedReward P C / (1 - epochSurvProb P C) := by rfl
 
 @[simp]
 lemma epochRiskRatio_nil : epochRiskRatio P [] = 0 := by
@@ -152,26 +152,27 @@ end EpochRiskRatioAndLemma6
 
 section Lemma7MaxEpochRiskRatio
 
-/-- Package `i : ι` maximizing the real reward-to-risk ratio `rewardToRiskRatioReal P`. -/
+/-- Package `i : ι` maximizing the extended reward-to-risk ratio `rewardToRiskRatio P : WithTop ℝ`
+(avoiding the real-valued totalization `/ 0 = 0` when `survProb i = 1`). -/
 def maxR2RPackage {ι : Type*} [Fintype ι] [Nonempty ι] (P : PackageDeliveryProblem ι) : ι :=
-  (Finset.univ.exists_max_image (rewardToRiskRatioReal P) Finset.univ_nonempty).choose
+  (Finset.univ.exists_max_image (rewardToRiskRatio P) Finset.univ_nonempty).choose
 
-/-- Every package has `rewardToRiskRatioReal` bounded above by `rewardToRiskRatioReal P
-(maxR2RPackage P)`. -/
-lemma rewardToRiskRatioReal_le_maxR2RPackage {ι : Type*} [Fintype ι] [Nonempty ι]
+/-- Every package has `WithTop` ratio bounded above by `rewardToRiskRatio P (maxR2RPackage P)`. -/
+lemma rewardToRiskRatio_le_maxR2RPackage {ι : Type*} [Fintype ι] [Nonempty ι]
     (P : PackageDeliveryProblem ι) (i : ι) :
-    rewardToRiskRatioReal P i ≤ rewardToRiskRatioReal P (maxR2RPackage P) :=
-  (Finset.univ.exists_max_image (rewardToRiskRatioReal P) Finset.univ_nonempty).choose_spec.2 i
+    rewardToRiskRatio P i ≤ rewardToRiskRatio P (maxR2RPackage P) :=
+  (Finset.univ.exists_max_image (rewardToRiskRatio P) Finset.univ_nonempty).choose_spec.2 i
     (Finset.mem_univ i)
 
-/-- Under `P.IsStrictlyRisky`, every package has `WithTop` ratio bounded above by
-`rewardToRiskRatio P (maxR2RPackage P)`. -/
-lemma rewardToRiskRatio_le_maxR2RPackage {ι : Type*} [Fintype ι] [Nonempty ι]
+/-- Under `P.IsStrictlyRisky`, every package has `rewardToRiskRatioReal` bounded above by
+`rewardToRiskRatioReal P (maxR2RPackage P)`. -/
+lemma rewardToRiskRatioReal_le_maxR2RPackage {ι : Type*} [Fintype ι] [Nonempty ι]
     (P : PackageDeliveryProblem ι) (hP : P.IsStrictlyRisky) (i : ι) :
-    rewardToRiskRatio P i ≤ rewardToRiskRatio P (maxR2RPackage P) := by
+    rewardToRiskRatioReal P i ≤ rewardToRiskRatioReal P (maxR2RPackage P) := by
+  have hle := rewardToRiskRatio_le_maxR2RPackage P i
   rw [rewardToRiskRatio_coe_of_lt_one P (hP i),
-    rewardToRiskRatio_coe_of_lt_one P (hP (maxR2RPackage P)), WithTop.coe_le_coe]
-  exact rewardToRiskRatioReal_le_maxR2RPackage P i
+    rewardToRiskRatio_coe_of_lt_one P (hP (maxR2RPackage P)), WithTop.coe_le_coe] at hle
+  exact hle
 
 /-- Gross-reward upper bound: for every list `C : List ι`,
 `epochGrossReward P C ≤ γ_max * (1 - epochSurvProb P C)`. -/
@@ -187,7 +188,7 @@ lemma epochGrossReward_le_mul_one_sub_survProb {ι : Type*} [Fintype ι] [Nonemp
     have hρ₁ := hP i
     have hden : 0 < 1 - P.survProb i ^ 2 := by nlinarith
     have hi : P.reward i * P.survProb i ≤ γ_max * (1 - P.survProb i ^ 2) := by
-      have hle := rewardToRiskRatioReal_le_maxR2RPackage P i
+      have hle := rewardToRiskRatioReal_le_maxR2RPackage P hP i
       rw [rewardToRiskRatioReal_def, div_le_iff₀ hden] at hle
       exact hle
     rw [epochGrossReward_cons, epochSurvProb_cons]
@@ -254,25 +255,53 @@ theorem not_optimal_singleton_of_maxR2R_lt_failureCost :
   norm_num
 
 /-- Optimal stationary single-epoch plan for `IHRSPD`: chooses the singleton `[maxR2RPackage P]`
-when $\gamma_{\max} > \theta$, and the empty plan `[]` otherwise. -/
+when $\gamma_{\max} > \theta$ in `WithTop ℝ`, and the empty plan `[]` otherwise. -/
 def solveIHRSPD {ι : Type*} [Fintype ι] [Nonempty ι] (P : PackageDeliveryProblem ι) :
     EpochPlan ι :=
-  if P.failureCost < rewardToRiskRatioReal P (maxR2RPackage P) then
+  if (P.failureCost : WithTop ℝ) < rewardToRiskRatio P (maxR2RPackage P) then
     singletonEpochPlan (maxR2RPackage P)
   else
     emptyEpochPlan ι
 
-/-- Dichotomy characterization when $\theta < \gamma_{\max}$. -/
-lemma solveIHRSPD_eq_singleton_of_failureCost_lt {ι : Type*} [Fintype ι] [Nonempty ι]
-    (P : PackageDeliveryProblem ι) (h : P.failureCost < rewardToRiskRatioReal P (maxR2RPackage P)) :
+/-- Dichotomy characterization when $\theta < \gamma_{\max}$ in `WithTop ℝ`. -/
+lemma solveIHRSPD_eq_singleton_of_failureCost_lt_withTop {ι : Type*} [Fintype ι] [Nonempty ι]
+    (P : PackageDeliveryProblem ι)
+    (h : (P.failureCost : WithTop ℝ) < rewardToRiskRatio P (maxR2RPackage P)) :
     solveIHRSPD P = singletonEpochPlan (maxR2RPackage P) := by
-  simp [solveIHRSPD, h]
+  change (if (P.failureCost : WithTop ℝ) < rewardToRiskRatio P (maxR2RPackage P) then
+    singletonEpochPlan (maxR2RPackage P) else emptyEpochPlan ι) =
+    singletonEpochPlan (maxR2RPackage P)
+  split_ifs
+  rfl
 
-/-- Dichotomy characterization when $\gamma_{\max} \le \theta$. -/
-lemma solveIHRSPD_eq_empty_of_le_failureCost {ι : Type*} [Fintype ι] [Nonempty ι]
-    (P : PackageDeliveryProblem ι) (h : rewardToRiskRatioReal P (maxR2RPackage P) ≤ P.failureCost) :
+/-- Dichotomy characterization when $\gamma_{\max} \le \theta$ in `WithTop ℝ`. -/
+lemma solveIHRSPD_eq_empty_of_le_failureCost_withTop {ι : Type*} [Fintype ι] [Nonempty ι]
+    (P : PackageDeliveryProblem ι)
+    (h : rewardToRiskRatio P (maxR2RPackage P) ≤ (P.failureCost : WithTop ℝ)) :
     solveIHRSPD P = emptyEpochPlan ι := by
-  simp [solveIHRSPD, not_lt.mpr h]
+  change (if (P.failureCost : WithTop ℝ) < rewardToRiskRatio P (maxR2RPackage P) then
+    singletonEpochPlan (maxR2RPackage P) else emptyEpochPlan ι) = emptyEpochPlan ι
+  split_ifs with hlt
+  · exact (not_lt.mpr h hlt).elim
+  · rfl
+
+/-- Dichotomy characterization when $\theta < \gamma_{\max}$ under strict riskiness. -/
+lemma solveIHRSPD_eq_singleton_of_failureCost_lt {ι : Type*} [Fintype ι] [Nonempty ι]
+    (P : PackageDeliveryProblem ι) (hP : P.IsStrictlyRisky)
+    (h : P.failureCost < rewardToRiskRatioReal P (maxR2RPackage P)) :
+    solveIHRSPD P = singletonEpochPlan (maxR2RPackage P) := by
+  refine solveIHRSPD_eq_singleton_of_failureCost_lt_withTop P ?_
+  rw [rewardToRiskRatio_coe_of_lt_one P (hP (maxR2RPackage P)), WithTop.coe_lt_coe]
+  exact h
+
+/-- Dichotomy characterization when $\gamma_{\max} \le \theta$ under strict riskiness. -/
+lemma solveIHRSPD_eq_empty_of_le_failureCost {ι : Type*} [Fintype ι] [Nonempty ι]
+    (P : PackageDeliveryProblem ι) (hP : P.IsStrictlyRisky)
+    (h : rewardToRiskRatioReal P (maxR2RPackage P) ≤ P.failureCost) :
+    solveIHRSPD P = emptyEpochPlan ι := by
+  refine solveIHRSPD_eq_empty_of_le_failureCost_withTop P ?_
+  rw [rewardToRiskRatio_coe_of_lt_one P (hP (maxR2RPackage P)), WithTop.coe_le_coe]
+  exact h
 
 /-- Exact infinite-horizon expected reward achieved by `solveIHRSPD P` under strict riskiness:
 $\max(0, \gamma_{\max} - \theta)$. -/
@@ -281,13 +310,13 @@ theorem ihrExpectedReward_solveIHRSPD {ι : Type*} [Fintype ι] [Nonempty ι]
     ihrExpectedReward P (fun _ ↦ solveIHRSPD P) =
       max 0 (rewardToRiskRatioReal P (maxR2RPackage P) - P.failureCost) := by
   by_cases hlt : P.failureCost < rewardToRiskRatioReal P (maxR2RPackage P)
-  · rw [solveIHRSPD_eq_singleton_of_failureCost_lt P hlt]
+  · rw [solveIHRSPD_eq_singleton_of_failureCost_lt P hP hlt]
     have hsurv : epochSurvProb P (singletonEpochPlan (maxR2RPackage P)).1 < 1 :=
       epochSurvProb_lt_one_of_ne_nil P hP (by simp)
     rw [ihrExpectedReward_const_eq_epochRiskRatio P hsurv, singletonEpochPlan_val,
       epochRiskRatio_singleton P (hP (maxR2RPackage P)), max_eq_right (by linarith)]
   · have hle : rewardToRiskRatioReal P (maxR2RPackage P) ≤ P.failureCost := not_lt.mp hlt
-    rw [solveIHRSPD_eq_empty_of_le_failureCost P hle, ihrExpectedReward_const_empty,
+    rw [solveIHRSPD_eq_empty_of_le_failureCost P hP hle, ihrExpectedReward_const_empty,
       max_eq_left (by linarith)]
 
 /-- Global infinite-horizon optimality: for any nonempty finite strictly risky `IHRSPD` instance,
@@ -318,7 +347,9 @@ theorem solveIHRSPD_optimal {ι : Type*} [Fintype ι] [Nonempty ι]
       linarith
     calc
       ihrPartialSum P C N
-        ≤ ∑ h ∈ Finset.range N, v * (ihrReachProb P C h - ihrReachProb P C (h + 1)) :=
+        = ∑ h ∈ Finset.range N, epochExpectedReward P (C h).1 * ihrReachProb P C h :=
+          ihrPartialSum_def P C N
+      _ ≤ ∑ h ∈ Finset.range N, v * (ihrReachProb P C h - ihrReachProb P C (h + 1)) :=
           Finset.sum_le_sum fun h _ ↦ hterm h
       _ = v * ∑ h ∈ Finset.range N, (ihrReachProb P C h - ihrReachProb P C (h + 1)) := by
           rw [← Finset.mul_sum]
@@ -344,8 +375,8 @@ theorem exists_ihrOptimal_stationary_plan {ι : Type*} [Finite ι]
   by_cases hne : Nonempty ι
   · refine ⟨solveIHRSPD P, ?_, solveIHRSPD_optimal P hP⟩
     by_cases hlt : P.failureCost < rewardToRiskRatioReal P (maxR2RPackage P)
-    · exact Or.inr ⟨maxR2RPackage P, solveIHRSPD_eq_singleton_of_failureCost_lt P hlt⟩
-    · exact Or.inl (solveIHRSPD_eq_empty_of_le_failureCost P (not_lt.mp hlt))
+    · exact Or.inr ⟨maxR2RPackage P, solveIHRSPD_eq_singleton_of_failureCost_lt P hP hlt⟩
+    · exact Or.inl (solveIHRSPD_eq_empty_of_le_failureCost P hP (not_lt.mp hlt))
   · refine ⟨emptyEpochPlan ι, Or.inl rfl, fun C ↦ ?_⟩
     have hemp : ∀ h : ℕ, (C h).1 = [] := fun h ↦ by
       cases hC : (C h).1 with
@@ -449,10 +480,10 @@ theorem finThree_strictly_nested_and_ihr_optimal :
     have hopt2 := optimal_plan_of_r2r_threshold P le_rfl hmem2 hpw2
     rw [remainingBellmanValue_succ, remainingBellmanValue_zero]
     have heq2 : (Finset.univ.sup' Finset.univ_nonempty fun D : EpochPlan (Fin 3) ↦
-        epochExpectedReward P D.1 + epochSurvProb P D.1 * 0) = epochValue P 0 C₂.1 :=
-      le_antisymm (Finset.sup'_le Finset.univ_nonempty _ fun D _ ↦ hopt2 D)
-        (Finset.le_sup' (f := fun D : EpochPlan (Fin 3) ↦
-          epochExpectedReward P D.1 + epochSurvProb P D.1 * 0) (Finset.mem_univ C₂))
+        epochExpectedReward P D.1 + epochSurvProb P D.1 * 0) = epochValue P 0 C₂.1 := by
+      simp_rw [← epochValue_def]
+      exact le_antisymm (Finset.sup'_le Finset.univ_nonempty _ fun D _ ↦ hopt2 D)
+        (Finset.le_sup' (f := fun D : EpochPlan (Fin 3) ↦ epochValue P 0 D.1) (Finset.mem_univ C₂))
     rw [heq2, epochValue_zero]
     simp only [C₂, epochExpectedReward_cons, epochExpectedReward_nil, mul_zero, add_zero]
     dsimp [P, finThreeProblem]
@@ -482,11 +513,11 @@ theorem finThree_strictly_nested_and_ihr_optimal :
     rw [remainingBellmanValue_succ]
     have heq1 : (Finset.univ.sup' Finset.univ_nonempty fun D : EpochPlan (Fin 3) ↦
         epochExpectedReward P D.1 + epochSurvProb P D.1 * remainingBellmanValue P 1) =
-        epochValue P (remainingBellmanValue P 1) C₁.1 :=
-      le_antisymm (Finset.sup'_le Finset.univ_nonempty _ fun D _ ↦ hopt1 D)
+        epochValue P (remainingBellmanValue P 1) C₁.1 := by
+      simp_rw [← epochValue_def]
+      exact le_antisymm (Finset.sup'_le Finset.univ_nonempty _ fun D _ ↦ hopt1 D)
         (Finset.le_sup' (f := fun D : EpochPlan (Fin 3) ↦
-          epochExpectedReward P D.1 + epochSurvProb P D.1 * remainingBellmanValue P 1)
-          (Finset.mem_univ C₁))
+          epochValue P (remainingBellmanValue P 1) D.1) (Finset.mem_univ C₁))
     rw [heq1, epochValue_def, hC2_eq]
     simp only [C₁, epochExpectedReward_cons, epochExpectedReward_nil, mul_zero, add_zero,
       epochSurvProb_cons, epochSurvProb_nil, mul_one]
@@ -494,7 +525,7 @@ theorem finThree_strictly_nested_and_ihr_optimal :
     norm_num
   have hmax : maxR2RPackage P = 2 := by
     by_contra hne
-    have hle := rewardToRiskRatioReal_le_maxR2RPackage P 2
+    have hle := rewardToRiskRatioReal_le_maxR2RPackage P hP 2
     rcases hfin3 (maxR2RPackage P) with h | h | h
     · rw [h, hr0, hr2] at hle; norm_num at hle
     · rw [h, hr1, hr2] at hle; norm_num at hle
@@ -504,7 +535,7 @@ theorem finThree_strictly_nested_and_ihr_optimal :
     dsimp [P, finThreeProblem]
     norm_num
   have hsolve : solveIHRSPD P = singletonEpochPlan 2 := by
-    rw [solveIHRSPD_eq_singleton_of_failureCost_lt P hlt_fc, hmax]
+    rw [solveIHRSPD_eq_singleton_of_failureCost_lt P hP hlt_fc, hmax]
   have hval : ihrExpectedReward P (fun _ ↦ solveIHRSPD P) = 15 := by
     rw [ihrExpectedReward_solveIHRSPD P hP, hmax, hr2]
     dsimp [P, finThreeProblem]
@@ -557,7 +588,7 @@ theorem finThree_idle_ihr_optimal :
   have hfin3 : ∀ x : Fin 3, x = 0 ∨ x = 1 ∨ x = 2 := by decide
   have hmax : maxR2RPackage P = 2 := by
     by_contra hne
-    have hle := rewardToRiskRatioReal_le_maxR2RPackage P 2
+    have hle := rewardToRiskRatioReal_le_maxR2RPackage P hP 2
     rcases hfin3 (maxR2RPackage P) with h | h | h
     · rw [h, hr0, hr2] at hle; norm_num at hle
     · rw [h, hr1, hr2] at hle; norm_num at hle
@@ -567,7 +598,7 @@ theorem finThree_idle_ihr_optimal :
     dsimp [P, finThreeProblem]
     norm_num
   have hsolve : solveIHRSPD P = emptyEpochPlan (Fin 3) :=
-    solveIHRSPD_eq_empty_of_le_failureCost P hle_fc
+    solveIHRSPD_eq_empty_of_le_failureCost P hP hle_fc
   have hval : ihrExpectedReward P (fun _ ↦ solveIHRSPD P) = 0 := by
     rw [hsolve, ihrExpectedReward_const_empty]
   have hsmax : epochSurvProb P (singletonEpochPlan (maxR2RPackage P)).1 < 1 :=
@@ -583,7 +614,7 @@ theorem finThree_idle_ihr_optimal :
 
 end FinThreeChecks
 
-end ProbabilityTheory.PackageDelivery
+end Papers.arxiv_2110_09917
 
 end
 end

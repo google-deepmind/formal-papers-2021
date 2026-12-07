@@ -59,10 +59,9 @@ What to Learn*, Dilip Arumugam and Benjamin Van Roy), proved under standard Lean
 ## Source correspondence
 
 In `neurips_arxiv.tex` (`arXiv:2110.13973v1`):
-- Appendix B (``, ``, ``,
-  ``, lines 425–449): `fact_rn_chain`, `fact_rn_chain_prob`, `fact_gibbs`,
-  `fact_mi_inf`.
-- Section 2.3 (``, ``, lines 170–190):
+- Appendix B (`Fact 1`, `Fact 2`, `Fact 3`, lines 425–449): `fact_rn_chain`,
+  `fact_rn_chain_prob`, `fact_gibbs`, `fact_mi_inf`.
+- Section 2.3 (`Eq. (1)`, `Eq. (2)`, lines 170–190):
   `mem_rdJointSet_iff_prod_univ`, `mutualInfoRV_le_of_condIndepFun`,
   `mutualInfoRV_le_of_condMutualInfoRVReal_eq_zero`,
   `mem_rdConstrainedSet_iff_expectedDistortionENNReal_le`, `measureRateDistortion_nonneg`,

@@ -1,5 +1,7 @@
 # A Fast Primal-Dual-Active-Jump Method for Minimization in $\mathrm{BV}((0, T); \mathbb{R}^d)$
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Philip Trautmann and Daniel Walter,
 *"A fast Primal-Dual-Active-Jump method for minimization in $\mathrm{BV}((0, T); \mathbb{R}^d)$"*
 (`arXiv:2106.00633v1`, compiled source `SuperfastBV.tex`).

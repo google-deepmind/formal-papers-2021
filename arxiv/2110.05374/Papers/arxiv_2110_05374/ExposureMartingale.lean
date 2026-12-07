@@ -40,7 +40,7 @@ axioms.
 
 ## Source correspondence & errata
 
-Corresponds to `main1.tex` (`arXiv:2110.05374v1`), Section 3,
+Corresponds to `main1.tex` (`arXiv:2110.05374v2`), Section 3,
 Lemma `\label{McDiarmid's Lemma}` and Eq. `\label{mgf}` (lines 904--923). Errata: None.
 -/
 

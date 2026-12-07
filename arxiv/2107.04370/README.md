@@ -1,18 +1,20 @@
-# SD-Push-Pull: Differentially Private Distributed Optimization in Directed Networks (`arXiv:2107.04370v1`)
+# SD-Push-Pull: Differentially Private Distributed Optimization in Directed Networks (`arXiv:2107.04370v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *A Differential Private Method for Distributed Optimization in Directed Networks via State Decomposition*
 - **Author(s)**: Xiaomeng Chen, Lingying Huang, Lidong He, Subhrakanti Dey, Ling Shi
 - **Copyright**: Copyright © 2021 Xiaomeng Chen, Lingying Huang, Lidong He, Subhrakanti Dey, Ling Shi (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.04370 (`arXiv:2107.04370v1`); arXiv eess.SY (2021)
+- **Source**: https://arxiv.org/abs/2107.04370 (`arXiv:2107.04370v2`); arXiv eess.SY (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-All definitions, lemmas, propositions, theorems, and corollaries of `arXiv:2107.04370v1` are formalized inside `namespace Papers.arxiv_2107_04370` and verified strictly under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero custom axioms. Empirical simulation trajectories plotted in Section V (Figure 2, `simulation.eps.png`) and Section VI prose remarks are outside mathematical theorem scope; the Section V 5-agent communication digraph (Figure 1, `digraph1.png`) and strongly convex smooth ridge-regression objective `(38)` are formalized together with joint Theorem 1/Theorem 2 instantiations (`sim5_convergence_witness`, `sim5_privacy_witness`) in [`Witnesses.lean`](Papers/arxiv_2107_04370/Witnesses.lean). Repaired Appendix A constants (`c₃` in `(39)` and `c₁₁` in `(42)`), step-size guards, and minor display typos are documented with machine-checked witnesses for Lemma 9 Rows 0 and 2 (`erratum_lemma9_row0_paper_false` in [`ErrataRow0.lean`](Papers/arxiv_2107_04370/ErrataRow0.lean), `erratum_lemma9_row2_paper_false` in [`ErrataRow2.lean`](Papers/arxiv_2107_04370/ErrataRow2.lean)) and 1-agent constant-gap witnesses (`erratum_1agent_network_valid`, `erratum_c3Paper_lt_c3`, `erratum_c11Paper_lt_c11`) in [Formalization Notes](#formalization-notes).
+All definitions, lemmas, propositions, theorems, and corollaries of `arXiv:2107.04370v2` are formalized inside `namespace Papers.arxiv_2107_04370` and verified strictly under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero custom axioms. Empirical simulation trajectories plotted in Section V (Figure 2, `simulation.eps.png`) and Section VI prose remarks are outside mathematical theorem scope; the Section V 5-agent communication digraph (Figure 1, `digraph1.png`) and strongly convex smooth ridge-regression objective `(38)` are formalized together with joint Theorem 1/Theorem 2 instantiations (`sim5_convergence_witness`, `sim5_privacy_witness`) in [`Witnesses.lean`](Papers/arxiv_2107_04370/Witnesses.lean). Repaired Appendix A constants (`c₃` in `(39)` and `c₁₁` in `(42)`), step-size guards, and minor display typos are documented with machine-checked witnesses for Lemma 9 Rows 0 and 2 (`erratum_lemma9_row0_paper_false` in [`ErrataRow0.lean`](Papers/arxiv_2107_04370/ErrataRow0.lean), `erratum_lemma9_row2_paper_false` in [`ErrataRow2.lean`](Papers/arxiv_2107_04370/ErrataRow2.lean)) and 1-agent constant-gap witnesses (`erratum_1agent_network_valid`, `erratum_c3Paper_lt_c3`, `erratum_c11Paper_lt_c11`) in [Formalization Notes](#formalization-notes).
 
 ## Module Map
 
@@ -33,7 +35,7 @@ All definitions, lemmas, propositions, theorems, and corollaries of `arXiv:2107.
 
 ## Paper-to-Lean Fidelity Summary
 
-| Paper Item (`arXiv:2107.04370v1`) | Lean Declaration (`Papers.arxiv_2107_04370`) | Module | Role |
+| Paper Item (`arXiv:2107.04370v2`) | Lean Declaration (`Papers.arxiv_2107_04370`) | Module | Role |
 | :--- | :--- | :--- | :--- |
 | Assumption 1 (strong convexity & smoothness) | `IsStrongConvexSmoothCost`, `optimalPoint`, `globalGrad_optimalPoint_eq_zero` | `Defs.lean` | Definition & theorem |
 | Assumption 2 (row/column stochasticity & positive diagonal) | `IsValidWeightMatrices`, `stateDecompMatrix`, `stateProjMatrix` | `Defs.lean` | Definition & theorems |
@@ -58,7 +60,7 @@ All definitions, lemmas, propositions, theorems, and corollaries of `arXiv:2107.
 
 ## Formalization Notes
 
-This section records the local mathematical adjustments, step-size clarifications, and modeling notes adopted in formalizing Xiaomeng Chen, Lingying Huang, Lidong He, Subhrakanti Dey, and Ling Shi, *"A Differential Private Method for Distributed Optimization in Directed Networks via State Decomposition"* (`arXiv:2107.04370v1`), together with machine-checked witnesses in [`Witnesses.lean`](Papers/arxiv_2107_04370/Witnesses.lean), [`ErrataRow0.lean`](Papers/arxiv_2107_04370/ErrataRow0.lean), [`ErrataRow2.lean`](Papers/arxiv_2107_04370/ErrataRow2.lean), [`Convergence.lean`](Papers/arxiv_2107_04370/Convergence.lean), and [`MainConvergence.lean`](Papers/arxiv_2107_04370/MainConvergence.lean).
+This section records the local mathematical adjustments, step-size clarifications, and modeling notes adopted in formalizing Xiaomeng Chen, Lingying Huang, Lidong He, Subhrakanti Dey, and Ling Shi, *"A Differential Private Method for Distributed Optimization in Directed Networks via State Decomposition"* (`arXiv:2107.04370v2`), together with machine-checked witnesses in [`Witnesses.lean`](Papers/arxiv_2107_04370/Witnesses.lean), [`ErrataRow0.lean`](Papers/arxiv_2107_04370/ErrataRow0.lean), [`ErrataRow2.lean`](Papers/arxiv_2107_04370/ErrataRow2.lean), [`Convergence.lean`](Papers/arxiv_2107_04370/Convergence.lean), and [`MainConvergence.lean`](Papers/arxiv_2107_04370/MainConvergence.lean).
 
 ### 1. Covariance Cross-Term in Constant `c₃` (Appendix A, Eq. `(39)`)
 

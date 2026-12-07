@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tianxiong Wang, Mihai-Alin Badiu, Gaojie
    Chen, Justin P. Coon, "Performance Analysis of IOS-Assisted NOMA System with Channel
-   Correlation and Phase Errors", arXiv:2112.11512 (v1), https://arxiv.org/abs/2112.11512.
+   Correlation and Phase Errors", arXiv:2112.11512 (v2), https://arxiv.org/abs/2112.11512.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ public import TauCeti.Probability.Distributions.VonMises.Basic
 # System Model for IOS-Assisted NOMA with Channel Correlation and Phase Errors
 
 Formalization in Lean under standard Lean axioms of the system model of Wang, Badiu, Chen, and Coon
-(arXiv:2112.11512v1): intelligent omni-surface (IOS) planar rectangular array geometry,
+(arXiv:2112.11512v2): intelligent omni-surface (IOS) planar rectangular array geometry,
 transmitting and reflecting diagonal phase-shift matrices, passive lossless energy conservation,
 far-field plane-wave small-scale Rayleigh fading with spatial sinc correlation (including linear
 half-wavelength uncorrelation), large-scale distance-dependent pathloss, NOMA and OMA signal and

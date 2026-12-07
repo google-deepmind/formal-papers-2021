@@ -25,7 +25,7 @@ import TauCeti.Analysis.ODE.ScalarComparison
 Formalizes first-marginal continuity moment identities, scalar exponential ODE solutions, a
 Petrovitsch comparison wrapper, and Lemma 3.1 / Proposition 3.2 open-loop moment and variance
 results from Section 3.1 of Giacomo Albi, Michael Herty, Dante Kalise, and Chiara Segala,
-*Moment-Driven Predictive Control of Mean-Field Collective Dynamics* (`arXiv:2101.01970v1`),
+*Moment-Driven Predictive Control of Mean-Field Collective Dynamics* (`arXiv:2101.01970v2`),
 under standard Lean axioms:
 
 1. **First-marginal moment continuity and Petrovitsch variance comparison**:
@@ -43,7 +43,7 @@ under standard Lean axioms:
    `ODE.max_zero_sq_le_of_hasDerivAt_ge`.
 
 ## Source correspondence
-* `arXiv:2101.01970v1` (`AHKS21.tex`):
+* `arXiv:2101.01970v2` (`AHKS21.tex`):
   * Lemma 3.1 (`\label{lem:sigmaFFA}`, `\eqref{eq:mf_linear_average}`, `\eqref{sigma}`,
     `\eqref{sigmaf}`, lines 348–393): open-loop first-moment and variance ODEs.
   * Proposition 3.2 (`\label{prop:Bounds}`, `\eqref{ul_bounds}`, `\eqref{B}`, lines 408–488):

@@ -9,8 +9,10 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2111_08076.AdditiveEnergy
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Papers.arxiv_2111_08076.Defs
 
+import Papers.arxiv_2111_08076.AdditiveEnergy
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -21,8 +23,8 @@ import Mathlib.Tactic.Ring
 
 This module formalizes under standard Lean axioms the cutoff index, leading constant, box
 asymmetry error factor, general higher-dimensional $d$-box $B_h$-density upper bound, and its
-specializations to asymmetric Sidon boxes and symmetric $B_h$ and Sidon boxes (while re-exporting
-`Papers.arxiv_2111_08076.AdditiveEnergy`), all in `namespace Papers.arxiv_2111_08076`.
+specializations to asymmetric Sidon boxes and symmetric $B_h$ and Sidon boxes, all in
+`namespace Papers.arxiv_2111_08076`.
 
 ## Main declarations
 

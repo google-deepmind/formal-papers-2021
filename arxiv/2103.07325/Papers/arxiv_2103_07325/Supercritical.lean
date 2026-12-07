@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lyuben Lichev, "The giant component after
-   percolation of product graphs", arXiv:2103.07325v2, https://arxiv.org/abs/2103.07325, DOI:
+   percolation of product graphs", arXiv:2103.07325v3, https://arxiv.org/abs/2103.07325, DOI:
    https://doi.org/10.1002/jgt.22758. Original paper copyright (c) 2021 Lyuben Lichev, licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ public import Papers.arxiv_2103_07325.Subcritical
 Completion of the supercritical bond-percolation proof (`main.tex`
 lines 504–538, Theorem 1.1(b)) and combined sharp-threshold Theorem 1.1 (`main.tex`
 lines 154–160) of Lyuben Lichev, *The giant component after percolation of product graphs*
-(`arXiv:2103.07325v2`), proved under standard Lean axioms.
+(`arXiv:2103.07325v3`), proved under standard Lean axioms.
 
 ## Main declarations
 

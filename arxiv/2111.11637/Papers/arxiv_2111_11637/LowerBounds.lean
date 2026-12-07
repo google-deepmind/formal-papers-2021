@@ -26,7 +26,7 @@ This module formalizes Theorems `ecmc:lbd` and `bcmc:lbd` from Section V-A and A
 (`app:lbd`) of:
 Ru-Han Chen, Longguang Li, Jian Zhang, Wenyi Zhang, and Jing Zhou,
 *On the Capacity of MISO Optical Intensity Channels With Per-Antenna Intensity Constraints*
-(`arXiv:2111.11637v3`).
+(`arXiv:2111.11637v2`).
 
 ## Main declarations
 
@@ -43,7 +43,7 @@ Ru-Han Chen, Longguang Li, Jian Zhang, Wenyi Zhang, and Jing Zhou,
 ## Source correspondence
 
 * Section V-A (`ecmc:lbd`, `bcmc:lbd`, lines 881-925) of `revisionV3_black.tex`
-  (`arXiv:2111.11637v3`)
+  (`arXiv:2111.11637v2`)
 * Appendix A (`app:lbd`, lines 1681-1731) of `revisionV3_black.tex`
 
 ## Formalization notes

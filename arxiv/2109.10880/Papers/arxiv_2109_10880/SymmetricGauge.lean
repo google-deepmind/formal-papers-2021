@@ -50,7 +50,7 @@ majorization-transfer foundations used in `arXiv:2109.10880`:
 
 ## Source correspondence
 
-Read against `TProd_Major_Ind_v3.tex` (`arXiv:2109.10880v1`):
+Read against `TProd_Major_Ind_v3.tex` (`arXiv:2109.10880v2`):
 
 * `\label{lma:Holder inquality for gauge function}`:
   `symmetricGauge_holder_two`, `symmetricGauge_holder_finset`, `symmetricGauge_holder`.

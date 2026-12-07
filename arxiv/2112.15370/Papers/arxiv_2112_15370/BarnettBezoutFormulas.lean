@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hoon Hong, Jing Yang, "Subresultant of
-   several univariate polynomials", arXiv:2112.15370 (v1), https://arxiv.org/abs/2112.15370.
+   several univariate polynomials", arXiv:2112.15370 (v4), https://arxiv.org/abs/2112.15370.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the Barnett-type and Bézout-type determinantal expressions for
 multi-polynomial subresultants $S_\delta(F)$ together with the worked $S_{(2,1)}$ example from
-Hoon Hong and Jing Yang, *Subresultant of several univariate polynomials* (`arXiv:2112.15370v1`),
+Hoon Hong and Jing Yang, *Subresultant of several univariate polynomials* (`arXiv:2112.15370v4`),
 under standard Lean axioms:
 
 - `thm_coefficients_barnett`: for $\delta \ne 0$ and $|\delta| \le d_0$,
@@ -35,7 +35,7 @@ under standard Lean axioms:
 
 ## Source correspondence
 
-- Specification file: `paper.tex` (`arXiv:2112.15370v1`)
+- Specification file: `paper.tex` (`arXiv:2112.15370v4`)
 -  (parts 2 and 3): `thm_coefficients_barnett` and
   `thm_coefficients_bezout`.
 - Worked example for $S_{(2,1)}$: `example_subresultantPoly_two_one`.

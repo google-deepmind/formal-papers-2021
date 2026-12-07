@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Samvel Kh. Darbinyan, Gregory Z. Gutin, "On
-   d-panconnected tournaments with large semidegrees", arXiv:2112.08807 (v2),
+   d-panconnected tournaments with large semidegrees", arXiv:2112.08807 (v1),
    https://arxiv.org/abs/2112.08807, DOI: https://doi.org/10.1016/j.disc.2022.112931. Original
    paper copyright (c) 2022 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -16,7 +16,7 @@ public import Papers.arxiv_2112_08807.CaseOneSetsBM
 # Section 4 Prefix-Dominance Regime: Sets `W` and `F` (Claims 10–13)
 
 This module formalizes the second part of Case I of Section 4 (L661–769 of
-`main.tex`) of Darbinyan and Gutin (`arXiv:2112.08807v2`) under
+`main.tex`) of Darbinyan and Gutin (`arXiv:2112.08807v1`) under
 standard Lean axioms. Under the Section 4 path-non-extension setup and the Case I dominance
 hypothesis `x r → {x 1, ..., x (α - 1)}` (`hCaseI`), we establish:
 

@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2109.01089"
-  description: "Lean 4 formalization of \"Adaptive Uncertainty-Weighted ADMM for Distributed Optimization\" (arXiv:2109.01089v2)."
+  description: "Lean 4 formalization of \"Adaptive Uncertainty-Weighted ADMM for Distributed Optimization\" (arXiv:2109.01089v3)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -25,7 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2109.01089"
     source_category: "arxiv"
     arxiv: "2109.01089"
-    arxiv_version: "v2"
+    arxiv_version: "v3"
     submitted_date: "2021-09-02"
     updated_date: "2022-04-19"
 

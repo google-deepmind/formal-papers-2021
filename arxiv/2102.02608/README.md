@@ -1,5 +1,7 @@
 # Minimizing the Alphabet Size in Codes with Restricted Error Sets (`arXiv:2102.02608v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Mira Gonen, Michael Langberg, and Alex Sprintson, *"Minimizing the alphabet
 size in codes with restricted error sets"* (`arXiv:2102.02608v1`; the later 2024 journal version in
 *IEEE Transactions on Information Theory*, DOI `10.1109/tit.2024.3352052`, adds Ishay Haviv as a

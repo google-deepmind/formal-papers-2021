@@ -2,11 +2,11 @@ module
 
 public import PaperLib.NumericalAnalysis.FiniteElement.BrambleHilbert
 public import PaperLib.NumericalAnalysis.FiniteElement.IntervalLagrange.GlobalSpace
-public import PaperLib.NumericalAnalysis.FiniteElement.IntervalLagrange.Shape
 public import PaperLib.Order.Interval.Subdivision
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 
+import PaperLib.NumericalAnalysis.FiniteElement.IntervalLagrange.Shape
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
@@ -70,7 +70,7 @@ finite element method for 1D BVP* (`arXiv:2108.06627v1`, https://arxiv.org/abs/2
 * `Third_order_1D_FEM_v1.tex`:
   * Section 2 (lines 157–195): mesh parameter `h = max_{i} |x_{i+1} - x_i|` and piecewise linear
     hat functions `\phi_i(x)` on uniform subdivisions.
-  * Section 3 (`\label{liner-interp}`, lines 230–235) and Section 4 (lines 259–266): local
+  * Section 3 (lines 230–235) and Section 4 (lines 259–266): local
     element `[x_k, x_{k+1}]` quadratic-bubble interpolation expansion
     `u(x) = u_h^I(x) + (1 / 2) (x - x_k) (x - x_{k+1}) u''(x) + O(h^3)`.
 
@@ -86,7 +86,7 @@ finite element method for 1D BVP* (`arXiv:2108.06627v1`, https://arxiv.org/abs/2
   `globalHatBasis_uniformSubdivision_eq`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -95,7 +95,23 @@ open scoped BigOperators
 
 namespace Papers.arxiv_2108_06627
 
-open FiniteElement
+open FiniteElement PaperLib.FiniteElement
+
+/-- Global `P¹` nodal hat basis function on `mesh` (alias for `FreeKnotSpline.hatBasis`). -/
+abbrev globalHatBasis {N : ℕ} (mesh : Fin (N + 2) → ℝ) (i : Fin (N + 2)) (x : ℝ) : ℝ :=
+  FreeKnotSpline.hatBasis mesh i x
+
+/-- Continuity of `globalHatBasis` on `[xl, xr]` for a strict interval subdivision. -/
+theorem continuousOn_globalHatBasis {N : ℕ} {xl xr : ℝ} {mesh : Fin (N + 2) → ℝ}
+    (hmesh : Order.IsStrictIntervalSubdivision mesh xl xr) (i : Fin (N + 2)) :
+    ContinuousOn (globalHatBasis mesh i) (Set.Icc xl xr) := by
+  simpa [hmesh.isIntervalSubdivision.apply_zero, hmesh.isIntervalSubdivision.apply_last] using
+    FreeKnotSpline.continuousOn_hatBasis hmesh.strictMono i
+
+/-- Kronecker-delta nodal property of `globalHatBasis`. -/
+theorem globalHatBasis_knot {N : ℕ} {mesh : Fin (N + 2) → ℝ} (hmono : StrictMono mesh)
+    (i j : Fin (N + 2)) : globalHatBasis mesh i (mesh j) = if i = j then 1 else 0 :=
+  FreeKnotSpline.hatBasis_knot hmono i j
 
 /-! ### 1. Subdivision Mesh Size & Uniform Subdivisions -/
 
@@ -109,7 +125,8 @@ def subdivisionMeshSize {N : ℕ} (mesh : Fin (N + 2) → ℝ) : ℝ :=
 /-- Definitional unfolding of `subdivisionMeshSize`. -/
 theorem subdivisionMeshSize_def {N : ℕ} (mesh : Fin (N + 2) → ℝ) :
     subdivisionMeshSize mesh =
-      Finset.univ.sup' Finset.univ_nonempty fun k : Fin (N + 1) ↦ mesh k.succ - mesh k.castSucc :=
+      Finset.univ.sup' Finset.univ_nonempty
+        fun k : Fin (N + 1) ↦ mesh k.succ - mesh k.castSucc := by
   rfl
 
 /-- Every cell width `mesh k.succ - mesh k.castSucc` is bounded by `subdivisionMeshSize mesh`. -/
@@ -146,12 +163,12 @@ def uniformSubdivision (xl xr : ℝ) (N : ℕ) (i : Fin (N + 2)) : ℝ :=
 
 /-- Definitional unfolding of `uniformSubdivision`. -/
 theorem uniformSubdivision_def (xl xr : ℝ) (N : ℕ) (i : Fin (N + 2)) :
-    uniformSubdivision xl xr N i = xl + (i : ℝ) * ((xr - xl) / (N + 1 : ℝ)) := rfl
+    uniformSubdivision xl xr N i = xl + (i : ℝ) * ((xr - xl) / (N + 1 : ℝ)) := by rfl
 
 /-- Pointwise evaluation of `uniformSubdivision`. -/
 @[grind =]
 theorem uniformSubdivision_apply (xl xr : ℝ) (N : ℕ) (i : Fin (N + 2)) :
-    uniformSubdivision xl xr N i = xl + (i : ℝ) * ((xr - xl) / (N + 1 : ℝ)) := rfl
+    uniformSubdivision xl xr N i = xl + (i : ℝ) * ((xr - xl) / (N + 1 : ℝ)) := by rfl
 
 @[simp]
 theorem uniformSubdivision_zero (xl xr : ℝ) (N : ℕ) :
@@ -209,15 +226,14 @@ variable {N : ℕ} {mesh : Fin (N + 2) → ℝ}
 theorem globalHatBasis_castSucc_eq (hmono : StrictMono mesh) (k : Fin (N + 1)) {x : ℝ}
     (hx : x ∈ Icc (mesh k.castSucc) (mesh k.succ)) :
     globalHatBasis mesh k.castSucc x = (mesh k.succ - x) / (mesh k.succ - mesh k.castSucc) := by
-  have hx' : x ∈ elemCell mesh k := mem_elemCell_iff.mpr hx
-  have h := globalHatBasis_eq_linearLagrangeShape hmono k 0 hx'
-  simpa [p1LocalToGlobal_zero, linearLagrangeShape_zero] using h
+  simpa [p1LocalToGlobal_zero, linearLagrangeShape_zero] using
+    hatBasis_eq_linearLagrangeShape hmono k 0 (mem_elemCell_iff.mpr hx)
 
 /-- Left-endpoint hat basis derivative on open cell `(mesh k.castSucc, mesh k.succ)`. -/
 theorem hasDerivAt_globalHatBasis_castSucc (hmono : StrictMono mesh) (k : Fin (N + 1)) {x : ℝ}
     (hx : x ∈ Ioo (mesh k.castSucc) (mesh k.succ)) :
     HasDerivAt (globalHatBasis mesh k.castSucc) (-1 / (mesh k.succ - mesh k.castSucc)) x := by
-  have h := hasDerivAt_globalHatBasis_of_mem_Ioo hmono k.castSucc hx
+  have h := hasDerivAt_hatBasis_of_mem_Ioo hmono k.castSucc hx
   simp only [ite_true, linearLagrangeShapeDeriv_zero] at h
   simpa [neg_div, one_div] using h
 
@@ -225,15 +241,14 @@ theorem hasDerivAt_globalHatBasis_castSucc (hmono : StrictMono mesh) (k : Fin (N
 theorem globalHatBasis_succ_eq (hmono : StrictMono mesh) (k : Fin (N + 1)) {x : ℝ}
     (hx : x ∈ Icc (mesh k.castSucc) (mesh k.succ)) :
     globalHatBasis mesh k.succ x = (x - mesh k.castSucc) / (mesh k.succ - mesh k.castSucc) := by
-  have hx' : x ∈ elemCell mesh k := mem_elemCell_iff.mpr hx
-  have h := globalHatBasis_eq_linearLagrangeShape hmono k 1 hx'
-  simpa [p1LocalToGlobal_one, linearLagrangeShape_one] using h
+  simpa [p1LocalToGlobal_one, linearLagrangeShape_one] using
+    hatBasis_eq_linearLagrangeShape hmono k 1 (mem_elemCell_iff.mpr hx)
 
 /-- Right-endpoint hat basis derivative on open cell `(mesh k.castSucc, mesh k.succ)`. -/
 theorem hasDerivAt_globalHatBasis_succ (hmono : StrictMono mesh) (k : Fin (N + 1)) {x : ℝ}
     (hx : x ∈ Ioo (mesh k.castSucc) (mesh k.succ)) :
     HasDerivAt (globalHatBasis mesh k.succ) (1 / (mesh k.succ - mesh k.castSucc)) x := by
-  have h := hasDerivAt_globalHatBasis_of_mem_Ioo hmono k.succ hx
+  have h := hasDerivAt_hatBasis_of_mem_Ioo hmono k.succ hx
   have hne : k.succ ≠ k.castSucc := Fin.castSucc_lt_succ.ne'
   simp only [hne, ite_false, ite_true, linearLagrangeShapeDeriv_one] at h
   simpa [one_div] using h
@@ -243,15 +258,14 @@ theorem globalHatBasis_eq_zero_of_ne (hmono : StrictMono mesh) {j : Fin (N + 2)}
     {k : Fin (N + 1)} (hj0 : j ≠ k.castSucc) (hj1 : j ≠ k.succ) {x : ℝ}
     (hx : x ∈ Icc (mesh k.castSucc) (mesh k.succ)) :
     globalHatBasis mesh j x = 0 :=
-  globalHatBasis_eq_zero_of_ne_endpoints hmono hj0 hj1 (mem_elemCell_iff.mpr hx)
+  FreeKnotSpline.hatBasis_eq_zero_of_mem_Icc_of_ne hmono hj0 hj1 hx
 
 /-- Non-incident hat basis functions have zero derivative on `(mesh k.castSucc, mesh k.succ)`. -/
 theorem hasDerivAt_globalHatBasis_eq_zero_of_ne (hmono : StrictMono mesh) {j : Fin (N + 2)}
     {k : Fin (N + 1)} (hj0 : j ≠ k.castSucc) (hj1 : j ≠ k.succ) {x : ℝ}
     (hx : x ∈ Ioo (mesh k.castSucc) (mesh k.succ)) :
     HasDerivAt (globalHatBasis mesh j) 0 x := by
-  have h := hasDerivAt_globalHatBasis_of_mem_Ioo hmono j hx
-  simpa [hj0, hj1] using h
+  simpa [hj0, hj1] using hasDerivAt_hatBasis_of_mem_Ioo hmono j hx
 
 /-- Piecewise formula for the interior hat function `i.succ.castSucc` (`i : Fin N`) on the
 uniform subdivision `uniformSubdivision xl xr N` (with step `h = (xr - xl) / (N + 1)`). -/
@@ -295,30 +309,22 @@ theorem globalHatBasis_uniformSubdivision_eq {xl xr : ℝ} (hlr : xl < xr) (N : 
             Order.isIntervalSubdivision_iff.mpr ⟨hmono.monotone, rfl, rfl⟩
           rw [← hsub0.iUnion_Ico_castSucc_succ, Set.mem_iUnion] at hx_ico
           obtain ⟨k, hk⟩ := hx_ico
-          have hk0 : i.succ.castSucc ≠ k.castSucc := by
-            intro heq
-            have hk_eq : k = i.succ := Fin.ext (by
-              have hv := congrArg Fin.val heq
-              simpa only [Fin.val_castSucc] using hv.symm)
-            exact hR (hk_eq ▸ hk)
+          have hk0 : i.succ.castSucc ≠ k.castSucc := fun heq ↦
+            hR ((Fin.ext (by simpa [Fin.val_castSucc] using (congrArg Fin.val heq).symm) :
+              k = i.succ) ▸ hk)
           have hk1 : i.succ.castSucc ≠ k.succ := by
             intro heq
             have hv := congrArg Fin.val heq
             simp only [Fin.val_castSucc, Fin.val_succ] at hv
-            have hk_eq : k = i.castSucc := Fin.ext (by
-              simp only [Fin.val_castSucc]
-              omega)
-            apply hL
-            rw [← Fin.succ_castSucc, ← hk_eq]
-            exact hk
+            have hk_eq : k = i.castSucc := Fin.ext (by simp only [Fin.val_castSucc]; omega)
+            apply hL; rw [← Fin.succ_castSucc, ← hk_eq]; exact hk
           exact globalHatBasis_eq_zero_of_ne hmono hk0 hk1 ⟨hk.1, hk.2.le⟩
         · rw [Set.mem_singleton_iff] at hx_last
           rw [hx_last, globalHatBasis_knot hmono]
           refine ite_eq_right fun heq ↦ ?_
           have hv := congrArg Fin.val heq
-          simp only [Fin.val_castSucc, Fin.val_succ, Fin.val_last] at hv
-          omega
-      · exact globalHatBasis_eq_zero_of_notMem mesh i.succ.castSucc hx_mem
+          simp only [Fin.val_castSucc, Fin.val_succ, Fin.val_last] at hv; omega
+      · exact FreeKnotSpline.hatBasis_eq_zero_of_notMem mesh i.succ.castSucc hx_mem
 
 /-- Outside `[mesh i.castSucc.castSucc, mesh i.succ.succ]`, the interior hat basis function
 `globalHatBasis mesh i.succ.castSucc` vanishes identically. -/
@@ -333,23 +339,19 @@ theorem globalHatBasis_interior_eq_zero_of_notMem_Icc (hmono : StrictMono mesh) 
     have hne0 : i.succ.castSucc ≠ k.castSucc := by
       intro heq
       have hk_eq : k = i.succ := Fin.ext (by
-        have hv := congrArg Fin.val heq
-        simpa only [Fin.val_castSucc] using hv.symm)
+        simpa only [Fin.val_castSucc] using (congrArg Fin.val heq).symm)
       subst hk_eq
       exact hx
         ⟨(hmono.monotone (Fin.castSucc_le_castSucc_iff.mpr i.castSucc_lt_succ.le)).trans hk.1,
         hk.2⟩
     have hne1 : i.succ.castSucc ≠ k.succ := by
       intro heq
-      have hv := congrArg Fin.val heq
-      simp only [Fin.val_castSucc, Fin.val_succ] at hv
-      have hk_eq : k = i.castSucc := Fin.ext (by
-        simp only [Fin.val_castSucc]
-        omega)
+      have hv := congrArg Fin.val heq; simp only [Fin.val_castSucc, Fin.val_succ] at hv
+      have hk_eq : k = i.castSucc := Fin.ext (by simp only [Fin.val_castSucc]; omega)
       subst hk_eq
       exact hx ⟨hk.1, hk.2.trans (hmono.monotone (Fin.succ_le_succ_iff.mpr i.castSucc_lt_succ.le))⟩
     exact globalHatBasis_eq_zero_of_ne hmono hne0 hne1 hk
-  · exact globalHatBasis_eq_zero_of_notMem mesh i.succ.castSucc hx_dom
+  · exact FreeKnotSpline.hatBasis_eq_zero_of_notMem mesh i.succ.castSucc hx_dom
 
 /-- Tridiagonal disjointness of `globalHatBasis`: if `|i - j| ≥ 2`, then the pointwise product
 `globalHatBasis mesh i x * globalHatBasis mesh j x` vanishes everywhere on `ℝ`. -/
@@ -366,27 +368,18 @@ theorem globalHatBasis_mul_eq_zero_of_far (hmono : StrictMono mesh) {i j : Fin (
       · right
         rcases hi with rfl | rfl
         · refine ⟨fun hj ↦ ?_, fun hj ↦ ?_⟩
+          · have hv := congrArg Fin.val hj; rw [Fin.val_castSucc] at hv; omega
           · have hv := congrArg Fin.val hj
-            rw [Fin.val_castSucc] at hv
-            omega
-          · have hv := congrArg Fin.val hj
-            rw [Fin.val_castSucc] at hfar
-            rw [Fin.val_succ] at hv
-            omega
+            rw [Fin.val_castSucc] at hfar; rw [Fin.val_succ] at hv; omega
         · refine ⟨fun hj ↦ ?_, fun hj ↦ ?_⟩
           · have hv := congrArg Fin.val hj
-            rw [Fin.val_succ] at hfar
-            rw [Fin.val_castSucc] at hv
-            omega
-          · have hv := congrArg Fin.val hj
-            rw [Fin.val_succ] at hv hfar
-            omega
-      · push Not at hi
-        exact Or.inl hi
+            rw [Fin.val_succ] at hfar; rw [Fin.val_castSucc] at hv; omega
+          · have hv := congrArg Fin.val hj; rw [Fin.val_succ] at hv hfar; omega
+      · push Not at hi; exact Or.inl hi
     rcases hki with ⟨hi0, hi1⟩ | ⟨hj0, hj1⟩
     · rw [globalHatBasis_eq_zero_of_ne hmono hi0 hi1 hk, zero_mul]
     · rw [globalHatBasis_eq_zero_of_ne hmono hj0 hj1 hk, mul_zero]
-  · rw [globalHatBasis_eq_zero_of_notMem mesh i hx_dom, zero_mul]
+  · rw [globalHatBasis, FreeKnotSpline.hatBasis_eq_zero_of_notMem mesh i hx_dom, zero_mul]
 
 end HatBasisCells
 
@@ -401,7 +394,7 @@ def singleCellBubble (a b x : ℝ) : ℝ :=
 
 /-- Definitional unfolding of `singleCellBubble`. -/
 theorem singleCellBubble_def (a b x : ℝ) :
-    singleCellBubble a b x = if x ∈ Icc a b then (x - a) * (x - b) else 0 :=
+    singleCellBubble a b x = if x ∈ Icc a b then (x - a) * (x - b) else 0 := by
   rfl
 
 @[simp]
@@ -459,7 +452,7 @@ def subdivisionCellBubble {N : ℕ} (mesh : Fin (N + 2) → ℝ) (x : ℝ) : ℝ
 /-- Definitional unfolding of `subdivisionCellBubble`. -/
 theorem subdivisionCellBubble_def {N : ℕ} (mesh : Fin (N + 2) → ℝ) (x : ℝ) :
     subdivisionCellBubble mesh x =
-      ∑ k : Fin (N + 1), singleCellBubble (mesh k.castSucc) (mesh k.succ) x :=
+      ∑ k : Fin (N + 1), singleCellBubble (mesh k.castSucc) (mesh k.succ) x := by
   rfl
 
 /-- Global continuity of `subdivisionCellBubble mesh` for any subdivision `mesh`. -/
@@ -1158,7 +1151,7 @@ private lemma integral_sub_const_shift_right {a b x : ℝ} (hab : a ≤ b) (hx :
   rw [hfun, intervalIntegral.integral_sub hIb hCb, intervalIntegral.integral_mul_const,
     integral_sub_const_linear_right]
 
-/-- **Exact quadratic-bubble remainder identity** (`\label{liner-interp}`):
+/-- **Exact quadratic-bubble remainder identity** (Section 3, lines 231–234):
 for `w a = w b = 0`, subtracting the constant `w₂ x` term gives
 `w x - (1 / 2) * ((x - a) * (x - b)) * w₂ x =`
 `-((b - x) / (b - a)) * (∫ s in x..a, (a - s) * (w₂ s - w₂ x)) +`
@@ -1247,7 +1240,7 @@ private lemma integral_sub_apply_sq_le {a b : ℝ} (hab : a < b) {w₂ w₃ : �
     sq_sub_le_mul_integral_sq_of_ftc hab hw₃ hftc₃ (Ioo_subset_Icc_self hs) hx).trans_eq (by ring)
 
 /-- **Local third-order (`O(h³)`) quadratic-bubble `L²` interpolation remainder estimate**
-(`\label{liner-interp}`): for `w a = w b = 0` and `w₂` with FTC derivative `w₃ ∈ L²(a, b)`,
+(Section 3, lines 231–234): for `w a = w b = 0` and `w₂` with FTC derivative `w₃ ∈ L²(a, b)`,
 `∫ x in Ioo a b, (w x - (1 / 2) * ((x - a) * (x - b)) * w₂ x) ^ 2 ≤`
 `(b - a) ^ 6 * ∫ r in Ioo a b, (w₃ r) ^ 2`. -/
 theorem cubic_bubble_interp_l2_sq_le {a b : ℝ} (hab : a < b) {w w₁ w₂ w₃ : ℝ → ℝ}
@@ -1440,7 +1433,7 @@ private lemma endpoint_sub_ftc {a b : ℝ} {u u₁ u₂ : ℝ → ℝ}
     rw [hsub]
     exact hftc₂ s hs t ht
 
-/-- **Corollary for arbitrary functions `u`** (`\label{liner-interp}`):
+/-- **Corollary for arbitrary functions `u`** (Section 3, lines 231–234):
 `∫ x in Ioo a b,`
 `(u x - Real.endpointLinearInterp a b u x - (1 / 2) * ((x - a) * (x - b)) * u₂ x) ^ 2`
 `≤ (b - a) ^ 6 * ∫ r in Ioo a b, (u₃ r) ^ 2`. -/

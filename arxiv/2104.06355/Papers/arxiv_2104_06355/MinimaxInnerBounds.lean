@@ -26,33 +26,33 @@ This module formalizes the minimax inner-bound theory from Sections 1 and 3 of M
 * **Theorem 1 inner bound** (`missProbMatrix_acceptRegion_le_exp_mul_fFactor`,
   `theorem_1_inner_bound`, `theorem_1_inner_bound_tendsto`): uniform `fFactor ≤ exp(o(n))`
   control yields `LRTRateClass` and `MinimaxRateClass` with common exponent `-L / 2`
-  (`\eqref{error2V}`, `\eqref{error2V2}`, `\eqref{Theor1}`).
+  (Eq. (48), Eq. (51), Eq. (25)).
 * **Bayes mixture strong data-processing step** (`bayesMixtureDensity`, `bayesMissProb`,
   `bayesMixtureMeasure`, `klDivMixture`, `klDivMixture_eq_klDivOne_sub_integral`,
   `bayesMissProb_ge_strong_data_processing`): Burnashev's two-point mixture density
-  `\eqref{Defab2}`–`\eqref{Defab8}` and its `binaryKL_measureReal_le_klDiv` lower bound
-  `\eqref{Stein11a}`.
+  Eq. (54)–Eq. (63) and its `binaryKL_measureReal_le_klDiv` lower bound
+  Eq. (59).
 * **Commuting inner classes, repaired Theorem 2, and Remark 2** (`repairedCommClass`,
   `convex_repairedCommClass`, `repaired_theorem_2`, `remark_2_core_class`): convexity via
-  `Matrix.log_det_convex_combination_ge`, simultaneous-eigenvalue form `\eqref{deffVM}`, and
-  the unit-threshold core class `\eqref{defV1}`.
+  `Matrix.log_det_convex_combination_ge`, simultaneous-eigenvalue form Eq. (27), and
+  the unit-threshold core class Eq. (30).
 * **Repaired Proposition 1 and Remark 3** (`repaired_proposition_1_enlargement`,
   `repaired_proposition_1_eq`, `repaired_remark_3_commuting_convexHull`): asymptotic equivalence
-  `\eqref{aseq3}` under `AssumptionI`/`AssumptionII` on `{M0 n}` and `M0 n ∈ ℳ n`, and convex
+  Eq. (31) under `AssumptionI`/`AssumptionII` on `{M0 n}` and `M0 n ∈ ℳ n`, and convex
   hull invariance inside `repairedCommClass`.
 
 ## Source correspondence
 
-* `main.tex`, Section 1 (`\eqref{Theor1a}`–`\eqref{Theor3}`,
+* `main.tex`, Section 1 (Eq. (23)–Eq. (32),
   Theorem 1, Remark 1, Theorem 2, Remark 2, Proposition 1, Remark 3) and Section 3
-  (`\eqref{error2V}`–`\eqref{Theor1d2}`).
+  (Eq. (48)–Eq. (79)).
 
 ## Formalization Notes
 
-Theorem 2 (`\eqref{Cor1}`), Remark 2 (`\eqref{defV1}`), Proposition 1 (`\eqref{aseq3}`,
-`\eqref{Theor3}`), and Remark 3 (`conv ℳ_n`) are stated in their repaired forms with explicit
+Theorem 2 (Eq. (29)), Remark 2 (Eq. (30)), Proposition 1 (Eq. (31),
+Eq. (32)), and Remark 3 (`conv ℳ_n`) are stated in their repaired forms with explicit
 compatibility `1 + V⁻¹ - M⁻¹ > 0`, upper bound `f(M, V) ≤ exp(o(n))`, `AssumptionI`/`II` on
-`{M0 n}`, membership `M0 n ∈ ℳ n` for three-way limit equality in `\eqref{aseq3}`, and
+`{M0 n}`, membership `M0 n ∈ ℳ n` for three-way limit equality in Eq. (31), and
 commutativity with `M0` for convex-hull preservation.
 -/
 
@@ -65,7 +65,7 @@ open scoped BigOperators ENNReal Matrix MatrixOrder NNReal RealInnerProductSpace
 
 namespace Papers.arxiv_2104_06355
 
-/-! ### 1. Theorem 1 inner bound (`\eqref{error2V}`, `\eqref{error2V2}`, `\eqref{Theor1}`) -/
+/-! ### 1. Theorem 1 inner bound (Eq. (48), Eq. (51), Eq. (25)) -/
 
 /-- Algebraic cancellation `1 + M⁻¹ - M⁻¹ = 1`. -/
 theorem one_add_inv_sub_inv_self {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) :
@@ -119,7 +119,7 @@ theorem integrable_pdfRatio_noiseLaw {n : ℕ} {M V : Matrix (Fin n) (Fin n) ℝ
   rw [hpt]
   exact hmem.const_mul _
 
-/-- Non-asymptotic LRT miss-probability bound `\eqref{error2V}` for an alternative covariance `V`:
+/-- Non-asymptotic LRT miss-probability bound Eq. (48) for an alternative covariance `V`:
 `Q_V({ f_M ≥ D(I_n || M) - μ }) ≤ exp(-D(I_n || M) + μ) * f(M, V)`. -/
 theorem missProbMatrix_acceptRegion_le_exp_mul_fFactor {n : ℕ} {M V : Matrix (Fin n) (Fin n) ℝ}
     (hM : M.PosDef) (hV : V.PosDef) (hcompat : (1 + V⁻¹ - M⁻¹).PosDef) (μ : ℝ) :
@@ -191,10 +191,10 @@ theorem missProbMatrix_acceptRegion_le_exp_mul_fFactor {n : ℕ} {M V : Matrix (
   rwa [ENNReal.toReal_ofReal (mul_nonneg (Real.exp_pos _).le hf_nn)] at hto
 
 /-- Convergence of the LRT, simple, and minimax exponential decay rates to `-L / 2` under the
-Theorem 1 inner-bound hypotheses (`\eqref{error2V2}`, `\eqref{Theor1}`). -/
+Theorem 1 inner-bound hypotheses (Eqs. (25), (67), (70) at `main.tex:457-478, 888-892`). -/
 theorem theorem_1_inner_bound_tendsto {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
     {M : ∀ n, Matrix (Fin n) (Fin n) ℝ} {L : ℝ}
-    (hI : AssumptionI (fun n ↦ {M n}) L) (hII : AssumptionII (fun n ↦ {M n}))
+    (hI : AssumptionI (fun _ : Unit ↦ M) (fun _ ↦ L)) (hII : AssumptionII (fun n ↦ {M n}))
     {𝒱 : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)}
     (hmem : ∀ n, M n ∈ 𝒱 n)
     (hcompat : ∀ n, ∀ V ∈ 𝒱 n, V.PosDef ∧ (1 + V⁻¹ - (M n)⁻¹).PosDef)
@@ -297,13 +297,14 @@ theorem theorem_1_inner_bound_tendsto {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
         (inv_nonneg.mpr (Nat.cast_nonneg n))
   exact ⟨hlim_simple, hlim_D, hlim_mm⟩
 
-/-- **Theorem 1 (Inner Bound, `\eqref{Theor1}`)**: if `M n ∈ 𝒱 n`, every `V ∈ 𝒱 n` satisfies
-`V.PosDef` and `(1 + V⁻¹ - (M n)⁻¹).PosDef`, and `fFactor (M n) V ≤ exp(o(n))` uniformly over
-`V ∈ 𝒱 n`, then the LRT acceptance region `D_n = { f_{M_n} ≥ D(I_n || M_n) - μ₀(α, M_n) }`
-satisfies `LRTRateClass α M 𝒱 D` and `MinimaxRateClass α M 𝒱`. -/
+/-- **Theorem 1 (Inner Bound, Eq. (25) at `main.tex:457-478`)**: if `M n ∈ 𝒱 n`, every `V ∈ 𝒱 n`
+satisfies `V.PosDef` and `(1 + V⁻¹ - (M n)⁻¹).PosDef`, and `fFactor (M n) V ≤ exp(o(n))`
+uniformly over `V ∈ 𝒱 n`, then the LRT acceptance region
+`D_n = { f_{M_n} ≥ D(I_n || M_n) - μ₀(α, M_n) }` satisfies `LRTRateClass α M 𝒱 D` and
+`MinimaxRateClass α M 𝒱` for every fixed `0 < α < 1`. -/
 theorem theorem_1_inner_bound {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
     {M : ∀ n, Matrix (Fin n) (Fin n) ℝ} {L : ℝ}
-    (hI : AssumptionI (fun n ↦ {M n}) L) (hII : AssumptionII (fun n ↦ {M n}))
+    (hI : AssumptionI (fun _ : Unit ↦ M) (fun _ ↦ L)) (hII : AssumptionII (fun n ↦ {M n}))
     {𝒱 : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)}
     (hmem : ∀ n, M n ∈ 𝒱 n)
     (hcompat : ∀ n, ∀ V ∈ 𝒱 n, V.PosDef ∧ (1 + V⁻¹ - (M n)⁻¹).PosDef)
@@ -320,10 +321,29 @@ theorem theorem_1_inner_bound {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
       hmem, fun n V hV ↦ (hcompat n V hV).1, -L / 2, hlim_s, hlim_D⟩
   exact ⟨hLRT, hLRT.minimaxRateClass hα0.le hα1⟩
 
-/-! ### 2. Bayes mixture lower bound (`\eqref{Defab2}`–`\eqref{Stein11a}`, `\eqref{Defab8}`) -/
+/-- Iterated `α → 0⁺` Stein limit (Eq. (20) at `main.tex:372-378`) for the Theorem 1 inner-bound
+minimax and LRT error exponents. -/
+theorem theorem_1_inner_bound_stein_limit
+    {M : ∀ n, Matrix (Fin n) (Fin n) ℝ} {L : ℝ}
+    (hI : AssumptionI (fun _ : Unit ↦ M) (fun _ ↦ L)) (hII : AssumptionII (fun n ↦ {M n}))
+    {𝒱 : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)}
+    (hmem : ∀ n, M n ∈ 𝒱 n)
+    (hcompat : ∀ n, ∀ V ∈ 𝒱 n, V.PosDef ∧ (1 + V⁻¹ - (M n)⁻¹).PosDef)
+    (hf : ∀ δ > 0, ∀ᶠ n in atTop, ∀ V ∈ 𝒱 n, fFactor (M n) V ≤ Real.exp (δ * (n : ℝ))) :
+    Tendsto (fun α : ℝ ↦ limUnder atTop fun n : ℕ ↦ (n : ℝ)⁻¹ * Real.log (minimaxMissProb α (𝒱 n)))
+      (𝓝[>] 0) (𝓝 (-L / 2)) ∧
+    Tendsto (fun α : ℝ ↦ limUnder atTop fun n : ℕ ↦
+        (n : ℝ)⁻¹ * Real.log (missProb (acceptRegion (M n) (klDivOne (M n) - mu0 α (M n))) (𝒱 n)))
+      (𝓝[>] 0) (𝓝 (-L / 2)) :=
+  ⟨tendsto_minimaxMissProb_stein_limit hI hII fun _ hα ↦
+      (theorem_1_inner_bound hα.1 hα.2 hI hII hmem hcompat hf).2,
+   tendsto_lrt_missProb_stein_limit hI hII fun _ hα ↦
+      (theorem_1_inner_bound hα.1 hα.2 hI hII hmem hcompat hf).1⟩
+
+/-! ### 2. Bayes mixture lower bound (Eq. (54)–Eq. (59), Eq. (63)) -/
 
 /-- Bayes two-point mixture Gaussian density `q_δ(y) = (1 - δ) p_M(y) + δ p_V(y)`
-(`\eqref{Defab2}`). -/
+(Eq. (54)). -/
 def bayesMixtureDensity {n : ℕ} (δ : ℝ) (M V : Matrix (Fin n) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin n)) : ℝ :=
   (1 - δ) * multivariateGaussianPDFReal 0 M y + δ * multivariateGaussianPDFReal 0 V y
@@ -349,7 +369,7 @@ theorem bayesMixtureDensity_pos {n : ℕ} {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ1 : �
   · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr hδ1) hpM.le) (mul_pos hδ_pos hpV)
 
 /-- Bayes two-point mixture second-kind error probability `β_δ = (1 - δ) Q_M(D) + δ Q_V(D)`
-(`\eqref{Defab3a}`). -/
+(Eq. (55)). -/
 def bayesMissProb {n : ℕ} (δ : ℝ) (D : Set (EuclideanSpace ℝ (Fin n)))
     (M V : Matrix (Fin n) (Fin n) ℝ) : ℝ :=
   (1 - δ) * missProbMatrix D M + δ * missProbMatrix D V
@@ -360,7 +380,7 @@ theorem bayesMissProb_def {n : ℕ} (δ : ℝ) (D : Set (EuclideanSpace ℝ (Fin
   rfl
 
 /-- Bayes two-point mixture alternative probability measure `(1 - δ) Q_M + δ Q_V`
-(`\eqref{Defab2}`). -/
+(Eq. (54)). -/
 def bayesMixtureMeasure {n : ℕ} (δ : ℝ) (M V : Matrix (Fin n) (Fin n) ℝ) :
     Measure (EuclideanSpace ℝ (Fin n)) :=
   ENNReal.ofReal (1 - δ) • altLaw M + ENNReal.ofReal δ • altLaw V
@@ -449,7 +469,7 @@ theorem klDiv_noiseLaw_bayesMixtureMeasure_ne_top {n : ℕ} {δ : ℝ} (hδ0 : 0
         ENNReal.mul_lt_top ENNReal.coe_lt_top hV_fin.lt_top⟩
   exact (hle.trans_lt htop).ne
 
-/-- Real-valued KL divergence `D(P_{I_n} || q_δ)` (`\eqref{Defab7}`). -/
+/-- Real-valued KL divergence `D(P_{I_n} || q_δ)` (Eq. (62)). -/
 def klDivMixture {n : ℕ} (δ : ℝ) (M V : Matrix (Fin n) (Fin n) ℝ) : ℝ :=
   (klDiv (noiseLaw n) (bayesMixtureMeasure δ M V)).toReal
 
@@ -495,7 +515,7 @@ private lemma llr_noiseLaw_bayesMixtureMeasure_ae {n : ℕ} {δ : ℝ} (hδ0 : 0
       ENNReal.toReal_ofReal (hpos_q y).le]
   exact hnoise_ac_vol.ae_le hvol_ae
 
-/-- Burnashev's KL mixture decomposition `\eqref{Defab7}`--`\eqref{Defab8}`:
+/-- Burnashev's KL mixture decomposition Eq. (62)--Eq. (63):
 `D(P_{I_n} || q_δ) = D(I_n || M_n) - E_{I_n}[ln(1 - δ + δ (p_{V_n} / p_{M_n}))]`. -/
 theorem klDivMixture_eq_klDivOne_sub_integral {n : ℕ} {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1)
     {M V : Matrix (Fin n) (Fin n) ℝ} (hM : M.PosDef) (hV : V.PosDef) :
@@ -638,7 +658,7 @@ private lemma exp_neg_klDiv_add_binEntropy_le_measureReal {n : ℕ} {α : ℝ}
     Real.exp_le_exp.mpr hlog_lb
   rwa [Real.exp_log hq0] at h1
 
-/-- **Bayes mixture strong data-processing lower bound (`\eqref{Defab4}`--`\eqref{Stein11a}`)**:
+/-- **Bayes mixture strong data-processing lower bound (Eq. (57)--Eq. (59))**:
 for any `0 ≤ α < 1`, `0 ≤ δ ≤ 1`, positive-definite `M, V`, and measurable region `D` with
 `falseAlarmProb D ≤ α`,
 `exp(-(D(P_{I_n} || q_δ) + h(α)) / (1 - α)) ≤ (1 - δ) Q_M(D) + δ Q_V(D)`. -/
@@ -658,7 +678,7 @@ theorem bayesMissProb_ge_strong_data_processing {n : ℕ} {α δ : ℝ}
 
 /-! ### 3. Commuting inner classes, repaired Theorem 2, and Remark 2 -/
 
-/-- Repaired commuting inner class (`\eqref{defC}`--`\eqref{defV1}`):
+/-- Repaired commuting inner class (Eq. (26)--Eq. (30)):
 matrices `V` that are positive definite, commute with `M`, satisfy `I_n + V⁻¹ - M⁻¹ > 0`, and
 have compatibility factor `f(M, V) ≤ c`. -/
 def repairedCommClass {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) (c : ℝ) :
@@ -733,8 +753,8 @@ private lemma posDef_convex_combo {n : ℕ} {A B : Matrix (Fin n) (Fin n) ℝ}
       simpa [ha1] using hA
     · exact (hA.smul ha_pos).add (hB.smul hb_pos)
 
-/-- Convexity of the commuting compatibility class `repairedCommClass M c` (`\eqref{defC}`,
-`\eqref{defV1}`) for `M.PosDef` and `0 < c`, via `Matrix.log_det_convex_combination_ge`. -/
+/-- Convexity of the commuting compatibility class `repairedCommClass M c` (Eq. (26),
+Eq. (30)) for `M.PosDef` and `0 < c`, via `Matrix.log_det_convex_combination_ge`. -/
 theorem convex_repairedCommClass {n : ℕ} {M : Matrix (Fin n) (Fin n) ℝ} (hM : M.PosDef)
     {c : ℝ} (hc : 0 < c) : Convex ℝ (repairedCommClass M c) := by
   intro V₁ h1 V₂ h2 a b ha hb hab
@@ -824,7 +844,7 @@ theorem convex_repairedCommClass {n : ℕ} {M : Matrix (Fin n) (Fin n) ℝ} (hM 
   exact ⟨hV, hcomm, hcompat, hf_le⟩
 
 /-- Simultaneous-eigenvalue product bound for any element of `repairedCommClass M c`
-(`\eqref{deffVM}`). -/
+(Eq. (27)). -/
 theorem repairedCommClass_eigenvalue_formula {n : ℕ} {M V : Matrix (Fin n) (Fin n) ℝ}
     (hM : M.PosDef) {c : ℝ} (hV : V ∈ repairedCommClass M c) :
     ∃ (lam nu : Fin n → ℝ),
@@ -836,13 +856,13 @@ theorem repairedCommClass_eigenvalue_formula {n : ℕ} {M V : Matrix (Fin n) (Fi
   have hpos := hpos_iff.mp hcompat
   exact ⟨lam, nu, hlam, hnu, hpos, (hprod hpos).symm ▸ hf⟩
 
-/-- **Repaired Theorem 2 (`\eqref{deffVM}`, `\eqref{Cor1}`)**: if `M n ∈ 𝒱 n`, every `V ∈ 𝒱 n`
+/-- **Repaired Theorem 2 (Eq. (27), Eq. (29))**: if `M n ∈ 𝒱 n`, every `V ∈ 𝒱 n`
 is positive definite, commutes with `M n`, and satisfies `1 + V⁻¹ - (M n)⁻¹ > 0`, and the
-simultaneous-eigenvalue formula `\eqref{deffVM}` is uniformly bounded by `exp(δ * n)` for every
+simultaneous-eigenvalue formula Eq. (27) is uniformly bounded by `exp(δ * n)` for every
 `δ > 0`, then `LRTRateClass α M 𝒱 D` and `MinimaxRateClass α M 𝒱` hold. -/
 theorem repaired_theorem_2 {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
     {M : ∀ n, Matrix (Fin n) (Fin n) ℝ} {L : ℝ}
-    (hI : AssumptionI (fun n ↦ {M n}) L) (hII : AssumptionII (fun n ↦ {M n}))
+    (hI : AssumptionI (fun _ : Unit ↦ M) (fun _ ↦ L)) (hII : AssumptionII (fun n ↦ {M n}))
     {𝒱 : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)}
     (hmem : ∀ n, M n ∈ 𝒱 n)
     (hcomm : ∀ n, ∀ V ∈ 𝒱 n, V.PosDef ∧ Commute (M n) V ∧ (1 + V⁻¹ - (M n)⁻¹).PosDef)
@@ -862,18 +882,18 @@ theorem repaired_theorem_2 {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
     intro δ hδ
     filter_upwards [heig δ hδ] with n hn V hV
     obtain ⟨Q, hQ, lam, nu, hQM, hQV, hpos, hle⟩ := hn V hV
-    have hMn : (M n).PosDef := hpos_all n (M n) rfl
+    have hMn : (M n).PosDef := hpos_all () n
     have hVn : V.PosDef := (hcomm n V hV).1
     have hf_eq := (fFactor_of_orthogonal_diag hMn hVn hQ hQM hQV).2 hpos
     rwa [hf_eq]
   exact theorem_1_inner_bound hα0 hα1 hI hII hmem hcompat hf
 
-/-- **Remark 2 (`\eqref{defV1}`)**: the unit-threshold commuting core class
+/-- **Remark 2 (Eq. (30) at `main.tex:548-563`)**: the unit-threshold commuting core class
 `𝒱_n^{(1)}(M_n) = repairedCommClass (M n) 1` is convex, contains `M n`, and satisfies both
 `LRTRateClass` and `MinimaxRateClass`. -/
 theorem remark_2_core_class {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
     {M : ∀ n, Matrix (Fin n) (Fin n) ℝ} {L : ℝ}
-    (hI : AssumptionI (fun n ↦ {M n}) L) (hII : AssumptionII (fun n ↦ {M n})) :
+    (hI : AssumptionI (fun _ : Unit ↦ M) (fun _ ↦ L)) (hII : AssumptionII (fun n ↦ {M n})) :
     let 𝒱 : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ) := fun n ↦ repairedCommClass (M n) 1
     (∀ n, Convex ℝ (𝒱 n)) ∧
     (∀ n, M n ∈ 𝒱 n) ∧
@@ -882,9 +902,9 @@ theorem remark_2_core_class {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
   intro 𝒱
   have hpos_all := ((assumptionI_iff _ _).mp hI).2.1
   have hconv : ∀ n, Convex ℝ (𝒱 n) := fun n ↦
-    convex_repairedCommClass (hpos_all n (M n) rfl) one_pos
+    convex_repairedCommClass (hpos_all () n) one_pos
   have hmem : ∀ n, M n ∈ 𝒱 n := fun n ↦
-    mem_repairedCommClass_self (hpos_all n (M n) rfl) le_rfl
+    mem_repairedCommClass_self (hpos_all () n) le_rfl
   have hcomm : ∀ n, ∀ V ∈ 𝒱 n, V.PosDef ∧ Commute (M n) V ∧ (1 + V⁻¹ - (M n)⁻¹).PosDef :=
     fun n V ⟨hV, hcm, hcp, _⟩ ↦ ⟨hV, hcm, hcp⟩
   have heig : ∀ δ > 0, ∀ᶠ n in atTop, ∀ V ∈ 𝒱 n,
@@ -896,7 +916,7 @@ theorem remark_2_core_class {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
           Real.exp (δ * (n : ℝ)) := by
     intro δ hδ
     refine Eventually.of_forall fun n V hV ↦ ?_
-    have hMn : (M n).PosDef := hpos_all n (M n) rfl
+    have hMn : (M n).PosDef := hpos_all () n
     rcases hV with ⟨hVn, hcm, hcp, hf1⟩
     have hMs : (M n).IsSymm := Matrix.isHermitian_iff_isSymm.mp hMn.1
     have hVs : V.IsSymm := Matrix.isHermitian_iff_isSymm.mp hVn.1
@@ -910,15 +930,15 @@ theorem remark_2_core_class {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
   obtain ⟨hLRT, hMM⟩ := repaired_theorem_2 hα0 hα1 hI hII hmem hcomm heig
   exact ⟨hconv, hmem, hLRT, hMM⟩
 
-/-! ### 4. Repaired Proposition 1 (`\eqref{aseq3}`, `\eqref{Theor3}`) and Repaired Remark 3 -/
+/-! ### 4. Repaired Proposition 1 (`Eqs. (31), (32)`) and Repaired Remark 3 -/
 
-/-- **Repaired Proposition 1 (Enlargement Form, `\eqref{aseq3}`, `\eqref{Theor3}`)**:
+/-- **Repaired Proposition 1 (Enlargement Form, Eqs. (31)–(32) at `main.tex:591-624`)**:
 if `{M0 n}` satisfies `AssumptionI` and `AssumptionII`, and `ℳ n` satisfies `1 + V⁻¹ - M0⁻¹ > 0`
 and uniform `fFactor (M0 n) V ≤ exp(o(n))`, then the enlargement `ℳ' n := ℳ n ∪ {M0 n}` satisfies
 `LRTRateClass` and `MinimaxRateClass` with respect to `M0`. -/
 theorem repaired_proposition_1_enlargement {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
     {M0 : ∀ n, Matrix (Fin n) (Fin n) ℝ} {L : ℝ}
-    (hI : AssumptionI (fun n ↦ {M0 n}) L) (hII : AssumptionII (fun n ↦ {M0 n}))
+    (hI : AssumptionI (fun _ : Unit ↦ M0) (fun _ ↦ L)) (hII : AssumptionII (fun n ↦ {M0 n}))
     {ℳ : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)}
     (hcompat : ∀ n, ∀ V ∈ ℳ n, V.PosDef ∧ (1 + V⁻¹ - (M0 n)⁻¹).PosDef)
     (hf : ∀ δ > 0, ∀ᶠ n in atTop, ∀ V ∈ ℳ n, fFactor (M0 n) V ≤ Real.exp (δ * (n : ℝ))) :
@@ -933,7 +953,7 @@ theorem repaired_proposition_1_enlargement {α : ℝ} (hα0 : 0 < α) (hα1 : α
     rcases hV with hV | hV
     · exact hcompat n V hV
     · rw [Set.mem_singleton_iff.mp hV]
-      refine ⟨hpos_all n (M0 n) rfl, ?_⟩
+      refine ⟨hpos_all () n, ?_⟩
       rw [one_add_inv_sub_inv_self]
       exact Matrix.PosDef.one
   have hf' : ∀ δ > 0, ∀ᶠ n in atTop, ∀ V ∈ ℳ' n,
@@ -942,17 +962,17 @@ theorem repaired_proposition_1_enlargement {α : ℝ} (hα0 : 0 < α) (hα1 : α
     filter_upwards [hf δ hδ] with n hn V hV
     rcases hV with hV | hV
     · exact hn V hV
-    · rw [Set.mem_singleton_iff.mp hV, fFactor_self (hpos_all n (M0 n) rfl)]
+    · rw [Set.mem_singleton_iff.mp hV, fFactor_self (hpos_all () n)]
       exact Real.one_le_exp (mul_nonneg hδ.le (Nat.cast_nonneg n))
   exact theorem_1_inner_bound hα0 hα1 hI hII hmem hcompat' hf'
 
-/-- **Repaired Proposition 1 (Three-Limit Equality Form, `\eqref{aseq3}`)**:
+/-- **Repaired Proposition 1 (Three-Limit Equality Form, Eq. (31) at `main.tex:591-624`)**:
 when additionally `M0 n ∈ ℳ n` for all `n`, all three normalized log-miss-probability sequences
 `simpleMissProb α (M0 n)`, `minimaxMissProb α (ℳ n)`, and `minimaxMissProb α (ℳ n ∪ {M0 n})`
 converge to `-L / 2`. -/
 theorem repaired_proposition_1_eq {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
     {M0 : ∀ n, Matrix (Fin n) (Fin n) ℝ} {L : ℝ}
-    (hI : AssumptionI (fun n ↦ {M0 n}) L) (hII : AssumptionII (fun n ↦ {M0 n}))
+    (hI : AssumptionI (fun _ : Unit ↦ M0) (fun _ ↦ L)) (hII : AssumptionII (fun n ↦ {M0 n}))
     {ℳ : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)}
     (hmem : ∀ n, M0 n ∈ ℳ n)
     (hcompat : ∀ n, ∀ V ∈ ℳ n, V.PosDef ∧ (1 + V⁻¹ - (M0 n)⁻¹).PosDef)

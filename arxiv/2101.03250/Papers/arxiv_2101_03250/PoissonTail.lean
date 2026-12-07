@@ -18,14 +18,14 @@ import Mathlib.Analysis.SpecialFunctions.Stirling
 # Jump-Count Tail Bounds and Poisson Stochastic Domination
 
 Super-exponential upper-tail decay for natural-valued jump-count random variables and its
-derivation from Poisson stochastic domination, formalizing Section 3.1 (Assumption 4 and
-Lemma 3.2) of Giang T. Nguyen and Oscar Peralta, *Wong--Zakai approximations with convergence
+derivation from Poisson stochastic domination, formalizing Section 4.1 (Assumption 4 and
+Lemma 4.3) of Giang T. Nguyen and Oscar Peralta, *Wong--Zakai approximations with convergence
 rate for stochastic differential equations with regime switching* (`arXiv:2101.03250`).
 
 For a natural-valued random variable $N$ on a measurable space $(\Omega, \mathcal{F}, \mathbb{P})$,
-`Papers.«arxiv-2101.03250».HasJumpTailBound` expresses the super-exponential upper-tail bound
+`Papers.arxiv_2101_03250.HasJumpTailBound` expresses the super-exponential upper-tail bound
 $$\mathbb{P}(N > n) = o\!\left(e^{-n (\log n - \gamma_0)}\right) \qquad (n \to \infty)$$
-with parameter $\gamma_0 \in \mathbb{R}$, and `Papers.«arxiv-2101.03250».RegimeSDEAssump4`
+with parameter $\gamma_0 \in \mathbb{R}$, and `Papers.arxiv_2101_03250.RegimeSDEAssump4`
 packages the existence of some $\gamma_0 > 0$ satisfying this bound. Because
 $e^{-n(\log n - \gamma_0)}$ is monotone increasing in $\gamma_0$, any parameter
 $\gamma_0 \in \mathbb{R}$ satisfying `HasJumpTailBound` upgrades automatically to a strictly
@@ -77,15 +77,15 @@ transfer along real levels $x \to \infty$ for downstream Lambert-$W$ truncation 
 
 ## Source correspondence
 
-* Section 3.1, Assumption 4 (`\label{ass:tailN}`, lines 715–719):
+* Section 4.1, Assumption 4 (lines 715–719):
   `HasJumpTailBound`, `RegimeSDEAssump4`, `HasJumpTailBound.mono`,
   `HasJumpTailBound.regimeSDEAssump4`.
-* Section 3.1, remark following Assumption 4 (line 721) and continuous-level evaluation (line 886,
-  `\label{eq:tailofN1}`): `hasJumpTailBound_of_eventually_zero`,
+* Section 4.1, remark following Assumption 4 (line 721) and Eq. (4.13) (line 886):
+  `hasJumpTailBound_of_eventually_zero`,
   `regimeSDEAssump4_of_eventually_zero`, `hasJumpTailBound_of_ae_le_const`,
   `regimeSDEAssump4_of_ae_le_const`, `regimeSDEAssump4_const`,
   `HasJumpTailBound.isLittleO_real`, `RegimeSDEAssump4.exists_isLittleO_real`.
-* Section 3.1, Lemma 3.2 (`\label{th:Poissonnlog1}`, lines 723–739):
+* Section 4.1, Lemma 4.3 (lines 723–739):
   `StochasticallyDominatedNat`, `poissonMeasure_real_Ici_le_pow_div_factorial`,
   `isBigO_poissonMeasure_real_Ici_stirling`, `isLittleO_poissonMeasure_real_Ici`,
   `hasJumpTailBound_of_stochasticallyDominated_poisson`,
@@ -94,8 +94,8 @@ transfer along real levels $x \to \infty$ for downstream Lambert-$W$ truncation 
 
 ## Formalization notes
 
-In Section 3.1 of `arXiv:2101.03250v1`, Assumption 4 (`\label{ass:tailN}`) requires
-$\gamma_0 > 0$, while Lemma 3.2 (`\label{th:Poissonnlog1}`) states that if $N$ is stochastically
+In Section 4.1 of `arXiv:2101.03250v2`, Assumption 4 requires $\gamma_0 > 0$, while Lemma 4.3
+states that if $N$ is stochastically
 dominated by $N^* \sim \mathrm{Poisson}(c)$ with $c < \infty$, then Assumption 4 holds with
 $\gamma_0 = \log c + 1$. When $0 < c \le e^{-1}$, the literal quantity $\gamma_0 = \log c + 1$
 satisfies $\gamma_0 \le 0$ rather than $\gamma_0 > 0$ (characterized in
@@ -109,7 +109,7 @@ the existential statement `RegimeSDEAssump4 P N` holds unconditionally for every
 (`regimeSDEAssump4_of_stochasticallyDominated_poisson`).
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set
 open ProbabilityTheory
@@ -125,14 +125,14 @@ variable {Ω : Type*} [MeasurableSpace Ω]
 
 /-- Super-exponential upper-tail bound for a natural-valued random variable `N` under a measure `P`
 with real parameter `γ₀`: `P.real {ω | n < N ω} = o(exp (-n * (log n - γ₀)))` as `n → ∞`. -/
-def HasJumpTailBound (P : Measure Ω) (N : Ω → ℕ) (γ₀ : ℝ) : Prop :=
+@[expose] def HasJumpTailBound (P : Measure Ω) (N : Ω → ℕ) (γ₀ : ℝ) : Prop :=
   (fun n : ℕ ↦ P.real {ω | n < N ω}) =o[Filter.atTop]
     (fun n : ℕ ↦ Real.exp (-(n : ℝ) * (Real.log n - γ₀)))
 
 theorem hasJumpTailBound_def (P : Measure Ω) (N : Ω → ℕ) (γ₀ : ℝ) :
     HasJumpTailBound P N γ₀ =
       ((fun n : ℕ ↦ P.real {ω | n < N ω}) =o[Filter.atTop]
-        (fun n : ℕ ↦ Real.exp (-(n : ℝ) * (Real.log n - γ₀)))) :=
+        (fun n : ℕ ↦ Real.exp (-(n : ℝ) * (Real.log n - γ₀)))) := by
   rfl
 
 @[simp, grind =]
@@ -144,14 +144,14 @@ theorem hasJumpTailBound_iff {P : Measure Ω} {N : Ω → ℕ} {γ₀ : ℝ} :
 
 /-- Existential super-exponential jump-tail condition: there exists a strictly positive constant
 `γ₀ > 0` such that `HasJumpTailBound P N γ₀` holds. -/
-def RegimeSDEAssump4 (P : Measure Ω) (N : Ω → ℕ) : Prop :=
+@[expose] def RegimeSDEAssump4 (P : Measure Ω) (N : Ω → ℕ) : Prop :=
   ∃ γ₀ : ℝ, 0 < γ₀ ∧ HasJumpTailBound P N γ₀
 
 theorem regimeSDEAssump4_def (P : Measure Ω) (N : Ω → ℕ) :
-    RegimeSDEAssump4 P N = (∃ γ₀ : ℝ, 0 < γ₀ ∧ HasJumpTailBound P N γ₀) :=
+    RegimeSDEAssump4 P N = (∃ γ₀ : ℝ, 0 < γ₀ ∧ HasJumpTailBound P N γ₀) := by
   rfl
 
-@[simp, grind =]
+@[grind =]
 theorem regimeSDEAssump4_iff {P : Measure Ω} {N : Ω → ℕ} :
     RegimeSDEAssump4 P N ↔ ∃ γ₀ : ℝ, 0 < γ₀ ∧ HasJumpTailBound P N γ₀ :=
   Iff.rfl

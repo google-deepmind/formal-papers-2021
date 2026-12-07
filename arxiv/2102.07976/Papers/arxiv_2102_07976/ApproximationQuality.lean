@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Risheng Liu, Pan Mu, Xiaoming Yuan,
    Shangzhi Zeng, Jin Zhang, "A General Descent Aggregation Framework for Gradient-based
-   Bi-level Optimization", arXiv:2102.07976 (v1), https://arxiv.org/abs/2102.07976. Original
+   Bi-level Optimization", arXiv:2102.07976 (v3), https://arxiv.org/abs/2102.07976. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -46,7 +46,7 @@ intended-domain `2D × 2D` joint non-vacuity theorems in both the non-Lower-Leve
 
 ## Source correspondence
 
-- `bda_final.tex` (`arXiv:2102.07976v1`), Section 5.3:
+- `bda_final.tex` (`arXiv:2102.07976v3`), Section 5.3:
   - Theorem 5 (``, lines 932–946): `thm_convergence` and
     `thm_convergence_uniform_ll_rate`.
   - Theorem 6 (``, lines 951–994): `thm6`.

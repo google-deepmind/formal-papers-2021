@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammadreza Doostmohammadian, Usman A.
    Khan, Mohammad Pirani, Themistoklis Charalambous, "Consensus-Based Distributed Estimation in
-   the Presence of Heterogeneous, Time-Invariant Delays", arXiv:2104.00394 (v1),
+   the Presence of Heterogeneous, Time-Invariant Delays", arXiv:2104.00394 (v2),
    https://arxiv.org/abs/2104.00394. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ import Mathlib.Topology.MetricSpace.ProperSpace
 
 This module formalizes the closed-loop block-companion error family and delay-dependent Schur
 stability criteria for consensus-based distributed estimation under bounded, heterogeneous,
-time-invariant link delays in `arXiv:2104.00394v1`:
+time-invariant link delays in `arXiv:2104.00394v2`:
 
 1. **Delayed closed-loop companion family and uniform-delay spectral identity**:
    `delayClosedLoopCompanion` and `delayFreeClosedLoop`, proving exact characteristic polynomial
@@ -72,7 +72,7 @@ established in `Papers.arxiv_2104_00394.ConvergenceRate`, and the four-sensor cy
 
 ## Source correspondence
 
-Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v1`):
+Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v2`):
 * Section III, Eqs. `\eqref{eq_err1}`, `\eqref{eq_err_nodelay}`, `\eqref{eq_succ}`:
   `delayClosedLoopCompanion`, `delayFreeClosedLoop`,
   `isSchurStable_delayFreeClosedLoop_of_posDef_stein`.
@@ -88,7 +88,7 @@ Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v1`):
 
 ## Formalization notes
 
-In `arXiv:2104.00394v1`, Section III.B Theorem 1 and Eq. `\eqref{eq_tau*}`
+In `arXiv:2104.00394v2`, Section III.B Theorem 1 and Eq. `\eqref{eq_tau*}`
 derive `ρ(\underline{\widehat{A}}) ≤ ρ(P ⊗ A^{\overline{\tau}+1} -`
 `K \overline{D}_C (P ⊗ A^{\overline{\tau}+1}))^{1 / (\overline{\tau}+1)}`
 for heterogeneous link delays `τ_{ij} ≤ \overline{\tau}` from Appendix Lemma 5, whereas the

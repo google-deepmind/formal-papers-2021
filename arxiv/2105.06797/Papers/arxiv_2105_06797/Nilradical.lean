@@ -56,7 +56,7 @@ real numbers, under standard Lean axioms.
   satisfies `I = 0` (`Example31.leibnizKernel_eq_bot`) and `L^{(2)} + I = F e_4`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_06797
 
@@ -84,7 +84,7 @@ variable {R : Type u} {L : Type v} [CommRing R] [RightLeibnizRing L] [RightLeibn
 
 /-- The center `Z(M) = {z ∈ M | ∀ m ∈ M, ⁅z, m⁆ = 0 ∧ ⁅m, z⁆ = 0}` of a right Leibniz subalgebra
 `M`, realized as an `R`-submodule of the ambient algebra `L`. -/
-def subalgebraCenter (M : Subalgebra R L) : Submodule R L where
+@[expose] def subalgebraCenter (M : Subalgebra R L) : Submodule R L where
   carrier := {z : L | z ∈ M ∧ ∀ m ∈ M, ⁅z, m⁆ = 0 ∧ ⁅m, z⁆ = 0}
   zero_mem' := ⟨zero_mem M, fun m _ ↦ ⟨RightLeibnizRing.zero_lie m, RightLeibnizRing.lie_zero m⟩⟩
   add_mem' := by
@@ -98,7 +98,7 @@ def subalgebraCenter (M : Subalgebra R L) : Submodule R L where
 
 theorem subalgebraCenter_def (M : Subalgebra R L) :
     (subalgebraCenter M : Set L) = {z : L | z ∈ M ∧ ∀ m ∈ M, ⁅z, m⁆ = 0 ∧ ⁅m, z⁆ = 0} := rfl
-@[simp, grind =] theorem mem_subalgebraCenter_iff {M : Subalgebra R L} {z : L} :
+@[grind =] theorem mem_subalgebraCenter_iff {M : Subalgebra R L} {z : L} :
     z ∈ subalgebraCenter M ↔ z ∈ M ∧ ∀ m ∈ M, ⁅z, m⁆ = 0 ∧ ⁅m, z⁆ = 0 := Iff.rfl
 theorem subalgebraCenter_le (M : Subalgebra R L) : subalgebraCenter M ≤ M.toSubmodule :=
   fun _ hz ↦ hz.1
@@ -115,22 +115,22 @@ theorem subalgebraCenter_eq_map_center (M : Subalgebra R L) :
   exact ⟨hzM, fun m hm ↦ ⟨congrArg Subtype.val (h1 ⟨m, hm⟩), congrArg Subtype.val (h2 ⟨m, hm⟩)⟩⟩
 
 /-- When `M` is a two-sided ideal of `L`, its center `Z(M)` is itself a two-sided ideal of `L`. -/
-def idealCenter (M : Ideal R L) : Ideal R L where
+@[expose] def idealCenter (M : Ideal R L) : Ideal R L where
   toSubmodule := subalgebraCenter M.toSubalgebra
   lie_mem_left' := by intro _ _ hz; exact (M ⊓ centraliserIdeal M).lie_mem_left hz
   lie_mem_right' := by intro _ _ hz; exact (M ⊓ centraliserIdeal M).lie_mem_right hz
 
 @[simp] theorem idealCenter_toSubmodule (M : Ideal R L) :
     (idealCenter M).toSubmodule = subalgebraCenter M.toSubalgebra := rfl
-@[simp, grind =] theorem mem_idealCenter_iff {M : Ideal R L} {z : L} :
+@[grind =] theorem mem_idealCenter_iff {M : Ideal R L} {z : L} :
     z ∈ idealCenter M ↔ z ∈ M ∧ ∀ m ∈ M, ⁅z, m⁆ = 0 ∧ ⁅m, z⁆ = 0 := Iff.rfl
 theorem idealCenter_eq_inf_centraliserIdeal (M : Ideal R L) :
     idealCenter M = M ⊓ centraliserIdeal M := rfl
-theorem idealCenter_le (M : Ideal R L) : idealCenter M ≤ M := fun _ hz ↦ hz.1
+theorem idealCenter_le (M : Ideal R L) : idealCenter M ≤ M := fun _ hz ↦ (hz.1 : _ ∈ M)
 
 /-- The center `idealCenter M` of any ideal `M` is an abelian ideal of `L`. -/
 theorem isAbelian_idealCenter (M : Ideal R L) : (idealCenter M).IsAbelian :=
-  Ideal.isAbelian_iff.mpr fun _ hx y hy ↦ (hx.2 y hy.1).1
+  Ideal.isAbelian_iff.mpr fun _ hx y hy ↦ (hx.2 y (hy.1 : y ∈ M)).1
 
 /-- Pushing an ideal `K` of `↥M` forward into `L` yields a subalgebra of `L` contained in `M` that
 is closed under left and right brackets with all elements of `M`. -/
@@ -505,7 +505,7 @@ variable {R : Type u} {L : Type v} [CommRing R] [RightLeibnizRing L] [RightLeibn
 
 /-- If `J` is a right ideal of `L` and `K` is a two-sided ideal of `L`, then the right centraliser
 `C_K^r(J) = {k ∈ K | ∀ j ∈ J, ⁅j, k⁆ = 0}` is a two-sided ideal of `L`. -/
-def rightCentraliserIdeal {J : Submodule R L} (hJ : IsRightIdeal R L J) (K : Ideal R L) :
+@[expose] def rightCentraliserIdeal {J : Submodule R L} (hJ : IsRightIdeal R L J) (K : Ideal R L) :
     Ideal R L where
   toSubmodule := rightCentraliser R K.toSubmodule J
   lie_mem_left' := by
@@ -523,11 +523,11 @@ def rightCentraliserIdeal {J : Submodule R L} (hJ : IsRightIdeal R L J) (K : Ide
 @[simp] theorem rightCentraliserIdeal_toSubmodule {J : Submodule R L} (hJ : IsRightIdeal R L J)
     (K : Ideal R L) :
     (rightCentraliserIdeal hJ K).toSubmodule = rightCentraliser R K.toSubmodule J := rfl
-@[simp, grind =] theorem mem_rightCentraliserIdeal_iff {J : Submodule R L}
+@[grind =] theorem mem_rightCentraliserIdeal_iff {J : Submodule R L}
     {hJ : IsRightIdeal R L J} {K : Ideal R L} {x : L} :
     x ∈ rightCentraliserIdeal hJ K ↔ x ∈ K ∧ ∀ j ∈ J, ⁅j, x⁆ = 0 := Iff.rfl
 theorem rightCentraliserIdeal_le {J : Submodule R L} (hJ : IsRightIdeal R L J) (K : Ideal R L) :
-    rightCentraliserIdeal hJ K ≤ K := fun _ hx ↦ hx.1
+    rightCentraliserIdeal hJ K ≤ K := fun _ hx ↦ (hx.1 : _ ∈ K)
 end RightCentraliserIdeal
 
 section RightCentraliserFinrank
@@ -540,7 +540,7 @@ theorem finrank_le_rightCentraliser_add_one_of_le_one {J : Submodule F L}
     (hJ : IsRightIdeal F L J) (K : Submodule F L) (hdim : Module.finrank F ↥J ≤ 1) :
     Module.finrank F ↥K ≤ Module.finrank F ↥(rightCentraliser F K J) + 1 := by
   by_cases hJbot : J = ⊥
-  · have heq : rightCentraliser F K J = K := by ext x; simp [hJbot]
+  · have heq : rightCentraliser F K J = K := by ext x; simp [mem_rightCentraliser_iff, hJbot]
     rw [heq]; omega
   · have hnt : Nontrivial ↥J := (Submodule.nontrivial_iff_ne_bot).mpr hJbot
     have hpos : 0 < Module.finrank F ↥J := Module.finrank_pos
@@ -1117,11 +1117,11 @@ instance instRightLeibnizAlgebra : RightLeibnizAlgebra R (Example32 R) where
   lie_smul _ _ _ := by ext <;> simp <;> ring
 
 /-- First coordinate projection on `Example32 R`. -/
-def c1 : Example32 R →ₗ[R] R := ⟨⟨x1, fun _ _ ↦ rfl⟩, fun _ _ ↦ rfl⟩
+@[expose] def c1 : Example32 R →ₗ[R] R := ⟨⟨x1, fun _ _ ↦ rfl⟩, fun _ _ ↦ rfl⟩
 /-- Second coordinate projection on `Example32 R`. -/
-def c2 : Example32 R →ₗ[R] R := ⟨⟨x2, fun _ _ ↦ rfl⟩, fun _ _ ↦ rfl⟩
+@[expose] def c2 : Example32 R →ₗ[R] R := ⟨⟨x2, fun _ _ ↦ rfl⟩, fun _ _ ↦ rfl⟩
 /-- Third coordinate projection on `Example32 R`. -/
-def c3 : Example32 R →ₗ[R] R := ⟨⟨x3, fun _ _ ↦ rfl⟩, fun _ _ ↦ rfl⟩
+@[expose] def c3 : Example32 R →ₗ[R] R := ⟨⟨x3, fun _ _ ↦ rfl⟩, fun _ _ ↦ rfl⟩
 
 /-- Over any nontrivial commutative ring `R`, `Example32 R` is a non-Lie right Leibniz algebra
 (`leibnizKernel R (Example32 R) ≠ ⊥`). -/
@@ -1139,7 +1139,7 @@ def equivFin5 : Example32 R ≃ₗ[R] (Fin 5 → R) :=
 variable (R) in
 /-- The codimension-one hyperplane ideal `span{e₂, e₃, e₄, e₅} = {u | u.x1 = 0}` of `Example32 R`.
 -/
-def hyperplaneIdeal : Ideal R (Example32 R) where
+@[expose] def hyperplaneIdeal : Ideal R (Example32 R) where
   toSubmodule := LinearMap.ker c1
   lie_mem_left' := by intro _ _ _; rfl
   lie_mem_right' := by intro _ _ _; rfl
@@ -1147,7 +1147,7 @@ def hyperplaneIdeal : Ideal R (Example32 R) where
 variable (R) in
 /-- The 2-dimensional ideal `span{e₄, e₅} = {u | u.x1 = 0 ∧ u.x2 = 0 ∧ u.x3 = 0}` of `Example32 R`.
 -/
-def centerHyperplaneIdeal : Ideal R (Example32 R) where
+@[expose] def centerHyperplaneIdeal : Ideal R (Example32 R) where
   toSubmodule := LinearMap.ker c1 ⊓ (LinearMap.ker c2 ⊓ LinearMap.ker c3)
   lie_mem_left' := by
     intro u v hu; change u.x1 = 0 ∧ u.x2 = 0 ∧ u.x3 = 0 at hu

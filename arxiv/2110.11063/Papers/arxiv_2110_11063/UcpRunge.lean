@@ -51,24 +51,32 @@ stability estimate from `LogStability.lean`.
 ## Source correspondence
 
 * `MAIN.tex` (`arXiv:2110.11063v1`):
-  * Section 4.1 (`\label{sec:UCP-Runge}`):
-    * Theorem 4.1 (`\label{th:finite-propagation}`, lines 430--436): `ucp_finite_propagation`.
-    * Theorem 1.2 (`\label{th:quasilocal}` / `\label{UCP_for_quasilocal_perturbation}`,
-      lines 183--187 and 451--466): `ucp_quasilocal_of_exteriorShell`, `ucp_quasilocal`.
+  * Section 4.1:
+    * Theorem 4.1 (lines 430--436): `ucp_finite_propagation`.
+    * Theorem 1.2 (lines 183--187 and 451--466): `ucp_quasilocal_of_exteriorShell`,
+      `ucp_quasilocal`.
   * Section 4.2:
-    * Proposition 4.5 (`\label{Runge-finite-propagation}`, lines 486--503): `rungeSetTilde`,
+    * Proposition 4.5 (lines 486--503): `rungeSetTilde`,
       `rungeSubmoduleTilde`, `dense_rungeSetTilde`, `exists_runge_approx_finite_propagation`.
-    * Proposition 4.6 (`\label{Runge-quasilocal}`, lines 505--515): `rungeSetL2`,
+    * Proposition 4.6 (lines 505--515): `rungeSetL2`,
       `rungeSubmoduleL2`, `dense_rungeSetL2`, `exists_runge_approx_quasilocal`.
-  * Section 5 (`\label{sec:quantiRunge}`):
-    * Theorem 5.1 (`\label{Qrunge}`, lines 521--567): `eventually_Qrunge_radius`,
+  * Section 5:
+    * Theorem 5.1 (lines 521--567): `eventually_Qrunge_radius`,
       `quantitative_runge_at_radius`, `quantitative_runge_smooth_at_radius`,
       `quantitative_runge_of_eventually_pos`, `quantitative_runge`,
       `quantitative_runge_zero_decay_singularity_witness`.
 
 ## Formalization notes
 
-None.
+* **Theorem 5.1 zero-decay singularity (`μ(R) = 0`, lines 521--567)**: when `μ(R) = 0` (for
+  example, `Ψ = 0` with `μ ≡ 0`, witnessed by `quantitative_runge_zero_decay_singularity_witness`),
+  the negative exponent `δ - 1 ∈ (-1, 0)` yields `μ(R)^{δ - 1} = 0^{δ - 1} = +∞` and the Step 3/5
+  threshold `μ(R)^{1 - δ} = 0` cannot be inverted (whereas real-valued `Real.rpow` totalizes
+  `0 ^ (δ - 1) = 0`). The unconditional theorem `quantitative_runge` states the control bound in
+  `ℝ≥0∞` (`ENNReal.ofReal ‖f‖ ≤ (ENNReal.ofReal (μ R)) ^ (δ - 1) * ENNReal.ofReal ‖v.toLp‖`, which
+  agrees with the real bound whenever `0 < μ R` and encodes `0 ^ (δ - 1) = ⊤` when `μ R = 0`),
+  while `quantitative_runge_of_eventually_pos` recovers the exact real-valued inequality whenever
+  `∀ᶠ r in atTop, 0 < μ r`.
 -/
 
 public section

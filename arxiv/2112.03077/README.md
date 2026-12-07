@@ -1,5 +1,7 @@
 # Products of Integers with Few Nonzero Digits (`arXiv:2112.03077`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Products of integers with few nonzero digits* by Hajime Kaneko and
 Thomas Stoll (`arXiv:2112.03077`).
 
@@ -36,7 +38,7 @@ and Thomas Stoll, *Products of integers with few nonzero digits*
 - **Title**: *Products of integers with few nonzero digits*
 - **Authors**: Hajime Kaneko, Thomas Stoll
 - **Copyright**: Copyright © 2021 Hajime Kaneko and Thomas Stoll (retained under CC BY 4.0)
-- **Source**: <https://arxiv.org/abs/2112.03077> (`arXiv:2112.03077`, dated 2021-12-06; locked
+- **Source**: <https://arxiv.org/abs/2112.03077> (`arXiv:2112.03077v1`, dated 2021-12-06; locked
   snapshot in `main.tex`; no `vN` version suffix or DOI is recorded
   in `SOURCE_LICENSE.txt`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0),

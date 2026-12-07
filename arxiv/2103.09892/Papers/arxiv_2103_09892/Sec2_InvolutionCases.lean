@@ -11,8 +11,10 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2103_09892.Defs
+public import PaperLib.Combinatorics.MenonDifferenceSet.Drad
+public import PaperLib.Combinatorics.MenonDifferenceSet.PresentedGroups
 
+import Papers.arxiv_2103_09892.Defs
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Group
 import Mathlib.Tactic.Ring
@@ -29,7 +31,7 @@ $p$:
 1. **Case $G_4$ (`main.tex:159-168`)**: from $z^{-1} x z = x^f$ and $f^2 \equiv -1 \pmod{p^2}$,
    $x^{z^2} = x^{-1}$, hence $(z^2)^{x^k} = x^{-2k} z^2$ and every $x^k z^2$ (and $x^{-2k} z^2$)
    has order $2$. These involutions generate $\langle x, z^2 \rangle$ of order $2p^2$ and index
-   $2$, contradicting $|H| = 2p$ and involution containment (`\label{thm1}`(iii)).
+   $2$, contradicting $|H| = 2p$ and involution containment (Theorem 1.1(iii)).
 2. **Case $G_{13}$ (`main.tex:171-177`)**: from $x^z = y^{-1}$ and $y^z = x$, one obtains
    $x^{z^2} = x^{-1}$ and $y^{z^2} = y^{-1}$, so $z^2 x^a y^b$ has order $2$ for all $a, b$. These
    involutions generate $\langle x, y, z^2 \rangle$ of order $2p^2$ and index $2$, contradicting

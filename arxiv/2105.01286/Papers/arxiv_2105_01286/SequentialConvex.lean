@@ -22,7 +22,7 @@ import TauCeti.Analysis.Convex.EffectiveDomain
 # Sequential Convex Optimization via the Convex-Concave Procedure
 
 This module formalizes Section 4 (``) of Fu, Xing, and Boyd
-(arXiv:2105.01286v1), covering the nonconvexity of the relaxed target health dynamics constraint,
+(arXiv:2105.01286v2), covering the nonconvexity of the relaxed target health dynamics constraint,
 first-order majorization of the linear-quadratic (LQ) health transition, the slack-penalized
 convex-concave procedure (CCP) subproblem, monotonic objective descent along sequential convex
 optimization trajectories, finite-step stopping termination, and the 5-structure, 20-session,

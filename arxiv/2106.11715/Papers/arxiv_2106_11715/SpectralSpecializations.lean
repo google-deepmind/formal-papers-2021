@@ -26,7 +26,7 @@ import Mathlib.Tactic
 This module formalizes the specialized spectral $K$-operators, their Laurent-polynomial tensor
 realization, and the spectral Sklyanin dressing construction from Subsection 4.1
 (`main.tex` lines 1670--1772) of Pascal Baseilhac,
-*Freidel--Maillet type presentations of $U_q(sl_2)$* (`arXiv:2106.11715v1`) under standard Lean
+*Freidel--Maillet type presentations of $U_q(sl_2)$* (`arXiv:2106.11715v2`) under standard Lean
 axioms.
 
 ## Main declarations

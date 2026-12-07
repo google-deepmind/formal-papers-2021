@@ -19,7 +19,7 @@ public import Mathlib.Logic.Relation
 Core state machines, schedule predicates, and operational definitions for the asynchronous
 simulation environment (`\cref{sec:exp_detail}`) and the parameter-server worker protocol
 (`\cref{S:efficient}`) in *Asynchronous Stochastic Optimization Robust to Arbitrary Delays*
-(`arXiv:2106.11879v1`).
+(`arXiv:2106.11879v2`).
 
 ## Main declarations
 

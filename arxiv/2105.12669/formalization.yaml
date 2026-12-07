@@ -22,6 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2105.12669"
     source_category: "arxiv"
     arxiv: "2105.12669"
+    arxiv_version: "v1"
     submitted_date: "2021-05-26"
     doi: "10.1007/s00025-021-01509-z"
     venue: "Results Math 77, 13 (2022)"

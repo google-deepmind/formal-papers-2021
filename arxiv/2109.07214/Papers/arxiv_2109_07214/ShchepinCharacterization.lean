@@ -40,7 +40,7 @@ This module proves **Theorem 1.1 (``)** of `arXiv:2109.07214`:
 
 ## Source correspondence
 
-- Specification file: `main.tex` (`arXiv:2109.07214v1`), Section 1
+- Specification file: `main.tex` (`arXiv:2109.07214v2`), Section 1
   (Theorem 1.1 `` and its deduction via Shchepin's `\cite[Theorem 1]{sc}` and
   Theorem 1.2 ``, lines 165–179).
 

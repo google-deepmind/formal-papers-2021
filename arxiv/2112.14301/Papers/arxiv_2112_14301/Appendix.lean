@@ -31,8 +31,9 @@ Diagonalizable Linear Ensemble Systems* (`arXiv:2112.14301`), under standard Lea
      `Dynamics.isUniformlyEnsembleControllable_iff_linearEquiv_norm` and the explicit complex
      Duhamel representation `motivatingExample2ComplexTrajectory_apply`.
    - Non-equivalence of the parameter-varying control field $u_0 + i\beta u_1$ to any C-ensemble
-     control field $\eta(\beta) w$, both in range-set form at $0 \in K$
-     (`not_exists_complex_control_range_motivatingExample2`) and in complex-linear actuation form
+     control field $\eta(\beta) w$, in function-space set-equality form whenever $|K| \ge 2$
+     (`not_exists_complex_control_set_motivatingExample2`), in range-set form at $0 \in K$
+     (`not_exists_complex_control_range_motivatingExample2`), and in complex-linear actuation form
      whenever $K$ contains a point $\beta \neq 1$
      (`not_exists_complex_control_field_motivatingExample2`).
 2. **Appendix Lemma A.2 in full $n$-dimensional generality**:
@@ -57,7 +58,8 @@ Diagonalizable Linear Ensemble Systems* (`arXiv:2112.14301`), under standard Lea
   `Papers.arxiv_2112_14301.motivatingExample2ComplexTrajectory_apply`,
   `Papers.arxiv_2112_14301.motivatingExample2_complex_equiv`,
   `Papers.arxiv_2112_14301.not_exists_complex_control_range_motivatingExample2`,
-  `Papers.arxiv_2112_14301.not_exists_complex_control_field_motivatingExample2`.
+  `Papers.arxiv_2112_14301.not_exists_complex_control_field_motivatingExample2`,
+  `Papers.arxiv_2112_14301.not_exists_complex_control_set_motivatingExample2`.
 * `Papers.arxiv_2112_14301.diagonalDriftMatrix`,
   `Papers.arxiv_2112_14301.branchPreimageFinite`,
   `Papers.arxiv_2112_14301.isControllable_subensemble_iff_diagonalInduced`,
@@ -68,20 +70,21 @@ Diagonalizable Linear Ensemble Systems* (`arXiv:2112.14301`), under standard Lea
 
 Corresponds to `SICON_UEC_complex_eigenvalues.tex`
 (`arXiv:2112.14301`):
-* `\label{equ: one-dim sysm}` & `\label{equ: ensemble.controllability.matrix.Li.20}`:
+* Section 2, Eqs. (2.2)–(2.3):
   `Papers.arxiv_2112_14301.forall_isControllable_diagonalInduced_one_iff_rank_eq`,
   `Papers.arxiv_2112_14301.forall_isControllable_subensemble_one_iff_rank_eq`.
-* Appendix `\label{ex: motivating example 2}`:
+* Appendix Example A.1 (Eqs. (A.1)–(A.2)):
   `Papers.arxiv_2112_14301.motivatingExample2Drift`,
   `Papers.arxiv_2112_14301.motivatingExample2Input`,
   `Papers.arxiv_2112_14301.motivatingExample2_complex_equiv`,
   `Papers.arxiv_2112_14301.not_exists_complex_control_range_motivatingExample2`,
-  `Papers.arxiv_2112_14301.not_exists_complex_control_field_motivatingExample2`.
-* Appendix `\label{lem: equivalence.to.Li20}`:
+  `Papers.arxiv_2112_14301.not_exists_complex_control_field_motivatingExample2`,
+  `Papers.arxiv_2112_14301.not_exists_complex_control_set_motivatingExample2`.
+* Appendix Lemma A.2 (Eqs. (A.3)–(A.4)):
   `Papers.arxiv_2112_14301.isControllable_subensemble_iff_diagonalInduced`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2112_14301
 
@@ -94,7 +97,7 @@ section MotivatingExample2
 /-- Drift matrix $A(\beta) = \begin{bmatrix} \alpha(\beta) & -\omega(\beta) \\
 \omega(\beta) & \alpha(\beta) \end{bmatrix}$ of the two-dimensional RC-ensemble in
 Appendix Example A.1. -/
-def motivatingExample2Drift {K : Type*} [TopologicalSpace K] (α ω : C(K, ℝ)) :
+@[expose] def motivatingExample2Drift {K : Type*} [TopologicalSpace K] (α ω : C(K, ℝ)) :
     C(K, Matrix (Fin 2) (Fin 2) ℝ) where
   toFun β := Matrix.realJordanTwoBlock (α β) (ω β)
   continuous_toFun := by
@@ -124,7 +127,7 @@ theorem motivatingExample2Drift_eq_realJordanDrift {K : Type*} [TopologicalSpace
 
 /-- Control input matrix $B(\beta) = \begin{bmatrix} 1 & 0 \\ 0 & \beta \end{bmatrix}$ of the
 two-dimensional RC-ensemble in Appendix Example A.1. -/
-def motivatingExample2Input (K : Set ℝ) : C(K, Matrix (Fin 2) (Fin 2) ℝ) where
+@[expose] def motivatingExample2Input (K : Set ℝ) : C(K, Matrix (Fin 2) (Fin 2) ℝ) where
   toFun β := Matrix.of ![![1, 0], ![0, (β : ℝ)]]
   continuous_toFun := by
     refine continuous_pi fun i ↦ continuous_pi fun j ↦ ?_
@@ -140,7 +143,7 @@ lemma motivatingExample2Input_apply (K : Set ℝ) (β : K) :
 
 /-- Canonical $\mathbb{R}$-linear isomorphism $\mathbb{R}^2 \simeq_{\mathbb{R}} \mathbb{C}$
 sending $(x_1, x_2) \mapsto x_1 + i x_2$. -/
-def complexStateEquiv : (Fin 2 → ℝ) ≃ₗ[ℝ] ℂ where
+@[expose] def complexStateEquiv : (Fin 2 → ℝ) ≃ₗ[ℝ] ℂ where
   toFun v := (v 0 : ℂ) + Complex.I * (v 1 : ℂ)
   invFun z := ![z.re, z.im]
   left_inv v := by
@@ -239,7 +242,7 @@ private lemma complexStateEquiv_exp_realJordanTwoBlock_mulVec (a w t : ℝ) (v :
 
 /-- Complexified ensemble trajectory $z(T, \beta) = x_1(T, \beta) + i x_2(T, \beta)$ of
 Appendix Example A.1 in $C(K, \mathbb{C})$. -/
-noncomputable def motivatingExample2ComplexTrajectory {K : Set ℝ} [CompactSpace K]
+@[expose] noncomputable def motivatingExample2ComplexTrajectory {K : Set ℝ} [CompactSpace K]
     (α ω : C(K, ℝ)) (z₀ : C(K, ℂ)) (u : ℝ → Fin 2 → ℝ) (T : ℝ) : C(K, ℂ) :=
   ContinuousMap.comp
     (ContinuousMap.mk complexStateEquiv
@@ -377,6 +380,52 @@ theorem not_exists_complex_control_field_motivatingExample2 {K : Set ℝ}
     zero_mul, one_mul, zero_add] at him
   exact hβne him
 
+/-- **Function-space set obstruction to C-ensemble equivalence (Appendix Example A.1)**:
+whenever $K \subseteq \mathbb{R}$ has at least two distinct elements, there is no complex control
+field $\eta : K \to \mathbb{C}$ such that the subsets
+$S_1 = \{f \in C(K, \mathbb{C}) \mid \exists u, v \in \mathbb{R},\, \forall \beta \in K,\,
+f(\beta) = u + i \beta v\}$ and
+$S_2 = \{f \in C(K, \mathbb{C}) \mid \exists w \in \mathbb{C},\, \forall \beta \in K,\,
+f(\beta) = \eta(\beta) w\}$ of $C(K, \mathbb{C})$ are equal. -/
+theorem not_exists_complex_control_set_motivatingExample2 {K : Set ℝ} (hK : K.Nontrivial) :
+    ¬ ∃ η : K → ℂ,
+      {f : C(K, ℂ) | ∃ u v : ℝ, ∀ β : K, f β = (u : ℂ) + Complex.I * (β : ℝ) * (v : ℂ)} =
+        {f : C(K, ℂ) | ∃ w : ℂ, ∀ β : K, f β = η β * w} := by
+  rintro ⟨η, hη⟩
+  obtain ⟨β₁, hβ₁, β₂, hβ₂, hne⟩ := hK
+  have hf1 : ContinuousMap.const K (1 : ℂ) ∈
+      {f : C(K, ℂ) | ∃ u v : ℝ, ∀ β : K, f β = (u : ℂ) + Complex.I * (β : ℝ) * (v : ℂ)} :=
+    ⟨1, 0, fun β ↦ by simp⟩
+  rw [hη] at hf1
+  obtain ⟨w₁, hw₁⟩ := hf1
+  have hw₁_ne : w₁ ≠ 0 := by
+    intro h0
+    have := hw₁ ⟨β₁, hβ₁⟩
+    simp [h0] at this
+  let f2 : C(K, ℂ) :=
+    ⟨fun β : K ↦ Complex.I * ((β : ℝ) : ℂ),
+      continuous_const.mul (Complex.continuous_ofReal.comp continuous_subtype_val)⟩
+  have hf2 : f2 ∈
+      {f : C(K, ℂ) | ∃ u v : ℝ, ∀ β : K, f β = (u : ℂ) + Complex.I * (β : ℝ) * (v : ℂ)} :=
+    ⟨0, 1, fun β ↦ by simp [f2]⟩
+  rw [hη] at hf2
+  obtain ⟨w₂, hw₂⟩ := hf2
+  have hval : ∀ β : K, w₁ * (Complex.I * ((β : ℝ) : ℂ)) = w₂ := by
+    intro β
+    have h1β := hw₁ β
+    have h2β := hw₂ β
+    calc
+      w₁ * (Complex.I * ((β : ℝ) : ℂ)) = w₁ * f2 β := rfl
+      _ = w₁ * (η β * w₂) := by rw [h2β]
+      _ = (η β * w₁) * w₂ := by ring
+      _ = 1 * w₂ := by rw [← h1β]; rfl
+      _ = w₂ := one_mul w₂
+  have h12 : w₁ * (Complex.I * (β₁ : ℂ)) = w₁ * (Complex.I * (β₂ : ℂ)) :=
+    (hval ⟨β₁, hβ₁⟩).trans (hval ⟨β₂, hβ₂⟩).symm
+  have h12' : (β₁ : ℂ) = (β₂ : ℂ) :=
+    mul_left_cancel₀ Complex.I_ne_zero (mul_left_cancel₀ hw₁_ne h12)
+  exact hne (Complex.ofReal_injective h12')
+
 /-- Specialization of `not_exists_complex_control_range_motivatingExample2` and
 `not_exists_complex_control_field_motivatingExample2` to $K = [0, 1]$. -/
 theorem motivatingExample2_unitInterval_obstruction :
@@ -387,6 +436,15 @@ theorem motivatingExample2_unitInterval_obstruction :
       (u : ℂ) + Complex.I * (β : ℝ) * (v : ℂ) = η β * ((u : ℂ) + Complex.I * (v : ℂ))) :=
   ⟨not_exists_complex_control_range_motivatingExample2 ⟨le_rfl, zero_le_one⟩,
    not_exists_complex_control_field_motivatingExample2 ⟨0, ⟨le_rfl, zero_le_one⟩, zero_ne_one⟩⟩
+
+/-- Specialization of `not_exists_complex_control_set_motivatingExample2` to $K = [0, 1]$. -/
+theorem not_exists_complex_control_set_motivatingExample2_unitInterval :
+    ¬ ∃ η : Icc (0 : ℝ) 1 → ℂ,
+      {f : C(Icc (0 : ℝ) 1, ℂ) |
+          ∃ u v : ℝ, ∀ β : Icc (0 : ℝ) 1, f β = (u : ℂ) + Complex.I * (β : ℝ) * (v : ℂ)} =
+        {f : C(Icc (0 : ℝ) 1, ℂ) | ∃ w : ℂ, ∀ β : Icc (0 : ℝ) 1, f β = η β * w} :=
+  not_exists_complex_control_set_motivatingExample2
+    ⟨0, ⟨le_rfl, zero_le_one⟩, 1, ⟨zero_le_one, le_rfl⟩, zero_ne_one⟩
 
 end MotivatingExample2
 
@@ -503,7 +561,7 @@ private lemma ensembleSubDrift_zero_complex_eq_diagonal {K : Type*} [Topological
 
 /-- Input matrix $B(\beta) \in M_{(n + 2 \cdot 0) \times m}(\mathbb{R})$ associated with
 $b_1, \dots, b_n \in C(K, \mathbb{R}^m)$. -/
-def diagonalDriftMatrix {K : Type*} [TopologicalSpace K] {n : ℕ} {m : Type*}
+@[expose] def diagonalDriftMatrix {K : Type*} [TopologicalSpace K] {n : ℕ} {m : Type*}
     (b : Fin n → C(K, m → ℝ)) : C(K, Matrix (Fin (n + 2 * 0)) m ℝ) where
   toFun β := Matrix.of fun i k ↦ b (i.cast (Nat.add_zero n)) β k
   continuous_toFun := by

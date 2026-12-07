@@ -24,7 +24,7 @@ import Mathlib.MeasureTheory.Integral.Pi
 /-!
 # The Isogeometric Finite Cell Method, THB-Spline Spaces, and Octree Quadrature
 
-Formalization of Section 4 (`\label{sec:fcm}`) of Divi, Verhoosel, Auricchio, Reali, and van
+Formalization of Section 4 of Divi, Verhoosel, Auricchio, Reali, and van
 Brummelen, *Topology-preserving Scan-based Immersed Isogeometric Analysis* (`arXiv:2106.12347`):
 1. Ambient, background, interior-trimmed, and boundary meshes (`backgroundMesh`, `cutCells`,
    `activeCutCells`, `interiorBackgroundCells`, `interiorTrimmedMesh`, `boundaryTrimmedMesh`).
@@ -69,15 +69,15 @@ Brummelen, *Topology-preserving Scan-based Immersed Isogeometric Analysis* (`arX
 
 ## Source correspondence
 
-- `chapters/immersogeometric_formulation.tex` (`\label{sec:fcm}`):
-  Eqs. (32)–(40) and paragraph `\label{sec:integration}`.
+- `chapters/immersogeometric_formulation.tex`, Section 4:
+  Eqs. (32)–(40) and octree numerical integration.
 
 ## Formalization notes
 
 None.
 -/
 
-@[expose] public section
+public section
 namespace Papers.arxiv_2106_12347.ImmersedFiniteCell
 open Finset MeasureTheory Set
 open scoped BigOperators InnerProductSpace
@@ -89,7 +89,7 @@ variable {d : ℕ} {ιA : Type*}
 
 /-- Background mesh $\{K \in \mathcal{T}_{\mathcal{A}}^h \mid (K \cap \Omega).\mathrm{Nonempty}\}$.
 -/
-noncomputable def backgroundMesh (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
+@[expose] noncomputable def backgroundMesh (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
     (T_A : Finset ιA) (Ω : Set (EuclideanSpace ℝ (Fin d))) : Finset ιA :=
   T_A.filter fun K ↦ (cell K ∩ Ω).Nonempty
 theorem backgroundMesh_def (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
@@ -100,7 +100,7 @@ theorem backgroundMesh_def (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
     K ∈ backgroundMesh cell T_A Ω ↔ K ∈ T_A ∧ (cell K ∩ Ω).Nonempty := by simp [backgroundMesh]
 
 /-- Ambient cells intersecting `frontier Ω`. -/
-noncomputable def cutCells (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
+@[expose] noncomputable def cutCells (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
     (T_A : Finset ιA) (Ω : Set (EuclideanSpace ℝ (Fin d))) : Finset ιA :=
   T_A.filter fun K ↦ (cell K ∩ frontier Ω).Nonempty
 theorem cutCells_def (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
@@ -111,7 +111,7 @@ theorem cutCells_def (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
     K ∈ cutCells cell T_A Ω ↔ K ∈ T_A ∧ (cell K ∩ frontier Ω).Nonempty := by simp [cutCells]
 
 /-- Active cut cells in `backgroundMesh` intersecting `frontier Ω`. -/
-noncomputable def activeCutCells (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
+@[expose] noncomputable def activeCutCells (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
     (T_A : Finset ιA) (Ω : Set (EuclideanSpace ℝ (Fin d))) : Finset ιA :=
   (backgroundMesh cell T_A Ω).filter fun K ↦ (cell K ∩ frontier Ω).Nonempty
 theorem activeCutCells_def (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
@@ -120,7 +120,7 @@ theorem activeCutCells_def (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
       (backgroundMesh cell T_A Ω).filter fun K ↦ (cell K ∩ frontier Ω).Nonempty := rfl
 
 /-- Background cells disjoint from `frontier Ω`. -/
-noncomputable def interiorBackgroundCells (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
+@[expose] noncomputable def interiorBackgroundCells (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
     (T_A : Finset ιA) (Ω : Set (EuclideanSpace ℝ (Fin d))) : Finset ιA :=
   (backgroundMesh cell T_A Ω).filter fun K ↦ ¬ (cell K ∩ frontier Ω).Nonempty
 theorem interiorBackgroundCells_def (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
@@ -129,7 +129,7 @@ theorem interiorBackgroundCells_def (cell : ιA → Set (EuclideanSpace ℝ (Fin
       (backgroundMesh cell T_A Ω).filter fun K ↦ ¬ (cell K ∩ frontier Ω).Nonempty := rfl
 
 /-- Interior trimmed mesh $\{K \cap \Omega \mid K \in \mathcal{T}_{\mathcal{A}}^h\}$. -/
-noncomputable def interiorTrimmedMesh (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
+@[expose] noncomputable def interiorTrimmedMesh (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
     (T_A : Finset ιA) (Ω : Set (EuclideanSpace ℝ (Fin d))) :
     Finset (Set (EuclideanSpace ℝ (Fin d))) := T_A.image fun K ↦ cell K ∩ Ω
 theorem interiorTrimmedMesh_def (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
@@ -140,7 +140,7 @@ theorem interiorTrimmedMesh_def (cell : ιA → Set (EuclideanSpace ℝ (Fin d))
     S ∈ interiorTrimmedMesh cell T_A Ω ↔ ∃ K ∈ T_A, cell K ∩ Ω = S := by simp [interiorTrimmedMesh]
 
 /-- Boundary trimmed mesh $\{K \cap \partial\Omega \mid K \in \mathcal{T}_{\mathcal{A}}^h\}$. -/
-noncomputable def boundaryTrimmedMesh (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
+@[expose] noncomputable def boundaryTrimmedMesh (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
     (T_A : Finset ιA) (Ω : Set (EuclideanSpace ℝ (Fin d))) :
     Finset (Set (EuclideanSpace ℝ (Fin d))) := T_A.image fun K ↦ cell K ∩ frontier Ω
 theorem boundaryTrimmedMesh_def (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
@@ -270,7 +270,7 @@ attribute [local instance 10] Classical.propDecidable
 variable {d : ℕ} {ιA : Type*}
 
 /-- Interface facet $\partial K \cap \partial K'$ of a pair of ambient cells `p = (K, K')`. -/
-def facetSetOfPair (cell : ιA → Set (EuclideanSpace ℝ (Fin d))) (p : ιA × ιA) :
+@[expose] def facetSetOfPair (cell : ιA → Set (EuclideanSpace ℝ (Fin d))) (p : ιA × ιA) :
     Set (EuclideanSpace ℝ (Fin d)) := frontier (cell p.1) ∩ frontier (cell p.2)
 theorem facetSetOfPair_def (cell : ιA → Set (EuclideanSpace ℝ (Fin d))) (p : ιA × ιA) :
     facetSetOfPair cell p = frontier (cell p.1) ∩ frontier (cell p.2) := rfl
@@ -280,7 +280,7 @@ theorem facetSetOfPair_def (cell : ιA → Set (EuclideanSpace ℝ (Fin d))) (p 
 
 /-- Skeleton facet pairs $\{(K, K') \in \mathcal{T}^h \times \mathcal{T}^h \mid K \neq K' \land
 (\partial K \cap \partial K').\mathrm{Nonempty}\}$. -/
-noncomputable def skeletonFacetPairs (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
+@[expose] noncomputable def skeletonFacetPairs (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
     (T_A : Finset ιA) (Ω : Set (EuclideanSpace ℝ (Fin d))) : Finset (ιA × ιA) :=
   (backgroundMesh cell T_A Ω ×ˢ backgroundMesh cell T_A Ω).filter fun p ↦
     p.1 ≠ p.2 ∧ (facetSetOfPair cell p).Nonempty
@@ -296,7 +296,7 @@ theorem skeletonFacetPairs_def (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
   simp [skeletonFacetPairs, Finset.mem_product, and_assoc]
 
 /-- Ghost facet pairs: skeleton facet pairs `(K, K')` with `(cell K ∩ frontier Ω).Nonempty`. -/
-noncomputable def ghostFacetPairs (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
+@[expose] noncomputable def ghostFacetPairs (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
     (T_A : Finset ιA) (Ω : Set (EuclideanSpace ℝ (Fin d))) : Finset (ιA × ιA) :=
   (skeletonFacetPairs cell T_A Ω).filter fun p ↦ (cell p.1 ∩ frontier Ω).Nonempty
 theorem ghostFacetPairs_def (cell : ιA → Set (EuclideanSpace ℝ (Fin d)))
@@ -409,7 +409,7 @@ variable {d : ℕ}
 
 /-- Ambient THB-spline space $S_{\alpha}^{\mathbf{p}}(\mathcal{A})$ spanned by `BSpline.truncBasis`.
 -/
-noncomputable def thbAmbientSpan (Ω_thb : ℕ → Set (EuclideanSpace ℝ (Fin d)))
+@[expose] noncomputable def thbAmbientSpan (Ω_thb : ℕ → Set (EuclideanSpace ℝ (Fin d)))
     (k₀ : Fin d → ℕ → ℝ) (p m₀ : Fin d → ℕ) (L : ℕ) :
     Submodule ℝ (EuclideanSpace ℝ (Fin d) → ℝ) :=
   Submodule.span ℝ (Set.range fun s : BSpline.THBIndex Ω_thb k₀ p m₀ L ↦
@@ -559,7 +559,7 @@ theorem exists_coordPolySubmodule_deg_eqOn_meshElement
   exists_coordPolySubmodule_eqOn_meshElement_of_mem_thbAmbientSpan hk₀ L e hf
 
 /-- Restricted space $W^h = V^h = \{N|_{\Omega} \mid N \in W_{\mathcal{A}}\}$ on `Ω`. -/
-def restrictedSplineSubmodule (W_A : Submodule ℝ (EuclideanSpace ℝ (Fin d) → ℝ))
+@[expose] def restrictedSplineSubmodule (W_A : Submodule ℝ (EuclideanSpace ℝ (Fin d) → ℝ))
     (Ω : Set (EuclideanSpace ℝ (Fin d))) : Submodule ℝ (Ω → ℝ) :=
   W_A.map (LinearMap.funLeft ℝ ℝ Subtype.val)
 theorem restrictedSplineSubmodule_def (W_A : Submodule ℝ (EuclideanSpace ℝ (Fin d) → ℝ))
@@ -584,7 +584,7 @@ theorem finrank_restrictedSplineSubmodule_le
   Submodule.finrank_map_le _ _
 
 /-- Restricted THB-spline finite element space $W^h = V^h$ over `Ω`. -/
-noncomputable def thbRestrictedSubmodule (Ω_thb : ℕ → Set (EuclideanSpace ℝ (Fin d)))
+@[expose] noncomputable def thbRestrictedSubmodule (Ω_thb : ℕ → Set (EuclideanSpace ℝ (Fin d)))
     (k₀ : Fin d → ℕ → ℝ) (p m₀ : Fin d → ℕ) (L : ℕ)
     (Ω : Set (EuclideanSpace ℝ (Fin d))) : Submodule ℝ (Ω → ℝ) :=
   restrictedSplineSubmodule (thbAmbientSpan Ω_thb k₀ p m₀ L) Ω
@@ -746,11 +746,13 @@ section OctreeQuadrature
 variable {d : ℕ}
 
 /-- Lower corner coordinate of the `idx`-th dyadic octree subbox of `[a, b]` along axis `i`. -/
+@[expose]
 noncomputable def octreeLo (a b : Fin d → ℝ) (ρ : ℕ) (idx : Fin d → Fin (2 ^ ρ)) (i : Fin d) :
     ℝ := a i + ((idx i).val : ℝ) * ((b i - a i) / (2 : ℝ) ^ ρ)
 theorem octreeLo_def (a b : Fin d → ℝ) (ρ : ℕ) (idx : Fin d → Fin (2 ^ ρ)) (i : Fin d) :
     octreeLo a b ρ idx i = a i + ((idx i).val : ℝ) * ((b i - a i) / (2 : ℝ) ^ ρ) := rfl
 /-- Upper corner coordinate of the `idx`-th dyadic octree subbox of `[a, b]` along axis `i`. -/
+@[expose]
 noncomputable def octreeHi (a b : Fin d → ℝ) (ρ : ℕ) (idx : Fin d → Fin (2 ^ ρ)) (i : Fin d) :
     ℝ := a i + (((idx i).val + 1 : ℕ) : ℝ) * ((b i - a i) / (2 : ℝ) ^ ρ)
 theorem octreeHi_def (a b : Fin d → ℝ) (ρ : ℕ) (idx : Fin d → Fin (2 ^ ρ)) (i : Fin d) :
@@ -768,7 +770,7 @@ theorem octreeLo_le_octreeHi {a b : Fin d → ℝ} (hab : ∀ i, a i ≤ b i) (�
   exact div_nonneg (sub_nonneg.mpr (hab i)) (by positivity)
 
 /-- Closed `2^(-ρ)` dyadic octree subbox of `[a, b]`. -/
-noncomputable def octreeSubbox (a b : Fin d → ℝ) (ρ : ℕ) (idx : Fin d → Fin (2 ^ ρ)) :
+@[expose] noncomputable def octreeSubbox (a b : Fin d → ℝ) (ρ : ℕ) (idx : Fin d → Fin (2 ^ ρ)) :
     Set (EuclideanSpace ℝ (Fin d)) := BSpline.closedBox (octreeLo a b ρ idx) (octreeHi a b ρ idx)
 theorem octreeSubbox_def (a b : Fin d → ℝ) (ρ : ℕ) (idx : Fin d → Fin (2 ^ ρ)) :
     octreeSubbox a b ρ idx = BSpline.closedBox (octreeLo a b ρ idx) (octreeHi a b ρ idx) := rfl
@@ -777,7 +779,7 @@ theorem octreeSubbox_def (a b : Fin d → ℝ) (ρ : ℕ) (idx : Fin d → Fin (
     x ∈ octreeSubbox a b ρ idx ↔ ∀ i, octreeLo a b ρ idx i ≤ x i ∧ x i ≤ octreeHi a b ρ idx i :=
   BSpline.mem_closedBox
 /-- Open `2^(-ρ)` dyadic octree subbox of `(a, b)`. -/
-noncomputable def octreeOpenSubbox (a b : Fin d → ℝ) (ρ : ℕ) (idx : Fin d → Fin (2 ^ ρ)) :
+@[expose] noncomputable def octreeOpenSubbox (a b : Fin d → ℝ) (ρ : ℕ) (idx : Fin d → Fin (2 ^ ρ)) :
     Set (EuclideanSpace ℝ (Fin d)) := BSpline.openBox (octreeLo a b ρ idx) (octreeHi a b ρ idx)
 theorem octreeOpenSubbox_def (a b : Fin d → ℝ) (ρ : ℕ) (idx : Fin d → Fin (2 ^ ρ)) :
     octreeOpenSubbox a b ρ idx = BSpline.openBox (octreeLo a b ρ idx) (octreeHi a b ρ idx) := rfl
@@ -900,21 +902,21 @@ theorem sum_volume_octreeOpenSubbox_eq {a b : Fin d → ℝ} (hab : ∀ i, a i �
     (volume_closedBox_and_openBox hab).2]
 
 /-- Interior octree subcell predicate `0 < f x - gCrit` on `octreeSubbox a b ρ idx`. -/
-def IsInteriorOctreeCell (f : EuclideanSpace ℝ (Fin d) → ℝ) (gCrit : ℝ)
+@[expose] def IsInteriorOctreeCell (f : EuclideanSpace ℝ (Fin d) → ℝ) (gCrit : ℝ)
     (a b : Fin d → ℝ) (ρ : ℕ) (idx : Fin d → Fin (2 ^ ρ)) : Prop :=
   ∀ x ∈ octreeSubbox a b ρ idx, 0 < f x - gCrit
 theorem isInteriorOctreeCell_def (f : EuclideanSpace ℝ (Fin d) → ℝ) (gCrit : ℝ)
     (a b : Fin d → ℝ) (ρ : ℕ) (idx : Fin d → Fin (2 ^ ρ)) :
     IsInteriorOctreeCell f gCrit a b ρ idx = ∀ x ∈ octreeSubbox a b ρ idx, 0 < f x - gCrit := rfl
 /-- Exterior octree subcell predicate `f x - gCrit < 0` on `octreeSubbox a b ρ idx`. -/
-def IsExteriorOctreeCell (f : EuclideanSpace ℝ (Fin d) → ℝ) (gCrit : ℝ)
+@[expose] def IsExteriorOctreeCell (f : EuclideanSpace ℝ (Fin d) → ℝ) (gCrit : ℝ)
     (a b : Fin d → ℝ) (ρ : ℕ) (idx : Fin d → Fin (2 ^ ρ)) : Prop :=
   ∀ x ∈ octreeSubbox a b ρ idx, f x - gCrit < 0
 theorem isExteriorOctreeCell_def (f : EuclideanSpace ℝ (Fin d) → ℝ) (gCrit : ℝ)
     (a b : Fin d → ℝ) (ρ : ℕ) (idx : Fin d → Fin (2 ^ ρ)) :
     IsExteriorOctreeCell f gCrit a b ρ idx = ∀ x ∈ octreeSubbox a b ρ idx, f x - gCrit < 0 := rfl
 /-- Cut octree subcell predicate: neither strictly interior nor strictly exterior. -/
-def IsCutOctreeCell (f : EuclideanSpace ℝ (Fin d) → ℝ) (gCrit : ℝ)
+@[expose] def IsCutOctreeCell (f : EuclideanSpace ℝ (Fin d) → ℝ) (gCrit : ℝ)
     (a b : Fin d → ℝ) (ρ : ℕ) (idx : Fin d → Fin (2 ^ ρ)) : Prop :=
   ¬ IsInteriorOctreeCell f gCrit a b ρ idx ∧ ¬ IsExteriorOctreeCell f gCrit a b ρ idx
 theorem isCutOctreeCell_def (f : EuclideanSpace ℝ (Fin d) → ℝ) (gCrit : ℝ)
@@ -1006,7 +1008,7 @@ theorem isInteriorOctreeCell_quasiInterp_of_gt {dims : Fin d → ℕ} {Δ : Fin 
 
 /-- Decreasing error-informed octree quadrature order schedule from `kMax` at `ρ = 1` down to
 `0` at `ρ ≥ ρMax`. -/
-def octreeQuadOrder (kMax ρMax ρ : ℕ) : ℕ :=
+@[expose] def octreeQuadOrder (kMax ρMax ρ : ℕ) : ℕ :=
   if ρMax ≤ 1 then 0 else kMax * (ρMax - max 1 ρ) / (ρMax - 1)
 theorem octreeQuadOrder_def (kMax ρMax ρ : ℕ) :
     octreeQuadOrder kMax ρMax ρ =
@@ -1034,7 +1036,7 @@ theorem octreeQuadOrder_eq_zero_of_le (kMax : ℕ) {ρMax ρ : ℕ} (hρ : ρMax
       Nat.zero_div]
 
 /-- Unit-interval Gauss–Legendre quadrature rule assigned to octree depth `ρ`. -/
-noncomputable def octreeGaussLegendreRule (kMax ρMax ρ : ℕ) :
+@[expose] noncomputable def octreeGaussLegendreRule (kMax ρMax ρ : ℕ) :
     Quadrature.UnitRule (octreeQuadOrder kMax ρMax ρ + 1) :=
   Quadrature.gaussLegendreUnitRule (octreeQuadOrder kMax ρMax ρ)
 theorem octreeGaussLegendreRule_def (kMax ρMax ρ : ℕ) :
@@ -1074,7 +1076,7 @@ theorem evalInterval_octreeGaussLegendreRule_finest (kMax : ℕ) {ρMax ρ : ℕ
   evalInterval_gaussLegendreUnitRule_of_eq_zero (octreeQuadOrder_eq_zero_of_le kMax hρ) t₀ dt f
 
 /-- Composite midpoint quadrature sum over the `2^ρMax` finest-level octree subintervals. -/
-noncomputable def octreeMidpointSum (f : ℝ → ℝ) (a b : ℝ) (ρMax : ℕ) : ℝ :=
+@[expose] noncomputable def octreeMidpointSum (f : ℝ → ℝ) (a b : ℝ) (ρMax : ℕ) : ℝ :=
   PaperLib.Quadrature.compositeMidpointSum f a b (2 ^ ρMax)
 theorem octreeMidpointSum_def (f : ℝ → ℝ) (a b : ℝ) (ρMax : ℕ) :
     octreeMidpointSum f a b ρMax = PaperLib.Quadrature.compositeMidpointSum f a b (2 ^ ρMax) := rfl

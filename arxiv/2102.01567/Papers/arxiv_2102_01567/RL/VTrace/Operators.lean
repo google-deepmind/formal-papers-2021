@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zaiwei Chen, Siva Theja Maguluri, Sanjay
    Shakkottai, Karthikeyan Shanmugam, "A Lyapunov Theory for Finite-Sample Guarantees of
-   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v1),
+   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v4),
    https://arxiv.org/abs/2102.01567. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -12,7 +12,7 @@ module
 public import Papers.arxiv_2102_01567.MarkovianSA.StepSizes
 public import Papers.arxiv_2102_01567.RL.MDP
 /-! # Off-Policy Prediction: V-Trace Operators, Mixing, and Contraction
-Formalization of V-trace operators and Proposition 3.2 (`arXiv:2102.01567v1`, Section 3.2 and
+Formalization of V-trace operators and Proposition 3.2 (`arXiv:2102.01567v4`, Section 3.2 and
 Appendix C.1):
 1. Truncated importance-sampling ratios (`vTraceC`, `vTraceRho`), discount sum `vTraceEta`,
    sample-path recursion `vTraceIterate`, operator `vTraceOp`, and `vTraceIterate_eq_saIterate`.

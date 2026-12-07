@@ -1,26 +1,28 @@
-# Explicit Formula for the $n$-th Derivative of a Quotient (`arXiv:2104.07024v1`)
+# Explicit Formula for the $n$-th Derivative of a Quotient (`arXiv:2104.07024v4`)
 
-Lean 4 formalization of Roudy El Haddad, *Explicit Formula for the $n$-th Derivative of a Quotient* (`arXiv:2104.07024v1`).
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Roudy El Haddad, *Explicit Formula for the $n$-th Derivative of a Quotient* (`arXiv:2104.07024v4`).
 
 ## Formalization Notes
 
-# Source Statement Discrepancies (`arXiv:2104.07024v1`)
+# Source Statement Discrepancies (`arXiv:2104.07024v4`)
 
-This document records mathematical statement discrepancies identified while formalizing Roudy El Haddad, *Explicit Formula for the $n$-th Derivative of a Quotient* (`arXiv:2104.07024v1`, `DerivativeOfAQuotient.tex`).
+This document records mathematical statement discrepancies identified while formalizing Roudy El Haddad, *Explicit Formula for the $n$-th Derivative of a Quotient* (`arXiv:2104.07024v4`, `DerivativeOfAQuotient.tex`).
 
 ## Source & Attribution
 
 - **Title**: *Explicit Formula for the $n$-th Derivative of a Quotient*
 - **Author**: Roudy El Haddad (Université La Sagesse, Faculté de génie, Polytech)
 - **Copyright**: Copyright © 2021 Roudy El Haddad, retained under the Creative Commons Attribution 4.0 International license.
-- **Source**: https://arxiv.org/abs/2104.07024 (`arXiv:2104.07024v1`, submitted 13 April 2021); published in *Open Journal of Mathematical Analysis*, Vol. 6 (2022), Issue 2, pp. 120–129, DOI: [`10.30538/psrp-oma2022.0117`](https://doi.org/10.30538/psrp-oma2022.0117).
+- **Source**: https://arxiv.org/abs/2104.07024 (`arXiv:2104.07024v4`, submitted 13 April 2021); published in *Open Journal of Mathematical Analysis*, Vol. 6 (2022), Issue 2, pp. 120–129, DOI: [`10.30538/psrp-oma2022.0117`](https://doi.org/10.30538/psrp-oma2022.0117).
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`), https://creativecommons.org/licenses/by/4.0/ (legal code: https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Disclaimer of Warranties**: The source paper is provided without warranties or conditions of any kind, as set forth in Section 5 (Disclaimer of Warranties and Limitation of Liability) of Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: The Lean 4 modules (`Papers/arxiv_2104_07024.lean` and `Papers/arxiv_2104_07024/*.lean`), together with this `README.md`, constitute an AI-generated formalization adapted from `arXiv:2104.07024v1`, translating and formalizing the paper's definitions, statements, and proofs in Lean 4. No endorsement by, or affiliation with, the original author or copyright holder is implied.
 
 ## Scope & Mathematical Modeling
 
-Every definition, lemma, proposition, theorem, corollary, and remark identity in the compiled source of `arXiv:2104.07024v1` (Sections 1–4) is formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with all paper declarations isolated inside `namespace Papers.arxiv_2104_07024`.
+Every definition, lemma, proposition, theorem, corollary, and remark identity in the compiled source of `arXiv:2104.07024v4` (Sections 1–4) is formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with all paper declarations isolated inside `namespace Papers.arxiv_2104_07024`.
 
 Key mathematical modeling features:
 
@@ -33,7 +35,7 @@ Key mathematical modeling features:
 
 All paper declarations below reside in `namespace Papers.arxiv_2104_07024`.
 
-| Paper section (`arXiv:2104.07024v1`) | Module | Highlighted declarations |
+| Paper section (`arXiv:2104.07024v4`) | Module | Highlighted declarations |
 |:--- |:--- |:--- |
 | Prerequisite calculus & Xenophontos's recurrence (Section 2, proof lines 186–191) | `PaperLib/Analysis/Calculus/IteratedDifferentiable.lean` | `IteratedDifferentiableAt`, `IteratedDifferentiable`, `iteratedDeriv_mul_of_iteratedDifferentiableAt`, `iteratedDeriv_finset_prod_of_iteratedDifferentiableAt`, `iteratedDeriv_div_eq_recurrence`, `iteratedDeriv_inv_eq_recurrence` |
 | Section 2 & Section 4: Partition multiplicities, Lemma 2.1, Proposition 2.2, Eqs. (1)–(3) & (7)–(9) | `Papers/arxiv_2104_07024/PartitionMultinomial.lean` | `Papers.arxiv_2104_07024.equivMultiplicityTuple`, `Papers.arxiv_2104_07024.partCountMultinomial`, `Papers.arxiv_2104_07024.shiftedMultinomial`, `Papers.arxiv_2104_07024.sum_range_shiftedMultinomial_eq_partCountMultinomial`, `Papers.arxiv_2104_07024.sum_piAntidiag_le_multinomial`, `Papers.arxiv_2104_07024.sum_sub_partition_eq_sum_shiftedMultinomial`, `Papers.arxiv_2104_07024.coeffC`, `Papers.arxiv_2104_07024.coeffP`, `Papers.arxiv_2104_07024.coeffQ` |
@@ -44,7 +46,7 @@ All paper declarations below reside in `namespace Papers.arxiv_2104_07024`.
 
 ## 1. Extraneous Factorial in the First Formula of Proposition 4.5
 
-- **Location in `arXiv:2104.07024v1`**: Section 4.2 (*Special $n$-th derivatives*), Proposition 4.5, first displayed equation (`DerivativeOfAQuotient.tex`, line 555) and proof step (`DerivativeOfAQuotient.tex`, line 584).
+- **Location in `arXiv:2104.07024v4`**: Section 4.2 (*Special $n$-th derivatives*), Proposition 4.5, first displayed equation (`DerivativeOfAQuotient.tex`, line 555) and proof step (`DerivativeOfAQuotient.tex`, line 584).
 - **Source statement**: Proposition 4.5 states two expressions for the $n$-th derivative of $\ln v(x)$:
   $$(\ln v)^{(n)} = n! \sum_{\sum i y_{k,i} = n} \binom{\sum y_{k,i}}{y_{k,1}, \ldots, y_{k,n}} \frac{(-1)^{\sum y_{k,i} - 1}}{(\sum y_{k,i})!\, v^{\sum y_{k,i}}} \prod_{i=1}^{n} \left[\frac{v^{(i)}}{i!}\right]^{y_{k,i}}$$
   and

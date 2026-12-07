@@ -1,5 +1,7 @@
 # Generalized Grassmann Algebras and Applications to Stochastic Processes (`arXiv:2103.11449`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Daniel Alpay, Paula Cerejeiras, and Uwe Kähler,
 *Generalized Grassmann algebras and applications to stochastic processes*
 (`arXiv:2103.11449`, DOI `10.1002/mma.7781`, compiled source
@@ -59,7 +61,7 @@ lake exe axioms --module 'Papers.arxiv_2103_11449'
 - **Title**: *Generalized Grassmann algebras and applications to stochastic processes*
 - **Author(s)**: Daniel Alpay, Paula Cerejeiras, Uwe Kähler
 - **Copyright**: Copyright © 2021 Daniel Alpay, Paula Cerejeiras, Uwe Kähler (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.11449 (`arXiv:2103.11449`); DOI: https://doi.org/10.1002/mma.7781; Wiley Mathematics (CPAM / Math. Nachr. / RSA / J. Graph Theory) (Rank #150)
+- **Source**: https://arxiv.org/abs/2103.11449 (`arXiv:2103.11449v1`); DOI: https://doi.org/10.1002/mma.7781; Wiley Mathematics (CPAM / Math. Nachr. / RSA / J. Graph Theory) (Rank #150)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

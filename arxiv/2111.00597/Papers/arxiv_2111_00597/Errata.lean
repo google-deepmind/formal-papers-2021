@@ -10,16 +10,17 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
+public import Papers.arxiv_2111_00597.AdaptiveRbMpc
 public import Papers.arxiv_2111_00597.CostErrorBounds
 public import Papers.arxiv_2111_00597.TimeVaryingOcp
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
-/-! # Genuine-Carrier Counterexamples for Statement Discrepancies in `arXiv:2111.00597v1`
-Explicit non-degenerate counterexamples on genuine Hilbert and function-space carriers for all
-three discrepancies in `README.md#formalization-notes` (`arXiv:2111.00597v1`), proved under
-standard Lean axioms. -/
+/-! # Genuine-Carrier Counterexamples for Statement Discrepancies in `arXiv:2111.00597v2`
+Explicit non-degenerate counterexamples on genuine Hilbert and function-space carriers for the
+statement discrepancies and horizon-switching compatibility requirement in
+`README.md#formalization-notes` (`arXiv:2111.00597v2`), proved under standard Lean axioms. -/
 
 public section
 noncomputable section
@@ -79,17 +80,19 @@ variable {Y H H_D : Type*} {m K : ℕ} [NormedAddCommGroup Y] [InnerProductSpace
   [CompleteSpace Y] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   [NormedAddCommGroup H_D] [InnerProductSpace ℝ H_D]
 
-/-- Literal optimal adjoint estimator (`eq:Delta_AdjPredictError0`, line 723, weight `σ₂² / 2`). -/
+/-- Literal optimal adjoint estimator (`eq:Delta_AdjPredictError0`, eq. (56), line 774,
+weight `σ₂² / 2`). -/
 def paperDeltaOptAdjoint (S : ParabolicOcp Y H H_D m) (y₀ : Y) (y_d : Fin K → Y)
     (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y) (u_N : Fin K → EuclideanSpace ℝ (Fin m))
     (k : Fin K) : ℝ :=
   let hK : 0 < K := Nat.lt_of_le_of_lt (Nat.zero_le _) k.isLt
   Real.sqrt ((2 * S.τ / S.αLB) *
       ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j), ‖S.adjointResidual y_d y_N p_N j‖ ^ 2 +
-    (2 * S.C_D ^ 4 * S.σ₁ ^ 2 / S.αLB ^ 2 + S.σ₂ ^ 2 / 2) *
+    (2 * S.cD ^ 4 * S.σ₁ ^ 2 / S.αLB ^ 2 + S.σ₂ ^ 2 / 2) *
       S.deltaOptState y₀ y_d y_N p_N u_N (ParabolicOcp.lastStep hK) ^ 2)
 
-/-- Literal unconstrained DWR cost error estimator (`eq:OptCostInitErrBound_UC`, line 747). -/
+/-- Literal unconstrained DWR cost error estimator (`eq:OptCostInitErrBound_UC`, eq. (59),
+line 798). -/
 def paperDeltaOptCostUnconstrained (S : ParabolicOcp Y H H_D m) (hK : 0 < K) (y₀ : Y)
     (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
     (u_N : Fin K → EuclideanSpace ℝ (Fin m)) : ℝ :=
@@ -98,7 +101,8 @@ def paperDeltaOptCostUnconstrained (S : ParabolicOcp Y H H_D m) (hK : 0 < K) (y�
     S.deltaAdjoint y_d y_N p_N ⟨0, hK⟩ *
       S.deltaOptState y₀ y_d y_N p_N u_N (ParabolicOcp.lastStep hK))
 
-/-- Literal control-constrained DWR cost error estimator (`eq:OptCostInitErrBound_C`, line 735). -/
+/-- Literal control-constrained DWR cost error estimator (`eq:OptCostInitErrBound_C`, eq. (57),
+line 786). -/
 def paperDeltaOptCostConstrained (S : ParabolicOcp Y H H_D m) (hK : 0 < K) (y₀ : Y)
     (y_d : Fin K → Y) (u_d : Fin K → EuclideanSpace ℝ (Fin m)) (y_N : Fin (K + 1) → Y)
     (p_N : Fin K → Y) (u_N : Fin K → EuclideanSpace ℝ (Fin m)) : ℝ :=
@@ -115,7 +119,7 @@ def adjointErrataOcp :
   { embed := ContinuousLinearMap.id ℝ E2, obs := ContinuousLinearMap.id ℝ E2
     a := (ContinuousLinearMap.id ℝ E2).gelfandDual, αLB := 1, hαLB_pos := one_pos
     ha_coercive := fun v ↦ by simp, hobs_le_embed := fun _ ↦ le_rfl
-    C_D := 1, hC_D_nonneg := zero_le_one, hobs_le_C_D := fun v ↦ by simp
+    cD := 1, hC_D_nonneg := zero_le_one, hobs_le_C_D := fun v ↦ by simp
     b := fun _ ↦ (1 / 10 : ℝ) • (ContinuousLinearMap.id ℝ E2).gelfandDual errataBasis0
     τ := 1 / 10, hτ_pos := by norm_num, σ₁ := 1 / 10, hσ₁_nonneg := by norm_num
     σ₂ := 4, hσ₂_nonneg := by norm_num, lam := 1, hlam_pos := one_pos }
@@ -194,8 +198,9 @@ private lemma adjointErrata_evals :
   have hsr0 : S.stateResidual (0 : Fin 2 → E2) 0 = 0 := by
     ext k φ; fin_cases k; simp [ParabolicOcp.stateResidual_apply, ParabolicOcp.controlForm_def]
   have har0 : S.adjointResidual (0 : Fin 1 → E2) 0 0 = 0 := by
-    ext k φ; fin_cases k; have h0 : (⟨0, one_pos⟩ : Fin 1) = ParabolicOcp.lastStep one_pos := rfl
-    rw [Pi.zero_apply, h0, S.adjointResidual_apply_last one_pos]; simp [ParabolicOcp.obsInner_def]
+    ext k φ; fin_cases k
+    rw [Pi.zero_apply, Subsingleton.elim (⟨0, one_pos⟩ : Fin 1) (ParabolicOcp.lastStep one_pos),
+      S.adjointResidual_apply_last one_pos]; simp [ParabolicOcp.obsInner_def]
   have hb : S.controlDualNormSq = 1 / 100 := by
     rw [ParabolicOcp.controlDualNormSq_def, Fin.sum_univ_one]
     set f := (ContinuousLinearMap.id ℝ E2).gelfandDual errataBasis0
@@ -240,8 +245,8 @@ private lemma adjointErrata_evals :
   · rw [ParabolicOcp.costFunctional_def, Fin.sum_univ_one, controlNormSq_def, Fin.sum_univ_one]
     simp
 
-/-- **Counterexample to literal `lem:OptAdjointErrBound` (`eq:Delta_AdjPredictError0`, line 723)**:
-`paperDeltaOptAdjoint` (weight `σ₂² / 2`) strictly underestimates `⫼p* - p_N*⫼_p`. -/
+/-- **Counterexample to literal `lem:OptAdjointErrBound` (`eq:Delta_AdjPredictError0`, eq. (56),
+line 774)**: `paperDeltaOptAdjoint` (weight `σ₂² / 2`) strictly underestimates `⫼p* - p_N*⫼_p`. -/
 theorem counterexample_paperDeltaOptAdjoint :
     let t := adjointErrataOcp.optimalTriple one_pos Set.univ_nonempty isClosed_univ convex_univ
       errataBasis1 0 0
@@ -259,8 +264,9 @@ theorem counterexample_paperDeltaOptAdjoint :
     ContinuousLinearMap.id_apply, ContinuousLinearMap.gelfandDual_apply, adjointErrataTruthAdjoint,
     inner_fin2]; simp; norm_num
 
-/-- **Counterexample to literal `prop:OptCostInitErrBound` (`eq:OptCostInitErrBound_C`, line 735)**:
-on box `[-1, 1]`, `paperDeltaOptCostConstrained` underestimates `J*(y₀) - J_N*(y_{N,0})`. -/
+/-- **Counterexample to literal `prop:OptCostInitErrBound` (`eq:OptCostInitErrBound_C`, eq. (57),
+line 786)**: on box `[-1, 1]`, `paperDeltaOptCostConstrained` underestimates
+`J*(y₀) - J_N*(y_{N,0})`. -/
 theorem counterexample_paperDeltaOptCostConstrained :
     let t_N := adjointErrataOcp.reducedOptimalTriple errataSubspace isCoercive_adjointErrataOcp_mass
       one_pos nonempty_adjointErrataBox isClosed_adjointErrataBox convex_adjointErrataBox
@@ -272,9 +278,9 @@ theorem counterexample_paperDeltaOptCostConstrained :
           nonempty_adjointErrataBox isClosed_adjointErrataBox convex_adjointErrataBox
           errataBasis1 0 0 := by
   obtain ⟨ht, ht_N⟩ := adjointErrata_triples nonempty_adjointErrataBox isClosed_adjointErrataBox
-    convex_adjointErrataBox (fun _ i ↦ by fin_cases i; simp)
+    convex_adjointErrataBox
+    (by rw [adjointErrataBox, admissibleSet_def]; intro _ i; fin_cases i; simp)
   dsimp only; rw [ParabolicOcp.optimalValue_def, ParabolicOcp.reducedOptimalValue_def, ht, ht_N]
-  dsimp only
   have hrc : adjointErrataOcp.controlResidualCoeff (0 : Fin 1 → E1) 0 0 = 0 := by
     ext k i; simp [ParabolicOcp.controlResidualCoeff_apply]
   have hcn : controlNorm adjointErrataOcp.τ (0 : Fin 1 → E1) = 0 := by
@@ -284,8 +290,8 @@ theorem counterexample_paperDeltaOptCostConstrained :
     show (401 / 242 : ℝ) = Real.sqrt ((401 / 242) ^ 2) from (Real.sqrt_sq (by norm_num)).symm]
   exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
 
-/-- **Counterexample to literal `prop:OptCostInitErrBound` (`eq:OptCostInitErrBound_UC`,
-line 747)**: `paperDeltaOptCostUnconstrained` strictly underestimates `|J*(y₀) - J_N*(y_{N,0})|`. -/
+/-- **Counterexample to literal `prop:OptCostInitErrBound` (`eq:OptCostInitErrBound_UC`, eq. (59),
+line 798)**: `paperDeltaOptCostUnconstrained` strictly underestimates `|J*(y₀) - J_N*(y_{N,0})|`. -/
 theorem counterexample_paperDeltaOptCostUnconstrained :
     let t_N := adjointErrataOcp.reducedOptimalTriple errataSubspace isCoercive_adjointErrataOcp_mass
       one_pos Set.univ_nonempty isClosed_univ convex_univ errataBasis1 0 0
@@ -310,7 +316,7 @@ variable {Y H H_D : Type*} {m K : ℕ} [NormedAddCommGroup Y] [InnerProductSpace
   [CompleteSpace Y] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   [NormedAddCommGroup H_D] [InnerProductSpace ℝ H_D]
 
-/-- Time-varying adjoint residual norm `R_p` from eq. (42) (line 1141 of `rb_mpc_arxiv.tex`). -/
+/-- Time-varying adjoint residual norm `R_p` from eq. (86) (line 1242 of `rb_mpc_arxiv.tex`). -/
 def paperTvAdjointResidualNorm (T : TimeVaryingParabolicOcp Y H H_D m K) (y_d : Fin K → Y)
     (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y) : ℝ :=
   Real.sqrt (T.base.τ * ∑ k : Fin K, ‖T.tvAdjointResidual y_d y_N p_N k‖ ^ 2)
@@ -323,8 +329,8 @@ def paperTvDeltaControl (T : TimeVaryingParabolicOcp Y H H_D m K) (y₀ : Y) (y_
   let c1 := (1 / (Real.sqrt 2 * S.αLB * S.lam)) * Real.sqrt S.controlDualNormSq * Rp
   let c2 := (1 / S.lam) *
     ((2 * Real.sqrt 2 / S.αLB * Ry + (1 + Real.sqrt 2) / Real.sqrt S.αLB * R0) * Rp +
-      (S.C_D ^ 2 * S.σ₁ / S.αLB + S.σ₂ / 2) * R0 ^ 2 +
-      (S.C_D ^ 2 * S.σ₁ / S.αLB ^ 2 + S.σ₂ / (2 * S.αLB)) * Ry ^ 2)
+      (S.cD ^ 2 * S.σ₁ / S.αLB + S.σ₂ / 2) * R0 ^ 2 +
+      (S.cD ^ 2 * S.σ₁ / S.αLB ^ 2 + S.σ₂ / (2 * S.αLB)) * Ry ^ 2)
   c1 + Real.sqrt (c1 ^ 2 + c2)
 
 /-- Section 4.2 optimal adjoint estimator `\hat{Δ}_N^{p,*,k}(μ)`. -/
@@ -337,9 +343,9 @@ def paperTvDeltaOptAdjoint (T : TimeVaryingParabolicOcp Y H H_D m K) (y₀ : Y) 
     S.initErrorNorm y₀ y_N ^ 2
   Real.sqrt ((2 * S.τ / S.αLB) *
       ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j), ‖T.tvAdjointResidual y_d y_N p_N j‖ ^ 2 +
-    (2 * S.C_D ^ 4 * S.σ₁ ^ 2 / S.αLB ^ 2 + S.σ₂ ^ 2) * dStateSq)
+    (2 * S.cD ^ 4 * S.σ₁ ^ 2 / S.αLB ^ 2 + S.σ₂ ^ 2) * dStateSq)
 
-/-- Section 4.2 unconstrained cost error estimator `\hat{Δ}_N^{J,*}(y₀; μ)` (eq. (46)). -/
+/-- Section 4.2 unconstrained cost error estimator `\hat{Δ}_N^{J,*}(y₀; μ)` (eq. (89)). -/
 def paperTvDeltaOptCostUnconstrained (T : TimeVaryingParabolicOcp Y H H_D m K) (hK : 0 < K)
     (y₀ : Y) (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
     (u_N : Fin K → EuclideanSpace ℝ (Fin m)) : ℝ :=
@@ -351,7 +357,7 @@ def paperTvDeltaOptCostUnconstrained (T : TimeVaryingParabolicOcp Y H H_D m K) (
   (1 / 2) * ((S.initErrorNorm y₀ y_N + S.deltaState y_N u_N (ParabolicOcp.lastStep hK)) *
       paperTvDeltaOptAdjoint T y₀ y_d y_N p_N u_N ⟨0, hK⟩ + dAdj0 * dOptState)
 
-/-- Section 4.2 control-constrained cost error estimator `\hat{Δ}_N^{J,*}(y₀; μ)` (eq. (45)). -/
+/-- Section 4.2 control-constrained cost error estimator `\hat{Δ}_N^{J,*}(y₀; μ)` (eq. (88)). -/
 def paperTvDeltaOptCostConstrained (T : TimeVaryingParabolicOcp Y H H_D m K) (hK : 0 < K)
     (y₀ : Y) (y_d : Fin K → Y) (u_d : Fin K → EuclideanSpace ℝ (Fin m)) (y_N : Fin (K + 1) → Y)
     (p_N : Fin K → Y) (u_N : Fin K → EuclideanSpace ℝ (Fin m)) : ℝ :=
@@ -400,7 +406,8 @@ private lemma eulerShiftedForm_coercive (v : E2) : 1 * ‖v‖ ^ 2 ≤ eulerShif
   rw [norm_sq_fin2, eulerShiftedForm_eq]; nlinarith [sq_nonneg (v 0 - v 1)]
 
 /-- `eulerUntransformedForm` is non-coercive (`a(e₀ + e₁, e₀ + e₁) = -16 < 0`), while satisfying
-Gårding's inequality `1 * ‖v‖² ≤ a(v, v) + 1 * m(v, v)` (`δ = 1, α_LB = 1`, line 966). -/
+Gårding's inequality `1 * ‖v‖² ≤ a(v, v) + 1 * m(v, v)` (`δ = 1, α_LB = 1`, eq. (76),
+line 1067). -/
 theorem eulerUntransformedForm_noncoercive_and_garding :
     eulerUntransformedForm (errataBasis0 + errataBasis1) (errataBasis0 + errataBasis1) = -16 ∧
       ∀ v : EuclideanSpace ℝ (Fin 2),
@@ -560,13 +567,13 @@ def eulerTvOcp :
   { base :=
       { embed := eulerErrataEmbed, obs := ContinuousLinearMap.id ℝ E2, a := eulerShiftedForm
         αLB := 1, hαLB_pos := one_pos, ha_coercive := eulerShiftedForm_coercive
-        hobs_le_embed := norm_le_eulerErrataEmbed, C_D := 1, hC_D_nonneg := zero_le_one
+        hobs_le_embed := norm_le_eulerErrataEmbed, cD := 1, hC_D_nonneg := zero_le_one
         hobs_le_C_D := fun v ↦ by simp
         b := fun _ ↦ (ContinuousLinearMap.id ℝ E2).gelfandDual errataBasis0
         τ := 1, hτ_pos := one_pos, σ₁ := 0, hσ₁_nonneg := le_rfl
         σ₂ := 10 * Real.exp 2, hσ₂_nonneg := by positivity, lam := 1, hlam_pos := one_pos }
-    σ₁_step := fun _ ↦ 0, hσ₁_step_nonneg := fun _ ↦ le_rfl, hσ₁_step_le := fun _ ↦ le_rfl
-    lam_step := fun _ ↦ Real.exp 2, hlam_step_ge := fun _ ↦ Real.one_le_exp (by norm_num) }
+    σ₁Step := fun _ ↦ 0, hσ₁_step_nonneg := fun _ ↦ le_rfl, hσ₁_step_le := fun _ ↦ le_rfl
+    lamStep := fun _ ↦ Real.exp 2, hlam_step_ge := fun _ ↦ Real.one_le_exp (by norm_num) }
 
 /-- Coercivity of `eulerTvOcp.base.massBilin` restricted to `errataSubspace`. -/
 theorem isCoercive_eulerTvOcp_mass :
@@ -587,6 +594,7 @@ private def eulerTvExactControl : Fin 1 → E1 :=
 private lemma eulerTv_mass_add_shifted (w v : E2) :
     eulerTvOcp.base.mass w v + eulerTvOcp.base.τ * eulerTvOcp.base.a w v =
       10 * (w 0 * v 0 + w 1 * v 1) := by
+  rw [ParabolicOcp.mass_def]
   change ⟪eulerErrataEmbed w, eulerErrataEmbed v⟫_ℝ + 1 * eulerShiftedForm w v = _
   rw [eulerErrataMass_eq, eulerShiftedForm_eq]; ring
 
@@ -631,7 +639,7 @@ private lemma eulerTv_summary :
         inner_fin2]; ring
     · change eulerTvOcp.base.mass φ (eulerTvExactAdjoint 0) +
         eulerTvOcp.base.τ * eulerTvOcp.base.a φ (eulerTvExactAdjoint 0) =
-        (eulerTvOcp.base.τ * eulerTvOcp.σ₁_step 0 + eulerTvOcp.base.σ₂) *
+        (eulerTvOcp.base.τ * eulerTvOcp.σ₁Step 0 + eulerTvOcp.base.σ₂) *
           eulerTvOcp.base.obsInner (0 - eulerTvExactState 1) φ
       rw [eulerTv_mass_add_shifted]
       simp only [eulerTvOcp, ParabolicOcp.obsInner_def, ContinuousLinearMap.id_apply, zero_sub,
@@ -652,8 +660,9 @@ private lemma eulerTv_summary :
     have h := ht'.1.2 ⟨0, one_pos⟩ φ; have hτ : eulerTvOcp.base.τ = 1 := rfl; rw [hτ] at h ⊢
     linarith
   have har0 : eulerTvOcp.tvAdjointResidual 0 eulerTvExactState eulerTvExactAdjoint = 0 := by
-    ext k φ; fin_cases k; have h0 : (⟨0, one_pos⟩ : Fin 1) = ParabolicOcp.lastStep one_pos := rfl
-    rw [Pi.zero_apply, zero_apply, h0, eulerTvOcp.tvAdjointResidual_apply_last one_pos]
+    ext k φ; fin_cases k; rw [Pi.zero_apply, zero_apply,
+      Subsingleton.elim (⟨0, one_pos⟩ : Fin 1) (ParabolicOcp.lastStep one_pos),
+      eulerTvOcp.tvAdjointResidual_apply_last one_pos]
     have h := hadj_last φ; have hτ : eulerTvOcp.base.τ = 1 := rfl; rw [hτ] at h ⊢; linarith
   have hdc : paperTvDeltaControl eulerTvOcp 0 0 eulerTvExactState eulerTvExactAdjoint
       eulerTvExactControl = 0 := by
@@ -675,7 +684,7 @@ private lemma eulerTv_summary :
     simp; linear_combination (11 / 242 : ℝ) * hexp2
 
 /-- **Counterexample to Section 4.2 optimal control error bound (`prop:ExpOptControlErrBound`,
-eq. (41), line 1124)** for untransformed Backward Euler `(P)` and `(P_N)`:
+eq. (83), line 1226)** for untransformed Backward Euler `(P)` and `(P_N)`:
 `e^{δ K τ} ‖\hat{u}* - \hat{u}_N*‖_U = 0` and `e^{δ K τ} \hat{Δ}_N^{u,*} = 0`, whereas
 `‖u* - u_N*‖_U = 1888 / 3437 > 0`. -/
 theorem counterexample_section42_controlErrorBound :
@@ -701,7 +710,7 @@ theorem counterexample_section42_controlErrorBound :
     simp [controlNorm_def, controlNormSq_def]
   rw [sub_self, hdc, hc0, mul_zero]; norm_num
 
-/-- **Counterexample to Section 4.2 discrete cost identity (eq. (44), line 1149)** and state
+/-- **Counterexample to Section 4.2 discrete cost identity (eq. (87), line 1250)** and state
 non-commutation: `J(y*, u*) = 205 / 491 ≠ 1 / 22 = \hat{J}(\hat{y}*, \hat{u}*)`, and
 `k ↦ e^{-δ k τ} y*^k` does not satisfy the transformed Backward Euler state equation. -/
 theorem counterexample_section42_costIdentity :
@@ -725,7 +734,7 @@ theorem counterexample_section42_costIdentity :
     eulerUntransformedOptState, Fin.val_one, one_ne_zero, ↓reduceIte] at h1
   simp at h1
 
-/-- **Counterexample to Section 4.2 constrained cost error bound (eq. (45), line 1153)**:
+/-- **Counterexample to Section 4.2 constrained cost error bound (eq. (88), line 1257)**:
 `\hat{Δ}_N^{J,*} = 0`, whereas `J(y*, u*) - J(y_N*, u_N*) = 944 / 3437 > 0`. -/
 theorem counterexample_section42_costErrorBoundConstrained :
     let t_hat_N := eulerTvOcp.reducedTvOptimalTriple errataSubspace isCoercive_eulerTvOcp_mass
@@ -741,7 +750,7 @@ theorem counterexample_section42_costErrorBoundConstrained :
   rw [ht_N, eulerUntransformed_truth_unique_min.2.1, eulerUntransformed_reduced_unique_min.2.1]
   dsimp only; rw [hcc]; norm_num
 
-/-- **Counterexample to Section 4.2 unconstrained cost error bound (eq. (46), line 1153)**:
+/-- **Counterexample to Section 4.2 unconstrained cost error bound (eq. (89), line 1271)**:
 `\hat{Δ}_N^{J,*} = 0`, whereas `|J(y*, u*) - J(y_N*, u_N*)| = 944 / 3437 > 0`. -/
 theorem counterexample_section42_costErrorBoundUnconstrained :
     let t_hat_N := eulerTvOcp.reducedTvOptimalTriple errataSubspace isCoercive_eulerTvOcp_mass
@@ -755,7 +764,7 @@ theorem counterexample_section42_costErrorBoundUnconstrained :
 
 /-! ### 3. Discrepancy 3: Section 5.2 Welding Convection Sign vs Boundary Conditions -/
 
-/-- Literal convection–diffusion form `a(u, v; μ₁)` (`eq. (49)`, `w = [+3.65, 0]ᵀ`). -/
+/-- Literal convection–diffusion form `a(u, v; μ₁)` (eq. (99), line 1573, `w = [+3.65, 0]ᵀ`). -/
 def weldingPaperForm (μ₁ : ℝ) (u v : ℝ × ℝ → ℝ) : ℝ :=
   μ₁ * (∫ x₁ in (0 : ℝ)..5, ∫ x₂ in (0 : ℝ)..1,
     (deriv (fun s ↦ u (s, x₂)) x₁ * deriv (fun s ↦ v (s, x₂)) x₁ +
@@ -817,5 +826,673 @@ theorem counterexample_weldingPaperForm_neg :
     fun μ₁ ↦ by rw [weldingPaperForm, hdiff, hconv]; ring
   refine ⟨hformula, by rw [hformula 1]; norm_num, by rw [hformula 1]; norm_num, ?_⟩
   rintro μ₁ ⟨_, hμ_le⟩; rw [hformula μ₁]; linarith
+
+/-! ### 4. Necessity of Horizon-Switching Compatibility `hcompat` in Algorithm 3 -/
+
+private def e1One : E1 := EuclideanSpace.single 0 1
+
+@[simp] private lemma e1One_zero : e1One 0 = 1 := single_fin1_zero
+
+private lemma norm_sq_e1One : ‖e1One‖ ^ 2 = 1 := by rw [norm_sq_fin1, e1One_zero, one_pow]
+
+private lemma inner_e1 (v w : E1) : ⟪v, w⟫_ℝ = v 0 * w 0 := by
+  rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_one]
+  simp only [star_trivial]; ring
+
+/-- Non-degenerate 1D coercive `ParabolicOcp` (`dim Y = 1`, `τ = 1`, `σ₁ = 2`, `σ₂ = 0`, `λ = 1`,
+`b₀(v) = v₀`) witnessing that adaptive horizon switching without `hcompat` violates the
+trajectory suboptimality bound `ω J_∞ ≤ V₀` of Section 3.3 (`alg:Adaptive_RB_MPC`). -/
+def adaptiveErrataOcp :
+    ParabolicOcp (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))
+      (EuclideanSpace ℝ (Fin 1)) 1 where
+  embed := ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1))
+  obs := ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1))
+  a := (ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1))).gelfandDual
+  αLB := 1
+  hαLB_pos := one_pos
+  ha_coercive := fun v ↦ by simp
+  hobs_le_embed := fun _ ↦ le_rfl
+  cD := 1
+  hC_D_nonneg := zero_le_one
+  hobs_le_C_D := fun _ ↦ by simp
+  b := fun _ ↦ (ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1))).gelfandDual e1One
+  τ := 1; hτ_pos := one_pos; σ₁ := 2; hσ₁_nonneg := by norm_num
+  σ₂ := 0; hσ₂_nonneg := le_rfl; lam := 1; hlam_pos := one_pos
+
+/-- Coercivity of `adaptiveErrataOcp.massBilin` on `⊤ : Submodule ℝ (EuclideanSpace ℝ (Fin 1))`. -/
+theorem isCoercive_adaptiveErrataOcp_mass :
+    IsCoercive (adaptiveErrataOcp.massBilin.bilinearComp
+      (⊤ : Submodule ℝ (EuclideanSpace ℝ (Fin 1))).subtypeL
+      (⊤ : Submodule ℝ (EuclideanSpace ℝ (Fin 1))).subtypeL) :=
+  ⟨1, one_pos, fun v ↦ by simp [adaptiveErrataOcp, sq]⟩
+
+/-- Target trajectory `y_d(3) = 5 e₀` and `y_d(k) = 0` for `k ≠ 3`. -/
+def adaptiveErrataYd : ℕ → EuclideanSpace ℝ (Fin 1) :=
+  fun k ↦ if k = 3 then (5 : ℝ) • e1One else 0
+
+/-- Horizon sequence selected by `adaptiveHorizon (1 / 25) 2`: `K_0 = 1`, `K_1 = 2`, and
+`K_i = 1` for all `i ≥ 2`. -/
+def adaptiveErrataKSel : ℕ → ℕ := fun i ↦ if i = 1 then 2 else 1
+
+private lemma adaptiveErrataOcp_mass (v w : E1) : adaptiveErrataOcp.mass v w = ⟪v, w⟫_ℝ := by
+  simp [ParabolicOcp.mass_def, adaptiveErrataOcp]
+private lemma adaptiveErrataOcp_a (v w : E1) : adaptiveErrataOcp.a v w = ⟪v, w⟫_ℝ := by
+  simp [adaptiveErrataOcp]
+private lemma adaptiveErrataOcp_obsInner (v w : E1) :
+    adaptiveErrataOcp.obsInner v w = ⟪v, w⟫_ℝ := by
+  simp [ParabolicOcp.obsInner_def, adaptiveErrataOcp]
+private lemma adaptiveErrataOcp_controlForm (u v : E1) :
+    adaptiveErrataOcp.controlForm u v = u 0 * ⟪e1One, v⟫_ℝ := by
+  simp [ParabolicOcp.controlForm_def, adaptiveErrataOcp, mul_comm]
+
+private lemma adaptiveErrata_reduced_eq_truth {K : ℕ} (hK : 0 < K) (y₀ : E1) (y_d : Fin K → E1) :
+    let hm := isCoercive_adaptiveErrataOcp_mass
+    let t := adaptiveErrataOcp.optimalTriple hK Set.univ_nonempty isClosed_univ convex_univ
+      y₀ y_d 0
+    adaptiveErrataOcp.reducedOptimalTriple (⊤ : Submodule ℝ E1) hm hK Set.univ_nonempty
+        isClosed_univ convex_univ y₀ y_d 0 = t ∧
+      adaptiveErrataOcp.reducedOptimalValue (⊤ : Submodule ℝ E1) hm hK Set.univ_nonempty
+          isClosed_univ convex_univ y₀ y_d 0 =
+        adaptiveErrataOcp.optimalValue hK Set.univ_nonempty isClosed_univ convex_univ y₀ y_d 0 ∧
+      adaptiveErrataOcp.reducedOptimalFeedback (⊤ : Submodule ℝ E1) hm hK Set.univ_nonempty
+          isClosed_univ convex_univ y_d 0 y₀ =
+        adaptiveErrataOcp.optimalFeedback hK Set.univ_nonempty isClosed_univ convex_univ y_d 0 y₀ ∧
+      adaptiveErrataOcp.deltaOptCostUnconstrained hK y₀ y_d t.1 t.2.1 t.2.2 = 0 := by
+  intro hm t
+  have hspec := adaptiveErrataOcp.optimalTriple_spec hK Set.univ_nonempty isClosed_univ convex_univ
+    y₀ y_d 0
+  have hred : adaptiveErrataOcp.IsReducedOptimalityTriple (⊤ : Submodule ℝ E1) hK Set.univ
+      y₀ y_d 0 t.1 t.2.1 t.2.2 := by
+    refine ⟨⟨fun _ ↦ Submodule.mem_top, fun φ _ ↦ by rw [hspec.1.1], fun k φ _ ↦ hspec.1.2 k φ⟩,
+      ⟨fun _ ↦ Submodule.mem_top, fun k hk φ _ ↦ hspec.2.1.1 k hk φ,
+        fun φ _ ↦ hspec.2.1.2 φ⟩,
+      hspec.2.2⟩
+  have htrip : adaptiveErrataOcp.reducedOptimalTriple (⊤ : Submodule ℝ E1) hm hK Set.univ_nonempty
+      isClosed_univ convex_univ y₀ y_d 0 = t :=
+    (adaptiveErrataOcp.eq_reducedOptimalTriple (⊤ : Submodule ℝ E1) hm hK Set.univ_nonempty
+      isClosed_univ convex_univ hred).symm
+  have hval : adaptiveErrataOcp.reducedOptimalValue (⊤ : Submodule ℝ E1) hm hK Set.univ_nonempty
+      isClosed_univ convex_univ y₀ y_d 0 =
+      adaptiveErrataOcp.optimalValue hK Set.univ_nonempty isClosed_univ convex_univ y₀ y_d 0 := by
+    rw [ParabolicOcp.reducedOptimalValue_def, ParabolicOcp.optimalValue_def, htrip]
+  have hfb : adaptiveErrataOcp.reducedOptimalFeedback (⊤ : Submodule ℝ E1) hm hK Set.univ_nonempty
+      isClosed_univ convex_univ y_d 0 y₀ =
+      adaptiveErrataOcp.optimalFeedback hK Set.univ_nonempty isClosed_univ convex_univ
+        y_d 0 y₀ := by
+    rw [ParabolicOcp.reducedOptimalFeedback_def, ParabolicOcp.optimalFeedback_def, htrip]
+  have hinit : adaptiveErrataOcp.initErrorNorm y₀ t.1 = 0 := by
+    rw [ParabolicOcp.initErrorNorm_def, hspec.1.1, sub_self, map_zero, norm_zero]
+  have hsr : ∀ k : Fin K, adaptiveErrataOcp.stateResidual t.1 t.2.2 k = 0 := fun k ↦ by
+    ext φ; rw [ParabolicOcp.stateResidual_apply, zero_apply]
+    have hk := hspec.1.2 k φ
+    rw [show adaptiveErrataOcp.τ = 1 from rfl] at hk ⊢; linarith
+  have har : ∀ k : Fin K, adaptiveErrataOcp.adjointResidual y_d t.1 t.2.1 k = 0 := fun k ↦ by
+    ext φ; rw [zero_apply]
+    by_cases hk : k.val + 1 < K
+    · rw [ParabolicOcp.adjointResidual_apply_of_lt _ _ _ _ hk]
+      have hadj := hspec.2.1.1 k hk φ
+      rw [show adaptiveErrataOcp.τ = 1 from rfl] at hadj ⊢; linarith
+    · have hlast : k = ParabolicOcp.lastStep hK :=
+        Fin.ext (by simp [ParabolicOcp.lastStep_val]; omega)
+      rw [hlast, ParabolicOcp.adjointResidual_apply_last _ hK]
+      have hadj := hspec.2.1.2 φ
+      rw [show adaptiveErrataOcp.τ = 1 from rfl] at hadj ⊢; linarith
+  have hsrn : adaptiveErrataOcp.stateResidualNorm t.1 t.2.2 = 0 := by
+    simp [ParabolicOcp.stateResidualNorm_def, hsr]
+  have harn : adaptiveErrataOcp.adjointResidualNorm y_d t.1 t.2.1 = 0 := by
+    simp [ParabolicOcp.adjointResidualNorm_def, har]
+  have hdc : adaptiveErrataOcp.deltaControl y₀ y_d t.1 t.2.1 t.2.2 = 0 := by
+    simp [ParabolicOcp.deltaControl_def, ParabolicOcp.controlErrC1_def,
+      ParabolicOcp.controlErrC2_def, hsrn, harn, hinit]
+  have hds : adaptiveErrataOcp.deltaState t.1 t.2.2 (ParabolicOcp.lastStep hK) = 0 := by
+    simp [ParabolicOcp.deltaState_def, hsr]
+  have hda : adaptiveErrataOcp.deltaAdjoint y_d t.1 t.2.1 ⟨0, hK⟩ = 0 := by
+    simp [ParabolicOcp.deltaAdjoint_def, har]
+  have hdos : adaptiveErrataOcp.deltaOptState y₀ y_d t.1 t.2.1 t.2.2 (ParabolicOcp.lastStep hK) =
+      0 := by
+    simp [ParabolicOcp.deltaOptState_def, hsr, hdc, hinit]
+  have hdoa : adaptiveErrataOcp.deltaOptAdjoint y₀ y_d t.1 t.2.1 t.2.2 ⟨0, hK⟩ = 0 := by
+    simp [ParabolicOcp.deltaOptAdjoint_def, har, hdos]
+  have hdoc : adaptiveErrataOcp.deltaOptCostUnconstrained hK y₀ y_d t.1 t.2.1 t.2.2 = 0 := by
+    simp [ParabolicOcp.deltaOptCostUnconstrained_def, hinit, hds, hdoa, hda, hdos]
+  exact ⟨htrip, hval, hfb, hdoc⟩
+
+private lemma adaptiveErrata_stateStep (x u : ℝ) :
+    adaptiveErrataOcp.stateStep (x • e1One) (u • e1One) = ((x + u) / 2) • e1One := by
+  symm; refine adaptiveErrataOcp.eq_stateStep fun φ ↦ ?_
+  rw [adaptiveErrataOcp_mass, adaptiveErrataOcp_a, adaptiveErrataOcp_controlForm,
+    show adaptiveErrataOcp.τ = 1 from rfl]
+  simp only [one_mul, inner_sub_left, real_inner_smul_left]
+  simp_rw [inner_e1]
+  simp only [PiLp.smul_apply, smul_eq_mul, e1One_zero]; ring
+
+private lemma adaptiveErrata_k1_triple (x d₁ : ℝ) :
+    let y : Fin 2 → E1 := fun i ↦ if i.val = 0 then x • e1One else ((x + d₁) / 3) • e1One
+    let p : Fin 1 → E1 := fun _ ↦ ((2 * d₁ - x) / 3) • e1One
+    let u : Fin 1 → E1 := fun _ ↦ ((2 * d₁ - x) / 3) • e1One
+    adaptiveErrataOcp.optimalTriple one_pos Set.univ_nonempty isClosed_univ convex_univ
+        (x • e1One) (fun _ ↦ d₁ • e1One) 0 = (y, p, u) ∧
+      adaptiveErrataOcp.optimalFeedback one_pos Set.univ_nonempty isClosed_univ convex_univ
+        (fun _ ↦ d₁ • e1One) 0 (x • e1One) = ((2 * d₁ - x) / 3) • e1One ∧
+      adaptiveErrataOcp.optimalValue one_pos Set.univ_nonempty isClosed_univ convex_univ
+        (x • e1One) (fun _ ↦ d₁ • e1One) 0 = (x - 2 * d₁) ^ 2 / 6 := by
+  intro y p u
+  have ht : adaptiveErrataOcp.IsOptimalityTriple one_pos Set.univ (x • e1One) (fun _ ↦ d₁ • e1One)
+      0 y p u := by
+    refine ⟨⟨rfl, fun k φ ↦ ?_⟩, ⟨fun _ hk ↦ by simp at hk, fun φ ↦ ?_⟩,
+      ⟨Set.mem_univ _, fun ψ _ ↦ ?_⟩⟩
+    · fin_cases k
+      rw [adaptiveErrataOcp_mass, adaptiveErrataOcp_a, adaptiveErrataOcp_controlForm,
+        show adaptiveErrataOcp.τ = 1 from rfl]
+      simp only [one_mul, Fin.val_succ, Fin.val_castSucc, Nat.add_eq_zero_iff, one_ne_zero,
+        and_false, ↓reduceIte, inner_sub_left, real_inner_smul_left, y, u]
+      simp_rw [inner_e1]
+      simp only [PiLp.smul_apply, smul_eq_mul, e1One_zero]; ring
+    · rw [adaptiveErrataOcp_mass, adaptiveErrataOcp_a, adaptiveErrataOcp_obsInner,
+        show adaptiveErrataOcp.τ = 1 from rfl, show adaptiveErrataOcp.σ₁ = 2 from rfl,
+        show adaptiveErrataOcp.σ₂ = 0 from rfl]
+      simp only [Fin.val_last, Nat.one_ne_zero, ↓reduceIte, inner_sub_left, real_inner_smul_left,
+        real_inner_smul_right, y, p]
+      simp_rw [inner_e1]; simp only [e1One_zero]; ring
+    · have hadj : adaptiveErrataOcp.lam • (u - 0) - adaptiveErrataOcp.controlAdjoint p = 0 := by
+        ext k i; fin_cases k; fin_cases i
+        simp [ParabolicOcp.controlAdjoint_apply, adaptiveErrataOcp, norm_sq_e1One, u, p]
+      rw [hadj, controlInner_zero_left]
+  have htrip : adaptiveErrataOcp.optimalTriple one_pos Set.univ_nonempty isClosed_univ convex_univ
+      (x • e1One) (fun _ ↦ d₁ • e1One) 0 = (y, p, u) :=
+    (adaptiveErrataOcp.eq_optimalTriple one_pos Set.univ_nonempty isClosed_univ convex_univ ht).symm
+  have hfb : adaptiveErrataOcp.optimalFeedback one_pos Set.univ_nonempty isClosed_univ convex_univ
+      (fun _ ↦ d₁ • e1One) 0 (x • e1One) = ((2 * d₁ - x) / 3) • e1One := by
+    rw [ParabolicOcp.optimalFeedback_def, htrip]
+  have hval : adaptiveErrataOcp.optimalValue one_pos Set.univ_nonempty isClosed_univ convex_univ
+      (x • e1One) (fun _ ↦ d₁ • e1One) 0 = (x - 2 * d₁) ^ 2 / 6 := by
+    rw [ParabolicOcp.optimalValue_def, htrip, ParabolicOcp.costFunctional_def, Fin.sum_univ_one,
+      controlNormSq_def, Fin.sum_univ_one, adaptiveErrataOcp_obsInner, adaptiveErrataOcp_obsInner,
+      show adaptiveErrataOcp.τ = 1 from rfl, show adaptiveErrataOcp.σ₁ = 2 from rfl,
+      show adaptiveErrataOcp.σ₂ = 0 from rfl, show adaptiveErrataOcp.lam = 1 from rfl]
+    simp only [Fin.val_succ, Fin.val_zero, Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte,
+      Fin.val_last, Pi.sub_apply, Pi.zero_apply, sub_zero, y, u]
+    rw [← real_inner_self_eq_norm_sq]
+    simp_rw [inner_e1]
+    simp only [PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul, e1One_zero]; ring
+  exact ⟨htrip, hfb, hval⟩
+
+private lemma adaptiveErrata_k2_triple (x d₁ d₂ : ℝ) :
+    let u0 := (-7 * x + 12 * d₁ + 4 * d₂) / 19
+    let u1 := 3 * u0 + x - 2 * d₁
+    let y1 := (x + u0) / 2
+    let y2 := (y1 + u1) / 2
+    let y : Fin 3 → E1 := fun i ↦
+      if i.val = 0 then x • e1One else if i.val = 1 then y1 • e1One else y2 • e1One
+    let p : Fin 2 → E1 := fun k ↦ (if k.val = 0 then u0 else u1) • e1One
+    let u : Fin 2 → E1 := fun k ↦ (if k.val = 0 then u0 else u1) • e1One
+    let y_d : Fin 2 → E1 := fun k ↦ (if k.val = 0 then d₁ else d₂) • e1One
+    adaptiveErrataOcp.optimalTriple (by decide : 0 < 2) Set.univ_nonempty isClosed_univ convex_univ
+        (x • e1One) y_d 0 = (y, p, u) ∧
+      adaptiveErrataOcp.optimalFeedback (by decide : 0 < 2) Set.univ_nonempty isClosed_univ
+        convex_univ y_d 0 (x • e1One) = u0 • e1One ∧
+      adaptiveErrataOcp.optimalValue (by decide : 0 < 2) Set.univ_nonempty isClosed_univ convex_univ
+        (x • e1One) y_d 0 = (y1 - d₁) ^ 2 + (y2 - d₂) ^ 2 + (1 / 2) * (u0 ^ 2 + u1 ^ 2) := by
+  intro u0 u1 y1 y2 y p u y_d
+  have ht : adaptiveErrataOcp.IsOptimalityTriple (by decide : 0 < 2) Set.univ (x • e1One) y_d
+      0 y p u := by
+    refine ⟨⟨rfl, fun k φ ↦ ?_⟩, ⟨fun k hk φ ↦ ?_, fun φ ↦ ?_⟩, ⟨Set.mem_univ _, fun ψ _ ↦ ?_⟩⟩
+    · fin_cases k
+      · rw [adaptiveErrataOcp_mass, adaptiveErrataOcp_a, adaptiveErrataOcp_controlForm,
+          show adaptiveErrataOcp.τ = 1 from rfl]
+        simp only [one_mul, Fin.val_succ, Fin.val_castSucc, Nat.add_eq_zero_iff, one_ne_zero,
+          and_false, ↓reduceIte, inner_sub_left, real_inner_smul_left, y, u, y1]
+        simp_rw [inner_e1]
+        simp only [PiLp.smul_apply, smul_eq_mul, e1One_zero]; ring
+      · rw [adaptiveErrataOcp_mass, adaptiveErrataOcp_a, adaptiveErrataOcp_controlForm,
+          show adaptiveErrataOcp.τ = 1 from rfl]
+        simp only [one_mul, Fin.val_succ, Fin.val_castSucc, Nat.reduceAdd, OfNat.ofNat_ne_zero,
+          ↓reduceIte, OfNat.ofNat_ne_one, Nat.one_ne_zero, inner_sub_left, real_inner_smul_left,
+          y, u, y2]
+        simp_rw [inner_e1]
+        simp only [PiLp.smul_apply, smul_eq_mul, e1One_zero]; ring
+    · fin_cases k
+      · rw [adaptiveErrataOcp_mass, adaptiveErrataOcp_a, adaptiveErrataOcp_obsInner,
+          show adaptiveErrataOcp.τ = 1 from rfl, show adaptiveErrataOcp.σ₁ = 2 from rfl]
+        simp only [zero_add, Nat.one_ne_zero, ↓reduceIte, Fin.val_succ, inner_sub_left,
+          inner_sub_right, real_inner_smul_left, real_inner_smul_right, y, p, y_d, y1, u1]
+        simp_rw [inner_e1]; simp only [e1One_zero]; ring
+      · simp at hk
+    · rw [adaptiveErrataOcp_mass, adaptiveErrataOcp_a, adaptiveErrataOcp_obsInner,
+        show adaptiveErrataOcp.τ = 1 from rfl, show adaptiveErrataOcp.σ₁ = 2 from rfl,
+        show adaptiveErrataOcp.σ₂ = 0 from rfl]
+      simp only [ParabolicOcp.lastStep_val, Fin.val_last, Nat.reduceSub, Nat.one_ne_zero,
+        ↓reduceIte, OfNat.ofNat_ne_zero, OfNat.ofNat_ne_one, inner_sub_left, real_inner_smul_left,
+        real_inner_smul_right, y, p, y_d, y2, y1, u1, u0]
+      simp_rw [inner_e1]; simp only [e1One_zero]; ring
+    · have hadj : adaptiveErrataOcp.lam • (u - 0) - adaptiveErrataOcp.controlAdjoint p = 0 := by
+        ext k i; fin_cases k <;> fin_cases i <;>
+        simp [ParabolicOcp.controlAdjoint_apply, adaptiveErrataOcp, norm_sq_e1One, u, p]
+      rw [hadj, controlInner_zero_left]
+  have htrip : adaptiveErrataOcp.optimalTriple (by decide : 0 < 2) Set.univ_nonempty isClosed_univ
+      convex_univ (x • e1One) y_d 0 = (y, p, u) :=
+    (adaptiveErrataOcp.eq_optimalTriple (by decide : 0 < 2) Set.univ_nonempty isClosed_univ
+      convex_univ ht).symm
+  have hfb : adaptiveErrataOcp.optimalFeedback (by decide : 0 < 2) Set.univ_nonempty isClosed_univ
+      convex_univ y_d 0 (x • e1One) = u0 • e1One := by
+    rw [ParabolicOcp.optimalFeedback_def, htrip]; rfl
+  have hval : adaptiveErrataOcp.optimalValue (by decide : 0 < 2) Set.univ_nonempty isClosed_univ
+      convex_univ (x • e1One) y_d 0 =
+      (y1 - d₁) ^ 2 + (y2 - d₂) ^ 2 + (1 / 2) * (u0 ^ 2 + u1 ^ 2) := by
+    rw [ParabolicOcp.optimalValue_def, htrip, ParabolicOcp.costFunctional_def, Fin.sum_univ_two,
+      controlNormSq_def, Fin.sum_univ_two, adaptiveErrataOcp_obsInner, adaptiveErrataOcp_obsInner,
+      adaptiveErrataOcp_obsInner, show adaptiveErrataOcp.τ = 1 from rfl,
+      show adaptiveErrataOcp.σ₁ = 2 from rfl, show adaptiveErrataOcp.σ₂ = 0 from rfl,
+      show adaptiveErrataOcp.lam = 1 from rfl]
+    simp only [Fin.val_succ, Fin.val_zero, Nat.one_ne_zero, ↓reduceIte, Fin.val_one, Nat.reduceAdd,
+      OfNat.ofNat_ne_zero, OfNat.ofNat_ne_one, Fin.val_last, Pi.sub_apply, Pi.zero_apply, sub_zero,
+      y, u, y_d]
+    rw [← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq]
+    simp_rw [inner_e1]
+    simp only [PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul, e1One_zero]; ring
+  exact ⟨htrip, hfb, hval⟩
+
+private lemma adaptiveErrata_window1 (i : ℕ) :
+    windowState adaptiveErrataYd i 1 =
+      fun _ ↦ (if i + 1 = 3 then (5 : ℝ) else 0) • e1One := by
+  ext k j; fin_cases k
+  simp only [windowState_apply, adaptiveErrataYd, add_zero]
+  split_ifs <;> simp
+
+private lemma adaptiveErrata_window2 (i : ℕ) :
+    windowState adaptiveErrataYd i 2 =
+      fun k ↦ (if k.val = 0 then (if i + 1 = 3 then (5 : ℝ) else 0)
+        else (if i + 2 = 3 then (5 : ℝ) else 0)) • e1One := by
+  ext k j; fin_cases k <;> simp [windowState_apply, adaptiveErrataYd, add_assoc]
+
+private lemma adaptiveErrata_window1_of_ne {i : ℕ} (hi : i + 1 ≠ 3) :
+    windowState adaptiveErrataYd i 1 = fun _ ↦ (0 : ℝ) • e1One := by
+  rw [adaptiveErrata_window1]; simp [hi]
+
+private lemma adaptiveErrata_window1_two :
+    windowState adaptiveErrataYd 2 1 = fun _ ↦ (5 : ℝ) • e1One := by
+  rw [adaptiveErrata_window1]; simp
+
+private lemma adaptiveErrata_window2_one :
+    windowState adaptiveErrataYd 1 2 =
+      fun k : Fin 2 ↦ (if k.val = 0 then (0 : ℝ) else 5) • e1One := by
+  rw [adaptiveErrata_window2]; simp
+
+private lemma adaptiveErrata_windowControl_zero (i K : ℕ) :
+    windowControl (0 : ℕ → E1) i K = 0 := by
+  ext k j; simp [windowControl_apply]
+
+private lemma adaptiveErrata_deg1 (i : ℕ) (x : ℝ) :
+    let d0 := if i = 3 then (5 : ℝ) else 0
+    let d1 := if i + 1 = 3 then (5 : ℝ) else 0
+    let d2 := if i + 2 = 3 then (5 : ℝ) else 0
+    let y1 := (x + d1) / 3
+    let u0 := (2 * d1 - x) / 3
+    adaptiveErrataOcp.rbCandidateDegreeUC (⊤ : Submodule ℝ E1)
+        isCoercive_adaptiveErrataOcp_mass adaptiveErrataYd 0 i (x • e1One) 1 =
+      ((x - 2 * d1) ^ 2 / 6 - (y1 - 2 * d2) ^ 2 / 6) /
+        ((x - d0) ^ 2 + (1 / 2) * u0 ^ 2) := by
+  intro d0 d1 d2 y1 u0
+  rw [ParabolicOcp.rbCandidateDegreeUC_def]
+  simp only [one_pos, ↓reduceDIte, ParabolicOcp.rbSuboptimalityDegreeUC_def,
+    ParabolicOcp.rbSuboptimalityNumUC_def]
+  rw [adaptiveErrata_window1 i, adaptiveErrata_window1 (i + 1),
+    adaptiveErrata_windowControl_zero i 1, adaptiveErrata_windowControl_zero (i + 1) 1]
+  have hred0 := adaptiveErrata_reduced_eq_truth one_pos (x • e1One) (fun _ ↦ d1 • e1One)
+  have hk0 := adaptiveErrata_k1_triple x d1
+  rw [hred0.2.2.1, hred0.2.1, hred0.1, hred0.2.2.2, hk0.2.1, hk0.2.2]
+  have hstep : adaptiveErrataOcp.stateStep (x • e1One) (((2 * d1 - x) / 3) • e1One) =
+      y1 • e1One := by
+    rw [adaptiveErrata_stateStep]; congr 1; simp [y1]; ring
+  rw [hstep]
+  have hred1 := adaptiveErrata_reduced_eq_truth one_pos (y1 • e1One) (fun _ ↦ d2 • e1One)
+  have hk1 := adaptiveErrata_k1_triple y1 d2
+  rw [hred1.2.1, hred1.1, hred1.2.2.2, hk1.2.2]
+  have hrc : adaptiveErrataOcp.runningCost (adaptiveErrataYd i) 0 (x • e1One) (u0 • e1One) =
+      (x - d0) ^ 2 + (1 / 2) * u0 ^ 2 := by
+    rw [ParabolicOcp.runningCost_def, adaptiveErrataOcp_obsInner,
+      show adaptiveErrataOcp.τ = 1 from rfl, show adaptiveErrataOcp.σ₁ = 2 from rfl,
+      show adaptiveErrataOcp.lam = 1 from rfl, sub_zero, ← real_inner_self_eq_norm_sq, inner_e1,
+      inner_e1]
+    have hd : (adaptiveErrataYd i) 0 = d0 := by
+      simp [adaptiveErrataYd, d0]; split_ifs <;> simp
+    simp only [PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul, e1One_zero, hd]; ring
+  rw [show (0 : Fin 1 → E1) ⟨0, one_pos⟩ = 0 from rfl, hrc]; ring
+
+private lemma adaptiveErrata_deg2_one (x : ℝ) :
+    let u0 := (-7 * x + 20) / 19
+    let u1 := 3 * u0 + x
+    let y1 := (x + u0) / 2
+    let y2 := (y1 + u1) / 2
+    let J0 := y1 ^ 2 + (y2 - 5) ^ 2 + (1 / 2) * (u0 ^ 2 + u1 ^ 2)
+    let u0' := (-7 * y1 + 60) / 19
+    let u1' := 3 * u0' + y1 - 10
+    let y1' := (y1 + u0') / 2
+    let y2' := (y1' + u1') / 2
+    let J1 := (y1' - 5) ^ 2 + y2' ^ 2 + (1 / 2) * (u0' ^ 2 + u1' ^ 2)
+    adaptiveErrataOcp.rbCandidateDegreeUC (⊤ : Submodule ℝ E1)
+        isCoercive_adaptiveErrataOcp_mass adaptiveErrataYd 0 1 (x • e1One) 2 =
+      (J0 - J1) / (x ^ 2 + (1 / 2) * u0 ^ 2) := by
+  intro u0 u1 y1 y2 J0 u0' u1' y1' y2' J1
+  rw [ParabolicOcp.rbCandidateDegreeUC_def]
+  simp only [(by decide : 0 < 2), ↓reduceDIte, ParabolicOcp.rbSuboptimalityDegreeUC_def,
+    ParabolicOcp.rbSuboptimalityNumUC_def]
+  rw [adaptiveErrata_window2 1, adaptiveErrata_window2 2,
+    adaptiveErrata_windowControl_zero 1 2, adaptiveErrata_windowControl_zero 2 2]
+  simp only [Nat.reduceAdd, ↓reduceIte, Nat.reduceEqDiff]
+  have hred0 := adaptiveErrata_reduced_eq_truth (by decide : 0 < 2) (x • e1One)
+    (fun k : Fin 2 ↦ (if k.val = 0 then (0 : ℝ) else 5) • e1One)
+  have hk0 := adaptiveErrata_k2_triple x 0 5
+  have hu0_eq : (-7 * x + 12 * 0 + 4 * 5) / 19 = u0 := by simp [u0]; ring
+  have hu1_eq : 3 * u0 + x - 2 * 0 = u1 := by simp [u1]
+  rw [hred0.2.2.1, hred0.2.1, hred0.1, hred0.2.2.2, hk0.2.1, hk0.2.2, hu0_eq, hu1_eq]
+  have hstep : adaptiveErrataOcp.stateStep (x • e1One) (u0 • e1One) = y1 • e1One := by
+    rw [adaptiveErrata_stateStep]
+  rw [hstep]
+  have hred1 := adaptiveErrata_reduced_eq_truth (by decide : 0 < 2) (y1 • e1One)
+    (fun k : Fin 2 ↦ (if k.val = 0 then (5 : ℝ) else 0) • e1One)
+  have hk1 := adaptiveErrata_k2_triple y1 5 0
+  have hu0'_eq : (-7 * y1 + 12 * 5 + 4 * 0) / 19 = u0' := by simp [u0']; ring
+  have hu1'_eq : 3 * u0' + y1 - 2 * 5 = u1' := by simp [u1']; ring
+  rw [hred1.2.1, hred1.1, hred1.2.2.2, hk1.2.2, hu0'_eq, hu1'_eq]
+  have hrc : adaptiveErrataOcp.runningCost (adaptiveErrataYd 1) 0 (x • e1One) (u0 • e1One) =
+      x ^ 2 + (1 / 2) * u0 ^ 2 := by
+    rw [ParabolicOcp.runningCost_def, adaptiveErrataOcp_obsInner,
+      show adaptiveErrataOcp.τ = 1 from rfl, show adaptiveErrataOcp.σ₁ = 2 from rfl,
+      show adaptiveErrataOcp.lam = 1 from rfl]
+    have hyd : adaptiveErrataYd 1 = 0 := by simp [adaptiveErrataYd]
+    rw [hyd, sub_zero, sub_zero, ← real_inner_self_eq_norm_sq, inner_e1, inner_e1]
+    simp only [PiLp.smul_apply, smul_eq_mul, e1One_zero]; ring
+  rw [show (0 : Fin 2 → E1) ⟨0, by decide⟩ = 0 from rfl, hrc]
+  simp only [J0, J1, y1, y2, y1', y2', sub_zero]
+
+private lemma adaptiveErrata_feedback_eq {i K : ℕ} (hK : 0 < K) (x : E1)
+    (hsel : adaptiveHorizon (1 / 25) 2 (adaptiveErrataOcp.rbCandidateDegreeUC
+      (⊤ : Submodule ℝ E1) isCoercive_adaptiveErrataOcp_mass adaptiveErrataYd 0 i x) = some K) :
+    adaptiveErrataOcp.adaptiveRbMpcFeedbackUC (⊤ : Submodule ℝ E1)
+        isCoercive_adaptiveErrataOcp_mass (1 / 25) (by decide : 0 < 2) adaptiveErrataYd 0 i x =
+      adaptiveErrataOcp.optimalFeedback hK Set.univ_nonempty isClosed_univ convex_univ
+        (windowState adaptiveErrataYd i K) 0 x := by
+  rw [ParabolicOcp.adaptiveRbMpcFeedbackUC_def]
+  have hK_eq := adaptiveHorizonOrMax_eq_of_some hsel
+  have hc_eq : ∀ {K₁ K₂ : ℕ} (h : K₁ = K₂) (h₁ : 0 < K₁) (h₂ : 0 < K₂),
+      adaptiveErrataOcp.reducedOptimalFeedback (⊤ : Submodule ℝ E1)
+          isCoercive_adaptiveErrataOcp_mass h₁ Set.univ_nonempty isClosed_univ convex_univ
+          (windowState adaptiveErrataYd i K₁) (windowControl 0 i K₁) x =
+        adaptiveErrataOcp.reducedOptimalFeedback (⊤ : Submodule ℝ E1)
+          isCoercive_adaptiveErrataOcp_mass h₂ Set.univ_nonempty isClosed_univ convex_univ
+          (windowState adaptiveErrataYd i K₂) (windowControl 0 i K₂) x := by
+    intro K₁ K₂ h; subst h; exact fun _ _ ↦ rfl
+  rw [hc_eq hK_eq (adaptiveHorizonOrMax_pos (by decide) _) hK,
+    adaptiveErrata_windowControl_zero i K]
+  exact (adaptiveErrata_reduced_eq_truth hK x (windowState adaptiveErrataYd i K)).2.2.1
+
+private lemma adaptiveErrata_traj_step_ge4 (κ_tv : ℕ → E1 → E1)
+    (hκ : κ_tv = adaptiveErrataOcp.adaptiveRbMpcFeedbackUC (⊤ : Submodule ℝ E1)
+      isCoercive_adaptiveErrataOcp_mass (1 / 25) (by decide : 0 < 2) adaptiveErrataYd 0) :
+    let y := adaptiveErrataOcp.timeVaryingClosedLoop κ_tv ((1 : ℝ) • e1One)
+    (y 0 = (1 : ℝ) • e1One ∧ y 1 = (1 / 3 : ℝ) • e1One ∧ y 2 = (12 / 19 : ℝ) • e1One ∧
+      y 3 = (107 / 57 : ℝ) • e1One ∧
+      ∀ n : ℕ, y (n + 4) = ((107 / 57 : ℝ) * (1 / 3 : ℝ) ^ (n + 1)) • e1One) ∧
+    (∀ i : ℕ, adaptiveHorizon (1 / 25) 2
+      (adaptiveErrataOcp.rbCandidateDegreeUC (⊤ : Submodule ℝ E1)
+        isCoercive_adaptiveErrataOcp_mass adaptiveErrataYd 0 i (y i)) =
+      some (adaptiveErrataKSel i)) := by
+  intro y
+  have hdeg_ge4 : ∀ (i : ℕ) (_ : 4 ≤ i) (c : ℝ) (_ : c ≠ 0),
+      adaptiveErrataOcp.rbCandidateDegreeUC (⊤ : Submodule ℝ E1)
+        isCoercive_adaptiveErrataOcp_mass adaptiveErrataYd 0 i (c • e1One) 1 = 8 / 57 := by
+    intro i hi c hc
+    rw [adaptiveErrata_deg1]
+    simp only [show i ≠ 3 by omega, show i + 1 ≠ 3 by omega, show i + 2 ≠ 3 by omega, ↓reduceIte]
+    have hden : (c - 0) ^ 2 + 1 / 2 * ((2 * 0 - c) / 3) ^ 2 ≠ 0 := by positivity
+    field_simp [hden]; ring
+  have hstep_ge4 : ∀ (i : ℕ) (hi : 4 ≤ i) (c : ℝ) (hc : c ≠ 0),
+      adaptiveErrataOcp.adaptiveRbMpcFeedbackUC (⊤ : Submodule ℝ E1)
+        isCoercive_adaptiveErrataOcp_mass (1 / 25) (by decide : 0 < 2) adaptiveErrataYd 0 i
+        (c • e1One) = (-(c / 3)) • e1One := by
+    intro i hi c hc
+    have hsel : adaptiveHorizon (1 / 25) 2 (adaptiveErrataOcp.rbCandidateDegreeUC
+        (⊤ : Submodule ℝ E1) isCoercive_adaptiveErrataOcp_mass adaptiveErrataYd 0 i (c • e1One)) =
+        some 1 := by
+      rw [adaptiveHorizon_eq_some_iff]
+      exact ⟨le_rfl, by decide, by rw [hdeg_ge4 i hi c hc]; norm_num, fun _ _ _ ↦ by omega⟩
+    rw [adaptiveErrata_feedback_eq one_pos (c • e1One) hsel, adaptiveErrata_window1 i]
+    simp only [show i + 1 ≠ 3 by omega, ↓reduceIte]
+    rw [(adaptiveErrata_k1_triple c 0).2.1]; congr 1; ring
+  have hy0 : y 0 = (1 : ℝ) • e1One :=
+    adaptiveErrataOcp.timeVaryingClosedLoop_zero κ_tv ((1 : ℝ) • e1One)
+  have hsel0 : adaptiveHorizon (1 / 25) 2 (adaptiveErrataOcp.rbCandidateDegreeUC
+      (⊤ : Submodule ℝ E1) isCoercive_adaptiveErrataOcp_mass adaptiveErrataYd 0 0 (y 0)) =
+      some 1 := by
+    rw [adaptiveHorizon_eq_some_iff]
+    refine ⟨le_rfl, by decide, ?_, fun _ _ _ ↦ by omega⟩
+    rw [hy0, adaptiveErrata_deg1]; norm_num
+  have hy1 : y 1 = (1 / 3 : ℝ) • e1One := by
+    have hs : y 1 = adaptiveErrataOcp.stateStep (y 0) (κ_tv 0 (y 0)) :=
+      adaptiveErrataOcp.timeVaryingClosedLoop_succ κ_tv ((1 : ℝ) • e1One) 0
+    rw [hs, hy0, hκ, adaptiveErrata_feedback_eq one_pos _ (by simpa [hy0] using hsel0),
+      adaptiveErrata_window1_of_ne (by decide), (adaptiveErrata_k1_triple 1 0).2.1,
+      adaptiveErrata_stateStep]; congr 1; norm_num
+  have hsel1 : adaptiveHorizon (1 / 25) 2 (adaptiveErrataOcp.rbCandidateDegreeUC
+      (⊤ : Submodule ℝ E1) isCoercive_adaptiveErrataOcp_mass adaptiveErrataYd 0 1 (y 1)) =
+      some 2 := by
+    rw [adaptiveHorizon_eq_some_iff]
+    refine ⟨by decide, le_rfl, by rw [hy1, adaptiveErrata_deg2_one]; norm_num, fun K' hK1 hlt ↦ ?_⟩
+    rw [show K' = 1 by omega, hy1, adaptiveErrata_deg1]; norm_num
+  have hy2 : y 2 = (12 / 19 : ℝ) • e1One := by
+    have hs : y 2 = adaptiveErrataOcp.stateStep (y 1) (κ_tv 1 (y 1)) :=
+      adaptiveErrataOcp.timeVaryingClosedLoop_succ κ_tv ((1 : ℝ) • e1One) 1
+    rw [hs, hy1, hκ, adaptiveErrata_feedback_eq (by decide : 0 < 2) _ (by simpa [hy1] using hsel1),
+      adaptiveErrata_window2_one, (adaptiveErrata_k2_triple (1 / 3) 0 5).2.1,
+      adaptiveErrata_stateStep]; congr 1; norm_num
+  have hsel2 : adaptiveHorizon (1 / 25) 2 (adaptiveErrataOcp.rbCandidateDegreeUC
+      (⊤ : Submodule ℝ E1) isCoercive_adaptiveErrataOcp_mass adaptiveErrataYd 0 2 (y 2)) =
+      some 1 := by
+    rw [adaptiveHorizon_eq_some_iff]
+    exact ⟨le_rfl, by decide, by rw [hy2, adaptiveErrata_deg1]; norm_num, fun _ _ _ ↦ by omega⟩
+  have hy3 : y 3 = (107 / 57 : ℝ) • e1One := by
+    have hs : y 3 = adaptiveErrataOcp.stateStep (y 2) (κ_tv 2 (y 2)) :=
+      adaptiveErrataOcp.timeVaryingClosedLoop_succ κ_tv ((1 : ℝ) • e1One) 2
+    rw [hs, hy2, hκ, adaptiveErrata_feedback_eq one_pos _ (by simpa [hy2] using hsel2),
+      adaptiveErrata_window1_two, (adaptiveErrata_k1_triple (12 / 19) 5).2.1,
+      adaptiveErrata_stateStep]; congr 1; norm_num
+  have hsel3 : adaptiveHorizon (1 / 25) 2 (adaptiveErrataOcp.rbCandidateDegreeUC
+      (⊤ : Submodule ℝ E1) isCoercive_adaptiveErrataOcp_mass adaptiveErrataYd 0 3 (y 3)) =
+      some 1 := by
+    rw [adaptiveHorizon_eq_some_iff]
+    exact ⟨le_rfl, by decide, by rw [hy3, adaptiveErrata_deg1]; norm_num, fun _ _ _ ↦ by omega⟩
+  have hy4 : y 4 = ((107 / 57 : ℝ) * (1 / 3 : ℝ) ^ 1) • e1One := by
+    have hs : y 4 = adaptiveErrataOcp.stateStep (y 3) (κ_tv 3 (y 3)) :=
+      adaptiveErrataOcp.timeVaryingClosedLoop_succ κ_tv ((1 : ℝ) • e1One) 3
+    rw [hs, hy3, hκ, adaptiveErrata_feedback_eq one_pos _ (by simpa [hy3] using hsel3),
+      adaptiveErrata_window1_of_ne (by decide), (adaptiveErrata_k1_triple (107 / 57) 0).2.1,
+      adaptiveErrata_stateStep]; congr 1; norm_num
+  have hy_ge4 : ∀ n : ℕ, y (n + 4) = ((107 / 57 : ℝ) * (1 / 3 : ℝ) ^ (n + 1)) • e1One := by
+    intro n; induction n with
+    | zero => exact hy4
+    | succ n ih =>
+      have hs : y (n + 1 + 4) =
+          adaptiveErrataOcp.stateStep (y (n + 4)) (κ_tv (n + 4) (y (n + 4))) :=
+        adaptiveErrataOcp.timeVaryingClosedLoop_succ κ_tv ((1 : ℝ) • e1One) (n + 4)
+      have hc_nz : (107 / 57 : ℝ) * (1 / 3 : ℝ) ^ (n + 1) ≠ 0 := by positivity
+      rw [hs, ih, hκ, hstep_ge4 (n + 4) (by omega) _ hc_nz, adaptiveErrata_stateStep]; congr 1; ring
+  refine ⟨⟨hy0, hy1, hy2, hy3, hy_ge4⟩, fun i ↦ ?_⟩
+  rcases i with _ | _ | _ | _ | n
+  · exact hsel0
+  · exact hsel1
+  · exact hsel2
+  · exact hsel3
+  · simp only [adaptiveErrataKSel, show n + 1 + 1 + 1 + 1 ≠ 1 by omega, ↓reduceIte,
+      show n + 1 + 1 + 1 + 1 = n + 4 from by ring]
+    rw [hy_ge4 n, adaptiveHorizon_eq_some_iff]
+    refine ⟨le_rfl, by decide, ?_, fun _ _ _ ↦ by omega⟩
+    rw [hdeg_ge4 (n + 4) (by omega) _ (by positivity)]; norm_num
+
+private lemma optVal_congr (K₁ K₂ : ℕ) (hK : K₁ = K₂) (h₁ : 0 < K₁) (h₂ : 0 < K₂)
+    (i : ℕ) (x : E1) :
+    adaptiveErrataOcp.optimalValue h₁ Set.univ_nonempty isClosed_univ convex_univ x
+        (windowState adaptiveErrataYd i K₁) (windowControl 0 i K₁) =
+      adaptiveErrataOcp.optimalValue h₂ Set.univ_nonempty isClosed_univ convex_univ x
+        (windowState adaptiveErrataYd i K₂) (windowControl 0 i K₂) := by
+  subst hK; rfl
+
+/-- **Counterexample to unguarded horizon switching in Algorithm 3 (`sec:RB-MPC_Alg`,
+lines 956–958)**: on `adaptiveErrataOcp`, every non-`hcompat` hypothesis of
+`adaptiveRbMpcUC_trajectory_stability` holds with `ω_min = 1 / 25`, `K_max = 2`, `K_0 = 1`,
+`K_1 = 2`, and `K_i = 1` (`i ≥ 2`), yet `hcompat` fails at step `i = 0` (`J*_{K_0}(y_1) <
+J*_{K_1}(y_1)`) and the trajectory suboptimality inequality `ω J_∞ ≤ V₀` fails strictly. -/
+theorem counterexample_adaptiveHorizon_without_hcompat :
+    let hm := isCoercive_adaptiveErrataOcp_mass
+    let ω_min : ℝ := 1 / 25
+    let K_max : ℕ := 2
+    let y₀ : EuclideanSpace ℝ (Fin 1) := (1 : ℝ) • EuclideanSpace.single 0 1
+    let u_d : ℕ → EuclideanSpace ℝ (Fin 1) := 0
+    let κ_tv := adaptiveErrataOcp.adaptiveRbMpcFeedbackUC
+      (⊤ : Submodule ℝ (EuclideanSpace ℝ (Fin 1))) hm ω_min (by decide : 0 < K_max)
+      adaptiveErrataYd u_d
+    let y := adaptiveErrataOcp.timeVaryingClosedLoop κ_tv y₀
+    let u := fun i ↦ κ_tv i (y i)
+    let ω := min ω_min 1
+    let hK_pos : ∀ i, 0 < adaptiveErrataKSel i := fun i ↦ by
+      dsimp [adaptiveErrataKSel]; split_ifs <;> omega
+    let V₀ := adaptiveErrataOcp.optimalValue (hK_pos 0) Set.univ_nonempty isClosed_univ
+      convex_univ y₀ (windowState adaptiveErrataYd 0 (adaptiveErrataKSel 0))
+      (windowControl u_d 0 (adaptiveErrataKSel 0))
+    let ρ₁ : ℝ → ℝ := fun r ↦ r ^ 2
+    let ρ₂ : ℝ → ℝ := fun r ↦ (1 / 30 : ℝ) * r ^ 2
+    let ρ₃ : ℝ → ℝ := fun r ↦ r ^ 2
+    (0 < ω_min ∧ 0 < K_max ∧
+      (∀ i, adaptiveHorizon ω_min K_max
+        (adaptiveErrataOcp.rbCandidateDegreeUC
+          (⊤ : Submodule ℝ (EuclideanSpace ℝ (Fin 1))) hm adaptiveErrataYd u_d i
+          (y i)) = some (adaptiveErrataKSel i)) ∧
+      ODE.IsClassKInf ρ₁ ∧ ODE.IsClassKInf ρ₂ ∧ ODE.IsClassKInf ρ₃ ∧
+      V₀ ≤ ρ₁ ‖y₀ - adaptiveErrataYd 0‖ ∧
+      (∀ i, ρ₂ ‖y i - adaptiveErrataYd i‖ ≤
+        adaptiveErrataOcp.optimalValue (hK_pos i) Set.univ_nonempty isClosed_univ convex_univ
+          (y i) (windowState adaptiveErrataYd i (adaptiveErrataKSel i))
+          (windowControl u_d i (adaptiveErrataKSel i))) ∧
+      (∀ i z v, ρ₃ ‖z - adaptiveErrataYd i‖ ≤
+        adaptiveErrataOcp.runningCost (adaptiveErrataYd i) (u_d i) z v)) ∧
+    adaptiveErrataOcp.optimalValue (hK_pos 0) Set.univ_nonempty isClosed_univ convex_univ (y 1)
+        (windowState adaptiveErrataYd 1 (adaptiveErrataKSel 0))
+        (windowControl u_d 1 (adaptiveErrataKSel 0)) <
+      adaptiveErrataOcp.optimalValue (hK_pos 1) Set.univ_nonempty isClosed_univ convex_univ (y 1)
+        (windowState adaptiveErrataYd 1 (adaptiveErrataKSel 1))
+        (windowControl u_d 1 (adaptiveErrataKSel 1)) ∧
+    ENNReal.ofReal V₀ <
+      ENNReal.ofReal ω * adaptiveErrataOcp.infiniteCost adaptiveErrataYd u_d y u := by
+  intro hm ω_min K_max y₀ u_d κ_tv y u ω hK_pos V₀ ρ₁ ρ₂ ρ₃
+  have htraj := adaptiveErrata_traj_step_ge4 κ_tv rfl
+  have hy_eq : adaptiveErrataOcp.timeVaryingClosedLoop κ_tv ((1 : ℝ) • e1One) = y := rfl
+  have hy0 : y 0 = (1 : ℝ) • e1One := hy_eq ▸ htraj.1.1
+  have hy1 : y 1 = (1 / 3 : ℝ) • e1One := hy_eq ▸ htraj.1.2.1
+  have hy2 : y 2 = (12 / 19 : ℝ) • e1One := hy_eq ▸ htraj.1.2.2.1
+  have hy3 : y 3 = (107 / 57 : ℝ) • e1One := hy_eq ▸ htraj.1.2.2.2.1
+  have hy_ge4 : ∀ n : ℕ, y (n + 4) = ((107 / 57 : ℝ) * (1 / 3 : ℝ) ^ (n + 1)) • e1One :=
+    fun n ↦ hy_eq ▸ htraj.1.2.2.2.2 n
+  have hsel : ∀ i, adaptiveHorizon ω_min K_max
+      (adaptiveErrataOcp.rbCandidateDegreeUC (⊤ : Submodule ℝ E1) hm adaptiveErrataYd u_d i (y i)) =
+      some (adaptiveErrataKSel i) := fun i ↦ hy_eq ▸ htraj.2 i
+  have hρ₁ : ODE.IsClassKInf ρ₁ := ODE.isClassKInf_pow (by decide : (2 : ℕ) ≠ 0)
+  have hρ₂ : ODE.IsClassKInf ρ₂ := (ODE.isClassKInf_pow (by decide : (2 : ℕ) ≠ 0)).const_mul
+    (by norm_num)
+  have hρ₃ : ODE.IsClassKInf ρ₃ := hρ₁
+  have hV0_eq : V₀ = 1 / 6 := by
+    dsimp only [V₀, u_d]
+    rw [optVal_congr (adaptiveErrataKSel 0) 1 rfl (hK_pos 0) one_pos 0 y₀,
+      adaptiveErrata_window1_of_ne (by decide), adaptiveErrata_windowControl_zero 0 1,
+      show y₀ = (1 : ℝ) • e1One from rfl, (adaptiveErrata_k1_triple 1 0).2.2]; norm_num
+  have hV_upper : V₀ ≤ ρ₁ ‖y₀ - adaptiveErrataYd 0‖ := by
+    have hyd0 : adaptiveErrataYd 0 = 0 := by simp [adaptiveErrataYd]
+    rw [hV0_eq, hyd0, sub_zero, show ρ₁ ‖y₀‖ = ‖y₀‖ ^ 2 from rfl, ← real_inner_self_eq_norm_sq,
+      inner_e1]
+    simp only [y₀, PiLp.smul_apply, smul_eq_mul, single_fin1_zero]; norm_num
+  have hV_lower : ∀ i, ρ₂ ‖y i - adaptiveErrataYd i‖ ≤
+      adaptiveErrataOcp.optimalValue (hK_pos i) Set.univ_nonempty isClosed_univ convex_univ
+        (y i) (windowState adaptiveErrataYd i (adaptiveErrataKSel i))
+        (windowControl u_d i (adaptiveErrataKSel i)) := by
+    intro i; dsimp only [u_d]
+    have hnorm_eq : ∀ a b : ℝ, ρ₂ ‖a • e1One - b • e1One‖ = (1 / 30 : ℝ) * (a - b) ^ 2 := by
+      intro a b; change (1 / 30 : ℝ) * ‖a • e1One - b • e1One‖ ^ 2 = _
+      rw [← real_inner_self_eq_norm_sq, inner_e1]
+      simp only [PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul, e1One_zero]; ring
+    rcases lt_or_ge i 4 with hi | hi
+    · interval_cases i
+      · rw [optVal_congr (adaptiveErrataKSel 0) 1 rfl (hK_pos 0) one_pos 0 (y 0), hy0,
+          show adaptiveErrataYd 0 = (0 : ℝ) • e1One by simp [adaptiveErrataYd], hnorm_eq,
+          adaptiveErrata_window1_of_ne (by decide), adaptiveErrata_windowControl_zero 0 1,
+          (adaptiveErrata_k1_triple 1 0).2.2]; norm_num
+      · rw [optVal_congr (adaptiveErrataKSel 1) 2 rfl (hK_pos 1) (by decide : 0 < 2) 1 (y 1), hy1,
+          show adaptiveErrataYd 1 = (0 : ℝ) • e1One by simp [adaptiveErrataYd], hnorm_eq,
+          adaptiveErrata_window2_one, adaptiveErrata_windowControl_zero 1 2,
+          (adaptiveErrata_k2_triple (1 / 3) 0 5).2.2]; norm_num
+      · rw [optVal_congr (adaptiveErrataKSel 2) 1 rfl (hK_pos 2) one_pos 2 (y 2), hy2,
+          show adaptiveErrataYd 2 = (0 : ℝ) • e1One by simp [adaptiveErrataYd], hnorm_eq,
+          adaptiveErrata_window1_two, adaptiveErrata_windowControl_zero 2 1,
+          (adaptiveErrata_k1_triple (12 / 19) 5).2.2]; norm_num
+      · rw [optVal_congr (adaptiveErrataKSel 3) 1 rfl (hK_pos 3) one_pos 3 (y 3), hy3,
+          show adaptiveErrataYd 3 = (5 : ℝ) • e1One by simp [adaptiveErrataYd], hnorm_eq,
+          adaptiveErrata_window1_of_ne (by decide), adaptiveErrata_windowControl_zero 3 1,
+          (adaptiveErrata_k1_triple (107 / 57) 0).2.2]; norm_num
+    · obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le' hi
+      rw [optVal_congr (adaptiveErrataKSel (n + 4)) 1 (by simp [adaptiveErrataKSel])
+          (hK_pos (n + 4)) one_pos (n + 4) (y (n + 4)),
+        hy_ge4 n, show adaptiveErrataYd (n + 4) = (0 : ℝ) • e1One by simp [adaptiveErrataYd],
+        hnorm_eq, adaptiveErrata_window1_of_ne (by omega),
+        adaptiveErrata_windowControl_zero (n + 4) 1,
+        (adaptiveErrata_k1_triple ((107 / 57 : ℝ) * (1 / 3 : ℝ) ^ (n + 1)) 0).2.2]
+      nlinarith [sq_nonneg ((107 / 57 : ℝ) * (1 / 3 : ℝ) ^ (n + 1))]
+  have hl_lower : ∀ i z v, ρ₃ ‖z - adaptiveErrataYd i‖ ≤
+      adaptiveErrataOcp.runningCost (adaptiveErrataYd i) (u_d i) z v := by
+    intro i z v
+    rw [ParabolicOcp.runningCost_def, adaptiveErrataOcp_obsInner,
+      show adaptiveErrataOcp.τ = 1 from rfl, show adaptiveErrataOcp.σ₁ = 2 from rfl,
+      show adaptiveErrataOcp.lam = 1 from rfl, show ρ₃ ‖z - adaptiveErrataYd i‖ =
+        ‖z - adaptiveErrataYd i‖ ^ 2 from rfl, real_inner_self_eq_norm_sq]
+    linarith [sq_nonneg ‖v - u_d i‖]
+  have hcompat_fail :
+      adaptiveErrataOcp.optimalValue (hK_pos 0) Set.univ_nonempty isClosed_univ convex_univ (y 1)
+          (windowState adaptiveErrataYd 1 (adaptiveErrataKSel 0))
+          (windowControl u_d 1 (adaptiveErrataKSel 0)) <
+        adaptiveErrataOcp.optimalValue (hK_pos 1) Set.univ_nonempty isClosed_univ convex_univ (y 1)
+          (windowState adaptiveErrataYd 1 (adaptiveErrataKSel 1))
+          (windowControl u_d 1 (adaptiveErrataKSel 1)) := by
+    dsimp only [u_d]
+    rw [optVal_congr (adaptiveErrataKSel 0) 1 rfl (hK_pos 0) one_pos 1 (y 1),
+      optVal_congr (adaptiveErrataKSel 1) 2 rfl (hK_pos 1) (by decide : 0 < 2) 1 (y 1),
+      hy1, adaptiveErrata_window1_of_ne (by decide), adaptiveErrata_window2_one,
+      adaptiveErrata_windowControl_zero 1 1, adaptiveErrata_windowControl_zero 1 2,
+      (adaptiveErrata_k1_triple (1 / 3) 0).2.2, (adaptiveErrata_k2_triple (1 / 3) 0 5).2.2]
+    norm_num
+  have hsub_fail : ENNReal.ofReal V₀ <
+      ENNReal.ofReal ω * adaptiveErrataOcp.infiniteCost adaptiveErrataYd u_d y u := by
+    have hω_eq : ω = 1 / 25 := by dsimp [ω, ω_min]; norm_num
+    have hu2 : u 2 = (178 / 57 : ℝ) • e1One := by
+      have hu2_def : u 2 = κ_tv 2 (y 2) := rfl; rw [hu2_def]; dsimp only [κ_tv]
+      have hsel2' := hsel 2; dsimp only [ω_min, K_max, hm, u_d] at hsel2'
+      rw [adaptiveErrata_feedback_eq one_pos (y 2) (by simpa [adaptiveErrataKSel] using hsel2'),
+        hy2, adaptiveErrata_window1_two, (adaptiveErrata_k1_triple (12 / 19) 5).2.1]
+      congr 1; norm_num
+    have hl2 : adaptiveErrataOcp.runningCost (adaptiveErrataYd 2) (u_d 2) (y 2) (u 2) =
+        17138 / 3249 := by
+      rw [hy2, hu2, ParabolicOcp.runningCost_def, adaptiveErrataOcp_obsInner,
+        show adaptiveErrataOcp.τ = 1 from rfl, show adaptiveErrataOcp.σ₁ = 2 from rfl,
+        show adaptiveErrataOcp.lam = 1 from rfl,
+        show adaptiveErrataYd 2 = 0 by simp [adaptiveErrataYd],
+        show u_d 2 = 0 from rfl, sub_zero, sub_zero, ← real_inner_self_eq_norm_sq]
+      simp_rw [inner_e1]; simp only [PiLp.smul_apply, smul_eq_mul, e1One_zero]; norm_num
+    have hle_inf : ENNReal.ofReal (17138 / 3249) ≤
+        adaptiveErrataOcp.infiniteCost adaptiveErrataYd u_d y u := by
+      rw [ParabolicOcp.infiniteCost_def, ← hl2]
+      exact le_tsum (f := fun k ↦ ENNReal.ofReal
+        (adaptiveErrataOcp.runningCost (adaptiveErrataYd k) (u_d k) (y k) (u k))) 2
+    have hmul := mul_le_mul_right hle_inf (ENNReal.ofReal ω)
+    rw [hω_eq, ← ENNReal.ofReal_mul (by norm_num)] at hmul
+    rw [hω_eq]; refine lt_of_lt_of_le ?_ hmul
+    rw [hV0_eq, ENNReal.ofReal_lt_ofReal_iff (by norm_num)]; norm_num
+  exact ⟨⟨by norm_num, by decide, hsel, hρ₁, hρ₂, hρ₃, hV_upper, hV_lower, hl_lower⟩,
+    hcompat_fail, hsub_fail⟩
 
 end Papers.arxiv_2111_00597

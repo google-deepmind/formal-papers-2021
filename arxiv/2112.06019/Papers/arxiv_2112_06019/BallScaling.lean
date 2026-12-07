@@ -16,9 +16,10 @@ module
 -/
 
 public import Papers.arxiv_2112_06019.Defs
-public import Papers.arxiv_2112_06019.ScalingMeasure
-public import Papers.arxiv_2112_06019.ScalingNullspace
 public import Papers.arxiv_2112_06019.TracePoincare
+
+import Papers.arxiv_2112_06019.ScalingMeasure
+import Papers.arxiv_2112_06019.ScalingNullspace
 
 /-!
 # Linear Radius Scaling for the Trace Poincaré Inequality on Balls (`arXiv:2112.06019`)

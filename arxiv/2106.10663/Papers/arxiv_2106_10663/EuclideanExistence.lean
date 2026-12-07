@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Fabio Camilli, Adriano Festa, "A system of
    of Hamilton-Jacobi equations characterizing geodesic centroidal tessellations",
-   arXiv:2106.10663 (v1), https://arxiv.org/abs/2106.10663. Original paper copyright (c) 2021
+   arXiv:2106.10663 (v3), https://arxiv.org/abs/2106.10663. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -16,7 +16,7 @@ public import Papers.arxiv_2106_10663.VoronoiAndPower
 # Unconditional Euclidean Existence and Critical Points
 
 Formalization of the Euclidean existence and $K$-means critical-point results of Section 2 and
-Section 1 (`\eqref{HJ}`) in Camilli–Festa (`arXiv:2106.10663v1`):
+Section 1 (`\eqref{HJ}`) in Camilli–Festa (`arXiv:2106.10663v3`):
 
 * Shared measure, density (`measureReal_eq_of_subset_ae_eq`), and geodesic Voronoi partition
   helpers.

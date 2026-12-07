@@ -54,7 +54,7 @@ Fan `k`-norm of `tExp (θ • X)` for general measurable Hermitian subexponentia
   `integral_tKyFanNorm_tExp_smul_le_subexp`,
   `integral_tKyFanNorm_tExp_smul_le_subexp_of_isTPD`: tail-bound versions with `phiTail p m d₁ d₂`.
 
-## Source correspondence (`arXiv:2109.10880v1`, §4.3)
+## Source correspondence (`arXiv:2109.10880v2`, §4.3)
 
 * `\label{lem:Subexponential Bernstein mgf}` (lines 1914–1944): `tExp_smul_tLe_subexp`,
   `tExp_smul_tLe_subexp_of_isTPD`.
@@ -392,7 +392,7 @@ theorem tSingMax_le_of_tPow_two_tLe {m p : ℕ} [NeZero m] [NeZero p] {𝕜 : Ty
 T-product tensor ensemble `IsGUETensorEnsemble P X` (whose diagonal entries are unbounded Gaussians)
 can satisfy `X ^ q ⪯ (q! / 2) • A ^ 2` almost surely for all `q ≥ 2` against a fixed tensor `A`.
 Refutes the joint hypothesis in `\label{lma:Ky Fan k norm bound for random tensors subexp}` and
-`\label{thm:Generalized Tensor Bernstein Bound}` (`arXiv:2109.10880v1`, lines 148–172,
+`\label{thm:Generalized Tensor Bernstein Bound}` (`arXiv:2109.10880v2`, lines 148–172,
 1983–2050). -/
 theorem not_isGUETensorEnsemble_and_ae_tPow_tLe {Ω : Type*} [MeasurableSpace Ω] {m p : ℕ}
     [NeZero m] [NeZero p] {P : Measure Ω} [IsProbabilityMeasure P]

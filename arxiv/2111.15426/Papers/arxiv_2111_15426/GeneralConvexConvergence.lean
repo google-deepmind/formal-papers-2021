@@ -67,7 +67,7 @@ $\sigma^{(0)} = 2 / (m \tau^{(0)} \|A\|_{\mathrm{op}}^2)$ initial dual step size
 `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Matrix Metric Set
 open scoped BigOperators ENNReal NNReal RealInnerProductSpace Topology

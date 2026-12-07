@@ -1,5 +1,7 @@
 # Improving Lower Bounds for Equitable Chromatic Number (`arXiv:2106.03409v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Emanuel Florentin Olariu and Cristian Frăsinaru, *"Improving Lower Bounds for Equitable Chromatic Number"*, Faculty of Computer Science, Alexandru Ioan Cuza University Iași, Technical Report TR 21-01 (`arXiv:2106.03409v1`, June 2021).
 
 ## Source & Attribution

@@ -1,5 +1,7 @@
 # Stereographic Geometry of Coherence and Which-path Information
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Yusef Maleki, *Stereographic Geometry of Coherence and Which-path Information* (`arXiv:2106.06884v1`).
 
 ## Source & Attribution

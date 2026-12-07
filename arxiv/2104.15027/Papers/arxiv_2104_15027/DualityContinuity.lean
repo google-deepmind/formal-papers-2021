@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lorenzo Miretti, Emil Björnson, David
    Gesbert, "Team MMSE Precoding with Applications to Cell-free Massive MIMO", arXiv:2104.15027
-   (v1), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
+   (v2), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -32,20 +32,20 @@ team MSE and rates with respect to dual uplink weights under standard Lean axiom
 
 ## Main declarations
 
-* `Papers.«arxiv-2104.15027».teamOptPrecoder`, `Papers.«arxiv-2104.15027».teamOptMSE`,
-  `Papers.«arxiv-2104.15027».teamOptRate`, `Papers.«arxiv-2104.15027».uatfRate_le_teamOptRate`
-* `Papers.«arxiv-2104.15027».hasAllGainsL2_of_ae_gram_posDef`,
-  `Papers.«arxiv-2104.15027».regHardeningRateRegion_eq_hardeningRateRegion_of_ae_gram_posDef`,
-  `Papers.«arxiv-2104.15027».hasAllGainsL2_teamOptPrecoder_of_pos`
-* `Papers.«arxiv-2104.15027».teamOptRate_subset_morph_contradiction`
-* `Papers.«arxiv-2104.15027».continuousOn_teamOptRate_pos`,
-  `Papers.«arxiv-2104.15027».continuousOn_teamOptRate_of_hasAllGainsL2`,
-  `Papers.«arxiv-2104.15027».continuousOn_teamOptRate_of_ae_gram_posDef`
+* `Papers.arxiv_2104_15027.teamOptPrecoder`, `Papers.arxiv_2104_15027.teamOptMSE`,
+  `Papers.arxiv_2104_15027.teamOptRate`, `Papers.arxiv_2104_15027.uatfRate_le_teamOptRate`
+* `Papers.arxiv_2104_15027.hasAllGainsL2_of_ae_gram_posDef`,
+  `Papers.arxiv_2104_15027.regHardeningRateRegion_eq_hardeningRateRegion_of_ae_gram_posDef`,
+  `Papers.arxiv_2104_15027.hasAllGainsL2_teamOptPrecoder_of_pos`
+* `Papers.arxiv_2104_15027.teamOptRate_subset_morph_contradiction`
+* `Papers.arxiv_2104_15027.continuousOn_teamOptRate_pos`,
+  `Papers.arxiv_2104_15027.continuousOn_teamOptRate_of_hasAllGainsL2`,
+  `Papers.arxiv_2104_15027.continuousOn_teamOptRate_of_ae_gram_posDef`
 
 ## Source correspondence
 
-* `ms.tex` (`arXiv:2104.15027v1`):
-  * Appendix `\label{proof:duality}` (`ms.tex:498-516`): team-optimal UatF rates,
+* `ms.tex` (`arXiv:2104.15027v2`):
+  * Appendix A-A (`ms.tex:498-516`): team-optimal UatF rates,
     subset weight-morphing contradiction, and continuity of optimal team MSE and rates.
 -/
 
@@ -63,7 +63,7 @@ section TeamOptDefs
 variable {Ω : Type*} [MeasurableSpace Ω] {L N K : ℕ}
 variable {α : Fin L → Type*} [∀ l, MeasurableSpace (α l)]
 
-/-- Selected team-optimal precoder solving Problem `\eqref{eq:team_prob}` for weights `w` and user
+/-- Selected team-optimal precoder solving Problem Eq. (5) for weights `w` and user
 `k` (`ms.tex:120, 498`). -/
 noncomputable def teamOptPrecoder (μ : Measure Ω) (S : ∀ l, Ω → α l) (w : Fin K → ℝ)
     (H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ) (P : ℝ) (k : Fin K) :

@@ -15,17 +15,18 @@ public import Papers.arxiv_2111_00597.ErrorBounds
 /-!
 # Optimal State, Adjoint, and Dual-Weighted Residual Cost Error Bounds
 
-Formalizes Section 2.2.2 (`Cost Functional Error Bound`, lines 701–762 of `rb_mpc_arxiv.tex`) of
+Formalizes Section 2.2.2 (`Cost Functional Error Bound`, lines 753–814 of `rb_mpc_arxiv.tex`) of
 Saskia Dietze and Martin A. Grepl, *"Reduced Order Model Predictive Control for Parametrized
-Parabolic Partial Differential Equations"* (`arXiv:2111.00597`, `2021-10-31`), under standard Lean
-axioms:
+Parabolic Partial Differential Equations"* (`arXiv:2111.00597v2`, updated `2022-10-25`), under
+standard Lean axioms:
 
 - Optimal state error bound (`lem:OptStateErrBound0`) and repaired optimal adjoint error bound
   (`lem:OptAdjointErrBound`, using terminal observation weight `σ₂²` in place of `σ₂² / 2`).
 - Dual-weighted residual (DWR) cost functional error bounds (`prop:OptCostInitErrBound`,
   `eq:OptCostInitErrBound_C` and `eq:OptCostInitErrBound_UC`) and specializations to
   `optimalValue` and `reducedOptimalValue`.
-- Zero-initial-error sharpenings for `y₀ ∈ Y_N` (Remark at lines 759–761 of `rb_mpc_arxiv.tex`).
+- Zero-initial-error sharpenings for `y₀ ∈ Y_N` (Remark 2.8 at lines 811–813 of
+  `rb_mpc_arxiv.tex`).
 -/
 
 public section
@@ -176,7 +177,7 @@ def deltaOptAdjoint (y₀ : Y) (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_
   let hK : 0 < K := Nat.lt_of_le_of_lt (Nat.zero_le _) k.isLt
   Real.sqrt ((2 * S.τ / S.αLB) *
       ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j), ‖S.adjointResidual y_d y_N p_N j‖ ^ 2 +
-    (2 * S.C_D ^ 4 * S.σ₁ ^ 2 / S.αLB ^ 2 + S.σ₂ ^ 2) *
+    (2 * S.cD ^ 4 * S.σ₁ ^ 2 / S.αLB ^ 2 + S.σ₂ ^ 2) *
       S.deltaOptState y₀ y_d y_N p_N u_N (lastStep hK) ^ 2)
 
 theorem deltaOptAdjoint_def (y₀ : Y) (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
@@ -186,7 +187,7 @@ theorem deltaOptAdjoint_def (y₀ : Y) (y_d : Fin K → Y) (y_N : Fin (K + 1) �
       Real.sqrt ((2 * S.τ / S.αLB) *
           ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j),
             ‖S.adjointResidual y_d y_N p_N j‖ ^ 2 +
-        (2 * S.C_D ^ 4 * S.σ₁ ^ 2 / S.αLB ^ 2 + S.σ₂ ^ 2) *
+        (2 * S.cD ^ 4 * S.σ₁ ^ 2 / S.αLB ^ 2 + S.σ₂ ^ 2) *
           S.deltaOptState y₀ y_d y_N p_N u_N (lastStep hK) ^ 2) := by rfl
 
 theorem deltaOptAdjoint_nonneg (y₀ : Y) (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
@@ -199,7 +200,7 @@ private lemma adjointEnergyNorm_error_le_of_stateBound (hK : 0 < K)
     {B : ℝ} (hB_nn : 0 ≤ B) (hstate : S.stateEnergyNorm (y - y_N) (lastStep hK) ≤ B) (k : Fin K) :
     S.adjointEnergyNorm (p - p_N) k ≤ Real.sqrt ((2 * S.τ / S.αLB) *
         ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j), ‖S.adjointResidual y_d y_N p_N j‖ ^ 2 +
-      (2 * S.C_D ^ 4 * S.σ₁ ^ 2 / S.αLB ^ 2 + S.σ₂ ^ 2) * B ^ 2) := by
+      (2 * S.cD ^ 4 * S.σ₁ ^ 2 / S.αLB ^ 2 + S.σ₂ ^ 2) * B ^ 2) := by
   have hα := S.hαLB_pos; have hCD := S.hC_D_nonneg; have hσ₁ := S.hσ₁_nonneg
   have hadj := S.adjointEnergyNormSq_error_le hK (y_N := y_N) (p_N := p_N) hp k
   have hstate_sq : S.stateEnergyNormSq (y - y_N) (lastStep hK) ≤ B ^ 2 := by
@@ -211,21 +212,21 @@ private lemma adjointEnergyNorm_error_le_of_stateBound (hK : 0 < K)
       ((le_add_of_nonneg_left (S.mass_self_nonneg _)).trans hstate_sq)
   have hobs_sum : S.τ * ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j),
         S.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ) ≤
-      (S.C_D ^ 2 / S.αLB) * B ^ 2 := by
+      (S.cD ^ 2 / S.αLB) * B ^ 2 := by
     have hsub := Finset.sum_le_sum_of_subset_of_nonneg
       (Finset.filter_subset (fun j : Fin K ↦ k ≤ j) Finset.univ)
       fun (j : Fin K) _ _ ↦ S.obsInner_self_nonneg (y j.succ - y_N j.succ)
     have hle_cd : ∑ j : Fin K, S.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ) ≤
-        S.C_D ^ 2 * ∑ j : Fin K, ‖y j.succ - y_N j.succ‖ ^ 2 := by
+        S.cD ^ 2 * ∑ j : Fin K, ‖y j.succ - y_N j.succ‖ ^ 2 := by
       rw [Finset.mul_sum]; exact Finset.sum_le_sum fun j _ ↦ S.obsInner_self_le_C_D_sq _
     have hsq_y := pow_le_pow_left₀ (Real.sqrt_nonneg _) hsqrt_y 2
     rw [Real.sq_sqrt (mul_nonneg S.hτ_pos.le (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _)),
       div_pow, Real.sq_sqrt hα.le] at hsq_y
     calc S.τ * ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j),
           S.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ)
-        ≤ S.C_D ^ 2 * (S.τ * ∑ j : Fin K, ‖y j.succ - y_N j.succ‖ ^ 2) := by
+        ≤ S.cD ^ 2 * (S.τ * ∑ j : Fin K, ‖y j.succ - y_N j.succ‖ ^ 2) := by
           linarith [mul_le_mul_of_nonneg_left (hsub.trans hle_cd) S.hτ_pos.le]
-      _ ≤ (S.C_D ^ 2 / S.αLB) * B ^ 2 :=
+      _ ≤ (S.cD ^ 2 / S.αLB) * B ^ 2 :=
           (mul_le_mul_of_nonneg_left hsq_y (sq_nonneg _)).trans_eq (by ring)
   have hobs_K : S.obsInner (y (Fin.last K) - y_N (Fin.last K))
       (y (Fin.last K) - y_N (Fin.last K)) ≤ B ^ 2 := by
@@ -233,11 +234,11 @@ private lemma adjointEnergyNorm_error_le_of_stateBound (hK : 0 < K)
       mul_nonneg S.hτ_pos.le (Finset.sum_nonneg fun j _ ↦ S.isCoercive_a.apply_self_nonneg _)
     rw [S.stateEnergyNormSq_last hK] at hstate_sq; simp only [Pi.sub_apply] at hstate_sq ha_sum
     exact (S.obsInner_self_le_mass _).trans (by linarith)
-  have hterm1 : (2 * S.C_D ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) *
+  have hterm1 : (2 * S.cD ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) *
         ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j),
           S.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ) ≤
-      (2 * S.C_D ^ 4 * S.σ₁ ^ 2 / S.αLB ^ 2) * B ^ 2 :=
-    ((mul_le_mul_of_nonneg_left hobs_sum (by positivity : 0 ≤ 2 * S.C_D ^ 2 * S.σ₁ ^ 2 / S.αLB)
+      (2 * S.cD ^ 4 * S.σ₁ ^ 2 / S.αLB ^ 2) * B ^ 2 :=
+    ((mul_le_mul_of_nonneg_left hobs_sum (by positivity : 0 ≤ 2 * S.cD ^ 2 * S.σ₁ ^ 2 / S.αLB)
       ).trans_eq' (by ring)).trans_eq (by ring)
   have hterm2 := mul_le_mul_of_nonneg_left hobs_K (sq_nonneg S.σ₂)
   rw [adjointEnergyNorm_def]; exact Real.sqrt_le_sqrt (by linarith)
@@ -584,9 +585,9 @@ theorem abs_optimalValue_sub_reducedOptimalValue_le_univ (Y_N : Submodule ℝ Y)
     (S.optimalTriple_spec hK Set.univ_nonempty isClosed_univ convex_univ y₀ y_d u_d)
     (S.reducedOptimalTriple_spec Y_N hm hK Set.univ_nonempty isClosed_univ convex_univ y₀ y_d u_d)
 
-/-! ### 3. Zero-Initial-Error Sharpenings (Remark at lines 759–761) -/
+/-! ### 3. Zero-Initial-Error Sharpenings (Remark at lines 811–813) -/
 
-/-- Sharpened optimal state error bound when `y₀ ∈ Y_N` (`R_0 = 0`, Remark at lines 759–761). -/
+/-- Sharpened optimal state error bound when `y₀ ∈ Y_N` (`R_0 = 0`, Remark at lines 811–813). -/
 def deltaOptStateZeroInit (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
     (u_N : Fin K → EuclideanSpace ℝ (Fin m)) (k : Fin K) : ℝ :=
   Real.sqrt ((2 * S.τ / S.αLB) *
@@ -621,13 +622,13 @@ theorem stateEnergyNorm_error_le_deltaOptStateZeroInit (hK : 0 < K)
   have hm : S.mass (y₀ - y_N 0) (y₀ - y_N 0) = 0 := by rw [S.mass_self, hinit, norm_zero, sq]; ring
   rw [stateEnergyNorm_def, deltaOptStateZeroInit_def]; exact Real.sqrt_le_sqrt (by linarith)
 
-/-- Sharpened optimal adjoint error bound when `y₀ ∈ Y_N` (Remark at lines 759–761). -/
+/-- Sharpened optimal adjoint error bound when `y₀ ∈ Y_N` (Remark at lines 811–813). -/
 def deltaOptAdjointZeroInit (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
     (u_N : Fin K → EuclideanSpace ℝ (Fin m)) (k : Fin K) : ℝ :=
   let hK : 0 < K := Nat.lt_of_le_of_lt (Nat.zero_le _) k.isLt
   Real.sqrt ((2 * S.τ / S.αLB) *
       ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j), ‖S.adjointResidual y_d y_N p_N j‖ ^ 2 +
-    (2 * S.C_D ^ 4 * S.σ₁ ^ 2 / S.αLB ^ 2 + S.σ₂ ^ 2) *
+    (2 * S.cD ^ 4 * S.σ₁ ^ 2 / S.αLB ^ 2 + S.σ₂ ^ 2) *
       S.deltaOptStateZeroInit y_d y_N p_N u_N (lastStep hK) ^ 2)
 
 theorem deltaOptAdjointZeroInit_def (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
@@ -637,7 +638,7 @@ theorem deltaOptAdjointZeroInit_def (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y
       Real.sqrt ((2 * S.τ / S.αLB) *
           ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j),
             ‖S.adjointResidual y_d y_N p_N j‖ ^ 2 +
-        (2 * S.C_D ^ 4 * S.σ₁ ^ 2 / S.αLB ^ 2 + S.σ₂ ^ 2) *
+        (2 * S.cD ^ 4 * S.σ₁ ^ 2 / S.αLB ^ 2 + S.σ₂ ^ 2) *
           S.deltaOptStateZeroInit y_d y_N p_N u_N (lastStep hK) ^ 2) := by rfl
 
 theorem deltaOptAdjointZeroInit_nonneg (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
@@ -657,7 +658,7 @@ theorem adjointEnergyNorm_error_le_deltaOptAdjointZeroInit (hK : 0 < K)
     (S.deltaOptStateZeroInit_nonneg _ _ _ _ _)
     (S.stateEnergyNorm_error_le_deltaOptStateZeroInit hK ht hu_N hinit (lastStep hK)) k
 
-/-- Sharpened unconstrained DWR cost functional bound when `y₀ ∈ Y_N` (Remark lines 759–761). -/
+/-- Sharpened unconstrained DWR cost functional bound when `y₀ ∈ Y_N` (Remark lines 811–813). -/
 def deltaOptCostUnconstrainedZeroInit (hK : 0 < K) (y_d : Fin K → Y)
     (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y) (u_N : Fin K → EuclideanSpace ℝ (Fin m)) : ℝ :=
   (1 / 2) * (S.deltaState y_N u_N (lastStep hK) *
@@ -681,7 +682,7 @@ theorem deltaOptCostUnconstrainedZeroInit_nonneg (hK : 0 < K) (y_d : Fin K → Y
   have := S.deltaOptStateZeroInit_nonneg y_d y_N p_N u_N (lastStep hK)
   rw [deltaOptCostUnconstrainedZeroInit_def]; positivity
 
-/-- Sharpened constrained DWR cost functional bound when `y₀ ∈ Y_N` (Remark lines 759–761). -/
+/-- Sharpened constrained DWR cost functional bound when `y₀ ∈ Y_N` (Remark lines 811–813). -/
 def deltaOptCostConstrainedZeroInit (hK : 0 < K) (y_d : Fin K → Y)
     (u_d : Fin K → EuclideanSpace ℝ (Fin m))
     (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y) (u_N : Fin K → EuclideanSpace ℝ (Fin m)) : ℝ :=
@@ -737,7 +738,7 @@ private lemma dwr_residual_abs_le_zeroInit (hK : 0 < K)
   rw [← S.deltaState_last hK] at h2; rw [← S.deltaAdjoint_zero hK] at h3
   rw [deltaOptCostUnconstrainedZeroInit_def]; linarith
 
-/-- Sharpened constrained cost error bound when `y₀ ∈ Y_N` (Remark lines 759–761). -/
+/-- Sharpened constrained cost error bound when `y₀ ∈ Y_N` (Remark lines 811–813). -/
 theorem costFunctional_sub_le_deltaOptCostConstrainedZeroInit {Y_N : Submodule ℝ Y} (hK : 0 < K)
     {U_ad : Set (Fin K → EuclideanSpace ℝ (Fin m))} {y₀ : Y} {y_d : Fin K → Y}
     {u_d : Fin K → EuclideanSpace ℝ (Fin m)} {y : Fin (K + 1) → Y} {p : Fin K → Y}
@@ -768,7 +769,7 @@ theorem costFunctional_sub_le_deltaOptCostConstrainedZeroInit {Y_N : Submodule �
   linarith [neg_le_abs (S.τ * ∑ k : Fin K, S.stateResidual y_N u_N k (p k - p_N k)),
     neg_le_abs (S.τ * ∑ k : Fin K, S.adjointResidual y_d y_N p_N k (y k.succ - y_N k.succ))]
 
-/-- Sharpened unconstrained cost error bound when `y₀ ∈ Y_N` (Remark lines 759–761). -/
+/-- Sharpened unconstrained cost error bound when `y₀ ∈ Y_N` (Remark lines 811–813). -/
 theorem abs_costFunctional_sub_le_deltaOptCostUnconstrainedZeroInit {Y_N : Submodule ℝ Y}
     (hK : 0 < K) {y₀ : Y} {y_d : Fin K → Y} {u_d : Fin K → EuclideanSpace ℝ (Fin m)}
     {y : Fin (K + 1) → Y} {p : Fin K → Y} {u : Fin K → EuclideanSpace ℝ (Fin m)}

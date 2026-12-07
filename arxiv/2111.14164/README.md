@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2111.14164`: *Primitive Axial Algebras Are of Jordan Type*
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Under standard Lean axioms Lean 4 (`v4.36.0`, `module` system) formalization of the two-sided primitive
 axial algebra theory and main results of `main.tex`
 (root umbrella: [`Papers/arxiv_2111_14164.lean`](Papers/arxiv_2111_14164/), module
@@ -8,7 +10,7 @@ axial algebra theory and main results of `main.tex`
 ## Formalization Notes
 
 All references below are to `main.tex` (Louis Rowen and Yoav
-Segev, *Primitive axial algebras are of Jordan type*, `arXiv:2111.14164`, published in *Journal
+Segev, *Primitive axial algebras are of Jordan type*, `arXiv:2111.14164v3`, published in *Journal
 of Pure and Applied Algebra*, 2023-03-01, DOI `https://doi.org/10.1016/j.jpaa.2022.107206`; no
 explicit `vN` version metadata file is staged locally).
 

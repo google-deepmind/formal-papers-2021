@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Prashant Goyal, Dhiraj Patel, Sivananthan
    Sampath, "Random Sampling in Reproducing Kernel Subspace of Mixed Lebesgue Spaces",
-   arXiv:2102.08632 (v1), https://arxiv.org/abs/2102.08632, DOI: https://doi.org/10.1002/mma.8821.
+   arXiv:2102.08632 (v2), https://arxiv.org/abs/2102.08632, DOI: https://doi.org/10.1002/mma.8821.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -12,6 +12,8 @@ module
 -/
 
 public import Papers.arxiv_2102_08632.Defs
+public import Mathlib.Probability.Distributions.Uniform
+public import Mathlib.Probability.Independence.Basic
 
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
@@ -24,26 +26,28 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import Mathlib.Probability.Moments.Variance
 import Mathlib.Topology.Semicontinuity.Basic
 import TauCeti.MeasureTheory.Constructions.Pi
-import all Papers.arxiv_2102_08632.Defs
 
 /-!
-# Counterexample Building Blocks and Errata 2, 3, 4, 6 for `arXiv:2102.08632v1`
+# Counterexample Building Blocks and Errata for `arXiv:2102.08632v2`
 
 Shared continuous compactly supported tensor/lattice building blocks (`trap`, `trap_integral`,
 `trap_sq_integral`, `rankMKernel`, `hasKernelDecay_of_band_bound`, `isRegularKernel_of_band_lip`,
 `rank1_prod1D_props`, `rank2_disjoint_props`) and genuine-carrier counterexamples on
-`(Fin 1 → ℝ) × ℝ` for four source statement discrepancies in `arXiv:2102.08632v1`:
+`(Fin 1 → ℝ) × ℝ` for five source statement discrepancies in `arXiv:2102.08632v2`:
 
 * `Papers.«arxiv-2102.08632».erratum_lemma3_3_denominator_counterexample`: Lemma 3.3
   (`Random.tex:289-295`).
 * `Papers.«arxiv-2102.08632».erratum_lemma4_1_part3_exponent_counterexample`: Lemma 4.1(3) and
-  Theorem 4.4 (`Random.tex:342, 510`).
+  Theorem 4.5 (`Random.tex:342, 510`).
 * `Papers.«arxiv-2102.08632».erratum_lemma4_2_d_factor_counterexample`: Lemma 4.2(d)
   (`Random.tex:355, 385-391`).
 * `Papers.«arxiv-2102.08632».erratum_theorem4_6_nonuniqueness_counterexample`: Theorem 4.6
   (`Random.tex:589-596`).
+* `Papers.«arxiv-2102.08632».erratum_theorem4_5_small_cube_counterexample`: Theorem 4.5
+  (`Random.tex:507-518, 537, 543`) without `1 ≤ R, 1 ≤ S₀`.
 -/
 
 public section
@@ -1127,5 +1131,300 @@ theorem erratum_theorem4_6_nonuniqueness_counterexample :
   · exact le_max_of_le_left (by linarith)
 
 end Erratum6
+
+section Erratum8
+
+open ProbabilityTheory
+
+/-- Genuine-carrier counterexample showing that Theorem 4.5 (`Random.tex:507-518`) fails when
+`R < 1` or `S < 1` (`R = S = 1/2`, `n = 1`, `p = q = 1`, `δ = 1/2`, `μ = 1/2`): a continuous
+compactly supported rank-1 orthonormal kernel `K` supported on `C_{1/2, 1/2}` satisfies all
+standing assumptions, yet for every `G > 0, C₂ > 0, k > 0` there exist `l = 1`, `m ≥ 1` and
+i.i.d. uniform samples on `C_{1/2, 1/2}` for which the upper sampling bound fails with probability
+arbitrarily close to `1`, violating the `1 - 3 a exp(-b ...)` lower bound. -/
+theorem erratum_theorem4_5_small_cube_counterexample :
+    ∃ (K : ((Fin 1 → ℝ) × ℝ) → ((Fin 1 → ℝ) × ℝ) → ℝ) (c α β : ℝ),
+      Continuous (Function.uncurry K) ∧ IsSymmetricKernel 1 K ∧ HasKernelDecay 1 K 1 1 c α β ∧
+      IsRegularKernel 1 K ∧ IsIdempotentKernel 1 K 1 1 ∧
+      ∀ {G C₂ k : ℝ}, 0 < G → 0 < C₂ → 0 < k →
+        ∃ (l m : ℕ) (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω)
+          (W : Fin l × Fin m → Ω → (Fin 1 → ℝ) × ℝ),
+          0 < l ∧ 0 < m ∧ iIndepFun W P ∧
+          (∀ idx, pdf.IsUniform (W idx) (cube 1 (1 / 2) (1 / 2)) P
+            ((volume : Measure (Fin 1 → ℝ)).prod volume)) ∧
+          let D : ℝ := sSup ((fun z ↦ mixedFunNorm 1 (K z) (conjExp 1) (conjExp 1)) ''
+            cube 1 (1 / 2) (1 / 2)) / (1 - (1 / 2 : ℝ))
+          let a : ℝ := Real.exp (G * (1 / 2 + 1 / 2 : ℝ) ^ (1 ^ 2 + 1))
+          let b : ℝ := min (Real.sqrt 2 * C₂) (3 / (4 * k))
+          P.real {ω | ∀ f ∈ concentratedSet 1 K 1 1 (1 / 2) (1 / 2) (1 / 2),
+            ((l : ℝ) ^ (1 / (1 : ℝ≥0∞).toReal) * (m : ℝ) ^ (1 / (1 : ℝ≥0∞).toReal) *
+              (1 - (1 / 2 : ℝ)) ^ ((1 : ℝ≥0∞).toReal * (1 : ℝ≥0∞).toReal) *
+              D ^ (1 - (1 : ℝ≥0∞).toReal * (1 : ℝ≥0∞).toReal) /
+              ((1 / 2 : ℝ) ^ ((1 : ℝ) * (1 : ℝ≥0∞).toReal) * (1 / 2 : ℝ) ^ (1 : ℝ≥0∞).toReal) *
+              (1 - (1 / 2 : ℝ)) * mixedFunNorm 1 f 1 1 ≤
+              mixedSeqNorm (fun idx : Fin l × Fin m ↦ f (W idx ω)) 1 1) ∧
+            (mixedSeqNorm (fun idx : Fin l × Fin m ↦ f (W idx ω)) 1 1 ≤
+              (l * m : ℝ) * (1 + (1 / 2 : ℝ) * D ^ (1 - (1 : ℝ≥0∞).toReal * (1 : ℝ≥0∞).toReal)) *
+                mixedFunNorm 1 f 1 1)} <
+          1 - 3 * a * Real.exp
+            (-b * ((1 / 2 : ℝ) ^ 2 * (l * m : ℝ) *
+              (1 - (1 / 2 : ℝ)) ^ (2 * ((1 : ℝ≥0∞).toReal * (1 : ℝ≥0∞).toReal)) *
+              D ^ (2 * (1 - (1 : ℝ≥0∞).toReal * (1 : ℝ≥0∞).toReal)) /
+              (12 * (1 / 2 : ℝ) ^ (2 * (1 : ℝ) * (1 : ℝ≥0∞).toReal) *
+                (1 / 2 : ℝ) ^ (2 * (1 : ℝ≥0∞).toReal) +
+                D ^ (1 - (1 : ℝ≥0∞).toReal * (1 : ℝ≥0∞).toReal) *
+                  (1 / 2 : ℝ) ^ ((1 : ℝ) * (1 : ℝ≥0∞).toReal) *
+                  (1 / 2 : ℝ) ^ (1 : ℝ≥0∞).toReal))) := by
+  let u1d : ℝ → ℝ := fun t ↦ Real.sqrt 6 * trap 0 (1 / 4) t
+  have hu_props := scaled_trap_props (c := Real.sqrt 6) (a := 0) (b := 1 / 4) (M := 1 / 4)
+    (Real.sqrt_nonneg _) le_rfl (by norm_num) le_rfl
+  obtain ⟨hcu, hsu, hbu, hlu, hiu1, hiu2, hi_u, hi2_u, hnn_u⟩ := hu_props
+  have hiu2_eq : ∫ t : ℝ, (u1d t) ^ 2 = 1 := by
+    refine hiu2.trans ?_
+    rw [Real.sq_sqrt (by norm_num)]
+    norm_num
+  have hiu1_eq : ∫ t : ℝ, u1d t = Real.sqrt 6 / 4 := by
+    refine hiu1.trans ?_
+    ring
+  have hrank := rank1_prod1D_props hcu hcu (M := 1 / 4) (Bu := Real.sqrt 6) (Bv := Real.sqrt 6)
+    (Lu := Real.sqrt 6 / (1 / 4 - 0)) (Lv := Real.sqrt 6 / (1 / 4 - 0)) (by norm_num)
+    (Real.sqrt_nonneg _) (Real.sqrt_nonneg _) (by positivity) (by positivity) hsu hsu hbu hbu
+    hlu hlu hiu2_eq hiu2_eq (p := 1) (q := 1) le_rfl le_rfl
+  rcases hrank with ⟨hcontK, hsymK, ⟨c, hdecK⟩, hregK, hidempK, hrep_psi, hc_psi, hs_psi, _⟩
+  let psi : (Fin 1 → ℝ) × ℝ → ℝ := fun z ↦ u1d (z.1 0) * u1d z.2
+  let K : ((Fin 1 → ℝ) × ℝ) → ((Fin 1 → ℝ) × ℝ) → ℝ := fun z w ↦ psi z * psi w
+  refine ⟨K, c, 6, 6, hcontK, hsymK, hdecK, hregK, hidempK, ?_⟩
+  let f : (Fin 1 → ℝ) × ℝ → ℝ := (8 / 3 : ℝ) • psi
+  have hf_cont : Continuous f := hc_psi.const_mul (8 / 3 : ℝ)
+  have hf_nonneg : ∀ z, 0 ≤ f z := fun z ↦
+    mul_nonneg (by norm_num) (mul_nonneg (hnn_u _) (hnn_u _))
+  have hf_le16 : ∀ z, f z ≤ 16 := fun z ↦ by
+    have h1 := hbu (z.1 0)
+    have h2 := hbu z.2
+    rw [abs_of_nonneg (hnn_u _)] at h1 h2
+    have hpsi_le : psi z ≤ 6 := by
+      dsimp only [psi]
+      calc u1d (z.1 0) * u1d z.2
+          ≤ Real.sqrt 6 * Real.sqrt 6 := mul_le_mul h1 h2 (hnn_u _) (Real.sqrt_nonneg _)
+        _ = 6 := Real.mul_self_sqrt (by norm_num)
+    have : f z = (8 / 3 : ℝ) * psi z := rfl
+    linarith
+  have hf_supp : ∀ z, z ∉ cube 1 (1 / 2) (1 / 2) → f z = 0 := fun z hz ↦ by
+    have hlt : 1 / 4 < ‖z‖ := by
+      by_contra hle
+      push Not at hle
+      apply hz
+      rw [cube_eq_closedBall_of_eq 1 (by norm_num), Metric.mem_closedBall, dist_zero_right]
+      linarith
+    have hpsi0 : psi z = 0 := hs_psi z hlt
+    simp [f, hpsi0]
+  have hf_rep : f ∈ reproducingSubspace 1 K 1 1 := by
+    refine (mem_reproducingSubspace_iff ..).2 ⟨((memMixedFun_iff ..).1 hrep_psi.1).const_smul _,
+      fun z ↦ ?_⟩
+    change integralOp 1 K ((8 / 3 : ℝ) • psi) z = ((8 / 3 : ℝ) • psi) z
+    rw [integralOp_def, show (fun w ↦ K z w * ((8 / 3 : ℝ) • psi) w) =
+        fun w ↦ (8 / 3 : ℝ) * (K z w * psi w) from funext fun w ↦ by
+          simp only [Pi.smul_apply, smul_eq_mul]; ring,
+      integral_const_mul, ← integralOp_def, hrep_psi.2 z]
+    rfl
+  have hpsi_norm1 : mixedFunNorm 1 psi 1 1 = 3 / 8 := by
+    rw [eMixedFunNorm_prod_1d hi_u.aestronglyMeasurable hi_u.aestronglyMeasurable 1 1,
+      eLpNorm_one_eq_of_nonneg hi_u hnn_u, hiu1_eq,
+      ← ENNReal.ofReal_mul (by positivity), ENNReal.toReal_ofReal (by positivity),
+      show Real.sqrt 6 / 4 * (Real.sqrt 6 / 4) = (Real.sqrt 6 * Real.sqrt 6) / 16 by ring,
+      Real.mul_self_sqrt (by norm_num)]
+    norm_num
+  have hf_norm1 : mixedFunNorm 1 f 1 1 = 1 := by
+    rw [mixedFunNorm_smul_eq (8 / 3 : ℝ) hc_psi 1 1, abs_of_nonneg (by norm_num), hpsi_norm1]
+    norm_num
+  have hf_cube_norm : mixedCubeNorm 1 (1 / 2) (1 / 2) f 1 1 = 1 := by
+    have hnorm_eq : mixedCubeNorm 1 (1 / 2) (1 / 2) f 1 1 = mixedFunNorm 1 f 1 1 := by
+      have hind : (cube 1 (1 / 2) (1 / 2)).indicator f = f := by
+        ext z
+        by_cases hz : z ∈ cube 1 (1 / 2) (1 / 2)
+        · rw [Set.indicator_of_mem hz]
+        · rw [Set.indicator_of_notMem hz, hf_supp z hz]
+      rw [← mixedFunNormOn_cube_eq, mixedFunNormOn_def, hind, ← mixedFunNorm_def]
+    exact hnorm_eq.trans hf_norm1
+  have hf_conc : f ∈ concentratedSet 1 K 1 1 (1 / 2) (1 / 2) (1 / 2) :=
+    (mem_concentratedSet_iff ..).2 ⟨hf_rep, by rw [hf_norm1, hf_cube_norm]; norm_num⟩
+  have hf_int : Integrable f μ1 :=
+    compact_closedBall_integrable (M := 1 / 4) hf_cont fun z hz ↦ by
+      have : z ∉ cube 1 (1 / 2) (1 / 2) := fun hmem ↦ by
+        rw [cube_eq_closedBall_of_eq 1 (by norm_num), Metric.mem_closedBall,
+          dist_zero_right] at hmem
+        linarith
+      exact hf_supp z this
+  have hf_int_cube : ∫ z in cube 1 (1 / 2) (1 / 2), f z ∂μ1 = 1 := by
+    rw [setIntegral_eq_integral_of_forall_compl_eq_zero hf_supp]
+    have h1 : ∫ z, psi z ∂μ1 = 3 / 8 := by
+      rw [integral_prod_1d, hiu1_eq,
+        show Real.sqrt 6 / 4 * (Real.sqrt 6 / 4) = (Real.sqrt 6 * Real.sqrt 6) / 16 by ring,
+        Real.mul_self_sqrt (by norm_num)]
+      norm_num
+    change ∫ z, (8 / 3 : ℝ) * psi z ∂μ1 = 1
+    rw [integral_const_mul, h1]
+    norm_num
+  intro G C₂ k hG hC₂ hk1
+  set a : ℝ := Real.exp (G * (1 / 2 + 1 / 2 : ℝ) ^ (1 ^ 2 + 1))
+  set b : ℝ := min (Real.sqrt 2 * C₂) (3 / (4 * k))
+  have hb_pos : 0 < b := lt_min (by positivity) (by positivity)
+  set r : ℝ := b * ((1 / 2 : ℝ) ^ 2 * (1 - (1 / 2 : ℝ)) ^ 2 /
+    (12 * (1 / 2 : ℝ) ^ 4 + (1 / 2 : ℝ) ^ 2))
+  have hr_pos : 0 < r := by positivity
+  have ht1 : Tendsto (fun m : ℕ ↦ (256 : ℝ) / (25 * (m : ℝ))) atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop
+      (tendsto_natCast_atTop_atTop.const_mul_atTop (by norm_num : (0 : ℝ) < 25))
+  have ht2 : Tendsto (fun m : ℕ ↦ 3 * a * Real.exp (-r * (m : ℝ))) atTop (𝓝 0) := by
+    have hneg : Tendsto (fun m : ℕ ↦ Real.exp (-r * (m : ℝ))) atTop (𝓝 0) := by
+      have harg : Tendsto (fun m : ℕ ↦ -(r * (m : ℝ))) atTop atBot :=
+        tendsto_neg_atTop_atBot.comp
+          (tendsto_natCast_atTop_atTop.const_mul_atTop hr_pos)
+      exact (Real.tendsto_exp_atBot.comp harg).congr fun m ↦ by simp [neg_mul]
+    simpa using hneg.const_mul (3 * a)
+  have ht_sum : Tendsto (fun m : ℕ ↦ (256 : ℝ) / (25 * (m : ℝ)) + 3 * a * Real.exp (-r * (m : ℝ)))
+      atTop (𝓝 (0 + 0)) := ht1.add ht2
+  rw [zero_add] at ht_sum
+  obtain ⟨m, hm_lt, hm1⟩ := ((ht_sum.eventually (gt_mem_nhds zero_lt_one)).and
+    (eventually_ge_atTop (1 : ℕ))).exists
+  let μC : Measure ((Fin 1 → ℝ) × ℝ) := μ1[|cube 1 (1 / 2) (1 / 2)]
+  let P : Measure (Fin 1 × Fin m → (Fin 1 → ℝ) × ℝ) := Measure.pi (fun _ ↦ μC)
+  let W : Fin 1 × Fin m → (Fin 1 × Fin m → (Fin 1 → ℝ) × ℝ) → (Fin 1 → ℝ) × ℝ := fun idx ω ↦ ω idx
+  have hvol_eq : μ1 (cube 1 (1 / 2) (1 / 2)) = ENNReal.ofReal (1 / 4) := by
+    rw [volume_cube (by norm_num)]; norm_num
+  have hvol_ne0 : μ1 (cube 1 (1 / 2) (1 / 2)) ≠ 0 := by rw [hvol_eq]; norm_num
+  have hvol_net : μ1 (cube 1 (1 / 2) (1 / 2)) ≠ ∞ := by rw [hvol_eq]; exact ENNReal.ofReal_ne_top
+  have hprob_μC : IsProbabilityMeasure μC :=
+    ProbabilityTheory.cond_isProbabilityMeasure_of_finite hvol_ne0 hvol_net
+  have hW_indep : iIndepFun W P :=
+    ProbabilityTheory.iIndepFun_pi (fun _ ↦ measurable_id.aemeasurable)
+  have hW_unif : ∀ idx, pdf.IsUniform (W idx) (cube 1 (1 / 2) (1 / 2)) P μ1 := fun idx ↦ by
+    change ProbabilityTheory.HasLaw (Function.eval idx) (μ1[|cube 1 (1 / 2) (1 / 2)]) P
+    exact ⟨(measurable_pi_apply idx).aemeasurable, (measurePreserving_eval (fun _ ↦ μC) idx).map_eq⟩
+  refine ⟨1, m, (Fin 1 × Fin m → (Fin 1 → ℝ) × ℝ), inferInstance, P, W, one_pos,
+    lt_of_lt_of_le Nat.zero_lt_one hm1, hW_indep, hW_unif, ?_⟩
+  dsimp only
+  simp only [ENNReal.toReal_one, Nat.cast_one, one_mul, div_one, sub_self, Real.rpow_zero,
+    Real.rpow_one, mul_one]
+  rw [show (2 : ℝ) * 0 = 0 by ring, Real.rpow_zero, mul_one]
+  simp only [Real.rpow_two]
+  let X : Fin m → (Fin 1 × Fin m → (Fin 1 → ℝ) × ℝ) → ℝ := fun j ω ↦ f (W (0, j) ω)
+  have hX_meas (j : Fin m) : Measurable (X j) :=
+    hf_cont.measurable.comp (measurable_pi_apply (0, j))
+  have hX_bd (j : Fin m) (ω) : X j ω ∈ Set.Icc (0 : ℝ) 16 := ⟨hf_nonneg _, hf_le16 _⟩
+  have hX_memLp (j : Fin m) : MemLp (X j) 2 P :=
+    MemLp.of_bound (hX_meas j).aestronglyMeasurable 16 (Eventually.of_forall fun ω ↦ by
+      rw [Real.norm_eq_abs, abs_of_nonneg (hf_nonneg _)]; exact hf_le16 _)
+  have hX_mean (j : Fin m) : P[X j] = 4 := by
+    have hmp : MeasurePreserving (W (0, j)) P μC := measurePreserving_eval (fun _ ↦ μC) (0, j)
+    change ∫ ω, f (W (0, j) ω) ∂P = 4
+    rw [← integral_map (measurable_pi_apply (0, j)).aemeasurable hf_cont.aestronglyMeasurable,
+      hmp.map_eq]
+    change ∫ z, f z ∂((μ1 (cube 1 (1 / 2) (1 / 2)))⁻¹ • μ1.restrict (cube 1 (1 / 2) (1 / 2))) = 4
+    rw [integral_smul_measure, smul_eq_mul, hvol_eq, ENNReal.toReal_inv,
+      ENNReal.toReal_ofReal (by norm_num), hf_int_cube]
+    norm_num
+  have hS_int (s : Finset (Fin m)) : Integrable (fun ω ↦ ∑ j ∈ s, X j ω) P := by
+    induction s using Finset.induction with
+    | empty => simp
+    | insert a s ha ih =>
+      simp only [Finset.sum_insert ha]
+      exact ((hX_memLp a).integrable one_le_two).add ih
+  have hS_sum (s : Finset (Fin m)) : P[fun ω ↦ ∑ j ∈ s, X j ω] = (s.card : ℝ) * 4 := by
+    induction s using Finset.induction with
+    | empty => simp
+    | insert a s ha ih =>
+      simp only [Finset.sum_insert ha, Finset.card_insert_of_notMem ha, Nat.cast_add, Nat.cast_one]
+      rw [integral_add ((hX_memLp a).integrable one_le_two) (hS_int s), hX_mean a, ih]
+      ring
+  have hS_mean : P[fun ω ↦ ∑ j : Fin m, X j ω] = 4 * (m : ℝ) := by
+    simpa [Finset.card_univ, Fintype.card_fin, mul_comm] using hS_sum Finset.univ
+  have hS_var : variance (fun ω ↦ ∑ j : Fin m, X j ω) P ≤ (m : ℝ) * 64 := by
+    have hpi_ind : Set.Pairwise ↑(Finset.univ : Finset (Fin m)) fun j₁ j₂ ↦
+        X j₁ ⟂ᵢ[P] X j₂ := by
+      intro j₁ _ j₂ _ hne
+      have hidx : ((0 : Fin 1), j₁) ≠ ((0 : Fin 1), j₂) := by simp [hne]
+      exact (hW_indep.indepFun hidx).comp hf_cont.measurable hf_cont.measurable
+    have hsum_var := IndepFun.variance_sum (s := Finset.univ) (X := X) (μ := P)
+      (fun j _ ↦ hX_memLp j) hpi_ind
+    have hfn_eq : (∑ j ∈ Finset.univ, X j) = fun ω ↦ ∑ j : Fin m, X j ω := by
+      ext ω; simp
+    rw [← hfn_eq, hsum_var]
+    calc ∑ j : Fin m, variance (X j) P
+        ≤ ∑ _j : Fin m, ((16 - 0) / 2 : ℝ) ^ 2 :=
+          Finset.sum_le_sum fun j _ ↦
+            variance_le_sq_of_bounded (Eventually.of_forall (hX_bd j)) (hX_meas j).aemeasurable
+      _ = (m : ℝ) * 64 := by
+          simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+          norm_num
+  have hS_meas : Measurable (fun ω ↦ ∑ j : Fin m, X j ω) := by
+    suffices ∀ s : Finset (Fin m), Measurable (fun ω ↦ ∑ j ∈ s, X j ω) from this _
+    intro s
+    induction s using Finset.induction with
+    | empty => simp [measurable_const]
+    | insert a s ha ih => simp only [Finset.sum_insert ha]; exact (hX_meas a).add ih
+  have hS_memLp : MemLp (fun ω ↦ ∑ j : Fin m, X j ω) 2 P :=
+    MemLp.of_bound hS_meas.aestronglyMeasurable ((16 : ℝ) * m) (Eventually.of_forall fun ω ↦ by
+      rw [Real.norm_eq_abs, abs_of_nonneg (Finset.sum_nonneg fun j _ ↦ hf_nonneg _)]
+      calc ∑ j : Fin m, X j ω ≤ ∑ _j : Fin m, (16 : ℝ) :=
+            Finset.sum_le_sum fun j _ ↦ hf_le16 _
+        _ = (16 : ℝ) * m := by simp [mul_comm])
+  let Good : Set (Fin 1 × Fin m → (Fin 1 → ℝ) × ℝ) :=
+    {ω | ∀ g ∈ concentratedSet 1 K 1 1 (1 / 2) (1 / 2) (1 / 2),
+      ((m : ℝ) * (1 - 1 / 2) / (1 / 2 * (1 / 2)) * (1 - 1 / 2) * mixedFunNorm 1 g 1 1 ≤
+        mixedSeqNorm (fun idx : Fin 1 × Fin m ↦ g (W idx ω)) 1 1) ∧
+      (mixedSeqNorm (fun idx : Fin 1 × Fin m ↦ g (W idx ω)) 1 1 ≤
+        (m : ℝ) * (1 + 1 / 2) * mixedFunNorm 1 g 1 1)}
+  have hGood_sub : Good ⊆ {ω | (5 / 2 : ℝ) * (m : ℝ) ≤
+      |(∑ j : Fin m, X j ω) - P[fun ω ↦ ∑ j : Fin m, X j ω]|} := by
+    intro ω hω
+    have hup := (hω f hf_conc).2
+    rw [hf_norm1, mul_one] at hup
+    have hseq : ∑ j : Fin m, X j ω ≤ mixedSeqNorm (fun idx : Fin 1 × Fin m ↦ f (W idx ω)) 1 1 := by
+      have he : eMixedSeqNorm (fun idx : Fin 1 × Fin m ↦ f (W idx ω)) 1 1 =
+          ∑ j : Fin m, ‖f (W (0, j) ω)‖ₑ := by
+        rw [eMixedSeqNorm_eq_tsum _ one_ne_zero ENNReal.one_ne_top one_ne_zero ENNReal.one_ne_top]
+        simp [ENNReal.toReal_one, ENNReal.rpow_one]
+      rw [mixedSeqNorm_def, mixedLpNorm_def, ← eMixedSeqNorm_def, he,
+        ENNReal.toReal_sum (fun j _ ↦ eNorm_ne_top)]
+      refine Finset.sum_le_sum fun j _ ↦ ?_
+      rw [Real.eNorm_eq_ofReal_abs, ENNReal.toReal_ofReal (abs_nonneg _)]
+      exact le_abs_self _
+    have hle : ∑ j : Fin m, X j ω ≤ (3 / 2 : ℝ) * (m : ℝ) := hseq.trans (by linarith)
+    dsimp only [Set.mem_ofPred_eq]
+    rw [hS_mean]
+    have hm_nn : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+    rw [abs_of_nonpos (by linarith)]
+    linarith
+  have hm_pos : (0 : ℝ) < m := Nat.cast_pos.2 (lt_of_lt_of_le Nat.zero_lt_one hm1)
+  have hcheb := meas_ge_le_variance_div_sq hS_memLp (c := (5 / 2 : ℝ) * (m : ℝ)) (by positivity)
+  have hP_le : P.real Good ≤ (256 : ℝ) / (25 * (m : ℝ)) := by
+    have h1 : P.real Good ≤
+        P.real {ω | (5 / 2 : ℝ) * (m : ℝ) ≤
+          |(∑ j : Fin m, X j ω) - P[fun ω ↦ ∑ j : Fin m, X j ω]|} :=
+      measureReal_mono hGood_sub
+    have h2 : P.real {ω | (5 / 2 : ℝ) * (m : ℝ) ≤
+          |(∑ j : Fin m, X j ω) - P[fun ω ↦ ∑ j : Fin m, X j ω]|} ≤
+        variance (fun ω ↦ ∑ j : Fin m, X j ω) P / ((5 / 2 : ℝ) * (m : ℝ)) ^ 2 := by
+      rw [Measure.real_def]
+      exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hcheb).trans_eq
+        (ENNReal.toReal_ofReal (div_nonneg (variance_nonneg _ _) (sq_nonneg _)))
+    have h3 : variance (fun ω ↦ ∑ j : Fin m, X j ω) P / ((5 / 2 : ℝ) * (m : ℝ)) ^ 2 ≤
+        ((m : ℝ) * 64) / ((5 / 2 : ℝ) * (m : ℝ)) ^ 2 :=
+      div_le_div_of_nonneg_right hS_var (sq_nonneg _)
+    have h4 : ((m : ℝ) * 64) / ((5 / 2 : ℝ) * (m : ℝ)) ^ 2 = (256 : ℝ) / (25 * (m : ℝ)) := by
+      field_simp; ring
+    exact h1.trans (h2.trans (h3.trans_eq h4))
+  have hrhs_eq :
+      -b * ((1 / 2 : ℝ) ^ 2 * (m : ℝ) * (1 - (1 / 2 : ℝ)) ^ 2 /
+        (12 * (1 / 2 : ℝ) ^ 2 * (1 / 2 : ℝ) ^ 2 + (1 / 2 : ℝ) * (1 / 2 : ℝ))) =
+      -r * (m : ℝ) := by
+    dsimp only [r]
+    ring
+  rw [hrhs_eq]
+  change P.real Good < 1 - 3 * a * Real.exp (-r * (m : ℝ))
+  linarith
+
+end Erratum8
 
 end Papers.arxiv_2102_08632

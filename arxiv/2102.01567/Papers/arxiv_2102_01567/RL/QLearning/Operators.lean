@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zaiwei Chen, Siva Theja Maguluri, Sanjay
    Shakkottai, Karthikeyan Shanmugam, "A Lyapunov Theory for Finite-Sample Guarantees of
-   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v1),
+   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v4),
    https://arxiv.org/abs/2102.01567. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2102_01567.RL.MDP
 
 Markovian stochastic approximation reformulation, ergodicity assumption, geometric mixing of the
 1-step trajectory chain, and `ℓ_∞` contraction of the expected Bellman operator
-(`arXiv:2102.01567v1`, §3.1 and Appendix B.1, under standard Lean axioms).
+(`arXiv:2102.01567v4`, §3.1 and Appendix B.1, under standard Lean axioms).
 
 ## Main declarations
 * `qTemporalDiff`, `qLearningIterate`, `qLearningOp`, `qLearningIterate_eq_saIterate`.
@@ -27,7 +27,7 @@ Markovian stochastic approximation reformulation, ergodicity assumption, geometr
   `eq_optimalRewardQValue_of_expectedOp_qLearningOp`, `saFixedPoint_expectedOp_qLearningOp_eq`.
 
 ## Source correspondence
-`arXiv.tex` (`arXiv:2102.01567v1`): `\label{eq:Q-learning}` (312), `\label{as:Q}` (317),
+`arXiv.tex` (`arXiv:2102.01567v4`): `\label{eq:Q-learning}` (312), `\label{as:Q}` (317),
 `\label{prop:Q-learning}` (338), `\label{pf:prop:Q}` (1275).
 -/
 @[expose] public section

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sridhar Chellappa, Lihong Feng, Valentin de
    la Rubia, Peter Benner, "Inf-Sup-Constant-Free State Error Estimator for Model Order
-   Reduction of Parametric Systems in Electromagnetics", arXiv:2104.12802 (v1),
+   Reduction of Parametric Systems in Electromagnetics", arXiv:2104.12802 (v3),
    https://arxiv.org/abs/2104.12802. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.Probability.Distributions.Gaussian.Fernique
 # Randomized State Error Estimator, Complex Hermitian Repair, and Estimator Comparison
 
 This module formalizes the randomized state error estimator reviewed in Section 4 (`sec:rand_est`
-and `subsec:comp`) of Chellappa, Feng, de la Rubia, and Benner (`arXiv:2104.12802v1`), along with
+and `subsec:comp`) of Chellappa, Feng, de la Rubia, and Benner (`arXiv:2104.12802v3`), along with
 the complex Hermitian/norm-squared repairs required for complex electromagnetic systems and
 explicit one-dimensional errata counterexamples.
 
@@ -49,7 +49,7 @@ explicit one-dimensional errata counterexamples.
 ## Source correspondence
 
 - `InfSup_Free_Error_Estimation_MPITemplate.tex`
-  (`arXiv:2104.12802v1`, Section `\label{sec:rand_est}` & Subsection `\label{subsec:comp}`):
+  (`arXiv:2104.12802v3`, Section `\label{sec:rand_est}` & Subsection `\label{subsec:comp}`):
   - Eq. (`eq:err_rand`) and bullet 3 of `\label{subsec:comp}`: `covWeightedNormSq`,
     `covWeightedNormSq_one_eq_norm_sq`, `integral_dotProduct_sq_multivariateGaussian`,
     `quadForm_integral_outer_multivariateGaussian`, `integral_dotProduct_sq_stdGaussian`.

@@ -30,7 +30,7 @@ $\mathcal{F}_h : \mathcal{S}(h\mathbb{Z}^n; \mathbb{C} \otimes \mathcal{C}\ell_{
 Brillouin distributions $C^\infty(Q_h; \mathbb{C} \otimes \mathcal{C}\ell_{n,n})'$, smooth
 embedding, and Parseval Fourier duality equivalence
 $C^\infty(Q_h)' \simeq \mathcal{S}'(h\mathbb{Z}^n)$ from Sections 2.2 and 5.2 of Nelson Faustino,
-*On fractional semidiscrete Dirac operators of Lévy-Leblond type* (`arXiv:2105.00355v1`), under
+*On fractional semidiscrete Dirac operators of Lévy-Leblond type* (`arXiv:2105.00355v2`), under
 standard Lean axioms.
 
 ## Main declarations
@@ -1463,7 +1463,7 @@ theorem discreteFourierDistEquiv_smooth_eq_temperedDistEquiv (n : ℕ) {h : ℝ}
       temperedDistEquiv n hh
         ⟨discreteFourierInv h g, temperedGrowth_discreteFourierInv_of_smooth hh g⟩ :=
   DFunLike.ext _ _ fun Φ ↦ by
-    rw [discreteFourierDistEquiv_smooth, temperedDistEquiv_apply]; rfl
+    rw [discreteFourierDistEquiv_smooth n hh g Φ, temperedDistEquiv_apply]; rfl
 
 /-- Inverse Parseval duality on tempered-growth lattice sequences:
 `(discreteFourierDistEquiv n hh).symm (temperedDistEquiv n hh Ψ) f =

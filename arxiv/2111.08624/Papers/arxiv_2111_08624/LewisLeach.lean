@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Antonios Mitsopoulos, Michael Tsamparlis,
-   "Integrable time-dependent central potentials", arXiv:2111.08624 (v1),
+   "Integrable time-dependent central potentials", arXiv:2111.08624 (v2),
    https://arxiv.org/abs/2111.08624, DOI: https://doi.org/10.1016/j.physleta.2021.127825.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 # Lewis–Leach One-Dimensional Invariants and Leach 1985 Hierarchy
 
 Formalization of the background classifications surveyed in Section 1 (`sec.intro`, `NP.7`–`NP.9`,
-`NP.3`, `NP.11`–`NP.14`) of `arXiv:2111.08624v1`:
+`NP.3`, `NP.11`–`NP.14`) of `arXiv:2111.08624v2`:
 
 1. Lewis–Leach 1D time-dependent potentials (`lewisLeachPotential`, `lewisLeachErmakovPotential`)
    and their conserved QFIs (`lewisLeachQfi`, `lewisLeachErmakovQfi`), linked via the Ermakov

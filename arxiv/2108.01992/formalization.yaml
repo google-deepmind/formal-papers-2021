@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2108.01992"
     source_category: "arxiv"
     arxiv: "2108.01992"
+    arxiv_version: "v1"
     submitted_date: "2021-08-04"
     doi: "10.1007/s11128-022-03417-9"
     venue: "Quantum Inf Process 21, 74 (2022)"

@@ -17,10 +17,10 @@ public import Papers.arxiv_2110_02831.ConstrainedTableDP
 
 Algebraic generating-series equivalences and verified boundary-height DP checks confirming every
 entry of Tables 1–4 in Section 3 of Jean-Luc Baril and Sergey Kirgizov, *Lattice paths with a
-first return decomposition constrained by the maximal height of a pattern* (`arXiv:2110.02831v1`),
+first return decomposition constrained by the maximal height of a pattern* (`arXiv:2110.02831v2`),
 under standard Lean axioms.
 
-## Source correspondence (`arXiv:2110.02831v1`)
+## Source correspondence (`arXiv:2110.02831v2`)
 
 - Section 3 (`h = h_U`, L303–305): `dyckWordPathHeightSeries_eq`, `dyckPathHeightSeries_eq`,
   `motzkinPathHeightSeries_eq`, `skewDyckPathHeightSeries_eq`, `skewMotzkinPathHeightSeries_eq`.

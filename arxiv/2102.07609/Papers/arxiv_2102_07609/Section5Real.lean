@@ -7,7 +7,7 @@ module
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without
    warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See
-   Papers/arxiv-2102.07609/README.md.
+   README.md.
 -/
 
 public import PaperLib.Analysis.LipschitzSelection.Conjectures
@@ -27,77 +27,77 @@ one-dimensional remark (`THE_CORE_VERSION_2_ARXIV_JAN_2022_.tex`, lines `1523–
 of Pavel Shvartsman, *On the Core of a Low Dimensional Set-Valued Mapping*, `arXiv:2102.07609v2`,
 together with a compiling source-divergence disproof for the unguarded one-dimensional parameter
 claim, the transfer to arbitrary one-dimensional real normed spaces `X` (`Module.finrank ℝ X = 1`),
-and the global closure of `\label{BR-IT}`, `\label{ST-IT}`, and the 1D Finiteness Principle across
+and the global closure of Conjecture 1.8, Conjecture 1.12, and the 1D Finiteness Principle across
 all real normed and Banach spaces.
 
 ## Main declarations
 
-All declarations live in `namespace Papers.«arxiv-2102.07609»`:
+All declarations live in `namespace Papers.arxiv_2102_07609`:
 
-- **One-dimensional Helly and commutation**: `Papers.«arxiv-2102.07609».helly_theorem_real`,
-  `Papers.«arxiv-2102.07609».helly_theorem_real_compact`,
-  `Papers.«arxiv-2102.07609».sInter_add_closedBall_eq_iInter_real`,
-  `Papers.«arxiv-2102.07609».sInter_closedThickening_eq_iInter_real`.
+- **One-dimensional Helly and commutation**: `Papers.arxiv_2102_07609.helly_theorem_real`,
+  `Papers.arxiv_2102_07609.helly_theorem_real_compact`,
+  `Papers.arxiv_2102_07609.sInter_add_closedBall_eq_iInter_real`,
+  `Papers.arxiv_2102_07609.sInter_closedThickening_eq_iInter_real`.
 - **Balanced refinements in `ℝ` and 1D real normed spaces**:
-  `Papers.«arxiv-2102.07609».balancedRefinement_mem_compactConvexDimLe_real`,
-  `Papers.«arxiv-2102.07609».hausdorffEDist_balancedRefinement_le_real`,
-  `Papers.«arxiv-2102.07609».isGammaCore_balancedRefinement_real`,
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_real_stabilization`,
-  `Papers.«arxiv-2102.07609».balancedRefinementCoreConjectureFor_one_real`,
-  `Papers.«arxiv-2102.07609».balancedRefinementStabilizationConjectureFor_one_real`,
-  `Papers.«arxiv-2102.07609».hasFinitenessPrinciple_one_real`,
-  `Papers.«arxiv-2102.07609».isGammaCore_balancedRefinement_of_finrank_eq_one`,
-  `Papers.«arxiv-2102.07609».balancedRefinementCoreConjectureFor_one_of_finrank_eq_one`,
-  `Papers.«arxiv-2102.07609».balancedRefinementStabilizationConjectureFor_one_of_finrank_eq_one`,
-  `Papers.«arxiv-2102.07609».hasFinitenessPrinciple_one_of_finrank_eq_one`.
-- **Global closure for `m = 1` (`\label{BR-IT}`, `\label{ST-IT}`, 1D Finiteness Principle)**:
-  `Papers.«arxiv-2102.07609».balancedRefinementCoreConjectureFor_one_of_subsingleton`,
-  `Papers.«arxiv-2102.07609».balancedRefinementCoreConjecture_one`,
-  `Papers.«arxiv-2102.07609».balancedRefinementStabilizationConjecture_one`,
-  `Papers.«arxiv-2102.07609».hasFinitenessPrinciple_one`.
+  `Papers.arxiv_2102_07609.balancedRefinement_mem_compactConvexDimLe_real`,
+  `Papers.arxiv_2102_07609.hausdorffEDist_balancedRefinement_le_real`,
+  `Papers.arxiv_2102_07609.isGammaCore_balancedRefinement_real`,
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_real_stabilization`,
+  `Papers.arxiv_2102_07609.balancedRefinementCoreConjectureFor_one_real`,
+  `Papers.arxiv_2102_07609.balancedRefinementStabilizationConjectureFor_one_real`,
+  `Papers.arxiv_2102_07609.hasFinitenessPrinciple_one_real`,
+  `Papers.arxiv_2102_07609.isGammaCore_balancedRefinement_of_finrank_eq_one`,
+  `Papers.arxiv_2102_07609.balancedRefinementCoreConjectureFor_one_of_finrank_eq_one`,
+  `Papers.arxiv_2102_07609.balancedRefinementStabilizationConjectureFor_one_of_finrank_eq_one`,
+  `Papers.arxiv_2102_07609.hasFinitenessPrinciple_one_of_finrank_eq_one`.
+- **Global closure for `m = 1` (Conjecture 1.8, Conjecture 1.12, 1D Finiteness Principle)**:
+  `Papers.arxiv_2102_07609.balancedRefinementCoreConjectureFor_one_of_subsingleton`,
+  `Papers.arxiv_2102_07609.balancedRefinementCoreConjecture_one`,
+  `Papers.arxiv_2102_07609.balancedRefinementStabilizationConjecture_one`,
+  `Papers.arxiv_2102_07609.hasFinitenessPrinciple_one`.
 - **Compiling source-divergence disproof**:
-  `Papers.«arxiv-2102.07609».exists_counterexample_prop_x1dim_gamma_lt_lambda1`,
-  `Papers.«arxiv-2102.07609».exists_counterexample_prop_x1dim_two_one`,
-  `Papers.«arxiv-2102.07609».not_forall_prop_x1dim_without_gamma_ge_lambda1`.
+  `Papers.arxiv_2102_07609.exists_counterexample_prop_x1dim_gamma_lt_lambda1`,
+  `Papers.arxiv_2102_07609.exists_counterexample_prop_x1dim_two_one`,
+  `Papers.arxiv_2102_07609.not_forall_prop_x1dim_without_gamma_ge_lambda1`.
 
 ## Source correspondence
 
-- `\label{H-R}`: `Papers.«arxiv-2102.07609».helly_theorem_real`,
-  `Papers.«arxiv-2102.07609».helly_theorem_real_compact`,
-  `Papers.«arxiv-2102.07609».sInter_add_closedBall_eq_iInter_real`,
-  `Papers.«arxiv-2102.07609».sInter_closedThickening_eq_iInter_real`.
-- `\label{X-1DIM}`, `\label{F1-PR1}`:
-  `Papers.«arxiv-2102.07609».balancedRefinement_mem_compactConvexDimLe_real`,
-  `Papers.«arxiv-2102.07609».hausdorffEDist_balancedRefinement_le_real`,
-  `Papers.«arxiv-2102.07609».isGammaCore_balancedRefinement_real`,
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_real_stabilization`,
-  `Papers.«arxiv-2102.07609».balancedRefinementCoreConjectureFor_one_real`,
-  `Papers.«arxiv-2102.07609».balancedRefinementStabilizationConjectureFor_one_real`,
-  `Papers.«arxiv-2102.07609».hasFinitenessPrinciple_one_real`,
-  `Papers.«arxiv-2102.07609».isGammaCore_balancedRefinement_of_finrank_eq_one`,
-  `Papers.«arxiv-2102.07609».balancedRefinementCoreConjectureFor_one_of_finrank_eq_one`,
-  `Papers.«arxiv-2102.07609».balancedRefinementStabilizationConjectureFor_one_of_finrank_eq_one`,
-  `Papers.«arxiv-2102.07609».hasFinitenessPrinciple_one_of_finrank_eq_one`,
-  `Papers.«arxiv-2102.07609».exists_counterexample_prop_x1dim_gamma_lt_lambda1`,
-  `Papers.«arxiv-2102.07609».exists_counterexample_prop_x1dim_two_one`,
-  `Papers.«arxiv-2102.07609».not_forall_prop_x1dim_without_gamma_ge_lambda1`.
-- `\label{BR-IT}`, `\label{ST-IT}`, and global 1D Finiteness Principle:
-  `Papers.«arxiv-2102.07609».balancedRefinementCoreConjectureFor_one_of_subsingleton`,
-  `Papers.«arxiv-2102.07609».balancedRefinementCoreConjecture_one`,
-  `Papers.«arxiv-2102.07609».balancedRefinementStabilizationConjecture_one`,
-  `Papers.«arxiv-2102.07609».hasFinitenessPrinciple_one`.
+- Lemma 5.2: `Papers.arxiv_2102_07609.helly_theorem_real`,
+  `Papers.arxiv_2102_07609.helly_theorem_real_compact`,
+  `Papers.arxiv_2102_07609.sInter_add_closedBall_eq_iInter_real`,
+  `Papers.arxiv_2102_07609.sInter_closedThickening_eq_iInter_real`.
+- Proposition 5.1, Eq. (5.1):
+  `Papers.arxiv_2102_07609.balancedRefinement_mem_compactConvexDimLe_real`,
+  `Papers.arxiv_2102_07609.hausdorffEDist_balancedRefinement_le_real`,
+  `Papers.arxiv_2102_07609.isGammaCore_balancedRefinement_real`,
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_real_stabilization`,
+  `Papers.arxiv_2102_07609.balancedRefinementCoreConjectureFor_one_real`,
+  `Papers.arxiv_2102_07609.balancedRefinementStabilizationConjectureFor_one_real`,
+  `Papers.arxiv_2102_07609.hasFinitenessPrinciple_one_real`,
+  `Papers.arxiv_2102_07609.isGammaCore_balancedRefinement_of_finrank_eq_one`,
+  `Papers.arxiv_2102_07609.balancedRefinementCoreConjectureFor_one_of_finrank_eq_one`,
+  `Papers.arxiv_2102_07609.balancedRefinementStabilizationConjectureFor_one_of_finrank_eq_one`,
+  `Papers.arxiv_2102_07609.hasFinitenessPrinciple_one_of_finrank_eq_one`,
+  `Papers.arxiv_2102_07609.exists_counterexample_prop_x1dim_gamma_lt_lambda1`,
+  `Papers.arxiv_2102_07609.exists_counterexample_prop_x1dim_two_one`,
+  `Papers.arxiv_2102_07609.not_forall_prop_x1dim_without_gamma_ge_lambda1`.
+- Conjecture 1.8, Conjecture 1.12, and global 1D Finiteness Principle:
+  `Papers.arxiv_2102_07609.balancedRefinementCoreConjectureFor_one_of_subsingleton`,
+  `Papers.arxiv_2102_07609.balancedRefinementCoreConjecture_one`,
+  `Papers.arxiv_2102_07609.balancedRefinementStabilizationConjecture_one`,
+  `Papers.arxiv_2102_07609.hasFinitenessPrinciple_one`.
 
 ## Formalization notes
 
-- `\label{X-1DIM}` (lines `4958–4985`) asserts `d_H(F^[1](x), F^[1](y)) ≤ γ ρ(x, y)` for
+- Proposition 5.1 (lines `4958–4985`) asserts `d_H(F^[1](x), F^[1](y)) ≤ γ ρ(x, y)` for
   every `λ₁ ≥ 1` and `γ ≥ 1` independently, whereas the proof (lines `5052–5114`) takes `λ₁ = γ`
   and proves `d_H(F^[1](x), F^[1](y)) ≤ λ₁ ρ(x, y)` (source divergence when `γ < λ₁`), which
-  holds iff `λ₁ ≤ γ` (`Papers.«arxiv-2102.07609».isGammaCore_balancedRefinement_real`). Whenever
+  holds iff `λ₁ ≤ γ` (`Papers.arxiv_2102_07609.isGammaCore_balancedRefinement_real`). Whenever
   `γ < λ₁` (e.g. `λ₁ = 2, γ = 1`), `F(0) = [0, λ₁]`, `F(1) = {0}` on `{0, 1} ⊆ ℝ` gives
   `d_H(F^[1](0), F^[1](1)) = λ₁ > γ`
-  (`Papers.«arxiv-2102.07609».exists_counterexample_prop_x1dim_gamma_lt_lambda1`,
-  `Papers.«arxiv-2102.07609».exists_counterexample_prop_x1dim_two_one`,
-  `Papers.«arxiv-2102.07609».not_forall_prop_x1dim_without_gamma_ge_lambda1`).
+  (`Papers.arxiv_2102_07609.exists_counterexample_prop_x1dim_gamma_lt_lambda1`,
+  `Papers.arxiv_2102_07609.exists_counterexample_prop_x1dim_two_one`,
+  `Papers.arxiv_2102_07609.not_forall_prop_x1dim_without_gamma_ge_lambda1`).
 -/
 
 namespace Papers.arxiv_2102_07609
@@ -107,7 +107,7 @@ public section
 open Set Convex Metric
 open scoped NNReal ENNReal Pointwise
 
-/-! ### 1. One-dimensional Helly theorem and intersection-ball commutation (`\label{H-R}`) -/
+/-! ### 1. One-dimensional Helly theorem and intersection-ball commutation (Lemma 5.2) -/
 
 section RealHelly
 
@@ -147,7 +147,7 @@ private lemma helly_real_compact_indexed {ι : Type*} {I : ι → Set ℝ}
     ⟨le_csSup hbdd_a ⟨i, rfl⟩,
       csSup_le ⟨a i₀, ⟨i₀, rfl⟩⟩ (by rintro _ ⟨j, rfl⟩; exact hab j i)⟩
 
-/-- **One-dimensional Helly intersection theorem in `ℝ`** (`\label{H-R}`, part (a)): for any
+/-- **One-dimensional Helly intersection theorem in `ℝ`** (Lemma 5.2, part (a)): for any
 collection `𝒦` of closed convex subsets of `ℝ` that is either finite or contains at least one
 bounded member, if every two members of `𝒦` intersect, then `⋂₀ 𝒦` is nonempty. -/
 theorem helly_theorem_real {𝒦 : Set (Set ℝ)}
@@ -184,7 +184,7 @@ theorem helly_theorem_real {𝒦 : Set (Set ℝ)}
         exact ⟨t, ⟨ht₁, ht₀⟩, ⟨ht₂, ht₀⟩⟩
     exact ⟨t, Set.mem_sInter.mpr fun K hK ↦ (Set.mem_iInter.mp ht ⟨K, hK⟩).1⟩
 
-/-- **Compact-interval form of Helly's theorem in `ℝ`** (`\label{H-R}`, part (a)): if every two
+/-- **Compact-interval form of Helly's theorem in `ℝ`** (Lemma 5.2, part (a)): if every two
 members of a collection `𝒦` of compact convex subsets of `ℝ` intersect, then `⋂₀ 𝒦` is nonempty. -/
 theorem helly_theorem_real_compact {𝒦 : Set (Set ℝ)}
     (h_comp : ∀ K ∈ 𝒦, IsCompact K) (h_convex : ∀ K ∈ 𝒦, Convex ℝ K)
@@ -194,7 +194,7 @@ theorem helly_theorem_real_compact {𝒦 : Set (Set ℝ)}
         · exact Or.inl Set.finite_empty
         · exact Or.inr ⟨K₀, hK₀, (h_comp K₀ hK₀).isBounded⟩) h_pair
 
-/-- **One-dimensional intersection-ball commutation in `ℝ`** (`\label{H-R}`, part (b)): if `𝒦` is
+/-- **One-dimensional intersection-ball commutation in `ℝ`** (Lemma 5.2, part (b)): if `𝒦` is
 a collection of closed convex subsets of `ℝ` with nonempty intersection and `0 ≤ r`, then
 `(⋂₀ 𝒦) + B(0, r) = ⋂ K ∈ 𝒦, (K + B(0, r))`. -/
 theorem sInter_add_closedBall_eq_iInter_real {𝒦 : Set (Set ℝ)}
@@ -226,7 +226,7 @@ theorem sInter_add_closedBall_eq_iInter_real {𝒦 : Set (Set ℝ)}
     exact Metric.mem_closedBall.mp (Set.mem_sInter.mp hy B (Set.mem_insert B 𝒦))
 
 /-- Extended-radius (`r : ℝ≥0∞`) form of
-`Papers.«arxiv-2102.07609».sInter_add_closedBall_eq_iInter_real` (`\label{H-R}`, part (b)),
+`Papers.arxiv_2102_07609.sInter_add_closedBall_eq_iInter_real` (Lemma 5.2, part (b)),
 covering both finite radii and `r = ⊤`. -/
 theorem sInter_closedThickening_eq_iInter_real {𝒦 : Set (Set ℝ)}
     (h_closed : ∀ K ∈ 𝒦, IsClosed K) (h_convex : ∀ K ∈ 𝒦, Convex ℝ K)
@@ -242,13 +242,13 @@ theorem sInter_closedThickening_eq_iInter_real {𝒦 : Set (Set ℝ)}
 
 end RealHelly
 
-/-! ### 2. Balanced refinements in `ℝ` and 1D real normed spaces (`\label{X-1DIM}`) -/
+/-! ### 2. Balanced refinements in `ℝ` and 1D real normed spaces (Proposition 5.1) -/
 
 section RealBalancedRefinement
 
 variable {M : Type*} [PseudoEMetricSpace M]
 
-/-- **First balanced refinement membership in `Metric.compactConvexDimLe 1 ℝ`** (`\label{X-1DIM}`):
+/-- **First balanced refinement membership in `Metric.compactConvexDimLe 1 ℝ`** (Proposition 5.1):
 if `F : M → compactConvexDimLe 1 ℝ` admits `1`-Lipschitz selections on all `2`-point subsets and
 `1 ≤ λ₁`, then `balancedRefinement λ₁ F x ∈ compactConvexDimLe 1 ℝ` for every `x : M`. -/
 theorem balancedRefinement_mem_compactConvexDimLe_real {F : M → Set ℝ}
@@ -319,7 +319,7 @@ theorem balancedRefinement_mem_compactConvexDimLe_real {F : M → Set ℝ}
         exact ENNReal.ofReal_le_ofReal ha₂
   simpa [balancedRefinement_def, g, Set.sInter_range] using hne
 
-/-- **Sharp Hausdorff-Lipschitz bound for the first balanced refinement in `ℝ`** (`\label{X-1DIM}`):
+/-- **Sharp Hausdorff-Lipschitz bound for the first balanced refinement in `ℝ`** (Proposition 5.1):
 for `1 ≤ λ₁`, `hausdorffEDist (balancedRefinement λ₁ F x) (balancedRefinement λ₁ F y) ≤
 λ₁ * edist x y`. -/
 theorem hausdorffEDist_balancedRefinement_le_real {F : M → Set ℝ}
@@ -345,10 +345,10 @@ theorem hausdorffEDist_balancedRefinement_le_real {F : M → Set ℝ}
       gcongr; rw [add_comm, edist_comm a b]; exact edist_triangle b a z
   exact hausdorffEDist_le_of_closedThickening (edist_comm y x ▸ hsub y x) (hsub x y)
 
-/-- **Repaired one-dimensional core theorem in `ℝ`** (`\label{X-1DIM}`): if
+/-- **Repaired one-dimensional core theorem in `ℝ`** (Proposition 5.1): if
 `F : M → compactConvexDimLe 1 ℝ` admits `1`-Lipschitz selections on all `2`-point subsets,
 `1 ≤ λ₁`, and `λ₁ ≤ γ`, then `balancedRefinement λ₁ F` is a `γ`-core of `F`. (See
-`Papers.«arxiv-2102.07609».exists_counterexample_prop_x1dim_gamma_lt_lambda1` showing the necessity
+`Papers.arxiv_2102_07609.exists_counterexample_prop_x1dim_gamma_lt_lambda1` showing the necessity
 of `λ₁ ≤ γ`.) -/
 theorem isGammaCore_balancedRefinement_real {F : M → Set ℝ}
     (hF : ∀ z, F z ∈ compactConvexDimLe 1 ℝ) (hFS : HasFinsetLipschitzSelection F 2 1)
@@ -359,8 +359,8 @@ theorem isGammaCore_balancedRefinement_real {F : M → Set ℝ}
     fun x ↦ balancedRefinement_subset lam₁ F x, fun x y ↦ ?_⟩
   exact (hausdorffEDist_balancedRefinement_le_real hF hFS hlam₁ x y).trans (by gcongr)
 
-/-- **Stabilization of the one-dimensional balanced refinement in `ℝ`** (`\label{X-1DIM}`,
-`\label{ST-PR}`): whenever `1 ≤ λ₁ ≤ γ`, `iteratedBalancedRefinement [λ₁, γ] F =
+/-- **Stabilization of the one-dimensional balanced refinement in `ℝ`** (Proposition 5.1,
+Eq. (1.14)): whenever `1 ≤ λ₁ ≤ γ`, `iteratedBalancedRefinement [λ₁, γ] F =
 balancedRefinement λ₁ F`. -/
 theorem iteratedBalancedRefinement_real_stabilization {F : M → Set ℝ}
     (hF : ∀ z, F z ∈ compactConvexDimLe 1 ℝ) (hFS : HasFinsetLipschitzSelection F 2 1)
@@ -371,8 +371,8 @@ theorem iteratedBalancedRefinement_real_stabilization {F : M → Set ℝ}
       isGammaCore_balancedRefinement_real hF hFS hlam₁ hγ)
   funext x; simpa [iteratedBalancedRefinement_singleton] using hstab.2 x
 
-/-- **Resolution of `Metric.BalancedRefinementCoreConjectureFor M ℝ 1`** (`\label{X-1DIM}`,
-`\label{BR-IT}`) with optimal parameters `γ = 1` and `lams = [1]`. -/
+/-- **Resolution of `Metric.BalancedRefinementCoreConjectureFor M ℝ 1`** (Proposition 5.1,
+Conjecture 1.8) with optimal parameters `γ = 1` and `lams = [1]`. -/
 theorem balancedRefinementCoreConjectureFor_one_real :
     BalancedRefinementCoreConjectureFor M ℝ 1 := by
   refine ⟨1, [1], le_rfl, by simp [finitenessExponent_one_real], by simp, fun F hF hFS ↦ ?_⟩
@@ -380,14 +380,14 @@ theorem balancedRefinementCoreConjectureFor_one_real :
   simpa [iteratedBalancedRefinement_singleton] using
     isGammaCore_balancedRefinement_real hF hFS le_rfl le_rfl
 
-/-- **Resolution of `Metric.BalancedRefinementStabilizationConjectureFor M ℝ 1`** (`\label{X-1DIM}`,
-`\label{ST-IT}`). -/
+/-- **Resolution of `Metric.BalancedRefinementStabilizationConjectureFor M ℝ 1`** (Proposition 5.1,
+Conjecture 1.12). -/
 theorem balancedRefinementStabilizationConjectureFor_one_real :
     BalancedRefinementStabilizationConjectureFor M ℝ 1 :=
   balancedRefinementCoreConjectureFor_one_real.stabilization
 
 /-- **Exact `γ = 1` Finiteness Principle in `ℝ`** via
-`Papers.«arxiv-2102.07609».isGammaCore_balancedRefinement_real` and the `1`-Lipschitz midpoint
+`Papers.arxiv_2102_07609.isGammaCore_balancedRefinement_real` and the `1`-Lipschitz midpoint
 selector. -/
 theorem hasFinitenessPrinciple_one_real : HasFinitenessPrinciple M ℝ 1 1 :=
   ⟨zero_lt_one, fun _ hF hFS ↦ exists_lipschitzSelection_of_isGammaCore_one
@@ -434,8 +434,8 @@ private lemma balancedRefinement_image_linearIsometryEquiv
     simpa [e.isometry.edist_eq] using hwu
 
 /-- **Repaired one-dimensional core theorem in an arbitrary `1`-dimensional real normed space `X`**
-(`\label{X-1DIM}`, `Module.finrank ℝ X = 1`): transferred via a linear isometry equivalence
-`X ≃ₗᵢ[ℝ] ℝ` from `Papers.«arxiv-2102.07609».isGammaCore_balancedRefinement_real`. -/
+(Proposition 5.1, `Module.finrank ℝ X = 1`): transferred via a linear isometry equivalence
+`X ≃ₗᵢ[ℝ] ℝ` from `Papers.arxiv_2102_07609.isGammaCore_balancedRefinement_real`. -/
 theorem isGammaCore_balancedRefinement_of_finrank_eq_one
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     (hdim : Module.finrank ℝ X = 1) {F : M → Set X}
@@ -461,8 +461,8 @@ theorem isGammaCore_balancedRefinement_of_finrank_eq_one
       ← balancedRefinement_image_linearIsometryEquiv e]
     exact hcore'.2.2.2 x y
 
-/-- **Resolution of `Metric.BalancedRefinementCoreConjectureFor M X 1`** (`\label{X-1DIM}`,
-`\label{BR-IT}`) for any one-dimensional real normed vector space `X`
+/-- **Resolution of `Metric.BalancedRefinementCoreConjectureFor M X 1`** (Proposition 5.1,
+Conjecture 1.8) for any one-dimensional real normed vector space `X`
 (`Module.finrank ℝ X = 1`). -/
 theorem balancedRefinementCoreConjectureFor_one_of_finrank_eq_one
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
@@ -476,7 +476,7 @@ theorem balancedRefinementCoreConjectureFor_one_of_finrank_eq_one
       isGammaCore_balancedRefinement_of_finrank_eq_one hdim hF hFS le_rfl le_rfl
 
 /-- **Resolution of `Metric.BalancedRefinementStabilizationConjectureFor M X 1`**
-(`\label{X-1DIM}`, `\label{ST-IT}`) for any one-dimensional real normed vector space `X`
+(Proposition 5.1, Conjecture 1.12) for any one-dimensional real normed vector space `X`
 (`Module.finrank ℝ X = 1`). -/
 theorem balancedRefinementStabilizationConjectureFor_one_of_finrank_eq_one
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
@@ -496,11 +496,11 @@ theorem hasFinitenessPrinciple_one_of_finrank_eq_one
 
 end RealBalancedRefinement
 
-/-! ### 3. Source-divergence disproof for unguarded `\label{X-1DIM}` -/
+/-! ### 3. Source-divergence disproof for unguarded Proposition 5.1 -/
 
 section RealSourceDivergence
 
-/-- **Compiling disproof of the unguarded parameter claim in `\label{X-1DIM}`**: for every
+/-- **Compiling disproof of the unguarded parameter claim in Proposition 5.1**: for every
 `γ < λ₁` (in particular `λ₁ = 2`, `γ = 1` where both `1 ≤ λ₁` and `1 ≤ γ`), on the two-point metric
 space `M = {0, 1} ⊆ ℝ` there exists `F : M → Metric.compactConvexDimLe 1 ℝ` satisfying
 `Metric.HasFinsetLipschitzSelection F 2 1` whose `λ₁`-balanced refinement satisfies
@@ -569,7 +569,7 @@ theorem exists_counterexample_prop_x1dim_gamma_lt_lambda1 {lam₁ γ : ℝ≥0} 
   exact ⟨F, hF, hFS, hhd_eq, hlt, fun hcore ↦ not_le_of_gt hlt (hcore.2.2.2 x₀ x₁)⟩
 
 /-- Explicit `(λ₁, γ) = (2, 1)` specialization of
-`Papers.«arxiv-2102.07609».exists_counterexample_prop_x1dim_gamma_lt_lambda1`, where both
+`Papers.arxiv_2102_07609.exists_counterexample_prop_x1dim_gamma_lt_lambda1`, where both
 `1 ≤ (2 : ℝ≥0)` and `1 ≤ (1 : ℝ≥0)` hold yet `balancedRefinement 2 F` fails to be a `1`-core. -/
 theorem exists_counterexample_prop_x1dim_two_one :
     (1 : ℝ≥0) ≤ 2 ∧ (1 : ℝ≥0) ≤ 1 ∧
@@ -587,7 +587,7 @@ theorem exists_counterexample_prop_x1dim_two_one :
   ⟨by norm_num, le_rfl,
     exists_counterexample_prop_x1dim_gamma_lt_lambda1 (lam₁ := 2) (γ := 1) (by norm_num)⟩
 
-/-- Compiling refutation of the unguarded universal claim `\label{X-1DIM}` without the condition
+/-- Compiling refutation of the unguarded universal claim in Proposition 5.1 without the condition
 `λ₁ ≤ γ`. -/
 theorem not_forall_prop_x1dim_without_gamma_ge_lambda1 :
     ¬ ∀ (lam₁ γ : ℝ≥0), 1 ≤ lam₁ → 1 ≤ γ →
@@ -605,7 +605,7 @@ end RealSourceDivergence
 
 section OneDimGlobalClosure
 
-/-- **Resolution of `Metric.BalancedRefinementCoreConjectureFor M X 1`** (`\label{BR-IT}`) when
+/-- **Resolution of `Metric.BalancedRefinementCoreConjectureFor M X 1`** (Conjecture 1.8) when
 `X` is a subsingleton (`Module.rank ℝ X = 0`). -/
 theorem balancedRefinementCoreConjectureFor_one_of_subsingleton
     {M X : Type*} [PseudoEMetricSpace M] [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -625,7 +625,7 @@ theorem balancedRefinementCoreConjectureFor_one_of_subsingleton
       exact zero_le
 
 /-- **Global resolution of Shvartsman's balanced-refinement core conjecture at `m = 1`**
-(`\label{BR-IT}`): `Metric.BalancedRefinementCoreConjecture.{u, v} 1` holds unconditionally for all
+(Conjecture 1.8): `Metric.BalancedRefinementCoreConjecture.{u, v} 1` holds unconditionally for all
 extended pseudometric spaces `M : Type u` and real Banach spaces `X : Type v` (combining the
 `Subsingleton`, `finrank = 1`, and `1 < Module.rank ℝ X` cases). -/
 theorem balancedRefinementCoreConjecture_one.{u, v} :
@@ -643,7 +643,7 @@ theorem balancedRefinementCoreConjecture_one.{u, v} :
       exact balancedRefinementCoreConjectureFor_one_of_finrank_eq_one (by omega)
 
 /-- **Global resolution of Shvartsman's balanced-refinement stabilization conjecture at `m = 1`**
-(`\label{ST-IT}`): `Metric.BalancedRefinementStabilizationConjecture.{u, v} 1` holds
+(Conjecture 1.12): `Metric.BalancedRefinementStabilizationConjecture.{u, v} 1` holds
 unconditionally for all extended pseudometric spaces `M : Type u` and real Banach spaces
 `X : Type v`. -/
 theorem balancedRefinementStabilizationConjecture_one.{u, v} :
@@ -651,7 +651,7 @@ theorem balancedRefinementStabilizationConjecture_one.{u, v} :
   (balancedRefinementCoreConjecture_iff_stabilization.{u, v} 1).mp
     balancedRefinementCoreConjecture_one.{u, v}
 
-/-- **Global one-dimensional Finiteness Principle** (`\label{X-LSGM}`, `\label{X-1DIM}`): for
+/-- **Global one-dimensional Finiteness Principle** (Theorem 1.10, Proposition 5.1): for
 every extended pseudometric space `M` and every real normed vector space `X`,
 `Metric.HasFinitenessPrinciple M X 1 15` holds unconditionally (combining `Subsingleton` `1 ≤ 15`,
 `Module.finrank ℝ X = 1` `1 ≤ 15`, and `1 < Module.rank ℝ X` `15`). -/

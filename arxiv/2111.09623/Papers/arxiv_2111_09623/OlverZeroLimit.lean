@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: R B Paris, "The asymptotic expansion of a
-   Mathieu-exponential series", arXiv:2111.09623 (v1), https://arxiv.org/abs/2111.09623. Original
+   Mathieu-exponential series", arXiv:2111.09623 (v2), https://arxiv.org/abs/2111.09623. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # The $\lambda \to 0^+$ Limit and Olver's Formula ``
 
 Formalizes the $\lambda \to 0^+$ limit of the continued decomposition for $S_\mu^-(a; \lambda)$
-across $\Sigma_{\pi / 2}$ (`main.tex`, `arXiv:2111.09623v1`,
+across $\Sigma_{\pi / 2}$ (`main.tex`, `arXiv:2111.09623v2`,
 Section 1 `` lines 109–112, Section 4 lines 467–475).
 
 ## Main declarations

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Ali Hamza, Hatem Zaag, "The Blow-Up
-   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v1,
+   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v2,
    https://arxiv.org/abs/2102.00768, DOI: https://doi.org/10.1007/s00205-022-01760-w. Public
    domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
@@ -42,7 +42,7 @@ parameterized in $\gamma \ge 0$ (`HasGlobalSimilarityBounds`), supporting
 Formalizes the cutoff IBP step (`\eqref{1nov3}`, `\eqref{1fev6}`), the upper-bound half of
 Appendix C (`\label{ap:upELc}`, `\eqref{E011bis2020}`–`\eqref{bis222}`), and the remainder
 bounds shared with Lemma 2.8 (`\label{lemm:tmpq2}`) in `main.tex`
-(`arXiv:2102.00768v1`).
+(`arXiv:2102.00768v2`).
 
 ## Formalization notes
 

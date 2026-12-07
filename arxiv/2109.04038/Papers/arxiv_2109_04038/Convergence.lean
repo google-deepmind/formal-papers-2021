@@ -24,7 +24,7 @@ Formalization of the series convergence, reflection identities, asymptotic conse
 monotonicity regime, and boundary counterexamples for the short-time and long-time Gamma-Pareto
 type I convolution (GPC) algorithms of Carl A. Wesolowski, Jane Alcorn, and Geoffrey T. Tucker,
 *A series acceleration algorithm for the gamma-Pareto (type I) convolution and related functions of
-interest for pharmacokinetics* (`arXiv:2109.04038v1`).
+interest for pharmacokinetics* (`arXiv:2109.04038v2`).
 
 ## Main declarations
 
@@ -63,7 +63,7 @@ interest for pharmacokinetics* (`arXiv:2109.04038v1`).
 
 ## Source correspondence
 
-* `New_GPC_algorithm_accepted_pdflatex.tex` (`arXiv:2109.04038v1`):
+* `New_GPC_algorithm_accepted_pdflatex.tex` (`arXiv:2109.04038v2`):
   - Proof of `` intermediate identities:
     - ``: `meromorphicIncompleteBeta_one_sub_div_eq_sub`.
     - Euler cosecant reflection identities preceding ``:

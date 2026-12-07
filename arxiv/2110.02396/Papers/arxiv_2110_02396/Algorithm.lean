@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nathaniel Tucker, Mahnoosh Alizadeh, "An
-   Online Scheduling Algorithm for a Community Energy Storage System", arXiv:2110.02396 (v1),
+   Online Scheduling Algorithm for a Community Energy Storage System", arXiv:2110.02396 (v3),
    https://arxiv.org/abs/2110.02396. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ Exponential posted-price functions, the online primal-dual scheduling algorithm
 `CommunityEnergyScheduling` (both the unguarded formulation and a capacity/power-guarded
 variant), state consistency invariants, integer primal feasibility of the guarded algorithm,
 and dual feasibility and energy overshoot bounds under non-cancelling arrivals for
-`arXiv:2110.02396v1` ("An Online Scheduling Algorithm for a Community Energy Storage System" by
+`arXiv:2110.02396v3` ("An Online Scheduling Algorithm for a Community Energy Storage System" by
 Nathaniel Tucker and Mahnoosh Alizadeh).
 
 ## Main declarations
@@ -50,7 +50,7 @@ Nathaniel Tucker and Mahnoosh Alizadeh).
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2110.02396v1`):
+Corresponds to `main.tex` (`arXiv:2110.02396v3`):
 
 - Section 3.1:
   - Eq. (12): `energyPrice`.
@@ -63,7 +63,7 @@ Corresponds to `main.tex` (`arXiv:2110.02396v1`):
 
 ## Formalization Notes
 
-Algorithm 1 in `arXiv:2110.02396v1` uses unguarded posted-price updates, which do not by
+Algorithm 1 in `arXiv:2110.02396v3` uses unguarded posted-price updates, which do not by
 themselves prevent a single accepted schedule from overshooting battery capacity or power bounds,
 and under concurrent charging/discharging cancellations posted schedule prices can decrease across
 steps so dual feasibility at the final prices can fail. We formalize both the unguarded algorithm

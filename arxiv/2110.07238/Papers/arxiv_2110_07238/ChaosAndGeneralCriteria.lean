@@ -29,7 +29,7 @@ import TauCeti.Analysis.Matrix.L2OpNorm
 # Chaos, Exploding Gradients, and Architectural Bounds for RNNs
 
 Formalizes the chaos-gradient theorems from Sections 3.1, 3.3, and Appendices A.1.4, A.1.6,
-A.2.2, A.3.1 of Mikhaeil, Monfared, and Durstewitz (`arXiv:2110.07238v1`) under standard Lean
+A.2.2, A.3.1 of Mikhaeil, Monfared, and Durstewitz (`arXiv:2110.07238v3`) under standard Lean
 axioms (see `GeneralGradientCriteria.lean` for Theorem 4):
 
 - **Theorem 2**: (i) exponential divergence of `clmSubProd`, `matSubProd`,

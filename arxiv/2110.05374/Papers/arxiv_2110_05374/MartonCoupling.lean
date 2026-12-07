@@ -24,7 +24,7 @@ import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 Formalizes non-parent suffix conditional independence on forests, the
 Marton-type recursive coupling `(C1)`--`(C4)` with marginal laws `(A1)`--`(A2)`, and the bounded
 martingale-difference step estimate on Standard Borel spaces in
-`main1.tex` (`arXiv:2110.05374v1`, Section 3), proved under
+`main1.tex` (`arXiv:2110.05374v2`, Section 3), proved under
 standard Lean axioms. Errata: None.
 -/
 

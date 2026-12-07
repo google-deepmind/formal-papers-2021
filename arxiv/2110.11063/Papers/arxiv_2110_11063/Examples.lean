@@ -54,7 +54,7 @@ with Quasilocal Perturbations* (`arXiv:2110.11063v1`), proved under standard Lea
 
 ## Source correspondence
 
-`MAIN.tex` (`arXiv:2110.11063v1`, Section 7, `\label{sec:examples}`):
+`MAIN.tex` (`arXiv:2110.11063v1`, Section 7):
 Example 1 (lines 660--666), Example 2 (lines 668--686), Example 3 (lines 688--689), and Example 4
 (lines 691--717).
 

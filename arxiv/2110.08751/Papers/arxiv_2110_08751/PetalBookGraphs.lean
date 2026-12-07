@@ -14,7 +14,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Jürgen Jost, Raffaella Mulas, and Dong Zhang,
-"Petals and books: The largest Laplacian spectral gap from 1", arXiv:2110.08751 (v2),
+"Petals and books: The largest Laplacian spectral gap from 1", arXiv:2110.08751 (v5),
 https://arxiv.org/abs/2110.08751 (Journal of Graph Theory, https://doi.org/10.1002/jgt.22999).
 Original paper copyright (c) 2023 Jürgen Jost, Raffaella Mulas, and Dong Zhang, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -33,7 +33,7 @@ import TauCeti.Combinatorics.SimpleGraph.PathGraph
 This module develops the combinatorial graph carriers, isomorphism-invariant graph classes, and
 structural recognition lemmas underlying the extremal characterization of the normalized Laplacian
 spectral gap from `1` in Jürgen Jost, Raffaella Mulas, and Dong Zhang, *Petals and books: The
-largest Laplacian spectral gap from 1* (`arXiv:2110.08751v2`):
+largest Laplacian spectral gap from 1* (`arXiv:2110.08751v5`):
 
 1. **Canonical bipartite book graph (`bipartiteBookGraph`)**: the `m`-book graph on
    `Fin 2 ⊕ (Fin m × Fin 2)` (`2 * m + 2` vertices and `3 * m` edges), with two non-adjacent hub
@@ -82,7 +82,7 @@ largest Laplacian spectral gap from 1* (`arXiv:2110.08751v2`):
 
 ## Source correspondence
 
-Corresponds to `arXiv:2110.08751v2` (`Gap1.tex`):
+Corresponds to `arXiv:2110.08751v5` (`Gap1.tex`):
 - Section 2 (``), Definition 1 (petal graph) and Definition 2 (book graph):
   `bipartiteBookGraph`, `IsPetalGraph`,
   `isPetalGraph_iff_exists_verts`, `IsBipartiteBookGraph`,

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ivan Y. Tyukin, Alexander N. Gorban,
    Muhammad H. Alkhudaydi, Qinghua Zhou, "Demystification of Few-shot and One-shot Learning",
-   arXiv:2104.12174 (v1), https://arxiv.org/abs/2104.12174, DOI:
+   arXiv:2104.12174 (v2), https://arxiv.org/abs/2104.12174, DOI:
    https://doi.org/10.1109/IJCNN52387.2021.9534395.. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Measure.Real
 /-!
 # Few-Shot Memorization: Learning an Arbitrary Finite Number of Examples
 
-Formalization of Section III.A of `arXiv:2104.12174v1`: learning a finite set of new examples via
+Formalization of Section III.A of `arXiv:2104.12174v2`: learning a finite set of new examples via
 a single linear threshold hyperplane orthogonal to the empirical mean in the latent space
 `EuclideanSpace ℝ (Fin n)`, exponential convergence and threshold-range monotonicity of the
 preservation probability bound $p_e$ as dimension $n \to \infty$, convex-hull memorization, and
@@ -68,7 +68,7 @@ concrete non-vacuity witnesses.
 
 ## Source correspondence
 
-- `geomtery_few_shot_learning_v2.tex` (`arXiv:2104.12174v1`):
+- `geomtery_few_shot_learning_v2.tex` (`arXiv:2104.12174v2`):
   - Section III.A, Theorem 1 (`\label{thm:learning_few_examples}`, lines 252–301):
     `learning_few_examples_memorizes`, `measureReal_linearThresholdHead_eq_ge_latent`,
     `measureReal_linearThresholdHead_comp_eq_ge`, `learning_few_examples`,

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lorenzo Miretti, Emil Björnson, David
    Gesbert, "Team MMSE Precoding with Applications to Cell-free Massive MIMO", arXiv:2104.15027
-   (v1), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
+   (v2), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -29,7 +29,7 @@ import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Moments
 /-!
 # High-SNR Sequential Zero-Forcing, SGD Precoding, and Asymptotic Optimality
 
-Formalizes Section IV-C and Appendix A-F of `arXiv:2104.15027v1` under standard Lean axioms:
+Formalizes Section IV-C and Appendix A-F of `arXiv:2104.15027v2` under standard Lean axioms:
 the sequential zero-forcing (ZF) precoder (`eq:sequentialZF`), the single-antenna SGD precoder
 (`eq:SGD`) and its specialization `sgdPrecoder_eq_sequentialZFPrecoder`, exact second moments and
 stationarity residual under i.i.d. `CN(0, 1)` Rayleigh fading, Lemma 3 (`lem:bound_high_SNR`,

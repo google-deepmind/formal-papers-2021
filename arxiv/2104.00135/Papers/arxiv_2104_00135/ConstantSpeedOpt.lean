@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Amie Albrecht, Phil Howlett, Peter Pudney
    (compiled TeX header order: Phil Howlett, Peter Pudney, Amie Albrecht), "Optimal driving
    strategies for a fleet of trains on level track with prescribed intermediate signal times and
-   safe separation", arXiv:2104.00135v2, https://arxiv.org/abs/2104.00135.
+   safe separation", arXiv:2104.00135v4, https://arxiv.org/abs/2104.00135.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.Tactic.FinCases
 
 This module formalizes the constant-speed fleet cost functional, unconstrained uniform-speed
 optimality, exact first and second partial derivatives along the active-separation timetable
-parameters, and the Glasgow–Edinburgh constant-speed case studies from `arXiv:2104.00135v2` under
+parameters, and the Glasgow–Edinburgh constant-speed case studies from `arXiv:2104.00135v4` under
 standard Lean axioms:
 
 1. **Constant-speed section and fleet costs**: section speed `constSpeedSection`, single-train and
@@ -64,16 +64,15 @@ standard Lean axioms:
 
 ## Source correspondence
 
-* `tsft_arxiv_20220211.tex` (`arXiv:2104.00135v2`):
-  * ``, `` (lines 404–443): `constSpeedSection`,
+* `tsft_arxiv_20220616.tex` (`arXiv:2104.00135v4`):
+  * §6, Problem 4, and Eqs. (17)–(20) (lines 404–443): `constSpeedSection`,
     `weightedTrainConstSpeedCost`, `trainConstSpeedCost`, `fleetConstSpeedCost`,
     `weightedFleetConstSpeedCost`, `hasDerivAt_weightedSectionCost`, `hasDerivAt_sectionCost`,
     `hasDerivAt_neg_psi_div`, `strictConvexOn_sectionCost`,
     `hasDerivAt_trainConstSpeedCost_update`, `hasDerivAt_trainConstSpeedCost_update_interior`,
     `erratum2_partial_counterexample`, `hasDerivAt_deriv_trainConstSpeedCost_update`,
     `hasDerivAt_deriv_trainConstSpeedCost_update_offdiag`.
-  * ``, ``, ``, ``, ``, ``,
-    ``, ``, `` (lines 646–852):
+  * §10, Case Studies 1–2, Remarks 2–3, Tables 3–8, and Figures 2–3 (lines 646–852):
     `uniform_constSpeedCost_le`, `uniform_constSpeedCost_eq_iff`, `cs1Schedule`,
     `cs1Schedule_feasible_and_not_safelySeparated`, `cs1UnconstrainedSpeed`,
     `cs1UnconstrainedCost_bounds`, `cs1DelayOffsets`, `cs1DelayedSchedule`,
@@ -83,18 +82,20 @@ standard Lean axioms:
 
 ## Formalization Notes
 
-* ``, Eq. `(\ref{dkidhk})` (lines 427–433 of `arXiv:2104.00135v2`,
-  `tsft_arxiv_20220211.tex`): the proof
-  writes the partial derivative of `L_i` with respect to `h_k` as a sum over interior signal
-  indices `j ∈ {1, …, n - 1}` of `ψ_i(W_{i,j+1}) - ψ_i(W_{i,j})`. Because `t_{i,0}` (for `i ≥ 1`)
-  and `t_{i,n} = t_{i,0} + T` also depend on parameters `h_k`, boundary occurrences contribute
-  `+ψ_i(W_{i,1})` at `j = 0` and `-ψ_i(W_{i,n})` at `j = n`. On `m = 2, n = 4` for train `1` and
-  parameter `h 1` (`h_2`), `fleetScheduleIndexSet 2 4 1 1 = {0, 4}` has zero interior indices while
-  the true partial derivative is strictly nonzero (`erratum2_partial_counterexample`); the complete
-  all-index formula is proved in `hasDerivAt_trainConstSpeedCost_update`.
+* Section 6, Eq. (18) (lines 427–433 of `arXiv:2104.00135v4`, `tsft_arxiv_20220616.tex`), and
+  analogously Eqs. (19)–(20) (lines 435–443): the display writes the partial derivative of `L_i`
+  with respect to `h_k` as a sum over interior signal indices `j ∈ {1, …, n - 1}` of
+  `ψ_i(W_{i,j+1}) - ψ_i(W_{i,j})`. Because `t_{i,0}` (for `i ≥ 1`) and `t_{i,n} = t_{i,0} + T`
+  also depend on parameters `h_k`, boundary occurrences contribute `+ψ_i(W_{i,1})` at `j = 0` and
+  `-ψ_i(W_{i,n})` at `j = n`. On `m = 2, n = 4` for train `1` and parameter `h 1` (`h_2`),
+  `fleetScheduleIndexSet 2 4 1 1 = {0, 4}` has zero interior indices while the true partial
+  derivative is strictly nonzero (`erratum2_partial_counterexample`); the complete all-index
+  first and second partial derivative formulas are proved in
+  `hasDerivAt_trainConstSpeedCost_update`, `hasDerivAt_deriv_trainConstSpeedCost_update`, and
+  `hasDerivAt_deriv_trainConstSpeedCost_update_offdiag`.
 -/
 
-@[expose] public section
+public section
 
 open scoped BigOperators
 
@@ -114,7 +115,7 @@ noncomputable def constSpeedSection {m n : ℕ} (P : TrackPartition n)
 theorem constSpeedSection_def {m n : ℕ} (P : TrackPartition n)
     (sched : Fin m → Fin (n + 1) → ℝ) (i : Fin m) (j : Fin n) :
     constSpeedSection P sched i j = P.sectionLength j / (sched i j.succ - sched i j.castSucc) :=
-  rfl
+  by rfl
 
 /-- Constant speed `W_{i,j}` is strictly positive whenever the train's signal times are strictly
 increasing. -/
@@ -135,7 +136,7 @@ theorem weightedTrainConstSpeedCost_def {n : ℕ} (P : TrackPartition n) (R : Tr
     (p : Fin n → ℝ) (g : Fin (n + 1) → ℝ) :
     weightedTrainConstSpeedCost P R p g =
       ∑ j : Fin n, R.resistance (P.sectionLength j / (g j.succ - g j.castSucc) + p j) *
-        P.sectionLength j := rfl
+        P.sectionLength j := by rfl
 
 /-- Constant-speed tractive cost `L_i = ∑ j, R.resistance (W_j) * Δx_j` for a single train. -/
 noncomputable def trainConstSpeedCost {n : ℕ} (P : TrackPartition n) (R : TrainResistance)
@@ -148,7 +149,7 @@ theorem trainConstSpeedCost_def {n : ℕ} (P : TrackPartition n) (R : TrainResis
     trainConstSpeedCost P R g =
       ∑ j : Fin n, R.resistance (P.sectionLength j / (g j.succ - g j.castSucc)) *
         P.sectionLength j := by
-  simp [trainConstSpeedCost, weightedTrainConstSpeedCost]
+  rw [trainConstSpeedCost, weightedTrainConstSpeedCost_def P R]; simp
 
 /-- Total fleet constant-speed cost `L(h) = ∑ i, L_i(t_i(h))`. -/
 noncomputable def fleetConstSpeedCost {m n : ℕ} (P : TrackPartition n)
@@ -159,7 +160,7 @@ noncomputable def fleetConstSpeedCost {m n : ℕ} (P : TrackPartition n)
 theorem fleetConstSpeedCost_def {m n : ℕ} (P : TrackPartition n)
     (R : Fin m → TrainResistance) (T : ℝ) (h : Fin (n + m - 2) → ℝ) :
     fleetConstSpeedCost P R T h =
-      ∑ i : Fin m, trainConstSpeedCost P (R i) (fleetSchedule m n T h i) := rfl
+      ∑ i : Fin m, trainConstSpeedCost P (R i) (fleetSchedule m n T h i) := by rfl
 
 /-- Weighted total fleet constant-speed cost
 `∑ i, weightedTrainConstSpeedCost P (R i) (p i) (t_i(h))`. -/
@@ -173,7 +174,7 @@ theorem weightedFleetConstSpeedCost_def {m n : ℕ} (P : TrackPartition n)
     (R : Fin m → TrainResistance) (p : Fin m → Fin n → ℝ) (T : ℝ)
     (h : Fin (n + m - 2) → ℝ) :
     weightedFleetConstSpeedCost P R p T h =
-      ∑ i : Fin m, weightedTrainConstSpeedCost P (R i) (p i) (fleetSchedule m n T h i) := rfl
+      ∑ i : Fin m, weightedTrainConstSpeedCost P (R i) (p i) (fleetSchedule m n T h i) := by rfl
 
 /-- Single-section weighted constant-speed cost `c(τ) = R.resistance (Δx / τ + p) * Δx` has exact
 first derivative `-((Δx / τ) ^ 2 * deriv R.resistance (Δx / τ + p))` for `τ > 0` and `p ≥ 0`. -/
@@ -1092,6 +1093,16 @@ def cs2MinSepTemplate (h : Fin 12 → ℝ) (T : Fin 4 → ℝ) : Fin 5 → Fin 8
   | 3 => ![2700, h 9, h 10, h 0 + 3600, h 1 + 3600, h 11, h 4 + 3600, 2700 + T 3]
   | 4 => ![3600, h 0 + 3600, h 1 + 3600, h 2 + 3600, h 3 + 3600, h 4 + 3600, h 5 + 3600,
       3600 + T 0]
+
+/-- Row-wise unfolding of the first four rows of `cs2MinSepTemplate`. -/
+theorem cs2MinSepTemplate_castSucc (h : Fin 12 → ℝ) (T : Fin 4 → ℝ) (i : Fin 4) :
+    cs2MinSepTemplate h T i.castSucc =
+      match i with
+      | 0 => ![0, h 0, h 1, h 2, h 3, h 4, h 5, T 0]
+      | 1 => ![900, h 2, h 3, h 6, h 7, h 5, h 8, 900 + T 1]
+      | 2 => ![1800, h 6, h 7, h 9, h 10, h 8, h 11, 1800 + T 2]
+      | 3 => ![2700, h 9, h 10, h 0 + 3600, h 1 + 3600, h 11, h 4 + 3600, 2700 + T 3] := by
+  fin_cases i <;> rfl
 
 /-- `cs2MinSepTimes` is strictly increasing along every train and satisfies `IsSafelySeparated`
 with exact active separation at segments `(LNZ, FKK)`, `(CRO, PMT)`, and `(LIN, HYM)`. -/

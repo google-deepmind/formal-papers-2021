@@ -29,7 +29,7 @@ import Mathlib.Tactic.Ring
 
 Formalization of Step 1 of Section 5 of Mohammadi, Malik, and
 Abbaszadeh, *Generation of Wheel Lockup Attacks on Nonlinear Dynamics of Vehicle Traction*
-(`arXiv:2112.09229v1`):
+(`arXiv:2112.09229v2`):
 
 1. **Canonical Euclidean state space and set-distance bridge**:
    Embeds `SlipState` `(v, λ)` canonically into `EuclideanSpace ℝ (Fin 2)` (`slipStateToVec`,
@@ -73,7 +73,7 @@ Abbaszadeh, *Generation of Wheel Lockup Attacks on Nonlinear Dynamics of Vehicle
 
 ## Source correspondence
 
-From `arXiv:2112.09229v1`, `section/AttackDesign.tex`:
+From `arXiv:2112.09229v2`, `section/AttackDesign.tex`:
 - `\eqref{eq:phip}`–`\eqref{eq:phi1}`: `Dynamics.phiP`, `Dynamics.phiOne`.
 - `\eqref{eq:speedBound}`: `brakingDomainBounded`, `vecBrakingDomain`.
 - `\eqref{eq:attPolicyNoDob}`, `\eqref{eq:errorDyn0}`:

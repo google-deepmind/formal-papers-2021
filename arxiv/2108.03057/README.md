@@ -1,11 +1,13 @@
 # Quantitative Hagler–Stegall Theorem (`arXiv:2108.03057`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *$(1+)$-complemented, $(1+)$-isomorphic copies of $L_{1}$ in dual Banach spaces*
 - **Author(s)**: Dongyang Chen, Tomasz Kania, Yingbin Ruan
 - **Copyright**: Copyright © 2022 Dongyang Chen, Tomasz Kania, Yingbin Ruan (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.03057 (`arXiv:2108.03057`); DOI: https://doi.org/10.1007/s00013-022-01778-2; *Archiv der Mathematik* (2022)
+- **Source**: https://arxiv.org/abs/2108.03057 (`arXiv:2108.03057v2`); DOI: https://doi.org/10.1007/s00013-022-01778-2; *Archiv der Mathematik* (2022)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

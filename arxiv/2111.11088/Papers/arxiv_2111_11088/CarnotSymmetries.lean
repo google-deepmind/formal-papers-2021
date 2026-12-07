@@ -30,7 +30,7 @@ import TauCeti.LinearAlgebra.Matrix.CrossProduct
 # Nilpotent Control Systems on $(3,6)$ and $(4,7)$ Carnot Groups and $SO(3)$-Symmetries
 
 This module formalizes Section 2 (Subsections 2.1–2.3) of Hrdina, Návrat, Vašík, and Zalabová,
-*A note on geometric algebras and control problems with SO(3)-symmetries* (`arXiv:2111.11088v1`):
+*A note on geometric algebras and control problems with SO(3)-symmetries* (`arXiv:2111.11088v2`):
 
 - **The $(3,6)$ Carnot group $M$** (Section 2.1): the step-2 nilpotent group structure on
   $\mathbb{R}^3 \times \mathbb{R}^3$, its left-invariant horizontal frame $X_1, X_2, X_3$ and

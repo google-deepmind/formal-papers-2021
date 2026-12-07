@@ -28,7 +28,7 @@ import TauCeti.LinearAlgebra.Trace.Prod
 
 This module develops the calculus, linear-algebraic, and Haar-measure tools underlying the
 piecewise-linear agent flow and Jacobian analysis in Sections 3 and 4 of
-Benedetto–Caglioti–Rossi (arXiv:2110.08099v1):
+Benedetto–Caglioti–Rossi (arXiv:2110.08099v2):
 
 1. **Rank-one determinant (`det_id_add_smulRight`, `clm_det_id_add_smulRight`)**: the determinant
    of a rank-one perturbation of the identity $\det(I + v \otimes \varphi) = 1 + \varphi(v)$.

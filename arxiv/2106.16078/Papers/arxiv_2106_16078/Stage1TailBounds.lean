@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yu Xing, Benjamin Gravell, Xingkang He,
    Karl Henrik Johansson, Tyler Summers, "Identification of Linear Systems with Multiplicative
-   Noise from Multiple Trajectory Data", arXiv:2106.16078 (v1),
+   Noise from Multiple Trajectory Data", arXiv:2106.16078 (v3),
    https://arxiv.org/abs/2106.16078. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ public import Papers.arxiv_2106_16078.GramConcentration
 This module formalizes the Stage-1 Matrix Bernstein, cross-Gram, and Gram-pseudoinverse tail
 bounds of Appendix F in Yu Xing, Benjamin Gravell, Xingkang He, Karl Henrik Johansson, and Tyler
 Summers, *Identification of Linear Systems with Multiplicative Noise from Multiple Trajectory Data*
-(`arXiv:2106.16078v1`), under standard Lean axioms:
+(`arXiv:2106.16078v3`), under standard Lean axioms:
 
 1. **Lemma 4 (`lem:bounded_Y_and_Z`) and Erratum 3**: finite-sample tail bounds `deltaY` for
    `empDesignY - nominalDesignY` (`lemma4_bounded_Y`) and `empDesignZ - nominalDesignZ`
@@ -48,7 +48,7 @@ Summers, *Identification of Linear Systems with Multiplicative Noise from Multip
 
 ## Formalization Notes
 
-* In Lemma 4 (`\label{lem:bounded_Y_and_Z}`, lines 1987–1990 and 2020–2023 of `arXiv:2106.16078v1`),
+* In Lemma 4 (`\label{lem:bounded_Y_and_Z}`, lines 1987–1990 and 2020–2023 of `arXiv:2106.16078v3`),
   $\|\hat{Y} - Y\|_2$ and $\|\hat{Z} - Z\|_2$ shift the time window by one step and need not agree
   (`lemma4_erratum_counterexample`); the joint union bound therefore carries a factor of $2$
   (`lemma4_bounded_Y_union_Z`), which propagates into `deltaYZ` (`lemma5_deltaYZ`).

@@ -1,5 +1,7 @@
 # Solving Sums of Squares in Global Fields
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Przemysław Koprowski, *"Solving sums of squares in global fields"* (`arXiv:2111.08558v1`), proving correctness and unconditional termination of the constructive algorithms decomposing totally positive elements of global fields of characteristic $\neq 2$ into minimal sums of squares of lengths $1, 2, 3,$ and $4$. All theorems in `Papers/arxiv_2111_08558/` and the supporting modules in `PaperLib/NumberTheory/GlobalSquareSum/` are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution

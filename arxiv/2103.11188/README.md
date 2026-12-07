@@ -1,7 +1,9 @@
 # Attaining Sudan's Decoding Radius with No Genus Penalty for Algebraic Geometry Codes
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Isabella Panaccione, *"Attaining Sudan's decoding radius with no genus
-penalty for algebraic geometry codes"* (`arXiv:2103.11188v1`, https://arxiv.org/abs/2103.11188).
+penalty for algebraic geometry codes"* (`arXiv:2103.11188v2`, https://arxiv.org/abs/2103.11188).
 
 ## Overview
 
@@ -41,19 +43,19 @@ an empirical dimension-drop condition on the locator spaces $S_1(F) \cap \dots \
 
 ## Formalization Notes
 
-All mathematical claims of `ms.tex` (`arXiv:2103.11188v1`) are
+All mathematical claims of `ms.tex` (`arXiv:2103.11188v2`) are
 formalized in full generality on `TauCeti` and `PaperLib` carriers. Five local source slips
 identified during verification are attested by concrete counterexamples and repaired with full
 downstream proofs:
 
-1. **Complement dimension in Lemma 4.1 (`ms.tex:829–832`, `arXiv:2103.11188v1`):**
+1. **Complement dimension in Lemma 4.1 (`ms.tex:829–832`, `arXiv:2103.11188v2`):**
    The printed statement writes $\dim Z_i = \deg(D - F - G) + g - 1$, omitting the factor $i$ on
    $G$. When $i \ge 2$ and $\deg G \ne 0$, the printed formula fails; `erratum1_dimZ_counterexample`
    (`ErrataDivisor.lean`) gives an explicit counterexample on a 6-point code over `RatFunc (ZMod 7)`.
    The corrected dimension $\deg(D - F - iG) + g - 1$ is proved in
    `IsAmbientSplitting.finrank_eq_of_nonspecial` (`Basic.lean`) and used throughout
    `ResidueDuality.lean`, `PowerDecodingTwo.lean`, and `PowerDecodingGeneral.lean`.
-2. **General step locator space in Eq. (25) (`ms.tex:844–846`, `arXiv:2103.11188v1`):**
+2. **General step locator space in Eq. (25) (`ms.tex:844–846`, `arXiv:2103.11188v2`):**
    Equation (25) prints $\delta_{y^2}(f)$ instead of $\delta_{y^i}(f)$ inside the
    definition of $S_i(F)$. When $G$ is non-effective, this breaks Proposition 4.4
    ($L(F - D_e) \subseteq S_i(F)$) for $i \ne 2$ (`erratum2_noneffective_counterexample`,
@@ -65,7 +67,7 @@ downstream proofs:
    $\delta_{y^i}$ (`Basic.lean`) restores `riemannRochSpace_sub_errorDivisor_le_locatorStepSpace`
    (`Ehrhard.lean`) and `riemannRochSpace_sub_errorDivisor_le_powerLocatorSpace`
    (`PowerDecodingTwo.lean`).
-3. **Power error-locating kernel in Eq. (26) (`ms.tex:849–851`, `arXiv:2103.11188v1`):**
+3. **Power error-locating kernel in Eq. (26) (`ms.tex:849–851`, `arXiv:2103.11188v2`):**
    Equation (26) prints $\langle a * y, b \rangle = 0$ instead of
    $\langle a * y^i, b \rangle = 0$ for $b \in (B^\perp * C^{i-1})^\perp$, which breaks
    $\operatorname{ev}_{\mathcal{P}}(S_i(F)) = K_y^{(i)}$ when $i \ne 1$.
@@ -74,13 +76,13 @@ downstream proofs:
    `locatorStepSpace_map_eq_powerErrorLocatingKernel` (`ResidueDuality.lean`) and
    `locatorStepSpace_map_eq_powerErrorLocatingKernel_of_standing` (`PowerDecodingGeneral.lean`)
    formalizes the repaired characterization for all $i \ge 1$.
-4. **Sign typos in Remark 3.10 (`ms.tex:681, 691`, `arXiv:2103.11188v1`):**
+4. **Sign typos in Remark 3.10 (`ms.tex:681, 691`, `arXiv:2103.11188v2`):**
    Lines 681 and 691 print $L(F - 2G)$ for $L(F + 2G)$ and $L(F - P - 2G' - D + D_e)$ for
    $L(F - P + 2G' - D + D_e)$. `remark3_10_sign_typos_counterexample` (`Errata.lean`) exhibits
    explicit functions over `RatFunc (ZMod 7)` failing the printed inclusions, and
    `mem_locatorStepSpace_two_sub_ofPoint_iff` / `inter_locatorStepSpace_two_sub_ofPoint_eq_iff`
    (`PowerDecodingTwo.lean`) formalize the corrected inclusions and equivalence.
-5. **Parameter implication `(ii') → (iii')` in Section 5.1 (`ms.tex:936`, `arXiv:2103.11188v1`):**
+5. **Parameter implication `(ii') → (iii')` in Section 5.1 (`ms.tex:936`, `arXiv:2103.11188v2`):**
    Line 936 states that `(ii')` implies both `(iii')` and `(iv')` whenever $g > \ell/2$ ($2g > \ell$)
    and $\deg G \ge 0$. While `(ii') → (iv')` holds under $2g > \ell$ (`powerDecoding_param_ii_implies_iv`),
    `(ii') → (iii')` can fail when $\deg G$ is small relative to $g$, as witnessed by
@@ -126,7 +128,7 @@ downstream proofs:
 - **Title:** Attaining Sudan's decoding radius with no genus penalty for algebraic geometry codes
 - **Author:** Isabella Panaccione
 - **Copyright:** Copyright (c) 2021 Isabella Panaccione
-- **Source:** https://arxiv.org/abs/2103.11188 (`arXiv:2103.11188v1`)
+- **Source:** https://arxiv.org/abs/2103.11188 (`arXiv:2103.11188v2`)
 - **License:** CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/; legalcode:
   https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Warranty Disclaimer:** Provided without warranties, as set forth in Section 5 of the CC BY 4.0

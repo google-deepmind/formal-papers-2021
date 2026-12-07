@@ -14,7 +14,8 @@ module
 
 public import CslibFrontier.Computability.Circuit.Arithmetic.Border
 public import Papers.arxiv_2112_00792.BideterminantReduction
-public import Papers.arxiv_2112_00792.Border
+
+import Papers.arxiv_2112_00792.Border
 
 import CslibFrontier.Foundations.LinearAlgebra.Matrix.BranchingProgramDeterminant
 import Mathlib.Algebra.MvPolynomial.Degrees
@@ -82,7 +83,7 @@ termination_by i => i
 theorem val_eq (P : LayeredABP K σ m) (i : Fin m) :
     P.val i = (if i.1 = 0 then 1 else 0) +
       ∑ j : Fin m, if j.1 < i.1 then P.val j * P.adj j i else 0 := by
-  unfold val
+  change P.valAux i.1 i.2 = _
   rw [valAux]
   rfl
 

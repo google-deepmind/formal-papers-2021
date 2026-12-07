@@ -19,7 +19,7 @@ public import Papers.arxiv_2108_11150.SmoothCalculus
 This module formalizes the vertical power-series expansion of the velocity potential
 $\phi(x, y, z, t) = \sum_{m=0}^\infty z^m \phi^{(m)}(x, y, t)$ and its determination from the
 scaled three-dimensional Laplace equation $\beta \phi_{xx} + \gamma \phi_{yy} + \phi_{zz} = 0$ in
-Section 2 of `arXiv:2108.11150v1` (Anna Karczewska and Piotr Rozmej, *Boussinesq's equations for
+Section 2 of `arXiv:2108.11150v3` (Anna Karczewska and Piotr Rozmej, *Boussinesq's equations for
 (2+1)-dimensional surface gravity waves in an ideal fluid model*).
 
 ## Main declarations

@@ -18,11 +18,11 @@ import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Topology.Algebra.InfiniteSum.Order
 
 /-!
-# Network Consensus, Inexact Proximal Transformation, and Error Bounds (`arXiv:2111.03820v1`)
+# Network Consensus, Inexact Proximal Transformation, and Error Bounds (`arXiv:2111.03820v2`)
 
 Formalizes Section IV and Appendices B–C of Xia Jiang, Xianlin Zeng, Jian Sun, Jie Chen, and
 Lihua Xie, *Distributed stochastic proximal algorithm with random reshuffling for non-smooth
-finite-sum optimization* (`arXiv:2111.03820v1`), under standard Lean axioms (`propext`,
+finite-sum optimization* (`arXiv:2111.03820v2`), under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`).
 
 ## Main declarations
@@ -49,7 +49,7 @@ finite-sum optimization* (`arXiv:2111.03820v1`), under standard Lean axioms (`pr
 
 ## Source correspondence
 
-Read against `TNNLS-2021-P-19414.R1.tex` (`arXiv:2111.03820v1`):
+Read against `TNNLS-2021-P-19414.R1.tex` (`arXiv:2111.03820v2`):
 
 * `Proposition \ref{aver_up}` & Appendix B `\eqref{xave_up}`–`\eqref{norm_vare}` (L685–701,
   L1124–1166): `barx_inner_step`, `epochConsensusMean_eq_sum`, `norm_gradError_le`,

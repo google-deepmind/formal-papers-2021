@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Emir Syahreza Fadhilla, Bobby Eka Gunara,
    Ardian Nata Atmaja, "BPS Skyrmions of Generalized Skyrme Model In Higher Dimensions",
-   arXiv:2108.08694 (v1), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
+   arXiv:2108.08694 (v3), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -32,7 +32,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 Smooth regular-patch forward coordinate map `evenCoordMap` and explicit right-inverse chart
 `evenChart` on the open patch `evenChartDomain N φ₀ ⊆ EuclideanSpace ℝ (Fin (2 * N))` for
-Appendices B.1 and B.2 of `arXiv:2108.08694v1`:
+Appendices B.1 and B.2 of `arXiv:2108.08694v3`:
 
 - Rotated 2D planar azimuth helper `atan2Rot` avoiding `arccos` endpoint singularities.
 - Smoothness `contDiff_evenCoordMap`, `contDiffAt_evenChart`, and mutual patch inversion

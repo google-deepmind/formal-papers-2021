@@ -23,7 +23,7 @@ import TauCeti.Analysis.Calculus.ContDiff.FaaDiBruno
 Derives **uniform-in-`(N, q₀)`** $C^m$ bounds for `periodOp2D`, `periodKernelCLM`, and
 `periodZeroMeanOp` by combining `norm_iteratedFDeriv_bridgeAction_bound`,
 `integral_stdGaussianN_girsanov`, and `integral_predictable_sum_abs_pow_le`, supporting Section 4.3
-(`sec:ConvergenceDiscreteProblem`, Theorem 4.2 `thm:disc-to-cont`) of
+(`sec:ConvergenceDiscreteProblem`, Theorem 4.6 `thm:disc-to-cont`) of
 `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`).
 
 ## Main declarations
@@ -32,11 +32,14 @@ Derives **uniform-in-`(N, q₀)`** $C^m$ bounds for `periodOp2D`, `periodKernelC
 * `Papers.«arxiv-2106.00953».norm_iteratedFDeriv_periodKernelCLM_le`
 * `Papers.«arxiv-2106.00953».norm_iteratedDeriv_periodZeroMeanOp_le`
 
-## Source correspondence & errata
+## Source correspondence
 
 * Uniform-in-$N$ $C^m$ operator derivative bounds for `I_{τ, 1+τ}` in Section 4.3
   (`thm:disc-to-cont`) of `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`).
-* Errata: None.
+
+## Formalization notes
+
+None.
 -/
 
 public section

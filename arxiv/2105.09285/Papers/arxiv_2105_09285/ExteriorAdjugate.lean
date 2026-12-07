@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alexey Muranov, "Proof of Cayley-Hamilton
-   theorem using polynomials over the algebra of module endomorphisms", arXiv:2105.09285 (v1),
+   theorem using polynomials over the algebra of module endomorphisms", arXiv:2105.09285 (v2),
    https://arxiv.org/abs/2105.09285, DOI: https://doi.org/10.1016/j.laa.2022.03.012. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -21,7 +21,7 @@ import Mathlib.LinearAlgebra.ExteriorPower.Basis
 # Exterior-power determinant and coordinate-free adjugate endomorphism
 
 This module formalizes Section 2 of Alexey Muranov, *Proof of Cayley-Hamilton theorem using
-polynomials over the algebra of module endomorphisms* (`arXiv:2105.09285v1`):
+polynomials over the algebra of module endomorphisms* (`arXiv:2105.09285v2`):
 
 * the exterior-power characterization of the determinant of an endomorphism `a` of a finite-rank
   free `R`-module `M`:
@@ -52,7 +52,7 @@ polynomials over the algebra of module endomorphisms* (`arXiv:2105.09285v1`):
 
 ## Source correspondence
 
-Corresponds to Section 2 (`paper_2021-poCHtupotaome.tex`, lines 146–165) of `arXiv:2105.09285v1`.
+Corresponds to Section 2 (`paper_2021-poCHtupotaome.tex`, lines 146–165) of `arXiv:2105.09285v2`.
 
 ## Formalization Notes
 

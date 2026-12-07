@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amrita Ghosh, Barbara Niethammer, Juan J.
    L. Velazquez, "Revisiting Shikhmurzaev's approach to the contact line problem",
-   arXiv:2112.12406 (v1), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
+   arXiv:2112.12406 (v4), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,13 +23,13 @@ import Mathlib.Tactic.Ring
 /-!
 # Rescaled Thin-Film Boundary/Contact-Line Residuals and $\varepsilon \to 0^+$ Limits
 
-This module continues `Papers.arxiv-2112.12406.ThinFilmScaling` under standard Lean axioms by
+This module continues `Papers.arxiv_2112_12406.ThinFilmScaling` under standard Lean axioms by
 formalizing the fourth-order cosine Taylor estimate for small contact angles, the rescaled
-free-surface, solid-substrate, and triple-junction residuals from Section 3.1.1 (lines 1160--1228)
-of Ghosh, Niethammer, and Velázquez (`arXiv:2112.12406v1`), their exact $\varepsilon \to 0^+$
-asymptotic equivalence with `IsReducedLubricationFlow` (equations `(3.1)`--`(3.4)`), the
-end-to-end derivation into `IsSmallSlipThinFilmPDE` and `IsSmallSlipContactBC`, and a non-vacuous
-curved parabolic droplet witness.
+free-surface, solid-substrate, and triple-junction residuals from Section 3.1.1 (`Revision_new.tex`,
+lines 1168--1235) of Ghosh, Niethammer, and Velázquez (`arXiv:2112.12406v4`), their exact
+$\varepsilon \to 0^+$ asymptotic equivalence with `IsReducedLubricationFlow` (equations
+`(3.1)`--`(3.4)`), the end-to-end derivation into `IsSmallSlipThinFilmPDE` and
+`IsSmallSlipContactBC`, and a non-vacuous curved parabolic droplet witness.
 
 ## Main declarations
 
@@ -67,8 +67,8 @@ curved parabolic droplet witness.
 
 ## Source correspondence
 
-* Section 3.1.1, lines 1160--1228, equations `(3.12)` and `(3.1)`--`(3.4)`
-  (`\label{20}`--`\label{44.4}`): `cos_sub_one_sub_sq_div_two_bounds`,
+* Section 3.1.1 (`Revision_new.tex`), lines 1168--1235, equations `(3.12)` and `(3.1)`--`(3.4)`:
+  `cos_sub_one_sub_sq_div_two_bounds`,
   `rescaledFreeSurfaceMassResidual`, `rescaledNormalStressResidual`, `rescaledYoungResidual`,
   `rescaled_missing_condition_eq`,
   `isRescaledLubricationAsymptoticZero_iff_isReducedLubricationFlow`,
@@ -76,7 +76,7 @@ curved parabolic droplet witness.
 
 ## Formalization Notes
 
-None in this module (see `Papers.arxiv-2112.12406.ThinFilmScaling` for the Section 3.1.1
+None in this module (see `Papers.arxiv_2112_12406.ThinFilmScaling` for the Section 3.1.1
 Reynolds-number discrepancy).
 -/
 
@@ -165,8 +165,8 @@ theorem rescaledFreeSurfaceMassResidual_def (usBar ζBar : ℝ → ℝ → ℝ) 
         lam ε * deriv (fun x' ↦ usBar x' tBar * (1 + rhoScale ε * ζBar x' tBar)) xBar +
         ζBar xBar tBar := by rfl
 
-/-- Exact algebraic equivalence between the unscaled surface density relaxation PDE (line 1164 of
-`new.tex`) and `rescaledFreeSurfaceMassResidual`. -/
+/-- Exact algebraic equivalence between the unscaled surface density relaxation PDE (line 1172 of
+`Revision_new.tex`) and `rescaledFreeSurfaceMassResidual`. -/
 theorem source_freeSurfaceMass_eq_rescaled {ε σ1e L μ γ1 ρ1e τ1 lam1 : ℝ}
     (hε : ε ≠ 0) (hσ1e : σ1e ≠ 0) (hL : L ≠ 0) (hμ : μ ≠ 0) (hγ1 : γ1 ≠ 0)
     (hρ1e : ρ1e ≠ 0) (hτ1 : τ1 ≠ 0) (hlam1 : thinFilmInvLam μ L ε ρ1e γ1 τ1 = 1 / lam1)
@@ -247,8 +247,8 @@ theorem rescaledNormalStressResidual_def (hBar : ℝ → ℝ → ℝ) (uBar vBar
         (ε ^ 2 * ζ1Bar xBar tBar - 1) *
           (dx2 hBar xBar tBar / (Real.sqrt (1 + ε ^ 2 * (dx1 hBar xBar tBar) ^ 2)) ^ 3) := by rfl
 
-/-- Exact equivalence between the unscaled normal stress balance (line 1186 of `new.tex`) and
-`rescaledNormalStressResidual`. -/
+/-- Exact equivalence between the unscaled normal stress balance (line 1191 of `Revision_new.tex`)
+and `rescaledNormalStressResidual`. -/
 theorem source_normalStress_eq_rescaled {ε L : ℝ} (hε : ε ≠ 0) (hL : L ≠ 0)
     (pG σ1e : ℝ → ℝ) (hσ1e : σ1e ε ≠ 0) (hBar : ℝ → ℝ → ℝ)
     (uBar vBar pBar : ℝ → ℝ → ℝ → ℝ) (ζ1Bar : ℝ → ℝ → ℝ) (xBar tBar : ℝ) :
@@ -973,16 +973,16 @@ theorem rescaledLubrication_to_smallSlipThinFilm
       hBar uBar vBar pBar us1Bar vs1Bar us2Bar vs2Bar ζ1Bar ζ2Bar Λ1Bar Λ2Bar tBar)
     (hus1_diff : ∀ xBar ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar),
       DifferentiableAt ℝ (fun x' ↦ us1Bar x' tBar) xBar)
-    (hζ1_diff : ∀ xBar ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar),
-      DifferentiableAt ℝ (fun x' ↦ ζ1Bar x' tBar) xBar)
     (hus2_diff : ∀ xBar ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar),
       DifferentiableAt ℝ (fun x' ↦ us2Bar x' tBar) xBar)
-    (hζ2_diff : ∀ xBar ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar),
-      DifferentiableAt ℝ (fun x' ↦ ζ2Bar x' tBar) xBar)
+    (hΛ_lt : Λ1Bar tBar < Λ2Bar tBar)
     (hh_pos : ∀ x ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar), 0 < hBar x tBar)
-    (hh_cont : ∀ x ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar), ContinuousAt (fun x' ↦ hBar x' tBar) x)
-    (hh_diff : ∀ x ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar),
-      DifferentiableAt ℝ (fun x' ↦ hBar x' tBar) x)
+    (hh_c4 : ∀ x ∈ Set.Icc (Λ1Bar tBar) (Λ2Bar tBar), ContDiffAt ℝ 4 (fun x' ↦ hBar x' tBar) x)
+    (hζ1_c2 : ∀ x ∈ Set.Icc (Λ1Bar tBar) (Λ2Bar tBar), ContDiffAt ℝ 2 (fun x' ↦ ζ1Bar x' tBar) x)
+    (hζ2_c2 : ∀ x ∈ Set.Icc (Λ1Bar tBar) (Λ2Bar tBar), ContDiffAt ℝ 2 (fun x' ↦ ζ2Bar x' tBar) x)
+    (hus1_cont : ContinuousOn (fun x' ↦ us1Bar x' tBar) (Set.Icc (Λ1Bar tBar) (Λ2Bar tBar)))
+    (hus2_cont : ContinuousOn (fun x' ↦ us2Bar x' tBar) (Set.Icc (Λ1Bar tBar) (Λ2Bar tBar)))
+    (hdt_cont : ContinuousOn (fun x' ↦ dt1 hBar x' tBar) (Set.Icc (Λ1Bar tBar) (Λ2Bar tBar)))
     (hp_diff : ∀ x ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar), ∀ y ∈ Set.Icc 0 (hBar x tBar),
       DifferentiableAt ℝ (fun y' ↦ pBar x y' tBar) y)
     (hu_c1 : ∀ x ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar), ∀ y ∈ Set.Icc 0 (hBar x tBar),
@@ -993,26 +993,12 @@ theorem rescaledLubrication_to_smallSlipThinFilm
       ContinuousOn (fun y ↦ vBar x y tBar) (Set.Icc 0 (hBar x tBar)))
     (hv_diff : ∀ x ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar), ∀ y ∈ Set.Ioo 0 (hBar x tBar),
       DifferentiableAt ℝ (fun y' ↦ vBar x y' tBar) y)
-    (hspeed1 : deriv Λ1Bar tBar = (1 / β₀) *
-      (hBar (Λ1Bar tBar) tBar * dx3 hBar (Λ1Bar tBar) tBar - dx1 ζ1Bar (Λ1Bar tBar) tBar -
-        (a₀ / 2) * dx1 ζ2Bar (Λ1Bar tBar) tBar))
-    (hspeed2 : deriv Λ2Bar tBar = (1 / β₀) *
-      (hBar (Λ2Bar tBar) tBar * dx3 hBar (Λ2Bar tBar) tBar - dx1 ζ1Bar (Λ2Bar tBar) tBar -
-        (a₀ / 2) * dx1 ζ2Bar (Λ2Bar tBar) tBar))
-    (hus1_bd1 : us1Bar (Λ1Bar tBar) tBar - poiseuilleMarangoniVel (hBar (Λ1Bar tBar) tBar)
-      (dx3 hBar (Λ1Bar tBar) tBar) (dx1 ζ1Bar (Λ1Bar tBar) tBar)
-      (dx1 ζ2Bar (Λ1Bar tBar) tBar) a₀ β₀ (hBar (Λ1Bar tBar) tBar) =
-      -d1₀ * dx1 ζ1Bar (Λ1Bar tBar) tBar)
-    (hus2_bd1 : us2Bar (Λ1Bar tBar) tBar = (1 / 2) * poiseuilleMarangoniVel
-      (hBar (Λ1Bar tBar) tBar) (dx3 hBar (Λ1Bar tBar) tBar) (dx1 ζ1Bar (Λ1Bar tBar) tBar)
-      (dx1 ζ2Bar (Λ1Bar tBar) tBar) a₀ β₀ 0 - d2₀ * dx1 ζ2Bar (Λ1Bar tBar) tBar)
-    (hus1_bd2 : us1Bar (Λ2Bar tBar) tBar - poiseuilleMarangoniVel (hBar (Λ2Bar tBar) tBar)
-      (dx3 hBar (Λ2Bar tBar) tBar) (dx1 ζ1Bar (Λ2Bar tBar) tBar)
-      (dx1 ζ2Bar (Λ2Bar tBar) tBar) a₀ β₀ (hBar (Λ2Bar tBar) tBar) =
-      -d1₀ * dx1 ζ1Bar (Λ2Bar tBar) tBar)
-    (hus2_bd2 : us2Bar (Λ2Bar tBar) tBar = (1 / 2) * poiseuilleMarangoniVel
-      (hBar (Λ2Bar tBar) tBar) (dx3 hBar (Λ2Bar tBar) tBar) (dx1 ζ1Bar (Λ2Bar tBar) tBar)
-      (dx1 ζ2Bar (Λ2Bar tBar) tBar) a₀ β₀ 0 - d2₀ * dx1 ζ2Bar (Λ2Bar tBar) tBar) :
+    (hhΛ1_zero : ∀ᶠ t' in nhds tBar, hBar (Λ1Bar t') t' = 0)
+    (hhΛ2_zero : ∀ᶠ t' in nhds tBar, hBar (Λ2Bar t') t' = 0)
+    (hh_st1 : DifferentiableAt ℝ (Function.uncurry hBar) (Λ1Bar tBar, tBar))
+    (hh_st2 : DifferentiableAt ℝ (Function.uncurry hBar) (Λ2Bar tBar, tBar))
+    (hΛ1_diff : DifferentiableAt ℝ Λ1Bar tBar) (hΛ2_diff : DifferentiableAt ℝ Λ2Bar tBar)
+    (hslope1 : dx1 hBar (Λ1Bar tBar) tBar ≠ 0) (hslope2 : dx1 hBar (Λ2Bar tBar) tBar ≠ 0) :
     (∀ x ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar), ∀ y ∈ Set.Icc 0 (hBar x tBar),
       pBar x y tBar = -dx2 hBar x tBar ∧
       uBar x y tBar = poiseuilleMarangoniVel (hBar x tBar) (dx3 hBar x tBar)
@@ -1024,12 +1010,18 @@ theorem rescaledLubrication_to_smallSlipThinFilm
     IsSmallSlipContactBC hBar ζ1Bar ζ2Bar a₀ b₀ m (thinFilmC1 β₀ d1₀ q)
       (thinFilmC2 a₀ β₀ d2₀) (Λ2Bar tBar) tBar := by
   have hlam2_ne : lam2₀ ≠ 0 := by rw [hlam2_eq]; exact mul_ne_zero hg hlam1_ne
+  have hζ1_diff : ∀ xBar ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar),
+      DifferentiableAt ℝ (fun x' ↦ ζ1Bar x' tBar) xBar := fun xBar hxBar ↦
+    (hζ1_c2 xBar (Set.Ioo_subset_Icc_self hxBar)).differentiableAt (by norm_num)
+  have hζ2_diff : ∀ xBar ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar),
+      DifferentiableAt ℝ (fun x' ↦ ζ2Bar x' tBar) xBar := fun xBar hxBar ↦
+    (hζ2_c2 xBar (Set.Ioo_subset_Icc_self hxBar)).differentiableAt (by norm_num)
   have hflow := (isRescaledLubricationAsymptoticZero_iff_isReducedLubricationFlow hlam1_ne hlam2_ne
     hσ1e hbal hRe hpG hlam1 hlam2 hd1 hd2 ha hb hβ hρ1e hρ2e hrho1 hrho2 hrhoTJ hbulk1 hbulk2
     hus1_diff hζ1_diff hus2_diff hζ2_diff).mp hasymp
   exact reducedLubrication_to_smallSlipThinFilm hβ_ne hlam1_ne hg hρ2e_ne hlam2_eq hq hflow
-    hh_pos hh_cont hh_diff hp_diff hu_c1 hu_y2 hv_cont hv_diff
-    hspeed1 hspeed2 hus1_bd1 hus2_bd1 hus1_bd2 hus2_bd2
+    hΛ_lt hh_pos hh_c4 hζ1_c2 hζ2_c2 hus1_cont hus2_cont hdt_cont hp_diff hu_c1 hu_y2
+    hv_cont hv_diff hhΛ1_zero hhΛ2_zero hh_st1 hh_st2 hΛ1_diff hΛ2_diff hslope1 hslope2
 
 /-! ### 3. Non-Vacuity: Consistent Parameter Scaling Family and Curved Parabolic Droplet -/
 
@@ -1067,6 +1059,7 @@ theorem exists_nonvacuous_parabolic_droplet_asymptotic :
       (hBar : ℝ → ℝ → ℝ) (uBar vBar pBar : ℝ → ℝ → ℝ → ℝ)
       (us1Bar vs1Bar us2Bar vs2Bar ζ1Bar ζ2Bar : ℝ → ℝ → ℝ) (Λ1Bar Λ2Bar : ℝ → ℝ),
       0 < L ∧ 0 < μ ∧ 0 < lam1₀ ∧ 0 < lam2₀ ∧ 0 < β₀ ∧ 0 < ρ1e₀ ∧ 0 < ρ2e₀ ∧
+      (∀ tBar : ℝ, Λ1Bar tBar < Λ2Bar tBar) ∧
       (∀ tBar : ℝ, ∀ xBar ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar), 0 < hBar xBar tBar) ∧
       (∀ tBar : ℝ, dx1 hBar (Λ1Bar tBar) tBar ≠ 0 ∧ dx1 hBar (Λ2Bar tBar) tBar ≠ 0) ∧
       (∀ tBar : ℝ,
@@ -1152,7 +1145,8 @@ theorem exists_nonvacuous_parabolic_droplet_asymptotic :
     fun _ ↦ 1, fun _ ↦ 2, fun ε ↦ ε ^ 2, fun ε ↦ ε ^ 2, fun ε ↦ ε ^ 2, fun ε ↦ ε, fun ε ↦ ε,
     1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 2,
     hBar, uBar, vBar, pBar, zBar, zBar, zBar, zBar, zBar, zBar, Λ1Bar, Λ2Bar,
-    one_pos, one_pos, one_pos, one_pos, one_pos, one_pos, two_pos, ?_, ?_, ?_⟩
+    one_pos, one_pos, one_pos, one_pos, one_pos, one_pos, two_pos, fun _ ↦ by norm_num,
+    ?_, ?_, ?_⟩
   · intro tBar xBar ⟨hgt, hlt⟩; dsimp only [hBar, Λ1Bar, Λ2Bar] at hgt hlt ⊢; nlinarith
   · intro tBar; dsimp only [Λ1Bar, Λ2Bar]; rw [hdx1, hdx1]; constructor <;> norm_num
   · intro tBar
@@ -1173,24 +1167,32 @@ theorem exists_nonvacuous_parabolic_droplet_asymptotic :
       tendsto_const_nhds ht2 ht2 ht2 ht0 ht0
       (fun _ _ ↦ differentiableAt_const _) (fun _ _ ↦ differentiableAt_const _)
       (fun _ _ ↦ differentiableAt_const _) (fun _ _ ↦ differentiableAt_const _)).mpr hflow
+    have hdt_eq : (fun x' ↦ dt1 hBar x' tBar) = fun _ ↦ 0 := by
+      ext x'; simp [hBar]
     have hred := rescaledLubrication_to_smallSlipThinFilm (g := 1) (q := 1 / 2) one_ne_zero
       one_ne_zero one_ne_zero two_ne_zero (by norm_num) (by norm_num) hσ1e hbal hRe hpG
       tendsto_const_nhds tendsto_const_nhds tendsto_const_nhds tendsto_const_nhds
       tendsto_const_nhds hb tendsto_const_nhds tendsto_const_nhds tendsto_const_nhds
       ht2 ht2 ht2 ht0 ht0 hasymp
       (fun _ _ ↦ differentiableAt_const _) (fun _ _ ↦ differentiableAt_const _)
-      (fun _ _ ↦ differentiableAt_const _) (fun _ _ ↦ differentiableAt_const _)
+      (by dsimp only [Λ1Bar, Λ2Bar]; norm_num)
       (fun x ⟨hgt, hlt⟩ ↦ by dsimp only [hBar, Λ1Bar, Λ2Bar] at hgt hlt ⊢; nlinarith)
-      (fun x _ ↦ by dsimp only [hBar]; fun_prop) (fun x _ ↦ by dsimp only [hBar]; fun_prop)
+      (fun x _ ↦ by dsimp only [hBar]; fun_prop)
+      (fun _ _ ↦ by dsimp only [zBar]; fun_prop)
+      (fun _ _ ↦ by dsimp only [zBar]; fun_prop)
+      (by dsimp only [zBar]; exact continuousOn_const)
+      (by dsimp only [zBar]; exact continuousOn_const)
+      (by rw [hdt_eq]; exact continuousOn_const)
       (fun _ _ _ _ ↦ differentiableAt_const _) (fun _ _ _ _ ↦ by dsimp only [uBar]; fun_prop)
       (fun _ _ _ _ ↦ by simpa [by1_def, by2_def, uBar] using hasDerivAt_const _ (0 : ℝ))
       (fun _ _ ↦ continuousOn_const) (fun _ _ _ _ ↦ differentiableAt_const _)
-      (by simp [Λ1Bar, zBar, hBar])
-      (by simp [Λ2Bar, zBar, hBar])
-      (by simp [zBar, hBar, Λ1Bar])
-      (by simp [zBar, hBar, Λ1Bar])
-      (by simp [zBar, hBar, Λ2Bar])
-      (by simp [zBar, hBar, Λ2Bar])
+      (Eventually.of_forall fun _ ↦ by dsimp only [hBar, Λ1Bar]; norm_num)
+      (Eventually.of_forall fun _ ↦ by dsimp only [hBar, Λ2Bar]; norm_num)
+      (by dsimp only [hBar, Function.uncurry]; fun_prop)
+      (by dsimp only [hBar, Function.uncurry]; fun_prop)
+      (differentiableAt_const _) (differentiableAt_const _)
+      (by dsimp only [Λ1Bar]; rw [hdx1]; norm_num)
+      (by dsimp only [Λ2Bar]; rw [hdx1]; norm_num)
     exact ⟨hasymp, hflow, hred.2.1, hred.2.2.1, hred.2.2.2⟩
 
 end Papers.arxiv_2112_12406

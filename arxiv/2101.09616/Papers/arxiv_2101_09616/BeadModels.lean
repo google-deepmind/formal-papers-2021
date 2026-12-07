@@ -30,7 +30,7 @@ import Mathlib.Topology.Order.Compact
 
 This module formalizes Section 3 (*Bead-based models*, including Subsection 3.1 *Rubber vs. cables*)
 of Harish, Nandurdikar, Deshpande, and Andress, *Mathematics of stable tensegrity structures*
-(`arXiv:2101.09616v1`), under standard Lean axioms.
+(`arXiv:2101.09616v4`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -86,7 +86,7 @@ of Harish, Nandurdikar, Deshpande, and Andress, *Mathematics of stable tensegrit
 ## Formalization Notes
 
 No mathematical errors occur in Section 3; four minor typographical slips in prose notation in
-`Section3/section3.tex` (`arXiv:2101.09616v1`) are noted factually:
+`Section3/section3.tex` (`arXiv:2101.09616v4`) are noted factually:
 * Line 10 writes "the cable from `\overline{p_0 p_3}` goes slack" where `\overline{b p_3}` (the
   cable from the bead `b` to anchor `p_3`) is meant.
 * Line 19 writes "considering the force vectors `t_1, t_2` and `t_3`" immediately before the

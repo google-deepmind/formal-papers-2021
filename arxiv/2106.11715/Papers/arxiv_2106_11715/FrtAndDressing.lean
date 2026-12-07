@@ -25,7 +25,7 @@ import Mathlib.Tactic
 
 This module formalizes Subsection 3.1 and the abstract matrix-dressing
 framework of Subsection 3.2 of Pascal Baseilhac,
-*Freidel--Maillet type presentations of $U_q(sl_2)$* (`arXiv:2106.11715v1`,
+*Freidel--Maillet type presentations of $U_q(sl_2)$* (`arXiv:2106.11715v2`,
 `main.tex` lines 768--1025) under standard Lean axioms.
 
 ## Main declarations

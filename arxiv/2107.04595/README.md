@@ -1,5 +1,7 @@
 # Energy Balance for Nonholonomic Nonlinear Systems (`arXiv:2107.04595v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Federico Talamucci, *"Energy balance for nonholonomic nonlinear systems"* (`arXiv:2107.04595v1`, `main.tex` compiled lines 1–1185; there are no figures in the source).
 
 All 15 leaf modules and every theorem in the umbrella module `Papers.arxiv_2107_04595` compile with zero `sorry`s under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with no external axiomatizations or custom axioms. Minor printed discrepancies in the source preprint are amended in the main theorems and refuted on genuine `HolonomicSystem` witnesses in [`ErrataCoefficients.lean`](Papers/arxiv_2107_04595/ErrataCoefficients.lean), [`Errata.lean`](Papers/arxiv_2107_04595/Errata.lean), and `## Formalization Notes`.

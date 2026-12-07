@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 
 Formalization of the Saint Venant–Kirchhoff (``, Section 3.1), Signorini
 (``, Section 3.4), and barotropic fluid (``, ``)
-material models from `arXiv:2104.11131v1`.
+material models from `arXiv:2104.11131v2`.
 
 ## Main declarations
 
@@ -43,7 +43,7 @@ material models from `arXiv:2104.11131v1`.
 
 ## Source correspondence
 
-- `Power_law_revision.tex` (`arXiv:2104.11131v1`):
+- `Power_law_revision.tex` (`arXiv:2104.11131v2`):
   ``, ``, ``, ``, ``,
   ``.
 

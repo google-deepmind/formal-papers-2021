@@ -9,7 +9,7 @@ Formalization of Lemma 3.3 and Theorem 3.4 from Section 3 (*Mesh of trees*) of:
 
 * Paul Manuel, Boštjan Brešar, and Sandi Klavžar,
   *The geodesic transversal problem on some networks*,
-  `arXiv:2109.09372v1` (`https://arxiv.org/abs/2109.09372`),
+  `arXiv:2109.09372v2` (`https://arxiv.org/abs/2109.09372`),
   dedicated to the public domain under `CC0 1.0 Universal`
   (`https://creativecommons.org/publicdomain/zero/1.0/`).
 
@@ -53,7 +53,7 @@ Corresponds to `geodesic_transversal_problem_on_networks.tex`
 
 ## Formalization notes
 
-* Lemma 3.3 and Theorem 3.4 (Section 3, lines 199 and 221 of `arXiv:2109.09372v1`): the source
+* Lemma 3.3 and Theorem 3.4 (Section 3, lines 199 and 221 of `arXiv:2109.09372v2`): the source
   proof asserts that no internal vertex of a complete binary tree (blue or red) can be an
   end-vertex of a maximal geodesic of $MoT(r)$, and infers that every maximal geodesic endpoint
   lies in an $8$-cycle. However, `motRootToRootWalk r` from `(leftmostLeaf r, .root)` down to
@@ -62,7 +62,7 @@ Corresponds to `geodesic_transversal_problem_on_networks.tex`
   of length `4 * r` for every `1 ≤ r`, and for every `2 ≤ r` its red endpoints belong to no
   $8$-cycle `motEightCycleVerts r s` (since `.root` has depth `0 < r - 1`). Both Lemma 3.3 and
   Theorem 3.4 hold for all `1 ≤ r` via the direct direction-switching proof (`lmot`, `tmot`).
-* Theorem 3.4 (Section 3, line 218 of `arXiv:2109.09372v1`): the statement writes
+* Theorem 3.4 (Section 3, line 218 of `arXiv:2109.09372v2`): the statement writes
   $\mathrm{gt}(G) = 2^{2r - 1}$ in place of $\mathrm{gt}(MoT(r)) = 2^{2r - 1}$, formalized cleanly
   on `meshOfTrees r`.
 -/

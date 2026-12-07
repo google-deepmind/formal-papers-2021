@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Papers/arxiv_2102_07560"
-  description: "Lean 4 formalization of 'Bounds for the extremal eigenvalues of gain Laplacian matrices' (arXiv:2102.07560v2) in PaperLib."
+  description: "Lean 4 formalization of 'Bounds for the extremal eigenvalues of gain Laplacian matrices' (arXiv:2102.07560v3) in PaperLib."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2102.07560"
     source_category: "arxiv"
     arxiv: "2102.07560"
-    arxiv_version: "v2"
+    arxiv_version: "v3"
     language: "en"
 
 classification:

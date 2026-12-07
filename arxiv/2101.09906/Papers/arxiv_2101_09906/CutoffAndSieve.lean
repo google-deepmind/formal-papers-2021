@@ -11,9 +11,9 @@ module
 -/
 
 public import Papers.arxiv_2101_09906.ShiftedPrimes
-public import Papers.arxiv_2101_09906.GroupSubproduct
 public import PaperLib.NumberTheory.CarmichaelNumber.ExceptionalModuliPillar
 
+import Papers.arxiv_2101_09906.GroupSubproduct
 import PaperLib.NumberTheory.Sieve.BrunTitchmarsh
 import Mathlib.Data.Nat.ChineseRemainder
 
@@ -77,7 +77,7 @@ at $d = 1$ fails $ML (x')^{1 - B'} \le x^{1 - B}$ for every $B' \in (0, 5/12)$ a
 $ML \le (x')^{B'}$. -/
 theorem pomeranceScaleX_cutoff_obstruction {M : ℕ} (hM : 2 ≤ M) (D : ℕ) {B : ℝ}
     (hB : B ∈ Set.Ioo (5 / 17 : ℝ) (5 / 12)) :
-    ∃ y₀ : ℝ, Real.exp 4 ≤ y₀ ∧ ∀ y : ℝ, y₀ ≤ y →
+    ∃ y₀ : ℝ, Real.exp 4 ≤ y₀ ∧ (∀ y : ℝ, y₀ ≤ y →
       let x := pomeranceScaleX M B y
       1 < x ∧
       ∀ calQ : Finset ℕ, calQ ⊆ shiftedPrimesQ0 M y →
@@ -87,7 +87,7 @@ theorem pomeranceScaleX_cutoff_obstruction {M : ℕ} (hM : 2 ≤ M) (D : ℕ) {B
           (∀ d : ℕ, d ∣ L → (d : ℝ) * x ^ (1 - B) < (M * L : ℝ) * x ^ (1 - B)) ∧
           (∀ {B' x' : ℝ}, B' ∈ Set.Ioo (0 : ℝ) (5 / 12) → 0 < x' →
             ((M * L : ℕ) : ℝ) ≤ x' ^ B' →
-            (1 : ℝ) * x ^ (1 - B) < (M * L : ℝ) * x' ^ (1 - B')) := by
+            (1 : ℝ) * x ^ (1 - B) < (M * L : ℝ) * x' ^ (1 - B'))) := by
   rcases hB with ⟨hB_lo, hB_hi⟩
   have hB_pos : 0 < B := by linarith
   set B₀ : ℝ := (B + 5 / 12 * (1 - B)) / 2

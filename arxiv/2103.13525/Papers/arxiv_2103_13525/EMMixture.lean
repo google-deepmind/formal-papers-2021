@@ -6,7 +6,7 @@ public import TauCeti.Probability.Distributions.Nakagami.Basic
 /-!
 # Two-Component Nakagami-m Mixture and EM Parameter Updates
 
-Formalizes Section III-A (`Lopez_Martinez_WCL2021-0814.tex`, `arXiv:2103.13525v1`): the
+Formalizes Section III-A (`Lopez_Martinez_WCL2021-0814.tex`, `arXiv:2103.13525v2`): the
 two-component Nakagami-`m` mixture PDF/measure approximation (compiled Eq. (9),
 `Lopez_Martinez_WCL2021-0814.tex:197-200`) and the Expectation-Maximization (EM) parameter update
 iteration (compiled Eqs. (10)–(11), `Lopez_Martinez_WCL2021-0814.tex:203-211`, and Algorithm 1,

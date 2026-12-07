@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Rinchin Drema, Nipen Saikia, "Arithmetic
-   Properties For $(r,s)$-Regular Partition Functions With Distinct Parts", arXiv:2104.05303 (v1),
+   Properties For $(r,s)$-Regular Partition Functions With Distinct Parts", arXiv:2104.05303 (v2),
    https://arxiv.org/abs/2104.05303. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ public import Papers.arxiv_2104_05303.TwoDissectionsFiveSeven
 Formalization in Lean with standard axioms of all congruences modulo $2$ and $4$ for
 $a_{2, 5}(n)$ (Theorems 1.1–1.3 and Section 3) in Rinchin Drema and Nipen Saikia,
 *"Arithmetic Properties For $(r,s)$-Regular Partition Functions With Distinct Parts"*
-(`arXiv:2104.05303v1`).
+(`arXiv:2104.05303v2`).
 
 ## Main declarations
 
@@ -44,7 +44,7 @@ $a_{2, 5}(n)$ (Theorems 1.1–1.3 and Section 3) in Rinchin Drema and Nipen Saik
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2104.05303v1`, Sections 1 and 3):
+Source file: `main.tex` (`arXiv:2104.05303v2`, Sections 1 and 3):
 
 * Theorem 1.1 (`\ref{thm1}`, `\eqref{e1}`–`\eqref{e2}`, `\eqref{j1}`–`\eqref{s3}`,
   lines 99–115 and 291–305):

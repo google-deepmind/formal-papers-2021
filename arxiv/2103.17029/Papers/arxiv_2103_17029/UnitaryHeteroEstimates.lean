@@ -32,7 +32,7 @@ import TauCeti.Analysis.Matrix.Frobenius
 # Heterogeneous DUM Total-Aggregation Differential Inequalities (`arXiv:2103.17029` §4.2)
 
 Formalization of the heterogeneous skew-deviation ODE and total-aggregation differential
-inequalities (repaired `\eqref{Z-62}` and the symmetric-inner-product specialization used for
+inequalities (repaired `Eq. (4.14)` and the symmetric-inner-product specialization used for
 Appendix C DSOM) in Ha–Kim–Park (*Existence and emergent dynamics of quadratically separable
 states to the Lohe tensor model*, `arXiv:2103.17029`, Section 4.2 and Appendix C.2).
 
@@ -40,16 +40,17 @@ states to the Lohe tensor model*, `arXiv:2103.17029`, Section 4.2 and Appendix C
 
 - `dumSkewCoupling`, `dumSkewFullRhs`, `hasDerivWithinAt_dmSkewMat_hetero`, `isDUMSol_swap`
 - `re_trace_I_comm_mul_conjTranspose_eq_zero`
-- `repaired_hetero_dmTotalAgg_hasDerivWithinAt`, `symm_hetero_dmTotalAgg_hasDerivWithinAt`
+- `repaired_hetero_dmTotalAgg_hasDerivWithinAt`, `symm_hetero_dmTotalAgg_hasDerivWithinAt_slack`,
+  `symm_hetero_dmTotalAgg_hasDerivWithinAt`
 
 ## Source correspondence
 
-- Repaired `\eqref{Z-62}` (`main.tex` l. 908): `repaired_hetero_dmTotalAgg_hasDerivWithinAt`.
-- `\eqref{Y-15}_1` (`main.tex` l. 1895): `symm_hetero_dmTotalAgg_hasDerivWithinAt`.
+- Repaired `Eq. (4.14)` (`main.tex` l. 908): `repaired_hetero_dmTotalAgg_hasDerivWithinAt`.
+- `Eq. (C.11)_1` (`main.tex` l. 1895): `symm_hetero_dmTotalAgg_hasDerivWithinAt`.
 
 ## Formalization Notes
 
-- `\eqref{Z-62}` inherits the `√n` vs `n` slip from `Lemma 4.1`, writing `-2κ(m - 4√n) L` instead
+- `Eq. (4.14)` inherits the `√n` vs `n` slip from `Lemma 4.1`, writing `-2κ(m - 4√n) L` instead
   of `(-2κ m + 4κ(n + √n)) L`, and uses `‖·‖_∞` instead of Frobenius frequency diameter `D_F`.
 -/
 
@@ -286,7 +287,7 @@ theorem isDUMSol_swap {H : Fin N → Matrix n n ℂ} {G : Fin N → Matrix m m �
   ⟨hUV.2.1, hUV.1, hUV.2.2.2.1, hUV.2.2.1,
     fun t ht ↦ ⟨(hUV.2.2.2.2 t ht).2, (hUV.2.2.2.2 t ht).1⟩⟩
 
-/-! ### 1. Heterogeneous Total Aggregation Bounds (`\eqref{Z-62}` and Symmetric Form) -/
+/-! ### 1. Heterogeneous Total Aggregation Bounds (`Eq. (4.14)` and Symmetric Form) -/
 
 omit [DecidableEq n] [DecidableEq m] in
 private lemma re_trace_sub_sub_add_mul {α : Type*} [Fintype α]
@@ -711,7 +712,7 @@ private lemma four_asym_le_dmSkew [NeZero N] {α : Type*} [Fintype α]
     ((Fintype.card α : ℂ) - ⟪W a, W b⟫_ℂ) ((Fintype.card α : ℂ) - ⟪W c, W d⟫_ℂ)
     ((Fintype.card α : ℂ) - ⟪W d, W c⟫_ℂ), hbd b a, hbd a b, hbd c d, hbd d c]
 
-private lemma hetero_total_poly_bound {κ η mr nr DU DV SU SV : ℝ}
+private lemma hetero_total_poly_bound_slack {κ η mr nr DU DV SU SV : ℝ}
     (hκ : 0 ≤ κ) (hη : 0 ≤ η) (hmr : 0 ≤ mr) (hmn : mr ≤ nr)
     (hDU : 0 ≤ DU) (hDV : 0 ≤ DV) (hSU : 0 ≤ SU) (hSV : 0 ≤ SV) :
     let L := DU + DV + SU + SV
@@ -722,31 +723,34 @@ private lemma hetero_total_poly_bound {κ η mr nr DU DV SU SV : ℝ}
     (-2 * mr * κ * SU + 2 * mr * κ * DU ^ 2 + 6 * κ * SU * SV + 2 * κ * SV * DU ^ 2 +
       η * κ * nr * SV) +
     (-2 * nr * κ * SV + 2 * nr * κ * DV ^ 2 + 6 * κ * SU * SV + 2 * κ * SU * DV ^ 2 +
-      η * κ * mr * SU) ≤
+      η * κ * mr * SU) + 2 * κ * nr * (SU + SV) ^ 2 ≤
     (-2 * κ * mr + η * κ * (nr + Real.sqrt nr)) * L +
       κ * (4 * nr + 9) * L ^ 2 + κ * (2 * nr + 8 / 3) * L ^ 3 := by
   intro L
   have hnr : 0 ≤ nr := hmr.trans hmn
   have hL_nn : 0 ≤ L := by dsimp [L]; linarith
   have hsqrt_mn : Real.sqrt mr ≤ Real.sqrt nr := Real.sqrt_le_sqrt hmn
-  have hsq4 : DU ^ 2 + DV ^ 2 + SU ^ 2 + SV ^ 2 ≤ L ^ 2 := by
-    have h1 : 0 ≤ DU * DV + DU * SU + DU * SV + DV * SU + DV * SV + SU * SV := by positivity
-    have hid : L ^ 2 = DU ^ 2 + DV ^ 2 + SU ^ 2 + SV ^ 2 +
-        2 * (DU * DV + DU * SU + DU * SV + DV * SU + DV * SV + SU * SV) := by dsimp [L]; ring
-    linarith
-  have hI31 : DU ^ 3 + 2 * DU ^ 2 + DV ^ 3 + 2 * DV ^ 2 ≤ L ^ 3 + 2 * L ^ 2 := by
+  have hI31 : DU ^ 3 + 2 * DU ^ 2 + DV ^ 3 + 2 * DV ^ 2 + 2 * (SU + SV) ^ 2 ≤
+      L ^ 3 + 2 * L ^ 2 := by
     have hL_ge : DU + DV ≤ L := by dsimp [L]; linarith
     have h1 : DU ^ 3 + DV ^ 3 ≤ (DU + DV) ^ 3 := by
       have hcross : 0 ≤ 3 * DU * DV * (DU + DV) := by positivity
       have hid : (DU + DV) ^ 3 = DU ^ 3 + DV ^ 3 + 3 * DU * DV * (DU + DV) := by ring
       linarith
     have h2 : (DU + DV) ^ 3 ≤ L ^ 3 := pow_le_pow_left₀ (by linarith) hL_ge 3
-    have h3 : DU ^ 2 + DV ^ 2 ≤ L ^ 2 := by linarith [sq_nonneg SU, sq_nonneg SV]
+    have hid_sq : L ^ 2 = DU ^ 2 + DV ^ 2 + (SU + SV) ^ 2 +
+        2 * DU * DV + 2 * (DU + DV) * (SU + SV) := by dsimp [L]; ring
+    have hcross_sq : 0 ≤ 2 * DU * DV + 2 * (DU + DV) * (SU + SV) := by positivity
     linarith
   have hI32 : DU * SV + DV * SU + 2 * SU * SV ≤ (3 / 2 : ℝ) * L ^ 2 := by
     have hid : 2 * (DU * SV + DV * SU + 2 * SU * SV) =
         (DU ^ 2 + DV ^ 2 + 3 * SU ^ 2 + 3 * SV ^ 2) -
           ((DU - SV) ^ 2 + (DV - SU) ^ 2 + 2 * (SU - SV) ^ 2) := by ring
+    have hsq4 : DU ^ 2 + DV ^ 2 + SU ^ 2 + SV ^ 2 ≤ L ^ 2 := by
+      have h1 : 0 ≤ DU * DV + DU * SU + DU * SV + DV * SU + DV * SV + SU * SV := by positivity
+      have hid2 : L ^ 2 = DU ^ 2 + DV ^ 2 + SU ^ 2 + SV ^ 2 +
+          2 * (DU * DV + DU * SU + DU * SV + DV * SU + DV * SV + SU * SV) := by dsimp [L]; ring
+      linarith
     linarith [sq_nonneg (DU - SV), sq_nonneg (DV - SU), sq_nonneg (SU - SV),
       sq_nonneg DU, sq_nonneg DV]
   have hI33 : DU ^ 2 * SV + DV ^ 2 * SU ≤ (2 / 3 : ℝ) * L ^ 3 := by
@@ -783,14 +787,14 @@ private lemma hetero_total_poly_bound {κ η mr nr DU DV SU SV : ℝ}
     dsimp [L]; linarith
   have hcub : mr * (κ * (DU ^ 3 + 2 * DU ^ 2)) ≤ nr * (κ * (DU ^ 3 + 2 * DU ^ 2)) :=
     mul_le_mul_of_nonneg_right hmn (by positivity)
-  have hinner : nr * (DU ^ 3 + 2 * DU ^ 2 + DV ^ 3 + 2 * DV ^ 2) +
+  have hinner : nr * (DU ^ 3 + 2 * DU ^ 2 + DV ^ 3 + 2 * DV ^ 2) + 2 * nr * (SU + SV) ^ 2 +
       6 * (DU * SV + DV * SU + 2 * SU * SV) + 4 * (DU ^ 2 * SV + DV ^ 2 * SU) ≤
       (4 * nr + 9) * L ^ 2 + (2 * nr + 8 / 3) * L ^ 3 := by
     have hnr_mul := mul_le_mul_of_nonneg_left hI31 hnr
     have h1 : 0 ≤ nr * L ^ 3 := mul_nonneg hnr (pow_nonneg hL_nn 3)
     have h2 : 0 ≤ nr * L ^ 2 := mul_nonneg hnr (pow_nonneg hL_nn 2)
     linarith
-  have hpoly : κ * (nr * (DU ^ 3 + 2 * DU ^ 2 + DV ^ 3 + 2 * DV ^ 2) +
+  have hpoly : κ * (nr * (DU ^ 3 + 2 * DU ^ 2 + DV ^ 3 + 2 * DV ^ 2) + 2 * nr * (SU + SV) ^ 2 +
       6 * (DU * SV + DV * SU + 2 * SU * SV) + 4 * (DU ^ 2 * SV + DV ^ 2 * SU)) ≤
       κ * (4 * nr + 9) * L ^ 2 + κ * (2 * nr + 8 / 3) * L ^ 3 := by
     calc κ * _ ≤ κ * ((4 * nr + 9) * L ^ 2 + (2 * nr + 8 / 3) * L ^ 3) :=
@@ -798,7 +802,26 @@ private lemma hetero_total_poly_bound {κ η mr nr DU DV SU SV : ℝ}
       _ = _ := by ring
   linarith
 
-/-- Repaired `\eqref{Z-62}`: right-hand derivative bound for `L(t) = dmTotalAgg (U t) (V t)`
+private lemma hetero_total_poly_bound {κ η mr nr DU DV SU SV : ℝ}
+    (hκ : 0 ≤ κ) (hη : 0 ≤ η) (hmr : 0 ≤ mr) (hmn : mr ≤ nr)
+    (hDU : 0 ≤ DU) (hDV : 0 ≤ DV) (hSU : 0 ≤ SU) (hSV : 0 ≤ SV) :
+    let L := DU + DV + SU + SV
+    (-2 * mr * κ * DU + mr * κ * DU ^ 3 + 6 * κ * SV * DU + 2 * κ * SV * DU ^ 2 +
+      η * κ * Real.sqrt nr * SV) +
+    (-2 * nr * κ * DV + nr * κ * DV ^ 3 + 6 * κ * SU * DV + 2 * κ * SU * DV ^ 2 +
+      η * κ * Real.sqrt mr * SU) +
+    (-2 * mr * κ * SU + 2 * mr * κ * DU ^ 2 + 6 * κ * SU * SV + 2 * κ * SV * DU ^ 2 +
+      η * κ * nr * SV) +
+    (-2 * nr * κ * SV + 2 * nr * κ * DV ^ 2 + 6 * κ * SU * SV + 2 * κ * SU * DV ^ 2 +
+      η * κ * mr * SU) ≤
+    (-2 * κ * mr + η * κ * (nr + Real.sqrt nr)) * L +
+      κ * (4 * nr + 9) * L ^ 2 + κ * (2 * nr + 8 / 3) * L ^ 3 := by
+  have hs := hetero_total_poly_bound_slack hκ hη hmr hmn hDU hDV hSU hSV
+  have hnr : 0 ≤ nr := hmr.trans hmn
+  have hslack_nn : 0 ≤ 2 * κ * nr * (SU + SV) ^ 2 := by positivity
+  linarith
+
+/-- Repaired `Eq. (4.14)`: right-hand derivative bound for `L(t) = dmTotalAgg (U t) (V t)`
 along heterogeneous DUM solutions (`0 ≤ κ`, `|m| ≤ |n|`, `D_F(G) ≤ D_F(H)`). -/
 theorem repaired_hetero_dmTotalAgg_hasDerivWithinAt [NeZero N]
     {H : Fin N → Matrix n n ℂ} {G : Fin N → Matrix m m ℂ} {κ : ℝ} (hκ : 0 ≤ κ)
@@ -853,9 +876,8 @@ theorem repaired_hetero_dmTotalAgg_hasDerivWithinAt [NeZero N]
   linarith
 
 /-- Symmetric-inner-product specialization of `repaired_hetero_dmTotalAgg_hasDerivWithinAt`
-(eliminating `4κ(|n| + √|n|)` when `⟪U t a, U t b⟫_ℂ` and `⟪V t a, V t b⟫_ℂ` are symmetric, as on
-real orthogonal ensembles). -/
-theorem symm_hetero_dmTotalAgg_hasDerivWithinAt [NeZero N]
+retaining the quadratic slack `-2 κ |n| (S(U) + S(V))^2`. -/
+theorem symm_hetero_dmTotalAgg_hasDerivWithinAt_slack [NeZero N]
     {H : Fin N → Matrix n n ℂ} {G : Fin N → Matrix m m ℂ} {κ : ℝ} (hκ : 0 ≤ κ)
     (hmn : Fintype.card m ≤ Fintype.card n) (hFG : dmFreqDiam G ≤ dmFreqDiam H)
     {U : ℝ → Fin N → Matrix n n ℂ} {V : ℝ → Fin N → Matrix m m ℂ}
@@ -866,7 +888,8 @@ theorem symm_hetero_dmTotalAgg_hasDerivWithinAt [NeZero N]
       dL ≤ 2 * (1 + 3 * Real.sqrt (Fintype.card n : ℝ)) * dmFreqDiam H -
         2 * κ * (Fintype.card m : ℝ) * dmTotalAgg (U t) (V t) +
         κ * (4 * (Fintype.card n : ℝ) + 9) * dmTotalAgg (U t) (V t) ^ 2 +
-        κ * (2 * (Fintype.card n : ℝ) + 8 / 3) * dmTotalAgg (U t) (V t) ^ 3 := by
+        κ * (2 * (Fintype.card n : ℝ) + 8 / 3) * dmTotalAgg (U t) (V t) ^ 3 -
+        2 * κ * (Fintype.card n : ℝ) * (dmSkew (U t) + dmSkew (V t)) ^ 2 := by
   have hasymU : ∀ a b c d : Fin N,
       ‖⟪U t a, U t b⟫_ℂ - ⟪U t b, U t a⟫_ℂ + ⟪U t c, U t d⟫_ℂ - ⟪U t d, U t c⟫_ℂ‖ ≤
         0 * dmSkew (U t) := fun a b c d ↦ by simp [hUsym a b, hUsym c d]
@@ -894,10 +917,31 @@ theorem symm_hetero_dmTotalAgg_hasDerivWithinAt [NeZero N]
   have hmul : Real.sqrt (Fintype.card m : ℝ) * dmFreqDiam G ≤
       Real.sqrt (Fintype.card n : ℝ) * dmFreqDiam H :=
     mul_le_mul (Real.sqrt_le_sqrt (Nat.cast_le.mpr hmn)) hFG hDG_nn (Real.sqrt_nonneg _)
-  have hpoly := hetero_total_poly_bound hκ le_rfl
+  have hpoly := hetero_total_poly_bound_slack hκ le_rfl
     (Nat.cast_nonneg (Fintype.card m)) (Nat.cast_le.mpr hmn) hDU_nn hDV_nn hSU_nn hSV_nn
   rw [dmTotalAgg_def]
   linarith
+
+/-- Symmetric-inner-product specialization of `repaired_hetero_dmTotalAgg_hasDerivWithinAt`
+(eliminating `4κ(|n| + √|n|)` when `⟪U t a, U t b⟫_ℂ` and `⟪V t a, V t b⟫_ℂ` are symmetric, as on
+real orthogonal ensembles). -/
+theorem symm_hetero_dmTotalAgg_hasDerivWithinAt [NeZero N]
+    {H : Fin N → Matrix n n ℂ} {G : Fin N → Matrix m m ℂ} {κ : ℝ} (hκ : 0 ≤ κ)
+    (hmn : Fintype.card m ≤ Fintype.card n) (hFG : dmFreqDiam G ≤ dmFreqDiam H)
+    {U : ℝ → Fin N → Matrix n n ℂ} {V : ℝ → Fin N → Matrix m m ℂ}
+    (hUV : IsDUMSol H G κ U V) {t : ℝ} (ht : t ∈ Set.Ici (0 : ℝ))
+    (hUsym : ∀ a b, ⟪U t a, U t b⟫_ℂ = ⟪U t b, U t a⟫_ℂ)
+    (hVsym : ∀ a b, ⟪V t a, V t b⟫_ℂ = ⟪V t b, V t a⟫_ℂ) :
+    ∃ dL : ℝ, HasDerivWithinAt (fun s ↦ dmTotalAgg (U s) (V s)) dL (Set.Ici t) t ∧
+      dL ≤ 2 * (1 + 3 * Real.sqrt (Fintype.card n : ℝ)) * dmFreqDiam H -
+        2 * κ * (Fintype.card m : ℝ) * dmTotalAgg (U t) (V t) +
+        κ * (4 * (Fintype.card n : ℝ) + 9) * dmTotalAgg (U t) (V t) ^ 2 +
+        κ * (2 * (Fintype.card n : ℝ) + 8 / 3) * dmTotalAgg (U t) (V t) ^ 3 := by
+  obtain ⟨dL, hdL, hle⟩ :=
+    symm_hetero_dmTotalAgg_hasDerivWithinAt_slack hκ hmn hFG hUV ht hUsym hVsym
+  have hslack_nn : 0 ≤ 2 * κ * (Fintype.card n : ℝ) * (dmSkew (U t) + dmSkew (V t)) ^ 2 := by
+    positivity
+  exact ⟨dL, hdL, by linarith⟩
 
 end HeterogeneousEstimates
 

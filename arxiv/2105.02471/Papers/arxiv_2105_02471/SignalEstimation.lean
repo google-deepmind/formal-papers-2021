@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Subhroshekhar Ghosh, Meixia Lin, Dongfang
    Sun, "Signal Analysis via the Stochastic Geometry of Spectrogram Level Sets",
-   arXiv:2105.02471 (v1), https://arxiv.org/abs/2105.02471, DOI:
+   arXiv:2105.02471 (v2), https://arxiv.org/abs/2105.02471, DOI:
    https://doi.org/10.1109/TSP.2022.3153596. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties under
    Section 4(b) of CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/legalcode).
@@ -24,7 +24,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 This module formalizes Section 4.3 (``, Definition 5
 ``, Theorem 4 ``, Theorem 5
 ``), Section 5 (Algorithm 1 `` and Remark 2),
-and Sections 7.7–7.8 of Ghosh, Lin, and Sun (`arXiv:2105.02471v1`):
+and Sections 7.7–7.8 of Ghosh, Lin, and Sun (`arXiv:2105.02471v2`):
 
 1. **Level-Set Estimators (`thetaHat`, `nearestInt`, `kHat`, `lambdaHat`, Definition 5)**:
    defines $\hat{\theta} = \max\{\theta \ge 0 : \psi_\theta = 1\}$,

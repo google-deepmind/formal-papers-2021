@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2112.11607"
     source_category: "arxiv"
     arxiv: "2112.11607"
-    arxiv_version: "v1"
+    arxiv_version: "v4"
     submitted_date: "2021-12-22"
     doi: "10.46298/theoretics.23.10"
     venue: "TheoretiCS, Volume 2 (December 26, 2023) theoretics:9072"

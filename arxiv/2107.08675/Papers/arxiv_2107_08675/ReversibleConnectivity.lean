@@ -3,7 +3,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Sahil Gopalkrishna Naik, Edwin Peter Lobo,
    Samrat Sen, Ramkrishna Patra, Mir Alimuddin, Tamal Guha, Some Sankar Bhattacharya, Manik
    Banik, "Composition of multipartite quantum systems: perspective from time-like paradigm",
-   arXiv:2107.08675 (v1), https://arxiv.org/abs/2107.08675. Original paper copyright (c) 2021
+   arXiv:2107.08675 (v2), https://arxiv.org/abs/2107.08675. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -25,7 +25,7 @@ import TauCeti.Analysis.Matrix.Spectrum
 # Reversible Transformation Connectivity Across Two-Qubit Compositions
 
 This module formalizes the ray-extremal effect-cone geometry and unitary connectivity
-classification across all four two-qubit composition rules of Naik *et al.* (`arXiv:2107.08675v1`,
+classification across all four two-qubit composition rules of Naik *et al.* (`arXiv:2107.08675v2`,
 Table II) under standard Lean axioms:
 
 1. **Ray-extremal effect slices**: `coneRay`, `effectRaySlice`, `isExtreme_effectCone_coneRay_iff`,
@@ -50,7 +50,7 @@ Table II) under standard Lean axioms:
 
 ## Source correspondence
 
-- `Manuscript.tex` (`arXiv:2107.08675v1`), Supplemental section
+- `Manuscript.tex` (`arXiv:2107.08675v2`), Supplemental section
   *Toy composition allowing exotic space-like and time-like correlations* (lines 690–715) and
   Table II (``).
 

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pertti Mattila, "Parabolic rectifiability,
-   tangent planes and tangent measures", arXiv:2103.16401 (v2), https://arxiv.org/abs/2103.16401.
+   tangent planes and tangent measures", arXiv:2103.16401 (v4), https://arxiv.org/abs/2103.16401.
    Original paper copyright (c) 2021 Pertti Mattila, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
 This module carries out the single-interval chord-rescaling step (`\eqref{exeq3}`–`\eqref{exeq7}`)
 and the multi-scale recursive construction (`\eqref{exeq9}`–`\eqref{exeq18}`) in Example 7.2
 (`\label{ex4}`) of Pertti Mattila's *Parabolic rectifiability, tangent planes and tangent
-measures* (`arXiv:2103.16401v2`), producing a full-measure Borel subset $A \subseteq [0, 1]$ and
+measures* (`arXiv:2103.16401v4`), producing a full-measure Borel subset $A \subseteq [0, 1]$ and
 a continuous function $f : [0, 1] \to \mathbb{R}$ that is $L_k$-Hölder ($1/2$) on each level-$k$
 interval $I_{k, j}$ while having almost-everywhere divergent Calderón singular integral
 $\int_A \frac{|f(s) - f(t)|^2}{|s - t|^2}\,ds = \infty$.
@@ -41,7 +41,7 @@ $\int_A \frac{|f(s) - f(t)|^2}{|s - t|^2}\,ds = \infty$.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2103.16401v2`, Section 7 `\label{example}`,
+* `main.tex` (`arXiv:2103.16401v4`, Section 7 `\label{example}`,
   Example 7.2 `\label{ex4}`, lines 958–1063, `\eqref{exeq3}`–`\eqref{exeq18}`):
   `singularHolderScale`, `singularHolderIntervals`, `singularHolderSet`, `singularHolderFun`,
   `abs_singularHolderFun_sub_le_on_interval`, `ae_lintegral_singularHolderFun_div_sq_eq_top`.

@@ -1,18 +1,20 @@
-# Formalization of arXiv:2104.06186v1 — *On the unification of the graph edit distance and graph matching problems*
+# Formalization of arXiv:2104.06186v2 — *On the unification of the graph edit distance and graph matching problems*
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 - **Author**: Romain Raveaux
 - **Title**: *On the unification of the graph edit distance and graph matching problems*
-- **Source version**: [`arXiv:2104.06186v1`](https://arxiv.org/abs/2104.06186), Pattern Recognition Letters (`DOI: 10.1016/j.patrec.2021.02.014`), compiled LaTeX `elsarticle-template-1-num.tex` (lines 1–733, strictly before `\end{document}`)
+- **Source version**: [`arXiv:2104.06186v2`](https://arxiv.org/abs/2104.06186), Pattern Recognition Letters (`DOI: 10.1016/j.patrec.2021.02.014`), compiled LaTeX `elsarticle-template-1-num.tex` (lines 1–733, strictly before `\end{document}`)
 - **Package directory**: [`Papers/arxiv_2104_06186/`](Papers/arxiv_2104_06186/)
 - **Namespace**: `Papers.arxiv_2104_06186` (`Papers.arxiv_2104_06186.AttributedGraph.*`)
-- **Formalization note**: Three source claims in `arXiv:2104.06186v1` (Property 1 Case 1, literal Model `F2` constraints `(13d)`–`(13e)`, and Proposition 1) require sharp edge-subadditivity / endpoint-filter hypotheses on general nonnegative edit costs; all three are accompanied by compiling finite-digraph counterexamples under standard Lean axioms (`Counterexamples.lean`) as well as sharp repaired formulations and full downstream proofs (see `## Formalization Notes` below).
+- **Formalization note**: Three source claims in `arXiv:2104.06186v2` (Property 1 Case 1, literal Model `F2` constraints `(13d)`–`(13e)`, and Proposition 1) require sharp edge-subadditivity / endpoint-filter hypotheses on general nonnegative edit costs; all three are accompanied by compiling finite-digraph counterexamples under standard Lean axioms (`Counterexamples.lean`) as well as sharp repaired formulations and full downstream proofs (see `## Formalization Notes` below).
 
 ## Source & Attribution
 
 - **Title**: *On the unification of the graph edit distance and graph matching problems*
 - **Author(s)**: Romain Raveaux
 - **Copyright**: Copyright © 2021 Romain Raveaux (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.06186 (`arXiv:2104.06186v1`); DOI: https://doi.org/10.1016/j.patrec.2021.02.014; arXiv cs.DM (2021)
+- **Source**: https://arxiv.org/abs/2104.06186 (`arXiv:2104.06186v2`); DOI: https://doi.org/10.1016/j.patrec.2021.02.014; arXiv cs.DM (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` (`## Formalization Notes`) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -26,11 +28,11 @@
 
 ## Formalization Notes
 
-Three mathematical statements in `elsarticle-template-1-num.tex` (`arXiv:2104.06186v1`) do not hold unconditionally as literally written on finite directed attributed graphs with nonnegative `EditCost`. Each has a compiling 0-`sorry` counterexample under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in [`Counterexamples.lean`](Papers/arxiv_2104_06186/Counterexamples.lean) together with sharp repaired theorems and all downstream results proved in [`EditDistanceOpt.lean`](Papers/arxiv_2104_06186/EditDistanceOpt.lean), [`ModelF2.lean`](Papers/arxiv_2104_06186/ModelF2.lean), [`Unification.lean`](Papers/arxiv_2104_06186/Unification.lean), and [`UnificationEquiv.lean`](Papers/arxiv_2104_06186/UnificationEquiv.lean).
+Three mathematical statements in `elsarticle-template-1-num.tex` (`arXiv:2104.06186v2`) do not hold unconditionally as literally written on finite directed attributed graphs with nonnegative `EditCost`. Each has a compiling 0-`sorry` counterexample under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in [`Counterexamples.lean`](Papers/arxiv_2104_06186/Counterexamples.lean) together with sharp repaired theorems and all downstream results proved in [`EditDistanceOpt.lean`](Papers/arxiv_2104_06186/EditDistanceOpt.lean), [`ModelF2.lean`](Papers/arxiv_2104_06186/ModelF2.lean), [`Unification.lean`](Papers/arxiv_2104_06186/Unification.lean), and [`UnificationEquiv.lean`](Papers/arxiv_2104_06186/UnificationEquiv.lean).
 
 ### 1. Edge subadditivity in Property 1 Case 1 (Section 2.2, lines 311–319)
 
-- **Source location (`arXiv:2104.06186v1`)**: `elsarticle-template-1-num.tex`, Section 2.2, Property 1 ("The edges matching are driven by the vertices matching"), lines 311–319:
+- **Source location (`arXiv:2104.06186v2`)**: `elsarticle-template-1-num.tex`, Section 2.2, Property 1 ("The edges matching are driven by the vertices matching"), lines 311–319:
   > Assuming that constraint defined in Definition 4 is satisfied then three cases can appear :
   > Case 1: If there is an edge $e_{ij} = (u_i, u_j) \in E_1$ and an edge $e_{kl} = (v_k, v_l) \in E_2$, edges substitution between $(u_i, u_j)$ and $(v_k, v_l)$ is performed (i.e., $(e_{ij} \to e_{kl})$).
 - **Mathematical note**: Unlike Cases 2 and 3 (lines 316–317), which follow purely from feasibility under Definition 4, Case 1 does not follow from edit-path and topological constraints alone—nor even from optimality unless the edit cost is edge-subadditive. Deleting $e_{ij}$ and inserting $e_{kl}$ is always a feasible alternative consistent with matching $u_i \to v_k$ and $u_j \to v_l$, and when $c(e_{ij} \to \epsilon) + c(\epsilon \to e_{kl}) < c(e_{ij} \to e_{kl})$, **every** optimal complete edit path deletes $e_{ij}$ and inserts $e_{kl}$ instead of substituting $e_{ij} \to e_{kl}$.
@@ -45,7 +47,7 @@ Three mathematical statements in `elsarticle-template-1-num.tex` (`arXiv:2104.06
 
 ### 2. Endpoint filters in Model `F2` constraints `(13d)`–`(13e)` (Section 4, lines 541–559)
 
-- **Source location (`arXiv:2104.06186v1`)**: `elsarticle-template-1-num.tex`, Section 4, Model `F2` (Model 2), constraints `(13d)`–`(13e)`, lines 550–551:
+- **Source location (`arXiv:2104.06186v2`)**: `elsarticle-template-1-num.tex`, Section 4, Model `F2` (Model 2), constraints `(13d)`–`(13e)`, lines 550–551:
   > `\sum_{e_{kl} \in E_2} z_{ij,kl} \leq y_{i,k} \quad \forall v_k \in V_2, \forall e_{ij} \in E_1` (13d)
   > `\sum_{e_{kl} \in E_2} z_{ij,kl} \leq y_{j,l} \quad \forall v_l \in V_2, \forall e_{ij} \in E_1` (13e)
 - **Mathematical note**: Because $k$ (in Eq. `(13d)`) and $l$ (in Eq. `(13e)`) appear on the right-hand side as universally quantified vertices of $V_2$ without restricting the left-hand sum over $e_{kl} \in E_2$ to edges whose initial vertex is $v_k$ (`e₂.1.1 = k`) or terminal vertex is $v_l$ (`e₂.1.2 = l`), the sum ranges over all edges in $E_2$. Whenever $|V_2| \ge 2$, the row constraint Eq. `(13b)` ($\sum_{v_k \in V_2} y_{i,k} \le 1$) and $y_{i,k} \in \{0, 1\}$ force $y_{i,k} = 0$ for at least one vertex $v_k \in V_2$, which forces $\sum_{e_{kl} \in E_2} z_{ij,kl} = 0$ and hence $z_{ij,kl} = 0$ for every arc pair $(e_{ij}, e_{kl}) \in E_1 \times E_2$.
@@ -61,7 +63,7 @@ Three mathematical statements in `elsarticle-template-1-num.tex` (`arXiv:2104.06
 
 ### 3. Edge-subadditivity / nonnegative-edge-similarity condition in Proposition 1 (Section 5, lines 593–673)
 
-- **Source location (`arXiv:2104.06186v1`)**: `elsarticle-template-1-num.tex`, Section 5, Proposition 1, lines 593–673 (also note that the same LaTeX label is assigned to two distinct displayed equations, Eq. (14) on line 610 and Eq. (16) on line 639):
+- **Source location (`arXiv:2104.06186v2`)**: `elsarticle-template-1-num.tex`, Section 5, Proposition 1, lines 593–673 (also note that the same LaTeX label is assigned to two distinct displayed equations, Eq. (14) on line 610 and Eq. (16) on line 639):
   > GM and GED problems are equivalent in terms of solutions under a reformulation of the similarity function $s'(u_i \to v_k) = -(c(u_i \to v_k) - c(u_i \to \epsilon) - c(\epsilon \to v_k))$ and $s'(e_{ij} \to e_{kl}) = -(c(e_{ij} \to e_{kl}) - c(e_{ij} \to \epsilon) - c(\epsilon \to e_{kl}))$.
   And Step 5–6 of the proof (lines 637–648):
   > The linear objective function $S'$ can be turned into a quadratic function by removing variables $z$ and replacing them by product of $y$ variables. ... Topological constraints (Equations (13d) and (13e)) in F2 are not necessary anymore and they can be removed.
@@ -97,7 +99,7 @@ Three mathematical statements in `elsarticle-template-1-num.tex` (`arXiv:2104.06
 
 All declarations below are prefixed by `Papers.arxiv_2104_06186.AttributedGraph.` (with `AttributedGraph` itself at `Papers.arxiv_2104_06186.AttributedGraph`).
 
-| Paper Item (`elsarticle-template-1-num.tex`, `arXiv:2104.06186v1`) | Lean Module(s) | Key Declarations |
+| Paper Item (`elsarticle-template-1-num.tex`, `arXiv:2104.06186v2`) | Lean Module(s) | Key Declarations |
 | :--- | :--- | :--- |
 | Sec. 2, $G = (V, E, \mu, \zeta)$ (line 221) | `Defs.lean` | `Papers.arxiv_2104_06186.AttributedGraph`, `AttributedGraph.ext`, `AttributedGraph.arcFinset` |
 | Sec. 2.1, Model `GMM` (Model 1, Eqs. `(1a)`–`(1d)`) | `GraphMatching.lean` | `IsMatchingFeasible`, `matchingEquivPEquiv`, `IsMatchingOptimal`, `maxMatchingScore`, `exists_isMatchingOptimal` |

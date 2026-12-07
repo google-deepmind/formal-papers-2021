@@ -1,12 +1,14 @@
-# Optimality-Based Clustering: An Inverse Optimization Approach (`arXiv:2107.05351v1`)
+# Optimality-Based Clustering: An Inverse Optimization Approach (`arXiv:2107.05351v3`)
 
-Formalization of **Zahed Shahmoradi** and **Taewoo Lee**, *Optimality-Based Clustering: An Inverse Optimization Approach* (`arXiv:2107.05351v1`; published in *Operations Research Letters*, DOI `10.1016/j.orl.2021.12.012`), from the compiled source paper.
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization of **Zahed Shahmoradi** and **Taewoo Lee**, *Optimality-Based Clustering: An Inverse Optimization Approach* (`arXiv:2107.05351v3`; published in *Operations Research Letters*, DOI `10.1016/j.orl.2021.12.012`), from the compiled source paper.
 
 Every theorem is proved in **Lean under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and no additional axioms. All declarations in this formalization live inside `namespace Papers.arxiv_2107_05351.OptimalityClustering`.
 
 ## Formalization Notes
 
-The notes below record compiled-source statement discrepancies identified during formalization of Zahed Shahmoradi and Taewoo Lee, *Optimality-Based Clustering: An Inverse Optimization Approach* (`arXiv:2107.05351v1`; DOI `10.1016/j.orl.2021.12.012`), based on the compiled LaTeX source. Every discrepancy is accompanied by a machine-checked counterexample in [`Errata.lean`](Papers/arxiv_2107_05351/Errata.lean) satisfying all standing well-posedness assumptions (`ClusteringProblem.IsWellPosed`) and a formal repair in the main modules (`Papers.arxiv_2107_05351.OptimalityClustering`).
+The notes below record compiled-source statement discrepancies identified during formalization of Zahed Shahmoradi and Taewoo Lee, *Optimality-Based Clustering: An Inverse Optimization Approach* (`arXiv:2107.05351v3`; DOI `10.1016/j.orl.2021.12.012`), based on the compiled LaTeX source. Every discrepancy is accompanied by a machine-checked counterexample in [`Errata.lean`](Papers/arxiv_2107_05351/Errata.lean) satisfying all standing well-posedness assumptions (`ClusteringProblem.IsWellPosed`) and a formal repair in the main modules (`Papers.arxiv_2107_05351.OptimalityClustering`).
 
 ---
 
@@ -61,7 +63,7 @@ There are two distinct issues in the literal strict-conic criteria:
 - **Title**: *Optimality-Based Clustering: An Inverse Optimization Approach*
 - **Author(s)**: Zahed Shahmoradi, Taewoo Lee
 - **Copyright**: Copyright © 2021 Zahed Shahmoradi, Taewoo Lee (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.05351 (`arXiv:2107.05351v1`); DOI: https://doi.org/10.1016/j.orl.2021.12.012; Elsevier Mathematics Journals
+- **Source**: https://arxiv.org/abs/2107.05351 (`arXiv:2107.05351v3`); DOI: https://doi.org/10.1016/j.orl.2021.12.012; Elsevier Mathematics Journals
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

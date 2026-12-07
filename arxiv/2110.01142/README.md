@@ -1,5 +1,7 @@
 # Combinatorial Calabi Flows on Surfaces with Boundary
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Yanwen Luo and Xu Xu, *"Combinatorial Calabi flows on surfaces with boundary"* (`arXiv:2110.01142`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes

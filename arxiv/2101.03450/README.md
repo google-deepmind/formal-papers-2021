@@ -1,5 +1,7 @@
 # Asymptotic Interplay of States and Adapted Coupling Gains in the Lohe Hermitian Sphere Model
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Source paper: Junhyeok Byeon, Seung-Yeal Ha, and Hansol Park, *"Asymptotic interplay of states and adapted coupling gains in the Lohe hermitian sphere model"*, `arXiv:2101.03450v1` (`main.tex`).

@@ -1,17 +1,19 @@
-# Approximating Convex Bodies Using Multiobjective Optimization (`arXiv:2103.06613v1`)
+# Approximating Convex Bodies Using Multiobjective Optimization (`arXiv:2103.06613v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Complete, `sorry`-free Lean 4 (`v4.36.0`) formalization of Andreas Löhne, Fangyuan Zhao, and
 Lizhen Shao, *On the approximation error for approximating convex bodies using multiobjective
-optimization* (`arXiv:2103.06613v1`, *Applied Set-Valued Analysis and Optimization*, 3 (2021),
+optimization* (`arXiv:2103.06613v2`, *Applied Set-Valued Analysis and Optimization*, 3 (2021),
 341–354, `doi:10.23952/asvao.3.2021.3.08`).
 
 ## Formalization Notes
 
 None.
 
-All formalizable definitions, propositions, lemmas, theorems, algorithm specifications, and tightness examples in `main.tex` (`arXiv:2103.06613v1`) hold verbatim under the paper's standing assumptions and are formalized without modification or extra axioms.
+All formalizable definitions, propositions, lemmas, theorems, algorithm specifications, and tightness examples in `main.tex` (`arXiv:2103.06613v2`) hold verbatim under the paper's standing assumptions and are formalized without modification or extra axioms.
 
-Notes on standing assumptions (`arXiv:2103.06613v1`):
+Notes on standing assumptions (`arXiv:2103.06613v2`):
 - In Section 1 (`main.tex:163`), $Y \subseteq \mathbb{R}^q$ is a convex body in positive ambient dimension $q \ge 1$ (so $\sqrt{q^2 + q - 1}$ is well-defined and real); this standing hypothesis $1 \le q$ is made explicit in `ex_p1`, `prop_primaldis`, `hausdorffDist_dual_cpp`, and `exam_dual`.
 - In Theorem `` (`main.tex:265`), the exposed faces of $\mathcal{P}$ and $\mathcal{D}$ are taken to be nonempty, matching standard convention in convex vector optimization so that $\Psi(\emptyset) = \mathcal{P}$ and $\Psi^{-1}(\emptyset) = \mathcal{D}$ are excluded when $\mathcal{P}$ has interior points or $\mathcal{D}$ is unbounded below in $-K$.
 
@@ -21,7 +23,7 @@ Notes on standing assumptions (`arXiv:2103.06613v1`):
   optimization*
 - **Author(s)**: Andreas Löhne, Fangyuan Zhao, Lizhen Shao
 - **Copyright**: Copyright © 2021 Andreas Löhne, Fangyuan Zhao, Lizhen Shao (retained under CC BY 4.0)
-- **Source**: <https://arxiv.org/abs/2103.06613> (`arXiv:2103.06613v1`); published in *Applied
+- **Source**: <https://arxiv.org/abs/2103.06613> (`arXiv:2103.06613v2`); published in *Applied
   Set-Valued Analysis and Optimization*, 3 (2021), 341–354, DOI:
   [`10.23952/asvao.3.2021.3.08`](https://doi.org/10.23952/asvao.3.2021.3.08)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0),

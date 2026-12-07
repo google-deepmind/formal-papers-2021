@@ -19,7 +19,7 @@ public import Papers.arxiv_2104_09366.LocallyRingedSpace
 This module formalizes explicit-carrier affine schemes (`IsAffineSchemeWith`, `IsAffineSchemeIn`)
 and Grothendieck schemes (`IsSchemeIn`) from Section 3 (*Schemes*) of Anthony Bordg, Lawrence
 Paulson, and Wenda Li, *Simple Type Theory is not too Simple: Grothendieck's Schemes without
-Dependent Types* (`arXiv:2104.09366v2`).
+Dependent Types* (`arXiv:2104.09366v3`).
 
 ## Main declarations
 

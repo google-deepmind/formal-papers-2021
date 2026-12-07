@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph W. Iverson, Emily J. King, Dustin G.
-   Mixon, "A note on tight projective 2-designs", arXiv:2101.11756 (v1),
+   Mixon, "A note on tight projective 2-designs", arXiv:2101.11756 (v2),
    https://arxiv.org/abs/2101.11756. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ Formalization of flat-extension weighted $2$-designs, Sidon / Golomb-ruler harmo
 constructions, unconditional existence of weighted complex projective $2$-designs, the
 entanglement breaking property of the quantum depolarizing channel $\mathfrak{Z}_d$, and Theorem 4
 (`thm.weighted2designtoebr`) from Section 2 of Iverson–King–Mixon,
-*A note on tight projective $2$-designs* (`arXiv:2101.11756v1`), under standard Lean axioms.
+*A note on tight projective $2$-designs* (`arXiv:2101.11756v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ entanglement breaking property of the quantum depolarizing channel $\mathfrak{Z}
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2101.11756v1`, Section 2):
+- `main.tex` (`arXiv:2101.11756v2`, Section 2):
   - Entanglement breaking property of $\mathfrak{Z}_d$ (`L165-L170`, `L219`):
     `ebr_depolarizingZ_zero`, `exists_weightedTwoDesign`, `isEntanglementBreaking_depolarizingZ`.
   - Theorem 4 (`thm.weighted2designtoebr`, `L198-L201`, proof `L340-L385`):

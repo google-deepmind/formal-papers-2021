@@ -1,5 +1,7 @@
 # Optimal Discharge of Patients from Intensive Care via a Data-Driven Policy Learning Framework (`arXiv:2112.09315v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a complete Lean 4 formalization of the mathematical framework, Markov decision process (MDP) model, propositions, theorem, policy iteration and off-policy bootstrap algorithms, random benchmark policies, parametric cost trade-offs, and tree-interpretability metrics from:
 
 > Fernando Lejarza, Jacob Calvert, Misty M Attwood, Daniel Evans, and Qingqing Mao,

@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2111.10873"
     source_category: "arxiv"
     arxiv: "2111.10873"
+    arxiv_version: "v1"
     submitted_date: "2021-11-21"
     doi: "10.4230/LIPIcs.CALCO.2021.18"
     venue: "In Proceedings CALCO 2021 (Early Ideas Track)"

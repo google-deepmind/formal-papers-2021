@@ -1,5 +1,7 @@
 # Valid Inferential Models for Prediction in Supervised Learning Problems
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Authors**: Leonardo Cella and Ryan Martin
 - **Venue**: *International Journal of Approximate Reasoning*, vol. 150, pp. 1–18 (2022), `DOI: 10.1016/j.ijar.2022.08.001`
 - **arXiv version formalized**: `arXiv:2112.10234v2` (`ExtendedVersion2.tex`)

@@ -21,7 +21,7 @@ import TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
 
 This module develops the general log-concave factor and interlacing-simplex machinery needed for
 Section 9 of Bálint Farkas, Béla Nagy, and Szilárd Gy. Révész, *A homeomorphism theorem for sums of
-translates* (`arXiv:2112.11029v1`) under standard Lean axioms.
+translates* (`arXiv:2112.11029v3`) under standard Lean axioms.
 
 ## Main declarations
 
@@ -63,7 +63,7 @@ translates* (`arXiv:2112.11029v1`) under standard Lean axioms.
 
 ## Formalization Notes
 
-* In `arXiv:2112.11029v1`, Remark 9.5 (`rem:absint`) displays a subscript typo `\xeta_2` in
+* In `arXiv:2112.11029v3`, Remark 9.5 (`rem:absint`) displays a subscript typo `\xeta_2` in
   `\xeta_0 < y_1 < \xeta_2 < \dots < y_n < \xeta_n`; the intended interlacing condition is
   `η i.castSucc < y i < η i.succ` for all `i : Fin n`.
 -/

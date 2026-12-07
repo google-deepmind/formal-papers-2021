@@ -18,7 +18,7 @@ import TauCeti.LinearAlgebra.Matrix.Rank
 /-!
 # Cauchy–Hadamard Structure of Loewner and Shifted Loewner Matrices (`arXiv:2103.07146v1`)
 
-This module formalizes Subsection 3.1 (``) of
+This module formalizes Subsection 3.1 (lines 366–508) of
 Palitta and Lefteriu (*An efficient, memory-saving approach for the Loewner framework*,
 `arXiv:2103.07146v1`, `main.tex`) over standard Lean axioms,
 strictly inside `namespace Papers.arxiv_2103_07146`:
@@ -26,9 +26,8 @@ strictly inside `namespace Papers.arxiv_2103_07146`:
 1. **Hadamard–outer-product identities**: expands `C ⊙ (A * B)` as two-sided diagonal scalings
    of `C` by columns of `A` and unconjugated rows of `B`, and `(C ⊙ (A * B)) *ᵥ v` as a sum of
    scaled matrix-vector products with `C`.
-2. **Diagonal–Cauchy decompositions and Section 2–compliant Case-1
-   transpose-vs-conjugate-transpose disproofs** (``,
-   `\eqref{eq:LLCauchy}`, `\eqref{eq:sLCauchy}`): proves the
+2. **Diagonal–Cauchy decompositions and Section 2–compliant transpose-vs-conjugate-transpose
+   disproofs** (Theorem 1, Eqs. (31)–(32)): proves the
    repaired unconjugated diagonal–Cauchy expansions for `loewnerMatrix` and
    `shiftedLoewnerMatrix` (and arbitrary Sylvester solutions under node disjointness), recovers
    the literal `star` formulas when `star R = R`, `star W = W`, and `star lam = lam`, and proves
@@ -37,10 +36,11 @@ strictly inside `namespace Papers.arxiv_2103_07146`:
    real-symmetric transfer function `H(s) = (s + 1)⁻¹`, conjugate-paired tangential directions
    `R = 1, L = 1`, invertible Cauchy matrix, and exact Sylvester equations) refuting the literal
    conjugate-transpose formulas over `ℂ`.
-3. **Matrix-free pencil matrix-vector product** (``): proves the repaired
-   identity for `(𝕊 - x • 𝕃) *ᵥ y` and a Section 2–compliant `ℂ` counterexample at `x = μ₀`.
-4. **Hadamard rank and spectral/Frobenius norm bounds** (``,
-   `\eqref{eq:bound_rank_L}`, Subsection 3.1 lines 479–504): proves rank bounds for `𝕃`, `𝕊`,
+3. **Matrix-free pencil matrix-vector product** (Corollary 1): proves the repaired
+   identity for `(𝕊 - x • 𝕃) *ᵥ y` and a Section 2–compliant `ℂ` counterexample at real
+   frequency `x = ω₀ / (2π)`.
+4. **Hadamard rank and spectral/Frobenius norm bounds** (Remark 3, Eq. (34),
+   and Remark 4, lines 479–504): proves rank bounds for `𝕃`, `𝕊`,
    and `𝕊 - x • 𝕃`, as well as spectral–Frobenius norm bounds for `𝕃` and `𝕊`.
 -/
 
@@ -89,7 +89,7 @@ theorem hadamard_mul_mulVec {α β γ R : Type*} [CommRing R] [Fintype β] [Fint
 
 end HadamardHelpers
 
-/-! ### 2. Diagonal–Cauchy Decompositions and Case-1 Disproofs (Theorem 1) -/
+/-! ### 2. Diagonal–Cauchy Decompositions and Transpose Disproofs (Theorem 1) -/
 
 section DiagonalCauchy
 
@@ -278,6 +278,8 @@ private lemma errata_inv_mu0_sub_I_ne_zero : (errataMu 0 - Complex.I)⁻¹ ≠ 0
 
 private lemma errataWitnessBase :
     (∀ i, 0 < errataFreq i) ∧ StrictMono errataFreq ∧
+    errataMu = oddEvenLeftFreq errataFreq ∧ errataLam = oddEvenRightFreq errataFreq ∧
+    (∀ h, (errataMu h).re = 0) ∧ (∀ k, (errataLam k).re = 0) ∧
     (∀ h, star (errataMu (pairPerm 1 h)) = errataMu h) ∧
     (∀ k, star (errataLam (pairPerm 1 k)) = errataLam k) ∧
     (∀ h k, errataMu h ≠ errataLam k) ∧
@@ -285,22 +287,25 @@ private lemma errataWitnessBase :
     (∀ s, errataTransfer (star s) = (errataTransfer s).map star) ∧
     (∀ k, star (errataR.col (pairPerm 1 k)) = errataR.col k) ∧
     (∀ h, star (errataL.row (pairPerm 1 h)) = errataL.row h) :=
-  ⟨errataFreq_pos, errataFreq_strictMono,
+  ⟨errataFreq_pos, errataFreq_strictMono, rfl, rfl,
+    re_oddEvenLeftFreq errataFreq, re_oddEvenRightFreq errataFreq,
     star_oddEvenLeftFreq_pairPerm errataFreq, star_oddEvenRightFreq_pairPerm errataFreq,
     errata_disj, errata_isUnit_cauchy, errataTransfer_conj, errataR_conj, errataL_conj⟩
 
-/-- **Case-1 transpose-vs-conjugate-transpose counterexample for the Loewner diagonal–Cauchy
-formula (`\eqref{eq:LLCauchy}`)**: under all standing hypotheses of Section 2 on `Fin (2 * 1)`
-(`Odd&Even` conjugate-paired frequencies from strictly positive ascending `ω`, real-symmetric
-rational transfer function `H(s) = (s + 1)⁻¹`, conjugate-paired tangential directions `R = 1,
-L = 1`, invertible Cauchy matrix, and exact Sylvester equation), `L_mat` strictly disagrees with
-the literal `star`-row sum at entry `(0, 0)`. -/
+/-- **Transpose-vs-conjugate-transpose counterexample for the Loewner diagonal–Cauchy formula
+(Eq. (31))**: under all standing hypotheses of Section 2 on `Fin (2 * 1)`
+(`Odd&Even` conjugate-paired purely imaginary frequencies from strictly positive ascending `ω`,
+real-symmetric rational transfer function `H(s) = (s + 1)⁻¹`, conjugate-paired tangential
+directions `R = 1, L = 1`, invertible Cauchy matrix, and exact Sylvester equation), `L_mat` strictly
+disagrees with the literal `star`-row sum at entry `(0, 0)`. -/
 theorem exists_loewner_sylvester_ne_star_diag_sum_complex :
     ∃ (ω : Fin (2 * 1) → ℝ) (mu lam : Fin (2 * 1) → ℂ)
       (H : ℂ → Matrix (Fin 1) (Fin 1) ℂ)
       (R : Matrix (Fin 1) (Fin (2 * 1)) ℂ) (L : Matrix (Fin (2 * 1)) (Fin 1) ℂ)
       (L_mat : Matrix (Fin (2 * 1)) (Fin (2 * 1)) ℂ),
       (∀ i, 0 < ω i) ∧ StrictMono ω ∧
+      mu = oddEvenLeftFreq ω ∧ lam = oddEvenRightFreq ω ∧
+      (∀ h, (mu h).re = 0) ∧ (∀ k, (lam k).re = 0) ∧
       (∀ h, star (mu (pairPerm 1 h)) = mu h) ∧
       (∀ k, star (lam (pairPerm 1 k)) = lam k) ∧
       (∀ h k, mu h ≠ lam k) ∧
@@ -316,10 +321,11 @@ theorem exists_loewner_sylvester_ne_star_diag_sum_complex :
              Matrix.diagonal (star (R.row j)) -
            ∑ j : Fin 1, Matrix.diagonal (L.col j) * cauchyDiffMatrix mu lam *
              Matrix.diagonal (star (W.row j))) := by
-  rcases errataWitnessBase with ⟨hω, hmono, hMu, hLam, hdisj, hC, hH, hR, hL⟩
+  rcases errataWitnessBase with
+    ⟨hω, hmono, hmu_eq, hlam_eq, hmu_re, hlam_re, hMu, hLam, hdisj, hC, hH, hR, hL⟩
   refine ⟨errataFreq, errataMu, errataLam, errataTransfer, errataR, errataL,
     loewnerMatrix errataMu errataLam errataV errataR errataL errataW,
-    hω, hmono, hMu, hLam, hdisj, hC, hH, hR, hL,
+    hω, hmono, hmu_eq, hlam_eq, hmu_re, hlam_re, hMu, hLam, hdisj, hC, hH, hR, hL,
     sylvester_loewnerMatrix errata_disj errataV errataR errataL errataW, fun heq ↦ ?_⟩
   have h00 :
       ((errataMu 0 + 1)⁻¹ - (Complex.I + 1)⁻¹) * (errataMu 0 - Complex.I)⁻¹ =
@@ -335,8 +341,8 @@ theorem exists_loewner_sylvester_ne_star_diag_sum_complex :
   have him := congr_arg Complex.im (inv_inj.mp hW)
   norm_num at him
 
-/-- **Case-1 transpose-vs-conjugate-transpose counterexample for the shifted Loewner diagonal–Cauchy
-formula (`\eqref{eq:sLCauchy}`)**: under all standing hypotheses of Section 2 on `Fin (2 * 1)`,
+/-- **Transpose-vs-conjugate-transpose counterexample for the shifted Loewner diagonal–Cauchy
+formula (Eq. (32))**: under all standing hypotheses of Section 2 on `Fin (2 * 1)`,
 `S_mat` strictly disagrees with the literal `star` formula at entry `(0, 0)` because
 `lam 0 * W 0 0 = (1 + I) / 2` while `star (lam 0) * star (W 0 0) = (1 - I) / 2`. -/
 theorem exists_shiftedLoewner_sylvester_ne_star_diag_sum_complex :
@@ -345,6 +351,8 @@ theorem exists_shiftedLoewner_sylvester_ne_star_diag_sum_complex :
       (R : Matrix (Fin 1) (Fin (2 * 1)) ℂ) (L : Matrix (Fin (2 * 1)) (Fin 1) ℂ)
       (S_mat : Matrix (Fin (2 * 1)) (Fin (2 * 1)) ℂ),
       (∀ i, 0 < ω i) ∧ StrictMono ω ∧
+      mu = oddEvenLeftFreq ω ∧ lam = oddEvenRightFreq ω ∧
+      (∀ h, (mu h).re = 0) ∧ (∀ k, (lam k).re = 0) ∧
       (∀ h, star (mu (pairPerm 1 h)) = mu h) ∧
       (∀ k, star (lam (pairPerm 1 k)) = lam k) ∧
       (∀ h k, mu h ≠ lam k) ∧
@@ -361,10 +369,11 @@ theorem exists_shiftedLoewner_sylvester_ne_star_diag_sum_complex :
              Matrix.diagonal (star (R.row j)) -
            ∑ j : Fin 1, Matrix.diagonal (L.col j) * cauchyDiffMatrix mu lam *
              Matrix.diagonal ((Matrix.diagonal lam)ᴴ *ᵥ star (W.row j))) := by
-  rcases errataWitnessBase with ⟨hω, hmono, hMu, hLam, hdisj, hC, hH, hR, hL⟩
+  rcases errataWitnessBase with
+    ⟨hω, hmono, hmu_eq, hlam_eq, hmu_re, hlam_re, hMu, hLam, hdisj, hC, hH, hR, hL⟩
   refine ⟨errataFreq, errataMu, errataLam, errataTransfer, errataR, errataL,
     shiftedLoewnerMatrix errataMu errataLam errataV errataR errataL errataW,
-    hω, hmono, hMu, hLam, hdisj, hC, hH, hR, hL,
+    hω, hmono, hmu_eq, hlam_eq, hmu_re, hlam_re, hMu, hLam, hdisj, hC, hH, hR, hL,
     sylvester_shiftedLoewnerMatrix errata_disj errataV errataR errataL errataW, fun heq ↦ ?_⟩
   have h00 :
       (errataMu 0 * (errataMu 0 + 1)⁻¹ - Complex.I * (Complex.I + 1)⁻¹) *
@@ -394,16 +403,19 @@ theorem exists_shiftedLoewner_sylvester_ne_star_diag_sum_complex :
   have him := congr_arg Complex.im hprod
   simp [mul_add] at him; norm_num at him
 
-/-- **Case-1 transpose-vs-conjugate-transpose counterexample for `\eqref{eq:sLCauchy}` with purely
-real tangential blocks**: even with conjugate-paired `Fin (2 * 1)` frequencies and real constant
-blocks `V = 0, R = 0`, `L = 1, W = 1`, `(diagonal lam)ᴴ *ᵥ star (W.row j)` introduces a sign flip
-on `λ₀ = i` that refutes `\eqref{eq:sLCauchy}`. -/
+/-- **Transpose-vs-conjugate-transpose counterexample for Eq. (32) with purely
+real tangential blocks**: even with `Odd&Even` conjugate-paired purely imaginary `Fin (2 * 1)`
+frequencies and real constant tangential blocks `V = L = [1, 1]ᵀ`, `R = W = [1, 1]` (arising from
+constant `H(s) = [1]`), `(diagonal lam)ᴴ *ᵥ star (W.row j)` introduces a sign flip on `λ₀ = i`
+that refutes Eq. (32). -/
 theorem exists_shiftedLoewner_ne_star_diag_sum_real_data :
     ∃ (ω : Fin (2 * 1) → ℝ) (mu lam : Fin (2 * 1) → ℂ)
       (V : Matrix (Fin (2 * 1)) (Fin 1) ℂ) (R : Matrix (Fin 1) (Fin (2 * 1)) ℂ)
       (L : Matrix (Fin (2 * 1)) (Fin 1) ℂ) (W : Matrix (Fin 1) (Fin (2 * 1)) ℂ)
       (S_mat : Matrix (Fin (2 * 1)) (Fin (2 * 1)) ℂ),
       (∀ i, 0 < ω i) ∧ StrictMono ω ∧
+      mu = oddEvenLeftFreq ω ∧ lam = oddEvenRightFreq ω ∧
+      (∀ h, (mu h).re = 0) ∧ (∀ k, (lam k).re = 0) ∧
       (∀ h, star (mu (pairPerm 1 h)) = mu h) ∧
       (∀ k, star (lam (pairPerm 1 k)) = lam k) ∧
       (∀ h k, mu h ≠ lam k) ∧
@@ -416,19 +428,19 @@ theorem exists_shiftedLoewner_ne_star_diag_sum_real_data :
             Matrix.diagonal (star (R.row j)) -
           ∑ j : Fin 1, Matrix.diagonal (L.col j) * cauchyDiffMatrix mu lam *
             Matrix.diagonal ((Matrix.diagonal lam)ᴴ *ᵥ star (W.row j)) := by
-  let V : Matrix (Fin (2 * 1)) (Fin 1) ℂ := 0
-  let R : Matrix (Fin 1) (Fin (2 * 1)) ℂ := 0
-  refine ⟨errataFreq, errataMu, errataLam, V, R, errataL, errataR,
-    shiftedLoewnerMatrix errataMu errataLam V R errataL errataR,
-    errataFreq_pos, errataFreq_strictMono,
+  refine ⟨errataFreq, errataMu, errataLam, errataL, errataR, errataL, errataR,
+    shiftedLoewnerMatrix errataMu errataLam errataL errataR errataL errataR,
+    errataFreq_pos, errataFreq_strictMono, rfl, rfl,
+    re_oddEvenLeftFreq errataFreq, re_oddEvenRightFreq errataFreq,
     star_oddEvenLeftFreq_pairPerm errataFreq, star_oddEvenRightFreq_pairPerm errataFreq,
     errata_disj, errata_isUnit_cauchy,
-    by ext; simp [V], by ext; simp [R], by ext; simp [errataL], by ext; simp [errataR],
-    sylvester_shiftedLoewnerMatrix errata_disj V R errataL errataR, fun heq ↦ ?_⟩
-  have h00 : -(Complex.I * (errataMu 0 - Complex.I)⁻¹) =
-    (errataMu 0 - Complex.I)⁻¹ * Complex.I := by
+    by ext; simp [errataL], by ext; simp [errataR],
+    by ext; simp [errataL], by ext; simp [errataR],
+    sylvester_shiftedLoewnerMatrix errata_disj errataL errataR errataL errataR, fun heq ↦ ?_⟩
+  have h00 : (errataMu 0 - Complex.I) * (errataMu 0 - Complex.I)⁻¹ =
+      errataMu 0 * (errataMu 0 - Complex.I)⁻¹ + (errataMu 0 - Complex.I)⁻¹ * Complex.I := by
     simpa [shiftedLoewnerMatrix_apply, Matrix.mul_apply, Fin.sum_univ_succ, Matrix.mulVec_diagonal,
-      V, R, errataL, errataR, errataLam_zero, div_eq_mul_inv] using
+      errataL, errataR, errataLam_zero, div_eq_mul_inv] using
       congr_fun (congr_fun heq 0) 0
   have hprod : (2 * Complex.I) * (errataMu 0 - Complex.I)⁻¹ = 0 := by linear_combination -h00
   have hI0 : (2 * Complex.I : ℂ) = 0 :=
@@ -449,7 +461,7 @@ section Field
 variable {ι ι' κ_q κ_p K : Type*} [Field K] [Fintype ι'] [DecidableEq ι'] [Fintype κ_q]
   [Fintype κ_p]
 
-/-- **Matrix-free Loewner pencil matrix-vector product** (``): under
+/-- **Matrix-free Loewner pencil matrix-vector product** (Corollary 1): under
 `∀ h k, mu h ≠ lam k`, `(𝕊 - x • 𝕃) *ᵥ y` reduces to `p + q` matrix-vector products with
 `cauchyDiffMatrix mu lam` on entrywise-scaled vectors `R.row j * y_tilde` and
 `W.row j * y_tilde` (`y_tilde = (Λ - x I) y`) plus `V *ᵥ (R *ᵥ y)`. -/
@@ -506,10 +518,11 @@ theorem shiftedLoewnerMatrix_sub_smul_mulVec_star_of_selfConj
   have hWj (j : κ_p) : star (W.row j) = W.row j := by ext k; exact congr_fun (congr_fun hW j) k
   simp_rw [hRj, hWj]; exact shiftedLoewnerMatrix_sub_smul_mulVec hdisj V R L W x y
 
-/-- **Case-1 transpose-vs-conjugate-transpose counterexample for the matrix-free pencil product**
-(``): under all standing hypotheses of Section 2 on `Fin (2 * 1)` at shift
-`x = μ₀ ∈ range μ ∪ range λ` and `y = fun _ ↦ 1`, `(S_mat - x • L_mat) *ᵥ y` strictly disagrees
-with the literal `star`-row expression at index `1`. -/
+/-- **Transpose-vs-conjugate-transpose counterexample for the matrix-free pencil product**
+(Corollary 1): under all standing hypotheses of Section 2 on `Fin (2 * 1)` (`Odd&Even`
+conjugate-paired purely imaginary frequencies from `ω`) at real frequency shift
+`x = ω₀ / (2 * π) ∈ {f_i}` and `y = fun _ ↦ 1`, `(S_mat - x • L_mat) *ᵥ y` strictly disagrees
+with the literal `star`-row expression. -/
 theorem exists_pencil_mulVec_ne_star_formula_complex :
     ∃ (ω : Fin (2 * 1) → ℝ) (mu lam : Fin (2 * 1) → ℂ)
       (H : ℂ → Matrix (Fin 1) (Fin 1) ℂ)
@@ -517,6 +530,8 @@ theorem exists_pencil_mulVec_ne_star_formula_complex :
       (L_mat S_mat : Matrix (Fin (2 * 1)) (Fin (2 * 1)) ℂ)
       (x : ℂ) (y : Fin (2 * 1) → ℂ),
       (∀ i, 0 < ω i) ∧ StrictMono ω ∧
+      mu = oddEvenLeftFreq ω ∧ lam = oddEvenRightFreq ω ∧
+      (∀ h, (mu h).re = 0) ∧ (∀ k, (lam k).re = 0) ∧
       (∀ h, star (mu (pairPerm 1 h)) = mu h) ∧
       (∀ k, star (lam (pairPerm 1 k)) = lam k) ∧
       (∀ h k, mu h ≠ lam k) ∧
@@ -524,7 +539,7 @@ theorem exists_pencil_mulVec_ne_star_formula_complex :
       (∀ s, H (star s) = (H s).map star) ∧
       (∀ k, star (R.col (pairPerm 1 k)) = R.col k) ∧
       (∀ h, star (L.row (pairPerm 1 h)) = L.row h) ∧
-      x ∈ Set.range mu ∪ Set.range lam ∧ y ≠ 0 ∧
+      (∃ i, x = ((ω i / (2 * Real.pi) : ℝ) : ℂ)) ∧ y ≠ 0 ∧
       (let V := leftTangentialVal H mu L
        let W := rightTangentialVal H lam R
        Matrix.diagonal mu * L_mat - L_mat * Matrix.diagonal lam = V * R - L * W ∧
@@ -536,52 +551,67 @@ theorem exists_pencil_mulVec_ne_star_formula_complex :
            (∑ j : Fin 1, L.col j * (cauchyDiffMatrix mu lam *ᵥ
              (star (W.row j) * ((Matrix.diagonal lam - x • 1) *ᵥ y)))) +
            V *ᵥ (R *ᵥ y)) := by
-  rcases errataWitnessBase with ⟨hω, hmono, hMu, hLam, hdisj, hC, hH, hR, hL⟩
+  rcases errataWitnessBase with
+    ⟨hω, hmono, hmu_eq, hlam_eq, hmu_re, hlam_re, hMu, hLam, hdisj, hC, hH, hR, hL⟩
+  let x0 : ℂ := ((errataFreq 0 / (2 * Real.pi) : ℝ) : ℂ)
   refine ⟨errataFreq, errataMu, errataLam, errataTransfer, errataR, errataL,
     loewnerMatrix errataMu errataLam errataV errataR errataL errataW,
     shiftedLoewnerMatrix errataMu errataLam errataV errataR errataL errataW,
-    errataMu 0, fun _ ↦ 1, hω, hmono, hMu, hLam, hdisj, hC, hH, hR, hL,
-    Or.inl ⟨0, rfl⟩, fun hy ↦ by have := congr_fun hy 0; norm_num at this,
+    x0, fun _ ↦ 1, hω, hmono, hmu_eq, hlam_eq, hmu_re, hlam_re, hMu, hLam, hdisj, hC, hH, hR, hL,
+    ⟨0, rfl⟩, fun hy ↦ by have := congr_fun hy 0; norm_num at this,
     sylvester_loewnerMatrix errata_disj errataV errataR errataL errataW,
     sylvester_shiftedLoewnerMatrix errata_disj errataV errataR errataL errataW, fun heq ↦ ?_⟩
   change (shiftedLoewnerMatrix errataMu errataLam errataV errataR errataL errataW -
-      errataMu 0 • loewnerMatrix errataMu errataLam errataV errataR errataL errataW) *ᵥ
+      x0 • loewnerMatrix errataMu errataLam errataV errataR errataL errataW) *ᵥ
       (fun _ ↦ 1) =
     (∑ j : Fin 1, errataV.col j * (cauchyDiffMatrix errataMu errataLam *ᵥ
-        (star (errataR.row j) * ((Matrix.diagonal errataLam - errataMu 0 • 1) *ᵥ fun _ ↦ 1)))) -
+        (star (errataR.row j) * ((Matrix.diagonal errataLam - x0 • 1) *ᵥ fun _ ↦ 1)))) -
       (∑ j : Fin 1, errataL.col j * (cauchyDiffMatrix errataMu errataLam *ᵥ
-        (star (errataW.row j) * ((Matrix.diagonal errataLam - errataMu 0 • 1) *ᵥ fun _ ↦ 1)))) +
+        (star (errataW.row j) * ((Matrix.diagonal errataLam - x0 • 1) *ᵥ fun _ ↦ 1)))) +
       errataV *ᵥ (errataR *ᵥ fun _ ↦ 1) at heq
   rw [shiftedLoewnerMatrix_sub_smul_mulVec errata_disj] at heq
-  have h1 :
-      (-(2 * Complex.I) - Complex.I)⁻¹ * (errataW 0 0 * (Complex.I - 2 * Complex.I)) +
-        (-(2 * Complex.I) + Complex.I)⁻¹ * (errataW 0 1 * (-Complex.I - 2 * Complex.I)) =
-      (-(2 * Complex.I) - Complex.I)⁻¹ *
-          (starRingEnd ℂ (errataW 0 0) * (Complex.I - 2 * Complex.I)) +
-        (-(2 * Complex.I) + Complex.I)⁻¹ *
-          (starRingEnd ℂ (errataW 0 1) * (-Complex.I - 2 * Complex.I)) := by
-    simpa [Matrix.mulVec, dotProduct, errataR, errataL, errataMu_zero, errataMu_one,
-      errataLam_zero, errataLam_one, Fin.sum_univ_two] using congr_fun heq 1
-  have hc0 : (-(2 * Complex.I) - Complex.I)⁻¹ * (Complex.I - 2 * Complex.I) = (1 : ℂ) / 3 := by
-    have h1' : (-(2 * Complex.I) - Complex.I) * ((1 : ℂ) / 3) = Complex.I - 2 * Complex.I := by ring
-    rw [← h1', inv_mul_cancel_left₀ (by
-      intro h0; have him := congr_arg Complex.im h0; norm_num at him)]
-  have hc1 : (-(2 * Complex.I) + Complex.I)⁻¹ * (-Complex.I - 2 * Complex.I) = (3 : ℂ) := by
-    have h1' : (-(2 * Complex.I) + Complex.I) * (3 : ℂ) = -Complex.I - 2 * Complex.I := by ring
-    rw [← h1', inv_mul_cancel_left₀ (by
-      intro h0; have him := congr_arg Complex.im h0; norm_num at him)]
+  have hR_star : ∀ j : Fin 1, star (errataR.row j) = errataR.row j := fun j ↦ by
+    ext k; simp [errataR]
+  simp only [hR_star, Fin.sum_univ_one] at heq
+  have hL0 : errataL.col 0 = 1 := by ext h; simp [errataL]
+  set y_tilde : Fin (2 * 1) → ℂ := (Matrix.diagonal errataLam - x0 • 1) *ᵥ fun _ ↦ 1
+  have hmul : cauchyDiffMatrix errataMu errataLam *ᵥ (errataW.row 0 * y_tilde) =
+      cauchyDiffMatrix errataMu errataLam *ᵥ (star (errataW.row 0) * y_tilde) := by
+    have heq' : errataV.col 0 * (cauchyDiffMatrix errataMu errataLam *ᵥ (errataR.row 0 * y_tilde)) -
+        cauchyDiffMatrix errataMu errataLam *ᵥ (errataW.row 0 * y_tilde) +
+        errataV *ᵥ (errataR *ᵥ fun _ ↦ 1) =
+      errataV.col 0 * (cauchyDiffMatrix errataMu errataLam *ᵥ (errataR.row 0 * y_tilde)) -
+        cauchyDiffMatrix errataMu errataLam *ᵥ (star (errataW.row 0) * y_tilde) +
+        errataV *ᵥ (errataR *ᵥ fun _ ↦ 1) := by
+      simpa only [hL0, one_mul] using heq
+    have hsub := add_right_cancel heq'
+    exact neg_inj.mp (add_left_cancel (by simpa only [sub_eq_add_neg] using hsub))
+  obtain ⟨u, hu⟩ := errata_isUnit_cauchy
+  have hu_inv : (u⁻¹ : (Matrix (Fin 2) (Fin 2) ℂ)ˣ).val * cauchyDiffMatrix errataMu errataLam =
+      1 := by
+    rw [← hu]; exact_mod_cast u.inv_mul
+  have hvec : errataW.row 0 * y_tilde = star (errataW.row 0) * y_tilde := by
+    have h1 := congr_arg (u⁻¹.val *ᵥ ·) hmul
+    simpa only [Matrix.mulVec_mulVec, hu_inv, Matrix.one_mulVec] using h1
+  have h0 := congr_fun hvec 0
+  have hyt0 : y_tilde 0 = Complex.I - x0 := by
+    simp [y_tilde, Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec,
+      Matrix.mulVec_diagonal, errataLam_zero]
   have hW0 : errataW 0 0 = (Complex.I + 1)⁻¹ := by
     simp [errataW, errataR, rightTangentialVal_apply, Matrix.mulVec, dotProduct, errataTransfer,
       errataLam_zero]
-  have hW1 : errataW 0 1 = (-Complex.I + 1)⁻¹ := by
-    simp [errataW, errataR, rightTangentialVal_apply, Matrix.mulVec, dotProduct, errataTransfer,
-      errataLam_one]
-  rw [hW0, hW1] at h1
-  simp only [map_inv₀, map_add, map_neg, map_one, Complex.conj_I, neg_neg] at h1
-  have hdiff : (Complex.I + 1)⁻¹ = (-Complex.I + 1)⁻¹ := by
-    linear_combination -(3 / 8 : ℂ) * (h1 - ((Complex.I + 1)⁻¹ - (-Complex.I + 1)⁻¹) * hc0 -
-      ((-Complex.I + 1)⁻¹ - (Complex.I + 1)⁻¹) * hc1)
-  have him := congr_arg Complex.im (inv_inj.mp hdiff)
+  have hyt_ne : y_tilde 0 ≠ 0 := by
+    intro hz
+    have him := congr_arg Complex.im hz
+    rw [hyt0, Complex.sub_im, Complex.I_im, Complex.zero_im] at him
+    have hx0 : x0.im = 0 := Complex.ofReal_im _
+    linarith
+  have hW_eq : errataW 0 0 = star (errataW 0 0) :=
+    mul_right_cancel₀ hyt_ne
+      (by simpa only [Pi.mul_apply, Matrix.row_apply, Pi.star_apply] using h0)
+  rw [hW0] at hW_eq
+  simp only [Complex.star_def, map_inv₀, map_add, map_one, Complex.conj_I] at hW_eq
+  have him := congr_arg Complex.im (inv_inj.mp hW_eq)
   norm_num at him
 
 end PencilMulVec
@@ -616,7 +646,7 @@ theorem rank_loewnerMatrix_le_mul_rank_cauchy (mu : ι → K) (lam : ι' → K)
   exact Matrix.rank_hadamard_le _ _
 
 /-- **Channel-dimension Hadamard rank bound for the Loewner matrix**
-(``):
+(Remark 3):
 `(loewnerMatrix mu lam V R L W).rank ≤ (|κ_p| + |κ_q|) * (cauchyDiffMatrix mu lam).rank`. -/
 theorem rank_loewnerMatrix_le (mu : ι → K) (lam : ι' → K)
     (V : Matrix ι κ_q K) (R : Matrix κ_q ι' K) (L : Matrix ι κ_p K) (W : Matrix κ_p ι' K) :
@@ -661,7 +691,7 @@ theorem rank_shiftedLoewnerMatrix_le [Finite ι] (mu : ι → K) (lam : ι' → 
   exact (rank_shiftedLoewnerMatrix_le_mul_rank_cauchy mu lam V R L W).trans
     ((Nat.mul_le_mul_left _ hsub).trans_eq (Nat.mul_comm _ _))
 
-/-- **Shifted Loewner pencil rank bound** (`\eqref{eq:bound_rank_L}`): for any scalar shift `x : K`,
+/-- **Shifted Loewner pencil rank bound** (Eq. (34)): for any scalar shift `x : K`,
 `(𝕊 - x • 𝕃).rank ≤ 2 * (|κ_p| + |κ_q|) * (cauchyDiffMatrix mu lam).rank`. -/
 theorem rank_shiftedLoewnerMatrix_sub_smul_le [Finite ι] (mu : ι → K) (lam : ι' → K)
     (V : Matrix ι κ_q K) (R : Matrix κ_q ι' K) (L : Matrix ι κ_p K) (W : Matrix κ_p ι' K)

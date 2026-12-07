@@ -10,15 +10,17 @@ module
    authors is implied. See README.md.
 -/
 
-public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
-public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
-public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
-public import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
-public import Mathlib.Analysis.InnerProductSpace.l2Space
-public import Mathlib.Analysis.Matrix.PosDef
-public import Mathlib.Analysis.Matrix.Spectrum
-public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Papers.arxiv_2105_11642.DiscreteConvolution
+
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
+import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 
 /-!
 # Noncommutative Discrete Groups and Trace Ideals (Remarks 4.4–4.6)
@@ -30,6 +32,9 @@ norms* (`arXiv:2105.11642`):
    $\left|\mathrm{Tr}\!\left(K^H (A A^H)^{j-1} A\right)\right| \le
    \left(\mathrm{Tr}\!\left((K^H K)^j\right)\right)^{1/(2j)}
    \left(\mathrm{Tr}\!\left((A^H A)^j\right)\right)^{(2j-1)/(2j)}$ for complex matrices.
+   (See `Papers.arxiv_2105_11642.TraceIdeals` for the arbitrary-Hilbert-space trace
+   Hölder and derivative results and `Papers.arxiv_2105_11642.MatrixMajorant` for the
+   finite-matrix Schatten-$C_{2j}$ majorant theorem.)
 2. **Remarks 4.4–4.5**: the
    convolution Hölder inequality
    $\left|\left[\tilde k * (a * \tilde a)^{*(j-1)} * a\right](1)\right| \le
@@ -50,15 +55,15 @@ norms* (`arXiv:2105.11642`):
 
 ## Source correspondence
 
-* `main.tex`: Section 4, Remarks
-  `\label{rm:ConvolutionHoelder}`, and `\label{rm:Traces}`.
+* `main.tex`: Section 4, Remarks 4.4 (`main.tex:1270-1344`), 4.5 (`main.tex:1346-1368`),
+  and 4.6 (`main.tex:1370-1374`).
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open Complex Filter Matrix Set Topology
 open scoped ComplexConjugate ComplexOrder CStarAlgebra ENNReal Finset Matrix NNReal
@@ -1077,8 +1082,7 @@ theorem convolution_hoelder_group {Γ : Type*} [Group Γ] {j : ℕ} (hj : 1 ≤ 
     have hP'_eq : P' = l2LeftConv (a * groupInvolution a) := by
       dsimp [P', Ta]; rw [star_l2LeftConv, l2LeftConv_mul]
     have halt_eq : P' ^ (j - 1) * Ta = l2LeftConv (groupAltPow j a) := by
-      rw [hP'_eq, ← l2LeftConv_pow, ← l2LeftConv_mul]
-      rfl
+      rw [hP'_eq, ← l2LeftConv_pow, ← l2LeftConv_mul, groupAltPow_def]
     have hcomm_Tk_alt : Commute Tk (P' ^ (j - 1) * Ta) :=
       (hcomm_Tk_P'.pow_right (j - 1)).mul_right hcomm_Tk_Ta
     rw [mul_assoc Tk, hcomm_Tk_alt.eq, halt_eq,
@@ -1163,8 +1167,7 @@ theorem convolution_hoelder_group {Γ : Type*} [Group Γ] {j : ℕ} (hj : 1 ≤ 
               _ = k * (groupInvolution k * k) ^ (m + 1) * groupInvolution k := by
                     rw [← pow_succ]
       rw [← Nat.sub_add_cancel hj, hpow_shift (j - 1), coeff_mul_one_comm,
-        ← mul_assoc (groupInvolution k), ← pow_succ']
-      rfl
+        ← mul_assoc (groupInvolution k), ← pow_succ', groupGramPow_def]
     rw [hshift]
   have hP'_pow : (inner ℂ e₁ ((P' ^ j) e₁)).re = ((groupGramPow j a).coeff 1).re := by
     have hP'_eq : P' = l2LeftConv (a * groupInvolution a) := by
@@ -1185,8 +1188,7 @@ theorem convolution_hoelder_group {Γ : Type*} [Group Γ] {j : ℕ} (hj : 1 ≤ 
             _ = a * (groupInvolution a * a) ^ (m + 1) * groupInvolution a := by
                   rw [← pow_succ]
     rw [← Nat.sub_add_cancel hj, hpow_shift (j - 1), coeff_mul_one_comm,
-      ← mul_assoc (groupInvolution a), ← pow_succ']
-    rfl
+      ← mul_assoc (groupInvolution a), ← pow_succ', groupGramPow_def]
   let ω : (lp (fun _ : Γ ↦ ℂ) 2 →L[ℂ] lp (fun _ : Γ ↦ ℂ) 2) →L[ℂ] ℂ :=
     (innerSL ℂ e₁).comp (ContinuousLinearMap.apply ℂ (lp (fun _ : Γ ↦ ℂ) 2) e₁)
   have hω_nonneg : ∀ T : lp (fun _ : Γ ↦ ℂ) 2 →L[ℂ] lp (fun _ : Γ ↦ ℂ) 2,

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yasushi Ieno, "Other special cases of a
-   square problem", arXiv:2111.02888 (v1), https://arxiv.org/abs/2111.02888. Original paper
+   square problem", arXiv:2111.02888 (v2), https://arxiv.org/abs/2111.02888. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.Tactic.Positivity
 # Dyadic-Dominant Even-Margin Obstructions (Theorem 5 and Corollary 5.1)
 
 This module formalizes **Theorem 5** and **Corollary 5.1** of Section 2 (*Our researches*) of
-Yasushi Ieno, *Other special cases of a square problem* (`arXiv:2111.02888v1`,
+Yasushi Ieno, *Other special cases of a square problem* (`arXiv:2111.02888v2`,
 `square_problem_02.tex`, lines 174–201):
 
 1. **Theorem 5** (`odd_leg_mod_four_eq_three_of_dyadic_dominant`,

@@ -1,5 +1,7 @@
 # DELP: Dynamic Epistemic Logic for Security Protocols (`arXiv:2109.05599`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *DELP: Dynamic Epistemic Logic for Security Protocols* by Ioana Leuștean and Bogdan Macovei (`arXiv:2109.05599`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry` and zero raw axioms.
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of *DELP: Dynamic Epistemic Logic for Security Protocols* b
 - **Title**: *DELP: Dynamic Epistemic Logic for Security Protocols*
 - **Author(s)**: Ioana Leustean, Bogdan Macovei
 - **Copyright**: Copyright © 2021 Ioana Leustean, Bogdan Macovei (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.05599 (`arXiv:2109.05599`)
+- **Source**: https://arxiv.org/abs/2109.05599 (`arXiv:2109.05599v2`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -46,7 +48,7 @@ Every compiled definition, lemma, theorem, and observation of `arXiv:2109.05599`
 | Definition 3 (`main.tex:557-568`) | `TemporalModel`, `temporalModelOfDelp`, `TemporalModel.Satisfies` | Faithful |
 | Definition 4 (`main.tex:579-591`) | `IsDelpBisimulation`, `DelpBisimilar`, `IsDelpProgramBisimulation` | Faithful (+ repaired variant) |
 | Theorem 1 (`main.tex:593-599`) | `theorem1_literal_backward`, `theorem1_literal_forward_false`, `theorem1_repaired_bisimilarity_invariance`, `theorem1_repaired_delpModel_invariance` | Counterexample + sharp repair (see Formalization Notes) |
-| Theorem 2 (`main.tex:602-610`) | `theorem2_no_temporal_satisfaction`, `theorem2_no_temporal_satisfaction_repaired`, `theorem2_concrete_false`, `theorem2_epistemic_fragment`, `delpHilbert_sound_and_complete` | Refuted as stated (see Refuted Key Results); completeness proved via filtration |
+| Theorem 2 (`main.tex:602-610`) | `theorem2_no_temporal_satisfaction`, `theorem2_no_temporal_satisfaction_repaired`, `theorem2_concrete_false`, `theorem2_epistemic_fragment`, `delpHilbert_sound_and_complete` | Counterexample (see Formalization Notes); completeness proved via filtration |
 | Observation 1 (`main.tex:677-679`) | `honestyHypothesisForm`, `ProtoProof.honestyright` | Faithful |
 | Observation 2 (`main.tex:680-682`) | `symmetricKeyHypothesisForm` | Faithful |
 | Lemma 2 (`main.tex:722-740`) | `mmsk_is_correct`, `mmsk_ban_translation`, `mmsk_consistent_witness` | Faithful |
@@ -54,11 +56,6 @@ Every compiled definition, lemma, theorem, and observation of `arXiv:2109.05599`
 | Lemma 4 (`main.tex:843-855`) | `secv_imp_knowledge` | Faithful |
 | Theorem 3 (`main.tex:858-873`) | `a_knows_kab`, `a_knows_kas`, `a_knows_kab_encrypted_kas` | Faithful |
 | Theorem 4 (`main.tex:876-890`) | `b_knows_kab`, `b_knows_kbs`, `ab_know_kab`, `nsTheory_consistent`, `nsTheory_nontrivial` | Faithful |
-
-## Refuted Key Results
-
-- **Theorem 2 [Completeness] (`main.tex:602-610`, `arXiv:2109.05599`)**: Refuted by `Papers.arxiv_2109_05599.theorem2_no_temporal_satisfaction`, `Papers.arxiv_2109_05599.theorem2_no_temporal_satisfaction_repaired`, and `Papers.arxiv_2109_05599.theorem2_concrete_false` (with non-vacuity of the standing hypotheses witnessed by `Papers.arxiv_2109_05599.delpModel_nonvacuous` and `Papers.arxiv_2109_05599.repairedDelpModel_nonvacuous`).
-  - Downstream results not formalized via `ET(M)` (depend on refuted Theorem 2): the temporal-model reduction proof of DELP completeness (`main.tex:608-611`). Instead, `Papers.arxiv_2109_05599.delpHilbert_sound_and_complete` proves genuine soundness and finite-model completeness for the repaired star-free DELP Hilbert system directly via canonical models and finite filtration.
 
 ## Formalization Notes
 
@@ -69,7 +66,7 @@ Every compiled definition, lemma, theorem, and observation of `arXiv:2109.05599`
    Definition 4 (`main.tex:579-591`) checks propositional invariance, observation invariance (`Exp`), and epistemic Zig/Zag for `~_i`, omitting Zig/Zag for the program relations `V(send_i)` and `V(recv_i)`. While modal equivalence implies Definition-4 bisimilarity on all finite S5 DELP models (`Papers.arxiv_2109_05599.theorem1_literal_backward`), Definition-4 bisimilarity does not preserve `[send_i] p` (`Papers.arxiv_2109_05599.theorem1_literal_forward_false` for `DelpModel`, and `Papers.arxiv_2109_05599.theorem1_literal_forward_false_repaired` for `RepairedDelpModel`). Extending Definition 4 with atomic program Zig/Zag (`IsDelpProgramBisimulation`) yields the full biconditional invariance theorem for all DELP formulas including `∪`, `;`, `*` (`Papers.arxiv_2109_05599.theorem1_repaired_bisimilarity_invariance` and `Papers.arxiv_2109_05599.theorem1_repaired_delpModel_invariance`).
 
 3. **Definition 3 & Theorem 2 (`main.tex:557-577, 602-610`, `arXiv:2109.05599`) — Temporal model erasure of program relations**:
-   Definition 3 constructs `ET(M) = (H, →, ~', V')` using only `(R, ~, V|_atoms, Exp)` and discards `V(send_i)` and `V(recv_i)`. Two finite S5 DELP models differing only on `V(send_i)` produce identical temporal models (`Papers.arxiv_2109_05599.temporalModelOfDelp_counterexample_eq`) yet disagree on `[send_0] p`, so no satisfaction relation on `ET(M)` can satisfy Theorem 2 (`Papers.arxiv_2109_05599.theorem2_no_temporal_satisfaction`, and likewise under `RepairedDelpModel` in `Papers.arxiv_2109_05599.theorem2_no_temporal_satisfaction_repaired`; the concrete transition semantics also fails even when `V(send_i) = V(recv_i) = ~_i` in `Papers.arxiv_2109_05599.theorem2_concrete_false`). On the epistemic-propositional fragment (`IsEpistemicOnly`), the equivalence holds whenever `ε ∈ Exp(s)` at every world `s` (`Papers.arxiv_2109_05599.theorem2_epistemic_fragment`), and fails for `K_0 p` if that condition is dropped (`Papers.arxiv_2109_05599.theorem2_epistemic_needs_initial_knowledge`). For the completeness claim at `main.tex:611`, `Completeness.lean` gives a direct Henkin and finite-filtration completeness proof for the repaired star-free DELP system (`Papers.arxiv_2109_05599.delpHilbert_sound_and_complete`).
+   Definition 3 constructs `ET(M) = (H, →, ~', V')` using only `(R, ~, V|_atoms, Exp)` and discards `V(send_i)` and `V(recv_i)`. Two finite S5 DELP models differing only on `V(send_i)` produce identical temporal models (`Papers.arxiv_2109_05599.temporalModelOfDelp_counterexample_eq`) yet disagree on `[send_0] p`, so no satisfaction relation on `ET(M)` can satisfy Theorem 2 (`Papers.arxiv_2109_05599.theorem2_no_temporal_satisfaction`, and likewise under `RepairedDelpModel` in `Papers.arxiv_2109_05599.theorem2_no_temporal_satisfaction_repaired`; the concrete transition semantics also fails even when `V(send_i) = V(recv_i) = ~_i` in `Papers.arxiv_2109_05599.theorem2_concrete_false`, with non-vacuity of the standing hypotheses witnessed by `Papers.arxiv_2109_05599.delpModel_nonvacuous` and `Papers.arxiv_2109_05599.repairedDelpModel_nonvacuous`). On the epistemic-propositional fragment (`IsEpistemicOnly`), the equivalence holds whenever `ε ∈ Exp(s)` at every world `s` (`Papers.arxiv_2109_05599.theorem2_epistemic_fragment`), and fails for `K_0 p` if that condition is dropped (`Papers.arxiv_2109_05599.theorem2_epistemic_needs_initial_knowledge`). The temporal-model reduction proof of DELP completeness (`main.tex:608-611`) is not formalized via `ET(M)` because it depends on Theorem 2; instead, `Completeness.lean` gives a direct Henkin and finite-filtration completeness proof for the repaired star-free DELP system (`Papers.arxiv_2109_05599.delpHilbert_sound_and_complete`).
 
 4. **Sections 4–5 (`main.tex:691-890`, `arXiv:2109.05599`) — Minor typographical adjustments and theory encoding**:
    - In `ProtoProof` (`main.tex:696`), `progrdistr` is listed as `[α](φ → ψ) → ([α]ψ → [α]ψ)` and is formalized as `[α](φ → ψ) → ([α]φ → [α]ψ)` matching `main.tex:487` (similarly `[α ∪ β]φ ↔ [α]φ ∧ [β]φ` repairs `[α]ψ` at `main.tex:489`).

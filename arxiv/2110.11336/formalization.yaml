@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2110.11336"
-  description: "Lean 4 formalization of \"A constructive proof of the Bollobás-Varopoulos theorem\" (arXiv:2110.11336v1)."
+  description: "Lean 4 formalization of \"A constructive proof of the Bollobás-Varopoulos theorem\" (arXiv:2110.11336v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -23,9 +23,9 @@ sources:
     url: "https://arxiv.org/abs/2110.11336"
     source_category: "arxiv"
     arxiv: "2110.11336"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-10-19"
-    updated_date: "2021-10-19"
+    updated_date: "2021-12-18"
 
 classification:
   arxiv:

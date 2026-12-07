@@ -22,7 +22,7 @@ import Mathlib.Topology.Order.IntermediateValue
 # Regime Classification for the Piecewise-Constant Threshold SIR Model
 
 Formalization of Theorem 2, Remark 2, and Figure 2 in
-Section III ("SIR model with threshold terms") of Alutto, Como, and Fagnani (`arXiv:2105.01538v1`).
+Section III ("SIR model with threshold terms") of Alutto, Como, and Fagnani (`arXiv:2105.01538v2`).
 
 1. **Critical threshold and crossing-abscissa analysis**: strict monotonicity of the classical
    `β`-SIR orbit curve on `[ρ, 1 - ε]`, strict bounds `ε < sirThresholdCritical ε ρ ρBar <
@@ -76,14 +76,14 @@ Section III ("SIR model with threshold terms") of Alutto, Como, and Fagnani (`ar
 
 ## Formalization Notes
 
-- **Sign discrepancy in `\label{ycross-contr}` (line 403 of `arXiv:2105.01538v1`)**: from the
+- **Sign discrepancy in `\label{ycross-contr}` (line 403 of `arXiv:2105.01538v2`)**: from the
   classical `β`-SIR orbit invariant `y = 1 - x + ρ log x - ρ log (1 - ε)`, setting `y = k` yields
   `x(k) - ρ log x(k) + ρ log (1 - ε) + k - 1 = 0`, whereas `\label{ycross-contr}` writes opposite
   signs on the two logarithmic terms (`+ ρ log x(k) - ρ log (1 - ε)`). Verified by
   `sirThreshold_ycross_sign_counterexample` and repaired in `existsUnique_sirThreshold_crossing`
   and `sirThreshold_regime_c`.
 - **Missing `ρBar < 1 - ε` hypothesis in `\label{theo-SIRdisc}`(c) (lines 377, 387–396 of
-  `arXiv:2105.01538v1`)**: when `ρ < 1 - ε < ρBar`, the threshold function gives
+  `arXiv:2105.01538v2`)**: when `ρ < 1 - ε < ρBar`, the threshold function gives
   `m(ε, ρ, ρBar) = ε`, so `k = ε` satisfies `ε ≤ k ≤ m`. In that case the initial state
   `(1 - ε, ε, 0)` lies on the sliding manifold `Ω`, the unique Filippov solution slides at constant
   `y = ε` and then decreases to `0` with true maximum `ε`, whereas `\label{ymax-contr}` evaluates

@@ -10,10 +10,10 @@ module
    authors is implied. See README.md.
 -/
 
-public import PaperLib.Analysis.BanachLocalTheory.LpBlockNondistortability
-public import Papers.arxiv_2104_10494.AsymptoticTrees
 public import Papers.arxiv_2104_10494.Defs
 
+import PaperLib.Analysis.BanachLocalTheory.LpBlockNondistortability
+import Papers.arxiv_2104_10494.AsymptoticTrees
 import Papers.arxiv_2104_10494.SubspaceApprox
 
 /-!
@@ -29,11 +29,12 @@ The proof follows the two-step strategy of the paper:
 1. **Ramsey stabilization**: a nested tree-Ramsey extraction on finite nets of the unit sphere of
    `ℓ_p^n` stabilizes a norm `ν` on `ℝ^n` that is `2C`-equivalent to `ℓ_p^n` and belongs to the
    exact `n`-th asymptotic structure.
-2. **Block-basis game reduction**: applying finite nondistortability of `c₀` (Theorem 1.2, proved
-   under standard Lean axioms) or `ℓ_p` (Theorem 1.3, using `NormedSpace.exists_ellOne_blockBasis`
-   for `p = 1` and `NormedSpace.exists_lp_blockBasis` for `1 < p < ∞`) produces a nearly isometric
-   normalized block basis, whose support blocks are realized by advancing the `n`-step asymptotic
-   game repeatedly inside each chosen finite-codimensional subspace.
+2. **Block-basis game reduction**: applying finite nondistortability of `c₀` (Theorem 1.2) or
+   `ℓ_p` (Theorem 1.3, using `NormedSpace.exists_ellOne_blockBasis` for `p = 1` and
+   `NormedSpace.exists_lp_blockBasis` for `1 < p < ∞`, all proved under standard Lean axioms in
+   `PaperLib`) produces a nearly isometric normalized block basis, whose support blocks are
+   realized by advancing the `n`-step asymptotic game repeatedly inside each chosen
+   finite-codimensional subspace.
 
 ## Main declarations
 

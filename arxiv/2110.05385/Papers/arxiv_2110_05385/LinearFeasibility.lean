@@ -22,7 +22,7 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 This module formalizes Section 3 (``, lines 605–900) of
 Kreuzer, Long, and Robbiano, *Restricted Gröbner fans and re-embeddings of affine algebras*
-(`arXiv:2110.05385v1`).
+(`arXiv:2110.05385v3`).
 
 ## Main declarations
 

@@ -83,8 +83,7 @@ lemma clStageCost_def {net : WncsNetwork} {Ω : Type*} [MeasurableSpace Ω] {P :
     clStageCost π R Sx Su xhat0 buf0 k =
       ∑ i : Fin net.N, ∫ ω, (clPlant π R xhat0 buf0 i k ω ⬝ᵥ
           (Sx i *ᵥ clPlant π R xhat0 buf0 i k ω) +
-        clControl π R xhat0 buf0 i k ω ⬝ᵥ (Su i *ᵥ clControl π R xhat0 buf0 i k ω)) ∂P := by
-  unfold clStageCost; rfl
+        clControl π R xhat0 buf0 i k ω ⬝ᵥ (Su i *ᵥ clControl π R xhat0 buf0 i k ω)) ∂P := by rfl
 
 /-- Closed-loop Expected Total Discounted Cost (ETDC) with discount factor `ϑ`
 (Section IV, Eq. (14)): $J = \sum_{k=0}^{\infty} \vartheta^k \sum_{i=1}^N
@@ -639,8 +638,7 @@ lemma schedBeta_def {net : WncsNetwork} {Ω : Type*} [MeasurableSpace Ω] {P : M
     (R : WncsRealization net Ω P) (a : SchedAction net.N net.M) (t : ℕ) (i : Fin net.N)
     (ω : Ω) :
     schedBeta R a t i ω =
-      match a.uplinkFreq i with | some m => R.chS m i t ω | none => false := by
-  unfold schedBeta; rfl
+      match a.uplinkFreq i with | some m => R.chS m i t ω | none => false := by rfl
 
 /-- Pointwise evaluation of `schedGamma`. -/
 @[simp, grind =]
@@ -648,8 +646,7 @@ lemma schedGamma_def {net : WncsNetwork} {Ω : Type*} [MeasurableSpace Ω] {P : 
     (R : WncsRealization net Ω P) (a : SchedAction net.N net.M) (t : ℕ) (i : Fin net.N)
     (ω : Ω) :
     schedGamma R a t i ω =
-      match a.downlinkFreq i with | some m => R.chC m i t ω | none => false := by
-  unfold schedGamma; rfl
+      match a.downlinkFreq i with | some m => R.chC m i t ω | none => false := by rfl
 
 /-- Real-valued probability of `plantBetaPMF net a i b`. -/
 lemma plantBetaPMF_toReal_eq (net : WncsNetwork) (a : SchedAction net.N net.M)

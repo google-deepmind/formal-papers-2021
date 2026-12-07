@@ -26,7 +26,7 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 Lean 4 formalization of Section 5.3 (``,
 ``, ``) of Ashkan Javaherian and Ben Cox,
 *Ray-based inversion accounting for scattering for biomedical ultrasound tomography*
-(`RayToWave_v3.tex`, `arXiv:2105.14098v1`).
+(`RayToWave_v3.tex`, `arXiv:2105.14098v2`).
 
 The companion module `Papers.arxiv_2105_14098.RayDiscretization` formalizes Sections 5.2,
 5.4–5.5, and Section 6.

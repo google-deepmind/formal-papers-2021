@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Helmut Prodinger, "Weighted unary-binary
-   trees, Hex-trees, marked ordered trees, and related structures", arXiv:2106.14782 (v1),
+   trees, Hex-trees, marked ordered trees, and related structures", arXiv:2106.14782 (v2),
    https://arxiv.org/abs/2106.14782. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 Complex analytic continuation and Mellin-derived singular expansion of the unnormalized
 Horton–Strahler register generating function from Section 3 (lines 549–596) of Helmut Prodinger,
 *"Weighted unary-binary trees, Hex-trees, marked ordered trees, and related structures"*
-(`arXiv:2106.14782v1`), under standard Lean axioms.
+(`arXiv:2106.14782v2`), under standard Lean axioms.
 
 ## Main declarations
 

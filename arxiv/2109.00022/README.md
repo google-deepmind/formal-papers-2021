@@ -1,13 +1,15 @@
-# A Note on Visible Islands (`arXiv:2109.00022v1`)
+# A Note on Visible Islands (`arXiv:2109.00022v3`)
 
-Lean 4 formalization of *A note on visible islands* by Sophie Leuchtner, Carlos M. Nicolás, and Andrew Suk (`arXiv:2109.00022v1`). All definitions, intermediate lemmas (including Horton's empty-heptagon obstruction), and theorems are formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) on the canonical Euclidean plane `EuclideanSpace ℝ (Fin 2)`, with open conjectures from Sections 1 and 3 (`EuclideanGeometry.BigLineBigCliqueConjecture` and `EuclideanGeometry.NeighborhoodIslandConjecture`) modeled as `Prop` definitions and passed explicitly as hypotheses where assumed.
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of *A note on visible islands* by Sophie Leuchtner, Carlos M. Nicolás, and Andrew Suk (`arXiv:2109.00022v3`). All definitions, intermediate lemmas (including Horton's empty-heptagon obstruction), and theorems are formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) on the canonical Euclidean plane `EuclideanSpace ℝ (Fin 2)`, with open conjectures from Sections 1 and 3 (`EuclideanGeometry.BigLineBigCliqueConjecture` and `EuclideanGeometry.NeighborhoodIslandConjecture`) modeled as `Prop` definitions and passed explicitly as hypotheses where assumed.
 
 ## Source & Attribution
 
 - **Title**: *A note on visible islands*
 - **Author(s)**: Sophie Leuchtner, Carlos M. Nicolás, Andrew Suk
 - **Copyright**: Copyright © 2021 Sophie Leuchtner, Carlos M. Nicolás, Andrew Suk (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.00022 (`arXiv:2109.00022v1`); arXiv math.CO (2021)
+- **Source**: https://arxiv.org/abs/2109.00022 (`arXiv:2109.00022v3`); arXiv math.CO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -18,14 +20,14 @@ Given a finite point set $P \subseteq \mathbb{R}^2$, two points $p, q \in P$ are
 
 The Big-line Big-clique Conjecture of Kára, Pór, and Wood asks whether for every $k \ge 3$ and $\ell \ge 3$ there exists $n = n(k, \ell)$ such that every planar point set of size at least $n$ contains $\ell$ collinear points or $k$ pairwise visible points. Leuchtner, Nicolás, and Suk study Problem 1 (``), replacing pairwise visible $k$-sets with visible islands of size $k$ (relaxing Horton's $k$-hole obstruction), and prove Theorem 2 (``): replacing each point of a Horton set $H_n$ by a suitably close collinear triple yields planar point sets $\hat{H}_n$ of size $3 \cdot 2^n$ with no $4$ collinear points and no visible island of size $13$, refuting the existence of $n(k, \ell)$ for $\ell \ge 4$ and $k \ge 13$.
 
-All results in `arXiv:2109.00022v1` are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero megatheorems:
+All results in `arXiv:2109.00022v3` are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero megatheorems:
 
 - **Visibility, islands, $k$-holes, and Problem 1 (`PaperLib.Geometry.Euclidean.PointVisibility.{Basic,Planar}`, `Papers/arxiv_2109_00022/Defs.lean`)**: mutual and pairwise visibility (`EuclideanGeometry.AreVisibleIn`, `EuclideanGeometry.IsPairwiseVisibleIn`), islands and visible islands (`EuclideanGeometry.IsIslandIn`, `IsVisibleIslandIn`), lexicographic sub-island extraction, proof that every $k$-hole is a visible island (`isVisibleIslandIn_of_isKHoleIn`), equivalence between exact-cardinality ($|P| = n$) and lower-bound ($|P| \ge n$) formulations of `HasVisibleIslandRamseyBound`, and proofs of the $\ell \le 3$ (`n(k, \ell) = k`, with $(k - 1)$-point sharpness at $\ell = 3$) and $k \le 3$ base-case regimes.
 - **Horton sets and Lemma 3 (`PaperLib.Geometry.Euclidean.HortonSet.{Basic,EmptyHeptagon}`)**: `IsHighAbove` / `IsDeepBelow` mutual secant separation, the inductive predicate `EuclideanGeometry.IsHortonSet` and canonical family `EuclideanGeometry.hortonSet` of $2^n$-point planar sets with distinct $x$-coordinates and no $3$ collinear points, and the proof under standard Lean axioms that every $7$-element subset $S \subseteq H_n$ has a point of $H_n$ in $\mathrm{int}(\mathrm{conv}(S))$ (``, `EuclideanGeometry.IsHortonSet.exists_mem_interior_convexHull_of_card_eq_seven`).
 - **Collinear-triplet blow-up and Theorem 2 (`Papers/arxiv_2109_00022/TripletBlowup.lean`, `Papers/arxiv_2109_00022/MainTheorem.lean`)**: explicit construction of a non-secant direction vector `tripletDir` and perturbation step size `tripletRadius` replacing each point of $H_n$ by a collinear triplet (`tripletBlowup`, `hortonTripletSet`), proving $|\hat{H}_n| = 3 \cdot 2^n$, absence of $4$ collinear points, convex-hull stability for triplets of interior points, absence of visible islands of size $13$ (and all $k \ge 13$), Theorem 2 (``, `exists_arbitrarily_large_no_four_collinear_no_visible_island_thirteen` and exact-cardinality form `exists_card_eq_no_four_collinear_no_visible_island_thirteen`), and non-existence of $n(k, \ell)$ for $k \ge 13$ and $\ell \ge 4$ (`not_hasVisibleIslandRamseyBound_of_thirteen_le_of_four_le`).
 - **Section 3 neighborhood-island conjecture (`PaperLib.Geometry.Euclidean.PointVisibility.Planar`, `Papers/arxiv_2109_00022/MainTheorem.lean`)**: open and closed visibility neighborhoods (`EuclideanGeometry.visibleNeighborhood`, `EuclideanGeometry.closedVisibleNeighborhood`), statement of Conjecture 4 (`EuclideanGeometry.NeighborhoodIslandConjecture`), equivalence between its open- and closed-neighborhood formulations (`neighborhoodIslandConjecture_iff_closed`), and inductive proof that `NeighborhoodIslandConjecture` implies `EuclideanGeometry.BigLineBigCliqueConjectureAt k 4` for every $k \in \mathbb{N}$ (`neighborhoodIslandConjecture_implies_bigLineBigCliqueConjectureAt_four`).
 
-*(Background literature results mentioned in Section 1 as historical context for $k \in \{4, 5\}$ and $\ell \ge 4$ — Kára–Pór–Wood 2005 and Abel et al. 2011 — are not proved or used in `arXiv:2109.00022v1` and are not formalized here.)*
+*(Background literature results mentioned in Section 1 as historical context for $k \in \{4, 5\}$ and $\ell \ge 4$ — Kára–Pór–Wood 2005 and Abel et al. 2011 — are not proved or used in `arXiv:2109.00022v3` and are not formalized here.)*
 
 ## Section-to-Module Mapping
 

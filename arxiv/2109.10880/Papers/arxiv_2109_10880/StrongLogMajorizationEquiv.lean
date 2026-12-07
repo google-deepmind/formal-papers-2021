@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 # Strong Log-Majorization with Integral Average: Converse and Equivalence
 
 Formalizes Lemma 15 helpers for full-product equality, the converse directions `(2) ⟹ (1)` and
-`(3) ⟹ (1)`, and the three-way and pairwise equivalences of Theorem 10 of `arXiv:2109.10880v1`
+`(3) ⟹ (1)`, and the three-way and pairwise equivalences of Theorem 10 of `arXiv:2109.10880v2`
 over any `[RCLike 𝕜]`:
 
 * `strongLogMajorized_of_forall_tUINorm_le`: `(2) ⟹ (1)` via `f_{δ, q}(x) = (x + δ)^q` for weak
@@ -610,7 +610,7 @@ theorem strongLogMajorized_of_forall_tUINorm_add_le {Ω : Type*} [MeasurableSpac
     simp_rw [fun τ ↦ heval (hD τ)] at hmain
     exact hmain
 
-/-- **Theorem 10** of `arXiv:2109.10880v1`: three-way
+/-- **Theorem 10** of `arXiv:2109.10880v2`: three-way
 equivalence between integral-average strong log-majorization, geometric-mean `tUINorm` dominance
 for `log`-convex functions of `log x`, and arithmetic-mean `tUINorm` dominance for convex
 functions of `log x` on `(0, ∞)`. -/

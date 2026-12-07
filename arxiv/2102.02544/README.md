@@ -1,8 +1,10 @@
-# Formalization of `arXiv:2102.02544v1`: Decoding Reed–Solomon Codes by Solving a Bilinear System with a Gröbner Basis Approach
+# Formalization of `arXiv:2102.02544v3`: Decoding Reed–Solomon Codes by Solving a Bilinear System with a Gröbner Basis Approach
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-All locations refer to `main.tex` (`arXiv:2102.02544v1`), where
+All locations refer to `main.tex` (`arXiv:2102.02544v3`), where
 propositions, facts, remarks, theorems, and lemmas share a single `[Th]` counter (`Proposition 1`,
 `Fact 2`, `Proposition 3`, `Remark 4`, `Theorem 5`, `Lemma 6`, `Lemma 7`, `Lemma 8`), while
 `Algorithm 1` uses the `algorithm` counter.
@@ -48,21 +50,21 @@ propositions, facts, remarks, theorems, and lemmas share a single `[Th]` counter
 - **Title**: *Decoding Reed-Solomon codes by solving a bilinear system with a Gröbner basis approach*
 - **Author(s)**: Magali Bardet, Rocco Mora, Jean-Pierre Tillich
 - **Copyright**: Copyright © 2021 Magali Bardet, Rocco Mora, Jean-Pierre Tillich (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.02544 (`arXiv:2102.02544v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2102.02544 (`arXiv:2102.02544v3`); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-- All mathematical definitions, algorithms, facts, remarks, lemmas, propositions, and theorems from Sections 1–4 of `main.tex` (`arXiv:2102.02544v1`) are formalized (`sorry`-free, using the compiled shared `[Th]` counter: `Proposition 1`, `Fact 2`, `Proposition 3`, `Remark 4`, `Theorem 5`, `Lemma 6`, `Lemma 7`, `Lemma 8`, plus `Algorithm 1`):
+- All mathematical definitions, algorithms, facts, remarks, lemmas, propositions, and theorems from Sections 1–4 of `main.tex` (`arXiv:2102.02544v3`) are formalized (`sorry`-free, using the compiled shared `[Th]` counter: `Proposition 1`, `Fact 2`, `Proposition 3`, `Remark 4`, `Theorem 5`, `Lemma 6`, `Lemma 7`, `Lemma 8`, plus `Algorithm 1`):
   - Bilinear decoding system, two-way decoding correspondence on canonical Reed–Solomon codes (`TauCeti.reedSolomonCode`), and linearized reformulation;
   - Graded monomial orders (`TauCeti.MonomialOrder.degRevLex`, `MonomialOrder.degLex`), Macaulay matrices (`macaulayMatrix`) and row reduction (`TauCeti.rowReduce`), reduced Gröbner bases `{X i - C (r i)}` of radical singleton-zero-locus ideals both over `AlgebraicClosure F` in general and directly over the ground field `F` for the bilinear Reed–Solomon system (`isReducedGroebnerBasis_bilinearSystem_of_isRadical_unique`), degree falls (`IsDegreeFall`), constructive $D$-Gröbner bases (`dGroebnerBasis`), and existence of a full Gröbner basis threshold $D$ (`exists_echelonPolys_isGroebnerBasis`, `exists_dGroebnerBasis_isGroebnerBasis`);
   - Key equation equivalence (`P Λ ≡ R Λ mod G`), Lagrange coefficient reconstruction (Fact 2, Proposition 1), direct linear equations, unique recovery up to $2t + k \le n$ (`unique_recovery_of_two_mul_add_le`), and degree-2 elimination up to Sudan's radius (Proposition 3, Remark 4);
   - Ground error evaluator `Ω`, divisibility `Λ_E (P - R) = Ω G`, corrected interpolation formula, Nielsen's power-decoding identities, symbolic `Ω` (with direct key-equation span and evaluation derivations) and `χ(s, u)`, Lemmas 6–8, and Theorem 5;
   - Section 4 quotient polynomials $\mathcal{M}_{s, u}$ (`mPoly`), congruence modulo $G^{s - 1}$, membership in $\mathcal{I}_{s+1}$, degree bounds, and error-locator-only variable dependence.
 - **Empirical tables excluded**: Section 4 (lines 703–817, Tables 1–3) reports empirical Magma `v2.25-6` clock-cycle timings and matrix sizes for $[64, 27]_{64}$, $[256, 63]_{256}$, and $[37, 5]_{61}$ instances; those experimental benchmarks are outside the scope of algebraic theorem proving, while the algebraic definitions $\mathcal{M}_{s, u}$ and their ideal-membership properties in Section 4 are proved in full.
-- **Conventions, formalization notes & intended-domain verification**: Coordinates $1 \le \ell \le n$ in `main.tex` are indexed `0`-based by `Fin n`, and the standing parameter bound $t + k \le n$ (under which $\deg(\Lambda P) < n = \deg G$) is stated explicitly where used. Three statement discrepancies in `arXiv:2102.02544v1` are repaired and paired with compiling counterexamples in [Counterexamples.lean](Papers/arxiv_2102_02544/Counterexamples.lean) (see `## Formalization Notes`). Explicit `[4, 2]_7` (`t = 1`, unique decoding and radical unique-solution reduced Gröbner basis), `[8, 3]_{11}` (`t = 3`, beyond unique decoding), and `[6, 3]_7` (`t = 3`, beyond Sudan's $D=2$ radius) regimes in [DecodingRegimes.lean](Papers/arxiv_2102_02544/DecodingRegimes.lean) verify joint satisfiability of all main theorem hypotheses.
+- **Conventions, formalization notes & intended-domain verification**: Coordinates $1 \le \ell \le n$ in `main.tex` are indexed `0`-based by `Fin n`, and the standing parameter bound $t + k \le n$ (under which $\deg(\Lambda P) < n = \deg G$) is stated explicitly where used. Three statement discrepancies in `arXiv:2102.02544v3` are repaired and paired with compiling counterexamples in [Counterexamples.lean](Papers/arxiv_2102_02544/Counterexamples.lean) (see `## Formalization Notes`). Explicit `[4, 2]_7` (`t = 1`, unique decoding and radical unique-solution reduced Gröbner basis), `[8, 3]_{11}` (`t = 3`, beyond unique decoding), and `[6, 3]_7` (`t = 3`, beyond Sudan's $D=2$ radius) regimes in [DecodingRegimes.lean](Papers/arxiv_2102_02544/DecodingRegimes.lean) verify joint satisfiability of all main theorem hypotheses.
 
 ## Module Inventory (`namespace Papers.arxiv_2102_02544`)
 
@@ -84,7 +86,7 @@ propositions, facts, remarks, theorems, and lemmas share a single `[Th]` counter
 
 ## Paper-to-Lean Correspondence
 
-| Source Reference (`main.tex`, `arXiv:2102.02544v1`) | Lean Declaration(s) |
+| Source Reference (`main.tex`, `arXiv:2102.02544v3`) | Lean Declaration(s) |
 |:--- |:--- |
 | Eq. (1) (error locator) | `groundErrorLocator`, `errorLocatorVarPoly` |
 | Eq. (2) & decoding equivalence | `bilinearSystemEq`, `bilinearSystemList`, `eval_bilinearSystemEq_eq_zero_of_decoding`, `decoding_of_eval_bilinearSystemEq_eq_zero` |

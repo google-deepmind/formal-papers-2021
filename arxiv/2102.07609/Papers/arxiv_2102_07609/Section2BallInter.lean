@@ -7,7 +7,7 @@ module
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without
    warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See
-   Papers/arxiv-2102.07609/README.md.
+   README.md.
 -/
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -26,38 +26,38 @@ Dimensional Set-Valued Mapping*, `arXiv:2102.07609v2`
 ## Main declarations
 
 - **Przesławski–Yost Lipschitz ball-intersection theorem**:
-  `Papers.«arxiv-2102.07609».przeslawski_yost`,
-  `Papers.«arxiv-2102.07609».hausdorffEDist_inter_closedBall_le`,
-  `Papers.«arxiv-2102.07609».hausdorffDist_inter_closedBall_le`.
+  `Papers.arxiv_2102_07609.przeslawski_yost`,
+  `Papers.arxiv_2102_07609.hausdorffEDist_inter_closedBall_le`,
+  `Papers.arxiv_2102_07609.hausdorffDist_inter_closedBall_le`.
 - **Ball-intersection Hausdorff bounds and Minkowski inclusions**:
-  `Papers.«arxiv-2102.07609».inter_add_closedBall_subset_modulusOfSquareness`,
-  `Papers.«arxiv-2102.07609».hausdorffEDist_inter_closedBall_add_closedBall_le`,
-  `Papers.«arxiv-2102.07609».hausdorffDist_inter_closedBall_add_closedBall_le`,
-  `Papers.«arxiv-2102.07609».banachBallInterFactor`,
-  `Papers.«arxiv-2102.07609».banachBallInterFactor_def`,
-  `Papers.«arxiv-2102.07609».hilbertBallInterFactor`,
-  `Papers.«arxiv-2102.07609».hilbertBallInterFactor_def`,
-  `Papers.«arxiv-2102.07609».inter_add_closedBall_subset_banach`,
-  `Papers.«arxiv-2102.07609».inter_add_closedBall_subset_hilbert`,
-  `Papers.«arxiv-2102.07609».inter_add_closedBall_subset_hilbert_three`,
-  `Papers.«arxiv-2102.07609».not_inter_add_closedBall_subset_without_nonempty_piLp_top`.
+  `Papers.arxiv_2102_07609.inter_add_closedBall_subset_modulusOfSquareness`,
+  `Papers.arxiv_2102_07609.hausdorffEDist_inter_closedBall_add_closedBall_le`,
+  `Papers.arxiv_2102_07609.hausdorffDist_inter_closedBall_add_closedBall_le`,
+  `Papers.arxiv_2102_07609.banachBallInterFactor`,
+  `Papers.arxiv_2102_07609.banachBallInterFactor_def`,
+  `Papers.arxiv_2102_07609.hilbertBallInterFactor`,
+  `Papers.arxiv_2102_07609.hilbertBallInterFactor_def`,
+  `Papers.arxiv_2102_07609.inter_add_closedBall_subset_banach`,
+  `Papers.arxiv_2102_07609.inter_add_closedBall_subset_hilbert`,
+  `Papers.arxiv_2102_07609.inter_add_closedBall_subset_hilbert_three`,
+  `Papers.arxiv_2102_07609.not_inter_add_closedBall_subset_without_nonempty_piLp_top`.
 
 ## Source correspondence
 
-- `\label{PY-M}`:
-  `Papers.«arxiv-2102.07609».przeslawski_yost`,
-  `Papers.«arxiv-2102.07609».hausdorffEDist_inter_closedBall_le`,
-  `Papers.«arxiv-2102.07609».hausdorffDist_inter_closedBall_le`.
-- `\label{HD-IM}`:
-  `Papers.«arxiv-2102.07609».hausdorffEDist_inter_closedBall_add_closedBall_le`,
-  `Papers.«arxiv-2102.07609».hausdorffDist_inter_closedBall_add_closedBall_le`.
-- `\label{N-S}`, `\label{IN-MN}`, `\label{TH-L}`, `\label{TH-L-H}`, Remark (`lines 2250–2373`):
-  `Papers.«arxiv-2102.07609».banachBallInterFactor`,
-  `Papers.«arxiv-2102.07609».hilbertBallInterFactor`,
-  `Papers.«arxiv-2102.07609».inter_add_closedBall_subset_banach`,
-  `Papers.«arxiv-2102.07609».inter_add_closedBall_subset_hilbert`,
-  `Papers.«arxiv-2102.07609».inter_add_closedBall_subset_hilbert_three`,
-  `Papers.«arxiv-2102.07609».not_inter_add_closedBall_subset_without_nonempty_piLp_top`.
+- Theorem 2.1:
+  `Papers.arxiv_2102_07609.przeslawski_yost`,
+  `Papers.arxiv_2102_07609.hausdorffEDist_inter_closedBall_le`,
+  `Papers.arxiv_2102_07609.hausdorffDist_inter_closedBall_le`.
+- Proposition 2.2:
+  `Papers.arxiv_2102_07609.hausdorffEDist_inter_closedBall_add_closedBall_le`,
+  `Papers.arxiv_2102_07609.hausdorffDist_inter_closedBall_add_closedBall_le`.
+- Theorem 2.3, Eq. (2.7), Eq. (2.8), Eq. (2.9), Remark (`lines 2250–2373`):
+  `Papers.arxiv_2102_07609.banachBallInterFactor`,
+  `Papers.arxiv_2102_07609.hilbertBallInterFactor`,
+  `Papers.arxiv_2102_07609.inter_add_closedBall_subset_banach`,
+  `Papers.arxiv_2102_07609.inter_add_closedBall_subset_hilbert`,
+  `Papers.arxiv_2102_07609.inter_add_closedBall_subset_hilbert_three`,
+  `Papers.arxiv_2102_07609.not_inter_add_closedBall_subset_without_nonempty_piLp_top`.
 -/
 
 namespace Papers.arxiv_2102_07609
@@ -67,7 +67,7 @@ public section
 open Convex
 open scoped ENNReal Pointwise
 
-/-! ### 2. Przesławski–Yost Lipschitz ball-intersection theorem (`\label{PY-M}`) -/
+/-! ### 2. Przesławski–Yost Lipschitz ball-intersection theorem (Theorem 2.1) -/
 
 section RescaledSegmentHelper
 
@@ -286,7 +286,7 @@ private lemma exists_mem_inter_closedBall_dist_le [Nontrivial X]
       linarith [show (LF * d + δ) + ((LF + Lf + Lg) * ξ * d + ξ * δ) + ε / 2 =
         C_lip * d + (1 + ξ) * δ + ε / 2 by dsimp [C_lip]; ring]
 
-/-- **Przesławski–Yost Lipschitz ball-intersection theorem** (`\label{PY-M}`): if `f : S → X`,
+/-- **Przesławski–Yost Lipschitz ball-intersection theorem** (Theorem 2.1): if `f : S → X`,
 `g : S → ℝ` (`0 ≤ g`), and `F : S → Set X` (nonempty closed convex values) are Lipschitz with
 constants `Lf`, `Lg`, `LF`, and `γ * Metric.infDist (f x) (F x) ≤ g x` holds for some `γ > 1`,
 then `x ↦ F x ∩ Metric.closedBall (f x) (g x)` takes nonempty closed convex bounded values and is
@@ -348,8 +348,8 @@ theorem przeslawski_yost {f : S → X} {g : S → ℝ} {F : S → Set X} {Lf Lg 
     (mul_nonneg hC_nonneg dist_nonneg) ?_⟩
   have hle := hEDist x y; rw [edist_dist, ← ENNReal.ofReal_mul hC_nonneg] at hle; exact hle
 
-/-- Extended-real Hausdorff-distance projection of `Papers.«arxiv-2102.07609».przeslawski_yost`
-(`\label{PY-M}`). -/
+/-- Extended-real Hausdorff-distance projection of `Papers.arxiv_2102_07609.przeslawski_yost`
+(Theorem 2.1). -/
 theorem hausdorffEDist_inter_closedBall_le {f : S → X} {g : S → ℝ} {F : S → Set X}
     {Lf Lg LF γ : ℝ} (hg_nonneg : ∀ x, 0 ≤ g x)
     (hF : ∀ x, (F x).Nonempty ∧ IsClosed (F x) ∧ Convex ℝ (F x)) (hLf : 0 ≤ Lf) (hLg : 0 ≤ Lg)
@@ -362,8 +362,8 @@ theorem hausdorffEDist_inter_closedBall_le {f : S → X} {g : S → ℝ} {F : S 
       ENNReal.ofReal (LF + (LF + Lf + Lg) * modulusOfSquareness X (1 / γ)) * edist x y :=
   (przeslawski_yost hg_nonneg hF hLf hLg hLF hf_lip hg_lip hF_lip hγ hγ_dist).2.1 x y
 
-/-- Real-valued Hausdorff-distance projection of `Papers.«arxiv-2102.07609».przeslawski_yost`
-(`\label{PY-M}`). -/
+/-- Real-valued Hausdorff-distance projection of `Papers.arxiv_2102_07609.przeslawski_yost`
+(Theorem 2.1). -/
 theorem hausdorffDist_inter_closedBall_le {f : S → X} {g : S → ℝ} {F : S → Set X}
     {Lf Lg LF γ : ℝ} (hg_nonneg : ∀ x, 0 ≤ g x)
     (hF : ∀ x, (F x).Nonempty ∧ IsClosed (F x) ∧ Convex ℝ (F x)) (hLf : 0 ≤ Lf) (hLg : 0 ≤ Lg)
@@ -380,12 +380,12 @@ end PrzeslawskiYost
 
 /-! ### 3. Ball-intersection Hausdorff bounds and Minkowski inclusions -/
 
-/-- Banach-space dilation factor $\theta(L) = (3 L + 1) / (L - 1)$ (`\label{TH-L}`). -/
+/-- Banach-space dilation factor $\theta(L) = (3 L + 1) / (L - 1)$ (Eq. (2.8)). -/
 noncomputable def banachBallInterFactor (L : ℝ) : ℝ := (3 * L + 1) / (L - 1)
 
 theorem banachBallInterFactor_def (L : ℝ) : banachBallInterFactor L = (3 * L + 1) / (L - 1) := (rfl)
 
-/-- Euclidean/Hilbert dilation factor $\theta(L) = 1 + 2 L / \sqrt{L^2 - 1}$ (`\label{TH-L-H}`). -/
+/-- Euclidean/Hilbert dilation factor $\theta(L) = 1 + 2 L / \sqrt{L^2 - 1}$ (Eq. (2.9)). -/
 noncomputable def hilbertBallInterFactor (L : ℝ) : ℝ := 1 + 2 * L / Real.sqrt (L ^ 2 - 1)
 
 theorem hilbertBallInterFactor_def (L : ℝ) :
@@ -459,7 +459,7 @@ theorem inter_add_closedBall_subset_modulusOfSquareness {C : Set X} (hC : Convex
       rw [show (v - vtilde) + b = v + b - vtilde by abel] at htri; linarith
 
 /-- Extended-real Hausdorff distance estimate for ball intersections of convex neighborhoods
-(`\label{HD-IM}`). -/
+(Proposition 2.2). -/
 theorem hausdorffEDist_inter_closedBall_add_closedBall_le {C : Set X} (hC : Convex ℝ C)
     (a : X) {r s L : ℝ} (hr : 0 ≤ r) (hCr : (C ∩ Metric.closedBall a r).Nonempty)
     (hs : 0 < s) (hL : 1 < L) :
@@ -476,7 +476,7 @@ theorem hausdorffEDist_inter_closedBall_add_closedBall_le {C : Set X} (hC : Conv
     exact ENNReal.ofReal_le_ofReal (by simpa using Metric.mem_closedBall.mp hb)
 
 /-- Real-valued Hausdorff distance estimate for ball intersections of convex neighborhoods
-(`\label{HD-IM}`). -/
+(Proposition 2.2). -/
 theorem hausdorffDist_inter_closedBall_add_closedBall_le {C : Set X} (hC : Convex ℝ C)
     (a : X) {r s L : ℝ} (hr : 0 ≤ r) (hCr : (C ∩ Metric.closedBall a r).Nonempty)
     (hs : 0 < s) (hL : 1 < L) :
@@ -488,8 +488,8 @@ theorem hausdorffDist_inter_closedBall_add_closedBall_le {C : Set X} (hC : Conve
   exact ENNReal.toReal_le_of_le_ofReal (by positivity)
     (hausdorffEDist_inter_closedBall_add_closedBall_le hC a hr hCr hs hL)
 
-/-- Banach-space convex-ball neighborhood inclusion (`\label{N-S}`, `\label{IN-MN}`,
-`\label{TH-L}`). -/
+/-- Banach-space convex-ball neighborhood inclusion (Theorem 2.3, Eq. (2.7),
+Eq. (2.8)). -/
 theorem inter_add_closedBall_subset_banach {C : Set X} (hC : Convex ℝ C)
     (a : X) {r s L : ℝ} (hr : 0 ≤ r) (hCr : (C ∩ Metric.closedBall a r).Nonempty)
     (hs : 0 < s) (hL : 1 < L) :
@@ -591,8 +591,8 @@ private lemma ortho_decomp_sq {e y : X} (he : ‖e‖ = 1) (c : ℝ) :
     rw [sub_smul]; abel, norm_neg] at h2
   exact ⟨h1.symm, h2.symm⟩
 
-/-- Euclidean/Hilbert convex-ball neighborhood inclusion (`\label{N-S}`, `\label{IN-MN}`,
-`\label{TH-L-H}`) in every real inner product space of arbitrary dimension. -/
+/-- Euclidean/Hilbert convex-ball neighborhood inclusion (Theorem 2.3, Eq. (2.7),
+Eq. (2.9)) in every real inner product space of arbitrary dimension. -/
 theorem inter_add_closedBall_subset_hilbert {C : Set X} (hC : Convex ℝ C)
     (a : X) {r s L : ℝ} (hr : 0 ≤ r) (hCr : (C ∩ Metric.closedBall a r).Nonempty)
     (hs : 0 < s) (hL : 1 < L) :
@@ -606,8 +606,8 @@ theorem inter_add_closedBall_subset_hilbert {C : Set X} (hC : Convex ℝ C)
     ((div_lt_one (by linarith)).mpr hL)
   linarith [one_add_two_mul_hilbertSquarenessBound_inv hL]
 
-/-- Sharp Euclidean/Hilbert convex-ball neighborhood inclusion at `L = 3` (`\label{N-S}`,
-`\label{IN-MN}`, `\label{TH-L-H}`): in every real inner product space of arbitrary dimension,
+/-- Sharp Euclidean/Hilbert convex-ball neighborhood inclusion at `L = 3` (Theorem 2.3,
+Eq. (2.7), Eq. (2.9)): in every real inner product space of arbitrary dimension,
 orthogonal decomposition along the radial direction improves the dilation factor at `L = 3` from
 $\theta(3) = 1 + 3 / \sqrt{2}$ to $5 / 2$. -/
 theorem inter_add_closedBall_subset_hilbert_three {C : Set X} (hC : Convex ℝ C)
@@ -701,7 +701,7 @@ end HilbertBallIntersections
 /-! ### 4. Sharpness of `C ∩ B(a, r) ≠ ∅` in $\ell_\infty^2$ (Section 2 Remark) -/
 
 /-- Sharpness of the nonemptiness hypothesis $C \cap B_X(a, r) \ne \emptyset$ in
-`Papers.«arxiv-2102.07609».inter_add_closedBall_subset_banach`: on $X = \ell_\infty^2$ at $L = 2$
+`Papers.arxiv_2102_07609.inter_add_closedBall_subset_banach`: on $X = \ell_\infty^2$ at $L = 2$
 ($\theta(2) = 7$), there exist $a \in X$, $r > 0$, $s > 0$, and a closed convex half-plane
 $C \subseteq X$ with $C \cap B_X(a, r) = \emptyset$ and $C \cap B_X(a, 2 r) \ne \emptyset$ for
 which the inclusion

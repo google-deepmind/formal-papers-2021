@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jose Guadalupe Romero, Bowen Yi, "Immersion
    and invariance orbital stabilization of underactuated mechanical systems with collocated
-   pre-feedback", arXiv:2109.06724 (v1), https://arxiv.org/abs/2109.06724. Original paper
+   pre-feedback", arXiv:2109.06724 (v2), https://arxiv.org/abs/2109.06724. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import TauCeti.Dynamics.Flow.TimeDependent
 # Section 4: Port-Hamiltonian Example 1, Boundedness Refutation, and Bounded-Potential Contrast
 
 This module formalizes Section 4 and Example 1 (`\eqref{pH:example}`)
-of Romero and Yi (`arXiv:2109.06724v1`), proves the uniform boundedness refutation (**Example 1
+of Romero and Yi (`arXiv:2109.06724v2`), proves the uniform boundedness refutation (**Example 1
 boundedness refutation**) of the paper's unboundedness claim for the perturbed system together with
 unconditional global `[0, ∞)` solution existence, and establishes the contrasting global escape
 phenomenon when the logarithmic potential is replaced by a bounded potential well.
@@ -52,7 +52,7 @@ phenomenon when the logarithmic potential is replaced by a bounded potential wel
 ## Source correspondence
 
 - Section 4, Example 1 (`\eqref{pH:example}`, `arxiv_v6.tex` lines
-  919–941), and Figure `figfuruta/fig_1.pdf` of `arXiv:2109.06724v1`.
+  919–941), and Figure `figfuruta/fig_1.pdf` of `arXiv:2109.06724v2`.
 
 ## Formalization Notes
 

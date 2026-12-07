@@ -19,7 +19,7 @@ import Papers.arxiv_2105_00135.LagrangeParamSeries
 # Algebraic Special Cases, Transformed Root Equation, and Lagrange Inversion Series for $x_m$
 
 This module formalizes the first part of Section 4 of Aaron Hendrickson and Claude F. Leibovici,
-*Exact and approximate solutions to the minimum of $1+x+\cdots+x^{2n}$* (`arXiv:2105.00135v1`):
+*Exact and approximate solutions to the minimum of $1+x+\cdots+x^{2n}$* (`arXiv:2105.00135v4`):
 
 1. **Exact algebraic roots for $m = 2, 4$** (`minimizer_two`, `minimizer_four`):
    $x_2 = -1/2$ and
@@ -54,7 +54,7 @@ This module formalizes the first part of Section 4 of Aaron Hendrickson and Clau
 
 ## Source correspondence
 
-* `hendrickson_leibovici_manuscript.tex` (`arXiv:2105.00135v1`):
+* `hendrickson_leibovici_manuscript.tex` (`arXiv:2105.00135v4`):
   * Section 4 (``): `minimizer_two`, `minimizer_four`.
   * Eq. (2) (``): `zeta`, `minimizer_eq_neg_zeta_rpow`, `zeta_eq`.
   * Eq. (3) (``): `lagrangeSeriesTerm`,

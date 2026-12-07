@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Danylo Malyuta, Yue Yu, Purnanand Elango, and Behçet Açıkmeşe, "Advances in Trajectory Optimization
-for Space Vehicle Control", arXiv:2108.02335v1, https://arxiv.org/abs/2108.02335v1.
+for Space Vehicle Control", arXiv:2108.02335v2, https://arxiv.org/abs/2108.02335v2.
 Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -24,12 +24,12 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Powered Descent Guidance, Rendezvous, and Small Body Landing (`arXiv:2108.02335`)
 
 Formalization of Sections 3.1–3.3 of Malyuta, Yu, Elango, and Açıkmeşe, *Advances in Trajectory
-Optimization for Space Vehicle Control* (`arXiv:2108.02335v1`): powered descent guidance (`3.1`),
+Optimization for Space Vehicle Control* (`arXiv:2108.02335v2`): powered descent guidance (`3.1`),
 rendezvous and proximity operations (`3.2`), and small body landing (`3.3`).
 
 All declarations are placed inside `namespace Papers.arxiv_2108_02335`.
 
-## Main declarations (`arXiv:2108.02335v1`, Sec. 3.1–3.3)
+## Main declarations (`arXiv:2108.02335v2`, Sec. 3.1–3.3)
 
 - **Sec. 3.1.1 (D'Souza E-Guidance and Apollo guidance)**: `Dynamics.zem`, `Dynamics.zev`,
   `Dynamics.eGuidanceAccel`, `Dynamics.eGuidanceOptAccel`, `Dynamics.eGuidanceOptVel`,
@@ -67,7 +67,7 @@ In Section 3.2 (rendezvous terminal constraint), the source writes `ṙ(t_f) = r
 `HasDerivAt r (rHat' tf) tf` (see `Papers.arxiv_2108_02335.Errata` and `README.md`).
 -/
 
-@[expose] public section
+public section
 
 open MeasureTheory Set
 open scoped Matrix
@@ -152,24 +152,25 @@ section PoweredDescentGuidance
 /-- Zero-effort-miss (`ZEM`) vector for constant gravity `g` and time-to-go `tgo`. -/
 noncomputable def zem (r v g rf : Fin 3 → ℝ) (tgo : ℝ) : Fin 3 → ℝ :=
   rf - (r + tgo • v + ((1 / 2 : ℝ) * tgo ^ 2) • g)
-lemma zem_def : zem = fun r v g rf tgo ↦ rf - (r + tgo • v + ((1 / 2 : ℝ) * tgo ^ 2) • g) := rfl
+lemma zem_def : zem = fun r v g rf tgo ↦ rf - (r + tgo • v + ((1 / 2 : ℝ) * tgo ^ 2) • g) := by rfl
 @[simp, grind =] lemma zem_apply (r v g rf : Fin 3 → ℝ) (tgo : ℝ) :
-    zem r v g rf tgo = rf - (r + tgo • v + ((1 / 2 : ℝ) * tgo ^ 2) • g) := rfl
+    zem r v g rf tgo = rf - (r + tgo • v + ((1 / 2 : ℝ) * tgo ^ 2) • g) := by rfl
 
 /-- Zero-effort-velocity (`ZEV`) vector for constant gravity `g` and time-to-go `tgo`. -/
 noncomputable def zev (v g vf : Fin 3 → ℝ) (tgo : ℝ) : Fin 3 → ℝ := vf - (v + tgo • g)
-lemma zev_def : zev = fun v g vf tgo ↦ vf - (v + tgo • g) := rfl
+lemma zev_def : zev = fun v g vf tgo ↦ vf - (v + tgo • g) := by rfl
 @[simp, grind =] lemma zev_apply (v g vf : Fin 3 → ℝ) (tgo : ℝ) :
-    zev v g vf tgo = vf - (v + tgo • g) := rfl
+    zev v g vf tgo = vf - (v + tgo • g) := by rfl
 
 /-- E-Guidance (`eq:e_guidance`) closed-form feedback acceleration law. -/
 noncomputable def eGuidanceAccel (r v g rf vf : Fin 3 → ℝ) (tgo : ℝ) : Fin 3 → ℝ :=
   (6 * tgo⁻¹ ^ 2) • zem r v g rf tgo - (2 * tgo⁻¹) • zev v g vf tgo
 lemma eGuidanceAccel_def : eGuidanceAccel =
-    fun r v g rf vf tgo ↦ (6 * tgo⁻¹ ^ 2) • zem r v g rf tgo - (2 * tgo⁻¹) • zev v g vf tgo := rfl
+    fun r v g rf vf tgo ↦ (6 * tgo⁻¹ ^ 2) • zem r v g rf tgo - (2 * tgo⁻¹) • zev v g vf tgo := by
+  rfl
 @[simp, grind =] lemma eGuidanceAccel_apply (r v g rf vf : Fin 3 → ℝ) (tgo : ℝ) :
     eGuidanceAccel r v g rf vf tgo =
-      (6 * tgo⁻¹ ^ 2) • zem r v g rf tgo - (2 * tgo⁻¹) • zev v g vf tgo := rfl
+      (6 * tgo⁻¹ ^ 2) • zem r v g rf tgo - (2 * tgo⁻¹) • zev v g vf tgo := by rfl
 
 /-- Optimal open-loop affine acceleration control for `problem:dsouza` on `[0, tf]`. -/
 noncomputable def eGuidanceOptAccel (g r0 v0 rf vf : Fin 3 → ℝ) (tf t : ℝ) : Fin 3 → ℝ :=
@@ -177,10 +178,10 @@ noncomputable def eGuidanceOptAccel (g r0 v0 rf vf : Fin 3 → ℝ) (tf t : ℝ)
     t • ((6 * tf⁻¹ ^ 2) • zev v0 g vf tf - (12 * tf⁻¹ ^ 3) • zem r0 v0 g rf tf)
 lemma eGuidanceOptAccel_def : eGuidanceOptAccel = fun g r0 v0 rf vf tf t ↦
     eGuidanceAccel r0 v0 g rf vf tf +
-      t • ((6 * tf⁻¹ ^ 2) • zev v0 g vf tf - (12 * tf⁻¹ ^ 3) • zem r0 v0 g rf tf) := rfl
+      t • ((6 * tf⁻¹ ^ 2) • zev v0 g vf tf - (12 * tf⁻¹ ^ 3) • zem r0 v0 g rf tf) := by rfl
 @[simp, grind =] lemma eGuidanceOptAccel_apply (g r0 v0 rf vf : Fin 3 → ℝ) (tf t : ℝ) :
     eGuidanceOptAccel g r0 v0 rf vf tf t = eGuidanceAccel r0 v0 g rf vf tf +
-      t • ((6 * tf⁻¹ ^ 2) • zev v0 g vf tf - (12 * tf⁻¹ ^ 3) • zem r0 v0 g rf tf) := rfl
+      t • ((6 * tf⁻¹ ^ 2) • zev v0 g vf tf - (12 * tf⁻¹ ^ 3) • zem r0 v0 g rf tf) := by rfl
 
 /-- Optimal quadratic velocity trajectory associated with `Dynamics.eGuidanceOptAccel`. -/
 noncomputable def eGuidanceOptVel (g r0 v0 rf vf : Fin 3 → ℝ) (tf t : ℝ) : Fin 3 → ℝ :=
@@ -188,11 +189,11 @@ noncomputable def eGuidanceOptVel (g r0 v0 rf vf : Fin 3 → ℝ) (tf t : ℝ) :
     ((6 * tf⁻¹ ^ 2) • zev v0 g vf tf - (12 * tf⁻¹ ^ 3) • zem r0 v0 g rf tf)
 lemma eGuidanceOptVel_def : eGuidanceOptVel = fun g r0 v0 rf vf tf t ↦
     v0 + t • (g + eGuidanceAccel r0 v0 g rf vf tf) + ((1 / 2 : ℝ) * t ^ 2) •
-      ((6 * tf⁻¹ ^ 2) • zev v0 g vf tf - (12 * tf⁻¹ ^ 3) • zem r0 v0 g rf tf) := rfl
+      ((6 * tf⁻¹ ^ 2) • zev v0 g vf tf - (12 * tf⁻¹ ^ 3) • zem r0 v0 g rf tf) := by rfl
 @[simp, grind =] lemma eGuidanceOptVel_apply (g r0 v0 rf vf : Fin 3 → ℝ) (tf t : ℝ) :
     eGuidanceOptVel g r0 v0 rf vf tf t = v0 + t • (g + eGuidanceAccel r0 v0 g rf vf tf) +
       ((1 / 2 : ℝ) * t ^ 2) •
-        ((6 * tf⁻¹ ^ 2) • zev v0 g vf tf - (12 * tf⁻¹ ^ 3) • zem r0 v0 g rf tf) := rfl
+        ((6 * tf⁻¹ ^ 2) • zev v0 g vf tf - (12 * tf⁻¹ ^ 3) • zem r0 v0 g rf tf) := by rfl
 
 /-- Optimal cubic Hermite position trajectory for `problem:dsouza` on `[0, tf]`. -/
 noncomputable def eGuidanceOptPos (g r0 v0 rf vf : Fin 3 → ℝ) (tf t : ℝ) : Fin 3 → ℝ :=
@@ -202,12 +203,12 @@ noncomputable def eGuidanceOptPos (g r0 v0 rf vf : Fin 3 → ℝ) (tf t : ℝ) :
 lemma eGuidanceOptPos_def : eGuidanceOptPos = fun g r0 v0 rf vf tf t ↦
     r0 + t • v0 + ((1 / 2 : ℝ) * t ^ 2) • (g + eGuidanceAccel r0 v0 g rf vf tf) +
       ((1 / 6 : ℝ) * t ^ 3) •
-        ((6 * tf⁻¹ ^ 2) • zev v0 g vf tf - (12 * tf⁻¹ ^ 3) • zem r0 v0 g rf tf) := rfl
+        ((6 * tf⁻¹ ^ 2) • zev v0 g vf tf - (12 * tf⁻¹ ^ 3) • zem r0 v0 g rf tf) := by rfl
 @[simp, grind =] lemma eGuidanceOptPos_apply (g r0 v0 rf vf : Fin 3 → ℝ) (tf t : ℝ) :
     eGuidanceOptPos g r0 v0 rf vf tf t =
       r0 + t • v0 + ((1 / 2 : ℝ) * t ^ 2) • (g + eGuidanceAccel r0 v0 g rf vf tf) +
         ((1 / 6 : ℝ) * t ^ 3) •
-          ((6 * tf⁻¹ ^ 2) • zev v0 g vf tf - (12 * tf⁻¹ ^ 3) • zem r0 v0 g rf tf) := rfl
+          ((6 * tf⁻¹ ^ 2) • zev v0 g vf tf - (12 * tf⁻¹ ^ 3) • zem r0 v0 g rf tf) := by rfl
 
 /-- Regularity, ODE satisfaction, boundary interpolation, and E-Guidance law (`eq:e_guidance`)
 for `Dynamics.eGuidanceOptPos` on `[0, tf]`. -/
@@ -336,38 +337,38 @@ theorem dsouza_eGuidance_global_optimal {g r0 v0 rf vf : Fin 3 → ℝ} {tf : �
 noncomputable def apgAccel (r v g rf vf af : Fin 3 → ℝ) (tgo : ℝ) : Fin 3 → ℝ :=
   (12 * tgo⁻¹ ^ 2) • zem r v g rf tgo - (6 * tgo⁻¹) • zev v g vf tgo + af
 lemma apgAccel_def : apgAccel = fun r v g rf vf af tgo ↦
-    (12 * tgo⁻¹ ^ 2) • zem r v g rf tgo - (6 * tgo⁻¹) • zev v g vf tgo + af := rfl
+    (12 * tgo⁻¹ ^ 2) • zem r v g rf tgo - (6 * tgo⁻¹) • zev v g vf tgo + af := by rfl
 @[simp, grind =] lemma apgAccel_apply (r v g rf vf af : Fin 3 → ℝ) (tgo : ℝ) :
     apgAccel r v g rf vf af tgo =
-      (12 * tgo⁻¹ ^ 2) • zem r v g rf tgo - (6 * tgo⁻¹) • zev v g vf tgo + af := rfl
+      (12 * tgo⁻¹ ^ 2) • zem r v g rf tgo - (6 * tgo⁻¹) • zev v g vf tgo + af := by rfl
 
 /-- Linear polynomial coefficient for the Apollo Guidance (`eq:4`) acceleration profile. -/
 noncomputable def apgSlope (g r0 v0 rf vf af : Fin 3 → ℝ) (tf : ℝ) : Fin 3 → ℝ :=
   -(48 * tf⁻¹ ^ 3) • zem r0 v0 g rf tf + (30 * tf⁻¹ ^ 2) • zev v0 g vf tf - (6 * tf⁻¹) • af
 lemma apgSlope_def : apgSlope = fun g r0 v0 rf vf af tf ↦ -(48 * tf⁻¹ ^ 3) •
-    zem r0 v0 g rf tf + (30 * tf⁻¹ ^ 2) • zev v0 g vf tf - (6 * tf⁻¹) • af := rfl
+    zem r0 v0 g rf tf + (30 * tf⁻¹ ^ 2) • zev v0 g vf tf - (6 * tf⁻¹) • af := by rfl
 @[simp, grind =] lemma apgSlope_apply (g r0 v0 rf vf af : Fin 3 → ℝ) (tf : ℝ) :
     apgSlope g r0 v0 rf vf af tf = -(48 * tf⁻¹ ^ 3) • zem r0 v0 g rf tf +
-      (30 * tf⁻¹ ^ 2) • zev v0 g vf tf - (6 * tf⁻¹) • af := rfl
+      (30 * tf⁻¹ ^ 2) • zev v0 g vf tf - (6 * tf⁻¹) • af := by rfl
 
 /-- Quadratic coefficient for the Apollo Guidance (`eq:4`) acceleration polynomial. -/
 noncomputable def apgQuad (g r0 v0 rf vf af : Fin 3 → ℝ) (tf : ℝ) : Fin 3 → ℝ :=
   (36 * tf⁻¹ ^ 4) • zem r0 v0 g rf tf - (24 * tf⁻¹ ^ 3) • zev v0 g vf tf + (6 * tf⁻¹ ^ 2) • af
 lemma apgQuad_def : apgQuad = fun g r0 v0 rf vf af tf ↦ (36 * tf⁻¹ ^ 4) •
-    zem r0 v0 g rf tf - (24 * tf⁻¹ ^ 3) • zev v0 g vf tf + (6 * tf⁻¹ ^ 2) • af := rfl
+    zem r0 v0 g rf tf - (24 * tf⁻¹ ^ 3) • zev v0 g vf tf + (6 * tf⁻¹ ^ 2) • af := by rfl
 @[simp, grind =] lemma apgQuad_apply (g r0 v0 rf vf af : Fin 3 → ℝ) (tf : ℝ) :
     apgQuad g r0 v0 rf vf af tf = (36 * tf⁻¹ ^ 4) • zem r0 v0 g rf tf -
-      (24 * tf⁻¹ ^ 3) • zev v0 g vf tf + (6 * tf⁻¹ ^ 2) • af := rfl
+      (24 * tf⁻¹ ^ 3) • zev v0 g vf tf + (6 * tf⁻¹ ^ 2) • af := by rfl
 
 /-- Quadratic open-loop Apollo Guidance acceleration profile matching `apgAccel` on `[0, tf)`. -/
 noncomputable def apgOptAccel (g r0 v0 rf vf af : Fin 3 → ℝ) (tf t : ℝ) : Fin 3 → ℝ :=
   apgAccel r0 v0 g rf vf af tf + t • apgSlope g r0 v0 rf vf af tf +
     (t ^ 2) • apgQuad g r0 v0 rf vf af tf
 lemma apgOptAccel_def : apgOptAccel = fun g r0 v0 rf vf af tf t ↦ apgAccel r0 v0 g rf vf af tf +
-    t • apgSlope g r0 v0 rf vf af tf + (t ^ 2) • apgQuad g r0 v0 rf vf af tf := rfl
+    t • apgSlope g r0 v0 rf vf af tf + (t ^ 2) • apgQuad g r0 v0 rf vf af tf := by rfl
 @[simp, grind =] lemma apgOptAccel_apply (g r0 v0 rf vf af : Fin 3 → ℝ) (tf t : ℝ) :
     apgOptAccel g r0 v0 rf vf af tf t = apgAccel r0 v0 g rf vf af tf +
-      t • apgSlope g r0 v0 rf vf af tf + (t ^ 2) • apgQuad g r0 v0 rf vf af tf := rfl
+      t • apgSlope g r0 v0 rf vf af tf + (t ^ 2) • apgQuad g r0 v0 rf vf af tf := by rfl
 
 /-- Cubic velocity profile for Apollo Guidance (`eq:4`). -/
 noncomputable def apgVel (g r0 v0 rf vf af : Fin 3 → ℝ) (tf t : ℝ) : Fin 3 → ℝ :=
@@ -377,11 +378,11 @@ noncomputable def apgVel (g r0 v0 rf vf af : Fin 3 → ℝ) (tf t : ℝ) : Fin 3
 lemma apgVel_def : apgVel = fun g r0 v0 rf vf af tf t ↦
     v0 + t • (g + apgAccel r0 v0 g rf vf af tf) +
       ((1 / 2 : ℝ) * t ^ 2) • apgSlope g r0 v0 rf vf af tf +
-      ((1 / 3 : ℝ) * t ^ 3) • apgQuad g r0 v0 rf vf af tf := rfl
+      ((1 / 3 : ℝ) * t ^ 3) • apgQuad g r0 v0 rf vf af tf := by rfl
 @[simp, grind =] lemma apgVel_apply (g r0 v0 rf vf af : Fin 3 → ℝ) (tf t : ℝ) :
     apgVel g r0 v0 rf vf af tf t = v0 + t • (g + apgAccel r0 v0 g rf vf af tf) +
       ((1 / 2 : ℝ) * t ^ 2) • apgSlope g r0 v0 rf vf af tf +
-      ((1 / 3 : ℝ) * t ^ 3) • apgQuad g r0 v0 rf vf af tf := rfl
+      ((1 / 3 : ℝ) * t ^ 3) • apgQuad g r0 v0 rf vf af tf := by rfl
 
 /-- Quartic position trajectory for Apollo Guidance (`eq:4`) matching `(r0, v0)` at `0` and
 `(rf, vf, g + af)` at `tf`. -/
@@ -392,12 +393,12 @@ noncomputable def apgPos (g r0 v0 rf vf af : Fin 3 → ℝ) (tf t : ℝ) : Fin 3
 lemma apgPos_def : apgPos = fun g r0 v0 rf vf af tf t ↦ r0 + t • v0 +
     ((1 / 2 : ℝ) * t ^ 2) • (g + apgAccel r0 v0 g rf vf af tf) +
     ((1 / 6 : ℝ) * t ^ 3) • apgSlope g r0 v0 rf vf af tf +
-    ((1 / 12 : ℝ) * t ^ 4) • apgQuad g r0 v0 rf vf af tf := rfl
+    ((1 / 12 : ℝ) * t ^ 4) • apgQuad g r0 v0 rf vf af tf := by rfl
 @[simp, grind =] lemma apgPos_apply (g r0 v0 rf vf af : Fin 3 → ℝ) (tf t : ℝ) :
     apgPos g r0 v0 rf vf af tf t = r0 + t • v0 +
       ((1 / 2 : ℝ) * t ^ 2) • (g + apgAccel r0 v0 g rf vf af tf) +
       ((1 / 6 : ℝ) * t ^ 3) • apgSlope g r0 v0 rf vf af tf +
-      ((1 / 12 : ℝ) * t ^ 4) • apgQuad g r0 v0 rf vf af tf := rfl
+      ((1 / 12 : ℝ) * t ^ 4) • apgQuad g r0 v0 rf vf af tf := by rfl
 
 /-- Exact boundary interpolation, terminal acceleration `g + af`, and pointwise closed-form
 Apollo Guidance feedback identity (`eq:4`) for `Dynamics.apgPos` on `[0, tf)`. -/
@@ -450,7 +451,7 @@ lemma isPdg2007Feasible_def : IsPdg2007Feasible = fun g α ρMin ρMax γGs m₀
     (∀ t ∈ Icc 0 tf, 0 < m t) ∧
     (∀ t ∈ Icc 0 tf, T t ∈ thrustAnnulus (EuclideanSpace ℝ (Fin 3)) ρMin ρMax) ∧
     (∀ t ∈ Icc 0 tf, ‖r t‖ * Real.cos γGs ≤ inner ℝ (r t) (WithLp.toLp 2 ![0, 0, 1])) ∧
-    m 0 = m₀ ∧ r 0 = r₀ ∧ v 0 = v₀ ∧ r tf = 0 ∧ v tf = 0 := rfl
+    m 0 = m₀ ∧ r 0 = r₀ ∧ v 0 = v₀ ∧ r tf = 0 ∧ v tf = 0 := by rfl
 @[simp, grind =] lemma isPdg2007Feasible_iff {g : EuclideanSpace ℝ (Fin 3)}
     {α ρMin ρMax γGs m₀ tf : ℝ} {r₀ v₀ : EuclideanSpace ℝ (Fin 3)}
     {r v T : ℝ → EuclideanSpace ℝ (Fin 3)} {m : ℝ → ℝ} :
@@ -483,7 +484,7 @@ lemma isPdg2007ConvexFeasible_def : IsPdg2007ConvexFeasible =
       (∀ t ∈ Icc 0 tf, (u t, σU t) ∈ liftedThrustCone (EuclideanSpace ℝ (Fin 3))
         (ρMin * Real.exp (-z t)) (ρMax * Real.exp (-z t))) ∧
       (∀ t ∈ Icc 0 tf, ‖r t‖ * Real.cos γGs ≤ inner ℝ (r t) (WithLp.toLp 2 ![0, 0, 1])) ∧
-      z 0 = Real.log m₀ ∧ r 0 = r₀ ∧ v 0 = v₀ ∧ r tf = 0 ∧ v tf = 0 := rfl
+      z 0 = Real.log m₀ ∧ r 0 = r₀ ∧ v 0 = v₀ ∧ r tf = 0 ∧ v tf = 0 := by rfl
 @[simp, grind =] lemma isPdg2007ConvexFeasible_iff {g : EuclideanSpace ℝ (Fin 3)}
     {α ρMin ρMax γGs m₀ tf : ℝ} {r₀ v₀ : EuclideanSpace ℝ (Fin 3)}
     {r v u : ℝ → EuclideanSpace ℝ (Fin 3)} {z σU : ℝ → ℝ} :
@@ -779,7 +780,7 @@ lemma isRendezvousFeasible_def : IsRendezvousFeasible =
         HasDerivAt m (-(α * ‖T t‖)) t) ∧
       (∀ t ∈ Icc 0 tf, ‖T t‖ ≤ ρ) ∧ (∀ t ∈ Icc 0 tf, r t ∉ B t) ∧
       (∀ t ∈ Icc 0 tf, ‖r t - rHat t‖ * Real.cos γ ≤ inner ℝ (r t - rHat t) (n t)) ∧
-      m 0 = m₀ ∧ r 0 = r₀ ∧ v 0 = v₀ ∧ r tf = rHat tf ∧ HasDerivAt r (rHat' tf) tf := rfl
+      m 0 = m₀ ∧ r 0 = r₀ ∧ v 0 = v₀ ∧ r tf = rHat tf ∧ HasDerivAt r (rHat' tf) tf := by rfl
 @[simp, grind =] lemma isRendezvousFeasible_iff {μ α ρ γ tf m₀ : ℝ}
     {r₀ v₀ : EuclideanSpace ℝ (Fin 3)} {rHat rHat' n : ℝ → EuclideanSpace ℝ (Fin 3)}
     {B : ℝ → Set (EuclideanSpace ℝ (Fin 3))} {r v T : ℝ → EuclideanSpace ℝ (Fin 3)} {m : ℝ → ℝ} :
@@ -892,7 +893,7 @@ theorem halfspace_collision_avoidance {E : Type*} {r : E} {H B : Set E}
 def ellipsoidKeepOut {n : Type*} [Fintype n] (P : Matrix n n ℝ) (c : n → ℝ) : Set (n → ℝ) :=
   {x | (x - c) ⬝ᵥ (P *ᵥ (x - c)) ≤ 1}
 lemma ellipsoidKeepOut_def {n : Type*} [Fintype n] (P : Matrix n n ℝ) (c : n → ℝ) :
-    ellipsoidKeepOut P c = {x | (x - c) ⬝ᵥ (P *ᵥ (x - c)) ≤ 1} := rfl
+    ellipsoidKeepOut P c = {x | (x - c) ⬝ᵥ (P *ᵥ (x - c)) ≤ 1} := by rfl
 @[simp, grind =] lemma mem_ellipsoidKeepOut_iff {n : Type*} [Fintype n] {P : Matrix n n ℝ}
     {c x : n → ℝ} : x ∈ ellipsoidKeepOut P c ↔ (x - c) ⬝ᵥ (P *ᵥ (x - c)) ≤ 1 := Iff.rfl
 
@@ -1002,7 +1003,7 @@ theorem ellipsoid_keepOut_fin3_witness :
 /-- Impulsive minimum impulse-bit (`MIB`) admissibility predicate (`eq:impulse`). -/
 def isImpulseAdmissible (Δv dvMin dvMax : ℝ) : Prop := Δv = 0 ∨ (dvMin ≤ Δv ∧ Δv ≤ dvMax)
 lemma isImpulseAdmissible_def :
-    isImpulseAdmissible = fun Δv dvMin dvMax ↦ Δv = 0 ∨ (dvMin ≤ Δv ∧ Δv ≤ dvMax) := rfl
+    isImpulseAdmissible = fun Δv dvMin dvMax ↦ Δv = 0 ∨ (dvMin ≤ Δv ∧ Δv ≤ dvMax) := by rfl
 @[simp, grind =] lemma isImpulseAdmissible_iff {Δv dvMin dvMax : ℝ} :
     isImpulseAdmissible Δv dvMin dvMax ↔ Δv = 0 ∨ (dvMin ≤ Δv ∧ Δv ≤ dvMax) := Iff.rfl
 
@@ -1010,7 +1011,7 @@ lemma isImpulseAdmissible_def :
 def isImpulseMilp (Δv dvMin dvMax ζ : ℝ) : Prop :=
   Optimization.IsBinary ζ ∧ Δv ≤ ζ * dvMax ∧ ζ * dvMin ≤ Δv
 lemma isImpulseMilp_def : isImpulseMilp =
-    fun Δv dvMin dvMax ζ ↦ Optimization.IsBinary ζ ∧ Δv ≤ ζ * dvMax ∧ ζ * dvMin ≤ Δv := rfl
+    fun Δv dvMin dvMax ζ ↦ Optimization.IsBinary ζ ∧ Δv ≤ ζ * dvMax ∧ ζ * dvMin ≤ Δv := by rfl
 @[simp, grind =] lemma isImpulseMilp_iff {Δv dvMin dvMax ζ : ℝ} :
     isImpulseMilp Δv dvMin dvMax ζ ↔
       Optimization.IsBinary ζ ∧ Δv ≤ ζ * dvMax ∧ ζ * dvMin ≤ Δv := Iff.rfl
@@ -1018,7 +1019,7 @@ lemma isImpulseMilp_def : isImpulseMilp =
 /-- Continuous polynomial (`NLP`) encoding of `Dynamics.isImpulseAdmissible`. -/
 def isImpulseNlp (Δv dvMin dvMax : ℝ) : Prop := 0 ≤ Δv * (Δv - dvMin) ∧ 0 ≤ Δv ∧ Δv ≤ dvMax
 lemma isImpulseNlp_def :
-    isImpulseNlp = fun Δv dvMin dvMax ↦ 0 ≤ Δv * (Δv - dvMin) ∧ 0 ≤ Δv ∧ Δv ≤ dvMax := rfl
+    isImpulseNlp = fun Δv dvMin dvMax ↦ 0 ≤ Δv * (Δv - dvMin) ∧ 0 ≤ Δv ∧ Δv ≤ dvMax := by rfl
 @[simp, grind =] lemma isImpulseNlp_iff {Δv dvMin dvMax : ℝ} :
     isImpulseNlp Δv dvMin dvMax ↔ 0 ≤ Δv * (Δv - dvMin) ∧ 0 ≤ Δv ∧ Δv ≤ dvMax := Iff.rfl
 
@@ -1110,7 +1111,7 @@ lemma isSmallBodyFeasible_def : IsSmallBodyFeasible =
         HasDerivAt m (-(α * ‖T t‖)) t) ∧
       (∀ t ∈ Icc 0 tf, T t ∈ thrustAnnulus (EuclideanSpace ℝ (Fin 3)) ρMin ρMax) ∧
       (∀ t ∈ Icc 0 tf, ‖r t - rf‖ * Real.cos γGs ≤ inner ℝ (r t - rf) n) ∧
-      m 0 = m₀ ∧ r 0 = r₀ ∧ v 0 = v₀ ∧ r tf = rf ∧ v tf = 0 := rfl
+      m 0 = m₀ ∧ r 0 = r₀ ∧ v 0 = v₀ ∧ r tf = rf ∧ v tf = 0 := by rfl
 @[simp, grind =] lemma isSmallBodyFeasible_iff {ω : EuclideanSpace ℝ (Fin 3)}
     {g : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)}
     {α ρMin ρMax γGs m₀ tf : ℝ} {r₀ v₀ rf n : EuclideanSpace ℝ (Fin 3)}
@@ -1191,9 +1192,9 @@ theorem inertial_newtonian_iff_rotating_frame {R : ℝ → Matrix (Fin 3) (Fin 3
 noncomputable def axisAngleRotationCurve (Ω : ℝ) (u : Fin 3 → ℝ) (t : ℝ) :
     Matrix (Fin 3) (Fin 3) ℝ := Quaternion.rotMatrix (Quaternion.axisAngle (Ω * t) u)
 lemma axisAngleRotationCurve_def : axisAngleRotationCurve =
-    fun Ω u t ↦ Quaternion.rotMatrix (Quaternion.axisAngle (Ω * t) u) := rfl
+    fun Ω u t ↦ Quaternion.rotMatrix (Quaternion.axisAngle (Ω * t) u) := by rfl
 @[simp, grind =] lemma axisAngleRotationCurve_apply (Ω : ℝ) (u : Fin 3 → ℝ) (t : ℝ) :
-    axisAngleRotationCurve Ω u t = Quaternion.rotMatrix (Quaternion.axisAngle (Ω * t) u) := rfl
+    axisAngleRotationCurve Ω u t = Quaternion.rotMatrix (Quaternion.axisAngle (Ω * t) u) := by rfl
 
 /-- For a unit axis `u` (`u ⬝ᵥ u = 1`), `Dynamics.axisAngleRotationCurve Ω u t` lies in `SO(3)`.
 -/
@@ -1254,7 +1255,7 @@ theorem rotatingFrame_coriolis_witness :
   have hR_deriv : ∀ t : ℝ, HasDerivAt R (R t * TauCeti.crossProductMatrix ℝ ω) t := fun t ↦ by
     simpa [R, one_smul] using hasDerivAt_axisAngleRotationCurve hu 1 t
   have hrB_eq : ∀ t : ℝ, R t *ᵥ rB t = ![1, 0, 0] := fun t ↦ by
-    dsimp only [R, axisAngleRotationCurve_def, rB]
+    dsimp only [R, rB]; rw [axisAngleRotationCurve_apply]
     rw [one_mul, Quaternion.rotMatrix_axisAngle_mulVec hu t ![Real.cos t, -Real.sin t, 0]]
     ext i; match i with
     | 0 => simp [ω, dotProduct, Fin.sum_univ_three, cross_apply]

@@ -45,7 +45,7 @@ for arc spaces of determinantal varieties:
 ## Source correspondence
 
 - Andrew R. Linshaw and Bailin Song, *Standard monomials and invariant theory for arc spaces I:
-  general linear group*, `arXiv:2108.06864v1` (`main.tex`):
+  general linear group*, `arXiv:2108.06864v4` (`main.tex`):
   - Subsections 2.4, 2.5, and Section 5 (`lemma:order1`, `lemma:order2`): `elemFiberFinset`,
     `minorSeqFinsetLe`, `monWordFinset`, `monWord_le_perm`, `mergeSort_lt_take_pred`,
     `monWord_insert_lt`, `monWord_insert_le`.

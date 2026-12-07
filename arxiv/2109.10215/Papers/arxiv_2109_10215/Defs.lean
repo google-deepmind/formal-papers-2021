@@ -839,7 +839,7 @@ theorem pointwiseInfidelity_eq_one_sub_densityProb (n : ℕ)
     (C : QuantumChannel (ZMod (2 ^ n)) (ZMod (2 ^ n))) (k : ZMod (2 ^ n)) :
     pointwiseInfidelity n C k =
       1 - POVM.basis.densityProb (C (pureState (fourierBasis n k))) k := by
-  rw [pointwiseInfidelity_eq_one_sub_diag, POVM.densityProb_basis]
+  rw [pointwiseInfidelity_eq_one_sub_diag n C k, POVM.densityProb_basis]
 
 /-- Pointwise infidelity lies in `[0, 1]`. -/
 theorem pointwiseInfidelity_nonneg (n : ℕ)
@@ -872,8 +872,8 @@ noncomputable def avgInfidelity (n : ℕ)
 /-- Sum representation of `avgInfidelity n C`. -/
 theorem avgInfidelity_eq_avg_pointwise (n : ℕ)
     (C : QuantumChannel (ZMod (2 ^ n)) (ZMod (2 ^ n))) :
-    avgInfidelity n C = ((2 ^ n : ℕ) : ℝ)⁻¹ * ∑ k : ZMod (2 ^ n), pointwiseInfidelity n C k := by
-  rfl
+    avgInfidelity n C = ((2 ^ n : ℕ) : ℝ)⁻¹ * ∑ k : ZMod (2 ^ n), pointwiseInfidelity n C k :=
+  by rfl
 
 /-- Average success probability `1 - η` equals the uniform average of computational-basis
 probabilities `POVM.basis.densityProb (C(|k̂⟩⟨k̂|)) k`. -/

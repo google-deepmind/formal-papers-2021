@@ -1,5 +1,7 @@
 # The Complexity of Dependency Detection and Discovery in Relational Databases
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *The Complexity of Dependency Detection and Discovery in Relational Databases* by Thomas Bläsius, Tobias Friedrich, and Martin Schirneck (`arXiv:2103.13331`, DOI: https://doi.org/10.1016/j.tcs.2021.11.020), verified under standard Lean axioms.
 
 ## Source & Attribution

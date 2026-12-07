@@ -21,7 +21,7 @@ import Mathlib.SetTheory.Cardinal.Regular
 # Remark 4 and Refutation of Theorem 1 `(iii) ⇒ (i)` / `(ii) ⇒ (i)`
 
 This module formalizes Remark 4 from Section 2 of Igor Protasov, *Selectors of discrete coarse
-spaces* (`arXiv:2101.07199v1`), and proves under standard Lean axioms a refutation of Theorem 1
+spaces* (`arXiv:2101.07199v3`), and proves under standard Lean axioms a refutation of Theorem 1
 `(iii) ⇒ (i)` and `(ii) ⇒ (i)` as well as the explicit selector formula proposed on `ℤ`.
 
 ## Main declarations
@@ -51,7 +51,7 @@ spaces* (`arXiv:2101.07199v1`), and proves under standard Lean axioms a refutati
 
 ## Source correspondence
 
-- `main.tex` (arXiv:2101.07199v1):
+- `main.tex` (arXiv:2101.07199v3):
   - Remark 4 (`main.tex:378-388`): `Remark4Space`, `remark4_not_hasLinearlyOrderedBase`.
   - Theorem 1 (`main.tex:199-214, 322-340`): refuted implications `(iii) ⇒ (i)` and `(ii) ⇒ (i)`,
     and failure of macro-uniformity of the selector formula on `ℤ`.

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amrita Ghosh, Barbara Niethammer, Juan J.
    L. Velazquez, "Revisiting Shikhmurzaev's approach to the contact line problem",
-   arXiv:2112.12406 (v1), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
+   arXiv:2112.12406 (v4), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -28,11 +28,11 @@ import Mathlib.Tactic.Ring
 # Section 2.4 Summary System, §2.1–§2.3 Synthesis, and 3D-to-2D Planar Bridge
 
 This capstone module formalizes Section 2.4 of Ghosh, Niethammer, and Velázquez
-(`arXiv:2112.12406v1`, equations `(2.92)`–`(2.95c)`), synthesizes the isothermal moving
+(`arXiv:2112.12406v4`, equations `(2.92)`–`(2.95c)`), synthesizes the isothermal moving
 contact-line system directly from Sections 2.1–2.3 and the three-dimensional elliptic isothermal
-limit (`Papers.arxiv-2112.12406.IsothermalLimit`), establishes the exact planar
+limit (`Papers.arxiv_2112_12406.IsothermalLimit`), establishes the exact planar
 translation-invariant 3D-to-2D embedding connecting `(2.92)`–`(2.95c)` to the thin-film scaling of
-Section 3.1 (`Papers.arxiv-2112.12406.ThinFilmScaling` and `ThinFilmAsymptotics`), and proves joint
+Section 3.1 (`Papers.arxiv_2112_12406.ThinFilmScaling` and `ThinFilmAsymptotics`), and proves joint
 non-vacuity on curved spherical-patch and 3D ball–shell domains under standard Lean axioms.
 
 ## Main declarations
@@ -66,11 +66,10 @@ non-vacuity on curved spherical-patch and 3D ball–shell domains under standard
 
 ## Source correspondence
 
-* `new.tex`, Section 2.4 (lines 954–999), equations `(2.92)`, `(2.93a)`–`(2.93g)`
-  (`\label{2}`–`\label{8}`), `(2.94a)`–`(2.94f)` (`\label{9}`,
-  `\label{12}`–`\label{16}`), and `(2.95a)`–`(2.95c)` (`\label{17}`–`\label{18.1}`).
-* `new.tex`, Section 3.1 (lines 1009–1040) and Section 3.1.1
-  (lines 1091–1228): reduction from the three-dimensional isothermal system `(2.92)`–`(2.95c)` to
+* `Revision_new.tex`, Section 2.4 (lines 962–1007), equations `(2.92)`, `(2.93a)`–`(2.93g)`,
+  `(2.94a)`–`(2.94f)`, and `(2.95a)`–`(2.95c)`.
+* `Revision_new.tex`, Section 3.1 (lines 1014–1048) and Section 3.1.1
+  (lines 1099–1235): reduction from the three-dimensional isothermal system `(2.92)`–`(2.95c)` to
   two-dimensional planar thin-film coordinates.
 
 ## Formalization Notes
@@ -92,20 +91,20 @@ namespace Papers.arxiv_2112_12406
 section SummaryDefinitions
 
 /-- Dynamic viscosity `μ = b^L / (2 T₀)` defined at uniform positive temperature `T₀` (`(2.92)`,
-line 955). -/
+line 963). -/
 def isothermalDynamicViscosity (bL T0 : ℝ) : ℝ := bL / (2 * T0)
 theorem isothermalDynamicViscosity_def (bL T0 : ℝ) :
     isothermalDynamicViscosity bL T0 = bL / (2 * T0) := by rfl
 @[simp, grind =] theorem isothermalDynamicViscosity_apply (bL T0 : ℝ) :
     isothermalDynamicViscosity bL T0 = bL / (2 * T0) := by rfl
 
-/-- Rescaled isothermal friction/slip coefficient `β_i' = β_i / T₀` (line 955). -/
+/-- Rescaled isothermal friction/slip coefficient `β_i' = β_i / T₀` (line 963). -/
 def isothermalSlipCoeff (β T0 : ℝ) : ℝ := β / T0
 theorem isothermalSlipCoeff_def (β T0 : ℝ) : isothermalSlipCoeff β T0 = β / T0 := by rfl
 @[simp, grind =] theorem isothermalSlipCoeff_apply (β T0 : ℝ) :
     isothermalSlipCoeff β T0 = β / T0 := by rfl
 
-/-- Rescaled isothermal surface mobility `α_i' = α_i * T₀` (line 955). -/
+/-- Rescaled isothermal surface mobility `α_i' = α_i * T₀` (line 963). -/
 def isothermalSurfaceMobility (α T0 : ℝ) : ℝ := α * T0
 theorem isothermalSurfaceMobility_def (α T0 : ℝ) :
     isothermalSurfaceMobility α T0 = α * T0 := by rfl
@@ -120,7 +119,7 @@ theorem isothermalSurfaceMobility_mul_slipCoeff {α β T0 : ℝ} (hT0 : T0 ≠ 0
     isothermalSurfaceMobility α T0 * isothermalSlipCoeff β T0 = α * β := by
   rw [isothermalSurfaceMobility_def, isothermalSlipCoeff_def]; field_simp [hT0]
 
-/-- **Section 2.4 Bulk Liquid Equations (`(2.92)`, line 962)**:
+/-- **Section 2.4 Bulk Liquid Equations (`(2.92)`, line 969)**:
 `div v^L = 0` and `ρ^L (∂_t v^L + (v^L · ∇_x) v^L) = μ Δv^L - ∇_x p^L`. -/
 def IsShikhmurzaevBulkSummary (ρL μ : ℝ) (dtvL : Fin 3 → ℝ)
     (vL : (Fin 3 → ℝ) → (Fin 3 → ℝ)) (pL : (Fin 3 → ℝ) → ℝ) (x : Fin 3 → ℝ) : Prop :=
@@ -144,8 +143,8 @@ variable (nField1 : (Fin 3 → ℝ) → (Fin 3 → ℝ))
   (Vn dtSigmaρs1 vLn ρL pG pL μ τ1 α1' β1' γ1 ρ1e ρs10 : ℝ)
   (ρs1 ps1 : (Fin 3 → ℝ) → ℝ) (vs1 vL : (Fin 3 → ℝ) → (Fin 3 → ℝ)) (x : Fin 3 → ℝ)
 
-/-- **Section 2.4 Liquid–Gas Interface System (`(2.93a)`–`(2.93g)`, `\label{2}`–`\label{8}`,
-lines 968–977)** along `Σ₁` at `x`. -/
+/-- **Section 2.4 Liquid–Gas Interface System (`(2.93a)`–`(2.93g)`, lines 975–986)** along `Σ₁`
+at `x`. -/
 def IsShikhmurzaevLiquidGasSummary : Prop :=
   Vn = dotProduct (vs1 x) (nField1 x) ∧
     dtSigmaρs1 +
@@ -202,8 +201,8 @@ variable (nField2 : (Fin 3 → ℝ) → (Fin 3 → ℝ))
   (ρs2 ps2 : (Fin 3 → ℝ) → ℝ) (vs2 vL : (Fin 3 → ℝ) → (Fin 3 → ℝ))
   (vS x : Fin 3 → ℝ)
 
-/-- **Section 2.4 Liquid–Solid Interface System (`(2.94a)`–`(2.94f)`,
-`\label{12}`–`\label{16}`, lines 983–988)** along `Σ₂` at `x`. -/
+/-- **Section 2.4 Liquid–Solid Interface System (`(2.94a)`–`(2.94f)`, lines 990–998)**
+along `Σ₂` at `x`. -/
 def IsShikhmurzaevLiquidSolidSummary : Prop :=
   dtSigmaρs2 +
       vecSurfaceDiv (nField2 x) (fun y ↦ ρs2 y • tangentialComp (vs2 y) (nField2 y)) x +
@@ -254,8 +253,8 @@ theorem isShikhmurzaevLiquidSolidSummary_def :
       ps2 x = barotropicSurfacePressure γ2 ρs20 (ρs2 x) := Iff.rfl
 end LiquidSolidSummaryDef
 
-/-- **Section 2.4 Triple-Junction Equations (`(2.95a)`–`(2.95c)`, `\label{17}`–`\label{18.1}`,
-lines 995–997)** along the contact line `C`. -/
+/-- **Section 2.4 Triple-Junction Equations (`(2.95a)`–`(2.95c)`, lines 1002–1007)** along the
+contact line `C`. -/
 def IsShikhmurzaevTripleJunctionSummary (ρs ps : Fin 3 → ℝ) (vτ : Fin 3 → Fin 3 → ℝ)
     (vc : Fin 3 → ℝ) (ν : Fin 3 → Fin 3 → ℝ) (θ m1 m2 ρ1e ρ2e : ℝ) : Prop :=
   (ρs 0 * dotProduct (vτ 0 - vc) (ν 0) + ρs 1 * dotProduct (vτ 1 - vc) (ν 1) = 0) ∧
@@ -474,12 +473,12 @@ theorem shikhmurzaev_isothermal_summary_of_constitutive
     (hGS_bc : ∀ x ∈ frontier ΩS \ Sigma2,
       ⟪gradient TS x, TauCeti.PDE.boundaryOutwardUnitNormal ΩS x⟫_ℝ = 0)
     {xL x1 x2 : Fin 3 → ℝ}
-    (hxL : toEuclidean3 xL ∈ ΩL) (hx1 : toEuclidean3 x1 ∈ ΩL) (hx2 : toEuclidean3 x2 ∈ ΩL)
+    (hxL : toEuclidean3 xL ∈ interior ΩL) (hx1 : toEuclidean3 x1 ∈ ΩL) (hx2 : toEuclidean3 x2 ∈ ΩL)
     {ρL bL : ℝ} {dtvL : Fin 3 → ℝ} {vL : (Fin 3 → ℝ) → (Fin 3 → ℝ)} {pL : (Fin 3 → ℝ) → ℝ}
     (hpL_diff : DifferentiableAt ℝ pL xL) (hvL_c2 : ContDiffAt ℝ 2 vL xL)
     (hdiv : ∀ᶠ y in 𝓝 xL, ambientDivVec vL y = 0)
     (hmom_L : bulkMomentumResidual ρL dtvL vL
-      (fun y ↦ liquidNewtonianStress (pL y) bL (TL (toEuclidean3 xL)) vL y) xL = 0)
+      (fun y ↦ liquidNewtonianStress (pL y) bL (TL (toEuclidean3 y)) vL y) xL = 0)
     {nField1 vs1 : (Fin 3 → ℝ) → (Fin 3 → ℝ)} {ρs1 ps1 μs1 : (Fin 3 → ℝ) → ℝ}
     {Vn dtSigmaρs1 vLn1 pG pL1 k1 m1 α1 β1 γ1 ρ1e ρs10 μ1e μL1 : ℝ}
     {vGx : Fin 3 → ℝ} {SL1 : Matrix (Fin 3) (Fin 3) ℝ}
@@ -563,16 +562,41 @@ theorem shikhmurzaev_isothermal_summary_of_constitutive
   obtain ⟨T0, hT0, hTL_const, hTS_const⟩ := isothermal_transmission_eq_const hΩL hΩS hconnL hconnS
     hSigma2_meas hSigma2_ne hSigma2_subL hSigma2_subS hn_opp hWL hΩL_sub hWS hΩS_sub hTL_cd hTS_cd
     hTL_pos hTS_pos haL haS hL_harm hS_harm hT_cont hflux_cont hLG_bc hGS_bc
-  have hTL_xL : TL (toEuclidean3 xL) = T0 := hTL_const _ hxL
+  have hTL_nhd : ∀ᶠ y in 𝓝 xL, TL (toEuclidean3 y) = T0 := by
+    have hcont : Continuous (fun y : Fin 3 → ℝ ↦ toEuclidean3 y) :=
+      (EuclideanSpace.equiv (Fin 3) ℝ).symm.continuous
+    have hmem : {y : Fin 3 → ℝ | toEuclidean3 y ∈ interior ΩL} ∈ 𝓝 xL :=
+      (isOpen_interior.preimage hcont).mem_nhds hxL
+    filter_upwards [hmem] with y hy
+    exact hTL_const _ (interior_subset hy)
+  have hmom_L' : bulkMomentumResidual ρL dtvL vL
+      (fun y ↦ liquidNewtonianStress (pL y) bL T0 vL y) xL = 0 := by
+    rw [bulkMomentumResidual_def] at hmom_L ⊢
+    ext i
+    have hdiv_eq : ambientDivTensor
+        (fun y ↦ bulkMomentumFlux ρL (vL y)
+          (liquidNewtonianStress (pL y) bL (TL (toEuclidean3 y)) vL y)) xL i =
+        ambientDivTensor
+          (fun y ↦ bulkMomentumFlux ρL (vL y) (liquidNewtonianStress (pL y) bL T0 vL y)) xL i := by
+      simp only [ambientDivTensor_apply]
+      refine Finset.sum_congr rfl fun j _ ↦ ?_
+      have hev : (fun y ↦ bulkMomentumFlux ρL (vL y)
+            (liquidNewtonianStress (pL y) bL (TL (toEuclidean3 y)) vL y) i j) =ᶠ[𝓝 xL]
+          fun y ↦ bulkMomentumFlux ρL (vL y) (liquidNewtonianStress (pL y) bL T0 vL y) i j := by
+        filter_upwards [hTL_nhd] with y hy; rw [hy]
+      rw [hev.fderiv_eq]
+    have hmi := congrFun hmom_L i
+    simp only [Pi.add_apply] at hmi ⊢
+    rw [← hdiv_eq]
+    exact hmi
   have hTL_x1 : TL (toEuclidean3 x1) = T0 := hTL_const _ hx1
   have hTL_x2 : TL (toEuclidean3 x2) = T0 := hTL_const _ hx2
   have hTL_xc : TL (toEuclidean3 xc) = T0 := hTL_const _ hxc
-  rw [hTL_xL] at hmom_L
   rw [hTL_x1] at hmass1_ons hSL1 hslip1 hvel1
   rw [hTL_x2] at hmass2_ons hSL2 hslip2 hvel2
   rw [hTL_xc] at hJss_cl heuler_cl
   exact ⟨T0, hT0, hTL_const, hTS_const,
-    shikhmurzaevBulkSummary_of_constitutive hT0.ne' hpL_diff hvL_c2 hdiv hmom_L,
+    shikhmurzaevBulkSummary_of_constitutive hT0.ne' hpL_diff hvL_c2 hdiv hmom_L',
     shikhmurzaevLiquidGasSummary_of_constitutive hn1_unit hn1_diff hps1_diff hT0.ne' hVn
       hmass1_res hmass1_ons hneg_hydro1 heq_chem1 hlin_chem1 hcap1 hSL1 hslip1 hvel1 hbaro1,
     shikhmurzaevLiquidSolidSummary_of_constitutive hn2_unit hn2_diff hps2_diff hT0.ne'
@@ -959,16 +983,16 @@ theorem planar_summary_to_smallSlipThinFilm
       hBar uBar vBar pBar us1Bar vs1Bar us2Bar vs2Bar ζ1Bar ζ2Bar Λ1Bar Λ2Bar tBar)
     (hus1_diff : ∀ xBar ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar),
       DifferentiableAt ℝ (fun x' ↦ us1Bar x' tBar) xBar)
-    (hζ1_diff : ∀ xBar ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar),
-      DifferentiableAt ℝ (fun x' ↦ ζ1Bar x' tBar) xBar)
     (hus2_diff : ∀ xBar ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar),
       DifferentiableAt ℝ (fun x' ↦ us2Bar x' tBar) xBar)
-    (hζ2_diff : ∀ xBar ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar),
-      DifferentiableAt ℝ (fun x' ↦ ζ2Bar x' tBar) xBar)
+    (hΛ_lt : Λ1Bar tBar < Λ2Bar tBar)
     (hh_pos : ∀ x ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar), 0 < hBar x tBar)
-    (hh_cont : ∀ x ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar), ContinuousAt (fun x' ↦ hBar x' tBar) x)
-    (hh_diff : ∀ x ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar),
-      DifferentiableAt ℝ (fun x' ↦ hBar x' tBar) x)
+    (hh_c4 : ∀ x ∈ Set.Icc (Λ1Bar tBar) (Λ2Bar tBar), ContDiffAt ℝ 4 (fun x' ↦ hBar x' tBar) x)
+    (hζ1_c2 : ∀ x ∈ Set.Icc (Λ1Bar tBar) (Λ2Bar tBar), ContDiffAt ℝ 2 (fun x' ↦ ζ1Bar x' tBar) x)
+    (hζ2_c2 : ∀ x ∈ Set.Icc (Λ1Bar tBar) (Λ2Bar tBar), ContDiffAt ℝ 2 (fun x' ↦ ζ2Bar x' tBar) x)
+    (hus1_cont : ContinuousOn (fun x' ↦ us1Bar x' tBar) (Set.Icc (Λ1Bar tBar) (Λ2Bar tBar)))
+    (hus2_cont : ContinuousOn (fun x' ↦ us2Bar x' tBar) (Set.Icc (Λ1Bar tBar) (Λ2Bar tBar)))
+    (hdt_cont : ContinuousOn (fun x' ↦ dt1 hBar x' tBar) (Set.Icc (Λ1Bar tBar) (Λ2Bar tBar)))
     (hp_diff : ∀ x ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar), ∀ y ∈ Set.Icc 0 (hBar x tBar),
       DifferentiableAt ℝ (fun y' ↦ pBar x y' tBar) y)
     (hu_c1 : ∀ x ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar), ∀ y ∈ Set.Icc 0 (hBar x tBar),
@@ -979,26 +1003,12 @@ theorem planar_summary_to_smallSlipThinFilm
       ContinuousOn (fun y ↦ vBar x y tBar) (Set.Icc 0 (hBar x tBar)))
     (hv_diff : ∀ x ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar), ∀ y ∈ Set.Ioo 0 (hBar x tBar),
       DifferentiableAt ℝ (fun y' ↦ vBar x y' tBar) y)
-    (hspeed1 : deriv Λ1Bar tBar = (1 / β₀) *
-      (hBar (Λ1Bar tBar) tBar * dx3 hBar (Λ1Bar tBar) tBar - dx1 ζ1Bar (Λ1Bar tBar) tBar -
-        (a₀ / 2) * dx1 ζ2Bar (Λ1Bar tBar) tBar))
-    (hspeed2 : deriv Λ2Bar tBar = (1 / β₀) *
-      (hBar (Λ2Bar tBar) tBar * dx3 hBar (Λ2Bar tBar) tBar - dx1 ζ1Bar (Λ2Bar tBar) tBar -
-        (a₀ / 2) * dx1 ζ2Bar (Λ2Bar tBar) tBar))
-    (hus1_bd1 : us1Bar (Λ1Bar tBar) tBar - poiseuilleMarangoniVel (hBar (Λ1Bar tBar) tBar)
-      (dx3 hBar (Λ1Bar tBar) tBar) (dx1 ζ1Bar (Λ1Bar tBar) tBar)
-      (dx1 ζ2Bar (Λ1Bar tBar) tBar) a₀ β₀ (hBar (Λ1Bar tBar) tBar) =
-      -d1₀ * dx1 ζ1Bar (Λ1Bar tBar) tBar)
-    (hus2_bd1 : us2Bar (Λ1Bar tBar) tBar = (1 / 2) * poiseuilleMarangoniVel
-      (hBar (Λ1Bar tBar) tBar) (dx3 hBar (Λ1Bar tBar) tBar) (dx1 ζ1Bar (Λ1Bar tBar) tBar)
-      (dx1 ζ2Bar (Λ1Bar tBar) tBar) a₀ β₀ 0 - d2₀ * dx1 ζ2Bar (Λ1Bar tBar) tBar)
-    (hus1_bd2 : us1Bar (Λ2Bar tBar) tBar - poiseuilleMarangoniVel (hBar (Λ2Bar tBar) tBar)
-      (dx3 hBar (Λ2Bar tBar) tBar) (dx1 ζ1Bar (Λ2Bar tBar) tBar)
-      (dx1 ζ2Bar (Λ2Bar tBar) tBar) a₀ β₀ (hBar (Λ2Bar tBar) tBar) =
-      -d1₀ * dx1 ζ1Bar (Λ2Bar tBar) tBar)
-    (hus2_bd2 : us2Bar (Λ2Bar tBar) tBar = (1 / 2) * poiseuilleMarangoniVel
-      (hBar (Λ2Bar tBar) tBar) (dx3 hBar (Λ2Bar tBar) tBar) (dx1 ζ1Bar (Λ2Bar tBar) tBar)
-      (dx1 ζ2Bar (Λ2Bar tBar) tBar) a₀ β₀ 0 - d2₀ * dx1 ζ2Bar (Λ2Bar tBar) tBar) :
+    (hhΛ1_zero : ∀ᶠ t' in nhds tBar, hBar (Λ1Bar t') t' = 0)
+    (hhΛ2_zero : ∀ᶠ t' in nhds tBar, hBar (Λ2Bar t') t' = 0)
+    (hh_st1 : DifferentiableAt ℝ (Function.uncurry hBar) (Λ1Bar tBar, tBar))
+    (hh_st2 : DifferentiableAt ℝ (Function.uncurry hBar) (Λ2Bar tBar, tBar))
+    (hΛ1_diff : DifferentiableAt ℝ Λ1Bar tBar) (hΛ2_diff : DifferentiableAt ℝ Λ2Bar tBar)
+    (hslope1 : dx1 hBar (Λ1Bar tBar) tBar ≠ 0) (hslope2 : dx1 hBar (Λ2Bar tBar) tBar ≠ 0) :
     (∀ x ∈ Set.Ioo (Λ1Bar tBar) (Λ2Bar tBar), ∀ y ∈ Set.Icc 0 (hBar x tBar),
       pBar x y tBar = -dx2 hBar x tBar ∧
       uBar x y tBar = poiseuilleMarangoniVel (hBar x tBar) (dx3 hBar x tBar)
@@ -1011,8 +1021,9 @@ theorem planar_summary_to_smallSlipThinFilm
       (thinFilmC2 a₀ β₀ d2₀) (Λ2Bar tBar) tBar :=
   rescaledLubrication_to_smallSlipThinFilm hβ_ne hlam1_ne hg hρ2e_ne hlam2_eq hq hσ1e hbal hRe hpG
     hlam1 hlam2 hd1 hd2 ha hb hβ hρ1e hρ2e hrho1 hrho2 hrhoTJ hbulk1 hbulk2 hasymp
-    hus1_diff hζ1_diff hus2_diff hζ2_diff hh_pos hh_cont hh_diff hp_diff hu_c1 hu_y2 hv_cont
-    hv_diff hspeed1 hspeed2 hus1_bd1 hus2_bd1 hus1_bd2 hus2_bd2
+    hus1_diff hus2_diff hΛ_lt hh_pos hh_c4 hζ1_c2 hζ2_c2 hus1_cont hus2_cont hdt_cont
+    hp_diff hu_c1 hu_y2 hv_cont hv_diff hhΛ1_zero hhΛ2_zero hh_st1 hh_st2 hΛ1_diff hΛ2_diff
+    hslope1 hslope2
 
 end PlanarBridge
 

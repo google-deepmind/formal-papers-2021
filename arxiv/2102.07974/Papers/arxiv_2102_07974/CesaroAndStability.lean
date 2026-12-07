@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jakub Bielawski, Thiparat Chotibut,
    Fryderyk Falniowski, Grzegorz Kosiorowski, Michał Misiurewicz, Georgios Piliouras,
-   "Follow-the-Regularized-Leader Routes to Chaos in Routing Games", arXiv:2102.07974 (v1),
+   "Follow-the-Regularized-Leader Routes to Chaos in Routing Games", arXiv:2102.07974 (v2),
    https://arxiv.org/abs/2102.07974. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 This module formalizes Section 4 and Section 6.1 of *Follow-the-Regularized-Leader Routes to Chaos
 in Routing Games* (Bielawski, Chotibut, Falniowski, Kosiorowski, Misiurewicz, and Piliouras,
-arXiv:2102.07974v1), under standard Lean axioms: the Cesàro time-average convergence of
+arXiv:2102.07974v2), under standard Lean axioms: the Cesàro time-average convergence of
 Follow-the-Regularized-Leader (FoReL) trajectories to the unique Nash equilibrium, the
 periodic-orbit and invariant-measure center-of-mass corollaries, and the global asymptotic stability
 characterization under negative third derivative $\Psi''' < 0$.

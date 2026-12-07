@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maria-Florina Balcan, Siddharth Prasad,
    Tuomas Sandholm, Ellen Vitercik, "Improved Sample Complexity Bounds for Branch-and-Cut",
-   arXiv:2111.11207 (v1), https://arxiv.org/abs/2111.11207. Original paper copyright (c) 2021
+   arXiv:2111.11207 (v2), https://arxiv.org/abs/2111.11207. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 
 Formalization under standard Lean axioms of all Section 4 pseudo-dimension and distribution-free
 sample-complexity guarantees (lines 194–226 and 346–353) of Balcan, Prasad, Sandholm, and
-Vitercik, *Improved Sample Complexity Bounds for Branch-and-Cut* (`arXiv:2111.11207v1`), unifying
+Vitercik, *Improved Sample Complexity Bounds for Branch-and-Cut* (`arXiv:2111.11207v2`), unifying
 the general tree-search learning guarantees of `SampleComplexityBounds.lean` with the integer
 programming branching and cutting-plane engines of `BranchCut.lean` and `CuttingPlanes.lean`:
 

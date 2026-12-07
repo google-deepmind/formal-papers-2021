@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hanna Okrasińska-Płociniczak, Łukasz
    Płociniczak, "Second order scheme for self-similar solutions of a time-fractional porous
-   medium equation on the half-line", arXiv:2106.05138v1, https://arxiv.org/abs/2106.05138, DOI:
+   medium equation on the half-line", arXiv:2106.05138v2, https://arxiv.org/abs/2106.05138, DOI:
    https://doi.org/10.1016/j.amc.2022.127033. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -25,7 +25,7 @@ Formalizes the time-fractional porous medium PDE, self-similar scaling exponents
 conditions (Dirichlet, Neumann, and Robin), Erdélyi–Kober fractional integral operator, $G_\alpha$
 integral operator with regularity/growth bounds and shifted-variable form, Riemann–Liouville
 self-similar time-derivative reduction, and wetting-front boundary parameter equivalences from
-Sections 1–2 of Okrasińska-Płociniczak and Płociniczak (`arXiv:2106.05138v1`).
+Sections 1–2 of Okrasińska-Płociniczak and Płociniczak (`arXiv:2106.05138v2`).
 
 ## Main declarations
 
@@ -64,7 +64,7 @@ Sections 1–2 of Okrasińska-Płociniczak and Płociniczak (`arXiv:2106.05138v1
 
 ## Source correspondence
 
-* `arXiv:2106.05138v1` (`main3.tex`, Sections 1–2):
+* `arXiv:2106.05138v2` (`main3.tex`, Sections 1–2):
   - `\label{eqn:DiffEqPDE}`–`\label{eqn:CondPDE}`: `IsFractionalPmeSolAt`,
     `VanishingFarFieldAndIC`.
   - `\label{eqn:SelfSimialarVars}`–`\label{eqn:SelfSimilarEq}`, `\label{tab:AB}`:

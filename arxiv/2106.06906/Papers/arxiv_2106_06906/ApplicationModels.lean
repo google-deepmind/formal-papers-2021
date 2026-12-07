@@ -10,12 +10,14 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2106_06906.ColoredNoiseAugmentation
-public import Papers.arxiv_2106_06906.MultiRateLifting
-public import Papers.arxiv_2106_06906.SingleStepPrecision
 public import Papers.arxiv_2106_06906.SteadyStateFilter
 public import PaperLib.Optimization.Control.DiscreteLyapunov.Basic
+public import PaperLib.Probability.Filtering.KalmanRecursion
+public import Mathlib.Data.Matrix.ColumnRowPartitioned
 
+import Papers.arxiv_2106_06906.ColoredNoiseAugmentation
+import Papers.arxiv_2106_06906.MultiRateLifting
+import Papers.arxiv_2106_06906.SingleStepPrecision
 import PaperLib.Optimization.Control.DiscreteLyapunov.Detectable
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -70,15 +72,15 @@ Estimation Error* (arXiv:2106.06906v1).
 
 ## Source correspondence
 
-- `\label{sec:model}`, `\label{dynamics}`: longitudinal aircraft state-space matrices and
+- Section 5.1.1 (`Model`): longitudinal aircraft state-space matrices and
   first-order disturbance filter augmentation (`flightControlA`, `flightControlB`,
   `flightControlC`, `flightControlD`, `contAugStateMat`, `contAugInputMat`, `contAugObsMat`,
   `contAugDynamics_iff`).
-- Examples 1–2: Tustin discretization (`tustinStateMat`,
+- Examples 1–2 (Section 5.1): Tustin discretization (`tustinStateMat`,
   `tustin_lyapunov_identity`, `isSchurStable_tustinStateMat`), zero-precision sensor pruning
   (`prunedSensor_steadyStateCov_eq`), and $s_{\max}$ feasibility/infimum monotonicity
   (`boundedPrecisionObjectives`, `precisionCap_feasible_mono`).
-- `\label{satDyn}`, `\label{stat:icCov}`:
+- Section 5.2.1 (`Model`):
   orbital parameters, $2\pi/12.4$-periodic linearized satellite dynamics (`satelliteStateMat`,
   `satelliteInputMat`, `satelliteStateMat_periodic`), LTV Lyapunov ODE variation-of-constants
   solution (`lyapunovODE_variationOfConstants`), discretized process-noise covariance integral

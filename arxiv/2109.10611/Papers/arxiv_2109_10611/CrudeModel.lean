@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mohamad T. Shahab and Daniel E. Miller, "Model Reference Adaptive Control with Linear-like
-Closed-loop Behavior", arXiv:2109.10611 (v1), https://arxiv.org/abs/2109.10611. Original paper
+Closed-loop Behavior", arXiv:2109.10611 (v2), https://arxiv.org/abs/2109.10611. Original paper
 copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -11,15 +11,13 @@ See README.md. -/
 
 public import Papers.arxiv_2109_10611.EstimatorControl
 public import Papers.arxiv_2109_10611.GoodModel
-import all Papers.arxiv_2109_10611.EstimatorControl
-import all Papers.arxiv_2109_10611.GoodModel
-import all Papers.arxiv_2109_10611.Setup
+import Papers.arxiv_2109_10611.Setup
 
 /-!
 # Section III.B: Crude Closed-Loop Models and Uniform Norm Bounds (Proposition 2)
 
 This module formalizes Subsection III.B ("Crude Models") and Proposition 2 of Shahab and Miller
-(`arXiv:2109.10611v1`), deriving parameter-estimate-dependent linear time-varying (LTV) state-space
+(`arXiv:2109.10611v2`), deriving parameter-estimate-dependent linear time-varying (LTV) state-space
 models for the regressor vector $\phi(t)$ and the augmented state
 $\overline{\phi}(t) = [\phi(t)^\top, \overline{\zeta}(t)^\top]^\top$, together with uniform norm
 bounds across admissible parameter sets $\mathcal{S}_{ab}$ and $\mathcal{S}$.
@@ -30,34 +28,34 @@ bounds across admissible parameter sets $\mathcal{S}_{ab}$ and $\mathcal{S}$.
   `Papers.arxiv_2109_10611.crudeMatB1`, `Papers.arxiv_2109_10611.crudeMatB2`,
   `Papers.arxiv_2109_10611.regressorVec_add_one_crude`: one-step crude model matrices
   $A_1(\theta, \hat{\theta}_{t+1})$, $B_1(\hat{\theta}_{t+1})$, $B_2(\theta, \hat{\theta}_{t+1})$
-  and regressor update identity `\label{crude1}`.
+  and regressor update identity Eq. (26).
 - `Papers.arxiv_2109_10611.crudeDiagA1Lifted`, `Papers.arxiv_2109_10611.crudeMatB3`,
   `Papers.arxiv_2109_10611.crudeMatB4`,
   `Papers.arxiv_2109_10611.augRegressorVec_add_one_crude_intermediate`: intermediate augmented
-  crude model `\label{crude_no2}`.
+  crude model Eq. (28).
 - `Papers.arxiv_2109_10611.crudeMatA2`, `Papers.arxiv_2109_10611.crudeMatB5`,
   `Papers.arxiv_2109_10611.crudeMatB6`, `Papers.arxiv_2109_10611.crudeMatB7`,
   `Papers.arxiv_2109_10611.crudeMatB8`, `Papers.arxiv_2109_10611.augRegressorVec_add_one_crude`,
   `Papers.arxiv_2109_10611.SatisfiesClosedLoop.augRegressorVec_add_one_crude`: full augmented
-  crude model `\label{crude_no3}` eliminating $\overline{\varepsilon}(t + d + 2)$.
+  crude model Eq. (29) eliminating $\overline{\varepsilon}(t + d + 2)$.
 - `Papers.arxiv_2109_10611.exists_crudeModel_norm_bound`: uniform operator and Euclidean norm
   bound $c_1 \ge 1$ on $A_1(t), A_2(t), B_1(t), B_2(t), B_5(t), B_6(t), B_7(t), B_8(t)$ along
   closed-loop trajectories (Proposition 2).
 
 ## Source correspondence
 
-- Subsection III.B (`\label{crude1}`, lines 1126–1145):
+- Subsection III.B (Eq. (26), lines 1126–1145):
   `Papers.arxiv_2109_10611.crudeMatA1`, `Papers.arxiv_2109_10611.crudeMatB1`,
   `Papers.arxiv_2109_10611.crudeMatB2`, `Papers.arxiv_2109_10611.regressorVec_add_one_crude`.
-- Subsection III.B (`\label{crude_no2}`, lines 1146–1169):
+- Subsection III.B (Eq. (28), lines 1146–1169):
   `Papers.arxiv_2109_10611.crudeDiagA1Lifted`, `Papers.arxiv_2109_10611.crudeMatB3`,
   `Papers.arxiv_2109_10611.crudeMatB4`,
   `Papers.arxiv_2109_10611.augRegressorVec_add_one_crude_intermediate`.
-- Subsection III.B (`\label{crude_no3}`, lines 1170–1201):
+- Subsection III.B (Eq. (29), lines 1170–1201):
   `Papers.arxiv_2109_10611.crudeMatA2`, `Papers.arxiv_2109_10611.crudeMatB5`,
   `Papers.arxiv_2109_10611.crudeMatB6`, `Papers.arxiv_2109_10611.crudeMatB7`,
   `Papers.arxiv_2109_10611.crudeMatB8`, `Papers.arxiv_2109_10611.augRegressorVec_add_one_crude`.
-- Proposition 2 (`\label{prop_crude}`, lines 1202–1230):
+- Proposition 2 (lines 1202–1230):
   `Papers.arxiv_2109_10611.exists_crudeModel_norm_bound`.
 
 ## Formalization notes
@@ -189,7 +187,7 @@ private lemma continuous_betaCoord {n m d : ℕ} (i : ℕ) :
 /-! ### Part 1: One-Step Crude Model for $\phi(t + 1)$ -/
 
 /-- Row $0$ coefficients of the crude state matrix $A_1(\theta, \hat{\theta}_{t+1})$ expressing
-$y(t + 1) - w(t + 1)$ as a linear functional of $\phi(t)$ from `\label{plant1}`:
+$y(t + 1) - w(t + 1)$ as a linear functional of $\phi(t)$ from Eq. (1):
 $-a_{j+1}$ for $0 \le j < n$, $b_{j - n - (d - 1)}$ for $n + d - 1 \le j \le n + m + d - 1$, and
 $0$ otherwise. -/
 def crudeRowY {n m : ℕ} (d : ℕ) (θ : PlantParams n m) (j : Fin (n + m + d)) : ℝ :=
@@ -228,7 +226,7 @@ theorem continuous_crudeRowY {n m : ℕ} (d : ℕ) (j : Fin (n + m + d)) :
       rw [heq]
       exact continuous_const
 
-/-- Expansion of $y(t + 1)$ from the plant difference equation `\label{plant1}` at time $t + 1$
+/-- Expansion of $y(t + 1)$ from the plant difference equation Eq. (1) at time $t + 1$
 in terms of $\phi(t)$ and $w(t + 1)$. -/
 theorem y_add_one_eq_dot_crudeRowY {n m d : ℕ} (hd : 1 ≤ d) {θ : PlantParams n m}
     {y u w : ℤ → ℝ} {t : ℤ} (hplant : SatisfiesPlant d θ y u w (t + 1)) :
@@ -288,7 +286,7 @@ theorem y_add_one_eq_dot_crudeRowY {n m d : ℕ} (hd : 1 ≤ d) {θ : PlantParam
   rw [hleft, hright]
 
 /-- The $(n + m + d) \times (n + m + d)$ crude state transition matrix
-$A_1(\theta, \hat{\theta}_{t+1})$ from `\label{crude1}`:
+$A_1(\theta, \hat{\theta}_{t+1})$ from Eq. (26):
 - row $0$ (when $n \ge 1$) equals `crudeRowY d θ`;
 - rows $1, \dots, n - 1$ shift $y$ down;
 - row $n$ implements the certainty-equivalence control update for $u(t + 1)$ upon substituting
@@ -371,7 +369,7 @@ theorem continuousOn_crudeMatA1 {n m d : ℕ} (hd : 1 ≤ d) :
 
 /-- The $(n + m + d)$-dimensional reference input vector
 $B_1(\hat{\theta}_{t+1}) = \frac{1}{\hat{\beta}_0(t+1)} \boldsymbol{\mathsf{e}}_{n+1}$ from
-`\label{crude1}`. -/
+Eq. (26). -/
 noncomputable def crudeMatB1 {n m d : ℕ} (hd : 1 ≤ d)
     (θHatNext : EuclideanSpace ℝ (Fin (n + m + d))) :
     EuclideanSpace ℝ (Fin (n + m + d)) :=
@@ -412,7 +410,7 @@ theorem continuousOn_crudeMatB1 {n m d : ℕ} (hd : 1 ≤ d) :
 /-- The $(n + m + d)$-dimensional disturbance input vector
 $B_2(\theta, \hat{\theta}_{t+1}) = \boldsymbol{\mathsf{e}}_1 -
 \frac{\hat{\alpha}_0(t+1)}{\hat{\beta}_0(t+1)} \boldsymbol{\mathsf{e}}_{n+1}$ from
-`\label{crude1}`. -/
+Eq. (26). -/
 noncomputable def crudeMatB2 {n m d : ℕ} (hd : 1 ≤ d) (_θ : PlantParams n m)
     (θHatNext : EuclideanSpace ℝ (Fin (n + m + d))) :
     EuclideanSpace ℝ (Fin (n + m + d)) :=
@@ -626,7 +624,7 @@ theorem regressorVec_add_one_crude {n m d n' : ℕ} (hd : 1 ≤ d) {θ : PlantPa
 /-! ### Part 2: Intermediate Crude Model for $\overline{\phi}(t + 1)$ -/
 
 /-- Block-diagonal state matrix $\mathrm{diag}(A_1(\theta, \hat{\theta}_{t+1}), \widetilde{A}_l)$
-of dimension $n + m + d + n'(d + 1)$ from `\label{crude_no2}`. -/
+of dimension $n + m + d + n'(d + 1)$ from Eq. (28). -/
 noncomputable def crudeDiagA1Lifted {n m d n' : ℕ} (hd : 1 ≤ d) (θ : PlantParams n m)
     (ref : RefModelParams n' d) (θHatNext : EuclideanSpace ℝ (Fin (n + m + d))) :
     Matrix (Fin (augDim n m d n')) (Fin (augDim n m d n')) ℝ :=
@@ -670,7 +668,7 @@ theorem continuousOn_crudeDiagA1Lifted {n m d n' : ℕ} (hd : 1 ≤ d) (ref : Re
   · exact continuousOn_const
 
 /-- Zero-padded reference input vector $B_3(\hat{\theta}_{t+1}) = [B_1(\hat{\theta}_{t+1})^\top,
-0^\top]^\top \in \mathbb{R}^{n + m + d + n'(d + 1)}$ from `\label{crude_no2}`. -/
+0^\top]^\top \in \mathbb{R}^{n + m + d + n'(d + 1)}$ from Eq. (28). -/
 noncomputable def crudeMatB3 {n m d : ℕ} (hd : 1 ≤ d) (n' : ℕ)
     (θHatNext : EuclideanSpace ℝ (Fin (n + m + d))) :
     EuclideanSpace ℝ (Fin (augDim n m d n')) :=
@@ -700,7 +698,7 @@ theorem continuousOn_crudeMatB3 {n m d n' : ℕ} (hd : 1 ≤ d) :
 
 /-- Zero-padded disturbance input vector $B_4(\theta, \hat{\theta}_{t+1}) =
 [B_2(\theta, \hat{\theta}_{t+1})^\top, 0^\top]^\top \in \mathbb{R}^{n + m + d + n'(d + 1)}$ from
-`\label{crude_no2}`. -/
+Eq. (28). -/
 noncomputable def crudeMatB4 {n m d : ℕ} (hd : 1 ≤ d) (n' : ℕ) (θ : PlantParams n m)
     (θHatNext : EuclideanSpace ℝ (Fin (n + m + d))) :
     EuclideanSpace ℝ (Fin (augDim n m d n')) :=
@@ -729,7 +727,7 @@ theorem continuousOn_crudeMatB4 {n m d n' : ℕ} (hd : 1 ≤ d) :
   · exact continuousOn_const
 
 /-- **Intermediate Crude Model for $\overline{\phi}(t + 1)$**: combining
-`\label{crude1}` with `\label{xi_sys_no2}`,
+Eq. (26) with Eq. (23),
 $\overline{\phi}(t + 1) = \mathrm{diag}(A_1(t), \widetilde{A}_l)\overline{\phi}(t) +
 B_3(t)\overline{y}^*(t+d+1) + B_4(t)w(t+1) +
 \boldsymbol{\mathsf{e}}_{n+m+d+1}\overline{\varepsilon}(t+d+2)$. -/
@@ -820,10 +818,10 @@ theorem augRegressorVec_add_one_crude_intermediate {n m d n' : ℕ} (hd : 1 ≤ 
 /-! ### Part 3: Full Crude Model for $\overline{\phi}(t + 1)$ -/
 
 /-- The $(n + m + d + n'(d + 1)) \times (n + m + d + n'(d + 1))$ full crude state transition
-matrix $A_2(\theta, \mathrm{ref}, \hat{\theta}_{t+1}, \hat{\theta}_{t+2})$ from `\label{crude_no3}`,
+matrix $A_2(\theta, \mathrm{ref}, \hat{\theta}_{t+1}, \hat{\theta}_{t+2})$ from Eq. (29),
 obtained by substituting $\overline{\varepsilon}(t + d + 2) =
 -\tilde{\theta}(t + 2)^\top \phi(t + 2) + \overline{w}(t + 2)$ and the two-step expansion of
-$\phi(t + 2)$ into `\label{crude_no2}`. -/
+$\phi(t + 2)$ into Eq. (28). -/
 noncomputable def crudeMatA2 {n m d n' : ℕ} (hd : 1 ≤ d) (θ : PlantParams n m)
     (ref : RefModelParams n' d) (θHat1 θHat2 : EuclideanSpace ℝ (Fin (n + m + d))) :
     Matrix (Fin (augDim n m d n')) (Fin (augDim n m d n')) ℝ :=
@@ -908,7 +906,7 @@ theorem continuousOn_crudeMatA2 {n m d n' : ℕ} (hd : 1 ≤ d) (ref : RefModelP
 
 /-- Reference input vector $B_5(\theta, \mathrm{ref}, \hat{\theta}_1, \hat{\theta}_2) =
 B_3(\hat{\theta}_1) - \langle A_1(\theta, \hat{\theta}_2) B_1(\hat{\theta}_1),
-\hat{\theta}_2 - \theta^* \rangle \boldsymbol{\mathsf{e}}_{n+m+d+1}$ from `\label{crude_no3}`. -/
+\hat{\theta}_2 - \theta^* \rangle \boldsymbol{\mathsf{e}}_{n+m+d+1}$ from Eq. (29). -/
 noncomputable def crudeMatB5 {n m d n' : ℕ} (hd : 1 ≤ d) (θ : PlantParams n m)
     (ref : RefModelParams n' d) (θHat1 θHat2 : EuclideanSpace ℝ (Fin (n + m + d))) :
     EuclideanSpace ℝ (Fin (augDim n m d n')) :=
@@ -935,7 +933,7 @@ theorem crudeMatB5_eq {n m d n' : ℕ} (hd : 1 ≤ d) (hn' : 1 ≤ n') (θ : Pla
 
 /-- Disturbance input vector $B_6(\theta, \mathrm{ref}, \hat{\theta}_1, \hat{\theta}_2) =
 B_4(\theta, \hat{\theta}_1) - \langle A_1(\theta, \hat{\theta}_2) B_2(\theta, \hat{\theta}_1),
-\hat{\theta}_2 - \theta^* \rangle \boldsymbol{\mathsf{e}}_{n+m+d+1}$ from `\label{crude_no3}`. -/
+\hat{\theta}_2 - \theta^* \rangle \boldsymbol{\mathsf{e}}_{n+m+d+1}$ from Eq. (29). -/
 noncomputable def crudeMatB6 {n m d n' : ℕ} (hd : 1 ≤ d) (θ : PlantParams n m)
     (ref : RefModelParams n' d) (θHat1 θHat2 : EuclideanSpace ℝ (Fin (n + m + d))) :
     EuclideanSpace ℝ (Fin (augDim n m d n')) :=
@@ -962,7 +960,7 @@ theorem crudeMatB6_eq {n m d n' : ℕ} (hd : 1 ≤ d) (hn' : 1 ≤ n') (θ : Pla
 
 /-- Next-step reference input vector $B_7(\theta, \mathrm{ref}, \hat{\theta}_2) =
 -\langle B_1(\hat{\theta}_2), \hat{\theta}_2 - \theta^* \rangle
-\boldsymbol{\mathsf{e}}_{n+m+d+1}$ from `\label{crude_no3}`. -/
+\boldsymbol{\mathsf{e}}_{n+m+d+1}$ from Eq. (29). -/
 noncomputable def crudeMatB7 {n m d n' : ℕ} (hd : 1 ≤ d) (θ : PlantParams n m)
     (ref : RefModelParams n' d) (θHat2 : EuclideanSpace ℝ (Fin (n + m + d))) :
     EuclideanSpace ℝ (Fin (augDim n m d n')) :=
@@ -986,7 +984,7 @@ theorem crudeMatB7_eq {n m d n' : ℕ} (hd : 1 ≤ d) (hn' : 1 ≤ n') (θ : Pla
 
 /-- Next-step disturbance input vector $B_8(\theta, \mathrm{ref}, \hat{\theta}_2) =
 -\langle B_2(\theta, \hat{\theta}_2), \hat{\theta}_2 - \theta^* \rangle
-\boldsymbol{\mathsf{e}}_{n+m+d+1}$ from `\label{crude_no3}`. -/
+\boldsymbol{\mathsf{e}}_{n+m+d+1}$ from Eq. (29). -/
 noncomputable def crudeMatB8 {n m d n' : ℕ} (hd : 1 ≤ d) (θ : PlantParams n m)
     (ref : RefModelParams n' d) (θHat2 : EuclideanSpace ℝ (Fin (n + m + d))) :
     EuclideanSpace ℝ (Fin (augDim n m d n')) :=
@@ -1161,7 +1159,7 @@ theorem continuousOn_crudeMatB8 {n m d n' : ℕ} (hd : 1 ≤ d) (ref : RefModelP
 
 /-- **Full Crude Model for $\overline{\phi}(t + 1)$**: eliminating
 $\overline{\varepsilon}(t + d + 2) = -\tilde{\theta}(t + 2)^\top \phi(t + 2) + \overline{w}(t + 2)$
-via two applications of `\label{crude1}`,
+via two applications of Eq. (26),
 $\overline{\phi}(t + 1) = A_2(t)\overline{\phi}(t) + B_5(t)\overline{y}^*(t+d+1) +
 B_6(t)w(t+1) + B_7(t)\overline{y}^*(t+d+2) + B_8(t)w(t+2) +
 \boldsymbol{\mathsf{e}}_{n+m+d+1}\overline{w}(t+2)$. -/

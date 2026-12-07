@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Armin Moharrer, Khashayar Kamran, Edmund
-   Yeh, Stratis Ioannidis, "Robust Regression via Model Based Methods", arXiv:2106.10759 (v1),
+   Yeh, Stratis Ioannidis, "Robust Regression via Model Based Methods", arXiv:2106.10759 (v4),
    https://arxiv.org/abs/2106.10759. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Topology.Order.Compact
 
 This module formalizes the model-based optimization (MBO) subproblem theory and the Armijo
 backtracking line search algorithm for Moharrer, Kamran, Yeh, and Ioannidis, *Robust Regression via
-Model Based Methods* (`arXiv:2106.10759v1`), under standard Lean axioms. The iterative MBO sequence
+Model Based Methods* (`arXiv:2106.10759v4`), under standard Lean axioms. The iterative MBO sequence
 and Proposition 1 (``) are formalized in
 `Papers.arxiv_2106_10759.MboConvergence`.
 

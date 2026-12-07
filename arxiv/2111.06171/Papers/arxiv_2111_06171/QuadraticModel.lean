@@ -30,7 +30,7 @@ import PaperLib.Optimization.FirstOrder.Smoothness
 
 Formalization of Section 3 (deterministic quadratic optimization) and Supplement Section A of
 Kim, Toulis, and Kyrillidis, *"Convergence and Stability of the Stochastic Proximal Point
-Algorithm with Momentum"* (`arXiv:2111.06171v1`).
+Algorithm with Momentum"* (`arXiv:2111.06171v5`).
 
 ## Main declarations
 

@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: K. R. Parthasarathy,
 "A pedagogical note on the computation of relative entropy of two n-mode gaussian states",
-arXiv:2102.06708 (v1), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
+arXiv:2102.06708 (v2), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -19,7 +19,7 @@ public import Papers.arxiv_2102_06708.ProductRelativeEntropy
 This module establishes the scalar and finite-dimensional matrix entropy identities used in the
 operator-level computation of Gaussian von Neumann entropy and quantum relative entropy for
 Section 5 of K. R. Parthasarathy, *"A pedagogical note on the computation of relative entropy of
-two $n$-mode gaussian states"*, `arXiv:2102.06708v1`.
+two $n$-mode gaussian states"*, `arXiv:2102.06708v2`.
 
 ## Main declarations
 
@@ -32,28 +32,31 @@ two $n$-mode gaussian states"*, `arXiv:2102.06708v1`.
   finite-dimensional matrix von Neumann entropy and relative entropy (Observation 2; Lemma 4,
   Eq. 5.15).
 * `trace_marginalCov_thermalDiag`, `extendedGaussianRelativeEntropy_eq_top_of_exists_top`,
-  `extendedGaussianRelativeEntropy_coe`, `gaussianRelativeEntropy_eq_neg_entropy_add`,
-  `shannonBinRelEntropy_self`, `neg_binEntropy_div_sub_log_eq`,
-  `singleModeRelEntropy_eq_classical_add_quantum`,
-  `gaussianRelativeEntropy_eq_classical_add_quantum`: extended-real and finite-temperature relative
-  entropy decompositions into classical Bernoulli and quantum marginal parts (Observations 2–4,
-  Eq. 5.16–5.22, Remarks 1–3).
+  `extendedGaussianRelativeEntropy_coe`, `extendedGaussianRelativeEntropy_coe_right`,
+  `gaussianRelativeEntropy_eq_neg_entropy_add`, `shannonBinRelEntropy_self`,
+  `neg_binEntropy_div_sub_log_eq`, `singleModeRelEntropy_eq_classical_add_quantum`,
+  `extendedSingleModeRelEntropy_eq_classical_add_quantum`,
+  `gaussianRelativeEntropy_eq_classical_add_quantum`,
+  `extendedSrcGaussianRelativeEntropy_eq_classical_add_quantum`: extended-real and finite-target
+  relative entropy decompositions into classical Bernoulli and quantum marginal parts
+  (Observations 2–4, Eq. 5.16–5.22, Remarks 1–3).
 
 ## Source correspondence
 
-* Section 5, Lemma 3 (`\label{L3}`, Eq. 5.8 `\label{313}`, Eq. 5.9–5.10):
+* Section 5, Lemma 3 (Eq. 5.8, Eq. 5.9–5.10):
   `expectedPhotonNumber_eq_var_add_mean_sq`, `one_le_trace_of_isGaussianCovariance_one`,
   `trace_eq_one_iff_eq_half_one`, `expectedPhotonNumber_nonneg`,
   `expectedPhotonNumber_eq_zero_iff`, `gaussianCrossLogThermal_eq_sub_expectedPhotonNumber`,
   `hasSum_mul_log_thermalFockProb`, `neg_gaussianCrossLogThermal_pos`.
-* Section 5, Lemma 4 (`\label{L4}`, Eq. 5.15), Observations 2–4, Eq. (5.16)–(5.22)
-  (`\label{re1}`, `\label{star}`, `\label{star1}`, `\label{reE}`), & Remarks 1–3:
+* Section 5, Lemma 4 (Eq. 5.15), Observations 2–4, Eq. (5.16)–(5.22), & Remarks 1–3:
   `vonNeumannEntropy_unitary_conj`, `relativeEntropy_unitary_conj`,
   `trace_marginalCov_thermalDiag`, `extendedGaussianRelativeEntropy_eq_top_of_exists_top`,
-  `extendedGaussianRelativeEntropy_coe`, `gaussianRelativeEntropy_eq_neg_entropy_add`,
-  `shannonBinRelEntropy_self`, `neg_binEntropy_div_sub_log_eq`,
-  `singleModeRelEntropy_eq_classical_add_quantum`,
-  `gaussianRelativeEntropy_eq_classical_add_quantum`.
+  `extendedGaussianRelativeEntropy_coe`, `extendedGaussianRelativeEntropy_coe_right`,
+  `gaussianRelativeEntropy_eq_neg_entropy_add`, `shannonBinRelEntropy_self`,
+  `neg_binEntropy_div_sub_log_eq`, `singleModeRelEntropy_eq_classical_add_quantum`,
+  `extendedSingleModeRelEntropy_eq_classical_add_quantum`,
+  `gaussianRelativeEntropy_eq_classical_add_quantum`,
+  `extendedSrcGaussianRelativeEntropy_eq_classical_add_quantum`.
 
 ## Formalization notes
 
@@ -71,7 +74,7 @@ namespace Papers.arxiv_2102_06708
 
 variable {n : ℕ}
 
-/-! ### 1. Lemma 3 (`\label{L3}`): 1-mode Gaussian photon number and cross-log thermal identities -/
+/-! ### 1. Lemma 3: 1-mode Gaussian photon number and cross-log thermal identities -/
 
 /-- **Equation (5.10)** in the proof of Lemma 3: expressing
 $\langle a^\dagger a \rangle_{\rho(m, T)} = \frac{1}{2}\langle p^2 + q^2 - 1 \rangle_{\rho(m, T)}$
@@ -238,7 +241,7 @@ theorem gaussianCrossLogThermal_eq_sub_expectedPhotonNumber (m : ℂ)
   rw [gaussianCrossLogThermal_def, expectedPhotonNumber_def]
   ring
 
-/-- **Lemma 3 (`\label{L3}`, Eq. 5.8 `\label{313}`)**: for any 1-mode state $\rho(m, T)$ with
+/-- **Lemma 3 (Eq. 5.8)**: for any 1-mode state $\rho(m, T)$ with
 Fock-basis photon-number distribution $q : \mathbb{N} \to \mathbb{R}$ satisfying
 $\sum_{k=0}^\infty q(k) = 1$ and $\sum_{k=0}^\infty k\,q(k) =
 \langle a^\dagger a \rangle_{\rho(m, T)} = \frac{1}{2}(\mathrm{Tr}\,T + 2|m|^2 - 1)$, and any
@@ -382,13 +385,14 @@ theorem extendedGaussianRelativeEntropy_eq_top_of_exists_top
     {C' : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ}
     (h : ∃ k : Fin n, t k = ⊤ ∧
       (m_ρ k ≠ 0 ∨
-        marginalCov C' k ≠ (1 / 2 : ℝ) • (1 : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ))) :
+        marginalCov C' k ≠
+          (1 / 2 : ℝ) • (1 : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ))) :
     extendedGaussianRelativeEntropy s t m_ρ C' = ⊤ := by
   rw [extendedGaussianRelativeEntropy_def]
   exact ite_eq_left_iff.mpr fun hn ↦ (hn h).elim
 
 /-- When all thermal parameters $s_k, t_k$ are finite, `extendedGaussianRelativeEntropy` (Eq. 5.16)
-coincides with `gaussianRelativeEntropy` (Eq. 5.17 `\label{re1}`). -/
+coincides with `gaussianRelativeEntropy` (Eq. 5.17). -/
 theorem extendedGaussianRelativeEntropy_coe (s t : Fin n → ℝ) (m_ρ : Fin n → ℂ)
     (C' : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ) :
     extendedGaussianRelativeEntropy (fun k ↦ (s k : EReal)) (fun k ↦ (t k : EReal)) m_ρ C' =
@@ -396,7 +400,8 @@ theorem extendedGaussianRelativeEntropy_coe (s t : Fin n → ℝ) (m_ρ : Fin n 
   have hno_top :
       ¬∃ k : Fin n, (t k : EReal) = ⊤ ∧
         (m_ρ k ≠ 0 ∨
-          marginalCov C' k ≠ (1 / 2 : ℝ) • (1 : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ)) := by
+          marginalCov C' k ≠
+            (1 / 2 : ℝ) • (1 : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ)) := by
     rintro ⟨k, htk, _⟩
     exact EReal.coe_ne_top (t k) htk
   rw [extendedGaussianRelativeEntropy_def,
@@ -409,7 +414,39 @@ theorem extendedGaussianRelativeEntropy_coe (s t : Fin n → ℝ) (m_ρ : Fin n 
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   ring
 
-/-- **First line of Equation (5.17) (`\label{re1}`)**:
+/-- When all target thermal parameters $t_k$ are finite ($0 < t_k < \infty$),
+`extendedGaussianRelativeEntropy` (Eq. 5.16) coincides with `extendedSrcGaussianRelativeEntropy`
+(Eq. 5.17 for $0 < s_k \le \infty$, $0 < t_k < \infty$). -/
+theorem extendedGaussianRelativeEntropy_coe_right (s : Fin n → EReal) (t : Fin n → ℝ)
+    (m_ρ : Fin n → ℂ) (C' : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ) :
+    extendedGaussianRelativeEntropy s (fun k ↦ (t k : EReal)) m_ρ C' =
+      (extendedSrcGaussianRelativeEntropy s t m_ρ C' : EReal) := by
+  have hno_top :
+      ¬∃ k : Fin n, (t k : EReal) = ⊤ ∧
+        (m_ρ k ≠ 0 ∨
+          marginalCov C' k ≠
+            (1 / 2 : ℝ) • (1 : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ)) := by
+    rintro ⟨k, htk, _⟩
+    exact EReal.coe_ne_top (t k) htk
+  have hent :
+      extendedGaussianVonNeumannEntropy s =
+        ∑ k : Fin n, Real.binEntropy (extendedExpNeg (s k)) / (1 - extendedExpNeg (s k)) := by
+    rw [extendedGaussianVonNeumannEntropy_def, Finset.sum_filter]
+    refine Finset.sum_congr rfl fun k _ ↦ ?_
+    by_cases hk : s k < ⊤
+    · simp [hk.ne, extendedExpNeg_def]
+    · have htop : s k = ⊤ := top_le_iff.mp (not_lt.mp hk)
+      simp [htop]
+  rw [extendedGaussianRelativeEntropy_def,
+    ite_eq_right_iff.mpr fun htop ↦ (hno_top htop).elim,
+    EReal.coe_eq_coe_iff, hent, extendedSrcGaussianRelativeEntropy_def,
+    Finset.filter_true_of_mem (fun _ _ ↦ EReal.coe_lt_top _)]
+  simp only [EReal.toReal_coe]
+  rw [← Finset.sum_neg_distrib, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun k _ ↦ ?_
+  ring
+
+/-- **First line of Equation (5.17)**:
 $S(\rho \parallel \sigma) = -S(\rho) + \sum_{k=1}^n \left\{-\log(1 - e^{-t_k}) +
 \frac{t_k}{2}\left[\mathrm{Tr}\,T_k + 2|(m_\rho)_k|^2 - 1\right]\right\}$. -/
 theorem gaussianRelativeEntropy_eq_neg_entropy_add (s t : Fin n → ℝ) (m_ρ : Fin n → ℂ)
@@ -443,8 +480,8 @@ theorem neg_binEntropy_div_sub_log_eq {s : ℝ} (hs : 0 < s) (t : ℝ) :
   field_simp [hne]
   ring
 
-/-- **Equation (5.21) (`\label{star1}`)**: single-mode identity rewriting Eq. (5.18)
-(`\label{star}`) into its classical Bernoulli relative entropy term and quantum marginal term:
+/-- **Equation (5.21)**: single-mode identity rewriting Eq. (5.18)
+into its classical Bernoulli relative entropy term and quantum marginal term:
 $\frac{-H(e^{-s})}{1 - e^{-s}} - \log(1 - e^{-t}) +
 \frac{t}{2}(\mathrm{Tr}\,T + 2|m_\rho|^2 - 1) =
 \frac{H(e^{-s} : e^{-t})}{1 - e^{-s}} +
@@ -461,13 +498,30 @@ theorem singleModeRelEntropy_eq_classical_add_quantum {s : ℝ} (hs : 0 < s) (t 
   field_simp [hne]
   ring
 
-/-- **Main Relative Entropy Decomposition (Equation 5.22 `\label{reE}` and Remark 1)**:
-whenever $S(\rho \parallel \sigma) < \infty$ ($0 < s_k < \infty$ and $0 < t_k < \infty$), the
-relative entropy of two $n$-mode Gaussian states decomposes into the sum of its classical
-Bernoulli relative entropy part and its quantum marginal covariance/displacement part:
-$$S(\rho \parallel \sigma) = \sum_{k=1}^n \left\{\frac{H(e^{-s_k} : e^{-t_k})}{1 - e^{-s_k}} +
-\frac{t_k}{2}\left[\mathrm{Tr}\,T_k - \coth\left(\frac{s_k}{2}\right) +
-2|(m_\rho)_k|^2\right]\right\}.$$ -/
+/-- Extended-source single-mode **Equation (5.21)** covering $0 < s \le \infty$
+(including $s = \infty$ where $e^{-s} = 0$, $H(0 : e^{-t}) = -\log(1 - e^{-t})$, and
+$\coth(s/2) = 1$). -/
+theorem extendedSingleModeRelEntropy_eq_classical_add_quantum {s : EReal} (hs : (0 : EReal) < s)
+    (t : ℝ) (m_ρ : ℂ) (T : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ) :
+    -Real.binEntropy (extendedExpNeg s) / (1 - extendedExpNeg s) -
+        Real.log (1 - Real.exp (-t)) +
+        (t / 2) * (T.trace + 2 * Complex.normSq m_ρ - 1) =
+      shannonBinRelEntropy (extendedExpNeg s) (Real.exp (-t)) / (1 - extendedExpNeg s) +
+        (t / 2) * (T.trace - 2 * extendedCothHalf s + 2 * Complex.normSq m_ρ) := by
+  by_cases htop : s = ⊤
+  · subst htop
+    simp only [shannonBinRelEntropy_def, extendedExpNeg_top, extendedCothHalf_top,
+      Real.binEntropy_zero, neg_zero, sub_zero, zero_mul, sub_self, Real.log_one,
+      mul_zero, add_zero, zero_sub, div_one]
+    ring
+  · have hcoe : ((s.toReal : ℝ) : EReal) = s := EReal.coe_toReal htop hs.ne_bot
+    have hs_pos : 0 < s.toReal := EReal.toReal_pos hs htop
+    rw [← hcoe, extendedExpNeg_coe, extendedCothHalf_coe]
+    exact singleModeRelEntropy_eq_classical_add_quantum hs_pos t m_ρ T
+
+/-- **Main Relative Entropy Decomposition (Equation 5.22 and Remark 1)** for
+finite temperatures ($0 < s_k, t_k < \infty$): $S(\rho \parallel \sigma)$ decomposes into its
+classical Bernoulli relative entropy part and its quantum marginal covariance/displacement part. -/
 theorem gaussianRelativeEntropy_eq_classical_add_quantum {s : Fin n → ℝ}
     (hs : ∀ k : Fin n, 0 < s k) (t : Fin n → ℝ) (m_ρ : Fin n → ℂ)
     (C' : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ) :
@@ -477,5 +531,21 @@ theorem gaussianRelativeEntropy_eq_classical_add_quantum {s : Fin n → ℝ}
     gaussianRelEntropyQuantumPart_def, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   exact singleModeRelEntropy_eq_classical_add_quantum (hs k) (t k) (m_ρ k) (marginalCov C' k)
+
+/-- **Main Relative Entropy Decomposition (Equation 5.22 and Remark 1)** for
+extended source parameters ($0 < s_k \le \infty$) and finite target parameters ($0 < t_k < \infty$):
+$S(\rho \parallel \sigma)$ decomposes into its classical Bernoulli relative entropy part and its
+quantum marginal covariance/displacement part, covering the boundary case $s_k = \infty$. -/
+theorem extendedSrcGaussianRelativeEntropy_eq_classical_add_quantum {s : Fin n → EReal}
+    (hs : ∀ k : Fin n, (0 : EReal) < s k) (t : Fin n → ℝ) (m_ρ : Fin n → ℂ)
+    (C' : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ) :
+    extendedSrcGaussianRelativeEntropy s t m_ρ C' =
+      extendedSrcGaussianRelEntropyClassicalPart s t +
+        extendedSrcGaussianRelEntropyQuantumPart s t m_ρ C' := by
+  rw [extendedSrcGaussianRelativeEntropy_def, extendedSrcGaussianRelEntropyClassicalPart_def,
+    extendedSrcGaussianRelEntropyQuantumPart_def, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun k _ ↦ ?_
+  exact extendedSingleModeRelEntropy_eq_classical_add_quantum (hs k) (t k) (m_ρ k)
+    (marginalCov C' k)
 
 end Papers.arxiv_2102_06708

@@ -31,7 +31,7 @@ import TauCeti.MeasureTheory.Function.Lp.Norm
 # Discrepancy Witnesses and Intended-Domain Non-Vacuity
 
 Genuine infinite-dimensional Hilbert and periodic Sobolev witnesses establishing the necessity of
-the repairs recorded for Black–Schulze–Unger (`arXiv:2107.03481v1`), together with a joint
+the repairs recorded for Black–Schulze–Unger (`arXiv:2107.03481v2`), together with a joint
 intended-domain non-vacuity theorem verifying simultaneous satisfiability of all problem
 assumptions and existence conclusions under standard Lean axioms.
 
@@ -55,7 +55,7 @@ assumptions and existence conclusions under standard Lean axioms.
 
 ## Source correspondence
 
-- Compiled source `BlaSU21c.tex` (`arXiv:2107.03481v1`): Section 3
+- Compiled source `BlaSU21c.tex` (`arXiv:2107.03481v2`): Section 3
   (`thm:existenceMinimizingSolution` L256–260, `cor:existenceRegularizedMinimization` L363–366)
   and Section 4 (spatially discretized path inner product `ξ̂_i` at L681).
 

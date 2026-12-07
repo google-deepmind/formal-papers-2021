@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Erwin Kleinfeld, Yoav Segev, "Alternative
-   rings whose associators are not zero-divisors", arXiv:2106.11100v1,
+   rings whose associators are not zero-divisors", arXiv:2106.11100v2,
    https://arxiv.org/abs/2106.11100, DOI: https://doi.org/10.1007/s00013-021-01646-5. Public
    domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
@@ -21,7 +21,7 @@ import TauCeti.Algebra.Ring.Associator
 
 This module formalizes Sections 2 and 3 (through Part (a) of the Main Theorem and Remark 3.2) of
 Erwin Kleinfeld and Yoav Segev, *Alternative rings whose associators are not zero-divisors*,
-`arXiv:2106.11100v1` (*Arch. Math.* 2021), over arbitrary non-unital, nonassociative rings
+`arXiv:2106.11100v2` (*Arch. Math.* 2021), over arbitrary non-unital, nonassociative rings
 (`NonUnitalNonAssocRing R`) without characteristic assumptions.
 
 Starting from the associator `(x, y, z) = (x * y) * z - x * (y * z)`, the ring commutator
@@ -58,7 +58,7 @@ associators are not zero divisors satisfies `N = C` and contains no zero divisor
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2106.11100v1`):
+- `main.tex` (`arXiv:2106.11100v2`):
   - Definitions 2.1 (1)–(5) — `associator`, `ringCommutator`,
     `isAlternative_iff_associator_self_right_and_left`, `NonAssocRing.leftNucleus`,
     `associator_middle_and_right_eq_zero_of_mem_leftNucleus`, `NonAssocRing.nucleus`,

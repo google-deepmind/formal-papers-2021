@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tor Lattimore, Botao Hao, "Bandit Phase
-   Retrieval", arXiv:2106.01660 (v1), https://arxiv.org/abs/2106.01660. Original paper copyright
+   Retrieval", arXiv:2106.01660 (v2), https://arxiv.org/abs/2106.01660. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Mathlib.Topology.MetricSpace.CoveringNumbers
 # Ordinary Least Squares for Phase Retrieval
 
 This module formalizes Appendix B (``) of *Bandit Phase Retrieval*
-(`arXiv:2106.01660v1`), developing independent $1$-sub-Gaussian noise sequences, the quartic
+(`arXiv:2106.01660v2`), developing independent $1$-sub-Gaussian noise sequences, the quartic
 phase-retrieval prediction error, $\varepsilon$-net perturbation inequalities, discrete and
 finite-cover least-squares concentration bounds (``), and the single-scale
 $N_{1/(32n)}(\Theta)$ counterexample (while `SubspaceConcentration.lean` establishes the repaired

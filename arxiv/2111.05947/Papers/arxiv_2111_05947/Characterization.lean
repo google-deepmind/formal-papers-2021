@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Photios A. Stavrou, Serkan Sarıtaş, Mikael
-   Skoglund, "Privacy signaling games with binary alphabets", arXiv:2111.05947 (v1),
+   Skoglund, "Privacy signaling games with binary alphabets", arXiv:2111.05947 (v2),
    https://arxiv.org/abs/2111.05947. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import TauCeti.Probability.ProbabilityMassFunction.Finite
 # Analytical Characterization of Mutual Information and Hamming Distortion
 
 Formalizes the closed-form characterization of mutual information, expected Hamming distortion, and
-player objectives in Stavrou, Sarıtaş, and Skoglund (`arXiv:2111.05947v1`) under standard Lean
+player objectives in Stavrou, Sarıtaş, and Skoglund (`arXiv:2111.05947v2`) under standard Lean
 axioms, expressing $I(Y; \hat{Y})$, $\mathbb{E}[d_H(X, \hat{X})]$, $J^e$, and $J^d$ explicitly in
 terms of the prior $(a, b, c, d)$ and transition probabilities
 $(\kappa_1, \kappa_2, \kappa_3, \kappa_4)$, $(\delta_1, \delta_2)$, $(\epsilon_1, \epsilon_2)$
@@ -43,10 +43,10 @@ marginal entropy upper bound $I(Y; \hat{Y}) \le H_b(q_1)$.
 
 ## Source correspondence
 
-- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v1`), Section III, Lemma 3.1
+- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v2`), Section III, Lemma 3.1
   (``, `\eqref{reform_obj_enc}`, `\eqref{reform_obj_dec}`,
   `\eqref{char_mutual_info}`, `\eqref{eq:hammingLoss}`).
-- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v1`), Appendix A
+- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v2`), Appendix A
   (``,
   `\eqref{mutual_information}`–`\eqref{comput_marginal_output}`).
 

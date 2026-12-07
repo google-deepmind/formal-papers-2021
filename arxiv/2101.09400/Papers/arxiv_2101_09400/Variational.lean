@@ -23,7 +23,7 @@ public import Papers.arxiv_2101_09400.HalfPeriodAsymptotics
 
 This module formalizes Section 3 (`eq:XV`, `eqn:var-par2`, and `α`-differentiability of `(x, v)`)
 of Jaime Arango, *Oscillation time and damping coefficients in a nonlinear pendulum*
-(`arXiv:2101.09400v1`):
+(`arXiv:2101.09400v2`):
 
 1. The variational system `(X, V) = ∂_α (x, v)` (`eq:XV`):
    `X' = V`, `V' = -2 * α * V - X - 2 * v + G(x) * X` with `G(x) = -d/dx (x * f(x))` and initial

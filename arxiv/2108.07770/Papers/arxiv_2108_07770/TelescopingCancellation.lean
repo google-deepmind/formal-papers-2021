@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammad Javad Latifi Jebelli, "Lattice
-   models and super telescoping formula", arXiv:2108.07770 (v1),
+   models and super telescoping formula", arXiv:2108.07770 (v2),
    https://arxiv.org/abs/2108.07770. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -65,7 +65,7 @@ representation (`cutoffEvenSum_eq_sum_gt`, `isRemovableSingularityAt_cutoffEvenS
 
 ## Formalization Notes
 
-* At `main.tex:395-397` (Definition 1, `arXiv:2108.07770v1`), $R_d(S)$ uses the closed window
+* At `main.tex:395-397` (Definition 1, `arXiv:2108.07770v2`), $R_d(S)$ uses the closed window
   $[-d, d]$ (`dReflectSetLiteral`). When $q \pm d$ is a one-sided endpoint of $S$ (e.g.
   $S = [2, 3] \cup [4, 5] \in \mathcal{A}_{2, 5}$, $q = d = 2$), $0 \in R_2(S)$ is isolated, so
   `dReflectSetLiteral` fails `IsIntegerSubset` (`not_isIntegerSubset_dReflectSetLiteral`). Using

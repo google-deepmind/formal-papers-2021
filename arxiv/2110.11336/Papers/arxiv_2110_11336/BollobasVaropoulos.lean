@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dylanger S. Pittman, "A constructive proof of
-   the Bollobás-Varopoulos theorem", arXiv:2110.11336v1, https://arxiv.org/abs/2110.11336.
+   the Bollobás-Varopoulos theorem", arXiv:2110.11336v2, https://arxiv.org/abs/2110.11336.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ import Papers.arxiv_2110_11336.Background
 # Constructive Proof of the Bollobás–Varopoulos Theorem
 
 This module formalizes Pittman's constructive proof of the finite Bollobás–Varopoulos theorem
-(`arXiv:2110.11336v1`, Sections 1 and 3) on a finite atomless measure space $(\Omega, \nu)$,
+(`arXiv:2110.11336v2`, Sections 1 and 3) on a finite atomless measure space $(\Omega, \nu)$,
 using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 Starting from the Venn-diagram minterm decomposition of a finite measurable family
@@ -88,7 +88,7 @@ lines 82–90) and Section 3 (lines 176–282):
 
 ## Formalization notes
 
-Two intermediate proof steps in Section 3 of `arXiv:2110.11336v1` (`Boll-Vara.tex`) require
+Two intermediate proof steps in Section 3 of `arXiv:2110.11336v2` (`Boll-Vara.tex`) require
 repair while preserving the main statement (`\label{conthall}`):
 1. At `Boll-Vara.tex`, line 186, the minterm sets are defined as
    $S_Q = (\bigcap_{i \in Q} A_i) \setminus (\bigcap_{i \notin Q} A_i)$ (`rawVennAtom`), which

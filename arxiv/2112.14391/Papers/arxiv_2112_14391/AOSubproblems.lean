@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lei Xie, Peilan Wang, S. H. Song, Khaled B.
    Letaief, "Perceptive Mobile Network with Distributed Target Monitoring Terminals: Leaking
-   Communication Energy for Sensing", arXiv:2112.14391 (v1), https://arxiv.org/abs/2112.14391.
+   Communication Energy for Sensing", arXiv:2112.14391 (v2), https://arxiv.org/abs/2112.14391.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 # Alternating Optimization Subproblems for Digital Combiner, Analog Combiner, and Precoder
 
 This module formalizes Sections III.A, III.B, and III.C (Eqs. (17)–(30) and Algorithm 1) of
-`arXiv:2112.14391v1`, including quadratic reformulations of $\mathcal{F}_R$ and $\mathcal{F}_k$,
+`arXiv:2112.14391v2`, including quadratic reformulations of $\mathcal{F}_R$ and $\mathcal{F}_k$,
 the KKT stationary point and spectral norm-squared formula for $\mathbf{w}^{(t+1)}$, the complex
 circle manifold (CCM) tangent space, Riemannian gradient, and retraction for
 $\mathbf{W}_{RF}^{(t+1)}$, the vectorized QCQP reformulations for $\mathbf{F}^{(t+1)}$, and
@@ -68,7 +68,7 @@ Eqs. (24)–(25), and Eq. (30) under standard Lean axioms.
 
 * Section III.A, Eqs. (17)–(21), Section III.B, Eqs. (22)–(26) and Algorithm 1, and Section III.C,
   Eqs. (27)–(30) of
-  `ISAC_PMN_test2.tex` (`arXiv:2112.14391v1`).
+  `ISAC_PMN_test2.tex` (`arXiv:2112.14391v2`).
 
 ## Formalization notes
 

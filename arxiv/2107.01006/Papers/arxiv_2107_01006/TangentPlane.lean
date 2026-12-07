@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alexander J. Sutherland, "G.N. Chebotarev's
-   "On the Problem of Resolvents"", arXiv:2107.01006 (v1), https://arxiv.org/abs/2107.01006.
+   "On the Problem of Resolvents"", arXiv:2107.01006 (v2), https://arxiv.org/abs/2107.01006.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -41,7 +41,7 @@ All results are proved under standard Lean axioms (`propext`, `Classical.choice`
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2107.01006v1`):
+- `main.tex` (`arXiv:2107.01006v2`):
   - Origin shift, tangent hyperplanes, and plane in $T_{n-4}$ for $n \ge 19$
     (lines 291–305, 353–374): `chebotarev_plane_of_ge_nineteen`.
   - Intersection of $C_4 = 0$ and $C_5 = 0$ on the plane via a degree-$20$ auxiliary equation for

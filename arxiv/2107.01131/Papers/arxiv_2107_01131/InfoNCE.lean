@@ -20,7 +20,7 @@ Formalizes the multi-sample `InfoNCE` mutual information lower bound, its $\log 
 Proposition 2.1 (validity and $K \to \infty$ asymptotic tightness to `ubaLowerBound` and
 `mutualInfo`), the interpolated $\alpha$-`InfoNCE` family with exact boundary reductions at
 $\alpha = 1$ (`InfoNCE`) and $\alpha = 0$ (`TUBA`), and finite non-vacuity benchmark witnesses
-on `diagonalBoolMeasure` from `arXiv:2107.01131v1`.
+on `diagonalBoolMeasure` from `arXiv:2107.01131v3`.
 
 ## Source correspondence & formalization notes
 

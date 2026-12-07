@@ -1,8 +1,10 @@
-# `arXiv:2110.11055v1`: Geometric Convergence of Positive Concave Mappings
+# `arXiv:2110.11055v6`: Geometric Convergence of Positive Concave Mappings
+
+> This formalization is of v6 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Tomasz Piotrowski and Renato L. G. Cavalcante, *"The fixed point iteration
 of positive concave mappings converges geometrically if a fixed point exists: implications to
-wireless systems"* (`arXiv:2110.11055v1`).
+wireless systems"* (`arXiv:2110.11055v6`).
 
 ## Scope
 
@@ -22,7 +24,7 @@ illustrations.
 - **Title**: *The fixed point iteration of positive concave mappings converges geometrically if a fixed point exists: implications to wireless systems*
 - **Author(s)**: Tomasz Piotrowski, Renato L. G. Cavalcante
 - **Copyright**: Copyright © 2021 Tomasz Piotrowski, Renato L. G. Cavalcante (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.11055 (`arXiv:2110.11055v1`); DOI: https://doi.org/10.1109/TSP.2022.3207291; arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2110.11055 (`arXiv:2110.11055v6`); DOI: https://doi.org/10.1109/TSP.2022.3207291; arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -1,5 +1,7 @@
 # The Central Valuations Monad (`arXiv:2111.10873v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Authors**: Xiaodong Jia, Michael Mislove, and Vladimir Zamdzhiev
 - **Title**: *The Central Valuations Monad*
 - **Source**: `arXiv:2111.10873v1` (https://arxiv.org/abs/2111.10873; published in *9th Conference on Algebra and Coalgebra in Computer Science (CALCO 2021)*, LIPIcs vol. 211, Article 18, DOI: https://doi.org/10.4230/LIPIcs.CALCO.2021.18)

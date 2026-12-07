@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zaiwei Chen, Siva Theja Maguluri, Sanjay
    Shakkottai, Karthikeyan Shanmugam, "A Lyapunov Theory for Finite-Sample Guarantees of
-   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v1),
+   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v4),
    https://arxiv.org/abs/2102.01567. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -13,7 +13,7 @@ public import Papers.arxiv_2102_01567.MarkovianSA.StepSizes
 public import Papers.arxiv_2102_01567.RL.MDP
 /-! # On-Policy $n$-Step TD: Contraction, Finite-Sample Bounds, and Bootstrapping Trade-Off
 
-Asynchronous on-policy $n$-step TD-learning (`arXiv:2102.01567v1`, Section 3.3 and Appendix D):
+Asynchronous on-policy $n$-step TD-learning (`arXiv:2102.01567v4`, Section 3.3 and Appendix D):
 stochastic approximation reformulation, uniform $\ell_p$ contraction ($1 \le p \le \infty$) of
 the expected operator, constant-step and linear-diminishing-step finite-sample MSE bounds,
 explicit sample complexity, and the bootstrapping optimality regime $\gamma \le e^{-1}$.
@@ -33,7 +33,7 @@ explicit sample complexity, and the bootstrapping optimality regime $\gamma \le 
   `n_optimal_eq_one_of_le_exp_neg_one`, `n_two_lt_one_of_gt_sqrt_two_sub_one`.
 
 ## Source correspondence
-`arXiv.tex` (`arXiv:2102.01567v1`): `\label{algo:TDn}` (531), `\label{as:TDn}` (543),
+`arXiv.tex` (`arXiv:2102.01567v4`): `\label{algo:TDn}` (531), `\label{as:TDn}` (543),
 `\label{prop:TDn}` (559), `\label{thm:TDn}` (590), `\label{thm:TDn-diminishing}` (1702),
 `\label{subsec:n-step TD}` (606–621). Note that constant/diminishing-step bounds require `2 ≤ |S|`
 tacitly where `log |S| > 0`; `nStepTD_constStep_bound` uses exact `nStepTDConstC1`, specializing

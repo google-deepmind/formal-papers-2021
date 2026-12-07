@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Harish S. Bhat, Kevin Collins, Prachi
    Gupta, Christine M. Isborn, "Dynamic Learning of Correlation Potentials for a Time-Dependent
-   Kohn-Sham System", arXiv:2112.07067 (v1), https://arxiv.org/abs/2112.07067. Original paper
+   Kohn-Sham System", arXiv:2112.07067 (v2), https://arxiv.org/abs/2112.07067. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ public import Papers.arxiv_2112_07067.Defs
 # Pointwise Correlation-Potential Adjoint Method for Discretized TDKS
 
 Formalization of the first discrete-time adjoint method in Bhat–Collins–Gupta–Isborn
-(`arXiv:2112.07067v1`, Section 2 `\label{eqn:lag}`–`\label{eqn:nablavc}` and Appendix A.3
+(`arXiv:2112.07067v2`, Section 2 `\label{eqn:lag}`–`\label{eqn:nablavc}` and Appendix A.3
 `\label{sect:adjderiv}`) for learning pointwise correlation potential values `v^C(x_j, t_k)`.
 
 ## Main declarations

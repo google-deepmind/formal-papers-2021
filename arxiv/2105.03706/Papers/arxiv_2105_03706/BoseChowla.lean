@@ -29,7 +29,7 @@ producing $B_k[g]$ subsets of $\{1, \dots, n\}$ for arbitrary prime powers $q$.
 
 ## Main declarations
 
-All declarations below live in `Papers.«arxiv-2105.03706»`:
+All declarations below live in `Papers.arxiv_2105_03706`:
 
 * `isMulSidonOfOrder_of_injOn`, `isAddSidonOfOrder_of_injOn`,
   `isMulSidonOfOrder_image_of_injective`, `isAddSidonOfOrder_image_of_injective`,
@@ -71,13 +71,13 @@ All declarations below live in `Papers.«arxiv-2105.03706»`:
 
 ## Source correspondence
 
-Section 3 (`\label{sec lower bound}`) of `main.tex`:
+Section 3 of `main.tex`:
 * Lines 353–364 (Bose–Chowla $B_k[1]$ set $A$ and unique order-$g$ subgroup $H$):
   `boseChowlaSet`, `card_boseChowlaSet`, `isAddSidonOfOrder_boseChowlaSet`,
   `boseChowlaSubgroup`, `card_boseChowlaSubgroup`, `eq_boseChowlaSubgroup_iff_card_eq`.
-* Lemma `\label{AcapALemma}` (lines 370–389):
+* Lemma 3.1 (lines 370–389):
   `boseChowlaSet_sub_inter_subgroup_eq_zero`.
-* Lines 418–435 (`\label{eq:lb 1}`, quotient $B_k[g]$ set $A_H$ of size $q$):
+* Lines 418–435 ((3.2), quotient $B_k[g]$ set $A_H$ of size $q$):
   `boseChowlaQuotSet`, `card_boseChowlaQuotSet`, `isAddSidonOfOrder_boseChowlaQuotSet`.
 * Lines 474–480 (isomorphism with $\mathbb{Z}_{(q^k - 1)/g}$ and integer lift to $\{1, \dots, n\}$):
   `boseChowlaQuotAddEquiv`, `exists_subset_Icc_isAddSidonOfOrder_of_zmod`,

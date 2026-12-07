@@ -22,7 +22,7 @@ public import Papers.arxiv_2106_01819.PentadiagonalLines
 # Sliding-Minor Reconstruction of Banded Real Symmetric Matrices
 
 This module formalizes the general `(2d + 1)`-diagonal sliding-minor theory of Maciążek–Smilansky
-(`arXiv:2106.01819v1`, Section 4, through Subsection 4.2; the pentadiagonal specialization in
+(`arXiv:2106.01819v3`, Section 4, through Subsection 4.2; the pentadiagonal specialization in
 Subsection 4.3 is formalized in `SlidingPentadiagonal.lean`):
 
 1. **Parameter count `N_D`, subspace dimension, and sliding-minor determination**:
@@ -60,7 +60,7 @@ Subsection 4.3 is formalized in `SlidingPentadiagonal.lean`):
 
 ## Source correspondence
 
-* `Inversion.tex` (`arXiv:2106.01819v1`), Section 4
+* `Inversion.tex` (`arXiv:2106.01819v3`), Section 4
   (`\label{sec:optimal}`, lines 650–724):
   - Eq (653) and line 658 (`N_D`): `bandedParamCount`, `bandedParamCount_eq_add`,
     `card_upperBandPairs_eq_bandedParamCount`, `finrank_bandedSymmSubmodule`.
@@ -75,7 +75,7 @@ Subsection 4.3 is formalized in `SlidingPentadiagonal.lean`):
 ## Formalization notes
 
 * Subsection 4.2 (`Inversion.tex`, lines 716–720,
-  `arXiv:2106.01819v1`): step (1) requires `σ(A^{(1)})` through `σ(A^{(d+1)})` (matching the
+  `arXiv:2106.01819v3`): step (1) requires `σ(A^{(1)})` through `σ(A^{(d+1)})` (matching the
   total spectral count `N_D + (N - d - 1)`), step (k) disambiguates the antipodal pair via the
   outermost in-band entry `A_{k+2, k+d+2}` (0-based `A ⟨k + 1, _⟩ ⟨k + d + 1, _⟩`) rather than
   the fixed entry `A_{1, d+1}`, and step (4) reconstructs `M_2^{(d+2)}` (generally

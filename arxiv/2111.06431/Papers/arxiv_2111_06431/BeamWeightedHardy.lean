@@ -10,7 +10,11 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2111_06431.InterfaceEstimates
+public import Papers.arxiv_2111_06431.BeamOperator
+public import Papers.arxiv_2111_06431.DecayRateOptimization
+
+import Papers.arxiv_2111_06431.HardyInterpolation
+import Papers.arxiv_2111_06431.InterfaceEstimates
 
 /-!
 # Weighted Hardy Inequalities on `BeamH2Zero` (`(4.27)`–`(4.52)`)

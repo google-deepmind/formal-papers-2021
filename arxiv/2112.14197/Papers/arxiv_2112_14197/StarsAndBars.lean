@@ -19,7 +19,7 @@ import Mathlib.Data.Fintype.BigOperators
 
 Stars-and-bars bin decomposition, `s`-provider moments, and deterministic twin extension for
 Section 3.3 (Lemma 3.4 `\label{k2k+1}` and Remark 3.6 `\label{simpler}`) of
-Dudek–Grytczuk–Ruciński, *Long twins in random words* (`arXiv:2112.14197v1`), under standard
+Dudek–Grytczuk–Ruciński, *Long twins in random words* (`arXiv:2112.14197v3`), under standard
 Lean axioms.
 -/
 

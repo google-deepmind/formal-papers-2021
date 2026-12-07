@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isabella Panaccione, "Attaining Sudan's
-   decoding radius with no genus penalty for algebraic geometry codes", arXiv:2103.11188 (v1),
+   decoding radius with no genus penalty for algebraic geometry codes", arXiv:2103.11188 (v2),
    https://arxiv.org/abs/2103.11188. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2103_11188.Defs
 
 This module formalizes the shared ambient evaluation-space and direct-sum splitting framework of
 Sections 2.1, 3.1, and 4.1 of Isabella Panaccione, *"Attaining Sudan's decoding radius with no
-genus penalty for algebraic geometry codes"* (`arXiv:2103.11188v1`).
+genus penalty for algebraic geometry codes"* (`arXiv:2103.11188v2`).
 
 ## Main declarations
 
@@ -42,7 +42,7 @@ genus penalty for algebraic geometry codes"* (`arXiv:2103.11188v1`).
 
 ## Source correspondence
 
-- `ms.tex` (`arXiv:2103.11188v1`):
+- `ms.tex` (`arXiv:2103.11188v2`):
   - Section 2.1 (`ms.tex:310–349`): `exists_ambientDivisor`, `exists_interpolationSubspace`,
     `IsAmbientSplitting`, `projErrorSummand`, `mulPowLinearMap`.
   - Section 3.1 (`ms.tex:543–588`):

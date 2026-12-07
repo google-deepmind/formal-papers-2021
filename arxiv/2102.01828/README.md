@@ -1,5 +1,7 @@
 # Analyzing the Barren Plateau Phenomenon in Training Quantum Neural Networks with the ZX-Calculus
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization (`v4.36.0`, `FormalPapers`) of Chen Zhao and Xiao-Shan Gao, *"Analyzing the barren plateau phenomenon in training quantum neural networks with the ZX-calculus"* (`arXiv:2102.01828`, Quantum **5**, 466 (2021)), proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) on top of `Mathlib` and `Cslib.Quantum`.
 
 All compiled definitions, assumptions, lemmas, theorems, corollaries, Appendix A worked example, and Appendix F ansatz analyses of `main.tex` are formalized inside `namespace Papers.arxiv_2102_01828`. Where literal source expressions contain factor or boundary discrepancies (Theorem 4 scalar factor, Hardware-Efficient Eq. (16) at `H = 1`, Theorem 6 TTN scaling for `H = Y` and `d ≥ 4`, and Theorem 7 final root `R_X` gate at `H = X`), compiling counterexamples and sharp repaired theorems are provided and documented in `## Formalization Notes`.
@@ -9,7 +11,7 @@ All compiled definitions, assumptions, lemmas, theorems, corollaries, Appendix A
 - **Title**: *Analyzing the barren plateau phenomenon in training quantum neural networks with the ZX-calculus*
 - **Author(s)**: Chen Zhao, Xiao-Shan Gao
 - **Copyright**: Copyright © 2021 Chen Zhao, Xiao-Shan Gao (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.01828 (`arXiv:2102.01828`); DOI: https://doi.org/10.22331/q-2021-06-04-466
+- **Source**: https://arxiv.org/abs/2102.01828 (`arXiv:2102.01828v2`); DOI: https://doi.org/10.22331/q-2021-06-04-466
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2110.07851v1`: Multiple Observers Ranked Set Samples for Shrinkage Estimators
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory formalizes the mathematical definitions, sampling constructions, shrinkage estimators, finite-sample and asymptotic moment results, and source-formula checks from Andrew David Pearce and Armin Hatefi, *Multiple Observers Ranked Set Samples for Shrinkage Estimators* (`arXiv:2110.07851v1`, `stat.ME`, compiled from `shrinkage_oct5.tex`).
 
 All definitions and theorems live inside `namespace Papers.arxiv_2110_07851` and are verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with no external axioms or open-conjecture hypotheses.

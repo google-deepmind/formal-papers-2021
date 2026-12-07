@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. L. Agore, G. Militaru, "Unified products
-   for Jordan algebras. Applications", arXiv:2107.04970v2, https://arxiv.org/abs/2107.04970, DOI:
+   for Jordan algebras. Applications", arXiv:2107.04970v4, https://arxiv.org/abs/2107.04970, DOI:
    https://doi.org/10.1016/j.jpaa.2022.107268. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -21,7 +21,7 @@ import Mathlib.Tactic.NormNum
 
 Formalization of Example `` (Section 3, ``, and Abstract /
 Introduction) of A. L. Agore and G. Militaru, *Unified products for Jordan algebras. Applications*
-(`arXiv:2107.04970v2`), together with formal disproofs and sharp repairs of the source
+(`arXiv:2107.04970v4`), together with formal disproofs and sharp repairs of the source
 discrepancies:
 
 1. **General `1`-dimensional crossed systems and cohomology**: equivalence
@@ -63,7 +63,7 @@ discrepancies:
 
 ## Formalization Notes
 
-- In `` (`arXiv:2107.04970v2`), the paper lists `ε D(a_0) = D(a_0)` and drops
+- In `` (`arXiv:2107.04970v4`), the paper lists `ε D(a_0) = D(a_0)` and drops
   factors of `ε` in `(CP5)` (effectively fixing `ε = 1` while asserting the equations for
   `ε ∈ {0, 1}`), and consequently asserts
   `H^2_nab(k_0, k_0^n) ≅ {D ∈ M_n(k) | 2 D^3 - 3 D^2 + D = 0}` in Abstract, Introduction, and
@@ -720,7 +720,7 @@ noncomputable def jordanH2NabOneEquivOfMulEqZero {k A : Type*} [Field k] [Invert
     ext a
     simp [P]
 
-/-- Sharp `ε = 1` matrix theorem (`arXiv:2107.04970v2`, repaired from `ε = 0`):
+/-- Sharp `ε = 1` matrix theorem (`arXiv:2107.04970v4`, repaired from `ε = 0`):
 `H^2_nab(OneDimJordan k 1, Abelian (Fin n → k)) ≃ { D ∈ M_n(k) // 2 D^3 - 3 D^2 + D = 0 }`. -/
 noncomputable def jordanH2NabOneAbelianFinEquiv (k : Type*) [Field k] [Invertible (2 : k)]
     (n : ℕ) :
@@ -1052,7 +1052,7 @@ instance instIsCommJordan : IsCommJordan Nilp4 :=
 end Nilp4
 
 /-- Literal statement of the six compatibilities in `main.tex:1419–1424` (`\exlabel{nonexcoho}`)
-as printed in `arXiv:2107.04970v2` (including the spurious `ε D(a_0) = D(a_0)` and the omitted
+as printed in `arXiv:2107.04970v4` (including the spurious `ε D(a_0) = D(a_0)` and the omitted
 `ε` factors in lines 1421–1424). -/
 def SatisfiesPaperOneDimEqs {k A : Type*} [CommRing k] [NonUnitalNonAssocCommRing A] [Module k A]
     (ε : k) (D : Module.End k A) (a0 : A) : Prop :=

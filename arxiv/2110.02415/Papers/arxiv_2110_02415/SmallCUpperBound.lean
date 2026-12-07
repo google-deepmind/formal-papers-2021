@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Miroslav Marinov, "Exponentially sized
-   pointsets with angles less than 61 degrees", arXiv:2110.02415 (v1),
+   pointsets with angles less than 61 degrees", arXiv:2110.02415 (v2),
    https://arxiv.org/abs/2110.02415. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Data.Sym.Card
 
 This module proves an elementary Alon–Welch tensor-rank upper bound on $g_{\pi / 3 + c}(d)$ for
 small $c > 0$ and uses it to refute the small-$c$ linear exponential growth claims of Miroslav
-Marinov, *Exponentially sized pointsets with angles less than 61 degrees* (`arXiv:2110.02415v1`),
+Marinov, *Exponentially sized pointsets with angles less than 61 degrees* (`arXiv:2110.02415v2`),
 even under arbitrarily small $c > 0$ and bounded $\delta \in (0, 0.0094)$.
 
 ## Main declarations
@@ -63,7 +63,7 @@ even under arbitrarily small $c > 0$ and bounded $\delta \in (0, 0.0094)$.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2110.02415v1`):
+- `main.tex` (`arXiv:2110.02415v2`):
   - Abstract (`main.tex:180`) and Section 1 inline claim (`main.tex:194`):
     $f_{\pi / 3 + c}(d) = (1 + \Theta(c))^d$ for sufficiently small $c > 0$
     (`not_eventually_linear_growth_small_c`, `not_eventually_strict_linear_growth_small_c`).

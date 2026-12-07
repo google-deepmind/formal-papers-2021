@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted from Noam Benson-Tilsen, Samuel Brock, Brandon Faunce, Monish Kumar, Noah Dokko Stein,
    and Joshua Zelinsky, "Total Difference Chromatic Numbers of Regular Infinite Graphs" ("Total
-   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v1 (arXiv:2107.11706),
+   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v3 (arXiv:2107.11706),
    https://arxiv.org/abs/2107.11706 (DOI: 10.2140/involve.2023.16.765).
    Copyright © 2021 the authors. Licensed under Creative Commons Attribution 4.0 International
    (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ and
@@ -25,7 +25,7 @@ This module formalizes the three-dimensional cubic lattice bounds, the infinite 
 tree evaluation, and the general bounded-degree existence and well-spaced row upper bound from
 Section 3 ("Total difference labeling of infinite graphs") of Benson-Tilsen, Brock, Faunce, Kumar,
 Stein, and Zelinsky, *Total Difference Chromatic Numbers of Regular Infinite Graphs*
-(`arXiv:2107.11706v1`), under standard Lean axioms:
+(`arXiv:2107.11706v3`), under standard Lean axioms:
 
 1. **Infinite cubic lattice $\Omega_{Q_3}$ (`intLatticeGraph 3`)**: The modulus-$7$ well-spaced
    row $13$-total difference vertex labeling `cubicLatticeLabeling` and two-sided bounds
@@ -63,7 +63,7 @@ Stein, and Zelinsky, *Total Difference Chromatic Numbers of Regular Infinite Gra
 ## Source correspondence
 
 Corresponds to the second half of Section 3 ("Total difference labeling of infinite graphs",
-lines 1086–1131) of `arXiv:2107.11706v1` (`main.tex`):
+lines 1086–1131) of `arXiv:2107.11706v3` (`main.tex`):
 - Theorem 11 (lines 1086–1090): `cubicLatticeLabeling`,
   `isTotalDiffVertexLabeling_cubicLatticeLabeling`,
   `totalDiffChromaticNumber_intLatticeGraph_three_bounds`.

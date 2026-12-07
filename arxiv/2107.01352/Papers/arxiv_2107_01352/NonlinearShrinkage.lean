@@ -32,11 +32,11 @@ samples"* (`arXiv:2107.01352`, DOI `10.1103/PhysRevE.105.034136`), under standar
 
 ## Main declarations
 
-* Nonlinear shrinkage (``--``, line 396): `asymptoticOverlap`,
+* Nonlinear shrinkage (Eq. (47)--Eq. (52), line 396): `asymptoticOverlap`,
   `integral_asymptoticOverlap`, `integral_mul_asymptoticOverlap`, `shrinkageAlpha`, `shrinkageBeta`,
   `shrinkageU`, `shrinkageFactor`, `shrunkEigenvalue`, `nonlinearShrinkage_eq_oracle_integral`,
   `nonlinearShrinkage_densityHilbert_eq_oracle_integral`, `tendsto_shrunkEigenvalue_classical`.
-* Ledoit--Peche, kernel RIE & Frobenius (``, ``): `identityChi`,
+* Ledoit--Peche, kernel RIE & Frobenius (Eq. (53), Eq. (63)): `identityChi`,
   `ledoitPecheFactor`, `shrunkEigenvalue_identityChi_marchenkoPastur_bulk`,
   `kernelShrunkEigenvalues`, `kernelNonlinearRIE`, `posDef_kernelNonlinearRIE_identityChi`,
   `frobeniusRatio_oracleRIE_bounds`, `frobeniusRatio_oracleRIE_lt_one_iff`.
@@ -46,12 +46,19 @@ samples"* (`arXiv:2107.01352`, DOI `10.1103/PhysRevE.105.034136`), under standar
 ## Source correspondence
 
 Corresponds to `main.tex` (`arXiv:2107.01352`), Sections IV.A--IV.B
-(lines 324–407), Section IV.D (lines 466–467), and Section VI (``, lines
+(lines 324–407), Section IV.D (lines 466–467), and Section VI (Eq. (63), lines
 504–508, 627–639).
 
 ## Formalization Notes
 
-None.
+* In `nonlinearShrinkage_eq_oracle_integral` and
+  `nonlinearShrinkage_densityHilbert_eq_oracle_integral`, the limiting generalized Marchenko--Pastur
+  subordination relation `scalarMTransform ρ_C Z = m` is taken as an explicit hypothesis matching
+  the paper's use of `[V, BJW, BBP, JNPWZ]` for general correlated samples $A$; see
+  `GeneralizedMP.lean` (`scalarMTransform_generalizedMarchenkoPasturMeasure_subord`,
+  `sandwichData_one_tendsto_ae_generalizedMarchenkoPastur`) for the finite-$N$ derivation in the
+  uncorrelated case $A = \mathbb{I}_T$, and `exists_nonlinearShrinkage_bimodal_expDecay_witness` for
+  a joint non-degenerate bimodal/KMS witness.
 -/
 
 public section
@@ -72,7 +79,7 @@ private lemma re_ofReal_add_I_mul (a b : ℝ) : ((a : ℂ) + Complex.I * (b : �
 private lemma im_ofReal_add_I_mul (a b : ℝ) : ((a : ℂ) + Complex.I * (b : ℂ)).im = b := by
   simp only [add_im, ofReal_im, zero_add, mul_im, I_re, I_im, ofReal_re, one_mul, mul_zero]
 
-/-- Asymptotic eigenvector overlap kernel (``)
+/-- Asymptotic eigenvector overlap kernel (Eq. (47))
 $(\pi \rho_{\mathrm{val}})^{-1}\,\mathrm{Im}\!\left(\frac{Z}{\lambda (Z - c)}\right)$. -/
 def asymptoticOverlap (ρ_val lam : ℝ) (Z : ℂ) (c : ℝ) : ℝ :=
   (Real.pi * ρ_val)⁻¹ * ((Z / (lam : ℂ)) * (Z - (c : ℂ))⁻¹).im
@@ -107,7 +114,7 @@ theorem integral_asymptoticOverlap (ρ_C : Measure ℝ) [IsProbabilityMeasure ρ
     ← stieltjesTransform_eq_integral ρ_C Z]
 
 /-- Integral of $c \cdot \mathrm{asymptoticOverlap}$ against `ρ_C` recovers the normalized
-imaginary part of $(Z / \lambda) m_{\rho_C}(Z)$ when $\mathrm{Im}\,Z \neq 0$ (``).
+imaginary part of $(Z / \lambda) m_{\rho_C}(Z)$ when $\mathrm{Im}\,Z \neq 0$ (Eq. (48)).
 -/
 theorem integral_mul_asymptoticOverlap (ρ_C : Measure ℝ) [IsProbabilityMeasure ρ_C]
     {ρ_val lam : ℝ} {Z : ℂ} (hZ : Z.im ≠ 0) :
@@ -121,14 +128,14 @@ theorem integral_mul_asymptoticOverlap (ρ_C : Measure ℝ) [IsProbabilityMeasur
     rw [asymptoticOverlap_apply, mul_left_comm, ← Complex.im_ofReal_mul]; congr 2; ring
   simp_rw [hpt, integral_const_mul, him, integral_const_mul, ← scalarMTransform_eq_integral ρ_C hZ]
 
-/-- Real part $\alpha = q (\pi \lambda h - 1)$ of $u = q m$ (``). -/
+/-- Real part $\alpha = q (\pi \lambda h - 1)$ of $u = q m$ (Eq. (51)). -/
 def shrinkageAlpha (q lam h_val : ℝ) : ℝ := q * (Real.pi * lam * h_val - 1)
 theorem shrinkageAlpha_def (q lam h_val : ℝ) :
     shrinkageAlpha q lam h_val = q * (Real.pi * lam * h_val - 1) := by rw [shrinkageAlpha]
 @[simp, grind =] theorem shrinkageAlpha_apply (q lam h_val : ℝ) :
     shrinkageAlpha q lam h_val = q * (Real.pi * lam * h_val - 1) := by rw [shrinkageAlpha_def]
 
-/-- Imaginary part $\beta = q \pi \lambda \rho$ of $u = q m$ (``). -/
+/-- Imaginary part $\beta = q \pi \lambda \rho$ of $u = q m$ (Eq. (51)). -/
 def shrinkageBeta (q lam ρ_val : ℝ) : ℝ := q * Real.pi * lam * ρ_val
 theorem shrinkageBeta_def (q lam ρ_val : ℝ) :
     shrinkageBeta q lam ρ_val = q * Real.pi * lam * ρ_val := by rw [shrinkageBeta]
@@ -136,7 +143,7 @@ theorem shrinkageBeta_def (q lam ρ_val : ℝ) :
     shrinkageBeta q lam ρ_val = q * Real.pi * lam * ρ_val := by rw [shrinkageBeta_def]
 
 /-- Observable complex auxiliary parameter $u = \alpha + i \beta = q m_E(\lambda - i 0^+)$
-(``). -/
+(Eq. (50)). -/
 def shrinkageU (q lam h_val ρ_val : ℝ) : ℂ :=
   (shrinkageAlpha q lam h_val : ℂ) + Complex.I * (shrinkageBeta q lam ρ_val : ℂ)
 theorem shrinkageU_def (q lam h_val ρ_val : ℝ) : shrinkageU q lam h_val ρ_val =
@@ -155,7 +162,7 @@ theorem im_shrinkageU (q lam h_val ρ_val : ℝ) :
     (shrinkageU q lam h_val ρ_val).im = shrinkageBeta q lam ρ_val := by
   rw [shrinkageU_def, im_ofReal_add_I_mul]
 
-/-- Nonlinear shrinkage factor $\mathrm{Im}\,\chi_A(u) / \mathrm{Im}\,u$ (``). -/
+/-- Nonlinear shrinkage factor $\mathrm{Im}\,\chi_A(u) / \mathrm{Im}\,u$ (Eq. (52)). -/
 def shrinkageFactor (χ_A : ℂ → ℂ) (u : ℂ) : ℝ := (χ_A u).im / u.im
 theorem shrinkageFactor_def (χ_A : ℂ → ℂ) (u : ℂ) :
     shrinkageFactor χ_A u = (χ_A u).im / u.im := by rw [shrinkageFactor]
@@ -226,7 +233,7 @@ theorem nonlinearShrinkage_eq_oracle_integral (ρ_C : Measure ℝ) [IsProbabilit
 
 /-- Specialization of `nonlinearShrinkage_eq_oracle_integral` to a sample spectral density `ρ_E`
 and its Cauchy principal-value Hilbert transform `densityHilbert ρ_E lam`
-(``--``). -/
+(Eq. (50)--Eq. (52)). -/
 theorem nonlinearShrinkage_densityHilbert_eq_oracle_integral (ρ_C : Measure ℝ)
     [IsProbabilityMeasure ρ_C] (χ_A : ℂ → ℂ) (ρ_E : ℝ → ℝ) {q lam : ℝ} (hq : 0 < q)
     (hlam : 0 < lam) (hρ : 0 < ρ_E lam) :
@@ -247,7 +254,7 @@ theorem tendsto_sTransform_shrinkageU_zero {ρ_A : Measure ℝ} (hρ_A : HasComp
     (hm1 : measureMoment ρ_A 1 = 1) {lam ρ_val : ℝ} (h_val : ℝ) :
     Tendsto (fun q : ℝ ↦ sTransform ρ_A (shrinkageU q lam h_val ρ_val)) (𝓝[>] 0) (𝓝 1) := by
   have hcont : ContinuousAt (sTransform ρ_A) 0 := continuousAt_sTransform_zero hρ_A
-  rw [ContinuousAt, sTransform_zero, hm1, Complex.ofReal_one, inv_one] at hcont
+  rw [ContinuousAt, sTransform_zero hρ_A, hm1, Complex.ofReal_one, inv_one] at hcont
   have hu : Tendsto (fun q : ℝ ↦ shrinkageU q lam h_val ρ_val) (𝓝[>] 0) (𝓝 0) := by
     have hcont_u : Continuous (fun q : ℝ ↦ shrinkageU q lam h_val ρ_val) := by
       simp_rw [shrinkageU_eq_mul]; fun_prop
@@ -289,7 +296,7 @@ theorem identityChi_def (z : ℂ) : identityChi z = z / (1 + z) := by rw [identi
   rw [identityChi_def]
 
 /-- Ledoit--Peche shrinkage factor $\left|1 + u\right|^{-2} = (\|1 + u\|^2)^{-1}$
-(``). -/
+(Eq. (53)). -/
 def ledoitPecheFactor (u : ℂ) : ℝ := (‖1 + u‖ ^ 2)⁻¹
 theorem ledoitPecheFactor_def (u : ℂ) : ledoitPecheFactor u = (‖1 + u‖ ^ 2)⁻¹ := by
   rw [ledoitPecheFactor]

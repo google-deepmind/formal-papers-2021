@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dmitry Yampolsky, N. L. Harshman, Vanja
    Dunjko, Zaijong Hwang, Maxim Olshanii, "Quantum Chirikov criterion: Two particles in a box as
-   a toy model for a quantum gas", arXiv:2104.12193 (v1), https://arxiv.org/abs/2104.12193, DOI:
+   a toy model for a quantum gas", arXiv:2104.12193 (v4), https://arxiv.org/abs/2104.12193, DOI:
    https://doi.org/10.21468/SciPostPhys.12.1.035. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -25,7 +25,7 @@ import Mathlib.NumberTheory.ZetaValues
 # Quantum Chirikov Threshold, Coprime Resonance Density, and Classical Overlap
 
 Formalization of Sections 3–4 and Appendix A.2–A.3 of Yampolsky, Harshman, Dunjko, Hwang, and
-Olshanii (`arXiv:2104.12193v1`) under standard Lean axioms.
+Olshanii (`arXiv:2104.12193v4`) under standard Lean axioms.
 
 ## Main declarations
 

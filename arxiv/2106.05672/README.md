@@ -1,13 +1,15 @@
 # Zeckendorf Expansion, Dirichlet Series and Infinite Series Involving the Infinite Fibonacci Word
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Author**: Shuo Li
-- **Source**: `arXiv:2106.05672v1` (<https://arxiv.org/abs/2106.05672>, June 10, 2021)
+- **Source**: `arXiv:2106.05672v2` (<https://arxiv.org/abs/2106.05672>, June 10, 2021)
 - **Namespace**: `Papers.arxiv_2106_05672`
 - **Axioms**: Standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`)
 
 ## Scope
 
-This formalization covers all definitions, propositions, remarks, theorems, corollaries, and proofs in Sections 1–5 of `arXiv:2106.05672v1` under standard Lean axioms. Where literal equations or constants printed in `arXiv:2106.05672v1` contain algebraic or boundary-term discrepancies (detailed in [Formalization Notes](#formalization-notes)), both the repaired statements and compiling counterexample witnesses to the literal expressions are formalized.
+This formalization covers all definitions, propositions, remarks, theorems, corollaries, and proofs in Sections 1–5 of `arXiv:2106.05672v2` under standard Lean axioms. Where literal equations or constants printed in `arXiv:2106.05672v2` contain algebraic or boundary-term discrepancies (detailed in [Formalization Notes](#formalization-notes)), both the repaired statements and compiling counterexample witnesses to the literal expressions are formalized.
 
 ## Module Overview
 
@@ -36,25 +38,25 @@ This formalization covers all definitions, propositions, remarks, theorems, coro
 - **Title**: *Zeckendorf expansion, Dirichlet series and infinite series involving the infinite Fibonacci word*
 - **Author(s)**: Shuo Li
 - **Copyright**: Copyright © 2021 Shuo Li (retained under CC BY 4.0).
-- **Source**: <https://arxiv.org/abs/2106.05672> (`arXiv:2106.05672v1`); arXiv math.NT (2021)
+- **Source**: <https://arxiv.org/abs/2106.05672> (`arXiv:2106.05672v2`); arXiv math.NT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (<https://creativecommons.org/licenses/by/4.0/>, legal code: <https://creativecommons.org/licenses/by/4.0/legalcode>)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see <https://creativecommons.org/licenses/by/4.0/legalcode>).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint; see [Formalization Notes](#formalization-notes) for documented repairs to source equations and constants. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Formalization Notes
 
-All items below refer to the compiled LaTeX source (`g0_5_.tex`) of `arXiv:2106.05672v1`. Each discrepancy is accompanied by a compiling Lean 4 counterexample witness on the paper's actual definitions and by the repaired formal statement.
+All items below refer to the compiled LaTeX source (`g0_5_.tex`) of `arXiv:2106.05672v2`. Each discrepancy is accompanied by a compiling Lean 4 counterexample witness on the paper's actual definitions and by the repaired formal statement.
 
 ### 1. Fibonacci Morphism (`g0_5_.tex`, lines 74 and 177): Swapped image rules `0 → 0, 1 → 0,1`
 
-- **Source statement (`arXiv:2106.05672v1`, lines 74 and 177)**: Sections 1 and 3 describe the infinite Fibonacci word $(f(n))_{n \in \mathbb{N}^+}$ as the fixed point of the morphism $0 \to 0$ and $1 \to 0, 1$.
+- **Source statement (`arXiv:2106.05672v2`, lines 74 and 177)**: Sections 1 and 3 describe the infinite Fibonacci word $(f(n))_{n \in \mathbb{N}^+}$ as the fixed point of the morphism $0 \to 0$ and $1 \to 0, 1$.
 - **Discrepancy**: The morphism $0 \to 0, 1 \to 0, 1$ has unique infinite fixed point $0000\dots$ (and is non-prolongable at $1$). The infinite Fibonacci word $f = 01001010\dots$ (OEIS A003849) is the unique infinite fixed point starting at $0$ of the standard Fibonacci morphism $0 \to 0, 1$ and $1 \to 0$.
 - **Counterexample witness**: [`isInfiniteFixedPoint_swappedFibMorphism_iff`](Papers/arxiv_2106_05672/MorphicWords.lean) proves that every infinite fixed point of `swappedFibMorphism` (`0 ↦ [0]`, `1 ↦ [0, 1]`) is identically `0`.
 - **Repaired statement**: [`fibMorphism`](Papers/arxiv_2106_05672/MorphicWords.lean) (`0 ↦ [0, 1]`, `1 ↦ [0]`) defines the standard Fibonacci morphism, `List.fibonacciWord` (`PaperLib.Combinatorics.Words.FibonacciWord`, exposed as 1-indexed [`fibWord`](Papers/arxiv_2106_05672/MorphicWords.lean)) is proved to be its unique infinite fixed point ([`isInfiniteFixedPoint_fibonacciWord`](Papers/arxiv_2106_05672/MorphicWords.lean), [`eq_fibonacciWord_of_isInfiniteFixedPoint`](Papers/arxiv_2106_05672/MorphicWords.lean)).
 
 ### 2. Corollary 1 (`g0_5_.tex`, line 272): Missing `n = 1` exclusion in the union identity
 
-- **Source statement (`arXiv:2106.05672v1`, line 272)**:
+- **Source statement (`arXiv:2106.05672v2`, line 272)**:
   $$\{\beta\delta(n) \mid n \in \mathbb{N}^+\} \cup \left\{\beta\delta(n) + \frac{1}{\sqrt{5}}\beta^2 \;\middle|\; n \in \mathbb{N}^+\right\} = \{\delta(n) \mid n \in \mathbb{N}^+, n \geq 1\}.$$
 - **Discrepancy**: In Proposition 6 (line 261), the index union is $\{\tau_0(n) \mid n \in \mathbb{N}^+\} \cup \{\tau_1(n) \mid n \in \mathbb{N}^+\} = \{n \in \mathbb{N}^+ \mid n \geq 2\}$. Since $\delta(\tau_0(n)) = \beta\delta(n)$, $\delta(\tau_1(n)) = \beta\delta(n) + \beta^2/\sqrt{5}$, and $\delta$ is strictly increasing, the image under $\delta$ is $\{\delta(n) \mid n \geq 2\}$ and omits $\delta(1) = \beta^2/\sqrt{5}$.
 - **Counterexample witness**: [`delta_one_not_mem_scaled_union`](Papers/arxiv_2106_05672/ZeckendorfDelta.lean) and [`scaled_union_ne_all_pos_delta`](Papers/arxiv_2106_05672/ZeckendorfDelta.lean).
@@ -62,14 +64,14 @@ All items below refer to the compiled LaTeX source (`g0_5_.tex`) of `arXiv:2106.
 
 ### 3. Remark 1 (`g0_5_.tex`, lines 231–246): Incomplete transition diagram on `(state 1, input 1)`
 
-- **Source statement (`arXiv:2106.05672v1`, lines 231–246)**: Remark 1 states that $(f(n))_{n \in \mathbb{N}^+}$ is the output of the direct automaton with transitions $s_0 \xrightarrow{1} s_0$, $s_0 \xrightarrow{0} s_1$, and $s_1 \xrightarrow{0} s_0$ on the Zeckendorf expansion of $n$.
+- **Source statement (`arXiv:2106.05672v2`, lines 231–246)**: Remark 1 states that $(f(n))_{n \in \mathbb{N}^+}$ is the output of the direct automaton with transitions $s_0 \xrightarrow{1} s_0$, $s_0 \xrightarrow{0} s_1$, and $s_1 \xrightarrow{0} s_0$ on the Zeckendorf expansion of $n$.
 - **Discrepancy**: Although a valid Zeckendorf expansion contains no adjacent `11`, the automaton enters state $s_1$ after reading `0` and therefore reaches `(s_1, 1)` on inputs containing the valid substring `101` (for example, $n = 4 = F_4 + F_2$, whose MSB-first Zeckendorf expansion is `101`). No outgoing edge from $s_1$ labeled `1` is drawn in the TikZ diagram.
 - **Counterexample witness**: [`foldlM_remarkPartialStep_zeckWordMSB_four`](Papers/arxiv_2106_05672/FibonacciAutomata.lean) proves that running the literal three-edge transition table `remarkPartialStep` on `zeckWordMSB 4 = [1, 0, 1]` halts with `none`.
 - **Repaired statement**: [`remarkFibDFAO`](Papers/arxiv_2106_05672/FibonacciAutomata.lean) completes the diagram with the reset edge $s_1 \xrightarrow{1} s_0$, and [`remarkFibDFAO_output_zeckWordMSB`](Papers/arxiv_2106_05672/FibonacciAutomata.lean) proves that its output equals $f(n)$ for all $n \geq 1$.
 
 ### 4. Equations (3)–(5) (`g0_5_.tex`, lines 297, 305, 312): Boundary term and denominator factor
 
-- **Source statements (`arXiv:2106.05672v1`, lines 297, 305, 312)**:
+- **Source statements (`arXiv:2106.05672v2`, lines 297, 305, 312)**:
   - Eq. (3): $F(s) = \beta^{-s} F(s) + G(s) + \frac{1}{\delta^s(1)}$.
   - Eq. (4): $G(s) = H(s) - \frac{\beta^{-2s}}{1 - \beta^{-2s}} G(s)$.
   - Eq. (5): $(1 - \beta^{-s}) F(s) = (1 - \beta^{-2s}) H(s) + \frac{1}{\delta^s(1)}$.
@@ -82,7 +84,7 @@ All items below refer to the compiled LaTeX source (`g0_5_.tex`) of `arXiv:2106.
 
 ### 5. Theorem 1 (`g0_5_.tex`, lines 80, 328–332): Shifted pole locus in the meromorphic continuation of `F(s)`
 
-- **Source statement (`arXiv:2106.05672v1`, lines 80, 331–332)**: Theorem 1 states that the poles of the meromorphic continuation of $F(s)$ are located on the set of zeros of $s \mapsto 1 - 2\beta^{-s} + \beta^{-3s}$.
+- **Source statement (`arXiv:2106.05672v2`, lines 80, 331–332)**: Theorem 1 states that the poles of the meromorphic continuation of $F(s)$ are located on the set of zeros of $s \mapsto 1 - 2\beta^{-s} + \beta^{-3s}$.
 - **Discrepancy**: Substituting the corrected identity $(1 - \beta^{-s}) F(s) = (1 - \beta^{-2s})(H(s) + \delta(1)^{-s})$ into the binomial expansion (6) gives
   $$(1 - 2\beta^{-s} + \beta^{-3s}) F(s) = (\beta^{-s} - \beta^{-3s}) \sum_{m \geq 1} \left(\frac{\beta}{\sqrt{5}}\right)^m \binom{-s}{m} F(s + m) + (1 - \beta^{-2s})\delta(1)^{-s}.$$
   Because the right-hand side contains $F(s + m)$ for all $m \geq 1$, poles of $F$ at $w$ propagate leftward to $s = w - m$ for positive integers $m$. In particular, $w_0 = -1 + \frac{i\pi}{\ln\beta}$ lies on $\mathrm{Re}(w) = -1$, satisfies $1 - 2\beta^{-w_0} + \beta^{-3w_0} = 1 + 2\beta - \beta^3 = 0$, and is a pole of `meroF`, which propagates to a pole of `meroF` at $s_0 = w_0 - 1 = -2 + \frac{i\pi}{\ln\beta}$, where $1 - 2\beta^{-s_0} + \beta^{-3s_0} = 1 + 2\beta^2 - \beta^6 = -6\beta - 2 = -5 - 3\sqrt{5} \neq 0$.
@@ -91,7 +93,7 @@ All items below refer to the compiled LaTeX source (`g0_5_.tex`) of `arXiv:2106.
 
 ### 6. Section 5 & Theorem 2 (`g0_5_.tex`, lines 84–92, 469–604): Right-hand side constants in Propositions 8–10, Corollary 3, Equation (23), and Theorem 2
 
-- **Source statements (`arXiv:2106.05672v1`, lines 86–90, 476, 485, 492, 495, 508, 514, 588–603)**:
+- **Source statements (`arXiv:2106.05672v2`, lines 86–90, 476, 485, 492, 495, 508, 514, 588–603)**:
   - Eq. (19) (line 476): $\lim_{s \to 0} \frac{P(s)}{s} = \frac{\beta + 1}{\sqrt{5}} P(1)$, yielding $P(1) = \frac{\beta - 1}{\beta^2} \ln\beta$ in Proposition 8 (line 485) and Theorem 2 (1) (line 86).
   - Corollary 3 (lines 492, 495) and Theorem 2 (2)–(3) (lines 87–88): right-hand sides $\beta^{-1}\ln\beta$ and $\beta^{-2}\ln\beta$.
   - Eq. (23) (line 508): $\delta(2) = \sum_{n \geq 2} (\delta(n) - \delta(n + 1))$, yielding $\beta^2 - \frac{\beta - 1}{\beta^2}\ln\beta$ in Proposition 9 (line 514) and Theorem 2 (4) (line 89).

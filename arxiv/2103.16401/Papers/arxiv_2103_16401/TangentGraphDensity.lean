@@ -18,7 +18,7 @@ public import Papers.arxiv_2103_16401.UniqueTangentSubgroup
 
 This module formalizes Lemmas 4.7–4.8 and Theorem 4.9 of Section 4 (`\label{APPtan}`, lines
 488–544) of Pertti Mattila's *Parabolic rectifiability, tangent planes and tangent measures*
-(`arXiv:2103.16401v2`):
+(`arXiv:2103.16401v4`):
 
 1. **Lemma 4.7 (`\label{tangraph}`, lines 488–502)**: for $A \subseteq V \in P(n, m)$ and an
    $L$-Lipschitz graph map $g : A \to V^\perp$, at $\mathcal{H}^m$-almost every $a \in G_g$ one has
@@ -37,7 +37,7 @@ This module formalizes Lemmas 4.7–4.8 and Theorem 4.9 of Section 4 (`\label{AP
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2103.16401v2`, Section 4 `\label{APPtan}`):
+* `main.tex` (`arXiv:2103.16401v4`, Section 4 `\label{APPtan}`):
   * Lemma 4.7 `\label{tangraph}` (lines 488–502):
     `ParabolicSpace.ae_closure_image_proj_support_eq_of_isParabolicLipschitzGraphFun`.
   * Lemma 4.8 `\label{apprtanlm}` (lines 503–521):

@@ -1,8 +1,8 @@
 module
 /- Source paper attribution (adapted work):
    Author: Michael P. May, "Properties of Higher-Order Prime Number Sequences",
-   Missouri J. Math. Sci. 32(2) (2020), DOI: 10.35834/2020/3202158, arXiv:2108.04662 (v1),
-   https://arxiv.org/abs/2108.04662v1. Copyright (c) 2020-2021 Michael P. May.
+   Missouri J. Math. Sci. 32(2) (2020), DOI: 10.35834/2020/3202158, arXiv:2108.04662 (v2),
+   https://arxiv.org/abs/2108.04662v2. Copyright (c) 2020-2021 Michael P. May.
    Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/ ; legal code:
    https://creativecommons.org/licenses/by/4.0/legalcode), provided without warranties
    (Section 5 disclaimer of warranties). This Lean 4 file is an AI-generated formalization
@@ -18,7 +18,7 @@ This module formalizes the foundational objects and uniqueness theorem for highe
 number sequences and the self-indexing partition of the prime numbers from Section 1 (together
 with the concrete higher-order sequence definitions of Equations (2.3)–(2.7)) of Michael P. May,
 *Properties of Higher-Order Prime Number Sequences*, Missouri J. Math. Sci. 32(2) (2020),
-`arXiv:2108.04662v1`.
+`arXiv:2108.04662v2`.
 
 Starting from the $1$-indexed enumeration $n \mapsto p_n$ of the prime numbers (`oneIndexedPrime`,
 guarded by $p_0 = 0$), every index set $I \subseteq \mathbb{N}$ determines a prime-indexed subset
@@ -63,7 +63,7 @@ membership in $\mathbb{P}'$ and $\mathbb{P}''$ by the parity of `primeOrder`.
 
 ## Formalization notes
 
-* In the proof of Theorem 1.1 (`Higher_Order_Prime_Number_Sequences.tex`, `arXiv:2108.04662v1`,
+* In the proof of Theorem 1.1 (`Higher_Order_Prime_Number_Sequences.tex`, `arXiv:2108.04662v2`,
   line 135), when $q_1 < \dots < q_n$ denote the $n$ smallest elements of $I$ and $q$ is the least
   prime outside $\{q_1, \dots, q_n, p_{q_1}, \dots, p_{q_n}\}$, the proof writes that one assumed
   $q > p_{q_n}$. Already for $n = 2$ we have $q_1 = 2$, $q_2 = 5$, $p_{q_1} = 3$, $p_{q_2} = 11$,

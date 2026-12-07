@@ -15,11 +15,11 @@ module
 -/
 
 public import Papers.arxiv_2105_11642.DiscreteConvolution
-public import Papers.arxiv_2105_11642.GroupConvolution
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Topology.Algebra.Monoid
 import Mathlib.Topology.MetricSpace.Bounded
+import Papers.arxiv_2105_11642.GroupConvolution
 
 /-!
 # Majorant Theorem on Arbitrary Discrete Groups (`arXiv:2105.11642`, Remark 4.5)
@@ -35,7 +35,7 @@ discrete group $\Gamma$, abelian or not:
   $(b * \tilde b)^{*(j-1)} * b \ge |c|$ pointwise on $\Gamma$.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_11642
 
@@ -122,12 +122,14 @@ private lemma isNonnegCoeff_pow {Γ : Type*} [Group Γ] {u : MonoidAlgebra ℂ �
   | succ m ih => rw [pow_succ]; exact isNonnegCoeff_mul ih hu
 
 private lemma isNonnegCoeff_groupGramPow {Γ : Type*} [Group Γ] (j : ℕ) {u : MonoidAlgebra ℂ Γ}
-    (hu : IsNonnegCoeff u) : IsNonnegCoeff (groupGramPow j u) :=
-  isNonnegCoeff_pow (isNonnegCoeff_mul (isNonnegCoeff_groupInvolution hu) hu) j
+    (hu : IsNonnegCoeff u) : IsNonnegCoeff (groupGramPow j u) := by
+  rw [groupGramPow_def]
+  exact isNonnegCoeff_pow (isNonnegCoeff_mul (isNonnegCoeff_groupInvolution hu) hu) j
 
 private lemma isNonnegCoeff_groupAltPow {Γ : Type*} [Group Γ] (j : ℕ) {u : MonoidAlgebra ℂ Γ}
-    (hu : IsNonnegCoeff u) : IsNonnegCoeff (groupAltPow j u) :=
-  isNonnegCoeff_mul
+    (hu : IsNonnegCoeff u) : IsNonnegCoeff (groupAltPow j u) := by
+  rw [groupAltPow_def]
+  exact isNonnegCoeff_mul
     (isNonnegCoeff_pow (isNonnegCoeff_mul hu (isNonnegCoeff_groupInvolution hu)) (j - 1)) hu
 
 private lemma groupInvolution_mul_group {Γ : Type*} [Group Γ] (u v : MonoidAlgebra ℂ Γ) :
@@ -218,6 +220,7 @@ private lemma groupGramPow_coeff_one_im_and_nonneg {Γ : Type*} [Group Γ] (j : 
   rcases Nat.even_or_odd j with ⟨m, rfl⟩ | ⟨m, rfl⟩
   · have hpow : P ^ (m + m) = groupInvolution (P ^ m) * P ^ m := by
       rw [hinv_pow P m hP, ← pow_add]
+    rw [groupGramPow_def]
     change ((P ^ (m + m)).coeff 1).im = 0 ∧ 0 ≤ ((P ^ (m + m)).coeff 1).re
     rw [hpow, coeff_groupInvolution_mul_one, Complex.im_sum, Complex.re_sum]
     exact ⟨Finset.sum_eq_zero fun _ _ ↦ by norm_cast,
@@ -237,6 +240,7 @@ private lemma groupGramPow_coeff_one_im_and_nonneg {Γ : Type*} [Group Γ] (j : 
         _ = (groupInvolution (u * P ^ m) * (u * P ^ m)).coeff 1 := by
               rw [coeff_mul_one_comm (u * P ^ m) (P ^ m * groupInvolution u),
                 groupInvolution_mul_group, hinv_pow P m hP]
+    rw [groupGramPow_def]
     change ((P ^ (2 * m + 1)).coeff 1).im = 0 ∧ 0 ≤ ((P ^ (2 * m + 1)).coeff 1).re
     rw [hpow, coeff_groupInvolution_mul_one, Complex.im_sum, Complex.re_sum]
     exact ⟨Finset.sum_eq_zero fun _ _ ↦ by norm_cast,
@@ -661,8 +665,9 @@ theorem theorem_light_group {Γ : Type*} [Group Γ] {j : ℕ} (hj : 1 ≤ j)
           split_ifs
           · exact (ih α).mul (hstep_cont β)
           · exact continuous_const
-    have hgram_cont : Continuous (fun x : S → ℝ ↦ ((groupGramPow j (embed x)).coeff 1).re) :=
-      Complex.continuous_re.comp (hcoeff_cont j 1)
+    have hgram_cont : Continuous (fun x : S → ℝ ↦ ((groupGramPow j (embed x)).coeff 1).re) := by
+      simp_rw [groupGramPow_def]
+      exact Complex.continuous_re.comp (hcoeff_cont j 1)
     have hK_closed : IsClosed K := by
       have h1 : IsClosed {x : S → ℝ | ∀ s : S, 0 ≤ x s} := by
         have heq : {x : S → ℝ | ∀ s : S, 0 ≤ x s} =
@@ -708,10 +713,12 @@ theorem theorem_light_group {Γ : Type*} [Group Γ] {j : ℕ} (hj : 1 ≤ j)
         rw [hpow_single j, MonoidAlgebra.coeff_single]
         simp only [Finsupp.single_eq_same, Complex.ofReal_re]
       have hle_M : (x s) ^ (2 * j) ≤ M := by
+        have hx2 := hx.2
+        rw [groupGramPow_def] at hx2
         rw [← hgram_ks]
         exact (le_abs_self _).trans
           ((Complex.abs_re_le_norm _).trans
-            ((wordProd_coeff_one_norm_le (hembed_nonneg x hx.1) hdom_s j).trans hx.2))
+            ((wordProd_coeff_one_norm_le (hembed_nonneg x hx.1) hdom_s j).trans hx2))
       have hle_M1 : (x s) ^ (2 * j) ≤ M + 1 := by linarith
       calc x s = ((x s) ^ (2 * j)) ^ (1 / (2 * (j : ℝ))) := by
             rw [← Real.rpow_natCast, ← Real.rpow_mul hx_nonneg, Nat.cast_mul, Nat.cast_ofNat,
@@ -895,7 +902,7 @@ theorem theorem_light_group {Γ : Type*} [Group Γ] {j : ℕ} (hj : 1 ≤ j)
           abs_of_nonneg (hb₀_nonneg γ).2]
         exact mul_le_of_le_one_left (hb₀_nonneg γ).2 (hcs_norm _)
       have hgram_k_le : ((groupGramPow j k).coeff 1).re ≤ M := by
-        rw [← hb₀_gram_eq]
+        rw [← hb₀_gram_eq, groupGramPow_def, groupGramPow_def]
         exact (le_abs_self _).trans
           ((Complex.abs_re_le_norm _).trans (wordProd_coeff_one_norm_le hb₀_nonneg hdom_k j))
       have hgram_k_nonneg : 0 ≤ ((groupGramPow j k).coeff 1).re :=

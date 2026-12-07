@@ -27,7 +27,7 @@ import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Pushforward
 # Radial Test Regularizations and Monotone Decomposition
 
 This module formalizes the first part of Section 2 (`main.tex:538-658, 698-700`) of
-Benedetto–Caglioti–Rossi (`arXiv:2110.08099v1`):
+Benedetto–Caglioti–Rossi (`arXiv:2110.08099v2`):
 
 1. **Atomic discrepancy separation remarks (`discrepancyDist_dirac_ne`,
    `wassersteinEDist_toReal_dirac`, `inv_natCast_le_discrepancyDist_empirical_of_null`)**:

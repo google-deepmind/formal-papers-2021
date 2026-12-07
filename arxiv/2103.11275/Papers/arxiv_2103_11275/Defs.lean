@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yao-Hung Hubert Tsai, Martin Q. Ma, Muqiao
    Yang, Han Zhao, Louis-Philippe Morency, Ruslan Salakhutdinov, "Self-supervised Representation
-   Learning with Relative Predictive Coding", arXiv:2103.11275 (v1),
+   Learning with Relative Predictive Coding", arXiv:2103.11275 (v3),
    https://arxiv.org/abs/2103.11275. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ public import Mathlib.MeasureTheory.Measure.Prod
 # Definitions for Relative Predictive Coding
 
 Core measure-theoretic, variational, empirical, and neural-network definitions for
-*Self-supervised Representation Learning with Relative Predictive Coding* (`arXiv:2103.11275v1`).
+*Self-supervised Representation Learning with Relative Predictive Coding* (`arXiv:2103.11275v3`).
 
 ## Main declarations
 
@@ -62,7 +62,7 @@ Core measure-theoretic, variational, empirical, and neural-network definitions f
   `sections/proofs/proof_chi_RPC.tex` (``),
   `sections/proofs/proof_prop1.tex` (``, ``,
   ``, ``, ``),
-  `sections/experiment/vision.tex`, and `sections/experiment/speech.tex` in `arXiv:2103.11275v1`.
+  `sections/experiment/vision.tex`, and `sections/experiment/speech.tex` in `arXiv:2103.11275v3`.
 
 ## Formalization Notes
 

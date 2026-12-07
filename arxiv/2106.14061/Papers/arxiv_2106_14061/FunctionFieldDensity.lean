@@ -13,7 +13,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Brian D. Sittinger and Vickie V. Chen,
-"The Density of Tuples Restricted by Relatively r-Prime Conditions", arXiv:2106.14061 (v1),
+"The Density of Tuples Restricted by Relatively r-Prime Conditions", arXiv:2106.14061 (v2),
 https://arxiv.org/abs/2106.14061. Original paper copyright (c) 2021 Brian D. Sittinger and
 Vickie V. Chen, licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
@@ -36,7 +36,7 @@ import Mathlib.Data.ZMod.Basic
 
 This module formalizes Theorem 1.6, its Euler-product positivity dichotomy, Corollary 3.5, and
 Section 3 errata witnesses of Brian D. Sittinger and Vickie V. Chen, *The Density of Tuples
-Restricted by Relatively `r`-Prime Conditions* (`arXiv:2106.14061v1`), over `Fq[X]` for any
+Restricted by Relatively `r`-Prime Conditions* (`arXiv:2106.14061v2`), over `Fq[X]` for any
 finite field `Fq`:
 
 1. **Theorem 1.6**: `hasPolyDensity_polyRelRPrimeSet`, proved for all `1 ≤ r`,
@@ -59,7 +59,7 @@ finite field `Fq`:
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2106.14061v1`), Sections 1 and 3:
+- `main.tex` (`arXiv:2106.14061v2`), Sections 1 and 3:
   - Theorem 1.6 (`main.tex` lines 98–102, 419–485): `monicIrredUpTo`,
     `hasPolyDensity_polyRelRPrimeSet`, `tprod_localEulerFactor_poly_pos_iff`.
   - Corollary 3.5 (`main.tex` lines 491–495): `hasPolyDensity_isJWiseRelativelyRPrime`.

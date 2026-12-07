@@ -1,5 +1,7 @@
 # On the 2-adic valuation of ($a^b-c^d$)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a Lean 4 formalization of all mathematical definitions, lemmas, theorems, worked periodic examples, asymptotic limits, and 2-adic logarithmic approximations in Luca Onnis, *On the 2-adic valuation of ($a^b-c^d$)* (`arXiv:2108.13471`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero external megatheorems.
 
 ## Formalization Notes
@@ -26,7 +28,7 @@ This directory contains a Lean 4 formalization of all mathematical definitions, 
 - **Title**: *On the 2-adic valuation of ($a^b-c^d$)*
 - **Author(s)**: Luca Onnis
 - **Copyright**: Copyright © 2021 Luca Onnis (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.13471 (`arXiv:2108.13471`); arXiv math.NT (2021)
+- **Source**: https://arxiv.org/abs/2108.13471 (`arXiv:2108.13471v1`); arXiv math.NT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

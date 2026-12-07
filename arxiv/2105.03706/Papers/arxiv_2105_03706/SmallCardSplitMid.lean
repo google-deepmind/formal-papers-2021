@@ -12,6 +12,7 @@ module
 -/
 
 public import Papers.arxiv_2105_03706.UpperBoundStats
+import Papers.arxiv_2105_03706.GaussianCdf
 import Papers.arxiv_2105_03706.SmallCardSplitCommon
 
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -25,12 +26,12 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 This module formalizes the random balanced-partition (coin-flip) Berry–Esseen upper bound for
 $B_k[1]$ subsets $A \subseteq \{1, \dots, n\}$ in the lower-intermediate regime
 $k^{4/3} (\log k)^2 \le |A| < k^{5/3}$ with $\delta = \mathrm{Var}(A) / n^2 \ge \pi / 24$ from
-Section 2 (`\label{thm: normal upper bound}`) of Johnston, Tait, and Timmons (`arXiv:2105.03706v2`),
+Section 2 (Theorem 1.6) of Johnston, Tait, and Timmons (`arXiv:2105.03706v2`),
 replacing second-moment Chebyshev concentration with Hoeffding's Rademacher concentration bound.
 
 ## Main declarations
 
-* `Papers.«arxiv-2105.03706».card_pow_le_normal_upper_bound_one_of_mid_delta_ge_log_sq`:
+* `Papers.arxiv_2105_03706.card_pow_le_normal_upper_bound_one_of_mid_delta_ge_log_sq`:
   establishes
   `|A|^k ≤ ⌈k/2⌉! * ⌊k/2⌋! * √(π * k / 2) * (1 + 600 * k^(-1/3)) * n` for `10^40 ≤ k`, `1 ≤ n`,
   `k^(4/3) * (log k)^2 ≤ |A| < k^(5/3)`, and `π / 24 ≤ intVariance A / n^2` under standard Lean

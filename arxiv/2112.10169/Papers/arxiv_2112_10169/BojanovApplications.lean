@@ -22,7 +22,7 @@ import Papers.arxiv_2112_10169.Intertwining
 Weighted Bojanov–Chebyshev extremal theory for generalized algebraic polynomials (GAPs) and
 classical signed algebraic polynomials on compact intervals $[a, b]$, obtained via the affine and
 exponential-logarithmic bridge from `Papers.arxiv_2112_10169.IntervalPoly` and the
-sum-of-translates minimax, equioscillation, and intertwining theorems for `arXiv:2112.10169v2`.
+sum-of-translates minimax, equioscillation, and intertwining theorems for `arXiv:2112.10169v3`.
 
 ## Main declarations
 
@@ -46,7 +46,7 @@ sum-of-translates minimax, equioscillation, and intertwining theorems for `arXiv
 
 ## Source correspondence
 
-Anchored to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v2`):
+Anchored to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v3`):
 
 - `\label{thm:Bojanov}` (Section 1, lines 169–184): `Papers.arxiv_2112_10169.bojanovPoly`,
   `Papers.arxiv_2112_10169.supNormIcc`, `Papers.arxiv_2112_10169.bojanov_polynomial`.
@@ -61,7 +61,7 @@ Anchored to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v2`):
 
 ## Formalization Notes
 
-- In `arXiv:2112.10169v2`, Section 6.1 (line 1428), the displayed lower-and-upper sandwich
+- In `arXiv:2112.10169v3`, Section 6.1 (line 1428), the displayed lower-and-upper sandwich
   inequality prints
   `min_{i=0,...,n} M_i(x) < C_r^w[a, b] < min_{k=0,...,n} M_k(x)`,
   repeating $\min$ instead of $\max$ on the right-hand side;

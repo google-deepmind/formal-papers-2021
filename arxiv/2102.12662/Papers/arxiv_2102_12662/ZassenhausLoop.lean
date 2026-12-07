@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sandro Mattarei, "A sandwich in thin Lie
-   algebras", arXiv:2102.12662 (v1), https://arxiv.org/abs/2102.12662 (Proc. Edinb. Math. Soc.,
+   algebras", arXiv:2102.12662 (v2), https://arxiv.org/abs/2102.12662 (Proc. Edinb. Math. Soc.,
    II. Ser. 65 (2022), 136-145). Original paper copyright (c) 2021 Sandro Mattarei, licensed under
    CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -30,7 +30,7 @@ characteristic two whose second diamond occurs at degree $k = 7 = 2 \cdot 4 - 1 
 $y = t \otimes D_6 \in L_1$ spans $C_{L_1}(L_2)$ and satisfies both $(\mathrm{ad}\,y)^2 = 0$ and
 Kostrikin's full sandwich condition, establishing joint intended-domain satisfiability for the
 characteristic-two sandwich theorems of Sandro Mattarei, *A sandwich in thin Lie algebras*
-(`arXiv:2102.12662v1` / `arXiv:2102.12662`, `Sandwiches.tex`).
+(`arXiv:2102.12662v2` / `arXiv:2102.12662`, `Sandwiches.tex`).
 
 ## Main declarations
 

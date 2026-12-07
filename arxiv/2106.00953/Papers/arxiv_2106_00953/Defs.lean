@@ -274,39 +274,26 @@ theorem supNorm_le {α : Type*} {f : α → ℝ} {M : ℝ} (hM0 : 0 ≤ M) (hM :
 @[simp] theorem supNorm_zero {α : Type*} : supNorm (fun _ : α ↦ (0 : ℝ)) = 0 := by
   refine le_antisymm (supNorm_le le_rfl fun _ ↦ by simp) (supNorm_nonneg _)
 
-/-- Scaling identity for `supNorm`. -/
-theorem supNorm_const_mul {α : Type*} (c : ℝ) (f : α → ℝ) :
+/-- Scaling identity for `supNorm` on bounded functions. -/
+theorem supNorm_const_mul {α : Type*} (c : ℝ) {f : α → ℝ}
+    (hf : BddAbove (Set.range fun x ↦ |f x|)) :
     supNorm (fun x ↦ c * f x) = |c| * supNorm f := by
-  by_cases hα : Nonempty α
-  · rcases eq_or_ne c 0 with rfl | hc
-    · simp
-    have hpos : 0 < |c| := abs_pos.mpr hc
-    by_cases hbdd : BddAbove (Set.range fun x ↦ |f x|)
-    · obtain ⟨M, hM⟩ := hbdd
-      obtain ⟨x₀⟩ := hα
-      have hM0 : 0 ≤ M := (abs_nonneg _).trans (hM ⟨x₀, rfl⟩)
-      refine le_antisymm ?_ ?_
-      · refine supNorm_le (mul_nonneg hpos.le (supNorm_nonneg f)) fun x ↦ ?_
-        rw [abs_mul]
-        exact mul_le_mul_of_nonneg_left (le_csSup ⟨M, hM⟩ ⟨x, rfl⟩) hpos.le
-      · refine (le_inv_mul_iff₀ hpos).mp <|
-          supNorm_le (f := f) (mul_nonneg (inv_nonneg.mpr hpos.le) (supNorm_nonneg _)) fun x ↦ ?_
-        have hcf : ∀ y, |c * f y| ≤ |c| * M := fun y ↦ by
-          rw [abs_mul]
-          exact mul_le_mul_of_nonneg_left (hM ⟨y, rfl⟩) hpos.le
-        have h1 := abs_le_supNorm hcf x
-        rw [abs_mul] at h1
-        exact (le_inv_mul_iff₀ hpos).mpr (by linarith)
-    · have hbdd2 : ¬ BddAbove (Set.range fun x ↦ |c * f x|) := by
-        rintro ⟨N, hN⟩
-        refine hbdd ⟨|c|⁻¹ * N, fun _ ⟨x, hx⟩ ↦ ?_⟩
-        dsimp only at hx
-        rw [← hx, le_inv_mul_iff₀ hpos, ← abs_mul]
-        exact hN ⟨x, rfl⟩
-      rw [supNorm_def, supNorm_def, Real.sSup_of_not_bddAbove hbdd,
-        Real.sSup_of_not_bddAbove hbdd2, mul_zero]
-  · rw [not_nonempty_iff] at hα
-    simp [supNorm_def, Set.range_eq_empty]
+  rcases eq_or_ne c 0 with rfl | hc
+  · simp
+  have hpos : 0 < |c| := abs_pos.mpr hc
+  obtain ⟨M, hM⟩ := hf
+  refine le_antisymm ?_ ?_
+  · refine supNorm_le (mul_nonneg hpos.le (supNorm_nonneg f)) fun x ↦ ?_
+    rw [abs_mul]
+    exact mul_le_mul_of_nonneg_left (le_csSup ⟨M, hM⟩ ⟨x, rfl⟩) hpos.le
+  · refine (le_inv_mul_iff₀ hpos).mp <|
+      supNorm_le (f := f) (mul_nonneg (inv_nonneg.mpr hpos.le) (supNorm_nonneg _)) fun x ↦ ?_
+    have hcf : ∀ y, |c * f y| ≤ |c| * M := fun y ↦ by
+      rw [abs_mul]
+      exact mul_le_mul_of_nonneg_left (hM ⟨y, rfl⟩) hpos.le
+    have h1 := abs_le_supNorm hcf x
+    rw [abs_mul] at h1
+    exact (le_inv_mul_iff₀ hpos).mpr (by linarith)
 
 end TorusAndSupNorm
 
@@ -648,16 +635,16 @@ def kolmogorovOp {d : ℕ} (v : GeneralVelocityField d) (σ : ℝ)
 theorem kolmogorovOp_def {d : ℕ} (v : GeneralVelocityField d) (σ : ℝ) :
     kolmogorovOp v σ = fun f p ↦
       partialTau f p + (∑ i : Fin d, v.val i p * partialSpace i f p) +
-        (σ ^ 2 / 2) * laplacianSpace f p := by
-  rfl
+        (σ ^ 2 / 2) * laplacianSpace f p :=
+  by rfl
 
 /-- Pointwise evaluation of `kolmogorovOp`. -/
 @[simp] theorem kolmogorovOp_apply {d : ℕ} (v : GeneralVelocityField d) (σ : ℝ)
     (f : SpaceTimeTorus d → ℝ) (p : SpaceTimeTorus d) :
     kolmogorovOp v σ f p =
       partialTau f p + (∑ i : Fin d, v.val i p * partialSpace i f p) +
-        (σ ^ 2 / 2) * laplacianSpace f p := by
-  rfl
+        (σ ^ 2 / 2) * laplacianSpace f p :=
+  by rfl
 
 /-- Splitting generator $\mathcal{L}_1 = \partial_\tau$. -/
 def splitOp1 {d : ℕ} (f : SpaceTimeTorus d → ℝ) (p : SpaceTimeTorus d) : ℝ :=
@@ -665,13 +652,11 @@ def splitOp1 {d : ℕ} (f : SpaceTimeTorus d → ℝ) (p : SpaceTimeTorus d) : �
 
 /-- Definitional unfolding of `splitOp1`. -/
 theorem splitOp1_def {d : ℕ} (f : SpaceTimeTorus d → ℝ) :
-    splitOp1 f = partialTau f := by
-  rfl
+    splitOp1 f = partialTau f := by rfl
 
 /-- Pointwise evaluation of `splitOp1`. -/
 @[simp] theorem splitOp1_apply {d : ℕ} (f : SpaceTimeTorus d → ℝ) (p : SpaceTimeTorus d) :
-    splitOp1 f p = partialTau f p := by
-  rfl
+    splitOp1 f p = partialTau f p := by rfl
 
 /-- Splitting generator $\mathcal{L}_2 = v_1 \partial_{x_1}$ in 2D. -/
 def splitOp2 (v : VelocityField 2) (f : SpaceTimeTorus 2 → ℝ) (p : SpaceTimeTorus 2) : ℝ :=
@@ -679,14 +664,12 @@ def splitOp2 (v : VelocityField 2) (f : SpaceTimeTorus 2 → ℝ) (p : SpaceTime
 
 /-- Definitional unfolding of `splitOp2`. -/
 theorem splitOp2_def (v : VelocityField 2) (f : SpaceTimeTorus 2 → ℝ) :
-    splitOp2 v f = fun p ↦ v.val 0 p * partialSpace 0 f p := by
-  rfl
+    splitOp2 v f = fun p ↦ v.val 0 p * partialSpace 0 f p := by rfl
 
 /-- Pointwise evaluation of `splitOp2`. -/
 @[simp] theorem splitOp2_apply (v : VelocityField 2) (f : SpaceTimeTorus 2 → ℝ)
     (p : SpaceTimeTorus 2) :
-    splitOp2 v f p = v.val 0 p * partialSpace 0 f p := by
-  rfl
+    splitOp2 v f p = v.val 0 p * partialSpace 0 f p := by rfl
 
 /-- Splitting generator $\mathcal{L}_3 = v_2 \partial_{x_2}$ in 2D. -/
 def splitOp3 (v : VelocityField 2) (f : SpaceTimeTorus 2 → ℝ) (p : SpaceTimeTorus 2) : ℝ :=
@@ -694,14 +677,12 @@ def splitOp3 (v : VelocityField 2) (f : SpaceTimeTorus 2 → ℝ) (p : SpaceTime
 
 /-- Definitional unfolding of `splitOp3`. -/
 theorem splitOp3_def (v : VelocityField 2) (f : SpaceTimeTorus 2 → ℝ) :
-    splitOp3 v f = fun p ↦ v.val 1 p * partialSpace 1 f p := by
-  rfl
+    splitOp3 v f = fun p ↦ v.val 1 p * partialSpace 1 f p := by rfl
 
 /-- Pointwise evaluation of `splitOp3`. -/
 @[simp] theorem splitOp3_apply (v : VelocityField 2) (f : SpaceTimeTorus 2 → ℝ)
     (p : SpaceTimeTorus 2) :
-    splitOp3 v f p = v.val 1 p * partialSpace 1 f p := by
-  rfl
+    splitOp3 v f p = v.val 1 p * partialSpace 1 f p := by rfl
 
 /-- Splitting generator $\mathcal{L}_4 = \frac{\sigma^2}{2} \Delta_{\mathbf{x}}$. -/
 def splitOp4 {d : ℕ} (σ : ℝ) (f : SpaceTimeTorus d → ℝ) (p : SpaceTimeTorus d) : ℝ :=
@@ -709,21 +690,20 @@ def splitOp4 {d : ℕ} (σ : ℝ) (f : SpaceTimeTorus d → ℝ) (p : SpaceTimeT
 
 /-- Definitional unfolding of `splitOp4`. -/
 theorem splitOp4_def {d : ℕ} (σ : ℝ) (f : SpaceTimeTorus d → ℝ) :
-    splitOp4 σ f = fun p ↦ (σ ^ 2 / 2) * laplacianSpace f p := by
-  rfl
+    splitOp4 σ f = fun p ↦ (σ ^ 2 / 2) * laplacianSpace f p := by rfl
 
 /-- Pointwise evaluation of `splitOp4`. -/
 @[simp] theorem splitOp4_apply {d : ℕ} (σ : ℝ) (f : SpaceTimeTorus d → ℝ) (p : SpaceTimeTorus d) :
-    splitOp4 σ f p = (σ ^ 2 / 2) * laplacianSpace f p := by
-  rfl
+    splitOp4 σ f p = (σ ^ 2 / 2) * laplacianSpace f p := by rfl
 
 /-- In 2D, $\mathcal{L} = \mathcal{L}_1 + \mathcal{L}_2 + \mathcal{L}_3 + \mathcal{L}_4$. -/
 theorem kolmogorovOp_eq_sum_splitOps (v : VelocityField 2) (σ : ℝ)
     (f : SpaceTimeTorus 2 → ℝ) (p : SpaceTimeTorus 2) :
     kolmogorovOp v.toGeneralVelocityField σ f p =
       splitOp1 f p + splitOp2 v f p + splitOp3 v f p + splitOp4 σ f p := by
-  simp only [kolmogorovOp_apply, VelocityField.toGeneralVelocityField, Fin.sum_univ_two,
-    splitOp1_apply, splitOp2_apply, splitOp3_apply, splitOp4_apply]
+  rw [kolmogorovOp_apply v.toGeneralVelocityField]
+  simp only [VelocityField.toGeneralVelocityField, Fin.sum_univ_two, splitOp1_apply,
+    splitOp2_apply v, splitOp3_apply v, splitOp4_apply]
   ring
 
 /-- Eulerian effective diffusivity matrix `(8)`:
@@ -738,15 +718,15 @@ def eulerDiffusivity {d : ℕ} (v : GeneralVelocityField d)
 theorem eulerDiffusivity_def {d : ℕ} (v : GeneralVelocityField d)
     (χ : Fin d → SpaceTimeTorus d → ℝ) (σ : ℝ) :
     eulerDiffusivity v χ σ = Matrix.of fun i j ↦
-      (if i = j then σ ^ 2 / 2 else 0) + ∫ p : SpaceTimeTorus d, v.val i p * χ j p := by
-  rfl
+      (if i = j then σ ^ 2 / 2 else 0) + ∫ p : SpaceTimeTorus d, v.val i p * χ j p :=
+  by rfl
 
 /-- Entrywise evaluation of `eulerDiffusivity`. -/
 @[simp] theorem eulerDiffusivity_apply {d : ℕ} (v : GeneralVelocityField d)
     (χ : Fin d → SpaceTimeTorus d → ℝ) (σ : ℝ) (i j : Fin d) :
     eulerDiffusivity v χ σ i j =
       (if i = j then σ ^ 2 / 2 else 0) + ∫ p : SpaceTimeTorus d, v.val i p * χ j p := by
-  rw [eulerDiffusivity_def, Matrix.of_apply]
+  rw [eulerDiffusivity_def v, Matrix.of_apply]
 
 /-- Symmetrized gradient representation of Eulerian effective diffusivity (corrected form of
 `(10)` with $D_0 = \sigma^2 / 2$):

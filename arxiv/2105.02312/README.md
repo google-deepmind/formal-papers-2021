@@ -1,5 +1,7 @@
 # Boundary Independence Broadcast Number of a Tree (`arXiv:2105.02312v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization of C. M. Mynhardt and L. Neilson, *Lower Bound and Exact Values for the Boundary Independence Broadcast Number of a Tree* (`arXiv:2105.02312v1`, submitted 2021-05-05).
 
 All definitions, lemmas, propositions, observations, theorems, corollaries, and claims from the paper are formalized `sorry`-free under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) on canonical `SimpleGraph` carriers (`IsTree`, `IsStarlike`, `IsCaterpillar`, `pathGraph`, `spiderGraph`, `doubleStar`), with no extra external axioms or conditional conjectures. Open questions from Sections 2 and 6 are left as open mathematical problems; the affirmative strict-inequality remark for two-branch trees after Corollary 5.3 is formalized.

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sarper Aydın, Sina Arefizadeh, Ceyhun
    Eksin, "Decentralized Fictitious Play in Near-Potential Games with Time-Varying Communication
-   Networks", arXiv:2103.09845, https://arxiv.org/abs/2103.09845. Original paper copyright (c)
+   Networks", arXiv:2103.09845v1, https://arxiv.org/abs/2103.09845v1. Original paper copyright (c)
    2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -19,9 +19,9 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 /-!
 # Consensus Tracking Rate of Local Empirical Frequency Estimates
 
-Formalizes Lemma 1 (`\label{lem_ups_to_fic}`, Proposition 1 of Arefizadeh and Eksin 2019) from
+Formalizes Lemma 1 (Proposition 1 of Arefizadeh and Eksin 2019) from
 Sarper Aydın, Sina Arefizadeh, and Ceyhun Eksin, *Decentralized Fictitious Play in Near-Potential
-Games with Time-Varying Communication Networks* (`arXiv:2103.09845`, Section 4.2): under
+Games with Time-Varying Communication Networks* (`arXiv:2103.09845v1`, Section 4.2): under
 persistent strong connectivity, bounded communication interval $T_B$, and uniform positive
 row-stochastic weight lower bound $\eta$, every agent's local empirical frequency estimate
 $\upsilon_{j,t}^i$ tracks the true empirical frequency $f_{j,t}$ at rate $O(\log t / t)$.
@@ -31,14 +31,14 @@ $\upsilon_{j,t}^i$ tracks the true empirical frequency $f_{j,t}$ at rate $O(\log
 - `exists_profileDist_localEstimate_le_mul_log_div`: quantitative bound
   $\mathrm{profileDist}(\upsilon_t^i, f_t) \le C \log t / t$ for all sufficiently large $t$.
 - `localEstimate_weights_sub_empiricalFreq_isBigO`: coordinatewise asymptotic rate
-  $|\upsilon_{j,t}^i(a) - f_{j,t}(a)| = O(\log t / t)$ (`\label{lem_ups_to_fic}`).
+  $|\upsilon_{j,t}^i(a) - f_{j,t}(a)| = O(\log t / t)$ (Lemma 1).
 - `stratDist_localEstimate_empiricalFreq_isBigO`,
   `profileDist_localEstimate_empiricalFreq_isBigO`: $\ell^1$ strategy and profile tracking rates
   $O(\log t / t)$.
 
 ## Source correspondence
 
-- `\label{lem_ups_to_fic}` (`main.tex:303-305`):
+- Lemma 1 (`main.tex:303-305`):
   `localEstimate_weights_sub_empiricalFreq_isBigO`, `stratDist_localEstimate_empiricalFreq_isBigO`,
   `profileDist_localEstimate_empiricalFreq_isBigO`,
   `exists_profileDist_localEstimate_le_mul_log_div`.
@@ -696,7 +696,7 @@ section ConvergenceRate
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {A : ι → Type*} [∀ i, Fintype (A i)]
 
-/-- Quantitative version of Lemma 1 (`\label{lem_ups_to_fic}`): there exist $C > 0$ and $T_0 \ge 3$
+/-- Quantitative version of Lemma 1 (`main.tex:303-305`): there exist $C > 0$ and $T_0 \ge 3$
 such that $\mathrm{profileDist}(\upsilon_t^i, f_t) \le C \log t / t$ for all $t \ge T_0$ and
 every agent $i \in \iota$. -/
 theorem exists_profileDist_localEstimate_le_mul_log_div
@@ -954,7 +954,7 @@ theorem exists_profileDist_localEstimate_le_mul_log_div
           exact div_nonneg (zero_le_one.trans hlog1) ht_pos.le
   · refine ⟨1, zero_lt_one, 3, le_rfl, fun t _ i ↦ (hne ⟨i⟩).elim⟩
 
-/-- Joint profile $\ell^1$ consensus tracking rate (`\label{lem_ups_to_fic}`):
+/-- Joint profile $\ell^1$ consensus tracking rate (Lemma 1):
 $\mathrm{profileDist}(\upsilon_t^i, f_t) = O(\log t / t)$. -/
 theorem profileDist_localEstimate_empiricalFreq_isBigO
     {E : TimeVaryingGraph ι} {TB : ℕ} {w : ℕ → ι → ι → ι → ℝ} {η : ℝ}
@@ -977,7 +977,7 @@ theorem profileDist_localEstimate_empiricalFreq_isBigO
     abs_of_nonneg hlog_nonneg]
   exact hbound t ht i
 
-/-- Per-agent $\ell^1$ consensus tracking rate (`\label{lem_ups_to_fic}`):
+/-- Per-agent $\ell^1$ consensus tracking rate (Lemma 1):
 $\mathrm{stratDist}(\upsilon_{j,t}^i, f_{j,t}) = O(\log t / t)$. -/
 theorem stratDist_localEstimate_empiricalFreq_isBigO
     {E : TimeVaryingGraph ι} {TB : ℕ} {w : ℕ → ι → ι → ι → ℝ} {η : ℝ}
@@ -993,7 +993,7 @@ theorem stratDist_localEstimate_empiricalFreq_isBigO
   rw [Real.norm_eq_abs, abs_of_nonneg (stratDist_nonneg _ _), profileDist_def]
   exact Finset.single_le_sum (fun k _ ↦ stratDist_nonneg (υ t i k) (f t k)) (Finset.mem_univ j)
 
-/-- Lemma 1 (`\label{lem_ups_to_fic}`, `main.tex:303-305`): for all agents $i, j \in \iota$
+/-- Lemma 1 (`main.tex:303-305`): for all agents $i, j \in \iota$
 and action $a \in \mathcal{A}_j$, $|\upsilon_{j,t}^i(a) - f_{j,t}(a)| = O(\log t / t)$. -/
 theorem localEstimate_weights_sub_empiricalFreq_isBigO
     {E : TimeVaryingGraph ι} {TB : ℕ} {w : ℕ → ι → ι → ι → ℝ} {η : ℝ}

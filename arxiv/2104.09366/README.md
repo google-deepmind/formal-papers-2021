@@ -1,18 +1,20 @@
 # Simple Type Theory is not too Simple: Grothendieck's Schemes without Dependent Types
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, constructions, propositions, lemmas,
 theorems, and corollaries of:
 
 - **Authors**: Anthony Bordg, Lawrence Paulson, and Wenda Li
 - **Title**: *Simple Type Theory is not too Simple: Grothendieck's Schemes without Dependent Types*
-- **Source**: `arXiv:2104.09366` (`arXiv:2104.09366v2`, <https://arxiv.org/abs/2104.09366>),
+- **Source**: `arXiv:2104.09366` (`arXiv:2104.09366v3`, <https://arxiv.org/abs/2104.09366>),
   *Experimental Mathematics* (2022), DOI: <https://doi.org/10.1080/10586458.2022.2062073>
 
 ## Formalization Notes
 
 - **Authors**: Anthony Bordg, Lawrence Paulson, and Wenda Li
 - **Title**: *Simple Type Theory is not too Simple: Grothendieck's Schemes without Dependent Types*
-- **Source**: `arXiv:2104.09366v2` (<https://arxiv.org/abs/2104.09366>), *Experimental Mathematics* (2022), DOI `10.1080/10586458.2022.2062073`
+- **Source**: `arXiv:2104.09366v3` (<https://arxiv.org/abs/2104.09366>), *Experimental Mathematics* (2022), DOI `10.1080/10586458.2022.2062073`
 
 None.
 
@@ -21,7 +23,7 @@ None.
 - **Title**: *Simple Type Theory is not too Simple: Grothendieck's Schemes without Dependent Types*
 - **Author(s)**: Anthony Bordg, Lawrence Paulson, and Wenda Li
 - **Copyright**: Copyright © 2022 Anthony Bordg, Lawrence Paulson, and Wenda Li (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.09366 (`arXiv:2104.09366`, `arXiv:2104.09366v2`); DOI: https://doi.org/10.1080/10586458.2022.2062073; *Experimental Mathematics*
+- **Source**: https://arxiv.org/abs/2104.09366 (`arXiv:2104.09366`, `arXiv:2104.09366v3`); DOI: https://doi.org/10.1080/10586458.2022.2062073; *Experimental Mathematics*
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

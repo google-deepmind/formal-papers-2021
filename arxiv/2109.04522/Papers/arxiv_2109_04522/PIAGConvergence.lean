@@ -44,7 +44,7 @@ settings.
 Formalizes the Lyapunov recurrences, convergence rates, and complexity bounds of Section 4.1
 (``) and Appendices C.1–C.4
 (``–``) of
-`PIAG1.tex` (`arXiv:2109.04522v1`) under Assumptions 4.1, 4.2, and
+`PIAG1.tex` (`arXiv:2109.04522v2`) under Assumptions 4.1, 4.2, and
 4.6 (``, ``,
 ``), combining Lemmas C.1 and C.2 (``,
 ``) with the delayed-sum sequence results:

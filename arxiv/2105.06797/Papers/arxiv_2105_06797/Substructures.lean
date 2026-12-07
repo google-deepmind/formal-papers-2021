@@ -52,7 +52,7 @@ maximal dimension.
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_06797
 
@@ -193,7 +193,7 @@ instance instCompleteLattice : CompleteLattice (Subalgebra R L) :=
   rw [iInf, sInf_toSubmodule]; ext; simp
 
 /-- Canonical inclusion homomorphism `S → L` of a right Leibniz subalgebra. -/
-def incl (S : Subalgebra R L) : RightLeibnizHom R ↥S L where
+@[expose] def incl (S : Subalgebra R L) : RightLeibnizHom R ↥S L where
   toLinearMap := S.toSubmodule.subtype
   map_lie' := by intro _ _; rfl
 
@@ -206,11 +206,11 @@ theorem incl_range (S : Subalgebra R L) :
     LinearMap.range (S.incl : ↥S →ₗ[R] L) = S.toSubmodule := S.toSubmodule.range_subtype
 
 /-- A right Leibniz subalgebra `S` is abelian if the restricted algebra `↥S` is abelian. -/
-def IsAbelian (S : Subalgebra R L) : Prop := RightLeibnizAlgebra.IsAbelian R ↥S
+@[expose] def IsAbelian (S : Subalgebra R L) : Prop := RightLeibnizAlgebra.IsAbelian R ↥S
 theorem isAbelian_def (S : Subalgebra R L) :
     S.IsAbelian = RightLeibnizAlgebra.IsAbelian R ↥S := rfl
 
-@[simp, grind =] theorem isAbelian_iff {S : Subalgebra R L} :
+@[grind =] theorem isAbelian_iff {S : Subalgebra R L} :
     S.IsAbelian ↔ ∀ x ∈ S, ∀ y ∈ S, ⁅x, y⁆ = 0 := by
   rw [IsAbelian, RightLeibnizAlgebra.isAbelian_iff]
   exact ⟨fun h x hx y hy ↦ congrArg Subtype.val (h ⟨x, hx⟩ ⟨y, hy⟩),
@@ -234,7 +234,7 @@ theorem isAbelian_top_iff :
 
 /-- Constructs an abelian right Leibniz subalgebra from an `R`-submodule on which all brackets
 vanish. -/
-def ofSubmoduleOfLieZero (W : Submodule R L) (h : ∀ x ∈ W, ∀ y ∈ W, ⁅x, y⁆ = 0) :
+@[expose] def ofSubmoduleOfLieZero (W : Submodule R L) (h : ∀ x ∈ W, ∀ y ∈ W, ⁅x, y⁆ = 0) :
     Subalgebra R L where
   toSubmodule := W
   lie_mem' := by intro x y hx hy; rw [h x hx y hy]; exact W.zero_mem
@@ -256,7 +256,7 @@ variable [RightLeibnizRing L] [RightLeibnizAlgebra R L]
 variable [RightLeibnizRing L₂] [RightLeibnizAlgebra R L₂]
 
 /-- Preimage of a right Leibniz subalgebra under a `RightLeibnizHom`. -/
-def comap (f : RightLeibnizHom R L L₂) (S₂ : Subalgebra R L₂) : Subalgebra R L where
+@[expose] def comap (f : RightLeibnizHom R L L₂) (S₂ : Subalgebra R L₂) : Subalgebra R L where
   toSubmodule := S₂.toSubmodule.comap f.toLinearMap
   lie_mem' := by
     intro x y hx hy; change f ⁅x, y⁆ ∈ S₂; rw [f.map_lie]; exact S₂.lie_mem hx hy
@@ -267,13 +267,13 @@ def comap (f : RightLeibnizHom R L L₂) (S₂ : Subalgebra R L₂) : Subalgebra
     (S₂.comap f).toSubmodule = S₂.toSubmodule.comap f.toLinearMap := rfl
 
 /-- Forward image of a right Leibniz subalgebra under a `RightLeibnizHom`. -/
-def map (f : RightLeibnizHom R L L₂) (S : Subalgebra R L) : Subalgebra R L₂ where
+@[expose] def map (f : RightLeibnizHom R L L₂) (S : Subalgebra R L) : Subalgebra R L₂ where
   toSubmodule := S.toSubmodule.map f.toLinearMap
   lie_mem' := by
     intro x y hx hy; obtain ⟨x', hx', rfl⟩ := hx; obtain ⟨y', hy', rfl⟩ := hy
     exact ⟨⁅x', y'⁆, S.lie_mem hx' hy', f.map_lie x' y'⟩
 
-@[simp] theorem mem_map (f : RightLeibnizHom R L L₂) (S : Subalgebra R L) {y : L₂} :
+theorem mem_map (f : RightLeibnizHom R L L₂) (S : Subalgebra R L) {y : L₂} :
     y ∈ S.map f ↔ ∃ x ∈ S, f x = y := Submodule.mem_map
 @[simp] theorem map_toSubmodule (f : RightLeibnizHom R L L₂) (S : Subalgebra R L) :
     (S.map f).toSubmodule = S.toSubmodule.map f.toLinearMap := rfl
@@ -312,7 +312,7 @@ instance instSetLike : SetLike (Ideal R L) L where
 instance (priority := mid) instCoeOutSubmodule : CoeOut (Ideal R L) (Submodule R L) :=
   ⟨Ideal.toSubmodule⟩
 /-- Forgetful map viewing a two-sided ideal as a subalgebra. -/
-@[coe] def toSubalgebra (J : Ideal R L) : Subalgebra R L where
+@[expose, coe] def toSubalgebra (J : Ideal R L) : Subalgebra R L where
   toSubmodule := J.toSubmodule
   lie_mem' := by intro _ _ hx _; exact J.lie_mem_left' hx
 instance (priority := mid) instCoeOutSubalgebra : CoeOut (Ideal R L) (Subalgebra R L) :=
@@ -335,8 +335,8 @@ instance instRightLeibnizAlgebra (J : Ideal R L) : RightLeibnizAlgebra R ↥J wh
 
 @[simp, norm_cast] theorem coe_bracket (J : Ideal R L) (x y : J) :
     ((⁅x, y⁆ : J) : L) = ⁅(x : L), (y : L)⁆ := rfl
-@[simp] theorem mem_toSubmodule (J : Ideal R L) {x : L} : x ∈ J.toSubmodule ↔ x ∈ J := Iff.rfl
-@[simp] theorem mem_toSubalgebra (J : Ideal R L) {x : L} : x ∈ J.toSubalgebra ↔ x ∈ J := Iff.rfl
+@[simp] theorem mem_toSubmodule (J : Ideal R L) {x : L} : x ∈ J.toSubmodule ↔ x ∈ J := by rfl
+@[simp] theorem mem_toSubalgebra (J : Ideal R L) {x : L} : x ∈ J.toSubalgebra ↔ x ∈ J := by rfl
 @[simp] theorem toSubalgebra_toSubmodule (J : Ideal R L) :
     J.toSubalgebra.toSubmodule = J.toSubmodule := rfl
 @[simp] theorem mem_mk_iff (p : Submodule R L) (hl hr) {x : L} :
@@ -345,7 +345,8 @@ instance instRightLeibnizAlgebra (J : Ideal R L) : RightLeibnizAlgebra R ↥J wh
     (⟨p, hl, hr⟩ : Ideal R L).toSubmodule = p := rfl
 @[ext] theorem ext {J₁ J₂ : Ideal R L} (h : ∀ x, x ∈ J₁ ↔ x ∈ J₂) : J₁ = J₂ := SetLike.ext h
 theorem toSubmodule_injective : Function.Injective (toSubmodule : Ideal R L → Submodule R L) :=
-  fun _ _ h ↦ by ext x; rw [← mem_toSubmodule, ← mem_toSubmodule, h]
+  fun J₁ J₂ (h : Ideal.toSubmodule J₁ = Ideal.toSubmodule J₂) ↦ by
+    ext x; rw [← mem_toSubmodule, ← mem_toSubmodule, h]
 @[simp] theorem toSubmodule_inj {J₁ J₂ : Ideal R L} :
     J₁.toSubmodule = J₂.toSubmodule ↔ J₁ = J₂ := toSubmodule_injective.eq_iff
 @[simp] theorem toSubalgebra_inj {J₁ J₂ : Ideal R L} :
@@ -488,7 +489,7 @@ instance instCompleteLattice : CompleteLattice (Ideal R L) :=
   rw [iSup, sSup_toSubmodule]; ext; simp [Submodule.mem_sSup, Submodule.mem_iSup]
 
 /-- Canonical inclusion homomorphism `J → L` of an ideal. -/
-def incl (J : Ideal R L) : RightLeibnizHom R ↥J L where
+@[expose] def incl (J : Ideal R L) : RightLeibnizHom R ↥J L where
   toLinearMap := J.toSubmodule.subtype
   map_lie' := by intro _ _; rfl
 
@@ -497,16 +498,16 @@ def incl (J : Ideal R L) : RightLeibnizHom R ↥J L where
 @[simp, grind =] theorem incl_apply (J : Ideal R L) (x : J) : J.incl x = x := rfl
 
 /-- An ideal `J` is abelian if `J.toSubalgebra` is abelian. -/
-def IsAbelian (J : Ideal R L) : Prop := J.toSubalgebra.IsAbelian
+@[expose] def IsAbelian (J : Ideal R L) : Prop := J.toSubalgebra.IsAbelian
 theorem isAbelian_def (J : Ideal R L) : J.IsAbelian = J.toSubalgebra.IsAbelian := rfl
-@[simp, grind =] theorem isAbelian_iff {J : Ideal R L} :
+@[grind =] theorem isAbelian_iff {J : Ideal R L} :
     J.IsAbelian ↔ ∀ x ∈ J, ∀ y ∈ J, ⁅x, y⁆ = 0 := Subalgebra.isAbelian_iff
 theorem IsAbelian.mono {J₁ J₂ : Ideal R L} (h : J₁ ≤ J₂) (h₂ : J₂.IsAbelian) : J₁.IsAbelian :=
   Subalgebra.IsAbelian.mono h h₂
 theorem isAbelian_bot : (⊥ : Ideal R L).IsAbelian := Subalgebra.isAbelian_bot
 
 /-- Derived ideal `[J, J]` of a two-sided ideal `J`, which is itself a two-sided ideal of `L`. -/
-def derived (J : Ideal R L) : Ideal R L where
+@[expose] def derived (J : Ideal R L) : Ideal R L where
   toSubmodule := RightLeibnizAlgebra.bracketSubmodule R L J.toSubmodule J.toSubmodule
   lie_mem_left' := by
     intro w z hw
@@ -565,13 +566,13 @@ variable [RightLeibnizRing L] [RightLeibnizAlgebra R L]
 variable [RightLeibnizRing L₂] [RightLeibnizAlgebra R L₂]
 
 /-- Preimage of an ideal under a `RightLeibnizHom`. -/
-def comap (f : RightLeibnizHom R L L₂) (J : Ideal R L₂) : Ideal R L where
+@[expose] def comap (f : RightLeibnizHom R L L₂) (J : Ideal R L₂) : Ideal R L where
   toSubmodule := J.toSubmodule.comap f.toLinearMap
   lie_mem_left' := by intro x y hx; change f ⁅x, y⁆ ∈ J; rw [f.map_lie]; exact J.lie_mem_left hx
   lie_mem_right' := by intro x y hy; change f ⁅x, y⁆ ∈ J; rw [f.map_lie]; exact J.lie_mem_right hy
 
 @[simp] theorem mem_comap (f : RightLeibnizHom R L L₂) (J : Ideal R L₂) {x : L} :
-    x ∈ J.comap f ↔ f x ∈ J := Iff.rfl
+    x ∈ J.comap f ↔ f x ∈ J := by rfl
 @[simp] theorem comap_toSubmodule (f : RightLeibnizHom R L L₂) (J : Ideal R L₂) :
     (J.comap f).toSubmodule = J.toSubmodule.comap f.toLinearMap := rfl
 @[simp] theorem comap_toSubalgebra (f : RightLeibnizHom R L L₂) (J : Ideal R L₂) :
@@ -635,10 +636,10 @@ variable {R : Type u} {L : Type v} [CommRing R] [RightLeibnizRing L] [RightLeibn
 
 @[simp] theorem Subalgebra.ideal_sup_toSubmodule (J : Ideal R L) (S : Subalgebra R L) :
     (J.toSubalgebra ⊔ S).toSubmodule = J.toSubmodule ⊔ S.toSubmodule := by
-  rw [sup_comm, Subalgebra.sup_ideal_toSubmodule, sup_comm]
+  rw [sup_comm, Subalgebra.sup_ideal_toSubmodule S J, sup_comm]
 
 /-- Kernel of a `RightLeibnizHom` as a two-sided `Ideal`. -/
-def homKer {L₂ : Type w} [RightLeibnizRing L₂] [RightLeibnizAlgebra R L₂]
+@[expose] def homKer {L₂ : Type w} [RightLeibnizRing L₂] [RightLeibnizAlgebra R L₂]
     (f : RightLeibnizHom R L L₂) : Ideal R L := Ideal.comap f ⊥
 
 @[simp] theorem homKer_toSubmodule {L₂ : Type w} [RightLeibnizRing L₂] [RightLeibnizAlgebra R L₂]
@@ -651,20 +652,21 @@ end SubalgebraSupIdeal
 section RightIdeal
 
 /-- An `R`-submodule `J` of `L` is a right ideal if `[J, L] ⊆ J`. -/
-def IsRightIdeal (R : Type u) (L : Type v) [CommRing R] [RightLeibnizRing L]
+@[expose] def IsRightIdeal (R : Type u) (L : Type v) [CommRing R] [RightLeibnizRing L]
     [RightLeibnizAlgebra R L] (J : Submodule R L) : Prop :=
   ∀ x ∈ J, ∀ y : L, ⁅x, y⁆ ∈ J
 
 section
 variable {R : Type u} {L : Type v} [CommRing R] [RightLeibnizRing L] [RightLeibnizAlgebra R L]
 
-@[simp, grind =] theorem isRightIdeal_iff {J : Submodule R L} :
+@[grind =] theorem isRightIdeal_iff {J : Submodule R L} :
     IsRightIdeal R L J ↔ ∀ x ∈ J, ∀ y : L, ⁅x, y⁆ ∈ J := Iff.rfl
 theorem Ideal.isRightIdeal (J : Ideal R L) : IsRightIdeal R L J.toSubmodule :=
   fun _ hx _ ↦ J.lie_mem_left hx
 
 /-- Every right ideal of `L` defines a right Leibniz subalgebra of `L`. -/
-def IsRightIdeal.toSubalgebra {J : Submodule R L} (hJ : IsRightIdeal R L J) : Subalgebra R L where
+@[expose] def IsRightIdeal.toSubalgebra {J : Submodule R L} (hJ : IsRightIdeal R L J) :
+    Subalgebra R L where
   toSubmodule := J
   lie_mem' := by intro x y hx _; exact hJ x hx y
 
@@ -745,7 +747,7 @@ instance instRightLeibnizAlgebraQuotient (J : Ideal R L) :
     exact congrArg Submodule.Quotient.mk (RightLeibnizAlgebra.lie_smul r a b)
 
 /-- Canonical quotient homomorphism `L → L ⧸ J.toSubmodule`. -/
-def mkQ (J : Ideal R L) : RightLeibnizHom R L (L ⧸ J.toSubmodule) where
+@[expose] def mkQ (J : Ideal R L) : RightLeibnizHom R L (L ⧸ J.toSubmodule) where
   toLinearMap := J.toSubmodule.mkQ
   map_lie' := by intro _ _; rfl
 
@@ -757,10 +759,11 @@ theorem mkQ_surjective (J : Ideal R L) : Function.Surjective J.mkQ :=
   Submodule.Quotient.mk_surjective J.toSubmodule
 @[grind =] theorem mkQ_eq_zero_iff (J : Ideal R L) {x : L} : J.mkQ x = 0 ↔ x ∈ J :=
   Submodule.Quotient.mk_eq_zero J.toSubmodule
-@[simp] theorem ker_mkQ (J : Ideal R L) : homKer J.mkQ = J := by ext x; simp
+@[simp] theorem ker_mkQ (J : Ideal R L) : homKer J.mkQ = J := by
+  ext x; change J.mkQ x = 0 ↔ x ∈ J; exact J.mkQ_eq_zero_iff
 
 /-- Universal lift of a `RightLeibnizHom` vanishing on `J` to `L ⧸ J.toSubmodule`. -/
-def liftQ {L₂ : Type w} [RightLeibnizRing L₂] [RightLeibnizAlgebra R L₂]
+@[expose] def liftQ {L₂ : Type w} [RightLeibnizRing L₂] [RightLeibnizAlgebra R L₂]
     (J : Ideal R L) (f : RightLeibnizHom R L L₂) (h : J ≤ homKer f) :
     RightLeibnizHom R (L ⧸ J.toSubmodule) L₂ where
   toLinearMap := J.toSubmodule.liftQ f.toLinearMap (by rwa [← homKer_toSubmodule])
@@ -909,7 +912,7 @@ variable (R : Type u) (L : Type v) [CommRing R] [RightLeibnizRing L] [RightLeibn
 
 /-- The Leibniz kernel `I = span{⁅x, x⁆ : x ∈ L}` of a right Leibniz `R`-algebra `L`, bundled as a
 two-sided ideal. -/
-def leibnizKernel : Ideal R L where
+@[expose] def leibnizKernel : Ideal R L where
   toSubmodule := Submodule.span R {w : L | ∃ x : L, ⁅x, x⁆ = w}
   lie_mem_left' := by
     intro w z hw
@@ -977,7 +980,7 @@ theorem leibnizKernel_le_iff {J : Ideal R L} :
   rw [← Ideal.toSubmodule_le_toSubmodule, leibnizKernel_toSubmodule, Submodule.span_le]
   exact ⟨fun h x ↦ h ⟨x, rfl⟩, fun h _ ⟨x, hx⟩ ↦ hx ▸ h x⟩
 
-@[simp] theorem leibnizKernel_eq_bot_iff : leibnizKernel R L = ⊥ ↔ ∀ x : L, ⁅x, x⁆ = 0 := by
+theorem leibnizKernel_eq_bot_iff : leibnizKernel R L = ⊥ ↔ ∀ x : L, ⁅x, x⁆ = 0 := by
   rw [← le_bot_iff, leibnizKernel_le_iff]; simp
 
 /-- Image of `leibnizKernel R L` under a surjective map is `leibnizKernel` of the target. -/
@@ -998,7 +1001,7 @@ theorem leibnizKernel_quotient_eq_bot_of_le {J : Ideal R L} (h : leibnizKernel R
 
 /-- In a right Leibniz algebra with vanishing Leibniz kernel, every right ideal is a two-sided
 ideal. -/
-def Ideal.ofIsRightIdealOfLeibnizKernelEqBot {W : Submodule R L} (hW : IsRightIdeal R L W)
+@[expose] def Ideal.ofIsRightIdealOfLeibnizKernelEqBot {W : Submodule R L} (hW : IsRightIdeal R L W)
     (hker : leibnizKernel R L = ⊥) : Ideal R L where
   toSubmodule := W
   lie_mem_left' := by intro x y hx; exact hW x hx y
@@ -1055,12 +1058,14 @@ section LieIdealBridge
 variable {R : Type u} {L : Type v} [CommRing R] [RightLeibnizRing L] [RightLeibnizAlgebra R L]
 
 /-- Bridge from `Ideal R M` to `LieIdeal R M` on any Lie algebra `M`. -/
-def Ideal.toLieIdeal {M : Type v} [LieRing M] [LieAlgebra R M] (J : Ideal R M) : LieIdeal R M where
+@[expose] def Ideal.toLieIdeal {M : Type v} [LieRing M] [LieAlgebra R M] (J : Ideal R M) :
+    LieIdeal R M where
   toSubmodule := J.toSubmodule
   lie_mem := by intro _ _ hm; exact J.lie_mem_right hm
 
 /-- Bridge from `LieIdeal R M` to `Ideal R M` on any Lie algebra `M`. -/
-def Ideal.ofLieIdeal {M : Type v} [LieRing M] [LieAlgebra R M] (J : LieIdeal R M) : Ideal R M where
+@[expose] def Ideal.ofLieIdeal {M : Type v} [LieRing M] [LieAlgebra R M] (J : LieIdeal R M) :
+    Ideal R M where
   toSubmodule := J.toSubmodule
   lie_mem_left' := by
     intro x y hx; rw [← lie_skew]; exact J.neg_mem (J.lie_mem hx)
@@ -1088,7 +1093,7 @@ end LieIdealBridge
 section CentralisersAndFrattini
 
 /-- Right centraliser `C_K^r(H) = {k ∈ K | ∀ h ∈ H, ⁅h, k⁆ = 0}` of `H` in `K`. -/
-def rightCentraliser (R : Type u) {L : Type v} [CommRing R] [RightLeibnizRing L]
+@[expose] def rightCentraliser (R : Type u) {L : Type v} [CommRing R] [RightLeibnizRing L]
     [RightLeibnizAlgebra R L] (K H : Submodule R L) : Submodule R L where
   carrier := {k : L | k ∈ K ∧ ∀ h ∈ H, ⁅h, k⁆ = 0}
   zero_mem' := by exact ⟨K.zero_mem, fun h _ ↦ RightLeibnizRing.lie_zero h⟩
@@ -1102,7 +1107,7 @@ def rightCentraliser (R : Type u) {L : Type v} [CommRing R] [RightLeibnizRing L]
       rw [RightLeibnizAlgebra.lie_smul, hk.2 h hh, smul_zero]⟩
 
 /-- Two-sided centraliser `C_L(H) = {x ∈ L | ∀ h ∈ H, ⁅x, h⁆ = 0 ∧ ⁅h, x⁆ = 0}` of `H` in `L`. -/
-def centraliser (R : Type u) {L : Type v} [CommRing R] [RightLeibnizRing L]
+@[expose] def centraliser (R : Type u) {L : Type v} [CommRing R] [RightLeibnizRing L]
     [RightLeibnizAlgebra R L] (H : Submodule R L) : Submodule R L where
   carrier := {x : L | ∀ h ∈ H, ⁅x, h⁆ = 0 ∧ ⁅h, x⁆ = 0}
   zero_mem' := by exact fun h _ ↦ ⟨RightLeibnizRing.zero_lie h, RightLeibnizRing.lie_zero h⟩
@@ -1116,7 +1121,7 @@ def centraliser (R : Type u) {L : Type v} [CommRing R] [RightLeibnizRing L]
       by rw [RightLeibnizAlgebra.lie_smul, (hx h hh).2, smul_zero]⟩
 
 /-- The two-sided center `Z(L)` bundled as an `Ideal R L`. -/
-def centerIdeal (R : Type u) (L : Type v) [CommRing R] [RightLeibnizRing L]
+@[expose] def centerIdeal (R : Type u) (L : Type v) [CommRing R] [RightLeibnizRing L]
     [RightLeibnizAlgebra R L] : Ideal R L where
   toSubmodule := RightLeibnizAlgebra.center R L
   lie_mem_left' := by
@@ -1126,12 +1131,12 @@ def centerIdeal (R : Type u) (L : Type v) [CommRing R] [RightLeibnizRing L]
 
 /-- The Frattini subalgebra of `L`, defined as the intersection of all maximal subalgebras of `L`.
 -/
-def frattiniSubalgebra (R : Type u) (L : Type v) [CommRing R] [RightLeibnizRing L]
+@[expose] def frattiniSubalgebra (R : Type u) (L : Type v) [CommRing R] [RightLeibnizRing L]
     [RightLeibnizAlgebra R L] : Subalgebra R L :=
   sInf {M : Subalgebra R L | IsCoatom M}
 
 /-- `L` splits over its derived ideal `L^2` if `L^2` admits a complementary subalgebra in `L`. -/
-def SplitsOverDerived (R : Type u) (L : Type v) [CommRing R] [RightLeibnizRing L]
+@[expose] def SplitsOverDerived (R : Type u) (L : Type v) [CommRing R] [RightLeibnizRing L]
     [RightLeibnizAlgebra R L] : Prop :=
   ∃ C : Subalgebra R L, IsCompl (RightLeibnizAlgebra.lowerCentralSeries R L 1) C.toSubmodule
 
@@ -1139,18 +1144,18 @@ section
 
 variable {R : Type u} {L : Type v} [CommRing R] [RightLeibnizRing L] [RightLeibnizAlgebra R L]
 
-@[simp, grind =] theorem mem_rightCentraliser_iff {K H : Submodule R L} {x : L} :
+@[grind =] theorem mem_rightCentraliser_iff {K H : Submodule R L} {x : L} :
     x ∈ rightCentraliser R K H ↔ x ∈ K ∧ ∀ h ∈ H, ⁅h, x⁆ = 0 := Iff.rfl
 
 theorem rightCentraliser_le (K H : Submodule R L) : rightCentraliser R K H ≤ K :=
   fun _ hx ↦ hx.1
 
-@[simp, grind =] theorem mem_centraliser_iff {H : Submodule R L} {x : L} :
+@[grind =] theorem mem_centraliser_iff {H : Submodule R L} {x : L} :
     x ∈ centraliser R H ↔ ∀ h ∈ H, ⁅x, h⁆ = 0 ∧ ⁅h, x⁆ = 0 := Iff.rfl
 
 /-- The two-sided centraliser `C_L(J)` of a two-sided ideal `J` is itself a two-sided ideal of `L`.
 -/
-def centraliserIdeal (J : Ideal R L) : Ideal R L where
+@[expose] def centraliserIdeal (J : Ideal R L) : Ideal R L where
   toSubmodule := centraliser R J.toSubmodule
   lie_mem_left' := by
     intro x y hx h hh
@@ -1173,12 +1178,12 @@ def centraliserIdeal (J : Ideal R L) : Ideal R L where
 
 @[simp] theorem centraliserIdeal_toSubmodule (J : Ideal R L) :
     (centraliserIdeal J).toSubmodule = centraliser R J.toSubmodule := rfl
-@[simp, grind =] theorem mem_centraliserIdeal_iff {J : Ideal R L} {x : L} :
+@[grind =] theorem mem_centraliserIdeal_iff {J : Ideal R L} {x : L} :
     x ∈ centraliserIdeal J ↔ ∀ h ∈ J, ⁅x, h⁆ = 0 ∧ ⁅h, x⁆ = 0 := Iff.rfl
 
 @[simp] theorem centerIdeal_toSubmodule :
     (centerIdeal R L).toSubmodule = RightLeibnizAlgebra.center R L := rfl
-@[simp, grind =] theorem mem_centerIdeal_iff {x : L} :
+@[grind =] theorem mem_centerIdeal_iff {x : L} :
     x ∈ centerIdeal R L ↔ (∀ y : L, ⁅x, y⁆ = 0) ∧ (∀ y : L, ⁅y, x⁆ = 0) := Iff.rfl
 theorem isAbelian_centerIdeal : (centerIdeal R L).IsAbelian :=
   Ideal.isAbelian_iff.mpr fun _ hx y _ ↦ hx.1 y
@@ -1205,7 +1210,7 @@ def Subalgebra.idealiser (U : Subalgebra R L) : Subalgebra R L where
     · rw [RightLeibnizRing.lie_leibniz]
       exact sub_mem (hy ⁅u, x⁆ (hx u hu).2).2 (hx ⁅u, y⁆ (hy u hu).2).2
 
-@[simp, grind =] theorem Subalgebra.mem_idealiser_iff {U : Subalgebra R L} {x : L} :
+@[grind =] theorem Subalgebra.mem_idealiser_iff {U : Subalgebra R L} {x : L} :
     x ∈ U.idealiser ↔ ∀ u ∈ U, ⁅x, u⁆ ∈ U ∧ ⁅u, x⁆ ∈ U := Iff.rfl
 
 theorem Subalgebra.le_idealiser (U : Subalgebra R L) : U ≤ U.idealiser :=
@@ -1240,7 +1245,7 @@ theorem Subalgebra.idealiser_map_mkQ_eq_self_of_isCoatom {J : Ideal R L} {M : Su
   rw [Ideal.comap_toSubalgebra, hK, Subalgebra.comap_mkQ_map_mkQ hJ]
 
 /-- Core `U_L` of a subalgebra `U`, defined as the largest ideal of `L` contained in `U`. -/
-def Subalgebra.core (U : Subalgebra R L) : Ideal R L :=
+@[expose] def Subalgebra.core (U : Subalgebra R L) : Ideal R L :=
   sSup {J : Ideal R L | J.toSubmodule ≤ U.toSubmodule}
 
 theorem Subalgebra.core_def (U : Subalgebra R L) :
@@ -1256,10 +1261,10 @@ theorem Subalgebra.core_le (U : Subalgebra R L) : U.core.toSubmodule ≤ U.toSub
     fun h ↦ le_sSup (s := {K : Ideal R L | K.toSubmodule ≤ U.toSubmodule}) h⟩
 
 /-- An ideal `J` is a minimal ideal of `L` if it is an atom in `Ideal R L`. -/
-def Ideal.IsMinimal (J : Ideal R L) : Prop := IsAtom J
+@[expose] def Ideal.IsMinimal (J : Ideal R L) : Prop := IsAtom J
 theorem Ideal.isMinimal_def (J : Ideal R L) : J.IsMinimal = IsAtom J := rfl
 
-@[simp, grind =] theorem Ideal.isMinimal_iff {J : Ideal R L} :
+@[grind =] theorem Ideal.isMinimal_iff {J : Ideal R L} :
     J.IsMinimal ↔ J ≠ ⊥ ∧ ∀ K : Ideal R L, K < J → K = ⊥ :=
   ⟨fun h ↦ ⟨h.1, h.2⟩, fun h ↦ ⟨h.1, h.2⟩⟩
 
@@ -1271,7 +1276,7 @@ theorem Ideal.IsMinimal.eq_bot_or_eq {J K : Ideal R L} (hJ : J.IsMinimal) (hKJ :
 
 /-- A pair of ideals `(A, B)` defines a chief factor `A / B` of `L` if `B < A` and there are no
 ideals strictly between `B` and `A`. -/
-def IsChiefFactor (A B : Ideal R L) : Prop :=
+@[expose] def IsChiefFactor (A B : Ideal R L) : Prop :=
   B < A ∧ ∀ K : Ideal R L, B ≤ K → K ≤ A → K = B ∨ K = A
 
 theorem isChiefFactor_def (A B : Ideal R L) :
@@ -1306,7 +1311,7 @@ end
 
 /-- The Frattini ideal `φ(L)` of `L`, defined as the core of `frattiniSubalgebra R L` (the largest
 ideal of `L` contained in every maximal subalgebra of `L`). -/
-def frattiniIdeal (R : Type u) (L : Type v) [CommRing R] [RightLeibnizRing L]
+@[expose] def frattiniIdeal (R : Type u) (L : Type v) [CommRing R] [RightLeibnizRing L]
     [RightLeibnizAlgebra R L] : Ideal R L :=
   (frattiniSubalgebra R L).core
 
@@ -1314,7 +1319,7 @@ section
 
 variable {R : Type u} {L : Type v} [CommRing R] [RightLeibnizRing L] [RightLeibnizAlgebra R L]
 
-@[simp] theorem le_frattiniIdeal_iff {J : Ideal R L} :
+theorem le_frattiniIdeal_iff {J : Ideal R L} :
     J ≤ frattiniIdeal R L ↔ ∀ M : Subalgebra R L, IsCoatom M → J.toSubmodule ≤ M.toSubmodule := by
   rw [frattiniIdeal, Subalgebra.le_core_iff]
   change J.toSubalgebra.toSubmodule ≤ (frattiniSubalgebra R L).toSubmodule ↔ _

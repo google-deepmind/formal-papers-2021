@@ -13,7 +13,7 @@ module
 public import Papers.arxiv_2104_03405.Word
 
 /-!
-# Run-Start Extraction and Eventual Alternation for `arXiv:2104.03405v1`
+# Run-Start Extraction and Eventual Alternation for `arXiv:2104.03405v2`
 
 Proves the Case 2 infinite-word structural lemmas on `cfWord α β` under standard Lean axioms:
 extracting arbitrarily large consecutive `Q`-run and `T`-run starts (`cfWord_inf_QQ_start`,
@@ -30,7 +30,7 @@ $q_{n-1} < t_s < q_n < t_{s+1}$ once `B`, `QQ`, and `TT` subwords cease
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2104.03405v1`, Section 3, Case 2, L449–477):
+- `main.tex` (`arXiv:2104.03405v2`, Section 3, Case 2, L449–477):
   subword run-start extraction and eventual strict alternation.
 
 ## Formalization Notes

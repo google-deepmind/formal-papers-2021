@@ -21,10 +21,8 @@ import Mathlib.Tactic.Ring
 /-!
 # Antisymmetric Solutions of the 1D Discretized Gross–Pitaevskii Eigenvalue Problem
 
-This module formalizes Theorem 2.6 (`\label{sec 2: certain solution}`, equations
-`(\ref{sec2:half-equations-n-odd})`–`(\ref{sec2:half-equations-n-even})`) of Xuping Zhang and
-Haimei Huo, *Homotopy Methods for Eigenvector-Dependent Nonlinear Eigenvalue Problems*
-(`arXiv:2101.09043v1`).
+This module formalizes Theorem 2.6 (equations (30) and (35)) of Xuping Zhang and Haimei Huo,
+*Homotopy Methods for Eigenvector-Dependent Nonlinear Eigenvalue Problems* (`arXiv:2101.09043v1`).
 
 ## Main declarations
 
@@ -48,19 +46,19 @@ Haimei Huo, *Homotopy Methods for Eigenvector-Dependent Nonlinear Eigenvalue Pro
 ## Source correspondence
 
 * `nonlinear_eigenvalue_problem.tex`:
-  * `\label{sec 2: certain solution}` (Theorem 2.6(i)–(ii)):
+  * Theorem 2.6(i)–(ii) (`nonlinear_eigenvalue_problem.tex:312-330`):
     `HasLiteralSourceAntisymSign`, `not_exists_hasLiteralSourceAntisymSign`,
     `existsUnique_antisym_nonlinearEigenpair1D_odd`,
     `existsUnique_antisym_nonlinearEigenpair1D_even`,
     `existsUnique_antisym_harmonic1D_odd`, `existsUnique_antisym_harmonic1D_even`
-  * `\label{sec2:half-equations-n-odd}`: `halfStiffnessOdd`,
-    `isIrreducibleStieltjes_halfStiffnessOdd`, `antisymExtendOdd`
-  * `\label{sec2:half-equations-n-even}`: `halfStiffnessEven`,
-    `isIrreducibleStieltjes_halfStiffnessEven`, `antisymExtendEven`
+  * Section 2.2, Eq. (30): `halfStiffnessOdd`, `isIrreducibleStieltjes_halfStiffnessOdd`,
+    `antisymExtendOdd`
+  * Section 2.2, Eq. (35): `halfStiffnessEven`, `isIrreducibleStieltjes_halfStiffnessEven`,
+    `antisymExtendEven`
 
 ## Formalization notes
 
-* In Theorem 2.6 (`\label{sec 2: certain solution}`), both parts (i) and (ii) state
+* In Theorem 2.6 (`nonlinear_eigenvalue_problem.tex:312-330`), both parts (i) and (ii) state
   `φ_j > 0, j = 1, ..., n` alongside `φ_1 = -φ_n, ...` (and `φ_{(n+1)/2} = 0` for odd `n`),
   which is impossible because `φ_n = -φ_1 < 0` whenever `φ_1 > 0`. The proof of Theorem 2.6
   constructs a strictly positive vector on the first `k = ⌊n / 2⌋` nodes (`j = 1, ..., k`) and
@@ -68,7 +66,7 @@ Haimei Huo, *Homotopy Methods for Eigenvector-Dependent Nonlinear Eigenvalue Pro
   `existsUnique_antisym_nonlinearEigenpair1D_{odd,even}`).
 -/
 
-@[expose] public section
+public section
 
 open Matrix Quiver
 open scoped BigOperators
@@ -77,9 +75,8 @@ namespace Papers.arxiv_2101_09043
 
 /-! ### 1. Literal Source Sign-Range Counterexample -/
 
-/-- Literal antisymmetry and positivity conditions stated in Theorem 2.6
-(`\label{sec 2: certain solution}`) of `arXiv:2101.09043`, requiring both
-`φ j = -φ (n - 1 - j)` and `0 < φ j` across all `j : Fin n`. -/
+/-- Literal antisymmetry and positivity conditions stated in Theorem 2.6 of `arXiv:2101.09043v1`,
+requiring both `φ j = -φ (n - 1 - j)` and `0 < φ j` across all `j : Fin n`. -/
 def HasLiteralSourceAntisymSign {n : ℕ} (φ : Fin n → ℝ) : Prop :=
   (∀ j : Fin n, φ j = -φ ⟨n - 1 - j.1, by omega⟩) ∧ (∀ j : Fin n, 0 < φ j)
 
@@ -98,11 +95,11 @@ theorem not_exists_hasLiteralSourceAntisymSign {n : ℕ} (hn : 1 ≤ n) :
   have hpos1 := hpos ⟨n - 1 - 0, by omega⟩
   linarith
 
-/-! ### 2. Half-Domain Stieltjes Operators (Equations (18)–(21)) -/
+/-! ### 2. Half-Domain Stieltjes Operators (Equations (30) and (35)) -/
 
 /-- Reduced half-domain discrete operator `D₂` on `Fin k` for odd grid size `n = 2 * k + 1`
-(equation `(\ref{sec2:half-equations-n-odd})`), coinciding with `stiffness1D h v`. -/
-noncomputable def halfStiffnessOdd (k : ℕ) (h : ℝ) (v : Fin k → ℝ) :
+(Eq. (30)), coinciding with `stiffness1D h v`. -/
+@[expose] noncomputable def halfStiffnessOdd (k : ℕ) (h : ℝ) (v : Fin k → ℝ) :
     Matrix (Fin k) (Fin k) ℝ :=
   stiffness1D h v
 
@@ -123,9 +120,9 @@ theorem isIrreducibleStieltjes_halfStiffnessOdd {k : ℕ} (_hk : 1 ≤ k) {h : �
   isIrreducibleStieltjes_stiffness1D hh hv
 
 /-- Reduced half-domain discrete operator `D₂` on `Fin k` for even grid size `n = 2 * k`
-(equation `(\ref{sec2:half-equations-n-even})`), obtained from `stiffness1D h v` by adding
-`1 / (2 * h ^ 2)` to the last diagonal entry `(k - 1, k - 1)`. -/
-noncomputable def halfStiffnessEven (k : ℕ) (h : ℝ) (v : Fin k → ℝ) :
+(Eq. (35)), obtained from `stiffness1D h v` by adding `1 / (2 * h ^ 2)` to the last diagonal entry
+`(k - 1, k - 1)`. -/
+@[expose] noncomputable def halfStiffnessEven (k : ℕ) (h : ℝ) (v : Fin k → ℝ) :
     Matrix (Fin k) (Fin k) ℝ :=
   stiffness1D h v +
     Matrix.diagonal (fun i : Fin k ↦ if i.1 + 1 = k then 1 / (2 * h ^ 2) else 0)
@@ -327,7 +324,7 @@ private lemma fin_sum_eq_range {n : ℕ} (g : Fin n → ℝ) :
 
 /-- Antisymmetric extension of `ψ : Fin k → ℝ` to `Fin (2 * k + 1)`:
 `(ψ 0, ..., ψ (k - 1), 0, -ψ (k - 1), ..., -ψ 0)`. -/
-def antisymExtendOdd {k : ℕ} (ψ : Fin k → ℝ) (j : Fin (2 * k + 1)) : ℝ :=
+@[expose] def antisymExtendOdd {k : ℕ} (ψ : Fin k → ℝ) (j : Fin (2 * k + 1)) : ℝ :=
   if hj : j.1 < k then ψ ⟨j.1, hj⟩
   else if hj2 : k < j.1 then -ψ ⟨2 * k - j.1, by omega⟩
   else 0
@@ -540,7 +537,7 @@ private lemma stiffness1D_mulVec_antisymExtendOdd_gt {k : ℕ} (h : ℝ)
 
 /-- Antisymmetric extension of `ψ : Fin k → ℝ` to `Fin (2 * k)`:
 `(ψ 0, ..., ψ (k - 1), -ψ (k - 1), ..., -ψ 0)`. -/
-def antisymExtendEven {k : ℕ} (ψ : Fin k → ℝ) (j : Fin (2 * k)) : ℝ :=
+@[expose] def antisymExtendEven {k : ℕ} (ψ : Fin k → ℝ) (j : Fin (2 * k)) : ℝ :=
   if hj : j.1 < k then ψ ⟨j.1, hj⟩
   else -ψ ⟨2 * k - 1 - j.1, by omega⟩
 
@@ -717,7 +714,7 @@ private lemma stiffness1D_mulVec_antisymExtendEven_ge {k : ℕ} (h : ℝ)
 
 /-! ### 5. Repaired Theorem 2.6: Existence and Uniqueness of Antisymmetric Solutions -/
 
-/-- **Theorem 2.6(i) (`\label{sec 2: certain solution}`, odd grid size `n = 2 * k + 1`)**:
+/-- **Theorem 2.6(i) (odd grid size `n = 2 * k + 1`)**:
 for `1 ≤ k`, `0 < h`, `0 < β`, and symmetric nonnegative potential `v`, there exists a unique
 1D discrete nonlinear eigenpair `(φ, λ)` satisfying `φ_j = -φ_{n - 1 - j}` (`j : Fin n`),
 `φ_k = 0`, and `φ_j > 0` on the left half-grid `j.1 < k`. -/
@@ -811,7 +808,7 @@ theorem existsUnique_antisym_nonlinearEigenpair1D_odd {k : ℕ} (hk : 1 ≤ k)
       rw [hφ_ext, hψ_eq_ψ₀]
     · exact hlam_eq_lam₀
 
-/-- **Theorem 2.6(ii) (`\label{sec 2: certain solution}`, even grid size `n = 2 * k`)**:
+/-- **Theorem 2.6(ii) (even grid size `n = 2 * k`)**:
 for `1 ≤ k`, `0 < h`, `0 < β`, and symmetric nonnegative potential `v`, there exists a unique
 1D discrete nonlinear eigenpair `(φ, λ)` satisfying `φ_j = -φ_{n - 1 - j}` (`j : Fin n`) and
 `φ_j > 0` on the left half-grid `j.1 < k`. -/
@@ -920,7 +917,7 @@ theorem gridPoint1D_neg_symm (a : ℝ) (n : ℕ) (j : Fin n) :
   ring
 
 /-- **Theorem 2.6(i) on `Ω = [-a, a]` with harmonic potential `V(x) = (1/2) x^2`**
-(equation `(\ref{sec2:half-equations-n-odd})`). -/
+(Eq. (30)). -/
 theorem existsUnique_antisym_harmonic1D_odd {k : ℕ} (hk : 1 ≤ k) {a β : ℝ} (ha : 0 < a)
     (hβ : 0 < β) :
     let n := 2 * k + 1
@@ -942,7 +939,7 @@ theorem existsUnique_antisym_harmonic1D_odd {k : ℕ} (hk : 1 ≤ k) {a β : ℝ
   ring
 
 /-- **Theorem 2.6(ii) on `Ω = [-a, a]` with harmonic potential `V(x) = (1/2) x^2`**
-(equation `(\ref{sec2:half-equations-n-even})`). -/
+(Eq. (35)). -/
 theorem existsUnique_antisym_harmonic1D_even {k : ℕ} (hk : 1 ≤ k) {a β : ℝ} (ha : 0 < a)
     (hβ : 0 < β) :
     let n := 2 * k

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: M. Bruna, M. Burger, A. Esposito, S. M.
    Schulz, "Phase Separation in Systems of Interacting Active Brownian Particles",
-   arXiv:2110.07054 (v1), https://arxiv.org/abs/2110.07054. Original paper copyright (c) 2021
+   arXiv:2110.07054 (v4), https://arxiv.org/abs/2110.07054. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -26,7 +26,7 @@ linearized crowded Goldstein–Taylor operator `L`, the real spectrum and smooth
 symmetric part `L^S`, the containment of the full instability region inside the symmetric
 instability region (tangent uniquely at `φ = 2 / 3`), and a smooth zero-mean counterexample to the
 converse of symmetric-to-full linear stability for *Phase Separation in Systems of Interacting
-Active Brownian Particles* (`arXiv:2110.07054v1`), verified under standard Lean axioms.
+Active Brownian Particles* (`arXiv:2110.07054v4`), verified under standard Lean axioms.
 
 ## Main declarations
 
@@ -67,7 +67,7 @@ Active Brownian Particles* (`arXiv:2110.07054v1`), verified under standard Lean 
 
 ## Source correspondence
 
-* `p1_arxivF.tex` (`arXiv:2110.07054v1`):
+* `p1_arxivF.tex` (`arXiv:2110.07054v4`):
   `\label{rem:antisymmetric}` (lines 576–582), `\label{sec:1dinstability}` (lines 1028–1090),
   `\label{eig_1dsym}`.
 

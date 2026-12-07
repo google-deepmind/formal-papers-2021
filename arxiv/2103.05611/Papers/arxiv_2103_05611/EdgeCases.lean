@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Amine Allouah, Achraf Bahamou, and Omar Besbes, "Optimal Pricing with a Single Point",
-arXiv:2103.05611 (v1), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
+arXiv:2103.05611 (v2), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -16,16 +16,17 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 This module formalizes the impossibility results for the boundary conversion rates
 $q \in \{0, 1\}$ and for the unrestricted nonparametric class $\mathcal{G}(w, I)$ from
-Appendix A.2 (`apx:qonezero`) and Appendix A.3 (`apx:generalclass`) of Amine Allouah,
-Achraf Bahamou, and Omar Besbes, *Optimal Pricing with a Single Point* (`arXiv:2103.05611v1`).
+Section 2 (`prop:generalclass`) and Appendix B (`apx:generalDistribution`, `apx:qonezero`) of
+Amine Allouah, Achraf Bahamou, and Omar Besbes, *Optimal Pricing with a Single Point*
+(`arXiv:2103.05611v2`).
 
 ## Main results
 
-* `Papers.«arxiv-2103.05611».worstCaseRatio_alphaRegular_zero_eq_zero`,
-  `Papers.«arxiv-2103.05611».worstCaseRatio_alphaRegular_one_eq_zero`,
-  `Papers.«arxiv-2103.05611».worstCaseRatio_alphaRegular_zero_or_one`: impossibility results for
+* `Papers.arxiv_2103_05611.worstCaseRatio_alphaRegular_zero_eq_zero`,
+  `Papers.arxiv_2103_05611.worstCaseRatio_alphaRegular_one_eq_zero`,
+  `Papers.arxiv_2103_05611.worstCaseRatio_alphaRegular_zero_or_one`: impossibility results for
   $\mathcal{F}_\alpha(w, \{q\})$ when $q \in \{0, 1\}$ and $w > 0$ (`prop:qzerone`).
-* `Papers.«arxiv-2103.05611».worstCaseRatio_generalDistSet_eq_zero`: impossibility result for the
+* `Papers.arxiv_2103_05611.worstCaseRatio_generalDistSet_eq_zero`: impossibility result for the
   general nonparametric distribution class $\mathcal{G}(w, I)$ whenever $w > 0$ and
   $I \cap [0, 1]$ is nonempty (`prop:generalclass`).
 
@@ -34,7 +35,7 @@ Achraf Bahamou, and Omar Besbes, *Optimal Pricing with a Single Point* (`arXiv:2
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 

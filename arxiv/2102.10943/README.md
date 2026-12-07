@@ -1,5 +1,7 @@
 # Formalization of *On Number of Particles in Coalescing-Fragmentating Wasserstein Dynamics* (`arXiv:2102.10943`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Vitalii Konarovskyi, *On Number of Particles in Coalescing-Fragmentating Wasserstein Dynamics* (`arXiv:2102.10943v2`, submitted 2021-02-22, updated 2021-04-29; `Konarovskyi.tex`), placed entirely inside `namespace Papers.arxiv_2102_10943`.
 
 ## Source & Attribution

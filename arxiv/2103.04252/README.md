@@ -1,15 +1,17 @@
-# Weighted Simplicial Complexes and Weighted Analytic Torsions (`arXiv:2103.04252v1`)
+# Weighted Simplicial Complexes and Weighted Analytic Torsions (`arXiv:2103.04252v2`)
 
-Lean 4 formalization of Shiquan Ren and Chengyuan Wu, *Weighted Simplicial Complexes and Weighted Analytic Torsions* (`arXiv:2103.04252v1`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero external axiomatized theorems or open-conjecture assumptions.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Shiquan Ren and Chengyuan Wu, *Weighted Simplicial Complexes and Weighted Analytic Torsions* (`arXiv:2103.04252v2`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero external axiomatized theorems or open-conjecture assumptions.
 
 ## Formalization Notes
 
-Statement discrepancies and formalization notes relative to the compiled LaTeX source of Shiquan Ren and Chengyuan Wu, *Weighted Simplicial Complexes and Weighted Analytic Torsions*, `arXiv:2103.04252v1` (`main.tex`).
+Statement discrepancies and formalization notes relative to the compiled LaTeX source of Shiquan Ren and Chengyuan Wu, *Weighted Simplicial Complexes and Weighted Analytic Torsions*, `arXiv:2103.04252v2` (`main.tex`).
 
 ### Statement Discrepancies (with Compiling Counterexamples)
 
 #### 1. Section 3 Corollary: Positive-Definiteness Criterion on `H_n(K, f, g; ℝ)` (`main.tex`, lines 409–412)
-- **Compiled text (`arXiv:2103.04252v1`)**: The unlabelled Corollary following Theorem `\ref{pr-3.19.g}` asserts that `\langle \cdot, \cdot \rangle_g` is an inner product on `H_n(K, f, g; \mathbb{R})` if and only if `N_n(K, g; \mathbb{R})` is a subspace of `\partial^f_{n+1} C_n(K; \mathbb{R})`.
+- **Compiled text (`arXiv:2103.04252v2`)**: The unlabelled Corollary following Theorem `\ref{pr-3.19.g}` asserts that `\langle \cdot, \cdot \rangle_g` is an inner product on `H_n(K, f, g; \mathbb{R})` if and only if `N_n(K, g; \mathbb{R})` is a subspace of `\partial^f_{n+1} C_n(K; \mathbb{R})`.
 - **Note**:
   1. `\partial^f_{n+1} C_n(K; \mathbb{R})` is a domain-index misprint for `\partial^f_{n+1} C_{n+1}(K; \mathbb{R}) = \mathrm{im}\,\partial^f_{n+1}`.
   2. When applying Lemma `\ref{le-1.q}` to `W = \ker \partial^f_n` and `U = \mathrm{im}\,\partial^f_{n+1}`, the null subspace of the restricted bilinear form on `W` is `N_n(K, g; \mathbb{R}) \cap \ker \partial^f_n`, rather than the full chain null subspace `N_n(K, g; \mathbb{R})`. Thus the `"if"` implication `N_n(K, g; \mathbb{R}) \subseteq \mathrm{im}\,\partial^f_{n+1}` holds, whereas the `"only if"` direction fails in general whenever `N_n(K, g; \mathbb{R})` contains non-cycles.
@@ -19,13 +21,13 @@ Statement discrepancies and formalization notes relative to the compiled LaTeX s
 - **Compiling counterexample**: `erratum_cor3_2_counterexample` (`WeightedChain.lean`) constructs the 5-vertex complex consisting of the disjoint union of the edge `{0, 1}` and the hollow triangle on `{2, 3, 4}` with `f \equiv 1`, `g(0) = 0`, `g(i) = 1` for `i \neq 0`, and `n = 1`: `(weightedHomologyForm K f g 1).IsPosDef` holds and `H_1(K, f, g; \mathbb{R})` is nontrivial, yet `N_1(K, g; \mathbb{R}) \not\subseteq \mathrm{im}\,\partial^f_2`.
 
 #### 2. Example `\ref{ex-1}` (2): Unnormalized Harmonic Generator on the Hollow Triangle (`main.tex`, lines 877–893)
-- **Compiled text (`arXiv:2103.04252v1`)**: On `\mathcal{L} = \{v_0, v_1, v_2, v_0v_1, v_1v_2, v_0v_2, v_0v_3, v_1v_3, v_2v_3\}` with `f` nonvanishing, `g(v_0), g(v_1), g(v_2) \neq 0`, and `g(v_3) = 0`, line 878 chooses `h_1 = \frac{f(v_0)v_1v_2 - f(v_1)v_0v_2 + f(v_2)v_0v_1}{g(v_0)g(v_1)g(v_2)}`, obtains `[b_1, h_1, \tilde{b}_1/\omega_1] = |f(v_1)| / |g(v_1)|` (line 887), and concludes `T(\mathcal{L}, f, g) = \sqrt{\sum_{i=0}^2 (f(v_i)/g(v_i))^2}` (lines 891–892).
+- **Compiled text (`arXiv:2103.04252v2`)**: On `\mathcal{L} = \{v_0, v_1, v_2, v_0v_1, v_1v_2, v_0v_2, v_0v_3, v_1v_3, v_2v_3\}` with `f` nonvanishing, `g(v_0), g(v_1), g(v_2) \neq 0`, and `g(v_3) = 0`, line 878 chooses `h_1 = \frac{f(v_0)v_1v_2 - f(v_1)v_0v_2 + f(v_2)v_0v_1}{g(v_0)g(v_1)g(v_2)}`, obtains `[b_1, h_1, \tilde{b}_1/\omega_1] = |f(v_1)| / |g(v_1)|` (line 887), and concludes `T(\mathcal{L}, f, g) = \sqrt{\sum_{i=0}^2 (f(v_i)/g(v_i))^2}` (lines 891–892).
 - **Note**: The vector written in line 878 has `\langle \cdot, \cdot \rangle_g`-norm `S^{1/2}` where `S = \sum_{i=0}^2 (f(v_i)/g(v_i))^2`, rather than unit norm. Normalizing `h_1` by `S^{-1/2}` divides `[b_1, h_1, \tilde{b}_1/\omega_1]` by `S^{1/2}` (giving `|f(v_1)/g(v_1)| / S^{1/2}`), so the true torsion is `S` rather than `S^{1/2}` (equivalently, `\Delta_0^{f,g}` has eigenvalue `S` of multiplicity `2` and `\Delta_2^{f,g} = 0`).
 - **Formalization**: `weightedAnalyticTorsion_ex1HollowTriangle` (`ExampleTriangle.lean`) proves `weightedAnalyticTorsion ex1HollowTriangle f g = ∑ i : Fin 3, (f i.castSucc / g i.castSucc) ^ 2`.
 - **Compiling counterexample**: `erratum_ex1HollowTriangle_counterexample` (`ExampleTriangle.lean`) shows for `f \equiv 1` and `g = (1, 1, 1, 0)` that `T(\mathcal{L}, f, g) = 3 \neq \sqrt{3}`.
 
 #### 3. Example `\ref{ex-2}` (1): Copied 4-Vertex Path Index Bounds on `P_5` (`main.tex`, line 909)
-- **Compiled text (`arXiv:2103.04252v1`)**: For the 5-vertex path `\mathcal{K} = \{v_0, v_1, v_2, v_3, v_4, v_0v_1, v_1v_2, v_2v_3, v_3v_4\}`, line 909 prints the formula
+- **Compiled text (`arXiv:2103.04252v2`)**: For the 5-vertex path `\mathcal{K} = \{v_0, v_1, v_2, v_3, v_4, v_0v_1, v_1v_2, v_2v_3, v_3v_4\}`, line 909 prints the formula
   `\frac{1}{\sqrt{\sum_{i=0}^3 (f(v_i)/g(v_i))^2}} \left| \sum_{k=0}^3 \frac{f(v_k)}{g(v_k)} \prod_{0 \le j \le k-1} \frac{f(v_{j+1})}{g(v_{j+1})} \prod_{k \le j \le 2} \frac{f(v_j)}{g(v_j)} \right|`.
 - **Note**: The printed index bounds `i \le 3`, `k \le 3`, and `j \le 2` belong to the 4-vertex path `P_4`, omitting vertex `v_4` and edge `v_3v_4`.
 - **Formalization**: `weightedAnalyticTorsion_ex2Path5` and `weightedAnalyticTorsion_ex2Path5_eq_sum_formula` (`Examples.lean`) prove the true torsion of `P_5`:
@@ -33,20 +35,20 @@ Statement discrepancies and formalization notes relative to the compiled LaTeX s
 - **Compiling counterexample**: `erratum_ex2Path5_counterexample` (`Examples.lean`) verifies that at `f \equiv 1, g \equiv 1`, the true torsion is `\sqrt{5}` whereas the printed 4-vertex formula gives `2`.
 
 #### 4. Example `\ref{ex-2}` (2): `K_4` Harmonic Generators and Torsion Formula (`main.tex`, lines 912–952)
-- **Compiled text (`arXiv:2103.04252v1`)**: On the 1-skeleton of the tetrahedron `\mathcal{L} = \{0, 1, 2, 3, 01, 12, 23, 02, 03, 13\}`, line 935 writes `h_0 = \{ \frac{\sum_{i=0}^3 f(v_i)v_i}{\sqrt{\sum_{i=0}^3 f(v_i)g(v_i)^2}} \}`, line 939 writes `h_1 = \{ \frac{v_0v_2}{g(v_0)g(v_2)}, \frac{v_0v_3}{g(v_0)g(v_3)}, \frac{v_1v_3}{g(v_1)g(v_3)} \}`, and lines 943 & 951 conclude the `P_4` torsion formula.
+- **Compiled text (`arXiv:2103.04252v2`)**: On the 1-skeleton of the tetrahedron `\mathcal{L} = \{0, 1, 2, 3, 01, 12, 23, 02, 03, 13\}`, line 935 writes `h_0 = \{ \frac{\sum_{i=0}^3 f(v_i)v_i}{\sqrt{\sum_{i=0}^3 f(v_i)g(v_i)^2}} \}`, line 939 writes `h_1 = \{ \frac{v_0v_2}{g(v_0)g(v_2)}, \frac{v_0v_3}{g(v_0)g(v_3)}, \frac{v_1v_3}{g(v_1)g(v_3)} \}`, and lines 943 & 951 conclude the `P_4` torsion formula.
 - **Note**: The vector in line 935 is neither in `\ker \partial_1^{f*}` (which requires coefficients `f(v_i)/g(v_i)^2`) nor unit-normed in general (`\sum f(v_i) g(v_i)^2` can even be negative); the 1-chains in line 939 are not `f`-weighted cycles (for instance `\partial_1^f(v_0v_2) = f(v_0)v_2 - f(v_2)v_0 \neq 0`), nor mutually orthogonal to `\tilde{b}_1`; and `\Delta_0^{f,g}` on `K_4` has positive eigenvalue `S = \sum_{i=0}^3 (f(v_i)/g(v_i))^2` of multiplicity `3` (corresponding to `H_1(K_4) \cong \mathbb{R}^3`), giving `T(\mathcal{L}, f, g) = S^{3/2}` rather than the `P_4` formula.
 - **Formalization**: `weightedAnalyticTorsion_ex2TetraSkeleton` (`Examples.lean`) proves `weightedAnalyticTorsion ex2TetraSkeleton f g = (∑ i : Fin 4, (f i.castSucc / g i.castSucc) ^ 2) ^ ((3 : ℝ) / 2)`.
 - **Compiling counterexample**: `erratum_ex2TetraSkeleton_counterexample` (`Examples.lean`) verifies that at `f \equiv 1, g \equiv 1`, `T(\mathcal{L}, 1, 1) = 8 \neq 2`.
 
 #### 5. Example `\ref{ex-2}` (3): Missing Absolute Value on `(f(v_0)/g(v_0))^3` (`main.tex`, lines 986 and 994)
-- **Compiled text (`arXiv:2103.04252v1`)**: On the star graph `\mathcal{M} = \{v_0, v_1, v_2, v_3, v_4, v_0v_1, v_0v_2, v_0v_3, v_0v_4\}`, lines 986 and 994 state `T(\mathcal{M}, f, g) = \frac{f(v_0)^3}{g(v_0)^3}\sqrt{\sum_{i=0}^4 \frac{f(v_i)^2}{g(v_i)^2}}`.
+- **Compiled text (`arXiv:2103.04252v2`)**: On the star graph `\mathcal{M} = \{v_0, v_1, v_2, v_3, v_4, v_0v_1, v_0v_2, v_0v_3, v_0v_4\}`, lines 986 and 994 state `T(\mathcal{M}, f, g) = \frac{f(v_0)^3}{g(v_0)^3}\sqrt{\sum_{i=0}^4 \frac{f(v_i)^2}{g(v_i)^2}}`.
 - **Note**: Analytic torsion is defined via `\exp(\frac{1}{2} \sum (-1)^n n \zeta_n'(0)) > 0` and is always strictly positive, whereas `(f(v_0)/g(v_0))^3` is negative whenever `f(v_0)/g(v_0) < 0`.
 - **Formalization**: `weightedAnalyticTorsion_ex2Star4` (`Examples.lean`) proves `weightedAnalyticTorsion ex2Star4 f g = |f 0 / g 0| ^ 3 * Real.sqrt (∑ i : Fin 5, (f i / g i) ^ 2)`, and `weightedAnalyticTorsion_ex2Star4_eq_signed_iff` proves that the unsigned formula holds if and only if `0 < f 0 / g 0`.
 - **Compiling counterexample**: `erratum_ex2Star4_counterexample` (`Examples.lean`) verifies that at `f = (-1, 1, 1, 1, 1)` and `g \equiv 1`, `T(\mathcal{M}, f, g) = \sqrt{5} \neq -\sqrt{5}`.
 
 ### Formalization Notes (Degree-Index and Domain/Codomain Typos)
 
-The following degree-index slips in `arXiv:2103.04252v1` produce uncomposable domain/codomain expressions if taken verbatim and are adjusted to their well-typed mathematical counterparts throughout the formalization:
+The following degree-index slips in `arXiv:2103.04252v2` produce uncomposable domain/codomain expressions if taken verbatim and are adjusted to their well-typed mathematical counterparts throughout the formalization:
 
 1. **Section 3 reduced boundary operator (`\ref{eq-3.22-1}` and `\ref{eq-3.22-2}`, `main.tex`, lines 477–482; and adjoint domain on line 655)**: Lines 477–482 print `\tilde{\partial}^f_n : C_n(\mathcal{K}; \mathbb{R})/N_n(\mathcal{K}, g; \mathbb{R}) \to C_n(\mathcal{K}; \mathbb{R})/N_n(\mathcal{K}, g; \mathbb{R})` and `\tilde{\partial}^f_n = \iota_n \circ (\partial^f_n|_{\mathcal{K}_g^\times}) \circ \iota_n^{-1}`, and line 655 prints `C_{n-1}(\mathcal{K}; \mathbb{R})/N_n(\mathcal{K}, g; \mathbb{R})`. Consistent with `\ref{eq-3.22-3}` (line 485), `\partial^f_n|_{\mathcal{K}_g^\times}` maps degree `n` to degree `n - 1`, so the target is `C_{n-1}(\mathcal{K}; \mathbb{R})/N_{n-1}(\mathcal{K}, g; \mathbb{R})` (for `n \ge 1`, and `0` for `n = 0`) and the left factor is `\iota_{n-1}` (`reducedWeightedBoundary`, `reducedWeightedChainComplex` in `WeightedChain.lean`).
 2. **Section 4 Hodge-Laplace operator second summand (`main.tex`, lines 667 and 687)**: Lines 667 and 687 print `(\tilde{\partial}^f_{n+1})^*_g \tilde{\partial}^f_{n+1}(c)` and `(\partial^f_{n+1}|_{\mathcal{K}_g^\times})^*_g \partial^f_{n+1}(c)` for the second summand of `\tilde{\Delta}_n^{f,g}(c)` and `\Delta_n^{f,g}(c)` on an `n`-chain `c`. Since `\partial^f_{n+1} : C_{n+1} \to C_n` and its adjoint maps `C_n \to C_{n+1}`, the domain/codomain-consistent degree-`n` Hodge-Laplace operator is `d_n^* \circ d_n + d_{n+1} \circ d_{n+1}^*`, matching Proposition `\ref{pr-add}` and the spectral computations (`hodgeLaplacian`, `reducedHodgeLaplacian` in `HodgeLaplacian.lean`).
@@ -64,13 +66,13 @@ The following degree-index slips in `arXiv:2103.04252v1` produce uncomposable do
 
 ## Scope & Overview
 
-This formalization covers all definitions, preliminaries, theorems, propositions, lemmas, corollaries, remarks, and worked examples in `main.tex` (`arXiv:2103.04252v1`), proved under standard Lean axioms on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers:
+This formalization covers all definitions, preliminaries, theorems, propositions, lemmas, corollaries, remarks, and worked examples in `main.tex` (`arXiv:2103.04252v2`), proved under standard Lean axioms on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers:
 - finite abstract simplicial complexes (`PreAbstractSimplicialComplex V`, `TauCeti.SetLike.Face K`, `PreAbstractSimplicialComplex.dimension`),
 - symmetric positive-semidefinite and positive-definite bilinear forms (`LinearMap.BilinForm ℝ W`, `LinearMap.BilinForm.IsPosSemidef`, `LinearMap.IsPosDef`, `WithFormInner`),
 - real chain complexes and homology (`ChainComplex (ModuleCat ℝ) ℕ`), and
 - spectral theory and adjoints on finite-dimensional real inner product spaces (`InnerProductSpace.ofCore`, `LinearMap.adjoint`, `LinearMap.IsSymmetric.eigenvalues`).
 
-All compiled statements are formalized faithfully. Where a compiled claim in `arXiv:2103.04252v1` requires a sharpened hypothesis or corrected formula, the Lean formalization proves the adjusted formulation together with an explicit counterexample to the literal text; see `## Formalization Notes`.
+All compiled statements are formalized faithfully. Where a compiled claim in `arXiv:2103.04252v2` requires a sharpened hypothesis or corrected formula, the Lean formalization proves the adjusted formulation together with an explicit counterexample to the literal text; see `## Formalization Notes`.
 
 ## Module Map
 

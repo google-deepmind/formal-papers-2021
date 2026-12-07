@@ -17,7 +17,7 @@ public import Papers.arxiv_2110_02831.ConstrainedPaths
 
 This module formalizes the closed-form quadratic and formal-square-root generating-function
 corollaries of Section 3 of Jean-Luc Baril and Sergey Kirgizov, *Lattice paths with a first return
-decomposition constrained by the maximal height of a pattern* (`arXiv:2110.02831v1`), across all
+decomposition constrained by the maximal height of a pattern* (`arXiv:2110.02831v2`), across all
 four lattice path families (Dyck, Motzkin, skew Dyck, and skew Motzkin paths), together with
 explicit counterexamples documenting the `r_π = 0` boundary condition for skew Dyck paths and the
 `q(x) = x A_0(x) + 1 ≠ 1` correction for skew Motzkin paths.
@@ -70,7 +70,7 @@ explicit counterexamples documenting the `r_π = 0` boundary condition for skew 
 
 ## Source correspondence
 
-- `arXiv:2110.02831v1`:
+- `arXiv:2110.02831v2`:
   - Section 3.1, Corollary (``, lines 388–395): `dyckClosedDiscriminant`,
     `dyckClosedDiscriminant_eq_mobiusDiscriminant`, `dyckConstrainedSeries_quadratic_of_one_le`,
     `two_mul_X_sq_mul_dyckConstrainedSeries_eq_of_one_le`,

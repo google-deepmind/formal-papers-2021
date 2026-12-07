@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Matt Wilson and Giulio Chiribella, "Causality in Higher Order Process Theories",
-arXiv:2107.14581 (v1), https://arxiv.org/abs/2107.14581 (DOI: 10.4204/EPTCS.343.12; EPTCS 343,
+arXiv:2107.14581 (v2), https://arxiv.org/abs/2107.14581 (DOI: 10.4204/EPTCS.343.12; EPTCS 343,
 2021, pp. 265-300). Original paper copyright (c) 2021 Matt Wilson and Giulio Chiribella,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ Lean 4 formalization (under standard Lean axioms, without `sorry`) of Section 2.
 for higher order process theories"), Appendix A ("Well behaviour of sequential and parallel
 composition supermaps"), and Appendix B ("Equivalence between higher order process theories and
 closed monoidal categories") of Matt Wilson and Giulio Chiribella, *Causality in Higher Order
-Process Theories* (`arXiv:2107.14581v1`, https://arxiv.org/abs/2107.14581).
+Process Theories* (`arXiv:2107.14581v2`, https://arxiv.org/abs/2107.14581).
 
 ## Main declarations
 
@@ -88,7 +88,7 @@ universe v u
 open CategoryTheory MonoidalCategory BraidedCategory SymmetricCategory
 
 /-- A higher-order process theory (HOPT) on a symmetric monoidal category `C`, formalizing the four
-operational axioms of Wilson and Chiribella (`arXiv:2107.14581v1`, Section 2.2):
+operational axioms of Wilson and Chiribella (`arXiv:2107.14581v2`, Section 2.2):
 1. Static process representation `staticState` (`A ⟶ B` to `𝟙_ C ⟶ ihomObj A B`),
 2. Completely injective insertion `eps : (ihomObj A B ⊗ A) ⟶ B`,
 3. Sequential and parallel composition supermaps `compManip` and `parManip`,

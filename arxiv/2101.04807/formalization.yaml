@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2101.04807"
     source_category: "arxiv"
     arxiv: "2101.04807"
+    arxiv_version: "v2"
     submitted_date: "2021-01-12"
     updated_date: "2021-01-13"
     doi: "10.1002/mma.7990"

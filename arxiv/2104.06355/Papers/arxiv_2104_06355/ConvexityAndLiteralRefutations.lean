@@ -25,24 +25,23 @@ Signals"* (`arXiv:2104.06355v1`):
 
 * Refutation of Remarks 1 and 3 (non-convexity of non-commuting `{f ≤ 1}` and failure on
   `conv ℳ_n`), both in `Fin 2` and in the `2m`-block-diagonal sequence version.
-* Refutation of literal Theorem 2 (`\eqref{defV0}` with `≥` in place of `≤`) via `M_n = 10 I_n`
-  and `V_n = I_n`.
-* Refutation of literal Proposition 1 (`M_n^{(0)} ∉ ℳ_n`, `\eqref{aseq3}`) via `ℳ_n = {4 I_n}`
+* Refutation of literal Theorem 2 (with `≥` in place of `≤`) via `M_n = 10 I_n`
+  and `V_n = 2 I_n`.
+* Refutation of literal Proposition 1 (`M_n^{(0)} ∉ ℳ_n`, Eq. (31)) via `ℳ_n = {4 I_n}`
   and `M_n^{(0)} = 2 I_n`.
-* Explicit Definition 2 (`\eqref{aseq1a}`) outer exponent failure for `M_n = 2 I_n` and
+* Explicit Definition 2 (Eq. (16)) outer exponent failure for `M_n = 2 I_n` and
   `{2 I_n, ν₂ I_n}`.
-* Positive Example 1 commuting coincidence (`example_1_commuting_coincidence`, `\eqref{example1d}`):
+* Positive Example 1 commuting coincidence (`example_1_commuting_coincidence`, Eq. (99)):
   for `M_n = c I_n` (`c > 0, c ≠ 1`), every `V` commutes with `M_n`, so `repairedCommClass` equals
   the unrestricted compatibility class and satisfies `LRTRateClass` and `MinimaxRateClass` (while
-  the outer equality `\eqref{example1d}` remains refuted by
+  the outer equality Eq. (99) remains refuted by
   `theorem_1_outer_and_example_1_refuted`).
 * Joint non-vacuity witness `outerCounterexamples_nonvacuity`.
 
 ## Source correspondence
 
-* `main.tex`, Sections 1, 3, and 5 (`\eqref{aseq1a}`,
-  `\eqref{Theor1}`, Remark 1, `\eqref{defV0}`, Theorem 2, `\eqref{aseq3}`, Proposition 1,
-  Remark 3, `\eqref{example1d}`).
+* `main.tex`, Sections 1, 3, and 5 (Eq. (16), Eq. (25), Remark 1, Theorem 2, Eq. (31),
+  Proposition 1, Remark 3, Eq. (99)).
 -/
 
 public section
@@ -270,17 +269,22 @@ private lemma block2_eigInvSubOnePowerSum_two {A : Matrix (Fin 2) (Fin 2) ℝ} {
 private lemma assumptionI_block2_pair {A₁ A₂ : Matrix (Fin 2) (Fin 2) ℝ} {c : ℝ}
     (hA₁ : A₁.PosDef) (hA₂ : A₂.PosDef) (hc : 0 < c) (hL : 0 < klDivOne A₁)
     (hkl : klDivOne A₁ = klDivOne A₂) :
-    AssumptionI (fun n ↦ {block2 A₁ c n, block2 A₂ c n}) (klDivOne A₁) := by
+    AssumptionI (fun b : Bool ↦ fun n ↦ if b then block2 A₁ c n else block2 A₂ c n)
+      (fun _ ↦ klDivOne A₁) := by
   rw [assumptionI_iff]
-  refine ⟨hL, by rintro n A (rfl | rfl) <;>
-    [exact block2_posDef hA₁ hc n; exact block2_posDef hA₂ hc n], fun ε hε ↦ ?_⟩
+  refine ⟨fun _ ↦ hL, fun b n ↦ by
+    cases b <;> simp only [Bool.false_eq_true, ↓reduceIte]
+    · exact block2_posDef hA₂ hc n
+    · exact block2_posDef hA₁ hc n, fun ε hε ↦ ?_⟩
   obtain ⟨N0, hN0⟩ := exists_nat_gt (|klScalarDiv c - klDivOne A₁| / ε)
-  refine ⟨max N0 1, fun n hn A hA hApd ↦ ?_⟩
+  refine ⟨max N0 1, fun n hn b hApd ↦ ?_⟩
   have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr (le_trans (le_max_right N0 1) hn)
   have hK_lt : |klScalarDiv c - klDivOne A₁| < (n : ℝ) * ε := (div_lt_iff₀ hε).mp
     (lt_of_lt_of_le hN0 (Nat.cast_le.mpr (le_trans (le_max_left N0 1) hn)))
-  rw [show ∑ i : Fin n, klScalarDiv (hApd.1.eigenvalues i) = 2 * klDivOne A from by
-    rw [klDivOne_eq_sum_eigenvalues hApd]; ring]
+  have hkl_sum : ∑ i : Fin n, klScalarDiv (hApd.1.eigenvalues i) =
+      2 * klDivOne (if b then block2 A₁ c n else block2 A₂ c n) := by
+    rw [klDivOne_eq_sum_eigenvalues hApd]; ring
+  rw [hkl_sum]
   have hmod_le : ((n % 2 : ℕ) : ℝ) ≤ 1 := by
     exact_mod_cast Nat.le_of_lt_succ (Nat.mod_lt n (by norm_num))
   have hdiv_cast : 2 * ((n / 2 : ℕ) : ℝ) + ((n % 2 : ℕ) : ℝ) = (n : ℝ) := by
@@ -294,7 +298,9 @@ private lemma assumptionI_block2_pair {A₁ A₂ : Matrix (Fin 2) (Fin 2) ℝ} {
       abs_mul, abs_mul, abs_of_pos (inv_pos.mpr hn_pos), abs_of_nonneg (Nat.cast_nonneg _)]
     exact ((mul_le_mul_of_nonneg_left (mul_le_of_le_one_left (abs_nonneg _) hmod_le)
       (inv_nonneg.mpr hn_pos.le))).trans_lt ((inv_mul_lt_iff₀ hn_pos).mpr hK_lt)
-  rcases hA with rfl | rfl <;> [exact hstep hA₁ rfl; exact hstep hA₂ hkl.symm]
+  cases b <;> simp only [↓reduceIte, Bool.false_eq_true]
+  · exact hstep hA₂ hkl.symm
+  · exact hstep hA₁ rfl
 
 private lemma assumptionII_block2_pair {A₁ A₂ : Matrix (Fin 2) (Fin 2) ℝ} {c : ℝ}
     (hA₁ : A₁.PosDef) (hA₂ : A₂.PosDef) (hc : 0 < c) :
@@ -389,9 +395,10 @@ every `n ≥ 2` the midpoint `Vmid_n ∈ convexHull ℝ (ℳ_n)` is positive def
 theorem remark_3_convexHull_refuted :
     let M0 := nonconvexSeqM0
     let ℳ : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ) := fun n ↦ {nonconvexSeqV1 n, nonconvexSeqV2 n}
-    AssumptionI (fun n ↦ {M0 n}) (1 / 4) ∧
+    AssumptionI (fun _ : Unit ↦ M0) (fun _ ↦ (1 / 4 : ℝ)) ∧
     AssumptionII (fun n ↦ {M0 n}) ∧
-    AssumptionI ℳ ((Real.log (7 / 4) + 6 / 7) / 2) ∧
+    AssumptionI (fun b : Bool ↦ fun n ↦ if b then nonconvexSeqV1 n else nonconvexSeqV2 n)
+      (fun _ ↦ (Real.log (7 / 4) + 6 / 7) / 2) ∧
     AssumptionII ℳ ∧
     (∀ n, ∀ V ∈ ℳ n, V.PosDef ∧ (1 + V⁻¹ - (M0 n)⁻¹).PosDef ∧
       fFactor (M0 n) V = √(8 / 9) ^ (n / 2) ∧ fFactor (M0 n) V ≤ 1) ∧
@@ -426,14 +433,15 @@ theorem remark_3_convexHull_refuted :
     exact ⟨block2_posDef hX (by norm_num) n, hc, hf, hf.symm ▸ pow_le_one₀
       (Real.sqrt_nonneg _) (Real.sqrt_le_one.mpr (by norm_num))⟩
   refine ⟨?_, ?_, ?_, ?_, fun n V hV ↦ ?_, fun n hn ↦ ?_⟩
-  · simpa [M0, nonconvexSeqM0, hM0_kl, Set.pair_eq_singleton] using
-      assumptionI_block2_pair nonconvexM0_posDef nonconvexM0_posDef (by norm_num : (0 : ℝ) < 2)
-        (by linarith) rfl
+  · have hM0_I := assumptionI_comp (assumptionI_block2_pair nonconvexM0_posDef nonconvexM0_posDef
+      (by norm_num : (0 : ℝ) < 2) (by linarith) rfl) (fun _ : Unit ↦ true)
+    have hfn : (fun (_ : Unit) n ↦ block2 nonconvexM0 2 n) = fun _ ↦ M0 := rfl
+    simpa only [↓reduceIte, hfn, hM0_kl] using hM0_I
   · simpa [M0, nonconvexSeqM0, Set.pair_eq_singleton] using
       assumptionII_block2_pair nonconvexM0_posDef nonconvexM0_posDef (by norm_num : (0 : ℝ) < 2)
-  · simpa [ℳ, nonconvexSeqV1, nonconvexSeqV2, hV1_kl] using
-      assumptionI_block2_pair hV1_pd hV2_pd (by norm_num : (0 : ℝ) < 2)
-        hV1_kl_pos (hV1_kl.trans hV2_kl.symm)
+  · have hV12 := assumptionI_block2_pair hV1_pd hV2_pd (by norm_num : (0 : ℝ) < 2)
+      hV1_kl_pos (hV1_kl.trans hV2_kl.symm)
+    simpa only [nonconvexSeqV1, nonconvexSeqV2, hV1_kl] using hV12
   · simpa [ℳ, nonconvexSeqV1, nonconvexSeqV2] using
       assumptionII_block2_pair hV1_pd hV2_pd (by norm_num : (0 : ℝ) < 2)
   · rcases hV with rfl | rfl
@@ -463,7 +471,7 @@ theorem remark_3_convexHull_refuted :
     exact ⟨hmem, hVmid_pd, hnot, not_integrable_pdfRatio_noiseLaw_of_not_posDef
       (block2_posDef nonconvexM0_posDef (by norm_num) n) hVmid_pd hnot⟩
 
-/-! ### 2. Counterexample to literal Theorem 2 (`\eqref{defV0}` with `≥` instead of `≤`) -/
+/-! ### 2. Counterexample to literal Theorem 2 (with `≥` instead of `≤`) -/
 
 /-- Reference covariance sequence `M_n = 10 I_n` for the literal Theorem 2 counterexample. -/
 def litThm2M (n : ℕ) : Matrix (Fin n) (Fin n) ℝ := (10 : ℝ) • 1
@@ -471,76 +479,110 @@ def litThm2M (n : ℕ) : Matrix (Fin n) (Fin n) ℝ := (10 : ℝ) • 1
 theorem litThm2M_def (n : ℕ) :
     litThm2M n = (10 : ℝ) • (1 : Matrix (Fin n) (Fin n) ℝ) := by rfl
 
-/-- Competitor covariance sequence `V_n = I_n` satisfying `1 ≤ fFactor (10 I_n) I_n` while
-failing `MinimaxRateClass`. -/
-def litThm2V (n : ℕ) : Matrix (Fin n) (Fin n) ℝ := 1
+/-- Competitor covariance sequence `V_n = 2 I_n` satisfying `AssumptionI`, `AssumptionII`,
+`I_n + V_n⁻¹ - M_n⁻¹ > 0`, and `1 ≤ fFactor (10 I_n) (2 I_n)` while failing `MinimaxRateClass`. -/
+def litThm2V (n : ℕ) : Matrix (Fin n) (Fin n) ℝ := (2 : ℝ) • 1
 
-theorem litThm2V_def (n : ℕ) : litThm2V n = (1 : Matrix (Fin n) (Fin n) ℝ) := by rfl
+theorem litThm2V_def (n : ℕ) :
+    litThm2V n = (2 : ℝ) • (1 : Matrix (Fin n) (Fin n) ℝ) := by rfl
 
-/-- **Refutation of Literal Theorem 2 (`\eqref{defV0}` with `≥` instead of `≤`)**:
-`{10 I_n}` satisfies `AssumptionI` and `AssumptionII`, `V_n = I_n` commutes with `M_n = 10 I_n`,
-satisfies `I_n + V_n⁻¹ - M_n⁻¹ > 0` and `fFactor (10 I_n) I_n = (10 / √19)^n ≥ 1` (hence
-`≥ e^{o(n)}`), yet `MinimaxRateClass α (fun n ↦ 10 I_n) (fun n ↦ {10 I_n, I_n})` fails for
-every `0 < α < 1`. -/
+/-- **Refutation of Literal Theorem 2 (with `≥` instead of `≤`)**:
+`{10 I_n, 2 I_n}` satisfies `AssumptionI` (with strictly positive matrix-dependent limits
+`klScalarDiv 10` and `klScalarDiv 2`) and `AssumptionII`, `V_n = 2 I_n` commutes with
+`M_n = 10 I_n`, satisfies `I_n + V_n⁻¹ - M_n⁻¹ > 0` and `fFactor (10 I_n) (2 I_n) = (5 / √7)^n ≥ 1`
+(hence `≥ e^{o(n)}`), yet `MinimaxRateClass α (fun n ↦ 10 I_n) (fun n ↦ {10 I_n, 2 I_n})` fails
+for every `0 < α < 1`. -/
 theorem literal_theorem_2_refuted {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) :
-    AssumptionI (fun n ↦ {litThm2M n}) (klScalarDiv 10) ∧
-    AssumptionII (fun n ↦ {litThm2M n}) ∧
+    AssumptionI (fun b : Bool ↦ fun n ↦ if b then litThm2M n else litThm2V n)
+      (fun b ↦ if b then klScalarDiv 10 else klScalarDiv 2) ∧
+    AssumptionII (fun n ↦ {litThm2M n, litThm2V n}) ∧
     (∀ n, (litThm2M n).PosDef ∧ (litThm2V n).PosDef ∧ Commute (litThm2M n) (litThm2V n) ∧
       (1 + (litThm2V n)⁻¹ - (litThm2M n)⁻¹).PosDef ∧
-      fFactor (litThm2M n) (litThm2V n) = (10 / √19) ^ n ∧
+      fFactor (litThm2M n) (litThm2V n) = (5 / √7) ^ n ∧
       1 ≤ fFactor (litThm2M n) (litThm2V n)) ∧
     ¬ MinimaxRateClass α litThm2M (fun n ↦ {litThm2M n, litThm2V n}) := by
-  have hI : AssumptionI (fun n ↦ {litThm2M n}) (klScalarDiv 10) := by
-    simpa [litThm2M_def] using
-      assumptionI_singleton_smul_one (by norm_num : (0 : ℝ) < 10) (by norm_num)
-  have hII : AssumptionII (fun n ↦ {litThm2M n}) := by
-    simpa [litThm2M_def] using assumptionII_singleton_smul_one (by norm_num : (0 : ℝ) < 10)
+  have hI : AssumptionI (fun b : Bool ↦ fun n ↦ if b then litThm2M n else litThm2V n)
+      (fun b ↦ if b then klScalarDiv 10 else klScalarDiv 2) := by
+    rw [assumptionI_iff]
+    refine ⟨fun b ↦ by
+        cases b <;> simp only [Bool.false_eq_true, ↓reduceIte]
+        · exact klScalarDiv_pos (by norm_num) (by norm_num)
+        · exact klScalarDiv_pos (by norm_num) (by norm_num),
+      fun b n ↦ by
+        cases b <;> simp only [Bool.false_eq_true, ↓reduceIte]
+        · exact litThm2V_def n ▸ Matrix.PosDef.one.smul (by norm_num)
+        · exact litThm2M_def n ▸ Matrix.PosDef.one.smul (by norm_num),
+      fun ε hε ↦ ⟨1, fun n hn b hApd ↦ ?_⟩⟩
+    have hkl : ∑ i : Fin n, klScalarDiv (hApd.1.eigenvalues i) =
+        2 * klDivOne (if b then litThm2M n else litThm2V n) := by
+      rw [klDivOne_eq_sum_eigenvalues hApd]; ring
+    rw [hkl]
+    cases b <;> simp only [↓reduceIte, Bool.false_eq_true]
+    · rw [litThm2V_def, two_mul_klDivOne_smul_one n (by norm_num), ← mul_assoc,
+        inv_mul_cancel₀ (Nat.cast_pos.mpr hn).ne', one_mul, sub_self, abs_zero]; exact hε
+    · rw [litThm2M_def, two_mul_klDivOne_smul_one n (by norm_num), ← mul_assoc,
+        inv_mul_cancel₀ (Nat.cast_pos.mpr hn).ne', one_mul, sub_self, abs_zero]; exact hε
+  have hII : AssumptionII (fun n ↦ {litThm2M n, litThm2V n}) := by
+    rw [assumptionII_def]
+    refine ⟨1, one_pos, max (((10 : ℝ)⁻¹ - 1) ^ 2) (((2 : ℝ)⁻¹ - 1) ^ 2),
+      le_max_of_le_left (sq_nonneg _), 1, fun n hn A hA ↦ ?_⟩
+    rw [show (1 + 1 : ℝ) = 2 by norm_num]
+    rcases hA with rfl | rfl
+    · rw [litThm2M_def, eigInvSubOnePowerSum_two_smul_one n (by norm_num),
+        ← mul_assoc, inv_mul_cancel₀ (Nat.cast_pos.mpr hn).ne', one_mul]; exact le_max_left _ _
+    · rw [litThm2V_def, eigInvSubOnePowerSum_two_smul_one n (by norm_num),
+        ← mul_assoc, inv_mul_cancel₀ (Nat.cast_pos.mpr hn).ne', one_mul]; exact le_max_right _ _
+  have hI_M : AssumptionI (fun _ : Unit ↦ litThm2M) (fun _ ↦ klScalarDiv 10) :=
+    assumptionI_comp hI (fun _ ↦ true)
+  have hI_V : AssumptionI (fun _ : Unit ↦ litThm2V) (fun _ ↦ klScalarDiv 2) :=
+    assumptionI_comp hI (fun _ ↦ false)
+  have hII_M : AssumptionII (fun n ↦ {litThm2M n}) :=
+    assumptionII_mono hII fun _ ↦ Set.singleton_subset_iff.mpr (Set.mem_insert _ _)
+  have hII_V : AssumptionII (fun n ↦ {litThm2V n}) :=
+    assumptionII_mono hII fun _ _ h ↦ (Set.mem_singleton_iff.mp h) ▸ Set.mem_insert_of_mem _ rfl
   refine ⟨hI, hII, fun n ↦ ?_, fun hmm ↦ ?_⟩
-  · have hV1 : litThm2V n = (1 : ℝ) • (1 : Matrix (Fin n) (Fin n) ℝ) := by
-      rw [litThm2V_def, one_smul]
-    have hcomp : (1 + (litThm2V n)⁻¹ - (litThm2M n)⁻¹).PosDef := by
-      rw [litThm2M_def, hV1]
-      exact posDef_one_add_smul_inv_sub (by norm_num) one_ne_zero (by norm_num)
-    have hf : fFactor (litThm2M n) (litThm2V n) = (10 / √19) ^ n := by
-      rw [litThm2M_def, hV1, fFactor_smul_one n (by norm_num : (0 : ℝ) < 10) (by norm_num),
-        show (10 : ℝ) / (1 + 1 * (1 - 10⁻¹)) = 10 ^ 2 / 19 by norm_num,
+  · have hcomp : (1 + (litThm2V n)⁻¹ - (litThm2M n)⁻¹).PosDef := by
+      rw [litThm2M_def, litThm2V_def]
+      exact posDef_one_add_smul_inv_sub (by norm_num) (by norm_num) (by norm_num)
+    have hf : fFactor (litThm2M n) (litThm2V n) = (5 / √7) ^ n := by
+      rw [litThm2M_def, litThm2V_def,
+        fFactor_smul_one n (by norm_num : (0 : ℝ) < 10) (by norm_num),
+        show (10 : ℝ) / (1 + 2 * (1 - 10⁻¹)) = 5 ^ 2 / 7 by norm_num,
         Real.sqrt_div (by positivity), Real.sqrt_sq (by norm_num)]
-    have h1 : 1 ≤ (10 / √19 : ℝ) := (one_le_div (Real.sqrt_pos.mpr (by norm_num))).mpr
-      (by rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 10)]; exact Real.sqrt_le_sqrt (by norm_num))
+    have h1 : 1 ≤ (5 / √7 : ℝ) := (one_le_div (Real.sqrt_pos.mpr (by norm_num))).mpr
+      (by rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 5)]; exact Real.sqrt_le_sqrt (by norm_num))
+    have hcomm : Commute (litThm2M n) (litThm2V n) := by
+      rw [litThm2M_def, litThm2V_def]
+      simp [Commute, SemiconjBy, smul_smul, mul_comm]
     exact ⟨litThm2M_def n ▸ (Matrix.PosDef.one.smul (by norm_num) :
         ((10 : ℝ) • (1 : Matrix (Fin n) (Fin n) ℝ)).PosDef),
-      litThm2V_def n ▸ Matrix.PosDef.one,
-      litThm2V_def n ▸ Commute.one_right _, hcomp, hf, hf ▸ one_le_pow₀ h1⟩
+      litThm2V_def n ▸ (Matrix.PosDef.one.smul (by norm_num) :
+        ((2 : ℝ) • (1 : Matrix (Fin n) (Fin n) ℝ)).PosDef),
+      hcomm, hcomp, hf, hf ▸ one_le_pow₀ h1⟩
   · rw [minimaxRateClass_def] at hmm; rcases hmm with ⟨_, _, d, hlim_s, hlim_m⟩
-    have hd_eq := tendsto_nhds_unique hlim_s (tendsto_log_simpleMissProb_div_n hI hII hα0 hα1)
-    have hlow (n : ℕ) : 1 - α ≤ minimaxMissProb α {litThm2M n, litThm2V n} := by
-      rw [minimaxMissProb_def]
-      refine le_csInf ⟨missProb Set.univ _, Set.univ, MeasurableSet.univ,
-        by simp [falseAlarmProb_def, hα0.le], rfl⟩ ?_
-      rintro _ ⟨D, hDm, hDα, rfl⟩
-      have hsum := measureReal_add_measureReal_compl hDm (μ := noiseLaw n)
-      simp only [probReal_univ] at hsum; rw [falseAlarmProb_def] at hDα
-      have hmiss1 : (noiseLaw n).real D = missProbMatrix D (litThm2V n) := by
-        rw [missProbMatrix_def, litThm2V_def, altLaw_def, noiseLaw_def]
-      exact (by linarith : 1 - α ≤ (noiseLaw n).real D).trans
-        (hmiss1 ▸ missProbMatrix_le_missProb (Set.mem_insert_of_mem _ rfl))
-    have hlow_lim : Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ * Real.log (1 - α)) atTop (𝓝 0) := by
-      simpa using (tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop).mul_const
-        (Real.log (1 - α))
-    have hlog_0 : Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ * Real.log
-        (minimaxMissProb α {litThm2M n, litThm2V n})) atTop (𝓝 0) :=
-      tendsto_of_tendsto_of_tendsto_of_le_of_le' hlow_lim tendsto_const_nhds
-        (Eventually.of_forall fun n ↦ mul_le_mul_of_nonneg_left
-          (Real.log_le_log (by linarith) (hlow n)) (inv_nonneg.mpr (Nat.cast_nonneg n)))
-        (Eventually.of_forall fun n ↦ mul_nonpos_of_nonneg_of_nonpos
-          (inv_nonneg.mpr (Nat.cast_nonneg n)) (Real.log_nonpos (by linarith [hlow n])
-            ((minimaxMissProb_le_missProb ⟨_, Set.mem_insert _ _⟩ MeasurableSet.univ
-              (by simp [falseAlarmProb_def, hα0.le])).trans
-              (missProb_le_one _ _ ⟨_, Set.mem_insert _ _⟩))))
-    have hd_0 := tendsto_nhds_unique hlim_m hlog_0
-    linarith [hd_eq, hd_0, klScalarDiv_pos (by norm_num : (0 : ℝ) < 10) (by norm_num)]
+    have hd_eq := tendsto_nhds_unique hlim_s (tendsto_log_simpleMissProb_div_n hI_M hII_M hα0 hα1)
+    have hV_pd (n : ℕ) : (litThm2V n).PosDef :=
+      litThm2V_def n ▸ Matrix.PosDef.one.smul (by norm_num)
+    have hle_seq : ∀ n : ℕ,
+        (n : ℝ)⁻¹ * Real.log (simpleMissProb α (litThm2V n)) ≤
+        (n : ℝ)⁻¹ * Real.log (minimaxMissProb α {litThm2M n, litThm2V n}) := by
+      intro n
+      have hsm_pos := simpleMissProb_pos hα0.le hα1 (hV_pd n)
+      have hle := simpleMissProb_le_minimaxMissProb hα0.le
+        (show litThm2V n ∈ ({litThm2M n, litThm2V n} : Set _) from Set.mem_insert_of_mem _ rfl)
+      exact mul_le_mul_of_nonneg_left (Real.log_le_log hsm_pos hle)
+        (inv_nonneg.mpr (Nat.cast_nonneg n))
+    have hd_ge := le_of_tendsto_of_tendsto'
+      (tendsto_log_simpleMissProb_div_n hI_V hII_V hα0 hα1) hlim_m hle_seq
+    have hexp1 : (1 : ℝ) < Real.log 5 := (Real.lt_log_iff_exp_lt (by norm_num)).mpr
+      (Real.exp_one_lt_three.trans (by norm_num))
+    have hdiff : klScalarDiv 10 - klScalarDiv 2 = Real.log 5 - 2 / 5 := by
+      rw [klScalarDiv_def, klScalarDiv_def,
+        show (10 : ℝ) = 5 * 2 by norm_num, Real.log_mul (by norm_num) (by norm_num)]
+      ring
+    linarith [hd_eq, hd_ge, hexp1, hdiff]
 
-/-! ### 3. Counterexample to literal Proposition 1 (`M_n^{(0)} ∉ ℳ_n`, `\eqref{aseq3}`) -/
+/-! ### 3. Counterexample to literal Proposition 1 (`M_n^{(0)} ∉ ℳ_n`, Eq. (31)) -/
 
 /-- Singleton alternative `V_n = 4 I_n` for the literal Proposition 1 counterexample. -/
 def litProp1V (n : ℕ) : Matrix (Fin n) (Fin n) ℝ := (4 : ℝ) • 1
@@ -548,21 +590,21 @@ def litProp1V (n : ℕ) : Matrix (Fin n) (Fin n) ℝ := (4 : ℝ) • 1
 theorem litProp1V_def (n : ℕ) :
     litProp1V n = (4 : ℝ) • (1 : Matrix (Fin n) (Fin n) ℝ) := by rfl
 
-/-- Candidate covariance `M_n^{(0)} = 2 I_n ∉ {4 I_n}` violating `\eqref{aseq3}`. -/
+/-- Candidate covariance `M_n^{(0)} = 2 I_n ∉ {4 I_n}` violating Eq. (31). -/
 def litProp1M0 (n : ℕ) : Matrix (Fin n) (Fin n) ℝ := (2 : ℝ) • 1
 
 theorem litProp1M0_def (n : ℕ) :
     litProp1M0 n = (2 : ℝ) • (1 : Matrix (Fin n) (Fin n) ℝ) := by rfl
 
-/-- **Refutation of Literal Proposition 1 (`M_n^{(0)} ∉ ℳ_n`, `\eqref{aseq3}`)**:
+/-- **Refutation of Literal Proposition 1 (`M_n^{(0)} ∉ ℳ_n`, Eq. (31))**:
 `ℳ_n = {4 I_n}` and `{M_n^{(0)}} = {2 I_n}` both satisfy `AssumptionI` and `AssumptionII`,
 `1 + V_n⁻¹ - (M_n^{(0)})⁻¹ > 0` and `fFactor (2 I_n) (4 I_n) = √(2 / 3)^n ≤ 1`, yet the simple,
-composite, and enlarged minimax exponents in `\eqref{aseq3}` converge to `-(klScalarDiv 2)/2`,
+composite, and enlarged minimax exponents in Eq. (31) converge to `-(klScalarDiv 2)/2`,
 `-(klScalarDiv 4)/2`, and `-(klScalarDiv 2)/2` with `-(klScalarDiv 2)/2 ≠ -(klScalarDiv 4)/2`. -/
 theorem literal_proposition_1_refuted {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) :
     let ℳ : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ) := fun n ↦ {litProp1V n}
-    AssumptionI ℳ (klScalarDiv 4) ∧ AssumptionII ℳ ∧
-    AssumptionI (fun n ↦ {litProp1M0 n}) (klScalarDiv 2) ∧
+    AssumptionI (fun _ : Unit ↦ litProp1V) (fun _ ↦ klScalarDiv 4) ∧ AssumptionII ℳ ∧
+    AssumptionI (fun _ : Unit ↦ litProp1M0) (fun _ ↦ klScalarDiv 2) ∧
     AssumptionII (fun n ↦ {litProp1M0 n}) ∧
     (∀ n, (litProp1M0 n).PosDef ∧ (litProp1V n).PosDef ∧ Commute (litProp1M0 n) (litProp1V n) ∧
       (1 + (litProp1V n)⁻¹ - (litProp1M0 n)⁻¹).PosDef ∧
@@ -576,13 +618,17 @@ theorem literal_proposition_1_refuted {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
       atTop (𝓝 (-(klScalarDiv 2) / 2)) ∧
     -(klScalarDiv 2) / 2 ≠ -(klScalarDiv 4) / 2 := by
   intro ℳ
-  have hI_V : AssumptionI ℳ (klScalarDiv 4) := by
-    simpa [ℳ, litProp1V_def] using
+  have hI_V : AssumptionI (fun _ : Unit ↦ litProp1V) (fun _ ↦ klScalarDiv 4) := by
+    have hfn : (fun (_ : Unit) n ↦ (4 : ℝ) • (1 : Matrix (Fin n) (Fin n) ℝ)) =
+        fun _ ↦ litProp1V := rfl
+    simpa only [hfn] using
       assumptionI_singleton_smul_one (by norm_num : (0 : ℝ) < 4) (by norm_num)
   have hII_V : AssumptionII ℳ := by
     simpa [ℳ, litProp1V_def] using assumptionII_singleton_smul_one (by norm_num : (0 : ℝ) < 4)
-  have hI_M0 : AssumptionI (fun n ↦ {litProp1M0 n}) (klScalarDiv 2) := by
-    simpa [litProp1M0_def] using
+  have hI_M0 : AssumptionI (fun _ : Unit ↦ litProp1M0) (fun _ ↦ klScalarDiv 2) := by
+    have hfn : (fun (_ : Unit) n ↦ (2 : ℝ) • (1 : Matrix (Fin n) (Fin n) ℝ)) =
+        fun _ ↦ litProp1M0 := rfl
+    simpa only [hfn] using
       assumptionI_singleton_smul_one (by norm_num : (0 : ℝ) < 2) (by norm_num)
   have hII_M0 : AssumptionII (fun n ↦ {litProp1M0 n}) := by
     simpa [litProp1M0_def] using assumptionII_singleton_smul_one (by norm_num : (0 : ℝ) < 2)
@@ -653,12 +699,12 @@ theorem literal_proposition_1_refuted {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
     linarith [Real.log_two_gt_d9]
   exact ⟨hI_V, hII_V, hI_M0, hII_M0, hprops, hlim_M0, hlim_V, hlim_union, hneq⟩
 
-/-! ### 4. Definition 2 (`\eqref{aseq1a}`) outer-inequality failure & Example 1 coincidence -/
+/-! ### 4. Definition 2 (Eq. (16)) outer-inequality failure & Example 1 coincidence -/
 
-/-- **Explicit Definition 2 (`\eqref{aseq1a}`) failure (`M_n = 2 I_n` vs `{2 I_n, ν₂ I_n}`)**:
+/-- **Explicit Definition 2 (Eq. (16)) failure (`M_n = 2 I_n` vs `{2 I_n, ν₂ I_n}`)**:
 for every `0 < α < 1` and every level-`α` LRT threshold sequence `γ`, the LRT miss exponent
 under `{2 I_n, ν₂ I_n}` converges to `0 > -(klScalarDiv 2) / 2`, directly falsifying the outer
-inequality `\eqref{aseq1a}` despite `MinimaxRateClass`. -/
+inequality Eq. (16) despite `MinimaxRateClass`. -/
 theorem theorem_1_definition_2_outer_refuted {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
     {γ : ℕ → ℝ}
     (hγ : ∀ n, falseAlarmProb (acceptRegion (scalarCounterexampleM n) (γ n)) ≤ α) :
@@ -669,7 +715,7 @@ theorem theorem_1_definition_2_outer_refuted {α : ℝ} (hα0 : 0 < α) (hα1 : 
       {scalarCounterexampleM n, scalarCounterexampleV n})) atTop (𝓝 0) ∧
     -(klScalarDiv 2) / 2 < 0 := by
   obtain ⟨hI, hII, _⟩ := scalarCounterexample_assumptions
-  have hI_M := assumptionI_mono hI fun _ ↦ Set.singleton_subset_iff.mpr (Set.mem_insert _ _)
+  have hI_M := assumptionI_comp hI (fun _ : Unit ↦ true)
   have hII_M := assumptionII_mono hII fun _ ↦ Set.singleton_subset_iff.mpr (Set.mem_insert _ _)
   have hlim_s := tendsto_log_simpleMissProb_div_n hI_M hII_M hα0 hα1
   have hmiss_1 : Tendsto (fun n ↦ missProb (acceptRegion (scalarCounterexampleM n) (γ n))
@@ -688,12 +734,12 @@ theorem theorem_1_definition_2_outer_refuted {α : ℝ} (hα0 : 0 < α) (hα1 : 
   exact ⟨hlim_s, hlim_D,
     by linarith [klScalarDiv_pos (by norm_num : (0 : ℝ) < 2) (by norm_num)]⟩
 
-/-- **Example 1 (`\eqref{example1d}` commuting inner coincidence)**:
+/-- **Example 1 (Eq. (99) commuting inner coincidence)**:
 when `M_n = c • 1` with `c > 0`, `M_n` is positive definite, every matrix `V` commutes with `M_n`,
 and `repairedCommClass` coincides with the non-commuting Theorem 1 inner compatibility class. When
 `c ≠ 1`, any family `𝒱` containing `c • 1` with `V > 0`, `1 + V⁻¹ - (c • 1)⁻¹ > 0`, and uniform
 `fFactor (c • 1) V ≤ exp(o(n))` satisfies both the commuting Theorem 2 hypotheses and
-`LRTRateClass` / `MinimaxRateClass` (whereas the outer equality `\eqref{example1d}` fails at
+`LRTRateClass` / `MinimaxRateClass` (whereas the outer equality Eq. (99) fails at
 `c = 2` by `theorem_1_outer_and_example_1_refuted`). -/
 theorem example_1_commuting_coincidence {n : ℕ} {c b : ℝ} (hc : 0 < c) :
     (c • (1 : Matrix (Fin n) (Fin n) ℝ)).PosDef ∧
@@ -720,7 +766,7 @@ theorem example_1_inner_rateClass {α c : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (
       (1 + V⁻¹ - (c • (1 : Matrix (Fin n) (Fin n) ℝ))⁻¹).PosDef)
     (hf : ∀ δ > 0, ∀ᶠ n in atTop, ∀ V ∈ 𝒱 n,
       fFactor (c • (1 : Matrix (Fin n) (Fin n) ℝ)) V ≤ Real.exp (δ * (n : ℝ))) :
-    AssumptionI (fun n ↦ {c • (1 : Matrix (Fin n) (Fin n) ℝ)}) (klScalarDiv c) ∧
+    AssumptionI (fun (_ : Unit) n ↦ c • (1 : Matrix (Fin n) (Fin n) ℝ)) (fun _ ↦ klScalarDiv c) ∧
     AssumptionII (fun n ↦ {c • (1 : Matrix (Fin n) (Fin n) ℝ)}) ∧
     LRTRateClass α (fun n ↦ c • (1 : Matrix (Fin n) (Fin n) ℝ)) 𝒱
       (fun n ↦ acceptRegion (c • (1 : Matrix (Fin n) (Fin n) ℝ))
@@ -752,6 +798,9 @@ theorem outerCounterexamples_nonvacuity :
       (∀ n ≥ 2, ((1 / 2 : ℝ) • nonconvexSeqV1 n + (1 / 2 : ℝ) • nonconvexSeqV2 n).PosDef ∧
         ¬ (1 + ((1 / 2 : ℝ) • nonconvexSeqV1 n + (1 / 2 : ℝ) • nonconvexSeqV2 n)⁻¹ -
           (nonconvexSeqM0 n)⁻¹).PosDef) ∧
+      AssumptionI (fun b : Bool ↦ fun n ↦ if b then litThm2M n else litThm2V n)
+        (fun b ↦ if b then klScalarDiv 10 else klScalarDiv 2) ∧
+      AssumptionII (fun n ↦ {litThm2M n, litThm2V n}) ∧
       ¬ MinimaxRateClass α litThm2M (fun n ↦ {litThm2M n, litThm2V n}) ∧
       -(klScalarDiv 2) / 2 ≠ -(klScalarDiv 4) / 2 := by
   have hα0 : (0 : ℝ) < 1 / 4 := by norm_num
@@ -763,10 +812,10 @@ theorem outerCounterexamples_nonvacuity :
   obtain ⟨_, _, _, hmm1, hlrt1, _⟩ := theorem_1_outer_and_example_1_refuted hα0 hα1
   obtain ⟨_, _, _, hlrt2, _, _⟩ := theorem_1_reverse_lrt_inclusion_refuted hα0 hα1
   obtain ⟨_, _, _, _, _, hrem3⟩ := remark_3_convexHull_refuted
-  obtain ⟨_, _, _, hmm_t2⟩ := literal_theorem_2_refuted hα0 hα1
+  obtain ⟨hI_t2, hII_t2, _, hmm_t2⟩ := literal_theorem_2_refuted hα0 hα1
   obtain ⟨_, _, _, _, _, _, _, _, hneq_p1⟩ := literal_proposition_1_refuted hα0 hα1
   exact ⟨1 / 4, hα0, hα1, γ, hγ, hlrt1 γ hγ, hmm1, hlrt2,
-    fun n hn ↦ ⟨(hrem3 n hn).2.1, (hrem3 n hn).2.2.1⟩, hmm_t2, hneq_p1⟩
+    fun n hn ↦ ⟨(hrem3 n hn).2.1, (hrem3 n hn).2.2.1⟩, hI_t2, hII_t2, hmm_t2, hneq_p1⟩
 
 end Papers.arxiv_2104_06355
 

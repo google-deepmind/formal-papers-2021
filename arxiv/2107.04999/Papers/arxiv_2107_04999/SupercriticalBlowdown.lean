@@ -19,13 +19,13 @@ import TauCeti.MeasureTheory.Integral.DivergenceTheorem.InnerHalfSpace
 # Supercritical Blow-Down Liouville Theorem in the Half-Space
 
 Formalizes the blow-down uniqueness argument in the supercritical regime $p > \frac{N+2}{N-2}$
-(`\eqref{sca}`–`\eqref{lb}` and `\eqref{ew}`) used in Case 3 of Theorem 1.1 and
+(Eqs. (3.1)–(3.4) and Eq. (4.11)) used in Case 3 of Theorem 1.1 and
 Step 2 of Theorem 1.3 from Mtiri–Selmi–Zaidi (`arXiv:2107.04999`).
 
 ## Main declarations
 
 * `Papers.arxiv_2107_04999.eq_zero_of_supercritical_integral_estimates`: any classical solution of
-  `\eqref{11}` or `\eqref{12}` with $\lambda > 0$, $p > \frac{N+2}{N-2}$, and
+  Eq. (1.2) or Eq. (1.3) with $\lambda > 0$, $p > \frac{N+2}{N-2}$, and
   $2q - p - 1 \ge 0$ satisfying the annular and power-law integral estimates vanishes identically
   on $\overline{\mathbb{R}^N_+}$.
 
@@ -33,7 +33,7 @@ Step 2 of Theorem 1.3 from Mtiri–Selmi–Zaidi (`arXiv:2107.04999`).
 
 From `main.tex`:
 
-* Section 3 Case 3 and Section 4.2 Step 2 (`\eqref{sca}`–`\eqref{lb}`, `\eqref{ew}`) —
+* Section 3 Case 3 and Section 4.2 Step 2 (Eqs. (3.1)–(3.4), Eq. (4.11)) —
   `eq_zero_of_supercritical_integral_estimates`.
 
 ## Formalization Notes

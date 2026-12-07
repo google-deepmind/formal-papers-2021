@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mohamad T. Shahab and Daniel E. Miller, "Model Reference Adaptive Control with Linear-like
-Closed-loop Behavior", arXiv:2109.10611 (v1), https://arxiv.org/abs/2109.10611. Original paper
+Closed-loop Behavior", arXiv:2109.10611 (v2), https://arxiv.org/abs/2109.10611. Original paper
 copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -12,11 +12,8 @@ See README.md. -/
 public import Papers.arxiv_2109_10611.CrudeModel
 public import Papers.arxiv_2109_10611.ExogConvolution
 public import Papers.arxiv_2109_10611.GoodModel
-import all Papers.arxiv_2109_10611.CrudeModel
-import all Papers.arxiv_2109_10611.EstimatorControl
-import all Papers.arxiv_2109_10611.ExogConvolution
-import all Papers.arxiv_2109_10611.GoodModel
-import all Papers.arxiv_2109_10611.Setup
+import Papers.arxiv_2109_10611.EstimatorControl
+import Papers.arxiv_2109_10611.Setup
 
 /-!
 # Section IV: Good/Bad Timeline Predicate and Short-Horizon Crude Bounds
@@ -25,7 +22,7 @@ This module formalizes the good-set/bad-set decomposition `isGoodPoint` (line 15
 norm bound `norm_regressorVec_le_of_not_isGoodPoint`, finite-step crude-model
 iteration bounds for `regressorVec` and `augRegressorVec`, and the augmented-to-regressor norm
 lifting inequality used at the boundary layers of $S_{\mathrm{good}}$ intervals in Theorem 1 of
-Shahab and Miller (`arXiv:2109.10611v1`).
+Shahab and Miller (`arXiv:2109.10611v2`).
 
 ## Main declarations
 
@@ -67,7 +64,7 @@ namespace Papers.arxiv_2109_10611
 
 /-- Good-set membership predicate $j \in S_{\mathrm{good}}$ from line 1559:
 $\phi(j) \ne 0$ and $|\overline{w}(j)|^2 < \mathfrak{v} \|\phi(j)\|^2$. -/
-def isGoodPoint {n m d n' : ℕ} (ref : RefModelParams n' d) (θ : PlantParams n m)
+@[expose] def isGoodPoint {n m d n' : ℕ} (ref : RefModelParams n' d) (θ : PlantParams n m)
     (y u w : ℤ → ℝ) (v : ℝ) (j : ℤ) : Prop :=
   regressorVec n m d y u j ≠ 0 ∧
     filteredDisturbance θ ref w j ^ 2 < v * ‖regressorVec n m d y u j‖ ^ 2

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Risheng Liu, Pan Mu, Xiaoming Yuan,
    Shangzhi Zeng, Jin Zhang, "A General Descent Aggregation Framework for Gradient-based
-   Bi-level Optimization", arXiv:2102.07976 (v1), https://arxiv.org/abs/2102.07976. Original
+   Bi-level Optimization", arXiv:2102.07976 (v3), https://arxiv.org/abs/2102.07976. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -64,7 +64,7 @@ finite-difference limit for One-Stage BDA (Section 7.3).
 
 ## Source correspondence
 
-- `bda_final.tex` (`arXiv:2102.07976v1`):
+- `bda_final.tex` (`arXiv:2102.07976v3`):
   - Section 3 (line 191): conference special case `β_k = (1 - μ α_k) / (1 - μ)`.
   - Section 7.1 (``, ``, ``, lines 1185–1287):
     pure LL gradient unrolling, Example 1, Remark 3, and Remark 4.

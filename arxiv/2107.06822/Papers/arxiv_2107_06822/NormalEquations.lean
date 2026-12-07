@@ -25,7 +25,7 @@ import TauCeti.LinearAlgebra.Eigenspace.Matrix
 
 This module formalizes Section 1 and the opening setup of Section 2 of Jacek Gondzio, Spyridon
 Pougkakiotis, and John W. Pearson, *"General-purpose preconditioning for regularized interior point
-methods"* (`arXiv:2107.06822v1`), under standard Lean axioms.
+methods"* (`arXiv:2107.06822v2`), under standard Lean axioms.
 
 ## Main declarations
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Đ. Khuê Lê-Huu, Karteek Alahari,
    "Regularized Frank-Wolfe for Dense CRFs: Generalizing Mean Field and Beyond",
-   arXiv:2110.14759 (v1), https://arxiv.org/abs/2110.14759. Original paper copyright (c) 2021
+   arXiv:2110.14759 (v2), https://arxiv.org/abs/2110.14759. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -19,7 +19,7 @@ import Papers.arxiv_2110_14759.ConvergenceRates
 # Theorem 1 Cell (1, 3): Full-Sequence Non-Convergence Counterexample and Empty-Interior Repair
 
 Resolves the asymptotic convergence claim of Theorem 1 Cell `(1, 3)` (`σ_g = 0`, `∑ α_k = ∞`,
-`α_k → 0`) from Lê-Huu and Alahari (`arXiv:2110.14759v1`, Section 4.1, lines 417 & 427):
+`α_k → 0`) from Lê-Huu and Alahari (`arXiv:2110.14759v2`, Section 4.1, lines 417 & 427):
 
 1. **Counterexample (`theorem1_cell13_asymptotic_counterexample`)**: On `EuclideanSpace ℝ (Fin 3)`
    (`E3`) with the `C^{1,1}` semi-concave objective `cell13F` and box regularizer
@@ -581,7 +581,7 @@ private lemma cyclePhase_subproblem (m s : ℕ) (hs : s < cycleLen m) :
               congr 1; ring
             rw [hx_eq, cell13Gradf_on_K2 ht, inner_zero_left, inner_zero_left]
 
-/-- **Theorem 1 Cell (1, 3) unconditional asymptotic counterexample** (`arXiv:2110.14759v1`,
+/-- **Theorem 1 Cell (1, 3) unconditional asymptotic counterexample** (`arXiv:2110.14759v2`,
 Section 4.1, lines 417 & 427): for convex regularizer `σ_g = 0` (`g = charIndicator [-1, 1]^3`)
 and diminishing non-summable stepsizes `0 < α_k`, `α_k → 0`, `∑ α_k = ∞`, the generalized
 Frank-Wolfe trajectory can satisfy all standing hypotheses with bounded-below composite objective

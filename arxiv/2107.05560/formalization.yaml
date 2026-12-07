@@ -26,6 +26,7 @@ sources:
     url: "https://arxiv.org/abs/2107.05560"
     source_category: "arxiv"
     arxiv: "2107.05560"
+    arxiv_version: "v3"
     submitted_date: "2021-07-12"
     updated_date: "2022-01-03"
     doi: "10.1103/PhysRevB.105.035101"

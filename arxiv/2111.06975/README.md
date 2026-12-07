@@ -1,10 +1,12 @@
 # Meshfree Implementation of the Cardiac Monodomain Model through the Fragile Points Method
 
-Lean 4 formalization of the mathematical formulation, numerical analysis, and benchmark specifications in Konstantinos A. Mountris, Leiting Dong, Yue Guan, Satya N. Atluri, and Esther Pueyo, *Meshfree implementation of the cardiac monodomain model through the Fragile Points Method* (`arXiv:2111.06975v1`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of the mathematical formulation, numerical analysis, and benchmark specifications in Konstantinos A. Mountris, Leiting Dong, Yue Guan, Satya N. Atluri, and Esther Pueyo, *Meshfree implementation of the cardiac monodomain model through the Fragile Points Method* (`arXiv:2111.06975v2`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-1. **Positive definiteness and penalty threshold of the pure-Neumann global diffusion matrix (Section 2.4, `main.tex`, line 276, `arXiv:2111.06975v1`)**:
+1. **Positive definiteness and penalty threshold of the pure-Neumann global diffusion matrix (Section 2.4, `main.tex`, line 276, `arXiv:2111.06975v2`)**:
    - **Source statement**: After defining the element point diffusion matrices $\bm{K}_E$ and internal boundary diffusion matrices $\bm{K}_h$ in Equation (17), Section 2.4 states without qualification: *"It should be noted that the resulting global diffusion matrix is symmetric, sparse, and positive definite."*
    - **Note**: Throughout Section 2 (Equations (1) and (3), and line 212, where $\Gamma = \Gamma_h + \partial\Omega = \Gamma_h + \Gamma_N$), the problem is posed with pure homogeneous Neumann boundary conditions ($\Gamma_D = \emptyset$). Because the FPM shape functions satisfy the partition-of-unity identity $\sum_j N_j(\bm{x}) = 1$ and the GFD gradient matrix satisfies $\bm{B}\mathbf{1} = \mathbf{0}$, every local stiffness matrix satisfies $\bm{K}_E\mathbf{1} = \mathbf{0}$ (`fpmPointDiffusionMatrix_mulVec_const`) and every internal interface matrix satisfies $\bm{K}_h\mathbf{1} = \mathbf{0}$ (`fpmInterfaceMatrix_mulVec_const`). Consequently, the assembled global diffusion matrix satisfies $\bm{K}\mathbf{1} = \mathbf{0}$ (`assembleFPMDiffusion_mulVec_const`), so $\mathbf{1}^T \bm{K} \mathbf{1} = 0$ for $\mathbf{1} \ne \mathbf{0}$ and $\bm{K}$ is never positive definite. Furthermore, positive semidefiniteness of $\bm{K}$ requires the interior penalty parameter $\eta$ to exceed the discrete trace threshold ($\eta \ge \frac{3}{4}d_0(1-\rho)$ on the unit-square two-cell partition). In particular, for the 2D ventricular benchmark parameters at $p = 1$, the support penalty $\eta = 299/400000 = 0.0007475$ lies below the coercivity threshold $0.00082875$.
    - **Lean counterexamples**:
@@ -14,12 +16,12 @@ Lean 4 formalization of the mathematical formulation, numerical analysis, and be
      - `Papers.arxiv_2111_06975.assembleFPMDiffusion_posSemidef_of_coercive` ([`Papers/arxiv_2111_06975/FPMAssembly.lean`](Papers/arxiv_2111_06975/FPMAssembly.lean)) and `Papers.arxiv_2111_06975.twoCellDiffusionMatrix_posSemidef` ([`Papers/arxiv_2111_06975/FPMCoercivityErratum.lean`](Papers/arxiv_2111_06975/FPMCoercivityErratum.lean)) prove that $\bm{K}$ is symmetric positive semidefinite once $\eta$ satisfies the SIPG coercivity threshold.
      - `Papers.arxiv_2111_06975.twoCellDiffusionMatrix_pos_on_zeroMean`, `Papers.arxiv_2111_06975.twoCellDiffusionMatrix_dirichlet_posDef`, and `Papers.arxiv_2111_06975.twoCellCapacityAddDiffusion_posDef` ([`Papers/arxiv_2111_06975/FPMCoercivityErratum.lean`](Papers/arxiv_2111_06975/FPMCoercivityErratum.lean)) prove strict positive definiteness on the zero-mean subspace $\{\bm{v} : \sum_i v_i = 0\}$, after pinning at least one node with a Dirichlet penalty $\alpha > 0$, and for the backward-Euler step matrix $\bm{C} + \Delta t\,\bm{K}$ ($\Delta t \ge 0$).
 
-2. **Ratio versus relative increase at corner `P7` in the 3D cuboid benchmark (Section 3.3, `main.tex`, line 388, `arXiv:2111.06975v1`)**:
+2. **Ratio versus relative increase at corner `P7` in the 3D cuboid benchmark (Section 3.3, `main.tex`, line 388, `arXiv:2111.06975v2`)**:
    - **Source statement**: Referring to Table 3 (`P7` activation times: FEM $98\text{ ms}$ at $h = 0.5\text{ mm}$ vs. $29\text{ ms}$ at $h = 0.1\text{ mm}$; FPM $36\text{ ms}$ vs. $24\text{ ms}$), the prose states: *"Activation times at P7 for FEM simulations were found to be $\times 2.37$ larger for the spacing $\ell = 0.5\text{ mm}$ than for the spacing $\ell = 0.1\text{ mm}$. On the other hand, this difference was found to be $\times 1.5$ for FPM simulations."*
    - **Note**: For FEM, $(98 - 29)/29 = 69/29 \approx 2.3793$ is the *relative increase* ($237.9\%$ larger, whereas the direct ratio is $98/29 \approx 3.3793$), while for FPM, $36/24 = 3/2 = 1.5$ is the *direct ratio* (whereas the relative increase is $(36 - 24)/24 = 1/2 = 0.5$).
    - **Formalization**: Both exact rational identities are proved in `Papers.arxiv_2111_06975.cuboid_p7_ratios_and_relative_increases` ([`Papers/arxiv_2111_06975/Benchmarks.lean`](Papers/arxiv_2111_06975/Benchmarks.lean)).
 
-3. **One-point numerical integration for point stiffness versus capacity matrices (Table 1, `main.tex`, line 102, `arXiv:2111.06975v1`)**:
+3. **One-point numerical integration for point stiffness versus capacity matrices (Table 1, `main.tex`, line 102, `arXiv:2111.06975v2`)**:
    - **Source statement**: Table 1 characterizes FPM numerical integration as *"exact integration with one-point-integral for linear trial functions"*.
    - **Note**: Because the FPM trial function $V_h$ is affine on each subdomain $E$, its gradient $\nabla V_h = \bm{B}_E \bm{V}_E$ is constant on $E$, so one-point integration is exact for the point stiffness matrix $\bm{K}_E = \int_E \bm{B}_E^T \bm{D} \bm{B}_E\,d\Omega$ (`Papers.arxiv_2111_06975.setIntegral_fpmTrialFun_stiffness_eq_dotProduct`). However, the capacity integrand $\bm{N}_E(\bm{x})^T \bm{N}_E(\bm{x})$ is quadratic in $\bm{x}$, so one-point integration at the subdomain point $P_0$ (`Papers.arxiv_2111_06975.fpmCapacityOnePointApprox`) differs from the exact capacity matrix $\bm{C}_E = \int_E \bm{N}_E^T \bm{N}_E\,d\Omega$: on the concrete two-cell unit-square partition, `Papers.arxiv_2111_06975.twoCellLeftCapacity_one_one_eq` proves $(\bm{C}_E)_{1,1} = 1/24 \ne 0$, whereas the one-point approximation at $P_0$ gives $0$.
    - **Formalization**: Both the exactness for $\bm{K}_E$ and the non-exactness for $\bm{C}_E$ are proved in [`Papers/arxiv_2111_06975/FPMCoercivityErratum.lean`](Papers/arxiv_2111_06975/FPMCoercivityErratum.lean).
@@ -29,20 +31,20 @@ Lean 4 formalization of the mathematical formulation, numerical analysis, and be
 - **Title**: *Meshfree implementation of the cardiac monodomain model through the Fragile Points Method*
 - **Author(s)**: Konstantinos A. Mountris, Leiting Dong, Yue Guan, Satya N. Atluri, Esther Pueyo
 - **Copyright**: Copyright © 2021 Konstantinos A. Mountris, Leiting Dong, Yue Guan, Satya N. Atluri, Esther Pueyo (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.06975 (`arXiv:2111.06975v1`); arXiv math.NA (2021)
+- **Source**: https://arxiv.org/abs/2111.06975 (`arXiv:2111.06975v2`); arXiv math.NA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- All mathematical definitions, derivations, discrete variational identities, matrix assembly equivalences, stability bounds, and benchmark parameter/table properties in Sections 2 and 3 of `arXiv:2111.06975v1` are formalized and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+- All mathematical definitions, derivations, discrete variational identities, matrix assembly equivalences, stability bounds, and benchmark parameter/table properties in Sections 2 and 3 of `arXiv:2111.06975v2` are formalized and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 - Numerical PDE simulations in Section 3 (O'Hara–Rudy, Maleckar, and ten Tusscher–Panfilov ionic ODE systems integrated with DAETI on laptop hardware) are formalized through their exact mathematical domain/tensor/penalty specifications, relative conduction velocity error formulas, and verified rational bounds on the reported benchmark tables rather than floating-point time-stepping executables.
 - Statement discrepancies and clarifications identified during formalization (unqualified positive definiteness of the pure-Neumann global stiffness matrix `K` in Section 2.4, one-point integration of the capacity matrix in Table 1, and a ratio vs. relative-increase phrasing in Section 3.3) are documented with compiling counterexamples and amended theorems in `## Formalization Notes`.
 
 ## Module Map
 
-| Source Section (`arXiv:2111.06975v1`) | Lean Module | Mathematical Content |
+| Source Section (`arXiv:2111.06975v2`) | Lean Module | Mathematical Content |
 |:--- |:--- |:--- |
 | Section 2.1 (Equations (1)–(3)) | [`Papers/arxiv_2111_06975/MonodomainModel.lean`](Papers/arxiv_2111_06975/MonodomainModel.lean) | Cardiac fiber diffusion tensor symmetry, positive definiteness, and exact spectrum; classical monodomain PDE with homogeneous Neumann boundary condition; energy dissipation on bounded convex polyhedra; Godunov and Strang operator splitting. |
 | Section 2.2 (Equations (4)–(9)) | [`Papers/arxiv_2111_06975/GFDShapeFunctions.lean`](Papers/arxiv_2111_06975/GFDShapeFunctions.lean) | Weighted GFD discrete $L^2$ objective, normal equations, gradient matrix $\bm{B} = (\bm{A}^T\bm{A})^{-1}\bm{A}^T[\bm{I}_1\;\bm{I}_2]$, shape functions $\bm{N}(\bm{x})$, partition of unity, linear completeness, and inter-subdomain discontinuity witnesses. |

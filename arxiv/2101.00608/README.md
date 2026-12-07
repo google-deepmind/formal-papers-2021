@@ -1,5 +1,7 @@
 # On Regularity of Functions of Markov Chains
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **On regularity of functions of Markov chains** by Steven Berghout and Evgeny Verbitskiy (`main.tex`, `arXiv:2101.00608v1`, [arXiv:2101.00608](https://arxiv.org/abs/2101.00608), DOI [10.1016/j.spa.2020.12.006](https://doi.org/10.1016/j.spa.2020.12.006)).
 
 All declarations in `Papers/arxiv_2101_00608/` reside strictly in `namespace Papers.arxiv_2101_00608` and are exported via [Papers/arxiv_2101_00608.lean](Papers/arxiv_2101_00608/) with zero `sorry`s, zero megatheorems, and solely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).

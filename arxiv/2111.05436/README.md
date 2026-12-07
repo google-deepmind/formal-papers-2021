@@ -1,5 +1,7 @@
 # The Hidden Lattice Problem (`arXiv:2111.05436v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, algorithms, structural lattice theorems,
 heuristic growth comparisons, probabilistic counting theorems, problem variations, and
 cryptographic reductions of *The Hidden Lattice Problem* (`arXiv:2111.05436v1`).

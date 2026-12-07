@@ -23,7 +23,7 @@ Hoeffding–Chernoff sub-Gaussian tail bounds, the uniform low-degree approximat
 the thresholded support estimator $\mathscr{S}_a$, Bohnenblust–Hille support-size control, and the
 Parseval $L_2$-approximation error analysis for low-degree functions on the Boolean hypercube
 from Section 1 and the first part of Section 2 (Equations (1)–(17)) of Eskenazis and Ivanisvili
-(`arXiv:2109.10162v1`).
+(`arXiv:2109.10162v3`).
 
 ## Main declarations
 

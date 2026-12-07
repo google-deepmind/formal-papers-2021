@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jongeun Kim, Sven Leyffer, Prasanna
    Balaprakash, "Learning Symbolic Expressions: Mixed-Integer Formulations, Cuts, and
-   Heuristics", arXiv:2102.08351 (v1), https://arxiv.org/abs/2102.08351. Original paper
+   Heuristics", arXiv:2102.08351 (v2), https://arxiv.org/abs/2102.08351. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.Tactic.Linarith
 # Expression-Tree Extraction and Active Subtree Structure
 
 Proves structural properties of binary assignments satisfying the improved tree-defining system
-`(7a)--(7b)` together with `(18a)--(18b)` (`arXiv:2102.08351v1`, Sections 1.1, 2.3, 2.4.1, and 3.1):
+`(7a)--(7b)` together with `(18a)--(18b)` (`arXiv:2102.08351v2`, Sections 1.1, 2.3, 2.4.1, and 3.1):
 
 - **Active node set (`isActiveNode`, `activeNodeSet`)**: characterizes nodes `n ∈ N.nodes` assigned
   a unique operator/operand (`existsUnique_op_of_active`, `assignedOp`), and proves that

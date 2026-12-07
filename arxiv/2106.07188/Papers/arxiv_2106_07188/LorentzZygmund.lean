@@ -48,7 +48,7 @@ axioms.
 ## Source correspondence
 
 Corresponds to the anisotropic Lorentz–Zygmund definitions and properties in the Introduction of
-G. Akishev, `arXiv:2106.07188v1` (lines 88–185 of `main.tex`).
+G. Akishev, `arXiv:2106.07188v2` (lines 88–185 of `main.tex`).
 
 ## Formalization notes
 

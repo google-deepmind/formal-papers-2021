@@ -16,7 +16,7 @@ public import Papers.arxiv_2105_15119.Trajectory
 # Dynamic Traveling Maintainer Problem with Alerts: Ranking Heuristics
 
 Formalization of the reactive and greedy $\mathbf{L}_1$ asset-ranking heuristics of da Costa et al.
-(`arXiv:2105.15119v1`), including the failure-time `(F)`, travel-time `(T)`, and cost-savings `(C)`
+(`arXiv:2105.15119v2`), including the failure-time `(F)`, travel-time `(T)`, and cost-savings `(C)`
 criteria, lexicographic multi-criterion asset selection, admissible observable history-policy lifts,
 structural comparison theorems, and concrete witnesses on `twoAssetWitness`, proved under standard
 Lean axioms.
@@ -38,7 +38,7 @@ Lean axioms.
 
 ## Source correspondence
 
-In `solutions.tex` (`arXiv:2105.15119v1`):
+In `solutions.tex` (`arXiv:2105.15119v2`):
 
 - ``: `RankingCriterion`, `ftcOrder`, `estimatedFailureTime`,
   `meanResidualLifetime`, `travelProximityScore`, `economicRiskScore`, `reactiveCandidates`,

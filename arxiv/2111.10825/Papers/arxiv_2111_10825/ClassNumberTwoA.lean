@@ -1,13 +1,13 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jingbo Liu, "g-invariant on unary Hermitian
-   lattices over imaginary quadratic fields with class number 2 or 3", arXiv:2111.10825,
-   https://arxiv.org/abs/2111.10825, DOI: https://doi.org/10.1016/j.jalgebra.2022.12.007.
-   Original paper copyright (c) 2023 the author(s), licensed under CC BY 4.0
+   lattices over imaginary quadratic fields with class number 2 or 3", arXiv:2111.10825v3,
+   https://arxiv.org/abs/2111.10825v3, DOI: https://doi.org/10.1016/j.jalgebra.2022.12.007.
+   Original paper copyright (c) 2021 Jingbo Liu, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
+   author is implied. See README.md.
 -/
 
 public import Papers.arxiv_2111_10825.CaseEngines
@@ -23,7 +23,7 @@ Complete classifications of the representable unary Hermitian lattice sets `𝔖
 values of the unary `g`-invariant `g_d(1)` for the first ten imaginary quadratic fields of class
 number two (`d ∈ {5, 6, 10, 13, 15, 22, 35, 37, 51, 58}`) from Section 3 of Jingbo Liu,
 *g-invariant on unary Hermitian lattices over imaginary quadratic fields with class number 2 or 3*
-(`arXiv:2111.10825`), proved under standard Lean axioms.
+(`arXiv:2111.10825v3`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -39,7 +39,7 @@ number two (`d ∈ {5, 6, 10, 13, 15, 22, 35, 37, 51, 58}`) from Section 3 of Ji
 
 ## Source correspondence
 
-- `main.tex` (Section `\label{Sec:Cl2}`, `\label{Thm1}`):
+- `main.tex` (Section 3, Theorem 3.1):
   - Case 1 (`d = 5`, lines 462–488): `excl_5`, `idealTwo_5`, `idealTwo_5_spec`, `case_5_summary`,
     `gInvariantUnary_5`.
   - Case 2 (`d = 6`, lines 491–513): `excl_6`, `idealTwo_6`, `idealTwo_6_spec`, `case_6_summary`,

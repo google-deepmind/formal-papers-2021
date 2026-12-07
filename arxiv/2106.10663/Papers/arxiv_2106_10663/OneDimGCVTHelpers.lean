@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Fabio Camilli, Adriano Festa, "A system of
    of Hamilton-Jacobi equations characterizing geodesic centroidal tessellations",
-   arXiv:2106.10663 (v1), https://arxiv.org/abs/2106.10663. Original paper copyright (c) 2021
+   arXiv:2106.10663 (v3), https://arxiv.org/abs/2106.10663. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # 1D Measure, Integral, and Fréchet Derivative Helpers and Remark 2.2 Discrepancy
 
 One-dimensional Euclidean measure, interval-integral, Voronoi cell, and Fréchet-derivative
-helpers on `EuclideanSpace ℝ (Fin 1)` for Section 2 of Camilli–Festa (`arXiv:2106.10663v1`),
+helpers on `EuclideanSpace ℝ (Fin 1)` for Section 2 of Camilli–Festa (`arXiv:2106.10663v3`),
 together with the Remark 2.2 $L^1$ vs. $L^2$ centroid discrepancy counterexample
 (`euclidean_center_of_mass_not_l1_centroid`) used in `GCVTCounterexamples.lean`.
 

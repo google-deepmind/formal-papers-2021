@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Avijit Mandal, Rajarshi Bhattacharjee,
    Abhishek Sinha, "Optimizing Age-of-Information in Adversarial Environments with Channel State
-   Information", arXiv:2109.12353 (v1), https://arxiv.org/abs/2109.12353. Original paper
+   Information", arXiv:2109.12353 (v2), https://arxiv.org/abs/2109.12353. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.Tactic
 # Section IV-A: Tightness Construction and Concrete Execution Witness for $N = 2$ Users
 
 This module formalizes Section IV-A (*Simulation Results: $N = 2$ users case*) and provides a
-multi-interval non-vacuity witness for **Proposition 1** of arXiv:2109.12353v1:
+multi-interval non-vacuity witness for **Proposition 1** of arXiv:2109.12353v2:
 
 - **Single-window Section IV-A tightness** (`simTwoUserChannel`, `simTwoUserSchedule`,
   `simTwoUserInitAgeMA`, `simTwoUserInitAgeOPT`, `simTwoUser_intervalCostReal_MA`,

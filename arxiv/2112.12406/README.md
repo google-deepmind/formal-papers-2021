@@ -1,5 +1,7 @@
 # Revisiting Shikhmurzaev's Approach to the Contact Line Problem (`arXiv:2112.12406v4`)
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *Revisiting Shikhmurzaev's approach to the contact line problem*
@@ -14,7 +16,7 @@
 
 This directory formalizes the compiled LaTeX preprint `Revision_new.tex` (`arXiv:2112.12406v4`, together with its solid-wedge figures `1.jpg`–`3.jpg`) in Lean 4 (`v4.36.0`, `module` system). Every declaration is placed strictly inside `namespace Papers.arxiv_2112_12406` on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers.
 
-All modules, theorems, reductions, asymptotic limits, and non-vacuity / errata counterexample witnesses compile with zero `sorry`s and depend exclusively on **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) — no custom axioms, external megatheorems, or unproved conjecture binders are introduced.
+All modules, theorems, reductions, asymptotic limits, and non-vacuity / discrepancy counterexample witnesses compile with zero `sorry`s and depend exclusively on **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) — no custom axioms, external megatheorems, or unproved conjecture binders are introduced.
 
 Ten localized sign, index, trace, omission, or definition discrepancies identified in `arXiv:2112.12406v4` during formal proof construction are documented with constructive counterexample witnesses and sharp repairs in [Formalization Notes](#formalization-notes).
 
@@ -28,20 +30,19 @@ Ten localized sign, index, trace, omission, or definition discrepancies identifi
 
 | Module | Paper Coverage | Main Contents |
 | :--- | :--- | :--- |
-| [`../arxiv_2112_12406.lean`](Papers/arxiv_2112_12406/) | Root Entry Point | Publicly re-exports all 15 modules of `Papers.arxiv_2112_12406` |
 | [`SurfaceGeometry.lean`](Papers/arxiv_2112_12406/SurfaceGeometry.lean) | §2.1.1, §2.3.1, §3.1.1, App. A.1–A.3 | Ambient tensor calculus, deviatoric stress splittings, rigid velocity kinematics (`rigidVelocity`), moving-interface transport, surface IBP, 2D graph geometry |
 | [`ConservationLaws.lean`](Papers/arxiv_2112_12406/ConservationLaws.lean) | §2.2, §2.2.1 | Distributional mass/momentum/energy pairings and weak-to-strong Du Bois–Reymond mass conservation (`spatialMassFluxPairing_eq_ibp`, `weakMassResidualSpatial_forall_eq_zero_iff_strong`) |
 | [`MomentumLaws.lean`](Papers/arxiv_2112_12406/MomentumLaws.lean) | §2.2.2 | Bulk, gas, interfacial, capillary, and contact-line momentum residuals and spatial tensor integration by parts (`spatialMomentumFluxPairing_eq_ibp_threePhaseJumps`) |
 | [`EnergyLaws.lean`](Papers/arxiv_2112_12406/EnergyLaws.lean) | §2.2.3 | Total/internal energy balances, kinetic subtraction derivations, and contact-line Galilean energy equivalence (`contactLineTotalEnergyResidual_iff_internalEnergy`) |
-| [`EntropyProduction.lean`](Papers/arxiv_2112_12406/EntropyProduction.lean) | §2.3.1 `(2.36)`–`(2.49)` | Entropy fluxes, Gibbs–Euler relations, bulk entropy production, and errata witnesses for `(2.39)` and `(2.49)` |
-| [`InterfacialEntropy.lean`](Papers/arxiv_2112_12406/InterfacialEntropy.lean) | §2.3.1 `(2.50)`–`(2.51)` | Exact Weingarten-coupled interfacial entropy production (`liquidInterfaceEntropyProduction_exact`, `gasSolidInterfaceEntropyProduction_exact`) and circular-cylinder errata witnesses |
+| [`EntropyProduction.lean`](Papers/arxiv_2112_12406/EntropyProduction.lean) | §2.3.1 `(2.36)`–`(2.49)` | Entropy fluxes, Gibbs–Euler relations, bulk entropy production, and discrepancy witnesses for `(2.39)` and `(2.49)` |
+| [`InterfacialEntropy.lean`](Papers/arxiv_2112_12406/InterfacialEntropy.lean) | §2.3.1 `(2.50)`–`(2.51)` | Exact Weingarten-coupled interfacial entropy production (`liquidInterfaceEntropyProduction_exact`, `gasSolidInterfaceEntropyProduction_exact`) and circular-cylinder discrepancy witnesses |
 | [`IsothermalLimit.lean`](Papers/arxiv_2112_12406/IsothermalLimit.lean) | §2.1.1, §2.3.2, §2.3.4 | Fourier heat conduction, high-conductivity limits, and 3D two-domain nonlinear heat transmission constancy (`isothermal_transmission_eq_const`) + radial sharpness |
 | [`OnsagerConstitutive.lean`](Papers/arxiv_2112_12406/OnsagerConstitutive.lean) | §1 `(1.1)`, §2.3.2 `(2.52)`–`(2.62)` | Empirical dynamic contact-angle law, Onsager linear constitutive equations, Second-Law `*_nonneg`, and deviatoric trace witnesses for `(2.53)` and `(2.56)` |
-| [`ContactLineConstitutive.lean`](Papers/arxiv_2112_12406/ContactLineConstitutive.lean) | §2.3.3 `(2.63)`–`(2.81)` | Uniform gas pressure `(2.63)`, Marangoni/slip/barotropic closures, Young's law, missing condition `(2.81)`, and errata witnesses for `(2.65)`, `(2.72)`, `(2.74)` |
-| [`ThinFilmReduced.lean`](Papers/arxiv_2112_12406/ThinFilmReduced.lean) | §3.1.2 | Hydrostatic capillary pressure, quadratic Poiseuille–Marangoni velocity profile `(3.17)`–`(3.20)`, and Leibniz depth-integrated free-surface conservation |
+| [`ContactLineConstitutive.lean`](Papers/arxiv_2112_12406/ContactLineConstitutive.lean) | §2.3.3 `(2.63)`–`(2.81)` | Uniform gas pressure `(2.63)`, Marangoni/slip/barotropic closures, Young's law, missing condition `(2.81)`, and discrepancy witnesses for `(2.65)`, `(2.72)`, `(2.74)` |
+| [`ThinFilmReduced.lean`](Papers/arxiv_2112_12406/ThinFilmReduced.lean) | §3.1.2 `(3.17)`–`(3.19)` | Hydrostatic capillary pressure, quadratic Poiseuille–Marangoni velocity profile, and Leibniz depth-integrated free-surface conservation |
 | [`ThinFilmLimits.lean`](Papers/arxiv_2112_12406/ThinFilmLimits.lean) | §3.1.2 `(3.15)`–`(3.16)`, §3.2, Rmk 1–2 | Fourth-order `IsSmallSlipThinFilmPDE`, `IsSmallSlipContactBC`, no-slip (`β → ∞`) and large-slip (`β → 0⁺`) asymptotics, and parabolic droplet witnesses |
 | [`SolidWedgeMeniscus.lean`](Papers/arxiv_2112_12406/SolidWedgeMeniscus.lean) | §3.3, Figs. 4–5 (`1.jpg`–`3.jpg`) | Entering-wedge kinematics, classical Navier-slip jump vs. Shikhmurzaev continuous meniscus creation, and Sturm–Liouville inner uniqueness (`wedge_inner_bvp_unique`) |
-| [`ThinFilmScaling.lean`](Papers/arxiv_2112_12406/ThinFilmScaling.lean) | §3.1, §3.1.1 | Nondimensional thin-film rescaling maps, strain-rate tractions, Navier–Stokes rescaling, and reciprocal Reynolds-number erratum witness |
+| [`ThinFilmScaling.lean`](Papers/arxiv_2112_12406/ThinFilmScaling.lean) | §3.1, §3.1.1 | Nondimensional thin-film rescaling maps, strain-rate tractions, Navier–Stokes rescaling, and reciprocal Reynolds-number discrepancy witness |
 | [`ThinFilmAsymptotics.lean`](Papers/arxiv_2112_12406/ThinFilmAsymptotics.lean) | §3.1.1 `(3.1)`–`(3.4)` | Fourth-order cosine Taylor remainder and full `ε → 0⁺` derivation (`rescaledLubrication_to_smallSlipThinFilm`) |
 | [`ModelSummary.lean`](Papers/arxiv_2112_12406/ModelSummary.lean) | §2.4 `(2.92)`–`(2.95c)` | Summary isothermal system, end-to-end §2.1–§2.4 synthesis (`shikhmurzaev_isothermal_summary_of_constitutive`), planar 3D-to-2D bridge, and curved domain witnesses |
 
@@ -54,12 +55,12 @@ This section records mathematical statement discrepancies identified in the comp
 ### 1. Gas–Solid Interface Entropy Balance `(2.39)` (`Revision_new.tex`, Section 2.3.1)
 
 - **Source statement**: On $\Sigma_3$, `(2.39)` writes the curvature-advection term as $\kappa_\Sigma \varrho^s_1 s^s_3 v^s_{3,n}$.
-- **Discrepancy and repair**: On $\Sigma_3$ (interface $i = 3$), the surface entropy density is $\varrho^s_3 s^s_3$, so the normal-motion curvature term arising from surface Reynolds transport is $\kappa_\Sigma \varrho^s_3 s^s_3 v^s_{3,n}$ (matching `(2.14)`/`(2.38)` with index $3$ in place of $1$). Whenever $\kappa_\Sigma \neq 0$, $\varrho^s_3 = 0$, $\varrho^s_1 \neq 0$, $s^s_3 \neq 0$, and $v^s_{3,n} \neq 0$, the printed term fails to equal the surface entropy transport derivative.
+- **Discrepancy and repair**: On $\Sigma_3$ (interface $i = 3$), the surface entropy density is $\varrho^s_3 s^s_3$, so the normal-motion curvature term arising from surface Reynolds transport is $\kappa_\Sigma \varrho^s_3 s^s_3 v^s_{3,n}$ (matching `(2.19)`/`(2.38)` with index $3$ in place of $1$). Whenever $\kappa_\Sigma \neq 0$, $\varrho^s_3 = 0$, $\varrho^s_1 \neq 0$, $s^s_3 \neq 0$, and $v^s_{3,n} \neq 0$, the printed term fails to equal the surface entropy transport derivative.
 - **Formalization**: [`EntropyProduction.lean`](Papers/arxiv_2112_12406/EntropyProduction.lean) defines both `gasSolidInterfaceEntropyResidualSource` and the repaired `gasSolidInterfaceEntropyResidual`, proves `gasSolidInterfaceEntropyResidualSource_sub_corrected` and `gasSolidInterfaceEntropyResidualSource_ne_corrected`, and provides the curved spherical-patch counterexample `exists_curved_ne_gasSolidInterfaceEntropyResidualSource`.
 
 ### 2. Gas-Phase Bulk Entropy Production `(2.49)` (`Revision_new.tex`, Section 2.3.1)
 
-- **Source statement**: With bulk gas density neglected ($\varrho^G = 0$, Section 2.1.1 and `(2.16)`, `(2.24)`, `(2.37)`, `(2.41)`), `(2.49)` includes the volume-expansion term $(p^G / T)\,\mathrm{div}\,\mathbf{v}^G$ inside $\sigma^G$.
+- **Source statement**: With bulk gas density neglected ($\varrho^G = 0$, Section 2.1.1 and `(2.22)`, `(2.27)`, `(2.37)`, `(2.41)`), `(2.49)` includes the volume-expansion term $(p^G / T)\,\mathrm{div}\,\mathbf{v}^G$ inside $\sigma^G$.
 - **Discrepancy and repair**: Because $\varrho^G = 0$ removes $\varrho^G D_t u^G$ and $(1/T)(p^G/\varrho^G)\,\mathrm{div}\,\mathbf{v}^G$ simultaneously from the gas internal energy and Gibbs differentials, combining the zero-density gas momentum balance $\mathrm{div}\,\mathbb{S}^G = 0$, internal energy balance $\mathrm{div}\,\mathbf{J}^G_q = \mathbb{S}^G : \mathbb{D}\mathbf{v}^G$, and entropy balance $\mathrm{div}\,\mathbf{J}^G_s = \sigma^G$ yields $\sigma^G = \mathbf{J}^G_q \cdot \nabla_{\mathbf{x}}(1/T) + (1/T)\widetilde{\mathbb{S}^G} : \mathbb{D}\mathbf{v}^G - (P^G/T)\,\mathrm{div}\,\mathbf{v}^G$, without $(p^G/T)\,\mathrm{div}\,\mathbf{v}^G$ (recovering `(2.49)` only when $p^G = 0$ or $\mathrm{div}\,\mathbf{v}^G = 0$).
 - **Formalization**: [`EntropyProduction.lean`](Papers/arxiv_2112_12406/EntropyProduction.lean) proves `bulk_gas_entropy_production_derived_eq`, `gasEntropyProductionSource_sub_derived`, `gasEntropyProductionSource_ne_derived`, and the explicit balance witness `exists_ne_gasEntropyProductionSource_derived`.
 

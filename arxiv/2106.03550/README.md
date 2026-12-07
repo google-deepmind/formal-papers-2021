@@ -1,5 +1,7 @@
 # A Combinatorial Theorem of Schur Implies Infinitude of Primes (`arXiv:2106.03550`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Labib Haddad, *A combinatorial theorem of Schur implies infinitude of primes* (`arXiv:2106.03550`, dated `2021-06-04`), inside `namespace Papers.arxiv_2106_03550`.
 
 ## Formalization Notes
@@ -14,7 +16,7 @@ All mathematical statements and proof steps in the compiled source `main.tex` ho
 
 - **Title**: A combinatorial theorem of Schur implies infinitude of primes
 - **Author**: Labib Haddad (120 rue de Charonne, 75011 Paris, France)
-- **Source**: `arXiv:2106.03550` ([https://arxiv.org/abs/2106.03550](https://arxiv.org/abs/2106.03550)), `arXiv math.NT (2021)`, publication date `2021-06-04`, compiled source `main.tex`
+- **Source**: `arXiv:2106.03550v1` ([https://arxiv.org/abs/2106.03550](https://arxiv.org/abs/2106.03550)), `arXiv math.NT (2021)`, publication date `2021-06-04`, compiled source `main.tex`
 - **Copyright**: Copyright © 2021 Labib Haddad (retained by the author under the license)
 - **License**: Creative Commons Attribution 4.0 International (CC BY 4.0) — [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/) (legal code: [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Disclaimer of Warranties**: The original work and this adaptation are provided as-is and without warranties of any kind (see Section 5 of CC BY 4.0).

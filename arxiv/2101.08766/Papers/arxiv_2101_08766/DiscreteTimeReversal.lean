@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bastien Marguet, Elisabeth Agoritsas,
    Léonie Canet, Vivien Lecomte, "Supersymmetries in non-equilibrium Langevin dynamics",
-   arXiv:2101.08766 (v1), https://arxiv.org/abs/2101.08766, DOI:
+   arXiv:2101.08766 (v4), https://arxiv.org/abs/2101.08766, DOI:
    https://doi.org/10.1103/PhysRevE.104.044120. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -26,7 +26,7 @@ import Mathlib.MeasureTheory.Constructions.Pi
 # Onsager–Machlup Bridge, Gaussian `k`-Integration, and Time-Reversal Dualities
 
 Finite-dimensional Berezin–Lebesgue calculus connecting forward and adjoint discrete-time SUSY
-path integrals (`arXiv:2101.08766v1`):
+path integrals (`arXiv:2101.08766v4`):
 
 1. **Onsager–Machlup bridge and Gaussian `k`-integration**:
    `omWeight_bridge_bosonic`, `omWeight_gaussian_k_integral`, `omWeight_gaussian_k_linear_integral`.

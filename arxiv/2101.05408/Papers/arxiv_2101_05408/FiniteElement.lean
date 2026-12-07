@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ed Bueler, "The full approximation storage
-   multigrid scheme: A 1D finite element example", arXiv:2101.05408 (v1),
+   multigrid scheme: A 1D finite element example", arXiv:2101.05408 (v3),
    https://arxiv.org/abs/2101.05408. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 # Liouville–Bratu Boundary Value Problem and 1D `P₁` Finite Element Discretization
 
 Formalizes Section 2 of Ed Bueler, *The full approximation storage multigrid scheme: A 1D finite
-element example* (`arXiv:2101.05408v1`), and re-exports Section 1 and the continuum Sobolev
+element example* (`arXiv:2101.05408v3`), and re-exports Section 1 and the continuum Sobolev
 `H₀¹[0, 1]` weak formulation from `Papers.«arxiv-2101.05408».ContinuumWeakForm`:
 
 1. **Continuum BVP, MMS & `H₀¹[0, 1]` weak form (re-exported from `ContinuumWeakForm`)**:
@@ -66,7 +66,7 @@ element example* (`arXiv:2101.05408v1`), and re-exports Section 1 and the contin
 
 ## Source correspondence
 
-* `fas.tex` (`arXiv:2101.05408v1`):
+* `fas.tex` (`arXiv:2101.05408v3`):
   * Section 1 (`\label{sec:intro}`) & Section 2 (`\label{sec:femethod}`, `\label{weakform}`):
     re-exported from `ContinuumWeakForm`.
   * Section 2, Eqs. `\label{fespace}`, `\label{fesolution}`, `\label{fevector}`

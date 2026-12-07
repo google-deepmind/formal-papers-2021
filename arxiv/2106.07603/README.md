@@ -1,5 +1,7 @@
 # On the Adimensional Scale Invariant Steffensen (ASIS) Method
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Vicente F. Candela, *"On the Adimensional Scale Invariant Steffensen
 (ASIS) Method"*, `arXiv:2106.07603` (`arXiv:2106.07603v1`, submitted 2021-06-14), verified under standard
 Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).

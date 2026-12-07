@@ -19,7 +19,7 @@ import TauCeti.Geometry.Euclidean.Volume.Measure
 This module constructs the Cantor-type vertical parabolic $C^1$ / Lipschitz graph counterexample in
 $\mathbb{P}^2$ ($n = 2, m = 2$) under standard Lean axioms for Lemma 3.3 (`\label{HVlm1}`,
 `main.tex:263–271`) and Theorem 6.1 (`\label{eucpr}`, `main.tex:756–758`) in Pertti Mattila,
-*Parabolic rectifiability, tangent planes and tangent measures* (`arXiv:2103.16401v2`), documented
+*Parabolic rectifiability, tangent planes and tangent measures* (`arXiv:2103.16401v4`), documented
 in `README.md#formalization-notes`:
 
 * `ParabolicSpace.exists_verticalGraph_two_two_gt_euclideanDimH`,

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Christophe Renaudin, Matthieu Martin,
-   "About evaluation metrics for contextual uplift modeling", arXiv:2107.00537 (v1),
+   "About evaluation metrics for contextual uplift modeling", arXiv:2107.00537 (v3),
    https://arxiv.org/abs/2107.00537v1. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Topology.Separation.Basic
 # Uplift Curve Equivalences, Discrete Atomic Counterexample, and General AUNUC Identity
 
 This module formalizes, under standard Lean axioms, Appendix A.2–A.3 of
-`arXiv:2107.00537v1`: the tail-probability function $T(u)$ and uplift sublevel sets
+`arXiv:2107.00537v3`: the tail-probability function $T(u)$ and uplift sublevel sets
 $\mathcal{O}_{\mathcal{X}}(r)$, the discrete atomic counterexample on uniform `Bool` refuting
 pointwise $\mathrm{V_N}$ identities, the repaired exact-threshold and atomless connected-range
 $\mathrm{V_N}$ equivalences, and the general Fubini equivalence
@@ -51,7 +51,7 @@ $\mathrm{AUNUC}(R(x)) = \mathrm{AUNUC^{\mathcal{X}}}(x)$ on arbitrary probabilit
 
 ## Formalization notes
 
-* In `arXiv:2107.00537v1`, Appendix A.2 allows $\mathcal{U}^*$ to be any bounded union of closed
+* In `arXiv:2107.00537v3`, Appendix A.2 allows $\mathcal{U}^*$ to be any bounded union of closed
   intervals (explicitly permitting singletons in Section A.1), under which Theorems A.4, A.5, A.7,
   and A.8 (and Section 6.3 line 60, $\mathrm{V_N}(R(x)) = \mathrm{V_N^{\mathcal{X}}}(x)$) fail when
   $\widehat{u}$ has point-mass atoms (`exists_discrete_atomic_vn_discrepancy`). Both sharp repairs

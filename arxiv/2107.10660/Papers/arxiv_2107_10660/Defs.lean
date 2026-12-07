@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hany Ibrahim, "Characterisations for split
    graphs and unbalanced split graphs" (source metadata: "Characterizations for split graphs and
-   unbalanced split graphs"), arXiv:2107.10660v1, https://arxiv.org/abs/2107.10660. Original paper
+   unbalanced split graphs"), arXiv:2107.10660v2, https://arxiv.org/abs/2107.10660. Original paper
    copyright (c) 2021 Hany Ibrahim, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (Section 5 of CC BY
    4.0; see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ public import PaperLib.Combinatorics.VertexSpan.Metric
 Foundational graph definitions, induced-subgraph embedding constructors, structural properties of
 the seven minimal non-split edge-contractible forbidden-graph families, canonical `PaperLib`
 bridges, and single-edge contraction projection injectivity for Hany Ibrahim's edge-contraction
-characterization of split graphs (`arXiv:2107.10660v1`).
+characterization of split graphs (`arXiv:2107.10660v2`).
 
 ## Main declarations
 
@@ -76,18 +76,17 @@ characterization of split graphs (`arXiv:2107.10660v1`).
 
 ## Source correspondence
 
-- `\label{Figure: list of forbidden graphs}`: `wheelFourGraph` ($H_2 = W_4$),
+- Figure 1 (`splitGraphs.tex:84-200`): `wheelFourGraph` ($H_2 = W_4$),
   `wheelFourGraphIsoWheelGraph`, `twoJoinCycleFourGraph` ($H_3 = E_2 \vee C_4$),
   `hammerGraph` ($H_6$), `butterflyGraph` ($H_7$), and `IsFigureOneGraph`.
-- `\label{Section: 2K2,claw free}`: `clawGraph`, `clawGraphIsoOptionStarGraph`,
+- Section 3 (`splitGraphs.tex:433-582`): `clawGraph`, `clawGraphIsoOptionStarGraph`,
   `clawEmbeddingOfEdges`, `nonempty_clawGraph_embedding_iff`,
-  `isEmpty_clawGraph_embedding_iff_isClawFree`, and Claims 1–4
-  (`\label{Claim1: 2K2,claw-free characterisation}` through
-  `\label{Claim4: 2K2,claw-free characterisation}`):
+  `isEmpty_clawGraph_embedding_iff_isClawFree`, and Claims 12.1–12.4 in the proof of Theorem 12
+  (`splitGraphs.tex:453-472`):
   `not_isEmpty_twoK2Graph_*`, `not_isEmpty_clawGraph_completeBipartite_fin_two`,
   `indepNum_wheelFourGraph_le_two`, `indepNum_twoJoinCycleFourGraph_le_two`, and
   `not_isFigureOneGraph_of_isEmpty_twoK2_claw_three_le_indepNum`.
-- `\label{Section: unbalanced split}`: `starGraph` ($S_n = E_1 \vee E_n$, parameterized by
+- Section 4 (`splitGraphs.tex:584-650`): `starGraph` ($S_n = E_1 \vee E_n$, parameterized by
   `n : ℕ`), `starGraphIsoOptionStarGraph`, `starGraphIsoCompleteBipartite`.
 
 ## Formalization notes
@@ -95,7 +94,7 @@ characterization of split graphs (`arXiv:2107.10660v1`).
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2107_10660
 
@@ -106,7 +105,7 @@ open SimpleGraph
 section StarsAndClaw
 
 /-- The star graph $S_n = E_1 \vee E_n$ on `Fin 1 ⊕ Fin n`. -/
-def starGraph (n : ℕ) : SimpleGraph (Fin 1 ⊕ Fin n) :=
+@[expose] def starGraph (n : ℕ) : SimpleGraph (Fin 1 ⊕ Fin n) :=
   (⊥ : SimpleGraph (Fin 1)).join (⊥ : SimpleGraph (Fin n))
 
 /-- Definitional expansion of `starGraph`. -/
@@ -128,7 +127,7 @@ scoped instance instDecidableRelStarGraphAdj (n : ℕ) : DecidableRel (starGraph
   | .inr _, .inr _ => isFalse (by simp)
 
 /-- Canonical graph isomorphism between `starGraph n` and `optionStarGraph n`. -/
-def starGraphIsoOptionStarGraph (n : ℕ) : starGraph n ≃g optionStarGraph n where
+@[expose] def starGraphIsoOptionStarGraph (n : ℕ) : starGraph n ≃g optionStarGraph n where
   toFun
     | .inl _ => none
     | .inr j => some j
@@ -162,7 +161,7 @@ lemma starGraphIsoOptionStarGraph_symm_apply_some (n : ℕ) (j : Fin n) :
 
 /-- Canonical graph isomorphism between `starGraph n` and
 `completeBipartiteGraph (Fin 1) (Fin n)`. -/
-def starGraphIsoCompleteBipartite (n : ℕ) :
+@[expose] def starGraphIsoCompleteBipartite (n : ℕ) :
     starGraph n ≃g completeBipartiteGraph (Fin 1) (Fin n) where
   toEquiv := Equiv.refl (Fin 1 ⊕ Fin n)
   map_rel_iff' {x y} := by cases x <;> cases y <;> simp [completeBipartiteGraph_adj]
@@ -176,7 +175,7 @@ lemma starGraphIsoCompleteBipartite_symm_apply (n : ℕ) (x : Fin 1 ⊕ Fin n) :
     (starGraphIsoCompleteBipartite n).symm x = x := rfl
 
 /-- The claw graph $K_{1,3} = S_3$ on `Fin 1 ⊕ Fin 3`. -/
-def clawGraph : SimpleGraph (Fin 1 ⊕ Fin 3) :=
+@[expose] def clawGraph : SimpleGraph (Fin 1 ⊕ Fin 3) :=
   starGraph 3
 
 /-- Definitional expansion of `clawGraph`. -/
@@ -193,7 +192,7 @@ scoped instance instDecidableRelClawGraphAdj : DecidableRel clawGraph.Adj :=
   instDecidableRelStarGraphAdj 3
 
 /-- Canonical graph isomorphism between `clawGraph` and `optionStarGraph 3`. -/
-def clawGraphIsoOptionStarGraph : clawGraph ≃g optionStarGraph 3 :=
+@[expose] def clawGraphIsoOptionStarGraph : clawGraph ≃g optionStarGraph 3 :=
   starGraphIsoOptionStarGraph 3
 
 @[simp]
@@ -214,7 +213,7 @@ lemma clawGraphIsoOptionStarGraph_symm_apply_some (j : Fin 3) :
 
 /-- Construct an induced embedding `clawGraph ↪g G` from a center `c` and three pairwise distinct,
 pairwise non-adjacent neighbors `x₁, x₂, x₃` of `c`. -/
-def clawEmbeddingOfEdges {V : Type*} {G : SimpleGraph V} {c x₁ x₂ x₃ : V}
+@[expose] def clawEmbeddingOfEdges {V : Type*} {G : SimpleGraph V} {c x₁ x₂ x₃ : V}
     (hne₁₂ : x₁ ≠ x₂) (hne₁₃ : x₁ ≠ x₃) (hne₂₃ : x₂ ≠ x₃)
     (hc₁ : G.Adj c x₁) (hc₂ : G.Adj c x₂) (hc₃ : G.Adj c x₃)
     (h₁₂ : ¬ G.Adj x₁ x₂) (h₁₃ : ¬ G.Adj x₁ x₃) (h₂₃ : ¬ G.Adj x₂ x₃) :
@@ -315,7 +314,7 @@ private lemma connected_join_of_nonempty {V W : Type*} [Nonempty V] [Nonempty W]
   exact ⟨fun x y ↦ (hreach x).symm.trans (hreach y)⟩
 
 /-- The 4-wheel $H_2 = W_4 = E_1 \vee C_4$ on `Fin 1 ⊕ Fin 4`. -/
-def wheelFourGraph : SimpleGraph (Fin 1 ⊕ Fin 4) :=
+@[expose] def wheelFourGraph : SimpleGraph (Fin 1 ⊕ Fin 4) :=
   (⊥ : SimpleGraph (Fin 1)).join (cycleGraph 4)
 
 /-- Definitional expansion of `wheelFourGraph`. -/
@@ -338,7 +337,7 @@ scoped instance instDecidableRelWheelFourGraphAdj : DecidableRel wheelFourGraph.
   | .inr u, .inr v => decidable_of_iff' ((cycleGraph 4).Adj u v) (by simp)
 
 /-- Canonical graph isomorphism between `wheelFourGraph` and `SimpleGraph.wheelGraph 4`. -/
-def wheelFourGraphIsoWheelGraph : wheelFourGraph ≃g wheelGraph 4 where
+@[expose] def wheelFourGraphIsoWheelGraph : wheelFourGraph ≃g wheelGraph 4 where
   toFun
     | .inl _ => none
     | .inr j => some j
@@ -375,7 +374,7 @@ theorem connected_wheelFourGraph : wheelFourGraph.Connected :=
   connected_join_of_nonempty ⊥ (cycleGraph 4)
 
 /-- The graph $H_3 = E_2 \vee C_4$ on `Fin 2 ⊕ Fin 4`. -/
-def twoJoinCycleFourGraph : SimpleGraph (Fin 2 ⊕ Fin 4) :=
+@[expose] def twoJoinCycleFourGraph : SimpleGraph (Fin 2 ⊕ Fin 4) :=
   (⊥ : SimpleGraph (Fin 2)).join (cycleGraph 4)
 
 /-- Definitional expansion of `twoJoinCycleFourGraph`. -/
@@ -403,7 +402,7 @@ theorem connected_twoJoinCycleFourGraph : twoJoinCycleFourGraph.Connected :=
 
 /-- The hammer graph on `Fin 5`: triangle `{2, 3, 4}` with pendant path `0 - 1 - 2` attached at
 vertex `2`. -/
-def hammerGraph : SimpleGraph (Fin 5) where
+@[expose] def hammerGraph : SimpleGraph (Fin 5) where
   Adj i j :=
     s(i, j) = s(0, 1) ∨ s(i, j) = s(1, 2) ∨
       s(i, j) = s(2, 3) ∨ s(i, j) = s(3, 4) ∨ s(i, j) = s(2, 4)
@@ -429,7 +428,7 @@ scoped instance instDecidableRelHammerGraphAdj : DecidableRel hammerGraph.Adj :=
 
 /-- Construct an induced embedding `hammerGraph ↪g G` from five vertices with the five hammer
 edges `{0,1}, {1,2}, {2,3}, {3,4}, {2,4}` and five non-edges. -/
-def hammerEmbeddingOfEdges {V : Type*} {G : SimpleGraph V} {v₀ v₁ v₂ v₃ v₄ : V}
+@[expose] def hammerEmbeddingOfEdges {V : Type*} {G : SimpleGraph V} {v₀ v₁ v₂ v₃ v₄ : V}
     (h01 : G.Adj v₀ v₁) (h12 : G.Adj v₁ v₂) (h23 : G.Adj v₂ v₃)
     (h34 : G.Adj v₃ v₄) (h24 : G.Adj v₂ v₄)
     (h02 : ¬ G.Adj v₀ v₂) (h03 : ¬ G.Adj v₀ v₃) (h04 : ¬ G.Adj v₀ v₄)
@@ -471,7 +470,7 @@ theorem connected_hammerGraph : hammerGraph.Connected := by
   exact ⟨fun u v ↦ (hreach u).symm.trans (hreach v)⟩
 
 /-- The butterfly graph on `Fin 5`: triangles `{0, 1, 2}` and `{2, 3, 4}` sharing vertex `2`. -/
-def butterflyGraph : SimpleGraph (Fin 5) where
+@[expose] def butterflyGraph : SimpleGraph (Fin 5) where
   Adj i j :=
     s(i, j) = s(0, 1) ∨ s(i, j) = s(1, 2) ∨ s(i, j) = s(0, 2) ∨
       s(i, j) = s(2, 3) ∨ s(i, j) = s(3, 4) ∨ s(i, j) = s(2, 4)
@@ -497,7 +496,7 @@ scoped instance instDecidableRelButterflyGraphAdj : DecidableRel butterflyGraph.
 
 /-- Construct an induced embedding `butterflyGraph ↪g G` from five vertices with the six
 butterfly edges `{0,1}, {1,2}, {0,2}, {2,3}, {3,4}, {2,4}` and four cross non-edges. -/
-def butterflyEmbeddingOfEdges {V : Type*} {G : SimpleGraph V} {v₀ v₁ v₂ v₃ v₄ : V}
+@[expose] def butterflyEmbeddingOfEdges {V : Type*} {G : SimpleGraph V} {v₀ v₁ v₂ v₃ v₄ : V}
     (h01 : G.Adj v₀ v₁) (h12 : G.Adj v₁ v₂) (h02 : G.Adj v₀ v₂)
     (h23 : G.Adj v₂ v₃) (h34 : G.Adj v₃ v₄) (h24 : G.Adj v₂ v₄)
     (h03 : ¬ G.Adj v₀ v₃) (h04 : ¬ G.Adj v₀ v₄)
@@ -540,7 +539,7 @@ theorem connected_butterflyGraph : butterflyGraph.Connected := by
 
 /-- Predicate characterizing the seven minimal non-split edge-contractible graph families:
 $K_{2,l}$ ($l \ge 2$), $W_4$, $E_2 \vee C_4$, $2K_2$, $P_5$, `hammerGraph`, and `butterflyGraph`. -/
-def IsFigureOneGraph {V : Type*} (G : SimpleGraph V) : Prop :=
+@[expose] def IsFigureOneGraph {V : Type*} (G : SimpleGraph V) : Prop :=
   (∃ l ≥ 2, Nonempty (G ≃g completeBipartiteGraph (Fin 2) (Fin l))) ∨
     Nonempty (G ≃g wheelFourGraph) ∨
     Nonempty (G ≃g twoJoinCycleFourGraph) ∨
@@ -591,7 +590,7 @@ section Embeddings
 
 /-- Construct an induced embedding `twoK2Graph ↪g G` from two edges `{a, b}` and `{c, d}` with no
 cross-edges between `{a, b}` and `{c, d}`. -/
-def twoK2EmbeddingOfEdges {V : Type*} {G : SimpleGraph V} {a b c d : V}
+@[expose] def twoK2EmbeddingOfEdges {V : Type*} {G : SimpleGraph V} {a b c d : V}
     (hab : G.Adj a b) (hcd : G.Adj c d)
     (hac : ¬ G.Adj a c) (had : ¬ G.Adj a d) (hbc : ¬ G.Adj b c) (hbd : ¬ G.Adj b d) :
     twoK2Graph ↪g G :=
@@ -618,7 +617,7 @@ def twoK2EmbeddingOfEdges {V : Type*} {G : SimpleGraph V} {a b c d : V}
 
 /-- Construct an induced embedding `cycleGraph 4 ↪g G` from four vertices `(v₀, v₁, v₂, v₃)` with
 distinct diagonals, four cycle edges, and two diagonal non-edges. -/
-def cycleFourEmbeddingOfEdges {V : Type*} {G : SimpleGraph V} {v₀ v₁ v₂ v₃ : V}
+@[expose] def cycleFourEmbeddingOfEdges {V : Type*} {G : SimpleGraph V} {v₀ v₁ v₂ v₃ : V}
     (hne02 : v₀ ≠ v₂) (hne13 : v₁ ≠ v₃)
     (h01 : G.Adj v₀ v₁) (h12 : G.Adj v₁ v₂) (h23 : G.Adj v₂ v₃) (h30 : G.Adj v₃ v₀)
     (h02 : ¬ G.Adj v₀ v₂) (h13 : ¬ G.Adj v₁ v₃) :
@@ -650,7 +649,7 @@ def cycleFourEmbeddingOfEdges {V : Type*} {G : SimpleGraph V} {v₀ v₁ v₂ v�
 
 /-- Construct an induced embedding `cycleGraph 5 ↪g G` from five vertices `(v₀, v₁, v₂, v₃, v₄)`
 with five cycle edges and all five non-consecutive non-edges. -/
-def cycleFiveEmbeddingOfEdges {V : Type*} {G : SimpleGraph V} {v₀ v₁ v₂ v₃ v₄ : V}
+@[expose] def cycleFiveEmbeddingOfEdges {V : Type*} {G : SimpleGraph V} {v₀ v₁ v₂ v₃ v₄ : V}
     (h01 : G.Adj v₀ v₁) (h12 : G.Adj v₁ v₂) (h23 : G.Adj v₂ v₃)
     (h34 : G.Adj v₃ v₄) (h40 : G.Adj v₄ v₀)
     (h02 : ¬ G.Adj v₀ v₂) (h03 : ¬ G.Adj v₀ v₃) (h13 : ¬ G.Adj v₁ v₃)
@@ -679,7 +678,7 @@ def cycleFiveEmbeddingOfEdges {V : Type*} {G : SimpleGraph V} {v₀ v₁ v₂ v�
 
 /-- Construct an induced embedding `cycleGraph 6 ↪g G` from six vertices with six cycle edges and
 all nine chord non-edges. -/
-def cycleSixEmbeddingOfEdges {V : Type*} {G : SimpleGraph V} {v₀ v₁ v₂ v₃ v₄ v₅ : V}
+@[expose] def cycleSixEmbeddingOfEdges {V : Type*} {G : SimpleGraph V} {v₀ v₁ v₂ v₃ v₄ v₅ : V}
     (h01 : G.Adj v₀ v₁) (h12 : G.Adj v₁ v₂) (h23 : G.Adj v₂ v₃)
     (h34 : G.Adj v₃ v₄) (h45 : G.Adj v₄ v₅) (h50 : G.Adj v₅ v₀)
     (h02 : ¬ G.Adj v₀ v₂) (h03 : ¬ G.Adj v₀ v₃) (h04 : ¬ G.Adj v₀ v₄)

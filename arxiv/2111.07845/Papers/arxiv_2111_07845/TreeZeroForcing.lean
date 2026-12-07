@@ -36,7 +36,7 @@ explicitly in the equality characterization.
 
 ## Source correspondence
 
-* Lemma `` (`main.tex` lines 295–297 of `arXiv:2111.07845v1`):
+* Lemma `` (`main.tex` lines 295–297 of `arXiv:2111.07845v2`):
   `isTree_metricDim_le_zeroForcingNumber` (`dim(T) ≤ Z(T)` for all finite trees),
   `isTree_metricDim_eq_zeroForcingNumber_iff_of_not_isPathGraph` (equality characterization on
   finite non-path trees), and `isTree_metricDim_eq_zeroForcingNumber_iff` (repaired equality
@@ -44,7 +44,7 @@ explicitly in the equality characterization.
 
 ## Formalization Notes
 
-Lemma `` (`main.tex` lines 295–297 of `arXiv:2111.07845v1`) states without
+Lemma `` (`main.tex` lines 295–297 of `arXiv:2111.07845v2`) states without
 excluding paths that `dim(T) = Z(T)` holds if and only if `T` has no interior degree-2 vertices
 and every major vertex has terminal degree at least `2`. By the compiled definition (`main.tex`
 lines 269–270), a path graph `P_n` with `n ≥ 3` has no major vertices and therefore its internal

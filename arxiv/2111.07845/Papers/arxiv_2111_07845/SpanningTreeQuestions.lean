@@ -28,7 +28,7 @@ import Papers.arxiv_2111_07845.ZeroForcingCycles
 
 Proves spanning-tree monotonicity `lowerBoundL G ≤ lowerBoundL T` for any `T ≤ G` with `T.IsTree`,
 states the open questions `QuestionDimLeLowerBoundAddTwoCycleRank` and
-`QuestionDimLeSpanningTreeAddCycleRank` (`arXiv:2111.07845v1`), proves that
+`QuestionDimLeSpanningTreeAddCycleRank` (`arXiv:2111.07845v2`), proves that
 `QuestionDimLeSpanningTreeAddCycleRank` implies `SimpleGraph.CycleRankConjecture`, and evaluates
 all graph parameters on the 9-vertex bouquet cactus `c4BouquetTwoGraph` (`G_2`) and its spanning
 tree `c4BouquetTwoSpanningTree` under standard Lean axioms.
@@ -49,7 +49,7 @@ tree `c4BouquetTwoSpanningTree` under standard Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` lines 142, 379–381 (`arXiv:2111.07845v1`): `lowerBoundL_le_of_isTree_le`,
+* `main.tex` lines 142, 379–381 (`arXiv:2111.07845v2`): `lowerBoundL_le_of_isTree_le`,
   `lowerBoundL_le_spanningTree`, `lowerBoundL_le_spanningTree_metricDim`.
 * Question `` (`main.tex` lines 157–159):
   `QuestionDimLeLowerBoundAddTwoCycleRank`.

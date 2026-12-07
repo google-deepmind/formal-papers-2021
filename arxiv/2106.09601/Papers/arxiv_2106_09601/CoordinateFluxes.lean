@@ -42,7 +42,7 @@ connection components and torsion tensor on `EuclideanSpace ℝ (Fin d)` for `ar
 ## Source correspondence
 
 - `gradedPA_non-geom-fluxes2.tex` (`arXiv:2106.09601v1`):
-  Section 2.1 Eq. (6) and Section 4.2 (cotangent connection, fluxes, and torsion, lines 613–631).
+  Section 2.1 Eq. (2.6) and Section 4.2 (cotangent connection, fluxes, and torsion, lines 613–631).
 
 ## Formalization notes
 

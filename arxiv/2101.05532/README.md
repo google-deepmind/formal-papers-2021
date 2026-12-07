@@ -1,5 +1,7 @@
 # On the Quasi-Steady-State Approximation in an Open Michaelis--Menten Reaction Mechanism
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Justin Eilertsen, Marc R. Roussel, Santiago Schnell, and Sebastian Walcher,
 *"On the quasi-steady-state approximation in an open Michaelis--Menten reaction mechanism"*,
 `arXiv:2101.05532v1` (`openMM1.tex`; published in

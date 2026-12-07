@@ -19,7 +19,7 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 # Weak Log-Majorization with Integral Average: Converse and Equivalence
 
 Formalizes the converse directions `(2) ⟹ (1)`, `(3) ⟹ (1)` and the three-way equivalence of
-Theorem 7 of `arXiv:2109.10880v1` over any `[RCLike 𝕜]`:
+Theorem 7 of `arXiv:2109.10880v2` over any `[RCLike 𝕜]`:
 
 * `weakLogMajorized_of_forall_tUINorm_le`: `(2) ⟹ (1)` via `f_{δ, q}(x) = (x + δ)^q` (`q → 0⁺`,
   then `δ → 0⁺`).
@@ -381,7 +381,7 @@ theorem weakLogMajorized_of_forall_tUINorm_add_le {Ω : Type*} [MeasurableSpace 
       (hw_bdd.mono fun τ hτ ↦ hτ j) (fun _ ↦ by positivity) tendsto_one_div_add_atTop_nhds_zero_nat
   exact ge_of_tendsto htend (Eventually.of_forall fun n ↦ hδ_step (by positivity : 0 < δSeq n))
 
-/-- **Theorem 7** of `arXiv:2109.10880v1`: three-way
+/-- **Theorem 7** of `arXiv:2109.10880v2`: three-way
 equivalence between integral-average weak log-majorization, geometric-mean `tUINorm` dominance
 for `log`-convex functions of `log x`, and arithmetic-mean `tUINorm` dominance for convex
 functions of `log x` (for continuous nonnegative functions on `[0, ∞)`, where continuity at `0`

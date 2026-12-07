@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammadreza Doostmohammadian, Usman A.
    Khan, Mohammad Pirani, Themistoklis Charalambous, "Consensus-Based Distributed Estimation in
-   the Presence of Heterogeneous, Time-Invariant Delays", arXiv:2104.00394 (v1),
+   the Presence of Heterogeneous, Time-Invariant Delays", arXiv:2104.00394 (v2),
    https://arxiv.org/abs/2104.00394. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Analysis.Matrix.Normed
 This module bridges the estimator closed-loop matrices `closedLoopDelayMatrix` and
 `delayFreeClosedLoopMatrix` from `DistributedEstimator` to the companion-matrix stability criteria
 of `DelayStability`, and formalizes the four-sensor directed-cycle non-vacuity witness (`N = 4`,
-`n = 6`, `ρ(A) = 26 / 25 > 1`) from Section IV of `arXiv:2104.00394v1`:
+`n = 6`, `ρ(A) = 26 / 25 > 1`) from Section IV of `arXiv:2104.00394v2`:
 
 1. **Closed-loop estimator matrix bridges**:
    - Exact algebraic identifications `closedLoopDelayMatrix_eq_delayClosedLoopCompanion` and
@@ -65,7 +65,7 @@ of `DelayStability`, and formalizes the four-sensor directed-cycle non-vacuity w
 
 ## Source correspondence
 
-Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v1`):
+Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v2`):
 * Section II.A, Assumption 1, Remark 1:
   `isGloballyObservablePlant_plantSixMatrix_sensorFourMatrix`,
   `not_isObservable_plantSixMatrix_local`,

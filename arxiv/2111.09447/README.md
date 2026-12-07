@@ -1,5 +1,7 @@
 # Unbiased Risk Estimation in the Normal Means Problem via Coupled Bootstrap Techniques
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, identities, asymptotic theorems, and counterexamples in Natalia L. Oliveira, Jing Lei, and Ryan J. Tibshirani's preprint on coupled bootstrap risk estimation in the isotropic and structured Gaussian normal means models (`arXiv:2111.09447v3`), formalized completely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution

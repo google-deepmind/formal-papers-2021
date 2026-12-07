@@ -50,7 +50,7 @@ import TauCeti.NumberTheory.Padics.RingHoms
 # Serre's Signature, Serre's Subgroup Condition, and the `-3n²` Example (`arXiv:2111.02562`)
 
 This file formalizes Section 4 of Nuno Arala,
-*"On the density of a set of primes associated to an elliptic curve"* (`arXiv:2111.02562v1`):
+*"On the density of a set of primes associated to an elliptic curve"* (`arXiv:2111.02562v3`):
 
 1. **Action of `G_ℚ` on `√Δ` via `sgn(ρ_{E,2}(σ))`**: `sqrtΔ_mem_divisionField_two` and
    `sigma_sqrtΔ_eq_sgnGL2F2` (`main.tex:513-517`).

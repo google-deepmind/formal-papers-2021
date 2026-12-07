@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yu Xing, Benjamin Gravell, Xingkang He,
    Karl Henrik Johansson, Tyler Summers, "Identification of Linear Systems with Multiplicative
-   Noise from Multiple Trajectory Data", arXiv:2106.16078 (v1),
+   Noise from Multiple Trajectory Data", arXiv:2106.16078 (v3),
    https://arxiv.org/abs/2106.16078. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ This module extracts the index-polymorphic concentration, covering-number invers
 three-term least-squares perturbation machinery shared by Stage-1 nominal identification
 (Appendix F) and Stage-2 covariance identification (Appendix G) in Yu Xing, Benjamin Gravell,
 Xingkang He, Karl Henrik Johansson, and Tyler Summers, *Identification of Linear Systems with
-Multiplicative Noise from Multiple Trajectory Data* (`arXiv:2106.16078v1`), under standard Lean
+Multiplicative Noise from Multiple Trajectory Data* (`arXiv:2106.16078v3`), under standard Lean
 axioms.
 
 ## Main declarations

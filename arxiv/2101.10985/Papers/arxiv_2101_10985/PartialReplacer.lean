@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Péter E. Frenkel, "Classical simulations of
-   communication channels", arXiv:2101.10985 (v1), https://arxiv.org/abs/2101.10985, DOI:
+   communication channels", arXiv:2101.10985 (v4), https://arxiv.org/abs/2101.10985, DOI:
    https://doi.org/10.22331/q-2022-06-29-751. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 # Partial Replacer and Partial Depolarization Quantum Channels
 
 Formalizes Subsection 3.1 (``) in Péter E. Frenkel,
-*Classical simulations of communication channels* (`arXiv:2101.10985v1`), including the
+*Classical simulations of communication channels* (`arXiv:2101.10985v4`), including the
 communication channel induced by a CPTP map, the isometric upper-left embedding, the replacer and
 partial replacer channels, the Doolittle–Chitambar signalling-dimension lower bound
 (`\eqref{dcbounds}`), and Proposition 3.3(1)–(3) for partial replacer and partial depolarization

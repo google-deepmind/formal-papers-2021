@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2101.07495"
     source_category: "arxiv"
     arxiv: "2101.07495"
-    arxiv_version: "v3"
+    arxiv_version: "v5"
     submitted_date: "2022-08-02"
     doi: "10.46298/lmcs-18(3:14)2022"
     venue: "Logical Methods in Computer Science, Volume 18, Issue 3 (August 2, 2022) lmcs:7110"

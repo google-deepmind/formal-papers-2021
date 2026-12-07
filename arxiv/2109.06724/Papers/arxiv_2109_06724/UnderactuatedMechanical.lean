@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jose Guadalupe Romero, Bowen Yi, "Immersion
    and invariance orbital stabilization of underactuated mechanical systems with collocated
-   pre-feedback", arXiv:2109.06724 (v1), https://arxiv.org/abs/2109.06724. Original paper
+   pre-feedback", arXiv:2109.06724 (v2), https://arxiv.org/abs/2109.06724. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ public import Papers.arxiv_2109_06724.ImmersionInvariance
 /-!
 # Underactuated 2-DOF Mechanical Systems and Collocated Pre-Feedback
 
-This module formalizes Section 2 of Romero and Yi (`arXiv:2109.06724v1`):
+This module formalizes Section 2 of Romero and Yi (`arXiv:2109.06724v2`):
 properties of the `2 × 2` inertia matrix under Assumption **A1**, Spong's collocated partial
 feedback linearization `u_{\mathrm{PL}}`, equivalence with the 4D state-space control-affine model
 `ẋ = f(x) + g(x) u`, left-annihilator exactness and Gram invertibility, and the three structural
@@ -56,11 +56,11 @@ total energy, and potential non-separability).
 
 - Section 2, Assumption **A1**, equations `\eqref{lagr}`, `\eqref{matM}`,
   `\eqref{newelsys1}`, `\eqref{newelsys}`, `\eqref{fx}`, `\eqref{gx}`, and Structural Properties
-  1–3 (lines 433–442) of `arXiv:2109.06724v1`.
+  1–3 (lines 433–442) of `arXiv:2109.06724v2`.
 
 ## Formalization Notes
 
-- Section 2 pre-feedback discrepancy (`arXiv:2109.06724v1`, lines 411–428): `\eqref{newelsys1}`
+- Section 2 pre-feedback discrepancy (`arXiv:2109.06724v2`, lines 411–428): `\eqref{newelsys1}`
   omits the inertial coupling `+ m_{au}(q_u) q̈_a` from row 1 and writes
   `c_p q̇_a q̇_u + c_s q̇_a^2` in row 2 without `c_{act,uu}(q_u) q̇_u^2`. See
   `Papers/arxiv_2109_06724/README.md` (`## Formalization Notes`).

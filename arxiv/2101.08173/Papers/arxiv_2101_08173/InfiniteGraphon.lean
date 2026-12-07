@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Asaf Shapira and Mykhaylo Tyomkyn,
-"Quasirandom Graphs and the Pantograph Equation", arXiv:2101.08173 (v1),
+"Quasirandom Graphs and the Pantograph Equation", arXiv:2101.08173 (v2),
 https://arxiv.org/abs/2101.08173. Original paper copyright (c) 2021 Asaf Shapira and
 Mykhaylo Tyomkyn, licensed under Creative Commons Attribution 4.0 International (CC BY 4.0,
 https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
@@ -18,7 +18,7 @@ public import Papers.arxiv_2101_08173.FiniteCliques
 This module formalizes the infinite clique family `𝓚 = {K₂, K₃, …}`, the Hadamard factorization
 summary (`` and Footnote 5), and the `[0, 1]`-graph and companion graphon
 `W_p` (``, Lemma 4) from Section 2 and Section 3.2 of Shapira and Tyomkyn
-(*Quasirandom Graphs and the Pantograph Equation*, `arXiv:2101.08173v1`, lines 160–178 and
+(*Quasirandom Graphs and the Pantograph Equation*, `arXiv:2101.08173v2`, lines 160–178 and
 251–295).
 
 ## Main declarations
@@ -59,7 +59,7 @@ summary (`` and Footnote 5), and the `[0, 1]`-graph and companion graphon
 ## Source correspondence
 
 - Section 2 (`Quasirandom graphs and forcing families`, `main.tex`,
-  `arXiv:2101.08173v1`, lines 160–162):
+  `arXiv:2101.08173v2`, lines 160–162):
   - Infinite clique family `𝓚 = {K₂, K₃, …}` and Horn's question: `allCliquesFamily`,
     `allCliquesFamily_def`, `mem_allCliquesFamily_iff`, `infinite_allCliquesFamily`,
     `cliqueFamilyUpTo_subset_allCliquesFamily`,

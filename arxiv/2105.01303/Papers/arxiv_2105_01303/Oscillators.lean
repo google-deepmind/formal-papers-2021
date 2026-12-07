@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yue Guo, Felix Dietrich, Tom Bertalan,
    Danimir T. Doncevic, Manuel Dahmen, Ioannis G. Kevrekidis, Qianxiao Li, "Personalized
-   Algorithm Generation: A Case Study in Learning ODE Integrators", arXiv:2105.01303 (v1),
+   Algorithm Generation: A Case Study in Learning ODE Integrators", arXiv:2105.01303 (v3),
    https://arxiv.org/abs/2105.01303, DOI: https://doi.org/10.1137/21M1418629. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -15,7 +15,7 @@ public import Papers.arxiv_2105_01303.Architecture
 import Mathlib.Analysis.ODE.ExistUnique
 
 /-!
-# Van der Pol Oscillator and Brusselator Planar Benchmarks (`arXiv:2105.01303v1`, §4.4 & SM2)
+# Van der Pol Oscillator and Brusselator Planar Benchmarks (`arXiv:2105.01303v3`, §4.4 & SM2)
 
 Formalization under standard Lean axioms of the planar Van der Pol oscillator and Brusselator
 systems, second-order scalar equivalence, equilibria, training/test boxes, out-of-distribution
@@ -23,7 +23,7 @@ equilibrium frontier, and third-order autonomous Taylor accuracy from Section 4.
 Material SM2 of *Personalized Algorithm Generation: A Case Study in Learning ODE Integrators* by
 Yue Guo, Felix Dietrich, Tom Bertalan, Danimir T. Doncevic, Manuel Dahmen, Ioannis G. Kevrekidis,
 and Qianxiao Li (`results.tex` and
-`supplementary_materials.tex`, `arXiv:2105.01303v1`).
+`supplementary_materials.tex`, `arXiv:2105.01303v3`).
 
 ## Main declarations
 

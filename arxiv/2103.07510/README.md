@@ -1,7 +1,9 @@
 # Efficient estimation of Pauli observables by derandomization
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Hsin-Yuan Huang, Richard Kueng, and John Preskill,
-*Efficient estimation of Pauli observables by derandomization* (`arXiv:2103.07510v2`),
+*Efficient estimation of Pauli observables by derandomization* (`arXiv:2103.07510v1`),
 formalizing all mathematical definitions, lemmas, theorems, algorithms, and analytical
 examples in Sections 2–4 and Appendices A–C unconditionally under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
@@ -11,7 +13,7 @@ examples in Sections 2–4 and Appendices A–C unconditionally under standard L
 - **Title**: *Efficient estimation of Pauli observables by derandomization*
 - **Author(s)**: Hsin-Yuan Huang, Richard Kueng, John Preskill
 - **Copyright**: Copyright © 2021 Hsin-Yuan Huang, Richard Kueng, John Preskill (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.07510v2 (`arXiv:2103.07510v2`); DOI: https://doi.org/10.1103/PhysRevLett.127.030503
+- **Source**: https://arxiv.org/abs/2103.07510v1 (`arXiv:2103.07510v1`); DOI: https://doi.org/10.1103/PhysRevLett.127.030503
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -19,7 +21,7 @@ examples in Sections 2–4 and Appendices A–C unconditionally under standard L
 ## Scope
 
 This formalization covers every mathematical definition, lemma, theorem, algorithm, and
-analytical case study in `arXiv:2103.07510v2` (Sections 2–4, Appendix A, Appendix B, and the
+analytical case study in `arXiv:2103.07510v1` (Sections 2–4, Appendix A, Appendix B, and the
 modified/weighted cost function definitions and completion identities in Appendix C), proved
 unconditionally under standard Lean axioms. The empirical quantum-chemistry numerical
 simulations (Section 5, Figure 2, Table 1, and the Lanczos ground-state energy benchmarks for
@@ -47,7 +49,7 @@ and `CslibFrontier` (`Cslib.Quantum.IsDensityMatrix`, `Cslib.Quantum.POVM`,
 
 ## Correspondence with Source Results
 
-| Source item (`arXiv:2103.07510v2`) | Lean declaration (`Papers.arxiv_2103_07510.*`) |
+| Source item (`arXiv:2103.07510v1`) | Lean declaration (`Papers.arxiv_2103_07510.*`) |
 | :--- | :--- |
 | Section 2, Eq. (1) & Eq. (3) | `pauliExpectation`, `confBound`, `confBound_eq_sum_prod_one_sub_nu` |
 | Section 2, Eq. (2) & Appendix B.1, Eqs. (B1)–(B3) | `pauliMeasurementPOVM`, `empiricalMean`, `expect_marginalSign_of_hits`, `expect_empiricalMean_of_hittingCount_pos` |

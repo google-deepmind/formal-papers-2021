@@ -25,7 +25,7 @@ import TauCeti.Algebra.BigOperators.AlternatingSum
 
 Core definitions and foundational API for vertex-weighted simplicial complexes `(K, f, g)` from
 Sections 1 and 3 (``) of Shiquan Ren and Chengyuan Wu, *Weighted Simplicial Complexes and
-Weighted Analytic Torsions* (`arXiv:2103.04252v1`), proved under standard Lean axioms.
+Weighted Analytic Torsions* (`arXiv:2103.04252v2`), proved under standard Lean axioms.
 
 An abstract simplicial complex on a linearly ordered vertex type `V` is represented by its
 canonical Mathlib carrier `PreAbstractSimplicialComplex V` (closed under nonempty subsets, without

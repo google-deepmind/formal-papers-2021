@@ -1,5 +1,7 @@
 # A Geometric Approach to Spectrum Interlacing (`arXiv:2108.06285`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Ricardo S. Leite and Carlos Tomei, *A geometric approach to spectrum interlacing* (`arXiv:2108.06285`; published in *Journal of Mathematical Analysis and Applications* 518 (2023), 126605).
 
 All mathematical definitions, intermediate propositions, and main theorems of the compiled manuscript are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside the namespace `Papers.arxiv_2108_06285`.
@@ -31,7 +33,7 @@ All compiled mathematical statements in Ricardo S. Leite and Carlos Tomei, *A ge
 - **Title**: *The geometry of spectral interlacing* (arXiv title: *A geometric approach to spectrum interlacing*)
 - **Author(s)**: Ricardo S. Leite, Carlos Tomei
 - **Copyright**: Copyright © 2021–2023 Ricardo S. Leite, Carlos Tomei (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.06285 (`arXiv:2108.06285`); DOI: https://doi.org/10.1016/j.jmaa.2022.126605; *Journal of Mathematical Analysis and Applications* 518 (2023), 126605
+- **Source**: https://arxiv.org/abs/2108.06285 (`arXiv:2108.06285v2`); DOI: https://doi.org/10.1016/j.jmaa.2022.126605; *Journal of Mathematical Analysis and Applications* 518 (2023), 126605
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

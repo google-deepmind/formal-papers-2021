@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lorenzo Miretti, Emil Björnson, David
    Gesbert, "Team MMSE Precoding with Applications to Cell-free Massive MIMO", arXiv:2104.15027
-   (v1), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
+   (v2), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -23,7 +23,7 @@ public import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Basic
 
 Core mathematical carriers, channel and signal definitions, distributed CSIT information
 subfields, hardening and genie-CSIR rate functionals, team minimum mean-square error (TMMSE)
-objectives, and quadratic-team stationarity predicates for `arXiv:2104.15027v1`.
+objectives, and quadratic-team stationarity predicates for `arXiv:2104.15027v2`.
 
 ## Main declarations
 
@@ -44,15 +44,13 @@ objectives, and quadratic-team stationarity predicates for `arXiv:2104.15027v1`.
 
 ## Source correspondence
 
-* `ms.tex` (`arXiv:2104.15027v1`):
+* `ms.tex` (`arXiv:2104.15027v2`):
   * Notation (`ms.tex:76`): `frobeniusNormSq`, `intervalLeftProd`, `leftMatrixProd`,
     `prefixLeftProd`.
-  * Section `\label{sec:model}` (`ms.tex:78-116`, `\label{eq:distributed_precoding}`,
-    `\label{eq:hardening_bound}`, `\label{eq:R_up}`): `mimoChannelLaw`, `precodedSignal`,
+  * Section II (`ms.tex:78-116`, Eq. (2), Eq. (3), Eq. (4)): `mimoChannelLaw`, `precodedSignal`,
     `infoSubfield`, `IsLocalPrecoder`, `IsTeamPrecoder`, `hardeningSINR`, `hardeningRate`,
     `coherentRateUpperBound`, `avgTransmitPower`, `hardeningRateRegion`, `weakParetoBoundary`.
-  * Section `\label{sec:TMMSE}` (`ms.tex:117-199`, `\label{eq:team_prob}`,
-    `\label{eq:quadratic_teams}`, `\label{eq:stationary}`, `\label{eq:stationary_evaluated}`):
+  * Section III (`ms.tex:117-199`, Eq. (5), Eq. (7), Definition 1 / Eq. (8), Eq. (9)):
     `weightSimplex`, `perUserPower`, `weightedChannel`, `mseIntegrand`, `mseENNReal`,
     `mseObjective`, `HasFiniteMSE`, `IsTeamOptimal`, `gramBlock`, `fullGramMatrix`,
     `quadraticTeamCost`, `condQuadraticFunctional`, `IsStationaryGradient`,
@@ -60,11 +58,10 @@ objectives, and quadratic-team stationarity predicates for `arXiv:2104.15027v1`.
 
 ## Formalization notes
 
-See `Papers/arxiv-2104.15027/README.md` (`## Formalization Notes`) for formalization notes
-and genuine-carrier counterexamples on unqualified sign/power-equality hypotheses in
-`th:duality_WMSE` (`ms.tex:131`) and unqualified block-summand integrability in
-`th:quadratic_teams_new`, `lem:sufficiency`, and `lem:bound` (`ms.tex:179`, `ms.tex:550`,
-`ms.tex:187`).
+See `README.md` (`## Formalization Notes`) for formalization notes and genuine-carrier
+counterexamples on unqualified sign/power-equality hypotheses in Theorem 1 (`ms.tex:131`)
+and unqualified block-summand integrability in Theorem 3, Lemma 5, and Lemma 1
+(`ms.tex:179`, `ms.tex:550`, `ms.tex:187`).
 -/
 
 public section
@@ -527,7 +524,7 @@ theorem hardeningSINR_def (μ : Measure Ω) (H : Fin L → Ω → Matrix (Fin K)
   rfl
 
 /-- Downlink hardening achievable ergodic rate bound `R_k^{hard}` in bits/channel-use
-(`ms.tex:103`, `\label{eq:hardening_bound}`). -/
+(`ms.tex:103`, Eq. (3)). -/
 noncomputable def hardeningRate (μ : Measure Ω) (H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ)
     (p : Fin K → ℝ) (t : Fin K → Fin L → Ω → EuclideanSpace ℂ (Fin N)) (k : Fin K) : ℝ :=
   Real.logb 2 (1 + hardeningSINR μ H p t k)
@@ -536,7 +533,7 @@ theorem hardeningRate_def (μ : Measure Ω) (H : Fin L → Ω → Matrix (Fin K)
     (p : Fin K → ℝ) (t : Fin K → Fin L → Ω → EuclideanSpace ℂ (Fin N)) (k : Fin K) :
     hardeningRate μ H p t k = Real.logb 2 (1 + hardeningSINR μ H p t k) := by rfl
 
-/-- Optimistic genie-CSIR ergodic rate upper bound `R_k^{ub}` (`ms.tex:109`, `\label{eq:R_up}`). -/
+/-- Optimistic genie-CSIR ergodic rate upper bound `R_k^{ub}` (`ms.tex:109`, Eq. (4)). -/
 noncomputable def coherentRateUpperBound (μ : Measure Ω)
     (H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ) (p : Fin K → ℝ)
     (t : Fin K → Fin L → Ω → EuclideanSpace ℂ (Fin N)) (k : Fin K) : ℝ :=
@@ -646,7 +643,7 @@ theorem weightedChannel_def (w : Fin K → ℝ)
     weightedChannel w H l ω = weightSqrtMatrix w * H l ω := by rfl
 
 /-- Pointwise nonnegative integrand `‖W^{1/2} H t_k - e_k‖^2 + ‖t_k‖^2 / P` of the team MMSE
-objective (`ms.tex:120`, `\label{eq:team_prob}`). -/
+objective (`ms.tex:120`, Eq. (5)). -/
 noncomputable def mseIntegrand (w : Fin K → ℝ)
     (H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ) (P : ℝ) (k : Fin K)
     (t : Fin L → Ω → EuclideanSpace ℂ (Fin N)) (ω : Ω) : ℝ :=
@@ -705,7 +702,7 @@ theorem fullGramMatrix_apply (H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ) (
     fullGramMatrix H P ω p q = gramBlock H P p.1 q.1 ω p.2 q.2 := by rfl
 
 /-- Pointwise quadratic team cost `c_k(H, t_{1, k}, …, t_{L, k}) := t_kᴴ Q t_k - 2 Re(g_kᴴ t_k) + 1`
-(`ms.tex:148`, `\label{eq:quadratic_teams}`). -/
+(`ms.tex:148`, Eq. (7)). -/
 noncomputable def quadraticTeamCost (H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ) (P : ℝ)
     (k : Fin K) (ω : Ω) (t : Fin L → EuclideanSpace ℂ (Fin N)) : ℝ :=
   (∑ l, ∑ j, (inner ℂ (t l) (matVec (gramBlock H P l j ω) (t j))).re) -
@@ -740,7 +737,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {L N K : ℕ}
 
 /-- Extended-nonnegative team MMSE objective `𝔼[‖W^{1/2} H t_k - e_k‖^2 + ‖t_k‖^2 / P] ∈ ℝ≥0∞`,
 avoiding totalized Bochner-integral defaults when a precoder in `𝒯` has infinite channel energy
-(`ms.tex:120`, `\label{eq:team_prob}`). -/
+(`ms.tex:120`, Eq. (5)). -/
 noncomputable def mseENNReal (μ : Measure Ω) (w : Fin K → ℝ)
     (H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ) (P : ℝ) (k : Fin K)
     (t : Fin L → Ω → EuclideanSpace ℂ (Fin N)) : ℝ≥0∞ :=
@@ -762,7 +759,7 @@ theorem hasFiniteMSE_def (μ : Measure Ω) (w : Fin K → ℝ)
     (t : Fin L → Ω → EuclideanSpace ℂ (Fin N)) :
     HasFiniteMSE μ w H P k t = (mseENNReal μ w H P k t < ⊤) := by rfl
 
-/-- Real-valued team MMSE objective `MSE_k(t_k)` (`ms.tex:120`, `\label{eq:team_prob}`). -/
+/-- Real-valued team MMSE objective `MSE_k(t_k)` (`ms.tex:120`, Eq. (5)). -/
 noncomputable def mseObjective (μ : Measure Ω) (w : Fin K → ℝ)
     (H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ) (P : ℝ) (k : Fin K)
     (t : Fin L → Ω → EuclideanSpace ℂ (Fin N)) : ℝ :=
@@ -774,7 +771,7 @@ theorem mseObjective_def (μ : Measure Ω) (w : Fin K → ℝ)
     mseObjective μ w H P k t = (mseENNReal μ w H P k t).toReal := by rfl
 
 /-- Global optimality predicate for the functional team MMSE minimization problem
-`minimize_{t_k ∈ 𝒯} MSE_k(t_k)` (`ms.tex:120`, `\label{eq:team_prob}`). -/
+`minimize_{t_k ∈ 𝒯} MSE_k(t_k)` (`ms.tex:120`, Eq. (5)). -/
 def IsTeamOptimal {α : Fin L → Type*} [∀ l, MeasurableSpace (α l)] (μ : Measure Ω)
     (S : ∀ l, Ω → α l) (w : Fin K → ℝ) (H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ)
     (P : ℝ) (k : Fin K) (t_star : Fin L → Ω → EuclideanSpace ℂ (Fin N)) : Prop :=
@@ -827,13 +824,15 @@ theorem condQuadraticFunctional_def {α : Fin L → Type*} [∀ l, MeasurableSpa
             (fun ω' ↦ matVec (gramBlock H P l j ω') (t_star j ω')) ω) -
           MeasureTheory.condExp (infoSubfield (S l)) μ (localChannelVec H l k) ω)).re := by rfl
 
-/-- Gradient-based stationary solution predicate for Problem `\eqref{eq:team_prob}`
-(`ms.tex:151-157`, Definition 1, `\label{eq:stationary}`). -/
+/-- Gradient-based stationary solution predicate for Problem (5)
+(`ms.tex:151-157`, Definition 1, Eq. (8)). -/
 def IsStationaryGradient {α : Fin L → Type*} [∀ l, MeasurableSpace (α l)] (μ : Measure Ω)
     (S : ∀ l, Ω → α l) (H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ) (P : ℝ) (k : Fin K)
     (t_star : Fin L → Ω → EuclideanSpace ℂ (Fin N)) : Prop :=
   IsTeamPrecoder μ S t_star ∧ HasFiniteMSE μ (unitWeights K) H P k t_star ∧
-    ∀ l, ∀ᵐ ω ∂μ, fderiv ℝ (condQuadraticFunctional μ S H P k t_star l ω) (t_star l ω) = 0
+    ∀ l, ∀ᵐ ω ∂μ,
+      DifferentiableAt ℝ (condQuadraticFunctional μ S H P k t_star l ω) (t_star l ω) ∧
+        fderiv ℝ (condQuadraticFunctional μ S H P k t_star l ω) (t_star l ω) = 0
 
 theorem isStationaryGradient_def {α : Fin L → Type*} [∀ l, MeasurableSpace (α l)]
     (μ : Measure Ω) (S : ∀ l, Ω → α l) (H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ)
@@ -841,12 +840,13 @@ theorem isStationaryGradient_def {α : Fin L → Type*} [∀ l, MeasurableSpace 
     IsStationaryGradient μ S H P k t_star =
       (IsTeamPrecoder μ S t_star ∧ HasFiniteMSE μ (unitWeights K) H P k t_star ∧
         ∀ l, ∀ᵐ ω ∂μ,
-          fderiv ℝ (condQuadraticFunctional μ S H P k t_star l ω) (t_star l ω) = 0) := by rfl
+          DifferentiableAt ℝ (condQuadraticFunctional μ S H P k t_star l ω) (t_star l ω) ∧
+            fderiv ℝ (condQuadraticFunctional μ S H P k t_star l ω) (t_star l ω) = 0) := by rfl
 
 /-- Evaluated stationarity residual vector
 `z_{l, k}(S_l)` equal to
 `𝔼[Q_{l, l} | S_l] t_{l, k} + ∑_{j ≠ l} 𝔼[Q_{l, j} t_{j, k} | S_l] - 𝔼[g_{l, k} | S_l]`
-(`ms.tex:160, 188`, `\label{eq:stationary_evaluated}`). -/
+(`ms.tex:160, 188`, Eq. (9)). -/
 noncomputable def stationarityResidual {α : Fin L → Type*} [∀ l, MeasurableSpace (α l)]
     (μ : Measure Ω) (S : ∀ l, Ω → α l) (H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ)
     (P : ℝ) (k : Fin K) (t : Fin L → Ω → EuclideanSpace ℂ (Fin N))
@@ -868,7 +868,7 @@ theorem stationarityResidual_def {α : Fin L → Type*} [∀ l, MeasurableSpace 
             (fun ω' ↦ matVec (gramBlock H P l j ω') (t j ω')) ω) -
         MeasureTheory.condExp (infoSubfield (S l)) μ (localChannelVec H l k) ω := by rfl
 
-/-- Linear feasibility stationarity predicate solving Problem `\eqref{eq:stationary_evaluated}`
+/-- Linear feasibility stationarity predicate solving Problem (9)
 with finite MSE (`ms.tex:152, 160`). -/
 def IsStationaryLinear {α : Fin L → Type*} [∀ l, MeasurableSpace (α l)] (μ : Measure Ω)
     (S : ∀ l, Ω → α l) (H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ) (P : ℝ) (k : Fin K)

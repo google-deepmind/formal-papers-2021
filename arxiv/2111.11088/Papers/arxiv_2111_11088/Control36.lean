@@ -27,7 +27,7 @@ import TauCeti.LinearAlgebra.Matrix.CrossProduct
 # $(3,6)$ Sub-Riemannian Geodesics, $M/SO(3)$ Invariants, and Rotor Steering in $\mathbb{G}_3$
 
 This module formalizes Sections 4.1 and 5.1 of Hrdina, Návrat, Vašík, and Zalabová,
-*A note on geometric algebras and control problems with SO(3)-symmetries* (`arXiv:2111.11088v1`),
+*A note on geometric algebras and control problems with SO(3)-symmetries* (`arXiv:2111.11088v2`),
 under standard Lean axioms:
 
 - **$\mathbb{G}_3$ embedding of

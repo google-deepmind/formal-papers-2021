@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sven Puchinger, Johan Rosenkilde, Grigory
-   Solomatov, "Improved Power Decoding of Algebraic Geometry Codes", arXiv:2105.00178 (v1),
+   Solomatov, "Improved Power Decoding of Algebraic Geometry Codes", arXiv:2105.00178 (v2),
    https://arxiv.org/abs/2105.00178. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import TauCeti.FieldTheory.FunctionField.RiemannRoch.Genus
 # Decoding Radius and Asymptotic Johnson-Radius Convergence
 
 This module formalizes Section 5 of Sven Puchinger, Johan Rosenkilde, and Grigory Solomatov,
-*Improved Power Decoding of Algebraic Geometry Codes* (`arXiv:2105.00178v1`), under standard Lean
+*Improved Power Decoding of Algebraic Geometry Codes* (`arXiv:2105.00178v2`), under standard Lean
 axioms.
 
 ## Main declarations
@@ -55,30 +55,32 @@ axioms.
 
 ## Source correspondence
 
-- `power-decoding-ag.tex` (`arXiv:2105.00178v1`, Section 5):
-  - ``: `decodingRadiusSet`, `decodingRadius`,
+- `power-decoding-ag.tex` (`arXiv:2105.00178v2`, Section 5):
+  - `Definition 5.1` (`power-decoding-ag.tex:462-465`): `decodingRadiusSet`, `decodingRadius`,
     `two_le_finrank_of_decodingRadius_lt`.
-  - ``: `dim_vDivisor_ge`, `dim_wDivisor_ge`, `dim_qDivisor_sub_ge`,
-    `dim_qDivisor_eq`.
-  - ``: `systemCols_ge`, `systemRows_le`.
-  - ``: `lin_sys_fail_of_lam_gt`, `two_le_finrank_ker_of_lam_gt`.
-  - Section 5 Corollary: `tauMaxReal`, `tauMaxBound`, `decodingRadius_le_tauMaxBound`,
-    `decodingRadius_eq_tauMaxBound`.
-  - Section 5.1 Theorem: `tauMaxReal_asymptotics`, `tauMaxBound_asymptotics`,
-    `decodingRadius_asymptotics`.
+  - `Lemma 5.2` (`power-decoding-ag.tex:472-483`): `dim_vDivisor_ge`, `dim_wDivisor_ge`,
+    `dim_qDivisor_sub_ge`, `dim_qDivisor_eq`.
+  - `Lemma 5.3` (`power-decoding-ag.tex:490-497`): `systemCols_ge`, `systemRows_le`.
+  - `Lemma 5.4` (`power-decoding-ag.tex:528-534`, `Eq. (4)`): `lin_sys_fail_of_lam_gt`,
+    `two_le_finrank_ker_of_lam_gt`.
+  - `Corollary 5.5` (`power-decoding-ag.tex:543-548`): `tauMaxReal`, `tauMaxBound`,
+    `decodingRadius_le_tauMaxBound`, `decodingRadius_eq_tauMaxBound`.
+  - `Theorem 5.8` (Section 5.1, `power-decoding-ag.tex:566-571`): `tauMaxReal_asymptotics`,
+    `tauMaxBound_asymptotics`, `decodingRadius_asymptotics`.
 
 ## Formalization Notes
 
-- Definition `def:decoding_radius` reverses the inequality to `ν > ε + 1` (unbounded above);
-  `decodingRadiusSet` uses `ν ≤ ε + 1`.
-- Lemma `lem:div-sims` omits `γ` in `t γ` and states `γ ≥ 2g - 2` where `2g - 1 ≤ deg(Q_t)` is
-  needed for non-specialty; Lemma `lem:U-dims` (`systemRows_le`) correspondingly requires
-  `2g - 1 ≤ λ_s + (γ + ρ)` (alongside `0 ≤ γ + ρ`, which holds automatically for any interpolator
-  via `gamma_add_rho_nonneg_of_isInterpolator`).
-- Lemma `lem:lin-sys-fail` prints `-(ℓ / s) γ + ℓ / (ℓ + 1)` instead of `-(ℓ / 2) γ - ℓ / (ℓ + 1)`,
-  and the Corollary prints `+ ℓ / (s(ℓ + 1))` instead of `- ℓ / (s(ℓ + 1))`.
-- Section 5.1 Theorem requires `0 < γ` (and `γ < n` for `s_i ≤ ℓ_i` on `decodingRadius`), with the
-  `O(1 / i)` error inside the floor for integer `tauMaxBound`
+- `Definition 5.1` (`power-decoding-ag.tex:462-465`) reverses the inequality to `ν > ε + 1`
+  (unbounded above); `decodingRadiusSet` uses `ν ≤ ε + 1`.
+- `Lemma 5.2` (`power-decoding-ag.tex:472-483`) omits `γ` in `t γ` and states `γ ≥ 2g - 2` where
+  `2g - 1 ≤ deg(Q_t)` is needed for non-specialty; `Lemma 5.3` (`power-decoding-ag.tex:490-497`,
+  `systemRows_le`) correspondingly requires `2g - 1 ≤ λ_s + (γ + ρ)` (alongside `0 ≤ γ + ρ`, which
+  holds automatically for any interpolator via `gamma_add_rho_nonneg_of_isInterpolator`).
+- `Lemma 5.4` (`power-decoding-ag.tex:528-534`) prints `-(ℓ / s) γ + ℓ / (ℓ + 1)` instead of
+  `-(ℓ / 2) γ - ℓ / (ℓ + 1)`, and `Corollary 5.5` (`power-decoding-ag.tex:543-548`) prints
+  `+ ℓ / (s(ℓ + 1))` instead of `- ℓ / (s(ℓ + 1))`.
+- `Theorem 5.8` (`power-decoding-ag.tex:566-571`) requires `0 < γ` (and `γ < n` for `s_i ≤ ℓ_i` on
+  `decodingRadius`), with the `O(1 / i)` error inside the floor for integer `tauMaxBound`
   (see `README.md#formalization-notes`).
 -/
 
@@ -122,7 +124,7 @@ private lemma degree_qDivisor_eq (lam ρ : ℤ) (t : ℕ) :
 
 end Helpers
 
-/-! ### Definition of the decoding radius `τ_max` (`def:decoding_radius`) -/
+/-! ### Definition of the decoding radius `τ_max` (`Definition 5.1`) -/
 
 section DecodingRadiusDef
 
@@ -475,7 +477,7 @@ theorem two_le_finrank_of_decodingRadius_lt {s l : ℕ} (hs : 1 ≤ s) (hl : 1 �
 
 end DecodingRadiusDef
 
-/-! ### Dimension bounds on `V_t`, `W_j`, `Q_t`, and `mat U` (`lem:div-sims`, `lem:U-dims`) -/
+/-! ### Dimension bounds on `V_t`, `W_j`, `Q_t`, and `mat U` (`Lemma 5.2`, `Lemma 5.3`) -/
 
 section DimensionBounds
 
@@ -839,7 +841,7 @@ private lemma systemCols_sub_systemRows_ge {s l : ℕ} (hs : 1 ≤ s) (hsl : s �
   rw [hsum_split, hW_sum] at hVW_diff
   linarith
 
-/-! ### Failure threshold (`lem:lin-sys-fail`) and explicit decoding radius bound -/
+/-! ### Failure threshold (`Lemma 5.4`) and explicit decoding radius bound -/
 
 /-- When `1 ≤ s ≤ l`, `0 ≤ ρ`, and
 `λ_s > s (2ℓ - s + 1)/(2(ℓ + 1)) n - (ℓ/2) γ - ℓ/(ℓ + 1) + g`, we have `ν > ε + 1`

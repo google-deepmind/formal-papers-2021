@@ -1,5 +1,7 @@
 # $L^{2}$-blowup estimates of the plate equation
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Ryo Ikehata, *$L^{2}$-blowup estimates of the plate equation* (`arXiv:2112.07142`).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Formalization in Lean 4 of Ryo Ikehata, *$L^{2}$-blowup estimates of the plate e
 - **Title**: *$L^{2}$-blowup estimates of the plate equation*
 - **Author**: Ryo Ikehata
 - **Copyright**: Copyright © 2021 Ryo Ikehata (retained under the Creative Commons license below)
-- **Source**: [arXiv:2112.07142v2](https://arxiv.org/abs/2112.07142v2) (`https://arxiv.org/abs/2112.07142`, arXiv `math.AP`, submitted 2021-12-13, updated 2022-04-27)
+- **Source**: [arXiv:2112.07142v3](https://arxiv.org/abs/2112.07142v3) (`https://arxiv.org/abs/2112.07142`, arXiv `math.AP`, submitted 2021-12-13, updated 2022-04-27)
 - **License**: Creative Commons Attribution 4.0 International (CC BY 4.0), [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/) (legal code: [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Disclaimer of Warranties**: This adapted formalization is provided "as-is" without warranties of any kind (see Section 5, Disclaimer of Warranties, of CC BY 4.0).
 - **Adaptation Notice**: These Lean 4 modules, and `README.md` are an AI-generated formalization adapted from the source preprint.

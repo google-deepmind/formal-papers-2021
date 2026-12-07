@@ -46,18 +46,19 @@ spaces* (`arXiv:2104.10494v1`), formalized strictly under standard Lean axioms:
 ## Source correspondence
 
 * `cbbg_in_dual_spaces.tex`:
-  - Section 2.1, Lemma 2.1 (`\label{Szlenktrees}`, `L294–298`):
+  - Section 2.1, Lemma 2.1 (`L294–298`):
     `omega_lt_szlenkIndex_iff_exists_weakStarNull_tree`.
-  - Section 2.1, Proposition 2.2 (`\label{propBKL}`, `L303–316`):
+  - Section 2.1, Proposition 2.2 (`L303–316`):
     `exists_almostBiorthogonal_tree_of_omega_lt_szlenkIndex`.
   - Section 2.1, Lemma 2.3 (Mazur, `L320–324`):
     `mazur_weakStarNull_kernel_lemma`, `mazur_weakStarNull_kernel_lemma_of_completeSpace`.
-  - Section 2.1, Proposition 2.4 (`\label{propBKL+}`, `L328–360`):
+  - Section 2.1, Proposition 2.4 (`L328–360`):
     `exists_almostBiorthogonal_weakNull_tree_of_omega_lt_szlenkIndex`.
 
 ## Formalization notes
 
-None.
+* Proposition 2.4 (`L330, 347`): includes the implicit positivity guard `0 < δ` used in the proof
+  (`L347`) and matching Proposition 2.2 (`L305`).
 -/
 
 public section
@@ -559,7 +560,7 @@ private lemma partialSum_in_szlenkIter {X : Type u} [NormedAddCommGroup X] [Norm
       linarith
     rw [hdiff]; linarith [hsep (childTreeSeq s k hslt) (childTreeSeq_ne_root s k hslt)]
 
-/-- **Lemma 2.1 (`\label{Szlenktrees}`)** of Perreau (`arXiv:2104.10494v1`): for a separable
+/-- **Lemma 2.1** (`L294–298`) of Perreau (`arXiv:2104.10494v1`): for a separable
 Banach space `X`, `Sz(X) > ω` if and only if there exists `ε > 0` such that for every `n ≥ 1`,
 `X^*` contains a weak$^*$-null tree `(x^*_s)_{s ∈ T_n}` with `‖x^*_∅‖ ≤ 1`, `‖x^*_s‖ ≥ ε` for
 `s ≠ ∅`, and `‖x^*_∅ + ∑_{i=1}^n x^*_{s|_i}‖ ≤ 1` for all maximal `s ∈ T_n`. -/
@@ -1372,7 +1373,7 @@ private lemma bkl_unified_construction {X : Type u} [NormedAddCommGroup X] [Norm
         List.getLastD_concat]
     exact hy r (hlast.symm ▸ hr)
 
-/-- **Proposition 2.2 (`\label{propBKL}`)** of Perreau (`arXiv:2104.10494v1`): if `X` is a
+/-- **Proposition 2.2** (`L303–316`) of Perreau (`arXiv:2104.10494v1`): if `X` is a
 separable Banach space with `Sz(X) > ω`, then for every `n ≥ 1` and `δ > 0`, there exist a
 bounded weak$^*$-null tree `(x^*_s)_{s ∈ T_n}` in `X^*` and a normalized tree `(x_s)_{s ∈ T_n}`
 in `X` that are `δ`-almost biorthogonal with `‖x^*_s‖ ≥ 1` (`s ≠ ∅`), `‖∑_{t ≤ s} x^*_t‖ ≤ 3`,
@@ -1396,7 +1397,7 @@ theorem exists_almostBiorthogonal_tree_of_omega_lt_szlenkIndex
     bkl_unified_construction hn hδ hz_null hz_sep hz_bdd hz_sum (fun _ ↦ 0)
   exact ⟨xStar, x, hx_null, ⟨6, hx_bdd⟩, hx_norm, hx_sep, hx_sum, hx_diag, hx_off⟩
 
-/-- **Proposition 2.4 (`\label{propBKL+}`)** of Perreau (`arXiv:2104.10494v1`): if `X` has
+/-- **Proposition 2.4** (`L328–360`) of Perreau (`arXiv:2104.10494v1`): if `X` has
 separable dual and `Sz(X) > ω`, then for every `n ≥ 1` and `δ > 0`, the normalized tree
 `(x_s)_{s ∈ T_n}` in Proposition 2.2 can additionally be chosen to be weakly null. -/
 theorem exists_almostBiorthogonal_weakNull_tree_of_omega_lt_szlenkIndex

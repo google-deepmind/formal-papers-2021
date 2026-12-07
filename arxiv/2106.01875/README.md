@@ -1,11 +1,13 @@
-# Formalization of `arXiv:2106.01875v2`
+# Formalization of `arXiv:2106.01875v3`
 
-Lean 4 formalization of Riccardo Michielan and Clara Stegehuis, *Cliques in geometric inhomogeneous random graphs* (`arXiv:2106.01875v2`, DOI `10.1093/comnet/cnac002`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Riccardo Michielan and Clara Stegehuis, *Cliques in geometric inhomogeneous random graphs* (`arXiv:2106.01875v3`, DOI `10.1093/comnet/cnac002`).
 
 ## Formalization Notes
 
 The notes below record mathematical discrepancies identified between the compiled LaTeX statements in
-`main.tex` (`arXiv:2106.01875v2`) and their formally verified
+`main.tex` (`arXiv:2106.01875v3`) and their formally verified
 statements under standard Lean axioms. Every discrepancy below is both refuted in its literal form
 and proved in sharp amended form in `Papers/arxiv_2106_01875/`.
 
@@ -13,7 +15,7 @@ and proved in sharp amended form in `Papers/arxiv_2106_01875/`.
 
 * **Source locations**: `main.tex:176-179` (``), `main.tex:194-225`
   (``), `main.tex:449-454` (``), and
-  `main.tex:502-525` (`arXiv:2106.01875v2`).
+  `main.tex:502-525` (`arXiv:2106.01875v3`).
 * **Literal printed statement**: Section 2.1 sets $\varepsilon \in (0, 1)$, $\alpha_i \ge 0$, and
   $\beta_i^{(h)} \le 0$, and states Theorem 1(i)–(ii) and Lemma 4 for every such $\varepsilon$.
 * **Note**:
@@ -47,7 +49,7 @@ and proved in sharp amended form in `Papers/arxiv_2106_01875/`.
 
 ### Discrepancy 2: $\varepsilon$-Dependence of $c(\boldsymbol{\alpha}^*, \boldsymbol{\beta}^*)$ in Theorem 1(ii)
 
-* **Source locations**: `main.tex:220-223` (``, `arXiv:2106.01875v2`).
+* **Source locations**: `main.tex:220-223` (``, `arXiv:2106.01875v3`).
 * **Literal printed statement**: Theorem 1(ii) asserts the existence of $c(\boldsymbol{\alpha}^*,
   \boldsymbol{\beta}^*) > 0$ independent of $\varepsilon$ and $n$ such that
   $\lim_{n \to \infty} \mathbb{P}(N(\mathcal{K}_k, M_\varepsilon^{(\alpha^*, \beta^*)}) /
@@ -71,7 +73,7 @@ and proved in sharp amended form in `Papers/arxiv_2106_01875/`.
 
 * **Source locations**: `main.tex:237` (``), `main.tex:547`
   (``), `main.tex:774` (`(w_1 \cdots w_k)^\tau`), and
-  `main.tex:787` (`R^{\mathrm{NG}}(\varepsilon)` in the geometric proof), `arXiv:2106.01875v2`.
+  `main.tex:787` (`R^{\mathrm{NG}}(\varepsilon)` in the geometric proof), `arXiv:2106.01875v3`.
 * **Literal printed statement**: Both `\eqref{eq:JG}` (`main.tex:237`) and Lemma 5(ii)
   (`main.tex:547`) print $w_1 w_j$ inside every pair factor $\min(1, (w_1 w_j / \|z_i - z_j\|^d)^\gamma)$
   instead of $w_i w_j$, while `main.tex:774` prints $(w_1 \cdots w_k)^\tau$ for
@@ -95,7 +97,7 @@ and proved in sharp amended form in `Papers/arxiv_2106_01875/`.
 
 * **Source locations**: `main.tex:246` (``), `main.tex:251`
   (``), `main.tex:709-720` (``), and
-  `main.tex:774-776` (``), `arXiv:2106.01875v2`.
+  `main.tex:774-776` (``), `arXiv:2106.01875v3`.
 * **Literal printed statements**:
   1. **(4a — Non-geometric limit)**: `main.tex:246` prints
      $N(\mathcal{K}_k) / n^{(3 - \tau)k/2} \stackrel{p}{\longrightarrow}
@@ -142,14 +144,14 @@ and proved in sharp amended form in `Papers/arxiv_2106_01875/`.
 - **Title**: *Cliques in geometric inhomogeneous random graph* (compiled preprint title: *Cliques in geometric inhomogeneous random graphs*)
 - **Author(s)**: Riccardo Michielan, Clara Stegehuis
 - **Copyright**: Copyright © 2021 Riccardo Michielan, Clara Stegehuis (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.01875 (`arXiv:2106.01875v2`); DOI: https://doi.org/10.1093/comnet/cnac002; Journal of Complex Networks, Volume 10, Issue 1, February 2022, cnac002.
+- **Source**: https://arxiv.org/abs/2106.01875 (`arXiv:2106.01875v3`); DOI: https://doi.org/10.1093/comnet/cnac002; Journal of Complex Networks, Volume 10, Issue 1, February 2022, cnac002.
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Formalization Scope
 
-All compiled mathematical definitions, lemmas, and theorems in `main.tex` (`arXiv:2106.01875v2`, Sections 1–4, excluding the empirical simulation plots in Figures 2a–2b of Section 2.3 and the uncompiled `\begin{comment}` section) are formalized inside `namespace Papers.arxiv_2106_01875` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Joint intended-domain non-vacuity is verified in both the non-geometric regime ($d = 1, w_0 = 1, \tau = 21/10, \gamma = 2, k = 3, \varepsilon = 1/4$) and the geometric regime ($d = 1, w_0 = 1, \tau = 27/10, \gamma = 2, k = 3, \varepsilon = 1/4$) via `girg_nonvacuity_ng_example` and `girg_nonvacuity_g_example`.
+All compiled mathematical definitions, lemmas, and theorems in `main.tex` (`arXiv:2106.01875v3`, Sections 1–4, excluding the empirical simulation plots in Figures 2a–2b of Section 2.3 and the uncompiled `\begin{comment}` section) are formalized inside `namespace Papers.arxiv_2106_01875` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Joint intended-domain non-vacuity is verified in both the non-geometric regime ($d = 1, w_0 = 1, \tau = 21/10, \gamma = 2, k = 3, \varepsilon = 1/4$) and the geometric regime ($d = 1, w_0 = 1, \tau = 27/10, \gamma = 2, k = 3, \varepsilon = 1/4$) via `girg_nonvacuity_ng_example` and `girg_nonvacuity_g_example`.
 
 Four statement discrepancies present in the preprint have counterexamples formalized in their literal form and proved in sharp amended form (see `## Formalization Notes` for line-level details):
 1. Sharp localized parameter thresholds $0 < \varepsilon < 1/2$ and $\varepsilon w_0 < 1$ in Theorem 1 and Lemma 4 (`Errata.lean`).

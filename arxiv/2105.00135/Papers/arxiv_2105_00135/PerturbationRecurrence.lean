@@ -31,7 +31,7 @@ import Papers.arxiv_2105_00135.LagrangeParamSeries
 Formalization of $g_{m,\epsilon}$, perturbation coefficients $a_k$, double-series rearrangement,
 the Eq. (5) recurrence, and $g_{m,\epsilon}(x_{m,\epsilon}) = 0$ in Section 5 of Aaron Hendrickson
 and Claude F. Leibovici, *Exact and approximate solutions to the minimum of $1+x+\cdots+x^{2n}$*
-(`arXiv:2105.00135v1`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+(`arXiv:2105.00135v4`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Main declarations
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: G. M. Feldman,
    "Solution of the Kac--Bernstein functional equation on Abelian groups in the class of positive
-   functions", arXiv:2102.01592 (v2), https://arxiv.org/abs/2102.01592.
+   functions", arXiv:2102.01592 (v1), https://arxiv.org/abs/2102.01592.
    Original paper copyright (c) 2021 G. M. Feldman, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -24,7 +24,7 @@ import Mathlib.Data.ZMod.Basic
 
 This module formalizes the main representation theorems of Section 3 of G. M. Feldman,
 *Solution of the Kac--Bernstein functional equation on Abelian groups in the class of positive
-functions* (`arXiv:2102.01592v2`):
+functions* (`arXiv:2102.01592v1`):
 
 1. **General nowhere-vanishing Hermitian solutions (``, ``)**: every pair of
    nowhere-vanishing Hermitian functions $f, g : X \to \mathbb{C}$ satisfying the Kac--Bernstein

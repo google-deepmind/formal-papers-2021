@@ -27,7 +27,7 @@ import Mathlib.RingTheory.Polynomial.Pochhammer
 This module formalizes in Lean with standard Lean axioms the large-parameter Euler–Maclaurin
 asymptotic expansion of $\zeta(s, a)$ for $s \neq 1$, the decay estimate as $a \to +\infty$, and
 the absolute summability criterion for Hurwitz zeta moment series from Section 1 and Section 3 of
-R. B. Paris, *"A note on some infinite sums of Hurwitz zeta functions"*, arXiv:2104.00957v1.
+R. B. Paris, *"A note on some infinite sums of Hurwitz zeta functions"*, arXiv:2104.00957v2.
 
 ## Main declarations
 

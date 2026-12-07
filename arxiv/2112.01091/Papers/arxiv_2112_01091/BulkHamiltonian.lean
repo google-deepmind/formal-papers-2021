@@ -24,7 +24,7 @@ import Mathlib.Analysis.InnerProductSpace.Trace
 This module formalizes the bulk Hamiltonian formalism, the current vector field, and Gâteaux
 variations with respect to `F` and `ρ` from Section 2 of Angèle Bouley and
 Claudio Landim, *Thermodynamics of nonequilibrium driven diffusive systems in weak contact with
-boundary reservoirs* (`arXiv:2112.01091v1`):
+boundary reservoirs* (`arXiv:2112.01091v2`):
 
 1. **Current and bulk/total Hamiltonians** (`current`, `bulkHamiltonian`, `hamiltonian`): the
    macroscopic current $J_E(\rho) = -D(\rho)\nabla\rho + \sigma(\rho) E$ (`\eqref{3-20}`), the bulk

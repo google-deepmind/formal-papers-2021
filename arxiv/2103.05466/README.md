@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2103.05466v1`: Mixed Multifractal Analysis for Quasi Ahlfors Vector-Valued Measures
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *A mixed multifractal analysis for quasi Ahlfors vector-valued measures*
@@ -29,30 +31,11 @@ Ten compiled statements in `arXiv:2103.05466v1` admit counterexamples in their l
 exhaustion, Theorems 3.4–3.5 item 3, Proposition 3.3, Proposition 4.1 items 6 and 8, Theorem 4.1,
 Theorem 5.1, and Theorem 5.2). For each of these, this package formalizes both an explicit
 counterexample theorem on genuine Borel probability measures in `EuclideanSpace ℝ (Fin d)` under
-standard Lean axioms (listed in `## Refuted Key Results` and detailed in `## Formalization Notes`)
-and a repaired theorem under sharp hypotheses where applicable. The multi-coordinate ($k \ge 2$)
-and proper-subset ($E \subsetneq S_\xi$) upper-tail lower bounds in Theorems 3.4–3.5 item 3 and the
-unsatisfiable $q \le 0$ / unconditioned Grassmannian projection cases in Theorem 5.2 are refuted in
-full generality and omitted in their literal form.
-
----
-
-## Refuted Key Results
-
-The following ten compiled claims in `main.tex` (`arXiv:2103.05466v1`)
-are literally disproved by compiling counterexample theorems under standard Lean axioms (detailed
-further in `## Formalization Notes`):
-
-- **Lemma 3.1 (`main.tex:219-221`, `arXiv:2103.05466v1`)** — disproved by `Papers.arxiv_2103_05466.erratum_lemma3_1_atomless_counterexample` (`ErrataDimensions.lean`), which constructs the atomless Borel probability measure `Papers.arxiv_2103_05466.superpolyDecayMeasure` with $\mathrm{supp}(\mu_0) = \mathrm{supp}(\nu_0) = [-1/2, 1/2]$ and proves $\mathcal{H}_\xi^{-e_0, t}([-1/2, 1/2]) = \top$ for every $t \in \mathbb{R}$. Repaired for $q \ge 0$ in `Papers.arxiv_2103_05466.nonempty_mixedHausdorffMeasure_lt_top_of_nonneg` and under local polynomial lower bounds in `Papers.arxiv_2103_05466.nonempty_mixedHausdorffMeasure_lt_top_of_local_lower_bound` (`Dimensions.lean`), with all downstream sections formalized under the repaired hypotheses.
-- **Theorem 3.2 item c (`main.tex:370`, proof `378-432`, `arXiv:2103.05466v1`)** — disproved by `Papers.arxiv_2103_05466.erratum_theorem3_2c_prop3_2_split_support_counterexample` (`ErrataConvexityAndFormalism.lean`), which constructs Ahlfors $1$-regular probability measures on $[-1/2, 1/2]$ and $[-1/2, 1/2] \cup [2, 3]$ refuting finite convexity of $B_\xi(S_\xi, \cdot)$ and $\Lambda_\xi(S_\xi, \cdot)$ across mixed-sign exponents (relying on standard `[0, +∞]` / `ℝ≥0∞` weight conventions, where $0^t = +\infty$ for $t < 0$ and `0 * ∞ = 0`, as detailed in `## Formalization Notes` §2). Repaired on $E \subseteq \mathrm{commonSupport}(\mu, \nu)$ in `Papers.arxiv_2103_05466.mixedPackingPreDim_convex_le`, `Papers.arxiv_2103_05466.mixedPackingDim_convex_le`, `Papers.arxiv_2103_05466.convexOn_mixedPackingPreDim_toReal`, and `Papers.arxiv_2103_05466.convexOn_mixedPackingDim_toReal` (`Dimensions.lean`), and on $E \subseteq \mathrm{supp}(\nu)$ for $p, q \ge 0$ in `Papers.arxiv_2103_05466.mixedPackingDim_convex_le_of_nonneg` (`ConvexityAndBounds.lean`), with all downstream sections formalized under the repaired hypotheses.
-- **Theorem 3.3 item 1 (`main.tex:468-473`, `arXiv:2103.05466v1`)** — disproved by `Papers.arxiv_2103_05466.erratum_theorem3_3_item1_counterexample` (`ErrataDimensions.lean`), which proves that for $k = 2, d = 1$, $\mu_1 = \mu_2 = \nu_0 = \lambda^1|_{[-1/2, 1/2]}$, and $q = (4/5, 4/5)$ ($q_j < 1$ for all $j$), $b_\xi(q) = B_\xi(q) = \Lambda_\xi(q) = -3/5 < 0$. Repaired for $q \le a e_i$ ($a \le 1$) in `Papers.arxiv_2103_05466.zero_le_mixedHausdorffDim_of_le_single` and for $q \le 0$ (arbitrary $k$) in `Papers.arxiv_2103_05466.zero_le_mixedHausdorffDim_of_nonpos` (`Dimensions.lean`).
-- **Proposition 3.2 (`main.tex:548-635`, `arXiv:2103.05466v1`)** — disproved by `Papers.arxiv_2103_05466.erratum_theorem3_2c_prop3_2_split_support_counterexample` (refuting mixed-sign pseudo-convexity on $S_\xi \not\subseteq \mathrm{commonSupport}(\mu, \nu)$ for Ahlfors $1$-regular measures under standard `[0, +∞]` / `ℝ≥0∞` weight conventions, where `0 * ∞ = 0`, as detailed in `## Formalization Notes` §2 and §4) and `Papers.arxiv_2103_05466.erratum_prop3_2_union_em_counterexample` (`ErrataConvexityAndFormalism.lean`, proving that `superpolyDecayMeasure` violates `Papers.arxiv_2103_05466.IsDoublingOn` on $\{0\} \subseteq \mathrm{commonSupport}(\mu, \nu_0)$ and $0 \notin \bigcup_{m \ge 1} E_m$). Repaired on $E \subseteq \mathrm{commonSupport}(\mu, \nu)$ with local doubling of $\mu_j$ for $(ap + (1 - a)q)_j > 0$ in `Papers.arxiv_2103_05466.mixedHausdorffDim_convex_le` (plus `_ereal`, `_add`, `_toReal`), and on $E \subseteq \mathrm{supp}(\nu)$ for $p, q \ge 0$ in `Papers.arxiv_2103_05466.mixedHausdorffDim_convex_le_of_nonneg` (`ConvexityAndBounds.lean`), with all downstream sections formalized under the repaired hypotheses.
-- **Theorems 3.4 and 3.5 item 3 (`main.tex:636-684`, `arXiv:2103.05466v1`)** — disproved by `Papers.arxiv_2103_05466.counterexample_signRegime_ge_one_fin2` (`ConvexityAndBounds.lean`), `Papers.arxiv_2103_05466.erratum_theorem3_4_3_5_item3_counterexample` (`ErrataDimensions.lean`, showing $k = 2, q = (2, 2)$ gives $b_\xi(S_\xi, q) = B_\xi(S_\xi, q) = -3 < -1 = \frac{\beta}{\beta - 1}\dim_\nu(S_\xi)$), and `Papers.arxiv_2103_05466.erratum_theorem3_4_3_5_item3_proper_subset_fin1_counterexample` (`ErrataDimensions.lean`, showing $k = 1, q_0 = 2, E = \{0\} \subsetneq S_\xi$ gives $-2 < 0$). Repaired for $k = 1$, $q_0 \ge 1$, and $E = S_\xi$ in `Papers.arxiv_2103_05466.one_sub_mul_nuPackingDim_le_mixedHausdorffDim_fin1`, `Papers.arxiv_2103_05466.one_sub_mul_nuPackingDim_le_mixedPackingDim_fin1`, `Papers.arxiv_2103_05466.one_sub_mul_dim_le_mixedHausdorffDim_fin1`, and `Papers.arxiv_2103_05466.one_sub_mul_dim_le_mixedPackingDim_fin1` (`ConvexityAndBounds.lean`). Downstream results not formalized (depend on refuted Theorems 3.4 and 3.5 item 3): multi-coordinate ($k \ge 2$) upper-tail lower bounds with $\beta = \max_j (1 - 1/q_j)$ and proper-subset ($E \subsetneq S_\xi$) lower bounds in terms of $\dim_\nu(E)$ / $\mathrm{Dim}_\nu(E)$.
-- **Proposition 3.3 (`main.tex:686-728`, `arXiv:2103.05466v1`)** — disproved by `Papers.arxiv_2103_05466.erratum_prop3_3_counterexample` (`ErrataDimensions.lean`), which takes $k = 2, d = 1$, $\mu_1 = \lambda^1|_{[-1, 0]}$, $\mu_2 = \lambda^1|_{[0, 1]}$, $\nu = \frac{1}{2}\lambda^1|_{[-1, 1]}$ ($\alpha = 1$), $E = [-1, 1]$, and $q = (1/4, 1/4)$, proving $b_\xi(E, q) = -1/2 \le 0 < 1 - |q|$. Repaired under a common positive-density Borel subset $B \subseteq E$ on which all densities $g_j$ are uniformly positive in `Papers.arxiv_2103_05466.dim_div_one_sub_le_mixedHausdorffDim`, `Papers.arxiv_2103_05466.one_sub_div_le_mixedHausdorffDim` (plus `_of_ac` and `_of_pos_rnDeriv` variants), and automatically for $k = 1$ in `Papers.arxiv_2103_05466.dim_div_one_sub_le_mixedHausdorffDim_fin1` and `Papers.arxiv_2103_05466.one_sub_div_le_mixedHausdorffDim_fin1` (`DensityBounds.lean`).
-- **Proposition 4.1 items 6 & 8 (`main.tex:836-847`, `arXiv:2103.05466v1`)** — disproved by `Papers.arxiv_2103_05466.erratum_prop4_1_items6_8_counterexample` (`ErrataSpectrumAndProjections.lean`), which takes $k = 1, d = 1, \mu_1 = \nu_0, \gamma = q = e_0/2, t = 0, \delta = 1/10$, and $A = \mathrm{supp}(\nu_0)$, proving $A \subseteq \underline{K}_\gamma$ and $\overline{\mathcal{K}}^\gamma = \emptyset$ while $\mathcal{H}_\xi^{q,t}(A) = \mathcal{P}_\xi^{q,t}(A) = \top$ and the right-hand gauge measures of $\overline{\mathcal{K}}^\gamma$ equal $0$. Repaired with $A$ (or $\underline{K}_\gamma$) on the right-hand side in `Papers.arxiv_2103_05466.mixedHausdorffMeasure_le_nu_of_subset_lowerLevelGe` and `Papers.arxiv_2103_05466.mixedPackingMeasure_le_nu_of_subset_lowerLevelGe` (`SpectrumBounds.lean`).
-- **Theorem 4.1 (`main.tex:1023-1042`, `arXiv:2103.05466v1`)** — disproved by `Papers.arxiv_2103_05466.erratum_theorem4_1_counterexample` (`ErrataSpectrumAndProjections.lean`), which takes $k = 1, d = 1$, $\mu_1 = \nu_0$, and $\gamma = e_0$, proving $\underline{a}_\xi = \overline{a}_\xi = 1$ (so $\gamma \notin (1, 1) = \emptyset$), yet $\dim_\nu(K(e_0)) = \mathrm{Dim}_\nu(K(e_0)) = 1 > 0$. Repaired via global Legendre upper bounds for all $\gamma \in \mathbb{R}_+^k$ in `Papers.arxiv_2103_05466.nuHausdorffDim_relLevelSet_le_legendreConj`, `Papers.arxiv_2103_05466.nuPackingDim_relLevelSet_le_legendreConj`, `Papers.arxiv_2103_05466.nuHausdorffDim_relLevelSet_le_legendreConj_jointSupport`, and `Papers.arxiv_2103_05466.nuPackingDim_relLevelSet_le_legendreConj_jointSupport`, plus emptiness strictly outside the closed slope intervals in `Papers.arxiv_2103_05466.relLevelSet_eq_empty_of_outside_aBounds` and `Papers.arxiv_2103_05466.relLevelSet_eq_empty_of_outside_ABounds` (`SpectrumBounds.lean`).
-- **Theorem 5.1 (`main.tex:1079-1085`, `arXiv:2103.05466v1`)** — disproved by `Papers.arxiv_2103_05466.erratum_theorem5_1_counterexample` (`ErrataConvexityAndFormalism.lean`), which constructs Ahlfors $1$-regular compactly supported measures $\nu_0 = \lambda^1|_{[-1/2, 1/2]}$ and $\mu_0 = \lambda^1|_{[2, 3]}$ satisfying $(H_1)$ and differentiability at $q = (1/2)$ with $B_\xi(q) = 0, -\nabla B_\xi(q) = 0$, and $B_\xi^*(0) = 0$, yet $E_\xi(0) = \emptyset$ and $\dim_{\nu_0}(E_\xi(0)) = \mathrm{Dim}_{\nu_0}(E_\xi(0)) = \bot \ne 0$. Repaired under $S_\mu \subseteq S_\nu$ in `Papers.arxiv_2103_05466.mixedMultifractalFormalism_of_subset_support` (alongside `Papers.arxiv_2103_05466.mixedMultifractalFormalism` and `Papers.arxiv_2103_05466.mixedMultifractalFormalism_of_eq_support` in `Formalism.lean`).
-- **Theorem 5.2 (`main.tex:1119-1155`, `arXiv:2103.05466v1`)** — disproved by `Papers.arxiv_2103_05466.erratum_theorem5_2_vacuous_hypotheses` (`ErrataSpectrumAndProjections.lean`), `Papers.arxiv_2103_05466.one_le_mixedPackingDim_of_nonpos` (`ProjectionFormalism.lean`), and `Papers.arxiv_2103_05466.not_mixedPackingDim_lt_one_of_nonpos` (`ProjectionFormalism.lean`), which prove $1 \le B_\xi(q)$ and $\neg(B_\xi(q) < 1)$ for all $q \le 0$, together with `Papers.arxiv_2103_05466.erratum_theorem5_2_projection_counterexample` (`ErrataSpectrumAndProjections.lean`), which constructs an Ahlfors $1$-regular planar line measure $\nu$ on $[-1/2, 1/2] \times \{0\} \subset \mathbb{R}^2$ satisfying $(H_1)$–$(H_3)$ at $q = (1/2)$ whose vertical orthogonal projection collapses to $\delta_0$ with $E_{\xi_P}(-\nabla B_\xi(q)) = \emptyset$. Repaired for bi-Lipschitz orthogonal projections $P \in G_{d, m}$ on $S_\xi$ (under `IsDoublingMeasure ν`, $S_\mu \subseteq S_\nu$, local finiteness of $B_\xi$, and projected gauge $\nu_P$ on the first two level sets) in `Papers.arxiv_2103_05466.mixedMultifractalFormalism_proj_of_bilipschitz` (`ProjectionFormalism.lean`), and additionally via $B_{\xi_P}^*(\alpha)$ in `Papers.arxiv_2103_05466.mixedMultifractalFormalism_proj_eq_legendre_proj` when all $\mu_j$ are doubling with $(\mu_j).\mathrm{support} = \nu.\mathrm{support}$. Theorem 5.2 is the final theorem of Section 5.2 (zero downstream theorems depend on Theorem 5.2); the simultaneous $q \le 0$ and $B_\xi(q) < 1$ hypothesis regime, arbitrary non-bi-Lipschitz orthogonal projections $V \in G_{d, m}$, and evaluating the projected level set $E_{\xi_V}$ under the unprojected measure $\nu$ in the first two equalities are refuted in full generality (as summarized in the overview above and Fidelity Table below).
+standard Lean axioms (detailed in `## Formalization Notes`) and a repaired theorem under sharp
+hypotheses where applicable. The multi-coordinate ($k \ge 2$) and proper-subset
+($E \subsetneq S_\xi$) upper-tail lower bounds in Theorems 3.4–3.5 item 3 and the unsatisfiable
+$q \le 0$ / unconditioned Grassmannian projection cases in Theorem 5.2 are refuted in full
+generality and omitted in their literal form.
 
 ---
 
@@ -175,7 +158,8 @@ an explicit counterexample formalized in Lean 4 on genuine Borel probability mea
   `Papers.arxiv_2103_05466.nonempty_mixedHausdorffMeasure_lt_top_of_local_lower_bound` (and its
   specialization `Papers.arxiv_2103_05466.nonempty_mixedHausdorffMeasure_lt_top_of_isAhlforsMeasure`
   for Ahlfors measures on `commonSupport μ ν`) restores finiteness under a local polynomial lower
-  bound $\mu_j(B(x, r)) \ge c_j r^{\beta_j}$ along $E$.
+  bound $\mu_j(B(x, r)) \ge c_j r^{\beta_j}$ along $E$, with all downstream sections formalized
+  under the repaired hypotheses.
 
 ### 2. Off-Common-Support Convexity of Mixed Packing Dimensions (Theorem 3.2 item c)
 
@@ -209,7 +193,8 @@ an explicit counterexample formalized in Lean 4 on genuine Borel probability mea
   `Papers.arxiv_2103_05466.convexOn_mixedPackingDim_toReal` establish convexity on
   $E \subseteq \mathrm{commonSupport}(\mu, \nu)$, while
   `Papers.arxiv_2103_05466.mixedPackingDim_convex_le_of_nonneg` proves convexity on
-  $E \subseteq \mathrm{supp}(\nu)$ whenever $p, q \ge 0$.
+  $E \subseteq \mathrm{supp}(\nu)$ whenever $p, q \ge 0$, with all downstream sections formalized
+  under the repaired hypotheses.
 
 ### 3. Nonnegativity of Mixed Dimensions for $q_j < 1$ When $k \ge 2$ (Theorem 3.3 item 1)
 
@@ -258,16 +243,18 @@ an explicit counterexample formalized in Lean 4 on genuine Borel probability mea
   - `Papers.arxiv_2103_05466.erratum_prop3_2_union_em_counterexample` proves that
     `superpolyDecayMeasure` and $\nu_0 = \lambda^1|_{[-1/2, 1/2]}$ satisfy
     $0 \in \mathrm{commonSupport}(\mu, \nu_0)$, yet
-    `¬ IsDoublingOn superpolyDecayMeasure {0}` and $0 \notin \bigcup_{m \ge 1} E_m$.
+    `¬ Papers.arxiv_2103_05466.IsDoublingOn superpolyDecayMeasure {0}` and
+    $0 \notin \bigcup_{m \ge 1} E_m$.
 - **Repaired formulations (`ConvexityAndBounds.lean`)**:
   `Papers.arxiv_2103_05466.mixedHausdorffDim_convex_le` (plus `_ereal`, `_add`, `_toReal`)
   proves pseudo-convexity on $E \subseteq \mathrm{commonSupport}(\mu, \nu)$ assuming
-  `IsDoublingOn (μ j) E` only for indices with $0 < (ap + (1 - a)q)_j$;
+  `Papers.arxiv_2103_05466.IsDoublingOn (μ j) E` only for indices with $0 < (ap + (1 - a)q)_j$;
   `Papers.arxiv_2103_05466.mixedHausdorffDim_convex_le_of_nonneg` proves it on
-  $E \subseteq \mathrm{supp}(\nu)$ for $p, q \ge 0$. Theorem 3.4 item 1
+  $E \subseteq \mathrm{supp}(\nu)$ for $p, q \ge 0$, with all downstream sections formalized under
+  the repaired hypotheses. Theorem 3.4 item 1
   (`Papers.arxiv_2103_05466.mul_nuHausdorffDim_le_mixedHausdorffDim_of_nonpos`), Theorem 3.4
   item 2 (`Papers.arxiv_2103_05466.mixedHausdorffDim_le_mul_nuHausdorffDim_of_mem_Icc`, with
-  `IsDoublingOn (μ j) E`), and Theorem 3.5 items 1–2
+  `Papers.arxiv_2103_05466.IsDoublingOn (μ j) E`), and Theorem 3.5 items 1–2
   (`Papers.arxiv_2103_05466.mul_nuPackingDim_le_mixedPackingDim_of_nonpos`,
   `Papers.arxiv_2103_05466.mixedPackingDim_le_mul_nuPackingDim_of_mem_Icc`) hold on arbitrary
   subsets $E \subseteq \mathrm{supp}(\nu)$.
@@ -297,15 +284,17 @@ an explicit counterexample formalized in Lean 4 on genuine Borel probability mea
     $\dim_{\nu_0}(E) = \mathrm{Dim}_{\nu_0}(E) = 0$ while $b_\xi(E, q) = B_\xi(E, q) = -2 < 0$.
 - **Repaired formulation (`ConvexityAndBounds.lean`)**:
   `Papers.arxiv_2103_05466.one_sub_mul_nuPackingDim_le_mixedHausdorffDim_fin1` (assuming
-  local doubling `IsDoublingOn` on `commonSupport μ₁ ν`) and
+  local doubling `Papers.arxiv_2103_05466.IsDoublingOn` on `commonSupport μ₁ ν`) and
   `Papers.arxiv_2103_05466.one_sub_mul_nuPackingDim_le_mixedPackingDim_fin1` (requiring zero
   doubling assumptions), together with ambient-dimension chains
   `Papers.arxiv_2103_05466.one_sub_mul_dim_le_mixedHausdorffDim_fin1` and
   `Papers.arxiv_2103_05466.one_sub_mul_dim_le_mixedPackingDim_fin1`, prove the sharp $k = 1$
   lower bounds $(1 - q_0)\,d \le (1 - q_0)\,\mathrm{Dim}_\nu(S_\xi) \le b_\xi(S_\xi, q)$ and
   $(1 - q_0)\,d \le (1 - q_0)\,\mathrm{Dim}_\nu(S_\xi) \le B_\xi(S_\xi, q)$ for $q_0 \ge 1$ (with
-  $q_0 = 1$ also covered by `mixedHausdorffDim_basisVec` and `mixedPackingDim_basisVec`). The
-  multi-coordinate ($k \ge 2$) and proper-subset ($E \subsetneq S_\xi$) forms are omitted.
+  $q_0 = 1$ also covered by `mixedHausdorffDim_basisVec` and `mixedPackingDim_basisVec`).
+  Downstream results not formalized (depend on Theorems 3.4 and 3.5 item 3): multi-coordinate
+  ($k \ge 2$) upper-tail lower bounds with $\beta = \max_j (1 - 1/q_j)$ and proper-subset
+  ($E \subsetneq S_\xi$) lower bounds in terms of $\dim_\nu(E)$ / $\mathrm{Dim}_\nu(E)$.
 
 ### 6. Lebesgue Density Lower Bound on Split Supports (Proposition 3.3)
 
@@ -331,12 +320,12 @@ an explicit counterexample formalized in Lean 4 on genuine Borel probability mea
   `Papers.arxiv_2103_05466.one_sub_div_le_mixedHausdorffDim`, and
   `Papers.arxiv_2103_05466.dim_div_one_sub_le_mixedHausdorffDim_fin1` /
   `Papers.arxiv_2103_05466.one_sub_div_le_mixedHausdorffDim_fin1` for $k = 1$, plus `_of_ac`
-  Radon–Nikodym wrappers) proves $\frac{d(1 - |q|)}{\alpha} \le b_\xi(E, q)$ (and hence
-  $\frac{1 - |q|}{\alpha} \le b_\xi(E, q)$ for $d \ge 1$) for arbitrary $q \in \mathbb{R}^k$ with
-  $|q| \le 1$ (no coordinatewise nonnegativity or `commonSupport` restriction needed) whenever
-  $E \subseteq S_\mu \subseteq S_\nu$ contains a Borel subset $B$ of positive Lebesgue measure on
-  which all densities $g_j$ are uniformly positive (automatically true for $k = 1$ whenever
-  $\mu_1(E) > 0$).
+  and `_of_pos_rnDeriv` Radon–Nikodym wrappers) proves $\frac{d(1 - |q|)}{\alpha} \le b_\xi(E, q)$
+  (and hence $\frac{1 - |q|}{\alpha} \le b_\xi(E, q)$ for $d \ge 1$) for arbitrary
+  $q \in \mathbb{R}^k$ with $|q| \le 1$ (no coordinatewise nonnegativity or `commonSupport`
+  restriction needed) whenever $E \subseteq S_\mu \subseteq S_\nu$ contains a Borel subset $B$ of
+  positive Lebesgue measure on which all densities $g_j$ are uniformly positive (automatically true
+  for $k = 1$ whenever $\mu_1(E) > 0$).
 
 ### 7. Right-Hand Side Level Sets in Measure-Comparison Inequalities (Proposition 4.1 items 6 & 8)
 
@@ -392,9 +381,9 @@ an explicit counterexample formalized in Lean 4 on genuine Borel probability mea
 - **Repaired formulation (`SpectrumBounds.lean`)**:
   `Papers.arxiv_2103_05466.nuHausdorffDim_relLevelSet_le_legendreConj` and
   `Papers.arxiv_2103_05466.nuPackingDim_relLevelSet_le_legendreConj` (plus
-  `nuHausdorffDim_relLevelSet_le_legendreConj_jointSupport` and
-  `nuPackingDim_relLevelSet_le_legendreConj_jointSupport`) establish the general Legendre upper
-  bounds $\dim_\nu(K(\gamma)) \le b_\xi^*(\gamma)$ and
+  `Papers.arxiv_2103_05466.nuHausdorffDim_relLevelSet_le_legendreConj_jointSupport` and
+  `Papers.arxiv_2103_05466.nuPackingDim_relLevelSet_le_legendreConj_jointSupport`) establish the
+  general Legendre upper bounds $\dim_\nu(K(\gamma)) \le b_\xi^*(\gamma)$ and
   $\mathrm{Dim}_\nu(K(\gamma)) \le B_\xi^*(\gamma)$ for all $\gamma \in \mathbb{R}_+^k$, while
   `Papers.arxiv_2103_05466.relLevelSet_eq_empty_of_outside_aBounds` and
   `Papers.arxiv_2103_05466.relLevelSet_eq_empty_of_outside_ABounds` prove $K(\gamma) = \emptyset$
@@ -478,7 +467,12 @@ an explicit counterexample formalized in Lean 4 on genuine Borel probability mea
   Grassmannian almost-everywhere projection theorems
   `Papers.arxiv_2103_05466.ae_projMeasure_ball_le_of_grassmannianMeasure`,
   `Papers.arxiv_2103_05466.ae_proj_apply_ne_zero_of_ne_zero`, and
-  `Papers.arxiv_2103_05466.ae_injOn_of_countable_grassmannianMeasure`.
+  `Papers.arxiv_2103_05466.ae_injOn_of_countable_grassmannianMeasure`. Theorem 5.2 is the final
+  theorem of Section 5.2 (zero downstream theorems depend on Theorem 5.2); the simultaneous
+  $q \le 0$ and $B_\xi(q) < 1$ hypothesis regime, arbitrary non-bi-Lipschitz orthogonal projections
+  $V \in G_{d, m}$, and evaluating the projected level set $E_{\xi_V}$ under the unprojected
+  measure $\nu$ in the first two equalities are omitted in their literal form (as summarized in the
+  overview above and Fidelity Table below).
 
 ---
 

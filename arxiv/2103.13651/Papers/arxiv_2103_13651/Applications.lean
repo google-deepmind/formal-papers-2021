@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Natasa Krejic, Natasa Krklec Jerinkic, Tijana Ostojic, "An inexact restoration-nonsmooth algorithm
 with variable accuracy for stochastic nonsmooth convex optimization problems in machine learning
-and stochastic linear complementarity problems", arXiv:2103.13651 (v3),
+and stochastic linear complementarity problems", arXiv:2103.13651 (v6),
 https://arxiv.org/abs/2103.13651. Original paper copyright (c) 2022 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -18,76 +18,76 @@ import Mathlib.Analysis.Convex.Strong
 # Problem Models and Intended-Domain Non-Vacuity for IR-NS
 
 Formalizes the two mathematical problem families studied in Section 4 (`Numerical experiments`)
-of Krejic, Krklec Jerinkic, and Ostojic (`arXiv:2103.13651v3`) and proves joint non-vacuity of
+of Krejic, Krklec Jerinkic, and Ostojic (`arXiv:2103.13651v6`) and proves joint non-vacuity of
 all main theorem hypotheses on a non-degenerate two-dimensional instance:
 
-1. **$L_2$-regularized binary hinge loss (`Papers.«arxiv-2103.13651».hingeLossSample`,
-   `Papers.«arxiv-2103.13651».hingeLossObjective`)**: establishes nonnegativity,
+1. **$L_2$-regularized binary hinge loss (`Papers.arxiv_2103_13651.hingeLossSample`,
+   `Papers.arxiv_2103_13651.hingeLossObjective`)**: establishes nonnegativity,
    `λ`-strong convexity, lower boundedness, sublevel compactness (`Assumption A1` and
    `Assumption A4`), and realization as a `StochasticOptProblem` under the uniform empirical
    measure on `Fin Nmax`.
 2. **Expected Residual Minimization (ERM) for Stochastic Linear Complementarity Problems
-   (`Papers.«arxiv-2103.13651».ncpMin`, `Papers.«arxiv-2103.13651».slcpErmSample`,
-   `Papers.«arxiv-2103.13651».slcpErmObjective`)**: establishes exact equivalence between
+   (`Papers.arxiv_2103_13651.ncpMin`, `Papers.arxiv_2103_13651.slcpErmSample`,
+   `Papers.arxiv_2103_13651.slcpErmObjective`)**: establishes exact equivalence between
    vanishing of the `min`-NCP residual and linear complementarity (`x ≥ 0`, `M x + q ≥ 0`,
    `xᵀ (M x + q) = 0`), continuity (`Assumption A1`), nonnegativity, and almost-sure SLCP
    equivalence.
 3. **Section 4 variable sample size restoration and trial lower-bound rules
-   (`Papers.«arxiv-2103.13651».fsRestorationSize`, `Papers.«arxiv-2103.13651».ermRestorationSize`,
-   `Papers.«arxiv-2103.13651».fsTrialSampleSize`,
-   `Papers.«arxiv-2103.13651».ermTrialSampleSize`)**: verifies the Step S1 restoration
+   (`Papers.arxiv_2103_13651.fsRestorationSize`, `Papers.arxiv_2103_13651.ermRestorationSize`,
+   `Papers.arxiv_2103_13651.fsTrialSampleSize`,
+   `Papers.arxiv_2103_13651.ermTrialSampleSize`)**: verifies the Step S1 restoration
    contraction inequalities and exact equivalence between the Step S3 trial sample size lower
-   bounds and the linearized merit-function decrease condition `\eqref{S3NK}`.
+   bounds and the linearized merit-function decrease condition (eq. (2.4)).
 4. **Joint intended-domain non-vacuity
-   (`Papers.«arxiv-2103.13651».exists_joint_nondegenerate_irns_instance`)**:
+   (`Papers.arxiv_2103_13651.exists_joint_nondegenerate_irns_instance`)**:
    constructs a genuine non-degenerate two-dimensional `L_2`-regularized hinge-loss
    `StochasticOptProblem` with non-zero initial point `x₀ ≠ x^*` and a valid `IR-NS` trajectory
    satisfying all assumptions of Lemma 2.1–2.3, Lemma 3.1, Theorems 3.1–3.4, and Corollary 3.1.
 
 ## Main declarations
 
-* `Papers.«arxiv-2103.13651».hingeLossSample` (`_def`, `_apply`, `_nonneg`, `_strongConvexOn`),
-  `Papers.«arxiv-2103.13651».hingeLossObjective` (`_def`, `_apply`, `_strongConvexOn`,
+* `Papers.arxiv_2103_13651.hingeLossSample` (`_def`, `_apply`, `_nonneg`, `_strongConvexOn`),
+  `Papers.arxiv_2103_13651.hingeLossObjective` (`_def`, `_apply`, `_strongConvexOn`,
   `_bddBelow`, `_isCompact_sublevel`, `_eq_prob_objective`).
-* `Papers.«arxiv-2103.13651».ncpMin` (`_def`, `_apply`, `_eq_zero_iff`),
-  `Papers.«arxiv-2103.13651».slcpErmSample` (`_def`, `_apply`, `_nonneg`, `_eq_zero_iff`),
-  `Papers.«arxiv-2103.13651».continuous_slcpErmSample`,
-  `Papers.«arxiv-2103.13651».slcpErmObjective` (`_def`, `_apply`, `_nonneg`, `_eq_zero_iff_ae`).
-* `Papers.«arxiv-2103.13651».fsRestorationSize` (`_def`, `_apply`, `_spec`),
-  `Papers.«arxiv-2103.13651».ermRestorationSize` (`_def`, `_apply`, `_spec`),
-  `Papers.«arxiv-2103.13651».fsTrialSampleSize` (`_def`, `_apply`, `_le_iff`),
-  `Papers.«arxiv-2103.13651».ermTrialSampleSize` (`_def`, `_apply`, `_le_iff`).
-* `Papers.«arxiv-2103.13651».exists_joint_nondegenerate_irns_instance`.
+* `Papers.arxiv_2103_13651.ncpMin` (`_def`, `_apply`, `_eq_zero_iff`),
+  `Papers.arxiv_2103_13651.slcpErmSample` (`_def`, `_apply`, `_nonneg`, `_eq_zero_iff`),
+  `Papers.arxiv_2103_13651.continuous_slcpErmSample`,
+  `Papers.arxiv_2103_13651.slcpErmObjective` (`_def`, `_apply`, `_nonneg`, `_eq_zero_iff_ae`).
+* `Papers.arxiv_2103_13651.fsRestorationSize` (`_def`, `_apply`, `_spec`),
+  `Papers.arxiv_2103_13651.ermRestorationSize` (`_def`, `_apply`, `_spec`),
+  `Papers.arxiv_2103_13651.fsTrialSampleSize` (`_def`, `_apply`, `_le_iff`),
+  `Papers.arxiv_2103_13651.ermTrialSampleSize` (`_def`, `_apply`, `_le_iff`).
+* `Papers.arxiv_2103_13651.exists_joint_nondegenerate_irns_instance`.
 
 ## Source correspondence
 
-* `oktobar_NKNKJTO_clean.tex` (`arXiv:2103.13651v3`):
+* `oktobar_NKNKJTO_clean.tex` (`arXiv:2103.13651v6`):
   - Section 4 binary hinge loss (lines 485–488):
-    `Papers.«arxiv-2103.13651».hingeLossSample`,
-    `Papers.«arxiv-2103.13651».hingeLossObjective`,
-    `Papers.«arxiv-2103.13651».hingeLossObjective_strongConvexOn`,
-    `Papers.«arxiv-2103.13651».hingeLossObjective_isCompact_sublevel`,
-    `Papers.«arxiv-2103.13651».hingeLossObjective_eq_prob_objective`.
+    `Papers.arxiv_2103_13651.hingeLossSample`,
+    `Papers.arxiv_2103_13651.hingeLossObjective`,
+    `Papers.arxiv_2103_13651.hingeLossObjective_strongConvexOn`,
+    `Papers.arxiv_2103_13651.hingeLossObjective_isCompact_sublevel`,
+    `Papers.arxiv_2103_13651.hingeLossObjective_eq_prob_objective`.
   - Section 4 SLCP-ERM formulation (lines 509–528):
-    `Papers.«arxiv-2103.13651».ncpMin`,
-    `Papers.«arxiv-2103.13651».ncpMin_eq_zero_iff`,
-    `Papers.«arxiv-2103.13651».slcpErmSample`,
-    `Papers.«arxiv-2103.13651».continuous_slcpErmSample`,
-    `Papers.«arxiv-2103.13651».slcpErmSample_eq_zero_iff`,
-    `Papers.«arxiv-2103.13651».slcpErmObjective`,
-    `Papers.«arxiv-2103.13651».slcpErmObjective_eq_zero_iff_ae`.
+    `Papers.arxiv_2103_13651.ncpMin`,
+    `Papers.arxiv_2103_13651.ncpMin_eq_zero_iff`,
+    `Papers.arxiv_2103_13651.slcpErmSample`,
+    `Papers.arxiv_2103_13651.continuous_slcpErmSample`,
+    `Papers.arxiv_2103_13651.slcpErmSample_eq_zero_iff`,
+    `Papers.arxiv_2103_13651.slcpErmObjective`,
+    `Papers.arxiv_2103_13651.slcpErmObjective_eq_zero_iff_ae`.
   - Section 4 restoration sample sizes and trial lower bounds (lines 539–549):
-    `Papers.«arxiv-2103.13651».fsRestorationSize`,
-    `Papers.«arxiv-2103.13651».fsRestorationSize_spec`,
-    `Papers.«arxiv-2103.13651».ermRestorationSize`,
-    `Papers.«arxiv-2103.13651».ermRestorationSize_spec`,
-    `Papers.«arxiv-2103.13651».fsTrialSampleSize`,
-    `Papers.«arxiv-2103.13651».fsTrialSampleSize_le_iff`,
-    `Papers.«arxiv-2103.13651».ermTrialSampleSize`,
-    `Papers.«arxiv-2103.13651».ermTrialSampleSize_le_iff`.
+    `Papers.arxiv_2103_13651.fsRestorationSize`,
+    `Papers.arxiv_2103_13651.fsRestorationSize_spec`,
+    `Papers.arxiv_2103_13651.ermRestorationSize`,
+    `Papers.arxiv_2103_13651.ermRestorationSize_spec`,
+    `Papers.arxiv_2103_13651.fsTrialSampleSize`,
+    `Papers.arxiv_2103_13651.fsTrialSampleSize_le_iff`,
+    `Papers.arxiv_2103_13651.ermTrialSampleSize`,
+    `Papers.arxiv_2103_13651.ermTrialSampleSize_le_iff`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Matrix MeasureTheory Optimization Set Topology
 open scoped InnerProductSpace ProbabilityTheory
@@ -122,15 +122,15 @@ noncomputable def hingeLossSample {E : Type*} [NormedAddCommGroup E] [InnerProdu
     (lam : ℝ) (w : E) (z : ℝ) (x : E) : ℝ :=
   (lam / 2) * ‖x‖ ^ 2 + max 0 (1 - z * inner ℝ x w)
 
-/-- Definitional expansion of `Papers.«arxiv-2103.13651».hingeLossSample`. -/
+/-- Definitional expansion of `Papers.arxiv_2103_13651.hingeLossSample`. -/
 theorem hingeLossSample_def {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (lam : ℝ) (w : E) (z : ℝ) (x : E) :
-    hingeLossSample lam w z x = (lam / 2) * ‖x‖ ^ 2 + max 0 (1 - z * inner ℝ x w) := rfl
+    hingeLossSample lam w z x = (lam / 2) * ‖x‖ ^ 2 + max 0 (1 - z * inner ℝ x w) := by rfl
 
 @[simp, grind =]
 theorem hingeLossSample_apply {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (lam : ℝ) (w : E) (z : ℝ) (x : E) :
-    hingeLossSample lam w z x = (lam / 2) * ‖x‖ ^ 2 + max 0 (1 - z * inner ℝ x w) := rfl
+    hingeLossSample lam w z x = (lam / 2) * ‖x‖ ^ 2 + max 0 (1 - z * inner ℝ x w) := by rfl
 
 /-- Nonnegativity of `hingeLossSample` for `0 ≤ lam`. -/
 theorem hingeLossSample_nonneg {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -189,17 +189,18 @@ noncomputable def hingeLossObjective {E : Type*} [NormedAddCommGroup E] [InnerPr
     (lam : ℝ) (w : ℕ → E) (z : ℕ → ℝ) (Nmax : ℕ) (x : E) : ℝ :=
   saaObjective (fun u i ↦ hingeLossSample lam (w i) (z i) u) id Nmax x
 
-/-- Definitional expansion of `Papers.«arxiv-2103.13651».hingeLossObjective`. -/
+/-- Definitional expansion of `Papers.arxiv_2103_13651.hingeLossObjective`. -/
 theorem hingeLossObjective_def {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (lam : ℝ) (w : ℕ → E) (z : ℕ → ℝ) (Nmax : ℕ) (x : E) :
     hingeLossObjective lam w z Nmax x =
-      saaObjective (fun u i ↦ hingeLossSample lam (w i) (z i) u) id Nmax x := rfl
+      saaObjective (fun u i ↦ hingeLossSample lam (w i) (z i) u) id Nmax x := by rfl
 
 @[simp, grind =]
 theorem hingeLossObjective_apply {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (lam : ℝ) (w : ℕ → E) (z : ℕ → ℝ) (Nmax : ℕ) (x : E) :
     hingeLossObjective lam w z Nmax x =
-      (Nmax : ℝ)⁻¹ * ∑ i ∈ Finset.range Nmax, hingeLossSample lam (w i) (z i) x := rfl
+      (Nmax : ℝ)⁻¹ * ∑ i ∈ Finset.range Nmax, hingeLossSample lam (w i) (z i) x := by
+  rw [hingeLossObjective_def, saaObjective_apply]; rfl
 
 /-- `lam`-strong convexity of `hingeLossObjective` for `0 < Nmax`. -/
 theorem hingeLossObjective_strongConvexOn {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -317,11 +318,11 @@ section SlcpErm
 (Section 4, line 522). -/
 def ncpMin (a b : ℝ) : ℝ := min a b
 
-/-- Definitional expansion of `Papers.«arxiv-2103.13651».ncpMin`. -/
-theorem ncpMin_def (a b : ℝ) : ncpMin a b = min a b := rfl
+/-- Definitional expansion of `Papers.arxiv_2103_13651.ncpMin`. -/
+theorem ncpMin_def (a b : ℝ) : ncpMin a b = min a b := by rfl
 
 @[simp, grind =]
-theorem ncpMin_apply (a b : ℝ) : ncpMin a b = min a b := rfl
+theorem ncpMin_apply (a b : ℝ) : ncpMin a b = min a b := by rfl
 
 /-- Exact complementarity equivalence: `min a b = 0 ↔ 0 ≤ a ∧ 0 ≤ b ∧ a * b = 0`. -/
 theorem ncpMin_eq_zero_iff (a b : ℝ) : ncpMin a b = 0 ↔ 0 ≤ a ∧ 0 ≤ b ∧ a * b = 0 := by
@@ -345,13 +346,13 @@ theorem ncpMin_eq_zero_iff (a b : ℝ) : ncpMin a b = 0 ↔ 0 ≤ a ∧ 0 ≤ b 
 def slcpErmSample {ι : Type*} [Fintype ι] (M : Matrix ι ι ℝ) (q x : ι → ℝ) : ℝ :=
   ∑ l : ι, (ncpMin (x l) ((M *ᵥ x + q) l)) ^ 2
 
-/-- Definitional expansion of `Papers.«arxiv-2103.13651».slcpErmSample`. -/
+/-- Definitional expansion of `Papers.arxiv_2103_13651.slcpErmSample`. -/
 theorem slcpErmSample_def {ι : Type*} [Fintype ι] (M : Matrix ι ι ℝ) (q x : ι → ℝ) :
-    slcpErmSample M q x = ∑ l : ι, (ncpMin (x l) ((M *ᵥ x + q) l)) ^ 2 := rfl
+    slcpErmSample M q x = ∑ l : ι, (ncpMin (x l) ((M *ᵥ x + q) l)) ^ 2 := by rfl
 
 @[simp, grind =]
 theorem slcpErmSample_apply {ι : Type*} [Fintype ι] (M : Matrix ι ι ℝ) (q x : ι → ℝ) :
-    slcpErmSample M q x = ∑ l : ι, (ncpMin (x l) ((M *ᵥ x + q) l)) ^ 2 := rfl
+    slcpErmSample M q x = ∑ l : ι, (ncpMin (x l) ((M *ᵥ x + q) l)) ^ 2 := by rfl
 
 /-- Continuity of `slcpErmSample M q` on `ι → ℝ` (`Assumption A1`). -/
 theorem continuous_slcpErmSample {ι : Type*} [Fintype ι] (M : Matrix ι ι ℝ) (q : ι → ℝ) :
@@ -377,7 +378,7 @@ theorem continuous_slcpErmSample {ι : Type*} [Fintype ι] (M : Matrix ι ι ℝ
   have hterm : ∀ l : ι, Continuous fun x : ι → ℝ ↦ (ncpMin (x l) ((M *ᵥ x + q) l)) ^ 2 :=
     fun l ↦ ((continuous_apply l).min (hcoord l)).pow 2
   have hsum : slcpErmSample M q =
-      fun x : ι → ℝ ↦ ∑ l : ι, (ncpMin (x l) ((M *ᵥ x + q) l)) ^ 2 := rfl
+      fun x : ι → ℝ ↦ ∑ l : ι, (ncpMin (x l) ((M *ᵥ x + q) l)) ^ 2 := by rfl
   rw [hsum]
   exact hcont_sum Finset.univ (fun l x ↦ (ncpMin (x l) ((M *ᵥ x + q) l)) ^ 2)
     fun l _ ↦ hterm l
@@ -411,15 +412,15 @@ noncomputable def slcpErmObjective {ι Ξ : Type*} [Fintype ι] [MeasurableSpace
     (M : Ξ → Matrix ι ι ℝ) (q : Ξ → ι → ℝ) (P : Measure Ξ) (x : ι → ℝ) : ℝ :=
   ∫ a, slcpErmSample (M a) (q a) x ∂P
 
-/-- Definitional expansion of `Papers.«arxiv-2103.13651».slcpErmObjective`. -/
+/-- Definitional expansion of `Papers.arxiv_2103_13651.slcpErmObjective`. -/
 theorem slcpErmObjective_def {ι Ξ : Type*} [Fintype ι] [MeasurableSpace Ξ]
     (M : Ξ → Matrix ι ι ℝ) (q : Ξ → ι → ℝ) (P : Measure Ξ) (x : ι → ℝ) :
-    slcpErmObjective M q P x = ∫ a, slcpErmSample (M a) (q a) x ∂P := rfl
+    slcpErmObjective M q P x = ∫ a, slcpErmSample (M a) (q a) x ∂P := by rfl
 
 @[simp, grind =]
 theorem slcpErmObjective_apply {ι Ξ : Type*} [Fintype ι] [MeasurableSpace Ξ]
     (M : Ξ → Matrix ι ι ℝ) (q : Ξ → ι → ℝ) (P : Measure Ξ) (x : ι → ℝ) :
-    slcpErmObjective M q P x = ∫ a, slcpErmSample (M a) (q a) x ∂P := rfl
+    slcpErmObjective M q P x = ∫ a, slcpErmSample (M a) (q a) x ∂P := by rfl
 
 /-- Nonnegativity of `slcpErmObjective`. -/
 theorem slcpErmObjective_nonneg {ι Ξ : Type*} [Fintype ι] [MeasurableSpace Ξ]
@@ -451,15 +452,15 @@ section AlgorithmicSampleSizes
 noncomputable def fsRestorationSize (Nmax : ℕ) (r : ℝ) (Nk : ℕ) : ℕ :=
   min Nmax (Nat.ceil ((Nmax : ℝ) - r * ((Nmax : ℝ) - (Nk : ℝ))))
 
-/-- Definitional expansion of `Papers.«arxiv-2103.13651».fsRestorationSize`. -/
+/-- Definitional expansion of `Papers.arxiv_2103_13651.fsRestorationSize`. -/
 theorem fsRestorationSize_def (Nmax : ℕ) (r : ℝ) (Nk : ℕ) :
     fsRestorationSize Nmax r Nk =
-      min Nmax (Nat.ceil ((Nmax : ℝ) - r * ((Nmax : ℝ) - (Nk : ℝ)))) := rfl
+      min Nmax (Nat.ceil ((Nmax : ℝ) - r * ((Nmax : ℝ) - (Nk : ℝ)))) := by rfl
 
 @[simp, grind =]
 theorem fsRestorationSize_apply (Nmax : ℕ) (r : ℝ) (Nk : ℕ) :
     fsRestorationSize Nmax r Nk =
-      min Nmax (Nat.ceil ((Nmax : ℝ) - r * ((Nmax : ℝ) - (Nk : ℝ)))) := rfl
+      min Nmax (Nat.ceil ((Nmax : ℝ) - r * ((Nmax : ℝ) - (Nk : ℝ)))) := by rfl
 
 /-- Step S1 feasibility contraction for `fsRestorationSize` (Section 4, line 539). -/
 theorem fsRestorationSize_spec {Nmax Nk : ℕ} (hNmax : 0 < Nmax) (hNk : Nk ≤ Nmax)
@@ -500,13 +501,13 @@ theorem fsRestorationSize_spec {Nmax Nk : ℕ} (hNmax : 0 < Nmax) (hNk : Nk ≤ 
 noncomputable def ermRestorationSize (r : ℝ) (Nk : ℕ) : ℕ :=
   Nat.ceil ((Nk : ℝ) / r)
 
-/-- Definitional expansion of `Papers.«arxiv-2103.13651».ermRestorationSize`. -/
+/-- Definitional expansion of `Papers.arxiv_2103_13651.ermRestorationSize`. -/
 theorem ermRestorationSize_def (r : ℝ) (Nk : ℕ) :
-    ermRestorationSize r Nk = Nat.ceil ((Nk : ℝ) / r) := rfl
+    ermRestorationSize r Nk = Nat.ceil ((Nk : ℝ) / r) := by rfl
 
 @[simp, grind =]
 theorem ermRestorationSize_apply (r : ℝ) (Nk : ℕ) :
-    ermRestorationSize r Nk = Nat.ceil ((Nk : ℝ) / r) := rfl
+    ermRestorationSize r Nk = Nat.ceil ((Nk : ℝ) / r) := by rfl
 
 /-- Step S1 feasibility contraction for `ermRestorationSize` (Section 4, line 539). -/
 theorem ermRestorationSize_spec {Nk : ℕ} (hNk : 1 ≤ Nk) {r : ℝ} (hr : r ∈ Set.Ioo (0 : ℝ) 1) :
@@ -531,22 +532,22 @@ noncomputable def fsTrialSampleSize (Nmax Nk Ntilde : ℕ)
   (Nk : ℝ) + ((1 - r) / 2) * (((Ntilde : ℝ) - (Nk : ℝ)) / (1 - θnext)) -
     ((Nmax : ℝ) * (θnext / (1 - θnext))) * (γ * α * pPrevNormSq - fNtildeVal + fNkVal)
 
-/-- Definitional expansion of `Papers.«arxiv-2103.13651».fsTrialSampleSize`. -/
+/-- Definitional expansion of `Papers.arxiv_2103_13651.fsTrialSampleSize`. -/
 theorem fsTrialSampleSize_def (Nmax Nk Ntilde : ℕ)
     (r θnext γ α pPrevNormSq fNtildeVal fNkVal : ℝ) :
     fsTrialSampleSize Nmax Nk Ntilde r θnext γ α pPrevNormSq fNtildeVal fNkVal =
       (Nk : ℝ) + ((1 - r) / 2) * (((Ntilde : ℝ) - (Nk : ℝ)) / (1 - θnext)) -
-        ((Nmax : ℝ) * (θnext / (1 - θnext))) * (γ * α * pPrevNormSq - fNtildeVal + fNkVal) := rfl
+        ((Nmax : ℝ) * (θnext / (1 - θnext))) * (γ * α * pPrevNormSq - fNtildeVal + fNkVal) := by rfl
 
 @[simp, grind =]
 theorem fsTrialSampleSize_apply (Nmax Nk Ntilde : ℕ)
     (r θnext γ α pPrevNormSq fNtildeVal fNkVal : ℝ) :
     fsTrialSampleSize Nmax Nk Ntilde r θnext γ α pPrevNormSq fNtildeVal fNkVal =
       (Nk : ℝ) + ((1 - r) / 2) * (((Ntilde : ℝ) - (Nk : ℝ)) / (1 - θnext)) -
-        ((Nmax : ℝ) * (θnext / (1 - θnext))) * (γ * α * pPrevNormSq - fNtildeVal + fNkVal) := rfl
+        ((Nmax : ℝ) * (θnext / (1 - θnext))) * (γ * α * pPrevNormSq - fNtildeVal + fNkVal) := by rfl
 
 /-- Exact equivalence between `fsTrialSampleSize ≤ Nnext` and the linearized Step S3 merit
-decrease inequality `\eqref{S3NK}` for `h(N) = (Nmax - N) / Nmax`
+decrease inequality eq. (2.4) for `h(N) = (Nmax - N) / Nmax`
 (Section 4, lines 541–543, 549). -/
 theorem fsTrialSampleSize_le_iff {Nmax : ℕ} (hNmax : 0 < Nmax) (Nk Ntilde Nnext : ℕ)
     (r : ℝ) {θnext : ℝ} (hθ : θnext < 1) (γ α pPrevNormSq fNtildeVal fNkVal : ℝ) :
@@ -593,13 +594,13 @@ noncomputable def ermTrialSampleSize (Nk Ntilde : ℕ)
     (((1 - r) / 2) * (((Nk : ℝ) - (Ntilde : ℝ)) / ((Ntilde : ℝ) * (Nk : ℝ))) +
       (1 - θnext) / (Nk : ℝ) + θnext * (γ * α * pPrevNormSq - fNtildeVal + fNkVal))
 
-/-- Definitional expansion of `Papers.«arxiv-2103.13651».ermTrialSampleSize`. -/
+/-- Definitional expansion of `Papers.arxiv_2103_13651.ermTrialSampleSize`. -/
 theorem ermTrialSampleSize_def (Nk Ntilde : ℕ)
     (r θnext γ α pPrevNormSq fNtildeVal fNkVal : ℝ) :
     ermTrialSampleSize Nk Ntilde r θnext γ α pPrevNormSq fNtildeVal fNkVal =
       (1 - θnext) /
         (((1 - r) / 2) * (((Nk : ℝ) - (Ntilde : ℝ)) / ((Ntilde : ℝ) * (Nk : ℝ))) +
-          (1 - θnext) / (Nk : ℝ) + θnext * (γ * α * pPrevNormSq - fNtildeVal + fNkVal)) := rfl
+          (1 - θnext) / (Nk : ℝ) + θnext * (γ * α * pPrevNormSq - fNtildeVal + fNkVal)) := by rfl
 
 @[simp, grind =]
 theorem ermTrialSampleSize_apply (Nk Ntilde : ℕ)
@@ -607,10 +608,10 @@ theorem ermTrialSampleSize_apply (Nk Ntilde : ℕ)
     ermTrialSampleSize Nk Ntilde r θnext γ α pPrevNormSq fNtildeVal fNkVal =
       (1 - θnext) /
         (((1 - r) / 2) * (((Nk : ℝ) - (Ntilde : ℝ)) / ((Ntilde : ℝ) * (Nk : ℝ))) +
-          (1 - θnext) / (Nk : ℝ) + θnext * (γ * α * pPrevNormSq - fNtildeVal + fNkVal)) := rfl
+          (1 - θnext) / (Nk : ℝ) + θnext * (γ * α * pPrevNormSq - fNtildeVal + fNkVal)) := by rfl
 
 /-- Exact equivalence between `ermTrialSampleSize ≤ Nnext` and the linearized Step S3 merit
-decrease inequality `\eqref{S3NK}` for `h(N) = N⁻¹`
+decrease inequality eq. (2.4) for `h(N) = N⁻¹`
 (Section 4, lines 544–547, 549). -/
 theorem ermTrialSampleSize_le_iff {Nk Ntilde Nnext : ℕ}
     (hNk : 0 < Nk) (hNtilde : 0 < Ntilde) (hNnext : 0 < Nnext)
@@ -930,7 +931,7 @@ theorem exists_joint_nondegenerate_irns_instance :
           have hf0 : f (xSeq 0) = 7 / 4 := by rw [hf_at_xSeq 0]; norm_num
           simp only [↓reduceIte, hf0, hfItem0_x0]
           norm_num
-        · simp only [hk, ↓reduceIte, le_rfl, tsub_self, Nat.cast_zero, zero_div]
+        · simp only [hk, ↓reduceIte]
           norm_num,
       fun k ↦ by dsimp [run]; omega,
       fun _ ↦ ⟨by norm_num, by norm_num⟩,

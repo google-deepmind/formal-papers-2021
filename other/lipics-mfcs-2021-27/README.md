@@ -1,5 +1,7 @@
 # Fractional Homomorphism, Weisfeiler-Leman Invariance, and the Sherali-Adams Hierarchy for the Constraint Satisfaction Problem
 
+> This formalization is of the published version of the paper (DOI `10.4230/LIPIcs.MFCS.2021.27`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of all definitions, lemmas, claims, theorems, and corollaries from Silvia Butti and Víctor Dalmau's MFCS 2021 paper on fractional isomorphism, fractional homomorphism, $k$-dimensional Weisfeiler–Leman equivalence, and the Sherali–Adams linear programming hierarchy for finite-domain Constraint Satisfaction Problems (CSPs). Every result is proved unconditionally under standard Lean axioms with zero `sorry`s.
 
 ## Source & Attribution

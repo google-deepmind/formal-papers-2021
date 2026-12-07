@@ -34,7 +34,7 @@ This module establishes the generating-series identities of Section 3 (`genSerie
 
 ## Source correspondence
 
-Source file: `main_v3.tex` (`arXiv:2107.09149v3`):
+Source file: `main_v3.tex` (`arXiv:2107.09149v1`):
 - Section 3, `\label{P:Q_k1}` (p. 7, lines 472–485): `genSeriesLast_one`.
 - Section 3, Eq. (3.1), Eq. (3.2), `\label{P:3rd_summand}`, and the $Q_{k, m}$ shift recursion
   display on line 587 (pp. 7–9, lines 513–590): `firstSummandSeries`, `secondSummandSeries`,

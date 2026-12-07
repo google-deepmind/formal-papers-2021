@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammad Javad Latifi Jebelli, "Lattice
-   models and super telescoping formula", arXiv:2108.07770 (v1),
+   models and super telescoping formula", arXiv:2108.07770 (v2),
    https://arxiv.org/abs/2108.07770. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Order
 /-!
 # Binary Lattice Models, Ising Equivalence, and Riemann Zeta Partition Functions
 
-Formalizes Section 3 of `main.tex` (`arXiv:2108.07770v1`):
+Formalizes Section 3 of `main.tex` (`arXiv:2108.07770v2`):
 interaction rate $J_i(\beta)$, §3.1 Ising equivalence, §3.2 scalar model, §3.3 vectorial prime
 model and Theorem 3 (`thm:main`), and §3.3 Remark on random integer-valued functions.
 

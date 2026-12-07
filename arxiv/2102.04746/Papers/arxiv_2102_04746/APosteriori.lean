@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mats K. Brun, Elyes Ahmed, Jan Martin
    Nordbotten, Nils Christian Stenseth, "Modeling the process of speciation using a multi-scale
-   framework including error estimates", arXiv:2102.04746 (v1),
+   framework including error estimates", arXiv:2102.04746 (v2),
    https://arxiv.org/abs/2102.04746. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2102_04746.APosterioriEstimators
 Formalizes the six-term residual decomposition, local orthogonality–Poincaré estimate, and abstract
 guaranteed a posteriori energy-error upper bounds of Section 4.2 (Theorem 4.3) of Mats K. Brun,
 Elyes Ahmed, Jan Martin Nordbotten, and Nils Christian Stenseth, *Modeling the process of speciation
-using a multi-scale framework including error estimates* (`arXiv:2102.04746v1`), under standard
+using a multi-scale framework including error estimates* (`arXiv:2102.04746v2`), under standard
 Lean axioms. Estimator definitions live in `Papers/arxiv-2102.04746/APosterioriEstimators.lean`,
 and counterexamples to the literal Section 4.2 scaling and previous-step mismatch live in
 `Papers/arxiv-2102.04746/APosterioriErrata.lean`.

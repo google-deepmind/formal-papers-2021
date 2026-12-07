@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Xiang Zhang, Kai Wan, Hua Sun, Mingyue Ji, and Giuseppe Caire, "A New Design of Cache-aided
-Multiuser Private Information Retrieval with Uncoded Prefetching", arXiv:2102.01643 (v1),
+Multiuser Private Information Retrieval with Uncoded Prefetching", arXiv:2102.01643 (v2),
 https://arxiv.org/abs/2102.01643. Original paper copyright (c) 2021 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2102_01643.MemorySharing
 # Optimality Regimes and Order-Optimality Corollaries for Cache-Aided MuPIR
 
 Formalization of the order-optimality and exact-optimality corollaries in Section III of Zhang,
-Wan, Sun, Ji, and Caire (`arXiv:2102.01643v1`), proved under standard Lean axioms by combining
+Wan, Sun, Ji, and Caire (`arXiv:2102.01643v2`), proved under standard Lean axioms by combining
 the lower convex envelope load curve `proposedLoadCurve`, achievability (`MemorySharing`), and
 the first-principles information-theoretic converses (`Converses`):
 
@@ -46,7 +46,7 @@ the first-principles information-theoretic converses (`Converses`):
 
 ## Source correspondence
 
-Corresponds to `Uncoded_MuPIR_ISIT_arXIV_v1.tex` (`arXiv:2102.01643v1`), Section III:
+Corresponds to `Uncoded_MuPIR_ISIT_arXIV_v1.tex` (`arXiv:2102.01643v2`), Section III:
 - `` (order optimality): `corollary_factor_eight_optimal`,
   `corollary_factor_two_optimal`.
 - ``: `cornerMemory_one_eq`,

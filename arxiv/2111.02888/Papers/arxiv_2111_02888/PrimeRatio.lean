@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yasushi Ieno, "Other special cases of a
-   square problem", arXiv:2111.02888 (v1), https://arxiv.org/abs/2111.02888. Original paper
+   square problem", arXiv:2111.02888 (v2), https://arxiv.org/abs/2111.02888. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Positivity
 # Prime Side-to-Margin Ratio Impossibility (Lemma 3)
 
 This module formalizes **Lemma 3** (`square_problem_02.tex:79–82, 258`) of Yasushi Ieno,
-*Other special cases of a square problem* (`arXiv:2111.02888v1`):
+*Other special cases of a square problem* (`arXiv:2111.02888v2`):
 
 If the side-length $z$ of a square with integer side-width is $n$ times the distance from
 $P(x, y)$ to one side of the square where $n$ and $n^2 + 4$ are prime, no point has four integer

@@ -31,15 +31,15 @@ uniqueness of circuit–hyperplane relaxation of $AG(3, 2)$ up to matroid isomor
 ## Source correspondence
 
 In `Independent_hyperplanes_in_oriented_paving_matroids.tex`,
-Section 2 (`\label{sec:application}`) and Figure 3 (`\label{fig:AG32}`):
+Section 2 and Figure 3:
 
 - Cube coordinates and affine binary matroid: `ag32CubeVec`, `ag32CubeVecInv`, `ag32CubeMatroid`,
   `ag32CubeMatroid_rank`, `ag32CubeMatroid_isPaving`, `ag32CubeMatroid_simple`,
   `ag32CubeMatroid_isCircuitHyperplane_iff`.
 - Relaxed and twisted planes: `ag32RelaxedPlane`, `ag32TwistedPlane`, `ag32CubePrimeMatroid`,
   `ag32CubePrimeMatroid_rank`.
-- Canonical bridges and uniqueness of relaxation: `ag32CubeMatroid_iso_ag32Matroid`,
-  `ag32CubePrimeMatroid_iso_ag32PrimeMatroid`, `ag32CubeMatroid_relax_isIso_ag32PrimeMatroid`,
+- Canonical bridges and uniqueness of relaxation: `ag32CubeMatroidIsoAg32Matroid`,
+  `ag32CubePrimeMatroidIsoAg32PrimeMatroid`, `ag32CubeMatroid_relax_isIso_ag32PrimeMatroid`,
   `ag32Matroid_relax_isIso_ag32PrimeMatroid`.
 -/
 
@@ -514,18 +514,18 @@ private lemma ag32CubeMatroid_mapEquiv_eq :
 
 /-- Explicit matroid isomorphism between Figure 3's `ag32CubeMatroid` on `Fin 8` and the canonical
 `Matroid.ag32Matroid` on `Fin 4 ⊕ Fin 4`. -/
-noncomputable def ag32CubeMatroid_iso_ag32Matroid : ag32CubeMatroid.Iso Matroid.ag32Matroid :=
+noncomputable def ag32CubeMatroidIsoAg32Matroid : ag32CubeMatroid.Iso Matroid.ag32Matroid :=
   Matroid.Iso.ofEquiv ag32CubeMatroid_mapEquiv_eq
 
 /-- `ag32CubeMatroid` is isomorphic to `Matroid.ag32Matroid`. -/
 theorem ag32CubeMatroid_isIso_ag32Matroid : ag32CubeMatroid.IsIso Matroid.ag32Matroid :=
-  ⟨ag32CubeMatroid_iso_ag32Matroid⟩
+  ⟨ag32CubeMatroidIsoAg32Matroid⟩
 
 private lemma ag32CubeMatroid_iso_image_relaxedPlane :
-    ag32CubeMatroid_iso_ag32Matroid.image ag32RelaxedPlane =
+    ag32CubeMatroidIsoAg32Matroid.image ag32RelaxedPlane =
       Matroid.singleExchangeSet (0 : Fin 4) (0 : Fin 4) := by
   have hto : ∀ x : ag32CubeMatroid.E,
-      (ag32CubeMatroid_iso_ag32Matroid.toEquiv x : Fin 4 ⊕ Fin 4) =
+      (ag32CubeMatroidIsoAg32Matroid.toEquiv x : Fin 4 ⊕ Fin 4) =
         ag32CubeToCanonicalEquiv x.1 := fun _ ↦ rfl
   ext y
   rw [Matroid.Iso.image_def]
@@ -542,23 +542,23 @@ private lemma ag32CubeMatroid_iso_image_relaxedPlane :
       cases y with
       | inl i => fin_cases i <;> simp_all [a, ag32CubeToCanonicalEquiv]
       | inr j => fin_cases j <;> simp_all [a, ag32CubeToCanonicalEquiv]
-    refine ⟨ag32CubeMatroid_iso_ag32Matroid.toEquiv ⟨a, by simp⟩,
+    refine ⟨ag32CubeMatroidIsoAg32Matroid.toEquiv ⟨a, by simp⟩,
       ⟨⟨a, by simp⟩, haH, rfl⟩, ?_⟩
     rw [hto]
     exact ag32CubeToCanonicalEquiv.apply_symm_apply y
 
 /-- Explicit matroid isomorphism between Figure 3's `ag32CubePrimeMatroid` on `Fin 8` and the
 canonical `Matroid.ag32PrimeMatroid` on `Fin 4 ⊕ Fin 4`. -/
-noncomputable def ag32CubePrimeMatroid_iso_ag32PrimeMatroid :
+noncomputable def ag32CubePrimeMatroidIsoAg32PrimeMatroid :
     ag32CubePrimeMatroid.Iso Matroid.ag32PrimeMatroid := by
   rw [ag32CubePrimeMatroid_def, Matroid.ag32PrimeMatroid_def,
     ← ag32CubeMatroid_iso_image_relaxedPlane]
-  exact ag32CubeMatroid_iso_ag32Matroid.relax isCircuitHyperplane_ag32RelaxedPlane
+  exact ag32CubeMatroidIsoAg32Matroid.relax isCircuitHyperplane_ag32RelaxedPlane
 
 /-- `ag32CubePrimeMatroid` is isomorphic to `Matroid.ag32PrimeMatroid`. -/
 theorem ag32CubePrimeMatroid_isIso_ag32PrimeMatroid :
     ag32CubePrimeMatroid.IsIso Matroid.ag32PrimeMatroid :=
-  ⟨ag32CubePrimeMatroid_iso_ag32PrimeMatroid⟩
+  ⟨ag32CubePrimeMatroidIsoAg32PrimeMatroid⟩
 
 private lemma ag32CubeMatroid_automorphism_of_linearEquiv
     (L : (Fin 4 → ZMod 2) ≃ₗ[ZMod 2] (Fin 4 → ZMod 2))
@@ -767,7 +767,7 @@ of the canonical `Matroid.ag32Matroid` yields a matroid isomorphic to `Matroid.a
 theorem ag32Matroid_relax_isIso_ag32PrimeMatroid {H : Set (Fin 4 ⊕ Fin 4)}
     (hH : Matroid.ag32Matroid.IsCircuitHyperplane H) :
     (Matroid.ag32Matroid.relax H).IsIso Matroid.ag32PrimeMatroid := by
-  let e := ag32CubeMatroid_iso_ag32Matroid.symm
+  let e := ag32CubeMatroidIsoAg32Matroid.symm
   have hH' : ag32CubeMatroid.IsCircuitHyperplane (e.image H) :=
     (e.isCircuitHyperplane_image_iff hH.subset_ground).mpr hH
   have h1 : (Matroid.ag32Matroid.relax H).IsIso (ag32CubeMatroid.relax (e.image H)) :=

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lei Xie, Peilan Wang, S. H. Song, Khaled B.
    Letaief, "Perceptive Mobile Network with Distributed Target Monitoring Terminals: Leaking
-   Communication Energy for Sensing", arXiv:2112.14391 (v1), https://arxiv.org/abs/2112.14391.
+   Communication Energy for Sensing", arXiv:2112.14391 (v2), https://arxiv.org/abs/2112.14391.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 # Alternating Optimization for Joint Communication and Sensing Design
 
 This module formalizes Section III (Eqs. (10)–(16), Proposition 1) and Appendix A (Eqs. (55)–(57))
-of `arXiv:2112.14391v1` on the unified transmit precoder
+of `arXiv:2112.14391v2` on the unified transmit precoder
 $\mathbf{F} = [\mathbf{F}_c, \mathbf{F}_R] \in \mathbb{C}^{N_t \times (K + N_{s,R})}$ under
 standard Lean axioms.
 
@@ -57,7 +57,7 @@ standard Lean axioms.
 * Section III, Eqs. (10)–(16) (`\label{Problem0}`, `\label{cont04}`–`\label{cont06}`,
   `\label{probwt1}`–`\label{zetat1}`), Proposition 1, and Appendix A,
   Eqs. (55)–(57) of
-  `ISAC_PMN_test2.tex` (`arXiv:2112.14391v1`).
+  `ISAC_PMN_test2.tex` (`arXiv:2112.14391v2`).
 
 ## Formalization notes
 

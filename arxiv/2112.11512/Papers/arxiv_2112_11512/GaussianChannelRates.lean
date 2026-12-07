@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tianxiong Wang, Mihai-Alin Badiu, Gaojie
    Chen, Justin P. Coon, "Performance Analysis of IOS-Assisted NOMA System with Channel
-   Correlation and Phase Errors", arXiv:2112.11512 (v1), https://arxiv.org/abs/2112.11512.
+   Correlation and Phase Errors", arXiv:2112.11512 (v2), https://arxiv.org/abs/2112.11512.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ public import Papers.arxiv_2112_11512.GaussianChannelMoments
 Zero-callback end-to-end formalization under standard Lean axioms of Proposition 2, Remarks 1–3,
 Corollaries 2–3, Section III-B high-SNR limits and finite-SNR bounds, Proposition 7, Remarks 9–10,
 Corollary 2 strict-inequality counterexamples, and the Section VI joint simulation witness of Wang,
-Badiu, Chen, and Coon (`arXiv:2112.11512v1`) on `twoUserLaw`, `uncorrTwoUserLaw`, `fourUserLaw`,
+Badiu, Chen, and Coon (`arXiv:2112.11512v2`) on `twoUserLaw`, `uncorrTwoUserLaw`, `fourUserLaw`,
 and `twoUserProcessLaw`.
 
 ## Main declarations

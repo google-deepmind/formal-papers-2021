@@ -26,7 +26,7 @@ This module formalizes the surrogate expectation matrix $\mathbf{W}'_\epsilon$, 
 closed form, its full singular-value decomposition into $2 \times 2$ spectral blocks, the algebraic
 monotonicity and smallest positive eigenvalue formulas, and the asymptotic rate limits as
 $\epsilon \to \infty$ and $\epsilon \to 0^+$ from Section 4 of Jarman, Mankovich, and Moorman,
-*Randomized Extended Kaczmarz is a Limit Point of Sketch-and-Project* (`arXiv:2110.05605v1`),
+*Randomized Extended Kaczmarz is a Limit Point of Sketch-and-Project* (`arXiv:2110.05605v2`),
 proved under standard Lean axioms.
 
 ## Main declarations
@@ -59,7 +59,7 @@ proved under standard Lean axioms.
 
 ## Formalization notes
 
-1. **Theorem 4.1 (`\label{SAP-REKanalysis}`, lines 780–783 and 897–914 of `arXiv:2110.05605v1`)**:
+1. **Theorem 4.1 (`\label{SAP-REKanalysis}`, lines 780–783 and 897–914 of `arXiv:2110.05605v2`)**:
    $\lambda_{\min}^+(\mathbf{W}'_\epsilon) = \min(1 / (m + 1 / \epsilon),
    \lambda_-(\sigma_{\min}(\mathbf{A})))$ holds with equality whenever $\mathrm{rank}(\mathbf{A}) <
    m$ (`minPosEigenvalue_sapRekWPrime_of_rank_lt`, including all $n < m$ via
@@ -69,7 +69,7 @@ proved under standard Lean axioms.
    (`minPosEigenvalue_sapRekWPrime_of_rank_eq`), which can strictly exceed the minimum
    (`counterexample_minPosEigenvalue_sapRekWPrime_full_row_rank` on
    $\frac{1}{\sqrt{2}}\mathbf{I}_2$, $\epsilon = \frac{1}{10}$).
-2. **Remark 4.3 (lines 928–930 of `arXiv:2110.05605v1`)**: as $\epsilon \to 0^+$, the $2 \times 2$
+2. **Remark 4.3 (lines 928–930 of `arXiv:2110.05605v2`)**: as $\epsilon \to 0^+$, the $2 \times 2$
    block eigenvalue $\lambda_-(\sigma)$ tends to $\sigma^2$
    (`tendsto_sapRekBlockMinEig_nhdsWithin_zero`), whereas $\min(1 / (m + 1 / \epsilon),
    \lambda_-(\sigma))$ tends to $0$ (`tendsto_sapRekRateFormula_nhdsWithin_zero`).

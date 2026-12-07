@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2112.08712"
     source_category: "arxiv"
     arxiv: "2112.08712"
+    arxiv_version: "v1"
     submitted_date: "2021-12-16"
     doi: "10.1016/j.geomphys.2022.104665"
 

@@ -11,7 +11,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 This module develops the foundational sequences, polynomials, formal exponential generating series,
 and multidimensional Lebesgue integral representations underlying Takao Komatsu,
 *Recurrence relations of poly-Cauchy numbers by the $r$-Stirling transform*
-(`main.tex`, `arXiv:2103.15291v1`).
+(`main.tex`, `arXiv:2103.15291v2`).
 
 Specifically, we define:
 1. Poly-Cauchy numbers of the first and second kinds $c_n^{(k)}, \widehat{c}_n^{(k)} \in \mathbb{Q}$
@@ -65,7 +65,7 @@ Specifically, we define:
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2103.15291v1`):
+Source file: `main.tex` (`arXiv:2103.15291v2`):
 
 - Section 1 (lines 161–179, ``) and Section 3 (lines 324–332, ``):
   `polyCauchyFirst`, `polyCauchySecond`, `cauchyFirst`, `cauchySecond`,

@@ -25,8 +25,8 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 # Joint Non-Vacuity Witnesses for the Main Phase Retrieval Theorems
 
 Unconditional, non-degenerate joint-hypothesis non-vacuity witnesses (verified under standard Lean
-axioms) for `\ref{thm: ptycmainres}`, `\ref{cor: compact}`, `\ref{cor: trigpoly}`, and
-`\ref{thm: angular synch}` using `ptycNonvacuousSignal` and `counterexampleSignal`.
+axioms) for Theorem 2, Corollary 2, Corollary 1, and Theorem 3 using `ptycNonvacuousSignal` and
+`counterexampleSignal`.
 -/
 
 public section
@@ -497,7 +497,7 @@ private lemma counterexampleSignal_ne_zero' : counterexampleSignal ≠ 0 := fun 
     Complex.ofReal_one, one_mul, Complex.ofReal_zero, mul_zero, Complex.exp_zero,
     Pi.zero_apply] at hval; norm_num at hval
 
-/-- Joint non-vacuity witness for Theorem 2 (`\ref{thm: ptycmainres}`) at
+/-- Joint non-vacuity witness for Theorem 2 at
 `k = 4, d = 369, r = 45, s = 45, K = 123, δ = 88, κ = 35, β = 3, a = 2`. -/
 theorem thm_ptycmainres_nonvacuous :
     ∃ (f m_tilde : ℝ → ℂ), f ≠ 0 ∧ m_tilde ≠ 0 ∧ 4 ≤ (4 : ℕ) ∧ 0 < (2 : ℝ) ∧
@@ -532,7 +532,7 @@ theorem thm_ptycmainres_nonvacuous :
       floor_369_eq_88 (by norm_num) (by norm_num) (by decide) (by decide)
       ptycNonvacuousSignal_hasFourierDecay_three hmu2 hY⟩
 
-/-- Joint non-vacuity witness for both parts of Corollary 2 (`\ref{cor: compact}`) at
+/-- Joint non-vacuity witness for both parts of Corollary 2 at
 `k = 4, d = 369, r = 45, s = 45, K = 123, κ = 35, β = 3, a = 2, b = 3/4`. -/
 theorem cor_compact_nonvacuous :
     ∃ (f m_tilde : ℝ → ℂ), f ≠ 0 ∧ m_tilde ≠ 0 ∧ 2 ≤ (4 : ℕ) ∧ ContDiff ℝ 4 f ∧
@@ -599,7 +599,7 @@ theorem cor_compact_nonvacuous :
         hsκ h2s h2κ h2κK (by decide) (by decide) ptycNonvacuousSignal_hasFourierDecay_three hmu2
         hlb hlb hY⟩⟩
 
-/-- Joint non-vacuity witness for Corollary 1 (`\ref{cor: trigpoly}`, part 1) at
+/-- Joint non-vacuity witness for Corollary 1 (part 1) at
 `k = 5, ρ = 6, d = 27, r = 11, s = 15, κ = 3, β = 1, L = 9`. -/
 theorem cor_trigpoly_part1_nonvacuous :
     ∃ (c : ℤ → ℂ) (f : ℝ → ℂ), f ≠ 0 ∧ 2 ≤ (5 : ℕ) ∧ ContDiff ℝ 5 f ∧
@@ -627,7 +627,7 @@ theorem cor_trigpoly_part1_nonvacuous :
       (by decide) (by decide) rfl hL (by decide) (by decide)
       counterexampleSignal_hasFourierDecay_one hmu_pos hY⟩
 
-/-- Joint non-vacuity witness for Theorem 3 (`\ref{thm: angular synch}`) at
+/-- Joint non-vacuity witness for Theorem 3 at
 `k = 5, d = 27, s = 15, γ = 3, β = 1` with `A, N` instantiated via
 `bandRestrict_dftAutocorr_eq_trigPolyApprox_add_noise`. -/
 theorem thm_angular_synch_nonvacuous :
@@ -661,8 +661,9 @@ theorem thm_angular_synch_nonvacuous :
   have hsetup := bandRestrict_dftAutocorr_eq_trigPolyApprox_add_noise (by decide : Even 6)
     (by decide : 2 ≤ 3) (by decide : 3 ≤ 6) (by decide : Odd 27) (rfl : 9 = 6 + 3) hL c hmu_pos
     (vecX counterexampleSignal 27 15) Y
-  obtain ⟨C, hC_pos, C_f, hCf_pos, hsync⟩ := intervalL2Sq_sub_trigPolyEstimate_le
-    (by decide : 2 ≤ 5) counterexampleSignal_contDiff (Or.inr counterexampleSignal_support)
+  obtain ⟨C, hC_pos, hsync_all⟩ := intervalL2Sq_sub_trigPolyEstimate_le
+  obtain ⟨C_f, hCf_pos, hsync⟩ := hsync_all (by decide : 2 ≤ 5) counterexampleSignal_contDiff
+    (Or.inr counterexampleSignal_support)
   refine ⟨counterexampleSignal, A, N, counterexampleSignal_ne_zero', by decide,
     counterexampleSignal_contDiff, Or.inr counterexampleSignal_support, by decide, by decide,
     by decide, by decide, by decide, by decide, by decide, by decide,

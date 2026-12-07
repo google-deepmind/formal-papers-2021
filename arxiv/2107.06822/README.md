@@ -1,12 +1,14 @@
 # General-Purpose Preconditioning for Regularized Interior Point Methods
 
-Lean 4 formalization of Jacek Gondzio, Spyridon Pougkakiotis, and John W. Pearson, *"General-purpose preconditioning for regularized interior point methods"* (`arXiv:2107.06822v1`), formalized inside `namespace Papers.arxiv_2107_06822` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Jacek Gondzio, Spyridon Pougkakiotis, and John W. Pearson, *"General-purpose preconditioning for regularized interior point methods"* (`arXiv:2107.06822v2`), formalized inside `namespace Papers.arxiv_2107_06822` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-**Paper**: Jacek Gondzio, Spyridon Pougkakiotis, John W. Pearson, *"General-purpose preconditioning for regularized interior point methods"*, `arXiv:2107.06822v1` (2021-07-14).
+**Paper**: Jacek Gondzio, Spyridon Pougkakiotis, John W. Pearson, *"General-purpose preconditioning for regularized interior point methods"*, `arXiv:2107.06822v2` (2021-07-14).
 
-All numbered theorems and propositions in `arXiv:2107.06822v1` (including Theorem 2.1 and Theorem 3.1) hold as stated. Below we record minor typographical discrepancies in two unnumbered expository passages in Section 3.2 and Section 4.1, together with compiling non-degenerate counterexamples satisfying all standing and local assumptions ($m \le n$, full-row-rank $A$, $Q \succeq 0$, $\rho > 0$, $\delta > 0$, and strictly positive LP interior iterates) and the repaired formal statements.
+All numbered theorems and propositions in `arXiv:2107.06822v2` (including Theorem 2.1 and Theorem 3.1) hold as stated. Below we record minor typographical discrepancies in two unnumbered expository passages in Section 3.2 and Section 4.1, together with compiling non-degenerate counterexamples satisfying all standing and local assumptions ($m \le n$, full-row-rank $A$, $Q \succeq 0$, $\rho > 0$, $\delta > 0$, and strictly positive LP interior iterates) and the repaired formal statements.
 
 ### 1. Regularization Term in the `(1,1)` Block of $\widehat{K}$ (Section 3.2)
 
@@ -31,14 +33,14 @@ All numbered theorems and propositions in `arXiv:2107.06822v1` (including Theore
 - **Title**: *General-purpose preconditioning for regularized interior point methods*
 - **Author(s)**: Jacek Gondzio, Spyridon Pougkakiotis, John W. Pearson
 - **Copyright**: Copyright © 2021 Jacek Gondzio, Spyridon Pougkakiotis, John W. Pearson (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.06822 (`arXiv:2107.06822v1`); arXiv math.OC (2021-07-14)
+- **Source**: https://arxiv.org/abs/2107.06822 (`arXiv:2107.06822v2`); arXiv math.OC (2021-07-14)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-This formalization covers the mathematical definitions, preconditioner constructions, block-elimination equivalences, spectral analyses, quasi-definite $LDL^\top$ factorizations, appendix derivations, and interior-point structural specializations in `arXiv:2107.06822v1` under standard Lean axioms, with no external `megatheorem` axioms and no unproved conjecture or preprint hypotheses:
+This formalization covers the mathematical definitions, preconditioner constructions, block-elimination equivalences, spectral analyses, quasi-definite $LDL^\top$ factorizations, appendix derivations, and interior-point structural specializations in `arXiv:2107.06822v2` under standard Lean axioms, with no external `megatheorem` axioms and no unproved conjecture or preprint hypotheses:
 
 - **Section 1 & Section 2 opening (`NormalEquations.lean`)**: Regularized saddle-point matrix $K$ (Eq. 1.1) and regularized normal equations $M = A (Q + \rho I_n)^{-1} A^\top + \delta I_m$, Schur-complement equivalence (`saddleMatrix_mulVec_eq_iff`) and unique solvability (`existsUnique_saddleMatrix_mulVec`), permuted block-diagonal Hessian approximations $\widehat{Q}$ and $\widehat{G}$ (Eqs. 2.1–2.2) treating full and diagonal blocks concurrently via `blockDiagChoice`, exactness when $Q$ is diagonal (`approxNormalMatrix_eq_regNormalMatrix_of_diagonal`), and the Section 3.1 unit-clustering trace identity $\mathrm{Tr}(\widehat{F}^{-1} F) = n$ (`trace_approxRegHessian_inv_mul_regHessian`, lines 447–448).
 - **Section 2.1 construction (`PreconditionerRNE.lean`)**: Scaled constraint blocks $B = \mathscr{P}_r A \widehat{G}^{1/2} \mathscr{P}_c$, block decomposition of $\mathscr{P}_r \widehat{M} \mathscr{P}_r^\top$ (`perm_approxNormalMatrix_submatrix_eq_fromBlocks`), Cholesky normal-equations preconditioner $P_{NE,(k_c,k_r)}$ (Eq. 2.3) and unpermuted counterpart $P_{NE,\mathrm{orig}}$, positive definiteness (`posDef_permNormalPrecond`, `posDef_normalPrecond`), Loewner bounds, and boundary specializations $(0, k_r)$, $(k_c, 0)$, and $(0, 0)$.

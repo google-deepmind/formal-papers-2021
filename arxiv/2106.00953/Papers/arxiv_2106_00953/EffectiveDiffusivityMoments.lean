@@ -16,18 +16,18 @@ public import Papers.arxiv_2106_00953.EffectiveDiffusivityLp
 import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
-# Discrete Summation by Parts `(638)`–`(656)` and Theorem 4.3 (`thm:boundness`)
+# Discrete Summation by Parts (lines 638–656) and Theorem 4.7 (`thm:boundness`)
 
 This module formalizes the discrete martingale / summation-by-parts decomposition and the
 uniform-in-`(N, n)` linear second-moment growth theorem from Section 4.4
 (`sec:EstimateEffectiveDiffusivity`) of `TDFlows-JSCV6.tex`
 (`arXiv:2106.00953v1`):
 
-1. **One-step cell identity `(638)` & variance recurrence**:
+1. **One-step cell identity (line 638) & variance recurrence**:
    `integral_schemePath2D_mul_discreteCell2D_step` and `integral_sq_schemePath2D_succ`.
-2. **Exact summation-by-parts identity `(651)`–`(656)`**: `integral_sq_schemePath2D_eq`
+2. **Exact summation-by-parts identity (lines 651–656)**: `integral_sq_schemePath2D_eq`
    for both components `c = 0` and `c = 1`.
-3. **Uniform corrector sup bound & Theorem 4.3 (`thm:boundness`, `(623)`)**:
+3. **Uniform corrector sup bound & Theorem 4.7 (`thm:boundness`, Eq. (52), line 623)**:
    `uniform_discreteCell_bound`, `theorem_4_3_comp`, `theorem_4_3_euclid`, and `theorem_4_3`.
 
 ## Main declarations
@@ -40,12 +40,15 @@ uniform-in-`(N, n)` linear second-moment growth theorem from Section 4.4
   `Papers.«arxiv-2106.00953».theorem_4_3_euclid`,
   `Papers.«arxiv-2106.00953».theorem_4_3`
 
-## Source correspondence & errata
+## Source correspondence
 
 * Compiled source `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`),
-  Section 4.4 (`sec:EstimateEffectiveDiffusivity`), Theorem 4.3 (`thm:boundness`, Eqns.
-  `(623)`–`(665)`).
-* Errata: Theorem 4.3 (`(623)`) omits the condition $n \ge 1$ (since $n = 0$ divides by zero).
+  Section 4.4 (`sec:EstimateEffectiveDiffusivity`), Theorem 4.7 (`thm:boundness`, Eq. (52),
+  lines 620–667).
+
+## Formalization notes
+
+* Theorem 4.7 (Eq. (52), line 623) omits the condition $n \ge 1$ (since $n = 0$ divides by zero).
 -/
 
 public section
@@ -518,7 +521,7 @@ theorem uniform_discreteCell_bound (v : VelocityField 2) {σ : ℝ} (hσ : σ �
     rw [norm_iteratedFDeriv_zero, Real.norm_eq_abs, liftFun2_apply, hp] at h0
     simpa only [driftAtStep_one] using h0
 
-/-- Componentwise **Theorem 4.3 (`thm:boundness`, `(623)`)**:
+/-- Componentwise **Theorem 4.7 (`thm:boundness`, Eq. (52), line 623)**:
 `𝔼[(X^n_c)²] / n` is uniformly bounded over all `N ≥ 1` and `n ≥ 1`. -/
 theorem theorem_4_3_comp (v : VelocityField 2) {σ : ℝ} (hσ : σ ≠ 0) (x₀ : Fin 2 → ℝ) (c : Fin 2) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {N : ℕ}, 0 < N → ∀ {n : ℕ}, 0 < n →
@@ -737,7 +740,7 @@ theorem theorem_4_3_comp (v : VelocityField 2) {σ : ℝ} (hσ : σ ≠ 0) (x₀
     dsimp only [C]; ring
   linarith
 
-/-- Euclidean-norm-squared **Theorem 4.3 (`thm:boundness`, `(623)`)**:
+/-- Euclidean-norm-squared **Theorem 4.7 (`thm:boundness`, Eq. (52), line 623)**:
 `𝔼[(X^n_0)² + (X^n_1)²] / n` is uniformly bounded in `(N ≥ 1, n ≥ 1)`. -/
 theorem theorem_4_3_euclid (v : VelocityField 2) {σ : ℝ} (hσ : σ ≠ 0) (x₀ : Fin 2 → ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {N : ℕ}, 0 < N → ∀ {n : ℕ}, 0 < n →
@@ -765,8 +768,9 @@ private lemma fin2_norm_sq_le (x : Fin 2 → ℝ) : ‖x‖ ^ 2 ≤ x 0 ^ 2 + x 
   · rw [h.1, sq_abs] at hsq; linarith [sq_nonneg (x 1)]
   · rw [h.1, sq_abs] at hsq; linarith [sq_nonneg (x 0)]
 
-/-- **Theorem 4.3 (`thm:boundness`, `(623)`)**: the second moment $\mathbb{E}[\|\mathbf{X}^n\|^2]$
-of `schemePath2D` grows at most linearly in $n$, uniformly in $N \ge 1$ and $n \ge 1$. -/
+/-- **Theorem 4.7 (`thm:boundness`, Eq. (52), line 623)**: the second moment
+$\mathbb{E}[\|\mathbf{X}^n\|^2]$ of `schemePath2D` grows at most linearly in $n$, uniformly in
+$N \ge 1$ and $n \ge 1$. -/
 theorem theorem_4_3 (v : VelocityField 2) {σ : ℝ} (hσ : σ ≠ 0) (x₀ : Fin 2 → ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {N : ℕ}, 0 < N → ∀ {n : ℕ}, 0 < n →
       (∫ ξ, ‖schemePath2D v σ (1 / (N : ℝ)) ξ x₀ n‖ ^ 2

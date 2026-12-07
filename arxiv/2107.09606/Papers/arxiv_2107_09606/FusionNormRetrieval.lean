@@ -20,7 +20,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 Formalization of the unitary invariance, orthogonal subspace splitting, orthogonal-complement
 property, two-plane counterexample, tight fusion frame norm retrieval, and signed-incidence
 coordinate subspaces (with `ℝ⁴` converse counterexample) from Section 2 (lines 285–393) of
-`main.tex` (`arXiv:2107.09606v1`), under standard Lean axioms.
+`main.tex` (`arXiv:2107.09606v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -52,7 +52,7 @@ coordinate subspaces (with `ℝ⁴` converse counterexample) from Section 2 (lin
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2107.09606v1`, lines 285–393):
+From `main.tex` (`arXiv:2107.09606v2`, lines 285–393):
 - Theorem 2.7 (``):
   `isFusionFrame_map_unitary_iff`, `subspacesDoPhaseRetrieval_map_unitary_iff`,
   `subspacesDoNormRetrieval_map_unitary_iff`, `exists_map_of_unitary_iff`.

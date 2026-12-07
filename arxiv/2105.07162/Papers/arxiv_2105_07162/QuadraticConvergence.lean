@@ -18,7 +18,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 # Section 3 (Part 2): Quadratic SR1 Superlinear Rates, Finite Termination, and Witnesses
 
 Formalization of Theorems 1 and 3 and Corollary 2 of Haishan Ye, Dachao Lin, Zhihua Zhang, and
-Xiangyu Chang, *Explicit Superlinear Convergence Rates of The SR1 Algorithm* (`arXiv:2105.07162v1`),
+Xiangyu Chang, *Explicit Superlinear Convergence Rates of The SR1 Algorithm* (`arXiv:2105.07162v3`),
 in Lean with standard axioms:
 
 1. **Superlinear trace/conditioning bounds, zero-denominator termination, and finite-step
@@ -48,7 +48,7 @@ in Lean with standard axioms:
 
 ## Source correspondence
 
-Read against `sr1.tex` (`arXiv:2105.07162v1`):
+Read against `sr1.tex` (`arXiv:2105.07162v3`):
 
 - Theorem 1 (``, ``, ``):
   `quadGradNorm_quadSR1IterFrom_le_prod_trace`, `quadGradNorm_quadSR1IterFrom_le_prod_cond`,
@@ -64,7 +64,7 @@ Read against `sr1.tex` (`arXiv:2105.07162v1`):
 
 ## Formalization notes
 
-- In Theorem 1 (``, `sr1.tex` lines 631–643 of `arXiv:2105.07162v1`), equations
+- In Theorem 1 (``, `sr1.tex` lines 631–643 of `arXiv:2105.07162v3`), equations
   `` and `` are stated for all `k ≥ 0`, whereas at `k = 0` the
   empty product evaluates to `1` and the bound reduces to
   `λ_f(x₀) ≤ (tr(G₀ - A) / μ) * λ_f(x₀)`, which fails whenever `0 < tr(G₀ - A) < μ` (including
@@ -74,7 +74,7 @@ Read against `sr1.tex` (`arXiv:2105.07162v1`):
   (`quadGradNorm_quadSR1IterFrom_succ_le_prod_trace`). Also, the zero-denominator minimizer
   conclusion holds for all `k ≥ 0` (including `k = 0` and `k = 1`, without needing `k > 1` or
   minimality of `k`).
-- In Corollary 2 (``, `sr1.tex` lines 706–722 of `arXiv:2105.07162v1`), when
+- In Corollary 2 (``, `sr1.tex` lines 706–722 of `arXiv:2105.07162v3`), when
   `G₀ - A` has full rank `n` (for example under Algorithm 1 with `G₀ = L • 1` and `L > λ_max(A)`),
   Algorithm 1 can take `n` positive-denominator steps so `G_n = A` and `x_{n+1}` is the minimizer
   while `x_n` is not (`quadSR1_cor2_n_step_counterexample`). The sharp worst-case bound is at most

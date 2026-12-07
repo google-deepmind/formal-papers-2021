@@ -17,14 +17,14 @@ import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 /-!
 # Convexity with Respect to Subspaces, Half-Spaces, and Polyhedral Cones
 
-This module formalizes Sections 3.2 and 3.3 (`\label{sec:PC}`, lines 792–875) of
+This module formalizes Sections 3.2 and 3.3 (lines 792–875) of
 `arXiv:2107.00117v1` under standard Lean axioms:
 
-1. **Subspace convexity** (Section 3.2, `\label{l:convexity-wrt-subspace}` and Proposition 21):
+1. **Subspace convexity** (Section 3.2, Lemma 20 and Proposition 21):
    orthogonal-complement duality `polarCone U = dualCone U = Uᗮ`, scalarization characterization
    via `{0}`-convexity along `Uᗮ` and along any basis of `Uᗮ`, and additive decomposition `G + H`
    into an affine map `G : affineSpan ℝ D → E₂` and a `U`-valued map `H : affineSpan ℝ D → U`.
-2. **Half-space and polyhedral cones** (Section 3.3, `\label{prop:HS}` and Corollary 23):
+2. **Half-space and polyhedral cones** (Section 3.3, Proposition 22 and Corollary 23):
    `halfSpaceCone`, ray characterization of its dual cone, and scalarization characterizations of
    $H$- and $P$-convexity and sufficient conditions for $H$- and $P$-closedness.
 
@@ -41,9 +41,9 @@ This module formalizes Sections 3.2 and 3.3 (`\label{sec:PC}`, lines 792–875) 
 
 ## Source correspondence
 
-- `\label{l:convexity-wrt-subspace}` and Proposition 21 (Section 3.2, lines 792–836 of
+- Lemma 20 and Proposition 21 (Section 3.2, lines 792–836 of
   `arXiv:2107.00117v1`).
-- `\label{prop:HS}` and Corollary 23 (Section 3.3, lines 839–875 of `arXiv:2107.00117v1`).
+- Proposition 22 and Corollary 23 (Section 3.3, lines 839–875 of `arXiv:2107.00117v1`).
 
 ## Formalization Notes
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Benyamin Khanzadeh Holasou, "Collatz
-   mapping on $\mathbb{Z}/10\mathbb{Z}$", arXiv:2102.02650 (v1),
+   mapping on $\mathbb{Z}/10\mathbb{Z}$", arXiv:2102.02650 (v2),
    https://arxiv.org/abs/2102.02650. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.Tactic.FinCases
 # The Collatz Transition Digraph on $\mathbb{Z}/10\mathbb{Z}$
 
 This module formalizes Section 4 (``) of Benyamin Khanzadeh Holasou, *Collatz mapping
-on $\mathbb{Z}/10\mathbb{Z}$* (`arXiv:2102.02650v1`), constructing the directed transition graph
+on $\mathbb{Z}/10\mathbb{Z}$* (`arXiv:2102.02650v2`), constructing the directed transition graph
 `collatzModTenDigraph : Digraph (ZMod 10)`, characterizing all $15$ directed arcs shown in the
 TikZ diagram of Section 4, establishing the canonical digraph homomorphism from the Collatz
 functional digraph on $\mathbb{N}^+$, and proving Lemma `` on vertex out-degrees.
@@ -43,7 +43,7 @@ functional digraph on $\mathbb{N}^+$, and proving Lemma `` on vertex out-degrees
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2102.02650v1`):
+* `main.tex` (`arXiv:2102.02650v2`):
   * Section `` (`main.tex:132`): `collatzModTenDigraph`,
     `collatzModTenDigraph_adj_iff`, `collatzPNatDigraph`, `modTenDigraphHom`.
   * Lemma `` (`main.tex:135–141`): `outDegree_collatzModTenDigraph_eq_one_iff`,

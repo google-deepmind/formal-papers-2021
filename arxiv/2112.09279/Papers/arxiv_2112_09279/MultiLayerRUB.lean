@@ -18,7 +18,7 @@ import Papers.arxiv_2112_09279.ConjugateLemmas
 # Multi-Layer Robust Upper Bounds via Backward Dual Weights and Forward Propagation
 
 Formalizes the arbitrary-depth (`L + 2 ≥ 2` layers) Robust Upper Bound (RUB) decomposition,
-`L_p`–`L_q` conjugate reduction, and closed-form `L_1` propagation bound of `arXiv:2112.09279v1`
+`L_p`–`L_q` conjugate reduction, and closed-form `L_1` propagation bound of `arXiv:2112.09279v2`
 (Appendix B) under standard Lean axioms.
 
 ## Main declarations
@@ -35,7 +35,7 @@ Formalizes the arbitrary-depth (`L + 2 ≥ 2` layers) Robust Upper Bound (RUB) d
 
 ## Source correspondence
 
-Corresponds to `robustness.tex` (`arXiv:2112.09279v1`), Appendix B
+Corresponds to `robustness.tex` (`arXiv:2112.09279v2`), Appendix B
 (`sec:appendixB`, lines 826–1006: Theorem `general-decomposition`, Corollary `cor:p-norm`, the
 Appendix B dual-weight definition on lines 912–925, Theorem `last_general`, and Lemma
 `lemma:solving-supremum`).

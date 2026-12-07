@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sajad Khodadadian, Mohamed Nafea, AmirEmad
    Ghassami, Negar Kiyavash, "Information Theoretic Measures for Fairness-aware Feature
-   Selection", arXiv:2106.00772 (v1), https://arxiv.org/abs/2106.00772. Original paper copyright
+   Selection", arXiv:2106.00772 (v2), https://arxiv.org/abs/2106.00772. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ This module formalizes the motivating bivariate information-decomposition exampl
 candidate-measure counterexamples, and causal graphical model benchmarks from Sections 2.3, 2.4,
 3, and 4.1 (`synthetic.pdf`) of Khodadadian, Nafea, Ghassami, and
 Kiyavash, *Information Theoretic Measures for Fairness-aware Feature Selection*
-(`arXiv:2106.00772v1`), in Lean with standard axioms.
+(`arXiv:2106.00772v2`), in Lean with standard axioms.
 
 ## Main declarations
 

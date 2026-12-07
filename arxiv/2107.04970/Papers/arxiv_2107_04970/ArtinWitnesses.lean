@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. L. Agore, G. Militaru, "Unified products
-   for Jordan algebras. Applications", arXiv:2107.04970v2, https://arxiv.org/abs/2107.04970, DOI:
+   for Jordan algebras. Applications", arXiv:2107.04970v4, https://arxiv.org/abs/2107.04970, DOI:
    https://doi.org/10.1016/j.jpaa.2022.107268. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -21,7 +21,7 @@ import Mathlib.Tactic.NormNum
 # Concrete Spin-Factor Witnesses for Jordan Invariant Reconstruction
 
 Concrete non-associative finite-group action witnesses instantiating the Artin-type invariant
-reconstruction theorem and cyclic trace-kernel characterization of `arXiv:2107.04970v2`:
+reconstruction theorem and cyclic trace-kernel characterization of `arXiv:2107.04970v4`:
 
 1. **Order-`2` coordinate-swap action on `SpinFactor (dotBilinPi ℚ (Fin 3))`**:
    `spinSwap01Action` with `3`-dimensional invariant subalgebra, `1`-dimensional trace kernel, and

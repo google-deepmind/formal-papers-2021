@@ -1,12 +1,14 @@
-# Subresultant of several univariate polynomials (`arXiv:2112.15370v1`)
+# Subresultant of several univariate polynomials (`arXiv:2112.15370v4`)
+
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Complete Lean 4 formalization of Hoon Hong and Jing Yang, *Subresultant of several univariate
-polynomials* (`arXiv:2112.15370v1`), proved under **standard Lean axioms** (`propext`,
+polynomials* (`arXiv:2112.15370v4`), proved under **standard Lean axioms** (`propext`,
 `Classical.choice`, `Quot.sound`) with zero `sorry`s and no external axioms.
 
 ## Formalization Notes
 
-Formalization target: Hoon Hong and Jing Yang, *Subresultant of several univariate polynomials*, `arXiv:2112.15370v1` (`paper.tex`).
+Formalization target: Hoon Hong and Jing Yang, *Subresultant of several univariate polynomials*, `arXiv:2112.15370v4` (`paper.tex`).
 
 None.
 
@@ -15,14 +17,14 @@ None.
 - **Title**: *Subresultant of several univariate polynomials*
 - **Author(s)**: Hoon Hong, Jing Yang
 - **Copyright**: Copyright © 2021 Hoon Hong, Jing Yang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.15370 (`arXiv:2112.15370v1`); arXiv cs.SC (2021)
+- **Source**: https://arxiv.org/abs/2112.15370 (`arXiv:2112.15370v4`); arXiv cs.SC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope & Hypotheses
 
-All definitions, lemmas, theorems, remarks, and worked examples from `paper.tex` (`arXiv:2112.15370v1`) are formalized under standard Lean axioms inside `namespace Papers.arxiv_2112_15370`, generalizing $\mathbb{C}$ from the paper to natural algebraic hypotheses:
+All definitions, lemmas, theorems, remarks, and worked examples from `paper.tex` (`arXiv:2112.15370v4`) are formalized under standard Lean axioms inside `namespace Papers.arxiv_2112_15370`, generalizing $\mathbb{C}$ from the paper to natural algebraic hypotheses:
 
 - **Universal root-polynomial constructions (`[CommRing R]`)**: `deltaZero`, `subresultantEpsilon`, `subresVandermondeQuot`, `subresultantPolyOfRoots`, `subresultantOfRoots`, and the worked example `example_subresultantPolyOfRoots_one_one` hold over arbitrary commutative rings `R` (with `a₀₃ ≠ 0` in the example).
 - **Algebraically closed base field (`[Field K] [IsAlgClosed K]`)**: `subresultantPoly`, `subresultant`, the parametric GCD theory (`lem_part_a`, `lem_part_b`, `thm_gcd`), the coefficient formulas (`thm_coefficients_sylvester`, `thm_coefficients_barnett`, `thm_coefficients_bezout`), and the binary specialization bridge (`binary_subresultantPoly_eq_subresultant`, `binary_subresultant_eq_psc` to `TauCeti`'s `Polynomial.subresultant` and `Polynomial.psc` for $i < \min(d_0, d_1)$) hold over any algebraically closed field `K`, retaining the paper's standing nonvanishing and degree hypotheses `F 0 ≠ 0`, `∑ i, δ i ≤ (F 0).natDegree`, `δ ≠ 0` (for the coefficient formulas), and `∀ i, (F i.succ).natDegree ≤ (F 0).natDegree` (for the Bézout formula). Notice that `thm_gcd` and the coefficient formulas also hold uniformly for any `t : ℕ` (the paper states `t ≥ 1`). Joint non-vacuity of the main hypotheses and conclusions is verified explicitly over `AlgebraicClosure ℚ` (`nonvacuity_binary_sylvester_algebraicClosure_rat`, `nonvacuity_coefficients_algebraicClosure_rat`, `nonvacuity_thm_gcd_algebraicClosure_rat`, and `nonvacuity_thm_multiplicity_algebraicClosure_rat`).

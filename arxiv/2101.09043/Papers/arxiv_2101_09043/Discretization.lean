@@ -23,8 +23,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Finite-Difference Discretizations and Irreducible Stieltjes Property (1D and 2D)
 
-This module formalizes Section 2.1 and Remark 2.1
-(`\label{sec 2: differential-matrix-positive-definite-1D2D}`) of Xuping Zhang and Haimei Huo,
+This module formalizes Section 2.1 and Remark 2.1 of Xuping Zhang and Haimei Huo,
 *Homotopy Methods for Eigenvector-Dependent Nonlinear Eigenvalue Problems* (`arXiv:2101.09043v1`).
 
 ## Main declarations
@@ -47,20 +46,17 @@ This module formalizes Section 2.1 and Remark 2.1
 ## Source correspondence
 
 * `nonlinear_eigenvalue_problem.tex`:
-  * `\label{sec 2: finite difference - one dimen}`: `stepSize1D`, `gridPoint1D`, `stiffness1D`,
-    `IsNonlinearEigenpair1D`
-  * `\label{sec 2: finite difference - two dimen}`: `gridPoint2D`, `stiffness2D`,
-    `IsNonlinearEigenpair2D`
-  * `\label{sec 2: differential-matrix-positive-definite-1D2D}`: `IsIrreducibleStieltjes`,
-    `posDef_stiffness1D`, `isIrreducibleStieltjes_stiffness1D`, `posDef_stiffness2D`,
-    `isIrreducibleStieltjes_stiffness2D`
+  * Section 2.1, Eq. (8): `stepSize1D`, `gridPoint1D`, `stiffness1D`, `IsNonlinearEigenpair1D`
+  * Section 2.1, Eq. (15): `gridPoint2D`, `stiffness2D`, `IsNonlinearEigenpair2D`
+  * Section 2.1, Remark 2.1: `IsIrreducibleStieltjes`, `posDef_stiffness1D`,
+    `isIrreducibleStieltjes_stiffness1D`, `posDef_stiffness2D`, `isIrreducibleStieltjes_stiffness2D`
 
 ## Formalization notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open Matrix Quiver
 open scoped BigOperators
@@ -70,7 +66,7 @@ namespace Papers.arxiv_2101_09043
 /-! ### 1. Finite-Difference Grids and Discrete GPE Operators -/
 
 /-- Mesh size `h = (b - a) / (n + 1)` for `n` interior grid points on `[a, b]`. -/
-noncomputable def stepSize1D (a b : ℝ) (n : ℕ) : ℝ :=
+@[expose] noncomputable def stepSize1D (a b : ℝ) (n : ℕ) : ℝ :=
   (b - a) / ((n : ℝ) + 1)
 
 theorem stepSize1D_def (a b : ℝ) (n : ℕ) :
@@ -85,7 +81,7 @@ theorem stepSize1D_pos {a b : ℝ} (hab : a < b) (n : ℕ) :
   positivity
 
 /-- The `j`-th interior grid point `x_j = a + (j + 1) h` on `[a, b]` for `j : Fin n`. -/
-noncomputable def gridPoint1D (a b : ℝ) (n : ℕ) (j : Fin n) : ℝ :=
+@[expose] noncomputable def gridPoint1D (a b : ℝ) (n : ℕ) (j : Fin n) : ℝ :=
   a + ((j.1 : ℝ) + 1) * stepSize1D a b n
 
 theorem gridPoint1D_def (a b : ℝ) (n : ℕ) (j : Fin n) :
@@ -93,7 +89,7 @@ theorem gridPoint1D_def (a b : ℝ) (n : ℕ) (j : Fin n) :
   rfl
 
 /-- The `(i, j)`-th interior grid point `(x_i, y_j)` on `[a, b] × [c, d]`. -/
-noncomputable def gridPoint2D (a b c d : ℝ) (m n : ℕ) (p : Fin m × Fin n) : ℝ × ℝ :=
+@[expose] noncomputable def gridPoint2D (a b c d : ℝ) (m n : ℕ) (p : Fin m × Fin n) : ℝ × ℝ :=
   (gridPoint1D a b m p.1, gridPoint1D c d n p.2)
 
 theorem gridPoint2D_def (a b c d : ℝ) (m n : ℕ) (p : Fin m × Fin n) :
@@ -102,7 +98,8 @@ theorem gridPoint2D_def (a b c d : ℝ) (m n : ℕ) (p : Fin m × Fin n) :
 
 /-- One-dimensional discrete Gross–Pitaevskii operator `D = (1/2) D₁ + V` on `Fin n`, where
 `D₁ = Matrix.dirichletLaplacian1D n h` and `V = Matrix.diagonal v`. -/
-noncomputable def stiffness1D {n : ℕ} (h : ℝ) (v : Fin n → ℝ) : Matrix (Fin n) (Fin n) ℝ :=
+@[expose] noncomputable def stiffness1D {n : ℕ} (h : ℝ) (v : Fin n → ℝ) :
+    Matrix (Fin n) (Fin n) ℝ :=
   (1 / 2 : ℝ) • Matrix.dirichletLaplacian1D n h + Matrix.diagonal v
 
 theorem stiffness1D_def {n : ℕ} (h : ℝ) (v : Fin n → ℝ) :
@@ -117,7 +114,7 @@ theorem stiffness1D_apply {n : ℕ} (h : ℝ) (v : Fin n → ℝ) (i j : Fin n) 
 
 /-- Two-dimensional discrete Gross–Pitaevskii operator `D = (1/2) D₂ + V` on `Fin m × Fin n`,
 where `D₂ = NumericalAnalysis.dirichletLaplacian2DMatrix m n h₁ h₂` and `V = Matrix.diagonal v`. -/
-noncomputable def stiffness2D {m n : ℕ} (h₁ h₂ : ℝ) (v : Fin m × Fin n → ℝ) :
+@[expose] noncomputable def stiffness2D {m n : ℕ} (h₁ h₂ : ℝ) (v : Fin m × Fin n → ℝ) :
     Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ :=
   (1 / 2 : ℝ) • NumericalAnalysis.dirichletLaplacian2DMatrix m n h₁ h₂ + Matrix.diagonal v
 
@@ -135,7 +132,7 @@ theorem stiffness2D_apply {m n : ℕ} (h₁ h₂ : ℝ) (v : Fin m × Fin n → 
   simp [stiffness2D_def, Matrix.diagonal_apply]
 
 /-- Componentwise cubic nonlinearity `φ ↦ (φ_i ^ 3)_i`. -/
-def vecCube {ι : Type*} (φ : ι → ℝ) : ι → ℝ :=
+@[expose] def vecCube {ι : Type*} (φ : ι → ℝ) : ι → ℝ :=
   fun i ↦ φ i ^ 3
 
 theorem vecCube_def {ι : Type*} (φ : ι → ℝ) :
@@ -149,7 +146,7 @@ theorem vecCube_apply {ι : Type*} (φ : ι → ℝ) (i : ι) :
 
 /-- Solution predicate for the 1D discretized nonlinear eigenvalue problem:
 `D *ᵥ φ + β • φ³ - λ • φ = 0` and `(1/2) (1/h - φ ⬝ᵥ φ) = 0`. -/
-def IsNonlinearEigenpair1D {n : ℕ} (D : Matrix (Fin n) (Fin n) ℝ) (β h : ℝ)
+@[expose] def IsNonlinearEigenpair1D {n : ℕ} (D : Matrix (Fin n) (Fin n) ℝ) (β h : ℝ)
     (φ : Fin n → ℝ) (lam : ℝ) : Prop :=
   D *ᵥ φ + β • vecCube φ - lam • φ = 0 ∧ (1 / 2 : ℝ) * (1 / h - dotProduct φ φ) = 0
 
@@ -161,7 +158,7 @@ theorem isNonlinearEigenpair1D_iff {n : ℕ} (D : Matrix (Fin n) (Fin n) ℝ) (�
 
 /-- Solution predicate for the 2D discretized nonlinear eigenvalue problem:
 `D *ᵥ φ + β • φ³ - λ • φ = 0` and `(1/2) (1/(h₁ h₂) - φ ⬝ᵥ φ) = 0`. -/
-def IsNonlinearEigenpair2D {m n : ℕ} (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ)
+@[expose] def IsNonlinearEigenpair2D {m n : ℕ} (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ)
     (β h₁ h₂ : ℝ) (φ : Fin m × Fin n → ℝ) (lam : ℝ) : Prop :=
   D *ᵥ φ + β • vecCube φ - lam • φ = 0 ∧
     (1 / 2 : ℝ) * (1 / (h₁ * h₂) - dotProduct φ φ) = 0

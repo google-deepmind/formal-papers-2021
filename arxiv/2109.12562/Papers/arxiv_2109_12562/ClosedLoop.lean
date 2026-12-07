@@ -356,7 +356,8 @@ lemma clStep_obs_lt {k t : ℕ} (ht : t < k) (st : ClState net)
     (w : (i : Fin net.N) → Fin (net.plants i).n → ℝ)
     (vNext : (i : Fin net.N) → Fin (net.plants i).p → ℝ) :
     (clStep net π k st chS chC w vNext).obs t = st.obs t := by
-  simp [clStep, ht.ne]
+  simpa [ht.ne] using show (clStep net π k st chS chC w vNext).obs t =
+    if t = k then _ else st.obs t from rfl
 
 lemma clState_obs_lt (ω : Ω) {t k : ℕ} (ht : t < k) :
     (clState π R xhat0 buf0 ω k).obs t =

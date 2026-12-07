@@ -1,13 +1,15 @@
-# Formalization of `arXiv:2111.09623v1`: *The asymptotic expansion of a Mathieu-exponential series*
+# Formalization of `arXiv:2111.09623v2`: *The asymptotic expansion of a Mathieu-exponential series*
 
-Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of R. B. Paris, *"The asymptotic expansion of a Mathieu-exponential series"*, `arXiv:2111.09623v1` (`main.tex`, compiled document lines `1–538` strictly before `\end{document}`). All Lean declarations are scoped inside `namespace Papers.arxiv_2111_09623` and exported through [`Papers/arxiv_2111_09623.lean`](Papers/arxiv_2111_09623/).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of R. B. Paris, *"The asymptotic expansion of a Mathieu-exponential series"*, `arXiv:2111.09623v2` (`main.tex`, compiled document lines `1–538` strictly before `\end{document}`). All Lean declarations are scoped inside `namespace Papers.arxiv_2111_09623` and exported through [`Papers/arxiv_2111_09623.lean`](Papers/arxiv_2111_09623/).
 
 ## Source & Attribution
 
 - **Title**: *The asymptotic expansion of a Mathieu-exponential series*
 - **Author(s)**: R B Paris
 - **Copyright**: Copyright © 2021 R B Paris (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.09623 (`arXiv:2111.09623v1`); arXiv math.CA (2021)
+- **Source**: https://arxiv.org/abs/2111.09623 (`arXiv:2111.09623v2`); arXiv math.CA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -61,9 +63,9 @@ Where the source preprint states imprecise domains, signs, or numerical exponent
 
 ## Formalization Notes
 
-### Formalization Errata and Statement Notes for `arXiv:2111.09623v1`
+### Formalization Errata and Statement Notes for `arXiv:2111.09623v2`
 
-This document records mathematical statement discrepancies identified between the compiled LaTeX source `main.tex` (`arXiv:2111.09623v1`, lines `1–538`) and the sharp Lean 4 formalization in `Papers.arxiv_2111_09623` (all counterexamples and repaired theorems are verified **under standard Lean axioms**).
+This document records mathematical statement discrepancies identified between the compiled LaTeX source `main.tex` (`arXiv:2111.09623v2`, lines `1–538`) and the sharp Lean 4 formalization in `Papers.arxiv_2111_09623` (all counterexamples and repaired theorems are verified **under standard Lean axioms**).
 
 1. **Section 2.1, lines `209–220` (``): convergence radius of $\sin(\lambda x) / \sinh(\pi x)$ and sign of $A_3(\lambda)$.**
    - *Domain of convergence (line `209`):* The preprint writes $\frac{\sin \lambda x}{\sinh \pi x} = \frac{\lambda}{\pi} \sum_{k=0}^\infty (-1)^k A_k(\lambda) x^{2k}$ for `(|x| < \infty)`. For $\lambda > 0$, simple poles of $\operatorname{csch}(\pi x)$ at $x = \pm i$ restrict the convergence disk to $|x| < 1$. In fact `CoefficientsBase.lean` proves $A_k(\lambda) \to \frac{2\sinh\lambda}{\lambda} > 0$ as $k \to \infty$ (`tendsto_sinSinhCoeff_atTop`), so the Maclaurin series diverges whenever $|x| \ge 1$ (`not_summable_sinSinhCoeff_of_one_le_abs`, `not_summable_sinSinhCoeff_one_two`, and in `BranchPointSeries.lean`, `not_summable_complex_sin_div_sinh_of_one_le_norm`). Consequently, the small-$a$ Beta series `` for $H_\mu^-(a; \lambda)$ converges on $a \in \Sigma_{\pi/2}$ with $\|a\| < 1$ (`hasSum_branchIntegralMinus_small`, extended to all non-integer $\mu > 0$ in `hasSum_branchContMinus_small`) and diverges for $\|a\| > 1$ and at $a = i$ (`not_summable_branchIntegralMinus_series_of_one_lt_norm`, `not_summable_branchIntegralMinus_series_one_two`, `not_summable_branchIntegralMinus_series_I_of_nonneg`).

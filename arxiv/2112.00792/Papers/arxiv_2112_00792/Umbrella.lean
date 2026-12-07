@@ -13,8 +13,6 @@ module
 
 public import Papers.arxiv_2112_00792.Border
 public import Papers.arxiv_2112_00792.MatrixRank
-public import Papers.arxiv_2112_00792.Laplace
-public import Papers.arxiv_2112_00792.BidetDefs
 public import Papers.arxiv_2112_00792.TwoRowStraightening
 public import Papers.arxiv_2112_00792.NewtonDegeneration
 public import Papers.arxiv_2112_00792.SubOperators
@@ -25,7 +23,6 @@ public import Papers.arxiv_2112_00792.DeterminantalIdeal
 public import Papers.arxiv_2112_00792.BideterminantReduction
 public import Papers.arxiv_2112_00792.LayeredABP
 public import Papers.arxiv_2112_00792.DetIMMABP
-public import Papers.arxiv_2112_00792.PartialDerivatives
 public import Papers.arxiv_2112_00792.BidetPartials
 public import Papers.arxiv_2112_00792.DeterminantalPartials
 public import Papers.arxiv_2112_00792.DeterminantalHardness
@@ -39,14 +36,12 @@ public import Papers.arxiv_2112_00792.PfaffianStraightening
 public import Papers.arxiv_2112_00792.PfaffianCongruence
 public import Papers.arxiv_2112_00792.PfaffianTransform
 public import Papers.arxiv_2112_00792.PfaffianIdeal
-public import Papers.arxiv_2112_00792.FastRectMatMul
 public import Papers.arxiv_2112_00792.PfaffianClowBasics
 public import Papers.arxiv_2112_00792.PfaffianClows
 public import Papers.arxiv_2112_00792.PfaffianSimpleMatchings
 public import Papers.arxiv_2112_00792.PfaffianSimpleClows
 public import Papers.arxiv_2112_00792.PfaffianABP
 public import Papers.arxiv_2112_00792.PfaffianHardness
-public import Papers.arxiv_2112_00792.BorderLST
 public import Papers.arxiv_2112_00792.CircuitCompose
 public import Papers.arxiv_2112_00792.LowDepthDetLB
 public import Papers.arxiv_2112_00792.LowDepthPIT
@@ -54,6 +49,11 @@ public import Papers.arxiv_2112_00792.FormulaPIT
 public import Papers.arxiv_2112_00792.IPSGadgets
 public import Papers.arxiv_2112_00792.IPS
 
+import Papers.arxiv_2112_00792.Laplace
+import Papers.arxiv_2112_00792.BidetDefs
+import Papers.arxiv_2112_00792.PartialDerivatives
+import Papers.arxiv_2112_00792.FastRectMatMul
+import Papers.arxiv_2112_00792.BorderLST
 import Mathlib.Data.Rat.Defs
 import Mathlib.Tactic.NormNum
 
@@ -64,7 +64,7 @@ Root barrel module for Robert Andrews and Michael A. Forbes,
 *Ideals, Determinants, and Straightening: Proving and Using Lower Bounds for Polynomial Ideals*
 (`arXiv:2112.00792`, DOI `10.1145/3519935.3520025`).
 
-This file re-exports all 42 submodules of `Papers.arxiv_2112_00792` and records concrete
+This file imports all 42 submodules of `Papers.arxiv_2112_00792` and records concrete
 intended-domain non-vacuity witnesses for the main algebraic objects (determinantal ideals,
 Pfaffian ideals, the matrix generator, weak lossless rank condensers, and IPS refutations).
 -/

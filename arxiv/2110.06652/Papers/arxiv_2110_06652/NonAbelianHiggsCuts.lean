@@ -13,6 +13,7 @@ module
 
 public import Papers.arxiv_2110_06652.AbelianHiggsCuts
 public import Papers.arxiv_2110_06652.HiggsSelfStability
+import Papers.arxiv_2110_06652.NonAbelianKempfNess
 import PaperLib.RepresentationTheory.Quiver.Brick
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Complex.Polynomial.Basic
@@ -29,15 +30,15 @@ definitions and theorems in this module are verified under standard Lean axioms.
 ## Main declarations
 
 * `Papers.arxiv_2110_06652.CycleArrowVanishingAssumption`: Section 3.3 cycle-arrow vanishing
-  assumption (``) for generic potentials `genericPotentialSetFor V d` and
+  assumption (Assumption 3.3) for generic potentials `genericPotentialSetFor V d` and
   King-stable non-Abelian representations.
 * `Papers.arxiv_2110_06652.cut_dim_bound_of_cycleArrowVanishingAssumption`,
   `Papers.arxiv_2110_06652.cut_dim_le_compl_of_cycleArrowVanishingAssumption`: conditional
-  non-Abelian Higgs cut dimension inequality (``).
+  non-Abelian Higgs cut dimension inequality (Eq. (3.14)).
 
 ## Source correspondence
 
-* Section 3.3 (``, ``)
+* Section 3.3 (Assumption 3.3, Eq. (3.14))
 
 ## Formalization notes
 
@@ -61,8 +62,8 @@ private theorem existsUnique_inter_of_card_one {α : Type*} [DecidableEq α] {s 
   have hmem := Finset.mem_inter.mp (hb ▸ Finset.mem_singleton_self b)
   exact ⟨b, hmem.1, hmem.2, hb⟩
 
-/-- Non-Abelian cycle-arrow vanishing assumption (``): the non-Abelian analogue
-of Lemma A.8 (``): for a generic potential `ν ∈ genericPotentialSetFor V d`,
+/-- Non-Abelian cycle-arrow vanishing assumption (Assumption 3.3): the non-Abelian analogue
+of Lemma A.8: for a generic potential `ν ∈ genericPotentialSetFor V d`,
 any subset of arrows `I` with cycle subset `C ⊆ cutSupportedCycles I`, any sub-potential `μ`
 agreeing with `ν` on `C` and vanishing outside `C`, and any King-stable $d$-dimensional
 representation `φ` solving `IsPotentialSolution μ φ`, every simple oriented cycle `w ∈ C`
@@ -275,16 +276,10 @@ private theorem finrank_range_orbitTangentMap_of_selfStable {V : Type u} [Quiver
   rw [(hstabZ.isBrick hfd).finrank_end_eq_one hfd] at hvoigt
   exact hvoigt.trans (Finset.sum_congr rfl fun i _ ↦ by rw [Module.finrank_fin_fun])
 
-/-- **Conditional non-Abelian Higgs-branch cut bound** (``, Section 3.3):
-under `CycleArrowVanishingAssumption V d`, if `φ` is a $d$-dimensional (`∀ i, 1 ≤ d i`) King
-self-stable potential and D-term solution for a generic potential `ν ∈ genericPotentialSetFor V d`,
-then every cut `I` (`IsCut I`) satisfies
-$2 \sum_{a \in I} d_{s(a)} d_{t(a)} + \sum_{i \in V} d_i^2 \le
-\sum_{a \in Q_1} d_{s(a)} d_{t(a)} + 1$.
-(Here `J = {a | φ_a = 0}` is a strong cut rather than necessarily a cut; restricting the potential
-to simple cycles meeting `J` in a single arrow handles arbitrary strong cuts `J`.) -/
-theorem cut_dim_bound_of_cycleArrowVanishingAssumption {V : Type u} [Quiver.{v} V] [Fintype V]
-    [∀ a b : V, Fintype (a ⟶ b)] {d : V → ℕ} (hd : ∀ i : V, 1 ≤ d i)
+/-- Helper form of the conditional non-Abelian Higgs-branch cut bound assuming an explicit
+D-term solution in the gauge orbit. -/
+private theorem cut_dim_bound_of_cycleArrowVanishingAssumption_aux {V : Type u} [Quiver.{v} V]
+    [Fintype V] [∀ a b : V, Fintype (a ⟶ b)] {d : V → ℕ} (hd : ∀ i : V, 1 ≤ d i)
     (hassum : CycleArrowVanishingAssumption V d) {ν : SimpleCycle V → ℂ}
     (hν : ν ∈ genericPotentialSetFor V d) {φ : TauCeti.dimensionRepSpace ℂ V d}
     (hpot : IsPotentialSolution ν φ) (hD : IsDTermSolution (selfStabilityZeta V d) φ)
@@ -713,8 +708,33 @@ theorem cut_dim_bound_of_cycleArrowVanishingAssumption {V : Type u} [Quiver.{v} 
     exact_mod_cast hreal
   omega
 
+/-- **Conditional non-Abelian Higgs-branch cut bound** (Eq. (3.14), Section 3.3):
+under `CycleArrowVanishingAssumption V d`, if `φ` is a $d$-dimensional (`∀ i, 1 ≤ d i`) King
+self-stable potential solution for a generic potential `ν ∈ genericPotentialSetFor V d`,
+then every cut `I` (`IsCut I`) satisfies
+$2 \sum_{a \in I} d_{s(a)} d_{t(a)} + \sum_{i \in V} d_i^2 \le
+\sum_{a \in Q_1} d_{s(a)} d_{t(a)} + 1$.
+By King's Proposition 6.5 (`exists_gauge_isDTermSolution_of_isKingStable`), the `TauCeti.GaugeGroup`
+orbit of `φ` contains a D-term solution, and F-term criticality and King stability are
+gauge-invariant. -/
+theorem cut_dim_bound_of_cycleArrowVanishingAssumption {V : Type u} [Quiver.{v} V] [Fintype V]
+    [∀ a b : V, Fintype (a ⟶ b)] {d : V → ℕ} (hd : ∀ i : V, 1 ≤ d i)
+    (hassum : CycleArrowVanishingAssumption V d) {ν : SimpleCycle V → ℂ}
+    (hν : ν ∈ genericPotentialSetFor V d) {φ : TauCeti.dimensionRepSpace ℂ V d}
+    (hpot : IsPotentialSolution ν φ)
+    (hstab : TauCeti.IsKingStable (selfStabilityZeta V d) φ.toQuiverRep)
+    {I : Finset (Total V)} (hI : IsCut I) :
+    2 * (∑ a ∈ I, d a.left * d a.right) + ∑ i : V, d i ^ 2 ≤
+      (∑ a : Total V, d a.left * d a.right) + 1 := by
+  obtain ⟨g, hDψ⟩ := exists_gauge_isDTermSolution_of_isKingStable (selfStabilityZeta V d) φ hstab
+  have hpotψ : IsPotentialSolution ν (g • φ) := isPotentialSolution_gauge_smul g hpot
+  have hstabψ : TauCeti.IsKingStable (selfStabilityZeta V d) (g • φ).toQuiverRep :=
+    (TauCeti.isKingStable_congr (TauCeti.RepSpace.isoOfSmulEq g rfl)
+      (selfStabilityZeta V d)).mp hstab
+  exact cut_dim_bound_of_cycleArrowVanishingAssumption_aux hd hassum hν hpotψ hDψ hstabψ hI
+
 /-- Subtracted integral form of `cut_dim_bound_of_cycleArrowVanishingAssumption`
-(``):
+(Eq. (3.14)):
 $\sum_{a \in I} d_{s(a)} d_{t(a)} \le \sum_{a \in Q_1 \setminus I} d_{s(a)} d_{t(a)} -
 \sum_{i \in V} d_i^2 + 1$. -/
 theorem cut_dim_le_compl_of_cycleArrowVanishingAssumption {V : Type u} [Quiver.{v} V] [Fintype V]
@@ -722,12 +742,11 @@ theorem cut_dim_le_compl_of_cycleArrowVanishingAssumption {V : Type u} [Quiver.{
     {d : V → ℕ} (hd : ∀ i : V, 1 ≤ d i) (hassum : CycleArrowVanishingAssumption V d)
     {ν : SimpleCycle V → ℂ} (hν : ν ∈ genericPotentialSetFor V d)
     {φ : TauCeti.dimensionRepSpace ℂ V d} (hpot : IsPotentialSolution ν φ)
-    (hD : IsDTermSolution (selfStabilityZeta V d) φ)
     (hstab : TauCeti.IsKingStable (selfStabilityZeta V d) φ.toQuiverRep)
     {I : Finset (Total V)} (hI : IsCut I) :
     (∑ a ∈ I, (d a.left * d a.right : ℤ)) ≤
       (∑ a ∈ Finset.univ \ I, (d a.left * d a.right : ℤ)) - (∑ i : V, (d i : ℤ) ^ 2) + 1 := by
-  have hbd := cut_dim_bound_of_cycleArrowVanishingAssumption hd hassum hν hpot hD hstab hI
+  have hbd := cut_dim_bound_of_cycleArrowVanishingAssumption hd hassum hν hpot hstab hI
   have hpart := Finset.sum_sdiff (f := fun a : Total V ↦ d a.left * d a.right)
     (Finset.subset_univ I)
   have hbdZ : ((2 * (∑ a ∈ I, d a.left * d a.right) + ∑ i : V, d i ^ 2 : ℕ) : ℤ) ≤
@@ -737,7 +756,7 @@ theorem cut_dim_le_compl_of_cycleArrowVanishingAssumption {V : Type u} [Quiver.{
 /-- Joint non-vacuity witness for `cut_dim_bound_of_cycleArrowVanishingAssumption` and
 `cut_dim_le_compl_of_cycleArrowVanishingAssumption` on `Cyclic433` with `d = fun _ ↦ 1`: all
 hypotheses (`1 ≤ d i`, `CycleArrowVanishingAssumption`, `ν ∈ genericPotentialSetFor`,
-`IsPotentialSolution`, `IsDTermSolution`, `IsKingStable`, and `IsCut`) hold simultaneously. -/
+`IsPotentialSolution`, `IsKingStable`, and `IsCut`) hold simultaneously. -/
 theorem nonvacuity_cut_dim_le_compl_of_cycleArrowVanishingAssumption :
     ∃ (ν : SimpleCycle Cyclic433 → ℂ)
       (φ : TauCeti.dimensionRepSpace ℂ Cyclic433 (fun _ ↦ 1)),
@@ -745,11 +764,10 @@ theorem nonvacuity_cut_dim_le_compl_of_cycleArrowVanishingAssumption :
       CycleArrowVanishingAssumption Cyclic433 (fun _ ↦ 1) ∧
       ν ∈ genericPotentialSetFor Cyclic433 (fun _ ↦ 1) ∧
       IsPotentialSolution ν φ ∧
-      IsDTermSolution (selfStabilityZeta Cyclic433 (fun _ ↦ 1)) φ ∧
       TauCeti.IsKingStable (selfStabilityZeta Cyclic433 (fun _ ↦ 1)) φ.toQuiverRep ∧
       IsCut Cyclic433.cut01 := by
-  obtain ⟨ν, ψ, hν, hpot, hD, hstab, _⟩ := exists_generic_selfStable_dterm_cut_cyclic433
-  refine ⟨ν, ψ, fun _ ↦ le_rfl, ?_, hν, hpot, hD, hstab, Cyclic433.isCut_cut01.1⟩
+  obtain ⟨ν, ψ, hν, hpot, _, hstab, _⟩ := exists_generic_selfStable_dterm_cut_cyclic433
+  refine ⟨ν, ψ, fun _ ↦ le_rfl, ?_, hν, hpot, hstab, Cyclic433.isCut_cut01.1⟩
   intro ν' hν' I' C' hC' μ hμ_in hμ_out ζ' φ' hpot' _ w hwC
   exact (simpleCycleTrace_eq_zero_of_mem_genericPotentialSet hν' I' hC' hμ_in hμ_out hpot' hwC).2
 

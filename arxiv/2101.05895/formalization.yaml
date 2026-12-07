@@ -23,8 +23,9 @@ sources:
     url: "https://arxiv.org/abs/2101.05895"
     source_category: "arxiv"
     arxiv: "2101.05895"
+    arxiv_version: "v1"
     submitted_date: "2021-01-01"
-    updated_date: "2021-01-01"
+    updated_date: "2021-01-14"
     venue: "arXiv:2101.05895"
     language: "en"
 

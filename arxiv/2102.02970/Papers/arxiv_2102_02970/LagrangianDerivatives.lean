@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hussein A. Ammar, Raviraj Adve, Shahram
    Shahbazpanahi, Gary Boudreau, "Optimizing RRH Placement Under a Noise-Limited Point-to-Point
-   Wireless Backhaul", arXiv:2102.02970 (v1), https://arxiv.org/abs/2102.02970. Original paper
+   Wireless Backhaul", arXiv:2102.02970 (v2), https://arxiv.org/abs/2102.02970. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ Formalizes the full chain-rule partial derivatives of the Marcum-$Q$ argument fa
 $J_{2_{qm}}$, $J_{3_q}$, and $J_{1_{qn}}$, the backhaul outage probability $P_{qn}$, and the
 direct Lagrangian `directLagrangian` with respect to RRH coordinates $(x_{qm}, y_{qm})$, together
 with both the abstract and integral-wired fixed-point stationarity equations on
-`cellAvgAccessRate` (`Section IV.A`, eqs. 15–22) of Ammar et al. (`arXiv:2102.02970v1`).
+`cellAvgAccessRate` (`Section IV.A`, eqs. 15–22) of Ammar et al. (`arXiv:2102.02970v2`).
 
 ## Main declarations
 

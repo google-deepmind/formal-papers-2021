@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yue Guo, Felix Dietrich, Tom Bertalan,
    Danimir T. Doncevic, Manuel Dahmen, Ioannis G. Kevrekidis, Qianxiao Li, "Personalized
-   Algorithm Generation: A Case Study in Learning ODE Integrators", arXiv:2105.01303 (v1),
+   Algorithm Generation: A Case Study in Learning ODE Integrators", arXiv:2105.01303 (v3),
    https://arxiv.org/abs/2105.01303, DOI: https://doi.org/10.1137/21M1418629. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -14,7 +14,7 @@ module
 public import Papers.arxiv_2105_01303.Oscillators
 
 /-!
-# Arbitrary-Dimension Linear and Diagonal Quadratic Systems (`arXiv:2105.01303v1`, Remark 1 & SM5)
+# Arbitrary-Dimension Linear and Diagonal Quadratic Systems (`arXiv:2105.01303v3`, Remark 1 & SM5)
 
 Formalization under standard Lean axioms of dimension-free parameter complexity, arbitrary-dimension
 autonomous linear systems $\dot{\mathbf{y}} = A \mathbf{y}$ and diagonal quadratic systems
@@ -23,7 +23,7 @@ dimension-free 2-stage 3rd-order RK-NN accuracy, and a joint intended-domain wit
 benchmark families of *Personalized Algorithm Generation: A Case Study in Learning ODE Integrators*
 by Yue Guo, Felix Dietrich, Tom Bertalan, Danimir T. Doncevic, Manuel Dahmen, Ioannis G. Kevrekidis,
 and Qianxiao Li (`method.tex` and
-`supplementary_materials.tex`, `arXiv:2105.01303v1`).
+`supplementary_materials.tex`, `arXiv:2105.01303v3`).
 
 ## Main declarations
 

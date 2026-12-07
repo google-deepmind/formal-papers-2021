@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohit Lal Bera, Sergi Julià-Farré, Maciej
    Lewenstein, Manabendra Nath Bera, "Quantum Heat Engines with Carnot Efficiency at Maximum
-   Power", arXiv:2106.01193 (v1), https://arxiv.org/abs/2106.01193, DOI:
+   Power", arXiv:2106.01193 (v3), https://arxiv.org/abs/2106.01193, DOI:
    https://doi.org/10.1103/PhysRevResearch.4.013157. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -25,10 +25,10 @@ import TauCeti.Analysis.Matrix.FunctionalCalculus
 import TauCeti.Analysis.Normed.Algebra.MatrixExponential
 
 /-!
-# Counterexamples and Repairs for Source Discrepancies in `arXiv:2106.01193v1`
+# Counterexamples and Repairs for Source Discrepancies in `arXiv:2106.01193v3`
 
 This module provides compiling counterexamples on genuine carriers under all standing assumptions
-of `arXiv:2106.01193v1` for the seven discrepancies in `README.md#formalization-notes`, paired
+of `arXiv:2106.01193v3` for the seven discrepancies in `README.md#formalization-notes`, paired
 with the corresponding repaired results proved across the paper modules, under standard Lean
 axioms.
 
@@ -56,7 +56,7 @@ axioms.
 
 ## Source correspondence
 
-`QuantSup_PowerEff_PRR_V22.tex` (`arXiv:2106.01193v1`), Sections II,
+`QuantSup_PowerEff_PRR_V22.tex` (`arXiv:2106.01193v3`), Sections II,
 III, IV, and Appendices C and E (lines 161, 200, 256–260, 269–270, 276, 280, 299, 385–387,
 433–453, 462–477).
 -/

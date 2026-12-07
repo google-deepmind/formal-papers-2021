@@ -31,7 +31,7 @@ of Burke and Lin (`arXiv:2107.04918`):
    `tendsto_mem_innerErealClarkeHorizonSubdiff_of_horizonCone_gradHull`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Topology
 open scoped InnerProductSpace Pointwise
@@ -43,6 +43,7 @@ namespace Papers.arxiv_2107_04918
 section CubeRootExample
 
 /-- Odd real cube root `x ↦ x^{1/3}` defined on all of `ℝ`. -/
+@[expose]
 noncomputable def realCubeRoot (x : ℝ) : ℝ :=
   if 0 ≤ x then x ^ ((1 : ℝ) / 3) else -((-x) ^ ((1 : ℝ) / 3))
 
@@ -82,6 +83,7 @@ lemma realCubeRoot_continuous : Continuous realCubeRoot := by
 
 /-- Burke–Lin Equation `(8)`: for `η ≥ 0`, `f(x) = x^{1/3} - η` for `x ≤ 0`
 and `f(x) = x^{1/3} + η` for `x > 0`. -/
+@[expose]
 noncomputable def jumpCubeRootFun (η : ℝ) (x : ℝ) : ℝ :=
   if x ≤ 0 then realCubeRoot x - η else realCubeRoot x + η
 
@@ -296,6 +298,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteS
 
 /-- Burke–Lin Equation `(9)`: the closed convex hull of gradients of `f` over
 `(x + δ B°) ∩ Q`. -/
+@[expose]
 noncomputable def gradHull (f : H → ℝ) (Q : Set H) (δ : ℝ) (x : H) : Set H :=
   closure (convexHull ℝ ((gradient f) '' (Metric.ball x δ ∩ Q)))
 

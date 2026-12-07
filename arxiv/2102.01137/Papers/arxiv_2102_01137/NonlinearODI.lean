@@ -27,7 +27,7 @@ blow-up estimates for locally absolutely continuous positive functions `H : ℝ 
   `Papers.arxiv_2102_01137.odiTimeExponent_lt_one_iff`,
   `Papers.arxiv_2102_01137.odiTimeExponent_eq_one_iff`,
   `Papers.arxiv_2102_01137.neg_sub_one_div_one_sub_odiTimeExponent`: the time-decay exponent
-  `γ = ((1 - k)(N - 1) + k + μ)(p - 1) / 2` from the nonlinear ODI in `arXiv:2102.01137v1` and
+  `γ = ((1 - k)(N - 1) + k + μ)(p - 1) / 2` from the nonlinear ODI in `arXiv:2102.01137v2` and
   its bridges to `criticalExp` and `lifespanExponent`.
 * `Papers.arxiv_2102_01137.withTop_le_coe_of_forall_lt`: `WithTop ℝ` upper-bound criterion from a
   uniform bound on all smaller real times.
@@ -42,7 +42,7 @@ blow-up estimates for locally absolutely continuous positive functions `H : ℝ 
 
 ## Source correspondence
 
-* `arXiv:2102.01137v1`:
+* `arXiv:2102.01137v2`:
   - ``: `Papers.arxiv_2102_01137.odiTimeExponent`,
     `Papers.arxiv_2102_01137.exists_lifespan_rpow_le_of_ae_odi`,
     `Papers.arxiv_2102_01137.exists_lifespan_exp_le_of_ae_odi`,

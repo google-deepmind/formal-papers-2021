@@ -23,8 +23,8 @@ import TauCeti.GroupTheory.PresentedGroup
 # Section 3 (Part 2C): Poset-Marker Substitutions and Corollary 3.13
 
 Formalizes the non-cyclically-reduced boundary counterexample for Theorem 3.8, the poset-marker
-generalization Theorem 3.11 (`\label{thm:posets}`), Remark 3.12 (L1340–1343), and Corollary 3.13
-(`\label{cor:ourMakanin}`) of Gray and Ruškuc, *On groups of units of special and one-relator
+generalization Theorem 3.11, Remark 3.12 (L1340–1343), and Corollary 3.13
+of Gray and Ruškuc, *On groups of units of special and one-relator
 inverse monoids* (`arXiv:2103.02995v2`), under standard Lean axioms.
 
 ## Main declarations
@@ -39,18 +39,18 @@ inverse monoids* (`arXiv:2103.02995v2`), under standard Lean axioms.
 - `freeForSubstitutionFreeGroup_of_poset_markers_of_all_mem`,
   `freeForSubstitutionFreeGroup_of_poset_markers_of_nontrivial_support`,
   `freeForSubstitutionFreeGroup_of_poset_markers`, `freeForOneRelator_of_poset_markers`,
-  `freeForOneRelator_of_poset_markers_raw_cyclicallyReduce`: Theorem 3.11 (`\label{thm:posets}`).
+  `freeForOneRelator_of_poset_markers_raw_cyclicallyReduce`: Theorem 3.11.
 - `units_mulEquiv_sandwiched_of_poset_markers`, `units_mulEquiv_presentedGroup_of_poset_markers`,
   `units_mulEquiv_presentedGroup_prod_of_poset_markers`, `isOneRelatorGroup_units_of_poset_markers`:
-  Corollary 3.13 (`\label{cor:ourMakanin}`).
+  Corollary 3.13.
 
 ## Source correspondence
 
-- Theorem 3.8 (`\label{thm:markers}`, `main.tex` L1130–1139).
-- Theorem 3.11 (`\label{thm:posets}`, L1322–1338, proof L1345–1389) and Remark 3.12 (L1340–1343).
+- Theorem 3.8 (`main.tex` L1130–1139).
+- Theorem 3.11 (L1322–1338, proof L1345–1389) and Remark 3.12 (L1340–1343).
   Note the harmless typos at L1337 (`$p_1, \dots, p_m$` for `$p_1, \dots, p_n$`) and L1347
   (`$1 \le m \le n$` for `$0 \le m \le n$`).
-- Corollary 3.13 (`\label{cor:ourMakanin}`, L1392–1406).
+- Corollary 3.13 (L1392–1406).
 
 ## Formalization notes
 
@@ -124,9 +124,9 @@ theorem markers_counterexample_not_cyclicallyReduced :
       exact (QuotientGroup.eq_one_iff (p 1)).mpr hb_mem
     exact hne1 (hinj (hmap1.trans (map_one _).symm))
 
-/-! ## 2. Poset-Marker Conditions (`\label{thm:posets}`, L1322–1343) -/
+/-! ## 2. Poset-Marker Conditions (Theorem 3.11 & Remark 3.12, L1322–1343) -/
 
-/-- Condition `(i)` of Theorem 3.11 (`\label{it:pos1}`, L1329–1330): `c i` is the unique marker
+/-- Condition `(i)` of Theorem 3.11 (L1329–1330): `c i` is the unique marker
 letter of `Set.range c` appearing in `p i`. -/
 def IsPosetMarkerType1 {α : Type u} [DecidableEq α] {β : Type v}
     (p : β → FreeGroup α) (c : β → α) (i : β) : Prop :=
@@ -142,7 +142,7 @@ theorem isPosetMarkerType1_def {α : Type u} [DecidableEq α] {β : Type v}
     IsPosetMarkerType1 p c i ↔ letterSet (p i) ∩ Set.range c = {c i} := by
   rw [isPosetMarkerType1_def]
 
-/-- Condition `(ii)` of Theorem 3.11 (`\label{it:pos2}`, L1331–1335): `c i` occurs precisely once
+/-- Condition `(ii)` of Theorem 3.11 (L1331–1335): `c i` occurs precisely once
 in `(p i).toWord`, and removing `⋃ j < i, c(p j)` from `c(p i)` leaves `{c i}`. -/
 def IsPosetMarkerType2 {α : Type u} [DecidableEq α] {β : Type v} [LT β]
     (p : β → FreeGroup α) (c : β → α) (i : β) : Prop :=
@@ -274,7 +274,7 @@ theorem hasPosetMarkers_of_private_markers {α : Type u} [DecidableEq α] {β : 
   · rintro rfl
     exact ⟨ha_mem i, i, rfl⟩
 
-/-! ## 3. Inductive Reduction and Proof of Theorem 3.11 (`\label{thm:posets}`) -/
+/-! ## 3. Inductive Reduction and Proof of Theorem 3.11 -/
 
 private lemma letterSet_cyclicallyReduce_map_of_injective {α₁ : Type*} {α₂ : Type*}
     [DecidableEq α₁] [DecidableEq α₂] {f : α₁ → α₂} (hf : Function.Injective f)
@@ -748,7 +748,7 @@ private lemma freeForSubstitutionFreeGroup_of_poset_markers_fin {α : Type u} [D
   rw [heq_end]
   exact (freeForSubstitutionFreeGroup_congr_alpha ΘEnd (P_beta k₂) {r}).mpr hPk₂
 
-/-- **Theorem 3.11 (Full-Support Case)** (`\label{thm:posets}`, L1322–1389): if every generator of
+/-- **Theorem 3.11 (Full-Support Case)** (L1322–1389): if every generator of
 `β` appears in `cyclicallyReduce r` and `p : β → FreeGroup α` satisfies `HasPosetMarkersRaw p`,
 then `p` is free for substitution into `PresentedGroup {r}` without requiring cyclic reduction
 of type-`(i)` words `p i`. -/
@@ -768,7 +768,7 @@ theorem freeForSubstitutionFreeGroup_of_poset_markers_of_all_mem
     fun p₀ a₀ ha_mem ha_priv _ _ ↦
       freeForSubstitutionFreeGroup_of_private_markers_of_all_mem hall ha_mem ha_priv
 
-/-- **Theorem 3.11 (At-Least-Two-Generator Support Case)** (`\label{thm:posets}`, L1322–1389):
+/-- **Theorem 3.11 (At-Least-Two-Generator Support Case)** (L1322–1389):
 for finite linearly ordered `β`, whenever `cyclicallyReduce r` involves at least two distinct
 letters of `β`, any `HasPosetMarkersRaw p` family is free for substitution into
 `PresentedGroup {r}`. -/
@@ -785,7 +785,7 @@ theorem freeForSubstitutionFreeGroup_of_poset_markers_of_nontrivial_support
     fun p₀ a₀ ha_mem ha_priv _ _ ↦
       freeForSubstitutionFreeGroup_of_private_markers_of_nontrivial_support ha_mem ha_priv h2
 
-/-- **Theorem 3.11 (General One-Relator Case)** (`\label{thm:posets}`, L1322–1389): for finite
+/-- **Theorem 3.11 (General One-Relator Case)** (L1322–1389): for finite
 linearly ordered `β`, any family `p : β → FreeGroup α` satisfying `HasPosetMarkers p` is free for
 substitution into `PresentedGroup {r}` for every relator `r : FreeGroup β`. -/
 theorem freeForSubstitutionFreeGroup_of_poset_markers
@@ -809,7 +809,7 @@ theorem freeForSubstitutionFreeGroup_of_poset_markers
   · rw [cyclicallyReduce_eq_self (hcr₂ i h1)]
     exact ha_mem i
 
-/-- **Theorem 3.11 (`FreeForOneRelator` Form)** (`\label{thm:posets}`, L1322–1389): for finite
+/-- **Theorem 3.11 (`FreeForOneRelator` Form)** (L1322–1389): for finite
 linearly ordered `β`, any `HasPosetMarkers p` family satisfies `FreeForOneRelator p`. -/
 theorem freeForOneRelator_of_poset_markers
     {α : Type u} {β : Type v} [DecidableEq α] [Finite β] [LinearOrder β]
@@ -817,7 +817,7 @@ theorem freeForOneRelator_of_poset_markers
     FreeForOneRelator p :=
   freeForOneRelator_iff.mpr (freeForSubstitutionFreeGroup_of_poset_markers hp)
 
-/-- **Theorem 3.11 (Cyclically Reduced Raw Form)** (`\label{thm:posets}`, L1322–1389): for finite
+/-- **Theorem 3.11 (Cyclically Reduced Raw Form)** (L1322–1389): for finite
 linearly ordered `β`, if all `p i` are cyclically reduced and `HasPosetMarkersRaw p`, then
 `FreeForOneRelator p`. -/
 theorem freeForOneRelator_of_poset_markers_raw_cyclicallyReduce
@@ -827,9 +827,9 @@ theorem freeForOneRelator_of_poset_markers_raw_cyclicallyReduce
     FreeForOneRelator p :=
   freeForOneRelator_of_poset_markers (hasPosetMarkers_of_cyclicallyReduced hp_cr hp)
 
-/-! ## 4. Corollary 3.13: One-Relator Unit Group Presentations (`\label{cor:ourMakanin}`) -/
+/-! ## 4. Corollary 3.13: One-Relator Unit Group Presentations -/
 
-/-- **Corollary 3.13 (Sandwiched Form)** (`\label{cor:ourMakanin}`, L1392–1406): if the
+/-- **Corollary 3.13 (Sandwiched Form)** (L1392–1406): if the
 minimal-piece subgroup of `SpecialInverseMonoid {r}` admits a finite linearly ordered free basis `φ`
 satisfying `HasPosetMarkers`, then `(SpecialInverseMonoid {r})ˣ` is isomorphic to
 `SandwichedGroup (minimalPieceFactorisation (fun _ : Unit ↦ r)) φ`. -/
@@ -842,8 +842,8 @@ noncomputable def units_mulEquiv_sandwiched_of_poset_markers
       (SpecialInverseMonoid ({r} : Set (FreeMonoid (α × Bool))))ˣ :=
   units_mulEquiv_sandwiched_of_freeForOneRelator r φ (freeForOneRelator_of_poset_markers hp)
 
-/-- **Corollary 3.13 (`FreeForOneRelator` One-Relator Statement)** (`\label{cor:ourMakanin}`,
-L1392–1406): if the minimal-piece subgroup of `SpecialInverseMonoid {r}` admits a finite linearly
+/-- **Corollary 3.13 (`FreeForOneRelator` One-Relator Statement)** (L1392–1406):
+if the minimal-piece subgroup of `SpecialInverseMonoid {r}` admits a finite linearly
 ordered free basis `φ` satisfying `HasPosetMarkers`, then `(SpecialInverseMonoid {r})ˣ` is a
 one-relator group. -/
 theorem isOneRelatorGroup_units_of_poset_markers
@@ -854,7 +854,7 @@ theorem isOneRelatorGroup_units_of_poset_markers
     Group.IsOneRelatorGroup (SpecialInverseMonoid ({r} : Set (FreeMonoid (α × Bool))))ˣ :=
   isOneRelatorGroup_units_of_freeForOneRelator r φ (freeForOneRelator_of_poset_markers hp)
 
-/-- **Corollary 3.13 (Outer-Substitution Presentation)** (`\label{cor:ourMakanin}`, L1392–1406):
+/-- **Corollary 3.13 (Outer-Substitution Presentation)** (L1392–1406):
 explicit one-relator presentation for `(SpecialInverseMonoid {r})ˣ` obtained by rewriting `r`
 via `q : κ → FreeMonoid (α × Bool)` and basis expressions `q' : κ → FreeMonoid (β × Bool)` under
 `HasPosetMarkers`. -/
@@ -873,7 +873,7 @@ noncomputable def units_mulEquiv_presentedGroup_of_poset_markers
   units_mulEquiv_presentedGroup_of_freeForOneRelator r φ (freeForOneRelator_of_poset_markers hp)
     q q' hq' rOuter hr
 
-/-- **Corollary 3.13 (Minimal-Piece Product Presentation)** (`\label{cor:ourMakanin}`, L1396–1401):
+/-- **Corollary 3.13 (Minimal-Piece Product Presentation)** (L1396–1401):
 if `r ≡ r₁ ⋯ rₖ` is the decomposition into minimal invertible pieces and each piece `q` is
 expressed in the `HasPosetMarkers` free basis `φ` as `w' q`, then `(SpecialInverseMonoid {r})ˣ`
 is isomorphic to `PresentedGroup {toFreeGroup (r₁' ⋯ rₖ')}`. -/

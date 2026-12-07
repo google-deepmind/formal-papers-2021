@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2111.10825"
-  description: "Lean 4 formalization of \"$g$-invariant on unary Hermitian lattices over imaginary quadratic fields with class number $2$ or $3$\" (arXiv:2111.10825)."
+  description: "Lean 4 formalization of \"$g$-invariant on unary Hermitian lattices over imaginary quadratic fields with class number $2$ or $3$\" (arXiv:2111.10825v3)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -13,18 +13,20 @@ sources:
   - title: "$g$-invariant on unary Hermitian lattices over imaginary quadratic fields with class number $2$ or $3$"
     authors:
       - "Jingbo Liu"
-    id: "https://arxiv.org/abs/2111.10825"
+    id: "https://arxiv.org/abs/2111.10825v3"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2021
-    url: "https://arxiv.org/abs/2111.10825"
+    url: "https://arxiv.org/abs/2111.10825v3"
     source_category: "arxiv"
     arxiv: "2111.10825"
+    arxiv_version: "v3"
     submitted_date: "2021-11-21"
     updated_date: "2022-12-08"
+    doi: "10.1016/j.jalgebra.2022.12.007"
     venue: "Journal of Algebra 2023"
 
 classification:

@@ -27,7 +27,7 @@ import TauCeti.InformationTheory.KullbackLeibler.Pinsker
 
 Formalizes the information-theoretic fair machine learning framework from Section 3 and Appendix I
 of Guo et al., "Tight Mutual Information Estimation With Contrastive Fenchel-Legendre Optimization"
-(`arXiv:2107.01131v1`), under standard Lean axioms:
+(`arXiv:2107.01131v3`), under standard Lean axioms:
 
 1. **Demographic parity** (Dwork et al. 2012, lines 2253–2262): binary
    `binaryDemographicParity` and multi-group `demographicParity`, bounds `[0, 1]`, off-diagonal
@@ -85,7 +85,7 @@ of Guo et al., "Tight Mutual Information Estimation With Contrastive Fenchel-Leg
 
 ## Source correspondence
 
-`FLO-neurips-2022-camera-ready.tex` (`arXiv:2107.01131v1`):
+`FLO-neurips-2022-camera-ready.tex` (`arXiv:2107.01131v3`):
 Section 3 and Appendix I (lines 2246–2292, ``). In the display at line 2260,
 the typographical omission of `= 1` inside $\mathbb{P}(\hat{Y} \mid S = s')$ is read per the
 preceding binary definition as $|\mathbb{P}(\hat{Y} = y_1 \mid S = s) -

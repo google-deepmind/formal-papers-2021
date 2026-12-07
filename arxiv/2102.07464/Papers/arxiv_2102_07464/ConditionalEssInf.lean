@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Paul Dommel and Alois Pichler, "Foundations of Multistage Stochastic Programming",
-arXiv:2102.07464 (v1), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
+arXiv:2102.07464 (v2), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -15,7 +15,7 @@ import Papers.arxiv_2102_07464.Defs
 # Conditional Essential Infima and Measurable Lower Envelopes
 
 This module formalizes Section 2.2 (Remarks 2.3–2.5) of Paul Dommel and Alois Pichler,
-*Foundations of Multistage Stochastic Programming* (`arXiv:2102.07464v1`), developing
+*Foundations of Multistage Stochastic Programming* (`arXiv:2102.07464v2`), developing
 Doob–Dynkin factorizations of conditional essential infima, $\sigma(X)$-measurable lower
 envelopes, and the trivial $\sigma$-algebra caveat.
 
@@ -35,7 +35,7 @@ envelopes, and the trivial $\sigma$-algebra caveat.
 
 ## Source correspondence
 
-Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v1`,
+Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v2`,
 Section 2.2):
 
 - Remark 2.3 and conditional Doob–Dynkin factorization (lines 312–316):

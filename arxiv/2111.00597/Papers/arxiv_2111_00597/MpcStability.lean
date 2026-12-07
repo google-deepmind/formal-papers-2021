@@ -18,16 +18,17 @@ public import PaperLib.Dynamics.HybridSystem.Stability
 # MPC Infinite-Horizon Suboptimality and Relaxed Dynamic Programming Stability
 
 Formalizes Sections 1.5 and 5.1.3 of Saskia Dietze and Martin A. Grepl, *"Reduced Order Model
-Predictive Control for Parametrized Parabolic Partial Differential Equations"* (`arXiv:2111.00597`,
-`2021-10-31`, compiled source `rb_mpc_arxiv.tex`), under standard Lean axioms:
+Predictive Control for Parametrized Parabolic Partial Differential Equations"*
+(`arXiv:2111.00597v2`, updated `2022-10-25`, compiled source `rb_mpc_arxiv.tex`), under standard
+Lean axioms:
 
 - Discrete infinite-horizon cost `infiniteCost` (`eq:FE_Cost_func`), infinite-horizon optimal value
   `infiniteOptimalValue`, and closed-loop infinite cost `closedLoopInfiniteCost`.
-- Proposition 1.3 (`prop:RelaxedDPP`): relaxed dynamic programming infinite-horizon suboptimality
+- Proposition 1.8 (`prop:RelaxedDPP`): relaxed dynamic programming infinite-horizon suboptimality
   and global asymptotic stability (`Dynamics.invClassKInf` overshoot + `Filter.Tendsto`), in
   trajectory-wise, global tracking, and autonomous forms.
 - Multi-step MPC (`rem:Multistep_Definition`, `eq:Multistep_Lyapunov`), exponential controllability
-  and Bellman shift bounds (Remark lines 470–475), and `feSuboptimalityDegree` (Section 5.1.3).
+  and Bellman shift bounds (Remark lines 518–524), and `feSuboptimalityDegree` (Section 5.1.3).
 -/
 
 public section
@@ -57,7 +58,7 @@ theorem infiniteCost_def (y_d : ℕ → Y) (u_d : ℕ → EuclideanSpace ℝ (Fi
     (y : ℕ → Y) (u : ℕ → EuclideanSpace ℝ (Fin m)) : S.infiniteCost y_d u_d y u =
       ∑' k : ℕ, ENNReal.ofReal (S.runningCost (y_d k) (u_d k) (y k) (u k)) := by rfl
 
-/-- Infinite-horizon optimal value function `J_∞*(y₀; μ)` (`dfntn` line 416). -/
+/-- Infinite-horizon optimal value function `J_∞*(y₀; μ)` (`dfntn` line 456). -/
 def infiniteOptimalValue (U_step : Set (EuclideanSpace ℝ (Fin m)))
     (y_d : ℕ → Y) (u_d : ℕ → EuclideanSpace ℝ (Fin m)) (y₀ : Y) : ℝ≥0∞ :=
   ⨅ u ∈ {u : ℕ → EuclideanSpace ℝ (Fin m) | ∀ k, u k ∈ U_step},
@@ -76,7 +77,7 @@ theorem infiniteOptimalValue_le_infiniteCost {U_step : Set (EuclideanSpace ℝ (
       S.infiniteCost y_d u_d (S.infiniteStateTrajectory y₀ u) u := by
   rw [infiniteOptimalValue_def]; exact biInf_le _ hu
 
-/-- Closed-loop infinite-horizon cost `J_∞^κ(y₀; μ) = J_∞(y_κ, κ(y_κ); μ)` (line 429). -/
+/-- Closed-loop infinite-horizon cost `J_∞^κ(y₀; μ) = J_∞(y_κ, κ(y_κ); μ)` (line 471). -/
 def closedLoopInfiniteCost (κ : Y → EuclideanSpace ℝ (Fin m))
     (y_d : ℕ → Y) (u_d : ℕ → EuclideanSpace ℝ (Fin m)) (y₀ : Y) : ℝ≥0∞ :=
   S.infiniteCost y_d u_d (S.closedLoopTrajectory κ y₀) (fun k ↦ κ (S.closedLoopTrajectory κ y₀ k))
@@ -103,7 +104,7 @@ theorem infiniteOptimalValue_le_closedLoopInfiniteCost
     S.infiniteOptimalValue U_step y_d u_d y₀ ≤ S.closedLoopInfiniteCost κ y_d u_d y₀ :=
   S.infiniteOptimalValue_le_closedLoopInfiniteCost_along y_d u_d y₀ fun _ ↦ hκ _
 
-/-! ### 2. Proposition 1.3: Relaxed Dynamic Programming Suboptimality and GAS -/
+/-! ### 2. Proposition 1.8: Relaxed Dynamic Programming Suboptimality and GAS -/
 
 section RelaxedDpp
 
@@ -208,7 +209,7 @@ theorem mul_sum_runningCost_le_of_lyapunov {V : ℕ → Y → ℝ}
     (fun k ↦ by dsimp only [u_κ]; rw [← heq]; exact hlyap k) M
   simpa only [u_κ, ← heq, closedLoopTrajectory_zero] using h
 
-/-- **Proposition 1.3 (Trajectory-wise Suboptimality, `prop:RelaxedDPP` & Section 3.3 L904)**. -/
+/-- **Proposition 1.8 (Trajectory-wise Suboptimality, `prop:RelaxedDPP` & Section 3.3 L956)**. -/
 theorem relaxedDpp_suboptimality_along {V : ℕ → Y → ℝ} (hω : ω ∈ Set.Ioc (0 : ℝ) 1)
     (hκ : ∀ k, κ (S.closedLoopTrajectory κ y₀ k) ∈ U_step)
     (hV_nonneg : ∀ k, 0 ≤ V k (S.closedLoopTrajectory κ y₀ k))
@@ -229,7 +230,7 @@ theorem relaxedDpp_suboptimality_along {V : ℕ → Y → ℝ} (hω : ω ∈ Set
     rw [closedLoopInfiniteCost_def]; change S.infiniteCost y_d u_d _ u_κ = _; rw [heq]
   simpa only [← hcost, closedLoopTrajectory_zero] using h
 
-/-- **Proposition 1.3 (Global Suboptimality, `prop:RelaxedDPP` L433–441)**. -/
+/-- **Proposition 1.8 (Global Suboptimality, `prop:RelaxedDPP` L475–491)**. -/
 theorem relaxedDpp_suboptimality {V : ℕ → Y → ℝ} (hω : ω ∈ Set.Ioc (0 : ℝ) 1)
     (hκ : ∀ y, κ y ∈ U_step) (hV_nonneg : ∀ k y, 0 ≤ V k y)
     (hlyap : ∀ k y,
@@ -241,7 +242,7 @@ theorem relaxedDpp_suboptimality {V : ℕ → Y → ℝ} (hω : ω ∈ Set.Ioc (
   exact S.relaxedDpp_suboptimality_along hω (fun _ ↦ hκ _) (fun k ↦ hV_nonneg k _) fun k ↦ by
     rw [S.closedLoopTrajectory_succ]; exact hlyap k _
 
-/-- **Proposition 1.3 (Trajectory-wise Global Asymptotic Stability, `prop:RelaxedDPP` & L904)**. -/
+/-- **Proposition 1.8 (Trajectory-wise Global Asymptotic Stability, `prop:RelaxedDPP` & L956)**. -/
 theorem relaxedDpp_globalAsymptoticStability_along {V : ℕ → Y → ℝ} (hω : ω ∈ Set.Ioc (0 : ℝ) 1)
     (hρ₁ : ODE.IsClassKInf ρ₁) (hρ₂ : ODE.IsClassKInf ρ₂) (hρ₃ : ODE.IsClassKInf ρ₃)
     (hlyap : ∀ k, V (k + 1) (S.closedLoopTrajectory κ y₀ (k + 1)) +
@@ -268,7 +269,7 @@ theorem relaxedDpp_globalAsymptoticStability_along {V : ℕ → Y → ℝ} (hω 
     (fun k ↦ by dsimp only [u_κ]; rw [← heq]; exact hl_lower k)
   simpa only [← heq] using h
 
-/-- **Proposition 1.3 (Global Asymptotic Stability, `prop:RelaxedDPP`, `eq:AsympStabCond`)**. -/
+/-- **Proposition 1.8 (Global Asymptotic Stability, `prop:RelaxedDPP`, `eq:AsympStabCond`)**. -/
 theorem relaxedDpp_globalAsymptoticStability {V : ℕ → Y → ℝ} (hω : ω ∈ Set.Ioc (0 : ℝ) 1)
     (hκ : ∀ y, κ y ∈ U_step)
     (hρ₁ : ODE.IsClassKInf ρ₁) (hρ₂ : ODE.IsClassKInf ρ₂) (hρ₃ : ODE.IsClassKInf ρ₃)
@@ -323,7 +324,7 @@ end RelaxedDpp
 
 /-! ### 3. Multi-Step MPC, Exponential Controllability, and FE Suboptimality Degree -/
 
-/-- Multi-step FE-MPC feedback law `κ(y₀, i) = u^{*, i+1}` (`rem:Multistep_Definition` L401). -/
+/-- Multi-step FE-MPC feedback law `κ(y₀, i) = u^{*, i+1}` (`rem:Multistep_Definition` L443). -/
 def nStepFeedback {n : ℕ} (hnK : n ≤ K) (hK : 0 < K)
     {U_ad : Set (Fin K → EuclideanSpace ℝ (Fin m))}
     (hne : U_ad.Nonempty) (hclosed : IsClosed U_ad) (hconv : Convex ℝ U_ad)
@@ -423,12 +424,13 @@ theorem nStepClosedLoopTrajectory_mul {n : ℕ} (hn : 0 < n)
     S.nStepClosedLoopTrajectory hn κ_n y₀ (q * n) = S.nStepMacroTrajectory κ_n y₀ q := by
   simpa using S.nStepClosedLoopTrajectory_mul_add hn κ_n y₀ q (Nat.zero_le n)
 
-/-- For `n = 1`, `nStepClosedLoopTrajectory` reduces to `closedLoopTrajectory` (`L403`). -/
+/-- For `n = 1`, `nStepClosedLoopTrajectory` reduces to `closedLoopTrajectory` (`L444`). -/
 theorem nStepClosedLoopTrajectory_one_eq (κ : Y → EuclideanSpace ℝ (Fin m)) (y₀ : Y) :
     S.nStepClosedLoopTrajectory zero_lt_one (fun _ y _ ↦ κ y) y₀ = S.closedLoopTrajectory κ y₀ := by
   let κ₁ : ℕ → Y → Fin 1 → EuclideanSpace ℝ (Fin m) := fun _ y _ ↦ κ y
   funext k; induction k with
-  | zero => rfl
+  | zero =>
+    rw [nStepClosedLoopTrajectory_def, infiniteStateTrajectory_zero, closedLoopTrajectory_zero]
   | succ k ih =>
     have hmacro : S.nStepMacroTrajectory κ₁ y₀ k = S.closedLoopTrajectory κ y₀ k := by
       rw [← S.nStepClosedLoopTrajectory_mul zero_lt_one κ₁ y₀ k, Nat.mul_one]; exact ih
@@ -437,7 +439,7 @@ theorem nStepClosedLoopTrajectory_one_eq (κ : Y → EuclideanSpace ℝ (Fin m))
       ← nStepClosedLoopTrajectory_def, ih, S.closedLoopTrajectory_succ, nStepControlSeq_def,
       Nat.div_one, hmacro]
 
-/-- **Multi-step Relaxed Dynamic Programming Suboptimality** (`eq:Multistep_Lyapunov`, L494). -/
+/-- **Multi-step Relaxed Dynamic Programming Suboptimality** (`eq:Multistep_Lyapunov`, L540). -/
 theorem nStepRelaxedDpp_suboptimality {n : ℕ} (hn : 0 < n)
     {U_step : Set (EuclideanSpace ℝ (Fin m))} {κ_n : ℕ → Y → Fin n → EuclideanSpace ℝ (Fin m)}
     {y_d : ℕ → Y} {u_d : ℕ → EuclideanSpace ℝ (Fin m)} {V : ℕ → ℝ} {y₀ : Y} {ω : ℝ}
@@ -483,7 +485,7 @@ theorem nStepRelaxedDpp_suboptimality {n : ℕ} (hn : 0 < n)
       (u_d k) (S.nStepClosedLoopTrajectory hn κ_n y₀ k) (S.nStepControlSeq hn κ_n y₀ k)
   linarith [mul_le_mul_of_nonneg_left hle_sum hω.1.le, hmacro_sum M, hV_nonneg M]
 
-/-- **Exponential Controllability Geometric Value Bound** (Remark at lines 470–475). -/
+/-- **Exponential Controllability Geometric Value Bound** (Remark at lines 518–524). -/
 theorem infiniteOptimalValue_le_of_expControllability
     {U_step : Set (EuclideanSpace ℝ (Fin m))} {y_d : ℕ → Y}
     {u_d u : ℕ → EuclideanSpace ℝ (Fin m)} {y₀ : Y} {C o l_min : ℝ}
@@ -512,13 +514,13 @@ theorem infiniteOptimalValue_le_of_expControllability
     _ = C / (1 - o) * l_min := by ring
 
 /-- Under exponential controllability (`o ∈ (0, 1)`), any geometric horizon suboptimality estimate
-`1 - A * o ^ K` converges to `1` as `K → ∞` (Remark line 474: `ω_K(μ) → 1` as `K → ∞`). -/
+`1 - A * o ^ K` converges to `1` as `K → ∞` (Remark line 523: `ω_K(μ) → 1` as `K → ∞`). -/
 theorem tendsto_expControllability_horizon_discount (A : ℝ) {o : ℝ} (ho : o ∈ Set.Ioo (0 : ℝ) 1) :
     Filter.Tendsto (fun K : ℕ ↦ 1 - A * o ^ K) Filter.atTop (nhds 1) := by
   have hp := tendsto_pow_atTop_nhds_zero_of_lt_one ho.1.le ho.2
   simpa only [mul_zero, sub_zero] using tendsto_const_nhds.sub (hp.const_mul A)
 
-/-- **Bellman One-Step Shift Inequality for `optimalValue` when `σ₂ = 0`** (Remark L405 & L470). -/
+/-- **Bellman One-Step Shift Inequality for `optimalValue` when `σ₂ = 0`** (Remark L447 & L518). -/
 theorem optimalValue_shift_le_of_sigma2_zero (hσ₂ : S.σ₂ = 0) (hK : 0 < K)
     {U_step : Set (EuclideanSpace ℝ (Fin m))} {U_ad : Set (Fin K → EuclideanSpace ℝ (Fin m))}
     (hU : U_ad = {u | ∀ k, u k ∈ U_step})
@@ -553,7 +555,9 @@ theorem optimalValue_shift_le_of_sigma2_zero (hσ₂ : S.σ₂ = 0) (hK : 0 < K)
     induction r with
     | zero =>
       change S.stateTrajectory y₁ u_shift 0 = t.1 (⟨0, hK⟩ : Fin K).succ
-      rw [S.stateTrajectory_zero, hy_t, S.stateTrajectory_succ]; rfl
+      rw [S.stateTrajectory_zero, hy_t, S.stateTrajectory_succ,
+        show (⟨0, hK⟩ : Fin K).castSucc = 0 from rfl, S.stateTrajectory_zero]
+      simp only [y₁, u₁, optimalFeedback_def, t]
     | succ r ihr =>
       have hr_lt : r < K := Nat.lt_of_succ_lt hr
       change S.stateTrajectory y₁ u_shift (⟨r, hr_lt⟩ : Fin K).succ =
@@ -573,7 +577,8 @@ theorem optimalValue_shift_le_of_sigma2_zero (hσ₂ : S.σ₂ = 0) (hK : 0 < K)
     simp only [u_shift, not_lastStep_add_lt hK, ↓reduceDIte]; rfl
   have hval_le := S.optimalValue_le_costFunctional hK hne hclosed hconv y₁ y_d u_d hu_shift_mem
   have hJ0 : S.optimalValue hK hne hclosed hconv y₀ y_d u_d =
-      S.costFunctional hK y_d u_d t.1 t.2.2 := rfl
+      S.costFunctional hK y_d u_d t.1 t.2.2 :=
+    S.optimalValue_def hK hne hclosed hconv y₀ y_d u_d
   rw [hJ0, costFunctional_def]; rw [costFunctional_def] at hval_le
   rw [hσ₂, zero_div, zero_mul, add_zero, controlNormSq_def] at hval_le ⊢
   have hy1_eq : t.1 (⟨0, hK⟩ : Fin K).succ = y₁ := by
@@ -581,8 +586,9 @@ theorem optimalValue_shift_le_of_sigma2_zero (hσ₂ : S.σ₂ = 0) (hK : 0 < K)
     rwa [show (⟨0, Nat.lt_succ_of_lt hK⟩ : Fin (K + 1)) = 0 from rfl, S.stateTrajectory_zero] at h0
   rcases Nat.eq_or_lt_of_le hK with hK1 | hK_gt1
   · subst hK1; simp only [Fin.sum_univ_one, Pi.sub_apply] at hval_le ⊢
-    rw [show (0 : Fin 1) = ⟨0, zero_lt_one⟩ from rfl, hy1_eq,
-      show t.2.2 ⟨0, zero_lt_one⟩ = u₁ from rfl]
+    have hu0 : t.2.2 ⟨0, zero_lt_one⟩ = u₁ :=
+      (S.optimalFeedback_def zero_lt_one hne hclosed hconv y_d u_d y₀).symm
+    rw [show (0 : Fin 1) = ⟨0, zero_lt_one⟩ from rfl, hy1_eq, hu0]
     rw [show (0 : Fin 1).succ = Fin.last 1 from rfl, hy_shift_last,
       show u_shift 0 = v_last by simp [u_shift]] at hval_le
     simp only [y_d, u_d] at hval_le ⊢; rw [runningCost_def]; linarith
@@ -610,7 +616,8 @@ theorem optimalValue_shift_le_of_sigma2_zero (hσ₂ : S.σ₂ = 0) (hK : 0 < K)
         simp only [Pi.sub_apply, u_d, u_shift, hnot, ↓reduceDIte]
     have hctrl_orig : ∑ k : Fin (K' + 2), ‖(t.2.2 - u_d) k‖ ^ 2 =
         ‖u₁ - u_d0‖ ^ 2 + ∑ i : Fin (K' + 1), ‖t.2.2 i.succ - u_d0‖ ^ 2 := by
-      rw [Fin.sum_univ_succ]; rfl
+      have hu0 : t.2.2 0 = u₁ := (S.optimalFeedback_def hK hne hclosed hconv y_d u_d y₀).symm
+      rw [Fin.sum_univ_succ]; simp only [Pi.sub_apply, u_d, hu0]
     simp only [y_d] at hval_le ⊢; rw [hobs_shift, hctrl_shift] at hval_le
     rw [hobs_orig, hctrl_orig, runningCost_def]; linarith
 
@@ -648,7 +655,7 @@ theorem feSuboptimalityNum_def (y₀ : Y) (y_d : Fin K → Y) (u_d : Fin K → E
           (S.stateStep y₀ (S.optimalFeedback hK hne hclosed hconv y_d u_d y₀))
           y_d_next u_d_next := by rfl
 
-/-- Full-order FE-MPC suboptimality degree `\tilde{\omega}_K(\mu)` (Section 5.1.3, line 1358). -/
+/-- Full-order FE-MPC suboptimality degree `\tilde{\omega}_K(\mu)` (Section 5.1.3, line 1477). -/
 def feSuboptimalityDegree (y_d0 y₀ : Y) (y_d : Fin K → Y) (u_d : Fin K → EuclideanSpace ℝ (Fin m))
     (y_d_next : Fin K → Y) (u_d_next : Fin K → EuclideanSpace ℝ (Fin m)) : ℝ :=
   S.feSuboptimalityNum hK hne hclosed hconv hne_next hclosed_next hconv_next
@@ -677,7 +684,7 @@ theorem runningCost_pos_of_feSuboptimalityDegree_pos {y_d0 y₀ : Y} {y_d : Fin 
   · rw [feSuboptimalityDegree_def, ← h0, div_zero] at hpos; exact absurd hpos (lt_irrefl 0)
   · exact hlt
 
-/-- Positivity of `feSuboptimalityDegree` yields `eq:FE_RelaxedDPP_Lyapunov` (L461). -/
+/-- Positivity of `feSuboptimalityDegree` yields `eq:FE_RelaxedDPP_Lyapunov` (L509). -/
 theorem feSuboptimalityDegree_lyapunov {y_d0 y₀ : Y} {y_d : Fin K → Y}
     {u_d : Fin K → EuclideanSpace ℝ (Fin m)} {y_d_next : Fin K → Y}
     {u_d_next : Fin K → EuclideanSpace ℝ (Fin m)}

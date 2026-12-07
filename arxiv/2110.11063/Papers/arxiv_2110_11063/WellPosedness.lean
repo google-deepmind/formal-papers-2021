@@ -64,19 +64,19 @@ axioms on canonical fractional Sobolev, domain `L²`, and exterior quotient trac
 ## Source correspondence
 
 * `MAIN.tex` (`arXiv:2110.11063v1`):
-  * Section 3 (`\label{sec:wellposedness-DN}`):
-    * Bilinear form `B_Ψ` and Lemma 3.1 (`\label{boundedness}`): `perturbationFormCLM`,
+  * Section 3:
+    * Bilinear form `B_Ψ` and Lemma 3.1: `perturbationFormCLM`,
       `norm_perturbationFormCLM_le`, `abs_perturbationFormCLM_le`.
-    * Lemma 3.2 (`\label{coercivity}`): `exists_coercive_perturbationForm`.
-    * Proposition 3.3 (`\label{wellposed}`): `IsDirichletEigenvalue`, `dirichletSpectrum`,
+    * Lemma 3.2: `exists_coercive_perturbationForm`.
+    * Proposition 3.3: `IsDirichletEigenvalue`, `dirichletSpectrum`,
       `countable_dirichletSpectrum`, `exists_nondecreasing_tendsto_superset_dirichletSpectrum`,
       `wellposed_of_not_mem_dirichletSpectrum`, `wellposed_shifted`, `wellposed_sequence`.
-    * Condition (3) (`\label{eigenvalues}`) and Remark 3.4 (`\label{wellposedadjoint}`):
+    * Condition `(4)` and Remark 3.4:
       `ZeroNotDirichletEigenvalue`, `zeroNotDirichletEigenvalue_iff_not_mem_dirichletSpectrum`,
       `zeroNotDirichletEigenvalue_opAdjoint_iff`, `poissonOp`.
-    * Proposition 3.5 (`\label{DNmaps}`): `dnMap`, `dnMap_apply_apply`, `dnMap_adjoint_eq`.
-  * Section 6 (`\label{sec:proofs-main}`):
-    * Lemma 6.1 (`\label{alex}`): `alessandrini_identity`.
+    * Proposition 3.5: `dnMap`, `dnMap_apply_apply`, `dnMap_adjoint_eq`.
+  * Section 6:
+    * Lemma 6.1: `alessandrini_identity`.
 
 ## Formalization notes
 
@@ -171,7 +171,7 @@ theorem inner_restrictToDomainLp_eq_inner_toLp {s : ℝ} {Ω : Set E}
 
 /-- Symmetric form: for any `u : H^s(E)` and `v ∈ tildeSubmodule E s Ω`, the `L²(Ω)` inner product
 agrees with the global `L²(E)` inner product `⟪u.toLp, v.toLp⟫_ℝ`. -/
-theorem inner_restrictToDomainLp_eq_inner_toLp_right {s : ℝ} {Ω : Set E}
+private theorem inner_restrictToDomainLp_eq_inner_toLp_right {s : ℝ} {Ω : Set E}
     (u : RealFracSobolev E s) {v : RealFracSobolev E s} (hv : v ∈ tildeSubmodule E s Ω) :
     ⟪restrictToDomainLp Ω u.toLp, restrictToDomainLp Ω v.toLp⟫_ℝ = ⟪u.toLp, v.toLp⟫_ℝ := by
   rw [real_inner_comm, inner_restrictToDomainLp_eq_inner_toLp hv u, real_inner_comm]

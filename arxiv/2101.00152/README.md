@@ -1,5 +1,7 @@
 # Energy Stable Runge–Kutta Discontinuous Galerkin Schemes for Fourth Order Gradient Flows
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the continuous theory, spatial discontinuous Galerkin discretization,
 invariant energy quadratization (IEQ) reformulations, $s$-stage LEQRK-DG schemes,
 predictor-corrector LEQRK-DG-PC algorithms, and exact Swift–Hohenberg benchmark verifications from

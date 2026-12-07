@@ -1,8 +1,10 @@
-# Formalization of `arXiv:2111.02921v1`
+# Formalization of `arXiv:2111.02921v5`
+
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 - **Title**: Map-Assisted Constellation Design for mmWave WDM with OAM in Short-Range LOS Environment
 - **Authors**: Yuan Wang, Chen Gong, Nuo Huang, Zhengyuan Xu
-- **arXiv**: [arXiv:2111.02921v1](https://arxiv.org/abs/2111.02921) (`cs.IT`, `eess.SP`, `math.IT`; submitted `2021-11-04`, updated `2022-10-11`)
+- **arXiv**: [arXiv:2111.02921v5](https://arxiv.org/abs/2111.02921) (`cs.IT`, `eess.SP`, `math.IT`; submitted `2021-11-04`, updated `2022-10-11`)
 - **Namespace**: `Papers.arxiv_2111_02921`
 - **Axioms**: Proved entirely **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero custom axioms.
 
@@ -40,7 +42,7 @@ This formalization covers every analytical model, algebraic reformulation, link-
 
 ## Formalization Notes
 
-The following discrepancies appear in the compiled TeX of Yuan Wang, Chen Gong, Nuo Huang, and Zhengyuan Xu, *"Map-Assisted Constellation Design for mmWave WDM with OAM in Short-Range LOS Environment"* (`arXiv:2111.02921v1`). None of these discrepancies affect the main perturbation bounds (Theorems 1 and 2) or the scaling-invariance results.
+The following discrepancies appear in the compiled TeX of Yuan Wang, Chen Gong, Nuo Huang, and Zhengyuan Xu, *"Map-Assisted Constellation Design for mmWave WDM with OAM in Short-Range LOS Environment"* (`arXiv:2111.02921v5`). None of these discrepancies affect the main perturbation bounds (Theorems 1 and 2) or the scaling-invariance results.
 
 ### 1. Missing $\lambda_a / \lambda_i$ Factor in `\eqref{equ.gi_gj}` and `\eqref{equ.aij1_aij2}`
 

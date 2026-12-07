@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lei Xie, Peilan Wang, S. H. Song, Khaled B.
    Letaief, "Perceptive Mobile Network with Distributed Target Monitoring Terminals: Leaking
-   Communication Energy for Sensing", arXiv:2112.14391 (v1), https://arxiv.org/abs/2112.14391.
+   Communication Energy for Sensing", arXiv:2112.14391 (v2), https://arxiv.org/abs/2112.14391.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 # Zero-Forcing and ZF-ISAC Transmit Precoding
 
 This module formalizes Section IV.A.1 (Eqs. 31–41, Lemma 1) and Appendix B (Eqs. 58–60) of
-`arXiv:2112.14391v1`, covering Gram matrix inverse properties, the Zero-Forcing (ZF) precoder
+`arXiv:2112.14391v2`, covering Gram matrix inverse properties, the Zero-Forcing (ZF) precoder
 $\mathbf{F}_{\mathrm{ZF}}$, geometric coefficients $C_b \in [0, 1]$ and $C_a$, the augmented ISAC
 channel $\mathbf{H}_e(\lambda_a)$, the explicit Schur-complement block inverse equal to
 $(\mathbf{H}_e^\mathrm{H}\mathbf{H}_e)^{-1}$, the non-circular ZF-ISAC scale $\mu_a(\lambda_a)$
@@ -59,7 +59,7 @@ $\lambda_a^\star$, and target transmit power $P_{\mathrm{ZF,tgt}}$ under standar
 
 * Section IV.A.1, Eqs. (31)–(41) and Appendix B,
   Eqs. (58)–(60) of
-  `ISAC_PMN_test2.tex` (`arXiv:2112.14391v1`).
+  `ISAC_PMN_test2.tex` (`arXiv:2112.14391v2`).
 
 ## Formalization notes
 

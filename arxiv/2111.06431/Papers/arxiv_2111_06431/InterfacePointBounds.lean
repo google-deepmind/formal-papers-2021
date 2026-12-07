@@ -10,19 +10,27 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2111_06431.BeamWeightedHardy
+public import Papers.arxiv_2111_06431.BeamOperator
+public import Papers.arxiv_2111_06431.DecayRateOptimization
+
+import Papers.arxiv_2111_06431.BeamRegularity
+import Papers.arxiv_2111_06431.BeamWeightedHardy
+import Papers.arxiv_2111_06431.ContradictionEstimates
+import Papers.arxiv_2111_06431.HardyInterpolation
+import Papers.arxiv_2111_06431.InterfaceEstimates
+import Papers.arxiv_2111_06431.StepanovHardy
 
 /-!
-# Simultaneous Interior Interface Point Selection (`\eqref{PSBKV73}`)
+# Simultaneous Interior Interface Point Selection (`(4.39)`)
 
-Formalization of the simultaneous interior interface point bound (`\eqref{PSBKV73}`) in
-Section 4 (`\label{PSBKV}`) of Fathi Hassine, *Stabilization for Euler-Bernoulli beam equation
+Formalization of the simultaneous interior interface point bound (`(4.39)`) in
+Section 4 of Fathi Hassine, *Stabilization for Euler-Bernoulli beam equation
 with a local degenerated Kelvin-Voigt damping* (`arXiv:2111.06431v1`,
 `Beam_KV.tex`).
 
 ## Main declarations
 
-* `Papers.«arxiv-2111.06431».exists_interface_point_bound` (`\eqref{PSBKV73}`): simultaneous
+* `Papers.«arxiv-2111.06431».exists_interface_point_bound` (`(4.39)`): simultaneous
   selection of `ξ ∈ [λ^{-δ}/2, λ^{-δ}]` controlling `|v(ξ)| + |v'(ξ)| + |M(ξ)| + |M'(ξ)|`.
 -/
 

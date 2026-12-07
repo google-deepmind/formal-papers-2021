@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Felix G. Jones, Gideon Simpson, "Iterate
-   Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problem", arXiv:2110.03045,
+   Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problems", arXiv:2110.03045,
    https://arxiv.org/abs/2110.03045. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -12,6 +12,7 @@ module
 
 public import Papers.arxiv_2110_03045.General3DVAR
 
+import Mathlib.Analysis.PSeries
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -30,25 +31,25 @@ without any upper bound on the initial error smoothness $\beta \ge 0$.
 ## Main declarations
 
 * `Papers.arxiv_2110_03045.AssumptionTwoPrime`: `Assumption 2'`.
-* `AssumptionTwoPrime.diag3DVar_bias_norm_sq_le`: Proposition 4.3, establishing
+* `AssumptionTwoPrime.diag3DVar_bias_norm_sq_le`: Proposition 4.4, establishing
   $\|\bar{I}_n^{\mathrm{bias}}\|_t^2 \lesssim (n/\alpha)^{-2\tau_{\mathrm{b}}}$
   for $\tau_{\mathrm{b}} \le \frac{t(1 + 2\varepsilon) + 2\beta}{2(1 + 2\varepsilon + 2p)}$.
-* `AssumptionTwoPrime.diag3DVar_var_mse_le`: Proposition 4.4, establishing
+* `AssumptionTwoPrime.diag3DVar_var_mse_le`: Proposition 4.5, establishing
   $\mathbb{E}[\|\bar{I}_n^{\mathrm{var}}\|_t^2] \lesssim
   \frac{\gamma^2}{\alpha}(n/\alpha)^{-\tau_{\mathrm{v}}}$ for
   $\tau_{\mathrm{v}} < \frac{t(1 + 2\varepsilon) + 2\varepsilon}{1 + 2\varepsilon + 2p}$ with
   explicit spectral-tail constant $(1 + \kappa^{-1})$.
-* `AssumptionTwoPrime.diag3DVar_mse_le`: Theorem 1.7, combining Propositions 4.3 and 4.4 via
-  Corollary 2.7.
+* `AssumptionTwoPrime.diag3DVar_mse_le`: Theorem 1.7, combining Propositions 4.4 and 4.5 via
+  Corollary 2.6.
 
 ## Source correspondence
 
-Corresponds to Assumption $2'$ (`\label{a2p}`, lines 359--383), Theorem 1.7
-(`\label{t:msediagonal1}`, lines 385--403), and Section 4.2 (`\label{s:diagonal}`, lines 843--945)
+Corresponds to Assumption $2'$ (lines 359--383), Theorem 1.7
+(lines 385--403), and Section 4.2 (lines 843--945)
 of `main.tex` (`arXiv:2110.03045`).
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory ProbabilityTheory Topology
 open scoped BigOperators ENNReal NNReal RealInnerProductSpace
@@ -64,7 +65,7 @@ Hilbert spaces $X, Y$.
   $a_i \asymp (i + 1)^{-p}$ ($\varepsilon > 0, p > 0$).
 * The initial error $u_0 - u^\dagger$ satisfies
   $\sum_{i=0}^\infty (i + 1)^{2\beta} |u_{0,i} - u^\dagger_i|^2 < \infty$ for $\beta \ge 0$
-  (`\eqref{e:sobolev2}`). -/
+  (Equation (1.18)). -/
 structure AssumptionTwoPrime {X Y : Type*}
     [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
     [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [CompleteSpace Y]
@@ -252,7 +253,7 @@ theorem id_sub_threeDVarGain_comp_apply
         field_simp [h.alpha_pos.ne', hpos]
         ring
 
-/-- Coordinate representation of $\bar{I}_n^{\mathrm{bias}}$ in `bX` (`\eqref{e:bias2}`):
+/-- Coordinate representation of $\bar{I}_n^{\mathrm{bias}}$ in `bX` (Equation (2.4)):
 $$\langle \bar{I}_n^{\mathrm{bias}}, \varphi_i \rangle =
   \frac{\alpha}{n} q_{n,\alpha}(\sigma_i a_i^2) (u_{0,i} - u^\dagger_i).$$ -/
 theorem threeDVarBiasTerm_repr
@@ -317,8 +318,8 @@ theorem threeDVarBiasTerm_repr
     HilbertBasis.repr_diagonalCLM_apply]
   ring
 
-/-- **Proposition 4.3**: under `Assumption 2'`, for $t \ge 0$ and
-$\tau_{\mathrm{b}} \in [0, 1]$ satisfying `\eqref{e:taucondb}`,
+/-- **Proposition 4.4**: under `Assumption 2'`, for $t \ge 0$ and
+$\tau_{\mathrm{b}} \in [0, 1]$ satisfying Equation (1.19a),
 $$\tau_{\mathrm{b}} \le \frac{t(1 + 2\varepsilon) + 2\beta}{2(1 + 2\varepsilon + 2p)},$$
 the squared bias satisfies
 $$\|\bar{I}_n^{\mathrm{bias}}\|_t^2 \le
@@ -475,8 +476,8 @@ theorem diag3DVar_bias_norm_sq_le
         dsimp only [C_b]
         ring
 
-/-- Cylindrical white-noise variance term $\bar{I}_n^{\mathrm{var}}$ from Lemma 2.7
-(`\eqref{e:var2}`) under `Assumption 2'`:
+/-- Cylindrical white-noise variance term $\bar{I}_n^{\mathrm{var}}$ from Lemma 2.8
+(Equation (2.5)) under `Assumption 2'`:
 $$\bar{I}_n^{\mathrm{var}}(\omega) =
   \frac{1}{n} \sum_{j=0}^{n-1}
   \left(\Sigma^{1/2} q_{n - j, \alpha}(B^* B) B^* \xi_{j+1}\right)(\omega).$$ -/
@@ -566,67 +567,15 @@ private lemma threeDVarVarTerm_eq_diag
       simpa only [ContinuousLinearMap.coe_coe, sum_apply, smul_apply] using
         congrArg (fun M : X →L[ℝ] X ↦ M w) hs)
 
-/-- Finite-dimensional specialization: when `ιY` is finite, `threeDVarVarTermCyl` agrees almost
-surely with `threeDVarVarTerm` applied to the $Y$-valued white-noise process
-$\eta_k(\omega) = \sum_m \xi_{k,m}(\omega) b_{Y,m}$. -/
-theorem threeDVarVarTermCyl_eq_of_fintype
-    (h : AssumptionTwoPrime bX σ a A α γ ε p β c_low c_high u₀ u_true)
-    {ιY Ω : Type*} [Fintype ιY] [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
-    (bY : HilbertBasis ιY ℝ Y) {ξ : ℕ → ιY → Ω → ℝ} (hξ : IsCylindricalWhiteNoise ξ γ P)
-    (n : ℕ) :
-    h.threeDVarVarTermCyl P bY ξ n =ᵐ[P]
-      fun ω ↦ threeDVarVarTerm h.threeDVarGain.toLinearMap A.toLinearMap
-        (fun k ↦ ∑ m : ιY, ξ k m ω • bY m) n := by
-  have hall :
-      ∀ᵐ ω ∂P, ∀ j ∈ Finset.range n,
-        whiteNoiseApply P bY
-            (h.covSqrtOp.comp
-              ((qFilterOp bX (fun i ↦ σ i * (a i) ^ 2)
-                (fun i ↦ mul_nonneg (h.sigma_pos i).le (sq_nonneg _)) (n - j) α h.alpha_pos).comp
-                h.whitenedOp.adjoint))
-            ξ (j + 1) ω =
-          (h.covSqrtOp.comp
-            ((qFilterOp bX (fun i ↦ σ i * (a i) ^ 2)
-              (fun i ↦ mul_nonneg (h.sigma_pos i).le (sq_nonneg _)) (n - j) α h.alpha_pos).comp
-              h.whitenedOp.adjoint))
-            (∑ m : ιY, ξ (j + 1) m ω • bY m) :=
-    (eventually_all_finset (Finset.range n)).mpr fun j _ ↦
-      whiteNoiseApply_eq_apply_of_fintype hξ bY _ (j + 1)
-  filter_upwards [hall] with ω hω
-  rw [h.threeDVarVarTerm_eq_diag (fun k ↦ ∑ m : ιY, ξ k m ω • bY m) n, threeDVarVarTermCyl]
-  congr 1
-  refine Finset.sum_congr rfl fun j hj ↦ ?_
-  simpa only [ContinuousLinearMap.comp_apply] using hω j hj
-
-/-- Finite-dimensional specialization: when `ιY` is finite and `1 ≤ n`,
-`iterateAvgThreeDVarErrorCyl` agrees almost surely with `iterateAvg (threeDVarSeq ...) n - u_true`.
--/
-theorem iterateAvgThreeDVarErrorCyl_eq_of_fintype
-    (h : AssumptionTwoPrime bX σ a A α γ ε p β c_low c_high u₀ u_true)
-    {ιY Ω : Type*} [Fintype ιY] [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
-    (bY : HilbertBasis ιY ℝ Y) {ξ : ℕ → ιY → Ω → ℝ} (hξ : IsCylindricalWhiteNoise ξ γ P)
-    {n : ℕ} (hn : 1 ≤ n) :
-    h.iterateAvgThreeDVarErrorCyl P bY ξ n =ᵐ[P]
-      fun ω ↦ iterateAvg
-        (threeDVarSeq h.threeDVarGain.toLinearMap A.toLinearMap u₀
-          (fun k ↦ A u_true + ∑ m : ιY, ξ k m ω • bY m)) n - u_true := by
-  filter_upwards [h.threeDVarVarTermCyl_eq_of_fintype bY hξ n] with ω hω
-  rw [iterateAvgThreeDVarErrorCyl, hω]
-  have h1 := iterateAvg_threeDVarErrorSeq_eq h.threeDVarGain.toLinearMap A.toLinearMap
-    u₀ u_true (fun k ↦ ∑ m : ιY, ξ k m ω • bY m) n
-  have hsub :
-      iterateAvg
-          (fun k ↦ threeDVarSeq h.threeDVarGain.toLinearMap A.toLinearMap u₀
-            (fun j ↦ A.toLinearMap u_true + ∑ m : ιY, ξ j m ω • bY m) k - u_true) n =
-        iterateAvg
-          (threeDVarSeq h.threeDVarGain.toLinearMap A.toLinearMap u₀
-            (fun j ↦ A u_true + ∑ m : ιY, ξ j m ω • bY m)) n - u_true := by
-    simp only [iterateAvg_def, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range,
-      smul_sub]
-    have hn_ne : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
-    rw [← Nat.cast_smul_eq_nsmul ℝ n u_true, smul_smul, inv_mul_cancel₀ hn_ne, one_smul]
-    rfl
-  rw [← hsub, h1, add_comm]
+private lemma whitenedOp_adjoint
+    (h : AssumptionTwoPrime bX σ a A α γ ε p β c_low c_high u₀ u_true) :
+    h.whitenedOp.adjoint = h.covSqrtOp.comp A.adjoint := by
+  ext z; apply ext_inner_left ℝ; intro w
+  dsimp only [whitenedOp, covSqrtOp, rpowOp_def]
+  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.adjoint_inner_right]
+  rw [← ContinuousLinearMap.adjoint_inner_right A,
+    ← ContinuousLinearMap.adjoint_inner_right (bX.diagonalCLM _ _),
+    (bX.isSelfAdjoint_diagonalCLM _ _).adjoint_eq]
 
 private lemma summable_diag_whiteNoise_sq
     (h : AssumptionTwoPrime bX σ a A α γ ε p β c_low c_high u₀ u_true)
@@ -774,8 +723,183 @@ private lemma summable_diag_whiteNoise_sq
     ENNReal.ofReal_tsum_of_nonneg hnonneg_rhs hrhs_summ]
   exact henn
 
-/-- **Proposition 4.4**: under `Assumption 2'`, for $t \ge 0$ and
-$\tau_{\mathrm{v}} \in [0, 1]$ satisfying `\eqref{e:taucondv}`,
+private lemma summable_covSqrt_qFilter_whitenedAdj
+    (h : AssumptionTwoPrime bX σ a A α γ ε p β c_low c_high u₀ u_true)
+    {ιY : Type*} (bY : HilbertBasis ιY ℝ Y) (m : ℕ) :
+    Summable fun r : ιY ↦
+      ‖(h.covSqrtOp.comp
+        ((qFilterOp bX (fun i ↦ σ i * (a i) ^ 2)
+          (fun i ↦ mul_nonneg (h.sigma_pos i).le (sq_nonneg _)) m α h.alpha_pos).comp
+          h.whitenedOp.adjoint)) (bY r)‖ ^ 2 := by
+  have hcov2 :
+      h.covSqrtOp.comp h.covSqrtOp =
+        rpowOp bX σ (fun i ↦ (h.sigma_pos i).le) h.bddAbove_abs_sigma (((0 : ℝ) + 2) / 2)
+          (by norm_num) := by
+    dsimp only [covSqrtOp]
+    rw [rpowOp_comp_rpowOp]
+    congr 1
+    norm_num
+  have hK_eq :
+      h.covSqrtOp.comp
+          ((qFilterOp bX (fun i ↦ σ i * (a i) ^ 2)
+            (fun i ↦ mul_nonneg (h.sigma_pos i).le (sq_nonneg _)) m α h.alpha_pos).comp
+            h.whitenedOp.adjoint) =
+        (rpowOp bX σ (fun i ↦ (h.sigma_pos i).le) h.bddAbove_abs_sigma (((0 : ℝ) + 2) / 2)
+          (by norm_num)).comp
+          ((qFilterOp bX (fun i ↦ σ i * (a i) ^ 2)
+            (fun i ↦ mul_nonneg (h.sigma_pos i).le (sq_nonneg _)) m α h.alpha_pos).comp
+            A.adjoint) := by
+    ext y
+    apply bX.repr.injective
+    ext i
+    simp only [h.whitenedOp_adjoint, ← hcov2, ContinuousLinearMap.comp_apply, covSqrtOp,
+      rpowOp_def, qFilterOp_def, HilbertBasis.repr_diagonalCLM_apply]
+    ring
+  rw [hK_eq]
+  exact (h.summable_diag_whiteNoise_sq bY (r_exp := 0) le_rfl m).1
+
+/-- Infinite-dimensional finite-mode grounding: for any Hilbert basis `bY : HilbertBasis ιY ℝ Y`
+(without assuming `ιY` is finite), `threeDVarVarTerm` applied to the finite basis truncation
+$\eta_{k,s}(\omega) = \sum_{m \in s} \xi_{k,m}(\omega) b_{Y,m}$ converges in $L^2(P; X)$ to
+`threeDVarVarTermCyl` along `s : Finset ιY → Filter.atTop`. -/
+theorem threeDVarVarTermCyl_tendsto_finset
+    (h : AssumptionTwoPrime bX σ a A α γ ε p β c_low c_high u₀ u_true)
+    {ιY Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    (bY : HilbertBasis ιY ℝ Y) {ξ : ℕ → ιY → Ω → ℝ} (hξ : IsCylindricalWhiteNoise ξ γ P)
+    (n : ℕ) :
+    Tendsto (fun s : Finset ιY ↦
+      ∫ ω, ‖threeDVarVarTerm h.threeDVarGain.toLinearMap A.toLinearMap
+          (fun k ↦ ∑ m ∈ s, ξ k m ω • bY m) n -
+        h.threeDVarVarTermCyl P bY ξ n ω‖ ^ 2 ∂P)
+      Filter.atTop (nhds 0) := by
+  let L : ℕ → (Y →L[ℝ] X) := fun j ↦
+    h.covSqrtOp.comp
+      ((qFilterOp bX (fun i ↦ σ i * (a i) ^ 2)
+        (fun i ↦ mul_nonneg (h.sigma_pos i).le (sq_nonneg _)) (n - j) α h.alpha_pos).comp
+        h.whitenedOp.adjoint)
+  have ht := tendsto_integral_norm_sq_smul_sum_whiteNoiseFinSum hξ bY ((n : ℝ)⁻¹)
+    (Finset.range n) L (fun j ↦ j + 1)
+    fun j _ ↦ h.summable_covSqrt_qFilter_whitenedAdj bY (n - j)
+  refine ht.congr fun s ↦ ?_
+  refine integral_congr_ae (Filter.Eventually.of_forall fun ω ↦ ?_)
+  dsimp only [L]
+  rw [h.threeDVarVarTerm_eq_diag (fun k ↦ ∑ m ∈ s, ξ k m ω • bY m) n, threeDVarVarTermCyl]
+  simp only [ContinuousLinearMap.comp_apply]
+
+/-- Infinite-dimensional finite-mode grounding for `iterateAvgThreeDVarErrorCyl`: for `1 ≤ n`
+and any Hilbert basis `bY : HilbertBasis ιY ℝ Y`, `iterateAvg (threeDVarSeq ...) n - u_true`
+evaluated on the finite basis truncation converges in $L^2(P; X)$ to
+`iterateAvgThreeDVarErrorCyl` along `s : Finset ιY → Filter.atTop`. -/
+theorem iterateAvgThreeDVarErrorCyl_tendsto_finset
+    (h : AssumptionTwoPrime bX σ a A α γ ε p β c_low c_high u₀ u_true)
+    {ιY Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    (bY : HilbertBasis ιY ℝ Y) {ξ : ℕ → ιY → Ω → ℝ} (hξ : IsCylindricalWhiteNoise ξ γ P)
+    {n : ℕ} (hn : 1 ≤ n) :
+    Tendsto (fun s : Finset ιY ↦
+      ∫ ω, ‖(iterateAvg
+          (threeDVarSeq h.threeDVarGain.toLinearMap A.toLinearMap u₀
+            (fun k ↦ A u_true + ∑ m ∈ s, ξ k m ω • bY m)) n - u_true) -
+        h.iterateAvgThreeDVarErrorCyl P bY ξ n ω‖ ^ 2 ∂P)
+      Filter.atTop (nhds 0) := by
+  refine (h.threeDVarVarTermCyl_tendsto_finset bY hξ n).congr fun s ↦ ?_
+  refine integral_congr_ae (Filter.Eventually.of_forall fun ω ↦ ?_)
+  dsimp only
+  have h1 := iterateAvg_threeDVarErrorSeq_eq h.threeDVarGain.toLinearMap A.toLinearMap
+    u₀ u_true (fun k ↦ ∑ m ∈ s, ξ k m ω • bY m) n
+  have hsub :
+      iterateAvg
+          (fun k ↦ threeDVarSeq h.threeDVarGain.toLinearMap A.toLinearMap u₀
+            (fun j ↦ A.toLinearMap u_true + ∑ m ∈ s, ξ j m ω • bY m) k - u_true) n =
+        iterateAvg
+          (threeDVarSeq h.threeDVarGain.toLinearMap A.toLinearMap u₀
+            (fun j ↦ A u_true + ∑ m ∈ s, ξ j m ω • bY m)) n - u_true := by
+    simp only [iterateAvg_def, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range,
+      smul_sub]
+    have hn_ne : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+    rw [← Nat.cast_smul_eq_nsmul ℝ n u_true, smul_smul, inv_mul_cancel₀ hn_ne, one_smul]
+    rfl
+  rw [← hsub, h1, iterateAvgThreeDVarErrorCyl]
+  have hcancel :
+      (threeDVarVarTerm h.threeDVarGain.toLinearMap A.toLinearMap
+          (fun k ↦ ∑ m ∈ s, ξ k m ω • bY m) n +
+        threeDVarBiasTerm h.threeDVarGain.toLinearMap A.toLinearMap (u₀ - u_true) n) -
+        (h.threeDVarVarTermCyl P bY ξ n ω +
+          threeDVarBiasTerm h.threeDVarGain.toLinearMap A.toLinearMap (u₀ - u_true) n) =
+      threeDVarVarTerm h.threeDVarGain.toLinearMap A.toLinearMap
+          (fun k ↦ ∑ m ∈ s, ξ k m ω • bY m) n -
+        h.threeDVarVarTermCyl P bY ξ n ω := by
+    abel
+  rw [hcancel]
+
+/-- Finite-dimensional noise specialization: when `ξ` is supported on the range of a finite
+basis embedding `emb : κ ↪ ιY` and satisfies `IsCylindricalWhiteNoise` on `κ`,
+`threeDVarVarTermCyl` agrees almost surely with `threeDVarVarTerm` applied to the
+finite-dimensional $Y$-valued white-noise process
+$\eta_k(\omega) = \sum_{c : \kappa} \xi_{k,\mathrm{emb}(c)}(\omega) b_{Y,\mathrm{emb}(c)}$. -/
+theorem threeDVarVarTermCyl_eq_of_fintype
+    (h : AssumptionTwoPrime bX σ a A α γ ε p β c_low c_high u₀ u_true)
+    {ιY κ Ω : Type*} [Fintype κ] [MeasurableSpace Ω] {P : Measure Ω}
+    (bY : HilbertBasis ιY ℝ Y) (emb : κ ↪ ιY) {ξ : ℕ → ιY → Ω → ℝ}
+    (hξ_fin : IsCylindricalWhiteNoise (fun j c ω ↦ ξ j (emb c) ω) γ P)
+    (hξ_zero : ∀ j m, m ∉ Set.range emb → ξ j m =ᵐ[P] 0) (n : ℕ) :
+    h.threeDVarVarTermCyl P bY ξ n =ᵐ[P]
+      fun ω ↦ threeDVarVarTerm h.threeDVarGain.toLinearMap A.toLinearMap
+        (fun k ↦ ∑ c : κ, ξ k (emb c) ω • bY (emb c)) n := by
+  have hall :
+      ∀ᵐ ω ∂P, ∀ j ∈ Finset.range n,
+        whiteNoiseApply P bY
+            (h.covSqrtOp.comp
+              ((qFilterOp bX (fun i ↦ σ i * (a i) ^ 2)
+                (fun i ↦ mul_nonneg (h.sigma_pos i).le (sq_nonneg _)) (n - j) α h.alpha_pos).comp
+                h.whitenedOp.adjoint))
+            ξ (j + 1) ω =
+          (h.covSqrtOp.comp
+            ((qFilterOp bX (fun i ↦ σ i * (a i) ^ 2)
+              (fun i ↦ mul_nonneg (h.sigma_pos i).le (sq_nonneg _)) (n - j) α h.alpha_pos).comp
+              h.whitenedOp.adjoint))
+            (∑ c : κ, ξ (j + 1) (emb c) ω • bY (emb c)) :=
+    (eventually_all_finset (Finset.range n)).mpr fun j _ ↦
+      whiteNoiseApply_eq_apply_of_fintype_emb bY emb hξ_fin hξ_zero _ (j + 1)
+  filter_upwards [hall] with ω hω
+  rw [h.threeDVarVarTerm_eq_diag (fun k ↦ ∑ c : κ, ξ k (emb c) ω • bY (emb c)) n,
+    threeDVarVarTermCyl]
+  congr 1
+  refine Finset.sum_congr rfl fun j hj ↦ ?_
+  simpa only [ContinuousLinearMap.comp_apply] using hω j hj
+
+/-- Finite-dimensional noise specialization: when `ξ` is supported on the range of a finite
+basis embedding `emb : κ ↪ ιY` and `1 ≤ n`, `iterateAvgThreeDVarErrorCyl` agrees almost surely
+with `iterateAvg (threeDVarSeq ...) n - u_true`. -/
+theorem iterateAvgThreeDVarErrorCyl_eq_of_fintype
+    (h : AssumptionTwoPrime bX σ a A α γ ε p β c_low c_high u₀ u_true)
+    {ιY κ Ω : Type*} [Fintype κ] [MeasurableSpace Ω] {P : Measure Ω}
+    (bY : HilbertBasis ιY ℝ Y) (emb : κ ↪ ιY) {ξ : ℕ → ιY → Ω → ℝ}
+    (hξ_fin : IsCylindricalWhiteNoise (fun j c ω ↦ ξ j (emb c) ω) γ P)
+    (hξ_zero : ∀ j m, m ∉ Set.range emb → ξ j m =ᵐ[P] 0) {n : ℕ} (hn : 1 ≤ n) :
+    h.iterateAvgThreeDVarErrorCyl P bY ξ n =ᵐ[P]
+      fun ω ↦ iterateAvg
+        (threeDVarSeq h.threeDVarGain.toLinearMap A.toLinearMap u₀
+          (fun k ↦ A u_true + ∑ c : κ, ξ k (emb c) ω • bY (emb c))) n - u_true := by
+  filter_upwards [h.threeDVarVarTermCyl_eq_of_fintype bY emb hξ_fin hξ_zero n] with ω hω
+  rw [iterateAvgThreeDVarErrorCyl, hω]
+  have h1 := iterateAvg_threeDVarErrorSeq_eq h.threeDVarGain.toLinearMap A.toLinearMap
+    u₀ u_true (fun k ↦ ∑ c : κ, ξ k (emb c) ω • bY (emb c)) n
+  have hsub :
+      iterateAvg
+          (fun k ↦ threeDVarSeq h.threeDVarGain.toLinearMap A.toLinearMap u₀
+            (fun j ↦ A.toLinearMap u_true + ∑ c : κ, ξ j (emb c) ω • bY (emb c)) k - u_true) n =
+        iterateAvg
+          (threeDVarSeq h.threeDVarGain.toLinearMap A.toLinearMap u₀
+            (fun j ↦ A u_true + ∑ c : κ, ξ j (emb c) ω • bY (emb c))) n - u_true := by
+    simp only [iterateAvg_def, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range,
+      smul_sub]
+    have hn_ne : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+    rw [← Nat.cast_smul_eq_nsmul ℝ n u_true, smul_smul, inv_mul_cancel₀ hn_ne, one_smul]
+    rfl
+  rw [← hsub, h1, add_comm]
+
+/-- **Proposition 4.5**: under `Assumption 2'`, for $t \ge 0$ and
+$\tau_{\mathrm{v}} \in [0, 1]$ satisfying Equation (1.19b),
 $$\tau_{\mathrm{v}} < \frac{t(1 + 2\varepsilon) + 2\varepsilon}{1 + 2\varepsilon + 2p},$$
 the expected squared variance error satisfies
 $$\mathbb{E}\left[\|\bar{I}_n^{\mathrm{var}}\|_t^2\right] \le
@@ -820,38 +944,8 @@ theorem diag3DVar_var_mse_le
       ((qFilterOp bX (fun i ↦ σ i * (a i) ^ 2)
         (fun i ↦ mul_nonneg (h.sigma_pos i).le (sq_nonneg _)) (n - k + 1) α hα_pos).comp
         A.adjoint))
-  have hB_adj : h.whitenedOp.adjoint = h.covSqrtOp.comp A.adjoint := by
-    ext z; apply ext_inner_left ℝ; intro w
-    dsimp only [whitenedOp, covSqrtOp, rpowOp_def]
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.adjoint_inner_right]
-    rw [← ContinuousLinearMap.adjoint_inner_right A,
-      ← ContinuousLinearMap.adjoint_inner_right (bX.diagonalCLM _ _),
-      (bX.isSelfAdjoint_diagonalCLM _ _).adjoint_eq]
-  have hK_raw_eq : ∀ m : ℕ,
-      K_raw m =
-        (rpowOp bX σ (fun i ↦ (h.sigma_pos i).le) h.bddAbove_abs_sigma (((0 : ℝ) + 2) / 2)
-          (by linarith)).comp
-          ((qFilterOp bX (fun i ↦ σ i * (a i) ^ 2)
-            (fun i ↦ mul_nonneg (h.sigma_pos i).le (sq_nonneg _)) m α hα_pos).comp
-            A.adjoint) := by
-    intro m
-    have hcov2 :
-        h.covSqrtOp.comp h.covSqrtOp =
-          rpowOp bX σ (fun i ↦ (h.sigma_pos i).le) h.bddAbove_abs_sigma (((0 : ℝ) + 2) / 2)
-            (by linarith) := by
-      dsimp only [covSqrtOp]
-      rw [rpowOp_comp_rpowOp]
-      congr 1
-      norm_num
-    ext y
-    apply bX.repr.injective
-    ext i
-    simp only [K_raw, hB_adj, ← hcov2, ContinuousLinearMap.comp_apply, covSqrtOp, rpowOp_def,
-      qFilterOp_def, HilbertBasis.repr_diagonalCLM_apply]
-    ring
-  have hK_raw_summ : ∀ m : ℕ, Summable fun r : ιY ↦ ‖K_raw m (bY r)‖ ^ 2 := fun m ↦ by
-    rw [hK_raw_eq m]
-    exact (h.summable_diag_whiteNoise_sq bY (r_exp := 0) le_rfl m).1
+  have hK_raw_summ : ∀ m : ℕ, Summable fun r : ιY ↦ ‖K_raw m (bY r)‖ ^ 2 :=
+    h.summable_covSqrt_qFilter_whitenedAdj bY
   have hL_summ : ∀ k ∈ Finset.Icc 1 n, Summable fun r : ιY ↦ ‖L k (bY r)‖ ^ 2 := by
     intro k _
     have ht_summ := (h.summable_diag_whiteNoise_sq bY ht0 (n - k + 1)).1
@@ -879,7 +973,7 @@ theorem diag3DVar_var_mse_le
       ext y
       apply bX.repr.injective
       ext i
-      simp only [K_raw, L, hB_adj, hsub, smul_apply, ContinuousLinearMap.comp_apply,
+      simp only [K_raw, L, h.whitenedOp_adjoint, hsub, smul_apply, ContinuousLinearMap.comp_apply,
         map_smul, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul,
         sigmaHalfT, sigmaHalfT2, covSqrtOp, rpowOp_def, qFilterOp_def,
         HilbertBasis.repr_diagonalCLM_apply]
@@ -1151,8 +1245,8 @@ theorem diag3DVar_var_mse_le
         field_simp [hn_pos.ne', hα_pos.ne']
 
 /-- **Theorem 1.7**: under `Assumption 2'`, for $t \ge 0$ and
-$\tau_{\mathrm{b}}, \tau_{\mathrm{v}} \in [0, 1]$ satisfying `\eqref{e:taucondb}` and
-`\eqref{e:taucondv}`,
+$\tau_{\mathrm{b}}, \tau_{\mathrm{v}} \in [0, 1]$ satisfying Equations (1.19a) and
+(1.19b),
 $$\mathbb{E}\left[\|\bar{u}_n - u^\dagger\|_t^2\right] \le
   2 c_{\mathrm{high}}^t c_{\mathrm{low}}^{-6\tau_{\mathrm{b}}}
   \left(\sum_{i=0}^\infty (i + 1)^{2\beta} |u_{0,i} - u^\dagger_i|^2\right)
@@ -1188,38 +1282,8 @@ theorem diag3DVar_mse_le
         h.whitenedOp.adjoint)
   let L : ℕ → (Y →L[ℝ] X) := fun k ↦
     ((n : ℝ)⁻¹) • (sigmaHalfT.comp (K_raw (n - k + 1)))
-  have hB_adj : h.whitenedOp.adjoint = h.covSqrtOp.comp A.adjoint := by
-    ext z; apply ext_inner_left ℝ; intro w
-    dsimp only [whitenedOp, covSqrtOp, rpowOp_def]
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.adjoint_inner_right]
-    rw [← ContinuousLinearMap.adjoint_inner_right A,
-      ← ContinuousLinearMap.adjoint_inner_right (bX.diagonalCLM _ _),
-      (bX.isSelfAdjoint_diagonalCLM _ _).adjoint_eq]
-  have hK_raw_eq : ∀ m : ℕ,
-      K_raw m =
-        (rpowOp bX σ (fun i ↦ (h.sigma_pos i).le) h.bddAbove_abs_sigma (((0 : ℝ) + 2) / 2)
-          (by linarith)).comp
-          ((qFilterOp bX (fun i ↦ σ i * (a i) ^ 2)
-            (fun i ↦ mul_nonneg (h.sigma_pos i).le (sq_nonneg _)) m α h.alpha_pos).comp
-            A.adjoint) := by
-    intro m
-    have hcov2 :
-        h.covSqrtOp.comp h.covSqrtOp =
-          rpowOp bX σ (fun i ↦ (h.sigma_pos i).le) h.bddAbove_abs_sigma (((0 : ℝ) + 2) / 2)
-            (by linarith) := by
-      dsimp only [covSqrtOp]
-      rw [rpowOp_comp_rpowOp]
-      congr 1
-      norm_num
-    ext y
-    apply bX.repr.injective
-    ext i
-    simp only [K_raw, hB_adj, ← hcov2, ContinuousLinearMap.comp_apply, covSqrtOp, rpowOp_def,
-      qFilterOp_def, HilbertBasis.repr_diagonalCLM_apply]
-    ring
-  have hK_raw_summ : ∀ m : ℕ, Summable fun r : ιY ↦ ‖K_raw m (bY r)‖ ^ 2 := fun m ↦ by
-    rw [hK_raw_eq m]
-    exact (h.summable_diag_whiteNoise_sq bY (r_exp := 0) le_rfl m).1
+  have hK_raw_summ : ∀ m : ℕ, Summable fun r : ιY ↦ ‖K_raw m (bY r)‖ ^ 2 :=
+    h.summable_covSqrt_qFilter_whitenedAdj bY
   have hae_sum :
       (fun ω ↦ sigmaHalfT (h.threeDVarVarTermCyl P bY ξ n ω)) =ᵐ[P]
         fun ω ↦ ∑ k ∈ Finset.Icc 1 n, whiteNoiseApply P bY (L k) ξ k ω := by

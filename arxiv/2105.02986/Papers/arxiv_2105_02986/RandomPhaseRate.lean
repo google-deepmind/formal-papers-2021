@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bayan Al-Nahhas, Mohanad Obeed, Anas
    Chaaban, Md. Jahangir Hossain, "RIS-Aided Cell-Free Massive MIMO: Performance Analysis and
-   Competitiveness", arXiv:2105.02986 (v1), https://arxiv.org/abs/2105.02986. Original paper
+   Competitiveness", arXiv:2105.02986 (v2), https://arxiv.org/abs/2105.02986. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ This module extends the Section II–IV deterministic-phase analysis of `Downlin
 random RIS phase-shift vectors $\boldsymbol{\theta}(\omega) \in \mathbb{R}^N$ satisfying unit
 reflection amplitudes $\alpha_n = 1$ ($\forall n$) and independence from the small-scale channels,
 uplink pilot noise, downlink symbols, and receiver noise, as specified in Sections III and IV of
-`arXiv:2105.02986v1`. Using Fubini-style disintegration over the phase law $\mu_\theta$, we prove
+`arXiv:2105.02986v2`. Using Fubini-style disintegration over the phase law $\mu_\theta$, we prove
 that the unconditional joint distribution of $(g, \hat{g})$ remains exact proper complex Gaussian
 with covariance `jointChannelEstimateCov τc β₂ h₁ 1 βd pc` independent of the distribution of
 $\boldsymbol{\theta}$, yielding the random-phase power constraint equivalence, closed-form

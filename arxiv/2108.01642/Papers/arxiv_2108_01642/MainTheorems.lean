@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 John T. Griesmer, "Separating topological recurrence from measurable recurrence: exposition and
-extension of Kriz's example", arXiv:2108.01642 (v2), https://arxiv.org/abs/2108.01642.
+extension of Kriz's example", arXiv:2108.01642 (v4), https://arxiv.org/abs/2108.01642.
 Original paper copyright (c) 2021 John T. Griesmer, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -59,7 +59,7 @@ proved under standard Lean axioms.
 ## Source correspondence
 
 Corresponds to John T. Griesmer, *Separating topological recurrence from measurable recurrence:
-exposition and extension of Kriz's example*, `arXiv:2108.01642v2`:
+exposition and extension of Kriz's example*, `arXiv:2108.01642v4`:
 
 - Section 1 (`KrizInDiff_revised_denseness.tex`, L72--74, L98--100, L120--122):
   `\label{thm:Kriz}`, and the remark $\overline{d}(-\mathbb{N}) = 0$.
@@ -73,7 +73,7 @@ exposition and extension of Kriz's example*, `arXiv:2108.01642v2`:
 
 ## Formalization Notes
 
-In `arXiv:2108.01642v2`, Section 3.2 (line 458) chooses base-step parameters $S_1 = \{1\}$,
+In `arXiv:2108.01642v4`, Section 3.2 (line 458) chooses base-step parameters $S_1 = \{1\}$,
 $m_1 = 2$, $C_1 = \{0\}$, for which $C_1 + S_1 + S_1 = \{2\} \not\subseteq \{0, 1\}$, and
 Section 3.3 (line 488) chooses $S_1 = \{t\}$ ($t > (1/2 - \delta)^{-1} > 2$),
 $C_1 = \{0, \dots, t - 2\}$, $m_1 = 2t$, for which $C_1 + S_1 + S_1$ contains $2t \notin
@@ -692,7 +692,7 @@ end BohrAndDifferenceSets
 
 section OpenConjectures
 
-/-- **Open conjecture** (`\label{conj:Hereditary}`, Section 8 of `arXiv:2108.01642v2`): every
+/-- **Open conjecture** (`\label{conj:Hereditary}`, Section 8 of `arXiv:2108.01642v4`): every
 density recurrent subset $S \subseteq \mathbb{Z}$ contains a subset $S' \subseteq S$ that is
 chromatically recurrent and not density recurrent. -/
 def HereditaryChromaticRecurrenceConjecture : Prop :=
@@ -706,7 +706,7 @@ lemma hereditaryChromaticRecurrenceConjecture_def :
         ∃ S' ⊆ S, IsChromaticRecurrent S' ∧ ¬ IsDensityRecurrent S' := by
   exact Iff.rfl
 
-/-- **Open conjecture** (Section 8 of `arXiv:2108.01642v2`): if $S \subseteq \mathbb{Z}$ is
+/-- **Open conjecture** (Section 8 of `arXiv:2108.01642v4`): if $S \subseteq \mathbb{Z}$ is
 chromatically recurrent, $k \in \mathbb{N}$, and $C > 0$, then for infinitely many
 $d \in \mathbb{N}$ there exists $\alpha \in \mathbb{T}^d$ such that for all $\varepsilon > 0$,
 $S \cap \tilde{H}(\alpha; \lfloor C \sqrt{d} \rfloor, \varepsilon)$ is $k$-chromatically

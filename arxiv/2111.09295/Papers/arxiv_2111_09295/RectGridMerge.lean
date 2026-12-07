@@ -23,7 +23,7 @@ This module formalizes the two-rectangle merging theorem (`ThmRef{NEJ}`) for the
 directional neighborhood equivalences for distributed 2D digital image processing, and a genuine
 2D digital image non-vacuity and naive-merge counterexample witness, from Section 3 of Douglas
 Lenseth and Boris Goldfarb, *"Merging discrete Morse vector fields: a case of stubborn geometric
-parallelization"*, `arXiv:2111.09295v1`, under standard Lean axioms.
+parallelization"*, `arXiv:2111.09295v2`, under standard Lean axioms.
 
 ## Main declarations
 

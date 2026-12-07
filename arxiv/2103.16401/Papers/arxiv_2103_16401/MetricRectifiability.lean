@@ -18,7 +18,7 @@ import TauCeti.Geometry.Euclidean.Volume.Measure
 # Metric Space Rectifiability in Parabolic Space
 
 This module formalizes Section 7 (`\label{Other}`, lines 836–892) of Pertti Mattila's
-*Parabolic rectifiability, tangent planes and tangent measures* (`arXiv:2103.16401v2`):
+*Parabolic rectifiability, tangent planes and tangent measures* (`arXiv:2103.16401v4`):
 
 1. **Nullity of codimension-$1$ Lipschitz images (Theorem 7.2 `\label{Lip0}`, lines 864–878)**:
    * `ParabolicSpace.hausdorffMeasure_image_eq_zero_of_lipschitzOnWith`: for every

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pertti Mattila, "Parabolic rectifiability,
-   tangent planes and tangent measures", arXiv:2103.16401 (v2), https://arxiv.org/abs/2103.16401.
+   tangent planes and tangent measures", arXiv:2103.16401 (v4), https://arxiv.org/abs/2103.16401.
    Original paper copyright (c) 2021 Pertti Mattila, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -47,7 +47,7 @@ differentiation (`ae_tendsto_rnDeriv_parabolicBox`, `ae_tendsto_measure_inter_pa
 
 ## Source correspondence
 
-* Section 4, Lemma 4.5(2) (`\label{tanlemma}`, lines 480–486 of `arXiv:2103.16401v2`), citing
+* Section 4, Lemma 4.5(2) (`\label{tanlemma}`, lines 480–486 of `arXiv:2103.16401v4`), citing
   T. Itoh, *The Besicovitch covering theorem for parabolic balls in Euclidean space*, Hiroshima
   Math. J. 48 (2018), 279–289 (`[Ito18]`): density and Radon–Nikodym differentiation for Radon
   measures on $\mathbb{R}^n \times \mathbb{R}$ under $\|(x, t)\| = \max\{|x|, \sqrt{|t|}\}$.

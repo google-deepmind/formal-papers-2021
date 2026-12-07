@@ -31,7 +31,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 Shift-matrix difference reductions (Appendix A Lemma 1), grid-shift `q h` index reductions modulo
 `n`, exact 5-branch closed-form shifted inner-product formulas (Appendix A Lemma 2 and Section 4
 Example 3) under the sharp `4 ≤ n` support-separation condition, and an explicit `n = 3`
-counterexample demonstrating sharpness of `4 ≤ n` from Black–Schulze–Unger (`arXiv:2107.03481v1`).
+counterexample demonstrating sharpness of `4 ≤ n` from Black–Schulze–Unger (`arXiv:2107.03481v2`).
 All results use standard Lean axioms.
 
 ## Main declarations
@@ -51,7 +51,7 @@ All results use standard Lean axioms.
 
 ## Source correspondence
 
-- Compiled source `BlaSU21c.tex` (`arXiv:2107.03481v1`): Section 4 Example 3 (`ex:innerProducts`,
+- Compiled source `BlaSU21c.tex` (`arXiv:2107.03481v2`): Section 4 Example 3 (`ex:innerProducts`,
   L698–719) and Appendix A (`sec:shiftedInnerProducts`, Lemma 1 and Lemma 2, L1121–1211).
 
 ## Formalization notes

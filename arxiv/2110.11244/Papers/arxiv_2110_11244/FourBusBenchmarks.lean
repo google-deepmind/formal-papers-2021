@@ -43,7 +43,7 @@ Anchored to `arXiv:2110.11244` (`arXiv:2110.11244`, `v1`):
 None.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Optimization
 open scoped Topology BigOperators Matrix
@@ -54,7 +54,7 @@ namespace Papers.arxiv_2110_11244
 
 /-- Network obtained by installing a missing-power battery at node `(0, .A)` of
 `overloadedFourBusNet` using the canonical $L_1$-TPIA solution. -/
-noncomputable def restoredFourBusNet : ACNetwork (Fin 4 × ThreePhase) :=
+@[expose] noncomputable def restoredFourBusNet : ACNetwork (Fin 4 × ThreePhase) :=
   restoredNetwork overloadedFourBusNet fourBusL1VR fourBusL1VI fourBusL1IfR fourBusL1IfI
 
 /-- Definitional unfolding of `restoredFourBusNet`. -/

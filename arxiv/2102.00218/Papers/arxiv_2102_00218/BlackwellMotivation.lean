@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ari Pakman, Amin Nejatbakhsh, Dar Gilboa,
    Abdullah Makkeh, Luca Mazzucato, Michael Wibral, Elad Schneidman, "Estimating the Unique
-   Information of Continuous Variables", arXiv:2102.00218 (v1),
+   Information of Continuous Variables", arXiv:2102.00218 (v5),
    https://arxiv.org/abs/2102.00218. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -52,7 +52,7 @@ problems, proved under standard Lean axioms.
 
 ## Source correspondence
 
-* `arXiv:2102.00218v1`, `unique_info_camera_ready.tex`, lines 362–392 (``):
+* `arXiv:2102.00218v5`, `unique_info_camera_ready.tex`, lines 362–392 (``):
   decision-theoretic maximal expected reward `R₁`, universal reward dominance `R₂ ≥ R₁`,
   Blackwell garbling `p(x₁ | y) = ∑_{x₂} p(x₂ | y) q(x₁ | x₂)`, and vanishing BROJA unique
   information `U(Y : X₁ \ X₂) = 0`.

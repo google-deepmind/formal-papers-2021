@@ -1,5 +1,7 @@
 # Khavinson Conjecture for Hyperbolic Harmonic Functions on the Unit Ball (`arXiv:2103.00638v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Khavinson conjecture for hyperbolic harmonic functions on the unit ball*
 by Adel Khalfallah, Fathi Haggui, and Miodrag Mateljević (`arXiv:2103.00638v1`).
 

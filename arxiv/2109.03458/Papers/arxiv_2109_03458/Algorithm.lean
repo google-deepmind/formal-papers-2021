@@ -19,8 +19,8 @@ import Mathlib.Data.List.Sort
 /-!
 # Relabeling Algorithm and Word Representations of Bipartite Graphs
 
-Formalization of Section 3.1 (the relabeling algorithm), Remark 3 (``, insertion of
-isolated vertices), and Section 3.2 (Theorem `\ref{main}`, correctness of the algorithm and its
+Formalization of Section 3.1 (the relabeling algorithm), Remark 3 (insertion of
+isolated vertices), and Section 3.2 (Theorem 1, correctness of the algorithm and its
 repaired degree-ordered variant) of `main.tex`
 (`arXiv:2109.03458v1`).
 
@@ -45,11 +45,11 @@ repaired degree-ordered variant) of `main.tex`
 ## Source correspondence
 
 `main.tex` (`arXiv:2109.03458v1`):
-- Section 3, Remark 3 (`\ref{isolated}`): `insertIsolatedPerms`, `insertIsolatedPerms_isPermWord`,
+- Section 3, Remark 3: `insertIsolatedPerms`, `insertIsolatedPerms_isPermWord`,
   `insertIsolatedPerms_represents`, `isPermKRepresentable_of_induce_compl_isolated`.
 - Section 3.1, Steps 2–3: `completeBipartitePerms`, `completeBipartitePerms_isPermWord`,
   `completeBipartitePerms_represents`, `isPermKRepresentable_two_of_complete_bipartite`.
-- Section 3.1, Steps 3–6 and Section 3.2, Theorem `\ref{main}`: `stepSixPerms`,
+- Section 3.1, Steps 3–6 and Section 3.2, Theorem 1: `stepSixPerms`,
   `stepSixPerms_isPermWord`, `stepSixPerms_represents`,
   `stepSixPerms_represents_of_degree_antitone`, `relabelBipartiteEquiv`, `relabelingPerms`,
   `relabelingWord`, `relabelingPerms_isPermWord`, `relabelingWord_represents`.
@@ -59,10 +59,10 @@ repaired degree-ordered variant) of `main.tex`
 1. In Step 5(c) of Section 3.1 (`arXiv:2109.03458v1`), ordering $V_2 \cap N(c_1)$ arbitrarily allows
    a vertex $c_q \in N(c_1)$ whose sole neighbor is $c_1$ to precede a higher-degree neighbor
    $c_p \in N(c_1)$ ($q < p$), in which case $c_q$ precedes $c_p$ in every produced permutation and
-   Case 3 of the proof of Theorem `\ref{main}` fails. The repaired construction
+   Case 3 of the proof of Theorem 1 fails. The repaired construction
    `relabelBipartiteEquiv` sorts $V_2 \cap N(c_1)$ by non-increasing degree, and
    `stepSixPerms_represents` records the exact private-leaf separation condition on $N(c_1)$.
-2. Remark `\ref{isolated}` applies only when $k \ge 2$ (for $k = 1$ with a nonempty isolated set,
+2. Remark 3 applies only when $k \ge 2$ (for $k = 1$ with a nonempty isolated set,
    adding isolated vertices breaks alternation with $K_m$), and the upper bound $\le |V_1|$ on the
    number of permutations requires $2 \le |V_1|$ (for $K_{1, n}$ with $n \ge 2$, the complete
    bipartite Step 2 construction uses $2 > 1 = |V_1|$ permutations).
@@ -166,7 +166,7 @@ private lemma finIco_reverse_pairwise_gt (N a b : ℕ) :
 
 end Helpers
 
-/-! ### 1. Isolated Vertex Insertion (``) -/
+/-! ### 1. Isolated Vertex Insertion (Remark 3) -/
 
 section IsolatedVertices
 

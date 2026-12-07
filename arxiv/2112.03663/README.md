@@ -1,5 +1,7 @@
 # Connections of Class Numbers to the Group Structure of Generalized Pythagorean Triples (`arXiv:2112.03663v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Connections of Class Numbers to the Group Structure of Generalized Pythagorean Triples* by Thomas Jaklitsch, Thomas C. Martinez, Steven J. Miller, and Sagnik Mukherjee (`arXiv:2112.03663v1`, `math.NT`, 2021-12-07).
 
 ## Formalization Notes

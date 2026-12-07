@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bayan Al-Nahhas, Mohanad Obeed, Anas
    Chaaban, Md. Jahangir Hossain, "RIS-Aided Cell-Free Massive MIMO: Performance Analysis and
-   Competitiveness", arXiv:2105.02986 (v1), https://arxiv.org/abs/2105.02986. Original paper
+   Competitiveness", arXiv:2105.02986 (v2), https://arxiv.org/abs/2105.02986. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Affine
 /-!
 # Uplink Pilot Reception and Scalar MMSE Channel Estimation
 
-This module formalizes Section III of `arXiv:2105.02986v1`: synchronous uplink pilot reception,
+This module formalizes Section III of `arXiv:2105.02986v2`: synchronous uplink pilot reception,
 orthonormal pilot projection, linear minimum mean-square error (MMSE) channel estimation,
 estimation-error orthogonality and statistical independence, and $L^2$ MMSE optimality over
 measurable pilot estimators under standard Lean axioms.

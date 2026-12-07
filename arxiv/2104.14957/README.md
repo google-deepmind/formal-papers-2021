@@ -1,12 +1,14 @@
-# Formalization of Sembach, Burgard, and Schulz (`arXiv:2104.14957v1`)
+# Formalization of Sembach, Burgard, and Schulz (`arXiv:2104.14957v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-During formalization of `arXiv:2104.14957v1` (Lena Sembach, Jan Pablo Burgard, and Volker H. Schulz, *A Riemannian Newton Trust-Region Method for Fitting Gaussian Mixture Models*), three statement discrepancies were verified by compiling Lean 4 counterexamples in `Papers/arxiv_2104_14957/Errata.lean` and paired with sharp corrected theorems, and three additional formula or hypothesis clarifications were incorporated to make all theorems and algorithms formally self-contained.
+During formalization of `arXiv:2104.14957v2` (Lena Sembach, Jan Pablo Burgard, and Volker H. Schulz, *A Riemannian Newton Trust-Region Method for Fitting Gaussian Mixture Models*), three statement discrepancies were verified by compiling Lean 4 counterexamples in `Papers/arxiv_2104_14957/Errata.lean` and paired with sharp corrected theorems, and three additional formula or hypothesis clarifications were incorporated to make all theorems and algorithms formally self-contained.
 
 ### 1. Signs of the Penalty Riemannian Hessian (`Chapters/RiemSetting_GMM.tex`, Theorem 4, lines 350–351)
 
-- **Source statement**: In `arXiv:2104.14957v1` (`Chapters/RiemSetting_GMM.tex`, lines 350–351), the displayed penalty Riemannian Hessian $\mathrm{Hess}(\mathrm{Pen}(\theta))[\xi_\theta] = (\zeta_S^{\mathrm{pen}}, \zeta_\eta^{\mathrm{pen}})$ carries positive coefficients in both the covariance and softmax-weight components (and writes index $l$ on $\zeta_{\eta_l}^{\mathrm{pen}}$):
+- **Source statement**: In `arXiv:2104.14957v2` (`Chapters/RiemSetting_GMM.tex`, lines 350–351), the displayed penalty Riemannian Hessian $\mathrm{Hess}(\mathrm{Pen}(\theta))[\xi_\theta] = (\zeta_S^{\mathrm{pen}}, \zeta_\eta^{\mathrm{pen}})$ carries positive coefficients in both the covariance and softmax-weight components (and writes index $l$ on $\zeta_{\eta_l}^{\mathrm{pen}}$):
   $$\zeta_{S_l}^{\mathrm{pen}} = \frac{\beta}{4}(\Psi S_l^{-1} \xi_{S_l} + \xi_{S_l} S_l^{-1} \Psi), \qquad \zeta_{\eta_l}^{\mathrm{pen}} = K \zeta \alpha_r \left(\xi_{\eta_r} - \sum_{j=1}^{K-1} \alpha_j \xi_{\eta_j}\right).$$
 - **Note**: In `Chapters/RiemSetting_GMM.tex`, Theorem 3 (line 279) gives the penalty Riemannian gradient
   $$\operatorname{grad} \mathrm{Pen}(\theta)_{S_l} = -\frac{1}{2}(\rho S_l - \beta \Psi), \qquad \operatorname{grad} \mathrm{Pen}(\theta)_{\eta_r} = \zeta(1 - K \alpha_r).$$
@@ -17,7 +19,7 @@ During formalization of `arXiv:2104.14957v1` (Lena Sembach, Jan Pablo Burgard, a
 
 ### 2. Single-Component Unpenalized Boundedness (`Chapters/Appendix/Unboundedness.tex`, Theorem 7, lines 5–23)
 
-- **Source statement**: In `arXiv:2104.14957v1` (`Chapters/Appendix/Unboundedness.tex`, lines 5–23), Theorem 7 states that the unpenalized reformulated log-likelihood $\hat{\mathcal{L}}(\theta)$ is unbounded from above for all $K \ge 1$.
+- **Source statement**: In `arXiv:2104.14957v2` (`Chapters/Appendix/Unboundedness.tex`, lines 5–23), Theorem 7 states that the unpenalized reformulated log-likelihood $\hat{\mathcal{L}}(\theta)$ is unbounded from above for all $K \ge 1$.
 - **Note**: While unboundedness holds for every $K \ge 2$ (by collapsing one component covariance matrix onto a single observation while keeping the remaining components fixed) and holds for $K = 1$ whenever the augmented observations $y_i = (x_i, 1)^T$ fail to span $\mathbb{R}^{d+1}$, for $K = 1$ with full-span augmented observations ($\mathrm{span}\{y_1, \dots, y_m\} = \mathbb{R}^{d+1}$), the sample scatter matrix $G = \sum_{i=1}^m y_i y_i^T$ is strictly positive definite, so $\hat{\mathcal{L}}(S) = c - \frac{m}{2}\log\det S - \frac{1}{2}\operatorname{tr}(G S^{-1})$ is bounded from above on $\mathbb{P}^{d+1}$.
 - **Counterexample & Amended Theorems**:
   - Counterexample for $d = 1, K = 1, m = 2$ with $x_0 = (0), x_1 = (1)$: `erratum_bddAbove_reformulatedLogLik_one_component_fullSpan` in `Papers/arxiv_2104_14957/Errata.lean`.
@@ -25,7 +27,7 @@ During formalization of `arXiv:2104.14957v1` (Lena Sembach, Jan Pablo Burgard, a
 
 ### 3. Algorithm 1 Parameter Ordering for Convergence (`Chapters/RNTR.tex`, Algorithm 1, lines 14 and 23–34)
 
-- **Source statement**: In `arXiv:2104.14957v1` (`Chapters/RNTR.tex`, Algorithm 1, lines 14 and 23–34), the input hyperparameters require $\rho' \in [0, 1/4)$ and $0 \le \omega_1 \le \omega_2 \le 1$, without imposing $\rho' < \omega_1$ (nor $\omega_1 < 1$ in the local-step acceptance condition). The proof of Theorem 5 also writes $\rho' > 0$ at line 64.
+- **Source statement**: In `arXiv:2104.14957v2` (`Chapters/RNTR.tex`, Algorithm 1, lines 14 and 23–34), the input hyperparameters require $\rho' \in [0, 1/4)$ and $0 \le \omega_1 \le \omega_2 \le 1$, without imposing $\rho' < \omega_1$ (nor $\omega_1 < 1$ in the local-step acceptance condition). The proof of Theorem 5 also writes $\rho' > 0$ at line 64.
 - **Note**: When $\omega_1 \le \rho'$, a non-stationary iterate $\theta^0$ with a single-step exact unpreconditioned tCG step whose agreement ratio satisfies $\omega_1 \le \rho_0 \le \rho'$ skips the radius reduction ($\Delta_{t+1} = \Delta_t$) while rejecting the step ($\theta^{t+1} = \theta^t$), freezing forever at the non-stationary point $\theta^0$ without either shrinking $\Delta_t$ or converging to $\operatorname{grad} \hat{\mathcal{L}}_{\mathrm{pen}}(\theta^t) = 0$.
 - **Counterexample & Amended Theorems**:
   - Counterexample on $(\mathbb{P}^2)^2 \times \mathbb{R}^1$ ($d = 1, K = 2, m = 2$) with $\Psi = \mathrm{diag}(2, 1)$, $x_0 = (1), x_1 = (-1)$, $\rho' = 1/8$, $\omega_1 = 1/32 \le \rho'$, $\Delta_0 = 3$, $S^0 = (\mathrm{diag}(33/8, 1), \mathrm{diag}(33/8, 1))$, $\eta^0 = (0)$, and unpreconditioned `tcgRun`: `erratum_rtr_frozen_at_nonstationary_when_omega1_le_rhoPrime` in `Papers/arxiv_2104_14957/Errata.lean`.
@@ -33,7 +35,7 @@ During formalization of `arXiv:2104.14957v1` (Lena Sembach, Jan Pablo Burgard, a
 
 ### 4. Preconditioned tCG Conjugate-Direction Update (`Chapters/Appendix/tCG.tex`, Algorithm 2, line 25)
 
-- **Source statement**: In `arXiv:2104.14957v1` (`Chapters/Appendix/tCG.tex`, Algorithm 2, line 25), the conjugate-direction update factor is printed as
+- **Source statement**: In `arXiv:2104.14957v2` (`Chapters/Appendix/tCG.tex`, Algorithm 2, line 25), the conjugate-direction update factor is printed as
   $$\beta_{n+1}^{\mathrm{tCG}} = \frac{\langle z_{n+1}, z_{n+1} \rangle_{\theta^t}}{\langle z_n, z_n \rangle_{\theta^t}}$$
   after setting $z_{n+1} = M_t r_{n+1}$.
 - **Note**: While this expression agrees with the standard update when $M_t = I$ (so $z_n = r_n$), for a general symmetric positive definite preconditioner $M_t \neq c I$ maintaining $H_t$-conjugacy of the Krylov search directions $p_n$ requires the standard preconditioned CG formula
@@ -42,13 +44,13 @@ During formalization of `arXiv:2104.14957v1` (Lena Sembach, Jan Pablo Burgard, a
 
 ### 5. Wishart and Dirichlet Prior Positivity Hypotheses (`Chapters/RiemSetting_GMM.tex`, Theorem 2, lines 160–175)
 
-- **Source statement**: In `arXiv:2104.14957v1` (`Chapters/RiemSetting_GMM.tex`, lines 160–175), the Wishart and Dirichlet penalty parameters are introduced as real numbers ($\gamma, \beta, \rho, \nu, \kappa \in \mathbb{R}$, $\Lambda \in \mathbb{R}^{d \times d}$) without explicitly stating positivity hypotheses in the statement of Theorem 2.
+- **Source statement**: In `arXiv:2104.14957v2` (`Chapters/RiemSetting_GMM.tex`, lines 160–175), the Wishart and Dirichlet penalty parameters are introduced as real numbers ($\gamma, \beta, \rho, \nu, \kappa \in \mathbb{R}$, $\Lambda \in \mathbb{R}^{d \times d}$) without explicitly stating positivity hypotheses in the statement of Theorem 2.
 - **Note**: Upper boundedness of the penalized log-likelihood $\hat{\mathcal{L}}_{\mathrm{pen}}$ and positive definiteness of the augmented Wishart scale matrix $\Psi$ depend on the standard prior positivity conditions.
 - **Formalization**: `bddAbove_penalizedLogLik` and `penalizedLogLik_le_upperBound` in `Papers/arxiv_2104_14957/Boundedness.lean` make the hypotheses $K \ge 1$, $\Psi \succ 0$ (`Ψ.PosDef`), $\rho > 0$, $\beta > 0$, and $\zeta \ge 0$ explicit; `posDef_wishartPsi` establishes $\Psi \succ 0$ under $\gamma > 0$, $\beta > 0$, $\kappa > 0$, and $\Lambda \succ 0$ (`Λ.PosDef`).
 
 ### 6. Explicit Subproblem, Preconditioner, and Superlinear-Order Hypotheses (`Chapters/RNTR.tex`, Algorithm 1 & Theorems 5–6)
 
-- **Source statement**: In `arXiv:2104.14957v1` (`Chapters/RNTR.tex`), Algorithm 1 specifies an approximate solution of the trust-region subproblem without stating the Cauchy-decrease inequality inline, Algorithm 2 accepts an optional preconditioner $M_t$ without explicitly stating symmetric positive definiteness, and Theorem 6 states $\delta < 1$ without the lower bound $0 < \delta$.
+- **Source statement**: In `arXiv:2104.14957v2` (`Chapters/RNTR.tex`), Algorithm 1 specifies an approximate solution of the trust-region subproblem without stating the Cauchy-decrease inequality inline, Algorithm 2 accepts an optional preconditioner $M_t$ without explicitly stating symmetric positive definiteness, and Theorem 6 states $\delta < 1$ without the lower bound $0 < \delta$.
 - **Note**: Global convergence (Theorem 5) relies on the Absil et al. Cauchy-decrease condition for the subproblem step, and local superlinear convergence of order $\delta + 1 > 1$ (Theorem 6) requires $0 < \delta < 1$ together with symmetric positive definiteness of the preconditioner $M_t$ (and Krylov step-count bounds).
 - **Formalization**: `IsRTRSequence` in `Papers/arxiv_2104_14957/Defs.lean` makes the Absil Cauchy-decrease condition explicit (discharged from Algorithm 2 via `isRTRSequence_of_tcgRun` in `Papers/arxiv_2104_14957/TCgKrylov.lean`), and `local_superlinear_convergence_rtr_tcg` in `Papers/arxiv_2104_14957/LocalConvergence.lean` adds $0 < \delta < 1$ and the SPD preconditioner hypotheses.
 
@@ -57,16 +59,16 @@ During formalization of `arXiv:2104.14957v1` (Lena Sembach, Jan Pablo Burgard, a
 - **Title**: *A Riemannian Newton Trust-Region Method for Fitting Gaussian Mixture Models*
 - **Author(s)**: Lena Sembach, Jan Pablo Burgard, Volker H. Schulz
 - **Copyright**: Copyright © 2021 Lena Sembach, Jan Pablo Burgard, Volker H. Schulz (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.14957 (`arXiv:2104.14957v1`); DOI: https://doi.org/10.1007/s11222-021-10071-1; Stat Comput 32, 8 (2022)
+- **Source**: https://arxiv.org/abs/2104.14957 (`arXiv:2104.14957v2`); DOI: https://doi.org/10.1007/s11222-021-10071-1; Stat Comput 32, 8 (2022)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
-This Lean 4 formalization translates the mathematical definitions, constructions, theorems, and proofs of `arXiv:2104.14957v1` into Lean 4 (`v4.36.0`, `module` system) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+This Lean 4 formalization translates the mathematical definitions, constructions, theorems, and proofs of `arXiv:2104.14957v2` into Lean 4 (`v4.36.0`, `module` system) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Scope & Mathematical Content
 
-All theoretical results and algorithmic specifications of `arXiv:2104.14957v1` (Sections 2–3 and Appendices A–B) are formalized under standard Lean axioms inside `namespace Papers.arxiv_2104_14957`:
+All theoretical results and algorithmic specifications of `arXiv:2104.14957v2` (Sections 2–3 and Appendices A–B) are formalized under standard Lean axioms inside `namespace Papers.arxiv_2104_14957`:
 
 - **Gaussian Mixture Model & Reformulated Penalized Problem (Section 2)**:
   - Original $K$-component GMM density $\mathcal{L}(\mu, \Sigma, \alpha)$ on $\mathbb{R}^d$ over the open probability simplex $\Delta_K$, augmented observations $y_i = (x_i, 1)^T \in \mathbb{R}^{d+1}$, $q$-Gaussian evaluations, softmax mixing-weight parametrization $\alpha_j(\eta)$, and the reformulated penalized log-likelihood $\hat{\mathcal{L}}_{\mathrm{pen}}(S, \eta)$ on $(\mathbb{P}^{d+1})^K \times \mathbb{R}^{K-1}$ with Wishart covariance penalty and Dirichlet weight penalty.

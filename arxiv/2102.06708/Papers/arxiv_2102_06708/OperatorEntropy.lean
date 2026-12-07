@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: K. R. Parthasarathy,
 "A pedagogical note on the computation of relative entropy of two n-mode gaussian states",
-arXiv:2102.06708 (v1), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
+arXiv:2102.06708 (v2), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -40,36 +40,37 @@ nonnegativity, unitary conjugation invariance, and unconditional diagonal vanish
 `S(ρ ‖ ρ) = 0`, and establishes eigenbasis series formulas for von Neumann entropy and
 cross-entropy, providing foundations for Section 5 of K. R. Parthasarathy,
 *"A pedagogical note on the computation of relative entropy of two $n$-mode gaussian states"*,
-`arXiv:2102.06708v1`.
+`arXiv:2102.06708v2`.
 
 ## Main declarations
 
-* `Papers.«arxiv-2102.06708».HasFiniteVonNeumannEntropy`,
-  `Papers.«arxiv-2102.06708».opVonNeumannEntropy`,
-  `Papers.«arxiv-2102.06708».opCrossEntropy`,
-  `Papers.«arxiv-2102.06708».IsFiniteRankCommProj`,
-  `Papers.«arxiv-2102.06708».opRelEntropyProj`,
-  `Papers.«arxiv-2102.06708».opRelativeEntropy`:
+* `Papers.arxiv_2102_06708.HasFiniteVonNeumannEntropy`,
+  `Papers.arxiv_2102_06708.opVonNeumannEntropy`,
+  `Papers.arxiv_2102_06708.opVonNeumannEntropyEReal`,
+  `Papers.arxiv_2102_06708.opCrossEntropy`,
+  `Papers.arxiv_2102_06708.IsFiniteRankCommProj`,
+  `Papers.arxiv_2102_06708.opRelEntropyProj`,
+  `Papers.arxiv_2102_06708.opRelativeEntropy`:
   basis-free operator entropies and Lindblad–Umegaki relative entropy on a complex Hilbert space.
-* `Papers.«arxiv-2102.06708».opRelativeEntropy_nonneg`,
-  `Papers.«arxiv-2102.06708».opRelativeEntropy_self`,
-  `Papers.«arxiv-2102.06708».hasFiniteVonNeumannEntropy_unitary_conj`,
-  `Papers.«arxiv-2102.06708».opVonNeumannEntropy_unitary_conj`,
-  `Papers.«arxiv-2102.06708».opCrossEntropy_unitary_conj`,
-  `Papers.«arxiv-2102.06708».opRelativeEntropy_unitary_conj`:
+* `Papers.arxiv_2102_06708.opRelativeEntropy_nonneg`,
+  `Papers.arxiv_2102_06708.opRelativeEntropy_self`,
+  `Papers.arxiv_2102_06708.hasFiniteVonNeumannEntropy_unitary_conj`,
+  `Papers.arxiv_2102_06708.opVonNeumannEntropy_unitary_conj`,
+  `Papers.arxiv_2102_06708.opCrossEntropy_unitary_conj`,
+  `Papers.arxiv_2102_06708.opRelativeEntropy_unitary_conj`:
   nonnegativity, unconditional vanishing self-relative entropy, and unitary conjugation invariance
   (Section 5, Lemma 4, Eq. 5.15).
-* `Papers.«arxiv-2102.06708».hasFiniteVonNeumannEntropy_iff_summable_of_eigenbasis`,
-  `Papers.«arxiv-2102.06708».opVonNeumannEntropy_eq_tsum_of_eigenbasis`,
-  `Papers.«arxiv-2102.06708».exists_eigenbasis_of_isDensityOp`,
-  `Papers.«arxiv-2102.06708».opCrossEntropy_eq_toEReal_tsum_of_pos_eigenbasis`:
+* `Papers.arxiv_2102_06708.hasFiniteVonNeumannEntropy_iff_summable_of_eigenbasis`,
+  `Papers.arxiv_2102_06708.opVonNeumannEntropy_eq_tsum_of_eigenbasis`,
+  `Papers.arxiv_2102_06708.exists_eigenbasis_of_isDensityOp`,
+  `Papers.arxiv_2102_06708.opCrossEntropy_eq_toEReal_tsum_of_pos_eigenbasis`:
   spectral eigenbasis existence for density operators and infinite-series formulas for von Neumann
   entropy and cross-entropy.
 
 ## Source correspondence
 
 * Section 4, Eq. (4.2), (4.6): `opVonNeumannEntropy`, `opVonNeumannEntropy_eq_tsum_of_eigenbasis`.
-* Section 5, line 271 & Lemma 4 (`\label{L4}`, Eq. 5.15, lines 376–379):
+* Section 5, line 271 & Lemma 4 (Eq. 5.15, lines 376–379):
   `opCrossEntropy`, `opRelativeEntropy`, `opRelativeEntropy_nonneg`, `opRelativeEntropy_self`,
   `hasFiniteVonNeumannEntropy_unitary_conj`, `opVonNeumannEntropy_unitary_conj`,
   `opCrossEntropy_unitary_conj`, `opRelativeEntropy_unitary_conj`.
@@ -124,6 +125,35 @@ theorem opVonNeumannEntropy_def (ρ : H →L[ℂ] H) :
 @[simp]
 theorem opVonNeumannEntropy_zero : opVonNeumannEntropy (0 : H →L[ℂ] H) = 0 := by
   simp [opVonNeumannEntropy_def]
+
+/-- Extended-real basis-free von Neumann entropy `S(ρ) ∈ [0, ∞]` in `EReal`, returning
+`(opVonNeumannEntropy ρ : EReal)` when `HasFiniteVonNeumannEntropy ρ` and `⊤` otherwise. -/
+def opVonNeumannEntropyEReal (ρ : H →L[ℂ] H) : EReal :=
+  @ite _ (HasFiniteVonNeumannEntropy ρ) (Classical.propDecidable _)
+    (opVonNeumannEntropy ρ : EReal) ⊤
+
+theorem opVonNeumannEntropyEReal_def (ρ : H →L[ℂ] H) :
+    opVonNeumannEntropyEReal ρ =
+      @ite _ (HasFiniteVonNeumannEntropy ρ) (Classical.propDecidable _)
+        (opVonNeumannEntropy ρ : EReal) ⊤ := by rfl
+
+@[simp]
+theorem opVonNeumannEntropyEReal_of_hasFinite {ρ : H →L[ℂ] H}
+    (hfin : HasFiniteVonNeumannEntropy ρ) :
+    opVonNeumannEntropyEReal ρ = (opVonNeumannEntropy ρ : EReal) := by
+  rw [opVonNeumannEntropyEReal_def]
+  exact (@ite_eq_left_iff _ _ (Classical.propDecidable _) _ _).mpr fun hn ↦ (hn hfin).elim
+
+@[simp]
+theorem opVonNeumannEntropyEReal_of_not_hasFinite {ρ : H →L[ℂ] H}
+    (hnot : ¬HasFiniteVonNeumannEntropy ρ) :
+    opVonNeumannEntropyEReal ρ = ⊤ := by
+  rw [opVonNeumannEntropyEReal_def]
+  exact (@ite_eq_right_iff _ _ (Classical.propDecidable _) _ _).mpr fun hp ↦ (hnot hp).elim
+
+theorem opVonNeumannEntropyEReal_zero : opVonNeumannEntropyEReal (0 : H →L[ℂ] H) = 0 := by
+  rw [opVonNeumannEntropyEReal_of_hasFinite hasFiniteVonNeumannEntropy_zero]
+  simp
 
 /-- Basis-free regularized quantum cross-entropy
 `H(ρ, σ) = sup_{ε > 0} (-Re Tr(ρ log(σ + ε I)))` in `EReal`. -/
@@ -432,6 +462,46 @@ theorem opVonNeumannEntropy_unitary_conj (U : H ≃ₗᵢ[ℂ] H) {ρ : H →L[�
       operatorTrace_eq_zero_of_isPositive_of_not_mem_traceClass hpos2 hfin',
       operatorTrace_eq_zero_of_isPositive_of_not_mem_traceClass hpos1 hfin]
 
+/-- Nonnegativity of `opVonNeumannEntropy` for every density operator `ρ`. -/
+theorem opVonNeumannEntropy_nonneg {ρ : H →L[ℂ] H} (hρ : IsDensityOp ρ) :
+    0 ≤ opVonNeumannEntropy ρ := by
+  have hpos := isPositive_cfc_negMulLog_of_isDensityOp hρ
+  by_cases hfin : HasFiniteVonNeumannEntropy ρ
+  · rw [opVonNeumannEntropy_def]
+    exact ContinuousLinearMap.re_operatorTrace_nonneg_of_isPositive hpos hfin
+  · rw [opVonNeumannEntropy_def,
+      operatorTrace_eq_zero_of_isPositive_of_not_mem_traceClass hpos hfin, RCLike.zero_re]
+
+/-- Nonnegativity of `opVonNeumannEntropyEReal` for every density operator `ρ`. -/
+theorem opVonNeumannEntropyEReal_nonneg {ρ : H →L[ℂ] H} (hρ : IsDensityOp ρ) :
+    0 ≤ opVonNeumannEntropyEReal ρ := by
+  by_cases hfin : HasFiniteVonNeumannEntropy ρ
+  · rw [opVonNeumannEntropyEReal_of_hasFinite hfin]
+    exact EReal.coe_nonneg.mpr (opVonNeumannEntropy_nonneg hρ)
+  · rw [opVonNeumannEntropyEReal_of_not_hasFinite hfin]
+    exact le_top
+
+/-- Unitary conjugation preserves `opVonNeumannEntropyEReal` for every density operator `ρ`. -/
+theorem opVonNeumannEntropyEReal_unitary_conj (U : H ≃ₗᵢ[ℂ] H) {ρ : H →L[ℂ] H}
+    (hρ : IsDensityOp ρ) :
+    opVonNeumannEntropyEReal
+      (U.toLinearIsometry.toContinuousLinearMap ∘L ρ ∘L
+        U.symm.toLinearIsometry.toContinuousLinearMap) =
+    opVonNeumannEntropyEReal ρ := by
+  by_cases hfin : HasFiniteVonNeumannEntropy ρ
+  · have hfin' : HasFiniteVonNeumannEntropy
+        (U.toLinearIsometry.toContinuousLinearMap ∘L ρ ∘L
+          U.symm.toLinearIsometry.toContinuousLinearMap) :=
+      (hasFiniteVonNeumannEntropy_unitary_conj U ρ).mpr hfin
+    rw [opVonNeumannEntropyEReal_of_hasFinite hfin', opVonNeumannEntropyEReal_of_hasFinite hfin,
+      opVonNeumannEntropy_unitary_conj U hρ]
+  · have hfin' : ¬HasFiniteVonNeumannEntropy
+        (U.toLinearIsometry.toContinuousLinearMap ∘L ρ ∘L
+          U.symm.toLinearIsometry.toContinuousLinearMap) :=
+      mt (hasFiniteVonNeumannEntropy_unitary_conj U ρ).mp hfin
+    rw [opVonNeumannEntropyEReal_of_not_hasFinite hfin',
+      opVonNeumannEntropyEReal_of_not_hasFinite hfin]
+
 /-- Unitary conjugation preserves `opCrossEntropy` whenever `ρ` belongs to the trace-class ideal. -/
 theorem opCrossEntropy_unitary_conj_of_mem_traceClass (U : H ≃ₗᵢ[ℂ] H) {ρ : H →L[ℂ] H}
     (hρ : ρ ∈ ((TauCeti.OperatorIdealFamily.traceClass ℂ).operatorGauge H H).finiteSubmodule)
@@ -474,7 +544,7 @@ theorem opCrossEntropy_unitary_conj (U : H ≃ₗᵢ[ℂ] H) {ρ : H →L[ℂ] H
     opCrossEntropy ρ σ :=
   opCrossEntropy_unitary_conj_of_mem_traceClass U hρ.mem_traceClass σ
 
-/-- **Equation (5.15) in Lemma 4 (`\label{L4}`)**: Unitary conjugation invariance of
+/-- **Equation (5.15) in Lemma 4**: Unitary conjugation invariance of
 `opRelativeEntropy` for arbitrary bounded operators `ρ, σ : H →L[ℂ] H`. -/
 theorem opRelativeEntropy_unitary_conj (U : H ≃ₗᵢ[ℂ] H) (ρ σ : H →L[ℂ] H) :
     opRelativeEntropy

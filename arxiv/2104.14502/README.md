@@ -1,11 +1,13 @@
 # Classical Simulated Annealing Using Quantum Analogues (`arXiv:2104.14502`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *Classical Simulated Annealing Using Quantum Analogues*
 - **Author(s)**: Brian R. La Cour, James E. Troupe, Hans M. Mark
 - **Copyright**: Copyright © 2016 The Author(s) (Brian R. La Cour, James E. Troupe, Hans M. Mark; published in *Journal of Statistical Physics*, 2016, DOI: 10.1007/s10955-016-1570-4; posted to arXiv in 2021 as `arXiv:2104.14502`; retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.14502 (`arXiv:2104.14502`, posted 2021); DOI: https://doi.org/10.1007/s10955-016-1570-4 (published 2016)
+- **Source**: https://arxiv.org/abs/2104.14502 (`arXiv:2104.14502v1`, posted 2021); DOI: https://doi.org/10.1007/s10955-016-1570-4 (published 2016)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source article. No endorsement by or affiliation with the original authors or copyright holders is implied.

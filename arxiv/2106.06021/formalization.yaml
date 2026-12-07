@@ -22,7 +22,8 @@ sources:
     year: 2021
     url: "https://arxiv.org/abs/2106.06021v1"
     source_category: "arxiv"
-    arxiv: "2106.06021v1"
+    arxiv: "2106.06021"
+    arxiv_version: "v1"
     venue: "European Journal of Combinatorics"
 
 related_formalizations:

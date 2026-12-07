@@ -1,5 +1,7 @@
 # Undecidability in Finite Transducers, Defense Systems and Finite Substitutions
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Vesa Halava, *Undecidability in Finite Transducers, Defense Systems and
 Finite Substitutions* (`arXiv:2111.15420`), proved unconditionally under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s.
@@ -18,7 +20,7 @@ equivalence `∀ w ∈ L, φ(w) = ξ(w)` established by the paper's proof (`main
 - **Title**: *Undecidability in Finite Transducers, Defense Systems and Finite Substitutions*
 - **Author(s)**: Vesa Halava
 - **Copyright**: Copyright © 2021 Vesa Halava (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.15420 (`arXiv:2111.15420`)
+- **Source**: https://arxiv.org/abs/2111.15420 (`arXiv:2111.15420v1`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

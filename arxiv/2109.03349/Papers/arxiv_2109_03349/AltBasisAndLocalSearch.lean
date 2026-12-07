@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Heng Yang, Luca Carlone, "Certifiably
    Optimal Outlier-Robust Geometric Perception: Semidefinite Relaxations and Scalable Global
-   Optimization", arXiv:2109.03349 (v1), https://arxiv.org/abs/2109.03349. Original paper
+   Optimization", arXiv:2109.03349 (v2), https://arxiv.org/abs/2109.03349. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import Mathlib.Tactic.NormNum
 
 Formalizes three companion analytical results from Heng Yang and Luca Carlone, *Certifiably
 Optimal Outlier-Robust Geometric Perception: Semidefinite Relaxations and Scalable Global
-Optimization* (`arXiv:2109.03349v1`), verified under standard Lean axioms:
+Optimization* (`arXiv:2109.03349v2`), verified under standard Lean axioms:
 
 1. **TLS as maximum likelihood estimator (`\label{remark:TLSvsothers}` (iv))**: exact
    equivalence between minimizing `R.objective tlsCost` and maximizing the capped
@@ -43,7 +43,7 @@ Optimization* (`arXiv:2109.03349v1`), verified under standard Lean axioms:
 
 ## Source correspondence
 
-Corresponds to `arXiv:2109.03349v1`:
+Corresponds to `arXiv:2109.03349v2`:
 - `\label{remark:TLSvsothers}` item (iv) (`sections/robust-pop.tex`): `tlsMixtureLikelihood`,
   `neg_log_tlsMixtureLikelihood`, `isMaxOn_prod_tlsMixtureLikelihood_iff_isGlobalMinimizer`.
 - `\label{remark:sparsity}` item (ii) (`sections/sdprelax.tex`): `AltBasisIdx`,

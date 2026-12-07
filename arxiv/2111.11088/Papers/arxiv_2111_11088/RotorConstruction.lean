@@ -32,7 +32,7 @@ import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
 # Rotor Construction for Oriented Basis Pairs (Section 3.4)
 
 Formalizes Section 3.4 (Rotor construction) of Hrdina, Návrat, Vašík, and Zalabová,
-*A note on geometric algebras and control problems with SO(3)-symmetries* (`arXiv:2111.11088v1`):
+*A note on geometric algebras and control problems with SO(3)-symmetries* (`arXiv:2111.11088v2`):
 - Spin conjugation `spinConj`, `spinConj_pseudoscalar`, and `spinToMatrixSO`.
 - `wedgeVecs`, `wedgePrefix`, `extMul`, and `opns_wedgeVecs_eq_span`.
 - Lemma `\label{l2}` (`eq_of_dotProduct_eq_of_wedgePrefix_eq`), Lemma `\label{l2b}`

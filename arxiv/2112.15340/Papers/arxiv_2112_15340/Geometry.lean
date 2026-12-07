@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Paolo Piersanti, Kristen White, Bogdan Dragnea, Roger Temam, "Modelling Virus Contact Mechanics
-under Atomic Force Imaging Conditions", arXiv:2112.15340 (v1), https://arxiv.org/abs/2112.15340v1.
+under Atomic Force Imaging Conditions", arXiv:2112.15340 (v4), https://arxiv.org/abs/2112.15340v4.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -57,7 +57,7 @@ deformed configurations under nodal displacements, and the bending normalization
 
 ## Source correspondence
 
-Formalizes Section 3 and the geometric setup of Section 4 of `arXiv:2112.15340v1`
+Formalizes Section 3 and the geometric setup of Section 4 of `arXiv:2112.15340v4`
 (`ApplAnMs.tex`, lines 31--68 and 104--165):
 * Reference regular $n$-gon lying on $\{y = 0\}$ at the unique contact vertex $P_1 = 0$:
   `Papers.arxiv_2112_15340.regularPolygon`, `Papers.arxiv_2112_15340.regularPolygon_zero`,

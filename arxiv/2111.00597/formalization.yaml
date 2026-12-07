@@ -47,14 +47,14 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 
 fidelity:
-  divergences: "See README.md#formalization-notes (three source-paper discrepancies refuted in Errata.lean and repaired in the main modules; adaptive horizon stability includes explicit horizon-switching Lyapunov compatibility hcompat)."
+  divergences: "See README.md#formalization-notes (three source-paper discrepancies and unguarded horizon-switching counterexample proved in Errata.lean; adaptive horizon stability provides general hcompat theorems alongside hcompat-free constant-horizon and non-increasing sigma2 = 0 specializations)."
 
 review:
   status: "agent-reviewed"

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Heng Yang, Luca Carlone, "Certifiably
    Optimal Outlier-Robust Geometric Perception: Semidefinite Relaxations and Scalable Global
-   Optimization", arXiv:2109.03349 (v1), https://arxiv.org/abs/2109.03349. Original paper
+   Optimization", arXiv:2109.03349 (v2), https://arxiv.org/abs/2109.03349. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,11 +29,11 @@ Formalizes the seven outlier-robust M-estimation cost functions, their Black-Ran
 slack variational identities, their exact `SemialgebraicPOP` reformulations, and the comparison
 between truncated least squares and alternative losses from Heng Yang and Luca Carlone,
 *Certifiably Optimal Outlier-Robust Geometric Perception: Semidefinite Relaxations and Scalable
-Global Optimization* (`arXiv:2109.03349v1`), verified under standard Lean axioms.
+Global Optimization* (`arXiv:2109.03349v2`), verified under standard Lean axioms.
 
 ## Source correspondence
 
-Corresponds to `arXiv:2109.03349v1`:
+Corresponds to `arXiv:2109.03349v2`:
 - `\label{prop:robustaspop}` (`sections/robust-pop.tex`) and `\label{sec:app-proof-robust-pop}`,
   `\eqref{eq:mcidentity}`, `\eqref{eq:dualMC}`, `\eqref{eq:GMidentity}`, `\eqref{eq:dualGM}`,
   `\eqref{eq:dualTB}`, `\eqref{eq:huberafterabs}` (`sections/app-proof-robust-pop.tex`):
@@ -54,7 +54,7 @@ Corresponds to `arXiv:2109.03349v1`:
 
 ## Formalization notes
 
-In `sections/app-proof-robust-pop.tex` (`arXiv:2109.03349v1`), displayed equation `\tag{ADT}`
+In `sections/app-proof-robust-pop.tex` (`arXiv:2109.03349v2`), displayed equation `\tag{ADT}`
 omits `γ_i ≥ 0` (unlike `\tag{L1}` and `\tag{HB}`), and `\tag{L1}`, `\tag{HB}`, `\tag{ADT}` omit
 `+ ψ(x)` (`\tag{HB}` also writes `r^2(x, z_i^2)` for `r^2(x, z_i)`). Because `γ_i` enters
 `h(γ_i, r^2)` only via `γ_i^{2q}`, negative roots `-((r^2 / β_i^2) / |s - 2| + 1)^{s / 2}` satisfy

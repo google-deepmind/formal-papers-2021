@@ -36,7 +36,7 @@ one-dimensional estimators, formalized under standard Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2111.09447v1` (`paper_revised_toarxiv.tex`): counterexample
+- `arXiv:2111.09447v3` (`paper_revised_toarxiv.tex`): counterexample
   infrastructure for Section 4.2 Proposition 4 (`\label{prop:cb_rvar}`, `\eqref{eq:cb_rvar_bd}`).
 
 ## Formalization Notes

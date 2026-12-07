@@ -1,5 +1,7 @@
 # Approximate Solutions of Convex Semi-Infinite Optimization Problems in Finitely Many Iterations
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization of adaptive discretization algorithms for convex semi-infinite optimization problems and their application to shape-constrained regression, proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s.
 
 ## Source & Attribution
@@ -7,21 +9,21 @@ Lean 4 (`v4.36.0`, `module` system) formalization of adaptive discretization alg
 - **Title**: *Approximate solutions of convex semi-infinite optimization problems in finitely many iterations*
 - **Authors**: Jochen Schmid and Miltiadis Poursanidis (Fraunhofer Institute for Industrial Mathematics ITWM)
 - **Copyright**: Copyright © 2021 Jochen Schmid and Miltiadis Poursanidis (retained by the authors under CC BY 4.0)
-- **Source**: [https://arxiv.org/abs/2105.08417](https://arxiv.org/abs/2105.08417) (`arXiv:2105.08417v1`, source date 2021-05-18; arXiv `math.OC` (2021); compiled LaTeX source at `main.tex`)
+- **Source**: [https://arxiv.org/abs/2105.08417](https://arxiv.org/abs/2105.08417) (`arXiv:2105.08417v2`, source date 2021-05-18; arXiv `math.OC` (2021); compiled LaTeX source at `main.tex`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) — [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/) ([legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Disclaimer of Warranties**: The source work and this adaptation are provided on an "as-is" basis without warranties of any kind (see Section 5 of CC BY 4.0 at [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)).
 - **Modifications / Adaptation Notice**: This Lean 4 formalization (`Papers/arxiv_2105_08417/*.lean` and `README.md`) is an AI-generated adaptation that translates and formalizes the mathematical definitions, algorithms, theorems, proofs, examples, and counterexamples of the source preprint into Lean 4. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Compiled-source coverage**: Covers all active compiled definitions, conditions, algorithms, propositions, lemmas, theorems, corollaries, and examples in **Sections 1–6** of `main.tex` (`arXiv:2105.08417v1`, also cited as `arXiv:2105.08417`; sections beyond Section 6 in the source `.tex` are `%`-commented out and excluded from compilation).
+- **Compiled-source coverage**: Covers all active compiled definitions, conditions, algorithms, propositions, lemmas, theorems, corollaries, and examples in **Sections 1–6** of `main.tex` (`arXiv:2105.08417v2`, also cited as `arXiv:2105.08417`; sections beyond Section 6 in the source `.tex` are `%`-commented out and excluded from compilation).
 - **Main theoretical results**: All main definitions, conditions, propositions, lemmas, theorems, and corollaries of Sections 1–5 hold unconditionally under the paper's stated assumptions. In Section 6, Proposition 6.1 carries the implicit domain-regularity condition `m = 0 ∨ UniqueDiffOn ℝ U` needed to define $C^m(U, \mathbb{R})$ derivatives and norms when $m \ge 1$ (together with nonemptiness of $U$, $V$, and $I$ from Conditions 2.1–2.2), and two illustrative examples (Example 6.2 on well-definedness of coefficient regularization over arbitrary compact $U$, and Example 6.3 on compactness and infinite dimensionality of the $C^{m+1}$ ball in $C^m(U, \mathbb{R})$) require domain/dimension/closure refinements as stated; compiling Lean 4 counterexamples on genuine carriers and sharp repaired formulations are documented under `## Formalization Notes` below.
 
 ## Formalization Notes
 
-Compiled source checked: `main.tex` (Sections 1–6, `arXiv:2105.08417v1` / `arXiv:2105.08417`, source date 2021-05-18).
+Compiled source checked: `main.tex` (Sections 1–6, `arXiv:2105.08417v2` / `arXiv:2105.08417`, source date 2021-05-18).
 
-### 1. Non-compactness and dimension hypothesis in Example 6.3 (`main.tex:1356-1366`, `arXiv:2105.08417v1`)
+### 1. Non-compactness and dimension hypothesis in Example 6.3 (`main.tex:1356-1366`, `arXiv:2105.08417v2`)
 
 - **Source statement**: For a compact convex set $U \subset \mathbb{R}^d$ with nonempty interior and $R \in (0, \infty)$, the set
   $$V := \{v \in C^{m+1}(U, \mathbb{R}) : \|v\|_{C^{m+1}} \le R\}$$
@@ -34,7 +36,7 @@ Compiled source checked: `main.tex` (Sections 1–6, `arXiv:2105.08417v1` / `arX
   $$V_{\mathrm{lip}} := \{v \in C^m(U, \mathbb{R}) : \|v\|_{C^m} \le R \text{ and } D_U^m v \text{ is } R\text{-Lipschitz on } U\}$$
   (`Papers.arxiv_2105_08417.nonparamBall m U R`, backed by `ContDiffCompactMap.lipschitzBall`) yields a closed, convex, compact (`Papers.arxiv_2105_08417.isCompact_nonparamBall`), and infinite-dimensional for `1 ≤ d` (`Papers.arxiv_2105_08417.not_finite_span_nonparamBall`) ansatz space that satisfies `Papers.arxiv_2105_08417.IsSipStrictlyConvex` with $L^2$ regularization (`Papers.arxiv_2105_08417.isSipStrictlyConvex_nonparam`) and admits finite-iteration sequential and simultaneous approximate solutions (`Papers.arxiv_2105_08417.nonparam_algorithms_approxSol`, `Papers.arxiv_2105_08417.nonparam_symmUnitInterval_joint_witness`).
 
-### 2. Well-definedness of polynomial coefficient regularization without interior hypotheses (Example 6.2, `main.tex:1341-1352`, `arXiv:2105.08417v1`)
+### 2. Well-definedness of polynomial coefficient regularization without interior hypotheses (Example 6.2, `main.tex:1341-1352`, `arXiv:2105.08417v2`)
 
 - **Source statement**: For any compact subset $U \subset \mathbb{R}^d$ and any compact convex $W \subset \mathbb{R}^{\overline{n}}$, setting $V := \{v_w : w \in W\} \subseteq C^m(U, \mathbb{R})$ where $v_w(u) := \sum_{|\alpha| \le n} w_\alpha u^\alpha$, the source defines the strictly convex regularization $\sigma : V \to [0, \infty)$ by $\sigma(v_w) := \varsigma |w|^2$ ($\varsigma > 0$).
 - **Formalization divergence**: Under compactness of $U$ alone, the map $w \mapsto v_w|_U$ need not be injective: on degenerate compact domains such as finite sets or singletons, distinct coefficient vectors $w_1 \ne w_2$ with $|w_1|^2 \ne |w_2|^2$ restrict to the exact same function on $U$, so $\sigma(v_w) := \varsigma |w|^2$ is not well-defined as a function on $V \subseteq C^m(U, \mathbb{R})$.
@@ -43,12 +45,12 @@ Compiled source checked: `main.tex` (Sections 1–6, `arXiv:2105.08417v1` / `arX
   1. Adding the domain non-degeneracy hypothesis `(interior U).Nonempty` yields linear independence of multivariate monomials on $U$ (`ContDiffCompactMap.linearIndependent_monomial`), hence injectivity of `Papers.arxiv_2105_08417.polyDegLeCLM` (`Papers.arxiv_2105_08417.injective_polyDegLeCLM`), so `Papers.arxiv_2105_08417.polyReg` is well-defined, continuous (`Papers.arxiv_2105_08417.continuousOn_polyReg_image`), and strictly convex (`Papers.arxiv_2105_08417.strictConvexOn_polyReg`) on $V$, giving `Papers.arxiv_2105_08417.isSipStrictlyConvex_polyParam` and `Papers.arxiv_2105_08417.polyParam_algorithms_approxSol`.
   2. Optimizing directly over the coefficient space $W \subseteq \mathbb{R}^{\overline{n}}$ (`Papers.arxiv_2105_08417.isSipStrictlyConvex_polyCoeff`) preserves all continuity, strict convexity, and finite-termination properties for arbitrary nonempty compact $U \subset \mathbb{R}^d$ without any interior assumption (carrying `[Fact (m = 0 ∨ UniqueDiffOn ℝ U)]` for the $C^m$ derivative constraints).
 
-### 3. Implicit domain regularity and nonemptiness in Proposition 6.1 (`main.tex:1312-1323`, `arXiv:2105.08417v1`)
+### 3. Implicit domain regularity and nonemptiness in Proposition 6.1 (`main.tex:1312-1323`, `arXiv:2105.08417v2`)
 
 - In `ContDiffCompactMap m U ℝ`, the $C^m(U, \mathbb{R})$ norm and continuous/linear partial derivatives `multiIndexDerivWithin` require `m = 0` or `UniqueDiffOn ℝ U` (`[Fact (m = 0 ∨ UniqueDiffOn ℝ U)]`) so that iterated derivatives within $U$ up to order $m$ are uniquely determined; this holds automatically for $m = 0$ (`ContDiffCompactMap.instFactZeroOrUniqueDiffOnZero`) and for convex $U$ with nonempty interior (`ContDiffCompactMap.instFactZeroOrUniqueDiffOnOfConvex`).
 - `Papers.arxiv_2105_08417.isSipContinuousOn_scrp_of_locallyLipschitz`, `Papers.arxiv_2105_08417.isSipStrictlyConvex_scrp`, and `Papers.arxiv_2105_08417.isSipStrictlyConvex_scrp_of_locallyLipschitz` (and downstream Section 6 theorems) also take `(hU_ne : U.Nonempty)`, `(hV_ne : V.Nonempty)`, and `(hI_ne : Nonempty I)` as required by Conditions 2.1–2.2 (`Papers.arxiv_2105_08417.IsSipContinuousOn`, `Papers.arxiv_2105_08417.IsSipStrictlyConvex`).
 
-### 4. Minor typographical and proof-presentation notes (`arXiv:2105.08417v1`)
+### 4. Minor typographical and proof-presentation notes (`arXiv:2105.08417v2`)
 
 - In Section 1 (`main.tex:242`), the display for $F_{-\varepsilon}(Y^*)$ prints $y \in Y$ as a minor typographical slip for $y \in Y^*$ (matching `main.tex:238`); the formalization uses $y \in Y^*$.
 - In Proposition 6.1 (`main.tex:1314`), $\psi_i : \mathbb{R} \times \mathbb{R}^{\overline{m}} \to \mathbb{R}$ is a minor typographical slip for $\mathbb{R}^d \times \mathbb{R}^{\overline{m}} \to \mathbb{R}$ matching $u \in U \subset \mathbb{R}^d$.

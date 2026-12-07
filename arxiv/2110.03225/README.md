@@ -1,5 +1,7 @@
 # Lean 4 Formalization of `arXiv:2110.03225v1` (*On general Sombor index*)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory formalizes Phanjoubam and Mawiong, *On general Sombor index*
 (`arXiv:2110.03225v1`), in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`), with zero `sorry`s and no additional axioms. Every compiled definition,

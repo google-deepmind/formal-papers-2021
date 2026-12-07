@@ -48,7 +48,7 @@ periodic Nikol'skii inequality from `L*_{p̄, ᾱ, τ̄}(𝕋^m)` into `L^{r̄}
 ## Source correspondence
 
 Corresponds to the multivariate periodic Nikol'skii inequality in the anisotropic
-Lorentz–Zygmund space used in Section 2 of G. Akishev, `arXiv:2106.07188v1`
+Lorentz–Zygmund space used in Section 2 of G. Akishev, `arXiv:2106.07188v2`
 (`main.tex`, lines 1239–1246).
 
 ## Formalization notes

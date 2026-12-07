@@ -1,5 +1,7 @@
 # On the Hardness of PAC-learning Stabilizer States with Noise (`arXiv:2102.05174`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Aravind Gollakota and Daniel Liang, *"On the Hardness of PAC-learning Stabilizer States with Noise"* (`arXiv:2102.05174`, manuscript dated January 31, 2022; DOI `10.22331/q-2022-02-02-640`). Every compiled definition, lemma, proposition, theorem, and corollary in Sections 2–6 is formalized in `Papers/arxiv_2102_05174/` and proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), including public counterexamples and sharp repairs for three literal quantitative discrepancies identified during formalization (see [Formalization Notes](#formalization-notes)).
 
 ## Source & Attribution

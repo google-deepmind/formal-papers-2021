@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jose Guadalupe Romero, Bowen Yi, "Immersion
    and invariance orbital stabilization of underactuated mechanical systems with collocated
-   pre-feedback", arXiv:2109.06724 (v1), https://arxiv.org/abs/2109.06724. Original paper
+   pre-feedback", arXiv:2109.06724 (v2), https://arxiv.org/abs/2109.06724. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ public import Papers.arxiv_2109_06724.TargetPotentialWell
 # Limiting Energy Convergence and Periodic-Orbit Attractivity for Proposition 2
 
 Formalizes limiting target-energy convergence and periodic-orbit attractivity for the Problem
-Formulation and **Proposition 2** of Romero and Yi (`arXiv:2109.06724v1`) on
+Formulation and **Proposition 2** of Romero and Yi (`arXiv:2109.06724v2`) on
 `IIOrbitalDesign`:
 
 - Target energy convergence `ℋ(x₁(t), x₃(t)) → c_∞ ≤ U(ξ₁*) + R_max` with exponential tail bound
@@ -39,7 +39,7 @@ Formulation and **Proposition 2** of Romero and Yi (`arXiv:2109.06724v1`) on
 ## Source correspondence
 
 - Problem Formulation (`arxiv_v6.tex`, lines 468–472) and Section 3 (`\label{sec4}`, Proposition 2
-  `\label{pro2}`, lines 548–868) of `arXiv:2109.06724v1`.
+  `\label{pro2}`, lines 548–868) of `arXiv:2109.06724v2`.
 
 ## Formalization Notes
 

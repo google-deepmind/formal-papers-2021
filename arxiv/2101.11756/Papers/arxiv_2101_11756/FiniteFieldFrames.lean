@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph W. Iverson, Emily J. King, Dustin G.
-   Mixon, "A note on tight projective 2-designs", arXiv:2101.11756 (v1),
+   Mixon, "A note on tight projective 2-designs", arXiv:2101.11756 (v2),
    https://arxiv.org/abs/2101.11756. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Tactic
 # Finite Field Unitary Geometry, Frames, and Gerzon's Bound
 
 Core definitions and Section 3 introductory propositions for Iverson–King–Mixon,
-*A note on tight projective $2$-designs* (`arXiv:2101.11756v1`).
+*A note on tight projective $2$-designs* (`arXiv:2101.11756v2`).
 
 ## Main declarations
 
@@ -47,7 +47,7 @@ Core definitions and Section 3 introductory propositions for Iverson–King–Mi
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2101.11756v1`, Section 3 `L388-L460`):
+- `main.tex` (`arXiv:2101.11756v2`, Section 3 `L388-L460`):
   - `L394-L429`: Hermitian form, nondegeneracy, orthogonal projection, Definition 10 (`L402-L422`:
     $c$-tight frame, $(a, c)$-NTF, $(a, b, c)$-ETF, $(a, b)$-equiangular system), and
     `prop_tightFrame_eq_rankOneSum` (`L425-L429`).

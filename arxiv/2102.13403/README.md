@@ -1,5 +1,7 @@
 # Multi-Fidelity Regression Using Artificial Neural Networks (`arXiv:2102.13403v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Mengwu Guo, Andrea Manzoni, Maurice Amendt, Paolo Conti, and Jan S. Hesthaven, *Multi-fidelity regression using artificial neural networks: efficient approximation of parameter-dependent output quantities* (`arXiv:2102.13403v1`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution

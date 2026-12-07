@@ -23,7 +23,7 @@ import TauCeti.Analysis.Normed.Algebra.Exponential
 # Velocity-Resolved Agent Dynamics and A Priori Estimates
 
 This module formalizes the velocity-resolved rank weights and a priori support and Lipschitz
-estimates of Section 3 (``) in Benedetto–Caglioti–Rossi (arXiv:2110.08099v1):
+estimates of Section 3 (``) in Benedetto–Caglioti–Rossi (arXiv:2110.08099v2):
 
 1. **Velocity-resolved communication weights and trajectories (`resolvedRankMass`,
    `resolvedWeightMatrix`, `resolvedAgentVelField`, `IsAgentTrajectory`)**: resolves iso-rank

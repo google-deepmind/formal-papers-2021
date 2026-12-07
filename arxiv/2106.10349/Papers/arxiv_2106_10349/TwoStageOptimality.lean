@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chris Cameron, Jason Hartford, Taylor
-   Lundy, Kevin Leyton-Brown, "The Perils of Learning Before Optimizing", arXiv:2106.10349 (v1),
+   Lundy, Kevin Leyton-Brown, "The Perils of Learning Before Optimizing", arXiv:2106.10349 (v2),
    https://arxiv.org/abs/2106.10349. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -31,7 +31,7 @@ import Mathlib.Tactic.Ring
 Sufficient conditions for exactness of two-stage predict-then-optimize, demand-weighted facility
 location and Gaussian latent-factor covariance models, and genuine-carrier counterexamples for
 compiled-source discrepancies under standard Lean axioms, formalizing Cameron, Hartford, Lundy,
-and Leyton-Brown (*The Perils of Learning Before Optimizing*, `arXiv:2106.10349v1`).
+and Leyton-Brown (*The Perils of Learning Before Optimizing*, `arXiv:2106.10349v2`).
 
 ## Main declarations
 
@@ -45,14 +45,14 @@ and Leyton-Brown (*The Perils of Learning Before Optimizing*, `arXiv:2106.10349v
   covariance $\mathrm{Cov}(D_i, T_{i,j}) = \rho \, \mathbb{E}[l_i^2]$ and product-Gaussian law.
 - `erratum_cor_iii_sign_counterexample`, `erratum_lemma_linear_e2e_discontinuous_counterexample`,
   `erratum_latent_factor_abs_gaussian_counterexample`: formal counterexamples for the three
-  compiled-source mathematical discrepancies in `arXiv:2106.10349v1`.
+  compiled-source mathematical discrepancies in `arXiv:2106.10349v2`.
 
 ## Source correspondence
 
 Corresponds to `main.tex` (`\ref{thm:linear}` at lines 261–266 and
 `\ref{sec:experiments}` at lines 277–324) and `appendix.tex`
 (proofs of `\ref{thm:linear}` and target-affine generalization at lines 224–280 in
-`arXiv:2106.10349v1`).
+`arXiv:2106.10349v2`).
 
 ## Formalization Notes
 

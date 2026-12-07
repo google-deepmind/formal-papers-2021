@@ -24,7 +24,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 Formalization of the microscopic generator and De Masi–Ferrari product stationary measures from
 Section 8 (`\label{sec2}`, *Zero range dynamics*, lines 2139–2285) of Angèle Bouley and Claudio
 Landim, *Thermodynamics of nonequilibrium driven diffusive systems in weak contact with boundary
-reservoirs* (`arXiv:2112.01091v1`), proved under standard Lean axioms:
+reservoirs* (`arXiv:2112.01091v2`), proved under standard Lean axioms:
 
 1. **Microscopic operators and generators** (`zrMove`, `zrAdd`, `zrRemove`, `zrBulkGen`,
    `zrBdGen`, `zrGen`, `\eqref{9-01}`, `\eqref{9-02}`).

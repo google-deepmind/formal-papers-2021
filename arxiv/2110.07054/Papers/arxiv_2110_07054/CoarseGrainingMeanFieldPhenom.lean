@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: M. Bruna, M. Burger, A. Esposito, S. M.
    Schulz, "Phase Separation in Systems of Interacting Active Brownian Particles",
-   arXiv:2110.07054 (v1), https://arxiv.org/abs/2110.07054. Original paper copyright (c) 2021
+   arXiv:2110.07054 (v4), https://arxiv.org/abs/2110.07054. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -25,7 +25,7 @@ import TauCeti.Analysis.InnerProductSpace.NormPow
 # Mean-Field Limit, Local Contact Repulsion, and Phenomenological Closure (Model 1 & Model 2)
 
 This module formalizes Sections 2.1, 2.2, and Appendix A.1 of *Phase Separation in Systems of
-Interacting Active Brownian Particles* (`arXiv:2110.07054v1`), verified under standard Lean axioms.
+Interacting Active Brownian Particles* (`arXiv:2110.07054v4`), verified under standard Lean axioms.
 
 ## Main declarations
 
@@ -64,7 +64,7 @@ Interacting Active Brownian Particles* (`arXiv:2110.07054v1`), verified under st
 
 ## Source correspondence
 
-* `p1_arxivF.tex` (`arXiv:2110.07054v1`):
+* `p1_arxivF.tex` (`arXiv:2110.07054v4`):
   Section 2.1, Section 2.2 (`\label{sec:model2}`, lines 290–292), and Appendix A.1.
 
 ## Formalization Notes

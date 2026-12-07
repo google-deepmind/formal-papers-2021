@@ -23,11 +23,11 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Homogeneous
 import Mathlib.GroupTheory.Perm.Sign
 
 /-!
-# Definitions and Canonical Carriers for `arXiv:2108.02528v1`
+# Definitions and Canonical Carriers for `arXiv:2108.02528v2`
 
 This module defines the paper-specific matrix constructions, alternating-polynomial predicate,
 and Cauchy–Binet minor wrapper for Adam W. Marcus, *"A Determinantal Identity for the Permanent of
-a Rank 2 Matrix"* (`arXiv:2108.02528v1`), stated directly on canonical `Mathlib` and `TauCeti`
+a Rank 2 Matrix"* (`arXiv:2108.02528v2`), stated directly on canonical `Mathlib` and `TauCeti`
 carriers (`Matrix`, `Matrix.vandermonde`, `MvPolynomial.esymm`, `MvPolynomial.IsSymmetric`,
 `TauCeti.alternant`) and accompanied by their evaluation, transpose, evaluation-homomorphism,
 homogeneity, and sign-characterization APIs, under standard Lean axioms.
@@ -50,7 +50,7 @@ homogeneity, and sign-characterization APIs, under standard Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2108.02528v1`):
+* `main.tex` (`arXiv:2108.02528v2`):
   - Section 1 (`main.tex:96–100`): entrywise power matrix $M_p$.
   - Section 2 (`main.tex:185–228`): symmetric/alternating polynomials, $e_k$, $\Delta$.
   - Section 2.2 (`main.tex:280–285`): minor notation $|M|_{I, J}$.

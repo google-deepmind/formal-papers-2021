@@ -21,7 +21,7 @@ Reduction of the full-information ($\mathbf{L}_3$) Dynamic Traveling Maintainer 
 under geometric sojourn-time laws and uniformly bounded travel/maintenance delays to a finite-state
 discounted Markov decision process on `FiniteHiddenState`, bridged to
 `PaperLib.Probability.Decision.MarkovDecisionProcess`, together with a concrete witness on
-`twoAssetWitness`, from da Costa et al. (`arXiv:2105.15119v1`), proved under standard Lean axioms.
+`twoAssetWitness`, from da Costa et al. (`arXiv:2105.15119v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ discounted Markov decision process on `FiniteHiddenState`, bridged to
 
 ## Source correspondence
 
-In `numresults.tex` (`arXiv:2105.15119v1`, ``):
+In `numresults.tex` (`arXiv:2105.15119v2`, ``):
 
 - `FiniteHiddenState`, `MaintenanceNetwork.IsGeometric`,
   `MaintenanceNetwork.IsWithinDelayBound`,

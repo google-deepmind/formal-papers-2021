@@ -1,5 +1,7 @@
 # Formalization of *Characterization of Collective Behaviors for Directed Signed Networks* (`arXiv:2105.02402v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record mathematical statement discrepancies and figure/matrix mismatches observed while formalizing Wen Du, Deyuan Meng, and Mingjun Du, *"Characterization of Collective Behaviors for Directed Signed Networks"* (`arXiv:2105.02402v1`, `duwen-v11.tex`, `Network_new.PNG`, `state_evolution_1115.png`). Every counterexample below satisfies all standing assumptions of the paper and is mechanically checked in Lean 4 under standard Lean axioms.

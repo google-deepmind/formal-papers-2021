@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Matthew E. Levine and Andrew M. Stuart, "A Framework for Machine Learning of Model Error in
-Dynamical Systems", arXiv:2107.06658 (v1), https://arxiv.org/abs/2107.06658. Original paper
+Dynamical Systems", arXiv:2107.06658 (v3), https://arxiv.org/abs/2107.06658. Original paper
 copyright (c) 2021 Matthew E. Levine and Andrew M. Stuart, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -21,7 +21,7 @@ import Mathlib.Topology.MetricSpace.Lipschitz
 
 Dynamical systems, non-Markovian ODE approximations, and linear-coupling recurrent neural network
 definitions for Matthew E. Levine and Andrew M. Stuart, *A Framework for Machine Learning of Model
-Error in Dynamical Systems* (`arXiv:2107.06658v1`):
+Error in Dynamical Systems* (`arXiv:2107.06658v3`):
 
 1. **Coupled multiscale ODEs and general augmented ODE models** (Sections 2.3, 4.3, and 5.3.1):
    `coupledRHS`, `coupledSol`, `generalAugmentedRHS`, `generalAugmentedSol`, global Lipschitz
@@ -54,7 +54,7 @@ All declarations live in `namespace Papers.arxiv_2107_06658` on canonical Euclid
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2107.06658v1`):
+Corresponds to `main.tex` (`arXiv:2107.06658v3`):
 * Section 2.3 (`\label{eq:fgmdag}`): `coupledRHS`, `coupledSol`.
 * Section 4.3 (`\label{eq:ml_cont_mem}`) & Section 5.3.1 (`\label{A3gen}`, `\label{Aapprox}`):
   `generalAugmentedRHS`, `generalAugmentedSol`, `HasBallBound`, `IsUniformApproximatorOn`.

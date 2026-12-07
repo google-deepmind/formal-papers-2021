@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 # Asymptotic Existence Thresholds for Binary Weak and Noisy Group Testing
 
 This module formalizes Sections 5.4 (`\label{sec:as_b_weak}`) and 5.5 (`\label{sec:noisy_as}`) of
-`arXiv:2101.06130v1` for binary group testing on $\mathcal{P}_n^d$ and $\mathcal{P}_n^{\le d}$
+`arXiv:2101.06130v2` for binary group testing on $\mathcal{P}_n^d$ and $\mathcal{P}_n^{\le d}$
 under standard Lean axioms (`\eqref{eq:Nasympt2}`, `\eqref{eq:c_t}`, `\eqref{eq:b_ex}`,
 `\eqref{eq:b_ex1}`, `\eqref{eq:51dn}`).
 -/

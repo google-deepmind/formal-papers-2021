@@ -1,5 +1,7 @@
 # Multilevel Iteration Method for Binary Stochastic Transport Problems (`arXiv:2104.01141v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical model, low-order equation hierarchy, inner Level 1 Duhamel transport and contraction theory, multilevel $V$-cycle prolongation and fixed-point theorems, double-$S_N$ angular quadrature, and benchmark specifications from Dmitriy Y. Anistratov, *"Multilevel Iteration Method for Binary Stochastic Transport Problems"* (`arXiv:2104.01141v1`).
 
 ## Formalization Notes

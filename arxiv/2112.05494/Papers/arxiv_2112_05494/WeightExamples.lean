@@ -19,10 +19,10 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 # Single-Scale Weight Criterion on $\mathcal{T}^k$
 
 This module formalizes the single-scale weight criterion (Theorem 1.4, `Example-Thm`) in
-Section 3 (`\label{examples}`) of Ghosh--Rela (`arXiv:2112.05494v1`). On the Hardy--Littlewood--
-Sobolev line `1 / q = 1 / p - α` (`0 < α < 1`, `1 < p < 1 / α`), the single-scale level
-condition (`cond-weight-1`) implies `w ∈ \mathcal{Z}_{p,q}^{\epsilon,\alpha}` with
-`ε = (1 - p * α) / (1 - α)`, yielding boundedness of `S_α` and `M_α` on `L^p(w) → L^q(w)`.
+Section 3 (Examples, `main.tex:367`) of Ghosh--Rela (`arXiv:2112.05494v1`). On the
+Hardy--Littlewood--Sobolev line `1 / q = 1 / p - α` (`0 < α < 1`, `1 < p < 1 / α`), the
+single-scale level condition (`cond-weight-1`) implies `w ∈ \mathcal{Z}_{p,q}^{\epsilon,\alpha}`
+with `ε = (1 - p * α) / (1 - α)`, yielding boundedness of `S_α` and `M_α` on `L^p(w) → L^q(w)`.
 Concrete power-weight examples (`Thm-Ex`) and the literal parameter-range counterexample live in
 `Papers.arxiv_2112_05494.PowerWeights`.
 
@@ -40,7 +40,7 @@ Concrete power-weight examples (`Thm-Ex`) and the literal parameter-range counte
   - Theorem 1.4 (`Example-Thm`, `main.tex:210-218`, proof `main.tex:370-447`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2112_05494
 
@@ -53,6 +53,7 @@ open scoped ENNReal NNReal BigOperators
 for all `r, i, j : ℕ` with `|(i : ℤ) - j| ≤ r` and all `x ∈ karyLevel k j`,
 `w(T_i ∩ S(x, r)) ≤ C₀ * k^{((r + i - j) / 2) * (p - δ)} * k^{r * δ} * w(x)^{q / p}`,
 where `δ = (1 - α * p - α * p ^ 2) / (1 - α * p)`. -/
+@[expose]
 def IsLevelScaleWeight (k : ℕ) [MeasurableSpace (KaryTreeVertex k)]
     (p q α : ℝ) (w : KaryTreeVertex k → ℝ≥0) : Prop :=
   let δ : ℝ := (1 - α * p - α * p ^ 2) / (1 - α * p)
@@ -245,7 +246,7 @@ theorem inWeightClass_of_levelScale_cond {k : ℕ} [MeasurableSpace (KaryTreeVer
             karyLevel k ((j - m) + (r - m)) ∩ karySphere k x.1 r := by
         intro y hy
         have hy_lvl : y ∈ karyLevel k y.1.length := rfl
-        obtain ⟨m, hmr, hmj, hm_eq, -, -⟩ :=
+        obtain ⟨m, hmr, hmj, hm_eq, -⟩ :=
           (dist_eq_iff_exists_confluent_depth hxj hy_lvl).mp (mem_karySphere_iff.mp hy.2)
         refine Set.mem_iUnion₂.mpr
           ⟨m, Finset.mem_coe.mpr (Finset.mem_range.mpr (by omega)), ?_, hy.2⟩
@@ -606,7 +607,7 @@ theorem inWeightClass_of_levelScale_cond {k : ℕ} [MeasurableSpace (KaryTreeVer
         simp only [Set.mem_inter_iff, Set.mem_iUnion, Finset.mem_range, mem_karyLevel_iff, F_i]
         constructor
         · rintro ⟨hyF, hyS⟩
-          obtain ⟨m, hmr, hmj, hm_eq, -, -⟩ :=
+          obtain ⟨m, hmr, hmj, hm_eq, -⟩ :=
             (dist_eq_iff_exists_confluent_depth hxj (by rfl : y ∈ karyLevel k y.1.length)).mp
               (mem_karySphere_iff.mp hyS)
           exact ⟨m, by omega, ⟨hyF, by omega⟩, hyS⟩

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ivan Y. Tyukin, Alexander N. Gorban,
    Muhammad H. Alkhudaydi, Qinghua Zhou, "Demystification of Few-shot and One-shot Learning",
-   arXiv:2104.12174 (v1), https://arxiv.org/abs/2104.12174, DOI:
+   arXiv:2104.12174 (v2), https://arxiv.org/abs/2104.12174, DOI:
    https://doi.org/10.1109/IJCNN52387.2021.9534395.. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Measure.Real
 
 Formalization of the unconditional joint product-distribution form of Theorem 2 (`(Measure.pi
 P_new).prod P_new`), Remark 5 exponential asymptotics as $n \to \infty$, and concrete
-intended-domain non-vacuity witnesses for Section III.B of `arXiv:2104.12174v1`.
+intended-domain non-vacuity witnesses for Section III.B of `arXiv:2104.12174v2`.
 
 ## Main declarations
 
@@ -46,7 +46,7 @@ intended-domain non-vacuity witnesses for Section III.B of `arXiv:2104.12174v1`.
 
 ## Source correspondence
 
-- `geomtery_few_shot_learning_v2.tex` (`arXiv:2104.12174v1`):
+- `geomtery_few_shot_learning_v2.tex` (`arXiv:2104.12174v2`):
   - Section III.B, Theorem 2 (`\label{thm:learning_from_few_examples}`, Eq. (23), lines 512–570):
     `measureReal_learning_from_few_examples_joint_ge_of_le_one`,
     `measureReal_learning_from_few_examples_joint_ge_general`.

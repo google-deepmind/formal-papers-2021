@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Photios A. Stavrou, Serkan Sarıtaş, Mikael
-   Skoglund, "Privacy signaling games with binary alphabets", arXiv:2111.05947 (v1),
+   Skoglund, "Privacy signaling games with binary alphabets", arXiv:2111.05947 (v2),
    https://arxiv.org/abs/2111.05947. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import TauCeti.Probability.ProbabilityMassFunction.Finite
 # Binary Privacy Signaling Game: Model, Channels, Objectives, and Equilibria
 
 Formalizes the binary-alphabet privacy signaling game of Stavrou, Sarıtaş, and Skoglund
-(`arXiv:2111.05947v1`) under standard Lean axioms:
+(`arXiv:2111.05947v2`) under standard Lean axioms:
 
 - Correlated binary source $(X, Y) \in \{0, 1\}^2$ (`Bool × Bool`) modeled as a `PMF (Bool × Bool)`
   with cell probabilities $(a, b, c, d)$ summing to $1$.
@@ -56,11 +56,11 @@ Formalizes the binary-alphabet privacy signaling game of Stavrou, Sarıtaş, and
 
 ## Source correspondence
 
-- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v1`), Section II (``):
+- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v2`), Section II (``):
   joint source prior `\eqref{joint_prob_input_messages}`, encoder objective `\eqref{obj_fun_enc}`,
   Hamming distortion `\eqref{distortion_function}`, decoder objective `\eqref{obj_fun_dec}`,
   Nash equilibrium `\eqref{eq:nashEquilibrium}`, and Stackelberg equilibrium (lines 250–256).
-- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v1`), Section III (``):
+- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v2`), Section III (``):
   transition probability matrices `\eqref{trans_prob_enc}`, `\eqref{trans_prob_dec_1}`,
   `\eqref{trans_prob_dec_2}`, and Assumption 3.1 (``).
 

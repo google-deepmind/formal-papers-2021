@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Haewon Jeong, Hao Wang, Flavio P. Calmon,
    "Fairness without Imputation: A Decision Tree Approach for Fair Prediction with Missing
-   Values", arXiv:2109.10431 (v1), https://arxiv.org/abs/2109.10431. Original paper copyright
+   Values", arXiv:2109.10431 (v2), https://arxiv.org/abs/2109.10431. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Tactic.NormNum
 
 This module formalizes Section 3.3 (`\eqref{eq::sub_fair_opt_gen}`, `Definition 2` /
 ``, `Theorem 3` / ``) and Appendix A.4 of
-Jeong, Wang, and Calmon (`arXiv:2109.10431v1`), proving that no valid imputation method can be
+Jeong, Wang, and Calmon (`arXiv:2109.10431v2`), proving that no valid imputation method can be
 universally $(\varepsilon, \delta)$-conformal across downstream hypothesis classes:
 
 - **Counterexample distribution and threshold hypothesis classes** (`taskAgnosticMeasure`,

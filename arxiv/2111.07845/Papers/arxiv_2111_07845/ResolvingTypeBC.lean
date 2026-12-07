@@ -21,7 +21,7 @@ import Papers.arxiv_2111_07845.Elementary
 
 Proves that `resolvingSetS` resolves every connected component of Type B and Type C in `G \ M`,
 and concludes that `resolvingSetS` is a metric generator (resolving set) of `G`, from Section 3.2
-of Bousquet, Deschamps, Parreau, and Pelayo (`arXiv:2111.07845v1`,
+of Bousquet, Deschamps, Parreau, and Pelayo (`arXiv:2111.07845v2`,
 `main.tex`), under standard Lean axioms.
 
 ## Main declarations

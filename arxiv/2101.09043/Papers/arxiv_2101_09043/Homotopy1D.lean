@@ -33,41 +33,38 @@ one-dimensional discretized Gross–Pitaevskii nonlinear eigenvalue problem.
 ## Main declarations
 
 * `Papers.«arxiv-2101.09043».parametrized_sard_addHaar` and
-  `Papers.«arxiv-2101.09043».parametrized_sard_ae`: Theorem 3.1
-  (`\label{sec 3:Parametrized Sard's Theorem}`), proving that for a `C^k` map `f : E × F → G` on
-  an open product `M ×ˢ P` with `k > max 0 (dim E - dim G)`, if `y` is a regular value of `f`,
-  then `y` is a regular value of `f (·, p)` for almost every `p ∈ P`.
+  `Papers.«arxiv-2101.09043».parametrized_sard_ae`: Theorem 3.1, proving that for a `C^k` map
+  `f : E × F → G` on an open product `M ×ˢ P` with `k > max 0 (dim E - dim G)`, if `y` is a
+  regular value of `f`, then `y` is a regular value of `f (·, p)` for almost every `p ∈ P`.
 * `Papers.«arxiv-2101.09043».randomDiag1D`, `Papers.«arxiv-2101.09043».homotopy1D`, and
-  `Papers.«arxiv-2101.09043».extHomotopy1D`: the 1D homotopy `H(φ, λ, t)`
-  (`\label{sec 3: homotopy one dimen}`) and its parameter-extended map `\tilde{H}(φ, λ, t, K)`
-  (`\label{sec3: mapping-related-to-homotopy-1D}`), together with boundary characterizations at
-  `t = 0` (`homotopy1D_zero_iff`) and `t = 1` (`homotopy1D_one_iff_isNonlinearEigenpair1D`).
+  `Papers.«arxiv-2101.09043».extHomotopy1D`: the 1D homotopy `H(φ, λ, t)` (Eq. (40)) and its
+  parameter-extended map `\tilde{H}(φ, λ, t, K)` (Eq. (42)), together with boundary
+  characterizations at `t = 0` (`homotopy1D_zero_iff`) and `t = 1`
+  (`homotopy1D_one_iff_isNonlinearEigenpair1D`).
 * `Papers.«arxiv-2101.09043».IsTridiagonal`,
   `Papers.«arxiv-2101.09043».tridiagonal_mulVec_eq_zero_of_zero`, and
   `Papers.«arxiv-2101.09043».bordered_tridiagonal_surjective`: simplicity of eigenvalues for
   tridiagonal matrices with nonzero superdiagonal entries and nonsingularity of the bordered
   homotopy Jacobian.
 * `Papers.«arxiv-2101.09043».ae_isRegularValue_homotopy1D` and
-  `Papers.«arxiv-2101.09043».homotopy1D_zeroSet_bounded`: Theorem 3.2
-  (`\label{sec 3: thm-regular one dimen}`), proving almost-sure regularity of `0` on `[0, 1)` and
-  uniform a priori bounds on `φ` and `λ` along `H⁻¹(0)`.
+  `Papers.«arxiv-2101.09043».homotopy1D_zeroSet_bounded`: Theorem 3.2, proving almost-sure
+  regularity of `0` on `[0, 1)` and uniform a priori bounds on `φ` and `λ` along `H⁻¹(0)`.
 
 ## Source correspondence
 
 * `nonlinear_eigenvalue_problem.tex`:
-  * `\label{sec 3: homotopy one dimen}`: `randomDiag1D`, `homotopy1D`, `homotopy1D_zero_iff`,
+  * Section 3.1, Eq. (40): `randomDiag1D`, `homotopy1D`, `homotopy1D_zero_iff`,
     `homotopy1D_one_iff_isNonlinearEigenpair1D`
-  * `\label{sec 3:Parametrized Sard's Theorem}`: `parametrized_sard_addHaar`, `parametrized_sard_ae`
-  * `\label{sec3: mapping-related-to-homotopy-1D}`: `extHomotopy1D`
-  * `\label{sec 3: thm-regular one dimen}`: `ae_isRegularValue_homotopy1D`,
-    `homotopy1D_zeroSet_bounded`
+  * Theorem 3.1: `parametrized_sard_addHaar`, `parametrized_sard_ae`
+  * Section 3.1, Eq. (42): `extHomotopy1D`
+  * Theorem 3.2: `ae_isRegularValue_homotopy1D`, `homotopy1D_zeroSet_bounded`
 
 ## Formalization notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open Function Matrix Module Set MeasureTheory WithLp
 open scoped BigOperators ContDiff Manifold Topology Matrix.Norms.L2Operator
@@ -265,7 +262,7 @@ end ParametrizedSard
 section Homotopy1DDef
 
 /-- Random diagonal perturbation matrix `A(K) = diag(a_1, …, a_n)` for `K = (a_1, …, a_n)`. -/
-def randomDiag1D {n : ℕ} (K : Fin n → ℝ) : Matrix (Fin n) (Fin n) ℝ :=
+@[expose] def randomDiag1D {n : ℕ} (K : Fin n → ℝ) : Matrix (Fin n) (Fin n) ℝ :=
   Matrix.diagonal K
 
 theorem randomDiag1D_def {n : ℕ} (K : Fin n → ℝ) :
@@ -279,7 +276,7 @@ theorem randomDiag1D_apply {n : ℕ} (K : Fin n → ℝ) (i j : Fin n) :
 
 /-- One-dimensional homotopy map
 `H(φ, λ, t) = ((1 - t) A(K) φ + D φ + t β φ³ - λ φ, (1/2) (1/h - φᵀ φ))`. -/
-noncomputable def homotopy1D {n : ℕ} (D : Matrix (Fin n) (Fin n) ℝ) (β h : ℝ)
+@[expose] noncomputable def homotopy1D {n : ℕ} (D : Matrix (Fin n) (Fin n) ℝ) (β h : ℝ)
     (K : Fin n → ℝ) (φ : Fin n → ℝ) (lam t : ℝ) : (Fin n → ℝ) × ℝ :=
   ((1 - t) • (randomDiag1D K *ᵥ φ) + D *ᵥ φ + (t * β) • vecCube φ - lam • φ,
     (1 / 2 : ℝ) * (1 / h - dotProduct φ φ))
@@ -306,7 +303,7 @@ theorem homotopy1D_snd {n : ℕ} (D : Matrix (Fin n) (Fin n) ℝ) (β h : ℝ)
 
 /-- Parameter-extended homotopy map `\tilde{H}((φ, λ, t), K) = H(φ, λ, t)` used for Parametrized
 Sard's Theorem. -/
-noncomputable def extHomotopy1D {n : ℕ} (D : Matrix (Fin n) (Fin n) ℝ) (β h : ℝ)
+@[expose] noncomputable def extHomotopy1D {n : ℕ} (D : Matrix (Fin n) (Fin n) ℝ) (β h : ℝ)
     (z : ((Fin n → ℝ) × ℝ × ℝ) × (Fin n → ℝ)) : (Fin n → ℝ) × ℝ :=
   homotopy1D D β h z.2 z.1.1 z.1.2.1 z.1.2.2
 

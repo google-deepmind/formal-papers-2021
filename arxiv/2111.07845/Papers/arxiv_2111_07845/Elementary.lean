@@ -17,7 +17,7 @@ public import PaperLib.Combinatorics.SimpleGraph.MetricDimension
 Formalizes the elementary metric dimension lemmas on twin vertices, shortest walks, isometric
 cycles, and vertex-deleted connected components from Section 2.3 of Bousquet, Deschamps, Parreau,
 and Pelayo, *Metric dimension on sparse graphs and its applications to zero forcing sets*
-(`arXiv:2111.07845v1`, `main.tex`).
+(`arXiv:2111.07845v2`, `main.tex`).
 
 ## Main declarations
 

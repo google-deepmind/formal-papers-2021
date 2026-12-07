@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ilias Kotsireas, Christoph Koutschan,
-   "Legendre pairs of lengths $\ell \equiv 0$ (mod $3$)", arXiv:2101.03116v1,
+   "Legendre pairs of lengths $\ell \equiv 0$ (mod $3$)", arXiv:2101.03116v3,
    https://arxiv.org/abs/2101.03116, DOI: https://doi.org/10.1002/jcd.21806. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -24,7 +24,7 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 # Newly Solved Lengths, Open Lengths Below 200, and Subgroups of `(ZMod 87)ˣ`
 
 This module formalizes Section 5 (Conclusion, `main.tex:782-792`) and the summary results in the
-abstract (`main.tex:46-49`) of `arXiv:2101.03116v1` under standard Lean axioms:
+abstract (`main.tex:46-49`) of `arXiv:2101.03116v3` under standard Lean axioms:
 
 1. **Newly solved lengths and Hadamard matrices**: existence of Legendre pairs for all four
    newly solved lengths `newlySolvedLengths = [117, 129, 133, 147]` and of the corresponding
@@ -68,7 +68,7 @@ abstract (`main.tex:46-49`) of `arXiv:2101.03116v1` under standard Lean axioms:
 
 ## Source correspondence
 
-- `arXiv:2101.03116v1`, Abstract (`main.tex:46-49`) and Section 5 (`main.tex:782-792`):
+- `arXiv:2101.03116v3`, Abstract (`main.tex:46-49`) and Section 5 (`main.tex:782-792`):
   - Solved open lengths `117, 129, 133, 147`: `newlySolvedLengths`, `newlySolvedLengths_props`,
     `exists_legendrePair_of_mem_newlySolvedLengths`, `exists_hadamard_newlySolvedLengths`.
   - Remaining twelve open lengths `< 200`: `openLengthsBelow200`, `openLengthsBelow200_props`,
@@ -82,7 +82,7 @@ abstract (`main.tex:46-49`) of `arXiv:2101.03116v1` under standard Lean axioms:
 
 ## Formalization Notes
 
-- `arXiv:2101.03116v1`, Section 5 (`main.tex:789`): The source states "and both subgroups of
+- `arXiv:2101.03116v3`, Section 5 (`main.tex:789`): The source states "and both subgroups of
   order 4 (namely, `{1, 17, 28, 41}` and `{1, 28, 46, 70}`)". However, `(ZMod 87)ˣ` has order `56`
   (`≅ C₂ × C₂₈`) and possesses three subgroups of order `4`, namely the two cyclic order-`4`
   subgroups `{1, 17, 28, 41}` and `{1, 28, 46, 70}` together with the non-cyclic Klein
@@ -99,7 +99,7 @@ open PeriodicSeq
 
 /-! ### Newly Solved Lengths `[117, 129, 133, 147]` and Open Lengths Below `200` -/
 
-/-- The four formerly open lengths solved in `arXiv:2101.03116v1`: `117`, `129`, `133`, `147`. -/
+/-- The four formerly open lengths solved in `arXiv:2101.03116v3`: `117`, `129`, `133`, `147`. -/
 @[expose] def newlySolvedLengths : List ℕ := [117, 129, 133, 147]
 
 /-- Definitional expansion of `newlySolvedLengths`. -/
@@ -140,7 +140,7 @@ theorem exists_hadamard_newlySolvedLengths {ℓ : ℕ} (hℓ : ℓ ∈ newlySolv
   exacts [exists_hadamard_236, exists_hadamard_260, exists_hadamard_268, exists_hadamard_296]
 
 /-- The twelve remaining open Legendre-pair lengths strictly below `200` reported in
-`arXiv:2101.03116v1`: `85, 87, 115, 145, 159, 161, 169, 175, 177, 185, 187, 195`. -/
+`arXiv:2101.03116v3`: `85, 87, 115, 145, 159, 161, 169, 175, 177, 185, 187, 195`. -/
 @[expose] def openLengthsBelow200 : List ℕ :=
   [85, 87, 115, 145, 159, 161, 169, 175, 177, 185, 187, 195]
 
@@ -659,7 +659,7 @@ theorem not_isCyclic_subgroup87Klein4 : ¬ IsCyclic subgroup87Klein4 := by
   change orderOf g = 4 at hg
   omega
 
-/-- Compiling counterexample refuting the assertion in `main.tex:789` (`arXiv:2101.03116v1`) that
+/-- Compiling counterexample refuting the assertion in `main.tex:789` (`arXiv:2101.03116v3`) that
 `{1, 17, 28, 41}` and `{1, 28, 46, 70}` are the only subgroups of `(ZMod 87)ˣ` of order `4`:
 `subgroup87Klein4 = {1, 28, 59, 86}` is a genuine third subgroup of order `4` (non-cyclic). -/
 theorem erratum_subgroup87_order_four_not_only_two :

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gourab Ghatak, "Binomial Line Processes:
-   Distance Distributions", arXiv:2108.03804 (v1), https://arxiv.org/abs/2108.03804. Original
+   Distance Distributions", arXiv:2108.03804 (v2), https://arxiv.org/abs/2108.03804. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import TauCeti.Probability.RandomMeasure.Superposition
 
 /-!
 # Binomial Line Cox Processes, Chord Laplace Integrals, and Binomial Conditioning
-(`arXiv:2108.03804v1`)
+(`arXiv:2108.03804v2`)
 
 1D line intensity measures, directed binomial line Cox process (BLCP) characterizations and
 canonical product-space realizations, repaired clipped domain-band limits on $[-R, R]$, chord
@@ -56,7 +56,7 @@ Laplace integrals, and binomial band-count conditioning under standard Lean axio
 
 ## Formalization notes
 
-In Section III of `arXiv:2108.03804v1`, (i) L417–418 write $\max(0, \min(R, r_k(\theta)))$ rather
+In Section III of `arXiv:2108.03804v2`, (i) L417–418 write $\max(0, \min(R, r_k(\theta)))$ rather
 than $\max(-R, \min(R, r_k(\theta)))$ on $[-R, R]$; (ii) L432, L466, and L469 write $\lambda_B$
 for the 1D Cox intensity $\lambda$; (iii) L468 omits the binomial coefficient $\binom{n_B - 1}{n}$
 when conditioning on the number $n$ of lines in the domain band, producing the geometric-series

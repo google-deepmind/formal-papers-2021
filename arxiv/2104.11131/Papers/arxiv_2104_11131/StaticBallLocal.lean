@@ -33,7 +33,7 @@ import Mathlib.Topology.MetricSpace.Contracting
 # Local Center Theory for Static Self-Gravitating Elastic Balls
 
 Lipschitz quotient bounds and singular-center ($r = 0$) contraction existence and local uniqueness
-for the static self-gravitating elastic ball ODE `(1.3a)` of `arXiv:2104.11131v1`.
+for the static self-gravitating elastic ball ODE `(1.3a)` of `arXiv:2104.11131v2`.
 
 ## Main declarations
 

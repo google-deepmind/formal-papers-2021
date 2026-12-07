@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Konstantinos Konstantinidis, Aditya
-   Ramamoorthy, "Aspis: Robust Detection for Distributed Learning", arXiv:2108.02416 (v1),
+   Ramamoorthy, "Aspis: Robust Detection for Distributed Learning", arXiv:2108.02416 (v3),
    https://arxiv.org/abs/2108.02416. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import TauCeti.Data.Finset.Powerset
 
 This module formalizes the end-to-end protocol distortion counts `aspisMinCorruptedCount` and
 `aspisMaxCorruptedCount` across both branches of Algorithm 1 and Algorithm 3
-(`arXiv:2108.02416v1`, Sections 2, 4, and Theorem 1), establishes explicit counterexamples to
+(`arXiv:2108.02416v3`, Sections 2, 4, and Theorem 1), establishes explicit counterexamples to
 the unrestricted optimality claim of Theorem 1, and proves sharp repaired optimality theorems:
 
 1. **Counterexample 1 (`theorem1_counterexample_case1_K15_q4_r3`)**: Using the parameters
@@ -76,7 +76,7 @@ the unrestricted optimality claim of Theorem 1, and proves sharp repaired optima
 
 ## Source correspondence
 
-From `mlsys_2022.tex` (`arXiv:2108.02416v1`):
+From `mlsys_2022.tex` (`arXiv:2108.02416v3`):
 
 - Section 4.1: `weakAttack_aspisCorruptedCount_eq`.
 - Section 4.2 (Theorem 1, first sentence): counterexamples `theorem1_counterexample_case1_K15_q4_r3`

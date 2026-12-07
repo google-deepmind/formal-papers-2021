@@ -24,7 +24,7 @@ import Papers.arxiv_2110_05374.MartonCoupling
 # Concentration Under Local `m`-Dependence and `k`-Block Factors
 
 Formalizes Section 2.3 of *When Janson meets McDiarmid: Bounded difference inequalities under
-graph-dependence* (`arXiv:2110.05374v1`, Rui-Ray Zhang), proved under standard Lean axioms.
+graph-dependence* (`arXiv:2110.05374v2`, Rui-Ray Zhang), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ graph-dependence* (`arXiv:2110.05374v1`, Rui-Ray Zhang), proved under standard L
 
 ## Source correspondence & errata
 
-Corresponds to `main1.tex` (`arXiv:2110.05374v1`), Section 2.3:
+Corresponds to `main1.tex` (`arXiv:2110.05374v2`), Section 2.3:
 Definition `\label{m-dependence result}` (lines 666--671), `k`-block factors (lines 673--680),
 Corollary `\label{m}` (`\label{m-ie}`, lines 685--707), Remark 2.10 (lines 709--739),
 and the path-grouping proof (lines 759--784).

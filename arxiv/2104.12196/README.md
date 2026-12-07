@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2104.12196` (Labib Haddad)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Labib Haddad's French-language paper *Des critères de transcendance inspirés par un texte de Kolberg daté de 1962. II* (`arXiv:2104.12196`, `main.tex`).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of Labib Haddad's French-language paper *Des critères de t
 - **Title**: *Des critères de transcendance inspirés par un texte de Kolberg daté de 1962. II*
 - **Author(s)**: Labib Haddad
 - **Copyright**: Copyright © 2021 Labib Haddad (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.12196 (`arXiv:2104.12196`); arXiv math.NT (2021)
+- **Source**: https://arxiv.org/abs/2104.12196 (`arXiv:2104.12196v1`); arXiv math.NT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

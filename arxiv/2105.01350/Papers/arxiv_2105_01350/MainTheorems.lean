@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Onur Günlü, Ueli Maurer, João Ribeiro,
-   "Effects of Quantization on the Multiple-Round Secret-Key Capacity", arXiv:2105.01350 (v1),
+   "Effects of Quantization on the Multiple-Round Secret-Key Capacity", arXiv:2105.01350 (v3),
    https://arxiv.org/abs/2105.01350. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 
 This module formalizes the exponential complementary error function bounds, the Gaussian
 asymptotic envelope and its maximizer `w^* = √2`, the uniform explicit bound `1 / (5 Q^2)`,
-Theorem 1, Remark 1, and Corollary 1 for Günlü, Maurer, and Ribeiro (`arXiv:2105.01350v1`,
+Theorem 1, Remark 1, and Corollary 1 for Günlü, Maurer, and Ribeiro (`arXiv:2105.01350v3`,
 Section II.A and Section III), together with a non-vacuity joint witness on an explicit
 non-trivial `2`-round protocol, all proved under standard Lean axioms.
 
@@ -48,7 +48,7 @@ non-trivial `2`-round protocol, all proved under standard Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2105.01350v1`, Section II.A (Theorem 1 ``, Remark 1, Corollary 1
+- `arXiv:2105.01350v3`, Section II.A (Theorem 1 ``, Remark 1, Corollary 1
   ``) and Section III (``, Eq. (5)
   ``, Eq. (15) ``, Eq. (16)
   ``).

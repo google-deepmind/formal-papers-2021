@@ -1,5 +1,7 @@
 # Geodesic Curves in Gaussian Random Field Manifolds (`arXiv:2111.03905v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Alexandre L. M. Levada, *Geodesic curves in Gaussian random field manifolds* (`arXiv:2111.03905v1`, `elsarticle-template.tex`).
 
 ## Formalization Notes

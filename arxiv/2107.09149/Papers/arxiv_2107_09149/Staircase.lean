@@ -45,7 +45,7 @@ constants `growthConst k` for $1 \le k \le 7$, under standard Lean axioms.
 
 ## Source correspondence
 
-Source file: `main_v3.tex` (`arXiv:2107.09149v3`):
+Source file: `main_v3.tex` (`arXiv:2107.09149v1`):
 - Section 2 (pp. 2–5, lines 241–318, `\label{S:main_results}`, `\label{TBL:Gk}`,
   `\label{Rem:At_most_k}`): `countPartitionsOfLen`, `countPartitions`, `sumIntervals`,
   `avgIntervalCard`, `avgIntervalCardLe`, `staircaseDiagram`, `baseStaircaseInterval`,

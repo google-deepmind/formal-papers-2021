@@ -1,5 +1,7 @@
 # Directional Mean Dimension and Continuum-Wise Expansive $\mathbb{Z}^k$-Actions
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Sebastián Donoso, Lei Jin, Alejandro Maass, and Yixiao Qiao,
 *"Directional mean dimension and continuum-wise expansive $\mathbb{Z}^k$-actions"*
 (`arXiv:2108.06308v2`).

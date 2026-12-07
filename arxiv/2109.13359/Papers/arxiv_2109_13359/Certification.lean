@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Nathan Gaby, Fumin Zhang, and Xiaojing Ye,
 "Lyapunov-Net: A Deep Neural Network Architecture for Lyapunov Function Approximation",
-arXiv:2109.13359 (v1), https://arxiv.org/abs/2109.13359. Original paper copyright (c) 2021
+arXiv:2109.13359 (v2), https://arxiv.org/abs/2109.13359. Original paper copyright (c) 2021
 Nathan Gaby, Fumin Zhang, and Xiaojing Ye, licensed under Creative Commons Attribution 4.0
 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -28,7 +28,7 @@ import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 
 This module formalizes Section III-C (``, lines 343–511) of Gaby,
 Zhang, and Ye, *"Lyapunov-Net: A Deep Neural Network Architecture for Lyapunov Function
-Approximation"* (`arXiv:2109.13359v1`) inside `namespace Papers.arxiv_2109_13359`.
+Approximation"* (`arXiv:2109.13359v2`) inside `namespace Papers.arxiv_2109_13359`.
 
 ## Source correspondence
 

@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2103.02719v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 * **Title**: *Delay-dependent and delay-independent stability of Cournot duopoly model with tax evasion and time-delay*
 * **Authors**: Benjamín A. Itzá-Ortiz, Raúl Villafuerte-Segura, Eduardo Alvarado-Santos
 * **Source**: `arXivCNSNS.tex` (`arXiv:2103.02719v1`, dated `2021-03-03`; DOI: `10.1016/j.cnsns.2020.105274`; Commun. Nonlinear Sci. Numer. Simulat. 87 (2020) 105274; only active compiled TeX before `\end{document}` is formalized)

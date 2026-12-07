@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammad Sababheh, Shiva Sheybani, Hamid
-   Reza Moradi, "Matrix Fej\'{e}r and Levin-Ste\v{c}kin Inequalities", arXiv:2102.07335v1,
+   Reza Moradi, "Matrix Fej\'{e}r and Levin-Ste\v{c}kin Inequalities", arXiv:2102.07335v2,
    https://arxiv.org/abs/2102.07335. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 /-!
 # Synchronous Functions, Chebyshev Refinements, and Reverse Levin–Stečkin Inequalities
 
-This module formalizes Section 5 of Sababheh–Sheybani–Moradi (`arXiv:2102.07335v1`):
+This module formalizes Section 5 of Sababheh–Sheybani–Moradi (`arXiv:2102.07335v2`):
 
 1. **Synchronous and opposite-monotonicity functions and the Chebyshev inequality** (Section 5,
    lines 285–292): `IsSynchronousOn`, `IsAsynchronousOn`, monotonicity sufficient conditions,
@@ -27,16 +27,18 @@ This module formalizes Section 5 of Sababheh–Sheybani–Moradi (`arXiv:2102.07
 2. **Average-variance Chebyshev upper bound (Theorem 5.3)** (Section 5, lines 386–409): pointwise
    bound $(f(t) - f(s))(g(t) - g(s)) \le \frac{1}{2}((f(t) - f(s))^2 + (g(t) - g(s))^2)$ and the
    resulting integral upper bound by the arithmetic mean of the variances of $f$ and $g$.
-3. **Variance-extremum Chebyshev bounds (Theorem 5.1, ``)** (Section 5, lines 294–344):
+3. **Variance-extremum Chebyshev bounds (Theorem 5.1)** (Section 5, lines 294–344):
    pointwise and double-integral $\min$/$\max$ bounds, unconditional $\max$-variance upper bounds
    in both the synchronous and opposite-monotonicity cases, sharp repaired $\min$-variance lower
-   bounds under comparative oscillation dominance, and polynomial counterexamples on $[0, 1]$ to
-   the unguarded $\min$-variance lower bounds.
+   bounds under comparative oscillation dominance (with non-vacuity witness
+   `witness_thm5_1_min_variance_le_chebyshev`), and polynomial counterexamples on $[0, 1]$ to the
+   unguarded $\min$-variance lower bounds.
 4. **Refinement and reverse of the scalar Levin–Stečkin inequality (Theorem 5.2)** (Section 5,
    lines 348–383): antitonicity of the symmetrization $t \mapsto \frac{f(t) + f(1 - t)}{2}$ on
    $[0, \frac{1}{2}]$ for convex $f$ on $[0, 1]$, unconditional $\max$ reverse Levin–Stečkin
    inequalities, sharp repaired $\min$ refinements under comparative oscillation dominance on
-   $[0, \frac{1}{2}]$, and a polynomial counterexample refuting the unguarded $\min$ bound.
+   $[0, \frac{1}{2}]$ (with non-vacuity witness `witness_thm5_2_min_le_reverse_levinSteckin`), and
+   a polynomial counterexample refuting the unguarded $\min$ bound.
 
 ## Main declarations
 
@@ -56,6 +58,7 @@ This module formalizes Section 5 of Sababheh–Sheybani–Moradi (`arXiv:2102.07
   `Papers.arxiv_2102_07335.asynchronous_chebyshev_le_max_variance`,
   `Papers.arxiv_2102_07335.synchronous_min_variance_le_chebyshev_of_oscillation_le`,
   `Papers.arxiv_2102_07335.asynchronous_min_variance_le_chebyshev_of_oscillation_le`,
+  `Papers.arxiv_2102_07335.witness_thm5_1_min_variance_le_chebyshev`,
   `Papers.arxiv_2102_07335.counterexample_thm5_1_synchronous_min_bound`,
   `Papers.arxiv_2102_07335.counterexample_thm5_1_asynchronous_min_bound`
 * `Papers.arxiv_2102_07335.antitoneOn_half_of_convexOn_of_isSymmetricOnUnit`,
@@ -64,34 +67,37 @@ This module formalizes Section 5 of Sababheh–Sheybani–Moradi (`arXiv:2102.07
   `Papers.arxiv_2102_07335.reverse_levinSteckin_le_max`,
   `Papers.arxiv_2102_07335.min_le_reverse_levinSteckin_half_of_oscillation_le`,
   `Papers.arxiv_2102_07335.min_le_reverse_levinSteckin_of_oscillation_le`,
+  `Papers.arxiv_2102_07335.witness_thm5_2_min_le_reverse_levinSteckin`,
   `Papers.arxiv_2102_07335.counterexample_thm5_2_min_bound`
 
 ## Source correspondence
 
-Read against `main.tex` (`arXiv:2102.07335v1`):
+Read against `main.tex` (`arXiv:2102.07335v2`):
 
 * Section 5, lines 285–292: `IsSynchronousOn`, `IsAsynchronousOn`, monotonicity sufficient
   conditions, `chebyshev_integral_le_of_isSynchronousOn`,
   `chebyshev_integral_le_of_isAsynchronousOn`.
-* Section 5, Theorem 5.1 (``, lines 294–344): `korkine_inner_integral_eq`,
+* Section 5, Theorem 5.1 (lines 294–344): `korkine_inner_integral_eq`,
   `korkine_double_integral_eq`, `korkine_double_integral_sq_eq`,
   `synchronous_double_integral_min_max_bounds`, `synchronous_chebyshev_le_max_variance`,
   `asynchronous_chebyshev_le_max_variance`,
   `synchronous_min_variance_le_chebyshev_of_oscillation_le`,
   `asynchronous_min_variance_le_chebyshev_of_oscillation_le`,
+  `witness_thm5_1_min_variance_le_chebyshev`,
   `counterexample_thm5_1_synchronous_min_bound`,
   `counterexample_thm5_1_asynchronous_min_bound`.
 * Section 5, Theorem 5.2 (lines 348–383): `antitoneOn_half_of_convexOn_of_isSymmetricOnUnit`,
   `reverse_levinSteckin_symmetric_le_max`, `reverse_levinSteckin_half_le_max`,
   `reverse_levinSteckin_unit_le_max`, `reverse_levinSteckin_le_max`,
   `min_le_reverse_levinSteckin_half_of_oscillation_le`,
-  `min_le_reverse_levinSteckin_of_oscillation_le`, `counterexample_thm5_2_min_bound`.
+  `min_le_reverse_levinSteckin_of_oscillation_le`,
+  `witness_thm5_2_min_le_reverse_levinSteckin`, `counterexample_thm5_2_min_bound`.
 * Section 5, Theorem 5.3 (lines 386–409): `mul_sub_le_avg_sq_sub`,
   `chebyshev_scaled_le_avg_variance`, `synchronous_chebyshev_le_avg_variance`.
 
 ## Formalization Notes
 
-In the proof of Theorem 5.1 (``, lines 323–332), integrating the pointwise lower bound
+In the proof of Theorem 5.1 (lines 323–332), integrating the pointwise lower bound
 $\min((f(t) - f(s))^2, (g(t) - g(s))^2) \le (f(t) - f(s))(g(t) - g(s))$ over $(s, t) \in [a, b]^2$
 yields $\int_a^b \int_a^b \min((f(t) - f(s))^2, (g(t) - g(s))^2) \, ds \, dt$, which in general is
 strictly smaller than $\min(\int_a^b \int_a^b (f(t) - f(s))^2 \, ds \, dt,
@@ -100,7 +106,7 @@ invoked in Theorem 5.2 (lines 361–363 and 376–380). Both $\max$ upper bounds
 the $\min$ lower bounds hold under comparative oscillation dominance and fail without it, as shown
 by `counterexample_thm5_1_synchronous_min_bound`,
 `counterexample_thm5_1_asynchronous_min_bound`, and `counterexample_thm5_2_min_bound`. See
-`Papers/arxiv_2102_07335/README.md` (`## Formalization Notes`).
+`README.md` (`## Formalization Notes`).
 -/
 
 public section
@@ -491,7 +497,7 @@ theorem synchronous_chebyshev_le_avg_variance_Icc {f g : ℝ → ℝ} {a b : ℝ
     field_simp [hpos.ne']
   rwa [h1, h2] at hmul
 
-/-! ### Theorem 5.1 (``): Variance-Extremum Bounds, Repair, and Counterexamples -/
+/-! ### Theorem 5.1: Variance-Extremum Bounds, Repair, and Counterexamples -/
 
 private lemma continuousOn_intervalIntegral_of_continuousOn {H : ℝ × ℝ → ℝ} {a b : ℝ}
     (hab : a ≤ b) (hH : ContinuousOn H (Icc a b ×ˢ Icc a b)) :
@@ -618,7 +624,7 @@ theorem synchronous_double_integral_min_max_bounds {f g : ℝ → ℝ} {a b : �
   rw [korkine_double_integral_eq hab hfc hgc] at hlow hupp
   exact ⟨by linarith, by linarith⟩
 
-/-- **Theorem 5.1 (``), unconditional scaled `max` upper bound**: for any continuous
+/-- **Theorem 5.1, unconditional scaled `max` upper bound**: for any continuous
 functions $f, g$ on $[a, b]$ ($a \le b$),
 $|(b - a) \int_a^b f(t) g(t) \, dt -
 \left(\int_a^b f(t) \, dt\right)\left(\int_a^b g(t) \, dt\right)| \le
@@ -636,7 +642,7 @@ theorem abs_chebyshev_scaled_le_max_variance {f g : ℝ → ℝ} {a b : ℝ} (ha
     ((b - a) * (∫ t in a..b, g t ^ 2) - (∫ t in a..b, g t) ^ 2)
   linarith
 
-/-- **Theorem 5.1 (``), synchronous `max` upper bound** (Section 5, lines 295–300): for
+/-- **Theorem 5.1, synchronous `max` upper bound** (Section 5, lines 295–300): for
 continuous functions $f, g : [a, b] \to \mathbb{R}$ ($a < b$),
 $\frac{1}{b - a}\int_a^b f(t) g(t) \, dt -
 \left(\frac{1}{b - a}\int_a^b f(t) \, dt\right)\left(\frac{1}{b - a}\int_a^b g(t) \, dt\right) \le
@@ -665,7 +671,7 @@ theorem synchronous_chebyshev_le_max_variance {f g : ℝ → ℝ} {a b : ℝ} (h
     field_simp [hpos.ne']
   rwa [h1, h2, h3] at hmul
 
-/-- **Theorem 5.1 (``), opposite-monotonicity `max` upper bound** (Section 5,
+/-- **Theorem 5.1, opposite-monotonicity `max` upper bound** (Section 5,
 lines 301–306): for continuous functions $f, g : [a, b] \to \mathbb{R}$ ($a < b$),
 $\left(\frac{1}{b - a}\int_a^b f(t) \, dt\right)\left(\frac{1}{b - a}\int_a^b g(t) \, dt\right) -
 \frac{1}{b - a}\int_a^b f(t) g(t) \, dt \le
@@ -682,7 +688,7 @@ theorem asynchronous_chebyshev_le_max_variance {f g : ℝ → ℝ} {a b : ℝ} (
   simp only [mul_neg, neg_sq, intervalIntegral.integral_neg] at h
   linarith
 
-/-- **Sharp repaired scaled `min` lower bound of Theorem 5.1 (``, synchronous case)**:
+/-- **Sharp repaired scaled `min` lower bound of Theorem 5.1 (synchronous case)**:
 if $f, g$ are continuous and synchronous on $[a, b]$ ($a \le b$) and one function has smaller or
 equal oscillation than the other across $[a, b]^2$, then
 $\min\left((b - a)\int_a^b f(t)^2 \, dt - \left(\int_a^b f(t) \, dt\right)^2,
@@ -728,7 +734,7 @@ theorem synchronous_min_variance_le_chebyshev_scaled_of_oscillation_le {f g : �
     rw [hcongr, korkine_double_integral_sq_eq hab hgc]
     linarith
 
-/-- **Sharp repaired normalized `min` lower bound of Theorem 5.1 (``, synchronous case)**
+/-- **Sharp repaired normalized `min` lower bound of Theorem 5.1 (synchronous case)**
 (Section 5, lines 295–298). -/
 theorem synchronous_min_variance_le_chebyshev_of_oscillation_le {f g : ℝ → ℝ} {a b : ℝ}
     (hab : a < b) (hfc : ContinuousOn f (Icc a b)) (hgc : ContinuousOn g (Icc a b))
@@ -757,7 +763,7 @@ theorem synchronous_min_variance_le_chebyshev_of_oscillation_le {f g : ℝ → �
     field_simp [hpos.ne']
   rwa [h1, h2, h3] at hmul
 
-/-- **Sharp repaired scaled `min` lower bound of Theorem 5.1 (``, opposite-monotonicity
+/-- **Sharp repaired scaled `min` lower bound of Theorem 5.1 (opposite-monotonicity
 case)** under comparative oscillation dominance on $[a, b]$. -/
 theorem asynchronous_min_variance_le_chebyshev_scaled_of_oscillation_le {f g : ℝ → ℝ} {a b : ℝ}
     (hab : a ≤ b) (hfc : ContinuousOn f (Icc a b)) (hgc : ContinuousOn g (Icc a b))
@@ -778,8 +784,8 @@ theorem asynchronous_min_variance_le_chebyshev_scaled_of_oscillation_le {f g : �
   simp only [mul_neg, neg_sq, intervalIntegral.integral_neg] at h
   linarith
 
-/-- **Sharp repaired normalized `min` lower bound of Theorem 5.1 (``,
-opposite-monotonicity case)** (Section 5, lines 301–304). -/
+/-- **Sharp repaired normalized `min` lower bound of Theorem 5.1 (opposite-monotonicity
+case)** (Section 5, lines 301–304). -/
 theorem asynchronous_min_variance_le_chebyshev_of_oscillation_le {f g : ℝ → ℝ} {a b : ℝ}
     (hab : a < b) (hfc : ContinuousOn f (Icc a b)) (hgc : ContinuousOn g (Icc a b))
     (hasync : IsAsynchronousOn (Icc a b) f g)
@@ -825,25 +831,14 @@ theorem counterexample_thm5_1_synchronous_min_bound :
     (Odd.strictMono_pow (by decide : Odd 3)).monotone.monotoneOn _
   refine ⟨continuousOn_id, continuousOn_id.pow 3, hf_mono, hg_mono,
     isSynchronousOn_of_monotoneOn hf_mono hg_mono, ?_⟩
-  have h1 : (∫ t in (0 : ℝ)..1, t) = 1 / 2 := by
-    rw [integral_id]
-    norm_num
-  have h2 : (∫ t in (0 : ℝ)..1, t ^ 2) = 1 / 3 := by
-    rw [integral_pow]
-    norm_num
-  have h3 : (∫ t in (0 : ℝ)..1, t ^ 3) = 1 / 4 := by
-    rw [integral_pow]
-    norm_num
+  have h1 : (∫ t in (0 : ℝ)..1, t) = 1 / 2 := by rw [integral_id]; norm_num
+  have h2 : (∫ t in (0 : ℝ)..1, t ^ 2) = 1 / 3 := by rw [integral_pow]; norm_num
+  have h3 : (∫ t in (0 : ℝ)..1, t ^ 3) = 1 / 4 := by rw [integral_pow]; norm_num
   have h4 : (∫ t in (0 : ℝ)..1, t * t ^ 3) = 1 / 5 := by
-    have hrew : (fun t : ℝ ↦ t * t ^ 3) = fun t : ℝ ↦ t ^ 4 := by ext t; ring
-    rw [hrew, integral_pow]
-    norm_num
+    rw [show (fun t : ℝ ↦ t * t ^ 3) = fun t ↦ t ^ 4 by ext t; ring, integral_pow]; norm_num
   have h6 : (∫ t in (0 : ℝ)..1, (t ^ 3) ^ 2) = 1 / 7 := by
-    have hrew : (fun t : ℝ ↦ (t ^ 3) ^ 2) = fun t : ℝ ↦ t ^ 6 := by ext t; ring
-    rw [hrew, integral_pow]
-    norm_num
-  rw [h1, h2, h3, h4, h6]
-  norm_num
+    rw [show (fun t : ℝ ↦ (t ^ 3) ^ 2) = fun t ↦ t ^ 6 by ext t; ring, integral_pow]; norm_num
+  rw [h1, h2, h3, h4, h6]; norm_num
 
 /-- **Counterexample to the unguarded `min` lower bound of Theorem 5.1 (opposite-monotonicity
 case)**: on $[0, 1]$, the polynomials $f(t) = t$ (non-decreasing) and $g(t) = -t^3$
@@ -870,25 +865,17 @@ theorem counterexample_thm5_1_asynchronous_min_bound :
     ((Odd.strictMono_pow (by decide : Odd 3)).monotone.monotoneOn _).neg
   refine ⟨continuousOn_id, (continuousOn_id.pow 3).neg, hf_mono, hg_anti,
     isAsynchronousOn_of_monotoneOn_antitoneOn hf_mono hg_anti, ?_⟩
-  have h1 : (∫ t in (0 : ℝ)..1, t) = 1 / 2 := by
-    rw [integral_id]
-    norm_num
-  have h2 : (∫ t in (0 : ℝ)..1, t ^ 2) = 1 / 3 := by
-    rw [integral_pow]
-    norm_num
+  have h1 : (∫ t in (0 : ℝ)..1, t) = 1 / 2 := by rw [integral_id]; norm_num
+  have h2 : (∫ t in (0 : ℝ)..1, t ^ 2) = 1 / 3 := by rw [integral_pow]; norm_num
   have h3 : (∫ t in (0 : ℝ)..1, -(t ^ 3)) = -(1 / 4) := by
-    rw [intervalIntegral.integral_neg, integral_pow]
-    norm_num
+    rw [intervalIntegral.integral_neg, integral_pow]; norm_num
   have h4 : (∫ t in (0 : ℝ)..1, t * -(t ^ 3)) = -(1 / 5) := by
-    have hrew : (fun t : ℝ ↦ t * -(t ^ 3)) = fun t : ℝ ↦ -(t ^ 4) := by ext t; ring
-    rw [hrew, intervalIntegral.integral_neg, integral_pow]
-    norm_num
+    rw [show (fun t : ℝ ↦ t * -(t ^ 3)) = fun t ↦ -(t ^ 4) by ext t; ring,
+      intervalIntegral.integral_neg, integral_pow]; norm_num
   have h6 : (∫ t in (0 : ℝ)..1, (-(t ^ 3)) ^ 2) = 1 / 7 := by
-    have hrew : (fun t : ℝ ↦ (-(t ^ 3)) ^ 2) = fun t : ℝ ↦ t ^ 6 := by ext t; ring
-    rw [hrew, integral_pow]
+    rw [show (fun t : ℝ ↦ (-(t ^ 3)) ^ 2) = fun t ↦ t ^ 6 by ext t; ring, integral_pow]
     norm_num
-  rw [h1, h2, h3, h4, h6]
-  norm_num
+  rw [h1, h2, h3, h4, h6]; norm_num
 
 /-! ### Theorem 5.2: Refinement and Reverse of the Levin–Stečkin Inequality -/
 
@@ -1284,101 +1271,224 @@ theorem counterexample_thm5_2_min_bound :
   have hpc : ContinuousOn (fun t : ℝ ↦ 16 * t * (1 - t)) (Icc 0 1) := by fun_prop
   have hp_symm : IsSymmetricOnUnit (fun t : ℝ ↦ 16 * t * (1 - t)) :=
     isSymmetricOnUnit_iff.mpr fun t _ ↦ by ring
-  have hp_nonneg : ∀ t ∈ Icc (0 : ℝ) 1, 0 ≤ 16 * t * (1 - t) := fun t ht ↦ by
-    nlinarith [ht.1, ht.2]
-  have hp_mono : MonotoneOn (fun t : ℝ ↦ 16 * t * (1 - t)) (Icc 0 (1 / 2)) := by
-    intro x hx y hy hxy
-    dsimp only
-    have hdiff : 16 * y * (1 - y) - 16 * x * (1 - x) = 16 * (y - x) * (1 - (x + y)) := by ring
-    nlinarith [hx.1, hx.2, hy.1, hy.2, hxy]
+  have hp_nonneg : ∀ t ∈ Icc (0 : ℝ) 1, 0 ≤ 16 * t * (1 - t) :=
+    fun t ht ↦ by nlinarith [ht.1, ht.2]
+  have hp_mono : MonotoneOn (fun t : ℝ ↦ 16 * t * (1 - t)) (Icc 0 (1 / 2)) :=
+    fun x hx y hy hxy ↦ by
+      dsimp only
+      have hdiff : 16 * y * (1 - y) - 16 * x * (1 - x) = 16 * (y - x) * (1 - (x + y)) := by ring
+      nlinarith [hx.1, hx.2, hy.1, hy.2, hxy]
   have hfc : ContinuousOn (fun t : ℝ ↦ 5 * (2 * t - 1) ^ 6) (Icc 0 1) := by fun_prop
-  have hf_conv : ConvexOn ℝ (Icc 0 1) (fun t : ℝ ↦ 5 * (2 * t - 1) ^ 6) := by
-    let aff : ℝ →ᵃ[ℝ] ℝ :=
-      { toFun := fun t ↦ 2 * t - 1
-        linear := (2 : ℝ) • LinearMap.id
-        map_vadd' := fun p v ↦ by
-          simp only [vadd_eq_add, LinearMap.smul_apply, LinearMap.id_apply, smul_eq_mul]
-          ring }
-    have hpow : ConvexOn ℝ univ (fun u : ℝ ↦ u ^ 6) := Even.convexOn_pow (by decide : Even 6)
-    have hcomp : ConvexOn ℝ (aff ⁻¹' univ) ((fun u : ℝ ↦ u ^ 6) ∘ aff) :=
-      hpow.comp_affineMap aff
-    exact (hcomp.smul (by norm_num : (0 : ℝ) ≤ 5)).subset (subset_univ _) (convex_Icc 0 1)
-  have hu2 : (∫ t in (0 : ℝ)..1, (2 * t - 1) ^ 2) = 1 / 3 := by
-    rw [integral_two_mul_sub_one_pow_unit 2 (by decide)]
-    norm_num
-  have hu4 : (∫ t in (0 : ℝ)..1, (2 * t - 1) ^ 4) = 1 / 5 := by
-    rw [integral_two_mul_sub_one_pow_unit 4 (by decide)]
-    norm_num
-  have hu6 : (∫ t in (0 : ℝ)..1, (2 * t - 1) ^ 6) = 1 / 7 := by
-    rw [integral_two_mul_sub_one_pow_unit 6 (by decide)]
-    norm_num
-  have hu8 : (∫ t in (0 : ℝ)..1, (2 * t - 1) ^ 8) = 1 / 9 := by
-    rw [integral_two_mul_sub_one_pow_unit 8 (by decide)]
-    norm_num
-  have hu12 : (∫ t in (0 : ℝ)..1, (2 * t - 1) ^ 12) = 1 / 13 := by
-    rw [integral_two_mul_sub_one_pow_unit 12 (by decide)]
-    norm_num
-  have hi_u2 : IntervalIntegrable (fun t : ℝ ↦ (2 * t - 1) ^ 2) volume 0 1 :=
-    (Continuous.continuousOn (by fun_prop)).intervalIntegrable_of_Icc zero_le_one
-  have hi_u4 : IntervalIntegrable (fun t : ℝ ↦ (2 * t - 1) ^ 4) volume 0 1 :=
-    (Continuous.continuousOn (by fun_prop)).intervalIntegrable_of_Icc zero_le_one
-  have hi_u6 : IntervalIntegrable (fun t : ℝ ↦ (2 * t - 1) ^ 6) volume 0 1 :=
-    (Continuous.continuousOn (by fun_prop)).intervalIntegrable_of_Icc zero_le_one
-  have hi_u8 : IntervalIntegrable (fun t : ℝ ↦ (2 * t - 1) ^ 8) volume 0 1 :=
-    (Continuous.continuousOn (by fun_prop)).intervalIntegrable_of_Icc zero_le_one
+  have hf_conv : ConvexOn ℝ (Icc 0 1) (fun t : ℝ ↦ 5 * (2 * t - 1) ^ 6) :=
+    (((Even.convexOn_pow (by decide : Even 6)).comp_affineMap
+      ⟨fun t : ℝ ↦ 2 * t - 1, (2 : ℝ) • LinearMap.id, fun q v ↦ by
+        simp only [vadd_eq_add, LinearMap.smul_apply, LinearMap.id_apply, smul_eq_mul]
+        ring⟩).smul (by norm_num : (0 : ℝ) ≤ 5)).subset (subset_univ _) (convex_Icc 0 1)
+  have hi : ∀ n : ℕ, IntervalIntegrable (fun t : ℝ ↦ (2 * t - 1) ^ n) volume 0 1 :=
+    fun _ ↦ Continuous.intervalIntegrable (by fun_prop) 0 1
   have hp_int : (∫ t in (0 : ℝ)..1, 16 * t * (1 - t)) = 8 / 3 := by
-    have hrew : (fun t : ℝ ↦ 16 * t * (1 - t)) = fun t : ℝ ↦ 4 - 4 * (2 * t - 1) ^ 2 := by
-      ext t; ring
-    rw [hrew, intervalIntegral.integral_sub intervalIntegrable_const (hi_u2.const_mul 4),
-      intervalIntegral.integral_const, intervalIntegral.integral_const_mul, hu2, smul_eq_mul]
-    norm_num
-  have hp2_unit : (∫ t in (0 : ℝ)..1, (16 * t * (1 - t)) ^ 2) = 128 / 15 := by
-    have hrew : (fun t : ℝ ↦ (16 * t * (1 - t)) ^ 2) =
-        fun t : ℝ ↦ (16 - 32 * (2 * t - 1) ^ 2) + 16 * (2 * t - 1) ^ 4 := by
-      ext t; ring
-    rw [hrew,
-      intervalIntegral.integral_add (intervalIntegrable_const.sub (hi_u2.const_mul 32))
-        (hi_u4.const_mul 16),
-      intervalIntegral.integral_sub intervalIntegrable_const (hi_u2.const_mul 32),
+    rw [show (fun t : ℝ ↦ 16 * t * (1 - t)) = fun t : ℝ ↦ 4 - 4 * (2 * t - 1) ^ 2 by ext t; ring,
+      intervalIntegral.integral_sub intervalIntegrable_const ((hi 2).const_mul 4),
       intervalIntegral.integral_const, intervalIntegral.integral_const_mul,
-      intervalIntegral.integral_const_mul, hu2, hu4, smul_eq_mul]
-    norm_num
+      integral_two_mul_sub_one_pow_unit 2 (by decide), smul_eq_mul]; norm_num
+  have hp2_unit : (∫ t in (0 : ℝ)..1, (16 * t * (1 - t)) ^ 2) = 128 / 15 := by
+    rw [show (fun t : ℝ ↦ (16 * t * (1 - t)) ^ 2) =
+        fun t : ℝ ↦ (16 - 32 * (2 * t - 1) ^ 2) + 16 * (2 * t - 1) ^ 4 by ext t; ring,
+      intervalIntegral.integral_add (intervalIntegrable_const.sub ((hi 2).const_mul 32))
+        ((hi 4).const_mul 16),
+      intervalIntegral.integral_sub intervalIntegrable_const ((hi 2).const_mul 32),
+      intervalIntegral.integral_const, intervalIntegral.integral_const_mul,
+      intervalIntegral.integral_const_mul, integral_two_mul_sub_one_pow_unit 2 (by decide),
+      integral_two_mul_sub_one_pow_unit 4 (by decide), smul_eq_mul]; norm_num
   have hp2_half : 2 * (∫ t in (0 : ℝ)..(1 / 2), (16 * t * (1 - t)) ^ 2) = 128 / 15 := by
     rw [← hp_symm.sq.integral_unit_eq_two_mul_half
       ((hpc.pow 2).intervalIntegrable_of_Icc zero_le_one), hp2_unit]
   have hf_int : (∫ t in (0 : ℝ)..1, 5 * (2 * t - 1) ^ 6) = 5 / 7 := by
-    rw [intervalIntegral.integral_const_mul, hu6]
+    rw [intervalIntegral.integral_const_mul, integral_two_mul_sub_one_pow_unit 6 (by decide)]
     norm_num
   have hf_symm_int :
       (∫ t in (0 : ℝ)..1, (5 * (2 * t - 1) ^ 6 + 5 * (2 * (1 - t) - 1) ^ 6)) = 10 / 7 := by
-    have hrew : (fun t : ℝ ↦ 5 * (2 * t - 1) ^ 6 + 5 * (2 * (1 - t) - 1) ^ 6) =
-        fun t : ℝ ↦ 10 * (2 * t - 1) ^ 6 := by ext t; ring
-    rw [hrew, intervalIntegral.integral_const_mul, hu6]
+    rw [show (fun t : ℝ ↦ 5 * (2 * t - 1) ^ 6 + 5 * (2 * (1 - t) - 1) ^ 6) =
+        fun t : ℝ ↦ 10 * (2 * t - 1) ^ 6 by ext t; ring,
+      intervalIntegral.integral_const_mul, integral_two_mul_sub_one_pow_unit 6 (by decide)]
     norm_num
   have hf2_unit :
       (∫ t in (0 : ℝ)..1, (5 * (2 * t - 1) ^ 6 + 5 * (2 * (1 - t) - 1) ^ 6) ^ 2) = 100 / 13 := by
-    have hrew : (fun t : ℝ ↦ (5 * (2 * t - 1) ^ 6 + 5 * (2 * (1 - t) - 1) ^ 6) ^ 2) =
-        fun t : ℝ ↦ 100 * (2 * t - 1) ^ 12 := by ext t; ring
-    rw [hrew, intervalIntegral.integral_const_mul, hu12]
+    rw [show (fun t : ℝ ↦ (5 * (2 * t - 1) ^ 6 + 5 * (2 * (1 - t) - 1) ^ 6) ^ 2) =
+        fun t : ℝ ↦ 100 * (2 * t - 1) ^ 12 by ext t; ring,
+      intervalIntegral.integral_const_mul, integral_two_mul_sub_one_pow_unit 12 (by decide)]
     norm_num
   have hf2_half :
       (∫ t in (0 : ℝ)..(1 / 2), (5 * (2 * t - 1) ^ 6 + 5 * (2 * (1 - t) - 1) ^ 6) ^ 2) =
         50 / 13 := by
-    have hrew : (fun t : ℝ ↦ (5 * (2 * t - 1) ^ 6 + 5 * (2 * (1 - t) - 1) ^ 6) ^ 2) =
-        fun t : ℝ ↦ 100 * (2 * t - 1) ^ 12 := by ext t; ring
-    rw [hrew, intervalIntegral.integral_const_mul,
-      integral_two_mul_sub_one_pow_half 12 (by decide)]
+    rw [show (fun t : ℝ ↦ (5 * (2 * t - 1) ^ 6 + 5 * (2 * (1 - t) - 1) ^ 6) ^ 2) =
+        fun t : ℝ ↦ 100 * (2 * t - 1) ^ 12 by ext t; ring,
+      intervalIntegral.integral_const_mul, integral_two_mul_sub_one_pow_half 12 (by decide)]
     norm_num
   have hpf_int : (∫ t in (0 : ℝ)..1, 16 * t * (1 - t) * (5 * (2 * t - 1) ^ 6)) = 40 / 63 := by
-    have hrew : (fun t : ℝ ↦ 16 * t * (1 - t) * (5 * (2 * t - 1) ^ 6)) =
-        fun t : ℝ ↦ 20 * (2 * t - 1) ^ 6 - 20 * (2 * t - 1) ^ 8 := by ext t; ring
-    rw [hrew, intervalIntegral.integral_sub (hi_u6.const_mul 20) (hi_u8.const_mul 20),
-      intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul, hu6, hu8]
-    norm_num
+    rw [show (fun t : ℝ ↦ 16 * t * (1 - t) * (5 * (2 * t - 1) ^ 6)) =
+        fun t : ℝ ↦ 20 * (2 * t - 1) ^ 6 - 20 * (2 * t - 1) ^ 8 by ext t; ring,
+      intervalIntegral.integral_sub ((hi 6).const_mul 20) ((hi 8).const_mul 20),
+      intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
+      integral_two_mul_sub_one_pow_unit 6 (by decide),
+      integral_two_mul_sub_one_pow_unit 8 (by decide)]; norm_num
   refine ⟨hpc, hp_symm, hp_nonneg, hp_mono, hfc, hf_conv, ?_, ?_⟩
-  · rw [hp_int, hf_int, hpf_int, hp2_half, hf2_half, hf_symm_int]
-    norm_num
-  · rw [hp_int, hf_int, hpf_int, hp2_unit, hf2_unit]
-    norm_num
+  · rw [hp_int, hf_int, hpf_int, hp2_half, hf2_half, hf_symm_int]; norm_num
+  · rw [hp_int, hf_int, hpf_int, hp2_unit, hf2_unit]; norm_num
+
+/-- **Non-vacuity witness for the repaired `min` bounds of Theorem 5.1**: on $[0, 1]$, the
+non-constant pairs $(t, 2t)$ (synchronous) and $(t, -2t)$ (asynchronous) satisfy all hypotheses of
+`synchronous_min_variance_le_chebyshev_of_oscillation_le` and
+`asynchronous_min_variance_le_chebyshev_of_oscillation_le`, with strictly positive variance
+lower bound $\min(\frac{1}{12}, \frac{1}{3}) = \frac{1}{12} \le \frac{1}{6}$. -/
+theorem witness_thm5_1_min_variance_le_chebyshev :
+    let f : ℝ → ℝ := fun t ↦ t
+    let g : ℝ → ℝ := fun t ↦ 2 * t
+    let h : ℝ → ℝ := fun t ↦ -(2 * t)
+    (0 : ℝ) < 1 ∧
+      ContinuousOn f (Icc 0 1) ∧ ContinuousOn g (Icc 0 1) ∧ ContinuousOn h (Icc 0 1) ∧
+      IsSynchronousOn (Icc 0 1) f g ∧ IsAsynchronousOn (Icc 0 1) f h ∧
+      (∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, |f t - f s| ≤ |g t - g s|) ∧
+      (∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, |f t - f s| ≤ |h t - h s|) ∧
+      0 < min ((1 - 0 : ℝ)⁻¹ * (∫ t in (0 : ℝ)..1, f t ^ 2) -
+          ((1 - 0 : ℝ)⁻¹ * ∫ t in (0 : ℝ)..1, f t) ^ 2)
+        ((1 - 0 : ℝ)⁻¹ * (∫ t in (0 : ℝ)..1, g t ^ 2) -
+          ((1 - 0 : ℝ)⁻¹ * ∫ t in (0 : ℝ)..1, g t) ^ 2) ∧
+      min ((1 - 0 : ℝ)⁻¹ * (∫ t in (0 : ℝ)..1, f t ^ 2) -
+          ((1 - 0 : ℝ)⁻¹ * ∫ t in (0 : ℝ)..1, f t) ^ 2)
+        ((1 - 0 : ℝ)⁻¹ * (∫ t in (0 : ℝ)..1, g t ^ 2) -
+          ((1 - 0 : ℝ)⁻¹ * ∫ t in (0 : ℝ)..1, g t) ^ 2) ≤
+        (1 - 0 : ℝ)⁻¹ * (∫ t in (0 : ℝ)..1, f t * g t) -
+          ((1 - 0 : ℝ)⁻¹ * ∫ t in (0 : ℝ)..1, f t) *
+            ((1 - 0 : ℝ)⁻¹ * ∫ t in (0 : ℝ)..1, g t) ∧
+      min ((1 - 0 : ℝ)⁻¹ * (∫ t in (0 : ℝ)..1, f t ^ 2) -
+          ((1 - 0 : ℝ)⁻¹ * ∫ t in (0 : ℝ)..1, f t) ^ 2)
+        ((1 - 0 : ℝ)⁻¹ * (∫ t in (0 : ℝ)..1, h t ^ 2) -
+          ((1 - 0 : ℝ)⁻¹ * ∫ t in (0 : ℝ)..1, h t) ^ 2) ≤
+        ((1 - 0 : ℝ)⁻¹ * ∫ t in (0 : ℝ)..1, f t) *
+            ((1 - 0 : ℝ)⁻¹ * ∫ t in (0 : ℝ)..1, h t) -
+          (1 - 0 : ℝ)⁻¹ * (∫ t in (0 : ℝ)..1, f t * h t) := by
+  dsimp only
+  have hfc : ContinuousOn (fun t : ℝ ↦ t) (Icc 0 1) := by fun_prop
+  have hgc : ContinuousOn (fun t : ℝ ↦ 2 * t) (Icc 0 1) := by fun_prop
+  have hhc : ContinuousOn (fun t : ℝ ↦ -(2 * t)) (Icc 0 1) := by fun_prop
+  have hf_mono : MonotoneOn (fun t : ℝ ↦ t) (Icc 0 1) := monotone_id.monotoneOn _
+  have hg_mono : MonotoneOn (fun t : ℝ ↦ 2 * t) (Icc 0 1) :=
+    (monotone_id.const_mul (by norm_num : (0 : ℝ) ≤ 2)).monotoneOn _
+  have hsync := isSynchronousOn_of_monotoneOn hf_mono hg_mono
+  have hasync := isAsynchronousOn_of_monotoneOn_antitoneOn hf_mono hg_mono.neg
+  have hosc_g : ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, |t - s| ≤ |2 * t - 2 * s| :=
+    fun s _ t _ ↦ by
+      rw [show 2 * t - 2 * s = 2 * (t - s) by ring, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+      linarith [abs_nonneg (t - s)]
+  have hosc_h : ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, |t - s| ≤ |-(2 * t) - -(2 * s)| :=
+    fun s _ t _ ↦ by
+      rw [show -(2 * t) - -(2 * s) = -(2 * (t - s)) by ring, abs_neg, abs_mul,
+        abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+      linarith [abs_nonneg (t - s)]
+  have hpos_var :
+      0 < min ((1 - 0 : ℝ)⁻¹ * (∫ t in (0 : ℝ)..1, t ^ 2) -
+          ((1 - 0 : ℝ)⁻¹ * ∫ t in (0 : ℝ)..1, t) ^ 2)
+        ((1 - 0 : ℝ)⁻¹ * (∫ t in (0 : ℝ)..1, (2 * t) ^ 2) -
+          ((1 - 0 : ℝ)⁻¹ * ∫ t in (0 : ℝ)..1, 2 * t) ^ 2) := by
+    rw [show (fun t : ℝ ↦ (2 * t) ^ 2) = fun t ↦ 4 * t ^ 2 by ext t; ring,
+      intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
+      integral_id, integral_pow]; norm_num
+  exact ⟨zero_lt_one, hfc, hgc, hhc, hsync, hasync, hosc_g, hosc_h, hpos_var,
+    synchronous_min_variance_le_chebyshev_of_oscillation_le zero_lt_one hfc hgc hsync
+      (Or.inl hosc_g),
+    asynchronous_min_variance_le_chebyshev_of_oscillation_le zero_lt_one hfc hhc hasync
+      (Or.inl hosc_h)⟩
+
+/-- **Non-vacuity witness for the repaired `min` bounds of Theorem 5.2**: on $[0, 1]$, the
+non-constant pair $p(t) = t(1 - t)$ and $f(t) = (2t - 1)^2$ satisfies all hypotheses of
+`min_le_reverse_levinSteckin_half_of_oscillation_le` and
+`min_le_reverse_levinSteckin_of_oscillation_le`, with strictly positive variance lower bound
+$\min\left(\frac{1}{180}, \frac{4}{45}\right) = \frac{1}{180} \le \frac{2}{45}$. -/
+theorem witness_thm5_2_min_le_reverse_levinSteckin :
+    let p : ℝ → ℝ := fun t ↦ t * (1 - t)
+    let f : ℝ → ℝ := fun t ↦ (2 * t - 1) ^ 2
+    IsSymmetricOnUnit p ∧ MonotoneOn p (Icc 0 (1 / 2)) ∧ ContinuousOn p (Icc 0 1) ∧
+      (∀ t ∈ Icc (0 : ℝ) 1, 0 ≤ p t) ∧ ConvexOn ℝ (Icc 0 1) f ∧ ContinuousOn f (Icc 0 1) ∧
+      (∀ s ∈ Icc (0 : ℝ) (1 / 2), ∀ t ∈ Icc (0 : ℝ) (1 / 2),
+        |p t - p s| ≤ |(f t + f (1 - t)) / 2 - (f s + f (1 - s)) / 2|) ∧
+      0 < min (2 * (∫ t in (0 : ℝ)..(1 / 2), p t ^ 2) - (∫ t in (0 : ℝ)..1, p t) ^ 2)
+        ((1 / 2 : ℝ) * (∫ t in (0 : ℝ)..(1 / 2), (f t + f (1 - t)) ^ 2) -
+          ((1 / 2 : ℝ) * ∫ t in (0 : ℝ)..1, (f t + f (1 - t))) ^ 2) ∧
+      min (2 * (∫ t in (0 : ℝ)..(1 / 2), p t ^ 2) - (∫ t in (0 : ℝ)..1, p t) ^ 2)
+          ((1 / 2 : ℝ) * (∫ t in (0 : ℝ)..(1 / 2), (f t + f (1 - t)) ^ 2) -
+            ((1 / 2 : ℝ) * ∫ t in (0 : ℝ)..1, (f t + f (1 - t))) ^ 2) ≤
+        (∫ t in (0 : ℝ)..1, p t) * (∫ t in (0 : ℝ)..1, f t) -
+          (∫ t in (0 : ℝ)..1, p t * f t) ∧
+      min ((∫ t in (0 : ℝ)..1, p t ^ 2) - (∫ t in (0 : ℝ)..1, p t) ^ 2)
+          ((1 / 4 : ℝ) * (∫ t in (0 : ℝ)..1, (f t + f (1 - t)) ^ 2) -
+            (∫ t in (0 : ℝ)..1, f t) ^ 2) ≤
+        (∫ t in (0 : ℝ)..1, p t) * (∫ t in (0 : ℝ)..1, f t) -
+          (∫ t in (0 : ℝ)..1, p t * f t) := by
+  dsimp only
+  have hp_symm : IsSymmetricOnUnit (fun t : ℝ ↦ t * (1 - t)) :=
+    isSymmetricOnUnit_iff.mpr fun t _ ↦ by ring
+  have hp_mono : MonotoneOn (fun t : ℝ ↦ t * (1 - t)) (Icc 0 (1 / 2)) := fun x hx y hy hxy ↦ by
+    dsimp only
+    have hdiff : y * (1 - y) - x * (1 - x) = (y - x) * (1 - (x + y)) := by ring
+    nlinarith [hx.1, hx.2, hy.1, hy.2, hxy]
+  have hpc : ContinuousOn (fun t : ℝ ↦ t * (1 - t)) (Icc 0 1) := by fun_prop
+  have hp_nonneg : ∀ t ∈ Icc (0 : ℝ) 1, 0 ≤ t * (1 - t) :=
+    fun t ht ↦ mul_nonneg ht.1 (sub_nonneg.mpr ht.2)
+  have hf_conv : ConvexOn ℝ (Icc 0 1) (fun t : ℝ ↦ (2 * t - 1) ^ 2) :=
+    ((Even.convexOn_pow (by decide : Even 2)).comp_affineMap
+      ⟨fun t : ℝ ↦ 2 * t - 1, (2 : ℝ) • LinearMap.id, fun q v ↦ by
+        simp only [vadd_eq_add, LinearMap.smul_apply, LinearMap.id_apply, smul_eq_mul]
+        ring⟩).subset (subset_univ _) (convex_Icc 0 1)
+  have hfc : ContinuousOn (fun t : ℝ ↦ (2 * t - 1) ^ 2) (Icc 0 1) := by fun_prop
+  have hosc : ∀ s ∈ Icc (0 : ℝ) (1 / 2), ∀ t ∈ Icc (0 : ℝ) (1 / 2), |t * (1 - t) - s * (1 - s)| ≤
+      |((2 * t - 1) ^ 2 + (2 * (1 - t) - 1) ^ 2) / 2 -
+        ((2 * s - 1) ^ 2 + (2 * (1 - s) - 1) ^ 2) / 2| := fun s _ t _ ↦ by
+    rw [show ((2 * t - 1) ^ 2 + (2 * (1 - t) - 1) ^ 2) / 2 -
+          ((2 * s - 1) ^ 2 + (2 * (1 - s) - 1) ^ 2) / 2 =
+        -(4 * (t * (1 - t) - s * (1 - s))) by ring,
+      abs_neg, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 4)]
+    linarith [abs_nonneg (t * (1 - t) - s * (1 - s))]
+  have hpos_var :
+      0 < min (2 * (∫ t in (0 : ℝ)..(1 / 2), (t * (1 - t)) ^ 2) -
+          (∫ t in (0 : ℝ)..1, t * (1 - t)) ^ 2)
+        ((1 / 2 : ℝ) * (∫ t in (0 : ℝ)..(1 / 2),
+            ((2 * t - 1) ^ 2 + (2 * (1 - t) - 1) ^ 2) ^ 2) -
+          ((1 / 2 : ℝ) * ∫ t in (0 : ℝ)..1, ((2 * t - 1) ^ 2 + (2 * (1 - t) - 1) ^ 2)) ^ 2) := by
+    have hi : ∀ n : ℕ, IntervalIntegrable (fun t : ℝ ↦ (2 * t - 1) ^ n) volume 0 1 :=
+      fun _ ↦ Continuous.intervalIntegrable (by fun_prop) 0 1
+    have hp_int : (∫ t in (0 : ℝ)..1, t * (1 - t)) = 1 / 6 := by
+      rw [show (fun t : ℝ ↦ t * (1 - t)) = fun t ↦ (1 - (2 * t - 1) ^ 2) / 4 by ext t; ring,
+        intervalIntegral.integral_div,
+        intervalIntegral.integral_sub intervalIntegrable_const (hi 2),
+        intervalIntegral.integral_const, integral_two_mul_sub_one_pow_unit 2 (by decide),
+        smul_eq_mul]; norm_num
+    have hp2_unit : (∫ t in (0 : ℝ)..1, (t * (1 - t)) ^ 2) = 1 / 30 := by
+      rw [show (fun t : ℝ ↦ (t * (1 - t)) ^ 2) =
+          fun t ↦ (1 - 2 * (2 * t - 1) ^ 2 + (2 * t - 1) ^ 4) / 16 by ext t; ring,
+        intervalIntegral.integral_div,
+        intervalIntegral.integral_add (intervalIntegrable_const.sub ((hi 2).const_mul 2)) (hi 4),
+        intervalIntegral.integral_sub intervalIntegrable_const ((hi 2).const_mul 2),
+        intervalIntegral.integral_const, intervalIntegral.integral_const_mul,
+        integral_two_mul_sub_one_pow_unit 2 (by decide),
+        integral_two_mul_sub_one_pow_unit 4 (by decide), smul_eq_mul]; norm_num
+    have hp2_half : 2 * (∫ t in (0 : ℝ)..(1 / 2), (t * (1 - t)) ^ 2) = 1 / 30 := by
+      rw [← hp_symm.sq.integral_unit_eq_two_mul_half
+        ((hpc.pow 2).intervalIntegrable_of_Icc zero_le_one), hp2_unit]
+    have hf_symm_int :
+        (∫ t in (0 : ℝ)..1, ((2 * t - 1) ^ 2 + (2 * (1 - t) - 1) ^ 2)) = 2 / 3 := by
+      rw [show (fun t : ℝ ↦ (2 * t - 1) ^ 2 + (2 * (1 - t) - 1) ^ 2) =
+          fun t ↦ 2 * (2 * t - 1) ^ 2 by ext t; ring, intervalIntegral.integral_const_mul,
+        integral_two_mul_sub_one_pow_unit 2 (by decide)]; norm_num
+    have hf2_half :
+        (∫ t in (0 : ℝ)..(1 / 2), ((2 * t - 1) ^ 2 + (2 * (1 - t) - 1) ^ 2) ^ 2) = 2 / 5 := by
+      rw [show (fun t : ℝ ↦ ((2 * t - 1) ^ 2 + (2 * (1 - t) - 1) ^ 2) ^ 2) =
+          fun t ↦ 4 * (2 * t - 1) ^ 4 by ext t; ring, intervalIntegral.integral_const_mul,
+        integral_two_mul_sub_one_pow_half 4 (by decide)]; norm_num
+    rw [hp_int, hp2_half, hf2_half, hf_symm_int]; norm_num
+  exact ⟨hp_symm, hp_mono, hpc, hp_nonneg, hf_conv, hfc, hosc, hpos_var,
+    min_le_reverse_levinSteckin_half_of_oscillation_le hp_symm hp_mono hpc hf_conv hfc
+      (Or.inl hosc),
+    min_le_reverse_levinSteckin_of_oscillation_le hp_symm hp_mono hpc hf_conv hfc (Or.inl hosc)⟩
 
 end Papers.arxiv_2102_07335

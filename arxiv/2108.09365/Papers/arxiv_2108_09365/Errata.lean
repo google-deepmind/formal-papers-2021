@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
 Title: L-DQN: An Asynchronous Limited-Memory Distributed Quasi-Newton Method
 Authors: Bugra Can, Saeed Soori, Maryam Mehri Dehnavi, Mert Gürbüzbalaban
-Source: arXiv:2108.09365 (arXiv:2108.09365v1), https://arxiv.org/abs/2108.09365
+Source: arXiv:2108.09365 (arXiv:2108.09365v2), https://arxiv.org/abs/2108.09365
 Copyright: Copyright (c) 2021 the author(s)
 License: Creative Commons Attribution 4.0 International (CC BY 4.0)
 License URL: https://creativecommons.org/licenses/by/4.0/
@@ -25,7 +25,7 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 
 Formal counterexamples and repaired statements for the eight statement discrepancies observed in
 Bugra Can, Saeed Soori, Maryam Mehri Dehnavi, and Mert Gürbüzbalaban, *L-DQN: An Asynchronous
-Limited-Memory Distributed Quasi-Newton Method* (`arXiv:2108.09365v1`).
+Limited-Memory Distributed Quasi-Newton Method* (`arXiv:2108.09365v2`).
 
 ## Main declarations
 
@@ -60,7 +60,7 @@ expansion
 
 ## Source correspondence
 
-Anchored to `arXiv:2108.09365v1`:
+Anchored to `arXiv:2108.09365v2`:
 * `Introduction.tex:24`: `erratum_intro_hessian_difference_counterexample`.
 * `LDQN.tex:29`: `erratum_ldqn_printed_inv_bfgs_counterexample`.
 * `LDQN.tex:94`: `erratum_ldqn_double_delay_example`.
@@ -77,7 +77,7 @@ Anchored to `arXiv:2108.09365v1`:
 
 ## Formalization Notes
 
-All eight discrepancies above are formalized in this module against `arXiv:2108.09365v1`,
+All eight discrepancies above are formalized in this module against `arXiv:2108.09365v2`,
 including the repaired Cauchy–Schwarz inequality
 `Papers.arxiv_2108_09365.repaired_appendix_iterate_ineq`.
 -/
@@ -248,7 +248,7 @@ end Helpers
 /-! ### 1. Hessian-Difference Characterization (`Introduction.tex:24`) -/
 
 /-- Counterexample to the Hessian-difference characterization of `L`-smoothness and
-`μ`-strong convexity (`Introduction.tex:24` in `arXiv:2108.09365v1`): on `EuclideanSpace ℝ (Fin 2)`,
+`μ`-strong convexity (`Introduction.tex:24` in `arXiv:2108.09365v2`): on `EuclideanSpace ℝ (Fin 2)`,
 `f x := (x 0) ^ 2 + (3 / 2 : ℝ) * (x 1) ^ 2` is `C²` and satisfies the gradient inner-product
 bounds with `μ = 1` and `L = 4` (`0 < μ < L`), yet its Hessian is constant `diagonal ![2, 3]`,
 so at `x₀ = EuclideanSpace.single 0 1` and `y₀ = 0`,
@@ -298,7 +298,7 @@ theorem erratum_intro_hessian_difference_counterexample :
 
 /-! ### 2. Printed Inverse BFGS Formula (`LDQN.tex:29`) -/
 
-/-- Counterexample to the printed inverse BFGS update (`LDQN.tex:29` in `arXiv:2108.09365v1`):
+/-- Counterexample to the printed inverse BFGS update (`LDQN.tex:29` in `arXiv:2108.09365v2`):
 using `(1 - ρ • vecMulVec s y)` on both sides of `H` at `H = 1`, `s = ![1, 0]`, `y = ![1, 1]`
 (`0 < y ⬝ᵥ s`) yields a non-symmetric matrix `H⁺` violating the secant equation `H⁺ *ᵥ y = s`,
 whereas `Optimization.bfgsInvUpdate H s y` is positive definite and satisfies the secant
@@ -350,7 +350,7 @@ private lemma lastComm_ex_eq {comm : Fin 1 → ℕ → Prop} {t c : ℕ}
   · exact hub _ (comm_lastComm_of_pos hpos) (lastComm_le comm 0 t)
 
 /-- Arithmetic discrepancy in the communication-delay example (`LDQN.tex:94` in
-`arXiv:2108.09365v1`): for a single worker communicating at `t ∈ {0, 1, 5, 7}`,
+`arXiv:2108.09365v2`): for a single worker communicating at `t ∈ {0, 1, 5, 7}`,
 `delay comm 0 4 = 3`, `delay comm 0 5 = 0`, `delay comm 0 6 = 1`, `delay comm 0 7 = 0`,
 `delay comm 0 8 = 1`, `doubleDelay comm 0 7 = 2`, and `doubleDelay comm 0 8 = 3` hold, whereas
 `doubleDelay comm 0 6 = 5 ≠ 6`. -/
@@ -782,7 +782,7 @@ private lemma alg1MasterSMW_props :
 
 end Alg1Counterexamples
 
-/-- Counterexample showing Algorithm 1 (`LDQN.tex:105, 119–132, 186–194` in `arXiv:2108.09365v1`)
+/-- Counterexample showing Algorithm 1 (`LDQN.tex:105, 119–132, 186–194` in `arXiv:2108.09365v2`)
 can produce a negative curvature scalar `β̃₂` when `γ` is recomputed per step: for
 `Q = diagonal ![1, 5]` (`Q.PosDef`), `s₁ = ![1, 1]`, `y₁ = Q *ᵥ s₁`, `s₂ = ![1, 0]`,
 `y₂ = Q *ᵥ s₂`, all preceding scalars `γ₁, α₁, β̃₁, γ₂, α₂` are strictly positive, yet
@@ -800,7 +800,7 @@ theorem erratum_ldqn_alg1_negative_beta_counterexample :
       alg1S2a ⬝ᵥ q₂ = -1 ∧ alg1S2a ⬝ᵥ q₂ < 0 :=
   alg1Step2a_props
 
-/-- Counterexample showing Algorithm 1 (`LDQN.tex:105, 119–132, 186–194` in `arXiv:2108.09365v1`)
+/-- Counterexample showing Algorithm 1 (`LDQN.tex:105, 119–132, 186–194` in `arXiv:2108.09365v2`)
 can produce a non-positive-semidefinite Hessian matrix even when every scalar `γ₁, α₁, β̃₁, γ₂, α₂,
 β̃₂` is strictly positive: with `Q = diagonal ![1, 100]`, `s₁ = ![1, 1]`, `s₂ = ![8, 1]`, the
 resulting matrix `B₂ = ldqnLBFGSMatrix γ₂ [(y₂, q₂, α₂, β̃₂), (y₁, q₁, α₁, β̃₁)]` has
@@ -820,7 +820,7 @@ theorem erratum_ldqn_alg1_indefinite_counterexample :
   alg1Indef_props
 
 /-- Counterexample to the master Sherman–Morrison–Woodbury inverse maintenance (`LDQN.tex:155–165,
-210–212` in `arXiv:2108.09365v1`) under per-step rescaling of `γ`: for `n = 2` workers (worker `0`
+210–212` in `arXiv:2108.09365v2`) under per-step rescaling of `γ`: for `n = 2` workers (worker `0`
 running Algorithm 1 on `Q = diagonal ![1, 100]` with `s₁ = ![1, 1]`, `s₂ = ![8, 1]`, worker `1`
 fixed at `B₁ = 1`), all step scalars `γ₁, α₁, β̃₁, γ₂, α₂, β̃₂` are strictly positive and
 `B_tot^1` is positive definite, yet the master rank-two SMW matrix `smwInv` fails to invert
@@ -849,7 +849,7 @@ theorem erratum_ldqn_master_smw_mismatch :
 
 /-! ### 5. Iterate Inequality `\eqref{Ineq: Iterate}` (`Appendix.tex:7`) -/
 
-/-- Counterexample showing that `\eqref{Ineq: Iterate}` (`Appendix.tex:7` in `arXiv:2108.09365v1`)
+/-- Counterexample showing that `\eqref{Ineq: Iterate}` (`Appendix.tex:7` in `arXiv:2108.09365v2`)
 is missing a factor of `n`: for `n = 2, d = 2`, `Q = diagonal ![1, 2]`,
 `f i x = (1 / 2) * ⟪x, Matrix.toEuclideanCLM Q x⟫_ℝ`, `xStar = 0`, `B i = Q`, `η = 3 / 4`, and
 `z i = EuclideanSpace.single 0 1`, the true residual norm squared is `1 / 16` whereas the printed
@@ -951,7 +951,7 @@ theorem erratum_appendix_iterate_ineq_counterexample :
   refine ⟨hf_cd, hdet, hmin, hlhs, hrhs, by linarith⟩
 
 /-- Repaired iterate norm-squared inequality for `\eqref{Ineq: Iterate}` (`Appendix.tex:7` in
-`arXiv:2108.09365v1`), restoring the missing factor `n` from Cauchy–Schwarz
+`arXiv:2108.09365v2`), restoring the missing factor `n` from Cauchy–Schwarz
 (`_root_.sq_sum_le_card_mul_sum_sq`). -/
 theorem repaired_appendix_iterate_ineq {n d : ℕ}
     {B : Fin n → Matrix (Fin d) (Fin d) ℝ}
@@ -1007,7 +1007,7 @@ theorem repaired_appendix_iterate_ineq {n d : ℕ}
 /-! ### 6. Loewner-Interval Matrix Convexity Bound (`Appendix.tex:17`) -/
 
 /-- Counterexample to the Loewner-interval supremum bound `\eqref{eq-mat-cvx-bounds}`
-(`Appendix.tex:17` in `arXiv:2108.09365v1`): for `B = diagonal ![1, 100]`, `Γ = (2 • B)⁻¹`,
+(`Appendix.tex:17` in `arXiv:2108.09365v2`): for `B = diagonal ![1, 100]`, `Γ = (2 • B)⁻¹`,
 `L_A = B`, `U_A = 2 • B`, and symmetric `A` with entries `A 0 0 = 3 / 2`, `A 0 1 = A 1 0 = 4`,
 `A 1 1 = 150`, all four matrices are positive definite with `L_A ≤ A ≤ U_A` and
 `L_A * Γ ^ 2 * L_A ≤ U_A * Γ ^ 2 * U_A`, yet `(A * Γ ^ 2 * A) 1 1 = 73 / 16 > 1`, so
@@ -1093,7 +1093,7 @@ theorem erratum_appendix_matrix_convexity_interval_counterexample :
 /-! ### 7. Non-Commuting Product Eigenvalue Bound (`Appendix.tex:27, 32`) -/
 
 /-- Counterexample to the non-commuting product eigenvalue bound `\eqref{ineq-lambda-max}`
-(`Appendix.tex:27, 32` in `arXiv:2108.09365v1`): for `n = 2, d = 2`, `B₁ = diagonal ![1, 100]`,
+(`Appendix.tex:27, 32` in `arXiv:2108.09365v2`): for `n = 2, d = 2`, `B₁ = diagonal ![1, 100]`,
 `B₂ = Matrix.of (fun i j : Fin 2 ↦ if i = j then (50 : ℝ) else 49)`, and `Γ = (B₁ + B₂)⁻¹`, both
 `B₁` and `B₂` satisfy `1 • 1 ≤ Bᵢ ≤ 100 • 1` (hence are positive definite with spectrum in
 `[1, 100]`), yet `(B₁ * Γ ^ 2 * B₁) 1 1 = 50020000 / 27552001 > 1 > (100 / 101) ^ 2`, so
@@ -1161,7 +1161,7 @@ theorem erratum_appendix_lambda_max_counterexample :
 /-! ### 8. Printed Rate Bound (`Appendix.tex:47`) and `t > 0` Boundary (`LDQN.tex:252`) -/
 
 /-- Counterexample to the printed rate bound `\eqref{ineq:rate}` (`Appendix.tex:47` in
-`arXiv:2108.09365v1`): for `n = 2, d = 2`, `Q = diagonal ![1, 10]` (`μ = 1, L = 10, κ = 10`),
+`arXiv:2108.09365v2`): for `n = 2, d = 2`, `Q = diagonal ![1, 10]` (`μ = 1, L = 10, κ = 10`),
 `B i = Q` (`lamD = 1, lamU = 10, κ̃ = 10`), `ε_d = 99 / 100`, `ε_u = 101 / 100`, and `η = 98 / 100`,
 Assumptions 1 and 2, the accuracy condition `\eqref{cond: epsilon_wo_n}`, and the stepsize interval
 `η ∈ ((1 / ε_d) * (1 - 1 / (ε * κ)), 2 / (ε_d + ε_u))` all hold, yet the printed right-hand side
@@ -1263,7 +1263,7 @@ theorem erratum_appendix_rate_bound_counterexample :
     hcd, hgrad, hB_bounds, hassump2, hε_cond, hη_lo, hη_hi, hrhs_eq, by linarith⟩
 
 /-- Counterexample to the `t > 0` boundary in Assumption 2 (`LDQN.tex:252` in
-`arXiv:2108.09365v1`): when `(B i t)⁻¹/² * hessianMatrix (f i) x * (B i t)⁻¹/²` is constrained
+`arXiv:2108.09365v2`): when `(B i t)⁻¹/² * hessianMatrix (f i) x * (B i t)⁻¹/²` is constrained
 only for `t > 0`, `B i 0` remains an arbitrary positive-definite matrix; with `n = 2, d = 2`,
 `f i x = (1 / 2) * (‖x‖ ^ 2 + (x 1) ^ 2)` (`μ = 1, L = 2`), `B i 0 = (1 / 100) • 1`,
 `B i (t + 1) = diagonal ![1, 2]`, `η = 1`, `x₀ = EuclideanSpace.single 0 1`, and `xStar = 0`,

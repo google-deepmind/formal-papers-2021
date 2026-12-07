@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ritajit Majumdar, Dhiraj Madan, Debasmita
    Bhoumik, Dhinakaran Vinayagamurthy, Shesha S. Raghunathan, Susmita Sur-Kolay, "Optimizing Ansatz
-   Design in QAOA for Max-cut", arXiv:2106.02812v1, https://arxiv.org/abs/2106.02812v1. Original
+   Design in QAOA for Max-cut", arXiv:2106.02812v4, https://arxiv.org/abs/2106.02812v4. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -41,7 +41,8 @@ QAOA for Max-cut* (`arXiv:2106.02812`), built directly on `Cslib.Quantum`
   `|⟨ψ | ψ_e⟩|²` (Eq. (16)).
 - `problemHamiltonian`, `mixerHamiltonian`, `edgeCostUnitary`, `costUnitary`,
   `unweightedCostUnitary`, `mixerCircuit`, `qaoaLayer`, `qaoaAnsatz`: Max-Cut QAOA Hamiltonians
-  (Eq. (2)) and depth-`p` ansatz (Eq. (1)).
+  (Eq. (2), using the updated `+(1/2)` sign of `main.tex:84–88` rather than `-(1/2)` of
+  `arXiv:2106.02812v4`; equivalent up to `γ ↦ -γ`) and depth-`p` ansatz (Eq. (1)).
 
 ## Main results
 
@@ -801,7 +802,8 @@ theorem pauliZOn_apply (k : Fin n) (y x : Fin n → Bool) :
       simp [hne]
     · rw [ite_eq_right_iff.mpr (fun hp ↦ absurd hp hoff)]
 
-/-- Edge Hamiltonian `(I - Z_j Z_k) / 2` for an edge `(j, k)` (Eq. (2) of `arXiv:2106.02812`). -/
+/-- Edge Hamiltonian `(I - Z_j Z_k) / 2` for an edge `(j, k)` (Eq. (2) of `main.tex:84–88`;
+`arXiv:2106.02812v4` printed an overall minus sign, equivalent under `γ ↦ -γ`). -/
 noncomputable def edgeHamiltonian (j k : Fin n) : Matrix (Fin n → Bool) (Fin n → Bool) ℂ :=
   ((1 / 2 : ℂ)) • (1 - pauliZOn j * pauliZOn k)
 
@@ -867,7 +869,7 @@ theorem sym2EdgeHamiltonian_mk (j k : Fin n) :
   rfl
 
 /-- Weighted Max-Cut problem Hamiltonian `H_P = (1/2) ∑_{(j,k) ∈ E} w_{jk} (I - Z_j Z_k)`
-(Eq. (2) of `arXiv:2106.02812`). -/
+(Eq. (2) of `main.tex:84–88`; `arXiv:2106.02812v4` printed `-(1/2)`, equivalent under `γ ↦ -γ`). -/
 noncomputable def problemHamiltonian (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
     (w : Sym2 (Fin n) → ℝ) : Matrix (Fin n → Bool) (Fin n → Bool) ℂ :=
   ∑ e ∈ G.edgeFinset, (w e : ℂ) • sym2EdgeHamiltonian e

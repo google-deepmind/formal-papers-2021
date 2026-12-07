@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Primitive Pseudo Orbits on $C_n^+(1, 2)$
 
-Formalizes Section 4.1 of Engelthaler, Hellerman, and Hudgins (`arXiv:2107.13051v1`), counting
+Formalizes Section 4.1 of Engelthaler, Hellerman, and Hudgins (`arXiv:2107.13051v2`), counting
 primitive pseudo orbits of length $0 < l \le n$ on $C_n^+(1, 2)$ ($n > 2$) and proving that they
 have no self-intersections:
 
@@ -46,7 +46,7 @@ All proofs hold under standard Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2107.13051` (`arXiv:2107.13051v1`, Section 4.1, lines 634–698):
+- `arXiv:2107.13051` (`arXiv:2107.13051v2`, Section 4.1, lines 634–698):
   - `\label{thm:primPsOwalksumfirstfamily}` (lines 653–662):
     `firstFamily_primPseudoOrbit_single_orbit_walkSum`.
   - `\label{thm:numPsOfirstfamily}` (lines 638–676):

@@ -27,7 +27,7 @@ projections `\mathbf{T}_k \circ \mathbf{H}_s` and `\mathbf{H}_s \circ \mathbf{T}
 `< \sqrt{2}` bounds and `3 × 2` equality witness), and the `\mu / 2` local optimality
 neighborhood.
 
-## Source correspondence (`main.tex`, `arXiv:2103.02356v1`)
+## Source correspondence (`main.tex`, `arXiv:2103.02356v2`)
 
 - Constraint sets & `\label{eq: problem}`: `frobenius_norm_sq_eq_sum_entries`, `rowZeroCount`,
   `rowSparseSet`, `lowRankSet`, `lowRankRowSparseSet`,

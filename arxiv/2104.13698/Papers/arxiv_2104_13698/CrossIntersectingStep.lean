@@ -19,7 +19,7 @@ public import Papers.arxiv_2104_13698.Defs
 
 This module formalizes the cross-intersecting pigeonhole convergence lemma and Lemma 8 of Section 3
 (`main.tex`, lines 420–535) from Alan Dow and Klaas Pieter Hart, *"$\mathsf{PFA}$ and
-$\omega_1$-free compact spaces"*, `arXiv:2104.13698v2`:
+$\omega_1$-free compact spaces"*, `arXiv:2104.13698v3`:
 
 1. **Cross-intersecting pigeonhole convergence (`main.tex`, lines 517–535)**:
    - Under standard Lean axioms, in a regular $T_1$ space $X$, if $D \subseteq X$ is countable and
@@ -53,7 +53,7 @@ $\omega_1$-free compact spaces"*, `arXiv:2104.13698v2`:
 
 ## Source correspondence
 
-In `main.tex` (`arXiv:2104.13698v2`):
+In `main.tex` (`arXiv:2104.13698v3`):
 
 - Section 3, remarks after Definition 6 and Lemma 8 ultrafilter convergence (lines 316–320 and
   478–480): `isForcedFreeConvUltrafilter_of_isForcedCompact`

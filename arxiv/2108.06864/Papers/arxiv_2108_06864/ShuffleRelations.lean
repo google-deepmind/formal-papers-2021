@@ -51,7 +51,7 @@ permutation straightening relations in $\mathfrak{R}[h + 1]$ under standard Lean
 ## Source correspondence
 
 - Andrew R. Linshaw and Bailin Song, *Standard monomials and invariant theory for arc spaces I:
-  general linear group*, `arXiv:2108.06864v1`:
+  general linear group*, `arXiv:2108.06864v4`:
   - Subsection 2.7 (`lem:fullrelation0`, `eqn: relation4'`, `eqn: relation4`, Remark 2.9; note
     line 378 has a minor index-letter slip writing $v_{i_1}, \dots, v_1, v'_{i_2}, \dots, v'_1$
     for $v_1, \dots, v_{j_1}, v'_1, \dots, v'_{j_2}$ as displayed in (2.4), and `h' ≤ h` and

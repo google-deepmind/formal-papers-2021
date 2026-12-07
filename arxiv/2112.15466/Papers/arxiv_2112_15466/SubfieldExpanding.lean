@@ -21,7 +21,7 @@ import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 This module formalizes Section 4.2 (lines 256–265) and
 the generator-matrix change-of-basis theorem for Section 4.3 (Algorithm 2, Step 7) of Wenshuo Guo
 and Fang-Wei Fu, *Polynomial-Time Key Recovery Attack on the Lau-Tan Cryptosystem Based on
-Gabidulin Codes* (`arXiv:2112.15466v1`), under standard Lean axioms.
+Gabidulin Codes* (`arXiv:2112.15466v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -47,7 +47,7 @@ Gabidulin Codes* (`arXiv:2112.15466v1`), under standard Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2112.15466v1`):
+* `main.tex` (`arXiv:2112.15466v2`):
   - Section 4.2, Subfield Expanding Transform (lines 256–265, Equation (1) `\label{equation5}`
     and Equation (2) `\label{equation6}`).
   - Section 4.3, Algorithm 2 (`\label{algorithm2}`, Step 7, line 343).

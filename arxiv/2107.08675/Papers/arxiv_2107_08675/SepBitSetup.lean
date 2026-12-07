@@ -3,7 +3,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Sahil Gopalkrishna Naik, Edwin Peter Lobo,
    Samrat Sen, Ramkrishna Patra, Mir Alimuddin, Tamal Guha, Some Sankar Bhattacharya, Manik
    Banik, "Composition of multipartite quantum systems: perspective from time-like paradigm",
-   arXiv:2107.08675 (v1), https://arxiv.org/abs/2107.08675. Original paper copyright (c) 2021
+   arXiv:2107.08675 (v2), https://arxiv.org/abs/2107.08675. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -50,7 +50,7 @@ framework on `Matrix.HermFrobenius (Fin 2 × Fin 2)` under standard Lean axioms:
 
 ## Source correspondence
 
-- `Manuscript.tex` (`arXiv:2107.08675v1`):
+- `Manuscript.tex` (`arXiv:2107.08675v2`):
   - Theorem 1 outline (line 227) and Supplemental proof (lines 475–509): $\Omega[12]$,
     $E_1, E_2$, Eq. ``, and discrimination of $\{\omega_{xx}, \omega_{zz}\}$.
   - Supplemental Observation and unitaries $\mathcal{U}$ (lines 511–550):

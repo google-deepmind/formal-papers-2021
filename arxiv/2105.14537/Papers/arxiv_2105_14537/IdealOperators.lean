@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -17,8 +17,8 @@ import Mathlib.Tactic
 /-!
 # Creation, Annihilation, and Number Operators and Planar Operad Structure
 
-Formalization of Section 5.1 (``--``) and Section 5.2
-(``) of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v1`).
+Formalization of Section 5.1 ((5.7)--(5.10)) and Section 5.2
+(Proposition 1) of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v2`).
 
 ## Main declarations
 
@@ -26,13 +26,13 @@ Formalization of Section 5.1 (``--``) and Section 5.2
   `IdealSet.annihilationOp`, `IdealSet.dOp`, `IdealSet.numberOp`, `IdealSet.numberOp_of`:
   degree-graded $\lideal$-sets $\mathcal{C}_m$, mediant insertion $c \cup \{c_i + c_{i+1}\}$,
   creation $d^\star$, annihilation $d$, and diagonalization
-  $N[c] = (m - \#c^{\max}) \cdot [c]$ (``--``).
+  $N[c] = (m - \#c^{\max}) \cdot [c]$ ((5.7)--(5.10)).
 - `PosRatPair.upperChild_act`, `PosRatPair.lowerChild_act`,
   `PosRatPair.mother_act_of_ne_one`, `PosRatPair.treeLE_act`: right $\mathrm{SL}_2(\mathbb{N})$
   equivariance of offsprings, mother, and tree partial order.
 - `IdealSet.edgeMat`, `IdealSet.comp`, `IdealSet.compEdgeEquiv`, `IdealSet.edgeMat_comp`,
   `IdealSet.comp_assoc`, `IdealSet.empty_comp`, `IdealSet.comp_empty`: planar operad
-  composition $c \circ b$, associativity, and unit laws (``), with unit and root
+  composition $c \circ b$, associativity, and unit laws (Proposition 1), with unit and root
   checks cross-referencing `IdealSet.m_empty`, `IdealSet.m_root`, `IdealSet.Phi_empty`, and
   `IdealSet.Phi_root`.
 
@@ -95,7 +95,7 @@ lemma mediant_one_or_mother_mem (c : IdealSet) (i : Fin c.m) :
     split_ifs at hm <;> exact hmem _ _ hm.symm
 
 /-- Subdividing the $i$-th boundary edge $[c_i, c_{i+1}]$ by inserting its mediant
-$c_i + c_{i+1}$ into the $\lideal$-set $c$ (``). -/
+$c_i + c_{i+1}$ into the $\lideal$-set $c$ ((5.7)). -/
 @[expose] def insertMediant (c : IdealSet) (i : Fin c.m) : IdealSet :=
   c.insertMotherClosed (mediant_one_or_mother_mem c i)
 
@@ -175,7 +175,7 @@ theorem vertexList_insertMediant (c : IdealSet) (i : Fin c.m) :
         (·.elim .inl (·.elim (.inr ∘ .inl) fun ⟨v, hv, hvx⟩ ↦ .inr (.inr ⟨v, .inr hv, hvx⟩)))⟩
   exact h1.trans (by rw [← hsplit]; simp [List.mem_append]; tauto)
 
-/-- Maximal leaves of $c \cup \{w\}$ where $w = c_i + c_{i+1}$ (``--``):
+/-- Maximal leaves of $c \cup \{w\}$ where $w = c_i + c_{i+1}$ ((5.7)--(5.8)):
 $w$ becomes maximal, while $w.\mathrm{mother}$ ceases to be maximal if it was in $c^{\max}$. -/
 theorem maxSet_insertMediant (c : IdealSet) (i : Fin c.m) :
     (c.insertMediant i).maxSet =
@@ -207,11 +207,11 @@ theorem maxSet_insertMediant (c : IdealSet) (i : Fin c.m) :
         · exact hlo hc
 
 /-- Degree-$m$ $\lideal$-sets $\mathcal{C}_m = \{c \in \mathcal{C} \mid c.m = m\}$
-(``, ``). -/
+((4.4), (5.7)). -/
 abbrev IdealDeg (m : ℕ) : Type := {c : IdealSet // c.m = m}
 
 /-- Creation operator $d^\star : \mathbb{Z}\mathcal{C}_m \to \mathbb{Z}\mathcal{C}_{m+1}$,
-sending $[c] \mapsto \sum_{i=1}^m [c \cup \{c_i + c_{i-1}\}]$ (``). -/
+sending $[c] \mapsto \sum_{i=1}^m [c \cup \{c_i + c_{i-1}\}]$ ((5.7)). -/
 @[expose] def creationOp (m : ℕ) :
     FreeAbelianGroup (IdealDeg m) →+ FreeAbelianGroup (IdealDeg (m + 1)) :=
   FreeAbelianGroup.lift fun c ↦
@@ -229,7 +229,7 @@ theorem creationOp_of_fin (m : ℕ) (c : IdealDeg m) :
   rw [creationOp_of]; exact (Equiv.sum_comp (finCongr c.2.symm) _).symm
 
 /-- Annihilation operator $d : \mathbb{Z}\mathcal{C}_{m+1} \to \mathbb{Z}\mathcal{C}_m$,
-sending $[c] \mapsto \sum_{v \in c^{\max}} [c \setminus \{v\}]$ (``). -/
+sending $[c] \mapsto \sum_{v \in c^{\max}} [c \setminus \{v\}]$ ((5.8)). -/
 @[expose] noncomputable def annihilationOp (m : ℕ) :
     FreeAbelianGroup (IdealDeg (m + 1)) →+ FreeAbelianGroup (IdealDeg m) :=
   FreeAbelianGroup.lift fun c ↦
@@ -243,7 +243,7 @@ sending $[c] \mapsto \sum_{v \in c^{\max}} [c \setminus \{v\}]$ (``). -/
   FreeAbelianGroup.lift_apply_of _ c
 
 /-- Degree-indexed annihilation operator $d : \mathbb{Z}\mathcal{C}_m \to
-\mathbb{Z}\mathcal{C}_{m-1}$ (``). -/
+\mathbb{Z}\mathcal{C}_{m-1}$ ((5.8)). -/
 @[expose] noncomputable def dOp (m : ℕ) :
     FreeAbelianGroup (IdealDeg m) →+ FreeAbelianGroup (IdealDeg (m - 1)) :=
   FreeAbelianGroup.lift fun c ↦
@@ -262,7 +262,7 @@ theorem annihilationOp_zero : annihilationOp 0 = 0 := by
   rw [annihilationOp_of]; exact Finset.sum_eq_zero fun v _ ↦ False.elim (by simpa [hc] using v.2)
 
 /-- Number operator $N = d \circ d^\star - d^\star \circ d$ on $\mathbb{Z}\mathcal{C}_{m+1}$
-(``). -/
+((5.9)). -/
 @[expose] noncomputable def numberOp (m : ℕ) :
     FreeAbelianGroup (IdealDeg (m + 1)) →+ FreeAbelianGroup (IdealDeg (m + 1)) :=
   (annihilationOp (m + 1)).comp (creationOp (m + 1)) -
@@ -511,7 +511,7 @@ private lemma numberOp_of_nonempty (m : ℕ) (c : IdealDeg (m + 1)) (hc : c.1.ca
   rw [numberOp, AddMonoidHom.sub_apply, AddMonoidHom.comp_apply, AddMonoidHom.comp_apply, hA, hB,
     add_sub_add_right_eq_sub, ← sub_smul]
 
-/-- Diagonalization of the number operator (``): for every $c \in \mathcal{C}_{m+1}$,
+/-- Diagonalization of the number operator ((5.10)): for every $c \in \mathcal{C}_{m+1}$,
 $N[c] = ((m + 1) - \#c^{\max}) \cdot [c]$. -/
 theorem numberOp_of (m : ℕ) (c : IdealDeg (m + 1)) :
     numberOp m (FreeAbelianGroup.of c) =
@@ -523,7 +523,7 @@ theorem numberOp_of (m : ℕ) (c : IdealDeg (m + 1)) :
   · exact numberOp_of_nonempty m c hc
 
 /-- Diagonal action of `numberOp m` on arbitrary combinations in $\mathbb{Z}\mathcal{C}_{m+1}$
-(``). -/
+((5.10)). -/
 theorem numberOp_apply (m : ℕ) (x : FreeAbelianGroup (IdealDeg (m + 1))) :
     numberOp m x = FreeAbelianGroup.lift (fun c : IdealDeg (m + 1) ↦
       (((m + 1 : ℕ) : ℤ) - (c.1.maxSet.card : ℤ)) • FreeAbelianGroup.of c) x :=
@@ -568,7 +568,7 @@ end PosRatPair
 namespace IdealSet
 
 /-- Unimodular matrix $g_i = \begin{pmatrix} c_i \\ c_{i+1} \end{pmatrix} \in
-\mathrm{SL}_2(\mathbb{N})$ attached to the $i$-th boundary edge of $c$ (``). -/
+\mathrm{SL}_2(\mathbb{N})$ attached to the $i$-th boundary edge of $c$ (Proposition 1). -/
 @[expose] def edgeMat (c : IdealSet) (i : Fin c.m) : SL2Nat :=
   sl2NatEquivFareyEdge.symm (c.boundaryEdge i)
 
@@ -616,7 +616,7 @@ private lemma treeLE_act_closed (c : IdealSet) (i : Fin c.m) (b : IdealSet) {u w
   exact (haux k u hu).symm
 
 /-- Planar operad composition $c \circ b \in \mathcal{C}$ of $c \in \mathcal{C}_m$ with
-$b : \mathrm{Fin}\,c.m \to \mathcal{C}$ (``), replacing each boundary edge
+$b : \mathrm{Fin}\,c.m \to \mathcal{C}$ (Proposition 1), replacing each boundary edge
 $[c_i, c_{i+1}]$ by the $\mathrm{SL}_2(\mathbb{N})$-shifted path of $b(i)$. -/
 @[expose] noncomputable def comp (c : IdealSet) (b : Fin c.m → IdealSet) : IdealSet where
   carrier := c.carrier ∪ Finset.univ.biUnion fun i ↦ (b i).carrier.image (·.act (c.edgeMat i))
@@ -660,7 +660,7 @@ theorem disjoint_comp_pieces (c : IdealSet) (b : Fin c.m → IdealSet) :
     · exact (h1R.trans_le (c.strictMono_vertex.monotone (Fin.mk_le_mk.mpr hlt))).not_gt h2L
     · exact (h2R.trans_le (c.strictMono_vertex.monotone (Fin.mk_le_mk.mpr hgt))).not_gt h1L
 
-/-- Degree additivity $(c \circ b).m = \sum_{i=1}^m b(i).m$ (``). -/
+/-- Degree additivity $(c \circ b).m = \sum_{i=1}^m b(i).m$ (Proposition 1). -/
 @[simp] theorem m_comp (c : IdealSet) (b : Fin c.m → IdealSet) :
     (c.comp b).m = ∑ i : Fin c.m, (b i).m := by
   obtain ⟨hdisj, hpair⟩ := disjoint_comp_pieces c b
@@ -694,7 +694,7 @@ private lemma sortedLT_flatMap_of_lt {n : ℕ} (seg : Fin n → List FareyVertex
   exact aux (List.finRange n) (List.sortedLT_finRange n) (fun i _ ↦ hseg i)
 
 /-- Boundary vertex list of $c \circ b$ concatenates the shifted boundary tails of $b(i)$
-(``). -/
+(Proposition 1). -/
 theorem vertexList_comp (c : IdealSet) (b : Fin c.m → IdealSet) :
     (c.comp b).vertexList =
       FareyVertex.zero ::
@@ -748,7 +748,7 @@ theorem vertexList_comp (c : IdealSet) (b : Fin c.m → IdealSet) :
       · exact .inr (.inr ⟨v, .inl hv, hveq⟩)
 
 /-- Canonical edge-index bijection $(\Sigma_{i : \mathrm{Fin}\,c.m} \mathrm{Fin}\,b(i).m) \simeq
-\mathrm{Fin}\,(c \circ b).m$ (``). -/
+\mathrm{Fin}\,(c \circ b).m$ (Proposition 1). -/
 @[expose] noncomputable def compEdgeEquiv (c : IdealSet) (b : Fin c.m → IdealSet) :
     (Σ i : Fin c.m, Fin (b i).m) ≃ Fin (c.comp b).m :=
   finSigmaFinEquiv.trans (finCongr (c.m_comp b).symm)
@@ -794,7 +794,7 @@ private lemma getElem_flatMap_finRange {α : Type*} :
       exact hget.trans (getElem_flatMap_finRange n (fun a ↦ seg a.succ) (fun a ↦ len a.succ)
         (fun j ↦ hlen j.succ) ⟨iv', by omega⟩ t ht hsub)
 
-/-- Edge matrix composition formula (``):
+/-- Edge matrix composition formula (Proposition 1):
 $(c \circ b).\mathrm{edgeMat}(i, j) = b(i).\mathrm{edgeMat}(j) \cdot c.\mathrm{edgeMat}(i)$. -/
 theorem edgeMat_comp (c : IdealSet) (b : Fin c.m → IdealSet) (i : Fin c.m) (j : Fin (b i).m) :
     (c.comp b).edgeMat (c.compEdgeEquiv b ⟨i, j⟩) = (b i).edgeMat j * c.edgeMat i := by
@@ -864,7 +864,7 @@ theorem edgeMat_comp (c : IdealSet) (b : Fin c.m → IdealSet) (i : Fin c.m) (j 
       ← sl2NatEquivFareyEdge_edgeMat (b i) j, ← FareyVertex.infty_act, ← FareyVertex.act_mul,
       FareyVertex.infty_act]
 
-/-- Operad associativity $(c \circ b) \circ a = c \circ (b \circ a)$ (``). -/
+/-- Operad associativity $(c \circ b) \circ a = c \circ (b \circ a)$ (Proposition 1). -/
 theorem comp_assoc (c : IdealSet) (b : Fin c.m → IdealSet) (a : Fin (c.comp b).m → IdealSet) :
     (c.comp b).comp a = c.comp fun i ↦ (b i).comp fun j ↦ a (c.compEdgeEquiv b ⟨i, j⟩) := by
   ext v; simp only [mem_carrier, mem_comp_iff]
@@ -880,7 +880,7 @@ theorem comp_assoc (c : IdealSet) (b : Fin c.m → IdealSet) (a : Fin (c.comp b)
     · exact .inl (.inr ⟨i, w, hwb, rfl⟩)
     · refine .inr ⟨c.compEdgeEquiv b ⟨i, j⟩, u, huj, ?_⟩; rw [edgeMat_comp, PosRatPair.act_mul]
 
-/-- Left operad unit law $\emptyset \circ b = b_0$ (``). -/
+/-- Left operad unit law $\emptyset \circ b = b_0$ (Proposition 1). -/
 theorem empty_comp (b : Fin empty.m → IdealSet) : empty.comp b = b ⟨0, empty.one_le_m⟩ := by
   ext v; simp only [mem_carrier, mem_comp_iff, notMem_empty, false_or]
   constructor
@@ -890,7 +890,7 @@ theorem empty_comp (b : Fin empty.m → IdealSet) : empty.comp b = b ⟨0, empty
     subst hi; rw [edgeMat_empty, PosRatPair.act_one]; exact hu
   · intro hv; exact ⟨⟨0, empty.one_le_m⟩, v, hv, by rw [edgeMat_empty, PosRatPair.act_one]⟩
 
-/-- Right operad unit law $c \circ \{\emptyset\}^m = c$ (``). -/
+/-- Right operad unit law $c \circ \{\emptyset\}^m = c$ (Proposition 1). -/
 @[simp] theorem comp_empty (c : IdealSet) : c.comp (fun _ ↦ empty) = c := by ext v; simp
 
 /-! ### Part 3: Unit $\emptyset$ and Root $\{\underline{1}\}$ Sanity Properties -/

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Davood Bakhshesh, Michael A. Henning,
-   Dinabandhu Pradhan, "On the coalition number of trees", arXiv:2111.08945 (v1),
+   Dinabandhu Pradhan, "On the coalition number of trees", arXiv:2111.08945 (v3),
    https://arxiv.org/abs/2111.08945. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Tactic.FinCases
 # Coalition Graphs Defined by Paths and Absence of Universal Coalition Paths
 
 Formalizes the main classification, empirical partition witnesses, discrepancy counterexamples,
-exact counting formula, and non-universality theorem of Section 4 of `arXiv:2111.08945v1` under
+exact counting formula, and non-universality theorem of Section 4 of `arXiv:2111.08945v3` under
 standard Lean axioms:
 
 1. **Equivalence of $\mathrm{CP}$-graphs and $\mathcal{F}$ (`isCPGraph_iff_isCPGraphFamily`)**:

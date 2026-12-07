@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: John Irving, Amarpreet Rattan,
    "$k$-Factorizations of the full cycle and generalized Mahonian statistics on $k$-forests",
-   arXiv:2110.13906 (v1), https://arxiv.org/abs/2110.13906, DOI:
+   arXiv:2110.13906 (v2), https://arxiv.org/abs/2110.13906, DOI:
    https://doi.org/10.1016/j.aam.2023.102566. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -34,7 +34,7 @@ All results are proved under standard Lean axioms.
 
 ## Source correspondence
 
-* `kparking.tex` (`arXiv:2110.13906v1`), Section 2.1: canonical planar embedding `\mathcal{E}_n
+* `kparking.tex` (`arXiv:2110.13906v2`), Section 2.1: canonical planar embedding `\mathcal{E}_n
   \to \mathcal{A}_n`.
 
 ## Formalization notes

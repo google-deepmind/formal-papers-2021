@@ -10,9 +10,12 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2101_09906.PrimePoolConstruction
-public import Papers.arxiv_2101_09906.GroupSubproduct
+public import Papers.arxiv_2101_09906.ShiftedPrimes
 public import PaperLib.NumberTheory.CarmichaelNumber.QuadraticResiduePillar
+
+import Papers.arxiv_2101_09906.CutoffAndSieve
+import Papers.arxiv_2101_09906.GroupSubproduct
+import Papers.arxiv_2101_09906.PrimePoolConstruction
 
 /-!
 # Carmichael Numbers in Coprime Residue Classes (`arXiv:2101.09906v1`, Main Theorem)
@@ -191,11 +194,11 @@ comparison holds for every punctured subset $\mathcal{Q} \subseteq \mathcal{Q}_0
 at most one prime. -/
 theorem pomeranceScaleX_cutoff_standing_hypotheses_inhabited :
     (2 : ℕ) ≤ 4 ∧ (83 / 200 : ℝ) ∈ Set.Ioo (5 / 17 : ℝ) (5 / 12) ∧
-      ∃ y : ℝ, Real.exp 4 ≤ y ∧ (shiftedPrimesQ0 4 y).Nonempty ∧
+      (∃ y : ℝ, Real.exp 4 ≤ y ∧ (shiftedPrimesQ0 4 y).Nonempty ∧
         let L := ∏ q ∈ shiftedPrimesQ0 4 y, q
         3 ≤ L ∧ ∀ d : ℕ, d ∣ L →
           (d : ℝ) * (pomeranceScaleX 4 (83 / 200) y) ^ (1 - (83 / 200 : ℝ)) <
-            ((4 : ℕ) * L : ℝ) * (pomeranceScaleX 4 (83 / 200) y) ^ (1 - (83 / 200 : ℝ)) := by
+            ((4 : ℕ) * L : ℝ) * (pomeranceScaleX 4 (83 / 200) y) ^ (1 - (83 / 200 : ℝ))) := by
   have hM : (2 : ℕ) ≤ 4 := by omega
   have hB : (83 / 200 : ℝ) ∈ Set.Ioo (5 / 17 : ℝ) (5 / 12) := ⟨by norm_num, by norm_num⟩
   obtain ⟨y₀, hy₀, hobs⟩ := pomeranceScaleX_cutoff_obstruction hM 1 hB

@@ -65,7 +65,7 @@ lemmas, formalized in Lean under standard Lean axioms.
 
 ## Source correspondence
 
-From `arxiv.tex` (`arXiv:2104.02596v1`), Sections 2.2–2.3, 3.1,
+From `arxiv.tex` (`arXiv:2104.02596v5`), Sections 2.2–2.3, 3.1,
 4.1, and 4.2:
 
 * Section 2.2, equations–, and Section 3.1, equations–: `AccGTIterate`, `tvAccGTInit`,

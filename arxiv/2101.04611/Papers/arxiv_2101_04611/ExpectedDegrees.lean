@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tiandong Wang, Panpan Zhang, "Directed
    Hybrid Random Networks Mixing Preferential Attachment with Uniform Attachment Mechanisms",
-   arXiv:2101.04611 (v1), https://arxiv.org/abs/2101.04611. Public domain dedication under CC0
+   arXiv:2101.04611 (v2), https://arxiv.org/abs/2101.04611. Public domain dedication under CC0
    1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -60,7 +60,7 @@ of Wang and Zhang) under standard Lean axioms.
 * Section 3 (`\label{Sec:degdist}`),
   Equations `\eqref{eq:indegconddist}`–`\eqref{eq:outdegconddist}`,
   and Section 3.1 (`\label{thm:focus}`) in `HRN-arxiv.tex`
-  (`arXiv:2101.04611v1`).
+  (`arXiv:2101.04611v2`).
 * Appendix A (`\label{sec:appthm1}`), Equation `\eqref{eq:indegcondexp}` and shifted-degree
   recurrence, proved here via the deterministic-time shifted indicator observable
   `shiftedInDegInd` to obtain a uniform bound across all $i \ge 1$ without random time-shift

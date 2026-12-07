@@ -70,7 +70,7 @@ This module establishes Proposition 2.3 and the three main results of `arXiv:210
 
 ## Source correspondence
 
-Read against `SAF13.tex` (`arXiv:2105.08129v1`):
+Read against `SAF13.tex` (`arXiv:2105.08129v2`):
 * §2 lines 493–563 (Proposition 2.3):
   `measurableSet_badSetAtScaleCoord`, `measurableSet_exceptionalSetHCoord`,
   `measurableSet_exceptionalSetH`, `volume_exceptionalSetHCoord_eq_zero`,

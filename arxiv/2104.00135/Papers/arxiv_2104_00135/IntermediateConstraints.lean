@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Amie Albrecht, Phil Howlett, Peter Pudney
    (compiled TeX header order: Phil Howlett, Peter Pudney, Amie Albrecht), "Optimal driving
    strategies for a fleet of trains on level track with prescribed intermediate signal times and
-   safe separation", arXiv:2104.00135v2, https://arxiv.org/abs/2104.00135.
+   safe separation", arXiv:2104.00135v4, https://arxiv.org/abs/2104.00135.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Two-Section Intermediate-Time Lagrangians, Stationarity, and Class 385 Witnesses
 
 This module formalizes the Lagrangian optimality conditions for two-section train journeys on level
-track subject to an intermediate signal-time constraint without stopping from `arXiv:2104.00135v2`,
+track subject to an intermediate signal-time constraint without stopping from `arXiv:2104.00135v4`,
 covering both the two-speedhold strategy and the rapid-transit final-section strategy without a
 second speedhold, together with concrete feasibility and stationarity witnesses on `class385Train`
 in Lean under standard Lean axioms.
@@ -59,8 +59,8 @@ in Lean under standard Lean axioms.
 
 ## Source correspondence
 
-* `arXiv:2104.00135v2` (`tsft_arxiv_20220211.tex`):
-  * `` (``–``, lines 1328–1411):
+* `arXiv:2104.00135v4` (`tsft_arxiv_20220616.tex`):
+  * Appendix A.1, Eqs. (57)–(61) (lines 1328–1411):
     `case1Hold1`, `case1Hold2`, `case1Time1`, `case1Time2`, `case1Cost`, `case1Lagrangian`,
     `hasDerivWithinAt_case1Lagrangian_u₁`, `hasDerivAt_case1Lagrangian_u₁`,
     `hasDerivAt_case1Lagrangian_u₂`, `hasDerivAt_case1Lagrangian_v₁`,
@@ -70,13 +70,13 @@ in Lean under standard Lean axioms.
     `hasDerivAt_case2Lagrangian_u₂`, `hasDerivAt_case2Lagrangian_v₁`,
     `hasDerivAt_case2Lagrangian_v₂`, `deriv_case2Lagrangian_v₂_ne_unscaled_class385Train`,
     `case2Lagrangian_stationary_within_iff`, `case2Lagrangian_stationary_iff`.
-  * `` (lines 854–879):
+  * §10, Case Study 3 (lines 854–879):
     `class385Train_brakingSpeed_lt_rapidBrake`, `class385Train_case1_witness`,
     `class385Train_case2_witness`.
 
 ## Formalization Notes
 
-* In `` Case 2 (line 1403 of `arXiv:2104.00135v2`, `tsft_arxiv_20220211.tex`), the
+* In Appendix A.1, Case 2 (line 1403 of `arXiv:2104.00135v4`, `tsft_arxiv_20220616.tex`), the
   displayed partial derivative
   $\partial \mathcal{J} / \partial V_2 = [\varphi(V_2) - \lambda V_2 + \mu_2] H(V_2) /
   (H(V_2) - r(V_2))$ omits the denominator factor $r(V_2)$ arising from
@@ -86,39 +86,39 @@ in Lean under standard Lean axioms.
   $\varphi(V_2) - \lambda V_2 + \mu_2 = 0$ on line 1405 is unaffected.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2104_00135
 
 private lemma accelTimeIntegrand_def (M : TrainPerformance) (v : ℝ) :
-    accelTimeIntegrand M v = 1 / (M.tractionBound v - M.resistance v) := rfl
+    accelTimeIntegrand M v = 1 / (M.tractionBound v - M.resistance v) := by rfl
 
 private lemma accelDistIntegrand_def (M : TrainPerformance) (v : ℝ) :
-    accelDistIntegrand M v = v / (M.tractionBound v - M.resistance v) := rfl
+    accelDistIntegrand M v = v / (M.tractionBound v - M.resistance v) := by rfl
 
 private lemma accelCostIntegrand_def (M : TrainPerformance) (v : ℝ) :
-    accelCostIntegrand M v = v * M.tractionBound v / (M.tractionBound v - M.resistance v) := rfl
+    accelCostIntegrand M v = v * M.tractionBound v / (M.tractionBound v - M.resistance v) := by rfl
 
 private lemma coastTimeIntegrand_def (R : TrainResistance) (v : ℝ) :
-    coastTimeIntegrand R v = 1 / R.resistance v := rfl
+    coastTimeIntegrand R v = 1 / R.resistance v := by rfl
 
 private lemma coastDistIntegrand_def (R : TrainResistance) (v : ℝ) :
-    coastDistIntegrand R v = v / R.resistance v := rfl
+    coastDistIntegrand R v = v / R.resistance v := by rfl
 
 private lemma brakeTimeIntegrand_def (M : TrainPerformance) (v : ℝ) :
-    brakeTimeIntegrand M v = 1 / (M.brakingBound v + M.resistance v) := rfl
+    brakeTimeIntegrand M v = 1 / (M.brakingBound v + M.resistance v) := by rfl
 
 private lemma brakeDistIntegrand_def (M : TrainPerformance) (v : ℝ) :
-    brakeDistIntegrand M v = v / (M.brakingBound v + M.resistance v) := rfl
+    brakeDistIntegrand M v = v / (M.brakingBound v + M.resistance v) := by rfl
 
 private lemma class385Train_resistance_eq (v : ℝ) :
-    class385Train.resistance v = 12 / 100 + 1 / 10000 * v + 4 / 100000 * v ^ 2 := rfl
+    class385Train.resistance v = 12 / 100 + 1 / 10000 * v + 4 / 100000 * v ^ 2 := by rfl
 
 private lemma class385Train_tractionBound_eq (v : ℝ) :
-    class385Train.tractionBound v = powerLimitedBound (84 / 100) (91 / 10) v := rfl
+    class385Train.tractionBound v = powerLimitedBound (84 / 100) (91 / 10) v := by rfl
 
 private lemma class385Train_brakingBound_eq (v : ℝ) :
-    class385Train.brakingBound v = powerLimitedBound 1 (1083 / 100) v := rfl
+    class385Train.brakingBound v = powerLimitedBound 1 (1083 / 100) v := by rfl
 
 private lemma class385Train_psi_eq (v : ℝ) :
     class385Train.psi v = v ^ 2 * (1 / 10000 + 2 * (4 / 100000) * v) :=
@@ -187,7 +187,7 @@ noncomputable def case1Hold1 (M : TrainPerformance) (x₀ x₁ u₁ : ℝ) : ℝ
 
 /-- Unfolding lemma for `case1Hold1`. -/
 theorem case1Hold1_def (M : TrainPerformance) (x₀ x₁ u₁ : ℝ) :
-    case1Hold1 M x₀ x₁ u₁ = x₁ - x₀ - ∫ v in 0..u₁, accelDistIntegrand M v := rfl
+    case1Hold1 M x₀ x₁ u₁ = x₁ - x₀ - ∫ v in 0..u₁, accelDistIntegrand M v := by rfl
 
 /-- Speedhold length $\xi_2(U_1, U_2, V_2)$ on the second track section $[x_1, x_2]$ for a
 two-section strategy accelerating from $U_1$ to $V_2$, coasting to $U_2$, and braking to rest. -/
@@ -201,7 +201,7 @@ theorem case1Hold2_def (M : TrainPerformance) (x₁ x₂ u₁ u₂ v₂ : ℝ) :
     case1Hold2 M x₁ x₂ u₁ u₂ v₂ =
       x₂ - x₁ - (∫ v in u₁..v₂, accelDistIntegrand M v) -
         (∫ v in u₂..v₂, coastDistIntegrand M.toTrainResistance v) -
-        (∫ v in 0..u₂, brakeDistIntegrand M v) := rfl
+        (∫ v in 0..u₂, brakeDistIntegrand M v) := by rfl
 
 /-- First-section traversal time $\tau_1(U_1, V_1)$ with initial acceleration to $U_1$ and
 speedhold at $V_1$. -/
@@ -211,7 +211,7 @@ noncomputable def case1Time1 (M : TrainPerformance) (x₀ x₁ u₁ v₁ : ℝ) 
 /-- Unfolding lemma for `case1Time1`. -/
 theorem case1Time1_def (M : TrainPerformance) (x₀ x₁ u₁ v₁ : ℝ) :
     case1Time1 M x₀ x₁ u₁ v₁ =
-      (∫ v in 0..u₁, accelTimeIntegrand M v) + case1Hold1 M x₀ x₁ u₁ / v₁ := rfl
+      (∫ v in 0..u₁, accelTimeIntegrand M v) + case1Hold1 M x₀ x₁ u₁ / v₁ := by rfl
 
 /-- Second-section traversal time $\tau_2(U_1, U_2, V_2)$ with a speedhold phase at $V_2$. -/
 noncomputable def case1Time2 (M : TrainPerformance) (x₁ x₂ u₁ u₂ v₂ : ℝ) : ℝ :=
@@ -226,7 +226,7 @@ theorem case1Time2_def (M : TrainPerformance) (x₁ x₂ u₁ u₂ v₂ : ℝ) :
       (∫ v in u₁..v₂, accelTimeIntegrand M v) +
         (∫ v in u₂..v₂, coastTimeIntegrand M.toTrainResistance v) +
         (∫ v in 0..u₂, brakeTimeIntegrand M v) +
-        case1Hold2 M x₁ x₂ u₁ u₂ v₂ / v₂ := rfl
+        case1Hold2 M x₁ x₂ u₁ u₂ v₂ / v₂ := by rfl
 
 /-- Total tractive energy cost of the two-speedhold intermediate-time strategy. -/
 noncomputable def case1Cost (M : TrainPerformance) (x₀ x₁ x₂ u₁ u₂ v₁ v₂ : ℝ) : ℝ :=
@@ -239,7 +239,7 @@ theorem case1Cost_def (M : TrainPerformance) (x₀ x₁ x₂ u₁ u₂ v₁ v₂
     case1Cost M x₀ x₁ x₂ u₁ u₂ v₁ v₂ =
       (∫ v in 0..v₂, accelCostIntegrand M v) +
         M.resistance v₁ * case1Hold1 M x₀ x₁ u₁ +
-        M.resistance v₂ * case1Hold2 M x₁ x₂ u₁ u₂ v₂ := rfl
+        M.resistance v₂ * case1Hold2 M x₁ x₂ u₁ u₂ v₂ := by rfl
 
 /-- Lagrangian for the two-speedhold intermediate-time problem with multipliers $\mu_1, \mu_2$. -/
 noncomputable def case1Lagrangian (M : TrainPerformance)
@@ -254,7 +254,7 @@ theorem case1Lagrangian_def (M : TrainPerformance)
     case1Lagrangian M x₀ x₁ x₂ h₁ h₂ μ₁ μ₂ u₁ u₂ v₁ v₂ =
       case1Cost M x₀ x₁ x₂ u₁ u₂ v₁ v₂ +
         μ₁ * (case1Time1 M x₀ x₁ u₁ v₁ - h₁) +
-        μ₂ * (case1Time2 M x₁ x₂ u₁ u₂ v₂ - h₂ + h₁) := rfl
+        μ₂ * (case1Time2 M x₁ x₂ u₁ u₂ v₂ - h₂ + h₁) := by rfl
 
 /-- Right-sided partial derivative of `case1Lagrangian` with respect to $u_1$ on $[0, \infty)$ for
 $0 \le u_1 < V_{\sup}$, $0 < v_1$, and $0 < v_2 < V_{\sup}$. -/
@@ -505,7 +505,8 @@ theorem case1Lagrangian_stationary_within_iff (M : TrainPerformance)
           field_simp [hv₂.ne'] at h2
           linear_combination h2 - u₂ * hphi
         exact (mul_eq_zero.mp h').resolve_left hv₂.ne'
-      rw [TrainResistance.brakingSpeed_def, eq_div_iff (M.phiDeriv_pos hv₂).ne']
+      rw [TrainResistance.brakingSpeed_of_pos M.toTrainResistance hv₂,
+        eq_div_iff (M.phiDeriv_pos hv₂).ne']
       linarith
     have hu₁_eq : u₁ = M.switchingSpeed v₁ v₂ := by
       have hphi₁ := M.phi_add_psi hv₁.le
@@ -580,7 +581,7 @@ theorem case2Time2_def (M : TrainPerformance) (u₁ u₂ v₂ : ℝ) :
     case2Time2 M u₁ u₂ v₂ =
       (∫ v in u₁..v₂, accelTimeIntegrand M v) +
         (∫ v in u₂..v₂, coastTimeIntegrand M.toTrainResistance v) +
-        (∫ v in 0..u₂, brakeTimeIntegrand M v) := rfl
+        (∫ v in 0..u₂, brakeTimeIntegrand M v) := by rfl
 
 /-- Total tractive energy cost of the intermediate-time strategy without a speedhold phase on
 the second section. -/
@@ -590,7 +591,7 @@ noncomputable def case2Cost (M : TrainPerformance) (x₀ x₁ u₁ v₁ v₂ : �
 /-- Unfolding lemma for `case2Cost`. -/
 theorem case2Cost_def (M : TrainPerformance) (x₀ x₁ u₁ v₁ v₂ : ℝ) :
     case2Cost M x₀ x₁ u₁ v₁ v₂ =
-      (∫ v in 0..v₂, accelCostIntegrand M v) + M.resistance v₁ * case1Hold1 M x₀ x₁ u₁ := rfl
+      (∫ v in 0..v₂, accelCostIntegrand M v) + M.resistance v₁ * case1Hold1 M x₀ x₁ u₁ := by rfl
 
 /-- Lagrangian for the no-second-speedhold intermediate-time problem with distance multiplier
 $\lambda$ and time multipliers $\mu_1, \mu_2$. -/
@@ -608,7 +609,7 @@ theorem case2Lagrangian_def (M : TrainPerformance)
       case2Cost M x₀ x₁ u₁ v₁ v₂ +
         lam * case1Hold2 M x₁ x₂ u₁ u₂ v₂ +
         μ₁ * (case1Time1 M x₀ x₁ u₁ v₁ - h₁) +
-        μ₂ * (case2Time2 M u₁ u₂ v₂ - h₂ + h₁) := rfl
+        μ₂ * (case2Time2 M u₁ u₂ v₂ - h₂ + h₁) := by rfl
 
 /-- Right-sided partial derivative of `case2Lagrangian` with respect to $u_1$ on $[0, \infty)$ for
 $0 \le u_1 < V_{\sup}$, $0 < v_1$, and $0 < v_2 < V_{\sup}$. -/
@@ -952,7 +953,8 @@ $U_b(41.2937) < 23.8935\text{ m s}^{-1}$ for `class385Train` on the Glasgow Quee
 corridor segment. -/
 theorem class385Train_brakingSpeed_lt_rapidBrake :
     class385Train.brakingSpeed (412937 / 10000) < 238935 / 10000 := by
-  rw [TrainResistance.brakingSpeed_def, class385Train_psi_eq, class385Train_phiDeriv_eq]
+  rw [TrainResistance.brakingSpeed_of_pos class385Train.toTrainResistance (by norm_num),
+    class385Train_psi_eq, class385Train_phiDeriv_eq]
   norm_num
 
 /-- Concrete non-vacuity witness on `class385Train` and `glasgowEdinburghTrack` coordinates

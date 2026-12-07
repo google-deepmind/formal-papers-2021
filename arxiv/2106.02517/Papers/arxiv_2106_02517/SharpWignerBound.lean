@@ -250,6 +250,7 @@ private lemma intervalL2Sq_prod_sub_proj_le {k : ℕ} {f m : ℝ → ℂ} {C_f C
     ext x; dsimp only [u₁, u₂]; ring]
   have hadd := intervalL2Sq_add_le ((hu₁.norm.pow 2).intervalIntegrable (-Real.pi) Real.pi)
     ((hu₂.norm.pow 2).intervalIntegrable (-Real.pi) Real.pi)
+    (((hu₁.add hu₂).norm.pow 2).intervalIntegrable (-Real.pi) Real.pi)
   have hL2_1 : intervalL2Sq u₁ ≤ 4 * C_m ^ 2 * (C_fL2 * ((s : ℝ)⁻¹) ^ (2 * k)) := by
     have hmul := intervalL2Sq_mul_le hm_t hf_d (fun x ↦ hm_bound (x - t))
     rw [show (2 * C_m) ^ 2 = 4 * C_m ^ 2 by ring] at hmul

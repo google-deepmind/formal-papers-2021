@@ -27,7 +27,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 # Ghizzetti Conformal Annulus Transformation and Polar-Annulus Laplacian
 
 This module formalizes Section 3 of Manfred Marvin Marchione and Enzo Orsingher, *Hitting
-distribution of a correlated planar Brownian motion in a disk* (`arXiv:2109.00144v1`), under
+distribution of a correlated planar Brownian motion in a disk* (`arXiv:2109.00144v3`), under
 standard Lean axioms.
 
 Given an ellipse $E = \{(w, z) \in \mathbb{R}^2 : w^2 / a^2 + z^2 / b^2 < 1\}$ with semi-axes
@@ -81,7 +81,7 @@ $2 q \sin \theta_0$ across focal crossings.
 ## Source correspondence
 
 Corresponds to Section 3 (`Mapping the ellipse into a circular annulus`) of
-`MarchioneOrsingherManuscript.tex` (`arXiv:2109.00144v1`):
+`MarchioneOrsingherManuscript.tex` (`arXiv:2109.00144v3`):
 * Ghizzetti map and inner radius (``): `annulusRadiusQ`, `ghizzettiW`,
   `ghizzettiZ`, `ghizzettiVec`, `joukowskyMap`, `joukowskyMap_polar_eq`.
 * Boundary, focal segment, and confocal ellipses (``):

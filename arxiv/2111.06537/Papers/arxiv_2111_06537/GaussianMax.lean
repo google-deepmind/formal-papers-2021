@@ -190,8 +190,8 @@ theorem one_le_lowCostArmCount {ε δ : ℝ} (hε : 0 < ε) (hεδ : ε ≤ 1 + 
     1 ≤ lowCostArmCount ε δ :=
   (one_le_budgetedLowCostSteps hε hεδ).trans (budgetedLowCostSteps_le_lowCostArmCount ε δ)
 
-/-- Strict lower bound $(1 + \delta) / \varepsilon - 1 < N$. -/
-theorem div_sub_one_lt_cast_budgetedLowCostSteps (ε δ : ℝ) :
+/-- Strict lower bound $(1 + \delta) / \varepsilon - 1 < N$ for $\varepsilon > 0$. -/
+theorem div_sub_one_lt_cast_budgetedLowCostSteps {ε : ℝ} (_hε : 0 < ε) (δ : ℝ) :
     (1 + δ) / ε - 1 < (budgetedLowCostSteps ε δ : ℝ) := Nat.sub_one_lt_floor ((1 + δ) / ε)
 
 /-! ### Section 2: Gaussian Maximum Inequalities -/
@@ -634,22 +634,23 @@ theorem integral_maxZeroCoord_ge_sudakovMaxConst (N : ℕ) [NeZero N] {σ : ℝ}
 
 /-- Lower bound on the expected positive-part maximum of
 $N = \lfloor (1 + \delta)/\varepsilon \rfloor$ i.i.d. $\mathcal{N}(0, (1 - \varepsilon)^2)$ random
-variables for $0 < \varepsilon < 1$ and $\varepsilon \le 1 + \delta$:
+variables for $0 < \varepsilon < 1$ and $2\varepsilon \le 1 + \delta$:
 $(1 - \varepsilon) c_{\mathrm{Sud}} \sqrt{\ln((1 + \delta)/\varepsilon - 1)} \le \mathbb{E}[M]$. -/
 theorem integral_maxZeroCoord_budgetedLowCostSteps_ge {ε δ : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
-    (hεδ : ε ≤ 1 + δ) :
+    (h2ε : 2 * ε ≤ 1 + δ) :
     (1 - ε) * ProbabilityTheory.sudakovMaxConst * Real.sqrt (Real.log ((1 + δ) / ε - 1)) ≤
       ∫ y, maxZeroCoord (budgetedLowCostSteps ε δ) y
         ∂(iidGaussianMeasure (budgetedLowCostSteps ε δ) (1 - ε)) := by
+  have hεδ : ε ≤ 1 + δ := by linarith
   have h1le : 1 ≤ budgetedLowCostSteps ε δ := one_le_budgetedLowCostSteps hε hεδ
   have : NeZero (budgetedLowCostSteps ε δ) := ⟨by omega⟩
   have h1ε : 0 ≤ 1 - ε := by linarith
   refine (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt ?_)
     (mul_nonneg h1ε ProbabilityTheory.sudakovMaxConst_pos.le)).trans
     (integral_maxZeroCoord_ge_sudakovMaxConst (budgetedLowCostSteps ε δ) h1ε)
-  have hnonneg : 0 ≤ (1 + δ) / ε - 1 := by linarith [(one_le_div hε).mpr hεδ]
-  rcases eq_or_lt_of_le hnonneg with heq | hpos
-  · rw [← heq, Real.log_zero]; exact Real.log_nonneg (by exact_mod_cast h1le)
-  · exact Real.log_le_log hpos (div_sub_one_lt_cast_budgetedLowCostSteps ε δ).le
+  have hpos : 0 < (1 + δ) / ε - 1 := by
+    have h2le : (2 : ℝ) ≤ (1 + δ) / ε := (le_div_iff₀ hε).mpr (by linarith)
+    linarith
+  exact Real.log_le_log hpos (div_sub_one_lt_cast_budgetedLowCostSteps hε δ).le
 
 end Papers.arxiv_2111_06537

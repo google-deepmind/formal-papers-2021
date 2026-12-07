@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Aditya Gopalan, Venkatesh Saligrama,
-   Braghadeesh Lakshminarayanan, "Bandit Quickest Changepoint Detection", arXiv:2107.10492 (v1),
+   Braghadeesh Lakshminarayanan, "Bandit Quickest Changepoint Detection", arXiv:2107.10492 (v3),
    https://arxiv.org/abs/2107.10492. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ assumption, the unit-mean martingale property of the exponentiated exploitation 
 process for arbitrary causal detectors, Ville's maximal inequality bounds, and the false-alarm
 admissibility guarantees for both the exploration-MLE and full-data-MLE variants of the
 $\epsilon$-Greedy Change Detector ($\epsilon$-GCD) in Gopalan, Saligrama, and Lakshminarayanan,
-*Bandit Quickest Changepoint Detection* (`arXiv:2107.10492v1`), under standard Lean axioms.
+*Bandit Quickest Changepoint Detection* (`arXiv:2107.10492v3`), under standard Lean axioms.
 
 ## Main declarations
 

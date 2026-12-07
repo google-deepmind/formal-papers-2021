@@ -23,7 +23,8 @@ sources:
     year: 2021
     url: "https://arxiv.org/abs/2110.11382v2"
     source_category: "arxiv"
-    arxiv: "2110.11382v2"
+    arxiv: "2110.11382"
+    arxiv_version: "v2"
     submitted_date: "2021-10-21"
     updated_date: "2021-10-25"
 

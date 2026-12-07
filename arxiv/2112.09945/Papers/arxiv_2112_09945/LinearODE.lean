@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Štěpán Hudeček and Svatopluk Krýsl,
-   "Separation and symmetry on two dimensional manifolds", arXiv:2112.09945 (v1),
+   "Separation and symmetry on two dimensional manifolds", arXiv:2112.09945 (v2),
    https://arxiv.org/abs/2112.09945. Original paper copyright (c) 2021 Štěpán Hudeček and
    Svatopluk Krýsl, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode, Sec. 5).
@@ -28,46 +28,46 @@ interval clamping via `TauCeti.extendIcc`, the Banach-algebra left Dyson series
 ## Main declarations
 
 * **Operator & `ℂ`-linearity API**:
-  * `Papers.«arxiv-2112.09945».complexLinearODEOp`,
-    `Papers.«arxiv-2112.09945».complexLinearODEOp_def`,
-    `Papers.«arxiv-2112.09945».complexLinearODEOp_apply`,
-    `Papers.«arxiv-2112.09945».complexLinearODEOp_zero`,
-    `Papers.«arxiv-2112.09945».complexLinearODEOp_one`.
-  * `Papers.«arxiv-2112.09945».complexLinearODEOp_zero_fun`,
-    `Papers.«arxiv-2112.09945».complexLinearODEOp_add`,
-    `Papers.«arxiv-2112.09945».complexLinearODEOp_smul`,
-    `Papers.«arxiv-2112.09945».complexLinearODEOp_sub`,
-    `Papers.«arxiv-2112.09945».complexLinearODEOp_sum`,
-    `Papers.«arxiv-2112.09945».complexLinearODEOp_congr_nhds`.
+  * `Papers.arxiv_2112_09945.complexLinearODEOp`,
+    `Papers.arxiv_2112_09945.complexLinearODEOp_def`,
+    `Papers.arxiv_2112_09945.complexLinearODEOp_apply`,
+    `Papers.arxiv_2112_09945.complexLinearODEOp_zero`,
+    `Papers.arxiv_2112_09945.complexLinearODEOp_one`.
+  * `Papers.arxiv_2112_09945.complexLinearODEOp_zero_fun`,
+    `Papers.arxiv_2112_09945.complexLinearODEOp_add`,
+    `Papers.arxiv_2112_09945.complexLinearODEOp_smul`,
+    `Papers.arxiv_2112_09945.complexLinearODEOp_sub`,
+    `Papers.arxiv_2112_09945.complexLinearODEOp_sum`,
+    `Papers.arxiv_2112_09945.complexLinearODEOp_congr_nhds`.
 * **Local `C^∞` Cauchy existence and non-trivial solution corollaries**:
-  * `Papers.«arxiv-2112.09945».exists_contDiffOn_sol_complexLinearODEOp`: local `C^∞` existence for
+  * `Papers.arxiv_2112_09945.exists_contDiffOn_sol_complexLinearODEOp`: local `C^∞` existence for
     any prescribed initial jet `v : Fin m → ℂ` at `t₀` when `1 ≤ m` and `c (Fin.last m) t₀ ≠ 0`.
-  * `Papers.«arxiv-2112.09945».exists_nonzero_sol_complexLinearODEOp`: local existence of a smooth
+  * `Papers.arxiv_2112_09945.exists_nonzero_sol_complexLinearODEOp`: local existence of a smooth
     solution `h` with `h t₀ = 1` (hence `h t₀ ≠ 0`) when `1 ≤ m` and `c (Fin.last m) t₀ ≠ 0`.
-  * `Papers.«arxiv-2112.09945».exists_nonconstant_sol_complexLinearODEOp`: local existence of a
+  * `Papers.arxiv_2112_09945.exists_nonconstant_sol_complexLinearODEOp`: local existence of a
     non-constant smooth solution `h` with `h t₀ = 1` and `deriv h t₀ = 1` when `2 ≤ m` and
     `c (Fin.last m) t₀ ≠ 0`.
 * **Positive exponential witnesses & order-sharpness benchmarks**:
-  * `Papers.«arxiv-2112.09945».iteratedDeriv_cexp_const_mul`,
-    `Papers.«arxiv-2112.09945».complexLinearODEOp_cexp`,
-    `Papers.«arxiv-2112.09945».complexLinearODEOp_one_cexp`.
-  * `Papers.«arxiv-2112.09945».eq_zero_of_complexLinearODEOp_zero`,
-    `Papers.«arxiv-2112.09945».eq_zero_on_of_complexLinearODEOp_zero_one`,
-    `Papers.«arxiv-2112.09945».eq_const_on_Ioo_of_complexLinearODEOp_one_deriv`.
+  * `Papers.arxiv_2112_09945.iteratedDeriv_cexp_const_mul`,
+    `Papers.arxiv_2112_09945.complexLinearODEOp_cexp`,
+    `Papers.arxiv_2112_09945.complexLinearODEOp_one_cexp`.
+  * `Papers.arxiv_2112_09945.eq_zero_of_complexLinearODEOp_zero`,
+    `Papers.arxiv_2112_09945.eq_zero_on_of_complexLinearODEOp_zero_one`,
+    `Papers.arxiv_2112_09945.eq_const_on_Ioo_of_complexLinearODEOp_one_deriv`.
 
 ## Source correspondence
 
 * Source paper: Štěpán Hudeček and Svatopluk Krýsl, *Separation and symmetry on two dimensional
-  manifolds*, `arXiv:2112.09945v1`.
+  manifolds*, `arXiv:2112.09945v2`.
 * Section 2, Lemma 2 (`main.tex`, lines 305–315): exponential action on `m`-th order operators via
-  `Papers.«arxiv-2112.09945».iteratedDeriv_cexp_const_mul` and
-  `Papers.«arxiv-2112.09945».complexLinearODEOp_cexp`.
+  `Papers.arxiv_2112_09945.iteratedDeriv_cexp_const_mul` and
+  `Papers.arxiv_2112_09945.complexLinearODEOp_cexp`.
 * Section 2, proof of Theorem 3 (`main.tex`, lines 382–395): local smooth existence of a non-zero
   solution to the reduced scalar ODE `D' h = 0` of order `m ≥ 1` via
-  `Papers.«arxiv-2112.09945».exists_nonzero_sol_complexLinearODEOp`.
+  `Papers.arxiv_2112_09945.exists_nonzero_sol_complexLinearODEOp`.
 * Section 2, Remark 2 (`main.tex`, lines 410–415) and Section 3 (`main.tex`, lines 450–455):
   local smooth existence of a non-constant solution to `D' h = 0` when the order satisfies `m ≥ 2`
-  via `Papers.«arxiv-2112.09945».exists_nonconstant_sol_complexLinearODEOp`.
+  via `Papers.arxiv_2112_09945.exists_nonconstant_sol_complexLinearODEOp`.
 -/
 
 public section

@@ -1,5 +1,7 @@
 # Efficiently Transforming from Values of a Function on a Sparse Grid to Basis Coefficients
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Robert Wodraszka and Tucker Carrington Jr., *"Efficiently transforming from values of a function on a sparse grid to basis coefficients"* (`arXiv:2110.00856v1`, Proceedings of SGA 2018; source: `sga.tex`).
 
 ## Formalization Notes

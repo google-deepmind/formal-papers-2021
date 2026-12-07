@@ -26,7 +26,7 @@ import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
 
 Continuous Fourier coefficients, Fourier projection operators `P_A`, `L²([-π, π])` norms,
 `β`-Fourier decay windows and classes, trigonometric polynomial
-masks (`\ref{as: trigpoly}`), and `2π`-periodized compactly supported masks (`\ref{as: compact}`)
+masks (Assumption 1), and `2π`-periodized compactly supported masks (Assumption 2)
 for *Phase Retrieval for $L^2([-\pi,\pi])$ via the Provably Accurate and Noise Robust Numerical
 Inversion of Spectrogram Measurements* (`arXiv:2106.02517`).
 
@@ -44,17 +44,16 @@ Inversion of Spectrogram Measurements* (`arXiv:2106.02517`).
 
 ## Source correspondence
 
-* `arXiv_main.tex`: Def `\label{def: Fourier decay}` & Remark
-  `\label{la:n-sequence}` (`fourierWindow`, `fourierDecaySup`, `hasFourierDecay`,
-  `exists_mem_fourierWindow_ge_of_hasFourierDecay`); Sec 1.1 (`trigPolyMask`); Sec 2
-  (`periodizeMask`, `fourierCoeffPi`, `fourierProj`, `intervalL2Sq`).
+* `arXiv_main.tex`: Definition 1 & Remark 1 (`fourierWindow`, `fourierDecaySup`,
+  `hasFourierDecay`, `exists_mem_fourierWindow_ge_of_hasFourierDecay`); Sec 1.1 (`trigPolyMask`);
+  Sec 2 (`periodizeMask`, `fourierCoeffPi`, `fourierProj`, `intervalL2Sq`).
 
 ## Formalization notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open scoped BigOperators ComplexConjugate
 open MeasureTheory
@@ -65,7 +64,7 @@ private lemma neg_pi_lt_pi : -Real.pi < Real.pi := by linarith [Real.pi_pos]
 
 /-- Continuous Fourier coefficient on `[-π, π]`:
 `f̂(n) = (1 / (2π)) ∫ x in -π..π, f x * exp (-i n x)`. -/
-noncomputable def fourierCoeffPi (f : ℝ → ℂ) (n : ℤ) : ℂ :=
+@[expose] noncomputable def fourierCoeffPi (f : ℝ → ℂ) (n : ℤ) : ℂ :=
   (1 / (2 * Real.pi : ℂ)) * ∫ x in (-Real.pi)..Real.pi, f x * Complex.exp (-Complex.I * n * x)
 
 /-- Definitional formula for `fourierCoeffPi`. -/
@@ -191,7 +190,7 @@ private lemma fourierCoeffPi_trigSum (A : Finset ℤ) (c : ℤ → ℂ) (n : ℤ
   rw [Finset.sum_congr rfl hterm]; simp [eq_comm]
 
 /-- Trigonometric projection `P_A g(x) = ∑_{n ∈ A} ĝ(n) exp(i n x)` onto a frequency set `A`. -/
-noncomputable def fourierProj (A : Finset ℤ) (g : ℝ → ℂ) (x : ℝ) : ℂ :=
+@[expose] noncomputable def fourierProj (A : Finset ℤ) (g : ℝ → ℂ) (x : ℝ) : ℂ :=
   ∑ n ∈ A, fourierCoeffPi g n * Complex.exp (Complex.I * n * x)
 
 /-- Definitional formula for `fourierProj`. -/
@@ -221,7 +220,7 @@ theorem fourierCoeffPi_fourierProj (A : Finset ℤ) (g : ℝ → ℂ) (n : ℤ) 
   fourierCoeffPi_trigSum A (fourierCoeffPi g) n
 
 /-- Squared `L²([-π, π])` norm `∫ x in -π..π, ‖g x‖²`. -/
-noncomputable def intervalL2Sq (g : ℝ → ℂ) : ℝ := ∫ x in (-Real.pi)..Real.pi, ‖g x‖ ^ 2
+@[expose] noncomputable def intervalL2Sq (g : ℝ → ℂ) : ℝ := ∫ x in (-Real.pi)..Real.pi, ‖g x‖ ^ 2
 
 /-- Definitional formula for `intervalL2Sq`. -/
 theorem intervalL2Sq_def (g : ℝ → ℂ) : intervalL2Sq g = ∫ x in (-Real.pi)..Real.pi, ‖g x‖ ^ 2 := rfl
@@ -238,34 +237,32 @@ theorem intervalL2Sq_const_mul (c : ℂ) (g : ℝ → ℂ) :
 /-- Parallelogram-style `L²` bound `‖f + g‖_{L²}^2 ≤ 2‖f‖_{L²}^2 + 2‖g‖_{L²}^2`. -/
 theorem intervalL2Sq_add_le {f g : ℝ → ℂ}
     (hf : IntervalIntegrable (fun x ↦ ‖f x‖ ^ 2) volume (-Real.pi) Real.pi)
-    (hg : IntervalIntegrable (fun x ↦ ‖g x‖ ^ 2) volume (-Real.pi) Real.pi) :
+    (hg : IntervalIntegrable (fun x ↦ ‖g x‖ ^ 2) volume (-Real.pi) Real.pi)
+    (hfg : IntervalIntegrable (fun x ↦ ‖f x + g x‖ ^ 2) volume (-Real.pi) Real.pi) :
     intervalL2Sq (fun x ↦ f x + g x) ≤ 2 * intervalL2Sq f + 2 * intervalL2Sq g := by
-  by_cases hfg : IntervalIntegrable (fun x ↦ ‖f x + g x‖ ^ 2) volume (-Real.pi) Real.pi
-  · rw [intervalL2Sq_def, intervalL2Sq_def, intervalL2Sq_def]
-    have hsum_int : IntervalIntegrable
-        (fun x ↦ 2 * ‖f x‖ ^ 2 + 2 * ‖g x‖ ^ 2) volume (-Real.pi) Real.pi :=
-      (hf.const_mul 2).add (hg.const_mul 2)
-    have hle := intervalIntegral.integral_mono_ae neg_pi_lt_pi.le hfg hsum_int
-      (Filter.Eventually.of_forall fun x ↦ by
-        have := norm_add_le (f x) (g x)
-        nlinarith [sq_nonneg (‖f x‖ - ‖g x‖), norm_nonneg (f x + g x), norm_nonneg (f x),
-          norm_nonneg (g x)])
-    rw [intervalIntegral.integral_add (hf.const_mul 2) (hg.const_mul 2),
-      intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul] at hle; exact hle
-  · rw [intervalL2Sq_def, intervalIntegral.integral_undef hfg]
-    nlinarith [intervalL2Sq_nonneg f, intervalL2Sq_nonneg g]
+  rw [intervalL2Sq_def, intervalL2Sq_def, intervalL2Sq_def]
+  have hsum_int : IntervalIntegrable
+      (fun x ↦ 2 * ‖f x‖ ^ 2 + 2 * ‖g x‖ ^ 2) volume (-Real.pi) Real.pi :=
+    (hf.const_mul 2).add (hg.const_mul 2)
+  have hle := intervalIntegral.integral_mono_ae neg_pi_lt_pi.le hfg hsum_int
+    (Filter.Eventually.of_forall fun x ↦ by
+      have := norm_add_le (f x) (g x)
+      nlinarith [sq_nonneg (‖f x‖ - ‖g x‖), norm_nonneg (f x + g x), norm_nonneg (f x),
+        norm_nonneg (g x)])
+  rw [intervalIntegral.integral_add (hf.const_mul 2) (hg.const_mul 2),
+    intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul] at hle
+  exact hle
 
 /-- Bounding `intervalL2Sq g` by `2π * M²` when `‖g x‖ ≤ M` on `[-π, π]`. -/
 theorem intervalL2Sq_le_two_pi_mul_sup {g : ℝ → ℂ} {M : ℝ} (hM : 0 ≤ M)
+    (hg : IntervalIntegrable (fun x ↦ ‖g x‖ ^ 2) volume (-Real.pi) Real.pi)
     (hbound : ∀ x ∈ Set.Icc (-Real.pi) Real.pi, ‖g x‖ ≤ M) :
     intervalL2Sq g ≤ 2 * Real.pi * M ^ 2 := by
-  by_cases hg : IntervalIntegrable (fun x ↦ ‖g x‖ ^ 2) volume (-Real.pi) Real.pi
-  · rw [intervalL2Sq_def]
-    calc ∫ x in (-Real.pi)..Real.pi, ‖g x‖ ^ 2 ≤ ∫ _ in (-Real.pi)..Real.pi, M ^ 2 :=
-          intervalIntegral.integral_mono_on neg_pi_lt_pi.le hg intervalIntegrable_const
-            fun x hx ↦ by have := hbound x hx; nlinarith [norm_nonneg (g x)]
-      _ = 2 * Real.pi * M ^ 2 := by rw [intervalIntegral.integral_const, smul_eq_mul]; ring
-  · rw [intervalL2Sq_def, intervalIntegral.integral_undef hg]; positivity
+  rw [intervalL2Sq_def]
+  calc ∫ x in (-Real.pi)..Real.pi, ‖g x‖ ^ 2 ≤ ∫ _ in (-Real.pi)..Real.pi, M ^ 2 :=
+        intervalIntegral.integral_mono_on neg_pi_lt_pi.le hg intervalIntegrable_const
+          fun x hx ↦ by have := hbound x hx; nlinarith [norm_nonneg (g x)]
+    _ = 2 * Real.pi * M ^ 2 := by rw [intervalIntegral.integral_const, smul_eq_mul]; ring
 
 /-- Parseval identity for finite trigonometric polynomials on `[-π, π]`. -/
 theorem intervalL2Sq_trigPoly_eq (A : Finset ℤ) (c : ℤ → ℂ) :
@@ -511,7 +508,7 @@ theorem intervalL2Sq_sub_fourierProj_le_pow_two_k_of_periodic {k : ℕ} {g : ℝ
         gcongr; linarith
 
 /-- Frequency window `{m : ℤ | 2 * |m - n| < β}` centered at `n`. -/
-def fourierWindow (β : ℕ) (n : ℤ) : Finset ℤ :=
+@[expose] def fourierWindow (β : ℕ) (n : ℤ) : Finset ℤ :=
   (Finset.Icc (n - (β : ℤ)) (n + (β : ℤ))).filter fun m ↦ 2 * |m - n| < (β : ℤ)
 
 /-- Definitional formula for `fourierWindow`. -/
@@ -534,7 +531,7 @@ theorem fourierWindow_nonempty {β : ℕ} (hβ : 1 ≤ β) (n : ℤ) : (fourierW
   ⟨n, self_mem_fourierWindow hβ n⟩
 
 /-- Local window supremum `D_n = max_{|m - n| < β / 2} |f̂(m)|`. -/
-noncomputable def fourierDecaySup (β : ℕ) (f : ℝ → ℂ) (n : ℤ) : ℝ :=
+@[expose] noncomputable def fourierDecaySup (β : ℕ) (f : ℝ → ℂ) (n : ℤ) : ℝ :=
   (((fourierWindow β n).sup fun m ↦ ‖fourierCoeffPi f m‖₊ : NNReal) : ℝ)
 
 /-- Definitional formula for `fourierDecaySup`. -/
@@ -561,7 +558,7 @@ theorem exists_mem_fourierWindow_eq_fourierDecaySup {β : ℕ} (hβ : 1 ≤ β) 
       by exact_mod_cast hsup.symm)
 
 /-- `β`-Fourier decay property: `1 ≤ β` and `D_n ≥ D_{n'}` whenever `|n| ≤ |n'|`. -/
-def hasFourierDecay (β : ℕ) (f : ℝ → ℂ) : Prop :=
+@[expose] def hasFourierDecay (β : ℕ) (f : ℝ → ℂ) : Prop :=
   1 ≤ β ∧ ∀ n n' : ℤ, |n| ≤ |n'| → fourierDecaySup β f n' ≤ fourierDecaySup β f n
 
 /-- Definitional characterization of `hasFourierDecay`. -/
@@ -579,7 +576,7 @@ theorem exists_mem_fourierWindow_ge_of_hasFourierDecay {β : ℕ} {f : ℝ → �
     ((hdec a n han).trans heq.symm.le)⟩
 
 /-- Trigonometric polynomial mask `m̃(x) = ∑_{p ∈ [ρ + 1]_c} c p * exp(i p x)`. -/
-noncomputable def trigPolyMask (c : ℤ → ℂ) (ρ : ℕ) (x : ℝ) : ℂ :=
+@[expose] noncomputable def trigPolyMask (c : ℤ → ℂ) (ρ : ℕ) (x : ℝ) : ℂ :=
   ∑ p ∈ centeredRange (ρ + 1), c p * Complex.exp (Complex.I * p * x)
 
 /-- Definitional formula for `trigPolyMask`. -/
@@ -604,7 +601,7 @@ theorem fourierCoeffPi_trigPolyMask (c : ℤ → ℂ) (ρ : ℕ) (n : ℤ) :
   fourierCoeffPi_trigSum (centeredRange (ρ + 1)) c n
 
 /-- `2π`-periodization `m(x) = ∑' n : ℤ, m̃(x + 2π n)` of a compactly supported mask `m̃`. -/
-noncomputable def periodizeMask (m_tilde : ℝ → ℂ) (x : ℝ) : ℂ :=
+@[expose] noncomputable def periodizeMask (m_tilde : ℝ → ℂ) (x : ℝ) : ℂ :=
   ∑' n : ℤ, m_tilde (x + 2 * Real.pi * n)
 
 /-- Definitional formula for `periodizeMask`. -/

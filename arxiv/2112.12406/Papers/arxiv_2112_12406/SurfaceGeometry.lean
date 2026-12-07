@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amrita Ghosh, Barbara Niethammer, Juan J.
    L. Velazquez, "Revisiting Shikhmurzaev's approach to the contact line problem",
-   arXiv:2112.12406 (v1), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
+   arXiv:2112.12406 (v4), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -26,7 +26,7 @@ This module formalizes the three-dimensional ambient vector and tensor calculus,
 normal decompositions, mechanical pressure and deviatoric stress splittings, rigid solid kinematics,
 moving-interface normal time derivatives, surface integration-by-parts identities, moving-domain
 Reynolds transport formulas, and two-dimensional graph differential geometry underlying the moving
-contact line theory of Ghosh, Niethammer, and Velázquez (`arXiv:2112.12406v1`).
+contact line theory of Ghosh, Niethammer, and Velázquez (`arXiv:2112.12406v4`).
 
 All declarations build directly on `PaperLib.Geometry.TangentialCalculus` and the Frobenius
 matrix inner product `⟪A, B⟫_ℝ` from `TauCeti.Analysis.Matrix.Frobenius` under standard Lean
@@ -69,18 +69,18 @@ axioms.
 
 ## Source correspondence
 
-* `new.tex`, Section 2.1.1 (`\label{solid_velocity}`, lines 185–188,
-  311, 612): rigid solid velocity `v^S = U(t) + ω(t) ∧ x`, `div v^S = 0`, and `D v^S = 0`.
-* `new.tex`, Section 2.3.1 (lines 610–613): bulk and surface
+* `Revision_new.tex`, Section 2.1.1 (`(2.1)`, lines 193–196,
+  349, 620): rigid solid velocity `v^S = U(t) + ω(t) ∧ x`, `div v^S = 0`, and `D v^S = 0`.
+* `Revision_new.tex`, Section 2.3.1 (lines 618–620): bulk and surface
   mechanical pressures `P^ξ = -(1/3) tr S^ξ`, `P^s_i = -(1/2) tr S^s_i`, traceless stresses
   `S̃^ξ`, `S̃^s_i`, symmetric gradients `D v^ξ`, `D v^s_i`, and stress-power splittings.
-* `new.tex`, Appendix A.1 (`\label{appendix}`, lines 1530–1559):
+* `Revision_new.tex`, Appendix A.1 (lines 1580–1611):
   ambient tensor contractions, spatial differential operators, and tangential-normal decomposition.
-* `new.tex`, Appendix A.2 (`\label{normal_derivative.}`, lines 1562–1620): normal time
+* `Revision_new.tex`, Appendix A.2 (lines 1615–1673): normal time
   derivative `∂_t^Σ`, weak surface divergences,
   reparametrization-invariant normal velocity, contact-line velocity, and moving-domain transport.
-* `new.tex`, Section 3.1.1 (`\label{normal_tangent_vector}`, lines 1092–1100) and Appendix A.3
-  (`\label{explicit_terms}`, lines 1621–1719): explicit two-dimensional
+* `Revision_new.tex`, Section 3.1.1 (`(3.5)`–`(3.6)`, lines 1099–1108) and
+  Appendix A.3 (lines 1674–1770): explicit two-dimensional
   graph unit normals, unit tangent, curvature, kinematic boundary condition, normal time derivative,
   surface divergence, and tangential gradient.
 

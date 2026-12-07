@@ -21,7 +21,7 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 
 Formalization of the dimensionless rescaling and constant-velocity fundamental solutions in
 Section 4 of Jiawei Li and Zhongmin Qian, *"The vortex dynamics in incompressible viscous turbulent
-flows"* (`arXiv:2101.00375v1`), proved under standard Lean axioms.
+flows"* (`arXiv:2101.00375v2`), proved under standard Lean axioms.
 
 ## Main declarations and source correspondence
 * Section 4, lines 418–436, Eqs. (`sim01`), (`vort-norm1`), (`enstrop2`) —

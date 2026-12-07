@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Labib Haddad, "A propos des nombres de
-   Conway: Lettre \`a un ami", arXiv:2101.11790 (v1), https://arxiv.org/abs/2101.11790. Original
+   Conway: Lettre \`a un ami", arXiv:2101.11790 (v2), https://arxiv.org/abs/2101.11790. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 # Conway Normal Form and Coincidence with Cantor Normal Form
 
 This module formalizes the second part of Section 9 (*Forme normale*) of Labib Haddad's
-*A propos des nombres de Conway : Lettre à un ami* (`arXiv:2101.11790v1`), proving existence
+*A propos des nombres de Conway : Lettre à un ami* (`arXiv:2101.11790v2`), proving existence
 and uniqueness of Conway normal form expansions `∑_{α < β} ω^{y_α} · r_α` on
 `SurrealNumber.{u}` and their coincidence with base-`ω` Cantor normal form on ordinals. All
 results are proved under standard Lean axioms.

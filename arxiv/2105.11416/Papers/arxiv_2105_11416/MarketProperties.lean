@@ -19,7 +19,7 @@ import Mathlib.Tactic
 # Space-Time Market Economic Properties: Equilibrium, Adequacy, Recovery, and Welfare
 
 Fundamental economic properties of the space-time electricity market clearing formulation from
-Section 3.1 of Zhang and Zavala (`arXiv:2105.11416v1`):
+Section 3.1 of Zhang and Zavala (`arXiv:2105.11416v3`):
 
 1. **Competitive equilibrium** (Theorem `thm:st_comp_eq`): `IsSTCompetitiveEquilibrium`,
    `stZeroGap_iff`, `st_competitive_equilibrium_of_zero_gap`,

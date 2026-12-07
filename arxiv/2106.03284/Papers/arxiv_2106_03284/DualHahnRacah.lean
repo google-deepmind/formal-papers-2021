@@ -17,7 +17,7 @@ public import PaperLib.Analysis.OrthogonalPolynomials.HypergeometricSummation
 # Finite Exact-Solvable Birth-and-Death Processes: Dual Hahn and Racah
 
 Formalization under standard Lean axioms of §§4.3 (`\label{dhah}`, `main.tex:787–812`) and
-4.4 (`\label{rac}`, `main.tex:816–846`) of Ryu Sasaki, `arXiv:2106.03284v2`.
+4.4 (`\label{rac}`, `main.tex:816–846`) of Ryu Sasaki, `arXiv:2106.03284v1`.
 
 ## Source correspondence and errata
 * `main.tex:787–812`: literal `B(0)` (`791–792`) and `\phi_0(0)^2` (`803`) carry

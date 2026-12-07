@@ -6,7 +6,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ziyang Yuan, Hui Zhang, Hongxia Wang,
-   "Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence", arXiv:2101.04807 (v1),
+   "Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence", arXiv:2101.04807 (v2),
    https://arxiv.org/abs/2101.04807, DOI: https://doi.org/10.1002/mma.7990. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
@@ -31,7 +31,7 @@ import Mathlib.Analysis.LocallyConvex.Separation
 # Preliminaries on Strong Convexity, Fenchel Conjugacy, and Bregman Projections
 
 Formalization of Section 2 ("Preliminaries") of Ziyang Yuan, Hui Zhang, and Hongxia Wang,
-*Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence* (`arXiv:2101.04807v1`,
+*Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence* (`arXiv:2101.04807v2`,
 `docsiamart.tex`), developed in full Hilbert-space generality
 alongside finite-dimensional corollaries without explicit continuity hypotheses.
 
@@ -109,7 +109,7 @@ alongside finite-dimensional corollaries without explicit continuity hypotheses.
 
 ## Source correspondence
 
-Anchored to `docsiamart.tex` (`arXiv:2101.04807v1`, Section 2,
+Anchored to `docsiamart.tex` (`arXiv:2101.04807v2`, Section 2,
 lines 235–315):
 - Section 2.1 (lines 238–252): subdifferential, strong convexity (`\alpha`-strongly convex), Fenchel
   conjugate, and Rockafellar–Wets conjugate smoothness (line 249).

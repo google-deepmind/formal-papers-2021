@@ -1,13 +1,15 @@
 # Scaling Power Management in Cloud Data Centers: A Multi-Level Continuous-Time MDP Approach
 
-Lean 4 formalization of `arXiv:2108.01292v1` (`ArXiv_TSC_submission.tex`), inside
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of `arXiv:2108.01292v2` (`ArXiv_TSC_submission.tex`), inside
 `namespace Papers.arxiv_2108_01292`.
 
 ## Formalization Notes
 
 All three numbered lemmas (`Lemma 1`, `Lemma 2`, `Lemma 3`) of Behzad Chitsaz, Ahmad Khonsari,
 Masoumeh Moradian, Aresh Dadlani, and Mohammad Sadegh Talebi, *"Scaling Power Management in Cloud
-Data Centers: A Multi-Level Continuous-Time MDP Approach"* (`arXiv:2108.01292v1`, compiled from
+Data Centers: A Multi-Level Continuous-Time MDP Approach"* (`arXiv:2108.01292v2`, compiled from
 `ArXiv_TSC_submission.tex`) hold as stated. During formalization on canonical `Mathlib`, `TauCeti`,
 and `PaperLib` carriers, five minor algebraic or boundary-indexing discrepancies in intermediate
 proof steps and auxiliary display equations of `ArXiv_TSC_submission.tex` were identified,
@@ -17,7 +19,7 @@ accompanied by compiling counterexamples and adjusted formulations inside
 ### 1. Boundary Collision in Intermediate Action-Count Sums of Lemma 1 (`ArXiv_TSC_submission.tex:282-283`)
 
 - **Source location**: Proof of Lemma 1 (``), `ArXiv_TSC_submission.tex`,
-  lines 282–283 (`arXiv:2108.01292v1`).
+  lines 282–283 (`arXiv:2108.01292v2`).
 - **Observation**: Under the bulk-setup action space
   $\mathcal{A}_s = \{-i^+, \ldots, 0\} \cup \{C - b - i^+\}$ (`ArXiv_TSC_submission.tex:180`),
   whenever $b = C - i^+$ (zero `Off` servers), the bulk-setup action $C - b - i^+ = 0$ coincides
@@ -82,7 +84,7 @@ accompanied by compiling counterexamples and adjusted formulations inside
 ### 4. Intermediate Upper-Boundary Display in the Proof of Lemma 2 (`ArXiv_TSC_submission.tex:583-586`)
 
 - **Source location**: Proof of Lemma 2 (``), `ArXiv_TSC_submission.tex`,
-  lines 583–586 (`arXiv:2108.01292v1`).
+  lines 583–586 (`arXiv:2108.01292v2`).
 - **Observation**: While the statement of Lemma 2 (`ArXiv_TSC_submission.tex:538-547`) accurately
   gives $\overline{u}(S, A) = \eta(S, A)^{K_{\mathrm{I}} - 1} \underline{u}(S, A)$ for
   $\eta(S, A) \neq 1$ and $\overline{u}(S, A) = K_{\mathrm{I}}^{-1}$ for $\eta(S, A) = 1$, the
@@ -104,7 +106,7 @@ accompanied by compiling counterexamples and adjusted formulations inside
 ### 5. Piecewise Guard Conditions in Fixed-Threshold Benchmark Policies (`ArXiv_TSC_submission.tex:819-828`)
 
 - **Source location**: Section 6 (``), equation `\eqref{31}` and line 828,
-  `ArXiv_TSC_submission.tex`, lines 819–828 (`arXiv:2108.01292v1`).
+  `ArXiv_TSC_submission.tex`, lines 819–828 (`arXiv:2108.01292v2`).
 - **Observation**:
   1. At $k = 1$ (the threshold chosen on line 828), the three guards $b + i^+ \le C_{\mathrm{s}}$,
      $(b + i > C_{\mathrm{s}} \wedge i > -k)$, and $(b > C_{\mathrm{s}} \wedge i \le -k)$ of
@@ -130,7 +132,7 @@ accompanied by compiling counterexamples and adjusted formulations inside
 - **Title**: *Scaling Power Management in Cloud Data Centers: A Multi-Level Continuous-Time MDP Approach*
 - **Author(s)**: Behzad Chitsaz, Ahmad Khonsari, Masoumeh Moradian, Aresh Dadlani, Mohammad Sadegh Talebi
 - **Copyright**: Copyright © 2023 Behzad Chitsaz, Ahmad Khonsari, Masoumeh Moradian, Aresh Dadlani, Mohammad Sadegh Talebi (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.01292 (`arXiv:2108.01292v1`); DOI: https://doi.org/10.1109/TSC.2024.3354202; IEEE Transactions on Services Computing, Vol. 17, No. 4 (2024), pp. 1753-1765
+- **Source**: https://arxiv.org/abs/2108.01292 (`arXiv:2108.01292v2`); DOI: https://doi.org/10.1109/TSC.2024.3354202; IEEE Transactions on Services Computing, Vol. 17, No. 4 (2024), pp. 1753-1765
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -138,7 +140,7 @@ accompanied by compiling counterexamples and adjusted formulations inside
 ## Mathematical Scope
 
 Every compiled mathematical definition, construction, intermediate algebraic/probabilistic identity,
-and numbered lemma in `ArXiv_TSC_submission.tex` (`arXiv:2108.01292v1`) is formalized and verified
+and numbered lemma in `ArXiv_TSC_submission.tex` (`arXiv:2108.01292v2`) is formalized and verified
 under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with no external
 megatheorems and no unproved conjecture hypotheses:
 
@@ -191,4 +193,4 @@ megatheorems and no unproved conjecture hypotheses:
 | `Papers/arxiv_2108_01292/MultiLevelRates.lean` | Directional transition rates $h_{*,*}$, $q^{\mathrm{ml}}$, $\Psi^{\mathrm{ml}} > 0$, $r^{\mathrm{ml}}$, unit-level $K_{\mathrm{B}} = K_{\mathrm{I}} = 1$ recovery, uniform aggregation, and joint non-vacuity |
 | `Papers/arxiv_2108_01292/MultiLevelComplexity.lean` | Multi-level state/action counts, Lemma 3 (`mlBellmanSweepOps_isBigO`, `mlBellmanSweepOps_isBigO_atTop`), scaling ratios, and benchmark policies $\pi_{\mathrm{bulk}}, \pi_{\mathrm{stag}}$ |
 | `Papers/arxiv_2108_01292.lean` | Top-level umbrella re-exporting all five modules |
-| `## Formalization Notes` | Formalization notes and minor statement discrepancies in `arXiv:2108.01292v1` with Lean counterexamples and repairs |
+| `## Formalization Notes` | Formalization notes and minor statement discrepancies in `arXiv:2108.01292v2` with Lean counterexamples and repairs |

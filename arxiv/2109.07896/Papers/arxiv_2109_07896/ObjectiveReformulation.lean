@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Adrián Esteban-Pérez and Juan M. Morales, "Distributionally Robust Optimal Power Flow with
-Contextual Information", arXiv:2109.07896v2 (2021), https://arxiv.org/abs/2109.07896.
+Contextual Information", arXiv:2109.07896v3 (2021), https://arxiv.org/abs/2109.07896.
 Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Papers.arxiv_2109_07896.Trimmings
 # Exact LP Reformulation and Pushforward Analysis of the Worst-Case Expected OPF Cost
 
 Formalization of Section 4 of Adrián Esteban-Pérez and Juan M. Morales,
-*Distributionally Robust Optimal Power Flow with Contextual Information* (`arXiv:2109.07896v2`),
+*Distributionally Robust Optimal Power Flow with Contextual Information* (`arXiv:2109.07896v3`),
 all inside `namespace Papers.arxiv_2109_07896.DCOPF`:
 
 1. **Aggregate feature-error space and contextual ambiguity set**: `AggSpace`, `opfAggMap`,

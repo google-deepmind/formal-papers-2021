@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Risheng Liu, Pan Mu, Xiaoming Yuan,
    Shangzhi Zeng, Jin Zhang, "A General Descent Aggregation Framework for Gradient-based
-   Bi-level Optimization", arXiv:2102.07976 (v1), https://arxiv.org/abs/2102.07976. Original
+   Bi-level Optimization", arXiv:2102.07976 (v3), https://arxiv.org/abs/2102.07976. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -50,7 +50,7 @@ and `C^1` smoothness of unconstrained BDA iterates.
 
 ## Source correspondence
 
-- `bda_final.tex` (`arXiv:2102.07976v1`):
+- `bda_final.tex` (`arXiv:2102.07976v3`):
   - Section 2 (``, ``, lines 143–149): exact and
     approximate hypergradient formulas.
   - Section 5.3 (``, lines 957–987): uniform boundedness of unconstrained BDA

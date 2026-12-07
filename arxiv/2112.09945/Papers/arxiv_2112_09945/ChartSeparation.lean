@@ -2,22 +2,23 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Štěpán Hudeček and Svatopluk Krýsl,
-   "Separation and symmetry on two dimensional manifolds", arXiv:2112.09945 (v1),
+   "Separation and symmetry on two dimensional manifolds", arXiv:2112.09945 (v2),
    https://arxiv.org/abs/2112.09945. Original paper copyright (c) 2021 Štěpán Hudeček and
    Svatopluk Krýsl, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode, Sec. 5).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4;
    no endorsement by the original authors is implied. See README.md. -/
 
-public import Papers.arxiv_2112_09945.LinearODE
 public import Papers.arxiv_2112_09945.ChartCoordRepresentation
+
+import Papers.arxiv_2112_09945.LinearODE
 
 /-!
 # Chart Dependence, Operator Invariance, Lemma 2, and Separated Solutions
 
 Formalizes Section 2 (Definitions 1, 2, 4, Remarks, and Lemma 2) of
 Štěpán Hudeček and Svatopluk Krýsl, *"Separation and symmetry on two dimensional manifolds"*,
-`arXiv:2112.09945v1`.
+`arXiv:2112.09945v2`.
 
 ## Main declarations
 
@@ -34,7 +35,7 @@ Formalizes Section 2 (Definitions 1, 2, 4, Remarks, and Lemma 2) of
 ## Source correspondence
 
 * Source paper: Štěpán Hudeček and Svatopluk Krýsl, *Separation and symmetry on two dimensional
-  manifolds*, `arXiv:2112.09945v1`.
+  manifolds*, `arXiv:2112.09945v2`.
 * Section 2, Definition 1 & Remarks 1–2 (`main.tex`, lines 147–168): `NotChartDependFirst`,
   `NotChartDependLast`, `notChartDependFirst_all`, `notChartDependLast_all`,
   `coordPartial_eq_zero_of_notChartDependFirst`, `coordPartial_eq_zero_of_notChartDependLast`,

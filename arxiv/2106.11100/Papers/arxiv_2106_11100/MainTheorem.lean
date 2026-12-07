@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Erwin Kleinfeld, Yoav Segev, "Alternative
-   rings whose associators are not zero-divisors", arXiv:2106.11100v1,
+   rings whose associators are not zero-divisors", arXiv:2106.11100v2,
    https://arxiv.org/abs/2106.11100, DOI: https://doi.org/10.1007/s00013-021-01646-5. Public
    domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
@@ -22,7 +22,7 @@ import TauCeti.Algebra.CayleyDickson.Quaternion
 This module formalizes Section 1 (`Main Theorem`, ``) and the full conclusion of
 Section 3 (including the one-sided zero-divisor refinements of Remark 3.2, ``) of
 Erwin Kleinfeld and Yoav Segev, *Alternative rings whose associators are not zero-divisors*,
-`arXiv:2106.11100v1` (*Arch. Math.* 2021, DOI `10.1007/s00013-021-01646-5`), completely under
+`arXiv:2106.11100v2` (*Arch. Math.* 2021, DOI `10.1007/s00013-021-01646-5`), completely under
 standard Lean axioms.
 
 Given a nonassociative (not necessarily unital) alternative ring `R` whose nonzero associators
@@ -57,7 +57,7 @@ Given a nonassociative (not necessarily unital) alternative ring `R` whose nonze
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2106.11100v1`):
+- `main.tex` (`arXiv:2106.11100v2`):
   - Main Theorem (``), Part (a) — `main_theorem_part_a`, `main_theorem`
   - Main Theorem (``), Part (b) — `main_theorem_part_b`, `main_theorem`,
     `main_theorem_part_b_unital`

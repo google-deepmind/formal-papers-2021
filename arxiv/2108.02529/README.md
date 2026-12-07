@@ -1,12 +1,14 @@
-# Switching for `2`-Designs (`arXiv:2108.02529v1`)
+# Switching for `2`-Designs (`arXiv:2108.02529v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Dean Crnković and Andrea Švob, *"Switching for 2-designs"*
-(`arXiv:2108.02529v1`), verified under standard Lean axioms (`propext`, `Classical.choice`,
+(`arXiv:2108.02529v2`), verified under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`).
 
 ## Formalization Notes
 
-Source: Dean Crnković and Andrea Švob, *"Switching for 2-designs"*, `arXiv:2108.02529v1`
+Source: Dean Crnković and Andrea Švob, *"Switching for 2-designs"*, `arXiv:2108.02529v2`
 (`arXiv:2108.02529`, `main.tex`).
 
 1. **Dual trade subdesign lower bound on switching-set size (`Remark 3`, ``, `main.tex` lines 154–157)**
@@ -34,7 +36,7 @@ Source: Dean Crnković and Andrea Švob, *"Switching for 2-designs"*, `arXiv:210
 - **Title**: *Switching for 2-designs*
 - **Author(s)**: Dean Crnković, Andrea Švob
 - **Copyright**: Copyright © 2021 Dean Crnković, Andrea Švob (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.02529 (`arXiv:2108.02529v1`, `arXiv:2108.02529`); arXiv math.CO (2021)
+- **Source**: https://arxiv.org/abs/2108.02529 (`arXiv:2108.02529v2`, `arXiv:2108.02529`); arXiv math.CO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -43,7 +45,7 @@ Source: Dean Crnković and Andrea Švob, *"Switching for 2-designs"*, `arXiv:210
 
 All definitions, theorems, remarks, explicit symmetric `(64, 28, 12)` orbit-matrix tables
 (`M₁, M₂, M₃, M₃'`), Bush-type Hadamard switching constructions, and structural non-preservation
-results of `arXiv:2108.02529v1` are formalized under standard Lean axioms (`propext`,
+results of `arXiv:2108.02529v2` are formalized under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`), with zero `megatheorem` or conditional hypothesis dependencies.
 
 - **Formalized mathematical theory and explicit tables**:

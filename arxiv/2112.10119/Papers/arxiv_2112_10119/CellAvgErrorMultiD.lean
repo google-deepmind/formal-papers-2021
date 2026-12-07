@@ -32,16 +32,17 @@ import Papers.arxiv_2112_10119.CellAvgError1D
 /-!
 # Multivariate Cell-Average Error Bounds, Asymptotics, and Stencil Examples
 
-Formalizes the sharp $k$D and 2D error bounds (`\eqref{ecuacioncasond1}`,
-`\eqref{ecuacion4general}`), `IsBigO` convergence rates, and the explicit 2D (`\eqref{ecuacion5}`,
-`\eqref{ecuacion6}`) and 3D (Section 2.2) stencil formulas from
-Amat–Levin–Ruiz-Alvarez–Yáñez (`arXiv:2112.10119`), all under standard Lean axioms.
+Formalizes the sharp $k$D and 2D error bounds (Eq. (27), Eq. (66)), `IsBigO` convergence rates,
+and the explicit 2D (Eq. (67), Eq. (76)) and 3D (Section 2.2) stencil formulas from
+Amat–Levin–Ruiz-Alvarez–Yáñez (`arXiv:2112.10119v1`), all under standard Lean axioms.
 
 ## Main declarations
 
 * `Papers.arxiv_2112_10119.multiCellAvgApprox_error_bound_of_le`,
   `Papers.arxiv_2112_10119.multiCellAvgApprox_isBigO`,
-  `Papers.arxiv_2112_10119.cellAvgApprox2D_isBigO`:
+  `Papers.arxiv_2112_10119.cellAvgApprox2D_isBigO`,
+  `Papers.arxiv_2112_10119.multiCellAvgApprox_isBigO_uniform`,
+  `Papers.arxiv_2112_10119.cellAvgApprox2D_isBigO_uniform`:
   sharp `2 * m l + 2` coordinate error bounds and `IsBigO` asymptotics (Section 2.2 and
   Appendix A).
 * `Papers.arxiv_2112_10119.cellAvgApprox2D_ex11_eq`,
@@ -70,8 +71,7 @@ namespace Papers.arxiv_2112_10119
 open Finset MeasureTheory
 open scoped Topology
 
-/-! ### 1. Multivariate Error Bounds and Asymptotics
-(`\eqref{ecuacioncasond1}`, `\eqref{ecuacion4general}`) -/
+/-! ### 1. Multivariate Error Bounds and Asymptotics (Eq. (27), Eq. (66)) -/
 
 private lemma multiCellAvgApprox_norm_le {k : ℕ} {f : (Fin k → ℝ) → ℝ}
     {s h : Fin k → ℝ} {m : Fin k → ℕ} {C : ℝ} (hC : 0 ≤ C) (hh : ∀ l, 0 < h l)
@@ -301,7 +301,7 @@ private lemma cellAvgMultiConst_ge_one (m : ℕ) :
   exact Finset.single_le_sum (f := fun r ↦ |(cellAvgCoeff r : ℝ)| * 4 ^ r)
     (fun r _ ↦ by positivity) (Finset.mem_range.mpr (Nat.zero_lt_succ m))
 
-/-- Sharp $k$D cell-average reconstruction error bound (`\eqref{ecuacioncasond1}`):
+/-- Sharp $k$D cell-average reconstruction error bound (Section 2.2, Eq. (27)):
 for `f ∈ C^p(Ω)` with `2 * m l + 2 ≤ p` and `stencilBox s h m ⊆ Ω`,
 `|f s - multiCellAvgApprox f h m s|` is bounded with sharp coordinate orders `2 * m l + 2`. -/
 theorem multiCellAvgApprox_error_bound_of_le :
@@ -499,14 +499,15 @@ theorem multiCellAvgApprox_error_bound_of_le :
       _ = _ := by rw [← hprod_eq]
 
 /-- $k$D asymptotic convergence `|f s - multiCellAvgApprox f h m s| = O(∑ l, h l ^ (2 * m l + 2))`
-(`\eqref{ecuacioncasond1}`): uniform-step asymptotic theorem. -/
+(Section 2.2, Eq. (27)) for independent coordinate step sizes `h : Fin k → ℝ`. -/
 theorem multiCellAvgApprox_isBigO {k : ℕ} (m : Fin k → ℕ) {f : (Fin k → ℝ) → ℝ}
-    {Ω : Set (Fin k → ℝ)} {s : Fin k → ℝ} {δ : ℝ} (hδ : 0 < δ)
-    (hsub : stencilBox s (fun _ ↦ δ) m ⊆ Ω) (hΩ : UniqueDiffOn ℝ Ω)
+    {Ω : Set (Fin k → ℝ)} {s : Fin k → ℝ} {δ : Fin k → ℝ} (hδ : ∀ l, 0 < δ l)
+    (hsub : stencilBox s δ m ⊆ Ω) (hΩ : UniqueDiffOn ℝ Ω)
     {p : ℕ} (hmp : ∀ l, 2 * m l + 2 ≤ p) (hf : ContDiffOn ℝ p f Ω) :
-    (fun h₀ : ℝ ↦ f s - multiCellAvgApprox f (fun _ ↦ h₀) m s) =O[𝓝[>] (0 : ℝ)]
-      (fun h₀ : ℝ ↦ ∑ l : Fin k, h₀ ^ (2 * m l + 2)) := by
-  let B_δ := stencilBox s (fun _ ↦ δ) m
+    (fun h : Fin k → ℝ ↦ f s - multiCellAvgApprox f h m s)
+      =O[𝓝[{h : Fin k → ℝ | ∀ l, 0 < h l}] (0 : Fin k → ℝ)]
+      (fun h : Fin k → ℝ ↦ ∑ l : Fin k, h l ^ (2 * m l + 2)) := by
+  let B_δ := stencilBox s δ m
   have hM : ∀ l : Fin k, ∃ M_l : ℝ, 0 ≤ M_l ∧
       ∀ x ∈ B_δ, ‖iteratedFDerivWithin ℝ (2 * m l + 2) f Ω x‖ ≤ M_l := by
     intro l
@@ -514,66 +515,133 @@ theorem multiCellAvgApprox_isBigO {k : ℕ} (m : Fin k → ℕ) {f : (Fin k → 
       ((hf.of_le (Nat.cast_le.mpr (hmp l))).continuousOn_iteratedFDerivWithin le_rfl hΩ).norm.mono
         hsub
     obtain ⟨x_max, _, hx_max⟩ :=
-      (isCompact_stencilBox _ _ _).exists_isMaxOn ⟨s, self_mem_stencilBox s (fun _ ↦ hδ) m⟩ hcont_l
+      (isCompact_stencilBox _ _ _).exists_isMaxOn ⟨s, self_mem_stencilBox s hδ m⟩ hcont_l
     exact ⟨‖iteratedFDerivWithin ℝ (2 * m l + 2) f Ω x_max‖, norm_nonneg _, hx_max⟩
   choose M hM0 hMbd using hM
   by_cases hk : k = 0
   · subst hk
     rw [Asymptotics.isBigO_iff]
-    refine ⟨0, Filter.Eventually.of_forall fun h₀ ↦ ?_⟩
+    refine ⟨0, Filter.Eventually.of_forall fun h ↦ ?_⟩
     rw [multiCellAvgApprox_zero_dim, sub_self, norm_zero, zero_mul]
   · have hne : (Finset.univ : Finset (Fin k)).Nonempty :=
       ⟨⟨0, Nat.pos_of_ne_zero hk⟩, Finset.mem_univ _⟩
     let Msup : ℝ := Finset.univ.sup' hne fun l : Fin k ↦ |(cellAvgCoeff (m l + 1) : ℝ)| * M l
     let K₀ : ℝ :=
       (∏ l : Fin k, ∑ r ∈ Finset.range (m l + 1), |(cellAvgCoeff r : ℝ)| * 4 ^ r) * Msup
+    let δmin : ℝ := Finset.univ.inf' hne δ
+    have hδmin_pos : 0 < δmin := (Finset.lt_inf'_iff hne).mpr fun l _ ↦ hδ l
+    have hball_mem : Metric.ball (0 : Fin k → ℝ) δmin ∈
+        𝓝[{h : Fin k → ℝ | ∀ l, 0 < h l}] (0 : Fin k → ℝ) :=
+      nhdsWithin_le_nhds (Metric.ball_mem_nhds 0 hδmin_pos)
     rw [Asymptotics.isBigO_iff]
     refine ⟨K₀, ?_⟩
-    filter_upwards [Ioo_mem_nhdsGT hδ] with h₀ hh₀
-    have hsub_h : stencilBox s (fun _ ↦ h₀) m ⊆ B_δ := fun x hx ↦
+    filter_upwards [self_mem_nhdsWithin, hball_mem] with h hh_pos hh_ball
+    have hh_lt : ∀ l, h l < δ l := fun l ↦ by
+      have hl_norm : ‖h l‖ ≤ ‖h‖ := norm_le_pi_norm h l
+      have hnorm : ‖h‖ < δmin := by simpa [Metric.mem_ball, dist_zero_right] using hh_ball
+      have hδ_le : δmin ≤ δ l := Finset.inf'_le δ (Finset.mem_univ l)
+      exact (le_abs_self (h l)).trans_lt ((hl_norm.trans_lt hnorm).trans_le hδ_le)
+    have hsub_h : stencilBox s h m ⊆ B_δ := fun x hx ↦
       (mem_stencilBox _ _ _ _).mpr fun l ↦ by
         have hxl := (mem_stencilBox _ _ _ _).mp hx l
-        exact ⟨by nlinarith [hh₀.2, hxl.1], by nlinarith [hh₀.2, hxl.2]⟩
-    have hbd_h := multiCellAvgApprox_error_bound_of_le (fun _ ↦ hh₀.1) (hsub_h.trans hsub) hΩ
+        exact ⟨by nlinarith [hh_lt l, hxl.1], by nlinarith [hh_lt l, hxl.2]⟩
+    have hbd_h := multiCellAvgApprox_error_bound_of_le hh_pos (hsub_h.trans hsub) hΩ
       hmp hf hM0 fun l x hx ↦ hMbd l x (hsub_h hx)
     have hsum_le :
-        (∑ l : Fin k, |(cellAvgCoeff (m l + 1) : ℝ)| * M l * h₀ ^ (2 * m l + 2)) ≤
-          Msup * ∑ l : Fin k, h₀ ^ (2 * m l + 2) := by
+        (∑ l : Fin k, |(cellAvgCoeff (m l + 1) : ℝ)| * M l * h l ^ (2 * m l + 2)) ≤
+          Msup * ∑ l : Fin k, h l ^ (2 * m l + 2) := by
       rw [Finset.mul_sum]
       refine Finset.sum_le_sum fun l _ ↦ ?_
       exact mul_le_mul_of_nonneg_right
         (Finset.le_sup' (fun i : Fin k ↦ |(cellAvgCoeff (m i + 1) : ℝ)| * M i) (Finset.mem_univ l))
-        (pow_nonneg hh₀.1.le _)
+        (pow_nonneg (hh_pos l).le _)
     have hK_prod_nn :
         0 ≤ ∏ l : Fin k, ∑ r ∈ Finset.range (m l + 1), |(cellAvgCoeff r : ℝ)| * 4 ^ r :=
       Finset.prod_nonneg fun _ _ ↦ Finset.sum_nonneg fun _ _ ↦ by positivity
-    have hrhs_nn : 0 ≤ ∑ l : Fin k, h₀ ^ (2 * m l + 2) :=
-      Finset.sum_nonneg fun _ _ ↦ pow_nonneg hh₀.1.le _
+    have hrhs_nn : 0 ≤ ∑ l : Fin k, h l ^ (2 * m l + 2) :=
+      Finset.sum_nonneg fun l _ ↦ pow_nonneg (hh_pos l).le _
     rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg hrhs_nn]
     calc
-      |f s - multiCellAvgApprox f (fun _ ↦ h₀) m s|
+      |f s - multiCellAvgApprox f h m s|
         ≤ (∏ l : Fin k, ∑ r ∈ Finset.range (m l + 1), |(cellAvgCoeff r : ℝ)| * 4 ^ r) *
-            ∑ l : Fin k, |(cellAvgCoeff (m l + 1) : ℝ)| * M l * h₀ ^ (2 * m l + 2) := hbd_h
+            ∑ l : Fin k, |(cellAvgCoeff (m l + 1) : ℝ)| * M l * h l ^ (2 * m l + 2) := hbd_h
       _ ≤ (∏ l : Fin k, ∑ r ∈ Finset.range (m l + 1), |(cellAvgCoeff r : ℝ)| * 4 ^ r) *
-            (Msup * ∑ l : Fin k, h₀ ^ (2 * m l + 2)) :=
+            (Msup * ∑ l : Fin k, h l ^ (2 * m l + 2)) :=
           mul_le_mul_of_nonneg_left hsum_le hK_prod_nn
-      _ = K₀ * ∑ l : Fin k, h₀ ^ (2 * m l + 2) := by dsimp [K₀]; ring
+      _ = K₀ * ∑ l : Fin k, h l ^ (2 * m l + 2) := by dsimp [K₀]; ring
 
-/-- 2D specialization of `multiCellAvgApprox_isBigO` (`\eqref{ecuacion4general}`, Appendix A). -/
+/-- Uniform-step specialization of `multiCellAvgApprox_isBigO`. -/
+theorem multiCellAvgApprox_isBigO_uniform {k : ℕ} (m : Fin k → ℕ) {f : (Fin k → ℝ) → ℝ}
+    {Ω : Set (Fin k → ℝ)} {s : Fin k → ℝ} {δ : ℝ} (hδ : 0 < δ)
+    (hsub : stencilBox s (fun _ ↦ δ) m ⊆ Ω) (hΩ : UniqueDiffOn ℝ Ω)
+    {p : ℕ} (hmp : ∀ l, 2 * m l + 2 ≤ p) (hf : ContDiffOn ℝ p f Ω) :
+    (fun h₀ : ℝ ↦ f s - multiCellAvgApprox f (fun _ ↦ h₀) m s) =O[𝓝[>] (0 : ℝ)]
+      (fun h₀ : ℝ ↦ ∑ l : Fin k, h₀ ^ (2 * m l + 2)) := by
+  have htend : Filter.Tendsto (fun h₀ : ℝ ↦ (fun _ : Fin k ↦ h₀)) (𝓝[>] (0 : ℝ))
+      (𝓝[{h : Fin k → ℝ | ∀ l, 0 < h l}] (0 : Fin k → ℝ)) :=
+    tendsto_nhdsWithin_iff.mpr
+      ⟨(continuous_pi fun _ ↦ continuous_id).continuousAt.tendsto.mono_left nhdsWithin_le_nhds,
+        eventually_nhdsWithin_of_forall fun _ h₀ _ ↦ h₀⟩
+  exact (multiCellAvgApprox_isBigO m (fun _ ↦ hδ) hsub hΩ hmp hf).comp_tendsto htend
+
+/-- 2D anisotropic specialization of `multiCellAvgApprox_isBigO` (Eq. (66),
+Appendix A). -/
 theorem cellAvgApprox2D_isBigO (m₀ m₁ : ℕ) {f : (Fin 2 → ℝ) → ℝ}
+    {Ω : Set (Fin 2 → ℝ)} {s : Fin 2 → ℝ} {δ₀ δ₁ : ℝ} (hδ₀ : 0 < δ₀) (hδ₁ : 0 < δ₁)
+    (hsub : stencilBox s ![δ₀, δ₁] ![m₀, m₁] ⊆ Ω) (hΩ : UniqueDiffOn ℝ Ω)
+    {p : ℕ} (hm0 : 2 * m₀ + 2 ≤ p) (hm1 : 2 * m₁ + 2 ≤ p) (hf : ContDiffOn ℝ p f Ω) :
+    (fun h : ℝ × ℝ ↦ f s - multiCellAvgApprox f ![h.1, h.2] ![m₀, m₁] s)
+      =O[𝓝[Set.Ioi (0 : ℝ) ×ˢ Set.Ioi (0 : ℝ)] (0, 0)]
+      (fun h : ℝ × ℝ ↦ h.1 ^ (2 * m₀ + 2) + h.2 ^ (2 * m₁ + 2)) := by
+  have hδ : ∀ l : Fin 2, 0 < ![δ₀, δ₁] l := fun l ↦ by
+    fin_cases l
+    · exact hδ₀
+    · exact hδ₁
+  have hmp : ∀ l : Fin 2, 2 * (![m₀, m₁] l) + 2 ≤ p := fun l ↦ by
+    fin_cases l
+    · exact hm0
+    · exact hm1
+  have htend : Filter.Tendsto (fun h : ℝ × ℝ ↦ ![h.1, h.2])
+      (𝓝[Set.Ioi (0 : ℝ) ×ˢ Set.Ioi (0 : ℝ)] (0, 0))
+      (𝓝[{h : Fin 2 → ℝ | ∀ l, 0 < h l}] (0 : Fin 2 → ℝ)) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
+    · have hcont : Continuous (fun h : ℝ × ℝ ↦ (![h.1, h.2] : Fin 2 → ℝ)) :=
+        continuous_pi fun l ↦ by fin_cases l <;> [exact continuous_fst; exact continuous_snd]
+      have hz : (![(0 : ℝ), 0] : Fin 2 → ℝ) = 0 := by ext l; fin_cases l <;> rfl
+      simpa only [hz] using (hcont.tendsto ((0 : ℝ), (0 : ℝ))).mono_left nhdsWithin_le_nhds
+    · exact eventually_nhdsWithin_of_forall fun h hh l ↦ by
+        fin_cases l
+        · exact hh.1
+        · exact hh.2
+  have hres := (multiCellAvgApprox_isBigO ![m₀, m₁] hδ hsub hΩ hmp hf).comp_tendsto htend
+  simpa only [Function.comp_def, Fin.sum_univ_two, Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.cons_val_fin_one] using hres
+
+/-- Uniform-step 2D specialization of `cellAvgApprox2D_isBigO` (Eq. (66),
+Appendix A). -/
+theorem cellAvgApprox2D_isBigO_uniform (m₀ m₁ : ℕ) {f : (Fin 2 → ℝ) → ℝ}
     {Ω : Set (Fin 2 → ℝ)} {s : Fin 2 → ℝ} {δ : ℝ} (hδ : 0 < δ)
     (hsub : stencilBox s (fun _ ↦ δ) ![m₀, m₁] ⊆ Ω) (hΩ : UniqueDiffOn ℝ Ω)
     {p : ℕ} (hm0 : 2 * m₀ + 2 ≤ p) (hm1 : 2 * m₁ + 2 ≤ p) (hf : ContDiffOn ℝ p f Ω) :
     (fun h₀ : ℝ ↦ f s - multiCellAvgApprox f (fun _ ↦ h₀) ![m₀, m₁] s) =O[𝓝[>] (0 : ℝ)]
       (fun h₀ : ℝ ↦ h₀ ^ (2 * m₀ + 2) + h₀ ^ (2 * m₁ + 2)) := by
-  have hmp : ∀ l : Fin 2, 2 * (![m₀, m₁] l) + 2 ≤ p := fun l ↦ by
-    fin_cases l
-    · exact hm0
-    · exact hm1
-  simpa only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-    using multiCellAvgApprox_isBigO ![m₀, m₁] hδ hsub hΩ hmp hf
+  have hsub' : stencilBox s ![δ, δ] ![m₀, m₁] ⊆ Ω := by
+    convert hsub using 2
+    ext l
+    fin_cases l <;> rfl
+  have htend : Filter.Tendsto (fun h₀ : ℝ ↦ (h₀, h₀)) (𝓝[>] (0 : ℝ))
+      (𝓝[Set.Ioi (0 : ℝ) ×ˢ Set.Ioi (0 : ℝ)] (0, 0)) :=
+    tendsto_nhdsWithin_iff.mpr
+      ⟨(continuous_id.prodMk continuous_id).continuousAt.tendsto.mono_left nhdsWithin_le_nhds,
+        eventually_nhdsWithin_of_forall fun _ hh₀ ↦ ⟨hh₀, hh₀⟩⟩
+  have hres := (cellAvgApprox2D_isBigO m₀ m₁ hδ hδ hsub' hΩ hm0 hm1 hf).comp_tendsto htend
+  have hfn : ∀ x : ℝ, (![x, x] : Fin 2 → ℝ) = fun _ ↦ x := fun x ↦ by
+    ext l
+    fin_cases l <;> rfl
+  simp only [Function.comp_def, hfn] at hres
+  exact hres
 
-/-! ### 2. Explicit 2D and 3D Examples (`\eqref{ecuacion5}`, `\eqref{ecuacion6}`, Section 2.2) -/
+/-! ### 2. Explicit 2D and 3D Examples (Eq. (67), Eq. (76), Section 2.2) -/
 
 private lemma axisEvenDiff_eq_iterate {k : ℕ} (g : (Fin k → ℝ) → ℝ) (h : Fin k → ℝ)
     (l : Fin k) (r : ℕ) (s : Fin k → ℝ) :
@@ -631,7 +699,7 @@ private lemma axisEvenDiff_eq_iterate {k : ℕ} (g : (Fin k → ℝ) → ℝ) (h
         omega⟩)
     (fun a _ ↦ by simp)
 
-/-- Appendix A Example `\eqref{ecuacion5}` (`L925-936`): explicit 2D `m = (1, 1)` stencil
+/-- Appendix A Example A.1 (Eq. (67), `L925-936`): explicit 2D `m = (1, 1)` stencil
 weights `1, -1/24, 1/576`, 9-point expansion, and `O(h₀^4)` accuracy. -/
 theorem cellAvgApprox2D_ex11_eq (f : (Fin 2 → ℝ) → ℝ) (h₀ a b : ℝ) :
     let fbar := multiCellAverage f ![h₀, h₀]
@@ -745,7 +813,7 @@ theorem cellAvgApprox2D_ex11_eq (f : (Fin 2 → ℝ) → ℝ) (h₀ a b : ℝ) :
   rw [h00, h10, h01, h11]
   ring
 
-/-- Appendix A Example `\eqref{ecuacion6}` (`L1004-1021`): explicit 2D `m = (2, 1)` stencil
+/-- Appendix A Example A.2 (Eq. (76), `L1004-1021`): explicit 2D `m = (2, 1)` stencil
 with weights `1, -1/24, 3/640, 1/576, -1/5120`. -/
 theorem cellAvgApprox2D_ex21_eq (f : (Fin 2 → ℝ) → ℝ) (h₀ a b : ℝ) :
     let fbar := multiCellAverage f ![h₀, h₀]

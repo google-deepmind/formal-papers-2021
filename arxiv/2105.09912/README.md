@@ -1,5 +1,7 @@
 # Formalization of arXiv:2105.09912v1
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 This section documents five statement discrepancies encountered in the compiled source of `arXiv:2105.09912v1` (`main.tex`), together with compiling Lean 4 counterexamples on genuine carriers and the corresponding sharp amended statements. None of these items alters the main structural theorems of the paper (Theorem II.2, Corollary II.3, or Theorem III.5).

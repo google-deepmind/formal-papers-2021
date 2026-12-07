@@ -1,5 +1,7 @@
 # Witnessing Bell Violations Through Probabilistic Negativity (`arXiv:2105.01685v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 1. **Theorem 2 (``), Equation `(14)` (`\eqref{eq:neg_cases_n}`), and repeated display formulas in Appendix B (``, lines 609–614) and Appendix C (``, lines 670–675) of `Witnessing_Bell_violations_through_probabilistic_negativity.tex` (`arXiv:2105.01685v1`) — branch-condition index in the $n$-setting step witness $\mathcal{N}^{(x)}(\tilde{P}_\Lambda)$.**

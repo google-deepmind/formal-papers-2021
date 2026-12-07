@@ -1,5 +1,7 @@
 # Multiperiod Optimal Electricity and Gas Flow (`arXiv:2106.13240v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Sleiman Mhanna, Isam Saedi, and Pierluigi Mancarella, *Iterative LP-based Methods for the Multiperiod Optimal Electricity and Gas Flow Problem*, `arXiv:2106.13240v1` (DOI [`10.1109/TPWRS.2021.3092760`](https://doi.org/10.1109/TPWRS.2021.3092760)).
 
 ## Formalization Notes

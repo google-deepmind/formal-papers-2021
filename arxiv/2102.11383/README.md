@@ -1,5 +1,7 @@
 # A Generalized Eulerian-Lagrangian Discontinuous Galerkin Method for Transport Problems
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical theory, numerical schemes, stability and equivalence theorems, discrete geometric conservation law (DGCL), maximum principle preserving (MPP) limiters, and analytical PDE test problems in Xue Hong and Jing-Mei Qiu, *A Generalized Eulerian-Lagrangian Discontinuous Galerkin Method for Transport Problems* (`arXiv:2102.11383v1`).
 
 ## Formalization Notes

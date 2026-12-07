@@ -1,25 +1,27 @@
 # Injectivity of Sampled Gabor Phase Retrieval in Spaces with General Integrability Conditions
 
-A Lean 4 formalization of `arXiv:2112.10136v1` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+A Lean 4 formalization of `arXiv:2112.10136v4` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
 
 - **Title**: *Injectivity of sampled Gabor phase retrieval in spaces with general integrability conditions*
 - **Author(s)**: Matthias Wellershoff
 - **Copyright**: Copyright © 2024 Matthias Wellershoff (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.10136 (`arXiv:2112.10136v1`); DOI: https://doi.org/10.1016/j.jmaa.2023.127692; Journal of Mathematical Analysis and Applications 530 (2024), 127692
+- **Source**: https://arxiv.org/abs/2112.10136 (`arXiv:2112.10136v4`); DOI: https://doi.org/10.1016/j.jmaa.2023.127692; Journal of Mathematical Analysis and Applications 530 (2024), 127692
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` file are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope & Coverage
 
-- **Formalized Version**: `arXiv:2112.10136v1` (`wellershoff2021injectivity.tex`).
-- **Coverage**: Formalizes all definitions, lemmas, and theorems of Sections 1, 2, and 3 of `arXiv:2112.10136v1`, together with the supporting background theories (fractional Fourier transform on $\mathcal{S}(\mathbb{R})$ and $\mathcal{S}'(\mathbb{R})$, $L^p$ Paley–Wiener spaces, Beurling's lower uniform density and sampling theorem, real-exponent Müntz–Szász approximation, and Zalik's Gaussian-translate completeness theorem). Three minor sign/exponent discrepancies in the printed statements of Lemma 2.1 (`lem:frftandgabor`), Lemma 2.4 (`lem:acha_masterlockI`), and Theorem 3.2 (`thm:generalised_main_thm`) are documented in `## Formalization Notes` below alongside compiling counterexamples and sharp repaired formulations.
+- **Formalized Version**: `arXiv:2112.10136v4` (`wellershoff2021injectivity.tex`).
+- **Coverage**: Formalizes all definitions, lemmas, and theorems of Sections 1, 2, and 3 of `arXiv:2112.10136v4`, together with the supporting background theories (fractional Fourier transform on $\mathcal{S}(\mathbb{R})$ and $\mathcal{S}'(\mathbb{R})$, $L^p$ Paley–Wiener spaces, Beurling's lower uniform density and sampling theorem, real-exponent Müntz–Szász approximation, and Zalik's Gaussian-translate completeness theorem). Three minor sign/exponent discrepancies in the printed statements of Lemma 2.1 (`lem:frftandgabor`), Lemma 2.4 (`lem:acha_masterlockI`), and Theorem 3.2 (`thm:generalised_main_thm`) are documented in `## Formalization Notes` below alongside compiling counterexamples and sharp repaired formulations.
 
 ## Formalization Notes
 
-Three minor discrepancies between the printed text of `arXiv:2112.10136v1` (`wellershoff2021injectivity.tex`) and the exact mathematical statements were identified, formally refuted under standard Lean axioms, and proved in sharp repaired form:
+Three minor discrepancies between the printed text of `arXiv:2112.10136v4` (`wellershoff2021injectivity.tex`) and the exact mathematical statements were identified, formally refuted under standard Lean axioms, and proved in sharp repaired form:
 
 1. **Sign of the rotation angle and cross-term phase in Lemma 2.1 (`lem:frftandgabor`, `wellershoff2021injectivity.tex:394`)**
    - **Discrepancy**: With the paper's conventions
@@ -80,7 +82,7 @@ Three minor discrepancies between the printed text of `arXiv:2112.10136v1` (`wel
 
 ## Source-to-Formalization Correspondence
 
-| Source Reference (`arXiv:2112.10136v1`) | Section | Lean Declaration (`Papers.arxiv_2112_10136.*`) | Status |
+| Source Reference (`arXiv:2112.10136v4`) | Section | Lean Declaration (`Papers.arxiv_2112_10136.*`) | Status |
 | :--- | :--- | :--- | :--- |
 | Eq. (1) (`eq:equivalence`) & operator $\mathcal{A}$ | Sec. 1 | `PhaseEquiv`, `phaseSetoid`, `phaseRetrievalOp`, `injective_phaseRetrievalOp_on_iff` | Formalized |
 | Theorem 1.1 (`thm:simplemaintheorem`) | Sec. 1 | `simple_main_theorem`, `simple_main_theorem_lp`, `simple_main_theorem_lp_stft`, `simple_main_theorem_phaseRetrievalOp`, `nonvacuity_simple_main_theorem` | Formalized |

@@ -26,7 +26,7 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 # Finite-Dimensional Spark Density, Operator Perturbation, and Non-Density of Norm Retrieval
 
 Formalization of Section 4 (lines 464–571) of `main.tex`
-(`arXiv:2107.09606v1`) under standard Lean axioms, covering density of finite-dimensional phase
+(`arXiv:2107.09606v2`) under standard Lean axioms, covering density of finite-dimensional phase
 and norm retrieval frames for `2n - 1 ≤ m`, repaired subspace-perturbation estimates
 (``) with counterexamples to the un-repaired source claims, and
 repaired norm-retrieval perturbation instability (``)
@@ -61,7 +61,7 @@ with counterexample and the non-density corollary for `m ≤ 2n - 2`.
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2107.09606v1`, lines 464–571):
+From `main.tex` (`arXiv:2107.09606v2`, lines 464–571):
 - Density remarks for `2n - 1 ≤ m` (lines 471–475): `dense_doesPhaseRetrieval_and_isHilbertFrame`,
   `dense_doesNormRetrieval_and_isHilbertFrame`, `dense_doesNormRetrieval_finrank`.
 - Theorem 4.2 (``, lines 478–544): `perturbationOp`, `perturbationEquiv`,

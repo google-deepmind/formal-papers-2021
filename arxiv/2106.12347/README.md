@@ -1,5 +1,7 @@
 # Topology-preserving Scan-based Immersed Isogeometric Analysis
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of:
 
 - **Authors**: Sai C. Divi, Clemens V. Verhoosel, Ferdinando Auricchio, Alessandro Reali, and
@@ -28,7 +30,7 @@ proved under standard Lean axioms.
 ### 1. Three-Dimensional Region Euler Characteristic (`adaptive_segmentation.tex`, Eq. (19))
 
 - **Compiled source location (`arXiv:2106.12347v1`)**: Section 3.1.2 ("Window image comparison",
-  `chapters/adaptive_segmentation.tex`, lines 74–78, Eq. (19), `\label{eq:euler_number}`).
+  `chapters/adaptive_segmentation.tex`, lines 74–78, Eq. (19)).
 - **Note**: In setting up the moving-window topology-comparison operator for
   two- and three-dimensional voxel images ($n_d \in \{2, 3\}$), Eq. (19) defines the Euler
   characteristic of each vertex-connected voxel region $R \in \mathcal{R}_V$ by
@@ -68,9 +70,8 @@ proved under standard Lean axioms.
 ### 2. Nitsche Pressure Boundary Coupling in Weak Stokes (`2Dstokes.tex`, Eq. (46b))
 
 - **Compiled source location (`arXiv:2106.12347v1`)**: Section 5.2 ("Flow through a carotid artery:
-  a Stokes flow problem", `chapters/2Dstokes.tex`, lines 17–33, Eq. (45) `\label{eq:weak_stokes}`
-  and subequation (46b)).
-- **Note**: For the strong Stokes system `\label{eq:strong_stokes}` where the
+  a Stokes flow problem", `chapters/2Dstokes.tex`, lines 17–33, Eq. (45) and subequation (46b)).
+- **Note**: For the strong Stokes system (Eq. (44)) where the
   no-slip condition $\boldsymbol{u} = \boldsymbol{0}$ on the immersed wall
   $\Gamma_D = \partial\Omega \setminus \partial\mathcal{A}$ is imposed weakly by Nitsche's method
   (so trial and test velocities in $\boldsymbol{V}^h$ do not vanish on $\Gamma_D$), Eq. (46a)

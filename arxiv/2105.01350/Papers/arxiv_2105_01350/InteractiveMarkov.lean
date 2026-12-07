@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Onur Günlü, Ueli Maurer, João Ribeiro,
-   "Effects of Quantization on the Multiple-Round Secret-Key Capacity", arXiv:2105.01350 (v1),
+   "Effects of Quantization on the Multiple-Round Secret-Key Capacity", arXiv:2105.01350 (v3),
    https://arxiv.org/abs/2105.01350. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2105_01350.Protocol
 
 This module proves the round-by-round interactive Markov monotonicity inequality
 `I(K_A; K_B | F^{2ℓ}, Z_q^n) ≤ n · I(X_q; Y_q | Z_q)` for any `ℓ`-round interactive secret-key
-(SK) agreement protocol on the quantized satellite source (`arXiv:2105.01350v1`, Section III),
+(SK) agreement protocol on the quantized satellite source (`arXiv:2105.01350v3`, Section III),
 proved under standard Lean axioms.
 
 ## Main declarations
@@ -28,7 +28,7 @@ proved under standard Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2105.01350v1`, Section III (``, lines 403–406, Maurer 1993
+- `arXiv:2105.01350v3`, Section III (``, lines 403–406, Maurer 1993
   interactive SK converse step).
 
 ## Formalization Notes

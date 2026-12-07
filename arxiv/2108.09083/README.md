@@ -1,5 +1,7 @@
 # Stationarity of a Geometrically Discounted Unrestricted Autoregression Process
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical model, matrix perturbation analysis, and stationarity bounds in *A Theoretical Analysis of the Stationarity of an Unrestricted Autoregression Process* (`arXiv:2108.09083v1`).
 
 ## Formalization Notes

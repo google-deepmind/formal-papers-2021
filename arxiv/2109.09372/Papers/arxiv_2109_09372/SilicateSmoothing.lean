@@ -16,7 +16,7 @@ degree-two smoothing invariance of geodesic packing and transversal numbers used
 
 * Paul Manuel, Boštjan Brešar, and Sandi Klavžar,
   *The geodesic transversal problem on some networks*,
-  `arXiv:2109.09372v1` (`https://arxiv.org/abs/2109.09372`),
+  `arXiv:2109.09372v2` (`https://arxiv.org/abs/2109.09372`),
   dedicated to the public domain under `CC0 1.0 Universal`
   (`https://creativecommons.org/publicdomain/zero/1.0/`).
 

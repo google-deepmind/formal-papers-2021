@@ -57,7 +57,7 @@ carrier `SublinearExpectationSpace`, the axioms `IsSublinearExpectationSpace`, n
 * Eq. (6): `coordRV`, `coordProj`, `coordFiltration`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -71,7 +71,7 @@ namespace Papers.arxiv_2107_02465
 section LipschitzDefs
 
 /-- `φ : X → ℝ` is `L`-Lipschitz with nonnegative constant `L : ℝ`. -/
-def IsLipschitzWith {X : Type*} [PseudoMetricSpace X] (L : ℝ) (φ : X → ℝ) : Prop :=
+@[expose] def IsLipschitzWith {X : Type*} [PseudoMetricSpace X] (L : ℝ) (φ : X → ℝ) : Prop :=
   0 ≤ L ∧ ∀ x y : X, |φ x - φ y| ≤ L * dist x y
 
 /-- Definitional unfolding of `IsLipschitzWith`. -/
@@ -84,7 +84,7 @@ theorem isLipschitzWith_def {X : Type*} [PseudoMetricSpace X] (L : ℝ) (φ : X 
     IsLipschitzWith L φ ↔ 0 ≤ L ∧ ∀ x y : X, |φ x - φ y| ≤ L * dist x y := Iff.rfl
 
 /-- `φ : X → ℝ` is Lipschitz (`φ ∈ C_{Lip}(X)`). -/
-def IsLipschitz {X : Type*} [PseudoMetricSpace X] (φ : X → ℝ) : Prop :=
+@[expose] def IsLipschitz {X : Type*} [PseudoMetricSpace X] (φ : X → ℝ) : Prop :=
   ∃ L : ℝ, IsLipschitzWith L φ
 
 /-- Definitional unfolding of `IsLipschitz`. -/
@@ -96,7 +96,7 @@ theorem isLipschitz_def {X : Type*} [PseudoMetricSpace X] (φ : X → ℝ) :
     IsLipschitz φ ↔ ∃ L : ℝ, IsLipschitzWith L φ := Iff.rfl
 
 /-- `φ : X → ℝ` is bounded and Lipschitz (`φ ∈ C_{b,Lip}(X)`). -/
-def IsBoundedLipschitz {X : Type*} [PseudoMetricSpace X] (φ : X → ℝ) : Prop :=
+@[expose] def IsBoundedLipschitz {X : Type*} [PseudoMetricSpace X] (φ : X → ℝ) : Prop :=
   (∃ B : ℝ, ∀ x : X, |φ x| ≤ B) ∧ IsLipschitz φ
 
 /-- Definitional unfolding of `IsBoundedLipschitz`. -/
@@ -133,7 +133,7 @@ theorem IsBoundedLipschitz.continuous {X : Type*} [PseudoMetricSpace X] {φ : X 
   hφ.isLipschitz.continuous
 
 /-- Bundle a bounded Lipschitz function as a Mathlib `BoundedContinuousFunction`. -/
-def IsBoundedLipschitz.toBoundedContinuousFunction {X : Type*} [PseudoMetricSpace X]
+@[expose] def IsBoundedLipschitz.toBoundedContinuousFunction {X : Type*} [PseudoMetricSpace X]
     {φ : X → ℝ} (hφ : IsBoundedLipschitz φ) : X →ᵇ ℝ :=
   BoundedContinuousFunction.ofNormedAddCommGroup φ hφ.continuous (max hφ.1.choose 0)
     fun x ↦ (Real.norm_eq_abs (φ x)).trans_le ((hφ.1.choose_spec x).trans (le_max_left _ _))
@@ -264,7 +264,7 @@ end LipschitzDefs
 section Clamping
 
 /-- Symmetric clamping `clampR N x = max (-N) (min N x)` onto `[-N, N]`. -/
-def clampR (N x : ℝ) : ℝ := max (-N) (min N x)
+@[expose] def clampR (N x : ℝ) : ℝ := max (-N) (min N x)
 
 /-- Definitional unfolding of `clampR`. -/
 theorem clampR_def (N x : ℝ) : clampR N x = max (-N) (min N x) := rfl
@@ -326,7 +326,7 @@ theorem abs_clampR_sub_self_le_rpow_div {N r : ℝ} (hN : 0 < N) (hr : 1 < r) (x
           rw [← Real.rpow_add hx_pos, show (1 : ℝ) + (r - 1) = r by ring]
 
 /-- Coordinatewise clamping `clampVec N x` on `Fin n → ℝ`. -/
-def clampVec {n : ℕ} (N : ℝ) (x : Fin n → ℝ) : Fin n → ℝ :=
+@[expose] def clampVec {n : ℕ} (N : ℝ) (x : Fin n → ℝ) : Fin n → ℝ :=
   fun i ↦ clampR N (x i)
 
 /-- Definitional unfolding of `clampVec`. -/
@@ -393,7 +393,7 @@ structure SublinearExpectationSpace (Ω : Type*) where
   expect : carrier → ℝ
 
 /-- Axioms for a sublinear expectation space `(Ω, ℋ, 𝔼̂)`. -/
-def IsSublinearExpectationSpace {Ω : Type*} (S : SublinearExpectationSpace Ω) : Prop :=
+@[expose] def IsSublinearExpectationSpace {Ω : Type*} (S : SublinearExpectationSpace Ω) : Prop :=
   (∀ c : ℝ, (fun _ : Ω ↦ c) ∈ S.carrier) ∧
   (∀ {X : Ω → ℝ}, X ∈ S.carrier → (fun ω ↦ |X ω|) ∈ S.carrier) ∧
   (∀ {n : ℕ} {φ : (Fin n → ℝ) → ℝ}, IsBoundedLipschitz φ →
@@ -475,7 +475,7 @@ theorem smul_eq (c : ℝ) (hc : 0 ≤ c) (X : S.carrier) : S.expect (c • X) = 
   hS.2.2.2.2.2.2 hc X
 
 /-- Distinguished unit random variable `ω ↦ 1` in `S.carrier`. -/
-def unitRV : S.carrier := ⟨fun _ ↦ 1, hS.const_mem 1⟩
+@[expose] def unitRV : S.carrier := ⟨fun _ ↦ 1, hS.const_mem 1⟩
 
 /-- Definitional unfolding of `unitRV`. -/
 theorem unitRV_def : hS.unitRV = ⟨fun _ ↦ 1, hS.const_mem 1⟩ := rfl
@@ -572,7 +572,7 @@ end IsSublinearExpectationSpace
 
 /-- Completeness of `(Ω, ℋ, 𝔼̂)`: sequential Cauchy completeness under `𝔼̂[|·|]` together with
 norm-dominated closure in `Ω → ℝ`. -/
-def IsComplete {Ω : Type*} (S : SublinearExpectationSpace Ω) : Prop :=
+@[expose] def IsComplete {Ω : Type*} (S : SublinearExpectationSpace Ω) : Prop :=
   (∀ u : ℕ → S.carrier,
     (∀ ε > 0, ∃ N : ℕ, ∀ m n : ℕ, N ≤ m → N ≤ n →
       ∃ hmn : (fun ω ↦ |(u m).1 ω - (u n).1 ω|) ∈ S.carrier,
@@ -691,7 +691,8 @@ section IndependenceAndFiltration
 
 /-- Two random variables `X, Y` on `(Ω, ℋ, 𝔼̂)` are identically distributed (`X =^d Y`) if
 `𝔼̂[φ(X)] = 𝔼̂[φ(Y)]` for all `φ ∈ C_{b,Lip}(ℝ)`. -/
-def IdenticallyDistributed {Ω : Type*} (S : SublinearExpectationSpace Ω) (X Y : Ω → ℝ) : Prop :=
+@[expose] def IdenticallyDistributed {Ω : Type*} (S : SublinearExpectationSpace Ω) (X Y : Ω → ℝ) :
+    Prop :=
   ∀ φ : ℝ → ℝ, IsBoundedLipschitz φ →
     ∀ (hX : (fun ω ↦ φ (X ω)) ∈ S.carrier) (hY : (fun ω ↦ φ (Y ω)) ∈ S.carrier),
       S.expect ⟨fun ω ↦ φ (X ω), hX⟩ = S.expect ⟨fun ω ↦ φ (Y ω), hY⟩
@@ -717,7 +718,7 @@ theorem IdenticallyDistributed.symm {Ω : Type*} {S : SublinearExpectationSpace 
   fun φ hφ hY hX ↦ (h φ hφ hX hY).symm
 
 /-- `Z` is independent of `Y : Ω → Fin k → ℝ` under `(Ω, ℋ, 𝔼̂)` (Definition 2.3). -/
-def IsIndependentOf {Ω : Type*} {k : ℕ} (S : SublinearExpectationSpace Ω)
+@[expose] def IsIndependentOf {Ω : Type*} {k : ℕ} (S : SublinearExpectationSpace Ω)
     (Y : Ω → Fin k → ℝ) (Z : Ω → ℝ) : Prop :=
   ∀ (φ : (Fin k → ℝ) × ℝ → ℝ), IsBoundedLipschitz φ →
     ∃ (hSlice : ∀ x : Fin k → ℝ, (fun ω ↦ φ (x, Z ω)) ∈ S.carrier)
@@ -775,7 +776,8 @@ theorem isIndependentOf_zero {Ω : Type*} {S : SublinearExpectationSpace Ω}
 
 /-- Sequential independence of a sequence `{X_n}_{n ≥ 0}` (Definition 2.3): for every `n ≥ 1`,
 `X_n` is independent of `(X_0, …, X_{n-1})`. -/
-def IsSeqIndependent {Ω : Type*} (S : SublinearExpectationSpace Ω) (X : ℕ → Ω → ℝ) : Prop :=
+@[expose] def IsSeqIndependent {Ω : Type*} (S : SublinearExpectationSpace Ω) (X : ℕ → Ω → ℝ) :
+    Prop :=
   ∀ n : ℕ, 1 ≤ n → IsIndependentOf S (fun ω (i : Fin n) ↦ X i.1 ω) (X n)
 
 /-- Definitional unfolding of `IsSeqIndependent`. -/
@@ -799,7 +801,7 @@ theorem IsSeqIndependent.isIndependentOf {Ω : Type*} {S : SublinearExpectationS
   · exact hX_ind n hn
 
 /-- Canonical `i`-th coordinate random variable `X̃_i(x) = x_i` on `ℝ^n` (Eq. (6)). -/
-def coordRV (n : ℕ) (i : Fin n) (x : Fin n → ℝ) : ℝ := x i
+@[expose] def coordRV (n : ℕ) (i : Fin n) (x : Fin n → ℝ) : ℝ := x i
 
 /-- Definitional unfolding of `coordRV`. -/
 theorem coordRV_def (n : ℕ) (i : Fin n) (x : Fin n → ℝ) : coordRV n i x = x i := rfl
@@ -813,7 +815,7 @@ theorem measurable_coordRV (n : ℕ) (i : Fin n) : Measurable (coordRV n i) :=
   (continuous_apply i).measurable
 
 /-- Prefix coordinate projection `ℝ^n → ℝ^{min k n}` (Eq. (6)). -/
-def coordProj (n k : ℕ) (x : Fin n → ℝ) : Fin (min k n) → ℝ :=
+@[expose] def coordProj (n k : ℕ) (x : Fin n → ℝ) : Fin (min k n) → ℝ :=
   fun i ↦ x ⟨i.1, Nat.lt_of_lt_of_le i.2 (min_le_right k n)⟩
 
 /-- Definitional unfolding of `coordProj`. -/
@@ -831,7 +833,7 @@ theorem measurable_coordProj (n k : ℕ) : Measurable (coordProj n k) :=
 
 /-- Canonical coordinate filtration `ℱ_k = σ(X̃_1, …, X̃_k)` (`ℱ_0 = {∅, ℝ^n}`) on `(ℝ^n, ℬ(ℝ^n))`
 (Eq. (6)). -/
-def coordFiltration (n : ℕ) :
+@[expose] def coordFiltration (n : ℕ) :
     Filtration ℕ (inferInstance : MeasurableSpace (Fin n → ℝ)) where
   seq k := MeasurableSpace.comap (coordProj n k) inferInstance
   mono' j k hjk := by

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jesse Geneson, Eunjeong Yi, "The distance-k
-   dimension of graphs", arXiv:2106.08303v1, https://arxiv.org/abs/2106.08303. Original paper
+   dimension of graphs", arXiv:2106.08303v2, https://arxiv.org/abs/2106.08303. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Tactic.FinCases
 # The Distance-$k$ Dimension of Specific Graph Classes
 
 Formalization of the graph-class formulas in Section 5 of Jesse Geneson and
-Eunjeong Yi, *"The distance-$k$ dimension of graphs"* (`arXiv:2106.08303v1`,
+Eunjeong Yi, *"The distance-$k$ dimension of graphs"* (`arXiv:2106.08303v2`,
 `main.tex`, lines 437--529; cycles and paths appear in
 `CycleBounds.lean` and `PathBounds.lean`):
 

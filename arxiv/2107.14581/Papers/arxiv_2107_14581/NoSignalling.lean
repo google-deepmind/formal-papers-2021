@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Matt Wilson and Giulio Chiribella, "Causality in Higher Order Process Theories",
-arXiv:2107.14581 (v1), https://arxiv.org/abs/2107.14581 (DOI: 10.4204/EPTCS.343.12; EPTCS 343,
+arXiv:2107.14581 (v2), https://arxiv.org/abs/2107.14581 (DOI: 10.4204/EPTCS.343.12; EPTCS 343,
 2021, pp. 265-300). Original paper copyright (c) 2021 Matt Wilson and Giulio Chiribella,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2107_14581.Causality
 This module formalizes Section 4.2 ("The no-signalling tensor product"), Section 4.3 ("Tensor
 product processes vs bipartite processes"), Appendix G, and the Erratum 3 counterexample and sharp
 repaired theorems for the `SWAP` triviality theorem of Wilson and Chiribella, *Causality in Higher
-Order Process Theories* (`arXiv:2107.14581v1`).
+Order Process Theories* (`arXiv:2107.14581v2`).
 
 ## Main declarations
 
@@ -49,7 +49,7 @@ Order Process Theories* (`arXiv:2107.14581v1`).
   `figs/provenonsig2_a.tikz`), and `bipartiteDynamic` / `bipartite_nonSignalling`
   (`figs/beamer_nonsig_A.tikz`, `figs/beamer_nonsig_B.tikz`, `figs/beamer_proof.tikz`).
 * Section 4.3 & Appendix G: `parManipCSMC` (`figs/parplace2new_a.tikz`, `figs/tensor.tikz`) and
-  the `SWAP` triviality theorem (`figs/trivial1_a.tikz`) in `arXiv:2107.14581v1`.
+  the `SWAP` triviality theorem (`figs/trivial1_a.tikz`) in `arXiv:2107.14581v2`.
 
 ## Formalization Notes
 

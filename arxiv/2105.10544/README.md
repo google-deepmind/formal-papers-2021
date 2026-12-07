@@ -1,5 +1,7 @@
 # Flow-Driven Spectral Chaos (FSC) Method for Long-Time Integration of Second-Order Stochastic Dynamical Systems
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Authors**: Hugo Esquivel, Arun Prakash, and Guang Lin
 - **Source**: *Journal of Computational and Applied Mathematics* **399** (2022), 113674 (`DOI: 10.1016/j.cam.2021.113674`); `arXiv:2105.10544v2` (`main1.tex`, `body1.tex`, `appendix1.tex`)
 - **Module namespace**: `Papers.arxiv_2105_10544.*` (`Papers/arxiv_2105_10544/`)

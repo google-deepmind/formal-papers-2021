@@ -1,5 +1,7 @@
 # Twisted Relative Rota–Baxter Operators on Leibniz Algebras and NS-Leibniz Algebras
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Apurba Das and Shuangjian Guo, *Twisted relative Rota-Baxter operators on Leibniz algebras and NS-Leibniz algebras* (`arXiv:2102.09752v1`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: J. van Waaij, B. J. K. Kleijn, "Uncertainty
    quantification and testing in a stochastic block model with two unequal communities",
-   arXiv:2105.08478 (v1), https://arxiv.org/abs/2105.08478. Original paper copyright (c) 2021 the
+   arXiv:2105.08478 (v2), https://arxiv.org/abs/2105.08478. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 Establishes two-sided ratio bounds for folded Bernoulli class-size weights and upper bounds,
 closed-form `n = 2` identities, and sharpness counterexamples for folded Beta-Bernoulli weights
-for the planted bisection model with two unequal communities (`arXiv:2105.08478v1`), proved under
+for the planted bisection model with two unequal communities (`arXiv:2105.08478v2`), proved under
 standard Lean axioms.
 
 ## Main declarations
@@ -46,11 +46,11 @@ standard Lean axioms.
 ## Source correspondence
 
 - `withmorepriors.tex`, Appendix C.5
-  and Appendix C.6, `arXiv:2105.08478v1`.
+  and Appendix C.6, `arXiv:2105.08478v2`.
 
 ## Formalization Notes
 
-- Statement discrepancy in Lemma D.6 (`withmorepriors.tex:2777-2792`, `arXiv:2105.08478v1`):
+- Statement discrepancy in Lemma D.6 (`withmorepriors.tex:2777-2792`, `arXiv:2105.08478v2`):
   the lemma assumes `\alpha, \beta > 0` and `n \ge \alpha + \beta - 2`, whereas the `(2 e)^n`
   upper bound requires `1 \le \alpha, \beta`
   (`Papers.arxiv_2105_08478.betaFoldedRatio_counterexample_of_lt_one` witnesses failure at

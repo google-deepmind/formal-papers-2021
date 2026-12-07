@@ -59,7 +59,7 @@ probabilistic-method design existence, and the union-bound upper estimate $\gamm
 
 ## Source correspondence
 
-Corresponds to `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.tex`):
+Corresponds to `arXiv:2101.06130v2` (`Group-testing-revision-submission-second.tex`):
 - Section 2.1 (`\label{sec:2.1}`), `\label{weak_solution}`, Lemma 1 (`\label{eq:N_gamma}`),
   Remark 1 (`\label{rem1}`) — `DesignSeparates`, `gammaProb`, `thresholdN`,
   `lemma1_seq_thresholdN`, `gammaProb_lt_of_ge_thresholdN`, `exists_design_le_gammaProb`.

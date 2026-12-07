@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrej Bauer, "Instance reducibility and
-   Weihrauch degrees", arXiv:2106.01734 (v2), https://arxiv.org/abs/2106.01734, DOI:
+   Weihrauch degrees", arXiv:2106.01734 (v5), https://arxiv.org/abs/2106.01734, DOI:
    https://doi.org/10.46298/lmcs-18(3:20)2022. Original paper copyright (c) 2022 Andrej Bauer,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (Section 5; see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -17,7 +17,7 @@ public import Papers.arxiv_2106_01734.Weihrauch
 # Examples of Instance Degrees and Extended Weihrauch Degrees
 
 This file formalizes Section 4 of Andrej Bauer, *Instance reducibility and Weihrauch degrees*
-(`arXiv:2106.01734v2`, `examples.tex`), under standard Lean axioms:
+(`arXiv:2106.01734v5`, `examples.tex`), under standard Lean axioms:
 * Section 4.1 (``): collapse of non-`¬¬`-dense degrees to `⊤` when
   `A' = ⊤`, the exponential assembly `N^N` (`natExpAsm`), Church's thesis `CT` as both a
   realizability predicate (`ctAsmPred`) and an extended Weihrauch predicate (`ctExtPred`),

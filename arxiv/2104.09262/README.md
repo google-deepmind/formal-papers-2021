@@ -1,5 +1,7 @@
 # Formalization of *Efficient formulation of a geometrically nonlinear beam element* (`arXiv:2104.09262v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Milan Jirásek, Emma La Malfa Ribolla, and Martin Horák**, *"Efficient formulation of a geometrically nonlinear beam element"*, `arXiv:2104.09262v1` (submitted 2021-04-19).
 
 ## Source & Attribution

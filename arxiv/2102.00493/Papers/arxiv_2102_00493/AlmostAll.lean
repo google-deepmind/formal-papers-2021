@@ -7,7 +7,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Edmund Weitz, "Hausdorff's forgotten proof
-   that almost all numbers are normal", arXiv:2102.00493v2, https://arxiv.org/abs/2102.00493v2,
+   that almost all numbers are normal", arXiv:2102.00493v5, https://arxiv.org/abs/2102.00493v5,
    DOI: https://doi.org/10.1007/s00591-021-00303-w. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -29,7 +29,7 @@ import Mathlib.Topology.Order.IntermediateValue
 # Lebesgue Measure, Interval-Cover Null Sets, and Almost-Everywhere Properties
 
 Formalization of Section 2 ("Almost all") of Edmund Weitz, *Hausdorff's forgotten proof that
-almost all numbers are normal* (`main.tex`, `arXiv:2102.00493v2`),
+almost all numbers are normal* (`main.tex`, `arXiv:2102.00493v5`),
 developing the interval-cover definition of Lebesgue null sets, its equivalence with
 `MeasureTheory.volume s = 0`, countable-set and countable-union nullness lemmas, subset monotonicity
 and finite additivity, concrete interval/finite/rational witnesses, and the relative "almost all on

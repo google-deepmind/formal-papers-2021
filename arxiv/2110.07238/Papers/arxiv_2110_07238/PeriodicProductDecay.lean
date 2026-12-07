@@ -24,7 +24,7 @@ import TauCeti.Analysis.Matrix.L2OpNorm
 
 This module formalizes the spectral-radius norm decay and periodic Jacobian perturbation estimates
 needed for Theorem 1, Remark 1, and Remark 2 of Mikhaeil, Monfared, and Durstewitz
-(`arXiv:2110.07238v1`):
+(`arXiv:2110.07238v3`):
 
 - **Schur-stability operator-norm decay**: `norm_pow_le_of_isSchurStable`,
   `norm_pow_le_of_forall_mem_spectrum_norm_lt_one`, and `norm_pow_le_of_spectralRadius_lt_one`,

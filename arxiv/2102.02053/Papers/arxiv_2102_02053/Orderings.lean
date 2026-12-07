@@ -12,7 +12,7 @@ characterization of $2$-selectors, selectors induced by compatible linear orders
 passage of $2$-selectors to associated discrete bornological coarse spaces, coarse-embedding
 descent and coarse invariance of selectors, and the interval-base characterization of discrete
 coarse spaces admitting $2$-selectors from Igor Protasov, *Selectors and orderings of coarse spaces*
-(`main.tex`, arXiv:2102.02053v1).
+(`main.tex`, arXiv:2102.02053v3).
 
 ## Main declarations
 
@@ -63,7 +63,7 @@ coarse spaces admitting $2$-selectors from Igor Protasov, *Selectors and orderin
 
 ## Source correspondence
 
-- Specification file: `main.tex` (arXiv:2102.02053v1):
+- Specification file: `main.tex` (arXiv:2102.02053v3):
   - Section 1, Theorem 1 [8]:
     `Papers.arxiv_2102_02053.isCompatibleOrder_ofBornology_of_isBase_Icc`,
     `Papers.arxiv_2102_02053.admitsTwoSelector_ofBornology_iff_exists_interval_isBase`.

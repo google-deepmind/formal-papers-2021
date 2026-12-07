@@ -8,7 +8,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ajil Jalal, Marius Arvinte, Giannis Daras,
    Eric Price, Alexandros G. Dimakis, Jonathan I. Tamir, "Robust Compressed Sensing MRI with
-   Deep Generative Priors", arXiv:2108.01368 (v1), https://arxiv.org/abs/2108.01368. Original
+   Deep Generative Priors", arXiv:2108.01368 (v2), https://arxiv.org/abs/2108.01368. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
 /-!
 # Core Definitions for Robust Compressed Sensing MRI with Deep Generative Priors
 
-This module defines the mathematical objects of Jalal et al. (`arXiv:2108.01368v1`):
+This module defines the mathematical objects of Jalal et al. (`arXiv:2108.01368v2`):
 
 * Multi-coil MRI forward model `mriCoilForward`, `mriCoilMeasurement`, `mriMultiCoilForward`,
   acceleration factor `mriAccelerationFactor`, root-sum-of-squares estimator `rssEstimate`, and
@@ -122,7 +122,7 @@ theorem rssEstimate_nonneg {Nc N : ℕ} (FH : Matrix (Fin N) (Fin N) ℂ)
 /-! ### Section 3: Total Variation, Approximate Covering Number, and `(δ, α)`-`W_∞` Divergence -/
 
 /-- Normalized `[0, 1]` total variation distance `TV(μ, ν) = (1 / 2) * tvDist μ ν` between two
-measures, matching the `[0, 1]` normalization in Lemmas B.2 and B.3 of `arXiv:2108.01368v1`. -/
+measures, matching the `[0, 1]` normalization in Lemmas B.2 and B.3 of `arXiv:2108.01368v2`. -/
 def tvDistHalf {α : Type*} [MeasurableSpace α] (μ ν : Measure α) : ℝ :=
   (1 / 2 : ℝ) * MeasureTheory.tvDist μ ν
 

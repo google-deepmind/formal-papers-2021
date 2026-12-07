@@ -25,8 +25,8 @@ import Papers.arxiv_2106_03057.Prop4SinglePrime
 /-!
 # Twisted First Moment Lower Bound (`prop_four_of_rh`, Proposition 3.4)
 
-This module formalizes Proposition 3.4 (``, `\eqref{L1estmation}`) from Peng Gao's
-paper *Sharp lower bounds for moments of $\zeta'(\rho)$* (`arXiv:2106.03057`,
+This module formalizes Proposition 3.4 (Eq. (3.17)) from Peng Gao's
+paper *Sharp lower bounds for moments of $\zeta'(\rho)$* (`arXiv:2106.03057v1`,
 `BoundsDerZetafcn.tex`, Subsection 3.7) as explicit-`RiemannHypothesis` companion theorems (`0`
 conjecture axioms, using standard Lean axioms plus `MilinovichNgPillar`), proving
 `prop_four_of_rh` and `prop_four_norm_of_rh` by combining
@@ -493,10 +493,9 @@ private lemma prop_four_regB_bd {k C_MN c_main T : ℝ} {M N_len : ℕ}
           halpha_nn
 
 /-- Explicit-`RiemannHypothesis` companion (`0` conjecture axioms, standard Lean axioms plus
-`MilinovichNgPillar`) for the twisted first moment lower bound
-(``, `\eqref{L1estmation}`): assuming `RiemannHypothesis`, for any `k > 0`, there
-exists `M₀` such that for all `M ≥ M₀`, there exist `c > 0` and `T₀ ≥ 2` such that for all
-`T ≥ T₀`,
+`MilinovichNgPillar`) for the twisted first moment lower bound (Proposition 3.4, Eq. (3.17)):
+assuming `RiemannHypothesis`, for any `k > 0`, there exists `M₀` such that for all `M ≥ M₀`, there
+exist `c > 0` and `T₀ ≥ 2` such that for all `T ≥ T₀`,
 `c * T * (log T)^{k^2 + 2} ≤ Re (∑_{0 < Im ρ ≤ T} m_ρ ζ'(ρ) N(ρ, k - 1) N(1 - ρ, k))`. -/
 theorem prop_four_of_rh (hRH : RiemannHypothesis) {k : ℝ} (hk : 0 < k) :
     ∃ M₀ : ℕ, ∀ {M : ℕ}, M₀ ≤ M →

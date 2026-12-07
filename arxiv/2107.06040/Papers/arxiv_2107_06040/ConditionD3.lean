@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mingya Long, Zhengbang Li, Wei Zhang,
    Qizhai Li, "The Cauchy Combination Test under Arbitrary Dependence Structures",
-   arXiv:2107.06040 (v1), https://arxiv.org/abs/2107.06040. Public domain dedication under CC0
+   arXiv:2107.06040 (v4), https://arxiv.org/abs/2107.06040. Public domain dedication under CC0
    1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -31,7 +31,7 @@ polynomial-decay correlation models (`ArkivCCT.tex:255–260`), proved under sta
 
 ## Source correspondence
 
-- `ArkivCCT.tex` (`arXiv:2107.06040v1`):
+- `ArkivCCT.tex` (`arXiv:2107.06040v4`):
   - Section 2.3, Condition (D3) (`ArkivCCT.tex:195–197`): `lagSupCorr`, `SatisfiesCondD3`.
   - Section 3.2, Models 1 & 2 (`ArkivCCT.tex:255–260`): `satisfiesCondD3_ar1CorrelationMatrix`,
     `satisfiesCondD3_polyDecayCorrelationMatrix`.

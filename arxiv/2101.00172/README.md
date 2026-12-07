@@ -1,6 +1,8 @@
-# Chunk List - Concurrent Data Structures (`arXiv:2101.00172v1`)
+# Chunk List - Concurrent Data Structures (`arXiv:2101.00172`)
 
-Lean 4 (`v4.36.0`) formalization of Daniel J. Szelogowski, *Chunk List - Concurrent Data Structures* (`arXiv:2101.00172v1`), proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 (`v4.36.0`) formalization of Daniel J. Szelogowski, *Chunk List - Concurrent Data Structures* (`arXiv:2101.00172`), proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).
 
 This formalization models the `ChunkList` data structure and all operations from Sections 1–3 and the Appendix, proves all sound functional invariants, concurrency commutativity properties, and valid complexity bounds, provides repaired `O(C)` logical-index operations, and formally refutes the source paper's mathematically false indexing, binary-search, concurrency, and asymptotic complexity claims with explicit compiling counterexamples and information-theoretic lower bounds.
 
@@ -9,7 +11,7 @@ This formalization models the `ChunkList` data structure and all operations from
 - **Title**: *Chunk List - Concurrent Data Structures*
 - **Author(s)**: Daniel J. Szelogowski
 - **Copyright**: Copyright © 2021 Daniel J. Szelogowski (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.00172v1 (`arXiv:2101.00172v1`)
+- **Source**: https://arxiv.org/abs/2101.00172 (`arXiv:2101.00172`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -35,7 +37,7 @@ This formalization models the `ChunkList` data structure and all operations from
 
 ### Disproved Source Claims and Repairs
 
-All disproofs below are proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) on well-formed `ChunkList` instances matching the source definitions (`arXiv:2101.00172v1`):
+All disproofs below are proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) on well-formed `ChunkList` instances matching the source definitions (`arXiv:2101.00172`):
 
 - **Section 2.3.1 recursive `get(index + 1)`** — refuted by `Papers.arxiv_2101_00172.refute_getRec_logical_index` and `Papers.arxiv_2101_00172.refute_getRec_total_below_size`; repaired in `Papers.arxiv_2101_00172.ChunkList.getLogical_eq_getList`, `Papers.arxiv_2101_00172.ChunkList.getList_setLogical`, and `Papers.arxiv_2101_00172.ChunkList.getList_removeAtLogical`.
 - **Section 2.4.1 / Table 3.1 `Add` worst-case `O(log C)`** — refuted by `Papers.arxiv_2101_00172.refute_add_worstCase_isBigO_log` (resolving the discrepancy with the Appendix `O(C)` bound for `Add`).
@@ -49,16 +51,16 @@ All disproofs below are proved unconditionally under standard Lean axioms (`prop
 
 ### Clarifications and Modeling Conventions
 
-- **Constructor initial state (Section 2.1, `arXiv:2101.00172v1`)**: The prose states that the outer list starts with a single inner chunk, whereas the C# listing initializes `myList = new List<List<T>>()`. Both constructors (`ChunkList.empty` and `ChunkList.emptyWithSingleChunk`) are formalized and proved well-formed (`wellFormed_empty`, `wellFormed_emptyWithSingleChunk`).
-- **Typo in `setChunkSize` reflow loop (Section 2.3.2, `arXiv:2101.00172v1`)**: The C# listing writes `foreach (var item in items) { add(items); }`, clearly intending `add(item)`. The formalization models the intended element-wise insertion via `reflowM`.
-- **Recursive `get(index + 1)` vs. logical indexing (Section 2.3.1, `arXiv:2101.00172v1`)**: When chunks are `Packed` (no holes prior to the final chunk), `getDirect` and `getRec` agree exactly with `getList[index]?` in `1` step (`getDirect_eq_getList_of_packed`, `getRec_eq_getList_of_packed`, `time_getRecM_of_packed`), and for any well-formed Chunk List `getRecM` terminates in at most `C * N - index` steps (`time_getRecM_le_worstCase`). When removals introduce holes, however, `getRec` breaks logical indexing and totality (`refute_getRec_logical_index`, `refute_getRec_total_below_size`). The repaired chunk-length-walking operations `getLogical`, `setLogical`, and `removeAtLogical` restore exact agreement with `getList` in `≤ C` steps.
-- **`log C` complexity-table convention (Section 3.1, Table 3.1, Section 3.2, Table 3.2, and Appendix, `arXiv:2101.00172v1`)**: Section 3.1 remarks that `log C` is used informally to represent "a divisional portion of the data" rather than a logarithmic number of chunk inspections, and Table 3.1 (`Add` worst-case `O(log C)`) also conflicts with the Appendix (`Add` `O(C)`). Under standard asymptotic Big-O (`Asymptotics.IsBigO`), sequential scanning across `C` chunks is `Θ(C)` (parallel `Θ(⌈C / P⌉)`), formally established in `Complexity.lean` and separated from `O(log C)` in `Refutations.lean`.
-- **`GetList` upper bound (Section 3.2, Table 3.2, and Appendix, `arXiv:2101.00172v1`)**: `getListM` visits each chunk and element once in `C + size = Θ(C * N)` steps (`time_getListM`, `time_getListM_isBigO_CN`), so the table's `O(C^2 * N)` holds as a valid loose upper bound (`time_getListM_isBigO_C2N`).
-- **Sorting model (Section 2.4.4, `arXiv:2101.00172v1`)**: C#'s `List<T>.Sort()` (IntroSort, worst-case `O(M log M)`) is modeled using `Cslib.Algorithms.Lean.TimeM.mergeSort` (`O(M log M)` comparisons), and the comparison-sorting lower bound `refute_anyComparisonSort_isBigO_CN_logN` applies universally to every `Cslib.Query.IsSort` comparison sort.
+- **Constructor initial state (Section 2.1, `arXiv:2101.00172`)**: The prose states that the outer list starts with a single inner chunk, whereas the C# listing initializes `myList = new List<List<T>>()`. Both constructors (`ChunkList.empty` and `ChunkList.emptyWithSingleChunk`) are formalized and proved well-formed (`wellFormed_empty`, `wellFormed_emptyWithSingleChunk`).
+- **Typo in `setChunkSize` reflow loop (Section 2.3.2, `arXiv:2101.00172`)**: The C# listing writes `foreach (var item in items) { add(items); }`, clearly intending `add(item)`. The formalization models the intended element-wise insertion via `reflowM`.
+- **Recursive `get(index + 1)` vs. logical indexing (Section 2.3.1, `arXiv:2101.00172`)**: When chunks are `Packed` (no holes prior to the final chunk), `getDirect` and `getRec` agree exactly with `getList[index]?` in `1` step (`getDirect_eq_getList_of_packed`, `getRec_eq_getList_of_packed`, `time_getRecM_of_packed`), and for any well-formed Chunk List `getRecM` terminates in at most `C * N - index` steps (`time_getRecM_le_worstCase`). When removals introduce holes, however, `getRec` breaks logical indexing and totality (`refute_getRec_logical_index`, `refute_getRec_total_below_size`). The repaired chunk-length-walking operations `getLogical`, `setLogical`, and `removeAtLogical` restore exact agreement with `getList` in `≤ C` steps.
+- **`log C` complexity-table convention (Section 3.1, Table 3.1, Section 3.2, Table 3.2, and Appendix, `arXiv:2101.00172`)**: Section 3.1 remarks that `log C` is used informally to represent "a divisional portion of the data" rather than a logarithmic number of chunk inspections, and Table 3.1 (`Add` worst-case `O(log C)`) also conflicts with the Appendix (`Add` `O(C)`). Under standard asymptotic Big-O (`Asymptotics.IsBigO`), sequential scanning across `C` chunks is `Θ(C)` (parallel `Θ(⌈C / P⌉)`), formally established in `Complexity.lean` and separated from `O(log C)` in `Refutations.lean`.
+- **`GetList` upper bound (Section 3.2, Table 3.2, and Appendix, `arXiv:2101.00172`)**: `getListM` visits each chunk and element once in `C + size = Θ(C * N)` steps (`time_getListM`, `time_getListM_isBigO_CN`), so the table's `O(C^2 * N)` holds as a valid loose upper bound (`time_getListM_isBigO_C2N`).
+- **Sorting model (Section 2.4.4, `arXiv:2101.00172`)**: C#'s `List<T>.Sort()` (IntroSort, worst-case `O(M log M)`) is modeled using `Cslib.Algorithms.Lean.TimeM.mergeSort` (`O(M log M)` comparisons), and the comparison-sorting lower bound `refute_anyComparisonSort_isBigO_CN_logN` applies universally to every `Cslib.Query.IsSort` comparison sort.
 
 ## Source-to-Lean Mapping
 
-| Paper Section (`arXiv:2101.00172v1`) | Claim / Construction | Lean Declaration(s) | Status |
+| Paper Section (`arXiv:2101.00172`) | Claim / Construction | Lean Declaration(s) | Status |
 | :--- | :--- | :--- | :--- |
 | §1.1, §2.1 | `ChunkList`, `DEFAULT_SIZE = 1000`, `WellFormed`, `Packed`, `ofList` | `ChunkList`, `defaultChunkSize`, `ChunkList.empty`, `ChunkList.ofList`, `ChunkList.wellFormed_ofList` | Verified |
 | §2.1 | Optimal `√n` chunk sizing vs. `O(log n)` | `sqrt_chunking_am_gm`, `sqrt_chunking_near_optimal`, `refute_sqrt_chunking_isBigO_log` | Tradeoff verified; `O(log n)` refuted |

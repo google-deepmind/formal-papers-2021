@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dongwei Zhao, Hao Wang, Jianwei Huang,
-   Xiaojun Lin, "Time-of-use Pricing for Energy Storage Investment", arXiv:2112.06358 (v1),
+   Xiaojun Lin, "Time-of-use Pricing for Energy Storage Investment", arXiv:2112.06358 (v3),
    https://arxiv.org/abs/2112.06358. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Topology.Order.Compact
 This module formalizes the centralized social-planner storage investment and operational dispatch
 benchmark (`Benchmark SO`) from Section VI-A and Appendix D.1 of Dongwei Zhao, Hao Wang,
 Jianwei Huang, and Xiaojun Lin, *"Time-of-use Pricing for Energy Storage Investment"*
-(`arXiv:2112.06358v1`), under standard Lean axioms:
+(`arXiv:2112.06358v3`), under standard Lean axioms:
 
 1. **Period-2 operational problem and closed-form clamped dispatch**:
    `soPeriod2Feasible`, `soPeriod2Cost`, and `soPeriod2Value`, together with the box-sum image

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Samvel Kh. Darbinyan, Gregory Z. Gutin, "On
-   d-panconnected tournaments with large semidegrees", arXiv:2112.08807 (v2),
+   d-panconnected tournaments with large semidegrees", arXiv:2112.08807 (v1),
    https://arxiv.org/abs/2112.08807, DOI: https://doi.org/10.1016/j.disc.2022.112931. Original
    paper copyright (c) 2022 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -16,7 +16,7 @@ public import Papers.arxiv_2112_08807.CaseOneSetsWF
 # Section 4 Main Proof: Cases I.1, I.2, II, and Path Extension in `T - S`
 
 This module completes Section 4 (L602 and L772–828 of `main.tex`)
-and proves Theorem 1.5 (L121–123) of Darbinyan and Gutin (`arXiv:2112.08807v2`)
+and proves Theorem 1.5 (L121–123) of Darbinyan and Gutin (`arXiv:2112.08807v1`)
 under standard Lean axioms:
 
 1. **Unconditional boundary-four dominance** (`right_four_dominates_pathComplement`,

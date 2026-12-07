@@ -15,7 +15,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Yue Ju, Tianshi Chen, Biqiang Mu, and
 Lennart Ljung, "A Tutorial on Asymptotic Properties of Regularized Least Squares Estimator
-for Finite Impulse Response Model", arXiv:2112.10319 (v1), https://arxiv.org/abs/2112.10319.
+for Finite Impulse Response Model", arXiv:2112.10319 (v2), https://arxiv.org/abs/2112.10319.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -36,7 +36,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Regularized Least-Squares Estimator and Asymptotic Properties for FIR Models
 
 Formalization of Section IV (eqs. (19)–(28b) and Theorem 7, Parts 1–4; Appendix A.6) of
-`arXiv:2112.10319v1` under standard Lean axioms, for both pre-windowed (`firDesignMatrix`) and
+`arXiv:2112.10319v2` under standard Lean axioms, for both pre-windowed (`firDesignMatrix`) and
 stationary (`stationaryDesignMatrix`) FIR design matrices:
 
 1. **Definitions & positivity (eqs. (19)–(21))**: `rlsCovMatrix`, `rlsHatS`, kernel-form

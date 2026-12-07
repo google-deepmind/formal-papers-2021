@@ -92,7 +92,7 @@ From `FD_Net_Final.tex` (`arXiv:2104.09625`, Sections 3.1–3.2):
 None in Section 3 (see `README.md#formalization-notes` for Sections 2.1 and 2.3).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2104_09625
 
@@ -105,6 +105,7 @@ section OneWayWave
 
 /-- Scalar flux $F(u) = -u$ for the one-way wave equation $\partial_t u - \partial_x u = 0$
 (Eq. (9)), lifted to `EuclideanSpace ℝ (Fin 1)`. -/
+@[expose]
 noncomputable def oneWayWaveFlux (v : EuclideanSpace ℝ (Fin 1)) : EuclideanSpace ℝ (Fin 1) :=
   -v
 
@@ -115,7 +116,7 @@ lemma oneWayWaveFlux_apply (v : EuclideanSpace ℝ (Fin 1)) (i : Fin 1) :
     oneWayWaveFlux v i = -v i := rfl
 
 /-- Initial condition $u_0(x) = 0$ for the one-way wave equation. -/
-noncomputable def oneWayWaveIC (_x : ℝ) : EuclideanSpace ℝ (Fin 1) := 0
+@[expose] noncomputable def oneWayWaveIC (_x : ℝ) : EuclideanSpace ℝ (Fin 1) := 0
 
 lemma oneWayWaveIC_def (x : ℝ) : oneWayWaveIC x = 0 := rfl
 
@@ -126,7 +127,7 @@ lemma oneWayWaveIC_apply (x : ℝ) (i : Fin 1) : oneWayWaveIC x i = 0 := rfl
 
 /-- Scalar Dirichlet inflow datum $g(t) = \sin(\pi t)^2$ for $t \le 1$ and $0$ for $t > 1$
 (Eq. (10)). -/
-noncomputable def oneWayWaveBCReal (t : ℝ) : ℝ :=
+@[expose] noncomputable def oneWayWaveBCReal (t : ℝ) : ℝ :=
   if t ≤ 1 then Real.sin (Real.pi * t) ^ 2 else 0
 
 lemma oneWayWaveBCReal_def (t : ℝ) :
@@ -143,7 +144,7 @@ lemma oneWayWaveBCReal_of_one_lt {t : ℝ} (ht : 1 < t) :
   simp [oneWayWaveBCReal_def, not_le.mpr ht]
 
 /-- Vector Dirichlet boundary datum $u_B(x, t)$ on `EuclideanSpace ℝ (Fin 1)` (Eq. (10)). -/
-noncomputable def oneWayWaveBC (_x t : ℝ) : EuclideanSpace ℝ (Fin 1) :=
+@[expose] noncomputable def oneWayWaveBC (_x t : ℝ) : EuclideanSpace ℝ (Fin 1) :=
   WithLp.toLp 2 (fun _ : Fin 1 ↦ oneWayWaveBCReal t)
 
 lemma oneWayWaveBC_def (x t : ℝ) :
@@ -156,7 +157,7 @@ lemma oneWayWaveBC_apply (x t : ℝ) (i : Fin 1) :
 /-- Exact solution of the one-way wave IBVP (Eqs. (9)–(10)) using
 `TauCeti.PDE.linearTransportSol 0 1 (-1)`: for $x \le 1 - t$ it is $0$, and for $1 - t < x$ it
 equals `oneWayWaveBCReal (t + x - 1)`. -/
-noncomputable def oneWayWaveExact (x t : ℝ) : EuclideanSpace ℝ (Fin 1) :=
+@[expose] noncomputable def oneWayWaveExact (x t : ℝ) : EuclideanSpace ℝ (Fin 1) :=
   WithLp.toLp 2 (fun _ : Fin 1 ↦
     TauCeti.PDE.linearTransportSol 0 1 (-1) (fun _ ↦ 0) oneWayWaveBCReal (t, x))
 
@@ -475,7 +476,7 @@ end OneWayWave
 section CompressibleEuler
 
 /-- Equation of state $p = \rho T$ (Eq. (13)). -/
-def eulerPressure (ρ T : ℝ) : ℝ := ρ * T
+@[expose] def eulerPressure (ρ T : ℝ) : ℝ := ρ * T
 
 lemma eulerPressure_def (ρ T : ℝ) : eulerPressure ρ T = ρ * T := rfl
 
@@ -484,7 +485,7 @@ lemma eulerPressure_apply (ρ T : ℝ) : eulerPressure ρ T = ρ * T := rfl
 
 /-- Map primitive Euler variables `(ρ, u, T)` to conservative variables
 $(\rho, \rho u, \frac{1}{2}\rho u^2 + \rho T)$ (Eqs. (12)–(14)) in `EuclideanSpace ℝ (Fin 3)`. -/
-noncomputable def eulerStateFromPrim (ρ u T : ℝ) : EuclideanSpace ℝ (Fin 3) :=
+@[expose] noncomputable def eulerStateFromPrim (ρ u T : ℝ) : EuclideanSpace ℝ (Fin 3) :=
   WithLp.toLp 2 ![ρ, ρ * u, (1 / 2 : ℝ) * ρ * u ^ 2 + ρ * T]
 
 lemma eulerStateFromPrim_def (ρ u T : ℝ) :
@@ -503,7 +504,7 @@ lemma eulerStateFromPrim_two (ρ u T : ℝ) :
 
 /-- 1D Euler conservative flux $F(\rho, m, E) = (m, m^2/\rho + p, (E + p) m / \rho)$ with
 polytropic `γ = 2` pressure $p = E - \frac{1}{2} m^2 / \rho$ (Eqs. (12)–(14)). -/
-noncomputable def eulerFlux1D (U : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
+@[expose] noncomputable def eulerFlux1D (U : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
   let ρ := U 0
   let m := U 1
   let E := U 2
@@ -531,7 +532,7 @@ lemma eulerFlux1D_two (U : EuclideanSpace ℝ (Fin 3)) :
 
 /-- Bridge between `Fin 3` vectors and `CompressibleEuler`'s conservative-state triple
 `ℝ × EuclideanSpace ℝ (Fin 1) × ℝ`. -/
-def eulerVecToCons (U : EuclideanSpace ℝ (Fin 3)) :
+@[expose] def eulerVecToCons (U : EuclideanSpace ℝ (Fin 3)) :
     ℝ × EuclideanSpace ℝ (Fin 1) × ℝ :=
   (U 0, WithLp.toLp 2 (fun _ : Fin 1 ↦ U 1), U 2)
 
@@ -550,7 +551,7 @@ lemma eulerVecToCons_energy (U : EuclideanSpace ℝ (Fin 3)) : (eulerVecToCons U
 
 /-- Inverse bridge from `CompressibleEuler`'s conservative-state triple to
 `EuclideanSpace ℝ (Fin 3)`. -/
-def consToEulerVec (W : ℝ × EuclideanSpace ℝ (Fin 1) × ℝ) :
+@[expose] def consToEulerVec (W : ℝ × EuclideanSpace ℝ (Fin 1) × ℝ) :
     EuclideanSpace ℝ (Fin 3) :=
   WithLp.toLp 2 ![W.1, W.2.1 0, W.2.2]
 
@@ -635,7 +636,7 @@ theorem eulerPressureOfCons_eulerStateFromPrim {ρ u T : ℝ} (hρ : ρ ≠ 0) :
   ring
 
 /-- Sod shock tube initial density `ρ₀(x)`: `8` on `[0, 0.5)`, `1` on `[0.5, 1]` (Eq. (15)). -/
-noncomputable def sodDensity₀ (x : ℝ) : ℝ := if x < 0.5 then 8 else 1
+@[expose] noncomputable def sodDensity₀ (x : ℝ) : ℝ := if x < 0.5 then 8 else 1
 
 lemma sodDensity₀_def (x : ℝ) : sodDensity₀ x = if x < 0.5 then 8 else 1 := rfl
 
@@ -648,7 +649,7 @@ lemma sodDensity₀_of_le {x : ℝ} (hx : 0.5 ≤ x) : sodDensity₀ x = 1 := by
   simp [sodDensity₀_def, not_lt.mpr hx]
 
 /-- Sod shock tube initial velocity `u₀(x) = 0` (Eq. (15)). -/
-def sodVelocity₀ (_x : ℝ) : ℝ := 0
+@[expose] def sodVelocity₀ (_x : ℝ) : ℝ := 0
 
 lemma sodVelocity₀_def (x : ℝ) : sodVelocity₀ x = 0 := rfl
 
@@ -656,7 +657,7 @@ lemma sodVelocity₀_def (x : ℝ) : sodVelocity₀ x = 0 := rfl
 lemma sodVelocity₀_apply (x : ℝ) : sodVelocity₀ x = 0 := rfl
 
 /-- Sod shock tube initial pressure `p₀(x)`: `8` on `[0, 0.5)`, `1` on `[0.5, 1]` (Eq. (15)). -/
-noncomputable def sodPressure₀ (x : ℝ) : ℝ := if x < 0.5 then 8 else 1
+@[expose] noncomputable def sodPressure₀ (x : ℝ) : ℝ := if x < 0.5 then 8 else 1
 
 lemma sodPressure₀_def (x : ℝ) : sodPressure₀ x = if x < 0.5 then 8 else 1 := rfl
 
@@ -669,7 +670,7 @@ lemma sodPressure₀_of_le {x : ℝ} (hx : 0.5 ≤ x) : sodPressure₀ x = 1 := 
   simp [sodPressure₀_def, not_lt.mpr hx]
 
 /-- Sod shock tube initial conservative state `(ρ₀(x), 0, p₀(x))` on `[0, 1]` (Eq. (15)). -/
-noncomputable def sodCons₀ (x : ℝ) : EuclideanSpace ℝ (Fin 3) :=
+@[expose] noncomputable def sodCons₀ (x : ℝ) : EuclideanSpace ℝ (Fin 3) :=
   eulerStateFromPrim (sodDensity₀ x) (sodVelocity₀ x) (sodPressure₀ x / sodDensity₀ x)
 
 lemma sodCons₀_def (x : ℝ) :
@@ -713,7 +714,7 @@ theorem sodCons₀_mem_eulerAdmissibleSet (x : ℝ) :
     norm_num
 
 /-- Positive density profile `2 + (1/2) sin(x - t)` for `eulerSmoothWave`. -/
-noncomputable def eulerSmoothRho (x t : ℝ) : ℝ :=
+@[expose] noncomputable def eulerSmoothRho (x t : ℝ) : ℝ :=
   2 + (1 / 2 : ℝ) * Real.sin (x - t)
 
 lemma eulerSmoothRho_def (x t : ℝ) :
@@ -732,7 +733,7 @@ lemma eulerSmoothRho_pos (x t : ℝ) : 0 < eulerSmoothRho x t := by
 `ρ(x, t) = 2 + (1 / 2) sin (x - t)`, `u = 1`, `p = 3` in conservative variables
 `(ρ, ρ, (1/2) ρ + 3)`, which is non-constant in both `x` and `t`, strictly admissible everywhere,
 and solves `∂ₜ U + ∂ₓ F(U) = 0` classically. -/
-noncomputable def eulerSmoothWave (x t : ℝ) : EuclideanSpace ℝ (Fin 3) :=
+@[expose] noncomputable def eulerSmoothWave (x t : ℝ) : EuclideanSpace ℝ (Fin 3) :=
   let ρ : ℝ := eulerSmoothRho x t
   eulerStateFromPrim ρ 1 (3 / ρ)
 

@@ -30,6 +30,7 @@ sources:
     url: "https://arxiv.org/abs/2103.14290"
     source_category: "arxiv"
     arxiv: "2103.14290"
+    arxiv_version: "v3"
     submitted_date: "2021-03-26"
     updated_date: "2021-04-08"
 

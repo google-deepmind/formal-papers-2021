@@ -1,5 +1,7 @@
 # Optimal Explicit Stabilized Postprocessed $\tau$-Leap Method for the Simulation of Chemical Kinetics
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Assyr Abdulle, Lia Gander, and Giacomo Rosilho de Souza**, *Optimal explicit stabilized postprocessed $\tau$-leap method for the simulation of chemical kinetics* (`arXiv:2106.09339v1`).
 
 ## Source & Attribution

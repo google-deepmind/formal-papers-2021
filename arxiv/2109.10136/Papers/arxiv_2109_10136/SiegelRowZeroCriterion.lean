@@ -41,8 +41,8 @@ proved under standard Lean axioms.
 
 ## Source correspondence
 
-- `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Section 2.2 `\label{subsecsiegel}`,
-  Proposition 1 `\label{propsiegel}`, lines 506–568): refined row-0-independent Siegel criterion.
+- `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Section 2.2,
+  Proposition 1, lines 506–568): refined row-0-independent Siegel criterion.
 
 ## Formalization notes
 

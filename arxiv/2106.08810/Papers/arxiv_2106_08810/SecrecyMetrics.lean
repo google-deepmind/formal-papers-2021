@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: S. M. S. Shahriyer, A. S. M. Badrudduza, S.
    Shabab, M. K. Kundu, H. Yu, "Opportunistic Relay in Multicast Channels with Generalized
-   Shadowed Fading Effects: A Physical Layer Security Perspective", arXiv:2106.08810 (v1),
+   Shadowed Fading Effects: A Physical Layer Security Perspective", arXiv:2106.08810 (v2),
    https://arxiv.org/abs/2106.08810. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Data.Finsupp.Encodable
 
 This module proves the closed-form series evaluation of the ergodic secrecy multicast capacity
 (ESMC) in terms of the exponential integral $E_1$ (Eqs. (47), (48) of
-`arXiv:2106.08810v1`) and constructs concrete unit-parameter counterexamples disproving the two
+`arXiv:2106.08810v2`) and constructs concrete unit-parameter counterexamples disproving the two
 sign typos in the raw printed formulas Eq. (44) (line 588) and Eq. (48) (line 703).
 
 ## Main declarations
@@ -40,13 +40,13 @@ sign typos in the raw printed formulas Eq. (44) (line 588) and Eq. (48) (line 70
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2106.08810v1`, Section III):
+* `main.tex` (`arXiv:2106.08810v2`, Section III):
   - Eqs. (47) and (48): `esmcSeriesIntegral_eq_esmcClosedForm`,
     `esmcIntegral_eq_esmcClosedForm`.
 
 ## Formalization notes
 
-* In `main.tex` (`arXiv:2106.08810v1`), Eq. (44)
+* In `main.tex` (`arXiv:2106.08810v2`), Eq. (44)
   (line 588) prints a minus sign before the second inner series ($\mathcal{J}_2 / \omega_6$ branch)
   inside $1 - [\cdots]$ (`sopmClosedFormRaw_ne_sopmIntegral_counterexample`).
 * Eq. (48) (line 703) prints a minus sign before the second inner series

@@ -1,5 +1,7 @@
 # A New Ramanujan-Type Identity for $L(2k+1, \chi_1)$
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record three minor statement discrepancies and typographical slips encountered while formalizing Shashi Chourasiya, Md Kashif Jamal, and Bibekananda Maji, *"A new Ramanujan-type identity for $L(2k+1,\chi_1)$"* (`arXiv:2112.09322`, `main.tex`). Each note cites the compiled location in `arXiv:2112.09322` and points to both a Lean counterexample on genuine intended-domain objects and the amended theorem proved under standard Lean axioms.
@@ -48,7 +50,7 @@ The notes below record three minor statement discrepancies and typographical sli
 - **Title**: *A new Ramanujan-type identity for $L(2k+1,\chi_1)$*
 - **Author(s)**: Shashi Chourasiya, Md Kashif Jamal, Bibekananda Maji
 - **Copyright**: Copyright © 2022 Shashi Chourasiya, Md Kashif Jamal, Bibekananda Maji (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.09322 (`arXiv:2112.09322`); DOI: https://doi.org/10.1007/s11139-022-00661-6; *The Ramanujan Journal* (2022)
+- **Source**: https://arxiv.org/abs/2112.09322 (`arXiv:2112.09322v1`); DOI: https://doi.org/10.1007/s11139-022-00661-6; *The Ramanujan Journal* (2022)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Egor Lappo, Noah A. Rosenberg, "A lattice
    structure for ancestral configurations arising from the relationship between gene trees and
-   species trees", arXiv:2111.10456 (v1), https://arxiv.org/abs/2111.10456, DOI:
+   species trees", arXiv:2111.10456 (v3), https://arxiv.org/abs/2111.10456, DOI:
    https://doi.org/10.1016/j.dam.2023.09.033. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -20,7 +20,7 @@ This module completes Section 9 (`\label{sec:nonmatching}`, lines 756 and 824–
 node-level configurations from Sections 2 and 4 (`\label{sec:def}`, lines
 99, 119, 184) of Egor Lappo (Alimpiev) and Noah A. Rosenberg, *A lattice structure for ancestral
 configurations arising from the relationship between gene trees and species trees*
-(`arXiv:2111.10456v1`), under standard Lean axioms: node-level ancestral configuration
+(`arXiv:2111.10456v3`), under standard Lean axioms: node-level ancestral configuration
 identities, nonmatching labeled histories $H(G, S)$ and $h(G, S)$ with the Hasse-path bijection,
 the Example 13 counterexample and sharp repairs, and the Disanto–Rosenberg
 (2017) non-symmetry counterexample.
@@ -57,7 +57,7 @@ the Example 13 counterexample and sharp repairs, and the Disanto–Rosenberg
 
 ## Formalization Notes
 
-- **Section 9, Example 13 (`\label{examp:13}`, `main.tex` lines 824–827)**: `arXiv:2111.10456v1`
+- **Section 9, Example 13 (`\label{examp:13}`, `main.tex` lines 824–827)**: `arXiv:2111.10456v3`
   claims that $(\mathcal{P}_n, \mathcal{C}_n)$ ($n \ge 5$) satisfies Corollary 12 and thus
   $c(\mathcal{P}_n, \mathcal{C}_n) = c(\mathcal{P}_n, \mathcal{P}_n)$. In fact, $\mathcal{P}_n$
   splits its leaves at the root into $\{0, \dots, n - 3\}$ and $\{n - 2, n - 1\}$, whereas every

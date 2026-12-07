@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Konstantinos Konstantinidis, Aditya
-   Ramamoorthy, "Aspis: Robust Detection for Distributed Learning", arXiv:2108.02416 (v1),
+   Ramamoorthy, "Aspis: Robust Detection for Distributed Learning", arXiv:2108.02416 (v3),
    https://arxiv.org/abs/2108.02416. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.NormNum
 
 This module formalizes the Byzantine adversary model, pairwise agreement graph $\mathbf{G}$,
 clique-based adversary detection (Algorithm 3), and two-case gradient aggregation (Algorithm 1)
-of Aspis (`arXiv:2108.02416v1`, Sections 2 and 4):
+of Aspis (`arXiv:2108.02416v3`, Sections 2 and 4):
 
 1. **Byzantine worker model & pairwise agreements**: Honest workers return exact file gradients
    (`IsHonestConsistent`), while adversarial workers in $A$ return arbitrary vectors in
@@ -68,7 +68,7 @@ of Aspis (`arXiv:2108.02416v1`, Sections 2 and 4):
 
 ## Source correspondence
 
-From `mlsys_2022.tex` (`arXiv:2108.02416v1`):
+From `mlsys_2022.tex` (`arXiv:2108.02416v3`):
 
 - Section 2 (Eq. (3), Algorithm 1): `IsHonestConsistent`, `case1ActiveFiles`,
   `case1FileGradient`, `case1FileGradient_eq_true_of_honest_inter`,

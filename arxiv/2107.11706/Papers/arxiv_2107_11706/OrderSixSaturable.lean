@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted from Noam Benson-Tilsen, Samuel Brock, Brandon Faunce, Monish Kumar, Noah Dokko Stein,
    and Joshua Zelinsky, "Total Difference Chromatic Numbers of Regular Infinite Graphs" ("Total
-   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v1 (arXiv:2107.11706),
+   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v3 (arXiv:2107.11706),
    https://arxiv.org/abs/2107.11706 (DOI: 10.2140/involve.2023.16.765).
    Copyright © 2021 the authors. Licensed under Creative Commons Attribution 4.0 International
    (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ and
@@ -39,7 +39,7 @@ remaining adjacencies embeds `G` into maximal template graphs or rules out small
 
 ## Source correspondence
 
-Corresponds to Section 5 ("Saturated graphs", lines 1392–1396) of `arXiv:2107.11706v1`
+Corresponds to Section 5 ("Saturated graphs", lines 1392–1396) of `arXiv:2107.11706v3`
 (`main.tex`), replacing the computer enumeration of all `112`
 order-`6` graphs (including the `32` with $\chi_{td}(G) = 6$) by an exhaustive formal proof.
 

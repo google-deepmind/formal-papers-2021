@@ -14,24 +14,25 @@ module
 public import PaperLib.GroupTheory.Semigroup.FinitelyPresented
 public import PaperLib.GroupTheory.Semigroup.GrayEUnitary
 public import Mathlib.Data.Set.Card
-public import Papers.arxiv_2103_02995.Basic
 
 import Mathlib.GroupTheory.CoprodI
+import Papers.arxiv_2103_02995.Basic
 
 /-!
 # Section 6: General Construction of $E$-Unitary Special Inverse Monoids
 
-Formalizes Section 6 (`\label{sec:Construction}`, L2501–2794) of Gray and Ruškuc, *On groups of
+Formalizes Section 6 (L2501–2794) of Gray and Ruškuc, *On groups of
 units of special and one-relator inverse monoids* (`arXiv:2103.02995v2`):
 
-- **Section 6.1 Setup & `(M1)`–`(M5)`** (L2526–2605): `ConstructionGroupK` (`\eqref{eq:KQ}`),
-  `ConstructionGroupG` (`\eqref{eq:GQ}`), `constructionGroupGEquivCoprod` ($G_Q \simeq^* K_Q \ast
-  F_t$), `ConstructionMonoidN` (`\eqref{eq:NQ}`), `ConstructionMonoidM` (`\eqref{eq:MQW}`),
+- **Section 6.1 Setup & `(M1)`–`(M5)`** (L2526–2605): `ConstructionGroupK` (equation `(25)`),
+  `ConstructionGroupG` (equation `(26)`), `constructionGroupGEquivCoprod` ($G_Q \simeq^* K_Q \ast
+  F_t$), `ConstructionMonoidN` (equation `(27)`), `ConstructionMonoidM` (equation `(28)`),
   `constructionSubmonoidT` ($T_W$), `constructionTheta`, `constructionThetaCoprod`, `(M1)`–`(M5)`.
-- **Lemma 6.1 & Lemma 6.2** (`\label{lem_submon_free_prod}`, `\label{lem_HandConjH}`, L2608–2627):
+- **Lemma 6.1 & Lemma 6.2** (L2608–2627):
   `submonoidClosureCoprodEquiv` and `subgroupClosureSelfConjCoprodEquiv`.
-- **Theorem 6.3** (`\label{thm_GeneralConstructionOneSided}`, parts `(i)`–`(vi)`, L2631–2794):
-  relator count, $E$-unitarity, $R(M_{Q,W})$, $V_{Q,W} \simeq^* K_Q \ast T_W$ and ideal complement,
+- **Theorem 6.3** (parts `(i)`–`(vi)`, L2631–2794):
+  relator count (`finite_grayConstructionRelSet`, `ncard_grayConstructionRelSet_eq_ncard_insert`),
+  $E$-unitarity, $R(M_{Q,W})$, $V_{Q,W} \simeq^* K_Q \ast T_W$ and ideal complement,
   $U(M_{Q,W}) \simeq^* K_Q \ast H_{W'}$ (plus $W = W^{-1}$), and finite presentability.
 
 All proofs use standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`).
@@ -271,7 +272,7 @@ noncomputable def constructionMonoidM_maxGroupQuotientEquivCoprod :
   (constructionMonoidM_maxGroupQuotientEquiv A W r₁ Q').trans (constructionGroupGEquivCoprod r₁ Q')
 
 /-- Presentation congruence equivalence for $M_{Q,W}$. -/
-theorem constructionMonoidM_conEqAlt :
+private lemma constructionMonoidM_conEqAlt :
     conGen (specialInverseRel (grayConstructionRelSet A W r₁ Q')) =
       conGen (specialInverseRel (grayConstructionAltRelSet A W r₁ Q')) :=
   SpecialInverseMonoid.grayConstructionConEqAlt A W r₁ Q'
@@ -282,7 +283,7 @@ def constructionMonoidMEquivAlt :
   grayConstructionEquivAlt A W r₁ Q'
 
 /-- Every listed alphabet generator $a \in A$ represents a two-sided unit in $M_{Q,W}$. -/
-theorem isUnit_of_some_constructionMonoidM {a : α} (ha : a ∈ A) :
+private lemma isUnit_of_some_constructionMonoidM {a : α} (ha : a ∈ A) :
     IsUnit (SpecialInverseMonoid.of (grayConstructionRelSet A W r₁ Q') (some a)) :=
   SpecialInverseMonoid.isUnit_of_grayConstruction A W r₁ Q' ha
 
@@ -326,7 +327,7 @@ theorem constructionToBicyclicHom_surjective :
   SpecialInverseMonoid.grayToBicyclicHom_surjective A W r₁ Q'
 
 /-- The stable letter $t$ (`none`) is never invertible in $M_{Q,W}$. -/
-theorem not_isUnit_t_constructionMonoidM :
+private lemma not_isUnit_t_constructionMonoidM :
     ¬ IsUnit (SpecialInverseMonoid.of (grayConstructionRelSet A W r₁ Q') none) :=
   SpecialInverseMonoid.not_isUnit_t_grayConstruction A W r₁ Q'
 
@@ -341,7 +342,7 @@ theorem mem_rightUnitSubmonoid_t_constructionMonoidM {α : Type u} (A : List α)
   SpecialInverseMonoid.mem_rightUnitSubmonoid_t_grayConstruction A hW r₁ Q'
 
 /-! ## 2. Submonoids and Conjugate Subgroups in Free Products
-(`\label{lem_submon_free_prod}` & `\label{lem_HandConjH}`, L2608–2627) -/
+(Lemma 6.1 & Lemma 6.2, L2608–2627) -/
 
 private noncomputable def mulEquivSubmonoidOfInj {M N : Type*} [Monoid M] [Monoid N]
     (f : M →* N) (hf : Function.Injective f) (S : Submonoid N)
@@ -529,9 +530,9 @@ noncomputable def subgroupClosureSelfConjCoprodEquiv (H : Type u) [Group H] :
 
 end SelfConjCoprod
 
-/-! ## 3. Properties of the Construction (`\label{thm_GeneralConstructionOneSided}`, L2631–2794) -/
+/-! ## 3. Properties of the Construction (Theorem 6.3, L2631–2794) -/
 
-/-! ### Part `(i)` (`\label{it:constvi}`, L2634–2635, L2676–2677): Relator Count -/
+/-! ### Part `(i)` (Theorem 6.3(i), L2634–2635, L2676–2677): Relator Count -/
 
 /-- `SpecialInverseMonoid.grayEmbedWord` is injective on `FreeMonoid (α × Bool)`. -/
 theorem grayEmbedWord_injective {α : Type u} :
@@ -626,7 +627,7 @@ theorem ncard_grayConstructionRelSet_eq_ncard_insert {α : Type u} (A : List α)
     (grayConstructionRelSet A W r₁ Q').ncard = (insert r₁ Q').ncard := by
   rw [ncard_grayConstructionRelSet_eq_succ A hW r₁ hQ', Set.ncard_insert_of_notMem hr₁ hQ']
 
-/-! ### Part `(ii)` (`\label{it:consti}`, L2636–2637): $E$-Unitarity -/
+/-! ### Part `(ii)` (Theorem 6.3(ii), L2636–2637): $E$-Unitarity -/
 
 /-- Whenever `α` is listed by `A`, `ConstructionMonoidM A W r₁ Q'` is $E$-unitary. -/
 theorem isEUnitary_constructionMonoidM {α : Type u} (A : List α) (hA : ∀ a : α, a ∈ A)
@@ -644,7 +645,7 @@ theorem constructionThetaCoprod_injOn_rightUnitSubmonoid {α : Type u}
     hx hy ((PresentedGroup.equivOfNormalClosureEq _).injective
       ((constructionGroupGEquivCoprod r₁ Q').injective hxy))
 
-/-! ### Part `(iii)` (`\label{it:constii}`, L2639–2641, L2683–2714): Right Units $R(M_{Q,W})$ -/
+/-! ### Part `(iii)` (Theorem 6.3(iii), L2639–2641, L2683–2714): Right Units $R(M_{Q,W})$ -/
 
 private lemma isUnit_star_of_isUnit_inv {M : Type*} [InverseMonoid M] {x : M} (hx : IsUnit x) :
     IsUnit (star x) := by
@@ -1015,7 +1016,7 @@ noncomputable def rightUnitSubmonoidConstructionNilEquiv {α : Type u}
     exact ⟨⟨m, hm⟩, by simpa only [MonoidHom.comp_apply, Submonoid.coe_subtype, hm_eq] using
       Coprod.fst_apply_inl k⟩
 
-/-! ### Part `(iv)` (`\label{it:constiii}`, L2642–2653, L2718–2734): $V_{Q,W} \simeq^* K_Q \ast T_W$
+/-! ### Part `(iv)` (Theorem 6.3(iv), L2642–2653, L2718–2734): $V_{Q,W} \simeq^* K_Q \ast T_W$
 and Ideal Complement -/
 
 section SubmonoidV
@@ -1162,7 +1163,7 @@ theorem isTwoSidedIdeal_compl_constructionSubmonoidV :
 
 end IdealComplement
 
-/-! ### Part `(v)` (`\label{it:constiv}`, L2656–2665, L2739–2782): Group of Units $U(M_{Q,W})$ -/
+/-! ### Part `(v)` (Theorem 6.3(v), L2656–2665, L2739–2782): Group of Units $U(M_{Q,W})$ -/
 
 section UnitsDefs
 
@@ -1346,7 +1347,7 @@ noncomputable def unitsConstructionSymmetricEquiv {α : Type u}
   exact (unitsConstructionEquiv A hA W r₁ Q').trans
     (MulEquiv.coprodCongr (MulEquiv.refl _) (MulEquiv.subgroupCongr hH_eq))
 
-/-! ### Part `(vi)` (`\label{it:constv}`, L2666–2667, L2786–2792): Finite Presentability -/
+/-! ### Part `(vi)` (Theorem 6.3(vi), L2666–2667, L2786–2792): Finite Presentability -/
 
 /-- If `hA : ∀ a : α, a ∈ A` and the right-unit submonoid $R(M_{Q,W})$ is finitely presented as a
 monoid, then both the group $K_Q$ and the submonoid $T_W \le K_Q$ are finitely presented. -/

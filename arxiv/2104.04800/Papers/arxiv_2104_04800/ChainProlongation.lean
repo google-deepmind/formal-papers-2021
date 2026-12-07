@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: C. Muriel, M. C. Nucci, "Generalized
    symmetries, first integrals, and exact solutions of chains of differential equations",
-   arXiv:2104.04800 (v1), https://arxiv.org/abs/2104.04800, DOI:
+   arXiv:2104.04800 (v2), https://arxiv.org/abs/2104.04800, DOI:
    https://doi.org/10.46298/ocnmp.7360. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -29,7 +29,7 @@ import TauCeti.Analysis.Calculus.ContDiffZPow
 Formalizes the smoothness, top-coordinate linearity, restricted total derivative calculus, and
 Jacobi last multiplier identity of Section 1 and Section 2 of C. Muriel and M. C. Nucci,
 *Generalized symmetries, first integrals, and exact solutions of chains of differential equations*
-(`arXiv:2104.04800v1`):
+(`arXiv:2104.04800v2`):
 
 1. **General `iterDiffOp` smoothness and diagonal partial derivatives**: for any open set
    `V : Set ℝ` and smooth function `g : ℝ → ℝ` on `V`, `iterDiffOp g n` is `C^∞` on `{u₀ ∈ V}`
@@ -498,7 +498,7 @@ theorem chainPoly_nat_restrictJet_eq_zero (k : ℝ) (m : ℕ) (n : ℕ) (p : Jet
     chainPoly_nat_update_top k m hn p _
 
 /-- Restricted total derivative operator `A_n F` along the equation manifold `{P_n = 0}`
-(Section 2 of `arXiv:2104.04800v1`): `totalDeriv (n - 1) F` evaluated at `restrictJet k m n p`. -/
+(Section 2 of `arXiv:2104.04800v2`): `totalDeriv (n - 1) F` evaluated at `restrictJet k m n p`. -/
 @[expose, nolint defsWithUnderscore]
 noncomputable def restrictedTotalDeriv
     (k m : ℝ) (n : ℕ) (F : JetPoint → ℝ) (p : JetPoint) : ℝ :=
@@ -595,7 +595,7 @@ theorem restrictedTotalDeriv_chainPoly_nat_pred (k : ℝ) (m : ℕ) {n : ℕ} (h
 /-! ### 4. Jacobi Last Multiplier Identity (Eq. (6)) -/
 
 /-- Jacobi last multiplier `M_n = (P_{n-1})^{-(n+m)}` of the `n`-th order chain equation `P_n = 0`
-(Eq. (6) of `arXiv:2104.04800v1`). -/
+(Eq. (6) of `arXiv:2104.04800v2`). -/
 @[expose, nolint defsWithUnderscore]
 noncomputable def jacobiLastMultiplier (k m : ℝ) (n : ℕ) (p : JetPoint) : ℝ :=
   (chainPoly k m (n - 1) p) ^ (-(n + m : ℝ))

@@ -33,7 +33,7 @@ Lean axioms.
 
 ## Source correspondence
 
-Corresponds to `iclr2022_conference.tex` (`arXiv:2103.01499v1`):
+Corresponds to `iclr2022_conference.tex` (`arXiv:2103.01499v3`):
 Lemma 5.1 (`666-673, 1538-1551`, `\label{lem:equivalent_whitening}`,
 `\label{eq:primal_equivalent_vectoroutput}`).
 -/

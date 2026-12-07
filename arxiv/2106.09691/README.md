@@ -1,5 +1,7 @@
 # Interactive Change Point Detection Using Optimisation Approach and Bayesian Statistics
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical framework for offline change point detection in Rebecca Gedda, Larisa Beilina, and Ruomu Tan, *"Interactive Change Point Detection using optimisation approach and Bayesian statistics applied to real world applications"* (`arXiv:2106.09691v1`, submitted `2021-06-17`). All declarations live inside `namespace Papers.arxiv_2106_09691.ChangePoint` and are verified under standard Lean axioms only.
 
 ## Formalization Notes

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pierre Baudot, "On Information Links",
-   arXiv:2103.02002 (v1), https://arxiv.org/abs/2103.02002, DOI:
+   arXiv:2103.02002 (v3), https://arxiv.org/abs/2103.02002, DOI:
    https://doi.org/10.1007/978-3-030-80209-7_68. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -15,7 +15,7 @@ public import Papers.arxiv_2103_02002.KirkwoodCounterexamples
 # Kirkwood Superposition Decomposition and Inconsistency
 
 Formalization of the Kirkwood decomposition analysis of Section 4 (Theorem 4.3) and the sign
-analysis of Section 2 of Pierre Baudot, *On Information Links* (`arXiv:2103.02002v1`), under
+analysis of Section 2 of Pierre Baudot, *On Information Links* (`arXiv:2103.02002v3`), under
 standard Lean axioms.
 
 Building on `KLNegativityInconsistency` (Definition 4.1 and Theorem 4.2),
@@ -114,7 +114,7 @@ In `paper1_GSI2021.tex`:
 ## Formalization Notes
 
 In Section 2 (lines 89 and 93) and Section 4, Theorem 4.3 (lines 223–237) of
-`arXiv:2103.02002v1`, two sign-and-expectation discrepancies occur under the paper's standing
+`arXiv:2103.02002v3`, two sign-and-expectation discrepancies occur under the paper's standing
 definitions $J_n = (-1)^{n-1} I_n$ and $D(p \Vert q) = c \sum_x p(x) \ln(q(x)/p(x))$ with
 $c = -1/\ln 2 < 0$ (see `Papers/arxiv-2103.02002/README.md`, `## Formalization Notes`):
 1. The exact identities are $J_n = -D(p \Vert \hat{p})$ and $I_n = (-1)^n D(p \Vert \hat{p})$

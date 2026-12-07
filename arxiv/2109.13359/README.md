@@ -1,11 +1,13 @@
 # Lyapunov-Net: A Deep Neural Network Architecture for Lyapunov Function Approximation
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, architecture properties, RePU approximation
 theory, empirical risk certification theorems, unrestricted-parameter counterexamples,
 control-Lyapunov extensions, comparison loss functionals, and benchmark dynamical systems from:
 
 > Nathan Gaby, Fumin Zhang, and Xiaojing Ye, *"Lyapunov-Net: A Deep Neural Network Architecture for
-> Lyapunov Function Approximation"*, `arXiv:2109.13359v1` (2021).
+> Lyapunov Function Approximation"*, `arXiv:2109.13359v2` (2021).
 
 ---
 
@@ -18,7 +20,7 @@ control-Lyapunov extensions, comparison loss functionals, and benchmark dynamica
 - **Copyright**: Copyright © 2021 Nathan Gaby, Fumin Zhang, and Xiaojing Ye (retained under the
   source license)
 - **Source**: [https://arxiv.org/abs/2109.13359](https://arxiv.org/abs/2109.13359), formalized
-  version `arXiv:2109.13359v1`
+  version `arXiv:2109.13359v2`
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0),
   [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/)
   (full legal code:
@@ -29,7 +31,7 @@ control-Lyapunov extensions, comparison loss functionals, and benchmark dynamica
   ([https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)).
 - **Modifications / Adaptation Notice**: These Lean 4 modules (`Papers/arxiv_2109_13359.lean` and
   `Papers/arxiv_2109_13359/*.lean`) and companion documentation (`README.md`) are an AI-generated
-  mathematical formalization adapted from `arXiv:2109.13359v1`. The adaptation translates the
+  mathematical formalization adapted from `arXiv:2109.13359v2`. The adaptation translates the
   paper's definitions, lemmas, theorem statements, proofs, and benchmark dynamical systems into
   machine-checked Lean 4 code. No endorsement by or affiliation with the original authors or
   copyright holders is implied.
@@ -86,7 +88,7 @@ inside `namespace Papers.arxiv_2109_13359` and proved under **standard Lean axio
   timing tables, and simulation plots in Section IV (Figures 1–3 and Table I) are empirical
   benchmarks and are not formalized as theorems.
 - **Statement Discrepancies (`## Formalization Notes`)**: Six statement discrepancies in
-  `arXiv:2109.13359v1` (origin non-differentiability in Assumption 2, $C^1$ target regularity in
+  `arXiv:2109.13359v2` (origin non-differentiability in Assumption 2, $C^1$ target regularity in
   Lemma 1, the $\sqrt{d}$ factor and near-origin `(5a)` lower bound in Lemma 3, failure of uniform
   orbital-derivative Lipschitzness at line 471 and empirical-risk certification in Theorem 1 over
   unrestricted $\Theta = [-1, 1]^m$, the shifted curve-tracking equilibrium when $e = 0.15 \ne 0$
@@ -100,7 +102,7 @@ inside `namespace Papers.arxiv_2109_13359` and proved under **standard Lean axio
 
 All declarations below reside in `namespace Papers.arxiv_2109_13359`.
 
-| Paper Section / Item (`arXiv:2109.13359v1`) | Lean Module | Key Declarations |
+| Paper Section / Item (`arXiv:2109.13359v2`) | Lean Module | Key Declarations |
 | :--- | :--- | :--- |
 | Section III preamble & Section III-A: Definition 1 (``), Equation (1), Equation (2) (``), Remarks 1–4 | `Papers.arxiv_2109_13359.Architecture` | `orbitalDeriv`, `IsPositiveDefiniteOn`, `IsPositiveDefiniteAtOn`, `IsLyapunovFunctionOn`, `puncturedDomain`, `IsDeltaAccurateLyapunovOn`, `isLyapunovFunctionOn_iff_forall_pos_isDeltaAccurateLyapunovOn`, `trajectory_decay_on_puncturedDomain`, `trajectory_exit_time_le_on_puncturedDomain`, `lyapunovNet`, `isPositiveDefiniteOn_lyapunovNet`, `hasFDerivAt_lyapunovNet_of_gt`, `hasFDerivAt_lyapunovNet_of_lt`, `orbitalDeriv_lyapunovNet_of_gt`, `orbitalDeriv_lyapunovNet_of_lt`, `annScalarRealize`, `annLyapunovNet`, `isPositiveDefiniteOn_annLyapunovNet`, `genLyapunovNet`, `quadLowerBound`, `logLowerBound`, `lipschitzWith_lyapunovNet`, `lipschitzOnWith_lyapunovNet`, `lyapunovNetAt` |
 | Section III-B: Equations (3)–(4) (``, ``) | `Papers.arxiv_2109_13359.Risk` | `posPart`, `lyapunovRisk`, `lyapunovRisk_eq_zero_of_orbitalDeriv_le`, `orbitalDeriv_le_of_lyapunovRisk_eq_zero`, `isLyapunovFunctionOn_lyapunovNet_of_lyapunovRisk_eq_zero`, `empiricalLyapunovRisk`, `empiricalLyapunovRiskL1`, `empiricalLyapunovRisk_eq_zero_iff`, `empiricalLyapunovRiskL1_eq_zero_iff` |
@@ -119,7 +121,7 @@ All declarations below reside in `namespace Papers.arxiv_2109_13359`.
 
 The notes below record six statement discrepancies identified while formalizing
 Nathan Gaby, Fumin Zhang, and Xiaojing Ye, *"Lyapunov-Net: A Deep Neural Network Architecture for
-Lyapunov Function Approximation"* (`arXiv:2109.13359v1`, compiled source
+Lyapunov Function Approximation"* (`arXiv:2109.13359v2`, compiled source
 `lyapunov_net.tex`), together with the corresponding machine-checked
 Lean 4 counterexamples (all proved under standard Lean axioms) and sharp repaired theorems inside
 `namespace Papers.arxiv_2109_13359`.

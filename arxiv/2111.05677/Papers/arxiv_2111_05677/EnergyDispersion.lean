@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sergio Albeverio, Alexander K. Motovilov,
-   "Optimal bounds on the speed of subspace evolution", arXiv:2111.05677v1,
+   "Optimal bounds on the speed of subspace evolution", arXiv:2111.05677v2,
    https://arxiv.org/abs/2111.05677, DOI: https://doi.org/10.1088/1751-8121/ac6bcf.
    Copyright © 2021 Sergio Albeverio, Alexander K. Motovilov (retained under CC BY 4.0,
    https://creativecommons.org/licenses/by/4.0/). Provided as-is without warranties
@@ -25,7 +25,7 @@ operators on a complex Hilbert space `H`, the off-diagonal projection bounds rel
 to the energy dispersion (including the one-dimensional pure-state equality), the scalar-shift
 variance invariance identity for `T - c I`, and the spectral-width energy dispersion bounds for
 bounded self-adjoint operators from Sections 1 and 3 of Sergio Albeverio and Alexander K. Motovilov,
-*Optimal bounds on the speed of subspace evolution* (`arXiv:2111.05677v1`):
+*Optimal bounds on the speed of subspace evolution* (`arXiv:2111.05677v2`):
 
 1. **State energy dispersion (`\label{DelE}`, eq. (1.4)) and subspace energy dispersion
    (`\label{DeltaIn}`, eq. (1.11); `\label{Delta}`, eq. (3.32); footnote `\label{pref2}`)**:
@@ -126,7 +126,7 @@ All declarations live in `namespace Papers.arxiv_2111_05677`.
 
 ## Source correspondence
 
-Cites `main.tex` (`arXiv:2111.05677v1`):
+Cites `main.tex` (`arXiv:2111.05677v2`):
 * `\label{DelE}` (eq. (1.4), lines 325–329):
   `stateEnergyDispersion`, `stateEnergyDispersion_def`,
   `sq_stateEnergyDispersion`,

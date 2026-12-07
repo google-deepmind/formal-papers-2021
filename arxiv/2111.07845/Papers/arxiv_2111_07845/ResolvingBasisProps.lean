@@ -23,7 +23,7 @@ Establishes the metric-generator, spine-projection, and cardinality properties o
 across Type B (path, `IsTypeB1Star`, and `¬ IsTypeB1Star`), Type A, and Type C (non-path, interior
 path, and endpoint-path) components, together with pairwise disjointness and cardinality additivity
 of `compBasisUnion`, from Sections 3.1–3.3 of Bousquet, Deschamps, Parreau, and Pelayo
-(`arXiv:2111.07845v1`, `main.tex`), under standard Lean axioms.
+(`arXiv:2111.07845v2`, `main.tex`), under standard Lean axioms.
 
 ## Main declarations
 

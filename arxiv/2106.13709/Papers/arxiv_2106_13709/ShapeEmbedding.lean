@@ -105,7 +105,7 @@ congruence, cyclic-permutation and order-reversal symmetries, and Procrustes ali
 ## Source correspondence
 
 Formalizes Sections II, III, and VI of Vladimir García-Morales, *A constructive theory of shape*
-(`shapetheory.tex`, `arXiv:2106.13709v1`):
+(`shapetheory.tex`, `arXiv:2106.13709v2`):
 
 * Section II (lines 128–138, Eqs. (5)–(7)): step contour `stepShape`,
   `stepShape_add_of_abs_lt_half`, `stepShape_natCast`.
@@ -126,7 +126,7 @@ Formalizes Sections II, III, and VI of Vladimir García-Morales, *A constructive
 
 ## Formalization notes
 
-* **Section II, line 211 (`arXiv:2106.13709v1`, Eq. (21))**:
+* **Section II, line 211 (`arXiv:2106.13709v2`, Eq. (21))**:
   In the type-II $\eta$-family scene display
   $\mathbf{S}_\eta(t, q) = \frac{\sum_{j=0}^{M-1} \mathbf{r}_{\kappa_j}(t, j)
   \Pi_\eta(q - j, 1/2; M)}{\sum_{j=0}^{M-1} \Pi_\eta(t - j, 1/2; M)}$, the printed denominator

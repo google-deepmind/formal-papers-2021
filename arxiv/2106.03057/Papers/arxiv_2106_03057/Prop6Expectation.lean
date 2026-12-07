@@ -16,12 +16,12 @@ public import Papers.arxiv_2106_03057.Prop6BadBlocks
 import PaperLib.NumberTheory.EulerProduct.MeisselMertens
 
 /-!
-# Joint `(U, T)` Steinhaus Expectation Bounds for Proposition 3.5
+# Joint `(U, T)` Steinhaus Expectation Bounds for Proposition 3.6
 
 This module combines the cross-prime and bad-block bounds from `Prop6Cross` and `Prop6BadBlocks`
 to establish the joint `(U, T)` Steinhaus polytorus expectation bounds `integral_prop6_tail_le`
-and `integral_prop6_mid_le` needed for Proposition 3.5 (`Prop6.lean`) in Peng Gao's paper
-*Sharp lower bounds for moments of $\zeta'(\rho)$* (`arXiv:2106.03057v1`, Section 3.4).
+and `integral_prop6_mid_le` needed for Proposition 3.6 (`Prop6.lean`) in Peng Gao's paper
+*Sharp lower bounds for moments of $\zeta'(\rho)$* (`arXiv:2106.03057v1`, Subsection 3.10).
 
 ## Main declarations
 

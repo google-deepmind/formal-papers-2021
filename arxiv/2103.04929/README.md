@@ -1,5 +1,7 @@
 # Banach Convolution Modules of Group Algebras on Covariant Functions of Characters of Normal Subgroups (`arXiv:2103.04929v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Arash Ghaani Farashahi's paper on Banach convolution modules of $L^1(G)$ acting on covariant function spaces $L^p_\xi(G, N)$ attached to continuous characters of closed normal subgroups, together with explicit applications to general semidirect products, abstract Weyl–Heisenberg groups, and Heisenberg groups.
 
 ## Formalization Notes

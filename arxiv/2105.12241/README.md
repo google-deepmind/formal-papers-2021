@@ -1,5 +1,7 @@
 # A New Menon-Type Identity Derived from Group Actions (`arXiv:2105.12241`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Marius Tărnăuceanu, *A new Menon-type identity derived
 from group actions* (`arXiv:2105.12241`, `main.tex`).
 
@@ -10,7 +12,7 @@ from group actions* (`arXiv:2105.12241`, `main.tex`).
 - **Copyright**: Copyright © 2021 Marius Tărnăuceanu (retained by the original author under the
   source license; no separate copyright macro is embedded in
   `main.tex`).
-- **Source**: [https://arxiv.org/abs/2105.12241](https://arxiv.org/abs/2105.12241) (`arXiv:2105.12241`,
+- **Source**: [https://arxiv.org/abs/2105.12241](https://arxiv.org/abs/2105.12241) (`arXiv:2105.12241v1`,
   arXiv publication date `2021-05-25`, manuscript date May 26, 2021; staged TeX at
   `main.tex`).
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0),

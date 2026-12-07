@@ -44,16 +44,16 @@ differential-inequality counterexamples for Section 4 and Appendices A–C are i
 `ErrataEstimates.lean`, and formal disproofs for Section 4 are in `UnitaryEmergence.lean`):
 1. `prop2_2_counterexample_hetero_freq` & `prop2_2_counterexample_zero_kappa` (`Proposition 2.2`,
    `main.tex:254–264`).
-2. `eq_B4_counterexample_nonzero_freq` (`\eqref{B-4}`, `main.tex:269–274`).
-3. `eq_B15_counterexample_mode_mask` & `prop2_3_counterexample_zero_kappa` (`\eqref{B-15}` &
+2. `eq_B4_counterexample_nonzero_freq` (`Eq. (2.4)`, `main.tex:269–274`).
+3. `eq_B15_counterexample_mode_mask` & `prop2_3_counterexample_zero_kappa` (`Eq. (2.8)` &
    `Proposition 2.3`, `main.tex:314–346`).
 4. `prop3_1_prop5_1_counterexample_unnormalized` (`Proposition 3.1(1)`, `main.tex:508` &
    `Proposition 5.1(1)`, `main.tex:1220`) and `prop5_2_counterexample_unitary_qss`
    (`Proposition 5.2(1)`, `main.tex:1261`).
 5. `lemma3_2_counterexample_rank4_skew` & `eq_C17_counterexample_kappa1` (`Lemma 3.2`,
-   `main.tex:589–598` & `\eqref{C-17}`, `main.tex:656`).
+   `main.tex:589–598` & `Eq. (3.15)`, `main.tex:656`).
 6. `cor3_1_counterexample_kappa_two` (`Corollary 3.1`, `main.tex:666–671`).
-7. `remark4_3_counterexample_pl_order` (`Remark 4.3` `\eqref{pl}`, `main.tex:1106–1114`).
+7. `remark4_3_counterexample_pl_order` (`Remark 4.3`, `main.tex:1106–1114`).
 
 ## Main declarations
 
@@ -67,12 +67,12 @@ differential-inequality counterexamples for Section 4 and Appendices A–C are i
 
 ## Source correspondence
 
-- `Proposition 2.2`, `\eqref{B-4}`, `\eqref{B-15}`, `Proposition 2.3`
+- `Proposition 2.2`, `Eq. (2.4)`, `Eq. (2.8)`, `Proposition 2.3`
   (`main.tex` ll. 254–346):
   `prop2_2_counterexample_hetero_freq`, `prop2_2_counterexample_zero_kappa`,
   `eq_B4_counterexample_nonzero_freq`, `eq_B15_counterexample_mode_mask`,
   `prop2_3_counterexample_zero_kappa`.
-- `Proposition 3.1`, `Lemma 3.2`, `\eqref{C-17}`, `Corollary 3.1`, `Remark 4.3`,
+- `Proposition 3.1`, `Lemma 3.2`, `Eq. (3.15)`, `Corollary 3.1`, `Remark 4.3`,
   `Proposition 5.1`, `Proposition 5.2` (`main.tex` ll. 505–671, 1103–1276):
   `prop3_1_prop5_1_counterexample_unnormalized`, `prop5_2_counterexample_unitary_qss`,
   `lemma3_2_counterexample_rank4_skew`, `eq_C17_counterexample_kappa1`,

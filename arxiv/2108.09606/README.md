@@ -1,5 +1,7 @@
 # Online Ride-Hitching in UAV Travelling (`arXiv:2108.09606v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Online Ride-Hitching in UAV Travelling* by Songhua Li, Minming Li,
 Lingjie Duan, and Victor C. S. Lee (`arXiv:2108.09606v1`).
 
@@ -19,29 +21,6 @@ bound holds.
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-- **Theorem 5 (Section 5.2, `main.tex:363-368`, `arXiv:2108.09606v1`)**: Refuted by
-  `Papers.arxiv_2108_09606.adaptive_theorem5_refuted` (Appendix E Case 1: $\Delta t / 2 > T_{f0}$,
-  uniform velocity $v = 1/2 < 1 = v_0$, $\beta = 3\alpha > 2\alpha$, $P_0 = 40$, $\Delta t = 50$,
-  ratio $259.97 / 155.01 > 260 / 158.75$),
-  `Papers.arxiv_2108_09606.adaptive_theorem5_refuted_small_gap` (Appendix E Case 2:
-  $\Delta t / 2 \le T_{f0}$, uniform velocity $v = 1/2 < 1 = v_0$, $\beta = 4\alpha$, $P_0 = 60$,
-  $\Delta t = 10$, ratio $8499 / 3700 > 85 / 38$),
-  `Papers.arxiv_2108_09606.adaptive_theorem5_refuted_zero_power` ($P_0 = 0$, uniform velocity
-  $v = 1/2 < 1 = v_0$, $\beta = 3\alpha / 2 < 2\alpha$), and
-  `Papers.arxiv_2108_09606.adaptive_theorem5_refuted_heterogeneous` ($P_0 = 0$, $\beta = 2\alpha$,
-  varying speeds $v_1 < v_2 < v_0$). Standing-hypothesis non-vacuity witness:
-  `Papers.arxiv_2108_09606.nontrivial_joint_witness`. Downstream results not formalized (depend on
-  refuted Theorem 5): None.
-
-In addition to these refutations, `Papers.arxiv_2108_09606.adaptive_competitiveRatio_sharp` and
-`Papers.arxiv_2108_09606.adaptive_competitiveRatio_of_large_gap` establish the exact tight upper
-bound with forced waiting time $T_{\min}(\Delta t) = \max\{(1 - \alpha/\beta)(\Delta t - T_{f0}), 0\}$
-under $v_i \le v < v_0$ and $\Delta t \le T_{ra} + T_{f0}$, showing that Theorem 5's formula holds
-precisely in the regime $2 P_0 \le (\beta - 2\alpha)\Delta t$ (in particular when $P_0 = 0$ and
-$2\alpha \le \beta$).
 
 ## Module Overview
 
@@ -133,12 +112,20 @@ All references below cite `main.tex` of `arXiv:2108.09606v1`.
    $V_1$ released at $r_1 = 0$ with $o_1 > \Delta t v_0 / 2$ satisfies all three acceptance
    conditions of $\Delta t$-`Adaptive`, while a second ride $V_2$ released shortly afterward allows
    OPT to take a single ride ($x = 1$) with waiting time strictly less than $\Delta t / 2$. This
-   refutes Theorem 5 across Appendix E Case 1 (`adaptive_theorem5_refuted`), Case 2
-   (`adaptive_theorem5_refuted_small_gap`), $P_0 = 0$ with $\beta < 2\alpha$
-   (`adaptive_theorem5_refuted_zero_power`), and heterogeneous speeds
-   (`adaptive_theorem5_refuted_heterogeneous`), while standing-hypothesis non-vacuity is verified
-   by `Papers.arxiv_2108_09606.nontrivial_joint_witness`. Conversely, `adaptive_competitiveRatio_sharp`
-   proves that under $v_i \le v < v_0$ and $\Delta t \le T_{ra} + T_{f0}$, every nonempty feasible
-   sequence waits at least $T_{\min}(\Delta t) = \max\{(1 - \alpha/\beta)(\Delta t - T_{f0}), 0\}$,
-   yielding Theorem 5's exact bound precisely when $2 P_0 \le (\beta - 2\alpha)\Delta t$
-   (`adaptive_competitiveRatio_of_large_gap`).
+   negates Theorem 5 across Appendix E Case 1 (`Papers.arxiv_2108_09606.adaptive_theorem5_refuted`:
+   $\Delta t / 2 > T_{f0}$, uniform velocity $v = 1/2 < 1 = v_0$, $\beta = 3\alpha > 2\alpha$,
+   $P_0 = 40$, $\Delta t = 50$, ratio $259.97 / 155.01 > 260 / 158.75$), Case 2
+   (`Papers.arxiv_2108_09606.adaptive_theorem5_refuted_small_gap`: $\Delta t / 2 \le T_{f0}$,
+   uniform velocity $v = 1/2 < 1 = v_0$, $\beta = 4\alpha$, $P_0 = 60$, $\Delta t = 10$, ratio
+   $8499 / 3700 > 85 / 38$), $P_0 = 0$ with $\beta < 2\alpha$
+   (`Papers.arxiv_2108_09606.adaptive_theorem5_refuted_zero_power`: $P_0 = 0$, uniform velocity
+   $v = 1/2 < 1 = v_0$, $\beta = 3\alpha / 2 < 2\alpha$), and heterogeneous speeds
+   (`Papers.arxiv_2108_09606.adaptive_theorem5_refuted_heterogeneous`: $P_0 = 0$, $\beta = 2\alpha$,
+   varying speeds $v_1 < v_2 < v_0$). Standing-hypothesis non-vacuity is verified by
+   `Papers.arxiv_2108_09606.nontrivial_joint_witness`, and no downstream results depend on
+   Theorem 5. Conversely, `Papers.arxiv_2108_09606.adaptive_competitiveRatio_sharp` proves that
+   under $v_i \le v < v_0$ and $\Delta t \le T_{ra} + T_{f0}$, every nonempty feasible sequence
+   waits at least $T_{\min}(\Delta t) = \max\{(1 - \alpha/\beta)(\Delta t - T_{f0}), 0\}$,
+   yielding Theorem 5's exact bound precisely when $2 P_0 \le (\beta - 2\alpha)\Delta t$ (in
+   particular when $P_0 = 0$ and $2\alpha \le \beta$,
+   `Papers.arxiv_2108_09606.adaptive_competitiveRatio_of_large_gap`).

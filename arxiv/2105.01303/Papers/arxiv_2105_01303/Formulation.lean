@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yue Guo, Felix Dietrich, Tom Bertalan,
    Danimir T. Doncevic, Manuel Dahmen, Ioannis G. Kevrekidis, Qianxiao Li, "Personalized
-   Algorithm Generation: A Case Study in Learning ODE Integrators", arXiv:2105.01303 (v1),
+   Algorithm Generation: A Case Study in Learning ODE Integrators", arXiv:2105.01303 (v3),
    https://arxiv.org/abs/2105.01303, DOI: https://doi.org/10.1137/21M1418629. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -14,14 +14,14 @@ module
 public import Papers.arxiv_2105_01303.AbstractSolvers
 
 /-!
-# Truncation Convergence, ERK Quadrature, and Population Risk (`arXiv:2105.01303v1`, §2)
+# Truncation Convergence, ERK Quadrature, and Population Risk (`arXiv:2105.01303v3`, §2)
 
 Formalization under standard Lean axioms of local and global truncation errors, physical-horizon
 convergence, explicit Runge–Kutta quadrature derivation, and the population risk minimization
 learning problem from Section 2 (*Problem Formulation for Case Study*) of *Personalized Algorithm
 Generation: A Case Study in Learning ODE Integrators* by Yue Guo, Felix Dietrich, Tom Bertalan,
 Danimir T. Doncevic, Manuel Dahmen, Ioannis G. Kevrekidis, and Qianxiao Li
-(`formulation.tex`, `arXiv:2105.01303v1`).
+(`formulation.tex`, `arXiv:2105.01303v3`).
 
 ## Main declarations
 

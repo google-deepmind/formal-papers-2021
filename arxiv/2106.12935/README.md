@@ -1,13 +1,15 @@
 # $(p, q)$-Analogues of the Generalized Touchard Polynomials and Stirling Numbers
 
-Lean 4 formalization of Lahcen Oussi, *$(p, q)$-analogues of the generalized Touchard polynomials and Stirling numbers* (`arXiv:2106.12935`, `arXiv:2106.12935v1`, `main.tex`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Lahcen Oussi, *$(p, q)$-analogues of the generalized Touchard polynomials and Stirling numbers* (`arXiv:2106.12935`, `arXiv:2106.12935v2`, `main.tex`).
 
 ## Source & Attribution
 
 - **Title**: *$(p, q)$-analogues of the generalized Touchard polynomials and Stirling numbers*
 - **Author(s)**: Lahcen Oussi
 - **Copyright**: Copyright © 2021 Lahcen Oussi (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.12935 (`arXiv:2106.12935`, `arXiv:2106.12935v1`, 2021-06-24); DOI: https://doi.org/10.1016/j.indag.2021.12.009
+- **Source**: https://arxiv.org/abs/2106.12935 (`arXiv:2106.12935`, `arXiv:2106.12935v2`, 2021-06-24); DOI: https://doi.org/10.1016/j.indag.2021.12.009
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -40,13 +42,13 @@ The formalization covers every mathematical definition, proposition, theorem, co
 
 ## Formalization Notes
 
-This note documents five mathematical discrepancies identified while formalizing Lahcen Oussi, *$(p, q)$-analogues of the generalized Touchard polynomials and Stirling numbers* (`arXiv:2106.12935`, `arXiv:2106.12935v1`, `main.tex`). Each item cites the compiled source location, states the mathematical difference, and points to a compiling counterexample and verified repair in `Papers/arxiv_2106_12935/`.
+This note documents five mathematical discrepancies identified while formalizing Lahcen Oussi, *$(p, q)$-analogues of the generalized Touchard polynomials and Stirling numbers* (`arXiv:2106.12935`, `arXiv:2106.12935v2`, `main.tex`). Each item cites the compiled source location, states the mathematical difference, and points to a compiling counterexample and verified repair in `Papers/arxiv_2106_12935/`.
 
 ---
 
 ### 1. Single-Base vs. Two-Base Generalized Stirling Parameters & Operator Associativity Obstruction
 
-- **Compiled locations (`arXiv:2106.12935v1`)**:
+- **Compiled locations (`arXiv:2106.12935v2`)**:
   - Section 3.1 Eqs. (33)–(35) (`main.tex:327–329`), Definition 3.3 (Eq. (39), `main.tex:358–363`), Theorem 3.5 proof (`main.tex:402–409`).
   - Section 3.2 Proposition 3.11 (Eq. (46), `main.tex:466–492`), Theorem 3.13 (Eq. (47), `main.tex:496–513`), Lemma 3.18 (`main.tex:627–678`), Theorem 3.16 (`main.tex:539–548`), and Proposition 3.20 (Eqs. (54)–(55), `main.tex:696–714`).
 - **Nature of the discrepancy**:
@@ -62,7 +64,7 @@ This note documents five mathematical discrepancies identified while formalizing
 
 ### 2. Examples 3.10: $m = 0$ Argument in $E_{p,q}$ and $m = 1$ Summation Lower Bound
 
-- **Compiled locations (`arXiv:2106.12935v1`)**: Section 3.2 Examples 3.10 (`main.tex:450–464`).
+- **Compiled locations (`arXiv:2106.12935v2`)**: Section 3.2 Examples 3.10 (`main.tex:450–464`).
 - **Nature of the discrepancy**:
   - For $m = 0$ (`main.tex:452`), the intermediate expression prints $E_{p,q}(-x) D_{p,q}^n e_{p,q}(x)$ instead of $E_{p,q}(-p^n x) D_{p,q}^n e_{p,q}(x)$, which differs from $p^{\binom{n}{2}}$ whenever $p \neq 1$, $n \ge 1$, and $x \neq 0$ within the convergence disk.
   - For $m = 1$ (`main.tex:460`), the second-to-last line starts the sum at $k = 1$ ($\sum_{k=1}^n \tilde{S}_{p,q}(n, k) x^k$), which vanishes at $n = 0$ whereas $T_{0; p, q}^{(1)}(x) = \tilde{B}_0(p, q; x) = 1$ (additionally `main.tex:459` prints $\tilde{S}_{p, k}(n, k)$ for $\tilde{S}_{p, q}(n, k)$).
@@ -75,7 +77,7 @@ This note documents five mathematical discrepancies identified while formalizing
 
 ### 3. Proposition 3.14 Eq. (48): Omitted Factor $p^n$ Before $N_p$
 
-- **Compiled locations (`arXiv:2106.12935v1`)**: Section 3.2 Proposition 3.14 (Eq. (48), `main.tex:515–534`).
+- **Compiled locations (`arXiv:2106.12935v2`)**: Section 3.2 Proposition 3.14 (Eq. (48), `main.tex:515–534`).
 - **Nature of the discrepancy**: Since $(D_{p,q} e_{p,q}(p^n \cdot))(x) = p^n e_{p,q}(p^{n+1} x)$ (from Eq. (29), `main.tex:299–301`, or dilation scaling + Eq. (25), `main.tex:283–285`), the $(p, q)$-Leibniz step (`main.tex:529`) produces a factor $p^n$ on $e_{p,q}(p^{n+1} x) T_{n; p, q}^{(m)}(px)$. Lines 518 and 529–531 omit this $p^n$, printing $N_p$ in place of $p^n N_p$.
 - **Compiling counterexample**: `Papers.arxiv_2106_12935.discrepancy_prop314_eq315_counterexample` (`TouchardPolynomials.lean`, disproving the $p^n$-omitted formula at $(p, q, n, x) = (1/2, 1/4, 1, 1)$ for both $m = 0$ and $m = 1$).
 - **Verified repairs**: `pqTouchard_succ` (general $p$) and `pqTouchard_succ_one_left` ($p = 1$, Remark 3.15) in `TouchardPolynomials.lean`.
@@ -84,7 +86,7 @@ This note documents five mathematical discrepancies identified while formalizing
 
 ### 4. Lemma 3.17 Proof: Explicit Formula for $\binom{n}{n-k}_{(p,q,h)}$
 
-- **Compiled locations (`arXiv:2106.12935v1`)**: Section 3.2 Lemma 3.17 proof (`main.tex:600–609`).
+- **Compiled locations (`arXiv:2106.12935v2`)**: Section 3.2 Lemma 3.17 proof (`main.tex:600–609`).
 - **Nature of the discrepancy**: Using $\binom{n}{r}_{q/p} = p^{-r(n-r)} \binom{n}{r}_{p,q}$ and $[j]_{q/p} = p^{1-j} [j]_{p,q}$ for $r = n - k$, the $(p, q, h)$-binomial coefficient is
   $$
   \begin{bmatrix} n \\ n - k \end{bmatrix}_{(p, q, h)} := \begin{bmatrix} n \\ n - k \end{bmatrix}_{(q / p, h)} = p^{-k(n - k)} \begin{bmatrix} n \\ n - k \end{bmatrix}_{p, q} \prod_{j=0}^{n - k - 1} \left(1 + h p^{1 - j} [j]_{p, q}\right),
@@ -97,7 +99,7 @@ This note documents five mathematical discrepancies identified while formalizing
 
 ### 5. Lemma 3.18, Theorem 3.16, Proposition 3.20, and Remark 3.21
 
-- **Compiled locations (`arXiv:2106.12935v1`)**:
+- **Compiled locations (`arXiv:2106.12935v2`)**:
   - Theorem 3.16 (Eq. (49), `main.tex:539–548`, and proof `main.tex:679–688`).
   - Lemma 3.18 (Eq. (52), `main.tex:627–678`).
   - Proposition 3.20 (Eq. (54), Eq. (55), `main.tex:696–714`).

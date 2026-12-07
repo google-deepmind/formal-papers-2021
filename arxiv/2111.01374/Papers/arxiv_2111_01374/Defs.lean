@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Raghavendra Bhat, "A Game of Primes",
-   arXiv:2111.01374 (v1), https://arxiv.org/abs/2111.01374. Original paper copyright (c) 2021
+   arXiv:2111.01374 (v5), https://arxiv.org/abs/2111.01374. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 # Core Definitions for the Game of Primes Cellular Automaton
 
 This module formalizes the foundational definitions of Raghavendra N. Bhat's
-"Game of Primes" (`arXiv:2111.01374v1`, Section 1, Rules 1–11):
+"Game of Primes" (`arXiv:2111.01374v5`, Section 1, Rules 1–11):
 boustrophedon (snake-like) arithmetic-progression grids, the Moore 8-neighborhood,
 boundary and corner cells, dormant/excited state evolution, and immortal cells.
 

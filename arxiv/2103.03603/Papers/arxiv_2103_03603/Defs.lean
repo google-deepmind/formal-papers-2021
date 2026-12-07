@@ -28,7 +28,7 @@ import TauCeti.Analysis.Matrix.UnitaryGroup.SchurHorn
 
 This module formalizes Section 1 (Introduction, Section 1.1, Section 1.2, and Section 1.3
 Preliminaries) of R. Balaji, R. B. Bapat, and Shivani Goel, *Generalized Euclidean distance
-matrices* (`arXiv:2103.03603v1`), under standard Lean axioms.
+matrices* (`arXiv:2103.03603v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -71,7 +71,7 @@ matrices* (`arXiv:2103.03603v1`), under standard Lean axioms.
 ## Formalization notes
 
 * **Symmetry remark after Definition 1.3 (Abstract, Section 1.1, and Section 1.2,
-  `arXiv:2103.03603v1`)**:
+  `arXiv:2103.03603v2`)**:
   After Definition 1.3 (`d_{ij} = a^2 l_{ii} + b^2 l_{jj} - 2ab l_{ij}` for `a, b > 0` and a
   generalized Laplacian `L`), the text writes that `D` is symmetric if and only if `a = b`, and
   earlier states that a generalized Euclidean distance matrix is not symmetric unless it is a

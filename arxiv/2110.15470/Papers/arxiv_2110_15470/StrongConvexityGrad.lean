@@ -9,28 +9,28 @@ module
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
    endorsement by the original authors is implied. See README.md. -/
 
-public import Papers.arxiv_2110_15470.Duality
+public import Papers.arxiv_2110_15470.Defs
 
+import Papers.arxiv_2110_15470.Duality
 import Papers.arxiv_2110_15470.StrongConvexity
 
 /-!
 # Primal Gradient Bounds for Strong Convexity, Counterexamples, and Repaired Equivalences
 
-This module formalizes the unlabelled primal gradient corollary (``) in Section 3.2
-of Lu Zhang, Jiani Wang, and Hui Zhang, *New insights in smoothness and strong convexity with
-improved convergence of gradient descent* (`arXiv:2110.15470`, 2021-10-28, lines 331–342), directly
-on `EuclideanSpace ℝ (Fin d)`.
+This module formalizes Corollary 3.3 in Section 3.2 of Lu Zhang, Jiani Wang, and Hui Zhang,
+*New insights in smoothness and strong convexity with improved convergence of gradient descent*
+(`arXiv:2110.15470`, 2021-10-28, `main.tex:331–342`), directly on `EuclideanSpace ℝ (Fin d)`.
 
 We establish:
-1. Unconditional forward necessity of the three primal gradient inequalities (`\eqref{psc1}`–
-   `\eqref{psc3}`) for every differentiable `μ`-strongly convex function (`0 < μ`).
+1. Unconditional forward necessity of the three primal gradient inequalities (Eq. (22a)–(22c))
+   for every differentiable `μ`-strongly convex function (`0 < μ`).
 2. Explicit counterexamples showing that reverse sufficiency fails without convexity (concave
-   quadratic `x ↦ -μ * quadPotential x`) and, for `\eqref{psc1}` and `\eqref{psc2}`, even for
+   quadratic `x ↦ -μ * quadPotential x`) and, for Eq. (22a) and Eq. (22b), even for
    convex differentiable functions whose gradient is not surjective (`f(x₁, x₂) = μ * x₁ ^ 2` on
    `ℝ²`).
 3. Sharp repaired equivalences restoring bi-implication under `ConvexOn ℝ Set.univ f` for
-   `\eqref{psc3}` and under `ConvexOn ℝ Set.univ f ∧ Function.Surjective (gradient f)` for
-   `\eqref{psc1}` and `\eqref{psc2}`.
+   Eq. (22c) and under `ConvexOn ℝ Set.univ f ∧ Function.Surjective (gradient f)` for
+   Eq. (22a) and Eq. (22b).
 
 ## Main declarations
 
@@ -49,29 +49,28 @@ We establish:
 
 ## Source correspondence
 
-Read against `main.tex` (`arXiv:2110.15470`, Section 3.2,
-``, ``–``, lines 331–342).
+Read against `main.tex` (`arXiv:2110.15470`, Section 3.2, Corollary 3.3, Eq. (22a)–(22c),
+`main.tex:331–342`).
 
 ## Formalization Notes
 
-In Section 3.2's unlabelled primal gradient corollary (``, `main.tex` lines 331–340),
-necessity of `\eqref{psc1}`–`\eqref{psc3}` for `μ`-strong convexity holds unconditionally for every
-differentiable `f : ℝ^d → ℝ` and `0 < μ`, whereas sufficiency requires additional standing
-hypotheses omitted from the statement:
+In Section 3.2's Corollary 3.3 (`main.tex:331–340`), necessity of Eq. (22a)–(22c) for `μ`-strong
+convexity holds unconditionally for every differentiable `f : ℝ^d → ℝ` and `0 < μ`, whereas
+sufficiency requires additional standing hypotheses omitted from the statement:
 - Without convexity of `f`, the concave quadratic `f(x) = -(μ / 2) * ‖x‖ ^ 2` on `ℝ^d` (`d > 0`)
-  satisfies all three inequalities `\eqref{psc1}`–`\eqref{psc3}` yet is not `μ`-strongly convex
-  (`counterexample_cor3_3_concave_quadratic`); adding `ConvexOn ℝ Set.univ f` makes `\eqref{psc3}`
+  satisfies all three inequalities Eq. (22a)–(22c) yet is not `μ`-strongly convex
+  (`counterexample_cor3_3_concave_quadratic`); adding `ConvexOn ℝ Set.univ f` makes Eq. (22c)
   necessary and sufficient (`isStronglyConvex_iff_convexOn_and_norm_grad_ge`).
 - Even when `f` is convex and differentiable, the rank-deficient quadratic `f(x₁, x₂) = μ * x₁ ^ 2`
-  on `ℝ²` satisfies `\eqref{psc1}` and `\eqref{psc2}` without being `μ`-strongly convex because the
+  on `ℝ²` satisfies Eq. (22a) and Eq. (22b) without being `μ`-strongly convex because the
   substitution `∇f*(u) = x, ∇f*(v) = y` in the omitted proof requires `gradient f` to range over
   all of `ℝ^d` (`counterexample_cor3_3_convex_deficient_rank`); adding `ConvexOn ℝ Set.univ f` and
-  `Function.Surjective (gradient f)` makes `\eqref{psc1}` and `\eqref{psc2}` necessary and
-  sufficient (`isStronglyConvex_iff_convexOn_surjective_and_psc1`,
+  `Function.Surjective (gradient f)` makes Eq. (22a) and Eq. (22b) necessary and sufficient
+  (`isStronglyConvex_iff_convexOn_surjective_and_psc1`,
   `isStronglyConvex_iff_convexOn_surjective_and_psc2`).
 -/
 
-@[expose] public section
+public section
 
 open PaperLib.Optimization.FirstOrder Set
 open scoped InnerProductSpace

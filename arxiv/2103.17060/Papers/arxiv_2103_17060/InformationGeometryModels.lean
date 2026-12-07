@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Masanari Kimura, Hideitsu Hino,
-   "$\alpha$-Geodesical Skew Divergence", arXiv:2103.17060 (v1),
+   "$\alpha$-Geodesical Skew Divergence", arXiv:2103.17060 (v4),
    https://arxiv.org/abs/2103.17060, DOI: https://doi.org/10.3390/e23050528. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see

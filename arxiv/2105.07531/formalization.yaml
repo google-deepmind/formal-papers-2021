@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2105.07531"
     source_category: "arxiv"
     arxiv: "2105.07531"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-05-16"
     doi: "10.1016/j.apal.2024.103496"
 

@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Qiyao Luo, Yilei Wang, Ke Yi, "Frequency
-   Estimation in the Shuffle Model with Almost a Single Message", arXiv:2111.06833,
-   https://arxiv.org/abs/2111.06833. Original paper copyright (c) 2021 the author(s), licensed
+   Estimation in the Shuffle Model with (Almost) a Single Message", arXiv:2111.06833v1,
+   https://arxiv.org/abs/2111.06833v1. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -28,11 +28,11 @@ import Mathlib.Tactic.Ring
 # Large-Domain Shuffle Frequency Estimation Protocol (`P^FE1`)
 
 This module formalizes Section 2.3 of Qiyao Luo, Yilei Wang, and Ke Yi,
-*Frequency Estimation in the Shuffle Model with Almost a Single Message* (`arXiv:2111.06833`):
+*Frequency Estimation in the Shuffle Model with (Almost) a Single Message* (`arXiv:2111.06833v1`):
 Algorithms 4 and 5 (`algo:lr-fe1`, `algo:a-fe1`), Lemma 2.5 (`lem:prife1`), Lemma 2.6
 (`lem:accfe1`), and Lemma 2.7 (`lem:efffe1`) (`main.tex:342-446`).
 
-It also proves the Case-1 counterexample (`fe1_literal_allQueryTime_counterexample`) showing that
+It also proves the counterexample (`fe1_literal_allQueryTime_counterexample`) showing that
 the literal upper bound `(q / b) (n + b · 32 ln(2/δ) / ε²)` in Lemma 2.7(3) (`main.tex:437, 445`)
 is strictly exceeded at `B = q = 7, b = 3` (since `|X(u, v, w)|` can reach `⌈q / b⌉ = 3 > 7 / 3`),
 paired with the exact formula and sharp repaired `⌈q / b⌉` upper bound.
@@ -58,7 +58,7 @@ paired with the exact formula and sharp repaired `⌈q / b⌉` upper bound.
   `Papers.arxiv_2111_06833.fe1_expectedSingleQueryTime`,
   `Papers.arxiv_2111_06833.fe1_expectedAllQueryTime_exact`,
   `Papers.arxiv_2111_06833.fe1_expectedAllQueryTime_le_ceil`: Lemma 2.7 (`lem:efffe1`).
-* `Papers.arxiv_2111_06833.fe1_literal_allQueryTime_counterexample`: Case-1 counterexample
+* `Papers.arxiv_2111_06833.fe1_literal_allQueryTime_counterexample`: counterexample
   for the literal `q / b` factor in Lemma 2.7(3).
 -/
 
@@ -1085,7 +1085,7 @@ theorem fe1_accurate {B q b n : ℕ} (hq : q.Prime) (hBq : B ≤ q) (hb : 2 ≤ 
         simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         exact mul_div_cancel₀ β hB_pos.ne'
 
-/-! ### Lemma 2.7 (`lem:efffe1`): Efficiency of `P^FE1` and Case-1 Counterexample -/
+/-! ### Lemma 2.7 (`lem:efffe1`): Efficiency of `P^FE1` and Query-Time Counterexample -/
 
 /-- **Lemma 2.7(1) (`lem:efffe1`, `main.tex:435`) — Expected messages per user**:
 Each user sends `1 + (b / n) * (32 ln(2 / δ) / ε²)` messages in expectation. -/
@@ -1353,7 +1353,7 @@ theorem fe1_expectedAllQueryTime_le_ceil {B q b n : ℕ} (hq : q.Prime) (hBq : B
           ((n : ℝ) + (b : ℝ) * (32 * Real.log (2 / δ) / ε ^ 2)) := by
         rw [fe1_expectedSingleQueryTime hq hn hρ D]
 
-/-! ### Case-1 counterexample for the literal `q / b` bound in Lemma 2.7(3) (`main.tex:437, 445`) -/
+/-! ### Counterexample for the literal `q / b` bound in Lemma 2.7(3) (`main.tex:437, 445`) -/
 
 /-- Counterexample to the intermediate claim `|X(u, v, w)| ≤ q / b` (`main.tex:445`):
 at `B = 7`, `q = 7` (prime in `[B, 2B)`), `b = 3` (satisfying `2 ≤ b ≤ B / 2`), and key `(1, 0)`
@@ -1374,7 +1374,7 @@ theorem preimageSet_literal_bound_counterexample :
   rw [hcard]
   norm_num
 
-/-- **Case-1 counterexample to the literal inequality in Lemma 2.7(3) (`main.tex:437`)**:
+/-- **Counterexample to the literal inequality in Lemma 2.7(3) (`main.tex:437`)**:
 at `B = 7`, `q = 7` (prime in `[B, 2B)`), `b = 3` (satisfying `2 ≤ b ≤ B / 2`), for every
 `n ≥ 1`, `0 < ε ≤ 3`, `0 < δ < 1`, and every dataset `D : Fin n → Fin 7`, the exact expected
 all-elements query work `E[∑_{(u,v,w) ∈ T} |X(u, v, w)|]` strictly exceeds

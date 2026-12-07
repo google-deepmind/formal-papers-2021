@@ -1,5 +1,7 @@
 # Detectable Quantum Byzantine Agreement for Any Arbitrary Number of Dishonest Parties (`arXiv:2112.09437v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Vicent Cholvi, *"Detectable Quantum Byzantine Agreement for Any
 Arbitrary Number of Dishonest Parties"* (`arXiv:2112.09437v1`).
 
@@ -40,32 +42,6 @@ and protocol claims of `arXiv:2112.09437v1` under standard Lean axioms:
   (Agreement) and IC2 (Validity) deterministically and with probability tending to `1` under
   Figure 1's quantum distribution.
 
-## Refuted Key Results
-
-- **Theorem 1** (`main.tex:335-362`, `arXiv:2112.09437v1`): *"The protocol $QBA(m)$ solves with high
-  probability the Byzantine Agreement problem for $m$ dishonest parties."* Refuted under standard
-  Lean axioms by `Papers.arxiv_2112_09437.qba_refute_ic2_exact_sets` (honest commander, round-1
-  forgery forcing `V_i = {v_c, v'}` for every honest non-commander `i ≠ c, d`),
-  `Papers.arxiv_2112_09437.qba_refute_ic2_pigeonhole` (deterministic pigeonhole existence of
-  `v' ≠ v_c` whenever `w * minLen ≤ |P_c|`),
-  `Papers.arxiv_2112_09437.qba_refute_ic2_any_decide` (universal IC2 failure for every decision
-  rule `decide` and injective embedding `embed`, for all `n ≥ 3, w ≥ n, m ≥ 1, minLen ≥ 1`, on a
-  `$Q$-correlated` witness in the support of `fig1FixedQPMF`),
-  `Papers.arxiv_2112_09437.qba_refute_ic1_honest_commander` (round-`m + 1` split attack against
-  an honest commander for all `m ≥ 1, n ≥ m + 3`, forcing `V_victim = {v_c, v'}` while
-  `V_j = {v_c}` for every other honest non-commander `j`),
-  `Papers.arxiv_2112_09437.qba_refute_ic1_dishonest_commander` (round-`2` split attack for
-  `m = 1, n ≥ 3` with only the commander dishonest, `F = {c}`), and
-  `Papers.arxiv_2112_09437.theorem1_refuted_probabilistic` (under Figure 1's exact i.i.d. quantum
-  distribution `fig1RandomPMF` with `0 < p < 1`, for every `minLen ≥ 1`, singleton-respecting
-  `decide`, and `ε > 0`, for all sufficiently long list lengths `len`, the single strictly causal
-  adversary `F = {d}` simultaneously breaks both IC1 and IC2 with probability strictly greater than
-  `1 - ε`). Standing-hypothesis non-vacuity is verified by
-  `Papers.arxiv_2112_09437.qba_standing_hypotheses_nonvacuous` (with fault-free soundness
-  `Papers.arxiv_2112_09437.qbaRunHonestCmd_zero_faults`). Downstream results not formalized
-  (depend on refuted Theorem 1): None (Theorem 1 is the sole formal theorem in `main.tex`; the
-  informal optimization remarks at `main.tex:364-371` are not stated as formal theorems).
-
 ## Formalization Notes
 
 1. **Property 1 typographical parameter (`main.tex:142`, `arXiv:2112.09437v1`):** The statement of
@@ -92,7 +68,8 @@ and protocol claims of `arXiv:2112.09437v1` under standard Lean axioms:
    if and only if `offsets` is injective *and* nowhere zero (`∀ r, offsets r ≠ 0`); Figure 1's
    soundness (`fig1_produces_q_correlated_and_commander_detects`) is proved under this sharpened
    condition.
-4. **Refutation of Theorem 1 (`main.tex:335-362`, `arXiv:2112.09437v1`):** The proof of IC2 at
+4. **Theorem 1 (`main.tex:335-362`, `arXiv:2112.09437v1`):** *"The protocol $QBA(m)$ solves with
+   high probability the Byzantine Agreement problem for $m$ dishonest parties."* The proof of IC2 at
    `main.tex:341` invokes Property 2 under the assumption that only the commander knows which
    positions are correlated. However, Step 2 of `QBA(m)` (`main.tex:281`) sends the correlated
    position list `P ⊆ Q` (where `L_c^k = v_c`) to every party, including dishonest parties, and
@@ -102,16 +79,27 @@ and protocol claims of `arXiv:2112.09437v1` under standard Lean axioms:
    `v' ≠ v_c`, construct `L_c^{P'} = [v_c, ..., v_c]` and restrict each received honest broadcast
    `L_h^P` to `L_h^{P'}` (`sublistOnSubset_restrictList`), and inject a deterministically consistent
    tuple for `v'` at round `1` (breaking IC2 across all honest non-commanders via
-   `qba_refute_ic2_exact_sets`, `qba_refute_ic2_pigeonhole`, and `qba_refute_ic2_any_decide`) or at
-   round `m + 1` to a single honest victim (breaking both IC1 and IC2 simultaneously via
-   `qba_refute_ic1_honest_commander`). Similarly, for `m = 1` and `n ≥ 3`, a dishonest commander
-   alone (`F = {c}`) collects `L_i^P, L_j^P` at round `1` and sends a valid round-`2` tuple for
-   `v₁ ≠ v₀` to `i` alone (`qba_refute_ic1_dishonest_commander`). Under Figure 1's exact i.i.d.
-   quantum distribution, taking longer lists increases the cardinality of `P'` linearly in `len`,
-   driving the adversary's joint IC1+IC2 attack probability to `1`
-   (`theorem1_refuted_probabilistic`), while standing-hypothesis non-vacuity and fault-free
-   soundness are verified in `qba_standing_hypotheses_nonvacuous` and
-   `qbaRunHonestCmd_zero_faults`.
+   `Papers.arxiv_2112_09437.qba_refute_ic2_exact_sets`, forcing `V_i = {v_c, v'}` for every honest
+   non-commander `i ≠ c, d`; `Papers.arxiv_2112_09437.qba_refute_ic2_pigeonhole`, deterministic
+   pigeonhole existence of `v' ≠ v_c` whenever `w * minLen ≤ |P_c|`; and
+   `Papers.arxiv_2112_09437.qba_refute_ic2_any_decide`, universal IC2 failure for every decision
+   rule `decide` and injective embedding `embed`, for all `n ≥ 3, w ≥ n, m ≥ 1, minLen ≥ 1`, on a
+   `$Q$-correlated` witness in the support of `fig1FixedQPMF`) or at round `m + 1` to a single
+   honest victim (breaking both IC1 and IC2 simultaneously via
+   `Papers.arxiv_2112_09437.qba_refute_ic1_honest_commander` for all `m ≥ 1, n ≥ m + 3`, forcing
+   `V_victim = {v_c, v'}` while `V_j = {v_c}` for every other honest non-commander `j`). Similarly,
+   for `m = 1` and `n ≥ 3`, a dishonest commander alone (`F = {c}`) collects `L_i^P, L_j^P` at
+   round `1` and sends a valid round-`2` tuple for `v₁ ≠ v₀` to `i` alone
+   (`Papers.arxiv_2112_09437.qba_refute_ic1_dishonest_commander`). Under Figure 1's exact i.i.d.
+   quantum distribution `fig1RandomPMF` with `0 < p < 1`, taking longer lists increases the
+   cardinality of `P'` linearly in `len`, driving the adversary's joint IC1+IC2 attack probability
+   strictly above `1 - ε` for every `minLen ≥ 1`, singleton-respecting `decide`, and `ε > 0` for
+   all sufficiently long `len` (`Papers.arxiv_2112_09437.theorem1_refuted_probabilistic`), while
+   standing-hypothesis non-vacuity and fault-free soundness are verified under standard Lean axioms
+   in `Papers.arxiv_2112_09437.qba_standing_hypotheses_nonvacuous` and
+   `Papers.arxiv_2112_09437.qbaRunHonestCmd_zero_faults`. No downstream results were left
+   unformalized (Theorem 1 is the sole formal theorem in `main.tex`; the informal optimization
+   remarks at `main.tex:364-371` are not stated as formal theorems).
 
 ## Module Overview
 

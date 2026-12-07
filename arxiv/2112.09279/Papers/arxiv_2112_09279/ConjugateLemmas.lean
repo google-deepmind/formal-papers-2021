@@ -19,7 +19,7 @@ import TauCeti.Analysis.Convex.EffectiveDomain
 # Composite Convex–Concave Conjugate Duality and ReLU Conjugate Computations
 
 Formalizes the convex and concave conjugate duality lemmas and single-layer ReLU saddle
-reductions of `arXiv:2112.09279v1` (Section 5 and Appendix A) under standard Lean axioms:
+reductions of `arXiv:2112.09279v2` (Section 5 and Appendix A) under standard Lean axioms:
 
 1. **Composite convex and concave conjugate duality**:
    `lemma1_convex_comp` (Lemma 1), unconditional weak duality `lemma2_concave_weak`, and
@@ -52,13 +52,13 @@ reductions of `arXiv:2112.09279v1` (Section 5 and Appendix A) under standard Lea
 
 ## Source correspondence
 
-Corresponds to `robustness.tex` (`arXiv:2112.09279v1`), Section 5
+Corresponds to `robustness.tex` (`arXiv:2112.09279v2`), Section 5
 (`sec:RUB`, lines 338–370, Lemmas `convex-bound`, `concave-bound`, `conjugate-computation`) and
 Appendix A (`sec:appendixA`, lines 778–824, Subsections A1–A3).
 
 ## Formalization Notes
 
-Lemma 2 (`\label{concave-bound}`, `arXiv:2112.09279v1`, Section 5, lines 349–358; Appendix A2,
+Lemma 2 (`\label{concave-bound}`, `arXiv:2112.09279v2`, Section 5, lines 349–358; Appendix A2,
 lines 796–804) states equality without requiring convexity of the image `z '' U`, whereas the
 indicator function `γ(· | z '' U)` in Appendix A2 is convex only when `z '' U` is convex.
 Unconditional weak duality (`≤`) holds for arbitrary `z` (`lemma2_concave_weak`), and strong

@@ -21,7 +21,7 @@ This module formalizes presheaves and sheaves of (not necessarily commutative) r
 morphisms and isomorphisms, induced sheaves on open subsets, and direct image sheaves along
 continuous maps from Section 3 (*Sheaves of Rings*) of Anthony Bordg, Lawrence Paulson, and
 Wenda Li, *Simple Type Theory is not too Simple: Grothendieck's Schemes without Dependent Types*
-(`arXiv:2104.09366v2`).
+(`arXiv:2104.09366v3`).
 
 ## Main declarations
 

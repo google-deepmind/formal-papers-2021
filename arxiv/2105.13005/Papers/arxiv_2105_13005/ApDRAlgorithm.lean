@@ -13,7 +13,7 @@ public import Papers.arxiv_2105_13005.Preliminaries
 Formalization of Section 4 (lines 269–355) of
 `main.tex` (R. Díaz Millán, O. P. Ferreira, and J. Ugon,
 *"Approximate Douglas-Rachford algorithm for two-sets convex feasibility problems"*,
-`arXiv:2105.13005v1`, dedicated under CC0 1.0) on `EuclideanSpace ℝ (Fin n)`, connecting the
+`arXiv:2105.13005v2`, dedicated under CC0 1.0) on `EuclideanSpace ℝ (Fin n)`, connecting the
 preliminaries (`Preliminaries.lean`), Conditional Gradient and inexact operators
 (`InexactOperators.lean`), and general Hilbert/proper-space Douglas–Rachford infrastructure
 (`Optimization.douglasRachfordOp`, `Optimization.inexactProjSet`,
@@ -66,7 +66,7 @@ preliminaries (`Preliminaries.lean`), Conditional Gradient and inexact operators
 ## Source correspondence
 
 Read against Section 4 (lines 269–355) of
-`main.tex` (`arXiv:2105.13005v1`):
+`main.tex` (`arXiv:2105.13005v2`):
 
 - Eq. (14) (lines 272–274):
   `Papers.arxiv_2105_13005.classicDR_step_eq`,
@@ -93,7 +93,7 @@ Read against Section 4 (lines 269–355) of
 ## Formalization notes
 
 Formalization notes for Section 4 of `main.tex`
-(`arXiv:2105.13005v1`):
+(`arXiv:2105.13005v2`):
 
 1. **Unused `εbar ≠ 0` and omitted standing convexity/closedness hypotheses in Theorem 7 &
    Corollary 8 (lines 317 & 350)**: both statements add `εbar ≠ 0` (used only to write `0 < εbar`

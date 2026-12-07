@@ -1,11 +1,13 @@
-# Formalization of `arXiv:2104.11905v1`
+# Formalization of `arXiv:2104.11905v3`
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *Superharmonic double-well systems with zero-energy ground states: Relevance for diffusive relaxation scenarios*
 - **Author(s)**: Piotr Garbaczewski, Vladimir A. Stephanovich
 - **Copyright**: Copyright © 2021 Piotr Garbaczewski, Vladimir A. Stephanovich (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.11905 (`arXiv:2104.11905v1`); DOI: https://doi.org/10.5506/APhysPolB.53.3-A2; Acta Physica Polonica B 53, 3-A2 (2022)
+- **Source**: https://arxiv.org/abs/2104.11905 (`arXiv:2104.11905v3`); DOI: https://doi.org/10.5506/APhysPolB.53.3-A2; Acta Physica Polonica B 53, 3-A2 (2022)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -14,7 +16,7 @@
 
 ## Overview
 
-This directory contains a Lean 4 formalization of the analytical and spectral results of Garbaczewski and Stephanovich (`arXiv:2104.11905v1`), proved entirely under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero external axioms. All declarations live strictly inside `namespace Papers.arxiv_2104_11905` and are re-exported by `Papers/arxiv_2104_11905.lean`.
+This directory contains a Lean 4 formalization of the analytical and spectral results of Garbaczewski and Stephanovich (`arXiv:2104.11905v3`), proved entirely under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero external axioms. All declarations live strictly inside `namespace Papers.arxiv_2104_11905` and are re-exported by `Papers/arxiv_2104_11905.lean`.
 
 The one-dimensional Smoluchowski–Fokker–Planck operator and diffusion generator are instantiated directly from the shared `PaperLib` carriers `ProbabilityTheory.fokkerPlanckAdjoint` (`PaperLib.Probability.Diffusion.StationaryFokkerPlanck`) and `ProbabilityTheory.diffusionGenerator` (`PaperLib.Probability.Diffusion.Generator`).
 
@@ -39,13 +41,13 @@ The one-dimensional Smoluchowski–Fokker–Planck operator and diffusion genera
 
 ## Formalization Notes
 
-Source: Piotr Garbaczewski and Vladimir A. Stephanovich, *Superharmonic double-well systems with zero-energy ground states: Relevance for diffusive relaxation scenarios*, `arXiv:2104.11905v1` (`SuperDoubleWell.tex`).
+Source: Piotr Garbaczewski and Vladimir A. Stephanovich, *Superharmonic double-well systems with zero-energy ground states: Relevance for diffusive relaxation scenarios*, `arXiv:2104.11905v3` (`SuperDoubleWell.tex`).
 
 All six items below are local mathematical discrepancies identified in the compiled LaTeX source. For each item, the formalization in `Papers/arxiv_2104_11905/` includes both a formal disproof of the literal statement (under standard Lean axioms) and a proof of the repaired statement used in the downstream analysis.
 
 ---
 
-### 1. Boundary gradient limit for $\kappa_m = m^2$ — Eq. (8) (`SuperDoubleWell.tex:153`, `arXiv:2104.11905v1`)
+### 1. Boundary gradient limit for $\kappa_m = m^2$ — Eq. (8) (`SuperDoubleWell.tex:153`, `arXiv:2104.11905v3`)
 
 - **Source statement**: For $U_m(x) = (\kappa_m / m) x^m$ with $\kappa_m \in \{1, m, m^2\}$, Eq. (8) states that along even $m \to \infty$,
   $$\lim_{m \to \infty} (\rho_{*,m}^{1/2})'(\pm 1) = \left\{\mp \frac{1}{2\sqrt{2}},\ \mp \infty,\ \mp \infty\right\}.$$
@@ -58,7 +60,7 @@ All six items below are local mathematical discrepancies identified in the compi
 
 ---
 
-### 2. Leading asymptotic of $|x_{\min}|$, $\triangle$, and $\delta$ for $\kappa_m = m$ — Section II.B (`SuperDoubleWell.tex:203, 209, 211`, `arXiv:2104.11905v1`)
+### 2. Leading asymptotic of $|x_{\min}|$, $\triangle$, and $\delta$ for $\kappa_m = m$ — Section II.B (`SuperDoubleWell.tex:203, 209, 211`, `arXiv:2104.11905v3`)
 
 - **Source statement**: Immediately after Eq. (10), lines 203, 209, and 211 state that for $\kappa_m = m$, $|x_{\min}| \sim 1 - 1/m^2$, $\triangle = |1 - |x_{\min}|| \sim 1/m^2$, and $\delta = 1 - |x_{\min}| \sim 1/m^2$.
 - **Discrepancy**: Setting $\kappa_m = m$ in Eq. (10) gives $\ln(m/\kappa_m) = 0$ and
@@ -70,7 +72,7 @@ All six items below are local mathematical discrepancies identified in the compi
 
 ---
 
-### 3. Second-order expansion of $|x_{\min}|^{-2}$ — Eq. (14) and Section II.C (`SuperDoubleWell.tex:253, 255`, `arXiv:2104.11905v1`)
+### 3. Second-order expansion of $|x_{\min}|^{-2}$ — Eq. (14) and Section II.C (`SuperDoubleWell.tex:253, 255`, `arXiv:2104.11905v3`)
 
 - **Source statement**: Eq. (14) (`SuperDoubleWell.tex:253`) writes
   $$|x_{\min}|^{-2} \sim 1 - \frac{2\ln(m/\kappa_m)}{m} + \frac{4}{m^2} + \frac{2\ln^2(m/\kappa_m)}{2 m^2},$$
@@ -84,7 +86,7 @@ All six items below are local mathematical discrepancies identified in the compi
 
 ---
 
-### 4. Boundary-layer width $2\triangle$ for $\kappa_m = m^2$ — Section II.C (`SuperDoubleWell.tex:264`, `arXiv:2104.11905v1`)
+### 4. Boundary-layer width $2\triangle$ for $\kappa_m = m^2$ — Section II.C (`SuperDoubleWell.tex:264`, `arXiv:2104.11905v3`)
 
 - **Source statement**: Following Eq. (15) for $\kappa_m = m^2$, line 264 states that the variation of $\mathcal{V}(x)$ from $x_{\min} - \triangle$ through $x_{\min}$ to $1$ takes place in an interval of length $2\triangle \sim 2/m^2$.
 - **Discrepancy**: For $\kappa_m = m^2$, $\triangle = 1 - |x_{\min}| \sim (\ln m)/m$, so the interval length satisfies $2\triangle \sim (2\ln m)/m$, not $2/m^2$. In addition, at the inner edge $x_{\min} - \triangle = 1 - 2\triangle$, $\mathcal{V}(1 - 2\triangle) \sim -m/2$ diverges to $-\infty$ in absolute terms, while remaining asymptotically negligible relative to the well depth $\mathcal{V}(x_{\min}) \sim -m^2/4$ since $\mathcal{V}(1 - 2\triangle)/\mathcal{V}(x_{\min}) \to 0$.
@@ -94,7 +96,7 @@ All six items below are local mathematical discrepancies identified in the compi
 
 ---
 
-### 5. Even right-well eigenfunction — Eq. (17) (`SuperDoubleWell.tex:331`, `arXiv:2104.11905v1`)
+### 5. Even right-well eigenfunction — Eq. (17) (`SuperDoubleWell.tex:331`, `arXiv:2104.11905v3`)
 
 - **Source statement**: For even eigenfunctions $\psi(x) = \psi(\pi - x)$ of the rectangular double well on $[0, \pi]$, Eq. (17) writes
   $$\psi_R(x) = \alpha \sin[k(x - \pi)], \quad (\pi - a)/2 \le x \le \pi.$$
@@ -105,7 +107,7 @@ All six items below are local mathematical discrepancies identified in the compi
 
 ---
 
-### 6. Barrier eigenvalue sign and energy regime — Eq. (20) (`SuperDoubleWell.tex:347, 349`, `arXiv:2104.11905v1`)
+### 6. Barrier eigenvalue sign and energy regime — Eq. (20) (`SuperDoubleWell.tex:347, 349`, `arXiv:2104.11905v3`)
 
 - **Source statement**: For the hyperbolic cosine barrier wavefunction $\psi_{\mathrm{barrier}}(x) = \beta \cosh[\mathcal{K}(x - \pi/2)]$ of Eq. (19), Eq. (20) (`SuperDoubleWell.tex:347`) writes
   $$\left[-\frac{1}{2}\Delta + V(x)\right]\psi(x) = \left[+\frac{\mathcal{K}^2}{2} + V_0\right]\psi(x) = E\psi(x),$$

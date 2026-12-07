@@ -19,7 +19,7 @@ import PaperLib.Analysis.QCalculus.QGauss
 
 Formalization under standard Lean axioms of Sections 4.5 (`affine q-Krawtchouk`,
 `main.tex:849–869`) and 4.6 (`q-Krawtchouk`, `main.tex:873–894`) of Ryu Sasaki,
-*Exactly solvable discrete time birth and death processes*, `arXiv:2106.03284v2`:
+*Exactly solvable discrete time birth and death processes*, `arXiv:2106.03284v1`:
 - **§4.5 Affine `q`-Krawtchouk** (`0 < q < 1`, `0 < p < q⁻¹`): quadratic rates `B, D`,
   `\check P_n(x)`, `\phi_0(x)^2`, total mass `(p q)^{-N}`, self-dual eigensystem, IVPs,
   spectral representations, and witness (`N = 2, q = 1 / 2, p = 1, t_S = 1 / 8`).

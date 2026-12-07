@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xiaomeng Chen, Lingying Huang, Lidong He,
    Subhrakanti Dey, Ling Shi, "A Differential Private Method for Distributed Optimization in
-   Directed Networks via State Decomposition", arXiv:2107.04370 (v1),
+   Directed Networks via State Decomposition", arXiv:2107.04370 (v2),
    https://arxiv.org/abs/2107.04370. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ Formalizes Section IV (`\label{privacy}`), Definitions 1–2 (`\label{df1}`, `\l
 eavesdropper model (Definition 4), Assumption 4 (`\label{asp3}`), the causal noise coupling
 bijection (`\label{xi1}`–`\label{yite}`, `(27)`–`(31)`), the cumulative $\ell_1$-sensitivity
 bound `(32)`, and Theorem 2 (Section `\label{privacy}`, `(33)`–`(37)`) of Chen, Huang, He, Dey,
-and Shi (`arXiv:2107.04370v1`).
+and Shi (`arXiv:2107.04370v2`).
 -/
 
 @[expose] public section

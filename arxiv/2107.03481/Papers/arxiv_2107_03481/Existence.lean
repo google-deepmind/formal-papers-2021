@@ -37,7 +37,7 @@ import TauCeti.Topology.Algebra.Module.WeakSpace
 
 Existence of constrained minimizers on `𝒜_C`, verification of the canonical penalty functional
 `Λ_C`, existence of unconstrained penalized minimizers, and convergence of limit points of the
-penalty method as `λ_k → ∞` from Section 3 of Black–Schulze–Unger (`arXiv:2107.03481v1`), proved
+penalty method as `λ_k → ∞` from Section 3 of Black–Schulze–Unger (`arXiv:2107.03481v2`), proved
 under standard Lean axioms.
 
 ## Main declarations
@@ -61,7 +61,7 @@ under standard Lean axioms.
 
 ## Source correspondence
 
-- Compiled source `BlaSU21c.tex` (`arXiv:2107.03481v1`): Section 3 (`sec:mainResults`, L256–415),
+- Compiled source `BlaSU21c.tex` (`arXiv:2107.03481v2`): Section 3 (`sec:mainResults`, L256–415),
   `thm:existenceMinimizingSolution` (`exists_minimizer_admissibleSet`), Example 1 at L343–349
   (`canonicalPenalty_satisfies_assumption`), `cor:existenceRegularizedMinimization`
   (`exists_minimizer_penalizedCost`), and `thm:convergencePenaltyMethod`

@@ -33,36 +33,36 @@ Section 4.2 of Burnett and Schaub (`arXiv:2112.02678v1`), on `EuclideanSpace ℝ
 ## Main declarations
 
 - **Potentials and accelerations**:
-  `Papers.«arxiv-2112.02678».keplerPotential`,
-  `Papers.«arxiv-2112.02678».j2Potential`,
-  `Papers.«arxiv-2112.02678».keplerAccel`,
-  `Papers.«arxiv-2112.02678».j2PerturbAccel`,
-  `Papers.«arxiv-2112.02678».j2TotalAccel`.
+  `Papers.arxiv_2112_02678.keplerPotential`,
+  `Papers.arxiv_2112_02678.j2Potential`,
+  `Papers.arxiv_2112_02678.keplerAccel`,
+  `Papers.arxiv_2112_02678.j2PerturbAccel`,
+  `Papers.arxiv_2112_02678.j2TotalAccel`.
 - **Exact gradient identities**:
-  `Papers.«arxiv-2112.02678».hasFDerivAt_keplerPotential`,
-  `Papers.«arxiv-2112.02678».hasFDerivAt_j2Potential`,
-  `Papers.«arxiv-2112.02678».hasFDerivAt_j2TotalPotential`.
+  `Papers.arxiv_2112_02678.hasFDerivAt_keplerPotential`,
+  `Papers.arxiv_2112_02678.hasFDerivAt_j2Potential`,
+  `Papers.arxiv_2112_02678.hasFDerivAt_j2TotalPotential`.
 - **Gravity-gradient matrices and Fréchet derivatives**:
-  `Papers.«arxiv-2112.02678».keplerGradMat`,
-  `Papers.«arxiv-2112.02678».j2PerturbGradMat`,
-  `Papers.«arxiv-2112.02678».j2TotalGradMat`,
-  `Papers.«arxiv-2112.02678».hasFDerivAt_keplerAccel`,
-  `Papers.«arxiv-2112.02678».hasFDerivAt_j2PerturbAccel`,
-  `Papers.«arxiv-2112.02678».hasFDerivAt_j2TotalAccel`.
+  `Papers.arxiv_2112_02678.keplerGradMat`,
+  `Papers.arxiv_2112_02678.j2PerturbGradMat`,
+  `Papers.arxiv_2112_02678.j2TotalGradMat`,
+  `Papers.arxiv_2112_02678.hasFDerivAt_keplerAccel`,
+  `Papers.arxiv_2112_02678.hasFDerivAt_j2PerturbAccel`,
+  `Papers.arxiv_2112_02678.hasFDerivAt_j2TotalAccel`.
 - **Symmetry, harmonicity, and counterexample**:
-  `Papers.«arxiv-2112.02678».isSymm_keplerGradMat`,
-  `Papers.«arxiv-2112.02678».isSymm_j2PerturbGradMat`,
-  `Papers.«arxiv-2112.02678».isSymm_j2TotalGradMat`,
-  `Papers.«arxiv-2112.02678».trace_keplerGradMat`,
-  `Papers.«arxiv-2112.02678».trace_j2PerturbGradMat`,
-  `Papers.«arxiv-2112.02678».trace_j2TotalGradMat`,
-  `Papers.«arxiv-2112.02678».not_hasFDerivAt_j2TotalAccel_j2PerturbGradMat`.
+  `Papers.arxiv_2112_02678.isSymm_keplerGradMat`,
+  `Papers.arxiv_2112_02678.isSymm_j2PerturbGradMat`,
+  `Papers.arxiv_2112_02678.isSymm_j2TotalGradMat`,
+  `Papers.arxiv_2112_02678.trace_keplerGradMat`,
+  `Papers.arxiv_2112_02678.trace_j2PerturbGradMat`,
+  `Papers.arxiv_2112_02678.trace_j2TotalGradMat`,
+  `Papers.arxiv_2112_02678.not_hasFDerivAt_j2TotalAccel_j2PerturbGradMat`.
 - **Jerk identities and energy conservation**:
-  `Papers.«arxiv-2112.02678».hasDerivAt_j2PerturbAccel_comp`,
-  `Papers.«arxiv-2112.02678».hasDerivAt_j2TotalAccel_comp`,
-  `Papers.«arxiv-2112.02678».hasDerivAt_specificEnergy_j2Total`.
+  `Papers.arxiv_2112_02678.hasDerivAt_j2PerturbAccel_comp`,
+  `Papers.arxiv_2112_02678.hasDerivAt_j2TotalAccel_comp`,
+  `Papers.arxiv_2112_02678.hasDerivAt_specificEnergy_j2Total`.
 - **Concrete Earth-orbit witness**:
-  `Papers.«arxiv-2112.02678».earthOrbit_j2_witness`.
+  `Papers.arxiv_2112_02678.earthOrbit_j2_witness`.
 
 ## Source correspondence
 
@@ -88,7 +88,7 @@ Read against `Burnett_JGCD_arXiv_winter2021.tex`
   See `README.md` (`## Formalization Notes`) for further details.
 -/
 
-@[expose] public section
+public section
 
 open scoped InnerProductSpace Matrix RealInnerProductSpace
 
@@ -103,7 +103,7 @@ noncomputable def keplerPotential (μ : ℝ) (rv : EuclideanSpace ℝ (Fin 3)) :
 
 /-- Definitional equality for `keplerPotential`. -/
 theorem keplerPotential_def (μ : ℝ) (rv : EuclideanSpace ℝ (Fin 3)) :
-    keplerPotential μ rv = μ / ‖rv‖ :=
+    keplerPotential μ rv = μ / ‖rv‖ := by
   rfl
 
 /-- $J_2$ zonal harmonic disturbing gravitational potential
@@ -115,7 +115,7 @@ noncomputable def j2Potential (μ J₂ R : ℝ) (K rv : EuclideanSpace ℝ (Fin 
 /-- Definitional equality for `j2Potential`. -/
 theorem j2Potential_def (μ J₂ R : ℝ) (K rv : EuclideanSpace ℝ (Fin 3)) :
     j2Potential μ J₂ R K rv =
-      -(μ * J₂ * R ^ 2) / (2 * ‖rv‖ ^ 3) * (3 * (⟪rv, K⟫_ℝ / ‖rv‖) ^ 2 - 1) :=
+      -(μ * J₂ * R ^ 2) / (2 * ‖rv‖ ^ 3) * (3 * (⟪rv, K⟫_ℝ / ‖rv‖) ^ 2 - 1) := by
   rfl
 
 /-- Newtonian two-body Keplerian acceleration `-(μ / ‖rv‖^3) • rv`. -/
@@ -125,10 +125,10 @@ noncomputable def keplerAccel (μ : ℝ) (rv : EuclideanSpace ℝ (Fin 3)) :
 
 /-- Definitional equality for `keplerAccel`. -/
 theorem keplerAccel_def (μ : ℝ) (rv : EuclideanSpace ℝ (Fin 3)) :
-    keplerAccel μ rv = -(μ / ‖rv‖ ^ 3) • rv :=
+    keplerAccel μ rv = -(μ / ‖rv‖ ^ 3) • rv := by
   rfl
 
-/-- $J_2$ zonal harmonic perturbation acceleration from Eq. `\label{rddot_J2}`:
+/-- $J_2$ zonal harmonic perturbation acceleration from Eq. (64):
 `-(3 * μ * J₂ * R^2 / (2 * ‖rv‖^4)) • ((1 - 5 * ⟪rhat, K⟫^2) • rhat + (2 * ⟪rhat, K⟫) • K)`
 where `rhat = ‖rv‖⁻¹ • rv`. -/
 noncomputable def j2PerturbAccel (μ J₂ R : ℝ) (K rv : EuclideanSpace ℝ (Fin 3)) :
@@ -142,18 +142,18 @@ theorem j2PerturbAccel_def (μ J₂ R : ℝ) (K rv : EuclideanSpace ℝ (Fin 3))
     j2PerturbAccel μ J₂ R K rv =
       -(3 * μ * J₂ * R ^ 2 / (2 * ‖rv‖ ^ 4)) •
         ((1 - 5 * ⟪‖rv‖⁻¹ • rv, K⟫_ℝ ^ 2) • (‖rv‖⁻¹ • rv) +
-          (2 * ⟪‖rv‖⁻¹ • rv, K⟫_ℝ) • K) :=
+          (2 * ⟪‖rv‖⁻¹ • rv, K⟫_ℝ) • K) := by
   rfl
 
 /-- Total $J_2$-perturbed Keplerian gravitational acceleration `keplerAccel + j2PerturbAccel`
-from Eq. `\label{rddot_J2}`. -/
+from Eq. (64). -/
 noncomputable def j2TotalAccel (μ J₂ R : ℝ) (K rv : EuclideanSpace ℝ (Fin 3)) :
     EuclideanSpace ℝ (Fin 3) :=
   keplerAccel μ rv + j2PerturbAccel μ J₂ R K rv
 
 /-- Definitional equality for `j2TotalAccel`. -/
 theorem j2TotalAccel_def (μ J₂ R : ℝ) (K rv : EuclideanSpace ℝ (Fin 3)) :
-    j2TotalAccel μ J₂ R K rv = keplerAccel μ rv + j2PerturbAccel μ J₂ R K rv :=
+    j2TotalAccel μ J₂ R K rv = keplerAccel μ rv + j2PerturbAccel μ J₂ R K rv := by
   rfl
 
 end PotentialsAndAccels
@@ -296,10 +296,10 @@ noncomputable def keplerGradMat (μ : ℝ) (rv : EuclideanSpace ℝ (Fin 3)) :
 /-- Definitional equality for `keplerGradMat`. -/
 theorem keplerGradMat_def (μ : ℝ) (rv : EuclideanSpace ℝ (Fin 3)) :
     keplerGradMat μ rv =
-      (μ / ‖rv‖ ^ 3) • (3 • Matrix.vecMulVec (‖rv‖⁻¹ • rv).ofLp (‖rv‖⁻¹ • rv).ofLp - 1) :=
+      (μ / ‖rv‖ ^ 3) • (3 • Matrix.vecMulVec (‖rv‖⁻¹ • rv).ofLp (‖rv‖⁻¹ • rv).ofLp - 1) := by
   rfl
 
-/-- $J_2$ perturbation gravity-gradient matrix from Eq. `\label{delrddot_J2}`:
+/-- $J_2$ perturbation gravity-gradient matrix from Eq. (65):
 `-(3 * μ * J₂ * R^2 / (2 * ‖rv‖^5)) • ((1 - 5 * s^2) • 1 + 2 • K Kᵀ`
 `+ 5 * (7 * s^2 - 1) • rhat rhatᵀ - 10 * s • (K rhatᵀ + rhat Kᵀ))` where `rhat = ‖rv‖⁻¹ • rv`
 and `s = ⟪K, rhat⟫`. -/
@@ -322,7 +322,7 @@ theorem j2PerturbGradMat_def (μ J₂ R : ℝ) (K rv : EuclideanSpace ℝ (Fin 3
             Matrix.vecMulVec (‖rv‖⁻¹ • rv).ofLp (‖rv‖⁻¹ • rv).ofLp -
           (10 * ⟪K, ‖rv‖⁻¹ • rv⟫_ℝ) •
             (Matrix.vecMulVec K.ofLp (‖rv‖⁻¹ • rv).ofLp +
-              Matrix.vecMulVec (‖rv‖⁻¹ • rv).ofLp K.ofLp)) :=
+              Matrix.vecMulVec (‖rv‖⁻¹ • rv).ofLp K.ofLp)) := by
   rfl
 
 /-- Total $J_2$-perturbed gravity-gradient matrix
@@ -333,7 +333,7 @@ noncomputable def j2TotalGradMat (μ J₂ R : ℝ) (K rv : EuclideanSpace ℝ (F
 
 /-- Definitional equality for `j2TotalGradMat`. -/
 theorem j2TotalGradMat_def (μ J₂ R : ℝ) (K rv : EuclideanSpace ℝ (Fin 3)) :
-    j2TotalGradMat μ J₂ R K rv = keplerGradMat μ rv + j2PerturbGradMat μ J₂ R K rv :=
+    j2TotalGradMat μ J₂ R K rv = keplerGradMat μ rv + j2PerturbGradMat μ J₂ R K rv := by
   rfl
 
 private lemma toEuclideanLin_vecMulVec_apply (u w v : EuclideanSpace ℝ (Fin 3)) :
@@ -579,7 +579,7 @@ theorem hasDerivAt_j2PerturbAccel_comp (μ J₂ R : ℝ) (K : EuclideanSpace ℝ
       (Matrix.toEuclideanLin (j2PerturbGradMat μ J₂ R K (r t)) v) t :=
   (hasFDerivAt_j2PerturbAccel μ J₂ R K hrt).comp_hasDerivAt t hr
 
-/-- **Total $J_2$-perturbed jerk identity (repaired Eq. `\label{rdddot_J2}`).** If
+/-- **Total $J_2$-perturbed jerk identity (repaired Eq. (66)).** If
 `HasDerivAt r v t` and `r t ≠ 0`, then `fun s ↦ j2TotalAccel μ J₂ R K (r s)` has derivative
 `(j2TotalGradMat μ J₂ R K (r t)) v` at `t`. -/
 theorem hasDerivAt_j2TotalAccel_comp (μ J₂ R : ℝ) (K : EuclideanSpace ℝ (Fin 3))
@@ -620,8 +620,8 @@ section EarthOrbitWitness
 
 /-- **Concrete Earth-orbit witness.** Instantiates `μ = 1`, `J₂ = 1 / 1000`, `R = 1`, polar axis
 `K = !₂[0, 0, 1]`, and position `rv = !₂[1, 0, 1]` (`‖rv‖ = √2 ≠ 0`), jointly verifying potential
-gradients, gravity-gradient derivatives, symmetry, tracelessness, erratum counterexample, chain-rule
-jerk, and mechanical energy conservation. -/
+gradients, gravity-gradient derivatives, symmetry, tracelessness, discrepancy counterexample,
+chain-rule jerk, and mechanical energy conservation. -/
 theorem earthOrbit_j2_witness :
     let μ : ℝ := 1
     let J₂ : ℝ := 1 / 1000

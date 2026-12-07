@@ -1,5 +1,7 @@
 # Formalization of `arxiv-2102.00443`
 
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of
 Toufik Mansour and Reza Rastegar's *Pattern occurrences in $k$-ary words revisited: a few new and
 old observations* (`arXiv:2102.00443v5`, updated 2022-12-21; DOI `10.1016/j.jcta.2022.105596`). All
@@ -16,8 +18,7 @@ with zero `sorry`s. Five literal published statements in `main.tex`
 (Theorem 1.1(b), Theorem 1.1(c), Eq. (13), the left inequality of Eq. (14) together with its
 line-539 lower-bound consequence, and Eq. (16)) are false under the paper's standing hypotheses
 and are formally refuted by public zero-`sorry` standard-Lean-axioms disproof theorems (see
-[Refuted Key Results](#refuted-key-results) and [Formalization Notes](#formalization-notes)), with
-zero conditional `(hFalse : ...)` wrappers.
+[Formalization Notes](#formalization-notes)), with zero conditional `(hFalse : ...)` wrappers.
 
 ## Source & Attribution
 
@@ -40,6 +41,12 @@ line-539 lower bound), and Eq. (16), each refuted under the paper's standing ass
 `Papers.arxiv_2102_00443.standing_hypotheses_nonempty`) by compiling zero-`sorry` Lean theorems
 under standard Lean axioms together with sharp repaired theorems, plus minor typographical and
 diagram details noted below.
+
+Downstream results not formalized: None — the literal false statements of Theorem 1.1(b),
+Theorem 1.1(c), Eqs. (13)–(14), `main.tex:539`, and Eq. (16) are omitted as positive claims (with
+zero conditional wrappers) and replaced by their sharp repaired theorems; all other compiled
+definitions, lemmas, theorems, corollaries, and section arguments in `main.tex` are proved
+unconditionally.
 
 ### 1. Theorem 1.1(b) (`main.tex:186`) & Eqs. (13)–(14) (`main.tex:525`, `main.tex:535`, and `main.tex:539`) — Unachievable `r` and Occurrence-Subsequence Bounds
 
@@ -66,14 +73,20 @@ diagram details noted below.
     $v = 01$, $k = 3$, $r = 3$, $s = 6 = r\ell$, $n = 6$, where
     $f_{3,6}^{01}([3]^6) = 0 < 1 = f_0^{01}([3]^0)$ (and at $n = 7$, $f_{3,6}^{01}([3]^7) = 0 < 3 = f_0^{01}([3]^1)$).
 - **Lean refutations and repaired theorems**:
-  - Refutations: `not_theorem_1_1_b`, `theorem_1_1_b_counterexample`, `not_sec3_avoid_le_exactOcc`
-    (`ErrataWitnesses.lean`), and `not_eq13`, `eq13_counterexample`, `not_eq14_left`,
-    `eq14_left_counterexample`, `eq14_left_large_n_counterexample` (`OccurrenceSubword.lean`).
-  - Repaired theorems: `tendsto_card_exactOccWords_rpow_iff`,
-    `tendsto_card_exactOccWords_rpow_iff_general`, `tendsto_card_exactOccWords_rpow_of_count_eq_one`,
+  - Refutations: `Papers.arxiv_2102_00443.not_theorem_1_1_b` (instantiated via the block pattern
+    `0^4 1^4` at `k = 3, r = 4` in `Papers.arxiv_2102_00443.theorem_1_1_b_counterexample`),
+    `Papers.arxiv_2102_00443.not_sec3_avoid_le_exactOcc` (`ErrataWitnesses.lean`), and
+    `Papers.arxiv_2102_00443.not_eq13` (`Papers.arxiv_2102_00443.eq13_counterexample`),
+    `Papers.arxiv_2102_00443.not_eq14_left` (`Papers.arxiv_2102_00443.eq14_left_counterexample`),
+    `eq14_left_large_n_counterexample` (`OccurrenceSubword.lean`).
+  - Repaired theorems: `Papers.arxiv_2102_00443.tendsto_card_exactOccWords_rpow_iff`,
+    `Papers.arxiv_2102_00443.tendsto_card_exactOccWords_rpow_iff_general`,
+    `Papers.arxiv_2102_00443.tendsto_card_exactOccWords_rpow_of_count_eq_one`,
     `tendsto_card_exactOccWords_rpow_of_nodup`, `tendsto_card_exactOccWords_zero_rpow`
-    (`GrowthRates.lean`), and `card_exactOccWords_eq_sum_subwordLen`,
-    `card_exactOccWords_eq_sum_subwordLen_min`, `card_exactOccWordsWithSubwordLen_le`,
+    (`GrowthRates.lean`), and the `0 ≤ s ≤ min n (r * ℓ)` decomposition and upper bound in
+    `Papers.arxiv_2102_00443.card_exactOccWords_eq_sum_subwordLen`,
+    `card_exactOccWords_eq_sum_subwordLen_min`,
+    `Papers.arxiv_2102_00443.card_exactOccWordsWithSubwordLen_le`,
     `card_exactOccWords_le_sum_avoid` (`OccurrenceSubword.lean`).
 
 ### 2. Theorem 1.1(c) (`main.tex:187-188` & `main.tex:491`) — Polynomial-Exponential Form over `ℤ[X]` vs `ℚ[X]`
@@ -97,11 +110,13 @@ diagram details noted below.
     ($\ell = 2$, $d = 2 < 3$), even an eventual sum $\sum_{j=0}^{1} a_j(n) j^n$ fails over
     $\mathbb{Z}[n]$ because $f_0^{01}([3]^n) = \binom{n+2}{2} = \frac{1}{2}(n+2)(n+1) \notin \mathbb{Z}[n]$.
 - **Lean refutations and repaired theorem**:
-  - Refutations: `not_theorem_1_1_c` (`ℤ[X]`), `not_theorem_1_1_c_rat` (`ℚ[X]`),
-    `theorem_1_1_c_counterexample_d1`, `theorem_1_1_c_counterexample_d1_int`,
-    `theorem_1_1_c_counterexample_d4`, `theorem_1_1_c_counterexample_d3`, and
-    `theorem_1_1_c_intended_int_poly_counterexample` (`ErrataWitnesses.lean`).
-  - Repaired theorem: `exists_poly_exp_card_exactOccWords_zero_all` (`PolyExpFormulas.lean`),
+  - Refutations: `Papers.arxiv_2102_00443.not_theorem_1_1_c` (`ℤ[X]`),
+    `Papers.arxiv_2102_00443.not_theorem_1_1_c_rat` (`ℚ[X]` at `d = 1`),
+    `Papers.arxiv_2102_00443.theorem_1_1_c_counterexample_d1`, `theorem_1_1_c_counterexample_d1_int`,
+    `Papers.arxiv_2102_00443.theorem_1_1_c_counterexample_d3`,
+    `Papers.arxiv_2102_00443.theorem_1_1_c_counterexample_d4`, and
+    `Papers.arxiv_2102_00443.theorem_1_1_c_intended_int_poly_counterexample` (`ErrataWitnesses.lean`).
+  - Repaired theorem: `Papers.arxiv_2102_00443.exists_poly_exp_card_exactOccWords_zero_all` (`PolyExpFormulas.lean`),
     proving the exact `ℚ[X]` representation with explicit finite transient vanishing for
     `n ≥ (avoidStates v k).card`.
 
@@ -118,10 +133,11 @@ diagram details noted below.
   - At $v = 00$ ($\ell = 2$, $d = 1$), the transient-free $\mathbb{Q}[X]$ sum over $1 \le j \le d-1$
     is empty and vanishes identically, whereas $f_0^{00}(\mathcal{S}_n) = n! \neq 0$ for every $n$.
 - **Lean refutations and repaired theorem**:
-  - Refutations: `not_eq16`, `eq16_r_independence_counterexample`, and
-    `eq16_transient_free_counterexample` (`ErrataWitnesses.lean`).
-  - Repaired theorem: `exists_poly_exp_card_exactOccPerm_zero` (`PolyExpFormulas.lean`), proving
-    the exact inclusion-exclusion polynomial-exponential representation over `ℚ[X]` for
+  - Refutations: `Papers.arxiv_2102_00443.not_eq16`,
+    `Papers.arxiv_2102_00443.eq16_r_independence_counterexample`, and
+    `Papers.arxiv_2102_00443.eq16_transient_free_counterexample` (`ErrataWitnesses.lean`).
+  - Repaired theorem: `Papers.arxiv_2102_00443.exists_poly_exp_card_exactOccPerm_zero` (`PolyExpFormulas.lean`),
+    proving the exact inclusion-exclusion polynomial-exponential representation over `ℚ[X]` for
     $f_0^v(\mathcal{S}_n)$ ($1 \le n$) with explicit transient `t k n` vanishing whenever `k < d` or
     `(avoidStates v k).card ≤ n`.
 
@@ -175,54 +191,6 @@ diagram details noted below.
   a tautological intersection instead of $\bigcap_{e \in I} F_r^v(A_e^n) = F_r^v((A \setminus I)^n)$
   (formalized as `inf'_exactOccWords_erase`); `main.tex:577` writes $(-1)^{n - \#I}$ for
   $(-1)^{\#I - 1}$; `main.tex:580` and `main.tex:587` write $f_0^v$ instead of $f_r^v$.
-
-## Refuted Key Results
-
-The following compiled statements in `main.tex` (`arXiv:2102.00443v5`)
-are false under the paper's standing hypotheses and are formally refuted under standard Lean axioms
-(with standing-hypothesis non-vacuity proved in
-`Papers.arxiv_2102_00443.standing_hypotheses_nonempty` and mathematical details in
-[Formalization Notes](#formalization-notes)):
-
-- **Theorem 1.1(b)** (`main.tex:186`, `arXiv:2102.00443v5`):
-  Refuted under all standing and local hypotheses (`1 ≤ k`, `2 ≤ v.length`, `v.toFinset.card < k`,
-  `r : ℕ`) by `Papers.arxiv_2102_00443.not_theorem_1_1_b` (instantiated via the block pattern
-  `0^4 1^4` at `k = 3, r = 4` in `Papers.arxiv_2102_00443.theorem_1_1_b_counterexample`). Sharp
-  repaired `iff` characterizations and unconditional simple-letter / duplicate-free theorems are
-  proved in `Papers.arxiv_2102_00443.tendsto_card_exactOccWords_rpow_iff`,
-  `Papers.arxiv_2102_00443.tendsto_card_exactOccWords_rpow_iff_general`, and
-  `Papers.arxiv_2102_00443.tendsto_card_exactOccWords_rpow_of_count_eq_one`.
-- **Theorem 1.1(c)** (`main.tex:187-188`, `arXiv:2102.00443v5`):
-  Refuted under all standing hypotheses over `ℤ[X]` by `Papers.arxiv_2102_00443.not_theorem_1_1_c`
-  (and over `ℚ[X]` at `d = 1` by `Papers.arxiv_2102_00443.not_theorem_1_1_c_rat`, alongside
-  `Papers.arxiv_2102_00443.theorem_1_1_c_counterexample_d1`,
-  `Papers.arxiv_2102_00443.theorem_1_1_c_counterexample_d3`,
-  `Papers.arxiv_2102_00443.theorem_1_1_c_counterexample_d4`, and
-  `Papers.arxiv_2102_00443.theorem_1_1_c_intended_int_poly_counterexample`). The sharp repaired
-  `ℚ[X]` polynomial-exponential representation with explicit finite transient is proved in
-  `Papers.arxiv_2102_00443.exists_poly_exp_card_exactOccWords_zero_all`.
-- **Eqs. (13)–(14) and line-539 lower bound** (`main.tex:525`,
-  `main.tex:535`, and `main.tex:539`, `arXiv:2102.00443v5`):
-  The literal lower summation limit `s = ℓ + r - 1` in Eq. (13) is refuted by
-  `Papers.arxiv_2102_00443.not_eq13` (`Papers.arxiv_2102_00443.eq13_counterexample`), the left
-  inequality of Eq. (14) is refuted by `Papers.arxiv_2102_00443.not_eq14_left`
-  (`Papers.arxiv_2102_00443.eq14_left_counterexample`), and the `main.tex:539` lower bound
-  `f_0^v([k]^{n - rℓ}) ≤ f_r^v([k]^n)` is refuted by `Papers.arxiv_2102_00443.not_sec3_avoid_le_exactOcc`. The
-  repaired `0 ≤ s ≤ min n (r * ℓ)` decomposition and upper bound are proved in
-  `Papers.arxiv_2102_00443.card_exactOccWords_eq_sum_subwordLen` and
-  `Papers.arxiv_2102_00443.card_exactOccWordsWithSubwordLen_le`.
-- **Eq. (16)** (`main.tex:606`, `arXiv:2102.00443v5`):
-  Refuted under all standing hypotheses by `Papers.arxiv_2102_00443.not_eq16`
-  (`Papers.arxiv_2102_00443.eq16_r_independence_counterexample` and
-  `Papers.arxiv_2102_00443.eq16_transient_free_counterexample`). The sharp repaired `ℚ[X]`
-  inclusion-exclusion polynomial-exponential representation with finite transients is proved in
-  `Papers.arxiv_2102_00443.exists_poly_exp_card_exactOccPerm_zero`.
-
-Downstream results not formalized (depend on refuted statements): None — the literal false
-statements of Theorem 1.1(b), Theorem 1.1(c), Eqs. (13)–(14), `main.tex:539`, and Eq. (16) are omitted
-as positive claims (with zero conditional wrappers) and replaced by their sharp repaired theorems;
-all other compiled definitions, lemmas, theorems, corollaries, and section arguments in
-`main.tex` are proved unconditionally.
 
 ## Module Architecture
 

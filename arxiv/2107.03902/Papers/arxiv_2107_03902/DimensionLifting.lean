@@ -28,7 +28,7 @@ This module formalizes the cylindrical lifting construction
 $$\bar{u}(x', x_n, x_{n+1}) = u\!\left(x', \sqrt{x_n^2 + x_{n+1}^2}\right)$$
 from Section 3 (equation (3.4), `\eqref{s14}`) and Section 4 (equations (4.8)–(4.9)) of
 Yating Niu, *Liouville type theorem of integral equation with anisotropic structure*
-(`arXiv:2107.03902v1`), proving under standard Lean axioms that lifting a positive solution of the
+(`arXiv:2107.03902v2`), proving under standard Lean axioms that lifting a positive solution of the
 $n$-dimensional anisotropic integral equation (or system) with parameter $b > 1$ yields a positive
 solution of the $(n + 1)$-dimensional anisotropic integral equation (or system) with parameter
 $b - 1$.

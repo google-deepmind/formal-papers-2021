@@ -23,7 +23,8 @@ sources:
     year: 2021
     url: "https://arxiv.org/abs/2102.12883v1"
     source_category: "arxiv"
-    arxiv: "2102.12883v1"
+    arxiv: "2102.12883"
+    arxiv_version: "v1"
     submitted_date: "2021-02-25"
     doi: "10.3336/gm.55.2.02"
     venue: "Glasnik Matematički, Vol. 55, No. 2 (2020), 191-194"

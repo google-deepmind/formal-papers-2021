@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2111.14164"
     source_category: "arxiv"
     arxiv: "2111.14164"
+    arxiv_version: "v3"
     submitted_date: "2021-11-28"
     updated_date: "2021-12-01"
 

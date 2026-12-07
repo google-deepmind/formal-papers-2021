@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tor Lattimore, Botao Hao, "Bandit Phase
-   Retrieval", arXiv:2106.01660 (v1), https://arxiv.org/abs/2106.01660. Original paper copyright
+   Retrieval", arXiv:2106.01660 (v2), https://arxiv.org/abs/2106.01660. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ public import TauCeti.Probability.Distributions.Uniform.Sphere.Moments
 
 This module formalizes the rotational invariance, exact second and fourth spherical moments,
 information-gain and unknown-radius variance identities, subspace sphere anti-concentration, and
-spherical cap concentration bounds for *Bandit Phase Retrieval* (`arXiv:2106.01660v1`).
+spherical cap concentration bounds for *Bandit Phase Retrieval* (`arXiv:2106.01660v2`).
 
 ## Main declarations
 
@@ -89,7 +89,7 @@ Corresponds to `rank-1.tex` and
 
 ## Formalization Notes
 
-- In Appendix C (`rank-1.tex`, line 912, `arXiv:2106.01660v1`), the displayed second-moment
+- In Appendix C (`rank-1.tex`, line 912, `arXiv:2106.01660v2`), the displayed second-moment
   formula writes
   $\int_{\mathbb{S}^{d-1}_r} \langle A_t, \theta \rangle^2 \, \mathrm{d}\sigma(\theta) = 1 / d^2$
   and the first equation writes $= 3 r^4 / (d^2 + 2d)$ for arbitrary $A_t \in \mathbb{B}^d_1$. For

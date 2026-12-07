@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ewa M. Bednarczuk, Krzysztof W. Leśniewski,
    Krzysztof E. Rutkowski, "Abadie condition for infinite programming problems under Relaxed
-   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v1,
+   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v5,
    https://arxiv.org/abs/2112.07460. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 
 /-!
-# Basis-Cone Counterexamples and Tangent / Linearized Cone Representations (`arXiv:2112.07460v1`)
+# Basis-Cone Counterexamples and Tangent / Linearized Cone Representations (`arXiv:2112.07460v5`)
 
 This module formalizes Remark 1.2, Sergei Konyagin's `L^2([0, 1])` basis-cone counterexample
 (Example 1.3, `\label{example:konyagin}`), the finite-dimensional orthant tangent cone calculation
@@ -29,7 +29,7 @@ This module formalizes Remark 1.2, Sergei Konyagin's `L^2([0, 1])` basis-cone co
 (`\label{fact:representation_bstar}`), Proposition 2.6
 (`\label{proposition:representation_linearized}`), and the tangent-to-linearized inclusion and
 finite-inactive `(H1)` bridge from Sections 1, 2, and 7 of Bednarczuk–Leśniewski–Rutkowski
-(`arXiv:2112.07460v1`):
+(`arXiv:2112.07460v5`):
 
 1. **Natural cones vs. basis cones (§1, Remark 1.2 & Example 1.3)**:
    `basisCone_ne_nonneg_cone_c` in `SequenceSpace.ConvergentSeq ℝ`, and Konyagin's theorem
@@ -47,7 +47,7 @@ finite-inactive `(H1)` bridge from Sections 1, 2, and 7 of Bednarczuk–Leśniew
 
 ## Source correspondence
 
-Anchored to `atricle_arxiv.tex` (`arXiv:2112.07460v1`):
+Anchored to `atricle_arxiv.tex` (`arXiv:2112.07460v5`):
 - Remark 1.2 (L217–224), Example 1.3 (`\label{example:konyagin}`, L228–233).
 - Example 2.4 (L383–395), Proposition 2.5 (`\label{proposition:representation_tangent}`, L397–447).
 - Fact 2.1 (`\label{fact:representation_bstar}`, L498–508), Proposition 2.6

@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2101.09089"
     source_category: "arxiv"
     arxiv: "2101.09089"
+    arxiv_version: "v1"
     submitted_date: "2021-01-22"
     doi: "10.7546/nntdm.2022.28.2.167-199"
     venue: "Notes on Number Theory and Discrete Mathematics, 28(2), 167-199 (2022)"

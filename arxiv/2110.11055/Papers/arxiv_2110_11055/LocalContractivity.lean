@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tomasz Piotrowski, Renato L. G. Cavalcante,
    "The fixed point iteration of positive concave mappings converges geometrically if a fixed
-   point exists: implications to wireless systems", arXiv:2110.11055 (v1),
+   point exists: implications to wireless systems", arXiv:2110.11055 (v6),
    https://arxiv.org/abs/2110.11055, DOI: https://doi.org/10.1109/TSP.2022.3207291. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 # Local Thompson Contractivity of Positive Concave Mappings
 
 Formalization of Section 3.1 (`p19.tex`, lines 331–486) of Piotrowski and Cavalcante
-(`arXiv:2110.11055v1`, DOI `10.1109/TSP.2022.3207291`) under standard Lean axioms:
+(`arXiv:2110.11055v6`, DOI `10.1109/TSP.2022.3207291`) under standard Lean axioms:
 
 1. **Global `c`-Lipschitz contraction characterization (`Lemma l1`, `eq.ssc_l1`)**:
    `isThompsonContraction_iff_rpow_le` and `exists_isThompsonContraction_iff_exists_rpow_le`.

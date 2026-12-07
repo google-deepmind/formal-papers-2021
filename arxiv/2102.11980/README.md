@@ -1,5 +1,7 @@
 # Decomposition Methods for Global Solution of Mixed-Integer Linear Programs
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Source reference: Kaizhao Sun, Mou Sun, and Wotao Yin, *Decomposition Methods for Global Solution of Mixed-Integer Linear Programs*, `arXiv:2102.11980v4` (2024-01-01; originally submitted 2021-02-23). All counterexamples and amended theorems below compile under standard Lean axioms in [`ErrataCounterexamples.lean`](Papers/arxiv_2102_11980/ErrataCounterexamples.lean), [`ExactPenalization.lean`](Papers/arxiv_2102_11980/ExactPenalization.lean), [`ReverseNormCuts.lean`](Papers/arxiv_2102_11980/ReverseNormCuts.lean), [`ALMSubgradient.lean`](Papers/arxiv_2102_11980/ALMSubgradient.lean), and [`ADMM.lean`](Papers/arxiv_2102_11980/ADMM.lean).

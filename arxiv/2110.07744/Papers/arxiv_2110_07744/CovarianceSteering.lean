@@ -3,7 +3,7 @@ module
 Adapted (AI-generated Lean 4 formalization) from:
 Isin M. Balci, Efstathios Bakolas, Bogdan Vlahov, and Evangelos A. Theodorou,
 "Constrained Covariance Steering Based Tube-MPPI",
-arXiv:2110.07744 (v1), https://arxiv.org/abs/2110.07744.
+arXiv:2110.07744 (v2), https://arxiv.org/abs/2110.07744.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -17,14 +17,14 @@ public import Papers.arxiv_2110_07744.ProblemStatement
 public import TauCeti.Probability.Distributions.Gaussian.Transforms
 
 /-!
-# Linear Covariance Steering and Disturbance Feedback Parametrization (`arXiv:2110.07744v1`)
+# Linear Covariance Steering and Disturbance Feedback Parametrization (`arXiv:2110.07744v2`)
 
 This module formalizes the finite-horizon concatenated linear system representation, the affine
 disturbance-feedback policy parametrization, the closed-loop mean and covariance equations, and
 the joint multivariate Gaussian law pushforward from Section IV (`covariance-steering.tex`,
 `\eqref{eq:inputCS}`–`\eqref{eq:covV}`) and Section V-C (`main-algorithm.tex`) of
 Isin M. Balci, Efstathios Bakolas, Bogdan Vlahov, and Evangelos A. Theodorou,
-*"Constrained Covariance Steering Based Tube-MPPI"* (`arXiv:2110.07744v1`).
+*"Constrained Covariance Steering Based Tube-MPPI"* (`arXiv:2110.07744v2`).
 
 ## Main declarations
 
@@ -54,7 +54,7 @@ Isin M. Balci, Efstathios Bakolas, Bogdan Vlahov, and Evangelos A. Theodorou,
 
 ## Source correspondence
 
-- `covariance-steering.tex` (`arXiv:2110.07744v1`):
+- `covariance-steering.tex` (`arXiv:2110.07744v2`):
   - `\eqref{eq:inputCS}`: `disturbanceFeedbackControl`.
   - `\eqref{eq:concatenated-dynamics}`: `concatStateMatrix`, `concatInputMatrix`,
     `concatNoiseMatrix`, and `concatStateVec_stochLinearTrajectory_eq`.

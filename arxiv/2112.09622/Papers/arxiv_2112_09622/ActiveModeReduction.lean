@@ -36,11 +36,10 @@ combinations at zero tolerance (`ε = 0`), mode-covering corollaries, and `ε > 
 ## Source correspondence
 
 Corresponds to `main_arxiv.tex` (`arXiv:2112.09622v1`, 2021-12-17):
-- Section 5.2 (lines 574--621): `StaPushCombi`,
-  `staPushActive`, `staPushOpen`, `staPushClosed`, `staPushAll`,
-  `exists_staPushAll_of_perfectlyAdjusted`.
-- Section 5.3 (lines 622--658):
-  `CombiTVConstraints`, `exists_open_closed_combi_of_active`, and `ε > 0` sharpness.
+- Section 5.2 (Table 2, lines 574--621): `StaPushCombi`, `staPushActive`, `staPushOpen`,
+  `staPushClosed`, `staPushAll`, `exists_staPushAll_of_perfectlyAdjusted`.
+- Section 5.3 (Theorem 5.4, lines 622--658): `CombiTVConstraints`,
+  `exists_open_closed_combi_of_active`, and `ε > 0` sharpness.
 
 ## Formalization Notes
 
@@ -110,7 +109,7 @@ lemma StaPushCombi.isCompatible_def (existing : Finset TargetValueType) (c : Sta
 @[simp, grind =]
 lemma StaPushCombi.isCompatible_iff (existing : Finset TargetValueType) (c : StaPushCombi) :
     c.IsCompatible existing ↔
-      c.pushing ∈ existing ∧ ∀ u, c.stable = some u → u ∈ existing := Iff.rfl
+      c.pushing ∈ existing ∧ ∀ u, c.stable = some u → u ∈ existing := by rfl
 
 /-- Membership in `staPushActive` characterizes pairs `(some u, v)` where `u` has strictly higher
 priority and opposite control direction compared to `v`. -/
@@ -138,6 +137,7 @@ theorem mem_staPushClosed_iff (c : StaPushCombi) :
 /-- Membership in `staPushAll` decomposes into `staPushActive ∨ staPushOpen ∨ staPushClosed`. -/
 theorem mem_staPushAll_iff (c : StaPushCombi) :
     c ∈ staPushAll ↔ c ∈ staPushActive ∨ c ∈ staPushOpen ∨ c ∈ staPushClosed := by
+  cases c
   simp only [staPushAll_def, Finset.mem_union, or_assoc]
 
 /-- Active and open combinations are disjoint. -/
@@ -201,7 +201,7 @@ lemma combiTVConstraints_iff (existing : Finset TargetValueType) (c : StaPushCom
       (∀ u, c.stable = some u → u ∈ existing → IsEpsTight ε tv s u) ∧
         (c.pushing ∈ existing → IsWeaklyViolated tv s c.pushing) ∧ (∀ x ∈ existing,
           c.stable ≠ some x → c.pushing.priority < x.priority → IsWeaklySatisfied tv s x) :=
-  Iff.rfl
+  by rfl
 
 /-- Completeness of the 15-element table `staPushAll` for perfectly adjusted non-check-valve-closed
 states: when finite target values agree with `tv` (allowing `tvExt .minQ = ⊤` represented by

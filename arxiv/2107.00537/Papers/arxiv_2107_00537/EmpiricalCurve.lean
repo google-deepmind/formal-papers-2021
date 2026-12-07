@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Christophe Renaudin, Matthieu Martin,
-   "About evaluation metrics for contextual uplift modeling", arXiv:2107.00537 (v1),
+   "About evaluation metrics for contextual uplift modeling", arXiv:2107.00537 (v3),
    https://arxiv.org/abs/2107.00537v1. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 # Equal-AUUC Concave Curves and Empirical Piecewise-Linear Uplift Curves
 
 This module formalizes Sections 4.3.2 and 4.5 of Christophe Renaudin and Matthieu Martin,
-*About evaluation metrics for contextual uplift modeling* (`arXiv:2107.00537v1`), under standard
+*About evaluation metrics for contextual uplift modeling* (`arXiv:2107.00537v3`), under standard
 Lean axioms:
 
 - **Section 4.3.2 (Equal-AUUC Concave Curves under QoI and RoI Constraints)**: return-on-investment
@@ -46,7 +46,7 @@ Lean axioms:
 
 ## Source correspondence
 
-Source: `main.tex` (`arXiv:2107.00537v1`, lines 629–682 and
+Source: `main.tex` (`arXiv:2107.00537v3`, lines 629–682 and
 750–780).
 
 - Section 4.3.2 (`main.tex` lines 629–682, Figures 3–4): `upliftRoI`, `qoiCurveBlue`,

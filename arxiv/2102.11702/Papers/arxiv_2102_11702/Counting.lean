@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 # Counting Bounds for Corner-Free Slice-Sphere Sets
 
 This module proves the cardinality lower bounds for the digit-slice boxes and corner-free sphere
-slices `A_r` in Ben Green's lower bound for corner-free sets (`arXiv:2102.11702v1`), formalized
+slices `A_r` in Ben Green's lower bound for corner-free sets (`arXiv:2102.11702v2`), formalized
 under standard Lean axioms:
 
 - **Single-coordinate digit slice**: `digitSlice q` collects pairs `(a, b) ∈ {0, ..., q - 1}^2`
@@ -55,7 +55,7 @@ under standard Lean axioms:
 ## Source correspondence
 
 Corresponds to `main.tex`, counting and pigeonhole argument for
-`#A_r` (`arXiv:2102.11702v1`).
+`#A_r` (`arXiv:2102.11702v2`).
 
 ## Formalization Notes
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Edileno de Almeida Santos, Sergio
    Rodrigues, "Positive characteristic Darboux-Jouanolou integrability of differential forms",
-   arXiv:2102.00520, https://arxiv.org/abs/2102.00520, DOI:
+   arXiv:2102.00520v1, https://arxiv.org/abs/2102.00520v1, DOI:
    https://doi.org/10.1016/j.jpaa.2022.107195. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -21,25 +21,25 @@ import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
 /-!
 # Darboux Method Examples, `p`-Degree Remark, and Darboux–Jouanolou Criteria
 
-Formalizes Section 4 (`main.tex:530-569`, examples, `p`-degree remark, Proposition `P:porco`) and
-Section 5's criterion lemmas (`L:Dependence`, `L:Independence`, `main.tex:576-637`) in
-`namespace Papers.«arxiv-2102.00520»`.
+Formalizes Section 4 (`main.tex:530-569`, Example 4.4, Remark 4.6, Proposition 4.7) and
+Section 5's criterion lemmas (Lemma 5.1, Lemma 5.2, `main.tex:576-637`) in
+`namespace Papers.arxiv_2102_00520`.
 
 ## Main declarations
 
-* `example_two_form_darboux_poly`, `example_two_form_darboux_rat` (`main.tex:530-536`).
-* `remark_formPDegree_lt` (`main.tex:538-545`).
-* `proposition_porco_charZero`, `proposition_porco_charP` (`\label{P:porco}`, `main.tex:550-569`).
-* `lemma_dependence`, `lemma_dependence_charZero` (`\label{L:Dependence}`, `main.tex:576-603`).
-* `lemma_independence`, `lemma_independence_charZero` (`\label{L:Independence}`,
-  `main.tex:606-637`).
+* `example_two_form_darboux_poly`, `example_two_form_darboux_rat` (Example 4.4, `main.tex:530-536`).
+* `remark_formPDegree_lt` (Remark 4.6, `main.tex:538-545`).
+* `proposition_porco_charZero`, `proposition_porco_charP` (Proposition 4.7, `main.tex:550-569`).
+* `lemma_dependence`, `lemma_dependence_charZero` (Lemma 5.1, `main.tex:576-603`).
+* `lemma_independence`, `lemma_independence_charZero` (Lemma 5.2, `main.tex:606-637`).
 
 ## Formalization notes
 
-* `main.tex:550-569` (`P:porco`): requires pairwise distinct irreducibles `F i` (`DistinctIrreds`)
-  and `d(F i) ≠ 0` in positive characteristic (part of `IsInvariantPoly`).
-* `main.tex:616` (`L:Independence` proof): writes `τᵢ = hᵢ · ω` where `L:Base` gives `ω = hᵢ · τᵢ`
-  (with `hᵢ = 0` possible when `ω = 0`); the statement holds as written via `1 ≤ r < n`.
+* `main.tex:550-569` (Proposition 4.7): requires pairwise distinct irreducibles `F i`
+  (`DistinctIrreds`) and `d(F i) ≠ 0` in positive characteristic (part of `IsInvariantPoly`).
+* `main.tex:616` (Lemma 5.2 proof): writes `τᵢ = hᵢ · ω` where Lemma 3.9 (`main.tex:456-470`)
+  gives `ω = hᵢ · τᵢ` (with `hᵢ = 0` possible when `ω = 0`); the statement holds as written via
+  `1 ≤ r < n`.
 -/
 
 public section
@@ -331,10 +331,10 @@ private lemma toRatForm_darboux_twoForm {K : Type*} [Field K]
     · exact toRatForm_smul_ιMulti_two (a 1) 2 0
   · exact toRatForm_smul_ιMulti_two (a 2) 0 1
 
-/-- Three-variable Darboux `2`-form example (`main.tex:530-536`, rational-constant version):
-for `ω = (c₀ x₀) dx₁ ∧ dx₂ + (c₁ x₁) dx₂ ∧ dx₀ + (c₂ x₂) dx₀ ∧ dx₁` with `cᵢ ∈ K(z^p) \ {0}`,
-`ω ∈ Ω^2_{L₁/K(z^p)}`, `ω ∧ (dxᵢ / xᵢ) = cᵢ dx₀ ∧ dx₁ ∧ dx₂ ≠ 0`, and every `K(z^p)`-linear
-relation `∑ cᵢ λᵢ = 0` yields a `∂`-logarithmic tangent `1`-form `η`. -/
+/-- Three-variable Darboux `2`-form example (Example 4.4, `main.tex:530-536`, rational-constant
+version): for `ω = (c₀ x₀) dx₁ ∧ dx₂ + (c₁ x₁) dx₂ ∧ dx₀ + (c₂ x₂) dx₀ ∧ dx₁` with
+`cᵢ ∈ K(z^p) \ {0}`, `ω ∈ Ω^2_{L₁/K(z^p)}`, `ω ∧ (dxᵢ / xᵢ) = cᵢ dx₀ ∧ dx₁ ∧ dx₂ ≠ 0`, and
+every `K(z^p)`-linear relation `∑ cᵢ λᵢ = 0` yields a `∂`-logarithmic tangent `1`-form `η`. -/
 theorem example_two_form_darboux_rat (K : Type*) [Field K] (p : ℕ) [Fact p.Prime]
     (c : Fin 3 → FractionRing (MvPolynomial (Fin 3) K))
     (hc_mem : ∀ i, c i ∈ ratDiffConstants K 3 p) (hc_ne : ∀ i, c i ≠ 0)
@@ -391,10 +391,11 @@ theorem example_two_form_darboux_rat (K : Type*) [Field K] (p : ℕ) [Fact p.Pri
     (isLogarithmicOneForm_iff K 3).mpr ⟨3, X, lam, irreducible_X, hlam_mem, rfl⟩,
     hTan, sum_lam_polyDlog_X_ne_zero lam⟩
 
-/-- Three-variable Darboux `2`-form example (`main.tex:530-536`, polynomial-constant version):
-for `ω = (c₀ x₀) dx₁ ∧ dx₂ + (c₁ x₁) dx₂ ∧ dx₀ + (c₂ x₂) dx₀ ∧ dx₁` with `cᵢ ∈ K[z^p] \ {0}`,
-each coordinate `X i` is invariant with cofactor `cᵢ dx₀ ∧ dx₁ ∧ dx₂`, `ω ∈ Ω^2_{L₁/K(z^p)}`, and
-every `K(z^p)`-linear relation `∑ cᵢ λᵢ = 0` produces a `∂`-logarithmic tangent `1`-form `η`. -/
+/-- Three-variable Darboux `2`-form example (Example 4.4, `main.tex:530-536`, polynomial-constant
+version): for `ω = (c₀ x₀) dx₁ ∧ dx₂ + (c₁ x₁) dx₂ ∧ dx₀ + (c₂ x₂) dx₀ ∧ dx₁` with
+`cᵢ ∈ K[z^p] \ {0}`, each coordinate `X i` is invariant with cofactor `cᵢ dx₀ ∧ dx₁ ∧ dx₂`,
+`ω ∈ Ω^2_{L₁/K(z^p)}`, and every `K(z^p)`-linear relation `∑ cᵢ λᵢ = 0` produces a
+`∂`-logarithmic tangent `1`-form `η`. -/
 theorem example_two_form_darboux_poly (K : Type*) [Field K] (p : ℕ) [Fact p.Prime]
     (c : Fin 3 → MvPolynomial (Fin 3) K)
     (hc_mem : ∀ i, c i ∈ polyDiffConstants K 3 p) (hc_ne : ∀ i, c i ≠ 0)
@@ -483,7 +484,7 @@ theorem example_two_form_darboux_poly (K : Type*) [Field K] (p : ℕ) [Fact p.Pr
 /-- Over `ZMod 2` with `n = 2`, `r = 1`, `p = 2`, `d = 2`, the polynomial `1`-form
 `ω_poly = x₀^2 dx₁` lies in `polyFormsOfDegree (ZMod 2) 2 1 2` yet its `p`-degree satisfies
 `formPDegree (ZMod 2) 2 1 2 (toRatForm (ZMod 2) 2 1 ω_poly) < min 2 (2 * (2 - 1))`
-(`main.tex:538-545`). -/
+(Remark 4.6, `main.tex:538-545`). -/
 theorem remark_formPDegree_lt :
     let R := MvPolynomial (Fin 2) (ZMod 2)
     let ω_poly : ↥(⋀[R]^1 Ω[R⁄ZMod 2]) :=
@@ -569,9 +570,9 @@ private lemma porco_core {K : Type*} [Field K] {n r m : ℕ}
     rw [hsum, smul_zero]
   exact (isRationalFirstIntegral_iff K n).mpr ⟨hDf0, hwedge⟩
 
-/-- Proposition `P:porco` (`main.tex:550-569`) in characteristic `0`: a nontrivial `ℤ`-linear
-relation among cofactors of pairwise distinct invariant irreducible polynomials yields a rational
-first integral `∏ i, Fᵢ ^ δᵢ`. -/
+/-- Proposition 4.7 (`main.tex:550-569`) in characteristic `0`: a nontrivial
+`ℤ`-linear relation among cofactors of pairwise distinct invariant irreducible polynomials yields a
+rational first integral `∏ i, Fᵢ ^ δᵢ`. -/
 theorem proposition_porco_charZero {K : Type*} [Field K] [CharZero K] {n r m : ℕ}
     (ω : ↥(⋀[MvPolynomial (Fin n) K]^r Ω[MvPolynomial (Fin n) K⁄K]))
     (F : Fin m → MvPolynomial (Fin n) K)
@@ -590,9 +591,9 @@ theorem proposition_porco_charZero {K : Type*} [Field K] [CharZero K] {n r m : �
     (jouanolou_linearIndependent_charZero K n F hIrr fun a b hab ↦ hDist hab)
     δ (fun j ↦ (δ j : K)) ⟨i, Int.cast_ne_zero.mpr hi⟩ (fun j ↦ (map_intCast _ _).symm) hrel
 
-/-- Proposition `P:porco` (`main.tex:550-569`) in prime characteristic `p`: a nontrivial
-`ZMod p`-linear relation among cofactors of pairwise distinct invariant irreducible polynomials
-yields a polynomial first integral `∏ i, Fᵢ ^ (δᵢ.val)`. -/
+/-- Proposition 4.7 (`main.tex:550-569`) in prime characteristic `p`: a
+nontrivial `ZMod p`-linear relation among cofactors of pairwise distinct invariant irreducible
+polynomials yields a polynomial first integral `∏ i, Fᵢ ^ (δᵢ.val)`. -/
 theorem proposition_porco_charP {K : Type*} [Field K] {n p r m : ℕ}
     [Fact p.Prime] [CharP K p]
     (ω : ↥(⋀[MvPolynomial (Fin n) K]^r Ω[MvPolynomial (Fin n) K⁄K]))
@@ -847,9 +848,9 @@ private lemma dependence_core {K : Type*} [Field K] {n r : ℕ}
   exact ⟨f j₀, (isRationalFirstIntegral_iff K n).mpr
     ⟨hj₀, (mem_tangentOneForms_iff K n).mp (hspan_le hD_span)⟩⟩
 
-/-- Darboux–Jouanolou dependence criterion (`L:Dependence`, `main.tex:576-603`): if `r` closed
-`K(z^p)`-linearly independent tangent `1`-forms `η₀, …, η_{r-1} ∈ E*(ω)` have `η₀ ∧ … ∧ η_{r-1}
-= 0`, then `ω` admits a rational first integral. -/
+/-- Darboux–Jouanolou dependence criterion (Lemma 5.1, `main.tex:576-603`):
+if `r` closed `K(z^p)`-linearly independent tangent `1`-forms `η₀, …, η_{r-1} ∈ E*(ω)` have
+`η₀ ∧ … ∧ η_{r-1} = 0`, then `ω` admits a rational first integral. -/
 theorem lemma_dependence (K : Type*) [Field K] (n : ℕ) {p r : ℕ} [Fact p.Prime] [CharP K p]
     (ω : ↥(⋀[FractionRing (MvPolynomial (Fin n) K)]^r
       Ω[FractionRing (MvPolynomial (Fin n) K)⁄K]))
@@ -869,9 +870,10 @@ theorem lemma_dependence (K : Type*) [Field K] (n : ℕ) {p r : ℕ} [Fact p.Pri
   have hcm := Fintype.linearIndependent_iff.mp hη_ind _ hsum ⟨m, hm⟩
   simp at hcm
 
-/-- Darboux–Jouanolou dependence criterion (`L:Dependence`, `main.tex:576-603`) in characteristic
-`0`: if `r` closed `K`-linearly independent tangent `1`-forms `η₀, …, η_{r-1} ∈ E*(ω)` satisfy
-`η₀ ∧ … ∧ η_{r-1} = 0`, then `ω` admits a rational first integral. -/
+/-- Darboux–Jouanolou dependence criterion (Lemma 5.1, `main.tex:576-603`)
+in characteristic `0`: if `r` closed `K`-linearly independent tangent `1`-forms
+`η₀, …, η_{r-1} ∈ E*(ω)` satisfy `η₀ ∧ … ∧ η_{r-1} = 0`, then `ω` admits a rational first
+integral. -/
 theorem lemma_dependence_charZero (K : Type*) [Field K] [CharZero K] (n : ℕ) {r : ℕ}
     (ω : ↥(⋀[FractionRing (MvPolynomial (Fin n) K)]^r
       Ω[FractionRing (MvPolynomial (Fin n) K)⁄K]))
@@ -1007,10 +1009,9 @@ private lemma independence_core {K : Type*} [Field K] {n m : ℕ}
       exact hconst f μ hDf0 rfl hμ_mem hμ_closed hμ_wedge
     · exact ⟨f, (isRationalFirstIntegral_iff K n).mpr ⟨hDf0, hω_wedge⟩⟩
 
-/-- Darboux–Jouanolou independence criterion (`L:Independence`, `main.tex:606-637`): if
-`1 ≤ r < n` and `r + 1` closed `K(z^p)`-linearly independent tangent `1`-forms
-`η₀, …, ηᵣ ∈ E*(ω)` satisfy `η₀ ∧ … ∧ η_{r-1} ≠ 0` and `η₁ ∧ … ∧ ηᵣ ≠ 0`, then `ω` admits a
-rational first integral. -/
+/-- Darboux–Jouanolou independence criterion (Lemma 5.2, `main.tex:606-637`): if `1 ≤ r < n` and
+`r + 1` closed `K(z^p)`-linearly independent tangent `1`-forms `η₀, …, ηᵣ ∈ E*(ω)` satisfy
+`η₀ ∧ … ∧ η_{r-1} ≠ 0` and `η₁ ∧ … ∧ ηᵣ ≠ 0`, then `ω` admits a rational first integral. -/
 theorem lemma_independence (K : Type*) [Field K] (n : ℕ) {p r : ℕ} [Fact p.Prime] [CharP K p]
     (hr1 : 1 ≤ r) (hrn : r < n)
     (ω : ↥(⋀[FractionRing (MvPolynomial (Fin n) K)]^r
@@ -1035,10 +1036,10 @@ theorem lemma_independence (K : Type*) [Field K] (n : ℕ) {p r : ℕ} [Fact p.P
     rw [hμ_eq]; exact linearIndependent_cons_snoc_helper hη_ind α
   exact lemma_dependence K n ω μ hμ_mem hμ_ind hμ_closed hμ_wedge
 
-/-- Darboux–Jouanolou independence criterion (`L:Independence`, `main.tex:606-637`) in
-characteristic `0`: if `1 ≤ r < n` and `r + 1` closed `K`-linearly independent tangent `1`-forms
-`η₀, …, ηᵣ ∈ E*(ω)` satisfy `η₀ ∧ … ∧ η_{r-1} ≠ 0` and `η₁ ∧ … ∧ ηᵣ ≠ 0`, then `ω` admits a
-rational first integral. -/
+/-- Darboux–Jouanolou independence criterion (Lemma 5.2, `main.tex:606-637`) in characteristic `0`:
+if `1 ≤ r < n` and `r + 1` closed `K`-linearly independent tangent `1`-forms `η₀, …, ηᵣ ∈ E*(ω)`
+satisfy `η₀ ∧ … ∧ η_{r-1} ≠ 0` and `η₁ ∧ … ∧ ηᵣ ≠ 0`, then `ω` admits a rational first
+integral. -/
 theorem lemma_independence_charZero (K : Type*) [Field K] [CharZero K] (n : ℕ) {r : ℕ}
     (hr1 : 1 ≤ r) (hrn : r < n)
     (ω : ↥(⋀[FractionRing (MvPolynomial (Fin n) K)]^r

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alex Marchioni, Andriy Enttsel, Mauro
    Mangia, Riccardo Rovatti, Gianluca Setti, "Anomaly Detection based on Compressed Data: an
-   Information Theoretic Characterization", arXiv:2110.02579 (v1),
+   Information Theoretic Characterization", arXiv:2110.02579 (v3),
    https://arxiv.org/abs/2110.02579. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -35,7 +35,7 @@ import TauCeti.Probability.Moments.Covariance
 This module formalizes the analytical signal models, simplex sampling procedure, covariance
 discrepancy metrics, principal component compression (`PCC`), and empirical distinguishability
 measure from Section V (``) of Marchioni, Enttsel, Mangia, Rovatti, and Setti
-(`arXiv:2110.02579v1`), proved under standard Lean axioms:
+(`arXiv:2110.02579v3`), proved under standard Lean axioms:
 
 1. **Localization index and $\mathrm{AR}(1)$ correlation matrices**: orthogonal conjugation
    invariance of $\mathcal{L}(\Sigma) = \mathrm{tr}(\Sigma^2)/\mathrm{tr}(\Sigma)^2 - 1/n$, sharp
@@ -80,7 +80,7 @@ measure from Section V (``) of Marchioni, Enttsel, Mangia, Rovatti, and Setti
 
 ## Formalization Notes
 
-* Section V, lines 510–514 (`arXiv:2110.02579v1`): $\ln \xi_j / \sum_k \ln \xi_k$ sums almost
+* Section V, lines 510–514 (`arXiv:2110.02579v3`): $\ln \xi_j / \sum_k \ln \xi_k$ sums almost
   surely to $1$ rather than $n$, assigning measure $0$ to $\mathbb{S}^n$ for $n \ge 2$
   (`erratum2_counterexample`); scaling by $n$ (`scaledLogSimplex`) yields `simplexProbMeasure n`.
 -/

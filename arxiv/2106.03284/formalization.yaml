@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2106.03284"
     source_category: "arxiv"
     arxiv: "2106.03284"
-    arxiv_version: "v2"
+    arxiv_version: "v1"
     submitted_date: "2022-06-01"
     doi: "10.1063/5.0079228"
     venue: "Journal of Mathematical Physics"

@@ -36,14 +36,14 @@ standard Lean axioms by establishing:
    `neg_sum_lowered_pi_mul_div_add_divSym1_eq`,
    `sqrtDet_mul_openActionRicciContraction_add_div_eq_general`, and
    `sqrtDet_mul_openActionRicciContraction_add_div_eq`.
-4. **Global Euclidean Bochner integral (Eq. (5.5) `\label{action}`)**:
+4. **Global Euclidean Bochner integral (Eq. (5.5))**:
    `integral_coordDeriv_eq_zero`, `integral_openActionRicciContraction_eq_unified`, and
    `integral_openActionRicciContraction_eq_expanded`.
 
 ## Source correspondence
 
 - `gradedPA_non-geom-fluxes2.tex` (`arXiv:2106.09601v1`):
-  Section 5.1 (`\label{contraction}`, lines 684–701).
+  Section 5.1 (lines 684–701).
 
 ## Formalization Notes
 
@@ -528,7 +528,7 @@ theorem openFluxLagrangianUnified_def
       contravariantSymRicciScalar Ginv Pi x - (48⁻¹ : ℝ) * contravariantTorsionSq Ginv Pi x := by
   rfl
 
-/-- Expanded `(Q, R)`-flux open-string Lagrangian (repaired Eq. (5.5) `\label{action}`). -/
+/-- Expanded `(Q, R)`-flux open-string Lagrangian (repaired Eq. (5.5)). -/
 def openFluxLagrangianExpanded
     (Ginv Pi : EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ)
     (x : EuclideanSpace ℝ (Fin d)) : ℝ :=
@@ -791,7 +791,7 @@ private lemma sum_qTorsionRaised_sq_eq
   simp_rw [hexp, hT1, hT2, hT3, hsplit_pt, Finset.sum_add_distrib, ← Finset.mul_sum, hT_rhs]; ring
 
 /-- Exact algebraic equivalence between the unified Lagrangian `R_G - 1/48 T²` and the expanded
-`(Q, R)`-flux Lagrangian (repaired Eq. (5.5) `\label{action}`). -/
+`(Q, R)`-flux Lagrangian (repaired Eq. (5.5)). -/
 theorem openFluxLagrangianUnified_eq_expanded
     {Ginv Pi : EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ}
     {x : EuclideanSpace ℝ (Fin d)} (hGx : (Ginv x).IsSymm) (hPi : ∀ y, (Pi y)ᵀ = -Pi y)
@@ -1355,7 +1355,7 @@ theorem sqrtDet_mul_openActionRicciContraction_add_div_eq
 
 end PointwiseContractionAndBoundaryDiv
 
-/-! ### 4. Global Euclidean Bochner action integral (Eq. (5.5) `\label{action}`) -/
+/-! ### 4. Global Euclidean Bochner action integral (Eq. (5.5)) -/
 
 section GlobalActionIntegral
 
@@ -1371,7 +1371,7 @@ theorem integral_coordDeriv_eq_zero (l : Fin d) {F : EuclideanSpace ℝ (Fin d) 
       (μ := (volume : Measure (EuclideanSpace ℝ (Fin d)))) hF_cd hF_supp
       (EuclideanSpace.single l 1)
 
-/-- **Equation (5.5)** (`\label{action}`, unified form): for smooth `(G⁻¹, Π)` with
+/-- **Equation (5.5)** (unified form): for smooth `(G⁻¹, Π)` with
 positive-definite `G⁻¹`, skew `Π`, symmetric `Ric_G^{jk} = Ric_G^{kj}` (e.g. for unimodular `G⁻¹`,
 allowing arbitrary non-vanishing fluxes `Q, R, T`), divergence-free anchor
 `∑_l ∂_l (G⁻¹ + Π)^{jl} = 0`, and compactly supported `C¹` boundary vector field `V^l`, the
@@ -1409,7 +1409,7 @@ theorem integral_openActionRicciContraction_eq_unified
       (fun a b ↦ (hG_cd a b).contDiffAt) (fun a b ↦ (hPi_cd a b).contDiffAt) (hRicSymm x)
       (hdiv x)))
 
-/-- **Equation (5.5)** (`\label{action}`, expanded `(Q, R)`-flux form): under the hypotheses of
+/-- **Equation (5.5)** (expanded `(Q, R)`-flux form): under the hypotheses of
 `integral_openActionRicciContraction_eq_unified`, the contracted Ricci action integral equals the
 expanded `(Q, R)`-flux gravitational action integral. -/
 theorem integral_openActionRicciContraction_eq_expanded

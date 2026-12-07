@@ -44,7 +44,7 @@ All results in this module are proved purely under standard Lean axioms (`propex
 ## Source correspondence
 
 In `Independent_hyperplanes_in_oriented_paving_matroids.tex`,
-Section 4 (`\label{sec:Discussion}`):
+Section 4:
 
 - Rank-3 simple vs. paving remark: `rank_three_simple_iff_isPaving`,
   `exists_rank_four_simple_not_isPaving`.

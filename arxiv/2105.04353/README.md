@@ -1,5 +1,7 @@
 # On the Sum of Chemical Reactions (`arXiv:2105.04353`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`) of the paper *"On the sum of chemical reactions"* by Linard
 Hoessly, Carsten Wiuf, and Panqiu Xia (`sum_arxiv.tex`,
@@ -164,7 +166,7 @@ carriers satisfying all standing and local hypotheses, and the sharp amended the
 - **Title**: *On the sum of chemical reactions*
 - **Author(s)**: Linard Hoessly, Carsten Wiuf, Panqiu Xia
 - **Copyright**: Copyright © 2022 Linard Hoessly, Carsten Wiuf, Panqiu Xia (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.04353 (`arXiv:2105.04353`); DOI: https://doi.org/10.1017/S0956792522000146; Cambridge University Press Mathematics (Rank #144)
+- **Source**: https://arxiv.org/abs/2105.04353 (`arXiv:2105.04353v2`); DOI: https://doi.org/10.1017/S0956792522000146; Cambridge University Press Mathematics (Rank #144)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

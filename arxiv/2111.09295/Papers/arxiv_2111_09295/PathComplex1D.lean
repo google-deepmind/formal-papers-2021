@@ -550,7 +550,7 @@ private theorem lowerStarPairs_pathComplex_triple {g : (ℕ → Bool) → ℝ} {
   simp only [Finset.coe_singleton]
   congr 1; ext1 <;> [rfl; exact hmin]
 
-/-- **Counterexample to the Raw First Formula of `ThmRef{NEJCHCB}` (`arXiv:2111.09295v1`,
+/-- **Counterexample to the Raw First Formula of `ThmRef{NEJCHCB}` (`arXiv:2111.09295v2`,
 lines 655–657 and 683)**: on the genuine 1D cubical path complex `K = pathComplex 0 8` covered by
 subcomplexes `U = pathComplex 0 4` and `W = pathComplex 3 8` (`U ⊔ W = K`), with locality radius
 `k = 1` and `V K = processLowerStars K g` for a strictly monotone vertex function `g`, the rightmost

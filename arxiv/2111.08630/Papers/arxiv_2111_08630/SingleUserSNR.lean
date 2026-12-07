@@ -52,7 +52,7 @@ asymptotic vanishing of the finite-mode SNR truncation loss under standard Lean 
 
 ## Source correspondence
 
-* `arXiv:2111.08630v1`, Section III-B:
+* `arXiv:2111.08630v3`, Section III-B:
   - Problem `\mathcal{P}_s` and equation `\label{eqn:snr_max}`: `singleUserSNR`,
     `userRate_singleUser_eq`, `isGreatest_singleUserSNR_combiner`, and
     `userRate_singleUser_le_iff`.

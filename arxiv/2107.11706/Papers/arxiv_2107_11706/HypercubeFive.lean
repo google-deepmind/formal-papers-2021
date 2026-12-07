@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted from Noam Benson-Tilsen, Samuel Brock, Brandon Faunce, Monish Kumar, Noah Dokko Stein,
    and Joshua Zelinsky, "Total Difference Chromatic Numbers of Regular Infinite Graphs" ("Total
-   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v1 (arXiv:2107.11706),
+   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v3 (arXiv:2107.11706),
    https://arxiv.org/abs/2107.11706 (DOI: 10.2140/involve.2023.16.765).
    Copyright © 2021 the authors. Licensed under Creative Commons Attribution 4.0 International
    (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ and
@@ -20,7 +20,7 @@ import Mathlib.Tactic.FinCases
 # Exact Total Difference Chromatic Number of the `5`-Dimensional Hypercube `Q_5`
 
 This module establishes the exact value $\chi_{td}(Q_5) = 10$ stated in Section 4 ("Cloning and
-hypercubes") of `arXiv:2107.11706v1`, under standard Lean axioms (`Q_0, ..., Q_4` live in
+hypercubes") of `arXiv:2107.11706v3`, under standard Lean axioms (`Q_0, ..., Q_4` live in
 `Papers.arxiv_2107_11706.SmallHypercubes`). The upper bound is certified by an explicit
 periodic `10`-total difference vertex labeling `q5Witness`, and the lower bound combines the
 degree-`5` star-elimination restriction to `{1, 2, 3, 6, 7, 8, 9}` with an exhaustive
@@ -28,7 +28,7 @@ neighborhood extension elimination of `9`-labelings.
 
 ## Source correspondence
 
-Corresponds to Section 4 ("Cloning and hypercubes", line 1137) of `arXiv:2107.11706v1`
+Corresponds to Section 4 ("Cloning and hypercubes", line 1137) of `arXiv:2107.11706v3`
 (`main.tex`):
 - `totalDiffChromaticNumber_hypercubeGraph_five`.
 

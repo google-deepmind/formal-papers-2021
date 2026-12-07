@@ -1,5 +1,7 @@
 # Variational Setting for Cracked Beams and Shallow Arches (`arXiv:2110.06406v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Variational setting for cracked beams and shallow arches* by Semion
 Gutman, Junhong Ha, and Sudeok Shon (`arXiv:2110.06406v1`). All definitions, intermediate lemmas,
 theorems, remarks, and eigenvalue characterizations in the preprint are formalized inside

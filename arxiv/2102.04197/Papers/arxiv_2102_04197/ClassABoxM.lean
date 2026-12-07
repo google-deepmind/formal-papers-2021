@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Michele Caprio, Andrea Aveni, Sayan
-   Mukherjee, "Concerning three classes of non-Diophantine arithmetics", arXiv:2102.04197 (v1),
+   Mukherjee, "Concerning three classes of non-Diophantine arithmetics", arXiv:2102.04197 (v3),
    https://arxiv.org/abs/2102.04197, DOI: https://doi.org/10.2140/involve.2022.15.763. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -23,7 +23,7 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 # Class `A_{-M,M}` of Non-Diophantine Prearithmetics
 
 Formalization of the bounded symmetric prearithmetics `A_{-M,M} = ([-M, M], ⊞, ⊠, ≤)` for
-`M ≥ 1` from Caprio, Aveni, and Mukherjee (`arXiv:2102.04197v1`,
+`M ≥ 1` from Caprio, Aveni, and Mukherjee (`arXiv:2102.04197v3`,
 `Template.tex`).
 
 ## Main declarations
@@ -84,7 +84,7 @@ Formalization of the bounded symmetric prearithmetics `A_{-M,M} = ([-M, M], ⊞,
 
 ## Source correspondence
 
-`Template.tex` (`arXiv:2102.04197v1`):
+`Template.tex` (`arXiv:2102.04197v3`):
 
 - Section 1, Table 1 col. 2 (ll. 168, 177–188): `Papers.arxiv_2102_04197.prearithmeticABoxM`,
   `Papers.arxiv_2102_04197.weaklyProjective_abox`,
@@ -117,7 +117,7 @@ Formalization of the bounded symmetric prearithmetics `A_{-M,M} = ([-M, M], ⊞,
 
 ## Formalization notes
 
-- At `Template.tex` l. 570 (`arXiv:2102.04197v1`), the text derives `A_{-M,M} = [-M, M]` from the
+- At `Template.tex` l. 570 (`arXiv:2102.04197v3`), the text derives `A_{-M,M} = [-M, M]` from the
   axiomatic conditions `(i)-(iii)` by analogy with the positive-interval argument. Because
   `(i)-(iii)` only impose closure under binary clamped operations, `[-1, 1] ∩ ℚ` satisfies
   `IsClassABoxMCarrier 1` while being a proper subset of `[-1, 1]`

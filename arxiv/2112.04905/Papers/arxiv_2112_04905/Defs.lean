@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Cameron R. Wolfe, Anastasios Kyrillidis,
-   "i-SpaSP: Structured Neural Pruning via Sparse Signal Recovery", arXiv:2112.04905 (v1),
+   "i-SpaSP: Structured Neural Pruning via Sparse Signal Recovery", arXiv:2112.04905 (v2),
    https://arxiv.org/abs/2112.04905. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Linear
 This module formalizes the foundational matrix operators, row-sparsity and row-compressibility
 predicates, two-layer ReLU feed-forward network architecture, Frobenius pruning objective and its
 exact Fréchet gradient, iterative Sparse Structured Pruning (i-SpaSP) algorithm, and Restricted
-Isometry Property assumption from `arXiv:2112.04905v1`:
+Isometry Property assumption from `arXiv:2112.04905v2`:
 
 1. **Column-sum operator $\mu(\cdot)$, vectorization, and row structure**: `matrixColSum`, linear
    and multiplicative identities (`matrixColSum_mul`, `matrixColSum_add`), column-stacking
@@ -57,7 +57,7 @@ All declarations are proved under standard Lean axioms inside `namespace Papers.
 
 ## Source correspondence
 
-Corresponds to `i-SpaSP_l4dc2022.tex` (`arXiv:2112.04905v1`):
+Corresponds to `i-SpaSP_l4dc2022.tex` (`arXiv:2112.04905v2`):
 - `\label{S:prelim}` and `\label{eq:2layer_nn}`: `matrixColSum`, `matrixVec`, `matrixVecL1Norm`,
   `rowSupport`, `IsRowSparse`, `rowSubmatrix`, `colSubmatrix`, `rowMask`, `IsRowCompressible`,
   `reluMatrix`, `twoLayerHidden`, `twoLayerNet`, `prunedLayerOutput`.

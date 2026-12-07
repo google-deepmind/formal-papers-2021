@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jesse Geneson, Eunjeong Yi, "The distance-k
-   dimension of graphs", arXiv:2106.08303v1, https://arxiv.org/abs/2106.08303. Original paper
+   dimension of graphs", arXiv:2106.08303v2, https://arxiv.org/abs/2106.08303. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ public import Papers.arxiv_2106_08303.VertexDeletion
 # General Edge-Deletion Upper and Lower Bounds
 
 Formalization of the general edge-deletion inequalities in Section 6 of Jesse
-Geneson and Eunjeong Yi, *"The distance-$k$ dimension of graphs"* (`arXiv:2106.08303v1`,
+Geneson and Eunjeong Yi, *"The distance-$k$ dimension of graphs"* (`arXiv:2106.08303v2`,
 `main.tex`, lines 756--791):
 
 * **Theorem 6.5(a)**: `dim_edge_deletion_upper`.
@@ -30,7 +30,7 @@ Geneson and Eunjeong Yi, *"The distance-$k$ dimension of graphs"* (`arXiv:2106.0
 
 ## Formalization Notes
 
-In Remark 6.8 (`main.tex`, lines 787–791, `arXiv:2106.08303v1`), the upper bound
+In Remark 6.8 (`main.tex`, lines 787–791, `arXiv:2106.08303v2`), the upper bound
 $\dim_2(G - e) \le \dim_2(G) + 1$ holds when all $e$-dependent pairs in the proof traverse
 $e = uw$ in a single direction (`kdim_two_edge_deletion_of_aligned`); without that orientation
 condition, $\dim_2(G - e)$ can reach $\dim_2(G) + 2$ even when both $G$ and $G - e$ are

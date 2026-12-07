@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrej Bauer, "Instance reducibility and
-   Weihrauch degrees", arXiv:2106.01734 (v2), https://arxiv.org/abs/2106.01734, DOI:
+   Weihrauch degrees", arXiv:2106.01734 (v5), https://arxiv.org/abs/2106.01734, DOI:
    https://doi.org/10.46298/lmcs-18(3:20)2022. Original paper copyright (c) 2022 Andrej Bauer,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (Section 5; see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -16,7 +16,7 @@ public import Papers.arxiv_2106_01734.ProjectiveParam
 # Truth-Value Embeddings, Excluded Middle, and `¬¬`-Dense Degrees
 
 This file formalizes Sections 2.6–2.7 of Andrej Bauer, *Instance reducibility and Weihrauch
-degrees* (`arXiv:2106.01734v2`): the monotone embedding `monoTruth` (`Set.Iic trueUnit ≃o Prop`),
+degrees* (`arXiv:2106.01734v5`): the monotone embedding `monoTruth` (`Set.Iic trueUnit ≃o Prop`),
 the anti-monotone embedding `truthDeg` above `trueUnit` and its Drinker characterization, the
 equivalence between `ExcludedMiddleProp` and collapse to `{⊥, trueUnit, ⊤}` (with Heyting frame
 non-collapse benchmarks), and `¬¬`-dense degrees as `Set.Iic lem`. Every declaration holds under

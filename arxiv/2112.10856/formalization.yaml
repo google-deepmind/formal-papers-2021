@@ -22,6 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2112.10856"
     source_category: "arxiv"
     arxiv: "2112.10856"
+    arxiv_version: "v2"
     doi: "10.13001/ela.2023.7315"
     venue: "Electronic Journal of Linear Algebra 29:214-241, 2023"
     note: "Explicit revision mapping: staged main.tex is the post-review Electronic Journal of Linear Algebra (ELA-2023, Vol. 29, pp. 214-241, DOI: 10.13001/ela.2023.7315) manuscript revision of arXiv:2112.10856 (citing 2022-2023 references); the local source provenance does not record an arXiv vN suffix."

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roudy El Haddad, "Repeated Sums and
-   Binomial Coefficients", arXiv:2102.12391 (v1), https://arxiv.org/abs/2102.12391, DOI:
+   Binomial Coefficients", arXiv:2102.12391 (v2), https://arxiv.org/abs/2102.12391, DOI:
    https://doi.org/10.30538/psrp-odam2021.0057. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -22,7 +22,7 @@ public import Mathlib.Tactic.Linarith
 # Core Definitions for Repeated Sums and Binomial Coefficients
 
 This module defines the fundamental operators studied in Roudy El Haddad,
-*Repeated Sums and Binomial Coefficients* (`arXiv:2102.12391v1`):
+*Repeated Sums and Binomial Coefficients* (`arXiv:2102.12391v2`):
 iterated sums `repeatedSum`, bivariate-inner iterated sums `repeatedBiSeqSum`,
 backward differences `backwardDiff` and `iterBackwardDiff`, repeated sequences
 `IsRepeatedSequence`, `repeatedSeq`, and `unityRepeatedSeq`, together with

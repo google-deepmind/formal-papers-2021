@@ -15,7 +15,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Yue Ju, Tianshi Chen, Biqiang Mu, and
 Lennart Ljung, "A Tutorial on Asymptotic Properties of Regularized Least Squares Estimator
-for Finite Impulse Response Model", arXiv:2112.10319 (v1), https://arxiv.org/abs/2112.10319.
+for Finite Impulse Response Model", arXiv:2112.10319 (v2), https://arxiv.org/abs/2112.10319.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -34,7 +34,7 @@ import TauCeti.Analysis.Matrix.MeasurableSpace
 
 This module formalizes the Section I ordinary least-squares (OLS) optimality and normal-equation
 identities together with the almost-sure convergence results of Section II Theorem 2 and
-Section IV eq. (22a) of `arXiv:2112.10319v1` under standard Lean axioms, for both the pre-windowed
+Section IV eq. (22a) of `arXiv:2112.10319v2` under standard Lean axioms, for both the pre-windowed
 FIR design matrix $\Phi$ (`firDesignMatrix`) and the stationary FIR design matrix
 $\Phi_{\mathrm{stat}}$ (`stationaryDesignMatrix`):
 

@@ -24,7 +24,7 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 This module formalizes Section 1, the Section 2 opening, and Subsection 2.1 of Ajay B. Harish,
 Shubham Deshpande, and Stephanie R. Andress (with Vijay Nandurdikar), *Mathematics of stable
-tensegrity structures* (`arXiv:2101.09616v1`), under standard Lean axioms: member force density
+tensegrity structures* (`arXiv:2101.09616v4`), under standard Lean axioms: member force density
 $q = f / \ell$ and the $5(n - 1)$ string-deficiency benchmarks; tensegrity topology,
 squared-distance constraints, and the four-point kite benchmark vs. three-vertex collinear
 impossibility; and translation invariance, infinitesimal motions and skew-symmetry, rigid-body
@@ -90,13 +90,13 @@ $0$, and unique $3N$-tuple shape-and-rigid-body expansions for full-rank shape J
 ## Formalization Notes
 
 * `Section2/section2.tex`, Eqs. (2)–(3) (``, ``, L13,
-  L18, `arXiv:2101.09616v1`): displayed sums repeat $(x_i - x_j)^2$ three times instead of
+  L18, `arXiv:2101.09616v4`): displayed sums repeat $(x_i - x_j)^2$ three times instead of
   $(x_i - x_j)^2 + (y_i - y_j)^2 + (z_i - z_j)^2$ and write $= d_{ij}$ where L21/L32 use $d_{ij}$
   as distance ($d_{ij}^2 = (p_i - p_j) \cdot (p_i - p_j)$); formalized via `sqDist`.
-* `Section2/section2.tex`, Eq. (7) (L47–49, `arXiv:2101.09616v1`): $\mathbf{r}_3, \mathbf{r}_4,
+* `Section2/section2.tex`, Eq. (7) (L47–49, `arXiv:2101.09616v4`): $\mathbf{r}_3, \mathbf{r}_4,
   \mathbf{r}_5$ start at index $1$ instead of $0$, and the second block of $\mathbf{r}_4$ prints
   $z_1, 0, -x_2$ for $z_2, 0, -x_2$; formalized uniformly for all $i \in \{0, \dots, N - 1\}$.
-* `Section2/section2.tex`, L62 and L98 (`arXiv:2101.09616v1`): upper index $N - 1$ on L62 and
+* `Section2/section2.tex`, L62 and L98 (`arXiv:2101.09616v4`): upper index $N - 1$ on L62 and
   subscript $N - 1$ on $v$ on L98 appear for $3N - 1$ in the shape-vector range $6, \dots, 3N - 1$.
 -/
 

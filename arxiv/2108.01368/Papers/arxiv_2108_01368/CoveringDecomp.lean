@@ -8,7 +8,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ajil Jalal, Marius Arvinte, Giannis Daras,
    Eric Price, Alexandros G. Dimakis, Jonathan I. Tamir, "Robust Compressed Sensing MRI with
-   Deep Generative Priors", arXiv:2108.01368 (v1), https://arxiv.org/abs/2108.01368. Original
+   Deep Generative Priors", arXiv:2108.01368 (v2), https://arxiv.org/abs/2108.01368. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 
 This module provides the covering-coupling mixture decomposition and measure-theoretic
 integrability tools needed for the proof of Theorem 3.3 (`\label{thm: main}`, Section 3 and
-Appendix B, `main.tex:991-1111`) of Jalal et al. (`arXiv:2108.01368v1`):
+Appendix B, `main.tex:991-1111`) of Jalal et al. (`arXiv:2108.01368v2`):
 
 * `posteriorFailureProbAt_antitone_radius`, `posteriorFailureProbAt_add_smul`, and
   `integral_posteriorFailureProbAt_finsetSum`: monotonicity, convex-combination linearity, and

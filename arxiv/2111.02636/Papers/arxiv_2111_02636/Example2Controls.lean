@@ -26,7 +26,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 
 Formalizes the affine-control Legendre-Fenchel biconjugacy, controlled-state lift, conditional and
 global expectation formulas for $y_0$, and a concrete non-vacuity witness on
-`piGluedWienerProcess (Fin 1)` for Example 2 (`L1029-1072`) of `arXiv:2111.02636v1` under standard
+`piGluedWienerProcess (Fin 1)` for Example 2 (`L1029-1072`) of `arXiv:2111.02636v2` under standard
 Lean axioms.
 
 ## Main declarations

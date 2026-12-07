@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Štěpán Hudeček and Svatopluk Krýsl,
-   "Separation and symmetry on two dimensional manifolds", arXiv:2112.09945 (v1),
+   "Separation and symmetry on two dimensional manifolds", arXiv:2112.09945 (v2),
    https://arxiv.org/abs/2112.09945. Original paper copyright (c) 2021 Štěpán Hudeček and
    Svatopluk Krýsl, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode, Sec. 5).
@@ -10,13 +10,15 @@ module
    no endorsement by the original authors is implied. See README.md. -/
 
 public import Papers.arxiv_2112_09945.ChartSeparation
-public import TauCeti.Geometry.Manifold.Flow.Straightening
+
+import Papers.arxiv_2112_09945.LinearODE
+import TauCeti.Geometry.Manifold.Flow.Straightening
 
 /-!
 # Separation Theorem on Two-Dimensional Manifolds (Theorem 3)
 
 Formalizes Theorem 3 and Remark 2 of Štěpán Hudeček and Svatopluk Krýsl,
-*"Separation and symmetry on two dimensional manifolds"*, `arXiv:2112.09945v1`.
+*"Separation and symmetry on two dimensional manifolds"*, `arXiv:2112.09945v2`.
 
 ## Main declarations
 
@@ -29,13 +31,13 @@ Formalizes Theorem 3 and Remark 2 of Štěpán Hudeček and Svatopluk Krýsl,
   not generate `D`.
 * `theorem3_remark2_nonconstant_factors`: Remark 2 to Theorem 3 (`main.tex`, lines 410–414),
   showing that whenever a non-vanishing coefficient `f^{(i₀, j₀)}(m₁) ≠ 0` occurs at `j₀ ≥ 2` in
-  straightened coordinates `(x¹, x²)`, both separated factors `g(x²)` and `h(x¹)` are
-  non-constant.
+  straightened coordinates `(x¹, x²)`, choosing a maximal non-vanishing `∂_{x²}`-order produces a
+  nonempty open subchart `ψ` on which both separated factors `g(x²)` and `h(x¹)` are non-constant.
 
 ## Source correspondence
 
 * Source paper: Štěpán Hudeček and Svatopluk Krýsl, *Separation and symmetry on two dimensional
-  manifolds*, `arXiv:2112.09945v1`.
+  manifolds*, `arXiv:2112.09945v2`.
 * Section 2, Theorem 3 (`main.tex`, lines 350–401): `theorem3_separation_of_vectorField`,
   `theorem3_separation`.
 * Section 2, Remark 2 to Theorem 3 (`main.tex`, lines 410–414):
@@ -43,10 +45,11 @@ Formalizes Theorem 3 and Remark 2 of Štěpán Hudeček and Svatopluk Krýsl,
 
 ## Formalization notes
 
-* Section 2 (`main.tex`, lines 136, 357–362): `DO(M)` is defined over `ℂ` (`C^∞(M, ℂ)`), so a
-  first-order homogeneous operator `L ∈ DO(M)` is a `ℂ`-derivation rather than necessarily a real
-  vector field; `theorem3_separation` includes the hypothesis `IsRealPreserving L` (see
-  `README.md#formalization-notes`).
+* Section 2 (`main.tex`, lines 86–97, 136, 357–362): `DO(M)` is defined over `ℂ` (`C^∞(M, ℂ)`),
+  so a first-order homogeneous operator `L ∈ DO(M)` is a `ℂ`-derivation rather than necessarily a
+  real vector field; `theorem3_separation` includes `IsRealPreserving L`, alongside the paper's
+  non-zero condition `L ≠ 0` (`main.tex`, line 357) and standard Hausdorff manifold assumption
+  `T2Space M` (see `README.md#formalization-notes`).
 -/
 
 public section
@@ -1355,9 +1358,9 @@ theorem theorem3_separation [T2Space M] [IsManifold (𝓡 2) ∞ M]
 
 /-- **Remark 2 to Theorem 3 (`main.tex`, lines 410–414).** In straightened coordinates `(x¹, x²)`
 on a ball chart `e` where the coefficients `c I` of `coordDiffOp e he d c` do not `e`-depend on
-`x¹`, if the highest `∂_{x²}`-degree `j₀` of `coordDiffOp e he d c` satisfies `j₀ ≥ 2` with
-`c ![i₀, j₀] m₁ ≠ 0` (and `c ![i, k] = 0` for `k > j₀`), then there exists an open subchart
-`ψ = e.restrOpen V hV` around `m₁` admitting a non-constant `ψ`-separated solution `f = g * h` of
+`x¹`, if some coefficient `c ![i₀, j₀]` with `j₀ ≥ 2` and `i₀ + j₀ ≤ d` is non-vanishing at a point
+`m₁`, then choosing a maximal non-vanishing `∂_{x²}`-degree `j_max ≥ j₀ ≥ 2` yields a nonempty open
+subchart `ψ = e.restrOpen V hV` admitting a non-constant `ψ`-separated solution `f = g * h` of
 `coordDiffOp ψ hψ d (c|_V) f = 0` where `g` does not depend on `x¹` (but depends on `x²`), `h`
 does not depend on `x²` (but depends on `x¹`), and *both* factors `g(x²)` and `h(x¹)` are
 non-constant. -/
@@ -1368,10 +1371,9 @@ theorem theorem3_remark2_nonconstant_factors [IsManifold (𝓡 2) ∞ M]
     (d : ℕ) (c : (Fin 2 → ℕ) → SmoothCFun 2 (chartOpens e))
     (hc_indep : ∀ I : Fin 2 → ℕ, ∑ j, I j ≤ d → NotChartDependFirst e 1 (c I))
     {i₀ j₀ : ℕ} {m₁ : chartOpens e} (hj₀ : 2 ≤ j₀) (hij₀ : i₀ + j₀ ≤ d)
-    (hm₁_ne : c ![i₀, j₀] m₁ ≠ 0)
-    (hc_top : ∀ i k : ℕ, j₀ < k → i + k ≤ d → c ![i, k] = 0) :
+    (hm₁_ne : c ![i₀, j₀] m₁ ≠ 0) :
     ∃ (V : Set M) (hV : IsOpen V) (g h : SmoothCFun 2 (chartOpens (e.restrOpen V hV))),
-      m₁.1 ∈ (e.restrOpen V hV).source ∧
+      (e.restrOpen V hV).source.Nonempty ∧
       NotChartDependFirst (e.restrOpen V hV) 1 g ∧
       NotChartDependLast (e.restrOpen V hV) 1 h ∧
       IsChartSeparatedSolution (e.restrOpen V hV)
@@ -1382,11 +1384,37 @@ theorem theorem3_remark2_nonconstant_factors [IsManifold (𝓡 2) ∞ M]
       ¬ NotChartDependLast (e.restrOpen V hV) 1 g ∧
       (∃ x y : chartOpens (e.restrOpen V hV), h x ≠ h y) ∧
       ¬ NotChartDependFirst (e.restrOpen V hV) 1 h := by
-  obtain ⟨V, hV, g, h, hm₁_ψ, hg_indep, hh_indep, hsol, hgh_nc, hh_nc, hh_dep0,
+  let P_j : ℕ → Prop := fun k ↦ ∃ i ∈ Finset.range (d + 1 - k), c ![i, k] ≠ 0
+  let S : Finset ℕ := @Finset.filter ℕ P_j (Classical.decPred P_j) (Finset.Icc j₀ d)
+  have hj₀_mem : j₀ ∈ S := by
+    refine (@Finset.mem_filter ℕ P_j (Classical.decPred P_j) (Finset.Icc j₀ d) j₀).mpr ?_
+    refine ⟨Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩,
+      ⟨i₀, Finset.mem_range.mpr (by omega), fun h0 ↦ hm₁_ne (by simp [h0])⟩⟩
+  have hS_ne : S.Nonempty := ⟨j₀, hj₀_mem⟩
+  let j_max : ℕ := S.max' hS_ne
+  have hj₀_le_max : j₀ ≤ j_max := Finset.le_max' S j₀ hj₀_mem
+  have hj_max_mem :=
+    (@Finset.mem_filter ℕ P_j (Classical.decPred P_j) (Finset.Icc j₀ d) j_max).mp
+      (Finset.max'_mem S hS_ne)
+  obtain ⟨i_max, hi_max_lt, hc_max_ne⟩ := hj_max_mem.2
+  have hm₂_ex : ∃ m₂ : chartOpens e, c ![i_max, j_max] m₂ ≠ 0 := by
+    by_contra h0
+    push Not at h0
+    exact hc_max_ne (DFunLike.ext _ _ h0)
+  obtain ⟨m₂, hm₂_ne⟩ := hm₂_ex
+  have hc_top : ∀ i k : ℕ, j_max < k → i + k ≤ d → c ![i, k] = 0 := by
+    intro i k hk hik
+    by_contra hne
+    have hkS : k ∈ S :=
+      (@Finset.mem_filter ℕ P_j (Classical.decPred P_j) (Finset.Icc j₀ d) k).mpr
+        ⟨Finset.mem_Icc.mpr ⟨by omega, by omega⟩, ⟨i, Finset.mem_range.mpr (by omega), hne⟩⟩
+    exact absurd (Finset.le_max' S k hkS) (by omega)
+  obtain ⟨V, hV, g, h, hm₂_ψ, hg_indep, hh_indep, hsol, hgh_nc, hh_nc, hh_dep0,
     hg_nc, hg_dep1⟩ :=
-    solveStraightenedBallODE e he htgt d c hc_indep (by omega) hij₀ hm₁_ne hc_top
-  refine ⟨V, hV, g, h, hm₁_ψ, hg_indep, hh_indep, ?_, hgh_nc, hg_nc hj₀, hg_dep1 hj₀,
-    hh_nc, hh_dep0⟩
+    solveStraightenedBallODE e he htgt d c hc_indep (by omega)
+      (by have := Finset.mem_range.mp hi_max_lt; omega) hm₂_ne hc_top
+  refine ⟨V, hV, g, h, ⟨m₂.1, hm₂_ψ⟩, hg_indep, hh_indep, ?_, hgh_nc,
+    hg_nc (by omega), hg_dep1 (by omega), hh_nc, hh_dep0⟩
   exact ⟨hsol, 1, g, h, le_rfl, by decide, hg_indep, hh_indep, rfl⟩
 
 end TheoremThree

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amit Verma, Mark Lewis, "Goal Seeking
-   Quadratic Unconstrained Binary Optimization", arXiv:2103.12951 (v1),
+   Quadratic Unconstrained Binary Optimization", arXiv:2103.12951 (v2),
    https://arxiv.org/abs/2103.12951. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 # Definitions and Algebraic Identities for Goal-Seeking QUBO
 
 Core definitions and algebraic API for the goal-seeking Quadratic Unconstrained Binary
-Optimization (QUBO) models of Verma and Lewis (`arXiv:2103.12951v1`), built on
+Optimization (QUBO) models of Verma and Lewis (`arXiv:2103.12951v2`), built on
 `UnitCommitment.IsBinaryVec`, `Optimization.Qubo.quboObj`, and `hammingDist`.
 
 ## Main declarations
@@ -46,7 +46,7 @@ Optimization (QUBO) models of Verma and Lewis (`arXiv:2103.12951v1`), built on
 
 ## Source correspondence
 
-Corresponds to `targetQv8a.tex` (`arXiv:2103.12951v1`):
+Corresponds to `targetQv8a.tex` (`arXiv:2103.12951v2`):
 
 - Section 1 & Section 2 (lines 142–160, 197–200): `exactAF`, `intervalAF`, `GoalVariant`,
   `IsExactGoalSat`, `IsIntervalGoalSat`, `rosenbergPenalty`, `oneFlip`, `oneFlipDelta`,

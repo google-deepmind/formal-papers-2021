@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sven Puchinger, Johan Rosenkilde, Grigory
-   Solomatov, "Improved Power Decoding of Algebraic Geometry Codes", arXiv:2105.00178 (v1),
+   Solomatov, "Improved Power Decoding of Algebraic Geometry Codes", arXiv:2105.00178 (v2),
    https://arxiv.org/abs/2105.00178. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,6 +16,7 @@ public import Papers.arxiv_2105_00178.Applications
 
 import PaperLib.FieldTheory.FunctionField.GoppaCode
 import Mathlib.FieldTheory.RatFunc.Degree
+import Papers.arxiv_2105_00178.Hermitian
 import TauCeti.FieldTheory.FunctionField.Consequences.HighDegree
 import TauCeti.FieldTheory.FunctionField.Place.ConstantField
 import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Basic
@@ -57,7 +58,7 @@ finite fields and rational function fields witnessing every source discrepancy d
 
 ## Source correspondence
 
-- `power-decoding-ag.tex` (`arXiv:2105.00178v1`, Sections 2–6):
+- `power-decoding-ag.tex` (`arXiv:2105.00178v2`, Sections 2–6):
   counterexamples justifying every repaired hypothesis and formula in `Papers/arxiv_2105_00178/`.
 
 ## Formalization Notes
@@ -757,8 +758,9 @@ theorem erratum3b_canonical_divisor_qDivisor_and_systemRows :
   · rw [hCg, hCγ]; omega
   · rw [hCg, hCγ]; omega
 
-/-- Concrete `PointedGoppaCode` counterexample refuting the printed `lem:lin-sys-fail` threshold
-`s(2ℓ - s + 1)/(2(ℓ + 1)) n - (ℓ/s) γ + ℓ/(ℓ + 1) + g`: on the `[10, 5, 6]` Reed–Solomon code over
+/-- Concrete `PointedGoppaCode` counterexample refuting the printed `Lemma 5.4` threshold
+(`power-decoding-ag.tex:528-534`) `s(2ℓ - s + 1)/(2(ℓ + 1)) n - (ℓ/s) γ + ℓ/(ℓ + 1) + g`:
+on the `[10, 5, 6]` Reed–Solomon code over
 `𝔽_{11}` (`n = 10, γ = 4, g = 0`) evaluated at `α_i = i + 1 ∈ 𝔽_{11}ˣ`, with `s = 1, ℓ = 2, ρ = 6`,
 `λ_1 = 0`, received word `r = (1, …, 1) ≠ 0`, and `r`-interpolator `R = X^10` of degree `ρ = 6`:
 `λ_1 = 0` strictly exceeds the printed threshold `-2/3`, yet `systemCols = 15 ≤ 21 = systemRows + 1`

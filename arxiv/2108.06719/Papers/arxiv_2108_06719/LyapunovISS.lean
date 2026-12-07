@@ -52,9 +52,7 @@ under standard Lean axioms.
 
 ## Source correspondence
 
-* `FMMAS.tex`, Sections III–V (``, ``,
-  ``, ``, ``, Remark 4.1, ``,
-  ``, lines 574–1205).
+* `FMMAS.tex`, Sections III–V (Lemma 3.1, Lemma 4.1, Remark 4.1, and Theorem 5.1, lines 574–1205).
 -/
 
 public section

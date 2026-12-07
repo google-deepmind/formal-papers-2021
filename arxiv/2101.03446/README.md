@@ -1,8 +1,10 @@
-# The Shifted ODE Method for Underdamped Langevin MCMC (`arXiv:2101.03446v1`)
+# The Shifted ODE Method for Underdamped Langevin MCMC (`arXiv:2101.03446v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 A Lean 4 formalization of the mathematical definitions, expansions, schemes, and convergence
 theorems of **James Foster, Terry Lyons, and Harald Oberhauser**, *"The shifted ODE method for
-underdamped Langevin MCMC"* (`arXiv:2101.03446v1`), formalized under standard Lean axioms
+underdamped Langevin MCMC"* (`arXiv:2101.03446v2`), formalized under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
@@ -10,7 +12,7 @@ underdamped Langevin MCMC"* (`arXiv:2101.03446v1`), formalized under standard Le
 - **Title**: *The shifted ODE method for underdamped Langevin MCMC*
 - **Author(s)**: James Foster, Terry Lyons, Harald Oberhauser
 - **Copyright**: Copyright © 2021 James Foster, Terry Lyons, Harald Oberhauser (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.03446 (`arXiv:2101.03446v1`); arXiv math.NA (2021)
+- **Source**: https://arxiv.org/abs/2101.03446 (`arXiv:2101.03446v2`); arXiv math.NA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -43,7 +45,7 @@ followed by the terminal velocity kick $+12\sigma K_n$ (`shiftedStepMap`, `shift
 
 Across 35 submodules exported by `Papers/arxiv-2101.03446.lean` (within
 `namespace Papers.arxiv_2101_03446`), this formalization covers all mathematical sections and
-appendices of `arXiv:2101.03446v1`:
+appendices of `arXiv:2101.03446v2`:
 
 1. **Exact ULD, Stationary Gibbs Theory, & OU Integrals (Sections 2 & 4, Appendices C & E)**:
    - Global pathwise SDE existence/uniqueness (`uldFlow`), normalized Gibbs measures `posGibbs`,
@@ -88,7 +90,7 @@ appendices of `arXiv:2101.03446v1`:
      `wassersteinEDist_toReal_shiftedX_high_le`).
 
 Minor algebraic, typographical, and constant-transcription discrepancies identified during
-line-by-line verification against `arXiv:2101.03446v1` are documented with machine-checked
+line-by-line verification against `arXiv:2101.03446v2` are documented with machine-checked
 witnesses under [Formalization Notes](#formalization-notes) (`ErrataExpansions.lean` and
 `Errata.lean`).
 
@@ -135,7 +137,7 @@ witnesses under [Formalization Notes](#formalization-notes) (`ErrataExpansions.l
 
 ## Source-to-Lean Correspondence
 
-| Paper Reference (`arXiv:2101.03446v1`) | Lean 4 Declaration(s) (`Papers.arxiv_2101_03446`) |
+| Paper Reference (`arXiv:2101.03446v2`) | Lean 4 Declaration(s) (`Papers.arxiv_2101_03446`) |
 | :--- | :--- |
 | Section 1.2, Definition 1.1 (`def:shifted_ode`) & Section 2.4 | `shiftedOdeField`, `rescaledShiftedField`, `arcFlowFrom`, `shiftedStepMap`, `rescaledFlow_one_sub_eq_shiftedStepMap`, `shiftedApprox`, `shiftedX`, `shiftedV` |
 | Section 1.2, Definition 1.2 (`def:sort_method`) & Section 3.3 | `sortStep`, `sortChain`, `sortStep_eq_literal`, `sortHamiltonianStep`, `sortStep_zero_zero_eq_sortHamiltonianStep` |
@@ -159,7 +161,7 @@ witnesses under [Formalization Notes](#formalization-notes) (`ErrataExpansions.l
 ## Formalization Notes
 
 During line-by-line formalization of **James Foster, Terry Lyons, and Harald Oberhauser**, *"The
-shifted ODE method for underdamped Langevin MCMC"* (`arXiv:2101.03446v1`,
+shifted ODE method for underdamped Langevin MCMC"* (`arXiv:2101.03446v2`,
 `Shifted_ODE_Method_for_Underdamped_Langevin_MCMC.tex`), minor algebraic, typographical, indexing,
 and constant-transcription discrepancies were identified. None affect the asymptotic convergence rates
 $O(\sqrt{d}\,h^{3/2})$, $O(d\,h^{5/2})$, or $O(d^{3/2}\,h^3)$ of Theorem 3.7 (`thm:the_estimates`)

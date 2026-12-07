@@ -1,5 +1,7 @@
 # `arxiv-2102.06014`: Full Waveform Inversion Using Extended and Simultaneous Sources
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 (`v4.36.0`, `module` system, standard Lean axioms `[propext, Classical.choice, Quot.sound]`) formalization of:
 
 > Sagi Buchatsky and Eran Treister, *Full waveform inversion using extended and simultaneous sources*, arXiv:2102.06014v2 (`main.tex`).

@@ -1,5 +1,7 @@
 # Hadamard Products of Hypersurfaces (`arXiv:2109.09548v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Hadamard products of hypersurfaces* by Cristiano Bocci and Enrico Carlini
 (`arXiv:2109.09548v2`). Every theorem, proposition, lemma, remark, definition, and example in
 Sections 1–6 of the preprint is formalized under standard Lean axioms (`propext`,

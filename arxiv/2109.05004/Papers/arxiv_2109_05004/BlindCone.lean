@@ -66,19 +66,19 @@ time-averaged interaction concentration estimates on `EuclideanSpace ℝ (Fin n)
 ## Source correspondence
 
 * `main.tex` (`arXiv:2109.05004v1`):
-  - Section 2, Equation (2.3) `\label{bcone}`: `Papers.arxiv_2109_05004.blindCone`,
+  - Section 2, Equation (2.3): `Papers.arxiv_2109_05004.blindCone`,
     `Papers.arxiv_2109_05004.sin_sq_angle_ge_of_not_mem_blindCone`,
     `Papers.arxiv_2109_05004.hasDerivAt_inner_unit_add_smul`,
     `Papers.arxiv_2109_05004.ae_add_smul_ne_zero`.
-  - Section 2, Equation (2.5) `\label{3observers}`: `Papers.arxiv_2109_05004.morawetzObserver₁`,
+  - Section 2, Equation (2.5): `Papers.arxiv_2109_05004.morawetzObserver₁`,
     `Papers.arxiv_2109_05004.morawetzObserver₂`, `Papers.arxiv_2109_05004.morawetzObserver₃`,
     `Papers.arxiv_2109_05004.morawetzApexAngle`,
     `Papers.arxiv_2109_05004.ball_subset_inter_observer_balls`,
     `Papers.arxiv_2109_05004.blindCone_inter_three_observers_eq_empty`,
     `Papers.arxiv_2109_05004.one_le_sum_compl_blindCone_indicator`.
-  - Section 4, Definition 4.1 `\label{pbcone}`: `Papers.arxiv_2109_05004.puncturedBlindCone`,
+  - Section 4, Definition 4.1: `Papers.arxiv_2109_05004.puncturedBlindCone`,
     `Papers.arxiv_2109_05004.puncturedBlindCone_ne_univ`.
-  - Section 4, Definition 4.2 `\label{gamma}` and phase-space sets `M_R`, `N_R`:
+  - Section 4, Definition 4.2 and phase-space sets `M_R`, `N_R`:
     `Papers.arxiv_2109_05004.puncturedBlindConeBundle`,
     `Papers.arxiv_2109_05004.nearComplementSet`,
     `Papers.arxiv_2109_05004.farComplementSet`,
@@ -87,7 +87,7 @@ time-averaged interaction concentration estimates on `EuclideanSpace ℝ (Fin n)
     `Papers.arxiv_2109_05004.farComplementSet_angular_lower_bound`.
 -/
 
-@[expose] public section
+public section
 
 open MeasureTheory
 
@@ -100,7 +100,7 @@ section BlindCone
 /-- The blind cone with apex half-angle `c` at spatial position `x` relative to an observer at
 `x₀` moving with velocity `ξ₀`, consisting of all velocities `ξ` whose relative velocity `ξ - ξ₀`
 forms an unoriented angle outside `[c, π - c]` with the displacement `x - x₀`. -/
-noncomputable def blindCone {n : ℕ} (x₀ ξ₀ x : EuclideanSpace ℝ (Fin n)) (c : ℝ) :
+@[expose] noncomputable def blindCone {n : ℕ} (x₀ ξ₀ x : EuclideanSpace ℝ (Fin n)) (c : ℝ) :
     Set (EuclideanSpace ℝ (Fin n)) :=
   {ξ : EuclideanSpace ℝ (Fin n) |
     InnerProductGeometry.angle (x - x₀) (ξ - ξ₀) ∉ Set.Icc c (Real.pi - c)}
@@ -275,20 +275,23 @@ end BlindCone
 section ThreeObservers
 
 /-- First canonical Morawetz observer `R e₀` on the sphere of radius `R` in `ℝⁿ` (`n ≥ 2`). -/
+@[expose]
 noncomputable def morawetzObserver₁ {n : ℕ} (hn : 2 ≤ n) (R : ℝ) : EuclideanSpace ℝ (Fin n) :=
   R • EuclideanSpace.single ⟨0, by omega⟩ 1
 
 /-- Second canonical Morawetz observer `-R e₀` on the sphere of radius `R` in `ℝⁿ` (`n ≥ 2`). -/
+@[expose]
 noncomputable def morawetzObserver₂ {n : ℕ} (hn : 2 ≤ n) (R : ℝ) : EuclideanSpace ℝ (Fin n) :=
   (-R) • EuclideanSpace.single ⟨0, by omega⟩ 1
 
 /-- Third canonical Morawetz observer `R e₁` on the sphere of radius `R` in `ℝⁿ` (`n ≥ 2`). -/
+@[expose]
 noncomputable def morawetzObserver₃ {n : ℕ} (hn : 2 ≤ n) (R : ℝ) : EuclideanSpace ℝ (Fin n) :=
   R • EuclideanSpace.single ⟨1, by omega⟩ 1
 
 /-- Canonical small apex half-angle `1 / 20` ensuring disjointness of the three observer blind
 cones. -/
-noncomputable def morawetzApexAngle : ℝ := 1 / 20
+@[expose] noncomputable def morawetzApexAngle : ℝ := 1 / 20
 
 /-- Unfolding identity for `morawetzObserver₁`. -/
 theorem morawetzObserver₁_def {n : ℕ} (hn : 2 ≤ n) (R : ℝ) :
@@ -606,8 +609,8 @@ section PuncturedBlindCone
 /-- The punctured blind cone at spatial point `x` relative to an observer at `x₀` moving with
 velocity `ξ₀`, adjoining the open ball `B(ξ₀, v)` of nearby velocities to the blind cone of apex
 half-angle `c`. -/
-noncomputable def puncturedBlindCone {n : ℕ} (x₀ ξ₀ x : EuclideanSpace ℝ (Fin n)) (c v : ℝ) :
-    Set (EuclideanSpace ℝ (Fin n)) :=
+@[expose] noncomputable def puncturedBlindCone {n : ℕ} (x₀ ξ₀ x : EuclideanSpace ℝ (Fin n))
+    (c v : ℝ) : Set (EuclideanSpace ℝ (Fin n)) :=
   blindCone x₀ ξ₀ x c ∪ Metric.ball ξ₀ v
 
 /-- Unfolding identity for `puncturedBlindCone`. -/
@@ -634,7 +637,7 @@ theorem measurableSet_puncturedBlindCone {n : ℕ} (x₀ ξ₀ x : EuclideanSpac
 
 /-- The two-particle phase-space bundle `Γ(c, v)` of pairs `((x₀, ξ₀), (x, ξ))` in which `ξ` lies
 inside the punctured blind cone `K_{x₀, ξ₀}(x, c, v)`. -/
-noncomputable def puncturedBlindConeBundle {n : ℕ} (c v : ℝ) :
+@[expose] noncomputable def puncturedBlindConeBundle {n : ℕ} (c v : ℝ) :
     Set ((EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) ×
       (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n))) :=
   {q | q.2.2 ∈ puncturedBlindCone q.1.1 q.1.2 q.2.1 c v}
@@ -677,7 +680,7 @@ theorem measurableSet_puncturedBlindConeBundle {n : ℕ} (c v : ℝ) :
 
 /-- The near-complement set `M_R(c, v)` of two-particle phase-space configurations outside the
 punctured blind cone with spatial separation `‖x - x₀‖ ≤ R`. -/
-noncomputable def nearComplementSet {n : ℕ} (R c v : ℝ) :
+@[expose] noncomputable def nearComplementSet {n : ℕ} (R c v : ℝ) :
     Set ((EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) ×
       (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n))) :=
   {q | q.2.2 ∉ puncturedBlindCone q.1.1 q.1.2 q.2.1 c v ∧ ‖q.2.1 - q.1.1‖ ≤ R}
@@ -708,7 +711,7 @@ theorem measurableSet_nearComplementSet {n : ℕ} (R c v : ℝ) :
 
 /-- The far-complement set `N_R(c, v)` of two-particle phase-space configurations outside the
 punctured blind cone with spatial separation `R < ‖x - x₀‖`. -/
-noncomputable def farComplementSet {n : ℕ} (R c v : ℝ) :
+@[expose] noncomputable def farComplementSet {n : ℕ} (R c v : ℝ) :
     Set ((EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) ×
       (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n))) :=
   {q | q.2.2 ∉ puncturedBlindCone q.1.1 q.1.2 q.2.1 c v ∧ R < ‖q.2.1 - q.1.1‖}

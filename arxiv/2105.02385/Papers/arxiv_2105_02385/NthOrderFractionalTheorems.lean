@@ -30,26 +30,28 @@ joint non-vacuity witnesses for $n$-th order fractional Brownian motion (`arXiv:
 
 ## Main declarations
 
-* `Papers.arxiv_2105_02385.IsNthOrderFractionalBrownianMotion.scale`: `H`-self-similarity.
-* `Papers.arxiv_2105_02385.nfbm_structure_eq`: structure function `\eqref{n_fbm_eq_1}`.
+* `Papers.arxiv_2105_02385.nfbm_scale_cov`,
+  `Papers.arxiv_2105_02385.IsNthOrderFractionalBrownianMotion.scale`: `H`-self-similarity.
+* `Papers.arxiv_2105_02385.nfbm_structure_eq`: structure function Eq. (2.2).
 * `Papers.arxiv_2105_02385.nfbm_structure_asymp`: unit-step variance asymptotic `t^{2H - 2}`.
-* `Papers.arxiv_2105_02385.nfbm_sum_diag_incrCov_le`: dyadic sum bound `\eqref{fbm_eq_1}`.
+* `Papers.arxiv_2105_02385.nfbm_sum_diag_incrCov_le`: dyadic sum bound Eq. (3.15).
 * `Papers.arxiv_2105_02385.nfbm_thm_subcritical`, `nfbm_thm_supercritical`, `nfbm_thm`:
-  Theorem `\ref{nfbm_thm}` (`\eqref{nthm_thm_eq_1}`, `\eqref{nthm_thm_eq_2}`, exponent `γ = 1`).
-* `Papers.arxiv_2105_02385.thm_nfbm_ip`: Theorem `\ref{Thm_nfbm_ip}` (`L^p` convergence).
+  Theorem 2.2 (Eq. (2.3), Eq. (2.4), exponent `γ = 1`).
+* `Papers.arxiv_2105_02385.thm_nfbm_ip`: Theorem 2.5 (`L^p` convergence).
 * `Papers.arxiv_2105_02385.nthOrderFractional_exists_thm_and_ip`,
   `Papers.arxiv_2105_02385.nthOrderFractional_concrete_witness`: joint non-vacuity witnesses.
 
 ## Source correspondence
 
 `TriGladysehv_210504.tex` (`arXiv:2105.02385`):
-`\eqref{n_fbm_eq_1}` (`nfbm_structure_eq`), `\eqref{fbm_eq_1}` (`nfbm_sum_diag_incrCov_le`),
-Theorem `\ref{nfbm_thm}` (`nfbm_thm_subcritical`, `nfbm_thm_supercritical`, `nfbm_thm`), and
-Theorem `\ref{Thm_nfbm_ip}` (`thm_nfbm_ip`).
+Eq. (2.2) (`nfbm_structure_eq`), Eq. (3.15) (`nfbm_sum_diag_incrCov_le`),
+Theorem 2.2 (`nfbm_thm_subcritical`, `nfbm_thm_supercritical`, `nfbm_thm`), and
+Theorem 2.5 (`thm_nfbm_ip`).
 
 ## Formalization Notes
 
-None.
+None (all results hold under the Section 1 centered Gaussian and covariance definition without
+sample-path continuity).
 -/
 
 namespace Papers.arxiv_2105_02385
@@ -63,6 +65,19 @@ open scoped NNReal ENNReal
 
 section ScalingAndStructure
 
+/-- Rescaling a process with covariance `nfbmCov H m` by `0 < (T : ℝ)` and `(T : ℝ) ^ (-H)`
+preserves `nfbmCov H m` via `H`-self-similarity. -/
+theorem nfbm_scale_cov
+    {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
+    {H : ℝ} {m : ℕ} (hm : 1 ≤ m) (hH : (m : ℝ) - 1 < H)
+    {B : ℝ≥0 → Ω → ℝ} (hB_cov : ∀ s t : ℝ≥0, cov[B s, B t; P] = nfbmCov H m s t)
+    {T : ℝ≥0} (hT : 0 < (T : ℝ)) (s t : ℝ≥0) :
+    cov[fun ω ↦ (T : ℝ) ^ (-H) * B (T * s) ω,
+        fun ω ↦ (T : ℝ) ^ (-H) * B (T * t) ω; P] = nfbmCov H m s t := by
+  rw [covariance_const_mul_left, covariance_const_mul_right, hB_cov (T * s) (T * t),
+    nfbmCov_smul hm hH T s t, ← mul_assoc, ← mul_assoc, ← Real.rpow_add hT, ← Real.rpow_add hT,
+    show -H + -H + 2 * H = 0 by ring, Real.rpow_zero, one_mul]
+
 /-- Self-similar rescaling of an `m`-th order fractional Brownian motion: for `1 ≤ m`,
 `(m : ℝ) - 1 < H`, and `0 < (T : ℝ)`, `fun t ω ↦ (T : ℝ) ^ (-H) * B (T * t) ω` is again an
 `m`-th order fractional Brownian motion with Hurst parameter `H`. -/
@@ -72,23 +87,9 @@ theorem IsNthOrderFractionalBrownianMotion.scale
     {B : ℝ≥0 → Ω → ℝ} (hB : IsNthOrderFractionalBrownianMotion H m B P)
     {T : ℝ≥0} (hT : 0 < (T : ℝ)) :
     IsNthOrderFractionalBrownianMotion H m (fun t ω ↦ (T : ℝ) ^ (-H) * B (T * t) ω) P where
-  isGaussianProcess := ⟨fun I ↦ by
-    classical
-    let J : Finset ℝ≥0 := I.image (T * ·)
-    let L : (J → ℝ) →L[ℝ] (I → ℝ) :=
-      { toFun := fun x i ↦ (T : ℝ) ^ (-H) * x ⟨T * i.1, Finset.mem_image_of_mem _ i.2⟩
-        map_add' := fun x y ↦ by ext i; simp only [Pi.add_apply]; ring
-        map_smul' := fun a x ↦ by
-          ext i; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring
-        cont := continuous_pi fun i ↦ continuous_const.mul (continuous_apply _) }
-    have hcomp : (fun ω ↦ I.restrict (fun t ↦ (T : ℝ) ^ (-H) * B (T * t) ω)) =
-        L ∘ (fun ω ↦ J.restrict (B · ω)) := by ext ω i; simp [L, Finset.restrict_def]
-    rw [hcomp]; exact (hB.isGaussianProcess.hasGaussianLaw J).map L⟩
+  isGaussianProcess := isGaussianProcess_scale hB.isGaussianProcess ((T : ℝ) ^ (-H)) T
   integral_eval t := by rw [integral_const_mul, hB.integral_eval (T * t), mul_zero]
-  covariance_eval s t := by
-    rw [covariance_const_mul_left, covariance_const_mul_right, hB.covariance_eval (T * s) (T * t),
-      nfbmCov_smul hm hH T s t, ← mul_assoc, ← mul_assoc, ← Real.rpow_add hT, ← Real.rpow_add hT,
-      show -H + -H + 2 * H = 0 by ring, Real.rpow_zero, one_mul]
+  covariance_eval s t := nfbm_scale_cov hm hH hB.covariance_eval hT s t
   ae_continuous := by
     filter_upwards [hB.ae_continuous] with ω hω
     exact continuous_const.mul (hω.comp (continuous_const.mul continuous_id))
@@ -113,17 +114,19 @@ private lemma nnreal_pow_mul_rpow_sub {m j : ℕ} (hm : 1 ≤ m) {H : ℝ}
     · simp [hj0, Real.zero_rpow h2H]
   · rw [← Real.rpow_natCast (x : ℝ) j, ← Real.rpow_add hx_pos, add_sub_cancel]
 
-/-- Exact formula `\eqref{n_fbm_eq_1}` for the structure function
+/-- Exact formula Eq. (2.2) for the structure function
 `\psi_{B_{H,m}}(s, t) = \mathbb{E}[(B_{H,m}(t) - B_{H,m}(s))^2]`. -/
 theorem nfbm_structure_eq {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H : ℝ} {m : ℕ} (hm : 1 ≤ m) (hH : (m : ℝ) - 1 < H)
-    {B : ℝ≥0 → Ω → ℝ} (hB : IsNthOrderFractionalBrownianMotion H m B P) (s t : ℝ≥0) :
+    {B : ℝ≥0 → Ω → ℝ}
+    (hB_gp : IsGaussianProcess B P) (hB_mean : ∀ t : ℝ≥0, ∫ ω, B t ω ∂P = 0)
+    (hB_cov : ∀ s t : ℝ≥0, cov[B s, B t; P] = nfbmCov H m s t) (s t : ℝ≥0) :
     ∫ ω, (B t ω - B s ω) ^ 2 ∂P =
       (-1 : ℝ) ^ m * nfbmConst H *
         (∑ j ∈ Finset.range m, (-1 : ℝ) ^ j * Ring.choose (2 * H) j *
           ((t : ℝ) ^ j * (s : ℝ) ^ (2 * H - j) + (s : ℝ) ^ j * (t : ℝ) ^ (2 * H - j) -
             (t : ℝ) ^ (2 * H) - (s : ℝ) ^ (2 * H)) - |(t : ℝ) - (s : ℝ)| ^ (2 * H)) := by
-  rw [hB.integral_sub_sq s t]
+  rw [integral_sub_sq_of_cov hB_gp hB_mean hB_cov s t]
   have h2H : 2 * H ≠ 0 := (two_mul_pos_of_one_le hm hH).ne'
   set c : ℕ → ℝ := fun j ↦ (-1 : ℝ) ^ j * Ring.choose (2 * H) j
   have hdiag (x : ℝ≥0) : nfbmCov H m x x =
@@ -411,7 +414,9 @@ private lemma exists_nfbmCov_incr_bound {m : ℕ} (hm : 2 ≤ m) {H : ℝ}
 `t → ∞`: `\psi_{B_{H,m}}(t, t - 1) / t ^ (2 * H - 2) → C_{H - 1}^{m - 1} \binom{2H - 3}{m - 2}`. -/
 theorem nfbm_structure_asymp {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H : ℝ} {m : ℕ} (hm : 2 ≤ m) (hH0 : (m : ℝ) - 1 < H) (hH1 : H < m)
-    {B : ℝ≥0 → Ω → ℝ} (hB : IsNthOrderFractionalBrownianMotion H m B P) :
+    {B : ℝ≥0 → Ω → ℝ}
+    (hB_gp : IsGaussianProcess B P) (hB_mean : ∀ t : ℝ≥0, ∫ ω, B t ω ∂P = 0)
+    (hB_cov : ∀ s t : ℝ≥0, cov[B s, B t; P] = nfbmCov H m s t) :
     Tendsto (fun t : ℝ ↦
       (∫ ω, (B (Real.toNNReal t) ω - B (Real.toNNReal (t - 1)) ω) ^ 2 ∂P) / t ^ (2 * H - 2))
       atTop (𝓝 (nfbmConst (H - 1) * Ring.choose (2 * H - 3) (m - 2))) := by
@@ -433,9 +438,9 @@ theorem nfbm_structure_asymp {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measur
   have hpow_pos : 0 < t ^ (2 * H - 2) := Real.rpow_pos_of_pos ht_pos _
   have h_int_eq : ∫ ω, (B (Real.toNNReal t) ω - B (Real.toNNReal (t - 1)) ω) ^ 2 ∂P =
       ∫ u in (t - 1)..t, ∫ v in (t - 1)..t, G u v := by
-    rw [hB.integral_sub_sq (Real.toNNReal (t - 1)) (Real.toNNReal t), show m = m - 1 + 1 by omega,
-      nfbmCov_sub_sq_eq_integral hm' hH0s hH1s, Real.coe_toNNReal (t - 1) (by linarith),
-      Real.coe_toNNReal t ht_pos.le]
+    rw [integral_sub_sq_of_cov hB_gp hB_mean hB_cov (Real.toNNReal (t - 1)) (Real.toNNReal t),
+      show m = m - 1 + 1 by omega, nfbmCov_sub_sq_eq_integral hm' hH0s hH1s,
+      Real.coe_toNNReal (t - 1) (by linarith), Real.coe_toNNReal t ht_pos.le]
   have h_const_int : ∫ u in (t - 1)..t, ∫ v in (t - 1)..t, G t t = L * t ^ (2 * H - 2) := by
     simpa [intervalIntegral.integral_const, smul_eq_mul] using
       nfbmCov_sub_one_diag_eq hm hH0 ht_pos.le
@@ -500,13 +505,16 @@ end IntegralIncrementAndAsymptotic
 
 section MainTheorems
 
-/-- Uniform `O(2^{-n})` upper bound (`\eqref{fbm_eq_1}`) on the sum of diagonal dyadic increment
+/-- Uniform `O(2^{-n})` upper bound (Eq. (3.15)) on the sum of diagonal dyadic increment
 covariances of an `m`-th order fractional Brownian motion for `m ≥ 2`. -/
 theorem nfbm_sum_diag_incrCov_le {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H : ℝ} {m : ℕ} (hm : 2 ≤ m) (hH0 : (m : ℝ) - 1 < H) (hH1 : H < m)
-    {B : ℝ≥0 → Ω → ℝ} (hB : IsNthOrderFractionalBrownianMotion H m B P) (n : ℕ) :
+    {B : ℝ≥0 → Ω → ℝ}
+    (hB_gp : IsGaussianProcess B P) (hB_mean : ∀ t : ℝ≥0, ∫ ω, B t ω ∂P = 0)
+    (hB_cov : ∀ s t : ℝ≥0, cov[B s, B t; P] = nfbmCov H m s t) (n : ℕ) :
     ∑ k ∈ Finset.Icc (1 : ℕ) (2 ^ n), incrCov B P n n k k ≤
       (nfbmConst (H - 1) * Ring.choose (2 * H - 3) (m - 2)) * (2 : ℝ) ^ (-(n : ℝ)) := by
+  have hP := hB_gp.isProbabilityMeasure
   obtain ⟨hm', hH0', hH1', hH0s, hH1s⟩ := nfbm_sub_params hm hH0 hH1
   let C₀ := nfbmConst (H - 1) * Ring.choose (2 * H - 3) (m - 2)
   have hC₀ : 0 < C₀ := nfbmCov_sub_one_const_pos hm hH0 hH1
@@ -530,7 +538,7 @@ theorem nfbm_sum_diag_incrCov_le {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Me
       have hsq : ∫ ω, (B b ω - B a ω) * (B b ω - B a ω) ∂P = ∫ ω, (B b ω - B a ω) ^ 2 ∂P := by
         congr 1 with ω; ring
       change ∫ ω, (B b ω - B a ω) * (B b ω - B a ω) ∂P = _
-      rw [hsq, hB.integral_sub_sq a b]
+      rw [hsq, integral_sub_sq_of_cov hB_gp hB_mean hB_cov a b]
       conv_lhs => rw [show m = m - 1 + 1 by omega]
       exact nfbmCov_sub_sq_eq_integral hm' hH0s hH1s a b
     have hdiag (w : ℝ) (hw : w ∈ Icc (a : ℝ) (b : ℝ)) :
@@ -568,20 +576,22 @@ private lemma weightedQuadraticVar_eq_scale {Ω : Type*} (B : ℝ≥0 → Ω →
 
 private lemma nfbm_thm_subcritical_one {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H : ℝ} {m : ℕ} (hm : 2 ≤ m) (hH0 : (m : ℝ) - 1 < H) (hH1 : H < m)
-    {B : ℝ≥0 → Ω → ℝ} (hB : IsNthOrderFractionalBrownianMotion H m B P) {α : ℝ} (hα : α < 1) :
+    {B : ℝ≥0 → Ω → ℝ}
+    (hB_gp : IsGaussianProcess B P) (hB_mean : ∀ t : ℝ≥0, ∫ ω, B t ω ∂P = 0)
+    (hB_cov : ∀ s t : ℝ≥0, cov[B s, B t; P] = nfbmCov H m s t) {α : ℝ} (hα : α < 1) :
     ∀ᵐ ω ∂P, Tendsto (fun n : ℕ ↦ weightedQuadraticVar B 1 α n ω) atTop (𝓝 0) := by
-  have hP := hB.isProbabilityMeasure
+  have hP := hB_gp.isProbabilityMeasure
   let C₀ := nfbmConst (H - 1) * Ring.choose (2 * H - 3) (m - 2)
   have hr_lt : (2 : ℝ) ^ (α - 1) < 1 :=
     Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by linarith)
   have hr_pos : 0 < (2 : ℝ) ^ (α - 1) := by positivity
   have hMean : Tendsto (fun n ↦ ∫ ω, weightedQuadraticVar B 1 α n ω ∂P) atTop (𝓝 0) := by
     have hbd (n : ℕ) : ∫ ω, weightedQuadraticVar B 1 α n ω ∂P ≤ C₀ * ((2 : ℝ) ^ (α - 1)) ^ n := by
-      rw [integral_weightedQuadraticVar_one hB.isGaussianProcess α n]
+      rw [integral_weightedQuadraticVar_one hB_gp α n]
       have hpow : (2 : ℝ) ^ (α * (n : ℝ)) * (2 : ℝ) ^ (-(n : ℝ)) = ((2 : ℝ) ^ (α - 1)) ^ n := by
         rw [← Real.rpow_add (by norm_num), ← Real.rpow_natCast ((2 : ℝ) ^ (α - 1)) n,
           ← Real.rpow_mul (by norm_num)]; congr 1; ring
-      exact (mul_le_mul_of_nonneg_left (nfbm_sum_diag_incrCov_le hm hH0 hH1 hB n)
+      exact (mul_le_mul_of_nonneg_left (nfbm_sum_diag_incrCov_le hm hH0 hH1 hB_gp hB_mean hB_cov n)
         (by positivity)).trans_eq (by rw [← hpow]; ring)
     exact squeeze_zero (fun n ↦ integral_nonneg fun ω ↦ weightedQuadraticVar_nonneg B 1 α n ω) hbd
       (by simpa [mul_zero] using
@@ -589,15 +599,15 @@ private lemma nfbm_thm_subcritical_one {Ω : Type*} {mΩ : MeasurableSpace Ω} {
   have hVar : Summable (fun n ↦ Var[weightedQuadraticVar B 1 α n; P]) := by
     have hbd (n : ℕ) :
         Var[weightedQuadraticVar B 1 α n; P] ≤ 2 * C₀ ^ 2 * (((2 : ℝ) ^ (α - 1)) ^ 2) ^ n := by
-      rw [variance_weightedQuadraticVar_one hB.isGaussianProcess hB.integral_eval α n]
+      rw [variance_weightedQuadraticVar_one hB_gp hB_mean α n]
       have hsum_sq : ∑ j ∈ Finset.Icc (1 : ℕ) (2 ^ n), ∑ k ∈ Finset.Icc (1 : ℕ) (2 ^ n),
           incrCov B P n n j k ^ 2 ≤
           (∑ k ∈ Finset.Icc (1 : ℕ) (2 ^ n), incrCov B P n n k k) ^ 2 := by
         rw [sq, Finset.sum_mul_sum]
         exact Finset.sum_le_sum fun j _ ↦ Finset.sum_le_sum fun k _ ↦
-          incrCov_sq_le hB.memLp_two_eval n n j k
+          incrCov_sq_le (fun t ↦ (hB_gp.hasGaussianLaw_eval t).memLp_two) n n j k
       have hsq_le := pow_le_pow_left₀ (Finset.sum_nonneg fun k _ ↦ incrCov_self_nonneg B P n k)
-        (nfbm_sum_diag_incrCov_le hm hH0 hH1 hB n) 2
+        (nfbm_sum_diag_incrCov_le hm hH0 hH1 hB_gp hB_mean hB_cov n) 2
       have hpow : (2 : ℝ) ^ (2 * α * (n : ℝ)) * ((2 : ℝ) ^ (-(n : ℝ))) ^ 2 =
           (((2 : ℝ) ^ (α - 1)) ^ 2) ^ n := by
         rw [sq ((2 : ℝ) ^ (-(n : ℝ))), ← Real.rpow_add (by norm_num), ← Real.rpow_add (by norm_num),
@@ -609,64 +619,85 @@ private lemma nfbm_thm_subcritical_one {Ω : Type*} {mΩ : MeasurableSpace Ω} {
       ((summable_geometric_of_lt_one (sq_nonneg _)
         (by simpa using pow_lt_one₀ hr_pos.le hr_lt two_ne_zero)).mul_left (2 * C₀ ^ 2))
   exact tendsto_zero_ae_of_tendsto_integral_of_summable_variance
-    (fun n ↦ memLp_weightedQuadraticVar hB.isGaussianProcess 1 α n) hMean hVar
+    (fun n ↦ memLp_weightedQuadraticVar hB_gp 1 α n) hMean hVar
 
-/-- Subcritical part `\eqref{nthm_thm_eq_1}` of Theorem `\ref{nfbm_thm}`: for `m ≥ 2`,
+/-- Subcritical part (Eq. (2.3)) of Theorem 2.2: for `m ≥ 2`,
 `H ∈ (m - 1, m)`, `T > 0`, and `α < 1`, the weighted quadratic variation of `B_{H,m}` on `[0, T]`
 converges `P`-almost surely to `0`. -/
 theorem nfbm_thm_subcritical {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H : ℝ} {m : ℕ} (hm : 2 ≤ m) (hH0 : (m : ℝ) - 1 < H) (hH1 : H < m)
-    {B : ℝ≥0 → Ω → ℝ} (hB : IsNthOrderFractionalBrownianMotion H m B P)
+    {B : ℝ≥0 → Ω → ℝ}
+    (hB_gp : IsGaussianProcess B P) (hB_mean : ∀ t : ℝ≥0, ∫ ω, B t ω ∂P = 0)
+    (hB_cov : ∀ s t : ℝ≥0, cov[B s, B t; P] = nfbmCov H m s t)
     {T : ℝ≥0} (hT : 0 < (T : ℝ)) :
     ∀ α : ℝ, α < 1 →
       ∀ᵐ ω ∂P, Tendsto (fun n : ℕ ↦ weightedQuadraticVar B T α n ω) atTop (𝓝 0) := by
   intro α hα
+  have hm1 : 1 ≤ m := by omega
   filter_upwards [nfbm_thm_subcritical_one hm hH0 hH1
-    (IsNthOrderFractionalBrownianMotion.scale (by omega) hH0 hB hT) hα] with ω hω
+    (isGaussianProcess_scale hB_gp ((T : ℝ) ^ (-H)) T)
+    (fun t ↦ by rw [integral_const_mul, hB_mean (T * t), mul_zero])
+    (nfbm_scale_cov hm1 hH0 hB_cov hT) hα] with ω hω
   simp_rw [weightedQuadraticVar_eq_scale B hT H α _ ω]
   simpa [mul_zero] using hω.const_mul ((T : ℝ) ^ (2 * H))
 
-/-- Supercritical part `\eqref{nthm_thm_eq_2}` of Theorem `\ref{nfbm_thm}`: for `m ≥ 3`,
+/-- Supercritical part (Eq. (2.4)) of Theorem 2.2: for `m ≥ 3`,
 `H ∈ (m - 1, m)`, `T > 0`, and `α > 1`, the weighted quadratic variation of `B_{H,m}` on `[0, T]`
 diverges `P`-almost surely to `+∞`. -/
 theorem nfbm_thm_supercritical {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H : ℝ} {m : ℕ} (hm : 3 ≤ m) (hH0 : (m : ℝ) - 1 < H) (hH1 : H < m)
-    {B : ℝ≥0 → Ω → ℝ} (hB : IsNthOrderFractionalBrownianMotion H m B P)
+    {B : ℝ≥0 → Ω → ℝ}
+    (hB_gp : IsGaussianProcess B P) (hB_mean : ∀ t : ℝ≥0, ∫ ω, B t ω ∂P = 0)
+    (hB_cov : ∀ s t : ℝ≥0, cov[B s, B t; P] = nfbmCov H m s t)
     {T : ℝ≥0} (hT : 0 < (T : ℝ)) :
     ∀ α : ℝ, 1 < α →
       ∀ᵐ ω ∂P, Tendsto (fun n : ℕ ↦ weightedQuadraticVar B T α n ω) atTop atTop := by
   intro α hα; have hm1 : 1 ≤ m := by omega
   let B_scaled : ℝ≥0 → Ω → ℝ := fun t ω ↦ (T : ℝ) ^ (-H) * B (T * t) ω
-  have hB_scaled := IsNthOrderFractionalBrownianMotion.scale hm1 hH0 hB hT
-  have hVar1 : 0 < Var[B_scaled 1; P] := by
-    rw [← covariance_self (hB_scaled.aemeasurable 1), hB_scaled.covariance_eval 1 1]
+  have hB_scaled_gp := isGaussianProcess_scale hB_gp ((T : ℝ) ^ (-H)) T
+  have hB_scaled_mean : ∀ t : ℝ≥0, ∫ ω, ((T : ℝ) ^ (-H) * B (T * t) ω) ∂P = 0 :=
+    fun t ↦ by rw [integral_const_mul, hB_mean (T * t), mul_zero]
+  have hB_scaled_cov := nfbm_scale_cov hm1 hH0 hB_cov hT
+  obtain ⟨Ω', _, _, P', hP', B', hB', _, _⟩ :=
+    exists_contDiff_isNthOrderFractionalBrownianMotion m hm1 hH0 hH1
+  have hVar1 : 0 < Var[B' 1; P'] := by
+    rw [← covariance_self (hB'.aemeasurable 1), hB'.covariance_eval 1 1]
     exact nfbmCov_self_pos hm1 hH0 hH1 zero_lt_one
-  have hNonconst : ∀ᵐ ω ∂P,
-      ¬ (∀ s ∈ Icc (0 : ℝ≥0) 1, ∀ t ∈ Icc (0 : ℝ≥0) 1, B_scaled s ω = B_scaled t ω) := by
-    filter_upwards [hB_scaled.eval_zero_ae_eq_zero hm1 hH0,
+  have hNonconst : ∀ᵐ ω ∂P',
+      ¬ (∀ s ∈ Icc (0 : ℝ≥0) 1, ∀ t ∈ Icc (0 : ℝ≥0) 1, B' s ω = B' t ω) := by
+    filter_upwards [hB'.eval_zero_ae_eq_zero hm1 hH0,
       ae_ne_zero_of_hasGaussianLaw_of_variance_pos
-        (hB_scaled.isGaussianProcess.hasGaussianLaw_eval 1) hVar1] with ω h0 h1 hconst
+        (hB'.isGaussianProcess.hasGaussianLaw_eval 1) hVar1] with ω h0 h1 hconst
     exact h1 (h0 ▸ (hconst 0 ⟨le_rfl, zero_le_one⟩ 1 ⟨zero_le_one, le_rfl⟩).symm)
-  filter_upwards [tendsto_atTop_ae_of_contDiffOn_Ioi_two hB_scaled.ae_continuous
-    (hB_scaled.ae_contDiffOn_Ioi_two hm hH0 hH1) hNonconst hα] with ω hω
+  have hB'_div := tendsto_atTop_ae_of_contDiffOn_Ioi_two hB'.ae_continuous
+    (hB'.ae_contDiffOn_Ioi_two hm hH0 hH1) hNonconst hα
+  have hdiv := tendsto_atTop_ae_weightedQuadraticVar_of_cov_eq
+    hB_scaled_gp hB_scaled_mean hB_scaled_cov
+    hB'.isGaussianProcess hB'.integral_eval hB'.covariance_eval hB'_div
+  filter_upwards [hdiv] with ω hω
   simp_rw [weightedQuadraticVar_eq_scale B hT H α _ ω]
   exact hω.const_mul_atTop (Real.rpow_pos_of_pos hT _)
 
-/-- **Theorem `\ref{nfbm_thm}`**: for `m ≥ 3`, `H ∈ (m - 1, m)`, and `T > 0`, every `m`-th order
-fractional Brownian motion `B` under `P` has critical exponent `γ = 1` on `[0, T]`. -/
+/-- **Theorem 2.2**: for `m ≥ 3`, `H ∈ (m - 1, m)`, and `T > 0`, every centered Gaussian process
+`B` under `P` with covariance `nfbmCov H m` has critical exponent `γ = 1` on `[0, T]`. -/
 theorem nfbm_thm {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H : ℝ} {m : ℕ} (hm : 3 ≤ m) (hH0 : (m : ℝ) - 1 < H) (hH1 : H < m)
-    {B : ℝ≥0 → Ω → ℝ} (hB : IsNthOrderFractionalBrownianMotion H m B P)
+    {B : ℝ≥0 → Ω → ℝ}
+    (hB_gp : IsGaussianProcess B P) (hB_mean : ∀ t : ℝ≥0, ∫ ω, B t ω ∂P = 0)
+    (hB_cov : ∀ s t : ℝ≥0, cov[B s, B t; P] = nfbmCov H m s t)
     {T : ℝ≥0} (hT : 0 < (T : ℝ)) : HasCriticalExponentOn B P T 1 := by
   rw [hasCriticalExponentOn_iff]
-  exact ⟨nfbm_thm_subcritical (by omega) hH0 hH1 hB hT, nfbm_thm_supercritical hm hH0 hH1 hB hT⟩
+  exact ⟨nfbm_thm_subcritical (by omega) hH0 hH1 hB_gp hB_mean hB_cov hT,
+    nfbm_thm_supercritical hm hH0 hH1 hB_gp hB_mean hB_cov hT⟩
 
-/-- **Theorem `\ref{Thm_nfbm_ip}`**: for `m ≥ 2`, `H ∈ (m - 1, m)`, and `T > 0`, the critical
+/-- **Theorem 2.5**: for `m ≥ 2`, `H ∈ (m - 1, m)`, and `T > 0`, the critical
 (`α = 1`) weighted quadratic variation of `B_{H,m}` on `[0, T]` converges in `L^p(P)` for every
 `p ∈ (1, ∞)` to a non-constant random variable `Y` with `0 < Var[Y; P]`. -/
 theorem thm_nfbm_ip {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H : ℝ} {m : ℕ} (hm : 2 ≤ m) (hH0 : (m : ℝ) - 1 < H) (hH1 : H < m)
-    {B : ℝ≥0 → Ω → ℝ} (hB : IsNthOrderFractionalBrownianMotion H m B P)
+    {B : ℝ≥0 → Ω → ℝ}
+    (hB_gp : IsGaussianProcess B P) (hB_mean : ∀ t : ℝ≥0, ∫ ω, B t ω ∂P = 0)
+    (hB_cov : ∀ s t : ℝ≥0, cov[B s, B t; P] = nfbmCov H m s t)
     {T : ℝ≥0} (hT : 0 < (T : ℝ)) :
     ∃ Y : Ω → ℝ, AEMeasurable Y P ∧ 0 < Var[Y; P] ∧ (∀ c : ℝ, ¬ (Y =ᵐ[P] fun _ ↦ c)) ∧
       ∀ p : ℝ, 1 < p → MemLp Y (ENNReal.ofReal p) P ∧
@@ -674,23 +705,26 @@ theorem thm_nfbm_ip {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
           atTop (𝓝 0) := by
   have hm1 : 1 ≤ m := by omega
   let B_scaled : ℝ≥0 → Ω → ℝ := fun t ω ↦ (T : ℝ) ^ (-H) * B (T * t) ω
-  have hB_scaled := IsNthOrderFractionalBrownianMotion.scale hm1 hH0 hB hT
+  have hB_scaled_gp := isGaussianProcess_scale hB_gp ((T : ℝ) ^ (-H)) T
+  have hB_scaled_mean : ∀ t : ℝ≥0, ∫ ω, ((T : ℝ) ^ (-H) * B (T * t) ω) ∂P = 0 :=
+    fun t ↦ by rw [integral_const_mul, hB_mean (T * t), mul_zero]
+  have hB_scaled_cov := nfbm_scale_cov hm1 hH0 hB_cov hT
   let M : ℝ := nfbmConst (H - 1) * Ring.choose (2 * H - 3) (m - 2)
   have hBdd : ∃ M' : ℝ, ∀ n : ℕ,
       (2 : ℝ) ^ (n : ℝ) * ∑ k ∈ Finset.Icc (1 : ℕ) (2 ^ n), incrCov B_scaled P n n k k ≤ M' :=
-    ⟨M, fun n ↦ (mul_le_mul_of_nonneg_left (nfbm_sum_diag_incrCov_le hm hH0 hH1 hB_scaled n)
+    ⟨M, fun n ↦ (mul_le_mul_of_nonneg_left
+      (nfbm_sum_diag_incrCov_le hm hH0 hH1 hB_scaled_gp hB_scaled_mean hB_scaled_cov n)
       (by positivity)).trans_eq (by rw [mul_left_comm, ← Real.rpow_add (by norm_num),
         add_neg_cancel, Real.rpow_zero, mul_one])⟩
   have hPos : 0 < incrCov B_scaled P 0 0 1 1 := by
     rw [incrCov_apply]; simp only [pow_zero, div_one, Nat.sub_self, Nat.cast_zero, Nat.cast_one]
     have hsq : ∫ ω, (B_scaled 1 ω - B_scaled 0 ω) * (B_scaled 1 ω - B_scaled 0 ω) ∂P =
         ∫ ω, (B_scaled 1 ω - B_scaled 0 ω) ^ 2 ∂P := by congr 1 with ω; ring
-    rw [hsq, hB_scaled.integral_sub_sq 0 1]
+    rw [hsq, integral_sub_sq_of_cov hB_scaled_gp hB_scaled_mean hB_scaled_cov 0 1]
     simp only [nfbmCov_zero_left hm1 hH0, add_zero, mul_zero, sub_zero]
     exact nfbmCov_self_pos hm1 hH0 hH1 zero_lt_one
   obtain ⟨Y₀, hY₀_ae, hY₀_var, hY₀_nc, hY₀_lp⟩ :=
-    prop_lp_convergence_of_var_zero_one_pos hB_scaled.isGaussianProcess hB_scaled.integral_eval
-      hBdd hPos
+    prop_lp_convergence_of_var_zero_one_pos hB_scaled_gp hB_scaled_mean hBdd hPos
   let c : ℝ := (T : ℝ) ^ (2 * H); have hc_pos : 0 < c := Real.rpow_pos_of_pos hT _
   refine ⟨fun ω ↦ c * Y₀ ω, hY₀_ae.const_mul c, ?_, ?_, fun p hp ↦ ?_⟩
   · rw [variance_const_mul]; exact mul_pos (sq_pos_of_pos hc_pos) hY₀_var
@@ -734,8 +768,9 @@ theorem nthOrderFractional_exists_thm_and_ip
     rw [← covariance_self (hB.aemeasurable T), hB.covariance_eval T T]
     exact nfbmCov_self_pos hm1 hH0 hH1 (NNReal.coe_pos.mp hT)
   exact ⟨Ω, hNontriv, mΩ, P, hP, B, hB, hB_cont, hB_cd, hVar,
-    nfbm_thm_subcritical hm2 hH0 hH1 hB hT, nfbm_thm hm hH0 hH1 hB hT,
-    thm_nfbm_ip hm2 hH0 hH1 hB hT⟩
+    nfbm_thm_subcritical hm2 hH0 hH1 hB.isGaussianProcess hB.integral_eval hB.covariance_eval hT,
+    nfbm_thm hm hH0 hH1 hB.isGaussianProcess hB.integral_eval hB.covariance_eval hT,
+    thm_nfbm_ip hm2 hH0 hH1 hB.isGaussianProcess hB.integral_eval hB.covariance_eval hT⟩
 
 /-- Unconditional concrete intended-domain witness instantiating both the `m = 2` regime
 (`H = 3 / 2`, `T = 1`) and the `m = 3` regime (`H = 5 / 2`, `T = 1`). -/
@@ -765,8 +800,10 @@ theorem nthOrderFractional_concrete_witness :
       rw [← covariance_self (hB.aemeasurable 1), hB.covariance_eval 1 1]
       exact nfbmCov_self_pos (by omega) (by norm_num) (by norm_num) zero_lt_one
     exact ⟨Ω, hNontriv, mΩ, P, hP, B, hB, hVar,
-      nfbm_thm_subcritical le_rfl (by norm_num) (by norm_num) hB (T := 1) (by norm_num),
-      thm_nfbm_ip le_rfl (by norm_num) (by norm_num) hB (T := 1) (by norm_num)⟩
+      nfbm_thm_subcritical le_rfl (by norm_num) (by norm_num)
+        hB.isGaussianProcess hB.integral_eval hB.covariance_eval (T := 1) (by norm_num),
+      thm_nfbm_ip le_rfl (by norm_num) (by norm_num)
+        hB.isGaussianProcess hB.integral_eval hB.covariance_eval (T := 1) (by norm_num)⟩
   · obtain ⟨Ω, hNontriv, mΩ, P, hP, B, hB, _, _, hVar, _, hCrit, hIp⟩ :=
       nthOrderFractional_exists_thm_and_ip 3 le_rfl (H := 5 / 2) (by norm_num) (by norm_num)
         (T := 1) (by norm_num)

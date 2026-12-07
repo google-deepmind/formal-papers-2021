@@ -22,7 +22,7 @@ import Mathlib.Tactic
 This module formalizes Algorithm 2 (*Distributed `ProcessLowerStars` on a 2D Digital Image*,
 `stubbornly.tex`, lines 835–887) of Douglas Lenseth and Boris
 Goldfarb, *"Merging discrete Morse vector fields: a case of stubborn geometric parallelization"*,
-`arXiv:2111.09295v1`, under standard Lean axioms. Counterexamples to the two typographical slips
+`arXiv:2111.09295v2`, under standard Lean axioms. Counterexamples to the two typographical slips
 in the unedited Loop 3 and Loop 4 pseudocode are proved in
 `Papers.arxiv-2111.09295.DistributedGridErrata`.
 

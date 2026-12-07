@@ -29,7 +29,7 @@ import Mathlib.Order.Interval.Finset.Nat
 
 This module formalizes sparse teacher forcing, observation-model inversion, predictability-time
 calibration, and exact gradient truncation from Section 4.1 and Appendix A.7 of Mikhaeil,
-Monfared, and Durstewitz (`arXiv:2110.07238v1`):
+Monfared, and Durstewitz (`arXiv:2110.07238v3`):
 
 - **Observation-model inversion (Eq. (15))**: normal-equation pseudo-inverse
   `normalEquationInverse B = (Bᵀ * B)⁻¹ * Bᵀ`, positive definiteness and invertibility of

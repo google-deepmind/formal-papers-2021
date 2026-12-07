@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tobias Ekholm, Piotr Kucharski, Pietro
-   Longhi, "Knot homologies and generalized quiver partition functions", arXiv:2108.12645 (v1),
+   Longhi, "Knot homologies and generalized quiver partition functions", arXiv:2108.12645 (v2),
    https://arxiv.org/abs/2108.12645. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -50,7 +50,7 @@ matrices, and their unrefined and refined partition functions.
 
 Formalizes Section 2.2 (`eq:Efimov`) and Section 3.5 (Definition 3.5 / `def:genpartfunction`,
 `eq:generalized-quiver-P`, `eq:generalized-quiver-P-refined`, Remarks 3.7–3.9 /
-`rmk:correction`, Remark 3.11, and Conjecture 3.6) of `arXiv:2108.12645v1`.
+`rmk:correction`, Remark 3.11, and Conjecture 3.6) of `arXiv:2108.12645v2`.
 
 ## Formalization Notes
 

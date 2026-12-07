@@ -1,21 +1,23 @@
-# Robust Explanations for Private Support Vector Machines (`arXiv:2102.03785v1`)
+# Robust Explanations for Private Support Vector Machines (`arXiv:2102.03785v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the mathematical definitions, constructions, propositions, algorithms,
 and proofs in *"Robust Explanations for Private Support Vector Machines"* by Rami Mochaourab,
-Sugandh Sinha, Stanley Greenstein, and Panagiotis Papapetrou (`arXiv:2102.03785v1`).
+Sugandh Sinha, Stanley Greenstein, and Panagiotis Papapetrou (`arXiv:2102.03785v2`).
 
 ## Formalization Notes
 
 The notes below record mathematical discrepancies and explicit boundary/regularity guards
 identified in the compiled LaTeX source `paper.tex` of Rami Mochaourab, Sugandh Sinha, Stanley
 Greenstein, and Panagiotis Papapetrou, *"Robust Explanations for Private Support Vector Machines"*
-(`arXiv:2102.03785v1`), together with the public standard-Lean-axioms counterexamples in
+(`arXiv:2102.03785v2`), together with the public standard-Lean-axioms counterexamples in
 `Papers/arxiv_2102_03785/Counterexamples.lean` and the adjusted formulations formalized in
 `Papers/arxiv_2102_03785/Counterfactual.lean` and `Papers/arxiv_2102_03785/Bisection.lean`.
 
 ### 1. Coordinatewise i.i.d. Laplace (Eq. (9)) vs. Multivariate Laplace (Eq. (13))
 
-- **Location**: Section 3.1, Eq. (13) (`paper.tex:240-244`, `arXiv:2102.03785v1`).
+- **Location**: Section 3.1, Eq. (13) (`paper.tex:240-244`, `arXiv:2102.03785v2`).
 - **Source statement**: Starting from $\boldsymbol{\xi} = \tilde{\boldsymbol{w}} - \boldsymbol{\mu}$
   where $\mu_i \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Lap}(0, \lambda)$ (Eq. (9)), the text
   asserts that $\boldsymbol{\xi} \sim \mathrm{mvLap}(\tilde{\boldsymbol{w}}, 2\lambda^2 \boldsymbol{I})$
@@ -48,7 +50,7 @@ Greenstein, and Panagiotis Papapetrou, *"Robust Explanations for Private Support
 ### 2. Spurious $\sqrt{2}$ Factor and $p = 1$ Endpoint in Proposition 1 (Eqs. (16)–(19))
 
 - **Location**: Section 3.1, Proposition 1, Eqs. (15)–(16) (`paper.tex:250-264`), and downstream
-  Eqs. (17)–(19) (`paper.tex:274-290`, `arXiv:2102.03785v1`).
+  Eqs. (17)–(19) (`paper.tex:274-290`, `arXiv:2102.03785v2`).
 - **Source statement**: For $\boldsymbol{\xi} \sim \mathrm{mvLap}(\tilde{\boldsymbol{w}},
   2\lambda^2 \boldsymbol{I})$ and $p \in [1/2, 1]$, Proposition 1 claims that the chance-constrained
   problem (15) with constraint $\Pr[y' f_\phi(\boldsymbol{x}, \boldsymbol{\xi}) \le 0] \ge p$ is
@@ -108,7 +110,7 @@ Greenstein, and Panagiotis Papapetrou, *"Robust Explanations for Private Support
 ### 3. Decision-Boundary Tie-Breaking in Eq. (12b) (Section 3)
 
 - **Location**: Section 3 remark following Definition 1 (`paper.tex:233`, Eq. (12b),
-  `arXiv:2102.03785v1`).
+  `arXiv:2102.03785v2`).
 - **Source statement**: The remark states that for binary classification, the counterfactual
   constraint $y' f_\phi(\boldsymbol{x}, \boldsymbol{w}) \le 0$ (Eq. (12b)) is equivalent to
   $h_\phi(\boldsymbol{x}, \boldsymbol{w}) \ne y'$.
@@ -126,7 +128,7 @@ Greenstein, and Panagiotis Papapetrou, *"Robust Explanations for Private Support
 ### 4. Regularity and Feasibility Guards for Algorithm 1 (Section 3.1)
 
 - **Location**: Section 3.1, Eqs. (18)–(19) and Algorithm 1 (`paper.tex:281-315`,
-  `arXiv:2102.03785v1`).
+  `arXiv:2102.03785v2`).
 - **Note**: To apply the Intermediate Value Theorem and maintain the strict sign-bracketing
   invariant of bisection, `Bisection.lean` makes explicit the regularity and boundary assumptions
   that are implicit in the text:
@@ -148,14 +150,14 @@ Greenstein, and Panagiotis Papapetrou, *"Robust Explanations for Private Support
 - **Title**: *Robust Explanations for Private Support Vector Machines*
 - **Author(s)**: Rami Mochaourab, Sugandh Sinha, Stanley Greenstein, Panagiotis Papapetrou
 - **Copyright**: Copyright © 2021 Rami Mochaourab, Sugandh Sinha, Stanley Greenstein, Panagiotis Papapetrou (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.03785 (`arXiv:2102.03785v1`); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2102.03785 (`arXiv:2102.03785v2`); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-All mathematical statements in Sections 2 and 3 of `arXiv:2102.03785v1` are formalized and
+All mathematical statements in Sections 2 and 3 of `arXiv:2102.03785v2` are formalized and
 proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside
 `namespace Papers.arxiv_2102_03785`, built on canonical `Mathlib`, `TauCeti`, and `PaperLib`
 carriers (`Optimization.hingeLoss`, `Optimization.svmScore`, `Optimization.svmPrimalObj`,
@@ -163,7 +165,7 @@ carriers (`Optimization.hingeLoss`, `Optimization.svmScore`, `Optimization.svmPr
 `ProbabilityTheory.multivariateAsymmetricLaplaceMeasure`, `ProbabilityTheory.IsEllipticallySymmetric`,
 and `ProperCone.secondOrderCone`).
 
-Two minor source discrepancies in `paper.tex` (`arXiv:2102.03785v1`) are documented in
+Two minor source discrepancies in `paper.tex` (`arXiv:2102.03785v2`) are documented in
 `## Formalization Notes` with public counterexamples in
 `Papers/arxiv_2102_03785/Counterexamples.lean` and adjusted formulations proved in
 `Counterfactual.lean` and `Bisection.lean`:
@@ -190,7 +192,7 @@ on the line segment between the instance and the selected prototype) are formali
 
 ## Section-to-Module Mapping
 
-| Source Section / Item (`arXiv:2102.03785v1`) | Lean Module | Main Declarations |
+| Source Section / Item (`arXiv:2102.03785v2`) | Lean Module | Main Declarations |
 |:--- |:--- |:--- |
 | Section 2.1: Dataset and SVM Classification (Eq. (1)–(6)) | `Papers/arxiv_2102_03785/Preliminaries.lean` | `IsBinaryLabel`, `hingePart`, `svmScore`, `svmPrimalObj`, `IsPrimalOptimal`, `convexOn_svmPrimalObj`, `half_norm_sub_sq_le_svmPrimalObj_sub`, `existsUnique_isPrimalOptimal`, `svmSign`, `svmClassify`, `svmDualObj`, `svmDualKernelObj`, `IsDualFeasible`, `IsDualOptimal`, `continuous_svmDualObj`, `exists_isDualOptimal`, `svmWeightsOfDual`, `norm_sq_svmWeightsOfDual`, `svmDualObj_le_svmPrimalObj`, `svmDualObj_eq_svmPrimalObj_of_isDualOptimal`, `isPrimalOptimal_svmWeightsOfDual_of_isDualOptimal`, `eq_svmWeightsOfDual_of_isPrimalOptimal_of_isDualOptimal` |
 | Section 2.2: Privacy-Preserving Mechanism for SVM (Eq. (7)–(11)) | `Papers/arxiv_2102_03785/Preliminaries.lean` | `SvmDataset`, `IsSvmDifferentiallyPrivate`, `isSvmDifferentiallyPrivate_iff`, `privateSvmMechanism`, `l1_le_sqrt_mul_l2`, `norm_sub_le_of_isPrimalOptimal_adjacent`, `isSvmDifferentiallyPrivate_privateSvm`, `IsUsefulMechanism`, `abs_svmScore_sub_le_of_coord_bound`, `sSup_image_abs_svmScore_sub_le_iff`, `isUsefulMechanism_laplaceEuclideanMeasure` |

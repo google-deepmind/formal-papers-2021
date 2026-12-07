@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hussein A. Ammar, Raviraj Adve, Shahram
    Shahbazpanahi, Gary Boudreau, "Optimizing RRH Placement Under a Noise-Limited Point-to-Point
-   Wireless Backhaul", arXiv:2102.02970 (v1), https://arxiv.org/abs/2102.02970. Original paper
+   Wireless Backhaul", arXiv:2102.02970 (v2), https://arxiv.org/abs/2102.02970. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ chain-rule partial derivatives and Lebesgue-integral stationarity equivalences f
 distance-constrained Lagrangian `distLagrangian` (`Section IV.B`, eqs. 25–27), the concrete
 counterexample showing that the printed copy-paste substitution in $A_4$ (`eq. 22`) differs from
 the chain-rule coefficient, automatic $\mathbb{R}^2$ integrability of the $A_1$-weighted traffic
-integrands, and joint non-vacuity witnesses for Ammar et al. (`arXiv:2102.02970v1`).
+integrands, and joint non-vacuity witnesses for Ammar et al. (`arXiv:2102.02970v2`).
 
 ## Main declarations
 

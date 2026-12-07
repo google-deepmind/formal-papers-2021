@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Hüseyin Talha Şenyaşa and Gökhan Torun, "Golden states in resource theory of superposition",
-arXiv:2111.05690 (v1), https://arxiv.org/abs/2111.05690, Phys. Rev. A 105, 042410 (2022),
+arXiv:2111.05690 (v2), https://arxiv.org/abs/2111.05690, Phys. Rev. A 105, 042410 (2022),
 DOI: 10.1103/PhysRevA.105.042410. Original paper copyright (c) 2021 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -39,7 +39,7 @@ $l_1$-norm, relative entropy, and constant-trace evaluations.
 ## Source correspondence
 
 Formalizes Section IV.C (``, ``, and lines 597–672) of
-`arXiv:2111.05690v1`, and provides the general equiangular-phase sufficiency theorem used across
+`arXiv:2111.05690v2`, and provides the general equiangular-phase sufficiency theorem used across
 Sections IV.A and IV.B.
 
 ## Formalization Notes

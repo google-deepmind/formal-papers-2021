@@ -18,7 +18,7 @@ import Mathlib.Analysis.Normed.Field.Instances
 # Formalization Notes Counterexamples
 
 Compiling counterexamples on genuine canonical carriers for mathematical discrepancies identified in
-*Proportional-Integral Projected Gradient Method for Conic Optimization* (`arXiv:2108.10260v1`).
+*Proportional-Integral Projected Gradient Method for Conic Optimization* (`arXiv:2108.10260v2`).
 
 ## Main declarations
 
@@ -46,7 +46,7 @@ Compiling counterexamples on genuine canonical carriers for mathematical discrep
 
 ## Formalization Notes
 
-All declarations in this file document and disprove specific statements from `arXiv:2108.10260v1`.
+All declarations in this file document and disprove specific statements from `arXiv:2108.10260v2`.
 -/
 
 @[expose] public section

@@ -50,7 +50,7 @@ for commuting subspaces of endomorphisms of a 2-dimensional space, under standar
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_06797
 
@@ -66,7 +66,7 @@ variable (F : Type u) (V : Type v) [Field F] [AddCommGroup V] [Module F V]
 
 /-- Fitting null component `⨅ f ∈ S, ⨆ k, ker (f ^ k)` for a family `S` of linear endomorphisms.
 -/
-def fittingNull (S : Set (Module.End F V)) : Submodule F V :=
+@[expose] def fittingNull (S : Set (Module.End F V)) : Submodule F V :=
   ⨅ f ∈ S, ⨆ k : ℕ, LinearMap.ker (f ^ k)
 
 end FittingNullDef
@@ -338,7 +338,7 @@ end
 
 /-- The Engel subalgebra `E_L(A) = {x ∈ L | ∀ a ∈ A, ∃ k, (R_a ^ k) x = 0}` relative to an
 abelian subalgebra `A : Subalgebra F L`. -/
-def engelSubalgebra (F : Type u) (L : Type v) [Field F] [RightLeibnizRing L]
+@[expose] def engelSubalgebra (F : Type u) (L : Type v) [Field F] [RightLeibnizRing L]
     [RightLeibnizAlgebra F L] (A : Subalgebra F L) : Subalgebra F L where
   toSubmodule := fittingNull F L {RightLeibnizAlgebra.rightMul F L a | (a) (_ha : a ∈ A)}
   lie_mem' := by

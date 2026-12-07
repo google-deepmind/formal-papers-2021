@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph W. Iverson, Emily J. King, Dustin G.
-   Mixon, "A note on tight projective 2-designs", arXiv:2101.11756 (v1),
+   Mixon, "A note on tight projective 2-designs", arXiv:2101.11756 (v2),
    https://arxiv.org/abs/2101.11756. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.Tactic
 # Complex Projective Designs, Symmetric Projections, and Entanglement Breaking Rank
 
 Core definitions and foundational API for Sections 1 and 2 of Iverson–King–Mixon,
-*A note on tight projective $2$-designs* (`arXiv:2101.11756v1`).
+*A note on tight projective $2$-designs* (`arXiv:2101.11756v2`).
 
 ## Main declarations
 
@@ -54,7 +54,7 @@ Core definitions and foundational API for Sections 1 and 2 of Iverson–King–M
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2101.11756v1`):
+- `main.tex` (`arXiv:2101.11756v2`):
   - Section 1 (`L60-L102`): $\mathrm{Hom}_d(t)$, $\Pi_d^{(t)}$, projective $t$-design,
     equiangularity, tight projective $2$-design.
   - Section 2 (`L139-L194`, `L239`): entanglement breaking maps, Equation (1),

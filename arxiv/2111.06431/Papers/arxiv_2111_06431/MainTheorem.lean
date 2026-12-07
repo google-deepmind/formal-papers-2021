@@ -13,14 +13,14 @@ module
 public import Papers.arxiv_2111_06431.BeamOperator
 public import Papers.arxiv_2111_06431.BeamSemigroup
 public import Papers.arxiv_2111_06431.DecayRateOptimization
-public import Papers.arxiv_2111_06431.ResolventEstimates
-public import Papers.arxiv_2111_06431.ImaginaryResolvent
 public import PaperLib.Analysis.Semigroups.NonUniformStability
-public import PaperLib.Analysis.Semigroups.BorichevTomilov
 public import TauCeti.Analysis.Semigroups.GrowthBound
 
 import Papers.arxiv_2111_06431.BeamRegularity
 import Papers.arxiv_2111_06431.ContradictionEstimates
+import Papers.arxiv_2111_06431.ImaginaryResolvent
+import Papers.arxiv_2111_06431.ResolventEstimates
+import PaperLib.Analysis.Semigroups.BorichevTomilov
 
 /-!
 # Main Polynomial Stability Theorem, Borichev–Tomilov Bridge, and Source-Note Witnesses

@@ -16,12 +16,12 @@ public import PaperLib.NumberTheory.EulerProduct.MeisselMertens
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
 
 /-!
-# Cross-Product Steinhaus Integral Bounds for Proposition 3.5
+# Cross-Product Steinhaus Integral Bounds for Proposition 3.6
 
 This module establishes the good-prime cross-product integral bound `integral_good_C_S_le`,
 four-way Cauchy–Schwarz helper `integral_four_mul_le`, and fourth-moment cross-prime integral
-bound `integral_E_cross_four_le` used in Proposition 3.5 of Peng Gao's paper *Sharp lower bounds
-for moments of $\zeta'(\rho)$* (`arXiv:2106.03057v1`, Section 3.4).
+bound `integral_E_cross_four_le` used in Proposition 3.6 of Peng Gao's paper *Sharp lower bounds
+for moments of $\zeta'(\rho)$* (`arXiv:2106.03057v1`, Subsection 3.10).
 -/
 
 public section

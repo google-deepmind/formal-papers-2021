@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Willem H. Haemers, "Hoffman's ratio bound",
-   arXiv:2102.05529 (v1), https://arxiv.org/abs/2102.05529. Public domain dedication under CC0 1.0
+   arXiv:2102.05529 (v2), https://arxiv.org/abs/2102.05529. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Positivity
 # Hoffman's Ratio Bound: Strongly Regular Graphs, Delsarte Bounds, and Chromatic Number
 
 This module formalizes the first half of Section 3 (*History*) of Willem H. Haemers's survey
-*Hoffman's ratio bound* (`arXiv:2102.05529v1`), covering strongly regular graph spectra (including
+*Hoffman's ratio bound* (`arXiv:2102.05529v2`), covering strongly regular graph spectra (including
 general regular complement spectra and degenerate `μ = 0` / complete cases), the 2-class symmetric
 association scheme `(1, A_G, A_{Gᶜ})`, Delsarte's clique bound, the SRG eigenvalue identity and
 LP clique–coclique derivation, and Hoffman's chromatic number lower bound. Lovász's sandwich,

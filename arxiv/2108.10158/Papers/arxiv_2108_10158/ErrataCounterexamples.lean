@@ -22,19 +22,19 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 This module provides compiling Lean 4 counterexamples on genuine carriers for the four
 formula discrepancies recorded in `README.md#formalization-notes`:
 
-1. `erratum1_polytopes_power_counterexample`: in eq. `\eqref{polytopes}` (Section 1), writing
+1. `erratum1_polytopes_power_counterexample`: in Eq. (1) (`main.tex:191–196`, Section 1), writing
    `(E(-2l, n) * J) ^ d` instead of `E(-2l, n) * J ^ d` fails for `d = 2, n = 1, l = 1 / 4`.
 2. `erratum2a_discreteG_phase_counterexample`, `erratum2b_discreteG_tan_scale_counterexample`, and
    `erratum2c_dirDerivG_phase_counterexample`: in Sections 1, 2, and 4, telescoping `E_δ(1, n)`
    yields a left phase `E_δ(N, n) = (-1)^n I` on `\mathcal{G}_N` and `D^d \mathcal{G}_N`,
-   shifting the inverse DFT phase in Propositions `\ref{multinomial}` and `\ref{APexpression}`
-   to `E_δ(2l - N, n)`, while matching `I + (1/N) L_N` requires `N * tan(u_l / N)`.
-3. `erratum3_inverse_dft_normalization_counterexample`: in eq. `\eqref{AQ-FN}` and Propositions
-   `\ref{multinomial}` and `\ref{APexpression}`, discrete Fourier orthogonality gives factor
-   `N ^ (d - 1)` rather than `N ^ d` (`N = 2, d = 1, l = 0`).
-4. `erratum4_discrete_beta_zero_index_counterexample`: in Theorem `\ref{Beta2}` (Section 1),
-   omitting the positivity hypothesis `1 ≤ l_N` (present in Lemma `\ref{LBeta-1}`) allows
-   `l_N = 0`, where `discreteBetaPMF N 0 1 0 = 0 ≠ 2 = p_β(0; 1, 2)`.
+   shifting the inverse DFT phase in Propositions 2 and 1 to `E_δ(2l - N, n)`, while matching
+   `I + (1/N) L_N` requires `N * tan(u_l / N)`.
+3. `erratum3_inverse_dft_normalization_counterexample`: in Eq. (15) and Propositions 2 and 1,
+   discrete Fourier orthogonality gives factor `N ^ (d - 1)` rather than `N ^ d`
+   (`N = 2, d = 1, l = 0`).
+4. `erratum4_discrete_beta_zero_index_counterexample`: in Theorem 2 (`main.tex:253–258`, Section 1),
+   omitting the positivity hypothesis `1 ≤ l_N` (present in Lemma 1) allows `l_N = 0`, where
+   `discreteBetaPMF N 0 1 0 = 0 ≠ 2 = p_β(0; 1, 2)`.
 -/
 
 public section
@@ -73,8 +73,8 @@ private lemma univ_fin2_sort : (Finset.univ : Finset (Fin 2)).sort (· ≥ ·) =
     Finset.pairwise_sort _ _
   exact hperm.eq_of_pairwise' hsorted (by decide)
 
-/-- Erratum 1 (`\eqref{polytopes}`): `(E(-2l, n) * J)^2 = -1 ≠ E(-2l, n) * J^2` at `l = 1/4, n = 1`.
--/
+/-- Erratum 1 (`Eq. (1)`, `main.tex:191–196`): `(E(-2l, n) * J)^2 = -1 ≠ E(-2l, n) * J^2` at
+`l = 1/4, n = 1`. -/
 theorem erratum1_polytopes_power_counterexample :
     (E (-2 * (1 / 4 : ℝ)) (1 : ℝ) * J) ^ 2 ≠ E (-2 * (1 / 4 : ℝ)) (1 : ℝ) * J ^ 2 := by
   have hlhs : (E (-2 * (1 / 4 : ℝ)) (1 : ℝ) * J) ^ 2 = -1 := by
@@ -176,7 +176,7 @@ theorem erratum2b_discreteG_tan_scale_counterexample :
   simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, hJ01] at h01
   norm_num at h01
 
-/-- Erratum 2c (Propositions `\ref{multinomial}` and `\ref{APexpression}`): because
+/-- Erratum 2c (Propositions 2 and 1): because
     `D^d \mathcal{G}_N` carries the left phase `E_δ(N, n) = (-1)^n I`, using the unshifted inverse
     DFT kernel `E_δ(2l, n)` at `N = 2, d = 1, l = 0, u = ![1, 0]` gives `0 ≠ 1 = AP 2 0 1`. -/
 theorem erratum2c_dirDerivG_phase_counterexample :
@@ -233,7 +233,7 @@ theorem erratum2c_dirDerivG_phase_counterexample :
   rw [h0, h1, hE0, hE1, one_mul, neg_one_mul, add_neg_cancel, Matrix.zero_apply]
   exact zero_ne_one
 
-/-- Erratum 3 (Propositions `\ref{multinomial}` and `\ref{APexpression}`): with the paper's `N ^ d`
+/-- Erratum 3 (Propositions 2 and 1): with the paper's `N ^ d`
     normalization instead of `N ^ (d - 1)`, `N = 2, d = 1, l = 0` gives `2 ≠ 1 = AP 2 0 1`. -/
 theorem erratum3_inverse_dft_normalization_counterexample :
     ((2 : ℂ) ^ (1 : ℕ) •
@@ -280,7 +280,7 @@ theorem erratum3_inverse_dft_normalization_counterexample :
   have hmult : Nat.multinomial (Finset.univ : Finset (Fin 2)) ![1, 0] = 1 := by decide
   simp [p, hmult, Fin.prod_univ_two]
 
-/-- Erratum 4 (Theorem `\ref{Beta2}`): for any `1 ≤ N`, the grid index `l_N = 0` lies in
+/-- Erratum 4 (Theorem 2, `main.tex:253–258`): for any `1 ≤ N`, the grid index `l_N = 0` lies in
     `{0, …, N - 1}` (satisfying `l_N < N` without `1 ≤ l_N`), and for `a = 0, b = 1, λ = 0` we have
     `discreteBetaPMF N 0 1 0 = 0 ≠ 2 = p_β(0; 1, 2)`. -/
 theorem erratum4_discrete_beta_zero_index_counterexample {N : ℕ} (hN : 1 ≤ N) :

@@ -37,12 +37,12 @@ corollaries (`exists_closure_nowhereDense_image_domRestrict`,
 
 ## Source correspondence
 
-- Specification file: `main.tex` (`arXiv:2109.07214v1`), Section 2
+- Specification file: `main.tex` (`arXiv:2109.07214v2`), Section 2
   (Lemma 2.2 and Corollary 2.3).
 
 ## Formalization Notes
 
-- Lemma 2.2 and Corollary 2.3 in `arXiv:2109.07214v1` omit the finite-factor guard
+- Lemma 2.2 and Corollary 2.3 in `arXiv:2109.07214v2` omit the finite-factor guard
   `Cardinal.aleph0 < tau ∨ ∀ a ∈ C, Finite (F a)` (respectively `∀ a, Finite (F a)`); see
   `Papers.arxiv_2109_07214.CounterexamplesAleph0` and `README.md#formalization-notes`.
 -/

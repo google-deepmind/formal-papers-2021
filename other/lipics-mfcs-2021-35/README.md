@@ -1,5 +1,7 @@
 # A Recursion-Theoretic Characterization of the Probabilistic Class PP
 
+> This formalization is of the published version of the paper (DOI `10.4230/LIPIcs.MFCS.2021.35`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of **A Recursion-Theoretic Characterization of the Probabilistic Class PP** by Ugo Dal Lago, Reinhard Kahle, and Isabel Oitavem (LIPIcs MFCS 2021, Article 35, DOI: https://doi.org/10.4230/LIPIcs.MFCS.2021.35).
 
 All definitions, remarks, lemmas, propositions, and theorems of the paper—including the foundational characterizations `ST_P = FPTIME` (Bellantoni–Cook) and `ST_FPSPACE = FPSPACE` (Oitavem), the explicit `c * |z| + t_G + 1` probabilistic machine clock bound of Lemma 9, and the main theorem `PP = ℬ(ST_PP)`—are formalized unconditionally under standard Lean axioms.

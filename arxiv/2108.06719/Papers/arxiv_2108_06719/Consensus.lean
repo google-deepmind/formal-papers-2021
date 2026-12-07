@@ -21,7 +21,7 @@ import TauCeti.Analysis.Matrix.EuclideanLin
 /-!
 # Perturbed Consensus, H-Matrix Decomposition, and Algebraic Riccati Design
 
-Formalizes Section IV (``, lines 815–1001) and the Section V finite-horizon
+Formalizes Section IV (Perturbed Consensus, lines 815–1001) and the Section V finite-horizon
 perturbed-consensus estimates (lines 1096–1133, 1202–1211) of Zhiyong Chen, *Synchronization of
 Frequency Modulated Multi-Agent Systems*, `arXiv:2108.06719v1`, under standard Lean axioms.
 
@@ -40,15 +40,15 @@ Frequency Modulated Multi-Agent Systems*, `arXiv:2108.06719v1`, under standard L
 * `consensus_finite_horizon_bound`: finite-horizon $[0, T]$ bounds on $\|\zeta(t)\|^2$,
   $\|\zeta(t)\|$, and $\|\chi_i(t)\|$ reused in Section V.
 * `perturbed_consensus_limsup_le`, `perturbed_consensus_gain`, `exists_perturbed_consensus_gain`:
-  Lemma 4.1 (``) and synchronization under $\phi(t) \to 0$.
+  Lemma 4.1 and synchronization under $\phi(t) \to 0$.
 * `exists_pos_eigenvalue_lower_bound_laplacianH`, `isHurwitzStable_consensusMatrix_of_riccati`:
   Remark 4.1 algebraic Riccati consensus gain synthesis.
 
 ## Source correspondence
 
-* `FMMAS.tex`: `\eqref{eq:T}`–`\eqref{eq:H}` (lines 847–874),
-  `\eqref{M}`, `\eqref{dsigma}`–`\eqref{zeta}`, `\eqref{gammazeta}`, lines 965–974, Lemma 4.1
-  (``, lines 878–974), Remark 4.1 (lines 976–986), lines 1096–1133, 1202–1211.
+* `FMMAS.tex`: Eq. (35)–(36) (lines 847–874),
+  Eq. (38), Eq. (40)–(44), Eq. (49), lines 965–974, Lemma 4.1
+  (lines 878–974), Remark 4.1 (lines 976–986), lines 1096–1133, 1202–1211.
 
 ## Formalization notes
 

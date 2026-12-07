@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -17,30 +17,30 @@ import Mathlib.Tactic
 /-!
 # Triangulated Polygons, Frieze Patterns, Bipartite Graphs, and Frieze Indices
 
-Formalization of Remark `` (`fib.tex:1296–1320`) and Remark ``
-with ``--`` (`fib.tex:1418–1451`) of Section 5 of Shai Haran,
-*Meditations on the Farey Fractal* (`arXiv:2105.14537v1`).
+Formalization of Remark 5.5 (`fib.tex:1296–1320`) and Remark 5.11
+with (5.12)--(5.13) (`fib.tex:1418–1451`) of Section 5 of Shai Haran,
+*Meditations on the Farey Fractal* (`arXiv:2105.14537v2`).
 
 ## Main declarations
 
-- ``: `IdealSet.triangulatedPolygon`,
+- Remark 5.5: `IdealSet.triangulatedPolygon`,
   `IdealSet.volume_real_triangulatedPolygon`, `IdealSet.friezePattern`,
   `IdealSet.mem_maxSet_iff_friezePattern_eq_one`, `IdealSet.eq_of_friezePattern_eq`,
   `IdealSet.vertexFinset`, `IdealSet.bipartiteEdges`,
   `IdealSet.card_bipartiteEdges_filter_fst_eq_friezePattern`,
   `IdealSet.card_bipartiteEdges_filter_snd_eq_three`, `IdealSet.sum_friezePattern`.
-- ``: `IdealSet.friezeNegIndex`, `IdealSet.friezePosIndex`,
+- Remark 5.11: `IdealSet.friezeNegIndex`, `IdealSet.friezePosIndex`,
   `IdealSet.vertex_pred_eq_negFinElem`, `IdealSet.vertex_succ_eq_posFinElem`,
   `IdealSet.mem_maxSet_iff_friezeIndex_eq_zero`, `IdealSet.mem_Phi_iff_friezeIndex_pos`,
   `IdealSet.friezePattern_eq_add_friezeIndices`.
-- ``--``: `IdealSet.exists_negFin_chain`, `IdealSet.exists_posFin_chain`.
+- Equations (5.12)--(5.13): `IdealSet.exists_negFin_chain`, `IdealSet.exists_posFin_chain`.
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_14537
 
@@ -153,7 +153,8 @@ private lemma volume_eq_of_subset_null_sdiff {A B : Set (ℝ × ℝ)} (hsub : A 
     (MeasureTheory.measure_mono hsub)
 
 /-- The triangulated polygon $\Delta(c) = \bigcup_{v \in c} \Delta_v \subseteq \mathbb{R}^2$
-associated to a $\lideal$-set $c \in \mathcal{C}$ (``). -/
+associated to a $\lideal$-set $c \in \mathcal{C}$ (Remark 5.5). -/
+@[expose]
 noncomputable def triangulatedPolygon (c : IdealSet) : Set (ℝ × ℝ) := ⋃ v ∈ c.carrier, v.triangle
 
 lemma triangulatedPolygon_def (c : IdealSet) :
@@ -165,7 +166,7 @@ lemma triangulatedPolygon_def (c : IdealSet) :
 @[simp, grind =] lemma triangulatedPolygon_empty : empty.triangulatedPolygon = ∅ := by ext p; simp
 
 /-- The Lebesgue area of the triangulated polygon $\Delta(c)$ equals $\frac{1}{2} \# c$
-(``). -/
+(Remark 5.5). -/
 theorem volume_real_triangulatedPolygon (c : IdealSet) :
     MeasureTheory.volume.real c.triangulatedPolygon = (c.card : ℝ) / 2 := by
   let I : Set (ℝ × ℝ) := ⋃ v ∈ c.carrier, interior v.triangle
@@ -253,8 +254,8 @@ lemma mem_negFin_iff_upperVertex_eq {v w : PosRatPair} :
       v.isFareyEdge_lower_upper.mediant_lt
 
 /-- The frieze pattern entry $f(c)_j = \# \{v \in c \mid c_j \in \Delta_v\}$ associated to
-$c \in \mathcal{C}_m$ and boundary index $j \in \mathrm{Fin}(m + 1)$ (``). -/
-noncomputable def friezePattern (c : IdealSet) (j : Fin (c.m + 1)) : ℕ := by
+$c \in \mathcal{C}_m$ and boundary index $j \in \mathrm{Fin}(m + 1)$ (Remark 5.5). -/
+@[expose] noncomputable def friezePattern (c : IdealSet) (j : Fin (c.m + 1)) : ℕ := by
   classical
   exact (c.carrier.filter fun v ↦ (c.vertex j).toRealProd ∈ v.triangle).card
 
@@ -309,7 +310,7 @@ private lemma treeLE_posFinAt_of_le (v : PosRatPair) {a b : ℕ} (hab : a ≤ b)
     exact PosRatPair.treeLE_trans ih ((PosRatPair.treeLE_def _ _).mpr
       ⟨1, PosRatPair.mother_lowerChild _⟩)
 
-/-- Maximal-leaf characterization via the frieze pattern (``): for
+/-- Maximal-leaf characterization via the frieze pattern (Remark 5.5): for
 $c_j = v \in c$, $v \in c^{\max} \iff f(c)_j = 1$. -/
 theorem mem_maxSet_iff_friezePattern_eq_one (c : IdealSet) {j : Fin (c.m + 1)}
     {v : PosRatPair} (hv : v ∈ c) (hj : c.vertex j = (v : FareyVertex)) :
@@ -467,7 +468,7 @@ private lemma eraseMax_friezePattern_eq {c : IdealSet} {v : PosRatPair} (hv : v 
     simp only [mt hmem_tri.mpr htri, ↓reduceIte, add_zero]
     rw [hfilt, Finset.erase_eq_of_notMem hnot]
 
-/-- Uniqueness of $\lideal$-sets from their frieze pattern (``): two ideals
+/-- Uniqueness of $\lideal$-sets from their frieze pattern (Remark 5.5): two ideals
 $c_1, c_2 \in \mathcal{C}_m$ with the same frieze pattern $f(c_1) = f(c_2)$ are equal. -/
 theorem eq_of_friezePattern_eq {c₁ c₂ : IdealSet} (hm : c₁.m = c₂.m)
     (hf : ∀ j : Fin (c₁.m + 1),
@@ -535,8 +536,8 @@ theorem eq_of_friezePattern_eq {c₁ c₂ : IdealSet} (hm : c₁.m = c₂.m)
       simpa [a', b', mem_eraseMax, hw, show w ≠ v₂ from hv_eq ▸ hw] using hmem'
 
 /-- Boundary vertex finset $c \amalg \{\underline{0}, \underline{\infty}\} \subseteq \mathcal{G}_0$
-of a $\lideal$-set (``). -/
-def vertexFinset (c : IdealSet) : Finset FareyVertex :=
+of a $\lideal$-set (Remark 5.5). -/
+@[expose] def vertexFinset (c : IdealSet) : Finset FareyVertex :=
   insert FareyVertex.zero (insert FareyVertex.infty (c.carrier.image PosRatPair.toVertex))
 
 lemma vertexFinset_def (c : IdealSet) : c.vertexFinset =
@@ -562,8 +563,8 @@ lemma card_vertexFinset (c : IdealSet) : c.vertexFinset.card = c.m + 1 := by
     Finset.card_fin]
 
 /-- Bipartite graph edge finset $\mathbb{B}(c) = \{(v', v) \in (c \amalg \{\underline{0},
-\underline{\infty}\}) \times c \mid v' \in \Delta_v\}$ (``). -/
-noncomputable def bipartiteEdges (c : IdealSet) : Finset (FareyVertex × PosRatPair) := by
+\underline{\infty}\}) \times c \mid v' \in \Delta_v\}$ (Remark 5.5). -/
+@[expose] noncomputable def bipartiteEdges (c : IdealSet) : Finset (FareyVertex × PosRatPair) := by
   classical
   exact (c.vertexFinset ×ˢ c.carrier).filter fun e ↦ e.1.toRealProd ∈ e.2.triangle
 
@@ -572,7 +573,7 @@ noncomputable def bipartiteEdges (c : IdealSet) : Finset (FareyVertex × PosRatP
   classical
   simp only [bipartiteEdges, Finset.mem_filter, Finset.mem_product, mem_carrier, and_assoc]
 
-/-- Fiber degree of $\pi_0$ at $c_j$ (``): $\# \pi_0^{-1}(c_j) = f(c)_j$ for
+/-- Fiber degree of $\pi_0$ at $c_j$ (Remark 5.5): $\# \pi_0^{-1}(c_j) = f(c)_j$ for
 every $j \in \mathrm{Fin}(m + 1)$. -/
 theorem card_bipartiteEdges_filter_fst_eq_friezePattern (c : IdealSet) (j : Fin (c.m + 1)) :
     (c.bipartiteEdges.filter fun e ↦ e.1 = c.vertex j).card = c.friezePattern j := by
@@ -605,7 +606,7 @@ private lemma upperVertex_mem_vertexFinset (c : IdealSet) {v : PosRatPair} (hv :
     rw [hu, FareyVertex.treeLT_def, FareyVertex.coe_treeLE_coe] at hlt
     exact Or.inr (Or.inr ⟨u, c.closed_tree hv hlt.1, hu.symm⟩)
 
-/-- Fiber degree of $\pi_1$ at $v \in c$ (``): $\# \pi_1^{-1}(v) = 3$ for
+/-- Fiber degree of $\pi_1$ at $v \in c$ (Remark 5.5): $\# \pi_1^{-1}(v) = 3$ for
 every $v \in c$. -/
 theorem card_bipartiteEdges_filter_snd_eq_three (c : IdealSet) {v : PosRatPair} (hv : v ∈ c) :
     (c.bipartiteEdges.filter fun e ↦ e.2 = v).card = 3 := by
@@ -627,7 +628,7 @@ theorem card_bipartiteEdges_filter_snd_eq_three (c : IdealSet) {v : PosRatPair} 
   rw [hfilt, Finset.card_insert_of_notMem (by simp [hlt1.ne, (hlt1.trans hlt2).ne]),
     Finset.card_insert_of_notMem (by simp [hlt2.ne]), Finset.card_singleton]
 
-/-- Total frieze sum (``): $\sum_{j=0}^m f(c)_j = 3 \# c$. -/
+/-- Total frieze sum (Remark 5.5): $\sum_{j=0}^m f(c)_j = 3 \# c$. -/
 theorem sum_friezePattern (c : IdealSet) :
     ∑ j : Fin (c.m + 1), c.friezePattern j = 3 * c.card := by
   have h1 : ∑ j : Fin (c.m + 1), c.friezePattern j = c.bipartiteEdges.card := by
@@ -645,8 +646,8 @@ theorem sum_friezePattern (c : IdealSet) :
 /-! ### Part 3: Frieze Indices and Fin Chains -/
 
 /-- Negative frieze index $n(c)_i^- = \# (c \cap f_{c_i}^-)$ for interior vertices $c_i \in c$
-and $0$ at the boundary endpoints (``). -/
-noncomputable def friezeNegIndex (c : IdealSet) (i : Fin (c.m + 1)) : ℕ := by
+and $0$ at the boundary endpoints (Remark 5.11). -/
+@[expose] noncomputable def friezeNegIndex (c : IdealSet) (i : Fin (c.m + 1)) : ℕ := by
   classical
   exact if h : 0 < (c.vertex i).x ∧ 0 < (c.vertex i).y then
     let v : PosRatPair := ⟨(c.vertex i).x, (c.vertex i).y, h.1, h.2, (c.vertex i).coprime⟩
@@ -654,8 +655,8 @@ noncomputable def friezeNegIndex (c : IdealSet) (i : Fin (c.m + 1)) : ℕ := by
   else 0
 
 /-- Positive frieze index $n(c)_i^+ = \# (c \cap f_{c_i}^+)$ for interior vertices $c_i \in c$
-and $0$ at the boundary endpoints (``). -/
-noncomputable def friezePosIndex (c : IdealSet) (i : Fin (c.m + 1)) : ℕ := by
+and $0$ at the boundary endpoints (Remark 5.11). -/
+@[expose] noncomputable def friezePosIndex (c : IdealSet) (i : Fin (c.m + 1)) : ℕ := by
   classical
   exact if h : 0 < (c.vertex i).x ∧ 0 < (c.vertex i).y then
     let v : PosRatPair := ⟨(c.vertex i).x, (c.vertex i).y, h.1, h.2, (c.vertex i).coprime⟩
@@ -830,7 +831,7 @@ private lemma posFinElem_mem_range_vertex (c : IdealSet) {i : Fin (c.m + 1)} {v 
     exact c.mem_range_vertex_iff.mpr (Or.inr (Or.inr
       ⟨v.posFinAt k, (c.lt_friezePosIndex_iff hi k).mp (by omega), rfl⟩))
 
-/-- Predecessor boundary vertex formula (``): for $c_i = v \in c$,
+/-- Predecessor boundary vertex formula (Remark 5.11): for $c_i = v \in c$,
 $c_{i - 1} = v_- + n(c)_i^- \cdot v$. -/
 theorem vertex_pred_eq_negFinElem (c : IdealSet) {i : Fin (c.m + 1)} {v : PosRatPair}
     (hv : v ∈ c) (hi : c.vertex i = (v : FareyVertex)) :
@@ -858,7 +859,7 @@ theorem vertex_pred_eq_negFinElem (c : IdealSet) {i : Fin (c.m + 1)} {v : PosRat
           rw [(lowerVertex_and_upperVertex_negFinAt v n).2, ← hi, hju]
           exact c.strictMono_vertex (Fin.lt_def.mpr (by dsimp [j]; omega)))
 
-/-- Successor boundary vertex formula (``): for $c_i = v \in c$,
+/-- Successor boundary vertex formula (Remark 5.11): for $c_i = v \in c$,
 $c_{i + 1} = v_+ + n(c)_i^+ \cdot v$. -/
 theorem vertex_succ_eq_posFinElem (c : IdealSet) {i : Fin (c.m + 1)} {v : PosRatPair}
     (hv : v ∈ c) (hi : c.vertex i = (v : FareyVertex)) (hlt : i.1 < c.m) :
@@ -884,7 +885,7 @@ theorem vertex_succ_eq_posFinElem (c : IdealSet) {i : Fin (c.m + 1)} {v : PosRat
           rw [(lowerVertex_and_upperVertex_posFinAt v n).2, ← hr, hju]
           exact c.strictMono_vertex hlt')
 
-/-- Maximal-leaf characterization via frieze indices (``): for $c_i = v \in c$,
+/-- Maximal-leaf characterization via frieze indices (Remark 5.11): for $c_i = v \in c$,
 $v \in c^{\max} \iff n(c)_i^- = 0 \land n(c)_i^+ = 0$. -/
 theorem mem_maxSet_iff_friezeIndex_eq_zero (c : IdealSet) {i : Fin (c.m + 1)}
     {v : PosRatPair} (hv : v ∈ c) (hi : c.vertex i = (v : FareyVertex)) :
@@ -895,7 +896,7 @@ theorem mem_maxSet_iff_friezeIndex_eq_zero (c : IdealSet) {i : Fin (c.m + 1)}
     rw [← PosRatPair.posFinAt_zero, ← c.lt_friezePosIndex_iff hi 0]; omega
   rw [mem_maxSet, hneg, hpos]; tauto
 
-/-- Local-minimum characterization via frieze indices (``): for $c_i = v \in c$,
+/-- Local-minimum characterization via frieze indices (Remark 5.11): for $c_i = v \in c$,
 $v \in \Phi c \iff n(c)_i^- > 0 \land n(c)_i^+ > 0$. -/
 theorem mem_Phi_iff_friezeIndex_pos (c : IdealSet) {i : Fin (c.m + 1)} {v : PosRatPair}
     (hv : v ∈ c) (hi : c.vertex i = (v : FareyVertex)) :
@@ -906,7 +907,7 @@ theorem mem_Phi_iff_friezeIndex_pos (c : IdealSet) {i : Fin (c.m + 1)} {v : PosR
     rw [c.lt_friezePosIndex_iff hi 0, PosRatPair.posFinAt_zero]
   rw [mem_Phi, hneg, hpos]; tauto
 
-/-- Frieze pattern decomposition into frieze indices (``): for $c_i = v \in c$,
+/-- Frieze pattern decomposition into frieze indices (Remark 5.11): for $c_i = v \in c$,
 $f(c)_i = 1 + n(c)_i^+ + n(c)_i^-$. -/
 theorem friezePattern_eq_add_friezeIndices (c : IdealSet) {i : Fin (c.m + 1)}
     {v : PosRatPair} (hv : v ∈ c) (hi : c.vertex i = (v : FareyVertex)) :
@@ -937,7 +938,7 @@ theorem friezePattern_eq_add_friezeIndices (c : IdealSet) {i : Fin (c.m + 1)}
       ⟨Finset.disjoint_singleton_left.mpr hvB, hAB⟩),
     Finset.card_union_of_disjoint (Finset.disjoint_singleton_left.mpr hvA), Finset.card_singleton]
 
-/-- Negative fin chain inside the boundary path (``): if $c_i = v \in c$ and
+/-- Negative fin chain inside the boundary path ((5.12)): if $c_i = v \in c$ and
 $n = n(c)_i^- > 0$, there exist strictly increasing boundary indices
 $i_0 < i_1 < \dots < i_n = i - 1$ with $c_{i_k} = v_- + k \cdot v$. -/
 theorem exists_negFin_chain (c : IdealSet) {i : Fin (c.m + 1)} {v : PosRatPair}
@@ -960,7 +961,7 @@ theorem exists_negFin_chain (c : IdealSet) {i : Fin (c.m + 1)} {v : PosRatPair}
       rw [c.vertex_pred_eq_negFinElem hv hi, hn₀, ← PosRatPair.toVertex_negFinAt]
     exact heq1.trans heq2.symm
 
-/-- Positive fin chain inside the boundary path (``): if $c_i = v \in c$ and
+/-- Positive fin chain inside the boundary path ((5.13)): if $c_i = v \in c$ and
 $n = n(c)_i^+ > 0$, there exist strictly decreasing boundary indices
 $j_0 > j_1 > \dots > j_n = i + 1$ with $c_{j_k} = v_+ + k \cdot v$. -/
 theorem exists_posFin_chain (c : IdealSet) {i : Fin (c.m + 1)} {v : PosRatPair}

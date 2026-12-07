@@ -23,7 +23,7 @@ import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.WeakConvergence
 /-!
 # Continuity of the 1-Wasserstein Distance with Respect to the Discrepancy Distance
 
-This module formalizes the Appendix of Benedetto–Caglioti–Rossi (`arXiv:2110.08099v1`,
+This module formalizes the Appendix of Benedetto–Caglioti–Rossi (`arXiv:2110.08099v2`,
 `\section*{Appendix: Continuity of $W_1$ w.r.t. $\mathrm{dist}_{\mathrm{disc}}$}`), proved under
 standard Lean axioms:
 

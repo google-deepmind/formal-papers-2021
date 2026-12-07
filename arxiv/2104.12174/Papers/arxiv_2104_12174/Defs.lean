@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ivan Y. Tyukin, Alexander N. Gorban,
    Muhammad H. Alkhudaydi, Qinghua Zhou, "Demystification of Few-shot and One-shot Learning",
-   arXiv:2104.12174 (v1), https://arxiv.org/abs/2104.12174, DOI:
+   arXiv:2104.12174 (v2), https://arxiv.org/abs/2104.12174, DOI:
    https://doi.org/10.1109/IJCNN52387.2021.9534395.. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -81,7 +81,7 @@ canonical unit-ball volume `Metric.unitBallVolume` and normalized direction `Nor
 
 ## Source correspondence
 
-- `geomtery_few_shot_learning_v2.tex` (`arXiv:2104.12174v1`):
+- `geomtery_few_shot_learning_v2.tex` (`arXiv:2104.12174v2`):
   - Notation (lines 99–113): `Metric.closedBall`, `Metric.unitBallVolume`, `NormedSpace.normalize`.
   - Section II.B: `compositeClassifier`.
   - Section II.C: `IsFewShotMemorizationSolution`,
@@ -99,7 +99,7 @@ canonical unit-ball volume `Metric.unitBallVolume` and normalized direction `Nor
 
 ## Formalization Notes
 
-In `arXiv:2104.12174v1`, Section III.B, the spherical cap volume bound uses $v (1 -
+In `arXiv:2104.12174v2`, Section III.B, the spherical cap volume bound uses $v (1 -
 \delta^2)^{1/2}$ instead of
 $(v^2 - \delta^2)^{1/2}$ for the unscaled cap at height $\delta$, and Theorem 2 omits the
 centering-event and factor-sign guards needed for Eq. (23). Both verbatim and general repaired

@@ -27,7 +27,7 @@ overlap multiplicity at half-integer overlap parameters `γ = n / 2` (`n ≤ P -
 space-filling curve bijection, fault-tolerant covering under `≤ n` processor failures, and
 sharpness witnesses from Section 3 (`method.tex`) of M. Griebel, M. A. Schweitzer, and L. Troska,
 *"A dimension-oblivious domain decomposition method based on space-filling curves"*, SISC 2023
-(`arXiv:2110.11211v2`) under standard Lean axioms:
+(`arXiv:2110.11211v3`) under standard Lean axioms:
 
 1. **Cyclic shift and fractional boundary slices**: cyclic processor shift
    `Papers.arxiv_2110_11211.sfcCyclicShift`, prefix slice

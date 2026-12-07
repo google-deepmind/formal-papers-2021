@@ -23,12 +23,12 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Tactic
 
 /-!
-# Core Definitions for Practical Adam (`arXiv:2101.05471v1`)
+# Core Definitions for Practical Adam (`arXiv:2101.05471v2`)
 
 This module defines the algorithmic trajectories, parameter restrictions, stochastic assumptions,
 auxiliary conditional quantities, and constants for Generic Adam (Algorithm 1), Mini-Batch Adam
 (Algorithm 2), and Distributed Adam (Algorithm 3) from Chen, Shen, Zou, and Liu
-(`arXiv:2101.05471v1`).
+(`arXiv:2101.05471v2`).
 
 All declarations live in `namespace Papers.«arxiv-2101.05471»` and use canonical `Mathlib` and
 `PaperLib` carriers: `EuclideanSpace ℝ (Fin d)`, `Optimization.IsLipschitzGrad`,

@@ -33,12 +33,10 @@ measurements `T'`.
   `Papers.arxiv_2106_02517.measT`, `Papers.arxiv_2106_02517.measTPrime`,
   `Papers.arxiv_2106_02517.sampleGrid`, `Papers.arxiv_2106_02517.vecX`,
   `Papers.arxiv_2106_02517.vecY`, `Papers.arxiv_2106_02517.vecZ`: continuous and discretized
-  spectrogram matrices and grid-sampled vectors (`\eqref{eq:conti-meas2}`,
-  `\eqref{eq: restrict to pi}`, `\eqref{eq:truncated-integral}`, `\eqref{eq:def-x}`,
-  `\eqref{eq: Tprime}`).
+  spectrogram matrices and grid-sampled vectors (Eqs. (1), (3), (7), (8), (10)).
 * `Papers.arxiv_2106_02517.measZ_eq_measZFull`,
   `Papers.arxiv_2106_02517.measZ_eq_periodizeMask`: reduction of the continuous measurement
-  integral to `[-π, π]` and to the `2π`-periodized mask (`\eqref{eq: same with periodic}`).
+  integral to `[-π, π]` and to the `2π`-periodized mask (Eq. (4)).
 * `Papers.arxiv_2106_02517.fourierProj_uniform_bound`: boundedness and uniform approximation
   error of truncated Fourier projections.
 * `Papers.arxiv_2106_02517.measZ_sub_measT_trigPoly_le`,
@@ -56,15 +54,14 @@ measurements `T'`.
 
 ## Source correspondence
 
-* `arXiv_main.tex`: Sec 2 & App A (`\eqref{eq: restrict to pi}`,
-  `\eqref{eq: same with periodic}`, Eq. `\eqref{eq: Tprime}`).
+* `arXiv_main.tex`: Sec 2 & App A (Eqs. (3), (4), (10)).
 
 ## Formalization notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open scoped BigOperators ComplexConjugate Matrix
 open MeasureTheory
@@ -77,7 +74,7 @@ section Definitions
 
 /-- Full-line continuous spectrogram matrix
 `Z^{full}_{ω,ℓ} = ‖∫ (x : ℝ), f(x) m̃(x - 2πℓ/d) exp(-i ω x) dx‖²`. -/
-noncomputable def measZFull (f m_tilde : ℝ → ℂ) (d : ℕ) :
+@[expose] noncomputable def measZFull (f m_tilde : ℝ → ℂ) (d : ℕ) :
     Matrix (centeredRange d) (centeredRange d) ℂ :=
   Matrix.of fun ω ℓ ↦
     ((‖∫ x : ℝ, f x * m_tilde (x - 2 * Real.pi * (ℓ.1 : ℝ) / d) *
@@ -98,7 +95,7 @@ theorem measZFull_apply (f m_tilde : ℝ → ℂ) (d : ℕ) (ω ℓ : centeredRa
 
 /-- Interval-restricted continuous spectrogram matrix
 `Z_{ω,ℓ} = ‖∫_{-π}^{π} f(x) m(x - 2πℓ/d) exp(-i ω x) dx‖²`. -/
-noncomputable def measZ (f m : ℝ → ℂ) (d : ℕ) :
+@[expose] noncomputable def measZ (f m : ℝ → ℂ) (d : ℕ) :
     Matrix (centeredRange d) (centeredRange d) ℂ :=
   Matrix.of fun ω ℓ ↦
     ((‖∫ x in (-Real.pi)..Real.pi, f x * m (x - 2 * Real.pi * (ℓ.1 : ℝ) / d) *
@@ -119,7 +116,7 @@ theorem measZ_apply (f m : ℝ → ℂ) (d : ℕ) (ω ℓ : centeredRange d) :
 
 /-- Projected continuous spectrogram matrix
 `T_{ω,ℓ} = ‖∫_{-π}^{π} (P_S f)(x) (P_R m)(x - 2πℓ/d) exp(-i ω x) dx‖²`. -/
-noncomputable def measT (f m : ℝ → ℂ) (d s r : ℕ) :
+@[expose] noncomputable def measT (f m : ℝ → ℂ) (d s r : ℕ) :
     Matrix (centeredRange d) (centeredRange d) ℂ :=
   Matrix.of fun ω ℓ ↦
     ((‖∫ x in (-Real.pi)..Real.pi,
@@ -145,7 +142,7 @@ theorem measT_apply (f m : ℝ → ℂ) (d s r : ℕ) (ω ℓ : centeredRange d)
           Complex.exp (-Complex.I * (ω.1 : ℝ) * x)‖ ^ 2 : ℝ) : ℂ) := rfl
 
 /-- Equispaced grid sampling `g(2π p / d)` on `p ∈ ℤ`. -/
-noncomputable def sampleGrid (d : ℕ) (g : ℝ → ℂ) (p : ℤ) : ℂ :=
+@[expose] noncomputable def sampleGrid (d : ℕ) (g : ℝ → ℂ) (p : ℤ) : ℂ :=
   g (2 * Real.pi * (p : ℝ) / d)
 
 /-- Definitional formula for `sampleGrid`. -/
@@ -158,7 +155,7 @@ theorem sampleGrid_apply (d : ℕ) (g : ℝ → ℂ) (p : ℤ) :
     sampleGrid d g p = g (2 * Real.pi * (p : ℝ) / d) := rfl
 
 /-- Discretized projected signal vector `x_p = (P_S f)(2π p / d)`. -/
-noncomputable def vecX (f : ℝ → ℂ) (d s : ℕ) : ℤ → ℂ :=
+@[expose] noncomputable def vecX (f : ℝ → ℂ) (d s : ℕ) : ℤ → ℂ :=
   sampleGrid d (fourierProj (centeredRange s) f)
 
 /-- Definitional formula for `vecX`. -/
@@ -171,7 +168,7 @@ theorem vecX_apply (f : ℝ → ℂ) (d s : ℕ) (p : ℤ) :
     vecX f d s p = fourierProj (centeredRange s) f (2 * Real.pi * (p : ℝ) / d) := rfl
 
 /-- Discretized projected mask vector `y_p = (P_R m)(2π p / d)`. -/
-noncomputable def vecY (m : ℝ → ℂ) (d r : ℕ) : ℤ → ℂ :=
+@[expose] noncomputable def vecY (m : ℝ → ℂ) (d r : ℕ) : ℤ → ℂ :=
   sampleGrid d (fourierProj (centeredRange r) m)
 
 /-- Definitional formula for `vecY`. -/
@@ -184,7 +181,7 @@ theorem vecY_apply (m : ℝ → ℂ) (d r : ℕ) (p : ℤ) :
     vecY m d r p = fourierProj (centeredRange r) m (2 * Real.pi * (p : ℝ) / d) := rfl
 
 /-- Discretized mask vector `z_p = m(2π p / d)`. -/
-noncomputable def vecZ (m : ℝ → ℂ) (d : ℕ) : ℤ → ℂ :=
+@[expose] noncomputable def vecZ (m : ℝ → ℂ) (d : ℕ) : ℤ → ℂ :=
   sampleGrid d m
 
 /-- Definitional formula for `vecZ`. -/
@@ -197,7 +194,7 @@ theorem vecZ_apply (m : ℝ → ℂ) (d : ℕ) (p : ℤ) :
 
 /-- Discrete spectrogram matrix
 `T'_{ω,ℓ} = (4π² / d²) |∑_{p ∈ [d]_c} x_p (S_{-ℓ} z)_p exp(-2π i ω p / d)|²`. -/
-noncomputable def measTPrime (x z : ℤ → ℂ) (d : ℕ) :
+@[expose] noncomputable def measTPrime (x z : ℤ → ℂ) (d : ℕ) :
     Matrix (centeredRange d) (centeredRange d) ℂ :=
   Matrix.of fun ω ℓ ↦
     ((4 * Real.pi ^ 2 * ‖dftVec d (fun p ↦ x p * circShift d (-ℓ.1) z p) ω.1‖ ^ 2 : ℝ) : ℂ)
@@ -215,7 +212,7 @@ theorem measTPrime_apply (x z : ℤ → ℂ) (d : ℕ) (ω ℓ : centeredRange d
       ((4 * Real.pi ^ 2 * ‖dftVec d (fun p ↦ x p * circShift d (-ℓ.1) z p) ω.1‖ ^ 2 : ℝ) : ℂ) :=
   rfl
 
-/-- Equivalent sum form of `measTPrime` matching `\eqref{eq: Tprime}` for `0 < d`. -/
+/-- Equivalent sum form of `measTPrime` matching Eq. (10) for `0 < d`. -/
 theorem measTPrime_apply_eq_sum {d : ℕ} (hd : 0 < d) (x z : ℤ → ℂ) (ω ℓ : centeredRange d) :
     measTPrime x z d ω ℓ =
       ((‖(2 * Real.pi / d : ℂ) * ∑ p ∈ centeredRange d,
@@ -293,7 +290,7 @@ theorem support_subset_Ioo_of_continuous_of_support_Icc {f : ℝ → ℂ} (hf : 
   refine ⟨lt_of_le_of_ne hcc.1 fun h ↦ hx (h ▸ hnpi),
     lt_of_le_of_ne hcc.2 fun h ↦ hx (h.symm ▸ hpi)⟩
 
-/-- Equality `\eqref{eq: restrict to pi}`: when `supp(f) ⊆ [-π, π]` and `f` is continuous,
+/-- Equality Eq. (3): when `supp(f) ⊆ [-π, π]` and `f` is continuous,
 the full-line spectrogram `measZFull` equals `measZ` over `[-π, π]`. -/
 theorem measZ_eq_measZFull {f m_tilde : ℝ → ℂ} (hf : Continuous f)
     (hsupp : Function.support f ⊆ Set.Icc (-Real.pi) Real.pi) (d : ℕ) :
@@ -314,7 +311,7 @@ theorem measZ_eq_measZFull {f m_tilde : ℝ → ℂ} (hf : Continuous f)
     simp [hfx]
   rw [intervalIntegral.integral_of_le neg_pi_lt_pi.le, hinter]
 
-/-- Equality `\eqref{eq: same with periodic}`: under `supp(f) ⊆ (-a, a)` and `supp(m̃) ⊆ (-b, b)`
+/-- Equality Eq. (4): under `supp(f) ⊆ (-a, a)` and `supp(m̃) ⊆ (-b, b)`
 with `a + b ≤ π` and odd `d`, replacing `m̃` by `periodizeMask m̃` leaves `measZ` unchanged. -/
 theorem measZ_eq_periodizeMask {f m_tilde : ℝ → ℂ} {a b : ℝ}
     (hf_supp : Function.support f ⊆ Set.Ioo (-a) a)
@@ -817,7 +814,7 @@ theorem fourierProj_trigPolyMask_eq_self_of_even (c : ℤ → ℂ) {ρ r : ℕ} 
     fourierProj (centeredRange r) (trigPolyMask c ρ) = trigPolyMask c ρ :=
   fourierProj_trigPolyMask_eq_self c (by obtain ⟨m, rfl⟩ := hρ; omega)
 
-/-- Entrywise bound on `Z - T` under Assumption 1 (`\label{lem: bound on E}`, trigonometric
+/-- Entrywise bound on `Z - T` under Assumption 1 (Lemma 1, trigonometric
 polynomial mask case). -/
 theorem measZ_sub_measT_trigPoly_le {k : ℕ} (hk : 2 ≤ k) {f : ℝ → ℂ} (hf : ContDiff ℝ k f)
     (hf_supp : Function.support f ⊆ Set.Icc (-Real.pi) Real.pi) (c : ℤ → ℂ) {ρ : ℕ}
@@ -899,7 +896,7 @@ theorem measZ_sub_measT_trigPoly_le {k : ℕ} (hk : 2 ≤ k) {f : ℝ → ℂ} (
     _ = 3 * K0 * K0 * ((s : ℝ)⁻¹) ^ (k - 1) := by ring
     _ ≤ C_fm * ((s : ℝ)⁻¹) ^ (k - 1) := by gcongr; dsimp [C_fm]; linarith
 
-/-- Entrywise bound on `Z - T` under Assumption 2 (`\label{lem: bound on E}`, compactly
+/-- Entrywise bound on `Z - T` under Assumption 2 (Lemma 1, compactly
 supported mask case). -/
 theorem measZ_sub_measT_compact_le {k : ℕ} (hk : 2 ≤ k) {f m_tilde : ℝ → ℂ} {a b : ℝ}
     (hf : ContDiff ℝ k f) (hf_supp : Function.support f ⊆ Set.Icc (-Real.pi) Real.pi)
@@ -1158,7 +1155,7 @@ theorem integral_fourierProj_mul_eq_sum {d r s : ℕ} (hd : Odd d) (hr : Odd r) 
   simp only [hequiv]
 
 /-- Equality `T = T'` (with `y` in place of `z`) under `r, s, d` odd and `r + s < d`
-(`\eqref{eq: discreteT}`). -/
+(Eq. (9)). -/
 theorem measT_eq_measTPrime {d r s : ℕ} (hd : Odd d) (hr : Odd r) (hs : Odd s) (hrs : r + s < d)
     (f m : ℝ → ℂ) :
     measT f m d s r = measTPrime (vecX f d s) (vecY m d r) d := by
@@ -1419,8 +1416,12 @@ theorem intervalL2Sq_sub_fourierProj_le {k : ℕ} (hk : 2 ≤ k) {g : ℝ → �
         C_g * ((s : ℝ)⁻¹) ^ (2 * k - 2) := by
   obtain ⟨C₀, hC₀_pos, _, herr⟩ := fourierProj_uniform_bound hk hg hper_or_supp
   refine ⟨2 * Real.pi * C₀ ^ 2, by positivity, fun {s} hs ↦ ?_⟩
+  have hg_int : IntervalIntegrable (fun x ↦ ‖g x - fourierProj (centeredRange s) g x‖ ^ 2)
+      volume (-Real.pi) Real.pi :=
+    (((hg.continuous.sub (fourierProj_continuous _ _)).norm.pow 2).intervalIntegrable
+      (-Real.pi) Real.pi)
   have hle := intervalL2Sq_le_two_pi_mul_sup (g := fun x ↦ g x - fourierProj (centeredRange s) g x)
-    (M := C₀ * ((s : ℝ)⁻¹) ^ (k - 1)) (by positivity) (fun x hx ↦ herr hs x hx)
+    (M := C₀ * ((s : ℝ)⁻¹) ^ (k - 1)) (by positivity) hg_int (fun x hx ↦ herr hs x hx)
   have hexp : 2 * k - 2 = (k - 1) * 2 := by omega
   calc intervalL2Sq (fun x ↦ g x - fourierProj (centeredRange s) g x)
       ≤ 2 * Real.pi * (C₀ * ((s : ℝ)⁻¹) ^ (k - 1)) ^ 2 := hle

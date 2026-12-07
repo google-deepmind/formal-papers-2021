@@ -39,7 +39,7 @@ spaces of determinantal varieties:
 ## Source correspondence
 
 - Andrew R. Linshaw and Bailin Song, *Standard monomials and invariant theory for arc spaces I:
-  general linear group*, `arXiv:2108.06864v1` (`main.tex`):
+  general linear group*, `arXiv:2108.06864v4` (`main.tex`):
   - Subsection 2.5 (`lemma:compare2`): `ArcMinorSeq.instLinearOrder`, `pairLE`,
     `ArcElemSeq.DomLE`, `ArcElemSeq.instLinearOrder`, `ArcElemSeq.norm_le_of_domLE`,
     `ArcElemSeq.norm_lt_of_domLT`.

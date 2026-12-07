@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Long Kong, Steven Kisseleff, Symeon Chatzinotas, Björn Ottersten, and Melike Erol-Kantarci,
 "Effective Rate of RIS-aided Networks with Location and Phase Estimation Uncertainty",
-arXiv:2112.08985 (v1), https://arxiv.org/abs/2112.08985. Original paper copyright (c) 2021 the
+arXiv:2112.08985 (v2), https://arxiv.org/abs/2112.08985. Original paper copyright (c) 2021 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
 mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.FundThmCalculus
 Formalization of Proposition 1 (Section II, Eq. (3)  and Eq. (8)) and the
 fixed-distance SNR density of Remark 1 (Section III, Eq. (14) ) from Kong,
 Kisseleff, Chatzinotas, Ottersten, and Erol-Kantarci, *Effective Rate of RIS-aided Networks with
-Location and Phase Estimation Uncertainty* (`arXiv:2112.08985v1`).
+Location and Phase Estimation Uncertainty* (`arXiv:2112.08985v2`).
 
 ## Main declarations
 

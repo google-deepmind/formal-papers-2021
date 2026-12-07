@@ -1,5 +1,7 @@
 # Lean 4 Formalization of `arXiv:2103.11122v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a complete, `sorry`-free Lean 4 formalization of the mathematical model, algorithms, linearization, Cramér–Rao lower bound (CRLB) / BLUE optimality proofs, neural-network-assisted WLS / ensemble estimators, and Section VI scenario witnesses from Jie Yang, Shi Jin, Chao-Kai Wen, Jiajia Guo, Michail Matthaiou, and Bo Gao, *"Model-based Learning Network for 3-D Localization in mmWave Communications"* (`arXiv:2103.11122v1`).
 
 All modules live strictly inside `namespace Papers.arxiv_2103_11122` and verify under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s, zero external axiomatized megatheorems, and zero conjecture/preprint assumptions.

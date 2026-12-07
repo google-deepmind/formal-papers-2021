@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mingya Long, Zhengbang Li, Wei Zhang,
    Qizhai Li, "The Cauchy Combination Test under Arbitrary Dependence Structures",
-   arXiv:2107.06040 (v1), https://arxiv.org/abs/2107.06040. Public domain dedication under CC0
+   arXiv:2107.06040 (v4), https://arxiv.org/abs/2107.06040. Public domain dedication under CC0
    1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -28,7 +28,7 @@ import TauCeti.Probability.Distributions.Gaussian.Basic
 
 Uniform upper-tail asymptotics for bivariate standard normal random vectors `(X, Y)` with
 correlation `ρ ∈ [-δ, δ]`, `0 < δ < 1`, corresponding to Proposition 1 (`\label{le3}`, Berman 1962)
-of `arXiv:2107.06040v1` (*The Cauchy Combination Test under Arbitrary Dependence Structures* by
+of `arXiv:2107.06040v4` (*The Cauchy Combination Test under Arbitrary Dependence Structures* by
 Mingya Long, Zhengbang Li, Wei Zhang, and Qizhai Li):
 
 1. The asymptotic upper-tail rate
@@ -60,7 +60,7 @@ Mingya Long, Zhengbang Li, Wei Zhang, and Qizhai Li):
 
 ## Source correspondence
 
-- `ArkivCCT.tex` (`arXiv:2107.06040v1`):
+- `ArkivCCT.tex` (`arXiv:2107.06040v4`):
   - Section 5, Proposition 1 (`\label{le3}`, `ArkivCCT.tex:342–347`):
     `bivariateNormalTailAsymp`,
     `tendstoUniformlyOn_multivariateGaussian_bivariate_Ioi_div_asymp`,
@@ -1220,7 +1220,7 @@ theorem bivariateNormalTailAsymp_mul_sub_le_measureReal_bivariate_Ioi
 
 /-! ### 4. Uniform Tail Convergence (Proposition 1) -/
 
-/-- **Proposition 1 (`\label{le3}` of `arXiv:2107.06040v1`) — uniform convergence on `[-δ, δ]`**:
+/-- **Proposition 1 (`\label{le3}` of `arXiv:2107.06040v4`) — uniform convergence on `[-δ, δ]`**:
 for any `0 < δ < 1`, the ratio of the bivariate normal upper-tail probability
 `P(Z 0 > c, Z 1 > c)` to `bivariateNormalTailAsymp ρ c` converges to `1` as `c → ∞`, uniformly
 for `ρ ∈ [-δ, δ]`. -/
@@ -1274,7 +1274,7 @@ theorem tendstoUniformlyOn_multivariateGaussian_bivariate_Ioi_div_asymp
   rw [Real.dist_eq, abs_sub_comm, abs_lt]
   constructor <;> linarith
 
-/-- **Proposition 1 (`\label{le3}` of `arXiv:2107.06040v1`) — random-variable formulation**:
+/-- **Proposition 1 (`\label{le3}` of `arXiv:2107.06040v4`) — random-variable formulation**:
 for any `0 < δ < 1` and `ε > 0`, there exists `C : ℝ` such that for all `c ≥ C`, all probability
 spaces `(Ω, P)`, all correlations `ρ ∈ [-δ, δ]`, and all bivariate standard normal vectors `(X, Y)`
 with correlation `ρ`,

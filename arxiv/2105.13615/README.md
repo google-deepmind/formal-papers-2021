@@ -1,5 +1,7 @@
 # A Lower Bound for Essential Covers of the Cube
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Gal Yehuda and Amir Yehudayoff, *A lower bound for essential covers of the cube* (`arXiv:2105.13615v1`), proving that every essential hyperplane cover of the $n$-dimensional sign hypercube $\{\pm 1\}^n$ has size $e(n) \ge \Omega(n^{0.52})$.
 
 ## Source & Attribution

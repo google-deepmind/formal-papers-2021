@@ -1,5 +1,7 @@
 # Formalization of *On certain semigroups of transformations with an invariant set* (`arXiv:2107.00726`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Mosarof Sarkar and Shubh N. Singh, *On certain semigroups of
 transformations with an invariant set* (*Asian-European Journal of Mathematics* 2022,
 `arXiv:2107.00726`), proved under standard Lean axioms (`propext`, `Classical.choice`,
@@ -11,7 +13,7 @@ contained in `namespace Papers.arxiv_2107_00726`.
 - **Title**: *On certain semigroups of transformations with an invariant set*
 - **Author(s)**: Mosarof Sarkar, Shubh N. Singh
 - **Copyright**: Copyright © 2021–2022 Mosarof Sarkar, Shubh N. Singh (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.00726 (`arXiv:2107.00726`; *Asian-European Journal of
+- **Source**: https://arxiv.org/abs/2107.00726 (`arXiv:2107.00726v1`; *Asian-European Journal of
   Mathematics* 2022)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) —
   https://creativecommons.org/licenses/by/4.0/ (legal code:

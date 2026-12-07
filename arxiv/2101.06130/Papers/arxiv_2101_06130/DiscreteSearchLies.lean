@@ -53,7 +53,7 @@ Appendix A).
 
 ## Source correspondence
 
-Corresponds to `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.tex`):
+Corresponds to `arXiv:2101.06130v2` (`Group-testing-revision-submission-second.tex`):
 - Section 2.3 (`\label{lies_section}`), `\label{eq:min-dH}`, Theorem 2 (`\label{th:22}`,
   `\label{eq:exist_lies}`, `\label{eq:exist_lies0}`), `\label{eq:lie_red0}`, and Appendix A —
   `isUniquelyIdentifiedLLies_iff_minHammingDist`, `prob_hammingDist_eq`,
@@ -67,7 +67,7 @@ Corresponds to `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.t
 
 ## Formalization notes
 
-- In `arXiv:2101.06130v1`, Section 2.3 (lines 674–691, `\eqref{eq:lie_red0}`), the prose states
+- In `arXiv:2101.06130v2`, Section 2.3 (lines 674–691, `\eqref{eq:lie_red0}`), the prose states
   that when all wrong answers equal a fixed $y \in \mathcal{Y}$ obtainable by correct answers as
   well, $d_H(F_T, F_{T'}) \ge L + 1$ guarantees unique identification. A counterexample on
   $\mathcal{P}_3^1$ with $y = 1$ and the asymmetric Z-channel repair are formalized in

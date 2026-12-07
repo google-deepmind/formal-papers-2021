@@ -1,5 +1,7 @@
 # The Impact of Vaccine Hesitancy on Epidemic Spreading (`arXiv:2109.14000v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the grouped $\mathrm{SIRS}\text{-}V_\kappa$ compartmental epidemic model
 with vaccine confidence $\kappa$, forward invariance of the admissible state simplex $\mathcal{S}$,
 existence and uniqueness of disease-free and endemic equilibria, reproduction numbers, and global

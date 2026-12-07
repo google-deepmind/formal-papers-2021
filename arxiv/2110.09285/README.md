@@ -1,5 +1,7 @@
 # Nonstandard Proof of Combined Sum and Product Structure in $\mathrm{IP}^*$ Sets
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Sayan Goswami, *"Nonstandard proof of combined sum and product structure in IP$^{*}$ sets"* (`arXiv:2110.09285v1`, 2021).
 
 ## Source & Attribution

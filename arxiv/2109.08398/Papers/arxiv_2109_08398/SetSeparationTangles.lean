@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Reinhard Diestel, Christian Elbracht, Joshua Erde, and Maximilian Teegen,
-"Duality and tangles of set separations", arXiv:2109.08398 (arXiv:2109.08398v1),
+"Duality and tangles of set separations", arXiv:2109.08398 (arXiv:2109.08398v2),
 https://arxiv.org/abs/2109.08398. Original paper copyright (c) 2021 the author(s),
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -19,10 +19,10 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# Shifts, Submodularity, and Tangles of Set Separations (`arXiv:2109.08398v1`, Section 4.1)
+# Shifts, Submodularity, and Tangles of Set Separations (`arXiv:2109.08398v2`, Section 4.1)
 
 Formalizes Section 4.1 (`sec:vtx_tangles_sets`) of Diestel, Elbracht, Erde, and Teegen
-(*Duality and tangles of set separations*, `arXiv:2109.08398v1`):
+(*Duality and tangles of set separations*, `arXiv:2109.08398v2`):
 
 - **Shifts and pullbacks**: `shiftRight G` (`(·)▷`), `shiftLeft G` (`(·)◁`), pullback maps
   `pullbackLeft` (`◁τ`) and `pullbackRight` (`▷τ`), commutation with orientation reversal
@@ -69,7 +69,7 @@ Formalizes Section 4.1 (`sec:vtx_tangles_sets`) of Diestel, Elbracht, Erde, and 
 
 ## Source correspondence
 
-- `DualityASS.tex` (`arXiv:2109.08398v1`, Section 4.1):
+- `DualityASS.tex` (`arXiv:2109.08398v2`, Section 4.1):
   - Shift operators and pullbacks: `shiftRight`, `shiftLeft`, `pullbackLeft`, `pullbackRight`.
   - Order functions `|·|_X`, `|·|_Y`: `leftOrder`, `rightOrder`.
   - ``: `leftOrder_isSubmodular`, `rightOrder_isSubmodular`.
@@ -82,7 +82,7 @@ Formalizes Section 4.1 (`sec:vtx_tangles_sets`) of Diestel, Elbracht, Erde, and 
 ## Formalization Notes
 
 `leftOrder_eq_cut_identity` (``) includes the missing overlap
-correction `- |E(A ∩ B, A_B^▷ ∩ B_A^▷)| / 2` omitted in `DualityASS.tex` (`arXiv:2109.08398v1`,
+correction `- |E(A ∩ B, A_B^▷ ∩ B_A^▷)| / 2` omitted in `DualityASS.tex` (`arXiv:2109.08398v2`,
 lines 403–405), disproved in the literal form on `K_{4,4}` by
 `erratum_set_shift_order_fn_k44_fails`. See `README.md#formalization-notes`.
 -/
@@ -1142,7 +1142,7 @@ end TangleShiftTheorems
 section OverlapErratum
 
 /-- Literal right-hand side of `lem:set_shift_order_fn` written in `DualityASS.tex`
-(`arXiv:2109.08398v1`, lines 403–405), omitting the overlap correction
+(`arXiv:2109.08398v2`, lines 403–405), omitting the overlap correction
 `- |E(A ∩ B, A_B^▷ ∩ B_A^▷)| / 2`. -/
 noncomputable def literalSetShiftOrderRHS {X Y : Type*} [Fintype X]
     (G : SimpleGraph (X ⊕ Y)) (s : SetSeparation X) : ℝ :=

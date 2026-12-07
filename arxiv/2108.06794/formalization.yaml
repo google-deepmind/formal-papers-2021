@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2108.06794"
     source_category: "arxiv"
     arxiv: "2108.06794"
+    arxiv_version: "v1"
     submitted_date: "2021-08-15"
 
 classification:
@@ -44,14 +45,14 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 
 fidelity:
-  divergences: "See README.md"
+  divergences: "Theorem C (Theorem 5.1, main.tex:698-707) formalized in sharp form (G_2 = Aut(L/[U, U]) surjective, G_1 <= Aut(L/V) with 3D counterexample over Q to G_1 = Aut(L/V)); index typo at main.tex:95 fixed. See README.md."
 
 review:
   status: "agent-reviewed"

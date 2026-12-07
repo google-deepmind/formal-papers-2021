@@ -1,10 +1,12 @@
-# Formalization of `arXiv:2111.02636v1`
+# Formalization of `arXiv:2111.02636v2`
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
 This section documents a repairable statement discrepancy identified while formalizing
 Shaolin Ji, Shige Peng, Ying Peng, and Xichuan Zhang, *A Novel Control Method for Solving
-High-Dimensional Hamiltonian Systems Through Deep Neural Networks* (`arXiv:2111.02636v1`,
+High-Dimensional Hamiltonian Systems Through Deep Neural Networks* (`arXiv:2111.02636v2`,
 DOI `10.1137/24m1647084`, *SIAM Journal on Scientific Computing*, 2025).
 
 ### 1. Assumption 1(ii) Monotonicity Sign vs. Convexity of the Hamiltonian
@@ -60,7 +62,7 @@ DOI `10.1137/24m1647084`, *SIAM Journal on Scientific Computing*, 2025).
 - **Title**: *A Novel Control Method for Solving High-Dimensional Hamiltonian Systems Through Deep Neural Networks*
 - **Author(s)**: Shaolin Ji, Shige Peng, Ying Peng, Xichuan Zhang
 - **Copyright**: Copyright © 2025 Shaolin Ji, Shige Peng, Ying Peng, Xichuan Zhang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.02636 (`arXiv:2111.02636v1`); DOI: https://doi.org/10.1137/24m1647084; *SIAM Journal on Scientific Computing*
+- **Source**: https://arxiv.org/abs/2111.02636 (`arXiv:2111.02636v2`); DOI: https://doi.org/10.1137/24m1647084; *SIAM Journal on Scientific Computing*
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the [Formalization Notes](#formalization-notes) above are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -69,7 +71,7 @@ DOI `10.1137/24m1647084`, *SIAM Journal on Scientific Computing*, 2025).
 
 This Lean 4 formalization (`namespace Papers.arxiv_2111_02636`) covers all mathematical
 definitions, assumptions, lemmas, propositions, theorems, algorithms, and analytical example
-derivations in `2021-1120-Hsys.tex` (`arXiv:2111.02636v1`), proved
+derivations in `2021-1120-Hsys.tex` (`arXiv:2111.02636v2`), proved
 completely under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with no
 external axioms:
 

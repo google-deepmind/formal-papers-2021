@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2104.14840"
-  description: "Lean 4 formalization of \"A Novel Convergence Analysis for Algorithms of the Adam Family and Beyond\" (arXiv:2104.14840v4)."
+  description: "Lean 4 formalization of \"A Novel Convergence Analysis for Algorithms of the Adam Family and Beyond\" (arXiv:2104.14840v7)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -26,8 +26,8 @@ sources:
     url: "https://arxiv.org/abs/2104.14840"
     source_category: "arxiv"
     arxiv: "2104.14840"
-    arxiv_version: "v4"
-    updated_date: "2022-02-24"
+    arxiv_version: "v7"
+    updated_date: "2025-04-04"
     venue: "arXiv math.OC (2022)"
     note: "source_tarball_sha256=4c8ecca659309bd415629c1648d474390432e75d9562c4fa2272c0d19960ffe4"
 

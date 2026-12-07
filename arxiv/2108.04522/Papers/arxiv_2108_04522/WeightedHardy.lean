@@ -62,17 +62,17 @@ with homogeneous coordinate-product and inverse-power weights on open subsets of
 ## Source correspondence
 
 * `main.tex` (`arXiv:2108.04522v1`):
-  * Section 2, Theorem 2.1 (`\label{Theorem 2.1}`, Equation `(2.1)`):
+  * Section 2, Theorem 2.1 (Equation `(2.1)`):
     `weighted_hardy_orthant_le`.
-  * Section 2, Corollary (`\label{2.6}`, Equation `(2.6)`):
+  * Section 2, Corollary 2.1 (Equation `(2.6)`):
     `weighted_hardy_sobolev_orthant_le`.
-  * Section 2, Theorem 2.2 (`\label{Theorem 2.2}`, Equation `(2.7)`):
+  * Section 2, Theorem 2.2 (Equation `(2.7)`):
     `weighted_hardy_coordProd_orthant_le`.
-  * Section 2, Theorem 2.3 (`\label{Theorem 2.3}`, Equations `(2.11)` and `(2.12)`):
+  * Section 2, Theorem 2.3 (Equations `(2.11)` and `(2.12)`):
     `weighted_hardy_norm_coordProd_orthant_le`, `weighted_poincare_orthantBall_le`.
-  * Section 2, Theorem 2.4 (`\label{Theorem 2.4}`, Equation `(2.13)`):
+  * Section 2, Theorem 2.4 (Equation `(2.13)`):
     `weighted_hardy_inv_coordProd_orthant_le`.
-  * Section 2, Theorem 2.5 (`\label{Theorem 2.5}`, Equation `(2.14)`):
+  * Section 2, Theorem 2.5 (Equation `(2.14)`):
     `orthant_hardy_sum_pow_interp_le`.
 
 ## Formalization notes
@@ -601,15 +601,18 @@ theorem weighted_hardy_sobolev_orthant_le {n : ℕ} (hn : 2 ≤ n) {p α s : ℝ
     (hpD : p < (n : ℝ) * (1 + α)) (hα0 : 0 ≤ α) (hαp : α < p - 1)
     (hs0 : 0 ≤ s) (hsp : s ≤ p) {Ω : Opens (EuclideanSpace ℝ (Fin n))}
     (hΩ : Ω ≤ firstOrthant n) (φ : 𝓓(Ω, ℝ)) :
-    let D := (n : ℝ) * (1 + α)
-    let pStar := monomialInterpExp D p s
-    (((p - α - 1) / p) ^ (s * (D - p) / (p * (D - s))) *
-        orthantHomogSobolevConst n α p ^ (D * (p - s) / (p * (D - s)))) *
+    (((p - α - 1) / p) ^
+          (s * ((n : ℝ) * (1 + α) - p) / (p * ((n : ℝ) * (1 + α) - s))) *
+        orthantHomogSobolevConst n α p ^
+          ((n : ℝ) * (1 + α) * (p - s) / (p * ((n : ℝ) * (1 + α) - s)))) *
       (∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
-        coordProd x ^ α * invPowSum p x ^ (s / p) * |φ x| ^ pStar) ^ (1 / pStar) ≤
+        coordProd x ^ α * invPowSum p x ^ (s / p) *
+          |φ x| ^ monomialInterpExp ((n : ℝ) * (1 + α)) p s) ^
+        (1 / monomialInterpExp ((n : ℝ) * (1 + α)) p s) ≤
       (∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
         coordProd x ^ α * ‖∇ (φ : EuclideanSpace ℝ (Fin n) → ℝ) x‖ ^ p) ^ (1 / p) := by
-  intro D pStar
+  let D : ℝ := (n : ℝ) * (1 + α)
+  let pStar : ℝ := monomialInterpExp D p s
   let E := EuclideanSpace ℝ (Fin n)
   have hn1 : 1 ≤ n := by omega
   have hp1 : 1 < p := by linarith
@@ -681,7 +684,8 @@ theorem weighted_hardy_sobolev_orthant_le {n : ℕ} (hn : 2 ≤ n) {p α s : ℝ
       rw [hpStar_eq]
       refine setIntegral_congr_fun Ω.isOpen.measurableSet fun x _ ↦ ?_
       rw [zero_div, Real.rpow_zero, mul_one]
-    rw [he1, he2, Real.rpow_zero, Real.rpow_one, one_mul, hint_eq, hpStar_eq]
+    rw [he1, he2, Real.rpow_zero, Real.rpow_one, one_mul, hint_eq,
+      show monomialInterpExp ((n : ℝ) * (1 + α)) p 0 = pStar from rfl, hpStar_eq]
     exact hsob
   · rcases eq_or_lt_of_le hsp with hsp_eq | hs_lt_p
     · have hpStar_eq : pStar = p := by
@@ -695,7 +699,8 @@ theorem weighted_hardy_sobolev_orthant_le {n : ℕ} (hn : 2 ≤ n) {p α s : ℝ
       have hint_eq : (∫ x in (Ω : Set E), coordProd x ^ α * invPowSum p x ^ (s / p) *
           |φ x| ^ pStar) = ∫ x in (Ω : Set E), coordProd x ^ α * invPowSum p x * |φ x| ^ p := by
         simp_rw [hsp_eq, hpStar_eq, div_self hp0.ne', Real.rpow_one]
-      rw [he1, he2, Real.rpow_one, Real.rpow_zero, mul_one, hint_eq, hpStar_eq]
+      rw [he1, he2, Real.rpow_one, Real.rpow_zero, mul_one, hint_eq,
+        show monomialInterpExp ((n : ℝ) * (1 + α)) p s = pStar from rfl, hpStar_eq]
       exact hhardy
     · -- Strict interior `0 < s < p`: Hölder interpolation
       let w₁ : ℝ := s / p

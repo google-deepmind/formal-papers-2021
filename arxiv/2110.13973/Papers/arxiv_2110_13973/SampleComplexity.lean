@@ -50,14 +50,14 @@ standard Lean axioms.
 ## Source correspondence
 
 In `neurips_arxiv.tex` (`arXiv:2110.13973v1`):
-- Appendix B (``, lines 450–453): `fact_unicont_entropy`,
+- Appendix B (`Fact 4`, lines 450–453): `fact_unicont_entropy`,
   `fact_unicont_entropy_measure`.
-- Section 3.1 (``, lines 256–265):
+- Section 3.1 (lines 256–265):
   `posteriorPosDistortionPairs_subset_posDistortionPairs`, `globalMinPosDistortion_pos`,
   `posteriorMinPosDistortion_le_one`, `posteriorMinPosDistortion_eq_ciInf`,
   `posteriorMinPosDistortion_eq_min'`,
   `exists_bandit_globalMinPosDistortion_lt_posteriorMinPosDistortion`.
-- Section 3.1 & Appendix C (``, lines 267–270, 530–536):
+- Section 3.1 & Appendix C (`Lemma 3`, lines 267–270, 530–536):
   `abs_rateDistortion_sub_le_three_mul`, `lemma_unicon_rdf`, `lemma_unicon_rdf_plugin`,
   `lemma_unicon_rdf_bandit`.
 - Section 3.1 & Appendix C (`Corollary 1`, lines 272–274, 538–544): `rdSampleModulusInv`,
@@ -66,7 +66,10 @@ In `neurips_arxiv.tex` (`arXiv:2110.13973v1`):
 
 ## Formalization Notes
 
-None.
+`lemma_unicon_rdf` and `corollary_sample_complexity_rdf` make explicit $0 \le d \le 1$ (Footnote 2),
+normal distortion ($\forall e, \exists x, d(e, x) = 0$), and nonemptiness of
+`posteriorPosDistortionPairs p d` so $D(\mathbb{P}_{\mathcal{E}}) > 0$ is well-defined; see
+`README.md#formalization-notes`.
 -/
 
 public section

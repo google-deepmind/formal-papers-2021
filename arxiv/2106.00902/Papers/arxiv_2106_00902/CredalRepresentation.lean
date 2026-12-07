@@ -12,34 +12,43 @@ module
 
 public import Papers.arxiv_2106_00902.TruncationCutoff
 
+import Mathlib.Analysis.LocallyConvex.Separation
+import Mathlib.Analysis.LocallyConvex.WeakDual
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import Mathlib.Topology.Compactification.OnePoint.Basic
 
 /-!
-# Tight Sublinear Distributions and Compact-Convex Credal Representation (`(4.1)`)
+# Tight Sublinear Distributions and Compact-Convex Credal Representation (eq. `(4.1)`)
 
 This module formalizes the tightness criterion `IsTightDist` and the Hu–Li / Li–Lin compact-convex
-credal set representation (`(4.1)` `\label{phi}`) for tight sublinear distributions on
-$\mathbb{R}$ in Section 4 of Li and Zong (`arXiv:2106.00902`), proving via one-point
-compactification `OnePoint ℝ` and the Riesz–Markov–Kakutani theorem that any tight random variable
-$X \in \mathcal{H}$ admits a nonempty, convex, narrowly compact set $\mathcal{P}_0$ of Borel
-probability measures on $\mathbb{R}$ such that $\mathbb{E}[\varphi(X)] =
-\mathbb{E}^{\mathcal{P}_0}[\varphi]$ for all $\varphi \in C_{b,\mathrm{Lip}}(\mathbb{R})$.
+credal set representation (eq. `(4.1)`) for sublinear distributions on $\mathbb{R}$ in Section 4
+of Li and Zong (`arXiv:2106.00902`), proving via one-point compactification `OnePoint ℝ`, the
+Riesz–Markov–Kakutani theorem, and Hahn–Banach separation in `WeakDual ℝ (ℝ →ᵇ ℝ)` that every
+random variable $X \in \mathcal{H}$ is automatically tight (`IsTightDist.of_mem_vars`) and admits
+a unique nonempty, convex, narrowly compact set $\mathcal{P}_0$ of Borel probability measures on
+$\mathbb{R}$ such that $\mathbb{E}[\varphi(X)] = \mathbb{E}^{\mathcal{P}_0}[\varphi]$ for all
+$\varphi \in C_{b,\mathrm{Lip}}(\mathbb{R})$.
 
 ## Main declarations
 
 * `Papers.arxiv_2106_00902.IsTightDist`: tightness of the sublinear distribution of $X$.
+* `Papers.arxiv_2106_00902.IsTightDist.of_mem_vars`: every $X \in \mathcal{H}$ automatically
+  satisfies `IsTightDist S X` via $|X| \in \mathcal{H}$ and Markov's inequality.
 * `Papers.arxiv_2106_00902.IsTightDist.of_psiCutoff_tendsto`: vanishing of
   $\mathbb{E}[\psi_n(X)]$ as $n \to \infty$ implies tightness of $X$.
-* `Papers.arxiv_2106_00902.exists_weaklyCompact_convex_credal_rep`: existence of a nonempty,
-  convex, narrowly compact credal set $\mathcal{P}_0$ representing $\mathbb{E}[\varphi(X)]$
-  for all $\varphi \in C_{b,\mathrm{Lip}}(\mathbb{R})$.
+* `Papers.arxiv_2106_00902.exp_comp_eq_upperExpectation_of_boundedLip_eq`: extension of
+  $C_{b,\mathrm{Lip}}(\mathbb{R})$ expectation identities to $C_b(\mathbb{R})$ test functions
+  whose compositions lie in $\mathcal{H}$.
+* `Papers.arxiv_2106_00902.exists_weaklyCompact_convex_credal_rep`: existence and uniqueness of a
+  nonempty, convex, narrowly compact credal set $\mathcal{P}_0$ representing
+  $\mathbb{E}[\varphi(X)]$ for all $\varphi \in C_{b,\mathrm{Lip}}(\mathbb{R})$ (eq. `(4.1)`).
 
 ## Source correspondence
 
-* Section 4, equation `(4.1)` (`\label{phi}`, `main.tex` lines 324–329): `IsTightDist`,
-  `IsTightDist.of_psiCutoff_tendsto`, `exists_weaklyCompact_convex_credal_rep`.
+* Section 4, equation `(4.1)` (`main.tex` lines 324–329): `IsTightDist`,
+  `IsTightDist.of_mem_vars`, `IsTightDist.of_psiCutoff_tendsto`,
+  `exists_weaklyCompact_convex_credal_rep`.
 
 ## Formalization Notes
 
@@ -53,7 +62,7 @@ open scoped ENNReal NNReal BoundedContinuousFunction CompactlySupported Topology
 
 namespace Papers.arxiv_2106_00902
 
-/-! ### 5. Hu–Li / Li–Lin compact-convex credal representation (`(4.1)` `\label{phi}`) -/
+/-! ### 5. Hu–Li / Li–Lin compact-convex credal representation (eq. `(4.1)`) -/
 
 section TightnessDef
 
@@ -74,6 +83,45 @@ theorem isTightDist_def {Ω : Type*} (S : SublinearExpectationSpace Ω) (X : Ω 
     IsTightDist S X ↔
       ∀ ε > 0, ∃ M : ℝ, 0 < M ∧ S.exp (fun ω ↦ max 0 (min 1 (|X ω| - M))) < ε := by
   rfl
+
+/-- Every random variable `X ∈ S.vars` on a sublinear expectation space automatically has a tight
+sublinear distribution (`|X| ∈ S.vars` yields `𝔼[max 0 (min 1 (|X| - M))] ≤ 𝔼[|X|] / M`). -/
+theorem IsTightDist.of_mem_vars {Ω : Type*} {S : SublinearExpectationSpace Ω}
+    {X : Ω → ℝ} (hX : X ∈ S.vars) :
+    IsTightDist S X := by
+  intro ε hε
+  have habs : (fun ω ↦ |X ω|) ∈ S.vars := S.abs_mem X hX
+  set a : ℝ := S.exp (fun ω ↦ |X ω|)
+  have ha : 0 ≤ a := S.const_le_exp_of_const_le habs (fun ω ↦ abs_nonneg (X ω))
+  let M : ℝ := (a + 1) / ε
+  have hM : 0 < M := by positivity
+  have hcomp : ∀ (ψ : ℝ → ℝ), IsBoundedLip ψ → ψ ∘ X ∈ S.vars := fun ψ hψ ↦
+    S.comp_lip_mem (fun v : Fin 1 → ℝ ↦ ψ (v 0))
+      (hψ.comp (LipschitzWith.of_dist_le_mul fun u v ↦ by
+        calc dist (u 0) (v 0) ≤ dist u v := dist_le_pi_dist u v 0
+          _ = ↑(1 : NNReal) * dist u v := by simp))
+      (fun _ ↦ X) (fun _ ↦ hX)
+  have hramp_mem : (fun ω ↦ max 0 (min 1 (|X ω| - M))) ∈ S.vars :=
+    hcomp _ (isBoundedLip_rampUp M)
+  have hsmul_mem : M⁻¹ • (fun ω ↦ |X ω|) ∈ S.vars := S.vars.smul_mem M⁻¹ habs
+  have hpt : (fun ω ↦ max 0 (min 1 (|X ω| - M))) ≤ M⁻¹ • (fun ω ↦ |X ω|) := by
+    intro ω
+    change max 0 (min 1 (|X ω| - M)) ≤ M⁻¹ * |X ω|
+    rcases le_or_gt |X ω| M with hle | hgt
+    · have hmin0 : min 1 (|X ω| - M) ≤ 0 := (min_le_right _ _).trans (by linarith)
+      rw [max_eq_left hmin0]
+      exact mul_nonneg (inv_nonneg.mpr hM.le) (abs_nonneg (X ω))
+    · have h1 : 1 < M⁻¹ * |X ω| := by
+        rw [inv_mul_eq_div, one_lt_div hM]
+        exact hgt
+      exact (max_le zero_le_one (min_le_left _ _)).trans h1.le
+  refine ⟨M, hM, ?_⟩
+  have hmono := (S.mono hramp_mem hsmul_mem hpt).trans_eq (S.pos_hom (inv_nonneg.mpr hM.le) habs)
+  have hlt : M⁻¹ * a < ε := by
+    have hinv : M⁻¹ = ε / (a + 1) := by simp [M]
+    rw [hinv, div_mul_eq_mul_div, div_lt_iff₀ (by linarith : 0 < a + 1)]
+    nlinarith
+  exact hmono.trans_lt hlt
 
 end TightnessDef
 
@@ -719,12 +767,348 @@ private lemma upperExpectation_map_onePointProj_trunc_eq {Ω : Type*}
 
 public section
 
-/-- **Hu–Li / Li–Lin compact-convex credal representation (`(4.1)` `\label{phi}`)**:
-if `X ∈ S.vars` has tight sublinear distribution under `S`, there exists a nonempty, convex,
-narrowly compact set `P₀` of Borel probability measures on `ℝ` such that
-`𝔼[φ(X)] = 𝔼^{P₀}[φ]` for every `φ ∈ C_{b,Lip}(ℝ)`. -/
-theorem exists_weaklyCompact_convex_credal_rep {Ω : Type*} {S : SublinearExpectationSpace Ω}
-    {X : Ω → ℝ} (hX : X ∈ S.vars) (htight : IsTightDist S X) :
+/-- If `Y ∈ S.vars` on `(Ω, ℋ, 𝔼)` and a measurable `Z : Ω' → ℝ` under a nonempty credal family
+`P₀` of probability measures share the same expectations on all `ψ ∈ C_{b,Lip}(ℝ)`, then they also
+share the same expectation on any `φ ∈ C_b(ℝ)` such that `φ ∘ Y ∈ S.vars`. -/
+theorem exp_comp_eq_upperExpectation_of_boundedLip_eq
+    {Ω Ω' : Type*} [MeasurableSpace Ω']
+    {S : SublinearExpectationSpace Ω} {Y : Ω → ℝ} (hY : Y ∈ S.vars)
+    {P₀ : Set (Measure Ω')} (hne : P₀.Nonempty) (hprob : ∀ P ∈ P₀, IsProbabilityMeasure P)
+    {Z : Ω' → ℝ} (hZ : Measurable Z)
+    (hrep : ∀ ψ : ℝ → ℝ, IsBoundedLip ψ →
+      S.exp (ψ ∘ Y) = ProbabilityTheory.upperExpectation P₀ (ψ ∘ Z))
+    (φ : ℝ →ᵇ ℝ) (hφY : (fun ω ↦ φ (Y ω)) ∈ S.vars) :
+    S.exp (fun ω ↦ φ (Y ω)) = ProbabilityTheory.upperExpectation P₀ (fun ω' ↦ φ (Z ω')) := by
+  let M : ℝ := ‖φ‖
+  have hM0 : 0 ≤ M := norm_nonneg φ
+  have hφ_bdd : ∀ x : ℝ, |φ x| ≤ M := fun x ↦ by
+    simpa [Real.norm_eq_abs, M] using φ.norm_coe_le_norm x
+  have hdiff : ∀ ε > 0,
+      |S.exp (fun ω ↦ φ (Y ω)) -
+        ProbabilityTheory.upperExpectation P₀ (fun ω' ↦ φ (Z ω'))| ≤ ε := by
+    intro ε hε
+    obtain ⟨R, _, hR_lt⟩ := IsTightDist.of_mem_vars hY (ε / (8 * (M + 1))) (by positivity)
+    let η : ℝ → ℝ := fun x ↦ max 0 (min 1 (|x| - R))
+    have hη_lip : IsBoundedLip η := isBoundedLip_rampUp R
+    have hη_nonneg : ∀ x : ℝ, 0 ≤ η x := fun _ ↦ le_max_left 0 _
+    have hη_le1 : ∀ x : ℝ, η x ≤ 1 := fun _ ↦ max_le zero_le_one (min_le_left _ _)
+    obtain ⟨ψ, hψ_lip, hψ_bdd, hψ_near⟩ :=
+      exists_isBoundedLip_approx_on_Icc φ (R + 1) (show 0 < ε / 4 by positivity)
+    have hpt : ∀ x : ℝ, |φ x - ψ x| ≤ ε / 4 + 2 * M * η x := fun x ↦ by
+      rcases le_or_gt |x| (R + 1) with hle | hgt
+      · have h1 := hψ_near x hle
+        have h2 : 0 ≤ 2 * M * η x := mul_nonneg (by positivity) (hη_nonneg x)
+        linarith
+      · have hη1 : η x = 1 := by
+          dsimp only [η]
+          rw [min_eq_left (by linarith), max_eq_right zero_le_one]
+        have h1 : |φ x - ψ x| ≤ 2 * M := by
+          calc |φ x - ψ x| ≤ |φ x| + |ψ x| := abs_sub _ _
+            _ ≤ M + M := add_le_add (hφ_bdd x) (hψ_bdd x)
+            _ = 2 * M := by ring
+        rw [hη1, mul_one]; linarith
+    have hηY_mem : η ∘ Y ∈ S.vars := comp_mem_of_isBoundedLip S hY hη_lip
+    have hψY_mem : ψ ∘ Y ∈ S.vars := comp_mem_of_isBoundedLip S hY hψ_lip
+    have hS_bound :
+        |S.exp (fun ω ↦ φ (Y ω)) - S.exp (ψ ∘ Y)| ≤ ε / 4 + 2 * M * S.exp (η ∘ Y) := by
+      have habs_mem : (fun ω ↦ |φ (Y ω) - ψ (Y ω)|) ∈ S.vars :=
+        S.abs_mem _ (S.vars.sub_mem hφY hψY_mem)
+      have h_abs : |S.exp (fun ω ↦ φ (Y ω)) - S.exp (ψ ∘ Y)| ≤
+          S.exp (fun ω ↦ |φ (Y ω) - ψ (Y ω)|) := by
+        have h1 := (S.mono hφY (S.vars.add_mem hψY_mem habs_mem) fun ω ↦ by
+          change φ (Y ω) ≤ ψ (Y ω) + |φ (Y ω) - ψ (Y ω)|
+          linarith [le_abs_self (φ (Y ω) - ψ (Y ω))]).trans (S.subadditive hψY_mem habs_mem)
+        have h2 := (S.mono hψY_mem (S.vars.add_mem hφY habs_mem) fun ω ↦ by
+          change ψ (Y ω) ≤ φ (Y ω) + |φ (Y ω) - ψ (Y ω)|
+          linarith [neg_abs_le (φ (Y ω) - ψ (Y ω))]).trans (S.subadditive hφY habs_mem)
+        exact abs_sub_le_iff.mpr ⟨by linarith, by linarith⟩
+      have hrhs_mem : (fun ω ↦ ε / 4 + 2 * M * η (Y ω)) ∈ S.vars :=
+        S.vars.add_mem (S.const_mem (ε / 4)) (S.vars.smul_mem (2 * M) hηY_mem)
+      have hmono := S.mono habs_mem hrhs_mem fun ω ↦ hpt (Y ω)
+      have hrhs_eq : S.exp (fun ω ↦ ε / 4 + 2 * M * η (Y ω)) = ε / 4 + 2 * M * S.exp (η ∘ Y) := by
+        have hcomm : (fun ω ↦ ε / 4 + 2 * M * η (Y ω)) =
+            fun ω ↦ ((2 * M) • (η ∘ Y)) ω + ε / 4 := by
+          ext ω; simp [add_comm]
+        rw [hcomm, S.exp_add_const (S.vars.smul_mem (2 * M) hηY_mem) (ε / 4),
+          S.pos_hom (by positivity) hηY_mem, add_comm]
+      exact h_abs.trans (hmono.trans_eq hrhs_eq)
+    have hP_bound :
+        |ProbabilityTheory.upperExpectation P₀ (fun ω' ↦ φ (Z ω')) -
+          ProbabilityTheory.upperExpectation P₀ (ψ ∘ Z)| ≤
+        ε / 4 + 2 * M * ProbabilityTheory.upperExpectation P₀ (η ∘ Z) := by
+      have hint_φ : ∀ P ∈ P₀, Integrable (fun ω' ↦ φ (Z ω')) P := fun P hP ↦ by
+        have := hprob P hP
+        exact Integrable.of_bound (φ.continuous.measurable.comp hZ).aestronglyMeasurable M
+          (Eventually.of_forall fun ω' ↦ by simpa [Real.norm_eq_abs] using hφ_bdd (Z ω'))
+      have hint_ψ : ∀ P ∈ P₀, Integrable (ψ ∘ Z) P := fun P hP ↦ by
+        have := hprob P hP
+        exact Integrable.of_bound (hψ_lip.continuous.measurable.comp hZ).aestronglyMeasurable M
+          (Eventually.of_forall fun ω' ↦ by simpa [Real.norm_eq_abs] using hψ_bdd (Z ω'))
+      have hint_η : ∀ P ∈ P₀, Integrable (η ∘ Z) P := fun P hP ↦ by
+        have := hprob P hP
+        exact Integrable.of_bound (hη_lip.continuous.measurable.comp hZ).aestronglyMeasurable 1
+          (Eventually.of_forall fun ω' ↦ by
+            rw [Real.norm_eq_abs, Function.comp_apply, abs_of_nonneg (hη_nonneg _)]
+            exact hη_le1 _)
+      have hbdd_φ : BddAbove ((fun P : Measure Ω' ↦ ∫ ω', φ (Z ω') ∂P) '' P₀) :=
+        ⟨M, by
+          rintro _ ⟨P, hP, rfl⟩; have := hprob P hP
+          exact (integral_mono (hint_φ P hP) (integrable_const M) fun ω' ↦
+            (abs_le.mp (hφ_bdd _)).2).trans_eq (by simp [probReal_univ])⟩
+      have hbdd_ψ : BddAbove ((fun P : Measure Ω' ↦ ∫ ω', (ψ ∘ Z) ω' ∂P) '' P₀) :=
+        ⟨M, by
+          rintro _ ⟨P, hP, rfl⟩; have := hprob P hP
+          exact (integral_mono (hint_ψ P hP) (integrable_const M) fun ω' ↦
+            (abs_le.mp (hψ_bdd _)).2).trans_eq (by simp [probReal_univ])⟩
+      have hbdd_η : BddAbove ((fun P : Measure Ω' ↦ ∫ ω', (η ∘ Z) ω' ∂P) '' P₀) :=
+        ⟨1, by
+          rintro _ ⟨P, hP, rfl⟩; have := hprob P hP
+          exact (integral_mono (hint_η P hP) (integrable_const 1) fun ω' ↦
+            hη_le1 _).trans_eq (by simp [probReal_univ])⟩
+      rw [abs_sub_le_iff]
+      refine ⟨?_, ?_⟩
+      · rw [sub_le_iff_le_add, ProbabilityTheory.upperExpectation_apply]
+        refine csSup_le (hne.image _) ?_
+        rintro _ ⟨P, hP, rfl⟩
+        have := hprob P hP
+        have hle_P : ∫ ω', φ (Z ω') ∂P ≤
+            (∫ ω', (ψ ∘ Z) ω' ∂P) + ε / 4 + 2 * M * ∫ ω', (η ∘ Z) ω' ∂P := by
+          have hadd : Integrable (fun ω' ↦ ε / 4 + 2 * M * (η ∘ Z) ω') P :=
+            (integrable_const (ε / 4)).add ((hint_η P hP).const_mul (2 * M))
+          calc ∫ ω', φ (Z ω') ∂P
+            _ ≤ ∫ ω', ((ψ ∘ Z) ω' + (ε / 4 + 2 * M * (η ∘ Z) ω')) ∂P :=
+                integral_mono (hint_φ P hP) ((hint_ψ P hP).add hadd) fun ω' ↦ by
+                  dsimp only [Function.comp_apply]
+                  linarith [(abs_le.mp (hpt (Z ω'))).2]
+            _ = (∫ ω', (ψ ∘ Z) ω' ∂P) + ε / 4 + 2 * M * ∫ ω', (η ∘ Z) ω' ∂P := by
+                rw [integral_add (hint_ψ P hP) hadd,
+                  integral_add (integrable_const (ε / 4)) ((hint_η P hP).const_mul (2 * M)),
+                  integral_const_mul]; simp [probReal_univ]; ring
+        have h1 := ProbabilityTheory.le_upperExpectation_of_mem hbdd_ψ hP
+        have h2 := ProbabilityTheory.le_upperExpectation_of_mem hbdd_η hP
+        nlinarith
+      · rw [sub_le_iff_le_add, ProbabilityTheory.upperExpectation_apply]
+        refine csSup_le (hne.image _) ?_
+        rintro _ ⟨P, hP, rfl⟩
+        have := hprob P hP
+        have hle_P : ∫ ω', (ψ ∘ Z) ω' ∂P ≤
+            (∫ ω', φ (Z ω') ∂P) + ε / 4 + 2 * M * ∫ ω', (η ∘ Z) ω' ∂P := by
+          have hadd : Integrable (fun ω' ↦ ε / 4 + 2 * M * (η ∘ Z) ω') P :=
+            (integrable_const (ε / 4)).add ((hint_η P hP).const_mul (2 * M))
+          calc ∫ ω', (ψ ∘ Z) ω' ∂P
+            _ ≤ ∫ ω', (φ (Z ω') + (ε / 4 + 2 * M * (η ∘ Z) ω')) ∂P :=
+                integral_mono (hint_ψ P hP) ((hint_φ P hP).add hadd) fun ω' ↦ by
+                  dsimp only [Function.comp_apply]
+                  linarith [(abs_le.mp (hpt (Z ω'))).1]
+            _ = (∫ ω', φ (Z ω') ∂P) + ε / 4 + 2 * M * ∫ ω', (η ∘ Z) ω' ∂P := by
+                rw [integral_add (hint_φ P hP) hadd,
+                  integral_add (integrable_const (ε / 4)) ((hint_η P hP).const_mul (2 * M)),
+                  integral_const_mul]; simp [probReal_univ]; ring
+        have h1 := ProbabilityTheory.le_upperExpectation_of_mem hbdd_φ hP
+        have h2 := ProbabilityTheory.le_upperExpectation_of_mem hbdd_η hP
+        nlinarith
+    have hη_eq : ProbabilityTheory.upperExpectation P₀ (η ∘ Z) = S.exp (η ∘ Y) :=
+      (hrep η hη_lip).symm
+    have hψ_eq : S.exp (ψ ∘ Y) = ProbabilityTheory.upperExpectation P₀ (ψ ∘ Z) := hrep ψ hψ_lip
+    have h2M_lt : 2 * M * S.exp (η ∘ Y) ≤ ε / 4 := by
+      have h0 : 0 ≤ S.exp (η ∘ Y) := S.const_le_exp_of_const_le hηY_mem fun ω ↦ hη_nonneg _
+      have hM_le : 2 * M ≤ 2 * (M + 1) := by linarith
+      calc 2 * M * S.exp (η ∘ Y)
+        _ ≤ 2 * (M + 1) * S.exp (η ∘ Y) := mul_le_mul_of_nonneg_right hM_le h0
+        _ ≤ 2 * (M + 1) * (ε / (8 * (M + 1))) :=
+            mul_le_mul_of_nonneg_left hR_lt.le (by positivity)
+        _ = ε / 4 := by field_simp [show M + 1 ≠ 0 by positivity]; ring
+    rw [hη_eq] at hP_bound
+    calc |S.exp (fun ω ↦ φ (Y ω)) -
+            ProbabilityTheory.upperExpectation P₀ (fun ω' ↦ φ (Z ω'))|
+      _ ≤ |S.exp (fun ω ↦ φ (Y ω)) - S.exp (ψ ∘ Y)| +
+            |ProbabilityTheory.upperExpectation P₀ (fun ω' ↦ φ (Z ω')) -
+              ProbabilityTheory.upperExpectation P₀ (ψ ∘ Z)| := by
+          rw [hψ_eq, abs_sub_comm (ProbabilityTheory.upperExpectation P₀ (fun ω' ↦ φ (Z ω')))]
+          simpa [sub_add_sub_cancel] using abs_add_le
+            (S.exp (fun ω ↦ φ (Y ω)) - ProbabilityTheory.upperExpectation P₀ (ψ ∘ Z))
+            (ProbabilityTheory.upperExpectation P₀ (ψ ∘ Z) -
+              ProbabilityTheory.upperExpectation P₀ (fun ω' ↦ φ (Z ω')))
+      _ ≤ (ε / 4 + 2 * M * S.exp (η ∘ Y)) + (ε / 4 + 2 * M * S.exp (η ∘ Y)) :=
+          add_le_add hS_bound hP_bound
+      _ ≤ (ε / 4 + ε / 4) + (ε / 4 + ε / 4) := by linarith
+      _ = ε := by ring
+  exact eq_of_abs_sub_nonpos (le_of_forall_pos_le_add fun ε hε ↦ by linarith [hdiff ε hε])
+
+end
+
+private noncomputable def probToWeakDual (μ : ProbabilityMeasure ℝ) :
+    WeakDual ℝ (ℝ →ᵇ ℝ) :=
+  StrongDual.toWeakDual <|
+    LinearMap.mkContinuous
+      { toFun := fun f : ℝ →ᵇ ℝ ↦ ∫ x, f x ∂(μ : Measure ℝ)
+        map_add' := fun f g ↦ integral_add (f.integrable (μ : Measure ℝ))
+          (g.integrable (μ : Measure ℝ))
+        map_smul' := fun c f ↦ by
+          change ∫ x, c * f x ∂(μ : Measure ℝ) = c * ∫ x, f x ∂(μ : Measure ℝ)
+          exact integral_const_mul c (⇑f) }
+      1
+      (fun f ↦ by
+        simp only [LinearMap.coe_mk, AddHom.coe_mk, one_mul, Real.norm_eq_abs]
+        have h := MeasureTheory.norm_integral_le_of_norm_le_const (μ := (μ : Measure ℝ))
+          (C := ‖f‖) (Eventually.of_forall fun x ↦ f.norm_coe_le_norm x)
+        simpa [Real.norm_eq_abs, probReal_univ] using h)
+
+private lemma continuous_probToWeakDual : Continuous probToWeakDual :=
+  WeakDual.continuous_of_continuous_eval fun f ↦
+    ProbabilityMeasure.continuous_integral_boundedContinuousFunction f
+
+private lemma injective_probToWeakDual : Function.Injective probToWeakDual := by
+  intro μ₁ μ₂ h
+  have hint : ∀ f : ℝ →ᵇ ℝ, ∫ x, f x ∂(μ₁ : Measure ℝ) = ∫ x, f x ∂(μ₂ : Measure ℝ) :=
+    fun f ↦ congrArg (fun L : WeakDual ℝ (ℝ →ᵇ ℝ) ↦ L f) h
+  have ht2 : Tendsto (fun _ : ℕ ↦ μ₁) atTop (𝓝 μ₂) :=
+    ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.mpr fun f ↦ by
+      simp [hint f]
+  exact tendsto_nhds_unique tendsto_const_nhds ht2
+
+private lemma subset_of_upperExpectation_eq_boundedLip
+    {Ω : Type*} {S : SublinearExpectationSpace Ω} {X : Ω → ℝ} (hX : X ∈ S.vars)
+    {P₀ Q₀ : Set (Measure ℝ)}
+    (hPne : P₀.Nonempty) (hPconv : Convex ℝ≥0 P₀)
+    (hPprob : ∀ ν ∈ P₀, IsProbabilityMeasure ν)
+    (hPcomp : IsCompact {ν : ProbabilityMeasure ℝ | (ν : Measure ℝ) ∈ P₀})
+    (hQprob : ∀ ν ∈ Q₀, IsProbabilityMeasure ν)
+    (hPrep : ∀ φ : ℝ → ℝ, IsBoundedLip φ →
+      S.exp (φ ∘ X) = ProbabilityTheory.upperExpectation P₀ φ)
+    (hQrep : ∀ φ : ℝ → ℝ, IsBoundedLip φ →
+      S.exp (φ ∘ X) = ProbabilityTheory.upperExpectation Q₀ φ) :
+    Q₀ ⊆ P₀ := by
+  intro ν₀ hν₀
+  by_contra hν₀_not
+  let μ₀ : ProbabilityMeasure ℝ := ⟨ν₀, hQprob ν₀ hν₀⟩
+  let K : Set (ProbabilityMeasure ℝ) := {ν : ProbabilityMeasure ℝ | (ν : Measure ℝ) ∈ P₀}
+  let s : Set (WeakDual ℝ (ℝ →ᵇ ℝ)) := probToWeakDual '' K
+  have hμ₀_notK : μ₀ ∉ K := hν₀_not
+  have hs_closed : IsClosed s := (hPcomp.image continuous_probToWeakDual).isClosed
+  have hs_conv : Convex ℝ s := by
+    rintro _ ⟨μ₁, hμ₁, rfl⟩ _ ⟨μ₂, hμ₂, rfl⟩ a b ha hb hab
+    let a' : ℝ≥0 := ⟨a, ha⟩
+    let b' : ℝ≥0 := ⟨b, hb⟩
+    have hab' : a' + b' = 1 := NNReal.eq hab
+    have hν_mem : a' • (μ₁ : Measure ℝ) + b' • (μ₂ : Measure ℝ) ∈ P₀ :=
+      hPconv hμ₁ hμ₂ zero_le zero_le hab'
+    let μ : ProbabilityMeasure ℝ := ⟨a' • (μ₁ : Measure ℝ) + b' • (μ₂ : Measure ℝ),
+      hPprob _ hν_mem⟩
+    refine ⟨μ, hν_mem, ?_⟩
+    apply DFunLike.ext
+    intro f
+    have hint1 : Integrable (⇑f) (μ₁ : Measure ℝ) := f.integrable _
+    have hint2 : Integrable (⇑f) (μ₂ : Measure ℝ) := f.integrable _
+    change ∫ x, f x ∂((a' : ℝ≥0∞) • (μ₁ : Measure ℝ) + (b' : ℝ≥0∞) • (μ₂ : Measure ℝ)) =
+      a * ∫ x, f x ∂(μ₁ : Measure ℝ) + b * ∫ x, f x ∂(μ₂ : Measure ℝ)
+    rw [integral_add_measure (hint1.smul_measure ENNReal.coe_ne_top)
+          (hint2.smul_measure ENNReal.coe_ne_top),
+      integral_smul_measure, integral_smul_measure]
+    simp only [smul_eq_mul]; rfl
+  have hnotmem : probToWeakDual μ₀ ∉ s := by
+    rintro ⟨μ, hμ, hEq⟩
+    exact hμ₀_notK (injective_probToWeakDual hEq ▸ hμ)
+  let : LocallyConvexSpace ℝ (WeakDual ℝ (ℝ →ᵇ ℝ)) :=
+    WeakBilin.locallyConvexSpace (B := topDualPairing ℝ (ℝ →ᵇ ℝ))
+  obtain ⟨Φ, u, hΦs, hΦμ₀⟩ := geometric_hahn_banach_closed_point hs_conv hs_closed hnotmem
+  obtain ⟨f, hf⟩ := LinearMap.dualEmbedding_surjective (topDualPairing ℝ (ℝ →ᵇ ℝ)) Φ
+  have hf_P : ∀ ν ∈ P₀, ∫ x, f x ∂ν < u := fun ν hν ↦ by
+    have h := hΦs _ ⟨⟨ν, hPprob ν hν⟩, hν, rfl⟩; rw [← hf] at h; exact h
+  have hf_μ₀ : u < ∫ x, f x ∂ν₀ := by
+    have h := hΦμ₀; rw [← hf] at h; exact h
+  let δ : ℝ := (∫ x, f x ∂ν₀) - u
+  have hδ : 0 < δ := sub_pos.mpr hf_μ₀
+  let M : ℝ := ‖f‖
+  have hM0 : 0 ≤ M := norm_nonneg f
+  have hf_bdd : ∀ x : ℝ, |f x| ≤ M := fun x ↦ by
+    simpa [Real.norm_eq_abs, M] using f.norm_coe_le_norm x
+  obtain ⟨R, _, hR_lt⟩ := IsTightDist.of_mem_vars hX (δ / (8 * (M + 1))) (by positivity)
+  let η : ℝ → ℝ := fun x ↦ max 0 (min 1 (|x| - R))
+  have hη_lip : IsBoundedLip η := isBoundedLip_rampUp R
+  have hη_nonneg : ∀ x : ℝ, 0 ≤ η x := fun _ ↦ le_max_left 0 _
+  have hη_le1 : ∀ x : ℝ, η x ≤ 1 := fun _ ↦ max_le zero_le_one (min_le_left _ _)
+  obtain ⟨φ, hφ_lip, hφ_bdd, hφ_near⟩ :=
+    exists_isBoundedLip_approx_on_Icc f (R + 1) (show 0 < δ / 4 by positivity)
+  have hpt : ∀ x : ℝ, |f x - φ x| ≤ δ / 4 + 2 * M * η x := fun x ↦ by
+    rcases le_or_gt |x| (R + 1) with hle | hgt
+    · have h1 := hφ_near x hle
+      have h2 : 0 ≤ 2 * M * η x := mul_nonneg (by positivity) (hη_nonneg x)
+      linarith
+    · have hη1 : η x = 1 := by
+        dsimp only [η]; rw [min_eq_left (by linarith), max_eq_right zero_le_one]
+      have h1 : |f x - φ x| ≤ 2 * M := by
+        calc |f x - φ x| ≤ |f x| + |φ x| := abs_sub _ _
+          _ ≤ M + M := add_le_add (hf_bdd x) (hφ_bdd x)
+          _ = 2 * M := by ring
+      rw [hη1, mul_one]; linarith
+  have hint_φ : ∀ ν : Measure ℝ, IsProbabilityMeasure ν → Integrable φ ν := fun ν _ ↦
+    Integrable.of_bound hφ_lip.continuous.aestronglyMeasurable M
+      (Eventually.of_forall fun x ↦ by simpa [Real.norm_eq_abs] using hφ_bdd x)
+  have hint_η : ∀ ν : Measure ℝ, IsProbabilityMeasure ν → Integrable η ν := fun ν _ ↦
+    Integrable.of_bound hη_lip.continuous.aestronglyMeasurable 1
+      (Eventually.of_forall fun x ↦ by
+        rw [Real.norm_eq_abs, abs_of_nonneg (hη_nonneg x)]; exact hη_le1 x)
+  have hbdd_η : ∀ (R₀ : Set (Measure ℝ)), (∀ ν ∈ R₀, IsProbabilityMeasure ν) →
+      BddAbove ((fun ν : Measure ℝ ↦ ∫ x, η x ∂ν) '' R₀) := fun R₀ hRprob ↦
+    ⟨1, by rintro _ ⟨ν, hν, rfl⟩; have := hRprob ν hν; exact (integral_mono (hint_η ν ‹_›)
+      (integrable_const 1) hη_le1).trans_eq (by simp [probReal_univ])⟩
+  have hbdd_φ_Q : BddAbove ((fun ν : Measure ℝ ↦ ∫ x, φ x ∂ν) '' Q₀) :=
+    ⟨M, by rintro _ ⟨ν, hν, rfl⟩; have := hQprob ν hν; exact (integral_mono (hint_φ ν ‹_›)
+      (integrable_const M) fun x ↦ (abs_le.mp (hφ_bdd x)).2).trans_eq (by simp [probReal_univ])⟩
+  have h2M_lt : 2 * M * S.exp (η ∘ X) < δ / 4 := by
+    have hη_mem : η ∘ X ∈ S.vars := comp_mem_of_isBoundedLip S hX hη_lip
+    have h0 : 0 ≤ S.exp (η ∘ X) := S.const_le_exp_of_const_le hη_mem fun ω ↦ hη_nonneg _
+    have hM_lt : 2 * M < 2 * (M + 1) := by linarith
+    calc 2 * M * S.exp (η ∘ X)
+      _ ≤ 2 * (M + 1) * S.exp (η ∘ X) := mul_le_mul_of_nonneg_right hM_lt.le h0
+      _ < 2 * (M + 1) * (δ / (8 * (M + 1))) := mul_lt_mul_of_pos_left hR_lt (by positivity)
+      _ = δ / 4 := by field_simp [show M + 1 ≠ 0 by positivity]; ring
+  have hP_le : ProbabilityTheory.upperExpectation P₀ φ ≤ u + δ / 2 := by
+    rw [ProbabilityTheory.upperExpectation_apply]
+    refine csSup_le (hPne.image _) ?_
+    rintro _ ⟨ν, hν, rfl⟩
+    have := hPprob ν hν
+    have hη_le : ∫ x, η x ∂ν ≤ S.exp (η ∘ X) := by
+      rw [hPrep η hη_lip]; exact ProbabilityTheory.le_upperExpectation_of_mem (hbdd_η P₀ hPprob) hν
+    have hadd : Integrable (fun x ↦ δ / 4 + 2 * M * η x) ν :=
+      (integrable_const (δ / 4)).add ((hint_η ν ‹_›).const_mul (2 * M))
+    have hle_ν : ∫ x, φ x ∂ν ≤ (∫ x, f x ∂ν) + δ / 4 + 2 * M * ∫ x, η x ∂ν := by
+      calc ∫ x, φ x ∂ν
+        _ ≤ ∫ x, (f x + (δ / 4 + 2 * M * η x)) ∂ν :=
+            integral_mono (hint_φ ν ‹_›) ((f.integrable ν).add hadd) fun x ↦ by
+              linarith [(abs_le.mp (hpt x)).1]
+        _ = (∫ x, f x ∂ν) + δ / 4 + 2 * M * ∫ x, η x ∂ν := by
+            rw [integral_add (f.integrable ν) hadd,
+              integral_add (integrable_const (δ / 4)) ((hint_η ν ‹_›).const_mul (2 * M)),
+              integral_const_mul]; simp [probReal_univ]; ring
+    have hf_lt := hf_P ν hν
+    nlinarith
+  have hQ_gt : u + δ / 2 < ProbabilityTheory.upperExpectation Q₀ φ := by
+    have := hQprob ν₀ hν₀
+    have hη_le : ∫ x, η x ∂ν₀ ≤ S.exp (η ∘ X) := by
+      rw [hQrep η hη_lip]
+      exact ProbabilityTheory.le_upperExpectation_of_mem (hbdd_η Q₀ hQprob) hν₀
+    have hadd : Integrable (fun x ↦ δ / 4 + 2 * M * η x) ν₀ :=
+      (integrable_const (δ / 4)).add ((hint_η ν₀ ‹_›).const_mul (2 * M))
+    have hle_ν₀ : ∫ x, f x ∂ν₀ ≤ (∫ x, φ x ∂ν₀) + δ / 4 + 2 * M * ∫ x, η x ∂ν₀ := by
+      calc ∫ x, f x ∂ν₀
+        _ ≤ ∫ x, (φ x + (δ / 4 + 2 * M * η x)) ∂ν₀ :=
+            integral_mono (f.integrable ν₀) ((hint_φ ν₀ ‹_›).add hadd) fun x ↦ by
+              linarith [(abs_le.mp (hpt x)).2]
+        _ = (∫ x, φ x ∂ν₀) + δ / 4 + 2 * M * ∫ x, η x ∂ν₀ := by
+            rw [integral_add (hint_φ ν₀ ‹_›) hadd,
+              integral_add (integrable_const (δ / 4)) ((hint_η ν₀ ‹_›).const_mul (2 * M)),
+              integral_const_mul]; simp [probReal_univ]; ring
+    have hle_Q := ProbabilityTheory.le_upperExpectation_of_mem hbdd_φ_Q hν₀
+    dsimp only [δ] at hle_ν₀ h2M_lt ⊢
+    nlinarith
+  have hEq : ProbabilityTheory.upperExpectation P₀ φ = ProbabilityTheory.upperExpectation Q₀ φ :=
+    (hPrep φ hφ_lip).symm.trans (hQrep φ hφ_lip)
+  linarith
+
+private lemma exists_credal_rep_aux {Ω : Type*} {S : SublinearExpectationSpace Ω}
+    {X : Ω → ℝ} (hX : X ∈ S.vars) :
     ∃ P₀ : Set (Measure ℝ),
       P₀.Nonempty ∧
       Convex ℝ≥0 P₀ ∧
@@ -732,6 +1116,7 @@ theorem exists_weaklyCompact_convex_credal_rep {Ω : Type*} {S : SublinearExpect
       IsCompact {ν : ProbabilityMeasure ℝ | (ν : Measure ℝ) ∈ P₀} ∧
       ∀ φ : ℝ → ℝ, IsBoundedLip φ →
         S.exp (φ ∘ X) = ProbabilityTheory.upperExpectation P₀ φ := by
+  have htight : IsTightDist S X := IsTightDist.of_mem_vars hX
   let M_hat := onePointCredalSet S X
   have hM_ne : M_hat.Nonempty := by
     obtain ⟨μ, hμ, _⟩ := exists_mem_onePointCredalSet_integral_eq S hX 0
@@ -922,6 +1307,27 @@ theorem exists_weaklyCompact_convex_credal_rep {Ω : Type*} {S : SublinearExpect
         _ = ε := add_halves ε
     exact eq_of_abs_sub_nonpos (le_of_forall_pos_le_add fun ε hε ↦ by
       linarith [hdiff_zero ε hε])
+
+public section
+
+/-- **Hu–Li / Li–Lin compact-convex credal representation (eq. `(4.1)`)**:
+for every `X ∈ S.vars`, there exists a unique nonempty, convex, narrowly compact set `P₀` of
+Borel probability measures on `ℝ` such that `𝔼[φ(X)] = 𝔼^{P₀}[φ]` for every `φ ∈ C_{b,Lip}(ℝ)`. -/
+theorem exists_weaklyCompact_convex_credal_rep {Ω : Type*} {S : SublinearExpectationSpace Ω}
+    {X : Ω → ℝ} (hX : X ∈ S.vars) :
+    ∃! P₀ : Set (Measure ℝ),
+      P₀.Nonempty ∧
+      Convex ℝ≥0 P₀ ∧
+      (∀ ν ∈ P₀, IsProbabilityMeasure ν) ∧
+      IsCompact {ν : ProbabilityMeasure ℝ | (ν : Measure ℝ) ∈ P₀} ∧
+      ∀ φ : ℝ → ℝ, IsBoundedLip φ →
+        S.exp (φ ∘ X) = ProbabilityTheory.upperExpectation P₀ φ := by
+  obtain ⟨P₀, hPne, hPconv, hPprob, hPcomp, hPrep⟩ := exists_credal_rep_aux hX
+  refine ⟨P₀, ⟨hPne, hPconv, hPprob, hPcomp, hPrep⟩, fun Q₀ hQ₀ ↦ ?_⟩
+  obtain ⟨hQne, hQconv, hQprob, hQcomp, hQrep⟩ := hQ₀
+  exact Set.Subset.antisymm
+    (subset_of_upperExpectation_eq_boundedLip hX hPne hPconv hPprob hPcomp hQprob hPrep hQrep)
+    (subset_of_upperExpectation_eq_boundedLip hX hQne hQconv hQprob hQcomp hPprob hQrep hPrep)
 
 end
 

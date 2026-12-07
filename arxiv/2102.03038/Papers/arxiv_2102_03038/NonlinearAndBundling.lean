@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Guillermo Gallego and Gerardo Berbeglia, "Bounds and Heuristics for Multi-Product Personalized
-Pricing", arXiv:2102.03038 (v1), https://arxiv.org/abs/2102.03038. Original paper copyright (c)
+Pricing", arXiv:2102.03038 (v2), https://arxiv.org/abs/2102.03038. Original paper copyright (c)
 2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 Formalization of Sections 4.3 ("Linear Pricing Versus Non-Linear Personalized Pricing",
 lines 331–344) and 4.4 ("Bundle-size pricing as an approximation to mixed bundling",
 lines 357–361) of Guillermo Gallego and Gerardo Berbeglia, "Bounds and Heuristics for Multi-Product
-Personalized Pricing" (`arXiv:2102.03038v1`):
+Personalized Pricing" (`arXiv:2102.03038v2`):
 
 1. **Linear versus non-linear pricing (Section 4.3, lines 331–333, 336–344)**:
    bundle-size linear factor `bundleSizeFactor n i = i.1 + 1` (for bundle sizes `1, …, n`),
@@ -77,7 +77,7 @@ Personalized Pricing" (`arXiv:2102.03038v1`):
 
 ## Source correspondence
 
-- `PPV9.tex` (`arXiv:2102.03038v1`), Sections 4.3–4.4:
+- `PPV9.tex` (`arXiv:2102.03038v2`), Sections 4.3–4.4:
   - Linear vs. non-linear pricing and Corollary 4 (lines 331–333, 336–344):
     `bundleSizeFactor`, `linearPriceSchedule`, `totalUnitsDemanded`,
     `nonlinearSingleSegment_le_linearBound`, `corollary4_nonlinearPricing_vs_linearPricing`,

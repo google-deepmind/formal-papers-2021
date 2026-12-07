@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mats K. Brun, Elyes Ahmed, Jan Martin
    Nordbotten, Nils Christian Stenseth, "Modeling the process of speciation using a multi-scale
-   framework including error estimates", arXiv:2102.04746 (v1),
+   framework including error estimates", arXiv:2102.04746 (v2),
    https://arxiv.org/abs/2102.04746. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Papers.arxiv_2102_04746.SemiMetric
 
 Formalizes Sections 6.2–6.3 of Mats K. Brun, Elyes Ahmed, Jan Martin Nordbotten, and Nils Christian
 Stenseth, *Modeling the process of speciation using a multi-scale framework including error
-estimates* (`arXiv:2102.04746v1`), under standard Lean axioms. Remark 3.6 (semi-metric zero locus
+estimates* (`arXiv:2102.04746v2`), under standard Lean axioms. Remark 3.6 (semi-metric zero locus
 and failure of the triangle inequality) lives in `Papers/arxiv-2102.04746/SemiMetric.lean`, and
 the Section 6.2 counterexample for single-species $\eta_{\Phi,i}^k$ lives in
 `Papers/arxiv-2102.04746/DetectionErrata.lean`.
@@ -53,7 +53,7 @@ the Section 6.2 counterexample for single-species $\eta_{\Phi,i}^k$ lives in
 ## Formalization notes
 
 - In Section 6.2, Theorem 6.3 (`\label{thm:errorcomponents}`, eq. 6.12c, line 700 of
-  `arXiv:2102.04746v1`), $\eta_{\Phi,i}^k$ is written as
+  `arXiv:2102.04746v2`), $\eta_{\Phi,i}^k$ is written as
   $\tau_k \vertiii{(\Phi^k(s_{h,i}^k) - \Phi_h^k(s_{h,i}^k)) s_{h,i}^k}_{k^\ast}$, evaluating the
   nonlinear first slot at $s_{h,i}^k$ rather than $s_h^k = \sum_{j=1}^s s_{h,j}^k$; see
   `Papers/arxiv-2102.04746/DetectionErrata.lean`.

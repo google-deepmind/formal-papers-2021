@@ -25,7 +25,7 @@ Interval simplices, real and complex generalized algebraic polynomials (GAPs), w
 supremum norms, restricted and unrestricted Bojanov–Chebyshev constants, endpoint-weighted
 positivity counts, log-concavity, regular node systems, and the exponential-logarithmic bridge
 comparing weighted GAP norms on $[a, b]$ with sum-of-translates interval maxima on $[0, 1]$ for
-`arXiv:2112.10169v2`.
+`arXiv:2112.10169v3`.
 
 ## Main declarations
 
@@ -63,7 +63,7 @@ comparing weighted GAP norms on $[a, b]$ with sum-of-translates interval maxima 
 
 ## Source correspondence
 
-Anchored to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v2`),
+Anchored to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v3`),
 Section 1 (lines 169–256) and Section 6 (`\label{sec:applicationsI}`, lines 1346–1498).
 
 ## Formalization Notes

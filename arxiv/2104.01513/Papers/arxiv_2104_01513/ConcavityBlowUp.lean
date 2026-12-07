@@ -17,7 +17,6 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.CauchySchwarz
-import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
 
 /-!
 # Levine's Concavity Lemma, Step I Energy-Growth Bounds, and Step II Lifespan Optimization
@@ -46,31 +45,31 @@ for the constant mean curvature `H`-surface heat flow on a bounded domain `Ω �
 
 ## Main declarations
 
-* `Papers.«arxiv-2104.01513».levine_concavity_inv_pow`,
-  `Papers.«arxiv-2104.01513».levine_concavity_lifespan_le`,
-  `Papers.«arxiv-2104.01513».levine_concavity_blowUp`: Levine's concavity lemma.
-* `Papers.«arxiv-2104.01513».step1_gronwall_lower_bound`,
-  `Papers.«arxiv-2104.01513».bochner_l2_growth_bound`,
-  `Papers.«arxiv-2104.01513».not_exists_global_exponential_vs_sqrt`: Step I ODE/Bochner bounds.
-* `Papers.«arxiv-2104.01513».levineFunctional`,
-  `Papers.«arxiv-2104.01513».levine_concavity_ineq`,
-  `Papers.«arxiv-2104.01513».step2_optimize_bound`: Step II auxiliary functional and upper bound.
+* `Papers.arxiv_2104_01513.levine_concavity_inv_pow`,
+  `Papers.arxiv_2104_01513.levine_concavity_lifespan_le`,
+  `Papers.arxiv_2104_01513.levine_concavity_blowUp`: Levine's concavity lemma.
+* `Papers.arxiv_2104_01513.step1_gronwall_lower_bound`,
+  `Papers.arxiv_2104_01513.bochner_l2_growth_bound`,
+  `Papers.arxiv_2104_01513.not_exists_global_exponential_vs_sqrt`: Step I ODE/Bochner bounds.
+* `Papers.arxiv_2104_01513.levineFunctional`,
+  `Papers.arxiv_2104_01513.levine_concavity_ineq`,
+  `Papers.arxiv_2104_01513.step2_optimize_bound`: Step II auxiliary functional and upper bound.
 
 ## Source correspondence
 
-* Section 2 (`\label{concave}`): `levine_concavity_inv_pow`, `levine_concavity_lifespan_le`,
+* Section 2, Lemma 2: `levine_concavity_inv_pow`, `levine_concavity_lifespan_le`,
   `levine_concavity_bound_of_Ico`, `levine_concavity_not_global`, `levine_concavity_blowUp`,
   `levine_concavity_tendsto_atTop`.
-* Section 2, Theorem 2.1 Step I (`\eqref{monotonicity-2}`–`\eqref{monotonicity-5}` and Minkowski /
+* Section 2, Theorem 1 Step I ((2.7)–(2.10) and Minkowski /
   Hölder bound): `step1_gronwall_lower_bound`, `step1_l2NormSq_lower_bound`,
   `bochner_l2_growth_bound`, `not_exists_global_exponential_vs_sqrt`.
-* Section 2, Theorem 2.1 Step II (`\eqref{F}`–`\eqref{T3}`): `levineFunctional`,
+* Section 2, Theorem 1 Step II ((2.11)–(2.18)): `levineFunctional`,
   `levineFunctionalDeriv`, `hasDerivAt_levineFunctional`, `hasDerivAt_levineFunctionalDeriv`,
   `levine_eta_nonneg`, `sq_doubleIntegral_inner_le`, `levine_concavity_ineq`,
   `levine_functional_lifespan_le`, `step2_optimize_sigma`, `step2_optimize_bound`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -79,7 +78,7 @@ namespace Papers.arxiv_2104_01513
 open Bornology Filter MeasureTheory Metric Set TopologicalSpace
 open scoped ENNReal InnerProductSpace Topology
 
-/-! ### 1. Levine's Concavity Blow-Up Lemma (`\label{concave}`) -/
+/-! ### 1. Levine's Concavity Blow-Up Lemma (Section 2, Lemma 2) -/
 
 section LevineConcavity
 
@@ -128,7 +127,7 @@ private lemma levine_inv_pow_deriv_antitone {ψ ψ' ψ'' : ℝ → ℝ} {θ T : 
   dsimp only [g'']
   linarith
 
-/-- Core inverse-power concavity inequality for Levine's lemma (`\label{concave}`): under
+/-- Core inverse-power concavity inequality for Levine's lemma (Section 2, Lemma 2): under
 `ψ'' ψ - (1 + θ) (ψ')² ≥ 0` on `(0, T)` with `ψ > 0`, `ψ(0) > 0`, the function `ψ(t)^{-θ}`
 satisfies `ψ(t)^{-θ} ≤ ψ(0)^{-θ} (1 - (θ ψ'(0) / ψ(0)) t)` for all `t ∈ [0, T)`. -/
 theorem levine_concavity_inv_pow {ψ ψ' ψ'' : ℝ → ℝ} {θ T : ℝ}
@@ -179,7 +178,7 @@ theorem levine_concavity_inv_pow {ψ ψ' ψ'' : ℝ → ℝ} {θ T : ℝ}
   rw [h0eq] at hht
   linarith
 
-/-- Finite-lifespan bound in Levine's concavity lemma (`\label{concave}`): any positive
+/-- Finite-lifespan bound in Levine's concavity lemma (Section 2, Lemma 2): any positive
 twice-differentiable solution on `[0, T)` satisfying `ψ'' ψ - (1 + θ) (ψ')² ≥ 0` with `θ > 0`,
 `ψ(0) > 0`, and `ψ'(0) > 0` obeys `T ≤ ψ(0) / (θ ψ'(0))`. -/
 theorem levine_concavity_lifespan_le {ψ ψ' ψ'' : ℝ → ℝ} {θ T : ℝ}
@@ -206,7 +205,7 @@ theorem levine_concavity_lifespan_le {ψ ψ' ψ'' : ℝ → ℝ} {θ T : ℝ}
   rw [hzero, mul_zero] at hinv
   exact absurd (Real.rpow_pos_of_pos (hψ_pos tstar htstar_mem) (-θ)) hinv.not_gt
 
-/-- Pointwise blow-up lower bound in Levine's concavity lemma (`\label{concave}`): on `[0, T)`,
+/-- Pointwise blow-up lower bound in Levine's concavity lemma (Section 2, Lemma 2): on `[0, T)`,
 `T ≤ ψ(0) / (θ ψ'(0))` and `ψ(t) ≥ ψ(0) / (1 - (θ ψ'(0) / ψ(0)) t)^{1/θ}`. -/
 theorem levine_concavity_bound_of_Ico {ψ ψ' ψ'' : ℝ → ℝ} {θ T : ℝ}
     (hθ : 0 < θ) (hT : 0 < T) (hψ0 : 0 < ψ 0) (hψ'0 : 0 < ψ' 0)
@@ -246,7 +245,7 @@ theorem levine_concavity_bound_of_Ico {ψ ψ' ψ'' : ℝ → ℝ} {θ T : ℝ}
   rwa [hL, hR] at hpow_inv
 
 /-- Nonexistence of global positive solutions under Levine's concavity inequality
-(`\label{concave}`). -/
+(Section 2, Lemma 2). -/
 theorem levine_concavity_not_global {ψ ψ' ψ'' : ℝ → ℝ} {θ : ℝ}
     (hθ : 0 < θ) (hψ0 : 0 < ψ 0) (hψ'0 : 0 < ψ' 0)
     (hψ_pos : ∀ t ∈ Ici 0, 0 < ψ t) (hψ_cont : ContinuousOn ψ (Ici 0))
@@ -262,7 +261,7 @@ theorem levine_concavity_not_global {ψ ψ' ψ'' : ℝ → ℝ} {θ : ℝ}
     (fun t ht ↦ hψ'_deriv t ht.1) (fun t ht ↦ hineq t ht.1)
   linarith
 
-/-- Strict monotonicity of `ψ` on `[0, T)` in Levine's concavity lemma (`\label{concave}`). -/
+/-- Strict monotonicity of `ψ` on `[0, T)` in Levine's concavity lemma (Section 2, Lemma 2). -/
 theorem levine_concavity_strictMonoOn {ψ ψ' ψ'' : ℝ → ℝ} {θ T : ℝ}
     (hθ : 0 < θ) (hT : 0 < T) (hψ0 : 0 < ψ 0) (hψ'0 : 0 < ψ' 0)
     (hψ_pos : ∀ t ∈ Ico 0 T, 0 < ψ t) (hψ_cont : ContinuousOn ψ (Ico 0 T))
@@ -289,7 +288,7 @@ theorem levine_concavity_strictMonoOn {ψ ψ' ψ'' : ℝ → ℝ} {θ T : ℝ}
     nlinarith
   exact strictMonoOn_of_deriv_pos (convex_Ico 0 T) hψ_cont hderiv_pos
 
-/-- Blow-up conclusion of Levine's concavity lemma (`\label{concave}`): if `ψ` satisfies
+/-- Blow-up conclusion of Levine's concavity lemma (Section 2, Lemma 2): if `ψ` satisfies
 `ψ'' ψ - (1 + θ) (ψ')² ≥ 0` on `[0, T)` with `ψ(0) > 0`, `ψ'(0) > 0`, and admits no finite
 left-limit at `T`, then `T ≤ ψ(0) / (θ ψ'(0))` and `ψ(t) → ∞` as `t → T⁻`. -/
 theorem levine_concavity_blowUp {ψ ψ' ψ'' : ℝ → ℝ} {θ T : ℝ}
@@ -353,11 +352,11 @@ theorem levine_concavity_tendsto_atTop {ψ ψ' ψ'' : ℝ → ℝ} {θ T : ℝ}
 
 end LevineConcavity
 
-/-! ### 2. Step I Gronwall and `L²` Bounds (`\eqref{monotonicity-2}`–`\eqref{monotonicity-5}`) -/
+/-! ### 2. Step I Gronwall and `L²` Bounds ((2.7)–(2.10)) -/
 
 section StepOne
 
-/-- Step I Gronwall lower bound (`\eqref{monotonicity-4}`): if `y' ≥ λ₁ y - 6 e` and
+/-- Step I Gronwall lower bound ((2.9)): if `y' ≥ λ₁ y - 6 e` and
 `e' = -d ≤ 0` on `(0, T)`, with `y, e` continuous on `[0, T)`, then
 `y(t) - (6 / λ₁) e(t) ≥ (y(0) - (6 / λ₁) e(0)) exp(λ₁ t)` on `[0, T)`. -/
 theorem step1_gronwall_lower_bound {y e d y' : ℝ → ℝ} {T lam1 : ℝ}
@@ -410,7 +409,7 @@ theorem step1_gronwall_lower_bound {y e d y' : ℝ → ℝ} {T lam1 : ℝ}
         rw [← mul_assoc, ← Real.exp_add, show lam1 * t + -lam1 * t = 0 by ring,
           Real.exp_zero, one_mul]
 
-/-- Step I `L²` exponential lower bound (`\eqref{monotonicity-5}`): under the hypotheses of
+/-- Step I `L²` exponential lower bound ((2.10)): under the hypotheses of
 `step1_gronwall_lower_bound` and `e(t) ≥ 0` on `[0, T)`,
 `y(t) ≥ (y(0) - (6 / λ₁) e(0)) exp(λ₁ t)` for all `t ∈ [0, T)`. -/
 theorem step1_l2NormSq_lower_bound {y e d y' : ℝ → ℝ} {T lam1 : ℝ}
@@ -429,7 +428,7 @@ theorem step1_l2NormSq_lower_bound {y e d y' : ℝ → ℝ} {T lam1 : ℝ}
     mul_nonneg (div_nonneg (by norm_num) hlam1.le) (he_nonneg t ht)
   linarith
 
-/-- Global (`[0, ∞)`) form of `step1_l2NormSq_lower_bound` (`\eqref{monotonicity-5}`). -/
+/-- Global (`[0, ∞)`) form of `step1_l2NormSq_lower_bound` ((2.10)). -/
 theorem step1_l2NormSq_lower_bound_Ici {y e d y' : ℝ → ℝ} {lam1 : ℝ}
     (hlam1 : 0 < lam1)
     (hy_cont : ContinuousOn y (Ici 0)) (he_cont : ContinuousOn e (Ici 0))
@@ -486,244 +485,98 @@ private lemma continuous_sobolevValLpVec {Omega : Opens (EuclideanSpace ℝ (Fin
   rw [← sobolevValLpVec_sub]
   exact (norm_sobolevValLpVec_le (v - u)).trans_lt hvu
 
-private lemma isCompact_closure_of_isBounded
-    {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
-    (hOmega_bdd : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin 2)))) :
-    IsCompact (closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))) :=
-  hOmega_bdd.isCompact_closure
+private lemma sobolevValLpVec_smul {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
+    (c : ℝ) (u : H10Vec3 Omega) :
+    sobolevValLpVec (c • u) = c • sobolevValLpVec u := by
+  refine PiLp.ext fun i ↦ ?_
+  dsimp only [sobolevValLpVec, PiLp.smul_apply]
+  have h1 := map_smul
+    (TauCeti.W1p.valueL.comp (TauCeti.w1p0Submodule volume Omega 2).toSubmodule.subtypeL)
+    c (u i)
+  simpa only [ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply,
+    TauCeti.W1p.valueL_apply] using h1
 
-/-- Bochner/Minkowski + Cauchy-Schwarz `L²` growth bound in Step I: for a regular trajectory
-`(uSob, u, ut)` on a bounded open set `Omega ⊆ ℝ²` over `[0, T)`,
+private lemma hasDerivAt_sobolevValLpVec
+    {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
+    {uSob : ℝ → H10Vec3 Omega} {utSob : H10Vec3 Omega} {s : ℝ}
+    (hu : HasDerivAt uSob utSob s) :
+    HasDerivAt (fun r ↦ sobolevValLpVec (uSob r)) (sobolevValLpVec utSob) s := by
+  rw [hasDerivAt_iff_tendsto] at hu ⊢
+  refine squeeze_zero (fun _ ↦ by positivity) (fun r ↦ ?_) hu
+  rw [← sobolevValLpVec_smul, ← sobolevValLpVec_sub, ← sobolevValLpVec_sub]
+  exact mul_le_mul_of_nonneg_left (norm_sobolevValLpVec_le _) (inv_nonneg.2 (norm_nonneg _))
+
+/-- Bochner/Cauchy-Schwarz `L²` growth bound in Step I: for a differentiable Sobolev trajectory
+`(uSob, utSob)` on `[0, T)`,
 `‖u(t)‖₂ ≤ ‖u₀‖₂ + √(∫₀ᵗ ‖u_s(s)‖₂² ds) * √t` for every `t ∈ [0, T)`. -/
 theorem bochner_l2_growth_bound
     {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
-    (hOmega_bdd : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin 2))))
-    {T : ℝ} (hT : 0 < T) {u₀ : H10Vec3 Omega} {uSob : ℝ → H10Vec3 Omega}
-    {u ut : ℝ → EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)}
+    {T : ℝ} (hT : 0 < T) {u₀ : H10Vec3 Omega} {uSob utSob : ℝ → H10Vec3 Omega}
     (hu₀ : uSob 0 = u₀)
     (huSob_cont : ContinuousOn uSob (Ico 0 T))
-    (hu_ae : ∀ t ∈ Ico 0 T, ∀ i : Fin 3,
-      (TauCeti.W1p.value (uSob t i : TauCeti.W1p volume Omega 2) :
-        EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict Omega] fun x ↦ u t x i)
-    (hut_cont_t : ∀ t ∈ Ioo 0 T,
-      ContinuousOn (ut t) (closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))))
-    (hu_deriv : ∀ t ∈ Ioo 0 T, ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-      HasDerivAt (fun s ↦ u s x) (ut t x) t)
-    (hu_joint : ContinuousOn (fun p : ℝ × EuclideanSpace ℝ (Fin 2) ↦ u p.1 p.2)
-      (Ioo 0 T ×ˢ closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))))
-    (hut_joint : ContinuousOn (fun p : ℝ × EuclideanSpace ℝ (Fin 2) ↦ ut p.1 p.2)
-      (Ioo 0 T ×ˢ closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))))
-    (hut_int : ∀ t ∈ Ico 0 T,
-      IntegrableOn (fun s ↦ ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2)
-        (Ioc 0 t)) :
+    (huSob_deriv : ∀ t ∈ Ioo 0 T, HasDerivAt uSob (utSob t) t)
+    (hut_int : ∀ t ∈ Ico 0 T, IntegrableOn (fun s ↦ l2NormSq (utSob s)) (Ioc 0 t)) :
     ∀ t ∈ Ico 0 T,
       √(l2NormSq (uSob t)) ≤ √(l2NormSq u₀) +
-        √(∫ s in (0 : ℝ)..t,
-          ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2) * √t := by
+        √(∫ s in (0 : ℝ)..t, l2NormSq (utSob s)) * √t := by
   intro t ht
   rcases eq_or_lt_of_le ht.1 with rfl | ht_pos
   · simp [hu₀]
-  let μ : Measure (EuclideanSpace ℝ (Fin 2)) :=
-    volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))
-  have hcompact_cl : IsCompact (closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))) :=
-    isCompact_closure_of_isBounded hOmega_bdd
+  let f : ℝ → _ := fun s ↦ sobolevValLpVec (uSob s)
+  let f' : ℝ → _ := fun s ↦ sobolevValLpVec (utSob s)
+  have hf_deriv : ∀ s ∈ Ioo 0 T, HasDerivAt f (f' s) s := fun s hs ↦
+    hasDerivAt_sobolevValLpVec (huSob_deriv s hs)
+  have hnorm_sq (s : ℝ) : ‖f' s‖ ^ 2 = l2NormSq (utSob s) := norm_sobolevValLpVec_sq (utSob s)
   have hstep : ∀ ε ∈ Ioo 0 t,
       √(l2NormSq (uSob t)) ≤ √(l2NormSq (uSob ε)) +
-        √(∫ s in (0 : ℝ)..t, ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2) *
-          √(t - ε) := by
+        √(∫ s in (0 : ℝ)..t, l2NormSq (utSob s)) * √(t - ε) := by
     intro ε hε
-    have hε_mem : ε ∈ Ico 0 T := ⟨hε.1.le, hε.2.trans ht.2⟩
     have htri : √(l2NormSq (uSob t)) ≤
         √(l2NormSq (uSob ε)) + √(l2NormSq (uSob t - uSob ε)) := by
       rw [sqrt_l2NormSq_eq, sqrt_l2NormSq_eq, sqrt_l2NormSq_eq, sobolevValLpVec_sub]
       calc ‖sobolevValLpVec (uSob t)‖
           = ‖sobolevValLpVec (uSob ε) +
-              (sobolevValLpVec (uSob t) - sobolevValLpVec (uSob ε))‖ := by
-            abel_nf
+              (sobolevValLpVec (uSob t) - sobolevValLpVec (uSob ε))‖ := by abel_nf
         _ ≤ ‖sobolevValLpVec (uSob ε)‖ +
-            ‖sobolevValLpVec (uSob t) - sobolevValLpVec (uSob ε)‖ :=
-          norm_add_le _ _
+            ‖sobolevValLpVec (uSob t) - sobolevValLpVec (uSob ε)‖ := norm_add_le _ _
     refine htri.trans (add_le_add_right ?_ (√(l2NormSq (uSob ε))))
-    have hsub_ae : ∀ i : Fin 3,
-        (TauCeti.W1p.value ((uSob t - uSob ε) i : TauCeti.W1p volume Omega 2) :
-          EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[μ] fun x ↦ (u t x - u ε x) i := by
-      intro i
-      have hval_sub : TauCeti.W1p.value ((uSob t - uSob ε) i : TauCeti.W1p volume Omega 2) =
-          TauCeti.W1p.value (uSob t i : TauCeti.W1p volume Omega 2) -
-          TauCeti.W1p.value (uSob ε i : TauCeti.W1p volume Omega 2) := by
-        rw [← TauCeti.W1p.valueL_apply, ← TauCeti.W1p.valueL_apply, ← TauCeti.W1p.valueL_apply,
-          ← map_sub]
-        rfl
-      rw [hval_sub]
-      filter_upwards [Lp.coeFn_sub (TauCeti.W1p.value (uSob t i : TauCeti.W1p volume Omega 2))
-        (TauCeti.W1p.value (uSob ε i : TauCeti.W1p volume Omega 2)),
-        hu_ae t ht i, hu_ae ε hε_mem i] with x hx1 hx2 hx3
-      simp only [Pi.sub_apply] at hx1 ⊢
-      rw [hx1, hx2, hx3]
-      rfl
-    have hl2_eq : l2NormSq (uSob t - uSob ε) = ∫ x, ‖u t x - u ε x‖ ^ 2 ∂μ :=
-      l2NormSq_eq_setIntegral_of_ae_eq hsub_ae
-    have hftc : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-        u t x - u ε x = ∫ s in ε..t, ut s x := by
-      intro x hx
-      have hx_cl : x ∈ closure (Omega : Set (EuclideanSpace ℝ (Fin 2))) := subset_closure hx
-      have hIcc_sub : Icc ε t ⊆ Ioo 0 T := fun s hs ↦
-        ⟨hε.1.trans_le hs.1, hs.2.trans_lt ht.2⟩
-      have hcont_u : ContinuousOn (fun s ↦ u s x) (Icc ε t) :=
-        hu_joint.comp (continuousOn_id.prodMk continuousOn_const)
-          fun s hs ↦ ⟨hIcc_sub hs, hx_cl⟩
-      have hcont_ut : ContinuousOn (fun s ↦ ut s x) (Icc ε t) :=
-        hut_joint.comp (continuousOn_id.prodMk continuousOn_const)
-          fun s hs ↦ ⟨hIcc_sub hs, hx_cl⟩
-      exact (intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hε.2.le hcont_u
-        (fun s hs ↦ hu_deriv s (hIcc_sub (Ioo_subset_Icc_self hs)) x hx)
-        (ContinuousOn.intervalIntegrable_of_Icc hε.2.le hcont_ut)).symm
-    have hpt_enorm : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-        ‖u t x - u ε x‖ₑ ≤ ∫⁻ s in Ioc ε t, ‖ut s x‖ₑ := by
-      intro x hx
-      rw [hftc x hx, intervalIntegral.integral_of_le hε.2.le]
-      exact eNorm_integral_le_lintegral_eNorm _
-    have hl2_int : Integrable (fun x ↦ ‖u t x - u ε x‖ ^ 2) μ := by
-      have hfi (i : Fin 3) : Integrable (fun x ↦ ((u t x - u ε x) i) ^ 2) μ := by
-        refine ((Lp.memLp (TauCeti.W1p.value ((uSob t - uSob ε) i :
-          TauCeti.W1p volume Omega 2))).norm.integrable_sq).congr ?_
-        filter_upwards [hsub_ae i] with x hx
-        rw [hx, Real.norm_eq_abs, sq_abs]
-      simp_rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_three]
-      exact ((hfi 0).add ((hfi 1).add (hfi 2))).congr
-        (Filter.Eventually.of_forall fun x ↦ by simp [Pi.add_apply]; ring)
-    have hofReal_l2 : ENNReal.ofReal (l2NormSq (uSob t - uSob ε)) =
-        ∫⁻ x, ‖u t x - u ε x‖ₑ ^ (2 : ℝ) ∂μ := by
-      rw [hl2_eq, ofReal_integral_eq_lintegral_ofReal hl2_int
-        (Filter.Eventually.of_forall fun _ ↦ sq_nonneg _)]
-      refine lintegral_congr fun x ↦ ?_
-      rw [← ofReal_norm, ENNReal.rpow_two]
-      exact ENNReal.ofReal_pow (norm_nonneg _) 2
-    have hmeas_prod : AEMeasurable
-        (Function.uncurry fun x s ↦ (‖ut s x‖ₑ : ℝ≥0∞))
-        (μ.prod (volume.restrict (Ioc ε t))) := by
-      have hsub : (Omega : Set (EuclideanSpace ℝ (Fin 2))) ×ˢ Ioc ε t ⊆
-          closure (Omega : Set (EuclideanSpace ℝ (Fin 2))) ×ˢ Ioo 0 T :=
-        Set.prod_mono subset_closure fun s hs ↦ ⟨hε.1.trans hs.1, hs.2.trans_lt ht.2⟩
-      have hcont_prod : ContinuousOn (fun p : EuclideanSpace ℝ (Fin 2) × ℝ ↦ ‖ut p.2 p.1‖ₑ)
-          ((Omega : Set (EuclideanSpace ℝ (Fin 2))) ×ˢ Ioc ε t) := by
-        refine (Continuous.comp_continuousOn continuous_eNorm ?_).mono hsub
-        exact hut_joint.comp (continuousOn_snd.prodMk continuousOn_fst) fun p hp ↦ ⟨hp.2, hp.1⟩
-      have hmset : MeasurableSet ((Omega : Set (EuclideanSpace ℝ (Fin 2))) ×ˢ Ioc ε t) :=
-        Omega.isOpen.measurableSet.prod measurableSet_Ioc
-      have hprod_eq : μ.prod (volume.restrict (Ioc ε t)) =
-          (volume.prod volume).restrict ((Omega : Set (EuclideanSpace ℝ (Fin 2))) ×ˢ Ioc ε t) := by
-        dsimp only [μ]
-        rw [Measure.prod_restrict]
-      rw [hprod_eq]
-      exact hcont_prod.aemeasurable hmset
-    have hmink : (∫⁻ x, (∫⁻ s in Ioc ε t, ‖ut s x‖ₑ) ^ (2 : ℝ) ∂μ) ^ (1 / 2 : ℝ) ≤
-        ∫⁻ s in Ioc ε t, (∫⁻ x, ‖ut s x‖ₑ ^ (2 : ℝ) ∂μ) ^ (1 / 2 : ℝ) :=
-      TauCeti.lintegral_Lp_lintegral_le hmeas_prod one_le_two
-    have hut_sq_int : ∀ s ∈ Ioc ε t, IntegrableOn (fun x ↦ ‖ut s x‖ ^ 2)
-        (Omega : Set (EuclideanSpace ℝ (Fin 2))) := by
-      intro s hs
-      have hs' : s ∈ Ioo 0 T := ⟨hε.1.trans hs.1, hs.2.trans_lt ht.2⟩
-      have hcont_sq : ContinuousOn (fun x ↦ ‖ut s x‖ ^ 2)
-          (closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))) :=
-        ((hut_cont_t s hs').norm).pow 2
-      exact (hcont_sq.integrableOn_compact hcompact_cl).mono_set subset_closure
-    have hsec_eq : ∀ s ∈ Ioc ε t,
-        (∫⁻ x, ‖ut s x‖ₑ ^ (2 : ℝ) ∂μ) ^ (1 / 2 : ℝ) =
-          ENNReal.ofReal √(∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2) := by
-      intro s hs
-      have hint_s : Integrable (fun x ↦ ‖ut s x‖ ^ 2) μ := hut_sq_int s hs
-      have heq_in : ∫⁻ x, ‖ut s x‖ₑ ^ (2 : ℝ) ∂μ =
-          ENNReal.ofReal (∫ x, ‖ut s x‖ ^ 2 ∂μ) := by
-        rw [ofReal_integral_eq_lintegral_ofReal hint_s
-          (Filter.Eventually.of_forall fun _ ↦ sq_nonneg _)]
-        refine lintegral_congr fun x ↦ ?_
-        rw [← ofReal_norm, ENNReal.rpow_two]
-        exact (ENNReal.ofReal_pow (norm_nonneg _) 2).symm
-      rw [heq_in, Real.sqrt_eq_rpow,
-        ENNReal.ofReal_rpow_of_nonneg (integral_nonneg fun _ ↦ sq_nonneg _) (by norm_num)]
-    have hle_lhs : (ENNReal.ofReal (l2NormSq (uSob t - uSob ε))) ^ (1 / 2 : ℝ) ≤
-        (∫⁻ x, (∫⁻ s in Ioc ε t, ‖ut s x‖ₑ) ^ (2 : ℝ) ∂μ) ^ (1 / 2 : ℝ) := by
-      rw [hofReal_l2]
-      refine ENNReal.rpow_le_rpow (lintegral_mono_ae ?_) (by norm_num)
-      filter_upwards [ae_restrict_mem Omega.isOpen.measurableSet] with x hx
-      exact ENNReal.rpow_le_rpow (hpt_enorm x hx) zero_le_two
-    have hsqrt_int_on : IntegrableOn
-        (fun s ↦ √(∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2)) (Ioc ε t) := by
-      have hsub_Ioc : Ioc ε t ⊆ Ioc 0 t := Ioc_subset_Ioc_left hε.1.le
-      have hint_sq : IntegrableOn
-          (fun s ↦ ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2) (Ioc ε t) :=
-        (hut_int t ht).mono_set hsub_Ioc
-      have hdom : IntegrableOn
-          (fun s ↦ 1 + ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2) (Ioc ε t) :=
-        (integrableOn_const (hs := measure_Ioc_lt_top.ne)).add hint_sq
-      refine hdom.mono'
-        (Real.continuous_sqrt.comp_aestronglyMeasurable hint_sq.aestronglyMeasurable) ?_
-      refine Filter.Eventually.of_forall fun s ↦ ?_
-      have hnn : 0 ≤ ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2 :=
-        integral_nonneg fun _ ↦ sq_nonneg _
-      rw [Real.norm_of_nonneg (Real.sqrt_nonneg _)]
-      rcases le_or_gt (∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2) 1 with h1 | h1
-      · linarith [Real.sqrt_le_one.2 h1]
-      · have hsq_le : √(∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2) ≤
-            ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2 :=
-          Real.sqrt_le_iff.2 ⟨hnn, le_self_pow₀ h1.le two_ne_zero⟩
-        linarith
-    have hle_rhs : (∫⁻ s in Ioc ε t, (∫⁻ x, ‖ut s x‖ₑ ^ (2 : ℝ) ∂μ) ^ (1 / 2 : ℝ)) ≤
-        ENNReal.ofReal (∫ s in ε..t,
-          √(∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2)) := by
-      rw [setLIntegral_congr_fun measurableSet_Ioc hsec_eq,
-        ← ofReal_integral_eq_lintegral_ofReal hsqrt_int_on
-          (Filter.Eventually.of_forall fun _ ↦ Real.sqrt_nonneg _),
-        intervalIntegral.integral_of_le hε.2.le]
-    have hcomb := (hle_lhs.trans hmink).trans hle_rhs
-    have hlhs_eq : ENNReal.ofReal (l2NormSq (uSob t - uSob ε)) ^ (1 / 2 : ℝ) =
-        ENNReal.ofReal √(l2NormSq (uSob t - uSob ε)) := by
-      rw [Real.sqrt_eq_rpow,
-        ENNReal.ofReal_rpow_of_nonneg (l2NormSq_nonneg _) (by norm_num)]
-    rw [hlhs_eq] at hcomb
-    have hreal : √(l2NormSq (uSob t - uSob ε)) ≤
-        ∫ s in ε..t, √(∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2) := by
-      by_contra hlt_bad
-      have hbad := not_le.1 hlt_bad
-      have hpos_l2 : 0 < √(l2NormSq (uSob t - uSob ε)) := by
-        have hnn_int : 0 ≤ ∫ s in ε..t,
-            √(∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2) :=
-          intervalIntegral.integral_nonneg hε.2.le fun s _ ↦ Real.sqrt_nonneg _
-        linarith
-      have h1 : ENNReal.ofReal (∫ s in ε..t,
-          √(∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2)) <
-          ENNReal.ofReal √(l2NormSq (uSob t - uSob ε)) :=
-        (ENNReal.ofReal_lt_ofReal_iff hpos_l2).2 hbad
-      exact absurd hcomb h1.not_ge
-    have hcs : ∫ s in ε..t, √(∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2) ≤
-        √(t - ε) * √(∫ s in ε..t,
-          ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2) := by
-      have hint_sq : IntervalIntegrable
-          (fun s ↦ (√(∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2)) ^ 2)
-          volume ε t := by
-        have hint_on : IntervalIntegrable
-            (fun s ↦ ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2) volume ε t :=
-          (intervalIntegrable_iff_integrableOn_Ioc_of_le hε.2.le).2
-            ((hut_int t ht).mono_set (Ioc_subset_Ioc_left hε.1.le))
-        refine hint_on.congr fun s _ ↦ ?_
-        exact (Real.sq_sqrt (integral_nonneg fun _ ↦ sq_nonneg _)).symm
-      have hcs0 := TauCeti.integral_le_sqrt_mul_sqrt_integral_sq hε.2.le hint_sq
-      have hsq_eq :
-          (∫ s in ε..t, √(∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2) ^ 2) =
-            ∫ s in ε..t, ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2 :=
-        intervalIntegral.integral_congr fun s _ ↦
-          Real.sq_sqrt (integral_nonneg fun _ ↦ sq_nonneg _)
-      rwa [hsq_eq] at hcs0
-    have hmono_int : ∫ s in ε..t,
-        ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2 ≤
-        ∫ s in (0 : ℝ)..t,
-        ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2 := by
+    have hf_cont : ContinuousOn f (Icc ε t) :=
+      continuous_sobolevValLpVec.comp_continuousOn
+        (huSob_cont.mono fun s hs ↦ ⟨hε.1.le.trans hs.1, hs.2.trans_lt ht.2⟩)
+    have hf'_ae : deriv f =ᵐ[volume.restrict (Ioc ε t)] f' := by
+      rw [Filter.EventuallyEq, MeasureTheory.ae_restrict_iff' measurableSet_Ioc]
+      have hae_ne : ∀ᵐ s ∂volume, s ≠ t := compl_mem_ae_iff.2 (measure_singleton t)
+      filter_upwards [hae_ne] with s hne hs
+      have hs_oo : s ∈ Ioo 0 T := ⟨hε.1.trans hs.1, (lt_of_le_of_ne hs.2 hne).trans ht.2⟩
+      exact (hf_deriv s hs_oo).deriv
+    have hf'_meas : AEStronglyMeasurable f' (volume.restrict (Ioc ε t)) :=
+      (aestronglyMeasurable_deriv f _).congr hf'_ae
+    have hsq_on : IntegrableOn (fun s ↦ ‖f' s‖ ^ 2) (Ioc ε t) := by
+      simpa only [hnorm_sq] using (hut_int t ht).mono_set (Ioc_subset_Ioc_left hε.1.le)
+    have hf'_int : IntervalIntegrable f' volume ε t := by
+      refine (intervalIntegrable_iff_integrableOn_Ioc_of_le hε.2.le).2 ?_
+      have hdom : IntegrableOn (fun s ↦ 1 + ‖f' s‖ ^ 2) (Ioc ε t) :=
+        (integrableOn_const measure_Ioc_lt_top.ne).add hsq_on
+      refine hdom.mono' hf'_meas (Filter.Eventually.of_forall fun s ↦ ?_)
+      nlinarith [sq_nonneg (‖f' s‖ - 1)]
+    have hftc : f t - f ε = ∫ s in ε..t, f' s :=
+      (intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hε.2.le hf_cont
+        (fun s hs ↦ hf_deriv s ⟨hε.1.trans hs.1, hs.2.trans ht.2⟩) hf'_int).symm
+    have hnorm_sub : √(l2NormSq (uSob t - uSob ε)) ≤ ∫ s in ε..t, ‖f' s‖ := by
+      rw [sqrt_l2NormSq_eq, sobolevValLpVec_sub]
+      change ‖f t - f ε‖ ≤ ∫ s in ε..t, ‖f' s‖
+      rw [hftc]
+      exact intervalIntegral.norm_integral_le_integral_norm hε.2.le
+    have hsq_ii : IntervalIntegrable (fun s ↦ ‖f' s‖ ^ 2) volume ε t :=
+      (intervalIntegrable_iff_integrableOn_Ioc_of_le hε.2.le).2 hsq_on
+    have hcs := TauCeti.integral_le_sqrt_mul_sqrt_integral_sq hε.2.le hsq_ii
+    have hmono_int : ∫ s in ε..t, ‖f' s‖ ^ 2 ≤ ∫ s in (0 : ℝ)..t, l2NormSq (utSob s) := by
+      simp_rw [hnorm_sq]
       rw [intervalIntegral.integral_of_le hε.2.le, intervalIntegral.integral_of_le ht_pos.le]
       exact setIntegral_mono_set (hut_int t ht)
-        (Filter.Eventually.of_forall fun _ ↦ integral_nonneg fun _ ↦ sq_nonneg _)
+        (Filter.Eventually.of_forall fun _ ↦ l2NormSq_nonneg _)
         (Filter.Eventually.of_forall fun _ hs ↦ Ioc_subset_Ioc_left hε.1.le hs)
-    refine hreal.trans (hcs.trans ?_)
+    refine hnorm_sub.trans (hcs.trans ?_)
     rw [mul_comm]
     exact mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt hmono_int) (Real.sqrt_nonneg _)
   have hlim_u : Tendsto (fun ε ↦ √(l2NormSq (uSob ε))) (𝓝[>] (0 : ℝ))
@@ -736,12 +589,10 @@ theorem bochner_l2_growth_bound
     simpa only [Function.comp_def, sqrt_l2NormSq_eq, hu₀] using hnorm_tend
   have hlim_rhs : Tendsto
       (fun ε ↦ √(l2NormSq (uSob ε)) +
-        √(∫ s in (0 : ℝ)..t, ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2) *
-          √(t - ε))
+        √(∫ s in (0 : ℝ)..t, l2NormSq (utSob s)) * √(t - ε))
       (𝓝[>] (0 : ℝ))
       (𝓝 (√(l2NormSq u₀) +
-        √(∫ s in (0 : ℝ)..t, ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2) *
-          √t)) := by
+        √(∫ s in (0 : ℝ)..t, l2NormSq (utSob s)) * √t)) := by
     have hsub_tend : Tendsto (fun ε : ℝ ↦ √(t - ε)) (𝓝[>] (0 : ℝ)) (𝓝 (√t)) := by
       have h1 : ContinuousAt (fun ε : ℝ ↦ √(t - ε)) 0 :=
         Real.continuous_sqrt.continuousAt.comp (continuousAt_const.sub continuousAt_id)
@@ -788,11 +639,11 @@ theorem not_exists_global_exponential_vs_sqrt {lam1 c y₀ E₀ : ℝ}
 end StepOne
 
 /-! ### 3. Step II Auxiliary Functional, Concavity Inequality, and Optimization
-(`\eqref{F}`–`\eqref{T3}`) -/
+((2.11)–(2.18)) -/
 
 section StepTwo
 
-/-- Levine's auxiliary functional (`\eqref{F}`):
+/-- Levine's auxiliary functional ((2.11)):
 `F(t) = ∫₀ᵗ y(s) ds + (T - t) y₀ + β (t + σ)²`. -/
 def levineFunctional (y : ℝ → ℝ) (T y₀ β σ t : ℝ) : ℝ :=
   (∫ s in (0 : ℝ)..t, y s) + (T - t) * y₀ + β * (t + σ) ^ 2
@@ -800,7 +651,7 @@ def levineFunctional (y : ℝ → ℝ) (T y₀ β σ t : ℝ) : ℝ :=
 /-- Unfolding equality for `levineFunctional`. -/
 theorem levineFunctional_def (y : ℝ → ℝ) (T y₀ β σ t : ℝ) :
     levineFunctional y T y₀ β σ t =
-      (∫ s in (0 : ℝ)..t, y s) + (T - t) * y₀ + β * (t + σ) ^ 2 := rfl
+      (∫ s in (0 : ℝ)..t, y s) + (T - t) * y₀ + β * (t + σ) ^ 2 := by rfl
 
 @[simp]
 theorem levineFunctional_zero (y : ℝ → ℝ) (T y₀ β σ : ℝ) :
@@ -821,14 +672,14 @@ theorem levineFunctional_pos {y : ℝ → ℝ} {T y₀ β σ t : ℝ}
   rw [levineFunctional_def]
   linarith
 
-/-- First derivative formula (`\eqref{F1}`) for `levineFunctional`:
+/-- First derivative formula ((2.12)) for `levineFunctional`:
 `F'(t) = y(t) - y₀ + 2 β (t + σ)`. -/
 def levineFunctionalDeriv (y : ℝ → ℝ) (y₀ β σ t : ℝ) : ℝ :=
   y t - y₀ + 2 * β * (t + σ)
 
 /-- Unfolding equality for `levineFunctionalDeriv`. -/
 theorem levineFunctionalDeriv_def (y : ℝ → ℝ) (y₀ β σ t : ℝ) :
-    levineFunctionalDeriv y y₀ β σ t = y t - y₀ + 2 * β * (t + σ) := rfl
+    levineFunctionalDeriv y y₀ β σ t = y t - y₀ + 2 * β * (t + σ) := by rfl
 
 @[simp]
 theorem levineFunctionalDeriv_zero {y : ℝ → ℝ} {y₀ β σ : ℝ} (hy0 : y 0 = y₀) :
@@ -864,7 +715,7 @@ theorem continuousOn_levineFunctional {y : ℝ → ℝ} {T y₀ β σ : ℝ}
   refine (hint_cont.add ((continuousOn_const.sub continuousOn_id).mul continuousOn_const)).add ?_
   exact continuousOn_const.mul ((continuousOn_id.add continuousOn_const).pow 2)
 
-/-- First derivative (`\eqref{F1}`) of `levineFunctional` on `(0, T)`. -/
+/-- First derivative ((2.12)) of `levineFunctional` on `(0, T)`. -/
 theorem hasDerivAt_levineFunctional {y : ℝ → ℝ} {T y₀ β σ t : ℝ}
     (hy_cont : ContinuousOn y (Ico 0 T)) (ht : t ∈ Ioo 0 T) :
     HasDerivAt (levineFunctional y T y₀ β σ) (levineFunctionalDeriv y y₀ β σ t) t := by
@@ -890,7 +741,7 @@ theorem hasDerivAt_levineFunctional {y : ℝ → ℝ} {T y₀ β σ t : ℝ}
   refine hsum.congr_of_eventuallyEq (Filter.Eventually.of_forall fun s ↦ ?_)
   simp only [levineFunctional, Pi.add_apply]
 
-/-- Second derivative (`\eqref{F2}`) of `levineFunctional` on `(0, T)`. -/
+/-- Second derivative ((2.13)) of `levineFunctional` on `(0, T)`. -/
 theorem hasDerivAt_levineFunctionalDeriv {y : ℝ → ℝ} {y₀ β σ t y't : ℝ}
     (hy_deriv : HasDerivAt y y't t) :
     HasDerivAt (levineFunctionalDeriv y y₀ β σ) (y't + 2 * β) t := by
@@ -901,7 +752,7 @@ theorem hasDerivAt_levineFunctionalDeriv {y : ℝ → ℝ} {y₀ β σ t y't : �
   exact (h1.add h2).congr_of_eventuallyEq (Filter.Eventually.of_forall fun s ↦ by
     simp only [levineFunctionalDeriv, Pi.add_apply])
 
-/-- Nonnegativity of `η(t)` (`\eqref{concave-1}`): if `A, B ≥ 0`, `C² ≤ A B`, and `β ≥ 0`, then
+/-- Nonnegativity of `η(t)` ((2.14)): if `A, B ≥ 0`, `C² ≤ A B`, and `β ≥ 0`, then
 `(C + β r)² ≤ (A + β r²)(B + β)`. -/
 theorem levine_eta_nonneg {A B C β r : ℝ}
     (hA : 0 ≤ A) (hB : 0 ≤ B) (hCS : C ^ 2 ≤ A * B) (hβ : 0 ≤ β) :
@@ -1003,7 +854,7 @@ theorem sq_doubleIntegral_inner_le
       pow_le_pow_left₀ (abs_nonneg _) hC_abs 2
     _ ≤ (∫ s in (0 : ℝ)..t, A s) * (∫ s in (0 : ℝ)..t, B s) := hcs_t
 
-/-- Step II differential inequality (`\eqref{concave-1}`):
+/-- Step II differential inequality ((2.14)):
 `F(t) F''(t) - (3 / 2) (F'(t))² ≥ 0` on `[0, T)` for `β ∈ (0, (λ₁ y₀ - 6 E₀) / 4]`. -/
 theorem levine_concavity_ineq {y : ℝ → ℝ} {T y₀ E₀ lam1 β σ t y't e_t B C : ℝ}
     (ht : t ∈ Ico 0 T) (hy_nn : ∀ s ∈ Ico 0 T, 0 ≤ y s) (hy₀ : 0 ≤ y₀)
@@ -1044,8 +895,8 @@ theorem levine_concavity_ineq {y : ℝ → ℝ} {T y₀ E₀ lam1 β σ t y't e_
     mul_nonneg hF_nn hcoeff
   linarith [hcs_bnd, hmul]
 
-/-- Application of Lemma 2.2 (`θ = 1 / 2`) to `levineFunctional` on `[0, T)`
-(`\eqref{F3}`–`\eqref{T1}`): if `F F'' - (3/2)(F')² ≥ 0` on `(0, T)` with `y 0 = y₀`, `β > 0`,
+/-- Application of Lemma 2 (`θ = 1 / 2`) to `levineFunctional` on `[0, T)`
+((2.15)–(2.16)): if `F F'' - (3/2)(F')² ≥ 0` on `(0, T)` with `y 0 = y₀`, `β > 0`,
 `σ > 0`, then `T ≤ 2 * (T * y₀ + β * σ ^ 2) / (2 * β * σ)`. -/
 theorem levine_functional_lifespan_le {y y' : ℝ → ℝ} {T y₀ β σ : ℝ}
     (hT : 0 < T) (hy0 : y 0 = y₀) (hy₀ : 0 ≤ y₀) (hβ : 0 < β) (hσ : 0 < σ)
@@ -1085,7 +936,7 @@ theorem levine_functional_lifespan_le {y y' : ℝ → ℝ} {T y₀ β σ : ℝ}
   rwa [heq] at hlife
 
 /-- Minimality of `4 * y₀ / β` for `β * σ ^ 2 / (β * σ - y₀)` over `σ > y₀ / β`
-(`\eqref{T2}`–`\eqref{T3}`). -/
+((2.17)–(2.18)). -/
 theorem step2_sigma_quad_min {y₀ β σ : ℝ} (hβ : 0 < β) (hσ : y₀ / β < σ) :
     4 * y₀ / β ≤ β * σ ^ 2 / (β * σ - y₀) := by
   have hden : 0 < β * σ - y₀ := sub_pos.2 ((div_lt_iff₀' hβ).1 hσ)
@@ -1093,7 +944,7 @@ theorem step2_sigma_quad_min {y₀ β σ : ℝ} (hβ : 0 < β) (hσ : y₀ / β 
   have hid : β * σ ^ 2 * β - 4 * y₀ * (β * σ - y₀) = (β * σ - 2 * y₀) ^ 2 := by ring
   linarith [sq_nonneg (β * σ - 2 * y₀), hid]
 
-/-- Step II optimization over `σ > y₀ / β` (`\eqref{T1}`–`\eqref{T3}`): if for every `σ > 0`,
+/-- Step II optimization over `σ > y₀ / β` ((2.16)–(2.18)): if for every `σ > 0`,
 `T ≤ 2 * (T * y₀ + β * σ ^ 2) / (2 * β * σ)`, then `T ≤ 4 * y₀ / β`. -/
 theorem step2_optimize_sigma {T y₀ β : ℝ} (hy₀ : 0 < y₀) (hβ : 0 < β)
     (hT_le : ∀ σ > 0, T ≤ 2 * (T * y₀ + β * σ ^ 2) / (2 * β * σ)) :
@@ -1116,7 +967,7 @@ theorem step2_optimize_sigma {T y₀ β : ℝ} (hy₀ : 0 < y₀) (hβ : 0 < β)
     ring
   rwa [h5] at h4
 
-/-- Step II final lifespan upper bound (`\eqref{T3}` and Theorem 2.1): choosing
+/-- Step II final lifespan upper bound ((2.18) and Theorem 1): choosing
 `β = (λ₁ y₀ - 6 E₀) / 4` yields `T ≤ 16 y₀ / (λ₁ y₀ - 6 E₀)`. -/
 theorem step2_optimize_bound {T y₀ E₀ lam1 : ℝ}
     (hy₀ : 0 < y₀) (hgap : 0 < lam1 * y₀ - 6 * E₀)

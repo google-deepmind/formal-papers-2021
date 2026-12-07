@@ -30,7 +30,7 @@ This module establishes the radial Newton shell integral identity (`radial_integ
 anisotropic Neumann Green's function $K_b(x,y)$ on $\mathbb{R}^n_+$, reducing radial solutions of
 $u(x) = \int_{\mathbb{R}^n_+} K_b(x,y) y_n^b h(\|y\|)\,dy$ to a 1D radial integral equation, for
 Yating Niu, *Liouville type theorem of integral equation with anisotropic structure*
-(`arXiv:2107.03902v1`), under standard Lean axioms.
+(`arXiv:2107.03902v2`), under standard Lean axioms.
 -/
 
 public section

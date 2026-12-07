@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sridhar Chellappa, Lihong Feng, Valentin de
    la Rubia, Peter Benner, "Inf-Sup-Constant-Free State Error Estimator for Model Order
-   Reduction of Parametric Systems in Electromagnetics", arXiv:2104.12802 (v1),
+   Reduction of Parametric Systems in Electromagnetics", arXiv:2104.12802 (v3),
    https://arxiv.org/abs/2104.12802. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ public import Mathlib.Data.Matrix.ColumnRowPartitioned
 Formalizes Section 3.1 (`eq:Ve` and redundant-`V_r` collapse), Remark 7 and Algorithm 1 Step 5
 (complex-to-real basis realification preserving tangential interpolation and moment matching),
 Section 3.2 (Algorithm 1 `alg:rom_errest`, snapshot reproduction, `μ* ≠ μ_e*` avoidance, and
-finite-step termination), and Section 5 affine Maxwell FEM pencils of `arXiv:2104.12802v1`.
+finite-step termination), and Section 5 affine Maxwell FEM pencils of `arXiv:2104.12802v3`.
 
 ## Main declarations
 
@@ -42,7 +42,7 @@ finite-step termination), and Section 5 affine Maxwell FEM pencils of `arXiv:210
 ## Source correspondence
 
 - `InfSup_Free_Error_Estimation_MPITemplate.tex`
-  (`arXiv:2104.12802v1`):
+  (`arXiv:2104.12802v3`):
   - Eq. (`eq:Ve`) (`subsec:comp_errest`): `range_mulVecLin_fromCols`,
     `range_mulVecLin_fromCols_eq_of_range_le`, `range_mulVecLin_eq_of_orth_fromCols_of_range_le`,
     `exists_orth_unitaryCols_of_rank_eq`, `exists_span_preserving_unitaryCols`, `orthSpanMatrix`,

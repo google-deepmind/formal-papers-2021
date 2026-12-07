@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Seyed Ahmad Mojallal, Ji-Hwan Jung, Gi-Sang
    Cheon, Suh-Ryung Kim, Bumtle Kang, "Structural properties of Toeplitz graphs",
-   arXiv:2112.14371, https://arxiv.org/abs/2112.14371. Original paper copyright (c) 2021 the
+   arXiv:2112.14371v1, https://arxiv.org/abs/2112.14371v1. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -16,82 +16,81 @@ public import Papers.arxiv_2112_14371.EdgeCliqueCover
 /-!
 # Edge and Vertex Clique Cover Numbers of Toeplitz Graphs
 
-Exact formulas, source-erratum disproof and sharp repair, extremal jump-set comparison, and
+Exact formulas, boundary-case analysis and sharp repair, extremal jump-set comparison, and
 intended-domain witnesses for the edge clique cover number $\theta_E$ and vertex clique cover
 number $\theta_v$ of finite Toeplitz graphs $G_n\langle t, 2t, \ldots, kt \rangle$:
 
-1. **Complement chromatic duality (`\label{equ3}`)**: $\theta_v(G) = \chi(\overline{G})$ is
+1. **Complement chromatic duality (Eq. (1))**: $\theta_v(G) = \chi(\overline{G})$ is
    provided at full `[Finite V]` generality by
-   `SimpleGraph.coe_vertexCliqueCoverNum_eq_chromaticNumber_compl` and
-   `SimpleGraph.vertexCliqueCoverNum_eq_toNat_chromaticNumber_compl` in
+   `coe_vertexCliqueCoverNum_eq_chromaticNumber_compl` and
+   `vertexCliqueCoverNum_eq_toNat_chromaticNumber_compl` in
    `Papers.arxiv_2112_14371.EdgeCliqueCover`.
-2. **Edge clique cover number (`\label{thm:toecc}`)**: complete-graph characterization of unit-step
-   Toeplitz graphs $G_m\langle 1, \ldots, k \rangle$ for $m \le k + 1$, explicit counterexample
-   $G_3\langle 2 \rangle$ refuting the unguarded $\max\{t, n - kt\}$ formula when $t < n < 2t$,
+2. **Edge clique cover number (Theorem 2.9)**: complete-graph characterization of unit-step
+   Toeplitz graphs $G_m\langle 1, \ldots, k \rangle$ for $m \le k + 1$, explicit boundary witness
+   $G_3\langle 2 \rangle$ showing that $\max\{t, n - kt\}$ fails when $t < n < 2t$,
    exact unconditional formula $\theta_E(G_n\langle t, 2t, \ldots, kt \rangle) =
    \min\{\max\{t, n - kt\}, n - t\}$ for all $n \in \mathbb{N}$ and $t, k \ge 1$, sharp repaired
    $\max\{t, n - kt\}$ formula under $2t \le n$ (and unconditionally under $k \ge 2$, $kt < n$),
    and unconditional comparison $\theta_E(G_n\langle t, 2t, \ldots, kt \rangle) \le
    \theta_E(G_n\langle s_1, \ldots, s_k \rangle)$ whenever $s_1 = t$ and $s_k = kt$.
-3. **Vertex clique cover number**: exact unit-step formula
+3. **Vertex clique cover number (Theorem 2.10)**: exact unit-step formula
    $\theta_v(G_m\langle 1, \ldots, k \rangle) = \lceil m / (k + 1) \rceil$ and multi-step
    residue-class decomposition formula
    $\theta_v(G_n\langle t, 2t, \ldots, kt \rangle) =
    s \lceil \lceil n / t \rceil / (k + 1) \rceil +
    (t - s) \lceil \lfloor n / t \rfloor / (k + 1) \rceil$ in `ℕ`, `ℚ`-ceiling/floor, and `ℕ∞`
-   (`SimpleGraph.cliqueCoverNumber`) forms.
+   (`cliqueCoverNumber`) forms.
 4. **Benchmark witnesses**: exact evaluations on $G_{11}\langle 2, 4 \rangle$ ($\theta_E = 7$,
    $\theta_v = 4$) and comparison $5 = \theta_E(G_{11}\langle 2, 4, 6 \rangle) \le
    \theta_E(G_{11}\langle 2, 3, 6 \rangle)$.
 
 ## Main declarations
 
-- `SimpleGraph.toeplitzGraph_Icc_eq_top_of_le`,
-  `SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_Icc_of_le`.
-- `SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_three_two`,
-  `SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_mul_counterexample`.
-- `SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_mul_eq_min`,
-  `SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_mul`,
-  `SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_mul_of_two_le`,
-  `SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_mul_le_range`.
-- `SimpleGraph.vertexCliqueCoverNum_toeplitzGraph_Icc`,
-  `SimpleGraph.vertexCliqueCoverNum_toeplitzGraph_Icc_rat`,
-  `SimpleGraph.vertexCliqueCoverNum_toeplitzGraph_mul_nat`,
-  `SimpleGraph.vertexCliqueCoverNum_toeplitzGraph_mul_rat_of_one_le`,
-  `SimpleGraph.vertexCliqueCoverNum_toeplitzGraph_mul_rat`,
-  `SimpleGraph.cliqueCoverNumber_toeplitzGraph_mul_rat`.
-- `SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_eleven_two_four`,
-  `SimpleGraph.vertexCliqueCoverNum_toeplitzGraph_eleven_two_four`,
-  `SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_eleven_two_four_six`,
-  `SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_eleven_two_four_six_le_two_three_six`.
+- `toeplitzGraph_Icc_eq_top_of_le`, `edgeCliqueCoverNum_toeplitzGraph_Icc_of_le`.
+- `edgeCliqueCoverNum_toeplitzGraph_three_two`,
+  `edgeCliqueCoverNum_toeplitzGraph_mul_counterexample`.
+- `edgeCliqueCoverNum_toeplitzGraph_mul_eq_min`,
+  `edgeCliqueCoverNum_toeplitzGraph_mul`,
+  `edgeCliqueCoverNum_toeplitzGraph_mul_of_two_le`,
+  `edgeCliqueCoverNum_toeplitzGraph_mul_le_range`.
+- `vertexCliqueCoverNum_toeplitzGraph_Icc`,
+  `vertexCliqueCoverNum_toeplitzGraph_Icc_rat`,
+  `vertexCliqueCoverNum_toeplitzGraph_mul_nat`,
+  `vertexCliqueCoverNum_toeplitzGraph_mul_rat_of_one_le`,
+  `vertexCliqueCoverNum_toeplitzGraph_mul_rat`,
+  `cliqueCoverNumber_toeplitzGraph_mul_rat`.
+- `edgeCliqueCoverNum_toeplitzGraph_eleven_two_four`,
+  `vertexCliqueCoverNum_toeplitzGraph_eleven_two_four`,
+  `edgeCliqueCoverNum_toeplitzGraph_eleven_two_four_six`,
+  `edgeCliqueCoverNum_toeplitzGraph_eleven_two_four_six_le_two_three_six`.
 
 ## Source correspondence
 
 - `Subgraph_characterizations_of_Toeplitz_graphs_R2_.tex`:
-  - `\label{equ3}` (line 279): `SimpleGraph.coe_vertexCliqueCoverNum_eq_chromaticNumber_compl` and
-    `SimpleGraph.vertexCliqueCoverNum_eq_toNat_chromaticNumber_compl`
+  - Eq. (1) (line 279): `coe_vertexCliqueCoverNum_eq_chromaticNumber_compl` and
+    `vertexCliqueCoverNum_eq_toNat_chromaticNumber_compl`
     (in `Papers.arxiv_2112_14371.EdgeCliqueCover`).
-  - `\label{thm:toecc}` (lines 418–421):
-    `SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_three_two`,
-    `SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_mul_counterexample`,
-    `SimpleGraph.toeplitzGraph_Icc_eq_top_of_le`,
-    `SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_Icc_of_le`,
-    `SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_mul_eq_min`,
-    `SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_mul`,
-    `SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_mul_of_two_le`,
-    `SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_mul_le_range`.
-  - Unlabelled vertex clique cover number theorem (lines 446–449):
-    `SimpleGraph.vertexCliqueCoverNum_toeplitzGraph_Icc`,
-    `SimpleGraph.vertexCliqueCoverNum_toeplitzGraph_Icc_rat`,
-    `SimpleGraph.vertexCliqueCoverNum_toeplitzGraph_mul_nat`,
-    `SimpleGraph.vertexCliqueCoverNum_toeplitzGraph_mul_rat_of_one_le`,
-    `SimpleGraph.vertexCliqueCoverNum_toeplitzGraph_mul_rat`,
-    `SimpleGraph.cliqueCoverNumber_toeplitzGraph_mul_rat`.
+  - Theorem 2.9 (lines 418–421):
+    `edgeCliqueCoverNum_toeplitzGraph_three_two`,
+    `edgeCliqueCoverNum_toeplitzGraph_mul_counterexample`,
+    `toeplitzGraph_Icc_eq_top_of_le`,
+    `edgeCliqueCoverNum_toeplitzGraph_Icc_of_le`,
+    `edgeCliqueCoverNum_toeplitzGraph_mul_eq_min`,
+    `edgeCliqueCoverNum_toeplitzGraph_mul`,
+    `edgeCliqueCoverNum_toeplitzGraph_mul_of_two_le`,
+    `edgeCliqueCoverNum_toeplitzGraph_mul_le_range`.
+  - Theorem 2.10 (lines 446–449):
+    `vertexCliqueCoverNum_toeplitzGraph_Icc`,
+    `vertexCliqueCoverNum_toeplitzGraph_Icc_rat`,
+    `vertexCliqueCoverNum_toeplitzGraph_mul_nat`,
+    `vertexCliqueCoverNum_toeplitzGraph_mul_rat_of_one_le`,
+    `vertexCliqueCoverNum_toeplitzGraph_mul_rat`,
+    `cliqueCoverNumber_toeplitzGraph_mul_rat`.
 
 ## Formalization notes
 
-- **Erratum 1 (`\label{thm:toecc}`, lines 418–428)**: The source paper states
-  $\theta_E(G_n\langle t, 2t, \ldots, kt \rangle) = \max\{t, n - kt\}$ for any Toeplitz graph
+- **Note 1 (Theorem 2.9, lines 418–428)**: Theorem 2.9 states
+  $\theta_E(G_n\langle t, 2t, \ldots, kt \rangle) = \max\{t, n - kt\}$ for a Toeplitz graph
   $G = G_n\langle t, 2t, \ldots, kt \rangle$ ($1 \le t$, $1 \le k$, $kt < n$), arguing on line 424
   that "$G$ has $t$ components and so $\theta_E(G) \ge t$." When $k = 1$ and $t < n < 2t$, however,
   the last $2t - n$ residue-class components $H_{n - t + 1}, \ldots, H_t$ are isolated vertices
@@ -99,21 +98,23 @@ number $\theta_v$ of finite Toeplitz graphs $G_n\langle t, 2t, \ldots, kt \rangl
   Specifically, for $(n, t, k) = (3, 2, 1)$, $G_3\langle 2 \rangle$ satisfies $1 \le t = kt = 2 <
   3 = n$ and has unique edge $\{0, 2\}$ with isolated vertex `1`, so
   $\theta_E(G_3\langle 2 \rangle) = 1 \ne 2 = \max\{2, 3 - 2\}$
-  (`SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_three_two`,
-  `SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_mul_counterexample`).
+  (`edgeCliqueCoverNum_toeplitzGraph_three_two`,
+  `edgeCliqueCoverNum_toeplitzGraph_mul_counterexample`).
   Every component has at least `2` vertices (hence at least `1` edge) iff $2t \le n$, which holds
   automatically whenever $k \ge 2$ and $kt < n$. The exact formula across all $n \in \mathbb{N}$
   and $t, k \ge 1$ is $\min\{\max\{t, n - kt\}, n - t\}$
-  (`SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_mul_eq_min`), yielding $\max\{t, n - kt\}$ under
-  the sharp hypothesis $2t \le n$ (`SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_mul`) and under
-  $k \ge 2$, $kt < n$ (`SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_mul_of_two_le`). The
+  (`edgeCliqueCoverNum_toeplitzGraph_mul_eq_min`), yielding $\max\{t, n - kt\}$ under
+  the sharp hypothesis $2t \le n$ (`edgeCliqueCoverNum_toeplitzGraph_mul`) and under
+  $k \ge 2$, $kt < n$ (`edgeCliqueCoverNum_toeplitzGraph_mul_of_two_le`). The
   "Moreover" inequality $\theta_E(G) \le \theta_E(H)$ needs no extra hypothesis because $G = H$ for
-  $k \in \{1, 2\}$ (`SimpleGraph.edgeCliqueCoverNum_toeplitzGraph_mul_le_range`).
+  $k \in \{1, 2\}$ (`edgeCliqueCoverNum_toeplitzGraph_mul_le_range`).
 -/
 
-@[expose] public section
+public section
 
-namespace SimpleGraph
+namespace Papers.arxiv_2112_14371
+
+open SimpleGraph
 
 /-! ### 1. Arithmetic and Extremal-Jump Helpers -/
 
@@ -173,7 +174,7 @@ private lemma nat_floor_rat_div {a b : ℕ} (hb : 0 < b) :
 
 private lemma sub_le_edgeCliqueCoverNum_of_forall_le {n L : ℕ} {S : Set ℕ}
     (hL_mem : L ∈ S) (hL_pos : 1 ≤ L) (hS_le : ∀ x ∈ S, x ≤ L) :
-    n - L ≤ (toeplitzGraph n S).edgeCliqueCoverNum := by
+    n - L ≤ edgeCliqueCoverNum (toeplitzGraph n S) := by
   let u : Fin (n - L) → Fin n := fun i ↦ ⟨i.val, by omega⟩
   let v : Fin (n - L) → Fin n := fun i ↦ ⟨i.val + L, by omega⟩
   have hadj (i : Fin (n - L)) : (toeplitzGraph n S).Adj (u i) (v i) := by
@@ -209,7 +210,7 @@ private lemma sub_le_edgeCliqueCoverNum_of_forall_le {n L : ℕ} {S : Set ℕ}
 
 private lemma le_edgeCliqueCoverNum_of_two_mul_le_of_forall_ge {n t : ℕ} {S : Set ℕ}
     (ht_mem : t ∈ S) (ht_pos : 1 ≤ t) (h2t : 2 * t ≤ n) (hS_ge : ∀ x ∈ S, t ≤ x) :
-    t ≤ (toeplitzGraph n S).edgeCliqueCoverNum := by
+    t ≤ edgeCliqueCoverNum (toeplitzGraph n S) := by
   let u : Fin t → Fin n := fun i ↦ ⟨i.val, by omega⟩
   let v : Fin t → Fin n := fun i ↦ ⟨i.val + t, by omega⟩
   have hadj (i : Fin t) : (toeplitzGraph n S).Adj (u i) (v i) := by
@@ -256,7 +257,7 @@ theorem toeplitzGraph_Icc_eq_top_of_le {m k : ℕ} (hmk : m ≤ k + 1) :
 /-- For `m ≤ k + 1`, the unit-step Toeplitz graph `toeplitzGraph m (Finset.Icc 1 k)` has edge
 clique cover number `0` when `m ≤ 1` and `1` when `2 ≤ m`. -/
 theorem edgeCliqueCoverNum_toeplitzGraph_Icc_of_le {m k : ℕ} (hmk : m ≤ k + 1) :
-    (toeplitzGraph m (Finset.Icc 1 k : Set ℕ)).edgeCliqueCoverNum = if m ≤ 1 then 0 else 1 := by
+    edgeCliqueCoverNum (toeplitzGraph m (Finset.Icc 1 k : Set ℕ)) = if m ≤ 1 then 0 else 1 := by
   rw [toeplitzGraph_Icc_eq_top_of_le hmk]
   split_ifs with hm
   · have : Subsingleton (Fin m) := ⟨fun a b ↦ Fin.ext (by omega)⟩
@@ -267,7 +268,7 @@ theorem edgeCliqueCoverNum_toeplitzGraph_Icc_of_le {m k : ℕ} (hmk : m ≤ k + 
 /-- On `Fin 3`, the Toeplitz graph $G_3\langle 2 \rangle = \mathrm{toeplitzGraph}\ 3\ \{2\}$ (whose
 unique edge is $\{0, 2\}$ with isolated vertex `1`) has edge clique cover number `1`. -/
 theorem edgeCliqueCoverNum_toeplitzGraph_three_two :
-    (toeplitzGraph 3 ({2} : Set ℕ)).edgeCliqueCoverNum = 1 := by
+    edgeCliqueCoverNum (toeplitzGraph 3 ({2} : Set ℕ)) = 1 := by
   refine le_antisymm ?_ ?_
   · rw [edgeCliqueCoverNum_le_iff, isEdgeCliqueCoverable_iff_exists_fin]
     refine ⟨fun _ ↦ ({0, 2} : Set (Fin 3)), fun _ ↦ isClique_pair.mpr fun _ ↦ by decide,
@@ -283,12 +284,12 @@ theorem edgeCliqueCoverNum_toeplitzGraph_three_two :
 
 /-- Counterexample to the unguarded $\max\{t, n - kt\}$ formula when $t < n < 2t$: for
 `(n, t, k) = (3, 2, 1)`, the parameters satisfy `1 ≤ t`, `1 ≤ k`, and `k * t < n`, yet
-`(toeplitzGraph n ((Finset.Icc 1 k).image (· * t))).edgeCliqueCoverNum = 1 ≠ 2 =
+`edgeCliqueCoverNum (toeplitzGraph n ((Finset.Icc 1 k).image (· * t))) = 1 ≠ 2 =
 max t (n - k * t)`. -/
 theorem edgeCliqueCoverNum_toeplitzGraph_mul_counterexample :
     let n := 3; let t := 2; let k := 1
     1 ≤ t ∧ 1 ≤ k ∧ k * t < n ∧
-      (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).edgeCliqueCoverNum ≠
+      edgeCliqueCoverNum (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)) ≠
         max t (n - k * t) := by
   dsimp only
   have himg : ((Finset.Icc 1 1).image (· * 2) : Set ℕ) = ({2} : Set ℕ) := by simp
@@ -297,7 +298,7 @@ theorem edgeCliqueCoverNum_toeplitzGraph_mul_counterexample :
 
 private lemma edgeCliqueCoverNum_toeplitzGraph_mul_le_sub {n t k : ℕ} (ht : 1 ≤ t)
     (hgt : (k + 1) * t < n) :
-    (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).edgeCliqueCoverNum ≤ n - k * t := by
+    edgeCliqueCoverNum (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)) ≤ n - k * t := by
   rw [edgeCliqueCoverNum_le_iff, isEdgeCliqueCoverable_iff_exists_fin]
   let f : Fin (n - k * t) → Set (Fin n) :=
     fun i ↦ {w : Fin n | ∃ m ≤ k, w.val = i.val + m * t}
@@ -355,7 +356,7 @@ private lemma edgeCliqueCoverNum_toeplitzGraph_mul_le_sub {n t k : ℕ} (ht : 1 
 `1 ≤ t` and `1 ≤ k`, the edge clique cover number of
 `toeplitzGraph n ((Finset.Icc 1 k).image (· * t))` equals `min (max t (n - k * t)) (n - t)`. -/
 theorem edgeCliqueCoverNum_toeplitzGraph_mul_eq_min {n t k : ℕ} (ht : 1 ≤ t) (hk : 1 ≤ k) :
-    (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).edgeCliqueCoverNum =
+    edgeCliqueCoverNum (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)) =
       min (max t (n - k * t)) (n - t) := by
   rcases le_or_gt n t with hnt | htn
   · have hbot : toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ) = ⊥ := by
@@ -369,11 +370,11 @@ theorem edgeCliqueCoverNum_toeplitzGraph_mul_eq_min {n t k : ℕ} (ht : 1 ≤ t)
     · rw [edgeCliqueCoverNum_eq_sum_connectedComponent_equiv _
         (toeplitzMulConnectedComponentEquiv ht hk htn.le)]
       have hterm (r : Fin t) :
-          ((toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).induce
-            (toeplitzMulConnectedComponentEquiv ht hk htn.le r).supp).edgeCliqueCoverNum =
+          edgeCliqueCoverNum ((toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).induce
+            (toeplitzMulConnectedComponentEquiv ht hk htn.le r).supp) =
             if r.val < min t (n - t) then 1 else 0 := by
         rw [supp_toeplitzMulConnectedComponentEquiv,
-          (toeplitzMulComponentIso (k := k) ht htn.le r).edgeCliqueCoverNum_eq]
+          Iso.edgeCliqueCoverNum_eq (toeplitzMulComponentIso (k := k) ht htn.le r)]
         have hdiv_lt : (n - (r.val + 1)) / t < k + 1 :=
           (Nat.div_lt_iff_lt_mul ht).mpr (by omega)
         rw [edgeCliqueCoverNum_toeplitzGraph_Icc_of_le (by omega)]
@@ -406,7 +407,7 @@ theorem edgeCliqueCoverNum_toeplitzGraph_mul_eq_min {n t k : ℕ} (ht : 1 ≤ t)
 least two vertices, and its edge clique cover number equals `max t (n - k * t)`. -/
 theorem edgeCliqueCoverNum_toeplitzGraph_mul {n t k : ℕ} (ht : 1 ≤ t) (hk : 1 ≤ k)
     (h2t : 2 * t ≤ n) :
-    (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).edgeCliqueCoverNum =
+    edgeCliqueCoverNum (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)) =
       max t (n - k * t) := by
   rw [edgeCliqueCoverNum_toeplitzGraph_mul_eq_min ht hk]
   have := Nat.mul_le_mul_right t hk
@@ -417,7 +418,7 @@ edge clique cover number of `toeplitzGraph n ((Finset.Icc 1 k).image (· * t))` 
 `max t (n - k * t)`. -/
 theorem edgeCliqueCoverNum_toeplitzGraph_mul_of_two_le {n t k : ℕ} (ht : 1 ≤ t) (hk : 2 ≤ k)
     (hkt : k * t < n) :
-    (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).edgeCliqueCoverNum =
+    edgeCliqueCoverNum (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)) =
       max t (n - k * t) := by
   have := Nat.mul_le_mul_right t hk
   exact edgeCliqueCoverNum_toeplitzGraph_mul ht (by omega) (by omega)
@@ -426,13 +427,13 @@ theorem edgeCliqueCoverNum_toeplitzGraph_mul_of_two_le {n t k : ℕ} (ht : 1 ≤
 increasing jump sequence `s : Fin k → ℕ` with first jump `s ⟨0, hk⟩ = t`, last jump
 `s ⟨k - 1, _⟩ = k * t`, and `∀ i, s i < n`, the arithmetic-progression Toeplitz graph minimizes the
 edge clique cover number:
-`(toeplitzGraph n ((Finset.Icc 1 k).image (· * t))).edgeCliqueCoverNum ≤
-(toeplitzGraph n (Set.range s)).edgeCliqueCoverNum`. -/
+`edgeCliqueCoverNum (toeplitzGraph n ((Finset.Icc 1 k).image (· * t))) ≤
+edgeCliqueCoverNum (toeplitzGraph n (Set.range s))`. -/
 theorem edgeCliqueCoverNum_toeplitzGraph_mul_le_range {n t k : ℕ} (ht : 1 ≤ t) (hk : 1 ≤ k)
     {s : Fin k → ℕ} (hs_mono : StrictMono s) (hs_first : s ⟨0, hk⟩ = t)
     (hs_last : s ⟨k - 1, by omega⟩ = k * t) (hsn : ∀ i, s i < n) :
-    (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).edgeCliqueCoverNum ≤
-      (toeplitzGraph n (Set.range s)).edgeCliqueCoverNum := by
+    edgeCliqueCoverNum (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)) ≤
+      edgeCliqueCoverNum (toeplitzGraph n (Set.range s)) := by
   rcases eq_or_lt_of_le hk with rfl | hk2
   · have hset : ((Finset.Icc 1 1).image (· * t) : Set ℕ) = Set.range s := by
       ext x
@@ -467,7 +468,7 @@ theorem edgeCliqueCoverNum_toeplitzGraph_mul_le_range {n t k : ℕ} (ht : 1 ≤ 
 /-- For all `m, k : ℕ`, the vertex clique cover number of the unit-step Toeplitz graph
 `toeplitzGraph m (Finset.Icc 1 k)` equals `(m + k) / (k + 1)`. -/
 theorem vertexCliqueCoverNum_toeplitzGraph_Icc (m k : ℕ) :
-    (toeplitzGraph m (Finset.Icc 1 k : Set ℕ)).vertexCliqueCoverNum = (m + k) / (k + 1) := by
+    vertexCliqueCoverNum (toeplitzGraph m (Finset.Icc 1 k : Set ℕ)) = (m + k) / (k + 1) := by
   refine le_antisymm ?_ ?_
   · rw [vertexCliqueCoverNum_le_iff, isCliqueCoverable_iff_exists_isVertexCliqueCover_fin]
     let q := (m + k) / (k + 1)
@@ -501,9 +502,9 @@ theorem vertexCliqueCoverNum_toeplitzGraph_Icc (m k : ℕ) :
     rwa [Nat.card_fin, show m + (k + 1) - 1 = m + k by omega] at hdiv
 
 /-- `ℚ`-ceiling form of `vertexCliqueCoverNum_toeplitzGraph_Icc`: for all `m, k : ℕ`,
-`(toeplitzGraph m (Finset.Icc 1 k)).vertexCliqueCoverNum = ⌈(m : ℚ) / ((k + 1 : ℕ) : ℚ)⌉₊`. -/
+`vertexCliqueCoverNum (toeplitzGraph m (Finset.Icc 1 k)) = ⌈(m : ℚ) / ((k + 1 : ℕ) : ℚ)⌉₊`. -/
 theorem vertexCliqueCoverNum_toeplitzGraph_Icc_rat (m k : ℕ) :
-    (toeplitzGraph m (Finset.Icc 1 k : Set ℕ)).vertexCliqueCoverNum =
+    vertexCliqueCoverNum (toeplitzGraph m (Finset.Icc 1 k : Set ℕ)) =
       ⌈(m : ℚ) / ((k + 1 : ℕ) : ℚ)⌉₊ := by
   rw [vertexCliqueCoverNum_toeplitzGraph_Icc, nat_ceil_rat_div (Nat.succ_pos k),
     Nat.add_succ_sub_one]
@@ -551,16 +552,16 @@ private lemma component_size_toeplitzGraph_mul_eq {n t s : ℕ} (ht : 1 ≤ t) (
 
 private lemma vertexCliqueCoverNum_toeplitzGraph_mul_nat_of_le {n t k s : ℕ} (ht : 1 ≤ t)
     (hk : 1 ≤ k) (htn : t ≤ n) (hs1 : 1 ≤ s) (hst : s ≤ t) (hmod : s ≡ n [MOD t]) :
-    (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).vertexCliqueCoverNum =
+    vertexCliqueCoverNum (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)) =
       s * (((n + t - 1) / t + k) / (k + 1)) + (t - s) * ((n / t + k) / (k + 1)) := by
   rw [vertexCliqueCoverNum_eq_sum_connectedComponent_equiv _
     (toeplitzMulConnectedComponentEquiv ht hk htn)]
   have hterm (r : Fin t) :
-      ((toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).induce
-        (toeplitzMulConnectedComponentEquiv ht hk htn r).supp).vertexCliqueCoverNum =
+      vertexCliqueCoverNum ((toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).induce
+        (toeplitzMulConnectedComponentEquiv ht hk htn r).supp) =
         if r.val < s then ((n + t - 1) / t + k) / (k + 1) else (n / t + k) / (k + 1) := by
     rw [supp_toeplitzMulConnectedComponentEquiv,
-      (toeplitzMulComponentIso (k := k) ht htn r).vertexCliqueCoverNum_eq,
+      Iso.vertexCliqueCoverNum_eq (toeplitzMulComponentIso (k := k) ht htn r),
       vertexCliqueCoverNum_toeplitzGraph_Icc,
       component_size_toeplitzGraph_mul_eq ht htn hs1 hst hmod r]
     split_ifs <;> rfl
@@ -573,7 +574,7 @@ and `1 ≤ s ≤ t` with `s ≡ n [MOD t]`, the vertex clique cover number of
 `s * (((n + t - 1) / t + k) / (k + 1)) + (t - s) * ((n / t + k) / (k + 1))`. -/
 theorem vertexCliqueCoverNum_toeplitzGraph_mul_nat {n t k s : ℕ} (ht : 1 ≤ t) (hk : 1 ≤ k)
     (hs1 : 1 ≤ s) (hst : s ≤ t) (hmod : s ≡ n [MOD t]) :
-    (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).vertexCliqueCoverNum =
+    vertexCliqueCoverNum (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)) =
       s * (((n + t - 1) / t + k) / (k + 1)) + (t - s) * ((n / t + k) / (k + 1)) := by
   rcases le_or_gt t n with htn | hnt
   · exact vertexCliqueCoverNum_toeplitzGraph_mul_nat_of_le ht hk htn hs1 hst hmod
@@ -601,12 +602,12 @@ theorem vertexCliqueCoverNum_toeplitzGraph_mul_nat {n t k s : ℕ} (ht : 1 ≤ t
 
 /-- **General `ℚ`-Ceiling/Floor Vertex Clique Cover Number Formula (`1 ≤ n`)**: for all `1 ≤ n`,
 `1 ≤ t`, `1 ≤ k`, and `1 ≤ s ≤ t` with `s ≡ n [MOD t]`,
-`(toeplitzGraph n ((Finset.Icc 1 k).image (· * t))).vertexCliqueCoverNum =
+`vertexCliqueCoverNum (toeplitzGraph n ((Finset.Icc 1 k).image (· * t))) =
 s * ⌈(⌈(n : ℚ) / (t : ℚ)⌉₊ : ℚ) / ((k + 1 : ℕ) : ℚ)⌉₊ +
 (t - s) * ⌈(⌊(n : ℚ) / (t : ℚ)⌋₊ : ℚ) / ((k + 1 : ℕ) : ℚ)⌉₊`. -/
 theorem vertexCliqueCoverNum_toeplitzGraph_mul_rat_of_one_le {n t k s : ℕ} (hn : 1 ≤ n)
     (ht : 1 ≤ t) (hk : 1 ≤ k) (hs1 : 1 ≤ s) (hst : s ≤ t) (hmod : s ≡ n [MOD t]) :
-    (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).vertexCliqueCoverNum =
+    vertexCliqueCoverNum (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)) =
       s * ⌈(⌈(n : ℚ) / (t : ℚ)⌉₊ : ℚ) / ((k + 1 : ℕ) : ℚ)⌉₊ +
         (t - s) * ⌈(⌊(n : ℚ) / (t : ℚ)⌋₊ : ℚ) / ((k + 1 : ℕ) : ℚ)⌉₊ := by
   rw [nat_ceil_rat_div ht, nat_floor_rat_div ht, nat_ceil_rat_div (Nat.succ_pos k),
@@ -634,23 +635,23 @@ theorem vertexCliqueCoverNum_toeplitzGraph_mul_rat_of_one_le {n t k s : ℕ} (hn
 
 /-- **Vertex Clique Cover Number of `G_n⟨t, 2t, ..., kt⟩` (`(2 * k - 1) * t < n`)**: for `1 ≤ t`,
 `1 ≤ k`, `(2 * k - 1) * t < n`, and the unique integer `1 ≤ s ≤ t` satisfying `s ≡ n [MOD t]`,
-`(toeplitzGraph n ((Finset.Icc 1 k).image (· * t))).vertexCliqueCoverNum =
+`vertexCliqueCoverNum (toeplitzGraph n ((Finset.Icc 1 k).image (· * t))) =
 s * ⌈(⌈(n : ℚ) / (t : ℚ)⌉₊ : ℚ) / ((k + 1 : ℕ) : ℚ)⌉₊ +
 (t - s) * ⌈(⌊(n : ℚ) / (t : ℚ)⌋₊ : ℚ) / ((k + 1 : ℕ) : ℚ)⌉₊`. -/
 theorem vertexCliqueCoverNum_toeplitzGraph_mul_rat {n t k s : ℕ} (ht : 1 ≤ t) (hk : 1 ≤ k)
     (hn : (2 * k - 1) * t < n) (hs1 : 1 ≤ s) (hst : s ≤ t) (hmod : s ≡ n [MOD t]) :
-    (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).vertexCliqueCoverNum =
+    vertexCliqueCoverNum (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)) =
       s * ⌈(⌈(n : ℚ) / (t : ℚ)⌉₊ : ℚ) / ((k + 1 : ℕ) : ℚ)⌉₊ +
         (t - s) * ⌈(⌊(n : ℚ) / (t : ℚ)⌋₊ : ℚ) / ((k + 1 : ℕ) : ℚ)⌉₊ := by
   have h1 : 1 ≤ (2 * k - 1) * t := Nat.mul_pos (by omega) ht
   exact vertexCliqueCoverNum_toeplitzGraph_mul_rat_of_one_le (by omega) ht hk hs1 hst hmod
 
-/-- `ℕ∞`-valued `SimpleGraph.cliqueCoverNumber` specialization of
+/-- `ℕ∞`-valued `cliqueCoverNumber` specialization of
 `vertexCliqueCoverNum_toeplitzGraph_mul_rat` under `1 ≤ t`, `1 ≤ k`, `(2 * k - 1) * t < n`,
 `1 ≤ s ≤ t`, and `s ≡ n [MOD t]`. -/
 theorem cliqueCoverNumber_toeplitzGraph_mul_rat {n t k s : ℕ} (ht : 1 ≤ t) (hk : 1 ≤ k)
     (hn : (2 * k - 1) * t < n) (hs1 : 1 ≤ s) (hst : s ≤ t) (hmod : s ≡ n [MOD t]) :
-    (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)).cliqueCoverNumber =
+    cliqueCoverNumber (toeplitzGraph n ((Finset.Icc 1 k).image (· * t) : Set ℕ)) =
       ((s * ⌈(⌈(n : ℚ) / (t : ℚ)⌉₊ : ℚ) / ((k + 1 : ℕ) : ℚ)⌉₊ +
         (t - s) * ⌈(⌊(n : ℚ) / (t : ℚ)⌋₊ : ℚ) / ((k + 1 : ℕ) : ℚ)⌉₊ : ℕ) : ℕ∞) := by
   rw [← coe_vertexCliqueCoverNum_eq_cliqueCoverNumber,
@@ -671,7 +672,7 @@ private lemma image_Icc_three_mul_two :
 /-- On the benchmark Toeplitz graph $G_{11}\langle 2, 4 \rangle$ (`n = 11, t = 2, k = 2`,
 satisfying `(2 * k - 1) * t = 6 < 11`), the edge clique cover number equals `7`. -/
 theorem edgeCliqueCoverNum_toeplitzGraph_eleven_two_four :
-    (toeplitzGraph 11 ({2, 4} : Set ℕ)).edgeCliqueCoverNum = 7 := by
+    edgeCliqueCoverNum (toeplitzGraph 11 ({2, 4} : Set ℕ)) = 7 := by
   rw [← image_Icc_two_mul_two,
     edgeCliqueCoverNum_toeplitzGraph_mul_of_two_le (by omega) (by omega) (by omega)]
   omega
@@ -680,7 +681,7 @@ theorem edgeCliqueCoverNum_toeplitzGraph_eleven_two_four :
 jointly satisfying `1 ≤ t`, `1 ≤ k`, `(2 * k - 1) * t = 6 < 11`, `1 ≤ s ≤ t`, and
 `1 ≡ 11 [MOD 2]`), the vertex clique cover number equals `4`. -/
 theorem vertexCliqueCoverNum_toeplitzGraph_eleven_two_four :
-    (toeplitzGraph 11 ({2, 4} : Set ℕ)).vertexCliqueCoverNum = 4 := by
+    vertexCliqueCoverNum (toeplitzGraph 11 ({2, 4} : Set ℕ)) = 4 := by
   have h := vertexCliqueCoverNum_toeplitzGraph_mul_rat (n := 11) (t := 2) (k := 2) (s := 1)
     (by omega) (by omega) (by omega) (by omega) (by omega) (by decide)
   rw [image_Icc_two_mul_two, nat_ceil_rat_div (by omega), nat_floor_rat_div (by omega),
@@ -690,7 +691,7 @@ theorem vertexCliqueCoverNum_toeplitzGraph_eleven_two_four :
 /-- On the Toeplitz graph $G_{11}\langle 2, 4, 6 \rangle$ (`n = 11, t = 2, k = 3`), the edge clique
 cover number equals `5`. -/
 theorem edgeCliqueCoverNum_toeplitzGraph_eleven_two_four_six :
-    (toeplitzGraph 11 ({2, 4, 6} : Set ℕ)).edgeCliqueCoverNum = 5 := by
+    edgeCliqueCoverNum (toeplitzGraph 11 ({2, 4, 6} : Set ℕ)) = 5 := by
   rw [← image_Icc_three_mul_two,
     edgeCliqueCoverNum_toeplitzGraph_mul_of_two_le (by omega) (by omega) (by omega)]
   omega
@@ -699,7 +700,7 @@ theorem edgeCliqueCoverNum_toeplitzGraph_eleven_two_four_six :
 `G_{11}⟨2, 4, 6⟩` versus `H = G_{11}⟨2, 3, 6⟩` (`n = 11, t = 2, k = 3, s = ![2, 3, 6]`, with
 `s 0 = 2` and `s 2 = 6`): `5 = θ_E(G_{11}⟨2, 4, 6⟩) ≤ θ_E(G_{11}⟨2, 3, 6⟩)`. -/
 theorem edgeCliqueCoverNum_toeplitzGraph_eleven_two_four_six_le_two_three_six :
-    5 ≤ (toeplitzGraph 11 ({2, 3, 6} : Set ℕ)).edgeCliqueCoverNum := by
+    5 ≤ edgeCliqueCoverNum (toeplitzGraph 11 ({2, 3, 6} : Set ℕ)) := by
   let s : Fin 3 → ℕ := ![2, 3, 6]
   have hrange : ({2, 3, 6} : Set ℕ) = Set.range s := by
     ext x
@@ -717,4 +718,4 @@ theorem edgeCliqueCoverNum_toeplitzGraph_eleven_two_four_six_le_two_three_six :
   rwa [image_Icc_three_mul_two, edgeCliqueCoverNum_toeplitzGraph_eleven_two_four_six, ← hrange]
     at hle
 
-end SimpleGraph
+end Papers.arxiv_2112_14371

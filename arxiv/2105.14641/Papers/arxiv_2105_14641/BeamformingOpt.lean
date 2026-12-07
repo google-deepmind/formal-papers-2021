@@ -19,7 +19,7 @@ import Mathlib.LinearAlgebra.Dimension.Finrank
 /-!
 # Closed-Form Optimal Transmit Beamformer for Fixed RIS Phase Shifts
 
-This module formalizes Section III.A (`\label{eq:OptProbGivenTheta}`–`\label{eq:W_Opt}`, lines
+This module formalizes Section III.A (Eqs. (7)–(8), lines
 360–378) of Kumar, Flanagan, Ng, and Tran (`arXiv:2105.14641v1`): for a fixed RIS phase-shift
 vector `\boldsymbol{\theta}`, the transmit beamforming problem
 `\max_{\mathbf{w} \in \mathcal{S}_w} f(\mathbf{w}, \boldsymbol{\theta})` reduces to a generalized
@@ -58,12 +58,12 @@ Rayleigh quotient whose solution is `\mathbf{w}_{\mathrm{opt}} = \sqrt{P}\mathbf
 ## Source correspondence
 
 `Draft_Vaibhav_v5.tex`:
-- Section III.A, `\label{eq:OptProbGivenTheta}`–`\label{eq:W_Opt}` (lines 360–378): fixed-`\theta`
+- Section III.A, Eqs. (7)–(8) (lines 360–378): fixed-`\theta`
   beamforming subproblem and closed-form generalized-eigenvector solution.
 
 ## Formalization Notes
 
-- **Single-antenna (`N = 1`) power-ball suboptimality in Section III.A (`\label{eq:W_Opt}`,
+- **Single-antenna (`N = 1`) power-ball suboptimality in Section III.A (Eq. (8),
   lines 372–378)**: `\mathbf{w}_{\mathrm{opt}} = \sqrt{P}\mathbf{u}_{\max}` satisfies
   `\Vert\mathbf{w}_{\mathrm{opt}}\Vert^2 = P` and maximizes `f(\mathbf{w}, \boldsymbol{\theta})`
   over the power sphere `\Vert\mathbf{w}\Vert^2 = P` with value `\lambda_{\max}`. However,
@@ -313,7 +313,7 @@ theorem whitenedBobMatrix_posDef (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
 /-- Generalized pencil matrix
 `(P\mathbf{Z}_e(\boldsymbol{\theta}) + \mathbf{I})^{-1}
 (P\mathbf{Z}_b(\boldsymbol{\theta}) + \mathbf{I})`
-(Section III.A, following `\label{eq:W_Opt}`). -/
+(Section III.A, following Eq. (8)). -/
 noncomputable def rayleighPencilMatrix (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
     (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
     (P : ℝ) (θ : Fin N_ris → ℂ) : Matrix (Fin N) (Fin N) ℂ :=
@@ -505,7 +505,7 @@ private lemma rayleighPencilMatrix_mulVec_unnormalized (H_ai : Matrix (Fin N_ris
 with `\lambda_{\max}` of
 `(P\mathbf{Z}_e(\boldsymbol{\theta}) + \mathbf{I})^{-1}
 (P\mathbf{Z}_b(\boldsymbol{\theta}) + \mathbf{I})`
-(Section III.A, following `\label{eq:W_Opt}`). -/
+(Section III.A, following Eq. (8)). -/
 noncomputable def optimalUnitBeamformer (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
     (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
     (P : ℝ) (hP : 0 < P) (θ : Fin N_ris → ℂ) : EuclideanSpace ℂ (Fin N) :=
@@ -555,7 +555,7 @@ theorem optimalBeamformer_mem_feasibleBeamformers (H_ai : Matrix (Fin N_ris) (Fi
 /-- `\mathbf{u}_{\max}` is an eigenvector of
 `(P\mathbf{Z}_e(\boldsymbol{\theta}) + \mathbf{I})^{-1}
 (P\mathbf{Z}_b(\boldsymbol{\theta}) + \mathbf{I})` with eigenvalue `\lambda_{\max}`
-(Section III.A, following `\label{eq:W_Opt}`). -/
+(Section III.A, following Eq. (8)). -/
 theorem optimalUnitBeamformer_isEigenvector (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
     (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
     (P : ℝ) (hP : 0 < P) (θ : Fin N_ris → ℂ) :
@@ -810,7 +810,7 @@ theorem sinrRatio_le_optimalBeamformer_of_norm_sq_eq (H_ai : Matrix (Fin N_ris) 
 
 /-- Global optimality of `\mathbf{w}_{\mathrm{opt}}` over the entire transmit power ball
 `\mathcal{S}_w = \{\mathbf{w} \mid \Vert\mathbf{w}\Vert^2 \le P\}` whenever
-`1 \le \lambda_{\max}` (`\label{eq:OptProbGivenTheta}`–`\label{eq:W_Opt}`). -/
+`1 \le \lambda_{\max}` (Eqs. (7)–(8)). -/
 theorem sinrRatio_le_optimalBeamformer_of_one_le (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
     (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
     (P : ℝ) (hP : 0 < P) (θ : Fin N_ris → ℂ)

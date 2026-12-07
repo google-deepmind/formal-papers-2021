@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Avijit Mandal, Rajarshi Bhattacharjee,
    Abhishek Sinha, "Optimizing Age-of-Information in Adversarial Environments with Channel State
-   Information", arXiv:2109.12353 (v1), https://arxiv.org/abs/2109.12353. Original paper
+   Information", arXiv:2109.12353 (v2), https://arxiv.org/abs/2109.12353. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.Tactic
 # Three-User Trajectory Analysis and Appendix Structural Lemmas
 
 This module proves the Appendix structural and trajectory-dominance lemmas together with the
-repaired trajectory **Proposition 2** for `N = 3` users in arXiv:2109.12353v1:
+repaired trajectory **Proposition 2** for `N = 3` users in arXiv:2109.12353v2:
 
 - **Appendix Structural & Dominance Lemmas** (`maxUser_ne_consecutive`,
   `case2_no_subinterval_transition`, `appendix_case3_maxUser_cost_ma_le_opt`): consecutive

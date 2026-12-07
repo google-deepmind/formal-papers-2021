@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Heng Yang, Luca Carlone, "Certifiably
    Optimal Outlier-Robust Geometric Perception: Semidefinite Relaxations and Scalable Global
-   Optimization", arXiv:2109.03349 (v1), https://arxiv.org/abs/2109.03349. Original paper
+   Optimization", arXiv:2109.03349 (v2), https://arxiv.org/abs/2109.03349. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,11 +28,11 @@ This module formalizes the general sub-basis sparse semidefinite relaxation infr
 to specialize `(SSR)` to smaller monomial subsets `BSub ⊆ SparseBasisIdx d N` containing the
 order-`1` monomials `[1 ; x ; θ]` (Supplementary Section A5 of Heng Yang and Luca Carlone,
 *Certifiably Optimal Outlier-Robust Geometric Perception: Semidefinite Relaxations and Scalable
-Global Optimization*, `arXiv:2109.03349v1`), verified under standard Lean axioms.
+Global Optimization*, `arXiv:2109.03349v2`), verified under standard Lean axioms.
 
 ## Source correspondence
 
-Corresponds to `arXiv:2109.03349v1`:
+Corresponds to `arXiv:2109.03349v2`:
 - `\label{sec:app-reduce-mra}` (`sections/app-mra-reduction.tex`) and `\label{thm:sparserelaxtls}`
   (`sections/sdprelax.tex`): `HasOrderOneBasis`, `subBasisMomentMonomials`,
   `subBasisEqMultipliers`, `subBasisLocIdxSet`, `IsSubBasisMomentConsistent`,

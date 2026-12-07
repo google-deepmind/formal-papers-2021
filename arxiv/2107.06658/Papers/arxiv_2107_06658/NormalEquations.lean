@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Matthew E. Levine and Andrew M. Stuart, "A Framework for Machine Learning of Model Error in
-Dynamical Systems", arXiv:2107.06658 (v1), https://arxiv.org/abs/2107.06658. Original paper
+Dynamical Systems", arXiv:2107.06658 (v3), https://arxiv.org/abs/2107.06658. Original paper
 copyright (c) 2021 Matthew E. Levine and Andrew M. Stuart, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.Function.L2Space
 Formalizes the variational derivation of the normal equations `A_∞ θ_∞* = b_∞` and `A_T θ_T* = b_T`
 for the linear hypothesis class `\label{eq:hc2}` from Section 5.2
 (`\label{eq:ts}`, `\label{eq:tst}`) of Matthew E. Levine and Andrew M. Stuart, *A Framework for
-Machine Learning of Model Error in Dynamical Systems* (`arXiv:2107.06658v1`).
+Machine Learning of Model Error in Dynamical Systems* (`arXiv:2107.06658v3`).
 
 ## Main declarations
 
@@ -37,7 +37,7 @@ Machine Learning of Model Error in Dynamical Systems* (`arXiv:2107.06658v1`).
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2107.06658v1`):
+Corresponds to `main.tex` (`arXiv:2107.06658v3`):
 * Section 5.2 (`\label{eq:ts}`, `\label{eq:tst}`): `populationLoss_linearModel_add_sub`,
   `existsUnique_globalMinimizer_populationLoss_linearModel`, `empiricalLoss_linearModel_add_sub`,
   `existsUnique_globalMinimizer_empiricalLoss_linearModel`.

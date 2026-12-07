@@ -1,5 +1,7 @@
 # Mean Path Length Inside Non-Scattering Refractive Objects (`arXiv:2107.05308v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The following four discrepancies were identified between exact mathematical identities and equations printed in the compiled source of `arXiv:2107.05308v1` (`Zero_Scattering_v7nobitbtex.tex`, where `revtex4-2` numbers Supplemental Information equations continuously from `(13)` to `(57)` following main-text Eqs. `(1)`–`(12)`). Each item below is accompanied by a verified repair and a compiling counterexample in Lean 4 under standard Lean axioms.

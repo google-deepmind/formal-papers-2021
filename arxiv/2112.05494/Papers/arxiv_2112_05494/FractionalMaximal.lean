@@ -64,7 +64,7 @@ $A_{r,\alpha}$ on $\mathcal{T}^k$.
   - Remark (`main.tex:475-484`): two-weight condition.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2112_05494
 
@@ -74,6 +74,7 @@ open scoped ENNReal NNReal BigOperators
 /-! ### 1. Weighted Counting Measure and $L^p$ Norm Helpers -/
 
 /-- Weighted counting measure `w(A) = ∑_{x ∈ A} w(x)` on `KaryTreeVertex k`. -/
+@[expose]
 noncomputable def weightedMeasure (k : ℕ) [MeasurableSpace (KaryTreeVertex k)]
     (w : KaryTreeVertex k → ℝ≥0) : Measure (KaryTreeVertex k) :=
   Measure.count.withDensity (fun x ↦ (w x : ℝ≥0∞))
@@ -134,6 +135,7 @@ instance instSigmaFiniteWeightedMeasure {k : ℕ} [MeasurableSpace (KaryTreeVert
   rw [mem_karyBall_iff, dist_root_eq_length]
 
 /-- Extended $L^p$ seminorm `(∫⁻ x, g x ^ p ∂μ) ^ (1 / p)` for `ℝ≥0∞`-valued functions. -/
+@[expose]
 noncomputable def lpNorm {α : Type*} [MeasurableSpace α] (μ : Measure α) (p : ℝ)
     (g : α → ℝ≥0∞) : ℝ≥0∞ :=
   (∫⁻ x, g x ^ p ∂μ) ^ (1 / p)
@@ -165,26 +167,31 @@ lemma lpNorm_toReal_le_lpNorm {α : Type*} [MeasurableSpace α] [DiscreteMeasura
 /-! ### 2. Fractional Maximal Operators on $\mathcal{T}^k$ -/
 
 /-- The fractional ball average `|B(x, r)|^{-(1 - α)} ∑_{y ∈ B(x, r)} |f(y)|`. -/
+@[expose]
 noncomputable def fracBallAvg (k : ℕ) (α : ℝ) (f : KaryTreeVertex k → ℝ)
     (x : KaryTreeVertex k) (r : ℕ) : ℝ :=
   (∑ y ∈ (finite_karyBall k x r).toFinset, |f y|) / ((karyBall k x r).ncard : ℝ) ^ (1 - α)
 
 /-- The fractional Hardy--Littlewood maximal operator $M_\alpha$ on $\mathcal{T}^k$. -/
+@[expose]
 noncomputable def fracMaximal (k : ℕ) (α : ℝ) (f : KaryTreeVertex k → ℝ)
     (x : KaryTreeVertex k) : ℝ≥0∞ :=
   ⨆ r : ℕ, ENNReal.ofReal (fracBallAvg k α f x r)
 
 /-- The Hardy--Littlewood maximal operator $M = M_0$ on $\mathcal{T}^k$. -/
+@[expose]
 noncomputable def hlMaximal (k : ℕ) (f : KaryTreeVertex k → ℝ) (x : KaryTreeVertex k) : ℝ≥0∞ :=
   fracMaximal k 0 f x
 
 /-- The spherical fractional average
 `A_{r,α} f(x) = |S(x, r)|^{-(1 - α)} ∑_{y ∈ S(x, r)} |f(y)|`. -/
+@[expose]
 noncomputable def sphericalFracAvg (k : ℕ) (α : ℝ) (f : KaryTreeVertex k → ℝ)
     (x : KaryTreeVertex k) (r : ℕ) : ℝ :=
   (∑ y ∈ (finite_karySphere k x r).toFinset, |f y|) / ((karySphere k x r).ncard : ℝ) ^ (1 - α)
 
 /-- The spherical fractional maximal operator $\mathcal{S}_\alpha$ on $\mathcal{T}^k$. -/
+@[expose]
 noncomputable def sphericalFracMaximal (k : ℕ) (α : ℝ) (f : KaryTreeVertex k → ℝ)
     (x : KaryTreeVertex k) : ℝ≥0∞ :=
   ⨆ r : ℕ, ENNReal.ofReal (sphericalFracAvg k α f x r)
@@ -623,6 +630,7 @@ theorem sphericalFracMaximal_le_eLpNorm_inv {k : ℕ} [MeasurableSpace (KaryTree
 /-- The two-weight class on $\mathcal{T}^k$: `0 < ε < 1` and there exists `C > 0` such that
 `∑_{x ∈ E} u(F ∩ S(x, r)) ≤ C * k^{ε r (1 - α)} * v(E)^{1/p} * u(F)^{1 - 1/q}`
 for all `r : ℕ` (`0 ≤ r`) and all sets `E, F ⊂ T^k`. -/
+@[expose]
 def InTwoWeightClass (k : ℕ) [MeasurableSpace (KaryTreeVertex k)]
     (p q ε α : ℝ) (u v : KaryTreeVertex k → ℝ≥0) : Prop :=
   0 < ε ∧ ε < 1 ∧ ∃ C : ℝ, 0 < C ∧ ∀ (r : ℕ) (E F : Set (KaryTreeVertex k)),
@@ -634,6 +642,7 @@ def InTwoWeightClass (k : ℕ) [MeasurableSpace (KaryTreeVertex k)]
 `0 < ε < 1` and there exists `C > 0` such that
 `∑_{x ∈ E} w(F ∩ S(x, r)) ≤ C * k^{ε r (1 - α)} * w(E)^{1/p} * w(F)^{1 - 1/q}`
 for all `r ≥ 1` and all sets `E, F ⊂ T^k`. -/
+@[expose]
 def InWeightClass (k : ℕ) [MeasurableSpace (KaryTreeVertex k)]
     (p q ε α : ℝ) (w : KaryTreeVertex k → ℝ≥0) : Prop :=
   0 < ε ∧ ε < 1 ∧ ∃ C : ℝ, 0 < C ∧ ∀ (r : ℕ), 1 ≤ r → ∀ (E F : Set (KaryTreeVertex k)),

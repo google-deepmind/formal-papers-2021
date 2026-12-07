@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Labib Haddad, "A propos des nombres de
-   Conway: Lettre \`a un ami", arXiv:2101.11790 (v1), https://arxiv.org/abs/2101.11790. Original
+   Conway: Lettre \`a un ami", arXiv:2101.11790 (v2), https://arxiv.org/abs/2101.11790. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.SetTheory.Ordinal.Family
 
 This module formalizes concrete counterexamples on `SurrealNumber.{u}` for the six false
 claims and typographical slips in Labib Haddad's *A propos des nombres de Conway : Lettre à un
-ami* (`arXiv:2101.11790v1`), and links each one to the sharp repair proved in `CutNumbers.lean`,
+ami* (`arXiv:2101.11790v2`), and links each one to the sharp repair proved in `CutNumbers.lean`,
 `Addition.lean`, `RingStructure.lean`, and `Multiplication.lean`.
 
 ## Main declarations

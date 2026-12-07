@@ -11,14 +11,15 @@ module
 -/
 
 public import Papers.arxiv_2106_06906.ColoredNoiseAugmentation
-public import Papers.arxiv_2106_06906.MatrixInequalities
-public import Papers.arxiv_2106_06906.MultiRateLifting
 public import PaperLib.Optimization.Control.Riccati.Basic
 public import PaperLib.Optimization.Control.Riccati.InfiniteHorizon
-public import TauCeti.Analysis.Matrix.Sqrt
+public import PaperLib.Probability.Filtering.KalmanRecursion
 
+import Papers.arxiv_2106_06906.MatrixInequalities
+import Papers.arxiv_2106_06906.MultiRateLifting
 import PaperLib.Optimization.Control.DiscreteLyapunov.Detectable
 import TauCeti.Analysis.Matrix.QuadraticBounds
+import TauCeti.Analysis.Matrix.Sqrt
 import TauCeti.LinearAlgebra.Matrix.Symmetric
 import TauCeti.Topology.Instances.Matrix
 
@@ -58,21 +59,22 @@ Estimation Error* (arXiv:2106.06906v1).
 
 ## Source correspondence
 
-- `\label{ricc1}`, `\label{ARE}`: arbitrary-gain prior covariance
+- Section 4.2 (`Steady-state Variance`): arbitrary-gain prior covariance
   propagation and Riccati difference/algebraic equations (`priorCovStep`,
   `filterRiccatiStepOfGain`, `steadyStateCov`).
-- `\label{RDE1}`, `\label{ARE1}`: optimal-gain filter RDE/ARE (`filterRiccatiStep`,
+- Remark 2 (Section 4.2): optimal-gain filter RDE/ARE (`filterRiccatiStep`,
   `filterRiccatiStep_eq_of_kalmanGain`, `IsStabilizingFilterARE`,
   `existsUnique_isStabilizingFilterARE`, `existsUnique_isStabilizingFilterARE_of_sqrt`,
   `steadyStateFilterARE`).
-- `\label{ARE-relaxed}` and Bitmead et al. (1985) Lemma 2: monotone RDE convergence from
-  contractive super-solutions and noise-covariance Loewner/trace monotonicity
-  (`filterRiccatiIter`, `posSemidef_filterRiccatiIter_sub_succ_of_contractive`,
+- Section 4.3 (`Optimal Sensor Precision for Bounded Steady-State Estimation Error`) and Bitmead
+  et al. (1985) Lemma 2: monotone RDE convergence from contractive super-solutions and
+  noise-covariance Loewner/trace monotonicity (`filterRiccatiIter`,
+  `posSemidef_filterRiccatiIter_sub_succ_of_contractive`,
   `tendsto_filterRiccatiIter_of_contractive`, `posSemidef_steadyStateFilterARE_sub_of_cov_le`,
   `trace_steadyStateCov_le_of_cov_le`, `trace_steadyStateCov_smul_mono`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2106_06906
 
@@ -91,13 +93,17 @@ def priorCovStep {nx nw : Type*} [Fintype nx] [Fintype nw]
 lemma priorCovStep_def {nx nw : Type*} [Fintype nx] [Fintype nw]
     (A : Matrix nx nx ℝ) (B : Matrix nx nw ℝ) (Q : Matrix nw nw ℝ)
     (Pplus : Matrix nx nx ℝ) :
-    priorCovStep A B Q Pplus = A * Pplus * Aᵀ + B * Q * Bᵀ := rfl
+    priorCovStep A B Q Pplus = A * Pplus * Aᵀ + B * Q * Bᵀ := by
+  unfold priorCovStep
+  rfl
 
 /-- Entry `(i, j)` of `priorCovStep A B Q Pplus`. -/
 @[simp, grind =] lemma priorCovStep_apply {nx nw : Type*} [Fintype nx] [Fintype nw]
     (A : Matrix nx nx ℝ) (B : Matrix nx nw ℝ) (Q : Matrix nw nw ℝ)
     (Pplus : Matrix nx nx ℝ) (i j : nx) :
-    priorCovStep A B Q Pplus i j = ((A * Pplus * Aᵀ + B * Q * Bᵀ) : Matrix nx nx ℝ) i j := rfl
+    priorCovStep A B Q Pplus i j = ((A * Pplus * Aᵀ + B * Q * Bᵀ) : Matrix nx nx ℝ) i j := by
+  unfold priorCovStep
+  rfl
 
 /-- Arbitrary-gain prior Riccati difference operator
 $A ((I - K C) P (I - K C)^\top + K R K^\top) A^\top + B Q B^\top$. -/
@@ -113,7 +119,9 @@ lemma filterRiccatiStepOfGain_def {nx nw ny : Type*} [Fintype nx] [Fintype nw] [
     (Q : Matrix nw nw ℝ) (R : Matrix ny ny ℝ) (K : Matrix nx ny ℝ)
     (P : Matrix nx nx ℝ) :
     filterRiccatiStepOfGain A B C Q R K P =
-      A * ((1 - K * C) * P * (1 - K * C)ᵀ + K * R * Kᵀ) * Aᵀ + B * Q * Bᵀ := rfl
+      A * ((1 - K * C) * P * (1 - K * C)ᵀ + K * R * Kᵀ) * Aᵀ + B * Q * Bᵀ := by
+  unfold filterRiccatiStepOfGain priorCovStep
+  rw [josephPosteriorCov_def]
 
 /-- Entry `(i, j)` of `filterRiccatiStepOfGain A B C Q R K P`. -/
 @[simp, grind =] lemma filterRiccatiStepOfGain_apply {nx nw ny : Type*}
@@ -123,7 +131,8 @@ lemma filterRiccatiStepOfGain_def {nx nw ny : Type*} [Fintype nx] [Fintype nw] [
     (P : Matrix nx nx ℝ) (i j : nx) :
     filterRiccatiStepOfGain A B C Q R K P i j =
       ((A * ((1 - K * C) * P * (1 - K * C)ᵀ + K * R * Kᵀ) * Aᵀ + B * Q * Bᵀ) :
-        Matrix nx nx ℝ) i j := rfl
+        Matrix nx nx ℝ) i j := by
+  rw [filterRiccatiStepOfGain_def]
 
 /-- Extracted plant-state steady-state covariance $\Sigma_\infty = M_x P_\infty M_x^\top$. -/
 def steadyStateCov (nx nw m : ℕ)
@@ -134,14 +143,18 @@ def steadyStateCov (nx nw m : ℕ)
 /-- Definitional unfolding of `steadyStateCov`. -/
 lemma steadyStateCov_def (nx nw m : ℕ)
     (P : Matrix (Fin nx ⊕ (Fin m × Fin nw)) (Fin nx ⊕ (Fin m × Fin nw)) ℝ) :
-    steadyStateCov nx nw m P = stateMask nx nw m * P * (stateMask nx nw m)ᵀ := rfl
+    steadyStateCov nx nw m P = stateMask nx nw m * P * (stateMask nx nw m)ᵀ := by
+  unfold steadyStateCov
+  rfl
 
 /-- Entry `(a, b)` of `steadyStateCov nx nw m P`. -/
 @[simp, grind =] lemma steadyStateCov_apply (nx nw m : ℕ)
     (P : Matrix (Fin nx ⊕ (Fin m × Fin nw)) (Fin nx ⊕ (Fin m × Fin nw)) ℝ)
     (a b : Fin nx) :
     steadyStateCov nx nw m P a b =
-      ((stateMask nx nw m * P * (stateMask nx nw m)ᵀ) : Matrix (Fin nx) (Fin nx) ℝ) a b := rfl
+      ((stateMask nx nw m * P * (stateMask nx nw m)ᵀ) : Matrix (Fin nx) (Fin nx) ℝ) a b := by
+  unfold steadyStateCov
+  rfl
 
 /-- Positive semidefiniteness of `filterRiccatiStepOfGain` whenever $P \succeq 0$, $Q \succeq 0$,
 and $R \succeq 0$. -/
@@ -175,7 +188,9 @@ lemma filterRiccatiStep_def {nx nw ny : Type*} [Fintype nx] [Fintype nw] [Fintyp
     [DecidableEq ny] (A : Matrix nx nx ℝ) (B : Matrix nx nw ℝ) (C : Matrix ny nx ℝ)
     (Q : Matrix nw nw ℝ) (R : Matrix ny ny ℝ) (P : Matrix nx nx ℝ) :
     filterRiccatiStep A B C Q R P =
-      A * (P - P * Cᵀ * (C * P * Cᵀ + R)⁻¹ * C * P) * Aᵀ + B * Q * Bᵀ := rfl
+      A * (P - P * Cᵀ * (C * P * Cᵀ + R)⁻¹ * C * P) * Aᵀ + B * Q * Bᵀ := by
+  unfold filterRiccatiStep
+  rfl
 
 /-- Entry `(i, j)` of `filterRiccatiStep A B C Q R P`. -/
 @[simp, grind =] lemma filterRiccatiStep_apply {nx nw ny : Type*}
@@ -184,7 +199,9 @@ lemma filterRiccatiStep_def {nx nw ny : Type*} [Fintype nx] [Fintype nw] [Fintyp
     (Q : Matrix nw nw ℝ) (R : Matrix ny ny ℝ) (P : Matrix nx nx ℝ) (i j : nx) :
     filterRiccatiStep A B C Q R P i j =
       ((A * (P - P * Cᵀ * (C * P * Cᵀ + R)⁻¹ * C * P) * Aᵀ + B * Q * Bᵀ) :
-        Matrix nx nx ℝ) i j := rfl
+        Matrix nx nx ℝ) i j := by
+  unfold filterRiccatiStep
+  rfl
 
 /-- At the Kalman filter gain, `filterRiccatiStepOfGain` coincides with `filterRiccatiStep`. -/
 theorem filterRiccatiStep_eq_of_kalmanGain {nx nw ny : Type*}
@@ -280,7 +297,9 @@ lemma isStabilizingFilterARE_def {nx nw ny : Type*} [Fintype nx] [Fintype nw] [F
     (P : Matrix nx nx ℝ) :
     IsStabilizingFilterARE A B C Q R P =
       (P.PosSemidef ∧ filterRiccatiStep A B C Q R P = P ∧
-        (A - A * ProbabilityTheory.kalmanFilterGain C R P * C).IsSchurStable) := rfl
+        (A - A * ProbabilityTheory.kalmanFilterGain C R P * C).IsSchurStable) := by
+  unfold IsStabilizingFilterARE
+  rfl
 
 /-- Characterization of `IsStabilizingFilterARE`. -/
 @[simp, grind =] lemma isStabilizingFilterARE_iff {nx nw ny : Type*}
@@ -289,7 +308,9 @@ lemma isStabilizingFilterARE_def {nx nw ny : Type*} [Fintype nx] [Fintype nw] [F
     {Q : Matrix nw nw ℝ} {R : Matrix ny ny ℝ} {P : Matrix nx nx ℝ} :
     IsStabilizingFilterARE A B C Q R P ↔
       P.PosSemidef ∧ filterRiccatiStep A B C Q R P = P ∧
-        (A - A * ProbabilityTheory.kalmanFilterGain C R P * C).IsSchurStable := Iff.rfl
+        (A - A * ProbabilityTheory.kalmanFilterGain C R P * C).IsSchurStable := by
+  unfold IsStabilizingFilterARE
+  rfl
 
 /-- Exact equivalence between stabilizing filter ARE solutions for `(A, B, C, Q, R)` and
 stabilizing LQR DARE solutions for the transposed system `(Aᵀ, Cᵀ, B * Q * Bᵀ, R)`. -/
@@ -451,7 +472,9 @@ lemma steadyStateFilterARE_def {nx nw ny : Type*}
     (A : Matrix nx nx ℝ) (B : Matrix nx nw ℝ) (C : Matrix ny nx ℝ)
     (Q : Matrix nw nw ℝ) (R : Matrix ny ny ℝ) :
     steadyStateFilterARE A B C Q R =
-      Matrix.loewnerLim (Matrix.riccatiIter Aᵀ Cᵀ (B * Q * Bᵀ) R 0) := rfl
+      Matrix.loewnerLim (Matrix.riccatiIter Aᵀ Cᵀ (B * Q * Bᵀ) R 0) := by
+  unfold steadyStateFilterARE
+  rfl
 
 /-- When $Q \succeq 0$, $R \succ 0$, `(A, C)` is detectable, and `(A, B * Q^{1/2})` is
 stabilizable, `steadyStateFilterARE A B C Q R` satisfies `IsStabilizingFilterARE A B C Q R`. -/
@@ -514,7 +537,9 @@ lemma filterRiccatiIter_def {nx nw ny : Type*}
     [Fintype nx] [Fintype nw] [Fintype ny] [DecidableEq ny]
     (A : Matrix nx nx ℝ) (B : Matrix nx nw ℝ) (C : Matrix ny nx ℝ)
     (Q : Matrix nw nw ℝ) (R : Matrix ny ny ℝ) (P₀ : Matrix nx nx ℝ) :
-    filterRiccatiIter A B C Q R P₀ 0 = P₀ := rfl
+    filterRiccatiIter A B C Q R P₀ 0 = P₀ := by
+  unfold filterRiccatiIter
+  rfl
 
 /-- Step recursion `filterRiccatiIter A B C Q R P₀ (k + 1) =
 filterRiccatiStep A B C Q R (filterRiccatiIter A B C Q R P₀ k)`. -/
@@ -523,7 +548,8 @@ filterRiccatiStep A B C Q R (filterRiccatiIter A B C Q R P₀ k)`. -/
     (A : Matrix nx nx ℝ) (B : Matrix nx nw ℝ) (C : Matrix ny nx ℝ)
     (Q : Matrix nw nw ℝ) (R : Matrix ny ny ℝ) (P₀ : Matrix nx nx ℝ) (k : ℕ) :
     filterRiccatiIter A B C Q R P₀ (k + 1) =
-      filterRiccatiStep A B C Q R (filterRiccatiIter A B C Q R P₀ k) := rfl
+      filterRiccatiStep A B C Q R (filterRiccatiIter A B C Q R P₀ k) := by
+  conv_lhs => unfold filterRiccatiIter
 
 /-- Every iterate `filterRiccatiIter A B C Q R P₀ k` is positive semidefinite whenever
 $P_0 \succeq 0$, $Q \succeq 0$, and $R \succ 0$. -/

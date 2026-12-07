@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dominik Kirst, Dominique Larchey-Wendling,
    "Trakhtenbrot's Theorem in Coq: Finite Model Theory through the Constructive Lens",
-   arXiv:2104.14445 (v1), https://arxiv.org/abs/2104.14445, DOI:
+   arXiv:2104.14445 (v5), https://arxiv.org/abs/2104.14445, DOI:
    https://doi.org/10.46298/lmcs-18(2:17)2022. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -26,7 +26,7 @@ import all «Papers».arxiv_2104_14445.SeparationLogic
 # Discernability, Final Signature Classification, and Separation Logic Undecidability
 
 This module formalizes Sections 5.2, 6, and Corollary 7.5 / Observation 7.6 of Kirst and
-Larchey-Wendling (`arXiv:2104.14445v1`):
+Larchey-Wendling (`arXiv:2104.14445v5`):
 
 1. **Boolean discernability (Section 5.2)**: `Discernable`, `Undiscernable`, their equivalences
    and decidability (`fsat_dec_implies_discernable_rels_dec`, Fact 5.10;

@@ -36,7 +36,7 @@ $f$-admissible set $B$).
 
 ## Source correspondence
 
-- Specification file: `main.tex` (`arXiv:2109.07214v1`), Section 2
+- Specification file: `main.tex` (`arXiv:2109.07214v2`), Section 2
   (Proposition 2.1 ``, lines 195–215).
 
 ## Formalization Notes

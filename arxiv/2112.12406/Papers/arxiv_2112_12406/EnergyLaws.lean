@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amrita Ghosh, Barbara Niethammer, Juan J.
    L. Velazquez, "Revisiting Shikhmurzaev's approach to the contact line problem",
-   arXiv:2112.12406 (v1), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
+   arXiv:2112.12406 (v4), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -19,7 +19,7 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 
 Strong bulk, gas-phase, interfacial, and contact-line total and internal energy equations, bulk and
 interfacial kinetic energy subtraction theorems, and contact-line Galilean energy equivalence for
-Shikhmurzaev's contact-line model (`arXiv:2112.12406v1`), proved under standard Lean axioms.
+Shikhmurzaev's contact-line model (`arXiv:2112.12406v4`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -49,7 +49,7 @@ Shikhmurzaev's contact-line model (`arXiv:2112.12406v1`), proved under standard 
 
 ## Source correspondence
 
-* `new.tex`, Section 2.2.3 (`\label{24}`, lines 401–494).
+* `Revision_new.tex`, Section 2.2.3 (`(2.26)`–`(2.34)`, lines 409–502).
 
 ## Formalization Notes
 
@@ -778,7 +778,7 @@ theorem contactLineInternalEnergyResidual_eq {ρs es us : Fin 3 → ℝ}
     ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun i _ ↦ hterm i
 
-/-- **Contact-Line Galilean Energy Equivalence (`\label{27}` ↔ `\label{energy_cont}`)**:
+/-- **Contact-Line Galilean Energy Equivalence (`(2.33)` ↔ `(2.34)`)**:
 under contact-line mass and momentum balance, symmetry and in-plane stress,
 `v_τ = tangentialComp v^s n`, and `e^s = (1/2)|v^s|² + u^s`, total energy balance holds iff
 internal energy balance holds. -/
@@ -808,7 +808,12 @@ theorem exists_nonvacuous_bulkKineticAndInternalEnergy :
     ∃ (ρ t : ℝ) (vt : (Fin 3 → ℝ) → ℝ → (Fin 3 → ℝ)) (ut : (Fin 3 → ℝ) → ℝ → ℝ)
       (S : (Fin 3 → ℝ) → Matrix (Fin 3) (Fin 3) ℝ) (Jq : (Fin 3 → ℝ) → (Fin 3 → ℝ))
       (x : Fin 3 → ℝ),
-      ρ ≠ 0 ∧ x 1 ≠ 0 ∧ S x ≠ 0 ∧ (∀ y, (S y)ᵀ = S y) ∧ ambientDivVec (fun y ↦ vt y t) x = 0 ∧
+      ρ ≠ 0 ∧ x 1 ≠ 0 ∧ vt x t ≠ 0 ∧ S x ≠ 0 ∧ (∀ y, (S y)ᵀ = S y) ∧
+        DifferentiableAt ℝ (vt x) t ∧ DifferentiableAt ℝ (ut x) t ∧
+        DifferentiableAt ℝ (fun y ↦ vt y t) x ∧ DifferentiableAt ℝ (fun y ↦ ut y t) x ∧
+        DifferentiableAt ℝ S x ∧ DifferentiableAt ℝ Jq x ∧
+        ⟪S x, ambientJacobian (fun y ↦ vt y t) x⟫_ℝ ≠ 0 ∧
+        ambientDivVec (fun y ↦ vt y t) x = 0 ∧
         bulkMomentumResidual ρ (deriv (vt x) t) (fun y ↦ vt y t) S x = 0 ∧
         bulkTotalEnergyResidual ρ (deriv (fun s ↦ specificTotalEnergy (vt x s) (ut x s)) t)
           (fun y ↦ vt y t) (fun y ↦ ut y t) S Jq x = 0 ∧
@@ -824,6 +829,9 @@ theorem exists_nonvacuous_bulkKineticAndInternalEnergy :
         (Eventually.of_forall fun _ ↦ rfl)
     · exact differentiableAt_const 0
     · exact differentiableAt_const 0
+  have hvt_ne : vt x 0 ≠ 0 := fun h ↦ by
+    have h0 := congrFun h 0
+    simp [vt, x] at h0
   have hS_ne : S x ≠ 0 := fun h ↦ by simpa [S, S₀] using congrFun (congrFun h 0) 1
   have hsymm : ∀ y, (S y)ᵀ = S y := fun _ ↦ by ext i j; fin_cases i <;> fin_cases j <;> simp [S, S₀]
   have hJ : ambientJacobian (fun y ↦ vt y 0) x =
@@ -834,6 +842,9 @@ theorem exists_nonvacuous_bulkKineticAndInternalEnergy :
       rw [hp, ContinuousLinearMap.fderiv]; fin_cases j <;> simp
     · fin_cases j <;> simp [vt]
     · fin_cases j <;> simp [vt]
+  have hdiss : ⟪S x, ambientJacobian (fun y ↦ vt y 0) x⟫_ℝ ≠ 0 := by
+    rw [Matrix.frobenius_real_inner_eq_sum_mul, hJ]
+    simp [S, S₀, Fin.sum_univ_three]
   have hdiv : ambientDivVec (fun y ↦ vt y 0) x = 0 := by
     rw [ambientDivVec_def, hJ]; simp [Matrix.trace, Fin.sum_univ_three]
   have hconv : convectiveDerivVec (fun y ↦ vt y 0) x = 0 := by
@@ -854,8 +865,9 @@ theorem exists_nonvacuous_bulkKineticAndInternalEnergy :
     (differentiableAt_const _) differentiableAt_id hvx (differentiableAt_const _)
     (differentiableAt_const _) (differentiableAt_const _) hdiv hsymm
   rw [hmom, hint, dotProduct_zero, zero_add] at htot
-  exact ⟨1, 0, vt, ut, S, fun _ ↦ 0, x, one_ne_zero, by simp [x], hS_ne, hsymm, hdiv, hmom,
-    htot, hint⟩
+  exact ⟨1, 0, vt, ut, S, fun _ ↦ 0, x, one_ne_zero, by simp [x], hvt_ne, hS_ne, hsymm,
+    differentiableAt_const _, differentiableAt_id, hvx, differentiableAt_const _,
+    differentiableAt_const _, differentiableAt_const _, hdiss, hdiv, hmom, htot, hint⟩
 
 /-- Non-vacuity and sharpness witness for `contactLineTotalEnergyResidual_iff_internalEnergy`:
 moving contact line (`v^c ≠ 0`) with nonzero stresses satisfying all residuals, and a sharp

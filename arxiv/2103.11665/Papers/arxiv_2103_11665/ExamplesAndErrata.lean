@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Ziteng Huang, Weijun Fang, Fang-Wei Fu, "New constructions of MDS self-dual and self-orthogonal
-codes via GRS codes", arXiv:2103.11665 (v1), https://arxiv.org/abs/2103.11665. Original paper
+codes via GRS codes", arXiv:2103.11665 (v2), https://arxiv.org/abs/2103.11665. Original paper
 copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -41,7 +41,7 @@ fields `GaloisField p 2`, formalizes the Example 2 branch-swap discrepancy toget
 
 ## Source correspondence
 
-* `New-constr-of-MDS-self-dual.tex` (`arXiv:2103.11665v1`, Sec. 4):
+* `New-constr-of-MDS-self-dual.tex` (`arXiv:2103.11665v2`, Sec. 4):
   * Example 1 (p. 7, lines 540–542): `example1_mds_isSelfDual_149_sq`,
     `example1_galoisField_149_sq`.
   * Example 2 (p. 7, lines 543–545): `not_odd_example2_s1_and_not_even_example2_s2`,
@@ -51,7 +51,7 @@ fields `GaloisField p 2`, formalizes the Example 2 branch-swap discrepancy toget
 ## Formalization Notes
 
 * In Sec. 4, Example 2 (p. 7, lines 543–545 of `New-constr-of-MDS-self-dual.tex`,
-  `arXiv:2103.11665v1`), for `q = 151 ^ 2` (`r = 151 ≡ 3 (mod 4)`) and `(a, b) = (456, 150)`, the
+  `arXiv:2103.11665v2`), for `q = 151 ^ 2` (`r = 151 ≡ 3 (mod 4)`) and `(a, b) = (456, 150)`, the
   parity factor is `((r + 1) * b) / (2 * a) = 25` (odd). Hence `(s₁, t₁) = (76, 23)` makes
   `25 * 76 ^ 2` even (so the `n₁ + 2 = 7298` branch applies and the `n₁ = 7296` branch fails
   Lemma 2's constant-character hypothesis on `T`), while `(s₂, t₂) = (75, 23)` makes `25 * 75 ^ 2`

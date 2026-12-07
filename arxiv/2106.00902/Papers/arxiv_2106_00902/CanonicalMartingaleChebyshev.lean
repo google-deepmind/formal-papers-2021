@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.Integral.Layercake
 
 This module formalizes the martingale-difference decomposition, Chebyshev tail bound, truncation
 mismatch union bound, and layer-cake Cesàro estimate used in the proof of Theorem 3.1
-(`\label{th31}`, equation `(3.1)` `\label{llnv}`) of Li and Zong (`arXiv:2106.00902`).
+(equation `(3.1)`) of Li and Zong (`arXiv:2106.00902`).
 
 ## Main declarations
 
@@ -40,7 +40,7 @@ mismatch union bound, and layer-cake Cesàro estimate used in the proof of Theor
 
 Reference: `main.tex` (Section 3, lines 446–480).
 
-* `\label{th31}` (eq. `(3.1)` `\label{llnv}`): `truncMartingaleDiff`,
+* Theorem 3.1 (eq. `(3.1)`): `truncMartingaleDiff`,
   `measureReal_abs_sum_truncMartingaleDiff_div_ge_le`,
   `measureReal_canonicalPartialSum_ne_trunc_le`, `tendsto_div_mul_upperExpectation_truncRV_sq`.
 

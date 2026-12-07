@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Haewon Jeong, Hao Wang, Flavio P. Calmon,
    "Fairness without Imputation: A Decision Tree Approach for Fair Prediction with Missing
-   Values", arXiv:2109.10431 (v1), https://arxiv.org/abs/2109.10431. Original paper copyright
+   Values", arXiv:2109.10431 (v2), https://arxiv.org/abs/2109.10431. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Tactic.NormNum
 # Group-Wise vs. Population-Wide Missingness Mechanisms (Lemma 1)
 
 This module formalizes Lemma 1 (``) of Jeong, Wang, and Calmon
-(`arXiv:2109.10431v1`, Section 2 and Appendix A.1):
+(`arXiv:2109.10431v2`, Section 2 and Appendix A.1):
 
 - **Part (i)** (`exists_groupMCAR_not_popMCAR`): there exists a probability distribution over
   $(S, X_{\mathrm{obs}}, X_{\mathrm{ms}}, M)$ in which both groups $S = 0$ and $S = 1$ have

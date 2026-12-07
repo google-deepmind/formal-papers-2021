@@ -1,5 +1,7 @@
 # Formalization of `arxiv-2105.12389`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 **Paper**: Mingcai Ding, Xiaoliang Song, and Bo Yu, *An inexact proximal DC algorithm with sieving
 strategy for rank constrained least squares semidefinite programming* (`arXiv:2105.12389v1`).
 

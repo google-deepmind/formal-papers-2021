@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Philipp Grohs, Lukas Liehr, "Stable Gabor
-   phase retrieval in Gaussian shift-invariant spaces via biorthogonality", arXiv:2109.02494v1,
+   phase retrieval in Gaussian shift-invariant spaces via biorthogonality", arXiv:2109.02494v4,
    https://arxiv.org/abs/2109.02494, DOI: https://doi.org/10.1007/s00365-023-09629-1. Original
    paper copyright (c) 2023 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -30,7 +30,7 @@ import TauCeti.Analysis.SpecialFunctions.Gaussian.PoissonSummation
 
 Formalization of Lemma 4.5 (`lma:error_bound`, `ineq:22`, Appendix E) and the explicit
 quantitative constant bounds of Section 4.2 (`prop_explicit_error_constants`) for Grohs–Liehr
-(*Constr. Approx.* 59 (2024), 61–111, `arXiv:2109.02494v1`).
+(*Constr. Approx.* 59 (2024), 61–111, `arXiv:2109.02494v4`).
 
 ## Main declarations
 - `gaussian_tail_integral_le`: Classical tail bound $\int_q^\infty e^{-pt^2}\,dt \le

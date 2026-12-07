@@ -23,7 +23,7 @@ import Mathlib.Topology.Semicontinuity.Basic
 
 This module develops `genPolyProd`, `supNormOn`, `logWeightField`, and
 `exists_smaller_supNormOn_of_notMem_regularitySet` for Theorems 10.1–10.2 of Farkas, Nagy, and
-Révész (`arXiv:2112.11029v1`), formalized in `Papers.arxiv_2112_11029.Bojanov`.
+Révész (`arXiv:2112.11029v3`), formalized in `Papers.arxiv_2112_11029.Bojanov`.
 
 ## Main declarations
 

@@ -18,7 +18,7 @@ public import Papers.arxiv_2108_10260.Algorithms
 Formal proofs of the core iteration inequality, the `O(1/k)` convergence rate for convex objectives,
 the PDHGc convergence transfer corollary, and the strongly convex `O(1/k^3)` constraint-violation
 and `O(1/k^2)` primal-dual gap bounds in *Proportional-Integral Projected Gradient Method for Conic
-Optimization* (`arXiv:2108.10260v1`), plus a concrete non-degenerate intended-domain witness
+Optimization* (`arXiv:2108.10260v2`), plus a concrete non-degenerate intended-domain witness
 inhabiting `ConicProblem.Assumptions`.
 
 ## Main declarations

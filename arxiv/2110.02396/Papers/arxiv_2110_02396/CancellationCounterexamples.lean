@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nathaniel Tucker, Mahnoosh Alizadeh, "An
-   Online Scheduling Algorithm for a Community Energy Storage System", arXiv:2110.02396 (v1),
+   Online Scheduling Algorithm for a Community Energy Storage System", arXiv:2110.02396 (v3),
    https://arxiv.org/abs/2110.02396. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -30,7 +30,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Community Energy Storage Scheduling: Cancellation Counterexamples (Erratum 1)
 
-Formal counterexamples demonstrating Erratum 1 of `arXiv:2110.02396v1` ("An Online Scheduling
+Formal counterexamples demonstrating Erratum 1 of `arXiv:2110.02396v3` ("An Online Scheduling
 Algorithm for a Community Energy Storage System" by Nathaniel Tucker and Mahnoosh Alizadeh):
 under general arrivals with concurrent charging/discharging cancellations, accepted cancelling
 requests reduce posted prices, so previously rejected high-value requests achieve strictly positive
@@ -47,7 +47,7 @@ utility at final posted prices (`¬ IsDualFeasible`), breaking both weak duality
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2110.02396v1`):
+Corresponds to `main.tex` (`arXiv:2110.02396v3`):
 
 - Section 3.1, Theorem 1, and
   Appendix Lemmas 1–3.

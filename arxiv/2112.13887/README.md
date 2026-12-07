@@ -1,5 +1,7 @@
 # Double groupoids in the theory of material uniformity (`arXiv:2112.13887v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 This document records statements and equations in Marcelo Epstein, *Double groupoids in the theory of material uniformity* (`arXiv:2112.13887v1`, `main.tex`) that do not hold as stated under the paper's standing assumptions, together with the compiling Lean 4 counterexamples and amended statements in `Papers.arxiv_2112_13887`.

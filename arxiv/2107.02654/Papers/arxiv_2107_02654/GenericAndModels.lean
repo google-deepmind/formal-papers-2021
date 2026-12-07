@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Fasma Diele, Carmela Marangi, Cristiano Tamborrino, Cristina Tarantino,
 "Novel energy-preserving splitting integration for Hamiltonian Monte Carlo method",
-arXiv:2107.02654 (v1), https://arxiv.org/abs/2107.02654.
+arXiv:2107.02654 (v3), https://arxiv.org/abs/2107.02654.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -24,7 +24,7 @@ Formalization of the Metropolis acceptance criterion in practical Hamiltonian Mo
 parameter $b$ (Sections 5 and 5.1), and the benchmark Gaussian and perturbed-Gaussian target models
 (Sections 6.1 and 6.3–6.5: correlated bivariate Gaussian $S_{95}$, Log-Gaussian Cox point-process
 model via Cholesky reduction, and Bayesian logistic regression) from Diele, Marangi, Tamborrino,
-and Tarantino (`arXiv:2107.02654v1`).
+and Tarantino (`arXiv:2107.02654v3`).
 
 ## Main declarations
 - **Metropolis acceptance criterion (Section 2.1)**:
@@ -91,7 +91,7 @@ and Tarantino (`arXiv:2107.02654v1`).
   `Papers.arxiv_2107_02654.hasFDerivAt_logRegPerturbation`.
 
 ## Source correspondence
-- `SplittingHMC_New.tex` (`arXiv:2107.02654v1`):
+- `SplittingHMC_New.tex` (`arXiv:2107.02654v3`):
   - Section 2.1 (`\label{alg:buildtreepractical}`, lines 204–242):
     `metropolisAcceptProb` through `metropolisAcceptProb_lt_one_of_reversible_neg_error`.
   - Section 5 (`\label{sec:5}`, `\label{th:multi_generic_new}`, lines 909–923):

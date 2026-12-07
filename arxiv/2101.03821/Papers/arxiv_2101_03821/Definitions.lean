@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Vasilii Novitskii, Alexander Gasnikov,
    "Improved Exploiting Higher Order Smoothness in Derivative-free Optimization and Continuous
-   Bandit", arXiv:2101.03821, https://arxiv.org/abs/2101.03821. Original paper copyright (c)
+   Bandit", arXiv:2101.03821v2, https://arxiv.org/abs/2101.03821. Original paper copyright (c)
    2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -26,13 +26,13 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-!
-# Definitions, Problem Setup, and Oracle Assumptions (`arXiv:2101.03821`)
+# Definitions, Problem Setup, and Oracle Assumptions (`arXiv:2101.03821v2`)
 
 Formalizes the definitions, problem formulation, adversarial noise model, higher-order Hölder
 smoothness class, smoothing kernel properties, and zero-order stochastic projected gradient
 algorithm from Sections 1–2 of Vasilii Novitskii and Alexander Gasnikov,
 *Improved Exploiting Higher Order Smoothness in Derivative-free Optimization and Continuous
-Bandit* (`arXiv:2101.03821v1`, 2021).
+Bandit* (`arXiv:2101.03821v2`, 2021).
 
 Reuses `GameTheory.hilbertProjection` (`PaperLib.Optimization.GameTheory.VariationalInequality`)
 for Euclidean projections onto closed convex sets and `Metric.cthickening`
@@ -58,20 +58,20 @@ for Euclidean projections onto closed convex sets and `Metric.cthickening`
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2101.03821v1`):
-  - `\label{algo1}` (Algorithm 1): `gradientEstimator`, `algorithm1Iterate`, `averagedIterate`.
-  - Section 2.1–2.2: `GameTheory.hilbertProjection`, `Metric.cthickening`.
-  - `\label{noise-ass}` (Assumption 1): `AdversarialNoiseAssumptions`.
-  - `\label{Hölder-condition}` (Section 2.4): `taylorRemainderAt`, `IsHigherOrderHolderSmoothOn`.
-  - `\label{kernel-properties}`, `\label{kappa-squared}`
-    (Section 2.5): `IsPolyakTsybakovKernel`, `isPolyakTsybakovKernel_polyakTsybakovKernel`.
+* `main.tex` (`arXiv:2101.03821v2`):
+  - Algorithm 1 (lines 214–233): `gradientEstimator`, `algorithm1Iterate`, `averagedIterate`.
+  - Section 2.1–2.2 (lines 297–315): `GameTheory.hilbertProjection`, `Metric.cthickening`.
+  - Assumption 1 (lines 320–326): `AdversarialNoiseAssumptions`.
+  - Section 2.4, eq. (1) (lines 332–339): `taylorRemainderAt`, `IsHigherOrderHolderSmoothOn`.
+  - Section 2.5, eqs. (2)–(5) (lines 349–395): `IsPolyakTsybakovKernel`,
+    `isPolyakTsybakovKernel_polyakTsybakovKernel`.
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open Finset MeasureTheory ProbabilityTheory TauCeti.Probability
 open scoped InnerProductSpace
@@ -85,7 +85,7 @@ section TaylorRemainder
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- Degree-`l` Taylor remainder `f(x + h) - ∑_{j=0}^l (1 / j!) D^j f(x)[h, ..., h]`. -/
-noncomputable def taylorRemainderAt (f : E → ℝ) (l : ℕ) (x h : E) : ℝ :=
+@[expose] noncomputable def taylorRemainderAt (f : E → ℝ) (l : ℕ) (x h : E) : ℝ :=
   f (x + h) - ∑ j ∈ Finset.range (l + 1),
     (1 / (j.factorial : ℝ)) * iteratedFDeriv ℝ j f x (fun _ : Fin j ↦ h)
 
@@ -98,7 +98,7 @@ theorem taylorRemainderAt_def (f : E → ℝ) (l : ℕ) (x h : E) :
 /-- Higher-order Hölder smoothness class `\mathcal{F}_\beta(L)` on a domain `U ⊆ E`:
 `f` is `C^l` on `U` for `l = ⌈β⌉₊ - 1`, and its degree-`l` Taylor remainder satisfies
 `|f(z) - T_l f(x; z - x)| ≤ L * ‖z - x‖ ^ β` for all `x, z ∈ U`. -/
-def IsHigherOrderHolderSmoothOn (U : Set E) (β L : ℝ) (f : E → ℝ) : Prop :=
+@[expose] def IsHigherOrderHolderSmoothOn (U : Set E) (β L : ℝ) (f : E → ℝ) : Prop :=
   let l := ⌈β⌉₊ - 1
   ContDiffOn ℝ l f U ∧
     ∀ x ∈ U, ∀ z ∈ U,
@@ -171,14 +171,15 @@ section Regularization
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- Regularized objective `f_\gamma(x) = f(x) + (\gamma / 2) * ‖x - x₀‖ ^ 2` used in Theorem 2. -/
-noncomputable def regularizedObj (f : E → ℝ) (γ : ℝ) (x₀ x : E) : ℝ :=
+@[expose] noncomputable def regularizedObj (f : E → ℝ) (γ : ℝ) (x₀ x : E) : ℝ :=
   f x + (γ / 2) * ‖x - x₀‖ ^ 2
 
 omit [InnerProductSpace ℝ E] in
 /-- Definitional formula for `regularizedObj`. -/
 @[simp, grind =]
 theorem regularizedObj_apply (f : E → ℝ) (γ : ℝ) (x₀ x : E) :
-    regularizedObj f γ x₀ x = f x + (γ / 2) * ‖x - x₀‖ ^ 2 := rfl
+    regularizedObj f γ x₀ x = f x + (γ / 2) * ‖x - x₀‖ ^ 2 := by
+  unfold regularizedObj; rfl
 
 private lemma norm_sub_convex_comb_sq (x y x₀ : E) {a b : ℝ} (hab : a + b = 1) :
     ‖(a • x + b • y) - x₀‖ ^ 2 =
@@ -457,7 +458,7 @@ section AlgorithmAndNoise
 variable {E Ω : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
 /-- Two-point randomized gradient estimator `\widetilde{g} = \frac{n}{2\tau}(y - y') K(r) e`. -/
-noncomputable def gradientEstimator (n : ℕ) (K : ℝ → ℝ) (τ r : ℝ)
+@[expose] noncomputable def gradientEstimator (n : ℕ) (K : ℝ → ℝ) (τ r : ℝ)
     (e : Metric.sphere (0 : E) 1) (y y' : ℝ) : E :=
   (((n : ℝ) / (2 * τ)) * (y - y') * K r) • (e : E)
 
@@ -465,14 +466,15 @@ omit [CompleteSpace E] in
 /-- Definitional formula for `gradientEstimator`. -/
 theorem gradientEstimator_def (n : ℕ) (K : ℝ → ℝ) (τ r : ℝ)
     (e : Metric.sphere (0 : E) 1) (y y' : ℝ) :
-    gradientEstimator n K τ r e y y' = (((n : ℝ) / (2 * τ)) * (y - y') * K r) • (e : E) := rfl
+    gradientEstimator n K τ r e y y' = (((n : ℝ) / (2 * τ)) * (y - y') * K r) • (e : E) := by
+  unfold gradientEstimator; rfl
 
 /-- Iterates `{x_k}_{k ≥ 1}` of Algorithm 1 (indexed `0`-based in Lean: `k = 0` is `x₁ ∈ Q`, and
 `k + 1` applies the projected step `GameTheory.hilbertProjection` using parameters `α (k + 1)`,
 `τ (k + 1)` and step randomness `r (k + 1)`, `e (k + 1)`, `ξ (k + 1)`, `ξ' (k + 1)`). -/
-noncomputable def algorithm1Iterate {Q : Set E} (hQ_ne : Q.Nonempty) (hQ_closed : IsClosed Q)
-    (hQ_conv : Convex ℝ Q) (n : ℕ) (f : E → ℝ) (K : ℝ → ℝ) (α τ : ℕ → ℝ)
-    (r ξ ξ' : ℕ → Ω → ℝ) (e : ℕ → Ω → Metric.sphere (0 : E) 1) (x₁ : Ω → E) :
+@[expose] noncomputable def algorithm1Iterate {Q : Set E} (hQ_ne : Q.Nonempty)
+    (hQ_closed : IsClosed Q) (hQ_conv : Convex ℝ Q) (n : ℕ) (f : E → ℝ) (K : ℝ → ℝ)
+    (α τ : ℕ → ℝ) (r ξ ξ' : ℕ → Ω → ℝ) (e : ℕ → Ω → Metric.sphere (0 : E) 1) (x₁ : Ω → E) :
     ℕ → Ω → E
   | 0, ω => x₁ ω
   | k + 1, ω =>
@@ -488,7 +490,8 @@ noncomputable def algorithm1Iterate {Q : Set E} (hQ_ne : Q.Nonempty) (hQ_closed 
 theorem algorithm1Iterate_zero {Q : Set E} (hQ_ne : Q.Nonempty) (hQ_closed : IsClosed Q)
     (hQ_conv : Convex ℝ Q) (n : ℕ) (f : E → ℝ) (K : ℝ → ℝ) (α τ : ℕ → ℝ)
     (r ξ ξ' : ℕ → Ω → ℝ) (e : ℕ → Ω → Metric.sphere (0 : E) 1) (x₁ : Ω → E) (ω : Ω) :
-    algorithm1Iterate hQ_ne hQ_closed hQ_conv n f K α τ r ξ ξ' e x₁ 0 ω = x₁ ω := rfl
+    algorithm1Iterate hQ_ne hQ_closed hQ_conv n f K α τ r ξ ξ' e x₁ 0 ω = x₁ ω := by
+  unfold algorithm1Iterate; rfl
 
 /-- Recursive step of `algorithm1Iterate`. -/
 @[simp, grind =]
@@ -503,7 +506,8 @@ theorem algorithm1Iterate_succ {Q : Set E} (hQ_ne : Q.Nonempty) (hQ_closed : IsC
       let yk' := f (xk - δk) + ξ' (k + 1) ω
       let gk := gradientEstimator n K (τ (k + 1)) (r (k + 1) ω) (e (k + 1) ω) yk yk'
       GameTheory.hilbertProjection Q hQ_ne hQ_closed.isComplete hQ_conv
-        (xk - α (k + 1) • gk) := rfl
+        (xk - α (k + 1) • gk) := by
+  conv_lhs => unfold algorithm1Iterate
 
 /-- Every iterate `algorithm1Iterate ... k ω` belongs to `Q` whenever `x₁ ω ∈ Q`. -/
 theorem algorithm1Iterate_mem {Q : Set E} (hQ_ne : Q.Nonempty) (hQ_closed : IsClosed Q)
@@ -516,13 +520,14 @@ theorem algorithm1Iterate_mem {Q : Set E} (hQ_ne : Q.Nonempty) (hQ_closed : IsCl
   | succ k => exact GameTheory.hilbertProjection_mem Q hQ_ne hQ_closed.isComplete hQ_conv _
 
 /-- Averaged estimator `\overline{x}_N = \frac{1}{N} \sum_{k=1}^N x_k`. -/
-noncomputable def averagedIterate (x : ℕ → Ω → E) (N : ℕ) (ω : Ω) : E :=
+@[expose] noncomputable def averagedIterate (x : ℕ → Ω → E) (N : ℕ) (ω : Ω) : E :=
   (1 / (N : ℝ)) • ∑ k ∈ Finset.range N, x k ω
 
 omit [CompleteSpace E] in
 /-- Definitional formula for `averagedIterate`. -/
 theorem averagedIterate_def (x : ℕ → Ω → E) (N : ℕ) (ω : Ω) :
-    averagedIterate x N ω = (1 / (N : ℝ)) • ∑ k ∈ Finset.range N, x k ω := rfl
+    averagedIterate x N ω = (1 / (N : ℝ)) • ∑ k ∈ Finset.range N, x k ω := by
+  unfold averagedIterate; rfl
 
 omit [CompleteSpace E] in
 /-- If `Q` is convex and `x k ω ∈ Q` for all `k < N` (`1 ≤ N`), then `averagedIterate x N ω ∈ Q`. -/
@@ -535,7 +540,7 @@ theorem averagedIterate_mem {Q : Set E} (hQ_conv : Convex ℝ Q) {x : ℕ → Ω
   simpa [averagedIterate, Finset.smul_sum] using
     hQ_conv.sum_mem (fun _ _ ↦ by positivity) hsum_w hx
 
-/-- Adversarial noise and step-randomness assumptions (Assumption 1 of `arXiv:2101.03821`) on a
+/-- Adversarial noise and step-randomness assumptions (Assumption 1 of `arXiv:2101.03821v2`) on a
 probability space `(Ω, P)` for iterates `x : ℕ → Ω → E`:
 - `r_k` has law `uniformMeasure (-1) 1` and `e_k` has law `uniformSphereMeasure E`;
 - `ξ_k, ξ'_k` are square-integrable with `𝔼[ξ_k^2] ≤ σ^2` and `𝔼[(ξ'_k)^2] ≤ σ^2` (neither zero

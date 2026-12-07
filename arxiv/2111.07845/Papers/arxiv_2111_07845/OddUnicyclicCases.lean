@@ -25,7 +25,7 @@ Formalizes the rooted-tree cycle-edge deletion bound (``), Cases 1–3 of the od
 unicyclic zero-forcing theorem (``), and the bridge-reachability criteria for
 interior degree-2 vertices and low-terminal-degree major vertices in trees from Section 4.2 of
 Bousquet, Deschamps, Parreau, and Pelayo, *Metric dimension on sparse graphs and its applications
-to zero forcing sets* (`arXiv:2111.07845v1`, `main.tex`).
+to zero forcing sets* (`arXiv:2111.07845v2`, `main.tex`).
 
 ## Main declarations
 

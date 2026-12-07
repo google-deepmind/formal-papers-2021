@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alex Marchioni, Andriy Enttsel, Mauro
    Mangia, Riccardo Rovatti, Gianluca Setti, "Anomaly Detection based on Compressed Data: an
-   Information Theoretic Characterization", arXiv:2110.02579 (v1),
+   Information Theoretic Characterization", arXiv:2110.02579 (v3),
    https://arxiv.org/abs/2110.02579. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -32,7 +32,7 @@ import PaperLib.InformationTheory.KullbackLeibler.MultivariateGaussian
 # Rate-Distortion Framework and Optimal Gaussian Encoder
 
 This module formalizes Section II (``) and Appendix Lemma 1
-(``) of Marchioni, Enttsel, Mangia, Rovatti, and Setti (`arXiv:2110.02579v1`),
+(``) of Marchioni, Enttsel, Mangia, Rovatti, and Setti (`arXiv:2110.02579v3`),
 under standard Lean axioms:
 
 1. **Mean-squared distortion and rate-distortion functions**: the quadratic distortion functional

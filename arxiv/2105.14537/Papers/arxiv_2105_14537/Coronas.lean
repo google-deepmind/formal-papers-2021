@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -17,24 +17,24 @@ import Mathlib.Tactic
 /-!
 # Boundary Fins, Star-Set Fibration, and Coronas
 
-Formalization of Section 6 (``--``, including
-``) of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v1`).
+Formalization of Section 6 (Remark 6.6--(6.13), including
+Definition 6.11) of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v2`).
 
 ## Main declarations
 
-- ``--``: `IdealSet.phiIdeal_vertex_eq`,
+- Remark 6.6--(6.10): `IdealSet.phiIdeal_vertex_eq`,
   `IdealSet.phiIdeal_boundaryEdges`, `IdealSet.starSet_fin_cases`,
   `IdealSet.remark62_treeLT_counterexample`, `IdealSet.lambda`, `IdealSet.eq_compVec_lambda`,
   `IdealSet.lambda_compVec`, `IdealSet.nonemptyStarSetEquivSigma`.
-- ``--``, ``: `IdealSet.IsIterStarSet`,
+- Definition 6.11, (6.12)--(6.13): `IdealSet.IsIterStarSet`,
   `IdealSet.IsCorona`, `IdealSet.Corona`, `IdealSet.CoronaDeg`, `IdealSet.phiCorona`,
   `IdealSet.two_mul_m_phiCorona_add_vecL1Norm`, `IdealSet.nonemptyCoronaEquivSigma`,
   `IdealSet.instDecidablePredIsCorona`.
 
 ## Formalization Notes
 
-- **Parenthetical tree-order condition in Remark `` (`arXiv:2105.14537v1`,
-  `fib.tex:1575, 1590`)**: In ``, for $(f_{c_i}^+)$ with $c_{i'} = (c_i)_+ + n c_i$,
+- **Parenthetical tree-order condition in Remark 6.6 (`arXiv:2105.14537v2`,
+  `fib.tex:1575, 1590`)**: In (6.7), for $(f_{c_i}^+)$ with $c_{i'} = (c_i)_+ + n c_i$,
   $c_{i'} \lideal c_i$ when $n = 0$ and $c_i \lideal c_{i'}$ when $n \ge 1$ (and symmetrically in
   $(f_{c_{i'}}^-)$), whereas `fib.tex:1575, 1590` swap $n = 0$ and $n \ge 1$. See
   `IdealSet.starSet_fin_cases` and `IdealSet.remark62_treeLT_counterexample`.
@@ -83,7 +83,7 @@ private lemma affine_prog_right (g : ℕ → ℤ) {lo hi : ℕ} (hlo : lo < hi)
 
 /-! ### Part 4: Boundary Fins, Unique Factorization $c = \Phi c \circ \lambda_c$, and Fibration -/
 
-/-- Boundary vertices of $\Phi c$ coincide with $c^{\min}$ (``, ``).
+/-- Boundary vertices of $\Phi c$ coincide with $c^{\min}$ (Remark 6.6, (6.7)).
 -/
 theorem phiIdeal_vertex_eq {c : IdealSet} (hc : c.IsStarSet)
     {jIdx : Fin (c.Phi.card + 2) → Fin (c.m + 1)} (hj_mono : StrictMono jIdx)
@@ -106,7 +106,7 @@ theorem phiIdeal_vertex_eq {c : IdealSet} (hc : c.IsStarSet)
     rw [vertex_def, ← List.getElem?_eq_getElem, hvl, List.getElem?_eq_getElem hr, List.getElem_ofFn]
     rfl
 
-/-- Boundary edges of $\Phi c$ match consecutive points of $c^{\min}$ (``). -/
+/-- Boundary edges of $\Phi c$ match consecutive points of $c^{\min}$ (Remark 6.6). -/
 theorem phiIdeal_boundaryEdges {c : IdealSet} (hc : c.IsStarSet)
     {jIdx : Fin (c.Phi.card + 2) → Fin (c.m + 1)} (hj_mono : StrictMono jIdx)
     (hmin : c.minSet = Finset.univ.image fun r ↦ c.vertex (jIdx r)) (r : Fin (c.Phi.card + 1)) :
@@ -284,7 +284,7 @@ private lemma fin_coord_solve {ax ay ux uy wx wy lx ly m q : ℕ}
     have := Nat.le_mul_of_pos_left uy (by omega : 0 < q - m); omega
   rw [show m = q + (m - q) by omega, add_mul] at hx hy; exact ⟨hqm, by omega, by omega⟩
 
-/-- Boundary-fin structure of $\star$-sets (``, ``). -/
+/-- Boundary-fin structure of $\star$-sets (Remark 6.6, (6.7)). -/
 theorem starSet_fin_cases {c : IdealSet} (hc : c.IsStarSet)
     {iIdx : Fin (c.Phi.card + 1) → Fin (c.m + 1)} {jIdx : Fin (c.Phi.card + 2) → Fin (c.m + 1)}
     (hj_mono : StrictMono jIdx)
@@ -374,8 +374,8 @@ theorem starSet_fin_cases {c : IdealSet} (hc : c.IsStarSet)
       PosRatPair.negFinElem_x, PosRatPair.negFinElem_y, hu_eq, hw_eq, PosRatPair.toVertex_x,
       PosRatPair.toVertex_y] <;> ring
 
-/-- Counterexample to the parenthetical tree-order swap in Remark ``
-(`arXiv:2105.14537v1`, `fib.tex:1575`). -/
+/-- Counterexample to the parenthetical tree-order swap in Remark 6.6
+(`arXiv:2105.14537v2`, `fib.tex:1575`). -/
 theorem remark62_treeLT_counterexample :
     ∃ (c : IdealSet) (_ : c.IsStarSet) (u w : PosRatPair),
       u ∈ c.Phi ∧ w ∈ c.Phi ∧ (∀ z ∈ c.Phi, ¬ (u < z ∧ z < w)) ∧
@@ -440,7 +440,7 @@ theorem remark62_treeLT_counterexample :
     simp [hru, hrw, u, w] at hkx hky; rw [PosRatPair.lt_iff] at hz2; simp [vmax, hkx, hky] at hz2
     omega
 
-/-- Boundary fin parameter vector $\lambda_c \in \mathbb{Z}\partial(\Phi c)$ (``). -/
+/-- Boundary fin parameter vector $\lambda_c \in \mathbb{Z}\partial(\Phi c)$ ((6.8)). -/
 @[expose] noncomputable def lambda {c : IdealSet} (hc : c.IsStarSet) : Fin (phiIdeal hc).m → ℤ :=
   if hcn : c.carrier.Nonempty then
     let h := intertwining_maxSet_minSet hcn; let iIdx := h.choose; let jIdx := h.choose_spec.choose
@@ -539,7 +539,7 @@ private lemma eq_compVec_lambda_aux {c : IdealSet} (hc : c.IsStarSet)
         ((ht (k.1 - (jIdx r.castSucc).1) (by omega)).trans
           (addMul_congr_right he ((phiIdeal hc).isFareyEdge_vertex r') hL.symm hR.symm _))
 
-/-- Unique factorization $c = \Phi c \circ \lambda_c$ for nonempty $\star$-sets (``).
+/-- Unique factorization $c = \Phi c \circ \lambda_c$ for nonempty $\star$-sets ((6.8)).
 -/
 theorem eq_compVec_lambda {c : IdealSet} (hc : c.IsStarSet) (hcn : c.carrier.Nonempty) :
     c = (phiIdeal hc).compVec (lambda hc) := by
@@ -553,7 +553,7 @@ private lemma sigma_compVec_ext {b₁ b₂ : IdealSet} {ν₁ : Fin b₁.m → �
     (⟨b₁, ν₁⟩ : Σ b : IdealSet, Fin b.m → ℤ) = ⟨b₂, ν₂⟩ := by
   subst hb; congr 1; funext i; exact hν i
 
-/-- Uniqueness of the factorization vector (``--``). -/
+/-- Uniqueness of the factorization vector ((6.8)--(6.10)). -/
 theorem eq_lambda_of_eq_compVec {c b : IdealSet} (hc : c.IsStarSet) {ν : Fin b.m → ℤ}
     (h : c = b.compVec ν) :
     ∃ hb : b = phiIdeal hc,
@@ -568,13 +568,13 @@ theorem eq_lambda_of_eq_compVec {c b : IdealSet} (hc : c.IsStarSet) {ν : Fin b.
   have hfun := congrFun (compVec_injective (phiIdeal hc) heq_comp) (i.cast (congrArg IdealSet.m hb))
   rwa [fin_cast_cast_eq] at hfun
 
-/-- Uniqueness on composed ideals (``): $\lambda_{b \circ \nu} = \nu$. -/
+/-- Uniqueness on composed ideals ((6.10)): $\lambda_{b \circ \nu} = \nu$. -/
 theorem lambda_compVec (b : IdealSet) (ν : Fin b.m → ℤ) (i : Fin b.m) :
     lambda (isStarSet_compVec b ν) (i.cast (congrArg IdealSet.m (phiIdeal_compVec b ν).symm)) =
       ν i := by
   obtain ⟨_, hν⟩ := eq_lambda_of_eq_compVec (isStarSet_compVec b ν) rfl; exact (hν i).symm
 
-/-- The $\star$-set fibration bijection (``):
+/-- The $\star$-set fibration bijection ((6.10)):
 $\{c \in \mathcal{C}^\star \mid c \ne \emptyset\} \simeq \Sigma_{b \in \mathcal{C}}
 \mathbb{Z}\partial b$. -/
 @[expose] noncomputable def nonemptyStarSetEquivSigma :
@@ -590,7 +590,7 @@ $\{c \in \mathcal{C}^\star \mid c \ne \emptyset\} \simeq \Sigma_{b \in \mathcal{
 
 /-! ### Part 5: Iterated Pullbacks $\Phi^{-n}(\mathcal{C}^\star)$ and Coronas $\mathcal{K}$ -/
 
-/-- Iterated pullback membership $c \in \Phi^{-n}(\mathcal{C}^\star)$ (``). -/
+/-- Iterated pullback membership $c \in \Phi^{-n}(\mathcal{C}^\star)$ (Definition 6.11). -/
 @[expose] def IsIterStarSet : ℕ → IdealSet → Prop
   | 0, c => c.IsStarSet
   | n + 1, c => ∃ hc : c.IsStarSet, IsIterStarSet n (phiIdeal hc)
@@ -622,14 +622,14 @@ theorem isIterStarSet_antitone {m n : ℕ} (hmn : m ≤ n) {c : IdealSet}
     fun h ↦ ⟨isStarSet_compVec c ν, by rwa [phiIdeal_compVec]⟩⟩
 
 /-- Corona predicate $c \in \mathcal{K} := \bigcap_{n \ge 0} \Phi^{-n}(\mathcal{C}^\star)$
-(``). -/
+(Definition 6.11). -/
 @[expose] def IsCorona (c : IdealSet) : Prop := ∀ n : ℕ, c.IsIterStarSet n
 
-/-- The collection $\mathcal{K}$ of coronas (``). -/
+/-- The collection $\mathcal{K}$ of coronas (Definition 6.11). -/
 abbrev Corona : Type := {c : IdealSet // c.IsCorona}
 
 /-- Degree-$m$ coronas $\mathcal{K}_m = \{c \in \mathcal{K} \mid \#c = m - 1\}$
-(``). -/
+(Definition 6.11). -/
 abbrev CoronaDeg (m : ℕ) : Type := {c : Corona // c.1.m = m}
 
 theorem isCorona_isStarSet {c : IdealSet} (hc : c.IsCorona) : c.IsStarSet := hc 0
@@ -650,7 +650,7 @@ theorem isCorona_iff_phiIdeal (c : IdealSet) :
   exact ⟨fun ⟨_, h⟩ ↦ phiIdeal_compVec c ν ▸ h,
     fun h ↦ ⟨isStarSet_compVec c ν, by rwa [phiIdeal_compVec]⟩⟩
 
-/-- Local-minima map $\Phi : \mathcal{K} \to \mathcal{K}$ on coronas (``). -/
+/-- Local-minima map $\Phi : \mathcal{K} \to \mathcal{K}$ on coronas ((6.12)). -/
 @[expose] noncomputable def phiCorona (c : Corona) : Corona :=
   ⟨phiIdeal (isCorona_isStarSet c.2), (isCorona_iff_phiIdeal c.1).mp c.2 |>.2⟩
 
@@ -658,19 +658,19 @@ theorem isCorona_iff_phiIdeal (c : IdealSet) :
   Subtype.ext phiIdeal_empty
 
 /-- Composition $c \circ \nu \in \mathcal{K}$ of a corona with an integral boundary vector
-(``--``). -/
+((6.12)--(6.13)). -/
 @[expose] noncomputable def compVecCorona (c : Corona) (ν : Fin c.1.m → ℤ) : Corona :=
   ⟨c.1.compVec ν, (isCorona_compVec_iff c.1 ν).mpr c.2⟩
 
 @[simp] theorem phiCorona_compVec (c : Corona) (ν : Fin c.1.m → ℤ) :
     phiCorona (compVecCorona c ν) = c := Subtype.ext (phiIdeal_compVec c.1 ν)
 
-/-- Unique factorization $c = \Phi(c) \circ \lambda_c$ for nonempty coronas (``). -/
+/-- Unique factorization $c = \Phi(c) \circ \lambda_c$ for nonempty coronas ((6.13)). -/
 theorem eq_compVecCorona_lambda {c : Corona} (hcn : c.1.carrier.Nonempty) :
     c = compVecCorona (phiCorona c) (lambda (isCorona_isStarSet c.2)) :=
   Subtype.ext (eq_compVec_lambda (isCorona_isStarSet c.2) hcn)
 
-/-- Degree relation $2 \cdot (\Phi c).m + |\lambda_c| = c.m$ (``). -/
+/-- Degree relation $2 \cdot (\Phi c).m + |\lambda_c| = c.m$ ((6.13)). -/
 theorem two_mul_m_phiCorona_add_vecL1Norm {c : Corona} (hcn : c.1.carrier.Nonempty) :
     2 * (phiCorona c).1.m + vecL1Norm (lambda (isCorona_isStarSet c.2)) = c.1.m := by
   have h := congrArg IdealSet.m (eq_compVec_lambda (isCorona_isStarSet c.2) hcn)
@@ -682,7 +682,7 @@ private lemma sigma_corona_ext {b₁ b₂ : Corona} {ν₁ : Fin b₁.1.m → �
     (⟨b₁, ν₁⟩ : Σ b : Corona, Fin b.1.m → ℤ) = ⟨b₂, ν₂⟩ := by
   subst hb; congr 1; funext i; exact hν i
 
-/-- The corona fibration bijection (``--``):
+/-- The corona fibration bijection ((6.12)--(6.13)):
 $\{c \in \mathcal{K} \mid c \ne \emptyset\} \simeq \Sigma_{b \in \mathcal{K}} \mathbb{Z}\partial b$.
 -/
 @[expose] noncomputable def nonemptyCoronaEquivSigma :

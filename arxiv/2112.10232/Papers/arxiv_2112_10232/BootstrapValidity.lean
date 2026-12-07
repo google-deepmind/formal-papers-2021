@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Leonardo Cella, Ryan Martin, "Direct and
    approximately valid probabilistic inference on a class of statistical functionals",
-   arXiv:2112.10232 (v1), https://arxiv.org/abs/2112.10232, DOI:
+   arXiv:2112.10232 (v2), https://arxiv.org/abs/2112.10232, DOI:
    https://doi.org/10.1016/j.ijar.2022.09.011. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -23,7 +23,7 @@ import TauCeti.Probability.Moments.SampleMean
 /-!
 # Bootstrap Generalized IM: Asymptotic Validity, Monte Carlo Concentration, and Marginals
 
-Formalizes Sections 3.3 and 3.4 (`Revision1.tex` L386–485) of `arXiv:2112.10232v1` under standard
+Formalizes Sections 3.3 and 3.4 (`Revision1.tex` L386–485) of `arXiv:2112.10232v2` under standard
 Lean axioms: contour remainder and Kolmogorov bounds (`\label{eq:remainder}`), Theorem 1
 (`\label{thm:validity}`) establishing asymptotic $\mathrm{Unif}(0, 1)$ convergence in distribution
 and equivalent upper/lower `limsup` validity bounds, $(1 - \alpha)$ plausibility-region coverage

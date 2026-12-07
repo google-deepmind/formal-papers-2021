@@ -28,6 +28,7 @@ sharpness, and simulation–optimization equivalence witnesses.
 - `noRemoteExisting`, `noRemoteTargetValues`
 - `noRemote_isPushing_characterization`
 - `noRemote_milpStepFeasible_modes`
+- `noRemote_milpStepFeasible_zero_pLeft_counterexample`
 - `noRemote_exists_isMILPStepFeasible`
 - `milpHorizon_witness`
 
@@ -38,7 +39,10 @@ Corresponds to Section 5.3 (lines 667--728) of `main_arxiv.tex`
 
 ## Formalization Notes
 
-None.
+- `noRemote_milpStepFeasible_modes` assumes `0 < v.state.pLeft` rather than `0 ≤ v.state.pLeft`:
+  in the weak-inequality MILP at `ε = 0`, `v.state.pLeft = 0 = tv .minPin` makes `.minPin`
+  simultaneously weakly violated and `0`-tight, admitting spurious active and closed solutions
+  with `p_r < pSet` (`noRemote_milpStepFeasible_zero_pLeft_counterexample`).
 -/
 
 public section
@@ -256,6 +260,60 @@ theorem noRemote_exists_isMILPStepFeasible {lb ub : TargetValueType → ℝ} {pS
       fun _ ↦ by rw [isWeaklyViolated_iff]; simp [tv, (hCl rfl).2],
       fun x _ _ hxGt ↦ absurd hxGt (by cases x <;> decide)⟩
   · exact ⟨tv, fun _ ↦ 0, rfl, rfl, rfl, IsMILPStepFeasible.of_checkValveClosed hv (by simp) hbox⟩
+
+/-- Sharpness of `0 < v.state.pLeft` in `noRemote_milpStepFeasible_modes`: when `p_ℓ = 0`, setting
+`tv .minPin = 0` allows `.minPin` to be both `0`-tight and weakly violated, admitting both an
+active-mode and a closed-mode MILP solution with `p_r < pSet`. -/
+theorem noRemote_milpStepFeasible_zero_pLeft_counterexample :
+    let s : OperationPoint := ⟨0, 0, 0⟩
+    let lb : TargetValueType → ℝ := fun _ ↦ 0
+    let ub : TargetValueType → ℝ := fun _ ↦ 20
+    let tv : TargetValueType → ℝ := fun | .minPin => 0 | .maxPout => 10 | .minPout => 20 | _ => 0
+    let vAc := BasicRegulatorPoint.ofMode .active s
+    let vCl := BasicRegulatorPoint.ofMode .closed s
+    (IsMILPStepFeasible noRemoteExisting lb ub 0 vAc tv
+        (fun y ↦ if y = ⟨some .minPin, .minPout⟩ then 1 else 0) ∧
+      vAc.mCv = 0 ∧ tv .minPin = 0 ∧ tv .maxPout = 10 ∧ vAc.state.pLeft = 0 ∧
+      ¬ ((vAc.mOp = 1 ∧ vAc.state.pRight ≤ 10) ∨ (vAc.mAc = 1 ∧ vAc.state.pRight = 10) ∨
+        (vAc.mCl = 1 ∧ 10 ≤ vAc.state.pRight))) ∧
+    (IsMILPStepFeasible noRemoteExisting lb ub 0 vCl tv
+        (fun y ↦ if y = ⟨none, .minPin⟩ then 1 else 0) ∧
+      vCl.mCv = 0 ∧ tv .minPin = 0 ∧ tv .maxPout = 10 ∧ vCl.state.pLeft = 0 ∧
+      ¬ ((vCl.mOp = 1 ∧ vCl.state.pRight ≤ 10) ∨ (vCl.mAc = 1 ∧ vCl.state.pRight = 10) ∨
+        (vCl.mCl = 1 ∧ 10 ≤ vCl.state.pRight))) := by
+  intro s lb ub tv vAc vCl
+  have hs : s.IsPhysical := by rw [OperationPoint.isPhysical_iff]; norm_num [s]
+  have hbox : ∀ x ∈ noRemoteExisting, tv x ∈ Set.Icc (lb x) (ub x) := fun x hx ↦ by
+    rw [noRemoteExisting_def] at hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+    rcases hx with rfl | rfl | rfl <;> simp only [tv, lb, ub, Set.mem_Icc] <;> norm_num
+  have hAcFeas : IsMILPStepFeasible noRemoteExisting lb ub 0 vAc tv
+      (fun y ↦ if y = ⟨some .minPin, .minPout⟩ then 1 else 0) := by
+    have hv := IsBasicRegulatorFeasible.of_mode (m := .active) hs (fun _ ↦ le_rfl)
+      (fun h ↦ by cases h) (fun h ↦ by cases h) (fun h ↦ by cases h)
+    refine IsMILPStepFeasible.of_combi hv (by simp [vAc]) hbox
+      ((StaPushCombi.isCompatible_iff noRemoteExisting _).mpr ⟨by simp [noRemoteExisting_def],
+        fun u hu ↦ by cases Option.some.inj hu.symm; simp [noRemoteExisting_def]⟩)
+      (Or.inl ⟨by simp [vAc], by simp [staPushActive_def]⟩) ?_
+    rw [combiTVConstraints_iff]
+    refine ⟨fun u hu _ ↦ ?_, fun _ ↦ by rw [isWeaklyViolated_iff]; simp [vAc, tv, s],
+      fun x _ hxNe hxGt ↦ ?_⟩
+    · cases Option.some.inj hu.symm; rw [isEpsTight_zero_iff_eq]; simp [vAc, tv, s]
+    · cases x <;> first | exact absurd rfl hxNe | (simp at hxGt; done) |
+        (rw [isWeaklySatisfied_iff]; simp [vAc, tv, s])
+  have hClFeas : IsMILPStepFeasible noRemoteExisting lb ub 0 vCl tv
+      (fun y ↦ if y = ⟨none, .minPin⟩ then 1 else 0) := by
+    have hv := IsBasicRegulatorFeasible.of_mode (m := .closed) hs (fun h ↦ by cases h)
+      (fun h ↦ by cases h) (fun _ ↦ rfl) (fun h ↦ by cases h)
+    refine IsMILPStepFeasible.of_combi hv (by simp [vCl]) hbox
+      ((StaPushCombi.isCompatible_iff noRemoteExisting _).mpr
+        ⟨by simp [noRemoteExisting_def], fun _ h ↦ by simp at h⟩)
+      (Or.inr (Or.inr ⟨by simp [vCl], by simp [staPushClosed_def]⟩)) ?_
+    rw [combiTVConstraints_iff]
+    exact ⟨fun _ h _ ↦ by simp at h, fun _ ↦ by rw [isWeaklyViolated_iff]; simp [vCl, tv, s],
+      fun x _ _ hxGt ↦ absurd hxGt (by cases x <;> decide)⟩
+  refine ⟨⟨hAcFeas, by simp [vAc], rfl, rfl, rfl, ?_⟩,
+    ⟨hClFeas, by simp [vCl], rfl, rfl, rfl, ?_⟩⟩ <;>
+    simp [vAc, vCl, s]
 
 end NoRemoteAccess
 

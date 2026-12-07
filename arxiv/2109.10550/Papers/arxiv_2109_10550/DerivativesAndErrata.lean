@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nabiullah Khan, Saddam Husain, "Bell based
-   Apostol type polynomials and its properties", arXiv:2109.10550,
+   Apostol type polynomials and its properties", arXiv:2109.10550v1,
    https://arxiv.org/abs/2109.10550. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -47,9 +47,13 @@ polynomials and its properties* (`arXiv:2109.10550`) under standard Lean axioms.
   counterexamples showing that the generating-function expansion fails for non-integer complex
   exponents $\delta \in \{1/2, -1\}$ and at the pole $(\lambda, \delta) = (-1, 0)$.
 - `Papers.arxiv_2109_10550.theorem_2_1_printed_counterexample`: counterexample to the printed
-  left subscript $\mathfrak{B}$ on the first summand factor in `\eqref{3.3}`.
+  left subscript $\mathfrak{B}$ on the first summand factor in Eq. (2.3).
 - `Papers.arxiv_2109_10550.theorem_3_4_printed_counterexample`: counterexample to the printed
-  subscript $n$ instead of $n - j$ in `\eqref{4.7}`.
+  subscript $n$ instead of $n - j$ in Eq. (3.5).
+- `Papers.arxiv_2109_10550.not_exists_hasSum_apostolBernoulli_half`,
+  `Papers.arxiv_2109_10550.not_exists_hasSum_apostolGenocchi_half`: analytic counterexamples
+  showing that the generating-function expansions Eqs. (1.16) and (1.18) fail for
+  fractional order $\alpha = 1/2$ at generic $\lambda$.
 - `Papers.arxiv_2109_10550.intended_domain_joint_witness`: explicit non-degenerate parameter
   witness $(\alpha, n, x_1, x_2, \lambda, \eta, \delta) = (2, 3, 3, 5, 2, 1, 1)$ satisfying all
   generating-function hypotheses and non-vanishing polynomial evaluation $160 / 9 \neq 0$.
@@ -58,32 +62,36 @@ polynomials and its properties* (`arXiv:2109.10550`) under standard Lean axioms.
 
 Source file: `main.tex`:
 
-- Partial derivative with respect to $x_1$ (`\eqref{5.1}`):
+- Partial derivative with respect to $x_1$ (Eq. (4.1)):
   `derivative_bellApostolUnivariatePoly`, `hasDerivAt_bellApostolPoly_left`,
   `deriv_bellApostolPoly_left`.
-- Partial derivative with respect to $x_2$ (`\eqref{5.3}`):
+- Partial derivative with respect to $x_2$ (Eq. (4.3)):
   `hasDerivAt_bellApostolPoly_right`, `deriv_bellApostolPoly_right`.
 
 ## Formalization Notes
 
-1. **Generating-function domain for $\delta$ and $(\lambda, \delta) = (-1, 0)$ (`\eqref{3.1}`,
-   `\eqref{e1.20}`, `\eqref{4.5}`)**: The source states $\delta \in \mathbb{C}$ alongside an
+1. **Generating-function domain for $\delta$ and $(\lambda, \delta) = (-1, 0)$ (Eqs. (1.21),
+   (2.1), and (3.4))**: The source states $\delta \in \mathbb{C}$ alongside an
    exponential power-series expansion on $\lvert t \rvert < \lvert \log(-\lambda) \rvert$. For
    $\delta = 1/2$ and $\delta = -1$ (at $\alpha = 1, \lambda = 1, \eta = 0, x_1 = x_2 = 0$), no
    power series converges to the right-hand side on any interval $(0, r)$ with $r > 0$. Likewise,
    at $\lambda = -1$ and $\delta = 0$, $\lvert \log(-\lambda) \rvert = 0$ and the right-hand side
    has a simple pole at $t = 0$.
-2. **Printed subscript in `\eqref{3.3}`**: Equation `\eqref{3.3}` prints
+2. **Printed subscript in Eq. (2.3)**: Equation (2.3) prints
    ${}_{\mathfrak{B}}\mathcal{F}_k^{(\alpha)}(x_1; \lambda; \eta, \delta)$ instead of
    $\mathcal{F}_k^{(\alpha)}(x_1; \lambda; \eta, \delta)$, which fails at
    $(n, \alpha, x_1, x_2) = (2, 0, 1, 0)$ ($1 \neq 2$).
-3. **Printed subscript in `\eqref{4.7}`**: Equation `\eqref{4.7}` prints
+3. **Printed subscript in Eq. (3.5)**: Equation (3.5) prints
    ${}_{\mathfrak{B}}\mathcal{F}_n^{(\alpha)}(x_2; \lambda; \eta, \delta)$ instead of
    ${}_{\mathfrak{B}}\mathcal{F}_{n-j}^{(\alpha)}(x_2; \lambda; \eta, \delta)$, which fails at
    $(n, \alpha, x_1, x_2) = (1, 0, 2, 0)$ ($2 \neq 0$).
+4. **Fractional complex order $\alpha$ in Eqs. (1.16) and (1.18)**: At
+   $\alpha = 1/2$, $\lambda = 2$ in Eq. (1.16) and $\alpha = 1/2$, $\lambda = 1$ in
+   Eq. (1.18) (with $x_1 = 0$), the generating functions behave like $t^{1/2}$ as $t \to 0^+$
+   and admit no power series on any $(0, r)$ with $r > 0$.
 -/
 
-@[expose] public section
+public section
 
 open Finset Filter Metric Topology
 open scoped Polynomial
@@ -335,7 +343,7 @@ private lemma exists_bound_of_hasSum_powerSeries {r : ℝ} (hr : 0 < r) {a : ℕ
     rw [← hhas_tail.tsum_eq]
     exact tsum_of_norm_bounded hgeom hbound
 
-/-- Counterexample to `\eqref{3.1}`, `\eqref{e1.20}`, and `\eqref{4.5}` for fractional complex
+/-- Counterexample to Eqs. (1.21), (2.1), and (3.4) for fractional complex
 $\delta = 1/2$: when $\alpha = 1, \lambda = 1, \eta = 0, x_1 = 0, x_2 = 0, \delta = 1/2$, no
 power series $\sum_{n=0}^{\infty} a_n \frac{t^n}{n!}$ represents the generating-function
 right-hand side on any interval $(0, r)$ with $r > 0$. -/
@@ -442,7 +450,7 @@ theorem not_exists_hasSum_genFun_half :
     mul_lt_mul_of_pos_right hM_lt (inv_pos.mpr hC_pos)
   linarith
 
-/-- Counterexample to `\eqref{3.1}`, `\eqref{e1.20}`, and `\eqref{4.5}` for negative integer
+/-- Counterexample to Eqs. (1.21), (2.1), and (3.4) for negative integer
 $\delta = -1$: when $\alpha = 1, \lambda = 1, \eta = 0, x_1 = 0, x_2 = 0, \delta = -1$, the
 generating-function right-hand side blows up like $t^{-1}/2$ as $t \to 0^+$ and admits no power
 series representation on any $(0, r)$ with $r > 0$. -/
@@ -489,11 +497,11 @@ theorem not_exists_hasSum_genFun_neg_one :
   have hgt_le : ‖g t‖ ≤ 2 * M := hbound t ht_pos ht_le_R
   linarith
 
-/-- At $\lambda = -1$, the radius $\lVert \log(-\lambda) \rVert$ in `\eqref{3.1}` vanishes. -/
+/-- At $\lambda = -1$, the radius $\lVert \log(-\lambda) \rVert$ in Eq. (2.1) vanishes. -/
 theorem norm_log_neg_neg_one : ‖Complex.log (-(-1 : ℂ))‖ = 0 := by
   simp
 
-/-- Counterexample to `\eqref{3.1}`, `\eqref{e1.20}`, and `\eqref{4.5}` at the pole
+/-- Counterexample to Eqs. (1.21), (2.1), and (3.4) at the pole
 $(\lambda, \delta) = (-1, 0)$: when $\alpha = 1, \lambda = -1, \eta = 0, x_1 = 0, x_2 = 0,
 \delta = 0$, the generating-function right-hand side blows up like $t^{-1}$ as $t \to 0^+$ and
 admits no power series representation on any $(0, r)$ with $r > 0$. -/
@@ -557,7 +565,7 @@ theorem not_exists_hasSum_genFun_lam_neg_one_delta_zero :
   linarith
 
 /-- Counterexample to the printed left subscript $\mathfrak{B}$ on the first summand factor in
-`\eqref{3.3}`: at $n = 2, \alpha = 0, x_1 = 1, x_2 = 0$, the left-hand side evaluates to $1$ while
+Eq. (2.3): at $n = 2, \alpha = 0, x_1 = 1, x_2 = 0$, the left-hand side evaluates to $1$ while
 the printed right-hand side evaluates to $2$. -/
 theorem theorem_2_1_printed_counterexample (lam eta : ℂ) (delta : ℕ) :
     bellApostolPoly 2 0 1 0 lam eta delta ≠
@@ -573,7 +581,7 @@ theorem theorem_2_1_printed_counterexample (lam eta : ℂ) (delta : ℕ) :
   rw [hlhs, hrhs]
   norm_num
 
-/-- Counterexample to the printed subscript $n$ instead of $n - j$ in `\eqref{4.7}`: at
+/-- Counterexample to the printed subscript $n$ instead of $n - j$ in Eq. (3.5): at
 $n = 1, \alpha = 0, x_1 = 2, x_2 = 0$, the left-hand side evaluates to $2$ while the printed
 right-hand side vanishes. -/
 theorem theorem_3_4_printed_counterexample (lam eta : ℂ) (delta : ℕ) :
@@ -582,6 +590,156 @@ theorem theorem_3_4_printed_counterexample (lam eta : ℂ) (delta : ℕ) :
         (Nat.choose 1 j : ℂ) * (descPochhammer ℂ k).eval 2 *
           (Nat.stirlingSecond j k : ℂ) * bellApostolPoly 1 0 0 0 lam eta delta := by
   simp
+
+private lemma not_exists_hasSum_sqrt_div {g : ℝ → ℂ} {den : ℝ → ℝ} {c₁ c₂ : ℝ}
+    (hc₁ : 1 ≤ c₁) (hc₂ : 0 < c₂)
+    (hden_ge : ∀ t : ℝ, 0 < t → c₁ ≤ den t)
+    (hden_le : ∀ t : ℝ, 0 < t → t ≤ 1 → den t ≤ c₂)
+    (hg_norm : ∀ t : ℝ, 0 < t → ‖g t‖ = Real.sqrt t / den t) :
+    ¬ ∃ r : ℝ, 0 < r ∧ ∃ a : ℕ → ℂ, ∀ t : ℝ, 0 < t → t < r →
+      HasSum (fun n : ℕ ↦ a n * (t : ℂ) ^ n / (n.factorial : ℂ)) (g t) := by
+  rintro ⟨r, hr, a, ha⟩
+  obtain ⟨R, M, hR_pos, _, hM_nonneg, _, hdiff⟩ := exists_bound_of_hasSum_powerSeries hr ha
+  have ha0 : a 0 = 0 := by
+    by_contra ha0_ne
+    have ha0_pos : 0 < ‖a 0‖ := norm_pos_iff.mpr ha0_ne
+    let K : ℝ := M / R + 1
+    have hK_pos : 0 < K := by positivity
+    let t : ℝ := min R (min (‖a 0‖ / (4 * K)) ((‖a 0‖ / 4) ^ 2))
+    have ht_pos : 0 < t := by positivity
+    have ht_le_R : t ≤ R := min_le_left _ _
+    have ht_le_lin : t ≤ ‖a 0‖ / (4 * K) := (min_le_right _ _).trans (min_le_left _ _)
+    have ht_le_sq : t ≤ (‖a 0‖ / 4) ^ 2 := (min_le_right _ _).trans (min_le_right _ _)
+    have hsqrt_le : Real.sqrt t ≤ ‖a 0‖ / 4 := by
+      calc
+        Real.sqrt t ≤ Real.sqrt ((‖a 0‖ / 4) ^ 2) := Real.sqrt_le_sqrt ht_le_sq
+        _ = ‖a 0‖ / 4 := Real.sqrt_sq (by positivity)
+    have hgt_le : ‖g t‖ ≤ ‖a 0‖ / 4 := by
+      rw [hg_norm t ht_pos]
+      calc
+        Real.sqrt t / den t ≤ Real.sqrt t / 1 :=
+          div_le_div_of_nonneg_left (Real.sqrt_nonneg t) zero_lt_one (hc₁.trans (hden_ge t ht_pos))
+        _ = Real.sqrt t := div_one _
+        _ ≤ ‖a 0‖ / 4 := hsqrt_le
+    have hdiff_le : ‖g t - a 0‖ ≤ ‖a 0‖ / 4 := by
+      have h1 := hdiff t ht_pos ht_le_R
+      have hMR_le : M / R ≤ K := le_add_of_nonneg_right zero_le_one
+      calc
+        ‖g t - a 0‖ ≤ (M / R) * t := h1
+        _ ≤ K * (‖a 0‖ / (4 * K)) :=
+          mul_le_mul hMR_le ht_le_lin ht_pos.le hK_pos.le
+        _ = ‖a 0‖ / 4 := by field_simp [hK_pos.ne']
+    have htri : ‖a 0‖ ≤ ‖g t‖ + ‖g t - a 0‖ := by
+      calc
+        ‖a 0‖ = ‖g t - (g t - a 0)‖ := by ring_nf
+        _ ≤ ‖g t‖ + ‖g t - a 0‖ := norm_sub_le _ _
+    linarith
+  have hgt_bound : ∀ t : ℝ, 0 < t → t ≤ R → ‖g t‖ ≤ (M / R) * t := by
+    intro t ht_pos ht_le
+    simpa [ha0] using hdiff t ht_pos ht_le
+  let t : ℝ := min R (min 1 ((R / (2 * (M + 1) * c₂)) ^ 2))
+  have ht_pos : 0 < t := by positivity
+  have ht_le_R : t ≤ R := min_le_left _ _
+  have ht_le_one : t ≤ 1 := (min_le_right _ _).trans (min_le_left _ _)
+  have ht_le_sq : t ≤ (R / (2 * (M + 1) * c₂)) ^ 2 := (min_le_right _ _).trans (min_le_right _ _)
+  have hsqrt_pos : 0 < Real.sqrt t := Real.sqrt_pos.mpr ht_pos
+  have hsqrt_le : Real.sqrt t ≤ R / (2 * (M + 1) * c₂) := by
+    calc
+      Real.sqrt t ≤ Real.sqrt ((R / (2 * (M + 1) * c₂)) ^ 2) := Real.sqrt_le_sqrt ht_le_sq
+      _ = R / (2 * (M + 1) * c₂) := Real.sqrt_sq (by positivity)
+  have h1 : Real.sqrt t / den t ≤ (M / R) * (Real.sqrt t * Real.sqrt t) := by
+    have hb := hgt_bound t ht_pos ht_le_R
+    rw [hg_norm t ht_pos] at hb
+    conv_rhs at hb => rw [← Real.mul_self_sqrt ht_pos.le]
+    exact hb
+  have h2 : (den t)⁻¹ ≤ (M / R) * Real.sqrt t := by
+    have hmul : Real.sqrt t * (den t)⁻¹ ≤ Real.sqrt t * ((M / R) * Real.sqrt t) := by
+      simpa [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using h1
+    exact le_of_mul_le_mul_left hmul hsqrt_pos
+  have hc₂_inv_le : c₂⁻¹ ≤ (den t)⁻¹ :=
+    inv_anti₀ (by linarith [hc₁, hden_ge t ht_pos]) (hden_le t ht_pos ht_le_one)
+  have h3 : c₂⁻¹ ≤ (M / (2 * (M + 1))) * c₂⁻¹ := by
+    calc
+      c₂⁻¹ ≤ (den t)⁻¹ := hc₂_inv_le
+      _ ≤ (M / R) * Real.sqrt t := h2
+      _ ≤ (M / R) * (R / (2 * (M + 1) * c₂)) :=
+        mul_le_mul_of_nonneg_left hsqrt_le (by positivity)
+      _ = (M / (2 * (M + 1))) * c₂⁻¹ := by field_simp [hR_pos.ne', hc₂.ne']
+  have hM_lt : M / (2 * (M + 1)) < 1 := by
+    rw [div_lt_one (by positivity)]
+    linarith
+  have h4 : (M / (2 * (M + 1))) * c₂⁻¹ < 1 * c₂⁻¹ :=
+    mul_lt_mul_of_pos_right hM_lt (inv_pos.mpr hc₂)
+  linarith
+
+/-- Counterexample to Eq. (1.16) for fractional order $\alpha = 1/2$: when $\lambda = 2$
+and $x_1 = 0$, the generating-function left-hand side $\bigl(\frac{t}{2 e^t - 1}\bigr)^{1/2}$
+behaves like $t^{1/2}$ as $t \to 0^+$ and admits no power series representation on any $(0, r)$
+with $r > 0$. -/
+theorem not_exists_hasSum_apostolBernoulli_half :
+    ¬ ∃ r : ℝ, 0 < r ∧ ∃ a : ℕ → ℂ, ∀ t : ℝ, 0 < t → t < r →
+      HasSum (fun n : ℕ ↦ a n * (t : ℂ) ^ n / (n.factorial : ℂ))
+        (Complex.exp (0 * (t : ℂ)) *
+          ((t : ℂ) / ((2 : ℂ) * Complex.exp (t : ℂ) - 1)) ^ (1 / 2 : ℂ)) := by
+  let den : ℝ → ℝ := fun t ↦ Real.sqrt (2 * Real.exp t - 1)
+  refine not_exists_hasSum_sqrt_div (den := den) (c₁ := 1) (c₂ := Real.sqrt (2 * Real.exp 1 - 1))
+    le_rfl (Real.sqrt_pos.mpr (by linarith [Real.one_lt_exp_iff.mpr zero_lt_one])) ?_ ?_ ?_
+  · intro t ht
+    have hexp : 1 ≤ Real.exp t := (Real.one_lt_exp_iff.mpr ht).le
+    simpa [den] using Real.sqrt_le_sqrt (by linarith : (1 : ℝ) ≤ 2 * Real.exp t - 1)
+  · intro t _ ht1
+    exact Real.sqrt_le_sqrt (by linarith [Real.exp_le_exp.mpr ht1])
+  · intro t ht
+    have hden_pos : 0 < 2 * Real.exp t - 1 := by linarith [Real.one_lt_exp_iff.mpr ht]
+    have hhalf : (1 / 2 : ℂ) = ((1 / 2 : ℝ) : ℂ) := by norm_num
+    have harg : (t : ℂ) / ((2 : ℂ) * Complex.exp (t : ℂ) - 1) =
+        ((t / (2 * Real.exp t - 1) : ℝ) : ℂ) := by
+      rw [← Complex.ofReal_exp]
+      simp [Complex.ofReal_div, Complex.ofReal_sub, Complex.ofReal_mul]
+    have hcpow :
+        Complex.exp (0 * (t : ℂ)) *
+            ((t : ℂ) / ((2 : ℂ) * Complex.exp (t : ℂ) - 1)) ^ (1 / 2 : ℂ) =
+          ((Real.sqrt t / den t : ℝ) : ℂ) := by
+      rw [zero_mul, Complex.exp_zero, one_mul, harg, hhalf,
+        ← Complex.ofReal_cpow (div_nonneg ht.le hden_pos.le), ← Real.sqrt_eq_rpow,
+        Real.sqrt_div ht.le]
+    rw [hcpow, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
+
+/-- Counterexample to Eq. (1.18) for fractional order $\alpha = 1/2$: when $\lambda = 1$
+and $x_1 = 0$, the generating-function left-hand side $\bigl(\frac{2t}{e^t + 1}\bigr)^{1/2}$
+behaves like $\sqrt{2}\,t^{1/2}$ as $t \to 0^+$ and admits no power series representation on any
+$(0, r)$ with $r > 0$. -/
+theorem not_exists_hasSum_apostolGenocchi_half :
+    ¬ ∃ r : ℝ, 0 < r ∧ ∃ a : ℕ → ℂ, ∀ t : ℝ, 0 < t → t < r →
+      HasSum (fun n : ℕ ↦ a n * (t : ℂ) ^ n / (n.factorial : ℂ))
+        (Complex.exp (0 * (t : ℂ)) *
+          ((2 * (t : ℂ)) / ((1 : ℂ) * Complex.exp (t : ℂ) + 1)) ^ (1 / 2 : ℂ)) := by
+  let den : ℝ → ℝ := fun t ↦ Real.sqrt ((Real.exp t + 1) / 2)
+  refine not_exists_hasSum_sqrt_div (den := den) (c₁ := 1) (c₂ := Real.sqrt ((Real.exp 1 + 1) / 2))
+    le_rfl (Real.sqrt_pos.mpr (by positivity)) ?_ ?_ ?_
+  · intro t ht
+    have hexp : 1 ≤ Real.exp t := (Real.one_lt_exp_iff.mpr ht).le
+    simpa [den] using Real.sqrt_le_sqrt (by linarith : (1 : ℝ) ≤ (Real.exp t + 1) / 2)
+  · intro t _ ht1
+    exact Real.sqrt_le_sqrt (by linarith [Real.exp_le_exp.mpr ht1])
+  · intro t ht
+    have hden_pos : 0 < (Real.exp t + 1) / 2 := by positivity
+    have hhalf : (1 / 2 : ℂ) = ((1 / 2 : ℝ) : ℂ) := by norm_num
+    have harg : (2 * (t : ℂ)) / ((1 : ℂ) * Complex.exp (t : ℂ) + 1) =
+        ((t / ((Real.exp t + 1) / 2) : ℝ) : ℂ) := by
+      have hne : (Real.exp t : ℂ) + 1 ≠ 0 := by
+        exact_mod_cast (by positivity : Real.exp t + 1 ≠ 0)
+      rw [← Complex.ofReal_exp]
+      push_cast
+      field_simp [hne]
+    have hcpow :
+        Complex.exp (0 * (t : ℂ)) *
+            ((2 * (t : ℂ)) / ((1 : ℂ) * Complex.exp (t : ℂ) + 1)) ^ (1 / 2 : ℂ) =
+          ((Real.sqrt t / den t : ℝ) : ℂ) := by
+      rw [zero_mul, Complex.exp_zero, one_mul, harg, hhalf,
+        ← Complex.ofReal_cpow (div_nonneg ht.le hden_pos.le), ← Real.sqrt_eq_rpow,
+        Real.sqrt_div ht.le]
+    rw [hcpow, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
 
 end Errata
 

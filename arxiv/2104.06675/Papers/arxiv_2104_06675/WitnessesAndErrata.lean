@@ -19,7 +19,7 @@ import Mathlib.NumberTheory.Real.Irrational
 /-!
 # Intended-Domain Non-Vacuity Witnesses and Source Discrepancy Counterexamples
 
-Provides verification witnesses and formalization-note counterexamples for `arXiv:2104.06675v1`:
+Provides verification witnesses and formalization-note counterexamples for `arXiv:2104.06675v2`:
 
 1. **Joint intended-domain non-vacuity witnesses**:
    - Concrete `N = 2`, `m = 3` polynomial regression instance over `Optimization.l1Ball (95 / 100)`

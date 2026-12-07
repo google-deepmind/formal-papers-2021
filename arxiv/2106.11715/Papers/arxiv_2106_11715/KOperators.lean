@@ -25,7 +25,7 @@ import Mathlib.Tactic
 This module formalizes Subsection 3.2 (`\label{lemRKR0K}`, equations
 `(3.12)`--`(3.27)`) and the $U_q(\mathfrak{sl}_2)$ $K$-operator definitions and Freidel--Maillet
 satisfaction of Subsection 3.3 of Pascal
-Baseilhac, *Freidel--Maillet type presentations of $U_q(sl_2)$* (`arXiv:2106.11715v1`,
+Baseilhac, *Freidel--Maillet type presentations of $U_q(sl_2)$* (`arXiv:2106.11715v2`,
 `main.tex` lines 895--1116) under standard Lean axioms.
 
 ## Main declarations

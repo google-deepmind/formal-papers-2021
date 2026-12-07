@@ -78,17 +78,17 @@ and the block soft-thresholding proximal operator `Optimization.blockSoftThresho
 
 - `1_introduction.tex`, Section 2 (line 40): group lasso penalty reference.
 - `2_methodology.tex`, Section 3 (lines 9, 94, 97, and 138):
-  specialization of `\eqref{eq:alg_oPDHG_specific}` (for strongly convex penalties) and
-  `\eqref{eq:alg_l1}` (for proper, LSC, convex penalties) to the group lasso and group elastic net.
+  specialization of Eq. (10) (for strongly convex penalties) and
+  Eq. (14) (for proper, LSC, convex penalties) to the group lasso and group elastic net.
 
 ## Formalization Notes
 
-Inherits the repaired $4/m$ Pinsker modulus, $m/2$ strongly convex contraction scaling, and
+Inherits the repaired $4/m$ Pinsker modulus, $m/4$ strongly convex contraction scaling, and
 $\sigma^{(0)} = 2 / (m \tau^{(0)} \|A\|_{\mathrm{op}}^2)$ adaptive step-size initialization; see
 `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Matrix Metric Set
 open scoped BigOperators ENNReal NNReal RealInnerProductSpace Topology
@@ -101,7 +101,7 @@ section GroupL21Defs
 
 /-- Canonical equivalence partitioning `Fin n` into fibers of a group assignment map
 `gAssign : Fin n → γ`. -/
-noncomputable def groupPartitionEquiv {n : ℕ} {γ : Type*} (gAssign : Fin n → γ) :
+@[expose] noncomputable def groupPartitionEquiv {n : ℕ} {γ : Type*} (gAssign : Fin n → γ) :
     Fin n ≃ Σ g : γ, {k : Fin n // gAssign k = g} :=
   (Equiv.sigmaFiberEquiv gAssign).symm
 
@@ -136,7 +136,7 @@ lemma groupEquiv_symm_apply {n : ℕ} {γ : Type*} [Fintype γ] {κ : γ → Typ
 
 /-- Group $\ell_{2,1}$ norm $\|\theta\|_{2,1} = \sum_{g \in \gamma} \|\theta_g\|_2$ on
 `EuclideanSpace ℝ (Fin n)` relative to the group partition `e : Fin n ≃ Σ g : γ, κ g`. -/
-noncomputable def groupL21Norm {n : ℕ} {γ : Type*} [Fintype γ] {κ : γ → Type*}
+@[expose] noncomputable def groupL21Norm {n : ℕ} {γ : Type*} [Fintype γ] {κ : γ → Type*}
     [∀ g, Fintype (κ g)] (e : Fin n ≃ Σ g : γ, κ g) (θ : EuclideanSpace ℝ (Fin n)) : ℝ :=
   Optimization.weightedGroupL21 1 (groupEquiv e θ)
 
@@ -213,7 +213,7 @@ lemma groupL21Norm_le_sqrt_card_mul_norm {n : ℕ} {γ : Type*} [Fintype γ] {κ
   simpa using hcs
 
 /-- Group lasso penalty $R_{\mathrm{gL}}(\theta) = \lambda \|\theta\|_{2,1}$. -/
-noncomputable def groupLassoPenalty {n : ℕ} {γ : Type*} [Fintype γ] {κ : γ → Type*}
+@[expose] noncomputable def groupLassoPenalty {n : ℕ} {γ : Type*} [Fintype γ] {κ : γ → Type*}
     [∀ g, Fintype (κ g)] (e : Fin n ≃ Σ g : γ, κ g) (lam : ℝ)
     (θ : EuclideanSpace ℝ (Fin n)) : ℝ :=
   lam * groupL21Norm e θ
@@ -262,7 +262,7 @@ lemma groupLasso_convex_epigraph_ereal {n : ℕ} {γ : Type*} [Fintype γ] {κ :
 /-- Group elastic-net penalty
 $R_{\mathrm{gEN}}(\theta) = \lambda \bigl(\alpha \|\theta\|_{2,1} +
 \frac{1-\alpha}{2}\|\theta\|_2^2\bigr)$. -/
-noncomputable def groupElasticNetPenalty {n : ℕ} {γ : Type*} [Fintype γ] {κ : γ → Type*}
+@[expose] noncomputable def groupElasticNetPenalty {n : ℕ} {γ : Type*} [Fintype γ] {κ : γ → Type*}
     [∀ g, Fintype (κ g)] (e : Fin n ≃ Σ g : γ, κ g) (α lam : ℝ)
     (θ : EuclideanSpace ℝ (Fin n)) : ℝ :=
   lam * (α * groupL21Norm e θ + ((1 - α) / 2) * ‖θ‖ ^ 2)
@@ -308,7 +308,7 @@ private lemma inner_toEuclideanLin {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
 $\theta \mapsto \lambda_1 \|\theta\|_{2,1} + \frac{\lambda_2}{2}\|\theta\|_2^2 +
 \langle s_{\mathrm{next}} - y, A\theta\rangle +
 \frac{1}{2\tau}\|\theta - \theta_{\mathrm{prev}}\|_2^2$. -/
-noncomputable def groupPrimalProxObj (m n : ℕ) {γ : Type*} [Fintype γ] {κ : γ → Type*}
+@[expose] noncomputable def groupPrimalProxObj (m n : ℕ) {γ : Type*} [Fintype γ] {κ : γ → Type*}
     [∀ g, Fintype (κ g)] (A : Matrix (Fin m) (Fin n) ℝ) (y : EuclideanSpace ℝ (Fin m))
     (e : Fin n ≃ Σ g : γ, κ g) (lam1 lam2 τ : ℝ) (θPrev : EuclideanSpace ℝ (Fin n))
     (sNext : EuclideanSpace ℝ (Fin m)) (θ : EuclideanSpace ℝ (Fin n)) : ℝ :=
@@ -330,7 +330,7 @@ $\theta^{(k+1)} = (groupEquiv\,e)^{-1}\bigl(\mathrm{blockSoftThreshold}\bigl(
 \frac{\lambda_1 \tau}{1 + \lambda_2 \tau},\;
 groupEquiv\,e\bigl(\frac{\hat{\theta}^{(k+1)}}{1 + \lambda_2 \tau}\bigr)\bigr)\bigr)$,
 with $\hat{\theta}^{(k+1)} = \theta^{(k)} - \tau A^T(s^{(k+1)} - y)$. -/
-noncomputable def groupPrimalNext (m n : ℕ) {γ : Type*} [Fintype γ] {κ : γ → Type*}
+@[expose] noncomputable def groupPrimalNext (m n : ℕ) {γ : Type*} [Fintype γ] {κ : γ → Type*}
     [∀ g, Fintype (κ g)] (A : Matrix (Fin m) (Fin n) ℝ) (y : EuclideanSpace ℝ (Fin m))
     (e : Fin n ≃ Σ g : γ, κ g) (lam1 lam2 τ : ℝ) (θPrev : EuclideanSpace ℝ (Fin n))
     (sNext : EuclideanSpace ℝ (Fin m)) : EuclideanSpace ℝ (Fin n) :=
@@ -541,7 +541,7 @@ theorem genStrongPrimalNext_groupElasticNet_eq {m n : ℕ} {γ : Type*} [Fintype
 
 /-- One step of the explicit group-sparse nonlinear PDHG algorithm using
 `explicitDualNext` and block soft-thresholding `groupPrimalNext`. -/
-noncomputable def groupPdhgStep (m n : ℕ) {γ : Type*} [Fintype γ] {κ : γ → Type*}
+@[expose] noncomputable def groupPdhgStep (m n : ℕ) {γ : Type*} [Fintype γ] {κ : γ → Type*}
     [∀ g, Fintype (κ g)] (A : Matrix (Fin m) (Fin n) ℝ) (y : EuclideanSpace ℝ (Fin m))
     (e : Fin n ≃ Σ g : γ, κ g) (lam1 lam2 ρ σ τ : ℝ) (st : PDHGState m n) : PDHGState m n :=
   let θBar := st.θCurr + ρ • (st.θCurr - st.θPrev)
@@ -572,7 +572,7 @@ lemma groupPdhgStep_θCurr (m n : ℕ) {γ : Type*} [Fintype γ] {κ : γ → Ty
 
 /-- Explicit adaptive nonlinear PDHG sequence for group lasso (`2_methodology.tex`, line 138)
 using `lassoStepParams` and block soft-thresholding. -/
-noncomputable def groupLassoSeq (m n : ℕ) {γ : Type*} [Fintype γ] {κ : γ → Type*}
+@[expose] noncomputable def groupLassoSeq (m n : ℕ) {γ : Type*} [Fintype γ] {κ : γ → Type*}
     [∀ g, Fintype (κ g)] (A : Matrix (Fin m) (Fin n) ℝ) (y : EuclideanSpace ℝ (Fin m))
     (e : Fin n ≃ Σ g : γ, κ g) (lam1 ρ0 σ0 τ0 : ℝ) (θ0 : EuclideanSpace ℝ (Fin n))
     (s0 : EuclideanSpace ℝ (Fin m)) : ℕ → PDHGState m n
@@ -599,7 +599,7 @@ lemma groupLassoSeq_succ (m n : ℕ) {γ : Type*} [Fintype γ] {κ : γ → Type
 
 /-- Explicit constant-stepsize nonlinear PDHG sequence for group elastic net
 (`2_methodology.tex`, line 94) using block soft-thresholding. -/
-noncomputable def groupElasticNetSeq (m n : ℕ) {γ : Type*} [Fintype γ] {κ : γ → Type*}
+@[expose] noncomputable def groupElasticNetSeq (m n : ℕ) {γ : Type*} [Fintype γ] {κ : γ → Type*}
     [∀ g, Fintype (κ g)] (A : Matrix (Fin m) (Fin n) ℝ) (y : EuclideanSpace ℝ (Fin m))
     (e : Fin n ≃ Σ g : γ, κ g) (lam1 lam2 ρ σ τ : ℝ) (θ0 : EuclideanSpace ℝ (Fin n))
     (s0 : EuclideanSpace ℝ (Fin m)) : ℕ → PDHGState m n
@@ -1039,11 +1039,11 @@ end GroupElasticNetConvergence
 section GroupWitness
 
 /-- Partition of `Fin 4` into `Fin 2` groups of size `Fin 2`. -/
-def witnessGroupEquiv : Fin 4 ≃ Σ _ : Fin 2, Fin 2 :=
+@[expose] def witnessGroupEquiv : Fin 4 ≃ Σ _ : Fin 2, Fin 2 :=
   finProdFinEquiv.symm.trans (Equiv.sigmaEquivProd (Fin 2) (Fin 2)).symm
 
 /-- Non-degenerate $6 \times 4$ design matrix across two groups of two features. -/
-noncomputable def witnessGroupMatrix : Matrix (Fin 6) (Fin 4) ℝ :=
+@[expose] noncomputable def witnessGroupMatrix : Matrix (Fin 6) (Fin 4) ℝ :=
   Matrix.of fun i j ↦
     match i.1, j.1 with
     | 0, 0 => 1
@@ -1060,7 +1060,7 @@ noncomputable def witnessGroupMatrix : Matrix (Fin 6) (Fin 4) ℝ :=
     | _, _ => 0
 
 /-- Balanced binary label vector $y = (1, 0, 1, 0, 1, 0) \in \{0, 1\}^6$. -/
-noncomputable def witnessGroupLabels : EuclideanSpace ℝ (Fin 6) :=
+@[expose] noncomputable def witnessGroupLabels : EuclideanSpace ℝ (Fin 6) :=
   WithLp.toLp 2 ![1, 0, 1, 0, 1, 0]
 
 /-- Joint intended-domain non-vacuity witness for group lasso and group elastic-net logistic

@@ -7,7 +7,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jon Links, "The Yang-Baxter paradox",
-   arXiv:2105.02437 (v1), https://arxiv.org/abs/2105.02437, DOI:
+   arXiv:2105.02437 (v2), https://arxiv.org/abs/2105.02437, DOI:
    https://doi.org/10.1088/1751-8121/abfe48. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 # Section 3 (continued): Functional Independence and Complete Integrability (``)
 
 This module formalizes the remaining claims of Section 3 of Jon Links, *The Yang-Baxter paradox*
-(`arXiv:2105.02437v1`), strictly inside `namespace Papers.arxiv_2105_02437`:
+(`arXiv:2105.02437v2`), strictly inside `namespace Papers.arxiv_2105_02437`:
 
 * `card_modeIndex_sum_eq_two_mul`: when `m j = 1` for all `j : Fin L`, the two-species mode space
   `ModeIndex m ⊕ ModeIndex m` has cardinality $\mathcal{L} = 2L$.

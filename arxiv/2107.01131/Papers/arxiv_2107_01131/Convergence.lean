@@ -24,7 +24,7 @@ import TauCeti.InformationTheory.KullbackLeibler.Finite
 Formalizes Appendix E (`` and repaired Proposition ``),
 repaired Proposition 2.5 (``), and unconditional non-degenerate joint-hypothesis
 witnesses for Guo et al., "Tight Mutual Information Estimation With Contrastive Fenchel-Legendre
-Optimization" (`arXiv:2107.01131v1`), under standard Lean axioms only.
+Optimization" (`arXiv:2107.01131v3`), under standard Lean axioms only.
 
 ## Main declarations
 

@@ -21,13 +21,13 @@ import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
-# Forward Per-Epoch Deviation and Bregman Divergence Bounds (`arXiv:2111.03820v1`)
+# Forward Per-Epoch Deviation and Bregman Divergence Bounds (`arXiv:2111.03820v2`)
 
 Formalizes the finite-horizon measurability and expectation bridge on `dpgRRMeasure`, the optimal
 gradient variance and component Bregman divergence identities, and the forward per-epoch deviation
 bounds (`Lemma \ref{in_V_lem}` and its exact and repaired forms) of Xia Jiang, Xianlin Zeng, Jian
 Sun, Jie Chen, and Lihua Xie, *Distributed stochastic proximal algorithm with random reshuffling
-for non-smooth finite-sum optimization* (`arXiv:2111.03820v1`), under standard Lean axioms
+for non-smooth finite-sum optimization* (`arXiv:2111.03820v2`), under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Main declarations
@@ -55,7 +55,7 @@ for non-smooth finite-sum optimization* (`arXiv:2111.03820v1`), under standard L
 
 ## Source correspondence
 
-Read against `TNNLS-2021-P-19414.R1.tex` (`arXiv:2111.03820v1`):
+Read against `TNNLS-2021-P-19414.R1.tex` (`arXiv:2111.03820v2`):
 
 * Section IV-B Bregman divergence definition & `\eqref{fnablf}`, `\eqref{inabx}`, `\eqref{df}`
   (L735–741, L790–804): `bregmanDivergence_sampleAvgFun_eq`, `inner_sub_xStar_grad_eq_bregman`,

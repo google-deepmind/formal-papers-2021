@@ -28,7 +28,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 This module defines the Euclidean and Frobenius Hilbert-space carriers, Hamiltonian partial
 gradients, the monotone operator $A$, adapted solutions of the stochastic Hamiltonian system,
 Assumptions 1 and 2, the Legendre-Fenchel cost functional, and the controlled state dynamics
-for `arXiv:2111.02636v1`. All results are proved under standard Lean axioms.
+for `arXiv:2111.02636v2`. All results are proved under standard Lean axioms.
 -/
 
 public section

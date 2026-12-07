@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tor Lattimore, Botao Hao, "Bandit Phase
-   Retrieval", arXiv:2106.01660 (v1), https://arxiv.org/abs/2106.01660. Original paper copyright
+   Retrieval", arXiv:2106.01660 (v2), https://arxiv.org/abs/2106.01660. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ public import Papers.arxiv_2106_01660.SphericalMoments
 
 This module formalizes the minimax cumulative regret lower bound for adaptive policies (Section 7,
 `lower_bound.tex`) and the simple regret lower bound for non-adaptive policies (Appendix C,
-`rank-1.tex`) for *Bandit Phase Retrieval* (`arXiv:2106.01660v1`).
+`rank-1.tex`) for *Bandit Phase Retrieval* (`arXiv:2106.01660v2`).
 
 ## Main declarations
 
@@ -50,7 +50,7 @@ This module formalizes the minimax cumulative regret lower bound for adaptive po
 
 ## Formalization Notes
 
-- In Section 1 (``, line 232, `arXiv:2106.01660v1`), the statement assumes
+- In Section 1 (``, line 232, `arXiv:2106.01660v2`), the statement assumes
   only $n \ge d \ge 8$ with $r \in [0, 1]$, where $\mathrm{reg}_n(\pi, \theta_\star) \le r^2 \le 1$
   while $\sqrt{d^3 / n} = d$ at $n = d$. Theorem `thm_simple_lower_unguarded_counterexample` proves
   a counterexample for every $c > 0$, and Theorems `thm_simple_lower` ($n \ge d^3$) and
@@ -1397,7 +1397,7 @@ private lemma bddAbove_image_simpleRegret {d n : ℕ} (π : Policy d n) (r : ℝ
   ⟨r ^ 2, by
     rintro _ ⟨θ, hθ, rfl⟩; rw [← mem_euclideanSphere_iff.mp hθ]; exact simpleRegret_le π θ⟩
 /-- Counterexample to the unguarded non-adaptive simple regret bound (``,
-`rank-1.tex` line 232, `arXiv:2106.01660v1`) when $n = d$. -/
+`rank-1.tex` line 232, `arXiv:2106.01660v2`) when $n = d$. -/
 theorem thm_simple_lower_unguarded_counterexample (c : ℝ) (hc : 0 < c) :
     ∃ d ≥ 8, ∃ n ≥ d,
       IsNonAdaptivePolicy (zeroPolicy d n) ∧

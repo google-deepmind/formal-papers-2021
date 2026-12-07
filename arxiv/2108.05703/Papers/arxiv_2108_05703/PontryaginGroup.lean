@@ -53,7 +53,7 @@ conjugate-linear in `u` and linear in `v`; accordingly `<x, y>_paper = inner ℂ
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2108.05703v1`):
+From `main.tex` (`arXiv:2108.05703v2`):
 * Section 2, lines 58–74: `kreinForm`, `injective_of_kreinForm_eq`,
   `exists_norm_bound_of_kreinForm_eq`, `continuous_of_kreinForm_eq`, `kreinIsometryGroup`,
   `kreinIsometryGroupEquivAlg`, `kreinBlockCLM`, `exists_kreinBlockCLM_of_kreinIsometryGroup`,

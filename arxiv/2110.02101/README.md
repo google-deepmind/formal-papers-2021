@@ -1,5 +1,7 @@
 # Formalization of *The transformation of edge-regular and pseudo strongly regular graphs under graph operations*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Source inspected: `main.tex` (*The transformation of edge-regular and pseudo strongly regular graphs under graph operations*, Jeepamol J Palathingal, Aparna Lakshmanan S, Greg Markowsky, `arXiv:2110.02101v1`, submitted `2021-10-05`). Only compiled text before `\end{document}` (excluding `%`-comments and the disabled `\if2 ... \fi` block on lines 319–332) is covered below. Every item is backed by compiling Lean counterexample theorems on finite `SimpleGraph` carriers and sharp amended theorems under `Papers.arxiv_2110_02101`.

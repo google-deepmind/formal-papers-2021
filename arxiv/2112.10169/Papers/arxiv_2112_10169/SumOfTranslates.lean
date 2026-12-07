@@ -19,7 +19,7 @@ public import Papers.arxiv_2112_10169.SimplexPartition
 
 Analytic and topological theory of pure and weighted sum-of-translates functions, interval maxima,
 minimax/maximin extremal values, equioscillation configurations, and the interval maxima difference
-map $\Phi$ on $[0, 1]$ for `arXiv:2112.10169v2`.
+map $\Phi$ on $[0, 1]$ for `arXiv:2112.10169v3`.
 
 ## Main declarations
 
@@ -52,13 +52,13 @@ map $\Phi$ on $[0, 1]$ for `arXiv:2112.10169v2`.
 
 ## Source correspondence
 
-Corresponds to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v2`),
+Corresponds to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v3`),
 Section 2 (`\label{sec:basics}`,
 lines 318–466) and Section 3 (`\eqref{eq:equioscillation}`, lines 608–611).
 
 ## Formalization Notes
 
-- In `arXiv:2112.10169v2`, Section 2 (lines 451–452), $S = Y \iff \mathrm{int}(X) = \emptyset$
+- In `arXiv:2112.10169v3`, Section 2 (lines 451–452), $S = Y \iff \mathrm{int}(X) = \emptyset$
   holds for $n \ge 2$ (`Papers.arxiv_2112_10169.regularitySet_eq_openSimplex_iff`), whereas for
   $n = 1$ an upper semicontinuous $1$-field $J$ on $[0, 1]$ with $K = \log |\cdot|$ can satisfy
   $\mathrm{int}(X_J) = (1/3, 2/3) \ne \emptyset$ and $Y = S_1$

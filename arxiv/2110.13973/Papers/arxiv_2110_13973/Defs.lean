@@ -48,14 +48,13 @@ standard Lean axioms.
 ## Source correspondence
 
 In `neurips_arxiv.tex` (`arXiv:2110.13973v1`):
-- Section 2.3 (``, ``, ``,
-  lines 157–230) & Appendix B (``, lines 401–453): `rdJointSet`,
-  `expectedDistortionENNReal`, `expectedDistortionMeasure`, `rdConstrainedSet`,
+- Section 2.3 (`Eq. (1)`, `Eq. (2)`, `Eq. (3)`, lines 157–230) & Appendix B (lines 401–453):
+  `rdJointSet`, `expectedDistortionENNReal`, `expectedDistortionMeasure`, `rdConstrainedSet`,
   `measureRateDistortion`, `rdDualObjective`, `baFunctional`, `baNormFactor`, `baUpdateDensity`,
   `baJointUpdate`, `baMeasureMargSeq`, `baMeasureJointSeq`.
-- Section 3.1 (``, lines 250–275): `posDistortionPairs`,
-  `globalMinPosDistortion`, `posteriorPosDistortionPairs`, `posteriorMinPosDistortion`,
-  `empiricalPosteriorPMF`, `pluginRateDistortion`.
+- Section 3.1 (lines 250–275): `posDistortionPairs`, `globalMinPosDistortion`,
+  `posteriorPosDistortionPairs`, `posteriorMinPosDistortion`, `empiricalPosteriorPMF`,
+  `pluginRateDistortion`.
 
 ## Formalization Notes
 

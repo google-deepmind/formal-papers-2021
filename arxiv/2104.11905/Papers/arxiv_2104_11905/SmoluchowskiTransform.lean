@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Piotr Garbaczewski, Vladimir A.
    Stephanovich, "Superharmonic double-well systems with zero-energy ground states: Relevance
-   for diffusive relaxation scenarios", arXiv:2104.11905 (v1), https://arxiv.org/abs/2104.11905,
+   for diffusive relaxation scenarios", arXiv:2104.11905 (v3), https://arxiv.org/abs/2104.11905,
    DOI: https://doi.org/10.5506/APhysPolB.53.3-A2. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -37,7 +37,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes Section I of Piotr Garbaczewski and Vladimir A. Stephanovich,
 *Superharmonic double-well systems with zero-energy ground states: Relevance for diffusive
-relaxation scenarios* (`arXiv:2104.11905v1`), proved entirely under standard Lean axioms:
+relaxation scenarios* (`arXiv:2104.11905v3`), proved entirely under standard Lean axioms:
 
 1. **Operator formulas and stationary Boltzmann density** (Section I, Remark):
    explicit formulas for `smoluchowskiFokkerPlanckOp` and `smoluchowskiGenerator`, positivity

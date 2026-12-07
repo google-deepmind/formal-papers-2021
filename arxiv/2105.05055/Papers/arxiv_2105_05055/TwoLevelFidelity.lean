@@ -4,7 +4,7 @@ Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from:
 Michał Białończyk, Fernando Javier Gómez-Ruiz, Adolfo del Campo,
 "Uhlmann Fidelity and Fidelity Susceptibility for Integrable Spin Chains at Finite
-Temperature: Exact Results", arXiv:2105.05055 (v1), https://arxiv.org/abs/2105.05055,
+Temperature: Exact Results", arXiv:2105.05055 (v2), https://arxiv.org/abs/2105.05055,
 New J. Phys. 23, 093033 (2021), https://doi.org/10.1088/1367-2630/ac23f0.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
@@ -30,7 +30,7 @@ function, normalized two-level Gibbs density matrix, and equal-temperature TLA f
 Section 5.1 (``, ``,
 ``, lines 540–565) of Białończyk, Gómez-Ruiz, and del Campo,
 *Uhlmann Fidelity and Fidelity Susceptibility for Integrable Spin Chains at Finite Temperature:
-Exact Results*, New J. Phys. 23, 093033 (2021) (`arXiv:2105.05055v1`).
+Exact Results*, New J. Phys. 23, 093033 (2021) (`arXiv:2105.05055v2`).
 
 ## Main declarations
 

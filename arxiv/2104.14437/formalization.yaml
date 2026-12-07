@@ -23,7 +23,8 @@ sources:
     year: 2021
     url: "https://arxiv.org/abs/2104.14437v1"
     source_category: "arxiv"
-    arxiv: "2104.14437v1"
+    arxiv: "2104.14437"
+    arxiv_version: "v1"
     submitted_date: "2021-04-29"
 
 classification:

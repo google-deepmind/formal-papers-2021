@@ -22,6 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2103.01202"
     source_category: "arxiv"
     arxiv: "2103.01202"
+    arxiv_version: "v1"
     submitted_date: "2021-03-01"
     doi: "10.1016/j.topol.2021.107794"
     venue: "Topology and its Applications 304(2021) 107794"

@@ -22,7 +22,7 @@ import Mathlib.Probability.StrongLaw
 # Kingman Coalescent Regime: Finite Second Moment (Theorem 1(i))
 
 This module formalizes Theorem 1(i) (`\label{main}`(i)) of Thierry Huillet and Martin Möhle,
-*Asymptotic genealogies for a class of generalized Wright–Fisher models* (`arXiv:2106.10939v1`),
+*Asymptotic genealogies for a class of generalized Wright–Fisher models* (`arXiv:2106.10939v2`),
 covering the finite-second-moment Kingman regime $\mathbb{E}[X^2] < \infty$ and in particular
 $\alpha > 2$.
 
@@ -40,7 +40,7 @@ All declarations below belong to namespace `Papers.arxiv_2106_10939`:
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2106.10939v1`), Section 2 (`\label{results}`,
+* `main.tex` (`arXiv:2106.10939v2`), Section 2 (`\label{results}`,
   lines 418–426, 460–461) and Section 4 (`\label{proofs}`, lines 744–819).
 
 ## Formalization notes

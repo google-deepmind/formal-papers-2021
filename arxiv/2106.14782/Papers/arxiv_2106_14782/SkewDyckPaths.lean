@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Helmut Prodinger, "Weighted unary-binary
-   trees, Hex-trees, marked ordered trees, and related structures", arXiv:2106.14782 (v1),
+   trees, Hex-trees, marked ordered trees, and related structures", arXiv:2106.14782 (v2),
    https://arxiv.org/abs/2106.14782. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ Formalization of the skew Dyck path model, Deutsch–Munarini–Rinaldi contour-
 unified six-structure bijection chain from Section 4 ("Marked ordered trees", lines 786–831) and
 Section 6 ("Connecting unary-binary trees with multi-edge trees", line 1408) of Helmut Prodinger,
 *"Weighted unary-binary trees, Hex-trees, marked ordered trees, and related structures"*
-(`arXiv:2106.14782v1`, text revision August 16, 2021), under standard Lean axioms:
+(`arXiv:2106.14782v2`, text revision August 16, 2021), under standard Lean axioms:
 1. Skew Dyck steps `SkewStep` (`up` $(1,1)$, `down` $(1,-1)$, `left` $(-1,-1)$), 2D lattice
    trajectory `skewTrajectory`, and equivalence `nodup_skewTrajectory_iff` /
    `skewDyck_nodup_iff_noULLU` between geometric non-self-intersection `(skewTrajectory w).Nodup`

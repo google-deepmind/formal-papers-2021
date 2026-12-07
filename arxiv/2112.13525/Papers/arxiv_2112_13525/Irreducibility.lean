@@ -913,7 +913,7 @@ private lemma exists_highestWeightVec_tmul_mem_of_ne_zero
         obtain ⟨m', n'', x', hn''_lt, hx', hwW', hw_ne'⟩ := hstep
         exact ih n'' hn''_lt m' x' hx' hwW' hw_ne'
 
-/-- **Theorem 3.1 (`arXiv:2112.13525`, )**:
+/-- **Theorem 3.1 (`arXiv:2112.13525`, lines 189–191)**:
 For $\beta \neq 1$ and $\alpha + \beta \notin \mathbb{Z}$,
 the module $V^\phi_{\alpha, \beta, \psi}$ is irreducible over $\mathrm{Vir}_B$ if and only if it is
 cyclic on $v_\phi \otimes v_m$ for every $m \in \mathbb{Z}$. -/
@@ -1009,7 +1009,7 @@ private lemma lie_d_neg_one_highestWeightVec_eq_zero
       rw [show ((-1 : ℤ) - 2) = (-3 : ℤ) by omega, show (2 : ℤ) + (-1 : ℤ) = 1 by omega,
         zsmul_lie, lie_pos_highestWeightVec φ (d_mem_posSubalgebra (by omega) (a * b)), smul_zero]
 
-/-- **Corollary 3.1 (`arXiv:2112.13525`, )**:
+/-- **Corollary 3.1 (`arXiv:2112.13525`, lines 226–228)**:
 For $\beta \neq 1$, $\alpha + \beta \notin \mathbb{Z}$, and $\alpha - \beta \notin \mathbb{Z}$, if
 there exists $b \in B$ with $\psi(b) \neq 0$ and $\phi|_{d_0 \otimes \langle b \rangle} = 0$, then
 $V^\phi_{\alpha, \beta, \psi}$ is irreducible. -/

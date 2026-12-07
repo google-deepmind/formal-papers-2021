@@ -26,7 +26,7 @@ Formalization of the algorithm definition, stopped analysis trajectory, measurab
 repaired convex smoothness inequalities (`\cref{eq:convex-fact}`), and repaired stale-descent
 lemma (`\cref{lem:convex-loacl_improvement}`) from Appendix Section A (`` in
 `supplementary_neurips.tex`) of *Asynchronous Stochastic Optimization Robust to Arbitrary Delays*
-(`arXiv:2106.11879v1`).
+(`arXiv:2106.11879v2`).
 
 ## Main declarations
 

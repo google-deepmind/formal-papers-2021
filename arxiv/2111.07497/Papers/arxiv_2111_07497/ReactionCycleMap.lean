@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yong Chen, Wu-Jun Gao, Lu-Yao Qiao, Ying
    Sheng, "The limit of mesoscopic one-way fluxes in a nonequilibrium chemical reaction with
-   complex mechanism", arXiv:2111.07497, https://arxiv.org/abs/2111.07497. Original paper
+   complex mechanism", arXiv:2111.07497 (v1), https://arxiv.org/abs/2111.07497. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -12,14 +12,14 @@ module
 -/
 
 public import PaperLib.Probability.MarkovProcess.CycleFluxPath
-public import Papers.arxiv_2111_07497.PropensityAsymptotics
+public import Papers.arxiv_2111_07497.ReactionNetwork
 
 /-!
 # Reaction Cycles, Stoichiometric Balance, and Mesoscopic Reaction Cycle Fluxes
 
 Formalization of Sections 2.3–2.4 and Lemma 3.1 of Yong Chen, Wu-Jun Gao, Lu-Yao Qiao, and Ying
 Sheng, *The limit of mesoscopic one-way fluxes in a nonequilibrium chemical reaction with complex
-mechanism* (`arXiv:2111.07497`):
+mechanism* (`arXiv:2111.07497v1`):
 * Section 2.3: specialization of the Qian--Qian--Qian sample-path cycle-flux
   ergodic theorem to the CME Markov generator `cmeGenerator`;
 * Section 2.4 and Section 3: forward,
@@ -42,24 +42,24 @@ mechanism* (`arXiv:2111.07497`):
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2111.07497`, Sections 2.3–2.4 & 3):
-* `\label{thm strong}` (lines 356–387): `MassActionKinetics.ae_tendsto_cmeSampleCycleCount_div`.
-* `\label{rcm}` (lines 389–400): `netCycleCount`, `stoichY_mulVec_netCycleCount_eq_zero`,
-  `MassActionKinetics.reactionCycleFlux`.
-* `\label{w_c1}` (lines 406–427): `MassActionKinetics.reactionCycleFlux_eq_sum_length`.
-* `\label{zfcs}`, `\label{remarkc}` (lines 504–518): `forwardCycleCount`, `backwardCycleCount`,
+`main.tex` (`arXiv:2111.07497v1`, Sections 2.3–2.4 & 3):
+* Definition 2.2 (lines 356–387): `MassActionKinetics.ae_tendsto_cmeSampleCycleCount_div`.
+* Section 2.4 & Definition 2.3 (lines 389–400): `netCycleCount`,
+  `stoichY_mulVec_netCycleCount_eq_zero`, `MassActionKinetics.reactionCycleFlux`.
+* Lemma 3.1 (lines 406–427): `MassActionKinetics.reactionCycleFlux_eq_sum_length`.
+* Definition 3.3, Remark 3.4 (lines 504–518): `forwardCycleCount`, `backwardCycleCount`,
   `netCycleCount_eq_sub`, `sum_forward_add_backward_eq_length`.
 
 ## Formalization Notes
 
-* Remark 3.1(2) (`\label{remarkc}`, line 516) requires `HasDistinctSignedInternalColumns` rather
+* Remark 3.4(2) (line 516) requires `HasDistinctSignedInternalColumns` rather
   than literal full-matrix column distinctness (`HasDistinctStoichColumns`); see
   `ErrataCounterexamples.lean` and `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
-open Asymptotics Filter MeasureTheory ProbabilityTheory
+open Filter MeasureTheory ProbabilityTheory
 open scoped BigOperators Matrix Topology NNReal
 
 namespace Papers.arxiv_2111_07497
@@ -73,7 +73,7 @@ variable {N₁ N₂ M : ℕ}
 
 /-- Forward reaction count `c_ℓ^+` along a directed cycle `c` in a finite counting space `S`:
 the number of directed edges `(u, v)` of `c` matching `v = u + colY ℓ`. -/
-def forwardCycleCount (crn : ChemicalReactionNetwork N₁ N₂ M) {S : Finset (Fin N₂ → ℕ)}
+@[expose] def forwardCycleCount (crn : ChemicalReactionNetwork N₁ N₂ M) {S : Finset (Fin N₂ → ℕ)}
     (c : Cycle S) (ℓ : Fin M) : ℕ :=
   (c.edgeCycle.toMultiset.filter fun e : S × S ↦
     (fun j ↦ (e.2.1 j : ℤ)) = (fun j ↦ (e.1.1 j : ℤ)) + crn.colY ℓ).card
@@ -82,11 +82,11 @@ theorem forwardCycleCount_def (crn : ChemicalReactionNetwork N₁ N₂ M) {S : F
     (c : Cycle S) (ℓ : Fin M) :
     crn.forwardCycleCount c ℓ =
       (c.edgeCycle.toMultiset.filter fun e : S × S ↦
-        (fun j ↦ (e.2.1 j : ℤ)) = (fun j ↦ (e.1.1 j : ℤ)) + crn.colY ℓ).card := rfl
+        (fun j ↦ (e.2.1 j : ℤ)) = (fun j ↦ (e.1.1 j : ℤ)) + crn.colY ℓ).card := by rfl
 
 /-- Backward reaction count `c_ℓ^-` along a directed cycle `c` in a finite counting space `S`:
 the number of directed edges `(u, v)` of `c` matching `v = u - colY ℓ`. -/
-def backwardCycleCount (crn : ChemicalReactionNetwork N₁ N₂ M) {S : Finset (Fin N₂ → ℕ)}
+@[expose] def backwardCycleCount (crn : ChemicalReactionNetwork N₁ N₂ M) {S : Finset (Fin N₂ → ℕ)}
     (c : Cycle S) (ℓ : Fin M) : ℕ :=
   (c.edgeCycle.toMultiset.filter fun e : S × S ↦
     (fun j ↦ (e.2.1 j : ℤ)) = (fun j ↦ (e.1.1 j : ℤ)) - crn.colY ℓ).card
@@ -95,19 +95,19 @@ theorem backwardCycleCount_def (crn : ChemicalReactionNetwork N₁ N₂ M) {S : 
     (c : Cycle S) (ℓ : Fin M) :
     crn.backwardCycleCount c ℓ =
       (c.edgeCycle.toMultiset.filter fun e : S × S ↦
-        (fun j ↦ (e.2.1 j : ℤ)) = (fun j ↦ (e.1.1 j : ℤ)) - crn.colY ℓ).card := rfl
+        (fun j ↦ (e.2.1 j : ℤ)) = (fun j ↦ (e.1.1 j : ℤ)) - crn.colY ℓ).card := by rfl
 
 /-- Net reaction-cycle vector `φ(c) = (c₁, …, c_M) : Fin M → ℤ` with `c_ℓ = c_ℓ^+ - c_ℓ^-`. -/
-def netCycleCount (crn : ChemicalReactionNetwork N₁ N₂ M) {S : Finset (Fin N₂ → ℕ)}
+@[expose] def netCycleCount (crn : ChemicalReactionNetwork N₁ N₂ M) {S : Finset (Fin N₂ → ℕ)}
     (c : Cycle S) : Fin M → ℤ :=
   fun ℓ ↦ (crn.forwardCycleCount c ℓ : ℤ) - (crn.backwardCycleCount c ℓ : ℤ)
 
 theorem netCycleCount_def (crn : ChemicalReactionNetwork N₁ N₂ M) {S : Finset (Fin N₂ → ℕ)}
     (c : Cycle S) (ℓ : Fin M) :
     crn.netCycleCount c ℓ =
-      (crn.forwardCycleCount c ℓ : ℤ) - (crn.backwardCycleCount c ℓ : ℤ) := rfl
+      (crn.forwardCycleCount c ℓ : ℤ) - (crn.backwardCycleCount c ℓ : ℤ) := by rfl
 
-/-- Remark 3.1(1): `c_ℓ = c_ℓ^+ - c_ℓ^-` with nonnegative counts. -/
+/-- Remark 3.4(1): `c_ℓ = c_ℓ^+ - c_ℓ^-` with nonnegative counts. -/
 theorem netCycleCount_eq_sub (crn : ChemicalReactionNetwork N₁ N₂ M) {S : Finset (Fin N₂ → ℕ)}
     (c : Cycle S) (ℓ : Fin M) :
     crn.netCycleCount c ℓ =
@@ -130,7 +130,8 @@ theorem isReactionGraphCycle_def (crn : ChemicalReactionNetwork N₁ N₂ M) {S 
       ∀ e ∈ c.edgeCycle.toMultiset,
         ∃ ℓ : Fin M,
           (fun j ↦ (e.2.1 j : ℤ)) = (fun j ↦ (e.1.1 j : ℤ)) + crn.colY ℓ ∨
-          (fun j ↦ (e.2.1 j : ℤ)) = (fun j ↦ (e.1.1 j : ℤ)) - crn.colY ℓ := Iff.rfl
+          (fun j ↦ (e.2.1 j : ℤ)) = (fun j ↦ (e.1.1 j : ℤ)) - crn.colY ℓ := by
+  exact Iff.refl (crn.IsReactionGraphCycle c)
 
 private lemma multiset_card_filter_eq_sum {α : Type*} (m : Multiset α) (p : α → Prop)
     [DecidablePred p] : (m.filter p).card = (m.map fun a ↦ if p a then (1 : ℕ) else 0).sum := by
@@ -158,17 +159,17 @@ private lemma sum_edge_indicator_eq_one {crn : ChemicalReactionNetwork N₁ N₂
     · have hne : (fun j ↦ (e.2.1 j : ℤ)) ≠ (fun j ↦ (e.1.1 j : ℤ)) - crn.colY ℓ₀ := fun hneg ↦ by
         have h1 : (fun j ↦ (e.2.1 j : ℤ)) - (fun j ↦ (e.1.1 j : ℤ)) = -crn.colY ℓ₀ := by
           ext j; have hj := congrFun hneg j; dsimp at hj ⊢; omega
-        exact huniq.2.2 ℓ₀ ℓ₀ (hsub0.symm.trans h1)
+        exact huniq.colY_ne_neg ℓ₀ ℓ₀ (hsub0.symm.trans h1)
       rw [ite_eq_left hℓ₀, ite_eq_right hne, add_zero]
     · intro m _ hmℓ
       have h1 : (fun j ↦ (e.2.1 j : ℤ)) ≠ (fun j ↦ (e.1.1 j : ℤ)) + crn.colY m := fun hp ↦ by
         have hs : (fun j ↦ (e.2.1 j : ℤ)) - (fun j ↦ (e.1.1 j : ℤ)) = crn.colY m := by
           ext j; have hj := congrFun hp j; dsimp at hj ⊢; omega
-        exact hmℓ (huniq.2.1 (hs.symm.trans hsub0))
+        exact hmℓ (huniq.colY_injective (hs.symm.trans hsub0))
       have h2 : (fun j ↦ (e.2.1 j : ℤ)) ≠ (fun j ↦ (e.1.1 j : ℤ)) - crn.colY m := fun hn ↦ by
         have hs : (fun j ↦ (e.2.1 j : ℤ)) - (fun j ↦ (e.1.1 j : ℤ)) = -crn.colY m := by
           ext j; have hj := congrFun hn j; dsimp at hj ⊢; omega
-        exact huniq.2.2 ℓ₀ m (hsub0.symm.trans hs)
+        exact huniq.colY_ne_neg ℓ₀ m (hsub0.symm.trans hs)
       rw [ite_eq_right h1, ite_eq_right h2, add_zero]
     · intro h; exact absurd (Finset.mem_univ ℓ₀) h
   · have hsub0 : (fun j ↦ (e.2.1 j : ℤ)) - (fun j ↦ (e.1.1 j : ℤ)) = -crn.colY ℓ₀ := by
@@ -177,21 +178,21 @@ private lemma sum_edge_indicator_eq_one {crn : ChemicalReactionNetwork N₁ N₂
     · have hne : (fun j ↦ (e.2.1 j : ℤ)) ≠ (fun j ↦ (e.1.1 j : ℤ)) + crn.colY ℓ₀ := fun hpos ↦ by
         have h1 : (fun j ↦ (e.2.1 j : ℤ)) - (fun j ↦ (e.1.1 j : ℤ)) = crn.colY ℓ₀ := by
           ext j; have hj := congrFun hpos j; dsimp at hj ⊢; omega
-        exact huniq.2.2 ℓ₀ ℓ₀ (h1.symm.trans hsub0)
+        exact huniq.colY_ne_neg ℓ₀ ℓ₀ (h1.symm.trans hsub0)
       rw [ite_eq_right hne, ite_eq_left hℓ₀, zero_add]
     · intro m _ hmℓ
       have h1 : (fun j ↦ (e.2.1 j : ℤ)) ≠ (fun j ↦ (e.1.1 j : ℤ)) + crn.colY m := fun hp ↦ by
         have hs : (fun j ↦ (e.2.1 j : ℤ)) - (fun j ↦ (e.1.1 j : ℤ)) = crn.colY m := by
           ext j; have hj := congrFun hp j; dsimp at hj ⊢; omega
-        exact huniq.2.2 m ℓ₀ (hs.symm.trans hsub0)
+        exact huniq.colY_ne_neg m ℓ₀ (hs.symm.trans hsub0)
       have h2 : (fun j ↦ (e.2.1 j : ℤ)) ≠ (fun j ↦ (e.1.1 j : ℤ)) - crn.colY m := fun hn ↦ by
         have hs : (fun j ↦ (e.2.1 j : ℤ)) - (fun j ↦ (e.1.1 j : ℤ)) = -crn.colY m := by
           ext j; have hj := congrFun hn j; dsimp at hj ⊢; omega
-        exact hmℓ (huniq.2.1 (neg_inj.mp (hs.symm.trans hsub0)))
+        exact hmℓ (huniq.colY_injective (neg_inj.mp (hs.symm.trans hsub0)))
       rw [ite_eq_right h1, ite_eq_right h2, add_zero]
     · intro h; exact absurd (Finset.mem_univ ℓ₀) h
 
-/-- Remark 3.1(2): under `HasDistinctSignedInternalColumns`, for any
+/-- Remark 3.4(2): under `HasDistinctSignedInternalColumns`, for any
 reaction-graph cycle `c`, the total count of forward and backward reactions equals `c.length`. -/
 theorem sum_forward_add_backward_eq_length {crn : ChemicalReactionNetwork N₁ N₂ M}
     (huniq : crn.HasDistinctSignedInternalColumns) {S : Finset (Fin N₂ → ℕ)} {c : Cycle S}
@@ -253,18 +254,18 @@ private lemma sum_stoich_edge_eq_displacement {crn : ChemicalReactionNetwork N�
     · have hne : (fun i ↦ (e.2.1 i : ℤ)) ≠ (fun i ↦ (e.1.1 i : ℤ)) - crn.colY ℓ₀ := fun hn ↦ by
         have hs : (fun i ↦ (e.2.1 i : ℤ)) - (fun i ↦ (e.1.1 i : ℤ)) = -crn.colY ℓ₀ := by
           ext i; have hi := congrFun hn i; dsimp at hi ⊢; omega
-        exact huniq.2.2 ℓ₀ ℓ₀ (hsub0.symm.trans hs)
+        exact huniq.colY_ne_neg ℓ₀ ℓ₀ (hsub0.symm.trans hs)
       rw [ite_eq_left hℓ₀, ite_eq_right hne, sub_zero, mul_one]
       have hj := congrFun hsub0 j; simpa using hj.symm
     · intro m _ hmℓ
       have h1 : (fun i ↦ (e.2.1 i : ℤ)) ≠ (fun i ↦ (e.1.1 i : ℤ)) + crn.colY m := fun hp ↦ by
         have hs : (fun i ↦ (e.2.1 i : ℤ)) - (fun i ↦ (e.1.1 i : ℤ)) = crn.colY m := by
           ext i; have hi := congrFun hp i; dsimp at hi ⊢; omega
-        exact hmℓ (huniq.2.1 (hs.symm.trans hsub0))
+        exact hmℓ (huniq.colY_injective (hs.symm.trans hsub0))
       have h2 : (fun i ↦ (e.2.1 i : ℤ)) ≠ (fun i ↦ (e.1.1 i : ℤ)) - crn.colY m := fun hn ↦ by
         have hs : (fun i ↦ (e.2.1 i : ℤ)) - (fun i ↦ (e.1.1 i : ℤ)) = -crn.colY m := by
           ext i; have hi := congrFun hn i; dsimp at hi ⊢; omega
-        exact huniq.2.2 ℓ₀ m (hsub0.symm.trans hs)
+        exact huniq.colY_ne_neg ℓ₀ m (hsub0.symm.trans hs)
       rw [ite_eq_right h1, ite_eq_right h2, sub_self, mul_zero]
     · intro h; exact absurd (Finset.mem_univ ℓ₀) h
   · have hsub0 : (fun i ↦ (e.2.1 i : ℤ)) - (fun i ↦ (e.1.1 i : ℤ)) = -crn.colY ℓ₀ := by
@@ -273,18 +274,18 @@ private lemma sum_stoich_edge_eq_displacement {crn : ChemicalReactionNetwork N�
     · have hne : (fun i ↦ (e.2.1 i : ℤ)) ≠ (fun i ↦ (e.1.1 i : ℤ)) + crn.colY ℓ₀ := fun hp ↦ by
         have hs : (fun i ↦ (e.2.1 i : ℤ)) - (fun i ↦ (e.1.1 i : ℤ)) = crn.colY ℓ₀ := by
           ext i; have hi := congrFun hp i; dsimp at hi ⊢; omega
-        exact huniq.2.2 ℓ₀ ℓ₀ (hs.symm.trans hsub0)
+        exact huniq.colY_ne_neg ℓ₀ ℓ₀ (hs.symm.trans hsub0)
       rw [ite_eq_right hne, ite_eq_left hℓ₀, zero_sub, mul_neg, mul_one]
       have hj := congrFun hsub0 j; simpa using hj.symm
     · intro m _ hmℓ
       have h1 : (fun i ↦ (e.2.1 i : ℤ)) ≠ (fun i ↦ (e.1.1 i : ℤ)) + crn.colY m := fun hp ↦ by
         have hs : (fun i ↦ (e.2.1 i : ℤ)) - (fun i ↦ (e.1.1 i : ℤ)) = crn.colY m := by
           ext i; have hi := congrFun hp i; dsimp at hi ⊢; omega
-        exact huniq.2.2 m ℓ₀ (hs.symm.trans hsub0)
+        exact huniq.colY_ne_neg m ℓ₀ (hs.symm.trans hsub0)
       have h2 : (fun i ↦ (e.2.1 i : ℤ)) ≠ (fun i ↦ (e.1.1 i : ℤ)) - crn.colY m := fun hn ↦ by
         have hs : (fun i ↦ (e.2.1 i : ℤ)) - (fun i ↦ (e.1.1 i : ℤ)) = -crn.colY m := by
           ext i; have hi := congrFun hn i; dsimp at hi ⊢; omega
-        exact hmℓ (huniq.2.1 (neg_inj.mp (hs.symm.trans hsub0)))
+        exact hmℓ (huniq.colY_injective (neg_inj.mp (hs.symm.trans hsub0)))
       rw [ite_eq_right h1, ite_eq_right h2, sub_self, mul_zero]
     · intro h; exact absurd (Finset.mem_univ ℓ₀) h
 
@@ -347,7 +348,7 @@ theorem ae_tendsto_cmeSampleCycleCount_div {Ω : Type*} [MeasurableSpace Ω]
       Tendsto (fun t : ℝ≥0 ↦
           (Matrix.ctmcSampleCycleCount (kin.cmeGenerator S nx V) c (X ω) (E ω) t : ℝ) / (t : ℝ))
         atTop (𝓝 ((kin.cmeGenerator S nx V).cycleFlux c)) :=
-  Matrix.ae_tendsto_ctmcSampleCycleCount_div hirr z₀ hCTMC hc
+  Matrix.ae_tendsto_ctmcSampleCycleCount_div (Q := kin.cmeGenerator S nx V) hirr z₀ hCTMC hc
 
 /-- **Section 2.4** Mesoscopic reaction cycle flux `ω_{c̃}`: sum of directed cycle
 fluxes `ω_c` over all simple directed cycles `c` in `S` with net reaction count `φ(c) = c̃`. -/
@@ -360,7 +361,8 @@ theorem reactionCycleFlux_def (kin : MassActionKinetics crn) (S : Finset (Fin N�
     (nx : Fin N₁ → ℝ) (V : ℝ) (ctilde : Fin M → ℤ) :
     kin.reactionCycleFlux S nx V ctilde =
       ∑ c : {c : Cycle S // c.IsSimpleCycle},
-        if crn.netCycleCount c.1 = ctilde then (kin.cmeGenerator S nx V).cycleFlux c.1 else 0 := rfl
+        if crn.netCycleCount c.1 = ctilde then (kin.cmeGenerator S nx V).cycleFlux c.1 else 0 :=
+  by rfl
 
 /-- **Lemma 3.1**: `ω_{c̃}` decomposes by simple-cycle length `s ∈ [2, |S|]` with
 the explicit coordinatewise indicator product `∏ ℓ, 1_{c_ℓ(c) = c̃_ℓ}`. -/

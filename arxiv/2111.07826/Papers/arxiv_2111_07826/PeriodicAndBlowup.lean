@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maria I. Delova, Olga S. Rozanova,
    "The Interplay of Regularizing Factors in the Model of Upper Hybrid Oscillations of Cold
-   Plasma", arXiv:2111.07826 (v1), https://arxiv.org/abs/2111.07826, DOI:
+   Plasma", arXiv:2111.07826 (v3), https://arxiv.org/abs/2111.07826, DOI:
    https://doi.org/10.1016/j.jmaa.2022.126449. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -26,7 +26,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
 Undamped periodic theory (``, `\eqref{crit2}`), blow-up criterion (``,
 `\eqref{Tc}`) with gradient/density divergence, Section 3 standard-pulse witnesses (`\eqref{ddd}`,
-`\eqref{k_kr}`), and errata disproofs (`arXiv:2111.07826v1`,
+`\eqref{k_kr}`), and errata disproofs (`arXiv:2111.07826v3`,
 `Hybrid2.tex`).
 
 ## Main declarations
@@ -56,7 +56,7 @@ Undamped periodic theory (``, `\eqref{crit2}`), blow-up criterion (``,
 
 ## Source correspondence
 
-* `Hybrid2.tex` (`arXiv:2111.07826v1`): Theorem 1 (``,
+* `Hybrid2.tex` (`arXiv:2111.07826v3`): Theorem 1 (``,
   `\eqref{crit2}`, lines 210–216); Theorem 3 (``, `\eqref{Tc}`, lines 348–364);
   Section 3 pulse `\eqref{ddd}` and `\eqref{k_kr}` (lines 400–427).
 

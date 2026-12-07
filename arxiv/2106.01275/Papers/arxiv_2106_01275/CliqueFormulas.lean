@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Heather Switzer, Andreas Stathopoulos, Eloy
    Romero, Jesse Laeuchli, Kostas Orginos, "Probing for the Trace Estimation of a Permuted
-   Matrix Inverse Corresponding to a Lattice Displacement", arXiv:2106.01275 (v1),
+   Matrix Inverse Corresponding to a Lattice Displacement", arXiv:2106.01275 (v2),
    https://arxiv.org/abs/2106.01275. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 This module formalizes the clique-cardinality identity (``), the unified color
 lower bound (``, ``), the closed-form clique polynomials
 (``), and the recursive lower-bound counter (``) of
-Section 3.2 of `arXiv:2106.01275v1`:
+Section 3.2 of `arXiv:2106.01275v2`:
 
 - **Odd-clique cardinality and general lower bound (``, ``)**:
   - `card_oddClique`: $|C'| = |C(d, \alpha, \beta)| + |C(d - 1, \alpha, \beta)|$ when $p < k$
@@ -63,7 +63,7 @@ Section 3.2 of `arXiv:2106.01275v1`:
 
 ## Source correspondence
 
-- `Sections/Probing_w_Displacements.tex` (`arXiv:2106.01275v1`):
+- `Sections/Probing_w_Displacements.tex` (`arXiv:2106.01275v2`):
   `` (lines 122–130), `` (lines 248–259).
 - `Tables/FormulaTable.tex`: ``.
 - `Algorithms/RecursiveAlg.tex`: ``.

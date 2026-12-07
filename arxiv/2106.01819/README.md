@@ -1,8 +1,10 @@
 # Can one hear a matrix? Recovering a real symmetric matrix from its spectral data
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Tomasz Maciążek and Uzy Smilansky,
 *Can one hear a matrix? Recovering a real symmetric matrix from its spectral data*
-([arXiv:2106.01819v1](https://arxiv.org/abs/2106.01819v1), `arXiv:2106.01819v1`;
+([arXiv:2106.01819v3](https://arxiv.org/abs/2106.01819v3), `arXiv:2106.01819v3`;
 DOI: [10.1007/s00023-021-01135-z](https://doi.org/10.1007/s00023-021-01135-z),
 *Annales Henri Poincaré*, 2021).
 
@@ -13,7 +15,7 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`) only.
 ## Formalization Notes
 
 Every compiled theorem, definition, lemma, proposition, algorithm, and remark in
-`arXiv:2106.01819v1` is formalized cleanly, with explicit counterexamples and sharp repairs proved
+`arXiv:2106.01819v3` is formalized cleanly, with explicit counterexamples and sharp repairs proved
 under standard Lean axioms for the following minor formula and indexing discrepancies in the
 source preprint:
 
@@ -129,7 +131,7 @@ source preprint:
 
 ## Source Correspondence
 
-| Source Item (`arXiv:2106.01819v1`) | Lean Declaration(s) in `Papers.arxiv_2106_01819` |
+| Source Item (`arXiv:2106.01819v3`) | Lean Declaration(s) in `Papers.arxiv_2106_01819` |
 |---|---|
 | §1.1 Sign indicator, Eq. (1) | `signInd` |
 | Theorem 1 & Eqs. (2)–(3) | `diagFromSpectra`, `borderNormSqFromSpectra`, `isHermitian_diag_eq_sum_eigenvaluesInc`, `isHermitian_borderNormSq_eq_sum_eigenvaluesInc`, `isHermitian_diag_and_borderNorm_eq_of_leadingEigenvaluesInc_eq` |
@@ -160,7 +162,7 @@ source preprint:
 - **Title**: *Can one hear a matrix? Recovering a real symmetric matrix from its spectral data*
 - **Author(s)**: Tomasz Maciążek, Uzy Smilansky
 - **Copyright**: Copyright © 2021 Tomasz Maciążek, Uzy Smilansky (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.01819v1 (`arXiv:2106.01819v1`); DOI: https://doi.org/10.1007/s00023-021-01135-z; Annales Henri Poincaré (2021)
+- **Source**: https://arxiv.org/abs/2106.01819v3 (`arXiv:2106.01819v3`); DOI: https://doi.org/10.1007/s00023-021-01135-z; Annales Henri Poincaré (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

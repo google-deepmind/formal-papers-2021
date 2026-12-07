@@ -58,11 +58,11 @@ sum-rate convergence chain under standard Lean axioms.
 
 ## Source correspondence
 
-* `arXiv:2111.08630v1`, Section IV-A, Algorithm 1,
+* `arXiv:2111.08630v3`, Section IV-A, Algorithm 1,
   continuous pattern subproblem, discretized pattern subproblem, vectorized QCQP,
   closed-form mode update, Lagrange multiplier rule,
   and continuous pattern reconstruction.
-* `arXiv:2111.08630v1`, Section IV-B, three-step alternating monotonicity
+* `arXiv:2111.08630v3`, Section IV-B, three-step alternating monotonicity
   chain and asymptotic convergence of the sum-rate sequence.
 
 ## Formalization Notes

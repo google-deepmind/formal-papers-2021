@@ -13,6 +13,7 @@ module
 
 public import PaperLib.Analysis.Matrix.Interlacing
 public import PaperLib.NumericalAnalysis.SaddlePoint.BlockMatrix
+public import Papers.arxiv_2111_05616.Defs
 public import Papers.arxiv_2111_05616.SplitStaircase
 
 import TauCeti.Analysis.Matrix.Eigenvalues.Basic
@@ -20,10 +21,10 @@ import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 /-!
 # Cauchy Interlacing and Successive Schur Complement Reduction
 
-Section 4.1--4.2 Cauchy eigenvalue interlacing and successive Schur complement reduction
-(Lemma `\label{lem:schur}`) for Candan Güdücü, Jörg Liesen, Volker Mehrmann, and Daniel B. Szyld,
+Section 4.1--4.2 Cauchy eigenvalue interlacing and successive Schur complement reduction (Lemma 3)
+for Candan Güdücü, Jörg Liesen, Volker Mehrmann, and Daniel B. Szyld,
 *On Non-Hermitian Positive (Semi)Definite Linear Algebraic Systems Arising from Dissipative
-Hamiltonian DAEs* (`arXiv:2111.05616v1`), proved under standard Lean axioms on top of
+Hamiltonian DAEs* (`arXiv:2111.05616v3`), proved under standard Lean axioms on top of
 `SplitStaircaseForm`:
 
 1. **Cauchy interlacing step**: isometric row projection `projLeft` ($[I\; 0]$), eigenvalue
@@ -32,7 +33,7 @@ Hamiltonian DAEs* (`arXiv:2111.05616v1`), proved under standard Lean axioms on t
 2. **Block elimination shears and single-step Schur positivity**: `hermPart_schurStep_eq`,
    `posDef_hermPart_schurStep`, `sigmaBlockTransvection`, `IsUnitBlockLowerTriangular`, and
    `IsUnitBlockUpperTriangular`.
-3. **Successive Schur complement reduction (Lemma `\label{lem:schur}`)**:
+3. **Successive Schur complement reduction (Lemma 3)**:
    `SplitStaircaseForm.schurComplement`, `SplitStaircaseForm.posDef_hermPart_schurComplement`,
    `SplitStaircaseForm.isUnit_schurComplement`, `SplitStaircaseForm.schurBlockDiag`,
    `SplitStaircaseForm.exists_blockDiag_schurReduction`,
@@ -42,9 +43,8 @@ Hamiltonian DAEs* (`arXiv:2111.05616v1`), proved under standard Lean axioms on t
 
 ## Source correspondence
 
-- `GudLMS21_arxiv.tex`:
-  - Section `\label{sec:lin-sys}`, Cauchy interlacing step and Lemma `\label{lem:schur}`,
-    lines 596--664.
+- `glms.tex`:
+  - Section 4, Cauchy interlacing step and Lemma 3, lines 580--644.
 
 ## Formalization Notes
 
@@ -491,32 +491,32 @@ noncomputable def schurComplement (st : SplitStaircaseForm H S) :
       Matrix (Fin (st.dims ⟨k, Nat.lt_of_succ_lt hk⟩))
         (Fin (st.dims ⟨k, Nat.lt_of_succ_lt hk⟩)) 𝕜
   | 0, hk =>
-    sigmaBlock st.H_blk ⟨0, Nat.lt_of_succ_lt hk⟩ ⟨0, Nat.lt_of_succ_lt hk⟩ +
-      sigmaBlock st.S_blk ⟨0, Nat.lt_of_succ_lt hk⟩ ⟨0, Nat.lt_of_succ_lt hk⟩
+    sigmaBlock st.hBlk ⟨0, Nat.lt_of_succ_lt hk⟩ ⟨0, Nat.lt_of_succ_lt hk⟩ +
+      sigmaBlock st.sBlk ⟨0, Nat.lt_of_succ_lt hk⟩ ⟨0, Nat.lt_of_succ_lt hk⟩
   | k + 1, hk =>
     let hk0 : k + 1 < st.r := Nat.lt_trans (Nat.lt_succ_self _) hk
     let hk1 : k < st.r := Nat.lt_of_succ_lt hk0
-    sigmaBlock st.S_blk ⟨k + 1, hk0⟩ ⟨k + 1, hk0⟩ -
-      sigmaBlock st.S_blk ⟨k + 1, hk0⟩ ⟨k, hk1⟩ *
+    sigmaBlock st.sBlk ⟨k + 1, hk0⟩ ⟨k + 1, hk0⟩ -
+      sigmaBlock st.sBlk ⟨k + 1, hk0⟩ ⟨k, hk1⟩ *
         (st.schurComplement k hk0)⁻¹ *
-        sigmaBlock st.S_blk ⟨k, hk1⟩ ⟨k + 1, hk0⟩
+        sigmaBlock st.sBlk ⟨k, hk1⟩ ⟨k + 1, hk0⟩
 
 /-- Initial Schur block `st.schurComplement 0` equals $H_{11} + S_{11}$. -/
 @[simp, grind =]
 theorem schurComplement_zero (st : SplitStaircaseForm H S) (hk : 0 + 1 < st.r) :
     st.schurComplement 0 hk =
-      sigmaBlock st.H_blk ⟨0, by omega⟩ ⟨0, by omega⟩ +
-        sigmaBlock st.S_blk ⟨0, by omega⟩ ⟨0, by omega⟩ := by
+      sigmaBlock st.hBlk ⟨0, by omega⟩ ⟨0, by omega⟩ +
+        sigmaBlock st.sBlk ⟨0, by omega⟩ ⟨0, by omega⟩ := by
   rfl
 
 /-- Recursive Schur complement formula at step `k + 1`. -/
 @[simp, grind =]
 theorem schurComplement_succ (st : SplitStaircaseForm H S) (k : ℕ) (hk : k + 1 + 1 < st.r) :
     st.schurComplement (k + 1) hk =
-      sigmaBlock st.S_blk ⟨k + 1, by omega⟩ ⟨k + 1, by omega⟩ -
-        sigmaBlock st.S_blk ⟨k + 1, by omega⟩ ⟨k, by omega⟩ *
+      sigmaBlock st.sBlk ⟨k + 1, by omega⟩ ⟨k + 1, by omega⟩ -
+        sigmaBlock st.sBlk ⟨k + 1, by omega⟩ ⟨k, by omega⟩ *
           (st.schurComplement k (by omega))⁻¹ *
-          sigmaBlock st.S_blk ⟨k, by omega⟩ ⟨k + 1, by omega⟩ := by
+          sigmaBlock st.sBlk ⟨k, by omega⟩ ⟨k + 1, by omega⟩ := by
   rfl
 
 /-- Every successive Schur complement $\mathcal{S}_k$ ($k + 1 < r$) has positive definite
@@ -525,7 +525,7 @@ theorem posDef_hermPart_schurComplement (st : SplitStaircaseForm H S) :
     ∀ (k : ℕ) (hk : k + 1 < st.r), (hermPart (st.schurComplement k hk)).PosDef
   | 0, _ => by
     rw [schurComplement_zero]
-    have hH₀₀ : (sigmaBlock st.H_blk ⟨0, by omega⟩ ⟨0, by omega⟩).PosDef := st.posDef_H₀₀
+    have hH₀₀ : (sigmaBlock st.hBlk ⟨0, by omega⟩ ⟨0, by omega⟩).PosDef := st.posDef_H₀₀
     have hS₀₀ := st.skew_S_diag ⟨0, by omega⟩
     rw [← SplitStaircaseForm.S_blk_def] at hS₀₀
     rw [hermPart_add_of_isHermitian_of_skew hH₀₀.isHermitian hS₀₀]; exact hH₀₀
@@ -535,7 +535,7 @@ theorem posDef_hermPart_schurComplement (st : SplitStaircaseForm H S) :
     have hle : st.dims ⟨k + 1, by omega⟩ ≤ st.dims ⟨k, by omega⟩ :=
       st.dims_antitone ⟨k, by omega⟩ ⟨k + 1, by omega⟩ (by simp [Fin.le_def]) hk
     obtain ⟨Sigma_mat, hSigma_unit, hSub⟩ := st.subdiag_sigma k hk
-    have hB₂₁ : sigmaBlock st.S_blk ⟨k + 1, by omega⟩ ⟨k, by omega⟩ =
+    have hB₂₁ : sigmaBlock st.sBlk ⟨k + 1, by omega⟩ ⟨k, by omega⟩ =
         Sigma_mat * projLeft (𝕜 := 𝕜) hle := by rw [mul_projLeft_eq_of]; exact hSub
     exact (posDef_hermPart_schurStep hle ih (st.skew_S_diag ⟨k + 1, by omega⟩) hSigma_unit hB₂₁
       (st.S_blk_skew ⟨k + 1, by omega⟩ ⟨k, by omega⟩)).2.2
@@ -550,12 +550,12 @@ theorem isUnit_schurComplement (st : SplitStaircaseForm H S) (k : ℕ) (hk : k +
 noncomputable def schurBlockDiag (st : SplitStaircaseForm H S) :
     Matrix (SigmaBlockIdx st.dims) (SigmaBlockIdx st.dims) 𝕜 :=
   sigmaBlockDiag fun i ↦
-    if hi : i.1 + 1 < st.r then st.schurComplement i.1 hi else sigmaBlock st.S_blk i i
+    if hi : i.1 + 1 < st.r then st.schurComplement i.1 hi else sigmaBlock st.sBlk i i
 
 /-- Definitional formula for `SplitStaircaseForm.schurBlockDiag`. -/
 theorem schurBlockDiag_def (st : SplitStaircaseForm H S) :
     st.schurBlockDiag = sigmaBlockDiag fun i ↦
-      if hi : i.1 + 1 < st.r then st.schurComplement i.1 hi else sigmaBlock st.S_blk i i := by
+      if hi : i.1 + 1 < st.r then st.schurComplement i.1 hi else sigmaBlock st.sBlk i i := by
   rfl
 
 private noncomputable def eliminationStage (st : SplitStaircaseForm H S) (m : ℕ)
@@ -563,8 +563,8 @@ private noncomputable def eliminationStage (st : SplitStaircaseForm H S) (m : �
   Matrix.of fun ⟨i, a⟩ ⟨j, b⟩ ↦
     if h : i = j then
       if hi : i.1 ≤ m then st.schurComplement i.1 (by omega) a (h ▸ b)
-      else sigmaBlock st.S_blk i i a (h ▸ b)
-    else if m ≤ i.1 ∧ m ≤ j.1 then st.S_blk ⟨i, a⟩ ⟨j, b⟩ else 0
+      else sigmaBlock st.sBlk i i a (h ▸ b)
+    else if m ≤ i.1 ∧ m ≤ j.1 then st.sBlk ⟨i, a⟩ ⟨j, b⟩ else 0
 
 private lemma sigmaBlock_eliminationStage_diag_le (st : SplitStaircaseForm H S) (m : ℕ)
     (hm : m + 2 ≤ st.r) {i : Fin st.r} (hi : i.1 ≤ m) :
@@ -573,12 +573,12 @@ private lemma sigmaBlock_eliminationStage_diag_le (st : SplitStaircaseForm H S) 
 
 private lemma sigmaBlock_eliminationStage_diag_gt (st : SplitStaircaseForm H S) (m : ℕ)
     (hm : m + 2 ≤ st.r) {i : Fin st.r} (hi : ¬ i.1 ≤ m) :
-    sigmaBlock (st.eliminationStage m hm) i i = sigmaBlock st.S_blk i i := by
+    sigmaBlock (st.eliminationStage m hm) i i = sigmaBlock st.sBlk i i := by
   ext a b; simp [eliminationStage, hi]
 
 private lemma sigmaBlock_eliminationStage_off_ge (st : SplitStaircaseForm H S) (m : ℕ)
     (hm : m + 2 ≤ st.r) {i j : Fin st.r} (hij : i ≠ j) (hi : m ≤ i.1) (hj : m ≤ j.1) :
-    sigmaBlock (st.eliminationStage m hm) i j = sigmaBlock st.S_blk i j := by
+    sigmaBlock (st.eliminationStage m hm) i j = sigmaBlock st.sBlk i j := by
   ext a b; simp [eliminationStage, hij, hi, hj]
 
 private lemma sigmaBlock_eliminationStage_off_lt (st : SplitStaircaseForm H S) (m : ℕ)
@@ -587,7 +587,7 @@ private lemma sigmaBlock_eliminationStage_off_lt (st : SplitStaircaseForm H S) (
   ext a b; simp [eliminationStage, hij, show ¬ (m ≤ i.1 ∧ m ≤ j.1) by omega]
 
 private lemma eliminationStage_zero_eq (st : SplitStaircaseForm H S) :
-    st.eliminationStage 0 st.two_le_r = st.H_blk + st.S_blk := by
+    st.eliminationStage 0 st.two_le_r = st.hBlk + st.sBlk := by
   apply sigmaBlock_ext; intro i j
   rw [sigmaBlock_add]
   by_cases hij : i = j
@@ -630,9 +630,9 @@ private lemma eliminationStage_step (st : SplitStaircaseForm H S) (m : ℕ) (hm 
     let i_m : Fin st.r := ⟨m, by omega⟩
     let i_m1 : Fin st.r := ⟨m + 1, by omega⟩
     let D_m : Matrix (Fin (st.dims i_m)) (Fin (st.dims i_m)) 𝕜 := st.schurComplement m (by omega)
-    sigmaBlockTransvection i_m1 i_m (sigmaBlock st.S_blk i_m1 i_m * D_m⁻¹) *
+    sigmaBlockTransvection i_m1 i_m (sigmaBlock st.sBlk i_m1 i_m * D_m⁻¹) *
       st.eliminationStage (m + 1) (by omega) *
-      sigmaBlockTransvection i_m i_m1 (D_m⁻¹ * sigmaBlock st.S_blk i_m i_m1) =
+      sigmaBlockTransvection i_m i_m1 (D_m⁻¹ * sigmaBlock st.sBlk i_m i_m1) =
     st.eliminationStage m (by omega) := by
   intro i_m i_m1 D_m
   have hne : i_m ≠ i_m1 := fun h ↦ by have := congr_arg Fin.val h; simp [i_m, i_m1] at this
@@ -646,17 +646,17 @@ private lemma eliminationStage_step (st : SplitStaircaseForm H S) (m : ℕ) (hm 
     sigmaBlock_eliminationStage_off_lt st (m + 1) (by omega) hj.symm (Or.inl (by simp [i_m]))
   have hcol_m : ∀ i : Fin st.r, i ≠ i_m → sigmaBlock M_next i i_m = 0 := fun i hi ↦
     sigmaBlock_eliminationStage_off_lt st (m + 1) (by omega) hi (Or.inr (by simp [i_m]))
-  have hR : M_next * sigmaBlockTransvection i_m i_m1 (D_m⁻¹ * sigmaBlock st.S_blk i_m i_m1) =
-      M_next + singleBlock i_m i_m1 (sigmaBlock st.S_blk i_m i_m1) := by
+  have hR : M_next * sigmaBlockTransvection i_m i_m1 (D_m⁻¹ * sigmaBlock st.sBlk i_m i_m1) =
+      M_next + singleBlock i_m i_m1 (sigmaBlock st.sBlk i_m i_m1) := by
     rw [sigmaBlockTransvection_eq_one_add, Matrix.mul_add, Matrix.mul_one,
       mul_singleBlock_of_col_isolated _ hcol_m, hdiag_m, ← Matrix.mul_assoc, hDm_mul_inv,
       Matrix.one_mul]
-  have hL : sigmaBlockTransvection i_m1 i_m (sigmaBlock st.S_blk i_m1 i_m * D_m⁻¹) *
-      (M_next + singleBlock i_m i_m1 (sigmaBlock st.S_blk i_m i_m1)) =
-      M_next + singleBlock i_m i_m1 (sigmaBlock st.S_blk i_m i_m1) +
-        singleBlock i_m1 i_m (sigmaBlock st.S_blk i_m1 i_m) +
+  have hL : sigmaBlockTransvection i_m1 i_m (sigmaBlock st.sBlk i_m1 i_m * D_m⁻¹) *
+      (M_next + singleBlock i_m i_m1 (sigmaBlock st.sBlk i_m i_m1)) =
+      M_next + singleBlock i_m i_m1 (sigmaBlock st.sBlk i_m i_m1) +
+        singleBlock i_m1 i_m (sigmaBlock st.sBlk i_m1 i_m) +
         singleBlock i_m1 i_m1
-          (sigmaBlock st.S_blk i_m1 i_m * D_m⁻¹ * sigmaBlock st.S_blk i_m i_m1) := by
+          (sigmaBlock st.sBlk i_m1 i_m * D_m⁻¹ * sigmaBlock st.sBlk i_m i_m1) := by
     rw [sigmaBlockTransvection_eq_one_add, Matrix.add_mul, Matrix.one_mul, Matrix.mul_add,
       singleBlock_mul_of_row_isolated _ hrow_m, hdiag_m, Matrix.mul_assoc, hDm_inv_mul,
       Matrix.mul_one, singleBlock_mul_singleBlock_same]
@@ -750,8 +750,8 @@ private lemma exists_eliminationStage_reduction (st : SplitStaircaseForm H S) :
     let i_m1 : Fin st.r := ⟨m + 1, by omega⟩
     have hlt : i_m < i_m1 := by simp [Fin.lt_def, i_m, i_m1]
     let D_m : Matrix (Fin (st.dims i_m)) (Fin (st.dims i_m)) 𝕜 := st.schurComplement m (by omega)
-    let L_m := sigmaBlockTransvection i_m1 i_m (sigmaBlock st.S_blk i_m1 i_m * D_m⁻¹)
-    let R_m := sigmaBlockTransvection i_m i_m1 (D_m⁻¹ * sigmaBlock st.S_blk i_m i_m1)
+    let L_m := sigmaBlockTransvection i_m1 i_m (sigmaBlock st.sBlk i_m1 i_m * D_m⁻¹)
+    let R_m := sigmaBlockTransvection i_m i_m1 (D_m⁻¹ * sigmaBlock st.sBlk i_m i_m1)
     refine ⟨L_m * L₀, R₀ * R_m,
       (isUnit_sigmaBlockTransvection (ne_of_gt hlt) _).mul hL₀_u,
       hR₀_u.mul (isUnit_sigmaBlockTransvection (ne_of_lt hlt) _),
@@ -776,7 +776,7 @@ theorem exists_blockDiag_schurReduction (st : SplitStaircaseForm H S) :
     ∃ L R : Matrix (SigmaBlockIdx st.dims) (SigmaBlockIdx st.dims) 𝕜,
       IsUnit L ∧ IsUnit R ∧ IsUnitBlockLowerTriangular L ∧ IsUnitBlockUpperTriangular R ∧
       L * sigmaBlockDiag (fun i ↦
-        if hi : i.1 + 1 < st.r then st.schurComplement i.1 hi else sigmaBlock st.S_blk i i) * R =
+        if hi : i.1 + 1 < st.r then st.schurComplement i.1 hi else sigmaBlock st.sBlk i i) * R =
       (((st.U : Matrix (Fin n) (Fin n) 𝕜)ᴴ * (H + S) *
         (st.U : Matrix (Fin n) (Fin n) 𝕜)).reindex st.equiv.symm st.equiv.symm) := by
   obtain ⟨L, R, hLu, hRu, hLlt, hRut, hEq⟩ :=
@@ -791,7 +791,7 @@ theorem exists_blockDiag_schurReduction (st : SplitStaircaseForm H S) :
 nonsingular. -/
 theorem isUnit_add_iff_isUnit_lastBlock (st : SplitStaircaseForm H S) :
     IsUnit (H + S) ↔
-      IsUnit (sigmaBlock st.S_blk ⟨st.r - 1, by have := st.two_le_r; omega⟩
+      IsUnit (sigmaBlock st.sBlk ⟨st.r - 1, by have := st.two_le_r; omega⟩
         ⟨st.r - 1, by have := st.two_le_r; omega⟩) := by
   have h2 := st.two_le_r
   obtain ⟨L, R, hLu, hRu, -, -, hFact⟩ := st.exists_blockDiag_schurReduction
@@ -810,9 +810,9 @@ theorem isUnit_add_iff_isUnit_lastBlock (st : SplitStaircaseForm H S) :
       true_and, and_true]
   have hLR_iff :
       IsUnit (L * sigmaBlockDiag (fun i ↦
-        if hi : i.1 + 1 < st.r then st.schurComplement i.1 hi else sigmaBlock st.S_blk i i) * R) ↔
+        if hi : i.1 + 1 < st.r then st.schurComplement i.1 hi else sigmaBlock st.sBlk i i) * R) ↔
       IsUnit (sigmaBlockDiag (fun i ↦
-        if hi : i.1 + 1 < st.r then st.schurComplement i.1 hi else sigmaBlock st.S_blk i i)) := by
+        if hi : i.1 + 1 < st.r then st.schurComplement i.1 hi else sigmaBlock st.sBlk i i)) := by
     have hdL := (Matrix.isUnit_iff_isUnit_det _).mp hLu
     have hdR := (Matrix.isUnit_iff_isUnit_det _).mp hRu
     simp only [Matrix.isUnit_iff_isUnit_det, IsUnit.mul_iff, hdL, hdR, true_and, and_true]
@@ -865,14 +865,14 @@ private noncomputable def kerMulEquiv {I : Type*} [Fintype I] [DecidableEq I]
 /-- Linear isomorphism identifying the nullspace of the last skew-Hermitian block $S_{r,r}$ with
 the nullspace of $H + S$. -/
 noncomputable def kerEquivLastBlock (st : SplitStaircaseForm H S) :
-    LinearMap.ker (sigmaBlock st.S_blk ⟨st.r - 1, by have := st.two_le_r; omega⟩
+    LinearMap.ker (sigmaBlock st.sBlk ⟨st.r - 1, by have := st.two_le_r; omega⟩
       ⟨st.r - 1, by have := st.two_le_r; omega⟩).mulVecLin ≃ₗ[𝕜]
     LinearMap.ker (H + S).mulVecLin := by
   classical
   have h2 := st.two_le_r
   let i_last : Fin st.r := ⟨st.r - 1, by omega⟩
   let D_fn : ∀ i : Fin st.r, Matrix (Fin (st.dims i)) (Fin (st.dims i)) 𝕜 :=
-    fun i ↦ if hi : i.1 + 1 < st.r then st.schurComplement i.1 hi else sigmaBlock st.S_blk i i
+    fun i ↦ if hi : i.1 + 1 < st.r then st.schurComplement i.1 hi else sigmaBlock st.sBlk i i
   have hmulVec_diag : ∀ (x : SigmaBlockIdx st.dims → 𝕜) (i : Fin st.r) (a : Fin (st.dims i)),
       (sigmaBlockDiag D_fn *ᵥ x) ⟨i, a⟩ = (D_fn i *ᵥ fun b ↦ x ⟨i, b⟩) a := fun x i a ↦ by
     simp only [mulVec, dotProduct, Fintype.sum_sigma]
@@ -882,7 +882,7 @@ noncomputable def kerEquivLastBlock (st : SplitStaircaseForm H S) :
       exact Finset.sum_eq_zero fun b _ ↦ by simp [sigmaBlockDiag_apply_of_ne _ (Ne.symm hji)]
     · intro hmem; exact absurd (Finset.mem_univ _) hmem
   have hnot_last : ¬ i_last.1 + 1 < st.r := by simp [i_last]; omega
-  let e_diag : LinearMap.ker (sigmaBlock st.S_blk i_last i_last).mulVecLin ≃ₗ[𝕜]
+  let e_diag : LinearMap.ker (sigmaBlock st.sBlk i_last i_last).mulVecLin ≃ₗ[𝕜]
       LinearMap.ker (sigmaBlockDiag D_fn).mulVecLin := {
     toFun := fun y ↦ ⟨fun ⟨i, a⟩ ↦ if h : i = i_last then y.1 (h ▸ a) else 0, by
       ext ⟨i, a⟩
@@ -945,7 +945,7 @@ noncomputable def kerEquivLastBlock (st : SplitStaircaseForm H S) :
       ext s
       have hy := congr_fun y.2 (st.equiv s)
       change ((L * sigmaBlockDiag (fun i ↦
-        if hi : i.1 + 1 < st.r then st.schurComplement i.1 hi else sigmaBlock st.S_blk i i) *
+        if hi : i.1 + 1 < st.r then st.schurComplement i.1 hi else sigmaBlock st.sBlk i i) *
         R) *ᵥ (y.1 ∘ st.equiv)) s = 0
       rw [hFact]
       simp only [mulVecLin_apply, Pi.zero_apply, mulVec, dotProduct, reindex_apply,
@@ -968,16 +968,16 @@ noncomputable def kerEquivLastBlock (st : SplitStaircaseForm H S) :
 theorem nullity_add_eq_nullity_lastBlock (st : SplitStaircaseForm H S) :
     Module.finrank 𝕜 (LinearMap.ker (H + S).mulVecLin) =
       Module.finrank 𝕜 (LinearMap.ker
-        (sigmaBlock st.S_blk ⟨st.r - 1, by have := st.two_le_r; omega⟩
+        (sigmaBlock st.sBlk ⟨st.r - 1, by have := st.two_le_r; omega⟩
           ⟨st.r - 1, by have := st.two_le_r; omega⟩).mulVecLin) :=
   st.kerEquivLastBlock.symm.finrank_eq
 
 /-- Rank identity: $\mathrm{rank}(H + S) + n_r = n + \mathrm{rank}(S_{r,r})$. -/
 theorem rank_add_eq_lastBlock (st : SplitStaircaseForm H S) :
     (H + S).rank + st.dims ⟨st.r - 1, by have := st.two_le_r; omega⟩ =
-      n + (sigmaBlock st.S_blk ⟨st.r - 1, by have := st.two_le_r; omega⟩
+      n + (sigmaBlock st.sBlk ⟨st.r - 1, by have := st.two_le_r; omega⟩
         ⟨st.r - 1, by have := st.two_le_r; omega⟩).rank := by
-  let S_last := sigmaBlock st.S_blk ⟨st.r - 1, by have := st.two_le_r; omega⟩
+  let S_last := sigmaBlock st.sBlk ⟨st.r - 1, by have := st.two_le_r; omega⟩
     ⟨st.r - 1, by have := st.two_le_r; omega⟩
   have hrn1 := LinearMap.finrank_range_add_finrank_ker (H + S).mulVecLin
   have hrn2 := LinearMap.finrank_range_add_finrank_ker S_last.mulVecLin

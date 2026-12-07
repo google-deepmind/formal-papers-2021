@@ -45,7 +45,7 @@ highways under standard Lean axioms.
 
 ## Source correspondence
 
-In `arXiv:2110.00912v1`:
+In `arXiv:2110.00912v4`:
 - Section `\ref{sec:nonlinearmodel}`:
   - Stretched highway structure (Figs. `\ref{fig:Highway_Piece}`–`\ref{fig:Highway_Full}`) and
     five-category nonlinear state evolution `\eqref{eq:non_linear_state_evolution}`:

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Samvel Kh. Darbinyan, Gregory Z. Gutin, "On
-   d-panconnected tournaments with large semidegrees", arXiv:2112.08807 (v2),
+   d-panconnected tournaments with large semidegrees", arXiv:2112.08807 (v1),
    https://arxiv.org/abs/2112.08807, DOI: https://doi.org/10.1016/j.disc.2022.112931. Original
    paper copyright (c) 2022 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -16,7 +16,7 @@ public import Papers.arxiv_2112_08807.Defs
 # Subset-Constrained Path Surgery Builders and Chord-Exclusion Lemmas
 
 This module develops multi-block path surgery builders inside `{z} ∪ V(P)` and proves the two
-chord-exclusion lemmas (`Lemmas 3.3` and `3.4`) of Darbinyan and Gutin (`arXiv:2112.08807v2`,
+chord-exclusion lemmas (`Lemmas 3.3` and `3.4`) of Darbinyan and Gutin (`arXiv:2112.08807v1`,
 `main.tex`, Section 3, L294–389) under standard Lean axioms:
 
 1. **Subset-constrained multi-block surgery** (`exists_isDirectedPathFromTo_subset_of_blocks`,

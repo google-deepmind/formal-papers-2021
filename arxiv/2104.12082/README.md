@@ -1,5 +1,7 @@
 # Orderenergetic, hypoenergetic and equienergetic graphs resulting from some graph operations (`arXiv:2104.12082`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Orderenergetic, hypoenergetic and equienergetic graphs resulting from some graph operations* by Jahfar T K and Chithra A V (`order_and_hypo_modified.tex`, `arXiv:2104.12082`), built on `Mathlib` and `PaperLib` graph spectrum, energetic-class, and matrix foundations under `namespace Papers.arxiv_2104_12082`.
 
 ## Formalization Notes
@@ -77,7 +79,7 @@ In `Papers/arxiv_2104_12082/Counterexamples.lean`:
 - **Title**: *Orderenergetic, hypoenergetic and equienergetic graphs resulting from some graph operations*
 - **Author(s)**: Jahfar T K, Chithra A V
 - **Copyright**: Copyright © 2021 Jahfar T K, Chithra A V (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.12082 (`arXiv:2104.12082`); arXiv math.CO (2021)
+- **Source**: https://arxiv.org/abs/2104.12082 (`arXiv:2104.12082v2`); arXiv math.CO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -88,17 +90,12 @@ All formalized definitions, theorems, propositions, lemmas, corollaries, example
 
 All sound compiled definitions, theorems, propositions, lemmas, corollaries, and examples in `order_and_hypo_modified.tex` are formalized. In addition:
 
-- Two statements in Section 3 (**Observation 1** and **Observation 2**, `order_and_hypo_modified.tex:402–403`, immediately following **Corollary 3.6**) are shown not to hold as stated via counterexamples in `Counterexamples.lean` (see `## Refuted Key Results` below and `## Formalization Notes`).
+- Two statements in Section 3 (**Observation 1** and **Observation 2**, `order_and_hypo_modified.tex:402–403`, immediately following **Corollary 3.6**) are shown not to hold as stated via counterexamples in `Counterexamples.lean` (see `## Formalization Notes`).
 - A boundary inequality discrepancy (`<` vs `≤`) in Section 4 **Remark 4.2** (`order_and_hypo_modified.tex:546–548`) is witnessed at $(m, p) = (1, 2)$ and $(9, 6)$ and repaired via sharp strict and non-strict formulations in `Hypoenergetic.lean` (see `## Formalization Notes`).
 
 Spectral classifications (`SimpleGraph.IsHypoenergetic`, `SimpleGraph.IsHyperenergetic`, `SimpleGraph.IsIntegral`), graph operations (`SimpleGraph.multiSplittingGraph`, `SimpleGraph.shadowGraph`), and matrix/energy lemmas (`SimpleGraph.adjMatrix_tensorProd`, `SimpleGraph.adjMatrix_shadowGraph`, `Matrix.charpolyEnergy`, `SimpleGraph.energy_eq_charpolyEnergy`, `Matrix.charpoly_kronecker_of_splits`) are imported directly from `PaperLib`. Because `PaperLib.Combinatorics.SpectralGraph.VertexEnergy` (imported for `multiSplittingGraph` and `shadowGraph`) imports `ProductMatrix` whereas `GeneralizedCospectral` imports `BridgeSpectrum` — and both upstream modules declare `SimpleGraph.adjMatrix_sum` — non-cospectrality in Section 5 is stated directly as inequality of real adjacency characteristic polynomials `(G.adjMatrix ℝ).charpoly ≠ (H.adjMatrix ℝ).charpoly`.
 
 Non-degeneracy hypotheses that are tacit in the source prose (such as nonempty vertex sets, $1 \le m$, $1 \le n$, $1 \le r, s$, and $G \neq \perp$ for non-cospectrality of graph operations) are stated explicitly in the Lean theorem signatures. The Conclusion paragraph (`order_and_hypo_modified.tex:989–990`) summarizes Sections 3–5 and introduces no new mathematical statements. The five compiled figures (`order1jpg.png`, `order2jpg.jpg`, `order3jpg.jpg`, `orderhypo1.jpg`, `orderhypo2.jpg`) were inspected and match the formalized superpath, join, shadow, and splitting graph definitions and examples.
-
-## Refuted Key Results
-
-- **Corollary 3.6, Observation 1 (order_and_hypo_modified.tex:402, arXiv:2104.12082)**: Asserts that $SP(m, 1, m - 1, 2, \dots, 2, m - 1, 1, m)$ achieves the minimum maximum degree among all orderenergetic graphs on $m^2 + m$ vertices. Refuted by the $6$-vertex graph $C_4 \sqcup K_2$ (`SimpleGraph.cycleGraph 4 ⊕g (⊤ : SimpleGraph (Fin 2))`), which is orderenergetic of order $6 = 2^2 + 2$ and $2$-regular whereas $\Delta(SP(2, 1, 1, 2)) = 3$, proved in `Papers.arxiv_2104_12082.not_symmSuperpathGraph_min_maxDegree_of_orderenergetic` with standing-hypothesis non-vacuity witness `Papers.arxiv_2104_12082.observation1_hypotheses_nonvacuous` (see `## Formalization Notes`). Downstream results not formalized (depend on refuted Observation 1): None.
-- **Corollary 3.6, Observation 2 (order_and_hypo_modified.tex:403, arXiv:2104.12082)**: Asserts that every orderenergetic graph is integral. Refuted by the $20$-vertex graph $(P_4 \times P_4) \sqcup \overline{K_4}$, which is orderenergetic with energy $(2\sqrt{5})^2 = 20$ yet has the non-integer adjacency eigenvalue $(3 + \sqrt{5}) / 2 \in (2, 3)$, proved in `Papers.arxiv_2104_12082.not_forall_orderenergetic_isIntegral` with standing-hypothesis non-vacuity witness `Papers.arxiv_2104_12082.observation2_hypotheses_nonvacuous` (see `## Formalization Notes`). Downstream results not formalized (depend on refuted Observation 2): None.
 
 ## Module Map
 

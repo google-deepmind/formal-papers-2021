@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 /-!
 # $q$-Analogs of Euler Series, Differential Limits, and Multi-Level $Gq$-Summability
 
-Formalization of Section 1 (Introduction) and Section 5 (`\label{sec:Rq}`, *About the summability
+Formalization of Section 1 (Introduction) and Section 5 (*About the summability
 of the powers of $q$-Euler series*) of Changgui Zhang, *On the positive powers of $q$-analogs of
 Euler series* (`arXiv:2107.03536v1`):
 
@@ -80,25 +80,25 @@ Euler series* (`arXiv:2107.03536v1`):
 ## Source correspondence
 
 * `main.tex` (`arXiv:2107.03536v1`):
-  - `\label{equation:Eqx}`: `firstQEulerSeries`, `not_isConvergent_firstQEulerSeries`,
+  - Eq. (1.1): `firstQEulerSeries`, `not_isConvergent_firstQEulerSeries`,
     `isQGqSummable_firstQEulerSeries_one`.
-  - `\label{equation:Euler}`: `X_mul_rescale_add_firstQEulerSeries`,
+  - Eq. (1.2): `X_mul_rescale_add_firstQEulerSeries`,
     `apply_eulerOp_firstQEulerSeries`.
-  - `\label{equation:E2}`: `apply_orderTwo_firstQEulerSeries_sq`.
-  - `\label{equation:Eulern}` (Section 5, Remark 5.1): `PSeq_one_eq`,
+  - Eq. (1.3): `apply_orderTwo_firstQEulerSeries_sq`.
+  - Eq. (5.1) (Section 5, Remark 5.1): `PSeq_one_eq`,
     `firstQEulerSeries_pow_eq_Eulern`.
   - Section 5 (`q = 1` specialization, `main.tex:419-422`): `one_add_X_mul_firstQEulerSeries_one`,
     `prod_sub_neg_one_pow_div_geom`.
-  - `\label{equation:serieEuler}`, `\label{equation:eqEuler2}`:
+  - Eq. (5.2), Eq. (5.4):
     `classicalEulerSeries`, `not_isConvergent_classicalEulerSeries`,
     `diffApply_classicalEulerSeries`, `diffApply_classicalEulerSeries_sq`.
-  - `\label{equation:Exq}`, `\label{equation:Eulerq}`:
+  - Eq. (5.5), Eq. (5.7):
     `qFactorialCoeff`, `secondQEulerSeries`, `apply_qEulerOp_secondQEulerSeries`, `qEulerAlpha`,
     `qEulerBeta`, `apply_secondQEulerSeries`.
-  - `\label{rem:qEuler2}`, `\label{equation:Euler2L}`:
+  - Remark 5.2, Eq. (5.11):
     `betaSeq_qEuler_two`, `apply_euler2L_secondQEulerSeries_sq`,
     `apply_qEuler2_secondQEulerSeries_sq`, `diffApply_classicalEulerSeries_sq_reduced`.
-  - `\label{thm:summability}`: `levelsUpTo`, `isQGqSummable_firstQEulerSeries_pow`,
+  - Theorem 5.1: `levelsUpTo`, `isQGqSummable_firstQEulerSeries_pow`,
     `isQGqSummable_secondQEulerSeries_pow`, `isQGqSummable_qEuler_powers`.
 
 ## Formalization Notes
@@ -107,7 +107,7 @@ In Section 5, Remark 5.1 (`main.tex:414`), the inline expansion of $P_k$ writes
 $P_k = 1 - x + \dots + q^{(k-1)(k-2)}(-x)^{k-1}$, omitting the factor $1/2$ in the triangular
 exponent $(k - 1)(k - 2)/2$ coming from `(-x \sigma_q)^j(1) = q^{j(j-1)/2}(-x)^j` in Section 2
 (`main.tex:121-123`). For $n = 3$ and any $q \in K^\times$ with $q \ne 1$, the left-hand side of
-`\eqref{equation:Eulern}` (which involves only $P_2 = 1 - x$) equals $-(1 - x + q x^2)$ rather than
+Eq. (5.1) (which involves only $P_2 = 1 - x$) equals $-(1 - x + q x^2)$ rather than
 $-(1 - x + q^2 x^2)$; see `firstQEulerSeries_cube_ne_unhalved_rhs`,
 `firstQEulerSeries_cube_unhalved_discrepancy_witness`, and the sharp identity
 `firstQEulerSeries_pow_eq_Eulern` using `PSeq q 1 k`. See `README.md#formalization-notes`.
@@ -315,6 +315,12 @@ theorem firstQEulerSeries_pow_eq_Eulern {K : Type*} [Field K] (q : Kˣ) {n : ℕ
 in the triangular exponent of $q$. -/
 noncomputable def unhalvedPSeqPoly {R : Type*} [CommRing R] (q : R) (k : ℕ) : R⸨X⸩ :=
   ∑ j ∈ range k, single (j : ℤ) ((-1 : R) ^ j * q ^ (j * (j - 1)))
+
+/-- Definitional unfolding of `unhalvedPSeqPoly`. -/
+theorem unhalvedPSeqPoly_def {R : Type*} [CommRing R] (q : R) (k : ℕ) :
+    unhalvedPSeqPoly q k =
+      ∑ j ∈ range k, single (j : ℤ) ((-1 : R) ^ j * q ^ (j * (j - 1))) := by
+  rfl
 
 /-- Counterexample to the unhalved inline exponent $q^{(k-1)(k-2)}$ at $n = 3$: for any field $K$
 and any unit $q \in K^\times$ with $q \ne 1$, the left-hand side of the $n = 3$ operator equation
@@ -647,6 +653,11 @@ section SecondQEuler
 /-- Coefficient $(-1)^n \prod_{j=1}^n \frac{1 - q^j}{1 - q}$ of $x^{n+1}$ in $\hat E(x; q)$. -/
 noncomputable def qFactorialCoeff {K : Type*} [Field K] (q : K) (n : ℕ) : K :=
   (-1 : K) ^ n * ∏ j ∈ range n, ((1 - q ^ (j + 1)) / (1 - q))
+
+/-- Definitional unfolding of `qFactorialCoeff`. -/
+theorem qFactorialCoeff_def {K : Type*} [Field K] (q : K) (n : ℕ) :
+    qFactorialCoeff q n = (-1 : K) ^ n * ∏ j ∈ range n, ((1 - q ^ (j + 1)) / (1 - q)) := by
+  rfl
 
 @[simp]
 theorem qFactorialCoeff_zero {K : Type*} [Field K] (q : K) : qFactorialCoeff q 0 = 1 := by

@@ -23,17 +23,17 @@ and Lin (`arXiv:2107.04918`):
    line `(ii)`, and either terminates at line `(iv)` with
    `dist(0 | conv(∂_C^{ε_{opt}} f(x^{k_0}))) ≤ ν_{opt}`, drives `f(x^k) ↓ -∞`, or maintains
    `0 < ν̄ := inf_k ν_k` and converges to a point `x̄` violating one of the three regularity
-   conditions in `(12)` (note: when `ε_0 > ε_{opt} > 0`, finitely many initial null steps can
+   conditions in `(11)` (note: when `ε_0 > ε_{opt} > 0`, finitely many initial null steps can
    reduce `ν_k` below `ν_{opt}` while `ε_k > ε_{opt}`, so `0 < ν̄` is the sharp lower bound).
 2. **Fixed sampling radius (`cor:convergence2`, `gs_convergence_fixed_radius_ae`)**: when
    `ν_{opt} = ν_0 = 0`, `ε_{opt} = ε_0 > 0`, `θ_ν = 0`, and `θ_ε = 1`, with probability 1
    every step is an Armijo step (`J = ℕ` unless finite termination occurs) and either finite
    termination occurs with `∇f(x^{k_0}) = 0` or `g^{k_0} = 0`, `f(x^k) ↓ -∞`,
-   `inf_{k ∈ J} ‖g^k‖ > 0` with `x^k → x̄` violating `(12)`, or `inf_{k ∈ J} ‖g^k‖ = 0` with every
+   `inf_{k ∈ J} ‖g^k‖ > 0` with `x^k → x̄` violating `(11)`, or `inf_{k ∈ J} ‖g^k‖ = 0` with every
    cluster point `x̄` satisfying `0 ∈ ⋂_{δ > 0} G_{ε_{opt} + δ}(x̄)`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 open scoped InnerProductSpace Pointwise ENNReal NNReal
@@ -73,7 +73,7 @@ private lemma gradient_mem_innerErealClarkeSubdiff_coe {f : H → ℝ} {y : H}
 
 private lemma term_step_mem_conv_epsClarkeSubdiff [MeasureSpace H]
     {f : H → ℝ} {D : Set H} (hH : SatisfiesHypothesisH f D) {P : GSParams H}
-    (r : GSRun f D P) {k₀ : ℕ} (hk₀_act : r.active k₀)
+    (r : GSRun f D P) {k₀ : ℕ} (hk₀_act : k₀ ∈ r.active)
     (hsamp_D : ∀ i, r.sample k₀ i ∈ D)
     (hterm : gradient f (r.x k₀) = 0 ∨ (‖r.g k₀‖ ≤ P.nuOpt ∧ r.eps k₀ ≤ P.epsOpt)) :
     Metric.infDist 0 (convexHull ℝ (epsClarkeSubdiff f P.epsOpt (r.x k₀))) ≤ P.nuOpt := by
@@ -157,15 +157,14 @@ theorem gs_convergence_pos_tol_ae [MeasureSpace H] [BorelSpace H]
     (hP_thetaNu : P.thetaNu ∈ Ioo (0 : ℝ) 1)
     {R : (ℕ → StepSample H P.m) → GSRun f D P} (hR : IsAdaptedGSRun R) :
     ∀ᵐ ω ∂(gsProductMeasure (H := H) P.m),
-      let r := R ω
-      (∀ k i, r.active k → r.sample k i ∈ D) ∧
-      ((∃ k₀ : ℕ, r.active k₀ ∧
-          Metric.infDist 0 (convexHull ℝ (epsClarkeSubdiff f P.epsOpt (r.x k₀))) ≤ P.nuOpt ∧
-          ¬ r.active (k₀ + 1)) ∨
-       ((∀ k, r.active k) ∧ Antitone (fun k ↦ f (r.x k)) ∧
-         Tendsto (fun k ↦ f (r.x k)) atTop atBot) ∨
-       ((∀ k, r.active k) ∧ (∃ nubar > 0, ∀ k, nubar ≤ r.nu k) ∧
-         ∃ xbar : H, Tendsto r.x atTop (𝓝 xbar) ∧
+      (∀ k i, k ∈ (R ω).active → (R ω).sample k i ∈ D) ∧
+      ((∃ k₀ : ℕ, k₀ ∈ (R ω).active ∧
+          Metric.infDist 0 (convexHull ℝ (epsClarkeSubdiff f P.epsOpt ((R ω).x k₀))) ≤ P.nuOpt ∧
+          k₀ + 1 ∉ (R ω).active) ∨
+       ((∀ k, k ∈ (R ω).active) ∧ Antitone (fun k ↦ f ((R ω).x k)) ∧
+         Tendsto (fun k ↦ f ((R ω).x k)) atTop atBot) ∨
+       ((∀ k, k ∈ (R ω).active) ∧ (∃ nubar > 0, ∀ k, nubar ≤ (R ω).nu k) ∧
+         ∃ xbar : H, Tendsto (R ω).x atTop (𝓝 xbar) ∧
            (VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar = ∅ ∨
             (0 : H) ∈ VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar ∨
             -projConvex
@@ -173,10 +172,9 @@ theorem gs_convergence_pos_tol_ae [MeasureSpace H] [BorelSpace H]
               interior (polarSet
                 (innerErealClarkeHorizonSubdiff (fun z ↦ (f z : EReal)) xbar))))) := by
   filter_upwards [ae_good_gs_sample_path hH hR] with ω hgood
-  dsimp only
   set r := R ω
   refine ⟨hgood.1, ?_⟩
-  by_cases hall_act : ∀ k : ℕ, r.active k
+  by_cases hall_act : ∀ k : ℕ, k ∈ r.active
   · right
     have hf_step (k : ℕ) :
         f (r.x (k + 1)) ≤ f (r.x k) - P.beta * r.t k * ‖r.g k‖ ∧
@@ -260,17 +258,17 @@ theorem gs_convergence_pos_tol_ae [MeasureSpace H] [BorelSpace H]
   · push Not at hall_act
     classical
     let k₁ : ℕ := Nat.find hall_act
-    have hk₁_not : ¬ r.active k₁ := Nat.find_spec hall_act
+    have hk₁_not : k₁ ∉ r.active := Nat.find_spec hall_act
     have hk₁_pos : 0 < k₁ := by
       by_contra h0
       have hk₁_eq : k₁ = 0 := by omega
       exact hk₁_not (hk₁_eq ▸ r.hactive0)
     let k₀ : ℕ := k₁ - 1
     have hk₀_succ : k₀ + 1 = k₁ := by omega
-    have hk₀_act : r.active k₀ := by
+    have hk₀_act : k₀ ∈ r.active := by
       by_contra hnot
       exact Nat.find_min hall_act (by omega) hnot
-    have hk₀_not_succ : ¬ r.active (k₀ + 1) := by rwa [hk₀_succ]
+    have hk₀_not_succ : k₀ + 1 ∉ r.active := by rwa [hk₀_succ]
     have hterm : gradient f (r.x k₀) = 0 ∨ (‖r.g k₀‖ ≤ P.nuOpt ∧ r.eps k₀ ≤ P.epsOpt) := by
       by_contra hnot; push Not at hnot
       exact hk₀_not_succ ((r.hactive_succ k₀).2 ⟨hk₀_act, fun i ↦ hgood.1 k₀ i hk₀_act, fun h ↦ by
@@ -286,7 +284,8 @@ lines 1722–1780): suppose `f : H → ℝ` satisfies `\mathcal{H}` and is absol
 segments, and let `R` be an adapted GS run with `ν_{opt} = ν_0 = 0`, `ε_{opt} = ε_0 > 0`,
 `θ_ν = 0`, and `θ_ε = 1`. Then with probability 1, the algorithm does not terminate in line `(ii)`
 and one of `(a)`, `(b)`, `(c)`, or `(d)` must occur (where in `(d)`, every cluster point `x̄`
-satisfies `0 ∈ ⋂_{δ > 0} G_{ε_{opt} + δ}(x̄)`). -/
+satisfies both `0 ∈ ⋂_{δ > 0} G_{ε_{opt} + δ}(x̄)` and violation of `(11)`, which implies
+`0 ∈ ∂_C f(x̄)` whenever `f` is locally Lipschitz). -/
 theorem gs_convergence_fixed_radius_ae [MeasureSpace H] [BorelSpace H]
     [(volume : Measure H).IsAddHaarMeasure]
     {f : H → ℝ} {D : Set H} (hH : SatisfiesHypothesisH f D)
@@ -296,32 +295,39 @@ theorem gs_convergence_fixed_radius_ae [MeasureSpace H] [BorelSpace H]
     (hP_thetaNu : P.thetaNu = 0) (hP_thetaEps : P.thetaEps = 1)
     {R : (ℕ → StepSample H P.m) → GSRun f D P} (hR : IsAdaptedGSRun R) :
     ∀ᵐ ω ∂(gsProductMeasure (H := H) P.m),
-      let r := R ω
-      (∀ k i, r.active k → r.sample k i ∈ D) ∧
-      ((∃ k₀ : ℕ, r.active k₀ ∧
-          (gradient f (r.x k₀) = 0 ∨ r.g k₀ = 0) ∧
-          (0 : H) ∈ convexHull ℝ (epsClarkeSubdiff f P.epsOpt (r.x k₀)) ∧
-          ¬ r.active (k₀ + 1)) ∨
-       ((∀ k, r.active k) ∧ Antitone (fun k ↦ f (r.x k)) ∧
-         Tendsto (fun k ↦ f (r.x k)) atTop atBot) ∨
-       ((∀ k, r.active k) ∧ (∀ k, r.x (k + 1) ≠ r.x k) ∧
-         (∃ nubar > 0, ∀ k, nubar ≤ ‖r.g k‖) ∧
-         ∃ xbar : H, Tendsto r.x atTop (𝓝 xbar) ∧
+      (∀ k i, k ∈ (R ω).active → (R ω).sample k i ∈ D) ∧
+      ((∃ k₀ : ℕ, k₀ ∈ (R ω).active ∧
+          (gradient f ((R ω).x k₀) = 0 ∨ (R ω).g k₀ = 0) ∧
+          (0 : H) ∈ convexHull ℝ (epsClarkeSubdiff f P.epsOpt ((R ω).x k₀)) ∧
+          k₀ + 1 ∉ (R ω).active) ∨
+       ((∀ k, k ∈ (R ω).active) ∧ Antitone (fun k ↦ f ((R ω).x k)) ∧
+         Tendsto (fun k ↦ f ((R ω).x k)) atTop atBot) ∨
+       ((∀ k, k ∈ (R ω).active) ∧ (∀ k, (R ω).x (k + 1) ≠ (R ω).x k) ∧
+         (∃ nubar > 0, ∀ k, nubar ≤ ‖(R ω).g k‖) ∧
+         ∃ xbar : H, Tendsto (R ω).x atTop (𝓝 xbar) ∧
            (VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar = ∅ ∨
             (0 : H) ∈ VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar ∨
             -projConvex
               (VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar) 0 ∉
               interior (polarSet
                 (innerErealClarkeHorizonSubdiff (fun z ↦ (f z : EReal)) xbar)))) ∨
-       ((∀ k, r.active k) ∧ (∀ k, r.x (k + 1) ≠ r.x k) ∧
-         (¬ ∃ nubar > 0, ∀ k, nubar ≤ ‖r.g k‖) ∧
-         ∀ xbar : H, MapClusterPt xbar atTop r.x →
-           (0 : H) ∈ ⋂ δ > 0, gradHull f D (P.epsOpt + δ) xbar)) := by
+       ((∀ k, k ∈ (R ω).active) ∧ (∀ k, (R ω).x (k + 1) ≠ (R ω).x k) ∧
+         (¬ ∃ nubar > 0, ∀ k, nubar ≤ ‖(R ω).g k‖) ∧
+         ∀ xbar : H, MapClusterPt xbar atTop (R ω).x →
+           (0 : H) ∈ ⋂ δ > 0, gradHull f D (P.epsOpt + δ) xbar ∧
+           (VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar = ∅ ∨
+            (0 : H) ∈ VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar ∨
+            -projConvex
+              (VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar) 0 ∉
+              interior (polarSet
+                (innerErealClarkeHorizonSubdiff (fun z ↦ (f z : EReal)) xbar))) ∧
+           (LocallyLipschitz f →
+             (0 : H) ∈ VariationalAnalysis.innerErealClarkeSubdiff
+               (fun z ↦ (f z : EReal)) xbar))) := by
   filter_upwards [ae_good_gs_sample_path hH hR] with ω hgood
-  dsimp only
   set r := R ω
   refine ⟨hgood.1, ?_⟩
-  by_cases hall_act : ∀ k : ℕ, r.active k
+  by_cases hall_act : ∀ k : ℕ, k ∈ r.active
   · right
     have hnu_zero : ∀ k, r.nu k = 0 := by
       intro k
@@ -399,37 +405,138 @@ theorem gs_convergence_fixed_radius_ae [MeasureSpace H] [BorelSpace H]
               have hb := Metric.mem_ball.1 (hK k hk_ge_K)
               rw [dist_eq_norm] at hb
               exact (min_le_left _ _).trans (hbnu₀_prop k hk_ge_N₀ hb.le).le)
-        rw [mem_iInter₂]
-        intro δ hδ
-        have hclose : IsClosed (gradHull f D (P.epsOpt + δ) xbar) :=
-          isClosed_gradHull f D (P.epsOpt + δ) xbar
-        refine hclose.mem_of_tendsto hg_sub ?_
-        filter_upwards [hx_sub.eventually (Metric.ball_mem_nhds xbar hδ)] with m hxm
-        rw [dist_eq_norm] at hxm
-        rw [r.hg_def (φ m) (hall_act (φ m))]
-        let S_m : Set H :=
-          insert (gradient f (r.x (φ m))) (range (fun i ↦ gradient f (r.sample (φ m) i)))
-        have hS_ne : S_m.Nonempty := ⟨gradient f (r.x (φ m)), mem_insert _ _⟩
-        have hS_cl : IsClosed (convexHull ℝ S_m) :=
-          (((Set.finite_range (fun i : Fin P.m ↦ gradient f (r.sample (φ m) i))).insert
-            (gradient f (r.x (φ m)))).isCompact_convexHull (𝕜 := ℝ)).isClosed
-        have hS_sub : convexHull ℝ S_m ⊆ gradHull f D (P.epsOpt + δ) xbar := by
-          refine convexHull_min ?_ (convex_gradHull f D (P.epsOpt + δ) xbar)
-          rintro _ (rfl | ⟨i, rfl⟩)
-          · have hb : r.x (φ m) ∈ Metric.ball xbar (P.epsOpt + δ) := by
-              rw [Metric.mem_ball, dist_eq_norm]; linarith
-            exact gradient_mem_gradHull f D hb (r.x_mem_D (φ m) (hall_act (φ m)))
-          · have hb_s := Metric.mem_closedBall.1 (r.hsample_ball (φ m) i (hall_act (φ m)))
-            rw [dist_eq_norm, heps_eq (φ m)] at hb_s
-            have hb : r.sample (φ m) i ∈ Metric.ball xbar (P.epsOpt + δ) := by
-              rw [Metric.mem_ball, dist_eq_norm]
-              calc ‖r.sample (φ m) i - xbar‖
-                    ≤ ‖r.sample (φ m) i - r.x (φ m)‖ + ‖r.x (φ m) - xbar‖ := by
-                      simpa [sub_add_sub_cancel] using
-                        norm_add_le (r.sample (φ m) i - r.x (φ m)) (r.x (φ m) - xbar)
-                _ < P.epsOpt + δ := add_lt_add_of_le_of_lt hb_s hxm
-            exact gradient_mem_gradHull f D hb (hgood.1 (φ m) i (hall_act (φ m)))
-        exact hS_sub (projConvex_mem hS_cl (convex_convexHull ℝ S_m) hS_ne.convexHull 0)
+        have hmem_inter : (0 : H) ∈ ⋂ δ > 0, gradHull f D (P.epsOpt + δ) xbar := by
+          rw [mem_iInter₂]
+          intro δ hδ
+          have hclose : IsClosed (gradHull f D (P.epsOpt + δ) xbar) :=
+            isClosed_gradHull f D (P.epsOpt + δ) xbar
+          refine hclose.mem_of_tendsto hg_sub ?_
+          filter_upwards [hx_sub.eventually (Metric.ball_mem_nhds xbar hδ)] with m hxm
+          rw [dist_eq_norm] at hxm
+          rw [r.hg_def (φ m) (hall_act (φ m))]
+          let S_m : Set H :=
+            insert (gradient f (r.x (φ m))) (range (fun i ↦ gradient f (r.sample (φ m) i)))
+          have hS_ne : S_m.Nonempty := ⟨gradient f (r.x (φ m)), mem_insert _ _⟩
+          have hS_cl : IsClosed (convexHull ℝ S_m) :=
+            (((Set.finite_range (fun i : Fin P.m ↦ gradient f (r.sample (φ m) i))).insert
+              (gradient f (r.x (φ m)))).isCompact_convexHull (𝕜 := ℝ)).isClosed
+          have hS_sub : convexHull ℝ S_m ⊆ gradHull f D (P.epsOpt + δ) xbar := by
+            refine convexHull_min ?_ (convex_gradHull f D (P.epsOpt + δ) xbar)
+            rintro _ (rfl | ⟨i, rfl⟩)
+            · have hb : r.x (φ m) ∈ Metric.ball xbar (P.epsOpt + δ) := by
+                rw [Metric.mem_ball, dist_eq_norm]; linarith
+              exact gradient_mem_gradHull f D hb (r.x_mem_D (φ m) (hall_act (φ m)))
+            · have hb_s := Metric.mem_closedBall.1 (r.hsample_ball (φ m) i (hall_act (φ m)))
+              rw [dist_eq_norm, heps_eq (φ m)] at hb_s
+              have hb : r.sample (φ m) i ∈ Metric.ball xbar (P.epsOpt + δ) := by
+                rw [Metric.mem_ball, dist_eq_norm]
+                calc ‖r.sample (φ m) i - xbar‖
+                      ≤ ‖r.sample (φ m) i - r.x (φ m)‖ + ‖r.x (φ m) - xbar‖ := by
+                        simpa [sub_add_sub_cancel] using
+                          norm_add_le (r.sample (φ m) i - r.x (φ m)) (r.x (φ m) - xbar)
+                  _ < P.epsOpt + δ := add_lt_add_of_le_of_lt hb_s hxm
+              exact gradient_mem_gradHull f D hb (hgood.1 (φ m) i (hall_act (φ m)))
+          exact hS_sub (projConvex_mem hS_cl (convex_convexHull ℝ S_m) hS_ne.convexHull 0)
+        have hfail_reg :
+            VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar = ∅ ∨
+            (0 : H) ∈ VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar ∨
+            -projConvex
+              (VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) xbar) 0 ∉
+              interior (polarSet
+                (innerErealClarkeHorizonSubdiff (fun z ↦ (f z : EReal)) xbar)) := by
+          by_contra hreg; push Not at hreg
+          obtain ⟨hne_c, hzero_not_c, hint_c⟩ := hreg
+          obtain ⟨η, hη, hstep_ins⟩ := exists_stepsize_lower_bound_insert hH hf_ac P.hm
+            P.hbeta P.hgamma hzero_not_c hne_c hint_c
+          obtain ⟨η₀, hη₀, hgrad_del⟩ := exists_gradHull_delta_of_radius hH hf_ac
+            hzero_not_c hne_c hint_c P.hbeta
+          let ε : ℝ := min (min η η₀) (P.epsOpt / 4)
+          have hε_pos : 0 < ε := lt_min (lt_min hη hη₀) (by positivity)
+          have hε_eta : ε ∈ Ioc 0 η := ⟨hε_pos, (min_le_left _ _).trans (min_le_left _ _)⟩
+          have hε_eta0 : ε ∈ Ioc 0 η₀ := ⟨hε_pos, (min_le_left _ _).trans (min_le_right _ _)⟩
+          obtain ⟨_, _, hzero_not_ε, _⟩ := hgrad_del ε hε_eta0
+          obtain ⟨δ, _, τ, hτ_mem, Vbar, hV_open, ⟨y₀, hy₀_V⟩, hy_xbarD, hstep_V⟩ :=
+            hstep_ins ε hε_eta
+          have hy₀_near : ∀ i, ‖y₀ i - xbar‖ < P.epsOpt / 4 := fun i ↦ by
+            have hb := Metric.mem_ball.1 (hy_xbarD y₀ hy₀_V i).1
+            rw [dist_eq_norm] at hb
+            exact hb.trans_le (min_le_right _ _)
+          have hfreq_visit := hgood.2 hP_epsOpt hP_eps0.ge hτ_mem.1 hV_open
+            ⟨y₀, hy₀_V, hy₀_near⟩ hall_act ⟨0, fun k _ ↦ (heps_eq k).ge⟩ hxbar
+          have hm_pos : 0 < P.m := Nat.lt_of_lt_of_le (Nat.succ_pos _) P.hm
+          have hGH_ne : (gradHull f D ε xbar).Nonempty :=
+            ⟨gradient f (y₀ ⟨0, hm_pos⟩), gradient_mem_gradHull f D
+              (hy_xbarD y₀ hy₀_V ⟨0, hm_pos⟩).1 (hy_xbarD y₀ hy₀_V ⟨0, hm_pos⟩).2⟩
+          have hGH_cl : IsClosed (gradHull f D ε xbar) := isClosed_gradHull f D ε xbar
+          have hinf_pos : 0 < Metric.infDist 0 (gradHull f D ε xbar) := by
+            rw [← dist_projConvex_eq_infDist hGH_cl (convex_gradHull f D ε xbar) hGH_ne 0, dist_pos]
+            intro h0_eq
+            apply hzero_not_ε
+            rw [h0_eq]
+            exact projConvex_mem hGH_cl (convex_gradHull f D ε xbar) hGH_ne 0
+          let c_dec : ℝ :=
+            P.beta * min 1 (P.gamma * ε / 3) * Metric.infDist 0 (gradHull f D ε xbar)
+          have hge_pos : 0 < P.gamma * ε / 3 := div_pos (mul_pos P.hgamma.1 hε_pos) (by norm_num)
+          have hc_pos : 0 < c_dec :=
+            mul_pos (mul_pos P.hbeta.1 (lt_min zero_lt_one hge_pos)) hinf_pos
+          have hdrop : ∀ n : ℕ, ∃ K : ℕ, f (r.x K) ≤ f (r.x 0) - (n : ℝ) * c_dec := by
+            intro n
+            induction n with
+            | zero => exact ⟨0, by simp⟩
+            | succ n ih =>
+              obtain ⟨K, hK⟩ := ih
+              obtain ⟨k, hk_ge, hxk_ball, hsk_V⟩ :=
+                ((eventually_ge_atTop K).and_frequently hfreq_visit).exists
+              have hxk_ballD : r.x k ∈ Metric.ball xbar τ ∩ D :=
+                ⟨hxk_ball, r.x_mem_D k (hall_act k)⟩
+              obtain ⟨j₀, hj₀_ge, hj₀_arm⟩ := hstep_V (r.x k) hxk_ballD (r.sample k) hsk_V
+              rw [← r.hg_def k (hall_act k)] at hj₀_arm
+              obtain ⟨_, _, ⟨j, htj, _, hj_min⟩, _, _, _, _⟩ :=
+                r.hstep_armijo k (hall_act (k + 1)) (harmijo_all k)
+              have hj_le : j ≤ j₀ := not_lt.1 fun hlt ↦ not_lt_of_ge (hj_min j₀ hlt) hj₀_arm
+              have ht_ge : min 1 (P.gamma * ε / 3) ≤ r.t k := by
+                refine hj₀_ge.trans ?_
+                rw [htj]
+                exact pow_le_pow_of_le_one P.hgamma.1.le P.hgamma.2.le hj_le
+              have hgk_mem : r.g k ∈ gradHull f D ε xbar := by
+                rw [r.hg_def k (hall_act k)]
+                let S_k : Set H :=
+                  insert (gradient f (r.x k)) (range (fun i ↦ gradient f (r.sample k i)))
+                have hS_ne : S_k.Nonempty := ⟨gradient f (r.x k), mem_insert _ _⟩
+                have hS_cl : IsClosed (convexHull ℝ S_k) :=
+                  (((Set.finite_range (fun i : Fin P.m ↦ gradient f (r.sample k i))).insert
+                    (gradient f (r.x k))).isCompact_convexHull (𝕜 := ℝ)).isClosed
+                have hS_sub : convexHull ℝ S_k ⊆ gradHull f D ε xbar := by
+                  refine convexHull_min ?_ (convex_gradHull f D ε xbar)
+                  rintro _ (rfl | ⟨i, rfl⟩)
+                  · have htau_lt : τ < ε := hτ_mem.2.trans (by linarith)
+                    exact gradient_mem_gradHull f D
+                      (Metric.ball_subset_ball htau_lt.le hxk_ball)
+                      (r.x_mem_D k (hall_act k))
+                  · exact gradient_mem_gradHull f D
+                      (hy_xbarD (r.sample k) hsk_V i).1 (hy_xbarD (r.sample k) hsk_V i).2
+                exact hS_sub (projConvex_mem hS_cl (convex_convexHull ℝ S_k) hS_ne.convexHull 0)
+              have hg_ge : Metric.infDist 0 (gradHull f D ε xbar) ≤ ‖r.g k‖ := by
+                simpa [dist_zero_left] using Metric.infDist_le_dist_of_mem (x := (0 : H)) hgk_mem
+              have hc_le : c_dec ≤ P.beta * r.t k * ‖r.g k‖ := by
+                dsimp [c_dec]
+                exact mul_le_mul (mul_le_mul_of_nonneg_left ht_ge P.hbeta.1.le)
+                  hg_ge hinf_pos.le (mul_nonneg P.hbeta.1.le (hf_step k).2.2)
+              have hstep_dec : f (r.x (k + 1)) ≤ f (r.x k) - c_dec := by
+                linarith [(hf_step k).1]
+              have hanti_k : f (r.x k) ≤ f (r.x K) := hf_anti hk_ge
+              refine ⟨k + 1, ?_⟩
+              push_cast
+              linarith
+          obtain ⟨fbar, hfbar⟩ := hbdd
+          obtain ⟨n, hn⟩ := exists_nat_gt ((f (r.x 0) - fbar) / c_dec)
+          obtain ⟨K, hK⟩ := hdrop n
+          have hle_bar : fbar ≤ f (r.x K) := hfbar (mem_range_self K)
+          have hmul : f (r.x 0) - fbar < (n : ℝ) * c_dec := (div_lt_iff₀ hc_pos).1 hn
+          linarith
+        exact ⟨hmem_inter, hfail_reg,
+          fun hf_lip ↦ LocallyLipschitz.zero_mem_innerErealClarkeSubdiff_of_not_reg
+            hH hf_lip hfail_reg⟩
     · left
       refine ⟨hall_act, hf_anti, tendsto_atBot.2 fun b ↦ ?_⟩
       obtain ⟨_, ⟨N, rfl⟩, hy_lt⟩ := not_bddBelow_iff.1 hbdd b
@@ -437,17 +544,17 @@ theorem gs_convergence_fixed_radius_ae [MeasureSpace H] [BorelSpace H]
   · push Not at hall_act
     classical
     let k₁ : ℕ := Nat.find hall_act
-    have hk₁_not : ¬ r.active k₁ := Nat.find_spec hall_act
+    have hk₁_not : k₁ ∉ r.active := Nat.find_spec hall_act
     have hk₁_pos : 0 < k₁ := by
       by_contra h0
       have hk₁_eq : k₁ = 0 := by omega
       exact hk₁_not (hk₁_eq ▸ r.hactive0)
     let k₀ : ℕ := k₁ - 1
     have hk₀_succ : k₀ + 1 = k₁ := by omega
-    have hk₀_act : r.active k₀ := by
+    have hk₀_act : k₀ ∈ r.active := by
       by_contra hnot
       exact Nat.find_min hall_act (by omega) hnot
-    have hk₀_not_succ : ¬ r.active (k₀ + 1) := by rwa [hk₀_succ]
+    have hk₀_not_succ : k₀ + 1 ∉ r.active := by rwa [hk₀_succ]
     have hterm : gradient f (r.x k₀) = 0 ∨ (‖r.g k₀‖ ≤ P.nuOpt ∧ r.eps k₀ ≤ P.epsOpt) := by
       by_contra hnot; push Not at hnot
       exact hk₀_not_succ ((r.hactive_succ k₀).2 ⟨hk₀_act, fun i ↦ hgood.1 k₀ i hk₀_act, fun h ↦ by

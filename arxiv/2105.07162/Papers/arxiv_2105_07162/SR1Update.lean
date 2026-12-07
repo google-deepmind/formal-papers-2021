@@ -33,7 +33,7 @@ import TauCeti.Analysis.Matrix.PosSemidef.Determinant
 Matrix-analytic foundations of the Symmetric Rank-1 ($\mathrm{SR1}$) quasi-Newton update from
 Sections 1.2 and 2 (together with Proposition 1 and the log-sum-exp telescoping inequality used in
 Sections 3 and 4) of Haishan Ye, Dachao Lin, Zhihua Zhang, and Xiangyu Chang, *Explicit Superlinear
-Convergence Rates of The SR1 Algorithm* (`arXiv:2105.07162v1`), in Lean with standard axioms,
+Convergence Rates of The SR1 Algorithm* (`arXiv:2105.07162v3`), in Lean with standard axioms,
 reusing `Matrix.ellipsoidNorm` (`PaperLib.Probability.Concentration.RidgeLeverage`) and
 `Optimization.sr1Update` (`PaperLib.Optimization.CubicRegularization.SR1`):
 
@@ -73,7 +73,7 @@ reusing `Matrix.ellipsoidNorm` (`PaperLib.Probability.Concentration.RidgeLeverag
 
 ## Source correspondence
 
-Read against `sr1.tex` (`arXiv:2105.07162v1`):
+Read against `sr1.tex` (`arXiv:2105.07162v3`):
 
 - Section 1.2 (``, ``, ``): `conditionNumber`,
   `matrixNorm` (via `Matrix.ellipsoidNorm`), `matrixInner`, `posDef_of_le`,
@@ -100,7 +100,7 @@ Read against `sr1.tex` (`arXiv:2105.07162v1`):
 
 ## Formalization notes
 
-- In the proof of Lemma 2 (``, `sr1.tex` lines 384–403 of `arXiv:2105.07162v1`),
+- In the proof of Lemma 2 (``, `sr1.tex` lines 384–403 of `arXiv:2105.07162v3`),
   the lemma statement holds as written, whereas the intermediate step bounding
   `(u^\top (G - A)^2 u) / (u^\top (G - A) u)` below via `(u^\top (G - A) u) / (u^\top u) \ge
   \lambda_{\min}(G - A)` (where `\lambda_{\min}(G - A)` is the smallest nonzero eigenvalue) fails

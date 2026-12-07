@@ -41,7 +41,7 @@ together with the `j = 0` (`ℱ_0 = ⊥`) base case and the unified sequential-i
   `condExp_coordRV_zero_mem_Icc`, `condExp_coordRV_mem_Icc_of_seq`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 

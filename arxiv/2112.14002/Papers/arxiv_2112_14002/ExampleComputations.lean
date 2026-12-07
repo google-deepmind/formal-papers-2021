@@ -6,7 +6,7 @@ Authors: The Formal Papers contributors
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Raymond Centner, "Optimal Polynomial
-   Approximants in $L^p$", arXiv:2112.14002v1, https://arxiv.org/abs/2112.14002. Original paper
+   Approximants in $L^p$", arXiv:2112.14002v3, https://arxiv.org/abs/2112.14002. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ import Mathlib.Basic.Real.Basic
 
 This module formalizes Part (i) and the general-$p$ structural theory of Example 6.4
 (`\label{ex6.6}`, `main.tex:914-968`) of Raymond Centner's paper *Optimal Polynomial
-Approximants in $L^p$* (`arXiv:2112.14002v1`) under standard Lean axioms (the $p = 4$ nonlinear
+Approximants in $L^p$* (`arXiv:2112.14002v3`) under standard Lean axioms (the $p = 4$ nonlinear
 cubic system and exact rational interval brackets for even $p \in \{4, 6, 8, 10, 20, 30\}$ are
 formalized in `Papers.«arxiv-2112.14002».ExampleComputationsEven`):
 

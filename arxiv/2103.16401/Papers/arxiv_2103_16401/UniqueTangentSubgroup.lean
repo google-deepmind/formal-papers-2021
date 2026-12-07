@@ -42,7 +42,7 @@ bounds (in particular for $\mu = \mathcal{H}^m \mathbin{\llcorner} E$).
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2103.16401v2`, Section 4 `\label{APPtan}`):
+* `main.tex` (`arXiv:2103.16401v4`, Section 4 `\label{APPtan}`):
   * Lines 464–472, `\label{M2}` and `[Mat05, Theorem 3.2]`:
     `ParabolicSpace.ae_tangentMeasures_eq_ray_homogeneous_of_hasUniqueTangentMeasure`,
     `ParabolicSpace.ae_hasUniqueTangentMeasure_iff_ae_isFlatMeasure_of_density_bounds`,

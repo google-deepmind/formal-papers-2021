@@ -1,11 +1,13 @@
 # Lean 4 Formalization of `arXiv:2104.03999`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *S-limit shadowing is generic for continuous Lebesgue measure-preserving circle maps*
 - **Author(s)**: JOZEF BOBOK, JERNEJ ČINČ, PIOTR OPROCHA, SERGE TROUBETZKOY
 - **Copyright**: Copyright © 2021 JOZEF BOBOK, JERNEJ ČINČ, PIOTR OPROCHA, SERGE TROUBETZKOY (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.03999 (`arXiv:2104.03999`); DOI: https://doi.org/10.1017/etds.2021.112; Ergodic Theory and Dynamical Systems (source TeX staged from `main.tex`; local `NOTICE` specifies no `vN` version suffix)
+- **Source**: https://arxiv.org/abs/2104.03999 (`arXiv:2104.03999v1`); DOI: https://doi.org/10.1017/etds.2021.112; Ergodic Theory and Dynamical Systems (source TeX staged from `main.tex`; local `NOTICE` specifies no `vN` version suffix)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

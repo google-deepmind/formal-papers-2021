@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2108.01524"
     source_category: "arxiv"
     arxiv: "2108.01524"
-    arxiv_version: "v2"
+    arxiv_version: "v3"
     submitted_date: "2021-08-03"
     updated_date: "2022-10-05"
     doi: "10.1016/j.jalgebra.2023.09.018"

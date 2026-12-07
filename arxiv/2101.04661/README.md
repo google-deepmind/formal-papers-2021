@@ -1,5 +1,7 @@
 # A New Method for Constructing Continuous Distributions on the Unit Interval (`arXiv:2101.04661v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the conditional convolution method on $(0, 1)$, its bivariate copula and
 known-distribution benchmarks, the eight exponential/gamma/Lindley unit-interval families, and the
 statistical theory of the one-parameter Lindley–Gamma conditional convolution ($\mathrm{LCG}$)

@@ -21,7 +21,7 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 # Isotropy Identities, Dissipation Rates, and Entropy Decay
 
 Formalization of Section 3 (lines 345–410) of Jiawei Li and Zhongmin Qian, *"The vortex dynamics in
-incompressible viscous turbulent flows"* (`arXiv:2101.00375v1`), proved under standard Lean
+incompressible viscous turbulent flows"* (`arXiv:2101.00375v2`), proved under standard Lean
 axioms (`propext`, `Classical.choice`, `Quot.sound`) on top of
 `Papers.arxiv_2101_00375.IsotropicEnsemble`.
 

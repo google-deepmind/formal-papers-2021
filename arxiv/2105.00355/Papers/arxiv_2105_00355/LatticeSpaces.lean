@@ -27,7 +27,7 @@ Scaled spatial lattice $h\mathbb{Z}^n \subset \mathbb{R}^n$, weighted Hilbert sp
 $\ell_2(h\mathbb{Z}^n; \mathbb{C} \otimes \mathcal{C}\ell_{n,n})$ with Clifford pairing
 $\langle \cdot, \cdot \rangle_h$, and discrete Schwartz class $\mathcal{S}(h\mathbb{Z}^n; E)$ with
 `SeminormFamily` topology and $\ell_2$ density from Sections 2.1, 2.2, and 5.2 of Nelson Faustino,
-*On fractional semidiscrete Dirac operators of Lévy-Leblond type* (`arXiv:2105.00355v1`), under
+*On fractional semidiscrete Dirac operators of Lévy-Leblond type* (`arXiv:2105.00355v2`), under
 standard Lean axioms.
 
 ## Main declarations

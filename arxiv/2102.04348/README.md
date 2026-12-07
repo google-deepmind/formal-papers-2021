@@ -1,5 +1,7 @@
 # `arxiv-2102.04348`: Semi-Streaming Algorithms for Submodular Matroid Intersection
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Standard Lean axioms, `sorry`-free Lean 4 (`v4.36.0`, `module` system) formalization of:
 
 > Paritosh Garg, Linus Jordan, and Ola Svensson,

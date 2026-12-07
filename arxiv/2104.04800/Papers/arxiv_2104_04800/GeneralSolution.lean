@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: C. Muriel, M. C. Nucci, "Generalized
    symmetries, first integrals, and exact solutions of chains of differential equations",
-   arXiv:2104.04800 (v1), https://arxiv.org/abs/2104.04800, DOI:
+   arXiv:2104.04800 (v2), https://arxiv.org/abs/2104.04800, DOI:
    https://doi.org/10.46298/ocnmp.7360. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -41,7 +41,7 @@ import TauCeti.Analysis.Calculus.ContDiffZPow
 
 Formalizes Section 4 (Eqs. (31)–(41) and Theorem 3) of
 C. Muriel and M. C. Nucci, *Generalized symmetries, first integrals, and exact solutions of chains
-of differential equations* (`arXiv:2104.04800v1`):
+of differential equations* (`arXiv:2104.04800v2`):
 
 - Linear system `\mathcal{N}_{n-1} v = (0, ..., (-1)^n P_0)^T` (Eq. (31)) and
   Cramer extractions (`polyS_mul_chainPoly_pred`, `unsignedPolyS_mul_chainPoly_pred`,

@@ -22,10 +22,10 @@ import TauCeti.LinearAlgebra.Matrix.PosSemidef
 # Five-Block Unitary Staircase Form for Linear dHDAE Systems
 
 Formalization under standard Lean axioms of the five-block unitary staircase reduction (Lemma
-2.1, `\eqref{stc1}`--`\eqref{stc2}`) for constant-coefficient linear dissipative
+1, equations (2.5)--(2.6)) for constant-coefficient linear dissipative
 Hamiltonian differential-algebraic systems from Candan Güdücü, Jörg Liesen, Volker Mehrmann, and
 Daniel B. Szyld, *On Non-Hermitian Positive (Semi)Definite Linear Algebraic Systems Arising from
-Dissipative Hamiltonian DAEs* (`arXiv:2111.05616v1`):
+Dissipative Hamiltonian DAEs* (`arXiv:2111.05616v3`):
 
 1. **Five-block staircase index and block constructors**: `StaircaseIdx`, `staircaseFinEquiv`,
    `staircaseVec`, `staircaseProj₁`--`staircaseProj₅`, `staircaseFlow`, `staircaseSkew`,
@@ -39,9 +39,8 @@ Dissipative Hamiltonian DAEs* (`arXiv:2111.05616v1`):
 
 ## Source correspondence
 
-- `GudLMS21_arxiv.tex`:
-  - Section `\label{sec:dHDAE}`, lines 218--256: Lemma 2.1 and five-block
-    staircase equations `\eqref{stc1}`--`\eqref{stc2}`.
+- `glms.tex`:
+  - Section 2, lines 203--238: Lemma 1 and five-block staircase equations (2.5)--(2.6).
 -/
 
 public section
@@ -557,7 +556,7 @@ theorem mulVec_dae_iff (x x' f : I → 𝕜) :
   simpa [mulVec_mulVec, ← Matrix.mul_assoc, st.V_mul_conjTranspose] using congr_arg (st.V *ᵥ ·) h
 
 /-- When `st.n₁ = 0` (hence `st.n₄ = 0`), the active flow block reduces strictly to the positive
-definite `(2, 2)` subblock `st.E₂₂` (`GudLMS21_arxiv.tex`, Lemma 2.1, line 254). -/
+definite `(2, 2)` subblock `st.E₂₂` (`glms.tex`, Lemma 1, line 236). -/
 theorem flowMatrix_mulVec_of_n₁_eq_zero (hn₁ : st.n₁ = 0)
     (x₁ : Fin st.n₁ → 𝕜) (x₂ : Fin st.n₂ → 𝕜) (x₃ : Fin st.n₃ → 𝕜)
     (x₄ : Fin st.n₄ → 𝕜) (x₅ : Fin st.n₅ → 𝕜) :

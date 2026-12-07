@@ -25,34 +25,33 @@ import Mathlib.NumberTheory.Harmonic.Bounds
 # Correlation and Complexity Bounds for the Fermat Quotient Threshold Sequence
 
 This module proves the Chen--Ostafe--Winterhof second-order correlation bound
-$C_2(\mathcal{E}, N) \le 20 p (\log p)^3$ (`\label{eq:bound_fermat}`) and the resulting linear
+$C_2(\mathcal{E}, N) \le 20 p (\log p)^3$ (Eq. (10)) and the resulting linear
 complexity, $K$-error linear complexity, and maximum-order complexity lower bounds for the Fermat
 quotient threshold sequence $\mathcal{E}$ in Section 3 of `arXiv:2107.11840v1`, proved under
 standard Lean axioms.
 
 ## Main declarations
 
-- `Papers.«arxiv-2107.11840».norm_sum_fermatThresholdSeq_pair_le`: the Chen--Ostafe--Winterhof
+- `Papers.arxiv_2107_11840.norm_sum_fermatThresholdSeq_pair_le`: the Chen--Ostafe--Winterhof
   bound $\bigl\|\sum_{n=0}^{U-1} (-1)^{e_{n + d_1} + e_{n + d_2}}\bigr\| \le 20 p (\log p)^3$.
-- `Papers.«arxiv-2107.11840».aperiodicCorrelation_fermatThresholdSeq_le`:
+- `Papers.arxiv_2107_11840.aperiodicCorrelation_fermatThresholdSeq_le`:
   $C_2(\mathcal{E}, N) \le 20 p (\log p)^3$ for $3 \le p$ and $N \le p^2$.
-- `Papers.«arxiv-2107.11840».nthLinearComplexity_fermatThresholdSeq_gt`,
-  `Papers.«arxiv-2107.11840».exists_const_nthLinearComplexity_fermatThresholdSeq_ge`,
-  `Papers.«arxiv-2107.11840».exists_prime_fermatThresholdSeq_rpow_lt`: concrete and asymptotic
+- `Papers.arxiv_2107_11840.nthLinearComplexity_fermatThresholdSeq_gt`,
+  `Papers.arxiv_2107_11840.exists_const_nthLinearComplexity_fermatThresholdSeq_ge`,
+  `Papers.arxiv_2107_11840.exists_prime_fermatThresholdSeq_rpow_lt`: concrete and asymptotic
   $N$th linear complexity lower bounds within a single period $N \le p^2$, together with regime
   non-vacuity for $0 < \varepsilon < 1$.
-- `Papers.«arxiv-2107.11840».nthMaxOrderComplexity_fermatThresholdSeq_gt_logb`,
-  `Papers.«arxiv-2107.11840».nthMaxOrderComplexity_fermatThresholdSeq_gt_log`: base-2 and natural
+- `Papers.arxiv_2107_11840.nthMaxOrderComplexity_fermatThresholdSeq_gt_logb`,
+  `Papers.arxiv_2107_11840.nthMaxOrderComplexity_fermatThresholdSeq_gt_log`: base-2 and natural
   logarithm lower bounds on $N$th maximum-order complexity.
-- `Papers.«arxiv-2107.11840».kErrorLinearComplexity_fermatThresholdSeq_gt`,
-  `Papers.«arxiv-2107.11840».exists_prime_kErrorLinearComplexity_fermatThresholdSeq`: lower bound
+- `Papers.arxiv_2107_11840.kErrorLinearComplexity_fermatThresholdSeq_gt`,
+  `Papers.arxiv_2107_11840.exists_prime_kErrorLinearComplexity_fermatThresholdSeq`: lower bound
   $\log N < L(S', N)$ allowing up to $N / 10$ entry switches for $200 p (\log p)^3 < N \le p^2$,
   with a perturbed non-vacuity witness.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2107.11840v1`, Section 3
-  `\label{sec:applications}`, `\label{eq:bound_fermat}`, `\label{tab:aperiodic-more}`):
+- `main.tex` (`arXiv:2107.11840v1`, Section 3, Eq. (10), Corollaries 7--8, Table 2):
   `aperiodicCorrelation_fermatThresholdSeq_le`,
   `nthLinearComplexity_fermatThresholdSeq_gt`,
   `exists_const_nthLinearComplexity_fermatThresholdSeq_ge`,

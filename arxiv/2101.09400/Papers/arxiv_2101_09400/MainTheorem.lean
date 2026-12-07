@@ -21,7 +21,7 @@ public import Papers.arxiv_2101_09400.OscillationTimeRegularity
 
 This module completes the formalization of Section 3 (`thm:main`, `main.tex` lines 310–346) and
 Section 4 concrete pendulum models of Jaime Arango, *Oscillation time and damping coefficients in
-a nonlinear pendulum* (`arXiv:2101.09400v1`):
+a nonlinear pendulum* (`arXiv:2101.09400v2`):
 
 * `exists_positive_min_oscillationTime`: main theorem (`thm:main`), establishing that for every
   softening restoring force `HasSofteningRestoringForce f a` and fixed sufficiently small initial

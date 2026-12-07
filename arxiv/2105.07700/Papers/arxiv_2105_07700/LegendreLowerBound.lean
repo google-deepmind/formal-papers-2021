@@ -13,25 +13,26 @@ module
 public import Papers.arxiv_2105_07700.BarycentricBallVolume
 public import Papers.arxiv_2105_07700.LegendreEstimate
 
-/-!
-# Lower Bound on $\|P\|_{B_n}$ (`\label{est_norm_P_via_chi_n}`) and Corollary 2
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
-Section 3 (eq. `\label{est_norm_P_via_chi_n}`) and Corollary 2 (`\label{corol_2}`) of Mikhail
+/-!
+# Lower Bound on $\|P\|_{B_n}$ (Eq. (11)) and Corollary 2
+
+Section 3 (Eq. (11)) and Corollary 2 of Mikhail
 Nevskii, *On Properties of a Regular Simplex Inscribed into a Ball* (`arXiv:2105.07700`):
 
-* `opNorm_interpProjector_ball_ge_legendreInv` (`\label{est_norm_P_via_chi_n}`):
+* `opNorm_interpProjector_ball_ge_legendreInv` (Section 3, Eq. (11)):
   $\|P\|_{B_n} \ge \chi_n^{-1}(K_n) > C \sqrt{n}$.
-* `corollary_2_ellipsoid_lower_bound` (Corollary 2, `\label{corol_2}`):
+* `corollary_2_ellipsoid_lower_bound` (Corollary 2):
   $\|P\|_E \ge \chi_n^{-1}(K_n) > C \sqrt{n}$ for every ellipsoid $E \subset \mathbb{R}^n$.
 
 ## Source correspondence
 
-* Section 3 (`\label{nev_s3}`, eq. `\label{est_norm_P_via_chi_n}`) and Corollary 2
-  (`\label{corol_2}`).
+* Section 3 (Eq. (11)) and Corollary 2.
 
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -40,9 +41,9 @@ open scoped ENNReal InnerProductSpace Matrix Nat Real
 
 namespace Papers.arxiv_2105_07700
 
--- ## Lower bound on $\|P\|_{B_n}$ (`\label{est_norm_P_via_chi_n}`) and Corollary 2
+-- ## Lower bound on $\|P\|_{B_n}$ (Eq. (11)) and Corollary 2
 
-/-- **Main lower bound in Section 3** (`\label{est_norm_P_via_chi_n}`): For any $n \ge 1$, any
+/-- **Main lower bound in Section 3** (Eq. (11)): For any $n \ge 1$, any
 nondegenerate $n$-simplex $S$ with vertices in $B_n$, and the corresponding interpolation projector
 $P : C(B_n) \to \Pi_1(\mathbb{R}^n)$,
 $$\|P\|_{B_n} \ge \chi_n^{-1}(K_n) > C \sqrt{n},$$
@@ -121,7 +122,7 @@ theorem opNorm_interpProjector_ball_ge_legendreInv {n : ℕ} (hn : 1 ≤ n)
       rw [heq_fn]
       exact (EuclideanSpace.orthonormal_single (𝕜 := ℝ) (ι := Fin n)).linearIndependent
     let s_coord : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n := ⟨pts_coord, hind_coord⟩
-    obtain ⟨G, ⟨hG_pts, _, _⟩, _⟩ := existsUnique_affineEquiv_simplex s_coord s
+    obtain ⟨G, hG_pts, _⟩ := (existsUnique_affineEquiv_simplex s_coord s).1
     have hG_map : s_coord.map G.toAffineMap G.injective = s := Affine.Simplex.ext hG_pts
     have hlag_G (j : Fin (n + 1)) (z : EuclideanSpace ℝ (Fin n)) :
         lagrangePoly s j (G z) = lagrangePoly s_coord j z := by
@@ -258,7 +259,7 @@ theorem opNorm_interpProjector_ball_ge_legendreInv {n : ℕ} (hn : 1 ≤ n)
         _ < volRatioK n := centralBinom_mul_nevskiiConst_lt_volRatioK hn
   exact ⟨hinv_le, hC_lt⟩
 
-/-- **Corollary 2** (`\label{corol_2}`): With the universal constant $C =
+/-- **Corollary 2**: With the universal constant $C =
 \frac{\pi^{1/3}}{\sqrt{12e}\cdot 3^{1/6}} > 0$ (`nevskiiConst`), for every ellipsoid
 $E \subset \mathbb{R}^n$ ($n \ge 1$) and every linear interpolation projector
 $P : C(E) \to \Pi_1(\mathbb{R}^n)$ with nodes at the vertices of a nondegenerate simplex

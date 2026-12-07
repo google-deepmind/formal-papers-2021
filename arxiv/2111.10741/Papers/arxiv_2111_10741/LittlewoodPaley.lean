@@ -31,11 +31,11 @@ field $K$, proved under standard Lean axioms.
 * `Papers.arxiv_2111_10741.canonicalDyadic_scaling`,
   `Papers.arxiv_2111_10741.hasSum_canonicalDyadic`,
   `Papers.arxiv_2111_10741.norm_pTypeDeriv_invFourierTest_canonicalDyadic_le`: properties of the
-  canonical dyadic partition (`Definition 2.4`).
+  canonical dyadic partition (`Definition 2.8`).
 * `Papers.arxiv_2111_10741.lpProjFn_represents_lpProjDist`,
   `Papers.arxiv_2111_10741.lpProjFn_ofLocallyIntegrable`,
   `Papers.arxiv_2111_10741.tendsto_partialSum_lpProjDist`: Littlewood--Paley representation and
-  convergence (`Proposition 2.6`).
+  convergence (`Proposition 2.10`).
 * `Papers.arxiv_2111_10741.eLpNorm_dilateFn`, `Papers.arxiv_2111_10741.eLpNorm_translateFn`,
   `Papers.arxiv_2111_10741.eLpNorm_count_finset_le_card_rpow`: unified `eLpNorm` scaling and
   finite-support $\ell^t$ bounds.
@@ -43,17 +43,17 @@ field $K$, proved under standard Lean axioms.
 ## Source correspondence
 
 * `main.tex` (`arXiv:2111.10741`):
-  - `Section 2.3` (`Remark 2.3`, lines 399--401): `pTypeDeriv_zero_eq_self`,
+  - `Section 2.3` (`Remark 2.6`, lines 399--401): `pTypeDeriv_zero_eq_self`,
     `pTypeIntegral_zero_eq_self`.
-  - `Section 2.4` (`Definition 2.4`, lines 429--443): `canonicalDyadic_scaling`,
+  - `Section 2.4` (`Definition 2.8`, lines 429--443): `canonicalDyadic_scaling`,
     `canonicalDyadic_tsupport_zero`, `canonicalDyadic_tsupport_succ`, `hasSum_canonicalDyadic`,
     `norm_pTypeDeriv_invFourierTest_canonicalDyadic_le`.
-  - `Section 2.4` (`Proposition 2.6`, lines 462--497): `lpProjFn_represents_lpProjDist`,
+  - `Section 2.4` (`Proposition 2.10`, lines 462--497): `lpProjFn_represents_lpProjDist`,
     `lpProjFn_ofLocallyIntegrable`, `tendsto_partialSum_lpProjDist`.
 
 ## Formalization Notes
 
-* In `Section 2.4` (`\label{def2}`, lines 420 and 442), the upper bound on
+* In `Section 2.4` (`Definition 2.8`, lines 420 and 442), the upper bound on
   $|(\widecheck{\phi}_j)^{\langle s \rangle}(x)|$ is printed with exponent $-j + js$ instead of
   $j + js$; `norm_pTypeDeriv_invFourierTest_canonicalDyadic_le` proves the sharp bound
   $q^{j + js}$.
@@ -66,7 +66,7 @@ open scoped ENNReal NNReal Pointwise
 
 namespace Papers.arxiv_2111_10741
 
-/-! ### Pointwise $p$-Type Calculus at $\alpha = 0$ (`Remark 2.3`) -/
+/-! ### Pointwise $p$-Type Calculus at $\alpha = 0$ (`Remark 2.6`) -/
 
 section PTypeZero
 
@@ -107,7 +107,7 @@ theorem hasPTypeDeriv_zero (fc : FundamentalChar K) {φ : K → ℂ} (hφ : φ �
       fc.isSmoothUnitary.1.comp (continuous_const.mul continuous_id)
     exact (hF_cont.mul hc).integrable_of_hasCompactSupport hF_supp.mul_right
 
-/-- `Remark 2.3`: $\phi^{\langle 0 \rangle}(x) = \phi(x)$ for every $\phi \in S(K)$ and
+/-- `Remark 2.6`: $\phi^{\langle 0 \rangle}(x) = \phi(x)$ for every $\phi \in S(K)$ and
 $x \in K$. -/
 theorem pTypeDeriv_zero_eq_self (fc : FundamentalChar K) {φ : K → ℂ}
     (hφ : φ ∈ TestSpace K) (x : K) :
@@ -125,7 +125,7 @@ theorem hasPTypeIntegral_zero (fc : FundamentalChar K) {φ : K → ℂ} (hφ : �
   rw [neg_zero]
   exact hasPTypeDeriv_zero fc hφ x
 
-/-- `Remark 2.3`: $\phi_{\langle 0 \rangle}(x) = \phi(x)$ for every $\phi \in S(K)$ and
+/-- `Remark 2.6`: $\phi_{\langle 0 \rangle}(x) = \phi(x)$ for every $\phi \in S(K)$ and
 $x \in K$. -/
 theorem pTypeIntegral_zero_eq_self (fc : FundamentalChar K) {φ : K → ℂ}
     (hφ : φ ∈ TestSpace K) (x : K) :
@@ -135,7 +135,7 @@ theorem pTypeIntegral_zero_eq_self (fc : FundamentalChar K) {φ : K → ℂ}
 
 end PTypeZero
 
-/-! ### Canonical Dyadic Partition Properties (`Definition 2.4`) -/
+/-! ### Canonical Dyadic Partition Properties (`Definition 2.8`) -/
 
 section CanonicalDyadicProperties
 
@@ -467,7 +467,7 @@ end CanonicalDyadicPType
 
 end CanonicalDyadicProperties
 
-/-! ### Littlewood--Paley Representation and Convergence (`Proposition 2.6`) -/
+/-! ### Littlewood--Paley Representation and Convergence (`Proposition 2.10`) -/
 
 section LittlewoodPaley
 
@@ -738,14 +738,14 @@ theorem lpProjFn_ofLocallyIntegrable (fc : FundamentalChar K) (j : ℕ) {f : K �
     (hf : LocallyIntegrable f (TauCeti.localAddHaar K)) (x : K) :
     lpProjFn fc j (ofLocallyIntegrable f hf) x =
       ∫ t, f t * invFourierTest fc (canonicalDyadic K j) (x - t) ∂(TauCeti.localAddHaar K) := by
-  rw [lpProjFn_def, ofLocallyIntegrable_apply]
+  rw [lpProjFn_def fc, ofLocallyIntegrable_apply]
   refine integral_congr_ae (Filter.Eventually.of_forall fun t ↦ ?_)
   dsimp only
   rw [translateTest_apply, coe_invFourierTestElem, coe_canonicalDyadicElem]
   have hneg : t - x = -(x - t) := by abel
-  rw [hneg, invFourierTest_canonicalDyadic_neg]
+  rw [hneg, invFourierTest_canonicalDyadic_neg fc]
 
-/-- `Proposition 2.6`: weak-$*$ convergence $u = \sum_{j=0}^\infty \Delta_j u$ in $S'(K)$, i.e.,
+/-- `Proposition 2.10`: weak-$*$ convergence $u = \sum_{j=0}^\infty \Delta_j u$ in $S'(K)$, i.e.,
 $\sum_{j=0}^n \langle \Delta_j u, \psi \rangle \to \langle u, \psi \rangle$ as $n \to \infty$
 for every $u \in S'(K)$ and $\psi \in S(K)$. -/
 theorem tendsto_partialSum_lpProjDist (fc : FundamentalChar K) (u : DistributionSpace K)

@@ -23,7 +23,7 @@ import Mathlib.Tactic.NormNum
 # Group-Inverse Idempotent Formulas and Sum–Difference Identities
 
 This module formalizes Section 4 of Nikola Sarajlija, *Algebraic properties of the group inverse*
-(`arXiv:2108.12312v1`, Definition 3.1 through Theorem 3.4) in arbitrary unital rings $\mathcal{R}$,
+(`arXiv:2108.12312v2`, Definition 3.1 through Theorem 3.4) in arbitrary unital rings $\mathcal{R}$,
 under standard Lean axioms. Given idempotents $p, q \in \mathcal{R}$ with $p - q$ group
 invertible, we introduce the auxiliary elements $f = p (p - q)^\#$, $g = (p - q)^\# p$, and
 $h = (p - q)^\# (p - q)$, establish their Peirce-block decompositions, idempotency, principal
@@ -101,20 +101,20 @@ repair for the characteristic-$2$ gap.
 
 ## Formalization Notes
 
-* In `arXiv:2108.12312v1` Section 4 (statements of Theorem 3.1, Corollary 3.1, Corollary 3.2, the
+* In `arXiv:2108.12312v2` Section 4 (statements of Theorem 3.1, Corollary 3.1, Corollary 3.2, the
   unnumbered theorem after Corollary 3.2, Theorem 3.3, and Theorem 3.4), the hypothesis $q_3 p = p$
   is a typographical misprint for $q_3 p = q_3$ (used in Section 3, the proof of Theorem 3.3, and
   Corollary 3.4). For actual Peirce blocks $q_3 = (1 - p) q p$, $q_3 p = p$ forces $p = 0$
   (`peirceBlock21_mul_eq_self_collapse`), whereas $q_3 p = q_3$ holds unconditionally
   (`peirceBlock21_mul`).
-* In `arXiv:2108.12312v1` Section 4, Theorem 3.1(ii) states
+* In `arXiv:2108.12312v2` Section 4, Theorem 3.1(ii) states
   $g^\circ = (p h)^\circ = p^\circ \oplus (p - q_1)^\circ$ in $\mathcal{R}$. Because $p - q_1 \in
   p \mathcal{R} p$, every $x \in p^\circ = (1 - p) \mathcal{R}$ satisfies $(p - q_1) x = 0$, so
   $p^\circ \le (p - q_1)^\circ$ and $p^\circ \sqcap (p - q_1)^\circ = p^\circ \neq \bot$ whenever
   $p \neq 1$ (`theorem3_1_ii_literal_not_disjoint`). The repaired direct-sum decomposition replaces
   $(p - q_1)^\circ$ on the right by the corner annihilator $p \mathcal{R} \sqcap (p - q_1)^\circ$
   (`theorem3_1_ii`).
-* In `arXiv:2108.12312v1` Section 4, Theorem 3.3(ii) asserts the equivalence
+* In `arXiv:2108.12312v2` Section 4, Theorem 3.3(ii) asserts the equivalence
   $(p + q)^\# = (p - q)^\# (p + q) (p - q)^\# = (2 g - h)(f + g - h) \iff p h = p$, using
   $2 x = 0 \implies x = 0$ in the forward direction. This equivalence fails in characteristic $2$,
   as shown by `counterexample_theorem3_3_ii` on $\mathbb{Z}/2\mathbb{Z}$ with $p = q = 1$;

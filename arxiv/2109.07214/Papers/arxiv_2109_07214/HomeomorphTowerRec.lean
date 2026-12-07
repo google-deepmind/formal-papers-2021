@@ -34,7 +34,7 @@ $\mathcal{H}_\xi(X)$ in Section 3 of `arXiv:2109.07214`.
 
 ## Source correspondence
 
-- Specification file: `main.tex` (`arXiv:2109.07214v1`), Section 3
+- Specification file: `main.tex` (`arXiv:2109.07214v2`), Section 3
   (Proof of Theorem 3.4, lines 336–359).
 
 ## Formalization Notes

@@ -1,6 +1,8 @@
-# Eigenvalue Bounds for Double Saddle-Point Systems (`arXiv:2110.13328v1`)
+# Eigenvalue Bounds for Double Saddle-Point Systems (`arXiv:2110.13328v2`)
 
-Lean 4 formalization of Susanne Bradley and Chen Greif, *Eigenvalue Bounds for Double Saddle-Point Systems* (`arXiv:2110.13328v1`, October 25, 2021; `bg22_tech_report.tex`; published version DOI: `10.1093/imanum/drac077`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Susanne Bradley and Chen Greif, *Eigenvalue Bounds for Double Saddle-Point Systems* (`arXiv:2110.13328v2`, October 25, 2021; `bg22_tech_report.tex`; published version DOI: `10.1093/imanum/drac077`).
 
 ## Scope
 
@@ -12,7 +14,7 @@ Lean 4 formalization of Susanne Bradley and Chen Greif, *Eigenvalue Bounds for D
 - **Title**: *Eigenvalue Bounds for Double Saddle-Point Systems*
 - **Author(s)**: Susanne Bradley, Chen Greif
 - **Copyright**: Copyright © 2021 Susanne Bradley, Chen Greif (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.13328v1 (`arXiv:2110.13328v1`, submitted October 25, 2021); arXiv math.NA; journal publication DOI: https://doi.org/10.1093/imanum/drac077
+- **Source**: https://arxiv.org/abs/2110.13328v2 (`arXiv:2110.13328v2`, submitted October 25, 2021); arXiv math.NA; journal publication DOI: https://doi.org/10.1093/imanum/drac077
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the accompanying [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -40,7 +42,7 @@ Lean 4 formalization of Susanne Bradley and Chen Greif, *Eigenvalue Bounds for D
 
 ## Formalization Notes
 
-This section records mathematical and typographical discrepancies observed while formalizing Susanne Bradley and Chen Greif, *Eigenvalue Bounds for Double Saddle-Point Systems* (`arXiv:2110.13328v1`, October 25, 2021; `bg22_tech_report.tex`), along with the verified Lean counterexamples and repaired formulations proved under standard Lean axioms in `Papers.arxiv_2110_13328`.
+This section records mathematical and typographical discrepancies observed while formalizing Susanne Bradley and Chen Greif, *Eigenvalue Bounds for Double Saddle-Point Systems* (`arXiv:2110.13328v2`, October 25, 2021; `bg22_tech_report.tex`), along with the verified Lean counterexamples and repaired formulations proved under standard Lean axioms in `Papers.arxiv_2110_13328`.
 
 ### 1. Statement and Proof Discrepancies with Verified Counterexamples
 

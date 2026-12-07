@@ -88,7 +88,7 @@ here so downstream shape and dynamical-systems modules never unfold the kernel d
 ## Source correspondence
 
 Formalizes the kernel foundations of Vladimir García-Morales, *A constructive theory of shape*
-(`shapetheory.tex`, `arXiv:2106.13709v1`):
+(`shapetheory.tex`, `arXiv:2106.13709v2`):
 
 * Section II (lines 108–116, Eqs. (1)–(2)): Kronecker delta convolution identities
   `kroneckerDelta`, `sum_kroneckerDelta_fin`, `sum_kroneckerDelta_smul`, and
@@ -107,7 +107,7 @@ Formalizes the kernel foundations of Vladimir García-Morales, *A constructive t
 
 ## Formalization notes
 
-* **Section V.C, line 615 (`arXiv:2106.13709v1`, Eq. (67))**:
+* **Section V.C, line 615 (`arXiv:2106.13709v2`, Eq. (67))**:
   The compiled source states the scaling relation $\mathcal{B}_{a\kappa}(x, y) =
   \mathcal{B}_\kappa(ax, ay)$. Because $\mathcal{B}_\kappa(x, y) = \frac{1}{2}[\tanh((x+y)/\kappa)
   - \tanh((x-y)/\kappa)]$ divides $x \pm y$ by $\kappa$, multiplying $\kappa$ by a nonzero factor

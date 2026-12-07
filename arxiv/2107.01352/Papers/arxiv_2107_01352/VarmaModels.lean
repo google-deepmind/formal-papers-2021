@@ -26,7 +26,7 @@ Formalization of the $\mathrm{VARMA}(r_1, r_2)$ temporal autocorrelation models 
 the analytical covariance / effective-sample-size constructions of Section VI of Z. Burda and
 A. Jarosz, *"Cleaning large-dimensional covariance matrices for correlated samples"*
 (`arXiv:2107.01352`, DOI `10.1103/PhysRevE.105.034136`), under standard Lean axioms:
-1. General $\mathrm{VARMA}(r_1, r_2)$ stochastic recurrence `IsVarmaProcess` (``).
+1. General $\mathrm{VARMA}(r_1, r_2)$ stochastic recurrence `IsVarmaProcess` (Eq. (55)).
 2. Stationary causal $\mathrm{VAR}(1)$ representation `var1CausalSeries`, almost-sure recurrence
    `isVarmaProcess_var1CausalSeries`, $L^2$ integrability, zero mean, and exact exponential-decay
    two-point covariance $\mathbb{E}[Y_{i,t} Y_{j,s}] = C_{ij} e^{-|t - s| / \tau}$.
@@ -62,7 +62,7 @@ A. Jarosz, *"Cleaning large-dimensional covariance matrices for correlated sampl
 ## Source correspondence
 
 Corresponds to `main.tex` (`arXiv:2107.01352`), lines 416–421
-(``) and Section VI lines 627–653.
+(Eq. (55)) and Section VI lines 627–653.
 
 ## Formalization Notes
 
@@ -80,7 +80,7 @@ namespace Papers.arxiv_2107_01352
 
 /-! ### 1. General $\mathrm{VARMA}(r_1, r_2)$ Recurrence and Causal Wold-Series Infrastructure -/
 
-/-- $\mathrm{VARMA}(r_1, r_2)$ linear recurrence relation (``) almost surely under
+/-- $\mathrm{VARMA}(r_1, r_2)$ linear recurrence relation (Eq. (55)) almost surely under
 $\mu$: $Y_{i, t} = \sum_{\beta = 1}^{r_1} b_\beta Y_{i, t - \beta} +
 \sum_{\alpha = 0}^{r_2} a_\alpha \varepsilon_{i, t - \alpha}$. -/
 def IsVarmaProcess {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) {N r₁ r₂ : ℕ}

@@ -30,7 +30,7 @@ This module formalizes the renormalized work functional, equilibrium consistency
 Clausius inequality, quasi-static optimality, and relaxation-path excess-work identity from
 Section 6 (`\label{sec5}`, lines 1341–1679) of Angèle Bouley and Claudio Landim, *Thermodynamics of
 nonequilibrium driven diffusive systems in weak contact with boundary reservoirs*
-(`arXiv:2112.01091v1`), all proved under standard Lean axioms:
+(`arXiv:2112.01091v2`), all proved under standard Lean axioms:
 
 1. **Housekeeping dissipation in stationary nonequilibrium states**
    (`workFunctional_stationary_const`, `stationary_bulk_dissipation_pos`,

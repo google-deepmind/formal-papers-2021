@@ -20,7 +20,7 @@ public import Mathlib.Analysis.InnerProductSpace.l2Space
 
 Foundational definitions and basic invariance properties from F. Akrami, P. G. Casazza,
 M. A. Hasankhani Fard, and A. Rahimi, *A note on phase (norm) retrievable Real Hilbert space
-(fusion) frames* (`main.tex`, `arXiv:2107.09606v1`), verified under
+(fusion) frames* (`main.tex`, `arXiv:2107.09606v2`), verified under
 standard Lean axioms on `Mathlib` and `InnerProductSpace.IsHilbertFrame` /
 `InnerProductSpace.IsRieszBasis` / `Matrix.IsFullSpark` carriers.
 
@@ -45,7 +45,7 @@ standard Lean axioms on `Mathlib` and `InnerProductSpace.IsHilbertFrame` /
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2107.09606v1`):
+From `main.tex` (`arXiv:2107.09606v2`):
 - Section 1 (``): ``, ``,
   ``, ``,
   ``, ``.

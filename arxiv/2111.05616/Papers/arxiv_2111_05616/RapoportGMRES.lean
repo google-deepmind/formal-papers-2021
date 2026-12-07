@@ -18,23 +18,23 @@ public import Papers.arxiv_2111_05616.FreundRuscheweyh
 import TauCeti.Analysis.Matrix.Eigenvalues.OperatorNorm
 
 /-!
-# Comparison with GMRES, Left-Preconditioned GMRES (`L-GMRES`), and Table 5.1 Four-Solver Witness
+# Comparison with GMRES, Left-Preconditioned GMRES (`L-GMRES`), and Table 1 Four-Solver Witness
 
-Formalizes Section 5.3 (lines 843--893) and Table 5.1 (`\label{tabsum}`, lines 895--912) of
+Formalizes Section 5.3 (lines 823--871) and Table 1 (lines 875--892) of
 Candan Güdücü, Jörg Liesen, Volker Mehrmann, and Daniel B. Szyld, *On Non-Hermitian Positive
 (Semi)Definite Linear Algebraic Systems Arising from Dissipative Hamiltonian DAEs*
-(`arXiv:2111.05616v1`), proved completely under standard Lean axioms:
+(`arXiv:2111.05616v3`), proved completely under standard Lean axioms:
 
 1. **Left-preconditioned GMRES (`lgmresIterate`)**:
    Well-posedness under nonsingularity of $H$ and $H + S$ without definiteness, Krylov
    search-space coincidence $\mathcal{K}_k(H^{-1} A, \hat{b}) = \mathcal{K}_k(K, \hat{b})$,
    Petrov--Galerkin orthogonality and uniqueness, unpreconditioned $H^{-2}$-residual norm identity
-   for Hermitian $H$, the full six-step optimality chain `\label{eq:lgmres_opt}`, and finite
+   for Hermitian $H$, the full six-step optimality chain (5.7), and finite
    termination in at most $|I|$ steps.
-2. **Convergence bounds `\eqref{eqn:L-GMRES-bd}` and GMRES comparison**:
+2. **Convergence bounds (5.8) and GMRES comparison**:
    Diagonalizable Bauer--Fike residual bound involving $\kappa_2(Y)$, explicit
    Freund--Ruscheweyh specialization on $1 + i[-\lambda, \lambda]$ (general nonsingular $H$ and
-   $H$-unitary diagonalization for $H > 0$), and Table 5.1 summary for unpreconditioned GMRES on
+   $H$-unitary diagonalization for $H > 0$), and Table 1 summary for unpreconditioned GMRES on
    $A = H + S$.
 3. **Joint four-solver dHDAE implicit-midpoint witness on `Fin 2`**:
    `exists_dhdae_four_solvers_witness_fin_two` jointly instantiating Widlund, Rapoport, L-GMRES,
@@ -54,14 +54,13 @@ Candan Güdücü, Jörg Liesen, Volker Mehrmann, and Daniel B. Szyld, *On Non-He
 
 ## Source correspondence
 
-- `GudLMS21_arxiv.tex`:
-  - Section 5.3, lines 843--893 (`\label{eq:lgmres_opt}`, and
-    unpreconditioned $H^{-2}$-residual identity).
-  - Table `\label{tabsum}`, lines 895--912 (summary of Widlund, Rapoport, L-GMRES, and GMRES).
+- `glms.tex`:
+  - Section 5.3, lines 823--871 (equation (5.7) and unpreconditioned $H^{-2}$-residual identity).
+  - Table 1, lines 875--892 (summary of Widlund, Rapoport, L-GMRES, and GMRES).
 
 ## Formalization Notes
 
-None for Section 5.3 (for the real-vs.-complex Widlund discrepancy in Table 5.1 line 904, see
+None for Section 5.3 (for the real-vs.-complex Widlund discrepancy in Table 1 line 884, see
 `WidlundSolver.lean` and `README.md#formalization-notes`).
 -/
 
@@ -148,7 +147,7 @@ private lemma diag_mem_spectrum_conj {Y : Matrix I I ℂ} (hY : IsUnit Y) (d : I
 
 end LocalHelpers
 
-/-! ### 1. Comparison with GMRES and L-GMRES (`\eqref{eq:lgmres_opt}`, `\eqref{eqn:L-GMRES-bd}`) -/
+/-! ### 1. Comparison with GMRES and L-GMRES (equations (5.7), (5.8)) -/
 
 section ComparisonWithGMRES
 variable {I 𝕜 : Type*} [Fintype I] [DecidableEq I] [RCLike 𝕜]
@@ -235,7 +234,7 @@ theorem lgmresIterate_mem_krylovSubspace {H S : Matrix I I 𝕜} (hH : IsUnit H)
   simpa using (H⁻¹ * (H + S)).gmresIterate_sub_mem_krylovSubspace
     (isUnit_inv_mul_add hH hHS) (precondRhs H b) 0 k
 
-/-- **Petrov--Galerkin orthogonality of L-GMRES** (Table 5.1):
+/-- **Petrov--Galerkin orthogonality of L-GMRES** (Table 1):
 $\hat{b} - H^{-1}(H + S) x_k^{LG} \perp H^{-1}(H + S)\mathcal{K}_k(K, \hat{b})$. -/
 theorem lgmresIterate_orthog {H S : Matrix I I 𝕜} (hH : IsUnit H) (hHS : IsUnit (H + S))
     (b : EuclideanSpace 𝕜 I) (k : ℕ) {w : EuclideanSpace 𝕜 I}
@@ -274,7 +273,7 @@ theorem norm_precondResidual_eq_energyNorm (H S : Matrix I I 𝕜) (b x : Euclid
     simp only [toEuclideanLin, toLpLin_mul_same, LinearMap.comp_apply]
   exact ⟨congr_arg norm h1, (Matrix.energyNorm_conjTranspose_mul_self rfl _).symm⟩
 
-/-- **Hermitian $H^{-2}$ unpreconditioned residual norm identity** (Table 5.1): when $H = H^*$,
+/-- **Hermitian $H^{-2}$ unpreconditioned residual norm identity** (Table 1): when $H = H^*$,
 $\|\hat{b} - H^{-1}(H + S) x\|_2 = \|b - (H + S) x\|_{H^{-2}}$. -/
 theorem norm_precondResidual_eq_inv_sq_energyNorm {H : Matrix I I 𝕜} (hHh : H.IsHermitian)
     (S : Matrix I I 𝕜) (b x : EuclideanSpace 𝕜 I) :
@@ -307,7 +306,7 @@ theorem isLeast_norm_sub_lgmresIterate {H S : Matrix I I 𝕜} (hH : IsUnit H)
   rw [hset, lgmresIterate_def]
   exact hleast
 
-/-- **Table 5.1 $H^{-2}$-residual minimization of L-GMRES**: when $H = H^*$ is nonsingular and
+/-- **Table 1 $H^{-2}$-residual minimization of L-GMRES**: when $H = H^*$ is nonsingular and
 $H + S$ is nonsingular, $x_k^{LG}$ minimizes $\|b - (H + S) z\|_{H^{-2}}$ over
 $z \in \mathcal{K}_k(K, \hat{b})$. -/
 theorem isLeast_inv_sq_energyNorm_lgmresIterate {H S : Matrix I I 𝕜} (hHh : H.IsHermitian)
@@ -326,7 +325,7 @@ theorem isLeast_inv_sq_energyNorm_lgmresIterate {H S : Matrix I I 𝕜} (hHh : H
   rw [hset, ← norm_precondResidual_eq_inv_sq_energyNorm hHh]
   exact hleast
 
-/-- **Complete L-GMRES optimality chain `\eqref{eq:lgmres_opt}`** (and Table 5.1 lines 906--907). -/
+/-- **Complete L-GMRES optimality chain (5.7)** (and Table 1, lines 886--887). -/
 theorem lgmresIterate_optimality_chain {H S : Matrix I I 𝕜} (hH : IsUnit H)
     (hHS : IsUnit (H + S)) (b : EuclideanSpace 𝕜 I) (k : ℕ) :
     let A := H + S
@@ -411,7 +410,7 @@ theorem lgmresIterate_eq_of_card_le {H S : Matrix I I 𝕜} (hH : IsUnit H) (hHS
     (toEuclideanLin_add_eq_iff_one_add_precondSkew hH S _ b).mpr (sub_eq_zero.mp hzero).symm
   exact (inv_toEuclideanLin_cancel hHS _).1.symm.trans (congr_arg (H + S)⁻¹.toEuclideanLin heq)
 
-/-- **Diagonalizable L-GMRES convergence bound `\eqref{eqn:L-GMRES-bd}`**: when
+/-- **Diagonalizable L-GMRES convergence bound (5.8)**: when
 $I + K = Y \mathrm{diag}(d) Y^{-1}$ with nonsingular $Y$, for every $p \in \mathcal{P}_k$ with
 $p(0) = 1$,
 $$\|\hat{b} - H^{-1}(H + S) x_k^{LG}\|_2 \le
@@ -429,7 +428,7 @@ theorem norm_sub_lgmresIterate_le_l2CondNumber [Nonempty I] {H S Y : Matrix I I 
   rw [map_zero, sub_zero, ← lgmresIterate_def] at hbd
   exact hbd
 
-/-- **Explicit Freund--Ruscheweyh specialization of `\eqref{eqn:L-GMRES-bd}`** for general
+/-- **Explicit Freund--Ruscheweyh specialization of (5.8)** for general
 nonsingular $H$ when $I + K = Y \mathrm{diag}(1 + i \omega_j) Y^{-1}$ with $|\omega_j| \le \lambda$:
 $$\|\hat{b} - H^{-1}(H + S) x_k^{LG}\|_2 \le
 2 \kappa_2(Y) \left(\frac{\lambda}{\sqrt{1 + \lambda^2} + 1}\right)^k \|\hat{b}\|_2.$$ -/
@@ -473,7 +472,7 @@ theorem norm_sub_lgmresIterate_posDef_le_freund_ruscheweyh [Nonempty I] {H S : M
     norm_sub_lgmresIterate_le_freund_ruscheweyh hH.isUnit
       (isUnit_add_of_posDef_of_eq_neg_conjTranspose hH hS) hY_unit h1K_diag hlam hω b k⟩
 
-/-- **Table 5.1 standard GMRES summary theorem** on $A = H + S$ ($H > 0$, $S = -S^*$): well-defined
+/-- **Table 1 standard GMRES summary theorem** on $A = H + S$ ($H > 0$, $S = -S^*$): well-defined
 by `isUnit_of_posDef_hermPart`, satisfying $x_k^G \in \mathcal{K}_k(A, b)$,
 $b - A x_k^G \perp A \mathcal{K}_k(A, b)$, and
 $\|b - A x_k^G\|_2 = \min_{z \in \mathcal{K}_k(A, b)} \|b - A z\|_2 =
@@ -512,18 +511,18 @@ theorem gmresIterate_add_table_summary {H S : Matrix I I 𝕜} (hH : H.PosDef) (
 
 end ComparisonWithGMRES
 
-/-! ### 2. Joint four-solver dHDAE implicit-midpoint witness on `Fin 2` (Table 5.1) -/
+/-! ### 2. Joint four-solver dHDAE implicit-midpoint witness on `Fin 2` (Table 1) -/
 
 section FourSolversWitness
 
-/-- **Joint four-solver `DHDAESystem` implicit-midpoint witness on `Fin 2`** (Table 5.1): there
+/-- **Joint four-solver `DHDAESystem` implicit-midpoint witness on `Fin 2`** (Table 1): there
 exist a linear dissipative Hamiltonian DAE system `sys : DHDAESystem (Fin 2) ℝ`, positive step size
 $\tau > 0$, right-hand side $b = \mathrm{midpointRhs}(\tau, x_{\mathrm{prev}}, f_{\mathrm{mid}})$,
 and spectral bound $\lambda > 0$ such that for $A_\tau = H_\tau + S_\tau$ with $H_\tau > 0$,
 $H_\tau \ne I_2$, and $S_\tau = -S_\tau^T \ne 0$:
 1. All four methods (`widlundIterate`, `rapoportIterate`, `lgmresIterate`, `gmresIterate`) start at
    $0 \ne x_* = A_\tau^{-1} b$,
-2. All four satisfy their Table 5.1 Petrov--Galerkin and minimization properties at every step $k$,
+2. All four satisfy their Table 1 Petrov--Galerkin and minimization properties at every step $k$,
 3. All four terminate at the exact implicit-midpoint state $x_*$ at step $k = 2$. -/
 theorem exists_dhdae_four_solvers_witness_fin_two :
     ∃ (sys : DHDAESystem (Fin 2) ℝ) (τ : ℝ) (x_prev f_mid : EuclideanSpace ℝ (Fin 2)) (lam : ℝ),

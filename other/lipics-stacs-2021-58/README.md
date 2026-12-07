@@ -1,5 +1,7 @@
 # Resolution with Symmetry Rule Applied to Linear Equations
 
+> This formalization is of the published version of the paper (DOI `10.4230/LIPIcs.STACS.2021.58`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Pascal Schweitzer and Constantin Seebach, *Resolution with Symmetry Rule Applied to Linear Equations* (LIPIcs STACS 2021, Vol. 187, Article No. 58, pp. 58:1–58:16, DOI: https://doi.org/10.4230/LIPIcs.STACS.2021.58).
 
 All original definitions, lemmas, theorems, and corollaries of the paper are formalized unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside `namespace Papers.lipics_stacs_2021_58`, building on `Mathlib` and `Cslib.Logic.PL` (`Literal`, `ClauseSet`, `CNF.Satisfiable`, `CNF.IsProof`). One minor omission of the weak-derivation superscript `w` in the statement of Theorem 24 is documented with a compiling counterexample and its sharp repaired form in [Formalization Notes](#formalization-notes); Corollary 25 and Theorem 1 hold literally as stated. Cited external background lower bounds (Theorem 13 by Torán, SAT 2013; Theorem 15 by Neuen and Schweitzer, STOC 2018) appear in the paper solely as motivation and are not used in any proof.

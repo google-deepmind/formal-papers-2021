@@ -72,7 +72,7 @@ unitary CW complex structure from `GrassmannianCW`:
 
 ## Source correspondence
 
-Source file: `main_v3.tex` (`arXiv:2107.09149v3`):
+Source file: `main_v3.tex` (`arXiv:2107.09149v1`):
 - Section 2.1 (pp. 5–6, lines 323–336, `\label{SS:Grassmannian}`, items (1)–(2)):
   `schubertVariety`, `schubertVariety_eq_schubertRankLocus`,
   `schubertCell_subset_schubertVariety_iff`, `poincarePoly_grassmannian`,

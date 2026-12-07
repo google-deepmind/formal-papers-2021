@@ -20,7 +20,7 @@ import Mathlib.Topology.Algebra.Ring.Real
 This module formalizes the locale-style topology foundations from Section 3 (*Elements of
 Topology*, *Sheaves of Rings*, and *Schemes*) of Anthony Bordg, Lawrence Paulson, and Wenda Li,
 *Simple Type Theory is not too Simple: Grothendieck's Schemes without Dependent Types*
-(`arXiv:2104.09366v2`).
+(`arXiv:2104.09366v3`).
 
 Rather than equipping an entire Lean type with a `TopologicalSpace` typeclass, a topological space
 is represented as a predicate `IsTopSpace S isOpen` on an explicit carrier set `S : Set α` together

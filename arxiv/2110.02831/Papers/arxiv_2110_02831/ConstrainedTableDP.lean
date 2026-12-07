@@ -15,7 +15,7 @@ public import Papers.arxiv_2110_02831.DPState
 /-!
 # Prefix Quadratic Solver and Verified Boundary-Height Dynamic Program for Tables 1–4
 
-Two verified prefix-enumeration engines supporting Sections 3.1–3.2 of `arXiv:2110.02831v1`:
+Two verified prefix-enumeration engines supporting Sections 3.1–3.2 of `arXiv:2110.02831v2`:
 
 1. **Prefix quadratic polynomial solver**: reduces bounded-degree checks of rational/algebraic
    solutions to `IsAnchoredMobiusRecurrence` in `ℤ⟦X⟧` (`mobius_table_values_of_clear_poly`,
@@ -26,7 +26,7 @@ Two verified prefix-enumeration engines supporting Sections 3.1–3.2 of `arXiv:
    any nonempty pattern `π` (`1 ≤ π.length`), proving exact equality with `dyckConstrainedSeries`,
    `motzkinConstrainedSeries`, `skewDyckConstrainedSeries`, and `skewMotzkinConstrainedSeries`.
 
-## Source correspondence (`arXiv:2110.02831v1`)
+## Source correspondence (`arXiv:2110.02831v2`)
 
 - Sections 3.1–3.2 (Table 1–4 prefix verifications, L449–458, L470–481, L584–594, L609–616):
   `mobius_table_values_of_clear_poly`, `dyck_table_values_of_amp_poly`,

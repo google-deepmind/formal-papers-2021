@@ -45,16 +45,16 @@ and 4 of Baiying Dong and Zhilin Li, *A simple third order compact finite elemen
 ## Source correspondence
 
 * `Third_order_1D_FEM_v1.tex` (`arXiv:2108.06627v1`):
-  * Section 1, `\label{1deq}` (lines 133–143): Sturm–Liouville BVP, ellipticity hypotheses,
+  * Section 1 (lines 133–143): Sturm–Liouville BVP, ellipticity hypotheses,
     Lax–Milgram existence and uniqueness, and `H²(x_l, x_r)` solution regularity.
-  * Section 2, `\label{weak}` (lines 157–171): homogeneous Dirichlet weak formulation on
+  * Section 2 (lines 157–171): homogeneous Dirichlet weak formulation on
     `H¹₀(x_l, x_r)`.
   * Section 4 (lines 254–277): solved second-derivative ODE identity for `H³(x_l, x_r)` solutions.
 
 ## Formalization notes
 
 * In Section 1 (line 142), the text writes `x = x_r` twice ("specified at `x = x_r` or `x = x_r`")
-  for the interval endpoints `x_l` and `x_r`; Section 2 (`\label{weak}`, line 170) specifies the
+  for the interval endpoints `x_l` and `x_r`; Section 2 (line 170) specifies the
   homogeneous two-point Dirichlet condition `u(x_l) = u(x_r) = 0` on `H¹₀(x_l, x_r)`.
 * In Section 1 (lines 140–142), bare `L^∞(x_l, x_r)` regularity of `β` suffices for Lax–Milgram
   well-posedness in `H¹₀(x_l, x_r)`, whereas global `H²(x_l, x_r)` regularity requires weak
@@ -577,7 +577,6 @@ theorem isSturmLiouvilleWeakSol_def (xl xr : ℝ) (β q f : ℝ → ℝ)
             ∫ x in Ioo xl xr, f x * W1p.value v x) := by
   rfl
 
-@[simp, grind =]
 theorem isSturmLiouvilleWeakSol_iff {xl xr : ℝ} {β q f : ℝ → ℝ}
     {u : W1p volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2} :
     IsSturmLiouvilleWeakSol xl xr β q f u ↔

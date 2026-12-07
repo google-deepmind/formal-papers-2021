@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Long Kong, Steven Kisseleff, Symeon Chatzinotas, Björn Ottersten, and Melike Erol-Kantarci,
 "Effective Rate of RIS-aided Networks with Location and Phase Estimation Uncertainty",
-arXiv:2112.08985 (v1), https://arxiv.org/abs/2112.08985. Original paper copyright (c) 2021 the
+arXiv:2112.08985 (v2), https://arxiv.org/abs/2112.08985. Original paper copyright (c) 2021 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
 mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -19,7 +19,7 @@ import TauCeti.Probability.Distributions.Gamma.Basic
 Exact monotonicity of the effective rate with respect to the number of RIS reflecting elements $L$
 (Section IV, Fig. 2, `ER_RIS_WCNC.tex` line 262) for Kong, Kisseleff, Chatzinotas, Ottersten, and
 Erol-Kantarci, *Effective Rate of RIS-aided Networks with Location and Phase Estimation
-Uncertainty* (`arXiv:2112.08985v1`).
+Uncertainty* (`arXiv:2112.08985v2`).
 
 ## Main declarations
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xuefeng Liu, Mitsuhiro T. Nakao, Shin'ichi
    Oishi, "Computer-assisted proof for the stationary solution existence of the Navier-Stokes
-   equation over 3D domains", arXiv:2101.03727, https://arxiv.org/abs/2101.03727, DOI:
+   equation over 3D domains", arXiv:2101.03727v2, https://arxiv.org/abs/2101.03727v2, DOI:
    https://doi.org/10.1016/j.cnsns.2021.106223. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -17,11 +17,11 @@ public import Papers.arxiv_2101_03727.SolenoidalNavierStokes
 /-!
 # Extended Prager–Synge Hypercircle Theorem and Stokes A Priori Error Estimates
 
-Formalization in Lean under standard Lean axioms of Section 3.1 (`\label{lemma:prager-synge}`,
+Formalization in Lean under standard Lean axioms of Section 3.1 (Lemma 5 and Theorem 6,
 lines 368–491) and the Stokes eigenvalue–Poincaré relation
 of Section 3.2 (lines 536–554) of Xuefeng Liu, Mitsuhiro T. Nakao, and Shin'ichi Oishi,
 *Computer-assisted proof for the stationary solution existence of the Navier--Stokes equation over
-3D domains* (`arXiv:2101.03727`).
+3D domains* (`arXiv:2101.03727v2`).
 
 ## Main declarations
 
@@ -35,7 +35,8 @@ of Section 3.2 (lines 536–554) of Xuefeng Liu, Mitsuhiro T. Nakao, and Shin'ic
 * **Extended Prager–Synge hypercircle theorem**:
   `Papers.arxiv_2101_03727.extended_prager_synge_inner_eq_zero`,
   `Papers.arxiv_2101_03727.extended_prager_synge_hypercircle`,
-  `Papers.arxiv_2101_03727.stokes_best_approx_le_prager_synge`.
+  `Papers.arxiv_2101_03727.stokes_best_approx_le_prager_synge`,
+  `Papers.arxiv_2101_03727.exists_nondegenerate_hdivMat3_witness`.
 * **A priori `H¹` and Aubin–Nitsche `L²` error estimates for Stokes FEM**:
   `Papers.arxiv_2101_03727.stokesAPrioriConst`,
   `Papers.arxiv_2101_03727.stokes_apriori_grad_error_le`,
@@ -48,12 +49,10 @@ of Section 3.2 (lines 536–554) of Xuefeng Liu, Mitsuhiro T. Nakao, and Shin'ic
 
 ## Source correspondence
 
-* `manuscript.tex` (`arXiv:2101.03727`):
-  * Section 3.1, Lemma 4 (`\label{lemma:prager-synge}`,
-    lines 391–418): `HDivMat3`, `extended_prager_synge_inner_eq_zero`,
+* `manuscript.tex` (`arXiv:2101.03727v2`):
+  * Section 3.1, Lemma 5 (lines 391–418): `HDivMat3`, `extended_prager_synge_inner_eq_zero`,
     `extended_prager_synge_hypercircle`, `stokes_best_approx_le_prager_synge`.
-  * Section 3.1, Theorem 5 (`\label{thm:a-priori-est-for-stokes}`,
-    lines 434–473) & viscosity scaling (`\label{eq:a_priori_est_epsilon}`, lines 476–490):
+  * Section 3.1, Theorem 6 (lines 434–473) & viscosity scaling (lines 476–490):
     `stokesAPrioriConst`, `stokes_apriori_grad_error_le`, `stokes_apriori_l2_error_le`,
     `stokes_viscosity_apriori_grad_error_le`, `stokes_viscosity_apriori_l2_error_le`.
   * Section 3.2 (lines 548–553): `stokesPoincareConstOfEig`,
@@ -326,7 +325,7 @@ private theorem sum_inner_value_w1pPartialDerivL_eq_zero_of_div_zero
 
 end HDivSpace
 
-/-! ### Section 2: Extended Prager–Synge Hypercircle Theorem (Lemma 4) -/
+/-! ### Section 2: Extended Prager–Synge Hypercircle Theorem (Lemma 5) -/
 
 section PragerSynge
 
@@ -392,7 +391,7 @@ theorem extended_prager_synge_inner_eq_zero (f : L2Vec3 Ω) (p : HDivMat3 Ω)
   rw [inner_sub_left, h1, h2, sub_neg_eq_add, ← inner_add_left, hsum_fp, inner_neg_left,
     horth_grad, neg_zero]
 
-/-- **Extended Prager–Synge Hypercircle Theorem (Lemma 4)**: given `f ∈ (L²(Ω))³`, let `u =
+/-- **Extended Prager–Synge Hypercircle Theorem (Lemma 5)**: given `f ∈ (L²(Ω))³`, let `u =
 Δ_s⁻¹ f ∈ V(Ω)`. If
 `p ∈ H(div; Ω)³` satisfies `div p + ∇φ + f = 0` for some `φ ∈ H¹(Ω)`, then for every `v ∈ V(Ω)`,
 `‖∇u - ∇v‖² + ‖∇u - p‖² = ‖p - ∇v‖²`. -/
@@ -431,9 +430,76 @@ theorem stokes_best_approx_le_prager_synge (Vh : Submodule ℝ (SolenoidalSpace 
     linarith [sq_nonneg ‖solenoidalGradLI u - p.field‖]
   exact hbest.trans ((sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hle_sq)
 
+/-- **Non-degenerate witness for `HDivMat3` and `extended_prager_synge_hypercircle`**: on any
+nonempty bounded open domain `Ω ⊆ ℝ³`, there exist a tensor flux `p : HDivMat3 Ω` with
+`p.field ≠ 0` and `p.div ≠ 0`, a forcing `f ≠ 0`, and `φ ∈ H¹(Ω)` satisfying
+`p.div + sobolevGradVec φ + f = 0` together with the Prager–Synge hypercircle identity. -/
+theorem exists_nondegenerate_hdivMat3_witness
+    (hneb : (Ω : Set (EuclideanSpace ℝ (Fin 3))).Nonempty) :
+    ∃ (p : HDivMat3 Ω) (f : L2Vec3 Ω) (φ : W1p volume Ω 2),
+      p.field ≠ 0 ∧ p.div ≠ 0 ∧ f ≠ 0 ∧ p.div + sobolevGradVec φ + f = 0 ∧
+        ∀ v : SolenoidalSpace Ω,
+          ‖solenoidalGradLI (stokesInvOp Ω f) - solenoidalGradLI v‖ ^ 2 +
+            ‖solenoidalGradLI (stokesInvOp Ω f) - p.field‖ ^ 2 =
+              ‖p.field - solenoidalGradLI v‖ ^ 2 := by
+  obtain ⟨v₀, hv₀⟩ := @exists_ne (SolenoidalSpace Ω) (nontrivial_solenoidalSpace hneb) 0
+  have hgrad_ne : solenoidalGradLI v₀ ≠ 0 :=
+    fun h ↦ hv₀ (solenoidalGradLI.injective (by simpa using h))
+  have hex : ∃ i₀ j₀ : Fin 3,
+      w1pPartialDerivL (Ω := Ω) j₀ (v₀.1.toSobolev i₀ : W1p volume Ω 2) ≠ 0 := by
+    by_contra hnone
+    simp only [not_exists, not_ne_iff] at hnone
+    apply hgrad_ne
+    refine PiLp.ext fun i ↦ PiLp.ext fun j ↦ ?_
+    simpa [solenoidalGradLI_apply] using hnone i j
+  rcases hex with ⟨i₀, j₀, hpd_ne⟩
+  set w : W1p volume Ω 2 := (v₀.1.toSobolev i₀ : W1p volume Ω 2)
+  have hw_mem : w ∈ w1p0Submodule volume Ω 2 := (v₀.1.toSobolev i₀).2
+  have hval_ne : W1p.value w ≠ 0 := by
+    intro hval0
+    have hw0 : w = 0 := W1p.ext_value (by simpa using hval0)
+    exact hpd_ne (by simp [w] at hw0; simp [w, hw0])
+  let p : HDivMat3 Ω :=
+    { field := WithLp.toLp 2 (fun _ : Fin 3 ↦
+        WithLp.toLp 2 (fun j : Fin 3 ↦ if j = j₀ then W1p.value w else 0))
+      div := WithLp.toLp 2 (fun _ : Fin 3 ↦ w1pPartialDerivL (Ω := Ω) j₀ w)
+      div_eq := fun i ψ ↦ by
+        change ⟪w1pPartialDerivL (Ω := Ω) j₀ w,
+            W1p.value (W1p.ofTestFunctionₗ volume Ω 2 ψ)⟫_ℝ =
+          -∑ j : Fin 3, ⟪if j = j₀ then W1p.value w else 0,
+            w1pPartialDerivL (Ω := Ω) j (W1p.ofTestFunctionₗ volume Ω 2 ψ)⟫_ℝ
+        have hite : ∀ j : Fin 3,
+            ⟪if j = j₀ then W1p.value w else 0,
+              w1pPartialDerivL (Ω := Ω) j (W1p.ofTestFunctionₗ volume Ω 2 ψ)⟫_ℝ =
+            if j = j₀ then
+              ⟪W1p.value w, w1pPartialDerivL (Ω := Ω) j₀ (W1p.ofTestFunctionₗ volume Ω 2 ψ)⟫_ℝ
+            else 0 := fun j ↦ by
+          by_cases hj : j = j₀
+          · subst hj; simp
+          · simp [hj]
+        simp_rw [hite, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
+          inner_value_w1pPartialDerivL_eq_neg j₀ hw_mem (W1p.ofTestFunctionₗ volume Ω 2 ψ),
+          neg_neg] }
+  have hp_field : p.field ≠ 0 := by
+    intro hf
+    have h0 := congrArg (fun M : L2Mat3 Ω ↦ M 0 j₀) hf
+    exact hval_ne (by simpa [p] using h0)
+  have hp_div : p.div ≠ 0 := by
+    intro hd
+    have h0 := congrArg (fun d : L2Vec3 Ω ↦ d 0) hd
+    exact hpd_ne (by simpa [p] using h0)
+  refine ⟨p, -p.div, 0, hp_field, hp_div, neg_ne_zero.mpr hp_div, ?_, ?_⟩
+  · have hg0 : sobolevGradVec (Ω := Ω) 0 = 0 := by
+      ext j; simp [sobolevGradVec_apply]
+    simp [hg0]
+  · intro v
+    exact extended_prager_synge_hypercircle (-p.div) p 0 (by
+      have hg0 : sobolevGradVec (Ω := Ω) 0 = 0 := by ext j; simp [sobolevGradVec_apply]
+      simp [hg0]) v
+
 end PragerSynge
 
-/-! ### Section 3: Stokes A Priori Error Estimates (Theorem 5 & Viscosity Rescaling) -/
+/-! ### Section 3: Stokes A Priori Error Estimates (Theorem 6 & Viscosity Rescaling) -/
 
 section StokesAPriori
 
@@ -453,7 +519,7 @@ local instance instSPSEstSolenoidalNormedSpace :
     NormedSpace ℝ (SolenoidalSpace Ω) := InnerProductSpace.toNormedSpace
 
 /-- Combined a priori Stokes error constant `C_h = √(κ_h² + C_{0,h}²)`
-(`\label{thm:a-priori-est-for-stokes}`, line 445). -/
+(Theorem 6, line 445). -/
 def stokesAPrioriConst (κh C0h : ℝ) : ℝ :=
   Real.sqrt (κh ^ 2 + C0h ^ 2)
 
@@ -467,8 +533,8 @@ theorem stokesAPrioriConst_nonneg (κh C0h : ℝ) :
     0 ≤ stokesAPrioriConst κh C0h :=
   Real.sqrt_nonneg _
 
-/-- **Stokes `H¹`-seminorm a priori error bound (Theorem 5, second inequality of
-`\label{eq:c_h}`)**: if `π_h` is an `L²`-orthogonal projection on `(L²(Ω))³` satisfying
+/-- **Stokes `H¹`-seminorm a priori error bound (Theorem 6, second inequality,
+line 440)**: if `π_h` is an `L²`-orthogonal projection on `(L²(Ω))³` satisfying
 `‖v - π_h v‖_{L²} ≤ C_{0,h} ‖v‖_{V}` for all `v ∈ V(Ω)` and
 `‖(I - P_h)(Δ_s⁻¹(π_h g))‖_{V} ≤ κ_h ‖π_h g‖_{L²}` for all `g ∈ (L²(Ω))³`, then for every
 `f ∈ (L²(Ω))³`, `‖(I - P_h)(Δ_s⁻¹ f)‖_{V} ≤ √(κ_h² + C_{0,h}²) ‖f‖_{L²}`. -/
@@ -490,7 +556,7 @@ theorem stokes_apriori_grad_error_le (Vh : Submodule ℝ (SolenoidalSpace Ω))
   set fh := πh f
   set ubar := stokesInvOp Ω fh
   set Ph : SolenoidalSpace Ω →L[ℝ] Vh := Vh.orthogonalProjectionOnto
-  -- Step 1: `‖u - ubar‖_V ≤ C_{0,h} ‖f - π_h f‖_{L²}` (eq. 19, line 464)
+  -- Step 1: `‖u - ubar‖_V ≤ C_{0,h} ‖f - π_h f‖_{L²}` (eq. 16, line 464)
   have hu_ubar : ‖u - ubar‖ ≤ C0h * ‖f - fh‖ := by
     have hinner : ⟪u - ubar, u - ubar⟫_ℝ =
         ⟪f - fh, solenoidalToL2CLM (u - ubar) - πh (solenoidalToL2CLM (u - ubar))⟫_ℝ := by
@@ -513,7 +579,7 @@ theorem stokes_apriori_grad_error_le (Vh : Submodule ℝ (SolenoidalSpace Ω))
               mul_le_mul_of_nonneg_left (hπ_err (u - ubar)) (norm_nonneg _)
           _ = (C0h * ‖f - fh‖) * ‖u - ubar‖ := by ring
       exact le_of_mul_le_mul_right (by simpa [sq, mul_assoc] using hsq) hd_pos
-  -- Step 2: Best approximation & triangle inequality (eq. 20, line 469)
+  -- Step 2: Best approximation & triangle inequality (eq. 17, line 469)
   have hbest : ‖u - (Ph u : SolenoidalSpace Ω)‖ ≤ ‖u - (Ph ubar : SolenoidalSpace Ω)‖ :=
     norm_sub_orthogonalProjectionOnto_le Vh u (Ph ubar)
   have htri : ‖u - (Ph u : SolenoidalSpace Ω)‖ ≤ κh * ‖fh‖ + C0h * ‖f - fh‖ := by
@@ -539,7 +605,7 @@ theorem stokes_apriori_grad_error_le (Vh : Submodule ℝ (SolenoidalSpace Ω))
     mul_nonneg (stokesAPrioriConst_nonneg κh C0h) (norm_nonneg f)
   exact htri.trans ((sq_le_sq₀ (by positivity) hrhs_nonneg).mp hcs)
 
-/-- **Aubin–Nitsche `L²` a priori error bound (Theorem 5, first inequality of `\label{eq:c_h}`)**:
+/-- **Aubin–Nitsche `L²` a priori error bound (Theorem 6, first inequality, line 440)**:
 under the hypotheses of `stokes_apriori_grad_error_le`, for every `f ∈ (L²(Ω))³`,
 `‖u - P_h u‖_{L²(Ω)} ≤ C_h ‖u - P_h u‖_{V}` where `u = Δ_s⁻¹ f` and `C_h = √(κ_h² + C_{0,h}²)`. -/
 theorem stokes_apriori_l2_error_le (Vh : Submodule ℝ (SolenoidalSpace Ω))
@@ -583,7 +649,7 @@ theorem stokes_apriori_l2_error_le (Vh : Submodule ℝ (SolenoidalSpace Ω))
         _ = (stokesAPrioriConst κh C0h * ‖err‖) * ‖eL2‖ := by ring
     exact le_of_mul_le_mul_right (by simpa [sq, mul_assoc] using hmul) he_pos
 
-/-- **Viscosity-scaled `H¹` projection error bound (`\label{eq:a_priori_est_epsilon}`, line 483)**:
+/-- **Viscosity-scaled `H¹` projection error bound (Section 3.1, line 483)**:
 for `ε > 0` and `𝒜 = stokesLinearEquiv hε`,
 `‖(I - P_h)(𝒜⁻¹ f)‖_{V} ≤ (C_h / ε) ‖f‖_{L²(Ω)}`. -/
 theorem stokes_viscosity_apriori_grad_error_le (Vh : Submodule ℝ (SolenoidalSpace Ω))

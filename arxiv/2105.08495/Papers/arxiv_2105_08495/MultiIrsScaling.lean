@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecificLimits.Basic
 
 This module formalizes Section IV.C, Footnote 6, and the Section V deployment comparisons of Zhenyu
 Kang, Changsheng You, and Rui Zhang, *IRS-Aided Wireless Relaying: Optimal Deployment and Capacity
-Scaling*, `arXiv:2105.08495v1` (`you_WCL.tex`).
+Scaling*, `arXiv:2105.08495v2` (`you_WCL.tex`).
 
 ## Main declarations
 
@@ -58,7 +58,7 @@ Scaling*, `arXiv:2105.08495v1` (`you_WCL.tex`).
 ## Source correspondence
 
 Formalizes Proposition 3 (eqs. `(25)`–`(29)`), Footnote 6 (`ρ ∈ {0, 1 / 2}`), and the Section V
-comparison of `arXiv:2105.08495v1`.
+comparison of `arXiv:2105.08495v2`.
 -/
 
 @[expose] public section
@@ -208,7 +208,7 @@ private lemma tendsto_multiIrs_cap_div_log2_gen (g : RelayGeometry) (p : Channel
       (Real.logb 2 (d * M : ℕ) / Real.logb 2 M) = _
   rw [div_div_div_cancel_right₀ hlogne]
 
-/-- **Proposition 3** of `arXiv:2105.08495v1` (eq. `(25)`): for any element split fraction
+/-- **Proposition 3** of `arXiv:2105.08495v2` (eq. `(25)`): for any element split fraction
 `ρ ∈ (0, 1 / 2)` and any element count sequences with `M₁ M = M₃ M`, `M₁ M / M → ρ`, and
 `M₂ M / M → 1 - 2 * ρ`, the normalized multi-IRS capacity `C^(M) / log₂ M` converges to `2`. -/
 theorem proposition4_multiIrs_scaling (g : RelayGeometry) (p : ChannelParams)

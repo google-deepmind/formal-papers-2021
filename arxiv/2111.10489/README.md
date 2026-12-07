@@ -1,5 +1,7 @@
 # Modeling Design and Control Problems Involving Neural Network Surrogates (`arXiv:2111.10489v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical optimization formulations, structural properties, and stationarity theory in Dominic Yang, Prasanna Balaprakash, and Sven Leyffer, *Modeling Design and Control Problems Involving Neural Network Surrogates* (`arXiv:2111.10489v1`), carried out inside `namespace Papers.arxiv_2111_10489` and verified under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes

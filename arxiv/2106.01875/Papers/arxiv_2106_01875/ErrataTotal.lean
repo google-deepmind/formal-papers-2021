@@ -23,7 +23,7 @@ import Papers.arxiv_2106_01875.SelfAveraging
 This module formalizes compiling disproofs of the literal printed limits in Theorem 2
 (``) and Eq. `\eqref{eq:JG}` under standard Lean axioms, together with
 joint intended-domain non-vacuity witnesses for Theorems 1–3 and Lemmas 4–5 of
-`arXiv:2106.01875v2` (*Cliques in geometric inhomogeneous random graphs*, R. Michielan,
+`arXiv:2106.01875v3` (*Cliques in geometric inhomogeneous random graphs*, R. Michielan,
 C. Stegehuis):
 
 1. **Discrepancy 4a — Omitted Pareto density normalization in Theorem 2(i)**:
@@ -52,7 +52,7 @@ C. Stegehuis):
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2106.01875v2`):
+`main.tex` (`arXiv:2106.01875v3`):
 - ``(i), ``:
   `disproof_thm_totalcliques_ng_unnormalized`,
   `disproof_thm_totalcliques_ng_unnormalized_example`.

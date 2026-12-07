@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph Klobusicky, "Markov models of
-   coarsening in two-dimensional foams with edge rupture", arXiv:2101.00966 (v1),
+   coarsening in two-dimensional foams with edge rupture", arXiv:2101.00966 (v2),
    https://arxiv.org/abs/2101.00966, DOI: https://doi.org/10.1007/s00332-021-09696-3. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -18,9 +18,9 @@ import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
 
 /-!
-# Combinatorial Foams, Facial Left Loops, and Rupturability (`arXiv:2101.00966v1`, §2.1–2.2)
+# Combinatorial Foams, Facial Left Loops, and Rupturability (`arXiv:2101.00966v2`, §2.1–2.2)
 
-Formalizes Definitions 2–6 and Lemma 1 of `arXiv:2101.00966v1`:
+Formalizes Definitions 2–6 and Lemma 1 of `arXiv:2101.00966v2`:
 
 1. **Left turns, left paths, and left loops (Definition 2)**: `IsLeftTurn`, `IsLeftPath`,
    `IsLeftLoop`, and the bijection between facial orbits of `M.facePerm` (`FaceId`) and cyclic
@@ -110,7 +110,7 @@ theorem isLeftPath_def (M : PlanarMap G) (σ : List V) :
         IsLeftTurn M (σ[i]'(by omega)) (σ[i + 1]'(by omega)) (σ[i + 2]'hi)) :=
   Iff.rfl
 
-/-- A **left loop** `(v₁, ..., vₙ, vₙ₊₁)` in `(G, M)` (`arXiv:2101.00966v1`, Definition 2):
+/-- A **left loop** `(v₁, ..., vₙ, vₙ₊₁)` in `(G, M)` (`arXiv:2101.00966v2`, Definition 2):
 a left path with (i) `v₁ = vₙ₊₁`, (ii) distinct cyclic left turns, and (iii) `(vₙ, v₁, v₂)` a
 left turn. -/
 def IsLeftLoop (M : PlanarMap G) (L : List V) : Prop :=
@@ -477,7 +477,7 @@ private lemma reachable_endpoints_deleteEdges_of_not_sameFace [Finite V] {M : Pl
   rwa [pow_faceSize_eq_self] at hlast
 
 /-- If the two darts of edge `e` lie in distinct faces of `M`, removing `e` leaves `G`
-connected (`arXiv:2101.00966v1`, Lemma 3 / `conlem`). -/
+connected (`arXiv:2101.00966v2`, Lemma 3 / `conlem`). -/
 theorem connected_deleteEdges_of_not_sameFace [Finite V] (hG : G.Connected)
     (M : PlanarMap G) {d : G.Dart} (hns : ¬ M.SameFace d d.symm) :
     (G.deleteEdges {s(d.fst, d.snd)}).Connected := by
@@ -508,7 +508,7 @@ end LeftLoops
 section CombinatorialFoamDefs
 
 /-- The space $\mathcal{C}(S)$ of **combinatorial foams** in the unit square $S = [0,1]^2$
-(`arXiv:2101.00966v1`, Definition 3): finite simple connected trivalent planar maps `(G, M, outer)`
+(`arXiv:2101.00966v2`, Definition 3): finite simple connected trivalent planar maps `(G, M, outer)`
 obtained from a simple foam embedding, carrying no geometric coordinates. -/
 structure CombinatorialFoam where
   /-- Finite vertex label set. -/
@@ -953,7 +953,7 @@ theorem mem_vertexNeighbors_iff (𝒢 : CombinatorialFoam) (e : Sym2 𝒢.verts)
   classical
   simp only [vertexNeighbors, Finset.mem_filter]
 
-/-- **Lemma 1 (`arXiv:2101.00966v1`, `manuscript.tex:556-562`)**, with wording repaired from
+/-- **Lemma 1 (`arXiv:2101.00966v2`, `manuscript.tex:556-562`)**, with wording repaired from
 "vertex ... vertex" to "edge ... vertex": an edge `e` has at most `4` distinct neighbors (`≤ 2`
 edge neighbors and `≤ 2` vertex neighbors), and if it has `4` distinct neighbors then `2` are
 edge neighbors and `2` are vertex neighbors (and disjoint). -/

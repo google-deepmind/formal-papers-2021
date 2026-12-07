@@ -44,14 +44,14 @@ module are verified under standard Lean axioms.
 * `Papers.arxiv_2110_06652.selfStabilityZeta`, `Papers.arxiv_2110_06652.arrowAdjoint`,
   `Papers.arxiv_2110_06652.arrowNormSq`, `Papers.arxiv_2110_06652.IsDTermSolution`,
   `Papers.arxiv_2110_06652.higgsCurrent`: attractor Fayet–Iliopoulos parameters, Hermitian
-  adjoint and squared Hilbert–Schmidt norm on arrow maps, D-term equations (``), and
-  the Higgs-branch conserved current (``).
+  adjoint and squared Hilbert–Schmidt norm on arrow maps, D-term equations (Eq. (3.1)), and
+  the Higgs-branch conserved current (Eq. (3.3)).
 * `Papers.arxiv_2110_06652.isDTermSolution_abelian_selfStability_iff_forall_block`,
   `Papers.arxiv_2110_06652.isPotentialSolution_iff_forall_block`: decomposition of Abelian
   attractor D-term solutions and F-term potential solutions across biconnected components.
 * `Papers.arxiv_2110_06652.isStronglyConnected_of_isKingStable_selfStability`,
   `Papers.arxiv_2110_06652.isStronglyConnected_of_isDTermSolution_selfStability`:
-  Proposition 3.1 (``).
+  Proposition 3.1 (Section 3.1, line 1373).
 * `Papers.arxiv_2110_06652.ActiveVertex`,
   `Papers.arxiv_2110_06652.exists_circulation_of_isKingStable_abelian`,
   `Papers.arxiv_2110_06652.isKingStable_abelian_iff_exists_gauge_isDTermSolution`: Abelian
@@ -59,8 +59,7 @@ module are verified under standard Lean axioms.
 
 ## Source correspondence
 
-* Section 3.1 (``, ``, ``,
-  ``)
+* Section 3.1 (Eq. (3.1), Eq. (3.3), Proposition 3.1)
 
 ## Formalization notes
 
@@ -77,7 +76,7 @@ open scoped BigOperators Topology
 universe u v
 
 /-! ### 1. Self-Stability Parameter, D-Term Equations, and Higgs Conserved Current
-(``, ``, ``) -/
+(Section 3.1, Eqs. (3.1), (3.3), Proposition 3.1) -/
 
 section SelfStabilityAndDTerms
 

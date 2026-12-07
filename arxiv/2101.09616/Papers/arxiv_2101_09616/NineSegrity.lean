@@ -24,7 +24,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 # Three-Rod Cylinder 9-Segrity Geometry, Tangency, and Perturbation Amplification
 
 This module formalizes the three-rod, nine-string unit-cylinder tensegrity family ("9-segrity") of
-`arXiv:2101.09616v1`, its rod and lateral cable squared-length functions, the lateral-pair sign
+`arXiv:2101.09616v4`, its rod and lateral cable squared-length functions, the lateral-pair sign
 discrepancy on $\|q_0 - p_1\|^2$, first-order partial derivatives and tangency angles, second-order
 cylinder isolation at $P$ ($\theta = 7\pi/6$) versus quadratic collapse at $Q$ ($\theta = \pi/6$),
 $\sqrt{\delta}$ swinging-interval amplification under fabrication error $\delta$, and directional
@@ -123,7 +123,7 @@ monotonicity across all four sectors of the unrolled unit cylinder under standar
 ## Formalization Notes
 
 * **Lateral cable sign in displayed squared-distance equation (`Section6/section6.tex` L41--44,
-  `arXiv:2101.09616v1`)**: L41--43 states that the squared distance between $q_0 = (\cos\theta,
+  `arXiv:2101.09616v4`)**: L41--43 states that the squared distance between $q_0 = (\cos\theta,
   \sin\theta, h)$ and $p_1 = (-1/2, \sqrt{3}/2, 0)$ satisfies $(\cos\theta + 1/2)^2 + (\sin\theta -
   \sqrt{3}/2)^2 + h^2 = 2 - 2\cos(\theta + 2\pi/3) + h^2$. Expanding the left-hand side gives
   $2 + \cos\theta - \sqrt{3}\sin\theta + h^2 = 2 - 2\cos(\theta - 2\pi/3) + h^2$
@@ -135,7 +135,7 @@ monotonicity across all four sectors of the unrolled unit cylinder under standar
   (`sqDist_top0_base1_seven_pi_div_six_ne_greenCableSqLen`), and the two expressions agree iff
   $\sin\theta = 0$ (`blueCableSqLen_eq_greenCableSqLen_iff`).
 * **Prose point label in target-strip remark (`Section6/section6.tex` L108,
-  `arXiv:2101.09616v1`)**: L108 writes "the strip $150^\circ < \theta < 210^\circ$ between $P$ and
+  `arXiv:2101.09616v4`)**: L108 writes "the strip $150^\circ < \theta < 210^\circ$ between $P$ and
   $Q$", whereas $Q$ denotes the $30^\circ$ ($\pi/6$) green-red tangency and $150^\circ$ ($5\pi/6$)
   is the blue-red tangency labeled $S$ on L106.
 -/

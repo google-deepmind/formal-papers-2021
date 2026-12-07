@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hideaki Iiduka, "Minimization of Stochastic
    First-order Oracle Complexity of Adaptive Methods for Nonconvex Optimization",
-   arXiv:2112.07163 (v1), https://arxiv.org/abs/2112.07163. Original paper copyright (c) 2021
+   arXiv:2112.07163 (v2), https://arxiv.org/abs/2112.07163. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -22,7 +22,7 @@ import Papers.arxiv_2112_07163.MainBounds
 /-!
 # Critical Batch Sizes and SFO Complexity Minimization
 
-Formalization of Section 1.3 and Section 3 (, , ) of `arXiv:2112.07163v1`, together with
+Formalization of Section 1.3 and Section 3 (, , ) of `arXiv:2112.07163v2`, together with
 exact derivatives, convexity, asymptotic bounds, global minimizers `b_*` and `b^*` of the
 lower and upper SFO complexity bounds `K_(b) b` and `K̄(b) b`, and the fitting conditions
 relating them.

@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2101.03576`: *On $3-2-1$ values of finite multiple harmonic $q$-series at roots of unity*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 - **Well-definedness of `q`-integers in Theorem A**: Because Theorem A sums up to $k = n$ with $[k]_q$ in denominators, `MultipleZeta.hpt_qBinom_duality` assumes $[k]_q \neq 0$ for $1 \le k \le n$ (implied by `Papers.arxiv_2101_03576.hpt_qBinom_duality_of_pow_ne_one` under $q^m \neq 1$ for $1 \le m \le n$), whereas cyclotomic sums $z_n$ stop at $n - 1$ and only require $[k]_\zeta \neq 0$ for $1 \le k < n$.
@@ -16,7 +18,7 @@ All compiled theorems, lemmas, and corollaries in `main.tex` (`2021-01-10`) hold
 - **Title**: *On $3-2-1$ values of finite multiple harmonic $q$-series at roots of unity*
 - **Author(s)**: Khodabakhsh Hessami Pilehrood, Tatiana Hessami Pilehrood, Roberto Tauraso
 - **Copyright**: Copyright © 2021 Khodabakhsh Hessami Pilehrood, Tatiana Hessami Pilehrood, Roberto Tauraso (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.03576 (`arXiv:2101.03576`); arXiv math.NT (2021, staged preprint dated `2021-01-10`; no separate version metadata file is present in the source archive)
+- **Source**: https://arxiv.org/abs/2101.03576 (`arXiv:2101.03576v1`); arXiv math.NT (2021, staged preprint dated `2021-01-10`; no separate version metadata file is present in the source archive)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules (`Papers/arxiv_2101_03576.lean`, `Papers/arxiv_2101_03576/*.lean`, and supporting `PaperLib/NumberTheory/MultipleZeta/` leaves) and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

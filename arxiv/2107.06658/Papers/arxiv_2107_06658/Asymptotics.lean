@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Matthew E. Levine and Andrew M. Stuart, "A Framework for Machine Learning of Model Error in
-Dynamical Systems", arXiv:2107.06658 (v1), https://arxiv.org/abs/2107.06658. Original paper
+Dynamical Systems", arXiv:2107.06658 (v3), https://arxiv.org/abs/2107.06658. Original paper
 copyright (c) 2021 Matthew E. Levine and Andrew M. Stuart, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -21,7 +21,7 @@ import TauCeti.Probability.Distributions.Gaussian.Affine
 Formalizes the normal-equation error identity and asymptotic parameter theorem in Section 8.1
 (Appendix, `\label{eq:errorth}`, Lemma 8.1 `\label{lem:1}`) of Matthew E. Levine and Andrew M.
 Stuart, *A Framework for Machine Learning of Model Error in Dynamical Systems*
-(`arXiv:2107.06658v1`):
+(`arXiv:2107.06658v3`):
 
 1. **Normal-equation algebraic error identity** (`thetaT_sub_thetaInf_eq`, `\label{eq:errorth}`):
    whenever `A_T` and `A_∞` are invertible,
@@ -49,7 +49,7 @@ Stuart, *A Framework for Machine Learning of Model Error in Dynamical Systems*
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2107.06658v1`):
+Corresponds to `main.tex` (`arXiv:2107.06658v3`):
 * Section 8.1 (Appendix) equation `\label{eq:errorth}` (line 3023): `thetaT_sub_thetaInf_eq`.
 * Section 8.1 (Appendix) Lemma 8.1 (`\label{lem:1}`, lines 3002–3059): `lemma_A1_theta_asymptotics`.
 -/

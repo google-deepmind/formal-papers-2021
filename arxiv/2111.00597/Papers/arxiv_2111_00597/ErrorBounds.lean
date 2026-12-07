@@ -16,14 +16,14 @@ public import Papers.arxiv_2111_00597.ReducedWellPosedness
 /-!
 # A Posteriori Error Bounds for State, Adjoint, and Optimal Control
 
-Formalizes Section 2.2.1 (`sec:APosterioriErrorBounds`, lines 603–700 of `rb_mpc_arxiv.tex`) of
+Formalizes Section 2.2.1 (`sec:APosterioriErrorBounds`, lines 655–750 of `rb_mpc_arxiv.tex`) of
 Saskia Dietze and Martin A. Grepl, *"Reduced Order Model Predictive Control for Parametrized
-Parabolic Partial Differential Equations"* (`arXiv:2111.00597`, `2021-10-31`), under standard Lean
-axioms:
+Parabolic Partial Differential Equations"* (`arXiv:2111.00597v2`, updated `2022-10-25`), under
+standard Lean axioms:
 
 - Auxiliary state and adjoint error bounds (`lem:Hilfslem_OptStateErr`, `lem:Hilfslem_OptAdjErr`).
 - Optimal control error bound (`prop:OptControlErrBound`) and zero-initial-error sharpening
-  (`deltaControlZeroInit`, Remark at lines 759–761).
+  (`deltaControlZeroInit`, Remark 2.8 at lines 811–813).
 -/
 
 public section
@@ -234,7 +234,8 @@ theorem stateEnergyNorm_error_le {y₀ : Y} {u u_N : Fin K → EuclideanSpace �
     S.stateEnergyNorm (y - y_N) k ≤ Real.sqrt ((2 * S.τ / S.αLB) *
         ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ j ≤ k), ‖S.stateResidual y_N u_N j‖ ^ 2 +
       (2 / S.αLB) * S.controlDualNormSq * controlNormSq S.τ (u - u_N) +
-      S.mass (y₀ - y_N 0) (y₀ - y_N 0)) := Real.sqrt_le_sqrt (S.stateEnergyNormSq_error_le hy k)
+      S.mass (y₀ - y_N 0) (y₀ - y_N 0)) := by
+  rw [stateEnergyNorm_def]; exact Real.sqrt_le_sqrt (S.stateEnergyNormSq_error_le hy k)
 
 /-- Auxiliary time-integrated `Y`-norm state error bound (`eq:StateOptErrBound_ProofDeltaALT`). -/
 theorem sum_norm_sq_state_error_le {y₀ : Y} {u u_N : Fin K → EuclideanSpace ℝ (Fin m)}
@@ -260,7 +261,7 @@ theorem adjointEnergyNormSq_error_le (hK : 0 < K) {y_d : Fin K → Y}
     S.adjointEnergyNormSq (p - p_N) k ≤
       (2 * S.τ / S.αLB) *
           ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j), ‖S.adjointResidual y_d y_N p_N j‖ ^ 2 +
-        (2 * S.C_D ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) *
+        (2 * S.cD ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) *
           ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j),
             S.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ) +
         S.σ₂ ^ 2 * S.obsInner (y (Fin.last K) - y_N (Fin.last K))
@@ -271,7 +272,7 @@ theorem adjointEnergyNormSq_error_le (hK : 0 < K) {y_d : Fin K → Y}
             (p ⟨j.val + 1, hj⟩ - p_N ⟨j.val + 1, hj⟩)
         else S.mass (p j - p_N j) (p j - p_N j)) + S.τ * S.a (p j - p_N j) (p j - p_N j) ≤
         (2 * S.τ / S.αLB) * ‖S.adjointResidual y_d y_N p_N j‖ ^ 2 +
-          (2 * S.C_D ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) *
+          (2 * S.cD ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) *
             S.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ) +
           if j.val + 1 < K then 0
           else S.σ₂ ^ 2 * S.obsInner (y (Fin.last K) - y_N (Fin.last K))
@@ -280,13 +281,13 @@ theorem adjointEnergyNormSq_error_le (hK : 0 < K) {y_d : Fin K → Y}
     have hres := two_mul_tau_le_sq S.hτ_pos.le S.hαLB_pos
       ((le_abs_self _).trans ((S.adjointResidual y_d y_N p_N j).le_opNorm (p j - p_N j)))
     have hobs1 : -2 * S.τ * S.σ₁ * S.obsInner (y j.succ - y_N j.succ) (p j - p_N j) ≤
-        (2 * S.C_D ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) *
+        (2 * S.cD ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) *
             S.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ) +
           (S.τ * S.αLB * ‖p j - p_N j‖ ^ 2) / 2 := by
       have h1 := (neg_le_abs _).trans (S.abs_obsInner_le (y j.succ - y_N j.succ) (p j - p_N j))
       rw [← Real.sqrt_sq (norm_nonneg _), ← obsInner_self] at h1
       have h2 : -S.σ₁ * S.obsInner (y j.succ - y_N j.succ) (p j - p_N j) ≤
-          (S.C_D * S.σ₁ * Real.sqrt (S.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ))) *
+          (S.cD * S.σ₁ * Real.sqrt (S.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ))) *
             ‖p j - p_N j‖ :=
         (by ring : -S.σ₁ * S.obsInner _ _ = S.σ₁ * (-S.obsInner _ _)).trans_le
           ((mul_le_mul_of_nonneg_left (h1.trans (mul_le_mul_of_nonneg_left
@@ -337,7 +338,7 @@ theorem adjointEnergyNormSq_error_zero_le (hK : 0 < K) {y_d : Fin K → Y}
     {y y_N : Fin (K + 1) → Y} {p p_N : Fin K → Y} (hp : S.IsAdjointSolution hK y_d y p) :
     S.adjointEnergyNormSq (p - p_N) ⟨0, hK⟩ ≤
       (2 * S.τ / S.αLB) * ∑ j : Fin K, ‖S.adjointResidual y_d y_N p_N j‖ ^ 2 +
-        (2 * S.C_D ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) *
+        (2 * S.cD ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) *
           ∑ j : Fin K, S.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ) +
         S.σ₂ ^ 2 * S.obsInner (y (Fin.last K) - y_N (Fin.last K))
           (y (Fin.last K) - y_N (Fin.last K)) := by
@@ -350,19 +351,19 @@ theorem adjointEnergyNorm_error_le (hK : 0 < K) {y_d : Fin K → Y}
     (k : Fin K) :
     S.adjointEnergyNorm (p - p_N) k ≤ Real.sqrt ((2 * S.τ / S.αLB) *
         ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j), ‖S.adjointResidual y_d y_N p_N j‖ ^ 2 +
-      (2 * S.C_D ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) *
+      (2 * S.cD ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) *
         ∑ j ∈ Finset.univ.filter (fun j : Fin K ↦ k ≤ j),
           S.obsInner (y j.succ - y_N j.succ) (y j.succ - y_N j.succ) +
       S.σ₂ ^ 2 * S.obsInner (y (Fin.last K) - y_N (Fin.last K))
-        (y (Fin.last K) - y_N (Fin.last K))) :=
-  Real.sqrt_le_sqrt (S.adjointEnergyNormSq_error_le hK hp k)
+        (y (Fin.last K) - y_N (Fin.last K))) := by
+  rw [adjointEnergyNorm_def]; exact Real.sqrt_le_sqrt (S.adjointEnergyNormSq_error_le hK hp k)
 
 /-- Auxiliary time-integrated `Y`-norm adjoint error bound (`eq:AdjOptErrBound_ProofDeltaALT`). -/
 theorem sum_norm_sq_adjoint_error_le (hK : 0 < K) {y_d : Fin K → Y}
     {y y_N : Fin (K + 1) → Y} {p p_N : Fin K → Y} (hp : S.IsAdjointSolution hK y_d y p) :
     S.τ * ∑ k : Fin K, ‖p k - p_N k‖ ^ 2 ≤
       (2 * S.τ / S.αLB ^ 2) * ∑ k : Fin K, ‖S.adjointResidual y_d y_N p_N k‖ ^ 2 +
-        (2 * S.C_D ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB ^ 2) *
+        (2 * S.cD ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB ^ 2) *
           ∑ k : Fin K, S.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ) +
         (S.σ₂ ^ 2 / S.αLB) * S.obsInner (y (Fin.last K) - y_N (Fin.last K))
           (y (Fin.last K) - y_N (Fin.last K)) := by
@@ -432,8 +433,8 @@ def controlErrC2 (y₀ : Y) (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N :
     ((2 * Real.sqrt 2 / S.αLB * S.stateResidualNorm y_N u_N +
         (1 + Real.sqrt 2) / Real.sqrt S.αLB * S.initErrorNorm y₀ y_N) *
         S.adjointResidualNorm y_d y_N p_N +
-      (S.C_D ^ 2 * S.σ₁ / S.αLB + S.σ₂ / 2) * S.initErrorNorm y₀ y_N ^ 2 +
-      (S.C_D ^ 2 * S.σ₁ / S.αLB ^ 2 + S.σ₂ / (2 * S.αLB)) * S.stateResidualNorm y_N u_N ^ 2)
+      (S.cD ^ 2 * S.σ₁ / S.αLB + S.σ₂ / 2) * S.initErrorNorm y₀ y_N ^ 2 +
+      (S.cD ^ 2 * S.σ₁ / S.αLB ^ 2 + S.σ₂ / (2 * S.αLB)) * S.stateResidualNorm y_N u_N ^ 2)
 
 theorem controlErrC2_def (y₀ : Y) (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
     (u_N : Fin K → EuclideanSpace ℝ (Fin m)) :
@@ -441,8 +442,8 @@ theorem controlErrC2_def (y₀ : Y) (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y
       ((2 * Real.sqrt 2 / S.αLB * S.stateResidualNorm y_N u_N +
           (1 + Real.sqrt 2) / Real.sqrt S.αLB * S.initErrorNorm y₀ y_N) *
           S.adjointResidualNorm y_d y_N p_N +
-        (S.C_D ^ 2 * S.σ₁ / S.αLB + S.σ₂ / 2) * S.initErrorNorm y₀ y_N ^ 2 +
-        (S.C_D ^ 2 * S.σ₁ / S.αLB ^ 2 + S.σ₂ / (2 * S.αLB)) *
+        (S.cD ^ 2 * S.σ₁ / S.αLB + S.σ₂ / 2) * S.initErrorNorm y₀ y_N ^ 2 +
+        (S.cD ^ 2 * S.σ₁ / S.αLB ^ 2 + S.σ₂ / (2 * S.αLB)) *
           S.stateResidualNorm y_N u_N ^ 2) := by rfl
 
 theorem controlErrC2_nonneg (y₀ : Y) (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
@@ -472,14 +473,14 @@ def controlErrC2ZeroInit (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fi
     (u_N : Fin K → EuclideanSpace ℝ (Fin m)) : ℝ :=
   (1 / S.lam) *
     ((2 * Real.sqrt 2 / S.αLB * S.stateResidualNorm y_N u_N) * S.adjointResidualNorm y_d y_N p_N +
-      (1 / 2) * (S.C_D ^ 2 * S.σ₁ / S.αLB ^ 2 + S.σ₂ / (2 * S.αLB)) *
+      (1 / 2) * (S.cD ^ 2 * S.σ₁ / S.αLB ^ 2 + S.σ₂ / (2 * S.αLB)) *
         S.stateResidualNorm y_N u_N ^ 2)
 
 theorem controlErrC2ZeroInit_def (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
     (u_N : Fin K → EuclideanSpace ℝ (Fin m)) :
     S.controlErrC2ZeroInit y_d y_N p_N u_N = (1 / S.lam) *
       ((2 * Real.sqrt 2 / S.αLB * S.stateResidualNorm y_N u_N) * S.adjointResidualNorm y_d y_N p_N +
-        (1 / 2) * (S.C_D ^ 2 * S.σ₁ / S.αLB ^ 2 + S.σ₂ / (2 * S.αLB)) *
+        (1 / 2) * (S.cD ^ 2 * S.σ₁ / S.αLB ^ 2 + S.σ₂ / (2 * S.αLB)) *
           S.stateResidualNorm y_N u_N ^ 2) := by rfl
 
 theorem controlErrC2ZeroInit_nonneg (y_d : Fin K → Y) (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y)
@@ -518,13 +519,13 @@ private lemma controlError_energy_master_ineq (hK : 0 < K)
             S.initErrorNorm y₀ y_N / Real.sqrt S.αLB) +
         S.stateResidualNorm y_N u_N *
           ((Real.sqrt 2 / S.αLB) * S.adjointResidualNorm y_d y_N p_N +
-            Real.sqrt (2 * S.C_D ^ 2 * S.σ₁ / S.αLB ^ 2) * Real.sqrt (S.σ₁ * S.τ *
+            Real.sqrt (2 * S.cD ^ 2 * S.σ₁ / S.αLB ^ 2) * Real.sqrt (S.σ₁ * S.τ *
               ∑ k : Fin K, S.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ)) +
             Real.sqrt (S.σ₂ / S.αLB) * Real.sqrt (S.σ₂ * S.obsInner
               (y (Fin.last K) - y_N (Fin.last K)) (y (Fin.last K) - y_N (Fin.last K)))) +
         S.initErrorNorm y₀ y_N *
           (Real.sqrt (2 / S.αLB) * S.adjointResidualNorm y_d y_N p_N +
-            Real.sqrt (2 * S.C_D ^ 2 * S.σ₁ / S.αLB) * Real.sqrt (S.σ₁ * S.τ *
+            Real.sqrt (2 * S.cD ^ 2 * S.σ₁ / S.αLB) * Real.sqrt (S.σ₁ * S.τ *
               ∑ k : Fin K, S.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ)) +
             Real.sqrt S.σ₂ * Real.sqrt (S.σ₂ * S.obsInner
               (y (Fin.last K) - y_N (Fin.last K)) (y (Fin.last K) - y_N (Fin.last K)))) := by
@@ -613,11 +614,11 @@ private lemma controlError_energy_master_ineq (hK : 0 < K)
         Real.sqrt_sq hα.le, Real.sqrt_div zero_le_one, Real.sqrt_one, one_div_mul_eq_div])
   have hII : Real.sqrt (S.τ * ∑ k : Fin K, ‖(p - p_N) k‖ ^ 2) ≤
       (Real.sqrt 2 / S.αLB) * S.adjointResidualNorm y_d y_N p_N +
-        Real.sqrt (2 * S.C_D ^ 2 * S.σ₁ / S.αLB ^ 2) * Real.sqrt (S.σ₁ * S.τ * obsS) +
+        Real.sqrt (2 * S.cD ^ 2 * S.σ₁ / S.αLB ^ 2) * Real.sqrt (S.σ₁ * S.τ * obsS) +
         Real.sqrt (S.σ₂ / S.αLB) * Real.sqrt (S.σ₂ * obsE) := by
     have hs : S.τ * ∑ k : Fin K, ‖(p - p_N) k‖ ^ 2 ≤
         (2 / S.αLB ^ 2) * S.adjointResidualNorm y_d y_N p_N ^ 2 +
-          (2 * S.C_D ^ 2 * S.σ₁ / S.αLB ^ 2) * Real.sqrt (S.σ₁ * S.τ * obsS) ^ 2 +
+          (2 * S.cD ^ 2 * S.σ₁ / S.αLB ^ 2) * Real.sqrt (S.σ₁ * S.τ * obsS) ^ 2 +
           (S.σ₂ / S.αLB) * Real.sqrt (S.σ₂ * obsE) ^ 2 := by
       simp only [Pi.sub_apply]
       exact (S.sum_norm_sq_adjoint_error_le hK (y_N := y_N) (p_N := p_N) ht.2.1).trans_eq <| by
@@ -628,12 +629,12 @@ private lemma controlError_energy_master_ineq (hK : 0 < K)
       (by rw [Real.sqrt_div zero_le_two, Real.sqrt_sq hα.le])
   have hIII : S.adjointEnergyNorm (p - p_N) ⟨0, hK⟩ ≤
       Real.sqrt (2 / S.αLB) * S.adjointResidualNorm y_d y_N p_N +
-        Real.sqrt (2 * S.C_D ^ 2 * S.σ₁ / S.αLB) * Real.sqrt (S.σ₁ * S.τ * obsS) +
+        Real.sqrt (2 * S.cD ^ 2 * S.σ₁ / S.αLB) * Real.sqrt (S.σ₁ * S.τ * obsS) +
         Real.sqrt S.σ₂ * Real.sqrt (S.σ₂ * obsE) := by
     rw [adjointEnergyNorm_def]
     have hs : S.adjointEnergyNormSq (p - p_N) ⟨0, hK⟩ ≤
         (2 / S.αLB) * S.adjointResidualNorm y_d y_N p_N ^ 2 +
-          (2 * S.C_D ^ 2 * S.σ₁ / S.αLB) * Real.sqrt (S.σ₁ * S.τ * obsS) ^ 2 +
+          (2 * S.cD ^ 2 * S.σ₁ / S.αLB) * Real.sqrt (S.σ₁ * S.τ * obsS) ^ 2 +
           S.σ₂ * Real.sqrt (S.σ₂ * obsE) ^ 2 :=
       (S.adjointEnergyNormSq_error_zero_le hK (y_N := y_N) (p_N := p_N) ht.2.1).trans_eq <| by
         rw [adjointResidualNorm_def, Real.sq_sqrt hrp_nn, Real.sq_sqrt hys_nn,
@@ -682,11 +683,11 @@ theorem controlError_le_deltaControl (hK : 0 < K)
     ∑ k : Fin K, S.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ))
   set Y_end := Real.sqrt (S.σ₂ * S.obsInner (y (Fin.last K) - y_N (Fin.last K))
     (y (Fin.last K) - y_N (Fin.last K)))
-  have hy1 := sqrt_mul_le_sq_add_half (c := 2 * S.C_D ^ 2 * S.σ₁ / S.αLB ^ 2)
+  have hy1 := sqrt_mul_le_sq_add_half (c := 2 * S.cD ^ 2 * S.σ₁ / S.αLB ^ 2)
     (r := S.stateResidualNorm y_N u_N) (y := Y_sum) (by positivity)
   have hy2 := sqrt_mul_le_sq_add_half (c := S.σ₂ / S.αLB)
     (r := S.stateResidualNorm y_N u_N) (y := Y_end) (by positivity)
-  have hy3 := sqrt_mul_le_sq_add_half (c := 2 * S.C_D ^ 2 * S.σ₁ / S.αLB)
+  have hy3 := sqrt_mul_le_sq_add_half (c := 2 * S.cD ^ 2 * S.σ₁ / S.αLB)
     (r := S.initErrorNorm y₀ y_N) (y := Y_sum) (by positivity)
   have hy4 := sqrt_mul_le_sq_add_half (c := S.σ₂) (r := S.initErrorNorm y₀ y_N) (y := Y_end) hσ₂
   have hys : Y_sum ^ 2 = S.τ * S.σ₁ *
@@ -702,11 +703,11 @@ theorem controlError_le_deltaControl (hK : 0 < K)
           (Real.sqrt 2 / S.αLB * Real.sqrt S.controlDualNormSq * controlNorm S.τ (u - u_N)) +
         S.adjointResidualNorm y_d y_N p_N * (S.initErrorNorm y₀ y_N / Real.sqrt S.αLB) +
       (S.stateResidualNorm y_N u_N * (Real.sqrt 2 / S.αLB * S.adjointResidualNorm y_d y_N p_N) +
-        ((2 * S.C_D ^ 2 * S.σ₁ / S.αLB ^ 2 / 2 * S.stateResidualNorm y_N u_N ^ 2 +
+        ((2 * S.cD ^ 2 * S.σ₁ / S.αLB ^ 2 / 2 * S.stateResidualNorm y_N u_N ^ 2 +
             1 / 2 * Y_sum ^ 2) +
           (S.σ₂ / S.αLB / 2 * S.stateResidualNorm y_N u_N ^ 2 + 1 / 2 * Y_end ^ 2))) +
       (S.initErrorNorm y₀ y_N * (Real.sqrt (2 / S.αLB) * S.adjointResidualNorm y_d y_N p_N) +
-        ((2 * S.C_D ^ 2 * S.σ₁ / S.αLB / 2 * S.initErrorNorm y₀ y_N ^ 2 + 1 / 2 * Y_sum ^ 2) +
+        ((2 * S.cD ^ 2 * S.σ₁ / S.αLB / 2 * S.initErrorNorm y₀ y_N ^ 2 + 1 / 2 * Y_sum ^ 2) +
           (S.σ₂ / 2 * S.initErrorNorm y₀ y_N ^ 2 + 1 / 2 * Y_end ^ 2))) := by
     rw [controlErrC2_def, Real.sqrt_div zero_le_two]; field_simp [hlam.ne']; ring
   rw [deltaControl_def]
@@ -733,7 +734,7 @@ theorem controlError_le_deltaControlZeroInit (hK : 0 < K)
     ∑ k : Fin K, S.obsInner (y k.succ - y_N k.succ) (y k.succ - y_N k.succ))
   set Y_end := Real.sqrt (S.σ₂ * S.obsInner (y (Fin.last K) - y_N (Fin.last K))
     (y (Fin.last K) - y_N (Fin.last K)))
-  have hy1 := sqrt_mul_le_half_sq_add (c := 2 * S.C_D ^ 2 * S.σ₁ / S.αLB ^ 2)
+  have hy1 := sqrt_mul_le_half_sq_add (c := 2 * S.cD ^ 2 * S.σ₁ / S.αLB ^ 2)
     (r := S.stateResidualNorm y_N u_N) (y := Y_sum) (by positivity)
   have hy2 := sqrt_mul_le_half_sq_add (c := S.σ₂ / S.αLB)
     (r := S.stateResidualNorm y_N u_N) (y := Y_end) (by positivity)
@@ -749,7 +750,7 @@ theorem controlError_le_deltaControlZeroInit (hK : 0 < K)
         S.adjointResidualNorm y_d y_N p_N *
           (Real.sqrt 2 / S.αLB * Real.sqrt S.controlDualNormSq * controlNorm S.τ (u - u_N)) +
       (S.stateResidualNorm y_N u_N * (Real.sqrt 2 / S.αLB * S.adjointResidualNorm y_d y_N p_N) +
-        ((2 * S.C_D ^ 2 * S.σ₁ / S.αLB ^ 2 / 4) * S.stateResidualNorm y_N u_N ^ 2 + Y_sum ^ 2) +
+        ((2 * S.cD ^ 2 * S.σ₁ / S.αLB ^ 2 / 4) * S.stateResidualNorm y_N u_N ^ 2 + Y_sum ^ 2) +
         ((S.σ₂ / S.αLB / 4) * S.stateResidualNorm y_N u_N ^ 2 + Y_end ^ 2)) := by
     rw [controlErrC2ZeroInit_def]; field_simp [hlam.ne']; ring
   rw [deltaControlZeroInit_def]

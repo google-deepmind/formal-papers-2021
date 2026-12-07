@@ -69,23 +69,21 @@ Read against `main.tex` (`arXiv:2110.15470`, Section 1 line 122,
 Section 3 lines 206–246, and Section 3.1 line 280):
 
 - Conjugate function (`main.tex` line 122): `conj`, `conjReal`.
-- Lemma `` (`main.tex` lines 209–211): `convexOn_sub_iff_isStronglyConvexWith_conj`,
+- Lemma 3.1 (`main.tex:209–211`): `convexOn_sub_iff_isStronglyConvexWith_conj`,
   `convexOn_sub_iff_strongConvexOn_conjReal`, `convexOn_sub_iff_convexOn_conjReal_sub`.
-- Lemma `` (`main.tex` lines 213–215): `fenchel_subdiff_tfae`,
+- Lemma 3.2 (`main.tex:213–215`): `fenchel_subdiff_tfae`,
   `opInv_subdiff_conj_eq_subdiff`.
-- Lemma ``, ``, ``–`` (`main.tex`
-  lines 217–226): `convexOn_univ_iff_comb`, `convexOn_univ_iff_grad_mono`,
-  `convexOn_univ_iff_tangent`, `convexOn_univ_tfae`.
-- Class `Γ(ℝ^d)` and strongly convex perturbation `f_ε = f + ε φ₀ ∈ Γ(ℝ^d)` (`main.tex`
-  lines 242–246 & 280): `InGammaClass`, `inGammaClass_add_quadPotential`,
-  `inGammaClass_quadPotential`.
+- Lemma 3.3, Eq. (15a)–(15c) (`main.tex:217–226`): `convexOn_univ_iff_comb`,
+  `convexOn_univ_iff_grad_mono`, `convexOn_univ_iff_tangent`, `convexOn_univ_tfae`.
+- Class `Γ(ℝ^d)` and strongly convex perturbation `f_ε = f + ε φ₀ ∈ Γ(ℝ^d)` (`main.tex:242–246`
+  & `280`): `InGammaClass`, `inGammaClass_add_quadPotential`, `inGammaClass_quadPotential`.
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open PaperLib.Optimization.FirstOrder Set
 open scoped InnerProductSpace NNReal
@@ -100,7 +98,7 @@ variable {d : ℕ}
 
 /-- The Legendre–Fenchel conjugate `f*(u) = ⨆ x, (⟪x, u⟫_ℝ - f x)` of `f : ℝ^d → ℝ` taking values
 in `EReal`. -/
-noncomputable def conj (f : EuclideanSpace ℝ (Fin d) → ℝ)
+@[expose] noncomputable def conj (f : EuclideanSpace ℝ (Fin d) → ℝ)
     (u : EuclideanSpace ℝ (Fin d)) : EReal :=
   TauCeti.fenchelConjugate (innerₗ (EuclideanSpace ℝ (Fin d))) (fun x ↦ (f x : EReal)) u
 
@@ -122,7 +120,7 @@ theorem conj_ne_bot (f : EuclideanSpace ℝ (Fin d) → ℝ) (u : EuclideanSpace
   TauCeti.fenchelConjugate_coe_ne_bot f u
 
 /-- Real-valued projection `(conj f u).toReal` of the Legendre–Fenchel conjugate on `ℝ^d`. -/
-noncomputable def conjReal (f : EuclideanSpace ℝ (Fin d) → ℝ)
+@[expose] noncomputable def conjReal (f : EuclideanSpace ℝ (Fin d) → ℝ)
     (u : EuclideanSpace ℝ (Fin d)) : ℝ :=
   (conj f u).toReal
 
@@ -150,7 +148,7 @@ theorem inner_le_add_conjReal {f : EuclideanSpace ℝ (Fin d) → ℝ} {u : Eucl
   TauCeti.inner_le_add_toReal_fenchelConjugate hu x
 
 /-- The convex subdifferential `∂f(x)` of a real-valued function `f : ℝ^d → ℝ` at `x`. -/
-noncomputable def subdiff (f : EuclideanSpace ℝ (Fin d) → ℝ)
+@[expose] noncomputable def subdiff (f : EuclideanSpace ℝ (Fin d) → ℝ)
     (x : EuclideanSpace ℝ (Fin d)) : Set (EuclideanSpace ℝ (Fin d)) :=
   TauCeti.subdifferential (innerₗ (EuclideanSpace ℝ (Fin d))) (fun z ↦ (f z : EReal)) x
 
@@ -168,7 +166,7 @@ theorem mem_subdiff_iff {f : EuclideanSpace ℝ (Fin d) → ℝ} {x u : Euclidea
   simp only [innerₗ_apply_apply]
 
 /-- The convex subdifferential `∂g(u)` of an extended-real function `g : ℝ^d → EReal` at `u`. -/
-noncomputable def subdiffEReal (g : EuclideanSpace ℝ (Fin d) → EReal)
+@[expose] noncomputable def subdiffEReal (g : EuclideanSpace ℝ (Fin d) → EReal)
     (u : EuclideanSpace ℝ (Fin d)) : Set (EuclideanSpace ℝ (Fin d)) :=
   TauCeti.subdifferential (innerₗ (EuclideanSpace ℝ (Fin d))) g u
 
@@ -179,7 +177,6 @@ theorem subdiffEReal_def (g : EuclideanSpace ℝ (Fin d) → EReal)
   rfl
 
 /-- Characterization of membership in `subdiffEReal g u`. -/
-@[simp, grind =]
 theorem mem_subdiffEReal_iff {g : EuclideanSpace ℝ (Fin d) → EReal}
     {u x : EuclideanSpace ℝ (Fin d)} :
     x ∈ subdiffEReal g u ↔
@@ -425,7 +422,7 @@ theorem convexOn_univ_tfae {f : EuclideanSpace ℝ (Fin d) → ℝ} (hf : Differ
 /-- The class `Γ(ℝ^d)` of functions `f : ℝ^d → ℝ` that are convex and differentiable on `ℝ^d` and
 whose Legendre–Fenchel conjugate `f*` is everywhere finite (`∀ u, conj f u ≠ ⊤`) and differentiable
 on `ℝ^d`. -/
-def InGammaClass (f : EuclideanSpace ℝ (Fin d) → ℝ) : Prop :=
+@[expose] def InGammaClass (f : EuclideanSpace ℝ (Fin d) → ℝ) : Prop :=
   ConvexOn ℝ Set.univ f ∧ Differentiable ℝ f ∧
     (∀ u : EuclideanSpace ℝ (Fin d), conj f u ≠ ⊤) ∧ Differentiable ℝ (conjReal f)
 
@@ -436,7 +433,6 @@ theorem inGammaClass_def (f : EuclideanSpace ℝ (Fin d) → ℝ) :
         (∀ u : EuclideanSpace ℝ (Fin d), conj f u ≠ ⊤) ∧ Differentiable ℝ (conjReal f)) :=
   rfl
 
-@[simp, grind =]
 theorem inGammaClass_iff {f : EuclideanSpace ℝ (Fin d) → ℝ} :
     InGammaClass f ↔
       ConvexOn ℝ Set.univ f ∧ Differentiable ℝ f ∧

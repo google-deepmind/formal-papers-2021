@@ -1,5 +1,7 @@
 # Transposed Hom-Poisson and Hom-pre-Lie Poisson Algebras and Bialgebras (`arXiv:2106.03277v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of Ismail Laraiedh and Sergei Silvestrov, *Transposed Hom-Poisson and Hom-pre-Lie Poisson algebras and bialgebras* (`arXiv:2106.03277v1`).
 
 All definitions, examples, lemmas, propositions, theorems, corollaries, and inline `\xymatrix` commutative diagrams from Sections 2–5 of `main.tex` are formalized without `sorry` and without custom axioms. Where printed statements in `arXiv:2106.03277v1` contain sign, index, or missing-hypothesis discrepancies, compiling counterexamples and sharp amended theorems are documented in `## Formalization Notes`.

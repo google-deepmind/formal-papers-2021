@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 # Majorization and (Strict) Schur-Convexity for Separable Single-Letter Constraints
 
 This module formalizes Appendix A (`app:schur`, `schur.tex`) of Bhadane, Wagner, and Acharya
-(2021), *Principal Bit Analysis: Autoencoding with Schur-Concave Loss* (`arXiv:2106.02796v1`),
+(2021), *Principal Bit Analysis: Autoencoding with Schur-Concave Loss* (`arXiv:2106.02796v2`),
 directly on the canonical majorization and Schur-concavity carriers from
 `PaperLib.Analysis.Convex.{Majorization,SchurConcave,StrictMajorization}`:
 

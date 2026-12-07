@@ -24,7 +24,7 @@ import TauCeti.InformationTheory.KullbackLeibler.Variational
 
 Formalizes the classical variational mutual information bounds (`BA`, `UBA`, `NWJ`, `TUBA`, `DV`,
 `FDV`, and `JSD`) and their structural hierarchy within the Fenchel–Legendre optimization (`FLO`)
-framework from `arXiv:2107.01131v1`. Multi-sample `InfoNCE` asymptotics (Proposition 2.1),
+framework from `arXiv:2107.01131v3`. Multi-sample `InfoNCE` asymptotics (Proposition 2.1),
 $\alpha$-`InfoNCE`, and finite benchmark witnesses are formalized in
 `Papers.arxiv_2107_01131.InfoNCE`.
 

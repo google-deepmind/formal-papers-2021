@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2101.02771"
     source_category: "arxiv"
     arxiv: "2101.02771"
+    arxiv_version: "v2"
     submitted_date: "2021-05-08"
     doi: "10.1112/mtk.12093"
     venue: "Mathematika"

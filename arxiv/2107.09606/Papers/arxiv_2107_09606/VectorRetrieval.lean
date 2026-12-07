@@ -19,7 +19,7 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 Formalization of the vector phase and norm retrieval characterizations, cardinality and spark
 bounds, orthogonality rigidity, subspace-projection preservation, and counterexamples from
-Sections 1 and 2 of `main.tex` (`arXiv:2107.09606v1`), under
+Sections 1 and 2 of `main.tex` (`arXiv:2107.09606v2`), under
 standard Lean axioms.
 
 ## Main declarations
@@ -53,7 +53,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2107.09606v1`):
+From `main.tex` (`arXiv:2107.09606v2`):
 - Theorem 1.6 (``):
   `doesPhaseRetrieval_iff_hasComplementProperty`.
 - Theorem 1.7 (``):

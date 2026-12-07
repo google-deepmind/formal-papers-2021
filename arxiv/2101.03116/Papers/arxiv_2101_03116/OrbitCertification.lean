@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ilias Kotsireas, Christoph Koutschan,
-   "Legendre pairs of lengths $\ell \equiv 0$ (mod $3$)", arXiv:2101.03116v1,
+   "Legendre pairs of lengths $\ell \equiv 0$ (mod $3$)", arXiv:2101.03116v3,
    https://arxiv.org/abs/2101.03116, DOI: https://doi.org/10.1002/jcd.21806. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -20,7 +20,7 @@ import Mathlib.Tactic.Ring
 # Dihedral Orbit Symmetry and Kernel-Reducible Pair Certification
 
 Formalizes the dihedral and shift-by-`ℓ/3` orbit symmetries together with the kernel-reducible
-Legendre-pair, cubic-PSD, and lexicographic-rank certification engine for `arXiv:2101.03116v1` under
+Legendre-pair, cubic-PSD, and lexicographic-rank certification engine for `arXiv:2101.03116v3` under
 standard Lean axioms.
 
 ## Source Correspondence

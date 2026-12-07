@@ -14,7 +14,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Jürgen Jost, Raffaella Mulas, and Dong Zhang,
-"Petals and books: The largest Laplacian spectral gap from 1", arXiv:2110.08751 (v2),
+"Petals and books: The largest Laplacian spectral gap from 1", arXiv:2110.08751 (v5),
 https://arxiv.org/abs/2110.08751 (Journal of Graph Theory, https://doi.org/10.1002/jgt.22999).
 Original paper copyright (c) 2023 Jürgen Jost, Raffaella Mulas, and Dong Zhang, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -34,7 +34,7 @@ import PaperLib.Combinatorics.SpectralGraph.CanonicalGraphSpectra
 This module computes the complete normalized Laplacian spectra, explicit eigenfunctions,
 nowhere-zero gap eigenfunctions, and trigonometric cycle spectral-gap bounds for Jürgen Jost,
 Raffaella Mulas, and Dong Zhang, *Petals and books: The largest Laplacian spectral gap from 1*
-(`arXiv:2110.08751v2`):
+(`arXiv:2110.08751v5`):
 
 1. **Petal graphs (`SimpleGraph.friendshipGraph m`, `1 ≤ m`)**: explicit random-walk normalized
    Laplacian (`SimpleGraph.rwNormLap`) eigenfunctions for eigenvalues `0` (multiplicity `1`),
@@ -85,7 +85,7 @@ Raffaella Mulas, and Dong Zhang, *Petals and books: The largest Laplacian spectr
 
 ## Source correspondence
 
-Corresponds to `arXiv:2110.08751v2` (`Gap1.tex`):
+Corresponds to `arXiv:2110.08751v5` (`Gap1.tex`):
 - Section 2 (``), lines 117–118 (petal graph eigenvalues and eigenfunctions) and
   Remark 1, lines 135–141 (book graph eigenvalues and eigenfunctions):
   `ascNormLapEigenvalue_friendshipGraph`,

@@ -31,7 +31,7 @@ This module builds on the Newton shell integral identity (`radial_integral_eq_1d
 - Radial bubble classification for positive continuous radial solutions of both the critical scalar
   anisotropic integral equation (`radial_critical_solution_eq_bubble`) and the critical anisotropic
   integral system (`radial_critical_system_eq_bubbles`) in Yating Niu, *Liouville type theorem of
-  integral equation with anisotropic structure* (`arXiv:2107.03902v1`), under standard Lean axioms.
+  integral equation with anisotropic structure* (`arXiv:2107.03902v2`), under standard Lean axioms.
 -/
 
 public section

@@ -19,7 +19,7 @@ import Papers.arxiv_2101_03061.CircumscribedStar
 
 Formalization of the remaining Section 4 existence and side-reduction results of Csenge Lili
 Ködmön and Zsolt Lángi, "Extremal convex polygons inscribed in a given convex polygon"
-(`arXiv:2101.03061v1`):
+(`arXiv:2101.03061v3`):
 
 * Deleting sides not containing a vertex of `C` in their open segment enlarges the convex hull,
   increases perimeter, does not decrease diameter, and reduces any circumscribed polygon to one
@@ -840,7 +840,7 @@ private lemma delete_edge_zero {o : Orientation ℝ E (Fin 2)} {m n : ℕ}
   exact ⟨m₀ + 3, Q₁, by omega, hQ₁_circ, hsub_hull, hper_le,
     Metric.diam_mono hsub_hull Q₁.isBounded_hull⟩
 
-/-- **Side-deletion reduction to `m' ≤ n` sides** (line 404 of `arXiv:2101.03061v1`):
+/-- **Side-deletion reduction to `m' ≤ n` sides** (line 404 of `arXiv:2101.03061v3`):
 any convex polygon `Q` circumscribed about a strictly positively convex `n`-gon `C` satisfying
 `HasConsecAngleSumGtPi C` can be reduced to a circumscribed `m'`-gon `Q'` with `m' ≤ n`,
 `Q.hull ℝ ⊆ Q'.hull ℝ`, `Q.perimeter ≤ Q'.perimeter`,
@@ -1416,7 +1416,7 @@ private lemma exists_extremal_circumscribed {o : Orientation ℝ E (Fin 2)} {n :
   refine ⟨m', Q', by have := m₀_fin.isLt; omega, hQ'_circ, fun m'' Q'' hQ'' ↦ ?_⟩
   rw [hQ'_eq]; exact le_csSup hF_bdd ⟨m'', Q'', hQ'', rfl⟩
 
-/-- **Attainment of `P(C)`** (line 408 of `arXiv:2101.03061v1`): for every strictly positively
+/-- **Attainment of `P(C)`** (line 408 of `arXiv:2101.03061v3`): for every strictly positively
 convex `n`-gon `C` satisfying `HasConsecAngleSumGtPi C`, there exist `m ≤ n` and a convex
 `m`-gon `Q` attaining the maximum perimeter among all convex polygons circumscribed about `C`. -/
 theorem exists_isMaxPerimeterCircumscribed {o : Orientation ℝ E (Fin 2)} {n : ℕ}
@@ -1449,7 +1449,7 @@ theorem IsMaxPerimeterCircumscribed.perimeter_eq_maxCircumscribedPerimeter
   exact le_antisymm (le_csSup ⟨Q.perimeter, hle⟩ hmem) (csSup_le ⟨Q.perimeter, hmem⟩ hle)
 
 /-- **Attainment of maximum circumscribed diameter with `m ≤ n` sides** (line 404 of
-`arXiv:2101.03061v1`): for every strictly positively convex `n`-gon `C` satisfying
+`arXiv:2101.03061v3`): for every strictly positively convex `n`-gon `C` satisfying
 `HasConsecAngleSumGtPi C`, there exist `m ≤ n` and a convex `m`-gon `Q` attaining the maximum
 diameter among all convex polygons circumscribed about `C`. -/
 theorem exists_isMaxDiameterCircumscribed_le {o : Orientation ℝ E (Fin 2)} {n : ℕ}

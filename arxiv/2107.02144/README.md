@@ -1,5 +1,7 @@
 # The Curious Case of the Diamond Network (`arXiv:2107.02144v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a complete Lean 4 formalization of the paper *"The Curious Case of the
 Diamond Network"* by Allison Beemer and Alberto Ravagnani (`arXiv:2107.02144v1`), proved under standard
 Lean axioms.

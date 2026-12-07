@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: F. Baccelli, B. Liu, L. Decreusefond, R.
-   Song, "A User Centric Blockage Model for Wireless Networks", arXiv:2111.10815 (v1),
+   Song, "A User Centric Blockage Model for Wireless Networks", arXiv:2111.10815 (v2),
    https://arxiv.org/abs/2111.10815. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import TauCeti.Probability.PointProcess.Poisson.LaplaceCharacterization
 /-!
 # Variants of the Basic Cascade Blockage Model
 
-Formalizes Section IV of Baccelli–Liu–Decreusefond–Song (`arXiv:2111.10815v1`,
+Formalizes Section IV of Baccelli–Liu–Decreusefond–Song (`arXiv:2111.10815v2`,
 `cas_model_final_V6.tex` lines 476–613): less correlated cascade
 and Lemma 1 (IV.A), periodic cascade (IV.B), and independent blockage shot-noise model (IV.C).
 

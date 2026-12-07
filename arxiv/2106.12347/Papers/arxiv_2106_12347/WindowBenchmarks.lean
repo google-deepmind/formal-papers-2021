@@ -48,8 +48,7 @@ and the boundary-masking and window-radius sensitivity behavior of Figures 8–1
     `VoxelTopology.windowCompare_benchV1_benchS2`.
   - Row 3 (false mismatch from boundary spillover): `VoxelTopology.benchV3`,
     `VoxelTopology.benchS3`, `VoxelTopology.windowCompare_benchV3_benchS3`.
-- Figures 8–10 (`chapters/adaptive_segmentation.tex`,
-  `\label{sec:filter}`, `\label{sec:examples}`):
+- Figures 8–10 (`chapters/adaptive_segmentation.tex`, Sections 3.1.3 and 3.3):
   `VoxelTopology.boundaryMask_benchV3_benchS3_r2`,
   `VoxelTopology.windowCompare_benchV3_filterMask_r2`, and window-radius behavior for
   $r \in \{1, 2, 3\}$.
@@ -59,7 +58,7 @@ and the boundary-masking and window-radius sensitivity behavior of Figures 8–1
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2106_12347.VoxelTopology
 
@@ -67,7 +66,7 @@ section IncrementalEuler2D
 
 /-- Subcube of `voxelSubcube dims v` obtained by setting each free coordinate `⟨i, v i⟩` to
 `f i : Option Bool`. -/
-def faceOfVoxel {d : ℕ} (dims : Fin d → ℕ) (v : VoxelIndex dims)
+@[expose] def faceOfVoxel {d : ℕ} (dims : Fin d → ℕ) (v : VoxelIndex dims)
     (f : Fin d → Option Bool) : Subcube (GridCoord dims) :=
   ⟨fun ⟨i, m⟩ ↦
     if m.val < (v i).val then some true
@@ -254,6 +253,7 @@ lemma voxelFaceCompat2_eq_true_iff {dims : Fin 2 → ℕ} (v : VoxelIndex dims)
   rw [faceOfVoxel_le_voxelSubcube_iff_axis, Fin.forall_fin_two]
   simp only [voxelFaceCompat2, Bool.and_eq_true, axisFaceCompat_eq_true_iff,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+  rcases p with ⟨_ | (_ | _), _ | (_ | _)⟩ <;> rfl
 
 /-- All `9` local face types `Option Bool × Option Bool` of a 2D voxel. -/
 def allFacePairs : List (Option Bool × Option Bool) :=
@@ -400,7 +400,7 @@ end IncrementalEuler2D
 section Benchmarks5x5
 
 /-- `5 × 5` 2D voxel grid bounds. -/
-def dims5 : Fin 2 → ℕ := fun _ ↦ 5
+@[expose] def dims5 : Fin 2 → ℕ := fun _ ↦ 5
 
 /-- Construct a `5 × 5` voxel from coordinate pair `(x, y) : Fin 5 × Fin 5`. -/
 def mkV2 (p : Fin 5 × Fin 5) : VoxelIndex dims5 := ![p.1, p.2]

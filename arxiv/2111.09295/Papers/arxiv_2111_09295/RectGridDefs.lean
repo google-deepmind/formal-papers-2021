@@ -23,7 +23,7 @@ This module constructs 2D cubulated integer rectangles `[a, d] × [e, f]` as Car
 defines directional `(r_x, r_y)`-neighborhoods `rectNbhd` (`P[a, b]`), and proves exact algebraic
 laws for joins, meets, isotropic stars/neighborhoods, directional neighborhoods, and finiteness
 from Sections 3 and 4 of Lenseth and Goldfarb, *"Merging discrete Morse vector fields: a case of
-stubborn geometric parallelization"*, `arXiv:2111.09295v1`, under standard Lean axioms.
+stubborn geometric parallelization"*, `arXiv:2111.09295v2`, under standard Lean axioms.
 
 ## Main declarations
 

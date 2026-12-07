@@ -16,7 +16,7 @@ public import Papers.arxiv_2103_03603.PinvFormula
 
 This module formalizes Section 2.4 (Moore–Penrose inverse of a generalized Euclidean distance
 matrix) of R. Balaji, R. B. Bapat, and Shivani Goel, *Generalized Euclidean distance matrices*
-(`arXiv:2103.03603v1`), under standard Lean axioms.
+(`arXiv:2103.03603v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -52,7 +52,7 @@ matrix) of R. Balaji, R. B. Bapat, and Shivani Goel, *Generalized Euclidean dist
 ## Formalization notes
 
 * **Conjugation identities in the proofs of Theorem 2.12 (`\label{1D1}`) and Theorem 2.13
-  (`\label{pd+p}`) (Section 2.4, `arXiv:2103.03603v1`)**:
+  (`\label{pd+p}`) (Section 2.4, `arXiv:2103.03603v2`)**:
   In Theorem 2.12, the proof equates `(W⁻¹ Uᵀ D U W)†` with `W⁻¹ Uᵀ D† U W` and writes
   `-e₁ᵀ W⁻¹ Uᵀ D† U W e₁ = -1ᵀ D† 1`. Because `W = Diag(b/a, 1, …, 1)` is non-orthogonal when
   `a ≠ b`, conjugation by `U W` generally does not commute with the Moore–Penrose pseudoinverse

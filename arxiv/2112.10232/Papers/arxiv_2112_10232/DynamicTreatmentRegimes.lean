@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Leonardo Cella, Ryan Martin, "Direct and
    approximately valid probabilistic inference on a class of statistical functionals",
-   arXiv:2112.10232 (v1), https://arxiv.org/abs/2112.10232, DOI:
+   arXiv:2112.10232 (v2), https://arxiv.org/abs/2112.10232, DOI:
    https://doi.org/10.1016/j.ijar.2022.09.011. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -23,7 +23,7 @@ import TauCeti.Probability.Independence.Conditional
 /-!
 # Dynamic Treatment Regimes: Causal Identification, Q-Learning, and Optimal Regimes
 
-Formalizes Section 5 of `arXiv:2112.10232v1` under standard Lean axioms on canonical
+Formalizes Section 5 of `arXiv:2112.10232v2` under standard Lean axioms on canonical
 `PaperLib.Statistics.Causal.PotentialOutcome` carriers (`ProbabilityTheory.realizedOutcome`,
 `ProbabilityTheory.IsUnconfounded`, `ProbabilityTheory.propensityScore`) for binary treatments.
 

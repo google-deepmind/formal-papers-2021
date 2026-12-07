@@ -48,7 +48,7 @@ Corresponds to `main.tex` (`arXiv:2105.05373v1`):
   `tendstoInDistribution_studentized_of_normal`, `tendsto_waldInterval_coverage`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_05373
 
@@ -67,7 +67,7 @@ noncomputable def waldInterval (psiHat sigmaHat : ℝ) (n : ℕ) (z : ℝ) : Set
 lemma waldInterval_def (psiHat sigmaHat : ℝ) (n : ℕ) (z : ℝ) :
     waldInterval psiHat sigmaHat n z =
       Set.Icc (psiHat - z * sigmaHat / Real.sqrt (n : ℝ))
-        (psiHat + z * sigmaHat / Real.sqrt (n : ℝ)) := rfl
+        (psiHat + z * sigmaHat / Real.sqrt (n : ℝ)) := by rfl
 
 /-- Membership in `waldInterval`: when $n \ge 1$ and $\hat{\sigma}_n > 0$,
 $\psi_0 \in \mathrm{waldInterval}\,\hat{\psi}_n\,\hat{\sigma}_n\,n\,z \iff

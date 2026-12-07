@@ -23,7 +23,7 @@ canonical sample space `CanonicalSpace := ℕ → ℝ`, canonical coordinate ran
 `canonicalRV`, partial sums `canonicalPartialSum`, the natural filtration `canonicalFiltration`,
 and the kernel-generated credal family of probability laws `canonicalLawSet` (and its i.i.d.
 specialization `canonicalIIDLawSet`) via Mathlib's Ionescu–Tulcea trajectory theorem
-(`Kernel.trajMeasure`), together with Proposition 2.1 (`\label{prop23}`, eq. `(2.2)`).
+(`Kernel.trajMeasure`), together with Proposition 2.1 (eq. `(2.2)`).
 
 ## Main declarations
 
@@ -54,7 +54,7 @@ specialization `canonicalIIDLawSet`) via Mathlib's Ionescu–Tulcea trajectory t
 
 Reference: `main.tex` (Section 2, lines 174–215).
 
-* `\label{e1}` (eq. `(2.1)`): `canonicalLawSet`, `canonicalLawSet_def`, `mem_canonicalLawSet_iff`,
+* Eq. `(2.1)`: `canonicalLawSet`, `canonicalLawSet_def`, `mem_canonicalLawSet_iff`,
   `trajMeasure_mem_canonicalLawSet`, `canonicalIIDLawSet`, `canonicalIIDLawSet_def`,
   `mem_canonicalIIDLawSet_iff`, `isProbabilityMeasure_of_mem_canonicalLawSet`,
   `nonempty_canonicalLawSet`, `productMeasure_mem_canonicalIIDLawSet`,
@@ -63,7 +63,7 @@ Reference: `main.tex` (Section 2, lines 174–215).
   `lintegral_map_frestrictLe_succ_trajMeasure`, `canonicalLawSet_cylinder_measure_zero`,
   `canonicalLawSet_cylinder_measure_succ`, `canonicalLawSet_cylinder_real_zero`,
   `canonicalLawSet_cylinder_real_succ`.
-* `\label{prop23}` (eq. `(2.2)`): `condExp_canonicalFiltration_zero_trajMeasure`,
+* `Proposition 2.1` (eq. `(2.2)`): `condExp_canonicalFiltration_zero_trajMeasure`,
   `condExp_canonicalFiltration_succ_trajMeasure`, `condExp_canonicalRV_le_upperExpectation`,
   `neg_upperExpectation_neg_le_condExp_canonicalRV`.
 

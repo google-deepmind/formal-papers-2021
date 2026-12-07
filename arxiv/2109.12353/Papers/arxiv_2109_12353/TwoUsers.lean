@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Avijit Mandal, Rajarshi Bhattacharjee,
    Abhishek Sinha, "Optimizing Age-of-Information in Adversarial Environments with Channel State
-   Information", arXiv:2109.12353 (v1), https://arxiv.org/abs/2109.12353. Original paper
+   Information", arXiv:2109.12353 (v2), https://arxiv.org/abs/2109.12353. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.Tactic
 # Competitive Ratio of the `MA-CSIT` Policy for $N = 2$ Users
 
 This module formalizes Section III-A (*Competitive ratio of the `MA-CSIT` policy for $N = 2$
-users*) of arXiv:2109.12353v1 (the Section IV-A tightness construction and non-vacuity witness
+users*) of arXiv:2109.12353v2 (the Section IV-A tightness construction and non-vacuity witness
 live in `Papers/arxiv_2109_12353/TwoUsersSimulation.lean`):
 
 - **Equation (3)** (`eq3_twoUser_intervalCost_diff`) and **Equation (5)**

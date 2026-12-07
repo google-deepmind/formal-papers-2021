@@ -1,10 +1,12 @@
-# Formalization of *A dynamical argument for a Ramsey property* (`arXiv:2104.02358v1`)
+# Formalization of *A dynamical argument for a Ramsey property* (`arXiv:2104.02358v3`)
 
-Lean 4 (`v4.36.0`, `module` system) formalization of Enhui Shi and Hui Xu, *"A dynamical argument for a Ramsey property"* (`arXiv:2104.02358v1`, `main.tex`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 (`v4.36.0`, `module` system) formalization of Enhui Shi and Hui Xu, *"A dynamical argument for a Ramsey property"* (`arXiv:2104.02358v3`, `main.tex`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-Source: Enhui Shi and Hui Xu, *"A dynamical argument for a Ramsey property"*, `arXiv:2104.02358v1` (`main.tex`).
+Source: Enhui Shi and Hui Xu, *"A dynamical argument for a Ramsey property"*, `arXiv:2104.02358v3` (`main.tex`).
 
 ### 1. Finite-Scale Diameter-Covering Inequality (Section 1, line 150)
 
@@ -44,7 +46,7 @@ Source: Enhui Shi and Hui Xu, *"A dynamical argument for a Ramsey property"*, `a
 - **Title**: *A dynamical argument for a Ramsey property*
 - **Author(s)**: Enhui Shi, Hui Xu
 - **Copyright**: Copyright © 2021 Enhui Shi, Hui Xu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.02358 (`arXiv:2104.02358v1`); arXiv math.DS (2021)
+- **Source**: https://arxiv.org/abs/2104.02358 (`arXiv:2104.02358v3`); arXiv math.DS (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` form an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

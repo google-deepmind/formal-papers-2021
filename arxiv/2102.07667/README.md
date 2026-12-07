@@ -1,6 +1,8 @@
 # Ban–Linial's Conjecture and treelike snarks (`arxiv-2102.07667`)
 
-Complete Lean 4 formalization of Jean Paul Zerafa, *"Ban–Linial's Conjecture and treelike snarks"*, `arXiv:2102.07667v1` (*Journal of Graph Theory*, 2022, DOI: `10.1002/jgt.22837`), proving that every treelike snark admits a $2$-bisection under standard Lean axioms.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Complete Lean 4 formalization of Jean Paul Zerafa, *"Ban–Linial's Conjecture and treelike snarks"*, `arXiv:2102.07667v2` (*Journal of Graph Theory*, 2022, DOI: `10.1002/jgt.22837`), proving that every treelike snark admits a $2$-bisection under standard Lean axioms.
 
 ## Main Results & Source Correspondence
 
@@ -38,7 +40,7 @@ General library foundations added in `PaperLib/`:
 
 See `## Formalization Notes` (`None.`).
 
-- **Paper**: Jean Paul Zerafa, *"Ban–Linial's Conjecture and treelike snarks"*, `arXiv:2102.07667v1` (*Journal of Graph Theory*, 2022, DOI: `10.1002/jgt.22837`)
+- **Paper**: Jean Paul Zerafa, *"Ban–Linial's Conjecture and treelike snarks"*, `arXiv:2102.07667v2` (*Journal of Graph Theory*, 2022, DOI: `10.1002/jgt.22837`)
 - **Compiled source**: `Manuscript.tex`
 
 ## Source & Attribution
@@ -46,7 +48,7 @@ See `## Formalization Notes` (`None.`).
 - **Title**: *Ban–Linial's Conjecture and treelike snarks*
 - **Author(s)**: Jean Paul Zerafa
 - **Copyright**: Copyright © 2022 Jean Paul Zerafa (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.07667 (`arXiv:2102.07667v1`); DOI: https://doi.org/10.1002/jgt.22837; Journal of Graph Theory (Rank #106)
+- **Source**: https://arxiv.org/abs/2102.07667 (`arXiv:2102.07667v2`); DOI: https://doi.org/10.1002/jgt.22837; Journal of Graph Theory (Rank #106)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

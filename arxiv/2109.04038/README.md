@@ -1,10 +1,12 @@
 # A Series Acceleration Algorithm for the Gamma–Pareto (Type I) Convolution and Related Functions
 
-Lean 4 formalization of Carl A. Wesolowski, Jane Alcorn, and Geoffrey T. Tucker, *A series acceleration algorithm for the gamma-Pareto (type I) convolution and related functions of interest for pharmacokinetics* (`arXiv:2109.04038v1`, DOI `10.1007/s10928-021-09779-4`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Carl A. Wesolowski, Jane Alcorn, and Geoffrey T. Tucker, *A series acceleration algorithm for the gamma-Pareto (type I) convolution and related functions of interest for pharmacokinetics* (`arXiv:2109.04038v2`, DOI `10.1007/s10928-021-09779-4`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-This file documents mathematical statement discrepancies identified while formalizing Carl A. Wesolowski, Jane Alcorn, and Geoffrey T. Tucker, *A series acceleration algorithm for the gamma-Pareto (type I) convolution and related functions of interest for pharmacokinetics* (`arXiv:2109.04038v1`, `New_GPC_algorithm_accepted_pdflatex.tex`). Each item includes both a compiling counterexample under the paper's standing parameter hypotheses (`0 < a`, `0 < b`, `0 < α` with `α ∉ ℕ`, `0 < β < t`) and the amended theorem proved under standard Lean axioms.
+This file documents mathematical statement discrepancies identified while formalizing Carl A. Wesolowski, Jane Alcorn, and Geoffrey T. Tucker, *A series acceleration algorithm for the gamma-Pareto (type I) convolution and related functions of interest for pharmacokinetics* (`arXiv:2109.04038v2`, `New_GPC_algorithm_accepted_pdflatex.tex`). Each item includes both a compiling counterexample under the paper's standing parameter hypotheses (`0 < a`, `0 < b`, `0 < α` with `α ∉ ℕ`, `0 < β < t`) and the amended theorem proved under standard Lean axioms.
 
 ### 1. Positive-Integer Shape Parameters `a ∈ ℕ_{≥ 1}` in the Long-Time Series
 
@@ -76,7 +78,7 @@ This file documents mathematical statement discrepancies identified while formal
 - **Title**: *A series acceleration algorithm for the gamma-Pareto (type I) convolution and related functions of interest for pharmacokinetics*
 - **Author(s)**: Carl A. Wesolowski, Jane Alcorn, Geoffrey T. Tucker
 - **Copyright**: Copyright © 2021 Carl A. Wesolowski, Jane Alcorn, Geoffrey T. Tucker (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.04038 (`arXiv:2109.04038v1`); DOI: https://doi.org/10.1007/s10928-021-09779-4
+- **Source**: https://arxiv.org/abs/2109.04038 (`arXiv:2109.04038v2`); DOI: https://doi.org/10.1007/s10928-021-09779-4
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

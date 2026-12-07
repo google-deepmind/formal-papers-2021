@@ -60,7 +60,7 @@ non-monotonicity, strict monotonicity, and strict concavity.
 
 ## Source correspondence
 
-Corresponds to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v2`),
+Corresponds to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v3`),
 Section 5, Example 5.4 (`\label{examp:mon}`, lines 1245–1341).
 
 ## Formalization Notes

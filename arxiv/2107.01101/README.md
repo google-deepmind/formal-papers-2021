@@ -1,5 +1,7 @@
 # Network Design with Service Requirements: Scaling-up the Size of Solvable Problems (`arXiv:2107.01101v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical formulations, complexity reductions, relaxation theory, counterexample networks, labeling algorithms, column-generation duality, branching equivalences, and valid inequalities from **Naga V. C. Gudapati, Enrico Malaguti, and Michele Monaci**, *Network Design with Service Requirements: Scaling-up the Size of Solvable Problems* (`arXiv:2107.01101v1`, 2021-07-02, compiled source lines 1–1319 strictly before `\end{document}`).
 
 ## Source & Attribution

@@ -28,7 +28,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 This module formalizes the second part of Section 5 (`\label{sec4}`, lines 1183–1339) of Angèle
 Bouley and Claudio Landim, *Thermodynamics of nonequilibrium driven diffusive systems in weak
-contact with boundary reservoirs* (`arXiv:2112.01091v1`), building on
+contact with boundary reservoirs* (`arXiv:2112.01091v2`), building on
 `Papers.arxiv_2112_01091.EquilibriumTransformations`, all proved under standard Lean axioms:
 
 1. **Quasi-static transformations and thermodynamic optimality** (`rescaleTime`,

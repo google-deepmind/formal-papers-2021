@@ -1,5 +1,7 @@
 # Mitigating Noise-Induced Gradient Vanishing in Variational Quantum Algorithm Training
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Mitigating Noise-Induced Gradient Vanishing in Variational Quantum Algorithm Training* by Anbang Wu, Gushu Li, Yufei Ding, and Yuan Xie (`arXiv:2111.13209`), proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of *Mitigating Noise-Induced Gradient Vanishing in Variatio
 - **Title**: *Mitigating Noise-Induced Gradient Vanishing in Variational Quantum Algorithm Training*
 - **Author(s)**: Anbang Wu, Gushu Li, Yufei Ding, Yuan Xie
 - **Copyright**: Copyright © 2021 Anbang Wu, Gushu Li, Yufei Ding, Yuan Xie (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.13209 (`arXiv:2111.13209`)
+- **Source**: https://arxiv.org/abs/2111.13209 (`arXiv:2111.13209v1`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

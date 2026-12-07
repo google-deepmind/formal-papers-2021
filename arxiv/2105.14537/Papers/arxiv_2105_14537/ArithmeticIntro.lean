@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -26,9 +26,9 @@ import TauCeti.NumberTheory.LSeries.SumCoeff
 /-!
 # Arithmetic Introduction: Prime Factorizations, Mertens Sums, and Totient Asymptotics
 
-Formalization of Section 1 (``--``, ``--``, and
-`fib.tex:299-301`) of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v1`),
-complementing `` and `` in `Papers.arxiv_2105_14537.FareyGraph`.
+Formalization of Section 1 ((1.1)--(1.4), (1.6)--(1.7), and
+`fib.tex:299-301`) of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v2`),
+complementing (1.5) and (2.1) in `Papers.arxiv_2105_14537.FareyGraph`.
 Uses canonical `ArithmeticFunction.mertensNat` from
 `PaperLib.NumberTheory.ArithmeticFunction.Mertens.Basic`.
 
@@ -77,17 +77,17 @@ Uses canonical `ArithmeticFunction.mertensNat` from
 
 ## Source correspondence
 
-- `` (`fib.tex:233-239`): `Papers.arxiv_2105_14537.indecomposable_gt_one_eq_primes`,
+- Equation (1.1) (`fib.tex:233-239`): `Papers.arxiv_2105_14537.indecomposable_gt_one_eq_primes`,
   `Papers.arxiv_2105_14537.pnatMulEquivFinsuppPrimes`,
   `Papers.arxiv_2105_14537.toAdd_pnatMulEquivFinsuppPrimes_apply`,
   `Papers.arxiv_2105_14537.coe_pnatMulEquivFinsuppPrimes_symm_apply`.
-- `` (`fib.tex:240-247`):
+- Equation (1.2) (`fib.tex:240-247`):
   `Papers.arxiv_2105_14537.inv_riemannZeta_eq_eulerProduct_and_LSeries_moebius`,
   `Papers.arxiv_2105_14537.forall_lSeriesConverges_moebius_half_lt_re_iff`,
   `Papers.arxiv_2105_14537.riemannHypothesis_of_forall_lSeriesConverges_moebius`,
   `Papers.arxiv_2105_14537.differentiableOn_inv_riemannZeta_half_lt_re_iff`,
   `Papers.arxiv_2105_14537.exists_differentiableOn_eq_inv_riemannZeta_half_lt_re_iff`.
-- `` (`fib.tex:248-260`): `ArithmeticFunction.mertensNat`,
+- Equation (1.3) (`fib.tex:248-260`): `ArithmeticFunction.mertensNat`,
   `Papers.arxiv_2105_14537.quasiRiemannHypothesis_of_mertensNat_isBigO`,
   `Papers.arxiv_2105_14537.riemannHypothesis_of_forall_mertensNat_isBigO_rpow`,
   `Papers.arxiv_2105_14537.riemannHypothesis_of_mertensNat_isBigO_sqrt_mul_log`,
@@ -96,11 +96,11 @@ Uses canonical `ArithmeticFunction.mertensNat` from
   `Papers.arxiv_2105_14537.mertensNat_eq_one_add_sum_coprime_add_le_exp`,
   `Papers.arxiv_2105_14537.mertensNat_isBigO_id`,
   `Papers.arxiv_2105_14537.mertensNat_isBigO_mul_log`.
-- `` (`fib.tex:261-265`): `Papers.arxiv_2105_14537.posRatMulEquivFinsuppPrimes`,
+- Equation (1.4) (`fib.tex:261-265`): `Papers.arxiv_2105_14537.posRatMulEquivFinsuppPrimes`,
   `Papers.arxiv_2105_14537.toAdd_posRatMulEquivFinsuppPrimes_apply`,
   `Papers.arxiv_2105_14537.coe_posRatMulEquivFinsuppPrimes_symm_apply`,
   `Papers.arxiv_2105_14537.toAdd_posRatMulEquivFinsuppPrimes_orderIsoPosRat_apply`.
-- `` (`fib.tex:273-285`): `Papers.arxiv_2105_14537.posRatBoundedFinset`,
+- Equation (1.6) (`fib.tex:273-285`): `Papers.arxiv_2105_14537.posRatBoundedFinset`,
   `Papers.arxiv_2105_14537.mem_posRatBoundedFinset`,
   `Papers.arxiv_2105_14537.sum_totient_eq_one_add_card_posRatBoundedFinset`,
   `Papers.arxiv_2105_14537.sum_totient_eq_one_add_sum_moebius_mul_card`,
@@ -108,7 +108,7 @@ Uses canonical `ArithmeticFunction.mertensNat` from
   `Papers.arxiv_2105_14537.totient_error_prime_sub`,
   `Papers.arxiv_2105_14537.not_totient_error_isLittleO_id`,
   `Papers.arxiv_2105_14537.not_totient_error_isBigO_sqrt_mul_log`.
-- `` (`fib.tex:286-298`): `Papers.arxiv_2105_14537.totient_local_eulerFactor_eq`,
+- Equation (1.7) (`fib.tex:286-298`): `Papers.arxiv_2105_14537.totient_local_eulerFactor_eq`,
   `Papers.arxiv_2105_14537.LSeries_totient_eq_riemannZeta_div_and_eulerProduct`,
   `Papers.arxiv_2105_14537.tendsto_sub_two_mul_riemannZeta_sub_one_div`,
   `Papers.arxiv_2105_14537.tendsto_riemannZeta_sub_one_div_nhds_one`,
@@ -122,7 +122,7 @@ Uses canonical `ArithmeticFunction.mertensNat` from
 
 ## Formalization Notes
 
-- **Remainder exponent in `` (`arXiv:2105.14537v1`, `fib.tex:282`)**: Using the
+- **Remainder exponent in Equation (1.6) (`arXiv:2105.14537v2`, `fib.tex:282`)**: Using the
   convention `{α} = 1` unconditionally and `{α} = α` iff `RiemannHypothesis` (`fib.tex:240-241`),
   line 282 writes $\sum_{n=1}^R \Phi(n) = \frac{R^2}{2 \zeta(2)} + O(R^{\{1/2\}} \log R)$. While the
   unconditional `{1/2} = 1` case $O(R \log R)$ holds by Mertens's 1874 theorem
@@ -763,7 +763,7 @@ theorem mertensNat_isBigO_id :
   rw [one_mul, Real.norm_eq_abs, Real.norm_of_nonneg (Nat.cast_nonneg R)]
   exact_mod_cast ArithmeticFunction.abs_mertensNat_le R
 
-/-- Unconditional bound $M(R) = O(R \log R)$ corresponding to $\{1 / 2\} = 1$ in ``. -/
+/-- Unconditional bound $M(R) = O(R \log R)$ corresponding to $\{1 / 2\} = 1$ in (1.3). -/
 theorem mertensNat_isBigO_mul_log :
     (fun R : ℕ ↦ (ArithmeticFunction.mertensNat R : ℝ)) =O[Filter.atTop]
       (fun R : ℕ ↦ (R : ℝ) * Real.log R) := by
@@ -820,7 +820,7 @@ theorem sum_totient_eq_one_add_card_posRatBoundedFinset {R : ℕ} (hR : 1 ≤ R)
     rw [Function.onFun, Finset.disjoint_left]
     exact fun _ hv₁ hv₂ ↦ hne ((Finset.mem_filter.mp hv₁).2.symm.trans (Finset.mem_filter.mp hv₂).2)
 
-/-- Möbius-inversion lattice-triangle identity (``): for every $R \ge 1$,
+/-- Möbius-inversion lattice-triangle identity ((1.6)): for every $R \ge 1$,
 $\sum_{n=1}^R \Phi(n) = 1 + \sum_{n=1}^R \mu(n) \cdot \#\{(x, y) \in \mathbb{N}^+ \times
 \mathbb{N}^+ \mid n (x + y) \le R\}$. -/
 theorem sum_totient_eq_one_add_sum_moebius_mul_card {R : ℕ} (hR : 1 ≤ R) :
@@ -904,7 +904,7 @@ private lemma two_mul_riemannZeta_two_re : 2 * (riemannZeta 2).re = Real.pi ^ 2 
   have hre : (((Real.pi : ℂ) ^ 2 / 6)).re = Real.pi ^ 2 / 6 := by norm_cast
   linarith [congrArg Complex.re riemannZeta_two, hre]
 
-/-- Unconditional Mertens totient asymptotic (`` with $\{1 / 2\} = 1$):
+/-- Unconditional Mertens totient asymptotic ((1.6) with $\{1 / 2\} = 1$):
 $\sum_{n=1}^R \Phi(n) - \frac{R^2}{2 \zeta(2)} = O(R \log R)$ as $R \to \infty$. -/
 theorem sum_totient_sub_div_two_mul_riemannZeta_two_isBigO :
     (fun R : ℕ ↦
@@ -951,7 +951,7 @@ theorem totient_error_prime_sub {p : ℕ} (hp : p.Prime) :
           linarith [hsum]
     _ = (1 - 6 / Real.pi ^ 2) * (p : ℝ) - (1 - 3 / Real.pi ^ 2) := by field_simp; ring
 
-/-- **Erratum disproof (``, $o(R)$ failure)**: the summatory totient remainder
+/-- **Erratum disproof (Equation (1.6), $o(R)$ failure)**: the summatory totient remainder
 $\sum_{n=1}^R \Phi(n) - \frac{R^2}{2 \zeta(2)}$ is unconditionally not $o(R)$ as $R \to \infty$. -/
 theorem not_totient_error_isLittleO_id :
     ¬ ((fun R : ℕ ↦
@@ -979,9 +979,9 @@ theorem not_totient_error_isLittleO_id :
     rw [hsub]; nlinarith [show (0 : ℝ) < 3 / Real.pi ^ 2 by positivity]
   linarith [(le_abs_self (E p - E (p - 1))).trans (abs_sub _ _)]
 
-/-- **Erratum disproof (``, $O(R^{1/2} \log R)$ failure)**: the summatory totient
+/-- **Erratum disproof (Equation (1.6), $O(R^{1/2} \log R)$ failure)**: the summatory totient
 remainder $\sum_{n=1}^R \Phi(n) - \frac{R^2}{2 \zeta(2)}$ is unconditionally not
-$O(R^{1/2} \log R)$ as $R \to \infty$ (so the $\{1 / 2\} = 1 / 2$ bound in `` does
+$O(R^{1/2} \log R)$ as $R \to \infty$ (so the $\{1 / 2\} = 1 / 2$ bound in (1.6) does
 not hold even under `RiemannHypothesis`). -/
 theorem not_totient_error_isBigO_sqrt_mul_log :
     ¬ ((fun R : ℕ ↦
@@ -997,7 +997,7 @@ theorem not_totient_error_isBigO_sqrt_mul_log :
   filter_upwards [Filter.eventually_ge_atTop 1] with R hR
   rw [← Real.rpow_add (Nat.cast_pos.mpr hR)]; norm_num
 
-/-- Local prime-power geometric sum evaluation in `` (`fib.tex:289-292`): for every
+/-- Local prime-power geometric sum evaluation in (1.7) (`fib.tex:289-292`): for every
 prime $p$ and $\mathrm{Re}(s) > 1$,
 $1 + (1 - p^{-1}) \sum_{n=0}^\infty p^{(n + 1)(1 - s)} = \frac{1 - p^{-s}}{1 - p^{1 - s}}$. -/
 theorem totient_local_eulerFactor_eq (p : Nat.Primes) {s : ℂ} (hs : 1 < s.re) :
@@ -1027,7 +1027,7 @@ theorem totient_local_eulerFactor_eq (p : Nat.Primes) {s : ℂ} (hs : 1 < s.re) 
       = ((1 - r) + (r - q⁻¹ * r)) / (1 - r) := by rw [div_eq_mul_inv]; field_simp
     _ = (1 - q ^ (-s)) / (1 - r) := by rw [hinv_mul]; ring
 
-/-- Dirichlet series and Euler product for Euler's totient function (``): for
+/-- Dirichlet series and Euler product for Euler's totient function ((1.7)): for
 $\mathrm{Re}(s) > 2$,
 $\sum_{n \ge 1} \frac{\Phi(n)}{n^s} = \frac{\zeta(s - 1)}{\zeta(s)} =
 \prod_{p \in \mathcal{P}} \frac{1 - p^{-s}}{1 - p^{1 - s}}$. -/

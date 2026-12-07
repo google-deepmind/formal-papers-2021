@@ -21,7 +21,7 @@ import Mathlib.Algebra.Polynomial.HasseDeriv
 # Concluding Remarks on Spectrum of Low-Degree Functions and Query Complexity Lower Bounds
 
 This module formalizes the four concluding remarks of Eskenazis and Ivanisvili,
-*Learning low-degree functions from a logarithmic number of random queries* (`arXiv:2109.10162v1`):
+*Learning low-degree functions from a logarithmic number of random queries* (`arXiv:2109.10162v3`):
 (1) level-$\ell$ Rademacher projections $\mathrm{Rad}_\ell f$, the harmonic extension $\tilde{f}$ on
 $[-1, 1]^n$, ray polynomials $h_x(t)$, and V. A. Markov / Chebyshev derivative bounds;
 (2) level-$\ell$ $\ell_1$-Fourier growth bounds via Bohnenblust–Hille and the unconditional

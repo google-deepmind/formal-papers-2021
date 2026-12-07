@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Akrout, Volodymyr Shyianov, Faouzi
    Bellili, Amine Mezghani, Robert W. Heath, "Achievable Rate of Near-Field Communications Based
-   on Physically Consistent Models", arXiv:2111.08928 (v1), https://arxiv.org/abs/2111.08928.
+   on Physically Consistent Models", arXiv:2111.08928 (v2), https://arxiv.org/abs/2111.08928.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 This module formalizes the electromagnetic wave parameters, circuit-theoretic two-port SISO
 network model, continuous-time frequency-domain achievable rate, and Chu's $\mathrm{TM}_1$
 electric antenna equivalent RLC circuit from Sections I and II of Akrout et al.
-(`arXiv:2111.08928v1`), proved under standard Lean axioms.
+(`arXiv:2111.08928v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -77,7 +77,7 @@ electric antenna equivalent RLC circuit from Sections I and II of Akrout et al.
 
 ## Formalization Notes
 
-* In Section II.C, Eq. (3a) (``, line 284 of `arXiv:2111.08928v1`),
+* In Section II.C, Eq. (3a) (``, line 284 of `arXiv:2111.08928v2`),
   the third term inside the parenthetical factor of $V_1(f)$ is printed with an extra factor of $j$
   in the denominator as $1 + \frac{1}{jka} - \frac{1}{j(ka)^2}$ instead of $1 + \frac{1}{jka} -
   \frac{1}{(ka)^2}$ (compare Appendix A, Eq. (32b), line 961, where the corresponding transverse

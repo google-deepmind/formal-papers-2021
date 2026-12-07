@@ -13,7 +13,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Brian D. Sittinger and Vickie V. Chen,
-"The Density of Tuples Restricted by Relatively r-Prime Conditions", arXiv:2106.14061 (v1),
+"The Density of Tuples Restricted by Relatively r-Prime Conditions", arXiv:2106.14061 (v2),
 https://arxiv.org/abs/2106.14061. Original paper copyright (c) 2021 Brian D. Sittinger and
 Vickie V. Chen, licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
@@ -34,7 +34,7 @@ import Mathlib.Topology.Instances.Real.Lemmas
 
 This module formalizes the foundational definitions, reductions, local residue-tuple counts, and
 analytic convergence helpers for Brian D. Sittinger and Vickie V. Chen, *The Density of Tuples
-Restricted by Relatively `r`-Prime Conditions* (`arXiv:2106.14061v1`):
+Restricted by Relatively `r`-Prime Conditions* (`arXiv:2106.14061v2`):
 
 1. **Graph-wise relative primality**: `SimpleGraph.IsGraphRelativelyPrime` and extremal cases `⊥`
    and `⊤`.
@@ -93,7 +93,7 @@ Restricted by Relatively `r`-Prime Conditions* (`arXiv:2106.14061v1`):
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2106.14061v1`):
+- `main.tex` (`arXiv:2106.14061v2`):
   - Section 1, Definitions 1.1–1.4 and remarks (`main.tex` lines 57–83, 295–296):
     `SimpleGraph.IsGraphRelativelyPrime`, `Ideal.IsRelativelyRPrime`,
     `UniformHypergraph.IsRelativelyRPrime`, `Ideal.IsJWiseRelativelyRPrime`,
@@ -109,7 +109,7 @@ Restricted by Relatively `r`-Prime Conditions* (`arXiv:2106.14061v1`):
 
 ## Formalization Notes
 
-- In `arXiv:2106.14061v1`, the intermediate residue-tuple count displays for $A_k^{(\mathfrak{p})}$
+- In `arXiv:2106.14061v2`, the intermediate residue-tuple count displays for $A_k^{(\mathfrak{p})}$
   and $A_k^{(f)}$ (`main.tex` lines 171 and 364, echoed in lines 141, 176, 183, 205, 340, 367,
   373) include a superfluous factor $\mathfrak{N}(\mathfrak{p}^r)^k$ (respectively
   $(q^{r \deg f})^k$). Fixing the $k$-element zero-coordinate set in $Q^m$ leaves

@@ -1,5 +1,7 @@
 # Ackermann's Function in Iterative Form: A Proof Assistant Experiment (`arXiv:2104.11157`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free Lean 4 (`v4.36.0`) formalization under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`) of Lawrence C. Paulson's paper proving the
 termination of an iterative stack-based term rewriting system for Ackermann's function and its
@@ -15,7 +17,7 @@ None. See `## Formalization Notes`.
 - **Author**: Lawrence C. Paulson
 - **Copyright**: Copyright © 2021 Lawrence C. Paulson (retained under the Creative Commons license
   below).
-- **Source**: <https://arxiv.org/abs/2104.11157> (`arXiv:2104.11157`, LaTeX source
+- **Source**: <https://arxiv.org/abs/2104.11157> (`arXiv:2104.11157v2`, LaTeX source
   `Ack.tex`); published in *Bulletin of Symbolic Logic*, Vol. 27,
   Issue 4, December 2021, pp. 426–435, DOI: `10.1017/bsl.2021.47`.
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0),

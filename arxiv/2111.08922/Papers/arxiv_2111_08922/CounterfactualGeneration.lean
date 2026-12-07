@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shaojie Xu, Joel Vaughan, Jie Chen, Aijun
    Zhang, Agus Sudjianto, "Traversing the Local Polytopes of ReLU Neural Networks: A Unified
-   Approach for Network Verification", arXiv:2111.08922 (v1), https://arxiv.org/abs/2111.08922.
+   Approach for Network Verification", arXiv:2111.08922 (v2), https://arxiv.org/abs/2111.08922.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2111_08922.VerificationApplications
 # Counterfactual Sample Generation via Dynamic Shrinking Traversal (`arXiv:2111.08922`, §5.2)
 
 Formalizes Section 5.2 of Xu, Vaughan, Chen, Zhang, and Sudjianto (*Traversing the Local Polytopes
-of ReLU Neural Networks: A Unified Approach for Network Verification*, `arXiv:2111.08922v1`) under
+of ReLU Neural Networks: A Unified Approach for Network Verification*, `arXiv:2111.08922v2`) under
 standard Lean axioms on canonical `TauCeti.Neuromanifold.MLPSpec`, `Optimization`, `Finset.softmax`,
 and `WithLp` (`PiLp`) carriers, together with the joint intended-domain verification witness for
 Section 5:
@@ -51,7 +51,7 @@ Section 5:
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2111.08922v1`):
+- `main.tex` (`arXiv:2111.08922v2`):
   - §5.2 (``, lines 508–543, ``,
     ``, ``):
     `exists_binary_boundary_proj_erratum`, `repairedBinaryCounterfactualSet`,

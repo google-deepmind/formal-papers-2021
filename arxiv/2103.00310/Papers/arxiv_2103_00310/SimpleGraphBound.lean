@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: K. V. Chelpanov, "Alternative proof of
-   upper bound of spanning trees in a graph", arXiv:2103.00310 (v1),
+   upper bound of spanning trees in a graph", arXiv:2103.00310 (v3),
    https://arxiv.org/abs/2103.00310. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import PaperLib.Combinatorics.MatrixTree.SpectralKirchhoff
 # Spectral-Majorization Upper Bound on Spanning Trees of Simple Graphs
 
 This module formalizes Sections 1–4 (up to Section 4.1) of K. V. Chelpanov, *"Alternative proof
-of upper bound for spanning trees in a graph"* (`arXiv:2103.00310v1`), under standard Lean axioms.
+of upper bound for spanning trees in a graph"* (`arXiv:2103.00310v3`), under standard Lean axioms.
 
 Given a finite simple graph `G : SimpleGraph V` on a nonempty vertex set `V` of cardinality
 `n = Fintype.card V` with sorted ascending vertex degrees `d₁ ≤ ⋯ ≤ dₙ` (`sortedDegree G`) and

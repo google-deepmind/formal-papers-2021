@@ -1,5 +1,7 @@
 # Simplicial-like Identities for The Paths and The Regular Paths on Discrete Sets (`arXiv:2107.09868v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 This document records statement discrepancies encountered while formalizing Shiquan Ren, *"Simplicial-like Identities for The Paths and The Regular Paths on Discrete Sets"*, `arXiv:2107.09868v1` (`main.tex`). Each item cites the compiled source location in `arXiv:2107.09868v1`, explains the mathematical discrepancy, and references both the compiling `Fin 3` counterexample and the sharp amended statement in `namespace Papers.arxiv_2107_09868`.

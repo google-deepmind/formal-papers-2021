@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sandro Mattarei, "A sandwich in thin Lie
-   algebras", arXiv:2102.12662 (v1), https://arxiv.org/abs/2102.12662 (Proc. Edinb. Math. Soc.,
+   algebras", arXiv:2102.12662 (v2), https://arxiv.org/abs/2102.12662 (Proc. Edinb. Math. Soc.,
    II. Ser. 65 (2022), 136-145). Original paper copyright (c) 2021 Sandro Mattarei, licensed under
    CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -24,7 +24,7 @@ $L(\mathfrak{sl}_3(F), 6)$ of affine type $A_2^{(2)}$ (thin whenever $(2 : F) \n
 $(3 : F) \ne 0$, with diamonds precisely in degrees $\equiv \pm 1 \pmod 6$, second diamond $L_5$,
 non-vanishing $\llbracket \llbracket L_{i-1}, y \rrbracket, y \rrbracket \ne 0$ for every positive
 multiple $i$ of $6$, and characteristic-$3$ failure of the covering property), adapted from
-Remark 8 and Section 3 of Sandro Mattarei, *A sandwich in thin Lie algebras* (`arXiv:2102.12662v1`,
+Remark 8 and Section 3 of Sandro Mattarei, *A sandwich in thin Lie algebras* (`arXiv:2102.12662v2`,
 `Sandwiches.tex`).
 
 ## Main declarations

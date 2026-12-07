@@ -28,7 +28,7 @@ their symmetry and positive definiteness, coarse constant reproduction, half-int
 rescaling and balanced Rayleigh condition-ratio equivalence, and a concrete non-half-integer
 non-symmetry counterexample from Sections 3 and 4 (`method.tex` and `experiments.tex`) of
 M. Griebel, M. A. Schweitzer, and L. Troska, *"A dimension-oblivious domain decomposition method
-based on space-filling curves"*, SISC 2023 (`arXiv:2110.11211v2`) under standard Lean axioms:
+based on space-filling curves"*, SISC 2023 (`arXiv:2110.11211v3`) under standard Lean axioms:
 
 1. **One- and two-level SFC Schwarz operators**: unweighted (`sfcOneLevelUnweightedInv`), general
    weighted (`sfcOneLevelWeightedInv`), multiplicity-weighted (`sfcOneLevelMultiplicityInv`), and

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Emir Syahreza Fadhilla, Bobby Eka Gunara,
    Ardian Nata Atmaja, "BPS Skyrmions of Generalized Skyrme Model In Higher Dimensions",
-   arXiv:2108.08694 (v1), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
+   arXiv:2108.08694 (v3), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -46,7 +46,7 @@ import TauCeti.RingTheory.MvPolynomial.Symmetric.Sum
 # Radial Euler–Lagrange Field Equations (Appendices B.1 and B.2)
 
 Formalization of Appendices B.1 and B.2 (lines 542–603) of Fadhilla–Gunara–Atmaja
-(`arXiv:2108.08694v1`) under standard Lean axioms:
+(`arXiv:2108.08694v3`) under standard Lean axioms:
 
 - **Appendix B.1**: Sphere-constraint projection identity `sphereConstraint_projection_identity`,
   radial potential projection identity, repaired radial field equation `firstSubmodelRadialEL`
@@ -566,7 +566,7 @@ theorem skyrmeCofactorH_hedgehogEven_zero_zero {N : ℕ} (hN : 1 ≤ N) (w : Fin
     show 2 * N - N = N by omega, esymm_hedgehogEven_update_zero hN]; ring
 
 /-- Cofactor-strain contraction `H_i^j(N, 2N) D_j^i` on `hedgehogStrainEigenvaluesEven`
-(line 589 of `arXiv:2108.08694v1`). -/
+(line 589 of `arXiv:2108.08694v3`). -/
 theorem sum_diag_skyrmeCofactorH_hedgehogEven {N : ℕ} (hN : 1 ≤ N) (w : Fin N → ℤ)
     (xiDeriv sinDivR : ℝ) :
     ∑ i : Fin (2 * N),

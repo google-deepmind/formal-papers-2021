@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Antonios Mitsopoulos, Michael Tsamparlis,
-   "Integrable time-dependent central potentials", arXiv:2111.08624 (v1),
+   "Integrable time-dependent central potentials", arXiv:2111.08624 (v2),
    https://arxiv.org/abs/2111.08624, DOI: https://doi.org/10.1016/j.physleta.2021.127825.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -22,7 +22,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 # Polar Reduction and One-Dimensional Direct Method
 
 Formalization of Section 2 (`sec.cenpot`, `eq.cp3`–`eq.cp6`, `eq.fx2`–`eq.fx4`,
-`eq.cp9.0`–`eq.cp9.5`) of `arXiv:2111.08624v1`:
+`eq.cp9.0`–`eq.cp9.5`) of `arXiv:2111.08624v2`:
 
 1. Planar polar coordinates, angular-momentum conservation (`exists_angMom_const`), reduction of
    the 2D central-force problem to the 1D radial Newtonian ODE for the effective potential

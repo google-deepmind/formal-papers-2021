@@ -35,20 +35,22 @@ import Mathlib.Topology.Order.IntermediateValue
 Formalization of the first half of Appendix C.2 (`ll. 1864–1948`) of Ha–Kim–Park
 (*Existence and emergent dynamics of quadratically separable states to the Lohe tensor model*,
 `arXiv:2103.17029v1`):
-- Repaired `Lemma C.1` (`\eqref{Y-15}`), with `M = max(L, L̃)`, Frobenius frequency diameters
+- Repaired `Lemma C.1` (`Eq. (C.11)`), with `M = max(L, L̃)`, Frobenius frequency diameters
   `D_F(Ω), D_F(Ψ)`, and sharp `(8|n| + 18) M F` linear-in-`M` coefficient.
-- Auxiliary cubic `dsomCubicG` (`\eqref{Y-19}`), critical point `dsomCritS` (`l. 1938`), critical
-  coupling `dsomKappaC` (`\eqref{Y-24}`), unique positive root pair `0 ≤ ν₁ < s_* < ν₂`
-  (`\eqref{Y-25}`), finite-time entrance barrier `L(t) < b` (`b ∈ (ν₁, ν₂)`), and
+- Auxiliary cubic `dsomCubicG` (`Eq. (C.13)`), critical point `dsomCritS` (`l. 1938`), critical
+  coupling `dsomKappaC` (`Eq. (C.14)`), unique positive root pair `0 ≤ ν₁ < s_* < ν₂`
+  (`Eq. (C.15)`), finite-time entrance barrier `L(t) < b` (`b ∈ (ν₁, ν₂)`), and
   `Proposition C.1` (`lim_{κ → ∞} limsup_{t → ∞} L(t) = 0`).
 
 ## Main declarations
 
 - **Differential inequalities (`Lemma C.1`)**: `repaired_lemmaC_1_dsomTotalAgg_hasDerivWithinAt`,
+  `repaired_lemmaC_1_dsomTotalAgg_hasDerivWithinAt_slack`,
   `repaired_lemmaC_1_dsomRelAgg_hasDerivWithinAt`.
 - **Cubic thresholds & `Proposition C.1`**: `dsomCubicG`, `dsomCritS`, `dsomKappaC`,
   `IsDSOMCubicRootPair`, `dsomCritS_pos_and_dsomCubicG_pos`, `existsUnique_dsomCubicRootPair`,
-  `dsomTotalAgg_nonneg`, `dsomTotalAgg_upper_bound`, `dsomTotalAgg_eventually_lt_of_lt_nu2`,
+  `dsomTotalAgg_nonneg`, `dsomTotalAgg_upper_bound`, `dsomSkew_eq_half_sq_dsomDiam`,
+  `dsomTotalAgg_eventually_lt_of_lt_nu2`, `dsomTotalAgg_eventually_lt_of_le_nu2`,
   `propC_1_practical_aggregation`.
 
 ## Source correspondence
@@ -63,11 +65,11 @@ Formalization of the first half of Appendix C.2 (`ll. 1864–1948`) of Ha–Kim�
 
 ## Formalization Notes
 
-- `Lemma C.1(2)` (`\eqref{Y-15}_2`, `main.tex:1896`) writes `L` instead of `M = max(L, L̃)`,
+- `Lemma C.1(2)` (`Eq. (C.11)_2`, `main.tex:1896`) writes `L` instead of `M = max(L, L̃)`,
   `(4n + 22)` instead of `(8n + 18)` (inherited from `Lemma B.2` / `Lemma 4.2`), and `‖·‖_∞`
   instead of Frobenius frequency diameter `D_F` (counterexample to single-`L` on `SO(2) × SO(2)`
   in `ErrataEstimates.lean`).
-- `Proposition C.1` (`\eqref{Y-18}`) uses `1 ≤ m ≤ n` from `Lemma C.1(1)`.
+- `Proposition C.1` (`Eq. (C.12)`) uses `1 ≤ m ≤ n` from `Lemma C.1(1)`.
 -/
 
 public section
@@ -111,6 +113,34 @@ theorem repaired_lemmaC_1_dsomTotalAgg_hasDerivWithinAt
     funext fun s ↦ dmTotalAgg_realToComplexMat (U s) (V s)
   rw [hcongr] at hdL
   rw [dmTotalAgg_realToComplexMat, dmFreqDiam_I_smul_realToComplexMat] at hle
+  exact ⟨dL, hdL, hle⟩
+
+/-- Heterogeneous DSOM `Lemma C.1(1)` derivative bound retaining the quadratic slack
+`-2 κ |n| (dsomSkew (U t) + dsomSkew (V t))^2`. -/
+theorem repaired_lemmaC_1_dsomTotalAgg_hasDerivWithinAt_slack
+    {Ω : Fin N → Matrix n n ℝ} {Ψ : Fin N → Matrix m m ℝ} {κ : ℝ} (hκ : 0 ≤ κ)
+    (hmn : Fintype.card m ≤ Fintype.card n) (hFΨ : dsomFreqDiam Ψ ≤ dsomFreqDiam Ω)
+    {U : ℝ → Fin N → Matrix n n ℝ} {V : ℝ → Fin N → Matrix m m ℝ}
+    (hUV : IsDSOMSol Ω Ψ κ U V) {t : ℝ} (ht : t ∈ Set.Ici (0 : ℝ)) :
+    ∃ dL : ℝ, HasDerivWithinAt (fun s ↦ dsomTotalAgg (U s) (V s)) dL (Set.Ici t) t ∧
+      dL ≤ 2 * (1 + 3 * Real.sqrt (Fintype.card n : ℝ)) * dsomFreqDiam Ω -
+        2 * κ * (Fintype.card m : ℝ) * dsomTotalAgg (U t) (V t) +
+        κ * (4 * (Fintype.card n : ℝ) + 9) * dsomTotalAgg (U t) (V t) ^ 2 +
+        κ * (2 * (Fintype.card n : ℝ) + 8 / 3) * dsomTotalAgg (U t) (V t) ^ 3 -
+        2 * κ * (Fintype.card n : ℝ) * (dsomSkew (U t) + dsomSkew (V t)) ^ 2 := by
+  have hdum := isDUMSol_realToComplexMat_of_isDSOMSol hUV
+  have hFG : dmFreqDiam (fun j ↦ Complex.I • realToComplexMat (Ψ j)) ≤
+      dmFreqDiam (fun j ↦ Complex.I • realToComplexMat (Ω j)) := by
+    rwa [dmFreqDiam_I_smul_realToComplexMat, dmFreqDiam_I_smul_realToComplexMat]
+  obtain ⟨dL, hdL, hle⟩ := symm_hetero_dmTotalAgg_hasDerivWithinAt_slack hκ hmn hFG hdum ht
+    (fun a b ↦ realToComplexMat_inner_comm (U t a) (U t b))
+    (fun a b ↦ realToComplexMat_inner_comm (V t a) (V t b))
+  have hcongr : (fun s ↦ dmTotalAgg (fun j ↦ realToComplexMat (U s j))
+      (fun j ↦ realToComplexMat (V s j))) = fun s ↦ dsomTotalAgg (U s) (V s) :=
+    funext fun s ↦ dmTotalAgg_realToComplexMat (U s) (V s)
+  rw [hcongr] at hdL
+  rw [dmTotalAgg_realToComplexMat, dmSkew_realToComplexMat, dmSkew_realToComplexMat,
+    dmFreqDiam_I_smul_realToComplexMat] at hle
   exact ⟨dL, hdL, hle⟩
 
 /-- Along any two heterogeneous double-sphere special-orthogonal trajectories with `0 ≤ κ` and
@@ -562,6 +592,172 @@ theorem dsomTotalAgg_eventually_lt_of_lt_nu2 {N : ℕ} {n m : Type u}
     Filter.limsup_le_of_le hcobdd (Filter.eventually_atTop.mpr ⟨Tstar, fun t ht ↦ (hTstar t ht).le⟩)
   have hb_le : b ≤ (ν₁ + Filter.limsup L atTop) / 2 := min_le_left _ _
   linarith
+
+/-- On `SO(n)`, `dsomSkew U = (1 / 2) * dsomDiam U ^ 2` because
+`n - ⟪U_i, U_j⟫_ℝ = (1 / 2) * ‖U_i - U_j‖_F ^ 2 ≥ 0`. -/
+theorem dsomSkew_eq_half_sq_dsomDiam {N : ℕ} {n : Type u} [NeZero N] [Fintype n] [DecidableEq n]
+    {U : Fin N → Matrix n n ℝ} (hU : ∀ i, U i ∈ Matrix.specialUnitaryGroup n ℝ) :
+    dsomSkew U = (1 / 2 : ℝ) * dsomDiam U ^ 2 := by
+  have hpair : ∀ p : Fin N × Fin N,
+      |(Fintype.card n : ℝ) - ⟪U p.1, U p.2⟫_ℝ| = (1 / 2 : ℝ) * ‖U p.1 - U p.2‖ ^ 2 := by
+    intro p
+    have hmem1 : (U p.1)ᵀ * U p.1 = 1 := by
+      simpa [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial] using
+        Matrix.mem_unitaryGroup_iff'.mp (hU p.1).1
+    have hmem2 : (U p.2)ᵀ * U p.2 = 1 := by
+      simpa [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial] using
+        Matrix.mem_unitaryGroup_iff'.mp (hU p.2).1
+    have h1 : ⟪U p.1, U p.1⟫_ℝ = (Fintype.card n : ℝ) := by
+      rw [Matrix.frobenius_inner_eq_trace_conjTranspose_mul,
+        Matrix.conjTranspose_eq_transpose_of_trivial, hmem1, Matrix.trace_one]
+    have h2 : ⟪U p.2, U p.2⟫_ℝ = (Fintype.card n : ℝ) := by
+      rw [Matrix.frobenius_inner_eq_trace_conjTranspose_mul,
+        Matrix.conjTranspose_eq_transpose_of_trivial, hmem2, Matrix.trace_one]
+    have hnorm : ‖U p.1 - U p.2‖ ^ 2 = 2 * ((Fintype.card n : ℝ) - ⟪U p.1, U p.2⟫_ℝ) := by
+      rw [← real_inner_self_eq_norm_sq, inner_sub_left, inner_sub_right, inner_sub_right,
+        h1, h2, real_inner_comm (U p.2) (U p.1)]
+      ring
+    have hnn : 0 ≤ (Fintype.card n : ℝ) - ⟪U p.1, U p.2⟫_ℝ := by
+      nlinarith [sq_nonneg ‖U p.1 - U p.2‖]
+    rw [abs_of_nonneg hnn, hnorm]
+    ring
+  apply le_antisymm
+  · rw [dsomSkew_def, Finset.sup'_le_iff]
+    intro p _
+    rw [hpair p]
+    have hp_le : ‖U p.1 - U p.2‖ ≤ dsomDiam U := by
+      rw [dsomDiam_def]
+      exact Finset.le_sup' (fun q : Fin N × Fin N ↦ ‖U q.1 - U q.2‖) (Finset.mem_univ p)
+    exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hp_le 2) (by norm_num)
+  · obtain ⟨p₀, _, hp₀⟩ := Finset.exists_mem_eq_sup' Finset.univ_nonempty
+      fun q : Fin N × Fin N ↦ ‖U q.1 - U q.2‖
+    rw [dsomDiam_def, hp₀]
+    have hle : |(Fintype.card n : ℝ) - ⟪U p₀.1, U p₀.2⟫_ℝ| ≤ dsomSkew U := by
+      rw [dsomSkew_def]
+      exact Finset.le_sup' (fun q : Fin N × Fin N ↦ |(Fintype.card n : ℝ) - ⟪U q.1, U q.2⟫_ℝ|)
+        (Finset.mem_univ p₀)
+    rwa [hpair p₀] at hle
+
+private lemma isDSOMSol_shift_het {N : ℕ} {n m : Type u}
+    [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
+    {Ω : Fin N → Matrix n n ℝ} {Ψ : Fin N → Matrix m m ℝ} {κ : ℝ}
+    {U : ℝ → Fin N → Matrix n n ℝ} {V : ℝ → Fin N → Matrix m m ℝ}
+    (hUV : IsDSOMSol Ω Ψ κ U V) {τ : ℝ} (hτ : 0 ≤ τ) :
+    IsDSOMSol Ω Ψ κ (fun t ↦ U (t + τ)) (fun t ↦ V (t + τ)) := by
+  obtain ⟨hΩ, hΨ, _, _, hdUV⟩ := (isDSOMSol_iff Ω Ψ κ U V).mp hUV
+  rw [isDSOMSol_iff]
+  refine ⟨hΩ, hΨ,
+    fun j ↦ by rw [zero_add]; exact (mem_specialUnitaryGroup_of_isDSOMSol hUV hτ j).1,
+    fun j ↦ by rw [zero_add]; exact (mem_specialUnitaryGroup_of_isDSOMSol hUV hτ j).2,
+    fun t ht ↦ ?_⟩
+  have htτ : t + τ ∈ Set.Ici (0 : ℝ) := Set.mem_Ici.mpr (add_nonneg ht hτ)
+  have hshift : HasDerivWithinAt (fun s : ℝ ↦ s + τ) 1 (Set.Ici 0) t := by
+    simpa using ((hasDerivAt_id t).add_const τ).hasDerivWithinAt
+  have hmaps : Set.MapsTo (fun s : ℝ ↦ s + τ) (Set.Ici 0) (Set.Ici 0) :=
+    fun s hs ↦ Set.mem_Ici.mpr (add_nonneg hs hτ)
+  have hdU := (hdUV (t + τ) htτ).1.scomp t hshift hmaps
+  have hdV := (hdUV (t + τ) htτ).2.scomp t hshift hmaps
+  exact ⟨hdU.congr_deriv (one_smul ℝ _), hdV.congr_deriv (one_smul ℝ _)⟩
+
+/-- Extension of `dsomTotalAgg_eventually_lt_of_lt_nu2` to the boundary `L(0) ≤ ν₂` when
+`1 ≤ |m| ≤ |n|`: at `L(0) = ν₂ > 0`, `S(U 0) + S(V 0) > 0` forces strict negative drift
+`L'(0+) < 0`, so `L(t₁) < ν₂` for some `t₁ > 0` and finite-time entrance still holds. -/
+theorem dsomTotalAgg_eventually_lt_of_le_nu2 {N : ℕ} {n m : Type u}
+    [NeZero N] [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
+    {Ω : Fin N → Matrix n n ℝ} {Ψ : Fin N → Matrix m m ℝ} {κ ν₁ ν₂ : ℝ}
+    (hm : 1 ≤ Fintype.card m) (hmn : Fintype.card m ≤ Fintype.card n)
+    (hFΨ : dsomFreqDiam Ψ ≤ dsomFreqDiam Ω) (hκ : 0 < κ)
+    (hpair : IsDSOMCubicRootPair (Fintype.card n) (Fintype.card m) (dsomFreqDiam Ω) κ ν₁ ν₂)
+    {U : ℝ → Fin N → Matrix n n ℝ} {V : ℝ → Fin N → Matrix m m ℝ}
+    (hUV : IsDSOMSol Ω Ψ κ U V) (hL0 : dsomTotalAgg (U 0) (V 0) ≤ ν₂) :
+    (∀ b ∈ Set.Ioo ν₁ ν₂, ∃ Tstar ≥ 0, ∀ t ≥ Tstar, dsomTotalAgg (U t) (V t) < b) ∧
+      IsBoundedUnder (· ≤ ·) atTop (fun t ↦ dsomTotalAgg (U t) (V t)) ∧
+      IsCoboundedUnder (· ≤ ·) atTop (fun t ↦ dsomTotalAgg (U t) (V t)) ∧
+      Filter.limsup (fun t ↦ dsomTotalAgg (U t) (V t)) atTop ≤ ν₁ := by
+  rcases hL0.lt_or_eq with hlt | heq
+  · exact dsomTotalAgg_eventually_lt_of_lt_nu2 hmn hFΨ hκ hpair hUV hlt
+  · let L : ℝ → ℝ := fun t ↦ dsomTotalAgg (U t) (V t)
+    have hs_pos := (dsomCritS_pos_and_dsomCubicG_pos (n := Fintype.card n) (m := Fintype.card m)
+      hm).1
+    have hL0_pos : 0 < L 0 := by dsimp [L]; rw [heq]; exact hs_pos.trans hpair.2.2.1
+    have hskew_pos : 0 < dsomSkew (U 0) + dsomSkew (V 0) := by
+      have hSU_nn : 0 ≤ dsomSkew (U 0) := by
+        rw [dsomSkew_def]
+        exact Finset.le_sup'_of_le _ (Finset.mem_univ ((0 : Fin N), 0)) (abs_nonneg _)
+      have hSV_nn : 0 ≤ dsomSkew (V 0) := by
+        rw [dsomSkew_def]
+        exact Finset.le_sup'_of_le _ (Finset.mem_univ ((0 : Fin N), 0)) (abs_nonneg _)
+      by_contra! hle
+      have hSU0 : dsomSkew (U 0) = 0 := by linarith
+      have hSV0 : dsomSkew (V 0) = 0 := by linarith
+      have hU_mem := fun i ↦ (mem_specialUnitaryGroup_of_isDSOMSol hUV le_rfl i).1
+      have hV_mem := fun i ↦ (mem_specialUnitaryGroup_of_isDSOMSol hUV le_rfl i).2
+      rw [dsomSkew_eq_half_sq_dsomDiam hU_mem] at hSU0
+      rw [dsomSkew_eq_half_sq_dsomDiam hV_mem] at hSV0
+      have hDU0 : dsomDiam (U 0) = 0 := sq_eq_zero_iff.mp (by linarith)
+      have hDV0 : dsomDiam (V 0) = 0 := sq_eq_zero_iff.mp (by linarith)
+      have hL0_zero : L 0 = 0 := by
+        dsimp [L]; rw [dsomTotalAgg_def, hDU0, hDV0,
+          dsomSkew_eq_half_sq_dsomDiam hU_mem, dsomSkew_eq_half_sq_dsomDiam hV_mem, hDU0, hDV0]
+        ring
+      linarith
+    obtain ⟨dL, hdL, hdL_le⟩ :=
+      repaired_lemmaC_1_dsomTotalAgg_hasDerivWithinAt_slack hκ.le hmn hFΨ hUV
+        (Set.mem_Ici.mpr le_rfl)
+    have hdL_neg : dL < 0 := by
+      have hcubic := hpair.2.2.2.2.2.1
+      have hroot : 2 * (1 + 3 * Real.sqrt (Fintype.card n : ℝ)) * dsomFreqDiam Ω =
+          κ * dsomCubicG (Fintype.card n) (Fintype.card m) ν₂ := by
+        rw [hcubic]; field_simp [hκ.ne']
+      have hn_pos : (0 : ℝ) < Fintype.card n := Nat.cast_pos.mpr (hm.trans hmn)
+      have hslack_pos : 0 < 2 * κ * (Fintype.card n : ℝ) * (dsomSkew (U 0) + dsomSkew (V 0)) ^ 2 :=
+        by positivity
+      have hL_eq : dsomTotalAgg (U 0) (V 0) = ν₂ := heq
+      rw [hL_eq, hroot, dsomCubicG_def] at hdL_le
+      linarith
+    have htend_slope : Tendsto (slope L 0) (𝓝[>] 0) (𝓝 dL) :=
+      (hasDerivWithinAt_iff_tendsto_slope.mp hdL).mono_left
+        (nhdsWithin_mono 0 fun x hx ↦ ⟨hx.le, hx.ne'⟩)
+    have hev_neg : ∀ᶠ t in 𝓝[>] 0, slope L 0 t < 0 := htend_slope (Iio_mem_nhds hdL_neg)
+    have hev_pos : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t := self_mem_nhdsWithin
+    have : (𝓝[>] (0 : ℝ)).NeBot := nhdsWithin_Ioi_neBot le_rfl
+    obtain ⟨t₁, ht₁_pos, hslope_neg⟩ := (hev_pos.and hev_neg).exists
+    have hLt₁ : L t₁ < ν₂ := by
+      rw [slope_def_field, sub_zero] at hslope_neg
+      have hsub : L t₁ - L 0 < 0 := by
+        rw [← div_mul_cancel₀ (L t₁ - L 0) ht₁_pos.ne']
+        exact mul_neg_of_neg_of_pos hslope_neg ht₁_pos
+      linarith [heq]
+    have hUV_shift := isDSOMSol_shift_het hUV ht₁_pos.le
+    have hshift_L0 : dsomTotalAgg (U (0 + t₁)) (V (0 + t₁)) < ν₂ := by
+      simpa [zero_add] using hLt₁
+    have hentrance :=
+      (dsomTotalAgg_eventually_lt_of_lt_nu2 hmn hFΨ hκ hpair hUV_shift hshift_L0).1
+    have hentrance' : ∀ b ∈ Set.Ioo ν₁ ν₂, ∃ Tstar ≥ 0, ∀ t ≥ Tstar, L t < b := by
+      intro b hb
+      obtain ⟨T₀, hT₀, hLT₀⟩ := hentrance b hb
+      refine ⟨T₀ + t₁, by linarith, fun t ht ↦ ?_⟩
+      have hsub : t - t₁ ≥ T₀ := by linarith
+      have h := hLT₀ (t - t₁) hsub
+      simpa [sub_add_cancel] using h
+    have hbdd : IsBoundedUnder (· ≤ ·) atTop L :=
+      ⟨2 * Real.sqrt (Fintype.card n : ℝ) + 2 * Real.sqrt (Fintype.card m : ℝ) +
+        2 * (Fintype.card n : ℝ) + 2 * (Fintype.card m : ℝ),
+        Filter.eventually_atTop.mpr ⟨0, fun t ht ↦ dsomTotalAgg_upper_bound hUV ht⟩⟩
+    have hcobdd : IsCoboundedUnder (· ≤ ·) atTop L :=
+      Filter.isCoboundedUnder_le_of_le atTop fun t ↦ dsomTotalAgg_nonneg (U t) (V t)
+    refine ⟨hentrance', hbdd, hcobdd, ?_⟩
+    by_contra! hgt
+    let b := min ((ν₁ + Filter.limsup L atTop) / 2) ((ν₁ + ν₂) / 2)
+    have hb_mem : b ∈ Set.Ioo ν₁ ν₂ := by
+      have hν₁_lt_ν₂ : ν₁ < ν₂ := hpair.2.1.trans hpair.2.2.1
+      exact ⟨lt_min (by linarith) (by linarith), (min_le_right _ _).trans_lt (by linarith)⟩
+    obtain ⟨Tstar, _, hTstar⟩ := hentrance' b hb_mem
+    have hls_le : Filter.limsup L atTop ≤ b :=
+      Filter.limsup_le_of_le hcobdd
+        (Filter.eventually_atTop.mpr ⟨Tstar, fun t ht ↦ (hTstar t ht).le⟩)
+    have hb_le : b ≤ (ν₁ + Filter.limsup L atTop) / 2 := min_le_left _ _
+    linarith
 
 /-- Practical aggregation in the strong-coupling limit: for `1 ≤ |m| ≤ |n|` and
 `dsomFreqDiam Ψ ≤ dsomFreqDiam Ω`, along any family of double-sphere special-orthogonal

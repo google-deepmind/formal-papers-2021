@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Magali Bardet, Rocco Mora, Jean-Pierre
    Tillich, "Decoding Reed-Solomon codes by solving a bilinear system with a Gr\"obner basis
-   approach", arXiv:2102.02544 (v1), https://arxiv.org/abs/2102.02544. Original paper copyright
+   approach", arXiv:2102.02544 (v3), https://arxiv.org/abs/2102.02544. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ the divisibility identity $\Lambda_{\mathcal{E}}(P - R) = \Omega G$
 (`groundErrorEvaluator_mul_supportVanishingPoly`), the corrected evaluation formula at error
 positions (`eval_groundErrorEvaluator_mul_prod`, `eval_groundErrorEvaluator_mem`), and Nielsen's
 power-decoding polynomial identities (`nielsen_identity_lt`, `nielsen_identity_mod_ge`) from
-Section 3.2 of Bardet, Mora, and Tillich (`arXiv:2102.02544v1`).
+Section 3.2 of Bardet, Mora, and Tillich (`arXiv:2102.02544v3`).
 
 ## Main declarations
 
@@ -38,7 +38,7 @@ Section 3.2 of Bardet, Mora, and Tillich (`arXiv:2102.02544v1`).
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2102.02544v1`, Section 3.2):
+- `main.tex` (`arXiv:2102.02544v3`, Section 3.2):
   - Key divisibility `\label{eq:cruciallemma}`:
     `Papers.«arxiv-2102.02544».groundErrorEvaluator`,
     `Papers.«arxiv-2102.02544».degree_groundErrorEvaluator_lt`,

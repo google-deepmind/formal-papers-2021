@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Photios A. Stavrou, Serkan Sarıtaş, Mikael
-   Skoglund, "Privacy signaling games with binary alphabets", arXiv:2111.05947 (v1),
+   Skoglund, "Privacy signaling games with binary alphabets", arXiv:2111.05947 (v2),
    https://arxiv.org/abs/2111.05947. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2111_05947.PlateauGeometry
 # Nash Equilibria for Binary Privacy Signaling Games
 
 Formalizes Nash equilibrium optimality and universal stochastic Nash equilibrium existence for the
-binary-alphabet privacy signaling game of Stavrou, Sarıtaş, and Skoglund (`arXiv:2111.05947v1`)
+binary-alphabet privacy signaling game of Stavrou, Sarıtaş, and Skoglund (`arXiv:2111.05947v2`)
 under standard Lean axioms:
 
 - Optimality of symmetric anti-diagonal encoders ($\kappa_1\kappa_2 \in \{01, 10\}$) paired with
@@ -39,7 +39,7 @@ under standard Lean axioms:
 
 ## Source correspondence
 
-- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v1`), Section III (``, Eq. (13)
+- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v2`), Section III (``, Eq. (13)
   `\eqref{stack:strategies}`) and Appendix E (``).
 
 ## Formalization Notes

@@ -25,7 +25,7 @@ scalar subdomain weightings `D_i` and `ω_i`, half-integer uniformity of both we
 (Lemma 3.1), and loss of the partition-of-unity property for scalar weights at non-half-integer
 overlap from Section 3 (`method.tex`) of M. Griebel, M. A. Schweitzer, and L. Troska, *"A
 dimension-oblivious domain decomposition method based on space-filling curves"*, SISC 2023
-(`arXiv:2110.11211v2`) under standard Lean axioms:
+(`arXiv:2110.11211v3`) under standard Lean axioms:
 
 1. **Subdomain restrictions, Galerkin subproblems, and Nicolaides `q = 1` bridge**: canonical
    binary restriction `Papers.arxiv_2110_11211.subdomainRestriction`, fine-level SFC restriction

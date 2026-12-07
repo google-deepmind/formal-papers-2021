@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Youhei Akimoto, "Saddle Point Optimization
-   with Approximate Minimization Oracle", arXiv:2103.15985 (v1),
+   with Approximate Minimization Oracle", arXiv:2103.15985 (v2),
    https://arxiv.org/abs/2103.15985, DOI: https://doi.org/10.1145/3449639.3459266. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -18,7 +18,7 @@ public import Papers.arxiv_2103_15985.ImplicitResponse
 # Oracle-Approximated Suboptimality Gap and Learning Rate Adaptation Bounds
 
 This module formalizes Section 5.1 (`gecco.tex:553-572`) of Youhei Akimoto, *Saddle Point
-Optimization with Approximate Minimization Oracle* (`arXiv:2103.15985v1`):
+Optimization with Approximate Minimization Oracle* (`arXiv:2103.15985v2`):
 
 1. The oracle-approximated suboptimality gap
    `F(x, y) = f(x, M_y(-f(x, ·), y)) - f(M_x(f(·, y), x), y)` (`oracleApproxGap`) and the

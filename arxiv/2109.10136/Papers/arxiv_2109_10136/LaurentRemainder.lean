@@ -60,11 +60,9 @@ this module are proved under standard Lean axioms.
 ## Source correspondence
 
 - `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`):
-  - Section 3.1 (`\label{eqfncij}`, lines 508–515): rational function $F_n$ and Laurent
-    coefficients $\mathfrak{A}_d$.
-  - Section 3.4 (`\label{eqfnasy}`, `\label{eqdefad}`, `\label{eqrnasy}`, `\label{eqdefrn}`,
-    lines 926–966): Laurent expansion of $F_n$, explicit formula for $\mathfrak{A}_d$,
-    logarithmic remainder $R_n(z)$, and equivalence of vanishing conditions.
+  - Section 3.1 (lines 612–615): rational function $F_n$ and Laurent coefficients $\mathfrak{A}_d$.
+  - Section 3.5 (lines 1060–1092): Laurent expansion of $F_n$, explicit formula for
+    $\mathfrak{A}_d$, logarithmic remainder $R_n(z)$, and equivalence of vanishing conditions.
 
 ## Formalization notes
 

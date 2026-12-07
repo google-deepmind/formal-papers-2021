@@ -1,5 +1,7 @@
 # An Alternative Approach to Sharp $L^1$ Estimates for the Dyadic Maximal Operator
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Eleftherios N. Nikolidakis and Andreas G. Tolias, *An alternative approach to sharp $L^1$ estimates for the dyadic maximal operator* (`arXiv:2104.03585v2`, `math.CA`, 2021/2022).
 
 ## Formalization Notes

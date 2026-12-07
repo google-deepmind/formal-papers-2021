@@ -14,7 +14,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Jürgen Jost, Raffaella Mulas, and Dong Zhang,
-"Petals and books: The largest Laplacian spectral gap from 1", arXiv:2110.08751 (v2),
+"Petals and books: The largest Laplacian spectral gap from 1", arXiv:2110.08751 (v5),
 https://arxiv.org/abs/2110.08751 (Journal of Graph Theory, https://doi.org/10.1002/jgt.22999).
 Original paper copyright (c) 2023 Jürgen Jost, Raffaella Mulas, and Dong Zhang, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -36,7 +36,7 @@ import Papers.arxiv_2110_08751.UpperBound
 
 This module formalizes Section 3.2.3 (``, Theorem 29, lines 981–1095) of Jürgen
 Jost, Raffaella Mulas, and Dong Zhang, *Petals and books: The largest Laplacian spectral gap from 1*
-(`arXiv:2110.08751v2`), proving that every finite connected simple graph `G` on `|V| ≥ 3` vertices
+(`arXiv:2110.08751v5`), proving that every finite connected simple graph `G` on `|V| ≥ 3` vertices
 with minimum degree `G.minDegree = 1` that is not isomorphic to `pathGraph 4` (`P₄`, the `1`-book
 graph) satisfies `normLapGapFromOne G < 1 / 2`:
 
@@ -81,7 +81,7 @@ graph) satisfies `normLapGapFromOne G < 1 / 2`:
 
 ## Source correspondence
 
-Corresponds to `arXiv:2110.08751v2` (`Gap1.tex`), Section 3.2.3
+Corresponds to `arXiv:2110.08751v5` (`Gap1.tex`), Section 3.2.3
 (``, Theorem 29, lines 981–1095):
 `Connected.normLapGapFromOne_lt_half_of_minDegree_eq_one`.
 

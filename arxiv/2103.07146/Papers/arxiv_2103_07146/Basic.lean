@@ -15,8 +15,8 @@ public import Papers.arxiv_2103_07146.Defs
 /-!
 # Algebraic Foundations of the Loewner Framework (`arXiv:2103.07146v1`)
 
-Algebraic properties for Section 2 (``, including Remarks 1–2, lines 209–215)
-and Subsection 3.1 (``, ``)
+Algebraic properties for Section 2 (including Remarks 1–2, lines 209–215)
+and Subsection 3.1 (lines 366–508)
 of Palitta and Lefteriu (*An efficient, memory-saving approach for the Loewner framework*,
 `arXiv:2103.07146v1`, `main.tex`) over standard Lean axioms,
 building on `Papers.arxiv_2103_07146.Defs`:
@@ -26,8 +26,8 @@ building on `Papers.arxiv_2103_07146.Defs`:
 2. **Frequency partitions and tangential measurements**: `pairPerm`, `Half&Half` and `Odd&Even`
    conjugate-pair partitions, divided-difference formulas, SISO/block-MIMO specializations, and
    conjugate-pair symmetry.
-3. **Sylvester equations and shift identities**: diagonal Sylvester equations (``),
-   existence/uniqueness, and pencil shift relations (``).
+3. **Sylvester equations and shift identities**: diagonal Sylvester equations (Eq. (20)),
+   existence/uniqueness, and pencil shift relations (Eq. (21)).
 -/
 
 public section

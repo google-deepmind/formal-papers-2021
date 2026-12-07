@@ -19,7 +19,7 @@ import PaperLib.Geometry.Polygon.Convex.WeylMinkowski
 
 Completes the remaining structural observations in Section 4 (line 404 and Subsection 4.2,
 ``, line 449) of Csenge Lili Ködmön and Zsolt Lángi,
-"Extremal convex polygons inscribed in a given convex polygon" (`arXiv:2101.03061v1`):
+"Extremal convex polygons inscribed in a given convex polygon" (`arXiv:2101.03061v3`):
 
 * `IsCircumscribedAbout.vertex_mem_iUnion_starCap`: every vertex of a convex polygon `Q`
   circumscribed about `C` lies in at least one triangular star cap

@@ -1,5 +1,7 @@
 # Rate-Splitting Multiple Access for Multi-Antenna Joint Radar and Communications
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization of *Rate-Splitting Multiple Access for Multi-Antenna Joint Radar and Communications*
 by Chengcheng Xu, Bruno Clerckx, Shiwa Chen, Yijie Mao, and Jianyun Zhang (`arXiv:2103.07914v1`,
 DOI: `10.1109/JSTSP.2021.3110312`) under standard Lean axioms.

@@ -1,7 +1,9 @@
-# Adaptive Uncertainty-Weighted ADMM for Distributed Optimization (`arXiv:2109.01089v2`)
+# Adaptive Uncertainty-Weighted ADMM for Distributed Optimization (`arXiv:2109.01089v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of **Jianping Ye, Caleb Wan, and Samy Wu Fung**, *"Adaptive
-Uncertainty-Weighted ADMM for Distributed Optimization"* (`arXiv:2109.01089v2`, submitted
+Uncertainty-Weighted ADMM for Distributed Optimization"* (`arXiv:2109.01089v3`, submitted
 2021-09-02, revised 2022-04-19; manuscript `mainJANO_revised.tex`), verified under standard Lean
 axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
@@ -10,7 +12,7 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`).
 - **Title**: *Adaptive Uncertainty-Weighted ADMM for Distributed Optimization*
 - **Author(s)**: Jianping Ye, Caleb Wan, Samy Wu Fung
 - **Copyright**: Copyright © 2021 Jianping Ye, Caleb Wan, Samy Wu Fung (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.01089 (`arXiv:2109.01089v2`, revised 2022-04-19); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2109.01089 (`arXiv:2109.01089v3`, revised 2022-04-19); arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -18,7 +20,7 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`).
 ## Mathematical Scope
 
 All mathematical definitions, algorithm update laws, lemmas, theorems, and convex objective models
-in the compiled preprint (`arXiv:2109.01089v2`, `mainJANO_revised.tex`, Sections 1–5 and Appendix A)
+in the compiled preprint (`arXiv:2109.01089v3`, `mainJANO_revised.tex`, Sections 1–5 and Appendix A)
 are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero
 `megatheorem`s and zero open-conjecture or preprint hypotheses:
 
@@ -84,7 +86,7 @@ are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.soun
 
 ## Section-to-Module Mapping
 
-| Paper Section / Result (`arXiv:2109.01089v2`) | Lean Module | Key Declarations |
+| Paper Section / Result (`arXiv:2109.01089v3`) | Lean Module | Key Declarations |
 |:--- |:--- |:--- |
 | §1–§2 Consensus formulation & weighted ADMM iterates (Eqs. (1.1)–(1.2), (2.2)–(2.7)) | `PaperLib/Optimization/AugmentedLagrangian/ConsensusState.lean`, `PaperLib/Optimization/AugmentedLagrangian/ConsensusStep.lean` | `State`, `diagWeightNormSq`, `invDiagWeightNormSq`, `metricSeminormSq`, `totalObj`, `IsSaddleOptimal`, `IsConsensusADMMStep` |
 | §2.1 Stopping criteria, RB-ADMM & AC-ADMM (Eqs. (2.8)–(2.10)) | `Papers/arxiv_2109_01089/Defs.lean` | `primalResidualNorm`, `dualResidualNorm`, `primalTol`, `dualTol`, `meetsStoppingCriteria`, `rbPenaltyUpdate`, `acRawPenalty`, `acPenaltyUpdate` |

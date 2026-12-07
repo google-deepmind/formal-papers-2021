@@ -14,7 +14,7 @@ public import PaperLib.Order.BooleanAlgebra.StoneDuality
 # Stone Spaces, Ultrafilter Spaces, and Two-Valued Homomorphism Spaces
 
 This module formalizes Section 3 of Hussain Rashed's paper *"The Stone's Representation Theorems
-and compactifications of a discrete space"* (`arXiv:2112.07821v1`). It covers:
+and compactifications of a discrete space"* (`arXiv:2112.07821v2`). It covers:
 
 1. The characterization of Stone spaces, the finite intersection property for compactness, and the
    equivalence between total disconnectedness and zero-dimensionality for locally compact Hausdorff
@@ -77,7 +77,7 @@ and compactifications of a discrete space"* (`arXiv:2112.07821v1`). It covers:
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2112.07821v1`, Section 3, lines 240–499):
+From `main.tex` (`arXiv:2112.07821v2`, Section 3, lines 240–499):
 
 - Definition 3.1 (lines 245–250): `IsStoneSpace`, `isStoneSpace_def`, `isStoneSpace_iff`.
 - Definition 3.2 (lines 251–253): `HasFiniteInterProp`, `hasFiniteInterProp_def`,

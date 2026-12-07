@@ -26,7 +26,7 @@ sources:
     url: "https://arxiv.org/abs/2108.03090"
     source_category: "arxiv"
     arxiv: "2108.03090"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-08-06"
     updated_date: "2022-01-07"
     doi: "10.1186/s13662-022-03686-9"

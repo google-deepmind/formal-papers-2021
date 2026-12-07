@@ -7,7 +7,7 @@ module
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without
    warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See
-   Papers/arxiv-2102.07609/README.md.
+   README.md.
 -/
 
 public import PaperLib.Analysis.LipschitzSelection.Conjectures
@@ -21,8 +21,8 @@ import PaperLib.Analysis.LipschitzSelection.SegmentSelector
 /-!
 # Introduction, Definitions, and Finiteness Principles (`arXiv:2102.07609v2`, Section 1)
 
-Transparent 1-to-1 recalls in `namespace Papers.«arxiv-2102.07609»` of Section 1 and Section 3
-(`\label{LIP-C}`, `\label{EXT-CN}`) of Pavel Shvartsman, *On the Core of a Low Dimensional
+Transparent 1-to-1 recalls in `namespace Papers.arxiv_2102_07609` of Section 1 and Section 3
+(Definition 3.1, Remark 3.2) of Pavel Shvartsman, *On the Core of a Low Dimensional
 Set-Valued Mapping*, `arXiv:2102.07609v2`
 (`THE_CORE_VERSION_2_ARXIV_JAN_2022_.tex`). Only
 `fefferman_shvartsman_finiteness_principle` and `exists_lipschitzSelection_of_isGammaCore` use
@@ -47,12 +47,12 @@ abbrev compactConvexDimLe (m : ℕ) (X : Type*) [NormedAddCommGroup X] [NormedSp
 abbrev compactConvexFinDim (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X] : Set (Set X) :=
   Metric.compactConvexFinDim X
 
-/-- Finiteness exponent `ℓ(m, X) = min(m + 1, dim_ℝ X)` (`\label{NMY-1}`). -/
+/-- Finiteness exponent `ℓ(m, X) = min(m + 1, dim_ℝ X)` (Eq. (1.1)). -/
 noncomputable abbrev finitenessExponent (m : ℕ) (X : Type*) [NormedAddCommGroup X]
     [NormedSpace ℝ X] : ℕ :=
   Metric.finitenessExponent m X
 
-/-- Finiteness number `N(m, X) = 2 ^ ℓ(m, X)` (`\label{NMY-1}`). -/
+/-- Finiteness number `N(m, X) = 2 ^ ℓ(m, X)` (Eq. (1.1)). -/
 noncomputable abbrev finitenessNumber (m : ℕ) (X : Type*) [NormedAddCommGroup X]
     [NormedSpace ℝ X] : ℕ :=
   Metric.finitenessNumber m X
@@ -90,7 +90,7 @@ abbrev HasFinsetLipschitzSelection {M X : Type*} [PseudoEMetricSpace M] [NormedA
 abbrev closedThickening {X : Type*} [NormedAddCommGroup X] (A : Set X) (r : ℝ≥0∞) : Set X :=
   Metric.closedThickening A r
 
-/-- Predicate that `G` is a `γ`-core of `F` in `𝓚_m(X)` (`\label{D-CORE}`). -/
+/-- Predicate that `G` is a `γ`-core of `F` in `𝓚_m(X)` (Definition 1.3). -/
 abbrev IsGammaCore {M X : Type*} [PseudoEMetricSpace M] [NormedAddCommGroup X] [NormedSpace ℝ X]
     (m : ℕ) (γ : ℝ≥0) (F G : M → Set X) : Prop :=
   Metric.IsGammaCore m γ F G
@@ -105,7 +105,7 @@ noncomputable abbrev balancedRefinement {M X : Type*} [PseudoEMetricSpace M]
     [NormedAddCommGroup X] (lam : ℝ≥0) (F : M → Set X) (x : M) : Set X :=
   Metric.balancedRefinement lam F x
 
-/-- Iterated balanced refinement `F^[k]` along `lams` (`\label{F-IT}`, `\label{IT-F}`). -/
+/-- Iterated balanced refinement `F^[k]` along `lams` (Definition 1.6, Eq. (1.3)). -/
 noncomputable abbrev iteratedBalancedRefinement {M X : Type*} [PseudoEMetricSpace M]
     [NormedAddCommGroup X] (lams : List ℝ≥0) (F : M → Set X) : M → Set X :=
   Metric.iteratedBalancedRefinement lams F
@@ -115,7 +115,7 @@ theorem balancedRefinement_subset {M X : Type*} [PseudoEMetricSpace M] [NormedAd
     (lam : ℝ≥0) (F : M → Set X) (x : M) : balancedRefinement lam F x ⊆ F x :=
   Metric.balancedRefinement_subset lam F x
 
-/-- Monotonicity chain for iterated balanced refinements (`\label{CH-N}`): appending further
+/-- Monotonicity chain for iterated balanced refinements (Eq. (1.4)): appending further
 refinement steps shrinks the set-valued mapping pointwise. -/
 theorem iteratedBalancedRefinement_append_subset {M X : Type*} [PseudoEMetricSpace M]
     [NormedAddCommGroup X] (lams₁ lams₂ : List ℝ≥0) (F : M → Set X) (x : M) :
@@ -136,7 +136,7 @@ theorem IsLipschitzSelection.mem_iteratedBalancedRefinement {M X : Type*} [Pseud
     (x : M) : f x ∈ iteratedBalancedRefinement lams F x :=
   Metric.IsLipschitzSelection.mem_iteratedBalancedRefinement hf hlams x
 
-/-- **Fefferman–Shvartsman Finiteness Principle** (`\label{MAIN-FP}`, `\label{NMY-1}`; cites the
+/-- **Fefferman–Shvartsman Finiteness Principle** (Theorem 1.2, Eq. (1.1); cites the
 sole imported allowlisted megatheorem `Metric.fefferman_shvartsman_finiteness_principle`). -/
 theorem fefferman_shvartsman_finiteness_principle.{u, v} (m : ℕ) (hm : 1 ≤ m) :
     ∃ γ : ℝ≥0, 0 < γ ∧
@@ -184,7 +184,7 @@ theorem exists_lipschitzSelection_of_isGammaCore_innerProductSpace_finrank_le_tw
     (hcore : IsGammaCore 2 γ F G) : HasLipschitzSelection F (2 * γ) :=
   Metric.exists_lipschitzSelection_of_isGammaCore_innerProductSpace_finrank_le_two hdim hcore
 
-/-- Infimal closed-thickening formula for Hausdorff distance (`\label{HFD}`). -/
+/-- Infimal closed-thickening formula for Hausdorff distance (Eq. (1.2)). -/
 theorem hausdorffEDist_eq_sInf_closedThickening {X : Type*} [NormedAddCommGroup X]
     (A B : Set X) :
     Metric.hausdorffEDist A B =
@@ -193,21 +193,21 @@ theorem hausdorffEDist_eq_sInf_closedThickening {X : Type*} [NormedAddCommGroup 
 
 /-! ### 3. Balanced refinement conjectures, stabilization, and norm-equivalence invariance -/
 
-/-- Space-specific balanced-refinement core conjecture (`\label{BR-IT}`). -/
+/-- Space-specific balanced-refinement core conjecture (Conjecture 1.8). -/
 abbrev BalancedRefinementCoreConjectureFor (M X : Type*) [PseudoEMetricSpace M]
     [NormedAddCommGroup X] [NormedSpace ℝ X] (m : ℕ) : Prop :=
   Metric.BalancedRefinementCoreConjectureFor M X m
 
-/-- Global balanced-refinement core conjecture (`\label{BR-IT}`). -/
+/-- Global balanced-refinement core conjecture (Conjecture 1.8). -/
 abbrev BalancedRefinementCoreConjecture.{u, v} (m : ℕ) : Prop :=
   Metric.BalancedRefinementCoreConjecture.{u, v} m
 
-/-- Space-specific stabilization conjecture (`\label{ST-IT}`, `\label{ST-PR}`). -/
+/-- Space-specific stabilization conjecture (Conjecture 1.12, Eq. (1.14)). -/
 abbrev BalancedRefinementStabilizationConjectureFor (M X : Type*) [PseudoEMetricSpace M]
     [NormedAddCommGroup X] [NormedSpace ℝ X] (m : ℕ) : Prop :=
   Metric.BalancedRefinementStabilizationConjectureFor M X m
 
-/-- Global stabilization conjecture (`\label{ST-IT}`, `\label{ST-PR}`). -/
+/-- Global stabilization conjecture (Conjecture 1.12, Eq. (1.14)). -/
 abbrev BalancedRefinementStabilizationConjecture.{u, v} (m : ℕ) : Prop :=
   Metric.BalancedRefinementStabilizationConjecture.{u, v} m
 
@@ -224,7 +224,7 @@ theorem isGammaCore_iff_balancedRefinement_eq_self {M X : Type*} [PseudoEMetricS
         ∀ x, balancedRefinement γ G x = G x :=
   Metric.isGammaCore_iff_balancedRefinement_eq_self
 
-/-- Stabilization characterization of `γ`-cores for iterated refinements (`\label{IM-L}`). -/
+/-- Stabilization characterization of `γ`-cores for iterated refinements (Eq. (1.13)). -/
 theorem isGammaCore_iteratedBalancedRefinement_iff {M X : Type*} [PseudoEMetricSpace M]
     [NormedAddCommGroup X] [NormedSpace ℝ X] {m : ℕ} {γ : ℝ≥0} (hγ : 0 < γ)
     {lams : List ℝ≥0} {F : M → Set X} (hF : ∀ x, F x ∈ compactConvexDimLe m X) :
@@ -241,7 +241,7 @@ theorem balancedRefinementCoreConjectureFor_iff_stabilization {M X : Type*}
       BalancedRefinementStabilizationConjectureFor M X m :=
   Metric.balancedRefinementCoreConjectureFor_iff_stabilization
 
-/-- Global equivalence between `\label{BR-IT}` and `\label{ST-IT}`. -/
+/-- Global equivalence between Conjecture 1.8 and Conjecture 1.12. -/
 theorem balancedRefinementCoreConjecture_iff_stabilization.{u, v} (m : ℕ) :
     BalancedRefinementCoreConjecture.{u, v} m ↔
       BalancedRefinementStabilizationConjecture.{u, v} m :=
@@ -267,32 +267,32 @@ theorem hasFinitenessPrinciple_of_continuousLinearEquiv {M X₁ X₂ : Type*}
     HasFinitenessPrinciple M X₂ m (α ^ 2 * γ) :=
   Metric.hasFinitenessPrinciple_of_continuousLinearEquiv e hα he hesym hFP
 
-/-! ### 4. Lipschitz extension constant (`\label{LIP-C}`) and benchmark bounds (`\label{EXT-CN}`) -/
+/-! ### 4. Lipschitz extension constant (Definition 3.1) and benchmark bounds (Remark 3.2) -/
 
-/-- Lipschitz extension constant `e(M, X)` of `X` with respect to `M` (`\label{LIP-C}`). -/
+/-- Lipschitz extension constant `e(M, X)` of `X` with respect to `M` (Definition 3.1). -/
 noncomputable abbrev lipschitzExtConst (M X : Type*) [PseudoEMetricSpace M]
     [NormedAddCommGroup X] : ℝ≥0∞ :=
   Metric.lipschitzExtConst M X
 
-/-- McShane–Whitney extension bound `e(M, ℝ) ≤ 1` (Remark `\label{EXT-CN}`). -/
+/-- McShane–Whitney extension bound `e(M, ℝ) ≤ 1` (Remark 3.2). -/
 theorem lipschitzExtConst_real_le_one {M : Type*} [PseudoEMetricSpace M] :
     lipschitzExtConst M ℝ ≤ 1 :=
   Metric.lipschitzExtConst_real_le_one
 
-/-- Exact McShane–Whitney evaluation `e(M, ℝ) = 1` (Remark `\label{EXT-CN}`) whenever `M` has two
+/-- Exact McShane–Whitney evaluation `e(M, ℝ) = 1` (Remark 3.2) whenever `M` has two
 points at strictly positive finite extended distance. -/
 theorem lipschitzExtConst_real_eq_one {M : Type*} [PseudoEMetricSpace M]
     (hM : ∃ x y : M, 0 < edist x y ∧ edist x y < ⊤) :
     lipschitzExtConst M ℝ = 1 :=
   Metric.lipschitzExtConst_real_eq_one hM
 
-/-- Coordinatewise McShane–Whitney extension bound `e(M, ℓ_∞^ι) ≤ 1` (Remark `\label{EXT-CN}`). -/
+/-- Coordinatewise McShane–Whitney extension bound `e(M, ℓ_∞^ι) ≤ 1` (Remark 3.2). -/
 theorem lipschitzExtConst_piLp_top_le_one {M : Type*} [PseudoEMetricSpace M]
     (ι : Type*) [Fintype ι] :
     lipschitzExtConst M (PiLp ⊤ (fun _ : ι ↦ ℝ)) ≤ 1 :=
   Metric.lipschitzExtConst_piLp_top_le_one ι
 
-/-- Exact coordinatewise McShane–Whitney evaluation `e(M, ℓ_∞^ι) = 1` (Remark `\label{EXT-CN}`)
+/-- Exact coordinatewise McShane–Whitney evaluation `e(M, ℓ_∞^ι) = 1` (Remark 3.2)
 for nonempty finite `ι` whenever `M` has two points at strictly positive finite distance. -/
 theorem lipschitzExtConst_piLp_top_eq_one {M : Type*} [PseudoEMetricSpace M] {ι : Type*}
     [Fintype ι] [Nonempty ι] (hM : ∃ x y : M, 0 < edist x y ∧ edist x y < ⊤) :
@@ -306,7 +306,7 @@ theorem lipschitzExtConst_innerProductSpace_subtype_le_one {E X : Type*}
     lipschitzExtConst A X ≤ 1 :=
   Metric.lipschitzExtConst_innerProductSpace_subtype_le_one A
 
-/-- Exact Kirszbraun evaluation `e(A, X) = 1` (Remark `\label{EXT-CN}`) for any nontrivial subset
+/-- Exact Kirszbraun evaluation `e(A, X) = 1` (Remark 3.2) for any nontrivial subset
 `A` of a real inner product space `E` and any nontrivial real Hilbert space `X`. -/
 theorem lipschitzExtConst_innerProductSpace_subtype_eq_one {E X : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E]

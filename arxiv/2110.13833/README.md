@@ -1,8 +1,10 @@
-# Confined Klein–Gordon Oscillator in (2+1)-Dimensional Gürses and Pseudo-Gürses Spacetimes (`arXiv:2110.13833v1`)
+# Confined Klein–Gordon Oscillator in (2+1)-Dimensional Gürses and Pseudo-Gürses Spacetimes (`arXiv:2110.13833v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-Mathematical discrepancies observed while formalizing Omar Mustafa, *Confined Klein-Gordon oscillator from a (2+1)-dimensional Gürses to a Gürses or a pseudo-Gürses space-time backgrounds: Invariance and isospectrality* (`arXiv:2110.13833v1`, compiled source `Gurses-PDM.tex`), are documented below.
+Mathematical discrepancies observed while formalizing Omar Mustafa, *Confined Klein-Gordon oscillator from a (2+1)-dimensional Gürses to a Gürses or a pseudo-Gürses space-time backgrounds: Invariance and isospectrality* (`arXiv:2110.13833v2`, compiled source `Gurses-PDM.tex`), are documented below.
 
 ---
 
@@ -49,14 +51,14 @@ Mathematical discrepancies observed while formalizing Omar Mustafa, *Confined Kl
 - **Title**: *Confined Klein-Gordon oscillator from a (2+1)-dimensional G\"{u}rses to a G\"{u}rses or a pseudo-G\"{u}rses space-time backgrounds: Invariance and isospectrality*
 - **Author(s)**: Omar Mustafa
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2110.13833 (`arXiv:2110.13833v1`); DOI: https://doi.org/10.1140/epjc/s10052-022-10085-7; Eur. Phys. J. C (2022) 82:82
+- **Source**: https://arxiv.org/abs/2110.13833 (`arXiv:2110.13833v2`); DOI: https://doi.org/10.1140/epjc/s10052-022-10085-7; Eur. Phys. J. C (2022) 82:82
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: This Lean 4 formalization is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview and Formalization Scope
 
-This formalization covers Omar Mustafa's paper (`arXiv:2110.13833v1`, compiled LaTeX source `Gurses-PDM.tex`, 664 compiled lines) in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and no additional axioms.
+This formalization covers Omar Mustafa's paper (`arXiv:2110.13833v2`, compiled LaTeX source `Gurses-PDM.tex`, 664 compiled lines) in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and no additional axioms.
 
 All paper-specific declarations live inside `namespace Papers.arxiv_2110_13833` and are built directly on canonical shared carriers from Mathlib, TauCeti, and `PaperLib`, including:
 - `Polynomial.genLaguerre`, `Polynomial.integral_genLaguerre_mul`, and `Polynomial.laguerreHilbertBasis` (`PaperLib.Analysis.OrthogonalPolynomials.*`) for radial harmonic oscillator eigenfunctions and completeness;
@@ -72,7 +74,7 @@ All paper-specific declarations live inside `namespace Papers.arxiv_2110_13833` 
 - **Minor symbol normalizations**:
   - In Eq. (34) (`Gurses-PDM.tex:391`), the printed factor $f(r)^{-1/4}$ is normalized to $m(r)^{-1/4}$ (`wavefun_connection_eq`).
   - In Eqs. (30)–(32) and (46) (`Gurses-PDM.tex:361,369,375,501`), the printed symbol $\lambda$ is normalized to the shifted Cornell parameter $\tilde{\lambda}$ (`cornellTildeLambda`) of Eq. (16) and Eq. (29).
-- **Substantive source discrepancies (`## Formalization Notes`)**: Two mathematical discrepancies in `arXiv:2110.13833v1` were identified during formalization and are documented with compiling genuine-carrier counterexamples and adjusted formulations in [Formalization Notes](#formalization-notes):
+- **Substantive source discrepancies (`## Formalization Notes`)**: Two mathematical discrepancies in `arXiv:2110.13833v2` were identified during formalization and are documented with compiling genuine-carrier counterexamples and adjusted formulations in [Formalization Notes](#formalization-notes):
   1. **Section 2, Eqs. (17), (19)–(21)**: Adopting $\gamma' = 4n_r + \alpha' + 2$ alone is not sufficient for $H_B$ to truncate to a polynomial or yield bounded/$L^2$ radial wave functions when $(A, B) \neq (0, 0)$ (`erratum1_counterexample_unbounded_not_l2`).
   2. **Section 5, Eq. (47)**: The printed potential $V_1(r)$ omits $+2mB / (a r + b / r)$ from Eq. (33), breaking ODE equivalence and isospectrality whenever $mB \neq 0$ (`pseudoGurses_literal_counterexample`).
 

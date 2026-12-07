@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dragomir Ž. Đoković, "Some new symmetric
-   Hadamard matrices", arXiv:2101.05429 (v1), https://arxiv.org/abs/2101.05429, DOI:
+   Hadamard matrices", arXiv:2101.05429 (v2), https://arxiv.org/abs/2101.05429, DOI:
    https://doi.org/10.31799/1684-8853-2022-2-2-10. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -17,10 +17,10 @@ public import Papers.arxiv_2101_05429.SmallOrders55To59
 public import Papers.arxiv_2101_05429.SmallOrders61To63
 
 /-!
-# Formalization of *"Some new symmetric Hadamard matrices"* (`arXiv:2101.05429v1`)
+# Formalization of *"Some new symmetric Hadamard matrices"* (`arXiv:2101.05429v2`)
 
 Root umbrella module re-exporting all definitions, constructions, and theorems from Dragomir Ž.
-Đoković, *"Some new symmetric Hadamard matrices"* (`arXiv:2101.05429v1`), formalized in Lean 4
+Đoković, *"Some new symmetric Hadamard matrices"* (`arXiv:2101.05429v2`), formalized in Lean 4
 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 - `Papers.arxiv_2101_05429.Basic`: Section 1 4-block difference families, counting identity,

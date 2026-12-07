@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2102.00493"
-  description: "Lean 4 formalization of \"Hausdorff's forgotten proof that almost all numbers are normal\" (arXiv:2102.00493v2)."
+  description: "Lean 4 formalization of \"Hausdorff's forgotten proof that almost all numbers are normal\" (arXiv:2102.00493v5)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -12,16 +12,17 @@ sources:
   - title: "Hausdorff's forgotten proof that almost all numbers are normal"
     authors:
       - "Edmund Weitz"
-    id: "https://arxiv.org/abs/2102.00493v2"
+    id: "https://arxiv.org/abs/2102.00493v5"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2021
-    url: "https://arxiv.org/abs/2102.00493v2"
+    url: "https://arxiv.org/abs/2102.00493v5"
     source_category: "arxiv"
-    arxiv: "2102.00493v2"
+    arxiv: "2102.00493"
+    arxiv_version: "v5"
     submitted_date: "2021-01-31"
     updated_date: "2021-03-10"
     doi: "10.1007/s00591-021-00303-w"

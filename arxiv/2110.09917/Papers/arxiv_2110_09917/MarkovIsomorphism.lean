@@ -18,76 +18,77 @@ public import Papers.arxiv_2110_09917.TotalRewardMdp
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import Papers.arxiv_2110_09917.CompactActionTheorem1
 import TauCeti.Probability.ProbabilityMassFunction.Finite
 
 /-!
 # Isomorphic Markov Decision Process (`MIHRSPD`) and Stationary Optimality for `IHRSPD`
 
 Constructs the finite-state Markov decision process `MIHRSPD` isomorphic to `IHRSPD` directly on
-`PMF`, verifies transition and reward continuity, proves uniform stage-reward summability across all
-history-dependent randomized policies under `P.IsStrictlyRisky`, establishes the exact
-total-reward correspondence between `MIHRSPD` and `IHRSPD`, proves Lemma 5 (`MIHRSPD` stationary
-optimality) together with `.dead` absorption for nonempty policies, and deduces Corollary 4
-(existence of a stationary optimal package delivery plan for `IHRSPD`).
+`PMF`, verifies transition and reward continuity, proves uniform absolute stage-reward summability
+across all history-dependent randomized policies under `P.IsStrictlyRisky`, establishes the exact
+total-reward correspondence between `MIHRSPD` and `IHRSPD`, derives Lemma 5 (`MIHRSPD` stationary
+optimality) directly from the full compact-metric Theorem 1
+(`compactAction_stationary_optimal_totalReward`) together with `.dead` absorption for nonempty
+policies, and deduces Corollary 4 (existence of a stationary optimal package delivery plan for
+`IHRSPD`).
 
 ## Main declarations
 
-* `ProbabilityTheory.PackageDelivery.MIHRSPDState`,
-  `ProbabilityTheory.PackageDelivery.planOfAction`,
-  `ProbabilityTheory.PackageDelivery.deliveredFinset`,
-  `ProbabilityTheory.PackageDelivery.mihrspdKernel`,
-  `ProbabilityTheory.PackageDelivery.mihrspdReward`: state space, canonical ratio-ordered action
+* `Papers.arxiv_2110_09917.MIHRSPDState`,
+  `Papers.arxiv_2110_09917.planOfAction`,
+  `Papers.arxiv_2110_09917.deliveredFinset`,
+  `Papers.arxiv_2110_09917.mihrspdKernel`,
+  `Papers.arxiv_2110_09917.mihrspdReward`: state space, canonical ratio-ordered action
   mapping, transition kernel, and reward function of `MIHRSPD`.
-* `ProbabilityTheory.PackageDelivery.mihrspdKernel_continuous`,
-  `ProbabilityTheory.PackageDelivery.mihrspdReward_continuous`,
-  `ProbabilityTheory.PackageDelivery.mihrspdKernel_alive_succ_eq`,
-  `ProbabilityTheory.PackageDelivery.mihrspd_oneStep_expectedReward_alive`: continuity and exact
+* `Papers.arxiv_2110_09917.mihrspdKernel_continuous`,
+  `Papers.arxiv_2110_09917.mihrspdReward_continuous`,
+  `Papers.arxiv_2110_09917.mihrspdKernel_alive_succ_eq`,
+  `Papers.arxiv_2110_09917.mihrspd_oneStep_expectedReward_alive`: continuity and exact
   single-epoch survival and expected-reward identities.
-* `ProbabilityTheory.PackageDelivery.mihrspd_stageExpectedReward_summable`,
-  `ProbabilityTheory.PackageDelivery.actionSeqPolicy`,
-  `ProbabilityTheory.PackageDelivery.mihrspd_totalReward_eq_ihrExpectedReward`,
-  `ProbabilityTheory.PackageDelivery.mihrspd_totalReward_detStationary`: uniform stage-reward
+* `Papers.arxiv_2110_09917.mihrspd_stageExpectedReward_summable`,
+  `Papers.arxiv_2110_09917.actionSeqPolicy`,
+  `Papers.arxiv_2110_09917.mihrspd_totalReward_eq_ihrExpectedReward`,
+  `Papers.arxiv_2110_09917.mihrspd_totalReward_detStationary`: uniform stage-reward
   summability and exact `IHRSPD`/`MIHRSPD` total-reward correspondence.
-* `ProbabilityTheory.PackageDelivery.mihrspd_optimal_stationary_policy`,
-  `ProbabilityTheory.PackageDelivery.mihrspd_historyPMF_dead`,
-  `ProbabilityTheory.PackageDelivery.mihrspd_dead_absorption_of_ne_empty`,
-  `ProbabilityTheory.PackageDelivery.exists_stationary_optimal_ihrPlan`: Lemma 5, dead-state
-  absorption, and Corollary 4.
+* `Papers.arxiv_2110_09917.mihrspd_optimal_stationary_policy`,
+  `Papers.arxiv_2110_09917.mihrspd_historyPMF_dead`,
+  `Papers.arxiv_2110_09917.mihrspd_dead_absorption_of_ne_empty`,
+  `Papers.arxiv_2110_09917.exists_stationary_optimal_ihrPlan`: Lemma 5 (derived from
+  `compactAction_stationary_optimal_totalReward`), dead-state absorption, and Corollary 4.
 
 ## Source correspondence
 
 Corresponds to the second half of Subsection III-B (`variants.tex` lines 158–210 and 223–239) of
 `arXiv:2110.09917v1`:
-* Definitions 5–7 (``,
-  ``, ``,
-  ``):
+* Definitions 5–7 (`variants.tex` lines 163–208, Eq. (21)):
   `MIHRSPDState`, `planOfAction`, `deliveredFinset`, `mihrspdKernel`, `mihrspdReward`,
   `mihrspd_totalReward_eq_ihrExpectedReward`.
-* Lemma 5 (``): `mihrspd_optimal_stationary_policy`
-  (proved via `finite_action_stationary_optimal_totalReward`, bypassing the $\mathbf{N}^\tau$
-  criterion), `mihrspdKernel_continuous`, `mihrspdReward_continuous`,
+* Lemma 5 (`variants.tex` lines 226–231): `mihrspd_optimal_stationary_policy`,
+  `mihrspdKernel_continuous`, `mihrspdReward_continuous`,
   `mihrspd_dead_absorption_of_ne_empty`.
 * Corollary 4 (`variants.tex` lines 233–238): `exists_stationary_optimal_ihrPlan`.
 
 ## Formalization Notes
 
 * Lemma 5 and Corollary 4 inherit the `P.IsStrictlyRisky` ($\forall i, \rho_i < 1$) condition from
-  Lemma 4 (`lem:IHRSPD_finite_expected_reward`) for finite expected reward and stage-reward
-  summability.
+  Lemma 4 (`variants.tex` lines 121–140) for finite expected reward and stage-reward summability.
 * In the proof of Lemma 5 (`variants.tex` lines 224 and 230), the source states $\mathbf{N}^\tau =
   1$ for every stationary policy; because Definition 5 tacitly fixes $p_{x_d, x_d} = 1$, choosing
   $\mathbf{a} = \mathbf{0}$ creates two positive recurrent classes ($\{x_s, x_{1,\mathbf{0}}\}$ and
   $\{x_d\}$, so $\mathbf{N}^\tau = 2$, and likewise when $\mathbf{a} \ne \mathbf{0}$ selects only
-  $\rho_i = 1$ packages). Lean's proof via finite-action Blackwell optimality bypasses
-  $\mathbf{N}^\tau$ altogether.
+  $\rho_i = 1$ packages). Since `A = Finset ι` is finite (discrete), $\mathbf{N}^\tau$ is
+  nevertheless continuous even when it takes values $1$ and $2$, allowing
+  `mihrspd_optimal_stationary_policy` to be derived directly from
+  `compactAction_stationary_optimal_totalReward`.
 -/
 
-@[expose] public section
+public section
 noncomputable section
 
 open scoped BigOperators ENNReal NNReal Topology
 
-namespace ProbabilityTheory.PackageDelivery
+namespace Papers.arxiv_2110_09917
 
 /-! ### `MIHRSPD` State Space, Kernel, Reward, and Continuity -/
 
@@ -132,7 +133,8 @@ def planOfAction {ι : Type*} [Fintype ι] (P : PackageDeliveryProblem ι) (a : 
 lemma mem_planOfAction {ι : Type*} [Fintype ι] (P : PackageDeliveryProblem ι) (a : Finset ι)
     (i : ι) :
     i ∈ (planOfAction P a).1 ↔ i ∈ a := by
-  simp [planOfAction]
+  rw [planOfAction, List.mem_filter]
+  simp only [mem_sortedPackages P, decide_eq_true_eq, true_and]
 
 /-- `planOfAction P a` is ordered non-increasingly by `rewardToRiskRatio P`. -/
 lemma planOfAction_pairwise {ι : Type*} [Fintype ι] (P : PackageDeliveryProblem ι) (a : Finset ι) :
@@ -144,7 +146,7 @@ lemma planOfAction_empty {ι : Type*} [Fintype ι] (P : PackageDeliveryProblem �
     (planOfAction P ∅).1 = [] := by
   rw [List.eq_nil_iff_forall_not_mem]
   intro i hi
-  simp at hi
+  exact Finset.notMem_empty i ((mem_planOfAction P ∅ i).mp hi)
 
 @[simp]
 lemma planOfAction_eq_nil_iff {ι : Type*} [Fintype ι] (P : PackageDeliveryProblem ι)
@@ -310,15 +312,15 @@ def mihrspdReward {ι : Type*} (P : PackageDeliveryProblem ι) :
 
 /-- From `.dead`, `mihrspdKernel` transitions deterministically back to `.dead`. -/
 lemma mihrspdKernel_dead {ι : Type*} [Fintype ι] (P : PackageDeliveryProblem ι) (a : Finset ι) :
-    mihrspdKernel P .dead a = PMF.pure .dead := rfl
+    mihrspdKernel P .dead a = PMF.pure .dead := by rfl
 
 /-- From `.fail f`, `mihrspdKernel` transitions deterministically to `.dead`. -/
 lemma mihrspdKernel_fail {ι : Type*} [Fintype ι] (P : PackageDeliveryProblem ι) (f a : Finset ι) :
-    mihrspdKernel P (.fail f) a = PMF.pure .dead := rfl
+    mihrspdKernel P (.fail f) a = PMF.pure .dead := by rfl
 
 /-- From `.succ f`, `mihrspdKernel` returns deterministically to `.alive`. -/
 lemma mihrspdKernel_succ {ι : Type*} [Fintype ι] (P : PackageDeliveryProblem ι) (f a : Finset ι) :
-    mihrspdKernel P (.succ f) a = PMF.pure .alive := rfl
+    mihrspdKernel P (.succ f) a = PMF.pure .alive := by rfl
 
 /-- Choosing the empty action `∅` from `.alive` transitions deterministically to `.succ ∅`. -/
 lemma mihrspdKernel_alive_empty {ι : Type*} [Fintype ι] (P : PackageDeliveryProblem ι) :
@@ -338,24 +340,25 @@ lemma mihrspdKernel_alive_empty {ι : Type*} [Fintype ι] (P : PackageDeliveryPr
 
 /-- At `.alive`, `mihrspdReward` is identically `0`. -/
 lemma mihrspdReward_alive {ι : Type*} (P : PackageDeliveryProblem ι) (a : Finset ι) :
-    mihrspdReward P .alive a = 0 := rfl
+    mihrspdReward P .alive a = 0 := by rfl
 
 /-- At `.dead`, `mihrspdReward` is identically `0`. -/
 lemma mihrspdReward_dead {ι : Type*} (P : PackageDeliveryProblem ι) (a : Finset ι) :
-    mihrspdReward P .dead a = 0 := rfl
+    mihrspdReward P .dead a = 0 := by rfl
 
 /-- In `MIHRSPD`, transitions depend continuously on the action `a : Finset ι` (for any discrete
 topology on the finite action set `Finset ι`). -/
 theorem mihrspdKernel_continuous {ι : Type*} [Fintype ι] [TopologicalSpace (Finset ι)]
     [DiscreteTopology (Finset ι)] (P : PackageDeliveryProblem ι) (x y : MIHRSPDState ι) :
     Continuous fun a : Finset ι ↦ (mihrspdKernel P x a y).toReal :=
-  continuous_of_discreteTopology
+  show Continuous fun a : Finset ι ↦ (mihrspdKernel P x a y).toReal from
+    continuous_of_discreteTopology
 
 /-- In `MIHRSPD`, rewards depend continuously on the action `a : Finset ι`. -/
 theorem mihrspdReward_continuous {ι : Type*} [TopologicalSpace (Finset ι)]
     [DiscreteTopology (Finset ι)] (P : PackageDeliveryProblem ι) (x : MIHRSPDState ι) :
     Continuous fun a : Finset ι ↦ mihrspdReward P x a :=
-  continuous_of_discreteTopology
+  show Continuous fun a : Finset ι ↦ mihrspdReward P x a from continuous_of_discreteTopology
 
 private lemma sum_pmf_map_toReal {α β : Type*} [Fintype α] [Fintype β] (p : PMF α) (g : α → β)
     (f : β → ℝ) :
@@ -551,12 +554,67 @@ private lemma mihrspd_oneStep_expectedReward_eq_zero {ι : Type*} [Fintype ι]
   | fail f => simp [mihrspdKernel_fail, PMF.pure_apply, apply_ite ENNReal.toReal, mihrspdReward]
   | succ f => simp [mihrspdKernel_succ, PMF.pure_apply, apply_ite ENNReal.toReal, mihrspdReward]
 
-/-- Uniform stage-reward summability for `MIHRSPD` across all initial states and all
-history-dependent randomized policies under `P.IsStrictlyRisky`. -/
-theorem mihrspd_stageExpectedReward_summable {ι : Type*} [Fintype ι]
+private def mihrspdStageAbs {ι : Type*} [Fintype ι] (P : PackageDeliveryProblem ι)
+    (π : (t : ℕ) → (Fin (t + 1) → MIHRSPDState ι) → PMF (Finset ι))
+    (x : MIHRSPDState ι) (t : ℕ) : ℝ :=
+  ∑ h : Fin (t + 1) → MIHRSPDState ι, (historyPMF (mihrspdKernel P) π x t h).toReal *
+    ∑ a : Finset ι, (π t h a).toReal * |mihrspdReward P (h (Fin.last t)) a|
+
+private lemma mihrspdStageAbs_nonneg {ι : Type*} [Fintype ι] (P : PackageDeliveryProblem ι)
+    (π : (t : ℕ) → (Fin (t + 1) → MIHRSPDState ι) → PMF (Finset ι))
+    (x : MIHRSPDState ι) (t : ℕ) :
+    0 ≤ mihrspdStageAbs P π x t :=
+  Finset.sum_nonneg fun _ _ ↦ mul_nonneg ENNReal.toReal_nonneg
+    (Finset.sum_nonneg fun _ _ ↦ mul_nonneg ENNReal.toReal_nonneg (abs_nonneg _))
+
+private lemma abs_stageExpectedReward_le_mihrspdStageAbs {ι : Type*} [Fintype ι]
+    (P : PackageDeliveryProblem ι)
+    (π : (t : ℕ) → (Fin (t + 1) → MIHRSPDState ι) → PMF (Finset ι))
+    (x : MIHRSPDState ι) (t : ℕ) :
+    |stageExpectedReward (mihrspdKernel P) (mihrspdReward P) π x t| ≤ mihrspdStageAbs P π x t := by
+  rw [stageExpectedReward_def, mihrspdStageAbs]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun h _ ↦ ?_)
+  rw [abs_mul, abs_of_nonneg ENNReal.toReal_nonneg]
+  refine mul_le_mul_of_nonneg_left ?_ ENNReal.toReal_nonneg
+  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun a _ ↦ ?_)
+  rw [abs_mul, abs_of_nonneg ENNReal.toReal_nonneg]
+
+private lemma mihrspdStageAbs_succ {ι : Type*} [Fintype ι] (P : PackageDeliveryProblem ι)
+    (π : (t : ℕ) → (Fin (t + 1) → MIHRSPDState ι) → PMF (Finset ι))
+    (x : MIHRSPDState ι) (t : ℕ) :
+    mihrspdStageAbs P π x (t + 1) =
+      ∑ h : Fin (t + 1) → MIHRSPDState ι, (historyPMF (mihrspdKernel P) π x t h).toReal *
+        ∑ a : Finset ι, (π t h a).toReal *
+          ∑ s' : MIHRSPDState ι,
+            (mihrspdKernel P (h (Fin.last t)) a s').toReal * |mihrspdReward P s' ∅| := by
+  classical
+  rw [mihrspdStageAbs]
+  have hinner : ∀ h' : Fin (t + 2) → MIHRSPDState ι,
+      ∑ b : Finset ι, (π (t + 1) h' b).toReal * |mihrspdReward P (h' (Fin.last (t + 1))) b| =
+        |mihrspdReward P (h' (Fin.last (t + 1))) ∅| := fun h' ↦ by
+    simp_rw [mihrspdReward_eq_empty P _ _, ← Finset.sum_mul, PMF.sum_toReal_eq_one, one_mul]
+  simp_rw [hinner]
+  exact sum_historyPMF_succ_last (mihrspdKernel P) π x t (fun s' ↦ |mihrspdReward P s' ∅|)
+
+private lemma mihrspd_oneStep_absReward_eq_zero {ι : Type*} [Fintype ι]
+    (P : PackageDeliveryProblem ι) {s : MIHRSPDState ι} {a : Finset ι}
+    (h : s ≠ .alive ∨ a = ∅) :
+    ∑ s' : MIHRSPDState ι, (mihrspdKernel P s a s').toReal * |mihrspdReward P s' ∅| = 0 := by
+  classical
+  cases s with
+  | alive =>
+    have ha : a = ∅ := h.resolve_left (fun hc ↦ hc rfl)
+    subst ha
+    rw [mihrspdKernel_alive_empty]
+    simp [PMF.pure_apply, apply_ite ENNReal.toReal, mihrspdReward]
+  | dead => simp [mihrspdKernel_dead, PMF.pure_apply, apply_ite ENNReal.toReal, mihrspdReward]
+  | fail f => simp [mihrspdKernel_fail, PMF.pure_apply, apply_ite ENNReal.toReal, mihrspdReward]
+  | succ f => simp [mihrspdKernel_succ, PMF.pure_apply, apply_ite ENNReal.toReal, mihrspdReward]
+
+private lemma mihrspdStageAbs_summable {ι : Type*} [Fintype ι]
     (P : PackageDeliveryProblem ι) (hP : P.IsStrictlyRisky)
     (x : MIHRSPDState ι) (π : (t : ℕ) → (Fin (t + 1) → MIHRSPDState ι) → PMF (Finset ι)) :
-    Summable fun t : ℕ ↦ stageExpectedReward (mihrspdKernel P) (mihrspdReward P) π x t := by
+    Summable fun t : ℕ ↦ mihrspdStageAbs P π x t := by
   classical
   by_cases hne : Nonempty ι
   · obtain ⟨hρ₀, hρ₁⟩ := max_survProb_sq_lt_one P hP
@@ -658,75 +716,64 @@ theorem mihrspd_stageExpectedReward_summable {ι : Type*} [Fintype ι]
             Finset.sum_le_sum fun h _ ↦ hterm_le h
         _ = u t - (1 - ρ) * q t := by
             rw [Finset.sum_sub_distrib, Finset.mul_sum]
-    have hstage_le : ∀ t : ℕ,
-        |stageExpectedReward (mihrspdKernel P) (mihrspdReward P) π x (t + 1)| ≤ B * q t :=
-      fun t ↦ by
-        rw [mihrspd_stageExpectedReward_succ]
-        refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-        have hbound_h : ∀ h : Fin (t + 1) → MIHRSPDState ι,
-            |(historyPMF (mihrspdKernel P) π x t h).toReal *
-                ∑ a : Finset ι, (π t h a).toReal *
+    have hstage_le : ∀ t : ℕ, mihrspdStageAbs P π x (t + 1) ≤ B * q t := fun t ↦ by
+      rw [mihrspdStageAbs_succ]
+      have hbound_h : ∀ h : Fin (t + 1) → MIHRSPDState ι,
+          (historyPMF (mihrspdKernel P) π x t h).toReal *
+              ∑ a : Finset ι, (π t h a).toReal *
+                ∑ s' : MIHRSPDState ι,
+                  (mihrspdKernel P (h (Fin.last t)) a s').toReal * |mihrspdReward P s' ∅| ≤
+            B * (if h (Fin.last t) = .alive then
+              (historyPMF (mihrspdKernel P) π x t h).toReal *
+                ∑ a : Finset ι, if a ≠ ∅ then (π t h a).toReal else 0 else 0) := fun h ↦ by
+        by_cases hal : h (Fin.last t) = .alive
+        · simp only [hal, ↓reduceIte]
+          have ha_bound : ∑ a : Finset ι, (π t h a).toReal *
+              ∑ s' : MIHRSPDState ι,
+                (mihrspdKernel P .alive a s').toReal * |mihrspdReward P s' ∅| ≤
+              B * ∑ a : Finset ι, if a ≠ ∅ then (π t h a).toReal else 0 := by
+            rw [Finset.mul_sum]
+            refine Finset.sum_le_sum fun a _ ↦ ?_
+            by_cases ha : a = ∅
+            · have hz := mihrspd_oneStep_absReward_eq_zero P (s := .alive) (Or.inr ha)
+              rw [ha] at hz
+              rw [ha, hz, mul_zero]
+              simp
+            · simp only [ne_eq, ha, not_false_eq_true, ↓reduceIte]
+              have hstep_B : ∑ s' : MIHRSPDState ι,
+                  (mihrspdKernel P .alive a s').toReal * |mihrspdReward P s' ∅| ≤ B := by
+                calc
                   ∑ s' : MIHRSPDState ι,
-                    (mihrspdKernel P (h (Fin.last t)) a s').toReal * mihrspdReward P s' ∅| ≤
+                      (mihrspdKernel P .alive a s').toReal * |mihrspdReward P s' ∅|
+                    ≤ ∑ s' : MIHRSPDState ι, (mihrspdKernel P .alive a s').toReal * B :=
+                      Finset.sum_le_sum fun s' _ ↦ mul_le_mul_of_nonneg_left
+                        (abs_mihrspdReward_le P s' ∅) ENNReal.toReal_nonneg
+                  _ = B := by rw [← Finset.sum_mul, PMF.sum_toReal_eq_one, one_mul]
+              calc
+                (π t h a).toReal * ∑ s' : MIHRSPDState ι,
+                    (mihrspdKernel P .alive a s').toReal * |mihrspdReward P s' ∅|
+                  ≤ (π t h a).toReal * B :=
+                    mul_le_mul_of_nonneg_left hstep_B ENNReal.toReal_nonneg
+                _ = B * (π t h a).toReal := mul_comm _ _
+          calc
+            (historyPMF (mihrspdKernel P) π x t h).toReal * ∑ a : Finset ι, (π t h a).toReal *
+                ∑ s' : MIHRSPDState ι,
+                  (mihrspdKernel P .alive a s').toReal * |mihrspdReward P s' ∅|
+              ≤ (historyPMF (mihrspdKernel P) π x t h).toReal *
+                  (B * ∑ a : Finset ι, if a ≠ ∅ then (π t h a).toReal else 0) :=
+                mul_le_mul_of_nonneg_left ha_bound ENNReal.toReal_nonneg
+            _ = _ := by ring
+        · have hz_a : ∀ a : Finset ι, ∑ s' : MIHRSPDState ι,
+              (mihrspdKernel P (h (Fin.last t)) a s').toReal * |mihrspdReward P s' ∅| = 0 :=
+            fun a ↦ mihrspd_oneStep_absReward_eq_zero P (Or.inl hal)
+          simp [hal, hz_a]
+      calc
+        _ ≤ ∑ h : Fin (t + 1) → MIHRSPDState ι,
               B * (if h (Fin.last t) = .alive then
                 (historyPMF (mihrspdKernel P) π x t h).toReal *
-                  ∑ a : Finset ι, if a ≠ ∅ then (π t h a).toReal else 0 else 0) := fun h ↦ by
-          rw [abs_mul, abs_of_nonneg ENNReal.toReal_nonneg]
-          by_cases hal : h (Fin.last t) = .alive
-          · simp only [hal, ↓reduceIte]
-            have ha_bound : |∑ a : Finset ι, (π t h a).toReal *
-                ∑ s' : MIHRSPDState ι,
-                  (mihrspdKernel P .alive a s').toReal * mihrspdReward P s' ∅| ≤
-                B * ∑ a : Finset ι, if a ≠ ∅ then (π t h a).toReal else 0 := by
-              refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-              rw [Finset.mul_sum]
-              refine Finset.sum_le_sum fun a _ ↦ ?_
-              rw [abs_mul, abs_of_nonneg ENNReal.toReal_nonneg]
-              by_cases ha : a = ∅
-              · have hz := mihrspd_oneStep_expectedReward_eq_zero P (s := .alive) (Or.inr ha)
-                rw [ha] at hz
-                rw [ha, hz, abs_zero, mul_zero]
-                simp
-              · simp only [ne_eq, ha, not_false_eq_true, ↓reduceIte]
-                have hstep_B : |∑ s' : MIHRSPDState ι,
-                    (mihrspdKernel P .alive a s').toReal * mihrspdReward P s' ∅| ≤ B := by
-                  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-                  calc
-                    ∑ s' : MIHRSPDState ι,
-                        |(mihrspdKernel P .alive a s').toReal * mihrspdReward P s' ∅|
-                      = ∑ s' : MIHRSPDState ι,
-                          (mihrspdKernel P .alive a s').toReal * |mihrspdReward P s' ∅| :=
-                        Finset.sum_congr rfl fun s' _ ↦ by
-                          rw [abs_mul, abs_of_nonneg ENNReal.toReal_nonneg]
-                    _ ≤ ∑ s' : MIHRSPDState ι, (mihrspdKernel P .alive a s').toReal * B :=
-                        Finset.sum_le_sum fun s' _ ↦ mul_le_mul_of_nonneg_left
-                          (abs_mihrspdReward_le P s' ∅) ENNReal.toReal_nonneg
-                    _ = B := by rw [← Finset.sum_mul, PMF.sum_toReal_eq_one, one_mul]
-                calc
-                  (π t h a).toReal * |∑ s' : MIHRSPDState ι,
-                      (mihrspdKernel P .alive a s').toReal * mihrspdReward P s' ∅|
-                    ≤ (π t h a).toReal * B :=
-                      mul_le_mul_of_nonneg_left hstep_B ENNReal.toReal_nonneg
-                  _ = B * (π t h a).toReal := mul_comm _ _
-            calc
-              (historyPMF (mihrspdKernel P) π x t h).toReal * |∑ a : Finset ι, (π t h a).toReal *
-                  ∑ s' : MIHRSPDState ι,
-                    (mihrspdKernel P .alive a s').toReal * mihrspdReward P s' ∅|
-                ≤ (historyPMF (mihrspdKernel P) π x t h).toReal *
-                    (B * ∑ a : Finset ι, if a ≠ ∅ then (π t h a).toReal else 0) :=
-                  mul_le_mul_of_nonneg_left ha_bound ENNReal.toReal_nonneg
-              _ = _ := by ring
-          · have hz_a : ∀ a : Finset ι, ∑ s' : MIHRSPDState ι,
-                (mihrspdKernel P (h (Fin.last t)) a s').toReal * mihrspdReward P s' ∅ = 0 :=
-              fun a ↦ mihrspd_oneStep_expectedReward_eq_zero P (Or.inl hal)
-            simp [hal, hz_a]
-        calc
-          _ ≤ ∑ h : Fin (t + 1) → MIHRSPDState ι,
-                B * (if h (Fin.last t) = .alive then
-                  (historyPMF (mihrspdKernel P) π x t h).toReal *
-                    ∑ a : Finset ι, if a ≠ ∅ then (π t h a).toReal else 0 else 0) :=
-              Finset.sum_le_sum fun h _ ↦ hbound_h h
-          _ = B * q t := by rw [← Finset.mul_sum]
+                  ∑ a : Finset ι, if a ≠ ∅ then (π t h a).toReal else 0 else 0) :=
+            Finset.sum_le_sum fun h _ ↦ hbound_h h
+        _ = B * q t := by rw [← Finset.mul_sum]
     have hq_sum_le : ∀ N : ℕ, ∑ t ∈ Finset.range N, q t ≤ 1 / (1 - ρ) := fun N ↦ by
       have htel : (1 - ρ) * ∑ t ∈ Finset.range N, q t ≤ 1 := by
         rw [Finset.mul_sum]
@@ -736,13 +783,11 @@ theorem mihrspd_stageExpectedReward_summable {ι : Type*} [Fintype ι]
           _ = u 0 - u N := Finset.sum_range_sub' u N
           _ ≤ 1 := by linarith [hu_le_one 0, hu_nonneg N]
       exact (le_div_iff₀' (sub_pos.mpr hρ₁)).mpr htel
-    have hshift_summ : Summable fun t : ℕ ↦
-        stageExpectedReward (mihrspdKernel P) (mihrspdReward P) π x (t + 1) := by
-      refine Summable.of_abs
-        (summable_of_sum_range_le (c := B * (1 / (1 - ρ))) (fun _ ↦ abs_nonneg _) fun N ↦ ?_)
+    have hshift_summ : Summable fun t : ℕ ↦ mihrspdStageAbs P π x (t + 1) := by
+      refine summable_of_sum_range_le (c := B * (1 / (1 - ρ)))
+        (fun t ↦ mihrspdStageAbs_nonneg P π x (t + 1)) fun N ↦ ?_
       calc
-        ∑ t ∈ Finset.range N,
-            |stageExpectedReward (mihrspdKernel P) (mihrspdReward P) π x (t + 1)|
+        ∑ t ∈ Finset.range N, mihrspdStageAbs P π x (t + 1)
           ≤ ∑ t ∈ Finset.range N, B * q t := Finset.sum_le_sum fun t _ ↦ hstage_le t
         _ = B * ∑ t ∈ Finset.range N, q t := by rw [← Finset.mul_sum]
         _ ≤ B * (1 / (1 - ρ)) := mul_le_mul_of_nonneg_left (hq_sum_le N) hB₀
@@ -750,15 +795,23 @@ theorem mihrspd_stageExpectedReward_summable {ι : Type*} [Fintype ι]
   · have hemp : ∀ a : Finset ι, a = ∅ := fun a ↦ by
       ext i
       exact False.elim (hne ⟨i⟩)
-    have hzero : ∀ t : ℕ,
-        stageExpectedReward (mihrspdKernel P) (mihrspdReward P) π x (t + 1) = 0 := fun t ↦ by
-      rw [mihrspd_stageExpectedReward_succ]
+    have hzero : ∀ t : ℕ, mihrspdStageAbs P π x (t + 1) = 0 := fun t ↦ by
+      rw [mihrspdStageAbs_succ]
       refine Finset.sum_eq_zero fun h _ ↦ mul_eq_zero_of_right _ ?_
       refine Finset.sum_eq_zero fun a _ ↦ mul_eq_zero_of_right _ ?_
-      exact mihrspd_oneStep_expectedReward_eq_zero P (Or.inr (hemp a))
+      exact mihrspd_oneStep_absReward_eq_zero P (Or.inr (hemp a))
     refine summable_of_ne_finset_zero (s := {0}) fun t ht ↦ ?_
     obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Finset.notMem_singleton.mp ht)
     exact hzero k
+
+/-- Uniform stage-reward summability for `MIHRSPD` across all initial states and all
+history-dependent randomized policies under `P.IsStrictlyRisky`. -/
+theorem mihrspd_stageExpectedReward_summable {ι : Type*} [Fintype ι]
+    (P : PackageDeliveryProblem ι) (hP : P.IsStrictlyRisky)
+    (x : MIHRSPDState ι) (π : (t : ℕ) → (Fin (t + 1) → MIHRSPDState ι) → PMF (Finset ι)) :
+    Summable fun t : ℕ ↦ stageExpectedReward (mihrspdKernel P) (mihrspdReward P) π x t :=
+  Summable.of_norm_bounded (mihrspdStageAbs_summable P hP x π) fun t ↦ by
+    simpa [Real.norm_eq_abs] using abs_stageExpectedReward_le_mihrspdStageAbs P π x t
 
 /-- Deterministic non-stationary `MIHRSPD` policy executing action `a k` at epoch `k` (even steps
 `2 * k`, while odd steps are outcome/reward absorption steps where actions do not affect transitions
@@ -768,12 +821,12 @@ def actionSeqPolicy {ι : Type*} (a : ℕ → Finset ι) :
   fun t _ ↦ PMF.pure (a (t / 2))
 
 lemma actionSeqPolicy_def {ι : Type*} (a : ℕ → Finset ι) :
-    actionSeqPolicy a = fun t _ ↦ PMF.pure (a (t / 2)) := rfl
+    actionSeqPolicy a = fun t _ ↦ PMF.pure (a (t / 2)) := by rfl
 
 @[simp]
 lemma actionSeqPolicy_apply {ι : Type*} (a : ℕ → Finset ι) (t : ℕ)
     (h : Fin (t + 1) → MIHRSPDState ι) :
-    actionSeqPolicy a t h = PMF.pure (a (t / 2)) := rfl
+    actionSeqPolicy a t h = PMF.pure (a (t / 2)) := by rfl
 
 private lemma mihrspd_history_even_odd {ι : Type*} [Fintype ι] (P : PackageDeliveryProblem ι)
     (π : (t : ℕ) → (Fin (t + 1) → MIHRSPDState ι) → PMF (Finset ι)) :
@@ -1020,7 +1073,7 @@ private lemma mihrspd_historyPMF_detStationary {ι : Type*} [Fintype ι]
     historyPMF (mihrspdKernel P) (detStationaryHistoryPolicy d) .alive t =
       historyPMF (mihrspdKernel P) (actionSeqPolicy (fun _ ↦ d .alive)) .alive t := by
   induction t with
-  | zero => rfl
+  | zero => rw [historyPMF_zero, historyPMF_zero]
   | succ t ih =>
     rw [historyPMF_succ, historyPMF_succ, ih]
     refine congr_arg (PMF.bind _) (funext fun h ↦ ?_)
@@ -1054,24 +1107,246 @@ theorem mihrspd_totalReward_detStationary {ι : Type*} [Fintype ι]
   rw [← totalReward_def]
   exact mihrspd_totalReward_eq_ihrExpectedReward P hP (fun _ ↦ d .alive)
 
-/-- Deterministic stationary optimality on `MIHRSPD`: under `P.IsStrictlyRisky`, there exists a
-deterministic stationary policy maximizing `totalReward` on `MIHRSPD` across all initial states and
-history-dependent randomized policies. -/
+private structure MIHRSPDAction (ι : Type*) where
+  val : Finset ι
+  deriving DecidableEq
+
+private local instance instNonemptyMIHRSPDAction {ι : Type*} : Nonempty (MIHRSPDAction ι) :=
+  ⟨⟨∅⟩⟩
+
+private local instance instFintypeMIHRSPDAction {ι : Type*} [Fintype ι] :
+    Fintype (MIHRSPDAction ι) :=
+  Fintype.ofEquiv (Finset ι) ⟨MIHRSPDAction.mk, MIHRSPDAction.val, fun _ ↦ rfl, fun ⟨_⟩ ↦ rfl⟩
+
+private local instance instMetricSpaceMIHRSPDAction {ι : Type*} [Fintype ι] :
+    MetricSpace (MIHRSPDAction ι) :=
+  MetricSpace.induced (fun a : MIHRSPDAction ι ↦ ((Fintype.equivFin (Finset ι) a.val : ℕ) : ℝ))
+    (fun a b h ↦ by
+      have h1 := Fin.val_injective (Nat.cast_injective h)
+      have h2 := (Fintype.equivFin (Finset ι)).injective h1
+      cases a; cases b; simpa using h2)
+    (inferInstance : MetricSpace ℝ)
+
+private local instance instDiscreteTopologyMIHRSPDAction {ι : Type*} [Fintype ι] :
+    DiscreteTopology (MIHRSPDAction ι) :=
+  discreteTopology_iff_isOpen_singleton.mpr fun b ↦ by
+    have hb : ({b} : Set (MIHRSPDAction ι)) = Metric.ball b (1 / 2) := by
+      ext c
+      simp only [Set.mem_singleton_iff, Metric.mem_ball]
+      change c = b ↔ dist ((Fintype.equivFin (Finset ι) c.val : ℕ) : ℝ)
+        ((Fintype.equivFin (Finset ι) b.val : ℕ) : ℝ) < 1 / 2
+      rw [Real.dist_eq]
+      constructor
+      · rintro rfl; simp
+      · intro hc
+        have hne : (Fintype.equivFin (Finset ι) c.val : ℕ) =
+            (Fintype.equivFin (Finset ι) b.val : ℕ) := by
+          by_contra hneq
+          have hge : (1 : ℝ) ≤ |((Fintype.equivFin (Finset ι) c.val : ℕ) : ℝ) -
+              ((Fintype.equivFin (Finset ι) b.val : ℕ) : ℝ)| := by
+            rcases lt_or_gt_of_ne hneq with hlt | hgt
+            · have : ((Fintype.equivFin (Finset ι) c.val : ℕ) : ℝ) + 1 ≤
+                  ((Fintype.equivFin (Finset ι) b.val : ℕ) : ℝ) := by exact_mod_cast hlt
+              rw [abs_of_neg (by linarith)]; linarith
+            · have : ((Fintype.equivFin (Finset ι) b.val : ℕ) : ℝ) + 1 ≤
+                  ((Fintype.equivFin (Finset ι) c.val : ℕ) : ℝ) := by exact_mod_cast hgt
+              rw [abs_of_nonneg (by linarith)]; linarith
+          linarith
+        have h2 := (Fintype.equivFin (Finset ι)).injective (Fin.val_injective hne)
+        cases c; cases b; simpa using h2
+    rw [hb]
+    exact Metric.isOpen_ball
+
+private def mihrspdCompactActionMDP {ι : Type*} [Fintype ι] (P : PackageDeliveryProblem ι) :
+    CompactActionMDP (MIHRSPDState ι) (MIHRSPDAction ι) where
+  avail _ := Set.univ
+  avail_nonempty _ := Set.univ_nonempty
+  avail_compact _ := isCompact_univ
+  trans s a := mihrspdKernel P s a.val
+  trans_continuous _ _ := continuous_of_discreteTopology.continuousOn
+  reward s a := (mihrspdReward P s a.val : EReal)
+  reward_lt_top _ _ _ := EReal.coe_lt_top _
+  reward_usc _ := continuous_of_discreteTopology.continuousOn.upperSemicontinuousOn
+
+private lemma pmf_map_bind {α β γ : Type*} (p : PMF α) (g : α → β) (f : β → PMF γ) :
+    (p.map g).bind f = p.bind (fun a ↦ f (g a)) := by
+  rw [PMF.map, PMF.bind_bind]
+  simp [Function.comp, PMF.pure_bind]
+
+private lemma mihrspdCompact_stage_le_abs {ι : Type*} [Fintype ι] (P : PackageDeliveryProblem ι)
+    (π' : AdmissiblePolicy (mihrspdCompactActionMDP P)) (x : MIHRSPDState ι) :
+    let π_orig : (t : ℕ) → (Fin (t + 1) → MIHRSPDState ι) → PMF (Finset ι) :=
+      fun t h ↦ (π'.act t h).map MIHRSPDAction.val
+    ∀ t : ℕ,
+      compactStagePos (mihrspdCompactActionMDP P) π' x t ≤
+          ENNReal.ofReal (mihrspdStageAbs P π_orig x t) ∧
+        compactStageNeg (mihrspdCompactActionMDP P) π' x t ≤
+          ENNReal.ofReal (mihrspdStageAbs P π_orig x t) := by
+  classical
+  intro π_orig t
+  let M := mihrspdCompactActionMDP P
+  have hhist : historyPMF M.trans π'.act x t = historyPMF (mihrspdKernel P) π_orig x t := by
+    induction t with
+    | zero => rw [historyPMF_zero, historyPMF_zero]
+    | succ m ih =>
+      rw [historyPMF_succ, historyPMF_succ, ih]
+      refine congr_arg (PMF.bind _) (funext fun h ↦ ?_)
+      dsimp [M, mihrspdCompactActionMDP, π_orig]
+      exact (pmf_map_bind (π'.act m h) MIHRSPDAction.val
+        (fun a : Finset ι ↦ (mihrspdKernel P (h (Fin.last m)) a).bind fun y ↦
+          PMF.pure (Fin.snoc (α := fun _ ↦ MIHRSPDState ι) h y))).symm
+  have hbound : ∀ (sgn : ℝ), (sgn = 1 ∨ sgn = -1) →
+      (∑' h : Fin (t + 1) → MIHRSPDState ι, historyPMF M.trans π'.act x t h *
+        ∑' a : MIHRSPDAction ι,
+          π'.act t h a * ENNReal.ofReal (sgn * mihrspdReward P (h (Fin.last t)) a.val)) ≤
+        ENNReal.ofReal (mihrspdStageAbs P π_orig x t) := by
+    intro sgn hsgn
+    rw [tsum_fintype, hhist, mihrspdStageAbs,
+      ENNReal.ofReal_sum_of_nonneg fun h _ ↦ mul_nonneg ENNReal.toReal_nonneg
+        (Finset.sum_nonneg fun _ _ ↦ mul_nonneg ENNReal.toReal_nonneg (abs_nonneg _))]
+    refine Finset.sum_le_sum fun h _ ↦ ?_
+    have ha_sum :
+        (∑' a : MIHRSPDAction ι,
+          π'.act t h a * ENNReal.ofReal (sgn * mihrspdReward P (h (Fin.last t)) a.val)) ≤
+          ENNReal.ofReal (∑ a : Finset ι,
+            (π_orig t h a).toReal * |mihrspdReward P (h (Fin.last t)) a|) := by
+      rw [tsum_fintype]
+      have ha_le : ∀ a : MIHRSPDAction ι,
+          π'.act t h a * ENNReal.ofReal (sgn * mihrspdReward P (h (Fin.last t)) a.val) ≤
+            ENNReal.ofReal ((π'.act t h a).toReal * |mihrspdReward P (h (Fin.last t)) a.val|) := by
+        intro a
+        rw [ENNReal.ofReal_mul ENNReal.toReal_nonneg,
+          ENNReal.ofReal_toReal ((π'.act t h).apply_ne_top a)]
+        refine mul_le_mul_of_nonneg_left (ENNReal.ofReal_le_ofReal ?_) zero_le
+        rcases hsgn with rfl | rfl
+        · simpa using le_abs_self (mihrspdReward P (h (Fin.last t)) a.val)
+        · simpa using neg_le_abs (mihrspdReward P (h (Fin.last t)) a.val)
+      calc
+        ∑ a : MIHRSPDAction ι,
+            π'.act t h a * ENNReal.ofReal (sgn * mihrspdReward P (h (Fin.last t)) a.val)
+          ≤ ∑ a : MIHRSPDAction ι,
+              ENNReal.ofReal ((π'.act t h a).toReal * |mihrspdReward P (h (Fin.last t)) a.val|) :=
+            Finset.sum_le_sum fun a _ ↦ ha_le a
+        _ = ENNReal.ofReal (∑ a : MIHRSPDAction ι,
+              (π'.act t h a).toReal * |mihrspdReward P (h (Fin.last t)) a.val|) :=
+            (ENNReal.ofReal_sum_of_nonneg fun _ _ ↦
+              mul_nonneg ENNReal.toReal_nonneg (abs_nonneg _)).symm
+        _ = ENNReal.ofReal (∑ a : Finset ι,
+              (π_orig t h a).toReal * |mihrspdReward P (h (Fin.last t)) a|) := by
+            rw [← sum_pmf_map_toReal (π'.act t h) MIHRSPDAction.val
+              (fun a ↦ |mihrspdReward P (h (Fin.last t)) a|)]
+    calc
+      (historyPMF (mihrspdKernel P) π_orig x t) h *
+          ∑' a : MIHRSPDAction ι,
+            π'.act t h a * ENNReal.ofReal (sgn * mihrspdReward P (h (Fin.last t)) a.val)
+        ≤ (historyPMF (mihrspdKernel P) π_orig x t) h *
+            ENNReal.ofReal (∑ a : Finset ι,
+              (π_orig t h a).toReal * |mihrspdReward P (h (Fin.last t)) a|) :=
+          mul_le_mul_of_nonneg_left ha_sum zero_le
+      _ = ENNReal.ofReal (((historyPMF (mihrspdKernel P) π_orig x t) h).toReal *
+            ∑ a : Finset ι, (π_orig t h a).toReal * |mihrspdReward P (h (Fin.last t)) a|) := by
+          rw [ENNReal.ofReal_mul ENNReal.toReal_nonneg,
+            ENNReal.ofReal_toReal ((historyPMF (mihrspdKernel P) π_orig x t).apply_ne_top h)]
+  constructor
+  · have hpos := hbound 1 (Or.inl rfl)
+    rw [compactStagePos_def]
+    simpa [M, mihrspdCompactActionMDP, EReal.real_coe_toENNReal] using hpos
+  · have hneg := hbound (-1) (Or.inr rfl)
+    rw [compactStageNeg_def]
+    simpa [M, mihrspdCompactActionMDP, ← EReal.coe_neg, EReal.real_coe_toENNReal] using hneg
+
+/-- Deterministic stationary optimality on `MIHRSPD`: under `P.IsStrictlyRisky`, derived directly
+from cited external Theorem 1 (`compactAction_stationary_optimal_totalReward`). -/
 theorem mihrspd_optimal_stationary_policy {ι : Type*} [Fintype ι]
     (P : PackageDeliveryProblem ι) (hP : P.IsStrictlyRisky) :
     ∃ d : MIHRSPDState ι → Finset ι,
       ∀ (x : MIHRSPDState ι) (π : (t : ℕ) → (Fin (t + 1) → MIHRSPDState ι) → PMF (Finset ι)),
         totalReward (mihrspdKernel P) (mihrspdReward P) π x ≤
-          totalReward (mihrspdKernel P) (mihrspdReward P) (detStationaryHistoryPolicy d) x :=
-  finite_action_stationary_optimal_totalReward (mihrspdKernel P) (mihrspdReward P)
-    (mihrspd_stageExpectedReward_summable P hP)
+          totalReward (mihrspdKernel P) (mihrspdReward P) (detStationaryHistoryPolicy d) x := by
+  classical
+  let M := mihrspdCompactActionMDP P
+  have hNum : Continuous (fun τ : StationaryPolicy M ↦ numPosRecurrentClasses (τ.transMatrix M)) :=
+    continuous_of_discreteTopology
+  have hFin : ∀ (x : MIHRSPDState ι) (π' : AdmissiblePolicy M),
+      ∑' t : ℕ, compactStagePos M π' x t < ⊤ ∧ ∑' t : ℕ, compactStageNeg M π' x t < ⊤ := by
+    intro x π'
+    let π_orig : (t : ℕ) → (Fin (t + 1) → MIHRSPDState ι) → PMF (Finset ι) :=
+      fun t h ↦ (π'.act t h).map MIHRSPDAction.val
+    have hs := mihrspdStageAbs_summable P hP x π_orig
+    have hnn := mihrspdStageAbs_nonneg P π_orig x
+    constructor
+    · refine lt_of_le_of_lt (tsum_le_tsum fun t ↦ (mihrspdCompact_stage_le_abs P π' x t).1) ?_
+      rw [← ENNReal.ofReal_tsum_of_nonneg hnn hs]
+      exact ENNReal.ofReal_lt_top
+    · refine lt_of_le_of_lt (tsum_le_tsum fun t ↦ (mihrspdCompact_stage_le_abs P π' x t).2) ?_
+      rw [← ENNReal.ofReal_tsum_of_nonneg hnn hs]
+      exact ENNReal.ofReal_lt_top
+  obtain ⟨τ, hτ⟩ := compactAction_stationary_optimal_totalReward M hNum fun x π' ↦ (hFin x π').1
+  let d : MIHRSPDState ι → Finset ι := fun s ↦ (τ.1 s).val
+  refine ⟨d, fun x π ↦ ?_⟩
+  let π' : AdmissiblePolicy M :=
+    { act := fun t h ↦ (π t h).map MIHRSPDAction.mk
+      mem_avail := fun _ _ _ _ ↦ Set.mem_univ _ }
+  have hpi_hist : ∀ t : ℕ, historyPMF M.trans π'.act x t = historyPMF (mihrspdKernel P) π x t := by
+    intro t
+    induction t with
+    | zero => rw [historyPMF_zero, historyPMF_zero]
+    | succ m ih =>
+      rw [historyPMF_succ, historyPMF_succ, ih]
+      refine congr_arg (PMF.bind _) (funext fun h ↦ ?_)
+      dsimp [M, mihrspdCompactActionMDP, π']
+      exact pmf_map_bind (π m h) MIHRSPDAction.mk
+        (fun a : MIHRSPDAction ι ↦ (mihrspdKernel P (h (Fin.last m)) a.val).bind fun y ↦
+          PMF.pure (Fin.snoc (α := fun _ ↦ MIHRSPDState ι) h y))
+  have hpi_tot : totalReward M.trans (fun s a ↦ mihrspdReward P s a.val) π'.act x =
+      totalReward (mihrspdKernel P) (mihrspdReward P) π x := by
+    simp only [totalReward_def]
+    refine tsum_congr fun t ↦ ?_
+    simp only [stageExpectedReward_def, hpi_hist t]
+    refine Finset.sum_congr rfl fun h _ ↦ congr_arg _ ?_
+    exact sum_pmf_map_toReal (π t h) MIHRSPDAction.mk
+      (fun a : MIHRSPDAction ι ↦ mihrspdReward P (h (Fin.last t)) a.val)
+  have hdet_hist : ∀ t : ℕ,
+      historyPMF M.trans (detStationaryAdmissiblePolicy M τ).act x t =
+        historyPMF (mihrspdKernel P) (detStationaryHistoryPolicy d) x t := by
+    intro t
+    induction t with
+    | zero => rw [historyPMF_zero, historyPMF_zero]
+    | succ m ih =>
+      rw [historyPMF_succ, historyPMF_succ, ih]
+      refine congr_arg (PMF.bind _) (funext fun h ↦ ?_)
+      simp only [detStationaryAdmissiblePolicy_act, detStationaryHistoryPolicy_apply, PMF.pure_bind]
+      rfl
+  have hdet_tot :
+      totalReward M.trans (fun s a ↦ mihrspdReward P s a.val)
+          (detStationaryAdmissiblePolicy M τ).act x =
+        totalReward (mihrspdKernel P) (mihrspdReward P) (detStationaryHistoryPolicy d) x := by
+    simp only [totalReward_def]
+    refine tsum_congr fun t ↦ ?_
+    simp only [stageExpectedReward_def, hdet_hist t]
+    refine Finset.sum_congr rfl fun h _ ↦ congr_arg _ ?_
+    rw [Finset.sum_eq_single (τ.1 (h (Fin.last t))), Finset.sum_eq_single (d (h (Fin.last t)))]
+    · simp [PMF.pure_apply, d]
+    · intro b _ hb; simp [PMF.pure_apply, hb]
+    · intro hm; exact absurd (Finset.mem_univ _) hm
+    · intro b _ hb; simp [PMF.pure_apply, hb]
+    · intro hm; exact absurd (Finset.mem_univ _) hm
+  have hle := hτ x π'
+  rw [compactTotalRewardFromZero_eq_totalReward M (fun s a ↦ mihrspdReward P s a.val)
+      (fun _ _ ↦ rfl) π' x (hFin x π').1 (hFin x π').2,
+    compactTotalRewardFromZero_eq_totalReward M (fun s a ↦ mihrspdReward P s a.val)
+      (fun _ _ ↦ rfl) (detStationaryAdmissiblePolicy M τ) x
+      (hFin x (detStationaryAdmissiblePolicy M τ)).1
+      (hFin x (detStationaryAdmissiblePolicy M τ)).2,
+    EReal.coe_le_coe_iff, hpi_tot, hdet_tot] at hle
+  exact hle
 
 /-- Once in `.dead`, `MIHRSPD` remains in `.dead` forever with probability `1` under any policy. -/
 theorem mihrspd_historyPMF_dead {ι : Type*} [Fintype ι] (P : PackageDeliveryProblem ι)
     (π : (t : ℕ) → (Fin (t + 1) → MIHRSPDState ι) → PMF (Finset ι)) (t : ℕ) :
     historyPMF (mihrspdKernel P) π .dead t = PMF.pure (fun _ ↦ .dead) := by
   induction t with
-  | zero => rfl
+  | zero => rw [historyPMF_zero]
   | succ t ih =>
     rw [historyPMF_succ, ih, PMF.pure_bind]
     have hstep : ((π t (fun _ : Fin (t + 1) ↦ MIHRSPDState.dead)).bind fun a ↦
@@ -1178,7 +1453,7 @@ theorem exists_stationary_optimal_ihrPlan {ι : Type*} [Finite ι]
 
 end MIHRSPDIsomorphism
 
-end ProbabilityTheory.PackageDelivery
+end Papers.arxiv_2110_09917
 
 end
 end

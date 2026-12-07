@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sidak Pal Singh, Gregor Bachmann, Thomas
    Hofmann, "Analytic Insights into Structure and Rank of Neural Network Hessian Maps",
-   arXiv:2106.16225 (v1), https://arxiv.org/abs/2106.16225. Original paper copyright (c) 2021
+   arXiv:2106.16225 (v2), https://arxiv.org/abs/2106.16225. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -19,7 +19,7 @@ This module formalizes the block-wise outer-product and functional Hessian struc
 equivalence with the Gauss–Newton decomposition, column-transposition rank invariance, exact
 second-order Fréchet derivative verification, and Hessian range-compression formulas from Section 3
 and Appendix S1.1 of S. P. Singh, G. Bachmann, and T. Hofmann, *Analytic Insights into Structure
-and Rank of Neural Network Hessian Maps* (`arXiv:2106.16225v1`) under standard Lean axioms.
+and Rank of Neural Network Hessian Maps* (`arXiv:2106.16225v2`) under standard Lean axioms.
 
 ## Main declarations
 
@@ -51,7 +51,7 @@ and Rank of Neural Network Hessian Maps* (`arXiv:2106.16225v1`) under standard L
 ## Source correspondence
 
 Corresponds to `main.tex` and
-`supplementary.tex` (`arXiv:2106.16225v1`):
+`supplementary.tex` (`arXiv:2106.16225v2`):
 * Section 3.1 (`\label{sec:hessianstruct}`, `main.tex:158-183`, Eqs. `\label{eq:outer-kl}`,
   `\label{eq:func-hess-eqn1}`, `\label{eq:func-hess-eqn2}`) & Appendix S1.1
   (`supplementary.tex:58-83`): `ParamIdx`, `TransParamIdx`, `DeepLinearNet.outerHessianBlock`,

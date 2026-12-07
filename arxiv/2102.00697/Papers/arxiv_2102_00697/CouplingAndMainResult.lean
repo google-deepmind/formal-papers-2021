@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Milad Sefidgaran and Aslan Tchamkerten,
-   "Zero-Error Sum Modulo Two with a Common Observation", arXiv:2102.00697 (v1),
+   "Zero-Error Sum Modulo Two with a Common Observation", arXiv:2102.00697 (v2),
    https://arxiv.org/abs/2102.00697. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2102_00697.CouplingAndZDistance
 
 Formalizes Section III (``) and the completion of Section IV
 (``) of Milad Sefidgaran and Aslan Tchamkerten,
-*"Zero-Error Sum Modulo Two with a Common Observation"* (`arXiv:2102.00697v1`):
+*"Zero-Error Sum Modulo Two with a Common Observation"* (`arXiv:2102.00697v2`):
 
 - **Extreme source `\eqref{eq:probDist}`**: `bernoulliPMF`, `extremeSourcePMF`, `IsExtremeSource`.
 - **Equation `\eqref{eq:zeroErrorEq3}`**: `condEntropy_msgPair_given_blockZ_pair_le_extreme`.

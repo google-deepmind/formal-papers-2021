@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2104.12328`
 
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of E. Flayac and I. Shames, *Non-uniform Observability for Moving Horizon
 Estimation and stability with respect to additive perturbation* (`arXiv:2104.12328`, 2023 SICON
 revision, DOI `10.1137/22m1475132`, submitted `2023-10-17`). All declarations reside under
@@ -10,7 +12,7 @@ revision, DOI `10.1137/22m1475132`, submitted `2023-10-17`). All declarations re
 - **Title**: *Nonuniform Observability for Moving Horizon Estimation and Stability with Respect to Additive Perturbation*
 - **Author(s)**: Emilien Flayac, Iman Shames
 - **Copyright**: Copyright © 2023 Emilien Flayac, Iman Shames (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.12328 (`arXiv:2104.12328`); DOI: https://doi.org/10.1137/22m1475132; SIAM Journal on Control and Optimization
+- **Source**: https://arxiv.org/abs/2104.12328 (`arXiv:2104.12328v5`); DOI: https://doi.org/10.1137/22m1475132; SIAM Journal on Control and Optimization
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

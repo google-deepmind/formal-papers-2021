@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jeffrey B. Remmel and
    Sittipong Thamrongpairoj, "Positional Marked Patterns in Permutations",
-   arXiv:2102.03867 (v1), https://arxiv.org/abs/2102.03867 (DOI: 10.46298/dmtcs.7171).
+   arXiv:2102.03867 (v4), https://arxiv.org/abs/2102.03867 (DOI: 10.46298/dmtcs.7171).
    Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -22,7 +22,7 @@ import Mathlib.Data.List.Dedup
 # Positional Marked Patterns in Permutations: Core Definitions
 
 Foundational definitions, generating polynomials, quadrant marked mesh pattern connections, and
-multi-pattern extensions for positional marked patterns (`arXiv:2102.03867v1`), built directly on
+multi-pattern extensions for positional marked patterns (`arXiv:2102.03867v4`), built directly on
 `PatternPerm`, `PatternEmbedding`, `ContainsPattern`, `AvoidsPattern`, and
 `PatternPerm.IsWilfEquivalent`.
 
@@ -48,7 +48,7 @@ multi-pattern extensions for positional marked patterns (`arXiv:2102.03867v1`), 
 ## Source correspondence
 
 Corresponds to Sections 1, 2 (Definitions 4–6), and 6 (multi-pattern definitions and singleton
-bridge) of `arXiv:2102.03867v1` (`pmp.tex`):
+bridge) of `arXiv:2102.03867v4` (`pmp.tex`):
 - Section 1 (`MMP(a,b,c,d)` and `MMP(1,0,1,0)`): `MatchesMMP`, `mmpCount`,
   `matchesMMP_1010_iff`, `mmpCount_1010_eq`,
   `mmpCount_2020_example`.

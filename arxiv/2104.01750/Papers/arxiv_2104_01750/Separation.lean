@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shaojie Tang, Jing Yuan, "Optimal Sampling
-   Gaps for Adaptive Submodular Maximization", arXiv:2104.01750 (v1),
+   Gaps for Adaptive Submodular Maximization", arXiv:2104.01750 (v5),
    https://arxiv.org/abs/2104.01750. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Tactic.NormNum
 # Strict Separation of Policy-Adaptive and Policywise Submodularity (`lem:7`)
 
 This module formalizes Lemma `lem:7` and its Figure 1 counterexample (`Picture1.jpg`) from
-Section 5 and the Appendix of Tang and Yuan (`arXiv:2104.01750v1`):
+Section 5 and the Appendix of Tang and Yuan (`arXiv:2104.01750v5`):
 
 * **Figure 1 network and adaptive policy**: the 7-vertex Independent Cascade network
   (`Fig1Vertex`, `fig1Edges`, `fig1EdgeProb`, `fig1Prior`) with `p_{bc} = 0.1` and deterministic
@@ -46,7 +46,7 @@ Section 5 and the Appendix of Tang and Yuan (`arXiv:2104.01750v1`):
 
 ## Source correspondence
 
-* `online-nonmonotone.tex` (`arXiv:2104.01750v1`) and
+* `online-nonmonotone.tex` (`arXiv:2104.01750v5`) and
   `Picture1.jpg`:
   * Section 5 and Appendix (`\subsection{Proof of Lemma \ref{lem:7}}`): all declarations in this
     module.

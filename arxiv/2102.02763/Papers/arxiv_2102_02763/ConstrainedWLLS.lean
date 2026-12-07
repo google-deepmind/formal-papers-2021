@@ -24,7 +24,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 /-!
 # Constrained Widely Linear Least Squares and Appendix A Gradients
 
-Formalizes Section VI-A and Appendix A of Flamant, Miron, and Brie (`arXiv:2102.02763v1`) under
+Formalizes Section VI-A and Appendix A of Flamant, Miron, and Brie (`arXiv:2102.02763v2`) under
 standard Lean axioms:
 
 - **Appendix A (`\label{app:WLgradient}`)**: Repaired conjugated quaternion gradient

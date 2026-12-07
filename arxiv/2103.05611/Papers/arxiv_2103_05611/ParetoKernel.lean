@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Amine Allouah, Achraf Bahamou, and Omar Besbes, "Optimal Pricing with a Single Point",
-arXiv:2103.05611 (v1), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
+arXiv:2103.05611 (v2), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
 statements and proofs translated and formalized in Lean 4; no endorsement by the original authors
@@ -21,27 +21,27 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 This module formalizes the generalized Pareto survival family $\Gamma_\alpha$, its inverse
 $\Gamma_\alpha^{-1}$, and the two-point Pareto survival interpolant
 $\overline{H}_\alpha(v \mid (w, q_w), (w', q_{w'}))$ from Section 3 (`eq:H_bar`) of Amine Allouah,
-Achraf Bahamou, and Omar Besbes, *Optimal Pricing with a Single Point* (`arXiv:2103.05611v1`).
+Achraf Bahamou, and Omar Besbes, *Optimal Pricing with a Single Point* (`arXiv:2103.05611v2`).
 
 ## Main definitions
 
-* `Papers.«arxiv-2103.05611».gammaAlpha`: generalized Pareto survival kernel $\Gamma_\alpha(v)$ for
+* `Papers.arxiv_2103_05611.gammaAlpha`: generalized Pareto survival kernel $\Gamma_\alpha(v)$ for
   $\alpha \in [0, 1]$ and $v \ge 0$, equal to $(1 + (1 - \alpha)v)^{-1/(1 - \alpha)}$ for
   $\alpha < 1$ and $e^{-v}$ for $\alpha = 1$.
-* `Papers.«arxiv-2103.05611».gammaAlphaInv`: inverse kernel $\Gamma_\alpha^{-1}(q)$ on $(0, 1]$,
+* `Papers.arxiv_2103_05611.gammaAlphaInv`: inverse kernel $\Gamma_\alpha^{-1}(q)$ on $(0, 1]$,
   equal to $(q^{-(1 - \alpha)} - 1)/(1 - \alpha)$ for $\alpha < 1$ and $-\log q$ for $\alpha = 1$.
-* `Papers.«arxiv-2103.05611».condSurvivalH`: two-point Pareto survival interpolant
+* `Papers.arxiv_2103_05611.condSurvivalH`: two-point Pareto survival interpolant
   $\overline{H}_\alpha(v \mid (w, q_w), (w', q_{w'}))$.
 
 ## Main results
 
-* `Papers.«arxiv-2103.05611».gammaAlpha_gammaAlphaInv`,
-  `Papers.«arxiv-2103.05611».gammaAlphaInv_gammaAlpha`: two-sided inverse identities between
+* `Papers.arxiv_2103_05611.gammaAlpha_gammaAlphaInv`,
+  `Papers.arxiv_2103_05611.gammaAlphaInv_gammaAlpha`: two-sided inverse identities between
   $\Gamma_\alpha$ and $\Gamma_\alpha^{-1}$.
-* `Papers.«arxiv-2103.05611».gammaAlphaInv_mul`,
-  `Papers.«arxiv-2103.05611».gammaAlpha_div_gammaAlpha`: multiplicative composition and ratio laws
+* `Papers.arxiv_2103_05611.gammaAlphaInv_mul`,
+  `Papers.arxiv_2103_05611.gammaAlpha_div_gammaAlpha`: multiplicative composition and ratio laws
   used in the two-piece Pareto characterization.
-* `Papers.«arxiv-2103.05611».hasDerivAt_condSurvivalH`: exact derivative of
+* `Papers.arxiv_2103_05611.hasDerivAt_condSurvivalH`: exact derivative of
   $v \mapsto \overline{H}_\alpha(v \mid \cdot)$.
 
 ## Formalization notes
@@ -49,7 +49,7 @@ Achraf Bahamou, and Omar Besbes, *Optimal Pricing with a Single Point* (`arXiv:2
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -61,6 +61,7 @@ namespace Papers.arxiv_2103_05611
 
 /-- Generalized Pareto survival kernel $\Gamma_\alpha(v)$ for $\alpha \in [0, 1]$ and $v \ge 0$,
 equal to $(1 + (1 - \alpha)v)^{-1/(1 - \alpha)}$ for $\alpha < 1$ and $e^{-v}$ for $\alpha = 1$. -/
+@[expose]
 def gammaAlpha (α v : ℝ) : ℝ :=
   if α < 1 then (1 + (1 - α) * v) ^ (-(1 / (1 - α))) else Real.exp (-v)
 
@@ -168,6 +169,7 @@ theorem hasDerivAt_gammaAlpha {α v : ℝ} (hα1 : α ≤ 1) (hv : 0 ≤ v) :
 
 /-- Inverse $\Gamma_\alpha^{-1}(q)$ of the generalized Pareto survival kernel on $(0, 1]$, equal
 to $(q^{-(1 - \alpha)} - 1) / (1 - \alpha)$ for $\alpha < 1$ and $-\log q$ for $\alpha = 1$. -/
+@[expose]
 def gammaAlphaInv (α q : ℝ) : ℝ :=
   if α < 1 then (q ^ (-(1 - α)) - 1) / (1 - α) else -Real.log q
 
@@ -298,6 +300,7 @@ theorem gammaAlpha_div_gammaAlpha {α u v : ℝ} (hα1 : α ≤ 1) (huv : v ≤ 
 $\overline{H}_\alpha(v \mid (w, q_w), (w', q_{w'}))$ for $0 \le w < w'$ and
 $0 < q_{w'} \le q_w \le 1$, extended by $q_w$ for $v \le w$ and $0$ when $v > w$ and
 $q_{w'} \le 0$. -/
+@[expose]
 def condSurvivalH (α v w qw w' qw' : ℝ) : ℝ :=
   if v ≤ w then qw
   else if qw' ≤ 0 then 0

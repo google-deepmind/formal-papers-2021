@@ -21,7 +21,7 @@ import Mathlib.Order.Interval.Finset.Nat
 
 Formalizes pseudo orbits (`PseudoOrbit`), self-intersection classes (`NoSelfIntersection` and
 `OnlyTwoEncountersOfLengthZero`), and the walk-sum and vertex-passing lemmas from Section 2 of
-Engelthaler, Hellerman, and Hudgins (`arXiv:2107.13051v1`):
+Engelthaler, Hellerman, and Hudgins (`arXiv:2107.13051v2`):
 
 - `PseudoOrbit`, `nullPseudoOrbit`, `PseudoOrbit.IsPrimitive`, `PseudoOrbit.NoSelfIntersection`,
   `PseudoOrbit.OnlyTwoEncountersOfLengthZero`, and primitivity of bond-nodup pseudo orbits.
@@ -46,7 +46,7 @@ All proofs hold under standard Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2107.13051` (`arXiv:2107.13051v1`, Section 2, lines 252–319):
+- `arXiv:2107.13051` (`arXiv:2107.13051v2`, Section 2, lines 252–319):
   - Pseudo orbits and $2$-encounters of length zero (lines 252–268).
   - `\label{thm:circuitwalksum}` (lines 273–285): walk sum is a multiple of $n$.
   - `\label{thm:circuitpassing}` (lines 294–315): walk sum $mn$ passes each vertex $m$ times.

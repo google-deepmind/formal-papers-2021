@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Colin Gallagher, Rebecca Killick, Robert
    Lund, Xueheng Shi, "Autocovariance Estimation in the Presence of Changepoints",
-   arXiv:2102.10669v1, https://arxiv.org/abs/2102.10669. Original paper copyright (c) 2021 the
+   arXiv:2102.10669v2, https://arxiv.org/abs/2102.10669. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -18,7 +18,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 # Concrete Counterexamples for Source Statement Discrepancies
 
 This module constructs explicit, compiling counterexamples under all standing assumptions of
-Gallagher–Killick–Lund–Shi (`arXiv:2102.10669v1`) for the five source statement discrepancies
+Gallagher–Killick–Lund–Shi (`arXiv:2102.10669v2`) for the five source statement discrepancies
 recorded in `README.md#formalization-notes`:
 
 1. **Schur-complement sign discrepancy (``, lines 214–232)**: on a stationary
@@ -57,14 +57,14 @@ recorded in `README.md#formalization-notes`:
 
 ## Source correspondence
 
-Corresponds to `arxiv_temp.tex` (`arXiv:2102.10669v1`):
+Corresponds to `arxiv_temp.tex` (`arXiv:2102.10669v2`):
 - Lines 214–232 (``), lines 256 & 261 (``), line 270
   (Assumption A.2), lines 290–300 (``), line 340 (``).
 
 ## Formalization Notes
 
 All five counterexamples in this module document and refute the literal expressions in
-`arXiv:2102.10669v1` listed above.
+`arXiv:2102.10669v2` listed above.
 -/
 
 public section

@@ -1,6 +1,0 @@
-✔ [2/5] Built Axioms (2.9s)
-✔ [4/5] Built Axioms:c.o (2.2s)
-✔ [5/5] Built axioms:exe (2.1s)
-duplicate-declarations: checked 16 local modules and 8257 dependency modules; no duplicate declarations.
-axioms: audited 1977 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).
-axioms-used: ["propext","Classical.choice","Quot.sound","PaperLib.AlgebraicGeometry.AbelianVariety.mazur_torsion"]

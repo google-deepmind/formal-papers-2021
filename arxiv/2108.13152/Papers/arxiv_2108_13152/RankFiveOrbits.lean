@@ -31,7 +31,7 @@ import Mathlib.Tactic.Group
 This module establishes the $D_5'$-orbit dichotomy on sets of cardinality at most $17$ and
 eliminates $16$-element regular $E_5$-orbits for homomorphisms $\mathrm{SAut}(F_5) \to A_{17}$ in
 Reemon Spector, *"On the Smallest Non-trivial Action of $\mathrm{SAut}(F_n)$ for Small $n$"*
-(`arXiv:2108.13152v1`), proved under standard Lean axioms:
+(`arXiv:2108.13152v2`), proved under standard Lean axioms:
 
 - **Order-$5$ irreducibility and orbit-index dichotomy**: every nontrivial subgroup of $E_5$
   invariant under an element of $A_5$ of order $5$ equals $E_5$, forcing every $D_5'$-orbit on

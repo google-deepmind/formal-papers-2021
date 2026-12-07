@@ -44,14 +44,14 @@ are proved under standard Lean axioms.
 ## Source correspondence
 
 - `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Abstract line 338,
-  Introduction `\label{thpolylogs}` lines 381–384, and Section 4.7 `\label{subsecpolylogs}` lines
-  1802–1843 including `\label{eq33polylogsnv}` and Remark 5 at lines 1842–1843).
+  Introduction Theorem 2 lines 381–384, and Section 4.7 lines 1802–1843 including Remark 5 at
+  lines 1842–1843).
 
 ## Formalization notes
 
-- In `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, `\label{thpolylogs}`, lines
-  381–384), the quantifier order places `s` large enough before `z`, whereas the Abstract (line
-  338) and the proof in Section 4.7 (lines 1813–1840) already fix `z` (together with `z₀ = z⁻¹`
+- In `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Theorem 2, lines 381–384), the quantifier order
+  places `s` large enough before `z`, whereas the Abstract (line 338) and the proof in Section 4.7
+  (lines 1813–1840) already fix `z` (together with `z₀ = z⁻¹`
   and a denominator `q` clearing `z₀` into the ring of integers of `ℚ(z₀)`) before taking `a` and
   `s = a + h` large enough. As shown in `section_4_7_uniform_a_counterexample`, the inequality
   at Section 4.7 (line 1838) fails if `a` were chosen independently of `z` and `q`: on

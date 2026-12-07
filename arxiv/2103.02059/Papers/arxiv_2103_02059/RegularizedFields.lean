@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: C. Yalçın Kaya, "Observer Path Planning for
-   Maximum Information", arXiv:2103.02059v1, https://arxiv.org/abs/2103.02059, DOI:
+   Maximum Information", arXiv:2103.02059v2, https://arxiv.org/abs/2103.02059, DOI:
    https://doi.org/10.1080/02331934.2021.2011868. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -20,7 +20,7 @@ import Mathlib.Topology.Compactness.Compact
 
 Smoothly regularized controlled vector fields `regFieldP3` and `regFieldP1` for the
 curvature-constrained `(P3)` and curvature-unconstrained `(P1)` observer path planning problems
-from C. Yalçın Kaya, *Observer Path Planning for Maximum Information* (`arXiv:2103.02059v1`),
+from C. Yalçın Kaya, *Observer Path Planning for Maximum Information* (`arXiv:2103.02059v2`),
 establishing `Dynamics.IsRegularControlField` globally and exact agreement with the unregularized
 dynamics and state Jacobians outside the origin cutoff ball.
 

@@ -19,7 +19,7 @@ import Mathlib.Algebra.BigOperators.Fin
 
 Correctness proofs and non-vacuity witnesses for the asynchronous delay-schedule generator
 (`\cref{alg:simgen}`, `\cref{alg:simgenmaster}`) and deterministic asynchronous simulation
-(`\cref{alg:simgalg}`) in Appendix Section B (``) of `arXiv:2106.11879v1`.
+(`\cref{alg:simgalg}`) in Appendix Section B (``) of `arXiv:2106.11879v2`.
 
 ## Main declarations
 

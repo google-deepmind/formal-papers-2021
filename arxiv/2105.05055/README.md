@@ -1,15 +1,17 @@
 # Uhlmann Fidelity and Fidelity Susceptibility for Integrable Spin Chains at Finite Temperature
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Michał Białończyk, Fernando Javier Gómez-Ruiz, and Adolfo del Campo,
 *Uhlmann Fidelity and Fidelity Susceptibility for Integrable Spin Chains at Finite Temperature:
-Exact Results*, New J. Phys. **23**, 093033 (2021) (`arXiv:2105.05055v1`), proved under standard
+Exact Results*, New J. Phys. **23**, 093033 (2021) (`arXiv:2105.05055v2`), proved under standard
 Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and no additional
 axioms.
 
 ## Formalization Notes
 
 The items below record concrete discrepancies observed between literal expressions printed in the
-compiled source `NJP_Suscep_Accepted.tex` (`arXiv:2105.05055v1`, published as New J. Phys. **23**,
+compiled source `NJP_Suscep_Accepted.tex` (`arXiv:2105.05055v2`, published as New J. Phys. **23**,
 093033 (2021)) and the mathematically exact formulas required by the paper's derivations. Every
 entry links to compiling counterexamples and repaired proofs on canonical carriers inside
 `Papers/arxiv_2105_05055/`.
@@ -164,7 +166,7 @@ entry links to compiling counterexamples and repaired proofs on canonical carrie
 - **Title**: *Uhlmann Fidelity and Fidelity Susceptibility for Integrable Spin Chains at Finite Temperature: Exact Results*
 - **Author(s)**: Michał Białończyk, Fernando Javier Gómez-Ruiz, Adolfo del Campo
 - **Copyright**: Copyright © 2021 Michał Białończyk, Fernando Javier Gómez-Ruiz, Adolfo del Campo (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.05055 (`arXiv:2105.05055v1`); DOI: https://doi.org/10.1088/1367-2630/ac23f0; New J. Phys. 23, 093033 (2021)
+- **Source**: https://arxiv.org/abs/2105.05055 (`arXiv:2105.05055v2`); DOI: https://doi.org/10.1088/1367-2630/ac23f0; New J. Phys. 23, 093033 (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -172,7 +174,7 @@ entry links to compiling counterexamples and repaired proofs on canonical carrie
 ## Scope
 
 - **Source version**: Formalized directly from compiled `NJP_Suscep_Accepted.tex` in
-  `arXiv:2105.05055v1` (matching the published version in New J. Phys. **23**, 093033).
+  `arXiv:2105.05055v2` (matching the published version in New J. Phys. **23**, 093033).
 - **Canonical carriers**: Quantum Gibbs states and density matrices use `Matrix.gibbsDensity` and
   `Matrix.IsDensityMatrix` (`PaperLib.InformationTheory.QuantumEntropy.Gibbs`); multi-mode
   Kronecker products and sums use `Matrix.piKronecker` and `Matrix.multiKroneckerSum`
@@ -188,7 +190,7 @@ entry links to compiling counterexamples and repaired proofs on canonical carrie
   (Figures 0–5 and small-chain exact diagonalization benchmarks at $N \in \{6, 8, 10, 50, 100\}$)
   are outside the scope of symbolic mathematical proof.
 - **Discrepancies documented in `## Formalization Notes`**: Eight typographical or sign/factor discrepancies in
-  the compiled text of `arXiv:2105.05055v1` are paired with explicit counterexamples on genuine
+  the compiled text of `arXiv:2105.05055v2` are paired with explicit counterexamples on genuine
   carriers and formal proofs of the corrected formulas; see `## Formalization Notes`.
 
 ## Module Map

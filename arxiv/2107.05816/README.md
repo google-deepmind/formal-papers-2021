@@ -1,13 +1,15 @@
-# On Local Minimizers of Quadratically Constrained Nonconvex Homogeneous Quadratic Optimization with at Most Two Constraints (`arXiv:2107.05816v1`)
+# On Local Minimizers of Quadratically Constrained Nonconvex Homogeneous Quadratic Optimization with at Most Two Constraints (`arXiv:2107.05816v2`)
 
-Lean 4 (`v4.36.0`) formalization of Mengmeng Song, Hongying Liu, and Yong Xia, *On Local Minimizers of Quadratically Constrained Nonconvex Homogeneous Quadratic Optimization with at Most Two Constraints* (`arXiv:2107.05816v1`, `HCDT_20200429.tex`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 (`v4.36.0`) formalization of Mengmeng Song, Hongying Liu, and Yong Xia, *On Local Minimizers of Quadratically Constrained Nonconvex Homogeneous Quadratic Optimization with at Most Two Constraints* (`arXiv:2107.05816v2`, `HCDT_20200429.tex`).
 
 ## Source & Attribution
 
 - **Title**: *On Local Minimizers of Quadratically Constrained Nonconvex Homogeneous Quadratic Optimization with at Most Two Constraints*
 - **Author(s)**: Mengmeng Song, Hongying Liu, Yong Xia
 - **Copyright**: Copyright © 2021 Mengmeng Song, Hongying Liu, Yong Xia (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.05816 (`arXiv:2107.05816v1`); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2107.05816 (`arXiv:2107.05816v2`); arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -18,7 +20,7 @@ Lean 4 (`v4.36.0`) formalization of Mengmeng Song, Hongying Liu, and Yong Xia, *
 
 ## Mathematical Scope
 
-- **Completeness:** Every compiled definition, lemma, proposition, theorem, corollary, observation, and example in `HCDT_20200429.tex` (`arXiv:2107.05816v1`) is formalized on `EuclideanSpace ℝ n` with zero `sorry`s using standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+- **Completeness:** Every compiled definition, lemma, proposition, theorem, corollary, observation, and example in `HCDT_20200429.tex` (`arXiv:2107.05816v2`) is formalized on `EuclideanSpace ℝ n` with zero `sorry`s using standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 - **Formalization Notes:** Three localized numerical/formulation discrepancies in Section 5 (Examples 1 and 2, and Conjecture 2) are verified with compiling counterexamples and sharp repairs in [Formalization Notes](#formalization-notes).
 
 ## Module Map
@@ -69,7 +71,7 @@ lake env .lake/build/bin/module-system \
 
 ## Formalization Notes
 
-Formalization notes recording discrepancies between compiled statements in `HCDT_20200429.tex` (`arXiv:2107.05816v1`) and the verified mathematical claims.
+Formalization notes recording discrepancies between compiled statements in `HCDT_20200429.tex` (`arXiv:2107.05816v2`) and the verified mathematical claims.
 
 ### 1. Example 1 (`HCDT_20200429.tex:1234`)
 

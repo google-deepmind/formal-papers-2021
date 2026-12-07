@@ -1,13 +1,13 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jingbo Liu, "g-invariant on unary Hermitian
-   lattices over imaginary quadratic fields with class number 2 or 3", arXiv:2111.10825,
-   https://arxiv.org/abs/2111.10825, DOI: https://doi.org/10.1016/j.jalgebra.2022.12.007.
-   Original paper copyright (c) 2023 the author(s), licensed under CC BY 4.0
+   lattices over imaginary quadratic fields with class number 2 or 3", arXiv:2111.10825v3,
+   https://arxiv.org/abs/2111.10825v3, DOI: https://doi.org/10.1016/j.jalgebra.2022.12.007.
+   Original paper copyright (c) 2021 Jingbo Liu, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
+   author is implied. See README.md.
 -/
 
 public import Papers.arxiv_2111_10825.CaseEngines
@@ -20,7 +20,7 @@ import PaperLib.NumberTheory.ClassFieldHecke.SmallClassNumber
 Complete classifications of the representable unary Hermitian lattice sets `𝔖_d(1)` and exact
 values of the unary `g`-invariant `g_d(1)` for Cases 11–14 of imaginary quadratic fields of class
 number three (`d ∈ {379, 499, 547, 643}`) from Section 4 of Jingbo Liu, *g-invariant on unary
-Hermitian lattices over imaginary quadratic fields with class number 2 or 3* (`arXiv:2111.10825`),
+Hermitian lattices over imaginary quadratic fields with class number 2 or 3* (`arXiv:2111.10825v3`),
 proved under standard Lean axioms.
 
 ## Main declarations
@@ -37,7 +37,7 @@ proved under standard Lean axioms.
 
 ## Source correspondence
 
-- `main.tex` (Section `\label{Sec:Cl3}`, `\label{Thm2}`, Table 2):
+- `main.tex` (Section 4, Theorem 4.2, Table 2):
   - Case 11 (`d = 379`, lines 1754–1786): `excl_379`, `idealTwo_379`, `idealThree_379`,
     `idealTwoThree_379_spec`, `case_379_summary`, `gInvariantUnary_379`.
   - Case 12 (`d = 499`, lines 1787–1820): `excl_499`, `idealTwo_499`, `idealThree_499`,

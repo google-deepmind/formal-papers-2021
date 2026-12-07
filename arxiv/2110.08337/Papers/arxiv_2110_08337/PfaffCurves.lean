@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pedro F. da Silva Júnior, "On the
-   Integrability of Pfaffian Forms on ${\mathbb R}^{n}$", arXiv:2110.08337 (v1),
+   Integrability of Pfaffian Forms on ${\mathbb R}^{n}$", arXiv:2110.08337 (v3),
    https://arxiv.org/abs/2110.08337. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -42,12 +42,12 @@ axioms.
 
 ## Source correspondence
 
-* `arXiv:2110.08337v1`, Definition 1.3 (`main.tex:90-94`):
+* `arXiv:2110.08337v3`, Definition 1.3 (`main.tex:90-94`):
   `IsPfaffSolutionCurve`, `pfaffEquationSolutions`, `IsPfaffReachable`.
-* `arXiv:2110.08337v1`, Definition 1.4 (`main.tex:98-103`):
+* `arXiv:2110.08337v3`, Definition 1.4 (`main.tex:98-103`):
   `IsExactPfaffEquationOn`, `IsIntegrablePfaffEquationOn`, `exact_constant_on_pfaffSolution`,
   `integrable_constant_on_pfaffSolution`.
-* `arXiv:2110.08337v1`, Theorem 4 (`main.tex:376-377`, predicates):
+* `arXiv:2110.08337v3`, Theorem 4 (`main.tex:376-377`, predicates):
   `HasCaratheodoryInaccessibilityOn`, `HasAmbientCaratheodoryInaccessibilityOn`.
 -/
 

@@ -18,12 +18,12 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Data.Finset.NatDivisors
 
 /-!
-# Diagonal Main Term and Block Factorization for Proposition 3.3
+# Diagonal Main Term and Block Factorization for Proposition 3.4
 
 This module formalizes the divisor-grouped diagonal main-term lower bound (`mainDiff_re_ge`),
 block factorization (`sum_Icc_blockFactor_eq_prod`), and Euler-product lower bound (`sigmaZero_ge`)
-for Proposition 3.3 (``) in Peng Gao's paper *Sharp lower bounds for moments of
-$\zeta'(\rho)$* (`arXiv:2106.03057v1`, `BoundsDerZetafcn.tex`, Section 3.2), under standard Lean
+for Proposition 3.4 in Peng Gao's paper *Sharp lower bounds for moments of
+$\zeta'(\rho)$* (`arXiv:2106.03057v1`, `BoundsDerZetafcn.tex`, Subsection 3.7), under standard Lean
 axioms.
 
 ## Main declarations

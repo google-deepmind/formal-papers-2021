@@ -2,7 +2,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Matija Bucić and Amir Khamseh,
-"The (t-1)-chromatic Ramsey number for paths", arXiv:2101.00779 (v1),
+"The (t-1)-chromatic Ramsey number for paths", arXiv:2101.00779 (v2),
 https://arxiv.org/abs/2101.00779. Original paper copyright (c) 2021 the authors,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode, Section 5).
@@ -25,7 +25,7 @@ This module combines the lower-bound construction (`Papers.arxiv_2101_00779.Lowe
 inductive cycle-extension and maximum-degree rotation upper bound
 (`Papers.arxiv_2101_00779.UpperBound`) to prove the main asymmetric and symmetric path chromatic
 Ramsey theorems from Matija Bucić and Amir Khamseh, *The $(t-1)$-chromatic Ramsey number for paths*
-(`arXiv:2101.00779v1`).
+(`arXiv:2101.00779v2`).
 
 For $t \ge 3$ and sorted path orders $2 \le \ell_1 \le \dots \le \ell_t$, the asymmetric
 $(t-1)$-chromatic Ramsey number
@@ -81,7 +81,7 @@ hypotheses.
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2101.00779v1`):
+Source file: `main.tex` (`arXiv:2101.00779v2`):
 
 - Section 1, Theorem 1.1:
   `Papers.arxiv_2101_00779.pathChromaticRamsey_const`,
@@ -108,7 +108,7 @@ Source file: `main.tex` (`arXiv:2101.00779v1`):
 
 ## Formalization notes
 
-- Section 4 (`main.tex`, line 740, `arXiv:2101.00779v1`) remarks in prose that if $n \le 2^t$ then
+- Section 4 (`main.tex`, line 740, `arXiv:2101.00779v2`) remarks in prose that if $n \le 2^t$ then
   every $t$-colouring of $K_n$ contains a Hamilton path avoiding some colour. By the paper's main
   formula $R_{t-1}^t(P_\ell) = \ell + \lfloor (\ell - 2) / (2^t - 2) \rfloor$, at the boundary
   $n = 2^t$ ($t \ge 2$) one has $R_{t-1}^t(P_{2^t}) = 2^t + 1 > 2^t$, so $K_{2^t}$ admits a

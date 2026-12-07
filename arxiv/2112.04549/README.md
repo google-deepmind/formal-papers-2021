@@ -1,5 +1,7 @@
 # A Simple Algorithm for Graph Reconstruction (`arXiv:2112.04549`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *A Simple Algorithm for Graph Reconstruction* by Claire Mathieu and Hang Zhou (`arXiv:2112.04549`, ESA 2021), proved unconditionally under standard Lean axioms with zero `sorry` and zero megatheorem axioms (including self-contained proofs of the cited configuration-model simplicity/connectivity switching bound, Frieze–Karoński Lemma 11.12, and Abrahamsen et al. Lemma 16 for betweenness simulation).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of *A Simple Algorithm for Graph Reconstruction* by Claire 
 - **Title**: *A Simple Algorithm for Graph Reconstruction*
 - **Author(s)**: Claire Mathieu, Hang Zhou
 - **Copyright**: Claire Mathieu and Hang Zhou
-- **Source**: https://arxiv.org/abs/2112.04549 (`arXiv:2112.04549`); DOI: https://doi.org/10.4230/LIPIcs.ESA.2021.68
+- **Source**: https://arxiv.org/abs/2112.04549 (`arXiv:2112.04549v1`); DOI: https://doi.org/10.4230/LIPIcs.ESA.2021.68
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

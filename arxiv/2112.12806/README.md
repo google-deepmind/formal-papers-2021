@@ -1,5 +1,7 @@
 # Cucker–Smale Model with Finite Speed of Information Propagation (`arXiv:2112.12806v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Jan Haskovec's paper *"Cucker-Smale model with finite speed of information propagation: well-posedness, flocking and mean-field limit"* inside `namespace Papers.arxiv_2112_12806`.
 
 ## Formalization Notes

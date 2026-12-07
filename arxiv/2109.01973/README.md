@@ -1,5 +1,7 @@
 # Sufficient spectral conditions for graphs being $k$-edge-Hamiltonian or $k$-Hamiltonian
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Yongtao Li and Yuejian Peng, *Sufficient spectral conditions for graphs being $k$-edge-Hamiltonian or $k$-Hamiltonian* (`arXiv:2109.01973`, final revised version dated 2021-12-20; published in *Linear and Multilinear Algebra* 71 (13) (2023), 2093–2113), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside `namespace Papers.arxiv_2109_01973`.
 
 ## Formalization Notes
@@ -34,7 +36,7 @@ Source: Yongtao Li and Yuejian Peng, *Sufficient spectral conditions for graphs 
 - **Title**: *Sufficient spectral conditions for graphs being $k$-edge-Hamiltonian or $k$-Hamiltonian*
 - **Author(s)**: Yongtao Li, Yuejian Peng
 - **Copyright**: Copyright © 2021 Yongtao Li, Yuejian Peng (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.01973 (`arXiv:2109.01973`, final revised version `2021-12-20`); DOI: https://doi.org/10.1080/03081087.2022.2093321; Linear and Multilinear Algebra 71 (13) (2023) 2093–2113
+- **Source**: https://arxiv.org/abs/2109.01973 (`arXiv:2109.01973v2`, final revised version `2021-12-20`); DOI: https://doi.org/10.1080/03081087.2022.2093321; Linear and Multilinear Algebra 71 (13) (2023) 2093–2113
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -1,10 +1,12 @@
 # Joint Routing of Conventional and Range-Extended Electric Vehicles in a Large Metropolitan Network
 
-Lean 4 formalization of the mathematical model, exact branch-price-and-cut formulation, and iterated tabu search metaheuristic from Subramanyam, Cokyasar, Larson, and Stinson (`arXiv:2112.12769v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of the mathematical model, exact branch-price-and-cut formulation, and iterated tabu search metaheuristic from Subramanyam, Cokyasar, Larson, and Stinson (`arXiv:2112.12769v2`).
 
 ## Formalization Notes
 
-Source: Anirudh Subramanyam, Taner Cokyasar, Jeffrey Larson, and Monique Stinson, *Joint Routing of Conventional and Range-Extended Electric Vehicles in a Large Metropolitan Network* (`arXiv:2112.12769v1`, `content.tex`).
+Source: Anirudh Subramanyam, Taner Cokyasar, Jeffrey Larson, and Monique Stinson, *Joint Routing of Conventional and Range-Extended Electric Vehicles in a Large Metropolitan Network* (`arXiv:2112.12769v2`, `content.tex`).
 
 ### 1. Path-Level Triangle Inequality in Proposition 1 (Section 4.2, lines 331–374)
 
@@ -20,7 +22,7 @@ Source: Anirudh Subramanyam, Taner Cokyasar, Jeffrey Larson, and Monique Stinson
 - **Title**: *Joint Routing of Conventional and Range-Extended Electric Vehicles in a Large Metropolitan Network*
 - **Author(s)**: Anirudh Subramanyam, Taner Cokyasar, Jeffrey Larson, Monique Stinson
 - **Copyright**: Copyright © 2021 Anirudh Subramanyam, Taner Cokyasar, Jeffrey Larson, Monique Stinson (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.12769 (`arXiv:2112.12769v1`, submitted 2021-12-23); DOI: https://doi.org/10.1016/j.trc.2022.103830
+- **Source**: https://arxiv.org/abs/2112.12769 (`arXiv:2112.12769v2`, submitted 2021-12-23); DOI: https://doi.org/10.1016/j.trc.2022.103830
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

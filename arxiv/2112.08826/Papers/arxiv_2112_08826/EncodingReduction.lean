@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 This module formalizes, proved under standard Lean axioms, the message-buffer encodings,
 age-capping abstractions, relative-speed timer encodings, and liveness-to-safety reductions for
 parametric verification of the Chandra–Toueg eventually perfect failure detector
-(`arXiv:2112.08826v1`).
+(`arXiv:2112.08826v4`).
 
 ## Main declarations
 

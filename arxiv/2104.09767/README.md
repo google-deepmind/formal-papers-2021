@@ -1,5 +1,7 @@
 # A New Direct Discontinuous Galerkin Method with Interface Correction for Two-Dimensional Compressible Navier–Stokes Equations
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Mustafa E. Danis and Jue Yan**, *A new direct discontinuous Galerkin method with interface correction for two-dimensional compressible Navier-Stokes equations* (`arXiv:2104.09767v1`, DOI `10.1016/j.jcp.2021.110904`).
 
 ## Formalization Notes

@@ -20,7 +20,7 @@ import Mathlib.Data.Fintype.Pigeonhole
 
 This module formalizes the combinatorial proof of the infinitary van der Waerden theorem and its
 variable-length generalization from Section 1 and Section 2 of Shahram Mohsenipour, *On the
-infinitary van der Waerden Theorem* (`arXiv:2106.14383v1`), under standard Lean axioms:
+infinitary van der Waerden Theorem* (`arXiv:2106.14383v3`), under standard Lean axioms:
 
 1. **Disjoint iterated intervals `J_m, J_m^*` and standing-assumption order witness**:
    We construct the inductive sequence of pairwise disjoint positive integer intervals
@@ -95,7 +95,7 @@ infinitary van der Waerden Theorem* (`arXiv:2106.14383v1`), under standard Lean 
 ## Source correspondence
 
 Corresponds to `Infinitary_van_der_Waerden.tex`
-(`arXiv:2106.14383v1`):
+(`arXiv:2106.14383v3`):
 - Section 1 finite-coloring theorem: `infinitary_van_der_waerden_of_finite`,
   `infinitary_van_der_waerden_seq_of_finite`, `infinitary_van_der_waerden_nat`,
   `infinitary_van_der_waerden_seq_nat`, `not_forall_infinitary_van_der_waerden_infinite_palette`.
@@ -126,7 +126,7 @@ Corresponds to `Infinitary_van_der_Waerden.tex`
 
 ## Formalization Notes
 
-In the proof of Theorem 2.2 in `arXiv:2106.14383v1`, the inductive interval sequence is written
+In the proof of Theorem 2.2 in `arXiv:2106.14383v3`, the inductive interval sequence is written
 `J_{m+1} = 𝓘(J_m^*, m)` rather than `J_{m+1} = 𝓘(J_m^*, m + 1)`, while the next sentence applies
 Proposition 2.1 to extract a monochromatic `m`-cube `A_m ⊆ J_m` for every
 `m ≥ 1`. At `m = 1` with `k = 2, c = 2`, `𝓘(J_1^*, 1) = J_1^* = [4, 6]` has length `3 = W(2, 2)`,
@@ -136,7 +136,7 @@ progression cube of side length `2` with positive steps
 (`disjointIterInterval`) gives `J_m` order `m` for every `m ≥ 1`, so Proposition 2.1 applies
 directly (`exists_mono_cube_in_disjointIterInterval`) and Theorem 2.2 holds as stated.
 
-In Theorem 2.3 in `arXiv:2106.14383v1`, the target lengths are assumed monotone
+In Theorem 2.3 in `arXiv:2106.14383v3`, the target lengths are assumed monotone
 (`2 ≤ k_1 ≤ k_2 ≤ ⋯`); monotonicity is used only to infer `2 ≤ k_n` from `2 ≤ k_1`
 (`two_le_one_and_monotone_iff`), and the proof goes through unchanged for any sequence satisfying
 `∀ n, 2 ≤ k_n` (`infinitary_van_der_waerden_seq_general`).

@@ -26,7 +26,7 @@ theorem on the generalized Brownian motion space `(C_{a,b}[0, T], \mu)` and the 
 disintegration `(Y, X)` for nonzero Cameron--Martin directions `h \in C'_{a,b}[0, T]`, providing
 the measure-theoretic foundation for Theorem 3.3 (`\label{lemma:translation-Z}`) and Theorem 3.4
 (`\label{byparts-step1}`) in Section 3 of Jae Gil Choi, *Cameron--Storvick theorem associated with
-Gaussian paths on function space* (`arXiv:2104.06542v1`).
+Gaussian paths on function space* (`arXiv:2104.06542v2`).
 
 All results are proved under standard Lean axioms.
 
@@ -57,7 +57,7 @@ All results are proved under standard Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2104.06542v1`), foundational shift and
+* `main.tex` (`arXiv:2104.06542v2`), foundational shift and
   orthogonal disintegration machinery supporting Section 3 (`\ref{lemma:translation-Z}` and
   `\ref{byparts-step1}`, lines 570--663).
 -/

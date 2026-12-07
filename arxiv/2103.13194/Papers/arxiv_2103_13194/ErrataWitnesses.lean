@@ -32,7 +32,7 @@ This module provides:
 1. **Compiling genuine-carrier counterexamples** on minimal, Hurwitz-stable, passive (or bounded
    real) two-dimensional systems for each mathematical discrepancy recorded in
    `Papers/arxiv_2103_13194/README.md` (`## Formalization Notes`) against
-   `BreU21.tex` (`arXiv:2103.13194v1`):
+   `BreU21.tex` (`arXiv:2103.13194v3`):
    - Lur'e equation (2.10b) sign error (`BreU21.tex:372`) vs. eq. (2.11), dual Lur'e duality (line
      442), and Popov spectral factorization (line 588);
    - Singular perturbed ARE (`BreU21.tex:412`) with `(C - Bᵀ C)` instead of `(C - Bᵀ X_ε)`;

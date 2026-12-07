@@ -1,5 +1,7 @@
 # On Column-Convex and Convex Carlitz Polyominoes (`arXiv:2102.00445v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All findings below refer to the compiled LaTeX source `main.tex` (`arXiv:2102.00445v1`, 2021-01-31). Every discrepancy is paired with a formal counterexample and amended theorem proved in Lean 4 under standard Lean axioms.

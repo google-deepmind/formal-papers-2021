@@ -1,13 +1,14 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Amine Allouah, Achraf Bahamou, and Omar Besbes, "Optimal Pricing with a Single Point",
-arXiv:2103.05611 (v1), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
+arXiv:2103.05611 (v2), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
 statements and proofs translated and formalized in Lean 4; no endorsement by the original authors
 is implied. See README.md. -/
 
 public import Papers.arxiv_2103_05611.Model
+public import Papers.arxiv_2103_05611.ParetoKernel
 
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
@@ -21,15 +22,15 @@ import Mathlib.Topology.Order.LeftRightLim
 This module formalizes the constant $\alpha$-virtual value lemma and the single-crossing bounds
 for $\alpha$-strongly regular distributions from Appendix A.1 (`lem:const` and
 `lemma:singlecross`) of Amine Allouah, Achraf Bahamou, and Omar Besbes, *Optimal Pricing with a
-Single Point* (`arXiv:2103.05611v1`).
+Single Point* (`arXiv:2103.05611v2`).
 
 ## Main results
 
-* `Papers.«arxiv-2103.05611».condSurvivalH_alphaVirtualValue`,
-  `Papers.«arxiv-2103.05611».condSurvivalH_deriv_alphaVirtualValue`: constancy of the
+* `Papers.arxiv_2103_05611.condSurvivalH_alphaVirtualValue`,
+  `Papers.arxiv_2103_05611.condSurvivalH_deriv_alphaVirtualValue`: constancy of the
   $\alpha$-virtual value of $\overline{H}_\alpha(\cdot \mid (w, q_w), (w', q_{w'}))$ (`lem:const`).
-* `Papers.«arxiv-2103.05611».singleCrossing_alphaRegular_le`,
-  `Papers.«arxiv-2103.05611».singleCrossing_alphaRegular_ge`: single-crossing bounds comparing any
+* `Papers.arxiv_2103_05611.singleCrossing_alphaRegular_le`,
+  `Papers.arxiv_2103_05611.singleCrossing_alphaRegular_ge`: single-crossing bounds comparing any
   $\alpha$-strongly regular survival curve $\overline{F}_\mu$ to $\overline{H}_\alpha$
   (`lemma:singlecross`).
 

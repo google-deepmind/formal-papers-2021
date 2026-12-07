@@ -24,7 +24,7 @@ This module formalizes the uniform-in-`α` half-oscillation well-posedness, lowe
 (`main.tex` line 207), and divergence as `α → 1⁻` (`thm:main`, `main.tex` line 315) for the
 damped nonlinear pendulum $\ddot{x} + 2\alpha \dot{x} + x(1 + f(x)) = 0$ from
 Jaime Arango, *Oscillation time and damping coefficients in a nonlinear pendulum*
-(`arXiv:2101.09400v1`):
+(`arXiv:2101.09400v2`):
 
 * `exists_uniform_halfOscillationTime_and_lower_bound`: for fixed `0 < x₀ ≤ δ` (with `δ`
   independent of `α ∈ [0, 1)`), `τ̂(x₀, α)` is well-defined, unique, satisfies

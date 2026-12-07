@@ -51,7 +51,7 @@ $\mathcal{I} \cup \mathcal{J} = \{0, 1, \dots, n\}$ on the open ordered simplex 
 
 ## Source correspondence
 
-Corresponds to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v2`),
+Corresponds to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v3`),
 Section 4 (`\label{sec:inter}`,
 `\eqref{eq:genpertlemma-function-I}`, `\eqref{eq:genpertlemma-function-J}`,
 `\eqref{eq:genpertlemma-max}`, `\eqref{eq:genpertlemma-fI}`, `\eqref{eq:genpertlemma-fJ}`,
@@ -59,7 +59,7 @@ Section 4 (`\label{sec:inter}`,
 
 ## Formalization Notes
 
-- In `arXiv:2112.10169v2`, Section 4, Lemma 4.1 (`\label{lem:gen-max-perturbation}`, line 820), the
+- In `arXiv:2112.10169v3`, Section 4, Lemma 4.1 (`\label{lem:gen-max-perturbation}`, line 820), the
   statement asserts that when $K$ is strictly concave, the pointwise inequalities in `(4.1)` and
   `(4.2)` are strict at all points $t$ in the respective intervals where $J(t) \ne -\infty$. When
   $K$ is singular ($K(0) = -\infty$) and $n \ge 2$, Case 1 of the inductive proof (lines 847–875)

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Felix G. Jones, Gideon Simpson, "Iterate
-   Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problem", arXiv:2110.03045,
+   Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problems", arXiv:2110.03045,
    https://arxiv.org/abs/2110.03045. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -10,14 +10,14 @@ module
    authors is implied. See README.md.
 -/
 
-public import Mathlib.Analysis.MeanInequalities
-public import Mathlib.Analysis.PSeries
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Analysis.SumIntegralComparisons
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
+import Mathlib.Analysis.MeanInequalities
+import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Analysis.SumIntegralComparisons
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -59,11 +59,11 @@ sum/tail estimates.
 ## Source correspondence
 
 Corresponds to `main.tex` (`arXiv:2110.03045`):
-* `\eqref{e:rdef}`, `\eqref{e:qdef}`, `\eqref{e:rqrelation}`: `rFilter`, `qFilter`,
+* Equations (2.1), (2.2), (2.3): `rFilter`, `qFilter`,
   `sum_rFilter_eq_mul_qFilter`, `qFilter_eq_div`.
-* `\label{l:rbounds}` (Lemma 2.1): `rFilter_pos`, `rFilter_le_div`, `rFilter_le_one`,
+* Lemma 2.1: `rFilter_pos`, `rFilter_le_div`, `rFilter_le_one`,
   `rpow_mul_rFilter_le_of_le`, `rpow_mul_rFilter_le_of_gt`.
-* `\label{l:qbounds}` (Lemma 2.2): `rpow_mul_qFilter_le_of_le_one`,
+* Lemma 2.2: `rpow_mul_qFilter_le_of_le_one`,
   `rpow_mul_qFilter_le_of_one_lt`, `rpow_mul_qFilter_le_rpow_sub_one`.
 * Section 4.3:
   `spectralCutoff`, `sum_natCast_rpow_le`, `sum_natCast_inv_le`, `tsum_natCast_rpow_le`.
@@ -73,7 +73,7 @@ Corresponds to `main.tex` (`arXiv:2110.03045`):
 None.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set
 open scoped BigOperators Topology
@@ -86,7 +86,7 @@ section RationalFilters
 
 /-- The Tikhonov-related rational filter polynomial
 $r_{n,\alpha}(\lambda) = (\alpha / (\alpha + \lambda))^n$. -/
-noncomputable def rFilter (n : ℕ) (α lam : ℝ) : ℝ :=
+@[expose] noncomputable def rFilter (n : ℕ) (α lam : ℝ) : ℝ :=
   (α / (α + lam)) ^ n
 
 /-- Definitional unfolding of `rFilter`. -/
@@ -231,7 +231,7 @@ theorem rpow_mul_rFilter_le_of_gt (n : ℕ) {α lam Λ p : ℝ} (hα : 0 < α) (
 /-- The cumulative Tikhonov filter function
 $q_{n,\alpha}(\lambda) = \alpha^{-1} \sum_{k=1}^n r_{k,\alpha}(\lambda)$, which equals
 $\lambda^{-1}(1 - r_{n,\alpha}(\lambda))$ for $\lambda \ne 0$ and $n/\alpha$ at $\lambda = 0$. -/
-noncomputable def qFilter (n : ℕ) (α lam : ℝ) : ℝ :=
+@[expose] noncomputable def qFilter (n : ℕ) (α lam : ℝ) : ℝ :=
   (∑ k ∈ Finset.range n, rFilter (k + 1) α lam) / α
 
 /-- Definitional unfolding of `qFilter`. -/
@@ -377,7 +377,7 @@ section SpectralCutoff
 /-- The spectral cutoff filter
 $g_\alpha(\lambda) = \lambda^{-1}\mathbf{1}_{[\alpha,\infty)}(\lambda)$
 used in batch minimax analysis. -/
-noncomputable def spectralCutoff (α lam : ℝ) : ℝ :=
+@[expose] noncomputable def spectralCutoff (α lam : ℝ) : ℝ :=
   if α ≤ lam then lam⁻¹ else 0
 
 /-- Definitional unfolding of `spectralCutoff`. -/

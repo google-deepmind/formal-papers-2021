@@ -10,10 +10,12 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2111_06431.BeamSemigroup
-public import Papers.arxiv_2111_06431.DecayRateOptimization
-public import Papers.arxiv_2111_06431.HardyInterpolation
+public import Papers.arxiv_2111_06431.BeamOperator
 
+import Papers.arxiv_2111_06431.BeamRegularity
+import Papers.arxiv_2111_06431.BeamSemigroup
+import Papers.arxiv_2111_06431.DecayRateOptimization
+import Papers.arxiv_2111_06431.HardyInterpolation
 import Mathlib.MeasureTheory.Integral.MeanInequalities
 
 /-!
@@ -38,15 +40,15 @@ This module formalizes the first half of `Section 4` in Fathi Hassine,
      `hardy_fun_bound_of_isHardyExponentPair`,
    - `exists_interface_point_bound` (`(4.39)`): selects `ξ ∈ [r / 2, r]` simultaneously
      controlling `‖v ξ‖`, `‖v' ξ‖`, `‖M ξ‖`, and `‖M' ξ‖`,
-   - `right_u_secondDeriv_tail_sq_le` (`(4.76)`),
-   - `right_u_secondDeriv_head_sq_le` (`(4.77)`–`(4.82)`).
+   - `right_u_secondDeriv_tail_sq_le` (`(4.77)`),
+   - `right_u_secondDeriv_head_sq_le` (`(4.78)`–`(4.82)`).
 
 ## Source correspondence
 
 * `Beam_KV.tex` (`arXiv:2111.06431v1`, `Section 4`):
   - `(4.5)`–`(4.20)`: energy & multiplier bounds.
   - `(4.27)`–`(4.37)`, `(4.39)`: weighted Hardy & trace estimates.
-  - `(4.76)`, `(4.77)`–`(4.81)`: right-interval `u''` estimates.
+  - `(4.77)`, `(4.78)`–`(4.83)`: right-interval `u''` estimates.
 
 ## Formalization notes
 
@@ -271,7 +273,7 @@ theorem exists_conj_beamDomain_norm_eq {a : ℝ → ℝ} (U : (beamGenerator a).
 
 end ConjugationSymmetry
 
-/-! ### Section 2: Energy dissipation & equipartition (`\eqref{PSBKV10}`–`\eqref{PSBKV17}`) -/
+/-! ### Section 2: Energy dissipation & equipartition (`(4.5)`–`(4.20)`) -/
 
 section EnergyBounds
 

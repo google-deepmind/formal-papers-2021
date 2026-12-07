@@ -17,7 +17,7 @@ public import Papers.arxiv_2105_15119.Model
 Formalization of combined preventive/corrective maintenance cycle costs, deterministic maintenance
 deadlines, single-route schedule feasibility and discounted cost, Algorithm 1 (`Construct initial
 schedule`), and Algorithm 2 (`Optimize a schedule`, both literal and slack-repaired forms) from
-Section 5.2 and Appendix B of da Costa et al. (`arXiv:2105.15119v1`), proved under standard Lean
+Section 5.2 and Appendix B of da Costa et al. (`arXiv:2105.15119v2`), proved under standard Lean
 axioms.
 
 ## Main declarations
@@ -37,7 +37,7 @@ axioms.
 
 ## Source correspondence
 
-In `solutions.tex` and `appendix.tex` (`arXiv:2105.15119v1`):
+In `solutions.tex` and `appendix.tex` (`arXiv:2105.15119v2`):
 
 - Section 5.2 (``): `combinedPMCost`, `combinedCMCost`, `tmhDeadline`,
   `IsFeasibleSchedule`, `IsDeadlineRespecting`, `tmpMachineCost`, `tmpScheduleCost`.
@@ -48,7 +48,7 @@ In `solutions.tex` and `appendix.tex` (`arXiv:2105.15119v1`):
 
 ## Formalization Notes
 
-In `appendix.tex` (`arXiv:2105.15119v1`, dated 2021-05-31),
+In `appendix.tex` (`arXiv:2105.15119v2`, dated 2021-05-31),
 Algorithm 2 (``, lines 68–75) sets $\delta = t^\sigma_{\mathrm{opt}}(2i) -
 \tilde{T}^{\mathrm{f}}_{\sigma(i)}$, reversing the slack sign and omitting the $-1$ preventive
 margin (`tmhLiteralOptimize_eq_self_of_lt`, `tmhLiteralOptimize_last_gt_of_lt`). Both the literal

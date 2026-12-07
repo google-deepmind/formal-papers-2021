@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Wiebke Bartolomaeus, Youness Boutaib,
    Sandra Nestler, Holger Rauhut, "Path classification by stochastic linear recurrent neural
-   networks", arXiv:2108.03090 (v1), https://arxiv.org/abs/2108.03090, DOI:
+   networks", arXiv:2108.03090 (v2), https://arxiv.org/abs/2108.03090, DOI:
    https://doi.org/10.1186/s13662-022-03686-9. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -29,7 +29,7 @@ Formalization of the terminal mean `rnnMean`, terminal covariance `rnnCov`, mult
 terminal law `hasLaw_rnnState_terminal`, affine readout Gaussian law `hasLaw_inner_rnnState_add`,
 binary classification losses/risks, and exact Gaussian CDF formula (`Proposition 3.4`)
 from Bartolomaeus, Boutaib, Nestler, and Rauhut, *Path classification by stochastic linear
-recurrent neural networks* (`arXiv:2108.03090v1`).
+recurrent neural networks* (`arXiv:2108.03090v2`).
 
 ## Main declarations
 
@@ -47,7 +47,7 @@ recurrent neural networks* (`arXiv:2108.03090v1`).
 
 * `arXiv:2108.03090`
   `Path-classification-by-stochastic-linear-recurrent-neural-networks.tex`
-  (`arXiv:2108.03090v1`), Sections 2.2–2.3, 3.1, 3.2 (`Proposition 3.4`), and 5.
+  (`arXiv:2108.03090v2`), Sections 2.2–2.3, 3.1, 3.2 (`Proposition 3.4`), and 5.
 
 ## Formalization notes
 

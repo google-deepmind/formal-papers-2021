@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Harish S. Bhat, Kevin Collins, Prachi
    Gupta, Christine M. Isborn, "Dynamic Learning of Correlation Potentials for a Time-Dependent
-   Kohn-Sham System", arXiv:2112.07067 (v1), https://arxiv.org/abs/2112.07067. Original paper
+   Kohn-Sham System", arXiv:2112.07067 (v2), https://arxiv.org/abs/2112.07067. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ Fréchet derivatives over $\mathbb{R}$ and entrywise partial derivatives with re
 $\boldsymbol{\phi}^R$, $\boldsymbol{\phi}^I$, and $\mathbf{v}^C$, the $2(J+1) \times 2(J+1)$
 real block Jacobian, and the chain-rule gradients for two-step memory correlation potential
 models $v^C(\boldsymbol{\phi}, \boldsymbol{\phi}'; \boldsymbol{\theta})$ in
-Bhat–Collins–Gupta–Isborn (`arXiv:2112.07067v1`, Appendix A.3–A.4).
+Bhat–Collins–Gupta–Isborn (`arXiv:2112.07067v2`, Appendix A.3–A.4).
 
 ## Main declarations
 

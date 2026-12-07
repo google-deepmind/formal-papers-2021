@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Noah Shutty, Mary Wootters, "Low-bandwidth
-   recovery of linear functions of Reed-Solomon-encoded data", arXiv:2107.11847 (v1),
+   recovery of linear functions of Reed-Solomon-encoded data", arXiv:2107.11847 (v3),
    https://arxiv.org/abs/2107.11847, DOI: https://doi.org/10.4230/LIPIcs.ITCS.2022.117. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -21,7 +21,7 @@ public import Papers.arxiv_2107_11847.LinearSchemes
 # Bandwidth Lower Bounds for Linear Evaluation Schemes
 
 This module formalizes Appendix A (`lb.tex`) of Shutty and Wootters (*Low-bandwidth recovery of
-linear functions of Reed-Solomon-encoded data*, `arXiv:2107.11847v1`), together with sharpness
+linear functions of Reed-Solomon-encoded data*, `arXiv:2107.11847v3`), together with sharpness
 counterexamples documenting boundary assumptions omitted in the paper:
 
 1. **Non-maximality of Reed–Solomon codes (`IsMaximalMDSMatrix`, `not_isMaximalMDSMatrix_rs`)**:

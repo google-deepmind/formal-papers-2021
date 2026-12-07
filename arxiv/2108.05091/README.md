@@ -1,5 +1,7 @@
 # Active Fault Diagnosis for a Class of Nonlinear Uncertain Systems: A Distributionally Robust Approach
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization with standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of:
 
 - **Authors**: Ioannis Tzortzis and Marios M. Polycarpou

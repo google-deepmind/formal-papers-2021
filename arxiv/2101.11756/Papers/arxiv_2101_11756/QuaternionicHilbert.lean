@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph W. Iverson, Emily J. King, Dustin G.
-   Mixon, "A note on tight projective 2-designs", arXiv:2101.11756 (v1),
+   Mixon, "A note on tight projective 2-designs", arXiv:2101.11756 (v2),
    https://arxiv.org/abs/2101.11756. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.Tactic
 # Quaternionic Matrix Hilbert Spaces, Division-Algebra $2$-Designs, and Fusion Frames
 
 Foundational definitions and first two lemmas of Section 4 of Iverson–King–Mixon,
-*A note on tight projective $2$-designs* (`arXiv:2101.11756v1`), formalized under standard Lean
+*A note on tight projective $2$-designs* (`arXiv:2101.11756v2`), formalized under standard Lean
 axioms.
 
 ## Main declarations
@@ -54,7 +54,7 @@ axioms.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2101.11756v1`, Section 4 `L995-L1071`):
+- `main.tex` (`arXiv:2101.11756v2`, Section 4 `L995-L1071`):
   - `L997-L1007`: projective $2$-designs over $\mathbb{F} \in \{\mathbb{R},\mathbb{C},\mathbb{H}\}$,
     equiangularity, tightness, and the Bannai–Hoggar bound $n \ge d + m(d^2 - d)$.
   - `L1009-L1018`: cross-Gramians $G_{k\ell}$, equi-isoclinic subspaces, and tight fusion frames.

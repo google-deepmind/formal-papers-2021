@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Matthew E. Levine and Andrew M. Stuart, "A Framework for Machine Learning of Model Error in
-Dynamical Systems", arXiv:2107.06658 (v1), https://arxiv.org/abs/2107.06658. Original paper
+Dynamical Systems", arXiv:2107.06658 (v3), https://arxiv.org/abs/2107.06658. Original paper
 copyright (c) 2021 Matthew E. Levine and Andrew M. Stuart, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -17,7 +17,7 @@ import Mathlib.Analysis.RCLike.Basic
 # Discrete-Time Tikhonov-Regularized Linear Inverse Problem (`arXiv:2107.06658`)
 
 Formalizes Section 5.1.2 (`\label{eq:Jd_rfrc}`) of Matthew E. Levine and Andrew M. Stuart,
-*A Framework for Machine Learning of Model Error in Dynamical Systems* (`arXiv:2107.06658v1`):
+*A Framework for Machine Learning of Model Error in Dynamical Systems* (`arXiv:2107.06658v3`):
 discrete-time empirical feature covariance `Z_K`, cross-covariance `Y_K`, discrete-time Tikhonov
 objective `𝒥_K(C)`, positive semidefiniteness of `Z_K`, and existence and uniqueness of the
 global minimizer satisfying `(2 Z_K + λ I) C*ᵀ = 2 Y_K`.
@@ -35,7 +35,7 @@ global minimizer satisfying `(2 Z_K + λ I) C*ᵀ = 2 Y_K`.
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2107.06658v1`):
+Corresponds to `main.tex` (`arXiv:2107.06658v3`):
 * Section 5.1.2 (`\label{eq:Jd_rfrc}`): `discreteRfCovMatrix`, `discreteRfCrossMatrix`,
   `discreteTikhonovLoss`, `existsUnique_globalMinimizer_discreteTikhonovLoss` (note that
   `\label{eq:Jd_rfrc}` omits the `1/2` factor on the empirical sum while keeping `λ / 2`, so the

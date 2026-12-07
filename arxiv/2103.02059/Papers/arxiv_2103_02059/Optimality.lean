@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: C. Yalçın Kaya, "Observer Path Planning for
-   Maximum Information", arXiv:2103.02059v1, https://arxiv.org/abs/2103.02059, DOI:
+   Maximum Information", arXiv:2103.02059v2, https://arxiv.org/abs/2103.02059, DOI:
    https://doi.org/10.1080/02331934.2021.2011868. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Optimal Control Characterization, Switching Function, and Singular Arcs
 
 This module formalizes the analytical optimality results in Sections 2.1 and 2.2 of
-C. Yalçın Kaya, *Observer Path Planning for Maximum Information* (`arXiv:2103.02059v1`),
+C. Yalçın Kaya, *Observer Path Planning for Maximum Information* (`arXiv:2103.02059v2`),
 deriving them from the Maximum Principle established in `MaximumPrinciple.lean` and
 `MaximumPrincipleP1.lean`.
 

@@ -118,7 +118,7 @@ private lemma measurable_enorm_sq_dualShear_left
   (hg.comp ((continuous_dualShear_prod τ).comp
     (continuous_id.prodMk continuous_const)).measurable).eNorm.pow_const (2 : ℝ)
 
-/-! ### 1. Wavelet Weight Function and Exact Plancherel–Tonelli Identity (`\label{2.2}`) -/
+/-! ### 1. Wavelet Weight Function and Exact Plancherel–Tonelli Identity (Eq. (3.6)) -/
 
 section WaveletNormIdentity
 

@@ -84,8 +84,8 @@ theorem discreteCell2D_def (v : VelocityField 2) (σ : ℝ) (N : ℕ) (g : Space
     discreteCell2D v σ N g = fun p ↦
       (1 / (N : ℝ)) * ∑' i : ℕ, ∫ y : UnitAddTorus (Fin 2),
         g (p.1 + ((((i : ℝ) + 1 / 2) * (1 / (N : ℝ)) : ℝ) : UnitAddCircle), y)
-          ∂(multiStepKernel2D v σ (1 / (N : ℝ)) p.1 i p.2) := by
-  rfl
+          ∂(multiStepKernel2D v σ (1 / (N : ℝ)) p.1 i p.2) :=
+  by rfl
 
 /-- Pointwise evaluation of `discreteCell2D`. -/
 @[simp] theorem discreteCell2D_apply (v : VelocityField 2) (σ : ℝ) (N : ℕ)
@@ -93,8 +93,8 @@ theorem discreteCell2D_def (v : VelocityField 2) (σ : ℝ) (N : ℕ) (g : Space
     discreteCell2D v σ N g p =
       (1 / (N : ℝ)) * ∑' i : ℕ, ∫ y : UnitAddTorus (Fin 2),
         g (p.1 + ((((i : ℝ) + 1 / 2) * (1 / (N : ℝ)) : ℝ) : UnitAddCircle), y)
-          ∂(multiStepKernel2D v σ (1 / (N : ℝ)) p.1 i p.2) := by
-  rfl
+          ∂(multiStepKernel2D v σ (1 / (N : ℝ)) p.1 i p.2) :=
+  by rfl
 
 /-- First discrete cell function $\hat{v}_{1,N}$ from line 482. -/
 def discreteCell1 (v : VelocityField 2) (σ : ℝ) (N : ℕ) : SpaceTimeTorus 2 → ℝ :=
@@ -102,14 +102,12 @@ def discreteCell1 (v : VelocityField 2) (σ : ℝ) (N : ℕ) : SpaceTimeTorus 2 
 
 /-- Definitional unfolding of `discreteCell1`. -/
 theorem discreteCell1_def (v : VelocityField 2) (σ : ℝ) (N : ℕ) :
-    discreteCell1 v σ N = discreteCell2D v σ N (v.val 0) := by
-  rfl
+    discreteCell1 v σ N = discreteCell2D v σ N (v.val 0) := by rfl
 
 /-- Pointwise evaluation of `discreteCell1`. -/
 @[simp] theorem discreteCell1_apply (v : VelocityField 2) (σ : ℝ) (N : ℕ)
     (p : SpaceTimeTorus 2) :
-    discreteCell1 v σ N p = discreteCell2D v σ N (v.val 0) p := by
-  rfl
+    discreteCell1 v σ N p = discreteCell2D v σ N (v.val 0) p := by rfl
 
 /-- Probabilistic representation (line 482) of `discreteCell2D` at lifted `(τ, x)` as an
 infinite sum

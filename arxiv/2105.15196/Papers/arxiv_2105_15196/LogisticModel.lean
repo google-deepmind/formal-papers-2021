@@ -22,7 +22,7 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 Formalization of Subsection 4.1 ("The logistic differential equation") of
 Manh Tuan Hoang, *A novel second-order nonstandard finite difference method for solving
 one-dimensional autonomous dynamical systems*
-(`TuanHM_ver2.tex`, `arXiv:2105.15196v2`).
+(`TuanHM_ver2.tex`, `arXiv:2105.15196v3`).
 
 ## Main declarations
 
@@ -96,7 +96,7 @@ one-dimensional autonomous dynamical systems*
 
 ## Source discrepancies
 
-* In `arXiv:2105.15196v2` (`TuanHM_ver2.tex`, Table `\ref{Table1new}`, lines 497–502, and line 539),
+* In `arXiv:2105.15196v3` (`TuanHM_ver2.tex`, Table `\ref{Table1new}`, lines 497–502, and line 539),
   the three denominator formulas omit the minus sign in `-h\lambda(y)` inside
   `(1 - \exp(-h\lambda(y)))/\lambda(y)` from Proposition `\ref{Proposition1}` (`\eqref{eq:17}`):
   - For `sNSFD1`, `\lambda(y) = -(2 + y/2)` gives

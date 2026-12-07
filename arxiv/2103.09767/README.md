@@ -1,5 +1,7 @@
 # On the Bundle of Clifford Algebras over the Space of Quadratic Forms (`arXiv:2103.09767v4`)
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Arkadiusz Jadczyk**, *"On the bundle of Clifford algebras over the space of quadratic forms"*, `arXiv:2103.09767v4` (*Advances in Applied Clifford Algebras*, vol. 33, pp. 15–33, 2023).
 
 ## Formalization Notes

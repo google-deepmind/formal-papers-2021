@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Edileno de Almeida Santos, Sergio
    Rodrigues, "Positive characteristic Darboux-Jouanolou integrability of differential forms",
-   arXiv:2102.00520, https://arxiv.org/abs/2102.00520, DOI:
+   arXiv:2102.00520v1, https://arxiv.org/abs/2102.00520v1, DOI:
    https://doi.org/10.1016/j.jpaa.2022.107195. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -22,22 +22,21 @@ import Mathlib.Algebra.Polynomial.FieldDivision
 import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
 
 /-!
-# Integrating Factors and Section 6 Results (`arXiv:2102.00520`)
+# Integrating Factors and Section 6 Results (`arXiv:2102.00520v1`)
 
 Formalization of Section 6 ("Integrating Factors and Darboux Method") of Santos and Rodrigues
-(`arXiv:2102.00520`, `main.tex:787-944`) inside
-`namespace Papers.«arxiv-2102.00520»`:
+(`arXiv:2102.00520v1`, `main.tex:787-944`) inside `namespace Papers.arxiv_2102_00520`:
 
-1. `exists_logarithmic_wedge_eq_deRhamDiff_of_ne_zero` (`P:Factor1`, `main.tex:795-811`): partial
-   positive-characteristic cofactor criterion when $d\omega \neq 0$.
-2. `proposition_factor2_disproof_rat` (`P:Factor2`, `main.tex:813-842`): disproof over
+1. `exists_logarithmic_wedge_eq_deRhamDiff_of_ne_zero` (Proposition 6.2, `main.tex:795-811`):
+   partial positive-characteristic cofactor criterion when $d\omega \neq 0$.
+2. `proposition_factor2_disproof_rat` (Proposition 6.3, `main.tex:813-842`): disproof over
    $\mathbb{Q}[x_0, x_1]$, with repairs `integratingFactor_of_int_cofactor_rel` and
    `integratingFactor_of_zmod_cofactor_rel`.
-3. Lotka–Volterra `1`-form (`main.tex:864-887`): invariant polynomials, cofactors (correcting
-   `main.tex:875`), $(x_0 x_1)^{-1}$, and characteristic-$2$ polynomial integrating factor
-   $x_0 x_1$.
-4. Rational first integrals vs. integrating factors (`main.tex:942-944`): existence for $1$-forms
-   (`integratingFactor_of_rationalFirstIntegral_one`) and $n = 4, r = 2$ sharpness
+3. Example 6.5 (Lotka–Volterra `1`-form, `main.tex:864-887`): invariant polynomials, cofactors
+   (correcting `main.tex:875`), $(x_0 x_1)^{-1}$, and characteristic-$2$ polynomial integrating
+   factor $x_0 x_1$.
+4. Remark 6.7 (rational first integrals vs. integrating factors, `main.tex:942-944`): existence
+   for $1$-forms (`integratingFactor_of_rationalFirstIntegral_one`) and $n = 4, r = 2$ sharpness
    (`rationalFirstIntegral_without_integratingFactor_two`).
 -/
 
@@ -104,9 +103,9 @@ private lemma D_rat_prod_zpow {ι : Type*} (s : Finset ι)
     · congr 1; ring
     · exact Finset.sum_congr rfl fun i _ ↦ by congr 1; ring
 
-/-- Partial positive-characteristic logarithmic-factor criterion (`P:Factor1`,
-`main.tex:795-811`): if invariant irreducible polynomials `F i` satisfy a `K(z^p)`-linear
-cofactor relation `∑ i, lam i • Θ_{F_i} = dω` and `dω ≠ 0`, then there is a nonzero
+/-- Partial positive-characteristic logarithmic-factor criterion (Proposition 6.2,
+`main.tex:795-811`): if invariant irreducible polynomials `F i` satisfy a `K(z^p)`-linear cofactor
+relation `∑ i, lam i • Θ_{F_i} = dω` and `dω ≠ 0`, then there is a nonzero
 $\partial$-logarithmic `1`-form `η` with `ω ∧ η = dω`. -/
 theorem exists_logarithmic_wedge_eq_deRhamDiff_of_ne_zero {p r m : ℕ} [Fact p.Prime]
     (ω : ↥(⋀[MvPolynomial (Fin n) K]^r Ω[MvPolynomial (Fin n) K⁄K]))
@@ -133,8 +132,8 @@ theorem exists_logarithmic_wedge_eq_deRhamDiff_of_ne_zero {p r m : ℕ} [Fact p.
   refine ⟨η, (isLogarithmicOneForm_iff K n).mpr ⟨m, F, lam, hF_irred, hlam, rfl⟩, ?_, hw⟩
   intro h0; rw [h0, map_zero, mul_zero] at hw; exact hdω hw.symm
 
-/-- Repaired integrating-factor criterion (`P:Factor2`, `main.tex:813-842`) for integer cofactor
-coefficients `δ : Fin m → ℤ` over an arbitrary field `K`:
+/-- Repaired integrating-factor criterion (Proposition 6.3, `main.tex:813-842`)
+for integer cofactor coefficients `δ : Fin m → ℤ` over an arbitrary field `K`:
 `∏ i, (algebraMap (F i)) ^ ((-1 : ℤ)^(r+1) * δ i)` is a rational integrating factor of `ω`. -/
 theorem integratingFactor_of_int_cofactor_rel {r m : ℕ}
     (ω : ↥(⋀[MvPolynomial (Fin n) K]^r Ω[MvPolynomial (Fin n) K⁄K]))
@@ -172,8 +171,8 @@ theorem integratingFactor_of_int_cofactor_rel {r m : ℕ}
   rw [smul_smul, smul_smul, ← add_smul, show f * (-1 : S) ^ r * (k i : S) + f * (δ i : S) = 0 by
     dsimp [k]; push_cast; linear_combination f * (δ i : S) * hp, zero_smul]
 
-/-- Repaired prime-characteristic integrating-factor criterion (`P:Factor2`, `main.tex:813-842`):
-in prime characteristic `p` with `δ : Fin m → ZMod p`,
+/-- Repaired prime-characteristic integrating-factor criterion (Proposition 6.3,
+`main.tex:813-842`): in prime characteristic `p` with `δ : Fin m → ZMod p`,
 `G = ∏ i, (F i) ^ (((-1 : ZMod p)^(r+1) * δ i).val)` yields a polynomial integrating factor
 `algebraMap G` of `ω`. -/
 theorem integratingFactor_of_zmod_cofactor_rel {p r m : ℕ} [Fact p.Prime] [CharP K p]
@@ -322,7 +321,7 @@ section LotkaVolterra
 variable (K : Type*) [Field K]
 
 /-- The Lotka–Volterra polynomial `1`-form `y(γ - δ x) dx + x(α - β y) dy` on `K^2`
-(`main.tex:867`). -/
+(Example 6.5, `main.tex:864-868`). -/
 noncomputable def lotkaVolterraForm (α β γ δ : K) :
     ↥(⋀[MvPolynomial (Fin 2) K]^1 Ω[MvPolynomial (Fin 2) K⁄K]) :=
   ⟨((X 1 : MvPolynomial (Fin 2) K) * (C γ - C δ * X 0)) •
@@ -461,7 +460,7 @@ private lemma lotka_volterra_deRham_eq (α β γ δ : K) :
     ring
 
 /-- Over any field `K`, `(x₀ * x₁)⁻¹` is a rational integrating factor of `lotkaVolterraForm`
-(`main.tex:885`). -/
+(Example 6.5, `main.tex:885`). -/
 theorem lotka_volterra_integratingFactor (α β γ δ : K) :
     IsIntegratingFactor K 2 (toRatForm K 2 1 (lotkaVolterraForm K α β γ δ))
       (algebraMap (MvPolynomial (Fin 2) K) (FractionRing (MvPolynomial (Fin 2) K))
@@ -490,7 +489,7 @@ theorem lotka_volterra_integratingFactor (α β γ δ : K) :
   rwa [hf_eq] at hif
 
 /-- In characteristic `2`, `algebraMap (X 0 * X 1)` is a polynomial integrating factor of
-`lotkaVolterraForm` (`main.tex:886`). -/
+`lotkaVolterraForm` (Example 6.5, `main.tex:864-887`). -/
 theorem lotka_volterra_poly_integratingFactor_charTwo [CharP K 2] (α β γ δ : K) :
     IsIntegratingFactor K 2 (toRatForm K 2 1 (lotkaVolterraForm K α β γ δ))
       (algebraMap (MvPolynomial (Fin 2) K) (FractionRing (MvPolynomial (Fin 2) K))
@@ -526,7 +525,7 @@ section FirstIntegralAndSharpness
 variable (K : Type*) [Field K]
 
 /-- Every rational `1`-form admitting a rational first integral admits a rational integrating
-factor (`main.tex:942-944`, `r = 1`). -/
+factor (Remark 6.7, `main.tex:942-944`, `r = 1`). -/
 theorem integratingFactor_of_rationalFirstIntegral_one {n : ℕ}
     {ω : ↥(⋀[FractionRing (MvPolynomial (Fin n) K)]^1
       Ω[FractionRing (MvPolynomial (Fin n) K)⁄K])}
@@ -671,9 +670,9 @@ private lemma prod_four_ratKaehler_ne_zero (f : Fin 4 → Fin 4) (hf : Function.
     ExteriorAlgebra.ιMulti_succ_apply, ExteriorAlgebra.ιMulti_zero_apply, mul_one]
   simpa [e, Matrix.vecTail, ratKaehlerBasis_apply, ← mul_assoc] using h0
 
-/-- Sharpness counterexample for `n = 4, r = 2` (`main.tex:942-944`): over any field `K`,
-`ω = dx₀ ∧ dx₁ + x₂ • (dx₀ ∧ dx₃)` has rational first integral `algebraMap (X 0)` yet admits no
-rational integrating factor. -/
+/-- Sharpness counterexample for `n = 4, r = 2` (Remark 6.7, `main.tex:942-944`): over any field
+`K`, `ω = dx₀ ∧ dx₁ + x₂ • (dx₀ ∧ dx₃)` has rational first integral `algebraMap (X 0)` yet admits
+no rational integrating factor. -/
 theorem rationalFirstIntegral_without_integratingFactor_two :
     IsRationalFirstIntegral K 4 (toRatForm K 4 2 (sharpnessFirstIntegralForm K))
         (algebraMap (MvPolynomial (Fin 4) K) _ (X 0)) ∧
@@ -722,7 +721,7 @@ end FirstIntegralAndSharpness
 section Factor2Disproof
 
 /-- Counterexample `1`-form `ω = (1 + (x + 1/2) y) dx + x (x + 1) dy` over `ℚ` refuting
-`P:Factor2` (`main.tex:813-842`) when rational cofactor coefficients `δ_i ∉ ℤ`. -/
+Proposition 6.3 (`main.tex:813-842`) when rational cofactor coefficients `δ_i ∉ ℤ`. -/
 noncomputable def factor2CounterexampleForm :
     ↥(⋀[MvPolynomial (Fin 2) ℚ]^1 Ω[MvPolynomial (Fin 2) ℚ⁄ℚ]) :=
   ⟨(1 + ((X 0 : MvPolynomial (Fin 2) ℚ) + C (1 / 2 : ℚ)) * X 1) •
@@ -1308,7 +1307,7 @@ private lemma factor2_no_integratingFactor :
     rw [Polynomial.leadingCoeff]; linear_combination hcoeff
 
 attribute [-instance] DivisionRing.toRatAlgebra Rat.commRing in
-/-- Disproof of Proposition `P:Factor2` (`main.tex:813-842`) over `ℚ[x₀, x₁]`: for
+/-- Disproof of Proposition 6.3 (`main.tex:813-842`) over `ℚ[x₀, x₁]`: for
 `ω = (1 + (x₀ + 1/2)x₁) dx₀ + x₀(x₀ + 1) dx₁`, `F = ![x₀, x₀ + 1]`, and `δ = ![-1/2, -1/2]`,
 the cofactor identity `∑ i, δ_i Θ_{F_i} = dω` holds while `ω` admits no rational integrating
 factor. -/

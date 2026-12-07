@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zaiwei Chen, Siva Theja Maguluri, Sanjay
    Shakkottai, Karthikeyan Shanmugam, "A Lyapunov Theory for Finite-Sample Guarantees of
-   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v1),
+   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v4),
    https://arxiv.org/abs/2102.01567. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import TauCeti.Topology.Algebra.Module.FiniteDimension
   `integral_moreauEnvelope_saIterate_succ_le`, `sa_unrolled_bound_from_index`,
   `sa_main_bound_admissible`, `sa_main_bound_literal`.
 ## Source correspondence
-* `arXiv:2102.01567v1`: `le:difference` (818, 1014–1085), `co:difference` (826), `𝔼[T_2]=0` (805),
+* `arXiv:2102.01567v4`: `le:difference` (818, 1014–1085), `co:difference` (826), `𝔼[T_2]=0` (805),
   `le:T31T32T33` (837), `le:T3` (850), `le:T4` (859), `le:recursion` (864), `thm:main` (757–767).
 ## Formalization notes
 * In `thm:main` (757–767), `t_k = 0` gives empty `α_{k-t_k,k-1} = 0`; `sa_main_bound_admissible`

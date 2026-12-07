@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph Klobusicky, "Markov models of
-   coarsening in two-dimensional foams with edge rupture", arXiv:2101.00966 (v1),
+   coarsening in two-dimensional foams with edge rupture", arXiv:2101.00966 (v2),
    https://arxiv.org/abs/2101.00966, DOI: https://doi.org/10.1007/s00332-021-09696-3. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -21,7 +21,7 @@ import all Papers.arxiv_2101_00966.EdgeRuptureRealizability
 import all Papers.arxiv_2101_00966.EdgeRuptureSurgery
 
 /-!
-# Edge Rupture Operator and Closure Theorem 1 (`arXiv:2101.00966v1`, §2.3)
+# Edge Rupture Operator and Closure Theorem 1 (`arXiv:2101.00966v2`, §2.3)
 
 Assembles the post-rupture combinatorial foam `edgeRupture` ($\Phi_e$, Definition 7) on
 `CombinatorialFoam` ($\mathcal{C}(S)$), proves canonical dart-orientation independence

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Adel Javanmard and Mohammad Mehrabi, "Adversarial robustness for latent models: Revisiting the
-robust-standard accuracies tradeoff", arXiv:2110.11950 (v1), https://arxiv.org/abs/2110.11950.
+robust-standard accuracies tradeoff", arXiv:2110.11950 (v2), https://arxiv.org/abs/2110.11950.
 Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -29,7 +29,7 @@ import TauCeti.Probability.Distributions.Gaussian.Transforms
 # Structure-Agnostic Linear Classifiers and Adversarial ERM (`arXiv:2110.11950`)
 
 Formalizes Section 3.3 and Appendix A.6 (`\label{thm: agnostic}`) of Javanmard and Mehrabi
-(`arXiv:2110.11950v1`) under standard Lean axioms (`linearClassifier`, `logisticLoss`,
+(`arXiv:2110.11950v2`) under standard Lean axioms (`linearClassifier`, `logisticLoss`,
 `advErmLoss`, `advErmSimplifiedLoss`, `boundaryRisk_linearClassifier_le`,
 `lpBoundaryRisk_linearClassifier_le`, `tendsto_lpBoundaryRisk_linearClassifier`,
 `starProjection_ker_transpose_eq_zero_of_isMinOn`, `lpBoundaryRisk_advErm_le`, and

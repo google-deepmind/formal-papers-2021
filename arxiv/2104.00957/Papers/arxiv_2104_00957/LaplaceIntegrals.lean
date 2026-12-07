@@ -30,7 +30,7 @@ This module formalizes in Lean with standard Lean axioms the complex Gamma Lapla
 repaired Laplace integral representation Eq. (1.1) for $\zeta(s, \alpha)$ with domain
 divergence witnesses on $0 < \mathrm{Re}(s) \le 1$, the binomial expansion Eq. (1.3) using
 `ascPochhammer`, and the alternating Hurwitz Laplace integral Eq. (3.5) from R. B. Paris,
-*"A note on some infinite sums of Hurwitz zeta functions"*, arXiv:2104.00957v1.
+*"A note on some infinite sums of Hurwitz zeta functions"*, arXiv:2104.00957v2.
 
 ## Main declarations
 
@@ -62,7 +62,7 @@ divergence witnesses on $0 < \mathrm{Re}(s) \le 1$, the binomial expansion Eq. (
 
 ## Formalization notes
 
-- Section 1, Eq. (1.1) (`\label{e11}`, `main.tex` line 76, `arXiv:2104.00957v1`): states
+- Section 1, Eq. (1.1) (`\label{e11}`, `main.tex` line 76, `arXiv:2104.00957v2`): states
   $\zeta(s, \alpha) = \frac{1}{\Gamma(s)} \int_0^\infty
   \frac{x^{s-1} e^{-\alpha x}}{1 - e^{-x}}\,dx$ under $\mathrm{Re}(s) > 0$,
   $\mathrm{Re}(\alpha) > 0$. Since $1 - e^{-x} \sim x$ as $x \to 0^+$, the integrand has order

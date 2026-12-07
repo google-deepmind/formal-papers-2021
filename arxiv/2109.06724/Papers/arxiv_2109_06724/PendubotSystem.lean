@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jose Guadalupe Romero, Bowen Yi, "Immersion
    and invariance orbital stabilization of underactuated mechanical systems with collocated
-   pre-feedback", arXiv:2109.06724 (v1), https://arxiv.org/abs/2109.06724. Original paper
+   pre-feedback", arXiv:2109.06724 (v2), https://arxiv.org/abs/2109.06724. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -35,7 +35,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 # Pendubot System Model, Target Energy Shaping, and Orbital Stabilization
 
 Formalizes Section 5.2 (`\subsection{Pendubot system}`, `arxiv_v6.tex` lines 1121–1239) of Romero
-and Yi (`arXiv:2109.06724v1`): 2-DOF Euler-Lagrange instantiation, Structural Properties 1–3,
+and Yi (`arXiv:2109.06724v2`): 2-DOF Euler-Lagrange instantiation, Structural Properties 1–3,
 gain-`k₂` and `k₂ = -1` target shaping (`\eqref{rhopen}`–`\eqref{mpend}`), global `IIOrbitalDesign`
 construction, circular-domain and well-trapped orbital stabilization, and Toan et al. non-vacuity.
 
@@ -57,7 +57,7 @@ construction, circular-domain and well-trapped orbital stabilization, and Toan e
 
 ## Formalization Notes
 
-- Section 5.2 (`arXiv:2109.06724v1`, lines 1152–1165): `\eqref{rhopen}`–`\eqref{betapen}` replace
+- Section 5.2 (`arXiv:2109.06724v2`, lines 1152–1165): `\eqref{rhopen}`–`\eqref{betapen}` replace
   `𝔰(x₁)` by `-𝔰(x₁)` without flipping the leading minus sign
   (`pendubot_printed_rhopen_sign_mismatch`, `pendubot_printed_betapen_sign_mismatch`), while
   `\eqref{Upend}`–`\eqref{mpend}` use the unflipped `\eqref{rho}`–`\eqref{bet}` signs and omit the

@@ -3,7 +3,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Sahil Gopalkrishna Naik, Edwin Peter Lobo,
    Samrat Sen, Ramkrishna Patra, Mir Alimuddin, Tamal Guha, Some Sankar Bhattacharya, Manik
    Banik, "Composition of multipartite quantum systems: perspective from time-like paradigm",
-   arXiv:2107.08675 (v1), https://arxiv.org/abs/2107.08675. Original paper copyright (c) 2021
+   arXiv:2107.08675 (v2), https://arxiv.org/abs/2107.08675. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 # Toy Frozen Composition $\otimes_{\min} + NP$, $\Omega[5]$, and CHSH Bell Nonlocality
 
 Formalizes the two-qubit frozen composition $\otimes_{\min} + NP$ of Naik *et al.*
-(`arXiv:2107.08675v1`), its time-like advantage in $\mathcal{P}_D^{[5]}$, and its space-like CHSH
+(`arXiv:2107.08675v2`), its time-like advantage in $\mathcal{P}_D^{[5]}$, and its space-like CHSH
 Bell nonlocality under standard Lean axioms (`singletState`, `frozenTheory`, `omega5State`,
 `blochBinaryMeas`, `abs_chshValue_le_two_of_mem_sepTheory`, `chshValue_singletState_tsirelson`).
 
@@ -46,13 +46,13 @@ Bell nonlocality under standard Lean axioms (`singletState`, `frozenTheory`, `om
 
 ## Source correspondence
 
-- `Manuscript.tex` (`arXiv:2107.08675v1`), Fig. 1(c) (lines
+- `Manuscript.tex` (`arXiv:2107.08675v2`), Fig. 1(c) (lines
   192–212), Supplemental lines 690–693, Table I (``), and Table II (``,
   Row 4 and caption).
 
 ## Formalization notes
 
-- `Manuscript.tex` line 693 (`arXiv:2107.08675v1`) states that *"all the measurements listed in
+- `Manuscript.tex` line 693 (`arXiv:2107.08675v2`) states that *"all the measurements listed in
   Table I will not be allowed anymore"* in the frozen model. Under a literal universal reading ("no
   Table I measurement remains valid"), that claim fails: symmetric Table I measurements
   `table1Measurement V V`—including `{E_1, E_2}` itself (`table1Measurement 1 1`)—remain valid

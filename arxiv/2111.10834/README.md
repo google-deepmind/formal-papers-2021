@@ -1,5 +1,7 @@
 # The Shape of a Gaussian Mixture is Characterized by the Probability Density of the Distance between two Samples
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record four minor statement discrepancies found in the compiled LaTeX source (`main.tex` of `arXiv:2111.10834`, Mireille Boutin, Kindyl King, and Uli Walther, 2021), together with their formal resolutions and compiling counterexamples in Lean 4.
@@ -42,7 +44,7 @@ The notes below record four minor statement discrepancies found in the compiled 
 - **Title**: *The shape of a Gaussian mixture is characterized by the probability density of the distance between two samples*
 - **Author(s)**: Mireille Boutin, Kindyl King, Uli Walther
 - **Copyright**: Copyright © 2021 Mireille Boutin, Kindyl King, Uli Walther (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.10834 (`arXiv:2111.10834`); arXiv math.PR (2021)
+- **Source**: https://arxiv.org/abs/2111.10834 (`arXiv:2111.10834v1`); arXiv math.PR (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

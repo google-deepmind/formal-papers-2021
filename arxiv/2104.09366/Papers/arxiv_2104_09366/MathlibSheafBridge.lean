@@ -39,7 +39,7 @@ set `U : Set X` the bundled ring isomorphism
 
 ## Source correspondence
 
-- Complements Section 3 (*Sheaves of Rings*) of `arXiv:2104.09366v2`
+- Complements Section 3 (*Sheaves of Rings*) of `arXiv:2104.09366v3`
   (`article.tex`, `\label{sec:schemes}`) by bridging
   `IsSheafOfRings` with Mathlib's `TopCat.Sheaf CommRingCat`.
 -/

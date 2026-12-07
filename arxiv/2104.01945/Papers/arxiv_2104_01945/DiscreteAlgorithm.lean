@@ -18,8 +18,8 @@ public import Papers.arxiv_2104_01945.Preliminaries
 
 This module formalizes the empirical Stein variational gradient-norm estimator and the discrete
 multilevel Stein variational gradient descent (MLSVGD) algorithm with adaptive gradient-norm
-stopping criterion from Section 4.1 (`\label{sec:Algorithm}`) of Alsup, Venturi, and Peherstorfer
-(`arXiv:2104.01945v1`), in Lean under standard Lean axioms.
+stopping criterion from Section 4.1 of Alsup, Venturi, and Peherstorfer (`arXiv:2104.01945v1`),
+in Lean under standard Lean axioms.
 
 ## Main declarations
 
@@ -28,25 +28,28 @@ stopping criterion from Section 4.1 (`\label{sec:Algorithm}`) of Alsup, Venturi,
   `Papers.«arxiv-2104.01945».svgdGradientNormEstimate_nonneg`,
   `Papers.«arxiv-2104.01945».svgdGradientNormEstimate_eq_sum_norm_svgdVelocityField`,
   `Papers.«arxiv-2104.01945».svgdEulerStep_eq_self_of_svgdGradientNormEstimate_eq_zero`:
-  empirical SVGD gradient-norm estimator `\eqref{eq:GradientEstimate}`, nonnegativity, empirical
+  empirical SVGD gradient-norm estimator (Eq. (43)), nonnegativity, empirical
   velocity-field representation, and fixed-point characterization.
 * `Papers.«arxiv-2104.01945».discreteMLSVGDLevelRun`,
   `Papers.«arxiv-2104.01945».discreteMLSVGDLevelRun_zero`,
   `Papers.«arxiv-2104.01945».discreteMLSVGDLevelRun_succ`,
-  `Papers.«arxiv-2104.01945».discreteMLSVGDLevelRun_stopping_spec`: single-level inner loop of
-  Algorithm 1 and exact first-hit stopping specification.
+  `Papers.«arxiv-2104.01945».discreteMLSVGDLevelRun_stopping_spec`,
+  `Papers.«arxiv-2104.01945».discreteMLSVGDLevelRun_stabilizes`: single-level inner post-check
+  `Repeat ... Until` loop of Algorithm 1, exact stopping specification, and step-budget
+  stabilization.
 * `Papers.«arxiv-2104.01945».discreteMLSVGD`,
   `Papers.«arxiv-2104.01945».discreteMLSVGD_zero`,
   `Papers.«arxiv-2104.01945».discreteMLSVGD_succ`,
   `Papers.«arxiv-2104.01945».discreteMLSVGD_totalSteps`,
+  `Papers.«arxiv-2104.01945».discreteMLSVGD_le_totalSteps`,
   `Papers.«arxiv-2104.01945».discreteMLSVGD_totalSteps_le`: full multi-level discrete SVGD
-  algorithm (`\label{alg:MLSVGD}`), level recursion, cumulative step count decomposition, and
-  upper bound.
+  algorithm (Algorithm 1), level recursion, cumulative step count decomposition, and
+  lower/upper bounds.
 
 ## Source correspondence
 
-* `arXiv:2104.01945v1`, Section 4.1 (`\label{sec:Algorithm}`): discrete adaptive-stopping
-  MLSVGD (`\label{alg:MLSVGD}`) and gradient-norm estimator `\eqref{eq:GradientEstimate}`.
+* `arXiv:2104.01945v1`, Section 4.1: discrete adaptive-stopping MLSVGD (Algorithm 1) and
+  gradient-norm estimator (Eq. (43)).
 -/
 
 public section
@@ -139,9 +142,12 @@ private lemma svgdEulerTrajectory_step {d N : ℕ}
   | zero => simp only [svgdEulerTrajectory_zero, svgdEulerTrajectory_succ]
   | succ k ih => simp only [svgdEulerTrajectory_succ, ih]
 
-/-- Single-level inner loop of Algorithm 1 (practical multilevel SVGD): iterates forward Euler
-SVGD updates `svgdEulerStep` with step size `δ` while `ε < svgdGradientNormEstimate ...`,
-capped at `maxSteps` iterations, returning `(finalEnsemble, executedSteps)`. -/
+/-- Single-level inner loop of Algorithm 1 (practical multilevel SVGD, post-check
+`Repeat ... Until` loop): starting from `θ`, for `1 ≤ maxSteps` it executes a forward Euler SVGD
+update `θ' = svgdEulerStep K grad1K scorePiL δ θ`, evaluates the empirical gradient-norm
+estimator `svgdGradientNormEstimate K grad1K scorePiL θ` from the update terms (Eq. (43)), and
+repeats until `svgdGradientNormEstimate ... ≤ ε` or the step cap `maxSteps` is reached, returning
+`(finalEnsemble, executedSteps)`. -/
 noncomputable def discreteMLSVGDLevelRun {d N : ℕ}
     (K : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ)
     (grad1K : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
@@ -150,11 +156,11 @@ noncomputable def discreteMLSVGDLevelRun {d N : ℕ}
     (Fin N → EuclideanSpace ℝ (Fin d)) × ℕ
   | 0, θ => (θ, 0)
   | maxSteps + 1, θ =>
+      let θ' := svgdEulerStep K grad1K scorePiL δ θ
       if ε < svgdGradientNormEstimate K grad1K scorePiL θ then
-        let next := discreteMLSVGDLevelRun K grad1K scorePiL δ ε maxSteps
-          (svgdEulerStep K grad1K scorePiL δ θ)
+        let next := discreteMLSVGDLevelRun K grad1K scorePiL δ ε maxSteps θ'
         (next.1, next.2 + 1)
-      else (θ, 0)
+      else (θ', 1)
 
 /-- Zero-step evaluation of `discreteMLSVGDLevelRun`. -/
 @[simp, grind =]
@@ -174,18 +180,19 @@ theorem discreteMLSVGDLevelRun_succ {d N : ℕ}
     (scorePiL : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
     (δ ε : ℝ) (maxSteps : ℕ) (θ : Fin N → EuclideanSpace ℝ (Fin d)) :
     discreteMLSVGDLevelRun K grad1K scorePiL δ ε (maxSteps + 1) θ =
+      let θ' := svgdEulerStep K grad1K scorePiL δ θ
       if ε < svgdGradientNormEstimate K grad1K scorePiL θ then
-        let next := discreteMLSVGDLevelRun K grad1K scorePiL δ ε maxSteps
-          (svgdEulerStep K grad1K scorePiL δ θ)
+        let next := discreteMLSVGDLevelRun K grad1K scorePiL δ ε maxSteps θ'
         (next.1, next.2 + 1)
-      else (θ, 0) := by
+      else (θ', 1) := by
   rfl
 
-/-- Exact stopping specification for `discreteMLSVGDLevelRun`: starting from `θ₀` with step cap
-`maxSteps`, the returned pair `(θ_out, n)` satisfies `θ_out = svgdEulerTrajectory ... θ₀ n`,
-`n ≤ maxSteps`, every intermediate step `k < n` strictly exceeds the tolerance `ε`, and
-whenever the stopping criterion `svgdGradientNormEstimate ≤ ε` is met within `maxSteps` steps
-(or `n < maxSteps`), `svgdGradientNormEstimate ... θ_out ≤ ε` holds at termination. -/
+/-- Exact post-check stopping specification for `discreteMLSVGDLevelRun`: starting from `θ₀` with
+step cap `maxSteps`, the returned pair `(θ_out, n)` satisfies `θ_out = traj n`, `1 ≤ n` whenever
+`1 ≤ maxSteps`, `n ≤ maxSteps`, every pre-terminal step `k` with `k + 1 < n` strictly exceeds
+`ε`, and whenever the stopping criterion `svgdGradientNormEstimate ... (traj k) ≤ ε` is met at
+some `k < maxSteps` (or `n < maxSteps`), `svgdGradientNormEstimate ... (traj (n - 1)) ≤ ε` holds
+at the terminating step. -/
 theorem discreteMLSVGDLevelRun_stopping_spec {d N : ℕ}
     (K : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ)
     (grad1K : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
@@ -194,45 +201,91 @@ theorem discreteMLSVGDLevelRun_stopping_spec {d N : ℕ}
     let res := discreteMLSVGDLevelRun K grad1K scorePiL δ ε maxSteps θ₀
     let traj := svgdEulerTrajectory K grad1K scorePiL δ θ₀
     res.1 = traj res.2 ∧
+      (1 ≤ maxSteps → 1 ≤ res.2) ∧
       res.2 ≤ maxSteps ∧
-      (∀ k : ℕ, k < res.2 → ε < svgdGradientNormEstimate K grad1K scorePiL (traj k)) ∧
-      ((∃ k ≤ maxSteps, svgdGradientNormEstimate K grad1K scorePiL (traj k) ≤ ε) →
-        svgdGradientNormEstimate K grad1K scorePiL res.1 ≤ ε) ∧
-      (res.2 < maxSteps → svgdGradientNormEstimate K grad1K scorePiL res.1 ≤ ε) := by
+      (∀ k : ℕ, k + 1 < res.2 → ε < svgdGradientNormEstimate K grad1K scorePiL (traj k)) ∧
+      ((∃ k < maxSteps, svgdGradientNormEstimate K grad1K scorePiL (traj k) ≤ ε) →
+        svgdGradientNormEstimate K grad1K scorePiL (traj (res.2 - 1)) ≤ ε) ∧
+      (res.2 < maxSteps →
+        svgdGradientNormEstimate K grad1K scorePiL (traj (res.2 - 1)) ≤ ε) := by
   induction maxSteps generalizing θ₀ with
   | zero =>
       dsimp only
       rw [discreteMLSVGDLevelRun_zero, svgdEulerTrajectory_zero]
-      refine ⟨rfl, le_rfl, fun k hk ↦ by omega, ?_, fun hk ↦ by omega⟩
-      rintro ⟨k, hk, hle⟩
-      obtain rfl : k = 0 := by omega
-      simpa only [svgdEulerTrajectory_zero] using hle
+      exact ⟨rfl, fun h ↦ by omega, le_rfl, fun k hk ↦ by omega,
+        fun ⟨k, hk, _⟩ ↦ by omega, fun hk ↦ by omega⟩
   | succ m ih =>
       by_cases hcond : ε < svgdGradientNormEstimate K grad1K scorePiL θ₀
       · have ih' := ih (svgdEulerStep K grad1K scorePiL δ θ₀)
         dsimp only at ih' ⊢
         simp only [discreteMLSVGDLevelRun_succ, hcond, ↓reduceIte]
-        refine ⟨?_, ?_, ?_, ?_, ?_⟩
+        refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
         · exact ih'.1.trans (svgdEulerTrajectory_step K grad1K scorePiL δ θ₀ _)
-        · exact Nat.succ_le_succ ih'.2.1
+        · intro _; omega
+        · exact Nat.succ_le_succ ih'.2.2.1
         · intro k hk
           rcases k with _ | k
           · simpa only [svgdEulerTrajectory_zero] using hcond
           · rw [← svgdEulerTrajectory_step]
-            exact ih'.2.2.1 k (Nat.lt_of_succ_lt_succ hk)
+            exact ih'.2.2.2.1 k (by omega)
         · rintro ⟨k, hk, hle⟩
           rcases k with _ | k
           · rw [svgdEulerTrajectory_zero] at hle
             exact absurd hle (not_le_of_gt hcond)
-          · refine ih'.2.2.2.1 ⟨k, Nat.le_of_succ_le_succ hk, ?_⟩
-            simpa only [svgdEulerTrajectory_step] using hle
+          · rcases m with _ | m
+            · omega
+            · have hpos : 1 ≤ (discreteMLSVGDLevelRun K grad1K scorePiL δ ε (m + 1)
+                  (svgdEulerStep K grad1K scorePiL δ θ₀)).2 := ih'.2.1 (by omega)
+              have hle_sub := ih'.2.2.2.2.1 ⟨k, by omega, by
+                simpa only [svgdEulerTrajectory_step] using hle⟩
+              rw [Nat.add_sub_cancel, ← Nat.sub_add_cancel hpos, ← svgdEulerTrajectory_step]
+              simpa [Nat.sub_add_cancel hpos] using hle_sub
         · intro hk
-          exact ih'.2.2.2.2 (Nat.lt_of_succ_lt_succ hk)
+          rcases m with _ | m
+          · simp only [discreteMLSVGDLevelRun_zero] at hk; omega
+          · have hpos : 1 ≤ (discreteMLSVGDLevelRun K grad1K scorePiL δ ε (m + 1)
+                (svgdEulerStep K grad1K scorePiL δ θ₀)).2 := ih'.2.1 (by omega)
+            have hle_sub := ih'.2.2.2.2.2 (by omega)
+            rw [Nat.add_sub_cancel, ← Nat.sub_add_cancel hpos, ← svgdEulerTrajectory_step]
+            simpa [Nat.sub_add_cancel hpos] using hle_sub
       · dsimp only
         simp only [discreteMLSVGDLevelRun_succ, hcond, ↓reduceIte]
-        rw [svgdEulerTrajectory_zero]
+        rw [← svgdEulerTrajectory_step, svgdEulerTrajectory_zero]
         have hle : svgdGradientNormEstimate K grad1K scorePiL θ₀ ≤ ε := le_of_not_gt hcond
-        exact ⟨rfl, Nat.zero_le _, fun k hk ↦ by omega, fun _ ↦ hle, fun _ ↦ hle⟩
+        refine ⟨rfl, fun _ ↦ le_rfl, Nat.succ_pos _, fun k hk ↦ by omega,
+          fun _ ↦ by simpa only [Nat.sub_self, svgdEulerTrajectory_zero] using hle,
+          fun _ ↦ by simpa only [Nat.sub_self, svgdEulerTrajectory_zero] using hle⟩
+
+/-- Once `maxSteps` exceeds a hitting time `k` where `svgdGradientNormEstimate ... (traj k) ≤ ε`,
+`discreteMLSVGDLevelRun` is independent of `maxSteps` (matching the unbounded `Repeat ... Until`
+loop). -/
+theorem discreteMLSVGDLevelRun_stabilizes {d N : ℕ}
+    (K : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ)
+    (grad1K : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
+    (scorePiL : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
+    (δ ε : ℝ) (θ₀ : Fin N → EuclideanSpace ℝ (Fin d))
+    {k m₁ m₂ : ℕ} (hm₁ : k < m₁) (hm₂ : k < m₂)
+    (hk : svgdGradientNormEstimate K grad1K scorePiL
+      (svgdEulerTrajectory K grad1K scorePiL δ θ₀ k) ≤ ε) :
+    discreteMLSVGDLevelRun K grad1K scorePiL δ ε m₁ θ₀ =
+      discreteMLSVGDLevelRun K grad1K scorePiL δ ε m₂ θ₀ := by
+  induction k generalizing θ₀ m₁ m₂ with
+  | zero =>
+      rcases m₁ with _ | m₁; · omega
+      rcases m₂ with _ | m₂; · omega
+      rw [svgdEulerTrajectory_zero] at hk
+      have hcond : ¬ ε < svgdGradientNormEstimate K grad1K scorePiL θ₀ := not_lt.mpr hk
+      simp [discreteMLSVGDLevelRun_succ, hcond]
+  | succ k ih =>
+      rcases m₁ with _ | m₁; · omega
+      rcases m₂ with _ | m₂; · omega
+      by_cases hcond : ε < svgdGradientNormEstimate K grad1K scorePiL θ₀
+      · simp only [discreteMLSVGDLevelRun_succ, hcond, ↓reduceIte]
+        have ih' := ih (svgdEulerStep K grad1K scorePiL δ θ₀)
+          (Nat.lt_of_succ_lt_succ hm₁) (Nat.lt_of_succ_lt_succ hm₂)
+          (by simpa only [svgdEulerTrajectory_step] using hk)
+        rw [ih']
+      · simp [discreteMLSVGDLevelRun_succ, hcond]
 
 /-- Full multi-level discrete SVGD algorithm (Algorithm 1): threads the particle ensemble across
 levels `1, …, L` by warm-starting level `l + 1` from the final ensemble of level `l` and
@@ -290,6 +343,23 @@ theorem discreteMLSVGD_totalSteps {d N : ℕ}
       rw [Finset.sum_Icc_succ_top (by omega), ih]
       simp
 
+/-- Lower bound `L ≤ totalSteps` when `1 ≤ maxSteps`, reflecting that the post-check `Repeat ...
+Until` loop executes at least one Euler update on every level `1, …, L`. -/
+theorem discreteMLSVGD_le_totalSteps {d N : ℕ}
+    (K : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ)
+    (grad1K : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
+    (scoreSeq : ℕ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
+    (δ ε : ℝ) {maxSteps : ℕ} (hmax : 1 ≤ maxSteps) (L : ℕ)
+    (θ₀ : Fin N → EuclideanSpace ℝ (Fin d)) :
+    L ≤ (discreteMLSVGD K grad1K scoreSeq δ ε maxSteps L θ₀).2 := by
+  rw [discreteMLSVGD_totalSteps]
+  calc L = ∑ _l ∈ Finset.Icc 1 L, 1 := by simp
+    _ ≤ ∑ l ∈ Finset.Icc 1 L,
+        (discreteMLSVGDLevelRun K grad1K (scoreSeq l) δ ε maxSteps
+          (discreteMLSVGD K grad1K scoreSeq δ ε maxSteps (l - 1) θ₀).1).2 :=
+        Finset.sum_le_sum fun l _ ↦
+          (discreteMLSVGDLevelRun_stopping_spec K grad1K (scoreSeq l) δ ε maxSteps _).2.1 hmax
+
 /-- Upper bound `totalSteps ≤ L * maxSteps` on the cumulative particle updates of
 `discreteMLSVGD`. -/
 theorem discreteMLSVGD_totalSteps_le {d N : ℕ}
@@ -303,7 +373,7 @@ theorem discreteMLSVGD_totalSteps_le {d N : ℕ}
         (discreteMLSVGDLevelRun K grad1K (scoreSeq l) δ ε maxSteps
           (discreteMLSVGD K grad1K scoreSeq δ ε maxSteps (l - 1) θ₀).1).2
       ≤ ∑ _l ∈ Finset.Icc 1 L, maxSteps := Finset.sum_le_sum fun l _ ↦
-        (discreteMLSVGDLevelRun_stopping_spec K grad1K (scoreSeq l) δ ε maxSteps _).2.1
+        (discreteMLSVGDLevelRun_stopping_spec K grad1K (scoreSeq l) δ ε maxSteps _).2.2.1
     _ = L * maxSteps := by simp
 
 end Section41Algorithm1

@@ -1,20 +1,22 @@
 # Balancing Static Vacuum Black Holes with Signed Masses in 4 and 5 Dimensions
 
-Formalization in Lean 4 of *Balancing Static Vacuum Black Holes with Signed Masses in 4 and 5 Dimensions* (`arXiv:2105.13260v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization in Lean 4 of *Balancing Static Vacuum Black Holes with Signed Masses in 4 and 5 Dimensions* (`arXiv:2105.13260v2`).
 
 ## Source & Attribution
 
 - **Title**: *Balancing Static Vacuum Black Holes with Signed Masses in 4 and 5 Dimensions*
 - **Author(s)**: Marcus Khuri, Gilbert Weinstein, Sumio Yamada
 - **Copyright**: Copyright © 2021 Marcus Khuri, Gilbert Weinstein, Sumio Yamada (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.13260 (`arXiv:2105.13260v1`); DOI: https://doi.org/10.1103/PhysRevD.104.044063; Phys. Rev. D 104, 044063 (2021)
+- **Source**: https://arxiv.org/abs/2105.13260 (`arXiv:2105.13260v2`); DOI: https://doi.org/10.1103/PhysRevD.104.044063; Phys. Rev. D 104, 044063 (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope and Verification
 
-- **Source Version & Compiled Scope**: `Khuri_Weinstein_Yamada_NegativeMass.tex` (`arXiv:2105.13260v1`, compiled lines 1–1836, strictly excluding the commented-out subsection at lines 1504–1555 inside `\begin{comment}...\end{comment}`). All seven compiled figures (`fig1.pdf`–`fig7.pdf`) were inspected to confirm rod orderings and $(1,0)$ / $(0,1)$ rod structures.
+- **Source Version & Compiled Scope**: `Khuri_Weinstein_Yamada_NegativeMass.tex` (`arXiv:2105.13260v2`, compiled lines 1–1836, strictly excluding the commented-out subsection at lines 1504–1555 inside `\begin{comment}...\end{comment}`). All seven compiled figures (`fig1.pdf`–`fig7.pdf`) were inspected to confirm rod orderings and $(1,0)$ / $(0,1)$ rod structures.
 - **Namespace & Axioms**: Every declaration lives strictly inside `namespace Papers.arxiv_2105_13260` and is proved completely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero additional axioms and zero `sorry`s.
 - **Canonical Shared Carriers**: Axisymmetric domain `meridionalHalfPlane`, radial/axial coordinate derivatives `partialRho` / `partialZ`, and `axisymmetricLaplacian` / `IsAxisymmetricHarmonicOn` / `harmonicOnNhd_axisymmetricScalarField_iff` are imported directly from `PaperLib.Analysis.PDE.AxisymmetricHarmonic.Basic` (`TauCeti.PDE`), alongside `Mathlib` bilinear forms, differential calculus, interval integrals, and the Intermediate Value Theorem.
 - **Compiled Formula Discrepancies**: Five formula discrepancies in the compiled source (in Sections 5.1, 7.1, 7.3, 7.4, and 7.5) are verified with compiling Lean counterexamples and repaired statements in [Formalization Notes](#formalization-notes).
@@ -96,7 +98,7 @@ Root module: [`Papers/arxiv_2105_13260.lean`](Papers/arxiv_2105_13260/).
 
 ## Formalization Notes
 
-This document records the compiled mathematical statement and formula discrepancies identified while formalizing `Khuri_Weinstein_Yamada_NegativeMass.tex` (`arXiv:2105.13260v1`, compiled lines 1–1836 excluding lines 1504–1555 inside `\begin{comment}...\end{comment}`). Each item below includes a compiling Lean counterexample satisfying all standing assumptions of the source text, together with the repaired Lean result.
+This document records the compiled mathematical statement and formula discrepancies identified while formalizing `Khuri_Weinstein_Yamada_NegativeMass.tex` (`arXiv:2105.13260v2`, compiled lines 1–1836 excluding lines 1504–1555 inside `\begin{comment}...\end{comment}`). Each item below includes a compiling Lean counterexample satisfying all standing assumptions of the source text, together with the repaired Lean result.
 
 ### 1. Section 5.1 (line 827) — Denominator shift $\mu/4$ vs $\mu/2$ in positive-mass Schwarzschild–Tangherlini $v$
 

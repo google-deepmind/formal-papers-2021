@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hermann Karcher, Ekkehard-H. Tjaden,
-   "ccc-Autoevolutes", arXiv:2102.00832 (v1), https://arxiv.org/abs/2102.00832. Original paper
+   "ccc-Autoevolutes", arXiv:2102.00832 (v2), https://arxiv.org/abs/2102.00832. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -33,7 +33,7 @@ import TauCeti.Analysis.InnerProductSpace.Reflection
 
 This module formalizes Tjaden's modified Frenet equations, smooth velocity profiles, half-period
 curve-evolute congruence, midpoint-curve congruence, and $180^\circ$ symmetry-normal rotations
-from Hermann Karcher and Ekkehard-H. Tjaden, *ccc-Autoevolutes*, `arXiv:2102.00832v1`, under
+from Hermann Karcher and Ekkehard-H. Tjaden, *ccc-Autoevolutes*, `arXiv:2102.00832v2`, under
 standard Lean axioms.
 
 1. **Modified Frenet system and global $C^\infty$ integration**: for curvature $\kappa$ and

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Subhroshekhar Ghosh, Meixia Lin, Dongfang
    Sun, "Signal Analysis via the Stochastic Geometry of Spectrogram Level Sets",
-   arXiv:2105.02471 (v1), https://arxiv.org/abs/2105.02471, DOI:
+   arXiv:2105.02471 (v2), https://arxiv.org/abs/2105.02471, DOI:
    https://doi.org/10.1109/TSP.2022.3153596. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties under
    Section 4(b) of CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/legalcode).
@@ -20,7 +20,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 
 This module provides compiling Lean 4 counterexample and disambiguation theorems on the paper's
 canonical mathematical carriers for all six source discrepancies documented in
-`README.md#formalization-notes` (`arXiv:2105.02471v1`,
+`README.md#formalization-notes` (`arXiv:2105.02471v2`,
 `levelset.tex`):
 
 1. **`erratum_hermitePoly_k0_integral` (`levelset.tex:239, 243`, `README.md#formalization-notes`

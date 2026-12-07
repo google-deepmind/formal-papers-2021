@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2102.12391"
     source_category: "arxiv"
     arxiv: "2102.12391"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-02-09"
     updated_date: "2021-06-30"
     doi: "10.30538/psrp-odam2021.0057"

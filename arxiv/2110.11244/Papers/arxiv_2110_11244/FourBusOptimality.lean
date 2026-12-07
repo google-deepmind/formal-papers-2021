@@ -56,7 +56,7 @@ Anchored to `arXiv:2110.11244` (`arXiv:2110.11244`, `v1`):
 None.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Optimization
 open scoped Topology BigOperators Matrix
@@ -67,7 +67,7 @@ namespace Papers.arxiv_2110_11244
 
 /-- Canonical $L_1$-TPIA optimal slack real current vector on `overloadedFourBusNet`, supported
 solely at `(0, .A)` with value `5 / 2`. -/
-noncomputable def fourBusL1IfR : Fin 4 × ThreePhase → ℝ :=
+@[expose] noncomputable def fourBusL1IfR : Fin 4 × ThreePhase → ℝ :=
   fun p ↦ if p = (0, .A) then 5 / 2 else 0
 
 /-- Definitional unfolding of `fourBusL1IfR`. -/
@@ -75,14 +75,14 @@ theorem fourBusL1IfR_def :
     fourBusL1IfR = fun p ↦ if p = (0, .A) then 5 / 2 else 0 := rfl
 
 /-- Canonical $L_1$-TPIA optimal slack imaginary current vector (`0`) on `overloadedFourBusNet`. -/
-def fourBusL1IfI : Fin 4 × ThreePhase → ℝ := 0
+@[expose] def fourBusL1IfI : Fin 4 × ThreePhase → ℝ := 0
 
 /-- Definitional unfolding of `fourBusL1IfI`. -/
 theorem fourBusL1IfI_def : fourBusL1IfI = 0 := rfl
 
 /-- Canonical $L_1$-TPIA optimal real voltage profile on `overloadedFourBusNet`, strictly
 positive at all twelve node-phase coordinates. -/
-noncomputable def fourBusL1VR : Fin 4 × ThreePhase → ℝ :=
+@[expose] noncomputable def fourBusL1VR : Fin 4 × ThreePhase → ℝ :=
   fun p ↦ if p.2 = .A then (4 - (p.1 : ℝ)) / 4 else 1
 
 /-- Definitional unfolding of `fourBusL1VR`. -/
@@ -90,7 +90,7 @@ theorem fourBusL1VR_def :
     fourBusL1VR = fun p ↦ if p.2 = .A then (4 - (p.1 : ℝ)) / 4 else 1 := rfl
 
 /-- Canonical $L_1$-TPIA optimal imaginary voltage profile (`0`) on `overloadedFourBusNet`. -/
-def fourBusL1VI : Fin 4 × ThreePhase → ℝ := 0
+@[expose] def fourBusL1VI : Fin 4 × ThreePhase → ℝ := 0
 
 /-- Definitional unfolding of `fourBusL1VI`. -/
 theorem fourBusL1VI_def : fourBusL1VI = 0 := rfl
@@ -463,7 +463,7 @@ theorem overloadedFourBusNet_splitL1PQNLP_localization
 
 /-- Canonical least-squares TPIA optimal slack real current vector on `overloadedFourBusNet`:
 `(4 - k) / 3` across all four buses on phase `A`, and `0` on phases `B, C`. -/
-noncomputable def fourBusL2IfR : Fin 4 × ThreePhase → ℝ :=
+@[expose] noncomputable def fourBusL2IfR : Fin 4 × ThreePhase → ℝ :=
   fun p ↦ if p.2 = .A then (4 - (p.1 : ℝ)) / 3 else 0
 
 /-- Definitional unfolding of `fourBusL2IfR`. -/
@@ -472,14 +472,14 @@ theorem fourBusL2IfR_def :
 
 /-- Canonical least-squares TPIA optimal slack imaginary current vector (`0`) on
 `overloadedFourBusNet`. -/
-def fourBusL2IfI : Fin 4 × ThreePhase → ℝ := 0
+@[expose] def fourBusL2IfI : Fin 4 × ThreePhase → ℝ := 0
 
 /-- Definitional unfolding of `fourBusL2IfI`. -/
 theorem fourBusL2IfI_def : fourBusL2IfI = 0 := rfl
 
 /-- Canonical least-squares TPIA optimal real voltage profile on `overloadedFourBusNet`, strictly
 positive at all twelve node-phase coordinates. -/
-noncomputable def fourBusL2VR : Fin 4 × ThreePhase → ℝ :=
+@[expose] noncomputable def fourBusL2VR : Fin 4 × ThreePhase → ℝ :=
   fun p ↦ if p.2 = .A then
     match p.1 with | 0 => 1 | 1 => 23 / 12 | 2 => 11 / 6 | 3 => 13 / 12
   else 1
@@ -491,7 +491,7 @@ theorem fourBusL2VR_def :
 
 /-- Canonical least-squares TPIA optimal imaginary voltage profile (`0`) on
 `overloadedFourBusNet`. -/
-def fourBusL2VI : Fin 4 × ThreePhase → ℝ := 0
+@[expose] def fourBusL2VI : Fin 4 × ThreePhase → ℝ := 0
 
 /-- Definitional unfolding of `fourBusL2VI`. -/
 theorem fourBusL2VI_def : fourBusL2VI = 0 := rfl

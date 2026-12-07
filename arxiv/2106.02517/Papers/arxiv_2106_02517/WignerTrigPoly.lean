@@ -17,42 +17,38 @@ public import Papers.arxiv_2106_02517.DoubleAliasing
 /-!
 # Wigner Deconvolution Under Trigonometric Polynomial Masks
 
-Formalization of Section 3.1 and Appendix B (`\label{app: mask design}`,
-Proposition `\ref{prop:mu_condition}`) of *Phase Retrieval for $L^2([-\pi,\pi])$ via the Provably
-Accurate and Noise Robust Numerical Inversion of Spectrogram Measurements* (`arXiv:2106.02517`).
+Formalization of Section 3.1 and Appendix B (Proposition 1) of *Phase Retrieval for
+$L^2([-\pi,\pi])$ via the Provably Accurate and Noise Robust Numerical Inversion of Spectrogram
+Measurements* (`arXiv:2106.02517`).
 
 ## Main declarations
 
 * `Papers.arxiv_2106_02517.dftVec_vecZ_trigPolyMask`,
   `Papers.arxiv_2106_02517.dftVec_vecZ_trigPolyMask_mul_circShift_eq_zero`,
   `Papers.arxiv_2106_02517.wignerTransform_subsampleMatrix_measTPrime_trigPoly_eq`: DFT
-  localization of trigonometric polynomial masks and the single-aliasing identity
-  (`\eqref{eq:discrete-meas3}`).
+  localization of trigonometric polynomial masks and the single-aliasing identity (Eq. (15)).
 * `Papers.arxiv_2106_02517.mu1`, `Papers.arxiv_2106_02517.mu1_ge_of_decreasing`,
   `Papers.arxiv_2106_02517.exists_trigPolyMask_coeffs_lower_bound`: mask-dependent constant
-  `\mu_1` (`\eqref{eq: mu1}`), lower bound under decreasing amplitudes (Proposition
-  `\ref{prop:mu_condition}`), and constructive mask existence.
+  `\mu_1` (Eq. (16)), lower bound under decreasing amplitudes (Proposition 1), and constructive
+  mask existence.
 * `Papers.arxiv_2106_02517.trigPolyWignerMatrix`,
   `Papers.arxiv_2106_02517.trigPolyNoiseRaw`, `Papers.arxiv_2106_02517.trigPolyApproxMatrix`,
   `Papers.arxiv_2106_02517.trigPolyNoiseMatrix`,
   `Papers.arxiv_2106_02517.bandRestrict_dftAutocorr_eq_trigPolyApprox_add_noise`,
   `Papers.arxiv_2106_02517.frobNorm_trigPolyNoiseMatrix_le`: banded Fourier autocorrelation
-  recovery `\eqref{eq: angsynch1}` and Frobenius noise bounds (`\eqref{eq: bound on N}`,
-  `\eqref{eq: second bound on N}`).
+  recovery Eq. (24) and Frobenius noise bounds (Eqs. (22), (26)).
 
 ## Source correspondence
 
-* `arXiv_main.tex`: Sec 3.1 (`\eqref{eq:discrete-meas3}`,
-  `\eqref{eq: mu1}`, `\ref{prop:mu_condition}`, `\eqref{eq: defX}`, `\eqref{eq: bound on N}`,
-  `\eqref{eq: angsynch1}`, `\eqref{eq: defA}`, `\eqref{eq: second bound on N}`); App B
-  (`\label{app: mask design}`, proof of Proposition `\ref{prop:mu_condition}`).
+* `arXiv_main.tex`: Sec 3.1 (Eq. (15), Eq. (16), Proposition 1, Eq. (21), Eq. (22), Eq. (24),
+  Eq. (25), Eq. (26)); App B (proof of Proposition 1).
 
 ## Formalization notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open scoped BigOperators ComplexConjugate Matrix
 
@@ -106,7 +102,7 @@ theorem dftVec_vecZ_trigPolyMask {d ρ : ℕ} (hd : Odd d) (hρ : Even ρ) (hρd
   simp only [fourierCoeffPi_trigPolyMask]
   split_ifs <;> rfl
 
-/-- Alias-cancellation property (`\eqref{eq:discrete-meas3}`): when `L = ρ + κ` divides `d` with
+/-- Alias-cancellation property (Eq. (15)): when `L = ρ + κ` divides `d` with
 `Even ρ`, `2 ≤ κ ≤ ρ`, `Odd d`, and `ℓ ∈ [2κ - 1]_c`, every nonzero alias `q ∈ [d / L]_c \ {0}`
 annihilates `ẑ ∘ S_{ℓ - qL} \overline{ẑ}` on `[d]_c`. -/
 theorem dftVec_vecZ_trigPolyMask_mul_circShift_eq_zero {ρ κ d L : ℕ} (hρ : Even ρ)
@@ -156,7 +152,7 @@ theorem dftVec_vecZ_trigPolyMask_mul_circShift_eq_zero {ρ κ d L : ℕ} (hρ : 
   · simp
   · simp
 
-/-- Single-aliasing Fourier identity (`\eqref{eq:discrete-meas3}` for `T'`): when `K = d` and
+/-- Single-aliasing Fourier identity (Eq. (15) for `T'`): when `K = d` and
 `L = ρ + κ` divides `d` (`Even ρ`, `2 ≤ κ ≤ ρ`, `Odd d`), for all `ℓ ∈ [2κ - 1]_c` and
 `ω ∈ [d]_c`,
 `(F_L (T'_{d,L})ᵀ F_dᵀ)_{ℓ,ω} = 4π² d (F_d(x̂ ∘ S_{-ℓ} x̂̄))_ω (F_d(ẑ ∘ S_ℓ ẑ̄))_ω`. -/
@@ -200,7 +196,7 @@ theorem wignerTransform_subsampleMatrix_measTPrime_trigPoly_eq {ρ κ d L : ℕ}
   rw [Finset.sum_congr rfl hinner]
   simp only [Finset.sum_ite_eq', zero_mem_centeredRange (d / L), ↓reduceIte]; ring
 
-/-- Noisy single-aliasing decomposition (`\eqref{eq:discrete-meas3}`): splits
+/-- Noisy single-aliasing decomposition (Eq. (15)): splits
 `(F_L (Y_{d,L})ᵀ F_dᵀ)_{ℓ,ω}` into the single-aliased product plus the transformed error
 `\tilde{E}_{ℓ,ω}` for all `ℓ ∈ [2κ - 1]_c`. -/
 theorem wignerTransform_subsampleMatrix_trigPoly_eq_add_error {ρ κ d L : ℕ} (hρ : Even ρ)
@@ -224,13 +220,13 @@ theorem wignerTransform_subsampleMatrix_trigPoly_eq_add_error {ρ κ d L : ℕ} 
 
 end SingleAliasing
 
-/-! ### 2. Mask Constant `mu1` and Proposition `\ref{prop:mu_condition}` -/
+/-! ### 2. Mask Constant `mu1` and Proposition 1 -/
 
 section MaskConstantMu1
 
-/-- Mask-dependent conditioning constant `\mu_1` (`\eqref{eq: mu1}`):
+/-- Mask-dependent conditioning constant `\mu_1` (Eq. (16)):
 `\min_{|p| \le \kappa - 1,\, q \in [d]_c} |(F_d (ẑ \circ S_p \overline{ẑ}))_q|`. -/
-noncomputable def mu1 (c : ℤ → ℂ) (ρ κ d : ℕ) : ℝ :=
+@[expose] noncomputable def mu1 (c : ℤ → ℂ) (ρ κ d : ℕ) : ℝ :=
   (centeredRange (2 * κ - 1) ×ˢ centeredRange d).inf'
     ((centeredRange_nonempty _).product (centeredRange_nonempty _))
     fun pq ↦
@@ -417,8 +413,8 @@ private lemma norm_dftVec_trigPolyMask_autocorr_ge {c : ℤ → ℂ} {ρ κ d : 
     _ ≤ (d : ℝ)⁻¹ * ‖∑ r ∈ Ip, c r * star (c (r + p)) *
           Complex.exp (-2 * Real.pi * Complex.I * q * r / d)‖ := by gcongr
 
-/-- Lower bound on `\mu_1` (`\ref{prop:mu_condition}`): under `\eqref{eqn: a0big}` and antitone
-positive amplitudes `\eqref{eqn: decreasingamplitudes}`, `\mu_1 \ge (2d)^{-1} |c(-\rho/2)|
+/-- Lower bound on `\mu_1` (Proposition 1): under Eq. (17) and antitone
+positive amplitudes Eq. (18), `\mu_1 \ge (2d)^{-1} |c(-\rho/2)|
 |c(-\rho/2 + \kappa - 1)| > 0`. -/
 theorem mu1_ge_of_decreasing {c : ℤ → ℂ} {ρ κ d : ℕ} (hρ : Even ρ) (hκ2 : 2 ≤ κ) (hκρ : κ ≤ ρ)
     (hd : Odd d) (hρκd : ρ + κ ≤ d)
@@ -492,10 +488,10 @@ end MaskConstantMu1
 
 section ReconstructionAndNoise
 
-/-- Banded autocorrelation approximation `X` (`\eqref{eq: defX}`) formed by dividing the Wigner
+/-- Banded autocorrelation approximation `X` (Eq. (21)) formed by dividing the Wigner
 transform of `Y_dL` along bands `|i - j| ≤ κ - 1` by the mask DFT autocorrelation and applying
 `F_d⁻¹`. -/
-noncomputable def trigPolyWignerMatrix (c : ℤ → ℂ) (ρ κ d L : ℕ)
+@[expose] noncomputable def trigPolyWignerMatrix (c : ℤ → ℂ) (ρ κ d L : ℕ)
     (Y_dL : Matrix (centeredRange d) (centeredRange L) ℂ) :
     Matrix (centeredRange d) (centeredRange d) ℂ :=
   let Ytilde := wignerTransform d L Y_dL
@@ -543,7 +539,7 @@ theorem trigPolyWignerMatrix_apply (c : ℤ → ℂ) (ρ κ d L : ℕ)
       else 0 := rfl
 
 /-- Raw un-Hermitianized noise matrix `\tilde{N}` associated with `E_dL`. -/
-noncomputable def trigPolyNoiseRaw (c : ℤ → ℂ) (ρ κ d L : ℕ)
+@[expose] noncomputable def trigPolyNoiseRaw (c : ℤ → ℂ) (ρ κ d L : ℕ)
     (E_dL : Matrix (centeredRange d) (centeredRange L) ℂ) :
     Matrix (centeredRange d) (centeredRange d) ℂ :=
   -trigPolyWignerMatrix c ρ κ d L E_dL
@@ -559,8 +555,8 @@ theorem trigPolyNoiseRaw_apply (c : ℤ → ℂ) (ρ κ d L : ℕ)
     (E_dL : Matrix (centeredRange d) (centeredRange L) ℂ) (i j : centeredRange d) :
     trigPolyNoiseRaw c ρ κ d L E_dL i j = -trigPolyWignerMatrix c ρ κ d L E_dL i j := rfl
 
-/-- Hermitianized autocorrelation approximation `A = H(X)` (`\eqref{eq: defA}`). -/
-noncomputable def trigPolyApproxMatrix (c : ℤ → ℂ) (ρ κ d L : ℕ)
+/-- Hermitianized autocorrelation approximation `A = H(X)` (Eq. (25)). -/
+@[expose] noncomputable def trigPolyApproxMatrix (c : ℤ → ℂ) (ρ κ d L : ℕ)
     (Y_dL : Matrix (centeredRange d) (centeredRange L) ℂ) :
     Matrix (centeredRange d) (centeredRange d) ℂ :=
   hermitianize (trigPolyWignerMatrix c ρ κ d L Y_dL)
@@ -582,8 +578,8 @@ theorem trigPolyApproxMatrix_isHermitian (c : ℤ → ℂ) (ρ κ d L : ℕ)
     (Y_dL : Matrix (centeredRange d) (centeredRange L) ℂ) :
     (trigPolyApproxMatrix c ρ κ d L Y_dL).IsHermitian := hermitianize_isHermitian _
 
-/-- Hermitianized noise matrix `N = H(\tilde{N})` (`\eqref{eq: defA}`). -/
-noncomputable def trigPolyNoiseMatrix (c : ℤ → ℂ) (ρ κ d L : ℕ)
+/-- Hermitianized noise matrix `N = H(\tilde{N})` (Eq. (25)). -/
+@[expose] noncomputable def trigPolyNoiseMatrix (c : ℤ → ℂ) (ρ κ d L : ℕ)
     (E_dL : Matrix (centeredRange d) (centeredRange L) ℂ) :
     Matrix (centeredRange d) (centeredRange d) ℂ :=
   hermitianize (trigPolyNoiseRaw c ρ κ d L E_dL)
@@ -674,8 +670,7 @@ private lemma trigPolyWignerMatrix_measTPrime_eq_bandRestrict {ρ κ d L : ℕ} 
       circShift_apply, show i.1 + (j.1 - i.1) = j.1 by ring, modCentered_eq_self hd j.2]
   · simp only [hband, false_and, ↓reduceDIte, ↓reduceIte]
 
-/-- Banded autocorrelation identity (`\eqref{eq: angsynch1}`):
-`T_κ(x̂ x̂*) = A + N`. -/
+/-- Banded autocorrelation identity (Eq. (24)): `T_κ(x̂ x̂*) = A + N`. -/
 theorem bandRestrict_dftAutocorr_eq_trigPolyApprox_add_noise {ρ κ d L : ℕ} (hρ : Even ρ)
     (hκ2 : 2 ≤ κ) (hκρ : κ ≤ ρ) (hd : Odd d) (hL_eq : L = ρ + κ) (hL : L ∣ d)
     (c : ℤ → ℂ) (hmu : 0 < mu1 c ρ κ d) (x : ℤ → ℂ)
@@ -711,7 +706,7 @@ theorem bandRestrict_dftAutocorr_eq_trigPolyApprox_add_noise {ρ κ d L : ℕ} (
             Matrix.add_apply, star_add]
           ring
 
-/-- Frobenius norm bound on `\tilde{N}` (`\eqref{eq: bound on N}`) in terms of the
+/-- Frobenius norm bound on `\tilde{N}` (Eq. (22)) in terms of the
 Wigner-transformed error matrix `\tilde{E}`. -/
 theorem frobNorm_trigPolyNoiseRaw_le {ρ κ d L : ℕ} (hκ2 : 2 ≤ κ) (hκρ : κ ≤ ρ) (hd : Odd d)
     (hL_eq : L = ρ + κ) (hL : L ∣ d) (c : ℤ → ℂ) (hmu : 0 < mu1 c ρ κ d)
@@ -833,7 +828,7 @@ theorem frobNorm_trigPolyNoiseRaw_le {ρ κ d L : ℕ} (hκ2 : 2 ≤ κ) (hκρ 
       frobNorm Etilde := by have := frobNorm_nonneg Etilde; positivity
   nlinarith [frobNorm_nonneg (bandDiag κ d hd.pos Nraw), hrhs_nonneg]
 
-/-- Frobenius norm bound on `N = H(\tilde{N})` (`\eqref{eq: second bound on N}`) in terms of the
+/-- Frobenius norm bound on `N = H(\tilde{N})` (Eq. (26)) in terms of the
 Wigner-transformed error matrix `\tilde{E}`. -/
 theorem frobNorm_trigPolyNoiseMatrix_le_of_wigner {ρ κ d L : ℕ} (hκ2 : 2 ≤ κ) (hκρ : κ ≤ ρ)
     (hd : Odd d) (hL_eq : L = ρ + κ) (hL : L ∣ d) (c : ℤ → ℂ) (hmu : 0 < mu1 c ρ κ d)
@@ -843,7 +838,7 @@ theorem frobNorm_trigPolyNoiseMatrix_le_of_wigner {ρ κ d L : ℕ} (hκ2 : 2 �
         frobNorm (wignerTransform d L E_dL) :=
   (frobNorm_hermitianize_le _).trans (frobNorm_trigPolyNoiseRaw_le hκ2 hκρ hd hL_eq hL c hmu E_dL)
 
-/-- Combined Frobenius bound (`\eqref{eq: second bound on N}`) on the Hermitianized noise matrix
+/-- Combined Frobenius bound (Eq. (26)) on the Hermitianized noise matrix
 `N = H(\tilde{N})` under a `C^k` signal (`k ≥ 2`) and trigonometric polynomial mask. -/
 theorem frobNorm_trigPolyNoiseMatrix_le {k : ℕ} (hk : 2 ≤ k) {f : ℝ → ℂ} (hf : ContDiff ℝ k f)
     (hf_supp : Function.support f ⊆ Set.Icc (-Real.pi) Real.pi) (c : ℤ → ℂ) {ρ : ℕ}

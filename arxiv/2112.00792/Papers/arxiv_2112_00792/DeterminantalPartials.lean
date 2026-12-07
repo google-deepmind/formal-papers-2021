@@ -13,6 +13,7 @@ module
 
 public import CslibFrontier.Computability.Circuit.Arithmetic.Determinant
 public import Papers.arxiv_2112_00792.BidetPartials
+public import Papers.arxiv_2112_00792.PartialDerivatives
 
 import Mathlib.Data.Nat.Choose.Vandermonde
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic

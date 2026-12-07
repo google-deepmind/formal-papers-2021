@@ -1,5 +1,7 @@
 # Quartic Perturbation-based Outage-constrained Robust Design in Two-hop One-way Relay Networks
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Sissi Xiaoxiao Wu, Sherry Xue-Ying Ni, Jiaying Li, and Anthony Man-Cho So,
 *"Quartic Perturbation-based Outage-constrained Robust Design in Two-hop One-way Relay Networks"*,
 `arXiv:2101.06907v1` (2021).

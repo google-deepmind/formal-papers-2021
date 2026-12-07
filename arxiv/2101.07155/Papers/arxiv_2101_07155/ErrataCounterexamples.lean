@@ -27,14 +27,14 @@ Formalizes compiling counterexamples on finite connected bipartite simple graphs
 2. `corollary_one_unweighted_dist_counterexample`: `Corollary 1` (line 162)
    bounds `L_{P-1}(v)` using the unweighted shortest-path distance `d_{P-1}(v)` rather than the
    shortest alternating-path distance.
-3. `paper_threshold_half_n_counterexample`: `Procedure 1` (lines 36
+3. `paper_threshold_half_n_counterexample`: `Procedure 2` (lines 36
    and 70) uses the stopping threshold `(n / 2) * (w^{max} - w^{min} + ε)` (`paperThreshold`),
    which discards vertices and misses a perfect matching even when one exists.
 4. `non_perfect_matching_approx_counterexample`: `Theorem 1` (lines 7–8)
    asserts an `OPT_G + n * ε` approximation guarantee even when no left-perfect matching exists.
 -/
 
-@[expose] public section
+public section
 
 open Finset SimpleGraph
 
@@ -43,6 +43,7 @@ namespace Papers.arxiv_2101_07155
 section MatchingHelpers
 
 /-- Total weight of all edges in a subgraph `M : G.Subgraph` under symmetric edge weight `w`. -/
+@[expose]
 noncomputable def matchingWeight {V : Type*} [Fintype V] (G : SimpleGraph V)
     [DecidableRel G.Adj] (w : Sym2 V → ℝ) (M : G.Subgraph) : ℝ :=
   ∑ e ∈ @Finset.filter (Sym2 V) (· ∈ M.edgeSet) (Classical.decPred _) G.edgeFinset, w e
@@ -866,7 +867,7 @@ end CounterexampleTwo
 
 section CounterexampleThree
 
-/-- **Source discrepancy 3 (`approach.tex`, Section 2.2, `Procedure 1`, lines 36, 70)**:
+/-- **Source discrepancy 3 (`approach.tex`, Section 2.2, `Procedure 2`, lines 36, 70)**:
 Stopping whenever `L(v) > (n / 2) * (w^{max} - w^{min} + ε)` (`paperThreshold G w ε`) is too small
 on a connected bipartite path graph on `Fin 4 ⊕ Fin 4` admitting a left-perfect matching: with
 `ε = 1`, `paperThreshold G w 1 = 11 / 5` discards one vertex and fails to return a perfect
@@ -1045,7 +1046,7 @@ end CounterexampleThree
 
 section CounterexampleFour
 
-/-- **Source discrepancy 4 (`approach.tex`, Section 1.1, `Theorem 1`, lines 7–8)**:
+/-- **Source discrepancy 4 (`approach.tex`, Section 1.2, `Theorem 1`, lines 7–8)**:
 `Theorem 1` asserts that for every weighted bipartite graph with `|U| ≤ |V| = n`, the auction
 algorithm returns a maximum matching of weight at most `OPT_G + n * ε`. On a connected bipartite
 graph `G : SimpleGraph (Fin 4 ⊕ Fin 4)` (`|U| = 4 ≤ |V| = 4`) admitting no left-perfect matching,

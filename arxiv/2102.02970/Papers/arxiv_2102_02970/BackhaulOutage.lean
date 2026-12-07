@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hussein A. Ammar, Raviraj Adve, Shahram
    Shahbazpanahi, Gary Boudreau, "Optimizing RRH Placement Under a Noise-Limited Point-to-Point
-   Wireless Backhaul", arXiv:2102.02970 (v1), https://arxiv.org/abs/2102.02970. Original paper
+   Wireless Backhaul", arXiv:2102.02970 (v2), https://arxiv.org/abs/2102.02970. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ public import Papers.arxiv_2102_02970.SystemModel
 Formalizes the backhaul link model (`Section II.C`, eq. 4), the outage probability Proposition
 (`Section III.C`, eqs. 13–14), and its derivation via the Rician fading power density and
 first-order Marcum $Q$-function (`Appendix A`, ``, eqs. 28–29) of
-Ammar et al. (`arXiv:2102.02970v1`).
+Ammar et al. (`arXiv:2102.02970v2`).
 
 ## Main declarations
 
@@ -43,7 +43,7 @@ Ammar et al. (`arXiv:2102.02970v1`).
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2102.02970v1`):
+* `main.tex` (`arXiv:2102.02970v2`):
   - Section II.C (line 119, line 123, eq. 4): `backhaulInstRate`, `backhaulAvgRate`,
     `ricianPowerPDF`, `backhaulOutageProb_rayleigh`.
   - Section III.C (`Proposition`, line 275, eqs. 13–14): `backhaulThreshold`,

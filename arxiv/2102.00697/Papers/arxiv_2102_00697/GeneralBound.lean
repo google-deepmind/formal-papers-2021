@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Milad Sefidgaran and Aslan Tchamkerten,
-   "Zero-Error Sum Modulo Two with a Common Observation", arXiv:2102.00697 (v1),
+   "Zero-Error Sum Modulo Two with a Common Observation", arXiv:2102.00697 (v2),
    https://arxiv.org/abs/2102.00697. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -15,7 +15,7 @@ public import Papers.arxiv_2102_00697.CouplingAndMainResult
 # Theorem 2 (``)
 
 Formalizes Section V (``) of Milad Sefidgaran and Aslan Tchamkerten,
-*"Zero-Error Sum Modulo Two with a Common Observation"* (`arXiv:2102.00697v1`):
+*"Zero-Error Sum Modulo Two with a Common Observation"* (`arXiv:2102.00697v2`):
 
 - **Feasible domain and objective (`GeneralDef`)**: `GeneralFeasibleParams` bundling
   $(w, u_1, u_2, u_3, u_4, v_1, v_2, v_3, v_4)$ subject to `\eqref{eq:uvRange}` and

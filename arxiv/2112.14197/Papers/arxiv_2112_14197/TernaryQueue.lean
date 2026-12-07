@@ -23,7 +23,7 @@ Formalization of $S_3$-orbit canonical left-word enumeration (`canonWords`, `eva
 canonical twin ordering (`IsCanonTwinPair`, `hasRTwins_two_iff_canon`), and the queue
 dynamic-programming state (`QTrie`, `qtState`, `lookupQTrie`) used in the computer-assisted
 ternary count verification for Theorem 1.1 and Table 3
-of Dudek–Grytczuk–Ruciński, *Long twins in random words* (`arXiv:2112.14197v1`), under standard
+of Dudek–Grytczuk–Ruciński, *Long twins in random words* (`arXiv:2112.14197v3`), under standard
 Lean axioms.
 
 ## Main declarations

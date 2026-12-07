@@ -14,10 +14,10 @@ public import Papers.arxiv_2104_03405.Defs
 public import PaperLib.Algebra.ContinuedFractions.Comparison
 
 /-!
-# Auxiliary Lemmas for `arXiv:2104.03405v1`
+# Auxiliary Lemmas for `arXiv:2104.03405v2`
 
 Formalizes Section 2 of Nikita Shulga's paper "Rational approximations to two irrational numbers"
-(`arXiv:2104.03405v1`) under standard Lean axioms: continuant-Fibonacci specialization identities,
+(`arXiv:2104.03405v2`) under standard Lean axioms: continuant-Fibonacci specialization identities,
 canonical finite continued fraction uniqueness and convergent-denominator alignment, finiteness of
 shared convergent pairs, and the interval-splitting reciprocal bound (`lemma_xd`).
 
@@ -34,7 +34,7 @@ shared convergent pairs, and the interval-splitting reciprocal bound (`lemma_xd`
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2104.03405v1`; ``,
+- `main.tex` (`arXiv:2104.03405v2`; ``,
   ``, ``, `\eqref{classic}`): all auxiliary results in Section 2.
 
 ## Formalization Notes

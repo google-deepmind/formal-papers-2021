@@ -1,8 +1,10 @@
 # Signal Analysis via the Stochastic Geometry of Spectrogram Level Sets
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Subhroshekhar Ghosh, Meixia Lin, and Dongfang Sun,
 *Signal Analysis via the Stochastic Geometry of Spectrogram Level Sets*,
-`arXiv:2105.02471v1` (*IEEE Transactions on Signal Processing*, Vol. 70, 2022,
+`arXiv:2105.02471v2` (*IEEE Transactions on Signal Processing*, Vol. 70, 2022,
 DOI: `10.1109/TSP.2022.3153596`).
 
 All mathematical declarations live inside `namespace Papers.arxiv_2105_02471` and are proved
@@ -15,12 +17,12 @@ the theorem inventory below.
 
 The notes below record minor notational discrepancies and grouping clarifications identified during
 the Lean 4 formalization of Subhroshekhar Ghosh, Meixia Lin, and Dongfang Sun,
-*Signal Analysis via the Stochastic Geometry of Spectrogram Level Sets*, `arXiv:2105.02471v1`
+*Signal Analysis via the Stochastic Geometry of Spectrogram Level Sets*, `arXiv:2105.02471v2`
 (`levelset.tex`), together with kernel-checked counterexample and
 disambiguation theorems on the paper's canonical mathematical carriers in
 `Papers/arxiv_2105_02471/SourceErrata.lean`.
 
-### 1. Rodrigues Exponent and Normalization in $\{H_k\}$ (`levelset.tex:239, 243`, `arXiv:2105.02471v1`)
+### 1. Rodrigues Exponent and Normalization in $\{H_k\}$ (`levelset.tex:239, 243`, `arXiv:2105.02471v2`)
 
 - **Source statement**: In Section 2.1 (``, `levelset.tex:237–244`), the text
   writes:
@@ -45,7 +47,7 @@ disambiguation theorems on the paper's canonical mathematical carriers in
   `(∫ x : ℝ, (rawHermitePolyZero x) ^ 2 * (gaussianWindow x).re) = (2 : ℝ) ^ (1 / 4 : ℝ)` and
   `≠ 1`.
 
-### 2. Square-Root Normalization in `\eqref{eq: def_hk}` (`levelset.tex:247, 250`, `arXiv:2105.02471v1`)
+### 2. Square-Root Normalization in `\eqref{eq: def_hk}` (`levelset.tex:247, 250`, `arXiv:2105.02471v2`)
 
 - **Source statement**: In Section 2.1 (``, eq. `\eqref{eq: def_hk}`,
   `levelset.tex:247–252`), the Hermite functions are written as
@@ -64,7 +66,7 @@ disambiguation theorems on the paper's canonical mathematical carriers in
   `erratum_hermiteFunction_k0_norm_sq` (`SourceErrata.lean`) prove that the unedited $k = 0$
   expression satisfies `(∫ x : ℝ, (rawHermiteFunZero x) ^ 2) = Real.sqrt 2` and `≠ 1`.
 
-### 3. Prefactor $\sqrt{\pi}$ Between $\mathcal{F}[\xi](z)$ and $V_g \xi(u, v)$ (`levelset.tex:293–298, 323`, `arXiv:2105.02471v1`)
+### 3. Prefactor $\sqrt{\pi}$ Between $\mathcal{F}[\xi](z)$ and $V_g \xi(u, v)$ (`levelset.tex:293–298, 323`, `arXiv:2105.02471v2`)
 
 - **Source statement**: In Section 2.2 (``, `levelset.tex:293`), the prose preceding
   Proposition 3 (``) writes ${\cal F}[\xi](z) := V_g \xi(u, v)$ (citing
@@ -97,7 +99,7 @@ disambiguation theorems on the paper's canonical mathematical carriers in
   `∫ ξ, ‖distStft gaussianWindowSchwartz ξ 0 0‖ ^ 2 ∂whiteNoiseMeasure = 1` whereas
   `whiteNoiseVariance 0 = Real.pi ≠ 1`.
 
-### 4. Ambient Space of Noisy Observations $y = \lambda h_k + \xi$ (`levelset.tex:395`, `arXiv:2105.02471v1`)
+### 4. Ambient Space of Noisy Observations $y = \lambda h_k + \xi$ (`levelset.tex:395`, `arXiv:2105.02471v2`)
 
 - **Source statement**: In Section 3.3, Theorem 2 (``,
   `levelset.tex:392–395`) considers $y = \lambda h_k + \xi$ where $\xi$ has distribution $\mu_1$,
@@ -117,7 +119,7 @@ disambiguation theorems on the paper's canonical mathematical carriers in
   `whiteNoiseMeasure`-almost every $\xi$, `noisyModeSignal lam k ξ` is not in the image of
   $L^2(\mathbb{R}, \mathbb{C})$ inside ${\cal S}'(\mathbb{R}, \mathbb{C})$.
 
-### 5. Mode Index Range $1 \le k \le k_0$ vs. $k \in [0, k_0]$ (`levelset.tex:436, 481–485`, `arXiv:2105.02471v1`)
+### 5. Mode Index Range $1 \le k \le k_0$ vs. $k \in [0, k_0]$ (`levelset.tex:436, 481–485`, `arXiv:2105.02471v2`)
 
 - **Source statement**: In Section 4.2.1 (``, `levelset.tex:436`),
   the alternative hypothesis $H_1$ is written with *"some integer $k \in [0, k_0]$"*.
@@ -135,7 +137,7 @@ disambiguation theorems on the paper's canonical mathematical carriers in
 - **Kernel-checked counterexample**: `erratum_betaBound_zero_eq_one` (`SourceErrata.lean`) proves
   `(∀ r : ℝ, radialProfileRatio 0 r = 1) ∧ betaBound 0 = 1 ∧ ¬ betaBound 0 < 1`.
 
-### 6. Grouping of $\exp(14K/\delta)^2$ in Theorem 5 (`levelset.tex:499, 1023`, `arXiv:2105.02471v1`)
+### 6. Grouping of $\exp(14K/\delta)^2$ in Theorem 5 (`levelset.tex:499, 1023`, `arXiv:2105.02471v2`)
 
 - **Source statement**: In Section 4.3, Theorem 5 (``,
   `levelset.tex:499`) assumes $1 \ge \delta > 0$ and writes the box-size hypothesis as
@@ -161,7 +163,7 @@ disambiguation theorems on the paper's canonical mathematical carriers in
 - **Title**: *Signal Analysis via the Stochastic Geometry of Spectrogram Level Sets*
 - **Author(s)**: Subhroshekhar Ghosh, Meixia Lin, Dongfang Sun
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2105.02471 (`arXiv:2105.02471v1`); DOI: https://doi.org/10.1109/TSP.2022.3153596; IEEE Transactions on Signal Processing, Vol. 70, 2022
+- **Source**: https://arxiv.org/abs/2105.02471 (`arXiv:2105.02471v2`); DOI: https://doi.org/10.1109/TSP.2022.3153596; IEEE Transactions on Signal Processing, Vol. 70, 2022
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

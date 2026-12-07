@@ -1,5 +1,7 @@
 # Large-Scale Algebraic Riccati Equations with High-Rank Nonlinear Terms and Constant Terms (`arXiv:2107.11708v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the factorized structure-preserving doubling algorithm (FSDA) for large-scale discrete-time algebraic Riccati equations (DAREs) with banded-plus-low-rank coefficient matrices, covering the convergence analysis, factor/kernel deflation, partial truncation and compression (PTC), and residual evaluation/termination criteria from `HrGH.tex`.
 
 ## Formalization Notes

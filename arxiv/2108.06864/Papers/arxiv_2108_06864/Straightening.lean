@@ -60,7 +60,7 @@ standard Lean axioms:
 ## Source correspondence
 
 - Andrew R. Linshaw and Bailin Song, *Standard monomials and invariant theory for arc spaces I:
-  general linear group*, `arXiv:2108.06864v1` (`main.tex`):
+  general linear group*, `arXiv:2108.06864v4` (`main.tex`):
   - Section 2 (`sect:standardmonomial`, `lem:base0`, `lem:base1`) & Section 7 (`section:proof2.5`):
     `not_isStandardMinorWord_mem_bihomogPrecedingSpan`,
     `not_isStandardMinorWord_mem_precedingMinorWordSpan`,

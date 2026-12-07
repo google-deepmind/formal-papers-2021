@@ -41,7 +41,7 @@ in `Papers.«arxiv-2107.02465».KnightianWitness` and `Papers.«arxiv-2107.02465
   the joint non-vacuity witness and Remark 3.1 counterexample.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -50,6 +50,8 @@ open scoped ENNReal NNReal ProbabilityTheory Topology
 
 namespace Papers.arxiv_2107_02465
 
+open scoped Papers.arxiv_2107_02465
+
 /-- Fair Bernoulli probability measure on `Bool`. -/
 def fairCoin : Measure Bool :=
   (1 / 2 : ℝ≥0∞) • Measure.dirac true + (1 / 2 : ℝ≥0∞) • Measure.dirac false
@@ -57,7 +59,7 @@ def fairCoin : Measure Bool :=
 private lemma fairCoin_singleton (b : Bool) : fairCoin ({b} : Set Bool) = (1 / 2 : ℝ≥0∞) := by
   cases b <;> simp [fairCoin]
 
-instance : IsProbabilityMeasure fairCoin where
+scoped instance instIsProbabilityMeasureFairCoin : IsProbabilityMeasure fairCoin where
   measure_univ := by
     simp only [fairCoin, FunLike.coe_add, FunLike.coe_smul, Pi.add_apply, Pi.smul_apply,
       measure_univ, smul_eq_mul, mul_one]
@@ -67,12 +69,12 @@ instance : IsProbabilityMeasure fairCoin where
 def fairProd : Measure (ℕ → Bool) :=
   Measure.infinitePi (fun _ : ℕ ↦ fairCoin)
 
-instance : IsProbabilityMeasure fairProd := by
+scoped instance instIsProbabilityMeasureFairProd : IsProbabilityMeasure fairProd := by
   dsimp [fairProd]
   infer_instance
 
 /-- Rademacher sign map `Bool → ℝ` sending `true ↦ 1` and `false ↦ -1`. -/
-def boolBit (b : Bool) : ℝ := if b then 1 else -1
+@[expose] def boolBit (b : Bool) : ℝ := if b then 1 else -1
 
 /-- `boolBit true = 1`. -/
 @[simp] theorem boolBit_true : boolBit true = 1 := rfl
@@ -89,7 +91,7 @@ theorem abs_boolBit (b : Bool) : |boolBit b| = 1 := by
   cases b <;> norm_num [boolBit]
 
 /-- `i`-th Rademacher coordinate random variable on `ℕ → Bool`. -/
-def rad (i : ℕ) (ω : ℕ → Bool) : ℝ := boolBit (ω i)
+@[expose] def rad (i : ℕ) (ω : ℕ → Bool) : ℝ := boolBit (ω i)
 
 /-- Pointwise evaluation of `rad`. -/
 @[simp] theorem rad_apply (i : ℕ) (ω : ℕ → Bool) : rad i ω = boolBit (ω i) := rfl
@@ -105,7 +107,7 @@ theorem rad_sq (i : ℕ) (ω : ℕ → Bool) : (rad i ω) ^ 2 = 1 :=
   boolBit_sq (ω i)
 
 /-- Restriction of `ω : ℕ → Bool` to its first `k` coordinates. -/
-def restrictFin (k : ℕ) (ω : ℕ → Bool) : Fin k → Bool :=
+@[expose] def restrictFin (k : ℕ) (ω : ℕ → Bool) : Fin k → Bool :=
   fun i ↦ ω i.1
 
 /-- Pointwise evaluation of `restrictFin`. -/
@@ -165,7 +167,7 @@ private lemma integral_restrictFin_eq_sum (k : ℕ) (H : (Fin k → Bool) → �
   rw [integral_indicator_const _ (measurableSet_cylSet k x), smul_eq_mul, fairProd_real_cylSet]
 
 /-- Fair coin-flip expectation of a `k`-coordinate function `H : (Fin k → Bool) → ℝ`. -/
-def fairFinSum : (k : ℕ) → ((Fin k → Bool) → ℝ) → ℝ
+@[expose] def fairFinSum : (k : ℕ) → ((Fin k → Bool) → ℝ) → ℝ
   | 0, H => H Fin.elim0
   | k + 1, H => (1 / 2 : ℝ) * fairFinSum k (fun x ↦ H (Fin.snoc x true)) +
       (1 / 2 : ℝ) * fairFinSum k (fun x ↦ H (Fin.snoc x false))

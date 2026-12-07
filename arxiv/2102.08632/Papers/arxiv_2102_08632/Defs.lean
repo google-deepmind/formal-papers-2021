@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Prashant Goyal, Dhiraj Patel, Sivananthan
    Sampath, "Random Sampling in Reproducing Kernel Subspace of Mixed Lebesgue Spaces",
-   arXiv:2102.08632 (v1), https://arxiv.org/abs/2102.08632, DOI: https://doi.org/10.1002/mma.8821.
+   arXiv:2102.08632 (v2), https://arxiv.org/abs/2102.08632, DOI: https://doi.org/10.1002/mma.8821.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 /-!
 # Definitions and Canonical Carriers for Mixed-Lebesgue Reproducing Kernel Sampling
 
-Core definitions for `arXiv:2102.08632v1` ("Random Sampling in Reproducing Kernel Subspace of
+Core definitions for `arXiv:2102.08632v2` ("Random Sampling in Reproducing Kernel Subspace of
 Mixed Lebesgue Spaces"), stated on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers
 (`MeasureTheory.eMixedLpNorm`, `MeasureTheory.mixedLpNorm`, `MeasureTheory.MemMixedLp`).
 
@@ -51,8 +51,8 @@ Mixed Lebesgue Spaces"), stated on canonical `Mathlib`, `TauCeti`, and `PaperLib
 
 ## Source correspondence
 
-* Section 2 (`Random.tex:112-173`): mixed sequence/function spaces, decay eq. (1)
-  (`\label{kernel2}`), regularity eq. (2) (`\label{kernel0}`), `V`, `V^\star(R, S, δ)`,
+* Section 2 (`Random.tex:112-173`): mixed sequence/function spaces, decay eq. (1),
+  regularity eq. (2), `V`, `V^\star(R, S, δ)`,
   Definition 2.2 (`IsRelSeparated`, `HasGap`), and `V_N`.
 * Unnumbered atom formula (`Random.tex:209`): explicit box-averaged frame atom `frameAtom`.
 * Section 3 (`Random.tex:290`): normalized concentrated set `unitConcentratedSet` (`V(R, S, δ)`).
@@ -72,7 +72,7 @@ open scoped ENNReal NNReal Topology
 section ConjugateExponents
 
 /-- The Hölder conjugate of `p : ℝ≥0∞` (with `1 ≤ p`), equal to `(1 - p⁻¹)⁻¹`. -/
-noncomputable def conjExp (p : ℝ≥0∞) : ℝ≥0∞ :=
+@[expose] noncomputable def conjExp (p : ℝ≥0∞) : ℝ≥0∞ :=
   (1 - p⁻¹)⁻¹
 
 theorem conjExp_def (p : ℝ≥0∞) : conjExp p = (1 - p⁻¹)⁻¹ := by rfl
@@ -126,7 +126,7 @@ end ConjugateExponents
 section CubesAndNorms
 
 /-- The `ℓ¹` norm `∑ i, |x i|` on `Fin n → ℝ`. -/
-noncomputable def l1Norm {n : ℕ} (x : Fin n → ℝ) : ℝ :=
+@[expose] noncomputable def l1Norm {n : ℕ} (x : Fin n → ℝ) : ℝ :=
   ∑ i : Fin n, |x i|
 
 theorem l1Norm_def {n : ℕ} (x : Fin n → ℝ) : l1Norm x = ∑ i : Fin n, |x i| := by rfl
@@ -172,15 +172,15 @@ theorem measurable_l1Norm (n : ℕ) : Measurable (l1Norm (n := n)) :=
   (continuous_l1Norm n).measurable
 
 /-- Spatial cube `[-R / 2, R / 2]^n` in `Fin n → ℝ`. -/
-noncomputable def boxSpace (n : ℕ) (R : ℝ) : Set (Fin n → ℝ) :=
+@[expose] noncomputable def boxSpace (n : ℕ) (R : ℝ) : Set (Fin n → ℝ) :=
   Set.pi Set.univ fun _ ↦ Set.Icc (-R / 2) (R / 2)
 
 /-- Temporal interval `[-S / 2, S / 2]` in `ℝ`. -/
-noncomputable def boxTime (S : ℝ) : Set ℝ :=
+@[expose] noncomputable def boxTime (S : ℝ) : Set ℝ :=
   Set.Icc (-S / 2) (S / 2)
 
 /-- Compact sampling cube `C_{R, S} = [-R / 2, R / 2]^n × [-S / 2, S / 2]` in `(Fin n → ℝ) × ℝ`. -/
-noncomputable def cube (n : ℕ) (R S : ℝ) : Set ((Fin n → ℝ) × ℝ) :=
+@[expose] noncomputable def cube (n : ℕ) (R S : ℝ) : Set ((Fin n → ℝ) × ℝ) :=
   boxSpace n R ×ˢ boxTime S
 
 theorem boxSpace_def (n : ℕ) (R : ℝ) :
@@ -281,17 +281,17 @@ end CubesAndNorms
 section MixedNorms
 
 /-- Extended mixed sequence norm `‖c‖_{ℓ^{p, q}}` over counting measures. -/
-noncomputable def eMixedSeqNorm {ι₁ ι₂ : Type*} [MeasurableSpace ι₁] [MeasurableSpace ι₂]
+@[expose] noncomputable def eMixedSeqNorm {ι₁ ι₂ : Type*} [MeasurableSpace ι₁] [MeasurableSpace ι₂]
     (c : ι₁ × ι₂ → ℝ) (p q : ℝ≥0∞) : ℝ≥0∞ :=
   eMixedLpNorm c p q Measure.count Measure.count
 
 /-- Real-valued mixed sequence norm `‖c‖_{ℓ^{p, q}}` over counting measures. -/
-noncomputable def mixedSeqNorm {ι₁ ι₂ : Type*} [MeasurableSpace ι₁] [MeasurableSpace ι₂]
+@[expose] noncomputable def mixedSeqNorm {ι₁ ι₂ : Type*} [MeasurableSpace ι₁] [MeasurableSpace ι₂]
     (c : ι₁ × ι₂ → ℝ) (p q : ℝ≥0∞) : ℝ :=
   mixedLpNorm c p q Measure.count Measure.count
 
 /-- Membership in the mixed sequence space `ℓ^{p, q}(ι₁ × ι₂)`. -/
-def MemMixedSeq {ι₁ ι₂ : Type*} [MeasurableSpace ι₁] [MeasurableSpace ι₂]
+@[expose] def MemMixedSeq {ι₁ ι₂ : Type*} [MeasurableSpace ι₁] [MeasurableSpace ι₂]
     (c : ι₁ × ι₂ → ℝ) (p q : ℝ≥0∞) : Prop :=
   MemMixedLp c p q Measure.count Measure.count
 
@@ -315,35 +315,35 @@ theorem mixedSeqNorm_nonneg {ι₁ ι₂ : Type*} [MeasurableSpace ι₁] [Measu
   exact mixedLpNorm_nonneg _ _ _ _ _
 
 /-- Extended mixed Lebesgue norm `‖f‖_{L^{p, q}(ℝ^{n+1})}` on `(Fin n → ℝ) × ℝ`. -/
-noncomputable def eMixedFunNorm (n : ℕ) (f : (Fin n → ℝ) × ℝ → ℝ) (p q : ℝ≥0∞) : ℝ≥0∞ :=
+@[expose] noncomputable def eMixedFunNorm (n : ℕ) (f : (Fin n → ℝ) × ℝ → ℝ) (p q : ℝ≥0∞) : ℝ≥0∞ :=
   eMixedLpNorm f p q volume volume
 
 /-- Real-valued mixed Lebesgue norm `‖f‖_{L^{p, q}(ℝ^{n+1})}` on `(Fin n → ℝ) × ℝ`. -/
-noncomputable def mixedFunNorm (n : ℕ) (f : (Fin n → ℝ) × ℝ → ℝ) (p q : ℝ≥0∞) : ℝ :=
+@[expose] noncomputable def mixedFunNorm (n : ℕ) (f : (Fin n → ℝ) × ℝ → ℝ) (p q : ℝ≥0∞) : ℝ :=
   mixedLpNorm f p q volume volume
 
 /-- Membership in `L^{p, q}((Fin n → ℝ) × ℝ)`. -/
-def MemMixedFun (n : ℕ) (f : (Fin n → ℝ) × ℝ → ℝ) (p q : ℝ≥0∞) : Prop :=
+@[expose] def MemMixedFun (n : ℕ) (f : (Fin n → ℝ) × ℝ → ℝ) (p q : ℝ≥0∞) : Prop :=
   MemMixedLp f p q volume volume
 
 /-- Extended mixed Lebesgue norm of `f` restricted to an arbitrary subset `A ⊆ (Fin n → ℝ) × ℝ`. -/
-noncomputable def eMixedFunNormOn (n : ℕ) (A : Set ((Fin n → ℝ) × ℝ))
+@[expose] noncomputable def eMixedFunNormOn (n : ℕ) (A : Set ((Fin n → ℝ) × ℝ))
     (f : (Fin n → ℝ) × ℝ → ℝ) (p q : ℝ≥0∞) : ℝ≥0∞ :=
   eMixedLpNorm (A.indicator f) p q volume volume
 
 /-- Real-valued mixed Lebesgue norm of `f` restricted to an arbitrary subset
 `A ⊆ (Fin n → ℝ) × ℝ`. -/
-noncomputable def mixedFunNormOn (n : ℕ) (A : Set ((Fin n → ℝ) × ℝ))
+@[expose] noncomputable def mixedFunNormOn (n : ℕ) (A : Set ((Fin n → ℝ) × ℝ))
     (f : (Fin n → ℝ) × ℝ → ℝ) (p q : ℝ≥0∞) : ℝ :=
   mixedLpNorm (A.indicator f) p q volume volume
 
 /-- Real-valued mixed Lebesgue norm `‖f‖_{L^{p, q}(C_{R, S})}` on the cube `C_{R, S}`. -/
-noncomputable def mixedCubeNorm (n : ℕ) (R S : ℝ) (f : (Fin n → ℝ) × ℝ → ℝ)
+@[expose] noncomputable def mixedCubeNorm (n : ℕ) (R S : ℝ) (f : (Fin n → ℝ) × ℝ → ℝ)
     (p q : ℝ≥0∞) : ℝ :=
   mixedLpNorm f p q (volume.restrict (boxSpace n R)) (volume.restrict (boxTime S))
 
 /-- Extended mixed Lebesgue norm `‖f‖_{L^{p, q}(C_{R, S})}` on the cube `C_{R, S}`. -/
-noncomputable def eMixedCubeNorm (n : ℕ) (R S : ℝ) (f : (Fin n → ℝ) × ℝ → ℝ)
+@[expose] noncomputable def eMixedCubeNorm (n : ℕ) (R S : ℝ) (f : (Fin n → ℝ) × ℝ → ℝ)
     (p q : ℝ≥0∞) : ℝ≥0∞ :=
   eMixedLpNorm f p q (volume.restrict (boxSpace n R)) (volume.restrict (boxTime S))
 
@@ -467,25 +467,25 @@ end MixedNorms
 section KernelAndSubspace
 
 /-- Amalgam `W⁰` kernel norm `max (sup_x ∫ |K₁ x s|, sup_s ∫ |K₁ x s|)` in `ℝ≥0∞`. -/
-noncomputable def eW0Norm {α : Type*} [MeasurableSpace α] (μ : Measure α)
+@[expose] noncomputable def eW0Norm {α : Type*} [MeasurableSpace α] (μ : Measure α)
     (K₁ : α → α → ℝ≥0∞) : ℝ≥0∞ :=
   max (⨆ x, ∫⁻ s, K₁ x s ∂μ) (⨆ s, ∫⁻ x, K₁ x s ∂μ)
 
 /-- Mixed amalgam Wiener kernel norm `‖ ‖K‖_{W⁰_{x,s}} ‖_{W⁰_{y,t}}` in `ℝ≥0∞`. -/
-noncomputable def eWnorm (n : ℕ)
+@[expose] noncomputable def eWnorm (n : ℕ)
     (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ≥0∞) : ℝ≥0∞ :=
   eW0Norm (volume : Measure ℝ) fun y t ↦
     eW0Norm (volume : Measure (Fin n → ℝ)) fun x s ↦ K (x, y) (s, t)
 
 /-- Real-valued Wiener kernel norm `‖K‖_W`. -/
-noncomputable def wNorm (n : ℕ)
+@[expose] noncomputable def wNorm (n : ℕ)
     (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ) : ℝ :=
   (eWnorm n fun z w ↦ ‖K z w‖ₑ).toReal
 
 /-- Oscillation modulus `w_ε(K)(z, w) = sup_{‖z'‖ < ε, ‖w'‖ < ε} |K (z + z') (w + w') - K z w|`.
 Since the product norm on `(Fin n → ℝ) × ℝ` is `max ‖x'‖_∞ |y'|`, `‖z'‖ < ε` matches
 `‖(x', y')‖_∞ < ε`. -/
-noncomputable def kernelOsc (n : ℕ)
+@[expose] noncomputable def kernelOsc (n : ℕ)
     (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ) (ε : ℝ)
     (z w : (Fin n → ℝ) × ℝ) : ℝ≥0∞ :=
   ⨆ z' : {u : (Fin n → ℝ) × ℝ // ‖u‖ < ε},
@@ -528,7 +528,7 @@ theorem enorm_sub_le_kernelOsc {n : ℕ} {K : ((Fin n → ℝ) × ℝ) → ((Fin
 
 /-- Integral operator `T_K f z = ∫ w, K z w * f w` against product Lebesgue measure on
 `(Fin n → ℝ) × ℝ`. -/
-noncomputable def integralOp (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ)
+@[expose] noncomputable def integralOp (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ)
     (f : (Fin n → ℝ) × ℝ → ℝ) (z : (Fin n → ℝ) × ℝ) : ℝ :=
   ∫ w, K z w * f w ∂((volume : Measure (Fin n → ℝ)).prod (volume : Measure ℝ))
 
@@ -538,7 +538,7 @@ theorem integralOp_def (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → �
       ∫ w, K z w * f w ∂((volume : Measure (Fin n → ℝ)).prod (volume : Measure ℝ)) := by rfl
 
 /-- Symmetry condition `K (x, y) (s, t) = K (s, t) (x, y)`. -/
-def IsSymmetricKernel (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ) : Prop :=
+@[expose] def IsSymmetricKernel (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ) : Prop :=
   ∀ z w, K z w = K w z
 
 @[simp, grind =]
@@ -547,7 +547,7 @@ theorem isSymmetricKernel_iff (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin 
 
 /-- Anisotropic decay condition on kernel `K` with exponent thresholds
 `α > n / p' + n + 2 + 1 / q'` and `β > 1 / q' + n + 2 + n / q'`. -/
-def HasKernelDecay (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ)
+@[expose] def HasKernelDecay (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ)
     (p q : ℝ≥0∞) (c α β : ℝ) : Prop :=
   0 < c ∧
     (n : ℝ) * ((conjExp p)⁻¹).toReal + n + 2 + ((conjExp q)⁻¹).toReal < α ∧
@@ -557,7 +557,7 @@ def HasKernelDecay (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) 
 
 /-- Regularity condition on kernel `K`: joint measurability of `K` and `w_ε(K)` together with
 `lim_{ε → 0⁺} ‖w_ε(K)‖_W = 0`. -/
-def IsRegularKernel (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ) : Prop :=
+@[expose] def IsRegularKernel (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ) : Prop :=
   AEStronglyMeasurable (Function.uncurry K)
       (((volume : Measure (Fin n → ℝ)).prod (volume : Measure ℝ)).prod
         ((volume : Measure (Fin n → ℝ)).prod (volume : Measure ℝ))) ∧
@@ -568,14 +568,14 @@ def IsRegularKernel (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ)
       (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
 
 /-- Idempotency `T^2 = T` on `L^{p, q}(ℝ^{n+1})` for the integral operator `T = integralOp n K`. -/
-def IsIdempotentKernel (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ)
+@[expose] def IsIdempotentKernel (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ)
     (p q : ℝ≥0∞) : Prop :=
   ∀ f : (Fin n → ℝ) × ℝ → ℝ, MemMixedFun n f p q →
     MemMixedFun n (integralOp n K f) p q ∧
       ∀ z, integralOp n K (integralOp n K f) z = integralOp n K f z
 
 /-- The reproducing kernel subspace `V = {f ∈ L^{p, q} : T f = f}`. -/
-def reproducingSubspace (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ)
+@[expose] def reproducingSubspace (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ)
     (p q : ℝ≥0∞) : Set ((Fin n → ℝ) × ℝ → ℝ) :=
   {f | MemMixedFun n f p q ∧ ∀ z, integralOp n K f z = f z}
 
@@ -587,7 +587,7 @@ theorem mem_reproducingSubspace_iff (n : ℕ)
       MemMixedFun n f p q ∧ ∀ z, integralOp n K f z = f z := by rfl
 
 /-- The set `V^\star(R, S, δ)` of `δ`-concentrated functions on `C_{R, S}`. -/
-def concentratedSet (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ)
+@[expose] def concentratedSet (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ)
     (p q : ℝ≥0∞) (R S δ : ℝ) : Set ((Fin n → ℝ) × ℝ → ℝ) :=
   {f ∈ reproducingSubspace n K p q |
     (1 - δ) * mixedFunNorm n f p q ≤ mixedCubeNorm n R S f p q}
@@ -601,7 +601,7 @@ theorem mem_concentratedSet_iff (n : ℕ)
         (1 - δ) * mixedFunNorm n f p q ≤ mixedCubeNorm n R S f p q := by rfl
 
 /-- Normalized set `V(R, S, δ) = {f ∈ V^\star(R, S, δ) : ‖f‖_{L^{p, q}} = 1}`. -/
-def unitConcentratedSet (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ)
+@[expose] def unitConcentratedSet (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ)
     (p q : ℝ≥0∞) (R S δ : ℝ) : Set ((Fin n → ℝ) × ℝ → ℝ) :=
   {f ∈ concentratedSet n K p q R S δ | mixedFunNorm n f p q = 1}
 
@@ -617,40 +617,40 @@ end KernelAndSubspace
 section FrameAndSubspaceVN
 
 /-- Relative separation bound `A_Γ(η) = sup_x ∑_i χ_{B_n(x_i; η)}(x)` in `ℝ≥0∞`. -/
-noncomputable def eRelSepBoundA (n : ℕ) (x : (Fin n → ℤ) → (Fin n → ℝ)) (η : ℝ) : ℝ≥0∞ :=
+@[expose] noncomputable def eRelSepBoundA (n : ℕ) (x : (Fin n → ℤ) → (Fin n → ℝ)) (η : ℝ) : ℝ≥0∞ :=
   ⨆ z : Fin n → ℝ, ∑' i : Fin n → ℤ, Set.indicator (Metric.ball (x i) η) (fun _ ↦ 1) z
 
 /-- Relative separation bound `B_Γ(η) = sup_y ∑_j χ_{B_1(y_j; η)}(y)` in `ℝ≥0∞`. -/
-noncomputable def eRelSepBoundB (y : ℤ → ℝ) (η : ℝ) : ℝ≥0∞ :=
+@[expose] noncomputable def eRelSepBoundB (y : ℤ → ℝ) (η : ℝ) : ℝ≥0∞ :=
   ⨆ w : ℝ, ∑' j : ℤ, Set.indicator (Metric.ball (y j) η) (fun _ ↦ 1) w
 
 /-- Real-valued relative separation constant `A_Γ(η)`. -/
-noncomputable def relSepBoundA (n : ℕ) (x : (Fin n → ℤ) → (Fin n → ℝ)) (η : ℝ) : ℝ :=
+@[expose] noncomputable def relSepBoundA (n : ℕ) (x : (Fin n → ℤ) → (Fin n → ℝ)) (η : ℝ) : ℝ :=
   (eRelSepBoundA n x η).toReal
 
 /-- Real-valued relative separation constant `B_Γ(η)`. -/
-noncomputable def relSepBoundB (y : ℤ → ℝ) (η : ℝ) : ℝ :=
+@[expose] noncomputable def relSepBoundB (y : ℤ → ℝ) (η : ℝ) : ℝ :=
   (eRelSepBoundB y η).toReal
 
 /-- Relatively separated product family `Γ = {(x_i, y_j)}` at scale `η > 0`. -/
-def IsRelSeparated (n : ℕ) (x : (Fin n → ℤ) → (Fin n → ℝ)) (y : ℤ → ℝ) (η : ℝ) : Prop :=
+@[expose] def IsRelSeparated (n : ℕ) (x : (Fin n → ℤ) → (Fin n → ℝ)) (y : ℤ → ℝ) (η : ℝ) : Prop :=
   0 < η ∧ eRelSepBoundA n x η < ∞ ∧ eRelSepBoundB y η < ∞
 
 /-- Gap condition `C_Γ(η) > 1` and `D_Γ(η) > 1` for a lattice `Γ = {(x_i, y_j)}`. -/
-def HasGap (n : ℕ) (x : (Fin n → ℤ) → (Fin n → ℝ)) (y : ℤ → ℝ) (η : ℝ) : Prop :=
+@[expose] def HasGap (n : ℕ) (x : (Fin n → ℤ) → (Fin n → ℝ)) (y : ℤ → ℝ) (η : ℝ) : Prop :=
   1 < (⨅ z : Fin n → ℝ, ∑' i : Fin n → ℤ,
       Set.indicator (Metric.ball (x i) η) (fun _ ↦ (1 : ℝ≥0∞)) z) ∧
     1 < (⨅ w : ℝ, ∑' j : ℤ,
       Set.indicator (Metric.ball (y j) η) (fun _ ↦ (1 : ℝ≥0∞)) w)
 
 /-- Box-density constant `N_0(Γ) = sup_{k ∈ ℤ^{n+1}} #( (k + [-1/2, 1/2]^{n+1}) ∩ Γ )`. -/
-noncomputable def gridDensity (n : ℕ) (x : (Fin n → ℤ) → (Fin n → ℝ)) (y : ℤ → ℝ) : ℝ :=
+@[expose] noncomputable def gridDensity (n : ℕ) (x : (Fin n → ℤ) → (Fin n → ℝ)) (y : ℤ → ℝ) : ℝ :=
   (⨆ k : (Fin n → ℤ) × ℤ, ∑' p : (Fin n → ℤ) × ℤ,
     Set.indicator (Metric.closedBall (fun i ↦ (k.1 i : ℝ), (k.2 : ℝ)) (1 / 2 : ℝ))
       (fun _ ↦ (1 : ℝ≥0∞)) (x p.1, y p.2)).toReal
 
 /-- Frame atom `φ_γ(z) = η^{-1/q - n/p} ∫_{γ + [-η/2, η/2]^{n+1}} K(w, z) dw`. -/
-noncomputable def frameAtom (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ)
+@[expose] noncomputable def frameAtom (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ)
     (p q : ℝ≥0∞) (η : ℝ) (γ z : (Fin n → ℝ) × ℝ) : ℝ :=
   η ^ (-(1 / q.toReal) - (n : ℝ) / p.toReal) *
     ∫ w in Metric.closedBall γ (η / 2), K w z ∂((volume : Measure (Fin n → ℝ)).prod volume)
@@ -664,7 +664,7 @@ theorem frameAtom_def (n : ℕ) (K : ((Fin n → ℝ) × ℝ) → ((Fin n → �
 
 /-- Finite-dimensional approximating subspace `V_N` spanned by `{φ_{γ_{i, j}}}` with
 `(x_i, y_j) ∈ [-N / 2, N / 2]^{n+1}`. -/
-noncomputable def finiteDimSubspace (n : ℕ)
+@[expose] noncomputable def finiteDimSubspace (n : ℕ)
     (K : ((Fin n → ℝ) × ℝ) → ((Fin n → ℝ) × ℝ) → ℝ)
     (p q : ℝ≥0∞) (η N : ℝ) (x : (Fin n → ℤ) → (Fin n → ℝ)) (y : ℤ → ℝ) :
     Submodule ℝ ((Fin n → ℝ) × ℝ → ℝ) :=

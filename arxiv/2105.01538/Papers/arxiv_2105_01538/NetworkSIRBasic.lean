@@ -30,7 +30,7 @@ import Mathlib.Topology.Order.MonotoneConvergence
 # Network SIR Epidemic Model: Simplex, Well-Posedness, Asymptotics, and Continuous Dependence
 
 Foundational dynamics of Section IV ("Network effects") of Alutto, Como, and Fagnani
-(`arXiv:2105.01538v1`), studying the deterministic compartmental SIR epidemic model on a finite
+(`arXiv:2105.01538v2`), studying the deterministic compartmental SIR epidemic model on a finite
 weighted directed graph with node set `ι` and nonnegative weight matrix `A : Matrix ι ι ℝ`,
 infection rate `β`, and recovery rate `γ`:
 $$\dot{x}_i = -\beta x_i (A y)_i, \qquad \dot{y}_i = \beta x_i (A y)_i - \gamma y_i, \qquad
@@ -94,7 +94,7 @@ $$\dot{x}_i = -\beta x_i (A y)_i, \qquad \dot{y}_i = \beta x_i (A y)_i - \gamma 
 
 ## Formalization notes
 
-- In `arXiv:2105.01538v1`, display equation `\label{eq:network-SIR}` omits the infection-rate
+- In `arXiv:2105.01538v2`, display equation `\label{eq:network-SIR}` omits the infection-rate
   factor `\beta` introduced on line 459, and `\label{eqSIR-compact}` prints
   `\dot x = \beta \mathrm{diag}(x) A y - \gamma y` in place of `-\beta \mathrm{diag}(x) A y`.
   The consistent network SIR system with rates `\beta` and `\gamma` (matching lines 459, 472, 475,

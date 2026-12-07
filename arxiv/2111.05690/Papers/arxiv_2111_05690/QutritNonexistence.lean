@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Hüseyin Talha Şenyaşa and Gökhan Torun, "Golden states in resource theory of superposition",
-arXiv:2111.05690 (v1), https://arxiv.org/abs/2111.05690, Phys. Rev. A 105, 042410 (2022),
+arXiv:2111.05690 (v2), https://arxiv.org/abs/2111.05690, Phys. Rev. A 105, 042410 (2022),
 DOI: 10.1103/PhysRevA.105.042410. Original paper copyright (c) 2021 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -37,11 +37,11 @@ of the minimum-eigenvalue and uniform-majorization conditions.
 Formalizes the full superposition-rank conversion analysis of Section III (lines 388–390 of
 ``, ``) and the $s = 1 / 2$ nonexistence analysis of Section IV.B
 (``, lines 533–546, together with Eq. (40), lines 519–521)
-of `arXiv:2111.05690v1`.
+of `arXiv:2111.05690v2`.
 
 ## Formalization Notes
 
-1. In Section IV.B (Eq. (40), lines 519–521 of `arXiv:2111.05690v1`), for the signed real overlap
+1. In Section IV.B (Eq. (40), lines 519–521 of `arXiv:2111.05690v2`), for the signed real overlap
    setting $\langle c_1 | c_2 \rangle = -s$,
    $\langle c_1 | c_3 \rangle = \langle c_2 | c_3 \rangle = s$, the displayed vector
    $\vec{x}_1 = (1, 0, -1)^{\mathsf{T}}$ is not an eigenvector of $G$ for $s \neq 0$
@@ -49,7 +49,7 @@ of `arXiv:2111.05690v1`.
    $\vec{x}_2 = (1, -1, 0)^{\mathsf{T}}$ spans the $(1 + s)$-eigenspace
    (`qutrit_signed_inner_eigensystem`).
 2. In Section IV.B (``, lines 541–545 of
-   `arXiv:2111.05690v1`), at $s = 1 / 2$ the exclusion of $\tilde{\psi}_i = 1 / 3$ holds for real
+   `arXiv:2111.05690v2`), at $s = 1 / 2$ the exclusion of $\tilde{\psi}_i = 1 / 3$ holds for real
    coefficients $a_1, a_2 \in \mathbb{R}$ (`qutrit_half_no_real_prop1`), whereas over $\mathbb{C}$
    the normalized minimum-eigenvalue eigenvector `psiHalfOmega` satisfies both conditions of
    Proposition 1 (`qutrit_half_complex_prop1_counterexample`). Nevertheless, no maximal

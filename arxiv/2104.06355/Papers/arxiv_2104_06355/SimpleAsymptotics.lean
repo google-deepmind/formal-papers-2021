@@ -25,7 +25,7 @@ This module continues Section 2 and Section 3 of M. V. Burnashev,
 * Uniform `O(n^{1/p})` control of `μ₀(α, M)` under Assumption II (`assumptionII_mu0_bound`,
   `assumptionII_mu0_div_n_tendsto_zero`).
 * Non-asymptotic strong-converse lower bound (`simpleMissProb_ge_strong_converse`) and uniform
-  fixed-`α` Stein limit (`uniform_tendsto_log_simpleMissProb_div_n`, `\eqref{Stein01}`).
+  fixed-`α` Stein limit (`uniform_tendsto_log_simpleMissProb_div_n`, Eq. (20)).
 * General and diagonal Chernoff upper bounds for likelihood-ratio acceptance regions
   (`missProbMatrix_acceptRegion_le_chernoff`, `missProbMatrix_acceptRegion_le_chernoff_diagonal`).
 -/
@@ -192,15 +192,20 @@ theorem simpleMissProb_ge_strong_converse {n : ℕ} {α : ℝ} (hα0 : 0 ≤ α)
       _ ≤ missProbMatrix D M := hmono_D
 
 /-- Uniform strong-converse Stein limit for simple hypotheses under Assumptions I and II:
-`n⁻¹ ln β(α, M) → -L / 2` uniformly over `M ∈ ℳ n` for every fixed `0 < α < 1`. -/
+`n⁻¹ ln β(α, M_n(θ)) → -L θ / 2` uniformly over `θ : Θ` for every fixed `0 < α < 1`. -/
 theorem uniform_tendsto_log_simpleMissProb_div_n
-    {ℳ : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)} {L : ℝ}
-    (hI : AssumptionI ℳ L) (hII : AssumptionII ℳ) {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) :
-    ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ∀ M ∈ ℳ n,
-      |(n : ℝ)⁻¹ * Real.log (simpleMissProb α M) - (-L / 2)| < ε := by
+    {Θ : Type*} {M : Θ → ∀ n, Matrix (Fin n) (Fin n) ℝ} {L : Θ → ℝ}
+    (hI : AssumptionI M L)
+    (hII : AssumptionII (fun n ↦ Set.range (fun θ ↦ M θ n)))
+    {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) :
+    ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ∀ θ : Θ,
+      |(n : ℝ)⁻¹ * Real.log (simpleMissProb α (M θ n)) - (-L θ / 2)| < ε := by
   have hI' := hI
   rw [assumptionI_iff] at hI'
   rcases hI' with ⟨_, hpos, hkl_unif⟩
+  have hpos_set : ∀ n, ∀ A ∈ Set.range (fun θ ↦ M θ n), A.PosDef := by
+    rintro n _ ⟨θ, rfl⟩
+    exact hpos θ n
   have hII' := hII
   rw [assumptionII_def] at hII'
   rcases hII' with ⟨δ, hδ, C, hC0, N_II, hN_II⟩
@@ -212,7 +217,7 @@ theorem uniform_tendsto_log_simpleMissProb_div_n
   intro ε hε
   obtain ⟨N_kl, hN_kl⟩ := hkl_unif (ε / 2) (by linarith)
   obtain ⟨N_mu, hN_mu⟩ :=
-    assumptionII_mu0_div_n_tendsto_zero hII hpos hα0 hα1 (ε / 2) (by linarith)
+    assumptionII_mu0_div_n_tendsto_zero hII hpos_set hα0 hα1 (ε / 2) (by linarith)
   have hc_pos : 0 < (1 - α) / 2 := by linarith
   have hlog_tend : Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ * Real.log ((1 - α) / 2)) atTop (𝓝 0) := by
     simpa using (tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop).mul_const
@@ -225,8 +230,9 @@ theorem uniform_tendsto_log_simpleMissProb_div_n
       tendsto_natCast_atTop_atTop |>.const_mul K_conc
   obtain ⟨N_conc, hN_conc⟩ := (eventually_atTop.mp (ht_conc.eventually
     (gt_mem_nhds (by linarith : 0 < (1 - α) / 2))))
-  refine ⟨max (max (max N_kl N_mu) (max N_II N_c)) (max N_conc 1), fun n hn M hMmem ↦ ?_⟩
-  have hM := hpos n M hMmem
+  refine ⟨max (max (max N_kl N_mu) (max N_II N_c)) (max N_conc 1), fun n hn θ ↦ ?_⟩
+  have hM := hpos θ n
+  have hMmem : M θ n ∈ Set.range (fun θ' ↦ M θ' n) := ⟨θ, rfl⟩
   have hn_kl : N_kl ≤ n :=
     le_trans (le_trans (le_max_left _ _) (le_trans (le_max_left _ _) (le_max_left _ _))) hn
   have hn_mu : N_mu ≤ n :=
@@ -238,32 +244,32 @@ theorem uniform_tendsto_log_simpleMissProb_div_n
   have hn_conc : N_conc ≤ n := le_trans (le_trans (le_max_left _ 1) (le_max_right _ _)) hn
   have hn1 : 1 ≤ n := le_trans (le_trans (le_max_right _ 1) (le_max_right _ _)) hn
   have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn1
-  have hkl_close : |(n : ℝ)⁻¹ * (2 * klDivOne M) - L| < ε / 2 := by
-    have hsum := hN_kl n hn_kl M hMmem hM
+  have hkl_close : |(n : ℝ)⁻¹ * (2 * klDivOne (M θ n)) - L θ| < ε / 2 := by
+    have hsum := hN_kl n hn_kl θ hM
     rwa [← (by rw [klDivOne_eq_sum_eigenvalues hM]; ring :
-      2 * klDivOne M = ∑ i : Fin n, klScalarDiv (hM.1.eigenvalues i))] at hsum
+      2 * klDivOne (M θ n) = ∑ i : Fin n, klScalarDiv (hM.1.eigenvalues i))] at hsum
   have hkl_close_b := abs_lt.mp hkl_close
-  have hkl_div_u : (n : ℝ)⁻¹ * klDivOne M < L / 2 + ε / 4 := by
-    have hmul : (n : ℝ)⁻¹ * (2 * klDivOne M) < L + ε / 2 := by linarith [hkl_close_b.2]
-    linarith [show (n : ℝ)⁻¹ * (2 * klDivOne M) = 2 * ((n : ℝ)⁻¹ * klDivOne M) by ring]
-  have hkl_div_l : L / 2 - ε / 4 < (n : ℝ)⁻¹ * klDivOne M := by
-    have hmul : L - ε / 2 < (n : ℝ)⁻¹ * (2 * klDivOne M) := by linarith [hkl_close_b.1]
-    linarith [show (n : ℝ)⁻¹ * (2 * klDivOne M) = 2 * ((n : ℝ)⁻¹ * klDivOne M) by ring]
-  have hupper : (n : ℝ)⁻¹ * Real.log (simpleMissProb α M) < -L / 2 + ε := by
+  have hkl_div_u : (n : ℝ)⁻¹ * klDivOne (M θ n) < L θ / 2 + ε / 4 := by
+    have hmul : (n : ℝ)⁻¹ * (2 * klDivOne (M θ n)) < L θ + ε / 2 := by linarith [hkl_close_b.2]
+    linarith [show (n : ℝ)⁻¹ * (2 * klDivOne (M θ n)) = 2 * ((n : ℝ)⁻¹ * klDivOne (M θ n)) by ring]
+  have hkl_div_l : L θ / 2 - ε / 4 < (n : ℝ)⁻¹ * klDivOne (M θ n) := by
+    have hmul : L θ - ε / 2 < (n : ℝ)⁻¹ * (2 * klDivOne (M θ n)) := by linarith [hkl_close_b.1]
+    linarith [show (n : ℝ)⁻¹ * (2 * klDivOne (M θ n)) = 2 * ((n : ℝ)⁻¹ * klDivOne (M θ n)) by ring]
+  have hupper : (n : ℝ)⁻¹ * Real.log (simpleMissProb α (M θ n)) < -L θ / 2 + ε := by
     have hth3 := theorem_3_upper hα0 hα1 hM
-    have hmu := hN_mu n hn_mu M hMmem
-    calc (n : ℝ)⁻¹ * Real.log (simpleMissProb α M)
-        ≤ (n : ℝ)⁻¹ * (-klDivOne M + mu0 α M) :=
+    have hmu := hN_mu n hn_mu (M θ n) hMmem
+    calc (n : ℝ)⁻¹ * Real.log (simpleMissProb α (M θ n))
+        ≤ (n : ℝ)⁻¹ * (-klDivOne (M θ n) + mu0 α (M θ n)) :=
           mul_le_mul_of_nonneg_left hth3 (inv_nonneg.mpr hn_pos.le)
-      _ = -((n : ℝ)⁻¹ * klDivOne M) + (n : ℝ)⁻¹ * mu0 α M := by ring
-      _ < -(L / 2 - ε / 4) + ε / 2 := add_lt_add_of_lt_of_le (by linarith) hmu
-      _ < -L / 2 + ε := by linarith
-  have hconc_n : (noiseLaw n).real { y | (ε / 4) * (n : ℝ) ≤ |llrFun M y - klDivOne M| } ≤
-      (1 - α) / 2 := by
-    have hdiv_le := assumptionII_moment_bound hn1 hM hp0 hp_le (hN_II n hn_II M hMmem)
-    have hsum_le : eigInvSubOnePowerSum p M ≤ (C + 1) * (n : ℝ) := by
-      calc eigInvSubOnePowerSum p M
-          = (n : ℝ) * ((n : ℝ)⁻¹ * eigInvSubOnePowerSum p M) := by field_simp [hn_pos.ne']
+      _ = -((n : ℝ)⁻¹ * klDivOne (M θ n)) + (n : ℝ)⁻¹ * mu0 α (M θ n) := by ring
+      _ < -(L θ / 2 - ε / 4) + ε / 2 := add_lt_add_of_lt_of_le (by linarith) hmu
+      _ < -L θ / 2 + ε := by linarith
+  have hconc_n : (noiseLaw n).real
+      { y | (ε / 4) * (n : ℝ) ≤ |llrFun (M θ n) y - klDivOne (M θ n)| } ≤ (1 - α) / 2 := by
+    have hdiv_le := assumptionII_moment_bound hn1 hM hp0 hp_le (hN_II n hn_II (M θ n) hMmem)
+    have hsum_le : eigInvSubOnePowerSum p (M θ n) ≤ (C + 1) * (n : ℝ) := by
+      calc eigInvSubOnePowerSum p (M θ n)
+          = (n : ℝ) * ((n : ℝ)⁻¹ * eigInvSubOnePowerSum p (M θ n)) := by field_simp [hn_pos.ne']
         _ ≤ (n : ℝ) * (C + 1) := mul_le_mul_of_nonneg_left hdiv_le hn_pos.le
         _ = (C + 1) * (n : ℝ) := mul_comm _ _
     have hsplit_rpow : ((ε / 4) * (n : ℝ)) ^ (-p) = (ε / 4) ^ (-p) * (n : ℝ) ^ (-p) := by
@@ -271,13 +277,13 @@ theorem uniform_tendsto_log_simpleMissProb_div_n
         ← Real.rpow_neg (by positivity), ← Real.rpow_neg hn_pos.le]
     have hrpow_n : (n : ℝ) * (n : ℝ) ^ (-p) = (n : ℝ) ^ (1 - p) := by
       rw [sub_eq_add_neg, Real.rpow_add hn_pos, Real.rpow_one]
-    calc (noiseLaw n).real { y | (ε / 4) * (n : ℝ) ≤ |llrFun M y - klDivOne M| }
-        ≤ 3 * eigInvSubOnePowerSum p M * ((ε / 4) * (n : ℝ)) ^ (-p) :=
+    calc (noiseLaw n).real { y | (ε / 4) * (n : ℝ) ≤ |llrFun (M θ n) y - klDivOne (M θ n)| }
+        ≤ 3 * eigInvSubOnePowerSum p (M θ n) * ((ε / 4) * (n : ℝ)) ^ (-p) :=
           noiseLaw_abs_llrFun_sub_klDivOne_le hM hp1 hp2 (by positivity)
       _ ≤ 3 * ((C + 1) * (n : ℝ)) * ((ε / 4) * (n : ℝ)) ^ (-p) := by gcongr
       _ = K_conc * (n : ℝ) ^ (1 - p) := by dsimp [K_conc]; rw [hsplit_rpow, ← hrpow_n]; ring
       _ ≤ (1 - α) / 2 := (hN_conc n hn_conc).le
-  have hlower : -L / 2 - ε < (n : ℝ)⁻¹ * Real.log (simpleMissProb α M) := by
+  have hlower : -L θ / 2 - ε < (n : ℝ)⁻¹ * Real.log (simpleMissProb α (M θ n)) := by
     have hsc := simpleMissProb_ge_strong_converse hα0.le hM hconc_n
     have hlog_sc := Real.log_le_log (by positivity) hsc
     rw [Real.log_mul hc_pos.ne' (Real.exp_pos _).ne', Real.log_exp] at hlog_sc
@@ -285,35 +291,39 @@ theorem uniform_tendsto_log_simpleMissProb_div_n
       have hm := hN_c n hn_c
       rw [Real.dist_eq, sub_zero, abs_lt] at hm
       exact hm.1
-    have hsc_div : (n : ℝ)⁻¹ * (Real.log ((1 - α) / 2) + -(klDivOne M + (ε / 4) * (n : ℝ))) ≤
-        (n : ℝ)⁻¹ * Real.log (simpleMissProb α M) :=
+    have hsc_div : (n : ℝ)⁻¹ * (Real.log ((1 - α) / 2) + -(klDivOne (M θ n) + (ε / 4) * (n : ℝ))) ≤
+        (n : ℝ)⁻¹ * Real.log (simpleMissProb α (M θ n)) :=
       mul_le_mul_of_nonneg_left hlog_sc (inv_nonneg.mpr hn_pos.le)
-    have hsimp : (n : ℝ)⁻¹ * (Real.log ((1 - α) / 2) + -(klDivOne M + (ε / 4) * (n : ℝ))) =
-        (n : ℝ)⁻¹ * Real.log ((1 - α) / 2) - (n : ℝ)⁻¹ * klDivOne M - ε / 4 := by
+    have hsimp : (n : ℝ)⁻¹ * (Real.log ((1 - α) / 2) + -(klDivOne (M θ n) + (ε / 4) * (n : ℝ))) =
+        (n : ℝ)⁻¹ * Real.log ((1 - α) / 2) - (n : ℝ)⁻¹ * klDivOne (M θ n) - ε / 4 := by
       field_simp [hn_pos.ne']; ring
     rw [hsimp] at hsc_div
     linarith
   exact abs_lt.mpr ⟨by linarith, by linarith⟩
 
-/-- Fixed-`α` strong-converse Stein limit (`\eqref{Stein01}` for any fixed `0 < α < 1`)
-for a single sequence `M_n` satisfying Assumptions I and II. -/
+/-- Fixed-`α` strong-converse Stein limit (Eq. (20) at `main.tex:372-378` for any fixed
+`0 < α < 1`) for a single sequence `M_n` satisfying Assumptions I and II. -/
 theorem tendsto_log_simpleMissProb_div_n
     {M : ∀ n, Matrix (Fin n) (Fin n) ℝ} {L : ℝ}
-    (hI : AssumptionI (fun n ↦ {M n}) L) (hII : AssumptionII (fun n ↦ {M n}))
+    (hI : AssumptionI (fun _ : Unit ↦ M) (fun _ ↦ L))
+    (hII : AssumptionII (fun n ↦ {M n}))
     {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) :
     Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ * Real.log (simpleMissProb α (M n))) atTop (𝓝 (-L / 2)) := by
+  have hII' : AssumptionII (fun n ↦ Set.range (fun (_ : Unit) ↦ M n)) := by
+    simpa [Set.range_const] using hII
   rw [Metric.tendsto_atTop]
   intro ε hε
-  obtain ⟨N, hN⟩ := uniform_tendsto_log_simpleMissProb_div_n hI hII hα0 hα1 ε hε
+  obtain ⟨N, hN⟩ := uniform_tendsto_log_simpleMissProb_div_n hI hII' hα0 hα1 ε hε
   refine ⟨N, fun n hn ↦ ?_⟩
   rw [Real.dist_eq]
-  exact hN n hn (M n) rfl
+  exact hN n hn ()
 
-/-- Iterated Stein limit `\eqref{Stein01}`:
+/-- Iterated Stein limit (Eq. (20) at `main.tex:372-378`):
 `lim_{α → 0⁺} lim_{n → ∞} n⁻¹ ln β(α, M_n) = -lim_{n → ∞} n⁻¹ D(I_n || M_n) = -L / 2`. -/
 theorem tendsto_stein_limit
     {M : ∀ n, Matrix (Fin n) (Fin n) ℝ} {L : ℝ}
-    (hI : AssumptionI (fun n ↦ {M n}) L) (hII : AssumptionII (fun n ↦ {M n})) :
+    (hI : AssumptionI (fun _ : Unit ↦ M) (fun _ ↦ L))
+    (hII : AssumptionII (fun n ↦ {M n})) :
     Tendsto (fun n : ℕ ↦ -(n : ℝ)⁻¹ * klDivOne (M n)) atTop (𝓝 (-L / 2)) ∧
     Tendsto (fun α : ℝ ↦ limUnder atTop fun n : ℕ ↦ (n : ℝ)⁻¹ * Real.log (simpleMissProb α (M n)))
       (𝓝[>] 0) (𝓝 (-L / 2)) := by
@@ -325,8 +335,8 @@ theorem tendsto_stein_limit
     intro ε hε
     obtain ⟨N, hN⟩ := hkl_unif (2 * ε) (by linarith)
     refine ⟨N, fun n hn ↦ ?_⟩
-    have hMn := hpos n (M n) rfl
-    have hsum := hN n hn (M n) rfl hMn
+    have hMn := hpos () n
+    have hsum := hN n hn () hMn
     rw [← (by rw [klDivOne_eq_sum_eigenvalues hMn]; ring :
       2 * klDivOne (M n) = ∑ i : Fin n, klScalarDiv (hMn.1.eigenvalues i))] at hsum
     rw [Real.dist_eq]
@@ -338,6 +348,44 @@ theorem tendsto_stein_limit
   refine tendsto_nhds_of_eventually_eq ?_
   filter_upwards [Ioo_mem_nhdsGT (by norm_num : (0 : ℝ) < 1)] with α hα
   exact (tendsto_log_simpleMissProb_div_n hI hII hα.1 hα.2).limUnder_eq
+
+/-- Iterated Stein limit (Eq. (20) at `main.tex:372-378`) for any composite minimax class
+satisfying `MinimaxRateClass α M ℳ` across `α ∈ (0, 1)`. -/
+theorem tendsto_minimaxMissProb_stein_limit
+    {M : ∀ n, Matrix (Fin n) (Fin n) ℝ} {L : ℝ}
+    (hI : AssumptionI (fun _ : Unit ↦ M) (fun _ ↦ L))
+    (hII : AssumptionII (fun n ↦ {M n}))
+    {ℳ : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)}
+    (hMM : ∀ α ∈ Set.Ioo (0 : ℝ) 1, MinimaxRateClass α M ℳ) :
+    Tendsto (fun α : ℝ ↦ limUnder atTop fun n : ℕ ↦ (n : ℝ)⁻¹ * Real.log (minimaxMissProb α (ℳ n)))
+      (𝓝[>] 0) (𝓝 (-L / 2)) := by
+  refine tendsto_nhds_of_eventually_eq ?_
+  filter_upwards [Ioo_mem_nhdsGT (by norm_num : (0 : ℝ) < 1)] with α hα
+  have h := (minimaxRateClass_def α M ℳ).mp (hMM α hα)
+  rcases h with ⟨_, _, d, hsimple, hminimax⟩
+  have hd : d = -L / 2 :=
+    tendsto_nhds_unique hsimple (tendsto_log_simpleMissProb_div_n hI hII hα.1 hα.2)
+  exact (hd ▸ hminimax).limUnder_eq
+
+/-- Iterated Stein limit (Eq. (20) at `main.tex:372-378`) for any LRT family satisfying
+`LRTRateClass α M ℳ (D α)` across `α ∈ (0, 1)`. -/
+theorem tendsto_lrt_missProb_stein_limit
+    {M : ∀ n, Matrix (Fin n) (Fin n) ℝ} {L : ℝ}
+    (hI : AssumptionI (fun _ : Unit ↦ M) (fun _ ↦ L))
+    (hII : AssumptionII (fun n ↦ {M n}))
+    {ℳ : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)}
+    {D : ℝ → ∀ n, Set (EuclideanSpace ℝ (Fin n))}
+    (hLRT : ∀ α ∈ Set.Ioo (0 : ℝ) 1, LRTRateClass α M ℳ (D α)) :
+    Tendsto (fun α : ℝ ↦ limUnder atTop fun n : ℕ ↦
+        (n : ℝ)⁻¹ * Real.log (missProb (D α n) (ℳ n)))
+      (𝓝[>] 0) (𝓝 (-L / 2)) := by
+  refine tendsto_nhds_of_eventually_eq ?_
+  filter_upwards [Ioo_mem_nhdsGT (by norm_num : (0 : ℝ) < 1)] with α hα
+  have h := (lrtRateClass_def α M ℳ (D α)).mp (hLRT α hα)
+  rcases h with ⟨_, _, _, d, hsimple, hlrt⟩
+  have hd : d = -L / 2 :=
+    tendsto_nhds_unique hsimple (tendsto_log_simpleMissProb_div_n hI hII hα.1 hα.2)
+  exact (hd ▸ hlrt).limUnder_eq
 
 /-! ### 5. General and diagonal Chernoff upper bounds for LRT miss probability -/
 

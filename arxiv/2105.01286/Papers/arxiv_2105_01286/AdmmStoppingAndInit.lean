@@ -22,7 +22,7 @@ import Mathlib.Tactic.Positivity
 
 This module formalizes the remaining components of Section 6.2 (``) and the
 clinical prostate IMRT example of Section 6.3 (``, Table 1,
-``) of Fu, Xing, and Boyd (arXiv:2105.01286v1):
+``) of Fu, Xing, and Boyd (arXiv:2105.01286v2):
 
 1. **Primal and dual residuals & stopping criterion** (Equations (15)–(17),
    `` and ``): definitions of $r_{\text{prim}}^k$,

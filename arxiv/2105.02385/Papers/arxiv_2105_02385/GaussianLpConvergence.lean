@@ -18,6 +18,7 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 import Mathlib.Probability.Distributions.Gaussian.Multivariate
+import PaperLib.Probability.StochasticProcess.ProjectiveLimit.Gaussian
 import TauCeti.Probability.Distributions.Gaussian.Moments
 
 /-!
@@ -48,7 +49,7 @@ the weighted dyadic quadratic variation of centered Gaussian processes (`arXiv:2
 ## Source correspondence
 
 * `TriGladysehv_210504.tex` (`arXiv:2105.02385`):
-  * ``, ``:
+  * Proposition 2.3, Eq. (2.5):
     `Papers.arxiv_2105_02385.prop_lp_convergence_unconditional`,
     `Papers.arxiv_2105_02385.prop_lp_convergence`,
     `Papers.arxiv_2105_02385.prop_lp_convergence_of_var_zero_one_pos`,
@@ -56,9 +57,9 @@ the weighted dyadic quadratic variation of centered Gaussian processes (`arXiv:2
 
 ## Formalization Notes
 
-* Case 1 repair (`TriGladysehv_210504.tex`, ``): the source statement claims
-  convergence to a non-constant random variable without a non-degeneracy assumption, which fails
-  for a constant Gaussian process `X(t, ω) = ω` (`prop_lp_counterexample_const_process`).
+* Proposition 2.3 (`TriGladysehv_210504.tex:317-327`): the source statement claims convergence to
+  a non-constant random variable without a non-degeneracy assumption, which fails for a constant
+  Gaussian process `X(t, ω) = ω` (`prop_lp_counterexample_const_process`).
   `prop_lp_convergence_unconditional` isolates convergence without non-degeneracy, while
   `prop_lp_convergence` and `prop_lp_convergence_of_var_zero_one_pos` supply the sharp
   non-degeneracy condition `∃ n₀, ∃ k₀ ∈ Finset.Icc 1 (2 ^ n₀), 0 < incrCov X P n₀ n₀ k₀ k₀`
@@ -1345,6 +1346,117 @@ theorem prop_lp_counterexample_const_process :
   exact (eLpNorm_eq_zero_iff hp0).mp hlim
 
 end MainPropositions
+
+section DyadicLawTransfer
+
+private lemma covariance_ae_eq {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
+    {f₁ f₂ g₁ g₂ : Ω → ℝ} (hf : f₁ =ᵐ[P] f₂) (hg : g₁ =ᵐ[P] g₂) :
+    cov[f₁, g₁; P] = cov[f₂, g₂; P] := by
+  simp only [covariance, integral_congr_ae hf, integral_congr_ae hg]
+  exact integral_congr_ae (hf.mp (hg.mono fun _ hωg hωf ↦ by dsimp; rw [hωf, hωg]))
+
+private lemma isGaussianProcess_precomp {T₁ T₂ Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {P : Measure Ω} {X : T₂ → Ω → ℝ} (hX : IsGaussianProcess X P) (f : T₁ → T₂) :
+    IsGaussianProcess (fun t ↦ X (f t)) P := by
+  have := hX.isProbabilityMeasure
+  refine ⟨fun I ↦ ?_⟩
+  classical
+  let J : Finset T₂ := I.image f
+  let L : (J → ℝ) →L[ℝ] (I → ℝ) :=
+    { toFun x i := x ⟨f i.1, Finset.mem_image_of_mem f i.2⟩
+      map_add' x y := by ext i; rfl
+      map_smul' a x := by ext i; rfl }
+  have hcomp : (fun ω ↦ I.restrict (fun t ↦ X (f t) ω)) =
+      L ∘ (fun ω ↦ J.restrict (fun s ↦ X s ω)) := by ext ω i; rfl
+  rw [hcomp]
+  exact (hX.hasGaussianLaw J).map L
+
+/-- Almost-sure divergence of `weightedQuadraticVar` transfers across any two centered Gaussian
+processes sharing the same covariance kernel `K`, with no sample-path continuity hypothesis on
+`X`. -/
+theorem tendsto_atTop_ae_weightedQuadraticVar_of_cov_eq
+    {Ω₁ Ω₂ : Type*} {mΩ₁ : MeasurableSpace Ω₁} {mΩ₂ : MeasurableSpace Ω₂}
+    {P₁ : Measure Ω₁} {P₂ : Measure Ω₂}
+    {X : ℝ≥0 → Ω₁ → ℝ} {Y : ℝ≥0 → Ω₂ → ℝ} {K : ℝ≥0 → ℝ≥0 → ℝ}
+    (hX_gp : IsGaussianProcess X P₁) (hX_mean : ∀ t, ∫ ω, X t ω ∂P₁ = 0)
+    (hX_cov : ∀ s t, cov[X s, X t; P₁] = K s t)
+    (hY_gp : IsGaussianProcess Y P₂) (hY_mean : ∀ t, ∫ ω, Y t ω ∂P₂ = 0)
+    (hY_cov : ∀ s t, cov[Y s, Y t; P₂] = K s t)
+    {T : ℝ≥0} {α : ℝ}
+    (hY_div : ∀ᵐ ω ∂P₂, Tendsto (fun n : ℕ ↦ weightedQuadraticVar Y T α n ω) atTop atTop) :
+    ∀ᵐ ω ∂P₁, Tendsto (fun n : ℕ ↦ weightedQuadraticVar X T α n ω) atTop atTop := by
+  have := hX_gp.isProbabilityMeasure
+  have := hY_gp.isProbabilityMeasure
+  let idx : ℕ × ℕ → ℝ≥0 := fun p ↦ ((p.2 : ℝ≥0) * T) / (2 : ℝ≥0) ^ p.1
+  let X' : ℕ × ℕ → Ω₁ → ℝ := fun p ↦ (hX_gp.aemeasurable (idx p)).mk (X (idx p))
+  let Y' : ℕ × ℕ → Ω₂ → ℝ := fun p ↦ (hY_gp.aemeasurable (idx p)).mk (Y (idx p))
+  have hX'_meas : ∀ p, Measurable (X' p) := fun p ↦ (hX_gp.aemeasurable (idx p)).measurable_mk
+  have hY'_meas : ∀ p, Measurable (Y' p) := fun p ↦ (hY_gp.aemeasurable (idx p)).measurable_mk
+  have hX'_eq : ∀ p, X' p =ᵐ[P₁] X (idx p) := fun p ↦
+    (hX_gp.aemeasurable (idx p)).ae_eq_mk.symm
+  have hY'_eq : ∀ p, Y' p =ᵐ[P₂] Y (idx p) := fun p ↦
+    (hY_gp.aemeasurable (idx p)).ae_eq_mk.symm
+  have hX'_gp : IsGaussianProcess X' P₁ :=
+    (isGaussianProcess_precomp hX_gp idx).congr fun p ↦ (hX'_eq p).symm
+  have hY'_gp : IsGaussianProcess Y' P₂ :=
+    (isGaussianProcess_precomp hY_gp idx).congr fun p ↦ (hY'_eq p).symm
+  have hX'_mean : ∀ p, ∫ ω, X' p ω ∂P₁ = 0 := fun p ↦ by
+    rw [integral_congr_ae (hX'_eq p), hX_mean (idx p)]
+  have hY'_mean : ∀ p, ∫ ω, Y' p ω ∂P₂ = 0 := fun p ↦ by
+    rw [integral_congr_ae (hY'_eq p), hY_mean (idx p)]
+  have hX'_cov : ∀ p q, cov[X' p, X' q; P₁] = K (idx p) (idx q) := fun p q ↦ by
+    rw [covariance_ae_eq (hX'_eq p) (hX'_eq q), hX_cov (idx p) (idx q)]
+  have hY'_cov : ∀ p q, cov[Y' p, Y' q; P₂] = K (idx p) (idx q) := fun p q ↦ by
+    rw [covariance_ae_eq (hY'_eq p) (hY'_eq q), hY_cov (idx p) (idx q)]
+  obtain ⟨_, hmap1⟩ := map_eq_gaussianProcessLaw_of_isGaussianProcess
+    hX'_meas hX'_gp hX'_mean hX'_cov
+  obtain ⟨_, hmap2⟩ := map_eq_gaussianProcessLaw_of_isGaussianProcess
+    hY'_meas hY'_gp hY'_mean hY'_cov
+  have hmap : P₁.map (fun ω p ↦ X' p ω) = P₂.map (fun ω p ↦ Y' p ω) := hmap1.trans hmap2.symm
+  let S_path : ℕ → (ℕ × ℕ → ℝ) → ℝ := fun n f ↦
+    (2 : ℝ) ^ (α * (n : ℝ)) *
+      ∑ k ∈ Finset.Icc (1 : ℕ) (2 ^ n), (f (n, k) - f (n, k - 1)) ^ 2
+  have hS_meas : ∀ n, Measurable (S_path n) := fun n ↦
+    (Finset.measurable_sum _ fun k _ ↦
+      ((measurable_pi_apply (n, k)).sub (measurable_pi_apply (n, k - 1))).pow_const 2).const_mul _
+  let E : Set (ℕ × ℕ → ℝ) :=
+    ⋂ M : ℕ, ⋃ N : ℕ, ⋂ n : ℕ, ⋂ (_ : N ≤ n), (S_path n) ⁻¹' Ici (M : ℝ)
+  have hE_meas : MeasurableSet E :=
+    MeasurableSet.iInter fun M ↦ MeasurableSet.iUnion fun N ↦ MeasurableSet.iInter fun n ↦
+      MeasurableSet.iInter fun _ ↦ measurableSet_Ici.preimage (hS_meas n)
+  have hE_iff (f : ℕ × ℕ → ℝ) : f ∈ E ↔ Tendsto (fun n ↦ S_path n f) atTop atTop := by
+    simp only [E, mem_iInter, mem_iUnion, mem_preimage, mem_Ici, tendsto_atTop_atTop]
+    constructor
+    · intro h b
+      obtain ⟨M, hM⟩ := exists_nat_ge b
+      obtain ⟨N, hN⟩ := h M
+      exact ⟨N, fun n hn ↦ hM.trans (hN n hn)⟩
+    · intro h M
+      exact h (M : ℝ)
+  have hX_ae_all : ∀ᵐ ω ∂P₁, ∀ p : ℕ × ℕ, X' p ω = X (idx p) ω := ae_all_iff.mpr hX'_eq
+  have hY_ae_all : ∀ᵐ ω ∂P₂, ∀ p : ℕ × ℕ, Y' p ω = Y (idx p) ω := ae_all_iff.mpr hY'_eq
+  have hY_mem : ∀ᵐ ω ∂P₂, (fun p ↦ Y' p ω) ∈ E := by
+    filter_upwards [hY_div, hY_ae_all] with ω hdiv hae
+    rw [hE_iff]
+    refine hdiv.congr fun n ↦ ?_
+    simp only [weightedQuadraticVar_apply, S_path]
+    congr 1
+    refine Finset.sum_congr rfl fun k _ ↦ ?_
+    rw [hae (n, k), hae (n, k - 1)]
+  have hY_compl : P₂ ((fun ω p ↦ Y' p ω) ⁻¹' Eᶜ) = 0 := ae_iff.mp hY_mem
+  have hX_compl : P₁ ((fun ω p ↦ X' p ω) ⁻¹' Eᶜ) = 0 := by
+    rw [← Measure.map_apply (measurable_pi_iff.mpr hX'_meas) hE_meas.compl, hmap,
+      Measure.map_apply (measurable_pi_iff.mpr hY'_meas) hE_meas.compl, hY_compl]
+  have hX_mem : ∀ᵐ ω ∂P₁, (fun p ↦ X' p ω) ∈ E := ae_iff.mpr hX_compl
+  filter_upwards [hX_mem, hX_ae_all] with ω hmem hae
+  rw [hE_iff] at hmem
+  refine hmem.congr fun n ↦ ?_
+  simp only [weightedQuadraticVar_apply, S_path]
+  congr 1
+  refine Finset.sum_congr rfl fun k _ ↦ ?_
+  rw [hae (n, k), hae (n, k - 1)]
+
+end DyadicLawTransfer
 
 end
 

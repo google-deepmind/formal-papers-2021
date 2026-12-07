@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lyuben Lichev, "The giant component after
-   percolation of product graphs", arXiv:2103.07325v2, https://arxiv.org/abs/2103.07325, DOI:
+   percolation of product graphs", arXiv:2103.07325v3, https://arxiv.org/abs/2103.07325, DOI:
    https://doi.org/10.1002/jgt.22758. Original paper copyright (c) 2021 Lyuben Lichev, licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Papers.arxiv_2103_07325.ExplorationDomination
 
 Formalization of the $k$-th order cell predicates, unified two-round cell-growth engine, and
 Lemma 4.6 (`main.tex` lines 405–435) of
-Lyuben Lichev, *The giant component after percolation of product graphs* (`arXiv:2103.07325v2`),
+Lyuben Lichev, *The giant component after percolation of product graphs* (`arXiv:2103.07325v3`),
 proved under standard Lean axioms:
 
 - `HasLargeComponentNeighbors`, `HasPropertyPpk`, `HasPropertyPpkBar`: $k$-th order polynomial

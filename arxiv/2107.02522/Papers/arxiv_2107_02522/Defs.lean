@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yudi Pawitan, "A nonBayesian view of
-   Hempel's paradox of the ravens", arXiv:2107.02522 (v1), https://arxiv.org/abs/2107.02522.
+   Hempel's paradox of the ravens", arXiv:2107.02522 (v3), https://arxiv.org/abs/2107.02522.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -55,7 +55,7 @@ sampling-plan probabilities, and constrained maximum-likelihood predicates.
 
 ## Formalization Notes
 
-- Two prose statements in `main.tex` (`arXiv:2107.02522v1`) regarding
+- Two prose statements in `main.tex` (`arXiv:2107.02522v3`) regarding
   uniqueness/vanishing of the hypergeometric likelihood away from $(0,0,0,1)$ and invariance of
   sampling plan B under known margins are documented with counterexamples and sharp repairs in
   `README.md#formalization-notes`.

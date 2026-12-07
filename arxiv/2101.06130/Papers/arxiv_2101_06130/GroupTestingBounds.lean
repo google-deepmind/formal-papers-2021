@@ -58,7 +58,7 @@ mixed-weight exchangeable test designs under standard Lean axioms.
 
 ## Source correspondence
 
-Corresponds to `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.tex`):
+Corresponds to `arXiv:2101.06130v2` (`Group-testing-revision-submission-second.tex`):
 - Section 2.4 (`\label{sec:typ_ass}`), `\eqref{Q_restrictions}` and lines 808–815 —
   `IsExchangeableSubsetLaw`, `exchangeableSubsetMeasure`, `finsetBernoulli`,
   `collisionProb_uniformOfFinset_subsetsOfCard`.
@@ -73,7 +73,7 @@ Corresponds to `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.t
 
 ## Formalization notes
 
-- In `arXiv:2101.06130v1`, Section 3.1 (lines 1092–1093), following `\eqref{eq:qq}`, the prose
+- In `arXiv:2101.06130v2`, Section 3.1 (lines 1092–1093), following `\eqref{eq:qq}`, the prose
   notes that $q_{\mathcal{X}, n, d, d, d} = 0$ via $K(\mathcal{X}, n, d, d, d) = 0$. While the
   3-sum formula `\eqref{eq:k_ij-2}` evaluates at $l = m = p = d$ to $\binom{n}{s}$
   (`renyiCoeffTrunc_diag`), the off-diagonal summation in Appendix A (`S₂` over $T' \ne T$ with

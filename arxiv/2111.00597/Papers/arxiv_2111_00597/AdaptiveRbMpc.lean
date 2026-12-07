@@ -16,9 +16,9 @@ public import Papers.arxiv_2111_00597.MpcStability
 # Certified RB-MPC Suboptimality Bounds and Adaptive Horizon Selection
 
 Formalizes Section 3 (`3.1`, `3.2`, `3.3`) and the stability-margin threshold analysis of Section
-5.2.1 (line 1658) of Saskia Dietze and Martin A. Grepl, *"Reduced Order Model Predictive Control
-for Parametrized Parabolic Partial Differential Equations"* (`arXiv:2111.00597`, `2021-10-31`,
-compiled source `rb_mpc_arxiv.tex`), under standard Lean axioms:
+5.2.1 (line 1754) of Saskia Dietze and Martin A. Grepl, *"Reduced Order Model Predictive Control
+for Parametrized Parabolic Partial Differential Equations"* (`arXiv:2111.00597v2`, updated
+`2022-10-25`, compiled source `rb_mpc_arxiv.tex`), under standard Lean axioms:
 
 - Unconstrained online-computable RB-MPC suboptimality estimate `rbSuboptimalityDegreeUC` and
   certified Lyapunov decrease (`prop:Alpha_UC`, `eq:omegatilde_uc`).
@@ -27,10 +27,10 @@ compiled source `rb_mpc_arxiv.tex`), under standard Lean axioms:
   certified Lyapunov decrease (`prop:Alpha_C`, `eq:omegatilde_c`).
 - Adaptive prediction-horizon search `adaptiveHorizon`, fallback `adaptiveHorizonOrMax`, and exact
   `while`-loop output `adaptiveWhileLoop` (`alg:Adaptive_RB_MPC`), with minimality and threshold
-  monotonicity in `ω_min` (Section 3.3 L946, Section 5.2.1 L1658).
+  monotonicity in `ω_min` (Section 3.3 L1046, Section 5.2.1 L1754).
 - Horizon monotonicity of `optimalValue` when `σ₂ = 0`, single-step certified decrease, and
   closed-loop fixed-horizon and adaptive-horizon RB-MPC suboptimality and global asymptotic
-  stability along trajectories (Section 3.3 L904).
+  stability along trajectories (Section 3.3 L956).
 -/
 
 public section
@@ -43,7 +43,7 @@ namespace Papers.arxiv_2111_00597
 
 /-! ### 1. Adaptive Prediction-Horizon Search (`alg:Adaptive_RB_MPC`) and Reference Windows -/
 
-/-- Certified minimal stabilizing horizon search (`alg:Adaptive_RB_MPC`, lines 916–937 & L946):
+/-- Certified minimal stabilizing horizon search (`alg:Adaptive_RB_MPC`, lines 1001–1038 & L1046):
 returns the smallest `K ∈ {1, ..., K_max}` with `ω_min < ω_tilde K`, or `none` if none exists. -/
 def adaptiveHorizon (ω_min : ℝ) (K_max : ℕ) (ω_tilde : ℕ → ℝ) : Option ℕ :=
   let S_qual := @Finset.filter ℕ (fun K ↦ ω_min < ω_tilde K) (fun _ ↦ Classical.dec _)
@@ -132,8 +132,8 @@ theorem exists_adaptiveHorizon_eq_some_of_lt {ω_min : ℝ} {K_max K : ℕ} {ω_
   · exact ⟨_, rfl, Finset.min'_le _ K hK_mem⟩
   · exact absurd ⟨K, hK_mem⟩ hne
 
-/-- **Threshold monotonicity of the minimal stabilizing horizon** (Section 3.3 L946, Section 5.2.1
-L1658): increasing the acceptance threshold from `ω_min₁` to `ω_min₂ ≥ ω_min₁` cannot decrease the
+/-- **Threshold monotonicity of the minimal stabilizing horizon** (Section 3.3 L1046, Section 5.2.1
+L1754): increasing the acceptance threshold from `ω_min₁` to `ω_min₂ ≥ ω_min₁` cannot decrease the
 minimal qualifying horizon `K`. -/
 theorem adaptiveHorizon_mono_threshold {ω_min₁ ω_min₂ : ℝ} {K_max K₂ : ℕ} {ω_tilde : ℕ → ℝ}
     (hω : ω_min₁ ≤ ω_min₂) (h₂ : adaptiveHorizon ω_min₂ K_max ω_tilde = some K₂) :
@@ -179,14 +179,14 @@ theorem adaptiveHorizonOrMax_mono_threshold {ω_min₁ ω_min₂ : ℝ} (hω : �
     obtain ⟨K₁, h₁, hle⟩ := adaptiveHorizon_mono_threshold hω h₂
     rw [adaptiveHorizonOrMax_eq_of_some h₁, adaptiveHorizonOrMax_eq_of_some h₂]; exact hle
 
-/-- Fuel-bounded execution of the literal `while` loop in lines 916–937 of `alg:Adaptive_RB_MPC`
+/-- Fuel-bounded execution of the literal `while` loop in lines 1009–1034 of `alg:Adaptive_RB_MPC`
 (`while ω_tilde K ≤ ω_min and K ≤ K_max do K ← K + 1`, starting from the first tested `K = 1`). -/
 def adaptiveWhileAux (ω_min : ℝ) (ω_tilde : ℕ → ℝ) : ℕ → ℕ → ℕ
   | 0, K => K
   | fuel + 1, K =>
     @ite _ (ω_min < ω_tilde K) (Classical.dec _) K (adaptiveWhileAux ω_min ω_tilde fuel (K + 1))
 
-/-- Exact loop output of lines 916–937 of `alg:Adaptive_RB_MPC` (generalized to `ω_min ≥ 0`). -/
+/-- Exact loop output of lines 1009–1034 of `alg:Adaptive_RB_MPC` (generalized to `ω_min ≥ 0`). -/
 def adaptiveWhileLoop (ω_min : ℝ) (K_max : ℕ) (ω_tilde : ℕ → ℝ) : ℕ :=
   adaptiveWhileAux ω_min ω_tilde K_max 1
 
@@ -220,7 +220,7 @@ private lemma adaptiveWhileAux_eq (ω_min : ℝ) (ω_tilde : ℕ → ℝ) :
       rw [adaptiveWhileAux_eq ω_min ω_tilde fuel (K + 1) (by omega) hprev',
         show K + 1 + fuel = K + (fuel + 1) by omega]
 
-/-- The `while` loop in lines 916–937 of `alg:Adaptive_RB_MPC` computes
+/-- The `while` loop in lines 1009–1034 of `alg:Adaptive_RB_MPC` computes
 `adaptiveHorizonOrMax ω_min (K_max + 1) ω_tilde` (returning `K` when `adaptiveHorizon ω_min K_max`
 succeeds at `K ≤ K_max`). -/
 theorem adaptiveWhileLoop_eq (ω_min : ℝ) (K_max : ℕ) (ω_tilde : ℕ → ℝ) :
@@ -291,7 +291,7 @@ theorem reducedOptimalTriple_zero_eq_reducedInitProj (y₀ : Y) (y_d : Fin K →
   have hnorm0 := sq_eq_zero_iff.mp (le_antisymm hsq (sq_nonneg _))
   exact sub_eq_zero.mp (congr_arg Subtype.val (norm_eq_zero.mp hnorm0))
 
-/-- Numerator of `eq:omegatilde_uc` (`prop:Alpha_UC`, L849). -/
+/-- Numerator of `eq:omegatilde_uc` (`prop:Alpha_UC`, eq. (68), L900). -/
 def rbSuboptimalityNumUC (y₀ : Y) (y_d : Fin K → Y) (u_d : Fin K → EuclideanSpace ℝ (Fin m))
     (y_d_next : Fin K → Y) (u_d_next : Fin K → EuclideanSpace ℝ (Fin m)) : ℝ :=
   let t_N := S.reducedOptimalTriple Y_N hm hK Set.univ_nonempty isClosed_univ convex_univ y₀ y_d u_d
@@ -321,7 +321,7 @@ theorem rbSuboptimalityNumUC_def (y₀ : Y) (y_d : Fin K → Y)
           y₁ y_d_next u_d_next -
         S.deltaOptCostUnconstrained hK y₁ y_d_next t_N1.1 t_N1.2.1 t_N1.2.2 := by rfl
 
-/-- Unconstrained RB-MPC certified suboptimality degree `\tilde{\omega}_{N,K}(\mu)` (`L849`). -/
+/-- Unconstrained RB-MPC certified suboptimality degree `\tilde{\omega}_{N,K}(\mu)` (`L900`). -/
 def rbSuboptimalityDegreeUC (y_d0 y₀ : Y) (y_d : Fin K → Y)
     (u_d : Fin K → EuclideanSpace ℝ (Fin m)) (y_d_next : Fin K → Y)
     (u_d_next : Fin K → EuclideanSpace ℝ (Fin m)) : ℝ :=
@@ -365,7 +365,7 @@ theorem runningCost_pos_of_rbSuboptimalityDegreeUC_pos {y_d0 y₀ : Y} {y_d : Fi
   · rw [rbSuboptimalityDegreeUC_def, ← h0, div_zero] at hpos; exact absurd hpos (lt_irrefl 0)
   · exact hlt
 
-/-- **Proposition 3.3 (`prop:Alpha_UC`, L845–880)**. -/
+/-- **Proposition 3.3 (`prop:Alpha_UC`, L897–932)**. -/
 theorem rbSuboptimalityDegreeUC_lyapunov {y_d0 y₀ : Y} {y_d : Fin K → Y}
     {u_d : Fin K → EuclideanSpace ℝ (Fin m)} {y_d_next : Fin K → Y}
     {u_d_next : Fin K → EuclideanSpace ℝ (Fin m)}
@@ -397,7 +397,7 @@ theorem rbSuboptimalityDegreeUC_lyapunov {y_d0 y₀ : Y} {y_d : Fin K → Y}
     mul_le_mul_of_nonneg_right (min_le_left _ _) hl_pos.le
   exact ⟨⟨lt_min hpos zero_lt_one, min_le_right _ _⟩, h_tilde, by linarith⟩
 
-/-- **Lower bound chain `eq:Alpha_C_add_est` (Section 3.2, line 887)**. -/
+/-- **Lower bound chain `eq:Alpha_C_add_est` (Section 3.2, eq. (74), L938)**. -/
 theorem reducedOptimalValue_sub_delta_le_optimalValue (y₀ : Y) (y_d : Fin K → Y)
     (u_d : Fin K → EuclideanSpace ℝ (Fin m)) :
     let t_N_uc := S.reducedOptimalTriple Y_N hm hK Set.univ_nonempty isClosed_univ convex_univ
@@ -413,7 +413,7 @@ theorem reducedOptimalValue_sub_delta_le_optimalValue (y₀ : Y) (y_d : Fin K �
     Set.univ_nonempty isClosed_univ convex_univ (Set.subset_univ U_ad) y₀ y_d u_d
   exact ⟨by dsimp only [t_N_uc] at h0 ⊢; linarith [h0.1], hmono⟩
 
-/-- Numerator of `eq:omegatilde_c` (`prop:Alpha_C`, L894). -/
+/-- Numerator of `eq:omegatilde_c` (`prop:Alpha_C`, eq. (75), L945). -/
 def rbSuboptimalityNumC (y₀ : Y) (y_d : Fin K → Y) (u_d : Fin K → EuclideanSpace ℝ (Fin m))
     (y_d_next : Fin K → Y) (u_d_next : Fin K → EuclideanSpace ℝ (Fin m)) : ℝ :=
   let t_N_uc := S.reducedOptimalTriple Y_N hm hK Set.univ_nonempty isClosed_univ convex_univ
@@ -441,7 +441,7 @@ theorem rbSuboptimalityNumC_def (y₀ : Y) (y_d : Fin K → Y)
         S.reducedOptimalValue Y_N hm hK hne_next hclosed_next hconv_next y₁ y_d_next u_d_next -
         S.deltaOptCostConstrained hK y₁ y_d_next u_d_next t_N1_c.1 t_N1_c.2.1 t_N1_c.2.2 := by rfl
 
-/-- Control-constrained RB-MPC certified suboptimality degree `\tilde{\omega}_{N,K}(\mu)` (`L894`).
+/-- Control-constrained RB-MPC certified suboptimality degree `\tilde{\omega}_{N,K}(\mu)` (`L945`).
 -/
 def rbSuboptimalityDegreeC (y_d0 y₀ : Y) (y_d : Fin K → Y)
     (u_d : Fin K → EuclideanSpace ℝ (Fin m)) (y_d_next : Fin K → Y)
@@ -487,7 +487,7 @@ theorem runningCost_pos_of_rbSuboptimalityDegreeC_pos {y_d0 y₀ : Y} {y_d : Fin
   · rw [rbSuboptimalityDegreeC_def, ← h0, div_zero] at hpos; exact absurd hpos (lt_irrefl 0)
   · exact hlt
 
-/-- **Proposition 3.4 (`prop:Alpha_C`, L890–897)**. -/
+/-- **Proposition 3.4 (`prop:Alpha_C`, L942–949)**. -/
 theorem rbSuboptimalityDegreeC_lyapunov {y_d0 y₀ : Y} {y_d : Fin K → Y}
     {u_d : Fin K → EuclideanSpace ℝ (Fin m)} {y_d_next : Fin K → Y}
     {u_d_next : Fin K → EuclideanSpace ℝ (Fin m)}
@@ -533,7 +533,9 @@ private lemma stateTrajectory_castLE {K₁ K₂ : ℕ} (hK : K₁ ≤ K₂) (y�
       S.stateTrajectory y₀ v (Fin.castLE (Nat.succ_le_succ hK) j) := by
   rcases j with ⟨r, hr⟩
   induction r with
-  | zero => rfl
+  | zero =>
+    change S.stateTrajectory y₀ _ 0 = S.stateTrajectory y₀ v 0
+    rw [S.stateTrajectory_zero, S.stateTrajectory_zero]
   | succ r ihr =>
     have hr₁ : r < K₁ := Nat.lt_of_succ_lt_succ hr
     have ih := ihr (Nat.lt_succ_of_lt hr₁)
@@ -597,7 +599,7 @@ variable (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
 variable (hm : IsCoercive (S.massBilin.bilinearComp Y_N.subtypeL Y_N.subtypeL))
 
 /-- Horizon-candidate unconstrained RB-MPC suboptimality degree at discrete step `i` and state `y`
-(`alg:Adaptive_RB_MPC`, line 936). -/
+(`alg:Adaptive_RB_MPC`, line 1030). -/
 def rbCandidateDegreeUC (y_d : ℕ → Y) (u_d : ℕ → EuclideanSpace ℝ (Fin m)) (i : ℕ) (y : Y)
     (K : ℕ) : ℝ :=
   if hK : 0 < K then
@@ -779,11 +781,12 @@ private lemma reducedOptimalFeedback_congr_horizon
 
 /-- Closed-loop state trajectory under a time-indexed feedback law `κ_tv : ℕ → Y → ℝ^m`. -/
 def timeVaryingClosedLoop (κ_tv : ℕ → Y → EuclideanSpace ℝ (Fin m)) (y₀ : Y) : ℕ → Y :=
-  Dynamics.stateRollout (fun i y _ ↦ S.stateStep y (κ_tv i y)) y₀ (fun _ ↦ 0)
+  PaperLib.Dynamics.stateRollout (fun i y _ ↦ S.stateStep y (κ_tv i y)) y₀ (fun _ ↦ 0)
 
 theorem timeVaryingClosedLoop_def (κ_tv : ℕ → Y → EuclideanSpace ℝ (Fin m)) (y₀ : Y) :
     S.timeVaryingClosedLoop κ_tv y₀ =
-      Dynamics.stateRollout (fun i y _ ↦ S.stateStep y (κ_tv i y)) y₀ (fun _ ↦ 0) := by rfl
+      PaperLib.Dynamics.stateRollout (fun i y _ ↦ S.stateStep y (κ_tv i y)) y₀
+        (fun _ ↦ 0) := by rfl
 
 @[simp, grind =]
 theorem timeVaryingClosedLoop_zero (κ_tv : ℕ → Y → EuclideanSpace ℝ (Fin m)) (y₀ : Y) :
@@ -800,10 +803,10 @@ theorem timeVaryingClosedLoop_eq_infiniteStateTrajectory
     S.timeVaryingClosedLoop κ_tv y₀ =
       S.infiniteStateTrajectory y₀ (fun i ↦ κ_tv i (S.timeVaryingClosedLoop κ_tv y₀ i)) := by
   funext i; induction i with
-  | zero => rfl
+  | zero => rw [timeVaryingClosedLoop_zero, infiniteStateTrajectory_zero]
   | succ i ih => rw [timeVaryingClosedLoop_succ, infiniteStateTrajectory_succ, ih]
 
-/-- **Closed-Loop Trajectory Suboptimality and GAS of `alg:Adaptive_RB_MPC` (Constrained, L904)**:
+/-- **Closed-Loop Trajectory Suboptimality and GAS of `alg:Adaptive_RB_MPC` (Constrained, L956)**:
 if along the adaptive RB-MPC closed-loop trajectory `y`, at each step `i` `adaptiveHorizon`
 succeeds at `K_sel i` for threshold `ω_min > 0` with compatible value transition
 `J*_{K_{i+1}}(y_{i+1}) ≤ J*_{K_i}(y_{i+1})` (automatic when `K_sel` is constant, or when `S.σ₂ = 0`
@@ -987,7 +990,184 @@ theorem adaptiveRbMpcUC_trajectory_stability
   rw [hV0] at hsub
   exact ⟨hω, hsub, hgas⟩
 
-/-- Reduced basis `n`-step MPC feedback law (`κ_N : Y → Fin n → ℝ^m`, Section 5.2.1 L1599,
+/-- **Constant-horizon specialization of `adaptiveRbMpcC_trajectory_stability`**: when every
+adaptive step selects the same horizon `K`, `hcompat` holds trivially and is omitted. -/
+theorem adaptiveRbMpcC_trajectory_stability_constHorizon
+    {U_step : Set (EuclideanSpace ℝ (Fin m))}
+    {U_ad : ℕ → ∀ K : ℕ, 0 < K → Set (Fin K → EuclideanSpace ℝ (Fin m))}
+    (hne : ∀ i K hK, (U_ad i K hK).Nonempty)
+    (hclosed : ∀ i K hK, IsClosed (U_ad i K hK))
+    (hconv : ∀ i K hK, Convex ℝ (U_ad i K hK))
+    (hU_step : ∀ i K hK, ∀ v ∈ U_ad i K hK, v ⟨0, hK⟩ ∈ U_step)
+    {ω_min : ℝ} (hω_pos : 0 < ω_min) {K_max K : ℕ} (hK_max : 0 < K_max) (hK : 0 < K)
+    {y_d : ℕ → Y} {u_d : ℕ → EuclideanSpace ℝ (Fin m)} {y₀ : Y}
+    (hsel : ∀ i,
+      let y_i := S.timeVaryingClosedLoop
+        (S.adaptiveRbMpcFeedbackC Y_N hm hne hclosed hconv ω_min hK_max y_d u_d) y₀ i
+      adaptiveHorizon ω_min K_max
+        (S.rbCandidateDegreeC Y_N hm hne hclosed hconv y_d u_d i y_i) = some K)
+    {ρ₁ ρ₂ ρ₃ : ℝ → ℝ}
+    (hρ₁ : ODE.IsClassKInf ρ₁) (hρ₂ : ODE.IsClassKInf ρ₂) (hρ₃ : ODE.IsClassKInf ρ₃)
+    (hV_upper : S.optimalValue hK (hne 0 K hK) (hclosed 0 K hK) (hconv 0 K hK) y₀
+        (windowState y_d 0 K) (windowControl u_d 0 K) ≤ ρ₁ ‖y₀ - y_d 0‖)
+    (hV_lower : ∀ i,
+      let y_i := S.timeVaryingClosedLoop
+        (S.adaptiveRbMpcFeedbackC Y_N hm hne hclosed hconv ω_min hK_max y_d u_d) y₀ i
+      ρ₂ ‖y_i - y_d i‖ ≤
+        S.optimalValue hK (hne i K hK) (hclosed i K hK) (hconv i K hK) y_i
+          (windowState y_d i K) (windowControl u_d i K))
+    (hl_lower : ∀ i y, ∀ u ∈ U_step, ρ₃ ‖y - y_d i‖ ≤ S.runningCost (y_d i) (u_d i) y u) :
+    (let κ_tv := S.adaptiveRbMpcFeedbackC Y_N hm hne hclosed hconv ω_min hK_max y_d u_d
+    let y := S.timeVaryingClosedLoop κ_tv y₀
+    let u := fun i ↦ κ_tv i (y i)
+    let ω := min ω_min 1
+    let V₀ := S.optimalValue hK (hne 0 K hK) (hclosed 0 K hK) (hconv 0 K hK) y₀
+      (windowState y_d 0 K) (windowControl u_d 0 K)
+    ω ∈ Set.Ioc (0 : ℝ) 1 ∧
+      (ENNReal.ofReal ω * S.infiniteOptimalValue U_step y_d u_d y₀ ≤
+          ENNReal.ofReal ω * S.infiniteCost y_d u_d y u ∧
+        ENNReal.ofReal ω * S.infiniteCost y_d u_d y u ≤ ENNReal.ofReal V₀) ∧
+      (∀ k : ℕ, ‖y k - y_d k‖ ≤ Dynamics.invClassKInf ρ₂ hρ₂ (ρ₁ ‖y₀ - y_d 0‖)) ∧
+      Filter.Tendsto (fun k ↦ ‖y k - y_d k‖) Filter.atTop (nhds 0)) :=
+  S.adaptiveRbMpcC_trajectory_stability Y_N hm hne hclosed hconv hU_step hω_pos hK_max
+    (K_sel := fun _ ↦ K) (fun _ ↦ hK) hsel (fun _ ↦ le_rfl)
+    hρ₁ hρ₂ hρ₃ hV_upper hV_lower hl_lower
+
+/-- **Constant-horizon specialization of `adaptiveRbMpcUC_trajectory_stability`**: when every
+adaptive step selects the same horizon `K`, `hcompat` holds trivially and is omitted. -/
+theorem adaptiveRbMpcUC_trajectory_stability_constHorizon
+    {ω_min : ℝ} (hω_pos : 0 < ω_min) {K_max K : ℕ} (hK_max : 0 < K_max) (hK : 0 < K)
+    {y_d : ℕ → Y} {u_d : ℕ → EuclideanSpace ℝ (Fin m)} {y₀ : Y}
+    (hsel : ∀ i,
+      let y_i := S.timeVaryingClosedLoop
+        (S.adaptiveRbMpcFeedbackUC Y_N hm ω_min hK_max y_d u_d) y₀ i
+      adaptiveHorizon ω_min K_max
+        (S.rbCandidateDegreeUC Y_N hm y_d u_d i y_i) = some K)
+    {ρ₁ ρ₂ ρ₃ : ℝ → ℝ}
+    (hρ₁ : ODE.IsClassKInf ρ₁) (hρ₂ : ODE.IsClassKInf ρ₂) (hρ₃ : ODE.IsClassKInf ρ₃)
+    (hV_upper : S.optimalValue hK Set.univ_nonempty isClosed_univ convex_univ y₀
+        (windowState y_d 0 K) (windowControl u_d 0 K) ≤ ρ₁ ‖y₀ - y_d 0‖)
+    (hV_lower : ∀ i,
+      let y_i := S.timeVaryingClosedLoop
+        (S.adaptiveRbMpcFeedbackUC Y_N hm ω_min hK_max y_d u_d) y₀ i
+      ρ₂ ‖y_i - y_d i‖ ≤ S.optimalValue hK Set.univ_nonempty isClosed_univ convex_univ y_i
+        (windowState y_d i K) (windowControl u_d i K))
+    (hl_lower : ∀ i y u, ρ₃ ‖y - y_d i‖ ≤ S.runningCost (y_d i) (u_d i) y u) :
+    (let κ_tv := S.adaptiveRbMpcFeedbackUC Y_N hm ω_min hK_max y_d u_d
+    let y := S.timeVaryingClosedLoop κ_tv y₀
+    let u := fun i ↦ κ_tv i (y i)
+    let ω := min ω_min 1
+    let V₀ := S.optimalValue hK Set.univ_nonempty isClosed_univ convex_univ y₀
+      (windowState y_d 0 K) (windowControl u_d 0 K)
+    ω ∈ Set.Ioc (0 : ℝ) 1 ∧
+      (ENNReal.ofReal ω * S.infiniteOptimalValue Set.univ y_d u_d y₀ ≤
+          ENNReal.ofReal ω * S.infiniteCost y_d u_d y u ∧
+        ENNReal.ofReal ω * S.infiniteCost y_d u_d y u ≤ ENNReal.ofReal V₀) ∧
+      (∀ k : ℕ, ‖y k - y_d k‖ ≤ Dynamics.invClassKInf ρ₂ hρ₂ (ρ₁ ‖y₀ - y_d 0‖)) ∧
+      Filter.Tendsto (fun k ↦ ‖y k - y_d k‖) Filter.atTop (nhds 0)) :=
+  S.adaptiveRbMpcUC_trajectory_stability Y_N hm hω_pos hK_max
+    (K_sel := fun _ ↦ K) (fun _ ↦ hK) hsel (fun _ ↦ le_rfl)
+    hρ₁ hρ₂ hρ₃ hV_upper hV_lower hl_lower
+
+/-- **Non-increasing-horizon specialization of `adaptiveRbMpcC_trajectory_stability` (`σ₂ = 0`)**:
+when `S.σ₂ = 0`, `K_sel (i + 1) ≤ K_sel i`, and the constraint sets are restriction-compatible,
+`optimalValue_mono_horizon_of_sigma2_zero` discharges `hcompat` automatically. -/
+theorem adaptiveRbMpcC_trajectory_stability_nonincreasing_of_sigma2_zero
+    (hσ₂ : S.σ₂ = 0) {U_step : Set (EuclideanSpace ℝ (Fin m))}
+    {U_ad : ℕ → ∀ K : ℕ, 0 < K → Set (Fin K → EuclideanSpace ℝ (Fin m))}
+    (hne : ∀ i K hK, (U_ad i K hK).Nonempty)
+    (hclosed : ∀ i K hK, IsClosed (U_ad i K hK))
+    (hconv : ∀ i K hK, Convex ℝ (U_ad i K hK))
+    (hU_step : ∀ i K hK, ∀ v ∈ U_ad i K hK, v ⟨0, hK⟩ ∈ U_step)
+    {ω_min : ℝ} (hω_pos : 0 < ω_min) {K_max : ℕ} (hK_max : 0 < K_max)
+    {y_d : ℕ → Y} {u_d : ℕ → EuclideanSpace ℝ (Fin m)} {y₀ : Y}
+    {K_sel : ℕ → ℕ} (hK_pos : ∀ i, 0 < K_sel i) (hdec : ∀ i, K_sel (i + 1) ≤ K_sel i)
+    (hres : ∀ i, ∀ v ∈ U_ad (i + 1) (K_sel i) (hK_pos i),
+      (fun k : Fin (K_sel (i + 1)) ↦ v (Fin.castLE (hdec i) k)) ∈
+        U_ad (i + 1) (K_sel (i + 1)) (hK_pos (i + 1)))
+    (hsel : ∀ i,
+      let y_i := S.timeVaryingClosedLoop
+        (S.adaptiveRbMpcFeedbackC Y_N hm hne hclosed hconv ω_min hK_max y_d u_d) y₀ i
+      adaptiveHorizon ω_min K_max
+        (S.rbCandidateDegreeC Y_N hm hne hclosed hconv y_d u_d i y_i) = some (K_sel i))
+    {ρ₁ ρ₂ ρ₃ : ℝ → ℝ}
+    (hρ₁ : ODE.IsClassKInf ρ₁) (hρ₂ : ODE.IsClassKInf ρ₂) (hρ₃ : ODE.IsClassKInf ρ₃)
+    (hV_upper : S.optimalValue (hK_pos 0) (hne 0 (K_sel 0) (hK_pos 0))
+        (hclosed 0 (K_sel 0) (hK_pos 0)) (hconv 0 (K_sel 0) (hK_pos 0)) y₀
+        (windowState y_d 0 (K_sel 0)) (windowControl u_d 0 (K_sel 0)) ≤ ρ₁ ‖y₀ - y_d 0‖)
+    (hV_lower : ∀ i,
+      let y_i := S.timeVaryingClosedLoop
+        (S.adaptiveRbMpcFeedbackC Y_N hm hne hclosed hconv ω_min hK_max y_d u_d) y₀ i
+      ρ₂ ‖y_i - y_d i‖ ≤
+        S.optimalValue (hK_pos i) (hne i (K_sel i) (hK_pos i))
+          (hclosed i (K_sel i) (hK_pos i)) (hconv i (K_sel i) (hK_pos i)) y_i
+          (windowState y_d i (K_sel i)) (windowControl u_d i (K_sel i)))
+    (hl_lower : ∀ i y, ∀ u ∈ U_step, ρ₃ ‖y - y_d i‖ ≤ S.runningCost (y_d i) (u_d i) y u) :
+    (let κ_tv := S.adaptiveRbMpcFeedbackC Y_N hm hne hclosed hconv ω_min hK_max y_d u_d
+    let y := S.timeVaryingClosedLoop κ_tv y₀
+    let u := fun i ↦ κ_tv i (y i)
+    let ω := min ω_min 1
+    let V₀ := S.optimalValue (hK_pos 0) (hne 0 (K_sel 0) (hK_pos 0))
+      (hclosed 0 (K_sel 0) (hK_pos 0)) (hconv 0 (K_sel 0) (hK_pos 0)) y₀
+      (windowState y_d 0 (K_sel 0)) (windowControl u_d 0 (K_sel 0))
+    ω ∈ Set.Ioc (0 : ℝ) 1 ∧
+      (ENNReal.ofReal ω * S.infiniteOptimalValue U_step y_d u_d y₀ ≤
+          ENNReal.ofReal ω * S.infiniteCost y_d u_d y u ∧
+        ENNReal.ofReal ω * S.infiniteCost y_d u_d y u ≤ ENNReal.ofReal V₀) ∧
+      (∀ k : ℕ, ‖y k - y_d k‖ ≤ Dynamics.invClassKInf ρ₂ hρ₂ (ρ₁ ‖y₀ - y_d 0‖)) ∧
+      Filter.Tendsto (fun k ↦ ‖y k - y_d k‖) Filter.atTop (nhds 0)) :=
+  S.adaptiveRbMpcC_trajectory_stability Y_N hm hne hclosed hconv hU_step hω_pos hK_max
+    hK_pos hsel (fun i ↦ S.optimalValue_mono_horizon_of_sigma2_zero hσ₂ (hK_pos (i + 1)) (hdec i)
+      (hne (i + 1) (K_sel (i + 1)) (hK_pos (i + 1)))
+      (hclosed (i + 1) (K_sel (i + 1)) (hK_pos (i + 1)))
+      (hconv (i + 1) (K_sel (i + 1)) (hK_pos (i + 1)))
+      (hne (i + 1) (K_sel i) (hK_pos i)) (hclosed (i + 1) (K_sel i) (hK_pos i))
+      (hconv (i + 1) (K_sel i) (hK_pos i)) (hres i) _
+      (windowState y_d (i + 1) (K_sel i)) (windowControl u_d (i + 1) (K_sel i)))
+    hρ₁ hρ₂ hρ₃ hV_upper hV_lower hl_lower
+
+/-- **Non-increasing-horizon specialization of `adaptiveRbMpcUC_trajectory_stability` (`σ₂ = 0`)**:
+when `S.σ₂ = 0` and `K_sel (i + 1) ≤ K_sel i`, `optimalValue_mono_horizon_of_sigma2_zero`
+discharges `hcompat` automatically. -/
+theorem adaptiveRbMpcUC_trajectory_stability_nonincreasing_of_sigma2_zero
+    (hσ₂ : S.σ₂ = 0) {ω_min : ℝ} (hω_pos : 0 < ω_min) {K_max : ℕ} (hK_max : 0 < K_max)
+    {y_d : ℕ → Y} {u_d : ℕ → EuclideanSpace ℝ (Fin m)} {y₀ : Y}
+    {K_sel : ℕ → ℕ} (hK_pos : ∀ i, 0 < K_sel i) (hdec : ∀ i, K_sel (i + 1) ≤ K_sel i)
+    (hsel : ∀ i,
+      let y_i := S.timeVaryingClosedLoop
+        (S.adaptiveRbMpcFeedbackUC Y_N hm ω_min hK_max y_d u_d) y₀ i
+      adaptiveHorizon ω_min K_max
+        (S.rbCandidateDegreeUC Y_N hm y_d u_d i y_i) = some (K_sel i))
+    {ρ₁ ρ₂ ρ₃ : ℝ → ℝ}
+    (hρ₁ : ODE.IsClassKInf ρ₁) (hρ₂ : ODE.IsClassKInf ρ₂) (hρ₃ : ODE.IsClassKInf ρ₃)
+    (hV_upper : S.optimalValue (hK_pos 0) Set.univ_nonempty isClosed_univ convex_univ y₀
+        (windowState y_d 0 (K_sel 0)) (windowControl u_d 0 (K_sel 0)) ≤ ρ₁ ‖y₀ - y_d 0‖)
+    (hV_lower : ∀ i,
+      let y_i := S.timeVaryingClosedLoop
+        (S.adaptiveRbMpcFeedbackUC Y_N hm ω_min hK_max y_d u_d) y₀ i
+      ρ₂ ‖y_i - y_d i‖ ≤ S.optimalValue (hK_pos i) Set.univ_nonempty isClosed_univ convex_univ y_i
+        (windowState y_d i (K_sel i)) (windowControl u_d i (K_sel i)))
+    (hl_lower : ∀ i y u, ρ₃ ‖y - y_d i‖ ≤ S.runningCost (y_d i) (u_d i) y u) :
+    (let κ_tv := S.adaptiveRbMpcFeedbackUC Y_N hm ω_min hK_max y_d u_d
+    let y := S.timeVaryingClosedLoop κ_tv y₀
+    let u := fun i ↦ κ_tv i (y i)
+    let ω := min ω_min 1
+    let V₀ := S.optimalValue (hK_pos 0) Set.univ_nonempty isClosed_univ convex_univ y₀
+      (windowState y_d 0 (K_sel 0)) (windowControl u_d 0 (K_sel 0))
+    ω ∈ Set.Ioc (0 : ℝ) 1 ∧
+      (ENNReal.ofReal ω * S.infiniteOptimalValue Set.univ y_d u_d y₀ ≤
+          ENNReal.ofReal ω * S.infiniteCost y_d u_d y u ∧
+        ENNReal.ofReal ω * S.infiniteCost y_d u_d y u ≤ ENNReal.ofReal V₀) ∧
+      (∀ k : ℕ, ‖y k - y_d k‖ ≤ Dynamics.invClassKInf ρ₂ hρ₂ (ρ₁ ‖y₀ - y_d 0‖)) ∧
+      Filter.Tendsto (fun k ↦ ‖y k - y_d k‖) Filter.atTop (nhds 0)) :=
+  S.adaptiveRbMpcUC_trajectory_stability Y_N hm hω_pos hK_max
+    hK_pos hsel (fun i ↦ S.optimalValue_mono_horizon_of_sigma2_zero hσ₂ (hK_pos (i + 1)) (hdec i)
+      Set.univ_nonempty isClosed_univ convex_univ Set.univ_nonempty isClosed_univ convex_univ
+      (fun _ _ ↦ Set.mem_univ _) _
+      (windowState y_d (i + 1) (K_sel i)) (windowControl u_d (i + 1) (K_sel i)))
+    hρ₁ hρ₂ hρ₃ hV_upper hV_lower hl_lower
+
+/-- Reduced basis `n`-step MPC feedback law (`κ_N : Y → Fin n → ℝ^m`, Section 5.2.1 L1758,
 applying the first `n ≤ K` controls of `(y_N*, p_N*, u_N*)`). -/
 def nStepReducedFeedback {n K : ℕ} (hnK : n ≤ K) (hK : 0 < K)
     {U_ad : Set (Fin K → EuclideanSpace ℝ (Fin m))}
@@ -1017,7 +1197,7 @@ theorem nStepReducedFeedback_one_zero {K : ℕ} (h1K : 1 ≤ K) (hK : 0 < K)
 end AdaptiveAlg
 
 /-- **Multi-step Relaxed Dynamic Programming Global Asymptotic Stability** (`eq:Multistep_Lyapunov`,
-L490–497): under the `n`-step Lyapunov inequality, macro-step deviations `‖y(q n τ) - y_d(q n)‖`
+L538–546): under the `n`-step Lyapunov inequality, macro-step deviations `‖y(q n τ) - y_d(q n)‖`
 are uniformly bounded by `invClassKInf ρ₂ (ρ₁ ‖y₀ - y_d 0‖)` and the fine-step trajectory
 `‖y(k) - y_d(k)‖` converges to `0` as `k → ∞`. -/
 theorem nStepRelaxedDpp_globalAsymptoticStability {n : ℕ} (hn : 0 < n)

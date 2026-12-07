@@ -1,10 +1,12 @@
-# Graph Optimization Perspective for Low-Depth Trotter-Suzuki Decomposition (`arXiv:2103.08602v1`)
+# Graph Optimization Perspective for Low-Depth Trotter-Suzuki Decomposition (`arXiv:2103.08602v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the mathematical definitions, propositions, graph-theoretic reductions,
 symplectic and Hilbert-space Clifford circuit theory, ultra-greedy scheduling analysis, retracing
 construction, and four-qubit synthesis circuit of Albert T. Schmitz, Nicolas P. D. Sawaya,
 Sonika Johri, and A.Y. Matsuura, *"Graph Optimization Perspective for Low-Depth Trotter-Suzuki
-Decomposition"* (`arXiv:2103.08602v1`). All declarations live in
+Decomposition"* (`arXiv:2103.08602v2`). All declarations live in
 `namespace Papers.arxiv_2103_08602` and are proved under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`) with no external megatheorems and no conditional conjecture
 hypotheses.
@@ -15,7 +17,7 @@ hypotheses.
 - **Author(s)**: Albert T. Schmitz, Nicolas P. D. Sawaya, Sonika Johri, A.Y. Matsuura
 - **Copyright**: Copyright © 2021 Albert T. Schmitz, Nicolas P. D. Sawaya, Sonika Johri,
   A.Y. Matsuura (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.08602 (`arXiv:2103.08602v1`); arXiv quant-ph (2021).
+- **Source**: https://arxiv.org/abs/2103.08602 (`arXiv:2103.08602v2`); arXiv quant-ph (2021).
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
   (https://creativecommons.org/licenses/by/4.0/, legal code:
   https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -29,7 +31,7 @@ hypotheses.
 ## Scope & Mathematical Summary
 
 Every mathematical definition, proposition, algebraic identity, graph-optimization reduction,
-circuit-synthesis theorem, and worked example in Sections 1–5 of `arXiv:2103.08602v1` is
+circuit-synthesis theorem, and worked example in Sections 1–5 of `arXiv:2103.08602v2` is
 formalized under standard Lean axioms:
 
 1. **Multi-Qubit Pauli Space, Symplectic Form, Pauli Frames, and Clifford Factor Group
@@ -138,7 +140,7 @@ proofs and are outside the scope of theorem formalization.
 ## Formalization Notes
 
 1. **Boundary condition $p \ne 0$ in Proposition 1, item 4 (`circsynth_paper.tex`, lines 375 and
-   380, `arXiv:2103.08602v1`):** Proposition 1 quantifies over all $p \in \mathcal{P}_N$, including
+   380, `arXiv:2103.08602v2`):** Proposition 1 quantifies over all $p \in \mathcal{P}_N$, including
    the identity operator $p = I$ ($0 \in \mathcal{P}_N$) explicitly referenced in item 1
    ($\mathrm{Supp}(p, B) = 0 \iff p = I$). Since every Pauli frame $B = \{(s_i, \tilde s_i)\}$
    satisfies $\lambda(s_i, \tilde s_i) = 1$, no frame contains $0$, so no walk in $[\mathrm{PFG}_N]$
@@ -146,7 +148,7 @@ proofs and are outside the scope of theorem formalization.
    Formalized in `CoarseDistance.lean` via the counterexamples `not_eefContainsPauli_zero` and
    `not_exists_walk_coarsePFG_zero_two` (plus `relSupport_zero_originFrame_two_sub_one`) together
    with the exact repaired distance theorem `dist_coarsePFG_isMin_relSupport_sub_one` under $p \ne 0$.
-2. **Inline $Z_2$ expansion in `exFrame1` (`circsynth_paper.tex`, line 137, `arXiv:2103.08602v1`):**
+2. **Inline $Z_2$ expansion in `exFrame1` (`circsynth_paper.tex`, line 137, `arXiv:2103.08602v2`):**
    After the first parallel CNOT layer of Figure 1, the frame is `exFrame1 = (Z_0, Z_0 Z_1, Z_2 Z_3, Z_3)`.
    The inline prose writes $Z_1 Z_2 = Z_0 \times Z_0 Z_1 \times Z_2$ and
    $Z_0 Z_3 = Z_0 \times Z_2 \times Z_2 Z_3$ using $Z_2$, whereas $Z_2 \notin \mathrm{exFrame1}$
@@ -156,7 +158,7 @@ proofs and are outside the scope of theorem formalization.
    relative support `2` in `relSupport_exZ03_exFrame1`), matching the paper's subsequent statement
    that one additional CNOT suffices to compute $Z_0 Z_3$.
 3. **Conjugation order in the forward-backward gate equivalence (`circsynth_paper.tex`, line 271,
-   `arXiv:2103.08602v1`):** Under the frame-to-Clifford convention $B = V_B^\dagger B_0 V_B$
+   `arXiv:2103.08602v2`):** Under the frame-to-Clifford convention $B = V_B^\dagger B_0 V_B$
    (Eq. 12) and the backward/forward definitions $B \mapsto V_B^\dagger V_g^\dagger B_0 V_g V_B$
    and $B \mapsto V_g B V_g^\dagger$ (Eq. 14), the inline identity on line 271 writes
    $V_g^{\text{backward}} = (V_B V_g V_B^\dagger)^{\text{forward}}$. Substituting
@@ -171,7 +173,7 @@ proofs and are outside the scope of theorem formalization.
    Hilbert-space unitary level (`CliffordCircuits.lean:not_backward_conj_eq_literal_forward_unitary`,
    even up to any scalar multiple).
 4. **Boundary condition $\theta \ne 0$ in Eq. (18) (`circsynth_paper.tex`, line 319,
-   `arXiv:2103.08602v1`):** Eq. (18) states that for $\theta \in (-\pi, \pi]$,
+   `arXiv:2103.08602v2`):** Eq. (18) states that for $\theta \in (-\pi, \pi]$,
    $V^\dagger e^{-i\frac{\theta}{2} Z_j} V = e^{-i\frac{\theta}{2} P_p}$ holds if and only if
    $V^\dagger Z_j V = P_p$. While the backward implication ($\Leftarrow$) holds unconditionally
    for every $\theta \in \mathbb{R}$ (`PauliRotations.lean:conj_pauliRotationCLM`), at

@@ -18,11 +18,11 @@ public import Mathlib.Basic.NNReal.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
 
 /-!
-# Section 4 and Stationary Distribution Counterexamples (`arXiv:2109.02761v1`)
+# Section 4 and Stationary Distribution Counterexamples (`arXiv:2109.02761v2`)
 
 This module formalizes compiling counterexamples and structural obstructions on genuine
 particle configurations in `EuclideanSpace ℝ (Fin d)` clarifying five technical points in
-`arXiv:2109.02761v1`:
+`arXiv:2109.02761v2`:
 
 1. **Stationary distribution formula (Section 1.1, eq. (2.11)/(2.12))**: the unadjusted formula
    `paperStatDist ε X i = s_ε^i / ∑ j, s_ε^j` fails detailed balance whenever empirical degrees

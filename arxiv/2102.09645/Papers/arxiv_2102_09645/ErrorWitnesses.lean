@@ -7,7 +7,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Benjamin Dubois-Taine, Sharan Vaswani, Reza
    Babanezhad, Mark Schmidt, Simon Lacoste-Julien, "SVRG Meets AdaGrad: Painless Variance
-   Reduction", arXiv:2102.09645 (v1), https://arxiv.org/abs/2102.09645. Original paper copyright
+   Reduction", arXiv:2102.09645 (v2), https://arxiv.org/abs/2102.09645. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -15,15 +15,16 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2102_09645.Defs
 public import Papers.arxiv_2102_09645.Counterexample
+
+import Papers.arxiv_2102_09645.Defs
 
 /-!
 # Concrete Counterexamples for Compiled-Source Discrepancies
 
 Explicit genuine-carrier counterexamples checking every standing assumption and strict conclusion
 failure for the six mathematical discrepancies in *SVRG Meets AdaGrad: Painless Variance
-Reduction* (`arXiv:2102.09645v1`):
+Reduction* (`arXiv:2102.09645v2`):
 
 1. `Papers.arxiv_2102_09645.erratum_kovalev_without_component_convexity`: failure of Kovalev
    et al.'s SVRG variance bound when `f` is convex and each `f_i` is `L_max`-smooth but `f_0` is

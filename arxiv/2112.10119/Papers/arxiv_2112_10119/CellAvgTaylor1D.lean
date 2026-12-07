@@ -27,8 +27,8 @@ import Papers.arxiv_2112_10119.CellAvgPoint1D
 
 Formalizes the univariate Taylor-expansion remainder identities of Section 2.1 of
 Amat–Levin–Ruiz-Alvarez–Yáñez (`arXiv:2112.10119`): cell-average Taylor expansions
-(`\eqref{eqd1}`) and truncated central-difference error bounds and `O(h^{2m+2})` asymptotics
-(`\eqref{eqd6}`, `\eqref{eqd7}`), all under standard Lean axioms.
+(Eq. (5)) and truncated central-difference error bounds and `O(h^{2m+2})` asymptotics
+(Eq. (12), Eq. (13)), all under standard Lean axioms.
 
 ## Main declarations
 
@@ -186,7 +186,7 @@ private lemma cellAverage_sub_pow (a h : ℝ) (hh : 0 < h) (k : ℕ) :
   · rw [ite_eq_right_iff.mpr (fun ⟨u, hu⟩ ↦ by omega), Even.neg_pow ⟨t + 1, by omega⟩,
       sub_self, zero_div, mul_zero]
 
-/-- Cell-average Taylor expansion with integral mean-value remainder (`\eqref{eqd1}`). -/
+/-- Cell-average Taylor expansion with integral mean-value remainder (Eq. (5)). -/
 theorem cellAverage_taylor {f : ℝ → ℝ} {Ω : Set ℝ} {m : ℕ} {a h : ℝ}
     (hh : 0 < h) (hsub : Set.Icc (a - h / 2) (a + h / 2) ⊆ Ω)
     (hΩ : UniqueDiffOn ℝ Ω) (hf : ContDiffOn ℝ (2 * m + 2) f Ω) :
@@ -572,7 +572,7 @@ private lemma centralEvenDiff_taylor_sum_eq_truncated (f : ℝ → ℝ) (Ω : Se
         omega
 
 /-- Remainder bound between `Δ^{2r} \bar{f}(a)` and `truncatedCellDiff f Ω h m r a`
-(`\eqref{eqd6}`). -/
+(Eq. (12)). -/
 theorem centralEvenDiff_cellAverage_taylor_bound {f : ℝ → ℝ} {Ω : Set ℝ} {m r : ℕ}
     (hr : 1 ≤ r) {a h C : ℝ} (hh : 0 < h) (hC0 : 0 ≤ C)
     (hsub : Set.Icc (a - ((r : ℝ) + 1 / 2) * h) (a + ((r : ℝ) + 1 / 2) * h) ⊆ Ω)
@@ -679,7 +679,7 @@ theorem centralEvenDiff_cellAverage_taylor_bound {f : ℝ → ℝ} {Ω : Set ℝ
         exact_mod_cast Nat.sum_range_choose (2 * r)
       rw [← Finset.sum_mul, hsum_ch]; simp only [K0]; ring
 
-/-- Asymptotic Taylor expansion of `Δ^{2r} \bar{f}(a)` (`\eqref{eqd6}`, `\eqref{eqd7}`). -/
+/-- Asymptotic Taylor expansion of `Δ^{2r} \bar{f}(a)` (Eq. (12), Eq. (13)). -/
 theorem centralEvenDiff_cellAverage_taylor {f : ℝ → ℝ} {Ω : Set ℝ} {m r : ℕ}
     (hr : 1 ≤ r) {a δ : ℝ} (hδ : 0 < δ)
     (hsub : Set.Icc (a - ((r : ℝ) + 1 / 2) * δ) (a + ((r : ℝ) + 1 / 2) * δ) ⊆ Ω)

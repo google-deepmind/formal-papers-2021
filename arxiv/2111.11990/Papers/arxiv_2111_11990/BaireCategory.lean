@@ -43,9 +43,9 @@ genericity of unbounded families in complex function spaces.
 
 ## Source correspondence
 
-- `arXiv:2111.11990v1`, Section 2, Theorem 2.1 (Siskaki's theorem):
+- `arXiv:2111.11990v2`, Section 2, Theorem 2.1 (Siskaki's theorem):
   `dense_and_isGδ_unbounded_of_linear`.
-- `arXiv:2111.11990v1`, Section 2, Theorem 2.2 (Galanos's nonlinear variation):
+- `arXiv:2111.11990v2`, Section 2, Theorem 2.2 (Galanos's nonlinear variation):
   `dense_and_isGδ_unbounded_of_subspace`.
 -/
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Syo Kamata, Tatsuhiro Misumi, Naohisa
    Sueishi, Mithat Ünsal, "Exact-WKB analysis for SUSY and quantum deformed potentials: Quantum
-   mechanics with Grassmann fields and Wess-Zumino terms", arXiv:2111.05922 (v1),
+   mechanics with Grassmann fields and Wess-Zumino terms", arXiv:2111.05922 (v4),
    https://arxiv.org/abs/2111.05922, DOI: https://doi.org/10.1103/PhysRevD.107.045019. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -25,7 +25,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
-# Shared Definitions and Canonical Potentials (arXiv:2111.05922v1)
+# Shared Definitions and Canonical Potentials (arXiv:2111.05922v4)
 
 Core mathematical definitions and foundational properties for the exact-WKB analysis of quantum
 deformed double-well and triple-well potentials, proved under standard Lean axioms.
@@ -49,7 +49,7 @@ deformed double-well and triple-well potentials, proved under standard Lean axio
 
 ## Source correspondence
 
-* `SUSYexactWKB.tex` (`arXiv:2111.05922v1`):
+* `SUSYexactWKB.tex` (`arXiv:2111.05922v4`):
   - `\eqref{cq}`: `classicalPotential`, `quantumDeformedPotential`.
   - `\eqref{Sch1}`: `schrodingerQ0`, `schrodingerQ1`.
   - `\eqref{eq:def_W_double}`: `dwSuperpotential`, `dwSuperpotentialDeriv`,

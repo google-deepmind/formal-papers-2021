@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Felix G. Jones, Gideon Simpson, "Iterate
-   Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problem", arXiv:2110.03045,
+   Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problems", arXiv:2110.03045,
    https://arxiv.org/abs/2110.03045. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -12,6 +12,7 @@ module
 
 public import Papers.arxiv_2110_03045.SimultaneousDiag
 
+import Mathlib.Analysis.PSeries
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -26,7 +27,7 @@ establishing:
 * `AssumptionTwoPrime.batchSpectralCutoffEst`,
   `AssumptionTwoPrime.batchSpectralCutoffVarCyl`,
   `AssumptionTwoPrime.batchSpectralCutoffErrorCyl`: the batch spectral cutoff estimator
-  $\bar{u}_{n,\alpha} = g_\alpha(A^* A) A^* \bar{y}_n$ (`\eqref{e:batch}`) and its cylindrical
+  $\bar{u}_{n,\alpha} = g_\alpha(A^* A) A^* \bar{y}_n$ (Equation (1.12)) and its cylindrical
   white-noise variance and estimation-error terms.
 * `AssumptionTwoPrime.batchSpectralCutoff_mse_le`: **Theorem 1.8**,
   proving that at $\alpha_\star(n) = n^{-\frac{2p}{1 + 2p + 2\beta}}$, the batch spectral cutoff
@@ -41,12 +42,12 @@ establishing:
 
 ## Source correspondence
 
-Corresponds to Theorem 1.8 (`\label{t:batchminimax1}`, lines 406--415), Corollary 1.9
-(`\label{c:minimaxdiag1}`, lines 417--430), and Section 4.3 (`\label{s:minimax}`, lines 947--1018)
+Corresponds to Theorem 1.8 (lines 406--415), Corollary 1.9
+(lines 417--430), and Section 4.3 (lines 947--1018)
 of `main.tex` (`arXiv:2110.03045`).
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory ProbabilityTheory Topology
 open scoped BigOperators ENNReal NNReal RealInnerProductSpace
@@ -88,14 +89,14 @@ noncomputable def spectralCutoffOp
     (h.bddAbove_spectralCutoff_a_sq hα')
 
 /-- **Batch spectral cutoff estimator** $\bar{u}_{n,\alpha'} = g_{\alpha'}(A^* A) A^* \bar{y}_n$
-(`\eqref{e:batch}`). -/
+(Equation (1.12)). -/
 noncomputable def batchSpectralCutoffEst
     (h : AssumptionTwoPrime bX σ a A α γ ε p β c_low c_high u₀ u_true)
     {α' : ℝ} (hα' : 0 < α') (y_avg : Y) : X :=
   (h.spectralCutoffOp hα') (A.adjoint y_avg)
 
 /-- Cylindrical white-noise variance component $g_{\alpha'}(A^* A) A^* \bar{\eta}_n$ of the
-batch spectral cutoff estimator (`\eqref{e:batch}`):
+batch spectral cutoff estimator (Equation (1.12)):
 $$\left(g_{\alpha'}(A^* A) A^* \bar{\eta}_n\right)(\omega) =
   \frac{1}{n} \sum_{k=1}^n \left(g_{\alpha'}(A^* A) A^* \xi_k\right)(\omega).$$ -/
 noncomputable def batchSpectralCutoffVarCyl
@@ -106,42 +107,13 @@ noncomputable def batchSpectralCutoffVarCyl
     whiteNoiseApply P bY ((h.spectralCutoffOp hα').comp A.adjoint) ξ k ω
 
 /-- Cylindrical white-noise estimation error $\bar{u}_{n,\alpha'}(\omega) - u^\dagger$ of the
-batch spectral cutoff estimator (`\eqref{e:batch}`). -/
+batch spectral cutoff estimator (Equation (1.12)). -/
 noncomputable def batchSpectralCutoffErrorCyl
     (h : AssumptionTwoPrime bX σ a A α γ ε p β c_low c_high u₀ u_true)
     {ιY Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (bY : HilbertBasis ιY ℝ Y)
     {α' : ℝ} (hα' : 0 < α') (ξ : ℕ → ιY → Ω → ℝ) (n : ℕ) (ω : Ω) : X :=
   ((h.spectralCutoffOp hα') (A.adjoint (A u_true)) - u_true) +
     h.batchSpectralCutoffVarCyl P bY hα' ξ n ω
-
-/-- Finite-dimensional specialization: when `ιY` is finite, `batchSpectralCutoffErrorCyl`
-agrees almost surely with `batchSpectralCutoffEst` applied to the $Y$-valued observation average
-$A u^\dagger + \frac{1}{n}\sum_{k=1}^n \sum_m \xi_{k,m} b_{Y,m}$. -/
-theorem batchSpectralCutoffErrorCyl_eq_of_fintype
-    (h : AssumptionTwoPrime bX σ a A α γ ε p β c_low c_high u₀ u_true)
-    {ιY Ω : Type*} [Fintype ιY] [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
-    (bY : HilbertBasis ιY ℝ Y) {α' : ℝ} (hα' : 0 < α')
-    {ξ : ℕ → ιY → Ω → ℝ} (hξ : IsCylindricalWhiteNoise ξ γ P) (n : ℕ) :
-    h.batchSpectralCutoffErrorCyl P bY hα' ξ n =ᵐ[P]
-      fun ω ↦ h.batchSpectralCutoffEst hα'
-        (A u_true + ((n : ℝ)⁻¹) • ∑ k ∈ Finset.Icc 1 n, ∑ m : ιY, ξ k m ω • bY m) - u_true := by
-  have hall :
-      ∀ᵐ ω ∂P, ∀ k ∈ Finset.Icc 1 n,
-        whiteNoiseApply P bY ((h.spectralCutoffOp hα').comp A.adjoint) ξ k ω =
-          ((h.spectralCutoffOp hα').comp A.adjoint) (∑ m : ιY, ξ k m ω • bY m) :=
-    (eventually_all_finset (Finset.Icc 1 n)).mpr fun k _ ↦
-      whiteNoiseApply_eq_apply_of_fintype hξ bY _ k
-  filter_upwards [hall] with ω hω
-  rw [batchSpectralCutoffErrorCyl, batchSpectralCutoffVarCyl, batchSpectralCutoffEst]
-  have hsum_eq :
-      ∑ k ∈ Finset.Icc 1 n,
-        whiteNoiseApply P bY ((h.spectralCutoffOp hα').comp A.adjoint) ξ k ω =
-      (h.spectralCutoffOp hα') (A.adjoint (∑ k ∈ Finset.Icc 1 n, ∑ m : ιY, ξ k m ω • bY m)) := by
-    rw [map_sum, map_sum]
-    refine Finset.sum_congr rfl fun k hk ↦ ?_
-    simpa only [ContinuousLinearMap.comp_apply] using hω k hk
-  rw [hsum_eq, map_add, map_add, map_smul, map_smul]
-  abel
 
 /-- Bias squared norm bound for the batch spectral cutoff estimator when $u_0 = 0$:
 $$\|(g_{\alpha'}(A^* A) A^* A - I) u^\dagger\|_t^2 \le
@@ -414,6 +386,80 @@ private lemma summable_spectralCutoff_whiteNoise_sq
     ENNReal.ofReal_tsum_of_nonneg (fun _ ↦ sq_nonneg _) hlhs_summ, henn,
     ← ENNReal.ofReal_tsum_of_nonneg hnonneg_rhs hrhs_summ]
 
+/-- Infinite-dimensional finite-mode grounding: for any Hilbert basis `bY : HilbertBasis ιY ℝ Y`
+(without assuming `ιY` is finite), `batchSpectralCutoffEst` applied to the finite basis
+truncation converges in $L^2(P; X)$ to `batchSpectralCutoffErrorCyl` along
+`s : Finset ιY → Filter.atTop`. -/
+theorem batchSpectralCutoffErrorCyl_tendsto_finset
+    (h : AssumptionTwoPrime bX σ a A α γ ε p β c_low c_high u₀ u_true)
+    {ιY Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    (bY : HilbertBasis ιY ℝ Y) {α' : ℝ} (hα' : 0 < α')
+    {ξ : ℕ → ιY → Ω → ℝ} (hξ : IsCylindricalWhiteNoise ξ γ P) (n : ℕ) :
+    Tendsto (fun s : Finset ιY ↦
+      ∫ ω, ‖(h.batchSpectralCutoffEst hα'
+          (A u_true + ((n : ℝ)⁻¹) • ∑ k ∈ Finset.Icc 1 n, ∑ m ∈ s, ξ k m ω • bY m) - u_true) -
+        h.batchSpectralCutoffErrorCyl P bY hα' ξ n ω‖ ^ 2 ∂P)
+      Filter.atTop (nhds 0) := by
+  let L : Y →L[ℝ] X := (h.spectralCutoffOp hα').comp A.adjoint
+  have hL_summ : Summable fun m : ιY ↦ ‖L (bY m)‖ ^ 2 := by
+    have h0 := (h.summable_spectralCutoff_whiteNoise_sq bY le_rfl hα').1
+    refine h0.congr fun m ↦ ?_
+    have hid :
+        rpowOp bX σ (fun i ↦ (h.sigma_pos i).le) h.bddAbove_abs_sigma ((0 : ℝ) / 2) (by norm_num)
+          (L (bY m)) = L (bY m) := by
+      apply bX.repr.injective
+      ext i
+      simp [rpowOp_def]
+    simp only [ContinuousLinearMap.comp_apply]
+    change ‖rpowOp bX σ _ _ ((0 : ℝ) / 2) _ (L (bY m))‖ ^ 2 = ‖L (bY m)‖ ^ 2
+    rw [hid]
+  have ht := tendsto_integral_norm_sq_smul_sum_whiteNoiseFinSum hξ bY ((n : ℝ)⁻¹)
+    (Finset.Icc 1 n) (fun _ ↦ L) id (fun _ _ ↦ hL_summ)
+  refine ht.congr fun s ↦ ?_
+  refine integral_congr_ae (Filter.Eventually.of_forall fun ω ↦ ?_)
+  dsimp only [L]
+  rw [batchSpectralCutoffErrorCyl, batchSpectralCutoffVarCyl, batchSpectralCutoffEst]
+  simp only [id_eq, ContinuousLinearMap.comp_apply, map_add, map_smul, map_sum]
+  congr 1
+  abel_nf
+
+/-- Finite-dimensional noise specialization: when `ξ` is supported on the range of a finite
+basis embedding `emb : κ ↪ ιY` and satisfies `IsCylindricalWhiteNoise` on `κ`,
+`batchSpectralCutoffErrorCyl` agrees almost surely with `batchSpectralCutoffEst` applied to the
+$Y$-valued observation average
+$A u^\dagger + \frac{1}{n}\sum_{k=1}^n \sum_{c : \kappa} \xi_{k,\mathrm{emb}(c)}
+b_{Y,\mathrm{emb}(c)}$. -/
+theorem batchSpectralCutoffErrorCyl_eq_of_fintype
+    (h : AssumptionTwoPrime bX σ a A α γ ε p β c_low c_high u₀ u_true)
+    {ιY κ Ω : Type*} [Fintype κ] [MeasurableSpace Ω] {P : Measure Ω}
+    (bY : HilbertBasis ιY ℝ Y) (emb : κ ↪ ιY) {α' : ℝ} (hα' : 0 < α')
+    {ξ : ℕ → ιY → Ω → ℝ}
+    (hξ_fin : IsCylindricalWhiteNoise (fun j c ω ↦ ξ j (emb c) ω) γ P)
+    (hξ_zero : ∀ j m, m ∉ Set.range emb → ξ j m =ᵐ[P] 0) (n : ℕ) :
+    h.batchSpectralCutoffErrorCyl P bY hα' ξ n =ᵐ[P]
+      fun ω ↦ h.batchSpectralCutoffEst hα'
+        (A u_true + ((n : ℝ)⁻¹) • ∑ k ∈ Finset.Icc 1 n,
+          ∑ c : κ, ξ k (emb c) ω • bY (emb c)) - u_true := by
+  have hall :
+      ∀ᵐ ω ∂P, ∀ k ∈ Finset.Icc 1 n,
+        whiteNoiseApply P bY ((h.spectralCutoffOp hα').comp A.adjoint) ξ k ω =
+          ((h.spectralCutoffOp hα').comp A.adjoint)
+            (∑ c : κ, ξ k (emb c) ω • bY (emb c)) :=
+    (eventually_all_finset (Finset.Icc 1 n)).mpr fun k _ ↦
+      whiteNoiseApply_eq_apply_of_fintype_emb bY emb hξ_fin hξ_zero _ k
+  filter_upwards [hall] with ω hω
+  rw [batchSpectralCutoffErrorCyl, batchSpectralCutoffVarCyl, batchSpectralCutoffEst]
+  have hsum_eq :
+      ∑ k ∈ Finset.Icc 1 n,
+        whiteNoiseApply P bY ((h.spectralCutoffOp hα').comp A.adjoint) ξ k ω =
+      (h.spectralCutoffOp hα')
+        (A.adjoint (∑ k ∈ Finset.Icc 1 n, ∑ c : κ, ξ k (emb c) ω • bY (emb c))) := by
+    rw [map_sum, map_sum]
+    refine Finset.sum_congr rfl fun k hk ↦ ?_
+    simpa only [ContinuousLinearMap.comp_apply] using hω k hk
+  rw [hsum_eq, map_add, map_add, map_smul, map_smul]
+  abel
+
 /-- Variance MSE identity and truncation bound for the batch spectral cutoff estimator:
 $$\mathbb{E}\left[\|g_{\alpha'}(A^* A) A^* \bar{\eta}_n\|_t^2\right] \le
   \frac{\gamma^2}{n} c_{\mathrm{high}}^t c_{\mathrm{low}}^{-2}
@@ -601,9 +647,9 @@ theorem batchSpectralCutoff_var_mse_le
     _ = (γ ^ 2 / (n : ℝ)) * c_high ^ t * c_low ^ (-2 : ℝ) *
           ∑ i ∈ Finset.range M, ((i + 1 : ℝ)) ^ (2 * p - t * (1 + 2 * ε)) := by ring
 
-/-- **Theorem 1.8 (`t:batchminimax1`)**: under `Assumption 2'` with $u_0 = 0$, for $t \ge 0$,
+/-- **Theorem 1.8**: under `Assumption 2'` with $u_0 = 0$, for $t \ge 0$,
 choosing $\alpha_\star(n) = n^{-\frac{2p}{1 + 2p + 2\beta}}$ in the batch spectral cutoff estimator
-$\bar{u}_{n,\alpha_\star(n)}$ (`\eqref{e:batch}`) yields, for every $n \ge 1$:
+$\bar{u}_{n,\alpha_\star(n)}$ (Equation (1.12)) yields, for every $n \ge 1$:
 * If $1 + 2p > t(1 + 2\varepsilon)$:
   $\mathbb{E}[\|\bar{u}_{n,\alpha_\star(n)} - u^\dagger\|_t^2] \le
     C_1 \, n^{-\frac{t(1 + 2\varepsilon) + 2\beta}{1 + 2p + 2\beta}}$,
@@ -1037,7 +1083,7 @@ theorem batchSpectralCutoff_mse_le
           dsimp only [C₃]
           linarith
 
-/-- **Corollary 1.9 (`c:minimaxdiag1`, Regime 1)**: under `Assumption 2'`, when
+/-- **Corollary 1.9 (Regime 1)**: under `Assumption 2'`, when
 $\bar{\tau}_{\mathrm{b}} \le 1$ and $\bar{\tau}_{\mathrm{v}} \le 1$, for any $\theta \in (0, 1]$
 choosing the optimal regularization parameter
 $$\alpha_\star(\theta, n) =
@@ -1294,7 +1340,7 @@ theorem minimaxDiag3DVar_regime1
     _ = C_reg1 * θ ^ (-(2 * β + t * (1 + 2 * ε)) / D) *
           (n : ℝ) ^ (-(t * (1 + 2 * ε) + 2 * β) / D) := by ring
 
-/-- **Corollary 1.9 (`c:minimaxdiag1`, Regime 2)**: under `Assumption 2'`, when
+/-- **Corollary 1.9 (Regime 2)**: under `Assumption 2'`, when
 $\bar{\tau}_{\mathrm{b}} > 1$ and $\bar{\tau}_{\mathrm{v}} > 1$, taking
 $\tau_{\mathrm{b}} = \tau_{\mathrm{v}} = 1$ and $\alpha = 1$ yields
 $$\mathbb{E}\left[\|\bar{u}_n - u^\dagger\|_t^2\right] \le C_{\mathrm{reg2}} \, n^{-1}.$$ -/
@@ -1390,6 +1436,58 @@ theorem minimaxDiag3DVar_regime2
         linarith
 
 end AssumptionTwoPrime
+
+private example :
+    ∃ (bX : HilbertBasis ℕ ℝ (lp (fun _ : ℕ ↦ ℝ) 2))
+      (σ a : ℕ → ℝ) (A : lp (fun _ : ℕ ↦ ℝ) 2 →L[ℝ] lp (fun _ : ℕ ↦ ℝ) 2)
+      (h : AssumptionTwoPrime bX σ a A 1 1 1 1 0 1 1 0 0),
+      let P := cylindricalGaussianMeasure (Fin 1) 1
+      let emb : Fin 1 ↪ ℕ := Fin.valEmbedding
+      let ξ : ℕ → ℕ → (ℕ × Fin 1 → ℝ) → ℝ := fun j m ω ↦
+        if hm : m < 1 then ω (j, ⟨m, hm⟩) else 0
+      IsCylindricalWhiteNoise (fun j c ω ↦ ξ j (emb c) ω) 1 P ∧
+        (∀ j m, m ∉ Set.range emb → ξ j m =ᵐ[P] 0) ∧
+        h.batchSpectralCutoffErrorCyl P bX (α' := 1) one_pos ξ 1 =ᵐ[P]
+          (fun ω ↦ h.batchSpectralCutoffEst (α' := 1) one_pos
+            (A 0 + ((1 : ℝ)⁻¹) • ∑ k ∈ Finset.Icc 1 1,
+              ∑ c : Fin 1, ξ k (emb c) ω • bX (emb c)) - 0) := by
+  let bX : HilbertBasis ℕ ℝ (lp (fun _ : ℕ ↦ ℝ) 2) := default
+  let σ : ℕ → ℝ := fun i ↦ ((i + 1 : ℝ)) ^ (-3 : ℝ)
+  let a : ℕ → ℝ := fun i ↦ ((i + 1 : ℝ)) ^ (-1 : ℝ)
+  have ha1 : ∀ i : ℕ, |a i| ≤ 1 := fun i ↦ by
+    rw [abs_of_pos (by positivity)]
+    exact Real.rpow_le_one_of_one_le_of_nonpos (by linarith) (by norm_num)
+  have ha_bdd : BddAbove (Set.range fun i : ℕ ↦ |a i|) := ⟨1, by rintro _ ⟨i, rfl⟩; exact ha1 i⟩
+  have ha2_bdd : BddAbove (Set.range fun i : ℕ ↦ |(a i) ^ 2|) :=
+    ⟨1, by rintro _ ⟨i, rfl⟩; dsimp only; rw [abs_of_nonneg (sq_nonneg _), ← sq_abs]
+           exact pow_le_one₀ (abs_nonneg _) (ha1 i)⟩
+  let A : lp (fun _ : ℕ ↦ ℝ) 2 →L[ℝ] lp (fun _ : ℕ ↦ ℝ) 2 := bX.diagonalCLM a ha_bdd
+  have hA_adj : A.adjoint.comp A = bX.diagonalCLM (fun i ↦ (a i) ^ 2) ha2_bdd := by
+    rw [(bX.isSelfAdjoint_diagonalCLM a ha_bdd).adjoint_eq]
+    refine ContinuousLinearMap.ext fun x ↦ bX.repr.injective (lp.ext (funext fun i ↦ ?_))
+    simp [A, HilbertBasis.repr_diagonalCLM_apply, sq]; ring
+  have h : AssumptionTwoPrime bX σ a A 1 1 1 1 0 1 1 0 0 :=
+    { alpha_pos := one_pos, gamma_nonneg := zero_le_one, eps_pos := one_pos, p_pos := one_pos
+      beta_nonneg := le_rfl, c_low_pos := one_pos, c_high_pos := one_pos, c_low_le := le_rfl
+      sigma_pos := fun i ↦ by positivity, sigma_lower := fun i ↦ by norm_num [σ]
+      sigma_upper := fun i ↦ by norm_num [σ], a_pos := fun i ↦ by positivity
+      a_lower := fun i ↦ by norm_num [a], a_upper := fun i ↦ by norm_num [a]
+      bddAbove_a_sq := ha2_bdd, adjoint_comp_eq := hA_adj
+      init_sobolev := by simp [summable_zero] }
+  let P := cylindricalGaussianMeasure (Fin 1) 1
+  let emb : Fin 1 ↪ ℕ := Fin.valEmbedding
+  let ξ : ℕ → ℕ → (ℕ × Fin 1 → ℝ) → ℝ := fun j m ω ↦ if hm : m < 1 then ω (j, ⟨m, hm⟩) else 0
+  have hξ_fin : IsCylindricalWhiteNoise (fun j c ω ↦ ξ j (emb c) ω) 1 P := by
+    have heq : (fun j (c : Fin 1) ω ↦ ξ j (emb c) ω) = fun j c ω ↦ ω (j, c) := by
+      funext j c ω; simp [ξ, emb, Fin.eq_zero c]
+    rw [heq]
+    exact isCylindricalWhiteNoise_cylindricalGaussianMeasure (Fin 1) 1
+  have hξ_zero : ∀ j m, m ∉ Set.range emb → ξ j m =ᵐ[P] 0 := fun j m hm ↦
+    Filter.Eventually.of_forall fun ω ↦
+      dite_eq_right_iff.mpr fun hlt ↦ absurd ⟨⟨m, hlt⟩, rfl⟩ hm
+  exact ⟨bX, σ, a, A, h, hξ_fin, hξ_zero, by
+    simpa [P, emb, ξ] using
+      h.batchSpectralCutoffErrorCyl_eq_of_fintype bX emb one_pos hξ_fin hξ_zero 1⟩
 
 end MinimaxRates
 

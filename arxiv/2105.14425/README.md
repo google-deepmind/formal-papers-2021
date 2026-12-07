@@ -1,10 +1,12 @@
-# Formalization of `arXiv:2105.14425v1` — Feynman Amplitudes in Periodically Compactified Spaces (Spin 0)
+# Formalization of `arXiv:2105.14425v2` — Feynman Amplitudes in Periodically Compactified Spaces (Spin 0)
 
-Lean 4 (`module` system) formalization of Erich Cavalcanti, *"Feynman Amplitudes in Periodically Compactified Spaces -- Spin 0"* (`arXiv:2105.14425v1`), formalized inside `namespace Papers.arxiv_2105_14425` and re-exported by [`Papers/arxiv_2105_14425.lean`](Papers/arxiv_2105_14425/), **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 (`module` system) formalization of Erich Cavalcanti, *"Feynman Amplitudes in Periodically Compactified Spaces -- Spin 0"* (`arXiv:2105.14425v2`), formalized inside `namespace Papers.arxiv_2105_14425` and re-exported by [`Papers/arxiv_2105_14425.lean`](Papers/arxiv_2105_14425/), **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-Four statement discrepancies in `CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v1`) are documented in detail below and demonstrated formally in [`Errata.lean`](Papers/arxiv_2105_14425/Errata.lean):
+Four statement discrepancies in `CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v2`) are documented in detail below and demonstrated formally in [`Errata.lean`](Papers/arxiv_2105_14425/Errata.lean):
 1. **Componentwise rounding (`Sec:NearRedDim`, lines 460–463)**: for $L \ge 2$ with non-diagonal $M$, rounding to $[-1/2, 1/2]^L$ does not guarantee $w = 0$ minimizes $G_\alpha(w)$ (`erratum1_rounding_shift_not_minimizer`).
 2. **Product split & unsummed index $\alpha$ (`Sec:NearRedDim`, lines 468–501)**: for $d \ge 2$, naive product splitting omits mixed modes, while an unsummed free $\alpha$ diverges (`erratum2_naive_product_split_lt`, `not_summable_nearRedDim_unsummed_alpha`, `erratum2_single_direction_lt_amplitude`).
 3. **Omitted $\overline U(t)^{-D/2}$ factor (`Eq:Amplitude_NearBulk`, lines 644–653)**: omitting $\overline U(t)^{D/2}$ from the Bessel-K denominator underestimates multi-loop amplitudes (`erratum3_nearBulk_missing_barredU_lt`).
@@ -13,7 +15,7 @@ Four statement discrepancies in `CompactifiedParametricRepresentation.tex` (`arX
 All notes below pertain strictly to the compiled LaTeX source
 `CompactifiedParametricRepresentation.tex`
 for Erich Cavalcanti, *"Feynman Amplitudes in Periodically Compactified Spaces -- Spin 0"*
-(`arXiv:2105.14425v1`, DOI `10.1103/PhysRevD.104.085019`). Each discrepancy below has a compiling
+(`arXiv:2105.14425v2`, DOI `10.1103/PhysRevD.104.085019`). Each discrepancy below has a compiling
 formal counterexample under all standing hypotheses of the paper in
 [`Errata.lean`](Papers/arxiv_2105_14425/Errata.lean) together
 with the corresponding proved repair in the main formalization modules.
@@ -58,14 +60,14 @@ with the corresponding proved repair in the main formalization modules.
 - **Title**: *Feynman Amplitudes in Periodically Compactified Spaces -- Spin 0*
 - **Author(s)**: Erich Cavalcanti
 - **Copyright**: Copyright © 2021 Erich Cavalcanti (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.14425 (`arXiv:2105.14425v1`); DOI: https://doi.org/10.1103/PhysRevD.104.085019; arXiv hep-th (2021)
+- **Source**: https://arxiv.org/abs/2105.14425 (`arXiv:2105.14425v2`); DOI: https://doi.org/10.1103/PhysRevD.104.085019; arXiv hep-th (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-This formalization covers the mathematical definitions, combinatorial and matrix-tree identities, Schwinger parametric derivations, near-dimensional-reduction ($L_\alpha \to 0^+$) and near-bulk ($L_\alpha \to \infty$) representations, and all spin-0 $g\phi^3$ diagram specializations (1-loop fish, 2-loop ball-1, 2-loop ball-2, and 3-loop pokéball) from the compiled source `CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v1`), together with [`Errata.lean`](Papers/arxiv_2105_14425/Errata.lean) and [Formalization Notes](#formalization-notes) for four verified source discrepancies. All results are verified under standard Lean axioms without `sorry`. (Remarked future external-momentum asymptotics outside the paper's scope in Section 5 contain no results in the source.)
+This formalization covers the mathematical definitions, combinatorial and matrix-tree identities, Schwinger parametric derivations, near-dimensional-reduction ($L_\alpha \to 0^+$) and near-bulk ($L_\alpha \to \infty$) representations, and all spin-0 $g\phi^3$ diagram specializations (1-loop fish, 2-loop ball-1, 2-loop ball-2, and 3-loop pokéball) from the compiled source `CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v2`), together with [`Errata.lean`](Papers/arxiv_2105_14425/Errata.lean) and [Formalization Notes](#formalization-notes) for four verified source discrepancies. All results are verified under standard Lean axioms without `sorry`. (Remarked future external-momentum asymptotics outside the paper's scope in Section 5 contain no results in the source.)
 
 Built on canonical shared mathematical carriers: `DirectedMultigraph` (`PaperLib.Combinatorics.MatrixTree.Directed`), `IsTree`/`IsForest`/`componentCount` (`PaperLib.Combinatorics.Graph.Tree`), `Real.besselK` (`PaperLib.Analysis.SpecialFunctions.ModifiedBessel.SecondKind`), `TauCeti` graph connectivity and integer matrix divisibility, and Mathlib `EuclideanSpace`, `Matrix.PosDef`, and Lebesgue/Bochner measure theory.
 

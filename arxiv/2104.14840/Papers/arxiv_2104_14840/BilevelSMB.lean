@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Zhishuai Guo, Yi Xu, Wotao Yin, Rong Jin, and Tianbao Yang, "A Novel Convergence Analysis for
-Algorithms of the Adam Family and Beyond", arXiv:2104.14840 (v4),
+Algorithms of the Adam Family and Beyond", arXiv:2104.14840 (v7),
 https://arxiv.org/abs/2104.14840. Original paper copyright (c) 2022 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -25,7 +25,7 @@ import Mathlib.Probability.Independence.Integration
 
 Formalizes Algorithm 4 (`alg:smb`), Assumption 5 (`ass:5`), Lemma 13 (`lem:sbo_y_recursion`),
 Lemma 15 (`lem:sbo_var_1`), Theorem 5 (`thm:5`), and the `Õ(1 / ε ^ 4)` oracle complexity remark
-from Appendix H of Guo–Xu–Yin–Jin–Yang (`arXiv:2104.14840v4`, `lines 1575–2013`).
+from Appendix H of Guo–Xu–Yin–Jin–Yang (`arXiv:2104.14840v7`, `lines 1575–2013`).
 -/
 
 @[expose] public section

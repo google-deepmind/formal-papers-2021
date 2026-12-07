@@ -1,20 +1,22 @@
 # Application of Opportunistic Bit to Multilevel Codes
 
-Formalization in Lean 4 of **Bingli Jiao, Mingxi Yin, and Yuli Yang**, *"Application of Opportunistic Bit to Multilevel Codes"*, `arXiv:2105.11273v1` (2021).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization in Lean 4 of **Bingli Jiao, Mingxi Yin, and Yuli Yang**, *"Application of Opportunistic Bit to Multilevel Codes"*, `arXiv:2105.11273v2` (2021).
 
 ## Source & Attribution
 
 - **Title**: *Application of Opportunistic Bit to Multilevel Codes*
 - **Author(s)**: Bingli Jiao, Mingxi Yin, Yuli Yang
 - **Copyright**: Copyright © 2021 Bingli Jiao, Mingxi Yin, Yuli Yang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.11273 (`arXiv:2105.11273v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2105.11273 (`arXiv:2105.11273v2`); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the companion `README.md` file are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope & Mathematical Summary
 
-All definitions, mathematical derivations, integral identities, strict positivity and monotonicity results, and asymptotic saturation theorems of `arXiv:2105.11273v1` are formalized inside `namespace Papers.arxiv_2105_11273` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+All definitions, mathematical derivations, integral identities, strict positivity and monotonicity results, and asymptotic saturation theorems of `arXiv:2105.11273v2` are formalized inside `namespace Papers.arxiv_2105_11273` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 1. **Section I & Complex AWGN System Model (`Papers/arxiv_2105_11273/SignalScheme1D.lean`)**:
    - Packet-level spectral and energy efficiency gain factor $\eta = (K_c + K_o)/K_c$ and its perturbation sensitivity around $K_o = K_c / 2$ (`obGainFactor`, `obGainFactor_eq_one_add_div`, `obGainFactor_half`, `obGainFactor_sub_three_halves`, Section I), together with the per-symbol bandwidth gain count formula $(K_o + K_c)/K_o$ and its perturbation around $K_c = K_o / 2$ (`bandwidthGainFactor1D_counts`, `bandwidthGainFactor1D_counts_half`, `bandwidthGainFactor1D_counts_sub_three_halves`, Equation `(1-8)` and Section II-B line 290).
@@ -49,7 +51,7 @@ All definitions, mathematical derivations, integral identities, strict positivit
 
 ## Formalization Notes
 
-- **Factor-of-$1/2$ notation repair in Equations `(1-9)` and `(1-12)` (`OB-MLC-new-09.tex:141, 165`, `arXiv:2105.11273v1`)**:
+- **Factor-of-$1/2$ notation repair in Equations `(1-9)` and `(1-12)` (`OB-MLC-new-09.tex:141, 165`, `arXiv:2105.11273v2`)**:
   - In `OB-MLC-new-09.tex:141`, Equation `(1-9)` writes $I(X^i; Z^i) = I(v^o; Z^i) + \frac{1}{2} I(v^c; Z^i \mid v^o)$, and in `OB-MLC-new-09.tex:165`, Equation `(1-12)` writes $\frac{1}{2} I(v^c; Z^i \mid v^o) = \frac{1}{2} I_B(E^c / (\sigma^i)^2)$.
   - Under the standard Cover–Thomas definition of conditional mutual information (`InformationTheory.condMutualInfoRV`), $I(v^c; Z^i \mid v^o) = \frac{1}{2} I(v^c; Z^i \mid v^o = 0) + \frac{1}{2} I(v^c; Z^i \mid v^o = 1) = \frac{1}{2} I(v^c; Z^i \mid v^o = 1) = \frac{1}{2} I_B(E^c / (\sigma^i)^2)$ already includes the $\frac{1}{2}$ averaging weight over the equiprobable opportunistic bit $v^o \in \{0, 1\}$ (since $I(v^c; Z^i \mid v^o = 0) = 0$ when $v^o = 0$ transmits the vacant symbol $0$). Including an extra explicit factor of $\frac{1}{2}$ on $I(v^c; Z^i \mid v^o)$ produces $\frac{1}{4} I_B(E^c / (\sigma^i)^2)$ instead of $\frac{1}{2} I_B(E^c / (\sigma^i)^2)$ whenever $A > 0$ and $\sigma > 0$.
   - **Counterexamples (standard Lean axioms)**: `Papers.arxiv_2105_11273.literal_eq_1_9_and_1_12_integral_false` (integral formulation in `OneDimOBMLC.lean`) and `Papers.arxiv_2105_11273.literal_eq_1_9_and_1_12_false` (canonical Markov-kernel `condMutualInfoRV` formulation in `ChannelMutualInfo.lean`) prove that for all $A > 0$ and $\sigma > 0$, multiplying the canonical conditional mutual information $I(v^c; Z^i \mid v^o)$ by an extra $\frac{1}{2}$ violates both literal Equations `(1-12)` and `(1-9)`.

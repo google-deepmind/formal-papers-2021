@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Saieed Akbari, Arash Beikmohammadi, Sandi
    Klavžar, Nazanin Movarraei, "On the chromatic vertex stability number of graphs",
-   arXiv:2108.12994 (arXiv:2108.12994v1), https://arxiv.org/abs/2108.12994, DOI:
+   arXiv:2108.12994 (arXiv:2108.12994v2), https://arxiv.org/abs/2108.12994, DOI:
    https://doi.org/10.1016/j.ejc.2021.103504. Original paper copyright (c) 2022 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,7 +23,7 @@ import PaperLib.Combinatorics.SimpleGraph.NordhausGaddum
 
 Formalization of Section 4 (`\label{sec:more}`) of Saieed Akbari, Arash Beikmohammadi, Sandi
 Klavžar, and Nazanin Movarraei, *On the Chromatic Vertex Stability Number of Graphs*
-(`arXiv:2108.12994v1`):
+(`arXiv:2108.12994v2`):
 
 1. **Equality of chromatic vertex and edge stability for large chromatic number**: whenever
    `χ(G) > Δ(G) / 2 + 1` (stated both in cleared-denominator `ℕ∞` form and verbatim `ℝ` quotient
@@ -71,7 +71,7 @@ Klavžar, and Nazanin Movarraei, *On the Chromatic Vertex Stability Number of Gr
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2108.12994v1`), Section 4
+Corresponds to `main.tex` (`arXiv:2108.12994v2`), Section 4
 (`\label{sec:more}`, lines 328–360):
 - Theorem 4.1 (`\label{theorem:chromatic_vertex_stability_index}`, lines 335–345):
   `chromaticVertexStability_eq_chromaticEdgeStability_of_lt`,

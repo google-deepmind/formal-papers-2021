@@ -22,7 +22,7 @@ This module instantiates the symmetric point-to-point template (`SymPointToPoint
 Chandra–Toueg eventually perfect failure detector (`Algorithm 1`), defines its pairwise and
 global LTL specifications over `stateVal`, and proves round-timing bounds, the inductive
 waiting-time safety invariant, and parametric Strong Accuracy under arbitrary partial-synchrony
-bounds `Δ Φ : ℕ` when `ctSafetyGuard Δ Φ ≤ timeoutInit` (`arXiv:2112.08826v1`). All results are
+bounds `Δ Φ : ℕ` when `ctSafetyGuard Δ Φ ≤ timeoutInit` (`arXiv:2112.08826v4`). All results are
 proved under standard Lean axioms (see `ChandraTouegLiveness` for Eventual Strong Accuracy,
 Strong Completeness, non-vacuity, and sharpness witnesses).
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Jixiang Zhang and Yinfei Xu, "Age of Information in Relay-Assisted Status Updating Systems",
-arXiv:2107.01833 (v1), https://arxiv.org/abs/2107.01833. Original paper copyright (c) 2021 Jixiang
+arXiv:2107.01833 (v2), https://arxiv.org/abs/2107.01833. Original paper copyright (c) 2021 Jixiang
 Zhang and Yinfei Xu, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -16,7 +16,7 @@ public import Papers.arxiv_2107_01833.BufferPreempt.Balance
 This module formalizes the explicit closed-form stationary state distribution, structural
 recurrences, strict positivity, normalization, stationarity, and uniqueness for the
 three-dimensional discrete-time Age of Information (AoI) Markov chain $AoI_B^P$ of Section IV
-(Theorem 8, Equations (16)–(20)) and Appendix D (Equations (63)–(87)) of `arXiv:2107.01833v1`
+(Theorem 8, Equations (16)–(20)) and Appendix D (Equations (63)–(87)) of `arXiv:2107.01833v2`
 under standard Lean axioms, together with canonical bridges to `PMF State3D`, `Kernel.Invariant`,
 and `TauCeti.Probability.markovChainLaw`.
 
@@ -52,14 +52,14 @@ and `TauCeti.Probability.markovChainLaw`.
 
 ## Formalization Notes
 
-* In Section IV, Theorem 8, line 1309 of `arXiv:2107.01833v1`, Equation (17) for $\pi_{(n,m,0)}$
+* In Section IV, Theorem 8, line 1309 of `arXiv:2107.01833v2`, Equation (17) for $\pi_{(n,m,0)}$
   is stated under the range $n > m \ge 0$, whereas its derivation in Appendix D, Equation (69)
   (line 2172) applies to $n > m \ge 1$ and the $m = 0$ boundary is governed separately by Equation
   (16). Evaluating the right-hand side of Equation (17) with integer powers (`piBPEq17ZPow`)
   agrees with `piBP` for $1 \le m < n$ (`piBPEq17ZPow_eq_piBP`), while differing from
   $\pi_{(2,0,0)}$ at $(p, P_1, P_2, P_3) = (2/5, 1/4, 1/3, 1/3)$
   (`piBPEq17ZPow_two_zero_ne_piBP`).
-* In Appendix D, Equation (82), line 2306 of `arXiv:2107.01833v1`, the second term on the
+* In Appendix D, Equation (82), line 2306 of `arXiv:2107.01833v2`, the second term on the
   right-hand side prints $\pi_{(n,m,1)} \eta (1 - P_3)$ in place of
   $\pi_{(n-1,m-1,1)} \eta (1 - P_3)$ from line 2305 (Equation (83) immediately following uses the
   intended $\pi_{(n-1,m-1,1)}$ term). Both the repaired identity (`piBP_nm1_sub_eq82_repaired`)

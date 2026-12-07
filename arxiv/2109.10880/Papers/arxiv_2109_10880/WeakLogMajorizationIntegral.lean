@@ -22,7 +22,7 @@ import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 # Weak Log-Majorization with Integral Average: Forward Implications
 
 Formalizes the `[RCLike 𝕜]` spectral bridges and the forward implications `(1) ⟹ (2)` and
-`(1) ⟹ (3)` of Theorem 7 of `arXiv:2109.10880v1`:
+`(1) ⟹ (3)` of Theorem 7 of `arXiv:2109.10880v2`:
 
 1. **Shared `[RCLike 𝕜]` spectral bridges and convexity monotonicity**:
    `tDet_eq_ofReal_prod_tSingVec`, `re_tDet_eq_prod_tSingVec`,

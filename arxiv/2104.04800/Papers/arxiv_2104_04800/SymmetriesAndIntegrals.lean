@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: C. Muriel, M. C. Nucci, "Generalized
    symmetries, first integrals, and exact solutions of chains of differential equations",
-   arXiv:2104.04800 (v1), https://arxiv.org/abs/2104.04800, DOI:
+   arXiv:2104.04800 (v2), https://arxiv.org/abs/2104.04800, DOI:
    https://doi.org/10.46298/ocnmp.7360. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -30,7 +30,7 @@ import Mathlib.Tactic.Ring
 
 Formalizes Section 2 (Eq. (14)–(17), Theorem 1, and Remark 1) of C. Muriel and M. C. Nucci,
 *Generalized symmetries, first integrals, and exact solutions of chains of differential equations*
-(`arXiv:2104.04800v1`):
+(`arXiv:2104.04800v2`):
 
 1. **Polynomial factors $H_{n,i}$ and symmetry characteristics $\rho_{n,i}$** (Eq. (14)–(15)):
    `symPolyH k m n i` ($H_{n,i}$) and `symCharacteristic k m n i` ($\rho_{n,i}$), jet-order
@@ -59,7 +59,7 @@ open Finset
 /-! ### 1. Auxiliary Polynomials `H_{n,i}` and Characteristics `ρ_{n,i}` -/
 
 /-- Auxiliary jet function `H_{n,i} = ∑_{j=1}^i (-1)^{j+1} / (i - j)! * t^{i - j} * P_{n - j}`
-appearing in Eq. (14)–(15) of `arXiv:2104.04800v1`. -/
+appearing in Eq. (14)–(15) of `arXiv:2104.04800v2`. -/
 @[expose, nolint defsWithUnderscore]
 noncomputable def symPolyH (k m : ℝ) (n i : ℕ) (p : JetPoint) : ℝ :=
   ∑ j ∈ Icc 1 i,
@@ -73,7 +73,7 @@ theorem symPolyH_def (k m : ℝ) (n i : ℕ) (p : JetPoint) :
           chainPoly k m (n - j) p := rfl
 
 /-- Symmetry characteristic `ρ_{n,i} = u_0 * (P_{n-1})^{m-1} * H_{n,i}` (Eq. (15))
-of `arXiv:2104.04800v1`. -/
+of `arXiv:2104.04800v2`. -/
 @[expose, nolint defsWithUnderscore]
 noncomputable def symCharacteristic (k m : ℝ) (n i : ℕ) (p : JetPoint) : ℝ :=
   jetU 0 p * (chainPoly k m (n - 1) p) ^ (m - 1) * symPolyH k m n i p

@@ -1,12 +1,14 @@
 # Posterior Consistency for the Spectral Density of Non-Gaussian Stationary Time Series
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Yifu Tang, Claudia Kirch, Jeong Eun Lee, and Renate Meyer**,
 *"Posterior consistency for the spectral density of non-Gaussian stationary time series"*
-(`arXiv:2103.01357v2`).
+(`arXiv:2103.01357v3`).
 
 ## Scope & Foundations
 
-All mathematical definitions, propositions, lemmas, and theorems in `arXiv:2103.01357v2`
+All mathematical definitions, propositions, lemmas, and theorems in `arXiv:2103.01357v3`
 (`JTSA_arxiv.tex`) are formalized and proved unconditionally under
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
@@ -102,7 +104,7 @@ Supporting reusable prerequisites in `PaperLib/`:
 - **Title**: *Posterior consistency for the spectral density of non-Gaussian stationary time series*
 - **Authors / Creators**: Yifu Tang, Claudia Kirch, Jeong Eun Lee, Renate Meyer
 - **Copyright Notice**: Copyright © 2021 Yifu Tang, Claudia Kirch, Jeong Eun Lee, Renate Meyer.
-- **Source & Identifier**: https://arxiv.org/abs/2103.01357 (`arXiv:2103.01357v2`)
+- **Source & Identifier**: https://arxiv.org/abs/2103.01357 (`arXiv:2103.01357v3`)
 - **License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`),
   https://creativecommons.org/licenses/by/4.0/ (legal code:
   https://creativecommons.org/licenses/by/4.0/legalcode)
@@ -111,5 +113,5 @@ Supporting reusable prerequisites in `PaperLib/`:
   (https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Adaptation / Modification Notice**: This Lean 4 formalization and accompanying documentation
   are an AI-generated adaptation translated and formalized from the original preprint
-  (`arXiv:2103.01357v2`), with no prior modifications recorded.
+  (`arXiv:2103.01357v3`), with no prior modifications recorded.
 - **Non-Endorsement Notice**: No endorsement by the original authors or licensors is implied.

@@ -19,7 +19,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 # Lipschitz Continuity and Derivative Estimates for `m_j` and `Φ`
 
 This module formalizes Section 5 of Bálint Farkas, Béla Nagy, and Szilárd Gy. Révész,
-*A homeomorphism theorem for sums of translates* (`arXiv:2112.11029v1`) under standard Lean
+*A homeomorphism theorem for sums of translates* (`arXiv:2112.11029v3`) under standard Lean
 axioms.
 
 ## Main declarations
@@ -55,11 +55,11 @@ axioms.
 
 ## Formalization Notes
 
-* In `arXiv:2112.11029v1`, Corollary 5.3 (`cor:derivative`), three displayed inequalities and the
+* In `arXiv:2112.11029v3`, Corollary 5.3 (`cor:derivative`), three displayed inequalities and the
   final inline formula write `K_j` for `K_i` (the second displayed inequality and the proof write
   `K_i`; for `j = 0` there is no `K_0`). Repaired statements use `K i`; see
   `counterexample_corollary_derivative_index_typo`.
-* In `arXiv:2112.11029v1`, Corollary 5.3 (`cor:derivative`, final sentence), when `Z_j(y) = {z_j}`,
+* In `arXiv:2112.11029v3`, Corollary 5.3 (`cor:derivative`, final sentence), when `Z_j(y) = {z_j}`,
   differentiability of `K_i` at `z_j - y_i` yields the `i`-th partial derivative
   (`hasPartialDerivAt_intervalMax_of_singleton`), whereas Fréchet differentiability of `m_j` at `y`
   requires every `K_r` (`r = 1, ..., n`) to be differentiable at `z_j - y_r`
@@ -1119,7 +1119,7 @@ private lemma threePointField_intervalMax_nhds {K : Fin 2 → ℝ → ℝ}
   refine ⟨hy_reg, hz_eq, fun x hx ↦ ?_⟩
   rw [intervalMax_apply, hball_eval x hx, EReal.toReal_coe]
 
-/-- Counterexample for the kernel-subscript typo in `arXiv:2112.11029v1`, Corollary 5.3
+/-- Counterexample for the kernel-subscript typo in `arXiv:2112.11029v3`, Corollary 5.3
 (`cor:derivative`): for `K_1(s) = log |s|` (`K 0`), `K_2(s) = 2 log |s|` (`K 1`), and
 `y = (1/4, 3/4) ∈ Y`, `Z_1(y) = {1/2}` while `∂_2 m_1(y) = -K_2'(-1/4) = 8 ≠ -K_1'(-1/4) = 4`. -/
 theorem counterexample_corollary_derivative_index_typo :
@@ -1233,7 +1233,7 @@ private lemma not_differentiableAt_kinkKernel : ¬ DifferentiableAt ℝ kinkKern
         (hd_right.derivWithin (uniqueDiffWithinAt_Ioi (-1 / 4))))
   linarith
 
-/-- Counterexample showing that in `arXiv:2112.11029v1`, Corollary 5.3 (`cor:derivative`),
+/-- Counterexample showing that in `arXiv:2112.11029v3`, Corollary 5.3 (`cor:derivative`),
 differentiability of `K_j` alone when `Z_j(y) = {z_j}` does not yield Fréchet differentiability of
 `m_j` at `y`: for `K_1(s) = log |s|`, singular `K_2` with a concave corner at `-1/4`, and
 `y = (1/4, 3/4)`, `Z_1(y) = {1/2}` yet `m_1` is not differentiable at `y`. -/

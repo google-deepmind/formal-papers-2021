@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Emir Syahreza Fadhilla, Bobby Eka Gunara,
    Ardian Nata Atmaja, "BPS Skyrmions of Generalized Skyrme Model In Higher Dimensions",
-   arXiv:2108.08694 (v1), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
+   arXiv:2108.08694 (v3), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -38,7 +38,7 @@ import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 Formalization of Sections 1–2 (combinatorics, Girard–Newton recurrence, generalized static Skyrme
 Lagrangian via strain-tensor invariants and antisymmetrized tensor contractions, metric-weighted
 strain tensor, cofactor tensor `Hᵢʲ(n, d)`, and sphere-constraint derivative identities) from
-Fadhilla–Gunara–Atmaja (`arXiv:2108.08694v1`).
+Fadhilla–Gunara–Atmaja (`arXiv:2108.08694v3`).
 
 ## Main declarations
 
@@ -73,7 +73,7 @@ section GirardNewton
 /-- **Girard–Newton recurrence** for elementary symmetric polynomials and power sums in
 `MvPolynomial σ R`: for all `k : ℕ`,
 `k * e_k = ∑ i ∈ Icc 1 k, (-1)^(i - 1) * e_{k - i} * p_i`.
-(Equation (3) of `arXiv:2108.08694v1` prints `e_{k-1}` in place of `e_{k-i}`.) -/
+(Equation (3) of `arXiv:2108.08694v3` prints `e_{k-1}` in place of `e_{k-i}`.) -/
 theorem newtonGirardRecurrence {σ R : Type*} [Fintype σ] [CommRing R] (k : ℕ) :
     (k : MvPolynomial σ R) * MvPolynomial.esymm σ R k =
       ∑ i ∈ Finset.Icc 1 k,
@@ -243,7 +243,7 @@ end StrainTensors
 section GeneralizedLagrangian
 
 /-- Antisymmetrized `2n`-derivative Skyrme Lagrangian density
-`ℒ_{2n} = (n!)⁻² ∑_{I, A} (det J[A, I])²` (eq. (98) of `arXiv:2108.08694v1`). -/
+`ℒ_{2n} = (n!)⁻² ∑_{I, A} (det J[A, I])²` (eq. (98) of `arXiv:2108.08694v3`). -/
 noncomputable def skyrmeTermAntisym {d : ℕ} (n : ℕ)
     (J : Matrix (Fin (d + 1)) (Fin d) ℝ) : ℝ :=
   (Nat.factorial n : ℝ) ^ (-2 : ℤ) *
@@ -300,7 +300,7 @@ theorem skyrmeTermAntisym_top {d : ℕ} (J : Matrix (Fin (d + 1)) (Fin d) ℝ) :
   rfl
 
 /-- **Generalized static Skyrme Lagrangian** in `d` spatial dimensions (eq. (86) / (102) of
-`arXiv:2108.08694v1`): `ℒ = -(γ₀ V + ∑_{n=1}^d γ_n ℒ_{2n})`. -/
+`arXiv:2108.08694v3`): `ℒ = -(γ₀ V + ∑_{n=1}^d γ_n ℒ_{2n})`. -/
 noncomputable def generalizedSkyrmeLagrangian (d : ℕ) (γ₀ : ℝ) (γ : ℕ → ℝ) (V : ℝ)
     (J : Matrix (Fin (d + 1)) (Fin d) ℝ) : ℝ :=
   -(γ₀ * V + ∑ n ∈ Finset.Icc 1 d, γ n * skyrmeTermAntisym n J)
@@ -333,7 +333,7 @@ end GeneralizedLagrangian
 
 section CofactorTensor
 
-/-- Cofactor tensor `Hᵢʲ(n, d)` of eq. (125) in `arXiv:2108.08694v1`:
+/-- Cofactor tensor `Hᵢʲ(n, d)` of eq. (125) in `arXiv:2108.08694v3`:
 `Hᵢʲ(n, d) = ε_{i i₂…i_n k_{n+1}…k_d} ε^{j j₂…j_n k_{n+1}…k_d} ∏_{m=2}^n D_{j_m}^{i_m}`.
 The summation runs over permutations `σ, τ` of `Fin d` satisfying `σ 0 = i`, `τ 0 = j`, and
 `σ m = τ m` on tail indices `n ≤ m.val`, weighted by Levi-Civita signs. For `d = 0`, `Fin 0`
@@ -659,7 +659,7 @@ private lemma card_perm_fixing_at_zero_and_subset {n d : ℕ} (hn1 : 1 ≤ n) (h
     rw [Fintype.card_equiv eT, Fintype.card_coe, hP₂_card]
   rw [e1_eq, e2_eq]
 
-/-- **Diagonal form of the cofactor tensor** (Section 2 of `arXiv:2108.08694v1`): for a diagonal
+/-- **Diagonal form of the cofactor tensor** (Section 2 of `arXiv:2108.08694v3`): for a diagonal
 strain tensor `D = Matrix.diagonal lam` and `1 ≤ n ≤ d`,
 `skyrmeCofactorH n d (Matrix.diagonal lam) i j =
   if i = j then (n - 1)! * (d - n)! * e_{n-1}(lam with λᵢ ↦ 0) else 0`. -/
@@ -844,7 +844,7 @@ end CofactorTensor
 
 section SphereConstraintIdentities
 
-/-- **First-order sphere-constraint differential identity** (`impEq1` of `arXiv:2108.08694v1`):
+/-- **First-order sphere-constraint differential identity** (`impEq1` of `arXiv:2108.08694v3`):
 if `φ : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin (d + 1))` satisfies `‖φ y‖ ^ 2 = 1` for
 all `y` and is differentiable at `x`, then `⟪φ x, ∂_i φ x⟫ = 0`, i.e.,
 `∑ a, φ x a * ∂_i φ x a = 0`. -/
@@ -868,7 +868,7 @@ theorem skyrmeField_inner_deriv_eq_zero {d : ℕ}
   rw [PiLp.inner_apply] at hinner0
   simpa [RCLike.inner_apply, conj_trivial, mul_comm] using hinner0
 
-/-- **Second-order sphere-constraint differential identity** (`impEq2` of `arXiv:2108.08694v1`):
+/-- **Second-order sphere-constraint differential identity** (`impEq2` of `arXiv:2108.08694v3`):
 for `ContDiff ℝ 2 φ` with `∀ y, ‖φ y‖ ^ 2 = 1`, differentiating `∑ a, φ y a * ∂_i φ y a = 0` in
 direction `j` yields
 `∑ a, φ x a * (fderiv ℝ (fun y ↦ ∂_i φ y) x (e_j)) a = -(Jᵀ J)_{ij}`. -/

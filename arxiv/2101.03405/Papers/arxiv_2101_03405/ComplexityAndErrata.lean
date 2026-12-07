@@ -11,12 +11,12 @@ module
 -/
 
 public import PaperLib.Optimization.Fractional.ConvexSurrogates
-public import PaperLib.Optimization.Fractional.RatioQuadTransform
 public import Papers.arxiv_2101_03405.AugmentedLagrangian
 public import Papers.arxiv_2101_03405.Convexification
 public import Papers.arxiv_2101_03405.Decomposition
 public import Papers.arxiv_2101_03405.Defs
 
+import PaperLib.Optimization.Fractional.RatioQuadTransform
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Fintype.Prod
@@ -40,14 +40,15 @@ in Sliced Multi-Cell Mobile Edge Computing (MEC) Systems*, `arXiv:2101.03405v1`)
 - **Problem dimension and complexity bounds (Section V)**: `p1VarCount`, `p1IneqCount`,
   `p2VarCount`, `almMultiplierCount`, `p2TotalDim`, `p1VarCount_eq_card`, `p2VarCount_eq_card`,
   `ipm_barrier_steps_bound`, `p1_ipm_outer_steps_bound`, `p2VarCount_le_mul_kum`,
-  `p2_alm_iter_cost_le_mul_kum_sq`, `p2TotalDim_sq_le_mul_kum_sq`, and the unbounded-`N` witness
-  `exists_p2VarCount_gt_mul_kum_sq`.
-- **Literal vs. repaired formulation counterexamples**: `literalC1Residual`,
-  `literalC31AggResidual`, `literalLemma1CommTerm`, `literalLemma2Rate`,
-  `exists_feasible_violating_literal_c1`, `exists_literal_c31_agg_nonpos_with_violation`,
-  `exists_literal_am_zero_violating_c6`, `literalLemma1_lt_div_of_half_lt`,
-  `exists_literal_lemma1_lt_true_commDelay`, `exists_literal_lemma2_ne_rateSurrogate`, and
-  `exists_rateSurrogateArg_neg`.
+  `p2_alm_iter_cost_le_mul_kum_sq`, `p2TotalDim_sq_le_mul_kum_sq`, `almDualUpdateOps`,
+  `almDualUpdateOps_eq_sum_blocks`, `almAuxUpdateOps`, `almIterOps`, `almIterOps_le_mul_kum_sq`,
+  `exists_almIterOps_bigO`, and the unbounded-`N` witness `exists_p2VarCount_gt_mul_kum_sq`.
+- **Literal vs. repaired formulation counterexamples**: `literalIpmBarrierSteps`,
+  `literalC1Residual`, `literalC31AggResidual`, `literalLemma1CommTerm`, `literalLemma2Rate`,
+  `exists_literal_ipm_bound_insufficient`, `exists_feasible_violating_literal_c1`,
+  `exists_literal_c31_agg_nonpos_with_violation`, `exists_literal_am_zero_violating_c6`,
+  `literalLemma1_lt_div_of_half_lt`, `exists_literal_lemma1_lt_true_commDelay`,
+  `exists_literal_lemma2_ne_rateSurrogate`, and `exists_rateSurrogateArg_neg`.
 
 ## Source correspondence
 
@@ -73,7 +74,7 @@ from Sections III–V (Eq. (7), Eq. (12), Eq. (14), Eq. (15), Eqs.
    positivity condition `0 < rateSurrogateArg` (`exists_rateSurrogateArg_neg`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2101_03405
 
@@ -83,6 +84,7 @@ section ComplexityBounds
 
 /-- Number of scalar decision variables `y_{u,0}` and `y_{u,j}` in subproblem `P1`: `U * (M + 1)`.
 -/
+@[expose]
 def p1VarCount (M U : ℕ) : ℕ := U * (M + 1)
 
 /-- Definitional unfolding of `p1VarCount`. -/
@@ -97,6 +99,7 @@ theorem p1VarCount_eq_card (M U : ℕ) :
 
 /-- Scalar inequality constraint count `U + M + 2 * U * (M + 1)` for `P1` (`C_4`, `C_5`, and
 two-sided `C_9`). -/
+@[expose]
 def p1IneqCount (M U : ℕ) : ℕ := U + M + 2 * U * (M + 1)
 
 /-- Definitional unfolding of `p1IneqCount`. -/
@@ -104,6 +107,7 @@ lemma p1IneqCount_def (M U : ℕ) : p1IneqCount M U = U + M + 2 * U * (M + 1) :=
 
 /-- Number of primal scalar variables `(x_{u,n}, p_{u,n}, f_{u,j})` in `RadioComputeAlloc M N U`:
 `2 * U * N + U * M`. -/
+@[expose]
 def p2VarCount (M N U : ℕ) : ℕ := 2 * U * N + U * M
 
 /-- Definitional unfolding of `p2VarCount`. -/
@@ -117,6 +121,7 @@ theorem p2VarCount_eq_card (M N U : ℕ) :
 
 /-- Total number of dual multipliers in `AugLagMultipliers M N K U`:
 `U + 2 * K + M * N + 2 * U * N`. -/
+@[expose]
 def almMultiplierCount (M N K U : ℕ) : ℕ := U + 2 * K + M * N + 2 * U * N
 
 /-- Definitional unfolding of `almMultiplierCount`. -/
@@ -124,6 +129,7 @@ lemma almMultiplierCount_def (M N K U : ℕ) :
     almMultiplierCount M N K U = U + 2 * K + M * N + 2 * U * N := rfl
 
 /-- Combined primal, dual, and auxiliary variable dimension for `P2` under ALM. -/
+@[expose]
 def p2TotalDim (M N K U : ℕ) : ℕ := p2VarCount M N U + almMultiplierCount M N K U + U + U * N
 
 /-- Definitional unfolding of `p2TotalDim`. -/
@@ -257,30 +263,206 @@ theorem exists_p2VarCount_gt_mul_kum_sq (C : ℝ) {K U M : ℕ}
   push_cast
   exact hN.trans_le h2U
 
+/-- Operational scalar operation count for evaluating all six constraint residual blocks
+(`C_3, C_7, C_1, C_6, C_{2,2}, C_{3,1}`) and performing projected dual multiplier updates in
+`MECNetwork.augLagMultiplierUpdate`. -/
+@[expose]
+def almDualUpdateOps (M N K U : ℕ) : ℕ :=
+  5 * U * N + U * M + M * N + U + 2 * K
+
+/-- Definitional unfolding of `almDualUpdateOps`. -/
+lemma almDualUpdateOps_def (M N K U : ℕ) :
+    almDualUpdateOps M N K U = 5 * U * N + U * M + M * N + U + 2 * K := rfl
+
+/-- Exact blockwise accounting of `almDualUpdateOps` on any `net : MECNetwork M N K U`, summing
+scalar residual-plus-update operations across all `U` users, `K` slice sets `net.sliceUsers k`,
+`M` cell sets `net.cellUsers j`, and coordinatewise `C_{2,2}`, `C_{3,1}` terms. -/
+theorem almDualUpdateOps_eq_sum_blocks {M N K U : ℕ} (net : MECNetwork M N K U) :
+    almDualUpdateOps M N K U =
+      (∑ _ : Fin U, (N + 1)) +
+      (∑ k : Fin K, ((net.sliceUsers k).card * M + 1)) +
+      (∑ j : Fin M, N * ((net.cellUsers j).card + 1)) +
+      (∑ k : Fin K, ((net.sliceUsers k).card * N + 1)) +
+      U * N + U * N := by
+  have hSlice : ∑ k : Fin K, (net.sliceUsers k).card = U := by
+    simpa using sum_sliceUsers_eq_sum net (fun _ ↦ (1 : ℕ))
+  have hCell : ∑ j : Fin M, (net.cellUsers j).card = U := by
+    simpa using sum_cellUsers_eq_sum net (fun _ ↦ (1 : ℕ))
+  simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_fin, smul_eq_mul,
+    ← Finset.sum_mul, ← Finset.mul_sum, mul_add, hSlice, hCell, almDualUpdateOps_def]
+  ring
+
+/-- Operational scalar update count for Step 3's closed-form auxiliary variables
+`t_u = p2QuadAux P u` (`U` ops) and `z_{u,n} = rateSurrogateAux P u n` (`U * N` ops). -/
+@[expose]
+def almAuxUpdateOps (N U : ℕ) : ℕ := U + U * N
+
+/-- Definitional unfolding of `almAuxUpdateOps`. -/
+lemma almAuxUpdateOps_def (N U : ℕ) : almAuxUpdateOps N U = U + U * N := rfl
+
+/-- Operational per-iteration step-count model for an ALM+MM iteration solving the smooth `P2`
+subproblem with dense quadratic (`quadCoeff * p2TotalDim^2`) and linear (`linCoeff * p2TotalDim`)
+work, plus `almDualUpdateOps` and `almAuxUpdateOps`. -/
+@[expose]
+def almIterOps (quadCoeff linCoeff M N K U : ℕ) : ℕ :=
+  quadCoeff * (p2TotalDim M N K U) ^ 2 + linCoeff * p2TotalDim M N K U +
+    almDualUpdateOps M N K U + almAuxUpdateOps N U
+
+/-- Definitional unfolding of `almIterOps`. -/
+lemma almIterOps_def (quadCoeff linCoeff M N K U : ℕ) :
+    almIterOps quadCoeff linCoeff M N K U =
+      quadCoeff * (p2TotalDim M N K U) ^ 2 + linCoeff * p2TotalDim M N K U +
+        almDualUpdateOps M N K U + almAuxUpdateOps N U := rfl
+
+/-- Explicit fixed-`N` `O((K U M)^2)` bound on the full operational ALM+MM iteration step count
+`almIterOps` for all `1 ≤ K`, `1 ≤ U`, and `1 ≤ M`. -/
+theorem almIterOps_le_mul_kum_sq {quadCoeff linCoeff M N K U : ℕ}
+    (hK : 1 ≤ K) (hU : 1 ≤ U) (hM : 1 ≤ M) :
+    (almIterOps quadCoeff linCoeff M N K U : ℝ) ≤
+      ((quadCoeff : ℝ) * (6 * (N : ℝ) + 5) ^ 2 + (linCoeff : ℝ) * (6 * (N : ℝ) + 5) +
+        (7 * (N : ℝ) + 5)) * ((K : ℝ) * (U : ℝ) * (M : ℝ)) ^ 2 := by
+  have hUN : U * N ≤ K * U * M * N := by
+    calc U * N = 1 * U * 1 * N := by ring
+      _ ≤ K * U * M * N := by gcongr
+  have hMN : M * N ≤ K * U * M * N := by
+    calc M * N = 1 * 1 * M * N := by ring
+      _ ≤ K * U * M * N := by gcongr
+  have hU1 : U ≤ K * U * M := by
+    calc U = 1 * U * 1 := by ring
+      _ ≤ K * U * M := by gcongr
+  have hK1 : K ≤ K * U * M := by
+    calc K = K * 1 * 1 := by ring
+      _ ≤ K * U * M := by gcongr
+  have hUM : U * M ≤ K * U * M := by
+    calc U * M = 1 * U * M := by ring
+      _ ≤ K * U * M := by gcongr
+  have hDim : p2TotalDim M N K U ≤ (6 * N + 5) * (K * U * M) := by
+    rw [p2TotalDim_def, p2VarCount_def, almMultiplierCount_def]
+    calc
+      2 * U * N + U * M + (U + 2 * K + M * N + 2 * U * N) + U + U * N
+          = 5 * (U * N) + (M * N) + U * M + 2 * U + 2 * K := by ring
+      _ ≤ 5 * (K * U * M * N) + (K * U * M * N) + (K * U * M) + 2 * (K * U * M) +
+            2 * (K * U * M) := by gcongr
+      _ = (6 * N + 5) * (K * U * M) := by ring
+  have hDualAux : almDualUpdateOps M N K U + almAuxUpdateOps N U ≤ (7 * N + 5) * (K * U * M) := by
+    rw [almDualUpdateOps_def, almAuxUpdateOps_def]
+    calc
+      5 * U * N + U * M + M * N + U + 2 * K + (U + U * N)
+          = 6 * (U * N) + (M * N) + U * M + 2 * U + 2 * K := by ring
+      _ ≤ 6 * (K * U * M * N) + (K * U * M * N) + (K * U * M) + 2 * (K * U * M) +
+            2 * (K * U * M) := by gcongr
+      _ = (7 * N + 5) * (K * U * M) := by ring
+  have hKUM : 1 ≤ K * U * M := by
+    calc 1 = 1 * 1 * 1 := by ring
+      _ ≤ K * U * M := by gcongr
+  have hKUM_sq : K * U * M ≤ (K * U * M) ^ 2 := by
+    calc K * U * M = (K * U * M) * 1 := by ring
+      _ ≤ (K * U * M) * (K * U * M) := by gcongr
+      _ = (K * U * M) ^ 2 := by ring
+  have hNat : almIterOps quadCoeff linCoeff M N K U ≤
+      (quadCoeff * (6 * N + 5) ^ 2 + linCoeff * (6 * N + 5) + (7 * N + 5)) *
+        (K * U * M) ^ 2 := by
+    rw [almIterOps_def]
+    calc
+      quadCoeff * (p2TotalDim M N K U) ^ 2 + linCoeff * p2TotalDim M N K U +
+          almDualUpdateOps M N K U + almAuxUpdateOps N U
+          = quadCoeff * (p2TotalDim M N K U) ^ 2 + linCoeff * p2TotalDim M N K U +
+              (almDualUpdateOps M N K U + almAuxUpdateOps N U) := by ring
+      _ ≤ quadCoeff * ((6 * N + 5) * (K * U * M)) ^ 2 +
+              linCoeff * ((6 * N + 5) * (K * U * M)) + (7 * N + 5) * (K * U * M) := by
+            gcongr
+      _ ≤ quadCoeff * ((6 * N + 5) * (K * U * M)) ^ 2 +
+              linCoeff * ((6 * N + 5) * (K * U * M) ^ 2) +
+              (7 * N + 5) * (K * U * M) ^ 2 := by
+            gcongr
+      _ = (quadCoeff * (6 * N + 5) ^ 2 + linCoeff * (6 * N + 5) + (7 * N + 5)) *
+            (K * U * M) ^ 2 := by ring
+  exact_mod_cast hNat
+
+/-- Fixed-`N` existential `O((K U M)^2)` complexity theorem for `almIterOps`. -/
+theorem exists_almIterOps_bigO (quadCoeff linCoeff N : ℕ) :
+    ∃ C : ℝ, ∀ {M K U : ℕ}, 1 ≤ K → 1 ≤ U → 1 ≤ M →
+      (almIterOps quadCoeff linCoeff M N K U : ℝ) ≤
+        C * ((K : ℝ) * (U : ℝ) * (M : ℝ)) ^ 2 :=
+  ⟨(quadCoeff : ℝ) * (6 * (N : ℝ) + 5) ^ 2 + (linCoeff : ℝ) * (6 * (N : ℝ) + 5) +
+      (7 * (N : ℝ) + 5),
+    fun hK hU hM ↦ almIterOps_le_mul_kum_sq hK hU hM⟩
+
 end ComplexityBounds
 
 /-! ### Compiled-source discrepancy counterexamples -/
 
 section ErrataCounterexamples
 
+/-- Literal Section V IPM barrier formula `\log((C / (t_0 \xi)) / \epsilon)` placing `\xi` inside
+the numerator ratio instead of dividing by `\log \xi`. -/
+@[expose]
+noncomputable def literalIpmBarrierSteps (C t₀ ξ ε : ℝ) : ℝ :=
+  Real.log ((C / (t₀ * ξ)) / ε)
+
+/-- Definitional unfolding of `literalIpmBarrierSteps`. -/
+lemma literalIpmBarrierSteps_def (C t₀ ξ ε : ℝ) :
+    literalIpmBarrierSteps C t₀ ξ ε = Real.log ((C / (t₀ * ξ)) / ε) := rfl
+
+/-- Counterexample showing Section V's literal IPM centering formula `literalIpmBarrierSteps` is
+insufficient to guarantee duality gap `C / (t₀ * ξ ^ k) ≤ ε`: at `C = 8, t₀ = 1, ξ = 2, ε = 1`
+and `k = 2`, `literalIpmBarrierSteps 8 1 2 1 = Real.log 4 < 2` holds yet `8 / (1 * 2^2) = 2 > 1`.
+-/
+theorem exists_literal_ipm_bound_insufficient :
+    ∃ (C t₀ ξ ε : ℝ) (k : ℕ),
+      0 < C ∧ 0 < t₀ ∧ 1 < ξ ∧ 0 < ε ∧
+      literalIpmBarrierSteps C t₀ ξ ε ≤ k ∧
+      ε < C / (t₀ * ξ ^ k) := by
+  refine ⟨8, 1, 2, 1, 2, by norm_num, by norm_num, by norm_num, by norm_num, ?_, by norm_num⟩
+  rw [literalIpmBarrierSteps]
+  norm_num
+  have hExp1 : (2 : ℝ) < Real.exp 1 := by linarith [Real.add_one_lt_exp (one_ne_zero : (1 : ℝ) ≠ 0)]
+  have hExp2 : (4 : ℝ) < Real.exp 2 := by
+    have hpow : (2 : ℝ) ^ 2 < (Real.exp 1) ^ 2 := by nlinarith
+    have hexp : (Real.exp 1) ^ 2 = Real.exp 2 := by rw [← Real.exp_nat_mul]; norm_num
+    linarith
+  exact (Real.log_lt_iff_lt_exp (by norm_num)).mpr hExp2 |>.le
+
 /-- Literal `C_1` residual from Eqs. (15) and (18): `\sum_{u \in \mathcal{U}} x_{u,n} - 1`
 summing over all users across all cells rather than `net.cellUsers j`. -/
+@[expose]
 def literalC1Residual {U N : ℕ} (X : Fin U → Fin N → ℝ) (n : Fin N) : ℝ :=
   (∑ u : Fin U, X u n) - 1
 
+/-- Definitional unfolding of `literalC1Residual`. -/
+lemma literalC1Residual_def {U N : ℕ} (X : Fin U → Fin N → ℝ) (n : Fin N) :
+    literalC1Residual X n = (∑ u : Fin U, X u n) - 1 := rfl
+
 /-- Literal aggregated `C_{3,1}` residual from Eqs. (15) and (20):
 `\sum_{u \in \mathcal{U}} \sum_{n \in \mathcal{N}} (p_{u,n} - x_{u,n} P_{\max,u})`. -/
+@[expose]
 def literalC31AggResidual {M N K U : ℕ} (net : MECNetwork M N K U)
     (X P : Fin U → Fin N → ℝ) : ℝ :=
   ∑ u : Fin U, ∑ n : Fin N, (P u n - X u n * net.maxPower u)
 
+/-- Definitional unfolding of `literalC31AggResidual`. -/
+lemma literalC31AggResidual_def {M N K U : ℕ} (net : MECNetwork M N K U)
+    (X P : Fin U → Fin N → ℝ) :
+    literalC31AggResidual net X P =
+      ∑ u : Fin U, ∑ n : Fin N, (P u n - X u n * net.maxPower u) := rfl
+
 /-- Literal Lemma 1 (Eq. (12)) communication delay expression `L / (2 * R^2)` omitting the
 auxiliary variable `t_u` and `T_u^L`. -/
+@[expose]
 noncomputable def literalLemma1CommTerm (L R : ℝ) : ℝ := L / (2 * R ^ 2)
 
+/-- Definitional unfolding of `literalLemma1CommTerm`. -/
+lemma literalLemma1CommTerm_def (L R : ℝ) :
+    literalLemma1CommTerm L R = L / (2 * R ^ 2) := rfl
+
 /-- Literal Lemma 2 (Eq. (14)) rate surrogate omitting the bandwidth factor `B`. -/
+@[expose]
 noncomputable def literalLemma2Rate (s d z : ℝ) : ℝ :=
   Real.logb 2 (1 + Optimization.quadMaxSurrogate s d z)
+
+/-- Definitional unfolding of `literalLemma2Rate`. -/
+lemma literalLemma2Rate_def (s d z : ℝ) :
+    literalLemma2Rate s d z = Real.logb 2 (1 + Optimization.quadMaxSurrogate s d z) := rfl
 
 /-- Counterexample for literal Eqs. (15) and (18): a well-formed 2-cell network and feasible
 frequency-reuse allocation `alloc ∈ net.radioComputeFeasibleSet` satisfy per-cell `c1Residual ≤ 0`

@@ -24,7 +24,7 @@ import Mathlib.Algebra.Order.Floor.Ring
 Formalization of jet subsets, geodesic lemmas, margin $r - 1$ tree-like jet coverings
 (`DefRef{NMNYCF}`, `RemRef{GASS}`), and combinatorial tree-realization specializations from
 Section 5 (`SecRef{EX}`) of Douglas Lenseth and Boris Goldfarb, *"Merging discrete Morse vector
-fields: a case of stubborn geometric parallelization"* (`arXiv:2111.09295v1`, lines 891–960), under
+fields: a case of stubborn geometric parallelization"* (`arXiv:2111.09295v2`, lines 891–960), under
 standard Lean axioms.
 
 ## Formalization Notes formalized

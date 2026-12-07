@@ -34,7 +34,7 @@ import TauCeti.Analysis.ODE.GlobalSolution
 Global Picard continuation via `ODE.globalSolution`, finite-radius radial-pressure zero crossing,
 and global uniqueness (`ODE_solution_unique`) for strongly regular static self-gravitating elastic
 balls, providing the general existence and uniqueness engine underlying Theorems 1–3 of
-`arXiv:2104.11131v1`.
+`arXiv:2104.11131v2`.
 
 ## Main declarations
 

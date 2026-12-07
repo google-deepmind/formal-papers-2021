@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: C. Yalçın Kaya, "Observer Path Planning for
-   Maximum Information", arXiv:2103.02059v1, https://arxiv.org/abs/2103.02059, DOI:
+   Maximum Information", arXiv:2103.02059v2, https://arxiv.org/abs/2103.02059, DOI:
    https://doi.org/10.1080/02331934.2021.2011868. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,7 +23,7 @@ This module derives the Pontryagin Maximum Principle (in minimization form) for 
 `C⁰`-locally optimal trajectories of the curvature-unconstrained problem `(P1)` and establishes
 nonexistence of minimizers for Problem `(P2)` unless `(P1)` attains its infimum along a continuous
 course starting at `θ0`, following C. Yalçın Kaya,
-*Observer Path Planning for Maximum Information* (`arXiv:2103.02059v1`, Sections 2 and 2.2).
+*Observer Path Planning for Maximum Information* (`arXiv:2103.02059v2`, Sections 2 and 2.2).
 
 ## Main declarations
 

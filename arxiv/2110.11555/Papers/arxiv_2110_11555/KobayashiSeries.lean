@@ -22,7 +22,7 @@ import Mathlib.Analysis.Complex.LocallyUniformLimit
 # Canonical Ternary Expansions, Kobayashi's Representation, and Parameter Differentiation
 
 This module formalizes the first part of Section 2 of Dalaklis, Kawamura, Mathis, and Paizanis
-(`arXiv:2110.11555v1`):
+(`arXiv:2110.11555v2`):
 
 1. **Canonical ternary digits and occurrence counts**: 1-indexed canonical ternary digits
    `ternaryDigit x k ∈ {0, 1, 2}` for `x ∈ [0, 1]` (choosing the expansion ending in all `0`'s for
@@ -48,7 +48,7 @@ This module formalizes the first part of Section 2 of Dalaklis, Kawamura, Mathis
 
 ## Source correspondence
 
-* `Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v1`):
+* `Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v2`):
   * `` — `ternaryDigit`, `kobayashiP`, `kobayashiQ`, `kobayashiFun`,
     `kobayashiFun_eq_okamotoFun`, `analyticAt_okamotoFun_param`
   * `` — `kobayashiS`, `kobayashiDerivTerm`, `hasDerivAt_okamotoFun_param`,
@@ -56,7 +56,7 @@ This module formalizes the first part of Section 2 of Dalaklis, Kawamura, Mathis
 
 ## Formalization Notes
 
-* Line 270 of `Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v1`) omits the product-rule
+* Line 270 of `Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v2`) omits the product-rule
   derivative of $a^{n - I_1(1, n)}(1 - 2a)^{I_1(1, n)}$ in the $n \ge 1$ summands of its
   unlabelled formula for $\partial_a F_a(x)$; `not_line270_formula_at_one_ninth` records an
   explicit counterexample at $x = 1/9, a = 1/3$, whereas `` (line 275) uses

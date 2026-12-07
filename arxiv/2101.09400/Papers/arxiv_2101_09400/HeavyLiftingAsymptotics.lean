@@ -20,7 +20,7 @@ public import Papers.arxiv_2101_09400.HeavyLifting
 
 This module proves the sign and asymptotic bounds of Lemma 3.1 (`lemm: heavy-lifting`, `main.tex`
 lines 257–308) of Jaime Arango, *Oscillation time and damping coefficients in a nonlinear
-pendulum* (`arXiv:2101.09400v1`):
+pendulum* (`arXiv:2101.09400v2`):
 
 1. **Positivity of `X(t, x₀, 0)` on `(0, π]`** (`variationalX_conservative_pos`, `main.tex`
    lines 269–277).

@@ -1,10 +1,12 @@
 # The Bernstein Center in Natural Characteristic (`arXiv:2105.06128`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Konstantin Ardakov and Peter Schneider, *"The Bernstein center in natural characteristic"* (`arXiv:2105.06128`, `2021-05-13`).
 
 ## Formalization Notes
 
-**Source**: Konstantin Ardakov, Peter Schneider, *"The Bernstein center in natural characteristic"*, `arXiv:2105.06128` (`2021-05-13`), `main.tex`.
+**Source**: Konstantin Ardakov, Peter Schneider, *"The Bernstein center in natural characteristic"*, `arXiv:2105.06128v2` (`2021-05-13`), `main.tex`.
 
 ### 1. Statement Discrepancy in Corollary `cor:OrbitSumsGen` (Section 5, lines 510–517)
 

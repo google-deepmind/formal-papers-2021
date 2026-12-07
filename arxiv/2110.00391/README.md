@@ -1,5 +1,7 @@
 # Online Primal-Dual Algorithms with Predictions for Packing Problems (`arXiv:2110.00391`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This package formalizes Nguyen Kim Thang and Christoph Durr, *Online Primal-Dual Algorithms with
 Predictions for Packing Problems* (`arXiv:2110.00391`) in Lean 4 under **standard Lean axioms**
 (`propext`, `Classical.choice`, `Quot.sound`).
@@ -17,7 +19,7 @@ axioms (and the sound sub-parts of Lemmas 2 and 3 are proved separately).
 - **Title**: *Online Primal-Dual Algorithms with Predictions for Packing Problems*
 - **Author(s)**: Nguyen Kim Thang, Christoph Durr
 - **Copyright**: Copyright © 2021 Nguyen Kim Thang, Christoph Durr (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.00391 (`arXiv:2110.00391`)
+- **Source**: https://arxiv.org/abs/2110.00391 (`arXiv:2110.00391v1`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -66,35 +68,14 @@ axioms (and the sound sub-parts of Lemmas 2 and 3 are proved separately).
   `Cslib.Algorithms.Lean.Submodular.IsSubmodular.sub_le_sum_marginalGain_full_of_monotone`.
 - `TauCeti.Order.Lattice.Submodular`: `TauCeti.IsSubmodular`.
 
-## Refuted Key Results
-
-All five refuted claims below are disproved directly by `0`-sorry theorems under standard Lean
-axioms satisfying all standing and local hypotheses of `arXiv:2110.00391` (jointly inhabited by
-`Papers.arxiv_2110_00391.packing_standing_hypotheses_nonvacuous`):
-
-- **Lemma 1 (`lem:bound-alpha`, `main.tex:522-536`, `arXiv:2110.00391`)**: disproved by
-  `Papers.arxiv_2110_00391.refute_lemma_bound_alpha`.
-- **Lemma 2 (`lem:packing-primal-feasible`, `main.tex:619-621`, `arXiv:2110.00391`)**: disproved by
-  `Papers.arxiv_2110_00391.refute_lemma_packing_primal_feasible` (feasible prediction, `η = 1`)
-  and `Papers.arxiv_2110_00391.refute_lemma_packing_primal_feasible_infeasible_pred` (unit weights,
-  infeasible prediction, `η = 1/5`). The product-distribution half (`main.tex:677-684`) is sound
-  and proved in `Papers.arxiv_2110_00391.isConfigPrimalFeasible_prodDist`.
-- **Lemma 3 (unlabeled dual feasibility, `main.tex:688-690`, `arXiv:2110.00391`)**: disproved by
-  `Papers.arxiv_2110_00391.refute_lemma_packing_dual_feasible` (`η = 1/2`) and
-  `Papers.arxiv_2110_00391.refute_lemma_packing_dual_feasible_eta_one` (`η = 1`, non-submodular
-  `(1/5, 0)`-locally-smooth objective). The second dual constraint (`main.tex:695-700`) is sound and
-  proved in `Papers.arxiv_2110_00391.algo1_dual_second_constraint`.
-- **Theorem 1 (`thm:packing`, `main.tex:252-262`, `arXiv:2110.00391`)**: disproved for every causal
-  `OnlinePackingAlg` and every `0 < η ≤ 1` by `Papers.arxiv_2110_00391.refute_theorem_packing`.
-- **Proposition 1 (`prop:max-submodular`, `main.tex:825-829`, `arXiv:2110.00391`)**: disproved for
-  every causal `OnlinePackingAlg`, every `0 < η ≤ 1`, and every `c > 0` by
-  `Papers.arxiv_2110_00391.refute_proposition_max_submodular`.
-
-Downstream results not formalized (depend on refuted Section 2 claims): none omitted without a
-direct refutation — every compiled Section 2 claim that fails as stated has an explicit disproof
-theorem above, and every sound Section 2 sub-result and all of Section 3 are formalized in full.
-
 ## Formalization Notes
+
+All five Section 2 claims below that do not hold as stated are disproved directly by `0`-sorry
+theorems under standard Lean axioms satisfying all standing and local hypotheses of
+`arXiv:2110.00391` (jointly inhabited by
+`Papers.arxiv_2110_00391.packing_standing_hypotheses_nonvacuous`). No downstream results are omitted
+without a direct disproof — every compiled Section 2 claim that fails as stated has an explicit
+disproof theorem, and every sound Section 2 sub-result and all of Section 3 are formalized in full.
 
 1. **Universal online impossibility for Theorem 1 (`thm:packing`, `main.tex:252-262`) and
    Proposition 1 (`prop:max-submodular`, `main.tex:825-829`, `arXiv:2110.00391`):** The divergence
@@ -104,7 +85,8 @@ theorem above, and every sound Section 2 sub-result and all of Section 3 are for
    and `d = N`) strictly positive linear (hence monotone submodular and `(1, 1)`-locally-smooth)
    instances with geometrically growing profits `w_j = (2N)^{j+1}` for `j < k` and `1` for `j ≥ k`
    and feasible prediction `x^pred = 0`, prefix causality forces every online algorithm to have
-   worst-case competitive ratio at most `3 / (2N)` (`Papers.arxiv_2110_00391.refute_theorem_packing`,
+   worst-case competitive ratio at most `3 / (2N)` for every causal `OnlinePackingAlg`, every
+   `0 < η ≤ 1`, and every `c > 0` (`Papers.arxiv_2110_00391.refute_theorem_packing`,
    `Papers.arxiv_2110_00391.refute_proposition_max_submodular`), which drops below any
    `Ω(1 / ln(1 + N / η))` bound for sufficiently large `N`.
 2. **Algorithm 1 continuous-time update and Section 2 lemmas (`lem:bound-alpha`,
@@ -115,24 +97,28 @@ theorem above, and every sound Section 2 sub-result and all of Section 3 are for
    `dα_i/dτ = (b̄_{i,e} α_i + ∇_e F(y) / (d ρ)) · (b̄_{i,e} / ∇_e F(y))`. Our formalization
    implements this exact continuous-time ODE (verified by `hasDerivAt_algo1YTraj`,
    `hasDerivAt_algo1AlphaTraj`, and `existsUnique_algo1StopTime`). Under this update:
-   - In Lemma 1 (`main.tex:522-536`), `∇_e F(y)` appears outside the exponential while `α_i`
-     persists across arrivals with arbitrary profit jumps; on `m = 1, n = 2, b = (1, 1),
+   - In Lemma 1 (`lem:bound-alpha`, `main.tex:522-536`), `∇_e F(y)` appears outside the exponential
+     while `α_i` persists across arrivals with arbitrary profit jumps; on `m = 1, n = 2, b = (1, 1),
      w = (1, 100), η = 1, λ = μ = 1, x^pred = 0`, at the start of element 2 we have `α_0 = 1 < 100`
      (`Papers.arxiv_2110_00391.refute_lemma_bound_alpha`).
-   - In Lemma 2 (`main.tex:619-621`), on `m = 1, n = 3, b = (1, 1, 1), w = (1, 100, 10000), η = 1,
-     x^pred = 0`, Algorithm 1 produces `∑_e x_e > 1/2 + 1/4 + 1/4 = 1`
+   - In Lemma 2 (`lem:packing-primal-feasible`, `main.tex:619-621`), on `m = 1, n = 3, b = (1, 1, 1),
+     w = (1, 100, 10000), η = 1, x^pred = 0`, Algorithm 1 produces `∑_e x_e > 1/2 + 1/4 + 1/4 = 1`
      (`Papers.arxiv_2110_00391.refute_lemma_packing_primal_feasible`). Independently, even with
      unit weights `w = (1, 1)`, `b = (1, 1/2)`, `η = 1/5`, and infeasible prediction
      `x^pred = (1, 1)`, the `b̄_{i,e}` branch does not scale the infeasible suffix by `1 / η` and
      violates `∑_e b_{0,e} x_e ≤ 1`
-     (`Papers.arxiv_2110_00391.refute_lemma_packing_primal_feasible_infeasible_pred`).
-   - In Lemma 3 (`main.tex:688-690`), for `η = 1/2` on `m = 1, n = 1, b = (1), w = (1), x^pred = 0`,
-     scaling `b̄_{0,0} = 2` stops the loop at `α_0 = 1/2 < 1 = β_0`
+     (`Papers.arxiv_2110_00391.refute_lemma_packing_primal_feasible_infeasible_pred`). The
+     product-distribution half (`main.tex:677-684`) is sound and proved in
+     `Papers.arxiv_2110_00391.isConfigPrimalFeasible_prodDist`.
+   - In Lemma 3 (unlabeled dual feasibility, `main.tex:688-690`), for `η = 1/2` on `m = 1, n = 1,
+     b = (1), w = (1), x^pred = 0`, scaling `b̄_{0,0} = 2` stops the loop at `α_0 = 1/2 < 1 = β_0`
      (`Papers.arxiv_2110_00391.refute_lemma_packing_dual_feasible`). Independently, even at
      `η = 1`, a non-submodular `(1/5, 0)`-locally-smooth objective with `f(∅) = 0, f({0}) = f({1})
      = 1, f({0,1}) = 10` on `b = I_2` allows `∇_0 F(y)` to increase after element 0 completes,
      leaving `α_0 = 5 < 45 = β_0`
-     (`Papers.arxiv_2110_00391.refute_lemma_packing_dual_feasible_eta_one`).
+     (`Papers.arxiv_2110_00391.refute_lemma_packing_dual_feasible_eta_one`). The second dual
+     constraint (`main.tex:695-700`) is sound and proved in
+     `Papers.arxiv_2110_00391.algo1_dual_second_constraint`.
 3. **Section 3 Ad-Auctions scaling and consistency (`lem:ad-auctions-primal-feasibility`,
    `main.tex:999-1001`; Theorem 2, `main.tex:1024-1027`, `arXiv:2110.00391`):** Algorithm 2's
    unscaled allocation `x` satisfies `(1 + R_max)`-approximate primal feasibility

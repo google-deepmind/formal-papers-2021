@@ -40,7 +40,7 @@ Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2111.09447v1` (`paper_revised_toarxiv.tex`): Appendix C.2.
+- `arXiv:2111.09447v3` (`paper_revised_toarxiv.tex`): Appendix C.2.
 
 ## Formalization Notes
 

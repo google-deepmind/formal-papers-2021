@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maxime Bombar, Alain Couvreur, "Right-hand
-   side decoding of Gabidulin code and applications", arXiv:2112.07322 (v1),
+   side decoding of Gabidulin code and applications", arXiv:2112.07322 (v2),
    https://arxiv.org/abs/2112.07322. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 # Full-Length Right-Hand Side Decoding of Gabidulin Codes ($n = m$)
 
 Formalizes Section 2.1 of Maxime Bombar and Alain Couvreur, *Right-hand side decoding of
-Gabidulin code and applications* (`arXiv:2112.07322v1`):
+Gabidulin code and applications* (`arXiv:2112.07322v2`):
 * `exists_monic_range_eq_subspace`: existence of a monic $q$-polynomial of $q$-degree $m - d$
   whose image equals a prescribed $d$-dimensional $K$-subspace of $L$.
 * `exists_unique_rightAnnihilator`: Proposition 1 (`prop:right_annihilator`), existence and

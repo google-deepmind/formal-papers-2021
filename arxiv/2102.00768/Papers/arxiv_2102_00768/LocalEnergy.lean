@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Ali Hamza, Hatem Zaag, "The Blow-Up
-   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v1,
+   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v2,
    https://arxiv.org/abs/2102.00768, DOI: https://doi.org/10.1007/s00205-022-01760-w. Public
    domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Localized Weighted Energy Bounds, Ball $L^{p-\varepsilon+1}$ and Gradient Estimates
 
 Establishes the two-sided localized weighted energy estimates for `localEnergy` with smooth radial
-cutoff `radialCutoff R` from Hamza–Zaag (`arXiv:2102.00768v1`), parameterized cleanly in the
+cutoff `radialCutoff R` from Hamza–Zaag (`arXiv:2102.00768v2`), parameterized cleanly in the
 polynomial growth rate $\gamma \ge 0$ (`HasGlobalSimilarityBounds`) so both Section 2
 ($\gamma = b + 1$) and Section 3.3 ($\gamma = 0$) reuse the exact same theorems:
 
@@ -45,7 +45,7 @@ polynomial growth rate $\gamma \ge 0$ (`HasGlobalSimilarityBounds`) so both Sect
 Formalizes Appendix C (`\label{ap:upELc}`, `\eqref{E011bis2020}`–`\eqref{bis222}`),
 Proposition 2.6 (`\label{prop:upElc}`, `\eqref{Eloc1}`), Lemma 2.7 (`\label{rema:boundLpW12}`,
 `\eqref{31oct123}`), and Lemma 2.8 (`\label{lemm:tmpq2}`, `\eqref{equ:boundLp123}`) in
-`main.tex` (`arXiv:2102.00768v1`).
+`main.tex` (`arXiv:2102.00768v2`).
 
 ## Formalization notes
 

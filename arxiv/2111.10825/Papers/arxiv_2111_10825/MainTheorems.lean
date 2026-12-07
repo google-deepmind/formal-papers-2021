@@ -1,13 +1,13 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jingbo Liu, "g-invariant on unary Hermitian
-   lattices over imaginary quadratic fields with class number 2 or 3", arXiv:2111.10825,
-   https://arxiv.org/abs/2111.10825, DOI: https://doi.org/10.1016/j.jalgebra.2022.12.007.
-   Original paper copyright (c) 2023 the author(s), licensed under CC BY 4.0
+   lattices over imaginary quadratic fields with class number 2 or 3", arXiv:2111.10825v3,
+   https://arxiv.org/abs/2111.10825v3, DOI: https://doi.org/10.1016/j.jalgebra.2022.12.007.
+   Original paper copyright (c) 2021 Jingbo Liu, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
+   author is implied. See README.md.
 -/
 
 public import Papers.arxiv_2111_10825.ClassNumberTwoA
@@ -23,7 +23,7 @@ import TauCeti.NumberTheory.ClassNumberOne.HeegnerNumbers
 # Main Theorems and Appendices: Global Classification for Class Number 1, 2, and 3
 
 Assembles the complete paper-level results of Jingbo Liu, *g-invariant on unary Hermitian lattices
-over imaginary quadratic fields with class number 2 or 3* (`arXiv:2111.10825`):
+over imaginary quadratic fields with class number 2 or 3* (`arXiv:2111.10825v3`):
 
 1. **Class-number-1 unary classification (Section 1, lines 133–136)**, proved under standard Lean
    axioms:
@@ -34,7 +34,7 @@ over imaginary quadratic fields with class number 2 or 3* (`arXiv:2111.10825`):
    - `Papers.arxiv_2111_10825.IsIsometric.scaleIdeal_eq`
    - `Papers.arxiv_2111_10825.eq_one_of_isUnimodular_modelUnaryLattice`
    - `Papers.arxiv_2111_10825.not_isIsometric_modelUnaryLattice_of_classGroup_ne`
-3. **Theorem 3.1 (`\label{Thm1}`) and Appendix 1 / Table 1 (`\label{Sec:App1}`)**:
+3. **Theorem 3.1 and Appendix 1 / Table 1**:
    - `Papers.arxiv_2111_10825.classNumberTwoTable` (explicit 18-row table)
    - `Papers.arxiv_2111_10825.theorem_3_1_explicit`,
      `Papers.arxiv_2111_10825.appendix_1_explicit` (all 18 fields under standard Lean axioms)
@@ -42,7 +42,7 @@ over imaginary quadratic fields with class number 2 or 3* (`arXiv:2111.10825`):
      `Papers.arxiv_2111_10825.appendix_1` (quantified over all positive squarefree `d` with
      `h(ℚ(√(-d))) = 2`, via `classNumber_imagQuad_eq_two_iff` backed by the single
      registered megatheorem `imagQuad_classNumber_two_and_three_complete`)
-4. **Theorem 4.2 (`\label{Thm2}`) and Appendix 2 / Table 2 (`\label{Sec:App2}`)**:
+4. **Theorem 4.2 and Appendix 2 / Table 2**:
    - `Papers.arxiv_2111_10825.classNumberThreeTable` (explicit 16-row table)
    - `Papers.arxiv_2111_10825.theorem_4_2_explicit`,
      `Papers.arxiv_2111_10825.appendix_2_explicit` (all 16 fields under standard Lean axioms)
@@ -56,14 +56,14 @@ over imaginary quadratic fields with class number 2 or 3* (`arXiv:2111.10825`):
 ## Source correspondence
 
 - `main.tex`:
-  - Section `\label{Sec:Int}` (lines 133–136): `classNumberOne_unary_summary`,
+  - Section 1 (lines 133–136): `classNumberOne_unary_summary`,
     `gInvariantUnary_heegner`.
-  - Section `\label{Sec:Cl2}`, Theorem `\label{Thm1}` (lines 359–450): `classNumberTwoTable`,
+  - Section 3, Theorem 3.1 (lines 359–450): `classNumberTwoTable`,
     `theorem_3_1_explicit`, `theorem_3_1`, `theorem_3_1_gInvariant`.
-  - Section `\label{Sec:Cl3}`, Theorem `\label{Thm2}` (lines 1267–1354): `classNumberThreeTable`,
+  - Section 4, Theorem 4.2 (lines 1267–1354): `classNumberThreeTable`,
     `theorem_4_2_explicit`, `theorem_4_2`, `theorem_4_2_gInvariant`.
-  - Section `\label{Sec:App1}`, Table 1 (lines 2247–2280): `appendix_1_explicit`, `appendix_1`.
-  - Section `\label{Sec:App2}`, Table 2 (lines 2285–2348): `appendix_2_explicit`, `appendix_2`.
+  - Appendix 1, Table 1 (lines 2247–2280): `appendix_1_explicit`, `appendix_1`.
+  - Appendix 2, Table 2 (lines 2285–2348): `appendix_2_explicit`, `appendix_2`.
 
 ## Formalization notes
 
@@ -541,12 +541,12 @@ private lemma unimodular_classNumberThree_pair {d k : ℕ} [NeZero d] (hsf : Squ
 
 end UnimodularInvariants
 
-/-! ### 2. Theorem 3.1 (`\label{Thm1}`) and Appendix 1 / Table 1 (`\label{Sec:App1}`) -/
+/-! ### 2. Theorem 3.1 and Appendix 1 / Table 1 -/
 
 section ClassNumberTwoMain
 
 /-- The complete 18-row classification table `(d, k, s, minR, excl, g)` from Theorem 3.1 and
-Appendix 1 (Table 1) of `arXiv:2111.10825`, where `𝔘₂ = (k, s + ω_d)`. -/
+Appendix 1 (Table 1) of `arXiv:2111.10825v3`, where `𝔘₂ = (k, s + ω_d)`. -/
 @[expose] def classNumberTwoTable : List (ℕ × ℕ × ℤ × ℕ × List ℕ × ℕ) :=
   [(5, 2, 1, 2, excl_5, 3),
    (6, 2, 0, 2, excl_6, 3),
@@ -712,8 +712,8 @@ private lemma eq_of_mem_of_map_fst_nodup {α β : Type*} {l : List (α × β)}
     · exact (hnd.1 (List.mem_map.mpr ⟨x, hx', h1⟩)).elim
     · exact ih hnd.2 hx' hy'
 
-/-- Explicit verification of all 18 rows of Theorem 3.1 (`\label{Thm1}`) and Appendix 1
-(`Table 1`) of `arXiv:2111.10825`, proved strictly under standard Lean axioms. -/
+/-- Explicit verification of all 18 rows of Theorem 3.1 and Appendix 1
+(`Table 1`) of `arXiv:2111.10825v3`, proved strictly under standard Lean axioms. -/
 theorem theorem_3_1_explicit {d k minR g : ℕ} [NeZero d] {s : ℤ} {excl : List ℕ}
     (hrow : (d, k, s, minR, excl, g) ∈ classNumberTwoTable) :
     ∃ hsf : Squarefree d,
@@ -744,10 +744,10 @@ theorem theorem_3_1_explicit {d k minR g : ℕ} [NeZero d] {s : ℤ} {excl : Lis
   rcases Prod.mk.inj heq5 with ⟨rfl, rfl⟩
   exact ⟨hsf, hk_pos, hcl, hdata⟩
 
-/-- Explicit verification of Appendix 1 (Table 1) of `arXiv:2111.10825` under standard Lean axioms:
-for every row in `classNumberTwoTable`, `L₂ = 𝔘₂ v₂` with `h(v₂) = 1 / k` is unimodular, non-free,
-and represents the unique isometry class of non-free unary unimodular Hermitian lattices over
-`ℚ(√(-d))`. -/
+/-- Explicit verification of Appendix 1 (Table 1) of `arXiv:2111.10825v3` under standard Lean
+axioms: for every row in `classNumberTwoTable`, `L₂ = 𝔘₂ v₂` with `h(v₂) = 1 / k` is unimodular,
+non-free, and represents the unique isometry class of non-free unary unimodular Hermitian lattices
+over `ℚ(√(-d))`. -/
 theorem appendix_1_explicit {d k minR g : ℕ} [NeZero d] {s : ℤ} {excl : List ℕ}
     (hrow : (d, k, s, minR, excl, g) ∈ classNumberTwoTable) :
     ∃ hsf : Squarefree d,
@@ -764,7 +764,7 @@ theorem appendix_1_explicit {d k minR g : ℕ} [NeZero d] {s : ℤ} {excl : List
   obtain ⟨hsf, hk, hcl, hne, hprod, hnp, _, _⟩ := theorem_3_1_explicit hrow
   exact ⟨hsf, hk, hcl, unimodular_classNumberTwo_unique hcl hk hne hprod hnp⟩
 
-/-- **Theorem 3.1 (`\label{Thm1}`)** of `arXiv:2111.10825`: for every positive squarefree integer
+/-- **Theorem 3.1** of `arXiv:2111.10825v3`: for every positive squarefree integer
 `d` such that `ℚ(√(-d))` has class number `2`, the set `𝔖_d(1)` of representable positive-definite
 integral unary Hermitian lattices and the exact unary `g`-invariant `g_d(1)` match the unique
 corresponding entry in `classNumberTwoTable`.
@@ -799,7 +799,7 @@ theorem theorem_3_1_gInvariant {d : ℕ} [NeZero d] (hsf : Squarefree d)
       r.2.2.2.2.2 = if r.1 = 5 ∨ r.1 = 6 ∨ r.1 = 15 then 3 else 4 := by decide
   exact hall (d, k, s, minR, excl, g) hmem
 
-/-- **Appendix 1 / Table 1 (`\label{Sec:App1}`)** of `arXiv:2111.10825`: for every positive
+/-- **Appendix 1 / Table 1** of `arXiv:2111.10825v3`: for every positive
 squarefree `d` with `h(ℚ(√(-d))) = 2`, the entry in `classNumberTwoTable` yields the unique
 isometry class of non-free unary unimodular Hermitian lattices over `ℚ(√(-d))`. -/
 theorem appendix_1 {d : ℕ} [NeZero d] (hsf : Squarefree d)
@@ -821,12 +821,12 @@ theorem appendix_1 {d : ℕ} [NeZero d] (hsf : Squarefree d)
 
 end ClassNumberTwoMain
 
-/-! ### 3. Theorem 4.2 (`\label{Thm2}`) and Appendix 2 / Table 2 (`\label{Sec:App2}`) -/
+/-! ### 3. Theorem 4.2 and Appendix 2 / Table 2 -/
 
 section ClassNumberThreeMain
 
 /-- The complete 16-row classification table `(d, k, s, minR, excl, g)` from Theorem 4.2 and
-Appendix 2 (Table 2) of `arXiv:2111.10825`, where `𝔘₂ = (k, s + ω_d)` and
+Appendix 2 (Table 2) of `arXiv:2111.10825v3`, where `𝔘₂ = (k, s + ω_d)` and
 `𝔘₃ = (k, -(s + 1) + ω_d)`. -/
 @[expose] def classNumberThreeTable : List (ℕ × ℕ × ℤ × ℕ × List ℕ × ℕ) :=
   [(23, 2, 0, 2, excl_23, 3),
@@ -962,8 +962,8 @@ private lemma classNumberThreeTable_mem_props {d k minR g : ℕ} {s : ℤ} {excl
         p.1 % 4 = 3 ∧ 0 < p.2 := by decide
     exact hallp (d, k) h2
 
-/-- Explicit verification of all 16 rows of Theorem 4.2 (`\label{Thm2}`) and Appendix 2
-(`Table 2`) of `arXiv:2111.10825`, proved strictly under standard Lean axioms. -/
+/-- Explicit verification of all 16 rows of Theorem 4.2 and Appendix 2
+(`Table 2`) of `arXiv:2111.10825v3`, proved strictly under standard Lean axioms. -/
 theorem theorem_4_2_explicit {d k minR g : ℕ} [NeZero d] {s : ℤ} {excl : List ℕ}
     (hrow : (d, k, s, minR, excl, g) ∈ classNumberThreeTable) :
     ∃ hsf : Squarefree d,
@@ -999,10 +999,10 @@ theorem theorem_4_2_explicit {d k minR g : ℕ} [NeZero d] {s : ℤ} {excl : Lis
   rcases Prod.mk.inj heq5 with ⟨rfl, rfl⟩
   exact ⟨hsf, hd4, hk_pos, hcl, hdata⟩
 
-/-- Explicit verification of Appendix 2 (Table 2) of `arXiv:2111.10825` under standard Lean axioms:
-for every row in `classNumberThreeTable`, `L₂ = 𝔘₂ v₂` and `L₃ = 𝔘₃ v₃` with `h(v_j) = 1 / k` are
-unimodular, non-free, pairwise non-isometric, and exhaust all isometry classes of non-free unary
-unimodular Hermitian lattices over `ℚ(√(-d))`. -/
+/-- Explicit verification of Appendix 2 (Table 2) of `arXiv:2111.10825v3` under standard Lean
+axioms: for every row in `classNumberThreeTable`, `L₂ = 𝔘₂ v₂` and `L₃ = 𝔘₃ v₃` with
+`h(v_j) = 1 / k` are unimodular, non-free, pairwise non-isometric, and exhaust all isometry classes
+of non-free unary unimodular Hermitian lattices over `ℚ(√(-d))`. -/
 theorem appendix_2_explicit {d k minR g : ℕ} [NeZero d] {s : ℤ} {excl : List ℕ}
     (hrow : (d, k, s, minR, excl, g) ∈ classNumberThreeTable) :
     ∃ hsf : Squarefree d,
@@ -1029,7 +1029,7 @@ theorem appendix_2_explicit {d k minR g : ℕ} [NeZero d] {s : ℤ} {excl : List
   exact ⟨hsf, hk, hcl,
     unimodular_classNumberThree_pair hsf hd4 hcl hk rfl rfl hne₂ hprod₂ hnp₂ hne₃ hprod₃⟩
 
-/-- **Theorem 4.2 (`\label{Thm2}`)** of `arXiv:2111.10825`: for every positive squarefree integer
+/-- **Theorem 4.2** of `arXiv:2111.10825v3`: for every positive squarefree integer
 `d` such that `ℚ(√(-d))` has class number `3`, the set `𝔖_d(1)` of representable positive-definite
 integral unary Hermitian lattices and the exact unary `g`-invariant `g_d(1)` match the unique
 corresponding entry in `classNumberThreeTable`.
@@ -1070,7 +1070,7 @@ theorem theorem_4_2_gInvariant {d : ℕ} [NeZero d] (hsf : Squarefree d)
       r.2.2.2.2.2 = if r.1 = 23 then 3 else if r.1 = 907 then 5 else 4 := by decide
   exact hall (d, k, s, minR, excl, g) hmem
 
-/-- **Appendix 2 / Table 2 (`\label{Sec:App2}`)** of `arXiv:2111.10825`: for every positive
+/-- **Appendix 2 / Table 2** of `arXiv:2111.10825v3`: for every positive
 squarefree `d` with `h(ℚ(√(-d))) = 3`, the entry in `classNumberThreeTable` yields the two distinct
 isometry classes of non-free unary unimodular Hermitian lattices over `ℚ(√(-d))`. -/
 theorem appendix_2 {d : ℕ} [NeZero d] (hsf : Squarefree d)

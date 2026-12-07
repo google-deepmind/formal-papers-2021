@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Egor Lappo, Noah A. Rosenberg, "A lattice
    structure for ancestral configurations arising from the relationship between gene trees and
-   species trees", arXiv:2111.10456 (v1), https://arxiv.org/abs/2111.10456, DOI:
+   species trees", arXiv:2111.10456 (v3), https://arxiv.org/abs/2111.10456, DOI:
    https://doi.org/10.1016/j.dam.2023.09.033. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -22,7 +22,7 @@ import Mathlib.Data.Fintype.Basic
 This module formalizes the foundational tree, subtree, and coalescence-ideal definitions from
 Sections 2 and 3 of Egor Lappo (Alimpiev) and Noah A. Rosenberg, *A lattice structure for ancestral
 configurations arising from the relationship between gene trees and species trees*
-(`arXiv:2111.10456v1`), under standard Lean axioms:
+(`arXiv:2111.10456v3`), under standard Lean axioms:
 
 1. **Leaf-labeled binary rooted trees**: uniquely leaf-labeled trees
    (`IsLeafLabeledTree`), bijectively matching leaf label sets (`HasMatchingLabels`), branch trees

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shailesh Trivedi,
    "Bounded point evaluation for operators with the wandering subspace property",
-   arXiv:2109.10846 (v1), https://arxiv.org/abs/2109.10846.
+   arXiv:2109.10846 (v2), https://arxiv.org/abs/2109.10846.
    Original paper copyright (c) 2021 Shailesh Trivedi, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -18,7 +18,7 @@ public import Papers.arxiv_2109_10846.WeightedShiftExamples
 
 Formalization under standard Lean axioms of Example 3.8 from Section 3 of Shailesh Trivedi,
 *Bounded point evaluation for operators with the wandering subspace property*
-(`arXiv:2109.10846v1`):
+(`arXiv:2109.10846v2`):
 
 * Vertex set `Ex38Vertex k = Unit ⊕ (ℕ × Fin k)` modeling the rooted directed tree
   $\mathscr{T}_{k,0}$ ($k \ge 1$ branches), vertex weights `ex38VertexWeight`, root normalization
@@ -50,7 +50,7 @@ Formalization under standard Lean axioms of Example 3.8 from Section 3 of Shaile
 
 ## Source correspondence
 
-* Section 3, Example 3.8 (`arXiv:2109.10846v1`, `main.tex`, lines 901–994): `Ex38Vertex`,
+* Section 3, Example 3.8 (`arXiv:2109.10846v2`, `main.tex`, lines 901–994): `Ex38Vertex`,
   `ex38VertexWeight`, `ex38RootNormSq`, `ex38Op`, `isLeftInvertible_ex38Op`,
   `isAnalyticOperator_cauchyDual_ex38Op`, `hasWanderingSubspaceProperty_ex38Op`,
   `ker_adjoint_ex38Op_iff`, `localSpectralRadius_cauchyDual_ex38Op_le`,
@@ -72,7 +72,7 @@ open scoped ENNReal NNReal InnerProductSpace BigOperators
 section Example38
 
 /-- Vertex set $V = \{(0,0)\} \sqcup (\mathbb{N} \times \mathrm{Fin}\,k)$ of the rooted directed
-tree $\mathscr{T}_{k,0}$ (`arXiv:2109.10846v1`, Example 3.8), where `Sum.inl ()` is $(0,0)$ and
+tree $\mathscr{T}_{k,0}$ (`arXiv:2109.10846v2`, Example 3.8), where `Sum.inl ()` is $(0,0)$ and
 `Sum.inr (m, j)` represents $(m+1, j+1)$ for $m \ge 0$ and $0 \le j < k$. -/
 abbrev Ex38Vertex (k : ℕ) := Unit ⊕ (ℕ × Fin k)
 
@@ -209,7 +209,7 @@ private lemma ex38Fun_tsum_le {k : ℕ} {w : ℕ → ℝ} (hw : ∀ n ≥ 1, 0 <
     rw [mul_pow, sq]; gcongr; exact_mod_cast Nat.le_self_pow (by omega : 2 ≠ 0) (k + 1)
   exact hsum_le.trans (h1.trans h2)
 
-/-- The weighted shift $T$ on $\ell^2(\mathscr{T}_{k,0})$ of Example 3.8 (`arXiv:2109.10846v1`). -/
+/-- The weighted shift $T$ on $\ell^2(\mathscr{T}_{k,0})$ of Example 3.8 (`arXiv:2109.10846v2`). -/
 noncomputable def ex38Op (k : ℕ) (w : ℕ → ℝ) (hw : ∀ n ≥ 1, 0 < w n ∧ w n ≤ 1) :
     lp (fun _ : Ex38Vertex k ↦ ℂ) 2 →L[ℂ] lp (fun _ : Ex38Vertex k ↦ ℂ) 2 :=
   mkLp2Op (ex38Fun w) (fun f g v ↦ by rcases v with _ | ⟨_ | m, j⟩ <;> simp [ex38Fun, mul_add])
@@ -445,7 +445,7 @@ theorem isLeftInvertible_ex38Op {k : ℕ} (hk : 0 < k) {w : ℕ → ℝ}
   have hpos := Complex.ofReal_ne_zero.mpr (ex38VertexWeight_mem_Ioc hw1 (Sum.inr (m + 1, j))).1.ne'
   field_simp [hpos]
 
-/-- Explicit action of the Cauchy dual $T'$ on $e_{(0,0)}$ (`arXiv:2109.10846v1`, Example 3.8). -/
+/-- Explicit action of the Cauchy dual $T'$ on $e_{(0,0)}$ (`arXiv:2109.10846v2`, Example 3.8). -/
 theorem cauchyDual_ex38Op_single_inl {k : ℕ} (hk : 0 < k) {w : ℕ → ℝ}
     (hw1 : ∀ n ≥ 1, 0 < w n ∧ w n ≤ 1) (hw2 : ∃ c > 0, ∀ n ≥ 1, c ≤ w n) :
     cauchyDual (ex38Op k w hw1) (lp.single 2 (Sum.inl ()) 1) = ∑ j : Fin k,
@@ -458,7 +458,7 @@ theorem cauchyDual_ex38Op_single_inl {k : ℕ} (hk : 0 < k) {w : ℕ → ℝ}
   · simp [cauchyDual_ex38Op_apply_inr_succ hk hw1 hw2]
 
 /-- Explicit action of the Cauchy dual $T'$ on $e_{(m+1, j+1)}$
-(`arXiv:2109.10846v1`, Example 3.8). -/
+(`arXiv:2109.10846v2`, Example 3.8). -/
 theorem cauchyDual_ex38Op_single_inr {k : ℕ} (hk : 0 < k) {w : ℕ → ℝ}
     (hw1 : ∀ n ≥ 1, 0 < w n ∧ w n ≤ 1) (hw2 : ∃ c > 0, ∀ n ≥ 1, c ≤ w n) (m : ℕ) (j : Fin k) :
     cauchyDual (ex38Op k w hw1) (lp.single 2 (Sum.inr (m, j)) 1) =
@@ -548,7 +548,7 @@ theorem hasWanderingSubspaceProperty_ex38Op {k : ℕ} (hk : 0 < k) {w : ℕ → 
   (isLeftInvertible_ex38Op hk hw1 hw2).hasWanderingSubspaceProperty_of_isAnalyticOperator_cauchyDual
     (isAnalyticOperator_cauchyDual_ex38Op hk hw1 hw2)
 
-/-- Characterization of $\ker T^*$ for `ex38Op` (`arXiv:2109.10846v1`, Example 3.8):
+/-- Characterization of $\ker T^*$ for `ex38Op` (`arXiv:2109.10846v2`, Example 3.8):
 $g \in \ker T^*$ iff $g$ is orthogonal to $T e_{(0,0)}$ on level $1$ and vanishes at all vertices
 of depth $\ge 2$. -/
 theorem ker_adjoint_ex38Op_iff (k : ℕ) {w : ℕ → ℝ} (hw1 : ∀ n ≥ 1, 0 < w n ∧ w n ≤ 1)
@@ -617,7 +617,7 @@ private lemma ex38_prod_inv_le_of_branch {k : ℕ} {w : ℕ → ℝ} (hw1 : ∀ 
     exact (one_le_inv₀ (ex38_prod_pos hw1 1 (N + 1) le_rfl)).mpr
       (ex38_prod_le_one hw1 1 (N + 1) le_rfl)
 
-/-- Local spectral radius bound on $\ker T^*$ in Example 3.8 (`arXiv:2109.10846v1`):
+/-- Local spectral radius bound on $\ker T^*$ in Example 3.8 (`arXiv:2109.10846v2`):
 $r_{T'}(x) \le \limsup_{n \to \infty} (\lambda_1 \cdots \lambda_n)^{-1/n}$ for every
 $x \in \ker T^*$. -/
 theorem localSpectralRadius_cauchyDual_ex38Op_le {k : ℕ} (hk : 0 < k) {w : ℕ → ℝ}
@@ -782,7 +782,7 @@ theorem localSpectralRadius_cauchyDual_ex38Op_le {k : ℕ} (hk : 0 < k) {w : ℕ
           rw [ENNReal.ofReal_add zero_le_one hδ'_pos.le, ENNReal.ofReal_one]; ring
     _ ≤ L + ε := add_le_add_right hδ'_mul L
 
-/-- Lower bound on the spectral radius of $T'$ in Example 3.8 (`arXiv:2109.10846v1`):
+/-- Lower bound on the spectral radius of $T'$ in Example 3.8 (`arXiv:2109.10846v2`):
 $\liminf_{n \to \infty} \big(\sup_{m \in \mathbb{N}}
 (\lambda_{m+1} \cdots \lambda_{m+n})^{-1}\big)^{1/n} \le r(T')$. -/
 theorem liminf_sup_inv_prod_le_spectralRadius_cauchyDual_ex38Op {k : ℕ} (hk : 0 < k) {w : ℕ → ℝ}
@@ -861,7 +861,7 @@ theorem liminf_sup_inv_prod_le_spectralRadius_cauchyDual_ex38Op {k : ℕ} (hk : 
   filter_upwards [eventually_ge_atTop (1 : ℕ)] with n hn
   exact ENNReal.rpow_le_rpow (hsup_le n hn) (by positivity)
 
-/-- Strict open-disc inclusion in Example 3.8 (`arXiv:2109.10846v1`):
+/-- Strict open-disc inclusion in Example 3.8 (`arXiv:2109.10846v2`):
 $\mathbb{D}(0, r(T')^{-1}) \subsetneq \mathbb{D}(0, r) \subseteq \mathrm{abpe}(T)
 \subseteq \mathrm{bpe}(T)$ where $r = \inf_{x \in \ker T^*} r_{T'}(x)^{-1}$. -/
 theorem eball_inv_spectralRadius_ex38Op_ssubset {k : ℕ} (hk : 0 < k) {w : ℕ → ℝ}
@@ -894,7 +894,7 @@ theorem eball_inv_spectralRadius_ex38Op_ssubset {k : ℕ} (hk : 0 < k) {w : ℕ 
     (Metric.eball_subset_eball hL_inv_le_rinf), hsub_abpe, abpe_subset_bpe T⟩
 
 /-- The weight sequence `ex37Weight` of Example 3.7 satisfies conditions (i)–(iii) of Example 3.8
-(`arXiv:2109.10846v1`). -/
+(`arXiv:2109.10846v2`). -/
 theorem ex37Weight_satisfies_ex38_hypotheses : (∀ n ≥ 1, 0 < ex37Weight n ∧ ex37Weight n ≤ 1) ∧
     (∃ c > 0, ∀ n ≥ 1, c ≤ ex37Weight n) ∧ Filter.limsup (fun n : ℕ ↦
         ENNReal.ofReal ((∏ j ∈ Finset.Icc 1 n, ex37Weight j)⁻¹ ^ (1 / (n : ℝ)))) atTop <

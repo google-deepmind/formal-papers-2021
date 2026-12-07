@@ -28,7 +28,7 @@ action-angle coordinate maps $(Q, K) \leftrightarrow (x, v)$, $Q$-derivatives
 the Jacobian determinant and 2D Lebesgue change-of-variables formula (Lemma 5.5), and
 the small-$\varepsilon$ energy monotonicity of $x_\varepsilon(q, K)$ for Sanchit Chaturvedi and
 Jonathan Luk, *Phase mixing for solutions to 1D transport equation in a confining potential*
-(`arXiv:2109.12402v1`, `Glassey.VP.210924.tex`), in Lean with
+(`arXiv:2109.12402v2`, `Glassey.VP.210924.tex`), in Lean with
 standard axioms.
 
 ## Main declarations

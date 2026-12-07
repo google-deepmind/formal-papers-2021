@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2102.00768"
     source_category: "arxiv"
     arxiv: "2102.00768"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     doi: "10.1007/s00205-022-01760-w"
     venue: "Archive for Rational Mechanics and Analysis"
 

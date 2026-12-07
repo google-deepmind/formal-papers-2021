@@ -1,5 +1,7 @@
 # An Extension of the Geometric Modulus Principle to Holomorphic and Harmonic Functions (`arXiv:2102.07842`)
 
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Matt Hohertz's paper extending Kalantari's Geometric Modulus Principle from nonconstant polynomials to nonconstant holomorphic and harmonic functions and deriving classical maximum principles and zero-set properties as corollaries.
 
 ## Formalization Notes
@@ -56,7 +58,7 @@ Line 213 writes the codomain of $u$ as $\mathbb{C}$ (`u : \Omega \rightarrow \C`
 - **Title**: An extension of the Geometric Modulus Principle to holomorphic and harmonic functions
 - **Author**: Matt Hohertz (Department of Mathematics, Rutgers University)
 - **Copyright**: Copyright © 2021 Matt Hohertz (retained under the Creative Commons Attribution 4.0 International License)
-- **Source**: https://arxiv.org/abs/2102.07842 (`arXiv:2102.07842`, staged TeX source `GeoMod-2021Mar.tex`, initial submission 2021-02-15)
+- **Source**: https://arxiv.org/abs/2102.07842 (`arXiv:2102.07842v5`, staged TeX source `GeoMod-2021Mar.tex`, initial submission 2021-02-15)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`, canonical URL: https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: The original paper is provided "as-is" without warranties or representations of any kind, as set forth in Section 5 (Disclaimer of Warranties and Limitation of Liability) of the CC BY 4.0 Legal Code (https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: The Lean 4 modules under `Papers/arxiv_2102_07842/`, the umbrella module `Papers/arxiv_2102_07842.lean`, and the accompanying documentation files `README.md` are an AI-generated formalization adapted and translated from the source preprint into machine-checked Lean 4 definitions, theorem statements, and proofs. No endorsement by or affiliation with the original author or copyright holder is implied.

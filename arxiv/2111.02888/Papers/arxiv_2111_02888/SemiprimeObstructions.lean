@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yasushi Ieno, "Other special cases of a
-   square problem", arXiv:2111.02888 (v1), https://arxiv.org/abs/2111.02888. Original paper
+   square problem", arXiv:2111.02888 (v2), https://arxiv.org/abs/2111.02888. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Tactic.Positivity
 
 This module formalizes **Corollary 5.2**, **Corollary 5.3**, **Theorem 6**, and all concrete
 examples and exclusions of **Section 3** (*Discussion and Conclusions*) of Yasushi Ieno,
-*Other special cases of a square problem* (`arXiv:2111.02888v1`,
+*Other special cases of a square problem* (`arXiv:2111.02888v2`,
 `square_problem_02.tex`, lines 203–263):
 
 1. **Corollary 5.2 and Corollary 5.3** (`even_leg_eq_of_semiprime_of_not_dvd`,

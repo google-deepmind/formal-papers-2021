@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jahan Claes, Wim van Dam, "Instance
    Independence of Single Layer Quantum Approximate Optimization Algorithm on Mixed-Spin Models
-   at Infinite Size", arXiv:2102.12043v2, https://arxiv.org/abs/2102.12043v2, DOI:
+   at Infinite Size", arXiv:2102.12043v3, https://arxiv.org/abs/2102.12043v3, DOI:
    https://doi.org/10.22331/q-2021-09-15-542. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:

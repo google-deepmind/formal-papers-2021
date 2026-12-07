@@ -1,12 +1,12 @@
 module
 
 public import Papers.arxiv_2108_06627.ClassicalFEM
-public import Papers.arxiv_2108_06627.CompactConvergence
 public import Papers.arxiv_2108_06627.CompactMethod
-public import Papers.arxiv_2108_06627.Interpolation
-public import Papers.arxiv_2108_06627.IntervalBridges
 public import Papers.arxiv_2108_06627.SturmLiouville
 
+import Papers.arxiv_2108_06627.CompactConvergence
+import Papers.arxiv_2108_06627.Interpolation
+import Papers.arxiv_2108_06627.IntervalBridges
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
@@ -19,7 +19,7 @@ Formalization of Sections 3 and 5 and Remark 1 of Baiying Dong and Zhilin Li,
 *A simple third order compact finite element method for 1D BVP*
 (`arXiv:2108.06627v1`, https://arxiv.org/abs/2108.06627):
 
-* **Section 3 (`\label{posterior}`, lines 218–248)**:
+* **Section 3 (lines 218–248)**:
   * Nodal exactness of the classical `P¹` Galerkin FEM solution when `\beta(x) = \beta_0 > 0`
     is constant and `q(x) = 0` (`p1GalerkinSol_eq_nodalP1InterpH10_of_const_coeff`,
     `intervalRepresentativeL_p1GalerkinSol_node_of_const_coeff`).
@@ -31,7 +31,7 @@ Formalization of Sections 3 and 5 and Remark 1 of Baiying Dong and Zhilin Li,
   * Exact coincidence `constCoeffPosteriorSol_eq_compactFemSol` between the Section 3 a posteriori
     corrected solution and the Section 4 variable-coefficient compact FEM solution when
     `\beta(x) = \beta_0` and `q(x) = 0`.
-* **Section 5 (`\label{sec:result}`, Examples 5.1 & 5.2, lines 421–559)**:
+* **Section 5 (Examples 5.1 & 5.2, lines 421–559)**:
   * Joint intended-domain witnesses verifying all standing and theorem hypotheses simultaneously
     on Example 5.1 (`u(x) = \sin(k x)`, `\beta = 1`, `q = 0`, `k = m\pi`, covering `5\pi, 50\pi`)
     and Example 5.2 (`u(x) = \sin(k_1 x)\cos(k_2 x)`, `\beta(x) = e^x`, `q(x) = x^2`,
@@ -60,7 +60,7 @@ Formalization of Sections 3 and 5 and Remark 1 of Baiying Dong and Zhilin Li,
 ## Source correspondence
 
 * `Third_order_1D_FEM_v1.tex` (`arXiv:2108.06627v1`), Section 3
-  (`\label{posterior}`, lines 218–248), Remark 1 (lines 304–307), and Section 5 (lines 421–559).
+  (lines 218–248), Remark 1 (lines 304–307), and Section 5 (lines 421–559).
 -/
 
 public section
@@ -296,7 +296,7 @@ theorem intervalRepresentativeL_p1GalerkinSol_node_of_const_coeff {N : ℕ} {xl 
     projIcc_of_mem hlr.le (hmesh.isIntervalSubdivision.mem_Icc j.succ.castSucc)]
 
 /-- **A posteriori third-order finite element solution** `u_h^{new} = u_h + \psi_f` for constant
-coefficient `\beta(x) = \beta_0 > 0` and `q(x) = 0` (`\label{posterior}`, line 240). -/
+coefficient `\beta(x) = \beta_0 > 0` and `q(x) = 0` (Section 3, line 240). -/
 @[expose] def constCoeffPosteriorSol {N : ℕ} {xl xr β₀ : ℝ} {f : ℝ → ℝ}
     (hlr : xl < xr) (hβ₀ : 0 < β₀)
     (F : W1p volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2)
@@ -425,7 +425,7 @@ theorem constCoeffPosteriorSol_eq_compactFemSol {N : ℕ} {xl xr β₀ : ℝ} {f
       modifiedDirichletSubmodule hlr hβ₀ (fun _ _ ↦ le_rfl) contDiffOn_const
         (exists_wkp_two_const hlr β₀) continuousOn_const (exists_w1p_const hlr 0) hmesh =
       p1DirichletSubmodule hlr hmesh := by
-    change Submodule.span ℝ (Set.range _) = Submodule.span ℝ (Set.range _)
+    rw [modifiedDirichletSubmodule_def, p1DirichletSubmodule_def]
     congr 1
     ext v
     simp only [Set.mem_range]
@@ -610,7 +610,7 @@ private lemma exists_w1p_of_contDiff {xl xr : ℝ} (hlr : xl < xr) {g : ℝ → 
   rw [Wkp.value_firstOrder]
   exact hG
 
-/-- **Section 5 Example 5.1 (`\label{ex1}`, Tables 1–2, lines 421–466)**:
+/-- **Section 5 Example 5.1 (Tables 1–2, lines 421–466)**:
 On `(0, 1)` with `\beta(x) = 1`, `q(x) = 0`, `u(x) = \sin(k x)`
 (`k = m\pi`, `m \in \mathbb{Z} \setminus \{0\}`, covering `k = 5\pi` in Table 1 and
 `k = 50\pi` in Table 2), and `f(x) = k^2 \sin(k x)`, all
@@ -705,7 +705,7 @@ theorem example_5_1_poisson_sine (m : ℤ) (hm : m ≠ 0) :
   obtain ⟨h1, h2, h3, -⟩ := hconv (isStrictIntervalSubdivision_uniformSubdivision h01 N)
   exact ⟨h1, h2, h3⟩
 
-/-- **Section 5 Example 5.2 (`\label{ex2}`, Tables 3–6, lines 469–559)**:
+/-- **Section 5 Example 5.2 (Tables 3–6, lines 469–559)**:
 On `(0, 1)` with variable coefficients `\beta(x) = e^x` (`\beta(x) \ge 1 > 0`) and
 `q(x) = x^2 \ge 0`, exact solution `u(x) = \sin(k_1 x)\cos(k_2 x)` (`k_1 = m_1 \pi`,
 `m_1 \neq 0`, `k_2 = m_2 \pi`,

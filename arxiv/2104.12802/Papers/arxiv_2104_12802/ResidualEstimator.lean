@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sridhar Chellappa, Lihong Feng, Valentin de
    la Rubia, Peter Benner, "Inf-Sup-Constant-Free State Error Estimator for Model Order
-   Reduction of Parametric Systems in Electromagnetics", arXiv:2104.12802 (v1),
+   Reduction of Parametric Systems in Electromagnetics", arXiv:2104.12802 (v3),
    https://arxiv.org/abs/2104.12802. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ This module formalizes the residual-system reduced-order state error estimator $
 its rigorous reliability and degeneracy theory from Section 3 (`sec:new_erest`,
 `subsec:comp_errest`, Remarks 2–3, Algorithm 1 Step 9) and the right-hand side scaling invariance
 remark from Section 5 (Remark 4) of Chellappa, Feng, de la Rubia, and Benner
-(`arXiv:2104.12802v1`), proved under standard Lean axioms.
+(`arXiv:2104.12802v3`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -45,7 +45,7 @@ remark from Section 5 (Remark 4) of Chellappa, Feng, de la Rubia, and Benner
 ## Source correspondence
 
 - `InfSup_Free_Error_Estimation_MPITemplate.tex`
-  (`arXiv:2104.12802v1`):
+  (`arXiv:2104.12802v3`):
   - Eqs. (`eq:sys_resi`), (`eq:rom_sys_resi`), (`eq:err_prop`):
     `isFomSol_linearResidual_error`, `IsResidualRomSol`, `isResidualRomSol_def`,
     `isResidualRomSol_iff`, `isResidualRomSol_iff_mulVec`, `isResidualRomSol_eq_inv_iff`,

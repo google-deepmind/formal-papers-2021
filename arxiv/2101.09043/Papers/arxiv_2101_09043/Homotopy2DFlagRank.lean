@@ -13,11 +13,11 @@ module
 public import Papers.arxiv_2101_09043.Homotopy2DFlags
 
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Papers.arxiv_2101_09043.FlagCounterexample
 
 /-!
 # Flag Connected Components, Column Supports, and Union Row Full Rank in 2D
@@ -33,8 +33,7 @@ Haimei Huo, *Homotopy Methods for Eigenvector-Dependent Nonlinear Eigenvalue Pro
 * `Papers.«arxiv-2101.09043».isZeroConnectedComponent_flagBottomCorner`,
   `Papers.«arxiv-2101.09043».isZeroConnectedComponent_flagTopCorner`,
   `Papers.«arxiv-2101.09043».isZeroConnectedComponent_flagInteriorEven`,
-  `Papers.«arxiv-2101.09043».isZeroConnectedSet_flagInteriorOdd`: Lemma 3.12(ii)–(iv)
-  (`\label{sec3:lemma-span-of-zero-valued-nodes}`).
+  `Papers.«arxiv-2101.09043».isZeroConnectedSet_flagInteriorOdd`: Lemma 3.12(ii)–(iv).
 * `Papers.«arxiv-2101.09043».colSupportOfRows_flagBottomCorner_eq`,
   `Papers.«arxiv-2101.09043».colSupportOfRows_flagTopCorner_eq`,
   `Papers.«arxiv-2101.09043».colSupportOfRows_flagInteriorEven_eq`,
@@ -46,34 +45,33 @@ Haimei Huo, *Homotopy Methods for Eigenvector-Dependent Nonlinear Eigenvalue Pro
   sharp equality, general stencil column-support containment
   (`IsStencilOp.colSupportOfRows_flagOfInterval_subset`), and the `s = 3` counterexample.
 * `Papers.«arxiv-2101.09043».linearIndependent_rows_flag_union`,
-  `Papers.«arxiv-2101.09043».linearIndependent_rows_flagOfInterval_union`: Lemma 3.14
-  (`\label{sec3:lemma-union-row-full-rank-two-zero-sets}`).
+  `Papers.«arxiv-2101.09043».linearIndependent_rows_flagOfInterval_union`: Lemma 3.14.
 
 ## Source correspondence
 
 * `nonlinear_eigenvalue_problem.tex`:
-  * `\label{sec3:lemma-span-of-zero-valued-nodes}` (Lemma 3.12(ii)–(v)):
-    `flagOfInterval`, `isZeroConnectedComponent_flagBottomCorner`,
-    `isZeroConnectedComponent_flagTopCorner`, `isZeroConnectedComponent_flagInteriorEven`,
-    `isZeroConnectedSet_flagInteriorOdd`, `colSupportOfRows_flagBottomCorner_eq`,
-    `colSupportOfRows_flagTopCorner_eq`, `colSupportOfRows_flagInteriorEven_eq`,
+  * Lemma 3.12(ii)–(v) (`nonlinear_eigenvalue_problem.tex:816-826`): `flagOfInterval`,
+    `isZeroConnectedComponent_flagBottomCorner`, `isZeroConnectedComponent_flagTopCorner`,
+    `isZeroConnectedComponent_flagInteriorEven`, `isZeroConnectedSet_flagInteriorOdd`,
+    `colSupportOfRows_flagBottomCorner_eq`, `colSupportOfRows_flagTopCorner_eq`,
+    `colSupportOfRows_flagInteriorEven_eq`,
     `IsStencilOp.zeroRowsOfSet_flagInteriorOdd_iff_and_colSupport_subset`,
     `colSupportOfRows_flagInteriorOdd_eq`, `colSupportOfRows_flagInteriorOdd_eq_of_five_le`,
     `IsStencilOp.colSupportOfRows_flagInteriorOdd_three_eq_diff_of_diag_zero`,
     `exists_counterexample_colSupportOfRows_flagInteriorOdd_three`,
     `not_forall_colSupportOfRows_flagInteriorOdd_eq`
-  * `\label{sec3:lemma-union-row-full-rank-two-zero-sets}` (Lemma 3.14):
+  * Lemma 3.14 (`nonlinear_eigenvalue_problem.tex:991-1000`):
     `IsStencilOp.linearIndependent_rows_flag_union`, `linearIndependent_rows_flag_union`,
     `IsStencilOp.linearIndependent_rows_flagOfInterval_union`,
     `linearIndependent_rows_flagOfInterval_union`
 
 ## Formalization notes
 
-* In Lemma 3.12(v) (`\label{sec3:lemma-span-of-zero-valued-nodes}`,
-  `nonlinear_eigenvalue_problem.tex:824`, `arXiv:2101.09043v1`), the statement asserts
-  `C_G = Γ(G)` across all cases (2), (3), and (4) whenever `s ≥ 3`. For Case (4)
+* In Lemma 3.12(v) (`nonlinear_eigenvalue_problem.tex:824`, `arXiv:2101.09043v1`), the statement
+  asserts `C_G = Γ(G)` across all cases (2), (3), and (4) whenever `s ≥ 3`. For Case (4)
   (`flagInteriorOdd t₀ s`) at `s = 3`, `R_G` is the singleton `{(0, t₀ + 1)}`, so whenever
-  `M((0, t₀ + 1), (0, t₀ + 1)) = 0` one obtains `C_G = G \ {(0, t₀ + 1)} ≠ G`
+  `M((0, t₀ + 1), (0, t₀ + 1)) = 0` one obtains `C_G = G \ {(0, t₀ + 1)} ≠ G` even for
+  parameters `K ∉ U₁` (`K ∉ multipleEigenvalueSet2D`) with strictly negative off-diagonal entries
   (`exists_counterexample_colSupportOfRows_flagInteriorOdd_three`,
   `not_forall_colSupportOfRows_flagInteriorOdd_eq`). Exact equality `C_G = G` holds for all odd
   `s ≥ 5` and at `s = 3` whenever `M((0, t₀ + 1), (0, t₀ + 1)) ≠ 0`
@@ -83,7 +81,7 @@ Haimei Huo, *Homotopy Methods for Eigenvector-Dependent Nonlinear Eigenvalue Pro
   Theorem 3.15.
 -/
 
-@[expose] public section
+public section
 
 open Matrix Set
 open scoped BigOperators
@@ -560,7 +558,7 @@ private lemma stencil_right_ne_of_down_ne {m n : ℕ}
 
 /-- Unified flag `F_γ` associated to a first-column zero-valued interval
 `γ = {(0, j) | t₀ ≤ j < t₀ + s}`. -/
-def flagOfInterval {m : ℕ} (n t₀ s : ℕ) : Set (Fin m × Fin n) :=
+@[expose] def flagOfInterval {m : ℕ} (n t₀ s : ℕ) : Set (Fin m × Fin n) :=
   if t₀ = 0 then flagBottomCorner s
   else if t₀ + s = n then flagTopCorner n s
   else if Even s then flagInteriorEven t₀ s
@@ -1176,60 +1174,15 @@ theorem colSupportOfRows_flagInteriorOdd_eq_of_five_le {m n : ℕ} (hm : 0 < m)
   colSupportOfRows_flagInteriorOdd_eq hm hh₁ hh₂ v β hK lam ht φ hsol ht₀ (by omega) ht₀s hnm hodd
     hγ (Or.inl hs5)
 
-private def cexFlagOddVecQ (i j : ℕ) : ℚ :=
-  if i = 0 then if j = 0 ∨ j = 4 ∨ j = 5 then 1 else 0
-  else if i = 1 then if j = 0 ∨ j = 2 then 0 else -2
-  else if i = 2 then
-    if j = 0 ∨ j = 5 then 3 else if j = 1 then 0 else if j = 2 then 8 else if j = 3 then 4 else 7
-  else if i = 3 then
-    if j = 0 then 0 else if j = 1 then -20 else if j = 2 then -8 else if j = 3 then -28 else -12
-  else if i = 4 then
-    if j = 0 then 37 else if j = 1 then 16 else if j = 2 then 88 else if j = 3 then 36
-    else if j = 4 then 73 else 21
-  else
-    if j = 0 then -32 else if j = 1 then -230 else if j = 2 then -96 else if j = 3 then -294
-    else if j = 4 then -102 else -134
-
-private def cexFlagOddParamQ (i c : ℕ) : ℚ :=
-  if c % 2 = 1 then -1 / 2
-  else if i = 5 then
-    if c = 0 then 423 / 64 else if c = 2 then 12 / 23 else if c = 4 then 5
-    else if c = 6 then 30 / 49 else if c = 8 then 261 / 68 else 183 / 268
-  else 0
-
-private def cexFlagOddVec : Fin 6 × Fin 6 → ℝ := fun p ↦ cexFlagOddVecQ p.1.1 p.2.1
-
-private def cexFlagOddParam : TridiagParam2D 6 6 := fun ic ↦ cexFlagOddParamQ ic.1.1 ic.2.1
-
-private lemma cexFlagOddVecQ_sol (i j : ℕ) (hi : i < 6) (hj : j < 6) :
-    (cexFlagOddParamQ i (2 * j) * cexFlagOddVecQ i j +
-      (if j + 1 < 6 then cexFlagOddParamQ i (2 * j + 1) * cexFlagOddVecQ i (j + 1) else 0) +
-      (if 0 < j then cexFlagOddParamQ i (2 * (j - 1) + 1) * cexFlagOddVecQ i (j - 1) else 0)) +
-    ((1 / 2 : ℚ) * (-((if i + 1 < 6 then cexFlagOddVecQ (i + 1) j else 0) -
-        2 * cexFlagOddVecQ i j + (if 0 < i then cexFlagOddVecQ (i - 1) j else 0)) / 1 ^ 2 -
-      ((if j + 1 < 6 then cexFlagOddVecQ i (j + 1) else 0) - 2 * cexFlagOddVecQ i j +
-        (if 0 < j then cexFlagOddVecQ i (j - 1) else 0)) / 1 ^ 2) +
-      0 * cexFlagOddVecQ i j) - 2 * cexFlagOddVecQ i j = 0 := by
-  interval_cases i <;> interval_cases j <;> norm_num [cexFlagOddVecQ, cexFlagOddParamQ]
-
-private lemma cexFlagOddVec_sol :
-    randomBlockTridiag2D cexFlagOddParam *ᵥ cexFlagOddVec +
-      stiffness2D 1 1 0 *ᵥ cexFlagOddVec - (2 : ℝ) • cexFlagOddVec = 0 := by
-  ext ⟨i, j⟩
-  rw [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, Pi.zero_apply, smul_eq_mul,
-    randomBlockTridiag2D_mulVec_apply, stiffness2D_mulVec_apply,
-    NumericalAnalysis.dirichletLaplacian2DApply_def]
-  have h := congrArg (Rat.cast (K := ℝ)) (cexFlagOddVecQ_sol i.1 j.1 i.2 j.2)
-  dsimp only [cexFlagOddVec, cexFlagOddParam, Pi.zero_apply]
-  split_ifs at h ⊢ <;> push_cast at h ⊢ <;> exact h
-
 /-- Explicit `6 × 6` normalized counterexample at `s = 3` (`t₀ = 1`, `t = 0`, `h₁ = h₂ = 1`,
-`v = 0`, all off-diagonal entries of `K` equal to `-1/2 < 0`): for every `β : ℝ`, `φ` solves
-`homotopy2D (stiffness2D 1 1 0) β 1 1 K φ 2 0 = 0`, has maximal first-column zero interval
-`IsCol0ZeroInterval _ φ 1 3`, yet `colSupportOfRows (homotopyOp2D ...) (zeroRowsOfSet φ
-(flagInteriorOdd 1 3)) = flagInteriorOdd 1 3 \ {(0, 2)} ≠ flagInteriorOdd 1 3`. -/
+`v = 0`, all off-diagonal entries of `K` strictly negative, and `K ∉ multipleEigenvalueSet2D`):
+for every `β : ℝ`, `φ` solves `homotopy2D (stiffness2D 1 1 0) β 1 1 K φ 2 0 = 0`, has maximal
+first-column zero interval `IsCol0ZeroInterval _ φ 1 3`, yet
+`colSupportOfRows (homotopyOp2D ...) (zeroRowsOfSet φ (flagInteriorOdd 1 3)) =
+flagInteriorOdd 1 3 \ {(0, 2)} ≠ flagInteriorOdd 1 3`. -/
 theorem exists_counterexample_colSupportOfRows_flagInteriorOdd_three (β : ℝ) :
     ∃ (K : TridiagParam2D 6 6) (φ : Fin 6 × Fin 6 → ℝ),
+      K ∉ multipleEigenvalueSet2D (stiffness2D 1 1 0) ∧
       (∀ i (j : ℕ) (hj : 2 * j + 1 < 2 * 6 - 1), K (i, ⟨2 * j + 1, hj⟩) < 0) ∧
       homotopy2D (stiffness2D 1 1 0) β 1 1 K φ 2 0 = 0 ∧
       IsCol0ZeroInterval (by decide : 0 < 6) φ 1 3 ∧
@@ -1238,19 +1191,14 @@ theorem exists_counterexample_colSupportOfRows_flagInteriorOdd_three (β : ℝ) 
           flagInteriorOdd 1 3 \ {((0 : Fin 6), (2 : Fin 6))} ∧
       colSupportOfRows (homotopyOp2D (stiffness2D 1 1 0) K 2 0)
         (zeroRowsOfSet φ (flagInteriorOdd 1 3)) ≠ flagInteriorOdd 1 3 := by
+  obtain ⟨h00, h01, h02, h03, h04⟩ := cexFlagOddVec_col0_props
   have hψ_dot_pos : 0 < dotProduct cexFlagOddVec cexFlagOddVec :=
-    lt_of_lt_of_le
-      (by simp [cexFlagOddVec, cexFlagOddVecQ] :
-        (0 : ℝ) < cexFlagOddVec (0, 0) * cexFlagOddVec (0, 0))
+    lt_of_lt_of_le (mul_pos h00 h00)
       (Finset.single_le_sum (fun q _ ↦ mul_self_nonneg (cexFlagOddVec q))
         (Finset.mem_univ ((0 : Fin 6), (0 : Fin 6))))
   let c : ℝ := 1 / Real.sqrt (dotProduct cexFlagOddVec cexFlagOddVec)
   have hc_ne : c ≠ 0 := (one_div_pos.mpr (Real.sqrt_pos.mpr hψ_dot_pos)).ne'
   let φ : Fin 6 × Fin 6 → ℝ := c • cexFlagOddVec
-  have hK_neg : ∀ i (j : ℕ) (hj : 2 * j + 1 < 2 * 6 - 1),
-      cexFlagOddParam (i, ⟨2 * j + 1, hj⟩) < 0 := fun i j hj ↦ by
-    simp only [cexFlagOddParam, cexFlagOddParamQ, show (2 * j + 1) % 2 = 1 by omega, ↓reduceIte]
-    norm_num
   have hsol1 : (1 - (0 : ℝ)) • (randomBlockTridiag2D cexFlagOddParam *ᵥ φ) +
       stiffness2D 1 1 0 *ᵥ φ + ((0 : ℝ) * β) • vecCube φ - (2 : ℝ) • φ = 0 := by
     have h2 : (2 : ℝ) • φ = c • (2 : ℝ) • cexFlagOddVec := smul_comm 2 c cexFlagOddVec
@@ -1260,36 +1208,39 @@ theorem exists_counterexample_colSupportOfRows_flagInteriorOdd_three (β : ℝ) 
     rw [homotopy2D_def, Prod.mk_eq_zero]; refine ⟨hsol1, ?_⟩
     have hdot : dotProduct φ φ = 1 := by
       simp only [φ, dotProduct_smul, smul_dotProduct, smul_eq_mul]
-      have hsq := Real.mul_self_sqrt hψ_dot_pos.le
-      dsimp only [c]; field_simp [hψ_dot_pos.ne', (Real.sqrt_pos.mpr hψ_dot_pos).ne']; linarith
+      have hsq : Real.sqrt (dotProduct cexFlagOddVec cexFlagOddVec) ^ 2 =
+          dotProduct cexFlagOddVec cexFlagOddVec := Real.sq_sqrt hψ_dot_pos.le
+      dsimp only [c]
+      rw [← mul_assoc, div_mul_div_comm, one_mul, ← sq, hsq, one_div_mul_cancel hψ_dot_pos.ne']
     rw [hdot]; norm_num
   have hγ : IsCol0ZeroInterval (by decide : 0 < 6) φ 1 3 := by
     refine ⟨by decide, fun j hj h1 h2 ↦ ?_,
-      fun _ _ ↦ by simp [φ, cexFlagOddVec, cexFlagOddVecQ, hc_ne],
-      fun _ ↦ by simp [φ, cexFlagOddVec, cexFlagOddVecQ, hc_ne]⟩
-    rcases (show j = 1 ∨ j = 2 ∨ j = 3 by omega) with rfl | rfl | rfl <;>
-      simp [φ, cexFlagOddVec, cexFlagOddVecQ]
+      fun _ _ ↦ by simpa [φ] using mul_ne_zero hc_ne h00.ne',
+      fun _ ↦ by simpa [φ] using mul_ne_zero hc_ne h04⟩
+    rcases (show j = 1 ∨ j = 2 ∨ j = 3 by omega) with rfl | rfl | rfl
+    · simp [φ, h01]
+    · simp [φ, h02]
+    · simp [φ, h03]
   have hM := isStencilOp_homotopyOp2D (by norm_num : (1 : ℝ) ≠ 0) (by norm_num : (1 : ℝ) ≠ 0)
-    (0 : Fin 6 × Fin 6 → ℝ) β (fun i j hj ↦ (hK_neg i j hj).le) 2 (by norm_num : (0 : ℝ) < 1)
-    φ hsol1
-  have hdiag0 : homotopyOp2D (stiffness2D 1 1 0) cexFlagOddParam 2 0
-      ((0 : Fin 6), (2 : Fin 6)) ((0 : Fin 6), (2 : Fin 6)) = 0 := by
-    rw [homotopyOp2D_stiffness2D_diag]
-    simp only [cexFlagOddParam, cexFlagOddParamQ, Pi.zero_apply]; norm_num
+    (0 : Fin 6 × Fin 6 → ℝ) β (fun i j hj ↦ (cexFlagOddParam_offDiag_neg i j hj).le) 2
+    (by norm_num : (0 : ℝ) < 1) φ hsol1
   have hdiff := hM.colSupportOfRows_flagInteriorOdd_three_eq_diff_of_diag_zero
-    (by decide : 0 < 6) (by decide : 0 < 1) (by decide : 1 + 3 < 6) le_rfl hγ hdiag0
-  refine ⟨cexFlagOddParam, φ, hK_neg, hhom, hγ, hdiff, fun heq ↦ ?_⟩
+    (by decide : 0 < 6) (by decide : 0 < 1) (by decide : 1 + 3 < 6) le_rfl hγ cexFlagOdd_diag0
+  refine ⟨cexFlagOddParam, φ, cexFlagOddParam_not_mem_multipleEigenvalueSet2D,
+    cexFlagOddParam_offDiag_neg, hhom, hγ, hdiff, fun heq ↦ ?_⟩
   have hmem : ((0 : Fin 6), (2 : Fin 6)) ∈ (flagInteriorOdd 1 3 : Set (Fin 6 × Fin 6)) := by
     rw [mem_flagInteriorOdd_iff]; decide
   rw [← heq, hdiff] at hmem; exact hmem.2 rfl
 
 /-- Disproof of the literal `s ≥ 3` Case-(4) column-support equality in `arXiv:2101.09043v1`: it
-is not true that every interior odd flag of length `s ≥ 3` satisfies
+is not true that every interior odd flag of length `s ≥ 3` (even under `K ∉ U₁` and negative
+off-diagonal entries) satisfies
 `colSupportOfRows M (zeroRowsOfSet φ (flagInteriorOdd t₀ s)) = flagInteriorOdd t₀ s`. -/
 theorem not_forall_colSupportOfRows_flagInteriorOdd_eq :
     ¬ ∀ (m n : ℕ) (hn6 : 6 ≤ n) (_hnm : n ≤ m) (h₁ h₂ β : ℝ), 0 < h₁ → 0 < h₂ → 0 < β →
       ∀ (v : Fin m × Fin n → ℝ), (∀ p, 0 ≤ v p) →
       ∀ (K : TridiagParam2D m n),
+        K ∉ multipleEigenvalueSet2D (stiffness2D h₁ h₂ v) →
         (∀ i (j : ℕ) (hj : 2 * j + 1 < 2 * n - 1), K (i, ⟨2 * j + 1, hj⟩) < 0) →
       ∀ (φ : Fin m × Fin n → ℝ) (lam t : ℝ), t ∈ Set.Ico 0 1 →
         homotopy2D (stiffness2D h₁ h₂ v) β h₁ h₂ K φ lam t = 0 →
@@ -1298,11 +1249,11 @@ theorem not_forall_colSupportOfRows_flagInteriorOdd_eq :
         colSupportOfRows (homotopyOp2D (stiffness2D h₁ h₂ v) K lam t)
           (zeroRowsOfSet φ (flagInteriorOdd t₀ s)) = flagInteriorOdd t₀ s := by
   intro hall
-  obtain ⟨K, φ, hK, hhom, hγ, _, hne⟩ :=
+  obtain ⟨K, φ, hK_mult, hK, hhom, hγ, _, hne⟩ :=
     exists_counterexample_colSupportOfRows_flagInteriorOdd_three 1
   exact hne (hall 6 6 le_rfl le_rfl 1 1 1 zero_lt_one zero_lt_one zero_lt_one 0
-    (fun _ ↦ le_rfl) K hK φ 2 0 ⟨le_rfl, zero_lt_one⟩ hhom 1 3 zero_lt_one le_rfl (by decide)
-    ⟨1, rfl⟩ hγ)
+    (fun _ ↦ le_rfl) K hK_mult hK φ 2 0 ⟨le_rfl, zero_lt_one⟩ hhom 1 3 zero_lt_one le_rfl
+    (by decide) ⟨1, rfl⟩ hγ)
 
 /-- **Lemma 3.14 (general stencil)**: Let `γ` be an interior zero-valued component of column `0` of
 odd size `s ≥ 3` (`n ≤ m`), with flag `F_γ = flagInteriorOdd t₀ s`, tip `p_tip = flagTip t₀ s`, and

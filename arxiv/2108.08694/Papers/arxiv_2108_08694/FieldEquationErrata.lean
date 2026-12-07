@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Emir Syahreza Fadhilla, Bobby Eka Gunara,
    Ardian Nata Atmaja, "BPS Skyrmions of Generalized Skyrme Model In Higher Dimensions",
-   arXiv:2108.08694 (v1), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
+   arXiv:2108.08694 (v3), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -39,10 +39,10 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.RingTheory.MvPolynomial.Symmetric.Eval
 
 /-!
-# Field-Equation and Stress-Tensor Errata Counterexamples (`arXiv:2108.08694v1`)
+# Field-Equation and Stress-Tensor Errata Counterexamples (`arXiv:2108.08694v3`)
 
 This module formalizes compiling, genuine-carrier counterexamples for the verified mathematical
-discrepancies in Appendices B.1, B.2, and C of `arXiv:2108.08694v1`, proved under standard Lean
+discrepancies in Appendices B.1, B.2, and C of `arXiv:2108.08694v3`, proved under standard Lean
 axioms:
 
 1. **Appendix B.1 omitted `(d - 1)!`**: `erratum_appendixB1_missing_factorial_counterexample`
@@ -707,7 +707,7 @@ second-submodel Bogomolnyi profile `ξ(r) = 2 * arctan ((1 / r) ^ α)` on the re
 point `(r, θ₀, φ₀) = (r, ![π / 4], ![0, 0])`, the radial equation (`c = 0`) vanishes identically
 for all `r > 0`, whereas the full covariant Euler–Lagrange PDE `\eqref{dynEq2}` (`c = 1, 3`) is
 strictly nonzero at `r = 1` (`(15 / 2) * √2` and `-(15 / 2) * √2`), refuting the claim at
-`arXiv:2108.08694v1` line 591 that all `d + 1` equations reduce to `secondSubmodelRadialEL = 0`
+`arXiv:2108.08694v3` line 591 that all `d + 1` equations reduce to `secondSubmodelRadialEL = 0`
 up to angular factors when `|w_j| ≠ 1`. -/
 theorem erratum_appendixB2_angular_equation_counterexample :
     let w : Fin 2 → ℤ := ![1, 2]
@@ -871,7 +871,7 @@ end AppendixB2AngularErratum
 section AppendixCErratum
 
 /-- Printed first polar stress-energy component formula `\eqref{nonvanishTpol}` for
-`T^{(2)}_{22}` (`arXiv:2108.08694v1` eq. (650)–(652), 0-indexed `k = 1` where `g_{22} = r^2`),
+`T^{(2)}_{22}` (`arXiv:2108.08694v3` eq. (650)–(652), 0-indexed `k = 1` where `g_{22} = r^2`),
 which omits the coupling factor `γ_N` (guarding `C^{N-2}_{-1} = 0`). -/
 noncomputable def secondSubmodelPrintedPolarStress (N : ℕ) (w : Fin N → ℤ)
     (xiDeriv sinDivR r : ℝ) : ℝ :=
@@ -913,7 +913,7 @@ theorem secondSubmodelPrintedPolarStress_apply (N : ℕ) (w : Fin N → ℤ)
               (MvPolynomial.esymm (Fin N) ℝ i).eval (fun j ↦ (w j : ℝ) ^ 2)) := by rfl
 
 /-- Printed azimuthal stress-energy component formula `\eqref{nonvanishTazi}`
-(`arXiv:2108.08694v1` eq. (657)–(659)), omitting the coupling factor `γ_N`. -/
+(`arXiv:2108.08694v3` eq. (657)–(659)), omitting the coupling factor `γ_N`. -/
 noncomputable def secondSubmodelPrintedAzimuthStress (N : ℕ) (w : Fin N → ℤ)
     (xiDeriv sinDivR : ℝ) (g : Fin (2 * N) → ℝ) (k : Fin (2 * N)) : ℝ :=
   let j : Fin N := ⟨k.val - N, by have := k.isLt; omega⟩;

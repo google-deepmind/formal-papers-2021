@@ -36,8 +36,8 @@ discrepancies recorded in `README.md#formalization-notes`.
   $[0, 1]^m$ is $4/m$, giving $D_H(s, s') \ge (2/m)\|s - s'\|_1^2$).
 - `Papers.arxiv_2111_15426.counterexample_elasticNet_rate_m20`:
   counterexample for $m = 20, n = 1$ showing that the paper's unscaled elastic-net parameters
-  ($\rho, \sigma, \tau$ built using $\|A\|_{\mathrm{op}}^2$ instead of $(m/2)\|A\|_{\mathrm{op}}^2$)
-  violate the claimed contraction inequality `\eqref{eq:rate}` at $k = 1$ even when $\rho$
+  ($\rho, \sigma, \tau$ built using $\|A\|_{\mathrm{op}}^2$ instead of $(m/4)\|A\|_{\mathrm{op}}^2$)
+  violate the claimed contraction inequality Eq. (9) at $k = 1$ even when $\rho$
   happens to equal $1/2$.
 - `Papers.arxiv_2111_15426.counterexample_elasticNet_nonconvergence_m100`:
   counterexample for $m = 100, n = 1$ showing that the paper's unscaled elastic-net PDHG
@@ -57,12 +57,12 @@ discrepancies recorded in `README.md#formalization-notes`.
 ## Source correspondence
 
 - `2_methodology.tex`, Section 3:
-  unnumbered Pinsker claim (line 49), unscaled elastic-net parameter choice & `\eqref{eq:rate}`
+  unnumbered Pinsker claim (line 49), unscaled elastic-net parameter choice & Eq. (9)
   (lines 61–65), unscaled Lasso $\sigma^{(0)}$ (line 115), and Lasso polynomial rate lower bound
   (line 134).
 -/
 
-@[expose] public section
+public section
 
 open Filter Matrix Metric Set
 open scoped BigOperators ENNReal NNReal RealInnerProductSpace
@@ -136,30 +136,30 @@ theorem counterexample_pinsker_l1_m5 :
 /-! ### 2. Unscaled paper formulas and balanced $m \times 1$ logistic regression setup -/
 
 /-- Unscaled contraction parameter formula from Section 3 (`2_methodology.tex`, line 61),
-which omits the factor $m/2$ on $\|A\|_{\mathrm{op}}^2$. -/
-noncomputable def paperElasticNetRho (opA lam2 : ℝ) : ℝ :=
+which omits the factor $m/4$ on $\|A\|_{\mathrm{op}}^2$. -/
+@[expose] noncomputable def paperElasticNetRho (opA lam2 : ℝ) : ℝ :=
   1 - (lam2 / (2 * opA ^ 2)) * (Real.sqrt (1 + 4 * opA ^ 2 / lam2) - 1)
 
 /-- Unscaled Lasso initial dual step-size $\sigma^{(0)} = 1 / (\tau^{(0)}\|A\|_{\mathrm{op}}^2)$
 from Section 3 (`2_methodology.tex`, line 115), missing the factor $2/m$. -/
-noncomputable def paperLassoSigma0 (opA τ0 : ℝ) : ℝ :=
+@[expose] noncomputable def paperLassoSigma0 (opA τ0 : ℝ) : ℝ :=
   1 / (τ0 * opA ^ 2)
 
 /-- Polynomial rate lower bound expression from Section 3 (`2_methodology.tex`, line 134):
 $\frac{2\tau^{(0)}\|A\|_{\mathrm{op}}^2}{1 + 2\tau^{(0)}\|A\|_{\mathrm{op}}^2}k +
 \frac{2\tau^{(0)}}{(1 + 2\tau^{(0)}\|A\|_{\mathrm{op}}^2)^2}k^2$. -/
-noncomputable def paperLassoRatePoly (opA τ0 : ℝ) (k : ℕ) : ℝ :=
+@[expose] noncomputable def paperLassoRatePoly (opA τ0 : ℝ) (k : ℕ) : ℝ :=
   (2 * τ0 * opA ^ 2 / (1 + 2 * τ0 * opA ^ 2)) * (k : ℝ) +
     (2 * τ0 / (1 + 2 * τ0 * opA ^ 2) ^ 2) * (k : ℝ) ^ 2
 
 /-- All-ones $m \times 1$ feature matrix used in the balanced logistic regression
 counterexamples. -/
-noncomputable def onesMatrix (m : ℕ) : Matrix (Fin m) (Fin 1) ℝ :=
+@[expose] noncomputable def onesMatrix (m : ℕ) : Matrix (Fin m) (Fin 1) ℝ :=
   Matrix.of fun _ _ ↦ 1
 
 /-- Alternating binary label vector $(1, 0, 1, 0, \dots) \in \{0, 1\}^m$ used in the balanced
 counterexamples. -/
-noncomputable def altLabels (m : ℕ) : EuclideanSpace ℝ (Fin m) :=
+@[expose] noncomputable def altLabels (m : ℕ) : EuclideanSpace ℝ (Fin m) :=
   WithLp.toLp 2 (fun i : Fin m ↦ if i.1 % 2 = 0 then (1 : ℝ) else 0)
 
 private lemma altLabels_zero_or_one (m : ℕ) (i : Fin m) :
@@ -436,12 +436,12 @@ private lemma pdhgStep_onesMatrix_balanced {k : ℕ}
   rfl
 
 
-/-! ### 3. Counterexample to the unscaled elastic-net rate `\eqref{eq:rate}` ($m = 20$) -/
+/-! ### 3. Counterexample to the unscaled elastic-net rate Eq. (9) ($m = 20$) -/
 
 /-- Counterexample for $m = 20, n = 1$, $A = (1, \dots, 1)^T$ ($\|A\|_{\mathrm{op}} = 1$),
 $y = (1, 0, 1, 0, \dots)^T$, $\lambda = 1/20$, $\alpha = 1/2$, showing that the paper's unscaled
 parameters $\rho = \mathrm{paperElasticNetRho}(1, \lambda_2) = 1/2$, $\sigma = 1$, $\tau = 2$
-violate the claimed inequality `\eqref{eq:rate}` already at $k = 1$. -/
+violate the claimed inequality Eq. (9) already at $k = 1$. -/
 theorem counterexample_elasticNet_rate_m20 :
     let m : ℕ := 20
     let n : ℕ := 1

@@ -106,14 +106,19 @@ def stdNormalCDF (x : ℝ) : ℝ :=
 theorem stdNormalCDF_def (x : ℝ) : stdNormalCDF x = cdf (gaussianReal 0 1) x := by
   unfold stdNormalCDF; rfl
 
+section
+open TauCeti.Probability
+
 @[simp]
 theorem stdNormalCDF_zero : stdNormalCDF 0 = 1 / 2 := by
   unfold stdNormalCDF
-  exact TauCeti.Probability.cdf_gaussianReal_self 0 one_ne_zero
+  exact cdf_gaussianReal_self 0 one_ne_zero
 
 theorem stdNormalCDF_neg (x : ℝ) : stdNormalCDF (-x) = 1 - stdNormalCDF x := by
   unfold stdNormalCDF
-  exact TauCeti.Probability.cdf_gaussianReal_zero_one_neg x
+  exact cdf_gaussianReal_zero_one_neg x
+
+end
 
 /-! ### Independent Gaussian vectors -/
 
@@ -189,13 +194,13 @@ def DeterministicCode.toStochasticCode {M : Type*} [MeasurableSpace M] {n : ℕ}
 theorem DeterministicCode.toStochasticCode_encoder {M : Type*} [MeasurableSpace M] {n : ℕ}
     (H : DeterministicCode M n) (m : M) :
     H.toStochasticCode.encoder m = Measure.dirac (H.encoder m) := by
-  unfold DeterministicCode.toStochasticCode; rfl
+  show H.toStochasticCode.encoder m = _; unfold DeterministicCode.toStochasticCode; rfl
 
 @[simp]
 theorem DeterministicCode.toStochasticCode_decoder {M : Type*} [MeasurableSpace M] {n : ℕ}
     (H : DeterministicCode M n) (y : Fin n → ℝ) :
     H.toStochasticCode.decoder y = Sum.inl (H.decoder y) := by
-  unfold DeterministicCode.toStochasticCode; rfl
+  show H.toStochasticCode.decoder y = _; unfold DeterministicCode.toStochasticCode; rfl
 
 /-- Code rate $r_{\mathcal{H}} = \frac{1}{n} \log |\mathcal{M}|$ in nats per channel use. -/
 def codeRate {M : Type*} [MeasurableSpace M] [Fintype M] {n : ℕ}
@@ -205,7 +210,7 @@ def codeRate {M : Type*} [MeasurableSpace M] [Fintype M] {n : ℕ}
 theorem codeRate_def {M : Type*} [MeasurableSpace M] [Fintype M] {n : ℕ}
     (H : StochasticCode M n) :
     codeRate H = Real.log (Fintype.card M : ℝ) / (n : ℝ) := by
-  unfold codeRate; rfl
+  show codeRate H = _; unfold codeRate; rfl
 
 /-- Average per-symbol second-moment power of codeword `m` under stochastic code `H`. -/
 def codewordPower {M : Type*} [MeasurableSpace M] {n : ℕ}
@@ -215,13 +220,14 @@ def codewordPower {M : Type*} [MeasurableSpace M] {n : ℕ}
 theorem codewordPower_def {M : Type*} [MeasurableSpace M] {n : ℕ}
     (H : StochasticCode M n) (m : M) :
     codewordPower H m = (∑ i : Fin n, ∫ y : Fin n → ℝ, (y i) ^ 2 ∂(H.encoder m)) / (n : ℝ) := by
-  unfold codewordPower; rfl
+  show codewordPower H m = _; unfold codewordPower; rfl
 
 @[simp]
 theorem codewordPower_deterministic {M : Type*} [MeasurableSpace M] {n : ℕ}
     (H : DeterministicCode M n) (m : M) :
     codewordPower H.toStochasticCode m = (∑ i : Fin n, (H.encoder m i) ^ 2) / (n : ℝ) := by
-  simp [codewordPower]
+  rw [codewordPower_def H.toStochasticCode m, H.toStochasticCode_encoder]
+  simp
 
 /-- Maximum average power constraint $\omega_{\mathcal{H}} = \max_{m \in \mathcal{M}}
 \frac{1}{n} \sum_{i=1}^n \mathbb{E}[X_i^2(m)]$. -/
@@ -236,6 +242,7 @@ theorem codePower_of_nonempty {M : Type*} [MeasurableSpace M] [Fintype M] [hM : 
     (H : StochasticCode M n) :
     codePower H = Finset.univ.sup' Finset.univ_nonempty (fun m ↦ codewordPower H m) := by
   classical
+  show codePower H = _
   unfold codePower
   exact dite_eq_left_of_eq_true (eq_true hM)
 
@@ -258,7 +265,7 @@ theorem codeErrorProb_def {M : Type*} [MeasurableSpace M] [Fintype M] {n : ℕ}
     codeErrorProb H ρDec =
       (∑ m : M, ((H.encoder m) ∗ iidGaussian n ρDec).real
         {y : Fin n → ℝ | H.decoder y ≠ Sum.inl m}) / (Fintype.card M : ℝ) := by
-  unfold codeErrorProb; rfl
+  show codeErrorProb H ρDec = _; unfold codeErrorProb; rfl
 
 /-- Joint product distribution of `(X(a), G_Adv, G_Dec)` for transmitted message `a`. -/
 def channelNoiseJoint {M : Type*} [MeasurableSpace M] {n : ℕ}
@@ -270,7 +277,7 @@ theorem channelNoiseJoint_def {M : Type*} [MeasurableSpace M] {n : ℕ}
     (H : StochasticCode M n) (ρDec ρAdv : ℝ) (a : M) :
     channelNoiseJoint H ρDec ρAdv a =
       (H.encoder a).prod ((iidGaussian n ρAdv).prod (iidGaussian n ρDec)) := by
-  unfold channelNoiseJoint; rfl
+  show channelNoiseJoint H ρDec ρAdv a = _; unfold channelNoiseJoint; rfl
 
 scoped instance instIsProbabilityMeasureChannelNoiseJoint {M : Type*} [MeasurableSpace M] {n : ℕ}
     (H : StochasticCode M n) (ρDec ρAdv : ℝ) (a : M) :
@@ -292,7 +299,7 @@ theorem adversarySuccessProb_def {M : Type*} [MeasurableSpace M] {n : ℕ}
     adversarySuccessProb H ρDec ρAdv Z a b =
       (channelNoiseJoint H ρDec ρAdv a).real
         {p | H.decoder (p.1 + p.2.2 + Z (p.1 + p.2.1, a)) = Sum.inl b} := by
-  unfold adversarySuccessProb; rfl
+  show adversarySuccessProb H ρDec ρAdv Z a b = _; unfold adversarySuccessProb; rfl
 
 /-- Probability that adversary strategy `Z` causes decoder `H.decoder` to output a message in
 `M \ {a}` (neither `Sum.inl a` nor `Sum.inr ()`) when message `a` was transmitted. -/
@@ -310,7 +317,7 @@ theorem adversaryFalseAuthEventProb_def {M : Type*} [MeasurableSpace M] {n : ℕ
       (channelNoiseJoint H ρDec ρAdv a).real
         {p | H.decoder (p.1 + p.2.2 + Z (p.1 + p.2.1, a)) ∉
           ({Sum.inl a, Sum.inr ()} : Set (M ⊕ Unit))} := by
-  unfold adversaryFalseAuthEventProb; rfl
+  show adversaryFalseAuthEventProb H ρDec ρAdv Z a = _; unfold adversaryFalseAuthEventProb; rfl
 
 /-- Maximum probability of targeted false authentication
 $\alpha^*_{\mathcal{H}}(\rho_{\mathrm{Dec}}, \rho_{\mathrm{Adv}})$. -/
@@ -324,7 +331,7 @@ theorem targetedFalseAuthProb_def {M : Type*} [MeasurableSpace M] {n : ℕ}
     targetedFalseAuthProb H ρDec ρAdv =
       sSup {q : ℝ | ∃ (Z : (Fin n → ℝ) × M → (Fin n → ℝ)) (a b : M),
         Measurable Z ∧ a ≠ b ∧ q = adversarySuccessProb H ρDec ρAdv Z a b} := by
-  unfold targetedFalseAuthProb; rfl
+  show targetedFalseAuthProb H ρDec ρAdv = _; unfold targetedFalseAuthProb; rfl
 
 /-- Maximum probability of false authentication
 $\alpha_{\mathcal{H}}(\rho_{\mathrm{Dec}}, \rho_{\mathrm{Adv}})$. -/
@@ -338,7 +345,7 @@ theorem falseAuthProb_def {M : Type*} [MeasurableSpace M] {n : ℕ}
     falseAuthProb H ρDec ρAdv =
       sSup {q : ℝ | ∃ (Z : (Fin n → ℝ) × M → (Fin n → ℝ)) (a : M),
         Measurable Z ∧ q = adversaryFalseAuthEventProb H ρDec ρAdv Z a} := by
-  unfold falseAuthProb; rfl
+  show falseAuthProb H ρDec ρAdv = _; unfold falseAuthProb; rfl
 
 /-- Achievability of authenticated rate `r` under power constraint `ρ`, decoder noise `ρDec`,
 and adversary noise `ρAdv`. -/
@@ -451,8 +458,9 @@ def addNoiseEncoder {M : Type*} [MeasurableSpace M] {n : ℕ}
 theorem addNoiseEncoder_def {M : Type*} [MeasurableSpace M] {n : ℕ}
     (H : DeterministicCode M n) (ρDelta : ℝ) (f t : M → Fin n → ℝ) (m : M) :
     addNoiseEncoder H ρDelta f t m =
-      (heteroGaussian fun i ↦ (f m i) ^ 2 * ρDelta).map fun g i ↦ H.encoder m i + t m i + g i := by
-  unfold addNoiseEncoder; rfl
+      (heteroGaussian fun i ↦ (f m i) ^ 2 * ρDelta).map
+        fun g i ↦ H.encoder m i + t m i + g i := by
+  show addNoiseEncoder H ρDelta f t m = _; unfold addNoiseEncoder; rfl
 
 scoped instance instIsProbabilityMeasureAddNoiseEncoder {M : Type*} [MeasurableSpace M] {n : ℕ}
     (H : DeterministicCode M n) (ρDelta : ℝ) (f t : M → Fin n → ℝ) (m : M) :
@@ -479,7 +487,7 @@ theorem addNoiseDetector_def {M : Type*} [MeasurableSpace M] {n : ℕ}
         (∑ i ∈ Finset.univ.filter (fun i : Fin n ↦ f (H.decoder y) i = k),
           (y i - t (H.decoder y) i - H.encoder (H.decoder y) i) ^ 2 / (k ^ 2 * ρDelta + ρDec)) ≤
         (overlayBlockSize K n : ℝ) * (1 + δ)) := by
-  unfold addNoiseDetector; rfl
+  show addNoiseDetector H ρDec ρDelta δ K f t y = _; unfold addNoiseDetector; rfl
 
 /-- Modified decoder $\hat m'(\mathbf{y})$ from Code Modification 1. -/
 def addNoiseDecoder {M : Type*} [MeasurableSpace M] {n : ℕ}
@@ -566,7 +574,7 @@ theorem addNoiseCode_encoder {M : Type*} [MeasurableSpace M] [MeasurableSingleto
     (H : DeterministicCode M n) (ρDec ρDelta δ : ℝ) (K : Finset ℝ)
     (f t : M → Fin n → ℝ) :
     (addNoiseCode H ρDec ρDelta δ K f t).encoder = addNoiseEncoder H ρDelta f t := by
-  unfold addNoiseCode; rfl
+  show (addNoiseCode H ρDec ρDelta δ K f t).encoder = _; unfold addNoiseCode; rfl
 
 @[simp]
 theorem addNoiseCode_decoder {M : Type*} [MeasurableSpace M] [MeasurableSingletonClass M]
@@ -574,7 +582,7 @@ theorem addNoiseCode_decoder {M : Type*} [MeasurableSpace M] [MeasurableSingleto
     (H : DeterministicCode M n) (ρDec ρDelta δ : ℝ) (K : Finset ℝ)
     (f t : M → Fin n → ℝ) :
     (addNoiseCode H ρDec ρDelta δ K f t).decoder = addNoiseDecoder H ρDec ρDelta δ K f t := by
-  unfold addNoiseCode; rfl
+  show (addNoiseCode H ρDec ρDelta δ K f t).decoder = _; unfold addNoiseCode; rfl
 
 /-- Joint Gaussian distribution over the random shift vectors $\mathbf{T}(m)_i \sim
 \mathcal{N}(0, (1 - f_i^2(m)) \rho_\Delta)$ in Code Modification 1. -/
@@ -730,7 +738,7 @@ theorem decimateCode_encoder {M : Type*} [MeasurableSpace M] [MeasurableSingleto
     (H : DeterministicCode M n) (ρDec ρDelta δ : ℝ) (K : Finset ℝ)
     (f t : M → Fin n → ℝ) (MDagger : Finset M) (m : MDagger) :
     (decimateCode H ρDec ρDelta δ K f t MDagger).encoder m = addNoiseEncoder H ρDelta f t m.1 := by
-  unfold decimateCode; rfl
+  show (decimateCode H ρDec ρDelta δ K f t MDagger).encoder m = _; unfold decimateCode; rfl
 
 @[simp]
 theorem decimateCode_decoder {M : Type*} [MeasurableSpace M] [MeasurableSingletonClass M]
@@ -741,7 +749,7 @@ theorem decimateCode_decoder {M : Type*} [MeasurableSpace M] [MeasurableSingleto
       match addNoiseDecoder H ρDec ρDelta δ K f t y with
       | Sum.inr () => Sum.inr ()
       | Sum.inl m => if hm : m ∈ MDagger then Sum.inl ⟨m, hm⟩ else Sum.inr () := by
-  unfold decimateCode; rfl
+  show (decimateCode H ρDec ρDelta δ K f t MDagger).decoder y = _; unfold decimateCode; rfl
 
 end Papers.arxiv_2111_06386
 

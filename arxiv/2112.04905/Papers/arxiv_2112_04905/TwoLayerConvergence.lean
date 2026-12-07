@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Cameron R. Wolfe, Anastasios Kyrillidis,
-   "i-SpaSP: Structured Neural Pruning via Sparse Signal Recovery", arXiv:2112.04905 (v1),
+   "i-SpaSP: Structured Neural Pruning via Sparse Signal Recovery", arXiv:2112.04905 (v2),
    https://arxiv.org/abs/2112.04905. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -15,7 +15,7 @@ public import Papers.arxiv_2112_04905.Defs
 /-!
 # Hidden-Layer and Output-Residual Convergence of Two-Layer i-SpaSP
 
-This module formalizes Section 5 and Appendix B.2–B.3 of `arXiv:2112.04905v1` (`i-SpaSP`),
+This module formalizes Section 5 and Appendix B.2–B.3 of `arXiv:2112.04905v2` (`i-SpaSP`),
 establishing linear-rate hidden-representation and Frobenius output-residual convergence for the
 iterative Sparse Structured Pruning algorithm on two-layer ReLU feed-forward networks:
 
@@ -50,7 +50,7 @@ All declarations are proved under standard Lean axioms inside `namespace Papers.
 
 ## Source correspondence
 
-Corresponds to `i-SpaSP_l4dc2022.tex` (`arXiv:2112.04905v1`):
+Corresponds to `i-SpaSP_l4dc2022.tex` (`arXiv:2112.04905v2`):
 - Appendix B.2 `\label{eq:prune_full_ds}`: `prune_full_ds_counterexample`.
 - Section 5 `\label{L:hidden_res}` and Appendix B.2 `\label{A:hidden_res_proof}`:
   `iSpaSP_one_step_hidden_res_bound`, `iSpaSP_hidden_res_bound_sharp`, `iSpaSP_hidden_res_bound`.
@@ -76,7 +76,7 @@ open scoped Matrix.Norms.Frobenius
 section Counterexample
 
 /-- Counterexample to the intermediate inequality `\eqref{eq:prune_full_ds}` in Appendix B.2 of
-`arXiv:2112.04905v1`: for $W^{(1)} = I_3$, $H = [1, 1, 0]^\top \in \mathbb{R}^{3 \times 1}$,
+`arXiv:2112.04905v2`: for $W^{(1)} = I_3$, $H = [1, 1, 0]^\top \in \mathbb{R}^{3 \times 1}$,
 $s = 1$, and $\mathcal{S} = \emptyset$, the $2s$-support is $\Omega^\star = \{0, 1\}$ with
 $\|\mu(H) - \mu(H)|_{\Omega^\star}\|_2 = 0$, whereas $|\mathcal{S}'| \le 1$ forces
 $\|\mu(H) - \mu(H)|_{\mathcal{S}'}\|_2 = 1 > 0$. -/
@@ -412,7 +412,7 @@ private lemma vecL2Norm_vecRestrict_compl_R_le {s : ℕ} {δ : ℝ}
   linarith
 
 /-- Sharp one-step hidden-representation contraction for i-SpaSP (Appendix B.2 of
-`arXiv:2112.04905v1`): if $s \ge 1$, $W^{(1)}$ satisfies RIP of order $4s$ with constant
+`arXiv:2112.04905v2`): if $s \ge 1$, $W^{(1)}$ satisfies RIP of order $4s$ with constant
 $\delta \le 0.1$, and $H = Z + E$ with $s$-row-sparse $Z$, then for any candidate active set
 $\mathcal{S}$, $\mathcal{S}' = \mathrm{iSpaSPStep}(s, W^{(1)}, H, \mathcal{S})$ satisfies
 $$\|\mu(H - H_{\mathcal{S}', :})\|_2 \le \frac{2}{9}\|\mu(H - H_{\mathcal{S}, :})\|_2 +
@@ -736,7 +736,7 @@ private lemma sum_sq_le_sq_sum {ι : Type*} (s : Finset ι) (f : ι → ℝ)
       nlinarith
 
 /-- Frobenius-to-column-sum matrix multiplication inequality (Appendix B.3 of
-`arXiv:2112.04905v1`): if $M \in \mathbb{R}^{d_{\mathrm{hid}} \times B}$ is entrywise
+`arXiv:2112.04905v2`): if $M \in \mathbb{R}^{d_{\mathrm{hid}} \times B}$ is entrywise
 nonnegative ($M_{z, j} \ge 0$), then $\|W^{(1)} M\|_F \le \|W^{(1)}\|_F \|\mu(M)\|_2$. -/
 theorem frobenius_norm_mul_le_frobenius_mul_vecL2Norm_colSum
     [Fintype d_hid] [Fintype d_out] [Fintype B]

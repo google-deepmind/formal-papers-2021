@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Richárd Grünwald, Zsolt Páles, "Local and
-   global comparison of generalized Bajraktarević means", arXiv:2112.11871 (v1),
+   global comparison of generalized Bajraktarević means", arXiv:2112.11871 (v2),
    https://arxiv.org/abs/2112.11871. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 This module formalizes the general global comparison theorem, monotonicity remark,
 monotonicity-based sufficient condition, and power-weight / power-logarithmic global comparison
 corollaries from Richárd Grünwald and Zsolt Páles, *"Local and global comparison of generalized
-Bajraktarević means"* (`arXiv:2112.11871v1`, Section 3), under standard Lean axioms:
+Bajraktarević means"* (`arXiv:2112.11871v2`, Section 3), under standard Lean axioms:
 
 1. **General global comparison criterion (`thm2`), monotonicity remark (`rem1`), and
    monotonicity-based sufficient condition (`thm2_plus`)**.
@@ -47,7 +47,7 @@ Bajraktarević means"* (`arXiv:2112.11871v1`, Section 3), under standard Lean ax
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2112.11871v1`, Section 3):
+* `main.tex` (`arXiv:2112.11871v2`, Section 3):
   * `\Thm{2}`: `thm2`.
   * `\Rem{1}`: `rem1`.
   * `\Thm{2+}`: `thm2_plus`.

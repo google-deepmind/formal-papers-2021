@@ -17,7 +17,7 @@ public import PaperLib.Geometry.Euclidean.RigidMotion
 
 This module formalizes the rod/string geometry, compressive and tensile forces, static equilibrium,
 linearized distance-change constraint covectors, and rigid-body gauge functionals for
-three-dimensional $n$-rod tensegrity structures (`arXiv:2101.09616v1`) in Lean with standard
+three-dimensional $n$-rod tensegrity structures (`arXiv:2101.09616v4`) in Lean with standard
 axioms.
 
 An $n$-rod tensegrity framework in $\mathbb{R}^3$ consists of $2n$ endpoint positions
@@ -76,7 +76,7 @@ pair $(2r, 2r + 1)$ and $\sigma$ strings join pairs of endpoints belonging to di
 ## Formalization Notes
 
 * **Sign convention between vertex equilibrium and self-stress rod scalars
-  (`Section4a/section4a.tex` L16--18, L26, L63, L91, `arXiv:2101.09616v1`)**: In the member force
+  (`Section4a/section4a.tex` L16--18, L26, L63, L91, `arXiv:2101.09616v4`)**: In the member force
   definitions, $\mathbf{r}_{2r} = \tilde{c}_r (p_{2r+1} - p_{2r})$ and $\mathbf{t}_{i,j} =
   \tilde{t}_{i,j} (p_j - p_i)$, so vertex equilibrium $\mathbf{r}_i =
   \sum_{j \in \mathcal{S}_i} \mathbf{t}_{i,j}$ means that a compressed rod with $c_r > 0$
@@ -88,7 +88,7 @@ pair $(2r, 2r + 1)$ and $\sigma$ strings join pairs of endpoints belonging to di
   so $\rho_r = -\tilde{c}_r = -c_r / \|\mathbf{v}_{2r,2r+1}\|$ (negative in compression) rather
   than $+\tilde{c}_r$ as written on L91.
 * **Index and block-sign typos in constraint display formulas (`Section4a/section4a.tex` L32,
-  L38--50, `arXiv:2101.09616v1`)**: L32 writes 1-based indices
+  L38--50, `arXiv:2101.09616v4`)**: L32 writes 1-based indices
   $(\delta\mathbf{p}_1, \dots, \delta\mathbf{p}_{2n})$ whereas L2 and L39--45 use 0-based indices
   $0, \dots, 2n - 1$; L38 and L50 swap the block signs of $\hat{\mathbf{v}}_{i,j} \cdot
   \delta\mathbf{p}_j + \hat{\mathbf{v}}_{j,i} \cdot \delta\mathbf{p}_i$ (which places

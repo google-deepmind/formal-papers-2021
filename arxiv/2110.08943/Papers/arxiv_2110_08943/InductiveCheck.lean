@@ -48,7 +48,7 @@ proved under standard Lean axioms:
 
 ## Source correspondence
 
-Corresponds to `computational_paper.tex` (`arXiv:2110.08943v2`):
+Corresponds to `computational_paper.tex` (`arXiv:2110.08943v4`):
 - ``, ``: `GridInductiveArgument`.
 - ``: `le_limitedBroadcastDomNum_of_gridInductiveArgument`.
 - ``, ``,

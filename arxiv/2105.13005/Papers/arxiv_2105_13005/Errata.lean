@@ -7,13 +7,13 @@ module
 public import PaperLib.Optimization.FirstOrder.ConvexProjection
 
 /-!
-# Formalization Notes and Counterexamples for Approximate Douglas–Rachford (`arXiv:2105.13005v1`)
+# Formalization Notes and Counterexamples for Approximate Douglas–Rachford (`arXiv:2105.13005v2`)
 
 Formal Lean counterexamples on genuine Euclidean carriers (`EuclideanSpace ℝ (Fin 1)` and
 `EuclideanSpace ℝ (Fin 2)`) satisfying every standing assumption of
 `main.tex` (R. Díaz Millán, O. P. Ferreira, and J. Ugon,
 *"Approximate Douglas-Rachford algorithm for two-sets convex feasibility problems"*,
-`arXiv:2105.13005v1`, dedicated under CC0 1.0), together with the corresponding repaired results
+`arXiv:2105.13005v2`, dedicated under CC0 1.0), together with the corresponding repaired results
 from `PaperLib.Optimization.FirstOrder.ConvexProjection`:
 
 1. **Literal Definition 1 (Eq. (7), line 153)**:
@@ -60,7 +60,7 @@ from `PaperLib.Optimization.FirstOrder.ConvexProjection`:
 
 ## Source correspondence
 
-Read against `main.tex` (`arXiv:2105.13005v1`):
+Read against `main.tex` (`arXiv:2105.13005v2`):
 
 - Definition 1 (Eq. (7), line 153), Remark 1 (lines 157–159), Proposition 3 (lines 161–166), and
   Proposition 4 (lines 178–180):
@@ -86,7 +86,7 @@ Read against `main.tex` (`arXiv:2105.13005v1`):
 ## Formalization notes
 
 Two verified statement discrepancies in `main.tex`
-(`arXiv:2105.13005v1`):
+(`arXiv:2105.13005v2`):
 
 1. In Definition 1 (Eq. (7), line 153), `⟨v - y^+, z - y^+⟩ ≤ ε ‖y - v‖^2` prints
    `v - y^+` instead of `u - y^+` (unlike Eq. (6) on line 147 and the downstream proofs);
@@ -110,7 +110,7 @@ section LiteralDefinition
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
 /-- The literally printed feasible inexact projection set in Eq. (7) of
-`arXiv:2105.13005v1`, line 153, which prints `v - yPlus` instead of `u - yPlus`:
+`arXiv:2105.13005v2`, line 153, which prints `v - yPlus` instead of `u - yPlus`:
 `{yPlus ∈ C | ∀ z ∈ C, ⟪v - yPlus, z - yPlus⟫_ℝ ≤ ε * ‖y - v‖ ^ 2}`. -/
 @[expose]
 def literalInexactProj (C : Set H) (ε : ℝ) (y v _u : H) : Set H :=

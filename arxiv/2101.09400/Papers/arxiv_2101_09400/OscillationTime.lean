@@ -22,7 +22,7 @@ public import Papers.arxiv_2101_09400.Conservative
 # Polar Coordinates, Half-Oscillation Time, and Oscillation Time
 
 This module formalizes Section 2 (`eq:r-theta` and definitions of `τ̂` and `τ`) of Jaime Arango,
-*Oscillation time and damping coefficients in a nonlinear pendulum* (`arXiv:2101.09400v1`):
+*Oscillation time and damping coefficients in a nonlinear pendulum* (`arXiv:2101.09400v2`):
 
 1. **Lifted polar coordinates (`eq:r-theta`)**: Radial-angular ODEs for `x = r sin θ`,
    `v = r cos θ` (`hasDerivAt_polar_coords` and global lifting `exists_lifted_polar_angle`).

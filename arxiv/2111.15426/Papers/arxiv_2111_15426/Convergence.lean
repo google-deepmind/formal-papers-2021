@@ -23,10 +23,10 @@ import TauCeti.Analysis.SpecialFunctions.Sigmoid
 /-!
 # Elastic-Net Linear Convergence, Complexity Bounds, and Residual Limit
 
-Formalizes the linear convergence guarantee (`\eqref{eq:rate}` repaired), iteration complexity
+Formalizes the linear convergence guarantee (Eq. (9) repaired), iteration complexity
 $O(\log(1 / \varepsilon))$, and primal–dual residual limit
 $\lim_{k \to \infty} \|A\theta^{(k)} - \nabla\psi(s^{(k)})\|_2 = 0$ for the elastic-net
-nonlinear PDHG algorithm (`\eqref{eq:alg_oPDHG_specific}`).
+nonlinear PDHG algorithm (Eq. (10)).
 
 ## Main declarations
 
@@ -36,7 +36,7 @@ nonlinear PDHG algorithm (`\eqref{eq:alg_oPDHG_specific}`).
   repaired step-size formulas for elastic-net nonlinear PDHG.
 - `Papers.arxiv_2111_15426.elasticNet_linear_convergence`,
   `Papers.arxiv_2111_15426.elasticNet_linear_convergence_canonical`:
-  repaired `\eqref{eq:rate}` linear convergence theorem
+  repaired Eq. (9) linear convergence theorem
   $\frac{1}{2}\|\theta^* - \theta^{(k)}\|_2^2 \le \rho^k \bigl(\frac{1}{2}\|\theta^* -
   \theta^{(0)}\|_2^2 + \frac{1}{\lambda_2} D_H(s^*, s^{(0)})\bigr)$.
 - `Papers.arxiv_2111_15426.elasticNet_complexity_log`,
@@ -54,7 +54,7 @@ nonlinear PDHG algorithm (`\eqref{eq:alg_oPDHG_specific}`).
   objective $\varepsilon$-optimality complexity (`1_introduction.tex`, lines 44–47):
   `elasticNet_objective_complexity_log`, `elasticNet_objective_complexity_log_canonical`.
 - `2_methodology.tex`, Section 3:
-  - Elastic-net parameter formula & `\eqref{eq:rate}`:
+  - Elastic-net parameter formula & Eq. (9):
     `elasticNetContractRho`, `elasticNet_linear_convergence`, `elasticNet_complexity_log`,
     `elasticNet_objective_complexity_log_canonical`.
   - Convergence criterion $\lim_{k \to \infty} \|u^{(k)} - v^{(k)}\|_2 = 0$:
@@ -63,11 +63,11 @@ nonlinear PDHG algorithm (`\eqref{eq:alg_oPDHG_specific}`).
 ## Formalization Notes
 
 See `README.md#formalization-notes` and `Papers/arxiv_2111_15426/Counterexamples.lean`
-for the formal counterexamples establishing why the $4/m$ Pinsker factor and $m/2$ step-size
+for the formal counterexamples establishing why the $4/m$ Pinsker factor and $m/4$ step-size
 scaling are required.
 -/
 
-@[expose] public section
+public section
 
 open Filter Matrix Metric Set
 open scoped BigOperators ENNReal NNReal RealInnerProductSpace Topology
@@ -92,25 +92,25 @@ lemma young_mul_le_of_sq_le {c1 c2 c3 u v : ℝ} (hc2 : 0 < c2)
   linarith
 
 /-- Repaired contraction factor $\rho$ for the elastic-net nonlinear PDHG algorithm using the
-effective Lipschitz constant $L_{\mathrm{eff}}^2 = \frac{m}{2} \|A\|_{\mathrm{op}}^2$:
+sharp effective Lipschitz constant $L_{\mathrm{eff}}^2 = \frac{m}{4} \|A\|_{\mathrm{op}}^2$:
 $\rho = 1 - \frac{\lambda_2}{2 L_{\mathrm{eff}}^2}\left(\sqrt{1 + \frac{4 L_{\mathrm{eff}}^2}
 {\lambda_2}} - 1\right)$. -/
-noncomputable def elasticNetContractRho (m : ℕ) (opA lam2 : ℝ) : ℝ :=
-  let LeffSq := ((m : ℝ) / 2) * opA ^ 2
+@[expose] noncomputable def elasticNetContractRho (m : ℕ) (opA lam2 : ℝ) : ℝ :=
+  let LeffSq := ((m : ℝ) / 4) * opA ^ 2
   1 - (lam2 / (2 * LeffSq)) * (Real.sqrt (1 + 4 * LeffSq / lam2) - 1)
 
 lemma elasticNetContractRho_def (m : ℕ) (opA lam2 : ℝ) :
     elasticNetContractRho m opA lam2 =
-      1 - (lam2 / (2 * (((m : ℝ) / 2) * opA ^ 2))) *
-        (Real.sqrt (1 + 4 * (((m : ℝ) / 2) * opA ^ 2) / lam2) - 1) := rfl
+      1 - (lam2 / (2 * (((m : ℝ) / 4) * opA ^ 2))) *
+        (Real.sqrt (1 + 4 * (((m : ℝ) / 4) * opA ^ 2) / lam2) - 1) := rfl
 
 /-- Step-size $\sigma = (1 - \rho) / \rho$ (`2_methodology.tex`, line 61). -/
-noncomputable def elasticNetSigma (ρ : ℝ) : ℝ := (1 - ρ) / ρ
+@[expose] noncomputable def elasticNetSigma (ρ : ℝ) : ℝ := (1 - ρ) / ρ
 
 lemma elasticNetSigma_def (ρ : ℝ) : elasticNetSigma ρ = (1 - ρ) / ρ := rfl
 
 /-- Step-size $\tau = (1 - \rho) / (\lambda_2 \rho)$ (`2_methodology.tex`, line 61). -/
-noncomputable def elasticNetTau (lam2 ρ : ℝ) : ℝ := (1 - ρ) / (lam2 * ρ)
+@[expose] noncomputable def elasticNetTau (lam2 ρ : ℝ) : ℝ := (1 - ρ) / (lam2 * ρ)
 
 lemma elasticNetTau_def (lam2 ρ : ℝ) : elasticNetTau lam2 ρ = (1 - ρ) / (lam2 * ρ) := rfl
 
@@ -118,7 +118,7 @@ lemma elasticNetContractRho_mem_Ioo {m : ℕ} (hm : 0 < m) {opA lam2 : ℝ}
     (hopA : 0 < opA) (hlam2 : 0 < lam2) :
     elasticNetContractRho m opA lam2 ∈ Set.Ioo (0 : ℝ) 1 := by
   rw [elasticNetContractRho_def]
-  set L : ℝ := ((m : ℝ) / 2) * opA ^ 2
+  set L : ℝ := ((m : ℝ) / 4) * opA ^ 2
   have hm_pos : (0 : ℝ) < m := Nat.cast_pos.mpr hm
   have hL : 0 < L := by positivity
   set r : ℝ := 4 * L / lam2
@@ -146,7 +146,7 @@ $(1 - \rho)^2 L_{\mathrm{eff}}^2 = \lambda_2 \rho$. -/
 lemma elasticNetContractRho_eq_quad {m : ℕ} (hm : 0 < m) {opA lam2 : ℝ}
     (hopA : 0 < opA) (hlam2 : 0 < lam2) :
     let ρ := elasticNetContractRho m opA lam2
-    let L := ((m : ℝ) / 2) * opA ^ 2
+    let L := ((m : ℝ) / 4) * opA ^ 2
     (1 - ρ) ^ 2 * L = lam2 * ρ := by
   intro ρ L
   have hm_pos : (0 : ℝ) < m := Nat.cast_pos.mpr hm
@@ -175,7 +175,7 @@ lemma elasticNetContractRho_eq_quad {m : ℕ} (hm : 0 < m) {opA lam2 : ℝ}
 
 /-- Primary PDHG energy functional:
 $E_k = \frac{1}{2\tau}\|\theta^* - \theta^{(k)}\|_2^2 + \frac{1}{\sigma} D_H(s^*, s^{(k)})$. -/
-noncomputable def elasticNetEnergy (m n : ℕ) (τ σ : ℝ)
+@[expose] noncomputable def elasticNetEnergy (m n : ℕ) (τ σ : ℝ)
     (θStar : EuclideanSpace ℝ (Fin n)) (sStar : EuclideanSpace ℝ (Fin m))
     (st : PDHGState m n) : ℝ :=
   (2 * τ)⁻¹ * ‖θStar - st.θCurr‖ ^ 2 + σ⁻¹ * klBregmanDivReal m sStar st.sCurr
@@ -189,7 +189,7 @@ lemma elasticNetEnergy_def (m n : ℕ) (τ σ : ℝ)
 /-- Modified Lyapunov potential for the elastic-net PDHG contraction:
 $V_k = E_k + \frac{\rho}{2\tau}\|\theta^{(k)} - \theta^{(k-1)}\|_2^2 +
 \rho \langle s^{(k)} - s^*, A(\theta^{(k)} - \theta^{(k-1)})\rangle$. -/
-noncomputable def elasticNetLyapunov (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def elasticNetLyapunov (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (ρ τ σ : ℝ) (θStar : EuclideanSpace ℝ (Fin n)) (sStar : EuclideanSpace ℝ (Fin m))
     (st : PDHGState m n) : ℝ :=
   elasticNetEnergy m n τ σ θStar sStar st +
@@ -219,7 +219,7 @@ lemma elasticNetLyapunov_init {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
 lemma half_tau_inv_norm_sq_le_elasticNetLyapunov {m n : ℕ} (hm : 0 < m)
     (A : Matrix (Fin m) (Fin n) ℝ) {lam2 ρ : ℝ}
     (hlam2 : 0 < lam2) (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
-    (hstep : (1 - ρ) ^ 2 * (((m : ℝ) / 2) * matOpNorm A ^ 2) ≤ lam2 * ρ)
+    (hstep : (1 - ρ) ^ 2 * (((m : ℝ) / 4) * matOpNorm A ^ 2) ≤ lam2 * ρ)
     (θStar : EuclideanSpace ℝ (Fin n)) {sStar : EuclideanSpace ℝ (Fin m)}
     (hsStar : ∀ i : Fin m, sStar i ∈ Set.Icc (0 : ℝ) 1)
     (st : PDHGState m n) (hsCurr : ∀ i : Fin m, st.sCurr i ∈ Set.Ioo (0 : ℝ) 1) :
@@ -257,7 +257,7 @@ lemma half_tau_inv_norm_sq_le_elasticNetLyapunov {m n : ℕ} (hm : 0 < m)
     rw [heq_rhs, le_div_iff₀ (mul_pos hm_pos (sq_pos_of_pos (sub_pos.mpr hρ1)))]
     have hmul_ρ := mul_le_mul_of_nonneg_right hstep hρ0.le
     have hlhs : ρ * matOpNorm A ^ 2 * ((m : ℝ) * (1 - ρ) ^ 2) =
-        2 * ((1 - ρ) ^ 2 * ((m : ℝ) / 2 * matOpNorm A ^ 2) * ρ) := by ring
+        4 * ((1 - ρ) ^ 2 * ((m : ℝ) / 4 * matOpNorm A ^ 2) * ρ) := by ring
     nlinarith [hlhs, hmul_ρ]
   have hcoef : (ρ * matOpNorm A) ^ 2 ≤ 4 * (σ⁻¹ * (2 / (m : ℝ))) * (ρ * (2 * τ)⁻¹) := by
     calc
@@ -278,7 +278,7 @@ theorem elasticNet_oneStep_lyapunov {m n : ℕ} (hm : 0 < m) (A : Matrix (Fin m)
     (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
     {θStar : EuclideanSpace ℝ (Fin n)} {sStar : EuclideanSpace ℝ (Fin m)}
     (hsp : IsSaddlePoint m n A y α lam θStar sStar)
-    (hstep : (1 - ρ) ^ 2 * (((m : ℝ) / 2) * matOpNorm A ^ 2) ≤ (m : ℝ) * lam * (1 - α) * ρ)
+    (hstep : (1 - ρ) ^ 2 * (((m : ℝ) / 4) * matOpNorm A ^ 2) ≤ (m : ℝ) * lam * (1 - α) * ρ)
     (st : PDHGState m n) (hsCurr : ∀ i : Fin m, st.sCurr i ∈ Set.Ioo (0 : ℝ) 1) :
     let lam1 := (m : ℝ) * lam * α
     let lam2 := (m : ℝ) * lam * (1 - α)
@@ -365,7 +365,7 @@ theorem elasticNet_oneStep_lyapunov {m n : ℕ} (hm : 0 < m) (A : Matrix (Fin m)
       rw [heq_rhs, le_div_iff₀ (mul_pos hm_pos (sq_pos_of_pos (sub_pos.mpr hρ1)))]
       have hmul_ρ := mul_le_mul_of_nonneg_right hstep hρ0.le
       have hlhs : ρ * matOpNorm A ^ 2 * ((m : ℝ) * (1 - ρ) ^ 2) =
-          2 * ((1 - ρ) ^ 2 * ((m : ℝ) / 2 * matOpNorm A ^ 2) * ρ) := by ring
+          4 * ((1 - ρ) ^ 2 * ((m : ℝ) / 4 * matOpNorm A ^ 2) * ρ) := by ring
       nlinarith [hlhs, hmul_ρ]
     have hcoef : (ρ * matOpNorm A) ^ 2 ≤ 4 * (σ⁻¹ * (2 / (m : ℝ))) * (ρ * (2 * τ)⁻¹) := by
       calc
@@ -449,7 +449,7 @@ theorem elasticNet_oneStep_lyapunov {m n : ℕ} (hm : 0 < m) (A : Matrix (Fin m)
               (A.toEuclideanLin (st.θCurr - st.θPrev))) := hmul_ρ
     _ = _ := by ring
 
-/-- **Repaired Elastic-Net Linear Convergence Theorem (`\eqref{eq:rate}` repaired)**:
+/-- **Repaired Elastic-Net Linear Convergence Theorem (Eq. (9) repaired)**:
 $$\frac{1}{2} \|\theta^* - \theta^{(k)}\|_2^2 \le \rho^k \left(\frac{1}{2} \|\theta^* -
 \theta^{(0)}\|_2^2 + \frac{1}{\lambda_2} D_H(s^*, s^{(0)})\right).$$ -/
 theorem elasticNet_linear_convergence {m n : ℕ} (hm : 0 < m) (A : Matrix (Fin m) (Fin n) ℝ)
@@ -458,7 +458,7 @@ theorem elasticNet_linear_convergence {m n : ℕ} (hm : 0 < m) (A : Matrix (Fin 
     (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
     {θStar : EuclideanSpace ℝ (Fin n)} {sStar : EuclideanSpace ℝ (Fin m)}
     (hsp : IsSaddlePoint m n A y α lam θStar sStar)
-    (hstep : (1 - ρ) ^ 2 * (((m : ℝ) / 2) * matOpNorm A ^ 2) ≤ (m : ℝ) * lam * (1 - α) * ρ)
+    (hstep : (1 - ρ) ^ 2 * (((m : ℝ) / 4) * matOpNorm A ^ 2) ≤ (m : ℝ) * lam * (1 - α) * ρ)
     (θ0 : EuclideanSpace ℝ (Fin n)) {s0 : EuclideanSpace ℝ (Fin m)}
     (hs0 : ∀ i : Fin m, s0 i ∈ Set.Ioo (0 : ℝ) 1) (k : ℕ) :
     let lam1 := (m : ℝ) * lam * α
@@ -550,7 +550,7 @@ theorem elasticNet_complexity_log {m n : ℕ} (hm : 0 < m) (A : Matrix (Fin m) (
     (hlam : 0 < lam) (hα0 : 0 ≤ α) (hα1 : α < 1) (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
     {θStar : EuclideanSpace ℝ (Fin n)} {sStar : EuclideanSpace ℝ (Fin m)}
     (hsp : IsSaddlePoint m n A y α lam θStar sStar)
-    (hstep : (1 - ρ) ^ 2 * (((m : ℝ) / 2) * matOpNorm A ^ 2) ≤ (m : ℝ) * lam * (1 - α) * ρ)
+    (hstep : (1 - ρ) ^ 2 * (((m : ℝ) / 4) * matOpNorm A ^ 2) ≤ (m : ℝ) * lam * (1 - α) * ρ)
     (θ0 : EuclideanSpace ℝ (Fin n)) {s0 : EuclideanSpace ℝ (Fin m)}
     (hs0 : ∀ i : Fin m, s0 i ∈ Set.Ioo (0 : ℝ) 1) {ε : ℝ} (hε : 0 < ε) :
     let lam1 := (m : ℝ) * lam * α
@@ -705,7 +705,7 @@ theorem elasticNet_objective_complexity_log {m n : ℕ} (hm : 0 < m) (A : Matrix
     (hlam : 0 < lam) (hα0 : 0 ≤ α) (hα1 : α < 1) (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
     {θStar : EuclideanSpace ℝ (Fin n)} {sStar : EuclideanSpace ℝ (Fin m)}
     (hsp : IsSaddlePoint m n A y α lam θStar sStar)
-    (hstep : (1 - ρ) ^ 2 * (((m : ℝ) / 2) * matOpNorm A ^ 2) ≤ (m : ℝ) * lam * (1 - α) * ρ)
+    (hstep : (1 - ρ) ^ 2 * (((m : ℝ) / 4) * matOpNorm A ^ 2) ≤ (m : ℝ) * lam * (1 - α) * ρ)
     (θ0 : EuclideanSpace ℝ (Fin n)) {s0 : EuclideanSpace ℝ (Fin m)}
     (hs0 : ∀ i : Fin m, s0 i ∈ Set.Ioo (0 : ℝ) 1) {ε : ℝ} (hε : 0 < ε) :
     let lam1 := (m : ℝ) * lam * α
@@ -809,7 +809,7 @@ theorem elasticNet_tendsto_residual_zero {m n : ℕ} (hm : 0 < m) (A : Matrix (F
     (hlam : 0 < lam) (hα0 : 0 ≤ α) (hα1 : α < 1) (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
     {θStar : EuclideanSpace ℝ (Fin n)} {sStar : EuclideanSpace ℝ (Fin m)}
     (hsp : IsSaddlePoint m n A y α lam θStar sStar)
-    (hstep : (1 - ρ) ^ 2 * (((m : ℝ) / 2) * matOpNorm A ^ 2) ≤ (m : ℝ) * lam * (1 - α) * ρ)
+    (hstep : (1 - ρ) ^ 2 * (((m : ℝ) / 4) * matOpNorm A ^ 2) ≤ (m : ℝ) * lam * (1 - α) * ρ)
     (θ0 : EuclideanSpace ℝ (Fin n)) {s0 : EuclideanSpace ℝ (Fin m)}
     (hs0 : ∀ i : Fin m, s0 i ∈ Set.Ioo (0 : ℝ) 1) :
     let lam1 := (m : ℝ) * lam * α

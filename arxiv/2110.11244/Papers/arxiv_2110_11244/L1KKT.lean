@@ -13,7 +13,8 @@ module
 
 public import PaperLib.Optimization.NonlinearProgramming.MFCQ
 public import Papers.arxiv_2110_11244.SplitL1Calculus
-public import Papers.arxiv_2110_11244.LeastSquares
+
+import Papers.arxiv_2110_11244.ZeroSlackEquivalence
 
 /-!
 # Three-Phase Infeasibility Analysis: Split-Source $L_1$ KKT Characterization and MFCQ
@@ -37,16 +38,15 @@ separation on an unbalanced three-phase saddle-node AC network for `splitL1NLP` 
 
 Anchored to `arXiv:2110.11244` (`arXiv:2110.11244`, `v1`):
 
-- `Methodology.tex` (lines 116–154, ``–``,
-  ``, ``, ``): KKT optimality conditions
-  and constraint qualification for the split-source $L_1$ TPIA formulation.
+- `Methodology.tex` (lines 116–154): KKT optimality conditions and constraint qualification for the
+  split-source $L_1$ TPIA formulation.
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Optimization
 open scoped Topology BigOperators Matrix

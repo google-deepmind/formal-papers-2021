@@ -1,5 +1,7 @@
 # `arxiv-2112.10119`: Explicit Multivariate Approximations from Cell-Average Data
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Sergio Amat, David Levin, Juan Ruiz-Alvarez, and
 Dionisio F. Yáñez, *Explicit multivariate approximations from cell-average data*
 (`arXiv:2112.10119v1`).
@@ -22,8 +24,9 @@ counterexamples are formalized in Lean 4 under **standard Lean axioms** (`propex
 building on canonical `Mathlib` types (`Polynomial ℝ`, `MvPolynomial (Fin k) ℝ`, `Matrix`,
 `ContDiffOn`, `taylorWithinEval`, `MeasureTheory.integral`, `MeasureTheory.convolution`) and
 shared `PaperLib` foundations (`BSpline.cardinalBasis`, `BSpline.speleersWeight`,
-`BSpline.speleersLinear`, `BSpline.speleersQuasiInterp`, `BSpline.cellAverage`, and
-`centralFactorialSecond`).
+`BSpline.speleersLinear`, `BSpline.speleersFunctional`, `BSpline.speleersQuasiInterp`,
+`BSpline.cellAverage`, `BSpline.cellAveragePoly`,
+`BSpline.speleersFunctional_succ_cellAverage_eq_of_deg_le`, and `centralFactorialSecond`).
 
 Three statements in `main.tex` contain statement or indexing discrepancies (the outer half-width
 domain containment in Proposition 2.4, the even-degree summation upper bound in Equation (34),
@@ -33,8 +36,6 @@ downstream results; see [Formalization Notes](#formalization-notes) for details.
 
 ## Module Map
 
-- [`Papers/arxiv_2112_10119.lean`](Papers/arxiv_2112_10119/): umbrella module re-exporting the
-  formalization.
 - [`Defs.lean`](Papers/arxiv_2112_10119/Defs.lean): centered even finite differences `centralEvenDiff`, cell-average
   linear system `cellAvgMatrix`/`cellAvgRhsVec`/`cellAvgCoeff`, reconstruction operators
   `cellAvgApprox`/`multiCellAvgApprox`, central factorial numbers `centralFactorialFirst`,
@@ -61,9 +62,10 @@ downstream results; see [Formalization Notes](#formalization-notes) for details.
   `exists_qQuasiInterp_paperLiteral_not_repro`), and full verification of Table 1 (`1 ≤ p ≤ 7`)
   weights and $\ell^\infty$ norms (`speleersWeight_table_one`, `speleersNorm_table_one`).
 - [`UnivariateQuasiInterp.lean`](Papers/arxiv_2112_10119/UnivariateQuasiInterp.lean): Sections 3.1–3.2 convolution
-  identities (Lemma 3.2: `convolution_cardinalBasis_qKernel`, `convolution_qKernelScaled`,
-  `convolution_shifted_cardinalBasis_qKernelScaled`), main coefficient invariance theorem
-  (Theorem 3.3 `speleersLinear_qAverage_poly_eq`, Corollary 3.4
+  identities for $q \ge 1$ (`q + 1`, with `q = 0` point evaluation handled directly in
+  `qAverage`/`qQuasiInterp`; Lemma 3.2: `convolution_cardinalBasis_qKernel`,
+  `convolution_qKernelScaled`, `convolution_shifted_cardinalBasis_qKernelScaled`), main coefficient
+  invariance theorem (Theorem 3.3 `speleersLinear_qAverage_poly_eq`, Corollary 3.4
   `speleersLinear_qAverage_eq_qAverage`), all four stencil examples (Example 3.1), operator
   equivalence (Corollary 3.5) and polynomial reproduction (Corollary 3.6 `qQuasiInterp_poly_eq`),
   explicit $O(h^{p+1})$ error convergence (Theorem 3.7: `qQuasiInterp_error_bound`,
@@ -75,8 +77,9 @@ downstream results; see [Formalization Notes](#formalization-notes) for details.
   $\Pi_k^{(2\mathbf{m}+\mathbf{1})}$ in $k$D (Corollary 2.7 `multiCellAvgApprox_poly_eq`) and
   2D (Corollary A.1 `cellAvgApprox2D_poly_eq`).
 - [`CellAvgErrorMultiD.lean`](Papers/arxiv_2112_10119/CellAvgErrorMultiD.lean): sharp $k$D and 2D cell-average error
-  bounds and asymptotics (`multiCellAvgApprox_error_bound_of_le`, `multiCellAvgApprox_isBigO`,
-  `cellAvgApprox2D_isBigO`), explicit 2D (`m = (1, 1)`, `m = (2, 1)`) and 3D (`m = (1, 1, 1)`,
+  bounds and anisotropic/uniform asymptotics (`multiCellAvgApprox_error_bound_of_le`,
+  `multiCellAvgApprox_isBigO`, `multiCellAvgApprox_isBigO_uniform`, `cellAvgApprox2D_isBigO`,
+  `cellAvgApprox2D_isBigO_uniform`), explicit 2D (`m = (1, 1)`, `m = (2, 1)`) and 3D (`m = (1, 1, 1)`,
   Example 2.2) stencil examples, and non-vacuity witness.
 - [`MultivariateQuasiInterp.lean`](Papers/arxiv_2112_10119/MultivariateQuasiInterp.lean): Section 3.3 tensor-product
   factorizations, exactness of $Q_{\mathbf{p}}$ and $Q^q_{\mathbf{p}}$ on $\Pi^{\mathbf{p}}$,

@@ -7,7 +7,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jon Links, "The Yang-Baxter paradox",
-   arXiv:2105.02437 (v1), https://arxiv.org/abs/2105.02437, DOI:
+   arXiv:2105.02437 (v2), https://arxiv.org/abs/2105.02437, DOI:
    https://doi.org/10.1088/1751-8121/abfe48. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -27,7 +27,7 @@ import Mathlib.Tactic.Ring
 # Section 2 (Remark 1 & Subsection 2.1): Vacuum Projector and Bose–Hubbard Model
 
 This module complements `Papers.arxiv_2105_02437.Defs` with the two concrete analytical
-constructions from Section 2 of Jon Links, *The Yang-Baxter paradox* (`arXiv:2105.02437v1`):
+constructions from Section 2 of Jon Links, *The Yang-Baxter paradox* (`arXiv:2105.02437v2`):
 
 * **Remark 1 (`main.tex` L115–122)**: `vacuumState`, `vacuumProjector`
   ($P_0 = |0\rangle\langle 0|$), its idempotence and symmetry, and

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sven Puchinger, Johan Rosenkilde, Grigory
-   Solomatov, "Improved Power Decoding of Algebraic Geometry Codes", arXiv:2105.00178 (v1),
+   Solomatov, "Improved Power Decoding of Algebraic Geometry Codes", arXiv:2105.00178 (v2),
    https://arxiv.org/abs/2105.00178. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -49,7 +49,7 @@ import TauCeti.FieldTheory.RatFunc.Transcendental
 
 Existence, irreducibility of the defining polynomial, genus formula `g = (q - 1) ^ 2`, rational
 place count `q ^ 3 - q ^ 2 + 2 * q` over `𝔽_{q²}`, and the Riemann–Roch dimension `ℓ(15 P_∞) = 7`
-for `T_4` over `𝔽_{16}` (`arXiv:2105.00178v1`, Section 6), proved under standard Lean axioms.
+for `T_4` over `𝔽_{16}` (`arXiv:2105.00178v2`, Section 6), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -67,7 +67,7 @@ for `T_4` over `𝔽_{16}` (`arXiv:2105.00178v1`, Section 6), proved under stand
 
 ## Source correspondence
 
-- `power-decoding-ag.tex` (`arXiv:2105.00178v1`, Section 6,
+- `power-decoding-ag.tex` (`arXiv:2105.00178v2`, Section 6,
   Garcia–Stichtenoth function field bullet and Table 1 Row 9): `IsGarciaStichtenothCoordinates`,
   `GarciaStichtenothFunctionField`, `garciaStichtenoth_genus_eq`,
   `garciaStichtenoth_natCard_degree_one_places`,
@@ -78,7 +78,7 @@ for `T_4` over `𝔽_{16}` (`arXiv:2105.00178v1`, Section 6), proved under stand
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_00178
 
@@ -541,7 +541,7 @@ theorem irreducible_garciaStichtenothPoly (K : Type u) [Field K] [Fintype K]
 
 /-- The Garcia–Stichtenoth function field `T_q` over `K`, defined as
 `AdjoinRoot (Y ^ q + Y - X ^ q / (X ^ (q - 1) + 1))` over `RatFunc K`. -/
-def GarciaStichtenothFunctionField (K : Type*) [Field K] (q : ℕ) : Type _ :=
+@[expose] def GarciaStichtenothFunctionField (K : Type*) [Field K] (q : ℕ) : Type _ :=
   AdjoinRoot (garciaStichtenothPoly K q)
 
 /-- Canonical `CommRing` structure on `GarciaStichtenothFunctionField K q`. -/

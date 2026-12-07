@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Long Kong, Steven Kisseleff, Symeon Chatzinotas, Björn Ottersten, and Melike Erol-Kantarci,
 "Effective Rate of RIS-aided Networks with Location and Phase Estimation Uncertainty",
-arXiv:2112.08985 (v1), https://arxiv.org/abs/2112.08985. Original paper copyright (c) 2021 the
+arXiv:2112.08985 (v2), https://arxiv.org/abs/2112.08985. Original paper copyright (c) 2021 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
 mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -18,7 +18,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 
 Formalization of the Section IV exact monotonicities and fixed-distance benchmark comparisons
 (Figs. 2, 4, and 6) for Kong, Kisseleff, Chatzinotas, Ottersten, and Erol-Kantarci, *Effective Rate
-of RIS-aided Networks with Location and Phase Estimation Uncertainty* (`arXiv:2112.08985v1`):
+of RIS-aided Networks with Location and Phase Estimation Uncertainty* (`arXiv:2112.08985v2`):
 
 * Exact monotonicity in average first-hop SNR $\bar{\gamma}$ and transmit SNR $\rho$ (`Fig. 2`,
   `Fig. 6`): `strictMonoOn_effectiveRateClosedForm_γBar`,

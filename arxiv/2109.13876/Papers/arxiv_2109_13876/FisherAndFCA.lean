@@ -59,7 +59,7 @@ Mathews, Crowe, Vanguri, Callahan, Hollmann, and Nadeem,
     concepts, and concrete instantiation on `exampleMatrix4x3`.
 - **Section 3.4 & Printed-Formula Errata Counterexamples**:
   - `printedEmptyInterFormula`, `printedIntersectionCountFormula`, `printedIncidencePMFRat`,
-    `printedCdfNumerator`: exact formalizations of the printed `arXiv:2109.13876v1` formulas with
+    `printedCdfNumerator`: exact formalizations of the printed `arXiv:2109.13876v2` formulas with
     upper product index `j = m`.
   - `erratum_theorem1_counterexample`, `erratum_theorem2_counterexample`,
     `erratum_corollary3_counterexample`, `erratum_theorem6_counterexample`: explicit compiling
@@ -81,7 +81,7 @@ Mathews, Crowe, Vanguri, Callahan, Hollmann, and Nadeem,
 
 ## Formalization Notes
 
-- In `arXiv:2109.13876v1`, Section 2.3 prints the inner product upper index in Theorem 1,
+- In `arXiv:2109.13876v2`, Section 2.3 prints the inner product upper index in Theorem 1,
   Theorem 2, Corollary 3, and Theorem 6 as `j = m` instead of `j = k`. For `m > k` the printed
   product exceeds the `k`-element feature index domain (modeled via `Fin (min m k)` below), and
   even when `m ≤ k` (for `m < k`) it omits the remaining `k - m` feature factors, yielding false
@@ -920,7 +920,7 @@ theorem exampleSignatureConcept4x3_extent_intent :
 /-! ### Section 3.4 & Printed-Formula Errata Counterexamples -/
 
 /-- Exact formalization of the printed empty-intersection alternating-sum formula in
-`arXiv:2109.13876v1`, where the inner product upper index is printed as `j = m` (modeled over
+`arXiv:2109.13876v2`, where the inner product upper index is printed as `j = m` (modeled over
 `Fin (min m k)`). -/
 def printedEmptyInterFormula (n k : ℕ) (v : Fin k → ℕ) : ℤ :=
   ∑ m ∈ Finset.Iic n, (-1 : ℤ) ^ (n + m) * (n.choose m : ℤ) *
@@ -935,7 +935,7 @@ theorem printedEmptyInterFormula_def (n k : ℕ) (v : Fin k → ℕ) :
   rfl
 
 /-- Exact formalization of the printed general-incidence configuration count formula in
-`arXiv:2109.13876v1` with inner product upper index `j = m` (modeled over `Fin (min m k)`). -/
+`arXiv:2109.13876v2` with inner product upper index `j = m` (modeled over `Fin (min m k)`). -/
 def printedIntersectionCountFormula (n k : ℕ) (v : Fin k → ℕ) (i : ℕ) : ℤ :=
   (n.choose i : ℤ) *
     ∑ m ∈ Finset.Iic (n - i), (-1 : ℤ) ^ (n - i + m) * ((n - i).choose m : ℤ) *
@@ -950,7 +950,7 @@ theorem printedIntersectionCountFormula_def (n k : ℕ) (v : Fin k → ℕ) (i :
             intChoose m ((n : ℤ) - v ⟨j.1, Nat.lt_of_lt_of_le j.2 (Nat.min_le_right m k)⟩) :=
   rfl
 
-/-- Exact formalization of the printed rational PMF formula in `arXiv:2109.13876v1` with inner
+/-- Exact formalization of the printed rational PMF formula in `arXiv:2109.13876v2` with inner
 product upper index `j = m` (modeled over `Fin (min m k)`). -/
 def printedIncidencePMFRat (n k : ℕ) (v : Fin k → ℕ) (i : ℕ) : ℚ :=
   (printedIntersectionCountFormula n k v i : ℚ) /
@@ -962,7 +962,7 @@ theorem printedIncidencePMFRat_def (n k : ℕ) (v : Fin k → ℕ) (i : ℕ) :
         (∏ j : Fin k, (n.choose (v j) : ℚ)) :=
   rfl
 
-/-- Exact formalization of the printed closed-form CDF numerator `N` in `arXiv:2109.13876v1`
+/-- Exact formalization of the printed closed-form CDF numerator `N` in `arXiv:2109.13876v2`
 with inner product upper index `j = m` (modeled over `Fin (min m k)`). -/
 def printedCdfNumerator (n k : ℕ) (hk : 0 < k) (v : Fin k → ℕ) (i : ℕ) : ℤ :=
   let M := maxComplementFreq n k hk v

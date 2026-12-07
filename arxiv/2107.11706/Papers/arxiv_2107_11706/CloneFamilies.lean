@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted from Noam Benson-Tilsen, Samuel Brock, Brandon Faunce, Monish Kumar, Noah Dokko Stein,
    and Joshua Zelinsky, "Total Difference Chromatic Numbers of Regular Infinite Graphs" ("Total
-   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v1 (arXiv:2107.11706),
+   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v3 (arXiv:2107.11706),
    https://arxiv.org/abs/2107.11706 (DOI: 10.2140/involve.2023.16.765).
    Copyright © 2021 the authors. Licensed under Creative Commons Attribution 4.0 International
    (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ and
@@ -22,7 +22,7 @@ import Mathlib.Tactic.FinCases
 # Clones of Complete Graphs, the Petersen Graph, and Random Graphs
 
 This module formalizes the remaining cloning results from Section 4 ("Cloning and hypercubes") of
-`arXiv:2107.11706v1` under standard Lean axioms:
+`arXiv:2107.11706v3` under standard Lean axioms:
 
 1. **Complete-graph clones (Proposition 16)**: `totalDiffChromaticNumber_cloneGraph_top_le` and
    `totalDiffChromaticNumber_cloneGraph_completeGraph_le` ($\chi_{td}(\mathrm{cl}(K_n)) \le
@@ -41,7 +41,7 @@ This module formalizes the remaining cloning results from Section 4 ("Cloning an
 ## Source correspondence
 
 Corresponds to Section 4 ("Cloning and hypercubes", lines 1178–1194 and 1213) of
-`arXiv:2107.11706v1` (`main.tex`):
+`arXiv:2107.11706v3` (`main.tex`):
 - Proposition 16 (lines 1178–1187): `totalDiffChromaticNumber_cloneGraph_top_le`,
   `totalDiffChromaticNumber_cloneGraph_completeGraph_le`,
   `totalDiffChromaticNumber_cloneGraph_completeGraph_three`, `completeClonePaperFormulaThree`,

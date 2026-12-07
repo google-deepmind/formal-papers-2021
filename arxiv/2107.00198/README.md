@@ -1,18 +1,20 @@
-# Formalization of *Bertrand's analysis of baccarat* (`arXiv:2107.00198v1`)
+# Formalization of *Bertrand's analysis of baccarat* (`arXiv:2107.00198v6`)
+
+> This formalization is of v6 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *Bertrand's analysis of baccarat*
 - **Author(s)**: Stewart N. Ethier
 - **Copyright**: Copyright © 2021 Stewart N. Ethier (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.00198 (`arXiv:2107.00198v1`); arXiv math.HO (2021)
+- **Source**: https://arxiv.org/abs/2107.00198 (`arXiv:2107.00198v6`); arXiv math.HO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` (`## Formalization Notes`) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-All mathematical definitions, probability calculations, optimal Banker decision matrices, historical comparisons, and $2 \times 2$ zero-sum game equilibria across Sections 1--4 of `main.tex` (`arXiv:2107.00198v1`) are formalized in Lean 4 (`v4.36.0`) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no additional axioms, no external `megatheorem`s, and no open-conjecture hypotheses.
+All mathematical definitions, probability calculations, optimal Banker decision matrices, historical comparisons, and $2 \times 2$ zero-sum game equilibria across Sections 1--4 of `main.tex` (`arXiv:2107.00198v6`) are formalized in Lean 4 (`v4.36.0`) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no additional axioms, no external `megatheorem`s, and no open-conjecture hypotheses.
 
 All declarations live strictly inside `namespace Papers.arxiv_2107_00198` and build on canonical upstream carriers:
 

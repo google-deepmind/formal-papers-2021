@@ -43,7 +43,7 @@ nontrivial acyclic graphs, proved under standard Lean axioms.
 
 ## Source correspondence
 
-Corresponds to `main1.tex` (`arXiv:2110.05374v1`):
+Corresponds to `main1.tex` (`arXiv:2110.05374v2`):
 - Remark `\label{re}` (lines 396--404):
   `card_edgeFinset_add_card_connectedComponent_of_isAcyclic`,
   `fractionalChromaticNumber_eq_two_of_isAcyclic`, `fractionalChromaticNumber_eq_two_of_isTree`.

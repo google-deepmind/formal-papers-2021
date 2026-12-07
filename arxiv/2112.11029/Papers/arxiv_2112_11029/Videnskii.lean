@@ -26,7 +26,7 @@ import Mathlib.Topology.Order.IntermediateValue
 # Videnskii's Moving-Node Interpolation Theorem
 
 This module formalizes Videnskii's moving-node interpolation theorem for differentiable Chebyshev
-systems with the derivative Haar property on `[a, b]` (`arXiv:2112.11029v1`, Section 9, `sec:app`,
+systems with the derivative Haar property on `[a, b]` (`arXiv:2112.11029v3`, Section 9, `sec:app`,
 `thm:vid`), together with its all-interior-nodes specialization and algebraic monomial instances,
 unconditionally under standard Lean axioms. Foundational system properties and counterexamples live
 in `VidenskiiSystem`, and critical-point and node constructions live in `VidenskiiNodes`.
@@ -683,7 +683,7 @@ theorem bijective_videnskiiLogMap {n i r : ℕ} (hi : 1 ≤ i) (hr : 1 ≤ r) (h
   (isLocalHomeomorph_videnskiiLogMap hi hr hir hφ hξa hξb).bijective_of_isProperMap
     (isProperMap_videnskiiLogMap hi hr hir hφ hξa hξb hξ_mono)
 
-/-- **Videnskii's Moving-Node Interpolation Theorem** (`arXiv:2112.11029v1`, Section 9,
+/-- **Videnskii's Moving-Node Interpolation Theorem** (`arXiv:2112.11029v3`, Section 9,
 `thm:vid`, sharp repaired statement): for `1 ≤ i`, `1 ≤ r`, `i + r ≤ n`, a `C¹`
 Videnskii–Chebyshev system `φ` on `[a, b]`, `v > 0`, and strictly increasing outer fixed nodes
 `a = ξ₀ 0 < ... < ξ₀ (i - 1) < ξ₀ (i + r) < ... < ξ₀ n = b`, there exists a unique pair `(ξ, c)`
@@ -795,7 +795,7 @@ theorem videnskii_moving_node_interpolation {n i r : ℕ} (hi : 1 ≤ i) (hr : 1
     have hw_eq : w = x₀.1 := congrArg Subtype.val (hbij.1 (hlog_w.trans hx₀_eq.symm))
     exact Prod.ext (by rw [hξ_eq_dom, hw_eq]) (by rw [hc_eq, hw_eq])
 
-/-- **Videnskii's Moving-Node Theorem (All Interior Nodes Moving)** (`arXiv:2112.11029v1`,
+/-- **Videnskii's Moving-Node Theorem (All Interior Nodes Moving)** (`arXiv:2112.11029v3`,
 Section 9, `thm:vid` specialization `i = 1, r = n - 1` with repaired range `1 ≤ k ≤ n - 1`). -/
 theorem videnskii_moving_node_all_interior {n : ℕ} (hn : 2 ≤ n) {a b : ℝ}
     {φ : Fin (n + 1) → ℝ → ℝ} (hφ : IsVidenskiiChebyshevSystem a b φ)

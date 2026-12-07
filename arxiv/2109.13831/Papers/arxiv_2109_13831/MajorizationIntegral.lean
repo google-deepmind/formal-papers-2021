@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shih Yu Chang, "T-product Tensor Expander
-   Chernoff Bound", arXiv:2109.13831 (v2), https://arxiv.org/abs/2109.13831. Original paper
+   Chernoff Bound", arXiv:2109.13831 (v1), https://arxiv.org/abs/2109.13831. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -38,7 +38,7 @@ import TauCeti.Analysis.Matrix.Rpow
 # Majorization with Integral Averages and Multivariate T-Product Tensor Norm Inequalities
 
 This module formalizes Sections 3.1–3.2 of *T-product Tensor Expander Chernoff Bound*
-(`arXiv:2109.13831v2`):
+(`arXiv:2109.13831v1`):
 
 1. **Majorization basis (Lemmas 4–5)**: convex/monotone majorization transfers on `[0, ∞)` and the
    constructive strict-positivity perturbation approximation for log-majorization (`\prec_{\log}`).
@@ -64,7 +64,7 @@ lives in `Papers/arxiv_2109_13831/MajorizationInequalities.lean`.
 
 ## Source correspondence
 
-- `TProd_Major_Expander_v2.tex` (`arXiv:2109.13831v2`, Sections 3.1–3.2):
+- `TProd_Major_Expander_v2.tex` (`arXiv:2109.13831v1`, Sections 3.1–3.2):
   - Eq. (705)–(707), Lemma 4:
     `weaklySubmajorizedBy_comp_convexOn_nonneg`, `weaklySubmajorizedBy_comp_convexOn_mono_nonneg`.
   - Eq. (713)–(719), Lemma 5:

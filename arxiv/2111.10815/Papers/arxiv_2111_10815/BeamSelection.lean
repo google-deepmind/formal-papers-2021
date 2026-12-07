@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: F. Baccelli, B. Liu, L. Decreusefond, R.
-   Song, "A User Centric Blockage Model for Wireless Networks", arXiv:2111.10815 (v1),
+   Song, "A User Centric Blockage Model for Wireless Networks", arXiv:2111.10815 (v2),
    https://arxiv.org/abs/2111.10815. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Papers.arxiv_2111_10815.Interference
 /-!
 # Best Beam Selection, Random Beam Baseline, and Beam Switching
 
-Formalizes Sections V.D–V.E and Section VI of Baccelli–Liu–Decreusefond–Song (`arXiv:2111.10815v1`):
+Formalizes Sections V.D–V.E and Section VI of Baccelli–Liu–Decreusefond–Song (`arXiv:2111.10815v2`):
 inclusion–exclusion coverage probability under Max-SIR best beam selection (Eq. (25),
 `\label{bestb}`), random beam selection baseline and dominance, conditional beam-switching coverage
 (Eq. (26)) and outage-conditioned switching, binary-tree LCA correlation decay, and the 16-beam

@@ -1,5 +1,7 @@
 # Interpolation Estimator for Infinite Sets of Random Vectors (`arXiv:2111.02141v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Anatoli Torokhti, *"Interpolation Estimator for Infinite Sets of Random
 Vectors"* (`arXiv:2111.02141v1`, 2021). All definitions, lemmas, theorems, counterexamples, and
 amended results are verified with zero `sorry`s under standard Lean axioms (`propext`,
@@ -15,12 +17,17 @@ $E_{x_k w_{kk}} = E_{F_{(p)}(y_k) w_{kk}}$ across sample pairs $(x_1, y_1), \dot
 and orthogonalizing the transformed channels $w_{jk} = R_j Q_j(y_k)$ via sequential matrix
 Gram–Schmidt orthogonalization.
 
-Every compiled definition, example, and mathematical result across Sections 1–3 of
-`arXiv:2111.02141v1` (Section 4 is the Conclusion) is formalized on canonical `Mathlib` and
-`PaperLib` carriers (`MeasureTheory.Lp (EuclideanSpace ℝ m) 2 μ`, `Matrix m n ℝ`, `Matrix.pinv`,
-`CFC.sqrt`, and `ContinuousLinearMap`). Where unamended statements in Sections 2.1 and 2.3 fail
-under the paper's standing hypotheses, explicit finite-probability counterexamples and amended
-theorems are proved and documented in `## Formalization Notes`.
+Every compiled definition, numbered example (`Example 1`), lemma, theorem, and corollary across
+Sections 1–3 of `arXiv:2111.02141v1` (Section 4 is the Conclusion) is formalized on canonical
+`Mathlib` and `PaperLib` carriers (`MeasureTheory.Lp (EuclideanSpace ℝ m) 2 μ`, `Matrix m n ℝ`,
+`Matrix.pinv`, `CFC.sqrt`, and `ContinuousLinearMap`), together with the parameter-shift choice
+(Section 2.4.1(i)), the parameter-space $\varepsilon$-net transfer (Section 2.4.2), and the
+discrete-time window-shift and sample-covariance model (Section 3.1). The informal illustrative
+Volterra-type integral formulas in Section 2.4.1(ii)–(iii) (which state no theorems and use
+informal vector-product notation) and the numerical image-simulation tables and figures in
+Section 3 are omitted. Where unamended statements in Sections 2.1 and 2.3 fail under the paper's
+standing hypotheses, explicit counterexamples and amended theorems are proved and documented in
+`## Formalization Notes`.
 
 ## Module Map
 
@@ -46,11 +53,11 @@ theorems are proved and documented in `## Formalization Notes`.
 
 ### Reusable `PaperLib` Modules
 
-- `PaperLib/Probability/VectorFiltering/CrossMoment.lean`: `L²` cross-moment matrices
+- `PaperLib/Probability/Moments/VectorFiltering/CrossMoment.lean`: `L²` cross-moment matrices
   $E_{xy} = \int x(\omega) y(\omega)^\top \, d\mu(\omega)$, left matrix multiplication on
   `Lp (EuclideanSpace ℝ n) 2 μ`, Cauchy–Schwarz Frobenius bounds, positive semi-definiteness of
   $E_{yy}$, Moore–Penrose pseudoinverse and `CFC.sqrt` identities, and discrete empirical measures.
-- `PaperLib/Probability/VectorFiltering/WienerProjection.lean`: mutually orthogonal vector
+- `PaperLib/Probability/Moments/VectorFiltering/WienerProjection.lean`: mutually orthogonal vector
   tuples, sequential matrix Gram–Schmidt orthogonalization, Wiener filter gain matrices and
   projections $P_p(x)$, exact Pythagorean excess-error identities, optimality among all linear
   combinations, and gain continuity on positive-definite matrices.
@@ -85,18 +92,23 @@ under standard Lean axioms.
   (with $\mathcal{G}_{jk} = 0$ for $j \ge 2$) satisfies
   $\sum_{j=1}^p \mathcal{G}_{jk}(\mathbf{v}_{jk}) = \boldsymbol{\vartheta}$ while
   $\mathcal{G}_{1k} \ne 0$. Furthermore, mutual orthogonality of the Gram–Schmidt iterates
-  Eq. (12) holds unconditionally without Eq. (11), bounded linear operator realization holds under
-  ordinary $\mathbb{R}$-linear independence of $(\mathbf{v}_{1k}, \dots, \mathbf{v}_{pk})$, and the
-  cross-moment subscript in Eq. (10) should be $E_{v_{ik} w_{\ell k}}$.
+  Eq. (12) holds unconditionally without Eq. (11), bounded linear operator realization holds
+  columnwise under ordinary $\mathbb{R}$-linear independence of
+  $(\mathbf{v}_{1k}, \dots, \mathbf{v}_{pk})$ and uniformly in $k$ under per-channel
+  $\mathbb{R}$-linear independence across $k = 1, \dots, p$, and the cross-moment subscript in
+  Eq. (10) should be $E_{v_{ik} w_{\ell k}}$.
 - **Counterexample & repair:**
   - Disproof (for all $p \ge 1$):
-    `Papers.arxiv_2111_02141.not_exists_operatorLinearIndependent_of_rank_ge_two` in
-    `Papers/arxiv_2111_02141/FilterDetermination.lean`.
+    `Papers.arxiv_2111_02141.not_operatorLinearIndependent_of_rank_ge_two` (for arbitrary spaces
+    with $\dim L^2(\mu, \mathbb{R}^n) \ge 2$) and
+    `Papers.arxiv_2111_02141.not_exists_operatorLinearIndependent_of_rank_ge_two` (explicit
+    witness on `empiricalMeasure 2`) in `Papers/arxiv_2111_02141/FilterDetermination.lean`.
   - Repairs: `Papers.arxiv_2111_02141.gramSchmidtGainMat`,
     `Papers.arxiv_2111_02141.mutuallyOrthogonalSignals_gramSchmidtOrthogonalize`,
+    `Papers.arxiv_2111_02141.exists_operators_gramSchmidtOrthogonalize_at`,
     `Papers.arxiv_2111_02141.exists_operators_gramSchmidtOrthogonalize`,
     `Papers.arxiv_2111_02141.exists_interpolationFilter_of_linearIndependent` (the non-degenerate
-    $p$-channel construction under ordinary $\mathbb{R}$-linear independence), and
+    $p$-channel construction under per-channel $\mathbb{R}$-linear independence), and
     `Papers.arxiv_2111_02141.exists_interpolationFilter_unconditional` (which establishes
     unconditional filter existence by setting $\mathcal{R}_0 = \mathrm{id}$ and
     $\mathcal{R}_j = 0$ for $j \ge 1$) in
@@ -109,7 +121,7 @@ under standard Lean axioms.
 - **Source statement:** For $K_X = S_X = \{\mathbf{x}_1, \dots, \mathbf{x}_p\}$ and
   $K_Y = S_Y = \{\mathbf{y}_1, \dots, \mathbf{y}_p\}$ and any $k \in \{1, \dots, p\}$,
   Corollary 1 states:
-  $$\|\mathbf{x}_k - \mathcal{F}_{(p)}(\mathbf{y}_k)\|_E^2 = \|\mathbf{x}_k - \mathcal{P}_p(\mathbf{y}_k)\|_E^2 + \sum_{j=1}^p \left\|[E_{x_j w_j} - E_{x_k w_j}](E_{w_j w_j}^{1/2})^\dagger\right\|^2,$$
+  $$\|\mathbf{x}_k - \mathcal{F}_{(p)}(\mathbf{y}_k)\|_E^2 = \|\mathbf{x}_k - \mathcal{P}_p(\mathbf{y}_k)\|_E^2 + \sum_{j=1}^p \left\|(E_{x_j w_j} - E_{x_k w_j})(E_{w_j w_j}^{1/2})^\dagger\right\|^2,$$
   identifying $\mathbf{w}_j = \mathbf{w}_{jk}$ with $\mathbf{w}_{jj}$ in its proof.
 - **Discrepancy:** At input $\mathbf{y}_k$, the $j$-th filter channel evaluates
   $\mathbf{w}_{jk} = \mathcal{R}_j \mathcal{Q}_j(\mathbf{y}_k)$ rather than
@@ -117,7 +129,7 @@ under standard Lean axioms.
   Eq. (14) is defined from $(\mathbf{x}_j, \mathbf{z}_j)$. Consequently, the $j$-th
   Pythagorean excess term is
   $\|T_j E_{w_{jk} w_{jk}}^{1/2} - E_{x_k w_{jk}}(E_{w_{jk} w_{jk}}^{1/2})^\dagger\|^2$, which
-  reduces to $\|[E_{x_j w_{jj}} - E_{x_k w_{jj}}](E_{w_{jj} w_{jj}}^{1/2})^\dagger\|^2$ only when
+  reduces to $\|(E_{x_j w_{jj}} - E_{x_k w_{jj}})(E_{w_{jj} w_{jj}}^{1/2})^\dagger\|^2$ only when
   $\mathbf{w}_{jk} = \mathbf{w}_{jj}$ for all $j = 1, \dots, p$.
 - **Counterexample & repair:**
   - Counterexample on `empiricalMeasure 4`:

@@ -2,7 +2,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Roudy El Haddad,
-"Explicit Formula for the n-th Derivative of a Quotient", arXiv:2104.07024 (v1),
+"Explicit Formula for the n-th Derivative of a Quotient", arXiv:2104.07024 (v4),
 https://arxiv.org/abs/2104.07024 (DOI: 10.30538/psrp-oma2022.0117).
 Original paper copyright (c) 2021 Roudy El Haddad, licensed under Creative Commons
 Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/),
@@ -21,7 +21,7 @@ import TauCeti.Combinatorics.Enumerative.Partition.Basic
 # Partition Multiplicity Tuples, Shifted Multinomials, and Partition Coefficients
 
 This module develops the combinatorial integer-partition and multinomial foundations for Roudy El
-Haddad, *Explicit Formula for the $n$-th Derivative of a Quotient* (`arXiv:2104.07024v1`) inside
+Haddad, *Explicit Formula for the $n$-th Derivative of a Quotient* (`arXiv:2104.07024v4`) inside
 `namespace Papers.arxiv_2104_07024`:
 
 - **Multiplicity representation of integer partitions**:
@@ -82,7 +82,7 @@ All public declarations live in `namespace Papers.arxiv_2104_07024`:
 
 ## Source correspondence
 
-Source file: `DerivativeOfAQuotient.tex` (`arXiv:2104.07024v1`):
+Source file: `DerivativeOfAQuotient.tex` (`arXiv:2104.07024v4`):
 
 - Section 2, Definition of partition multiplicities, Eq. (1), ``, ``
   (lines 78–94), and zero-extended multiplicity tuples (lines 200, 571):

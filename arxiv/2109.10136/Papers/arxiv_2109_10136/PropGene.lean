@@ -36,13 +36,11 @@ bounds for `(δ_k / (k - 1)!) ϑ_{k, i, j, I, T}` (proved under standard Lean ax
 ## Source correspondence
 
 - `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Sections 3.2 and 3.4,
-  Proposition 2 `\label{propgene}` lines 685–701, `\label{eqch1}`, `\label{eqch2}`,
-  `\label{eqch4}`, `\label{eqch7}`, `\label{eqch8}`, `\label{eqch9}`, `\label{eqch11}`,
-  `\label{eqmajonvnvun}`).
+  Proposition 2, lines 685–701 and 781–1050).
 
 ## Formalization notes
 
-- `proposition_one` formalizes Proposition 2 (`\label{propgene}`) of `siegel_arxiv_v3.tex`,
+- `proposition_one` formalizes Proposition 2 of `siegel_arxiv_v3.tex`,
   including the `max(|α₀|, |α₁|)` bound in part (iii) (`abs_thetaCoeff_zero_le`).
 -/
 

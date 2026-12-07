@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Donniell E. Fishkind, Felix Parker,
    Hamilton Sawczuk, Lingyao Meng, Eric Bridgeford, Avanti Athreya, Carey E. Priebe, Vince
    Lyzinski, "The Phantom Alignment Strength Conjecture: Practical use of graph matching
-   alignment strength to indicate a meaningful graph match", arXiv:2103.00624v1,
+   alignment strength to indicate a meaningful graph match", arXiv:2103.00624v2,
    https://arxiv.org/abs/2103.00624, DOI: https://doi.org/10.1007/s41109-021-00398-z. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -27,7 +27,7 @@ bijection as an estimator of graph total correlation in the correlated Bernoulli
 model, formalizing Section 3 (`\label{thm:theresult}`) of Donniell E. Fishkind, Felix Parker,
 Hamilton Sawczuk, Lingyao Meng, Eric Bridgeford, Avanti Athreya, Carey Priebe, and Vince Lyzinski,
 *"The Phantom Alignment Strength Conjecture: Practical use of graph matching alignment strength to
-indicate a meaningful graph match"* (`arXiv:2103.00624v1`) under standard Lean axioms:
+indicate a meaningful graph match"* (`arXiv:2103.00624v2`) under standard Lean axioms:
 
 1. **Relabelling invariance along vertex bijections**: invariance of
    `Papers.«arxiv-2103.00624».edgeDisagreement`, `Papers.«arxiv-2103.00624».fullDisagreements`,
@@ -78,7 +78,7 @@ indicate a meaningful graph match"* (`arXiv:2103.00624v1`) under standard Lean a
 
 ## Source correspondence
 
-`manuscript.tex` (`arXiv:2103.00624v1`, `\label{sec:cbrg}`):
+`manuscript.tex` (`arXiv:2103.00624v2`, `\label{sec:cbrg}`):
 - `\label{sec:cbrg}` (finite-sample density and disagreement moments under correlated Bernoulli
   random graph laws):
   `Papers.«arxiv-2103.00624».integral_fullDensity_fst_of_isCorrelatedBernoulliPair`,

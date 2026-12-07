@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Amie Albrecht, Phil Howlett, Peter Pudney
    (compiled TeX header order: Phil Howlett, Peter Pudney, Amie Albrecht), "Optimal driving
    strategies for a fleet of trains on level track with prescribed intermediate signal times and
-   safe separation", arXiv:2104.00135v2, https://arxiv.org/abs/2104.00135.
+   safe separation", arXiv:2104.00135v4, https://arxiv.org/abs/2104.00135.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -32,7 +32,7 @@ import Mathlib.Tactic.FinCases
 # Multi-Section Tractive Cost Differentiation, Optimality Cancellation, and Class 385 Witness
 
 This module establishes the differentiation and first-order optimality cancellation formulas for
-the $n$-section realistic tractive energy cost `multiSectionCost` from `arXiv:2104.00135v2` under
+the $n$-section realistic tractive energy cost `multiSectionCost` from `arXiv:2104.00135v4` under
 standard Lean axioms: the uneliminated derivative in terms of `(V', U', u')`, the speed-eliminated
 derivative incorporating local section time constraints, the main cancellation theorem under optimal
 switching speeds `switchingSpeed` and optimal braking speed `brakingSpeed` yielding
@@ -56,10 +56,10 @@ implicit-curve intended-domain witnesses on `class385Train`.
 
 ## Source correspondence
 
-* `arXiv:2104.00135v2` (`tsft_arxiv_20220211.tex`), §7 (``):
-  * Equation `(\ref{djtcdgk})`: `hasDerivAt_multiSectionCost_raw`.
-  * Equation `(\ref{djtcdgks})`: `hasDerivAt_multiSectionCost_eliminated`.
-  * Optimality cancellation via `(\ref{ub})` and `(\ref{us})` and Kronecker-delta partial
+* `arXiv:2104.00135v4` (`tsft_arxiv_20220616.tex`), §7 (lines 531–556):
+  * Eq. (34): `hasDerivAt_multiSectionCost_raw`.
+  * Eq. (35): `hasDerivAt_multiSectionCost_eliminated`.
+  * Optimality cancellation via Eqs. (9) and (12) and Kronecker-delta partial
     derivatives: `hasDerivAt_multiSectionCost_of_switchingSpeed`,
     `hasDerivAt_multiSectionCost_coord_interior`, `hasDerivAt_multiSectionCost_coord_zero`,
     `hasDerivAt_multiSectionCost_coord_last`.
@@ -73,7 +73,7 @@ implicit-curve intended-domain witnesses on `class385Train`.
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2104_00135
 
@@ -84,13 +84,13 @@ open MeasureTheory Set
 section CostGradientTheorem
 
 private lemma accelDistIntegrand_eq (M : TrainPerformance) (v : ℝ) :
-    accelDistIntegrand M v = v / (M.tractionBound v - M.resistance v) := rfl
+    accelDistIntegrand M v = v / (M.tractionBound v - M.resistance v) := by rfl
 private lemma accelCostIntegrand_eq (M : TrainPerformance) (v : ℝ) :
-    accelCostIntegrand M v = v * M.tractionBound v / (M.tractionBound v - M.resistance v) := rfl
+    accelCostIntegrand M v = v * M.tractionBound v / (M.tractionBound v - M.resistance v) := by rfl
 private lemma coastDistIntegrand_eq (R : TrainResistance) (v : ℝ) :
-    coastDistIntegrand R v = v / R.resistance v := rfl
+    coastDistIntegrand R v = v / R.resistance v := by rfl
 private lemma brakeDistIntegrand_eq (M : TrainPerformance) (v : ℝ) :
-    brakeDistIntegrand M v = v / (M.brakingBound v + M.resistance v) := rfl
+    brakeDistIntegrand M v = v / (M.brakingBound v + M.resistance v) := by rfl
 
 private lemma hasDerivAt_integral_endpoints' {f a b : ℝ → ℝ} {a' b' s₀ : ℝ}
     {sa sb : Set ℝ} (hsa : IsOpen sa) (ha_mem : a s₀ ∈ sa) (hsb : IsOpen sb) (hb_mem : b s₀ ∈ sb)
@@ -739,11 +739,11 @@ end CostGradientTheorem
 section Class385Witness
 
 private lemma class385Train_tractionBound (v : ℝ) :
-    class385Train.tractionBound v = powerLimitedBound (84 / 100) (91 / 10) v := rfl
+    class385Train.tractionBound v = powerLimitedBound (84 / 100) (91 / 10) v := by rfl
 private lemma class385Train_brakingBound (v : ℝ) :
-    class385Train.brakingBound v = powerLimitedBound 1 (1083 / 100) v := rfl
+    class385Train.brakingBound v = powerLimitedBound 1 (1083 / 100) v := by rfl
 private lemma class385Train_resistance (v : ℝ) :
-    class385Train.resistance v = 12 / 100 + 1 / 10000 * v + 4 / 100000 * v ^ 2 := rfl
+    class385Train.resistance v = 12 / 100 + 1 / 10000 * v + 4 / 100000 * v ^ 2 := by rfl
 
 private lemma class385Train_dist_integral_bounds :
     (∀ {a b : ℝ}, 0 ≤ a → a ≤ b → b ≤ 30 →
@@ -809,7 +809,7 @@ def class385TwoSectionTrack : TrackPartition 2 where
   strictMono_signalPos := Fin.strictMono_iff_lt_succ.mpr fun j ↦ by fin_cases j <;> norm_num
 
 @[simp, grind =] theorem class385TwoSectionTrack_signalPos :
-    class385TwoSectionTrack.signalPos = ![0, 10000, 25000] := rfl
+    class385TwoSectionTrack.signalPos = ![0, 10000, 25000] := by rfl
 
 /-- On `class385TwoSectionTrack`, driving `class385Train` at nominal speeds `![20, 30]` with
 optimal switching speed `switchingSpeed 20 30` and braking speed `brakingSpeed 30` yields strictly
@@ -839,6 +839,7 @@ theorem class385TwoSectionTrack_twenty_thirty_pos :
         (haccel_ub le_rfl (by norm_num) (by norm_num)).trans (by norm_num)
       have hI2 : ∫ v in (20 : ℝ)..U₀ 0, accelDistIntegrand M v ≤ 3000 :=
         (haccel_ub (by norm_num) hU_btwn.1.le hU_btwn.2.le).trans (by nlinarith [hU_btwn.2])
+      dsimp only [modes]; simp_rw [transitionDistIntegrand_true]
       change 0 < P.sectionLength ⟨0, by omega⟩ - (∫ v in (0 : ℝ)..20, accelDistIntegrand M v) -
         (∫ v in (20 : ℝ)..U₀ 0, accelDistIntegrand M v); rw [hsec]; linarith
     · change 0 < multiSectionHold P M modes V₀ U₀ u₀ ⟨2 - 1, by omega⟩
@@ -855,6 +856,7 @@ theorem class385TwoSectionTrack_twenty_thirty_pos :
       have hI3 : ∫ v in (0 : ℝ)..u₀, brakeDistIntegrand M v ≤ 100 :=
         (hbrake_ub le_rfl hu_pos.le (by dsimp [u₀]; linarith [hUb.2])).trans
           (by dsimp [u₀]; nlinarith [hUb.2])
+      dsimp only [modes]; simp_rw [transitionDistIntegrand_true]
       change 0 < P.sectionLength ⟨2 - 1, by omega⟩ - (∫ v in U₀ 0..30, accelDistIntegrand M v) -
         (∫ v in u₀..30, coastDistIntegrand M.toTrainResistance v) -
         (∫ v in (0 : ℝ)..u₀, brakeDistIntegrand M v); rw [hsec]; linarith
@@ -870,6 +872,7 @@ theorem class385TwoSectionTrack_twenty_thirty_pos :
         (M.tractionBound_sub_resistance_pos (by linarith [hv.1])
           (lt_of_le_of_lt hv.2 (hU_btwn.2.trans hV_sup1))).le
     have h3 : 0 < multiSectionHold P M modes V₀ U₀ u₀ 0 / 20 := div_pos (hhold 0) (by norm_num)
+    dsimp only [modes]; simp_rw [transitionTimeIntegrand_true]
     change 0 < (∫ v in (0 : ℝ)..20, accelTimeIntegrand M v) +
       (∫ v in (20 : ℝ)..U₀ 0, accelTimeIntegrand M v) + multiSectionHold P M modes V₀ U₀ u₀ 0 / 20
     linarith
@@ -886,6 +889,7 @@ theorem class385TwoSectionTrack_twenty_thirty_pos :
       intervalIntegral.integral_nonneg hu_pos.le fun v hv ↦
         one_div_nonneg.mpr (M.brakingBound_add_resistance_pos hv.1).le
     have h4 : 0 < multiSectionHold P M modes V₀ U₀ u₀ 1 / 30 := div_pos (hhold 1) (by norm_num)
+    dsimp only [modes]; simp_rw [transitionTimeIntegrand_true]
     change 0 < (∫ v in U₀ 0..30, accelTimeIntegrand M v) +
       (∫ v in u₀..30, coastTimeIntegrand M.toTrainResistance v) +
       (∫ v in (0 : ℝ)..u₀, brakeTimeIntegrand M v) + multiSectionHold P M modes V₀ U₀ u₀ 1 / 30
@@ -1028,12 +1032,14 @@ private lemma hasStrictFDerivAt_class385Train_brakingSpeed {v₀ v₁ : ℝ} (hv
   have hden_pos : 0 < (12 / 100 : ℝ) + 2 * (1 / 10000) * v₁ + 3 * (4 / 100000) * (v₁ * v₁) := by
     positivity
   have hquot := hasStrictFDerivAt_div_real hnum hden hden_pos.ne'
-  rw [show (fun p : ℝ × ℝ ↦ (p.2 * p.2 * (1 / 10000 + 2 * (4 / 100000) * p.2)) /
-      (12 / 100 + 2 * (1 / 10000) * p.2 + 3 * (4 / 100000) * (p.2 * p.2))) =
-      fun p : ℝ × ℝ ↦ class385Train.brakingSpeed p.2 from funext fun p ↦ by
-        rw [TrainResistance.brakingSpeed_def, class385Train_psi_eq, class385Train_phiDeriv_eq]
-        ring_nf] at hquot
-  refine ⟨_, hquot, by simp [sndL], ?_⟩
+  have hev : (fun p : ℝ × ℝ ↦ class385Train.brakingSpeed p.2) =ᶠ[nhds (v₀, v₁)]
+      fun p : ℝ × ℝ ↦ (p.2 * p.2 * (1 / 10000 + 2 * (4 / 100000) * p.2)) /
+        (12 / 100 + 2 * (1 / 10000) * p.2 + 3 * (4 / 100000) * (p.2 * p.2)) := by
+    have hop : IsOpen {p : ℝ × ℝ | 0 < p.2} := isOpen_lt continuous_const continuous_snd
+    filter_upwards [hop.mem_nhds hv₁] with p (hp : 0 < p.2)
+    rw [TrainResistance.brakingSpeed_of_pos _ hp, class385Train_psi_eq, class385Train_phiDeriv_eq]
+    ring_nf
+  refine ⟨_, hquot.congr_of_eventuallyEq hev.symm, by simp [sndL], ?_⟩
   rw [smul_apply, smul_eq_mul]; refine mul_pos (inv_pos.mpr (sq_pos_of_pos hden_pos)) ?_
   simp only [sndL, sub_apply, add_apply, smul_apply, ContinuousLinearMap.coe_snd', zero_apply,
     smul_eq_mul]

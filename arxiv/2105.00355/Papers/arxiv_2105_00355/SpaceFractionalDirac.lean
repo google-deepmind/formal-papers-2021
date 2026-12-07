@@ -19,7 +19,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 # Space-Fractional Semidiscrete Dirac Operator, Lemma 3.1, Theorem 3.2, and Erratum 3
 
 Section 3.2 of Nelson Faustino, *On fractional semidiscrete Dirac operators of Lévy-Leblond type*
-(`arXiv:2105.00355v1`), under standard Lean axioms (`LevyLeblond_Preprint.tex:503-675`):
+(`arXiv:2105.00355v2`), under standard Lean axioms (`LevyLeblond_Preprint.tex:503-675`):
 * Fractional Laplacian API, $L_2(Q_h)$ multiplier identity, and Bochner heat-semigroup formula.
 * Space-fractional Dirac operator ${}_\theta\mathcal{D}_{h,t}^\alpha$, square factorizations,
   Witt decomposition, and Lemma 3.1 (`555-584`, repaired at $\alpha = 1$).

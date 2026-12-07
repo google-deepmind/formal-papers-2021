@@ -25,7 +25,7 @@ This module formalizes concave right-hand directional derivatives in `EReal`, th
 directional derivative of `M(ξ)` on the restricted design polytope `Ξ`, the equivalence theorem on
 `Ξ` with its top-`n` sensitivity test and exact-design efficiency bound, and counterexamples on
 genuine covariance and design carriers documenting the two statement discrepancies in Theorem 2 of
-Pázman, Hainy, and Müller (`arXiv:2103.02989v1`, Sections 2.5, 3, and Appendices A.2, A.5):
+Pázman, Hainy, and Müller (`arXiv:2103.02989v3`, Sections 2.5, 3, and Appendices A.2, A.5):
 
 1. **Concave directional derivatives and optimality in `EReal` (Appendix A.5, Lemma A3)**: defines
    `concaveSlope` and `rightDirDerivEReal`; proves `antitoneOn_concaveSlope`, unconditional `EReal`
@@ -96,7 +96,7 @@ Pázman, Hainy, and Müller (`arXiv:2103.02989v1`, Sections 2.5, 3, and Appendic
 
 ## Formalization notes
 
-1. **Distinctness of `n`-tuples (`phm.tex`, lines 489–505, `arXiv:2103.02989v1`)**: Equations
+1. **Distinctness of `n`-tuples (`phm.tex`, lines 489–505, `arXiv:2103.02989v3`)**: Equations
    `\label{equiv1}` and `\label{equiv1_delta}` omit pairwise distinctness of `(z_1, ..., z_n)`.
    Allowing repetitions reaches `max_{x ∈ X} h(x, ξ̄)`, corresponding to a Dirac mass outside `Ξ`
    for `n ≥ 2`; Remark 1 (lines 521–532) and Appendix A.2 (lines 933–939) require

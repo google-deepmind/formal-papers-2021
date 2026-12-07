@@ -1,5 +1,7 @@
 # Green's Function for the Fractional KdV Equation on the Periodic Domain via Mittag-Leffler's Function (`arXiv:2101.02269v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *Green's function for the fractional KdV equation on the periodic domain via Mittag-Leffler's function*
@@ -51,40 +53,40 @@ their literal printed forms and paired with sharp repaired theorems so that **Th
    is even in $x$ and equals $E_\alpha(-|x|^\alpha)$. At the integer exponent $\alpha = 1$ and
    $x = -1$, $E_1(-(-1)^1) = \mathrm{e} \neq \mathrm{e}^{-1}$. Disproved in
    `Papers.arxiv_2101_02269.not_lem_2_4_as_printed` and proved in repaired forms for $x \ge 0$
-   (`lem_2_4_repaired_nonneg`) and all $x \in \mathbb{R}$ via $|x|^\alpha$ (`lem_2_4_repaired_abs`).
+   (`Papers.arxiv_2101_02269.lem_2_4_repaired_nonneg`) and all $x \in \mathbb{R}$ via $|x|^\alpha$ (`Papers.arxiv_2101_02269.lem_2_4_repaired_abs`).
 2. **Integral prefactor $\frac{1}{\pi c}$ vs. $\frac{1}{\pi}$ in Propositions 3.1 & 3.2 and Eqs. (4.2), (4.6) (`GreenFunction.tex:367,434,492,548`)**:
    In Eq. (3.1), only the $n = 0$ Fourier mode carries $\frac{1}{2\pi c}$, while the $n \ge 1$
    modes have prefactor $\frac{1}{\pi}$ without $\frac{1}{c}$; the same $\frac{1}{\pi c}$ factor
    is printed in Eq. (4.2) and Eq. (4.6), whereas the subsequent integration-by-parts Eqs. (4.1),
    (4.3), (5.1), (5.2), and (C.1) are exact as printed (because
    $\frac{\mathrm{d}}{\mathrm{d}t} E_\alpha(-c t^\alpha) = -c t^{\alpha - 1} E_{\alpha, \alpha}(-c t^\alpha)$
-   supplies a genuine $-\frac{1}{c}$ factor). Disproved as printed in `not_prop_3_1_as_printed`,
-   `not_prop_3_2_as_printed`, `not_eq_4_2_as_printed`, and `not_eq_4_7_as_printed`, and proved with
-   the sharp $\frac{1}{\pi}$ prefactor in `prop_3_1_repaired`, `prop_3_2_repaired`, and
-   `hasDerivAt_greenPeriodic_Ioo`.
+   supplies a genuine $-\frac{1}{c}$ factor). Disproved as printed in `Papers.arxiv_2101_02269.not_prop_3_1_as_printed`,
+   `Papers.arxiv_2101_02269.not_prop_3_2_as_printed`, `Papers.arxiv_2101_02269.not_eq_4_2_as_printed`, and `Papers.arxiv_2101_02269.not_eq_4_7_as_printed`, and proved with
+   the sharp $\frac{1}{\pi}$ prefactor in `Papers.arxiv_2101_02269.prop_3_1_repaired`, `Papers.arxiv_2101_02269.prop_3_2_repaired`, and
+   `Papers.arxiv_2101_02269.hasDerivAt_greenPeriodic_Ioo`.
 3. **Exponent upper bound $\alpha \le 2$ in Lemma 4.1 and Eq. (4.10) (`GreenFunction.tex:606`)**:
    The periodic fractional Pólya–Szegő inequality cited from Claasen–Johnson (2019) requires
    $\alpha \in (1, 2]$ ($s = \alpha/2 \in (1/2, 1]$). For $\alpha = 4$ and $c = 81/4$, unique
    variational minimization (`variational_minimizer_greenCircleSobolev`) together with
    `deriv_greenPeriodic_four_pos_counterexample` refutes both the homogeneous and inhomogeneous
-   inequalities without $\alpha \le 2$. Disproved in `not_lem_4_1_as_printed` and
-   `not_lem_4_1_inhomogeneous_as_printed`, and proved for $\alpha \in (1, 2]$ in `lem_4_1_repaired`.
+   inequalities without $\alpha \le 2$. Disproved in `Papers.arxiv_2101_02269.not_lem_4_1_as_printed` and
+   `Papers.arxiv_2101_02269.not_lem_4_1_inhomogeneous_as_printed`, and proved for $\alpha \in (1, 2]$ in `Papers.arxiv_2101_02269.lem_4_1_repaired`.
 4. **Missing $\sqrt{c}$ in Eq. (A.7) (`GreenFunction.tex:763`)**:
    Eq. (A.7) prints $G_{\mathbb{T}}(c, 2, \pi) = \frac{1}{2\sinh(\sqrt{c}\pi)}$ instead of
    $\frac{1}{2\sqrt{c}\sinh(\sqrt{c}\pi)}$ (omitting the $\sqrt{c}$ present in Eq. A.5). Disproved
-   at $c = 4$ in `not_eq_A8_as_printed` and proved in `greenPeriodic_two_pi`.
+   at $c = 4$ in `Papers.arxiv_2101_02269.not_eq_A8_as_printed` and proved in `Papers.arxiv_2101_02269.greenPeriodic_two_pi`.
 5. **Exponent $n^2$ vs. $n^4$ in Eqs. (B.5)–(B.6) (`GreenFunction.tex:843,847`)**:
    The intermediate Fourier series displays at $\alpha = 4$ print denominator $4 a^4 + n^2$ instead
    of $4 a^4 + n^4$ (while the closed forms on the right-hand sides are exact). Disproved at
-   $a = 1$ ($c = 4$) in `not_eq_B6_B7_as_printed` and proved in `greenPeriodic_four_zero_and_pi`.
+   $a = 1$ ($c = 4$) in `Papers.arxiv_2101_02269.not_eq_B6_B7_as_printed` and proved in `Papers.arxiv_2101_02269.greenPeriodic_four_zero_and_pi`.
 6. **Contour-shift remainder for $I_1(a, b)$ (unnumbered display after Eq. C.4, `GreenFunction.tex:961`) and logarithmic inversion Eqs. (C.6)–(C.7)**:
    Shifting the $\mathrm{sech}^2(t/2)\cosh(at)\mathrm{e}^{\mathrm{i}bt}$ integral from
    $\mathbb{R}$ to $\mathbb{R} + 2\pi\mathrm{i}$ across the double pole at $z = \pi\mathrm{i}$
    produces a boundary integral along $\mathrm{Im}\, z = 2\pi$ bounded by $\mathcal{O}(\mathrm{e}^{-2\pi b})$
    rather than $\mathcal{O}(\mathrm{e}^{-3\pi b})$, and at $a = 1/4$ where $\cos(2\pi a) = 0$ the
    remainder contains a $-2\sqrt{2}\pi(b - 1/4)\mathrm{e}^{-3\pi b}$ term. Disproved in
-   `not_eq_C5_remainder_as_printed` and proved with the sharp $\mathcal{O}(\mathrm{e}^{-2\pi b})$
-   bound in `appendix_c_I1_contour_bound` and `appendix_c_I1_uniform_bound`. Furthermore, all
+   `Papers.arxiv_2101_02269.not_eq_C5_remainder_as_printed` and proved with the sharp $\mathcal{O}(\mathrm{e}^{-2\pi b})$
+   bound in `Papers.arxiv_2101_02269.appendix_c_I1_contour_bound` and `Papers.arxiv_2101_02269.appendix_c_I1_uniform_bound`. Furthermore, all
    remaining Appendix C results—the exact Eq. (C.1) remainder decomposition of
    $G_{\mathbb{T}}(c, \alpha, \pi)$ (`appendix_c_eq_C1_greenPeriodic_pi`), the $I_2(a, b)$
    integration-by-parts bound (unnumbered display after Eq. C.4), $I(a, b) = 0$ root existence and
@@ -167,50 +169,3 @@ their literal printed forms and paired with sharp repaired theorems so that **Th
 | **Appendix C** contour residue machinery (`L956`–`961`) | `integral_univ_even`, `contour_strip_shift_identity`, `complex_sech_kernel`, `complex_sech_kernel_shift`, `complex_exp_phase_shift` | `AppendixCContour.lean` |
 | **Appendix C** $I_1$ contour bound & Eq. (C.5) (`L956`–`973`) | `appendix_c_I1_contour_bound`, `appendix_c_I1_uniform_bound`, `not_eq_C5_remainder_as_printed`, `appendix_c_zero_asymptotic` | `AppendixC.lean` |
 | **Appendix C** Eq. (C.1) bridge, Eq. (C.5) relative, Eqs. (C.6)–(C.7) (`L927`–`992`) | `appendix_c_eq_C1_greenPeriodic_pi`, `appendix_c_zero_rel_asymptotic`, `appendix_c_exists_subcritical_root_near_two`, `appendix_c_eq_C8_C9_asymptotic`, `witness_appendix_c_eq_C8_C9_asymptotic` | `AppendixCAlpha.lean` |
-
----
-
-## Refuted Key Results
-
-Six localized parameter, prefactor, exponent, or remainder discrepancies in `arXiv:2101.02269v2` are
-formally disproved as literally printed and paired with sharp repaired theorems (so that 100% of
-downstream propositions and **Theorem 1** are proved unconditionally; see `## Formalization Notes`
-above):
-
-- **Lemma 2.4 (`GreenFunction.tex:335`, `arXiv:2101.02269v2`)**: Eq. (2.7) is stated for all
-  $x \in \mathbb{R}$, whereas the cosine integral is even in $x$ and equals $E_\alpha(-|x|^\alpha)$;
-  disproved as printed at $(\alpha, x) = (1, -1)$ in
-  `Papers.arxiv_2101_02269.not_lem_2_4_as_printed` and proved in repaired form in
-  `Papers.arxiv_2101_02269.lem_2_4_repaired_nonneg` ($x \ge 0$) and
-  `Papers.arxiv_2101_02269.lem_2_4_repaired_abs` ($x \in \mathbb{R}$).
-- **Proposition 3.1, Proposition 3.2, Eq. (4.2), and Eq. (4.6) (`GreenFunction.tex:367,434,492,548`, `arXiv:2101.02269v2`)**:
-  Eq. (3.1) and inherited Eqs. (4.2) and (4.6) print prefactor $\frac{1}{\pi c}$ instead of
-  $\frac{1}{\pi}$ before the Mittag-Leffler integral; disproved as printed in
-  `Papers.arxiv_2101_02269.not_prop_3_1_as_printed`,
-  `Papers.arxiv_2101_02269.not_prop_3_2_as_printed`,
-  `Papers.arxiv_2101_02269.not_eq_4_2_as_printed`, and
-  `Papers.arxiv_2101_02269.not_eq_4_7_as_printed`, and proved with prefactor $\frac{1}{\pi}$ in
-  `Papers.arxiv_2101_02269.prop_3_1_repaired`,
-  `Papers.arxiv_2101_02269.prop_3_2_repaired`, and
-  `Papers.arxiv_2101_02269.hasDerivAt_greenPeriodic_Ioo`.
-- **Lemma 4.1 (`GreenFunction.tex:606`, `arXiv:2101.02269v2`)**: Eq. (4.10) is stated for all
-  $\alpha > 1$ without the upper bound $\alpha \le 2$ required for the periodic fractional
-  Pólya–Szegő inequality; disproved as printed at $(\alpha, c) = (4, 81/4)$ in
-  `Papers.arxiv_2101_02269.not_lem_4_1_as_printed` and
-  `Papers.arxiv_2101_02269.not_lem_4_1_inhomogeneous_as_printed`, and proved for $\alpha \in (1, 2]$
-  in `Papers.arxiv_2101_02269.lem_4_1_repaired`.
-- **Eq. (A.7) (`GreenFunction.tex:763`, `arXiv:2101.02269v2`)**: prints
-  $G_{\mathbb{T}}(c, 2, \pi) = \frac{1}{2\sinh(\sqrt{c}\pi)}$ without $\sqrt{c}$ in the
-  denominator; disproved at $c = 4$ in `Papers.arxiv_2101_02269.not_eq_A8_as_printed` and proved
-  in `Papers.arxiv_2101_02269.greenPeriodic_two_pi`.
-- **Eqs. (B.5)–(B.6) (`GreenFunction.tex:843,847`, `arXiv:2101.02269v2`)**: print
-  $4 a^4 + n^2$ instead of $4 a^4 + n^4$ in the intermediate Fourier series displays; disproved at
-  $a = 1$ in `Papers.arxiv_2101_02269.not_eq_B6_B7_as_printed` and proved in
-  `Papers.arxiv_2101_02269.greenPeriodic_four_zero_and_pi`.
-- **Appendix C $I_1(a, b)$ contour-shift display (`GreenFunction.tex:961`, `arXiv:2101.02269v2`)**:
-  prints remainder $\mathcal{O}(\mathrm{e}^{-3\pi b})$ instead of $\mathcal{O}(\mathrm{e}^{-2\pi b})$
-  from shifting to $\mathrm{Im}\, z = 2\pi$; disproved at $a = 1/4$ in
-  `Papers.arxiv_2101_02269.not_eq_C5_remainder_as_printed` and proved with the sharp
-  $\mathcal{O}(\mathrm{e}^{-2\pi b})$ bound in
-  `Papers.arxiv_2101_02269.appendix_c_I1_contour_bound` and
-  `Papers.arxiv_2101_02269.appendix_c_I1_uniform_bound`.

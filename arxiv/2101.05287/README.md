@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2101.05287`
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Zixuan Hu, Kade Head-Marsden, David A. Mazziotti, Prineha Narang, and Sabre Kais**, *"A general quantum algorithm for open quantum dynamics demonstrated with the Fenna-Matthews-Olson complex"* (`arXiv:2101.05287`, DOI `10.22331/q-2022-05-30-726`).
 
 All definitions and theorems live under `namespace Papers.arxiv_2101_05287`, are exported via `Papers/arxiv_2101_05287.lean`, and are proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), reusing canonical finite-dimensional quantum state, measurement, density-matrix, and probability-concentration interfaces from `Mathlib` and `CslibFrontier`.

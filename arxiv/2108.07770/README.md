@@ -1,13 +1,15 @@
-# Lattice Models and Super Telescoping Formula (`arXiv:2108.07770v1`)
+# Lattice Models and Super Telescoping Formula (`arXiv:2108.07770v2`)
 
-Lean 4 (`v4.36.0`, `module` system) formalization of Mohammad Javad Latifi Jebelli's *Lattice models and super telescoping formula* (`main.tex`, `arXiv:2108.07770v1`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 (`v4.36.0`, `module` system) formalization of Mohammad Javad Latifi Jebelli's *Lattice models and super telescoping formula* (`main.tex`, `arXiv:2108.07770v2`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
 
 - **Title**: *Lattice models and super telescoping formula*
 - **Author(s)**: Mohammad Javad Latifi Jebelli
 - **Copyright**: Copyright © 2021 Mohammad Javad Latifi Jebelli (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.07770 (`arXiv:2108.07770v1`); arXiv math-ph (2021)
+- **Source**: https://arxiv.org/abs/2108.07770 (`arXiv:2108.07770v2`); arXiv math-ph (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -60,7 +62,7 @@ Lean 4 (`v4.36.0`, `module` system) formalization of Mohammad Javad Latifi Jebel
 
 ## Formalization Notes
 
-Statement discrepancies and missing side conditions identified when formalizing `main.tex` (`arXiv:2108.07770v1`). Every discrepancy below is documented with a public counterexample or witness theorem proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) together with a repaired formalization of the intended claim.
+Statement discrepancies and missing side conditions identified when formalizing `main.tex` (`arXiv:2108.07770v2`). Every discrepancy below is documented with a public counterexample or witness theorem proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) together with a repaired formalization of the intended claim.
 
 ### Summary of Repaired Source Discrepancies
 

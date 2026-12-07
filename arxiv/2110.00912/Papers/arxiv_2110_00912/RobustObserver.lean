@@ -25,7 +25,7 @@ complement derivations, disturbance-free exponential convergence, semidefinite-p
 convexification for fixed bilinear scalars, and multidimensional strict feasibility for the
 discrete-time robust $\mathcal{L}_{\infty}$ Luenberger state observer from Section IV and
 Appendix D of Nugroho, Vishnoi, Taha, Claudel, and Banerjee,
-*Where Should Traffic Sensors Be Placed on Highways?* (`arXiv:2110.00912v1`).
+*Where Should Traffic Sensors Be Placed on Highways?* (`arXiv:2110.00912v4`).
 
 ## Main declarations
 

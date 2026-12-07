@@ -1,5 +1,7 @@
 # On the Universality and Membership Problems for Quantum Gates (`arXiv:2110.04210`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, lemmas, theorems, and remarks of *On the
 universality and membership problems for quantum gates* by Lorenzo Mattioli and Adam Sawicki,
 verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
@@ -110,7 +112,7 @@ with the corresponding amended theorem.
 - **Title**: *On the universality and membership problems for quantum gates*
 - **Author(s)**: Lorenzo Mattioli, Adam Sawicki
 - **Copyright**: Copyright © 2023 Lorenzo Mattioli, Adam Sawicki (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.04210 (`arXiv:2110.04210`); DOI:
+- **Source**: https://arxiv.org/abs/2110.04210 (`arXiv:2110.04210v2`); DOI:
   https://doi.org/10.1063/5.0106615; *Journal of Mathematical Physics* (2023)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
   (https://creativecommons.org/licenses/by/4.0/, legal code:

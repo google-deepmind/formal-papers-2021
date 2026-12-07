@@ -1,5 +1,7 @@
 # Initial-Boundary Value Problem for 1D Pressureless Gas Dynamics (`arXiv:2104.10537v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Lukas Neumann, Michael Oberguggenberger, Manas R. Sahoo, and
 Abhrojyoti Sen, *Initial-boundary value problem for 1D pressureless gas dynamics*
 (`IBV_PGD_ArXiv18_04_21.tex`,

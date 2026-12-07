@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ivan Y. Tyukin, Alexander N. Gorban,
    Muhammad H. Alkhudaydi, Qinghua Zhou, "Demystification of Few-shot and One-shot Learning",
-   arXiv:2104.12174 (v1), https://arxiv.org/abs/2104.12174, DOI:
+   arXiv:2104.12174 (v2), https://arxiv.org/abs/2104.12174, DOI:
    https://doi.org/10.1109/IJCNN52387.2021.9534395. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.Measure.Real
 /-!
 # Empirical Centroid Concentration in High Dimension
 
-Formalization of Lemma 2 of Section III.B of `arXiv:2104.12174v1`: algebraic expansion of the
+Formalization of Lemma 2 of Section III.B of `arXiv:2104.12174v2`: algebraic expansion of the
 empirical centroid squared error $\|\bar{x} - c\|^2$, deterministic two-sided bounds on
 quasi-orthogonal and shell-concentrated samples, Borel measurability of centroid events, and
 high-dimensional concentration bounds under both `Measure.pi` and `ProbabilityTheory.iIndepFun`
@@ -64,7 +64,7 @@ $\sqrt{v^2 - \delta^2}$, and homogeneously scaled $\delta v^2$).
 
 ## Source correspondence
 
-- `geomtery_few_shot_learning_v2.tex` (`arXiv:2104.12174v1`):
+- `geomtery_few_shot_learning_v2.tex` (`arXiv:2104.12174v2`):
   - Section III.B, Lemma 2 (Eq. (19)–(20), lines 464–510): all declarations above.
 
 ## Formalization notes

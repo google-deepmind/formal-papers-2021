@@ -61,7 +61,7 @@ Corresponds to `main.tex` (`arXiv:2105.05373v1`):
   `exists_tmle_asymptotic_witness_three`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_05373
 
@@ -83,7 +83,7 @@ lemma empiricalVariance_def {K : ℕ} {Ω : Type*}
     (B : ℕ → Ω → ObservedHistory K) (Dhat : ℕ → Ω → ObservedHistory K → ℝ)
     (n : ℕ) (ω : Ω) :
     empiricalVariance B Dhat n ω =
-      observedExpectation (empiricalCellDist B n ω) (fun b ↦ Dhat n ω b ^ 2) := rfl
+      observedExpectation (empiricalCellDist B n ω) (fun b ↦ Dhat n ω b ^ 2) := by rfl
 
 /-- Exact sample-average formula $\hat{\sigma}_n^2 = \frac{1}{n} \sum_{i < n} \hat{D}_n(B_i)^2$
 matching Section 3 line 419. -/

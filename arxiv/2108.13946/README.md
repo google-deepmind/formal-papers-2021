@@ -1,5 +1,7 @@
 # On Strong Arens Irregularity of Projective Tensor Product of Hilbert–Schmidt Space
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Ved Prakash Gupta and Lav Kumar Singh, *"On strong Arens irregularity of
 projective tensor product of Hilbert-Schmidt space"*, `arXiv:2108.13946v2` (Houston J. Mathematics
 48 (2) (2022), 337–351), proved under standard Lean axioms (`propext`, `Classical.choice`,

@@ -1,5 +1,7 @@
 # Magnetic Confinement for the 2D Axisymmetric Relativistic Vlasov–Maxwell System in an Annulus
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of global classical well-posedness and all-time magnetic confinement for the two-dimensional axisymmetric relativistic Vlasov–Maxwell initial-boundary value problem in an annulus $\Omega = \{x \in \mathbb{R}^2 : r_1 < |x| < r_2\}$, adapted from `arXiv:2111.04583`.
 
 ## Formalization Notes
@@ -45,7 +47,7 @@ The following discrepancies were identified and verified against the compiled so
 - **Title**: *Magnetic confinement for the 2D axisymmetric relativistic Vlasov-Maxwell system in an annulus*
 - **Author(s)**: Jin Woo Jang, Robert M. Strain, Tak Kwong Wong
 - **Copyright**: Copyright © 2022 Jin Woo Jang, Robert M. Strain, Tak Kwong Wong (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.04583 (`arXiv:2111.04583`, v1, submitted 2021-11-08); DOI: https://doi.org/10.3934/krm.2021039; *Kinetic and Related Models*
+- **Source**: https://arxiv.org/abs/2111.04583 (`arXiv:2111.04583v1`, v1, submitted 2021-11-08); DOI: https://doi.org/10.3934/krm.2021039; *Kinetic and Related Models*
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

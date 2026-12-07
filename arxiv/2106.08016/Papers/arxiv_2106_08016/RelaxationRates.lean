@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dariusz Chruscinski, Ryohei Fujii, Gen
    Kimura, Hiromichi Ohno, "Constraints for the spectra of generators of quantum dynamical
-   semigroups", arXiv:2106.08016 (v1), https://arxiv.org/abs/2106.08016, DOI:
+   semigroups", arXiv:2106.08016 (v2), https://arxiv.org/abs/2106.08016, DOI:
    https://doi.org/10.1016/j.laa.2021.08.012. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -23,7 +23,7 @@ This module formalizes the physical application of the relaxation functional $r(
 spectra of generators of finite-dimensional quantum dynamical semigroups (CPTP semigroups) from
 Sections 1, 3, 5, and 6 of Chruściński–Fujii–Kimura–Ohno, *Constraints for the spectra of
 generators of quantum dynamical semigroups*
-(`RFunctDynamicalSemigroup_LAA.tex`, `arXiv:2106.08016v1`),
+(`RFunctDynamicalSemigroup_LAA.tex`, `arXiv:2106.08016v2`),
 strictly inside `namespace Papers.arxiv_2106_08016`.
 
 For an $n$-level open quantum system with quantum dynamical semigroup generator

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Kangda Zhi, Cunhua Pan, Hong Ren, Kezhi
    Wang, "Ergodic Rate Analysis of Reconfigurable Intelligent Surface-Aided Massive MIMO Systems
-   with ZF Detectors", arXiv:2107.07925 (v1), https://arxiv.org/abs/2107.07925. Original paper
+   with ZF Detectors", arXiv:2107.07925 (v2), https://arxiv.org/abs/2107.07925. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import TauCeti.Probability.Distributions.Gaussian.Sum
 /-!
 # Statistical Rate Analysis via Complex Matrix-Normal and Wishart Laws
 
-Formalization of Section III (Eqs. (11)–(22)) of Zhi, Pan, Ren, and Wang (`arXiv:2107.07925v1`):
+Formalization of Section III (Eqs. (11)–(22)) of Zhi, Pan, Ren, and Wang (`arXiv:2107.07925v2`):
 column-wise proper complex Gaussian laws of the cascaded Rician channel and Rayleigh direct
 channel, convolution of independent proper complex Gaussian vectors, matrix-normal and Kronecker
 vectorized laws of the aggregated channel `Q`, exact complex noncentral Wishart distribution and
@@ -66,7 +66,7 @@ closed-form ergodic achievable rate lower bound.
 
 ## Source correspondence
 
-* `IRS_ZF.tex` (`arXiv:2107.07925v1`), Section III:
+* `IRS_ZF.tex` (`arXiv:2107.07925v2`), Section III:
   * Eqs. (11)–(14): `aggregatedChannelQ_star_row`, `hasLaw_tildec_and_iIndepFun`,
     `hasLaw_tilded_and_iIndepFun`, `hasLaw_cascadedColumn`, `hasLaw_directColumn`.
   * Eqs. (15)–(17): `hasLaw_add_properComplexGaussianMeasure`, `hasLaw_aggregatedColumn`,

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Haewon Jeong, Hao Wang, Flavio P. Calmon,
    "Fairness without Imputation: A Decision Tree Approach for Fair Prediction with Missing
-   Values", arXiv:2109.10431 (v1), https://arxiv.org/abs/2109.10431. Original paper copyright
+   Values", arXiv:2109.10431 (v2), https://arxiv.org/abs/2109.10431. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the Mixed Integer Linear Program (Program 1) carriers, linearized constraint
 systems, and verbatim-formulation counterexamples for training fair MIA decision trees from
-Appendix B (`optimization.tex`) of Jeong, Wang, and Calmon (`arXiv:2109.10431v1`), verified under
+Appendix B (`optimization.tex`) of Jeong, Wang, and Calmon (`arXiv:2109.10431v2`), verified under
 standard Lean axioms:
 
 - Finite training datasets (`Dataset`) with numeric feature matrix $x_{i, j}$, missingness mask

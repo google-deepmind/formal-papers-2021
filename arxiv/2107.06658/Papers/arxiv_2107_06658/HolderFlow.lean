@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Matthew E. Levine and Andrew M. Stuart, "A Framework for Machine Learning of Model Error in
-Dynamical Systems", arXiv:2107.06658 (v1), https://arxiv.org/abs/2107.06658. Original paper
+Dynamical Systems", arXiv:2107.06658 (v3), https://arxiv.org/abs/2107.06658. Original paper
 copyright (c) 2021 Matthew E. Levine and Andrew M. Stuart, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -24,7 +24,7 @@ import TauCeti.Topology.MetricSpace.Holder
 Hölder observable extension lemmas on compact forward-invariant attractors `𝒜` together with
 Birkhoff pointwise ergodic convergence and flow-integral measurability used in Section 5.2 and
 Section 8.1 (Appendix) of Matthew E. Levine and Andrew M. Stuart, *A Framework for Machine Learning
-of Model Error in Dynamical Systems* (`arXiv:2107.06658v1`):
+of Model Error in Dynamical Systems* (`arXiv:2107.06658v3`):
 
 1. **Hölder observable API and radial clamping extensions on compact attractors**:
    `IsHolderContinuous.{continuous,neg,const_smul}`, together with
@@ -61,7 +61,7 @@ of Model Error in Dynamical Systems* (`arXiv:2107.06658v1`):
 ## Source correspondence
 
 Corresponds to Section 5.2 (`\label{asp:1}`, `\label{asp:2}`) and Section 8.1 (Appendix) of
-`main.tex` (`arXiv:2107.06658v1`).
+`main.tex` (`arXiv:2107.06658v3`).
 -/
 
 @[expose] public section

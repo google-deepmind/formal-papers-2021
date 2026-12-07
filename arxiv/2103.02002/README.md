@@ -1,8 +1,10 @@
-# On Information Links (`arXiv:2103.02002v1`)
+# On Information Links (`arXiv:2103.02002v3`)
 
-Lean 4 formalization of Pierre Baudot, *"On Information Links"* (`arXiv:2103.02002v1`), under
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Pierre Baudot, *"On Information Links"* (`arXiv:2103.02002v3`), under
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), including formal disproofs and
-sharp repaired characterizations for statements in `arXiv:2103.02002v1` that fail literally under
+sharp repaired characterizations for statements in `arXiv:2103.02002v3` that fail literally under
 the paper's standing definitions.
 
 ## Source & Attribution
@@ -10,51 +12,10 @@ the paper's standing definitions.
 - **Title**: *On Information Links*
 - **Author(s)**: Pierre Baudot
 - **Copyright**: Copyright © 2021 Pierre Baudot (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.02002 (`arXiv:2103.02002v1`); DOI: https://doi.org/10.1007/978-3-030-80209-7_68; Lecture Notes in Computer Science - GSI2021 -Springer Nature Switzerland AG
+- **Source**: https://arxiv.org/abs/2103.02002 (`arXiv:2103.02002v3`); DOI: https://doi.org/10.1007/978-3-030-80209-7_68; Lecture Notes in Computer Science - GSI2021 -Springer Nature Switzerland AG
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-Under the paper's standing definitions, the following compiled claims in
-`paper1_GSI2021.tex` (`arXiv:2103.02002v1`) are false as literally
-stated and have explicit `0-sorry`, standard-Lean-axioms refutations in `Papers.arxiv_2103_02002`:
-
-- **Section 2 KL–Kirkwood sign and factorization identities (`paper1_GSI2021.tex:89,93`, `arXiv:2103.02002v1`)**:
-  Refuted claims $I_3 = D(p \Vert \hat{p})$, $-I_4 = D(p \Vert \hat{p})$, $J_n = D(p \Vert \hat{p})$,
-  and $J_n = 0 \implies p = \hat{p}$ are disproved by
-  `Papers.arxiv_2103_02002.exists_probDist_fin_three_interactionInfoBits_ne_klDivBits_kirkwoodApprox`,
-  `Papers.arxiv_2103_02002.exists_probDist_fin_four_neg_mutualInfoBits_ne_klDivBits_kirkwoodApprox`, and
-  `Papers.arxiv_2103_02002.exists_probDist_fin_three_interactionInfoBits_eq_zero_and_ne_kirkwoodApprox`.
-- **Section 3, Theorem 3.2 — literal full-simplex uniqueness (`paper1_GSI2021.tex:124-128`, `arXiv:2103.02002v1`)**:
-  The literal claim that on the probability 15-simplex `(Fin 4 → Bool) → ℝ`, the absolute minimum
-  $J_4 = -1$ is attained only at the two 4-Brunnian parity distributions is disproved by
-  `Papers.arxiv_2103_02002.not_forall_isProbDist_fin_four_interactionInfoBits_eq_neg_one_imp_brunnian` and
-  `Papers.arxiv_2103_02002.synchronizedFourProb_counterexample` (there are 10 global minimizers on the
-  15-simplex: 2 chiral 4-Brunnian parity laws plus 8 antipodal laws `antipodalProb u`; uniqueness holds
-  under subtuple independence and even single-pair independence).
-- **Section 3, Theorem 3.3 — literal full-simplex lower bound and uniqueness (`paper1_GSI2021.tex:187-198`, `arXiv:2103.02002v1`)**:
-  The literal claims that on the unrestricted probability simplex `(Fin k → Bool) → ℝ`, $J_k \ge -1$
-  (and $J_k \ge -\min_i H(X_i)$), the minimum $J_k = -1$ is attained only at the two $k$-Brunnian
-  parity distributions, and those minima satisfy $I_k = (-1)^{k-1}$ are disproved by
-  `Papers.arxiv_2103_02002.not_forall_isProbDist_fin_five_interactionInfoBits_ge_neg_one`,
-  `Papers.arxiv_2103_02002.not_forall_isProbDist_fin_five_interactionInfoBits_ge_neg_singleton_entropy`,
-  `Papers.arxiv_2103_02002.not_forall_ge_two_isProbDist_interactionInfoBits_ge_neg_one`,
-  `Papers.arxiv_2103_02002.not_forall_ge_two_isProbDist_interactionInfoBits_ge_neg_singleton_entropy`,
-  `Papers.arxiv_2103_02002.not_forall_isProbDist_even_ge_four_interactionInfoBits_eq_neg_one_imp_brunnian`,
-  `Papers.arxiv_2103_02002.not_forall_ge_two_isProbDist_interactionInfoBits_eq_neg_one_imp_brunnian`, and
-  `Papers.arxiv_2103_02002.mutualInfoBits_brunnianParityProb_ne_neg_one_pow_sub_one`.
-- **Section 4, Theorem 4.3 — literal Kirkwood inconsistency under $J_n < 0$ (`paper1_GSI2021.tex:223-237`, `arXiv:2103.02002v1`)**:
-  The literal claim that for $n > 2$, $J_n < 0$ implies that $\hat{p}$ (and every proper marginal
-  $\hat{p}_K$) has total mass exceeding $1$ and fails consistency is disproved by
-  `Papers.arxiv_2103_02002.not_forall_isProbDist_fin_three_interactionInfoBits_neg_imp_inconsistent_kirkwoodApprox`,
-  `Papers.arxiv_2103_02002.not_forall_gt_two_isProbDist_interactionInfoBits_neg_imp_inconsistent_kirkwoodApprox`, and
-  `Papers.arxiv_2103_02002.exists_probDist_fin_three_interactionInfoBits_neg_and_isConsistentDist_kirkwoodApprox`.
-
-Downstream results not formalized (depend on refuted claims): None (every sound upstream and
-independent definition, proposition, and theorem in `arXiv:2103.02002v1` is formalized, and sharp
-repaired theorems are proved for every refuted literal claim).
 
 ## Formalization Notes
 
@@ -176,10 +137,13 @@ repaired theorems are proved for every refuted literal claim).
      `Papers.arxiv_2103_02002.isInconsistentDist_marginalProb_supportRestrictedKirkwood_of_interactionInfoBits_lt_zero`,
      `Papers.arxiv_2103_02002.sum_supportRestrictedKirkwood_borromeanEvenThreeProb`, and
      `Papers.arxiv_2103_02002.exists_inconsistent_supportRestrictedKirkwood_lt_zero_witness`).
+- **Downstream results**: Every sound upstream and independent definition, proposition, and theorem
+  in `arXiv:2103.02002v3` is formalized, and sharp repaired theorems are proved for every literal
+  claim that admits a counterexample.
 
 ## Section-to-Module Mapping
 
-| Paper Section (`arXiv:2103.02002v1`) | Lean 4 Module(s) | Mathematical Scope |
+| Paper Section (`arXiv:2103.02002v3`) | Lean 4 Module(s) | Mathematical Scope |
 | :--- | :--- | :--- |
 | Section 2 (Eqs. (1)–(2), lines 55–65) | `InformationFunctions.lean` | Base-2 constant $c = -1/\ln 2$, canonical `ProbabilityTheory.IsProbDist` bridges (`Measure`, `PMF`, `Convexity.StdSimplex`), random-variable and subset marginals, Shannon entropy in bits $H_k$ (Eq. 1), partition-coarsening inequalities, polymatroid rank, and KL divergence in bits $D$ (Eq. 2) |
 | Section 2 (Eqs. (3)–(5), lines 68–80) | `MutualInformation.lean` | Co-information $I_k$ (Eqs. 3–4), odd/even marginal log-ratio formula, and dual Möbius inversion for $H_n$ (Eq. 5) |

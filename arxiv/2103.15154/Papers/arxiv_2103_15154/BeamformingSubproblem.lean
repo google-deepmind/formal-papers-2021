@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zijian Zhang, Linglong Dai, Xibi Chen,
    Changhao Liu, Fan Yang, Robert Schober, H. Vincent Poor, "Active RIS vs. Passive RIS: Which
-   Will Prevail in 6G?", arXiv:2103.15154 (v1), https://arxiv.org/abs/2103.15154, DOI:
+   Will Prevail in 6G?", arXiv:2103.15154 (v8), https://arxiv.org/abs/2103.15154, DOI:
    https://doi.org/10.1109/TCOMM.2022.3231893. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -36,7 +36,7 @@ quadratic-form equivalence with `fpSumRate`, and KKT global optimality of `p2Opt
 
 ## Source correspondence
 
-Corresponds to `ActiveRIS-double.tex` (`arXiv:2103.15154v1`):
+Corresponds to `ActiveRIS-double.tex` (`arXiv:2103.15154v8`):
 * Section IV-B.3: stacked QCQP `(P_2)` definitions Eqs. (16a)-(16c),
   problem Eq. (17), and closed-form update Eq. (18).
 

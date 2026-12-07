@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2102.03416v2`
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of A. M. B. Nascimento, *Multiple Phase Transitions for an Infinite System of Spiking Neurons* (`arXiv:2102.03416v2`, Journal of Statistical Physics, 2022; DOI: `10.1007/s10955-022-02931-5`). All definitions, propositions, lemmas, theorems, corollaries, and proofs are verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero custom axioms, including a formal counterexample and sharp repair for Remark 3.1 (see `## Formalization Notes` below).
 
 ## Source & Attribution

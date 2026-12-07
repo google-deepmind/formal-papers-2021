@@ -10,9 +10,10 @@ module
    authors is implied. See README.md.
 -/
 
-public import PaperLib.Analysis.Fourier.MajorantLower
+public import PaperLib.Analysis.Fourier.Majorant
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import PaperLib.Analysis.Fourier.MajorantLower
 
 /-!
 # Duality Conjugation, Positive-Definite $L^{2j}$ Cones, and Linearized Functional $\Phi_f$
@@ -22,7 +23,7 @@ John J. F. Fournier, *Fourier majorants that match norms* (`arXiv:2105.11642`):
 
 1. **Special conjugate exponents** $p = \frac{2j}{2j - 1}$ and $p' = 2j$ ($j \ge 1$) on
    `AddCircle T` (`[Fact (0 < T)]`, with `T = 2 * Real.pi` corresponding to $[-\pi, \pi)$).
-2. **Linearized upper majorant bound** (`\eqref{eq:LinearizedUpper}`): for $f \in L^p(\mathbb{T}_T)$
+2. **Linearized upper majorant bound** (Eq. (2.2), `main.tex:403`): for $f \in L^p(\mathbb{T}_T)$
    and $G \in L^{2j}(\mathbb{T}_T)$ with $\widehat{G} \ge 0$,
    $\sum_{n \in \mathbb{Z}} |\widehat{f}(n)|\widehat{G}(n) \le \|f\|_{L^p}\,\|G\|_{L^{2j}}$.
 3. **Duality conjugation correspondence** between $L^p(\mathbb{T}_T)$ and $L^{2j}(\mathbb{T}_T)$:
@@ -48,7 +49,7 @@ John J. F. Fournier, *Fourier majorants that match norms* (`arXiv:2105.11642`):
 
 ## Source correspondence
 
-* `main.tex`: `\eqref{eq:LinearizedUpper}`, definitions of $PD^{2j}$, $PD_f^{2j}$,
+* `main.tex`: Eq. (2.2) (`main.tex:403`), definitions of $PD^{2j}$, $PD_f^{2j}$,
   $PD^{2j}_{(g,f)}$, and $\Phi_f$.
 
 ## Formalization Notes
@@ -56,7 +57,7 @@ John J. F. Fournier, *Fourier majorants that match norms* (`arXiv:2105.11642`):
 None.
 -/
 
-@[expose] public section
+public section
 
 open AddCircle Filter MeasureTheory Metric Set Topology
 open scoped ComplexConjugate ENNReal Finset NNReal
@@ -71,14 +72,14 @@ section Exponents
 def dualEvenExponent (j : ℕ) : ℝ≥0∞ :=
   ((2 * j : ℕ) : ℝ≥0∞)
 
-theorem dualEvenExponent_def (j : ℕ) : dualEvenExponent j = ((2 * j : ℕ) : ℝ≥0∞) := rfl
+theorem dualEvenExponent_def (j : ℕ) : dualEvenExponent j = ((2 * j : ℕ) : ℝ≥0∞) := by rfl
 
 /-- The special exponent $p = \frac{2j}{2j - 1}$ in `ℝ≥0∞`. -/
 noncomputable def specialExponent (j : ℕ) : ℝ≥0∞ :=
   ((2 * j : ℕ) : ℝ≥0∞) / ((2 * j - 1 : ℕ) : ℝ≥0∞)
 
 theorem specialExponent_def (j : ℕ) :
-    specialExponent j = ((2 * j : ℕ) : ℝ≥0∞) / ((2 * j - 1 : ℕ) : ℝ≥0∞) := rfl
+    specialExponent j = ((2 * j : ℕ) : ℝ≥0∞) / ((2 * j - 1 : ℕ) : ℝ≥0∞) := by rfl
 
 @[simp] theorem dualEvenExponent_one : dualEvenExponent 1 = 2 := by
   simp [dualEvenExponent]
@@ -211,7 +212,7 @@ theorem conjExponent_dualEvenExponent {j : ℕ} (hj : 1 ≤ j) :
 
 end Exponents
 
-/-! ### 2. Linearized Upper Majorant Inequality (`\eqref{eq:LinearizedUpper}`) -/
+/-! ### 2. Linearized Upper Majorant Inequality (Eq. (2.2), `main.tex:403`) -/
 
 section LinearizedUpper
 
@@ -236,7 +237,7 @@ private lemma mul_conj_phaseNormalize (z : ℂ) :
       Complex.normSq_eq_norm_sq, Complex.ofReal_pow, sq,
       mul_div_cancel_right₀ _ (Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hz))]
 
-/-- **Linearized Upper Majorant Bound (`\eqref{eq:LinearizedUpper}`)**: when $p = 2j / (2j - 1)$
+/-- **Linearized Upper Majorant Bound (Eq. (2.2), `main.tex:403`)**: when $p = 2j / (2j - 1)$
 ($j \ge 1$), $f \in L^p(\mathbb{T}_T)$, and $G \in L^{2j}(\mathbb{T}_T)$ has nonnegative real
 Fourier coefficients, the series
 $\sum_{n \in \mathbb{Z}} |\widehat{f}(n)|\,\mathrm{Re}\,\widehat{G}(n)$ is summable and bounded by
@@ -373,7 +374,7 @@ noncomputable def complexSign (z : ℂ) : ℂ :=
   if z = 0 then 0 else z / ((‖z‖ : ℝ) : ℂ)
 
 theorem complexSign_def (z : ℂ) :
-    complexSign z = if z = 0 then 0 else z / ((‖z‖ : ℝ) : ℂ) := rfl
+    complexSign z = if z = 0 then 0 else z / ((‖z‖ : ℝ) : ℂ) := by rfl
 
 @[simp] theorem complexSign_zero : complexSign 0 = 0 := by simp [complexSign]
 
@@ -407,7 +408,7 @@ noncomputable def primalOfDualPointwise (j : ℕ) (z : ℂ) : ℂ :=
   ((‖z‖ ^ (2 * (j - 1)) : ℝ) : ℂ) * z
 
 theorem primalOfDualPointwise_def (j : ℕ) (z : ℂ) :
-    primalOfDualPointwise j z = ((‖z‖ ^ (2 * (j - 1)) : ℝ) : ℂ) * z := rfl
+    primalOfDualPointwise j z = ((‖z‖ ^ (2 * (j - 1)) : ℝ) : ℂ) * z := by rfl
 
 /-- Pointwise dual map $w \mapsto |w|^{1/(2j-1)} \mathrm{sgn}(w)$. -/
 noncomputable def dualOfPrimalPointwise (j : ℕ) (w : ℂ) : ℂ :=
@@ -415,7 +416,7 @@ noncomputable def dualOfPrimalPointwise (j : ℕ) (w : ℂ) : ℂ :=
 
 theorem dualOfPrimalPointwise_def (j : ℕ) (w : ℂ) :
     dualOfPrimalPointwise j w =
-      ((‖w‖ ^ ((1 : ℝ) / (2 * (j : ℝ) - 1)) : ℝ) : ℂ) * complexSign w := rfl
+      ((‖w‖ ^ ((1 : ℝ) / (2 * (j : ℝ) - 1)) : ℝ) : ℂ) * complexSign w := by rfl
 
 theorem primalOfDualPointwise_eq_mul_conj (j : ℕ) (z : ℂ) :
     primalOfDualPointwise j z = (z * starRingEnd ℂ z) ^ (j - 1) * z := by
@@ -521,7 +522,7 @@ noncomputable def primalPower {T : ℝ} (j : ℕ) (G : AddCircle T → ℂ) (x :
   primalOfDualPointwise j (G x)
 
 theorem primalPower_apply {T : ℝ} (j : ℕ) (G : AddCircle T → ℂ) (x : AddCircle T) :
-    primalPower j G x = primalOfDualPointwise j (G x) := rfl
+    primalPower j G x = primalOfDualPointwise j (G x) := by rfl
 
 /-- Function-level dual conjugation map $f \mapsto |f|^{1/(2j-1)} \mathrm{sgn}(f)$ on
 `AddCircle T`. -/
@@ -529,7 +530,7 @@ noncomputable def dualConjugate {T : ℝ} (j : ℕ) (f : AddCircle T → ℂ) (x
   dualOfPrimalPointwise j (f x)
 
 theorem dualConjugate_apply {T : ℝ} (j : ℕ) (f : AddCircle T → ℂ) (x : AddCircle T) :
-    dualConjugate j f x = dualOfPrimalPointwise j (f x) := rfl
+    dualConjugate j f x = dualOfPrimalPointwise j (f x) := by rfl
 
 theorem primalPower_eq_mul_conj {T : ℝ} (j : ℕ) (G : AddCircle T → ℂ) :
     primalPower j G = fun x ↦ (G x * starRingEnd ℂ (G x)) ^ (j - 1) * G x := by
@@ -638,13 +639,13 @@ section PositiveDefiniteCones
 
 /-- Predicate asserting that $G \in L^{2j}(\mathbb{T}_T)$ has real nonnegative Fourier
 coefficients ($\widehat{G}(n) \ge 0$ for all $n \in \mathbb{Z}$). -/
-def IsPosDefLp {T : ℝ} [Fact (0 < T)] (j : ℕ)
+@[expose] def IsPosDefLp {T : ℝ} [Fact (0 < T)] (j : ℕ)
     (G : Lp ℂ (dualEvenExponent j) (haarAddCircle (T := T))) : Prop :=
   ∀ n : ℤ, (fourierCoeff (G : AddCircle T → ℂ) n).im = 0 ∧
     0 ≤ (fourierCoeff (G : AddCircle T → ℂ) n).re
 
 /-- The cone $PD^{2j} \subseteq L^{2j}(\mathbb{T}_T)$ of functions with $\widehat{G} \ge 0$. -/
-def posDefSet (j : ℕ) (T : ℝ) [Fact (0 < T)] :
+@[expose] def posDefSet (j : ℕ) (T : ℝ) [Fact (0 < T)] :
     Set (Lp ℂ (dualEvenExponent j) (haarAddCircle (T := T))) :=
   {G | IsPosDefLp j G}
 
@@ -652,13 +653,13 @@ variable {T : ℝ} [Fact (0 < T)]
 
 /-- The subcone $PD_f^{2j} \subseteq PD^{2j}$ where $\widehat{G}$ vanishes off the support of
 $\widehat{f}$. -/
-def posDefSuppSet (j : ℕ) (f : AddCircle T → ℂ) :
+@[expose] def posDefSuppSet (j : ℕ) (f : AddCircle T → ℂ) :
     Set (Lp ℂ (dualEvenExponent j) (haarAddCircle (T := T))) :=
   {G ∈ posDefSet j T | ∀ n : ℤ, fourierCoeff f n = 0 → fourierCoeff (G : AddCircle T → ℂ) n = 0}
 
 /-- The norm-constrained subset $PD^{2j}_{(g,f)} \subseteq PD_f^{2j}$ where
 $\|G\|_{L^{2j}} = \|g\|_{L^{2j}}$ for $g = |f|^{1/(2j-1)}\mathrm{sgn}(f)$. -/
-noncomputable def dualConstraintSet (j : ℕ) (f : AddCircle T → ℂ) :
+@[expose] noncomputable def dualConstraintSet (j : ℕ) (f : AddCircle T → ℂ) :
     Set (Lp ℂ (dualEvenExponent j) (haarAddCircle (T := T))) :=
   {G ∈ posDefSuppSet j f |
     ‖G‖ = (eLpNorm (dualConjugate j f) (dualEvenExponent j) haarAddCircle).toReal}
@@ -671,7 +672,8 @@ noncomputable def phiFunctional {j : ℕ} (f : AddCircle T → ℂ)
 
 theorem phiFunctional_apply {j : ℕ} (f : AddCircle T → ℂ)
     (G : Lp ℂ (dualEvenExponent j) (haarAddCircle (T := T))) :
-    phiFunctional f G = ∑' n : ℤ, ‖fourierCoeff f n‖ * (fourierCoeff (G : AddCircle T → ℂ) n).re :=
+    phiFunctional f G =
+      ∑' n : ℤ, ‖fourierCoeff f n‖ * (fourierCoeff (G : AddCircle T → ℂ) n).re := by
   rfl
 
 @[simp] theorem phiFunctional_zero {j : ℕ} (f : AddCircle T → ℂ) :

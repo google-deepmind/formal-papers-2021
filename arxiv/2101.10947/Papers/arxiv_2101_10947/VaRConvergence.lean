@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hampus Engsner, "Least Squares Monte Carlo
-   applied to Dynamic Monetary Utility Functions", arXiv:2101.10947 (v1),
+   applied to Dynamic Monetary Utility Functions", arXiv:2101.10947 (v2),
    https://arxiv.org/abs/2101.10947. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -15,20 +15,20 @@ public import Papers.arxiv_2101_10947.CondQuantile
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
 
 /-!
-# Conditional Value-at-Risk Continuity and Lipschitz Bounds (`arXiv:2101.10947v1`, Section 3.2)
+# Conditional Value-at-Risk Continuity and Lipschitz Bounds (`arXiv:2101.10947v2`, Section 3.2)
 
 This module formalizes the VaR and $\phi_{t,\alpha}$ regularity results in Section 3.2 of
-`arXiv:2101.10947v1`:
+`arXiv:2101.10947v2`:
 - Conditional Value-at-Risk $\mathrm{VaR}_{t,\alpha}(-Y) := F^{-1}_{t,Y}(1-\alpha)$ and the
-  associated one-step cost-of-capital valuation operator `\eqref{eq:VaR_phi_def}`:
+  associated one-step cost-of-capital valuation operator Eq. (21):
   $$\phi_{t,\alpha}(Y) := \mathrm{VaR}_{t,\alpha}(-Y) -
     \frac{1}{1+\eta_t}\mathbb{E}\big[(\mathrm{VaR}_{t,\alpha}(-Y) - Y)_+ \mid \mathcal{H}_t\big].$$
-- Lemma 6 (`\label{lem:VaR_subadditivity}`): `condVaR_subadditivity_upper`,
+- Lemma 6: `condVaR_subadditivity_upper`,
   `condVaR_subadditivity_lower`.
-- Corollary 1 (`\label{cor:VaR_Lipschitz}`): `condVaR_interval_of_memLp`, `condVaR_inf_lipschitz`.
-- Theorem 2 (`\label{thm:phi_Lipschitz}`): `condCostOfCapitalVaR_interval`,
+- Corollary 1: `condVaR_interval_of_memLp`, `condVaR_inf_lipschitz`.
+- Theorem 2: `condCostOfCapitalVaR_interval`,
   `condCostOfCapitalVaR_inf_lipschitz`, `condCostOfCapitalVaR_inf_iff_interval`.
-- Corollary 2 (`\label{cor:phi_L2cont}`): `condCostOfCapitalVaR_tendsto_L2`.
+- Corollary 2: `condCostOfCapitalVaR_tendsto_L2`.
 -/
 
 public section
@@ -43,8 +43,8 @@ section VaRDefinitions
 variable {Ω : Type*} {m0 : MeasurableSpace Ω} [@StandardBorelSpace Ω m0] [Nonempty Ω]
 
 /-- Conditional Value-at-Risk $\mathrm{VaR}_{t,\alpha}(Y) := F^{-1}_{t,-Y}(1-\alpha)$ at
-level $\alpha \in (0, 1)$ given $\mathcal{H}_t$ (`arXiv:2101.10947v1`, Section 3.2).
-Formula `\eqref{eq:VaR_phi_def}`:
+level $\alpha \in (0, 1)$ given $\mathcal{H}_t$ (`arXiv:2101.10947v2`, Section 3.2).
+Formula Eq. (21):
 $$\phi_{t,\alpha}(Y) := \mathrm{VaR}_{t,\alpha}(-Y) -
   \frac{1}{1+\eta_t}\mathbb{E}\big[(\mathrm{VaR}_{t,\alpha}(-Y) - Y)_+ \mid \mathcal{H}_t\big].$$ -/
 @[expose] noncomputable def condVaR (P : Measure Ω) [IsFiniteMeasure P] (mHt : MeasurableSpace Ω)
@@ -59,20 +59,20 @@ lemma condVaR_def (P : Measure Ω) [IsFiniteMeasure P] (mHt : MeasurableSpace Ω
 
 omit [@StandardBorelSpace Ω m0] [Nonempty Ω] in
 /-- On negated arguments, $\mathrm{VaR}_{t,\alpha}(-Y) = F^{-1}_{t,Y}(1-\alpha)$
-(`\eqref{eq:VaR_phi_def}`). -/
+(Eq. (21)). -/
 lemma condVaR_neg (P : Measure Ω) [IsFiniteMeasure P] (mHt : MeasurableSpace Ω)
     (Y : Ω → ℝ) (α : ℝ) (ω : Ω) :
     condVaR P mHt (-Y) α ω = condQuantile P mHt Y (1 - α) ω := by
   simp [condVaR_def]
 
 /-- One-step cost-of-capital valuation operator $\phi_{t,\alpha}$ instantiated with conditional
-Value-at-Risk (`\eqref{eq:VaR_phi_def}`). -/
+Value-at-Risk (Eq. (21)). -/
 @[expose] noncomputable def condCostOfCapitalVaR (P : Measure Ω) [IsFiniteMeasure P]
     (mHt : MeasurableSpace Ω) (η α : ℝ) (Y : Ω → ℝ) (ω : Ω) : ℝ :=
   costOfCapitalUtility P mHt (fun Z ↦ condVaR P mHt Z α) η Y ω
 
 omit [@StandardBorelSpace Ω m0] [Nonempty Ω] in
-/-- Definitional expansion of `condCostOfCapitalVaR` matching `\eqref{eq:VaR_phi_def}`. -/
+/-- Definitional expansion of `condCostOfCapitalVaR` matching Eq. (21). -/
 lemma condCostOfCapitalVaR_def (P : Measure Ω) [IsFiniteMeasure P]
     (mHt : MeasurableSpace Ω) (η α : ℝ) (Y : Ω → ℝ) (ω : Ω) :
     condCostOfCapitalVaR P mHt η α Y ω =
@@ -549,7 +549,7 @@ theorem condCostOfCapitalVaR_inCondL2 (P : Measure Ω) [IsProbabilityMeasure P]
   rw [heq]
   exact hR.2.sub (hce_L2.const_smul _)
 
-/-- **Lemma 6, upper bound (`\label{lem:VaR_subadditivity}`, sharp repaired form)**:
+/-- **Lemma 6, upper bound (sharp repaired form)**:
 for $\alpha \in (0, 1)$ and $\delta \in (0, \alpha)$,
 $$\mathrm{VaR}_{t,\alpha}(-(X + Z)) \le \mathrm{VaR}_{t,\alpha-\delta}(-X) +
   \mathrm{VaR}_{t,\delta}(-Z) \quad \text{a.s.}$$ -/
@@ -705,7 +705,7 @@ theorem condVaR_subadditivity_upper (P : Measure Ω) [IsProbabilityMeasure P]
     (by linarith [hα.1, hα.2]) (by linarith [hα.1, hα.2])).mpr hcdf_ge
   simpa only [rX, rZ, condQuantile_def] using hq_le
 
-/-- **Lemma 6, lower bound (`\label{lem:VaR_subadditivity}`, sharp repaired form)**:
+/-- **Lemma 6, lower bound (sharp repaired form)**:
 for $\alpha \in (0, 1)$ and $\delta \in (0, 1 - \alpha)$,
 $$\mathrm{VaR}_{t,\alpha}(-(X + Z)) \ge \mathrm{VaR}_{t,\alpha+\delta}(-X) -
   \mathrm{VaR}_{t,\delta}(Z) \quad \text{a.s.}$$ -/
@@ -726,7 +726,7 @@ theorem condVaR_subadditivity_lower (P : Measure Ω) [IsProbabilityMeasure P]
   rw [hZ_eq] at hω
   linarith
 
-/-- **Corollary 1 (`\label{cor:VaR_Lipschitz}`, interval form)**: for $\alpha \in (0, 1)$,
+/-- **Corollary 1 (interval form)**: for $\alpha \in (0, 1)$,
 $0 < \delta < \min(\alpha, 1 - \alpha)$, and $X, Y \in L^1$,
 $$\mathrm{VaR}_{t,\alpha+\delta}(-X) - \frac{1}{\delta}\mathbb{E}[|X - Y| \mid \mathcal{H}_t]
   \le \mathrm{VaR}_{t,\alpha}(-Y)
@@ -781,7 +781,7 @@ theorem condVaR_interval_of_memLp (P : Measure Ω) [IsProbabilityMeasure P]
       _ ≤ condVaR P mHt (-X) (α - δ) ω + (1 / δ) * P[fun ω' ↦ |X ω' - Y ω'| | mHt] ω := by
           linarith [hq_up]
 
-/-- **Corollary 1 (`\label{cor:VaR_Lipschitz}`, infimum form)**: under continuity of
+/-- **Corollary 1 (infimum form)**: under continuity of
 $u \mapsto \mathrm{VaR}_{t,u}(-X)(\omega)$ on $[\alpha - \delta, \alpha + \delta]$,
 $$\inf_{|\epsilon| < \delta} |\mathrm{VaR}_{t,\alpha+\epsilon}(-X) - \mathrm{VaR}_{t,\alpha}(-Y)|
   \le \frac{1}{\delta}\mathbb{E}[|X - Y| \mid \mathcal{H}_t] \quad \text{a.s.}$$ -/
@@ -802,7 +802,7 @@ theorem condVaR_inf_lipschitz (P : Measure Ω) [IsProbabilityMeasure P]
     (condVaR P mHt (-Y) α ω) α δ ((1 / δ) * P[fun ω' ↦ |X ω' - Y ω'| | mHt] ω)
     hδ_pos (mul_nonneg (by positivity) hW_ce) hlo_ω hup_ω hcont_ω
 
-/-- **Corollary 1 (`\label{cor:VaR_Lipschitz}`, positive-argument infimum form)**: under continuity
+/-- **Corollary 1 (positive-argument infimum form)**: under continuity
 of $u \mapsto \mathrm{VaR}_{t,u}(X)(\omega)$ on $[\alpha - \delta, \alpha + \delta]$,
 $$\inf_{|\epsilon| < \delta} |\mathrm{VaR}_{t,\alpha+\epsilon}(X) - \mathrm{VaR}_{t,\alpha}(Y)|
   \le \frac{1}{\delta}\mathbb{E}[|X - Y| \mid \mathcal{H}_t] \quad \text{a.s.}$$ -/
@@ -913,7 +913,7 @@ private lemma antitoneOn_condCostOfCapitalVaR_ae (P : Measure Ω) [IsProbability
         (hanti_ω (s₁ n) (s₂ n) (hs₁_mem n).1 (hs₂_mem n).2 (by exact_mod_cast (hn₁.trans hn₂).le))
     exact sub_nonneg.mp (ge_of_tendsto (hf₁.sub hf₂) hle_ev)
 
-/-- **Theorem 2 (`\label{thm:phi_Lipschitz}`, interval form)**: for $\alpha \in (0, 1)$,
+/-- **Theorem 2 (interval form)**: for $\alpha \in (0, 1)$,
 $0 < \delta < \min(\alpha, 1 - \alpha)$, $\eta \ge 0$, and $X, Y \in L^1$,
 $$\phi_{t,\alpha+\delta}(X) - \frac{2}{\delta}\mathbb{E}[|X - Y| \mid \mathcal{H}_t]
   \le \phi_{t,\alpha}(Y)
@@ -1061,7 +1061,7 @@ theorem condCostOfCapitalVaR_interval (P : Measure Ω) [IsProbabilityMeasure P]
       ring
     linarith
 
-/-- **Theorem 2 (`\label{thm:phi_Lipschitz}`, infimum form)**: under continuity of
+/-- **Theorem 2 (infimum form)**: under continuity of
 $u \mapsto \phi_{t,u}(X)(\omega)$ on $[\alpha - \delta, \alpha + \delta]$,
 $$\inf_{|\epsilon| < \delta} |\phi_{t,\alpha+\epsilon}(X) - \phi_{t,\alpha}(Y)|
   \le \frac{2}{\delta}\mathbb{E}[|X - Y| \mid \mathcal{H}_t] \quad \text{a.s.}$$ -/
@@ -1085,8 +1085,8 @@ theorem condCostOfCapitalVaR_inf_lipschitz (P : Measure Ω) [IsProbabilityMeasur
     (condCostOfCapitalVaR P mHt η α Y ω) α δ ((2 / δ) * P[fun ω' ↦ |X ω' - Y ω'| | mHt] ω)
     hδ_pos (mul_nonneg (by positivity) hW_ce) hlo_ω hup_ω hcont_ω
 
-/-- **Theorem 2 (`\label{thm:phi_Lipschitz}`, equivalence of `\eqref{eq:phi_Lipschitz}` and
-`\eqref{eq:phi_interval}`, line 430)**: under continuity of $u \mapsto \phi_{t,u}(X)(\omega)$ on
+/-- **Theorem 2 (equivalence of Eq. (24) and
+Eq. (25), line 430)**: under continuity of $u \mapsto \phi_{t,u}(X)(\omega)$ on
 $[\alpha - \delta, \alpha + \delta]$, $\alpha \in (0, 1)$, $0 < \delta < \min(\alpha, 1 - \alpha)$,
 $\eta \ge 0$, and $X, Y \in L^1$, the a.s. infimum bound and the a.s. bracketing interval bound are
 equivalent. -/
@@ -1156,7 +1156,7 @@ theorem condCostOfCapitalVaR_inf_iff_interval (P : Measure Ω) [IsProbabilityMea
       (condCostOfCapitalVaR P mHt η α Y ω) α δ ((2 / δ) * P[fun ω' ↦ |X ω' - Y ω'| | mHt] ω)
       hδ_pos (mul_nonneg (by positivity) hW_ce) hlo_ω hup_ω hcont_ω
 
-/-- **Corollary 2 (`\label{cor:phi_L2cont}`)**: if $X, X_n \in L^2$ with $\|X_n - X\|_2 \to 0$
+/-- **Corollary 2**: if $X, X_n \in L^2$ with $\|X_n - X\|_2 \to 0$
 and $u \mapsto \mathrm{VaR}_{t,u}(-X)(\omega)$ is a.s. continuous at $u = \alpha$, then
 $\|\phi_{t,\alpha}(X_n) - \phi_{t,\alpha}(X)\|_2 \to 0$. -/
 theorem condCostOfCapitalVaR_tendsto_L2 (P : Measure Ω) [IsProbabilityMeasure P]

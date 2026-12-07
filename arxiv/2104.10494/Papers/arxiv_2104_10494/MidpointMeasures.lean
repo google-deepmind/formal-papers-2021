@@ -11,10 +11,11 @@ module
 -/
 
 public import Papers.arxiv_2104_10494.Defs
-public import Papers.arxiv_2104_10494.MidpointConvexity
 public import PaperLib.Analysis.SequenceSpace.JamesTreeSpace
 public import PaperLib.Dynamics.FixedPoints.KuratowskiMeasure
 
+import PaperLib.Analysis.BanachLocalTheory.SzlenkRenorming
+import Papers.arxiv_2104_10494.MidpointConvexity
 import Papers.arxiv_2104_10494.SubspaceApprox
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Module.HahnBanach
@@ -24,7 +25,7 @@ import Mathlib.Topology.MetricSpace.Bounded
 # Midpoint Measures, `AMUC`/`AMUC^*` Equivalence, and James Tree Corollaries
 
 Formalization of Proposition 3.7 (Section 3.1), Lemma 3.9, Proposition 3.10, Corollary 3.11,
-and the ensuing Remark (Section 3.2), and Proposition 3.12 (Section 3.3) of Yoël Perreau,
+and Remark 5 (Section 3.2), and Proposition 3.12 (Section 3.3) of Yoël Perreau,
 *On the embeddability of countably branching bundle graphs into dual spaces*
 (`arXiv:2104.10494v1`).
 
@@ -36,7 +37,7 @@ and the ensuing Remark (Section 3.2), and Proposition 3.12 (Section 3.3) of Yoë
   `isAMUC_iff_kuratowskiMeasure_approxMidpoints`.
 - Proposition 3.10 (`L639–663`): `isAMUC_strongDual_iff_isWeakStarAMUC`,
   `hasEquivWeakStarAMUC_of_hasEquivAMUC_strongDual`.
-- Corollary 3.11 & Remark (`L667–685`): `isWeakStarAMUC_jamesTreeSpace`,
+- Corollary 3.11 & Remark 5 (`L667–685`): `isWeakStarAMUC_jamesTreeSpace`,
   `not_hasEquivDualWeakStarAUC_jamesTreeSpace`, `hasPropertyNotStar_jamesTreeSpace`,
   `exists_separable_weakStarAMUC_not_equivDualWeakStarAUC`.
 - Proposition 3.12 (`L690–694`): `exists_branch_norm_gt_one_of_isAMUC`.
@@ -44,9 +45,9 @@ and the ensuing Remark (Section 3.2), and Proposition 3.12 (Section 3.3) of Yoë
 ## Source correspondence
 
 * `cbbg_in_dual_spaces.tex` (`L572–695`):
-  - Section 3.1 Proposition 3.7 (`\label{star}`, `L572–586`).
+  - Section 3.1 Proposition 3.7 (`L572–586`).
   - Section 3.2 Lemma 3.9 (`L627–632`), Proposition 3.10 (`L639–663`), Corollary 3.11
-    (`L667–677`), and Remark (`L680–685`).
+    (`L667–677`), and Remark 5 (`L680–685`).
   - Section 3.3 Proposition 3.12 (`L690–694`).
 
 ## Formalization notes
@@ -520,7 +521,7 @@ theorem hasPropertyNotStar_of_hasEquivWeakStarAMUC
   have hlt_mul : A * 1 < A * ‖xStar (rootTreeSeq n) + sumVec‖ := by linarith
   exact lt_of_mul_lt_mul_left hlt_mul hA_pos.le
 
-/-- **Proposition 3.7** (`\label{star}`, `L572–586`): if `StrongDual ℝ X` is `AMUC^*`, then `X`
+/-- **Proposition 3.7** (`L572–586`): if `StrongDual ℝ X` is `AMUC^*`, then `X`
 has property `¬(*)`. -/
 theorem hasPropertyNotStar_of_isWeakStarAMUC
     {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -866,7 +867,7 @@ theorem not_hasEquivDualWeakStarAUC_jamesTreeSpace :
     separableSpace_strongDual_of_szlenkIndex_ne_top hne_top
   exact SequenceSpace.not_separableSpace_strongDual_jamesTreeSpace hsep
 
-/-- **Remark following Corollary 3.11** (`L680–685`): the James tree space `JT` has property
+/-- **Remark 5** (`L680–685`): the James tree space `JT` has property
 `¬(*)`. -/
 theorem hasPropertyNotStar_jamesTreeSpace :
     HasPropertyNotStar SequenceSpace.JamesTreeSpace :=

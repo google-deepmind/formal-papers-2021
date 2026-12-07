@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -17,9 +17,9 @@ import Mathlib.Tactic
 /-!
 # Great-Grandmother Theorem and Fins Around a Vertex
 
-Formalization of the great-grandmother theorem (``--``), Farey edge
-linear combinations, and fins around a vertex (``) of Shai Haran, *Meditations on the
-Farey Fractal* (`arXiv:2105.14537v1`).
+Formalization of the great-grandmother theorem ((3.17)--(3.18)), Farey edge
+linear combinations, and fins around a vertex ((3.19)) of Shai Haran, *Meditations on the
+Farey Fractal* (`arXiv:2105.14537v2`).
 
 ## Main declarations
 
@@ -37,14 +37,14 @@ Farey Fractal* (`arXiv:2105.14537v1`).
 
 ## Source correspondence
 
-- ``--``:
+- Equations (3.17)--(3.18):
   `Papers.arxiv_2105_14537.PosRatPair.existsUnique_greatGrandmother`,
   `Papers.arxiv_2105_14537.PosRatPair.existsUnique_greatGrandmother_of_ne_one`,
   `Papers.arxiv_2105_14537.PosRatPair.greatGrandmother_coords_of_cfSignBool_true`,
   `Papers.arxiv_2105_14537.PosRatPair.greatGrandmother_coords_of_cfSignBool_false`,
   `Papers.arxiv_2105_14537.PosRatPair.iterate_mother_coords_of_cfSignBool_true`,
   `Papers.arxiv_2105_14537.PosRatPair.iterate_mother_coords_of_cfSignBool_false`.
-- ``: `Papers.arxiv_2105_14537.IsFareyEdge.addMulRight`,
+- Equation (3.19): `Papers.arxiv_2105_14537.IsFareyEdge.addMulRight`,
   `Papers.arxiv_2105_14537.IsFareyEdge.addMulLeft`,
   `Papers.arxiv_2105_14537.PosRatPair.posFinElem`,
   `Papers.arxiv_2105_14537.PosRatPair.posFinAt`,
@@ -259,7 +259,7 @@ private lemma l1Norm_iterate_mother_strictAnti {v : PosRatPair} {a b : ℕ} (hab
       hstep (d + 1) (by simpa using hb)
     exact hlast.trans (ih (by simpa using hprev))
 
-/-- Great-grandmother theorem (``): whenever $F(v) = u \in \underline{\mathbb{Q}}^+$,
+/-- Great-grandmother theorem ((3.17)): whenever $F(v) = u \in \underline{\mathbb{Q}}^+$,
 there is a unique $m \ge 1$ with $M^m(v) \ne \underline{1}$ (so all $1 + m$ mother steps lie in
 $\underline{\mathbb{Q}}^+ \setminus \{\underline{1}\}$) and $M^{1 + m}(v) = u$. -/
 theorem existsUnique_greatGrandmother {v u : PosRatPair} (hf : v.father = (u : FareyVertex)) :
@@ -295,7 +295,7 @@ theorem existsUnique_greatGrandmother {v u : PosRatPair} (hf : v.father = (u : F
     rw [hm'2, hex.2] at hnorm
     exact lt_irrefl _ hnorm
 
-/-- When $u \ne \underline{1}$, the domain guard $M^m(v) \ne \underline{1}$ in `` is
+/-- When $u \ne \underline{1}$, the domain guard $M^m(v) \ne \underline{1}$ in (3.17) is
 automatic, giving `∃! m : ℕ, 1 ≤ m ∧ PosRatPair.mother^[1 + m] v = u`. -/
 theorem existsUnique_greatGrandmother_of_ne_one {v u : PosRatPair}
     (hf : v.father = (u : FareyVertex)) (hu : u ≠ PosRatPair.one) :
@@ -390,7 +390,7 @@ theorem iterate_mother_coords_of_cfSignBool_false {v u : PosRatPair} {m k : ℕ}
     exact ⟨by linear_combination hcoords.1, by linear_combination hcoords.2⟩
   · rw [hs] at hs1; cases hs1
 
-/-- Great-grandmother linear combination in the concave case $\delta(v) = -$ (``):
+/-- Great-grandmother linear combination in the concave case $\delta(v) = -$ ((3.18)):
 $v = (1 + m) u + u_+$. -/
 theorem greatGrandmother_coords_of_cfSignBool_true {v u : PosRatPair} {m : ℕ}
     (hf : v.father = (u : FareyVertex)) (hs : v.cfSignBool = true)
@@ -399,7 +399,7 @@ theorem greatGrandmother_coords_of_cfSignBool_true {v u : PosRatPair} {m : ℕ}
     v.x = (1 + m) * u.x + u.upperVertex.x ∧ v.y = (1 + m) * u.y + u.upperVertex.y := by
   simpa using iterate_mother_coords_of_cfSignBool_true hf hs hm_ne hmu (Nat.zero_le m)
 
-/-- Great-grandmother linear combination in the convex case $\delta(v) = +$ (``):
+/-- Great-grandmother linear combination in the convex case $\delta(v) = +$ ((3.18)):
 $v = (1 + m) u + u_-$. -/
 theorem greatGrandmother_coords_of_cfSignBool_false {v u : PosRatPair} {m : ℕ}
     (hf : v.father = (u : FareyVertex)) (hs : v.cfSignBool = false)
@@ -511,7 +511,7 @@ lemma isFareyEdge_lowerVertex_self (v : PosRatPair) :
   rwa [mediant_isFareyEdge_lower_upper] at h
 
 /-- Positive fin vertex $v_+ + n \cdot v \in \mathcal{G}_0$ for $n \in \mathbb{N}$
-(``). -/
+((3.19)). -/
 noncomputable def posFinElem (v : PosRatPair) (n : ℕ) : FareyVertex :=
   v.isFareyEdge_self_upperVertex.addMulLeft n
 
@@ -527,7 +527,7 @@ lemma posFinElem_def (v : PosRatPair) (n : ℕ) :
   simp [posFinElem_def]
 
 /-- Positive fin element $v_+ + (k + 1) \cdot v \in \underline{\mathbb{Q}}^+$ indexed by
-$k \in \mathbb{N}$ (``). -/
+$k \in \mathbb{N}$ ((3.19)). -/
 noncomputable def posFinAt (v : PosRatPair) (k : ℕ) : PosRatPair :=
   v.isFareyEdge_self_upperVertex.addMulLeftPos (Nat.succ_pos k)
 
@@ -562,7 +562,7 @@ lemma posFinAt_eq_sl2Nat (v : PosRatPair) (k : ℕ) :
   exact sl2NatEquivPosRatPair.apply_symm_apply _
 
 /-- Negative fin vertex $v_- + n \cdot v \in \mathcal{G}_0$ for $n \in \mathbb{N}$
-(``). -/
+((3.19)). -/
 noncomputable def negFinElem (v : PosRatPair) (n : ℕ) : FareyVertex :=
   v.isFareyEdge_lowerVertex_self.addMulRight n
 
@@ -578,7 +578,7 @@ lemma negFinElem_def (v : PosRatPair) (n : ℕ) :
   simp [negFinElem_def]
 
 /-- Negative fin element $v_- + (k + 1) \cdot v \in \underline{\mathbb{Q}}^+$ indexed by
-$k \in \mathbb{N}$ (``). -/
+$k \in \mathbb{N}$ ((3.19)). -/
 noncomputable def negFinAt (v : PosRatPair) (k : ℕ) : PosRatPair :=
   v.isFareyEdge_lowerVertex_self.addMulRightPos (Nat.succ_pos k)
 
@@ -613,7 +613,7 @@ lemma negFinAt_eq_sl2Nat (v : PosRatPair) (k : ℕ) :
   exact sl2NatEquivPosRatPair.apply_symm_apply _
 
 /-- Positive fin $f_v^+ = \{v_+ + n \cdot v \mid n \ge 1\} \subseteq \underline{\mathbb{Q}}^+$
-(``). -/
+((3.19)). -/
 noncomputable def posFin (v : PosRatPair) : Set PosRatPair := Set.range v.posFinAt
 
 lemma posFin_def (v : PosRatPair) : v.posFin = Set.range v.posFinAt := by rfl
@@ -629,7 +629,7 @@ lemma posFin_def (v : PosRatPair) : v.posFin = Set.range v.posFinAt := by rfl
     rw [toVertex_posFinAt, Nat.sub_add_cancel hn, hw]
 
 /-- Negative fin $f_v^- = \{v_- + n \cdot v \mid n \ge 1\} \subseteq \underline{\mathbb{Q}}^+$
-(``). -/
+((3.19)). -/
 noncomputable def negFin (v : PosRatPair) : Set PosRatPair := Set.range v.negFinAt
 
 lemma negFin_def (v : PosRatPair) : v.negFin = Set.range v.negFinAt := by rfl
@@ -645,7 +645,7 @@ lemma negFin_def (v : PosRatPair) : v.negFin = Set.range v.negFinAt := by rfl
     rw [toVertex_negFinAt, Nat.sub_add_cancel hn, hw]
 
 /-- Full fin $f_v = f_v^+ \cup f_v^- \subseteq \underline{\mathbb{Q}}^+$ around $v$
-(``). -/
+((3.19)). -/
 noncomputable def finSet (v : PosRatPair) : Set PosRatPair := v.posFin ∪ v.negFin
 
 lemma finSet_def (v : PosRatPair) : v.finSet = v.posFin ∪ v.negFin := by rfl
@@ -662,18 +662,18 @@ lemma lt_of_mem_negFin {v w : PosRatPair} (hw : w ∈ v.negFin) : w < v := by
   rw [← toVertex_lt_toVertex, toVertex_negFinAt, negFinElem_def]
   exact (v.isFareyEdge_lowerVertex_self.isFareyEdge_addMulRight (k + 1)).lt
 
-/-- Disjointness $f_v^+ \cap f_v^- = \emptyset$ (``). -/
+/-- Disjointness $f_v^+ \cap f_v^- = \emptyset$ ((3.19)). -/
 theorem disjoint_posFin_negFin (v : PosRatPair) : Disjoint v.posFin v.negFin :=
   Set.disjoint_left.mpr fun _ hp hn ↦ (lt_of_mem_posFin hp).not_gt (lt_of_mem_negFin hn)
 
-/-- Disjointness $M^{-1}(v) \cap F^{-1}(v) = \emptyset$ (``). -/
+/-- Disjointness $M^{-1}(v) \cap F^{-1}(v) = \emptyset$ ((3.19)). -/
 theorem disjoint_offsprings_fatherPreimage (v : PosRatPair) :
     Disjoint {w : PosRatPair | w ≠ PosRatPair.one ∧ w.mother = v}
       {w : PosRatPair | w ≠ PosRatPair.one ∧ w.father = (v : FareyVertex)} :=
   Set.disjoint_left.mpr fun _ ⟨hw, hm⟩ ⟨_, hf⟩ ↦
     mother_ne_father_of_ne_one hw (by rw [hm, hf])
 
-/-- Fin decomposition $M^{-1}(v) \cup F^{-1}(v) = f_v^+ \cup f_v^- = f_v$ (``). -/
+/-- Fin decomposition $M^{-1}(v) \cup F^{-1}(v) = f_v^+ \cup f_v^- = f_v$ ((3.19)). -/
 theorem offsprings_union_fatherPreimage_eq_finSet (v : PosRatPair) :
     {w : PosRatPair | w ≠ PosRatPair.one ∧ w.mother = v} ∪
         {w : PosRatPair | w ≠ PosRatPair.one ∧ w.father = (v : FareyVertex)} =
@@ -726,7 +726,7 @@ theorem offsprings_union_fatherPreimage_eq_finSet (v : PosRatPair) :
         exact ⟨fun h1 ↦ toVertex_ne_infty v (by rw [← hf, h1, father_one]), hf⟩
 
 /-- Boundary fin characterization $F^{-1}(\underline{\infty}) = \{(1, n) \mid n \ge 1\}$
-(``). -/
+((3.19)). -/
 theorem setOf_father_eq_infty :
     {w : PosRatPair | w.father = FareyVertex.infty} = {v : PosRatPair | v.x = 1} := by
   ext w
@@ -752,7 +752,7 @@ theorem setOf_father_eq_infty :
       simp [hup]
 
 /-- Boundary fin characterization $F^{-1}(\underline{0}) = \{(n, 1) \mid n \ge 2\}$ for our
-single-valued `father` (which assigns `one.father = infty`, ``). -/
+single-valued `father` (which assigns `one.father = infty`, (3.14)). -/
 theorem setOf_father_eq_zero :
     {w : PosRatPair | w.father = FareyVertex.zero} =
       {v : PosRatPair | v ≠ PosRatPair.one ∧ v.y = 1} := by
@@ -779,7 +779,7 @@ theorem setOf_father_eq_zero :
     rw [father_def, hs]
     simp [hlo]
 
-/-- Boundary fin including the root $\underline{1}$ (`fib.tex:937–940`, ``):
+/-- Boundary fin including the root $\underline{1}$ (`fib.tex:937–940`, (3.19)):
 $\{w \mid F(w) = \underline{0} \lor w = \underline{1}\} = \{(n, 1) \mid n \ge 1\}$. -/
 theorem setOf_father_eq_zero_or_eq_one :
     {w : PosRatPair | w.father = FareyVertex.zero ∨ w = PosRatPair.one} =

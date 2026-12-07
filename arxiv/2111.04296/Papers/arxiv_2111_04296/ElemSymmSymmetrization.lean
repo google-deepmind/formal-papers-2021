@@ -18,7 +18,7 @@ import Mathlib.Probability.Independence.Integration
 # Truncation, Symmetrization, and Lévy Maximal Inequality (`arXiv:2111.04296`)
 
 This module provides the `d Z ≤ n` / `n < d Z` truncation helpers, proves the sufficiency
-direction `(iii) → (ii)` of Theorem 2.4 (``), and establishes the product-pair
+direction `(iii) → (ii)` of Theorem 2.4, and establishes the product-pair
 independence and Lévy symmetrization maximal inequality used in proving `(ii) → (iii)` of
 Yaskov (*Electron. Commun. Probab.* **28**, 2023, `arXiv:2111.04296`).
 
@@ -33,7 +33,7 @@ Yaskov (*Electron. Commun. Probab.* **28**, 2023, `arXiv:2111.04296`).
 ## Source correspondence
 
 * `main.tex`:
-  * Theorem 2.4 (``, lines 151–159) and proof lines 296–308: truncation split,
+  * Theorem 2.4 (lines 151–159) and proof lines 296–308: truncation split,
     `(iii) → (ii)`, and symmetrization maximal inequality for `(ii) → (iii)`.
 
 ## Formalization Notes

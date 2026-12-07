@@ -38,7 +38,7 @@ All results in this module are proved purely under standard Lean axioms (`propex
 ## Source correspondence
 
 In `Independent_hyperplanes_in_oriented_paving_matroids.tex`,
-Section 4 (`\label{sec:Discussion}`, lines 310–311):
+Section 4 (lines 310–311):
 
 - `k4Matroid`, `k4Triangle`, `k4Matching`, `k4Matroid_ground_ncard`, `k4Matroid_rank`,
   `k4Matroid_isRegular`, `k4Matroid_isOrientable`, `k4Matroid_indep_iff`, `k4Matroid_simple`,

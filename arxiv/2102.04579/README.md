@@ -1,5 +1,7 @@
 # Formalization of *Quantum machine learning with adaptive linear optics* (`arXiv:2102.04579`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of *Quantum machine learning with adaptive linear optics* by Ulysse Chabaud, Damian Markham, and Adel Sohbi (`arXiv:2102.04579`, DOI `10.22331/q-2021-07-05-496`), covering every mathematical definition, identity, lemma, algorithm, and asymptotic simulability regime across Sections 2–4 and Appendices A–C. All results live under `namespace Papers.arxiv_2102_04579` and are proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry` and zero megatheorem axioms.
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 (`v4.36.0`) formalization of *Quantum machine learning with adaptive line
 - **Title**: *Quantum machine learning with adaptive linear optics*
 - **Author(s)**: Ulysse Chabaud, Damian Markham, Adel Sohbi
 - **Copyright**: Copyright © 2021 Ulysse Chabaud, Damian Markham, Adel Sohbi (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.04579 (`arXiv:2102.04579`); DOI: https://doi.org/10.22331/q-2021-07-05-496
+- **Source**: https://arxiv.org/abs/2102.04579 (`arXiv:2102.04579v2`); DOI: https://doi.org/10.22331/q-2021-07-05-496
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

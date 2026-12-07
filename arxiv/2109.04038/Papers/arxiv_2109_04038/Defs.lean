@@ -26,7 +26,7 @@ import TauCeti.Probability.Distributions.Gamma.PDF
 Primary analytical definitions and foundational properties for the gamma–Pareto type I convolution
 (GPC) distribution family and related pharmacokinetic quantities from Carl A. Wesolowski,
 Jane Alcorn, and Geoffrey T. Tucker, *A series acceleration algorithm for the gamma-Pareto (type I)
-convolution and related functions of interest for pharmacokinetics* (`arXiv:2109.04038v1`), proved
+convolution and related functions of interest for pharmacokinetics* (`arXiv:2109.04038v2`), proved
 in Lean with standard Lean axioms.
 
 ## Main declarations
@@ -60,7 +60,7 @@ in Lean with standard Lean axioms.
 
 ## Source correspondence
 
-* `arXiv:2109.04038v1` (`New_GPC_algorithm_accepted_pdflatex.tex`):
+* `arXiv:2109.04038v2` (`New_GPC_algorithm_accepted_pdflatex.tex`):
   * Introduction Eq. (1) & Footnote 3: `expExpConv`, `expExpConv_eq_piecewise`,
     `gpcConcentration`, `integral_gpcConcentration`,
     `tendsto_gammaParetoConv_div_paretoPDFReal_atTop`.

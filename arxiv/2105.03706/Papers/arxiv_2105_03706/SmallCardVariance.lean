@@ -12,9 +12,9 @@ module
 -/
 
 public import Papers.arxiv_2105_03706.Defs
-public import Papers.arxiv_2105_03706.GaussianCdf
 
 import Mathlib.Analysis.Real.Pi.Bounds
+import Papers.arxiv_2105_03706.GaussianCdf
 
 /-!
 # Disjoint-Multiset Variance Bounds and Small-Variance $B_k[1]$ Upper Bound
@@ -37,13 +37,12 @@ the discrete uniformization (bathtub) lower bound when `intVariance A / n^2 < π
 
 ## Main declarations
 
-* `Papers.«arxiv-2105.03706».sum_disjointMultisetPairs_diff_sub_sq_le`
-* `Papers.«arxiv-2105.03706».card_pow_le_normal_upper_bound_one_of_mid_delta_lt`
+* `Papers.arxiv_2105_03706.sum_disjointMultisetPairs_diff_sub_sq_le`
+* `Papers.arxiv_2105_03706.card_pow_le_normal_upper_bound_one_of_mid_delta_lt`
 
 ## Source correspondence
 
-* Section 2 (`\label{sec upper bound}`, `\label{variance upper bound}`,
-  `\label{thm: normal upper bound}` in `main.tex`, lines 178–199,
+* Section 2 (Theorem 2.3, Theorem 1.6 in `main.tex`, lines 178–199,
   283–285): `sum_disjointMultisetPairs_diff_sub_sq_le` and
   `card_pow_le_normal_upper_bound_one_of_mid_delta_lt`.
 -/

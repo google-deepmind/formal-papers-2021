@@ -8,7 +8,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ajil Jalal, Marius Arvinte, Giannis Daras,
    Eric Price, Alexandros G. Dimakis, Jonathan I. Tamir, "Robust Compressed Sensing MRI with
-   Deep Generative Priors", arXiv:2108.01368 (v1), https://arxiv.org/abs/2108.01368. Original
+   Deep Generative Priors", arXiv:2108.01368 (v2), https://arxiv.org/abs/2108.01368. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ public import Papers.arxiv_2108_01368.ComponentBound
 
 This module formalizes the proof-faithful version of Theorem 3.3 (`\label{thm: main}`,
 Section 3, `main.tex:631-650`; proof in Appendix B, `main.tex:991-1111`) of Jalal et al.
-(`arXiv:2108.01368v1`):
+(`arXiv:2108.01368v2`):
 
 * `main_theorem_inlier_covering`: given `μ = (1 - δ) μ' + δ μ''`, `ν = (1 - α) ν' + α ν''`,
   `W_∞(μ', ν') ≤ ε` (`0 ≤ ε ≤ κ σ`), and `min (Cov_{σ, 0}(μ')) (Cov_{σ, 0}(ν')) ≤ k`, if

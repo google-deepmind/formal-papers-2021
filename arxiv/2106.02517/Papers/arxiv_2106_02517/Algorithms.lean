@@ -20,53 +20,50 @@ public import Papers.arxiv_2106_02517.WignerTrigPoly
 /-!
 # Recovery Algorithms and Main Convergence Guarantees
 
-Full spectrogram phase retrieval pipelines for trigonometric polynomial masks
-(Algorithm `\ref{Big Algorithm}`) and compactly supported masks
-(Algorithm `\ref{Big Algorithm Compact}`), together with their end-to-end `L²([-π, π])`
-reconstruction guarantees (`\ref{cor: trigpoly}`, `\ref{cor: compact}`,
-`\ref{thm: compact informal}`, and `\ref{thm: ptycmainres}`) for *Phase Retrieval for
-$L^2([-\pi,\pi])$ via the Provably Accurate and Noise Robust Numerical Inversion of Spectrogram
-Measurements* (`arXiv:2106.02517`).
+Full spectrogram phase retrieval pipelines for trigonometric polynomial masks (Algorithm 1) and
+compactly supported masks (Algorithm 2), together with their end-to-end `L²([-π, π])`
+reconstruction guarantees (Corollary 1, Corollary 2, Theorem 1, and Theorem 2) for *Phase
+Retrieval for $L^2([-\pi,\pi])$ via the Provably Accurate and Noise Robust Numerical Inversion of
+Spectrogram Measurements* (`arXiv:2106.02517`).
 
 ## Main declarations
 
-* `Papers.arxiv_2106_02517.trigPolyPhaseRetrieval`: Algorithm 1 (`\ref{Big Algorithm}`)
-  combining Wigner deconvolution for trigonometric polynomial masks with greedy angular
-  synchronization and trigonometric polynomial synthesis.
-* `Papers.arxiv_2106_02517.compactMaskPhaseRetrieval`: Algorithm 2
-  (`\ref{Big Algorithm Compact}`) combining Wigner deconvolution, partial-Fourier pseudoinverse
-  inversion, diagonal band lifting, and greedy angular synchronization.
+* `Papers.arxiv_2106_02517.trigPolyPhaseRetrieval`: Algorithm 1 combining Wigner deconvolution for
+  trigonometric polynomial masks with greedy angular synchronization and trigonometric polynomial
+  synthesis.
+* `Papers.arxiv_2106_02517.compactMaskPhaseRetrieval`: Algorithm 2 combining Wigner deconvolution,
+  partial-Fourier pseudoinverse inversion, diagonal band lifting, and greedy angular
+  synchronization.
 * `Papers.arxiv_2106_02517.cor_trigpoly_part1`,
   `Papers.arxiv_2106_02517.cor_trigpoly_part2`: convergence guarantees for Algorithm 1
-  (`\ref{cor: trigpoly}`).
+  (Corollary 1).
 * `Papers.arxiv_2106_02517.thm_compact_informal`: specialized convergence guarantee for
-  Algorithm 1 under `d ≥ 2ρ + 6` and `2 + ρ ≤ L ≤ 2ρ` (`\ref{thm: compact informal}`).
+  Algorithm 1 under `d ≥ 2ρ + 6` and `2 + ρ ≤ L ≤ 2ρ` (Theorem 1).
 * `Papers.arxiv_2106_02517.cor_compact_part1`,
   `Papers.arxiv_2106_02517.cor_compact_part2`: convergence guarantees for Algorithm 2
-  (`\ref{cor: compact}`).
+  (Corollary 2).
 * `Papers.arxiv_2106_02517.thm_ptycmainres`: specialized ptychographic convergence guarantee
-  for Algorithm 2 with `b = 3/4` and `K = d/3` (`\ref{thm: ptycmainres}`).
+  for Algorithm 2 with `b = 3/4` and `K = d/3` (Theorem 2).
 
 ## Source correspondence
 
 * `arXiv_main.tex`:
-  - Algorithm `\ref{Big Algorithm}` -> `trigPolyPhaseRetrieval`
-  - Algorithm `\ref{Big Algorithm Compact}` -> `compactMaskPhaseRetrieval`
-  - Corollary `\ref{cor: trigpoly}` -> `cor_trigpoly_part1`, `cor_trigpoly_part2`
-  - Theorem `\ref{thm: compact informal}` -> `thm_compact_informal` (incorporating the Corollary 1
-    condition `2 * β ≤ L - ρ`, repaired from the literal Introduction statement; see
-    `CompactInformalCounterexample.lean` for disproofs of the unguarded statement)
-  - Corollary `\ref{cor: compact}` -> `cor_compact_part1`, `cor_compact_part2` (proving the
-    literal `(μ₂ σ_min(W) b^{k - 1} d^k)⁻¹` denominator via `frobNorm_compactNoiseMatrix_le_sharp`)
-  - Theorem `\ref{thm: ptycmainres}` -> `thm_ptycmainres` (proving the literal
-    `(μ₂ σ_min(W) d^k)⁻¹` denominator from `cor_compact_part2`).
+  - Algorithm 1 -> `trigPolyPhaseRetrieval`
+  - Algorithm 2 -> `compactMaskPhaseRetrieval`
+  - Corollary 1 -> `cor_trigpoly_part1`, `cor_trigpoly_part2`
+  - Theorem 1 -> `thm_compact_informal` (incorporating the Corollary 1 condition `2 * β ≤ L - ρ`,
+    repaired from the literal Introduction statement; see `CompactInformalCounterexample.lean` for
+    disproofs of the unguarded statement)
+  - Corollary 2 -> `cor_compact_part1`, `cor_compact_part2` (proving the literal
+    `(μ₂ σ_min(W) b^{k - 1} d^k)⁻¹` denominator via `frobNorm_compactNoiseMatrix_le_sharp`)
+  - Theorem 2 -> `thm_ptycmainres` (proving the literal `(μ₂ σ_min(W) d^k)⁻¹` denominator from
+    `cor_compact_part2`).
 
 ## Formalization notes
 
-* `arXiv_main.tex:224-234` (`Theorem \ref{thm: compact informal}`):
-  omits the condition `2 * β ≤ L - ρ` needed by Corollary `\ref{cor: trigpoly}` when `L ≤ 2ρ`
-  and `Odd d` (`L ∣ d`); see `## Formalization Notes` in `Papers/arxiv_2106_02517/README.md`
-  and `CompactInformalCounterexample.lean`.
+* `arXiv_main.tex:224-234` (Theorem 1):
+  omits the condition `2 * β ≤ L - ρ` needed by Corollary 1 when `L ≤ 2ρ` and `Odd d` (`L ∣ d`);
+  see `## Formalization Notes` in `README.md` and `CompactInformalCounterexample.lean`.
 -/
 
 public section
@@ -75,11 +72,11 @@ open scoped BigOperators ComplexConjugate
 
 namespace Papers.arxiv_2106_02517
 
-/-! ### 1. End-to-End Algorithms (`\ref{Big Algorithm}`, `\ref{Big Algorithm Compact}`) -/
+/-! ### 1. End-to-End Algorithms (Algorithm 1, Algorithm 2) -/
 
 section Algorithms
 
-/-- Algorithm 1 (`\ref{Big Algorithm}`): signal recovery with trigonometric polynomial masks.
+/-- Algorithm 1: signal recovery with trigonometric polynomial masks.
 Given trigonometric polynomial mask coefficients `c` of even degree parameter `ρ`, bandwidth
 `κ = L - ρ`, target truncation order `s`, Fourier decay parameter `β`, grid size `d`, shift
 count `L ∣ d`, and `d × d` spectrogram measurements `Y`, computes the Wigner-deconvolved
@@ -103,7 +100,7 @@ theorem trigPolyPhaseRetrieval_apply (c : ℤ → ℂ) (ρ κ s β d L : ℕ)
       trigPolyEstimate
         (trigPolyApproxMatrix c ρ κ d L (subsampleMatrix dvd_rfl hL Y)) s κ β x := rfl
 
-/-- Algorithm 2 (`\ref{Big Algorithm Compact}`): signal recovery with compactly supported masks.
+/-- Algorithm 2: signal recovery with compactly supported masks.
 Given a compactly supported mask `m_tilde`, Fourier decay parameter `β`, `d × d` spectrogram
 measurements `Y`, and grid parameters `K ∣ d`, `κ`, `s`, forms the Hermitianized lifted band
 matrix `A = compactApproxMatrix m_tilde Y hd hK hs h2s h2κ h2κK` and synthesizes the
@@ -139,7 +136,7 @@ theorem compactMaskPhaseRetrieval_apply (m_tilde : ℝ → ℂ) {d K κ s : ℕ}
 
 end Algorithms
 
-/-! ### 2. Convergence for Algorithm 1 (`\ref{cor: trigpoly}`, `\ref{thm: compact informal}`) -/
+/-! ### 2. Convergence for Algorithm 1 (Corollary 1, Theorem 1) -/
 
 section TrigPolyConvergence
 
@@ -154,7 +151,7 @@ private lemma rpow_five_halves_eq {d : ℝ} (hd : 0 ≤ d) :
   have hsplit : (5 : ℝ) / 2 = (1 : ℝ) + (3 : ℝ) / 2 := by norm_num
   rw [hsplit, Real.rpow_add_of_nonneg hd zero_le_one (by norm_num), Real.rpow_one]
 
-/-- First error bound of Corollary 1 (`\ref{cor: trigpoly}`): under Assumption 1 with
+/-- First error bound of Corollary 1: under Assumption 1 with
 `s + r < d`, `K = d`, `L = ρ + κ` dividing `d` (`2 ≤ κ ≤ ρ`), `ρ ≤ r - 1`, `2 * β ≤ κ`,
 `hasFourierDecay β f`, and `μ₁ > 0`, the output `f_e` of Algorithm 1 satisfies
 `min_{θ ∈ [0, 2π]} ‖e^{iθ} f - f_e‖_{L²([-π, π])}² ≤`
@@ -175,8 +172,8 @@ theorem cor_trigpoly_part1 {k : ℕ} (hk : 2 ≤ k) {f : ℝ → ℂ} (hf : Cont
             (((s : ℝ)⁻¹) ^ (k - 1) +
               (Real.sqrt ((d * L : ℕ) : ℝ))⁻¹ * frobNorm (subsampleMatrix dvd_rfl hL η)) +
             ((s : ℝ)⁻¹) ^ (2 * k - 2)) := by
-  obtain ⟨C₁, hC₁_pos, C_f, hCf_pos, hsync⟩ :=
-    intervalL2Sq_sub_trigPolyEstimate_le hk hf (Or.inr hf_supp)
+  obtain ⟨C₁, hC₁_pos, hsync_all⟩ := intervalL2Sq_sub_trigPolyEstimate_le
+  obtain ⟨C_f, hCf_pos, hsync⟩ := hsync_all hk hf (Or.inr hf_supp)
   obtain ⟨C₂, hC₂_pos, hnoise⟩ := frobNorm_trigPolyNoiseMatrix_le hk hf hf_supp c hρ
   let C_fm : ℝ := max (C₁ * C₂) C_f
   refine ⟨C_fm, by positivity, ?_⟩
@@ -250,7 +247,7 @@ theorem cor_trigpoly_part1 {k : ℕ} (hk : 2 ≤ k) {f : ℝ → ℂ} (hf : Cont
     _ = C_fm * (((s : ℝ) * (d : ℝ) ^ ((3 : ℝ) / 2) / ((κ : ℝ) ^ 2 * mu1 c ρ κ d)) * E +
           ((s : ℝ)⁻¹) ^ (2 * k - 2)) := by ring
 
-/-- Second error bound of Corollary 1 (`\ref{cor: trigpoly}`): when additionally `s > d / 2`,
+/-- Second error bound of Corollary 1: when additionally `s > d / 2`,
 the output `f_e` of Algorithm 1 satisfies
 `min_{θ ∈ [0, 2π]} ‖e^{iθ} f - f_e‖_{L²([-π, π])}² ≤`
 `C_{f,m} ((1 / (κ² μ₁)) (1 / d)^{k - 7/2} +`
@@ -390,7 +387,7 @@ theorem cor_trigpoly_part2 {k : ℕ} (hk : 2 ≤ k) {f : ℝ → ℂ} (hf : Cont
             frobNorm (subsampleMatrix dvd_rfl hL η) +
           ((d : ℝ)⁻¹) ^ (2 * k - 2)) := by dsimp [C_fm]; ring
 
-/-- Theorem 1 (`\ref{thm: compact informal}`): there exists a trigonometric polynomial mask
+/-- Theorem 1: there exists a trigonometric polynomial mask
 `trigPolyMask c ρ` such that for all `C^k`-smooth (`k ≥ 5`) signals `f` supported in `[-π, π]`,
 there is a constant `C_{f,m} > 0` (independent of `β`, `d`, `L`, `Y`, `η`) such that for all `β ≥ 1`
 with `β`-Fourier decay, every odd `d ≥ 2ρ + 6`, and every divisor `L ∣ d` with
@@ -550,11 +547,11 @@ theorem thm_compact_informal {k : ℕ} (hk : 5 ≤ k) {ρ : ℕ} (hρ : Even ρ)
 
 end TrigPolyConvergence
 
-/-! ### 3. Convergence for Algorithm 2 (`\ref{cor: compact}`, `\ref{thm: ptycmainres}`) -/
+/-! ### 3. Convergence for Algorithm 2 (Corollary 2, Theorem 2) -/
 
 section CompactMaskConvergence
 
-/-- First error bound of Corollary 2 (`\ref{cor: compact}`): under Assumption 2 with
+/-- First error bound of Corollary 2: under Assumption 2 with
 `s + r < d`, `L = d`, `K = δ + κ` dividing `d` (`δ = ⌊b d / π⌋`, `2 ≤ κ ≤ δ`), `s < 2κ - 1`,
 `2 * β ≤ 2 * s - 1`, `hasFourierDecay β f`, and `μ₂ > 0`, the output `f_e` of Algorithm 2
 satisfies
@@ -582,8 +579,8 @@ theorem cor_compact_part1 {k : ℕ} (hk : 2 ≤ k) {f m_tilde : ℝ → ℂ} {a 
             (((s : ℝ)⁻¹) ^ (k - 1) + ((r : ℝ)⁻¹) ^ (k - 1) +
               (Real.sqrt ((K * d : ℕ) : ℝ))⁻¹ * frobNorm (subsampleMatrix hK dvd_rfl η)) +
             ((s : ℝ)⁻¹) ^ (2 * k - 2)) := by
-  obtain ⟨C₁, hC₁_pos, C_f, hCf_pos, hsync⟩ :=
-    intervalL2Sq_sub_trigPolyEstimate_le hk hf (Or.inr hf_supp)
+  obtain ⟨C₁, hC₁_pos, hsync_all⟩ := intervalL2Sq_sub_trigPolyEstimate_le
+  obtain ⟨C_f, hCf_pos, hsync⟩ := hsync_all hk hf (Or.inr hf_supp)
   obtain ⟨C₂, hC₂_pos, hnoise⟩ :=
     frobNorm_compactNoiseMatrix_le hk hf hf_supp hf_a hm hm_supp hb hab
   let C_fm : ℝ := max (C₁ * C₂) C_f
@@ -660,7 +657,7 @@ theorem cor_compact_part1 {k : ℕ} (hk : 2 ≤ k) {f m_tilde : ℝ → ℂ} {a 
           ((s : ℝ)⁻¹) ^ (2 * k - 2)) := by
         dsimp [μσ]; ring
 
-/-- Second error bound of Corollary 2 (`\ref{cor: compact}`): when additionally
+/-- Second error bound of Corollary 2: when additionally
 `s, r ≥ d * b / (2 * π)` (`0 < b`), Algorithm 2 satisfies
 `min_{θ ∈ [0, 2π]} ‖e^{iθ} f - f_e‖_{L²([-π, π])}² ≤`
 `C_{f,m} ((μ₂ σ_min(W) b^{k - 1} d^k)⁻¹ +`
@@ -688,8 +685,8 @@ theorem cor_compact_part2 {k : ℕ} (hk : 2 ≤ k) {f m_tilde : ℝ → ℂ} {a 
               sigmaMinPartialFourier d κ s h2κ (hsκ.le.trans h2κ))) *
               frobNorm (subsampleMatrix hK dvd_rfl η) +
             ((b * (d : ℝ))⁻¹) ^ (2 * k - 2)) := by
-  obtain ⟨C₁, hC₁_pos, C_f, hCf_pos, hsync⟩ :=
-    intervalL2Sq_sub_trigPolyEstimate_le hk hf (Or.inr hf_supp)
+  obtain ⟨C₁, hC₁_pos, hsync_all⟩ := intervalL2Sq_sub_trigPolyEstimate_le
+  obtain ⟨C_f, hCf_pos, hsync⟩ := hsync_all hk hf (Or.inr hf_supp)
   obtain ⟨C₂, hC₂_pos, hnoise⟩ :=
     frobNorm_compactNoiseMatrix_le_sharp hk hf hf_supp hf_a hm hm_supp hb hab
   let C_base : ℝ := max (C₁ * C₂) C_f
@@ -872,7 +869,7 @@ theorem cor_compact_part2 {k : ℕ} (hk : 2 ≤ k) {f m_tilde : ℝ → ℂ} {a 
             frobNorm (subsampleMatrix hK dvd_rfl η) +
           ((b * (d : ℝ))⁻¹) ^ (2 * k - 2)) := by dsimp [C_fm, μσ]; ring
 
-/-- Main convergence theorem for Algorithm 2 (`\ref{thm: ptycmainres}`, Theorem 2):
+/-- Main convergence theorem for Algorithm 2 (Theorem 2):
 for `a ∈ (0, π - 3/4)`, `b = 3/4`, `k ≥ 4`, `f ∈ \tilde{C}^k_{a, β}` (`1 ≤ β`), `m_tilde` smooth
 supported in `(-b, b)` with `μ₂ > 0`, `d` an odd multiple of `3`, `K = d / 3`,
 `δ = ⌊d b / π⌋` with `5 d / 21 < δ < d / 4`, `s = r = ⌈d b / (2π)⌉ < d / 8 - 1` (`Odd s`), and

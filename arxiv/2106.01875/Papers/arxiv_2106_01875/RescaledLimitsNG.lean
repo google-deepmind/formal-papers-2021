@@ -26,7 +26,7 @@ import TauCeti.Probability.Distributions.Pareto.Basic
 This module formalizes the Pareto-normalized asymptotic prefactor and the rescaled first-moment
 limits for $W^{\mathrm{NG}}(\varepsilon)$, $\overline{W}^{\mathrm{NG}}(\varepsilon)$, and total
 $k$-cliques $N(\mathcal{K}_k)$ in the non-geometric regime $k > 2 / (3 - \tau)$ (Section 4.1)
-under standard Lean axioms for `arXiv:2106.01875v2` (*Cliques in geometric inhomogeneous random
+under standard Lean axioms for `arXiv:2106.01875v3` (*Cliques in geometric inhomogeneous random
 graphs*, R. Michielan, C. Stegehuis).
 
 ## Main declarations
@@ -39,14 +39,14 @@ graphs*, R. Michielan, C. Stegehuis).
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2106.01875v2`):
+`main.tex` (`arXiv:2106.01875v3`):
 - ``(i), Section 4.1 (``–``):
   `girgNGPrefactor`, `integral_girgWNGCliqueCount_div_tendsto`,
   `integral_girgWNGComplCliqueCount_div_tendsto`, `integral_girgCliqueCount_ng_div_tendsto`.
 
 ## Formalization Notes
 
-In `arXiv:2106.01875v2`, Eq. `\eqref{eq:intmeanWNG}` (line 709) writes the weight density as
+In `arXiv:2106.01875v3`, Eq. `\eqref{eq:intmeanWNG}` (line 709) writes the weight density as
 $w_1^{-\tau} \cdots w_k^{-\tau}$ without the Pareto normalization factor
 $((\tau - 1) w_0^{\tau - 1})^k$, carrying this omission into ``(i)
 (line 246). The true asymptotic limit is `girgNGPrefactor w₀ τ k * girgJNG d τ γ k`, which

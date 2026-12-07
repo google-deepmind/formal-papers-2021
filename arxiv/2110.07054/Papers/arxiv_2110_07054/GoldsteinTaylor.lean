@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: M. Bruna, M. Burger, A. Esposito, S. M.
    Schulz, "Phase Separation in Systems of Interacting Active Brownian Particles",
-   arXiv:2110.07054 (v1), https://arxiv.org/abs/2110.07054. Original paper copyright (c) 2021
+   arXiv:2110.07054 (v4), https://arxiv.org/abs/2110.07054. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -24,7 +24,7 @@ omitted `1 / ε` and sign factors in Appendix A.2), even-symmetry vanishing vs. 
 positivity of the 1D contact integral, its non-dimensionalization to `\label{model21d_c}`, its
 macroscopic mass conservation law, its Gateaux linearization around `(φ / 2, φ / 2)`, and the
 formal `L²` adjoint and symmetric/antisymmetric decomposition of the linearized generator for
-*Phase Separation in Systems of Interacting Active Brownian Particles* (`arXiv:2110.07054v1`),
+*Phase Separation in Systems of Interacting Active Brownian Particles* (`arXiv:2110.07054v4`),
 verified under standard Lean axioms.
 
 ## Main declarations
@@ -49,7 +49,7 @@ verified under standard Lean axioms.
 
 ## Source correspondence
 
-* `p1_arxivF.tex` (`arXiv:2110.07054v1`):
+* `p1_arxivF.tex` (`arXiv:2110.07054v4`):
   `\label{GT_model}` and Footnote 1 (lines 295–304), `\label{rem:antisymmetric}` (lines 576–582),
   `\label{sec:GTmodel}` (lines 986–1024),
   `\label{sec:1dinstability}` (lines 1028–1039, 1076–1083), `\label{1dmod2_S}`.

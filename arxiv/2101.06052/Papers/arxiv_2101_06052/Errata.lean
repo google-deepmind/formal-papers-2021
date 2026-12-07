@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Martina Mammarella, Victor Mirasierra,
    Matthias Lorenzen, Teodoro Alamo, Fabrizio Dabbene, "Chance constrained sets approximation: A
-   probabilistic scaling approach -- EXTENDED VERSION", arXiv:2101.06052 (v1),
+   probabilistic scaling approach -- EXTENDED VERSION", arXiv:2101.06052 (v2),
    https://arxiv.org/abs/2101.06052. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -58,7 +58,7 @@ specifications, proved under standard Lean axioms.
 
 ## Source correspondence
 
-Anchored to `Prob_scaling_Automatica.tex` (`arXiv:2101.06052v1`):
+Anchored to `Prob_scaling_Automatica.tex` (`arXiv:2101.06052v2`):
 - Section 2 (`203`) and Section 4 (`659-689`, ``, ``;
   `740-745`, ``): `counterexample_open_domain_scaling`.
 - Section 2 (`203`), Section 4 (`674-689`, ``), and Section 6 (`858-862`,
@@ -74,7 +74,7 @@ Anchored to `Prob_scaling_Automatica.tex` (`arXiv:2101.06052v1`):
 ## Formalization Notes
 
 Documents compiling genuine-carrier counterexamples for six tacit or ambiguous hypotheses in
-`arXiv:2101.06052v1` (`Prob_scaling_Automatica.tex`):
+`arXiv:2101.06052v2` (`Prob_scaling_Automatica.tex`):
 1. `IsClosed Θ` in Definition 3 (``, `659-667`), Theorem 1
    (``, `674-689`), and Corollary 1 (``, `740-745`),
    since Section 2 (`203`) only specifies $\Theta \subseteq \mathbb{R}^{n_\theta}$: see

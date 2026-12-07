@@ -18,7 +18,7 @@ public import Papers.arxiv_2108_06794.TypeThreeBasis
 This module constructs the nilpotent subalgebra `U` and the disjoint two-sided ideals `[U, U]`
 and `V` of a finite-dimensional cyclic left Leibniz algebra `L` of type (III), and proves that
 `V` and `[U, U]` belong to the lower and upper central series of `L` (`arXiv:2108.06794`,
-Introduction lines 108–126 and Section 4 lines 702–707):
+Introduction lines 108–126 and Section 5 lines 702–707):
 1. `typeIIIUSubalgebra`: the nilpotent cyclic subalgebra `U = span {d_0, …, d_{t-1}}` of type (I).
 2. `typeIIIDerivedUIdeal` and `typeIIIVIdeal`: the two-sided ideals
    `[U, U] = span {d_1, …, d_{t-1}}` and `V = span {d_t, …, d_{n-1}}`, with
@@ -39,7 +39,7 @@ Introduction lines 108–126 and Section 4 lines 702–707):
 
 ## Source correspondence
 
-- `main.tex`, Introduction (lines 108–126) and Section 4
+- `main.tex`, Introduction (lines 108–126) and Section 5
   (lines 702–707): `typeIIIUSubalgebra`, `typeIIIDerivedUIdeal`, `typeIIIVIdeal`,
   `typeIIIVIdeal_disjoint_derivedU`, `typeIIIVIdeal_eq_lowerCentralSeries`,
   `typeIIIDerivedUIdeal_eq_upperCentralSeries`.
@@ -49,7 +49,7 @@ Introduction lines 108–126 and Section 4 lines 702–707):
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2108_06794
 
@@ -114,7 +114,7 @@ noncomputable def typeIIIUSubalgebra (h : IsCyclicLeibnizBasis b α) (t : Fin n)
 
 /-- The two-sided ideal `[U, U] = span {d_1, …, d_{t-1}}` of `L` in type (III)
 (Introduction, line 108). -/
-noncomputable def typeIIIDerivedUIdeal (h : IsCyclicLeibnizBasis b α) (t : Fin n)
+@[expose] noncomputable def typeIIIDerivedUIdeal (h : IsCyclicLeibnizBasis b α) (t : Fin n)
     (ht : 2 ≤ (t : ℕ)) (h_zero : ∀ j : Fin n, (j : ℕ) < t → α j = 0) (ht_ne : α t ≠ 0) :
     LeftLeibnizIdeal F L where
   toSubmodule := Submodule.span F {x : L | ∃ i : Fin n, 1 ≤ (i : ℕ) ∧ (i : ℕ) < (t : ℕ) ∧
@@ -169,7 +169,7 @@ noncomputable def typeIIIDerivedUIdeal (h : IsCyclicLeibnizBasis b α) (t : Fin 
 
 /-- The two-sided ideal `V = span {d_t, …, d_{n-1}}` of `L` in type (III)
 (Introduction, line 126). -/
-noncomputable def typeIIIVIdeal (h : IsCyclicLeibnizBasis b α) (t : Fin n)
+@[expose] noncomputable def typeIIIVIdeal (h : IsCyclicLeibnizBasis b α) (t : Fin n)
     (ht : 2 ≤ (t : ℕ)) (h_zero : ∀ j : Fin n, (j : ℕ) < t → α j = 0) :
     LeftLeibnizIdeal F L where
   toSubmodule := Submodule.span F {x : L | ∃ j : Fin n, (t : ℕ) ≤ (j : ℕ) ∧
@@ -224,7 +224,7 @@ noncomputable def typeIIIVIdeal (h : IsCyclicLeibnizBasis b α) (t : Fin n)
     | add _ _ _ _ ha hb => rw [LeftLeibnizRing.lie_add]; exact Submodule.add_mem _ ha hb
     | smul r _ _ ha => rw [LeftLeibnizAlgebra.lie_smul]; exact Submodule.smul_mem _ _ ha
 
-/-- `V` and `[U, U]` have trivial intersection: `V ⊓ [U, U] = ⊥` (Section 4, line 706). -/
+/-- `V` and `[U, U]` have trivial intersection: `V ⊓ [U, U] = ⊥` (Section 5, line 706). -/
 theorem typeIIIVIdeal_disjoint_derivedU (h : IsCyclicLeibnizBasis b α) (t : Fin n)
     (ht : 2 ≤ (t : ℕ)) (h_zero : ∀ j : Fin n, (j : ℕ) < t → α j = 0) (ht_ne : α t ≠ 0) :
     Disjoint (typeIIIVIdeal h t ht h_zero) (typeIIIDerivedUIdeal h t ht h_zero ht_ne) := by
@@ -476,7 +476,7 @@ private lemma typeIII_lowerCentralSeries_eq_span (h : IsCyclicLeibnizBasis b α)
         rwa [hi_eq] at hres
 
 /-- In type (III), `V` equals the `((t : ℕ) + 1)`-th term of the lower central series
-(Section 4, line 704). -/
+(Section 5, line 704). -/
 theorem typeIIIVIdeal_eq_lowerCentralSeries (h : IsCyclicLeibnizBasis b α) (t : Fin n)
     (ht : 2 ≤ (t : ℕ)) (h_zero : ∀ j : Fin n, (j : ℕ) < t → α j = 0) (ht_ne : α t ≠ 0) :
     (typeIIIVIdeal h t ht h_zero).toSubmodule =
@@ -681,7 +681,7 @@ private lemma typeIII_upperCentralSeries_eq_span (h : IsCyclicLeibnizBasis b α)
         exact zero_mem _
 
 /-- In type (III), `[U, U]` equals the `((t : ℕ) - 1)`-th term of the upper central series
-(Section 4, line 706). -/
+(Section 5, line 706). -/
 theorem typeIIIDerivedUIdeal_eq_upperCentralSeries (h : IsCyclicLeibnizBasis b α) (t : Fin n)
     (ht : 2 ≤ (t : ℕ)) (h_zero : ∀ j : Fin n, (j : ℕ) < t → α j = 0) (ht_ne : α t ≠ 0) :
     (typeIIIDerivedUIdeal h t ht h_zero ht_ne).toSubmodule =

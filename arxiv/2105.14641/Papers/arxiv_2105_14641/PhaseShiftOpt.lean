@@ -24,7 +24,7 @@ import Mathlib.Topology.Order.Compact
 /-!
 # Closed-Form Coordinate-Wise RIS Phase-Shift Optimization
 
-This module formalizes Section III.B (`\label{eq:NumSimplified}`–`\label{eq:phi_l_Opt}`, lines
+This module formalizes Section III.B (Eqs. (9)–(20), lines
 379–518 of `Draft_Vaibhav_v5.tex`) of Kumar, Flanagan, Ng, and Tran
 (`arXiv:2105.14641v1`), deriving the exact closed-form single-element RIS phase-shift update for
 fixed beamforming vector `\mathbf{w}` and remaining phase shifts `\theta_m` (`m \ne l`).
@@ -36,23 +36,22 @@ fixed beamforming vector `\mathbf{w}` and remaining phase shifts `\theta_m` (`m 
   `\mathbf{b}_b(\mathbf{w})`, `c_b(\mathbf{w})`.
 - `one_add_bob_norm_sq_eq_quadForm`, `one_add_eve_norm_sq_eq_quadForm`, `sinrRatio_eq_quadForm`:
   Hermitian quadratic expansion of `1 + \lvert\mathbf{z}_b(\boldsymbol{\theta})\mathbf{w}\rvert^2`
-  and `1 + \lvert\mathbf{z}_e(\boldsymbol{\theta})\mathbf{w}\rvert^2` (`\label{eq:NumSimplified}`–
-  `\label{eq:OptProbGivenW}`).
+  and `1 + \lvert\mathbf{z}_e(\boldsymbol{\theta})\mathbf{w}\rvert^2` (Eqs. (9)–(13)).
 - `coordComplexCoeffBob`, `coordRealConstBob`, `coordComplexCoeffEve`, `coordRealConstEve`:
   single-coordinate parameters `\alpha_{bl}, \beta_{bl}, \alpha_{el}, \beta_{el}`.
 - `sinrRatio_update_eq`, `one_le_coordRealConstBob_sub_norm`,
   `one_le_coordRealConstEve_sub_norm`: single-element reduction and strict positive margin bounds
   `\beta_{bl} - \lvert\alpha_{bl}\rvert \ge 1`, `\beta_{el} - \lvert\alpha_{el}\rvert \ge 1`.
 - `phaseTrigRatio`, `hasDerivAt_phaseTrigRatio`, `abs_cross_sin_le_amplitude`: trigonometric
-  objective `g(\phi)`, derivative (`\label{eq:GDiff-I}`–
-  `\label{eq:GDiff-II}`), and proof that the critical-point discriminant condition
+  objective `g(\phi)`, derivative (Eqs. (16)–(17)), and proof that the critical-point
+  discriminant condition
   `\lvert r_{bl} r_{el} \sin(\phi_{bl} - \phi_{el})\rvert \le r_l` always holds.
 - `critPhaseAngleOne`, `critPhaseAngleTwo`, `optimalPhaseAngle`, `optimalPhaseShift`,
   `optimalPhaseShift_norm_eq_one`, `sinrRatio_update_le_optimalPhaseShift`,
   `achievableSecrecyRate_update_le_optimalPhaseShift`,
   `deriv_sinrRatio_update_exp_eq_zero_of_coord_max`: closed-form candidate angles
   `\phi_{l_1}, \phi_{l_2}`, optimal phase shift `\theta_{l,\mathrm{opt}}`
-  (`\label{eq:Theta_l_Opt}`–`\label{eq:phi_l_Opt}`), global coordinate-wise optimality on the
+  (Eqs. (19)–(20)), global coordinate-wise optimality on the
   unit circle, and first-order coordinate-wise stationarity.
 - `literalArctanQuadraturePhase`, `literalCritPhaseAngleOne`, `literalCritPhaseAngleTwo`,
   `literalOptimalTrigAngle`, `literalOptimalPhaseShift`,
@@ -63,17 +62,17 @@ fixed beamforming vector `\mathbf{w}` and remaining phase shifts `\theta_m` (`m 
 ## Source correspondence
 
 `Draft_Vaibhav_v5.tex`:
-- Section III.B, `\label{eq:NumSimplified}`–`\label{eq:phi_l_Opt}` (lines 379–518).
+- Section III.B, Eqs. (9)–(20) (lines 379–518).
 
 ## Formalization Notes
 
-- Section III.B, line 490 (`\label{eq:phi_l}`–`\label{eq:phi_l_Opt}`): defining
+- Section III.B, line 490 (Eqs. (18)–(20)): defining
   `\varphi_l = \arctan[(-r_{bl}\beta_{el}\sin\phi_{bl} + r_{el}\beta_{bl}\sin\phi_{el}) /
   (r_{bl}\beta_{el}\cos\phi_{bl} - r_{el}\beta_{bl}\cos\phi_{el})]` via the principal branch
   `\arctan : \mathbb{R} \to (-\pi/2, \pi/2)` shifts `\varphi_l` by `\pi` whenever the denominator
   `X = r_{bl}\beta_{el}\cos\phi_{bl} - r_{el}\beta_{bl}\cos\phi_{el} < 0`. In that
   negative-cosine regime, the harmonic identity on line 485 flips sign and the candidate angles
-  in `\eqref{eq:phi_l}`–`\eqref{eq:phi_l_Opt}` can miss the global maximizer. Defining
+  in Eqs. (18)–(20) can miss the global maximizer. Defining
   `quadraturePhase` via the four-quadrant argument `Complex.arg (quadratureVec ...)`
   (`\mathrm{atan2}(Y, X)`) ensures `hasDerivAt_phaseTrigRatio` and
   `sinrRatio_update_le_optimalPhaseShift` hold universally. A concrete counterexample to the
@@ -87,7 +86,7 @@ open scoped ComplexOrder Matrix
 
 namespace Papers.arxiv_2105_14641
 
-/-! ### Quadratic-Form Expansion in `\theta` (`eq:NumSimplified`–`eq:OptProbGivenW`) -/
+/-! ### Quadratic-Form Expansion in `\theta` (Eqs. (9)–(13)) -/
 
 section QuadraticForm
 
@@ -325,7 +324,7 @@ theorem sinrRatio_eq_quadForm (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
 
 end QuadraticForm
 
-/-! ### Single-Element Isolation (`eq:OptProbGivenW-I`) -/
+/-! ### Single-Element Isolation (Eq. (14)) -/
 
 section CoordinateIsolation
 
@@ -527,8 +526,7 @@ theorem one_le_coordRealConstEve_sub_norm (H_ai : Matrix (Fin N_ris) (Fin N) ℂ
 
 end CoordinateIsolation
 
-/-! ### Trigonometric Objective, Derivative & Critical-Point Optimality
-(`eq:OptProbGivenW-II`–`eq:phi_l_Opt`) -/
+/-! ### Trigonometric Objective, Derivative & Critical-Point Optimality (Eqs. (15)–(20)) -/
 
 section TrigonometricOpt
 
@@ -597,7 +595,7 @@ theorem quadratureVec_def (r_b β_b φ_b r_e β_e φ_e : ℝ) :
 
 /-- Quadrature amplitude
 `r_l = \sqrt{r_b^2\beta_e^2 + r_e^2\beta_b^2 - 2 r_b r_e \beta_b \beta_e \cos(\phi_e - \phi_b)}`
-(Section III.B, following `\label{eq:GDiff-I}`). -/
+(Section III.B, following Eq. (16)). -/
 noncomputable def quadratureAmplitude (r_b β_b φ_b r_e β_e φ_e : ℝ) : ℝ :=
   Real.sqrt (r_b ^ 2 * β_e ^ 2 + r_e ^ 2 * β_b ^ 2 -
     2 * r_b * r_e * β_b * β_e * Real.cos (φ_e - φ_b))
@@ -609,7 +607,7 @@ theorem quadratureAmplitude_def (r_b β_b φ_b r_e β_e φ_e : ℝ) :
   unfold quadratureAmplitude; rfl
 
 /-- Quadrature phase angle `\varphi_l = \arg(q)` of the quadrature vector (Section III.B,
-following `\label{eq:GDiff-I}`). -/
+following Eq. (16)). -/
 noncomputable def quadraturePhase (r_b β_b φ_b r_e β_e φ_e : ℝ) : ℝ :=
   Complex.arg (quadratureVec r_b β_b φ_b r_e β_e φ_e)
 
@@ -663,7 +661,7 @@ private theorem denom_pos_of_abs_lt {r_e β_e φ_e : ℝ} (hre : |r_e| < β_e) (
   linarith [(abs_le.mp habs).1]
 
 /-- Exact derivative `g'(\phi)` in quadrature form
-(`\label{eq:GDiff-I}` & `\label{eq:GDiff-II}`). -/
+(Eqs. (16) & (17)). -/
 theorem hasDerivAt_phaseTrigRatio {r_b β_b φ_b r_e β_e φ_e : ℝ}
     (hre : |r_e| < β_e) (φ : ℝ) :
     HasDerivAt (phaseTrigRatio r_b β_b φ_b r_e β_e φ_e)
@@ -992,7 +990,7 @@ theorem update_optimalPhaseShift_mem_feasiblePhaseShifts
 
 /-- Global coordinate-wise optimality of `\theta_{l,\mathrm{opt}}` for the secrecy SINR ratio
 `f(\mathbf{w}, \boldsymbol{\theta})` over all unit-modulus `\theta_l`
-(`\label{eq:OptProbGivenW-I}`–`\label{eq:Theta_l_Opt}`). -/
+(Eqs. (14)–(19)). -/
 theorem sinrRatio_update_le_optimalPhaseShift (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
     (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
     (w : EuclideanSpace ℂ (Fin N)) (θ : Fin N_ris → ℂ) (l : Fin N_ris)
@@ -1385,9 +1383,8 @@ showing that defining `\varphi_l` via principal `\arctan` (line 490 of `Draft_Va
 fails in the negative-cosine regime `r_b\beta_e\cos\phi_b - r_e\beta_b\cos\phi_e < 0`:
 1. the quadrature cosine denominator is strictly negative (`-6 < 0`);
 2. the harmonic identity on line 485 fails at `\phi = 0`;
-3. the candidate phase shift `literalOptimalPhaseShift` built from `\eqref{eq:phi_l}`–
-   `\eqref{eq:phi_l_Opt}` achieves a strictly smaller secrecy SINR ratio than
-   `optimalPhaseShift`. -/
+3. the candidate phase shift `literalOptimalPhaseShift` built from Eqs. (18)–(20)
+   achieves a strictly smaller secrecy SINR ratio than `optimalPhaseShift`. -/
 theorem exists_literalArctan_harmonic_and_opt_counterexample :
     ∃ (H_ai : Matrix (Fin 1) (Fin 2) ℂ) (h_ib_hat h_ie_hat : Fin 1 → ℂ)
       (h_ab_hat h_ae_hat : Fin 2 → ℂ) (w : EuclideanSpace ℂ (Fin 2)) (θ : Fin 1 → ℂ)

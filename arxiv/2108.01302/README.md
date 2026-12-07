@@ -1,5 +1,7 @@
 # Bohr Neighborhoods in Generalized Difference Sets (`arXiv:2108.01302v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization of John T. Griesmer, *Bohr neighborhoods in generalized difference sets* (`arXiv:2108.01302v1`, `BohrNhoodsGeneralDiffs.tex`), proved completely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero custom axioms.
 
 ## Source & Attribution

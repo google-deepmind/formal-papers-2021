@@ -1,5 +1,7 @@
 # Multilevel Stein Variational Gradient Descent with Applications to Bayesian Inverse Problems
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Terrence Alsup, Luca Venturi, and Benjamin Peherstorfer,
 *"Multilevel Stein variational gradient descent with applications to Bayesian inverse problems"*
 (`arXiv:2104.01945v1`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`,
@@ -115,18 +117,41 @@ resolved in the Lean 4 statements.
   the prior $\mu_0 = \pi_0$, `Papers.arxiv_2104_01945.exists_prior_init_klDiv_bound` discharges
   `hk₀` automatically from the $L^2(\pi_0)$ forward-model convergence hypothesis.
 
-### 5. All-Schedule Envelope Quantification in Theorem 1 (`Section 4`, Theorem 1)
+### 5. Lemma 1 Constants and Trajectory-Specific Envelope in Theorem 1 (`Section 4`, Theorem 1)
 
-- **Note**: In `Papers.arxiv_2104_01945.bayesInverse_mlsvgd_cost_complexity`,
-  `Papers.arxiv_2104_01945.bayesInverse_mlsvgd_cost_complexity_anchored`, and
-  `Papers.arxiv_2104_01945.bayesInverse_mlsvgd_cost_complexity_prior_init`, the constants
-  $b_1, b_2 > 0$ are existentially produced in the conclusion rather than fixed in advance.
-  Accordingly, the SVGD density envelope hypothesis `h_env` is quantified over all nonnegative
-  time schedules `T : ℕ → ℝ` (`∀ T : ℕ → ℝ, (∀ l, 0 ≤ T l) → IsSVGDEnvelopeBounded flow μ₀ T π₀ b₃`)
-  so that it can be instantiated at the $(b_1, b_2)$-dependent schedule constructed in the proof.
-  By contrast, `bayesInverse_mlsvgd_cost_complexity_of_b1_le_one` and
-  `bayesInverse_mlsvgd_cost_complexity_anchored_of_b1_le_one` take $b_1, b_2$ as explicit
-  parameters and require `h_env` only at that specific schedule.
+- **Source location**: `mlsvgd-preprint.tex`, lines 577–633
+  (Assumption 6 and Theorem 1).
+- **Note**: Theorem 1 refers to the uniform constants $b_1, b_2 > 0$ produced in Lemma 1
+  (`Papers.arxiv_2104_01945.exists_bayesPosterior_uniform_bounds`), which depend only on the prior
+  $\pi_0$, observation covariance $\Gamma$, data $y$, and forward-model hierarchy $G_\ell \to G$,
+  and assumes the density envelope $\mu^{(\ell)}_{T_\ell}(\theta) \le b_3 \pi_0(\theta)$ along
+  the MLSVGD integration-time schedule $(T_\ell)_{\ell \ge 1}$.
+- **Resolution**: `Papers.arxiv_2104_01945.exists_bayesPosterior_uniform_bounds` establishes the
+  existence of uniform Lemma 1 bounds $b_1, b_2 > 0$, and all five Theorem 1 theorems
+  (`bayesInverse_mlsvgd_cost_complexity`, `bayesInverse_mlsvgd_cost_complexity_anchored`,
+  `bayesInverse_mlsvgd_cost_complexity_prior_init`,
+  `bayesInverse_mlsvgd_cost_complexity_of_b1_le_one`, and
+  `bayesInverse_mlsvgd_cost_complexity_anchored_of_b1_le_one`) take $b_1, b_2$ satisfying those
+  Lemma 1 bounds and require `IsSVGDEnvelopeBounded` **only along the specific MLSVGD time
+  schedule** used in the proof (using the explicit prior-initialization bound
+  `bayesPriorInitKLBound` in `bayesInverse_mlsvgd_cost_complexity_prior_init`).
+
+### 6. Step Budget for Totality in Algorithm 1 (`Section 4.1`, Algorithm 1)
+
+- **Source location**: `mlsvgd-preprint.tex`, lines 642–678
+  (Algorithm 1 and Eq. (43)).
+- **Note**: Algorithm 1 is a heuristic discrete algorithm using an unbounded post-check
+  `Repeat ... Until` loop that executes at least one forward Euler SVGD step per level, computes
+  the gradient-norm estimator $\hat{\mathbf{g}}^{(\ell)}_t$ from the update terms at the
+  pre-update particles (Eq. (43)), advances $t \leftarrow t + \delta$, and terminates once
+  $\hat{\mathbf{g}}^{(\ell)}_t \le \varepsilon$. Because Lean 4 requires total functions,
+  `discreteMLSVGDLevelRun` takes an explicit step budget `maxSteps : ℕ`.
+- **Resolution**: For every `1 ≤ maxSteps`, `discreteMLSVGDLevelRun` executes the post-check
+  `Repeat ... Until` loop taking at least one Euler step per level (`1 ≤ res.2` in
+  `discreteMLSVGDLevelRun_stopping_spec` and `L ≤ totalSteps` in `discreteMLSVGD_le_totalSteps`),
+  and `discreteMLSVGDLevelRun_stabilizes` proves that once `maxSteps` exceeds a hitting time `k`
+  with $\hat{\mathbf{g}}^{(\ell)}_k \le \varepsilon$, the returned ensemble and step count are
+  independent of `maxSteps` and coincide with the unbounded loop.
 
 ## Source & Attribution
 
@@ -168,19 +193,22 @@ models from `arXiv:2104.01945v1`:
      `bayesPosterior`, `bayesPosteriorProb`) with positive-definite noise covariance $\Gamma$,
      $L^2(\pi_0)$ forward-model convergence (`IsModelErrorConvergent`), and SVGD density envelope
      boundedness (`IsSVGDEnvelopeBounded`).
-   - Linear $L^2(\pi_0)$ posterior KL stability (`klDiv_bayesPosterior_le_linear`,
+   - Uniform Lemma 1 bounds (`exists_bayesPosterior_uniform_bounds`), linear $L^2(\pi_0)$
+     posterior KL stability (`klDiv_bayesPosterior_le_linear`,
      `klDiv_bayesPosterior_le_linear_eventually`), geometric bias decay
      (`bayesInverse_bias_and_mlbias_convergent`, `bayesInverse_bias_and_mlbias_convergent_of_zero`),
-     uniform prior-initialization KL bound (`exists_prior_init_klDiv_bound`), three-measure
-     posterior remainder decay (`klRemainder_bayesPosterior_le`), and continuous MLSVGD cost
-     complexity for Bayesian inverse problems (`bayesInverse_mlsvgd_cost_complexity`,
-     `bayesInverse_mlsvgd_cost_complexity_anchored`, `bayesInverse_mlsvgd_cost_complexity_prior_init`,
-     and `b₁ ≤ 1` specializations).
+     uniform prior-initialization KL bound (`exists_prior_init_klDiv_bound`,
+     `bayesPriorInitKLBound`), three-measure posterior remainder decay
+     (`klRemainder_bayesPosterior_le`), and continuous MLSVGD cost complexity for Bayesian inverse
+     problems (`bayesInverse_mlsvgd_cost_complexity`, `bayesInverse_mlsvgd_cost_complexity_anchored`,
+     `bayesInverse_mlsvgd_cost_complexity_prior_init`, and `b₁ ≤ 1` specializations).
 4. **Discrete Adaptive-Stopping MLSVGD Algorithm (Section 4.1, Algorithm 1)**:
-   - Empirical gradient-norm estimator `svgdGradientNormEstimate`, single-level adaptive loop
-     `discreteMLSVGDLevelRun` with exact first-hit stopping specification
-     (`discreteMLSVGDLevelRun_stopping_spec`), and full multi-level algorithm `discreteMLSVGD`
-     with cumulative step decomposition (`discreteMLSVGD_totalSteps`).
+   - Empirical gradient-norm estimator `svgdGradientNormEstimate`, single-level post-check
+     `Repeat ... Until` loop `discreteMLSVGDLevelRun` with exact stopping specification
+     (`discreteMLSVGDLevelRun_stopping_spec`) and step-budget stabilization
+     (`discreteMLSVGDLevelRun_stabilizes`), and full multi-level algorithm `discreteMLSVGD` with
+     cumulative step decomposition (`discreteMLSVGD_totalSteps`) and bounds
+     (`discreteMLSVGD_le_totalSteps`, `discreteMLSVGD_totalSteps_le`).
 5. **PDE Forward Models and Discretizations (Section 5, Appendix E)**:
    - 2D nonlinear reaction–diffusion PDE (`IsReactionDiffusionSolution`) with maximum-principle
      uniqueness, 5-point finite-difference discretization (`IsDiscreteReactionDiffusionSolution`)
@@ -196,11 +224,10 @@ models from `arXiv:2104.01945v1`:
 
 | Module | Source Coverage | Key Declarations |
 |:--- |:--- |:--- |
-| `Papers.arxiv_2104_01945` | Root export | Re-exports all paper modules below |
 | `Papers.arxiv_2104_01945.Preliminaries` | Sec. 2.1–2.2, Sec. 3.1, App. A | `dHell`, `l2Norm`, `svgdVelocityField`, `IsSVGDParticleODE`, `svgdEulerStep`, `IsWeakMeanFieldSVGD`, `isWeakMeanFieldSVGD_empirical_of_ODE`, `singleLevelCost`, `mlsvgdMeasure`, `mlsvgdCost` |
 | `Papers.arxiv_2104_01945.CostComplexity` | Sec. 3.2–3.3, App. C | `IsCostBounded`, `IsBiasConvergent`, `IsSVGDContracting`, `IsMLBiasConvergent`, `klRemainder`, `klDiv_triangle_with_remainder`, `highFidelityLevel`, `singleLevelSVGD_cost_complexity`, `mlsvgd_cost_complexity`, `mlsvgd_cost_complexity_convergent_remainder` |
-| `Papers.arxiv_2104_01945.BayesianInverse` | Sec. 4, App. B | `bayesPosterior`, `IsModelErrorConvergent`, `IsSVGDEnvelopeBounded`, `klDiv_bayesPosterior_le_linear`, `bayesInverse_bias_and_mlbias_convergent`, `klRemainder_bayesPosterior_le`, `bayesInverse_mlsvgd_cost_complexity`, `bayesInverse_mlsvgd_cost_complexity_anchored`, `bayesInverse_mlsvgd_cost_complexity_prior_init` |
-| `Papers.arxiv_2104_01945.DiscreteAlgorithm` | Sec. 4.1 (Alg. 1) | `svgdGradientNormEstimate`, `discreteMLSVGDLevelRun`, `discreteMLSVGDLevelRun_stopping_spec`, `discreteMLSVGD`, `discreteMLSVGD_totalSteps` |
+| `Papers.arxiv_2104_01945.BayesianInverse` | Sec. 4, App. B | `bayesPosterior`, `IsModelErrorConvergent`, `IsSVGDEnvelopeBounded`, `exists_bayesPosterior_uniform_bounds`, `klDiv_bayesPosterior_le_linear`, `bayesInverse_bias_and_mlbias_convergent`, `klRemainder_bayesPosterior_le`, `bayesInverse_mlsvgd_cost_complexity`, `bayesInverse_mlsvgd_cost_complexity_anchored`, `bayesInverse_mlsvgd_cost_complexity_prior_init` |
+| `Papers.arxiv_2104_01945.DiscreteAlgorithm` | Sec. 4.1 (Alg. 1) | `svgdGradientNormEstimate`, `discreteMLSVGDLevelRun`, `discreteMLSVGDLevelRun_stopping_spec`, `discreteMLSVGDLevelRun_stabilizes`, `discreteMLSVGD`, `discreteMLSVGD_totalSteps`, `discreteMLSVGD_le_totalSteps` |
 | `Papers.arxiv_2104_01945.PDEModels` | Sec. 5.1–5.2, App. E.3 | `IsReactionDiffusionSolution`, `unique_isReactionDiffusionSolution`, `IsDiscreteReactionDiffusionSolution`, `unique_isDiscreteReactionDiffusionSolution`, `diffusionObservationMap`, `gaussianKernel`, `hasGradientAt_gaussianKernel`, `IsEulerBernoulliSolution`, `unique_isEulerBernoulliSolution`, `smoothedBeamStiffness`, `beamObservationMap` |
 
 ## Reusable Library Extensions

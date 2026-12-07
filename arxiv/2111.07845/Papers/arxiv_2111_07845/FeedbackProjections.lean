@@ -19,7 +19,7 @@ import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 
 Formalizes shortest-path confinement to `H` for midpoints `ρ_H`, the spine projection `z_u`
 (`compProj`), and the cardinality bounds `|P| ≤ c(G) + |M| - 1` and `|M| ≤ 2c(G) - 2` from
-Sections 3.1 and 3.3 of Bousquet, Deschamps, Parreau, and Pelayo (`arXiv:2111.07845v1`,
+Sections 3.1 and 3.3 of Bousquet, Deschamps, Parreau, and Pelayo (`arXiv:2111.07845v2`,
 `main.tex`), under standard Lean axioms.
 
 ## Main declarations

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Risheng Liu, Pan Mu, Xiaoming Yuan,
    Shangzhi Zeng, Jin Zhang, "A General Descent Aggregation Framework for Gradient-based
-   Bi-level Optimization", arXiv:2102.07976 (v1), https://arxiv.org/abs/2102.07976. Original
+   Bi-level Optimization", arXiv:2102.07976 (v3), https://arxiv.org/abs/2102.07976. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -47,7 +47,7 @@ on an open neighborhood when `X` has nonempty boundary
 
 ## Source correspondence
 
-- `bda_final.tex` (`arXiv:2102.07976v1`), Section 6
+- `bda_final.tex` (`arXiv:2102.07976v3`), Section 6
   (``, lines 1003–1173):
   - Lemma 5 (``, lines 1011–1035): contractive nonnegative sequence lemma.
   - Proposition 1 (``, lines 1045–1147): uniform convergence of approximate

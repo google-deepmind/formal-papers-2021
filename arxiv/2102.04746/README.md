@@ -1,13 +1,15 @@
-# Modeling the Process of Speciation Using a Multi-Scale Framework Including Error Estimates (`arXiv:2102.04746v1`)
+# Modeling the Process of Speciation Using a Multi-Scale Framework Including Error Estimates (`arXiv:2102.04746v2`)
 
-Lean 4 formalization of the analytical models, time-discrete well-posedness theory, hyperrectangle Poincaré–Friedrichs inequalities, equilibrated-flux a posteriori error bounds, species-component modeling error estimators, speciation detection criterion, and benchmark examples of `arXiv:2102.04746v1`.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of the analytical models, time-discrete well-posedness theory, hyperrectangle Poincaré–Friedrichs inequalities, equilibrated-flux a posteriori error bounds, species-component modeling error estimators, speciation detection criterion, and benchmark examples of `arXiv:2102.04746v2`.
 
 ## Source & Attribution
 
 - **Title**: *Modeling the process of speciation using a multi-scale framework including error estimates* (TeX manuscript title: *Modeling the process of speciation using a multi-scale framework including a posteriori error estimates*)
 - **Author(s)**: Mats K. Brun, Elyes Ahmed, Jan Martin Nordbotten, Nils Christian Stenseth
 - **Copyright**: Copyright © 2021 Mats K. Brun, Elyes Ahmed, Jan Martin Nordbotten, Nils Christian Stenseth (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.04746 (`arXiv:2102.04746v1`); arXiv q-bio.PE (2021)
+- **Source**: https://arxiv.org/abs/2102.04746 (`arXiv:2102.04746v2`); arXiv q-bio.PE (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -16,7 +18,7 @@ Lean 4 formalization of the analytical models, time-discrete well-posedness theo
 
 All declarations live in `namespace Papers.arxiv_2102_04746` (exported via `Papers/arxiv_2102_04746.lean`) and depend only on **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero external megatheorems and zero conditional conjecture hypotheses:
 
-- Every analytical definition, remark, lemma, proposition, and theorem in Sections 2–7 of `arXiv:2102.04746v1` is formalized on Sobolev spaces $H_0^1(\Omega) = W_0^{1,2}(\Omega)$, dual spaces $H^{-1}(\Omega)$, Lebesgue spaces $L^2(\Omega)$ and $[L^2(\Omega)]^d$, and weak-divergence spaces $\mathbf{H}(\mathrm{div}, \Omega)$.
+- Every analytical definition, remark, lemma, proposition, and theorem in Sections 2–7 of `arXiv:2102.04746v2` is formalized on Sobolev spaces $H_0^1(\Omega) = W_0^{1,2}(\Omega)$, dual spaces $H^{-1}(\Omega)$, Lebesgue spaces $L^2(\Omega)$ and $[L^2(\Omega)]^d$, and weak-divergence spaces $\mathbf{H}(\mathrm{div}, \Omega)$.
 - In Section 7, all analytical model ingredients (Gaussian density reconstructions, the 3D two-attractor Example 1 parameters and verification of Assumption 3.1 together with the admissible rank-one non-vacuity witness `rankOneInteractionOp` for Assumption 3.2 in `Example1Interaction.lean` and formal refutation of Assumption 3.2 for Example 1's exact eq. (2.3) operator `ex1ExactInteractionOp` in `Example1Refutation.lean`, and the 2D asymmetric predator–prey Example 2 parameters in `Example2.lean` together with the proof in `Example2Monotonicity.lean` that its nonlocal competition operator violates non-negativity and monotonicity in Assumption 3.2) are formalized; the empirical MatLab RK4/TPFA numerical simulation trajectories and plots in Figures 2–7 are computational experiments rather than mathematical theorems.
 - Five statement discrepancies in the preprint (linear trial/test space vs. positive cone in Section 3, omitted $\tau_k^{-1/2}$ diffusive weights and cell-mean orthogonality in Theorem 4.3, previous-step density matching in Theorem 4.3, global vs. single-species evaluation of $\Phi^k$ in Theorem 6.3, and Example 1's eq. (2.3) interaction operator failing Assumption 3.2 in Section 7) are documented with compiling counterexamples on $\Omega = (0, 1)^3$ and proved repaired bounds or replacement witnesses, together with a note on the injectivity/strict-monotonicity hypothesis for Remark 3.6; see [Formalization Notes](#formalization-notes).
 
@@ -48,7 +50,7 @@ All declarations live in `namespace Papers.arxiv_2102_04746` (exported via `Pape
 
 ## Formalization Notes
 
-This section records mathematical statement discrepancies and formalization clarifications encountered while formalizing Mats K. Brun, Elyes Ahmed, Jan Martin Nordbotten, and Nils Christian Stenseth, *"Modeling the process of speciation using a multi-scale framework including error estimates"* (`arXiv:2102.04746v1`, TeX root `M140522R.tex`). Each discrepancy below is accompanied by a compiling counterexample on the benchmark trait domain $\Omega = (0, 1)^3 \subset \mathbb{R}^3$ (`unitCube3D`) satisfying all standing hypotheses of the paper, together with the proved repaired statement or replacement witness.
+This section records mathematical statement discrepancies and formalization clarifications encountered while formalizing Mats K. Brun, Elyes Ahmed, Jan Martin Nordbotten, and Nils Christian Stenseth, *"Modeling the process of speciation using a multi-scale framework including error estimates"* (`arXiv:2102.04746v2`, TeX root `M140522R.tex`). Each discrepancy below is accompanied by a compiling counterexample on the benchmark trait domain $\Omega = (0, 1)^3 \subset \mathbb{R}^3$ (`unitCube3D`) satisfying all standing hypotheses of the paper, together with the proved repaired statement or replacement witness.
 
 ---
 

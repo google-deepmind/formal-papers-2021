@@ -23,7 +23,7 @@ This module formalizes the wideband terahertz (THz) massive MIMO-OFDM channel mo
 linear array (ULA) steering vectors, constant-modulus matrix sets, array gain, and beam-squint
 asymptotics from Sections II-A and II-B (together with the constant-modulus matrix notation
 from the preliminaries) of Dang Qua Nguyen and Taejoon Kim, *Joint Delay and Phase Precoding
-Under True-Time Delay Constraints for THz Massive MIMO* (`arXiv:2111.10365v1`), in Lean with
+Under True-Time Delay Constraints for THz Massive MIMO* (`arXiv:2111.10365v4`), in Lean with
 standard axioms.
 
 ## Main declarations
@@ -52,7 +52,7 @@ standard axioms.
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2111.10365v1`):
+Corresponds to `main.tex` (`arXiv:2111.10365v4`):
 * Notation and Section II-A (`\label{secI}` context): `subcarrierFreq`,
   `subcarrierRatio`, `sum_subcarrierFreq`, `sum_subcarrierRatio`, `sum_subcarrierRatio_sq`,
   `ulaSteering`, `constModulusMatrices`, `spatialDirection`, `mimoOfdmChannel`.
@@ -65,7 +65,7 @@ Corresponds to `main.tex` (`arXiv:2111.10365v1`):
 
 ## Formalization Notes
 
-* Lemma `\label{lm1}` in `arXiv:2111.10365v1` states that if $f_k \neq f_c$, then
+* Lemma `\label{lm1}` in `arXiv:2111.10365v4` states that if $f_k \neq f_c$, then
   $\lim_{N_t \to \infty} g(\mathbf{f}_l, \psi_{k,l}) = 0$, and its proof asserts
   $\Delta_{k,l} = \frac{\pi}{2}(\psi_{k,l} - \psi_{c,l}) \neq 0$ from $f_k \neq f_c$ alone while
   invoking the distributional Dirac-delta limit. Under the paper's standing hypotheses

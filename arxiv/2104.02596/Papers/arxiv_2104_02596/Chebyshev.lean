@@ -68,7 +68,7 @@ formalized in Lean under standard Lean axioms.
 
 ## Source correspondence
 
-From `arxiv.tex` (`arXiv:2104.02596v1`), Section 2.3 (lines 417–430):
+From `arxiv.tex` (`arXiv:2104.02596v5`), Section 2.3 (lines 417–430):
 
 * Laplacian spectrum and Chebyshev parameters: `graphLaplacian`, `maxLaplacianEigenvalue`,
   `minNonzeroLaplacianEigenvalue`, `chebyshevNu`, `chebyshevC1`, `chebyshevC2`, `chebyshevC3`,
@@ -83,7 +83,7 @@ From `arxiv.tex` (`arXiv:2104.02596v1`), Section 2.3 (lines 417–430):
 
 ## Formalization Notes
 
-* **Section 2.3, line 419 (`arXiv:2104.02596v1`)**: The text states that for a symmetric doubly
+* **Section 2.3, line 419 (`arXiv:2104.02596v5`)**: The text states that for a symmetric doubly
   stochastic weight matrix `W` with second largest singular value `σ = ‖W - 1 1ᵀ / m‖₂`,
   the smallest nonzero eigenvalue `λ_{m-1}(I - W)` satisfies `λ_{m-1}(I - W) = 1 - σ`.
   When `W` has negative eigenvalues with magnitude exceeding its second largest eigenvalue, only

@@ -1,5 +1,7 @@
 # Joint aggregation of cardinal and ordinal evaluations with an application to a student paper competition (`arXiv:2101.04765v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Dorit S. Hochbaum and Erick Moreno-Centeno, *"Joint aggregation of cardinal and ordinal evaluations with an application to a student paper competition"* (`arXiv:2101.04765v1`).
 
 All definitions, mathematical programming formulations, convexity embeddings, complexity reductions, numerical verifications, and partial-order theorems in this formalization are verified with zero `sorry`s strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).

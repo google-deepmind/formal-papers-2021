@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chris Cameron, Jason Hartford, Taylor
-   Lundy, Kevin Leyton-Brown, "The Perils of Learning Before Optimizing", arXiv:2106.10349 (v1),
+   Lundy, Kevin Leyton-Brown, "The Perils of Learning Before Optimizing", arXiv:2106.10349 (v2),
    https://arxiv.org/abs/2106.10349. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Topology.Order.IntermediateValue
 # Multi-Target Objectives, Unbounded Bilinear Gaps, and Non-Affine Two-Stage Suboptimality
 
 Multi-target parameterization results under standard Lean axioms for Cameron, Hartford, Lundy, and
-Leyton-Brown (*The Perils of Learning Before Optimizing*, `arXiv:2106.10349v1`).
+Leyton-Brown (*The Perils of Learning Before Optimizing*, `arXiv:2106.10349v2`).
 
 ## Main declarations
 
@@ -41,11 +41,11 @@ Leyton-Brown (*The Perils of Learning Before Optimizing*, `arXiv:2106.10349v1`).
 Corresponds to `main.tex` (`\ref{eqn:element_wise}`,
 `\ref{thm:unbounded}`, `\ref{thm:linear-e2e}`, `\ref{lemma:lin}`, `\ref{thm:two_stage_gap}`) and
 `appendix.tex` (proofs of `\ref{thm:unbounded}`,
-`\ref{thm:linear-e2e}`, `\ref{lemma:lin}`, and `\ref{thm:two_stage_gap}` in `arXiv:2106.10349v1`).
+`\ref{thm:linear-e2e}`, `\ref{lemma:lin}`, and `\ref{thm:two_stage_gap}` in `arXiv:2106.10349v2`).
 
 ## Formalization Notes
 
-Lemma 3.5 (`\ref{thm:linear-e2e}`, `main.tex:243-245` in `arXiv:2106.10349v1`) omits a continuity
+Lemma 3.5 (`\ref{thm:linear-e2e}`, `main.tex:243-245` in `arXiv:2106.10349v2`) omits a continuity
 or range-attainment condition on $\gamma$, which fails for discontinuous kernels with disconnected
 range (`erratum_lemma_linear_e2e_discontinuous_counterexample` in `TwoStageOptimality.lean`); the
 sharp repaired statements are `lemma_linear_e2e_mul`, `lemma_linear_e2e_continuous`, and

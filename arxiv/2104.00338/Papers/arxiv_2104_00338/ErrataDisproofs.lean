@@ -7,7 +7,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 /- Source paper attribution (adapted work):
-   Adapted from Dirk Hennig, Nikos I. Karachalios (https://arxiv.org/abs/2104.00338v2); copyright
+   Adapted from Dirk Hennig, Nikos I. Karachalios (https://arxiv.org/abs/2104.00338v3); copyright
    (c) 2021 the author(s), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties. Modifications: formalized in Lean 4; no endorsement implied. See
    Papers/arxiv-2104.00338/README.md.

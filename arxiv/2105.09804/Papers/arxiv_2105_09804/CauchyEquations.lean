@@ -27,7 +27,7 @@ Formalization of Theorem 1.3 (``), the repaired Cauchy–uniform conjugacy
 criterion (Section 1, lines 121–123), the Lebesgue-completed extension for the Cauchy equation in
 Remark 3.1(ii), and non-identity Cauchy-preserving transformations from Kazuki Okamura,
 *"Non-existence of measurable solutions of certain functional equations via probabilistic
-approaches"* (`arXiv:2105.09804v2`). All proofs use standard Lean axioms.
+approaches"* (`arXiv:2105.09804v1`). All proofs use standard Lean axioms.
 
 ## Main declarations
 
@@ -58,7 +58,7 @@ approaches"* (`arXiv:2105.09804v2`). All proofs use standard Lean axioms.
 
 ## Source correspondence
 
-- `compare-fe-submit-v2.tex` (`arXiv:2105.09804v2`):
+- `compare-fe-submit-v2.tex` (`arXiv:2105.09804v1`):
   - Section 1, `` (lines 111–119):
     `Papers.arxiv_2105_09804.no_measurable_sol_cauchyAddDiv_of_mul_ne_one`,
     `Papers.arxiv_2105_09804.no_measurable_sol_cauchyAddDiv`.

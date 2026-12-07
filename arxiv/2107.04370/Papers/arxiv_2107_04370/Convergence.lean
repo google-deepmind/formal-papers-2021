@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xiaomeng Chen, Lingying Huang, Lidong He,
    Subhrakanti Dey, Ling Shi, "A Differential Private Method for Distributed Optimization in
-   Directed Networks via State Decomposition", arXiv:2107.04370 (v1),
+   Directed Networks via State Decomposition", arXiv:2107.04370 (v2),
    https://arxiv.org/abs/2107.04370. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Topology.Order.IntermediateValue
 
 Formalizes Section III (`\label{lemma2}`, `\label{lemma3}`, `\label{lemma8}`, `\label{mainl}`,
 `\label{th1}`) and Appendix A (`\label{ap1}`, `(39)`–`(42)`) of Chen, Huang, He, Dey, and Shi
-(`arXiv:2107.04370v1`), establishing the $3 \times 3$ Lyapunov system of inequalities and
+(`arXiv:2107.04370v2`), establishing the $3 \times 3$ Lyapunov system of inequalities and
 exponential convergence to an explicit steady-state neighborhood of the global minimizer.
 -/
 

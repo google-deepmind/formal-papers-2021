@@ -1,5 +1,7 @@
 # On the Success Probability of Three Detectors for the Box-Constrained Integer Linear Model
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Authors**: Jinming Wen and Xiao-Wen Chang
 - **Source**: `arXiv:2108.00492v1` (https://arxiv.org/abs/2108.00492)
 - **Namespace**: `Papers.arxiv_2108_00492`

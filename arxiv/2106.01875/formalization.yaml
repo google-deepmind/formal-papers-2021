@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2106.01875"
     source_category: "arxiv"
     arxiv: "2106.01875"
+    arxiv_version: "v3"
     submitted_date: "2021-06-03"
     updated_date: "2022-01-25"
     doi: "10.1093/comnet/cnac002"

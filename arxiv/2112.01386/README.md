@@ -1,5 +1,7 @@
 # Relativistic Zero-Knowledge Protocol for NP Over the Internet Unconditionally Secure Against Quantum Adversaries
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of André Chailloux and Yann Barsamian, *Relativistic zero-knowledge protocol for NP over the internet unconditionally secure against quantum adversaries* (`arXiv:2112.01386`, 2021).
 
 All definitions and theorems live under `namespace Papers.arxiv_2112_01386`, exported via `Papers.arxiv_2112_01386`, and are proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero custom axioms.
@@ -9,7 +11,7 @@ All definitions and theorems live under `namespace Papers.arxiv_2112_01386`, exp
 - **Title**: *Relativistic zero-knowledge protocol for NP over the internet unconditionally secure against quantum adversaries*
 - **Author(s)**: André Chailloux, Yann Barsamian
 - **Copyright**: Copyright © 2021 André Chailloux, Yann Barsamian (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.01386 (`arXiv:2112.01386`)
+- **Source**: https://arxiv.org/abs/2112.01386 (`arXiv:2112.01386v1`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

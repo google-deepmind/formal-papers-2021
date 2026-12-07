@@ -25,7 +25,7 @@ import TauCeti.Analysis.Calculus.Rademacher
 
 This module formalizes Section 10 (*Preview of further applications*, `sec:preview`) of Bálint
 Farkas, Béla Nagy, and Szilárd Gy. Révész, *A homeomorphism theorem for sums of translates*
-(`arXiv:2112.11029v1`) unconditionally under standard Lean axioms (`propext`, `Classical.choice`,
+(`arXiv:2112.11029v3`) unconditionally under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`) on the canonical carriers and homeomorphism theorems from `Kernel.lean`,
 `Defs.lean`, `BasicProps.lean`, `LipschitzDeriv.lean`, and `Homeomorphism.lean`.
 

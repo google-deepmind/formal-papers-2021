@@ -1,8 +1,10 @@
-# Computing Rational Powers of Monomial Ideals (`arXiv:2101.10462v2`)
+# Computing Rational Powers of Monomial Ideals (`arXiv:2101.10462v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Formalization in Lean 4 of Pratik Dongre, Benjamin Drabkin, Josiah Lim, Ethan Partida, Ethan
 Roy, Dylan Ruff, Alexandra Seceleanu, and Tingting Tang, *"Computing rational powers of monomial
-ideals"* (arXiv v1 title: *"Computing real powers of monomial ideals"*, `arXiv:2101.10462v2`,
+ideals"* (arXiv v1 title: *"Computing real powers of monomial ideals"*, `arXiv:2101.10462v3`,
 submitted 2021-01-25, updated 2022-08-31), built on `Mathlib`, `TauCeti`, and `PaperLib` under
 **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).
 
@@ -17,7 +19,7 @@ reconciled side conditions and example/figure witnesses recorded under
 - **Title**: *Computing rational powers of monomial ideals* (arXiv v1 title: *Computing real powers of monomial ideals*)
 - **Author(s)**: Pratik Dongre, Benjamin Drabkin, Josiah Lim, Ethan Partida, Ethan Roy, Dylan Ruff, Alexandra Seceleanu, Tingting Tang
 - **Copyright**: Copyright © 2021 Pratik Dongre, Benjamin Drabkin, Josiah Lim, Ethan Partida, Ethan Roy, Dylan Ruff, Alexandra Seceleanu, Tingting Tang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.10462v2 (`arXiv:2101.10462v2`, submitted 2021-01-25, updated 2022-08-31); arXiv math.AC (2021)
+- **Source**: https://arxiv.org/abs/2101.10462v3 (`arXiv:2101.10462v3`, submitted 2021-01-25, updated 2022-08-31); arXiv math.AC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -47,7 +49,7 @@ Root umbrella: [`Papers/arxiv_2101_10462.lean`](Papers/arxiv_2101_10462/). All d
 ## Formalization Notes
 
 The following edge-case conditions, input-domain refinements, and prose-versus-figure differences
-in `main.tex` (`arXiv:2101.10462v2`) are resolved explicitly in the
+in `main.tex` (`arXiv:2101.10462v3`) are resolved explicitly in the
 Lean modules and witnessed by standard-Lean-axioms theorems in
 [`ErrataCounterexamples.lean`](Papers/arxiv_2101_10462/ErrataCounterexamples.lean):
 

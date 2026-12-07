@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jose Guadalupe Romero, Bowen Yi, "Immersion
    and invariance orbital stabilization of underactuated mechanical systems with collocated
-   pre-feedback", arXiv:2109.06724 (v1), https://arxiv.org/abs/2109.06724. Original paper
+   pre-feedback", arXiv:2109.06724 (v2), https://arxiv.org/abs/2109.06724. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -30,7 +30,7 @@ This module establishes the coordinate calculus utilities for `StateVec n`, ener
 and coercive bounds for the 1-DOF conservative mechanical target system `\eqref{tsys}`
 (`ξ̇₁ = ξ₂`, `ξ̇₂ = ρ(ξ₁) + β(ξ₁) ξ₂²`) with Hamiltonian `\eqref{Hxi}`, and potential-well
 monotonicity and turning-point geometry on `[a_min, b_min]` for Romero and Yi
-(`arXiv:2109.06724v1`).
+(`arXiv:2109.06724v2`).
 
 ## Main declarations
 
@@ -49,7 +49,7 @@ monotonicity and turning-point geometry on `[a_min, b_min]` for Romero and Yi
 ## Source correspondence
 
 - Section 3, Assumption **A3**, proof of Proposition 2 (`\label{pro2}`, lines
-  572–626), equations `\eqref{tsys}`, `\eqref{Hxi}`, and `\eqref{tsyst_H}` of `arXiv:2109.06724v1`.
+  572–626), equations `\eqref{tsys}`, `\eqref{Hxi}`, and `\eqref{tsyst_H}` of `arXiv:2109.06724v2`.
 
 ## Formalization Notes
 

@@ -31,21 +31,21 @@ import TauCeti.Analysis.SpecialFunctions.Sigmoid
 # Explicit Nonlinear PDHG Steps, Proximal Equivalence, and One-Step Variational Bounds
 
 Formalizes the nonlinear Bregman primal–dual hybrid gradient (PDHG) proximal updates
-(`\eqref{eq:kl-nPDHG-alg}`, `\eqref{eq:kl-lasso-alg}`), the explicit closed-form updates
-using the sigmoid and soft-thresholding operators (`\eqref{eq:alg_oPDHG_specific}`,
-`\eqref{eq:alg_l1}`), the rigorous derivation in Section 5, the
+(Eq. (6), Eq. (13)), the explicit closed-form updates
+using the sigmoid and soft-thresholding operators (Eq. (10),
+Eq. (14)), the rigorous derivation in Section 5, the
 dual-variable and primal-variable step variational inequalities, and the basic three-point
 saddle-gap one-step recurrence for both the elastic-net and Lasso schemes.
 
 ## Main declarations
 
 - `Papers.arxiv_2111_15426.dualProxObj`, `Papers.arxiv_2111_15426.primalProxObj`:
-  the Bregman dual maximization objective (`\eqref{eq:kl-nPDHG-alg}` line 1) and quadratic
-  primal minimization objective (`\eqref{eq:kl-nPDHG-alg}` line 2).
+  the Bregman dual maximization objective (Eq. (6) line 1) and quadratic
+  primal minimization objective (Eq. (6) line 2).
 - `Papers.arxiv_2111_15426.explicitDualNext`,
   `Papers.arxiv_2111_15426.explicitDualLogit_eq_aux`,
   `Papers.arxiv_2111_15426.explicitPrimalNext`:
-  closed-form explicit updates (`\eqref{eq:alg_oPDHG_specific}`, `\eqref{eq:alg_l1}`):
+  closed-form explicit updates (Eq. (10), Eq. (14)):
   logit-space extrapolation (and `(u, v)` recurrence) followed by componentwise sigmoid, and
   gradient step followed by componentwise soft thresholding.
 - `Papers.arxiv_2111_15426.isMaxOn_dualProxObj_iff_eq_explicitDualNext`,
@@ -64,13 +64,13 @@ saddle-gap one-step recurrence for both the elastic-net and Lasso schemes.
 ## Source correspondence
 
 - `2_methodology.tex`, Section 3:
-  `\eqref{eq:kl-nPDHG-alg}` (`dualProxObj`, `primalProxObj`,
+  Eq. (6) (`dualProxObj`, `primalProxObj`,
   `isMaxOn_Ioo_dualProxObj_iff_eq_explicitDualNext`),
-  `\eqref{eq:alg_oPDHG_specific}` (`explicitDualNext`, `explicitDualLogit_eq_aux`,
+  Eq. (10) (`explicitDualNext`, `explicitDualLogit_eq_aux`,
   `explicitPrimalNext`, `elasticNetSeq`),
-  `\eqref{eq:kl-lasso-alg}` & `\eqref{eq:alg_l1}` (`lassoStepParams`, `lassoSeq`).
+  Eq. (13) & Eq. (14) (`lassoStepParams`, `lassoSeq`).
 - `5_Material-and-Methods.tex`, Section 5:
-  derivation of `\eqref{eq:alg_oPDHG_specific}` from `\eqref{eq:kl-nPDHG-alg}`
+  derivation of Eq. (10) from Eq. (6)
   (`isMaxOn_dualProxObj_iff_eq_explicitDualNext`,
   `isMaxOn_Ioo_dualProxObj_iff_eq_explicitDualNext`,
   `isMinOn_primalProxObj_iff_eq_explicitPrimalNext`).
@@ -82,7 +82,7 @@ on the paper's specific parameter choices (`4/m` Pinsker factor and `1/m` primal
 formalized in `Papers/arxiv_2111_15426/Convergence.lean`. See `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Matrix Set
 open scoped BigOperators ENNReal NNReal RealInnerProductSpace Topology
@@ -93,10 +93,10 @@ section ExplicitAlgorithm
 
 /-! ### 1. Dual Bregman proximal subproblem and explicit sigmoid update -/
 
-/-- Dual maximization objective from line 1 of `\eqref{eq:kl-nPDHG-alg}` /
-`\eqref{eq:kl-lasso-alg}` (evaluated on $s \in [0, 1]^m$ given $s^{(k)} \in (0, 1)^m$):
+/-- Dual maximization objective from line 1 of Eq. (6) /
+Eq. (13) (evaluated on $s \in [0, 1]^m$ given $s^{(k)} \in (0, 1)^m$):
 $s \mapsto -\psi(s) + \langle s, A\tilde{\theta}\rangle - \frac{1}{\sigma} D_H(s, s^{(k)})$. -/
-noncomputable def dualProxObj (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def dualProxObj (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (σ : ℝ) (sPrev : EuclideanSpace ℝ (Fin m)) (θBar : EuclideanSpace ℝ (Fin n))
     (s : EuclideanSpace ℝ (Fin m)) : ℝ :=
   -psiFunReal m s + @inner ℝ (EuclideanSpace ℝ (Fin m)) _ s (A.toEuclideanLin θBar) -
@@ -109,10 +109,10 @@ lemma dualProxObj_def (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
       -psiFunReal m s + @inner ℝ (EuclideanSpace ℝ (Fin m)) _ s (A.toEuclideanLin θBar) -
         σ⁻¹ * klBregmanDivReal m s sPrev := rfl
 
-/-- Explicit logit-space update `\eqref{eq:alg_oPDHG_specific}` (lines 1–2):
+/-- Explicit logit-space update Eq. (10) (lines 1–2):
 $v^{(k+1)} = \frac{1}{1+\sigma}(\sigma A\tilde{\theta} + \nabla\psi(s^{(k)}))$ and
 $s^{(k+1)}_i = \sigma_{\mathrm{sig}}(v^{(k+1)}_i)$. -/
-noncomputable def explicitDualLogit (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def explicitDualLogit (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (σ : ℝ) (sPrev : EuclideanSpace ℝ (Fin m)) (θBar : EuclideanSpace ℝ (Fin n)) :
     EuclideanSpace ℝ (Fin m) :=
   (1 + σ)⁻¹ • (σ • A.toEuclideanLin θBar + gradPsi m sPrev)
@@ -129,8 +129,8 @@ lemma explicitDualLogit_apply (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     explicitDualLogit m n A σ sPrev θBar i =
       (1 + σ)⁻¹ * (σ * A.toEuclideanLin θBar i + gradPsi m sPrev i) := rfl
 
-/-- Auxiliary-variable form of `explicitDualLogit` (`\eqref{eq:alg_oPDHG_specific}` line 1,
-`\eqref{eq:alg_l1}` line 1): with $u^{(k)} = A\theta^{(k)}$, $u^{(k-1)} = A\theta^{(k-1)}$, and
+/-- Auxiliary-variable form of `explicitDualLogit` (Eq. (10) line 1,
+Eq. (14) line 1): with $u^{(k)} = A\theta^{(k)}$, $u^{(k-1)} = A\theta^{(k-1)}$, and
 $v^{(k)} = \nabla\psi(s^{(k)})$,
 $v^{(k+1)} = \frac{1}{1+\sigma}(\sigma u^{(k)} + \sigma\rho(u^{(k)} - u^{(k-1)}) + v^{(k)})$. -/
 lemma explicitDualLogit_eq_aux {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
@@ -145,7 +145,7 @@ lemma explicitDualLogit_eq_aux {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
 
 /-- Explicit dual iterate $s^{(k+1)}$ in $(0, 1)^m$:
 $s^{(k+1)}_i = (1 + \exp(-v^{(k+1)}_i))^{-1}$. -/
-noncomputable def explicitDualNext (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def explicitDualNext (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (σ : ℝ) (sPrev : EuclideanSpace ℝ (Fin m)) (θBar : EuclideanSpace ℝ (Fin n)) :
     EuclideanSpace ℝ (Fin m) :=
   WithLp.toLp 2 (fun i : Fin m ↦
@@ -264,7 +264,7 @@ theorem isMaxOn_dualProxObj_iff_eq_explicitDualNext {m n : ℕ} (A : Matrix (Fin
       mul_nonneg (by positivity) (klBregmanDivReal_nonneg m s sStar)
     linarith
 
-/-- **Dual proximal optimality characterization on $(0, 1)^m$** (`\eqref{eq:kl-nPDHG-alg}` line 1):
+/-- **Dual proximal optimality characterization on $(0, 1)^m$** (Eq. (6) line 1):
 for $\sigma > 0$ and $s^{(k)} \in (0, 1)^m$, `explicitDualNext m n A σ sPrev θBar` is the
 unique global maximizer of `dualProxObj` over $s \in (0, 1)^m$. -/
 theorem isMaxOn_Ioo_dualProxObj_iff_eq_explicitDualNext {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
@@ -302,7 +302,7 @@ theorem isMaxOn_Ioo_dualProxObj_iff_eq_explicitDualNext {m n : ℕ} (A : Matrix 
     exact (isMaxOn_dualProxObj_iff_eq_explicitDualNext A hσ hsPrev θBar hsNext_cc).mpr heq
       (fun i ↦ Set.Ioo_subset_Icc_self (hs i))
 
-/-- Strengthened dual step variational equality (`\eqref{eq:kl-nPDHG-alg}` line 1) retaining the
+/-- Strengthened dual step variational equality (Eq. (6) line 1) retaining the
 $(1 + \sigma)$ Bregman contraction factor:
 $\sigma (\psi(s^{(k+1)}) - \psi(s)) + (1 + \sigma) D_H(s, s^{(k+1)}) - D_H(s, s^{(k)}) +
 D_H(s^{(k+1)}, s^{(k)}) = \sigma \langle s^{(k+1)} - s, A\tilde{\theta}\rangle$. -/
@@ -346,7 +346,7 @@ theorem dualStep_variational_eq {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
             @inner ℝ (EuclideanSpace ℝ (Fin m)) _ s (A.toEuclideanLin θBar)) := by
           rw [hmul]; ring
 
-/-- Variational inequality for the dual Bregman proximal step (`\eqref{eq:kl-nPDHG-alg}` line 1):
+/-- Variational inequality for the dual Bregman proximal step (Eq. (6) line 1):
 for $\sigma > 0$, $s^{(k)} \in (0, 1)^m$, $s^{(k+1)} = \mathrm{explicitDualNext}(\dots)$, and any
 $s \in [0, 1]^m$,
 $\sigma \langle s^{(k+1)} - s, A\tilde{\theta}\rangle \ge
@@ -370,12 +370,12 @@ theorem dualStep_variational {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
 
 /-! ### 2. Primal quadratic proximal subproblem and explicit soft-thresholding update -/
 
-/-- Primal minimization objective from line 2 of `\eqref{eq:kl-nPDHG-alg}` /
-`\eqref{eq:kl-lasso-alg}`:
+/-- Primal minimization objective from line 2 of Eq. (6) /
+Eq. (13):
 $\theta \mapsto \lambda_1\|\theta\|_1 + \frac{\lambda_2}{2}\|\theta\|_2^2 +
 \langle s_{\mathrm{next}} - y, A\theta\rangle +
 \frac{1}{2\tau}\|\theta - \theta_{\mathrm{prev}}\|_2^2$. -/
-noncomputable def primalProxObj (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def primalProxObj (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (lam1 lam2 τ : ℝ)
     (θPrev : EuclideanSpace ℝ (Fin n)) (sNext : EuclideanSpace ℝ (Fin m))
     (θ : EuclideanSpace ℝ (Fin n)) : ℝ :=
@@ -392,9 +392,9 @@ lemma primalProxObj_def (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
         @inner ℝ (EuclideanSpace ℝ (Fin m)) _ (sNext - y) (A.toEuclideanLin θ) +
         (2 * τ)⁻¹ * ‖θ - θPrev‖ ^ 2 := rfl
 
-/-- Explicit gradient step `\eqref{eq:alg_oPDHG_specific}` line 3 / `\eqref{eq:alg_l1}` line 3:
+/-- Explicit gradient step Eq. (10) line 3 / Eq. (14) line 3:
 $\hat{\theta}^{(k+1)} = \theta^{(k)} - \tau A^T(s^{(k+1)} - y)$. -/
-noncomputable def explicitPrimalPreThresh (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def explicitPrimalPreThresh (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (τ : ℝ)
     (θPrev : EuclideanSpace ℝ (Fin n)) (sNext : EuclideanSpace ℝ (Fin m)) :
     EuclideanSpace ℝ (Fin n) :=
@@ -406,11 +406,11 @@ lemma explicitPrimalPreThresh_def (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     explicitPrimalPreThresh m n A y τ θPrev sNext =
       θPrev - τ • Aᵀ.toEuclideanLin (sNext - y) := rfl
 
-/-- Explicit soft-thresholding update `\eqref{eq:alg_oPDHG_specific}` line 4 (and
-`\eqref{eq:alg_l1}` line 4 when $\lambda_2 = 0$):
+/-- Explicit soft-thresholding update Eq. (10) line 4 (and
+Eq. (14) line 4 when $\lambda_2 = 0$):
 $\theta^{(k+1)}_j = S_{\frac{\lambda_1\tau}{1+\lambda_2\tau}}
 \left(\frac{\hat{\theta}^{(k+1)}_j}{1+\lambda_2\tau}\right)$. -/
-noncomputable def explicitPrimalNext (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def explicitPrimalNext (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (lam1 lam2 τ : ℝ)
     (θPrev : EuclideanSpace ℝ (Fin n)) (sNext : EuclideanSpace ℝ (Fin m)) :
     EuclideanSpace ℝ (Fin n) :=
@@ -424,7 +424,7 @@ lemma explicitPrimalNext_def (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
       EuclideanSpace.softThreshold ((lam1 * τ) / (1 + lam2 * τ))
         ((1 + lam2 * τ)⁻¹ • explicitPrimalPreThresh m n A y τ θPrev sNext) := rfl
 
-/-- Coordinate formula matching `\eqref{eq:alg_oPDHG_specific}` line 4:
+/-- Coordinate formula matching Eq. (10) line 4:
 $\theta^{(k+1)}_j = \mathrm{sign}(\hat{\theta}^{(k+1)}_j)
 \max\!\left(0, \frac{|\hat{\theta}^{(k+1)}_j| - \lambda_1\tau}{1 + \lambda_2\tau}\right)$
 for $1 + \lambda_2\tau > 0$ and $\lambda_1\tau \ge 0$. -/
@@ -572,7 +572,7 @@ lemma primalProxObj_eq_proximal_l1 {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
           ring
     _ = _ := by ring
 
-/-- **Primal proximal optimality characterization** (`\eqref{eq:kl-nPDHG-alg}` line 2,
+/-- **Primal proximal optimality characterization** (Eq. (6) line 2,
 Section 5 lines 23–35):
 for $\tau > 0$, $\lambda_1 \ge 0$, $\lambda_2 \ge 0$, `explicitPrimalNext` is the unique global
 minimizer of `primalProxObj` on $\mathbb{R}^n$. -/
@@ -609,7 +609,7 @@ theorem isMinOn_primalProxObj_iff_eq_explicitPrimalNext {m n : ℕ} (A : Matrix 
   simp only [l1Norm_def]
   exact EuclideanSpace.proximal_le_forall_iff_eq_softThreshold hthresh z θNext
 
-/-- **Strong-convexity primal step inequality** (`\eqref{eq:kl-nPDHG-alg}` line 2):
+/-- **Strong-convexity primal step inequality** (Eq. (6) line 2):
 for $\tau > 0$, $\lambda_1 \ge 0$, $\lambda_2 \ge 0$, and any $\theta \in \mathbb{R}^n$,
 $\lambda_1 \|\theta^{(k+1)}\|_1 + \frac{\lambda_2}{2}\|\theta^{(k+1)}\|_2^2 +
 \langle s^{(k+1)} - y, A(\theta^{(k+1)} - \theta)\rangle +
@@ -690,12 +690,12 @@ structure PDHGState (m n : ℕ) where
   sCurr : EuclideanSpace ℝ (Fin m)
 
 /-- One step of the nonlinear PDHG algorithm with parameters `(ρ, σ, τ)` and regularization
-weights `(lam1, lam2)` (`\eqref{eq:kl-nPDHG-alg}`, `\eqref{eq:alg_oPDHG_specific}`):
+weights `(lam1, lam2)` (Eq. (6), Eq. (10)):
 1. Extrapolate $\tilde{\theta} = \theta^{(k)} + \rho(\theta^{(k)} - \theta^{(k-1)})$.
 2. Dual update $s^{(k+1)} = \mathrm{explicitDualNext}(A, \sigma, s^{(k)}, \tilde{\theta})$.
 3. Primal update $\theta^{(k+1)} = \mathrm{explicitPrimalNext}(A, y, \lambda_1, \lambda_2, \tau,
    \theta^{(k)}, s^{(k+1)})$. -/
-noncomputable def pdhgStep (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def pdhgStep (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (lam1 lam2 ρ σ τ : ℝ)
     (st : PDHGState m n) : PDHGState m n :=
   let θBar := st.θCurr + ρ • (st.θCurr - st.θPrev)
@@ -724,9 +724,9 @@ lemma pdhgStep_θCurr (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
       explicitPrimalNext m n A y lam1 lam2 τ st.θCurr
         (pdhgStep m n A y lam1 lam2 ρ σ τ st).sCurr := rfl
 
-/-- Constant-stepsize elastic-net PDHG sequence (`\eqref{eq:alg_oPDHG_specific}`) starting from
+/-- Constant-stepsize elastic-net PDHG sequence (Eq. (10)) starting from
 $\theta^{(-1)} = \theta^{(0)}$ and $s^{(0)}$. -/
-noncomputable def elasticNetSeq (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def elasticNetSeq (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (lam1 lam2 ρ σ τ : ℝ)
     (θ0 : EuclideanSpace ℝ (Fin n)) (s0 : EuclideanSpace ℝ (Fin m)) : ℕ → PDHGState m n
   | 0 => ⟨θ0, θ0, s0⟩
@@ -755,10 +755,10 @@ lemma elasticNetSeq_sCurr_mem_Ioo {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
   | succ k' => exact explicitDualNext_mem_Ioo m n A σ _ _
 
 /-- Adaptive step-size tuple $(\rho^{(k)}, \sigma^{(k)}, \tau^{(k)})$ for the Lasso PDHG
-algorithm (`\eqref{eq:kl-lasso-alg}`, `\eqref{eq:alg_l1}`):
+algorithm (Eq. (13), Eq. (14)):
 $\rho^{(k+1)} = (1 + \sigma^{(k)})^{-1/2}$, $\sigma^{(k+1)} = \rho^{(k+1)}\sigma^{(k)}$,
 $\tau^{(k+1)} = \tau^{(k)} / \rho^{(k+1)}$. -/
-noncomputable def lassoStepParams (ρ0 σ0 τ0 : ℝ) : ℕ → ℝ × ℝ × ℝ
+@[expose] noncomputable def lassoStepParams (ρ0 σ0 τ0 : ℝ) : ℕ → ℝ × ℝ × ℝ
   | 0 => (ρ0, σ0, τ0)
   | k + 1 =>
     let (_, σk, τk) := lassoStepParams ρ0 σ0 τ0 k
@@ -776,9 +776,9 @@ lemma lassoStepParams_succ (ρ0 σ0 τ0 : ℝ) (k : ℕ) :
       let ρNext := (Real.sqrt (1 + σk))⁻¹
       (ρNext, ρNext * σk, τk / ρNext) := rfl
 
-/-- Adaptive Lasso nonlinear PDHG sequence (`\eqref{eq:alg_l1}`) starting from
+/-- Adaptive Lasso nonlinear PDHG sequence (Eq. (14)) starting from
 $\theta^{(-1)} = \theta^{(0)}$ and $s^{(0)}$. -/
-noncomputable def lassoSeq (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def lassoSeq (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (lam1 ρ0 σ0 τ0 : ℝ)
     (θ0 : EuclideanSpace ℝ (Fin n)) (s0 : EuclideanSpace ℝ (Fin m)) : ℕ → PDHGState m n
   | 0 => ⟨θ0, θ0, s0⟩
@@ -810,8 +810,8 @@ lemma lassoSeq_sCurr_mem_Ioo {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
   | zero => exact hs0
   | succ k' => exact explicitDualNext_mem_Ioo m n A _ _ _
 
-/-- **Unified one-step saddle-gap inequality** for `pdhgStep` (`\eqref{eq:kl-nPDHG-alg}` /
-`\eqref{eq:kl-lasso-alg}`):
+/-- **Unified one-step saddle-gap inequality** for `pdhgStep` (Eq. (6) /
+Eq. (13)):
 for $\lambda_1, \lambda_2 \ge 0$, $\sigma, \tau > 0$, $\rho \in \mathbb{R}$, $s^{(k)} \in (0, 1)^m$,
 and any reference point $(\theta, s) \in \mathbb{R}^n \times [0, 1]^m$, letting
 $\lambda_1 = m \lambda \alpha$, $\lambda_2 = m \lambda (1 - \alpha)$, and

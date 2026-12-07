@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2103.10662"
     source_category: "arxiv"
     arxiv: "2103.10662"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     submitted_date: "2021-03-19"
     updated_date: "2021-04-26"
     venue: "J. Phys. Conf. Ser. 2038, 012002 (2021)"

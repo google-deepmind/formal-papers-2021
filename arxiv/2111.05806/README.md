@@ -1,15 +1,17 @@
 # On the Efficiency of a General Attack Against the MOBS Cryptosystem
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Christopher Battarbee, Delaram Kahrobaei, Dylan Tailor, and
 Siamak F. Shahandashti, *On the efficiency of a general attack against the MOBS cryptosystem*
-(`arXiv:2111.05806v1`).
+(`arXiv:2111.05806v2`).
 
 ## Source & Attribution
 
 - **Title**: *On the efficiency of a general attack against the MOBS cryptosystem*
 - **Author(s)**: Christopher Battarbee, Delaram Kahrobaei, Dylan Tailor, Siamak F. Shahandashti
 - **Copyright**: Copyright © 2021 Christopher Battarbee, Delaram Kahrobaei, Dylan Tailor, Siamak F. Shahandashti (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.05806v1 (`arXiv:2111.05806v1`)
+- **Source**: https://arxiv.org/abs/2111.05806v2 (`arXiv:2111.05806v2`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Formalization License**: Apache License 2.0 (`Apache-2.0`) (https://www.apache.org/licenses/LICENSE-2.0)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -18,7 +20,7 @@ Siamak F. Shahandashti, *On the efficiency of a general attack against the MOBS 
 ## Scope & Conventions
 
 All algebraic definitions, constructions, equations, structural decompositions, complexity bounds,
-and key-recovery theorems in `main.tex` (`arXiv:2111.05806v1`) are proved unconditionally under
+and key-recovery theorems in `main.tex` (`arXiv:2111.05806v2`) are proved unconditionally under
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside
 `namespace Papers.arxiv_2111_05806`.
 

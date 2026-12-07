@@ -22,7 +22,7 @@ This module formalizes Burgeth's spherical-cap extremal bounds with equality rig
 harmonic and hyperbolic-harmonic functions on the unit ball `Bⁿ ⊂ ℝⁿ` (`2 ≤ n`), together with
 Kalaj's higher-dimensional Schwarz lemma for harmonic mappings from `Bⁿ` into real or complex
 inner product spaces, from M. Mateljević and N. Mutavdžić, *"The Boundary Schwarz lemma for
-harmonic and pluriharmonic mappings and some generalisations"* (`arXiv:2111.02384v1`, source
+harmonic and pluriharmonic mappings and some generalisations"* (`arXiv:2111.02384v5`, source
 `SchNM_MM_Malay.tex`):
 
 1. **Burgeth's Theorem (`SchNM_MM_Malay.tex:982-992`)**: for `2 ≤ n` and a harmonic (respectively

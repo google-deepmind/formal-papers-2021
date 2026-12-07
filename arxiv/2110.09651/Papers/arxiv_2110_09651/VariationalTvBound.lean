@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Song Liu, "Estimating the Arc Length of the
-   Optimal ROC Curve and Lower Bounding the Maximal AUC", arXiv:2110.09651v1,
+   Optimal ROC Curve and Lower Bounding the Maximal AUC", arXiv:2110.09651v3,
    https://arxiv.org/abs/2110.09651. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import TauCeti.Probability.Density
 
 Formalization of Section 4.1 (Fenchel conjugate, Eq. (5) variational representation, and
 Proposition 3) and Appendix C of Song Liu, *Estimating the Arc Length of the Optimal ROC Curve and
-Lower Bounding the Maximal AUC* (`arXiv:2110.09651v1`,
+Lower Bounding the Maximal AUC* (`arXiv:2110.09651v3`,
 `neurips_2022.tex`):
 
 * **Convex conjugate of `rocDivGenerator`**:
@@ -60,7 +60,7 @@ Lower Bounding the Maximal AUC* (`arXiv:2110.09651v1`,
 
 ## Source correspondence
 
-Anchored to `neurips_2022.tex` (`arXiv:2110.09651v1`):
+Anchored to `neurips_2022.tex` (`arXiv:2110.09651v3`):
 * Section 4.1 (`\label{sec.fench}`): `rocDivConjugate`,
   `rocDivConjugate_eq_sSup`, `variationalArcObjU`.
 * Section 4.1 (`\label{eq.roc.length}`): `variationalArcObj`,
@@ -74,7 +74,7 @@ Anchored to `neurips_2022.tex` (`arXiv:2110.09651v1`):
 
 ## Formalization notes
 
-* Section 4.1 (`arXiv:2110.09651v1`, p. 4, line 449 of `neurips_2022.tex`): the Fenchel conjugate
+* Section 4.1 (`arXiv:2110.09651v3`, p. 4, line 449 of `neurips_2022.tex`): the Fenchel conjugate
   of `g(z) = √(z ^ 2 + 1) - √2` on `[0, ∞)` is stated as `-√(1 - z' ^ 2) - √2`; the exact
   conjugate is `-√(1 - z' ^ 2) + √2` (witnessed by `rocDivConjugate_witness_ne_paper`).
 -/

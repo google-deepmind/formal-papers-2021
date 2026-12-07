@@ -1,14 +1,16 @@
-# Singular Backward Stochastic Nonlinear Volterra Integral Equations (`arXiv:2109.08950v1`)
+# Singular Backward Stochastic Nonlinear Volterra Integral Equations (`arXiv:2109.08950v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Arzu Ahmadova and Nazim I. Mahmudov, *"Picard approximation of a
-singular backward stochastic nonlinear Volterra integral equation"* (`arXiv:2109.08950v1`, submitted
+singular backward stochastic nonlinear Volterra integral equation"* (`arXiv:2109.08950v2`, submitted
 2021-09-18; source in `main.tex`).
 
 ## Formalization Notes
 
 This document records statement discrepancies found while formalizing Arzu Ahmadova and Nazim I.
 Mahmudov, *"Picard approximation of a singular backward stochastic nonlinear Volterra integral
-equation"* (`arXiv:2109.08950v1`, submitted 2021-09-18; source file `main.tex`).
+equation"* (`arXiv:2109.08950v2`, submitted 2021-09-18; source file `main.tex`).
 
 All formal disproofs and non-vacuity theorems below are verified in Lean 4 strictly under standard
 Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), retaining every standing and local
@@ -16,7 +18,7 @@ hypothesis on genuine Hilbert-space carriers (`Papers.arxiv_2109_08950.exists_jo
 
 ---
 
-### 1. Refuted Key Results
+### 1. Statement Discrepancies and Counterexamples
 
 ### 1.1 Lemma 2.1 (Eq. `(2.2)`, `main.tex:192-204`)
 
@@ -149,7 +151,7 @@ continuous on $[0, T]$. Taking expectations in the mild-solution equation gives
 $$\mathbf{E}[x(t)] = \mathbf{1}_{t \le T/2} \frac{(T - t)^\alpha}{\alpha} v_0,$$
 which has a jump discontinuity at $t = T/2$ of magnitude $\frac{(T/2)^\alpha}{\alpha} \|v_0\| > 0$,
 so no mild solution exists in $M[0, T]$. In addition, the paper's proof (`main.tex:589-650`)
-relies on the refuted estimates in Lemma 2.1 and Lemmas 3.1–3.4.
+relies on the estimates in Lemma 2.1 and Lemmas 3.1–3.4.
 
 - **Formalization**: `Papers.arxiv_2109_08950.theorem_3_1_counterexample`,
   `Papers.arxiv_2109_08950.not_theorem_3_1`,
@@ -214,59 +216,6 @@ estimates and main existence theorem do not hold as stated even under all standi
 formalization proves all compiled definitions, non-vacuity checks, and the degenerate literal
 endpoint $T_0 = T$ of Lemma 3.4, and provides a formal counterexample to Lemma 2.1, Lemmas 3.1–3.3, the strict
 $T_0 < T$ form of Lemma 3.4, and Theorem 3.1 by explicit counterexamples.
-
-## Refuted Key Results
-
-Every compiled claim in `main.tex` is directly formalized or
-refuted below (zero claims are omitted; Section 4 contains only prose remarks):
-
-- **Lemma 2.1** (Eq. `(2.2)`, `main.tex:192-204`, `arXiv:2109.08950v1`): Refuted
-  under all standing assumptions via three independent counterexamples: deterministic $T$-scaling
-  (`T = 2^{-8}`, `α = 3/4`, `f ≡ v₀`, refuted by `Papers.arxiv_2109_08950.not_lemma_2_1`,
-  `Papers.arxiv_2109_08950.not_lemma_2_1_of_basis`,
-  `Papers.arxiv_2109_08950.deterministicTScaling_gt_rhs_of_mildSolution`, and
-  `Papers.arxiv_2109_08950.not_lemma_2_1_infiniteDimensional`), fixed-$t$
-  evaluation of `f(t, r)` (`f(t, s) = t v₀`, `t = 0`, arbitrary `T > 0` and `α ∈ (1/2, 1)`,
-  refuted by `Papers.arxiv_2109_08950.not_lemma_2_1_fixedT_of_basis`), and stochastic $y$-term
-  scaling with `f = 0, g = 0` (`ξ = β_{k₀}(T) v₀`, `α = 3/4`, `T = 10000`, refuted by
-  `Papers.arxiv_2109_08950.not_lemma_2_1_zero_f_g`,
-  `Papers.arxiv_2109_08950.not_lemma_2_1_zero_f_g_infiniteDimensional`, and
-  `Papers.arxiv_2109_08950.stochasticYScaling_yEnergyNormSq_unique`). See [Formalization Notes](#formalization-notes).
-- **Lemma 3.1** (Eqs. `(3.3)`, `(3.4)`, `main.tex:419-428`, `arXiv:2109.08950v1`): Refuted
-  both for `a = 0` (`Papers.arxiv_2109_08950.not_lemma_3_1_a_zero`,
-  `Papers.arxiv_2109_08950.lemma_3_1_counterexample_a_zero`), for strictly positive `a, b, c`
-  (`Papers.arxiv_2109_08950.not_lemma_3_1`,
-  `Papers.arxiv_2109_08950.not_lemma_3_1_infiniteDimensional`,
-  `Papers.arxiv_2109_08950.lemma_3_1_counterexample_a_pos`), and for the `(3.4)` `y`-energy
-  bound on infinite-dimensional separable Hilbert spaces (`Papers.arxiv_2109_08950.not_lemma_3_1_y_bound`).
-  See [Formalization Notes](#formalization-notes).
-- **Lemma 3.2** (Eq. `(3.7)`, `main.tex:474-481`, `arXiv:2109.08950v1`): Refuted
-  with `a = b = c = 1`, `ρ = id`, `f(x) = x`, `g = 0`, `ξ = v₀ ≠ 0`, `α = 3/4`, `T = 2^{-14}` by
-  `Papers.arxiv_2109_08950.not_lemma_3_2`,
-  `Papers.arxiv_2109_08950.not_lemma_3_2_infiniteDimensional`, and
-  `Papers.arxiv_2109_08950.lemma_3_2_counterexample`. See [Formalization Notes](#formalization-notes).
-- **Lemma 3.3** (`main.tex:504-510`, `arXiv:2109.08950v1`): Positivity `C₄ > 0`
-  refuted at `a = 0` (`Papers.arxiv_2109_08950.not_lemma_3_3_constC4_pos`,
-  `Papers.arxiv_2109_08950.lemma_3_3_counterexample_a_zero`), and the `C₄(0)(T - t)` bound
-  refuted for `a, b, c > 0` (`ξ = 10 v₀`, `Papers.arxiv_2109_08950.not_lemma_3_3`,
-  `Papers.arxiv_2109_08950.not_lemma_3_3_infiniteDimensional`,
-  `Papers.arxiv_2109_08950.lemma_3_3_counterexample_a_pos`). See [Formalization Notes](#formalization-notes).
-- **Lemma 3.4** (`main.tex:527-532`, `arXiv:2109.08950v1`): Literal `T₀ ≤ T` proved
-  at the degenerate endpoint `T₀ = T` (`Papers.arxiv_2109_08950.lemma_3_4_literal`); the
-  non-degenerate `T₀ < T` version used in `main.tex:546, 569, 649` refuted by
-  `Papers.arxiv_2109_08950.not_lemma_3_4_strict`,
-  `Papers.arxiv_2109_08950.not_lemma_3_4_strict_infiniteDimensional`, and
-  `Papers.arxiv_2109_08950.lemma_3_4_strict_counterexample`. See [Formalization Notes](#formalization-notes).
-- **Theorem 3.1** (`main.tex:586-588`, `arXiv:2109.08950v1`): Directly refuted under all standing
-  hypotheses via piecewise-in-`t` Carathéodory drift `f(t, s, ω, x, y) = 1_{t ≤ T/2} v₀` (`g = 0`,
-  `ξ = 0`, `ρ = id`, `a = b = c = 1`, `α = 3/4`, `T = 2^{-8}`) by
-  `Papers.arxiv_2109_08950.not_theorem_3_1`,
-  `Papers.arxiv_2109_08950.not_theorem_3_1_infiniteDimensional`, and
-  `Papers.arxiv_2109_08950.theorem_3_1_counterexample` (and its proof in `main.tex:589-650`
-  also depends on refuted Lemma 2.1 and Lemmas 3.1–3.4). See [Formalization Notes](#formalization-notes).
-
-All compiled definitions, assumptions, lemmas, and theorems in `main.tex` (including Theorem 3.1)
-are directly formalized or refuted above.
 
 ## Module Structure
 

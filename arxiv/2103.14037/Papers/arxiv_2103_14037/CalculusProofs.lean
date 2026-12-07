@@ -26,7 +26,7 @@ import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 
 Formalization of the two alternative elementary calculus proofs from Section 2 and the main
 theorem of Yogesh J. Bagul and Ramkrishna M. Dhaigude, *Alternative proofs of Shafer's inequality
-for inverse hyperbolic tangent*, `arXiv:2103.14037v1`.
+for inverse hyperbolic tangent*, `arXiv:2103.14037v2`.
 
 ## Main declarations
 
@@ -47,7 +47,7 @@ for inverse hyperbolic tangent*, `arXiv:2103.14037v1`.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2103.14037v1`):
+- `main.tex` (`arXiv:2103.14037v2`):
   - Theorem (``, ``, lines 69–74): main inequality on $(0, \sqrt{15}/4)$.
   - Section 2, First simple proof of Theorem (lines 116–131): positivity of $f(t)$ via
     $f^{(4)}(t) = 16 t^2 \sinh^2 t + 16 t \cosh t (t \cosh t - \sinh t) > 0$.

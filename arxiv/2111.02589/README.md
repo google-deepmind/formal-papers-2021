@@ -1,5 +1,7 @@
 # Decomposition of High-Rank Factorized Unitary Coupled-Cluster Operators (`arXiv:2111.02589`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Luogen Xu, Joseph T. Lee, and J. K. Freericks, *"Decomposition of high-rank factorized unitary coupled-cluster operators using ancilla and multi-qubit controlled low-rank counterparts"* (`arXiv:2111.02589`, DOI `10.1103/PhysRevA.105.012406`).
 
 All definitions and theorems are proved inside `namespace Papers.arxiv_2111_02589` unconditionally under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`, zero `megatheorem` axioms, and zero open-conjecture hypotheses. All five high-rank decomposition tables (quadruples, triples, quintuples, 2-4 sextuples, and 3-3 sextuples) are proved exact on the intended $(p + q)$-electron sector and valid ancilla-zero subspace, together with a formal counterexample on 5-electron states and a full-Fock-space 0-controlled repair (see [Formalization Notes](#formalization-notes)).
@@ -9,7 +11,7 @@ All definitions and theorems are proved inside `namespace Papers.arxiv_2111_0258
 - **Title**: *Decomposition of high-rank factorized unitary coupled-cluster operators using ancilla and multi-qubit controlled low-rank counterparts*
 - **Author(s)**: Luogen Xu, Joseph T. Lee, J. K. Freericks
 - **Copyright**: Copyright © 2021 Luogen Xu, Joseph T. Lee, J. K. Freericks (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.02589 (`arXiv:2111.02589`); DOI: https://doi.org/10.1103/PhysRevA.105.012406
+- **Source**: https://arxiv.org/abs/2111.02589 (`arXiv:2111.02589v1`); DOI: https://doi.org/10.1103/PhysRevA.105.012406
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

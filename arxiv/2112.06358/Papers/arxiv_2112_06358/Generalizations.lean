@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dongwei Zhao, Hao Wang, Jianwei Huang,
-   Xiaojun Lin, "Time-of-use Pricing for Energy Storage Investment", arXiv:2112.06358 (v1),
+   Xiaojun Lin, "Time-of-use Pricing for Energy Storage Investment", arXiv:2112.06358 (v3),
    https://arxiv.org/abs/2112.06358. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 
 Formalization under standard Lean axioms of the two model generalizations in Appendices H and I
 of Dongwei Zhao, Hao Wang, Jianwei Huang, and Xiaojun Lin, *"Time-of-use Pricing for Energy
-Storage Investment"* (`arXiv:2112.06358v1`).
+Storage Investment"* (`arXiv:2112.06358v3`).
 
 ## Main declarations
 
@@ -59,7 +59,7 @@ Storage Investment"* (`arXiv:2112.06358v1`).
 
 ## Formalization Notes
 
-* Appendix H (`Appendix.tex` lines 1049–1088, `arXiv:2112.06358v1`): the Period-2 display states
+* Appendix H (`Appendix.tex` lines 1049–1088, `arXiv:2112.06358v3`): the Period-2 display states
   `s_k ≤ D_k^p` (alongside the typographical grouping `(p^p D_k^p - q_k - s_k)` for
   `p^p * (D_k^p - q_k - s_k)`), while the Stage-II derivation in `Appendix.tex` lines 1080–1081
   reduces storage sizing for `p^Δ > e_k` to the residual inelastic peak demand

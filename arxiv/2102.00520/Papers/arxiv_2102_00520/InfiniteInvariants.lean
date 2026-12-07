@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Edileno de Almeida Santos, Sergio
    Rodrigues, "Positive characteristic Darboux-Jouanolou integrability of differential forms",
-   arXiv:2102.00520, https://arxiv.org/abs/2102.00520, DOI:
+   arXiv:2102.00520v1, https://arxiv.org/abs/2102.00520v1, DOI:
    https://doi.org/10.1016/j.jpaa.2022.107195. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -29,9 +29,9 @@ import TauCeti.RingTheory.MvPolynomial.RestrictTotalDegree
 /-!
 # Darboux–Jouanolou Theorem in Characteristic `0` and Infinite Invariant Hypersurfaces
 
-Formalizes the characteristic-`0` Darboux–Jouanolou theorem (`\label{T:Main}`, `main.tex:158,
-639-678`) and the infinite invariant hypersurface characterization (`\label{T:InfiniteInvariants}`,
-`main.tex:747-781`) inside `namespace Papers.«arxiv-2102.00520»`:
+Formalizes the characteristic-`0` Darboux–Jouanolou theorem (Theorem 5.3 / Theorem A,
+`main.tex:158-161, 639-678`) and the infinite invariant hypersurface characterization
+(Theorem 5.8, `main.tex:747-781`) inside `namespace Papers.arxiv_2102_00520`:
 
 1. `theorem_infiniteInvariants_mp_charP`: in prime characteristic `p > 0`, a rational first
    integral of a polynomial `r`-form `ω` yields arbitrarily many pairwise distinct invariant
@@ -40,12 +40,19 @@ Formalizes the characteristic-`0` Darboux–Jouanolou theorem (`\label{T:Main}`,
 3. `theorem_infiniteInvariants_mp` and `set_infinite_invariant_ideals_of_rationalFirstIntegral`:
    unconditional existence of infinitely many invariant irreducible polynomials (and principal
    invariant prime ideals) over an arbitrary field `K`.
-4. `theorem_main_charZero`: characteristic-`0` Darboux–Jouanolou theorem (`T:Main`): if `1 ≤ r < n`,
-   `1 ≤ d`, `ω ∈ polyFormsOfDegree K n r d`, and `ω` admits `N + r + 1` pairwise distinct invariant
-   irreducible polynomials with `N = Module.finrank K (polyFormsOfDegree K n (r + 1) (d - 1))`,
-   then `ω` admits a rational first integral.
-5. `theorem_infiniteInvariants_charZero`: full equivalence (`T:InfiniteInvariants`) over any
-   characteristic-`0` field `K` and for all `n, r : ℕ`.
+4. `theorem_main_charZero`: characteristic-`0` Darboux–Jouanolou theorem (Theorem 5.3 / Theorem A,
+   `main.tex:158-161, 639-678`): if `1 ≤ r`, `1 ≤ d`, `ω ∈ polyFormsOfDegree K n r d`, and
+   `ω` admits `N + r + 1` pairwise distinct invariant irreducible polynomials with
+   `N = Module.finrank K (polyFormsOfDegree K n (r + 1) (d - 1))`, then `ω` admits a rational
+   first integral.
+5. `theorem_infiniteInvariants_charZero`: full equivalence (Theorem 5.8, `main.tex:747-781`) over
+   any characteristic-`0` field `K` and for all `n, r : ℕ`.
+6. `theorem_infiniteInvariants_finite`: full equivalence (Theorem 5.8, `main.tex:747-781`) over
+   any finite field `K` and for all `n, r : ℕ`.
+7. `corollary_field_charZero`: characteristic-`0` vector-field Darboux–Jouanolou criterion
+   (Corollary 5.4, `main.tex:693-699`).
+8. `theorem_main2_charZero`: characteristic-`0` first-integral / integrating-factor criterion
+   (Theorem 6.6 / Theorem B, `main.tex:181-183, 903-940`).
 -/
 
 public section
@@ -301,7 +308,7 @@ section InfiniteInvariantsForward
 
 /-- In prime characteristic `p > 0`, if a polynomial `r`-form `ω` admits a rational first
 integral, then `ω` admits arbitrarily many pairwise distinct invariant irreducible polynomials
-(`T:InfiniteInvariants`, `main.tex:747-781`, forward direction). -/
+(Theorem 5.8, `main.tex:747-781`, forward direction). -/
 theorem theorem_infiniteInvariants_mp_charP (K : Type*) [Field K] {n r p : ℕ}
     [Fact p.Prime] [CharP K p]
     (ω : ↥(⋀[MvPolynomial (Fin n) K]^r Ω[MvPolynomial (Fin n) K⁄K]))
@@ -339,7 +346,7 @@ theorem theorem_infiniteInvariants_mp_charP (K : Type*) [Field K] {n r p : ℕ}
 
 /-- In characteristic `0`, if a polynomial `r`-form `ω` admits a rational first integral, then
 `ω` admits arbitrarily many pairwise distinct invariant irreducible polynomials
-(`T:InfiniteInvariants`, `main.tex:747-781`, forward direction). -/
+(Theorem 5.8, `main.tex:747-781`, forward direction). -/
 theorem theorem_infiniteInvariants_mp_charZero (K : Type*) [Field K] [CharZero K] {n r : ℕ}
     (ω : ↥(⋀[MvPolynomial (Fin n) K]^r Ω[MvPolynomial (Fin n) K⁄K]))
     (hInt : ∃ f : FractionRing (MvPolynomial (Fin n) K),
@@ -381,7 +388,7 @@ theorem theorem_infiniteInvariants_mp_charZero (K : Type*) [Field K] [CharZero K
 
 /-- Over any field `K`, if a polynomial `r`-form `ω` admits a rational first integral, then `ω`
 admits arbitrarily many pairwise distinct invariant irreducible polynomials
-(`T:InfiniteInvariants`, `main.tex:747-781`, forward direction). -/
+(Theorem 5.8, `main.tex:747-781`, forward direction). -/
 theorem theorem_infiniteInvariants_mp (K : Type*) [Field K] {n r : ℕ}
     (ω : ↥(⋀[MvPolynomial (Fin n) K]^r Ω[MvPolynomial (Fin n) K⁄K]))
     (hInt : ∃ f : FractionRing (MvPolynomial (Fin n) K),
@@ -399,7 +406,7 @@ theorem theorem_infiniteInvariants_mp (K : Type*) [Field K] {n r : ℕ}
 
 /-- Over any field `K`, if a polynomial `r`-form `ω` admits a rational first integral, then the
 set of principal ideals generated by invariant irreducible polynomials of `ω` is infinite
-(`T:InfiniteInvariants`, `main.tex:747-750`). -/
+(Theorem 5.8, `main.tex:747-750`). -/
 theorem set_infinite_invariant_ideals_of_rationalFirstIntegral (K : Type*) [Field K] {n r : ℕ}
     (ω : ↥(⋀[MvPolynomial (Fin n) K]^r Ω[MvPolynomial (Fin n) K⁄K]))
     (hInt : ∃ f : FractionRing (MvPolynomial (Fin n) K),
@@ -460,13 +467,125 @@ private lemma finrank_ker_cofactorMap_ge {K : Type*} [Field K] {n r d : ℕ}
   change m ≤ Module.finrank K V + Module.finrank K T.ker
   omega
 
-/-- Characteristic-`0` Darboux–Jouanolou theorem (`\label{T:Main}`, `main.tex:158, 639-678`):
-for `[CharZero K]`, `1 ≤ r < n`, `1 ≤ d`, and `ω ∈ polyFormsOfDegree K n r d`, if `ω` admits
-`N + r + 1` pairwise distinct invariant irreducible polynomials where
-`N = Module.finrank K (polyFormsOfDegree K n (r + 1) (d - 1))`, then `ω` admits a rational
-first integral. -/
+private lemma D_rat_X_zero_ne_zero (K : Type*) [Field K] {n : ℕ} (hn : 1 ≤ n) :
+    D K (FractionRing (MvPolynomial (Fin n) K))
+      (algebraMap (MvPolynomial (Fin n) K) _ (X ⟨0, hn⟩)) ≠ 0 := by
+  intro h0
+  have h := congrArg (fun ξ ↦ (ratKaehlerBasis K n).repr ξ ⟨0, hn⟩) h0
+  rw [← ratKaehlerBasis_apply, Module.Basis.repr_self, Finsupp.single_eq_same, map_zero,
+    Finsupp.zero_apply] at h
+  exact one_ne_zero h
+
+private lemma exists_rationalFirstIntegral_of_gt_dim {K : Type*} [Field K] {n r : ℕ}
+    (hn : 1 ≤ n) (hr : n < r)
+    (ω : ↥(⋀[MvPolynomial (Fin n) K]^r Ω[MvPolynomial (Fin n) K⁄K])) :
+    ∃ f : FractionRing (MvPolynomial (Fin n) K),
+      IsRationalFirstIntegral K n (toRatForm K n r ω) f := by
+  let R := MvPolynomial (Fin n) K
+  let S := FractionRing R
+  have hω0 : ω = 0 := by
+    apply ((polyKaehlerBasis K n).exteriorPower r).repr.injective
+    ext s
+    have hcard : s.1.card = r := Set.powersetCard.mem_iff.mp s.2
+    exact absurd hcard (by have := s.1.card_le_univ; simp at this; omega)
+  have hωS : (toRatForm K n r ω : ExteriorAlgebra S Ω[S⁄K]) = 0 := by
+    rw [hω0, map_zero, ZeroMemClass.coe_zero]
+  exact ⟨algebraMap R S (X ⟨0, hn⟩), (isRationalFirstIntegral_iff K n).mpr
+    ⟨D_rat_X_zero_ne_zero K hn, by rw [hωS, zero_mul]⟩⟩
+
+private lemma exists_rationalFirstIntegral_of_eq_dim {K : Type*} [Field K] {n : ℕ}
+    (hn : 1 ≤ n)
+    (ω : ↥(⋀[MvPolynomial (Fin n) K]^n Ω[MvPolynomial (Fin n) K⁄K])) :
+    ∃ f : FractionRing (MvPolynomial (Fin n) K),
+      IsRationalFirstIntegral K n (toRatForm K n n ω) f := by
+  let R := MvPolynomial (Fin n) K
+  let S := FractionRing R
+  let x₀ : S := algebraMap R S (X ⟨0, hn⟩)
+  have hwedge : (toRatForm K n n ω : ExteriorAlgebra S Ω[S⁄K]) *
+      ExteriorAlgebra.ι S (D K S x₀) = 0 := by
+    let b := (ratKaehlerBasis K n).exteriorPower n
+    have hsum : toRatForm K n n ω = ∑ s : Set.powersetCard (Fin n) n,
+        (b.repr (toRatForm K n n ω) s) • b s := (b.sum_repr (toRatForm K n n ω)).symm
+    have hcoe : (toRatForm K n n ω : ExteriorAlgebra S Ω[S⁄K]) =
+        ∑ s : Set.powersetCard (Fin n) n,
+          (b.repr (toRatForm K n n ω) s) • (b s : ExteriorAlgebra S Ω[S⁄K]) := by
+      have h := congrArg Subtype.val hsum
+      simpa only [Submodule.coe_sum, Submodule.coe_smul] using h
+    rw [hcoe, Finset.sum_mul]
+    refine Finset.sum_eq_zero fun s _ ↦ ?_
+    rw [smul_mul_assoc]
+    have hmem : (⟨0, hn⟩ : Fin n) ∈ s.1 := by
+      have hs_card : s.1.card = n := Set.powersetCard.mem_iff.mp s.2
+      have hs_univ : s.1 = Finset.univ :=
+        Finset.eq_univ_of_card s.1 (hs_card.trans (Fintype.card_fin n).symm)
+      rw [hs_univ]
+      exact Finset.mem_univ _
+    have h_ι_swap_right : ∀ {k : ℕ} (v : Fin k → Ω[S⁄K]) (x : Ω[S⁄K]),
+        ExteriorAlgebra.ιMulti S k v * ExteriorAlgebra.ι S x =
+          (-1 : S) ^ k • (ExteriorAlgebra.ι S x * ExteriorAlgebra.ιMulti S k v) := by
+      intro k
+      induction k with
+      | zero =>
+        intro v x
+        rw [ExteriorAlgebra.ιMulti_zero_apply, pow_zero, one_smul, one_mul, mul_one]
+      | succ k ih =>
+        intro v x
+        have hswap : ∀ a b : Ω[S⁄K], ExteriorAlgebra.ι S a * ExteriorAlgebra.ι S b =
+            -(ExteriorAlgebra.ι S b * ExteriorAlgebra.ι S a) := fun a b ↦
+          eq_neg_of_add_eq_zero_right (ExteriorAlgebra.ι_add_mul_swap (R := S) b a)
+        rw [ExteriorAlgebra.ιMulti_succ_apply, mul_assoc, ih (Matrix.vecTail v) x, mul_smul_comm,
+          ← mul_assoc, hswap (v 0) x, neg_mul, mul_assoc, smul_neg, ← neg_smul, pow_succ',
+          neg_one_mul]
+    have h_ι_mul : ∀ {k : ℕ} (v : Fin k → Ω[S⁄K]) (i : Fin k),
+        ExteriorAlgebra.ιMulti S k v * ExteriorAlgebra.ι S (v i) = 0 := by
+      intro k v i
+      induction k with
+      | zero => exact i.elim0
+      | succ k ih =>
+        induction i using Fin.cases with
+        | zero =>
+          rw [ExteriorAlgebra.ιMulti_succ_apply, mul_assoc,
+            h_ι_swap_right (Matrix.vecTail v) (v 0),
+            mul_smul_comm, ← mul_assoc, ExteriorAlgebra.ι_sq_zero, zero_mul, smul_zero]
+        | succ i' =>
+          rw [ExteriorAlgebra.ιMulti_succ_apply, mul_assoc]
+          change ExteriorAlgebra.ι S (v 0) * (ExteriorAlgebra.ιMulti S k (Matrix.vecTail v) *
+            ExteriorAlgebra.ι S (Matrix.vecTail v i')) = 0
+          rw [ih (Matrix.vecTail v) i', mul_zero]
+    rw [exteriorPower.basis_apply, exteriorPower.ιMulti_family, exteriorPower.ιMulti_apply_coe]
+    have hs_card : s.1.card = n := Set.powersetCard.mem_iff.mp s.2
+    obtain ⟨j, hj⟩ : ∃ j : Fin n, Finset.orderEmbOfFin s.1 hs_card j = ⟨0, hn⟩ := by
+      have hmem' : (⟨0, hn⟩ : Fin n) ∈ (s.1 : Set (Fin n)) := hmem
+      rw [← Finset.range_orderEmbOfFin s.1 hs_card] at hmem'
+      exact hmem'
+    have h0 := h_ι_mul (⇑(ratKaehlerBasis K n) ∘ ⇑(Set.powersetCard.ofFinEmbEquiv.symm s)) j
+    have hj' : (⇑(ratKaehlerBasis K n) ∘ ⇑(Set.powersetCard.ofFinEmbEquiv.symm s)) j =
+        D K S x₀ := by
+      have hsymm : (Set.powersetCard.ofFinEmbEquiv.symm s : Fin n ↪o Fin n) =
+          Finset.orderEmbOfFin s.1 hs_card := by
+        ext k
+        rfl
+      rw [Function.comp_apply, hsymm, hj, ratKaehlerBasis_apply]
+    rw [hj'] at h0
+    rw [h0, smul_zero]
+  exact ⟨x₀, (isRationalFirstIntegral_iff K n).mpr ⟨D_rat_X_zero_ne_zero K hn, hwedge⟩⟩
+
+private lemma exists_rationalFirstIntegral_of_ge_dim {K : Type*} [Field K] {n r : ℕ}
+    (hn : 1 ≤ n) (hnr : n ≤ r)
+    (ω : ↥(⋀[MvPolynomial (Fin n) K]^r Ω[MvPolynomial (Fin n) K⁄K])) :
+    ∃ f : FractionRing (MvPolynomial (Fin n) K),
+      IsRationalFirstIntegral K n (toRatForm K n r ω) f := by
+  rcases eq_or_lt_of_le hnr with rfl | hlt
+  · exact exists_rationalFirstIntegral_of_eq_dim hn ω
+  · exact exists_rationalFirstIntegral_of_gt_dim hn hlt ω
+
+/-- Characteristic-`0` Darboux–Jouanolou theorem (Theorem 5.3 / Theorem A,
+`main.tex:158-161, 639-678`): for `[CharZero K]`, `1 ≤ r`, `1 ≤ d`, and
+`ω ∈ polyFormsOfDegree K n r d`, if `ω` admits `N + r + 1` pairwise distinct invariant irreducible
+polynomials where `N = Module.finrank K (polyFormsOfDegree K n (r + 1) (d - 1))`, then `ω` admits
+a rational first integral. -/
 theorem theorem_main_charZero (K : Type*) [Field K] [CharZero K] {n r d : ℕ}
-    (hr1 : 1 ≤ r) (hrn : r < n) (_hd1 : 1 ≤ d)
+    (hr1 : 1 ≤ r) (_hd1 : 1 ≤ d)
     (ω : ↥(⋀[MvPolynomial (Fin n) K]^r Ω[MvPolynomial (Fin n) K⁄K]))
     (hω : ω ∈ polyFormsOfDegree K n r d)
     (F : Fin (Module.finrank K (polyFormsOfDegree K n (r + 1) (d - 1)) + r + 1) →
@@ -477,92 +596,100 @@ theorem theorem_main_charZero (K : Type*) [Field K] [CharZero K] {n r d : ℕ}
     ∃ f : FractionRing (MvPolynomial (Fin n) K),
       IsRationalFirstIntegral K n (toRatForm K n r ω) f := by
   classical
-  let R := MvPolynomial (Fin n) K
-  let S := FractionRing R
-  let N := Module.finrank K (polyFormsOfDegree K n (r + 1) (d - 1))
-  let M := N + r + 1
-  let V := polyFormsOfDegree K n (r + 1) (d - 1)
-  let T : (Fin M → K) →ₗ[K] V :=
-    LinearMap.lsum K (fun _ : Fin M ↦ K) K fun i ↦
-      LinearMap.id.smulRight
-        (⟨cofactor K n ω (F i), cofactor_mem_polyFormsOfDegree K n hω (hInv i)⟩ : V)
-  have hker_ge : r + 1 ≤ Module.finrank K T.ker := by
-    have h := finrank_ker_cofactorMap_ge ω hω M F hInv
-    dsimp [M, N, V, T] at h ⊢
-    omega
-  obtain ⟨v_sub, hv_li⟩ := exists_linearIndependent_of_le_finrank hker_ge
-  let v : Fin (r + 1) → Fin M → K := fun s ↦ (v_sub s : Fin M → K)
-  have hv_ind : LinearIndependent K v :=
-    hv_li.map' T.ker.subtype (LinearMap.ker_eq_bot_of_injective T.ker.subtype_injective)
-  have hv_ker : ∀ s : Fin (r + 1), (∑ j : Fin M, v s j • cofactor K n ω (F j)) = 0 := by
-    intro s
-    have hs : T (v s) = 0 := (v_sub s).2
-    have hval := congrArg Subtype.val hs
-    simpa [T, LinearMap.lsum_apply] using hval
-  let Φ : (Fin M → K) →ₗ[K] Ω[S⁄K] :=
-    LinearMap.lsum K (fun _ : Fin M ↦ K) K fun j ↦
-      LinearMap.id.smulRight (polyDlog K n (F j))
-  have hΦ_inj : Φ.ker = ⊥ := by
-    rw [LinearMap.ker_eq_bot]
-    intro c₁ c₂ hc
-    have hli := jouanolou_linearIndependent_charZero K n F hIrr (fun a b hab ↦ hDist hab)
-    have hsub : (∑ j : Fin M, (c₁ j - c₂ j) • polyDlog K n (F j)) = 0 := by
-      simp only [sub_smul, Finset.sum_sub_distrib]
-      exact sub_eq_zero.mpr (by simpa [Φ, LinearMap.lsum_apply] using hc)
-    ext j
-    exact sub_eq_zero.mp (Fintype.linearIndependent_iff.mp hli (fun j ↦ c₁ j - c₂ j) hsub j)
-  let η : Fin (r + 1) → Ω[S⁄K] := fun s ↦ Φ (v s)
-  have hη_eq : ∀ s : Fin (r + 1), η s = ∑ j : Fin M, v s j • polyDlog K n (F j) := by
-    intro s
-    simp [η, Φ, LinearMap.lsum_apply]
-  have hη_ind : LinearIndependent K η := hv_ind.map' Φ hΦ_inj
-  have hη_mem : ∀ s : Fin (r + 1), η s ∈ tangentOneForms K n (toRatForm K n r ω) := by
-    intro s
-    rw [mem_tangentOneForms_iff, hη_eq s, map_sum, Finset.mul_sum]
-    have hterm : ∀ j : Fin M,
-        (toRatForm K n r ω : ExteriorAlgebra S Ω[S⁄K]) *
-          ExteriorAlgebra.ι S (v s j • polyDlog K n (F j)) =
-        algebraMap K S (v s j) •
-          (toRatForm K n (r + 1) (cofactor K n ω (F j)) : ExteriorAlgebra S Ω[S⁄K]) := by
-      intro j
-      have hsm : (v s j • polyDlog K n (F j) : Ω[S⁄K]) =
-          algebraMap K S (v s j) • polyDlog K n (F j) :=
-        (algebraMap_smul S (v s j) (polyDlog K n (F j))).symm
-      rw [hsm, map_smul, mul_smul_comm, toRatForm_cofactor_eq K n (hInv j)]
-    simp_rw [hterm]
-    have hrel := congrArg (fun ξ : ↥(⋀[R]^(r + 1) Ω[R⁄K]) ↦
-      (toRatForm K n (r + 1) ξ : ExteriorAlgebra S Ω[S⁄K])) (hv_ker s)
-    rw [map_sum, Submodule.coe_sum, map_zero, ZeroMemClass.coe_zero] at hrel
-    rw [← hrel]
-    refine Finset.sum_congr rfl fun j _ ↦ ?_
-    have hsmR : v s j • cofactor K n ω (F j) =
-        (MvPolynomial.C (v s j) : R) • cofactor K n ω (F j) := by
-      ext
-      rw [Submodule.coe_smul_of_tower, Submodule.coe_smul, MvPolynomial.C_eq_algebraMap,
-        algebraMap_smul]
-    rw [hsmR, coe_toRatForm_apply, coe_toRatForm_apply, Submodule.coe_smul,
-      KaehlerDifferential.mapExterior_smul, IsScalarTower.toAlgHom_apply,
-      MvPolynomial.C_eq_algebraMap, ← IsScalarTower.algebraMap_apply]
-  have hη_closed : ∀ s : Fin (r + 1),
-      deRhamDiff K S (ExteriorAlgebra.ι S (η s)) = 0 := by
-    intro s
-    refine deRhamDiff_eq_zero_of_isConstLogarithmicOneForm K n ?_
-    rw [isConstLogarithmicOneForm_iff]
-    exact ⟨M, F, v s, hIrr, hη_eq s⟩
-  let η₁ : Fin r → Ω[S⁄K] := fun i ↦ η i.castSucc
-  let η₂ : Fin r → Ω[S⁄K] := fun i ↦ η i.succ
-  by_cases hτ₁ : exteriorPower.ιMulti S r η₁ = 0
-  · exact lemma_dependence_charZero K n (toRatForm K n r ω) η₁
-      (fun i ↦ hη_mem i.castSucc)
-      (hη_ind.comp Fin.castSucc (Fin.castSucc_injective r))
-      (fun i ↦ hη_closed i.castSucc) hτ₁
-  · by_cases hτ₂ : exteriorPower.ιMulti S r η₂ = 0
-    · exact lemma_dependence_charZero K n (toRatForm K n r ω) η₂
-        (fun i ↦ hη_mem i.succ)
-        (hη_ind.comp Fin.succ (Fin.succ_injective r))
-        (fun i ↦ hη_closed i.succ) hτ₂
-    · exact lemma_independence_charZero K n hr1 hrn (toRatForm K n r ω) η
-        hη_mem hη_ind hη_closed hτ₁ hτ₂
+  by_cases hn0 : n = 0
+  · subst hn0
+    have hD0 : D K (MvPolynomial (Fin 0) K) (F ⟨0, by omega⟩) ≠ 0 :=
+      ((isInvariantPoly_iff K 0).mp (hInv ⟨0, by omega⟩)).1
+    exact absurd ((D_poly_eq_zero_iff_forall_pderiv K 0 (F ⟨0, by omega⟩)).mpr fun j ↦ j.elim0) hD0
+  have hn1 : 1 ≤ n := Nat.pos_of_ne_zero hn0
+  rcases lt_or_ge r n with hrn | hnr
+  · let R := MvPolynomial (Fin n) K
+    let S := FractionRing R
+    let N := Module.finrank K (polyFormsOfDegree K n (r + 1) (d - 1))
+    let M := N + r + 1
+    let V := polyFormsOfDegree K n (r + 1) (d - 1)
+    let T : (Fin M → K) →ₗ[K] V :=
+      LinearMap.lsum K (fun _ : Fin M ↦ K) K fun i ↦
+        LinearMap.id.smulRight
+          (⟨cofactor K n ω (F i), cofactor_mem_polyFormsOfDegree K n hω (hInv i)⟩ : V)
+    have hker_ge : r + 1 ≤ Module.finrank K T.ker := by
+      have h := finrank_ker_cofactorMap_ge ω hω M F hInv
+      dsimp [M, N, V, T] at h ⊢
+      omega
+    obtain ⟨v_sub, hv_li⟩ := exists_linearIndependent_of_le_finrank hker_ge
+    let v : Fin (r + 1) → Fin M → K := fun s ↦ (v_sub s : Fin M → K)
+    have hv_ind : LinearIndependent K v :=
+      hv_li.map' T.ker.subtype (LinearMap.ker_eq_bot_of_injective T.ker.subtype_injective)
+    have hv_ker : ∀ s : Fin (r + 1), (∑ j : Fin M, v s j • cofactor K n ω (F j)) = 0 := by
+      intro s
+      have hs : T (v s) = 0 := (v_sub s).2
+      have hval := congrArg Subtype.val hs
+      simpa [T, LinearMap.lsum_apply] using hval
+    let Φ : (Fin M → K) →ₗ[K] Ω[S⁄K] :=
+      LinearMap.lsum K (fun _ : Fin M ↦ K) K fun j ↦
+        LinearMap.id.smulRight (polyDlog K n (F j))
+    have hΦ_inj : Φ.ker = ⊥ := by
+      rw [LinearMap.ker_eq_bot]
+      intro c₁ c₂ hc
+      have hli := jouanolou_linearIndependent_charZero K n F hIrr (fun a b hab ↦ hDist hab)
+      have hsub : (∑ j : Fin M, (c₁ j - c₂ j) • polyDlog K n (F j)) = 0 := by
+        simp only [sub_smul, Finset.sum_sub_distrib]
+        exact sub_eq_zero.mpr (by simpa [Φ, LinearMap.lsum_apply] using hc)
+      ext j
+      exact sub_eq_zero.mp (Fintype.linearIndependent_iff.mp hli (fun j ↦ c₁ j - c₂ j) hsub j)
+    let η : Fin (r + 1) → Ω[S⁄K] := fun s ↦ Φ (v s)
+    have hη_eq : ∀ s : Fin (r + 1), η s = ∑ j : Fin M, v s j • polyDlog K n (F j) := by
+      intro s
+      simp [η, Φ, LinearMap.lsum_apply]
+    have hη_ind : LinearIndependent K η := hv_ind.map' Φ hΦ_inj
+    have hη_mem : ∀ s : Fin (r + 1), η s ∈ tangentOneForms K n (toRatForm K n r ω) := by
+      intro s
+      rw [mem_tangentOneForms_iff, hη_eq s, map_sum, Finset.mul_sum]
+      have hterm : ∀ j : Fin M,
+          (toRatForm K n r ω : ExteriorAlgebra S Ω[S⁄K]) *
+            ExteriorAlgebra.ι S (v s j • polyDlog K n (F j)) =
+          algebraMap K S (v s j) •
+            (toRatForm K n (r + 1) (cofactor K n ω (F j)) : ExteriorAlgebra S Ω[S⁄K]) := by
+        intro j
+        have hsm : (v s j • polyDlog K n (F j) : Ω[S⁄K]) =
+            algebraMap K S (v s j) • polyDlog K n (F j) :=
+          (algebraMap_smul S (v s j) (polyDlog K n (F j))).symm
+        rw [hsm, map_smul, mul_smul_comm, toRatForm_cofactor_eq K n (hInv j)]
+      simp_rw [hterm]
+      have hrel := congrArg (fun ξ : ↥(⋀[R]^(r + 1) Ω[R⁄K]) ↦
+        (toRatForm K n (r + 1) ξ : ExteriorAlgebra S Ω[S⁄K])) (hv_ker s)
+      rw [map_sum, Submodule.coe_sum, map_zero, ZeroMemClass.coe_zero] at hrel
+      rw [← hrel]
+      refine Finset.sum_congr rfl fun j _ ↦ ?_
+      have hsmR : v s j • cofactor K n ω (F j) =
+          (MvPolynomial.C (v s j) : R) • cofactor K n ω (F j) := by
+        ext
+        rw [Submodule.coe_smul_of_tower, Submodule.coe_smul, MvPolynomial.C_eq_algebraMap,
+          algebraMap_smul]
+      rw [hsmR, coe_toRatForm_apply, coe_toRatForm_apply, Submodule.coe_smul,
+        KaehlerDifferential.mapExterior_smul, IsScalarTower.toAlgHom_apply,
+        MvPolynomial.C_eq_algebraMap, ← IsScalarTower.algebraMap_apply]
+    have hη_closed : ∀ s : Fin (r + 1),
+        deRhamDiff K S (ExteriorAlgebra.ι S (η s)) = 0 := by
+      intro s
+      refine deRhamDiff_eq_zero_of_isConstLogarithmicOneForm K n ?_
+      rw [isConstLogarithmicOneForm_iff]
+      exact ⟨M, F, v s, hIrr, hη_eq s⟩
+    let η₁ : Fin r → Ω[S⁄K] := fun i ↦ η i.castSucc
+    let η₂ : Fin r → Ω[S⁄K] := fun i ↦ η i.succ
+    by_cases hτ₁ : exteriorPower.ιMulti S r η₁ = 0
+    · exact lemma_dependence_charZero K n (toRatForm K n r ω) η₁
+        (fun i ↦ hη_mem i.castSucc)
+        (hη_ind.comp Fin.castSucc (Fin.castSucc_injective r))
+        (fun i ↦ hη_closed i.castSucc) hτ₁
+    · by_cases hτ₂ : exteriorPower.ιMulti S r η₂ = 0
+      · exact lemma_dependence_charZero K n (toRatForm K n r ω) η₂
+          (fun i ↦ hη_mem i.succ)
+          (hη_ind.comp Fin.succ (Fin.succ_injective r))
+          (fun i ↦ hη_closed i.succ) hτ₂
+      · exact lemma_independence_charZero K n hr1 hrn (toRatForm K n r ω) η
+          hη_mem hη_ind hη_closed hτ₁ hτ₂
+  · exact exists_rationalFirstIntegral_of_ge_dim hn1 hnr ω
 
 end DarbouxJouanolouCharZero
 
@@ -577,15 +704,6 @@ private lemma exists_polyForm_deg_ge_one {K : Type*} [Field K] (n r : ℕ)
     (mem_polyFormsOfDegree_iff K n).mpr fun s ↦ ?_⟩
   rw [MvPolynomial.mem_restrictTotalDegree]
   exact (Finset.le_sup (f := g) (Finset.mem_univ s)).trans (Nat.le_add_right _ 1)
-
-private lemma D_rat_X_zero_ne_zero (K : Type*) [Field K] {n : ℕ} (hn : 1 ≤ n) :
-    D K (FractionRing (MvPolynomial (Fin n) K))
-      (algebraMap (MvPolynomial (Fin n) K) _ (X ⟨0, hn⟩)) ≠ 0 := by
-  intro h0
-  have h := congrArg (fun ξ ↦ (ratKaehlerBasis K n).repr ξ ⟨0, hn⟩) h0
-  rw [← ratKaehlerBasis_apply, Module.Basis.repr_self, Finsupp.single_eq_same, map_zero,
-    Finsupp.zero_apply] at h
-  exact one_ne_zero h
 
 private lemma irred_dvd_of_invariantPoly_zero {K : Type*} [Field K] {n : ℕ}
     (c F : MvPolynomial (Fin n) K)
@@ -764,104 +882,10 @@ private lemma exists_rationalFirstIntegral_of_r_eq_zero {K : Type*} [Field K] {n
   exact ⟨algebraMap R S (X ⟨0, hn⟩), (isRationalFirstIntegral_iff K n).mpr
     ⟨D_rat_X_zero_ne_zero K hn, by rw [hωS, zero_mul]⟩⟩
 
-private lemma exists_rationalFirstIntegral_of_gt_dim {K : Type*} [Field K] {n r : ℕ}
-    (hn : 1 ≤ n) (hr : n < r)
-    (ω : ↥(⋀[MvPolynomial (Fin n) K]^r Ω[MvPolynomial (Fin n) K⁄K])) :
-    ∃ f : FractionRing (MvPolynomial (Fin n) K),
-      IsRationalFirstIntegral K n (toRatForm K n r ω) f := by
-  let R := MvPolynomial (Fin n) K
-  let S := FractionRing R
-  have hω0 : ω = 0 := by
-    apply ((polyKaehlerBasis K n).exteriorPower r).repr.injective
-    ext s
-    have hcard : s.1.card = r := Set.powersetCard.mem_iff.mp s.2
-    exact absurd hcard (by have := s.1.card_le_univ; simp at this; omega)
-  have hωS : (toRatForm K n r ω : ExteriorAlgebra S Ω[S⁄K]) = 0 := by
-    rw [hω0, map_zero, ZeroMemClass.coe_zero]
-  exact ⟨algebraMap R S (X ⟨0, hn⟩), (isRationalFirstIntegral_iff K n).mpr
-    ⟨D_rat_X_zero_ne_zero K hn, by rw [hωS, zero_mul]⟩⟩
-
-private lemma exists_rationalFirstIntegral_of_eq_dim {K : Type*} [Field K] {n : ℕ}
-    (hn : 1 ≤ n)
-    (ω : ↥(⋀[MvPolynomial (Fin n) K]^n Ω[MvPolynomial (Fin n) K⁄K])) :
-    ∃ f : FractionRing (MvPolynomial (Fin n) K),
-      IsRationalFirstIntegral K n (toRatForm K n n ω) f := by
-  let R := MvPolynomial (Fin n) K
-  let S := FractionRing R
-  let x₀ : S := algebraMap R S (X ⟨0, hn⟩)
-  have hwedge : (toRatForm K n n ω : ExteriorAlgebra S Ω[S⁄K]) *
-      ExteriorAlgebra.ι S (D K S x₀) = 0 := by
-    let b := (ratKaehlerBasis K n).exteriorPower n
-    have hsum : toRatForm K n n ω = ∑ s : Set.powersetCard (Fin n) n,
-        (b.repr (toRatForm K n n ω) s) • b s := (b.sum_repr (toRatForm K n n ω)).symm
-    have hcoe : (toRatForm K n n ω : ExteriorAlgebra S Ω[S⁄K]) =
-        ∑ s : Set.powersetCard (Fin n) n,
-          (b.repr (toRatForm K n n ω) s) • (b s : ExteriorAlgebra S Ω[S⁄K]) := by
-      have h := congrArg Subtype.val hsum
-      simpa only [Submodule.coe_sum, Submodule.coe_smul] using h
-    rw [hcoe, Finset.sum_mul]
-    refine Finset.sum_eq_zero fun s _ ↦ ?_
-    rw [smul_mul_assoc]
-    have hmem : (⟨0, hn⟩ : Fin n) ∈ s.1 := by
-      have hs_card : s.1.card = n := Set.powersetCard.mem_iff.mp s.2
-      have hs_univ : s.1 = Finset.univ :=
-        Finset.eq_univ_of_card s.1 (hs_card.trans (Fintype.card_fin n).symm)
-      rw [hs_univ]
-      exact Finset.mem_univ _
-    have h_ι_swap_right : ∀ {k : ℕ} (v : Fin k → Ω[S⁄K]) (x : Ω[S⁄K]),
-        ExteriorAlgebra.ιMulti S k v * ExteriorAlgebra.ι S x =
-          (-1 : S) ^ k • (ExteriorAlgebra.ι S x * ExteriorAlgebra.ιMulti S k v) := by
-      intro k
-      induction k with
-      | zero =>
-        intro v x
-        rw [ExteriorAlgebra.ιMulti_zero_apply, pow_zero, one_smul, one_mul, mul_one]
-      | succ k ih =>
-        intro v x
-        have hswap : ∀ a b : Ω[S⁄K], ExteriorAlgebra.ι S a * ExteriorAlgebra.ι S b =
-            -(ExteriorAlgebra.ι S b * ExteriorAlgebra.ι S a) := fun a b ↦
-          eq_neg_of_add_eq_zero_right (ExteriorAlgebra.ι_add_mul_swap (R := S) b a)
-        rw [ExteriorAlgebra.ιMulti_succ_apply, mul_assoc, ih (Matrix.vecTail v) x, mul_smul_comm,
-          ← mul_assoc, hswap (v 0) x, neg_mul, mul_assoc, smul_neg, ← neg_smul, pow_succ',
-          neg_one_mul]
-    have h_ι_mul : ∀ {k : ℕ} (v : Fin k → Ω[S⁄K]) (i : Fin k),
-        ExteriorAlgebra.ιMulti S k v * ExteriorAlgebra.ι S (v i) = 0 := by
-      intro k v i
-      induction k with
-      | zero => exact i.elim0
-      | succ k ih =>
-        induction i using Fin.cases with
-        | zero =>
-          rw [ExteriorAlgebra.ιMulti_succ_apply, mul_assoc, h_ι_swap_right (Matrix.vecTail v) (v 0),
-            mul_smul_comm, ← mul_assoc, ExteriorAlgebra.ι_sq_zero, zero_mul, smul_zero]
-        | succ i' =>
-          rw [ExteriorAlgebra.ιMulti_succ_apply, mul_assoc]
-          change ExteriorAlgebra.ι S (v 0) * (ExteriorAlgebra.ιMulti S k (Matrix.vecTail v) *
-            ExteriorAlgebra.ι S (Matrix.vecTail v i')) = 0
-          rw [ih (Matrix.vecTail v) i', mul_zero]
-    rw [exteriorPower.basis_apply, exteriorPower.ιMulti_family, exteriorPower.ιMulti_apply_coe]
-    have hs_card : s.1.card = n := Set.powersetCard.mem_iff.mp s.2
-    obtain ⟨j, hj⟩ : ∃ j : Fin n, Finset.orderEmbOfFin s.1 hs_card j = ⟨0, hn⟩ := by
-      have hmem' : (⟨0, hn⟩ : Fin n) ∈ (s.1 : Set (Fin n)) := hmem
-      rw [← Finset.range_orderEmbOfFin s.1 hs_card] at hmem'
-      exact hmem'
-    have h0 := h_ι_mul (⇑(ratKaehlerBasis K n) ∘ ⇑(Set.powersetCard.ofFinEmbEquiv.symm s)) j
-    have hj' : (⇑(ratKaehlerBasis K n) ∘ ⇑(Set.powersetCard.ofFinEmbEquiv.symm s)) j =
-        D K S x₀ := by
-      have hsymm : (Set.powersetCard.ofFinEmbEquiv.symm s : Fin n ↪o Fin n) =
-          Finset.orderEmbOfFin s.1 hs_card := by
-        ext k
-        rfl
-      rw [Function.comp_apply, hsymm, hj, ratKaehlerBasis_apply]
-    rw [hj'] at h0
-    rw [h0, smul_zero]
-  exact ⟨x₀, (isRationalFirstIntegral_iff K n).mpr ⟨D_rat_X_zero_ne_zero K hn, hwedge⟩⟩
-
-/-- Over any characteristic-`0` field `K` (and `1 ≤ n`), a polynomial `r`-form `ω` admits a
-rational first integral if and only if it admits infinitely many pairwise distinct invariant
-irreducible polynomials (`T:InfiniteInvariants`, `main.tex:747-781`). -/
+/-- Over any characteristic-`0` field `K`, a polynomial `r`-form `ω` admits a rational first
+integral if and only if it admits infinitely many pairwise distinct invariant irreducible
+polynomials (Theorem 5.8, `main.tex:747-781`). -/
 theorem theorem_infiniteInvariants_charZero (K : Type*) [Field K] [CharZero K] {n r : ℕ}
-    (hn : 1 ≤ n)
     (ω : ↥(⋀[MvPolynomial (Fin n) K]^r Ω[MvPolynomial (Fin n) K⁄K])) :
     (∃ f : FractionRing (MvPolynomial (Fin n) K),
       IsRationalFirstIntegral K n (toRatForm K n r ω) f) ↔
@@ -872,16 +896,570 @@ theorem theorem_infiniteInvariants_charZero (K : Type*) [Field K] [CharZero K] {
   constructor
   · exact theorem_infiniteInvariants_mp_charZero K ω
   · intro hInf
+    by_cases hn0 : n = 0
+    · subst hn0
+      obtain ⟨F, _, _, hInv⟩ := hInf 1
+      have hD0 := ((isInvariantPoly_iff K 0).mp (hInv 0)).1
+      exact absurd ((D_poly_eq_zero_iff_forall_pderiv K 0 (F 0)).mpr fun j ↦ j.elim0) hD0
+    have hn : 1 ≤ n := Nat.pos_of_ne_zero hn0
     rcases Nat.eq_zero_or_pos r with rfl | hr_pos
     · exact exists_rationalFirstIntegral_of_r_eq_zero hn ω hInf
-    · rcases lt_trichotomy r n with hrn | rfl | hrn
-      · obtain ⟨d, hd1, hωd⟩ := exists_polyForm_deg_ge_one n r ω
-        let N := Module.finrank K (polyFormsOfDegree K n (r + 1) (d - 1))
-        obtain ⟨F, hDist, hIrr, hInv⟩ := hInf (N + r + 1)
-        exact theorem_main_charZero K hr_pos hrn hd1 ω hωd F hDist hIrr hInv
-      · exact exists_rationalFirstIntegral_of_eq_dim hn ω
-      · exact exists_rationalFirstIntegral_of_gt_dim hn hrn ω
+    · obtain ⟨d, hd1, hωd⟩ := exists_polyForm_deg_ge_one n r ω
+      let N := Module.finrank K (polyFormsOfDegree K n (r + 1) (d - 1))
+      obtain ⟨F, hDist, hIrr, hInv⟩ := hInf (N + r + 1)
+      exact theorem_main_charZero K hr_pos hd1 ω hωd F hDist hIrr hInv
+
+private lemma deRhamDiff_ιMulti_eq_zero_of {K S : Type*} [Field K] [CommRing S] [Algebra K S] :
+    ∀ {k : ℕ} (v : Fin k → Ω[S⁄K]),
+    (∀ i, deRhamDiff K S (ExteriorAlgebra.ι S (v i)) = 0) →
+    deRhamDiff K S (ExteriorAlgebra.ιMulti S k v) = 0
+  | 0, _, _ => by rw [ExteriorAlgebra.ιMulti_zero_apply, KaehlerDifferential.deRhamDiff_one]
+  | _ + 1, v, hv => by
+    rw [ExteriorAlgebra.ιMulti_succ_apply, KaehlerDifferential.deRhamDiff_mul,
+      hv 0, deRhamDiff_ιMulti_eq_zero_of (Matrix.vecTail v) (fun j ↦ hv j.succ),
+      zero_mul, mul_zero, add_zero]
+
+private lemma deRhamDiff_inv_smul_eq_zero {K S : Type*} [Field K] [Field S] [Algebra K S]
+    {k : ℕ} {x : ExteriorAlgebra S Ω[S⁄K]} {h : S} (hh0 : h ≠ 0)
+    (v : Fin k → Ω[S⁄K])
+    (hx : x = h • (exteriorPower.ιMulti S k v : ExteriorAlgebra S Ω[S⁄K]))
+    (hv : ∀ i, deRhamDiff K S (ExteriorAlgebra.ι S (v i)) = 0) :
+    deRhamDiff K S (h⁻¹ • x) = 0 := by
+  rw [hx, smul_smul, inv_mul_cancel₀ hh0, one_smul, exteriorPower.ιMulti_apply_coe]
+  exact deRhamDiff_ιMulti_eq_zero_of v hv
+
+private lemma not_prime_dvd_prod {A : Type*} [CommRing A]
+    {ι : Type*} {π : A} (hπ : Prime π) (F : ι → A)
+    (s : Finset ι) (hnot : ∀ i ∈ s, ¬ π ∣ F i) :
+    ¬ π ∣ ∏ i ∈ s, F i := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp [hπ.not_dvd_one]
+  | @insert a s ha ih =>
+    rw [Finset.prod_insert ha]
+    intro hd
+    rcases hπ.dvd_or_dvd hd with h1 | h2
+    · exact hnot a (Finset.mem_insert_self a s) h1
+    · exact ih (fun i hi ↦ hnot i (Finset.mem_insert_of_mem hi)) h2
+
+private lemma finset_prod_dvd_of_pairwise_distinct_irred {A : Type*} [CommRing A]
+    [UniqueFactorizationMonoid A] {ι : Type*} (F : ι → A) {P : A}
+    (s : Finset ι)
+    (hIrr : ∀ i ∈ s, Irreducible (F i))
+    (hDist : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → ¬ Associated (F i) (F j))
+    (hdiv : ∀ i ∈ s, F i ∣ P) :
+    (∏ i ∈ s, F i) ∣ P := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+    rw [Finset.prod_insert ha]
+    have hprod : (∏ i ∈ s, F i) ∣ P :=
+      ih (fun i hi ↦ hIrr i (Finset.mem_insert_of_mem hi))
+        (fun i hi j hj ↦ hDist i (Finset.mem_insert_of_mem hi) j (Finset.mem_insert_of_mem hj))
+        (fun i hi ↦ hdiv i (Finset.mem_insert_of_mem hi))
+    obtain ⟨Q, hQ⟩ := hprod
+    have hFa : F a ∣ (∏ i ∈ s, F i) * Q := hQ ▸ hdiv a (Finset.mem_insert_self a s)
+    have hprime : Prime (F a) :=
+      UniqueFactorizationMonoid.irreducible_iff_prime.mp (hIrr a (Finset.mem_insert_self a s))
+    have hnot : ¬ F a ∣ ∏ i ∈ s, F i :=
+      not_prime_dvd_prod hprime F s fun b hb hFb ↦
+        hDist a (Finset.mem_insert_self a s) b (Finset.mem_insert_of_mem hb)
+          (fun h ↦ ha (h ▸ hb))
+          ((hIrr a (Finset.mem_insert_self a s)).associated_of_dvd
+            (hIrr b (Finset.mem_insert_of_mem hb)) hFb)
+    obtain ⟨R₀, hR₀⟩ := (hprime.dvd_or_dvd hFa).resolve_left hnot
+    exact ⟨R₀, by rw [hQ, hR₀]; ring⟩
+
+/-- Characteristic-`0` vector-field Darboux–Jouanolou criterion (Corollary 5.4,
+`main.tex:693-699`): for `[CharZero K]`, `1 ≤ n`, `1 ≤ d`, if a polynomial vector field `P` of
+degree at most `d` on `K^n` admits `N + n` pairwise distinct invariant irreducible polynomials where
+`N = Module.finrank K (polyFormsOfDegree K n n (d - 1))`, then `P` admits a rational first
+integral. -/
+theorem corollary_field_charZero (K : Type*) [Field K] [CharZero K] {n d : ℕ}
+    (hn : 1 ≤ n) (hd1 : 1 ≤ d)
+    (P : Fin n → MvPolynomial (Fin n) K)
+    (hP : ∀ j, (P j).totalDegree ≤ d)
+    (F : Fin (Module.finrank K (polyFormsOfDegree K n n (d - 1)) + n) →
+      MvPolynomial (Fin n) K)
+    (hDist : Pairwise (fun i j ↦ DistinctIrreds K n (F i) (F j)))
+    (hIrr : ∀ i, Irreducible (F i))
+    (hInv : ∀ i, IsVectorFieldInvariantPoly K n P (F i)) :
+    ∃ f : FractionRing (MvPolynomial (Fin n) K),
+      IsVectorFieldRationalFirstIntegral K n P f := by
+  by_cases hn1 : n = 1
+  · subst hn1
+    have hP0 : P 0 = 0 := by
+      by_contra hne0
+      have hdiv : ∀ i, F i ∣ P 0 := fun i ↦ by
+        obtain ⟨hD, hdivi⟩ := (isVectorFieldInvariantPoly_iff K 1).mp (hInv i)
+        rw [polyVectorFieldDeriv_apply, Fin.sum_univ_one] at hdivi
+        have hnot : ¬ F i ∣ MvPolynomial.pderiv 0 (F i) := by
+          intro ⟨Q, hQ⟩
+          have hQ0 : Q ≠ 0 := fun h0 ↦ by
+            apply hD
+            rw [D_poly_eq_zero_iff_forall_pderiv]
+            intro j
+            rw [Fin.eq_zero j, hQ, h0, mul_zero]
+          have hm := congrArg MvPolynomial.totalDegree hQ
+          rw [MvPolynomial.totalDegree_mul_of_isDomain (hIrr i).ne_zero hQ0] at hm
+          have hple := pderiv_totalDegree_le K 1 0 (F i)
+          have hdeg0 : (F i).totalDegree = 0 := by omega
+          apply hD
+          rw [D_poly_eq_zero_iff_forall_pderiv]
+          intro j
+          rw [Fin.eq_zero j]
+          ext e
+          rw [MvPolynomial.coeff_pderiv]
+          by_cases hmem : e + Finsupp.single 0 1 ∈ (F i).support
+          · have hle : ((e + Finsupp.single 0 1).sum fun _ m ↦ m) ≤ 0 :=
+              le_trans (MvPolynomial.le_totalDegree hmem) hdeg0.le
+            rw [Nat.le_zero, Finsupp.sum] at hle
+            have h0' := Finset.sum_eq_zero_iff.mp hle 0 (by simp)
+            simp at h0'
+          · simp [MvPolynomial.notMem_support_iff.mp hmem]
+        exact ((UniqueFactorizationMonoid.irreducible_iff_prime.mp (hIrr i)).dvd_or_dvd
+          hdivi).resolve_right hnot
+      have hprod_dvd : (∏ i, F i) ∣ P 0 :=
+        finset_prod_dvd_of_pairwise_distinct_irred F Finset.univ (fun i _ ↦ hIrr i)
+          (fun i _ j _ hij ↦ (distinctIrreds_iff K 1).mp (hDist hij)) (fun i _ ↦ hdiv i)
+      have hcard_le : Module.finrank K (polyFormsOfDegree K 1 1 (d - 1)) + 1 ≤
+          (P 0).totalDegree := by
+        have hdvd_deg : (∏ i, F i).totalDegree ≤ (P 0).totalDegree := by
+          obtain ⟨Q, hQ⟩ := hprod_dvd
+          have hQ0 : Q ≠ 0 := fun h0 ↦ hne0 (by simp [hQ, h0])
+          have hFprod0 : (∏ i, F i) ≠ 0 :=
+            Finset.prod_ne_zero_iff.mpr fun i _ ↦ (hIrr i).ne_zero
+          rw [hQ, MvPolynomial.totalDegree_mul_of_isDomain hFprod0 hQ0]
+          omega
+        have hsum_deg : (∏ i, F i).totalDegree = ∑ i, (F i).totalDegree := by
+          clear hdvd_deg hprod_dvd hdiv hP hInv hne0
+          induction (Finset.univ :
+              Finset (Fin (Module.finrank K (polyFormsOfDegree K 1 1 (d - 1)) + 1))) using
+              Finset.induction_on with
+          | empty => simp
+          | @insert a s ha ih =>
+            have hs0 : (∏ i ∈ s, F i) ≠ 0 :=
+              Finset.prod_ne_zero_iff.mpr fun i _ ↦ (hIrr i).ne_zero
+            rw [Finset.prod_insert ha,
+              MvPolynomial.totalDegree_mul_of_isDomain (hIrr a).ne_zero hs0,
+              Finset.sum_insert ha, ih]
+        have hge1 : ∀ i, 1 ≤ (F i).totalDegree := fun i ↦ by
+          by_contra hlt
+          have h0 : (F i).totalDegree = 0 := by omega
+          have hD : D K (MvPolynomial (Fin 1) K) (F i) = 0 := by
+            rw [D_poly_eq_zero_iff_forall_pderiv]
+            intro j
+            ext e
+            rw [MvPolynomial.coeff_pderiv]
+            by_cases hmem : e + Finsupp.single j 1 ∈ (F i).support
+            · have hle : ((e + Finsupp.single j 1).sum fun _ m ↦ m) ≤ 0 :=
+                le_trans (MvPolynomial.le_totalDegree hmem) h0.le
+              rw [Nat.le_zero, Finsupp.sum] at hle
+              have h0' := Finset.sum_eq_zero_iff.mp hle j (by simp)
+              simp at h0'
+            · simp [MvPolynomial.notMem_support_iff.mp hmem]
+          exact ((isVectorFieldInvariantPoly_iff K 1).mp (hInv i)).1 hD
+        have hsum_ge : Module.finrank K (polyFormsOfDegree K 1 1 (d - 1)) + 1 ≤
+            ∑ i, (F i).totalDegree := by
+          calc Module.finrank K (polyFormsOfDegree K 1 1 (d - 1)) + 1
+              = ∑ _i : Fin (Module.finrank K (polyFormsOfDegree K 1 1 (d - 1)) + 1), 1 := by simp
+            _ ≤ ∑ i, (F i).totalDegree := Finset.sum_le_sum fun i _ ↦ hge1 i
+        omega
+      have hdim : Module.finrank K (polyFormsOfDegree K 1 1 (d - 1)) = d := by
+        rw [finrank_polyFormsOfDegree]
+        simp only [Nat.choose_self, one_mul, Nat.choose_one_right]
+        omega
+      have hP0d := hP 0
+      omega
+    refine ⟨algebraMap (MvPolynomial (Fin 1) K) _ (X 0),
+      (isVectorFieldRationalFirstIntegral_iff K 1).mpr ⟨D_rat_X_zero_ne_zero K hn, ?_⟩⟩
+    rw [ratVectorFieldDeriv_algebraMap_X, hP0, map_zero]
+  · have hr1 : 1 ≤ n - 1 := by omega
+    have hsucc : n - 1 + 1 = n := by omega
+    let ω := rotationalForm K n P
+    have hω : ω ∈ polyFormsOfDegree K n (n - 1) d :=
+      rotationalForm_mem_polyFormsOfDegree K hP
+    let e : Fin (Module.finrank K (polyFormsOfDegree K n (n - 1 + 1) (d - 1)) + (n - 1) + 1) ≃
+        Fin (Module.finrank K (polyFormsOfDegree K n n (d - 1)) + n) := by
+      rw [hsucc]
+      exact finCongr (by omega)
+    obtain ⟨f, hf⟩ := theorem_main_charZero K hr1 hd1 ω hω (F ∘ e)
+      (hDist.comp_of_injective e.injective) (fun i ↦ hIrr (e i))
+      (fun i ↦ (isVectorFieldInvariantPoly_iff_form K P (F (e i))).mp (hInv (e i)))
+    exact ⟨f, (isVectorFieldRationalFirstIntegral_iff_form K P f).mpr hf⟩
+
+/-- Characteristic-`0` integrating-factor / first-integral criterion (Theorem 6.6 / Theorem B,
+`main.tex:181-183, 903-940`): for `[CharZero K]`, `1 ≤ r`, `1 ≤ d`, and
+`ω ∈ polyFormsOfDegree K n r d`, if `ω` admits `N + r` pairwise distinct invariant irreducible
+polynomials where `N = Module.finrank K (polyFormsOfDegree K n (r + 1) (d - 1))`, then `ω` admits
+a rational first integral or a rational integration factor. -/
+theorem theorem_main2_charZero (K : Type*) [Field K] [CharZero K] {n r d : ℕ}
+    (hr1 : 1 ≤ r) (_hd1 : 1 ≤ d)
+    (ω : ↥(⋀[MvPolynomial (Fin n) K]^r Ω[MvPolynomial (Fin n) K⁄K]))
+    (hω : ω ∈ polyFormsOfDegree K n r d)
+    (F : Fin (Module.finrank K (polyFormsOfDegree K n (r + 1) (d - 1)) + r) →
+      MvPolynomial (Fin n) K)
+    (hDist : Pairwise (fun i j ↦ DistinctIrreds K n (F i) (F j)))
+    (hIrr : ∀ i, Irreducible (F i))
+    (hInv : ∀ i, IsInvariantPoly K n ω (F i)) :
+    (∃ f : FractionRing (MvPolynomial (Fin n) K),
+      IsRationalFirstIntegral K n (toRatForm K n r ω) f) ∨
+    (∃ f : FractionRing (MvPolynomial (Fin n) K),
+      IsIntegratingFactor K n (toRatForm K n r ω) f) := by
+  classical
+  by_cases hn0 : n = 0
+  · subst hn0
+    have hD0 : D K (MvPolynomial (Fin 0) K) (F ⟨0, by omega⟩) ≠ 0 :=
+      ((isInvariantPoly_iff K 0).mp (hInv ⟨0, by omega⟩)).1
+    exact absurd ((D_poly_eq_zero_iff_forall_pderiv K 0 (F ⟨0, by omega⟩)).mpr fun j ↦ j.elim0) hD0
+  have hn1 : 1 ≤ n := Nat.pos_of_ne_zero hn0
+  rcases lt_or_ge r n with hrn | hnr
+  · let R := MvPolynomial (Fin n) K
+    let N := Module.finrank K (polyFormsOfDegree K n (r + 1) (d - 1))
+    let M := N + r
+    let V := polyFormsOfDegree K n (r + 1) (d - 1)
+    let T : (Fin M → K) →ₗ[K] V :=
+      LinearMap.lsum K (fun _ : Fin M ↦ K) K fun i ↦
+        LinearMap.id.smulRight
+          (⟨cofactor K n ω (F i), cofactor_mem_polyFormsOfDegree K n hω (hInv i)⟩ : V)
+    have hker_ge : r ≤ Module.finrank K T.ker := by
+      let _ : Module.Finite K (MvPolynomial.restrictTotalDegree (Fin n) K (d - 1)) :=
+        Module.Finite.of_basis (MvPolynomial.basisRestrictTotalDegree (Fin n) K (d - 1))
+      let _ : Module.Finite K V :=
+        Module.Finite.equiv (polyFormsOfDegreeEquiv K n (r + 1) (d - 1)).symm
+      have hrnT := LinearMap.finrank_range_add_finrank_ker T
+      have hdom : Module.finrank K (Fin M → K) = M := by
+        rw [Module.finrank_pi, Fintype.card_fin]
+      have hrng : Module.finrank K T.range ≤ Module.finrank K V :=
+        Submodule.finrank_le T.range
+      change r ≤ Module.finrank K T.ker
+      dsimp [M, N, V] at hrnT hrng hdom ⊢
+      omega
+    obtain ⟨v_sub, hv_li⟩ := exists_linearIndependent_of_le_finrank hker_ge
+    let v : Fin r → Fin M → K := fun s ↦ (v_sub s : Fin M → K)
+    have hv_ind : LinearIndependent K v :=
+      hv_li.map' T.ker.subtype (LinearMap.ker_eq_bot_of_injective T.ker.subtype_injective)
+    have hv_ker : ∀ s : Fin r, (∑ j : Fin M, v s j • cofactor K n ω (F j)) = 0 := fun s ↦ by
+      have hs : T (v s) = 0 := (v_sub s).2
+      simpa [T, LinearMap.lsum_apply] using congrArg Subtype.val hs
+    let Φ : (Fin M → K) →ₗ[K] Ω[FractionRing R⁄K] :=
+      LinearMap.lsum K (fun _ : Fin M ↦ K) K fun j ↦
+        LinearMap.id.smulRight (polyDlog K n (F j))
+    have hΦ_inj : Φ.ker = ⊥ := by
+      rw [LinearMap.ker_eq_bot]
+      intro c₁ c₂ hc
+      have hli := jouanolou_linearIndependent_charZero K n F hIrr (fun a b hab ↦ hDist hab)
+      have hsub : (∑ j : Fin M, (c₁ j - c₂ j) • polyDlog K n (F j)) = 0 := by
+        simp only [sub_smul, Finset.sum_sub_distrib]
+        exact sub_eq_zero.mpr (by simpa [Φ, LinearMap.lsum_apply] using hc)
+      ext j
+      exact sub_eq_zero.mp (Fintype.linearIndependent_iff.mp hli (fun j ↦ c₁ j - c₂ j) hsub j)
+    let η : Fin r → Ω[FractionRing R⁄K] := fun s ↦ Φ (v s)
+    have hη_eq : ∀ s : Fin r, η s = ∑ j : Fin M, v s j • polyDlog K n (F j) := fun s ↦ by
+      simp [η, Φ, LinearMap.lsum_apply]
+    have hη_ind : LinearIndependent K η := hv_ind.map' Φ hΦ_inj
+    have hη_mem : ∀ s : Fin r, η s ∈ tangentOneForms K n (toRatForm K n r ω) := fun s ↦ by
+      rw [mem_tangentOneForms_iff, hη_eq s, map_sum, Finset.mul_sum]
+      have hterm : ∀ j : Fin M,
+          (toRatForm K n r ω : ExteriorAlgebra (FractionRing R) Ω[FractionRing R⁄K]) *
+            ExteriorAlgebra.ι (FractionRing R) (v s j • polyDlog K n (F j)) =
+          algebraMap K (FractionRing R) (v s j) •
+            (toRatForm K n (r + 1) (cofactor K n ω (F j)) :
+              ExteriorAlgebra (FractionRing R) Ω[FractionRing R⁄K]) := fun j ↦ by
+        have hsm : (v s j • polyDlog K n (F j) : Ω[FractionRing R⁄K]) =
+            algebraMap K (FractionRing R) (v s j) • polyDlog K n (F j) :=
+          (algebraMap_smul (FractionRing R) (v s j) (polyDlog K n (F j))).symm
+        rw [hsm, map_smul, mul_smul_comm, toRatForm_cofactor_eq K n (hInv j)]
+      simp_rw [hterm]
+      have hrel := congrArg (fun ξ : ↥(⋀[R]^(r + 1) Ω[R⁄K]) ↦
+        (toRatForm K n (r + 1) ξ : ExteriorAlgebra (FractionRing R) Ω[FractionRing R⁄K])) (hv_ker s)
+      rw [map_sum, Submodule.coe_sum, map_zero, ZeroMemClass.coe_zero] at hrel
+      rw [← hrel]
+      refine Finset.sum_congr rfl fun j _ ↦ ?_
+      have hsmR : v s j • cofactor K n ω (F j) =
+          (MvPolynomial.C (v s j) : R) • cofactor K n ω (F j) := by
+        ext
+        rw [Submodule.coe_smul_of_tower, Submodule.coe_smul, MvPolynomial.C_eq_algebraMap,
+          algebraMap_smul]
+      rw [hsmR, coe_toRatForm_apply, coe_toRatForm_apply, Submodule.coe_smul,
+        KaehlerDifferential.mapExterior_smul, IsScalarTower.toAlgHom_apply,
+        MvPolynomial.C_eq_algebraMap, ← IsScalarTower.algebraMap_apply]
+    have hη_closed : ∀ s : Fin r,
+        deRhamDiff K (FractionRing R) (ExteriorAlgebra.ι (FractionRing R) (η s)) = 0 :=
+      fun s ↦ by
+        refine deRhamDiff_eq_zero_of_isConstLogarithmicOneForm K n ?_
+        rw [isConstLogarithmicOneForm_iff]
+        exact ⟨M, F, v s, hIrr, hη_eq s⟩
+    by_cases hτ : exteriorPower.ιMulti (FractionRing R) r η = 0
+    · exact Or.inl (lemma_dependence_charZero K n (toRatForm K n r ω) η hη_mem hη_ind hη_closed hτ)
+    · have hη_S_ind : LinearIndependent (FractionRing R) η :=
+        (exteriorPower.ιMulti_ne_zero_iff (K := FractionRing R) η).mp hτ
+      obtain ⟨h, hh⟩ := tangentOneForms_wedge_eq K n (toRatForm K n r ω) η hη_mem hη_S_ind
+      refine Or.inr ?_
+      by_cases hh0 : h = 0
+      · refine ⟨1, (isIntegratingFactor_iff K n).mpr ⟨one_ne_zero, ?_⟩⟩
+        rw [hh, hh0, zero_smul, one_smul, map_zero]
+      · refine ⟨h⁻¹, (isIntegratingFactor_iff K n).mpr ⟨inv_ne_zero hh0, ?_⟩⟩
+        exact deRhamDiff_inv_smul_eq_zero hh0 η hh hη_closed
+  · exact Or.inl (exists_rationalFirstIntegral_of_ge_dim hn1 hnr ω)
 
 end InfiniteInvariantsCharZero
+
+section InfiniteInvariantsFinite
+
+private lemma prime_dvd_multiplicity_of_D_eq_zero {K : Type*} [Field K] {n p : ℕ}
+    [CharP K p] {π G : MvPolynomial (Fin n) K}
+    (hπ : Irreducible π) (hDπ : D K (MvPolynomial (Fin n) K) π ≠ 0)
+    (hG0 : G ≠ 0) (hDG : D K (MvPolynomial (Fin n) K) G = 0) :
+    p ∣ multiplicity π G := by
+  classical
+  let k : ℕ := multiplicity π G
+  by_cases hk0 : k = 0
+  · simp [k, hk0]
+  have hk_pos : 0 < k := Nat.pos_of_ne_zero hk0
+  have hfin : FiniteMultiplicity π G := FiniteMultiplicity.of_not_isUnit hπ.not_isUnit hG0
+  have hdvd_k : π ^ k ∣ G := hfin.pow_dvd_iff_le_multiplicity.mpr le_rfl
+  obtain ⟨C, hGC⟩ := hdvd_k
+  have hC0 : C ≠ 0 := fun h0 ↦ hG0 (by simp [hGC, h0])
+  have hnot_dvd_C : ¬ π ∣ C := by
+    intro hπC
+    have hdvd_succ : π ^ (k + 1) ∣ G := by
+      obtain ⟨D₀, rfl⟩ := hπC
+      refine ⟨D₀, ?_⟩
+      rw [hGC, pow_succ]
+      ring
+    have hle := hfin.pow_dvd_iff_le_multiplicity.mp hdvd_succ
+    change k + 1 ≤ k at hle
+    omega
+  obtain ⟨j, hj⟩ : ∃ j : Fin n, MvPolynomial.pderiv j π ≠ 0 := by
+    by_contra hnone
+    push Not at hnone
+    exact hDπ ((D_poly_eq_zero_iff_forall_pderiv K n π).mpr hnone)
+  have hnot_dvd_pderiv : ¬ π ∣ MvPolynomial.pderiv j π := by
+    intro hdvd_p
+    obtain ⟨Q, hQ⟩ := hdvd_p
+    have hQ0 : Q ≠ 0 := fun h0 ↦ hj (by simp [hQ, h0])
+    have hdeg_mul : (MvPolynomial.pderiv j π).totalDegree = π.totalDegree + Q.totalDegree := by
+      rw [hQ, MvPolynomial.totalDegree_mul_of_isDomain hπ.ne_zero hQ0]
+    have hdeg_le := pderiv_totalDegree_le K n j π
+    have htot0 : π.totalDegree = 0 := by omega
+    have hπC : π = MvPolynomial.C (π.coeff 0) := by
+      ext d
+      by_cases hd : d = 0
+      · simp [hd]
+      · have hnotin : d ∉ π.support := fun hm ↦ by
+          have hle := MvPolynomial.le_totalDegree hm
+          rw [htot0, Nat.le_zero, Finsupp.sum, Finset.sum_eq_zero_iff] at hle
+          exact hd (Finsupp.ext fun i ↦
+            if hi : i ∈ d.support then hle i hi else Finsupp.notMem_support_iff.mp hi)
+        rw [MvPolynomial.notMem_support_iff.mp hnotin, MvPolynomial.coeff_C,
+          ite_eq_right fun h0 ↦ absurd h0.symm hd]
+    exact hj (by rw [hπC, MvPolynomial.pderiv_C])
+  have hDGj : MvPolynomial.pderiv j G = 0 :=
+    (D_poly_eq_zero_iff_forall_pderiv K n G).mp hDG j
+  have hpderiv_pow : MvPolynomial.pderiv j (π ^ k) =
+      MvPolynomial.C (k : K) * π ^ (k - 1) * MvPolynomial.pderiv j π := by
+    rw [Derivation.leibniz_pow, smul_eq_mul, nsmul_eq_mul, ← MvPolynomial.C_eq_natCast]
+    ring
+  have hderiv_eq : MvPolynomial.C (k : K) * π ^ (k - 1) * MvPolynomial.pderiv j π * C +
+      π ^ k * MvPolynomial.pderiv j C = 0 := by
+    have h := congrArg (MvPolynomial.pderiv j) hGC
+    rw [hDGj, Derivation.leibniz, smul_eq_mul, smul_eq_mul, hpderiv_pow] at h
+    linear_combination -h
+  have hfac : π ^ (k - 1) * (MvPolynomial.C (k : K) * MvPolynomial.pderiv j π * C +
+      π * MvPolynomial.pderiv j C) = 0 := by
+    have hpow : π ^ k = π ^ (k - 1) * π := by
+      conv_lhs => rw [← Nat.sub_add_cancel hk_pos, pow_succ]
+    calc
+      π ^ (k - 1) * (MvPolynomial.C (k : K) * MvPolynomial.pderiv j π * C +
+          π * MvPolynomial.pderiv j C)
+        = MvPolynomial.C (k : K) * π ^ (k - 1) * MvPolynomial.pderiv j π * C +
+            (π ^ (k - 1) * π) * MvPolynomial.pderiv j C := by ring
+      _ = MvPolynomial.C (k : K) * π ^ (k - 1) * MvPolynomial.pderiv j π * C +
+            π ^ k * MvPolynomial.pderiv j C := by rw [← hpow]
+      _ = 0 := hderiv_eq
+  have hpow_ne : π ^ (k - 1) ≠ 0 := pow_ne_zero _ hπ.ne_zero
+  have hsum0 : MvPolynomial.C (k : K) * MvPolynomial.pderiv j π * C +
+      π * MvPolynomial.pderiv j C = 0 :=
+    (mul_eq_zero.mp hfac).resolve_left hpow_ne
+  have hdvd_term : π ∣ MvPolynomial.C (k : K) * MvPolynomial.pderiv j π * C := by
+    refine ⟨-(MvPolynomial.pderiv j C), ?_⟩
+    linear_combination hsum0
+  by_contra hnot_dvd_k
+  have hk_ne : (k : K) ≠ 0 := by
+    intro h0
+    exact hnot_dvd_k ((CharP.cast_eq_zero_iff K p k).mp h0)
+  have hdvd_prod : π ∣ MvPolynomial.pderiv j π * C := by
+    obtain ⟨Q, hQ⟩ := hdvd_term
+    refine ⟨MvPolynomial.C (k : K)⁻¹ * Q, ?_⟩
+    have hQ' := congrArg (fun x ↦ MvPolynomial.C (k : K)⁻¹ * x) hQ
+    calc
+      MvPolynomial.pderiv j π * C
+        = (MvPolynomial.C (k : K)⁻¹ * MvPolynomial.C (k : K)) *
+            (MvPolynomial.pderiv j π * C) := by
+          rw [← map_mul, inv_mul_cancel₀ hk_ne, map_one, one_mul]
+      _ = MvPolynomial.C (k : K)⁻¹ * (MvPolynomial.C (k : K) * MvPolynomial.pderiv j π * C) := by
+          ring
+      _ = MvPolynomial.C (k : K)⁻¹ * (π * Q) := by rw [hQ']
+      _ = π * (MvPolynomial.C (k : K)⁻¹ * Q) := by ring
+  rcases (UniqueFactorizationMonoid.irreducible_iff_prime.mp hπ).dvd_or_dvd hdvd_prod with
+      h1 | h2
+  · exact hnot_dvd_pderiv h1
+  · exact hnot_dvd_C h2
+
+private lemma rat_D_div_ne_zero_of_distinctIrreds {K : Type*} [Field K] {n : ℕ}
+    {P Q : MvPolynomial (Fin n) K} (hIrrP : Irreducible P) (hIrrQ : Irreducible Q)
+    (hDist : DistinctIrreds K n P Q) (hDP : D K (MvPolynomial (Fin n) K) P ≠ 0) :
+    D K (FractionRing (MvPolynomial (Fin n) K))
+      (algebraMap (MvPolynomial (Fin n) K) _ P / algebraMap (MvPolynomial (Fin n) K) _ Q) ≠ 0 := by
+  let R := MvPolynomial (Fin n) K
+  let S := FractionRing R
+  obtain ⟨p, hp⟩ := CharP.exists K
+  rcases CharP.char_is_prime_or_zero K p with hp_prime | rfl
+  · have : Fact p.Prime := ⟨hp_prime⟩
+    intro hD0
+    have hmem : (algebraMap R S P / algebraMap R S Q) ∈ ratDiffConstants K n p :=
+      (D_rat_eq_zero_iff K n p _).mp hD0
+    obtain ⟨g, hg⟩ := (mem_ratDiffConstants_iff K n p).mp hmem
+    obtain ⟨A, B, hB0, rfl⟩ := frac_surj K n g
+    have hAB_eq : algebraMap R S (MvPolynomial.expand p A) /
+        algebraMap R S (MvPolynomial.expand p B) =
+        algebraMap R S P / algebraMap R S Q := by
+      simpa [map_div₀, ratExpandHom_algebraMap] using hg
+    have hexB0 : MvPolynomial.expand p B ≠ 0 := by
+      intro h0
+      exact hB0 (MvPolynomial.expand_injective hp_prime.pos (by simpa using h0))
+    have hPB_S : algebraMap R S (P * MvPolynomial.expand p B) =
+        algebraMap R S (Q * MvPolynomial.expand p A) := by
+      rw [map_mul, map_mul]
+      have hQ_S : algebraMap R S Q ≠ 0 := alg_ne_zero hIrrQ.ne_zero
+      have hexB_S : algebraMap R S (MvPolynomial.expand p B) ≠ 0 := alg_ne_zero hexB0
+      calc
+        algebraMap R S P * algebraMap R S (MvPolynomial.expand p B)
+          = (algebraMap R S P / algebraMap R S Q) * algebraMap R S Q *
+              algebraMap R S (MvPolynomial.expand p B) := by
+            rw [div_mul_cancel₀ _ hQ_S]
+        _ = (algebraMap R S (MvPolynomial.expand p A) /
+              algebraMap R S (MvPolynomial.expand p B)) * algebraMap R S Q *
+              algebraMap R S (MvPolynomial.expand p B) := by
+            rw [hAB_eq]
+        _ = algebraMap R S Q * algebraMap R S (MvPolynomial.expand p A) := by
+            rw [mul_right_comm, div_mul_cancel₀ _ hexB_S, mul_comm]
+    have hPB : P * MvPolynomial.expand p B = Q * MvPolynomial.expand p A :=
+      IsFractionRing.injective R S hPB_S
+    have hexA0 : MvPolynomial.expand p A ≠ 0 := by
+      intro h0
+      rw [h0, mul_zero] at hPB
+      exact (mul_ne_zero hIrrP.ne_zero hexB0) hPB
+    have hDA : D K R (MvPolynomial.expand p A) = 0 :=
+      (D_poly_eq_zero_iff K n p _).mpr ((mem_polyDiffConstants_iff K n p).mpr ⟨A, rfl⟩)
+    have hDB : D K R (MvPolynomial.expand p B) = 0 :=
+      (D_poly_eq_zero_iff K n p _).mpr ((mem_polyDiffConstants_iff K n p).mpr ⟨B, rfl⟩)
+    have hdvdA : p ∣ multiplicity P (MvPolynomial.expand p A) :=
+      prime_dvd_multiplicity_of_D_eq_zero hIrrP hDP hexA0 hDA
+    have hdvdB : p ∣ multiplicity P (MvPolynomial.expand p B) :=
+      prime_dvd_multiplicity_of_D_eq_zero hIrrP hDP hexB0 hDB
+    have hnotPQ : ¬ P ∣ Q := fun hd ↦
+      (distinctIrreds_iff K n).mp hDist (hIrrP.associated_of_dvd hIrrQ hd)
+    have hmL : multiplicity P (P * MvPolynomial.expand p B) =
+        1 + multiplicity P (MvPolynomial.expand p B) := by
+      have hfinPB : FiniteMultiplicity P (P * MvPolynomial.expand p B) :=
+        FiniteMultiplicity.of_not_isUnit hIrrP.not_isUnit (mul_ne_zero hIrrP.ne_zero hexB0)
+      have hfinP : FiniteMultiplicity P P :=
+        FiniteMultiplicity.of_not_isUnit hIrrP.not_isUnit hIrrP.ne_zero
+      rw [multiplicity_mul (UniqueFactorizationMonoid.irreducible_iff_prime.mp hIrrP) hfinPB,
+        multiplicity_self hfinP]
+    have hmR : multiplicity P (Q * MvPolynomial.expand p A) =
+        multiplicity P (MvPolynomial.expand p A) := by
+      have hfinQA : FiniteMultiplicity P (Q * MvPolynomial.expand p A) :=
+        FiniteMultiplicity.of_not_isUnit hIrrP.not_isUnit (mul_ne_zero hIrrQ.ne_zero hexA0)
+      have hm0 : multiplicity P Q = 0 := by
+        by_contra hne
+        obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero hne
+        have hpow := pow_multiplicity_dvd P Q
+        rw [hk] at hpow
+        exact hnotPQ (dvd_trans (dvd_pow_self P (Nat.succ_ne_zero k)) hpow)
+      rw [multiplicity_mul (UniqueFactorizationMonoid.irreducible_iff_prime.mp hIrrP) hfinQA,
+        hm0, zero_add]
+    have hm_eq : 1 + multiplicity P (MvPolynomial.expand p B) =
+        multiplicity P (MvPolynomial.expand p A) := by
+      rw [← hmL, ← hmR, hPB]
+    have hdvd1 : p ∣ 1 := by
+      rw [show (1 : ℕ) = multiplicity P (MvPolynomial.expand p A) -
+          multiplicity P (MvPolynomial.expand p B) by omega]
+      exact Nat.dvd_sub hdvdA hdvdB
+    exact hp_prime.not_dvd_one hdvd1
+  · have : CharZero K := CharP.charP_to_charZero K
+    intro hD0
+    have hmem := (D_rat_eq_zero_iff_charZero K n _).mp hD0
+    exact ((distinctIrreds_iff_div_notMem_range K n hIrrP hIrrQ).mp hDist) hmem
+
+/-- Over any finite field `K`, a polynomial `r`-form `ω` admits a rational first integral if and
+only if it admits infinitely many pairwise distinct invariant irreducible polynomials
+(Theorem 5.8, `main.tex:747-781`). -/
+theorem theorem_infiniteInvariants_finite (K : Type*) [Field K] [Finite K] {n r : ℕ}
+    (ω : ↥(⋀[MvPolynomial (Fin n) K]^r Ω[MvPolynomial (Fin n) K⁄K])) :
+    (∃ f : FractionRing (MvPolynomial (Fin n) K),
+      IsRationalFirstIntegral K n (toRatForm K n r ω) f) ↔
+    (∀ m : ℕ, ∃ F : Fin m → MvPolynomial (Fin n) K,
+      Pairwise (fun i j ↦ DistinctIrreds K n (F i) (F j)) ∧
+      (∀ i, Irreducible (F i)) ∧
+      (∀ i, IsInvariantPoly K n ω (F i))) := by
+  classical
+  constructor
+  · exact theorem_infiniteInvariants_mp K ω
+  · intro hInf
+    let R := MvPolynomial (Fin n) K
+    let S := FractionRing R
+    obtain ⟨d, _, hωd⟩ := exists_polyForm_deg_ge_one n r ω
+    let V := polyFormsOfDegree K n (r + 1) (d - 1)
+    let _ : Module.Finite K (MvPolynomial.restrictTotalDegree (Fin n) K (d - 1)) :=
+      Module.Finite.of_basis (MvPolynomial.basisRestrictTotalDegree (Fin n) K (d - 1))
+    let _ : Module.Finite K V :=
+      Module.Finite.equiv (polyFormsOfDegreeEquiv K n (r + 1) (d - 1)).symm
+    have _ : Finite V := Module.finite_of_finite K
+    let _ : Fintype V := Fintype.ofFinite V
+    obtain ⟨F, hDist, hIrr, hInv⟩ := hInf (Fintype.card V + 1)
+    let g : Fin (Fintype.card V + 1) → V :=
+      fun i ↦ ⟨cofactor K n ω (F i), cofactor_mem_polyFormsOfDegree K n hωd (hInv i)⟩
+    have hlt : Fintype.card V < Fintype.card (Fin (Fintype.card V + 1)) := by
+      rw [Fintype.card_fin]
+      exact Nat.lt_succ_self _
+    obtain ⟨i, j, hij_ne, hij_eq⟩ := Fintype.exists_ne_map_eq_of_card_lt g hlt
+    have hcof_eq : cofactor K n ω (F i) = cofactor K n ω (F j) := congrArg Subtype.val hij_eq
+    let f : S := algebraMap R S (F i) / algebraMap R S (F j)
+    have hDP : D K R (F i) ≠ 0 := ((isInvariantPoly_iff K n).mp (hInv i)).1
+    have hDf : D K S f ≠ 0 :=
+      rat_D_div_ne_zero_of_distinctIrreds (hIrr i) (hIrr j) (hDist hij_ne) hDP
+    have hDquot : D K S f = f • (polyDlog K n (F i) - polyDlog K n (F j)) := by
+      have hQ0 : (F j) ≠ 0 := (hIrr j).ne_zero
+      have hQ_S : algebraMap R S (F j) ≠ 0 := alg_ne_zero hQ0
+      have hsub : D K S f = (algebraMap R S (F j) ^ 2)⁻¹ •
+          (algebraMap R S (F j) • D K S (algebraMap R S (F i)) -
+            algebraMap R S (F i) • D K S (algebraMap R S (F j))) := by
+        have hq := rat_D_quot_rel (F i) (F j) hQ0
+        have hq' := congrArg (fun x ↦ (algebraMap R S (F j) ^ 2)⁻¹ • x) hq
+        dsimp only [f]
+        rw [smul_smul, inv_mul_cancel₀ (pow_ne_zero 2 hQ_S), one_smul] at hq'
+        exact hq'.symm
+      rw [hsub, smul_sub]
+      simp only [f, polyDlog_def, smul_sub, smul_smul]
+      have h1 : algebraMap R S (F i) / algebraMap R S (F j) * (algebraMap R S (F i))⁻¹ =
+          (algebraMap R S (F j) ^ 2)⁻¹ * algebraMap R S (F j) := by
+        have hP_S : algebraMap R S (F i) ≠ 0 := alg_ne_zero (hIrr i).ne_zero
+        field_simp [hP_S, hQ_S]
+      have h2 : algebraMap R S (F i) / algebraMap R S (F j) * (algebraMap R S (F j))⁻¹ =
+          (algebraMap R S (F j) ^ 2)⁻¹ * algebraMap R S (F i) := by
+        field_simp [hQ_S]
+      rw [h1, h2]
+    have hwedge : (toRatForm K n r ω : ExteriorAlgebra S Ω[S⁄K]) *
+        ExteriorAlgebra.ι S (D K S f) = 0 := by
+      rw [hDquot, map_smul, map_sub, mul_smul_comm, mul_sub,
+        toRatForm_cofactor_eq K n (hInv i), toRatForm_cofactor_eq K n (hInv j),
+        hcof_eq, sub_self, smul_zero]
+    exact ⟨f, (isRationalFirstIntegral_iff K n).mpr ⟨hDf, hwedge⟩⟩
+
+end InfiniteInvariantsFinite
 
 end Papers.arxiv_2102_00520

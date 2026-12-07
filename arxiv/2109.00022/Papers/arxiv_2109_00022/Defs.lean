@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sophie Leuchtner, Carlos M. Nicolas, Andrew
-   Suk, "A note on visible islands", arXiv:2109.00022 (v1), https://arxiv.org/abs/2109.00022.
+   Suk, "A note on visible islands", arXiv:2109.00022 (v3), https://arxiv.org/abs/2109.00022.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Tactic.Linarith
 
 This module formalizes the visible-island definitions, structural obstructions, Problem 1
 (``), and base-case Ramsey bounds from Sophie Leuchtner, Carlos M. Nicolás, and
-Andrew Suk, *A note on visible islands* (`arXiv:2109.00022v1`), proved under standard Lean axioms
+Andrew Suk, *A note on visible islands* (`arXiv:2109.00022v3`), proved under standard Lean axioms
 on `EuclideanSpace ℝ (Fin 2)` and `EuclideanGeometry` visibility carriers.
 
 ## Main declarations

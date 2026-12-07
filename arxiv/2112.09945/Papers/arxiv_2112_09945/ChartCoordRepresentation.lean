@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Štěpán Hudeček and Svatopluk Krýsl,
-   "Separation and symmetry on two dimensional manifolds", arXiv:2112.09945 (v1),
+   "Separation and symmetry on two dimensional manifolds", arXiv:2112.09945 (v2),
    https://arxiv.org/abs/2112.09945. Original paper copyright (c) 2021 Štěpán Hudeček and
    Svatopluk Krýsl, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode, Sec. 5).
@@ -26,15 +26,15 @@ compatibility lemmas and vanishing-derivative constancy along coordinate slices 
 
 ## Main declarations
 
-* `Papers.«arxiv-2112.09945».restrOpen_mem_maximalAtlas`: restricting a chart in the `C^∞` maximal
+* `Papers.arxiv_2112_09945.restrOpen_mem_maximalAtlas`: restricting a chart in the `C^∞` maximal
   atlas to an open subset remains in the `C^∞` maximal atlas.
-* `Papers.«arxiv-2112.09945».restrictChartFun`,
-  `Papers.«arxiv-2112.09945».coordPartial_restrictChartFun`,
-  `Papers.«arxiv-2112.09945».coordDiffOp_restrictChartFun`: compatibility of coordinate partial
+* `Papers.arxiv_2112_09945.restrictChartFun`,
+  `Papers.arxiv_2112_09945.coordPartial_restrictChartFun`,
+  `Papers.arxiv_2112_09945.coordDiffOp_restrictChartFun`: compatibility of coordinate partial
   derivatives and coordinate differential operators with restriction to subcharts.
-* `Papers.«arxiv-2112.09945».exists_ball_eq_coordDiffOp`: local representation of `D` as
+* `Papers.arxiv_2112_09945.exists_ball_eq_coordDiffOp`: local representation of `D` as
   `coordDiffOp e he d c` on a coordinate ball `Metric.ball (e x₀) r ⊆ e.target`.
-* `Papers.«arxiv-2112.09945».eq_of_coordPartial_eq_zero_on_ball`: vanishing of a subset of
+* `Papers.arxiv_2112_09945.eq_of_coordPartial_eq_zero_on_ball`: vanishing of a subset of
   coordinate partial derivatives on a coordinate ball implies invariance along the corresponding
   coordinate slices.
 -/

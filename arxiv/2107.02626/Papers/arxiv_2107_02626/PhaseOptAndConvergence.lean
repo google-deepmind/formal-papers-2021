@@ -26,7 +26,7 @@ calculus results of Papazafeiropoulos, Pan, Elbir, Nguyen, Kourtessis, and Chatz
 Analysis of Max-Min Weighted SINR for IRS-Assisted MISO Systems with Hardware Impairments*
 (`arXiv:2107.02626v1`):
 
-1. **Problem $(\mathcal{P}2)$ and Projected Gradient Ascent (PGA)** (Section IV, eqs. (15)–(17)):
+1. **Problem $(\mathcal{P}2)$ and Projected Gradient Ascent (PGA)** (Section IV, Eqs. (21)–(23)):
    unprojected step `pgaUnprojectedStep`, unit-modulus projection `unitModulusProj`, projected step
    `pgaProjectedStep`, feasibility, and Euclidean projection optimality.
 2. **Genuine Wirtinger Calculus for Lemma 3 and Appendix A**: Fréchet and conjugate Wirtinger
@@ -461,8 +461,8 @@ private theorem trace_mul_eq_ofReal_re_of_isHermitian {m : Type*} [Fintype m]
       Matrix.trace_mul_comm]
   exact (Complex.conj_eq_iff_re.mp hconj).symm
 
-/-- Genuine conjugate Wirtinger derivative of `deDeltaParam` (Appendix A, `\label{der1}` and
-`\label{der2}`): for real-differentiable Hermitian matrix maps $\mathbf{R}_j(\psi)$ and
+/-- Genuine conjugate Wirtinger derivative of `deDeltaParam` (Appendix A, Eqs. (28)–(29)): for
+real-differentiable Hermitian matrix maps $\mathbf{R}_j(\psi)$ and
 $\mathbf{T}^{-1}(\psi)$ with $\mathbf{T}^{-1}(\phi)$ invertible,
 $\frac{\partial \delta_j}{\partial \phi^*} =
 \frac{1}{M}\mathrm{tr}(\frac{\partial \mathbf{R}_j}{\partial \phi^*}\mathbf{T}) -
@@ -860,7 +860,7 @@ private theorem lemma3_conjWirtingerDeriv_parametric {m n k : Type*} [Fintype m]
   push_cast
   ring
 
-/-- **Lemma 3 (Repaired, `\label{lemmaDerivative}` / `\label{deriv4}`)** via genuine
+/-- **Lemma 3 (Repaired, Eq. (25))** via genuine
 `TauCeti.conjWirtingerDeriv` calculus for the paper's DE resolvent `deResolventMatrix`
 (denominator $1 + \delta_i$, repairing Formalization Notes items 4 and 5). -/
 theorem lemma3_conjWirtingerDeriv_tauStar_eq {m n k : Type*} [Fintype m] [Fintype n] [Fintype k]

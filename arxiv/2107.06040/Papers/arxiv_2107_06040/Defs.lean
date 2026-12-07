@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mingya Long, Zhengbang Li, Wei Zhang,
    Qizhai Li, "The Cauchy Combination Test under Arbitrary Dependence Structures",
-   arXiv:2107.06040 (v1), https://arxiv.org/abs/2107.06040. Public domain dedication under CC0
+   arXiv:2107.06040 (v4), https://arxiv.org/abs/2107.06040. Public domain dedication under CC0
    1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -23,7 +23,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 /-!
 # Definitions, Correlation Models, and Cauchy Tail Asymptotics for the Cauchy Combination Test
 
-Core definitions and elementary Cauchy tail asymptotics for `arXiv:2107.06040v1`
+Core definitions and elementary Cauchy tail asymptotics for `arXiv:2107.06040v4`
 (*The Cauchy Combination Test under Arbitrary Dependence Structures* by Mingya Long,
 Zhengbang Li, Wei Zhang, and Qizhai Li):
 
@@ -70,7 +70,7 @@ Zhengbang Li, Wei Zhang, and Qizhai Li):
 
 ## Source correspondence
 
-- `ArkivCCT.tex` (`arXiv:2107.06040v1`):
+- `ArkivCCT.tex` (`arXiv:2107.06040v4`):
   - Section 1 (`ArkivCCT.tex:77–83`): `cauchyTransform`, `IsCctWeights`, `cctStatistic`,
     `compoundSymmetryMatrix`, `mulVec_compoundSymmetryMatrix_ones`,
     `mulVec_compoundSymmetryMatrix_of_sum_eq_zero`, `spikedEigenvalue`.

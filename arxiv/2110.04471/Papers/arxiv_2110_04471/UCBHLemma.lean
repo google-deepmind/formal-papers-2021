@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Guanlin Liu, Lifeng Lai, "Provably
    Efficient Black-Box Action Poisoning Attacks Against Reinforcement Learning",
-   arXiv:2110.04471 (v1), https://arxiv.org/abs/2110.04471. Original paper copyright (c) 2021
+   arXiv:2110.04471 (v2), https://arxiv.org/abs/2110.04471. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ Formalizes the simultaneous good event `ucbGoodEvent`, its `1 - 3p` probability 
 optimism `detValue_le_ucbVTable_of_E1_E2`, and the repaired recursive Q-table upper and lower
 bounds (Lemma 4, `lem:LCBHonUCBH`) under standard Lean axioms for Guanlin Liu and Lifeng Lai,
 *Provably Efficient Black-Box Action Poisoning Attacks Against Reinforcement Learning*
-(`arXiv:2110.04471v1`).
+(`arXiv:2110.04471v2`).
 
 ## Main declarations
 

@@ -431,7 +431,7 @@ def isUplink (a : SchedAction N M) (m : Fin M) (i : Fin N) : Prop :=
 /-- Definitional characterization of `SchedAction.isUplink`. -/
 @[simp, grind =]
 lemma isUplink_iff (a : SchedAction N M) (m : Fin M) (i : Fin N) :
-    a.isUplink m i ↔ a.alloc m = (i : ℤ) + 1 := by unfold isUplink; rfl
+    a.isUplink m i ↔ a.alloc m = (i : ℤ) + 1 := by rfl
 
 /-- Predicate stating that frequency `m` is allocated to the downlink of plant `i`. -/
 def isDownlink (a : SchedAction N M) (m : Fin M) (i : Fin N) : Prop :=
@@ -440,7 +440,7 @@ def isDownlink (a : SchedAction N M) (m : Fin M) (i : Fin N) : Prop :=
 /-- Definitional characterization of `SchedAction.isDownlink`. -/
 @[simp, grind =]
 lemma isDownlink_iff (a : SchedAction N M) (m : Fin M) (i : Fin N) :
-    a.isDownlink m i ↔ a.alloc m = -((i : ℤ) + 1) := by unfold isDownlink; rfl
+    a.isDownlink m i ↔ a.alloc m = -((i : ℤ) + 1) := by rfl
 
 instance (a : SchedAction N M) (m : Fin M) (i : Fin N) : Decidable (a.isUplink m i) :=
   decidable_of_iff (a.alloc m = (i : ℤ) + 1) (a.isUplink_iff m i).symm

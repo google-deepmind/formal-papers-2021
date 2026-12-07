@@ -32,7 +32,7 @@ block contraction factor `tvRho`, and the block-wise geometric consensus contrac
 
 ## Source correspondence
 
-From `arxiv.tex` (`arXiv:2104.02596v1`), Section 4.3:
+From `arxiv.tex` (`arXiv:2104.02596v5`), Section 4.3:
 
 * Section 4.3, equations (49)–(50) and Lemma 3, equation:
   `tvWindowMaxS`, `tvWindowMaxX`, `tvWindowMaxY`, `tvWindowMaxZ`, `tvWindowPhiSum`, `tvRho`,

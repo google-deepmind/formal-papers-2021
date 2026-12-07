@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 
 This module constructs genuine-carrier counterexamples under standard Lean axioms to four
 unamended Section 4 claims in John A. Beachy and Mauricio Medina-Bárcenas, *"The nilpotency of the
-prime radical of a Goldie module"* (`arXiv:2109.14043v1`):
+prime radical of a Goldie module"* (`arXiv:2109.14043v2`):
 
 1. **Section 4 Remark (`prime_radical_14Jan22_.tex:550`)**:
    `counterexample_rightAnnSubmodule_not_isFullyInvariant` and

@@ -24,7 +24,7 @@ $Q \mapsto x_\varepsilon(Q, K)$ on $[0, \pi]$, exact closed-form inner $Q$-integ
 $\min(x', x_\varepsilon(|Q'|, K))$ via the fundamental theorem of calculus, and action-angle
 Fubini reduction of $\int_0^{x'}\!\int_{\mathbb{R}} v g(y, v)\,dv\,dy$ for Proposition 5.7
 in Sanchit Chaturvedi and Jonathan Luk, *Phase mixing for solutions to 1D
-transport equation in a confining potential* (`arXiv:2109.12402v1`,
+transport equation in a confining potential* (`arXiv:2109.12402v2`,
 `Glassey.VP.210924.tex`), under standard Lean axioms.
 
 ## Main declarations

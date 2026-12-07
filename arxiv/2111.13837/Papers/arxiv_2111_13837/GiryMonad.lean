@@ -24,7 +24,7 @@ the Dirac unit $\alpha : 1_{\mathbf{Meas}} \Rightarrow \mathcal{P}$, the Giry mu
 $E : \mathcal{P} \circ \mathcal{P} \Rightarrow \mathcal{P}$, Giry's integration lemma, and the
 resulting Giry monad on `MeasCat`, following Chapter 3 (Giry functor, natural transformations,
 and Giry monad) of Gabriel Granda and Miguel Flores, *Category theory with examples in probability
-theory* (`arXiv:2111.13837v1`, `Capitulos/03Categorias.tex`),
+theory* (`arXiv:2111.13837v2`, `Capitulos/03Categorias.tex`),
 inside `namespace Papers.arxiv_2111_13837.Giry`.
 
 ## Main declarations

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shailesh Trivedi,
    "Bounded point evaluation for operators with the wandering subspace property",
-   arXiv:2109.10846 (v1), https://arxiv.org/abs/2109.10846.
+   arXiv:2109.10846 (v2), https://arxiv.org/abs/2109.10846.
    Original paper copyright (c) 2021 Shailesh Trivedi, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,7 +23,7 @@ import TauCeti.Analysis.Normed.Lp.Basic
 
 Formalization under standard Lean axioms of Proposition 2.3 and Theorem 2.4 from Section 2 of
 Shailesh Trivedi, *Bounded point evaluation for operators with the wandering subspace property*
-(`arXiv:2109.10846v1`), together with an explicit infinite-multiplicity counterexample on
+(`arXiv:2109.10846v2`), together with an explicit infinite-multiplicity counterexample on
 $\ell^2(\mathbb{N} \times \mathbb{N})$ establishing the necessity of the Bessel bound in
 Theorem 2.4(iii).
 
@@ -69,10 +69,10 @@ Theorem 2.4(iii).
 
 ## Source correspondence
 
-* Proposition 2.3 (`arXiv:2109.10846v1`, `main.tex`, lines 495–517, eq. (2.2)):
+* Proposition 2.3 (`arXiv:2109.10846v2`, `main.tex`, lines 495–517, eq. (2.2)):
   `mem_bpe_smul_iff`, `IsCircular.bpe_exp_mul_smul_eq`, `bpe_exp_mul_smul_eq`,
   `IsCircular.exp_mul_mem_bpe`.
-* Theorem 2.4 (`arXiv:2109.10846v1`, `main.tex`, lines 521–563):
+* Theorem 2.4 (`arXiv:2109.10846v2`, `main.tex`, lines 521–563):
   `kerProjAdjointEigenspace`,
   `HasWanderingSubspaceProperty.mem_bpe_iff_bijective_kerProjAdjointEigenspace`,
   `HasWanderingSubspaceProperty.mem_bpe_iff_nonempty_equiv_kerProjAdjointEigenspace`,
@@ -81,7 +81,7 @@ Theorem 2.4(iii).
 
 ## Formalization Notes
 
-* Theorem 2.4(iii) (`arXiv:2109.10846v1`, `main.tex`, line 526) omits the Bessel
+* Theorem 2.4(iii) (`arXiv:2109.10846v2`, `main.tex`, line 526) omits the Bessel
   bound $\sum_j |\langle h, y_j \rangle|^2 \le C \|h\|^2$ when $\dim \ker T^* = \infty$; on
   $\ell^2(\mathbb{N} \times \mathbb{N})$, `infMultCounterexampleOp` admits a biorthogonal
   sequence `infMultCounterexampleEigenvector` in $\ker(T^* - I)$ while

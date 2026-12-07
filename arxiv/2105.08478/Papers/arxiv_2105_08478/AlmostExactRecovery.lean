@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: J. van Waaij, B. J. K. Kleijn, "Uncertainty
    quantification and testing in a stochastic block model with two unequal communities",
-   arXiv:2105.08478 (v1), https://arxiv.org/abs/2105.08478. Original paper copyright (c) 2021 the
+   arXiv:2105.08478 (v2), https://arxiv.org/abs/2105.08478. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 
 Formalizes almost-exact recovery (Definition 2.2, `withmorepriors.tex:536-550`, Section 4.2, and
 Appendix B.4–B.5) for the planted bi-section
-stochastic block model (`arXiv:2105.08478v1`), including the posterior ball-mode estimator
+stochastic block model (`arXiv:2105.08478v2`), including the posterior ball-mode estimator
 `posteriorBallMode`, finite-sample and asymptotic almost-exact posterior concentration bounds across
 all prior families, direct `(p, q)` Mossel–Neeman–Sly detectability recovery, and sharpness
 counterexamples for Beta hyperparameters outside `1 ≤ α, β`
@@ -61,11 +61,11 @@ and `α + β - 2 ≤ n`, proved under standard Lean axioms.
 
 - `withmorepriors.tex`, Section 1,
   Section 2, Section 4.2, and Appendix B.4–B.5,
-  `arXiv:2105.08478v1`.
+  `arXiv:2105.08478v2`.
 
 ## Formalization Notes
 
-- Beta prior domain in Theorem 4.2 (`withmorepriors.tex:835-845`, `arXiv:2105.08478v1`): the paper
+- Beta prior domain in Theorem 4.2 (`withmorepriors.tex:835-845`, `arXiv:2105.08478v2`): the paper
   states the Beta-Bernoulli bound for `α, β > 0` (inherited from
   Lemma D.6, `withmorepriors.tex:2777-2792`), whereas it fails for `0 < α, β < 1`
   (`posterior_compl_hammingBall_beta_counterexample_of_lt_one`, `n = 2`, `α = β = 10^{-16}`) and

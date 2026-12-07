@@ -39,7 +39,7 @@ T-product tensors on canonical `Tensor3D` and `EuclideanSpace` carriers:
    T-eigenvalue representations (`stiefel_trace_max_sum_tBlockEigVec`,
    `stiefel_trace_min_sum_tBlockEigVec`).
 
-## Source correspondence (`arXiv:2109.10880v1`)
+## Source correspondence (`arXiv:2109.10880v2`)
 
 Read against `TProd_Major_Ind_v3.tex`:
 * `\label{eq:thm:Courant-Fischer T-product}`: `tInner_tProd_complex_eq_sum_freq`,

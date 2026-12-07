@@ -54,7 +54,7 @@ the monotonicity / strict monotonicity of the BPR-based rail link performance fu
 
 ## Source correspondence
 
-`Revised_manuscript_v1.tex` (`arXiv:2110.03832v1`), Sections 2.3, 4.2, and 5.
+`Revised_manuscript_v1.tex` (`arXiv:2110.03832v2`), Sections 2.3, 4.2, and 5.
 
 ## Formalization Notes
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammadreza Doostmohammadian, Usman A.
    Khan, Mohammad Pirani, Themistoklis Charalambous, "Consensus-Based Distributed Estimation in
-   the Presence of Heterogeneous, Time-Invariant Delays", arXiv:2104.00394 (v1),
+   the Presence of Heterogeneous, Time-Invariant Delays", arXiv:2104.00394 (v2),
    https://arxiv.org/abs/2104.00394. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ import TauCeti.LinearAlgebra.Eigenspace.Matrix
 Exact characterization of the complex spectrum of `P ⊗ₖ A` as pairwise products of eigenvalues
 (`mem_spectrum_kronecker`, `spectrum_kronecker_eq`) and multiplicativity of the real spectral
 radius (`spectralRadius_kronecker`, `perronRoot_kronecker`), formalizing Appendix Lemma 3 of
-`arXiv:2104.00394v1`.
+`arXiv:2104.00394v2`.
 
 ## Main declarations
 
@@ -40,7 +40,7 @@ radius (`spectralRadius_kronecker`, `perronRoot_kronecker`), formalizing Appendi
 
 ## Source correspondence
 
-Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v1`),
+Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v2`),
 Appendix Lemma 3.
 -/
 

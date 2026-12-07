@@ -23,7 +23,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Order
 # Characterising Relatively Algebraically Closed Hyperfield Homomorphisms
 
 This module completes Section 4 (*Characterising RAC Maps*) of James Maxwell, *Generalising
-Kapranov's theorem for tropical geometry over hyperfields* (`arXiv:2108.01524v2`, *Journal of
+Kapranov's theorem for tropical geometry over hyperfields* (`arXiv:2108.01524v3`, *Journal of
 Algebra* 637 (2024)), building on `KrasnerMultiplicity` and `TropicalMultiplicity` under standard
 Lean axioms.
 
@@ -49,7 +49,7 @@ Lean axioms.
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2108.01524v2`), Section 4:
+`main.tex` (`arXiv:2108.01524v3`), Section 4:
 - `\label{PKeg}` (lines 665–669): `phase_to_krasner_multiplicity_counterexample`.
 - Doubly distributive conjectures (lines 683–689):
   `HyperPoly.DoublyDistributiveMultiplicityBoundConjecture`,

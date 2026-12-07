@@ -1,5 +1,7 @@
 # Nordhaus-Guddum Type Results for the Steiner Gutman Index of Graphs
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of every definition, lemma, proposition, theorem, corollary, and extremal example in `arXiv:2107.05742`, proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside `namespace Papers.arxiv_2107_05742`.
 
 ## Formalization Notes
@@ -55,7 +57,7 @@ In Section 1 (`line 240`), the classical Gutman index is displayed as an ordered
 - **Title**: *Nordhaus-Guddum type results for the Steiner Gutman index of graphs*
 - **Author(s)**: Zhao Wang, Yaping Mao, Kinkar Chandra Das, Yilun Shang
 - **Copyright**: Copyright © 2021 Zhao Wang, Yaping Mao, Kinkar Chandra Das, Yilun Shang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.05742 (`arXiv:2107.05742`); arXiv math.CO (2021)
+- **Source**: https://arxiv.org/abs/2107.05742 (`arXiv:2107.05742v1`); arXiv math.CO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

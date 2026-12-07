@@ -29,7 +29,7 @@ standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 * `Papers.arxiv_2111_10741.coset_localization_besovENorm_bound`: the key coset-localization
   Besov estimate $\|( \| \mathbf{1}_{\mathfrak{P}^{k,i}} u \|_{B_{rt}^s(K)} )_{k \ge 0}\|_{\ell^r}
-  \le c \|u\|_{B_{rt}^s(K)}$ (`\label{16}`, `main.tex` lines 744--795).
+  \le c \|u\|_{B_{rt}^s(K)}$ (`Eq. (4.7)`, `main.tex` lines 744--795).
 * `Papers.arxiv_2111_10741.localization_property_besovENorm`,
   `Papers.arxiv_2111_10741.localization_property_unshifted_besovENorm`,
   `Papers.arxiv_2111_10741.localization_property_besovNorm`: the localization theorem in
@@ -40,7 +40,7 @@ standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 ## Source correspondence
 
 * `main.tex` (`arXiv:2111.10741`):
-  - `Section 4` (`\label{16}`, lines 744--795):
+  - `Section 4` (`Eq. (4.7)`, lines 744--795):
     `coset_localization_besovENorm_bound`.
   - `Section 4` (`Theorem 4.1`, lines 686--693):
     `localization_property_besovENorm`, `localization_property_unshifted_besovENorm`,
@@ -48,7 +48,7 @@ standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-* In `Section 4` (`\label{2}`, line 689), `Theorem 4.1` is stated for a single distribution $f$
+* In `Section 4` (`Eq. (4.2)`, line 689), `Theorem 4.1` is stated for a single distribution $f$
   with $\mathrm{supp}\,f \subset \mathfrak{P}^i$ summed over all $k \in \mathbb{N}_0$, which
   diverges when $f \ne 0$ (`errata_unlocalized_dilation_series_counterexample` in
   `FrequencySeries.lean`); formalizing the localized pieces $u_{k,i} =
@@ -62,7 +62,7 @@ open scoped ENNReal NNReal Pointwise
 
 namespace Papers.arxiv_2111_10741
 
-/-! ### Key Coset-Localization Besov Bound (`\label{16}`, `main.tex` lines 744--795) -/
+/-! ### Key Coset-Localization Besov Bound (`Eq. (4.7)`, `main.tex` lines 744--795) -/
 
 section CosetLocalizationBound
 
@@ -211,7 +211,7 @@ private lemma apply_le_eLpNorm_count {t : ℝ≥0∞} (ht : 0 < t) (a : ℕ → 
     simp only [eNorm_eq_self]
     exact ENNReal.rpow_le_rpow (le_tsum (fun m ↦ (a m) ^ t.toReal) l) (by positivity)
 
-/-- **Key Coset-Localization Besov Bound (`\label{16}`, `main.tex` lines 744--795)**:
+/-- **Key Coset-Localization Besov Bound (`Eq. (4.7)`, `main.tex` lines 744--795)**:
 for every $0 < t \le r \le \infty$, $s > \sigma_r = \max(\frac{1}{r} - 1, 0)$, uniformizer
 $\mathfrak{p}$ of $K$, and $i \in \mathbb{Z}$, there exists $c > 0$ (independent of $u$) such
 that for all $u \in S'(K)$,
@@ -504,7 +504,7 @@ theorem coset_localization_besovENorm_bound (fc : FundamentalChar K) {s : ℝ} {
 
 /-! ### Localization Property in $B_{rt}^s(K)$ (`Theorem 4.1`) -/
 
-/-- **Theorem 4.1 (`\label{thm3}`, `main.tex` lines 686--693, extended Besov quasi-norm)**:
+/-- **Theorem 4.1 (`main.tex` lines 686--693, extended Besov quasi-norm)**:
 for every $0 < t \le r \le \infty$, $s > \sigma_r = \max(\frac{1}{r} - 1, 0)$, uniformizer
 $\mathfrak{p}$ of $K$, and scale $i \in \mathbb{Z}$, there exists $c > 0$ (independent of $j$,
 $k$, and $u$) such that for all $j \in \mathbb{N}$ with $j \ge 1$ and all $u \in S'(K)$, the
@@ -565,7 +565,7 @@ theorem localization_property_besovENorm (fc : FundamentalChar K) {s : ℝ} {r t
         dsimp only [M_j]
         ring
 
-/-- **Theorem 4.1 (`\label{thm3}`, unshifted dilated coset pieces)**: the unshifted dilated
+/-- **Theorem 4.1 (unshifted dilated coset pieces)**: the unshifted dilated
 coset-localized pieces $T_j(\mathbf{1}_{\mathfrak{P}^{k,i}} u)$, which have pairwise disjoint
 supports $\mathfrak{p}^j \mathfrak{P}^{k,i}$ (`Section 4`, line 684), satisfy the same
 localization inequality. -/
@@ -591,7 +591,7 @@ theorem localization_property_unshifted_besovENorm (fc : FundamentalChar K) {s :
   rw [heq]
   exact hbound j hj u
 
-/-- **Theorem 4.1 (`\label{thm3}`, `main.tex` lines 686--693, real-valued Besov quasi-norm)**:
+/-- **Theorem 4.1 (`main.tex` lines 686--693, real-valued Besov quasi-norm)**:
 for every $0 < t \le r \le \infty$, $s > \sigma_r = \max(\frac{1}{r} - 1, 0)$, uniformizer
 $\mathfrak{p}$ of $K$, and scale $i \in \mathbb{Z}$, there exists $c > 0$ (independent of $j$,
 $k$, and $u$) such that for all $j \in \mathbb{N}$ with $j \ge 1$ and all $u \in B_{rt}^s(K)$,

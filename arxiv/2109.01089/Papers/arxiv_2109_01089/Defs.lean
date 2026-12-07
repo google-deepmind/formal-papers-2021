@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jianping Ye, Caleb Wan, Samy Wu Fung,
-   "Adaptive Uncertainty-Weighted ADMM for Distributed Optimization", arXiv:2109.01089v2,
+   "Adaptive Uncertainty-Weighted ADMM for Distributed Optimization", arXiv:2109.01089v3,
    https://arxiv.org/abs/2109.01089. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 
 Core definitions and structural properties from Sections 2, 3, and 4 of Jianping Ye, Caleb Wan,
 and Samy Wu Fung, *Adaptive Uncertainty-Weighted ADMM for Distributed Optimization*
-(`arXiv:2109.01089v2`, `mainJANO_revised.tex`), formalized under standard Lean axioms:
+(`arXiv:2109.01089v3`, `mainJANO_revised.tex`), formalized under standard Lean axioms:
 
 1. **Stopping criteria and adaptive scalar/worker penalty rules** (Section 2.1, Eqs. (2.8)–(2.10),
    Sections 2.1.1–2.1.2): primal and dual residual norms, stopping tolerances, residual-balancing
@@ -62,7 +62,7 @@ and Samy Wu Fung, *Adaptive Uncertainty-Weighted ADMM for Distributed Optimizati
 
 ## Source correspondence
 
-Anchored to `mainJANO_revised.tex` (`arXiv:2109.01089v2`):
+Anchored to `mainJANO_revised.tex` (`arXiv:2109.01089v3`):
 
 - Section 2.1 (Eqs. (2.8)–(2.10), Sections 2.1.1–2.1.2):
   `primalResidualSq`, `dualResidualSq`, `primalResidualNorm`, `dualResidualNorm`, `primalTol`,

@@ -23,7 +23,7 @@ This module formalizes admissible execution sequences across all timing regimes,
 one-index process projections, preservation of partial synchrony constraints `(PS1)` and `(PS2)`
 and admissible execution classes under index projection, and the admissible-execution
 counterexample showing that the literal biconditional sub-round specification fails index
-projection (`arXiv:2112.08826v1`). All results are proved under standard Lean axioms.
+projection (`arXiv:2112.08826v4`). All results are proved under standard Lean axioms.
 
 ## Main declarations
 

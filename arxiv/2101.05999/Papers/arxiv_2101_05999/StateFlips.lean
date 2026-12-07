@@ -17,7 +17,7 @@ public import PaperLib.KnotTheory.PDCode.Adequate
 # Crossing-State Flips and Multi-Crossing Loop Bounds
 
 Formalization of single-crossing and multi-crossing smoothing state flips on `TauCeti.PDCode` for
-Okamura–Sakai (`arXiv:2101.05999v1`), Sections 3 and 4.1, under standard Lean axioms.
+Okamura–Sakai (`arXiv:2101.05999v2`), Sections 3 and 4.1, under standard Lean axioms.
 
 ## Main declarations
 

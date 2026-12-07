@@ -1,10 +1,12 @@
 # Confidence disc and square for Cauchy distributions (`arXiv:2104.06124`)
 
-Lean 4 (`v4.36.0`) formalization of Yuichi Akaoka, Kazuki Okamura, and Yoshiki Otobe, *"Confidence disc and square for Cauchy distributions"*, `arXiv:2104.06124v1` (DOI `10.37863/umzh.v75i3.6797`, *Ukrains'kyi Matematychnyi Zhurnal*, Vol. 75, no. 3, (2023) pp. 305–318), from compiled source `3-confidence_disc-revised.tex` and `integral1.tex`.
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 (`v4.36.0`) formalization of Yuichi Akaoka, Kazuki Okamura, and Yoshiki Otobe, *"Confidence disc and square for Cauchy distributions"*, `arXiv:2104.06124v4` (DOI `10.37863/umzh.v75i3.6797`, *Ukrains'kyi Matematychnyi Zhurnal*, Vol. 75, no. 3, (2023) pp. 305–318), from compiled source `3-confidence_disc-revised.tex` and `integral1.tex`.
 
 ## Formalization Notes
 
-Compiled source checked: `3-confidence_disc-revised.tex` (and `integral1.tex`), `arXiv:2104.06124v1` (Yuichi Akaoka, Kazuki Okamura, Yoshiki Otobe, *"Confidence disc and square for Cauchy distributions"*, *Ukrains'kyi Matematychnyi Zhurnal*, Vol. 75, no. 3, (2023) pp. 305–318).
+Compiled source checked: `3-confidence_disc-revised.tex` (and `integral1.tex`), `arXiv:2104.06124v4` (Yuichi Akaoka, Kazuki Okamura, Yoshiki Otobe, *"Confidence disc and square for Cauchy distributions"*, *Ukrains'kyi Matematychnyi Zhurnal*, Vol. 75, no. 3, (2023) pp. 305–318).
 
 All counterexamples and amended statements below are formally verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in `Papers/arxiv_2104_06124/Errata.lean`.
 
@@ -56,7 +58,7 @@ All counterexamples and amended statements below are formally verified under sta
 - **Title**: *Confidence disc and square for Cauchy distributions*
 - **Author(s)**: Yuichi Akaoka, Kazuki Okamura, Yoshiki Otobe
 - **Copyright**: Copyright © 2021 Yuichi Akaoka, Kazuki Okamura, Yoshiki Otobe (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.06124 (`arXiv:2104.06124v1`); DOI: https://doi.org/10.37863/umzh.v75i3.6797; Ukrains'kyi Matematychnyi Zhurnal, Vol. 75, no. 3, (2023) pp. 305-318
+- **Source**: https://arxiv.org/abs/2104.06124 (`arXiv:2104.06124v4`); DOI: https://doi.org/10.37863/umzh.v75i3.6797; Ukrains'kyi Matematychnyi Zhurnal, Vol. 75, no. 3, (2023) pp. 305-318
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

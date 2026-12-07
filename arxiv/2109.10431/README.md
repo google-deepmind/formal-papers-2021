@@ -1,19 +1,21 @@
-# Fairness without Imputation: A Decision Tree Approach for Fair Prediction with Missing Values (`arXiv:2109.10431v1`)
+# Fairness without Imputation: A Decision Tree Approach for Fair Prediction with Missing Values (`arXiv:2109.10431v2`)
 
-Lean 4 formalization of the mathematical definitions, lemmas, theorems, proofs, MIA decision tree model, and Mixed Integer Linear Programming (MILP) formulation from Haewon Jeong, Hao Wang, and Flavio P. Calmon, *"Fairness without Imputation: A Decision Tree Approach for Fair Prediction with Missing Values"* (`arXiv:2109.10431v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of the mathematical definitions, lemmas, theorems, proofs, MIA decision tree model, and Mixed Integer Linear Programming (MILP) formulation from Haewon Jeong, Hao Wang, and Flavio P. Calmon, *"Fairness without Imputation: A Decision Tree Approach for Fair Prediction with Missing Values"* (`arXiv:2109.10431v2`).
 
 ## Formalization Notes
 
-**Paper**: Haewon Jeong, Hao Wang, and Flavio P. Calmon, *"Fairness without Imputation: A Decision Tree Approach for Fair Prediction with Missing Values"*, `arXiv:2109.10431v1` (2021), https://arxiv.org/abs/2109.10431.
+**Paper**: Haewon Jeong, Hao Wang, and Flavio P. Calmon, *"Fairness without Imputation: A Decision Tree Approach for Fair Prediction with Missing Values"*, `arXiv:2109.10431v2` (2021), https://arxiv.org/abs/2109.10431.
 
-The notes below record three typographical and statement discrepancies encountered in the compiled LaTeX source of `arXiv:2109.10431v1`, together with their compiling Lean 4 counterexamples and amended formulations under standard Lean axioms.
+The notes below record three typographical and statement discrepancies encountered in the compiled LaTeX source of `arXiv:2109.10431v2`, together with their compiling Lean 4 counterexamples and amended formulations under standard Lean axioms.
 
 ---
 
 ### 1. Typographical `=` in Inline Definition of 0-1 Loss (`main.tex`, line 381)
 
 - **Compiled location**: Section 2 (`main.tex`, line 381).
-- **Statement in `arXiv:2109.10431v1`**: The inline prose introduces 0-1 classification loss as $\ell_{0\text{-}1}(\hat{y}, y) = \mathbb{I}[\hat{y} = y]$, whereas Appendix A.3 (`Proofs.tex`, line 127), Appendix A.4 (`Proofs.tex`, lines 134–141), and Appendix B (`optimization.tex`, lines 44–47, `\eqref{eq:ft_loss}`) evaluate $\ell_{0\text{-}1}$ as standard misclassification loss $\mathbf{1}[\hat{y} \neq y]$.
+- **Statement in `arXiv:2109.10431v2`**: The inline prose introduces 0-1 classification loss as $\ell_{0\text{-}1}(\hat{y}, y) = \mathbb{I}[\hat{y} = y]$, whereas Appendix A.3 (`Proofs.tex`, line 127), Appendix A.4 (`Proofs.tex`, lines 134–141), and Appendix B (`optimization.tex`, lines 44–47, `\eqref{eq:ft_loss}`) evaluate $\ell_{0\text{-}1}$ as standard misclassification loss $\mathbf{1}[\hat{y} \neq y]$.
 - **Counterexample**: `Papers.arxiv_2109_10431.literal_eq_indicator_refutes_appendix_a4` (`Papers/arxiv_2109_10431/TaskAgnosticImputation.lean`) verifies that under the literal equality indicator $\tilde{\ell}(\hat{y}, y) = \mathbf{1}[\hat{y} = y]$, the threshold classifier $h(x_1, x_2) = \mathbf{1}[x_1 \ge 1] \in \mathcal{H}_1$ achieves $\mathsf{Disc}(h \circ f_{\mathrm{imp}}) = 0$ and $L(h \circ f_{\mathrm{imp}}) = 0$ for every valid imputation $f_{\mathrm{imp}}$ on the Appendix A.4 distribution, contradicting the Appendix A.4 claim that the fairness-constrained minimum risk over $\mathcal{H}_1$ equals $1.0$.
 - **Formalized statement**: `Papers.arxiv_2109_10431.zeroOneLoss` (`Papers/arxiv_2109_10431/Framework.lean`) defines $\ell_{0\text{-}1}(\hat{y}, y) = \mathbf{1}[\hat{y} \neq y]$, under which Theorem 2 tightness (`thm2_tightness`) and Theorem 3 (`isLeast_fair_popRisk_thresholdClass1`, `thm3_no_universal_conformal_imputation`) hold as stated.
 
@@ -22,7 +24,7 @@ The notes below record three typographical and statement discrepancies encounter
 ### 2. Omitted Upper Bound in Logical OR Linearization (`optimization.tex`, line 110, `\eqref{eq:branch_const6}`)
 
 - **Compiled location**: Appendix B, Program 1 (`optimization.tex`, line 110, `\eqref{eq:branch_const6}`).
-- **Statement in `arXiv:2109.10431v1`**: Line 31 of `optimization.tex` specifies the logical relation $w_{i, v} = w_{i, v}^{(1)} \lor w_{i, v}^{(2)}$ for left-branch routing at node $v$. In Program 1, `\eqref{eq:branch_const6}` imposes only the two lower bounds $w_{i, v} \ge w_{i, v}^{(1)}$ and $w_{i, v} \ge w_{i, v}^{(2)}$, omitting the upper bound $w_{i, v} \le w_{i, v}^{(1)} + w_{i, v}^{(2)}$.
+- **Statement in `arXiv:2109.10431v2`**: Line 31 of `optimization.tex` specifies the logical relation $w_{i, v} = w_{i, v}^{(1)} \lor w_{i, v}^{(2)}$ for left-branch routing at node $v$. In Program 1, `\eqref{eq:branch_const6}` imposes only the two lower bounds $w_{i, v} \ge w_{i, v}^{(1)}$ and $w_{i, v} \ge w_{i, v}^{(2)}$, omitting the upper bound $w_{i, v} \le w_{i, v}^{(1)} + w_{i, v}^{(2)}$.
 - **Counterexample**: `Papers.arxiv_2109_10431.verbatim_branch_const6_allows_spurious_left` (`Papers/arxiv_2109_10431/MIPFormulation.lean`) constructs a balanced 2-sample observed dataset (`spuriousLeftDataset`) and an assignment (`spuriousLeftAssignment`) satisfying the entire `VerbatimProgram1Constraints` system in which $x_{0, 0} = 5 > 0 = q_0$ and $w_{0, 0}^{(1)} = w_{0, 0}^{(2)} = 0$, yet $w_{0, 0} = 1$ and $z_{0, 1} = 1$ route sample $0$ to the left leaf while the extracted MIA decision tree routes sample $0$ to the right leaf (`routedLeaf = 2`).
 - **Formalized statement**: `Papers.arxiv_2109_10431.RepairedBranchOrConstraint` (`Papers/arxiv_2109_10431/MIPFormulation.lean`) adjoins $w_{i, v} \le w_{i, v}^{(1)} + w_{i, v}^{(2)}$, under which `Papers.arxiv_2109_10431.repaired_mip_routing_eq` (`Papers/arxiv_2109_10431/MIPCorrectness.lean`) proves exact equivalence between $w_{i, v}, z_{i, \ell}$ and MIA tree routing.
 
@@ -31,7 +33,7 @@ The notes below record three typographical and statement discrepancies encounter
 ### 3. Coefficient and Sign Discrepancies in Majority-Rule Leaf Constraints (`optimization.tex`, lines 112–113, `\eqref{eq:leaf_const1}`–`\eqref{eq:leaf_const2}`)
 
 - **Compiled location**: Appendix B, Program 1 (`optimization.tex`, lines 112–113, `\eqref{eq:leaf_const1}`–`\eqref{eq:leaf_const2}`).
-- **Statement in `arXiv:2109.10431v1`**: Lines 36–41 of `optimization.tex` define the leaf prediction $u_\ell \in \{0, 1\}$ by majority vote, $u_\ell = 1 \iff \sum_{i \in [n]} y_i z_{i, \ell} \ge \sum_{i \in [n]} (1 - y_i) z_{i, \ell}$, equivalently $\sum_{i \in [n]} (2 y_i - 1) z_{i, \ell} \ge 0$. In Program 1, `\eqref{eq:leaf_const1}`–`\eqref{eq:leaf_const2}` write $\sum_{i \in [n]} 2(y_i - 1) z_{i, \ell}$ on the left-hand side and $+M(1 - u_\ell) - \varepsilon(1 - u_\ell)$ on the right-hand side of `\eqref{eq:leaf_const2}`:
+- **Statement in `arXiv:2109.10431v2`**: Lines 36–41 of `optimization.tex` define the leaf prediction $u_\ell \in \{0, 1\}$ by majority vote, $u_\ell = 1 \iff \sum_{i \in [n]} y_i z_{i, \ell} \ge \sum_{i \in [n]} (1 - y_i) z_{i, \ell}$, equivalently $\sum_{i \in [n]} (2 y_i - 1) z_{i, \ell} \ge 0$. In Program 1, `\eqref{eq:leaf_const1}`–`\eqref{eq:leaf_const2}` write $\sum_{i \in [n]} 2(y_i - 1) z_{i, \ell}$ on the left-hand side and $+M(1 - u_\ell) - \varepsilon(1 - u_\ell)$ on the right-hand side of `\eqref{eq:leaf_const2}`:
   $$\sum_{i \in [n]} 2(y_i - 1) z_{i, \ell} \le M u_\ell - \varepsilon(1 - u_\ell), \qquad \sum_{i \in [n]} 2(y_i - 1) z_{i, \ell} \ge M(1 - u_\ell) - \varepsilon(1 - u_\ell).$$
 - **Counterexample**: `Papers.arxiv_2109_10431.verbatim_program1_infeasible_of_neg_sample` and `Papers.arxiv_2109_10431.verbatim_leaf_const_infeasible` (`Papers/arxiv_2109_10431/MIPFormulation.lean`) prove that on any dataset containing at least one sample with $y_{i_0} = 0$ (and concretely on `balancedFourPointDataset`, where both sensitive groups and all four $(s, y) \in \{0, 1\}^2$ cells are nonempty), for every tree depth, every $M > 0$, and every $\varepsilon \in \mathbb{R}$, no assignment satisfies `VerbatimProgram1Constraints`. Routing sample $i_0$ to its unique leaf $\ell_0$ gives $\sum_i 2(y_i - 1) z_{i, \ell_0} \le -2$, which contradicts `\eqref{eq:leaf_const2}` when $u_{\ell_0} = 1$ ($-2 \ge 0$) and contradicts $M - \varepsilon \le \sum_i 2(y_i - 1) z_{i, \ell_0} \le -\varepsilon$ when $u_{\ell_0} = 0$ because $M > 0$.
 - **Formalized statement**: `Papers.arxiv_2109_10431.RepairedMajorityConstraints` (`Papers/arxiv_2109_10431/MIPFormulation.lean`) replaces $2(y_i - 1)$ with $2 y_i - 1$ and replaces the lower bound in `\eqref{eq:leaf_const2}` with $-M(1 - u_\ell)$:
@@ -43,7 +45,7 @@ The notes below record three typographical and statement discrepancies encounter
 - **Title**: *Fairness without Imputation: A Decision Tree Approach for Fair Prediction with Missing Values*
 - **Author(s)**: Haewon Jeong, Hao Wang, Flavio P. Calmon
 - **Copyright**: Copyright © 2021 Haewon Jeong, Hao Wang, Flavio P. Calmon (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.10431 (`arXiv:2109.10431v1`); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2109.10431 (`arXiv:2109.10431v2`); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -51,8 +53,8 @@ The notes below record three typographical and statement discrepancies encounter
 ## Scope
 
 - All declarations live inside `namespace Papers.arxiv_2109_10431` and are verified under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with no external megatheorems or open-conjecture hypotheses.
-- Every formalizable mathematical definition, lemma, theorem, remark corollary, proof, worked example (Figure 1), and optimization program in Sections 2–4, Appendix A (`Proofs.tex`), and Appendix B (`optimization.tex`) of `arXiv:2109.10431v1` is formalized on canonical shared `Mathlib`, `TauCeti`, and `PaperLib` carriers (`MeasureTheory.Measure`, `ProbabilityTheory.cond`, `ProbabilityTheory.IndepFun`, `ProbabilityTheory.CondIndepFun`, `ProbabilityTheory.variance`, `ProbabilityTheory.probTvDist`, and `BinaryDecisionTree.QueryDecisionTree`).
-- Three typographical/statement discrepancies in `arXiv:2109.10431v1` (the inline `=` for `\neq` in $\ell_{0\text{-}1}$ at `main.tex:381`, the omitted upper bound in `\eqref{eq:branch_const6}` at `optimization.tex:110`, and the coefficient/sign typos in `\eqref{eq:leaf_const1}`–`\eqref{eq:leaf_const2}` at `optimization.tex:112–113`) are documented with compiling counterexamples and amended formulations in `## Formalization Notes`.
+- Every formalizable mathematical definition, lemma, theorem, remark corollary, proof, worked example (Figure 1), and optimization program in Sections 2–4, Appendix A (`Proofs.tex`), and Appendix B (`optimization.tex`) of `arXiv:2109.10431v2` is formalized on canonical shared `Mathlib`, `TauCeti`, and `PaperLib` carriers (`MeasureTheory.Measure`, `ProbabilityTheory.cond`, `ProbabilityTheory.IndepFun`, `ProbabilityTheory.CondIndepFun`, `ProbabilityTheory.variance`, `ProbabilityTheory.probTvDist`, and `BinaryDecisionTree.QueryDecisionTree`).
+- Three typographical/statement discrepancies in `arXiv:2109.10431v2` (the inline `=` for `\neq` in $\ell_{0\text{-}1}$ at `main.tex:381`, the omitted upper bound in `\eqref{eq:branch_const6}` at `optimization.tex:110`, and the coefficient/sign typos in `\eqref{eq:leaf_const1}`–`\eqref{eq:leaf_const2}` at `optimization.tex:112–113`) are documented with compiling counterexamples and amended formulations in `## Formalization Notes`.
 - Section 5 (`main.tex`, lines 618–668) and Appendix C (`experiment.tex`) report empirical benchmark evaluations and hyperparameter tables on COMPAS, Adult, and HSLS and contain no additional mathematical statements.
 
 ## Module Map

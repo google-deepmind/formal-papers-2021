@@ -1,5 +1,7 @@
 # Subtrees and BC-Subtrees of Maximum Degree $\leq k$ in Trees (`arXiv:2110.03307v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Yu Yang, Xiao-xiao Li, Meng-yuan Jin, Long Li, Hua Wang, and Xiao-Dong Zhang, *"Subtrees and BC-subtrees of maximum degree $\leq k$ in trees"*, `arXiv:2110.03307v1` (`ESandBCsdegk.tex`).
 
 All declarations live in `namespace Papers.arxiv_2110_03307` and are re-exported by [`Papers.arxiv_2110_03307`](Papers/arxiv_2110_03307/).

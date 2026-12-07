@@ -23,7 +23,7 @@ import TauCeti.MeasureTheory.Integral.RpowLaplace
 This module formalizes in Lean with standard Lean axioms the Eulerian polynomial generating
 functions (via `Polynomial.hirzebruchEulerianPoly`) and the non-alternating Hurwitz zeta moment
 sums $\kappa(s; m) = \sum_{k=1}^{\infty} k^m \zeta(s, k)$ from Section 3 of R. B. Paris, *"A note
-on some infinite sums of Hurwitz zeta functions"*, arXiv:2104.00957v1, including the integral
+on some infinite sums of Hurwitz zeta functions"*, arXiv:2104.00957v2, including the integral
 representation for $m \ge 1$ ($\mathrm{Re}(s) > m + 2$), the termwise shifted binomial integral
 identity, and the closed-form evaluations for $m = 1, 2, 3$ (Eq. (3.1) and its $m = 2, 3$
 analogues).
@@ -56,7 +56,7 @@ analogues).
 
 ## Formalization Notes
 
-- Section 3 unnumbered intermediate display (`main.tex` line 181, `arXiv:2104.00957v1`): omits
+- Section 3 unnumbered intermediate display (`main.tex` line 181, `arXiv:2104.00957v2`): omits
   the factor $e^{-nx}$ inside the $n$-th integral, writing
   $\frac{1}{\Gamma(s)} \sum_{n=0}^{\infty} \frac{(m+2)_n}{n!} \int_0^\infty x^{s-1} e^{-x}
   P_m(e^{-x})\,dx$ instead of $\int_0^\infty x^{s-1} e^{-(n+1)x} P_m(e^{-x})\,dx$. Every

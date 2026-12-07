@@ -1,5 +1,7 @@
 # Polyak's Convexity Theorem, Yuan's Lemma and S-Lemma: Extensions and Applications
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All compiled mathematical statements in Mengmeng Song and Yong Xia, *"Polyak's convexity theorem, Yuan's lemma and S-lemma: extensions and applications"* (`arXiv:2108.08517v1`, `SOC3.tex`) are formalized faithfully, with four implicit regularity or feasibility hypotheses made explicit as noted below.

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph Klobusicky, "Markov models of
-   coarsening in two-dimensional foams with edge rupture", arXiv:2101.00966 (v1),
+   coarsening in two-dimensional foams with edge rupture", arXiv:2101.00966 (v2),
    https://arxiv.org/abs/2101.00966, DOI: https://doi.org/10.1007/s00332-021-09696-3. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -19,7 +19,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import all Papers.arxiv_2101_00966.EdgeRuptureSurgery
 
 /-!
-# Topological Realizability of Edge Rupture (`arXiv:2101.00966v1`, §2.3, Theorem 1)
+# Topological Realizability of Edge Rupture (`arXiv:2101.00966v2`, §2.3, Theorem 1)
 
 Completes the geometric realizability proof for the post-rupture planar map on `S.VertSet`
 (clockwise rotation order, outer face cycle `S.outerVertList`, and clockwise outer shoelace sign)

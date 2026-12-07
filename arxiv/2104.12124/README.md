@@ -1,5 +1,7 @@
 # On Measure Quantifiers in First-Order Arithmetic (`arXiv:2104.12124v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Melissa Antonelli, Ugo Dal Lago, and Paolo Pistone, *"On Measure Quantifiers in First-Order Arithmetic (Long Version)"* (`arXiv:2104.12124v1`).
 
 ## Source & Attribution

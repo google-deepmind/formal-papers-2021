@@ -80,7 +80,7 @@ companion scheme, Riccati-based control laws, and discretized quadratic running 
 
 ## Source correspondence
 
-* `arXiv:2101.01970v1` (`AHKS21.tex`):
+* `arXiv:2101.01970v2` (`AHKS21.tex`):
   * Section 4 (`\eqref{eq:OCctrl_disc}`, `\eqref{eq:OCctrl_0_disc}`, Remark 4.1
     `\eqref{discreteMF_FBA}`, lines 610–685): `mfmcStabilizingOpenLoopCtrl`,
     `mfmcStabilizingInexactCtrl`, `mfmcStabilizingClosedLoopCtrl`,
@@ -95,7 +95,7 @@ companion scheme, Riccati-based control laws, and discretized quadratic running 
 
 ## Formalization notes
 
-* `arXiv:2101.01970v1` (`AHKS21.tex`, lines 699–719):
+* `arXiv:2101.01970v2` (`AHKS21.tex`, lines 699–719):
   * Pairing the printed `-Δt u_i^n` sign in `\eqref{eq:MFCM}` (lines 699–700) with the printed
     `-ν⁻¹` sign in `\eqref{eq:OLctrl}`–`\eqref{eq:iOLctrl}` (lines 709, 714, 718) double-negates
     the control and strictly amplifies the sample mean by `1 + Δt ν⁻¹ (k_d + k_o)` instead of

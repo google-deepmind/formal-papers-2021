@@ -28,14 +28,14 @@ and the full three-period Novosibirsk regional COVID-19 dataset from Petrakova a
 
 ## Main declarations
 
-- **Split (`\eqref{eq_31}`–`\eqref{eq_33}`, line 466)**: `advectionSplitRHS`, `diffusionSplitRHS`,
+- **Split (Eqs. (31)–(33), line 466)**: `advectionSplitRHS`, `diffusionSplitRHS`,
   `advectionSplitRHS_add_diffusionSplitRHS`, `advectionSplit_eq_iff_mfgSIRCPDEResidual_eq_zero`.
-- **Scheme (`\eqref{eq_39}`–`\eqref{eq_43}`, `\eqref{eq_FPK_init}`)**: `SatisfiesDiscCFL`,
+- **Scheme (Eqs. (38)–(43))**: `SatisfiesDiscCFL`,
   `SatisfiesDiscZeroBoundaryControl`, `discSIRCReaction`, `sum_discSIRCReaction`,
   `IsDiscFPKSIRCSolution`, `discSpaceTimeRHS`, `isDiscFPKSIRCSolution_iff_spaceTimeMatrix`,
   `solveDiscFPKSIRC`, `isDiscFPKSIRCSolution_solveDiscFPKSIRC`,
   `eq_solveDiscFPKSIRC_of_isDiscFPKSIRCSolution`, `existsUnique_isDiscFPKSIRCSolution`.
-- **Conservation (`\eqref{eq_44}`, `\eqref{eq_Assesm1_1}`, Remark 2)**:
+- **Conservation (Eqs. (44)–(45), Remark 2)**:
   `IsDiscFPKSIRCSolution.sum_totalMass_eq_initial`,
   `IsDiscFPKSIRCSolution.integral_reconSpace_sum_eq_initial`,
   `IsDiscFPKSIRCSolution.sum_gridL1Norm_eq_initial`, `exists_shaydurovGamma_cell_sum_ne_inv_tau`.
@@ -52,23 +52,22 @@ and the full three-period Novosibirsk regional COVID-19 dataset from Petrakova a
 
 ## Source correspondence
 
-- Section 4.1 (`\eqref{eq_31}`–`\eqref{eq_44}`, `\eqref{eq_FPK_init}`, `\eqref{eq_Assesm1_1}`,
-  `\eqref{eq_Assesm1_2}`, Remarks 1–2, Propositions 1–2) and Sections 4.4–4.5 (Cases (1)–(3)).
+- Section 4.1 (Eqs. (31)–(46), Remarks 1–2, Propositions 1–2) and Sections 4.4–4.5 (Cases (1)–(3)).
 
 ## Formalization Notes
 
-1. **Extraneous `= 0` in `\eqref{eq_32}`**: $f_1^C$ ends with a spurious `= 0`; `advectionSplitRHS`
-   records the intended expression satisfying $f_1^i + f_2^i = 0$ and matching `\eqref{eq_8}`.
-2. **Unshifted index in `\eqref{eq_Assesm1_1}`**: the same-cell weight sum fails `= 1/\tau`
+1. **Extraneous `= 0` in Eq. (32)**: $f_1^C$ ends with a spurious `= 0`; `advectionSplitRHS`
+   records the intended expression satisfying $f_1^i + f_2^i = 0$ and matching Eq. (8).
+2. **Unshifted index in Eq. (45)**: the same-cell weight sum fails `= 1/\tau`
    (`exists_shaydurovGamma_cell_sum_ne_inv_tau`); conservation uses `shaydurovGamma_shifted_sum`.
-3. **Omitted reaction step bound in Proposition 1**: `\eqref{eq_43}` alone allows negative values
+3. **Omitted reaction step bound in Proposition 1**: Eq. (43) alone allows negative values
    (`exists_discFPKSIRC_neg_of_cfl_only`); repaired in `nonneg_of_apriori_cfl`.
 4. **Omitted CFL/boundary hypotheses and sign assumption in Proposition 2**: disproved without CFL
    or zero boundary drift (`exists_discFPKSIRC_violates_L1_bound_without_cfl`,
    `exists_discFPKSIRC_violates_L1_bound_without_zero_boundary`) and repaired via `|u_0|`, `|f_k|`.
 -/
 
-@[expose] public section
+public section
 
 open scoped Matrix
 
@@ -87,11 +86,11 @@ noncomputable def diffusionSplitRHS (β μ ε γ δ : ℝ) (σ : SIRCCompartment
 theorem advectionSplitRHS_def (β μ ε γ δ : ℝ) (σ : SIRCCompartment → ℝ)
     (m : SIRCCompartment → ℝ → ℝ → ℝ) (i : SIRCCompartment) (t x : ℝ) :
     advectionSplitRHS β μ ε γ δ σ m i t x = sircReaction β μ ε γ δ (fun l ↦ m l t x) i +
-      (σ i) ^ 2 / 2 * deriv (deriv (fun y ↦ m i t y)) x := rfl
+      (σ i) ^ 2 / 2 * deriv (deriv (fun y ↦ m i t y)) x := by rfl
 theorem diffusionSplitRHS_def (β μ ε γ δ : ℝ) (σ : SIRCCompartment → ℝ)
     (m : SIRCCompartment → ℝ → ℝ → ℝ) (i : SIRCCompartment) (t x : ℝ) :
     diffusionSplitRHS β μ ε γ δ σ m i t x = -sircReaction β μ ε γ δ (fun l ↦ m l t x) i -
-      (σ i) ^ 2 / 2 * deriv (deriv (fun y ↦ m i t y)) x := rfl
+      (σ i) ^ 2 / 2 * deriv (deriv (fun y ↦ m i t y)) x := by rfl
 @[simp, grind =] theorem advectionSplitRHS_S (β μ ε γ δ : ℝ) (σ : SIRCCompartment → ℝ)
     (m : SIRCCompartment → ℝ → ℝ → ℝ) (t x : ℝ) : advectionSplitRHS β μ ε γ δ σ m .S t x =
       -β * m .S t x * m .I t x + μ * m .C t x + (σ .S) ^ 2 / 2 * deriv (deriv (m .S t)) x := by
@@ -153,7 +152,7 @@ theorem satisfiesDiscCFL_def (T : ℝ) (M N : ℕ) (σ : SIRCCompartment → ℝ
     (α : SIRCCompartment → Fin (M + 1) → Fin (N + 1) → ℝ) : SatisfiesDiscCFL T M N σ α =
       ((∀ i : SIRCCompartment, (spaceStep N) ^ 2 ≤ 4 * timeStep T M * (σ i) ^ 2) ∧
         (∀ (i : SIRCCompartment) (k : Fin M) (r : Fin (N + 1)),
-          timeStep T M * |α i k.succ r| ≤ spaceStep N / 4)) := rfl
+          timeStep T M * |α i k.succ r| ≤ spaceStep N / 4)) := by rfl
 @[simp, grind =] theorem satisfiesDiscCFL_iff {T : ℝ} {M N : ℕ} {σ : SIRCCompartment → ℝ}
     {α : SIRCCompartment → Fin (M + 1) → Fin (N + 1) → ℝ} : SatisfiesDiscCFL T M N σ α ↔
       (∀ i : SIRCCompartment, (spaceStep N) ^ 2 ≤ 4 * timeStep T M * (σ i) ^ 2) ∧
@@ -165,7 +164,7 @@ def SatisfiesDiscZeroBoundaryControl {M N : ℕ}
   ∀ (i : SIRCCompartment) (k : Fin (M + 1)), α i k 0 = 0 ∧ α i k (Fin.last N) = 0
 theorem satisfiesDiscZeroBoundaryControl_def {M N : ℕ}
     (α : SIRCCompartment → Fin (M + 1) → Fin (N + 1) → ℝ) : SatisfiesDiscZeroBoundaryControl α =
-      (∀ (i : SIRCCompartment) (k : Fin (M + 1)), α i k 0 = 0 ∧ α i k (Fin.last N) = 0) := rfl
+      (∀ (i : SIRCCompartment) (k : Fin (M + 1)), α i k 0 = 0 ∧ α i k (Fin.last N) = 0) := by rfl
 @[simp, grind =] theorem satisfiesDiscZeroBoundaryControl_iff {M N : ℕ}
     {α : SIRCCompartment → Fin (M + 1) → Fin (N + 1) → ℝ} : SatisfiesDiscZeroBoundaryControl α ↔
       ∀ (i : SIRCCompartment) (k : Fin (M + 1)), α i k 0 = 0 ∧ α i k (Fin.last N) = 0 := Iff.rfl
@@ -178,7 +177,7 @@ def discSIRCReaction (β μ ε γ δ : ℝ) {N : ℕ} (u : SIRCCompartment → F
     (i : SIRCCompartment) (j : Fin N) : ℝ := sircReaction β μ ε γ δ (fun l ↦ u l j) i
 theorem discSIRCReaction_def (β μ ε γ δ : ℝ) {N : ℕ} (u : SIRCCompartment → Fin N → ℝ)
     (i : SIRCCompartment) (j : Fin N) :
-    discSIRCReaction β μ ε γ δ u i j = sircReaction β μ ε γ δ (fun l ↦ u l j) i := rfl
+    discSIRCReaction β μ ε γ δ u i j = sircReaction β μ ε γ δ (fun l ↦ u l j) i := by rfl
 @[simp, grind =] theorem discSIRCReaction_S (β μ ε γ δ : ℝ) {N : ℕ}
     (u : SIRCCompartment → Fin N → ℝ) (j : Fin N) : discSIRCReaction β μ ε γ δ u .S j =
       -β * u .S j * u .I j + μ * u .C j := by rw [discSIRCReaction_def, sircReaction_S]
@@ -214,7 +213,7 @@ theorem isDiscFPKSIRCSolution_def (T β μ ε γ δ : ℝ) {M N : ℕ} [NeZero N
         (∀ (i : SIRCCompartment) (k : Fin M),
           shaydurovA (timeStep T M) (spaceStep N) (σ i) *ᵥ m i k.succ =
             shaydurovB (timeStep T M) (spaceStep N) (α i k.succ) *ᵥ m i k.castSucc +
-              discSIRCReaction β μ ε γ δ (fun l ↦ m l k.castSucc) i)) := rfl
+              discSIRCReaction β μ ε γ δ (fun l ↦ m l k.castSucc) i)) := by rfl
 @[simp, grind =] theorem isDiscFPKSIRCSolution_iff {T β μ ε γ δ : ℝ} {M N : ℕ} [NeZero N]
     {σ : SIRCCompartment → ℝ} {m₀ : SIRCCompartment → ℝ → ℝ}
     {m : SIRCCompartment → Fin (M + 1) → Fin N → ℝ}
@@ -237,7 +236,7 @@ theorem discSpaceTimeRHS_def (T β μ ε γ δ : ℝ) {M N : ℕ} [NeZero N]
     (α : SIRCCompartment → Fin (M + 1) → Fin (N + 1) → ℝ)
     (i : SIRCCompartment) (p : Fin M × Fin N) : discSpaceTimeRHS T β μ ε γ δ m α i p =
       (if p.1.1 = 0 then (shaydurovB (timeStep T M) (spaceStep N) (α i p.1.succ) *ᵥ m i 0) p.2
-        else 0) + discSIRCReaction β μ ε γ δ (fun l ↦ m l p.1.castSucc) i p.2 := rfl
+        else 0) + discSIRCReaction β μ ε γ δ (fun l ↦ m l p.1.castSucc) i p.2 := by rfl
 /-- Equivalence between `IsDiscFPKSIRCSolution` and the block lower-bidiagonal space-time linear
 system driven by `shaydurovSpaceTimeMatrix` and `discSpaceTimeRHS`. -/
 theorem isDiscFPKSIRCSolution_iff_spaceTimeMatrix (T β μ ε γ δ : ℝ) {M N : ℕ} [NeZero M] [NeZero N]
@@ -282,7 +281,7 @@ theorem solveDiscFPKSIRC_def (T β μ ε γ δ : ℝ) {M N : ℕ} [NeZero N] (σ
         (fun l j ↦ m₀ l (cellCenter N (j : ℤ)))
         (fun s prev l ↦ (shaydurovA (timeStep T M) (spaceStep N) (σ l))⁻¹ *ᵥ
           (shaydurovB (timeStep T M) (spaceStep N) (α l s.succ) *ᵥ prev l +
-            discSIRCReaction β μ ε γ δ prev l)) k) i := rfl
+            discSIRCReaction β μ ε γ δ prev l)) k) i := by rfl
 @[simp, grind =] theorem solveDiscFPKSIRC_zero (T β μ ε γ δ : ℝ) {M N : ℕ} [NeZero N]
     (σ : SIRCCompartment → ℝ) (m₀ : SIRCCompartment → ℝ → ℝ)
     (α : SIRCCompartment → Fin (M + 1) → Fin (N + 1) → ℝ) (i : SIRCCompartment) (j : Fin N) :
@@ -650,7 +649,7 @@ theorem gridL1Norm_le_of_shaydurov_linear_step {T σ : ℝ} (hT : 0 < T) {M N : 
         have hinv := congrArg ((shaydurovA τ h σ)⁻¹ *ᵥ ·) (hstep s)
         rwa [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hunit, Matrix.one_mulVec] at hinv
       have hmaj_succ : uMaj s.succ = (shaydurovA τ h σ)⁻¹ *ᵥ
-          (shaydurovB τ h (α s.succ) *ᵥ uMaj s.castSucc + fun j ↦ |f s j|) := rfl
+          (shaydurovB τ h (α s.succ) *ᵥ uMaj s.castSucc + fun j ↦ |f s j|) := by rfl
       have hsgn : ∀ (c : ℝ) (hc : |c| ≤ 1) (j : Fin N), 0 ≤ uMaj s.succ j + c * u s.succ j := by
         intro c hc j; have hc1 := abs_le.mp hc
         have hlin : uMaj s.succ j + c * u s.succ j = ((shaydurovA τ h σ)⁻¹ *ᵥ
@@ -768,34 +767,34 @@ noncomputable def novosibirskInitDensityCase2 (i : SIRCCompartment) (x : ℝ) : 
 /-- Novosibirsk Period 3 Case (3) initial spatial density (`x_i^c = 0.5`, `σ_i^c = 0.2`). -/
 noncomputable def novosibirskInitDensityCase3 (i : SIRCCompartment) (x : ℝ) : ℝ :=
   initDensity (novosibirskInitPropPeriod3 i) ((5 : ℝ) / 10) ((2 : ℝ) / 10) x
-theorem novosibirskBetaPeriod2_def : novosibirskBetaPeriod2 = (3253 : ℝ) / 10000 := rfl
-theorem novosibirskGammaPeriod2_def : novosibirskGammaPeriod2 = (3466 : ℝ) / 10000 := rfl
-theorem novosibirskDeltaPeriod2_def : novosibirskDeltaPeriod2 = (794 : ℝ) / 10000 := rfl
-theorem novosibirskMuPeriod2_def : novosibirskMuPeriod2 = (376 : ℝ) / 10000 := rfl
-theorem novosibirskEpsPeriod2_def : novosibirskEpsPeriod2 = (1446 : ℝ) / 10000 := rfl
-theorem novosibirskBetaPeriod3_def : novosibirskBetaPeriod3 = (4145 : ℝ) / 10000 := rfl
-theorem novosibirskGammaPeriod3_def : novosibirskGammaPeriod3 = (4257 : ℝ) / 10000 := rfl
-theorem novosibirskDeltaPeriod3_def : novosibirskDeltaPeriod3 = (889 : ℝ) / 10000 := rfl
-theorem novosibirskMuPeriod3_def : novosibirskMuPeriod3 = (267 : ℝ) / 10000 := rfl
-theorem novosibirskEpsPeriod3_def : novosibirskEpsPeriod3 = (928 : ℝ) / 10000 := rfl
+theorem novosibirskBetaPeriod2_def : novosibirskBetaPeriod2 = (3253 : ℝ) / 10000 := by rfl
+theorem novosibirskGammaPeriod2_def : novosibirskGammaPeriod2 = (3466 : ℝ) / 10000 := by rfl
+theorem novosibirskDeltaPeriod2_def : novosibirskDeltaPeriod2 = (794 : ℝ) / 10000 := by rfl
+theorem novosibirskMuPeriod2_def : novosibirskMuPeriod2 = (376 : ℝ) / 10000 := by rfl
+theorem novosibirskEpsPeriod2_def : novosibirskEpsPeriod2 = (1446 : ℝ) / 10000 := by rfl
+theorem novosibirskBetaPeriod3_def : novosibirskBetaPeriod3 = (4145 : ℝ) / 10000 := by rfl
+theorem novosibirskGammaPeriod3_def : novosibirskGammaPeriod3 = (4257 : ℝ) / 10000 := by rfl
+theorem novosibirskDeltaPeriod3_def : novosibirskDeltaPeriod3 = (889 : ℝ) / 10000 := by rfl
+theorem novosibirskMuPeriod3_def : novosibirskMuPeriod3 = (267 : ℝ) / 10000 := by rfl
+theorem novosibirskEpsPeriod3_def : novosibirskEpsPeriod3 = (928 : ℝ) / 10000 := by rfl
 theorem novosibirskInitPropPeriod3_def (i : SIRCCompartment) : novosibirskInitPropPeriod3 i =
     match i with
     | .S => (991199 : ℝ) / 1000000 | .I => (1505 : ℝ) / 1000000
-    | .R => (6937 : ℝ) / 1000000 | .C => (359 : ℝ) / 1000000 := rfl
+    | .R => (6937 : ℝ) / 1000000 | .C => (359 : ℝ) / 1000000 := by rfl
 @[simp, grind =] theorem novosibirskInitPropPeriod3_S :
-    novosibirskInitPropPeriod3 .S = (991199 : ℝ) / 1000000 := rfl
+    novosibirskInitPropPeriod3 .S = (991199 : ℝ) / 1000000 := by rfl
 @[simp, grind =] theorem novosibirskInitPropPeriod3_I :
-    novosibirskInitPropPeriod3 .I = (1505 : ℝ) / 1000000 := rfl
+    novosibirskInitPropPeriod3 .I = (1505 : ℝ) / 1000000 := by rfl
 @[simp, grind =] theorem novosibirskInitPropPeriod3_R :
-    novosibirskInitPropPeriod3 .R = (6937 : ℝ) / 1000000 := rfl
+    novosibirskInitPropPeriod3 .R = (6937 : ℝ) / 1000000 := by rfl
 @[simp, grind =] theorem novosibirskInitPropPeriod3_C :
-    novosibirskInitPropPeriod3 .C = (359 : ℝ) / 1000000 := rfl
+    novosibirskInitPropPeriod3 .C = (359 : ℝ) / 1000000 := by rfl
 theorem novosibirskInitDensityCase2_def (i : SIRCCompartment) (x : ℝ) :
     novosibirskInitDensityCase2 i x =
-      initDensity (novosibirskInitPropPeriod3 i) ((2 : ℝ) / 10) ((1 : ℝ) / 10) x := rfl
+      initDensity (novosibirskInitPropPeriod3 i) ((2 : ℝ) / 10) ((1 : ℝ) / 10) x := by rfl
 theorem novosibirskInitDensityCase3_def (i : SIRCCompartment) (x : ℝ) :
     novosibirskInitDensityCase3 i x =
-      initDensity (novosibirskInitPropPeriod3 i) ((5 : ℝ) / 10) ((2 : ℝ) / 10) x := rfl
+      initDensity (novosibirskInitPropPeriod3 i) ((5 : ℝ) / 10) ((2 : ℝ) / 10) x := by rfl
 /-- The Novosibirsk Period 3 initial compartment proportions sum to `1`. -/
 theorem sum_novosibirskInitPropPeriod3 :
     ∑ i : SIRCCompartment, novosibirskInitPropPeriod3 i = 1 := by rw [sum_sircCompartment]; norm_num

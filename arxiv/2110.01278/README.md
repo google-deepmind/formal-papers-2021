@@ -1,12 +1,14 @@
-# An AO-ADMM Approach to Constraining PARAFAC2 on All Modes (`arXiv:2110.01278v1`)
+# An AO-ADMM Approach to Constraining PARAFAC2 on All Modes (`arXiv:2110.01278v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the mathematical theory and algorithmic update derivations of
-`arXiv:2110.01278v1` in `namespace Papers.arxiv_2110_01278`.
+`arXiv:2110.01278v3` in `namespace Papers.arxiv_2110_01278`.
 
 ## Formalization Notes
 
 **Paper**: Marie Roald, Carla Schenker, Vince D. Calhoun, Tülay Adalı, Rasmus Bro, Jeremy E. Cohen,
-and Evrim Acar, *"An AO-ADMM approach to constraining PARAFAC2 on all modes"*, `arXiv:2110.01278v1`
+and Evrim Acar, *"An AO-ADMM approach to constraining PARAFAC2 on all modes"*, `arXiv:2110.01278v3`
 (SIAM J. Math. Data Sci. 4 (2022), 1191–1222, DOI: https://doi.org/10.1137/21M1450033).
 
 ### 1. Scalar factor `0.5` in the Table 2 graph Laplacian proximal formula
@@ -40,7 +42,7 @@ and Evrim Acar, *"An AO-ADMM approach to constraining PARAFAC2 on all modes"*, `
 - **Title**: *An AO-ADMM approach to constraining PARAFAC2 on all modes*
 - **Author(s)**: Marie Roald, Carla Schenker, Vince D. Calhoun, Tülay Adalı, Rasmus Bro, Jeremy E. Cohen, Evrim Acar
 - **Copyright**: Copyright © 2021 Marie Roald, Carla Schenker, Vince D. Calhoun, Tülay Adalı, Rasmus Bro, Jeremy E. Cohen, Evrim Acar (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.01278 (`arXiv:2110.01278v1`); DOI: https://doi.org/10.1137/21M1450033; SIAM J. Math. Data Sci. 4 (2022) 1191-1222
+- **Source**: https://arxiv.org/abs/2110.01278 (`arXiv:2110.01278v3`); DOI: https://doi.org/10.1137/21M1450033; SIAM J. Math. Data Sci. 4 (2022) 1191-1222
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

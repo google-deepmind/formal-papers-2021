@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -16,21 +16,21 @@ import Mathlib.Tactic
 /-!
 # Height, Corona DNA, and Binary-Weighted Degree Expansion
 
-Formalization of Section 7.1 ("The d.n.a. of a corona", ``--``)
-and Remark `` (`zeroDNACorona`) of Shai Haran, *Meditations on the Farey Fractal*
-(`arXiv:2105.14537v1`), proved under standard Lean axioms.
+Formalization of Section 7.2 ("The d.n.a. of a corona", (7.9)--(7.13))
+and Remark 10.13 (`zeroDNACorona`) of Shai Haran, *Meditations on the Farey Fractal*
+(`arXiv:2105.14537v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
-- ``: `IdealSet.Corona.iterPhi`, `IdealSet.Corona.height`,
+- Equation (7.9): `IdealSet.Corona.iterPhi`, `IdealSet.Corona.height`,
   `IdealSet.Corona.iterPhi_height_eq_empty`, `IdealSet.Corona.height_le_iff`,
   `IdealSet.Corona.height_phiCorona`, `IdealSet.Corona.height_compVecCorona`.
-- ``--``: `IdealSet.Corona.layerDeg`, `IdealSet.Corona.dnaLayer`,
+- Equations (7.10)--(7.12): `IdealSet.Corona.layerDeg`, `IdealSet.Corona.dnaLayer`,
   `IdealSet.Corona.dnaVec`, `IdealSet.Corona.iterPhi_eq_compVecCorona_dnaLayer`,
   `IdealSet.Corona.IsValidDNA`, `IdealSet.Corona.evalDNA`, `IdealSet.Corona.dnaList`,
   `IdealSet.Corona.evalDNA_dnaList`, `IdealSet.Corona.dnaList_evalDNA`,
   `IdealSet.Corona.coronaEquivDNA`.
-- ``--``: `IdealSet.Corona.layerDeg_eq_empty_at_height`,
+- Equations (7.12)--(7.13): `IdealSet.Corona.layerDeg_eq_empty_at_height`,
   `IdealSet.Corona.layerDeg_rec`, `IdealSet.Corona.m_eq_two_pow_height_add_sum`,
   `IdealSet.Corona.card_eq_two_pow_height_sub_one_add_sum`,
   `IdealSet.Corona.m_eq_two_pow_of_dna_zero`,
@@ -78,7 +78,7 @@ private lemma compVecCorona_congr {b₁ b₂ : Corona} (hb : b₁ = b₂)
   subst hb; congr 1; funext i; exact hν i
 
 /-- $n$-fold iteration $\Phi^n c$ of $\Phi : \mathcal{K} \to \mathcal{K}$ on a corona
-(``). -/
+((7.9)). -/
 @[expose] noncomputable def iterPhi (n : ℕ) (c : Corona) : Corona := phiCorona^[n] c
 
 lemma iterPhi_def (n : ℕ) (c : Corona) : c.iterPhi n = phiCorona^[n] c := rfl
@@ -157,18 +157,18 @@ theorem iterPhi_card_eq_empty (c : Corona) : c.iterPhi c.1.card = ⟨empty, isCo
 theorem exists_iterPhi_eq_empty (c : Corona) : ∃ n : ℕ, c.iterPhi n = ⟨empty, isCorona_empty⟩ :=
   ⟨c.1.card, iterPhi_card_eq_empty c⟩
 
-/-- Height $\mathrm{ht}(c) = \min \{n \mid \Phi^n c = \emptyset\}$ of a corona (``).
+/-- Height $\mathrm{ht}(c) = \min \{n \mid \Phi^n c = \emptyset\}$ of a corona ((7.9)).
 -/
 @[expose] noncomputable def height (c : Corona) : ℕ :=
   Nat.find (exists_iterPhi_eq_empty c)
 
 theorem height_def (c : Corona) : c.height = Nat.find (exists_iterPhi_eq_empty c) := rfl
 
-/-- $\Phi^{\mathrm{ht}(c)} c = \emptyset$ (``). -/
+/-- $\Phi^{\mathrm{ht}(c)} c = \emptyset$ ((7.9)). -/
 theorem iterPhi_height_eq_empty (c : Corona) : c.iterPhi c.height = ⟨empty, isCorona_empty⟩ :=
   Nat.find_spec (exists_iterPhi_eq_empty c)
 
-/-- Minimal-time characterization of corona height (``). -/
+/-- Minimal-time characterization of corona height ((7.9)). -/
 theorem height_le_iff (c : Corona) (n : ℕ) :
     c.height ≤ n ↔ c.iterPhi n = ⟨empty, isCorona_empty⟩ :=
   ⟨fun h ↦ iterPhi_eq_empty_of_le (iterPhi_height_eq_empty c) h, fun h ↦ Nat.find_le h⟩
@@ -240,7 +240,7 @@ theorem height_le_card (c : Corona) : c.height ≤ c.1.card :=
 /-! ### Part 2: Layer Degrees, DNA Vectors, and `evalDNA` Reconstruction -/
 
 /-- Layer degree $\ell_n = (\Phi^n c).m = \#(\Phi^n c) + 1$
-(``, ``). -/
+((7.10), (7.12)). -/
 @[expose] noncomputable def layerDeg (c : Corona) (n : ℕ) : ℕ := (c.iterPhi n).1.m
 
 lemma layerDeg_def (c : Corona) (n : ℕ) : c.layerDeg n = (c.iterPhi n).1.m := rfl
@@ -249,7 +249,7 @@ lemma layerDeg_def (c : Corona) (n : ℕ) : c.layerDeg n = (c.iterPhi n).1.m := 
 
 theorem one_le_layerDeg (c : Corona) (n : ℕ) : 1 ≤ c.layerDeg n := (c.iterPhi n).1.one_le_m
 
-/-- Boundary length at height: $\ell_{\mathrm{ht}(c)} = 1$ (``). -/
+/-- Boundary length at height: $\ell_{\mathrm{ht}(c)} = 1$ ((7.12)). -/
 @[simp] theorem layerDeg_eq_empty_at_height (c : Corona) : c.layerDeg c.height = 1 := by
   rw [layerDeg_def, iterPhi_height_eq_empty, m_empty]
 
@@ -272,7 +272,7 @@ lemma layerDeg_succ_eq (c : Corona) (n : ℕ) :
   rw [layerDeg_def, iterPhi_succ, m_phiCorona_eq]
 
 /-- The $(n+1)$-th DNA vector $\lambda_c^{n+1} \in \mathbb{Z}\partial(\Phi^{n+1} c) \cong
-\mathbb{Z}^{\ell_{n+1}}$ (``, ``). -/
+\mathbb{Z}^{\ell_{n+1}}$ ((7.10), (7.12)). -/
 @[expose] noncomputable def dnaLayer (c : Corona) (n : ℕ) : Fin (c.layerDeg (n + 1)) → ℤ :=
   fun i ↦ lambda (isCorona_isStarSet (c.iterPhi n).2) (i.cast (layerDeg_succ_eq c n))
 
@@ -281,7 +281,7 @@ theorem dnaLayer_apply (c : Corona) (n : ℕ) (i : Fin (c.layerDeg (n + 1))) :
       lambda (isCorona_isStarSet (c.iterPhi n).2) (i.cast (layerDeg_succ_eq c n)) := rfl
 
 /-- Canonical dependent DNA vector $\lambda_c^{k+1} \in \mathbb{Z}^{\ell_{k+1}}$ for
-$k \in \mathrm{Fin}(\mathrm{ht}(c))$ (``). -/
+$k \in \mathrm{Fin}(\mathrm{ht}(c))$ ((7.10)). -/
 @[expose] noncomputable def dnaVec (c : Corona) (k : Fin c.height) :
     Fin (c.layerDeg (k.1 + 1)) → ℤ := c.dnaLayer k.1
 
@@ -324,7 +324,7 @@ private lemma vecL1Norm_dnaLayer_phiCorona (c : Corona) (n : ℕ) :
   rw [hfun, vecL1Norm_cast]
 
 /-- Layerwise factorization $\Phi^n c = \Phi^{n+1} c \circ \lambda_c^{n+1}$
-for $n < \mathrm{ht}(c)$ (``). -/
+for $n < \mathrm{ht}(c)$ ((7.10)). -/
 theorem iterPhi_eq_compVecCorona_dnaLayer (c : Corona) {n : ℕ} (hn : n < c.height) :
     c.iterPhi n = compVecCorona (c.iterPhi (n + 1)) (c.dnaLayer n) := by
   refine (eq_compVecCorona_lambda (nonempty_iterPhi_of_lt_height hn)).trans ?_
@@ -360,7 +360,7 @@ each vector `⟨k, ν⟩` has length `k = d` and updates the degree to `2 * k + 
     IsValidDNAFrom d (⟨k, ν⟩ :: L) ↔ k = d ∧ IsValidDNAFrom (2 * k + vecL1Norm ν) L := Iff.rfl
 
 /-- Compatibility predicate for a full corona DNA list starting from $m(\emptyset) = 1$
-(``--``). -/
+((7.10)--(7.12)). -/
 @[expose] def IsValidDNA (L : List (Σ d : ℕ, Fin d → ℤ)) : Prop := IsValidDNAFrom 1 L
 
 lemma isValidDNA_def (L : List (Σ d : ℕ, Fin d → ℤ)) : IsValidDNA L ↔ IsValidDNAFrom 1 L :=
@@ -380,7 +380,7 @@ theorem isValidDNAFrom_snoc (d : ℕ) (L : List (Σ d : ℕ, Fin d → ℤ)) (k 
   rw [isValidDNAFrom_append]; simp
 
 /-- Folded composition `acc ∘ ν₁ ∘ ... ∘ νᵣ` along a DNA list, falling back to `acc`
-when an entry length does not match the current corona degree (``). -/
+when an entry length does not match the current corona degree ((7.11)). -/
 @[expose] noncomputable def evalDNAFrom (acc : Corona) : List (Σ d : ℕ, Fin d → ℤ) → Corona
   | [] => acc
   | ⟨k, ν⟩ :: L =>
@@ -395,7 +395,7 @@ theorem evalDNAFrom_cons_eq {acc : Corona} {k : ℕ} (hk : k = acc.1.m) (ν : Fi
   rw [evalDNAFrom]; split_ifs; rfl
 
 /-- Corona reconstruction $\emptyset \circ \lambda_c^{\mathrm{ht}(c)} \circ \cdots \circ
-\lambda_c^1$ from a DNA list (``). -/
+\lambda_c^1$ from a DNA list ((7.11)). -/
 @[expose] noncomputable def evalDNA (L : List (Σ d : ℕ, Fin d → ℤ)) : Corona :=
   evalDNAFrom ⟨empty, isCorona_empty⟩ L
 
@@ -447,7 +447,7 @@ theorem evalDNA_snoc {L : List (Σ d : ℕ, Fin d → ℤ)} {k : ℕ} {ν : Fin 
   exact evalDNAFrom_cons_eq hk ν []
 
 /-- The d.n.a. list $(\lambda_c^{\mathrm{ht}(c)}, \dots, \lambda_c^1)$ of a corona $c$
-(``--``). -/
+((7.10)--(7.12)). -/
 @[expose] noncomputable def dnaList (c : Corona) : List (Σ d : ℕ, Fin d → ℤ) :=
   (List.ofFn fun k : Fin c.height ↦ ⟨c.layerDeg (k.1 + 1), c.dnaVec k⟩).reverse
 
@@ -502,11 +502,11 @@ private theorem isValidDNA_and_evalDNA_aux :
 theorem isValidDNA_dnaList (c : Corona) : IsValidDNA c.dnaList :=
   (isValidDNA_and_evalDNA_aux c.height c rfl).1
 
-/-- DNA reconstruction theorem (``): evaluating the d.n.a. of $c$ recovers $c$. -/
+/-- DNA reconstruction theorem ((7.11)): evaluating the d.n.a. of $c$ recovers $c$. -/
 @[simp] theorem evalDNA_dnaList (c : Corona) : evalDNA c.dnaList = c :=
   (isValidDNA_and_evalDNA_aux c.height c rfl).2
 
-/-- Injectivity / uniqueness of DNA representation (``):
+/-- Injectivity / uniqueness of DNA representation ((7.11)):
 the d.n.a. of `evalDNA L` is `L` for every valid DNA list `L`. -/
 theorem dnaList_evalDNA {L : List (Σ d : ℕ, Fin d → ℤ)} (hL : IsValidDNA L) :
     (evalDNA L).dnaList = L := by
@@ -524,7 +524,7 @@ theorem height_evalDNA {L : List (Σ d : ℕ, Fin d → ℤ)} (hL : IsValidDNA L
     (evalDNA L).height = L.length := by
   rw [← length_dnaList (evalDNA L), dnaList_evalDNA hL]
 
-/-- Canonical bijection between coronas $\mathcal{K}$ and valid DNA lists (``):
+/-- Canonical bijection between coronas $\mathcal{K}$ and valid DNA lists ((7.11)):
 $c \leftrightarrow (\lambda_c^{\mathrm{ht}(c)}, \dots, \lambda_c^1)$. -/
 @[expose] noncomputable def coronaEquivDNA :
     Corona ≃ {L : List (Σ d : ℕ, Fin d → ℤ) // IsValidDNA L} where
@@ -536,7 +536,7 @@ $c \leftrightarrow (\lambda_c^{\mathrm{ht}(c)}, \dots, \lambda_c^1)$. -/
 /-! ### Part 3: Layer Degree Recursion and Binary-Weighted Expansion -/
 
 /-- Layer degree recursion $\ell_n = 2 \ell_{n+1} + |\lambda_c^{n+1}|$ for $n < \mathrm{ht}(c)$
-(``). -/
+((7.13)). -/
 theorem layerDeg_rec (c : Corona) {n : ℕ} (hn : n < c.height) :
     c.layerDeg n = 2 * c.layerDeg (n + 1) + vecL1Norm (c.dnaLayer n) :=
   (congrArg (fun x : Corona ↦ x.1.m) (iterPhi_eq_compVecCorona_dnaLayer c hn)).trans
@@ -573,7 +573,7 @@ private theorem m_eq_two_pow_height_add_sum_aux :
       rw [ih, mul_add, Finset.mul_sum]; simp_rw [← mul_assoc, ← pow_succ']
     omega
 
-/-- Binary-weighted degree expansion (``):
+/-- Binary-weighted degree expansion ((7.13)):
 $m = \#c + 1 = 2^{\mathrm{ht}(c)} + \sum_{n=0}^{\mathrm{ht}(c)-1} 2^n |\lambda_c^{n+1}|$. -/
 theorem m_eq_two_pow_height_add_sum (c : Corona) :
     c.1.m = 2 ^ c.height + ∑ n : Fin c.height, 2 ^ n.1 * vecL1Norm (c.dnaLayer n.1) :=
@@ -601,7 +601,7 @@ theorem layerDeg_eq_two_pow_sub_add_sum (c : Corona) (k : ℕ) :
 theorem card_eq_m_sub_one (c : Corona) : c.1.card = c.1.m - 1 := by
   rw [m_def, card_def]; omega
 
-/-- Binary-weighted cardinality expansion (``):
+/-- Binary-weighted cardinality expansion ((7.13)):
 $\#c = 2^{\mathrm{ht}(c)} - 1 + \sum_{n=0}^{\mathrm{ht}(c)-1} 2^n |\lambda_c^{n+1}|$. -/
 theorem card_eq_two_pow_height_sub_one_add_sum (c : Corona) :
     c.1.card =
@@ -612,7 +612,7 @@ theorem card_eq_two_pow_height_sub_one_add_sum (c : Corona) :
 private lemma vecL1Norm_zero {m : ℕ} : vecL1Norm (0 : Fin m → ℤ) = 0 := by
   rw [vecL1Norm_def]; simp
 
-/-- Zero-DNA degree corollary (``, Remark ``):
+/-- Zero-DNA degree corollary ((7.13), Remark 10.13):
 if every DNA layer vanishes, then $m = 2^{\mathrm{ht}(c)}$. -/
 theorem m_eq_two_pow_of_dna_zero (c : Corona) (h0 : ∀ n : Fin c.height, c.dnaVec n = 0) :
     c.1.m = 2 ^ c.height := by
@@ -622,7 +622,7 @@ theorem m_eq_two_pow_of_dna_zero (c : Corona) (h0 : ∀ n : Fin c.height, c.dnaV
       have hn : c.dnaLayer n.1 = 0 := h0 n; rw [hn, vecL1Norm_zero, mul_zero]
   omega
 
-/-- Zero-DNA cardinality corollary (Remark ``):
+/-- Zero-DNA cardinality corollary (Remark 10.13):
 if every DNA layer vanishes, then $\#c = 2^{\mathrm{ht}(c)} - 1$. -/
 theorem card_eq_two_pow_sub_one_of_dna_zero (c : Corona)
     (h0 : ∀ n : Fin c.height, c.dnaVec n = 0) :
@@ -630,7 +630,7 @@ theorem card_eq_two_pow_sub_one_of_dna_zero (c : Corona)
   rw [card_eq_m_sub_one, m_eq_two_pow_of_dna_zero c h0]
 
 /-- Canonical zero-DNA corona $c(n)$ of height $n$ obtained by repeatedly inserting all mediants
-starting from $\emptyset$ (Remark ``). -/
+starting from $\emptyset$ (Remark 10.13). -/
 @[expose] noncomputable def zeroDNACorona : ℕ → Corona
   | 0 => ⟨empty, isCorona_empty⟩
   | n + 1 => compVecCorona (zeroDNACorona n) 0

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sandro Mattarei, "A sandwich in thin Lie
-   algebras", arXiv:2102.12662 (v1), https://arxiv.org/abs/2102.12662 (Proc. Edinb. Math. Soc.,
+   algebras", arXiv:2102.12662 (v2), https://arxiv.org/abs/2102.12662 (Proc. Edinb. Math. Soc.,
    II. Ser. 65 (2022), 136-145). Original paper copyright (c) 2021 Sandro Mattarei, licensed under
    CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -20,7 +20,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 Foundational definitions and structural lemmas for positively $\mathbb{N}$-graded thin Lie
 algebras, adapted from Sections 1 and 2 and Remark 6 of Sandro Mattarei, *A sandwich in thin Lie
-algebras* (`arXiv:2102.12662v1` / `arXiv:2102.12662`, `Sandwiches.tex`).
+algebras* (`arXiv:2102.12662v2` / `arXiv:2102.12662`, `Sandwiches.tex`).
 
 ## Main declarations
 

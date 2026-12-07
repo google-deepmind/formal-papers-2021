@@ -26,7 +26,7 @@ sources:
     url: "https://arxiv.org/abs/2106.16078"
     source_category: "arxiv"
     arxiv: "2106.16078"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     submitted_date: "2021-06-30"
     updated_date: "2022-06-06"
     venue: "arXiv eess.SY (2021)"

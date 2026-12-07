@@ -1,8 +1,10 @@
-# Robust Adaptive Submodular Maximization (`arXiv:2107.11333v1`)
+# Robust Adaptive Submodular Maximization (`arXiv:2107.11333v4`)
+
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-All notes below concern compiled text in `FINAL.tex` (`arXiv:2107.11333v1`).
+All notes below concern compiled text in `FINAL.tex` (`arXiv:2107.11333v4`).
 
 ### 1. Partition Matroid Ground-Set Coverage in Section 5.2 (`FINAL.tex:628–648`)
 
@@ -41,7 +43,7 @@ Assuming `∀ z : Fin b, 2 ≤ cap z` (equivalently `0 < partitionGamma hb cap` 
 - **Title**: *Robust Adaptive Submodular Maximization*
 - **Author(s)**: Shaojie Tang
 - **Copyright**: Copyright © 2021 Shaojie Tang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.11333 (`arXiv:2107.11333v1`); arXiv cs.DS (2021)
+- **Source**: https://arxiv.org/abs/2107.11333 (`arXiv:2107.11333v4`); arXiv cs.DS (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -59,7 +61,7 @@ Every module in `Papers/arxiv_2107_11333/` and its supporting `PaperLib/Optimiza
 prerequisites compiles under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`)
 with zero `sorry`s and zero external axioms.
 
-Two statement discrepancies in Section 5.2 of `arXiv:2107.11333v1` (non-covering partition blocks
+Two statement discrepancies in Section 5.2 of `arXiv:2107.11333v4` (non-covering partition blocks
 and unit capacities `k_z = 1` in Lemma 1) are documented with concrete compiling counterexamples
 and amended hypotheses in `## Formalization Notes`. Section 6 (`Performance Evaluation`,
 Figures 1–3) reports empirical simulations and is outside the deductive theorem inventory.
@@ -97,7 +99,7 @@ Figures 1–3) reports empirical simulations and is outside the deductive theore
   (`weightedHybridCardPolicy`, `weightedHybridPartMatroidPolicy`), closed-form asymptotic
   optimizers (`optCardWeight`, `optPartMatroidWeight`), global optimality, and finite-budget
   antitonicity in `β`.
-- `## Formalization Notes`: statement discrepancies and repairs for `arXiv:2107.11333v1`.
+- `## Formalization Notes`: statement discrepancies and repairs for `arXiv:2107.11333v4`.
 
 Reusable Golovin–Krause (2011) and Calinescu–Chekuri–Pál–Vondrák (2007) prerequisites were added
 in `PaperLib/Optimization/AdaptiveSubmodular/{Partition,Truncation,CardinalityGreedy}.lean`.

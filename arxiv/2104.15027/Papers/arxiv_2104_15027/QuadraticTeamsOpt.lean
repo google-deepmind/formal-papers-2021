@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lorenzo Miretti, Emil Björnson, David
    Gesbert, "Team MMSE Precoding with Applications to Cell-free Massive MIMO", arXiv:2104.15027
-   (v1), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
+   (v2), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -34,7 +34,7 @@ import TauCeti.Topology.Instances.Matrix
 
 Weighted Hilbert space representation `ℋ`, orthogonal projection onto `𝒯_ℋ`, existence and
 uniqueness (`lem:quadratic_teams_original`), Pythagorean identity, and Hilbert-space orthogonality
-characterization for `arXiv:2104.15027v1`.
+characterization for `arXiv:2104.15027v2`.
 
 ## Main declarations
 
@@ -898,8 +898,7 @@ private lemma starProjection_eq_of_isTeamOptimal {μ : Measure Ω} [IsProbabilit
   exact (sub_eq_zero.mp (norm_eq_zero.mp
     (sq_eq_zero_iff.mp (le_antisymm (by linarith) (sq_nonneg _))))).symm
 
-/-- Existence of a globally optimal team precoder (`ms.tex:528-547`,
-`\label{lem:quadratic_teams_original}`). -/
+/-- Existence of a globally optimal team precoder (Lemma 4, `ms.tex:528-547`). -/
 theorem exists_isTeamOptimal {μ : Measure Ω} [IsProbabilityMeasure μ]
     {S : ∀ l, Ω → α l} (hS : ∀ l, Measurable (S l))
     {H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ} (hH : ∀ l, Measurable (H l))
@@ -949,8 +948,7 @@ theorem exists_isTeamOptimal_weighted {μ : Measure Ω} [IsProbabilityMeasure μ
   obtain ⟨t_star, ht_star⟩ := exists_isTeamOptimal (μ := μ) hS hwH hP k
   exact ⟨t_star, (isTeamOptimal_iff_unitWeights_weightedChannel μ S w H P k t_star).mpr ht_star⟩
 
-/-- Almost-sure uniqueness of the optimal team precoder (`ms.tex:528-547`,
-`\label{lem:quadratic_teams_original}`). -/
+/-- Almost-sure uniqueness of the optimal team precoder (Lemma 4, `ms.tex:528-547`). -/
 theorem ae_eq_of_isTeamOptimal {μ : Measure Ω} [IsProbabilityMeasure μ]
     {S : ∀ l, Ω → α l} (hS : ∀ l, Measurable (S l))
     {H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ} (hH : ∀ l, Measurable (H l))

@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Qiyao Luo, Yilei Wang, Ke Yi, "Frequency
-   Estimation in the Shuffle Model with Almost a Single Message", arXiv:2111.06833,
-   https://arxiv.org/abs/2111.06833. Original paper copyright (c) 2021 the author(s), licensed
+   Estimation in the Shuffle Model with (Almost) a Single Message", arXiv:2111.06833v1,
+   https://arxiv.org/abs/2111.06833v1. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -27,7 +27,7 @@ import Mathlib.Tactic.Ring
 
 This module defines the frequency estimation task, `(α, β)`-accuracy, and the multi-message
 shuffle model from Section 1 of Qiyao Luo, Yilei Wang, and Ke Yi,
-*Frequency Estimation in the Shuffle Model with Almost a Single Message* (`arXiv:2111.06833`),
+*Frequency Estimation in the Shuffle Model with (Almost) a Single Message* (`arXiv:2111.06833v1`),
 reusing `Cslib.Privacy.DifferentiallyPrivate` and `Cslib.Privacy.HammingAdjacent`.
 
 It also provides shared discrete probability helpers connecting general `Multiset`-valued

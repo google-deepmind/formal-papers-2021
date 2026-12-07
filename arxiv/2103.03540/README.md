@@ -1,20 +1,22 @@
 # Iterative DNA Coding Scheme With GC Balance and Run-Length Constraints Using a Greedy Algorithm
 
-Lean 4 formalization of Seong-Joon Park, Yongwoo Lee, and Jong-Seon No, *"Iterative DNA Coding Scheme With GC Balance and Run-Length Constraints Using a Greedy Algorithm"* (`arXiv:2103.03540v1`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Seong-Joon Park, Yongwoo Lee, and Jong-Seon No, *"Iterative DNA Coding Scheme With GC Balance and Run-Length Constraints Using a Greedy Algorithm"* (`arXiv:2103.03540v3`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
 
 - **Title**: *Iterative DNA Coding Scheme With GC Balance and Run-Length Constraints Using a Greedy Algorithm*
 - **Author(s)**: Seong-Joon Park, Yongwoo Lee, Jong-Seon No
 - **Copyright**: Copyright © 2021 Seong-Joon Park, Yongwoo Lee, Jong-Seon No (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.03540 (`arXiv:2103.03540v1`); DOI: https://doi.org/10.23919/JCN.2022.000008; J. Commun. Netw., vol. 24, issue 3, Jun. 2022
+- **Source**: https://arxiv.org/abs/2103.03540 (`arXiv:2103.03540v3`); DOI: https://doi.org/10.23919/JCN.2022.000008; J. Commun. Netw., vol. 24, issue 3, Jun. 2022
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-This formalization covers all definitions, lemmas, theorems, equations, algorithms, and numerical tables of `arXiv:2103.03540v1` under standard Lean axioms:
+This formalization covers all definitions, lemmas, theorems, equations, algorithms, and numerical tables of `arXiv:2103.03540v3` under standard Lean axioms:
 
 - **Section II — Definitions and Preliminaries**:
   - Quaternary nucleotide alphabet `Nucleotide := Fin 4` ($A = 0, C = 1, G = 2, T = 3$), GC base count `gcCount` ($\eta(G, C)$), GC balance ratio `gcBalanceRatio` ($r_{GC} = \eta(G, C) / n$), and $\alpha$-balanced DNA strands `IsGCBalanced α v` ($0.5 - \alpha \le r_{GC} \le 0.5 + \alpha$, Definition 1).
@@ -45,7 +47,7 @@ This formalization covers all definitions, lemmas, theorems, equations, algorith
 
 ## Core Item Correspondence
 
-| Source Item (`arXiv:2103.03540v1`) | Source Span | Lean Declaration(s) |
+| Source Item (`arXiv:2103.03540v3`) | Source Span | Lean Declaration(s) |
 | :--- | :--- | :--- |
 | **Definition 1** (GC balance ratio & balanced strand) | `main.tex:613–619` | `Papers.arxiv_2103_03540.gcBalanceRatio`, `Papers.arxiv_2103_03540.IsGCBalanced` |
 | **Definition 2** (Maximum run-length limit) | `main.tex:622–624` | `Papers.arxiv_2103_03540.maxRunLength`, `Papers.arxiv_2103_03540.SatisfiesMaxRunLength` |
@@ -57,9 +59,9 @@ This formalization covers all definitions, lemmas, theorems, equations, algorith
 
 ## Formalization Notes
 
-- **Theorem 1 (`main.tex:702–710`, `arXiv:2103.03540v1`)**: The source statement's vector notation $\mathbf{v} = (v_1, \dots, v_m)$ and integer cardinality formula $3 \cdot 4^{m-1}$ implicitly restrict to positive block lengths $m \ge 1$ (since $3 \cdot 4^{0-1} = 3/4 \notin \mathbb{N}$), while omitting the lower bound $m \ge 2$ required among $m \ge 1$: at $m = 1$, no nonempty length-$1$ block set has all concatenations of run-length at most $1$ (repeating any single-nucleotide block produces a run of length $2$). The formalization includes the explicit boundary guard $2 \le m$ in `Papers.arxiv_2103_03540.exists_block_set_card_ge_three_mul_four_pow_satisfiesMaxRunLength` and establishes sharpness at $m = 1$ (`Papers.arxiv_2103_03540.not_exists_nonempty_block_set_satisfiesMaxRunLength_one`).
-- **Algorithm 1 (`main.tex:832–849`, `arXiv:2103.03540v1`)**: The pseudocode presents an unbounded `while true` loop incrementing the seed $r \leftarrow r + 1$ until verification succeeds, whereas the paper's probabilistic analysis and single-nucleotide seed encoding fix a finite iteration cap $I$ (with $I = 4$ in `main.tex:853, 898`). In `Papers/arxiv_2103_03540/IterativeEncoding.lean`, `iterativeEncodeWithBound` models the computable $I$-bounded search, `iterativeEncode11` models the practical $I = 4$ single-nucleotide seed search, and `iterativeEncodeUnbounded` captures terminating runs of the unbounded `while true` loop via `Nat.find`, proved identical to `iterativeEncodeWithBound` for every bound $I$ exceeding the minimal valid seed (`iterativeEncodeWithBound_eq_some_iterativeEncodeUnbounded`).
-- **Table 4 at $n = 100$ (`main.tex:815–823`, `arXiv:2103.03540v1`)**: When $6 \nmid n$, the exponent $n / 6$ in Equation (3) (`main.tex:860`) is non-integer. For $n = 100 = 6 \cdot 16 + 4$:
+- **Theorem 1 (`main.tex:702–710`, `arXiv:2103.03540v3`)**: The source statement's vector notation $\mathbf{v} = (v_1, \dots, v_m)$ and integer cardinality formula $3 \cdot 4^{m-1}$ implicitly restrict to positive block lengths $m \ge 1$ (since $3 \cdot 4^{0-1} = 3/4 \notin \mathbb{N}$), while omitting the lower bound $m \ge 2$ required among $m \ge 1$: at $m = 1$, no nonempty length-$1$ block set has all concatenations of run-length at most $1$ (repeating any single-nucleotide block produces a run of length $2$). The formalization includes the explicit boundary guard $2 \le m$ in `Papers.arxiv_2103_03540.exists_block_set_card_ge_three_mul_four_pow_satisfiesMaxRunLength` and establishes sharpness at $m = 1$ (`Papers.arxiv_2103_03540.not_exists_nonempty_block_set_satisfiesMaxRunLength_one`).
+- **Algorithm 1 (`main.tex:832–849`, `arXiv:2103.03540v3`)**: The pseudocode presents an unbounded `while true` loop incrementing the seed $r \leftarrow r + 1$ until verification succeeds, whereas the paper's probabilistic analysis and single-nucleotide seed encoding fix a finite iteration cap $I$ (with $I = 4$ in `main.tex:853, 898`). In `Papers/arxiv_2103_03540/IterativeEncoding.lean`, `iterativeEncodeWithBound` models the computable $I$-bounded search, `iterativeEncode11` models the practical $I = 4$ single-nucleotide seed search, and `iterativeEncodeUnbounded` captures terminating runs of the unbounded `while true` loop via `Nat.find`, proved identical to `iterativeEncodeWithBound` for every bound $I$ exceeding the minimal valid seed (`iterativeEncodeWithBound_eq_some_iterativeEncodeUnbounded`).
+- **Table 4 at $n = 100$ (`main.tex:815–823`, `arXiv:2103.03540v3`)**: When $6 \nmid n$, the exponent $n / 6$ in Equation (3) (`main.tex:860`) is non-integer. For $n = 100 = 6 \cdot 16 + 4$:
   - Under the literal truncated polynomial `multiIterGCBalanceProb` (exponent $\lfloor 100 / 6 \rfloor = 16$, summing over $(0.5 - \alpha) \cdot 100 \le j \le (0.5 + \alpha) \cdot 100$ around $n/2 = 50$), both reported entries $\alpha = 0.07$ ($I = 4$, $p_{GC} \approx 0.999830$) and $\alpha = 0.04$ ($I = 8$, $p_{GC} \approx 0.999799$) fall strictly below $1 - 10^{-4}$ (`Papers.arxiv_2103_03540.table4_n100_literal_disproof`); the sharp two-decimal repairs are $\alpha = 0.08$ ($I = 4$) and $\alpha = 0.05$ ($I = 8$) (`Papers.arxiv_2103_03540.table4_n100_literal_repair`).
   - Under the exact length-$100$ strand prefix probability `exactMultiIterGCBalanceProb` ($16$ full $6$-nt blocks plus the exact $4$-nt prefix distribution `[96, 500, 828, 528, 96] / 2048`), $\alpha = 0.07$ ($I = 4$) holds sharply (`Papers.arxiv_2103_03540.table4_n100_exact_I4`), while $\alpha = 0.04$ ($I = 8$, $p_{GC} \approx 0.999897$) falls just below $1 - 10^{-4}$ with sharp repair $\alpha = 0.05$ (`Papers.arxiv_2103_03540.table4_n100_exact_I8_disproof_and_repair`).
   - Centering the $16$-block polynomial at its mean $3 \cdot \lfloor n/6 \rfloor = 48$ with half-width $\alpha n$ (`centeredMultiIterGCBalanceProb`, which coincides identically with `multiIterGCBalanceProb` and `exactMultiIterGCBalanceProb` whenever $6 \mid n$) reproduces all $10$ entries of Table 4 sharply (`Papers.arxiv_2103_03540.table4_centered_all_I4`, `Papers.arxiv_2103_03540.table4_centered_all_I8`, `Papers.arxiv_2103_03540.table4_centered_sharp`).

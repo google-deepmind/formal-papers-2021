@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Function.Holder
 # Picky SGD: Asynchronous Non-Convex Model, Stopped Trajectory, and Local Improvement
 
 Core definitions and one-step descent analysis for Picky SGD (`\cref{alg:sgd-with-delays}`)
-from *Asynchronous Stochastic Optimization Robust to Arbitrary Delays* (`arXiv:2106.11879v1`):
+from *Asynchronous Stochastic Optimization Robust to Arbitrary Delays* (`arXiv:2106.11879v2`):
 
 * `Papers.arxiv_2106_11879.pickyNonconvexStepSize`: step size
   $\eta = \frac{1}{4\beta}\min\{1, \epsilon^2/\sigma^2\}$ (guarded at $\sigma = 0$ so

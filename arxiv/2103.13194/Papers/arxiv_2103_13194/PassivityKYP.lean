@@ -23,7 +23,7 @@ import TauCeti.Analysis.Matrix.Sqrt
 # Passivity, Port-Hamiltonian Equivalence, and Lur'e/ARE Equations
 
 This module formalizes Sections 2.1–2.2 of Tobias Breiten and Benjamin Unger, *Passivity preserving
-model reduction via spectral factorization* (`arXiv:2103.13194v1`):
+model reduction via spectral factorization* (`arXiv:2103.13194v3`):
 
 1. **Co-energy / generalized state-space pH conversion (Remark 2.2)**, **pH-to-KYP identity**,
    and **explicit KYP-to-pH construction (Remark 2.4)**.
@@ -49,7 +49,7 @@ model reduction via spectral factorization* (`arXiv:2103.13194v1`):
 
 ## Source correspondence
 
-Corresponds to `BreU21.tex` (`arXiv:2103.13194v1`), Sections 2.1–2.2:
+Corresponds to `BreU21.tex` (`arXiv:2103.13194v3`), Sections 2.1–2.2:
 * `\label{rem:pHdescriptor}`: `isPHRepresentation_of_coenergy`.
 * `\label{rem:pHrepresentation}`: `isPHRepresentation_of_kypMatrix_posSemidef`.
 * `\label{thm:equivalence}`: `isPositiveReal_of_isPassive`, `tfae_positiveReal_passive_pH_kyp`.

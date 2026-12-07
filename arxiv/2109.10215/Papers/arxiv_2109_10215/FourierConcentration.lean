@@ -45,7 +45,7 @@ Quantum Fourier Transform Enables Worst-Case Phase Estimation* (`arXiv:2109.1021
 * `circleDist_le_of_mem_goodWindow`: every `k ∈ S` satisfies `|θ - k/N| ≤ K/N (mod 1)`.
 * `fewQFTstates` (`prop:fewQFTstates`, `main.tex:242-254`): for every `K ≥ 2` and `θ ∈ [0, 1)`,
   `∑_{k ∉ S} |α_k|² ≤ (1 / 4) (1 / K + 1 / (K - 1))`.
-* `goodWindow_prob_symm`, `goodWindow_prob_half_ge`: Appendix symmetry `x ↦ 1 - x` and Eq. (8)
+* `goodWindow_prob_symm`, `goodWindow_prob_half_ge`: Appendix symmetry `x ↦ 1 - x` and Eq. (9)
   (`eq:PLB`), proving `P(1/2) ≥ 1 - 4 / (π² (2K - 1))` unconditionally at `x = 1/2`.
 -/
 
@@ -717,7 +717,7 @@ theorem fewQFTstates (n K : ℕ) (hK : 2 ≤ K) {θ : ℝ} (hθ0 : 0 ≤ θ) (h�
         nlinarith
     _ ≤ (1 / 4 : ℝ) * (1 / (K : ℝ) + 1 / ((K : ℝ) - 1)) := by linarith
 
-/-! ### Appendix symmetry and Eq. (8) (`eq:PLB`) at `x = 1/2` -/
+/-! ### Appendix symmetry and Eq. (9) (`eq:PLB`) at `x = 1/2` -/
 
 /-- Appendix symmetry (`main.tex:601`): the exact window probability `P(x)` is symmetric under
 `x ↦ 1 - x` (interchanging `m` and `1 - m`). -/
@@ -797,7 +797,7 @@ private theorem sum_odd_inv_sq_tail_le (K L : ℕ) (hK : 1 ≤ K) :
       nlinarith
     linarith
 
-/-- **Appendix Eq. (8) (`eq:PLB`, `main.tex:603-628`)**: at `x = 1/2` (`θ = (k* + 1/2) / 2^n`),
+/-- **Appendix Eq. (9) (`eq:PLB`, `main.tex:603-628`)**: at `x = 1/2` (`θ = (k* + 1/2) / 2^n`),
 for every `K ≥ 1` with `2K ≤ 2^n`, the probability `P` of the `2K`-element window satisfies
 `P ≥ 1 - 4 / (π² (2K - 1))`. -/
 theorem goodWindow_prob_half_ge (n K kStar : ℕ) (hK : 1 ≤ K) (hKN : 2 * K ≤ 2 ^ n)

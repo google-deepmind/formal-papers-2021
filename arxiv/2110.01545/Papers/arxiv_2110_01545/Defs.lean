@@ -25,7 +25,7 @@ Table 2 parameter sets, 8D and 7D ODE vector fields, `7 → 8` subspace embeddin
 auxiliary growth/trophic/rituximab functions, homeostasis states, and zero-tumor
 equilibrium linearization data for Bitsouni and Tsilidis (*Mathematical modeling of
 tumor–immune system interactions: the effect of rituximab on breast cancer immune
-response*, `arXiv:2110.01545v1`).
+response*, `arXiv:2110.01545v2`).
 
 ## Main declarations
 
@@ -57,7 +57,7 @@ response*, `arXiv:2110.01545v1`).
   `Papers.arxiv_2110_01545.zeroTumorA34`, `Papers.arxiv_2110_01545.zeroTumorJacobian`,
   `Papers.arxiv_2110_01545.zeroTumorEig`.
 
-## Source correspondence (`BT_2021.tex`, `arXiv:2110.01545v1`)
+## Source correspondence (`BT_2021.tex`, `arXiv:2110.01545v2`)
 
 * `\label{mathmodel}`, `\label{LargeModelEquations}`
   (`\label{LargeModeldT}`–`\label{LargeModeldX}`):

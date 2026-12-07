@@ -19,7 +19,7 @@ import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 /-!
 # Cliques in GIRGs: Expected Localized Lower Bounds (`arxiv-2106.01875`)
 
-This module formalizes Section 3.1 of `arXiv:2106.01875v2` (*Cliques in geometric inhomogeneous
+This module formalizes Section 3.1 of `arXiv:2106.01875v3` (*Cliques in geometric inhomogeneous
 random graphs*, R. Michielan, C. Stegehuis): torus difference independence, Pareto and circle scale
 interval lower bounds, and the asymptotic $\Omega(n^{f(\alpha, \beta)})$ lower bound for the
 expected count of localized $k$-cliques $\mathbb{E}[N(\mathcal{K}_k, M_\varepsilon^{(\alpha,
@@ -33,7 +33,7 @@ expected count of localized $k$-cliques $\mathbb{E}[N(\mathcal{K}_k, M_\varepsil
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2106.01875v2`):
+`main.tex` (`arXiv:2106.01875v3`):
 - ``(i), ``, ``,
   ``: `thm_lowerbound_expected`, `thm_lowerbound_expected_isBigO`.
 

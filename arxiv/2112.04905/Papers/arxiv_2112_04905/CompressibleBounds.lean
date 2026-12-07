@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Cameron R. Wolfe, Anastasios Kyrillidis,
-   "i-SpaSP: Structured Neural Pruning via Sparse Signal Recovery", arXiv:2112.04905 (v1),
+   "i-SpaSP: Structured Neural Pruning via Sparse Signal Recovery", arXiv:2112.04905 (v2),
    https://arxiv.org/abs/2112.04905. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 # Compressible Noise Bounds and Asymptotic Pruning Error Rates (Lemma 3 and Theorem 4)
 
 This module formalizes Section 5 and Appendix
-B.4 of `arXiv:2112.04905v1` (`i-SpaSP`), connecting power-law row-compressibility of the hidden
+B.4 of `arXiv:2112.04905v2` (`i-SpaSP`), connecting power-law row-compressibility of the hidden
 representation matrix $H = \sigma(W^{(0)} X)$ with the Frobenius output-residual convergence bound
 for two-layer ReLU feed-forward networks:
 
@@ -78,7 +78,7 @@ All declarations are proved under standard Lean axioms inside
 
 ## Source correspondence
 
-Corresponds to `i-SpaSP_l4dc2022.tex` (`arXiv:2112.04905v1`):
+Corresponds to `i-SpaSP_l4dc2022.tex` (`arXiv:2112.04905v2`):
 - Section 5 `\label{L:noise_bound}` and Appendix B.4: `bestSparseRowDecomp`,
   `bestSparseRowDecomp_noise_bound`, `exists_rowSparse_decomp_noise_bound`,
   `noise_bound_universal_counterexample`, `not_noise_bound_universal`.

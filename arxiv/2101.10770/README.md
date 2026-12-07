@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2101.10770v1` — *New fixed-circle results related to $F_{c}$-contractive and $F_{c}$-expanding mappings on metric spaces*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Nabil Mlaiki, Nihal Özgür, and Nihal Taş, *New
 fixed-circle results related to $F_{c}$-contractive and $F_{c}$-expanding mappings on metric
 spaces* (`Fixed_disc_first.tex`, `arXiv:2101.10770v1`). Every
@@ -23,10 +25,6 @@ below.
 - **Source Paper License**: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) ([legal code](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Disclaimer of Warranties**: The original preprint is provided under CC BY 4.0 subject to its disclaimer of warranties and limitation of liability (Section 5 of [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode)).
 - **Modifications / Adaptation Notice**: The Lean 4 modules (`Papers/arxiv_2101_10770.lean` and `Papers/arxiv_2101_10770/**/*.lean`) and accompanying `README.md` file are a modified, adapted work generated autonomously by AI from the source preprint: informal definitions, lemmas, theorems, examples, and open questions were translated into Lean 4 declarations with machine-checked proofs (with the Theorem 2.10 refutation and sharp repairs documented in `## Formalization Notes` below). Nothing in this formalization implies endorsement by, or affiliation with, the original authors or copyright holders.
-
-## Refuted Key Results
-
-- **Theorem 2.10** (`Fixed_disc_first.tex:658–678`, `arXiv:2101.10770v1`): Asserts that if $f : X \to X$ fixes $C_{u_0, \rho}$ and satisfies $d(fu, fv) < \max \{d(v, fu), d(v, fv)\}$ for all $u \in C_{u_0, \rho}$ and $v \in X \setminus C_{u_0, \rho}$, then $C_{u_0, \rho}$ is the unique fixed circle of $f$. Refuted under all standing and local hypotheses by `Papers.arxiv_2101_10770.not_thm23` and `Papers.arxiv_2101_10770.thm23_counterexample` (with standing-hypothesis non-vacuity witness `Papers.arxiv_2101_10770.thm23_hyps_nonempty`), and accompanied by sharp repaired uniqueness theorems (`Papers.arxiv_2101_10770.sphere_subset_of_isFixedCircle_of_dist_lt_max`, `Papers.arxiv_2101_10770.sphere_eq_of_isFixedCircle_of_subset`, `Papers.arxiv_2101_10770.sphere_eq_of_subsingleton_of_nonempty`). All subsequent results in the paper (Example 2.11 and Example 2.12) are independent of Theorem 2.10 and are formalized unconditionally (zero dependent theorems or corollaries are affected).
 
 ## Formalization Notes
 
@@ -59,8 +57,9 @@ below.
     ($C_{u_1, \mu} \subseteq C_{u_0, \rho}$), `Papers.arxiv_2101_10770.sphere_eq_of_isFixedCircle_of_subset`
     (equality under $C_{u_0, \rho} \subseteq C_{u_1, \mu}$), and
     `Papers.arxiv_2101_10770.sphere_eq_of_subsingleton_of_nonempty` (equality when
-    $C_{u_0, \rho}$ is a singleton and $C_{u_1, \mu} \neq \emptyset$). No downstream theorems or
-    corollaries depend on Theorem 2.10.
+    $C_{u_0, \rho}$ is a singleton and $C_{u_1, \mu} \neq \emptyset$). All subsequent results in
+    the paper (Example 2.11 and Example 2.12) are independent of Theorem 2.10 and are formalized
+    unconditionally (zero dependent theorems or corollaries are affected).
 - **Minor typographical slips in `Fixed_disc_first.tex` handled quietly:**
   - Example 2.8 (`Fixed_disc_first.tex:599`): `$u \in \{-1, 1\}$` stands for `$x \in \{-1, 1\}$`.
   - Theorem 2.15 (`Fixed_disc_first.tex:784`): `$u \in Y$` stands for `$u \in X$`.

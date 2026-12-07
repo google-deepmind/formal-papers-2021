@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Long Kong, Steven Kisseleff, Symeon Chatzinotas, Björn Ottersten, and Melike Erol-Kantarci,
 "Effective Rate of RIS-aided Networks with Location and Phase Estimation Uncertainty",
-arXiv:2112.08985 (v1), https://arxiv.org/abs/2112.08985. Original paper copyright (c) 2021 the
+arXiv:2112.08985 (v2), https://arxiv.org/abs/2112.08985. Original paper copyright (c) 2021 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
 mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -25,7 +25,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 Formalization of Section II ("System model and preliminaries") of Kong, Kisseleff, Chatzinotas,
 Ottersten, and Erol-Kantarci, *Effective Rate of RIS-aided Networks with Location and Phase
-Estimation Uncertainty* (`arXiv:2112.08985v1`), covering:
+Estimation Uncertainty* (`arXiv:2112.08985v2`), covering:
 
 1. **Physical signal and instantaneous SNR model (Eq. (1)–(2))**: general complex RIS reflection
    `u_l = w_l(θ_l) exp(j θ_l)` (`reflectionCoeff`, `cascadedChannelComplexSum`,

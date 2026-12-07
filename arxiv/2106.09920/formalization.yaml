@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2106.09920"
-  description: "Lean 4 formalization of \"Being Properly Improper\" (arXiv:2106.09920v1)."
+  description: "Lean 4 formalization of \"Being Properly Improper\" (arXiv:2106.09920v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2106.09920"
     source_category: "arxiv"
     arxiv: "2106.09920"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-06-18"
     updated_date: "2022-01-31"
     venue: "arXiv cs.LG (2021)"

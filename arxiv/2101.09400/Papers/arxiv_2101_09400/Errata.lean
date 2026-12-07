@@ -13,11 +13,11 @@ module
 public import Papers.arxiv_2101_09400.HeavyLiftingAsymptotics
 
 /-!
-# Source Discrepancy Counterexamples on the Softening Duffing Oscillator (`arXiv:2101.09400v1`)
+# Source Discrepancy Counterexamples on the Softening Duffing Oscillator (`arXiv:2101.09400v2`)
 
 This module provides self-contained Lean 4 counterexamples on the genuine softening Duffing
 restoring force `duffingRestoringForce 1` (`f(x) = -x ^ 2`, `a = 1`) demonstrating the exact
-leading-coefficient discrepancies in two asymptotic claims of `arXiv:2101.09400v1`:
+leading-coefficient discrepancies in two asymptotic claims of `arXiv:2101.09400v2`:
 
 1. `erratum_halfOscillationTime_duffing_counterexample`: refutes the `a * π / 8` quadratic
    coefficient in Lemma 2.2 (`\label{lemm: half-tau}`, `main.tex` lines 159, 190, 199); the true

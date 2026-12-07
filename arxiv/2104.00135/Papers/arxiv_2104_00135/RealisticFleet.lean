@@ -4,8 +4,8 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Amie Albrecht, Phil Howlett, Peter Pudney
    (compiled TeX header order: Phil Howlett, Peter Pudney, Amie Albrecht), "Optimal driving
    strategies for a fleet of trains on level track with prescribed intermediate signal times and
-   safe separation", arXiv:2104.00135v2, https://arxiv.org/abs/2104.00135.
-   Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
+   safe separation", arXiv:2104.00135v4, https://arxiv.org/abs/2104.00135.
+   Original paper copyright (c) 2021-2022 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -25,7 +25,7 @@ import Mathlib.Tactic.FinCases
 /-!
 # Parametric Affine-Shift Fleet Cost Gradients, Steepest Descent, and Case Studies 2, 4, and 5
 
-This module formalizes results from `arXiv:2104.00135v2` (`tsft_arxiv_20220211.tex`) under
+This module formalizes results from `arXiv:2104.00135v4` (`tsft_arxiv_20220616.tex`) under
 standard Lean axioms: the affine-shift fleet timetable specification `AffineShiftEntry` /
 `AffineShiftSchedule`, the active index sets $\mathcal{F}_{i,k}$, the canonical realization
 `fleetScheduleAffine` of the `(n + m - 2)`-parameter active-separation timetable `fleetSchedule`,
@@ -62,12 +62,12 @@ resistance and limiting-speed decoupling comparisons.
 
 ## Source correspondence
 
-* `tsft_arxiv_20220211.tex` (`arXiv:2104.00135v2`):
-  * `` and Case Study `\ref{cs5}` (lines 312, 1089–1115):
+* `tsft_arxiv_20220616.tex` (`arXiv:2104.00135v4`):
+  * Section 1.10 and Case Study 5 (lines 312, 1089–1115):
     `altTrain_resistance_zero_lt_class385Train`, `altTrain_vSup_bounds`,
     `altTrain_vSup_lt_class385Train`.
-  * ``, Problem `\ref{rs:p5}`, Equations `(\ref{delj})` and `(\ref{djidhk})`, and
-    `"A remarkable analogy"` (lines 458–564): `AffineShiftEntry`, `AffineShiftSchedule`,
+  * Section 7, Problem 5, Equation (22) and Equation (23), and
+    "A remarkable analogy" (lines 458–564): `AffineShiftEntry`, `AffineShiftSchedule`,
     `affineIndexSet`, `fleetScheduleAffine`, `fleetScheduleAffine_eval`,
     `affineIndexSet_fleetScheduleAffine`, `realisticGradientExpr`, `constSpeedGradientExpr`,
     `realisticGradientExpr_eq_constSpeedGradientExpr`, `realisticGradientExpr_interior`,
@@ -76,21 +76,31 @@ resistance and limiting-speed decoupling comparisons.
     `realisticFleetCost_gradient_eq_zero_of_isLocalMin`,
     `realisticFleetCost_gradient_eq_zero_of_isMinOn_feasibleParamSet`,
     `class385Train_realisticFleet_curve_witness`.
-  * ``, Steps 5–7 (lines 590–604): `steepestDescentStep`,
+  * Section 9, Steps 5–7 (lines 590–604): `steepestDescentStep`,
     `hasDerivAt_steepestDescent_zero`, `hasDerivAt_steepestDescent_neg_sum_sq`,
     `exists_steepestDescent_strict_decrease`, `steepestDescent_termination_bound`.
-  * Table `\ref{tab5}` and Case Study `\ref{cs2}` (lines 715–745), Table `\ref{tab7}` and
-    Case Study `\ref{cs4}` (lines 783–802, 1008–1044): `cs2Table5Schedule`,
-    `cs2Table5Schedule_eval`, `affineIndexSet_cs2Table5Schedule`,
+  * Table 5 and Case Study 2 (lines 715–745), Table 7 and Case Study 4 (lines 783–802, 1008–1044):
+    `cs2Table5Schedule`, `cs2Table5Schedule_eval`, `affineIndexSet_cs2Table5Schedule`,
     `cs2RealisticGradient_eq_cs4GradientExpr`, `cs2ConstSpeedGradient_eq_cs4GradientExpr`,
     `cs4Table7Schedule`, `cs4GradientExpr`, `cs4Grad_component_0` through `cs4Grad_component_11`.
 
 ## Formalization Notes
 
-None.
+* In Section 7 Equation (23) (line 480 of `tsft_arxiv_20220616.tex`), just as in Section 6
+  Equation (18) (lines 427–433), the partial derivative formula
+  $\partial J_i / \partial h_k = \sum_{j \in \mathcal{F}_{i,k}}
+  [\psi_i(V_{i,j+1}) - \psi_i(V_{i,j})]$
+  treats every index in $\mathcal{F}_{i,k}$ as an interior signal. For trains $i \ge 2$ whose
+  initial departure time $t_{i,0}$ or terminal arrival time $t_{i,n}$ depends on $h_k$, boundary
+  terms contribute $+\psi_i(V_{i,1})$ at $j = 0$ and $-\psi_i(V_{i,n})$ at $j = n$.
+  `hasDerivAt_realisticFleetCost_coord` and `hasDerivAt_realisticFleetCost_fleetSchedule` formalize
+  the exact all-index difference over `j.castSucc ∈ ℱ_{i,k}` and `j.succ ∈ ℱ_{i,k}`, while
+  `realisticGradientExpr_interior` and `hasDerivAt_realisticFleetCost_coord_interior` recover the
+  interior formula when `0 ∉ ℱ_{i,k}` and `Fin.last n ∉ ℱ_{i,k}` (complementing
+  `ConstantSpeedOpt.erratum2_partial_counterexample`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2104_00135
 
@@ -112,13 +122,13 @@ def AffineShiftEntry.eval {p : ℕ} (e : AffineShiftEntry p) (h : Fin p → ℝ)
 
 /-- Definitional expansion of `AffineShiftEntry.eval`. -/
 theorem AffineShiftEntry.eval_def {p : ℕ} (e : AffineShiftEntry p) (h : Fin p → ℝ) :
-    e.eval h = match e with | .const c => c | .shifted k c => h k + c := rfl
+    e.eval h = match e with | .const c => c | .shifted k c => h k + c := by rfl
 
 @[simp, grind =] theorem AffineShiftEntry.eval_const {p : ℕ} (c : ℝ) (h : Fin p → ℝ) :
-    (AffineShiftEntry.const c : AffineShiftEntry p).eval h = c := rfl
+    (AffineShiftEntry.const c : AffineShiftEntry p).eval h = c := by rfl
 
 @[simp, grind =] theorem AffineShiftEntry.eval_shifted {p : ℕ} (k : Fin p) (c : ℝ)
-    (h : Fin p → ℝ) : (AffineShiftEntry.shifted k c).eval h = h k + c := rfl
+    (h : Fin p → ℝ) : (AffineShiftEntry.shifted k c).eval h = h k + c := by rfl
 
 /-- Fleet timetable schedule assigning an `AffineShiftEntry p` to every train `i : Fin m` and
 signal location `r : Fin (n + 1)`. -/
@@ -186,50 +196,67 @@ fleet cost gradient for every `AffineShiftSchedule`. -/
 theorem realisticGradientExpr_eq_constSpeedGradientExpr {m n p : ℕ} (S : AffineShiftSchedule m n p)
     (M : Fin m → TrainPerformance) (W : Fin m → Fin n → ℝ) (i : Fin m) (k : Fin p) :
     realisticGradientExpr S (fun a b ↦ (M a).psi (W a b)) i k =
-      constSpeedGradientExpr S M W i k := rfl
+      constSpeedGradientExpr S M W i k := by rfl
 
-/-- Interior representation of `realisticGradientExpr` when `0 ∉ ℱ_{i,k}` and
+/-- Interior representation of `realisticGradientExpr` when `1 ≤ n`, `0 ∉ ℱ_{i,k}`, and
 `Fin.last n ∉ ℱ_{i,k}`: equals
-$\sum_{r \in \mathcal{F}_{i,k}} (\psi_{i, r} - \psi_{i, r - 1})$. -/
-theorem realisticGradientExpr_interior {m n p : ℕ} (S : AffineShiftSchedule m n p)
+$\sum_{j=0}^{n-2} \mathbf{1}_{j+1 \in \mathcal{F}_{i,k}} (\psi_{i, j+1} - \psi_{i, j})$. -/
+theorem realisticGradientExpr_interior {m n p : ℕ} (hn_pos : 1 ≤ n) (S : AffineShiftSchedule m n p)
     (ψ : Fin m → Fin n → ℝ) (i : Fin m) (k : Fin p)
-    (_h0 : (0 : Fin (n + 1)) ∉ affineIndexSet S i k)
-    (_hn : Fin.last n ∉ affineIndexSet S i k) :
+    (h0 : (0 : Fin (n + 1)) ∉ affineIndexSet S i k)
+    (hn : Fin.last n ∉ affineIndexSet S i k) :
     realisticGradientExpr S ψ i k =
-      ∑ r ∈ affineIndexSet S i k,
-        ((if hr : r.val < n then ψ i ⟨r.val, hr⟩ else 0) -
-          (if hr0 : 0 < r.val then ψ i ⟨r.val - 1, by omega⟩ else 0)) := by
-  have hL : (∑ j ∈ Finset.univ.filter (fun j : Fin n ↦ j.castSucc ∈ affineIndexSet S i k),
-        ψ i j) =
-      ∑ r ∈ affineIndexSet S i k, if hr : r.val < n then ψ i ⟨r.val, hr⟩ else 0 := by
+      ∑ j : Fin (n - 1),
+        if (⟨j.val + 1, by omega⟩ : Fin (n + 1)) ∈ affineIndexSet S i k then
+          ψ i ⟨j.val + 1, by omega⟩ - ψ i ⟨j.val, by omega⟩
+        else 0 := by
+  have hn_eq : n - 1 + 1 = n := by omega
+  let heqv : Fin (n - 1 + 1) ≃ Fin n := finCongr hn_eq
+  have hL :
+      (∑ j ∈ Finset.univ.filter (fun j : Fin n ↦ j.castSucc ∈ affineIndexSet S i k), ψ i j) =
+        ∑ j : Fin (n - 1),
+          if (⟨j.val + 1, by omega⟩ : Fin (n + 1)) ∈ affineIndexSet S i k then
+            ψ i ⟨j.val + 1, by omega⟩
+          else 0 := by
     rw [Finset.sum_filter]
-    have hR' : (∑ r ∈ affineIndexSet S i k, if hr : r.val < n then ψ i ⟨r.val, hr⟩ else 0) =
-        ∑ r : Fin (n + 1), if r ∈ affineIndexSet S i k then
-          (if hr : r.val < n then ψ i ⟨r.val, hr⟩ else 0) else 0 := by
-      rw [← Finset.sum_filter]; congr 1; ext r; simp
-    rw [hR', Fin.sum_univ_castSucc]
-    have hlast : (if Fin.last n ∈ affineIndexSet S i k then
-        if hr : (Fin.last n).val < n then ψ i ⟨(Fin.last n).val, hr⟩ else 0 else (0 : ℝ)) =
-        0 := by simp
+    let f : Fin n → ℝ := fun j ↦
+      if j.castSucc ∈ affineIndexSet S i k then ψ i j else 0
+    have hsplit : ∑ j : Fin n, f j =
+        f ⟨0, by omega⟩ + ∑ j : Fin (n - 1), f ⟨j.val + 1, by omega⟩ := by
+      rw [← Equiv.sum_comp heqv, Fin.sum_univ_succ]; rfl
+    change ∑ j : Fin n, f j = _
+    rw [hsplit]
+    have hfirst : f ⟨0, by omega⟩ = 0 := by
+      have hc0 : (⟨0, by omega⟩ : Fin n).castSucc = 0 := rfl
+      simp only [f, hc0, h0, ↓reduceIte]
+    rw [hfirst, zero_add]
+    refine Finset.sum_congr rfl fun j _ ↦ ?_
+    have hcs : (⟨j.val + 1, by omega⟩ : Fin n).castSucc = ⟨j.val + 1, by omega⟩ := rfl
+    simp only [f, hcs]
+  have hR :
+      (∑ j ∈ Finset.univ.filter (fun j : Fin n ↦ j.succ ∈ affineIndexSet S i k), ψ i j) =
+        ∑ j : Fin (n - 1),
+          if (⟨j.val + 1, by omega⟩ : Fin (n + 1)) ∈ affineIndexSet S i k then
+            ψ i ⟨j.val, by omega⟩
+          else 0 := by
+    rw [Finset.sum_filter]
+    let f : Fin n → ℝ := fun j ↦
+      if j.succ ∈ affineIndexSet S i k then ψ i j else 0
+    have hsplit : ∑ j : Fin n, f j =
+        (∑ j : Fin (n - 1), f ⟨j.val, by omega⟩) + f ⟨n - 1, by omega⟩ := by
+      rw [← Equiv.sum_comp heqv, Fin.sum_univ_castSucc]; rfl
+    change ∑ j : Fin n, f j = _
+    rw [hsplit]
+    have hlast : f ⟨n - 1, by omega⟩ = 0 := by
+      have hcs : (⟨n - 1, by omega⟩ : Fin n).succ = Fin.last n := Fin.ext (by simp; omega)
+      simp only [f, hcs, hn, ↓reduceIte]
     rw [hlast, add_zero]
     refine Finset.sum_congr rfl fun j _ ↦ ?_
-    simp [j.isLt]
-  have hR : (∑ j ∈ Finset.univ.filter (fun j : Fin n ↦ j.succ ∈ affineIndexSet S i k), ψ i j) =
-      ∑ r ∈ affineIndexSet S i k, if hr0 : 0 < r.val then ψ i ⟨r.val - 1, by omega⟩ else 0 := by
-    rw [Finset.sum_filter]
-    have hR' : (∑ r ∈ affineIndexSet S i k,
-          if hr0 : 0 < r.val then ψ i ⟨r.val - 1, by omega⟩ else 0) =
-        ∑ r : Fin (n + 1), if r ∈ affineIndexSet S i k then
-          (if hr0 : 0 < r.val then ψ i ⟨r.val - 1, by omega⟩ else 0) else 0 := by
-      rw [← Finset.sum_filter]; congr 1; ext r; simp
-    rw [hR', Fin.sum_univ_succ]
-    have h0' : (if (0 : Fin (n + 1)) ∈ affineIndexSet S i k then
-        if hr0 : 0 < (0 : Fin (n + 1)).val then ψ i ⟨(0 : Fin (n + 1)).val - 1, by omega⟩ else 0
-        else (0 : ℝ)) = 0 := by simp
-    rw [h0', zero_add]
-    refine Finset.sum_congr rfl fun j _ ↦ ?_
-    simp
+    have hs : (⟨j.val, by omega⟩ : Fin n).succ = ⟨j.val + 1, by omega⟩ := rfl
+    simp only [f, hs]
   rw [realisticGradientExpr, hL, hR, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun j _ ↦ ?_
+  split_ifs <;> ring
 
 private lemma sum_neg_psi_indicator {n : ℕ} (ψ : Fin n → ℝ) (A : Finset (Fin (n + 1))) :
     (-∑ j : Fin n, ψ j * ((if j.succ ∈ A then (1 : ℝ) else 0) -
@@ -327,14 +354,17 @@ theorem hasDerivAt_realisticFleetCost_coord_interior {m n p : ℕ} (hn : 2 ≤ n
     HasDerivAt
       (fun s ↦ ∑ i : Fin m,
         multiSectionCost P (M i) (modes i) (V i s) (U i s) (uLast i s))
-      (∑ i : Fin m, ∑ r ∈ affineIndexSet S i k,
-        ((if hr : r.val < n then (M i).psi (V i (h₀ k) ⟨r.val, hr⟩) else 0) -
-          (if hr0 : 0 < r.val then (M i).psi (V i (h₀ k) ⟨r.val - 1, by omega⟩) else 0)))
+      (∑ i : Fin m, ∑ j : Fin (n - 1),
+        if (⟨j.val + 1, by omega⟩ : Fin (n + 1)) ∈ affineIndexSet S i k then
+          (M i).psi (V i (h₀ k) ⟨j.val + 1, by omega⟩) -
+            (M i).psi (V i (h₀ k) ⟨j.val, by omega⟩)
+        else 0)
       (h₀ k) := by
   refine (hasDerivAt_realisticFleetCost_coord hn P M modes S V U uLast V' U' u' h₀ k
     hV hU hu hV_pos hV_sup htime hU_opt hu_opt).congr_deriv ?_
   refine Finset.sum_congr rfl fun i _ ↦
-    realisticGradientExpr_interior S (fun a b ↦ (M a).psi (V a (h₀ k) b)) i k (h0 i) (hlast i)
+    realisticGradientExpr_interior (by omega) S (fun a b ↦ (M a).psi (V a (h₀ k) b))
+      i k (h0 i) (hlast i)
 
 /-- First-order optimality condition $\nabla J(\mathbf{h}) = \mathbf{0}$: at any local minimum
 `h₀` of a fleet cost `J : (Fin p → ℝ) → ℝ` with partial derivatives given by `grad`, every
@@ -434,7 +464,7 @@ theorem fleetScheduleAffine_def (m n : ℕ) (T : ℝ) (i : Fin m) (j : Fin (n + 
     fleetScheduleAffine m n T i j =
       match (fleetScheduleCoord m n i j).1 with
       | none => .const (((fleetScheduleCoord m n i j).2 : ℝ) * T)
-      | some k => .shifted k (((fleetScheduleCoord m n i j).2 : ℝ) * T) := rfl
+      | some k => .shifted k (((fleetScheduleCoord m n i j).2 : ℝ) * T) := by rfl
 
 /-- Evaluating `fleetScheduleAffine m n T` at parameter vector `h` recovers
 `fleetSchedule m n T h`. -/
@@ -754,7 +784,8 @@ Table 5 minimal-separation template `cs2MinSepTemplate h T`. -/
 @[simp, grind =]
 theorem cs2Table5Schedule_eval (T : Fin 4 → ℝ) (h : Fin 12 → ℝ) (i : Fin 4) (j : Fin 8) :
     (cs2Table5Schedule T i j).eval h = cs2MinSepTemplate h T i.castSucc j := by
-  fin_cases i <;> fin_cases j <;> first | rfl | exact add_zero _
+  rw [cs2MinSepTemplate_castSucc]
+  fin_cases i <;> fin_cases j <;> simp [cs2Table5Schedule, AffineShiftEntry.eval]
 
 /-- Periodic 4-train, 8-station (`n = 7` composite sections, `p = 12` variables) buffered shuttle
 timetable schedule (Table 7, Case Study 4) for stations
@@ -917,7 +948,7 @@ def steepestDescentStep {p : ℕ} (h grad : Fin p → ℝ) (r : ℝ) : Fin p →
 
 /-- Definitional expansion of `steepestDescentStep`. -/
 theorem steepestDescentStep_def {p : ℕ} (h grad : Fin p → ℝ) (r : ℝ) :
-    steepestDescentStep h grad r = fun k ↦ h k - r * grad k := rfl
+    steepestDescentStep h grad r = fun k ↦ h k - r * grad k := by rfl
 
 /-- Zero step size leaves the parameter vector unchanged. -/
 @[simp, grind =] theorem steepestDescentStep_zero {p : ℕ} (h grad : Fin p → ℝ) :
@@ -1021,13 +1052,13 @@ theorem steepestDescent_termination_bound {p : ℕ} (J : (Fin p → ℝ) → ℝ
   exact Nat.le_floor ((le_div_iff₀ hε).mpr hN)
 
 private lemma altTrain_resistance_eq (v : ℝ) :
-    altTrain.resistance v = 7 / 100 + 0 * v + 5 / 100000 * v ^ 2 := rfl
+    altTrain.resistance v = 7 / 100 + 0 * v + 5 / 100000 * v ^ 2 := by rfl
 
 private lemma class385Train_resistance_eq (v : ℝ) :
-    class385Train.resistance v = 12 / 100 + 1 / 10000 * v + 4 / 100000 * v ^ 2 := rfl
+    class385Train.resistance v = 12 / 100 + 1 / 10000 * v + 4 / 100000 * v ^ 2 := by rfl
 
 private lemma altTrain_tractionBound_eq (v : ℝ) :
-    altTrain.tractionBound v = powerLimitedBound 1 7 v := rfl
+    altTrain.tractionBound v = powerLimitedBound 1 7 v := by rfl
 
 /-- Static mechanical resistance comparison for the two rolling-stock models: `altTrain` has
 strictly lower static resistance at rest than `class385Train` (`0.07 < 0.12`). -/

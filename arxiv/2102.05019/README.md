@@ -1,5 +1,7 @@
 # On the Power and Limitations of Branch and Cut (`arXiv:2102.05019`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of all compiled definitions, lemmas, claims, theorems,
 corollaries, and conjectures in *On the Power and Limitations of Branch and Cut* by Noah Fleming,
 Mika Göös, Russell Impagliazzo, Toniann Pitassi, Robert Robere, Li-Yang Tan, and Avi Wigderson

@@ -48,7 +48,7 @@ In `elbueno3107.tex` (`arXiv:2111.08076v2`):
 None.
 -/
 
-@[expose] public section
+public section
 
 open Finset Function
 

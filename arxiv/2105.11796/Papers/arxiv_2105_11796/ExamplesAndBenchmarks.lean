@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Edward Kim, Stanley Bak, Parasara Sridhar
    Duggirala, "Automatic Dynamic Parallelotope Bundles for Reachability Analysis of Nonlinear
-   Systems", arXiv:2105.11796 (v1), https://arxiv.org/abs/2105.11796. Original paper copyright
+   Systems", arXiv:2105.11796 (v2), https://arxiv.org/abs/2105.11796. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ public import Papers.arxiv_2105_11796.DynamicReachability
 This module formalizes the concrete worked examples, diagonal template counting arguments, and
 nonlinear benchmark models from Sections 3 and 5 (`prelims.tex:60-98`, `evaluation.tex:14-87`) of
 Kim, Bak, and Duggirala, *Automatic Dynamic Parallelotope Bundles for Reachability Analysis of
-Nonlinear Systems* (`arXiv:2105.11796v1`):
+Nonlinear Systems* (`arXiv:2105.11796v2`):
 
 - **Example 1 (`ex:ptope`, Eq. (4))**: the two-dimensional parallelotope `0 ≤ x - y ≤ 1`,
   `0 ≤ y ≤ 1`, its template matrix `example1Template`, invertibility, exact anchor and vertices

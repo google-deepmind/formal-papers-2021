@@ -62,7 +62,7 @@ standard Lean axioms (companion concrete witnesses for all three regimes live in
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_06797
 

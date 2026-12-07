@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shuo Li, "Zeckendorf expansion, Dirichlet
-   series and infinite series involving the infinite Fibonacci word", arXiv:2106.05672 (v1),
+   series and infinite series involving the infinite Fibonacci word", arXiv:2106.05672 (v2),
    https://arxiv.org/abs/2106.05672. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Papers.arxiv_2106_05672.MorphicWords
 /-!
 # Infinite Series Involving the Infinite Fibonacci Word (Subsection 5.1)
 
-This module formalizes Subsection 5.1 of `arXiv:2106.05672v1` (Eqs. (14)–(24), Propositions 8–9,
+This module formalizes Subsection 5.1 of `arXiv:2106.05672v2` (Eqs. (14)–(24), Propositions 8–9,
 and Corollary 3):
 
 1. **Difference Dirichlet series `P(s)` (Eqs. (14)–(19))**:
@@ -955,7 +955,7 @@ theorem hasSum_inv_delta_succ_sub :
     exact sub_nonneg.mpr (one_div_le_one_div_of_le (delta_succ_pos n)
       (strictMono_delta.monotone (by omega)))
 
-/-- Discrepancy witness for Equation (23) (`arXiv:2106.05672v1`, line 508): the literal series
+/-- Discrepancy witness for Equation (23) (`arXiv:2106.05672v2`, line 508): the literal series
 `∑_{n ≥ 2} (δ(n) - δ(n + 1))` diverges (`tsum` evaluates to `0`), whereas `δ(2) > 0`. -/
 theorem eq23_false :
     delta 2 ≠ ∑' n : ℕ, (delta (n + 2) - delta (n + 3)) := by

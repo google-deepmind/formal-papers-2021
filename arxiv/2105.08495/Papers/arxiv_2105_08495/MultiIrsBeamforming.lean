@@ -20,7 +20,7 @@ public import Papers.arxiv_2105_08495.SystemModel
 This module formalizes Section IV (introductory multi-IRS model and Section IV.A cooperative
 passive beamforming design, eqs. `(12)`–`(18)` and eq. `(20)`) of Zhenyu Kang, Changsheng You,
 and Rui Zhang, *IRS-Aided Wireless Relaying: Optimal Deployment and Capacity Scaling*,
-`arXiv:2105.08495v1` (`you_WCL.tex`), where $M$ reflecting
+`arXiv:2105.08495v2` (`you_WCL.tex`), where $M$ reflecting
 elements are distributed across three separate IRSs near source `S` ($\mathrm{I}_1$, $M_1$),
 relay `R` ($\mathrm{I}_2$, $M_2$), and destination `D` ($\mathrm{I}_3$, $M_3$).
 

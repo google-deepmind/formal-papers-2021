@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrey Sarantsev, "Optimal Portfolio with
-   Power Utility of Absolute and Relative Wealth", arXiv:2105.08139 (v1),
+   Power Utility of Absolute and Relative Wealth", arXiv:2105.08139 (v2),
    https://arxiv.org/abs/2105.08139. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,8 +17,10 @@ public import Papers.arxiv_2105_08139.CapmTradable
 
 This module formalizes the continuous-time Capital Asset Pricing Model (CAPM) market on the $N$
 non-benchmark risky assets $S_1, \dots, S_N$ when direct investment in the benchmark $S_0$ is
-unavailable, under the exposure constraint $\mathbf{b} \cdot \pi(t) = \beta_0$ from
-`arXiv:2105.08139v1` (Andrey Sarantsev, "Optimal Portfolio with Power Utility of Absolute and
+unavailable, under the exposure constraint $\mathbf{b} \cdot \pi(t) = \beta_0$ on an arbitrary
+filtered probability space `(\Omega, \mathcal{F}, (\mathcal{F}_t)_{t \ge 0}, \mathbb{P})` carrying
+an `(N + 1)`-dimensional independent filtered continuous Brownian motion `W`, from
+`arXiv:2105.08139v2` (Andrey Sarantsev, "Optimal Portfolio with Power Utility of Absolute and
 Relative Wealth"), Section 2.3 (Eq. (12), Theorem 3 / Eq. (13)) and Section 3.3 (Eqs. (24)–(25)
 and surrounding displays), under standard Lean axioms.
 
@@ -45,7 +47,7 @@ and surrounding displays), under standard Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2105.08139v1`):
+* `main.tex` (`arXiv:2105.08139v2`):
   Section 2.3 (Eq. (12), Theorem 3 / Eq. (13)) and
   Section 3.3 (Eqs. (24)–(25) and surrounding displays).
 
@@ -59,7 +61,7 @@ $\mathbf{C}^{-1}\mathbf{b}$. See `README.md` (`## Formalization Notes`) and
 `WitnessesAndErrata.lean`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -78,7 +80,7 @@ def capmNoBenchDrift {N : ℕ} (r μ : ℝ) (b : Fin N → ℝ) (i : Fin N) : �
 /-- Pointwise formula for `capmNoBenchDrift`. -/
 @[simp]
 theorem capmNoBenchDrift_apply {N : ℕ} (r μ : ℝ) (b : Fin N → ℝ) (i : Fin N) :
-    capmNoBenchDrift r μ b i = (μ - r) * b i + r := rfl
+    capmNoBenchDrift r μ b i = (μ - r) * b i + r := by rfl
 
 /-- Covariance matrix $\mathbf{A} = \mathbf{C} + \sigma^2 \mathbf{b}\mathbf{b}^\top \in
 \mathbb{R}^{N \times N}$ from Eq. (12). -/
@@ -90,7 +92,7 @@ def capmNoBenchCovMatrix {N : ℕ} (σ : ℝ) (b : Fin N → ℝ)
 @[simp]
 theorem capmNoBenchCovMatrix_apply {N : ℕ} (σ : ℝ) (b : Fin N → ℝ)
     (C : Matrix (Fin N) (Fin N) ℝ) (i j : Fin N) :
-    capmNoBenchCovMatrix σ b C i j = C i j + σ ^ 2 * b i * b j := rfl
+    capmNoBenchCovMatrix σ b C i j = C i j + σ ^ 2 * b i * b j := by rfl
 
 /-- Rectangular volatility matrix
 $\mathbf{\Sigma}_B = [\sigma \mathbf{b} \;\; \mathrm{covSqrt}(\mathbf{C})]
@@ -103,13 +105,13 @@ def capmNoBenchVolMatrix {N : ℕ} (σ : ℝ) (b : Fin N → ℝ)
 @[simp]
 theorem capmNoBenchVolMatrix_zero {N : ℕ} (σ : ℝ) (b : Fin N → ℝ)
     (C : Matrix (Fin N) (Fin N) ℝ) (i : Fin N) :
-    capmNoBenchVolMatrix σ b C i 0 = σ * b i := rfl
+    capmNoBenchVolMatrix σ b C i 0 = σ * b i := by rfl
 
 /-- Right block `(i, n + 1)` of `capmNoBenchVolMatrix`. -/
 @[simp]
 theorem capmNoBenchVolMatrix_succ {N : ℕ} (σ : ℝ) (b : Fin N → ℝ)
     (C : Matrix (Fin N) (Fin N) ℝ) (i n : Fin N) :
-    capmNoBenchVolMatrix σ b C i n.succ = covSqrt C i n := rfl
+    capmNoBenchVolMatrix σ b C i n.succ = covSqrt C i n := by rfl
 
 /-- For positive-semidefinite `C`, `capmNoBenchVolMatrix σ b C * (capmNoBenchVolMatrix σ b C)ᵀ =
 capmNoBenchCovMatrix σ b C`. -/
@@ -194,13 +196,20 @@ def capmNoBenchMarket {N : ℕ} (r μ σ : ℝ) (b : Fin N → ℝ)
 @[simp]
 theorem capmNoBenchMarket_drift {N : ℕ} (r μ σ : ℝ) (b : Fin N → ℝ)
     (C : Matrix (Fin N) (Fin N) ℝ) (hC : C.PosDef) (s : ℝ≥0) :
-    (capmNoBenchMarket r μ σ b C hC).drift s = capmNoBenchDrift r μ b := rfl
+    (capmNoBenchMarket r μ σ b C hC).drift s = capmNoBenchDrift r μ b := by rfl
 
 /-- The instantaneous short rate of `capmNoBenchMarket` equals `r`. -/
 @[simp]
 theorem capmNoBenchMarket_rate {N : ℕ} (r μ σ : ℝ) (b : Fin N → ℝ)
     (C : Matrix (Fin N) (Fin N) ℝ) (hC : C.PosDef) (s : ℝ≥0) :
-    (capmNoBenchMarket r μ σ b C hC).rate s = r := rfl
+    (capmNoBenchMarket r μ σ b C hC).rate s = r := by rfl
+
+/-- The instantaneous volatility matrix of `capmNoBenchMarket` equals
+`capmNoBenchVolMatrix σ b C`. -/
+@[simp]
+theorem capmNoBenchMarket_vol {N : ℕ} (r μ σ : ℝ) (b : Fin N → ℝ)
+    (C : Matrix (Fin N) (Fin N) ℝ) (hC : C.PosDef) (s : ℝ≥0) :
+    (capmNoBenchMarket r μ σ b C hC).vol s = capmNoBenchVolMatrix σ b C := by rfl
 
 /-- The instantaneous covariance matrix of `capmNoBenchMarket` equals
 `capmNoBenchCovMatrix σ b C`. -/
@@ -208,50 +217,52 @@ theorem capmNoBenchMarket_rate {N : ℕ} (r μ σ : ℝ) (b : Fin N → ℝ)
 theorem capmNoBenchMarket_cov {N : ℕ} (r μ σ : ℝ) (b : Fin N → ℝ)
     (C : Matrix (Fin N) (Fin N) ℝ) (hC : C.PosDef) (s : ℝ≥0) :
     (capmNoBenchMarket r μ σ b C hC).cov s = capmNoBenchCovMatrix σ b C := by
-  change capmNoBenchVolMatrix σ b C * (capmNoBenchVolMatrix σ b C)ᵀ = capmNoBenchCovMatrix σ b C
+  rw [ContinuousMarket.cov_def, capmNoBenchMarket_vol]
   exact capmNoBenchVolMatrix_mul_transpose σ b hC.posSemidef
 
 /-- Embedding an $N$-asset portfolio `π` into the $(N + 1)$-asset CAPM market with zero benchmark
 weight (`Fin.cons 0 π`) preserves expected terminal utility verbatim. -/
-theorem expectedTerminalUtility_capm_cons_zero {N : ℕ} (r μ : ℝ) {σ : ℝ} (hσ : σ ≠ 0)
+theorem expectedTerminalUtility_capm_cons_zero {N : ℕ}
+    {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω}
+    {W : Fin (N + 1) → ℝ≥0 → Ω → ℝ} (hW : IsFilteredIndepPreBrownian ℱ W P)
+    (r μ : ℝ) {σ : ℝ} (hσ : σ ≠ 0)
     (b : Fin N → ℝ) {C : Matrix (Fin N) (Fin N) ℝ} (hC : C.PosDef) {k : ℕ}
     (γ : ℝ) (γBench : Fin k → ℝ) (ρ : Fin k → ℝ≥0 → Fin N → ℝ) (T : ℝ≥0)
-    (π : ℝ≥0 → MultiWienerSpace (Fin (N + 1)) → Fin N → ℝ) :
-    expectedTerminalUtility (capmMarket r μ σ hσ b C hC) γ γBench
+    (π : ℝ≥0 → Ω → Fin N → ℝ) :
+    expectedTerminalUtility hW (capmMarket r μ σ hσ b C hC) γ γBench
         (fun j s ↦ Fin.cons 0 (ρ j s)) T (fun s ω ↦ Fin.cons 0 (π s ω)) =
-      expectedTerminalUtility (capmNoBenchMarket r μ σ b C hC) γ γBench ρ T π := by
-  have hdrift_eq (s : ℝ≥0) (q : Fin N → ℝ) :
-      portfolioDriftRate (capmMarket r μ σ hσ b C hC) (fun _ _ ↦ Fin.cons 0 q) s 0 =
-        portfolioDriftRate (capmNoBenchMarket r μ σ b C hC) (fun _ _ ↦ q) s 0 := by
+      expectedTerminalUtility hW (capmNoBenchMarket r μ σ b C hC) γ γBench ρ T π := by
+  have hdrift_eq (s : ℝ≥0) (ω : Ω) (σp : ℝ≥0 → Ω → Fin N → ℝ) :
+      portfolioDriftRate (capmMarket r μ σ hσ b C hC) (fun t ω' ↦ Fin.cons 0 (σp t ω')) s ω =
+        portfolioDriftRate (capmNoBenchMarket r μ σ b C hC) σp s ω := by
     simp only [portfolioDriftRate_apply, capmMarket_drift, capmMarket_rate, capmMarket_vol,
-      capmNoBenchMarket, Fin.sum_univ_succ, Fin.cons_zero, Fin.cons_succ, capmDrift_zero,
-      capmDrift_succ, capmNoBenchDrift_apply, capmVolMatrix_zero_zero, capmVolMatrix_zero_succ,
-      capmVolMatrix_succ_zero, capmVolMatrix_succ_succ,
-      capmNoBenchVolMatrix_zero, capmNoBenchVolMatrix_succ]
+      capmNoBenchMarket_drift, capmNoBenchMarket_rate, capmNoBenchMarket_vol, Fin.sum_univ_succ,
+      Fin.cons_zero, Fin.cons_succ, capmDrift_zero, capmDrift_succ, capmNoBenchDrift_apply,
+      capmVolMatrix_zero_zero, capmVolMatrix_zero_succ, capmVolMatrix_succ_zero,
+      capmVolMatrix_succ_succ, capmNoBenchVolMatrix_zero, capmNoBenchVolMatrix_succ]
     congr 1
     · congr 1
       · simp only [zero_mul, zero_add]
         refine Finset.sum_congr rfl fun x _ ↦ by ring
       · simp
     · simp
-  have hdiff_eq (m : Fin (N + 1)) (q : Fin N → ℝ) :
-      portfolioDiffRate (capmMarket r μ σ hσ b C hC) (fun _ _ ↦ Fin.cons 0 q) m 0 0 =
-        portfolioDiffRate (capmNoBenchMarket r μ σ b C hC) (fun _ _ ↦ q) m 0 0 := by
+  have hdiff_eq (m : Fin (N + 1)) (s : ℝ≥0) (ω : Ω) (σp : ℝ≥0 → Ω → Fin N → ℝ) :
+      portfolioDiffRate (capmMarket r μ σ hσ b C hC) (fun t ω' ↦ Fin.cons 0 (σp t ω')) m s ω =
+        portfolioDiffRate (capmNoBenchMarket r μ σ b C hC) σp m s ω := by
     induction m using Fin.cases with
     | zero =>
-      simp [portfolioDiffRate_apply, capmMarket_vol, capmNoBenchMarket, Fin.sum_univ_succ]
+      simp [portfolioDiffRate_apply, capmMarket_vol, capmNoBenchMarket_vol, Fin.sum_univ_succ]
     | succ n =>
-      simp [portfolioDiffRate_apply, capmMarket_vol, capmNoBenchMarket, Fin.sum_univ_succ]
-  have hw_eq (s : ℝ≥0) (ω : MultiWienerSpace (Fin (N + 1)))
-      (σp : ℝ≥0 → MultiWienerSpace (Fin (N + 1)) → Fin N → ℝ) :
-      wealthProcess (capmMarket r μ σ hσ b C hC) (fun t ω' ↦ Fin.cons 0 (σp t ω')) s ω =
-        wealthProcess (capmNoBenchMarket r μ σ b C hC) σp s ω := by
+      simp [portfolioDiffRate_apply, capmMarket_vol, capmNoBenchMarket_vol, Fin.sum_univ_succ]
+  have hw_eq (s : ℝ≥0) (ω : Ω) (σp : ℝ≥0 → Ω → Fin N → ℝ) :
+      wealthProcess hW (capmMarket r μ σ hσ b C hC) (fun t ω' ↦ Fin.cons 0 (σp t ω')) s ω =
+        wealthProcess hW (capmNoBenchMarket r μ σ b C hC) σp s ω := by
     simp only [wealthProcess_apply, wealthLogProcess_apply]
     congr 2
-    · exact setIntegral_congr_fun measurableSet_Ioc fun t _ ↦ hdrift_eq t (σp t ω)
+    · exact setIntegral_congr_fun measurableSet_Ioc fun t _ ↦ hdrift_eq t ω σp
     · congr 1
       ext m t ω'
-      exact hdiff_eq m (σp t ω')
+      exact hdiff_eq m t ω' σp
   simp only [expectedTerminalUtility_def, terminalUtility_apply, hw_eq]
 
 /-- Weighted benchmark portfolio
@@ -264,7 +275,7 @@ def weightedBenchPortfolio {N k : ℕ} (γBench : Fin k → ℝ)
 @[simp, grind =]
 theorem weightedBenchPortfolio_apply {N k : ℕ} (γBench : Fin k → ℝ)
     (ρ : Fin k → ℝ≥0 → Fin N → ℝ) (s : ℝ≥0) (i : Fin N) :
-    weightedBenchPortfolio γBench ρ s i = ∑ j : Fin k, γBench j * ρ j s i := rfl
+    weightedBenchPortfolio γBench ρ s i = ∑ j : Fin k, γBench j * ρ j s i := by rfl
 
 /-- Repaired optimal portfolio for Theorem 3 (Eq. (13)) when direct benchmark
 investment is unavailable:
@@ -289,7 +300,7 @@ theorem optimalCapmNoBenchPortfolio_apply {N : ℕ} (γ β₀ : ℝ) (b : Fin N 
     optimalCapmNoBenchPortfolio γ β₀ b C γBench ρ s i =
       -(1 / γ) * weightedBenchPortfolio γBench ρ s i +
         ((β₀ + (1 / γ) * (weightedBenchPortfolio γBench ρ s ⬝ᵥ b)) /
-          (b ⬝ᵥ C⁻¹.mulVec b)) * (C⁻¹.mulVec b i) := rfl
+          (b ⬝ᵥ C⁻¹.mulVec b)) * (C⁻¹.mulVec b i) := by rfl
 
 /-- `optimalCapmNoBenchPortfolio` satisfies $\mathbf{b} \cdot \mathbf{p}^*(s) = \beta_0$ whenever
 $\mathbf{b} \ne \mathbf{0}$ and $\mathbf{C}$ is positive definite. -/
@@ -316,16 +327,18 @@ theorem isDeterministicBoundedPortfolio_optimalCapmNoBenchPortfolio {N : ℕ} (�
     (hρ : ∀ j : Fin k, IsDeterministicBoundedPortfolio N (ρ j)) :
     IsDeterministicBoundedPortfolio N (optimalCapmNoBenchPortfolio γ β₀ b C γBench ρ) := by
   have hw_meas (i : Fin N) : Measurable (fun s ↦ weightedBenchPortfolio γBench ρ s i) :=
-    Finset.measurable_fun_sum Finset.univ fun j _ ↦ ((hρ j).1 i).const_mul (γBench j)
+    Finset.measurable_fun_sum Finset.univ fun j _ ↦
+      (((isDeterministicBoundedPortfolio_iff _ _).mp (hρ j)).1 i).const_mul (γBench j)
   have halpha_meas : Measurable (fun s ↦
       (β₀ + (1 / γ) * (weightedBenchPortfolio γBench ρ s ⬝ᵥ b)) / (b ⬝ᵥ C⁻¹.mulVec b)) := by
     have hdot : Measurable (fun s ↦ weightedBenchPortfolio γBench ρ s ⬝ᵥ b) :=
       Finset.measurable_fun_sum Finset.univ fun i _ ↦ (hw_meas i).mul_const (b i)
     exact (measurable_const.add (hdot.const_mul (1 / γ))).div_const (b ⬝ᵥ C⁻¹.mulVec b)
+  rw [isDeterministicBoundedPortfolio_iff]
   refine ⟨fun i ↦ ?_, ?_⟩
   · simp only [optimalCapmNoBenchPortfolio_apply]
     exact ((hw_meas i).const_mul (-(1 / γ))).add (halpha_meas.mul_const (C⁻¹.mulVec b i))
-  · choose Cρ hCρ using fun j : Fin k ↦ (hρ j).2
+  · choose Cρ hCρ using fun j : Fin k ↦ ((isDeterministicBoundedPortfolio_iff _ _).mp (hρ j)).2
     let Cρ' : Fin k → ℝ := fun j ↦ max 0 (Cρ j)
     let MW : ℝ := ∑ j : Fin k, |γBench j| * Cρ' j
     have hw_bdd (s : ℝ≥0) (i : Fin N) : |weightedBenchPortfolio γBench ρ s i| ≤ MW := by
@@ -454,6 +467,8 @@ theorem terminalHamiltonian_capmNoBench_le_optimal {N : ℕ} (r μ σ β₀ : �
     terminalHamiltonian (capmNoBenchMarket r μ σ b C hC) γ γBench ρ s p ≤
       terminalHamiltonian (capmNoBenchMarket r μ σ b C hC) γ γBench ρ s
         (optimalCapmNoBenchPortfolio γ β₀ b C γBench ρ s) := by
+  rw [terminalHamiltonian_apply, terminalHamiltonian_apply,
+    capmNoBenchMarket_drift, capmNoBenchMarket_rate]
   refine quadHamiltonianSlice_le_of_posDef
     ((capmNoBenchMarket r μ σ b C hC).cov_posDef s) (capmNoBenchDrift r μ b) r γ hγ0.le hγ1.le
     γBench (fun j ↦ ρ j s) p (optimalCapmNoBenchPortfolio γ β₀ b C γBench ρ s) ?_
@@ -470,24 +485,33 @@ theorem terminalHamiltonian_capmNoBench_lt_optimal {N : ℕ} (r μ σ β₀ : �
     terminalHamiltonian (capmNoBenchMarket r μ σ b C hC) γ γBench ρ s p <
       terminalHamiltonian (capmNoBenchMarket r μ σ b C hC) γ γBench ρ s
         (optimalCapmNoBenchPortfolio γ β₀ b C γBench ρ s) := by
+  rw [terminalHamiltonian_apply, terminalHamiltonian_apply,
+    capmNoBenchMarket_drift, capmNoBenchMarket_rate]
   refine quadHamiltonianSlice_lt_of_posDef
     ((capmNoBenchMarket r μ σ b C hC).cov_posDef s) (capmNoBenchDrift r μ b) r γ hγ0 hγ1
     γBench (fun j ↦ ρ j s) hne ?_
   simpa only [capmNoBenchMarket_cov] using
     optimalCapmNoBenchPortfolio_orth r μ σ β₀ hb hC hγ0.ne' γBench ρ s hp
 
-/-- **Repaired Theorem 3** (Eq. (13) of `arXiv:2105.08139v1`): when direct
-investment in the CAPM benchmark $S_0$ is unavailable, under the standing feasibility condition
-$\mathbf{b} \ne \mathbf{0}$, among all bounded portfolios $\pi : \mathbb{R}_{\ge 0} \times \Omega
-\to \mathbb{R}^N$ satisfying $\mathbf{b} \cdot \pi(t) = \beta_0$, expected terminal utility
-$\mathbb{E}[\mathcal{U}]$ is maximized by `optimalCapmNoBenchPortfolio`:
+/-- **Repaired Theorem 3** (Eq. (13) of `arXiv:2105.08139v2`): when direct
+investment in the CAPM benchmark $S_0$ is unavailable, on any filtered probability space carrying an
+`(N + 1)`-dimensional independent continuous filtered Brownian motion `W`, under the standing
+feasibility condition $\mathbf{b} \ne \mathbf{0}$, among all bounded portfolios
+$\pi : \mathbb{R}_{\ge 0} \times \Omega \to \mathbb{R}^N$ satisfying
+$\mathbf{b} \cdot \pi(t) = \beta_0$, expected terminal utility $\mathbb{E}[\mathcal{U}]$ is
+maximized by `optimalCapmNoBenchPortfolio`:
 $$\mathbf{p}^*(t) = -\frac{1}{\gamma} \mathbf{w}(t) +
 \frac{\beta_0 + \frac{1}{\gamma}(\mathbf{w}(t) \cdot \mathbf{b})}
 {\mathbf{b} \cdot \mathbf{C}^{-1} \mathbf{b}} \mathbf{C}^{-1} \mathbf{b}, \qquad
 \mathbf{w}(t) = \sum_{j=1}^k \gamma_j \rho_j(t).$$
 (See `README.md` (`## Formalization Notes`) and `thm_capm_new_counterexample` for the uncancelled
 $\rho_j$ terms in Eq. (13) of the source preprint.) -/
-theorem optimalCapmNoBenchPortfolio_is_optimal {N : ℕ} (r μ σ β₀ : ℝ) {b : Fin N → ℝ}
+theorem optimalCapmNoBenchPortfolio_is_optimal {N : ℕ}
+    {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω}
+    {W : Fin (N + 1) → ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredIndepPreBrownian ℱ W P)
+    (hcW : ∀ m : Fin (N + 1), ∀ᵐ ω ∂P, Continuous (fun t ↦ W m t ω))
+    (r μ σ β₀ : ℝ) {b : Fin N → ℝ}
     (hb : b ≠ 0) {C : Matrix (Fin N) (Fin N) ℝ} (hC : C.PosDef)
     {γ : ℝ} (hγ0 : 0 < γ) (hγ1 : γ < 1) {k : ℕ} (γBench : Fin k → ℝ)
     {ρ : Fin k → ℝ≥0 → Fin N → ℝ}
@@ -495,34 +519,39 @@ theorem optimalCapmNoBenchPortfolio_is_optimal {N : ℕ} (r μ σ β₀ : ℝ) {
     (T : ℝ≥0) :
     IsDeterministicBoundedPortfolio N (optimalCapmNoBenchPortfolio γ β₀ b C γBench ρ) ∧
       (∀ s : ℝ≥0, b ⬝ᵥ optimalCapmNoBenchPortfolio γ β₀ b C γBench ρ s = β₀) ∧
-      ∀ (π : ℝ≥0 → MultiWienerSpace (Fin (N + 1)) → Fin N → ℝ),
-        IsBoundedPortfolio N π →
+      ∀ (π : ℝ≥0 → Ω → Fin N → ℝ),
+        IsBoundedPortfolio ℱ N π →
         (∀ s ω, b ⬝ᵥ π s ω = β₀) →
-          expectedTerminalUtility (capmNoBenchMarket r μ σ b C hC) γ γBench ρ T π ≤
-            expectedTerminalUtility (capmNoBenchMarket r μ σ b C hC) γ γBench ρ T
+          expectedTerminalUtility hW (capmNoBenchMarket r μ σ b C hC) γ γBench ρ T π ≤
+            expectedTerminalUtility hW (capmNoBenchMarket r μ σ b C hC) γ γBench ρ T
               (fun s _ ↦ optimalCapmNoBenchPortfolio γ β₀ b C γBench ρ s) := by
   have hOpt_det :=
     isDeterministicBoundedPortfolio_optimalCapmNoBenchPortfolio γ β₀ b C γBench hρ
   refine ⟨hOpt_det, dotProduct_optimalCapmNoBenchPortfolio γ β₀ hb hC γBench ρ,
     fun π hπ hbeta ↦ ?_⟩
-  exact expectedTerminalUtility_le_of_pointwise_le (capmNoBenchMarket r μ σ b C hC) γ γBench hρ T
-    hπ hOpt_det fun s ω _ ↦
+  exact expectedTerminalUtility_le_of_pointwise_le hW hcW (capmNoBenchMarket r μ σ b C hC) γ
+    γBench hρ T hπ hOpt_det fun s ω _ ↦
       terminalHamiltonian_capmNoBench_le_optimal r μ σ β₀ hb hC hγ0 hγ1 γBench ρ s (hbeta s ω)
 
 /-- Strict suboptimality of any non-optimal constant beta-constrained portfolio in
 `capmNoBenchMarket` for constant benchmarks and positive horizon `T > 0`. -/
-theorem expectedTerminalUtility_capmNoBench_const_lt_optimal {N : ℕ} (r μ σ β₀ : ℝ)
+theorem expectedTerminalUtility_capmNoBench_const_lt_optimal {N : ℕ}
+    {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω}
+    {W : Fin (N + 1) → ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredIndepPreBrownian ℱ W P)
+    (hcW : ∀ m : Fin (N + 1), ∀ᵐ ω ∂P, Continuous (fun t ↦ W m t ω))
+    (r μ σ β₀ : ℝ)
     {b : Fin N → ℝ} (hb : b ≠ 0) {C : Matrix (Fin N) (Fin N) ℝ} (hC : C.PosDef)
     {γ : ℝ} (hγ0 : 0 < γ) (hγ1 : γ < 1) {k : ℕ} (γBench : Fin k → ℝ)
     (ρ : Fin k → ℝ≥0 → Fin N → ℝ)
     (hρ_const : ∀ (j : Fin k) (s : ℝ≥0), ρ j s = ρ j 0)
     {T : ℝ≥0} (hT : 0 < T) {p : Fin N → ℝ} (hp : b ⬝ᵥ p = β₀)
     (hne : p ≠ optimalCapmNoBenchPortfolio γ β₀ b C γBench ρ 0) :
-    expectedTerminalUtility (capmNoBenchMarket r μ σ b C hC) γ γBench ρ T (fun _ _ ↦ p) <
-      expectedTerminalUtility (capmNoBenchMarket r μ σ b C hC) γ γBench ρ T
+    expectedTerminalUtility hW (capmNoBenchMarket r μ σ b C hC) γ γBench ρ T (fun _ _ ↦ p) <
+      expectedTerminalUtility hW (capmNoBenchMarket r μ σ b C hC) γ γBench ρ T
         (fun _ _ ↦ optimalCapmNoBenchPortfolio γ β₀ b C γBench ρ 0) :=
-  expectedTerminalUtility_lt_of_pointwise_lt (capmNoBenchMarket r μ σ b C hC) γ γBench ρ
-    (fun _ ↦ rfl) (fun _ ↦ rfl) (fun _ ↦ rfl) hρ_const hT
+  expectedTerminalUtility_lt_of_pointwise_lt hW hcW (capmNoBenchMarket r μ σ b C hC) γ γBench ρ
+    (fun _ ↦ rfl) (fun _ ↦ rfl) (fun _ ↦ by simp [capmNoBenchMarket_cov]) hρ_const hT
     (terminalHamiltonian_capmNoBench_lt_optimal r μ σ β₀ hb hC hγ0 hγ1 γBench ρ 0 hp hne)
 
 /-- When $\gamma_1 = \dots = \gamma_k = 0$ (no relative-wealth benchmark terms),

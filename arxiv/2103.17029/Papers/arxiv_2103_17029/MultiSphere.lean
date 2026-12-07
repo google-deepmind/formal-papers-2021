@@ -17,7 +17,6 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Papers.arxiv_2103_17029.DoubleSphere
 
 import PaperLib.Analysis.ODE.AutonomousFlow
 import PaperLib.Analysis.ODE.LyapunovComparison
@@ -27,14 +26,15 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import Papers.arxiv_2103_17029.DoubleSphere
 import Papers.arxiv_2103_17029.DoubleSphereDynamics
 
 /-!
 # Swarm Multi-Sphere Model and Completely Separable States (`arXiv:2103.17029` §2.2)
 
 Formalization of `main.tex` §2.2 (`ll. 297–352`):
-the swarm multi-sphere (SMS) coupling potential (`\eqref{B-6}`), SMS dynamics (`\eqref{B-14}`),
-its rank-`m` real Lohe tensor reduction (`\eqref{B-15}`) with corrected mode mask
+the swarm multi-sphere (SMS) coupling potential (`Eq. (2.6)`), SMS dynamics (`Eq. (2.7)`),
+its rank-`m` real Lohe tensor reduction (`Eq. (2.8)`) with corrected mode mask
 `smsModeMask k := fun l ↦ l != k`, sphere/norm invariance, global forward existence and
 uniqueness, completely separable state equivalence & exponential aggregation (`Prop 2.3`, repaired
 with `0 < κ`), and a concrete `S¹ × S¹ × S²` (`m = 3`) aggregation witness.
@@ -50,19 +50,19 @@ with `0 < κ`), and a concrete `S¹ × S¹ × S²` (`m = 3`) aggregation witness
 
 ## Source correspondence
 
-- `\eqref{B-6}`, `\eqref{B-14}` (`ll. 299–308`): `smsPotential`, `smsRhs`,
+- `Eq. (2.6)`, `Eq. (2.7)` (`ll. 299–308`): `smsPotential`, `smsRhs`,
   `sms_sphere_invariance`, `sms_existsUnique_globalForward`.
-- `\eqref{B-15}` (`ll. 314–324`): `smsModeMask`, `ltModeTerm`, `smsTensorRhs`,
+- `Eq. (2.8)` (`ll. 314–324`): `smsModeMask`, `ltModeTerm`, `smsTensorRhs`,
   `smsTensor_existsUnique_globalForward`.
 - Repaired Proposition 2.3 (`ll. 326–350`): `prop2_3_separability`, `prop2_3_aggregation`.
 
 ## Formalization Notes
 
-`\eqref{B-15}` swaps `i_*^k` and `1 - i_*^k` for `m ≥ 3`, and Proposition 2.3 omits `0 < κ`
+`Eq. (2.8)` swaps `i_*^k` and `1 - i_*^k` for `m ≥ 3`, and Proposition 2.3 omits `0 < κ`
 (counterexamples formalized in `Errata.lean`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2103_17029
 
@@ -76,7 +76,7 @@ section SMS
 variable {m N : ℕ} {ι : Fin m → Type*}
 
 /-- Completely separable rank-1 tensor product `⨂ k, u k` in `EuclideanSpace ℝ (Π k, ι k)`. -/
-noncomputable def smsTensorProd (u : Π k : Fin m, EuclideanSpace ℝ (ι k)) :
+@[expose] noncomputable def smsTensorProd (u : Π k : Fin m, EuclideanSpace ℝ (ι k)) :
     EuclideanSpace ℝ (Π k : Fin m, ι k) :=
   WithLp.toLp 2 (fun α : Π k : Fin m, ι k ↦ ∏ k : Fin m, u k (α k))
 
@@ -88,7 +88,7 @@ theorem smsTensorProd_def (u : Π k : Fin m, EuclideanSpace ℝ (ι k)) :
     (α : Π k : Fin m, ι k) : smsTensorProd u α = ∏ k : Fin m, u k (α k) := rfl
 
 /-- Mode-`k` selector mask taking `true` on `l ≠ k` and `false` at `k`. -/
-def smsModeMask (k : Fin m) : Fin m → Bool := fun l ↦ l != k
+@[expose] def smsModeMask (k : Fin m) : Fin m → Bool := fun l ↦ l != k
 
 /-- Defining equality for `smsModeMask`. -/
 theorem smsModeMask_def (k : Fin m) : smsModeMask k = fun l ↦ l != k := rfl
@@ -110,7 +110,7 @@ variable [∀ k, Fintype (ι k)]
   exact Finset.prod_congr rfl fun k _ ↦ real_inner_self_eq_norm_sq (u k)
 
 /-- Multi-sphere coupling potential `1 - N⁻² ∑ i j, ∏ k, ⟪u i k, u j k⟫` for the SMS model. -/
-noncomputable def smsPotential (u : Fin N → Π k : Fin m, EuclideanSpace ℝ (ι k)) : ℝ :=
+@[expose] noncomputable def smsPotential (u : Fin N → Π k : Fin m, EuclideanSpace ℝ (ι k)) : ℝ :=
   1 - ((N : ℝ) ^ 2)⁻¹ * ∑ i : Fin N, ∑ j : Fin N, ∏ k : Fin m, ⟪u i k, u j k⟫_ℝ
 
 /-- Defining equality for `smsPotential`. -/
@@ -127,7 +127,7 @@ theorem smsPotential_nonneg_of_norm_le_one [NeZero N]
         (abs_real_inner_le_norm _ _).trans (by nlinarith [norm_nonneg (u i k), hu i k, hu j k])
 
 /-- Right-hand side of the zero-frequency swarm multi-sphere (SMS) model. -/
-noncomputable def smsRhs (κ : ℝ) (u : Fin N → Π k : Fin m, EuclideanSpace ℝ (ι k))
+@[expose] noncomputable def smsRhs (κ : ℝ) (u : Fin N → Π k : Fin m, EuclideanSpace ℝ (ι k))
     (i : Fin N) (k : Fin m) : EuclideanSpace ℝ (ι k) := (κ / (N : ℝ)) • ∑ j : Fin N,
   (∏ l ∈ Finset.univ.erase k, ⟪u i l, u j l⟫_ℝ) • (u j k - ⟪u i k, u j k⟫_ℝ • u i k)
 
@@ -220,7 +220,7 @@ theorem sms_existsUnique_globalForward (κ : ℝ)
       t ht i⟩
 
 /-- Single Lohe-tensor cubic interaction term indexed by a boolean mode mask `mask`. -/
-noncomputable def ltModeTerm (mask : Fin m → Bool)
+@[expose] noncomputable def ltModeTerm (mask : Fin m → Bool)
     (T : Fin N → EuclideanSpace ℝ (Π k : Fin m, ι k)) (p l : Fin N) :
     EuclideanSpace ℝ (Π k : Fin m, ι k) :=
   WithLp.toLp 2 fun α : Π k : Fin m, ι k ↦ ∑ β : Π k : Fin m, ι k,
@@ -247,7 +247,8 @@ theorem ltModeTerm_def (mask : Fin m → Bool)
           T p (fun r ↦ if mask r then α r else β r)) := rfl
 
 /-- Right-hand side of the multi-sphere Lohe tensor reduction using `smsModeMask k`. -/
-noncomputable def smsTensorRhs (κ : ℝ) (T : Fin N → EuclideanSpace ℝ (Π k : Fin m, ι k))
+@[expose] noncomputable def smsTensorRhs (κ : ℝ)
+    (T : Fin N → EuclideanSpace ℝ (Π k : Fin m, ι k))
     (p : Fin N) : EuclideanSpace ℝ (Π k : Fin m, ι k) :=
   (κ / (N : ℝ)) • ∑ k : Fin m, ∑ l : Fin N, ltModeTerm (smsModeMask k) T p l
 

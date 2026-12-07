@@ -90,7 +90,7 @@ From `FD_Net_Final.tex` (`arXiv:2104.09625`, Sections 2.3 & 3.2):
 See `README.md#formalization-notes` Item 2 regarding Eq. (6) sign and boundary evaluation.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2104_09625
 
@@ -102,7 +102,7 @@ open scoped BigOperators
 section FiniteDifferenceOperators
 
 /-- Forward Euler time-derivative approximation `(uNext - uCurr) / dt` (Eq. (7)). -/
-noncomputable def forwardTimeDiff {V : Type*} [AddCommGroup V] [Module ℝ V]
+@[expose] noncomputable def forwardTimeDiff {V : Type*} [AddCommGroup V] [Module ℝ V]
     (dt : ℝ) (uCurr uNext : V) : V :=
   dt⁻¹ • (uNext - uCurr)
 
@@ -122,7 +122,7 @@ lemma forwardTimeDiff_real (dt uCurr uNext : ℝ) :
   rw [forwardTimeDiff_def, smul_eq_mul, inv_mul_eq_div]
 
 /-- Backward spatial flux difference `(F(u x) - F(u (x - dx))) / dx` (Eq. (8)). -/
-noncomputable def backwardSpaceDiff {V : Type*} [AddCommGroup V] [Module ℝ V]
+@[expose] noncomputable def backwardSpaceDiff {V : Type*} [AddCommGroup V] [Module ℝ V]
     (dx : ℝ) (F : V → V) (u : ℝ → V) (x : ℝ) : V :=
   dx⁻¹ • (F (u x) - F (u (x - dx)))
 
@@ -315,7 +315,7 @@ $\int_a^b \lVert \mathrm{forwardTimeDiff}\,\Delta t\,u_{\mathrm{curr}}\,u_{\math
 \mathrm{backwardSpaceDiff}\,\Delta x\,F\,u_{\mathrm{next}} \rVert^2 \, dx +
 \lVert u_{\mathrm{curr}}(a) - u_B(a) \rVert^2 +
 \lVert u_{\mathrm{curr}}(b) - u_B(b) \rVert^2$. -/
-noncomputable def diffLossLiteral {m : ℕ}
+@[expose] noncomputable def diffLossLiteral {m : ℕ}
     (F : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin m))
     (a b dt dx : ℝ)
     (uCurr uNext uB : ℝ → EuclideanSpace ℝ (Fin m)) : ℝ :=
@@ -375,7 +375,7 @@ theorem erratum_diffLossLiteral_bdry_indep_of_next {m : ℕ}
 
 /-- Repaired pointwise differential-form PDE residual (with `+` matching Eq. (3)):
 `forwardTimeDiff dt (uCurr x) (uNext x) + backwardSpaceDiff dx F uNext x`. -/
-noncomputable def diffResidual {V : Type*} [AddCommGroup V] [Module ℝ V]
+@[expose] noncomputable def diffResidual {V : Type*} [AddCommGroup V] [Module ℝ V]
     (F : V → V) (dt dx : ℝ) (uCurr uNext : ℝ → V) (x : ℝ) : V :=
   forwardTimeDiff dt (uCurr x) (uNext x) + backwardSpaceDiff dx F uNext x
 
@@ -393,7 +393,7 @@ lemma diffResidual_apply {V : Type*} [AddCommGroup V] [Module ℝ V]
 
 /-- Repaired continuous differential-form loss on `[a, b]` (with `+` sign in the PDE residual and
 the boundary condition enforced on the network output `uNext`). -/
-noncomputable def diffLoss {m : ℕ}
+@[expose] noncomputable def diffLoss {m : ℕ}
     (F : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin m))
     (a b dt dx : ℝ)
     (uCurr uNext uB : ℝ → EuclideanSpace ℝ (Fin m)) : ℝ :=
@@ -461,7 +461,7 @@ theorem diffLoss_eq_zero_iff {m : ℕ}
 /-- Discrete collocation form of the repaired differential-form loss using
 `NeuralNetwork.pinnLoss` (weighted with equal unit weights, physics residual `diffResidual`,
 and `dirichletBoundaryLoss` on boundary points `pts_b`). -/
-noncomputable def diffLossDiscrete {m : ℕ} {ι_p ι_b : Type*} [Fintype ι_p] [Fintype ι_b]
+@[expose] noncomputable def diffLossDiscrete {m : ℕ} {ι_p ι_b : Type*} [Fintype ι_p] [Fintype ι_b]
     (F : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin m))
     (dt dx : ℝ) (uCurr : ℝ → EuclideanSpace ℝ (Fin m))
     (uB : ℝ → EuclideanSpace ℝ (Fin m)) (pts_p : ι_p → ℝ) (pts_b : ι_b → ℝ)
@@ -591,6 +591,7 @@ section RecurrentRollout
 
 /-- Recurrent time-stepping rollout of Algorithm 1: starting from initial tensor `u₀`, advances
 at step `k` via the trained operator `step k`. -/
+@[expose]
 def fdNetRollout {State : Type*} (step : ℕ → State → State) (u₀ : State) : ℕ → State
   | 0 => u₀
   | k + 1 => step k (fdNetRollout step u₀ k)
@@ -667,7 +668,7 @@ section IntegralConservation
 /-- Exact space-time control-volume conservation residual (Eq. (16)):
 $\int_{x_1}^{x_2} u(x, t_2)\,dx - \int_{x_1}^{x_2} u(x, t_1)\,dx -
 \int_{t_1}^{t_2} F(u(x_1, t))\,dt + \int_{t_1}^{t_2} F(u(x_2, t))\,dt$. -/
-noncomputable def integralConservationResidual {m : ℕ}
+@[expose] noncomputable def integralConservationResidual {m : ℕ}
     (F : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin m))
     (u : ℝ → ℝ → EuclideanSpace ℝ (Fin m))
     (x₁ x₂ t₁ t₂ : ℝ) : EuclideanSpace ℝ (Fin m) :=
@@ -824,7 +825,7 @@ section IntegralCellLoss
 (Eq. (17)):
 $\frac{\Delta x}{2}(u_{01} + u_{11}) - \frac{\Delta x}{2}(u_{00} + u_{10}) -
 \frac{\Delta t}{2}(F(u_{00}) + F(u_{01})) + \frac{\Delta t}{2}(F(u_{10}) + F(u_{11}))$. -/
-noncomputable def integralCellResidual {m : ℕ}
+@[expose] noncomputable def integralCellResidual {m : ℕ}
     (F : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin m))
     (dx dt : ℝ) (u₀₀ u₁₀ u₀₁ u₁₁ : EuclideanSpace ℝ (Fin m)) :
     EuclideanSpace ℝ (Fin m) :=
@@ -915,7 +916,7 @@ theorem sum_integralCellResidual_eq_compositeTrapezoidal {m : ℕ}
 /-- Total integral-form loss on a uniform `n`-cell grid `x_k = a + k * dx` (Eq. (18)):
 `∑ k < n, ‖l_k‖^2 + ∑ j, ‖uNext (pts_b j) - uB (pts_b j)‖^2`, evaluating both cell residuals
 and boundary penalties on the same predicted spatial profile `uNext`. -/
-noncomputable def integralTotalLoss {m : ℕ} {ι_b : Type*} [Fintype ι_b]
+@[expose] noncomputable def integralTotalLoss {m : ℕ} {ι_b : Type*} [Fintype ι_b]
     (F : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin m))
     (a : ℝ) (n : ℕ) (dx dt : ℝ)
     (uCurr uNext uB : ℝ → EuclideanSpace ℝ (Fin m)) (pts_b : ι_b → ℝ) : ℝ :=

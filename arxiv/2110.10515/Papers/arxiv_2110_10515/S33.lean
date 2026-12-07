@@ -22,7 +22,7 @@ import Mathlib.Tactic.Linarith
 # Planar Turán Number of $S_{3,3}$ (`arXiv:2110.10515`, Section 6)
 
 Formalizes the upper bound and Theorem 1(v) of Section 6 (`\section{Planar Tur\'an number of
-$S_{3,3}$}`) for Ghosh–Győri–Paulos–Xiao (`arXiv:2110.10515v1`) under standard Lean axioms on
+$S_{3,3}$}`) for Ghosh–Győri–Paulos–Xiao (`arXiv:2110.10515v3`) under standard Lean axioms on
 canonical `SimpleGraph`, `SimpleGraph.doubleStar`, `SimpleGraph.IsTopologicallyPlanar`, and
 `SimpleGraph.planarExtremalNumber` carriers.
 

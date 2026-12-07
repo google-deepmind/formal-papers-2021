@@ -22,7 +22,7 @@ import Mathlib.Tactic.FinCases
 
 Markov models with output (MMOs), Kleisli iteration formulas, and normalization/convergence proofs
 for the multivariate negative multinomial, negative hypergeometric, and negative Pólya
-distributions of Bart Jacobs, *Urns & Tubes* (`arXiv:2110.02155v1`), covering Section 7.2.
+distributions of Bart Jacobs, *Urns & Tubes* (`arXiv:2110.02155v2`), covering Section 7.2.
 
 ## Main declarations
 

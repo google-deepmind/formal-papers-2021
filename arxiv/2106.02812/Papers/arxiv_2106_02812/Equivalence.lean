@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ritajit Majumdar, Dhiraj Madan, Debasmita
    Bhoumik, Dhinakaran Vinayagamurthy, Shesha S. Raghunathan, Susmita Sur-Kolay, "Optimizing Ansatz
-   Design in QAOA for Max-cut", arXiv:2106.02812v1, https://arxiv.org/abs/2106.02812v1. Original
+   Design in QAOA for Max-cut", arXiv:2106.02812v4, https://arxiv.org/abs/2106.02812v4. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -353,8 +353,8 @@ theorem EdgeStep.targ_mem_sym2 (s : EdgeStep n) : s.targ ∈ s.sym2 :=
 
 /-- Membership in `s.sym2` characterizes the two endpoints of `s`. -/
 theorem EdgeStep.mem_sym2_iff (s : EdgeStep n) (v : Fin n) :
-    v ∈ s.sym2 ↔ v = s.ctrl ∨ v = s.targ :=
-  Sym2.mem_iff
+    v ∈ s.sym2 ↔ v = s.ctrl ∨ v = s.targ := by
+  rw [s.sym2_eq, Sym2.mem_iff]
 
 /-- Vertices touched by an `EdgeStep`. -/
 def EdgeStep.vertices (s : EdgeStep n) : Finset (Fin n) :=
@@ -406,8 +406,7 @@ theorem scheduleCircuit_nil (D : Gate 1) : scheduleCircuit D ([] : List (EdgeSte
 
 @[simp]
 theorem scheduleCircuit_cons (D : Gate 1) (s : EdgeStep n) (sched : List (EdgeStep n)) :
-    scheduleCircuit D (s :: sched) = s.circuit D ++ scheduleCircuit D sched := by
-  rfl
+    scheduleCircuit D (s :: sched) = s.circuit D ++ scheduleCircuit D sched := by rfl
 
 @[simp]
 theorem scheduleCircuit_append (D : Gate 1) (s₁ s₂ : List (EdgeStep n)) :

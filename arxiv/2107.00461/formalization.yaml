@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2107.00461"
     source_category: "arxiv"
     arxiv: "2107.00461"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     doi: "10.1070/im9039"
 
 related_formalizations:

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph Klobusicky, "Markov models of
-   coarsening in two-dimensional foams with edge rupture", arXiv:2101.00966 (v1),
+   coarsening in two-dimensional foams with edge rupture", arXiv:2101.00966 (v2),
    https://arxiv.org/abs/2101.00966, DOI: https://doi.org/10.1007/s00332-021-09696-3. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -26,10 +26,10 @@ import Mathlib.Analysis.Convex.Segment
 import TauCeti.Analysis.Complex.PlaneSeparation.Inside
 
 /-!
-# Simple Foams in the Unit Square (`arXiv:2101.00966v1`, Section 2.1)
+# Simple Foams in the Unit Square (`arXiv:2101.00966v2`, Section 2.1)
 
 Formalizes Definition 1 (simple foams $\mathfrak{M}(S)$ in the unit square $S = [0,1]^2$) and the
-geometric-to-combinatorial bridge underlying Section 2.1 of `arXiv:2101.00966v1`:
+geometric-to-combinatorial bridge underlying Section 2.1 of `arXiv:2101.00966v2`:
 
 1. **Unit-square geometry**: `unitSquareBoundary`, its coordinate characterization, Jordan-curve
    property, and identification
@@ -1060,7 +1060,7 @@ theorem injective_polyEdgePath {V : Type*} {G : SimpleGraph V} {ν : V → ℂ}
   simpa only [polyEdgePath, Path.cast_coe] using (hsimple h).injective_toPath
 
 /-- Geometric realization of a combinatorial map `(G, M, outer)` as a simple foam inside the
-unit square `S = [0, 1]^2` (`arXiv:2101.00966v1`, Definition 1). -/
+unit square `S = [0, 1]^2` (`arXiv:2101.00966v2`, Definition 1). -/
 structure IsSimpleFoamEmbedding {V : Type*} (G : SimpleGraph V) (M : PlanarMap G)
     (outer : List V) (ν : V → ℂ)
     (poly : ∀ ⦃u v : V⦄, G.Adj u v → PolygonalPath) : Prop where
@@ -1082,7 +1082,7 @@ structure IsSimpleFoamEmbedding {V : Type*} (G : SimpleGraph V) (M : PlanarMap G
   outer_clockwise : cycleShoelace outerDrawing.cycle poly < 0
 
 /-- The space $\mathfrak{M}(S)$ of **simple foams** in the unit square $S = [0, 1]^2$
-(`arXiv:2101.00966v1`, Definition 1). -/
+(`arXiv:2101.00966v2`, Definition 1). -/
 structure SimpleFoam where
   /-- Finite vertex label set. -/
   verts : Finset ℕ

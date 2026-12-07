@@ -6,7 +6,7 @@ Authors: The Formal Papers contributors
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Raymond Centner, "Optimal Polynomial
-   Approximants in $L^p$", arXiv:2112.14002v1, https://arxiv.org/abs/2112.14002. Original paper
+   Approximants in $L^p$", arXiv:2112.14002v3, https://arxiv.org/abs/2112.14002. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ import TauCeti.Analysis.Fourier.Uniqueness
 # Optimal Polynomial Approximants in $L^p$: Computation of Coefficients
 
 This module formalizes Examples 6.1, Proposition 6.2, and Theorem 6.3 from Section 6 of Raymond
-Centner's paper *Optimal Polynomial Approximants in $L^p$* (`arXiv:2112.14002v1`) under
+Centner's paper *Optimal Polynomial Approximants in $L^p$* (`arXiv:2112.14002v3`) under
 standard Lean axioms (Example 6.4 is formalized in `Papers.«arxiv-2112.14002».ExampleComputations`
 and `Papers.«arxiv-2112.14002».ExampleComputationsEven`):
 

@@ -14,7 +14,7 @@ public import PaperLib.Order.BooleanAlgebra.StoneDuality
 # Stone's Representation Theorems for Boolean Algebras and Stone Spaces
 
 This module formalizes Section 4 of Hussain Rashed's paper *"The Stone's Representation Theorems
-and compactifications of a discrete space"* (`arXiv:2112.07821v1`) on top of
+and compactifications of a discrete space"* (`arXiv:2112.07821v2`) on top of
 `PaperLib.Order.BooleanAlgebra.StoneDuality`: every Boolean algebra `B` is order-isomorphic to
 the clopen Boolean algebra `TopologicalSpace.Clopens (StoneSpectrum B)` of its ultrafilter Stone
 space, and every compact Hausdorff totally disconnected space `X` is homeomorphic to the
@@ -43,7 +43,7 @@ ultrafilter space `StoneSpectrum (TopologicalSpace.Clopens X)` via point evaluat
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2112.07821v1`, Section 4, lines 500–534):
+- `main.tex` (`arXiv:2112.07821v2`, Section 4, lines 500–534):
   - `StoneRepThOfBooleanAlg` (lines 502–507):
     `Papers.arxiv_2112_07821.stoneRepresentationBooleanAlgebra`.
   - `UltrafiltersOfTheClopenBoolean` (lines 509–517):

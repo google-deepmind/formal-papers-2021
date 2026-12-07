@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xuefeng Liu, Mitsuhiro T. Nakao, Shin'ichi
    Oishi, "Computer-assisted proof for the stationary solution existence of the Navier-Stokes
-   equation over 3D domains", arXiv:2101.03727, https://arxiv.org/abs/2101.03727, DOI:
+   equation over 3D domains", arXiv:2101.03727v2, https://arxiv.org/abs/2101.03727v2, DOI:
    https://doi.org/10.1016/j.cnsns.2021.106223. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -21,10 +21,10 @@ $\mathbf{X} = (L^2(\Omega))^3$, $(H_0^1(\Omega))^3$, and
 $\mathbf{V}(\Omega) = \{\mathbf{v} \in (H_0^1(\Omega))^3 \mid \mathrm{div}\,\mathbf{v} = 0\}$,
 the Riesz dual embedding $\mathbf{X} \to \mathbf{V}^\ast$, and the linear Stokes operators
 $\mathcal{A} : \mathbf{V} \to \mathbf{V}^\ast$ and
-$\Delta_s^{-1} : (L^2(\Omega))^3 \to \mathbf{V}$ from Section 2 (`\label{sec:ns-eq}`, lines
-104–153) and Section 3.1 (`\label{eq:stokes}`, lines 375–380) of Xuefeng Liu,
+$\Delta_s^{-1} : (L^2(\Omega))^3 \to \mathbf{V}$ from Section 2 (lines
+104–153) and Section 3.1 (lines 375–380) of Xuefeng Liu,
 Mitsuhiro T. Nakao, and Shin'ichi Oishi, *Computer-assisted proof for the stationary solution
-existence of the Navier--Stokes equation over 3D domains* (`arXiv:2101.03727`).
+existence of the Navier--Stokes equation over 3D domains* (`arXiv:2101.03727v2`).
 
 ## Main declarations
 
@@ -58,11 +58,11 @@ existence of the Navier--Stokes equation over 3D domains* (`arXiv:2101.03727`).
 
 ## Source correspondence
 
-* `manuscript.tex` (`arXiv:2101.03727`):
-  * Section 2 (`\label{sec:ns-eq}`, lines 104–153): `L2Vec3`, `L2Mat3`,
+* `manuscript.tex` (`arXiv:2101.03727v2`):
+  * Section 2 (lines 104–153): `L2Vec3`, `L2Mat3`,
     `DirichletH10Vec`, `SolenoidalSpace`, `solenoidalToL2CLM`, `solenoidalGradLI`,
     `l2ToSolenoidalDualCLM`, `stokesLinearOp`, `stokesLinearEquiv`.
-  * Section 3.1 (`\label{eq:stokes}`, lines 375–380, 480–485): `stokesInvOp`,
+  * Section 3.1 (lines 375–380, 480–485): `stokesInvOp`,
     `inner_stokesInvOp_eq`, `forall_inner_eq_iff_eq_stokesInvOp`,
     `stokesLinearEquiv_symm_l2ToSolenoidalDualCLM`.
 

@@ -7,7 +7,7 @@ module
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without
    warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See
-   Papers/arxiv-2102.07609/README.md.
+   README.md.
 -/
 
 public import Papers.arxiv_2102_07609.Section3Main
@@ -20,12 +20,12 @@ import Mathlib.Analysis.Real.Pi.Bounds
 # Constant Specializations and Two-Dimensional Finiteness Principle (`arXiv:2102.07609v2`,
   Section 3.2)
 
-Concrete constant specializations of `Papers.«arxiv-2102.07609».Section3Main` (`(4/3, 4, 100)`
+Concrete constant specializations of `Papers.arxiv_2102_07609.Section3Main` (`(4/3, 4, 100)`
 for arbitrary two-dimensional Banach spaces via Chalmers–Lewicki, `(4/π, 12/π, 38)` for
 two-dimensional Hilbert spaces via Grünbaum–Rieffel, and `(1, 3, 25)` via Kirszbraun), the
-stabilization property (`\label{ST-PR}`), resolution of the two-dimensional core and stabilization
-conjectures (`\label{BR-IT}`, `\label{ST-IT}`), and recovery of the two-dimensional Finiteness
-Principle (`\label{FST-C}`) from Pavel Shvartsman, *On the Core of a Low Dimensional Set-Valued
+stabilization property (Eq. (1.14)), resolution of the two-dimensional core and stabilization
+conjectures (Conjecture 1.8, Conjecture 1.12), and recovery of the two-dimensional Finiteness
+Principle (Eq. (1.12)) from Pavel Shvartsman, *On the Core of a Low Dimensional Set-Valued
 Mapping*, `arXiv:2102.07609v2`
 (`THE_CORE_VERSION_2_ARXIV_JAN_2022_.tex`, lines `1395–1460`,
 `1550–1560`, `1626–1628`, and `3840–3899`).
@@ -34,41 +34,41 @@ Mapping*, `arXiv:2102.07609v2`
 
 - **Two-dimensional Banach `(4/3, 4, 100)` specialization, `𝓚(X)` form, conjectures, and
   Finiteness Principle**:
-  `Papers.«arxiv-2102.07609».mem_compactConvexDimLe_two_of_mem_compactConvexFinDim`,
-  `Papers.«arxiv-2102.07609».isGammaCore_iteratedBalancedRefinement_two_banach_compactConvexFinDim`,
-  `Papers.«arxiv-2102.07609».isGammaCore_iteratedBalancedRefinement_two_four_thirds_four_hundred`,
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_two_four_thirds_four_hundred_eq`,
-  `Papers.«arxiv-2102.07609».balancedRefinementCoreConjectureFor_two_of_finrank_eq_two`,
-  `Papers.«arxiv-2102.07609».balancedRefinementStabilizationConjectureFor_two_of_finrank_eq_two`,
-  `Papers.«arxiv-2102.07609».hasFinitenessPrinciple_two_of_finrank_eq_two`.
+  `Papers.arxiv_2102_07609.mem_compactConvexDimLe_two_of_mem_compactConvexFinDim`,
+  `Papers.arxiv_2102_07609.isGammaCore_iteratedBalancedRefinement_two_banach_compactConvexFinDim`,
+  `Papers.arxiv_2102_07609.isGammaCore_iteratedBalancedRefinement_two_four_thirds_four_hundred`,
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_two_four_thirds_four_hundred_eq`,
+  `Papers.arxiv_2102_07609.balancedRefinementCoreConjectureFor_two_of_finrank_eq_two`,
+  `Papers.arxiv_2102_07609.balancedRefinementStabilizationConjectureFor_two_of_finrank_eq_two`,
+  `Papers.arxiv_2102_07609.hasFinitenessPrinciple_two_of_finrank_eq_two`.
 - **Two-dimensional Hilbert `(4/π, 12/π, 38)` and Kirszbraun `(1, 3, 25)` specializations**:
-  `Papers.«arxiv-2102.07609».isGammaCore_iteratedBalancedRefinement_two_hilbert_four_div_pi`,
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_two_hilbert_four_div_pi_eq`,
-  `Papers.«arxiv-2102.07609».hasFinitenessPrinciple_two_innerProductSpace_of_finrank_eq_two`,
-  `Papers.«arxiv-2102.07609»
+  `Papers.arxiv_2102_07609.isGammaCore_iteratedBalancedRefinement_two_hilbert_four_div_pi`,
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_two_hilbert_four_div_pi_eq`,
+  `Papers.arxiv_2102_07609.hasFinitenessPrinciple_two_innerProductSpace_of_finrank_eq_two`,
+  `Papers.arxiv_2102_07609
     .isGammaCore_iteratedBalancedRefinement_two_euclidean_one_three_twentyFive`,
-  `Papers.«arxiv-2102.07609»
+  `Papers.arxiv_2102_07609
     .iteratedBalancedRefinement_two_euclidean_one_three_twentyFive_eq`,
-  `Papers.«arxiv-2102.07609».hasFinitenessPrinciple_two_euclidean_subtype`.
+  `Papers.arxiv_2102_07609.hasFinitenessPrinciple_two_euclidean_subtype`.
 
 ## Source correspondence
 
-- `\label{MAIN-RT}`, `\label{ST-PR}`, `\label{BR-IT}`, `\label{ST-IT}`, `\label{FST-C}`:
-  `Papers.«arxiv-2102.07609».mem_compactConvexDimLe_two_of_mem_compactConvexFinDim`,
-  `Papers.«arxiv-2102.07609».isGammaCore_iteratedBalancedRefinement_two_banach_compactConvexFinDim`,
-  `Papers.«arxiv-2102.07609».isGammaCore_iteratedBalancedRefinement_two_four_thirds_four_hundred`,
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_two_four_thirds_four_hundred_eq`,
-  `Papers.«arxiv-2102.07609».balancedRefinementCoreConjectureFor_two_of_finrank_eq_two`,
-  `Papers.«arxiv-2102.07609».balancedRefinementStabilizationConjectureFor_two_of_finrank_eq_two`,
-  `Papers.«arxiv-2102.07609».hasFinitenessPrinciple_two_of_finrank_eq_two`,
-  `Papers.«arxiv-2102.07609».isGammaCore_iteratedBalancedRefinement_two_hilbert_four_div_pi`,
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_two_hilbert_four_div_pi_eq`,
-  `Papers.«arxiv-2102.07609».hasFinitenessPrinciple_two_innerProductSpace_of_finrank_eq_two`,
-  `Papers.«arxiv-2102.07609»
+- Theorem 1.9, Eq. (1.14), Conjecture 1.8, Conjecture 1.12, Eq. (1.12):
+  `Papers.arxiv_2102_07609.mem_compactConvexDimLe_two_of_mem_compactConvexFinDim`,
+  `Papers.arxiv_2102_07609.isGammaCore_iteratedBalancedRefinement_two_banach_compactConvexFinDim`,
+  `Papers.arxiv_2102_07609.isGammaCore_iteratedBalancedRefinement_two_four_thirds_four_hundred`,
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_two_four_thirds_four_hundred_eq`,
+  `Papers.arxiv_2102_07609.balancedRefinementCoreConjectureFor_two_of_finrank_eq_two`,
+  `Papers.arxiv_2102_07609.balancedRefinementStabilizationConjectureFor_two_of_finrank_eq_two`,
+  `Papers.arxiv_2102_07609.hasFinitenessPrinciple_two_of_finrank_eq_two`,
+  `Papers.arxiv_2102_07609.isGammaCore_iteratedBalancedRefinement_two_hilbert_four_div_pi`,
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_two_hilbert_four_div_pi_eq`,
+  `Papers.arxiv_2102_07609.hasFinitenessPrinciple_two_innerProductSpace_of_finrank_eq_two`,
+  `Papers.arxiv_2102_07609
     .isGammaCore_iteratedBalancedRefinement_two_euclidean_one_three_twentyFive`,
-  `Papers.«arxiv-2102.07609»
+  `Papers.arxiv_2102_07609
     .iteratedBalancedRefinement_two_euclidean_one_three_twentyFive_eq`,
-  `Papers.«arxiv-2102.07609».hasFinitenessPrinciple_two_euclidean_subtype`.
+  `Papers.arxiv_2102_07609.hasFinitenessPrinciple_two_euclidean_subtype`.
 -/
 
 namespace Papers.arxiv_2102_07609
@@ -90,8 +90,8 @@ theorem mem_compactConvexDimLe_two_of_mem_compactConvexFinDim [FiniteDimensional
   obtain ⟨_, hKm⟩ := mem_compactConvexFinDim_iff.mp hK
   exact mem_compactConvexDimLe_of_finrank_le hdim hKm.1 hKm.2.1 hKm.2.2.1
 
-/-- **Main two-dimensional Banach core theorem for `F : M → 𝓚(X)`** (`\label{MAIN-RT}`,
-`\label{GM-FN}`, standard Lean axioms): identical to
+/-- **Main two-dimensional Banach core theorem for `F : M → 𝓚(X)`** (Theorem 1.9,
+Eq. (1.5), standard Lean axioms): identical to
 `isGammaCore_iteratedBalancedRefinement_two_banach` with the target-family hypothesis stated as
 `∀ z, F z ∈ compactConvexFinDim X`. -/
 theorem isGammaCore_iteratedBalancedRefinement_two_banach_compactConvexFinDim
@@ -106,7 +106,7 @@ theorem isGammaCore_iteratedBalancedRefinement_two_banach_compactConvexFinDim
     (fun z ↦ mem_compactConvexDimLe_two_of_mem_compactConvexFinDim hdim (hF z))
     hFS hlam₁ hext hlam₂ hγ
 
-/-- **Arbitrary two-dimensional Banach `(4/3, 4, 100)` core theorem** (`\label{MAIN-RT}`,
+/-- **Arbitrary two-dimensional Banach `(4/3, 4, 100)` core theorem** (Theorem 1.9,
 standard Lean axioms): combining `lipschitzExtConst_le_projectionConstant` with the
 Chalmers–Lewicki bound `NormedSpace.chalmers_lewicki_projectionConstant_le_four_thirds`, every `F`
 in a real normed space of dimension at most `2` satisfies
@@ -123,7 +123,7 @@ theorem isGammaCore_iteratedBalancedRefinement_two_four_thirds_four_hundred [Fin
     (by norm_num) (by norm_num)
 
 /-- **Arbitrary two-dimensional Banach stabilization property at `{4/3, 4, 100}`**
-(`\label{MAIN-RT}`, `\label{ST-PR}`, standard Lean axioms):
+(Theorem 1.9, Eq. (1.14), standard Lean axioms):
 `iteratedBalancedRefinement [4 / 3, 4, 100] F = iteratedBalancedRefinement [4 / 3, 4] F`. -/
 theorem iteratedBalancedRefinement_two_four_thirds_four_hundred_eq [FiniteDimensional ℝ X]
     (hdim : Module.finrank ℝ X ≤ 2) {F : M → Set X} (hF : ∀ z, F z ∈ compactConvexDimLe 2 X)
@@ -135,8 +135,8 @@ theorem iteratedBalancedRefinement_two_four_thirds_four_hundred_eq [FiniteDimens
   funext x
   exact hstab.2 x
 
-/-- **Resolution of `BalancedRefinementCoreConjectureFor M X 2`** (`\label{MAIN-RT}`,
-`\label{BR-IT}`, standard Lean axioms) for every extended pseudometric space `M` and every
+/-- **Resolution of `BalancedRefinementCoreConjectureFor M X 2`** (Theorem 1.9,
+Conjecture 1.8, standard Lean axioms) for every extended pseudometric space `M` and every
 two-dimensional real normed vector space `X` (`Module.finrank ℝ X = 2`). -/
 theorem balancedRefinementCoreConjectureFor_two_of_finrank_eq_two
     (hdim : Module.finrank ℝ X = 2) : BalancedRefinementCoreConjectureFor M X 2 := by
@@ -151,14 +151,14 @@ theorem balancedRefinementCoreConjectureFor_two_of_finrank_eq_two
   · rw [finitenessNumber_two_of_finrank_eq_two hdim] at hFS
     exact isGammaCore_iteratedBalancedRefinement_two_four_thirds_four_hundred hdim.le hF hFS
 
-/-- **Resolution of `BalancedRefinementStabilizationConjectureFor M X 2`** (`\label{MAIN-RT}`,
-`\label{ST-IT}`, standard Lean axioms) for every extended pseudometric space `M` and every
+/-- **Resolution of `BalancedRefinementStabilizationConjectureFor M X 2`** (Theorem 1.9,
+Conjecture 1.12, standard Lean axioms) for every extended pseudometric space `M` and every
 two-dimensional real normed vector space `X` (`Module.finrank ℝ X = 2`). -/
 theorem balancedRefinementStabilizationConjectureFor_two_of_finrank_eq_two
     (hdim : Module.finrank ℝ X = 2) : BalancedRefinementStabilizationConjectureFor M X 2 :=
   (balancedRefinementCoreConjectureFor_two_of_finrank_eq_two hdim).stabilization
 
-/-- **Recovery of the two-dimensional Banach Finiteness Principle** (`\label{FST-C}`, standard Lean
+/-- **Recovery of the two-dimensional Banach Finiteness Principle** (Eq. (1.12), standard Lean
 axioms): combining the `(4/3, 4, 100)` core theorem with the `4`-Lipschitz 2D Steiner selector
 (`exists_lipschitzSelection_of_isGammaCore_finrank_le_two`) gives
 `HasFinitenessPrinciple M X 2 400`. -/
@@ -175,8 +175,8 @@ end BanachSpecializations
 
 section HilbertAndKirszbraunSpecializations
 
-/-- **Two-dimensional Euclidean `(4/π, 12/π, 38)` core theorem** (`\label{MAIN-RT}`,
-`\label{X-HSP}`, standard Lean axioms via Grünbaum–Rieffel). -/
+/-- **Two-dimensional Euclidean `(4/π, 12/π, 38)` core theorem** (Theorem 1.9,
+Eq. (1.9), standard Lean axioms via Grünbaum–Rieffel). -/
 theorem isGammaCore_iteratedBalancedRefinement_two_hilbert_four_div_pi {M X : Type*}
     [PseudoEMetricSpace M] [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
     (hdim : Module.finrank ℝ X ≤ 2) {F : M → Set X} (hF : ∀ z, F z ∈ compactConvexDimLe 2 X)
@@ -211,8 +211,8 @@ theorem isGammaCore_iteratedBalancedRefinement_two_hilbert_four_div_pi {M X : Ty
   have hpi_gt : (3.14 : ℝ) < Real.pi := Real.pi_gt_d2
   norm_num; nlinarith
 
-/-- **Two-dimensional Euclidean stabilization property at `{4/π, 12/π, 38}`** (`\label{MAIN-RT}`,
-`\label{ST-PR}`, `\label{X-HSP}`, standard Lean axioms):
+/-- **Two-dimensional Euclidean stabilization property at `{4/π, 12/π, 38}`** (Theorem 1.9,
+Eq. (1.14), Eq. (1.9), standard Lean axioms):
 `iteratedBalancedRefinement [4/π, 12/π, 38] F = iteratedBalancedRefinement [4/π, 12/π] F`. -/
 theorem iteratedBalancedRefinement_two_hilbert_four_div_pi_eq {M X : Type*}
     [PseudoEMetricSpace M] [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
@@ -228,7 +228,7 @@ theorem iteratedBalancedRefinement_two_hilbert_four_div_pi_eq {M X : Type*}
   exact hstab.2 x
 
 /-- **Two-dimensional Euclidean Finiteness Principle (under standard Lean axioms)**
-(`\label{FST-C}`): combining the `(4/π, 12/π, 38)` Euclidean core theorem with the `2`-Lipschitz
+(Eq. (1.12)): combining the `(4/π, 12/π, 38)` Euclidean core theorem with the `2`-Lipschitz
 Euclidean Steiner point selector gives `HasFinitenessPrinciple M X 2 76`. -/
 theorem hasFinitenessPrinciple_two_innerProductSpace_of_finrank_eq_two {M X : Type*}
     [PseudoEMetricSpace M] [NormedAddCommGroup X] [InnerProductSpace ℝ X]
@@ -240,7 +240,7 @@ theorem hasFinitenessPrinciple_two_innerProductSpace_of_finrank_eq_two {M X : Ty
   simpa only [show (2 : ℝ≥0) * 38 = 76 by norm_num] using
     exists_lipschitzSelection_of_isGammaCore_innerProductSpace_finrank_le_two hdim.le hcore
 
-/-- **Kirszbraun `(1, 3, 25)` core theorem (under standard Lean axioms)** (`\label{MAIN-RT}`, line
+/-- **Kirszbraun `(1, 3, 25)` core theorem (under standard Lean axioms)** (Theorem 1.9, line
 `1457`): for any subset `A` of a real inner product space `E` and any real inner product space `X`
 of dimension at most `2`, every `F : A → compactConvexDimLe 2 X` satisfying the `(4, 1)`-finite
 selection condition has `iteratedBalancedRefinement [1, 3] F` as a `25`-core (using the sharp
@@ -266,7 +266,7 @@ theorem isGammaCore_iteratedBalancedRefinement_two_euclidean_one_three_twentyFiv
   rw [← ENNReal.ofReal_coe_nnreal]
   exact ENNReal.ofReal_le_ofReal (by norm_num)
 
-/-- **Kirszbraun stabilization property at `{1, 3, 25}`** (`\label{MAIN-RT}`, `\label{ST-PR}`,
+/-- **Kirszbraun stabilization property at `{1, 3, 25}`** (Theorem 1.9, Eq. (1.14),
 standard Lean axioms):
 `iteratedBalancedRefinement [1, 3, 25] F = iteratedBalancedRefinement [1, 3] F`. -/
 theorem iteratedBalancedRefinement_two_euclidean_one_three_twentyFive_eq {E X : Type*}
@@ -283,7 +283,7 @@ theorem iteratedBalancedRefinement_two_euclidean_one_three_twentyFive_eq {E X : 
   exact hstab.2 x
 
 /-- **Kirszbraun two-dimensional Euclidean Finiteness Principle (under standard Lean axioms)**
-(`\label{FST-C}`): combining the Kirszbraun `(1, 3, 25)` core theorem with the `2`-Lipschitz
+(Eq. (1.12)): combining the Kirszbraun `(1, 3, 25)` core theorem with the `2`-Lipschitz
 Euclidean Steiner point selector gives `HasFinitenessPrinciple A X 2 50` for any subset `A` of a
 real inner product space `E` and any two-dimensional real inner product space `X`. -/
 theorem hasFinitenessPrinciple_two_euclidean_subtype {E X : Type*}

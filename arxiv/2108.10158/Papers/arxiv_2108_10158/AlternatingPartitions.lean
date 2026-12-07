@@ -31,26 +31,26 @@ from Section 3 of Pavle Saksida's *Nonlinear Fourier transform and probability d
 ## Main declarations
 
 * `Papers.arxiv_2108_10158.AQ`: count `AQ_N(l, d)` of strictly decreasing `d`-tuples in
-  `{0, ..., N - 1}` with alternating sum `l` (`\eqref{AQdef}`).
+  `{0, ..., N - 1}` with alternating sum `l` (`Eq. (3)`).
 * `Papers.arxiv_2108_10158.discreteF_const_eq_sum_AQ`, `AQ_eq_inv_dft_discreteF_const`:
-  Proposition `FN and AQ` (`\eqref{FN-AQ}` and `\eqref{AQ-FN}`) expressing `\mathcal{F}_N[u_c]`
+  Proposition 3 (`Eq. (14)` and `Eq. (15)`) expressing `\mathcal{F}_N[u_c]`
   in terms of `AQ_N(l, d)` and recovering `AQ_N(l, d)` via `d`-th derivative and inverse DFT.
 * `Papers.arxiv_2108_10158.AQHat`: auxiliary count `\widehat{AQ}_N(l, d)` of strictly
-  decreasing `d`-tuples in `{1, ..., N}` with alternating sum `l` (`\eqref{altp-formula}` setup).
+  decreasing `d`-tuples in `{1, ..., N}` with alternating sum `l` (`Eq. (17)` setup).
 * `Papers.arxiv_2108_10158.AQHat_succ`: Pascal-type recurrence
   `\widehat{AQ}_N(l, d) = \widehat{AQ}_{N-1}(l, d) + \widehat{AQ}_{N-1}(N - l, d - 1)`.
 * `Papers.arxiv_2108_10158.AQHat_eq_choose`: explicit binomial product formula
-  `\eqref{altp-formula}` for `\widehat{AQ}_N(l, d)`.
+  `Eq. (17)` for `\widehat{AQ}_N(l, d)`.
 * `Papers.arxiv_2108_10158.AQ_eq_AQHat_even`, `AQ_eq_AQHat_odd`: parity shift relations
   connecting `AQ_N(l, d)` and `\widehat{AQ}_N(l, d)`.
-* `Papers.arxiv_2108_10158.AQ_eq_choose`: Proposition `AQ-formula` (`\eqref{AQexplicit}`).
+* `Papers.arxiv_2108_10158.AQ_eq_choose`: Proposition 4 (`Eq. (16)`).
 * `Papers.arxiv_2108_10158.generatingPoly_eq_even_add_odd`: Corollary 1 splitting the generating
   polynomial of `\mathcal{F}_N[u_c](n)` into even and odd powers of `u / N`.
 
 ## Source correspondence
 
-* Section 3 (``, ``, ``, ``,
-  ``, Corollary 1).
+* Section 3 (`Eq. (14)`, `Eq. (15)`, Proposition 3, `Eq. (16)`, Proposition 4, `Eq. (17)`,
+  Corollary 1).
 -/
 
 public section
@@ -162,13 +162,13 @@ theorem altSum_map_add_one_of_odd {xs : List ℕ} (h : Odd xs.length) :
 /-! ### Alternating partition counts `AQ` and `AQHat` -/
 
 /-- Number `AQ_N(l, d)` of strictly decreasing `d`-tuples in `{0, ..., N - 1}` with alternating
-sum `l` (`\eqref{AQdef}`). -/
+sum `l` (`Eq. (3)`). -/
 @[expose] def AQ (N l d : ℕ) : ℕ :=
   (((Finset.univ : Finset (Fin N)).powersetCard d).filter
     fun S ↦ altSum ((S.sort (· ≥ ·)).map Fin.val) = (l : ℤ)).card
 
 /-- Number `\widehat{AQ}_N(l, d)` of strictly decreasing `d`-tuples in `{1, ..., N}` with
-alternating sum `l` (`\eqref{altp-formula}` setup). -/
+alternating sum `l` (`Eq. (17)` setup). -/
 @[expose] def AQHat (N l d : ℕ) : ℕ :=
   (((Finset.Icc 1 N).powersetCard d).filter
     fun S ↦ altSum (S.sort (· ≥ ·)) = (l : ℤ)).card
@@ -316,7 +316,7 @@ theorem AQHat_succ {N l d : ℕ} (hN : 1 ≤ N) (hd : 1 ≤ d) (hl : l ≤ N) :
   change ℱ.card = _
   rw [hsplit, hnot, hmem]
 
-/-- Explicit binomial formula (`\eqref{altp-formula}`, line 693) for `\widehat{AQ}_N(l, d)`:
+/-- Explicit binomial formula (`Eq. (17)`, `main.tex:693`) for `\widehat{AQ}_N(l, d)`:
 for `1 ≤ d ≤ N` and `l ≤ N`,
 `\widehat{AQ}_N(l, d) = \binom{l - 1}{\lfloor (d - 1)/2 \rfloor} \binom{N - l}{\lfloor d/2 \rfloor}`
 with the convention `\binom{-1}{b} = 0` when `l = 0`. -/
@@ -475,7 +475,7 @@ theorem AQ_eq_AQHat_odd {N l d : ℕ} (hd : Odd d) : AQ N l d = AQHat N (l + 1) 
     · omega
     · simpa [Finset.length_sort, hScard] using hd
 
-/-- Proposition `AQ-formula` (`\eqref{AQexplicit}`, line 670), even `d` case: for `1 ≤ d ≤ N`
+/-- Proposition 4 (`Eq. (16)`, `main.tex:667–682`), even `d` case: for `1 ≤ d ≤ N`
 and `l < N`,
 `AQ_N(l, d) = \binom{l - 1}{\lfloor (d - 1)/2 \rfloor} \binom{N - l}{\lfloor d/2 \rfloor}`
 (with `\binom{-1}{b} = 0` when `l = 0`). -/
@@ -484,7 +484,7 @@ theorem AQ_eq_choose_even {N l d : ℕ} (hd1 : 1 ≤ d) (hdN : d ≤ N) (hl : l 
       (if l = 0 then 0 else Nat.choose (l - 1) ((d - 1) / 2)) * Nat.choose (N - l) (d / 2) := by
   rw [AQ_eq_AQHat_even heven, AQHat_eq_choose hd1 hdN (Nat.le_of_lt hl)]
 
-/-- Proposition `AQ-formula` (`\eqref{AQexplicit}`, line 670), odd `d` case: for `1 ≤ d ≤ N`
+/-- Proposition 4 (`Eq. (16)`, `main.tex:667–682`), odd `d` case: for `1 ≤ d ≤ N`
 and `l < N`,
 `AQ_N(l, d) = \binom{l}{\lfloor (d - 1)/2 \rfloor} \binom{N - l - 1}{\lfloor d/2 \rfloor}`. -/
 theorem AQ_eq_choose_odd {N l d : ℕ} (hd1 : 1 ≤ d) (hdN : d ≤ N) (hl : l < N) (hodd : Odd d) :
@@ -495,7 +495,7 @@ theorem AQ_eq_choose_odd {N l d : ℕ} (hd1 : 1 ≤ d) (hdN : d ≤ N) (hl : l <
   have hsub2 : N - (l + 1) = N - l - 1 := by omega
   rw [hsub1, hsub2]
 
-/-- Proposition `AQ-formula` (`\eqref{AQexplicit}`, line 670) in combined piecewise form. -/
+/-- Proposition 4 (`Eq. (16)`, `main.tex:667–682`) in combined piecewise form. -/
 theorem AQ_eq_choose {N l d : ℕ} (hd1 : 1 ≤ d) (hdN : d ≤ N) (hl : l < N) :
     AQ N l d =
       if Even d then
@@ -638,9 +638,9 @@ theorem generatingPoly_eq_even_add_odd (N : ℕ) (u n : ℝ) :
   change (1 : Matrix (Fin 2) (Fin 2) ℂ) + ∑ d ∈ Finset.Icc 1 N, f d = _
   rw [hsplit, heven, hodd, add_assoc]
 
-/-! ### Proposition `\ref{FN and AQ}` (`\eqref{FN-AQ}` and `\eqref{AQ-FN}`) -/
+/-! ### Proposition 3 (`Eq. (14)` and `Eq. (15)`) -/
 
-/-- Proposition `\ref{FN and AQ}` (first formula `\eqref{FN-AQ}`): power series expansion of
+/-- Proposition 3 (first formula `Eq. (14)`, `main.tex:639–643`): power series expansion of
 `\mathcal{F}_N[u_c](n)` in terms of `AQ_N(l, d)`. -/
 theorem discreteF_const_eq_sum_AQ (N : ℕ) (u : ℝ) (n : Fin N) :
     discreteF N (fun _ ↦ u) n =
@@ -689,7 +689,7 @@ private lemma iteratedDeriv_ofReal_pow_zero (d m : ℕ) :
     simp
     omega
 
-/-- Proposition `\ref{FN and AQ}` (second formula `\eqref{AQ-FN}`): recovering `AQ_N(l_0, d)` from
+/-- Proposition 3 (second formula `Eq. (15)`, `main.tex:646–650`): recovering `AQ_N(l_0, d)` from
 the `d`-th derivative at `u = 0` of the inverse discrete Fourier transform of
 `\mathcal{F}_N[u_c](n) J^{-d}`, scaled by `N^{d - 1} / d!`. -/
 theorem AQ_eq_inv_dft_discreteF_const {N d : ℕ} (hd1 : 1 ≤ d) (hdN : d ≤ N) (l₀ : Fin N) :

@@ -17,9 +17,9 @@ public import PaperLib.Optimization.VariationalAnalysis.ProxRegularity
 public import PaperLib.Optimization.VariationalAnalysis.TwiceEpiDifferentiability
 public import Mathlib.Data.List.TFAE
 public import Papers.arxiv_2109_03399.SubregularGrowth
-public import Papers.arxiv_2109_03399.SumRules
 
 import Mathlib.Analysis.SpecificLimits.Basic
+import Papers.arxiv_2109_03399.SumRules
 
 /-!
 # Quadratic Growth and Strong Metric Subregularity for Sums with Extended Twice Differentiable
@@ -174,22 +174,6 @@ private lemma quadratic_lower_bound_of_secondSubderiv_nonneg
   have hcontr : (0 : EReal) ≤ ((-r : ℝ) : EReal) := (hge wBar).trans (hsd_le.trans hlim_le)
   have hcontr' : (0 : ℝ) ≤ -r := by exact_mod_cast hcontr
   linarith
-
-private lemma isExtendedTwiceDiffAt_zero
-    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [CompleteSpace H] [MeasureSpace H] (xBar : H) :
-    VariationalAnalysis.IsExtendedTwiceDiffAt (fun _ : H ↦ (0 : EReal)) xBar 0 0 := by
-  have hgrad0 : gradient (fun _ : H ↦ (0 : ℝ)) = fun _ ↦ (0 : H) := by
-    ext x
-    rw [gradient, fderiv_const_apply, map_zero]
-  have hdiff : ∀ᶠ x in 𝓝 xBar, DifferentiableAt ℝ (fun _ : H ↦ (0 : ℝ)) x :=
-    Filter.Eventually.of_forall fun _ ↦ differentiableAt_const (0 : ℝ)
-  have hgrad_diff : HasFDerivAt (gradient (fun _ : H ↦ (0 : ℝ))) (0 : H →L[ℝ] H) xBar := by
-    rw [hgrad0]
-    exact hasFDerivAt_const (0 : H) xBar
-  have h0 := VariationalAnalysis.IsExtendedTwiceDiffAt.of_hasFDerivAt_gradient hdiff hgrad_diff
-  rw [hgrad0] at h0
-  exact h0
 
 end PrivateHelpers
 
@@ -654,13 +638,18 @@ theorem theorem_4_1
   ⟨theorem_4_1_tfae hφ_bot hψ_bot hφ hψ_lsc hstat hψ_sc hψ_prox hψ_ted,
     theorem_4_1_modulus hφ_bot hψ_bot hφ hψ_lsc hstat hψ_sc hψ_prox hψ_ted⟩
 
+end MainTheorem
+
+section Remark41
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+
 /-- Specialization to `φ = 0`: recovers the six-way equivalence and exact quadratic growth
 modulus formula for a single subdifferentially continuous, prox-regular, twice epi-differentiable
 function `ψ` at a stationary point `0 ∈ ∂ψ(xBar)`. -/
 theorem remark_4_1_zero_phi
     {ψ : H → EReal} {xBar : H}
     (hψ_bot : ∀ x, ψ x ≠ ⊥)
-    (hψ_lsc : ∀ᶠ x in 𝓝 xBar, LowerSemicontinuousAt ψ x)
     (hstat : (0 : H) ∈ VariationalAnalysis.innerLimitingSubdiff ψ xBar)
     (hψ_sc : VariationalAnalysis.IsSubdifferentiallyContinuousAtFor ψ xBar 0)
     (hψ_prox : VariationalAnalysis.IsProxRegularAtFor ψ xBar 0)
@@ -682,20 +671,117 @@ theorem remark_4_1_zero_phi
       ∀ w ≠ 0, (0 : EReal) < VariationalAnalysis.secondSubderiv ψ xBar 0 w
     ] ∧
     (SatisfiesQGC ψ xBar → quadraticGrowthModulus ψ xBar = graphicalDerivInf ψ xBar) := by
-  have hφ0 : VariationalAnalysis.IsExtendedTwiceDiffAt (fun _ : H ↦ (0 : EReal)) xBar 0 0 :=
-    isExtendedTwiceDiffAt_zero xBar
-  have hfun : (fun x : H ↦ (0 : EReal) + ψ x) = ψ := by
-    ext x
-    exact zero_add (ψ x)
-  have hmain := theorem_4_1 (φ := fun _ : H ↦ (0 : EReal)) (ψ := ψ) (xBar := xBar)
-    (g := 0) (A := 0) (fun _ ↦ EReal.coe_ne_bot 0) hψ_bot hφ0 hψ_lsc
-    (by rwa [neg_zero]) (by rwa [neg_zero]) (by rwa [neg_zero]) (by rwa [neg_zero])
-  have hmod_eq : theorem41ModulusInf ψ xBar 0 0 = graphicalDerivInf ψ xBar := by
-    rw [theorem41ModulusInf_eq_graphicalDerivInf hφ0 hψ_lsc, hfun]
-  simp only [hmod_eq, neg_zero, zero_apply, inner_zero_left, EReal.coe_zero, zero_add] at hmain
-  exact hmain
+  have hψ_bot_at : ψ xBar ≠ ⊥ := hψ_bot xBar
+  have hψ_top_at : ψ xBar ≠ ⊤ :=
+    VariationalAnalysis.ne_top_of_mem_limitingSubdiff
+      (VariationalAnalysis.mem_innerLimitingSubdiff_iff.mp hstat)
+  have hψ_llsc : VariationalAnalysis.IsLocallyLowerSemicontinuousAt ψ xBar :=
+    hψ_prox.isLocallyLowerSemicontinuousAt
+  have h0_prox : (0 : H) ∈ VariationalAnalysis.proximalSubdiff ψ xBar :=
+    VariationalAnalysis.mem_proximalSubdiff_of_isProxRegularAtFor hψ_prox
+  have hi_iff_vi : SatisfiesQGC ψ xBar ↔
+      ∀ w ≠ 0, (0 : EReal) < VariationalAnalysis.secondSubderiv ψ xBar 0 w := by
+    have hq := VariationalAnalysis.quadraticGrowth_iff_secondSubderiv_pos hψ_bot_at hψ_top_at
+    rw [← hq, satisfiesQGC_iff]
+    constructor
+    · rintro ⟨κ, hκ⟩
+      rcases isStrongLocalMinWith_iff.mp hκ with ⟨_, _, hκ_pos, γ, hγ, hbound⟩
+      exact ⟨κ, hκ_pos, γ, hγ, hbound⟩
+    · rintro ⟨κ, hκ_pos, γ, hγ, hbound⟩
+      exact ⟨κ, isStrongLocalMinWith_iff.mpr ⟨hψ_bot_at, hψ_top_at, hκ_pos, γ, hγ, hbound⟩⟩
+  have hi_imp_v : SatisfiesQGC ψ xBar →
+      ∃ c : ℝ, 0 < c ∧ ∀ w : H, ∀ z ∈ VariationalAnalysis.graphicalDeriv
+          (VariationalAnalysis.innerLimitingSubdiff ψ) xBar 0 w,
+        c * ‖w‖ ^ 2 ≤ ⟪z, w⟫_ℝ := by
+    intro hqgc
+    rcases satisfiesQGC_iff.mp hqgc with ⟨κ, hκ⟩
+    rcases isStrongLocalMinWith_iff.mp hκ with ⟨_, _, hκ_pos, γ, hγ, hbound⟩
+    refine ⟨κ, hκ_pos, fun w z hz ↦ ?_⟩
+    have hge_sd : ((κ * ‖w‖ ^ 2 : ℝ) : EReal) ≤ VariationalAnalysis.secondSubderiv ψ xBar 0 w :=
+      VariationalAnalysis.secondSubderiv_ge_of_quadraticGrowth hγ hbound w
+    rw [← VariationalAnalysis.coe_inner_eq_secondSubderiv_of_mem_graphicalDeriv
+      hψ_prox hψ_sc hψ_ted hz] at hge_sd
+    exact EReal.coe_le_coe_iff.mp hge_sd
+  have hv_imp_iv : (∃ c : ℝ, 0 < c ∧ ∀ w : H, ∀ z ∈ VariationalAnalysis.graphicalDeriv
+          (VariationalAnalysis.innerLimitingSubdiff ψ) xBar 0 w,
+        c * ‖w‖ ^ 2 ≤ ⟪z, w⟫_ℝ) →
+      ∀ w ≠ 0, ∀ z ∈ VariationalAnalysis.graphicalDeriv
+          (VariationalAnalysis.innerLimitingSubdiff ψ) xBar 0 w,
+        0 < ⟪z, w⟫_ℝ := by
+    rintro ⟨c, hc, hle⟩ w hw z hz
+    exact lt_of_lt_of_le (mul_pos hc (sq_pos_of_pos (norm_pos_iff.mpr hw))) (hle w z hz)
+  have hiv_imp_iii : (∀ w ≠ 0, ∀ z ∈ VariationalAnalysis.graphicalDeriv
+          (VariationalAnalysis.innerLimitingSubdiff ψ) xBar 0 w,
+        0 < ⟪z, w⟫_ℝ) →
+      VariationalAnalysis.IsStronglyMetricallySubregularAt
+          (VariationalAnalysis.innerLimitingSubdiff ψ) xBar 0 ∧ IsLocalMin ψ xBar := by
+    intro hiv
+    have hch := chnt21_theorem_3_2 hψ_bot hψ_llsc h0_prox hiv
+    exact ⟨hch.1, hch.2.1⟩
+  have hiii_imp_ii : (VariationalAnalysis.IsStronglyMetricallySubregularAt
+          (VariationalAnalysis.innerLimitingSubdiff ψ) xBar 0 ∧ IsLocalMin ψ xBar) →
+      VariationalAnalysis.IsStronglyMetricallySubregularAt
+          (VariationalAnalysis.innerLimitingSubdiff ψ) xBar 0 ∧
+        ∀ w : H, (0 : EReal) ≤ VariationalAnalysis.secondSubderiv ψ xBar 0 w := by
+    rintro ⟨hsmr, hmin⟩
+    exact ⟨hsmr, fun w ↦
+      VariationalAnalysis.secondSubderiv_nonneg_of_isLocalMin hψ_bot_at hψ_top_at hmin w⟩
+  have hii_imp_i : (VariationalAnalysis.IsStronglyMetricallySubregularAt
+          (VariationalAnalysis.innerLimitingSubdiff ψ) xBar 0 ∧
+        ∀ w : H, (0 : EReal) ≤ VariationalAnalysis.secondSubderiv ψ xBar 0 w) →
+      SatisfiesQGC ψ xBar := by
+    rintro ⟨hsmr, hge⟩
+    rcases isStronglyMetricallySubregularAt_iff_exists_with.mp hsmr with ⟨κ, hsub⟩
+    have hκ_pos : 0 < κ := (isStronglyMetricallySubregularWithAt_iff.mp hsub).2.1
+    let r : ℝ := κ⁻¹ / 2
+    have hr_mem : r ∈ Set.Ioo (0 : ℝ) κ⁻¹ :=
+      ⟨by positivity, half_lt_self (inv_pos.mpr hκ_pos)⟩
+    obtain ⟨δ, hδ, hlow⟩ :=
+      quadratic_lower_bound_of_secondSubderiv_nonneg hψ_bot_at hψ_top_at hge hr_mem.1
+    exact satisfiesQGC_iff.mpr ⟨r, lemma_4_1_dmn14 hψ_bot hψ_llsc hsub hr_mem hδ hlow hr_mem⟩
+  have htfae : List.TFAE [
+      SatisfiesQGC ψ xBar,
+      VariationalAnalysis.IsStronglyMetricallySubregularAt
+          (VariationalAnalysis.innerLimitingSubdiff ψ) xBar 0 ∧
+        ∀ w : H, (0 : EReal) ≤ VariationalAnalysis.secondSubderiv ψ xBar 0 w,
+      VariationalAnalysis.IsStronglyMetricallySubregularAt
+          (VariationalAnalysis.innerLimitingSubdiff ψ) xBar 0 ∧
+        IsLocalMin ψ xBar,
+      ∀ w ≠ 0, ∀ z ∈ VariationalAnalysis.graphicalDeriv
+          (VariationalAnalysis.innerLimitingSubdiff ψ) xBar 0 w,
+        0 < ⟪z, w⟫_ℝ,
+      ∃ c : ℝ, 0 < c ∧ ∀ w : H, ∀ z ∈ VariationalAnalysis.graphicalDeriv
+          (VariationalAnalysis.innerLimitingSubdiff ψ) xBar 0 w,
+        c * ‖w‖ ^ 2 ≤ ⟪z, w⟫_ℝ,
+      ∀ w ≠ 0, (0 : EReal) < VariationalAnalysis.secondSubderiv ψ xBar 0 w
+    ] := by
+    tfae_have 1 → 5 := hi_imp_v
+    tfae_have 5 → 4 := hv_imp_iv
+    tfae_have 4 → 3 := hiv_imp_iii
+    tfae_have 3 → 2 := hiii_imp_ii
+    tfae_have 2 → 1 := hii_imp_i
+    tfae_have 1 ↔ 6 := hi_iff_vi
+    tfae_finish
+  refine ⟨htfae, fun hqgc ↦ ?_⟩
+  have hiv := (htfae.out 1 4).mp hqgc
+  have hge : graphicalDerivInf ψ xBar ≤ quadraticGrowthModulus ψ xBar :=
+    (chnt21_theorem_3_2 hψ_bot hψ_llsc h0_prox hiv).2.2
+  have hle : quadraticGrowthModulus ψ xBar ≤ graphicalDerivInf ψ xBar := by
+    rw [quadraticGrowthModulus_le_iff]
+    intro κ hκ
+    rcases isStrongLocalMinWith_iff.mp hκ with ⟨_, _, _, γ, hγ, hbound⟩
+    rw [le_graphicalDerivInf_iff]
+    intro w hw z hz
+    have hge_sd : ((κ * ‖w‖ ^ 2 : ℝ) : EReal) ≤ VariationalAnalysis.secondSubderiv ψ xBar 0 w :=
+      VariationalAnalysis.secondSubderiv_ge_of_quadraticGrowth hγ hbound w
+    rw [← VariationalAnalysis.coe_inner_eq_secondSubderiv_of_mem_graphicalDeriv
+      hψ_prox hψ_sc hψ_ted hz] at hge_sd
+    have hreal : κ * ‖w‖ ^ 2 ≤ ⟪z, w⟫_ℝ := EReal.coe_le_coe_iff.mp hge_sd
+    have hnorm_pos : 0 < ‖w‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hw)
+    exact EReal.coe_le_coe_iff.mpr ((le_div_iff₀ hnorm_pos).mpr hreal)
+  exact le_antisymm hle hge
 
-end MainTheorem
+end Remark41
 
 end Papers.arxiv_2109_03399
 

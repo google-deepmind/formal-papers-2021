@@ -1,13 +1,15 @@
-# Approximate Douglas–Rachford Algorithm for Two-Sets Convex Feasibility Problems (`arXiv:2105.13005v1`)
+# Approximate Douglas–Rachford Algorithm for Two-Sets Convex Feasibility Problems (`arXiv:2105.13005v2`)
 
-Lean 4 formalization of R. Díaz Millán, O. P. Ferreira, and J. Ugon, *"Approximate Douglas-Rachford algorithm for two-sets convex feasibility problems"* (`arXiv:2105.13005v1`, submitted 2021-05-27), proved completely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of R. Díaz Millán, O. P. Ferreira, and J. Ugon, *"Approximate Douglas-Rachford algorithm for two-sets convex feasibility problems"* (`arXiv:2105.13005v2`, submitted 2021-05-27), proved completely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
 
 - **Title**: *Approximate Douglas-Rachford algorithm for two-sets convex feasibility problems*
 - **Author(s)**: R. Díaz Millán, O. P. Ferreira, J. Ugon
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2105.13005 (`arXiv:2105.13005v1`); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2105.13005 (`arXiv:2105.13005v2`); arXiv math.OC (2021)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and this `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -17,12 +19,12 @@ Lean 4 formalization of R. Díaz Millán, O. P. Ferreira, and J. Ugon, *"Approxi
 - **Carrier and foundations**: Formalized on finite-dimensional Euclidean spaces `EuclideanSpace ℝ (Fin n)` (`n : ℕ`) atop reusable Hilbert-space metric projection, relative feasible inexact projection, Conditional Gradient (`CondG`) line-search termination, and Douglas–Rachford feasibility splitting modules (`PaperLib.Optimization.FirstOrder.ConvexProjection` and `PaperLib.Optimization.FirstOrder.DouglasRachford`).
 - **Scope notes**:
   - All definitions, algorithms, remarks, lemmas, propositions, theorems, and corollaries across Sections 2–4, together with the exact-parameter rotated-ellipse and half-space problem geometries `(E₁, E₂)`, `(E₁, H₁)`, and `(E₁, H₂)` and convergence applicability claims of Section 5, are formally proved.
-  - Statement discrepancies and repairs in Sections 3–5 of `main.tex` (`arXiv:2105.13005v1`) are documented collegially under `## Formalization Notes` below, with compiling Lean counterexamples and repaired theorems in `Papers/arxiv_2105_13005/Errata.lean`.
+  - Statement discrepancies and repairs in Sections 3–5 of `main.tex` (`arXiv:2105.13005v2`) are documented collegially under `## Formalization Notes` below, with compiling Lean counterexamples and repaired theorems in `Papers/arxiv_2105_13005/Errata.lean`.
   - Section 5 empirical runtime and iteration tables (computed in Julia via `BenchmarkTools.jl`) are experimental observations and are not formalized as symbolic theorem statements.
 
 ## Formalization Notes
 
-All references below cite compiled lines of `main.tex` (`arXiv:2105.13005v1`, submitted 2021-05-27).
+All references below cite compiled lines of `main.tex` (`arXiv:2105.13005v2`, submitted 2021-05-27).
 
 1. **Inner-product argument slip in Definition 1 (Eq. (7), line 153)**:
    - *Source statement*: Definition 1 (Eq. (7), line 153) displays the feasible inexact projection set as

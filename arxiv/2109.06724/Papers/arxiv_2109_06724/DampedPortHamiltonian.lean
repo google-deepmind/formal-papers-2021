@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jose Guadalupe Romero, Bowen Yi, "Immersion
    and invariance orbital stabilization of underactuated mechanical systems with collocated
-   pre-feedback", arXiv:2109.06724 (v1), https://arxiv.org/abs/2109.06724. Original paper
+   pre-feedback", arXiv:2109.06724 (v2), https://arxiv.org/abs/2109.06724. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ public import Papers.arxiv_2109_06724.TargetPotentialWell
 # Damped Port-Hamiltonian Comparison System
 
 Formalizes the damped port-Hamiltonian system (`\eqref{aux_syst}`, Section 3, lines 612–626) from
-Romero and Yi (`arXiv:2109.06724v1`), introduced in the proof of **Y1** to exhibit the strict
+Romero and Yi (`arXiv:2109.06724v2`), introduced in the proof of **Y1** to exhibit the strict
 Lyapunov dissipation structure `dℋ/dt = -r ‖∇ℋ(η)‖²` and local asymptotic stability of `(ξ₁*, 0)`
 inside the potential well `(a_min, b_min)` under standard Lean axioms.
 
@@ -44,7 +44,7 @@ inside the potential well `(a_min, b_min)` under standard Lean axioms.
 
 ## Source correspondence
 
-- Section 3 (`\label{sec4}`, `\eqref{aux_syst}`, lines 612–626) of `arXiv:2109.06724v1`.
+- Section 3 (`\label{sec4}`, `\eqref{aux_syst}`, lines 612–626) of `arXiv:2109.06724v2`.
 
 ## Formalization Notes
 

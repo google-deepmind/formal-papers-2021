@@ -1,5 +1,7 @@
 # A Note on the Interpretation of Distributed Delay Equations (`arXiv:2106.11413v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Philip Doldo and Jamol Pender, *"A Note on the Interpretation of Distributed Delay Equations"* (`arXiv:2106.11413v1`, submitted 2021-06-21), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero custom axioms or megatheorems.
 
 ## Formalization Notes

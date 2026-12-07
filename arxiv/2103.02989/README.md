@@ -1,7 +1,9 @@
 # A Convex Approach to Optimum Design of Experiments with Correlated Observations
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Authors**: Andrej Pázman, Markus Hainy, and Werner G. Müller
-- **Source**: `arXiv:2103.02989v1` (`phm.tex`)
+- **Source**: `arXiv:2103.02989v3` (`phm.tex`)
 - **Umbrella module**: `Papers/arxiv_2103_02989.lean` (`Papers.arxiv_2103_02989`)
 - **Namespace**: `Papers.arxiv_2103_02989`
 
@@ -10,7 +12,7 @@
 - **Title**: *A convex approach to optimum design of experiments with correlated observations*
 - **Author(s)**: Andrej Pázman, Markus Hainy, Werner G. Müller
 - **Copyright**: Copyright © 2021 Andrej Pázman, Markus Hainy, Werner G. Müller (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.02989 (`arXiv:2103.02989v1`); arXiv math.ST (2021)
+- **Source**: https://arxiv.org/abs/2103.02989 (`arXiv:2103.02989v3`); arXiv math.ST (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` file are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -21,28 +23,28 @@
 
 All formalized definitions, lemmas, and theorems in this directory are proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with no custom axioms, no external megatheorem assumptions, and no open-conjecture hypotheses.
 
-- **Formalized mathematical content**: Covers all mathematical definitions, structural matrix identities, theorems, lemmas, remarks, optimality criteria, suboptimality bounds, and exact or approximate optimization algorithms in `arXiv:2103.02989v1` — specifically Sections 2.1–2.5, the exact-design efficiency upper bound and relative cutting-plane stopping rule in Section 3.1, Appendices A.1–A.5, and the positive reciprocal-trace A-optimality criterion in Appendix A.6.
+- **Formalized mathematical content**: Covers all mathematical definitions, structural matrix identities, theorems, lemmas, remarks, optimality criteria, suboptimality bounds, and exact or approximate optimization algorithms in `arXiv:2103.02989v3` — specifically Sections 2.1–2.5, the exact-design efficiency upper bound and relative cutting-plane stopping rule in Section 3.1, Appendices A.1–A.5, and the positive reciprocal-trace A-optimality criterion in Appendix A.6.
 - **Out-of-scope numerical illustrations**: The empirical numerical experiments, tabulated D-/A-efficiencies, and plotted design measures in Sections 3.2–3.4 and Appendix A.6 (computed in `R`/`lpSolve`, Monte Carlo sampling heuristics `R-VN`/`R-UNIF`, quantile rounding rules `Q-VN`/`Q-VN+EP`, and the external Upper Austria weather-station dataset) are numerical illustrations outside the scope of this formalization.
 
 ---
 
 ## Formalization Notes
 
-Three statement discrepancies encountered in the compiled LaTeX source of `arXiv:2103.02989v1` (`phm.tex`) are resolved with sharp repaired theorems, all downstream consequences, and compiling multi-parameter counterexamples under standard Lean axioms in `namespace Papers.arxiv_2103_02989`:
+Three statement discrepancies encountered in the compiled LaTeX source of `arXiv:2103.02989v3` (`phm.tex`) are resolved with sharp repaired theorems, all downstream consequences, and compiling multi-parameter counterexamples under standard Lean axioms in `namespace Papers.arxiv_2103_02989`:
 
-1. **Constant prefactor in the uncorrelated constant-variance specialization (Section 2.3, `phm.tex:286`, `arXiv:2103.02989v1`, compared with the definition of $M_\xi$ in Section 2.1 at `phm.tex:170` and Appendix A.3 at `phm.tex:958`)**:
+1. **Constant prefactor in the uncorrelated constant-variance specialization (Section 2.3, `phm.tex:286`, `arXiv:2103.02989v3`, compared with the definition of $M_\xi$ in Section 2.1 at `phm.tex:170` and Appendix A.3 at `phm.tex:958`)**:
    For uncorrelated observations $C = \sigma^2 I$ with $\kappa = \sigma^2$, the text states $M(\xi) = M_\xi$. Direct substitution into Eqs. (3)–(4) (`phm.tex:274,281`) gives $C' + W'(\xi) = (\sigma^2 / n)\,\mathrm{diag}'(\xi^{-1})$ on $\mathrm{supp}(\xi)$, and hence
    $$M(\xi) = \frac{n}{\sigma^2} \sum_{x \in \mathcal{X}} \xi(x) f(x) f(x)^\top = \frac{n}{\sigma^2}\,M_\xi^{\mathrm{Kiefer}} = n\,M_\xi^{\mathrm{uncorr}}.$$
    Because $n / \sigma^2 > 0$ is independent of $\xi$, design rankings under scale-covariant optimality criteria (such as D- and A-optimality) are unaffected, while literal matrix equality fails when $n / \sigma^2 \neq 1$ (and under both conventions when $\sigma = 1$ and $n \geq 2$).
    - **Repaired theorems**: `Papers.arxiv_2103_02989.infoMatrix_smul_one` and `Papers.arxiv_2103_02989.infoMatrix_smul_one_eq_smul_uncorrInfoMatrix` (`VirtualNoise.lean`).
    - **Counterexample**: `Papers.arxiv_2103_02989.exists_infoMatrix_smul_one_ne_kieferInfoMatrix` (`VirtualNoise.lean`), on a full-column-rank two-parameter design matrix $F$ with $|\mathcal{X}| = 3$, $n = 2$, $\sigma = 1$, and $\xi \in \Xi_+$.
 
-2. **Pairwise distinctness of $n$-tuples in Theorem 2 (`phm.tex:489-502`, Eqs. (7) and (8), `arXiv:2103.02989v1`)**:
+2. **Pairwise distinctness of $n$-tuples in Theorem 2 (`phm.tex:489-502`, Eqs. (7) and (8), `arXiv:2103.02989v3`)**:
    Theorem 2 states the sensitivity inequality $\frac{1}{n}\sum_{i=1}^n h(z_i, \bar\xi) \leq \sum_{x \in \mathcal{X}} \bar\xi(x)\,h(x, \bar\xi)$ for every $n$-tuple $z_1, \ldots, z_n \in \mathcal{X}$ without requiring $z_1, \ldots, z_n$ to be pairwise distinct. When $n \geq 2$ and repetitions are permitted, taking $z = (x^*, \ldots, x^*)$ yields $\max_{x \in \mathcal{X}} h(x, \bar\xi)$, corresponding to a single-point Dirac mass outside the restricted polytope $\Xi$. Both Remark 1 (`phm.tex:521-532`) and the proof in Appendix A.2 (`phm.tex:933-939`) use pairwise distinct $n$-tuples (`Function.Injective z`, equivalently $n$-element subsets $\mathcal{T} \subseteq \mathcal{X}$ with $|\mathcal{T}| = n$).
    - **Repaired theorems**: `Papers.arxiv_2103_02989.isMaxOn_comp_infoMatrix_iff_forall_injective`, `Papers.arxiv_2103_02989.isMaxOn_comp_infoMatrix_iff_isUnit_and_forall_injective`, `Papers.arxiv_2103_02989.isMaxOn_comp_infoMatrix_iff_forall_finset_card` (`EquivalenceTheorem.lean`), and `Papers.arxiv_2103_02989.isMaxOn_dRootCriterion_infoMatrix_iff`, `Papers.arxiv_2103_02989.isMaxOn_invTraceInvCriterion_infoMatrix_iff` (`CriteriaOptimality.lean`).
    - **Counterexamples**: `Papers.arxiv_2103_02989.exists_isMaxOn_dRootCriterion_not_unrestricted_tuple` (`CriteriaOptimality.lean`, on $|\mathcal{X}| = 3$, $p = 2$, $n = 2$ with correlated $C$ and `dRootCriterion`) and `Papers.arxiv_2103_02989.exists_isMaxOn_not_unrestricted_tuple_equiv1` (`EquivalenceTheorem.lean`).
 
-3. **Prefactor $\kappa / n$ in the quantitative $\delta$-suboptimality bound of Theorem 2 (`phm.tex:498-505`, Eqs. (8)–(9), and Appendix A.2 `phm.tex:941-943`, `arXiv:2103.02989v1`)**:
+3. **Prefactor $\kappa / n$ in the quantitative $\delta$-suboptimality bound of Theorem 2 (`phm.tex:498-505`, Eqs. (8)–(9), and Appendix A.2 `phm.tex:941-943`, `arXiv:2103.02989v3`)**:
    Eq. (10) (`phm.tex:923-926`) yields $\pi(\bar\xi, \mu) = \frac{\kappa}{n} \sum_{x \in \mathcal{X}} \{\mu(x) - \bar\xi(x)\}\,h(x, \bar\xi)$. Thus the $\delta$-relaxed sensitivity inequality over pairwise distinct $n$-tuples gives $\pi(\bar\xi, \mu) \leq \frac{\kappa}{n}\delta$ for all $\mu \in \Xi$, and by Lemma A3,
    $$\Phi\{M(\bar\xi)\} \geq \max_{\xi \in \Xi} \Phi\{M(\xi)\} - \frac{\kappa}{n}\delta.$$
    When $\kappa \leq n$ and $\delta \geq 0$, the unscaled $-\delta$ bound follows immediately. However, Theorem 1 allows any $0 < \kappa < \lambda_{\min}(C)$, and $\lambda_{\min}(C)$ can exceed $n$ (for example, $\lambda_{\min}(C) = 42.15 > 36 = n$ in Section 3.4, `phm.tex:700`); when $n < \kappa < \lambda_{\min}(C)$, the unscaled $-\delta$ bound can fail even when the $\delta$-relaxed sensitivity bound holds for all unrestricted $n$-tuples $z : \mathrm{Fin}\,n \to \mathcal{X}$.
@@ -53,7 +55,7 @@ Three statement discrepancies encountered in the compiled LaTeX source of `arXiv
 
 ## Module Structure and Source Mapping
 
-| Module | Paper sections (`arXiv:2103.02989v1`) | Principal mathematical contents |
+| Module | Paper sections (`arXiv:2103.02989v3`) | Principal mathematical contents |
 | :--- | :--- | :--- |
 | `VirtualNoise.lean` | Sections 2.1, 2.3, 2.4, 3.1; Appendices A.1–A.3 | Minimal eigenvalue `minEigenvalue` (abbreviating `Matrix.IsHermitian.minEigenvalue` from `PaperLib.Analysis.Matrix.HermitianInverse`) and shifted positivity `(C - κ • 1).PosDef ↔ κ < minEigenvalue C hC`; exact and uncorrelated Fisher information matrices (`exactInfoMatrix`, `kieferInfoMatrix`, `uncorrInfoMatrix`) and Gauss–Markov Loewner optimality of `blueWeightMatrix`; restricted design polytope `designPolytope` ($\Xi$), interior `posDesignSet` ($\Xi_+$), $\varepsilon$-polytope `epsDesignPolytope` ($\Xi^\varepsilon$), and the hypersimplex convex-hull theorem `convexHull_exactDesignMeasure_eq_designPolytope`; virtual-noise covariance `virtualNoiseDiag`, perturbed information matrix `infoMatrix` ($M(\xi)$), exact-design specialization `infoMatrix_exactDesignMeasure`, uncorrelated specialization `infoMatrix_smul_one`, and quadratic form `gammaForm` ($\gamma_u(\xi)$). |
 | `Concavity.lean` | Sections 2.3 (Theorem 1), 2.5; Appendices A.1 (Lemma A1), A.5 (Lemmas A2, A4) | Nonsymmetric resolvent matrices `auxZMatrix` ($Z(\xi)$), `auxTMatrix` ($T(\xi)$), and `auxLMatrix` ($L(\xi)$) with global identity `auxLMatrix_eq_infoMatrix` ($L(\xi) = M(\xi)$); continuity `continuousOn_gammaForm` and `continuousOn_infoMatrix` on $\Xi$ (Lemma A2); concavity `concaveOn_gammaForm` and interior segment derivatives of `psiSegment` (Lemma A1); Loewner concavity `posSemidef_infoMatrix_combo_sub`, Theorem 1 (`concaveOn_comp_infoMatrix`), automatic Loewner monotonicity of nonnegative concave criteria (`loewner_mono_of_concaveOn_nonneg`), maximizer existence, optimal information-matrix uniqueness under strict concavity, and sharpness of $\kappa < \lambda_{\min}(C)$ (`exists_not_concaveOn_gammaForm_of_gt_minEigenvalue`). |

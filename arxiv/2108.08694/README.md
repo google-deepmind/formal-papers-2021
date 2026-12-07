@@ -1,20 +1,22 @@
-# BPS Skyrmions of Generalized Skyrme Model in Higher Dimensions (`arXiv:2108.08694v1`)
+# BPS Skyrmions of Generalized Skyrme Model in Higher Dimensions (`arXiv:2108.08694v3`)
 
-Lean 4 formalization of the higher-dimensional generalized Skyrme model and its Bogomol'nyi–Prasad–Sommerfield (BPS) submodels from Fadhilla, Gunara, and Atmaja (`arXiv:2108.08694v1`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero additional axioms or unproven assumptions.
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of the higher-dimensional generalized Skyrme model and its Bogomol'nyi–Prasad–Sommerfield (BPS) submodels from Fadhilla, Gunara, and Atmaja (`arXiv:2108.08694v3`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero additional axioms or unproven assumptions.
 
 ## Source & Attribution
 
 - **Title**: *BPS Skyrmions of Generalized Skyrme Model In Higher Dimensions*
 - **Author(s)**: Emir Syahreza Fadhilla, Bobby Eka Gunara, Ardian Nata Atmaja
 - **Copyright**: Copyright © 2021 Emir Syahreza Fadhilla, Bobby Eka Gunara, Ardian Nata Atmaja (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.08694 (`arXiv:2108.08694v1`); arXiv hep-th (2021)
+- **Source**: https://arxiv.org/abs/2108.08694 (`arXiv:2108.08694v3`); arXiv hep-th (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` (`## Formalization Notes`) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope and Verification
 
-- **Source version**: Compiled source `BPS_Skyrmion_in_higher_dimensions.tex` (`arXiv:2108.08694v1`), covering Sections 1–4 and Appendices A–C.
+- **Source version**: Compiled source `BPS_Skyrmion_in_higher_dimensions.tex` (`arXiv:2108.08694v3`), covering Sections 1–4 and Appendices A–C.
 - **Axiom footprint**: Every theorem in `Papers.arxiv_2108_08694` and all supporting `PaperLib` prerequisites depends exclusively on standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 - **Scope notes**:
   - *Pointwise vs. integrated BPS bounds*: For arbitrary static sphere-valued maps $\phi : \mathbb{R}^d \to S^d$, the pointwise energy-density BPS lower bounds (`firstSubmodel_pointwise_bound_of_sphere`, `firstSubmodel_metric_bound_of_sphere`, `secondSubmodel_amgm_bound_of_sphere`, `secondSubmodel_amgm_bound_metric_of_sphere`) and tensorial self-duality saturation (`skyrmeTermAntisymMetric_saturates_amgm_of_sphere`) are proved in full generality. Integrated global energy bounds (`firstSubmodel_bps_bound`, `secondSubmodel_bps_bound`, `secondSubmodel_bps_bound_of_even`) are formalized on radial ansatz profiles (with radial target potential $V(\xi)$ averaged in `firstSubmodelTargetAverage`) rather than via a general degree-pullback change-of-variables integral on maps $\mathbb{R}^d \to S^d$.
@@ -64,7 +66,7 @@ All paper-specific declarations live in `namespace Papers.arxiv_2108_08694` and 
 
 ## Formalization Notes
 
-All entries below refer to the compiled LaTeX source `BPS_Skyrmion_in_higher_dimensions.tex` (`arXiv:2108.08694v1`). Each mathematical discrepancy violates the stated identity or equivalence under the paper's standing hypotheses, is witnessed by a compiling counterexample on canonical carriers in `Errata.lean` or `FieldEquationErrata.lean` proved under standard Lean axioms, and is paired with the repaired identity verified in the main formalization modules.
+All entries below refer to the compiled LaTeX source `BPS_Skyrmion_in_higher_dimensions.tex` (`arXiv:2108.08694v3`). Each mathematical discrepancy violates the stated identity or equivalence under the paper's standing hypotheses, is witnessed by a compiling counterexample on canonical carriers in `Errata.lean` or `FieldEquationErrata.lean` proved under standard Lean axioms, and is paired with the repaired identity verified in the main formalization modules.
 
 1. **Girard–Newton recurrence index (``, eq. (3), `BPS_Skyrmion_in_higher_dimensions.tex:58`)**
    - **Printed statement**: $k e_k = \sum_{i=1}^k (-1)^{i-1} e_{k-1} p_i$.

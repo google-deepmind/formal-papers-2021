@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Seong-Joon Park, Yongwoo Lee, Jong-Seon No,
    "Iterative DNA Coding Scheme With GC Balance and Run-Length Constraints Using a Greedy
-   Algorithm", arXiv:2103.03540 (v1), https://arxiv.org/abs/2103.03540, DOI:
+   Algorithm", arXiv:2103.03540 (v3), https://arxiv.org/abs/2103.03540, DOI:
    https://doi.org/10.23919/JCN.2022.000008. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the foundational definitions and general run-length constraint theorems of
 Seong-Joon Park, Yongwoo Lee, and Jong-Seon No, *"Iterative DNA Coding Scheme With GC Balance and
-Run-Length Constraints Using a Greedy Algorithm"* (`arXiv:2103.03540v1`), covering Section II and
+Run-Length Constraints Using a Greedy Algorithm"* (`arXiv:2103.03540v3`), covering Section II and
 the general run-length theory of Section III-B.1:
 
 1. **Quaternary nucleotides and GC balance ratio (Section II, Definition 1)**:
@@ -83,27 +83,27 @@ the general run-length theory of Section III-B.1:
 
 ## Source correspondence
 
-- `arXiv:2103.03540v1`, Section II (`main.tex:608–619`) and Definition 1 (`main.tex:613–619`)
+- `arXiv:2103.03540v3`, Section II (`main.tex:608–619`) and Definition 1 (`main.tex:613–619`)
   — `Nucleotide`, `nucleotideA`, `nucleotideC`, `nucleotideG`, `nucleotideT`, `isGCBase`,
   `gcCount`, `tupleGCCount`, `gcBalanceRatio`, `tupleGCBalanceRatio`, `IsGCBalanced`,
   `IsTupleGCBalanced`.
-- `arXiv:2103.03540v1`, Section II (`main.tex:622–624`), Definition 2 (`main.tex:622–624`) —
+- `arXiv:2103.03540v3`, Section II (`main.tex:622–624`), Definition 2 (`main.tex:622–624`) —
   `maxRunLength`, `SatisfiesMaxRunLength`, `satisfiesMaxRunLength_iff_forall_hasMaxRun`,
   `satisfiesMaxRunLength_iff_forall_getElem`.
-- `arXiv:2103.03540v1`, Section III-B.1 (`main.tex:672–699`), Lemma 1 (`main.tex:679–699`) —
+- `arXiv:2103.03540v3`, Section III-B.1 (`main.tex:672–699`), Lemma 1 (`main.tex:679–699`) —
   `runLengthBlockSet`, `concatBlocks`, `satisfiesMaxRunLength_of_mem_runLengthBlockSet`,
   `satisfiesMaxRunLength_sub_one_append_of_ne`,
   `exists_maxRunLength_append_eq_of_mem_runLengthBlockSet`,
   `satisfiesMaxRunLength_append_of_mem_runLengthBlockSet`,
   `satisfiesMaxRunLength_concatBlocks_of_mem_runLengthBlockSet`.
-- `arXiv:2103.03540v1`, Section III-B.1 (`main.tex:702–710`), Theorem 1 (`main.tex:702–710`) —
+- `arXiv:2103.03540v3`, Section III-B.1 (`main.tex:702–710`), Theorem 1 (`main.tex:702–710`) —
   `card_runLengthBlockSet`,
   `exists_block_set_card_ge_three_mul_four_pow_satisfiesMaxRunLength`,
   `not_exists_nonempty_block_set_satisfiesMaxRunLength_one`.
 
 ## Formalization notes
 
-In Theorem 1 (`main.tex:702–710`, `arXiv:2103.03540v1`), the vector notation
+In Theorem 1 (`main.tex:702–710`, `arXiv:2103.03540v3`), the vector notation
 $\mathbf{v} = (v_1, \dots, v_m)$ and integer cardinality formula $3 \cdot 4^{m-1}$ assume positive
 block length $m \ge 1$ (since $3 \cdot 4^{0-1} = 3/4 \notin \mathbb{N}$), while the source statement
 omits the lower bound $m \ge 2$ required among $m \ge 1$: no nonempty subset of $\{0,1,2,3\}^1$

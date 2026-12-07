@@ -1,9 +1,11 @@
-# Directed Hybrid Random Networks Mixing Preferential Attachment with Uniform Attachment Mechanisms (`arXiv:2101.04611v1`)
+# Directed Hybrid Random Networks Mixing Preferential Attachment with Uniform Attachment Mechanisms (`arXiv:2101.04611v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the directed hybrid random network (HRN) model, degree growth rates,
 almost-sure martingale asymptotics, stationary exponential-mixed negative binomial degree
 distributions, likelihood/score parameter estimation, Metropolis–Hastings detailed balance, and
-five-scenario real-data extensions from Tiandong Wang and Panpan Zhang (`arXiv:2101.04611v1`),
+five-scenario real-data extensions from Tiandong Wang and Panpan Zhang (`arXiv:2101.04611v2`),
 verified under standard Lean axioms.
 
 ## Source & Attribution
@@ -11,7 +13,7 @@ verified under standard Lean axioms.
 - **Title**: *Directed Hybrid Random Networks Mixing Preferential Attachment with Uniform Attachment Mechanisms*
 - **Author(s)**: Tiandong Wang, Panpan Zhang
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2101.04611 (`arXiv:2101.04611v1`); arXiv cs.SI (2021)
+- **Source**: https://arxiv.org/abs/2101.04611 (`arXiv:2101.04611v2`); arXiv cs.SI (2021)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and accompanying documentation are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -21,19 +23,19 @@ verified under standard Lean axioms.
 - All mathematical definitions, model dynamics, main theorems (Theorems 1–3 and Appendices A–C),
   exact and approximate maximum-likelihood / score equations, Metropolis–Hastings detailed balance,
   and the five-scenario real-data model extension from `HRN-arxiv.tex`
-  (`arXiv:2101.04611v1`) are formalized in `Papers.arxiv_2101_04611` under standard Lean axioms.
+  (`arXiv:2101.04611v2`) are formalized in `Papers.arxiv_2101_04611` under standard Lean axioms.
 - Empirical numerical simulations, Nelder–Mead optimization trajectories, and external KONECT
   network data files in Sections 5–6 are empirical studies rather than mathematical theorems; the
   corresponding parameter tuples and five-scenario likelihood/score equations are instantiated and
   verified formally.
-- Six formula, filtration, or convention adjustments in `arXiv:2101.04611v1` (along with the
+- Six formula, filtration, or convention adjustments in `arXiv:2101.04611v2` (along with the
   non-degeneracy boundary conditions for Theorems 1–3) are resolved and witnessed formally under
   `## Formalization Notes` below.
 
 ## Formalization Notes
 
 1. **Scenario weights in the stationary out-degree distribution (`Section 3.3`, Equation (9))**:
-   - *Source location*: `HRN-arxiv.tex` (`arXiv:2101.04611v1`),
+   - *Source location*: `HRN-arxiv.tex` (`arXiv:2101.04611v2`),
      Section 3.3 (Theorem 3), Equation (9), lines 502–509.
    - *Mathematical detail*: Equation (9) prints
      $$\tilde{\psi}_m^{\mathrm{out}} = \alpha\,\mathbb{P}\!\left(\mathrm{NB}\!\left(\tilde{\delta}_{\mathrm{out}}, e^{-T_{\mathrm{out}}}\right) = m\right) + \gamma\,\mathbb{P}\!\left(1 + \mathrm{NB}\!\left(1 + \tilde{\delta}_{\mathrm{out}}, e^{-T_{\mathrm{out}}}\right) = m\right),$$
@@ -67,7 +69,7 @@ verified under standard Lean axioms.
      convergence in probability of $N_0^{\mathrm{out}}(n)/n$ to `limitDegreeProbOutPrinted θ 0`.
 
 2. **Summation limits in the log-likelihood (`Section 4.1`)**:
-   - *Source location*: `HRN-arxiv.tex` (`arXiv:2101.04611v1`),
+   - *Source location*: `HRN-arxiv.tex` (`arXiv:2101.04611v2`),
      Section 4.1, lines 588–590.
    - *Mathematical detail*: While the product likelihood $L(\bm{\theta} \mid \mathbf{E})$ on lines
      562–580 runs over all $k = 1, \dots, n$ in every factor, the expanded log-likelihood on lines
@@ -86,7 +88,7 @@ verified under standard Lean axioms.
      $\exp(\log L_{\mathrm{printed}}) \ne L$.
 
 3. **Factor of $1/p$ in the denominator of $R_{\mathrm{in}}(n)$ (`Section 4.1`)**:
-   - *Source location*: `HRN-arxiv.tex` (`arXiv:2101.04611v1`),
+   - *Source location*: `HRN-arxiv.tex` (`arXiv:2101.04611v2`),
      Section 4.1, lines 680, 689, and 692.
    - *Mathematical detail*: After factoring $1/p$ out of the leading sum in the $\delta_{\mathrm{in}}$
      score function (lines 671–674), lines 680, 689, and 692 drop the factor $1/p$ on
@@ -105,7 +107,7 @@ verified under standard Lean axioms.
      under `benchmarkParams` refuting the lines 671–674 identity with `scoreRemainderInPrinted`.
 
 4. **Missing factor of $p$ in the approximate score equations (`Section 4.1`, Equations (13) and (14))**:
-   - *Source location*: `HRN-arxiv.tex` (`arXiv:2101.04611v1`),
+   - *Source location*: `HRN-arxiv.tex` (`arXiv:2101.04611v2`),
      Section 4.1, lines 699–732, Equations (13) (line 709) and (14) (line 719).
    - *Mathematical detail*: When passing from the score decomposition on lines 671–675 to the
      approximate score equation on lines 699–705 by dropping the leading $1/p$ prefactor on the
@@ -131,7 +133,7 @@ verified under standard Lean axioms.
      `approxScoreP_eq_of_printedApproxScoreEqs` verify the $p = 1$ collapse of the printed system.
 
 5. **Non-degeneracy parameters in Theorems 1–3 (`Section 3`, `p > 0`, `β < 1`, `α + β > 0`, `β + γ > 0`)**:
-   - *Source location*: `HRN-arxiv.tex` (`arXiv:2101.04611v1`),
+   - *Source location*: `HRN-arxiv.tex` (`arXiv:2101.04611v2`),
      Section 3, Theorems 1–3 (lines 380–512).
    - *Mathematical detail*: Theorems 1–3 implicitly assume non-degenerate hybrid attachment (`p > 0`,
      $\beta < 1$, and $\alpha + \beta > 0$ / $\beta + \gamma > 0$ for the respective exponential
@@ -143,7 +145,7 @@ verified under standard Lean axioms.
      `benchmarkParams` in [Witnesses.lean](Papers/arxiv_2101_04611/Witnesses.lean).
 
 6. **Filtration for the stopped degree submartingales (`Section 3.2`, Equations (6) and (7))**:
-   - *Source location*: `HRN-arxiv.tex` (`arXiv:2101.04611v1`),
+   - *Source location*: `HRN-arxiv.tex` (`arXiv:2101.04611v2`),
      Section 3.2, Equations (6)–(7), lines 410–429.
    - *Mathematical detail*: Equations (6)–(7) define the stopped processes
      $$M_{n+1}^{\mathrm{in}} := \frac{D_i^{\mathrm{in}}(S_i + n + 1) + \delta_{\mathrm{in}}}{\prod_{k=0}^{n}\left(1 + \frac{p(\alpha + \beta)}{S_i + k + 1 + \delta_{\mathrm{in}}|V_{S_i + k}|}\right)}, \qquad M_{n+1}^{\mathrm{out}} := \frac{D_i^{\mathrm{out}}(S_i + n + 1) + \delta_{\mathrm{out}}}{\prod_{k=0}^{n}\left(1 + \frac{p(\beta + \gamma)}{S_i + k + 1 + \delta_{\mathrm{out}}|V_{S_i + k}|}\right)},$$
@@ -162,7 +164,7 @@ verified under standard Lean axioms.
      `ae_tendsto_stoppedOutDegSubmartingale` establishing their almost-sure convergence).
 
 7. **Metropolis–Hastings proposal ratio and flat-prior convention (`Section 4.2`)**:
-   - *Source location*: `HRN-arxiv.tex` (`arXiv:2101.04611v1`),
+   - *Source location*: `HRN-arxiv.tex` (`arXiv:2101.04611v2`),
      Section 4.2, lines 806–833.
    - *Mathematical detail*: Lines 808–809 state that "the likelihood function
      $L(\bm{\theta} \mid \mathbf{E})$ is the posterior distribution of $\bm{\theta}$" (omitting the

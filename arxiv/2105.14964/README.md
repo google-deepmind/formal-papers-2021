@@ -1,28 +1,29 @@
 # A Capacity Region Outer Bound for the Two-User Perturbative Nonlinear Fiber Optical Channel
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization of **Viswanathan Ramachandran, Astrid Barreiro, Gabriele Liga, and Alex Alvarado**,
 *"A Capacity Region Outer Bound for the Two-User Perturbative Nonlinear Fiber Optical Channel"*,
-`arXiv:2105.14964v1` (2021), in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`,
+`arXiv:2105.14964v3` (2021), in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`) with zero custom axioms.
 
 > **Important Notice — Main Theorem Refuted**: The paper's sole numbered theorem, **Theorem 1**
-> (`Capacity_Bounds_WDM.tex:171–179`, `arXiv:2105.14964v1`), is **false as
+> (`Capacity_Bounds_WDM.tex:171–179`, `arXiv:2105.14964v3`), is **false as
 > stated** under all standing assumptions of Sections II–III (Equations (3)–(6)). This
 > formalization proves all sound definitions, algebraic/geometric properties, and valid Appendix A
 > converse steps, and provides a formal disproof of Theorem 1 under standard Lean axioms in
-> `Papers/arxiv_2105_14964/Theorem1Refutation.lean` (see **Refuted Key Results** below and
-> `## Formalization Notes`).
+> `Papers/arxiv_2105_14964/Theorem1Refutation.lean` (see `## Formalization Notes`).
 
 ## Formalization Notes
 
 The notes below record the formal refutation of Theorem 1, three Appendix A derivation notes, and
 an algebraic observation on Equation (9) for Viswanathan Ramachandran, Astrid Barreiro, Gabriele
 Liga, and Alex Alvarado, *"A Capacity Region Outer Bound for the Two-User Perturbative Nonlinear
-Fiber Optical Channel"*, `arXiv:2105.14964v1` (2021).
+Fiber Optical Channel"*, `arXiv:2105.14964v3` (2021).
 
 ---
 
-### 1. Section III, Theorem 1 (`Capacity_Bounds_WDM.tex:171–179`, `arXiv:2105.14964v1`) — Refutation of Claimed Capacity Region Outer Bound
+### 1. Section III, Theorem 1 (`Capacity_Bounds_WDM.tex:171–179`, `arXiv:2105.14964v3`) — Refutation of Claimed Capacity Region Outer Bound
 
 #### Source Statement
 Theorem 1 (`Capacity_Bounds_WDM.tex:171–179`) states that for the
@@ -91,9 +92,16 @@ on standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 - `Papers.arxiv_2105_14964.not_forall_capacityRegion_subset_outerBoundRegion`: direct negation
   of the universal statement of Theorem 1 under all standing hypotheses.
 
+Downstream results not formalized (depend on Theorem 1): None; Theorem 1 is the sole numbered
+theorem of the paper. The Section IV numerical simulation plots (Figures 2–3, using Table I fiber
+parameters) compare the algebraic formulas $U_1, U_2, U_{\mathrm{sum}}$ against the linear AWGN
+bound and interference-as-noise (IAN) rate; their symbolic definitions, asymptotics, and geometric
+properties are formalized in `Papers/arxiv_2105_14964/OuterBoundRegion.lean` without asserting
+that $\mathcal{R}_{\mathrm{OB}}$ contains $\mathcal{C}$.
+
 ---
 
-### 2. Appendix A, Equation (18) (`Capacity_Bounds_WDM.tex`, lines 273–278, `arXiv:2105.14964v1`)
+### 2. Appendix A, Equation (18) (`Capacity_Bounds_WDM.tex`, lines 273–278, `arXiv:2105.14964v3`)
 
 #### Source Statement
 In Appendix A, Equation (18) (`Capacity_Bounds_WDM.tex`, lines 273–278), the single-user converse
@@ -135,7 +143,7 @@ $$
 
 ---
 
-### 3. Appendix A, Equation (21) (`Capacity_Bounds_WDM.tex`, lines 290–294, `arXiv:2105.14964v1`)
+### 3. Appendix A, Equation (21) (`Capacity_Bounds_WDM.tex`, lines 290–294, `arXiv:2105.14964v3`)
 
 #### Source Statement
 In Appendix A, Equation (21) (lines 290–294), the 4D joint covariance
@@ -168,7 +176,7 @@ $P_{1i}, P_{2i} > 0$ and $g_x \ne 0 \vee g_w \ne 0$.
 
 ---
 
-### 4. Appendix A, Equation (22) (`Capacity_Bounds_WDM.tex`, lines 296–301, `arXiv:2105.14964v1`)
+### 4. Appendix A, Equation (22) (`Capacity_Bounds_WDM.tex`, lines 296–301, `arXiv:2105.14964v3`)
 
 #### Source Statement
 In Appendix A, Equation (22) (`Capacity_Bounds_WDM.tex`, lines 296–301), the multi-symbol sum-rate
@@ -198,7 +206,7 @@ left-hand side of Equation (22) strictly exceed $n U_{\mathrm{sum}}$.
 
 ---
 
-### 5. Section III, Equation (9) (`Capacity_Bounds_WDM.tex:176–178`, `arXiv:2105.14964v1`) — Algebraic Redundancy of the Sum-Rate Inequality
+### 5. Section III, Equation (9) (`Capacity_Bounds_WDM.tex:176–178`, `arXiv:2105.14964v3`) — Algebraic Redundancy of the Sum-Rate Inequality
 
 #### Observation
 In Theorem 1 (Equations (7)–(9)), the AM–GM inequality implies
@@ -219,40 +227,16 @@ redundant over the box constraints $R_1 \le U_1$ and $R_2 \le U_2$.
 - **Title**: *A Capacity Region Outer Bound for the Two-User Perturbative Nonlinear Fiber Optical Channel*
 - **Author(s)**: Viswanathan Ramachandran, Astrid Barreiro, Gabriele Liga, Alex Alvarado
 - **Copyright**: Copyright © 2021 Viswanathan Ramachandran, Astrid Barreiro, Gabriele Liga, Alex Alvarado (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.14964 (`arXiv:2105.14964v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2105.14964 (`arXiv:2105.14964v3`); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-- **Theorem 1** (`Capacity_Bounds_WDM.tex:171–179`, `arXiv:2105.14964v1`) —
-  claimed inclusion $\mathcal{C}(g_{(x)}, g_{(w)}, P_1, P_2, \sigma) \subseteq
-  \mathcal{R}_{\mathrm{OB}}(g_{(x)}, g_{(w)}, P_1, P_2, \sigma)$ for the memoryless approximated
-  channel (Equations (5)–(6)) under per-codeword average power constraints (Equation (3)) — is
-  formally disproved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in
-  `Papers.arxiv_2105_14964.thm_OBwdm_false` (parametric for all $g_{(x)} \ne 0$,
-  $g_{(w)} \ne 0$, $P_1 > 0$, $P_2 > 0$ and all sufficiently large $\sigma \ge \sigma_0$),
-  `Papers.arxiv_2105_14964.thm_OBwdm_false_imaginary_xpm` (purely imaginary Kerr XPM couplings
-  $g_{(x)} = g_{(w)} = i$, $P_1 = P_2 = 1$, $\sigma = 100$),
-  `Papers.arxiv_2105_14964.thm_OBwdm_false_pos_real_gain` (positive real couplings
-  $g_{(x)} = g_{(w)} = 1$, $P_1 = P_2 = 1$, $\sigma = 100$), and
-  `Papers.arxiv_2105_14964.not_forall_capacityRegion_subset_outerBoundRegion` (direct negation
-  of the universal Theorem 1 claim), with standing-hypothesis non-vacuity verified in
-  `Papers.arxiv_2105_14964.exists_standing_hypotheses_witness`; see `## Formalization Notes`.
-
-Downstream results not formalized (depend on refuted Theorem 1): None; Theorem 1 is the sole
-numbered theorem of the paper. The Section IV numerical simulation plots (Figures 2–3, using
-Table I fiber parameters) compare the algebraic formulas $U_1, U_2, U_{\mathrm{sum}}$ against the
-linear AWGN bound and interference-as-noise (IAN) rate; their symbolic definitions, asymptotics,
-and geometric properties are formalized in `Papers/arxiv_2105_14964/OuterBoundRegion.lean` without
-asserting that $\mathcal{R}_{\mathrm{OB}}$ contains $\mathcal{C}$.
 
 ## Mathematical Scope
 
 This formalization uses standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with no
 custom axioms, and covers all sound mathematical definitions, valid converse
-steps, analytical comparisons, and refutation/formalization notes proofs for `arXiv:2105.14964v1`:
+steps, analytical comparisons, and refutation/formalization notes proofs for `arXiv:2105.14964v3`:
 
 - **Section II (Channel Model) & Section III (Memoryless Channel)**:
   First-order regular perturbative discrete-time two-user WDM channel outputs
@@ -305,7 +289,7 @@ steps, analytical comparisons, and refutation/formalization notes proofs for `ar
 
 ## Section-to-Module Mapping
 
-| Source Location (`arXiv:2105.14964v1`) | Mathematical Content | Lean 4 Module | Key Declarations |
+| Source Location (`arXiv:2105.14964v3`) | Mathematical Content | Lean 4 Module | Key Declarations |
 |:--- |:--- |:--- |:--- |
 | Section II, Eqs. (1)–(3); Section III, Eqs. (5)–(6); App. A, Eqs. (13)–(16) | Perturbative and memoryless WDM channels, power definitions, coordinate expansions, 2D/4D Euclidean vectors | `Papers/arxiv_2105_14964/ChannelModel.lean` | `perturbativeOutputY`, `perturbativeOutputZ`, `symbolPower`, `blockAvgPower`, `HasBlockPowerConstraint`, `memlessOutputY`, `memlessOutputZ`, `effectiveGainSq` |
 | Section II, Eq. (3); Section III, Fig. 1, Eq. (4) | Interference channel block codes, per-codeword power constraint, complex Gaussian ASE noise, operational capacity region | `Papers/arxiv_2105_14964/CodingModel.lean` | `TwoUserBlockCode`, `CodeSatisfiesPerCodewordPower`, `blockErrorProb`, `fanoEpsilon`, `complexGaussianNoise`, `blockNoiseLaw`, `IsAchievableRatePair`, `capacityRegion` |

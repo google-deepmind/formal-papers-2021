@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bingli Jiao, Mingxi Yin, Yuli Yang,
-   "Application of Opportunistic Bit to Multilevel Codes", arXiv:2105.11273 (v1),
+   "Application of Opportunistic Bit to Multilevel Codes", arXiv:2105.11273 (v2),
    https://arxiv.org/abs/2105.11273. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ public import Mathlib.Probability.Distributions.Gaussian.Real
 This module formalizes Section I and the signal model, log-likelihood ratio (LLR) detection,
 symbol energy doubling, bandwidth efficiency gain, and Gaussian kernel expectation change of
 variables of Section II-A in Bingli Jiao, Mingxi Yin, and Yuli Yang,
-*"Application of Opportunistic Bit to Multilevel Codes"* (`arXiv:2105.11273v1`):
+*"Application of Opportunistic Bit to Multilevel Codes"* (`arXiv:2105.11273v2`):
 
 * Packet-level spectral/energy efficiency gain factor $\eta = (K_c + K_o)/K_c$ (Section I)
   and the two-dimensional complex AWGN channel relation $\mathbf{z} = \mathbf{x} + \mathbf{n}$

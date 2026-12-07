@@ -1,5 +1,7 @@
 # Influence of Low Frequency Modes on Dynamical Concertedness in Double Proton Transfer Dynamics
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Priyanka Pandey, Shibabrat Naik, and Srihari Keshavamurthy, *"Influence of low frequency modes on dynamical concertedness in double proton transfer dynamics"* (`arXiv:2108.02398v1`, DOI [`10.1016/j.cnsns.2022.106326`](https://doi.org/10.1016/j.cnsns.2022.106326)).
 
 All formal definitions, lemmas, and theorems in `Papers.arxiv_2108_02398` are verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry` placeholders and zero additional axioms.

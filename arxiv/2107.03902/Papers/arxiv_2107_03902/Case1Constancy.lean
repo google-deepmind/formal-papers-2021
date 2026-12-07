@@ -24,7 +24,7 @@ import Mathlib.Topology.Compactness.Compact
 
 This module formalizes the Case-1 deduction from Sections 3 and 4 (lines 678 and 794) of Yating
 Niu, *Liouville type theorem of integral equation with anisotropic structure*
-(`arXiv:2107.03902v1`), under standard Lean axioms:
+(`arXiv:2107.03902v2`), under standard Lean axioms:
 
 If the Kelvin transform of a positive solution $u$ (or coupled solution pair $(u, v)$) is symmetric
 across a hyperplane $x_1 = \lambda$ with $\lambda > 0$, then:

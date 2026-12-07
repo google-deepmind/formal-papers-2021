@@ -33,7 +33,7 @@ import Mathlib.Tactic.NormNum
 Combines the soundness theorem `evalAllChunks_eq` with the kernel evaluations in
 `TernaryCount6to13` and `TernaryCount14_0`–`TernaryCount14_8` to certify every exact value
 `λ_{s,t} = exactTwinCount s t` in Table 3 (`\label{table:lambda}`, `6 ≤ s ≤ 14`) of
-Dudek–Grytczuk–Ruciński, *Long twins in random words* (`arXiv:2112.14197v1`), and proves
+Dudek–Grytczuk–Ruciński, *Long twins in random words* (`arXiv:2112.14197v3`), and proves
 `ρ₁₄ = 27584397 / 66961566 > 0.4119` (`rho14_eq_and_gt`).
 -/
 

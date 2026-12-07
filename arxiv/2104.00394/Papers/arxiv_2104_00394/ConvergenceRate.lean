@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammadreza Doostmohammadian, Usman A.
    Khan, Mohammad Pirani, Themistoklis Charalambous, "Consensus-Based Distributed Estimation in
-   the Presence of Heterogeneous, Time-Invariant Delays", arXiv:2104.00394 (v1),
+   the Presence of Heterogeneous, Time-Invariant Delays", arXiv:2104.00394 (v2),
    https://arxiv.org/abs/2104.00394. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 # Operational Matrix `ε`-Convergence Time and `Θ(1 / (1 - ρ))` Rate Bounds
 
 This module formalizes Section III.C, Eq. (17) and Lemma 2 of
-`arXiv:2104.00394v1` via the operational discrete-time matrix `ε`-convergence horizon
+`arXiv:2104.00394v2` via the operational discrete-time matrix `ε`-convergence horizon
 `matrixConvergenceTime M ε = sInf {K : ℕ | ∀ k ≥ K, ∀ e₀, ‖(M ^ k) *ᵥ e₀‖ ≤ ε * ‖e₀‖}`:
 
 1. **Operational attainment and Gelfand trajectory bounds**:
@@ -72,7 +72,7 @@ This module formalizes Section III.C, Eq. (17) and Lemma 2 of
 
 ## Source correspondence
 
-Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v1`):
+Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v2`):
 * Section III.C, Eq. (17) (`dist_delay12.tex:L314-316`):
   `closedLoopDelayMatrix_uniform_convergenceRate`.
 * Section III.C, Lemma 2 (`dist_delay12.tex:L305-309`):

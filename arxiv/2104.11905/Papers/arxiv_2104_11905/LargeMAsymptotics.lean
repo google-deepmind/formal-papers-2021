@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Piotr Garbaczewski, Vladimir A.
    Stephanovich, "Superharmonic double-well systems with zero-energy ground states: Relevance
-   for diffusive relaxation scenarios", arXiv:2104.11905 (v1), https://arxiv.org/abs/2104.11905,
+   for diffusive relaxation scenarios", arXiv:2104.11905 (v3), https://arxiv.org/abs/2104.11905,
    DOI: https://doi.org/10.5506/APhysPolB.53.3-A2. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -33,7 +33,7 @@ import Mathlib.Tactic.Ring
 
 Formalization of Section II (Eqs. (5)–(15), Figs. 1–5) of Piotr Garbaczewski and Vladimir A.
 Stephanovich, *Superharmonic double-well systems with zero-energy ground states: Relevance for
-diffusive relaxation scenarios* (`arXiv:2104.11905v1`), under standard Lean axioms:
+diffusive relaxation scenarios* (`arXiv:2104.11905v3`), under standard Lean axioms:
 
 - **Monomial potentials, partition function, and boundary gradients** (Eqs. (5)–(8), Figs. 1–2):
   pointwise limits of `U_{2n}` and `𝒱_{2n}`, dominated convergence `Z_{2n} → 2`, limiting

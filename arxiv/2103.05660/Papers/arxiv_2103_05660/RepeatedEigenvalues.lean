@@ -516,7 +516,8 @@ theorem odeTrajectory_repeatedComplex_add {m k : ℕ} (a b : ℝ) (v : Fin (2 * 
   refine odeTrajectory_eq_of_isInvariantSubspace_agree
     (L := Submodule.span ℝ ({v, complexPartner v} : Set (Fin (2 * m) → ℝ))) ?_
     (Submodule.subset_span (Set.mem_insert v _)) ?_ t
-  · intro w hw; obtain ⟨c₁, c₂, rfl⟩ := Submodule.mem_span_pair.mp hw
+  · rw [isInvariantSubspace_iff]
+    intro w hw; obtain ⟨c₁, c₂, rfl⟩ := Submodule.mem_span_pair.mp hw
     rw [mulVec_add, mulVec_smul, mulVec_smul, repeatedComplexBlock_mulVec,
       repeatedComplexBlock_mulVec_complexPartner]
     refine Submodule.mem_span_pair.mpr ⟨c₁ * a + c₂ * (-b), c₁ * b + c₂ * a, ?_⟩
@@ -572,6 +573,7 @@ theorem mem_unidentifiableClass_repeatedComplexBlock_iff {m : ℕ} {a b : ℝ} (
     · rintro _ ⟨k, rfl⟩
       refine pow_mulVec_mem_of_isInvariantSubspace (A := A) ?_
         (Submodule.subset_span (Set.mem_insert x₀ _)) k
+      rw [isInvariantSubspace_iff]
       intro w hw; obtain ⟨c₁, c₂, rfl⟩ := Submodule.mem_span_pair.mp hw
       rw [mulVec_add, mulVec_smul, mulVec_smul, repeatedComplexBlock_mulVec,
         repeatedComplexBlock_mulVec_complexPartner]

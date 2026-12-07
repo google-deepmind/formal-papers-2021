@@ -11,7 +11,7 @@ module
 -/
 
 public import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
-public import Papers.arxiv_2107_02626.SystemModel
+public import Papers.arxiv_2107_02626.DEFixedPointAnalysis
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
 import Mathlib.Topology.Order.IntermediateValue
@@ -27,9 +27,10 @@ Symeon Chatzinotas, *Asymptotic Analysis of Max-Min Weighted SINR for IRS-Assist
 with Hardware Impairments* (`arXiv:2107.02626v1`).
 
 All definitions and proofs are carried out under standard Lean axioms on canonical real vector
-and matrix spaces, building on `SystemModel`, `TauCeti`'s Perron–Frobenius theory for positive
-and primitive matrices (`Matrix.exists_mulVec_eq_smul_of_pos`,
-`Matrix.IsPrimitive.norm_lt_of_mem_spectrum`), and Gelfand's spectral radius formula.
+and matrix spaces, building on `SystemModel`, `ReceiverAndDE`, `DEFixedPointAnalysis`,
+`HilbertContraction`, `TauCeti`'s Perron–Frobenius theory for positive and primitive matrices
+(`Matrix.exists_mulVec_eq_smul_of_pos`, `Matrix.IsPrimitive.norm_lt_of_mem_spectrum`), and Gelfand's
+spectral radius formula.
 
 ## Main declarations
 
@@ -46,35 +47,37 @@ and primitive matrices (`Matrix.exists_mulVec_eq_smul_of_pos`,
   `proposition2_fixed_point_iter_geometric_convergence`: Unique positive closed-form power
   allocation for fixed $\tau$ and exact geometric contraction $(\kappa_{\mathrm{UE}} \tau \eta_j)^t$
   of the fixed-$\tau$ affine iteration.
-- `proposition2_existsUnique_optimal_power`: Existence, uniqueness, fixed-point characterization,
-  and global max-min optimality of $(\bar{\tau}^\star, \mathbf{p}^\star)$ over all strictly
-  positive budget-feasible power vectors.
-- `powerFixedPointMatrix_pos`, `powerFixedPointMatrix_isPrimitive`,
-  `normalizedPowerIterTauEst`, `normalizedPowerIterStep`,
-  `proposition2_normalized_power_iter_geometric_convergence`: Strict positivity and primitivity of
-  the power fixed-point matrix and quantitative geometric convergence of the budget-normalized
-  Perron–Frobenius power iteration (without knowing $\bar{\tau}^\star$ in advance, following
-  [Krause2001, Thm. 1 remark]) to $(\mathbf{p}^\star, \bar{\tau}^\star)$.
+- `proposition2_existsUnique_optimal_power_fixedDelta`,
+  `proposition2_normalized_power_iter_geometric_convergence_fixedDelta`: Fixed-$\boldsymbol{\delta}$
+  Proposition 2 existence, uniqueness, global max-min optimality, and Perron–Frobenius geometric
+  convergence matching the fixed-$\boldsymbol{\delta}$ derivation.
+- `coupledDeDelta`, `coupledPowerFixedPointMatrix`, `coupledNormalizedPowerIterTauEst`,
+  `coupledNormalizedPowerIterStep`, `proposition2_existsUnique_optimal_power`,
+  `proposition2_normalized_power_iter_geometric_convergence`: Fully coupled Proposition 2 with
+  $\boldsymbol{\delta}(\mathbf{p})$ determined self-consistently by `deDeltaTrueFixedPoint`,
+  proving existence, uniqueness, global max-min optimality, and geometric convergence of the coupled
+  normalized power iteration via Hilbert's projective metric contraction (`HilbertContraction`).
 - `errata_proposition2_unnormalized_budget_counterexample`: Concrete $M = 2, K = 2, p_{\max} = 1$
-  counterexample showing the missing $\frac{1}{M p_{\max}}$ budget normalization in
-  `\label{Prop1Equation}`.
+  counterexample showing the missing $\frac{1}{M p_{\max}}$ budget normalization in Eq. (18).
 
 ## Source correspondence
 
-- Section IV, Proposition 2 (`\label{PropositionP}`, `\label{Prop1Equation}` and proof display):
+- Section IV, Proposition 2 (Eq. (18) and proof display):
   `vecHadamard`, `onesVec`, `uVec`, `onesMulTranspose`,
   `proposition2_deWeightedSINR_eq_hadamard_form`, `powerFixedPointMatrix`,
   `powerFixedPointMatrixUnitBudget`, `proposition2_fixed_point_iff`,
   `proposition2_fixed_point_unit_budget_iff`, `optimalPowerClosedForm`,
   `powerFixedPointIterStep`, `proposition2_fixed_point_iter_geometric_convergence`,
-  `proposition2_existsUnique_optimal_power`, `powerFixedPointMatrix_isPrimitive`,
-  `normalizedPowerIterStep`, `proposition2_normalized_power_iter_geometric_convergence`.
+  `proposition2_existsUnique_optimal_power_fixedDelta`, `powerFixedPointMatrix_isPrimitive`,
+  `normalizedPowerIterStep`, `proposition2_normalized_power_iter_geometric_convergence_fixedDelta`,
+  `coupledDeDelta`, `coupledPowerFixedPointMatrix`, `coupledNormalizedPowerIterTauEst`,
+  `coupledNormalizedPowerIterStep`, `proposition2_existsUnique_optimal_power`,
+  `proposition2_normalized_power_iter_geometric_convergence`.
 
 ## Formalization notes
 
 - In Proposition 2, substituting the active sum-power constraint
-  $\frac{1}{M}\boldsymbol{\beta}^{\mathsf{T}}\mathbf{p}^\star = p_{\max}$ from
-  `\label{Maximization3}` as
+  $\frac{1}{M}\boldsymbol{\beta}^{\mathsf{T}}\mathbf{p}^\star = p_{\max}$ from Eq. (10) as
   $1 = \frac{1}{M p_{\max}}\boldsymbol{\beta}^{\mathsf{T}}\mathbf{p}^\star$ requires the factor
   $\frac{1}{M p_{\max}}$ multiplying $\mathbf{1}\boldsymbol{\beta}^{\mathsf{T}}$; see
   `errata_proposition2_unnormalized_budget_counterexample`.
@@ -85,6 +88,7 @@ public section
 namespace Papers.arxiv_2107_02626
 
 open Matrix BigOperators
+open scoped ComplexOrder
 
 /-! ## Section 1: Hadamard Reformulation and Fixed-Point Optimality Equations -/
 
@@ -462,17 +466,14 @@ private theorem deWeightedSINR_lt_iff {κUE ηj δj x₁ x₂ : ℝ}
   rw [lt_iff_le_not_ge, deWeightedSINR_le_iff hκ hη hδ hx₁ hx₂,
     deWeightedSINR_le_iff hκ hη hδ hx₂ hx₁, ← lt_iff_le_not_ge]
 
-/-- Existence, uniqueness, fixed-point characterization, and global max-min optimality of the
-optimal deterministic equivalent power allocation $(\bar{\tau}^\star, \mathbf{p}^\star)$ in
-Proposition 2: over all strictly positive power vectors satisfying the weighted sum-power
-constraint $\frac{1}{M}\boldsymbol{\beta}^{\mathsf{T}}\mathbf{p} \le p_{\max}$, the unique
-solution $(\bar{\tau}^\star, \mathbf{p}^\star)$ saturates the sum-power budget, equalizes all
-users' weighted DE SINRs to $\bar{\tau}^\star$, satisfies the fixed-point equation
-$\frac{1}{\bar{\tau}^\star}\mathbf{p}^\star =
-\mathrm{powerFixedPointMatrix}(\kappa_{\mathrm{UE}}, M, p_{\max}, \boldsymbol{\eta},
-\boldsymbol{\delta}, \boldsymbol{\beta})\mathbf{p}^\star$, and strictly uniquely maximizes
+/-- Fixed-$\boldsymbol{\delta}$ existence, uniqueness, fixed-point characterization, and global
+max-min optimality of $(\bar{\tau}^\star, \mathbf{p}^\star)$ in Proposition 2 (treating
+$\boldsymbol{\delta}$ as fixed): over all strictly positive power vectors satisfying
+$\frac{1}{M}\boldsymbol{\beta}^{\mathsf{T}}\mathbf{p} \le p_{\max}$, the unique solution
+$(\bar{\tau}^\star, \mathbf{p}^\star)$ saturates the sum-power budget, equalizes weighted DE
+SINRs to $\bar{\tau}^\star$, satisfies the fixed-point equation, and uniquely maximizes
 $\min_j \bar{\gamma}_j / \eta_j$. -/
-theorem proposition2_existsUnique_optimal_power
+theorem proposition2_existsUnique_optimal_power_fixedDelta
     {k : Type*} [Fintype k] [Nonempty k] [DecidableEq k]
     {κUE : ℝ} (hκ : 0 ≤ κUE) {M : ℕ} (hM : 1 ≤ M) {pmax : ℝ} (hpmax : 0 < pmax)
     {η δ β : k → ℝ} (hη : ∀ j, 0 < η j) (hδ : ∀ j, 0 < δ j) (hβ : ∀ j, 0 < β j) :
@@ -933,12 +934,12 @@ private lemma positive_perronProjection_exp_bound {k : Type*} [Fintype k] [Nonem
     _ ≤ ‖(r⁻¹ • A) ^ t - P‖ := Matrix.norm_apply_le_linfty_opNorm _ i j
     _ ≤ C * ρ ^ t := hop
 
-/-- Quantitative geometric convergence of the budget-normalized Perron–Frobenius power iteration
-(Proposition 2, following [Krause2001, Thm. 1 remark]): starting from ANY strictly positive
-initial power vector $\mathbf{p}^{(0)} > \mathbf{0}$, the normalized iterates $\mathbf{p}^{(t)}$
-and the budget-ratio estimates $\hat{\tau}(\mathbf{p}^{(t)})$ converge geometrically fast to the
-unique optimal pair $(\mathbf{p}^\star, \bar{\tau}^\star)$. -/
-theorem proposition2_normalized_power_iter_geometric_convergence
+/-- Fixed-$\boldsymbol{\delta}$ quantitative geometric convergence of the budget-normalized
+Perron–Frobenius power iteration (Proposition 2, treating $\boldsymbol{\delta}$ as fixed,
+following [Krause2001, Thm. 1 remark]): starting from ANY strictly positive initial power vector
+$\mathbf{p}^{(0)} > \mathbf{0}$, the normalized iterates converge geometrically fast to
+$(\mathbf{p}^\star, \bar{\tau}^\star)$. -/
+theorem proposition2_normalized_power_iter_geometric_convergence_fixedDelta
     {k : Type*} [Fintype k] [Nonempty k] [DecidableEq k]
     {κUE : ℝ} (hκ : 0 ≤ κUE) {M : ℕ} (hM : 1 ≤ M) {pmax : ℝ} (hpmax : 0 < pmax)
     {η δ β : k → ℝ} (hη : ∀ j, 0 < η j) (hδ : ∀ j, 0 < δ j) (hβ : ∀ j, 0 < β j)
@@ -1172,5 +1173,275 @@ theorem proposition2_normalized_power_iter_geometric_convergence
           (mul_le_mul_of_nonneg_left hsub_le hτ.le)
           (mul_pos hm₀_pos hBpos) (hβq_lower (t + 1))
       _ = C' * ρ ^ t := by dsimp only [C']; ring
+
+/-! ## Section 4: Coupled Proposition 2 with Power-Dependent Fixed-Point `δ(p)` -/
+
+/-- Coupled power-allocation fixed-point matrix evaluated at $\boldsymbol{\delta}(\mathbf{p}) =
+\mathrm{coupledDeDelta}(\kappa_{\mathrm{UE}}, \kappa_{\mathrm{BS}}, \sigma^2, \mathbf{R},
+\mathbf{p})$. -/
+noncomputable def coupledPowerFixedPointMatrix {M K : ℕ} (κUE κBS σSq pmax : ℝ)
+    (η : Fin K → ℝ) (R : Fin K → Matrix (Fin M) (Fin M) ℂ) (β p : Fin K → ℝ) :
+    Matrix (Fin K) (Fin K) ℝ :=
+  powerFixedPointMatrix κUE M pmax η (coupledDeDelta κUE κBS σSq R p) β
+
+/-- Definitional unfolding of `coupledPowerFixedPointMatrix`. -/
+theorem coupledPowerFixedPointMatrix_def {M K : ℕ} (κUE κBS σSq pmax : ℝ)
+    (η : Fin K → ℝ) (R : Fin K → Matrix (Fin M) (Fin M) ℂ) (β p : Fin K → ℝ) :
+    coupledPowerFixedPointMatrix κUE κBS σSq pmax η R β p =
+      powerFixedPointMatrix κUE M pmax η (coupledDeDelta κUE κBS σSq R p) β := by
+  rfl
+
+/-- Coupled Rayleigh-budget estimate $\hat{\tau}(\mathbf{p}) =
+\frac{M p_{\max}}{\boldsymbol{\beta}^{\mathsf{T}}(\mathbf{A}(\mathbf{p})\mathbf{p})}$. -/
+noncomputable def coupledNormalizedPowerIterTauEst {M K : ℕ} (κUE κBS σSq pmax : ℝ)
+    (η : Fin K → ℝ) (R : Fin K → Matrix (Fin M) (Fin M) ℂ) (β p : Fin K → ℝ) : ℝ :=
+  normalizedPowerIterTauEst κUE M pmax η (coupledDeDelta κUE κBS σSq R p) β p
+
+/-- Definitional unfolding of `coupledNormalizedPowerIterTauEst`. -/
+theorem coupledNormalizedPowerIterTauEst_def {M K : ℕ} (κUE κBS σSq pmax : ℝ)
+    (η : Fin K → ℝ) (R : Fin K → Matrix (Fin M) (Fin M) ℂ) (β p : Fin K → ℝ) :
+    coupledNormalizedPowerIterTauEst κUE κBS σSq pmax η R β p =
+      normalizedPowerIterTauEst κUE M pmax η (coupledDeDelta κUE κBS σSq R p) β p := by
+  rfl
+
+/-- Coupled budget-normalized power iteration step recomputing
+$\boldsymbol{\delta}(\mathbf{p}^{(t)})$ at each iteration:
+$\mathbf{p}^{(t+1)} = \frac{M p_{\max}}{\boldsymbol{\beta}^{\mathsf{T}}
+(\mathbf{A}(\mathbf{p}^{(t)})\mathbf{p}^{(t)})}\mathbf{A}(\mathbf{p}^{(t)})\mathbf{p}^{(t)}$. -/
+noncomputable def coupledNormalizedPowerIterStep {M K : ℕ} (κUE κBS σSq pmax : ℝ)
+    (η : Fin K → ℝ) (R : Fin K → Matrix (Fin M) (Fin M) ℂ) (β p : Fin K → ℝ) : Fin K → ℝ :=
+  normalizedPowerIterStep κUE M pmax η (coupledDeDelta κUE κBS σSq R p) β p
+
+/-- Definitional unfolding of `coupledNormalizedPowerIterStep`. -/
+theorem coupledNormalizedPowerIterStep_def {M K : ℕ} (κUE κBS σSq pmax : ℝ)
+    (η : Fin K → ℝ) (R : Fin K → Matrix (Fin M) (Fin M) ℂ) (β p : Fin K → ℝ) :
+    coupledNormalizedPowerIterStep κUE κBS σSq pmax η R β p =
+      normalizedPowerIterStep κUE M pmax η (coupledDeDelta κUE κBS σSq R p) β p := by
+  rfl
+
+/-- Fully coupled Proposition 2 (Section IV): with $\delta_j(\mathbf{p}) =
+\mathrm{deDeltaTrueFixedPoint}(\kappa_{\mathrm{UE}}, \kappa_{\mathrm{BS}}, \sigma^2, \mathbf{p},
+\mathbf{R}, j, j)$ determined self-consistently by the DE resolvent fixed-point equation, there
+exists a unique strictly positive optimal power allocation $(\bar{\tau}^\star, \mathbf{p}^\star)$
+that saturates $\frac{1}{M}\boldsymbol{\beta}^{\mathsf{T}}\mathbf{p}^\star = p_{\max}$, equalizes
+all users' coupled DE weighted SINRs to $\bar{\tau}^\star$, solves the fixed-point equation
+$\frac{1}{\bar{\tau}^\star}\mathbf{p}^\star =
+\mathrm{coupledPowerFixedPointMatrix}(\mathbf{p}^\star)\mathbf{p}^\star$, and strictly uniquely
+maximizes $\min_j \bar{\gamma}_j(\mathbf{p}, \boldsymbol{\delta}(\mathbf{p})) / \eta_j$ over all
+strictly positive budget-feasible power vectors. -/
+theorem proposition2_existsUnique_optimal_power {M K : ℕ} (hM : 1 ≤ M) [NeZero K]
+    {κUE κBS σSq pmax : ℝ} (hκUE : 0 ≤ κUE) (hκBS : 0 ≤ κBS) (hσ : 0 < σSq) (hpmax : 0 < pmax)
+    {η β : Fin K → ℝ} (hη : ∀ j, 0 < η j) (hβ : ∀ j, 0 < β j)
+    {R : Fin K → Matrix (Fin M) (Fin M) ℂ} (hR : ∀ j, (R j).PosSemidef) (hRne : ∀ j, R j ≠ 0) :
+    let δ := coupledDeDelta κUE κBS σSq R
+    ∃ τstar : ℝ, ∃ pstar : Fin K → ℝ,
+      0 < τstar ∧
+      (∀ j, 0 < pstar j) ∧
+      (1 / (M : ℝ)) * (∑ i : Fin K, β i * pstar i) = pmax ∧
+      (∀ j, deWeightedSINR κUE η pstar (δ pstar) j = τstar) ∧
+      (1 / τstar) • pstar = coupledPowerFixedPointMatrix κUE κBS σSq pmax η R β pstar *ᵥ pstar ∧
+      (∀ p : Fin K → ℝ, (∀ j, 0 < p j) → (1 / (M : ℝ)) * (∑ i : Fin K, β i * p i) ≤ pmax →
+        minWeightedSINR η (deSINR κUE p (δ p)) ≤ τstar ∧
+          (minWeightedSINR η (deSINR κUE p (δ p)) = τstar ↔ p = pstar)) ∧
+      (∀ τ' : ℝ, ∀ p' : Fin K → ℝ, 0 < τ' → (∀ j, 0 < p' j) →
+        (1 / (M : ℝ)) * (∑ i : Fin K, β i * p' i) = pmax →
+        (∀ j, deWeightedSINR κUE η p' (δ p') j = τ') →
+        τ' = τstar ∧ p' = pstar) := by
+  intro δ
+  have hMpos : (0 : ℝ) < M := Nat.cast_pos.mpr (by omega)
+  have hBpos : 0 < (M : ℝ) * pmax := mul_pos hMpos hpmax
+  obtain ⟨pstar, hpstar_pos, hpstar_sum, hTpstar, _⟩ :=
+    coupledDeDelta_hilbert_fixed_point hM hκUE hκBS hσ hpmax hη hβ hR hRne
+  let F : (Fin K → ℝ) → (Fin K → ℝ) := fun p j ↦ η j * (κUE * p j + 1 / δ p j)
+  have hδ_pos : ∀ j, 0 < δ pstar j := fun j ↦ by
+    dsimp only [δ]; rw [coupledDeDelta_def]
+    exact deDeltaTrueFixedPoint_pos hM hκUE hκBS hσ (fun i ↦ (hpstar_pos i).le) hR (hRne j)
+  have hF_pos : ∀ j, 0 < F pstar j := fun j ↦
+    mul_pos (hη j) (add_pos_of_nonneg_of_pos (mul_nonneg hκUE (hpstar_pos j).le)
+      (one_div_pos.mpr (hδ_pos j)))
+  have hS_pos : 0 < ∑ i : Fin K, β i * F pstar i :=
+    Finset.sum_pos (fun i _ ↦ mul_pos (hβ i) (hF_pos i)) Finset.univ_nonempty
+  let τstar : ℝ := ((M : ℝ) * pmax) / ∑ i : Fin K, β i * F pstar i
+  have hτ_pos : 0 < τstar := div_pos hBpos hS_pos
+  have hbudget : (1 / (M : ℝ)) * ∑ i : Fin K, β i * pstar i = pmax := by
+    rw [hpstar_sum]; have hM' := hMpos.ne'; field_simp
+  have hApstar_eq_F : coupledPowerFixedPointMatrix κUE κBS σSq pmax η R β pstar *ᵥ pstar =
+      F pstar := by
+    ext j
+    rw [coupledPowerFixedPointMatrix_def, powerFixedPointMatrix_mulVec_apply, hpstar_sum]
+    have hMp' := hBpos.ne'; have hδ' := (hδ_pos j).ne'
+    dsimp only [F, δ] at hδ' ⊢; field_simp
+  have hfp : (1 / τstar) • pstar =
+      coupledPowerFixedPointMatrix κUE κBS σSq pmax η R β pstar *ᵥ pstar := by
+    have hpstar_eq_τF : pstar = τstar • F pstar := hTpstar.symm
+    calc (1 / τstar) • pstar = (1 / τstar) • (τstar • F pstar) := by rw [← hpstar_eq_τF]
+      _ = F pstar := by rw [smul_smul, one_div_mul_cancel hτ_pos.ne', one_smul]
+      _ = coupledPowerFixedPointMatrix κUE κBS σSq pmax η R β pstar *ᵥ pstar :=
+          hApstar_eq_F.symm
+  have hsinr : ∀ j, deWeightedSINR κUE η pstar (δ pstar) j = τstar :=
+    (proposition2_fixed_point_iff κUE M pmax τstar η (δ pstar) β pstar hη hδ_pos hτ_pos hBpos
+      hbudget).mpr hfp
+  obtain ⟨hglob, huniq⟩ :=
+    coupledDeDelta_glob_and_uniq hM hκUE hκBS hσ hη hβ hR hRne hpstar_pos hbudget hsinr
+  exact ⟨τstar, pstar, hτ_pos, hpstar_pos, hbudget, hsinr, hfp, hglob, huniq⟩
+
+/-- Fully coupled quantitative geometric convergence of the normalized power iteration in
+Proposition 2 (Section IV, following [Krause2001, Thm. 1 remark]): recomputing
+$\boldsymbol{\delta}(\mathbf{p}^{(t)})$ via `deDeltaTrueFixedPoint` at every step from ANY
+strictly positive initial power vector $\mathbf{p}^{(0)} > \mathbf{0}$, both $\mathbf{p}^{(t)}$
+and $\hat{\tau}(\mathbf{p}^{(t)})$ converge geometrically fast to $(\mathbf{p}^\star,
+\bar{\tau}^\star)$. -/
+theorem proposition2_normalized_power_iter_geometric_convergence {M K : ℕ} (hM : 1 ≤ M)
+    [NeZero K] {κUE κBS σSq pmax : ℝ} (hκUE : 0 ≤ κUE) (hκBS : 0 ≤ κBS) (hσ : 0 < σSq)
+    (hpmax : 0 < pmax) {η β : Fin K → ℝ} (hη : ∀ j, 0 < η j) (hβ : ∀ j, 0 < β j)
+    {R : Fin K → Matrix (Fin M) (Fin M) ℂ} (hR : ∀ j, (R j).PosSemidef) (hRne : ∀ j, R j ≠ 0)
+    {τstar : ℝ} {pstar : Fin K → ℝ} (hpstar : ∀ j, 0 < pstar j)
+    (hbudget : (1 / (M : ℝ)) * (∑ i : Fin K, β i * pstar i) = pmax)
+    (hsinr : ∀ j, deWeightedSINR κUE η pstar (coupledDeDelta κUE κBS σSq R pstar) j = τstar)
+    {p : ℕ → Fin K → ℝ} (hp0 : ∀ j, 0 < p 0 j)
+    (hiter : ∀ t : ℕ, p (t + 1) = coupledNormalizedPowerIterStep κUE κBS σSq pmax η R β (p t)) :
+    ∃ ρ ∈ Set.Ioo (0 : ℝ) 1, ∃ C > 0, ∃ C' > 0,
+      ∀ t ≥ 1,
+        (∀ j, |p t j - pstar j| ≤ C * ρ ^ t) ∧
+          |coupledNormalizedPowerIterTauEst κUE κBS σSq pmax η R β (p t) - τstar| ≤ C' * ρ ^ t := by
+  let δ := coupledDeDelta κUE κBS σSq R
+  let F : (Fin K → ℝ) → (Fin K → ℝ) := fun x j ↦ η j * (κUE * x j + 1 / δ x j)
+  let B_bud : ℝ := (M : ℝ) * pmax
+  have hMpos : (0 : ℝ) < M := Nat.cast_pos.mpr (by omega)
+  have hBpos : 0 < B_bud := mul_pos hMpos hpmax
+  obtain ⟨pstar_hc, hpstar_hc_pos, hpstar_hc_sum, hTpstar_hc, hconv⟩ :=
+    coupledDeDelta_hilbert_fixed_point hM hκUE hκBS hσ hpmax hη hβ hR hRne
+  have hpstar_hc_eq : pstar_hc = pstar ∧ B_bud / ∑ i : Fin K, β i * F pstar_hc i = τstar := by
+    have hδ_hc : ∀ j, 0 < δ pstar_hc j := fun j ↦ by
+      dsimp only [δ]; rw [coupledDeDelta_def]
+      exact deDeltaTrueFixedPoint_pos hM hκUE hκBS hσ (fun i ↦ (hpstar_hc_pos i).le) hR (hRne j)
+    have hF_hc_pos : 0 < ∑ i : Fin K, β i * F pstar_hc i :=
+      Finset.sum_pos (fun i _ ↦ mul_pos (hβ i) (mul_pos (hη i)
+        (add_pos_of_nonneg_of_pos (mul_nonneg hκUE (hpstar_hc_pos i).le)
+          (one_div_pos.mpr (hδ_hc i))))) Finset.univ_nonempty
+    let τ_hc : ℝ := B_bud / ∑ i : Fin K, β i * F pstar_hc i
+    have hτ_hc_pos : 0 < τ_hc := div_pos hBpos hF_hc_pos
+    have hbud_hc : (1 / (M : ℝ)) * ∑ i : Fin K, β i * pstar_hc i = pmax := by
+      rw [hpstar_hc_sum]; have hM' := hMpos.ne'; field_simp
+    have hfp_hc : (1 / τ_hc) • pstar_hc =
+        coupledPowerFixedPointMatrix κUE κBS σSq pmax η R β pstar_hc *ᵥ pstar_hc := by
+      have hA : coupledPowerFixedPointMatrix κUE κBS σSq pmax η R β pstar_hc *ᵥ pstar_hc =
+          F pstar_hc := by
+        ext j
+        rw [coupledPowerFixedPointMatrix_def, powerFixedPointMatrix_mulVec_apply, hpstar_hc_sum]
+        have h1 := hBpos.ne'; have h2 := (hδ_hc j).ne'
+        dsimp only [F, δ] at h2 ⊢; field_simp
+      have hpstar_hc_eq_τF : pstar_hc = τ_hc • F pstar_hc := hTpstar_hc.symm
+      calc (1 / τ_hc) • pstar_hc = (1 / τ_hc) • (τ_hc • F pstar_hc) := by rw [← hpstar_hc_eq_τF]
+        _ = F pstar_hc := by rw [smul_smul, one_div_mul_cancel hτ_hc_pos.ne', one_smul]
+        _ = coupledPowerFixedPointMatrix κUE κBS σSq pmax η R β pstar_hc *ᵥ pstar_hc := hA.symm
+    have hsinr_hc : ∀ j, deWeightedSINR κUE η pstar_hc (δ pstar_hc) j = τ_hc :=
+      (proposition2_fixed_point_iff κUE M pmax τ_hc η (δ pstar_hc) β pstar_hc hη hδ_hc hτ_hc_pos
+        hBpos hbud_hc).mpr hfp_hc
+    obtain ⟨_, huniq⟩ :=
+      coupledDeDelta_glob_and_uniq hM hκUE hκBS hσ hη hβ hR hRne hpstar hbudget hsinr
+    obtain ⟨hτeq, hpeq⟩ := huniq τ_hc pstar_hc hτ_hc_pos hpstar_hc_pos hbud_hc hsinr_hc
+    exact ⟨hpeq, hτeq⟩
+  have hstep_pos_sum : ∀ x : Fin K → ℝ, (∀ j, 0 < x j) →
+      (∀ j, 0 < coupledNormalizedPowerIterStep κUE κBS σSq pmax η R β x j) ∧
+        (∑ i : Fin K, β i * coupledNormalizedPowerIterStep κUE κBS σSq pmax η R β x i = B_bud) := by
+    intro x hx
+    have hδx : ∀ j, 0 < δ x j := fun j ↦ by
+      dsimp only [δ]; rw [coupledDeDelta_def]
+      exact deDeltaTrueFixedPoint_pos hM hκUE hκBS hσ (fun i ↦ (hx i).le) hR (hRne j)
+    have hApos : ∀ i j, 0 < coupledPowerFixedPointMatrix κUE κBS σSq pmax η R β x i j :=
+      powerFixedPointMatrix_pos hκUE hM hpmax hη hδx hβ
+    have hAx_pos : ∀ j, 0 < (coupledPowerFixedPointMatrix κUE κBS σSq pmax η R β x *ᵥ x) j :=
+      fun j ↦ Finset.sum_pos (fun i _ ↦ mul_pos (hApos j i) (hx i)) Finset.univ_nonempty
+    have hS_pos : 0 < ∑ i : Fin K,
+        β i * (coupledPowerFixedPointMatrix κUE κBS σSq pmax η R β x *ᵥ x) i :=
+      Finset.sum_pos (fun i _ ↦ mul_pos (hβ i) (hAx_pos i)) Finset.univ_nonempty
+    refine ⟨fun j ↦ ?_, ?_⟩
+    · rw [coupledNormalizedPowerIterStep_def, normalizedPowerIterStep_def,
+        ← coupledPowerFixedPointMatrix_def]
+      exact mul_pos (div_pos hBpos hS_pos) (hAx_pos j)
+    · rw [coupledNormalizedPowerIterStep_def, normalizedPowerIterStep_def,
+        ← coupledPowerFixedPointMatrix_def]
+      change ∑ i : Fin K, β i * ((B_bud / ∑ l : Fin K, β l *
+        (coupledPowerFixedPointMatrix κUE κBS σSq pmax η R β x *ᵥ x) l) *
+        (coupledPowerFixedPointMatrix κUE κBS σSq pmax η R β x *ᵥ x) i) = B_bud
+      have hfactor : ∀ i : Fin K, β i * ((B_bud / ∑ l : Fin K, β l *
+          (coupledPowerFixedPointMatrix κUE κBS σSq pmax η R β x *ᵥ x) l) *
+          (coupledPowerFixedPointMatrix κUE κBS σSq pmax η R β x *ᵥ x) i) =
+          (B_bud / ∑ l : Fin K, β l *
+            (coupledPowerFixedPointMatrix κUE κBS σSq pmax η R β x *ᵥ x) l) *
+          (β i * (coupledPowerFixedPointMatrix κUE κBS σSq pmax η R β x *ᵥ x) i) :=
+        fun i ↦ by ring
+      simp_rw [hfactor, ← Finset.mul_sum]
+      exact div_mul_cancel₀ B_bud hS_pos.ne'
+  let q : ℕ → Fin K → ℝ := fun t ↦ p (t + 1)
+  have hq_prop : ∀ t : ℕ, (∀ j, 0 < q t j) ∧ ∑ i : Fin K, β i * q t i = B_bud := by
+    intro t
+    induction t with
+    | zero =>
+      change (∀ j, 0 < p 1 j) ∧ ∑ i : Fin K, β i * p 1 i = B_bud
+      rw [hiter 0]; exact hstep_pos_sum (p 0) hp0
+    | succ t ih =>
+      change (∀ j, 0 < p (t + 2) j) ∧ ∑ i : Fin K, β i * p (t + 2) i = B_bud
+      rw [hiter (t + 1)]; exact hstep_pos_sum (q t) ih.1
+  have hA_eq_F : ∀ t : ℕ,
+      coupledPowerFixedPointMatrix κUE κBS σSq pmax η R β (q t) *ᵥ q t = F (q t) := by
+    intro t; ext j
+    have hδq : 0 < δ (q t) j := by
+      dsimp only [δ]; rw [coupledDeDelta_def]
+      exact deDeltaTrueFixedPoint_pos hM hκUE hκBS hσ (fun i ↦ ((hq_prop t).1 i).le) hR (hRne j)
+    rw [coupledPowerFixedPointMatrix_def, powerFixedPointMatrix_mulVec_apply, (hq_prop t).2]
+    have h1 := hBpos.ne'; have h2 := hδq.ne'
+    dsimp only [F, δ] at h2 ⊢; field_simp; ring
+  have hq_iter : ∀ t : ℕ, q (t + 1) = (B_bud / ∑ i : Fin K, β i * F (q t) i) • F (q t) := by
+    intro t
+    change p (t + 2) = _
+    rw [hiter (t + 1), coupledNormalizedPowerIterStep_def, normalizedPowerIterStep_def,
+      ← coupledPowerFixedPointMatrix_def]
+    change (B_bud / ∑ i : Fin K, β i *
+      (coupledPowerFixedPointMatrix κUE κBS σSq pmax η R β (q t) *ᵥ q t) i) •
+      (coupledPowerFixedPointMatrix κUE κBS σSq pmax η R β (q t) *ᵥ q t) = _
+    rw [hA_eq_F t]
+  obtain ⟨ρ, hρ, Cq, hCq, Cq', hCq', hq_err⟩ := hconv q (hq_prop 0).1 hq_iter
+  let d₁ := Finset.univ.sup' Finset.univ_nonempty fun j : Fin K ↦ |p 1 j - pstar j|
+  let C : ℝ := max (Cq / ρ) (d₁ / ρ)
+  let C' : ℝ := max (Cq' / ρ)
+    (|coupledNormalizedPowerIterTauEst κUE κBS σSq pmax η R β (p 1) - τstar| / ρ)
+  have hC_pos : 0 < C := lt_of_lt_of_le (div_pos hCq hρ.1) (le_max_left _ _)
+  have hC'_pos : 0 < C' := lt_of_lt_of_le (div_pos hCq' hρ.1) (le_max_left _ _)
+  refine ⟨ρ, hρ, C, hC_pos, C', hC'_pos, fun t ht ↦ ?_⟩
+  rcases Nat.eq_or_lt_of_le ht with rfl | ht2
+  · refine ⟨fun j ↦ ?_, ?_⟩
+    · calc |p 1 j - pstar j| ≤ d₁ := Finset.le_sup' (fun j ↦ |p 1 j - pstar j|) (Finset.mem_univ j)
+        _ = (d₁ / ρ) * ρ ^ 1 := by rw [pow_one, div_mul_cancel₀ _ hρ.1.ne']
+        _ ≤ C * ρ ^ 1 := mul_le_mul_of_nonneg_right (le_max_right _ _) (pow_nonneg hρ.1.le 1)
+    · calc |coupledNormalizedPowerIterTauEst κUE κBS σSq pmax η R β (p 1) - τstar| =
+            (|coupledNormalizedPowerIterTauEst κUE κBS σSq pmax η R β (p 1) - τstar| / ρ) *
+              ρ ^ 1 := by rw [pow_one, div_mul_cancel₀ _ hρ.1.ne']
+        _ ≤ C' * ρ ^ 1 := mul_le_mul_of_nonneg_right (le_max_right _ _) (pow_nonneg hρ.1.le 1)
+  · obtain ⟨u, hu, rfl⟩ : ∃ u ≥ 1, t = u + 1 := ⟨t - 1, by omega, by omega⟩
+    obtain ⟨hqu, hτu⟩ := hq_err u hu
+    have hpow : ρ ^ u = ρ⁻¹ * ρ ^ (u + 1) := by
+      rw [pow_succ', ← mul_assoc, inv_mul_cancel₀ hρ.1.ne', one_mul]
+    have hτ_eq : coupledNormalizedPowerIterTauEst κUE κBS σSq pmax η R β (p (u + 1)) =
+        B_bud / ∑ i : Fin K, β i * F (q u) i := by
+      rw [coupledNormalizedPowerIterTauEst_def, normalizedPowerIterTauEst_def,
+        ← coupledPowerFixedPointMatrix_def]
+      change B_bud / ∑ i : Fin K, β i *
+        (coupledPowerFixedPointMatrix κUE κBS σSq pmax η R β (q u) *ᵥ q u) i = _
+      rw [hA_eq_F u]
+    refine ⟨fun j ↦ ?_, ?_⟩
+    · calc |p (u + 1) j - pstar j| = |q u j - pstar_hc j| := by rw [hpstar_hc_eq.1]
+        _ ≤ Cq * ρ ^ u := hqu j
+        _ = (Cq / ρ) * ρ ^ (u + 1) := by rw [hpow]; ring
+        _ ≤ C * ρ ^ (u + 1) :=
+          mul_le_mul_of_nonneg_right (le_max_left _ _) (pow_nonneg hρ.1.le _)
+    · calc |coupledNormalizedPowerIterTauEst κUE κBS σSq pmax η R β (p (u + 1)) - τstar| =
+            |B_bud / ∑ i : Fin K, β i * F (q u) i -
+              B_bud / ∑ i : Fin K, β i * F pstar_hc i| := by rw [hτ_eq, hpstar_hc_eq.2]
+        _ ≤ Cq' * ρ ^ u := hτu
+        _ = (Cq' / ρ) * ρ ^ (u + 1) := by rw [hpow]; ring
+        _ ≤ C' * ρ ^ (u + 1) :=
+          mul_le_mul_of_nonneg_right (le_max_left _ _) (pow_nonneg hρ.1.le _)
 
 end Papers.arxiv_2107_02626

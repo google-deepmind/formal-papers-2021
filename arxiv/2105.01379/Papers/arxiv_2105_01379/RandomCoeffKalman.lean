@@ -58,11 +58,11 @@ minimum-variance recursive state estimation theorems for `rcmkfStep` are formali
 
 ## Source correspondence
 
-- Section 2.2 (``), Proposition 1 (``,
-  ``–``), and Appendix B (algebraic core).
+- Section 2.2 (Eqs. 2.9–2.16), Proposition 1 (equations `RCKF_1`–`RCKF_8`),
+  and Appendix B (algebraic core).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_01379
 
@@ -81,49 +81,50 @@ private lemma vecMulVec_mulVec_right {α β γ : Type*} [Fintype β]
   rw [← vecMul_transpose, ← vecMulVec_mul]
 
 /-- State transition equation `x_{k+1} = F_k x_k + v_k`. -/
-def rcmkfNextState [Fintype n] (F : Matrix n n ℝ) (x v : n → ℝ) : n → ℝ := F *ᵥ x + v
+@[expose] def rcmkfNextState [Fintype n] (F : Matrix n n ℝ) (x v : n → ℝ) : n → ℝ := F *ᵥ x + v
 /-- Definitional expansion of `rcmkfNextState`. -/
 @[simp, grind =] theorem rcmkfNextState_def [Fintype n] (F : Matrix n n ℝ) (x v : n → ℝ) :
     rcmkfNextState F x v = F *ᵥ x + v := rfl
 
 /-- Measurement equation `z_{k+1} = H_{k+1} x_{k+1} + w_{k+1}`. -/
-def rcmkfMeasurement [Fintype n] (H : Matrix m n ℝ) (x : n → ℝ) (w : m → ℝ) : m → ℝ := H *ᵥ x + w
+@[expose] def rcmkfMeasurement [Fintype n] (H : Matrix m n ℝ) (x : n → ℝ) (w : m → ℝ) : m → ℝ :=
+  H *ᵥ x + w
 /-- Definitional expansion of `rcmkfMeasurement`. -/
 @[simp, grind =] theorem rcmkfMeasurement_def [Fintype n]
     (H : Matrix m n ℝ) (x : n → ℝ) (w : m → ℝ) : rcmkfMeasurement H x w = H *ᵥ x + w := rfl
 
 /-- Mean state transition matrix `\overline{F} = E(F_k) = ∑_s P_s^f F_k^{(s)}`. -/
-def meanStateMatrix [Fintype S] (Pf : S → ℝ) (Fk : S → Matrix n n ℝ) : Matrix n n ℝ :=
+@[expose] def meanStateMatrix [Fintype S] (Pf : S → ℝ) (Fk : S → Matrix n n ℝ) : Matrix n n ℝ :=
   ∑ s : S, Pf s • Fk s
 /-- Definitional expansion of `meanStateMatrix`. -/
 @[simp, grind =] theorem meanStateMatrix_def [Fintype S] (Pf : S → ℝ) (Fk : S → Matrix n n ℝ) :
     meanStateMatrix Pf Fk = ∑ s : S, Pf s • Fk s := rfl
 
 /-- Mean measurement matrix `\overline{H} = E(H_{k+1}) = ∑_r P_r^h H_{k+1}^{(r)}`. -/
-def meanMeasMatrix [Fintype M] (Ph : M → ℝ) (Hk : M → Matrix m n ℝ) : Matrix m n ℝ :=
+@[expose] def meanMeasMatrix [Fintype M] (Ph : M → ℝ) (Hk : M → Matrix m n ℝ) : Matrix m n ℝ :=
   ∑ r : M, Ph r • Hk r
 /-- Definitional expansion of `meanMeasMatrix`. -/
 @[simp, grind =] theorem meanMeasMatrix_def [Fintype M] (Ph : M → ℝ) (Hk : M → Matrix m n ℝ) :
     meanMeasMatrix Ph Hk = ∑ r : M, Ph r • Hk r := rfl
 
 /-- Centered random state transition matrix deviation `\widetilde{F}_k^{(s)}`. -/
-def tildeStateMatrix [Fintype S] (Pf : S → ℝ) (Fk : S → Matrix n n ℝ) (s : S) : Matrix n n ℝ :=
-  Fk s - meanStateMatrix Pf Fk
+@[expose] def tildeStateMatrix [Fintype S] (Pf : S → ℝ) (Fk : S → Matrix n n ℝ) (s : S) :
+    Matrix n n ℝ := Fk s - meanStateMatrix Pf Fk
 /-- Definitional expansion of `tildeStateMatrix`. -/
 @[simp, grind =] theorem tildeStateMatrix_def [Fintype S]
     (Pf : S → ℝ) (Fk : S → Matrix n n ℝ) (s : S) :
     tildeStateMatrix Pf Fk s = Fk s - meanStateMatrix Pf Fk := rfl
 
 /-- Centered random measurement matrix deviation `\widetilde{H}_{k+1}^{(r)}`. -/
-def tildeMeasMatrix [Fintype M] (Ph : M → ℝ) (Hk : M → Matrix m n ℝ) (r : M) : Matrix m n ℝ :=
-  Hk r - meanMeasMatrix Ph Hk
+@[expose] def tildeMeasMatrix [Fintype M] (Ph : M → ℝ) (Hk : M → Matrix m n ℝ) (r : M) :
+    Matrix m n ℝ := Hk r - meanMeasMatrix Ph Hk
 /-- Definitional expansion of `tildeMeasMatrix`. -/
 @[simp, grind =] theorem tildeMeasMatrix_def [Fintype M]
     (Ph : M → ℝ) (Hk : M → Matrix m n ℝ) (r : M) :
     tildeMeasMatrix Ph Hk r = Hk r - meanMeasMatrix Ph Hk := rfl
 
 /-- Effective process noise `\tilde{v}_k^{(s)} = v_k^{(s)} + \widetilde{F}_k^{(s)} x_k`. -/
-def effectiveProcessNoise [Fintype n] [Fintype S]
+@[expose] def effectiveProcessNoise [Fintype n] [Fintype S]
     (Pf : S → ℝ) (Fk : S → Matrix n n ℝ) (s : S) (x v : n → ℝ) : n → ℝ :=
   v + tildeStateMatrix Pf Fk s *ᵥ x
 /-- Definitional expansion of `effectiveProcessNoise`. -/
@@ -132,7 +133,7 @@ def effectiveProcessNoise [Fintype n] [Fintype S]
     effectiveProcessNoise Pf Fk s x v = v + tildeStateMatrix Pf Fk s *ᵥ x := rfl
 
 /-- Effective measurement noise `\tilde{w}_{k+1}^{(r)}`. -/
-def effectiveMeasNoise [Fintype n] [Fintype M]
+@[expose] def effectiveMeasNoise [Fintype n] [Fintype M]
     (Ph : M → ℝ) (Hk : M → Matrix m n ℝ) (r : M) (x : n → ℝ) (w : m → ℝ) : m → ℝ :=
   w + tildeMeasMatrix Ph Hk r *ᵥ x
 /-- Definitional expansion of `effectiveMeasNoise`. -/
@@ -169,21 +170,21 @@ theorem sum_smul_tildeMeasMatrix_eq_zero [Fintype M] (Ph : M → ℝ) (Hk : M �
     one_smul, meanMeasMatrix_def, sub_self]
 
 /-- Mean raw process noise covariance `\mathbf{Q}_k = ∑_s P_s^f \mathbf{Q}_k^{(s)}`. -/
-def meanProcessCov [Fintype S] (Pf : S → ℝ) (Qk : S → Matrix n n ℝ) : Matrix n n ℝ :=
+@[expose] def meanProcessCov [Fintype S] (Pf : S → ℝ) (Qk : S → Matrix n n ℝ) : Matrix n n ℝ :=
   ∑ s : S, Pf s • Qk s
 /-- Definitional expansion of `meanProcessCov`. -/
 @[simp, grind =] theorem meanProcessCov_def [Fintype S] (Pf : S → ℝ) (Qk : S → Matrix n n ℝ) :
     meanProcessCov Pf Qk = ∑ s : S, Pf s • Qk s := rfl
 
 /-- Mean raw measurement noise covariance `\mathbf{R}_{k+1} = ∑_r P_r^h \mathbf{R}_{k+1}^{(r)}`. -/
-def meanMeasCov [Fintype M] (Ph : M → ℝ) (Rk : M → Matrix m m ℝ) : Matrix m m ℝ :=
+@[expose] def meanMeasCov [Fintype M] (Ph : M → ℝ) (Rk : M → Matrix m m ℝ) : Matrix m m ℝ :=
   ∑ r : M, Ph r • Rk r
 /-- Definitional expansion of `meanMeasCov`. -/
 @[simp, grind =] theorem meanMeasCov_def [Fintype M] (Ph : M → ℝ) (Rk : M → Matrix m m ℝ) :
     meanMeasCov Ph Rk = ∑ r : M, Ph r • Rk r := rfl
 
 /-- Effective process noise covariance `\widetilde{\mathbf{Q}}_k`. -/
-def effectiveProcessCov [Fintype n] [Fintype S] (Pf : S → ℝ) (Fk : S → Matrix n n ℝ)
+@[expose] def effectiveProcessCov [Fintype n] [Fintype S] (Pf : S → ℝ) (Fk : S → Matrix n n ℝ)
     (Qk : S → Matrix n n ℝ) (Exx : Matrix n n ℝ) : Matrix n n ℝ :=
   ∑ s : S, Pf s • (Qk s + tildeStateMatrix Pf Fk s * Exx * (tildeStateMatrix Pf Fk s)ᵀ)
 /-- Definitional expansion of `effectiveProcessCov`. -/
@@ -193,7 +194,7 @@ def effectiveProcessCov [Fintype n] [Fintype S] (Pf : S → ℝ) (Fk : S → Mat
       ∑ s : S, Pf s • (Qk s + tildeStateMatrix Pf Fk s * Exx * (tildeStateMatrix Pf Fk s)ᵀ) := rfl
 
 /-- Effective measurement noise covariance `\widetilde{\mathbf{R}}_{k+1}`. -/
-def effectiveMeasCov [Fintype n] [Fintype M] (Ph : M → ℝ) (Hk : M → Matrix m n ℝ)
+@[expose] def effectiveMeasCov [Fintype n] [Fintype M] (Ph : M → ℝ) (Hk : M → Matrix m n ℝ)
     (Rk : M → Matrix m m ℝ) (ExxNext : Matrix n n ℝ) : Matrix m m ℝ :=
   ∑ r : M, Ph r • (Rk r + tildeMeasMatrix Ph Hk r * ExxNext * (tildeMeasMatrix Ph Hk r)ᵀ)
 /-- Definitional expansion of `effectiveMeasCov`. -/
@@ -270,7 +271,7 @@ theorem posSemidef_effectiveMeasCov [Fintype n] [Fintype M]
 
 /-- Recursive state second-moment propagation
 `E(x_{k+1} x_{k+1}') = \overline{F} E(x_k x_k') \overline{F}' + \widetilde{\mathbf{Q}}_k`. -/
-def nextStateSecondMoment [Fintype n] [Fintype S] (Pf : S → ℝ) (Fk : S → Matrix n n ℝ)
+@[expose] def nextStateSecondMoment [Fintype n] [Fintype S] (Pf : S → ℝ) (Fk : S → Matrix n n ℝ)
     (Qk : S → Matrix n n ℝ) (Exx : Matrix n n ℝ) : Matrix n n ℝ :=
   meanStateMatrix Pf Fk * Exx * (meanStateMatrix Pf Fk)ᵀ + effectiveProcessCov Pf Fk Qk Exx
 /-- Definitional expansion of `nextStateSecondMoment`. -/
@@ -332,7 +333,7 @@ theorem nextStateSecondMoment_eq_sum_raw [Fintype n] [Fintype S]
         simp only [smul_add, Finset.sum_add_distrib]
 
 /-- Initial state second-moment formula `E(x_0 x_0') = E(x_0) E(x_0)' + \mathbf{P}_{0|0}`. -/
-def initialStateSecondMoment (mu0 : n → ℝ) (P0 : Matrix n n ℝ) : Matrix n n ℝ :=
+@[expose] def initialStateSecondMoment (mu0 : n → ℝ) (P0 : Matrix n n ℝ) : Matrix n n ℝ :=
   vecMulVec mu0 mu0 + P0
 /-- Definitional expansion of `initialStateSecondMoment`. -/
 @[simp, grind =] theorem initialStateSecondMoment_def (mu0 : n → ℝ) (P0 : Matrix n n ℝ) :
@@ -353,15 +354,16 @@ section RCMKFFilter
 variable {n m S M : Type*}
 
 /-- One-step predicted state estimate `x_{k+1|k} = \overline{F} x_{k|k}`. -/
-def rcmkfPredState [Fintype n] (Fbar : Matrix n n ℝ) (xEst : n → ℝ) : n → ℝ := Fbar *ᵥ xEst
+@[expose] def rcmkfPredState [Fintype n] (Fbar : Matrix n n ℝ) (xEst : n → ℝ) : n → ℝ :=
+  Fbar *ᵥ xEst
 /-- Definitional expansion of `rcmkfPredState`. -/
 @[simp, grind =] theorem rcmkfPredState_def [Fintype n] (Fbar : Matrix n n ℝ) (xEst : n → ℝ) :
     rcmkfPredState Fbar xEst = Fbar *ᵥ xEst := rfl
 
 /-- One-step predicted error covariance
 `\mathbf{P}_{k+1|k} = \overline{F} \mathbf{P}_{k|k} \overline{F}' + \widetilde{\mathbf{Q}}_k`. -/
-def rcmkfPredCov [Fintype n] (Fbar : Matrix n n ℝ) (P : Matrix n n ℝ) (Qtilde : Matrix n n ℝ) :
-    Matrix n n ℝ := Fbar * P * Fbarᵀ + Qtilde
+@[expose] def rcmkfPredCov [Fintype n] (Fbar : Matrix n n ℝ) (P : Matrix n n ℝ)
+    (Qtilde : Matrix n n ℝ) : Matrix n n ℝ := Fbar * P * Fbarᵀ + Qtilde
 /-- Definitional expansion of `rcmkfPredCov`. -/
 @[simp, grind =] theorem rcmkfPredCov_def [Fintype n]
     (Fbar : Matrix n n ℝ) (P : Matrix n n ℝ) (Qtilde : Matrix n n ℝ) :
@@ -395,7 +397,7 @@ theorem posSemidef_rcmkfPredCov [Fintype n] (Fbar : Matrix n n ℝ) (P Qtilde : 
 /-- Innovation covariance matrix
 `\mathbf{S}_{k+1} = \overline{H} \mathbf{P}_{k+1|k} \overline{H}' + \widetilde{\mathbf{R}}_{k+1}`.
 -/
-def rcmkfInnovCov [Fintype n]
+@[expose] def rcmkfInnovCov [Fintype n]
     (Hbar : Matrix m n ℝ) (Ppred : Matrix n n ℝ) (Rtilde : Matrix m m ℝ) : Matrix m m ℝ :=
   Hbar * Ppred * Hbarᵀ + Rtilde
 /-- Definitional expansion of `rcmkfInnovCov`. -/
@@ -424,7 +426,7 @@ theorem posDef_rcmkfInnovCov [Fintype n]
   PosDef.posSemidef_add (hP.mul_mul_conjTranspose_same Hbar) hR
 
 /-- RCMKF Kalman gain matrix `\mathbf{K}_{k+1}` using `Matrix.pinv`. -/
-noncomputable def rcmkfGain [Fintype n] [Fintype m]
+@[expose] noncomputable def rcmkfGain [Fintype n] [Fintype m]
     (Hbar : Matrix m n ℝ) (Ppred : Matrix n n ℝ) (Rtilde : Matrix m m ℝ) : Matrix n m ℝ :=
   Ppred * Hbarᵀ * (rcmkfInnovCov Hbar Ppred Rtilde).pinv
 /-- Definitional expansion of `rcmkfGain`. -/
@@ -441,7 +443,7 @@ theorem rcmkfGain_eq_mul_inv [Fintype n] [Fintype m] [DecidableEq m]
 
 /-- Updated posterior state estimate
 `x_{k+1|k+1} = x_{k+1|k} + \mathbf{K}_{k+1} (z_{k+1} - \overline{H} x_{k+1|k})`. -/
-noncomputable def rcmkfUpdateState [Fintype n] [Fintype m]
+@[expose] noncomputable def rcmkfUpdateState [Fintype n] [Fintype m]
     (Hbar : Matrix m n ℝ) (Ppred : Matrix n n ℝ) (Rtilde : Matrix m m ℝ)
     (xPred : n → ℝ) (z : m → ℝ) : n → ℝ :=
   xPred + rcmkfGain Hbar Ppred Rtilde *ᵥ (z - Hbar *ᵥ xPred)
@@ -454,7 +456,7 @@ noncomputable def rcmkfUpdateState [Fintype n] [Fintype m]
 
 /-- Updated posterior error covariance
 `\mathbf{P}_{k+1|k+1} = (\mathbf{I} - \mathbf{K}_{k+1} \overline{H}) \mathbf{P}_{k+1|k}`. -/
-noncomputable def rcmkfUpdateCov [Fintype n] [DecidableEq n] [Fintype m]
+@[expose] noncomputable def rcmkfUpdateCov [Fintype n] [DecidableEq n] [Fintype m]
     (Hbar : Matrix m n ℝ) (Ppred : Matrix n n ℝ) (Rtilde : Matrix m m ℝ) : Matrix n n ℝ :=
   (1 - rcmkfGain Hbar Ppred Rtilde * Hbar) * Ppred
 /-- Definitional expansion of `rcmkfUpdateCov`. -/
@@ -473,7 +475,7 @@ structure RCMKFState (n : Type*) where
   secondMoment : Matrix n n ℝ
 
 /-- Initial `RCMKFState` at `k = 0` from `E(\mathbf{x}_0) = \mu_0` and `\mathbf{P}_{0|0}`. -/
-def rcmkfInitState (mu0 : n → ℝ) (P0 : Matrix n n ℝ) : RCMKFState n :=
+@[expose] def rcmkfInitState (mu0 : n → ℝ) (P0 : Matrix n n ℝ) : RCMKFState n :=
   ⟨mu0, P0, initialStateSecondMoment mu0 P0⟩
 /-- Initial state estimate of `rcmkfInitState`. -/
 @[simp] theorem rcmkfInitState_xEst (mu0 : n → ℝ) (P0 : Matrix n n ℝ) :
@@ -486,7 +488,8 @@ def rcmkfInitState (mu0 : n → ℝ) (P0 : Matrix n n ℝ) : RCMKFState n :=
     (rcmkfInitState mu0 P0).secondMoment = initialStateSecondMoment mu0 P0 := rfl
 
 /-- Full one-step recursive update of the Random Coefficient Matrices Kalman Filter. -/
-noncomputable def rcmkfStep [Fintype n] [DecidableEq n] [Fintype m] [Fintype S] [Fintype M]
+@[expose] noncomputable def rcmkfStep [Fintype n] [DecidableEq n] [Fintype m]
+    [Fintype S] [Fintype M]
     (Pf : S → ℝ) (Fk : S → Matrix n n ℝ) (Qk : S → Matrix n n ℝ)
     (Ph : M → ℝ) (Hk : M → Matrix m n ℝ) (Rk : M → Matrix m m ℝ)
     (st : RCMKFState n) (z : m → ℝ) : RCMKFState n :=
@@ -510,7 +513,7 @@ theorem posteriorError_linearGain_eq [Fintype n] [DecidableEq n] [Fintype m]
   ring
 
 /-- Joseph posterior error covariance matrix for an arbitrary candidate gain matrix `G`. -/
-def josephPosteriorCov [Fintype n] [DecidableEq n] [Fintype m]
+@[expose] def josephPosteriorCov [Fintype n] [DecidableEq n] [Fintype m]
     (Hbar : Matrix m n ℝ) (Ppred : Matrix n n ℝ) (Rtilde : Matrix m m ℝ) (G : Matrix n m ℝ) :
     Matrix n n ℝ := (1 - G * Hbar) * Ppred * (1 - G * Hbar)ᵀ + G * Rtilde * Gᵀ
 /-- Definitional expansion of `josephPosteriorCov`. -/

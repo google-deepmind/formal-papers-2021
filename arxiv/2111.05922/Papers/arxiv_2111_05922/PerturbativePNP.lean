@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Syo Kamata, Tatsuhiro Misumi, Naohisa
    Sueishi, Mithat Ünsal, "Exact-WKB analysis for SUSY and quantum deformed potentials: Quantum
-   mechanics with Grassmann fields and Wess-Zumino terms", arXiv:2111.05922 (v1),
+   mechanics with Grassmann fields and Wess-Zumino terms", arXiv:2111.05922 (v4),
    https://arxiv.org/abs/2111.05922, DOI: https://doi.org/10.1103/PhysRevD.107.045019. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -23,7 +23,7 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.IntervalCases
 
 /-!
-# Non-Perturbative Functions and Constructive P-NP Relations (arXiv:2111.05922v1)
+# Non-Perturbative Functions and Constructive P-NP Relations (arXiv:2111.05922v4)
 
 Formalization of Section V.D of Kamata–Misumi–Sueishi–Ünsal under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`):
@@ -42,7 +42,7 @@ Formalization of Section V.D of Kamata–Misumi–Sueishi–Ünsal under standar
 
 ## Source correspondence
 
-* `SUSYexactWKB.tex` (`arXiv:2111.05922v1`, §V.D):
+* `SUSYexactWKB.tex` (`arXiv:2111.05922v4`, §V.D):
   - Double-well $\bar{G}_{-1..4}(E)$ (lines 1341–1347): `dwGbarOfEPoly`, `dwGbarOfEPoly_eval`.
   - Triple-well $\bar{G}_{-1..4}(E)$ (lines 1351–1358): `twGbarOfEPoly`, `twGbarOfEPoly_eval`.
   - Double-well $\bar{G}_{-1..4}(\bar{F})$ (lines 1377–1382): `dwGbarOfFbarPoly`,

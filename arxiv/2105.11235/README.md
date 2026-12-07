@@ -1,5 +1,7 @@
 # Coloring Squares of Planar Graphs with Small Maximum Degree (`arXiv:2105.11235v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Theorem 1 and all structural and discharging arguments from Mateusz Krzyziński, Paweł Rzążewski, and Szymon Tur, *"Coloring squares of planar graphs with small maximum degree"* (`arXiv:2105.11235v1`, 2021-05-24).
 
 ## Formalization Notes

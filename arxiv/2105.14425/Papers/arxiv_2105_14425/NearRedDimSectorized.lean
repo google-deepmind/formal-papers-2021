@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Erich Cavalcanti, "Feynman Amplitudes in Periodically Compactified Spaces -- Spin 0",
-arXiv:2105.14425 (v1), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
+arXiv:2105.14425 (v2), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -24,7 +24,7 @@ import Papers.arxiv_2105_14425.SymanzikTwoTrees
 
 Formalization of the shifted internal-mode decomposition and sectorized Epstein-zeta parametric
 representation (``) for spin-0 Feynman amplitudes near dimensional
-reduction (`arXiv:2105.14425v1`, Section 3, lines 446–504), under standard Lean axioms:
+reduction (`arXiv:2105.14425v2`, Section 3, lines 446–504), under standard Lean axioms:
 
 1. **Integer mode-shift reindexing (`Eqs. 448–463`)**: shifting internal loop Matsubara modes by
    `round (M⁻¹ B̃_α)` centers the quadratic exponent around `nearRedDimShift`
@@ -53,7 +53,7 @@ reduction (`arXiv:2105.14425v1`, Section 3, lines 446–504), under standard Lea
 
 ## Source correspondence
 
-`CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v1`),
+`CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v2`),
 Section 3 (``, lines 446–504), including ``.
 
 ## Formalization Notes

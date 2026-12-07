@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Keqin Liu, "Relaxed Indexability and Index
-   Policy for Partially Observable Restless Bandits", arXiv:2107.11939 (v1),
+   Policy for Partially Observable Restless Bandits", arXiv:2107.11939 (v4),
    https://arxiv.org/abs/2107.11939, DOI: https://doi.org/10.1287/mnsc.2022.02831. Original
    paper copyright (c) 2025 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -48,7 +48,7 @@ Section 4.2 and e-companion `proof:lmaKR`).
   `kStepReward_form_of_complex_conj`, `kStepReward_trichotomy`: Lemma 4 (`lemma:kStepForm`).
 
 ## Source correspondence
-- `Liu22ArXiv_v2.tex` (`arXiv:2107.11939v1`), Section 2.1
+- `Liu22ArXiv_v2.tex` (`arXiv:2107.11939v4`), Section 2.1
   (`eq:limDist`), Section 4.1 (`def: 1st Jordan form`, `def: 2nd Jordan form`, `eq:jordanPower`),
   Section 4.2 (`lemma:kStepForm`), and e-companion (`proof:lmaKR`).
 

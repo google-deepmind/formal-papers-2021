@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Rinchin Drema, Nipen Saikia, "Arithmetic
-   Properties For $(r,s)$-Regular Partition Functions With Distinct Parts", arXiv:2104.05303 (v1),
+   Properties For $(r,s)$-Regular Partition Functions With Distinct Parts", arXiv:2104.05303 (v2),
    https://arxiv.org/abs/2104.05303. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ Formalization in Lean with standard axioms of Watson's quintuple product identit
 commutative ring, the Rogers–Ramanujan continued-fraction series $R(X)$, Ramanujan's $5$- and
 $7$-dissections of $f_1$, and the $5$-dissection of $f_4^3$, for Rinchin Drema and Nipen Saikia,
 *"Arithmetic Properties For $(r,s)$-Regular Partition Functions With Distinct Parts"*
-(`arXiv:2104.05303v1`).
+(`arXiv:2104.05303v2`).
 
 ## Main declarations
 
@@ -41,7 +41,7 @@ $7$-dissections of $f_1$, and the $5$-dissection of $f_4^3$, for Rinchin Drema a
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2104.05303v1`, Sections 2 and 4):
+Source file: `main.tex` (`arXiv:2104.05303v2`, Sections 2 and 4):
 
 * Section 2, Lemma 2.2 (`\eqref{u7}`, lines 251–256):
   `ramanujanA`, `ramanujanB`, `ramanujanC`, `dissect_seven_zero_eulerProd_one` through

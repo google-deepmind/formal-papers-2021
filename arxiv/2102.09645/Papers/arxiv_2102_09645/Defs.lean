@@ -7,7 +7,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Benjamin Dubois-Taine, Sharan Vaswani, Reza
    Babanezhad, Mark Schmidt, Simon Lacoste-Julien, "SVRG Meets AdaGrad: Painless Variance
-   Reduction", arXiv:2102.09645 (v1), https://arxiv.org/abs/2102.09645. Original paper copyright
+   Reduction", arXiv:2102.09645 (v2), https://arxiv.org/abs/2102.09645. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -31,7 +31,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 # Problem Setup, Algorithms, and Finite-Measure Expectation Helpers
 
 Core definitions and finite-horizon uniform tape probability helpers for *SVRG Meets AdaGrad:
-Painless Variance Reduction* (`arXiv:2102.09645v1`).
+Painless Variance Reduction* (`arXiv:2102.09645v2`).
 
 ## Main declarations
 
@@ -516,6 +516,31 @@ theorem adaGradInnerScalar_succ_of_lt {d n T : ℕ} (X : Set (EuclideanSpace ℝ
         (g (ω ⟨t, ht⟩) (adaGradInnerScalar X g η x₀ ω t).1) := by
   rw [adaGradInnerScalar]; exact dite_eq_left ht
 
+/-- Pure scalar AdaGrad trajectory with per-step schedule `η : ℕ → ℝ`, initialized at `(x₀, 0)`
+(`alg:hybrid`). -/
+def adaGradInnerScalarSeq {d n T : ℕ} (X : Set (EuclideanSpace ℝ (Fin d)))
+    (g : Fin n → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
+    (η : ℕ → ℝ) (x₀ : EuclideanSpace ℝ (Fin d)) (ω : Fin T → Fin n) :
+    ℕ → EuclideanSpace ℝ (Fin d) × ℝ
+  | 0 => (x₀, 0)
+  | t + 1 =>
+    let st := adaGradInnerScalarSeq X g η x₀ ω t
+    if h : t < T then scalarAdaStep X (η t) st (g (ω ⟨t, h⟩) st.1) else st
+
+@[simp]
+theorem adaGradInnerScalarSeq_zero {d n T : ℕ} (X : Set (EuclideanSpace ℝ (Fin d)))
+    (g : Fin n → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
+    (η : ℕ → ℝ) (x₀ : EuclideanSpace ℝ (Fin d)) (ω : Fin T → Fin n) :
+    adaGradInnerScalarSeq X g η x₀ ω 0 = (x₀, 0) := by rfl
+
+theorem adaGradInnerScalarSeq_succ_of_lt {d n T : ℕ} (X : Set (EuclideanSpace ℝ (Fin d)))
+    (g : Fin n → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
+    (η : ℕ → ℝ) (x₀ : EuclideanSpace ℝ (Fin d)) (ω : Fin T → Fin n) {t : ℕ} (ht : t < T) :
+    adaGradInnerScalarSeq X g η x₀ ω (t + 1) =
+      scalarAdaStep X (η t) (adaGradInnerScalarSeq X g η x₀ ω t)
+        (g (ω ⟨t, ht⟩) (adaGradInnerScalarSeq X g η x₀ ω t).1) := by
+  rw [adaGradInnerScalarSeq]; exact dite_eq_left ht
+
 /-- Pure matrix/diagonal AdaGrad trajectory initialized at `(x₀, δ • 1)`
 (`thm:phase_trns-general`). -/
 def adaGradInnerMatrix {d n T : ℕ} (full : Bool) (X : Set (EuclideanSpace ℝ (Fin d)))
@@ -561,6 +586,17 @@ def adaSVRGStopTime {d n M : ℕ} (X : Set (EuclideanSpace ℝ (Fin d)))
     1 ≤ t ∧ t % 2 = 0 ∧ n ≤ t ∧ θ ≤ adaTermRatio (traj (t / 2)).2 (traj t).2
   if h : candidates.Nonempty then candidates.min' h else M
 
+/-- Defining formula for `adaSVRGStopTime`. -/
+theorem adaSVRGStopTime_def {d n M : ℕ} (X : Set (EuclideanSpace ℝ (Fin d)))
+    (g : Fin n → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
+    (η θ : ℝ) (w : EuclideanSpace ℝ (Fin d)) (ω : Fin M → Fin n) :
+    adaSVRGStopTime X g η θ w ω =
+      let traj := adaSVRGInnerScalar X g η w ω
+      let _inst := Classical.propDecidable
+      let candidates := (Finset.Icc 1 M).filter fun t ↦
+        1 ≤ t ∧ t % 2 = 0 ∧ n ≤ t ∧ θ ≤ adaTermRatio (traj (t / 2)).2 (traj t).2
+      if h : candidates.Nonempty then candidates.min' h else M := by rfl
+
 /-- Outer-loop step of AdaSVRG with adaptive termination test (`alg:adasvrg-at-test`). -/
 def adaSVRGAdaptiveTermOuter {d n M : ℕ} (X : Set (EuclideanSpace ℝ (Fin d)))
     (g : Fin n → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
@@ -569,6 +605,15 @@ def adaSVRGAdaptiveTermOuter {d n M : ℕ} (X : Set (EuclideanSpace ℝ (Fin d))
   let mStop := adaSVRGStopTime X g η θ w ω
   if mStop = 0 then w else
     (mStop : ℝ)⁻¹ • ∑ t : Fin mStop, (adaSVRGInnerScalar X g η w ω t.1).1
+
+/-- Defining formula for `adaSVRGAdaptiveTermOuter`. -/
+theorem adaSVRGAdaptiveTermOuter_def {d n M : ℕ} (X : Set (EuclideanSpace ℝ (Fin d)))
+    (g : Fin n → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
+    (η θ : ℝ) (w : EuclideanSpace ℝ (Fin d)) (ω : Fin M → Fin n) :
+    adaSVRGAdaptiveTermOuter X g η θ w ω =
+      let mStop := adaSVRGStopTime X g η θ w ω
+      if mStop = 0 then w else
+        (mStop : ℝ)⁻¹ • ∑ t : Fin mStop, (adaSVRGInnerScalar X g η w ω t.1).1 := by rfl
 
 /-- AdaSVRG with adaptive termination test (`alg:adasvrg-at-test`), returning `w_K`. -/
 def adaSVRGAdaptiveTerm {d n K M : ℕ} (X : Set (EuclideanSpace ℝ (Fin d)))
@@ -580,29 +625,77 @@ def adaSVRGAdaptiveTerm {d n K M : ℕ} (X : Set (EuclideanSpace ℝ (Fin d)))
     let wk := adaSVRGAdaptiveTerm X g η θ w₀ ω k
     if h : k < K then adaSVRGAdaptiveTermOuter X g (η k) θ wk (ω ⟨k, h⟩) else wk
 
+@[simp]
+theorem adaSVRGAdaptiveTerm_zero {d n K M : ℕ} (X : Set (EuclideanSpace ℝ (Fin d)))
+    (g : Fin n → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
+    (η : ℕ → ℝ) (θ : ℝ) (w₀ : EuclideanSpace ℝ (Fin d)) (ω : Fin K → Fin M → Fin n) :
+    adaSVRGAdaptiveTerm X g η θ w₀ ω 0 = w₀ := by rfl
+
+theorem adaSVRGAdaptiveTerm_succ_of_lt {d n K M : ℕ} (X : Set (EuclideanSpace ℝ (Fin d)))
+    (g : Fin n → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
+    (η : ℕ → ℝ) (θ : ℝ) (w₀ : EuclideanSpace ℝ (Fin d)) (ω : Fin K → Fin M → Fin n)
+    {k : ℕ} (hk : k < K) :
+    adaSVRGAdaptiveTerm X g η θ w₀ ω (k + 1) =
+      adaSVRGAdaptiveTermOuter X g (η k) θ (adaSVRGAdaptiveTerm X g η θ w₀ ω k)
+        (ω ⟨k, hk⟩) := by
+  rw [adaSVRGAdaptiveTerm]; exact dite_eq_left hk
+
 /-- First Phase-1 AdaGrad step `t ∈ [1, T]` triggering the switching test (`t % 2 = 0`, `2n ≤ t`,
 `R ≥ θ`) in `alg:hybrid`, defaulting to `T` if never triggered. -/
 def hybridSwitchTime {d n T : ℕ} (X : Set (EuclideanSpace ℝ (Fin d)))
     (g : Fin n → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
-    (η₁ θ : ℝ) (x₁ : EuclideanSpace ℝ (Fin d)) (ω₁ : Fin T → Fin n) : ℕ :=
-  let traj := adaGradInnerScalar X g η₁ x₁ ω₁
+    (η₁ : ℕ → ℝ) (θ : ℝ) (x₁ : EuclideanSpace ℝ (Fin d)) (ω₁ : Fin T → Fin n) : ℕ :=
+  let traj := adaGradInnerScalarSeq X g η₁ x₁ ω₁
   let _inst := Classical.propDecidable
   let candidates := (Finset.Icc 1 T).filter fun t ↦
     1 ≤ t ∧ t % 2 = 0 ∧ 2 * n ≤ t ∧ θ ≤ adaTermRatio (traj (t / 2)).2 (traj t).2
   if h : candidates.Nonempty then candidates.min' h else T
 
-/-- Hybrid AdaGrad-AdaSVRG (`alg:hybrid`): runs AdaGrad until `tStop := hybridSwitchTime`,
-then switches to `adaSVRGAdaptiveTerm` for `⌊(T - tStop) / n⌋` outer loops. -/
+/-- Defining formula for `hybridSwitchTime`. -/
+theorem hybridSwitchTime_def {d n T : ℕ} (X : Set (EuclideanSpace ℝ (Fin d)))
+    (g : Fin n → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
+    (η₁ : ℕ → ℝ) (θ : ℝ) (x₁ : EuclideanSpace ℝ (Fin d)) (ω₁ : Fin T → Fin n) :
+    hybridSwitchTime X g η₁ θ x₁ ω₁ =
+      let traj := adaGradInnerScalarSeq X g η₁ x₁ ω₁
+      let _inst := Classical.propDecidable
+      let candidates := (Finset.Icc 1 T).filter fun t ↦
+        1 ≤ t ∧ t % 2 = 0 ∧ 2 * n ≤ t ∧ θ ≤ adaTermRatio (traj (t / 2)).2 (traj t).2
+      if h : candidates.Nonempty then candidates.min' h else T := by rfl
+
+/-- Hybrid AdaGrad-AdaSVRG (`alg:hybrid`): runs Phase 1 AdaGrad with per-step schedule `η₁`
+until `tStop := hybridSwitchTime`, passing the pre-update iterate `x_t` (`(traj (tStop - 1)).1`)
+upon early termination (or `(traj T).1` if never triggered) to `adaSVRGAdaptiveTerm` for
+`⌊(T - tStop) / n⌋` outer loops. -/
 def hybridAdaGradAdaSVRG {d n T M : ℕ} (X : Set (EuclideanSpace ℝ (Fin d)))
     (g : Fin n → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
-    (η₁ : ℝ) (η₂ : ℕ → ℝ) (θ : ℝ) (x₁ : EuclideanSpace ℝ (Fin d))
+    (η₁ η₂ : ℕ → ℝ) (θ : ℝ) (x₁ : EuclideanSpace ℝ (Fin d))
     (ω₁ : Fin T → Fin n)
     (ω₂ : Fin ((T - hybridSwitchTime X g η₁ θ x₁ ω₁) / n) → Fin M → Fin n) :
     EuclideanSpace ℝ (Fin d) :=
+  let traj := adaGradInnerScalarSeq X g η₁ x₁ ω₁
+  let _inst := Classical.propDecidable
+  let candidates := (Finset.Icc 1 T).filter fun t ↦
+    1 ≤ t ∧ t % 2 = 0 ∧ 2 * n ≤ t ∧ θ ≤ adaTermRatio (traj (t / 2)).2 (traj t).2
   let tStop := hybridSwitchTime X g η₁ θ x₁ ω₁
-  let xSwitch := (adaGradInnerScalar X g η₁ x₁ ω₁ tStop).1
+  let xSwitch := if candidates.Nonempty then (traj (tStop - 1)).1 else (traj T).1
   let K := (T - tStop) / n
   adaSVRGAdaptiveTerm X g η₂ θ xSwitch ω₂ K
+
+/-- Defining formula for `hybridAdaGradAdaSVRG`. -/
+theorem hybridAdaGradAdaSVRG_def {d n T M : ℕ} (X : Set (EuclideanSpace ℝ (Fin d)))
+    (g : Fin n → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
+    (η₁ η₂ : ℕ → ℝ) (θ : ℝ) (x₁ : EuclideanSpace ℝ (Fin d))
+    (ω₁ : Fin T → Fin n)
+    (ω₂ : Fin ((T - hybridSwitchTime X g η₁ θ x₁ ω₁) / n) → Fin M → Fin n) :
+    hybridAdaGradAdaSVRG X g η₁ η₂ θ x₁ ω₁ ω₂ =
+      let traj := adaGradInnerScalarSeq X g η₁ x₁ ω₁
+      let _inst := Classical.propDecidable
+      let candidates := (Finset.Icc 1 T).filter fun t ↦
+        1 ≤ t ∧ t % 2 = 0 ∧ 2 * n ≤ t ∧ θ ≤ adaTermRatio (traj (t / 2)).2 (traj t).2
+      let tStop := hybridSwitchTime X g η₁ θ x₁ ω₁
+      let xSwitch := if candidates.Nonempty then (traj (tStop - 1)).1 else (traj T).1
+      let K := (T - tStop) / n
+      adaSVRGAdaptiveTerm X g η₂ θ xSwitch ω₂ K := by rfl
 
 /-! ### Prefix Conditioning and Finite Jensen Helpers -/
 

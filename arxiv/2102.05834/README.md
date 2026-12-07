@@ -1,5 +1,7 @@
 # Minimal Surfaces in Three-Dimensional Kropina Minkowski Space
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *On minimal surfaces immersed in three dimensional Kropina Minkowski
 space* by Ranadip Gangopadhyay, Ashok Kumar, and Bankteshwar Tiwari (`arXiv:2102.05834`).
 
@@ -8,7 +10,7 @@ space* by Ranadip Gangopadhyay, Ashok Kumar, and Bankteshwar Tiwari (`arXiv:2102
 - **Title**: *On minimal surfaces immersed in three dimensional Kropina Minkowski space*
 - **Author(s)**: Ranadip Gangopadhyay, Ashok Kumar, Bankteshwar Tiwari
 - **Copyright**: Copyright © 2021 Ranadip Gangopadhyay, Ashok Kumar, Bankteshwar Tiwari (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.05834 (`arXiv:2102.05834`); arXiv math.DG (2021)
+- **Source**: https://arxiv.org/abs/2102.05834 (`arXiv:2102.05834v1`); arXiv math.DG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -21,64 +23,12 @@ Remark 4.1, and Theorem 1.3 in full local and global generality) and formally **
 literal statements of **Theorem 1.1** and **Theorem 1.2** (together with the intermediate
 ellipticity/boundedness claims in Section 4 Cases 1–2 and the proper-domain claim of Remark 4.1),
 while also proving the sharp repaired theorems (the true Beltrami classification of minimal
-surfaces of revolution and the entire-domain Bernstein theorems on $\mathbb{R}^2$).
+surfaces of revolution and the entire-domain Bernstein theorems on $\mathbb{R}^2$); see
+[Formalization Notes](#formalization-notes) for full derivations and repaired statements.
 
 All declarations live in `namespace Papers.arxiv_2102_05834` and are verified under **standard
 Lean axioms** only (`propext`, `Classical.choice`, `Quot.sound`), with no external axiomatic
 assumptions.
-
-## Refuted Key Results
-
-Two headline theorems in `main.tex` (`arXiv:2102.05834`) are false
-as stated and are formally disproved under all standing and local hypotheses (with accompanying
-standing-hypothesis non-vacuity proofs); see [Formalization Notes](#formalization-notes) for full derivations and
-repaired statements.
-
-- **Theorem 1.1 (``, `main.tex:54`, `arXiv:2102.05834`) — surfaces of revolution**:
-  due to a sign error at `main.tex:216` (`+6 f f'^2 f''` vs. `-6 f f'^2 f''`), the exact
-  minimal-surface ODE is $3 f (1 + 2 f'^2) f'' + (2 f'^2 - 1)(1 + f'^2) = 0$ rather than
-  $(1 - 2 f'^2)(1 + 3 f f'' + f'^2) = 0$. Both directions are formally refuted by
-  `Papers.arxiv_2102_05834.refute_theorem_1_1_claimed_noncone_not_minimal` (every smooth
-  positive profile satisfying the claimed non-cone curve fails to be Shen-minimal),
-  `Papers.arxiv_2102_05834.refute_theorem_1_1_negative_cone_omitted` (the negative-slope cone
-  $f(x^1) = -\tfrac{1}{\sqrt{2}} x^1 + c$ is Shen-minimal yet omitted), and
-  `Papers.arxiv_2102_05834.refute_theorem_1_1_true_noncone_not_paper_curve` (genuine smooth
-  non-cone minimal revolution surfaces exist outside the claimed family), with non-vacuity proved
-  in `Papers.arxiv_2102_05834.theorem_1_1_standing_hypotheses_nonvacuous` and the true Beltrami
-  first-integral classification proved in
-  `Papers.arxiv_2102_05834.revBeltramiIntegral_const_of_minimal`,
-  `Papers.arxiv_2102_05834.rev_cone_classification_of_beltrami_zero`, and
-  `Papers.arxiv_2102_05834.exists_noncone_minimal_revImmersion` (see [Formalization Notes](#formalization-notes)).
-  Downstream results not formalized (depend on refuted Theorem 1.1): none (Sections 4 and 5 are
-  independent of Theorem 1.1).
-
-- **Theorem 1.2 (``, `main.tex:58`, `arXiv:2102.05834`) — Bernstein-type theorem on
-  open domains $U \subset \mathbb{R}^2$** (together with Section 4 Case 1 at `main.tex:306`,
-  Case 2 at `main.tex:307–335`, and Remark 4.1 at `main.tex:283`): formally refuted by
-  `Papers.arxiv_2102_05834.refute_theorem_1_2_cone_counterexample` (on a connected convex open
-  ball $U \subset \mathbb{R}^2 \setminus \{0\}$, $f(x) = \sqrt{2}\,\|x\|$ is smooth, Shen-minimal,
-  satisfies $\|\nabla f\|^2 = 2$, and is not affine),
-  `Papers.arxiv_2102_05834.refute_theorem_1_2_strictly_steep_radial_counterexample` (on a
-  connected convex open ball in $\mathbb{R}^2 \setminus \{0\}$, a smooth non-affine Shen-minimal
-  radial graph satisfies $\|\nabla f\|^2 > 3$),
-  `Papers.arxiv_2102_05834.refute_sec4_case1_ellipticity_at_W2_eq_3` (the coefficient matrix at
-  $W^2 = 3$ is rank 1 and not positive definite),
-  `Papers.arxiv_2102_05834.refute_sec4_case2_unbounded_as_W2_to_3` (the ellipticity ratio
-  diverges as $W^2 \to 3^+$), and
-  `Papers.arxiv_2102_05834.remark_4_1_proper_domain_counterexample` (constant $\|\nabla f\|^2$
-  on $\mathbb{R}^2 \setminus \{0\}$ does not force $f$ to be affine), with non-vacuity proved in
-  `Papers.arxiv_2102_05834.theorem_1_2_standing_hypotheses_nonvacuous` and sharp repaired
-  entire-domain theorems on $\mathbb{R}^2$ proved in
-  `Papers.arxiv_2102_05834.repaired_theorem_1_2_entire_strict_grad_bound` (for $\|\nabla f\|^2
-  \ge m > 2$ via Simon's theorem),
-  `Papers.arxiv_2102_05834.repaired_theorem_1_2_entire_boundary_grad_sq_eq_two` (for
-  $\|\nabla f\|^2 = 2$), and `Papers.arxiv_2102_05834.remark_4_1_entire_eikonal_isAffine` (see
-  [Formalization Notes](#formalization-notes)). Downstream results not formalized (depend on refuted Theorem 1.2):
-  none (Section 5 is independent of Theorem 1.2).
-
-Minor repairable errata in Theorem 2.1 (`eq1` sign), Section 2 (`eqn3.01`/`eqn3.02`), and
-Section 5 (`eqn5.24`–`eqn5.024`) are also formally disproved and repaired; see
-[Formalization Notes](#formalization-notes).
 
 ## Module Structure
 
@@ -142,12 +92,13 @@ Section 5 (`eqn5.24`–`eqn5.024`) are also formally disproved and repaired; see
 The following mathematical discrepancies were identified while formalizing
 `main.tex` (*On minimal surfaces immersed in three dimensional
 Kropina Minkowski space*, by Ranadip Gangopadhyay, Ashok Kumar, and Bankteshwar Tiwari,
-`arXiv:2102.05834`). Each discrepancy is verified with a formal counterexample and, where
-applicable, a repaired statement under standard Lean axioms in `namespace Papers.arxiv_2102_05834`.
+`arXiv:2102.05834`). Each discrepancy is verified with a formal counterexample (along with
+standing-hypothesis non-vacuity proofs where applicable) and, where applicable, a repaired statement
+under standard Lean axioms in `namespace Papers.arxiv_2102_05834`.
 
 ---
 
-### 1. Theorem 1.1 (``, `main.tex:54`) and Section 3 ODE (`main.tex:216`, `main.tex:220`) — Irreparably False as Stated
+### 1. Theorem 1.1 (``, `main.tex:54`) and Section 3 ODE (`main.tex:216`, `main.tex:220`) — Literal Statement Admits Counterexamples
 
 - **Source statement**: Theorem 1.1 (`main.tex:54`) claims that a smooth surface of revolution
   $\varphi(x^1, x^2) = (f(x^1)\cos x^2, f(x^1)\sin x^2, x^1)$ with $f > 0$ in the 3D Kropina
@@ -171,14 +122,15 @@ applicable, a repaired statement under standard Lean axioms in `namespace Papers
     hypotheses are jointly satisfiable.
 - **True characterization**: The exact ODE admits the Beltrami first integral
   $I(f, f') = f (1 - 2 f'^2) \sqrt{1 + f'^2} = \mathrm{const}$
-  (`revBeltramiIntegral_const_of_minimal`). When the constant is $0$, $f$ is one of the two open
-  cones $f(x^1) = \pm \tfrac{1}{\sqrt{2}} x^1 + c$ (`rev_cone_classification_of_beltrami_zero`);
+  (`Papers.arxiv_2102_05834.revBeltramiIntegral_const_of_minimal`). When the constant is $0$, $f$ is one of the two open
+  cones $f(x^1) = \pm \tfrac{1}{\sqrt{2}} x^1 + c$ (`Papers.arxiv_2102_05834.rev_cone_classification_of_beltrami_zero`);
   when nonzero, it gives a smooth parametric non-cone minimal family
-  (`exists_noncone_minimal_revImmersion`).
+  (`Papers.arxiv_2102_05834.exists_noncone_minimal_revImmersion`).
+- **Downstream results not formalized**: none (Sections 4 and 5 are independent of Theorem 1.1).
 
 ---
 
-### 2. Theorem 1.2 (``, `main.tex:58`), Remark 4.1 (`main.tex:283`), and Section 4 Cases 1–2 (`main.tex:306–339`) — Irreparably False as Stated on Proper Domains
+### 2. Theorem 1.2 (``, `main.tex:58`), Remark 4.1 (`main.tex:283`), and Section 4 Cases 1–2 (`main.tex:306–339`) — Literal Statement Admits Counterexamples on Proper Domains
 
 - **Source statement**: Theorem 1.2 (`main.tex:58`) asserts that any minimal graph of a smooth
   function $f : U \subset \mathbb{R}^2 \to \mathbb{R}$ satisfying $f_{x_1}^2 + f_{x_2}^2 \ge 2$
@@ -202,12 +154,20 @@ applicable, a repaired statement under standard Lean axioms in `namespace Papers
      along $\xi \parallel \nabla f$ as $|\nabla f|^2 \to 2^+$; no finite constant $\mathcal{C}$
      exists uniformly on $W^2 > 3$.
 - **Formal disproofs & non-vacuity** (standard Lean axioms):
-  - `Papers.arxiv_2102_05834.refute_theorem_1_2_cone_counterexample`
-  - `Papers.arxiv_2102_05834.refute_theorem_1_2_strictly_steep_radial_counterexample`
-  - `Papers.arxiv_2102_05834.refute_sec4_case1_ellipticity_at_W2_eq_3`
-  - `Papers.arxiv_2102_05834.refute_sec4_case2_unbounded_as_W2_to_3`
-  - `Papers.arxiv_2102_05834.remark_4_1_proper_domain_counterexample`
-  - `Papers.arxiv_2102_05834.theorem_1_2_standing_hypotheses_nonvacuous`
+  - `Papers.arxiv_2102_05834.refute_theorem_1_2_cone_counterexample`: on a connected convex open
+    ball $U \subset \mathbb{R}^2 \setminus \{0\}$, $f(x) = \sqrt{2}\,\|x\|$ is smooth, Shen-minimal,
+    satisfies $\|\nabla f\|^2 = 2$, and is not affine.
+  - `Papers.arxiv_2102_05834.refute_theorem_1_2_strictly_steep_radial_counterexample`: on a
+    connected convex open ball in $\mathbb{R}^2 \setminus \{0\}$, a smooth non-affine Shen-minimal
+    radial graph satisfies $\|\nabla f\|^2 > 3$.
+  - `Papers.arxiv_2102_05834.refute_sec4_case1_ellipticity_at_W2_eq_3`: the coefficient matrix at
+    $W^2 = 3$ is rank 1 and not positive definite.
+  - `Papers.arxiv_2102_05834.refute_sec4_case2_unbounded_as_W2_to_3`: the ellipticity ratio
+    diverges as $W^2 \to 3^+$.
+  - `Papers.arxiv_2102_05834.remark_4_1_proper_domain_counterexample`: constant $\|\nabla f\|^2$
+    on $\mathbb{R}^2 \setminus \{0\}$ does not force $f$ to be affine.
+  - `Papers.arxiv_2102_05834.theorem_1_2_standing_hypotheses_nonvacuous`: confirms the standing
+    hypotheses are jointly satisfiable.
 - **Sharp repaired entire-domain theorems** (on all of $\mathbb{R}^2$):
   - `Papers.arxiv_2102_05834.repaired_theorem_1_2_entire_strict_grad_bound`: every entire $C^2$
     Shen-minimal graph $f : \mathbb{R}^2 \to \mathbb{R}$ with a uniform strict gradient lower bound
@@ -217,6 +177,7 @@ applicable, a repaired statement under standard Lean axioms in `namespace Papers
     `Papers.arxiv_2102_05834.remark_4_1_entire_eikonal_isAffine`: every entire $C^2$ function
     $f : \mathbb{R}^2 \to \mathbb{R}$ with constant $\|\nabla f\|^2 = k$ (in particular $k = 2$)
     is affine.
+- **Downstream results not formalized**: none (Section 5 is independent of Theorem 1.2).
 
 ---
 

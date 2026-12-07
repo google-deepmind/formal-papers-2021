@@ -30,7 +30,7 @@ import TauCeti.LinearAlgebra.ExteriorPower.Basis
 # $(4,7)$ Geodesics in $\mathbb{G}_4$, $N/SO(3)$ Invariants, and Geodesic Steering
 
 Formalizes Sections 4.2 and 5.2 of Hrdina, Návrat, Vašík, and Zalabová,
-*A note on geometric algebras and control problems with SO(3)-symmetries* (`arXiv:2111.11088v1`)
+*A note on geometric algebras and control problems with SO(3)-symmetries* (`arXiv:2111.11088v2`)
 under standard Lean axioms:
 
 - **$\mathbb{G}_4$ embedding of $N$**: injective embedding of

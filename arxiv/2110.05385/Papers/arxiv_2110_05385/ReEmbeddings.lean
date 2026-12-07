@@ -26,7 +26,7 @@ import Mathlib.RingTheory.Localization.Ideal
 This module formalizes Section 4 (``, lines 913–1162) and
 Section 6 (``, Remark 6.1, Example 6.6 ``, and
 Proposition 6.7 ``, lines 1477–1727) of Kreuzer, Long, and Robbiano,
-*Restricted Gröbner fans and re-embeddings of affine algebras* (`arXiv:2110.05385v1`).
+*Restricted Gröbner fans and re-embeddings of affine algebras* (`arXiv:2110.05385v3`).
 
 ## Main declarations
 

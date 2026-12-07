@@ -18,12 +18,11 @@ import Papers.arxiv_2106_00902.Ottaviani
 /-!
 # Canonical Reduction and Necessary and Sufficient Conditions for Peng's LLN
 
-This module formalizes Proposition 4.4 and Theorem 4.6 (`\label{th46}`, equation
-`(4.1)` `\label{ee41}`) of Li and Zong (`arXiv:2106.00902`), reducing finite-dimensional bounded
-Lipschitz distributions of an i.i.d. sequence on a general sublinear expectation space
-`(Ω, ℋ, 𝔼)` to the kernel-generated i.i.d. credal family `canonicalIIDLawSet 𝓟₀` on
-`CanonicalSpace := ℕ → ℝ`, and deriving the necessary and sufficient conditions for Peng's weak
-law of large numbers on `(Ω, ℋ, 𝔼)`.
+This module formalizes Proposition 4.4 and Theorem 4.6 (eq. `(4.3)`) of Li and Zong
+(`arXiv:2106.00902`), reducing finite-dimensional bounded Lipschitz distributions of an i.i.d.
+sequence on a general sublinear expectation space `(Ω, ℋ, 𝔼)` to the kernel-generated i.i.d.
+credal family `canonicalIIDLawSet 𝓟₀` on `CanonicalSpace := ℕ → ℝ`, and deriving the necessary
+and sufficient conditions for Peng's weak law of large numbers on `(Ω, ℋ, 𝔼)`.
 
 ## Main declarations
 
@@ -33,18 +32,22 @@ law of large numbers on `(Ω, ℋ, 𝔼)`.
   `𝔼[φ(X₀, …, X_{n-1})] = 𝔼^{𝓟}[φ(Y₀, …, Y_{n-1})]` for every `n : ℕ` and
   `φ ∈ C_{b,Lip}(ℝⁿ)`.
 * `Papers.arxiv_2106_00902.tendsto_exp_comp_sum_div_iff`:
-  Theorem 4.6 (`\label{th46}`, eq. `(4.1)` `\label{ee41}`), proving that for a tight i.i.d.
-  sequence `X` on `(Ω, ℋ, 𝔼)` and `μ_lo ≤ μ_hi`,
+  Theorem 4.6 (eq. `(4.3)` for `φ ∈ C_{b,Lip}(ℝ)`), proving without extra hypotheses beyond
+  Definition 4.1 that for an i.i.d. sequence `X` on `(Ω, ℋ, 𝔼)` and `μ_lo ≤ μ_hi`,
   `∀ φ ∈ C_{b,Lip}(ℝ), 𝔼[φ(S_n / n)] → max_{μ_lo ≤ μ ≤ μ_hi} φ(μ)` if and only if:
   (i) `𝔼[ψ_n(X₀)] → 0`, (ii) `𝔼[(-n ∨ X₀) ∧ n] → μ_hi`, and
   (iii) `-𝔼[(-n ∨ -X₀) ∧ n] → μ_lo`.
+* `Papers.arxiv_2106_00902.tendsto_exp_comp_sum_div_iff_boundedContinuous`:
+  Theorem 4.6 (eq. `(4.3)` for all `φ ∈ C_b(ℝ)`) under the minimal well-posedness condition
+  `∀ (φ : ℝ →ᵇ ℝ) (n : ℕ), (fun ω ↦ φ (S_n ω / n)) ∈ S.vars`.
 
 ## Source correspondence
 
 Reference: `main.tex` (Section 4, lines 330–360 and 566–581).
 
-* `\label{p44}`: `iid_sublinear_eq_canonical_upperExpectation`.
-* `\label{th46}` (eq. `(4.1)` `\label{ee41}`): `tendsto_exp_comp_sum_div_iff`.
+* `Proposition 4.4`: `iid_sublinear_eq_canonical_upperExpectation`.
+* `Theorem 4.6` (eq. `(4.3)`): `tendsto_exp_comp_sum_div_iff`,
+  `tendsto_exp_comp_sum_div_iff_boundedContinuous`.
 
 ## Formalization Notes
 
@@ -1212,9 +1215,30 @@ private lemma isBoundedLip_comp_sum_div {n : ℕ} {φ : ℝ → ℝ} (hφ : IsBo
                 Finset.sum_le_sum fun i _ ↦ by simpa [Real.dist_eq] using dist_le_pi_dist x y i
             _ = dist x y * ((m + 1 : ℕ) : ℝ) := by simp [mul_comm]
 
-/-- **Theorem 4.6 (`\label{th46}`, equation `(4.1)` `\label{ee41}`)**:
-Let `{X_i}_{i ∈ ℕ}` be an i.i.d. sequence on `(Ω, ℋ, 𝔼)` with tight marginal distribution
-`IsTightDist S (X 0)` (`(4.1)`), and let `μ_lo ≤ μ_hi`. Then
+private lemma exp_comp_sum_div_eq_canonical_of_isBoundedLip
+    {Ω : Type*} {S : SublinearExpectationSpace Ω}
+    {X : ℕ → Ω → ℝ} (hX : ∀ i, X i ∈ S.vars) (hiid : IsIIDSeq S X)
+    {𝓟₀ : Set (Measure ℝ)} (hne : 𝓟₀.Nonempty)
+    (hprob : ∀ ν ∈ 𝓟₀, IsProbabilityMeasure ν)
+    (hrep : ∀ φ : ℝ → ℝ, IsBoundedLip φ →
+      S.exp (φ ∘ X 0) = ProbabilityTheory.upperExpectation 𝓟₀ φ)
+    {φ : ℝ → ℝ} (hφ : IsBoundedLip φ) (n : ℕ) :
+    S.exp (fun ω ↦ φ ((∑ i ∈ Finset.range n, X i ω) / (n : ℝ))) =
+      ProbabilityTheory.upperExpectation (canonicalIIDLawSet 𝓟₀)
+        (fun ω ↦ φ (canonicalPartialSum n ω / (n : ℝ))) := by
+  let Φ : (Fin n → ℝ) → ℝ := fun x ↦ φ ((∑ i : Fin n, x i) / (n : ℝ))
+  have hΦ : IsBoundedLip Φ := isBoundedLip_comp_sum_div hφ
+  have hsum_X : (fun ω : Ω ↦ φ ((∑ i ∈ Finset.range n, X i ω) / (n : ℝ))) =
+      fun ω ↦ Φ (fun i : Fin n ↦ X i.1 ω) := by
+    ext ω; dsimp only [Φ]; rw [← Fin.sum_univ_eq_sum_range]
+  have hsum_Y : (fun ω : CanonicalSpace ↦ φ (canonicalPartialSum n ω / (n : ℝ))) =
+      fun ω ↦ Φ (fun i : Fin n ↦ canonicalRV i.1 ω) := by
+    ext ω; dsimp only [Φ]; rw [canonicalPartialSum_def]; simp_rw [canonicalRV_apply]
+    rw [Fin.sum_univ_eq_sum_range]
+  rw [hsum_X, iid_sublinear_eq_canonical_upperExpectation hX hiid hne hprob hrep n hΦ, hsum_Y]
+
+/-- **Theorem 4.6 (eq. `(4.3)`, `C_{b,Lip}(ℝ)` form)**:
+Let `{X_i}_{i ∈ ℕ}` be an i.i.d. sequence on `(Ω, ℋ, 𝔼)`, and let `μ_lo ≤ μ_hi`. Then
 `∀ φ ∈ C_{b,Lip}(ℝ), 𝔼[φ(S_n / n)] → max_{μ_lo ≤ μ ≤ μ_hi} φ(μ)` as `n → ∞` if and only if:
 1. `𝔼[ψ_n(X₀)] → 0` as `n → ∞`;
 2. `𝔼[(-n ∨ X₀) ∧ n] → μ_hi` as `n → ∞`;
@@ -1222,7 +1246,6 @@ Let `{X_i}_{i ∈ ℕ}` be an i.i.d. sequence on `(Ω, ℋ, 𝔼)` with tight ma
 theorem tendsto_exp_comp_sum_div_iff
     {Ω : Type*} {S : SublinearExpectationSpace Ω}
     {X : ℕ → Ω → ℝ} (hX : ∀ i, X i ∈ S.vars) (hiid : IsIIDSeq S X)
-    (htight : IsTightDist S (X 0))
     {μ_lo μ_hi : ℝ} (hμ : μ_lo ≤ μ_hi) :
     (∀ φ : ℝ → ℝ, IsBoundedLip φ →
       Filter.Tendsto (fun n : ℕ ↦
@@ -1232,31 +1255,14 @@ theorem tendsto_exp_comp_sum_div_iff
       Filter.Tendsto (fun n : ℕ ↦ S.exp (truncRV n ∘ X 0)) Filter.atTop (𝓝 μ_hi) ∧
       Filter.Tendsto (fun n : ℕ ↦ -S.exp (truncRV n ∘ fun ω ↦ -X 0 ω))
         Filter.atTop (𝓝 μ_lo)) := by
-  obtain ⟨𝓟₀, hne, hconv, hprob, hcomp, hrep⟩ :=
-    exists_weaklyCompact_convex_credal_rep (hX 0) htight
+  obtain ⟨𝓟₀, ⟨hne, hconv, hprob, hcomp, hrep⟩, _⟩ :=
+    exists_weaklyCompact_convex_credal_rep (hX 0)
   let 𝓟 := canonicalIIDLawSet 𝓟₀
-  have h𝓟_ne : 𝓟.Nonempty := nonempty_canonicalIIDLawSet hne hprob
-  have h𝓟_prob : ∀ P ∈ 𝓟, IsProbabilityMeasure P :=
-    fun _ hP ↦ isProbabilityMeasure_of_mem_canonicalIIDLawSet hP
   have h_red : ∀ (φ : ℝ → ℝ) (hφ : IsBoundedLip φ) (n : ℕ),
       S.exp (fun ω ↦ φ ((∑ i ∈ Finset.range n, X i ω) / (n : ℝ))) =
       ProbabilityTheory.upperExpectation 𝓟
-        (fun ω ↦ (isBoundedLipToBCF hφ) (canonicalPartialSum n ω / (n : ℝ))) := by
-    intro φ hφ n
-    let Φ : (Fin n → ℝ) → ℝ := fun x ↦ φ ((∑ i : Fin n, x i) / (n : ℝ))
-    have hΦ : IsBoundedLip Φ := isBoundedLip_comp_sum_div hφ
-    have hsum_X : (fun ω : Ω ↦ φ ((∑ i ∈ Finset.range n, X i ω) / (n : ℝ))) =
-        fun ω ↦ Φ (fun i : Fin n ↦ X i.1 ω) := by
-      ext ω; dsimp only [Φ]; rw [← Fin.sum_univ_eq_sum_range]
-    have hsum_Y : (fun ω : CanonicalSpace ↦
-        (isBoundedLipToBCF hφ) (canonicalPartialSum n ω / (n : ℝ))) =
-        fun ω ↦ Φ (fun i : Fin n ↦ canonicalRV i.1 ω) := by
-      ext ω
-      dsimp only [Φ, isBoundedLipToBCF_apply]
-      rw [canonicalPartialSum_def]
-      simp_rw [canonicalRV_apply]
-      rw [Fin.sum_univ_eq_sum_range]
-    rw [hsum_X, iid_sublinear_eq_canonical_upperExpectation hX hiid hne hprob hrep n hΦ, hsum_Y]
+        (fun ω ↦ φ (canonicalPartialSum n ω / (n : ℝ))) :=
+    fun _ hφ n ↦ exp_comp_sum_div_eq_canonical_of_isBoundedLip hX hiid hne hprob hrep hφ n
   have h_up_eq : ∀ n : ℕ, S.exp (truncRV n ∘ X 0) = upperTruncMean 𝓟 n := by
     intro n
     rw [hrep (truncRV n) (truncRV_isBoundedLip n), upperTruncMean_apply]
@@ -1296,70 +1302,41 @@ theorem tendsto_exp_comp_sum_div_iff
           (n : ℝ) * ProbabilityTheory.upperProb 𝓟₀ {x : ℝ | (n : ℝ) - 1 ≤ |x|} := by
       intro n hn
       have hn0 : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+      have hn_pos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast (by omega : 0 < n)
       let hpsi_bcf := isBoundedLipToBCF (psiCutoff_isBoundedLip n)
       have hmul_sSup : ∀ (s : Set ℝ), s.Nonempty → BddAbove s →
-          (n : ℝ) * sSup s = sSup ((fun y : ℝ ↦ (n : ℝ) * y) '' s) := by
-        intro s hs_ne hs_bdd
+          (n : ℝ) * sSup s = sSup ((fun y : ℝ ↦ (n : ℝ) * y) '' s) := fun s hs_ne hs_bdd ↦ by
         apply le_antisymm
-        · rcases eq_or_lt_of_le hn0 with hn_zero | hn_pos
-          · obtain ⟨y₀, hy₀⟩ := hs_ne
-            rw [← hn_zero, zero_mul]
-            have hbdd_img : BddAbove ((fun y : ℝ ↦ (0 : ℝ) * y) '' s) :=
-              ⟨0, by rintro _ ⟨y, _, rfl⟩; simp⟩
-            exact (zero_mul y₀).symm.trans_le (le_csSup hbdd_img ⟨y₀, hy₀, rfl⟩)
-          · rw [← le_div_iff₀' hn_pos]
-            refine csSup_le hs_ne fun y hy ↦ ?_
-            rw [le_div_iff₀' hn_pos]
-            have hbdd_img : BddAbove ((fun z : ℝ ↦ (n : ℝ) * z) '' s) := by
-              obtain ⟨M, hM⟩ := hs_bdd
-              exact ⟨(n : ℝ) * M, by
-                rintro _ ⟨z, hz, rfl⟩; exact mul_le_mul_of_nonneg_left (hM hz) hn0⟩
-            exact le_csSup hbdd_img ⟨y, hy, rfl⟩
+        · rw [← le_div_iff₀' hn_pos]
+          refine csSup_le hs_ne fun y hy ↦ (le_div_iff₀' hn_pos).mpr ?_
+          obtain ⟨M, hM⟩ := hs_bdd
+          exact le_csSup ⟨(n : ℝ) * M, by
+            rintro _ ⟨z, hz, rfl⟩; exact mul_le_mul_of_nonneg_left (hM hz) hn0⟩ ⟨y, hy, rfl⟩
         · refine csSup_le (hs_ne.image _) ?_
-          rintro _ ⟨y, hy, rfl⟩
-          exact mul_le_mul_of_nonneg_left (le_csSup hs_bdd hy) hn0
-      have hbdd_prob : ∀ (E : Set ℝ),
-          BddAbove ((fun μ : Measure ℝ ↦ μ.real E) '' 𝓟₀) := fun E ↦ by
-        refine ⟨1, ?_⟩
-        rintro _ ⟨μ, hμ_m, rfl⟩
-        have := hprob μ hμ_m
-        exact (measureReal_mono (Set.subset_univ _)).trans_eq probReal_univ
+          rintro _ ⟨y, hy, rfl⟩; exact mul_le_mul_of_nonneg_left (le_csSup hs_bdd hy) hn0
+      have hbdd_prob : ∀ (E : Set ℝ), BddAbove ((fun μ : Measure ℝ ↦ μ.real E) '' 𝓟₀) :=
+        fun _ ↦ ⟨1, by
+          rintro _ ⟨μ, hμ_m, rfl⟩; have := hprob μ hμ_m
+          exact (measureReal_mono (Set.subset_univ _)).trans_eq probReal_univ⟩
       refine ⟨?_, ?_⟩
       · rw [ProbabilityTheory.upperProb_apply, ProbabilityTheory.upperExpectation_apply,
           hmul_sSup _ (hne.image _) (hbdd_prob _)]
         refine csSup_le ((hne.image _).image _) ?_
         rintro _ ⟨_, ⟨ν, hν, rfl⟩, rfl⟩
         have := hprob ν hν
-        have hbdd_psi : BddAbove ((fun μ : Measure ℝ ↦ ∫ x, psiCutoff n x ∂μ) '' 𝓟₀) := by
-          refine ⟨(n : ℝ), ?_⟩
-          rintro _ ⟨μ, hμ_m, rfl⟩
-          have := hprob μ hμ_m
-          have h1 : (fun μ : Measure ℝ ↦ ∫ x, psiCutoff n x ∂μ) =
-              fun μ : Measure ℝ ↦ ∫ x, hpsi_bcf x ∂μ := by
-            ext μ
-            congr 1 with x
-          rw [h1]
-          exact (le_abs_self _).trans ((abs_integral_bcf_le_norm μ hpsi_bcf).trans
-            ((BoundedContinuousFunction.norm_le hn0).mpr fun x ↦ by
-              have hsand_x := indicator_le_psiCutoff_le_indicator hn x
-              have hind_nonneg : 0 ≤ {z : ℝ | (n : ℝ) ≤ |z|}.indicator (1 : ℝ → ℝ) x :=
-                Set.indicator_nonneg (fun _ _ ↦ zero_le_one) x
-              have hnonneg_x : 0 ≤ hpsi_bcf x :=
-                le_trans (mul_nonneg hn0 hind_nonneg) hsand_x.1
-              have hle_n : hpsi_bcf x ≤ (n : ℝ) :=
-                hsand_x.2.trans (mul_le_of_le_one_right hn0 (by
-                  by_cases hx : x ∈ {z : ℝ | (n : ℝ) - 1 ≤ |z|}
-                  · rw [Set.indicator_of_mem hx]; exact le_rfl
-                  · rw [Set.indicator_of_notMem hx]; exact zero_le_one))
-              rw [Real.norm_eq_abs, abs_of_nonneg hnonneg_x]
-              exact hle_n))
+        have hbdd_psi : BddAbove ((fun μ : Measure ℝ ↦ ∫ x, psiCutoff n x ∂μ) '' 𝓟₀) :=
+          ⟨(n : ℝ), by
+            rintro _ ⟨μ, hμ_m, rfl⟩; have := hprob μ hμ_m
+            have hle : ∀ x : ℝ, psiCutoff n x ≤ (n : ℝ) := fun x ↦ by
+              rw [psiCutoff_apply]; exact max_le hn0 (min_le_left _ _)
+            exact (integral_mono (hpsi_bcf.integrable μ) (integrable_const (n : ℝ)) hle).trans_eq
+              (by simp [probReal_univ])⟩
         calc (n : ℝ) * ν.real {x : ℝ | (n : ℝ) ≤ |x|}
           _ = ∫ x, (n : ℝ) * {z : ℝ | (n : ℝ) ≤ |z|}.indicator (1 : ℝ → ℝ) x ∂ν := by
               rw [integral_const_mul, integral_indicator_one (hE_ge n)]
           _ ≤ ∫ x, psiCutoff n x ∂ν :=
               integral_mono (((integrable_const (1 : ℝ)).indicator (hE_ge n)).const_mul _)
-                (hpsi_bcf.integrable ν)
-                fun x ↦ (indicator_le_psiCutoff_le_indicator hn x).1
+                (hpsi_bcf.integrable ν) fun x ↦ (indicator_le_psiCutoff_le_indicator hn x).1
           _ ≤ sSup ((fun μ : Measure ℝ ↦ ∫ x, psiCutoff n x ∂μ) '' 𝓟₀) :=
               le_csSup hbdd_psi ⟨ν, hν, rfl⟩
       · rw [ProbabilityTheory.upperExpectation_apply, ProbabilityTheory.upperProb_apply,
@@ -1369,22 +1346,18 @@ theorem tendsto_exp_comp_sum_div_iff
         have := hprob ν hν
         have hset_sub : {z : ℝ | (n : ℝ) - 1 ≤ |z|} = {z : ℝ | ((n - 1 : ℕ) : ℝ) ≤ |z|} := by
           simp [Nat.cast_sub hn]
-        have hbdd_cap : BddAbove
-            ((fun y : ℝ ↦ (n : ℝ) * y) '' ((fun μ : Measure ℝ ↦
-              μ.real {x : ℝ | (n : ℝ) - 1 ≤ |x|}) '' 𝓟₀)) := by
-          refine ⟨(n : ℝ), ?_⟩
-          rintro _ ⟨_, ⟨μ, hμ_m, rfl⟩, rfl⟩
-          have := hprob μ hμ_m
-          have hle1 : μ.real {x : ℝ | (n : ℝ) - 1 ≤ |x|} ≤ 1 :=
-            (measureReal_mono (Set.subset_univ _)).trans_eq probReal_univ
-          nlinarith
+        have hbdd_cap : BddAbove ((fun y : ℝ ↦ (n : ℝ) * y) '' ((fun μ : Measure ℝ ↦
+              μ.real {x : ℝ | (n : ℝ) - 1 ≤ |x|}) '' 𝓟₀)) :=
+          ⟨(n : ℝ), by
+            rintro _ ⟨_, ⟨μ, hμ_m, rfl⟩, rfl⟩; have := hprob μ hμ_m
+            have hle1 : μ.real {x : ℝ | (n : ℝ) - 1 ≤ |x|} ≤ 1 :=
+              (measureReal_mono (Set.subset_univ _)).trans_eq probReal_univ
+            nlinarith⟩
         calc ∫ x, psiCutoff n x ∂ν
           _ ≤ ∫ x, (n : ℝ) * {z : ℝ | (n : ℝ) - 1 ≤ |z|}.indicator (1 : ℝ → ℝ) x ∂ν :=
-              integral_mono
-                (hpsi_bcf.integrable ν)
-                (by
-                  rw [hset_sub]
-                  exact ((integrable_const (1 : ℝ)).indicator (hE_ge (n - 1))).const_mul _)
+              integral_mono (hpsi_bcf.integrable ν)
+                (by rw [hset_sub]; exact ((integrable_const (1 : ℝ)).indicator
+                  (hE_ge (n - 1))).const_mul _)
                 fun x ↦ (indicator_le_psiCutoff_le_indicator hn x).2
           _ = (n : ℝ) * ν.real {x : ℝ | (n : ℝ) - 1 ≤ |x|} := by
               rw [hset_sub, integral_const_mul, integral_indicator_one (hE_ge (n - 1))]
@@ -1397,19 +1370,12 @@ theorem tendsto_exp_comp_sum_div_iff
       filter_upwards [Filter.eventually_ge_atTop 1] with n hn
       have hnonneg : 0 ≤ (n : ℝ) * ProbabilityTheory.upperProb 𝓟₀ {x : ℝ | (n : ℝ) ≤ |x|} :=
         mul_nonneg (Nat.cast_nonneg n) (upperProb_nonneg hne hprob _)
-      rw [Real.norm_eq_abs, abs_of_nonneg hnonneg]
-      exact (h_sand n hn).1
+      rw [Real.norm_eq_abs, abs_of_nonneg hnonneg]; exact (h_sand n hn).1
     · intro hcap_lim
-      have hshift : Filter.Tendsto (fun n : ℕ ↦
-          (2 : ℝ) * (((n - 1 : ℕ) : ℝ) *
+      have hshift : Filter.Tendsto (fun n : ℕ ↦ (2 : ℝ) * (((n - 1 : ℕ) : ℝ) *
             ProbabilityTheory.upperProb 𝓟₀ {x : ℝ | ((n - 1 : ℕ) : ℝ) ≤ |x|}))
           Filter.atTop (𝓝 0) := by
-        have hcomp_lim : Filter.Tendsto (fun n : ℕ ↦
-            ((n - 1 : ℕ) : ℝ) *
-              ProbabilityTheory.upperProb 𝓟₀ {x : ℝ | ((n - 1 : ℕ) : ℝ) ≤ |x|})
-            Filter.atTop (𝓝 0) :=
-          hcap_lim.comp (Filter.tendsto_sub_atTop_nat 1)
-        simpa using hcomp_lim.const_mul (2 : ℝ)
+        simpa using (hcap_lim.comp (Filter.tendsto_sub_atTop_nat 1)).const_mul (2 : ℝ)
       refine squeeze_zero_norm' ?_ hshift
       filter_upwards [Filter.eventually_ge_atTop 2] with n hn
       have hnonneg : 0 ≤ ProbabilityTheory.upperExpectation 𝓟₀ (psiCutoff n) :=
@@ -1419,8 +1385,7 @@ theorem tendsto_exp_comp_sum_div_iff
       have hn_cast : ((n - 1 : ℕ) : ℝ) = (n : ℝ) - 1 := by
         simpa using Nat.cast_sub (R := ℝ) (by omega : 1 ≤ n)
       have hn_le_2 : (n : ℝ) ≤ 2 * ((n - 1 : ℕ) : ℝ) := by
-        have h1 : n ≤ 2 * (n - 1) := by omega
-        exact_mod_cast h1
+        exact_mod_cast (show n ≤ 2 * (n - 1) by omega)
       calc ProbabilityTheory.upperExpectation 𝓟₀ (psiCutoff n)
         _ ≤ (n : ℝ) * ProbabilityTheory.upperProb 𝓟₀ {x : ℝ | (n : ℝ) - 1 ≤ |x|} :=
             (h_sand n (by omega)).2
@@ -1438,12 +1403,71 @@ theorem tendsto_exp_comp_sum_div_iff
   refine ⟨fun hS_lim φ hφ ↦ ?_, fun hcan_lim φ hφ ↦ ?_⟩
   · have h_eq_fn : (fun n : ℕ ↦
         ProbabilityTheory.upperExpectation 𝓟 (fun ω ↦ φ (canonicalPartialSum n ω / (n : ℝ)))) =
-        fun n : ℕ ↦ S.exp (fun ω ↦ φ ((∑ i ∈ Finset.range n, X i ω) / (n : ℝ))) := by
-      ext n; exact (h_red φ hφ n).symm
-    rw [h_eq_fn]
-    exact hS_lim φ hφ
-  · simp_rw [h_red φ hφ]
-    exact hcan_lim φ hφ
+        fun n : ℕ ↦ S.exp (fun ω ↦ φ ((∑ i ∈ Finset.range n, X i ω) / (n : ℝ))) :=
+      funext fun n ↦ (h_red φ hφ n).symm
+    rw [h_eq_fn]; exact hS_lim φ hφ
+  · simp_rw [h_red φ hφ]; exact hcan_lim φ hφ
+
+/-- **Theorem 4.6 (eq. `(4.3)`, literal `C_b(ℝ)` form)**:
+Let `{X_i}_{i ∈ ℕ}` be an i.i.d. sequence on `(Ω, ℋ, 𝔼)` such that `φ(S_n / n) ∈ ℋ` for all
+`φ ∈ C_b(ℝ)` and `n : ℕ` (ensuring `𝔼[φ(S_n / n)]` is well-defined on `ℋ`), and let `μ_lo ≤ μ_hi`.
+Then `∀ φ : ℝ →ᵇ ℝ, 𝔼[φ(S_n / n)] → max_{μ_lo ≤ μ ≤ μ_hi} φ(μ)` as `n → ∞` if and only if
+conditions `(i)`–`(iii)` hold. -/
+theorem tendsto_exp_comp_sum_div_iff_boundedContinuous
+    {Ω : Type*} {S : SublinearExpectationSpace Ω}
+    {X : ℕ → Ω → ℝ} (hX : ∀ i, X i ∈ S.vars) (hiid : IsIIDSeq S X)
+    (hCb : ∀ (φ : ℝ →ᵇ ℝ) (n : ℕ),
+      (fun ω ↦ φ ((∑ i ∈ Finset.range n, X i ω) / (n : ℝ))) ∈ S.vars)
+    {μ_lo μ_hi : ℝ} (hμ : μ_lo ≤ μ_hi) :
+    (∀ φ : ℝ →ᵇ ℝ,
+      Filter.Tendsto (fun n : ℕ ↦
+          S.exp (fun ω ↦ φ ((∑ i ∈ Finset.range n, X i ω) / (n : ℝ))))
+        Filter.atTop (𝓝 (sSup ((⇑φ) '' Set.Icc μ_lo μ_hi)))) ↔
+    (Filter.Tendsto (fun n : ℕ ↦ S.exp (psiCutoff n ∘ X 0)) Filter.atTop (𝓝 0) ∧
+      Filter.Tendsto (fun n : ℕ ↦ S.exp (truncRV n ∘ X 0)) Filter.atTop (𝓝 μ_hi) ∧
+      Filter.Tendsto (fun n : ℕ ↦ -S.exp (truncRV n ∘ fun ω ↦ -X 0 ω))
+        Filter.atTop (𝓝 μ_lo)) := by
+  constructor
+  · intro hCb_lim
+    exact (tendsto_exp_comp_sum_div_iff hX hiid hμ).mp fun φ hφ ↦ by
+      have hcoe : (⇑(isBoundedLipToBCF hφ) : ℝ → ℝ) = φ := funext (isBoundedLipToBCF_apply hφ)
+      simpa [hcoe] using hCb_lim (isBoundedLipToBCF hφ)
+  · intro hcond φ
+    obtain ⟨𝓟₀, ⟨hne, hconv, hprob, hcomp, hrep⟩, _⟩ :=
+      exists_weaklyCompact_convex_credal_rep (hX 0)
+    have hLip_lim := (tendsto_exp_comp_sum_div_iff hX hiid hμ).mpr hcond
+    have hcan_lip : ∀ ψ : ℝ → ℝ, IsBoundedLip ψ →
+        Filter.Tendsto (fun n : ℕ ↦
+            ProbabilityTheory.upperExpectation (canonicalIIDLawSet 𝓟₀)
+              (fun ω ↦ ψ (canonicalPartialSum n ω / (n : ℝ))))
+          Filter.atTop (𝓝 (sSup (ψ '' Set.Icc μ_lo μ_hi))) := fun ψ hψ ↦ by
+      have hfn : (fun n : ℕ ↦
+          ProbabilityTheory.upperExpectation (canonicalIIDLawSet 𝓟₀)
+            (fun ω ↦ ψ (canonicalPartialSum n ω / (n : ℝ)))) =
+          fun n : ℕ ↦ S.exp (fun ω ↦ ψ ((∑ i ∈ Finset.range n, X i ω) / (n : ℝ))) :=
+        funext fun n ↦ (exp_comp_sum_div_eq_canonical_of_isBoundedLip
+          hX hiid hne hprob hrep hψ n).symm
+      rw [hfn]; exact hLip_lim ψ hψ
+    have hcan_cb := (tendsto_upperExpectation_canonicalPartialSum_div_iff hne hprob hconv hcomp
+      hμ).mpr ((tendsto_upperExpectation_canonicalPartialSum_div_iff_boundedLip hne hprob hconv
+      hcomp hμ).mp hcan_lip) φ
+    have h_eq : ∀ n : ℕ,
+        S.exp (fun ω ↦ φ ((∑ i ∈ Finset.range n, X i ω) / (n : ℝ))) =
+          ProbabilityTheory.upperExpectation (canonicalIIDLawSet 𝓟₀)
+            (fun ω ↦ φ (canonicalPartialSum n ω / (n : ℝ))) := fun n ↦ by
+      have hYn : (fun ω ↦ (∑ i ∈ Finset.range n, X i ω) / (n : ℝ)) ∈ S.vars := by
+        have hsmul : (fun ω ↦ (∑ i ∈ Finset.range n, X i ω) / (n : ℝ)) =
+            ((n : ℝ)⁻¹) • (∑ i ∈ Finset.range n, X i) := by
+          ext ω; simp [Finset.sum_apply, div_eq_inv_mul]
+        rw [hsmul]
+        exact S.vars.smul_mem _ (S.vars.sum_mem fun i _ ↦ hX i)
+      exact exp_comp_eq_upperExpectation_of_boundedLip_eq hYn
+        (nonempty_canonicalIIDLawSet hne hprob)
+        (fun _ hP ↦ isProbabilityMeasure_of_mem_canonicalIIDLawSet hP)
+        ((measurable_canonicalPartialSum n).div_const (n : ℝ))
+        (fun ψ hψ ↦ exp_comp_sum_div_eq_canonical_of_isBoundedLip hX hiid hne hprob hrep hψ n)
+        φ (hCb φ n)
+    simpa only [h_eq] using hcan_cb
 
 end SublinearLLNSection
 

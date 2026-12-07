@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yadollah AryaNejad, Nishteman Zandi, "2D
-   viscoelastic equation from the perspective of Lie groups", arXiv:2110.06849 (v1),
+   viscoelastic equation from the perspective of Lie groups", arXiv:2110.06849 (v2),
    https://arxiv.org/abs/2110.06849. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 
 Formalization of Sections 1–2 of Yadollah AryaNejad and Nishteman Zandi,
 *2D viscoelastic equation from the perspective of Lie groups*
-(`arXiv:2110.06849v1`, https://arxiv.org/abs/2110.06849, CC0 1.0):
+(`arXiv:2110.06849v2`, https://arxiv.org/abs/2110.06849, CC0 1.0):
 
 1. **Jet spaces and 2D viscoelastic PDE (`JetPoint 3 2 3`)**: independent variables
    `(x, y, t) : Fin 3 → ℝ` (`0 ↦ x, 1 ↦ y, 2 ↦ t`) and dependent variables `(u, f) : Fin 2 → ℝ`
@@ -81,7 +81,7 @@ Formalization of Sections 1–2 of Yadollah AryaNejad and Nishteman Zandi,
 
 ## Source correspondence
 
-`ViscoelasticEQ.tex` (`arXiv:2110.06849v1`, staged snapshot `2021-10-13`):
+`ViscoelasticEQ.tex` (`arXiv:2110.06849v2`, staged snapshot `2021-10-13`):
 - Eq. `\eqref{wa}`: `Papers.arxiv_2110_06849.viscoelasticResidual`,
   `Papers.arxiv_2110_06849.viscoelasticPde`.
 - Section 2 Theorem, Corollary `\label{cor2}`, and Table 1: `genX1`–`genX5`, `genXAlpha`, `genF2`,
@@ -91,7 +91,7 @@ Formalization of Sections 1–2 of Yadollah AryaNejad and Nishteman Zandi,
 
 ## Formalization Notes
 
-In `arXiv:2110.06849v1`: (1) Section 2 prints $\xi^1 = c_1 y + c_2 y$, $\xi^2 = -c_1 y + c_3$,
+In `arXiv:2110.06849v2`: (1) Section 2 prints $\xi^1 = c_1 y + c_2 y$, $\xi^2 = -c_1 y + c_3$,
 and an expression for $\phi_2$ in which $+\partial_{tt}F_2$ and $-\partial_{tt}F_2$ cancel while
 $-a\partial_{ttt}F_2$ is extra; `not_isPdePointSymmetryOn_printedSec2Generator` refutes the printed
 $c_1 = 1$ generator whenever $b \neq 0$, and the true infinitesimal symmetries are `genX1`–`genX5`

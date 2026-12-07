@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Jixiang Zhang and Yinfei Xu, "Age of Information in Relay-Assisted Status Updating Systems",
-arXiv:2107.01833 (v1), https://arxiv.org/abs/2107.01833. Original paper copyright (c) 2021 Jixiang
+arXiv:2107.01833 (v2), https://arxiv.org/abs/2107.01833. Original paper copyright (c) 2021 Jixiang
 Zhang and Yinfei Xu, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -17,7 +17,7 @@ public import Papers.arxiv_2107_01833.Moments.Bufferless
 This module formalizes the steady-state Age of Information (AoI) expectation, second moment, and
 variance of the size-1 buffered preemptive relay status updating system ($\Delta_B^P$) from
 Section V (Corollary 1, Equation (26), and Equation (27)) and Appendix F (Equations (95)–(96)) of
-`arXiv:2107.01833v1`, together with universal mean comparisons across $(0, 1)^4$, complete
+`arXiv:2107.01833v2`, together with universal mean comparisons across $(0, 1)^4$, complete
 benchmark verification of Section VI's four-way mean and variance chains (Equations (31)–(32)) at
 $(p, P_1, P_2, P_3) = (2/5, 1/4, 1/3, 1/3)$, and genuine-carrier parameter-dependence
 counterexamples under standard Lean axioms.

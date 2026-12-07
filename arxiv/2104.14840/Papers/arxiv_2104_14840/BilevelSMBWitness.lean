@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Zhishuai Guo, Yi Xu, Wotao Yin, Rong Jin, and Tianbao Yang, "A Novel Convergence Analysis for
-Algorithms of the Adam Family and Beyond", arXiv:2104.14840 (v4),
+Algorithms of the Adam Family and Beyond", arXiv:2104.14840 (v7),
 https://arxiv.org/abs/2104.14840. Original paper copyright (c) 2022 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 # Appendix H (SMB) Errata Counterexamples and Concrete 2D Witness
 
 Provides four compiling counterexamples for Appendix H of Guo–Xu–Yin–Jin–Yang
-(`arXiv:2104.14840v4`: Algorithm 4 / Lemma 13 sign & step size, Lemma 15 missing `C_{fy}^2`,
+(`arXiv:2104.14840v7`: Algorithm 4 / Lemma 13 sign & step size, Lemma 15 missing `C_{fy}^2`,
 and Theorem 5 missing `E[δ_{y,0}]`) together with a concrete 2D intended-domain witness
 satisfying every hypothesis of `smb_convergence` (Theorem 5).
 -/

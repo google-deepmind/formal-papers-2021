@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xiaomeng Chen, Lingying Huang, Lidong He,
    Subhrakanti Dey, Ling Shi, "A Differential Private Method for Distributed Optimization in
-   Directed Networks via State Decomposition", arXiv:2107.04370 (v1),
+   Directed Networks via State Decomposition", arXiv:2107.04370 (v2),
    https://arxiv.org/abs/2107.04370. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical

@@ -19,7 +19,7 @@ public import Mathlib.NumberTheory.Real.GoldenRatio
 import Mathlib.NumberTheory.DiophantineApproximation.Basic
 
 /-!
-# Core Definitions and Continued-Fraction Preliminaries for `arXiv:2104.03405v1`
+# Core Definitions and Continued-Fraction Preliminaries for `arXiv:2104.03405v2`
 
 Defines the constants $\tau, \phi, K, C$, the irrationality measure function
 $\psi_\xi(t) = \min_{1 \le q \le t} \|q\xi\|$, the reciprocal difference
@@ -42,7 +42,7 @@ all proved under standard Lean axioms.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2104.03405v1`; ``,
+- `main.tex` (`arXiv:2104.03405v2`; ``,
   ``, ``, ``, ``, ``,
   ``, ``, ``): all definitions and core continued-fraction
   identities in Sections 1 and 2.

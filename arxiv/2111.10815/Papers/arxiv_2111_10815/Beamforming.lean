@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: F. Baccelli, B. Liu, L. Decreusefond, R.
-   Song, "A User Centric Blockage Model for Wireless Networks", arXiv:2111.10815 (v1),
+   Song, "A User Centric Blockage Model for Wireless Networks", arXiv:2111.10815 (v2),
    https://arxiv.org/abs/2111.10815. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import TauCeti.Probability.Distributions.Exponential.Basic
 /-!
 # UE Beamforming and Joint Sector Interference Laplace Transforms
 
-Formalizes Sections V.B–V.C of Baccelli–Liu–Decreusefond–Song (`arXiv:2111.10815v1`): dyadic
+Formalizes Sections V.B–V.C of Baccelli–Liu–Decreusefond–Song (`arXiv:2111.10815v2`): dyadic
 sector-group Laplace transforms `H_{k-n}`, joint Laplace transforms `ℒ_{k-n}` across `2^k` beam
 sectors, single-beam marginal invariance, and compound-Poisson product-space interference
 realization.

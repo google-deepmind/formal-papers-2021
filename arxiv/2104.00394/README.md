@@ -1,13 +1,15 @@
 # Consensus-Based Distributed Estimation in the Presence of Heterogeneous, Time-Invariant Delays
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Mohammadreza Doostmohammadian, Usman A. Khan, Mohammad Pirani, and
 Themistoklis Charalambous, *Consensus-Based Distributed Estimation in the Presence of
-Heterogeneous, Time-Invariant Delays* (`arXiv:2104.00394v1`).
+Heterogeneous, Time-Invariant Delays* (`arXiv:2104.00394v2`).
 
 ## Formalization Notes
 
 The notes below record mathematical subtleties and statement discrepancies identified while
-formalizing `dist_delay12.tex` (`arXiv:2104.00394v1`), pairing compiling Lean 4 counterexamples on
+formalizing `dist_delay12.tex` (`arXiv:2104.00394v2`), pairing compiling Lean 4 counterexamples on
 the unwarped definitions with sharp mathematical theorems under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`).
 
@@ -15,7 +17,7 @@ the unwarped definitions with sharp mathematical theorems under standard Lean ax
 
 ### 1. Indexing and Delayed Process-Noise Terms in the Estimator and Augmented State Recursions (Eqs. (5), (12), (13))
 
-1. **Source location**: `dist_delay12.tex` (`arXiv:2104.00394v1`),
+1. **Source location**: `dist_delay12.tex` (`arXiv:2104.00394v2`),
    Section III:
    - Eq. (5) (line 163):
      $$\widehat{\mathbf{x}}^i_{k|k-1} = p_{ii} A \widehat{\mathbf{x}}^i_{k-1|k-1} + \sum_{j \in \mathcal{N}_i} \sum_{r=0}^{\overline{\tau}} p_{ij} A^{r+1} \widehat{\mathbf{x}}^j_{k-r|k-r} \mathbf{I}_{k-r,ij}(r).$$
@@ -43,7 +45,7 @@ the unwarped definitions with sharp mathematical theorems under standard Lean ax
 
 ### 2. Necessity of the Structural Qualifier in Lemma 1
 
-1. **Source location**: `dist_delay12.tex` (`arXiv:2104.00394v1`),
+1. **Source location**: `dist_delay12.tex` (`arXiv:2104.00394v2`),
    Section III, Lemma 1 (lines 259–264) and Section III.D, item 2 (lines 325–326):
    > Given a full-rank matrix $A$ and output matrix $C$, following Assumption 1 and Remark 1, the pair $(P \otimes A, \overline{D}_C)$ is (structurally) observable if the matrix $P$ is irreducible.
 
@@ -68,7 +70,7 @@ the unwarped definitions with sharp mathematical theorems under standard Lean ax
 
 ### 3. Block-Diagonal Gain Constraint in Corollary 1
 
-1. **Source location**: `dist_delay12.tex` (`arXiv:2104.00394v1`),
+1. **Source location**: `dist_delay12.tex` (`arXiv:2104.00394v2`),
    Section III, Corollary 1 (line 267) and Section III.A (Eq. (15), lines 271–276):
    > For observable $(P \otimes A, \overline{D}_C)$, the gain matrix $K$ can be designed such that $\rho(\widehat{A}) < 1$.
 
@@ -90,7 +92,7 @@ the unwarped definitions with sharp mathematical theorems under standard Lean ax
 
 ### 4. Nonnegativity or Uniform-Delay Condition in Appendix Lemma 5
 
-1. **Source location**: `dist_delay12.tex` (`arXiv:2104.00394v1`),
+1. **Source location**: `dist_delay12.tex` (`arXiv:2104.00394v2`),
    Appendix, Lemma 5 (lines 539–554):
    > Given matrix $A$ with $\rho(A) < 1$, we have $\rho(\overline{A}) \le \rho(A)^{\frac{1}{\overline{\tau}+1}} < 1$ with $\overline{A}$ as the augmented form of $A$ via Eq. (3).
 
@@ -114,7 +116,7 @@ the unwarped definitions with sharp mathematical theorems under standard Lean ax
 
 ### 5. Heterogeneous-Delay Spectral-Radius Bound in Theorem 1 (Eq. (16))
 
-1. **Source location**: `dist_delay12.tex` (`arXiv:2104.00394v1`),
+1. **Source location**: `dist_delay12.tex` (`arXiv:2104.00394v2`),
    Section III.B, Theorem 1 (lines 288–299) and Eq. (16) (line 295):
    > $$\rho(\underline{\widehat{A}}) \le \rho(P \otimes A^{\overline{\tau}+1} - K \overline{D}_C (P \otimes A^{\overline{\tau}+1}))^{\frac{1}{\overline{\tau}+1}}$$
 
@@ -139,7 +141,7 @@ the unwarped definitions with sharp mathematical theorems under standard Lean ax
 - **Title**: *Consensus-Based Distributed Estimation in the Presence of Heterogeneous, Time-Invariant Delays*
 - **Author(s)**: Mohammadreza Doostmohammadian, Usman A. Khan, Mohammad Pirani, Themistoklis Charalambous
 - **Copyright**: Copyright © 2021 Mohammadreza Doostmohammadian, Usman A. Khan, Mohammad Pirani, Themistoklis Charalambous (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.00394 (`arXiv:2104.00394v1`); arXiv eess.SY (2021)
+- **Source**: https://arxiv.org/abs/2104.00394 (`arXiv:2104.00394v2`); arXiv eess.SY (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -147,7 +149,7 @@ the unwarped definitions with sharp mathematical theorems under standard Lean ax
 ## Mathematical Scope
 
 This formalization covers the algebraic, spectral, structural-observability, feedback-stabilization,
-delay-stability, and convergence-rate theory of `arXiv:2104.00394v1` (`dist_delay12.tex`) in Lean 4
+delay-stability, and convergence-rate theory of `arXiv:2104.00394v2` (`dist_delay12.tex`) in Lean 4
 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero additional axioms:
 
 1. **Global plant observability and neighborhood non-observability (Section II.A, Assumption 1, Remark 1)**:

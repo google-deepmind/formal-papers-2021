@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shih Yu Chang, "T-product Tensor Expander
-   Chernoff Bound", arXiv:2109.13831 (v2), https://arxiv.org/abs/2109.13831. Original paper
+   Chernoff Bound", arXiv:2109.13831 (v1), https://arxiv.org/abs/2109.13831. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ import TauCeti.MeasureTheory.Integral.Exp.Decay
 # Wolkowicz–Styan Ky Fan Bound, Unconditional Expander Moments, and `β₀(τ)` Tail Estimates
 
 This module formalizes the trace, operator-norm, and hyperbolic-weight tail infrastructure for
-Section 4.2 of *T-product Tensor Expander Chernoff Bound* (`arXiv:2109.13831v2`):
+Section 4.2 of *T-product Tensor Expander Chernoff Bound* (`arXiv:2109.13831v1`):
 
 1. **Wolkowicz–Styan (1980, Theorem 2.2) Ky Fan trace bound**:
    `matrix_kyFanSum_le_wolkowiczStyan`, `tKyFanNorm_le_wolkowiczStyan`, and

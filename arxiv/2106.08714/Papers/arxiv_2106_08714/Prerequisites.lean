@@ -14,6 +14,8 @@ public import PaperLib.Analysis.Matrix.Perturbation
 public import PaperLib.NumericalAnalysis.LinearAlgebra.Conditioning
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
+public import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
 public import TauCeti.Analysis.Matrix.EuclideanLin
 
 import Mathlib.Analysis.Calculus.FDeriv.Bilinear
@@ -26,11 +28,14 @@ This module formalizes Sections 1 and 2 of Uwe Naumann, *Numerical Stability of 
 Adjoints of Implicit Functions* (`arXiv:2106.08714`, v1), establishing relative error norms,
 first-order Taylor error models, stability of scalar/elementwise/outer products, cancellation
 instability of addition and inner products, and condition-number relative error bounds for
-matrix-vector products and systems of linear equations.
+matrix-vector products and systems of linear equations (both for arbitrary submultiplicative
+norms via `Seminorm`/`AlgebraNorm`/`ContinuousLinearEquiv` and for `Matrix.l2CondNumber` and
+`Matrix.linftyCondNumber`).
 
 ## Main declarations
 
-- `Papers.arxiv_2106_08714.relErrorNorm`, `Papers.arxiv_2106_08714.solver_relErrorNorm_eq`.
+- `Papers.arxiv_2106_08714.relErrorNorm`, `Papers.arxiv_2106_08714.relErrorWith`,
+  `Papers.arxiv_2106_08714.condWith`, `Papers.arxiv_2106_08714.solver_relErrorNorm_eq`.
 - `Papers.arxiv_2106_08714.firstOrderError`,
   `Papers.arxiv_2106_08714.hasFDerivAt_firstOrderError`,
   `Papers.arxiv_2106_08714.contDiffOn_two_taylor_remainder_bound`,
@@ -51,10 +56,16 @@ matrix-vector products and systems of linear equations.
   `Papers.arxiv_2106_08714.scalarSub_relErrorNorm_tendsto_atTop`,
   `Papers.arxiv_2106_08714.innerProduct_relErrorNorm_unbounded`.
 - `Papers.arxiv_2106_08714.matVecFirstOrderDelta`,
+  `Papers.arxiv_2106_08714.cle_apply_relErrorNorm_le`,
+  `Papers.arxiv_2106_08714.matVec_relErrorWith_le`,
+  `Papers.arxiv_2106_08714.matVec_relErrorNorm_le_linftyCondNumber`,
   `Papers.arxiv_2106_08714.matVec_relErrorNorm_le_l2CondNumber`,
   `Papers.arxiv_2106_08714.matVec_finite_perturbation_relErrorNorm_le`,
   `Papers.arxiv_2106_08714.matVec_relErrorNorm_sharp_fin_two`.
 - `Papers.arxiv_2106_08714.linSolveFirstOrderDelta`,
+  `Papers.arxiv_2106_08714.cle_symm_apply_relErrorNorm_le`,
+  `Papers.arxiv_2106_08714.linSolve_relErrorWith_le`,
+  `Papers.arxiv_2106_08714.linSolve_relErrorNorm_le_linftyCondNumber`,
   `Papers.arxiv_2106_08714.linSolve_relErrorNorm_le_l2CondNumber`,
   `Papers.arxiv_2106_08714.linSolve_finite_perturbation_relErrorNorm_le`,
   `Papers.arxiv_2106_08714.linSolve_relErrorNorm_sharp_fin_two`.
@@ -62,7 +73,7 @@ matrix-vector products and systems of linear equations.
 ## Source correspondence
 
 - `paper.tex` (`arXiv:2106.08714`, v1):
-  - Section 1 (relative error of a numerical solver `S`): `relErrorNorm`,
+  - Section 1 (relative error of a numerical solver `S`): `relErrorNorm`, `relErrorWith`,
     `solver_relErrorNorm_eq`.
   - Section 2, Eq. `(2.1)`: `firstOrderError`, `hasFDerivAt_firstOrderError`,
     `contDiffOn_two_taylor_remainder_bound`, `continuousLinearMap_delta_eq_firstOrderError`.
@@ -76,12 +87,14 @@ matrix-vector products and systems of linear equations.
     `scalarAdd_relErrorNorm_tendsto_atTop`,
     `scalarAdd_relErrorNorm_unbounded_of_bounded_relError`,
     `scalarSub_relErrorNorm_tendsto_atTop`, `innerProduct_relErrorNorm_unbounded`.
-  - Section 2.3, Eq. `(2.2)`: `matVecFirstOrderDelta`,
-    `cle_apply_relErrorNorm_le`, `matVec_relErrorNorm_le_l2CondNumber`,
-    `matVec_finite_perturbation_relErrorNorm_le`, `matVec_relErrorNorm_sharp_fin_two`.
-  - Section 2.4, Eq. `(2.3)`: `linSolveFirstOrderDelta`,
-    `cle_symm_apply_relErrorNorm_le`, `linSolve_relErrorNorm_le_l2CondNumber`,
-    `linSolve_finite_perturbation_relErrorNorm_le`, `linSolve_relErrorNorm_sharp_fin_two`.
+  - Section 2.3, Eq. `(2.2)`: `matVecFirstOrderDelta`, `cle_apply_relErrorNorm_le`,
+    `matVec_relErrorWith_le`, `matVec_relErrorNorm_le_linftyCondNumber`,
+    `matVec_relErrorNorm_le_l2CondNumber`, `matVec_finite_perturbation_relErrorNorm_le`,
+    `matVec_relErrorNorm_sharp_fin_two`.
+  - Section 2.4, Eq. `(2.3)`: `linSolveFirstOrderDelta`, `cle_symm_apply_relErrorNorm_le`,
+    `linSolve_relErrorWith_le`, `linSolve_relErrorNorm_le_linftyCondNumber`,
+    `linSolve_relErrorNorm_le_l2CondNumber`, `linSolve_finite_perturbation_relErrorNorm_le`,
+    `linSolve_relErrorNorm_sharp_fin_two`.
 
 ## Implementation notes
 
@@ -94,7 +107,7 @@ matrix-vector products and systems of linear equations.
 public section
 
 open Filter Set
-open scoped Topology Matrix Matrix.Norms.L2Operator InnerProductSpace
+open scoped Topology Matrix InnerProductSpace
 
 namespace Papers.arxiv_2106_08714
 
@@ -124,6 +137,47 @@ theorem relErrorNorm_smul_right {E' : Type*} [SeminormedAddCommGroup E'] [Normed
     (c : ℝ) (x dx : E') : relErrorNorm x (c • dx) = |c| * relErrorNorm x dx := by
   rw [relErrorNorm_def, relErrorNorm_def, norm_smul, Real.norm_eq_abs, mul_div_assoc]
 
+/-- Relative error norm `ν dx / ν x` with respect to an arbitrary seminorm `ν`. -/
+noncomputable def relErrorWith {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (ν : Seminorm ℝ V) (x dx : V) : ℝ :=
+  ν dx / ν x
+
+/-- Definitional unfolding of `relErrorWith`. -/
+theorem relErrorWith_def {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (ν : Seminorm ℝ V) (x dx : V) : relErrorWith ν x dx = ν dx / ν x := by
+  unfold relErrorWith; rfl
+
+/-- `relErrorWith` is always nonnegative. -/
+theorem relErrorWith_nonneg {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (ν : Seminorm ℝ V) (x dx : V) : 0 ≤ relErrorWith ν x dx :=
+  div_nonneg (apply_nonneg ν dx) (apply_nonneg ν x)
+
+/-- Zero perturbation gives zero `relErrorWith`. -/
+@[simp, grind =] theorem relErrorWith_zero_right {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (ν : Seminorm ℝ V) (x : V) : relErrorWith ν x 0 = 0 := by
+  simp [relErrorWith_def]
+
+/-- `relErrorWith` specialized to `normSeminorm ℝ V` coincides with `relErrorNorm`. -/
+theorem relErrorWith_normSeminorm {V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
+    (x dx : V) : relErrorWith (normSeminorm ℝ V) x dx = relErrorNorm x dx := by
+  rw [relErrorWith_def, relErrorNorm_def]; rfl
+
+/-- Condition number `μ A * μ A⁻¹` with respect to an arbitrary algebra norm `μ` on matrices. -/
+noncomputable def condWith {n : Type*} [Fintype n] [DecidableEq n]
+    (μ : AlgebraNorm ℝ (Matrix n n ℝ)) (A : Matrix n n ℝ) : ℝ :=
+  μ A * μ A⁻¹
+
+/-- Definitional unfolding of `condWith`. -/
+theorem condWith_def {n : Type*} [Fintype n] [DecidableEq n]
+    (μ : AlgebraNorm ℝ (Matrix n n ℝ)) (A : Matrix n n ℝ) :
+    condWith μ A = μ A * μ A⁻¹ := by
+  unfold condWith; rfl
+
+/-- `condWith` is always nonnegative. -/
+theorem condWith_nonneg {n : Type*} [Fintype n] [DecidableEq n]
+    (μ : AlgebraNorm ℝ (Matrix n n ℝ)) (A : Matrix n n ℝ) : 0 ≤ condWith μ A :=
+  mul_nonneg (apply_nonneg μ A) (apply_nonneg μ A⁻¹)
+
 /-- Relative error norm of a numerical solver `S` approximating an exact solution map `F` at `p`,
 with absolute error `Δx = S p - F p`. -/
 theorem solver_relErrorNorm_eq {P : Type*} (F S : P → E) (p : P) :
@@ -131,6 +185,160 @@ theorem solver_relErrorNorm_eq {P : Type*} (F S : P → E) (p : P) :
   unfold relErrorNorm; rfl
 
 end RelativeError
+
+section GeneralSubmultiplicativeMatrixBounds
+
+/-- Arbitrary submultiplicative-norm first-order relative error bound (Eq. `(2.2)`) for the
+matrix-vector product `x = A · b`:
+`ν (dA *ᵥ b + A *ᵥ db) / ν (A *ᵥ b) ≤ condWith μ A * (μ dA / μ A + ν db / ν b)`. -/
+theorem matVec_relErrorWith_le {n : Type*} [Fintype n] [DecidableEq n]
+    (ν : Seminorm ℝ (n → ℝ)) (μ : AlgebraNorm ℝ (Matrix n n ℝ))
+    (hν : ∀ v, ν v = 0 → v = 0)
+    (hcompat : ∀ (M : Matrix n n ℝ) (v : n → ℝ), ν (M *ᵥ v) ≤ μ M * ν v)
+    {A : Matrix n n ℝ} (hA : IsUnit A) (dA : Matrix n n ℝ)
+    {b : n → ℝ} (hb : b ≠ 0) (db : n → ℝ) :
+    relErrorWith ν (A *ᵥ b) (dA *ᵥ b + A *ᵥ db) ≤
+      condWith μ A * (relErrorWith μ.toSeminorm A dA + relErrorWith ν b db) := by
+  have hdet : IsUnit A.det := A.isUnit_iff_isUnit_det.mp hA
+  have hAinv_mul : A⁻¹ * A = 1 := Matrix.nonsing_inv_mul A hdet
+  have hAne : A ≠ 0 := by
+    intro h0
+    have h1 : (1 : Matrix n n ℝ) = 0 := by rw [← hAinv_mul, h0, mul_zero]
+    have hb0 : b = 0 := by rw [← Matrix.one_mulVec b, h1, Matrix.zero_mulVec]
+    exact hb hb0
+  have hAb_ne : A *ᵥ b ≠ 0 := by
+    intro h0
+    have hb0 : b = 0 := by
+      calc b = (A⁻¹ * A) *ᵥ b := by rw [hAinv_mul, Matrix.one_mulVec]
+        _ = A⁻¹ *ᵥ (A *ᵥ b) := (Matrix.mulVec_mulVec b A⁻¹ A).symm
+        _ = 0 := by rw [h0, Matrix.mulVec_zero]
+    exact hb hb0
+  have hb_pos : 0 < ν b := lt_of_le_of_ne (apply_nonneg ν b) (fun h ↦ hb (hν b h.symm))
+  have hAb_pos : 0 < ν (A *ᵥ b) :=
+    lt_of_le_of_ne (apply_nonneg ν (A *ᵥ b)) (fun h ↦ hAb_ne (hν _ h.symm))
+  have hμA_pos : 0 < μ A :=
+    lt_of_le_of_ne (apply_nonneg μ A) (fun h ↦ hAne (eq_zero_of_map_eq_zero μ h.symm))
+  have hb_le : ν b ≤ μ A⁻¹ * ν (A *ᵥ b) := by
+    have hinv : b = A⁻¹ *ᵥ (A *ᵥ b) := by
+      rw [Matrix.mulVec_mulVec, hAinv_mul, Matrix.one_mulVec]
+    conv_lhs => rw [hinv]
+    exact hcompat A⁻¹ (A *ᵥ b)
+  have hnum : ν (dA *ᵥ b + A *ᵥ db) ≤ μ dA * ν b + μ A * ν db :=
+    (map_add_le_add ν _ _).trans (add_le_add (hcompat dA b) (hcompat A db))
+  rw [relErrorWith_def, relErrorWith_def, relErrorWith_def, condWith_def]
+  change ν (dA *ᵥ b + A *ᵥ db) / ν (A *ᵥ b) ≤
+    μ A * μ A⁻¹ * (μ dA / μ A + ν db / ν b)
+  have h1 : ν (dA *ᵥ b + A *ᵥ db) / ν (A *ᵥ b) ≤
+      μ A⁻¹ * ((μ dA * ν b + μ A * ν db) / ν b) := by
+    rw [div_le_iff₀ hAb_pos, mul_comm (μ A⁻¹), mul_assoc, div_mul_eq_mul_div, le_div_iff₀ hb_pos]
+    calc
+      ν (dA *ᵥ b + A *ᵥ db) * ν b ≤ (μ dA * ν b + μ A * ν db) * ν b :=
+        mul_le_mul_of_nonneg_right hnum hb_pos.le
+      _ ≤ (μ dA * ν b + μ A * ν db) * (μ A⁻¹ * ν (A *ᵥ b)) :=
+        mul_le_mul_of_nonneg_left hb_le (by positivity)
+  refine h1.trans_eq ?_
+  have hμA_ne : μ A ≠ 0 := hμA_pos.ne'
+  have hb_ne : ν b ≠ 0 := hb_pos.ne'
+  field_simp
+
+/-- Arbitrary submultiplicative-norm first-order relative error bound (Eq. `(2.3)`) for a linear
+system `A · x = b`:
+`ν (A⁻¹ *ᵥ (db - dA *ᵥ x)) / ν x ≤ condWith μ A * (ν db / ν b + μ dA / μ A)`. -/
+theorem linSolve_relErrorWith_le {n : Type*} [Fintype n] [DecidableEq n]
+    (ν : Seminorm ℝ (n → ℝ)) (μ : AlgebraNorm ℝ (Matrix n n ℝ))
+    (hν : ∀ v, ν v = 0 → v = 0)
+    (hcompat : ∀ (M : Matrix n n ℝ) (v : n → ℝ), ν (M *ᵥ v) ≤ μ M * ν v)
+    {A : Matrix n n ℝ} (hA : IsUnit A) (dA : Matrix n n ℝ)
+    {x b : n → ℝ} (hAx : A *ᵥ x = b) (hx : x ≠ 0) (db : n → ℝ) :
+    relErrorWith ν x (A⁻¹ *ᵥ (db - dA *ᵥ x)) ≤
+      condWith μ A * (relErrorWith ν b db + relErrorWith μ.toSeminorm A dA) := by
+  have hdet : IsUnit A.det := A.isUnit_iff_isUnit_det.mp hA
+  have hAinv_mul : A⁻¹ * A = 1 := Matrix.nonsing_inv_mul A hdet
+  have hAne : A ≠ 0 := by
+    intro h0
+    have h1 : (1 : Matrix n n ℝ) = 0 := by rw [← hAinv_mul, h0, mul_zero]
+    have hx0 : x = 0 := by rw [← Matrix.one_mulVec x, h1, Matrix.zero_mulVec]
+    exact hx hx0
+  have hb_ne : b ≠ 0 := by
+    intro h0
+    have hx0 : x = 0 := by
+      calc x = (A⁻¹ * A) *ᵥ x := by rw [hAinv_mul, Matrix.one_mulVec]
+        _ = A⁻¹ *ᵥ (A *ᵥ x) := (Matrix.mulVec_mulVec x A⁻¹ A).symm
+        _ = 0 := by rw [hAx, h0, Matrix.mulVec_zero]
+    exact hx hx0
+  have hx_pos : 0 < ν x := lt_of_le_of_ne (apply_nonneg ν x) (fun h ↦ hx (hν x h.symm))
+  have hb_pos : 0 < ν b := lt_of_le_of_ne (apply_nonneg ν b) (fun h ↦ hb_ne (hν b h.symm))
+  have hμA_pos : 0 < μ A :=
+    lt_of_le_of_ne (apply_nonneg μ A) (fun h ↦ hAne (eq_zero_of_map_eq_zero μ h.symm))
+  have hb_le : ν b ≤ μ A * ν x := by rw [← hAx]; exact hcompat A x
+  have hnum : ν (A⁻¹ *ᵥ (db - dA *ᵥ x)) ≤ μ A⁻¹ * (ν db + μ dA * ν x) := by
+    calc
+      ν (A⁻¹ *ᵥ (db - dA *ᵥ x)) ≤ μ A⁻¹ * ν (db - dA *ᵥ x) := hcompat A⁻¹ _
+      _ ≤ μ A⁻¹ * (ν db + ν (dA *ᵥ x)) :=
+        mul_le_mul_of_nonneg_left (map_sub_le_add ν _ _) (apply_nonneg μ A⁻¹)
+      _ ≤ μ A⁻¹ * (ν db + μ dA * ν x) := by
+        gcongr; exact hcompat dA x
+  have h2 : ν db / (μ A * ν x) ≤ ν db / ν b :=
+    div_le_div_of_nonneg_left (apply_nonneg ν db) hb_pos hb_le
+  have hμAne : μ A ≠ 0 := hμA_pos.ne'
+  have hxne : ν x ≠ 0 := hx_pos.ne'
+  rw [relErrorWith_def, relErrorWith_def, relErrorWith_def, condWith_def]
+  change ν (A⁻¹ *ᵥ (db - dA *ᵥ x)) / ν x ≤
+    μ A * μ A⁻¹ * (ν db / ν b + μ dA / μ A)
+  calc
+    ν (A⁻¹ *ᵥ (db - dA *ᵥ x)) / ν x ≤
+        (μ A⁻¹ * (ν db + μ dA * ν x)) / ν x :=
+      div_le_div_of_nonneg_right hnum hx_pos.le
+    _ = μ A * μ A⁻¹ * (ν db / (μ A * ν x) + μ dA / μ A) := by field_simp
+    _ ≤ μ A * μ A⁻¹ * (ν db / ν b + μ dA / μ A) := by gcongr
+
+end GeneralSubmultiplicativeMatrixBounds
+
+section LinftyOperatorBounds
+
+open scoped Matrix.Norms.Operator
+
+private noncomputable def linftyOpAlgebraNorm {n : Type*} [Fintype n] [DecidableEq n] :
+    AlgebraNorm ℝ (Matrix n n ℝ) where
+  toFun := norm
+  map_zero' := norm_zero
+  add_le' := norm_add_le
+  neg' := norm_neg
+  mul_le' := norm_mul_le
+  eq_zero_of_map_eq_zero' _ := norm_eq_zero.mp
+  smul' r M := norm_smul r M
+
+/-- First-order relative error bound (Eq. `(2.2)`) for the matrix-vector product `x = A · b` in
+the `ℓ_∞` operator norm and `ℓ_∞` vector norm (`Matrix.linftyCondNumber`). -/
+theorem matVec_relErrorNorm_le_linftyCondNumber {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℝ} (hA : IsUnit A) (dA : Matrix n n ℝ)
+    {b : n → ℝ} (hb : b ≠ 0) (db : n → ℝ) :
+    relErrorNorm (A *ᵥ b) (dA *ᵥ b + A *ᵥ db) ≤
+      A.linftyCondNumber * (relErrorNorm A dA + relErrorNorm b db) := by
+  have h := matVec_relErrorWith_le (normSeminorm ℝ (n → ℝ)) linftyOpAlgebraNorm
+    (fun _ hv ↦ norm_eq_zero.mp hv) Matrix.linfty_opNorm_mulVec hA dA hb db
+  rw [relErrorWith_normSeminorm, relErrorWith_normSeminorm, condWith_def, relErrorWith_def] at h
+  change relErrorNorm (A *ᵥ b) (dA *ᵥ b + A *ᵥ db) ≤
+    (‖A‖ * ‖A⁻¹‖) * (‖dA‖ / ‖A‖ + relErrorNorm b db) at h
+  rwa [← Matrix.linftyCondNumber_def, ← relErrorNorm_def] at h
+
+/-- First-order relative error bound (Eq. `(2.3)`) for a linear system `A · x = b` in the `ℓ_∞`
+operator norm and `ℓ_∞` vector norm (`Matrix.linftyCondNumber`). -/
+theorem linSolve_relErrorNorm_le_linftyCondNumber {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℝ} (hA : IsUnit A) (dA : Matrix n n ℝ)
+    {x b : n → ℝ} (hAx : A *ᵥ x = b) (hx : x ≠ 0) (db : n → ℝ) :
+    relErrorNorm x (A⁻¹ *ᵥ (db - dA *ᵥ x)) ≤
+      A.linftyCondNumber * (relErrorNorm b db + relErrorNorm A dA) := by
+  have h := linSolve_relErrorWith_le (normSeminorm ℝ (n → ℝ)) linftyOpAlgebraNorm
+    (fun _ hv ↦ norm_eq_zero.mp hv) Matrix.linfty_opNorm_mulVec hA dA hAx hx db
+  rw [relErrorWith_normSeminorm, relErrorWith_normSeminorm, condWith_def, relErrorWith_def] at h
+  change relErrorNorm x (A⁻¹ *ᵥ (db - dA *ᵥ x)) ≤
+    (‖A‖ * ‖A⁻¹‖) * (relErrorNorm b db + ‖dA‖ / ‖A‖) at h
+  rwa [← Matrix.linftyCondNumber_def, ← relErrorNorm_def] at h
+
+end LinftyOperatorBounds
+
+open scoped Matrix.Norms.L2Operator
 
 /-! ### Section 2: First-order Taylor error model -/
 
@@ -428,6 +636,51 @@ theorem outerProduct_relErrorNorm_eq_of_zero_left {m n : Type*} [Fintype m] [Fin
   have hzero : Matrix.vecMulVec (0 : m → ℝ) v.ofLp = 0 := by ext i j; simp
   rw [relErrorNorm_def, outerProductFirstOrderDelta_def, hzero, zero_add, l2OpNorm_vecMulVec,
     l2OpNorm_vecMulVec, relErrorNorm_def]
+  field_simp
+
+/-- Relative error stability of the outer product `u · vᵀ` for arbitrary definite vector norms
+`νm`, `νn` and an outer-product-compatible matrix seminorm `μ` satisfying
+`μ (Matrix.vecMulVec u v) = νm u * νn v`:
+`relErrorWith μ (u vᵀ) (Δu vᵀ + u Δvᵀ) ≤ relErrorWith νm u Δu + relErrorWith νn v Δv`. -/
+theorem outerProduct_relErrorWith_le {m n : Type*}
+    (νm : Seminorm ℝ (m → ℝ)) (νn : Seminorm ℝ (n → ℝ)) (μ : Seminorm ℝ (Matrix m n ℝ))
+    (hνm : ∀ u, νm u = 0 → u = 0) (hνn : ∀ v, νn v = 0 → v = 0)
+    (houter : ∀ (u : m → ℝ) (v : n → ℝ), μ (Matrix.vecMulVec u v) = νm u * νn v)
+    {u : m → ℝ} {v : n → ℝ} (hu : u ≠ 0) (hv : v ≠ 0) (du : m → ℝ) (dv : n → ℝ) :
+    relErrorWith μ (Matrix.vecMulVec u v) (outerProductFirstOrderDelta u du v dv) ≤
+      relErrorWith νm u du + relErrorWith νn v dv := by
+  have hu_pos : 0 < νm u :=
+    lt_of_le_of_ne (apply_nonneg νm u) (Ne.symm fun h ↦ hu (hνm u h))
+  have hv_pos : 0 < νn v :=
+    lt_of_le_of_ne (apply_nonneg νn v) (Ne.symm fun h ↦ hv (hνn v h))
+  rw [relErrorWith_def, outerProductFirstOrderDelta_def, houter, relErrorWith_def, relErrorWith_def]
+  have htri : μ (Matrix.vecMulVec du v + Matrix.vecMulVec u dv) ≤ νm du * νn v + νm u * νn dv := by
+    calc
+      μ (Matrix.vecMulVec du v + Matrix.vecMulVec u dv) ≤
+          μ (Matrix.vecMulVec du v) + μ (Matrix.vecMulVec u dv) := map_add_le_add μ _ _
+      _ = νm du * νn v + νm u * νn dv := by rw [houter, houter]
+  calc
+    μ (Matrix.vecMulVec du v + Matrix.vecMulVec u dv) / (νm u * νn v) ≤
+        (νm du * νn v + νm u * νn dv) / (νm u * νn v) :=
+      div_le_div_of_nonneg_right htri (mul_pos hu_pos hv_pos).le
+    _ = νm du / νm u + νn dv / νn v := by
+      have hu_ne : νm u ≠ 0 := hu_pos.ne'
+      have hv_ne : νn v ≠ 0 := hv_pos.ne'
+      field_simp
+
+/-- When the left vector has zero error (`du = 0`), the relative error of the outer product
+`u · vᵀ` in an outer-product-compatible matrix norm equals `relErrorWith νn v dv` identically. -/
+theorem outerProduct_relErrorWith_eq_of_zero_left {m n : Type*}
+    (νm : Seminorm ℝ (m → ℝ)) (νn : Seminorm ℝ (n → ℝ)) (μ : Seminorm ℝ (Matrix m n ℝ))
+    (hνm : ∀ u, νm u = 0 → u = 0)
+    (houter : ∀ (u : m → ℝ) (v : n → ℝ), μ (Matrix.vecMulVec u v) = νm u * νn v)
+    {u : m → ℝ} (hu : u ≠ 0) (v dv : n → ℝ) :
+    relErrorWith μ (Matrix.vecMulVec u v) (outerProductFirstOrderDelta u 0 v dv) =
+      relErrorWith νn v dv := by
+  have hu_ne : νm u ≠ 0 := fun h ↦ hu (hνm u h)
+  have hzero : Matrix.vecMulVec (0 : m → ℝ) v = 0 := by ext i j; simp
+  rw [relErrorWith_def, outerProductFirstOrderDelta_def, hzero, zero_add, houter, houter,
+    relErrorWith_def]
   field_simp
 
 end MultiplicativeStability

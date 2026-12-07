@@ -35,9 +35,9 @@ Adjustable Metasurface* (`arXiv:2110.09291v1`).
 
 - `oneTapCIR`, `oneTapChannel`: single-element (`M = 1`) one-tap reflected channels with 0-based
   delay tap `tap k` (corresponding to 1-based `L_k`), amplitude `amp k`, and phase `phase k`.
-- `singleRISOneTapCFR`, `singleRISOneTapCFR_eq`: single-RIS channel frequency response `(247)`.
+- `singleRISOneTapCFR`, `singleRISOneTapCFR_eq`: single-RIS channel frequency response `(23)`.
 - `alignmentRatio`, `alignmentRatio_eq`, `alignmentRatio_indep_iff_tap_eq`: subcarrier-dependent
-  phase alignment ratio `κ_{n,k}` `(249)`–`(253)` and proof that `κ_{n,k}` is independent of
+  phase alignment ratio `κ_{n,k}` `(24)` and proof that `κ_{n,k}` is independent of
   subcarrier `n` if and only if `tap k = tap k₀` (`N ≥ 2`).
 - `lemma1Reflection`, `lemma1Delay`, `lemma1_coherent_superposition`,
   `subcarrierCFR_oneTap_norm_le_sum_amp`: **Lemma 1** optimal phase shifts `φ_k = e^{-j ∠h_k}` and
@@ -50,17 +50,17 @@ Adjustable Metasurface* (`arXiv:2110.09291v1`).
   `fig2_noDAM_alignedAtZero_subcarrier128`, `fig2_noDAM_unitPhase_subcarrier128`: **Fig. 2**
   three-RIS (`K = 3, M = 1, N = 256`) example comparing DAM (`|d_n| = 7/4` for all `n`) against
   no-DAM (`|d_{128}| = 1/4` when aligned at `n = 0`, or `< 7/4` with unit phases).
-- `damDecayFactor`, `attenuatedReflection`, `subcarrierCFR_attenuated`,
+- `damDecayFactor`, `attenuatedReflection`, `subcarrierCFRAttenuated`,
   `fig2_attenuated_eta_four_fifths`: Section VI-D exponential DAM power decay `p_decay = η^{τ̄}`
   and verification that moderate decay `η = 0.8` maintains `|d_n| > 1/4` on all subcarriers.
 
 ## Source correspondence
 
-- `bare_jrnl_comsoc.tex` Section V-B: lines 242–264, equations `(244)`–`(263)`.
+- `bare_jrnl_comsoc.tex` Section V-B: lines 242–264, Lemma 1 (line 244), equations `(23)`–`(24)`.
 - `bare_jrnl_comsoc.tex` Section VI-D: line 389 (`p_decay = η^{τ̄}`).
 -/
 
-@[expose] public section
+public section
 
 open scoped BigOperators Matrix ComplexConjugate
 
@@ -71,8 +71,8 @@ namespace Papers.arxiv_2110_09291
 section Lemma1
 
 /-- Single-element one-tap reflected channel impulse response of length `tap k + 1`
-(`bare_jrnl_comsoc.tex` eq. `(244)`): 0-based index `tap k` (corresponding to 1-based tap `L_k`)
-carries `|h_k| e^{j ∠h_k}` and earlier entries are zero. -/
+(`bare_jrnl_comsoc.tex` Lemma 1, line 244): 0-based index `tap k` (corresponding to 1-based tap
+`L_k`) carries `|h_k| e^{j ∠h_k}` and earlier entries are zero. -/
 noncomputable def oneTapCIR {K : ℕ} (tap : Fin K → ℕ) (amp : Fin K → ℝ)
     (phase : Fin K → ℝ) (k : Fin K) : Fin (tap k + 1) → ℂ :=
   fun l ↦ if (l : ℕ) = tap k then (amp k : ℂ) * Complex.exp (Complex.I * (phase k : ℂ)) else 0
@@ -81,14 +81,14 @@ theorem oneTapCIR_def {K : ℕ} (tap : Fin K → ℕ) (amp : Fin K → ℝ)
     (phase : Fin K → ℝ) (k : Fin K) :
     oneTapCIR tap amp phase k =
       fun l : Fin (tap k + 1) ↦
-        if (l : ℕ) = tap k then (amp k : ℂ) * Complex.exp (Complex.I * (phase k : ℂ)) else 0 :=
+        if (l : ℕ) = tap k then (amp k : ℂ) * Complex.exp (Complex.I * (phase k : ℂ)) else 0 := by
   rfl
 
 @[simp, grind =]
 theorem oneTapCIR_apply {K : ℕ} (tap : Fin K → ℕ) (amp : Fin K → ℝ)
     (phase : Fin K → ℝ) (k : Fin K) (l : Fin (tap k + 1)) :
     oneTapCIR tap amp phase k l =
-      if (l : ℕ) = tap k then (amp k : ℂ) * Complex.exp (Complex.I * (phase k : ℂ)) else 0 :=
+      if (l : ℕ) = tap k then (amp k : ℂ) * Complex.exp (Complex.I * (phase k : ℂ)) else 0 := by
   rfl
 
 /-- Zero-padding `oneTapCIR` to length `N` places `|h_k| e^{j ∠h_k}` at index `tap k` (when
@@ -113,11 +113,11 @@ noncomputable def oneTapChannel {K : ℕ} (tap : Fin K → ℕ) (amp : Fin K →
 @[simp, grind =]
 theorem oneTapChannel_apply {K : ℕ} (tap : Fin K → ℕ) (amp : Fin K → ℝ)
     (phase : Fin K → ℝ) (k : Fin K) (m : Fin 1) :
-    oneTapChannel tap amp phase k m = oneTapCIR tap amp phase k :=
+    oneTapChannel tap amp phase k m = oneTapCIR tap amp phase k := by
   rfl
 
 /-- Single-RIS channel frequency response `d_{n,k} = f_nᴴ h_k` on subcarrier `n`
-(`bare_jrnl_comsoc.tex` eq. `(247)`). -/
+(`bare_jrnl_comsoc.tex` eq. `(23)`). -/
 noncomputable def singleRISOneTapCFR {K : ℕ} (N : ℕ) (tap : Fin K → ℕ)
     (amp : Fin K → ℝ) (phase : Fin K → ℝ) (k : Fin K) (n : Fin N) : ℂ :=
   (dftMatrix N *ᵥ zeroPad (oneTapCIR tap amp phase k)) n
@@ -125,10 +125,10 @@ noncomputable def singleRISOneTapCFR {K : ℕ} (N : ℕ) (tap : Fin K → ℕ)
 theorem singleRISOneTapCFR_def {K : ℕ} (N : ℕ) (tap : Fin K → ℕ)
     (amp : Fin K → ℝ) (phase : Fin K → ℝ) (k : Fin K) (n : Fin N) :
     singleRISOneTapCFR N tap amp phase k n =
-      (dftMatrix N *ᵥ zeroPad (oneTapCIR tap amp phase k)) n :=
+      (dftMatrix N *ᵥ zeroPad (oneTapCIR tap amp phase k)) n := by
   rfl
 
-/-- Closed-form CFR `(247)` of the `k`-th one-tap RIS channel when `tap k < N`:
+/-- Closed-form CFR `(23)` of the `k`-th one-tap RIS channel when `tap k < N`:
 `d_{n,k} = |h_k| e^{j ∠h_k} e^{-2πj n (tap k) / N}`. -/
 theorem singleRISOneTapCFR_eq {K : ℕ} {N : ℕ} (tap : Fin K → ℕ)
     (amp : Fin K → ℝ) (phase : Fin K → ℝ) (k : Fin K) (htap : tap k < N) (n : Fin N) :
@@ -145,12 +145,14 @@ theorem singleRISOneTapCFR_eq {K : ℕ} {N : ℕ} (tap : Fin K → ℕ)
     · subst hl; simp [l₀]
     · have hne : (l : ℕ) ≠ tap k := fun h ↦ hl (Fin.ext h)
       simp [hl, hne]
-  · simp [Finset.sum_ite_eq', dftMatrix_apply, l₀]
+  · simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, dftMatrix_apply, l₀]
+    rw [mul_comm]
+    congr 2
     ring
 
 /-- Subcarrier-dependent phase alignment ratio
 `κ_{n,k} = (d_{n,k₀} / d_{n,k}) / ‖d_{n,k₀} / d_{n,k}‖` (`bare_jrnl_comsoc.tex`
-eqs. `(249)`–`(253)`). -/
+eq. `(24)`). -/
 noncomputable def alignmentRatio {K : ℕ} (N : ℕ) (tap : Fin K → ℕ)
     (amp : Fin K → ℝ) (phase : Fin K → ℝ) (k₀ k : Fin K) (n : Fin N) : ℂ :=
   (singleRISOneTapCFR N tap amp phase k₀ n / singleRISOneTapCFR N tap amp phase k n) /
@@ -160,10 +162,11 @@ theorem alignmentRatio_def {K : ℕ} (N : ℕ) (tap : Fin K → ℕ)
     (amp : Fin K → ℝ) (phase : Fin K → ℝ) (k₀ k : Fin K) (n : Fin N) :
     alignmentRatio N tap amp phase k₀ k n =
       (singleRISOneTapCFR N tap amp phase k₀ n / singleRISOneTapCFR N tap amp phase k n) /
-        (‖singleRISOneTapCFR N tap amp phase k₀ n / singleRISOneTapCFR N tap amp phase k n‖ : ℂ) :=
+        (‖singleRISOneTapCFR N tap amp phase k₀ n /
+          singleRISOneTapCFR N tap amp phase k n‖ : ℂ) := by
   rfl
 
-/-- Closed-form expression `(253)` for `κ_{n,k}` when `amp k > 0`, `amp k₀ > 0`, and
+/-- Closed-form expression `(24)` for `κ_{n,k}` when `amp k > 0`, `amp k₀ > 0`, and
 `tap k, tap k₀ < N`:
 `κ_{n,k} = e^{j(∠h_{k₀} - ∠h_k)} e^{-2πj n (tap k₀ - tap k) / N}`. -/
 theorem alignmentRatio_eq {K : ℕ} {N : ℕ} {tap : Fin K → ℕ}
@@ -286,34 +289,34 @@ theorem alignmentRatio_indep_iff_tap_eq {K : ℕ} {N : ℕ} (hN : 2 ≤ N)
     simp
 
 /-- Lemma 1 optimal RIS reflection coefficients `φ_k = e^{-j ∠h_k}` (`bare_jrnl_comsoc.tex`
-eq. `(244)`). -/
+Lemma 1, line 244). -/
 noncomputable def lemma1Reflection {K : ℕ} (phase : Fin K → ℝ) : Fin K → Fin 1 → ℂ :=
   fun k _ ↦ Complex.exp (-Complex.I * (phase k : ℂ))
 
 theorem lemma1Reflection_def {K : ℕ} (phase : Fin K → ℝ) :
-    lemma1Reflection phase = fun k (_ : Fin 1) ↦ Complex.exp (-Complex.I * (phase k : ℂ)) :=
+    lemma1Reflection phase = fun k (_ : Fin 1) ↦ Complex.exp (-Complex.I * (phase k : ℂ)) := by
   rfl
 
 @[simp, grind =]
 theorem lemma1Reflection_apply {K : ℕ} (phase : Fin K → ℝ) (k : Fin K) (m : Fin 1) :
-    lemma1Reflection phase k m = Complex.exp (-Complex.I * (phase k : ℂ)) :=
+    lemma1Reflection phase k m = Complex.exp (-Complex.I * (phase k : ℂ)) := by
   rfl
 
-/-- Lemma 1 optimal DAM delays `τ̄_k = L_K - L_k` (`bare_jrnl_comsoc.tex` eq. `(244)`),
+/-- Lemma 1 optimal DAM delays `τ̄_k = L_K - L_k` (`bare_jrnl_comsoc.tex` Lemma 1, line 244),
 expressed via 0-based tap indices `Finset.univ.sup tap - tap k`. -/
 def lemma1Delay {K : ℕ} (tap : Fin K → ℕ) : Fin K → Fin 1 → ℕ :=
   fun k _ ↦ Finset.univ.sup tap - tap k
 
 theorem lemma1Delay_def {K : ℕ} (tap : Fin K → ℕ) :
-    lemma1Delay tap = fun k (_ : Fin 1) ↦ Finset.univ.sup tap - tap k :=
+    lemma1Delay tap = fun k (_ : Fin 1) ↦ Finset.univ.sup tap - tap k := by
   rfl
 
 @[simp, grind =]
 theorem lemma1Delay_apply {K : ℕ} (tap : Fin K → ℕ) (k : Fin K) (m : Fin 1) :
-    lemma1Delay tap k m = Finset.univ.sup tap - tap k :=
+    lemma1Delay tap k m = Finset.univ.sup tap - tap k := by
   rfl
 
-/-- Unit-modulus feasibility `(13d)` of `lemma1Reflection`. -/
+/-- Unit-modulus feasibility `(9d)` of `lemma1Reflection`. -/
 theorem lemma1Reflection_feasible {K : ℕ} (phase : Fin K → ℝ) :
     ReflectionFeasible (lemma1Reflection phase) := by
   intro k m
@@ -321,10 +324,11 @@ theorem lemma1Reflection_feasible {K : ℕ} (phase : Fin K → ℝ) :
     show -Complex.I * (phase k : ℂ) = ((-phase k : ℝ) : ℂ) * Complex.I by push_cast; ring]
   exact Complex.norm_exp_ofReal_mul_I _
 
-/-- Delay and cyclic-prefix feasibility `(13e)–(13f)` of `lemma1Delay` whenever every channel
-length `tap k + 1 ≤ Ncp` and `Finset.univ.sup tap ≤ τMax`. -/
+/-- Delay and cyclic-prefix feasibility `(9e)–(9f)` of `lemma1Delay` whenever every channel
+length `tap k + 1 ≤ Ncp` and `Finset.univ.sup tap - tap k ≤ τMax` for all `k`. -/
 theorem lemma1Delay_feasible {K τMax Ncp : ℕ} {tap : Fin K → ℕ}
-    (hNcp : ∀ k : Fin K, tap k + 1 ≤ Ncp) (hτMax : Finset.univ.sup tap ≤ τMax) :
+    (hNcp : ∀ k : Fin K, tap k + 1 ≤ Ncp)
+    (hτMax : ∀ k : Fin K, Finset.univ.sup tap - tap k ≤ τMax) :
     DelayFeasible τMax Ncp (fun k ↦ tap k + 1) (lemma1Delay tap) := by
   intro k m
   dsimp only
@@ -335,7 +339,7 @@ theorem lemma1Delay_feasible {K τMax Ncp : ℕ} {tap : Fin K → ℕ}
     refine Finset.sup_le fun j _ ↦ ?_
     have hj := hNcp j
     omega
-  refine ⟨le_trans (Nat.sub_le _ _) hτMax, ?_⟩
+  refine ⟨hτMax k, ?_⟩
   omega
 
 /-- Under Lemma 1 reflection coefficients and delays, the composite time-domain CIR `g̃`
@@ -416,7 +420,7 @@ theorem lemma1_coherent_superposition {K τMax Ncp N : ℕ} {tap : Fin K → ℕ
     {amp : Fin K → ℝ} (phase : Fin K → ℝ)
     (hamp : ∀ k : Fin K, 0 ≤ amp k)
     (hNcp : ∀ k : Fin K, tap k + 1 ≤ Ncp) (hN : Ncp ≤ N)
-    (hτMax : Finset.univ.sup tap ≤ τMax) :
+    (hτMax : ∀ k : Fin K, Finset.univ.sup tap - tap k ≤ τMax) :
     ReflectionFeasible (lemma1Reflection phase) ∧
     DelayFeasible τMax Ncp (fun k ↦ tap k + 1) (lemma1Delay tap) ∧
     (∀ n : Fin N,
@@ -639,13 +643,19 @@ section Fig2Example
 
 /-- 0-based tap indices `[0, 1, 3]` corresponding to `L_1 = 1, L_2 = 2, L_3 = 4` in Fig. 2
 (`bare_jrnl_comsoc.tex` line 263). -/
-def fig2Tap : Fin 3 → ℕ := ![0, 1, 3]
+@[expose] def fig2Tap : Fin 3 → ℕ := ![0, 1, 3]
+
+theorem fig2Tap_def : fig2Tap = ![0, 1, 3] := rfl
 
 /-- Channel amplitudes `[1, 1/2, 1/4]` in Fig. 2 (`bare_jrnl_comsoc.tex` line 263). -/
-noncomputable def fig2Amp : Fin 3 → ℝ := ![1, 1 / 2, 1 / 4]
+@[expose] noncomputable def fig2Amp : Fin 3 → ℝ := ![1, 1 / 2, 1 / 4]
+
+theorem fig2Amp_def : fig2Amp = ![1, 1 / 2, 1 / 4] := rfl
 
 /-- Channel phases `[0, 3π/4, 3π/2]` in Fig. 2 (`bare_jrnl_comsoc.tex` line 263). -/
-noncomputable def fig2Phase : Fin 3 → ℝ := ![0, 3 * Real.pi / 4, 3 * Real.pi / 2]
+@[expose] noncomputable def fig2Phase : Fin 3 → ℝ := ![0, 3 * Real.pi / 4, 3 * Real.pi / 2]
+
+theorem fig2Phase_def : fig2Phase = ![0, 3 * Real.pi / 4, 3 * Real.pi / 2] := rfl
 
 theorem fig2Tap_sup : Finset.univ.sup fig2Tap = 3 := by
   apply le_antisymm
@@ -675,7 +685,7 @@ theorem fig2_dam_coherent_superposition (n : Fin 256) :
     (fun k ↦ by fin_cases k <;> simp [fig2Amp])
     (fun k ↦ by fin_cases k <;> simp [fig2Tap])
     (by norm_num)
-    (by rw [fig2Tap_sup])).2.2.2 n
+    (fun k ↦ by rw [fig2Tap_sup]; exact Nat.sub_le _ _)).2.2.2 n
   rw [h1, fig2_sum_amp]
 
 /-- Without DAM (`τ̄ = 0`), the composite CFR on subcarrier `n` reduces to the direct sum of
@@ -853,12 +863,12 @@ def damDecayFactor (η : ℝ) (τ : ℕ) : ℝ :=
   η ^ τ
 
 theorem damDecayFactor_def (η : ℝ) (τ : ℕ) :
-    damDecayFactor η τ = η ^ τ :=
+    damDecayFactor η τ = η ^ τ := by
   rfl
 
 @[simp, grind =]
 theorem damDecayFactor_apply (η : ℝ) (τ : ℕ) :
-    damDecayFactor η τ = η ^ τ :=
+    damDecayFactor η τ = η ^ τ := by
   rfl
 
 theorem damDecayFactor_nonneg {η : ℝ} (hη : 0 ≤ η) (τ : ℕ) :
@@ -883,14 +893,14 @@ noncomputable def attenuatedReflection {K M : ℕ} (η : ℝ)
 theorem attenuatedReflection_def {K M : ℕ} (η : ℝ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) :
     attenuatedReflection η φ τ =
-      fun (k : Fin K) (m : Fin M) ↦ (Real.sqrt (damDecayFactor η (τ k m)) : ℂ) * φ k m :=
+      fun (k : Fin K) (m : Fin M) ↦ (Real.sqrt (damDecayFactor η (τ k m)) : ℂ) * φ k m := by
   rfl
 
 @[simp, grind =]
 theorem attenuatedReflection_apply {K M : ℕ} (η : ℝ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) (k : Fin K) (m : Fin M) :
     attenuatedReflection η φ τ k m =
-      (Real.sqrt (damDecayFactor η (τ k m)) : ℂ) * φ k m :=
+      (Real.sqrt (damDecayFactor η (τ k m)) : ℂ) * φ k m := by
   rfl
 
 /-- Element reflected power scales by `‖√(η^{τ̄}) φ‖² = η^{τ̄}` when `0 ≤ η` and `‖φ‖ = 1`. -/
@@ -904,7 +914,7 @@ theorem norm_sq_attenuatedReflection {K M : ℕ} {η : ℝ} (hη : 0 ≤ η)
 
 /-- Channel frequency response under practical DAM exponential power decay `p_decay = η^{τ̄}`
 (`bare_jrnl_comsoc.tex` Section VI-D, line 389). -/
-noncomputable def subcarrierCFR_attenuated {K M N : ℕ} (η : ℝ) (L : Fin K → ℕ)
+noncomputable def subcarrierCFRAttenuated {K M N : ℕ} (η : ℝ) (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) : Fin N → ℂ :=
   subcarrierCFR (N := N) L h (attenuatedReflection η φ τ) τ
@@ -912,8 +922,8 @@ noncomputable def subcarrierCFR_attenuated {K M N : ℕ} (η : ℝ) (L : Fin K �
 theorem subcarrierCFR_attenuated_def {K M N : ℕ} (η : ℝ) (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) :
-    subcarrierCFR_attenuated (N := N) η L h φ τ =
-      subcarrierCFR (N := N) L h (attenuatedReflection η φ τ) τ :=
+    subcarrierCFRAttenuated (N := N) η L h φ τ =
+      subcarrierCFR (N := N) L h (attenuatedReflection η φ τ) τ := by
   rfl
 
 /-- Under Lemma 1 phase and delay alignment with DAM power decay factor `η`, the composite
@@ -922,19 +932,19 @@ theorem lemma1_subcarrierCFR_attenuated_eq {K Ncp N : ℕ} (η : ℝ)
     {tap : Fin K → ℕ} {amp : Fin K → ℝ} (phase : Fin K → ℝ)
     (hamp : ∀ k : Fin K, 0 ≤ amp k)
     (hNcp : ∀ k : Fin K, tap k + 1 ≤ Ncp) (hN : Ncp ≤ N) (n : Fin N) :
-    subcarrierCFR_attenuated η (fun k ↦ tap k + 1) (oneTapChannel tap amp phase)
+    subcarrierCFRAttenuated η (fun k ↦ tap k + 1) (oneTapChannel tap amp phase)
         (lemma1Reflection phase) (lemma1Delay tap) n =
       Complex.exp (-2 * Real.pi * Complex.I * (n : ℂ) *
         ((Finset.univ.sup tap : ℕ) : ℂ) / (N : ℂ)) *
         ∑ k : Fin K,
           ((amp k * Real.sqrt (damDecayFactor η (Finset.univ.sup tap - tap k)) : ℝ) : ℂ) ∧
-    ‖subcarrierCFR_attenuated η (fun k ↦ tap k + 1) (oneTapChannel tap amp phase)
+    ‖subcarrierCFRAttenuated η (fun k ↦ tap k + 1) (oneTapChannel tap amp phase)
         (lemma1Reflection phase) (lemma1Delay tap) n‖ =
       ∑ k : Fin K, amp k * Real.sqrt (damDecayFactor η (Finset.univ.sup tap - tap k)) := by
   let amp' : Fin K → ℝ :=
     fun k ↦ amp k * Real.sqrt (damDecayFactor η (Finset.univ.sup tap - tap k))
   have hchan_eq :
-      subcarrierCFR_attenuated η (fun k ↦ tap k + 1) (oneTapChannel tap amp phase)
+      subcarrierCFRAttenuated η (fun k ↦ tap k + 1) (oneTapChannel tap amp phase)
         (lemma1Reflection phase) (lemma1Delay tap) n =
       subcarrierCFR (fun k ↦ tap k + 1) (oneTapChannel tap amp' phase)
         (lemma1Reflection phase) (lemma1Delay tap) n := by
@@ -959,7 +969,7 @@ theorem lemma1_subcarrierCFR_attenuated_eq {K Ncp N : ℕ} (η : ℝ)
   have hamp' : ∀ k : Fin K, 0 ≤ amp' k := fun k ↦
     mul_nonneg (hamp k) (Real.sqrt_nonneg _)
   have hL1 := (lemma1_coherent_superposition (τMax := Finset.univ.sup tap) (tap := tap)
-    (amp := amp') phase hamp' hNcp hN le_rfl).2.2
+    (amp := amp') phase hamp' hNcp hN (fun _ ↦ Nat.sub_le _ _)).2.2
   rw [hchan_eq]
   exact ⟨hL1.1 n, hL1.2 n⟩
 
@@ -968,12 +978,12 @@ theorem lemma1_subcarrierCFR_attenuated_eq {K Ncp N : ℕ} (η : ℝ)
 subcarriers is `1 · (4/5)^{3/2} + (1/2) · (4/5) + (1/4) · 1 > 1/4`, outperforming the no-DAM
 worst-subcarrier CFR magnitude `1/4`. -/
 theorem fig2_attenuated_eta_four_fifths (n : Fin 256) :
-    ‖subcarrierCFR_attenuated (4 / 5) (fun k ↦ fig2Tap k + 1)
+    ‖subcarrierCFRAttenuated (4 / 5) (fun k ↦ fig2Tap k + 1)
         (oneTapChannel fig2Tap fig2Amp fig2Phase)
         (lemma1Reflection fig2Phase) (lemma1Delay fig2Tap) n‖ =
       1 * (4 / 5 : ℝ) ^ ((3 : ℝ) / 2) + (1 / 2) * (4 / 5) + (1 / 4) * 1 ∧
     (1 / 4 : ℝ) <
-      ‖subcarrierCFR_attenuated (4 / 5) (fun k ↦ fig2Tap k + 1)
+      ‖subcarrierCFRAttenuated (4 / 5) (fun k ↦ fig2Tap k + 1)
         (oneTapChannel fig2Tap fig2Amp fig2Phase)
         (lemma1Reflection fig2Phase) (lemma1Delay fig2Tap) n‖ := by
   have hnorm := (lemma1_subcarrierCFR_attenuated_eq (Ncp := 4) (N := 256)

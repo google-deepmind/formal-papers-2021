@@ -13,7 +13,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Papers.arxiv_2111_13037.ReproducingKernel
+import Papers.arxiv_2111_13037.ReproducingKernel
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
@@ -29,11 +29,11 @@ import TauCeti.LinearAlgebra.Matrix.PosSemidef
 
 Formalization of the seven standard kernel families from Appendix 5.1 (`submitted2.tex`,
 `arXiv:2111.13037v2`) and the five-term composite time-series kernel from Section 3, Equation (7)
-of `arXiv:2111.13037v1` (replaced in `v2` by an unnumbered 24-parameter kernel) of *Learning
-dynamical systems from data: A simple cross-validation perspective, part III: Irregularly-Sampled
-Time Series* (J. Lee, E. De Brouwer, B. Hamzi, H. Owhadi) under standard Lean axioms. See
-`README.md#formalization-notes` for details on the refuted formulas and their sharp
-positive-semidefinite repairs.
+of the earlier v1 preprint (replaced in `v2` by the unnumbered 24-parameter kernel formalized in
+`Papers/arxiv_2111_13037/ExperimentalKernel.lean`) of *Learning dynamical systems from data: A
+simple cross-validation perspective, part III: Irregularly-Sampled Time Series* (J. Lee, E. De
+Brouwer, B. Hamzi, H. Owhadi) under standard Lean axioms. See `README.md#formalization-notes` for
+details on the refuted formulas and their sharp positive-semidefinite repairs.
 
 ## Main declarations
 
@@ -43,7 +43,7 @@ positive-semidefinite repairs.
   `tentKernel`, and `prodLocallyPeriodicKernel`, and standard-axiom disproofs for (6)
   (`not_posSemidef_triangularKernel_Icc`, `_real`, `_euclid`) and 2D (7)
   (`not_posSemidef_locallyPeriodicKernel_unitSquare`, `_euclid2`).
-- **Section 3, Equation (7) (`arXiv:2111.13037v1`) composite kernel**: `l1VecNorm`,
+- **Section 3, Equation (7) (earlier v1 preprint) composite kernel**: `l1VecNorm`,
   `CompositeKernelParams`, `defaultCompositeKernelParams`, `compositeKernel`, disproofs
   `not_posSemidef_compositeKernel_of_gamma4` and `not_posSemidef_compositeKernel_default`, and
   sharp PSD repair `repairedCompositeKernel` (`posSemidef_repairedCompositeKernel`).
@@ -53,9 +53,9 @@ positive-semidefinite repairs.
 - Appendix 5.1, Examples (1)--(7) (`submitted2.tex`, Section 5.1): `constKernel`, `linearKernel`,
   `polynomialKernel`, `laplaceKernel`, `gaussianKernel`, `triangularKernel`,
   `locallyPeriodicKernel`.
-- Section 3, Equation (7) (`arXiv:2111.13037v1`; replaced in `submitted2.tex` Section 3 by the
-  24-parameter kernel): `l1VecNorm`, `CompositeKernelParams`, `defaultCompositeKernelParams`,
-  `compositeKernel`.
+- Section 3, Equation (7) (earlier v1 preprint; replaced in `submitted2.tex` Section 3 by the
+  24-parameter kernel in `ExperimentalKernel.lean`): `l1VecNorm`, `CompositeKernelParams`,
+  `defaultCompositeKernelParams`, `compositeKernel`.
 -/
 
 namespace Papers.arxiv_2111_13037

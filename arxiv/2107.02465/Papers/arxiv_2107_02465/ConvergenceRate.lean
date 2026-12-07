@@ -45,7 +45,7 @@ upper-variance specializations (Eq. (9), Corollary 3.1, Remark 3.1) are formaliz
 * Theorem 3.1: `convergence_rate_sublinear_lln`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -59,7 +59,7 @@ namespace Papers.arxiv_2107_02465
 section IntervalDistAndVariance
 
 /-- Distance `d_{[a, b]}(x) = inf_{y ∈ [a, b]} |x - y|` from `x : ℝ` to `[a, b]`. -/
-def intervalDist (a b x : ℝ) : ℝ := Metric.infDist x (Set.Icc a b)
+@[expose] def intervalDist (a b x : ℝ) : ℝ := Metric.infDist x (Set.Icc a b)
 
 /-- Definitional unfolding of `intervalDist`. -/
 theorem intervalDist_def (a b x : ℝ) :
@@ -108,7 +108,7 @@ theorem sq_sub_const_mem {Ω : Type*} {S : SublinearExpectationSpace Ω}
     (hS.const_mem (μ ^ 2))
 
 /-- Walley's upper variance `σ̄^2(X) = inf_{μ ∈ [μ_lo, μ_hi]} 𝔼̂[|X - μ|^2]` (Corollary 3.1). -/
-def walleyUpperVariance {Ω : Type*} {S : SublinearExpectationSpace Ω}
+@[expose] def walleyUpperVariance {Ω : Type*} {S : SublinearExpectationSpace Ω}
     (hS : IsSublinearExpectationSpace S) {X : Ω → ℝ} (hX : X ∈ S.carrier)
     (hX2 : (fun ω ↦ |X ω| ^ (2 : ℝ)) ∈ S.carrier) : ℝ :=
   let μLo : ℝ := -S.expect ⟨fun ω ↦ -X ω, S.carrier.neg_mem hX⟩
@@ -152,7 +152,7 @@ theorem walleyUpperVariance_le {Ω : Type*} {S : SublinearExpectationSpace Ω}
   simpa only [hS.expect_zero] using hS.mono h0
 
 /-- Credal upper variance `σ̄^2 = sup_{P ∈ 𝒫} E_P[(X̃_1 - E_P[X̃_1])^2]` (Remark 3.1). -/
-def credalUpperVariance {Ω : Type*} (S : SublinearExpectationSpace Ω) (X : Ω → ℝ) : ℝ :=
+@[expose] def credalUpperVariance {Ω : Type*} (S : SublinearExpectationSpace Ω) (X : Ω → ℝ) : ℝ :=
   sSup ((fun P : ProbabilityMeasure (Fin 1 → ℝ) ↦
     ∫ x : Fin 1 → ℝ, (x 0 - ∫ y : Fin 1 → ℝ, y 0 ∂(P : Measure (Fin 1 → ℝ))) ^ 2
       ∂(P : Measure (Fin 1 → ℝ))) '' credalSet S (fun _ : Fin 1 ↦ X))

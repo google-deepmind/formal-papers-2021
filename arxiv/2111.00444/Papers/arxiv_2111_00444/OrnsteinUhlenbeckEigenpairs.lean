@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jieao Zhu, Zijian Zhang, Zhongzhichao Wan,
-   Linglong Dai, "Finite-Time Capacity: Making Exceed-Shannon Possible?", arXiv:2111.00444 (v1),
+   Linglong Dai, "Finite-Time Capacity: Making Exceed-Shannon Possible?", arXiv:2111.00444 (v3),
    https://arxiv.org/abs/2111.00444. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -30,7 +30,7 @@ import TauCeti.Probability.Distributions.Cauchy.Basic
 
 Formalizes Section IV-A (`L248–311`) and Appendix E (`L528–576`) of Jieao Zhu, Zijian Zhang,
 Zhongzhichao Wan, and Linglong Dai, *"Finite-Time Capacity: Making Exceed-Shannon Possible?"*
-(`arXiv:2111.00444v1`, `journal.tex`).
+(`arXiv:2111.00444v3`, `journal.tex`).
 
 ## Main declarations
 - `expAutocorrLag`, `expAutocorr`, `expAngularPSD`, `isStrictlyPosDef_expAutocorr`.
@@ -39,7 +39,7 @@ Zhongzhichao Wan, and Linglong Dai, *"Finite-Time Capacity: Making Exceed-Shanno
 - `ouImproperIntegralJ`, `ouImproperIntegralJ_eq`, `shannonAngularCapacity_expAngularPSD`.
 
 ## Source correspondence
-`journal.tex` (`arXiv:2111.00444v1`), `L260–264`,
+`journal.tex` (`arXiv:2111.00444v3`), `L260–264`,
 `\label{eq_proof_integral_1}`–`\label{eq_proof_integral_3}`.
 
 ## Formalization Notes

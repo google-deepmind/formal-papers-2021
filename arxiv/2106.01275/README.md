@@ -1,18 +1,20 @@
 # Probing for the Trace Estimation of a Permuted Matrix Inverse Corresponding to a Lattice Displacement
 
-Lean 4 formalization of `arXiv:2106.01275v1` inside `namespace Papers.arxiv_2106_01275`.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of `arXiv:2106.01275v2` inside `namespace Papers.arxiv_2106_01275`.
 
 ## Formalization Notes
 
 The notes below record statement discrepancies identified in the compiled LaTeX source of
 *Probing for the Trace Estimation of a Permuted Matrix Inverse Corresponding to a Lattice
-Displacement* (`arXiv:2106.01275v1`, Switzer, Stathopoulos, Romero, Laeuchli, and Orginos, 2021),
+Displacement* (`arXiv:2106.01275v2`, Switzer, Stathopoulos, Romero, Laeuchli, and Orginos, 2021),
 together with the corresponding Lean 4 counterexamples and sharp mathematical repairs in
 `namespace Papers.arxiv_2106_01275`.
 
 ### 1. Hutchinson Variance Formula (`Sections/Introduction.tex`, ``, line 16)
 
-- **Compiled statement (`arXiv:2106.01275v1`)**: For a matrix $A \in \mathbb{C}^{N \times N}$ and
+- **Compiled statement (`arXiv:2106.01275v2`)**: For a matrix $A \in \mathbb{C}^{N \times N}$ and
   real $\mathbb{Z}_2$ Rademacher vectors $z_j \in \{-1, 1\}^N$, equation ``
   writes
   $$\mathrm{Var}(z_j^T A^{-1} z_j) = 2\left(\|A^{-1}\|_F^2 - \sum_{i=1}^N A_{i,i}^2\right).$$
@@ -38,7 +40,7 @@ together with the corresponding Lean 4 counterexamples and sharp mathematical re
 
 ### 2. Neumann Series Convergence Condition (`Sections/Background.tex`, Section 2.1, line 17)
 
-- **Compiled statement (`arXiv:2106.01275v1`)**: Section 2.1 writes that when $A$ is nonsingular
+- **Compiled statement (`arXiv:2106.01275v2`)**: Section 2.1 writes that when $A$ is nonsingular
   and $\|A\| < 1$, the inverse can be expanded via the Neumann series
   $A^{-1} = \sum_{k=0}^\infty (I - A)^k$.
 - **Note**: Convergence of $\sum_{k=0}^\infty (I - A)^k$ requires $\|I - A\| < 1$ (or
@@ -52,7 +54,7 @@ together with the corresponding Lean 4 counterexamples and sharp mathematical re
 
 ### 3. Upper Bound on $x_2$ in the Odd-Parity Clique Hyper-Surface $T$ (`Sections/Probing_w_Displacements.tex`, ``, line 240)
 
-- **Compiled statement (`arXiv:2106.01275v1`)**: In Theorem ``, for $p < k$ with
+- **Compiled statement (`arXiv:2106.01275v2`)**: In Theorem ``, for $p < k$ with
   $k + p$ odd, $\alpha = \lfloor \frac{k+p}{2} \rfloor$, and $\beta = \lfloor \frac{k-p}{2} \rfloor$,
   the hyper-surface $T$ (``, line 240) is written with a strict upper inequality
   $1 \le x_2 < \beta + 1$ alongside $\sum_{i=2}^d |x_i| = \beta + 1$, and line 248 states that
@@ -78,7 +80,7 @@ together with the corresponding Lean 4 counterexamples and sharp mathematical re
 
 ### 4. Recursive Clique-Size Pseudocode (`Algorithms/RecursiveAlg.tex`, ``, lines 10–31)
 
-- **Compiled statement (`arXiv:2106.01275v1`)**: Algorithm `` (`Min_Num_Colors`)
+- **Compiled statement (`arXiv:2106.01275v2`)**: Algorithm `` (`Min_Num_Colors`)
   states that for $p < k$ it recursively computes the theoretical minimum number of colors from
   ``, using base case `minColors + 2 * (floor((k - p) / 2) - sum) + 1` at
   $d = 1$.
@@ -97,7 +99,7 @@ together with the corresponding Lean 4 counterexamples and sharp mathematical re
 
 ### 5. Two Theoretical Lower-Bound Entries in `Tables/ActualColsTab.tex` (lines 7 and 13)
 
-- **Compiled statement (`arXiv:2106.01275v1`)**: Each cell of `Tables/ActualColsTab.tex`
+- **Compiled statement (`arXiv:2106.01275v2`)**: Each cell of `Tables/ActualColsTab.tex`
   (``) lists `achieved colors / theoretical minimum` on $d = 4$ for
   $p \in \{0,\dots,8\}$ and $k \in \{1,\dots,10\}$ according to `` and
   ``.
@@ -119,7 +121,7 @@ together with the corresponding Lean 4 counterexamples and sharp mathematical re
 - **Title**: *Probing for the Trace Estimation of a Permuted Matrix Inverse Corresponding to a Lattice Displacement*
 - **Author(s)**: Heather Switzer, Andreas Stathopoulos, Eloy Romero, Jesse Laeuchli, Kostas Orginos
 - **Copyright**: Copyright © 2021 Heather Switzer, Andreas Stathopoulos, Eloy Romero, Jesse Laeuchli, Kostas Orginos (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.01275 (`arXiv:2106.01275v1`); arXiv hep-lat (2021)
+- **Source**: https://arxiv.org/abs/2106.01275 (`arXiv:2106.01275v2`); arXiv hep-lat (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -127,7 +129,7 @@ together with the corresponding Lean 4 counterexamples and sharp mathematical re
 ## Scope
 
 All compiled mathematical definitions, algorithms, lemmas, theorems, closed-form clique polynomials,
-and experimental variance/clearance/error definitions in `arXiv:2106.01275v1` are formalized and
+and experimental variance/clearance/error definitions in `arXiv:2106.01275v2` are formalized and
 proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero
 external megatheorems and zero unproved conjecture hypotheses.
 
@@ -140,7 +142,7 @@ proved in Lean, whereas empirical Monte Carlo variance and wall-clock measuremen
 Lattice QCD Clover fermion gauge configurations (`Tables/VarianceTable.tex`,
 `Tables/TimingsTable.tex`, the nonzero empirical cells of `Tables/ClearanceTable.tex`, and the
 experimental plots) are numerical benchmarks rather than mathematical theorems. Five statement
-discrepancies in `arXiv:2106.01275v1` are documented with compiling counterexamples and sharp
+discrepancies in `arXiv:2106.01275v2` are documented with compiling counterexamples and sharp
 repairs in `## Formalization Notes`.
 
 ## Module Map

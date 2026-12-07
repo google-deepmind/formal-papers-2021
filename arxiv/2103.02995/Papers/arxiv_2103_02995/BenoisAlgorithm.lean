@@ -19,7 +19,7 @@ public import Papers.arxiv_2103_02995.Basic
 /-!
 # Section 4 (Parts 1 & 2): Adjan Overlap Background and Benois Piece Decomposition
 
-Formalizes the first half of Section 4 (`\label{sec:Benois}`, L1551–1768) of Gray and Ruškuc,
+Formalizes the first half of Section 4 (L1551–1768) of Gray and Ruškuc,
 *On groups of units of special and one-relator inverse monoids* (`arXiv:2103.02995v2`):
 
 ## Main declarations
@@ -28,41 +28,40 @@ Formalizes the first half of Section 4 (`\label{sec:Benois}`, L1551–1768) of G
   - `bicyclic_adjanClosure_example` (L1609): for `R = {bc}` on `FreeMonoid Bool`,
     `adjanClosure R = Submonoid.closure {bc}`, `bbcc = 1` in `SpecialMonoid R`, yet
     `bbcc ∉ adjanClosure R`;
-  - `adjan_main_oneRelator` (`\label{thm:adjan:main}`, L1668–1674): for any one-relator special
+  - `adjan_main_oneRelator` (Theorem 4.1, L1668–1674): for any one-relator special
     monoid `SpecialMonoid {r}`, `adjanDecompose r = minInvertiblePieces (mk {r}) r _`,
     `lallementCode [r] = adjanCode {r} = relatorMinimalPieces {r}`, and the computable
     one-relator presentation `PaperLib.GroupTheory.Semigroup.AdjanComputableGroup r` is canonically
     isomorphic to `(SpecialMonoid {r})ˣ` via `PaperLib.GroupTheory.Semigroup.adjanComputableHom r`;
-  - `adjan_fails_multiRelator_example` (`\label{ex:AdjanFailsForNonOR}`, L1685–1693): on
+  - `adjan_fails_multiRelator_example` (Example 4.2, L1685–1693): on
     `SpecialMonoid.adjanCounterexampleRels = {ab, cabd, cdd}`, `adjanCode` fails to detect `c = 1`
     and `d = 1`, while generators `a` and `b` are *not* invertible.
 - **Benois algorithm setup and correctness** (L1722–1768):
   - `benoisSigma`, `benoisV`, `benoisSigmaList`, `isBenoisCut`, `benoisDecompose`;
-  - `benoisDecompose_prod` (`\eqref{eq:dia1}`) and `benoisDecompose_proper_prefix_iff` /
-    `benoisDecompose_prefix_iff` (`\eqref{eq:dia2}`);
-  - `benois_pieces_isUnit` and `benoisDecompose_isUnit` (`\label{lem:benois:pieces}`, L1742–1753);
+  - `benoisDecompose_prod` (equation `(23)`) and `benoisDecompose_proper_prefix_iff` /
+    `benoisDecompose_prefix_iff` (equation `(24)`);
+  - `benois_pieces_isUnit` and `benoisDecompose_isUnit` (Lemma 4.3, L1742–1753);
   - `benoisPieceFactorisation`, `decidableMemBenoisV`, and `benoisDecompose_spec`
-    (`\label{lem:computing:benois}`, L1759–1766).
+    (Lemma 4.4, L1759–1766).
 
 Partial free-reduction closure `benoisSclo`, refinement of Adjan's algorithm
-(`\label{thm_findsmore}`), `i`-overlap-freeness on reduced relators, and the O'Hare monoid example
-(`\label{ex:OHareBenois}`) are formalized in `Papers.arxiv_2103_02995.BenoisClosure`.
+(Theorem 4.5), `i`-overlap-freeness on reduced relators, and the O'Hare monoid example
+(Example 4.21) are formalized in `Papers.arxiv_2103_02995.BenoisClosure`.
 
 ## Source correspondence
 
-- `\label{thm:adjan:main}` (L1668–1674): `adjan_main_oneRelator` (every declaration in this
+- Theorem 4.1 (L1668–1674): `adjan_main_oneRelator` (every declaration in this
   module, including `SpecialMonoid.bijective_makaninGroupHom` and
   `SpecialMonoid.adjan_adjanCode_eq_relatorMinimalPieces`, uses standard Lean axioms only).
-- `\label{ex:AdjanFailsForNonOR}` (L1685–1693): `adjan_fails_multiRelator_example`.
-- `\eqref{eq:dia1}`, `\eqref{eq:dia2}`, `\label{lem:benois:pieces}`,
-  `\label{lem:computing:benois}` (L1728–1766): `benoisDecompose_prod`,
+- Example 4.2 (L1685–1693): `adjan_fails_multiRelator_example`.
+- Equations `(23)`–`(24)`, Lemma 4.3, and Lemma 4.4 (L1728–1766): `benoisDecompose_prod`,
   `benoisDecompose_proper_prefix_iff`, `benoisDecompose_prefix_iff`, `benois_pieces_isUnit`,
   `benoisDecompose_isUnit`, `benoisPieceFactorisation`, `decidableMemBenoisV`,
   `benoisDecompose_spec`.
 
 ## Formalization notes
 
-- In `\label{ex:AdjanFailsForNonOR}` (L1692, `arXiv:2103.02995v2`), for
+- In Example 4.2 (L1692, `arXiv:2103.02995v2`), for
   `Mon⟨a, b, c, d | ab = 1, cabd = 1, cdd = 1⟩`, after observing `c = 1` and `d = 1`, the source
   states `"From this it follows that all the letters here are invertible"`. Substituting
   `c = d = 1` reduces the presentation to the bicyclic monoid `Mon⟨a, b | ab = 1⟩`, in which `a`
@@ -133,7 +132,7 @@ theorem bicyclic_adjanClosure_example :
     decide
   exact ⟨hadj, hbbcc, hbbcc ▸ isUnit_one, hnot⟩
 
-/-- Adjan's theorem for one-relator special monoids (`\label{thm:adjan:main}`, Adjan 1966,
+/-- **Theorem 4.1** (Adjan's theorem for one-relator special monoids, Adjan 1966,
 Ch. III, Thm. 7, L1668–1674): for `[DecidableEq α]`, the computable Adjan–Lallement algorithm
 (`adjanDecompose r`, `FreeMonoid.lallementCode [r]`) computes the decomposition of `r`
 into minimal invertible pieces and the code `relatorMinimalPieces {r}`, yielding the computable

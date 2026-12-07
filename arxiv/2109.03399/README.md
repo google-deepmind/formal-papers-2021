@@ -1,5 +1,7 @@
 # Quadratic Growth and Strong Metric Subregularity of the Subdifferential for a Class of Non-prox-regular Functions (`arXiv:2109.03399`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization of:
 
 > Nguyen Huy Chieu, Nguyen Thi Quynh Trang, and Ha Anh Tuan,
@@ -25,12 +27,12 @@ All proofs are verified without `sorry` and depend strictly on standard Lean axi
     `d²ψ(x̄ | v̄)(w) = inf_z { d²ψ(x̄; w | z) - ⟨v̄, z⟩ }` for every critical direction `w ∈ K_ψ(x̄, v̄)` (`Papers.arxiv_2109_03399.IsInfimallyParabolicallyRegularAtFor`), which suffices for the dual second-order formula (eq. `(30)`) and for proving twice epi-differentiability in Proposition 3.2(iii) (`Papers.arxiv_2109_03399.proposition_3_2_iii`).
   - However, under assumptions (H1)–(H3) alone—when `∇F(x̄)` is not surjective—the primal second-order infimum defining `d²ψ(x̄ | v̄)(w)` need not be attained, so sequential parabolic regularity `VariationalAnalysis.IsParabolicallyRegularAtFor ψ xBar vBar` (Definition 2.6, eq. `(5)`, which requires an attaining `z̄` with `d²ψ(x̄ | v̄)(w) = d²ψ(x̄; w | z̄) - ⟨v̄, z̄⟩` as in eq. `(8)`) does not hold in general.
   - We formalize all three aspects:
-    - `Papers.arxiv_2109_03399.proposition_3_2_ii` (proving `IsInfimallyParabolicallyRegularAtFor ψ xBar vBar` and all dual second-order identities under (H1)–(H3)),
+    - `Papers.arxiv_2109_03399.proposition_3_2_ii` and `Papers.arxiv_2109_03399.proposition_3_2` (proving `IsInfimallyParabolicallyRegularAtFor ψ xBar vBar` and all dual second-order identities under (H1)–(H3)),
     - `Papers.arxiv_2109_03399.proposition_3_2_strong_parabolicRegularity_of_surjective` (proving sequential `VariationalAnalysis.IsParabolicallyRegularAtFor ψ xBar vBar` when `∇F(x̄)` is surjective), and
     - `Papers.arxiv_2109_03399.proposition_3_2_strong_parabolicRegularity_counterexample` in `Papers/arxiv_2109_03399/ParabolicRegularityCounterexample.lean` (constructing an explicit linear embedding `F : ℝ³ → ℝ⁴` and closed convex distance function `g = dist(·, C)` satisfying `IsCompositeRep`, `SatisfiesMSQCWith`, and `(H1)`–`(H3)`, where `¬ VariationalAnalysis.IsParabolicallyRegularAtFor ψ 0 v̄`).
 - **Tacit lower-semicontinuity guard in Theorem 4.1 (`QG_and_SMR_ArXiv2021.tex:577`, `arXiv:2109.03399v1`)**:
   - The proof of Theorem 4.1 invokes the graphical-derivative sum rule of Theorem 3.1 (`QG_and_SMR_ArXiv2021.tex:320`), which assumes `ψ` is lower semicontinuous around `x̄`.
-  - In `Papers/arxiv_2109_03399/QuadraticGrowth.lean`, `Papers.arxiv_2109_03399.theorem_4_1` (along with `theorem_4_1_tfae`, `theorem_4_1_i_iff_ii`–`theorem_4_1_i_iff_vi`, `theorem_4_1_modulus`, and `remark_4_1_zero_phi`) carries this tacit local lower-semicontinuity guard explicitly as `hψ_lsc : ∀ᶠ x in 𝓝 xBar, LowerSemicontinuousAt ψ x` (together with the properness guards `hφ_bot` / `hψ_bot`). In Corollary 4.1 (`Papers/arxiv_2109_03399/CompositeQuadraticGrowth.lean`), `hψ_lsc` is discharged automatically from the composite representation `IsCompositeRep`.
+  - In `Papers/arxiv_2109_03399/QuadraticGrowth.lean`, `Papers.arxiv_2109_03399.theorem_4_1` (along with `theorem_4_1_tfae`, `theorem_4_1_i_iff_ii`–`theorem_4_1_i_iff_vi`, and `theorem_4_1_modulus`) carries this tacit local lower-semicontinuity guard explicitly as `hψ_lsc : ∀ᶠ x in 𝓝 xBar, LowerSemicontinuousAt ψ x` (together with the properness guards `hφ_bot` / `hψ_bot`). In `remark_4_1_zero_phi` (`φ = 0`), local lower semicontinuity follows directly from `IsProxRegularAtFor ψ xBar 0` without needing `hψ_lsc`; in Corollary 4.1 (`Papers/arxiv_2109_03399/CompositeQuadraticGrowth.lean`), `hψ_lsc` is discharged automatically from the composite representation `IsCompositeRep`.
 
 ## Module Architecture
 

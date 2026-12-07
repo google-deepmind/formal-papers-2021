@@ -22,7 +22,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 /-!
 # The Radially Holomorphic Potential in $\mathbb{R}^4$ and $\alpha = 2$ Meridional Fields
 
-Formalization of the radially holomorphic potential theory in Section 4 of `arXiv:2111.01580v1`:
+Formalization of the radially holomorphic potential theory in Section 4 of `arXiv:2111.01580v2`:
 the radial operators $\partial_{\mathrm{rad}}$ and $\overline{\partial}_{\mathrm{rad}}$, radially
 holomorphic and anti-holomorphic functions, radially holomorphic primitives, elementary radially
 holomorphic derivatives, the axially symmetric Fueter lift, equivalence with the Stokes–Beltrami
@@ -61,7 +61,7 @@ Formalizes Section 4 (`\label{Bryukhov-merid-vec}`, `\label{Stokes-Beltrami-1}`,
 `\label{lambda-merid-1}`, Definitions 4.1–4.3, elementary radially holomorphic derivatives on
 lines 1431–1440, principal invariants on lines 1484–1497, and Corollary 4.4) of Dmitry Bryukhov,
 *Static Potential Vector Fields in $\mathbb{R}^4$ and New Generalizations of the Cauchy-Riemann
-System*, `arXiv:2111.01580v1`.
+System*, `arXiv:2111.01580v2`.
 
 ## Formalization notes
 

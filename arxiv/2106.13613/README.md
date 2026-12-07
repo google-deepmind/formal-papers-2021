@@ -1,5 +1,7 @@
 # On the divisibility of $q$-trinomial coefficients (`arXiv:2106.13613`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record two minor statement discrepancies observed between the compiled text of Ji-Cai Liu, *On the divisibility of $q$-trinomial coefficients* (`arXiv:2106.13613`, DOI `10.1007/s11139-022-00558-4`, `main.tex`), and the formally verified statements in Lean 4.
@@ -32,7 +34,7 @@ The notes below record two minor statement discrepancies observed between the co
 - **Title**: *On the divisibility of $q$-trinomial coefficients*
 - **Author(s)**: Ji-Cai Liu
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2106.13613 (`arXiv:2106.13613`); DOI: `10.1007/s11139-022-00558-4`; *The Ramanujan Journal* (Rank #211); source file `main.tex`
+- **Source**: https://arxiv.org/abs/2106.13613 (`arXiv:2106.13613v2`); DOI: `10.1007/s11139-022-00558-4`; *The Ramanujan Journal* (Rank #211); source file `main.tex`
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Emir Syahreza Fadhilla, Bobby Eka Gunara,
    Ardian Nata Atmaja, "BPS Skyrmions of Generalized Skyrme Model In Higher Dimensions",
-   arXiv:2108.08694 (v1), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
+   arXiv:2108.08694 (v3), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -29,7 +29,7 @@ import Mathlib.RingTheory.MvPolynomial.Symmetric.Eval
 /-!
 # BPS Lagrangian Method and Unconditional Submodel Classification
 
-Formalization of Section 2.2 (eq. (211)–(224)) of `arXiv:2108.08694v1` (Fadhilla–Gunara–Atmaja)
+Formalization of Section 2.2 (eq. (211)–(224)) of `arXiv:2108.08694v3` (Fadhilla–Gunara–Atmaja)
 under standard Lean axioms:
 
 * `bpsLagrangian`, `effectiveQuadA`, `effectiveQuadC`, and `effectiveHedgehogLagrangian`: the
@@ -58,7 +58,7 @@ namespace Papers.arxiv_2108_08694
 
 /-! ### 1. BPS Lagrangian and Effective Quadratic Equation (eq. (211)–(216)) -/
 
-/-- BPS Lagrangian `ℒ_BPS = -(Q(ξ r) / r^(d - 1)) * ξ'(r)` (Section 2.2 of `arXiv:2108.08694v1`).
+/-- BPS Lagrangian `ℒ_BPS = -(Q(ξ r) / r^(d - 1)) * ξ'(r)` (Section 2.2 of `arXiv:2108.08694v3`).
 -/
 def bpsLagrangian (d : ℕ) (Q : ℝ → ℝ) (ξ : ℝ → ℝ) (r : ℝ) : ℝ :=
   -(Q (ξ r) / r ^ (d - 1)) * deriv ξ r
@@ -280,7 +280,7 @@ theorem bpsQuadratic_unique_iff_discriminant (d : ℕ) (γ₀ : ℝ) (γ : ℕ �
 /-! ### 2. Polynomial-in-`r` Coefficient Extraction (eq. (216) → Repaired eq. (220)–(222)) -/
 
 /-- The `k`-th radial BPS coefficient in eq. (220)–(222) (including `k = 1`, which gives
-`γ₀ γ₁ V {}_dK₀ = 0`, omitted from eq. (220) in `arXiv:2108.08694v1`). -/
+`γ₀ γ₁ V {}_dK₀ = 0`, omitted from eq. (220) in `arXiv:2108.08694v3`). -/
 def bpsCoeff (d : ℕ) (γ₀ : ℝ) (γ : ℕ → ℝ) (V : ℝ) (w : Fin (d / 2) → ℤ) (k : ℕ) : ℝ :=
   (if k ≤ d then γ₀ * γ k * V * windingK d (k - 1) w else 0) +
     ∑ n ∈ Finset.Icc 1 d, ∑ m ∈ Finset.Icc 1 d,
@@ -307,7 +307,7 @@ theorem bpsCoeff_apply (d : ℕ) (γ₀ : ℝ) (γ : ℕ → ℝ) (V : ℝ) (w :
 theorem windingK_zero (d : ℕ) (w : Fin (d / 2) → ℤ) : windingK d 0 w = 1 := by
   simp
 
-/-- Exact value of the `k = 1` coefficient omitted from eq. (220) of `arXiv:2108.08694v1`:
+/-- Exact value of the `k = 1` coefficient omitted from eq. (220) of `arXiv:2108.08694v3`:
 `bpsCoeff d γ₀ γ V w 1 = γ₀ * γ 1 * V` for `1 ≤ d`. -/
 theorem bpsCoeff_one {d : ℕ} (hd : 1 ≤ d) (γ₀ : ℝ) (γ : ℕ → ℝ) (V : ℝ)
     (w : Fin (d / 2) → ℤ) :

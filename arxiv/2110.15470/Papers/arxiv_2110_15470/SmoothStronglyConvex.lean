@@ -24,9 +24,9 @@ smoothness and strong convexity with improved convergence of gradient descent* (
 We reduce simultaneous `L`-smoothness and `μ`-strong convexity of a differentiable function
 `f : ℝ^d → ℝ` to convexity and `(L - μ)`-smoothness of the quadratically shifted potential
 `x ↦ f x - μ * quadPotential x`, establish explicit counterexamples showing that neither direction
-of the printed `≤` inequality in `\eqref{sm-sc1}` holds, and prove both the sharp repaired `≥`
+of the printed `≤` inequality in Eq. (23a) holds, and prove both the sharp repaired `≥`
 Nesterov coercion equivalence and the Taylor–Hendrickx–Glineur interpolation equivalence
-(`\eqref{sm-sc2}`).
+(Eq. (23b)).
 
 ## Main declarations
 
@@ -35,25 +35,25 @@ Nesterov coercion equivalence and the Taylor–Hendrickx–Glineur interpolation
   `x ↦ f x - μ * quadPotential x`.
 - `Papers.arxiv_2110_15470.counterexample_prop3_5_sm_sc1_necessity`,
   `Papers.arxiv_2110_15470.counterexample_prop3_5_sm_sc1_sufficiency`: counterexamples on
-  `EuclideanSpace ℝ (Fin d)` (`[NeZero d]`) showing that neither implication of `\eqref{sm-sc1}`
+  `EuclideanSpace ℝ (Fin d)` (`[NeZero d]`) showing that neither implication of Eq. (23a)
   holds with the printed `≤` sign.
 - `Papers.arxiv_2110_15470.isSmooth_and_isStronglyConvex_iff_coercivity`: sharp repaired joint
   coercion characterization (`≥`).
 - `Papers.arxiv_2110_15470.isSmooth_and_isStronglyConvex_iff_interpolation`: exact smooth
-  strongly convex interpolation characterization (`\eqref{sm-sc2}`).
+  strongly convex interpolation characterization (Eq. (23b)).
 - `Papers.arxiv_2110_15470.isSmooth_and_isStronglyConvex_tfae`: `List.TFAE` equivalence combining
   `IsSmooth L f ∧ IsStronglyConvex μ f`, the repaired coercion inequality, and the interpolation
   inequality for `0 ≤ μ < L`.
 
 ## Source correspondence
 
-Read against `main.tex` (`arXiv:2110.15470`, Section 3.3,
-``, ``, ``, lines 344–357).
+Read against `main.tex` (`arXiv:2110.15470`, Section 3.3, Proposition 3.5, Eq. (23a)–(23b),
+`main.tex:344–357`).
 
 ## Formalization Notes
 
-In Section 3.3 (`main.tex` line 350, `arXiv:2110.15470`), the first joint characterization
-`\eqref{sm-sc1}` is printed with `≤`:
+In Section 3.3 (`main.tex:350`, `arXiv:2110.15470`), the first joint characterization Eq. (23a)
+is printed with `≤`:
 `⟪∇f(x) - ∇f(y), x - y⟫ ≤ (L μ / (L + μ)) ‖x - y‖² + (1 / (L + μ)) ‖∇f(x) - ∇f(y)‖²`,
 which reverses the direction of Nesterov's coercion inequality (`≥`). As recorded in
 `counterexample_prop3_5_sm_sc1_necessity` (`f(x) = ‖x‖²`, `μ = 1`, `L = 3`) and
@@ -62,7 +62,7 @@ of the equivalence holds on `ℝ^d` (`d ≥ 1`) with `≤`; reversing the inequa
 the sharp equivalence `isSmooth_and_isStronglyConvex_iff_coercivity`.
 -/
 
-@[expose] public section
+public section
 
 open Set
 open scoped InnerProductSpace

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nabiullah Khan, Saddam Husain, "Bell based
-   Apostol type polynomials and its properties", arXiv:2109.10550,
+   Apostol type polynomials and its properties", arXiv:2109.10550v1,
    https://arxiv.org/abs/2109.10550. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -65,14 +65,14 @@ standard Lean axioms.
 Source file: `main.tex` (Sections 1 and 2):
 
 - Higher-order Apostol--Bernoulli, Apostol--Euler, and Apostol--Genocchi polynomials
-  (`\eqref{e1.17}`, `\eqref{e1.18}`, `\eqref{e1.19}`): `apostolBernoulliOrderPoly`,
+  (Eqs. (1.16)–(1.18)): `apostolBernoulliOrderPoly`,
   `apostolEulerOrderPoly`, `apostolGenocchiOrderPoly`.
-- Lu--Luo generalized Apostol-type polynomials and numbers (`\eqref{e1.20}`, `\eqref{1.21}`):
+- Lu--Luo generalized Apostol-type polynomials and numbers (Eqs. (1.21)–(1.22)):
   `luLuoApostolPoly`, `luLuoApostolNum`, `hasSum_luLuoApostolPoly`.
-- Reductions from generalized Apostol-type polynomials (`\eqref{e1.22}`, `\eqref{e1.23}`,
-  `\eqref{e1.24}`): `apostolBernoulliOrderPoly_eq_luLuo`, `apostolEulerOrderPoly_eq_luLuo`,
+- Reductions from generalized Apostol-type polynomials (Eqs. (1.23)–(1.25)):
+  `apostolBernoulliOrderPoly_eq_luLuo`, `apostolEulerOrderPoly_eq_luLuo`,
   `apostolGenocchiOrderPoly_eq_luLuo`.
-- Bell-based Apostol-type polynomials and numbers (Definition 2.1, `\eqref{3.1}`, `\eqref{3.2}`):
+- Bell-based Apostol-type polynomials and numbers (Definition 2.1, Eqs. (2.1)–(2.2)):
   `apostolBaseSeries`, `bellApostolSeries`, `bellApostolPoly`, `bellApostolNum`,
   `hasSum_bellApostolPoly`, `hasSum_bellApostolNum`.
 - Specializations (Remarks 2.1, 2.2, and 2.3): `bellApostolEulerPoly`,
@@ -80,12 +80,25 @@ Source file: `main.tex` (Sections 1 and 2):
 
 ## Formalization Notes
 
-None in the definitions and identities formalized here (note that `\eqref{e1.22}`,
-`\eqref{e1.23}`, and `\eqref{e1.24}` in the source omit the subscript $n$ on the right-hand side
-$\mathcal{F}$ and omit the superscript $(\alpha)$ on $\mathcal{F}$).
+- **Parameter domain of $\delta$ (Eqs. (1.21) and (2.1))**: `delta` is typed as
+  `delta : ℕ` (non-negative integers $\mathbb{N}_0$) rather than $\mathbb{C}$, since non-integer
+  exponents yield non-analytic functions at $t = 0$ (counterexamples in
+  `DerivativesAndErrata.lean`), and the pole at $(\lambda, \delta) = (-1, 0)$ is excluded in
+  `hasSum_bellApostolPoly` (while the removable singularity at $\lambda = -1, \delta > 0$ is
+  covered by `hasSum_bellApostolGenFun_neg_one`).
+- **Remark 2.1 ($\eta = \delta = \lambda = 1$)**: `bellApostolEulerPoly` uses the literal
+  parameters $\eta = \delta = \lambda = 1$ stated in Remark 2.1, whose generating function is
+  $\left(\frac{2t}{e^t + 1}\right)^\alpha e^{x_1 t + x_2(e^t - 1)}$ (Bell-based Genocchi
+  polynomials), whereas Bell-based Euler polynomials correspond to $\eta = \lambda = 1, \delta = 0$
+  (matching Eq. (1.24); both specializations are bridged below).
+- **Order $\alpha$ in Section 1 (Eqs. (1.16)–(1.18))**:
+  `apostolBernoulliOrderPoly`, `apostolEulerOrderPoly`, and `apostolGenocchiOrderPoly` are typed
+  with `alpha : ℕ` to match Eq. (1.21) and the reductions Eqs. (1.23)–(1.25)
+  (note also that Eqs. (1.23), (1.24), and (1.25) omit the subscript $n$
+  and superscript $(\alpha)$ on $\mathcal{F}$).
 -/
 
-@[expose] public section
+public section
 
 open Finset Filter Metric Topology
 open scoped Polynomial
@@ -114,7 +127,8 @@ theorem apostolBaseSeries_def (lam eta : ℂ) (delta : ℕ) :
         -(PowerSeries.C ((2 : ℂ) ^ eta) * PowerSeries.X ^ (delta - 1) * bernoulliPowerSeries ℂ)
       else
         PowerSeries.C ((2 : ℂ) ^ eta) * PowerSeries.X ^ delta *
-          (PowerSeries.C lam * PowerSeries.exp ℂ + 1)⁻¹ :=
+          (PowerSeries.C lam * PowerSeries.exp ℂ + 1)⁻¹ := by
+  unfold apostolBaseSeries
   rfl
 
 /-- Explicit inverse-series formula for `apostolBaseSeries` when $\lambda \neq -1$. -/
@@ -185,7 +199,8 @@ noncomputable def bellApostolSeries (alpha : ℕ) (x₁ x₂ lam eta : ℂ) (del
 /-- Definitional unfolding of `bellApostolSeries`. -/
 theorem bellApostolSeries_def (alpha : ℕ) (x₁ x₂ lam eta : ℂ) (delta : ℕ) :
     bellApostolSeries alpha x₁ x₂ lam eta delta =
-      apostolBaseSeries lam eta delta ^ alpha * bivariateBellSeries x₁ x₂ :=
+      apostolBaseSeries lam eta delta ^ alpha * bivariateBellSeries x₁ x₂ := by
+  unfold bellApostolSeries
   rfl
 
 /-- The $n$-th Bell-based Apostol-type polynomial
@@ -197,7 +212,8 @@ noncomputable def bellApostolPoly (n alpha : ℕ) (x₁ x₂ lam eta : ℂ) (del
 /-- Definitional unfolding of `bellApostolPoly`. -/
 theorem bellApostolPoly_def (n alpha : ℕ) (x₁ x₂ lam eta : ℂ) (delta : ℕ) :
     bellApostolPoly n alpha x₁ x₂ lam eta delta =
-      (n.factorial : ℂ) * PowerSeries.coeff n (bellApostolSeries alpha x₁ x₂ lam eta delta) :=
+      (n.factorial : ℂ) * PowerSeries.coeff n (bellApostolSeries alpha x₁ x₂ lam eta delta) := by
+  unfold bellApostolPoly
   rfl
 
 /-- Coefficient of $X^n$ in `bellApostolSeries` in terms of `bellApostolPoly`. -/
@@ -214,7 +230,8 @@ noncomputable def bellApostolNum (n alpha : ℕ) (lam eta : ℂ) (delta : ℕ) :
 
 /-- Definitional unfolding of `bellApostolNum`. -/
 theorem bellApostolNum_def (n alpha : ℕ) (lam eta : ℂ) (delta : ℕ) :
-    bellApostolNum n alpha lam eta delta = bellApostolPoly n alpha 0 1 lam eta delta :=
+    bellApostolNum n alpha lam eta delta = bellApostolPoly n alpha 0 1 lam eta delta := by
+  unfold bellApostolNum
   rfl
 
 /-- The $n$-th Lu--Luo generalized Apostol-type polynomial
@@ -224,7 +241,8 @@ noncomputable def luLuoApostolPoly (n alpha : ℕ) (x₁ lam eta : ℂ) (delta :
 
 /-- Definitional unfolding of `luLuoApostolPoly`. -/
 theorem luLuoApostolPoly_def (n alpha : ℕ) (x₁ lam eta : ℂ) (delta : ℕ) :
-    luLuoApostolPoly n alpha x₁ lam eta delta = bellApostolPoly n alpha x₁ 0 lam eta delta :=
+    luLuoApostolPoly n alpha x₁ lam eta delta = bellApostolPoly n alpha x₁ 0 lam eta delta := by
+  unfold luLuoApostolPoly
   rfl
 
 /-- The $n$-th Lu--Luo generalized Apostol-type number
@@ -234,7 +252,8 @@ noncomputable def luLuoApostolNum (n alpha : ℕ) (lam eta : ℂ) (delta : ℕ) 
 
 /-- Definitional unfolding of `luLuoApostolNum`. -/
 theorem luLuoApostolNum_def (n alpha : ℕ) (lam eta : ℂ) (delta : ℕ) :
-    luLuoApostolNum n alpha lam eta delta = luLuoApostolPoly n alpha 0 lam eta delta :=
+    luLuoApostolNum n alpha lam eta delta = luLuoApostolPoly n alpha 0 lam eta delta := by
+  unfold luLuoApostolNum
   rfl
 
 end Definitions
@@ -309,7 +328,8 @@ theorem bellApostolUnivariatePoly_def (n alpha : ℕ) (x₂ lam eta : ℂ) (delt
     bellApostolUnivariatePoly n alpha x₂ lam eta delta =
       ∑ k ∈ Finset.range (n + 1),
         Polynomial.C ((n.choose k : ℂ) * bellApostolPoly k alpha 0 x₂ lam eta delta) *
-          Polynomial.X ^ (n - k) :=
+          Polynomial.X ^ (n - k) := by
+  unfold bellApostolUnivariatePoly
   rfl
 
 /-- Evaluating `bellApostolUnivariatePoly` at $x_1$ recovers `bellApostolPoly`. -/
@@ -342,7 +362,8 @@ theorem bellApostolMvPoly_def (n alpha : ℕ) (lam eta : ℂ) (delta : ℕ) :
           ∑ j ∈ Finset.range (k + 1),
             MvPolynomial.C (k.choose j : ℂ) * MvPolynomial.X 0 ^ (k - j) *
               ∑ m ∈ Finset.range (j + 1),
-                MvPolynomial.C (Nat.stirlingSecond j m : ℂ) * MvPolynomial.X 1 ^ m :=
+                MvPolynomial.C (Nat.stirlingSecond j m : ℂ) * MvPolynomial.X 1 ^ m := by
+  unfold bellApostolMvPoly
   rfl
 
 /-- Evaluating `bellApostolMvPoly` at `![x₁, x₂]` recovers `bellApostolPoly`. -/
@@ -718,17 +739,21 @@ theorem bellApostolPoly_zero_order (n : ℕ) (x₁ x₂ lam eta : ℂ) (delta : 
 /-- Right-zero reduction: at $x_2 = 0$, the Bell-based Apostol-type polynomials reduce to
 the Lu--Luo generalized Apostol-type polynomials. -/
 theorem bellApostolPoly_zero_right (n alpha : ℕ) (x₁ lam eta : ℂ) (delta : ℕ) :
-    bellApostolPoly n alpha x₁ 0 lam eta delta = luLuoApostolPoly n alpha x₁ lam eta delta :=
-  rfl
+    bellApostolPoly n alpha x₁ 0 lam eta delta = luLuoApostolPoly n alpha x₁ lam eta delta := by
+  rw [luLuoApostolPoly_def]
 
-/-- The Bell-based Euler polynomials of order $\alpha$, obtained by specializing
-$\eta = \delta = \lambda = 1$ in `bellApostolPoly`. -/
+/-- Specialization at $\eta = \delta = \lambda = 1$ from Remark 2.1 of the source paper.
+The paper labels this specialization "Bell-based Euler polynomials of order $\alpha$";
+mathematically, $\eta = \delta = \lambda = 1$ gives the generating factor
+$\left(\frac{2t}{e^t + 1}\right)^\alpha$ (Bell-based Genocchi polynomials), whereas Bell-based
+Euler polynomials correspond to $\eta = \lambda = 1, \delta = 0$. -/
 noncomputable def bellApostolEulerPoly (n alpha : ℕ) (x₁ x₂ : ℂ) : ℂ :=
   bellApostolPoly n alpha x₁ x₂ 1 1 1
 
 /-- Definitional unfolding of `bellApostolEulerPoly`. -/
 theorem bellApostolEulerPoly_def (n alpha : ℕ) (x₁ x₂ : ℂ) :
-    bellApostolEulerPoly n alpha x₁ x₂ = bellApostolPoly n alpha x₁ x₂ 1 1 1 :=
+    bellApostolEulerPoly n alpha x₁ x₂ = bellApostolPoly n alpha x₁ x₂ 1 1 1 := by
+  unfold bellApostolEulerPoly
   rfl
 
 /-- Order-zero reduction of `bellApostolEulerPoly` to `bivariateBellPoly`. -/
@@ -737,8 +762,8 @@ theorem bellApostolEulerPoly_zero_order (n : ℕ) (x₁ x₂ : ℂ) :
     bellApostolEulerPoly n 0 x₁ x₂ = bivariateBellPoly n x₁ x₂ := by
   rw [bellApostolEulerPoly_def, bellApostolPoly_zero_order]
 
-/-- Complex-analytic generating function for `bellApostolEulerPoly` on
-$\lVert t \rVert < \pi$. -/
+/-- Complex-analytic generating function for `bellApostolEulerPoly` ($\eta = \delta = \lambda = 1$)
+on $\lVert t \rVert < \pi$. -/
 theorem hasSum_bellApostolEulerPoly (alpha : ℕ) (x₁ x₂ : ℂ) {t : ℂ} (ht : ‖t‖ < Real.pi) :
     HasSum
       (fun n : ℕ ↦ bellApostolEulerPoly n alpha x₁ x₂ * t ^ n / (n.factorial : ℂ))
@@ -761,7 +786,8 @@ noncomputable def apostolBernoulliBaseSeries (lam : ℂ) : PowerSeries ℂ :=
 theorem apostolBernoulliBaseSeries_def (lam : ℂ) :
     apostolBernoulliBaseSeries lam =
       if lam = 1 then bernoulliPowerSeries ℂ
-      else PowerSeries.X * (PowerSeries.C lam * PowerSeries.exp ℂ - 1)⁻¹ :=
+      else PowerSeries.X * (PowerSeries.C lam * PowerSeries.exp ℂ - 1)⁻¹ := by
+  unfold apostolBernoulliBaseSeries
   rfl
 
 /-- The generalized Apostol--Bernoulli polynomials $\mathsf{B}_n^{(\alpha)}(x_1; \lambda)$ of
@@ -774,7 +800,8 @@ noncomputable def apostolBernoulliOrderPoly (n alpha : ℕ) (x₁ lam : ℂ) : �
 theorem apostolBernoulliOrderPoly_def (n alpha : ℕ) (x₁ lam : ℂ) :
     apostolBernoulliOrderPoly n alpha x₁ lam =
       (n.factorial : ℂ) * PowerSeries.coeff n
-        (apostolBernoulliBaseSeries lam ^ alpha * PowerSeries.rescale x₁ (PowerSeries.exp ℂ)) :=
+        (apostolBernoulliBaseSeries lam ^ alpha * PowerSeries.rescale x₁ (PowerSeries.exp ℂ)) := by
+  unfold apostolBernoulliOrderPoly
   rfl
 
 /-- The generalized Apostol--Euler polynomials $\mathsf{E}_n^{(\alpha)}(x_1; \lambda)$ of order
@@ -789,7 +816,8 @@ theorem apostolEulerOrderPoly_def (n alpha : ℕ) (x₁ lam : ℂ) :
     apostolEulerOrderPoly n alpha x₁ lam =
       (n.factorial : ℂ) * PowerSeries.coeff n
         ((PowerSeries.C (2 : ℂ) * (PowerSeries.C lam * PowerSeries.exp ℂ + 1)⁻¹) ^ alpha *
-          PowerSeries.rescale x₁ (PowerSeries.exp ℂ)) :=
+          PowerSeries.rescale x₁ (PowerSeries.exp ℂ)) := by
+  unfold apostolEulerOrderPoly
   rfl
 
 /-- Base formal power series $\frac{2X}{\lambda e^X + 1}$ for the generalized Apostol--Genocchi
@@ -803,7 +831,8 @@ theorem apostolGenocchiBaseSeries_def (lam : ℂ) :
     apostolGenocchiBaseSeries lam =
       if lam = -1 then -(PowerSeries.C (2 : ℂ) * bernoulliPowerSeries ℂ)
       else PowerSeries.C (2 : ℂ) * PowerSeries.X *
-        (PowerSeries.C lam * PowerSeries.exp ℂ + 1)⁻¹ :=
+        (PowerSeries.C lam * PowerSeries.exp ℂ + 1)⁻¹ := by
+  unfold apostolGenocchiBaseSeries
   rfl
 
 /-- The generalized Apostol--Genocchi polynomials $\mathsf{G}_n^{(\alpha)}(x_1; \lambda)$ of
@@ -816,7 +845,8 @@ noncomputable def apostolGenocchiOrderPoly (n alpha : ℕ) (x₁ lam : ℂ) : �
 theorem apostolGenocchiOrderPoly_def (n alpha : ℕ) (x₁ lam : ℂ) :
     apostolGenocchiOrderPoly n alpha x₁ lam =
       (n.factorial : ℂ) * PowerSeries.coeff n
-        (apostolGenocchiBaseSeries lam ^ alpha * PowerSeries.rescale x₁ (PowerSeries.exp ℂ)) :=
+        (apostolGenocchiBaseSeries lam ^ alpha * PowerSeries.rescale x₁ (PowerSeries.exp ℂ)) := by
+  unfold apostolGenocchiOrderPoly
   rfl
 
 private lemma apostolBernoulliBaseSeries_eq_neg_apostolBaseSeries (lam : ℂ) :
@@ -1002,6 +1032,44 @@ theorem apostolEulerOrderPoly_one (n : ℕ) (x₁ lam : ℂ) :
 theorem apostolEulerOrderPoly_one_one (n : ℕ) (x₁ : ℂ) :
     apostolEulerOrderPoly n 1 x₁ 1 = Polynomial.aeval x₁ (Polynomial.euler n) := by
   rw [apostolEulerOrderPoly_one, Polynomial.apostolEuler_one, Polynomial.eval_map_algebraMap]
+
+/-- At $x_2 = 0$, Remark 2.1's $\eta = \delta = \lambda = 1$ specialization `bellApostolEulerPoly`
+reduces to the generalized Genocchi polynomials `apostolGenocchiOrderPoly n alpha x₁ 1`. -/
+theorem bellApostolEulerPoly_zero_right (n alpha : ℕ) (x₁ : ℂ) :
+    bellApostolEulerPoly n alpha x₁ 0 = apostolGenocchiOrderPoly n alpha x₁ 1 := by
+  rw [bellApostolEulerPoly_def, bellApostolPoly_zero_right, apostolGenocchiOrderPoly_eq_luLuo]
+
+/-- At $\alpha = 1$ and $x_2 = 0$, `bellApostolEulerPoly` reduces to `Polynomial.genocchi`. -/
+theorem bellApostolEulerPoly_one_zero_right (n : ℕ) (x₁ : ℂ) :
+    bellApostolEulerPoly n 1 x₁ 0 = Polynomial.aeval x₁ (Polynomial.genocchi n) := by
+  rw [bellApostolEulerPoly_zero_right, apostolGenocchiOrderPoly_one_one]
+
+/-- At $x_2 = 0$, the Euler-parameter specialization $\eta = \lambda = 1, \delta = 0$ reduces to
+the higher-order Euler polynomials `apostolEulerOrderPoly n alpha x₁ 1`. -/
+theorem bellApostolPoly_eulerParams_zero_right (n alpha : ℕ) (x₁ : ℂ) :
+    bellApostolPoly n alpha x₁ 0 1 1 0 = apostolEulerOrderPoly n alpha x₁ 1 := by
+  rw [bellApostolPoly_zero_right, apostolEulerOrderPoly_eq_luLuo]
+
+/-- At $\alpha = 1$ and $x_2 = 0$, the Euler-parameter specialization
+$\eta = \lambda = 1, \delta = 0$ reduces to Mathlib's `Polynomial.euler`. -/
+theorem bellApostolPoly_eulerParams_one_zero_right (n : ℕ) (x₁ : ℂ) :
+    bellApostolPoly n 1 x₁ 0 1 1 0 = Polynomial.aeval x₁ (Polynomial.euler n) := by
+  rw [bellApostolPoly_eulerParams_zero_right, apostolEulerOrderPoly_one_one]
+
+/-- Complex-analytic generating function for the true Bell-based Euler polynomials
+($\eta = \lambda = 1, \delta = 0$) on $\lVert t \rVert < \pi$. -/
+theorem hasSum_bellApostolPoly_eulerParams (alpha : ℕ) (x₁ x₂ : ℂ) {t : ℂ}
+    (ht : ‖t‖ < Real.pi) :
+    HasSum
+      (fun n : ℕ ↦ bellApostolPoly n alpha x₁ x₂ 1 1 0 * t ^ n / (n.factorial : ℂ))
+      ((2 / (Complex.exp t + 1)) ^ alpha *
+        Complex.exp (x₁ * t + x₂ * (Complex.exp t - 1))) := by
+  have hnorm : ‖Complex.log (-(1 : ℂ))‖ = Real.pi := by
+    rw [Complex.log_neg_one, norm_mul, Complex.norm_real, Real.norm_of_nonneg Real.pi_pos.le,
+      Complex.norm_I, mul_one]
+  have ht' : ‖t‖ < ‖Complex.log (-(1 : ℂ))‖ := hnorm.symm ▸ ht
+  simpa using
+    hasSum_bellApostolPoly alpha x₁ x₂ (lam := 1) one_ne_zero (by norm_num) 1 0 ht'
 
 end Specializations
 

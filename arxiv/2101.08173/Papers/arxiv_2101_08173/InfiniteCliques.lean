@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Asaf Shapira and Mykhaylo Tyomkyn,
-"Quasirandom Graphs and the Pantograph Equation", arXiv:2101.08173 (v1),
+"Quasirandom Graphs and the Pantograph Equation", arXiv:2101.08173 (v2),
 https://arxiv.org/abs/2101.08173. Original paper copyright (c) 2021 Asaf Shapira and
 Mykhaylo Tyomkyn, licensed under Creative Commons Attribution 4.0 International (CC BY 4.0,
 https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
@@ -20,7 +20,7 @@ import TauCeti.Probability.Moments.Pi
 
 This module formalizes the random sampling, deterministic extraction of `G_{k, p, ε}(n)`, and
 diagonalization proof of Theorem 3 (``) from Section 2 and Section 3.2 of Shapira
-and Tyomkyn (*Quasirandom Graphs and the Pantograph Equation*, `arXiv:2101.08173v1`, lines
+and Tyomkyn (*Quasirandom Graphs and the Pantograph Equation*, `arXiv:2101.08173v2`, lines
 172–176 and 299–308): the infinite family `𝓚 = {K₂, K₃, …}` of all finite cliques is not forcing
 at any density `0 < p < 1`.
 
@@ -42,7 +42,7 @@ at any density `0 < p < 1`.
 ## Source correspondence
 
 - Section 2 (`Quasirandom graphs and forcing families`, `main.tex`,
-  `arXiv:2101.08173v1`, lines 172–176):
+  `arXiv:2101.08173v2`, lines 172–176):
   - `` (Theorem 3 and Footnote 2): `not_isForcingAt_allCliquesFamily`,
     `not_isForcing_allCliquesFamily`.
 - Section 3.2 (`The general case`, `main.tex`, lines 299–308):

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Danylo Malyuta, Yue Yu, Purnanand Elango, and Behçet Açıkmeşe, "Advances in Trajectory Optimization
-for Space Vehicle Control", arXiv:2108.02335v1, https://arxiv.org/abs/2108.02335v1.
+for Space Vehicle Control", arXiv:2108.02335v2, https://arxiv.org/abs/2108.02335v2.
 Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -21,7 +21,7 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 # Lossless Convexification, State-Triggered Constraints, and Homotopy Switching
 
 Formalization of Sections 2.3 and 2.5 (`2.5`, `2.5.1`, `2.5.2`) of *Advances in Trajectory
-Optimization for Space Vehicle Control* (`arXiv:2108.02335v1`, Malyuta, Yu, Elango, and Açıkmeşe):
+Optimization for Space Vehicle Control* (`arXiv:2108.02335v2`, Malyuta, Yu, Elango, and Açıkmeşe):
 thrust annulus vs. lifted SOC lossless convexification in `ℝ³` with a 3-DoF double-integrator
 witness, unit-quaternion keep-out convexification on `Fin 4`, Big-$M$ if-then switching, scalar and
 compound Boolean STCs vs. bidirectional LCPs, $\mathcal{S}$-procedure / Yakubovich
@@ -68,7 +68,7 @@ $\mathcal{S}$-lemma / SOS nonnegativity certificates, and RASHS/CSC sigmoid homo
 All declarations are placed inside `namespace Papers.arxiv_2108_02335`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Finset MeasureTheory Set
 open scoped Matrix MatrixOrder Topology
@@ -1017,7 +1017,7 @@ lemma rashsSmoothedDynamics_def {γ : Type*} [Fintype γ] {ι : γ → Type*}
     [∀ k, Fintype (ι k)] {E : Type*} [AddCommGroup E] [Module ℝ E]
     (q : ∀ k, ℝ → ι k → ℝ) (f : γ → ℝ → E) :
     rashsSmoothedDynamics q f = fun t κ ↦
-      ∑ k : γ, normalizedSigmoidWeight (fun m ↦ rashsSigmoid (q m t) κ) k • f k t := rfl
+      ∑ k : γ, normalizedSigmoidWeight (fun m ↦ rashsSigmoid (q m t) κ) k • f k t := by rfl
 
 /-- Pointwise evaluation of `Optimization.rashsSmoothedDynamics`. -/
 @[simp, grind =]
@@ -1025,7 +1025,7 @@ lemma rashsSmoothedDynamics_apply {γ : Type*} [Fintype γ] {ι : γ → Type*}
     [∀ k, Fintype (ι k)] {E : Type*} [AddCommGroup E] [Module ℝ E]
     (q : ∀ k, ℝ → ι k → ℝ) (f : γ → ℝ → E) (t κ : ℝ) :
     rashsSmoothedDynamics q f t κ =
-      ∑ k : γ, normalizedSigmoidWeight (fun m ↦ rashsSigmoid (q m t) κ) k • f k t := rfl
+      ∑ k : γ, normalizedSigmoidWeight (fun m ↦ rashsSigmoid (q m t) κ) k • f k t := by rfl
 
 /-- Composite smooth control (CSC) blended control input:
 `∑ k, normalizedSigmoidWeight (fun m ↦ cscSigmoid (q m) κ) k • u k`. -/
@@ -1039,7 +1039,7 @@ lemma cscSmoothedControl_def {γ : Type*} [Fintype γ] {ι : γ → Type*}
     [∀ k, Fintype (ι k)] {E : Type*} [AddCommGroup E] [Module ℝ E]
     (q : ∀ k, ι k → ℝ) (u : γ → E) :
     cscSmoothedControl q u = fun κ ↦
-      ∑ k : γ, normalizedSigmoidWeight (fun m ↦ cscSigmoid (q m) κ) k • u k := rfl
+      ∑ k : γ, normalizedSigmoidWeight (fun m ↦ cscSigmoid (q m) κ) k • u k := by rfl
 
 /-- Pointwise evaluation of `Optimization.cscSmoothedControl`. -/
 @[simp, grind =]
@@ -1047,7 +1047,7 @@ lemma cscSmoothedControl_apply {γ : Type*} [Fintype γ] {ι : γ → Type*}
     [∀ k, Fintype (ι k)] {E : Type*} [AddCommGroup E] [Module ℝ E]
     (q : ∀ k, ι k → ℝ) (u : γ → E) (κ : ℝ) :
     cscSmoothedControl q u κ =
-      ∑ k : γ, normalizedSigmoidWeight (fun m ↦ cscSigmoid (q m) κ) k • u k := rfl
+      ∑ k : γ, normalizedSigmoidWeight (fun m ↦ cscSigmoid (q m) κ) k • u k := by rfl
 
 /-- Strictly positive normalization denominator for `rashsSmoothedDynamics` across a nonempty
 finite family of phases. -/

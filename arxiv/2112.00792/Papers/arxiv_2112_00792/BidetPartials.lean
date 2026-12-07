@@ -12,7 +12,9 @@ module
 -/
 
 public import Papers.arxiv_2112_00792.BideterminantReduction
-public import Papers.arxiv_2112_00792.PartialDerivatives
+public import TauCeti.Algebra.MvPolynomial.HasseDeriv.Basic
+
+import Papers.arxiv_2112_00792.PartialDerivatives
 
 import Mathlib.Data.Finsupp.Antidiagonal
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic

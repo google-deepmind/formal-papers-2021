@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ilias Kotsireas, Christoph Koutschan,
-   "Legendre pairs of lengths $\ell \equiv 0$ (mod $3$)", arXiv:2101.03116v1,
+   "Legendre pairs of lengths $\ell \equiv 0$ (mod $3$)", arXiv:2101.03116v3,
    https://arxiv.org/abs/2101.03116, DOI: https://doi.org/10.1002/jcd.21806. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -44,7 +44,7 @@ $H_4 = \{1, 61, 94\}$ in `Papers.arxiv_2101_03116.Length117`, proved under stand
 
 ## Source correspondence
 
-- `arXiv:2101.03116v1`, Section 4.1 (``, `main.tex:441-599`):
+- `arXiv:2101.03116v3`, Section 4.1 (``, `main.tex:441-599`):
   - Section 4.1.1 (``, `main.tex:457-556`, ten explicit $H_1$ pairs and
     `LexRank` encodings): `reps117H1A`, `reps117H1B`, `lexRank117H1A`, `lexRank117H1B`,
     `pair117H1A`, `pair117H1B`, `lexRank_10327421105_encodes_reps117H1A_zero`,

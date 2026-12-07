@@ -841,14 +841,14 @@ theorem isIrreducible_heisenbergSchrodingerRep :
     (piRealDualLpEquiv n) (isIrreducible_schrodingerRep_punit (piRealHaarMeasure n))
 
 section Example43Orth
-variable [MeasurableSpace (GTau PUnit.{1} (Multiplicative (Fin n → ℝ)) 1)]
-  [BorelSpace (GTau PUnit.{1} (Multiplicative (Fin n → ℝ)) 1)]
-  [MeasurableSpace (GWHGroup PUnit.{1} (Multiplicative (Fin n → ℝ)) 1)]
-  [BorelSpace (GWHGroup PUnit.{1} (Multiplicative (Fin n → ℝ)) 1)]
-  [MeasurableSpace (ClassicalHeisenberg n)] [BorelSpace (ClassicalHeisenberg n)]
+variable [MeasurableSpace (ClassicalHeisenberg n)] [BorelSpace (ClassicalHeisenberg n)]
 /-- `classicalHeisenbergHaarMeasure n` is the pushforward of `gwhHaarMeasure` along
 `gwhPUnitPiRealEquiv n`. -/
-theorem classicalHeisenbergHaarMeasure_eq_map_gwhHaarMeasure :
+theorem classicalHeisenbergHaarMeasure_eq_map_gwhHaarMeasure
+    [MeasurableSpace (GTau PUnit.{1} (Multiplicative (Fin n → ℝ)) 1)]
+    [BorelSpace (GTau PUnit.{1} (Multiplicative (Fin n → ℝ)) 1)]
+    [MeasurableSpace (GWHGroup PUnit.{1} (Multiplicative (Fin n → ℝ)) 1)]
+    [BorelSpace (GWHGroup PUnit.{1} (Multiplicative (Fin n → ℝ)) 1)] :
     classicalHeisenbergHaarMeasure n =
       (gwhHaarMeasure (1 : PUnit.{1} →* MulAut (Multiplicative (Fin n → ℝ)))
         (PontryaginDual.dualMeasure (piRealHaarMeasure n))
@@ -877,9 +877,17 @@ theorem classicalHeisenbergHaarMeasure_eq_map_gwhHaarMeasure :
     hν, Measure.map_fst_prod, measure_univ, one_smul]; rfl
 instance isHaarMeasure_classicalHeisenbergHaarMeasure :
     (classicalHeisenbergHaarMeasure n).IsHaarMeasure := by
+  let _ := borel (GTau PUnit.{1} (Multiplicative (Fin n → ℝ)) 1)
+  have _ : BorelSpace (GTau PUnit.{1} (Multiplicative (Fin n → ℝ)) 1) := ⟨rfl⟩
+  let _ := borel (GWHGroup PUnit.{1} (Multiplicative (Fin n → ℝ)) 1)
+  have _ : BorelSpace (GWHGroup PUnit.{1} (Multiplicative (Fin n → ℝ)) 1) := ⟨rfl⟩
   rw [classicalHeisenbergHaarMeasure_eq_map_gwhHaarMeasure n]
   exact (gwhPUnitPiRealEquiv n).isHaarMeasure_map _
-private theorem gwh_measure_eq_map_classical :
+private theorem gwh_measure_eq_map_classical
+    [MeasurableSpace (GTau PUnit.{1} (Multiplicative (Fin n → ℝ)) 1)]
+    [BorelSpace (GTau PUnit.{1} (Multiplicative (Fin n → ℝ)) 1)]
+    [MeasurableSpace (GWHGroup PUnit.{1} (Multiplicative (Fin n → ℝ)) 1)]
+    [BorelSpace (GWHGroup PUnit.{1} (Multiplicative (Fin n → ℝ)) 1)] :
     gwhHaarMeasure (1 : PUnit.{1} →* MulAut (Multiplicative (Fin n → ℝ)))
       (PontryaginDual.dualMeasure (piRealHaarMeasure n)) (piRealHaarMeasure n)
       (TauCeti.haarProb PUnit.{1}) =
@@ -893,16 +901,24 @@ private theorem gwh_measure_eq_map_classical :
 theorem orthogonality_heisenbergSchrodingerRep (φ ψ : Lp ℂ 2 (volume : Measure (Fin n → ℝ))) :
     let μ := classicalHeisenbergHaarMeasure n
     Integrable (fun x ↦ ‖⟪(heisenbergSchrodingerRep n x : _ →L[ℂ] _) ψ, φ⟫_ℂ‖ ^ 2) μ ∧
-      ∫ x, ‖⟪(heisenbergSchrodingerRep n x : _ →L[ℂ] _) ψ, φ⟫_ℂ‖ ^ 2 ∂μ = ‖φ‖ ^ 2 * ‖ψ‖ ^ 2 :=
-  orthogonality_transportUnitaryRep (gwhPUnitPiRealEquiv n).symm (piRealDualLpEquiv n)
+      ∫ x, ‖⟪(heisenbergSchrodingerRep n x : _ →L[ℂ] _) ψ, φ⟫_ℂ‖ ^ 2 ∂μ = ‖φ‖ ^ 2 * ‖ψ‖ ^ 2 := by
+  let _ := borel (GTau PUnit.{1} (Multiplicative (Fin n → ℝ)) 1)
+  have _ : BorelSpace (GTau PUnit.{1} (Multiplicative (Fin n → ℝ)) 1) := ⟨rfl⟩
+  let _ := borel (GWHGroup PUnit.{1} (Multiplicative (Fin n → ℝ)) 1)
+  have _ : BorelSpace (GWHGroup PUnit.{1} (Multiplicative (Fin n → ℝ)) 1) := ⟨rfl⟩
+  exact orthogonality_transportUnitaryRep (gwhPUnitPiRealEquiv n).symm (piRealDualLpEquiv n)
     (schrodingerRep (1 : PUnit.{1} →* MulAut _) (piRealHaarMeasure n))
     (classicalHeisenbergHaarMeasure n) _ (gwh_measure_eq_map_classical n)
     (fun φ' ψ' ↦ orthogonality_schrodingerRep_punit (piRealHaarMeasure n) φ' ψ') φ ψ
 /-- **Example 4.3 square-integrability**: `heisenbergSchrodingerRep n` on
 $\mathbb{H}(\mathbb{R}^n)$. -/
 theorem isSquareIntegrable_heisenbergSchrodingerRep :
-    IsSquareIntegrableRep (heisenbergSchrodingerRep n) (classicalHeisenbergHaarMeasure n) :=
-  isSquareIntegrable_transportUnitaryRep (gwhPUnitPiRealEquiv n).symm (piRealDualLpEquiv n)
+    IsSquareIntegrableRep (heisenbergSchrodingerRep n) (classicalHeisenbergHaarMeasure n) := by
+  let _ := borel (GTau PUnit.{1} (Multiplicative (Fin n → ℝ)) 1)
+  have _ : BorelSpace (GTau PUnit.{1} (Multiplicative (Fin n → ℝ)) 1) := ⟨rfl⟩
+  let _ := borel (GWHGroup PUnit.{1} (Multiplicative (Fin n → ℝ)) 1)
+  have _ : BorelSpace (GWHGroup PUnit.{1} (Multiplicative (Fin n → ℝ)) 1) := ⟨rfl⟩
+  exact isSquareIntegrable_transportUnitaryRep (gwhPUnitPiRealEquiv n).symm (piRealDualLpEquiv n)
     (schrodingerRep (1 : PUnit.{1} →* MulAut _) (piRealHaarMeasure n))
     (classicalHeisenbergHaarMeasure n) _ (gwh_measure_eq_map_classical n)
     (isSquareIntegrable_schrodingerRep_punit (piRealHaarMeasure n))
@@ -933,10 +949,6 @@ theorem examples_nonvacuity :
       IsIrreducibleUnitaryRep (heisenbergSchrodingerRep 2) ∧
       IsSquareIntegrableRep (heisenbergSchrodingerRep 2) (classicalHeisenbergHaarMeasure 2) := by
   intro SO₂ _ _ _ _ _ _ _ _ _ _
-  let _ := borel (GTau PUnit.{1} (Multiplicative (Fin 2 → ℝ)) 1)
-  have _ : BorelSpace (GTau PUnit.{1} (Multiplicative (Fin 2 → ℝ)) 1) := ⟨rfl⟩
-  let _ := borel (GWHGroup PUnit.{1} (Multiplicative (Fin 2 → ℝ)) 1)
-  have _ : BorelSpace (GWHGroup PUnit.{1} (Multiplicative (Fin 2 → ℝ)) 1) := ⟨rfl⟩
   obtain ⟨ψ₀, hψ₀_ne⟩ := exists_ne_zero_lp_pontryaginDual (piRealHaarMeasure 2)
   let σneg : SO₂ := ⟨(-1 : Matrix (Fin 2) (Fin 2) ℝ), by
     rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]

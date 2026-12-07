@@ -22,7 +22,8 @@ sources:
     year: 2021
     url: "https://arxiv.org/abs/2101.02203v1"
     source_category: "arxiv"
-    arxiv: "2101.02203v1"
+    arxiv: "2101.02203"
+    arxiv_version: "v1"
     doi: "10.32604/jqc.2020.014586"
     language: "en"
     note: "arXiv open-access (arXiv:2101.02203v1) under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)."

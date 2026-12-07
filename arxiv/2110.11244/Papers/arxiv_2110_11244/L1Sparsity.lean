@@ -43,9 +43,9 @@ formulations (`l1NormNLP`, `l1NormPQNLP`, `splitL1NLP`, `splitL1PQNLP`).
 
 Anchored to `arXiv:2110.11244` (`arXiv:2110.11244`, `v1`):
 
-- `Methodology.tex` (Subsection III-D, lines 71, 130–155, ``, ``):
-  split-$L_1$ dual feasibility, subgradient/KKT screening of sparse infeasibility currents,
-  and perturbed complementary slackness.
+- `Methodology.tex` (Subsection III-D, lines 71, 130–155): split-$L_1$ dual feasibility,
+  subgradient/KKT screening of sparse infeasibility currents, and perturbed complementary
+  slackness.
 - `Results.tex` (lines 65, 69, 83): classification of small perturbed currents below
   `defaultInfeasibilityThreshold` (`1e-3`), localization via nonzero phase magnitudes, and
   preservation of zero-current nodes under missing-power restoration.
@@ -55,7 +55,7 @@ Anchored to `arXiv:2110.11244` (`arXiv:2110.11244`, `v1`):
 None.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Optimization
 open scoped Topology BigOperators Matrix

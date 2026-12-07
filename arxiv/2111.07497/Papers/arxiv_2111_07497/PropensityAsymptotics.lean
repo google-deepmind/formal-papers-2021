@@ -54,20 +54,20 @@ specializations.
 ## Source correspondence
 
 `main.tex` (`arXiv:2111.07497v1`, Section 3):
-* `\label{rate}` (lines 429–502): large-volume expansion `r_{\pm \ell} = V(a_{\pm \ell} + O(V⁻¹))`
+* Lemma 3.2 (lines 429–502): large-volume expansion `r_{\pm \ell} = V(a_{\pm \ell} + O(V⁻¹))`
   for internal and boundary reactions.
 * Rate notation in the main-theorem remark (lines 649–676): macroscopic rate coefficients
   `a_{+\ell}` and `a_{-\ell}` and the normalized asymptotic statements.
 
 ## Formalization Notes
 
-None for the statements of `\label{rate}` and the `a_{\pm \ell}` definitions (formalized using the
+None for the statements of Lemma 3.2 and the `a_{\pm \ell}` definitions (formalized using the
 `(V * N_A)` scaling from lines 452 and 483, as captured by `mesoscopicRatePos` and
 `mesoscopicRateNeg`; the proof text on line 498 misplaces parentheses around `\prod_i \alpha_i`
 before the exponent `\Xi_{+1}^{i, X}`).
 -/
 
-@[expose] public section
+public section
 
 open Asymptotics Filter
 open scoped BigOperators Topology
@@ -218,7 +218,7 @@ theorem macroForwardRate_def (kin : MassActionKinetics crn) (ℓ : Fin M)
     (α : Fin N₁ → ℝ) (β : Fin N₂ → ℝ) :
     kin.macroForwardRate ℓ α β =
       kin.kPos ℓ * kin.avogadro * (∏ i, α i ^ crn.reactantX i ℓ) *
-        ∏ j, β j ^ crn.reactantY j ℓ := rfl
+        ∏ j, β j ^ crn.reactantY j ℓ := by rfl
 
 /-- Macroscopic backward rate coefficient `a_{-\ell}` for reaction `ℓ` at external concentrations
 `α` and internal concentrations `β`. -/
@@ -230,7 +230,7 @@ theorem macroBackwardRate_def (kin : MassActionKinetics crn) (ℓ : Fin M)
     (α : Fin N₁ → ℝ) (β : Fin N₂ → ℝ) :
     kin.macroBackwardRate ℓ α β =
       kin.kNeg ℓ * kin.avogadro * (∏ i, α i ^ crn.productX i ℓ) *
-        ∏ j, β j ^ crn.productY j ℓ := rfl
+        ∏ j, β j ^ crn.productY j ℓ := by rfl
 
 /-- Under `IsSingleInputOutput`, `macroForwardRate` for `ℓ ≠ 0` is independent of `α`. -/
 theorem macroForwardRate_of_isSingleInputOutput_ne_zero (kin : MassActionKinetics crn)
@@ -238,7 +238,7 @@ theorem macroForwardRate_of_isSingleInputOutput_ne_zero (kin : MassActionKinetic
     (α : Fin N₁ → ℝ) (β : Fin N₂ → ℝ) :
     kin.macroForwardRate ℓ α β =
       kin.kPos ℓ * kin.avogadro * ∏ j, β j ^ crn.reactantY j ℓ := by
-  rw [macroForwardRate_def]
+  rw [kin.macroForwardRate_def]
   have hprod : (∏ i, α i ^ crn.reactantX i ℓ) = 1 :=
     Finset.prod_eq_one fun i _ ↦ by rw [hio.reactantX_eq_zero i hℓ, pow_zero]
   rw [hprod, mul_one]
@@ -249,7 +249,7 @@ theorem macroBackwardRate_of_isSingleInputOutput_succ_ne (kin : MassActionKineti
     (α : Fin N₁ → ℝ) (β : Fin N₂ → ℝ) :
     kin.macroBackwardRate ℓ α β =
       kin.kNeg ℓ * kin.avogadro * ∏ j, β j ^ crn.productY j ℓ := by
-  rw [macroBackwardRate_def]
+  rw [kin.macroBackwardRate_def]
   have hprod : (∏ i, α i ^ crn.productX i ℓ) = 1 :=
     Finset.prod_eq_one fun i _ ↦ by rw [hio.productX_eq_zero i hℓ, pow_zero]
   rw [hprod, mul_one]
@@ -558,7 +558,8 @@ section Witnesses
 
 /-- Concrete positive mass-action kinetics witness on `catalyticThreeCycleCRN` with
 `kPos ℓ = ℓ + 1`, `kNeg ℓ = ℓ + 4`, and `avogadro = 2`. -/
-noncomputable def catalyticThreeCycleKinetics : MassActionKinetics catalyticThreeCycleCRN where
+@[expose] noncomputable def catalyticThreeCycleKinetics :
+    MassActionKinetics catalyticThreeCycleCRN where
   kPos := fun ℓ ↦ (ℓ.1 : ℝ) + 1
   kNeg := fun ℓ ↦ (ℓ.1 : ℝ) + 4
   avogadro := 2

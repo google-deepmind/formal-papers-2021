@@ -1,5 +1,7 @@
 # Bulging Triangles: Generalization of Reuleaux Triangles
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Norihiro Someyama, *"Bulging Triangles: Generalization of Reuleaux Triangles"* (`arXiv:2108.07725v1`, *Global Journal of Advanced Research on Classical and Modern Geometries*, ISSN: 2284-5569, Vol. 10 (2021), Issue 2, pp. 166–177).
 
 ## Formalization Notes

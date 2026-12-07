@@ -16,27 +16,27 @@ import TauCeti.LinearAlgebra.Matrix.Rank
 /-!
 # HSS-Accelerated Inexact Pencil Products, Closure, and Error Metrics (`arXiv:2103.07146v1`)
 
-This module formalizes Subsection 3.2 (``),
-Subsection 3.3 (Proposition 1 ``, Remark 7 ``),
-and Section 4 (``) of Palitta and Lefteriu (*An efficient,
+This module formalizes Subsection 3.2 (Definition 1, lines 510–528),
+Subsection 3.3 (Proposition 1, Remark 7),
+and Section 4 (Table 2, lines 673–700) of Palitta and Lefteriu (*An efficient,
 memory-saving approach for the Loewner framework*, `arXiv:2103.07146v1`,
 `main.tex`) over standard Lean axioms, strictly inside
 `namespace Papers.arxiv_2103_07146`:
 
 1. **Inexact HSS Loewner pencil matrix-vector product and error decomposition**
-   (`\eqref{eq:approx}`, Proposition 1 ``): defines
+   (Eq. (36), Proposition 1): defines
    `approxPencilMulVec`, the two-pass `G.fastMulVec` realization `hssApproxPencilMulVec`, and the
    exact error matrix `inexactErrorMatrix`, together with a Section 2–compliant `Fin (2 * 1)`
    complex counterexample (`exists_inexact_mulVec_ne_star_formula_complex`) refuting the literal
    `star`-row expansion.
-2. **Spectral-norm error bounds (Proposition 1 ``, line 611),
+2. **Spectral-norm error bounds (Proposition 1, line 611),
    linear FLOP complexity, and Table 2 storage**: bounds `‖inexactErrorMatrix‖` via `ℓ_∞` vector
    norms, entrywise envelopes, supremum norms, and Mathlib's canonical
    `Matrix.linftyOpSeminormedAddCommGroup` row-sum operator norm, proves the
    `O((p + q) * (α + β + 1) * N)` FLOP bound `hssApproxPencilMulVecFlops_le`, and proves the
-   Table 2 (``) `O((α + β + p + q + 1) * N)` storage bound
+   Table 2 `O((α + β + p + q + 1) * N)` storage bound
    `hssApproxStorageCount_le`.
-3. **Loewner HSS closure and inverse FLOP bound** (Remark 7 ``): constructs
+3. **Loewner HSS closure and inverse FLOP bound** (Remark 7): constructs
    the `((p + q) * α, (p + q) * β)`-HSS generator `loewnerHSSGen` approximating `loewnerMatrix`,
    proves inverse HSS preservation (`exists_inv_loewnerHSSGen`), and establishes the linear
    `O((p + q) * (α + β + 1) * N)` inverse matvec complexity (`exists_inv_loewnerHSSGen_flops_le`).
@@ -231,13 +231,14 @@ end ErrorMatrix
 
 end AlgebraicDecomposition
 
-/-- **Section 2–compliant Case-1 transpose-vs-conjugate-transpose counterexample for the inexact HSS
+/-- **Section 2–compliant transpose-vs-conjugate-transpose counterexample for the inexact HSS
 matrix-vector decomposition over `ℂ`**: on `Fin (2 * 1)` under all standing hypotheses of Section 2
-(`Odd&Even` conjugate-paired frequencies from strictly positive ascending `ω`, real-symmetric
-transfer function `H(s) = (s + 1)⁻¹`, conjugate-paired tangential directions, invertible Cauchy
-matrix, shift `x ∈ range μ ∪ range λ`, nonzero `y`, and exact Sylvester equations) with an exact
-`(0, 0)`-HSS representation `G.toMatrix = cauchyDiffMatrix mu lam`, `(S_mat - x • L_mat) *ᵥ y`
-refutes the literal `star`-row expansion. -/
+(`Odd&Even` conjugate-paired purely imaginary frequencies from strictly positive ascending `ω`,
+real-symmetric transfer function `H(s) = (s + 1)⁻¹`, conjugate-paired tangential directions,
+invertible Cauchy matrix, real frequency shift `x = ω₀ / (2 * π) ∈ {f_i}`, nonzero `y`, and exact
+Sylvester equations) with an exact `(0, 0)`-HSS representation
+`G.toMatrix = cauchyDiffMatrix mu lam`, `(S_mat - x • L_mat) *ᵥ y` refutes the literal `star`-row
+expansion. -/
 theorem exists_inexact_mulVec_ne_star_formula_complex :
     ∃ (ω : Fin (2 * 1) → ℝ) (mu lam : Fin (2 * 1) → ℂ)
       (H : ℂ → Matrix (Fin 1) (Fin 1) ℂ)
@@ -246,6 +247,8 @@ theorem exists_inexact_mulVec_ne_star_formula_complex :
       (G : Matrix.HSSGen ℂ (fun _ : Fin (2 * 1) ↦ (0 : Fin 1)) 0 0)
       (x : ℂ) (y : Fin (2 * 1) → ℂ),
       (∀ i, 0 < ω i) ∧ StrictMono ω ∧
+      mu = oddEvenLeftFreq ω ∧ lam = oddEvenRightFreq ω ∧
+      (∀ h, (mu h).re = 0) ∧ (∀ k, (lam k).re = 0) ∧
       (∀ h, star (mu (pairPerm 1 h)) = mu h) ∧
       (∀ k, star (lam (pairPerm 1 k)) = lam k) ∧
       (∀ h k, mu h ≠ lam k) ∧
@@ -253,7 +256,7 @@ theorem exists_inexact_mulVec_ne_star_formula_complex :
       (∀ s, H (star s) = (H s).map star) ∧
       (∀ k, star (R.col (pairPerm 1 k)) = R.col k) ∧
       (∀ h, star (L.row (pairPerm 1 h)) = L.row h) ∧
-      x ∈ Set.range mu ∪ Set.range lam ∧ y ≠ 0 ∧
+      (∃ i, x = ((ω i / (2 * Real.pi) : ℝ) : ℂ)) ∧ y ≠ 0 ∧
       G.toMatrix = cauchyDiffMatrix mu lam ∧
       (let V := leftTangentialVal H mu L
        let W := rightTangentialVal H lam R
@@ -270,20 +273,20 @@ theorem exists_inexact_mulVec_ne_star_formula_complex :
            (∑ j : Fin 1, L.col j * (G.toMatrix *ᵥ (star (W.row j) * y_tilde))) +
            V *ᵥ (R *ᵥ y) + E_star *ᵥ y_tilde) := by
   obtain ⟨ω, mu, lam, H, R, L, L_mat, S_mat, x, y,
-    hω_pos, hω_mono, hmu_conj, hlam_conj, hdisj, hcauchy, hH, hR_conj, hL_conj, hx, hy,
-    hL, hS, hne⟩ := exists_pencil_mulVec_ne_star_formula_complex
+    hω_pos, hω_mono, hmu_eq, hlam_eq, hmu_re, hlam_re, hmu_conj, hlam_conj, hdisj, hcauchy, hH,
+    hR_conj, hL_conj, hx, hy, hL, hS, hne⟩ := exists_pencil_mulVec_ne_star_formula_complex
   let G : Matrix.HSSGen ℂ (fun _ : Fin (2 * 1) ↦ (0 : Fin 1)) 0 0 :=
     { diagBlock := fun _ ↦ Matrix.of fun i j ↦ cauchyDiffMatrix mu lam i.1 j.1
       subColGen := fun _ ↦ 0, subTransGen := fun _ ↦ 0, subRowGen := fun _ ↦ 0
       supColGen := fun _ ↦ 0, supTransGen := fun _ ↦ 0, supRowGen := fun _ ↦ 0 }
   have hG : G.toMatrix = cauchyDiffMatrix mu lam := by ext i j; exact G.toMatrix_apply_eq rfl
   refine ⟨ω, mu, lam, H, R, L, L_mat, S_mat, G, x, y,
-    hω_pos, hω_mono, hmu_conj, hlam_conj, hdisj, hcauchy, hH, hR_conj, hL_conj, hx, hy,
-    hG, hL, hS, ?_⟩
+    hω_pos, hω_mono, hmu_eq, hlam_eq, hmu_re, hlam_re, hmu_conj, hlam_conj, hdisj, hcauchy, hH,
+    hR_conj, hL_conj, hx, hy, hG, hL, hS, ?_⟩
   simpa only [hG, sub_self, Matrix.mul_zero, Matrix.zero_mul, Finset.sum_const_zero,
     Matrix.zero_mulVec, add_zero] using hne
 
-/-! ### 2. Spectral-Norm Error Bounds (``) -/
+/-! ### 2. Spectral-Norm Error Bounds (Proposition 1) -/
 
 section ErrorNormBounds
 
@@ -399,7 +402,7 @@ private lemma linftyOpNorm_nonneg {α β : Type*} [Fintype α] [Fintype β] (M :
   exact norm_nonneg M
 
 /-- **Canonical `Matrix.linftyOpSeminormedAddCommGroup` operator-norm bound on
-`inexactErrorMatrix`** (``, line 611): bounds `‖E‖` by
+`inexactErrorMatrix`** (Proposition 1, line 611): bounds `‖E‖` by
 `(|κ_p| + |κ_q|) * ‖𝒞 - C_tilde‖ * max (max ‖V‖_∞ ‖R‖_∞) (max ‖L‖_∞ ‖W‖_∞) ^ 2`
 using Mathlib's induced `L^∞` matrix operator norm. -/
 theorem l2_opNorm_inexactErrorMatrix_le_max_linftyOpNorm_sq (mu : ι → 𝕜) (lam : ι' → 𝕜)
@@ -495,14 +498,14 @@ theorem hssApproxPencilMulVecFlops_le {κ_q κ_p R ι : Type*} [Fintype κ_q] [F
     simpa only [one_mul, mul_assoc] using Nat.mul_le_mul_left 3 (Nat.mul_le_mul_right N hab)
   rw [hssApproxPencilMulVecFlops_def]; nlinarith
 
-/-- Total scalar storage count for the HSS-accelerated Loewner approach (Table 2,
-``): HSS parameters `G.diagEntryCount + G.offDiagParamCount` for `G` plus the
-`2 * (|κ_q| + |κ_p|) * |ι|` entries of the data matrices `V, R, L, W`. -/
+/-- Total scalar storage count for the HSS-accelerated Loewner approach (Footnote 1 and Table 2):
+HSS parameters `G.diagEntryCount + G.offDiagParamCount` for `G`, the `2 * (|κ_q| + |κ_p|) * |ι|`
+entries of the data matrices `V, R, L, W`, and the `2 * |ι|` diagonal entries of `Λ` and `M`. -/
 def hssApproxStorageCount (κ_q κ_p : Type*) [Fintype κ_q] [Fintype κ_p]
     {R ι : Type*} [Fintype ι] {m α β : ℕ} {grp : ι → Fin m}
     (G : Matrix.HSSGen R grp α β) : ℕ :=
   G.diagEntryCount + G.offDiagParamCount +
-    2 * (Fintype.card κ_q + Fintype.card κ_p) * Fintype.card ι
+    2 * (Fintype.card κ_q + Fintype.card κ_p) * Fintype.card ι + 2 * Fintype.card ι
 
 /-- Definitional expansion of `hssApproxStorageCount`. -/
 theorem hssApproxStorageCount_def (κ_q κ_p : Type*) [Fintype κ_q] [Fintype κ_p]
@@ -510,9 +513,9 @@ theorem hssApproxStorageCount_def (κ_q κ_p : Type*) [Fintype κ_q] [Fintype κ
     (G : Matrix.HSSGen R grp α β) :
     hssApproxStorageCount κ_q κ_p G =
       G.diagEntryCount + G.offDiagParamCount +
-        2 * (Fintype.card κ_q + Fintype.card κ_p) * Fintype.card ι := by rfl
+        2 * (Fintype.card κ_q + Fintype.card κ_p) * Fintype.card ι + 2 * Fintype.card ι := by rfl
 
-/-- **Linear `O((α + β + p + q + 1) * N)` storage complexity (Table 2, ``)**:
+/-- **Linear `O((α + β + p + q + 1) * N)` storage complexity (Table 2, line 691)**:
 under bounded fiber sizes `|{i // grp i = s}| ≤ c * (α + β + 1)` and partition scaling
 `m * (α + β) ≤ C * |ι|`, the storage count `hssApproxStorageCount κ_q κ_p G` is at most
 `(c + C + 4) * (α + β + |κ_p| + |κ_q| + 1) * |ι|`. -/
@@ -526,7 +529,7 @@ theorem hssApproxStorageCount_le {κ_q κ_p R ι : Type*} [Fintype κ_q] [Fintyp
       (c + 2 + C) * (α + β + 1) * Fintype.card ι :=
     G.diagEntryCount_add_offDiagParamCount_le hfib hm
   rw [hssApproxStorageCount_def]
-  have hle : (c + 2 + C) * (α + β + 1) + 2 * (Fintype.card κ_q + Fintype.card κ_p) ≤
+  have hle : (c + 2 + C) * (α + β + 1) + 2 * (Fintype.card κ_q + Fintype.card κ_p) + 2 ≤
       (c + C + 4) * (α + β + Fintype.card κ_p + Fintype.card κ_q + 1) := by nlinarith
   nlinarith
 
@@ -595,7 +598,7 @@ theorem isHSSBlockRankLe_loewnerHSSGen {K ι : Type*} [Field K] [Fintype ι]
     Matrix.IsHSSBlockRankLe grp ((p + q) * α) ((p + q) * β) (loewnerHSSGen G V R L W).toMatrix :=
   (loewnerHSSGen G V R L W).isHSSBlockRankLe_toMatrix
 
-/-- **Inverse HSS preservation for the HSS Loewner approximation** (Remark 7 ``):
+/-- **Inverse HSS preservation for the HSS Loewner approximation** (Subsection 3.3, Remark 7):
 if `(loewnerHSSGen G V R L W).toMatrix` is invertible, its inverse admits a
 `((p + q) * α, (p + q) * β)`-HSS generator `G_inv`. -/
 theorem exists_inv_loewnerHSSGen {K ι : Type*} [Field K] [Fintype ι] [DecidableEq ι]
@@ -610,8 +613,9 @@ theorem exists_inv_loewnerHSSGen {K ι : Type*} [Field K] [Fintype ι] [Decidabl
   exact ⟨G_inv, hG_inv, fun y ↦ by rw [G_inv.fastMulVec_eq_mulVec, hG_inv]⟩
 
 /-- **Linear `O((p + q) * (α + β + 1) * N)` FLOP complexity for inverse Loewner HSS matvecs**
-(Remark 7 ``, line 665): when `(loewnerHSSGen G V R L W).toMatrix` is invertible,
-under bounded fiber sizes `|{i // grp i = s}| ≤ c * (α + β + 1)`, partition scaling
+(Subsection 3.3, Remark 7, line 665): when `(loewnerHSSGen G V R L W).toMatrix` is invertible,
+under Definition 1's diagonal-block fiber bound for the `((p + q) * α, (p + q) * β)`-HSS rank,
+`|{i // grp i = s}| ≤ c * ((p + q) * (α + β) + 1)`, partition scaling
 `m * ((p + q) * (α + β)) ≤ C * |ι|`, and `1 ≤ p + q`, the inverse generator `G_inv` applies
 `(loewnerHSSGen G V R L W).toMatrix⁻¹ *ᵥ y` in at most
 `(2 * c + 3 * C + 6) * (p + q) * (α + β + 1) * |ι|` scalar operations. -/
@@ -620,7 +624,7 @@ theorem exists_inv_loewnerHSSGen_flops_le {K ι : Type*} [Field K] [Fintype ι] 
     (V : Matrix ι (Fin q) K) (R : Matrix (Fin q) ι K)
     (L : Matrix ι (Fin p) K) (W : Matrix (Fin p) ι K)
     (hUnit : IsUnit (loewnerHSSGen G V R L W).toMatrix)
-    (hfib : ∀ s : Fin m, Fintype.card {i // grp i = s} ≤ c * (α + β + 1))
+    (hfib : ∀ s : Fin m, Fintype.card {i // grp i = s} ≤ c * ((p + q) * (α + β) + 1))
     (hm : m * ((p + q) * (α + β)) ≤ C * Fintype.card ι) (hpq : 1 ≤ p + q) :
     ∃ G_inv : Matrix.HSSGen K grp ((p + q) * α) ((p + q) * β),
       G_inv.toMatrix = (loewnerHSSGen G V R L W).toMatrix⁻¹ ∧
@@ -631,7 +635,7 @@ theorem exists_inv_loewnerHSSGen_flops_le {K ι : Type*} [Field K] [Fintype ι] 
   have hrk : (p + q) * α + (p + q) * β + 1 ≤ (p + q) * (α + β + 1) := by nlinarith
   have hfib' : ∀ s : Fin m,
       Fintype.card {i // grp i = s} ≤ c * ((p + q) * α + (p + q) * β + 1) := fun s ↦
-    (hfib s).trans (Nat.mul_le_mul_left c (by nlinarith))
+    (hfib s).trans_eq (by ring)
   have hm' : m * ((p + q) * α + (p + q) * β) ≤ C * Fintype.card ι := by
     have heq : (p + q) * α + (p + q) * β = (p + q) * (α + β) := by ring
     rwa [heq]
@@ -883,6 +887,8 @@ theorem mimo_fin_four_hss_loewner_witness :
     ∃ (mu lam : Fin 4 → ℂ) (V : Matrix (Fin 4) (Fin 2) ℂ) (R : Matrix (Fin 2) (Fin 4) ℂ)
       (L : Matrix (Fin 4) (Fin 2) ℂ) (W : Matrix (Fin 2) (Fin 4) ℂ)
       (G : Matrix.HSSGen ℂ Matrix.hssFin4Grp 1 1),
+      (∀ h, (mu h).re = 0) ∧ (∀ k, (lam k).re = 0) ∧
+      (∀ h, star (mu (pairPerm 2 h)) = mu h) ∧ (∀ k, star (lam (pairPerm 2 k)) = lam k) ∧
       (∀ h k, mu h ≠ lam k) ∧ V ≠ 0 ∧ R ≠ 0 ∧ L ≠ 0 ∧ W ≠ 0 ∧
       loewnerMatrix mu lam V R L W ≠ 0 ∧ shiftedLoewnerMatrix mu lam V R L W ≠ 0 ∧
       IsUnit (loewnerMatrix mu lam V R L W) ∧
@@ -954,7 +960,9 @@ theorem mimo_fin_four_hss_loewner_witness :
     exact hLHSS_eq ▸ hG_unit
   have hflops := hssApproxPencilMulVecFlops_le (κ_q := Fin 2) (κ_p := Fin 2) G (c := 2) (C := 1)
     (fun _ ↦ (Fintype.card_subtype_le _).trans (by decide)) (by decide) (by decide)
-  exact ⟨mu, lam, V, R, L, W, G, hdisj,
+  exact ⟨mu, lam, V, R, L, W, G,
+    re_halfHalfLeftFreq ω, re_halfHalfRightFreq ω,
+    star_halfHalfLeftFreq_pairPerm ω, star_halfHalfRightFreq_pairPerm ω, hdisj,
     fun h ↦ by have := congr_fun (congr_fun h 0) 0; norm_num [V] at this,
     fun h ↦ by have := congr_fun (congr_fun h 0) 0; norm_num [R] at this,
     fun h ↦ by have := congr_fun (congr_fun h 0) 0; norm_num [L] at this,

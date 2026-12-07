@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Magali Bardet, Rocco Mora, Jean-Pierre
    Tillich, "Decoding Reed-Solomon codes by solving a bilinear system with a Gr\"obner basis
-   approach", arXiv:2102.02544 (v1), https://arxiv.org/abs/2102.02544. Original paper copyright
+   approach", arXiv:2102.02544 (v3), https://arxiv.org/abs/2102.02544. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ congruence $\chi(s - 1, u)\chi(1, 0) \equiv \chi(s, u) \pmod{G^{s - 1}}$
 (`chiPoly_mul_chiPoly_one_zero_mod_eq`), exact factorization
 (`chiPoly_mul_chiPoly_one_zero_sub_eq_mPoly_mul`), ideal membership in $\mathcal{I}_{s + 1}$
 (`coeffInIdeal_mPoly`), and dependence on error-locator variables alone (`vars_coeff_mPoly_subset`),
-following Section 4 of Bardet, Mora, and Tillich (`arXiv:2102.02544v1`).
+following Section 4 of Bardet, Mora, and Tillich (`arXiv:2102.02544v3`).
 
 ## Main declarations
 
@@ -36,7 +36,7 @@ following Section 4 of Bardet, Mora, and Tillich (`arXiv:2102.02544v1`).
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2102.02544v1`, Section 4,
+- `main.tex` (`arXiv:2102.02544v3`, Section 4,
   `\label{sec:experiments}`, `\tag{$\mathcal M_{s,u}$}`):
   `Papers.«arxiv-2102.02544».mPoly`,
   `Papers.«arxiv-2102.02544».chiPoly_mul_chiPoly_one_zero_mod_eq`,

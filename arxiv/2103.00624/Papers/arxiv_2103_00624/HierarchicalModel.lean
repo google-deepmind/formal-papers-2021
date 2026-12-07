@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Donniell E. Fishkind, Felix Parker,
    Hamilton Sawczuk, Lingyao Meng, Eric Bridgeford, Avanti Athreya, Carey E. Priebe, Vince
    Lyzinski, "The Phantom Alignment Strength Conjecture: Practical use of graph matching
-   alignment strength to indicate a meaningful graph match", arXiv:2103.00624v1,
+   alignment strength to indicate a meaningful graph match", arXiv:2103.00624v2,
    https://arxiv.org/abs/2103.00624, DOI: https://doi.org/10.1007/s41109-021-00398-z. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -27,7 +27,7 @@ indistinguishability, and block hierarchical extensions of correlated Bernoulli 
 Donniell E. Fishkind, Felix Parker, Hamilton Sawczuk, Lingyao Meng, Eric Bridgeford, Avanti
 Athreya, Carey E. Priebe, and Vince Lyzinski, *"The Phantom Alignment Strength Conjecture:
 Practical use of graph matching alignment strength to indicate a meaningful graph match"*
-(`arXiv:2103.00624v1`):
+(`arXiv:2103.00624v2`):
 
 1. **Hierarchical $2 \times 2$ edge table and mixture law**:
    `Papers.«arxiv-2103.00624».hierarchicalEdgeProb`,
@@ -77,7 +77,7 @@ Practical use of graph matching alignment strength to indicate a meaningful grap
 
 ## Source correspondence
 
-`manuscript.tex` (`arXiv:2103.00624v1`):
+`manuscript.tex` (`arXiv:2103.00624v2`):
 - `\label{sec:cbrg}`, `\label{thm:new}` (lines 576–650):
   `Papers.«arxiv-2103.00624».hierarchicalEdgeProb`,
   `Papers.«arxiv-2103.00624».hierarchicalCorrelatedBernoulliMeasure_real_singleton_eq`,

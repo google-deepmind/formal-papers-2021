@@ -1,6 +1,8 @@
 # Joint Transmission Scheme and Coded Content Placement in Cluster-centric UAV-aided Cellular Networks
 
-Lean 4 formalization of Zohreh HajiAkhondi-Meybodi, Arash Mohammadi, Jamshid Abouei, Ming Hou, and Konstantinos N. Plataniotis, *"Joint Transmission Scheme and Coded Content Placement in Cluster-centric UAV-aided Cellular Networks"* (`arXiv:2101.11787`, `Parastoo_IoT_vf.tex`, updated July 15, 2021).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Zohreh HajiAkhondi-Meybodi, Arash Mohammadi, Jamshid Abouei, Ming Hou, and Konstantinos N. Plataniotis, *"Joint Transmission Scheme and Coded Content Placement in Cluster-centric UAV-aided Cellular Networks"* (`arXiv:2101.11787v2`, `Parastoo_IoT_vf.tex`, updated July 15, 2021).
 
 ## Formalization Notes
 

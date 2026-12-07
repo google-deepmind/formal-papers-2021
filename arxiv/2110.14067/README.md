@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2110.14067`
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Simultaneous statistical inference for second order parameters of time series under weak conditions* by Yunyi Zhang, Efstathios Paparoditis, and Dimitris N. Politis (`arXiv:2110.14067`, 2021 preprint; published in *The Annals of Statistics*, 2024, DOI `https://doi.org/10.1214/24-aos2439`).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of *Simultaneous statistical inference for second order par
 - **Title**: *Simultaneous statistical inference for second order parameters of time series under weak conditions*
 - **Author(s)**: Yunyi Zhang, Efstathios Paparoditis, Dimitris N. Politis
 - **Copyright**: Copyright © 2021–2024 Yunyi Zhang, Efstathios Paparoditis, Dimitris N. Politis (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.14067 (`arXiv:2110.14067`, 2021 preprint); published version: *The Annals of Statistics*, 2024, DOI: https://doi.org/10.1214/24-aos2439
+- **Source**: https://arxiv.org/abs/2110.14067 (`arXiv:2110.14067v2`, 2021 preprint); published version: *The Annals of Statistics*, 2024, DOI: https://doi.org/10.1214/24-aos2439
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source TeX (`Arxiv.tex`). No endorsement by or affiliation with the original authors or copyright holders is implied.

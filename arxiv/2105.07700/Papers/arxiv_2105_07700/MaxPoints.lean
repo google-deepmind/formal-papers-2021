@@ -34,13 +34,11 @@ $[g, h]$ joining the centroids of complementary faces of any simplex (Theorem 2)
 
 ## Source correspondence
 
-* Section 2 (`\label{nev_s2}`): equations `\label{c_g_h}`, `\label{c_in_gh}`, `\label{values_of_p}`,
-  `\label{p_y_general}`, Theorem 1 (`\label{max_points_of_lambda}`), and Theorem 2
-  (`\label{max_length_of_gh}`).
+* Section 2: equations (7), (8), (9), (10), Theorem 1, and Theorem 2.
 
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -53,7 +51,7 @@ namespace Papers.arxiv_2105_07700
 
 /-- The center of gravity $g = \frac{1}{|I|} \sum_{j \in I} x^{(j)}$ of the face of $S$ spanned by
 a subset of vertex indices $I \subseteq \mathrm{Fin}(n + 1)$. -/
-def faceCentroid {n : ℕ} (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n)
+@[expose] def faceCentroid {n : ℕ} (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n)
     (I : Finset (Fin (n + 1))) : EuclideanSpace ℝ (Fin n) :=
   (1 / (I.card : ℝ)) • ∑ j ∈ I, s.points j
 
@@ -65,7 +63,7 @@ theorem faceCentroid_def {n : ℕ} (s : Affine.Simplex ℝ (EuclideanSpace ℝ (
 
 /-- The center of gravity $h = \frac{1}{n + 1 - |I|} \sum_{j \notin I} x^{(j)}$ of the
 complementary face of $S$ containing the vertices not in $I$. -/
-def complFaceCentroid {n : ℕ} (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n)
+@[expose] def complFaceCentroid {n : ℕ} (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n)
     (I : Finset (Fin (n + 1))) : EuclideanSpace ℝ (Fin n) :=
   (1 / ((n + 1 - I.card : ℕ) : ℝ)) • ∑ j ∈ Iᶜ, s.points j
 
@@ -75,7 +73,7 @@ theorem complFaceCentroid_def {n : ℕ} (s : Affine.Simplex ℝ (EuclideanSpace 
     complFaceCentroid s I = (1 / ((n + 1 - I.card : ℕ) : ℝ)) • ∑ j ∈ Iᶜ, s.points j :=
   rfl
 
-/-- Barycentric decomposition of the simplex centroid (`\label{c_in_gh}`):
+/-- Barycentric decomposition of the simplex centroid (Section 2, Eq. (8)):
 $c = \frac{k}{n + 1} g + \frac{n + 1 - k}{n + 1} h$. -/
 theorem centroid_eq_weighted_faceCentroids {n : ℕ}
     (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n)
@@ -219,7 +217,7 @@ theorem norm_sq_faceCentroid_sub_complFaceCentroid {n : ℕ} (hn : 1 ≤ n)
 
 /-- The point $y = x^{(0)} + \frac{R}{\|h - g\|} (h - g)$ where the ray from $g$ through $h$
 intersects the boundary sphere $\partial B(x^{(0)}; R)$ in the direction from $g$ to $h$. -/
-def raySpherePoint {n : ℕ} (x₀ g h : EuclideanSpace ℝ (Fin n)) (R : ℝ) :
+@[expose] def raySpherePoint {n : ℕ} (x₀ g h : EuclideanSpace ℝ (Fin n)) (R : ℝ) :
     EuclideanSpace ℝ (Fin n) :=
   x₀ + (R / ‖h - g‖) • (h - g)
 
@@ -315,7 +313,7 @@ theorem raySpherePoint_spec {n : ℕ} (s : Affine.Simplex ℝ (EuclideanSpace �
 
 -- ## Theorem 1: Maximum points of $\lambda(x)$ for a regular inscribed simplex
 
-/-- **Theorem 1** (`\label{max_points_of_lambda}`): Let $S$ be a regular $n$-simplex inscribed in a
+/-- **Theorem 1** (Eq. (6)): Let $S$ be a regular $n$-simplex inscribed in a
 Euclidean ball $B = B(x^{(0)}; R)$ ($n \ge 1$, $R > 0$), and let $k = k(n)$. For any
 $(k - 1)$-dimensional face $G$ of $S$ (spanned by $I \subseteq \mathrm{Fin}(n + 1)$ with
 $|I| = k$), let $g$ and $h$ be the centers of gravity of $G$ and the complementary $(n - k)$-face
@@ -546,7 +544,7 @@ theorem faceCentroids_mem_closedInterior_and_facets {n : ℕ} [NeZero n]
       subst hm_eq
       simp [lagrangePoly_faceCentroid s hI1 m, hj]
 
-/-- **Theorem 2** (`\label{max_length_of_gh}`): For any nondegenerate $n$-simplex $S$ in
+/-- **Theorem 2**: For any nondegenerate $n$-simplex $S$ in
 $\mathbb{R}^n$ ($n \ge 1$) and any $1 \le k \le n$, let $g$ and $h$ be the centers of gravity of
 a $(k-1)$-face $G$ and the complementary $(n-k)$-face $H$. Then $[g, h]$ is a segment in $S$
 of maximal length among all segments $[u, v] \subseteq S$ parallel to $h - g$, and equality

@@ -16,7 +16,8 @@ and Punita Batra, *"A class of irreducible modules for loop-Virasoro algebras"*
   $\mathrm{Vir}_B$ by $\{v_\phi \otimes v_m : m \in \mathbb{Z}\}$ when
   $(\alpha, \beta) \neq (0, 0)$ and by $\{v_\phi \otimes v_m : m \in \mathbb{Z} \setminus \{0\}\}$
   when $(\alpha, \beta) = (0, 0)$.
-* **Proposition 3.1** (`end_tensorIrreducibleModule_equiv`,
+* **Proposition 3.1** (`endTensorIrreducibleModuleEquiv`,
+  `endTensorIrreducibleModuleAlgEquiv`,
   `indecomposable_tensorIrreducibleModule`): $\mathbb{C}$-algebra/module equivalence
   $\mathrm{End}_{\mathrm{Vir}_B}(V^\phi_{\alpha, \beta, \psi}) \simeq \mathbb{C}$ (under
   $0 \le \mathrm{Re}\alpha < 1$, $\beta \neq 1$) and indecomposability of
@@ -27,10 +28,12 @@ and Punita Batra, *"A class of irreducible modules for loop-Virasoro algebras"*
 * `Papers.arxiv_2112_13525.lieSpan_highestWeightVec_tmul_loopV_all_eq_top`,
   `Papers.arxiv_2112_13525.lieSpan_highestWeightVec_tmul_loopV_zero_zero_eq_top`,
   `Papers.arxiv_2112_13525.lieSpan_highestWeightVec_tmul_loopV_eq_top`: Lemma 3.1.
-* `Papers.arxiv_2112_13525.end_tensorIrreducibleModule_equiv`,
+* `Papers.arxiv_2112_13525.endTensorIrreducibleModuleEquiv`,
   `Papers.arxiv_2112_13525.end_tensorIrreducibleModule_equiv_symm_apply`,
   `Papers.arxiv_2112_13525.eq_end_tensorIrreducibleModule_equiv_smul_id`,
   `Papers.arxiv_2112_13525.end_tensorIrreducibleModule_equiv_id`,
+  `Papers.arxiv_2112_13525.endTensorIrreducibleModuleEquiv_comp`,
+  `Papers.arxiv_2112_13525.endTensorIrreducibleModuleAlgEquiv`,
   `Papers.arxiv_2112_13525.indecomposable_tensorIrreducibleModule`: Proposition 3.1.
 
 ## Source correspondence
@@ -39,7 +42,8 @@ In `main.tex` (`arXiv:2112.13525`, Section 3):
 * Lemma 3.1 (lines 154–159): `lieSpan_highestWeightVec_tmul_loopV_eq_top`,
   `lieSpan_highestWeightVec_tmul_loopV_all_eq_top`,
   `lieSpan_highestWeightVec_tmul_loopV_zero_zero_eq_top`.
-* Proposition 3.1 (lines 160–188): `end_tensorIrreducibleModule_equiv`,
+* Proposition 3.1 (lines 160–188): `endTensorIrreducibleModuleEquiv`,
+  `endTensorIrreducibleModuleAlgEquiv`,
   `indecomposable_tensorIrreducibleModule`.
 
 ## Formalization Notes
@@ -200,7 +204,7 @@ end Helpers
 
 section Lemma31
 
-/-- **Lemma 3.1 (full basis form, `arXiv:2112.13525`, )**:
+/-- **Lemma 3.1 (full basis form, `arXiv:2112.13525`, lines 154–156)**:
 `TensorIrreducibleModule B φ α β ψ` is generated as a `LoopVirasoro B`-module by
 `{highestWeightVec φ ⊗ₜ[ℂ] loopV B α β ψ m | m : ℤ}`. -/
 theorem lieSpan_highestWeightVec_tmul_loopV_all_eq_top
@@ -251,7 +255,7 @@ theorem lieSpan_highestWeightVec_tmul_loopV_all_eq_top
   exact TensorProduct.inductionOn t
     (fun x y ↦ tmul_loopV_mem_of_forall_int L (hall x) y) (fun _ _ ha hb ↦ L.add_mem ha hb)
 
-/-- **Lemma 3.1 (`(α, β) = (0, 0)` case, `arXiv:2112.13525`, )**:
+/-- **Lemma 3.1 (`(α, β) = (0, 0)` case, `arXiv:2112.13525`, lines 154–156)**:
 `TensorIrreducibleModule B φ 0 0 ψ` is generated as a `LoopVirasoro B`-module by
 `{highestWeightVec φ ⊗ₜ[ℂ] loopV B 0 0 ψ m | (m : ℤ) (_ : m ≠ 0)}`. -/
 theorem lieSpan_highestWeightVec_tmul_loopV_zero_zero_eq_top
@@ -265,7 +269,7 @@ theorem lieSpan_highestWeightVec_tmul_loopV_zero_zero_eq_top
   · subst hm; simp [loopV_eq_zero_of_zero_zero]
   · exact LieSubmodule.subset_lieSpan ⟨m, hm, rfl⟩
 
-/-- **Lemma 3.1 (`arXiv:2112.13525`, )**:
+/-- **Lemma 3.1 (`arXiv:2112.13525`, lines 154–156)**:
 `TensorIrreducibleModule B φ α β ψ` is generated as a `LoopVirasoro B`-module by
 `{highestWeightVec φ ⊗ₜ[ℂ] loopV B α β ψ m | m : ℤ}` when `(α, β) ≠ (0, 0)`, and by
 `{highestWeightVec φ ⊗ₜ[ℂ] loopV B α β ψ m | (m : ℤ) (_ : m ≠ 0)}` when `(α, β) = (0, 0)`. -/
@@ -651,11 +655,11 @@ private lemma end_exists_scalar
   have hvK : v ∈ K := hK_top.symm ▸ LieSubmodule.mem_top v
   exact hvK
 
-/-- **Proposition 3.1 (`arXiv:2112.13525`, )**:
+/-- **Proposition 3.1 (`arXiv:2112.13525`, lines 160–161)**:
 For $0 \le \mathrm{Re}\alpha < 1$ and $\beta \neq 1$, the `LoopVirasoro B`-module
 endomorphism algebra of $V^\phi_{\alpha, \beta, \psi}$ is isomorphic to `ℂ` via
 `c ↦ c • LieModuleHom.id`. -/
-noncomputable def end_tensorIrreducibleModule_equiv
+noncomputable def endTensorIrreducibleModuleEquiv
     (φ : Module.Dual ℂ (zeroSubalgebra B)) {α β : ℂ} (ψ : B →ₐ[ℂ] ℂ)
     (hα0 : 0 ≤ α.re) (hα1 : α.re < 1) (hβ1 : β ≠ 1) :
     (TensorIrreducibleModule B φ α β ψ →ₗ⁅ℂ,LoopVirasoro B⁆
@@ -677,31 +681,88 @@ noncomputable def end_tensorIrreducibleModule_equiv
       obtain ⟨c, hc⟩ := end_exists_scalar hα0 hα1 hβ1 T
       exact ⟨c, hc.symm⟩⟩).symm
 
-/-- The inverse of `end_tensorIrreducibleModule_equiv` sends `c : ℂ` to scalar multiplication
+/-- The inverse of `endTensorIrreducibleModuleEquiv` sends `c : ℂ` to scalar multiplication
 `c • LieModuleHom.id`. -/
 @[simp] theorem end_tensorIrreducibleModule_equiv_symm_apply
     (φ : Module.Dual ℂ (zeroSubalgebra B)) {α β : ℂ} (ψ : B →ₐ[ℂ] ℂ)
     (hα0 : 0 ≤ α.re) (hα1 : α.re < 1) (hβ1 : β ≠ 1) (c : ℂ) :
-    (end_tensorIrreducibleModule_equiv φ ψ hα0 hα1 hβ1).symm c = c • LieModuleHom.id := by
+    (endTensorIrreducibleModuleEquiv φ ψ hα0 hα1 hβ1).symm c = c • LieModuleHom.id := by
   rfl
 
 /-- Every `LoopVirasoro B`-endomorphism `T` of `TensorIrreducibleModule B φ α β ψ` equals
-`end_tensorIrreducibleModule_equiv ... T • LieModuleHom.id`. -/
+`endTensorIrreducibleModuleEquiv ... T • LieModuleHom.id`. -/
 theorem eq_end_tensorIrreducibleModule_equiv_smul_id
     (φ : Module.Dual ℂ (zeroSubalgebra B)) {α β : ℂ} (ψ : B →ₐ[ℂ] ℂ)
     (hα0 : 0 ≤ α.re) (hα1 : α.re < 1) (hβ1 : β ≠ 1)
     (T : TensorIrreducibleModule B φ α β ψ →ₗ⁅ℂ,LoopVirasoro B⁆
       TensorIrreducibleModule B φ α β ψ) :
-    T = end_tensorIrreducibleModule_equiv φ ψ hα0 hα1 hβ1 T • LieModuleHom.id := by
+    T = endTensorIrreducibleModuleEquiv φ ψ hα0 hα1 hβ1 T • LieModuleHom.id := by
   rw [← end_tensorIrreducibleModule_equiv_symm_apply φ ψ hα0 hα1 hβ1,
     LinearEquiv.symm_apply_apply]
 
-/-- `end_tensorIrreducibleModule_equiv` maps the identity endomorphism to `1 : ℂ`. -/
+/-- `endTensorIrreducibleModuleEquiv` maps the identity endomorphism to `1 : ℂ`. -/
 @[simp] theorem end_tensorIrreducibleModule_equiv_id
     (φ : Module.Dual ℂ (zeroSubalgebra B)) {α β : ℂ} (ψ : B →ₐ[ℂ] ℂ)
     (hα0 : 0 ≤ α.re) (hα1 : α.re < 1) (hβ1 : β ≠ 1) :
-    end_tensorIrreducibleModule_equiv φ ψ hα0 hα1 hβ1 LieModuleHom.id = 1 := by
-  apply (end_tensorIrreducibleModule_equiv φ ψ hα0 hα1 hβ1).symm.injective; simp
+    endTensorIrreducibleModuleEquiv φ ψ hα0 hα1 hβ1 LieModuleHom.id = 1 := by
+  apply (endTensorIrreducibleModuleEquiv φ ψ hα0 hα1 hβ1).symm.injective; simp
+
+/-- `endTensorIrreducibleModuleEquiv` preserves composition (multiplication of endomorphisms),
+showing that it is a `ℂ`-algebra isomorphism onto `ℂ`. -/
+@[simp] theorem endTensorIrreducibleModuleEquiv_comp
+    (φ : Module.Dual ℂ (zeroSubalgebra B)) {α β : ℂ} (ψ : B →ₐ[ℂ] ℂ)
+    (hα0 : 0 ≤ α.re) (hα1 : α.re < 1) (hβ1 : β ≠ 1)
+    (T₁ T₂ : TensorIrreducibleModule B φ α β ψ →ₗ⁅ℂ,LoopVirasoro B⁆
+      TensorIrreducibleModule B φ α β ψ) :
+    endTensorIrreducibleModuleEquiv φ ψ hα0 hα1 hβ1 (T₁.comp T₂) =
+      endTensorIrreducibleModuleEquiv φ ψ hα0 hα1 hβ1 T₁ *
+        endTensorIrreducibleModuleEquiv φ ψ hα0 hα1 hβ1 T₂ := by
+  have h1 := eq_end_tensorIrreducibleModule_equiv_smul_id φ ψ hα0 hα1 hβ1 T₁
+  have h2 := eq_end_tensorIrreducibleModule_equiv_smul_id φ ψ hα0 hα1 hβ1 T₂
+  have hcomp : T₁.comp T₂ =
+      (endTensorIrreducibleModuleEquiv φ ψ hα0 hα1 hβ1 T₁ *
+        endTensorIrreducibleModuleEquiv φ ψ hα0 hα1 hβ1 T₂) • LieModuleHom.id := by
+    ext v
+    have hv1 := congrArg (fun f ↦ f (T₂ v)) h1
+    have hv2 := congrArg (fun f ↦ f v) h2
+    simp only [LieModuleHom.comp_apply, smul_apply, LieModuleHom.id_apply]
+      at hv1 hv2 ⊢
+    rw [hv1, hv2, smul_smul]
+  rw [hcomp]
+  exact (endTensorIrreducibleModuleEquiv φ ψ hα0 hα1 hβ1).apply_symm_apply _
+
+/-- **Proposition 3.1 (`arXiv:2112.13525`, lines 160–161, algebra form)**:
+Explicit `ℂ`-algebra isomorphism `End_{Vir_B}(V^φ_{α, β, ψ}) ≃ₐ[ℂ] ℂ`, realizing the
+endomorphism algebra as the centralizer of the `LoopVirasoro B`-action inside
+`Module.End ℂ (TensorIrreducibleModule B φ α β ψ)`. -/
+noncomputable def endTensorIrreducibleModuleAlgEquiv
+    (φ : Module.Dual ℂ (zeroSubalgebra B)) {α β : ℂ} (ψ : B →ₐ[ℂ] ℂ)
+    (hα0 : 0 ≤ α.re) (hα1 : α.re < 1) (hβ1 : β ≠ 1) :
+    Subalgebra.centralizer ℂ
+      (Set.range (LieModule.toEnd ℂ (LoopVirasoro B)
+        (TensorIrreducibleModule B φ α β ψ))) ≃ₐ[ℂ] ℂ :=
+  (AlgEquiv.ofBijective
+    (Algebra.ofId ℂ (Subalgebra.centralizer ℂ
+      (Set.range (LieModule.toEnd ℂ (LoopVirasoro B)
+        (TensorIrreducibleModule B φ α β ψ)))))
+    ⟨fun a b hab ↦ by
+      have := nontrivial_tensorIrreducibleModule φ ψ hα0 hα1 hβ1
+      obtain ⟨v, hv⟩ := exists_ne (0 : TensorIrreducibleModule B φ α β ψ)
+      have hv' := congrArg (fun f ↦ f.1 v) hab
+      simp only [Algebra.ofId_apply] at hv'
+      exact smul_left_injective ℂ hv hv',
+    fun T ↦ by
+      let T' : TensorIrreducibleModule B φ α β ψ →ₗ⁅ℂ,LoopVirasoro B⁆
+          TensorIrreducibleModule B φ α β ψ :=
+        { T.1 with
+          map_lie' := fun {z v} ↦ by
+            have hcomm := T.2 (LieModule.toEnd ℂ (LoopVirasoro B) _ z) ⟨z, rfl⟩
+            have hv := congrArg (fun f : Module.End ℂ _ ↦ f v) hcomm
+            simpa [mul_apply_eq_comp, LieModule.toEnd_apply_apply] using hv.symm }
+      obtain ⟨c, hc⟩ := end_exists_scalar hα0 hα1 hβ1 T'
+      refine ⟨c, Subtype.ext (LinearMap.ext fun v ↦ ?_)⟩
+      have hv := DFunLike.congr_fun hc v
+      simpa [T', Module.algebraMap_end_apply] using hv.symm⟩).symm
 
 /-- **Indecomposability consequence of Proposition 3.1 (`arXiv:2112.13525`, line 188)**:
 For $0 \le \mathrm{Re}\alpha < 1$ and $\beta \neq 1$, $V^\phi_{\alpha, \beta, \psi}$ admits
@@ -748,7 +809,7 @@ theorem indecomposable_tensorIrreducibleModule
         (M₂.smul_mem r (hp_spec w).2) (by simp only [RingHom.id_apply, ← smul_add, add_sub_cancel])
       map_lie' := fun {z w} ↦ hp_unique (M₁.lie_mem (hp_spec w).1)
         (M₂.lie_mem (hp_spec w).2) (by rw [← lie_add, add_sub_cancel]) }
-  set c : ℂ := end_tensorIrreducibleModule_equiv φ ψ hα0 hα1 hβ1 p
+  set c : ℂ := endTensorIrreducibleModuleEquiv φ ψ hα0 hα1 hβ1 p
   have hp_eq : p = c • LieModuleHom.id :=
     eq_end_tensorIrreducibleModule_equiv_smul_id φ ψ hα0 hα1 hβ1 p
   have hidem : p.comp p = p := by

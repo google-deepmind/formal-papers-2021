@@ -20,7 +20,7 @@ public import PaperLib.Combinatorics.LatticePolytope.IntegralEquiv
 
 This module proves the two main theorems of Akihiro Higashitani and Yumi Yamada, *The
 distribution of roots of Ehrhart polynomials for the dual of root polytopes of type C*
-(`arXiv:2105.11677v1`), verified under standard Lean axioms in
+(`arXiv:2105.11677v3`), verified under standard Lean axioms in
 `namespace Papers.arxiv_2105_11677`:
 
 1. **Theorem 1**: For every dimension $d \ge 1$ and every dilation $k \in

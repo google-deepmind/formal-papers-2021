@@ -18,7 +18,7 @@ public import Papers.arxiv_2110_02831.ConstrainedPaths
 This module proves the reversed-complement generating-series symmetry (`_\pi A(x) = {}_{C(\pi)}
 A(x)`) for pattern-height constrained Motzkin and Dyck paths from Section 3.1 of Jean-Luc Baril
 and Sergey Kirgizov, *Lattice paths with a first return decomposition constrained by the maximal
-height of a pattern* (`arXiv:2110.02831v1`), under standard Lean axioms, together with concrete
+height of a pattern* (`arXiv:2110.02831v2`), under standard Lean axioms, together with concrete
 genuine-carrier counterexamples to two intermediate subcases of the paper's bijective proof
 argument.
 
@@ -70,7 +70,7 @@ For any step word `π : List SkewMotzkinStep` and its reversed complement
 
 ## Source correspondence
 
-- `arXiv:2110.02831v1`:
+- `arXiv:2110.02831v2`:
   - Section 3.1 (reversed-complement examples and Theorem ``, lines 484–558):
     `motzkinConstrainedFiberSeries_reverseComplementWord`,
     `dyckConstrainedFiberSeries_reverseComplementWord`,

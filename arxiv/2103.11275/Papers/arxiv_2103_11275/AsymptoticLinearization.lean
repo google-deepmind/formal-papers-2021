@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yao-Hung Hubert Tsai, Martin Q. Ma, Muqiao
    Yang, Han Zhao, Louis-Philippe Morency, Ruslan Salakhutdinov, "Self-supervised Representation
-   Learning with Relative Predictive Coding", arXiv:2103.11275 (v1),
+   Learning with Relative Predictive Coding", arXiv:2103.11275 (v3),
    https://arxiv.org/abs/2103.11275. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Papers.arxiv_2103_11275.ConsistencyBounds
 
 Non-asymptotic `O(1 / min(n, m)²)` second-moment linearization bound for the supremum Relative
 Predictive Coding estimator `Ĵ^{m,n}_{RPC} - Ĵ^{m,n}_{RPC,θStar}` via multiscale dyadic shell
-peeling (`arXiv:2103.11275v1`), together with `MemLp 2` integrability bounds for the supremum
+peeling (`arXiv:2103.11275v3`), together with `MemLp 2` integrability bounds for the supremum
 and fixed-critic empirical scores.
 
 ## Main declarations
@@ -38,7 +38,7 @@ and fixed-critic empirical scores.
 ## Source correspondence
 
 - `sections/proofs/proof_prop2_asymp.tex` (``, ``) in
-  `arXiv:2103.11275v1`.
+  `arXiv:2103.11275v3`.
 
 ## Formalization Notes
 

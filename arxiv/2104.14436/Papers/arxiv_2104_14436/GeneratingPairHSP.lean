@@ -1,7 +1,7 @@
 module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Ashwin Nayak, "Deterministic Algorithms for the Hidden Subgroup Problem", arXiv:2104.14436 (v1),
+Ashwin Nayak, "Deterministic Algorithms for the Hidden Subgroup Problem", arXiv:2104.14436 (v3),
 https://arxiv.org/abs/2104.14436 (DOI: 10.26421/QIC22.9-10-3). Original paper copyright (c)
 2021-2022 the author, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -14,10 +14,10 @@ public import PaperLib.GroupTheory.SubsetProduct.GeneratingPair
 import Mathlib.Tactic.FinCases
 
 /-!
-# Generating-Pair Algorithms for Abelian and General HSP (`arXiv:2104.14436v1`)
+# Generating-Pair Algorithms for Abelian and General HSP (`arXiv:2104.14436v3`)
 
 This module formalizes Sections 3 and 4 of Ashwin Nayak, *"Deterministic Algorithms for the
-Hidden Subgroup Problem"*, `arXiv:2104.14436v1` (`main.tex`),
+Hidden Subgroup Problem"*, `arXiv:2104.14436v3` (`main.tex`),
 constructing deterministic black-box algorithms for the Hidden Subgroup Problem (HSP) from
 subset generating pairs:
 

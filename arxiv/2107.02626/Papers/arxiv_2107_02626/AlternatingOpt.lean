@@ -50,7 +50,7 @@ real vector and matrix spaces (`Matrix m n ℂ`, `m → ℂ`, `k → ℝ`).
 
 ## Source correspondence
 
-- Section III-A (`\label{Maximization1}`–`\label{Maximization4}`):
+- Section III-A (Eqs. (9)–(11)):
   `instantaneousSINR_le_of_isFeasibleP1`, `minWeightedSINR_le_of_isFeasibleP1`.
 - Section IV (alternating optimization of $(\mathcal{P}1)$ and the DE objective over receive
   combiners, uplink powers, and IRS phases): `trace_effectiveCovariance_le_of_isUnitModulusPhase`,
@@ -454,12 +454,121 @@ theorem alternating_optimization_converges {τ : ℕ → ℝ} {B : ℝ}
   have hB : BddAbove (Set.range τ) := ⟨B, Set.forall_mem_range.mpr hbound⟩
   exact ⟨hM, hB, tendsto_atTop_ciSup hM hB⟩
 
+/-- Phase-independent squared-norm upper bound for the composite BS-UE channel
+$\mathbf{h}_j(\boldsymbol{\phi}) = \mathbf{h}_{\mathrm{d},j} +
+\mathbf{H}_1\boldsymbol{\Phi}(\boldsymbol{\phi})\widetilde{\boldsymbol{\Phi}}\mathbf{h}_{2,j}$
+under any unit-modulus IRS phase vector $\boldsymbol{\phi}$:
+$\|\mathbf{h}_j(\boldsymbol{\phi})\|_2^2 \le
+2\|\mathbf{h}_{\mathrm{d},j}\|_2^2 +
+2\alpha^2 \mathrm{Re}\,\mathrm{tr}(\mathbf{H}_1^{\mathsf{H}}\mathbf{H}_1)
+\|\mathbf{h}_{2,j}\|_2^2$. -/
+theorem sum_norm_sq_compositeChannel_le_of_isUnitModulusPhase {m n : Type*} [Fintype m] [Fintype n]
+    [DecidableEq n] (hd : m → ℂ) (H1 : Matrix m n ℂ) (α : ℝ) {ϕ : n → ℂ}
+    (hϕ : IsUnitModulusPhase ϕ) (ϕtilde : n → ℝ) (h2 : n → ℂ) :
+    ∑ a : m,
+        ‖compositeChannel hd H1 (irsReflectionMatrix α ϕ) (irsPhaseErrorMatrix ϕtilde) h2 a‖ ^ 2 ≤
+      2 * (∑ a : m, ‖hd a‖ ^ 2) +
+        2 * α ^ 2 * (H1ᴴ * H1).trace.re * (∑ b : n, ‖h2 b‖ ^ 2) := by
+  let Φ : Matrix n n ℂ := irsReflectionMatrix α ϕ
+  let Φtilde : Matrix n n ℂ := irsPhaseErrorMatrix ϕtilde
+  let w : n → ℂ := (Φ * Φtilde) *ᵥ h2
+  have hw_norm : ∑ b : n, ‖w b‖ ^ 2 = α ^ 2 * ∑ b : n, ‖h2 b‖ ^ 2 := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun b _ ↦ ?_
+    have hwb : w b = (α : ℂ) * ϕ b * Complex.exp (Complex.I * (ϕtilde b : ℂ)) * h2 b := by
+      dsimp only [w, Φ, Φtilde]
+      rw [irsReflectionMatrix_def, irsPhaseErrorMatrix_def, Matrix.diagonal_mul_diagonal,
+        Matrix.mulVec_diagonal]
+    rw [hwb, norm_mul, norm_mul, norm_mul, Complex.norm_real,
+      (isUnitModulusPhase_iff ϕ).mp hϕ b, mul_one,
+      show Complex.I * (ϕtilde b : ℂ) = (ϕtilde b : ℂ) * Complex.I from mul_comm _ _,
+      Complex.norm_exp_ofReal_mul_I, mul_one, mul_pow, Real.norm_eq_abs, sq_abs]
+  have hmul_norm : ∑ a : m, ‖(H1 *ᵥ w) a‖ ^ 2 ≤
+      (H1ᴴ * H1).trace.re * (∑ b : n, ‖w b‖ ^ 2) := by
+    rw [trace_conjTranspose_mul_self_re, Finset.sum_mul]
+    refine Finset.sum_le_sum fun a _ ↦ ?_
+    have hcs : (∑ b : n, ‖H1 a b‖ * ‖w b‖) ^ 2 ≤
+        (∑ b : n, ‖H1 a b‖ ^ 2) * (∑ b : n, ‖w b‖ ^ 2) :=
+      Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun b ↦ ‖H1 a b‖) (fun b ↦ ‖w b‖)
+    have hle : ‖(H1 *ᵥ w) a‖ ≤ ∑ b : n, ‖H1 a b‖ * ‖w b‖ := by
+      rw [Matrix.mulVec, dotProduct]
+      exact (norm_sum_le _ _).trans_eq (Finset.sum_congr rfl fun b _ ↦ norm_mul _ _)
+    exact (pow_le_pow_left₀ (norm_nonneg _) hle 2).trans hcs
+  have hcomp_sum : ∑ a : m, ‖compositeChannel hd H1 Φ Φtilde h2 a‖ ^ 2 ≤
+      2 * (∑ a : m, ‖hd a‖ ^ 2) + 2 * (∑ a : m, ‖(H1 *ᵥ w) a‖ ^ 2) := by
+    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_le_sum fun a _ ↦ ?_
+    have hca : compositeChannel hd H1 Φ Φtilde h2 a = hd a + (H1 *ᵥ w) a := by
+      rw [compositeChannel_def, Pi.add_apply, Matrix.mul_assoc, Matrix.mulVec_mulVec]
+    rw [hca]
+    have htri : ‖hd a + (H1 *ᵥ w) a‖ ≤ ‖hd a‖ + ‖(H1 *ᵥ w) a‖ := norm_add_le _ _
+    have hsq : (‖hd a‖ + ‖(H1 *ᵥ w) a‖) ^ 2 ≤
+        2 * ‖hd a‖ ^ 2 + 2 * ‖(H1 *ᵥ w) a‖ ^ 2 := by
+      nlinarith [sq_nonneg (‖hd a‖ - ‖(H1 *ᵥ w) a‖)]
+    exact (pow_le_pow_left₀ (norm_nonneg _) htri 2).trans hsq
+  calc
+    ∑ a : m, ‖compositeChannel hd H1 Φ Φtilde h2 a‖ ^ 2
+      ≤ 2 * (∑ a : m, ‖hd a‖ ^ 2) + 2 * (∑ a : m, ‖(H1 *ᵥ w) a‖ ^ 2) := hcomp_sum
+    _ ≤ 2 * (∑ a : m, ‖hd a‖ ^ 2) + 2 * ((H1ᴴ * H1).trace.re * (∑ b : n, ‖w b‖ ^ 2)) := by
+        gcongr
+    _ = 2 * (∑ a : m, ‖hd a‖ ^ 2) +
+          2 * α ^ 2 * (H1ᴴ * H1).trace.re * (∑ b : n, ‖h2 b‖ ^ 2) := by
+        rw [hw_norm]; ring
+
 /-- Alternating optimization convergence for the finite-$M$ max-min weighted SINR problem
-$(\mathcal{P}1)$ (Section IV): any sequence of feasible iterates $(\mathbf{V}^{(t)},
-\mathbf{p}^{(t)}, \boldsymbol{\phi}^{(t)})$ satisfying `IsFeasibleP1` whose minimum weighted SINR
-$\tau^{(t)}$ is non-decreasing is automatically bounded above by the explicit power-budget ceiling
-and converges to its supremum, with no external upper-bound hypothesis required. -/
-theorem alternating_optimization_P1_converges {m n k : Type*} [Fintype m] [Fintype k]
+$(\mathcal{P}1)$ (Section IV) with full $(\mathbf{V}^{(t)}, \mathbf{p}^{(t)},
+\boldsymbol{\phi}^{(t)})$ coupling through `compositeChannel`: any sequence of feasible iterates
+$(\mathbf{V}^{(t)}, \mathbf{p}^{(t)}, \boldsymbol{\phi}^{(t)})$ satisfying `IsFeasibleP1` whose
+minimum weighted SINR $\tau^{(t)}$ is non-decreasing is automatically bounded above by the
+phase-independent power-budget ceiling and converges to its supremum. -/
+theorem alternating_optimization_P1_converges {m n k : Type*} [Fintype m] [Fintype n] [Fintype k]
+    [Nonempty k] [DecidableEq m] [DecidableEq n] [DecidableEq k] {κUE κBS σSq pmax : ℝ}
+    (hκUE : 0 ≤ κUE) (hκBS : 0 ≤ κBS) (hσ : 0 < σSq)
+    {η β : k → ℝ} (hη : ∀ j, 0 < η j) (hβ : ∀ j, 0 < β j)
+    (α : ℝ) (hd : k → m → ℂ) (H1 : Matrix m n ℂ) (ϕtilde : n → ℝ) (h2 : k → n → ℂ)
+    (V : ℕ → k → m → ℂ) (p : ℕ → k → ℝ) (ϕ : ℕ → n → ℂ)
+    (hfeas : ∀ t : ℕ, IsFeasibleP1 β pmax (V t) (p t) (ϕ t))
+    (hinc : ∀ t : ℕ,
+      let h : (n → ℂ) → k → m → ℂ := fun ψ j ↦
+        compositeChannel (hd j) H1 (irsReflectionMatrix α ψ) (irsPhaseErrorMatrix ϕtilde) (h2 j)
+      minWeightedSINR η (fun j ↦ instantaneousSINR κUE κBS σSq (p t) (h (ϕ t)) j (V t j)) ≤
+        minWeightedSINR η
+          (fun j ↦ instantaneousSINR κUE κBS σSq (p (t + 1)) (h (ϕ (t + 1))) j (V (t + 1) j))) :
+    let h : (n → ℂ) → k → m → ℂ := fun ψ j ↦
+      compositeChannel (hd j) H1 (irsReflectionMatrix α ψ) (irsPhaseErrorMatrix ϕtilde) (h2 j)
+    let τ : ℕ → ℝ := fun t ↦
+      minWeightedSINR η (fun j ↦ instantaneousSINR κUE κBS σSq (p t) (h (ϕ t)) j (V t j))
+    let B : ℝ := Finset.univ.inf' Finset.univ_nonempty (fun j ↦
+      (pmax / (η j * β j * σSq)) *
+        (2 * (∑ a : m, ‖hd j a‖ ^ 2) +
+          2 * α ^ 2 * (H1ᴴ * H1).trace.re * (∑ b : n, ‖h2 j b‖ ^ 2)))
+    Monotone τ ∧ (∀ t : ℕ, τ t ≤ B) ∧ BddAbove (Set.range τ) ∧
+      Tendsto τ atTop (nhds (⨆ t : ℕ, τ t)) ∧ (⨆ t : ℕ, τ t) ≤ B := by
+  intro h τ B
+  have hpmax : 0 ≤ pmax := by
+    have h0 := ((isFeasibleP1_iff β pmax (V 0) (p 0) (ϕ 0)).mp (hfeas 0)).1
+    have hpos : 0 ≤ (1 / (Fintype.card m : ℝ)) * ∑ i : k, β i * p 0 i :=
+      mul_nonneg (one_div_nonneg.mpr (Nat.cast_nonneg _))
+        (Finset.sum_nonneg fun i _ ↦
+          mul_nonneg (hβ i).le (((isFeasibleP1_iff β pmax (V 0) (p 0) (ϕ 0)).mp
+            (hfeas 0)).2.1 i).le)
+    exact hpos.trans h0
+  have hbound : ∀ t : ℕ, τ t ≤ B := fun t ↦ by
+    refine (minWeightedSINR_le_of_isFeasibleP1 hκUE hκBS hσ hη hβ (h (ϕ t)) (hfeas t)).trans ?_
+    rw [Finset.le_inf'_iff]
+    intro j _
+    refine (Finset.inf'_le _ (Finset.mem_univ j)).trans ?_
+    refine mul_le_mul_of_nonneg_left ?_
+      (div_nonneg hpmax (mul_nonneg (mul_nonneg (hη j).le (hβ j).le) hσ.le))
+    exact sum_norm_sq_compositeChannel_le_of_isUnitModulusPhase
+      (hd j) H1 α ((isFeasibleP1_iff β pmax (V t) (p t) (ϕ t)).mp (hfeas t)).2.2.2 ϕtilde
+      (h2 j)
+  obtain ⟨hM, hB, hlim⟩ := alternating_optimization_converges hinc hbound
+  exact ⟨hM, hbound, hB, hlim, ciSup_le hbound⟩
+
+/-- Fixed-channel specialization of `alternating_optimization_P1_converges` when the composite
+channel family $\mathbf{h}$ is held fixed across iterations. -/
+theorem alternating_optimization_P1_fixedChannel_converges {m n k : Type*} [Fintype m] [Fintype k]
     [Nonempty k] [DecidableEq m] [DecidableEq k] {κUE κBS σSq pmax : ℝ}
     (hκUE : 0 ≤ κUE) (hκBS : 0 ≤ κBS) (hσ : 0 < σSq)
     {η β : k → ℝ} (hη : ∀ j, 0 < η j) (hβ : ∀ j, 0 < β j) (h : k → m → ℂ)

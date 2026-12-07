@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Milad Sefidgaran and Aslan Tchamkerten,
-   "Zero-Error Sum Modulo Two with a Common Observation", arXiv:2102.00697 (v1),
+   "Zero-Error Sum Modulo Two with a Common Observation", arXiv:2102.00697 (v2),
    https://arxiv.org/abs/2102.00697. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2102_00697.GeneralBound
 Formalizes the specialization of Theorem 2 (``) to the extreme
 source `\eqref{eq:probDist}` (`main.tex:338`) and the first tightness regime (`main.tex:340`,
 independent $(X, Y, Z)$) of Milad Sefidgaran and Aslan Tchamkerten,
-*"Zero-Error Sum Modulo Two with a Common Observation"* (`arXiv:2102.00697v1`):
+*"Zero-Error Sum Modulo Two with a Common Observation"* (`arXiv:2102.00697v2`):
 
 - **Reduction (`main.tex:338`)**: `generalL_eq_mainResultL_of_isExtremeSource` and
   `generalLStar_eq_mainResultLStar_of_isExtremeSource`.

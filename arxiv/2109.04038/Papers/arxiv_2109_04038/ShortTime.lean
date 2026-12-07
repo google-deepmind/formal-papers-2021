@@ -25,7 +25,7 @@ Short-time Maclaurin–incomplete-Beta power-series representations for the gamm
 convolution density, its cumulative and super-cumulative distribution functions, and its time
 derivative from Carl A. Wesolowski, Jane Alcorn, and Geoffrey T. Tucker, *A series acceleration
 algorithm for the gamma-Pareto (type I) convolution and related functions of interest for
-pharmacokinetics* (`arXiv:2109.04038v1`), proved in Lean with standard Lean axioms.
+pharmacokinetics* (`arXiv:2109.04038v2`), proved in Lean with standard Lean axioms.
 
 ## Main declarations
 
@@ -50,7 +50,7 @@ pharmacokinetics* (`arXiv:2109.04038v1`), proved in Lean with standard Lean axio
 
 ## Source correspondence
 
-* `arXiv:2109.04038v1` (`New_GPC_algorithm_accepted_pdflatex.tex`):
+* `arXiv:2109.04038v2` (`New_GPC_algorithm_accepted_pdflatex.tex`):
   * Short-time GPC series (``, ``):
     `hasSum_gammaParetoConv_shortSeries`, `gammaParetoConv_eq_shortSeries`.
   * Short-time CDF series (``):

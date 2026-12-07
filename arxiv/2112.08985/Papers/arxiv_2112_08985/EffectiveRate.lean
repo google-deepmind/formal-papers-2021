@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Long Kong, Steven Kisseleff, Symeon Chatzinotas, Björn Ottersten, and Melike Erol-Kantarci,
 "Effective Rate of RIS-aided Networks with Location and Phase Estimation Uncertainty",
-arXiv:2112.08985 (v1), https://arxiv.org/abs/2112.08985. Original paper copyright (c) 2021 the
+arXiv:2112.08985 (v2), https://arxiv.org/abs/2112.08985. Original paper copyright (c) 2021 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
 mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -22,7 +22,7 @@ Formalization of Section III ("Effective rate": Eq. (9), Bochner expectation bri
 destination SNR laws, Proposition 2 Eq. (10)  and Eq. (12)
 , and Remark 1 Eq. (13) ) of Kong, Kisseleff,
 Chatzinotas, Ottersten, and Erol-Kantarci, *Effective Rate of RIS-aided Networks with Location and
-Phase Estimation Uncertainty* (`arXiv:2112.08985v1`). Note that in Eq. (9) of the source paper,
+Phase Estimation Uncertainty* (`arXiv:2112.08985v2`). Note that in Eq. (9) of the source paper,
 the subscripted SNR symbol `\gamma_M` denotes the instantaneous destination SNR `\gamma_D`.
 
 ## Main declarations

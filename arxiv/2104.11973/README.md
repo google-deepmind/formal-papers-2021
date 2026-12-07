@@ -1,5 +1,7 @@
 # Formalization of arXiv:2104.11973v1 — *Distortion in the group of circle homeomorphisms*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Paper**: Juliusz Banecki and Tomasz Szarek, *Distortion in the group of circle homeomorphisms*
   ([arXiv:2104.11973](https://arxiv.org/abs/2104.11973), `arXiv:2104.11973v1`; published in
   *Ergodic Theory and Dynamical Systems*, 2022, DOI

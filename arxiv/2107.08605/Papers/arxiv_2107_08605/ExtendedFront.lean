@@ -57,7 +57,7 @@ Extended Evolutoids Front* (`arXiv:2107.08605`), proved under standard Lean axio
 Corresponds to `Z_SES_and_EEF_2021.tex` Section 4: Proposition 4.2 (``),
 wave-front formulas for `eefMap` and `eefNormal`, Lemma 4.3 (``), Lemma 4.4
 (``), and Lemma 4.5 (``). Lemma 4.4 (eqs. (4.7) and
-(4.8)) in `arXiv:2107.08605v1` has the opposite overall sign in both equations and an extraneous
+(4.8)) in `arXiv:2107.08605v2` has the opposite overall sign in both equations and an extraneous
 factor `(\rho^2 + \rho'^2)` in the denominator of (4.7), arising from taking the null vector field
 along `\partial/\partial\alpha` rather than `\partial/\partial\theta`. This module proves the
 repaired formulas; the counterexample is recorded in `README.md#formalization-notes`.

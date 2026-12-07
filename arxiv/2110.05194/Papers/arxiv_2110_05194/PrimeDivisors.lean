@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: David Bodiu, "A note on some properties of
-   the $\lambda$-Polynomial", arXiv:2110.05194 (v1), https://arxiv.org/abs/2110.05194. Original
+   the $\lambda$-Polynomial", arXiv:2110.05194 (v2), https://arxiv.org/abs/2110.05194. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.RingTheory.Int.Basic
 # Prime Divisors and Congruence Properties of the $\lambda$-Polynomial (`arXiv:2110.05194`)
 
 Formalizes Lemma 2.11 through Lemma 2.17 (including Remark 2.13) of David Bodiu,
-*A note on some properties of the $\lambda$-Polynomial* (`arXiv:2110.05194v1`).
+*A note on some properties of the $\lambda$-Polynomial* (`arXiv:2110.05194v2`).
 
 ## Main declarations
 

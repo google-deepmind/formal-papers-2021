@@ -22,7 +22,7 @@ import TauCeti.MeasureTheory.Integral.RpowLaplace
 
 This module formalizes in Lean with standard Lean axioms the parameter-inversion transformation
 formulas Eqs. (4.2) and (4.3) and their $b = a$ corollaries from Section 4 of R. B. Paris,
-*"A note on some infinite sums of Hurwitz zeta functions"*, arXiv:2104.00957v1.
+*"A note on some infinite sums of Hurwitz zeta functions"*, arXiv:2104.00957v2.
 
 ## Main declarations
 

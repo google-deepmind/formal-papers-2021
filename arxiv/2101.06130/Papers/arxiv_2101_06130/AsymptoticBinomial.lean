@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Binomial Ratio Expansions, Pair-Profile Asymptotics, and Stirling Bounds
 
-This module formalizes items (a) and (b) of Section 5.1 in `arXiv:2101.06130v1` — the $O(1/n)$
+This module formalizes items (a) and (b) of Section 5.1 in `arXiv:2101.06130v2` — the $O(1/n)$
 asymptotic expansions for binomial ratios $\binom{n - w}{s(n) - u} / \binom{n}{s(n)}$ (both for
 $u \le w$ and for arbitrary $u, w \in \mathbb{N}$ via integer powers
 $\lambda^u (1 - \lambda)^{w-u}$), unordered target-pair counts $Q(n, l, m, p)$, and subset-family
@@ -60,7 +60,7 @@ $O(1/d)$ Stirling and exponential rate bounds used across Sections 5.2–5.4.
 
 ## Source correspondence
 
-Corresponds to `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.tex`):
+Corresponds to `arXiv:2101.06130v2` (`Group-testing-revision-submission-second.tex`):
 - Section 5.1, item (a) — `choose_div_choose_isBigO_inv`, `intChoose_div_choose_isBigO_inv`,
   `choose_div_choose_zpow_isBigO_inv`, `intChoose_div_choose_zpow_isBigO_inv`,
   `choose_div_choose_tendsto`, `intChoose_div_choose_zpow_tendsto`.

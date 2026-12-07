@@ -1,5 +1,7 @@
 # First and Second Moments of the Size Distribution of Bond Percolation Clusters on Regular Graphs
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Nicolas Lanchier and Axel La Salle, *"First and second moments of the size distribution of bond percolation clusters on regular graphs"* (`arXiv:2111.01982v1`).
 
 ## Formalization Notes

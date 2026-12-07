@@ -533,7 +533,7 @@ private lemma oddNodalPoly_deriv_eval_zero_eq (m : ℕ) :
   linarith
 
 /-- Exact mean-value representation of the 1D cell-average reconstruction remainder
-(`Prop. \ref{corolarioerror}`, repaired containment `[a - (m + 1/2) h, a + (m + 1/2) h] ⊆ Ω`). -/
+(Proposition 2.4, repaired containment `[a - (m + 1/2) h, a + (m + 1/2) h] ⊆ Ω`). -/
 theorem cellAvgApprox_error_eq_iteratedDeriv (m : ℕ) {f : ℝ → ℝ} {Ω : Set ℝ} {a h : ℝ}
     (hh : 0 < h)
     (hsub : Set.Icc (a - ((m : ℝ) + 1 / 2) * h) (a + ((m : ℝ) + 1 / 2) * h) ⊆ Ω)
@@ -983,7 +983,7 @@ theorem cellAvgApprox_error_bound_of_le (m : ℕ) {f : ℝ → ℝ} {Ω : Set �
   exact mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left (hC ξ hξ) (abs_nonneg _)) (pow_nonneg hh.le _)
 
-/-- Repaired 1D cell-average error formula (`Prop. \ref{corolarioerror}`):
+/-- Repaired 1D cell-average error formula (Proposition 2.4):
 replaces `[a - m * h, a + m * h] ⊆ Ω` with `[a - (m + 1/2) * h, a + (m + 1/2) * h] ⊆ Ω`. -/
 theorem cellAvgApprox_error_bound (m : ℕ) {f : ℝ → ℝ} {c d a h : ℝ}
     (hh : 0 < h)
@@ -1007,7 +1007,7 @@ theorem cellAvgApprox_error_bound (m : ℕ) {f : ℝ → ℝ} {c d a h : ℝ}
   refine cellAvgApprox_error_bound_of_le m hh hsub hΩ hf fun y hy ↦ ?_
   exact le_csSup hbdd ⟨y, hsub hy, rfl⟩
 
-/-- Asymptotic `O(h^{2m+2})` convergence of `cellAvgApprox` (`\eqref{importante}`). -/
+/-- Asymptotic `O(h^{2m+2})` convergence of `cellAvgApprox` (Eq. (20)). -/
 theorem cellAvgApprox_isBigO (m : ℕ) {f : ℝ → ℝ} {Ω : Set ℝ} {a δ : ℝ} (hδ : 0 < δ)
     (hsub : Set.Icc (a - ((m : ℝ) + 1 / 2) * δ) (a + ((m : ℝ) + 1 / 2) * δ) ⊆ Ω)
     (hΩ : UniqueDiffOn ℝ Ω) (hf : ContDiffOn ℝ (2 * m + 2) f Ω) :
@@ -1024,7 +1024,7 @@ theorem cellAvgApprox_isBigO (m : ℕ) {f : ℝ → ℝ} {Ω : Set ℝ} {a δ : 
   simpa only [Real.norm_eq_abs, abs_of_nonneg (pow_nonneg hh.1.le (2 * m + 2)), K] using
     cellAvgApprox_error_bound_of_le m hh.1 (hsub_h.trans hsub) hΩ hf fun y hy ↦ hx_max (hsub_h hy)
 
-/-- Order `O(h^{12})` approximation for the `m = 5` example (`\label{variablessystem}`). -/
+/-- Order `O(h^{12})` approximation for the `m = 5` example (Example 2.1). -/
 theorem cellAvgApprox_five_error {f : ℝ → ℝ} {Ω : Set ℝ} {a δ : ℝ} (hδ : 0 < δ)
     (hsub : Set.Icc (a - (11 / 2 : ℝ) * δ) (a + (11 / 2 : ℝ) * δ) ⊆ Ω)
     (hΩ : UniqueDiffOn ℝ Ω) (hf : ContDiffOn ℝ 12 f Ω) :
@@ -1087,7 +1087,7 @@ private lemma contDiff_posPart_pow : ∀ k : ℕ, ContDiff ℝ k (fun x : ℝ �
     rw [hder]
     exact contDiff_const.mul ih
 
-/-- Erratum #1 counterexample (`Prop. \ref{corolarioerror}`, line 298): under the paper's literal
+/-- Discrepancy #1 counterexample (Proposition 2.4, line 298): under the paper's literal
 condition `[a - m * h, a + m * h] ⊆ Ω` (here `[-1, 1] ⊆ [-1, 1]` for `m = 1, a = 0, h = 1`),
 `f(x) = (max 0 (x - 1))^5 + (max 0 (-x - 1))^5` is globally `C^4` and vanishes identically on `Ω`,
 giving a zero RHS bound while `|f 0 - cellAvgApprox f 1 1 0| = 1 / 4608 > 0`. -/

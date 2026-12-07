@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2109.11825"
     source_category: "arxiv"
     arxiv: "2109.11825"
+    arxiv_version: "v1"
     submitted_date: "2021-09-24"
     doi: "10.1007/s00209-022-03087-4"
     venue: "Mathematische Zeitschrift 302, 1409-1428 (2022)"

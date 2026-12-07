@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Edileno de Almeida Santos, Sergio
    Rodrigues, "Positive characteristic Darboux-Jouanolou integrability of differential forms",
-   arXiv:2102.00520, https://arxiv.org/abs/2102.00520, DOI:
+   arXiv:2102.00520v1, https://arxiv.org/abs/2102.00520v1, DOI:
    https://doi.org/10.1016/j.jpaa.2022.107195. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -29,17 +29,19 @@ import TauCeti.LinearAlgebra.ExteriorPower.Decomposable
 /-!
 # Logarithmic $1$-Forms, Residues, Jouanolou Independence, and Tangent Forms
 
-Formalizes Section 3 (`main.tex:368-470`, `arXiv:2102.00520`) in `Papers.«arxiv-2102.00520»`:
-closedness of logarithmic $1$-forms (`deRhamDiff_polyDlog`,
-`deRhamDiff_eq_zero_of_isLogarithmicOneForm`, `deRhamDiff_eq_zero_of_isConstLogarithmicOneForm`),
-Nullstellensatz (`lang_nullstellensatz`), ratio criterion (`distinctIrreds_iff_div_notMem_range`),
-Jouanolou independence (`jouanolou_linearIndependent_charZero`,
-`jouanolou_linearIndependent_of_D_ne_zero`) and imperfect-field sharpness
-(`jouanolou_disproof_imperfect`), perfect/imperfect
-criterion (`irreducible_D_ne_zero_of_perfect`, `imperfect_irreducible_D_eq_zero`), residue
-refutation and repair (`lemma_residuo_disproof`, `residuo_eq_zero_of_mem_powerSeries`),
+Formalizes Section 3 (`main.tex:368-470`, `arXiv:2102.00520v1`) in
+`namespace Papers.arxiv_2102_00520`: closedness of logarithmic $1$-forms (`deRhamDiff_polyDlog`,
+`deRhamDiff_eq_zero_of_isLogarithmicOneForm`, `deRhamDiff_eq_zero_of_isConstLogarithmicOneForm`,
+Definition 3.1), Nullstellensatz (`lang_nullstellensatz`, Theorem 3.2), ratio criterion
+(`distinctIrreds_iff_div_notMem_range`, Remark 3.4), Jouanolou independence
+(`jouanolou_linearIndependent_charZero`, `jouanolou_linearIndependent_of_D_ne_zero`, Lemma 3.3,
+`main.tex:387-396`) and imperfect-field sharpness (`jouanolou_disproof_imperfect`, Remark 3.7),
+perfect/imperfect criterion (`irreducible_D_ne_zero_of_perfect`,
+`imperfect_irreducible_D_eq_zero`, Remark 3.7), residue refutation and repair
+(`lemma_residuo_disproof`, `residuo_eq_zero_of_mem_powerSeries`, Lemma 3.5, `main.tex:404-409`),
 logarithmic dependence (`not_linearIndependent_ratDiffConstants_of_lt`,
-`lemma_logaritmicas_disproof`), and tangent wedge factorization (`tangentOneForms_wedge_eq`).
+`lemma_logaritmicas_disproof`, Lemma 3.6, `main.tex:413-422`), and tangent wedge factorization
+(`tangentOneForms_wedge_eq`, Lemma 3.9, `main.tex:456-470`).
 -/
 
 public section
@@ -162,8 +164,8 @@ private lemma isUnit_mvPolynomial_iff_C (u : MvPolynomial (Fin n) K) :
     exact isUnit_iff_exists_inv.mpr
       ⟨MvPolynomial.C c⁻¹, by rw [← map_mul, mul_inv_cancel₀ hc0, map_one]⟩
 
-/-- Hilbert's Nullstellensatz (`main.tex:381-383`): if `P` vanishes on the zero locus of `I` in
-`(AlgebraicClosure K)^n`, then `P ^ m ∈ I` for some `m > 0`. -/
+/-- Hilbert's Nullstellensatz (Theorem 3.2, `main.tex:381-383`): if `P` vanishes on the zero
+locus of `I` in `(AlgebraicClosure K)^n`, then `P ^ m ∈ I` for some `m > 0`. -/
 theorem lang_nullstellensatz (I : Ideal (MvPolynomial (Fin n) K))
     (P : MvPolynomial (Fin n) K)
     (hP : ∀ x ∈ MvPolynomial.zeroLocus (AlgebraicClosure K) I, MvPolynomial.aeval x P = 0) :
@@ -178,7 +180,7 @@ theorem lang_nullstellensatz (I : Ideal (MvPolynomial (Fin n) K))
   · exact ⟨m + 1, Nat.succ_pos m, hm⟩
 
 /-- Two irreducible polynomials in `K[z]` are distinct (non-associate) iff their ratio `P / Q` is
-not a constant in `K` (`main.tex:398-400`). -/
+not a constant in `K` (Remark 3.4, `main.tex:398-400`). -/
 theorem distinctIrreds_iff_div_notMem_range {P Q : MvPolynomial (Fin n) K}
     (hP : Irreducible P) (hQ : Irreducible Q) :
     DistinctIrreds K n P Q ↔
@@ -213,10 +215,9 @@ theorem distinctIrreds_iff_div_notMem_range {P Q : MvPolynomial (Fin n) K}
     change P * (u : MvPolynomial (Fin n) K) = Q
     rw [hu, ← hPQ, mul_assoc, ← map_mul, mul_inv_cancel₀ hc0, map_one, mul_one]
 
-/-- Arbitrary-characteristic generalization of Jouanolou's lemma (Lemma 3.3, `L:Jouanolou`,
-`main.tex:385-396`): over any field `K`, the logarithmic `1`-forms `dFᵢ / Fᵢ` of pairwise
-distinct irreducible polynomials with `dFᵢ ≠ 0` are `K`-linearly independent in
-`Ω^1_{K(z)/K}`. -/
+/-- Arbitrary-characteristic generalization of Jouanolou's lemma (Lemma 3.3, `main.tex:387-396`):
+over any field `K`, the logarithmic `1`-forms `dFᵢ / Fᵢ` of pairwise distinct irreducible
+polynomials with `dFᵢ ≠ 0` are `K`-linearly independent in `Ω^1_{K(z)/K}`. -/
 theorem jouanolou_linearIndependent_of_D_ne_zero {m : ℕ}
     (F : Fin m → MvPolynomial (Fin n) K)
     (hIrr : ∀ i, Irreducible (F i))
@@ -290,8 +291,7 @@ theorem jouanolou_linearIndependent_of_D_ne_zero {m : ℕ}
   have hdeg_le := pderiv_totalDegree_le K n j (F i)
   omega
 
-/-- Jouanolou's lemma (Lemma 3.3, `L:Jouanolou`, `main.tex:385-396`) over any
-characteristic-`0` field `K`. -/
+/-- Jouanolou's lemma (Lemma 3.3, `main.tex:387-396`) over any characteristic-`0` field `K`. -/
 theorem jouanolou_linearIndependent_charZero [CharZero K] {m : ℕ}
     (F : Fin m → MvPolynomial (Fin n) K)
     (hIrr : ∀ i, Irreducible (F i))
@@ -314,7 +314,7 @@ private lemma expand_eq_map_frobenius_symm_pow {p : ℕ} [Fact p.Prime] [CharP K
   | add f g ihf ihg => rw [map_add, map_add, add_pow_char, ihf, ihg]
 
 /-- If `K` is a perfect field, then every irreducible polynomial `F ∈ K[z]` satisfies `dF ≠ 0`
-(`main.tex:424-425`). -/
+(Remark 3.7, `main.tex:424-425`). -/
 theorem irreducible_D_ne_zero_of_perfect [PerfectField K]
     {F : MvPolynomial (Fin n) K} (hF : Irreducible F) :
     KaehlerDifferential.D K (MvPolynomial (Fin n) K) F ≠ 0 := by
@@ -341,7 +341,8 @@ theorem irreducible_D_ne_zero_of_perfect [PerfectField K]
       ⟨c, fun h0 ↦ hF.ne_zero (by simp [← hc, h0]), hc.symm⟩)
 
 /-- Over an imperfect field `K` of prime characteristic `p`, there exists `λ ∈ K` that is not a
-`p`-th power, and `P = x₀^p - λ ∈ K[x₀]` is irreducible with `dP = 0` (`main.tex:425-426`). -/
+`p`-th power, and `P = x₀^p - λ ∈ K[x₀]` is irreducible with `dP = 0`
+(Remark 3.7, `main.tex:425-426`). -/
 theorem imperfect_irreducible_D_eq_zero (p : ℕ) [Fact p.Prime] [CharP K p]
     (hK : ¬ PerfectField K) :
     ∃ lam : K, (¬ ∃ a : K, a ^ p = lam) ∧
@@ -371,7 +372,7 @@ private lemma two_eq_zero_of_char2 (R : Type*) [AddMonoidWithOne R] [CharP R 2] 
 
 /-- Concrete imperfect-field sharpness example over `K = RatFunc (ZMod 2)` illustrating
 Remark 3.7 (`main.tex:424-426`) and showing why the characteristic-`0` scope at `main.tex:385`
-for Lemma 3.3 (`L:Jouanolou`, `main.tex:387-396`), or the `dFᵢ ≠ 0` hypothesis of
+for Lemma 3.3 (`main.tex:387-396`), or the `dFᵢ ≠ 0` hypothesis of
 `jouanolou_linearIndependent_of_D_ne_zero`, cannot be dropped: `P = X 0 ^ 2 - C RatFunc.X` is
 irreducible yet `dP = 0`, so `polyDlog` vanishes and the singleton family fails to be
 `K`-linearly independent. -/
@@ -407,9 +408,9 @@ section Residuo
 
 open scoped RatFunc
 
-/-- Refutation of `L:Residuo` (`main.tex:404-409`): over `K = ZMod 2`, `G = X + 1` satisfies
-`G(0) ≠ 0`, `α = X ^ (-2)` is a square in `RatFunc (ZMod 2)`, yet the Laurent coefficient at `-1`
-(the residue at `0`) of `α * G' / G` equals `1 ≠ 0`. -/
+/-- Refutation of Lemma 3.5 (`main.tex:404-409`): over `K = ZMod 2`,
+`G = X + 1` satisfies `G(0) ≠ 0`, `α = X ^ (-2)` is a square in `RatFunc (ZMod 2)`, yet the
+Laurent coefficient at `-1` (the residue at `0`) of `α * G' / G` equals `1 ≠ 0`. -/
 theorem lemma_residuo_disproof :
     let G : (ZMod 2)[X] := Polynomial.X + 1
     let α : RatFunc (ZMod 2) := (RatFunc.X : RatFunc (ZMod 2)) ^ (-2 : ℤ)
@@ -467,9 +468,9 @@ theorem lemma_residuo_disproof :
   exact ⟨by simp [G], ⟨(RatFunc.X : RatFunc (ZMod 2))⁻¹, by simp [α, zpow_neg, inv_pow]⟩,
     hres, by rw [hres]; exact one_ne_zero⟩
 
-/-- Sharp repair of `L:Residuo` (`main.tex:404-409`): for any field `K`, `G ∈ K[X]` with
-`G(0) ≠ 0`, and `α ∈ K(X)` regular at `0` (in the image of `PowerSeries K`), the Laurent
-coefficient at `-1` of `α * G' / G` is `0`. -/
+/-- Sharp repair of Lemma 3.5 (`main.tex:404-409`): for any field `K`,
+`G ∈ K[X]` with `G(0) ≠ 0`, and `α ∈ K(X)` regular at `0` (in the image of `PowerSeries K`), the
+Laurent coefficient at `-1` of `α * G' / G` is `0`. -/
 theorem residuo_eq_zero_of_mem_powerSeries {K : Type*} [Field K] {G : K[X]}
     (hG : G.eval 0 ≠ 0) {α : RatFunc K}
     (hα : ∃ α₀ : PowerSeries K, (α : LaurentSeries K) = (α₀ : LaurentSeries K)) :
@@ -504,9 +505,9 @@ section Logaritmicas
 
 variable (K : Type*) [Field K] (n p : ℕ)
 
-/-- Dimension obstruction refuting `L:Logaritmicas` (`main.tex:413-422`): since `Ω^1_{K(z)/K}`
-has `K(z^p)`-dimension `n * p ^ n`, any family of `m > n * p ^ n` rational `1`-forms is
-`K(z^p)`-linearly dependent. -/
+/-- Dimension obstruction refuting Lemma 3.6 (`main.tex:413-422`): since
+`Ω^1_{K(z)/K}` has `K(z^p)`-dimension `n * p ^ n`, any family of `m > n * p ^ n` rational
+`1`-forms is `K(z^p)`-linearly dependent. -/
 theorem not_linearIndependent_ratDiffConstants_of_lt {m : ℕ} [Fact p.Prime] [CharP K p]
     (hm : n * p ^ n < m)
     (v : Fin m → Ω[FractionRing (MvPolynomial (Fin n) K)⁄K]) :
@@ -567,9 +568,9 @@ private lemma zmod2_logaritmicas_ids :
         = 2 * (X 0 ^ 3 + X 0 ^ 2 + X 0 + 1) := by ring
       _ = 0 := by rw [htwo, zero_mul]
 
-/-- Concrete refutation of `L:Logaritmicas` (`main.tex:413-422`) over `ZMod 2`, `n = 1`, `p = 2`:
-`F = ![X 0, X 0 + 1, X 0 ^ 2 + X 0 + 1]` are pairwise distinct non-`∂`-constant irreducibles
-whose logarithmic differentials admit a nontrivial `K(z^2)`-linear relation. -/
+/-- Concrete refutation of Lemma 3.6 (`main.tex:413-422`) over `ZMod 2`,
+`n = 1`, `p = 2`: `F = ![X 0, X 0 + 1, X 0 ^ 2 + X 0 + 1]` are pairwise distinct non-`∂`-constant
+irreducibles whose logarithmic differentials admit a nontrivial `K(z^2)`-linear relation. -/
 theorem lemma_logaritmicas_disproof :
     let F : Fin 3 → MvPolynomial (Fin 1) (ZMod 2) :=
       ![X 0, X 0 + 1, X 0 ^ 2 + X 0 + 1]
@@ -666,9 +667,9 @@ section TangentOneForms
 
 variable (K : Type*) [Field K] (n : ℕ)
 
-/-- Factorization lemma (`L:Base`, `main.tex:456-470`): if `η₀, …, η_{r-1} ∈ E*(ω)` are
-`K(z)`-linearly independent tangent `1`-forms of a rational `r`-form `ω`, then
-`ω = h • (η₀ ∧ … ∧ η_{r-1})` for some `h ∈ K(z)`. -/
+/-- Factorization lemma (Lemma 3.9, `main.tex:456-470`): if
+`η₀, …, η_{r-1} ∈ E*(ω)` are `K(z)`-linearly independent tangent `1`-forms of a rational `r`-form
+`ω`, then `ω = h • (η₀ ∧ … ∧ η_{r-1})` for some `h ∈ K(z)`. -/
 theorem tangentOneForms_wedge_eq {r : ℕ}
     (ω : ↥(⋀[FractionRing (MvPolynomial (Fin n) K)]^r
       Ω[FractionRing (MvPolynomial (Fin n) K)⁄K]))

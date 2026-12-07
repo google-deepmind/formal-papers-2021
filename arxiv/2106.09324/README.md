@@ -1,10 +1,12 @@
-# Solving the Bose-Hubbard model in new ways (`arXiv:2106.09324v1`)
+# Solving the Bose-Hubbard model in new ways (`arXiv:2106.09324v3`)
 
-Lean 4 formalization of A. P. Sowa and J. Fransson, *Solving the Bose-Hubbard model in new ways*, [`arXiv:2106.09324v1`](https://arxiv.org/abs/2106.09324), *Quantum* **6**, 728 (2022).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of A. P. Sowa and J. Fransson, *Solving the Bose-Hubbard model in new ways*, [`arXiv:2106.09324v3`](https://arxiv.org/abs/2106.09324), *Quantum* **6**, 728 (2022).
 
 ## Formalization Notes
 
-Source file: `Bose-Hubbard_NT_Quanta_onecolumn.tex` (*Solving the Bose-Hubbard model in new ways*, A. P. Sowa and J. Fransson, `arXiv:2106.09324v1`, *Quantum* **6**, 728 (2022)).
+Source file: `Bose-Hubbard_NT_Quanta_onecolumn.tex` (*Solving the Bose-Hubbard model in new ways*, A. P. Sowa and J. Fransson, `arXiv:2106.09324v3`, *Quantum* **6**, 728 (2022)).
 
 The following mathematical discrepancies, refutations, and domain/quantization clarifications arise in the compiled LaTeX source under the paper's standing assumptions. Each entry records the formalized counterexamples or clarification theorems under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
@@ -135,14 +137,14 @@ The following mathematical discrepancies, refutations, and domain/quantization c
 - **Title**: *Solving the Bose-Hubbard model in new ways*
 - **Author(s)**: A. P. Sowa, J. Fransson
 - **Copyright**: Copyright © 2021 A. P. Sowa, J. Fransson (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.09324 (`arXiv:2106.09324v1`); DOI: https://doi.org/10.22331/q-2022-06-02-728; Quantum 6, 728 (2022)
+- **Source**: https://arxiv.org/abs/2106.09324 (`arXiv:2106.09324v3`); DOI: https://doi.org/10.22331/q-2022-06-02-728; Quantum 6, 728 (2022)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Compiled source**: `Bose-Hubbard_NT_Quanta_onecolumn.tex` (`arXiv:2106.09324v1`).
+- **Compiled source**: `Bose-Hubbard_NT_Quanta_onecolumn.tex` (`arXiv:2106.09324v3`).
 - **Mathematical scope**: All mathematical definitions, operator constructions, algebraic identities, spectral analyses, harmonic-analytic equivalences, unitary flow invariances, spin-chain reductions, finite-truncation trace/partition-function results, and discrete Laplacian convergence theorems in Sections 1–5 are formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Figures 1–3 of the source paper are numerical plot visualizations of the finite-truncation single-particle spectrum, $\log Z$ / $\Delta \log Z$, and unitary flow matrix magnitudes; the underlying mathematical objects, spectral density, smoothness, Laplacian consistency, and magnitude/trace invariances are formalized, whereas numerical plotting itself is non-theorem visualization.
 - **Formalization notes**: Nine source discrepancies, refutations, and domain/quantization clarifications uncovered during formalization—all accompanied by compiling Lean theorems and exact repairs—are documented in `## Formalization Notes`.
 

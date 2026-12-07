@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yao-Hung Hubert Tsai, Martin Q. Ma, Muqiao
    Yang, Han Zhao, Louis-Philippe Morency, Ruslan Salakhutdinov, "Self-supervised Representation
-   Learning with Relative Predictive Coding", arXiv:2103.11275 (v1),
+   Learning with Relative Predictive Coding", arXiv:2103.11275 (v3),
    https://arxiv.org/abs/2103.11275. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ import TauCeti.MeasureTheory.OptimalTransport.Duality.Basic
 Variational Kullback-Leibler upper bounds on Contrastive and Wasserstein Predictive Coding,
 Kantorovich-Rubinstein Wasserstein-1 upper bounds on Wasserstein Predictive Coding, and
 normalization-free quadratic lower bounds for vision and speech RPC minibatch training losses in
-*Self-supervised Representation Learning with Relative Predictive Coding* (`arXiv:2103.11275v1`).
+*Self-supervised Representation Learning with Relative Predictive Coding* (`arXiv:2103.11275v3`).
 
 ## Main declarations
 
@@ -53,7 +53,7 @@ normalization-free quadratic lower bounds for vision and speech RPC minibatch tr
 - `sections/2_method.tex` (``, ``, ``),
   `sections/experiment/vision.tex` (``), and
   `sections/experiment/speech.tex` (``, ``) in
-  `arXiv:2103.11275v1`.
+  `arXiv:2103.11275v3`.
 
 ## Formalization Notes
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marco Federici, Ryota Tomioka, Patrick
-   Forré, "An Information-theoretic Approach to Distribution Shifts", arXiv:2106.03783 (v1),
+   Forré, "An Information-theoretic Approach to Distribution Shifts", arXiv:2106.03783 (v2),
    https://arxiv.org/abs/2106.03783. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,11 +22,11 @@ import Mathlib.Probability.Distributions.Bernoulli
 import TauCeti.InformationTheory.KullbackLeibler.Finite
 
 /-!
-# Divergence Ratio and Pinsker-Type Latent Error Bounds (`arXiv:2106.03783v1`)
+# Divergence Ratio and Pinsker-Type Latent Error Bounds (`arXiv:2106.03783v2`)
 
 This module formalizes Appendix B.4 (`Sason2016`, `Gilardoni2010`, `Binette2019`) of Federici,
 Tomioka, and Forré, *"An Information-theoretic Approach to Distribution Shifts"*
-(`arXiv:2106.03783v1`), including disproofs of the literal statement discrepancies and their
+(`arXiv:2106.03783v2`), including disproofs of the literal statement discrepancies and their
 sharp repaired theorems under standard Lean axioms.
 
 ## Main declarations

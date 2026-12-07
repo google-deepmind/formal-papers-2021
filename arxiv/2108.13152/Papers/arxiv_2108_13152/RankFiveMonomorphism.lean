@@ -21,7 +21,7 @@ import Mathlib.Tactic.Group
 
 This module formalizes Lemma 3.9 (``, `main.tex:210-221`) of Reemon Spector,
 *"On the Smallest Non-trivial Action of $\mathrm{SAut}(F_n)$ for Small $n$"*
-(`arXiv:2108.13152v1`), together with the $A_5$-conjugation irreducibility of the even-sign
+(`arXiv:2108.13152v2`), together with the $A_5$-conjugation irreducibility of the even-sign
 subgroup $E_5 = (\mathbb{Z}/2\mathbb{Z})^4 \le D_5'$, all proved under standard Lean axioms.
 
 ## Main declarations

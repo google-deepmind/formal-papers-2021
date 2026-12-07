@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 # System Model, Linear Programs, and Cut-Set Duality for 1-2-1 Relay Networks
 
 Formalizes Section II (System Model and Background) of Dogan, Ezzeldin, and Fragouli,
-*On optimal relay placement in directional networks* (`arXiv:2102.01174v1`).
+*On optimal relay placement in directional networks* (`arXiv:2102.01174v2`).
 
 ## Main definitions
 - `point2D`, `srcPt`, `dstPt`, `twoRelayPos`, `projPos`, `symmPos`, `projectX`:

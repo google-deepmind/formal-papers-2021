@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daryus Chandra, Marcello Caleffi, Angela
    Sara Cacciapuoti, "The Entanglement-Assisted Communication Capacity over Quantum
-   Trajectories", arXiv:2110.08078 (v1), https://arxiv.org/abs/2110.08078. Original paper
+   Trajectories", arXiv:2110.08078 (v2), https://arxiv.org/abs/2110.08078. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import TauCeti.Analysis.SpecialFunctions.Log.MulLog
 
 This module formalizes classical trajectories of two quantum channels (Section IV.A), Appendix A,
 Proposition 1, and the bottleneck upper bound $C_{\mathrm{E, C}}(p, q) \le C_{\mathrm{E, B}}(p,
-q)$ of `arXiv:2110.08078v1` under standard Lean axioms:
+q)$ of `arXiv:2110.08078v2` under standard Lean axioms:
 
 1. **Classical trajectory of Kraus channels**: serial Kraus operators $W_{i, j} = E_j D_i$
    (`serialKrausOp`), resultant channel $\mathcal{S}(\mathcal{D}, \mathcal{E})$ (`serialChannel`),

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Felix G. Jones, Gideon Simpson, "Iterate
-   Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problem", arXiv:2110.03045,
+   Averaging, the Kalman Filter, and 3DVAR for Linear Inverse Problems", arXiv:2110.03045,
    https://arxiv.org/abs/2110.03045. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -14,20 +14,20 @@ public import PaperLib.Analysis.Spectral.DiagonalFredholm
 public import PaperLib.Analysis.Spectral.HilbertScale
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
-public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Function.L2Space
-public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import Mathlib.Probability.Distributions.Gaussian.Real
-public import Mathlib.Probability.Independence.InfinitePi
 public import Papers.arxiv_2110_03045.SpectralCalculus
-public import TauCeti.Analysis.InnerProductSpace.Spectrum
 
+import Mathlib.MeasureTheory.Constructions.Pi
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Probability.Distributions.Gaussian.Real
+import Mathlib.Probability.Independence.InfinitePi
 import Mathlib.Probability.Independence.Integration
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import TauCeti.Analysis.InnerProductSpace.Parseval
+import TauCeti.Analysis.InnerProductSpace.Spectrum
 
 /-!
 # Spectral Functional Calculus, Trace-Class Bounds, and Cylindrical White Noise
@@ -59,11 +59,11 @@ trace-class quadratic bounds, and cylindrical Gaussian white noise in separable 
 
 ## Source correspondence
 
-Corresponds to Section 2 (`\label{s:prelim}`, lines 478--607) and Section 4 (`\label{s:infinite}`,
-lines 808--825) of `main.tex` (`arXiv:2110.03045`).
+Corresponds to Section 2 (lines 478--607) and Section 4
+(lines 745--825) of `main.tex` (`arXiv:2110.03045`).
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory ProbabilityTheory Topology
 open scoped BigOperators ENNReal NNReal RealInnerProductSpace
@@ -198,18 +198,18 @@ theorem bddAbove_abs_rpow (μ : ι → ℝ) (hμ : ∀ i, 0 ≤ μ i)
 
 /-- Operator spectral filter $r_{n,\alpha}(T) = \alpha^n (\alpha I + T)^{-n}$ defined via
 spectral diagonalization. -/
-noncomputable def rFilterOp (b : HilbertBasis ι ℝ H) (μ : ι → ℝ) (hμ : ∀ i, 0 ≤ μ i)
+@[expose] noncomputable def rFilterOp (b : HilbertBasis ι ℝ H) (μ : ι → ℝ) (hμ : ∀ i, 0 ≤ μ i)
     (n : ℕ) (α : ℝ) (hα : 0 < α) : H →L[ℝ] H :=
   b.diagonalCLM (fun i ↦ rFilter n α (μ i)) (bddAbove_abs_rFilter μ hμ n hα)
 
 /-- Operator cumulative filter $q_{n,\alpha}(T) = T^{-1}(I - r_{n,\alpha}(T))$ defined via
 spectral diagonalization. -/
-noncomputable def qFilterOp (b : HilbertBasis ι ℝ H) (μ : ι → ℝ) (hμ : ∀ i, 0 ≤ μ i)
+@[expose] noncomputable def qFilterOp (b : HilbertBasis ι ℝ H) (μ : ι → ℝ) (hμ : ∀ i, 0 ≤ μ i)
     (n : ℕ) (α : ℝ) (hα : 0 < α) : H →L[ℝ] H :=
   b.diagonalCLM (fun i ↦ qFilter n α (μ i)) (bddAbove_abs_qFilter μ hμ n hα)
 
 /-- Nonnegative fractional power $T^p$ of a bounded positive diagonal operator. -/
-noncomputable def rpowOp (b : HilbertBasis ι ℝ H) (μ : ι → ℝ) (hμ : ∀ i, 0 ≤ μ i)
+@[expose] noncomputable def rpowOp (b : HilbertBasis ι ℝ H) (μ : ι → ℝ) (hμ : ∀ i, 0 ≤ μ i)
     (hbdd : BddAbove (Set.range fun i ↦ |μ i|)) (p : ℝ) (hp : 0 ≤ p) : H →L[ℝ] H :=
   b.diagonalCLM (fun i ↦ (μ i) ^ p) (bddAbove_abs_rpow μ hμ hbdd (p := p) hp)
 
@@ -250,7 +250,7 @@ theorem rFilterOp_succ (b : HilbertBasis ι ℝ H) (μ : ι → ℝ) (hμ : ∀ 
   simp [rFilterOp, rFilter_succ, mul_assoc]
 
 /-- Fundamental resolvent identity:
-$r_{1,\alpha}(T) (\alpha I + T) = \alpha I$ (`\eqref{e:rdef}`). -/
+$r_{1,\alpha}(T) (\alpha I + T) = \alpha I$ (Equation (2.1)). -/
 theorem rFilterOp_one_comp_add_eq_smul (b : HilbertBasis ι ℝ H) (μ : ι → ℝ) (hμ : ∀ i, 0 ≤ μ i)
     (hbdd : BddAbove (Set.range fun i ↦ |μ i|)) (α : ℝ) (hα : 0 < α) :
     (rFilterOp b μ hμ 1 α hα).comp (α • ContinuousLinearMap.id ℝ H + b.diagonalCLM μ hbdd) =
@@ -266,7 +266,7 @@ theorem rFilterOp_one_comp_add_eq_smul (b : HilbertBasis ι ℝ H) (μ : ι → 
   rw [rFilter_def, pow_one]
   field_simp [hpos]
 
-/-- Telescoping sum identity `\eqref{e:rqrelation}` at the operator level:
+/-- Telescoping sum identity (Equation (2.3)) at the operator level:
 $\sum_{k=1}^m r_{k,\alpha}(T) = \alpha q_{m,\alpha}(T)$. -/
 theorem sum_rFilterOp_eq_smul_qFilterOp (b : HilbertBasis ι ℝ H) (μ : ι → ℝ) (hμ : ∀ i, 0 ≤ μ i)
     (m : ℕ) (α : ℝ) (hα : 0 < α) :
@@ -409,7 +409,7 @@ variance $\gamma^2$ under probability measure $P$:
 Unlike a $Y$-valued process, cylindrical white noise exists on separable Hilbert spaces of any
 dimension (finite or infinite) and acts on Hilbert--Schmidt operators $L : Y \toL[\mathbb{R}] H$
 as an $L^2(P; H)$-convergent series (`whiteNoiseApply`). -/
-def IsCylindricalWhiteNoise {ιY Ω : Type*} [MeasurableSpace Ω]
+@[expose] def IsCylindricalWhiteNoise {ιY Ω : Type*} [MeasurableSpace Ω]
     (ξ : ℕ → ιY → Ω → ℝ) (γ : ℝ) (P : Measure Ω) : Prop :=
   (∀ (j : ℕ) (k : ιY), MemLp (ξ j k) 2 P) ∧
     (∀ (j : ℕ) (k : ιY), ∫ ω, ξ j k ω ∂P = 0) ∧
@@ -973,6 +973,161 @@ theorem whiteNoiseApply_eq_apply_of_fintype {P : Measure Ω} [Fintype ιY] [IsPr
   rw [whiteNoiseApply, hω', whiteNoiseFinLp, hω, whiteNoiseFinSum, map_sum]
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   rw [map_smul]
+
+omit [CompleteSpace H] in
+/-- Finite-dimensional noise specialization: when `ξ` is supported on the range of a finite
+basis embedding `emb : κ ↪ ιY` and satisfies `IsCylindricalWhiteNoise` on `κ`,
+`whiteNoiseApply P bY L ξ j` agrees almost surely with applying `L` directly to the
+finite-dimensional $Y$-valued sum $\sum_{c : \kappa} \xi_{j,\mathrm{emb}(c)} b_{Y,\mathrm{emb}(c)}$.
+-/
+theorem whiteNoiseApply_eq_apply_of_fintype_emb {κ : Type*} [Fintype κ]
+    {P : Measure Ω} {ξ : ℕ → ιY → Ω → ℝ} {γ : ℝ} (bY : HilbertBasis ιY ℝ Y) (emb : κ ↪ ιY)
+    (hξ_fin : IsCylindricalWhiteNoise (fun j c ω ↦ ξ j (emb c) ω) γ P)
+    (hξ_zero : ∀ j m, m ∉ Set.range emb → ξ j m =ᵐ[P] 0)
+    (L : Y →L[ℝ] H) (j : ℕ) :
+    whiteNoiseApply P bY L ξ j =ᵐ[P] fun ω ↦ L (∑ c : κ, ξ j (emb c) ω • bY (emb c)) := by
+  classical
+  have hmem_coord : ∀ m : ιY, MemLp (ξ j m) 2 P := fun m ↦ by
+    by_cases hm : m ∈ Set.range emb
+    · rcases hm with ⟨c, rfl⟩
+      exact hξ_fin.1 j c
+    · exact (MemLp.zero : MemLp (fun _ : Ω ↦ (0 : ℝ)) 2 P).ae_eq (hξ_zero j m hm).symm
+  have hmem : ∀ s : Finset ιY, MemLp (whiteNoiseFinSum bY L ξ j s) 2 P := fun s ↦ by
+    unfold whiteNoiseFinSum
+    refine Finset.induction_on s ?_ ?_
+    · simp
+    · intro a s' ha ih
+      have heq : (fun ω ↦ ∑ k ∈ insert a s', ξ j k ω • L (bY k)) =
+          fun ω ↦ ξ j a ω • L (bY a) + ∑ k ∈ s', ξ j k ω • L (bY k) :=
+        funext fun ω ↦ Finset.sum_insert ha
+      rw [heq]
+      have ha_mem : MemLp (fun ω ↦ ξ j a ω • L (bY a)) 2 P :=
+        (hmem_coord a).of_le_mul ((hmem_coord a).aestronglyMeasurable.smul_const (L (bY a)))
+          (ae_of_all _ fun ω ↦ by rw [norm_smul, mul_comm])
+      exact ha_mem.add ih
+  let s₀ : Finset ιY := Finset.univ.image emb
+  have hconst : ∀ s : Finset ιY, s₀ ⊆ s →
+      (if h : MemLp (whiteNoiseFinSum bY L ξ j s) 2 P then
+        h.toLp (whiteNoiseFinSum bY L ξ j s)
+      else 0) = (hmem s₀).toLp (whiteNoiseFinSum bY L ξ j s₀) := by
+    intro s hs_sub
+    simp only [hmem s, ↓reduceDIte]
+    have hae_s : whiteNoiseFinSum bY L ξ j s =ᵐ[P] whiteNoiseFinSum bY L ξ j s₀ := by
+      have hall : ∀ᵐ ω ∂P, ∀ m ∈ s \ s₀, ξ j m ω = 0 :=
+        (eventually_all_finset (s \ s₀)).mpr fun m hm ↦
+          hξ_zero j m fun ⟨c, hc⟩ ↦
+            (Finset.mem_sdiff.mp hm).2 (Finset.mem_image.mpr ⟨c, Finset.mem_univ c, hc⟩)
+      filter_upwards [hall] with ω hω
+      rw [whiteNoiseFinSum, whiteNoiseFinSum, ← Finset.sum_sdiff hs_sub]
+      have hzero_sum : ∑ m ∈ s \ s₀, ξ j m ω • L (bY m) = 0 :=
+        Finset.sum_eq_zero fun m hm ↦ by rw [hω m hm, zero_smul]
+      rw [hzero_sum, zero_add]
+    exact Lp.ext (((hmem s).coeFn_toLp.trans hae_s).trans (hmem s₀).coeFn_toLp.symm)
+  have ht_const : Tendsto (fun s : Finset ιY ↦
+      if h : MemLp (whiteNoiseFinSum bY L ξ j s) 2 P then
+        h.toLp (whiteNoiseFinSum bY L ξ j s)
+      else 0) Filter.atTop (nhds ((hmem s₀).toLp (whiteNoiseFinSum bY L ξ j s₀))) :=
+    tendsto_atTop_of_eventually_const (i₀ := s₀) hconst
+  have hlp_eq : whiteNoiseLp P bY L ξ j = (hmem s₀).toLp (whiteNoiseFinSum bY L ξ j s₀) := by
+    rw [whiteNoiseLp]
+    exact ht_const.limUnder_eq
+  filter_upwards [(hmem s₀).coeFn_toLp] with ω hω
+  have hω' : ((whiteNoiseLp P bY L ξ j : Lp H 2 P) : Ω → H) ω =
+      (((hmem s₀).toLp (whiteNoiseFinSum bY L ξ j s₀) : Lp H 2 P) : Ω → H) ω :=
+    congrArg (fun f : Lp H 2 P ↦ (f : Ω → H) ω) hlp_eq
+  rw [whiteNoiseApply, hω', hω, whiteNoiseFinSum,
+    Finset.sum_image (f := fun c ↦ ξ j c ω • L (bY c)) fun _ _ _ _ h ↦ emb.injective h, map_sum]
+  refine Finset.sum_congr rfl fun c _ ↦ ?_
+  rw [map_smul]
+
+/-- $L^2(P; H)$-convergence of finite basis truncations for any finite linear combination of
+Hilbert--Schmidt operators acting on cylindrical white noise (without assuming `ιY` is finite). -/
+theorem tendsto_integral_norm_sq_smul_sum_whiteNoiseFinSum {P : Measure Ω} [IsProbabilityMeasure P]
+    {ξ : ℕ → ιY → Ω → ℝ} {γ : ℝ} (hξ : IsCylindricalWhiteNoise ξ γ P)
+    (bY : HilbertBasis ιY ℝ Y) (c : ℝ) (I : Finset ℕ)
+    (L : ℕ → (Y →L[ℝ] H)) (idx : ℕ → ℕ)
+    (hL : ∀ j ∈ I, Summable fun k : ιY ↦ ‖L j (bY k)‖ ^ 2) :
+    Tendsto (fun s : Finset ιY ↦
+      ∫ ω, ‖c • (∑ j ∈ I, (L j) (∑ m ∈ s, ξ (idx j) m ω • bY m)) -
+        c • (∑ j ∈ I, whiteNoiseApply P bY (L j) ξ (idx j) ω)‖ ^ 2 ∂P)
+      Filter.atTop (nhds 0) := by
+  let F : Lp H 2 P := c • ∑ j ∈ I, whiteNoiseLp P bY (L j) ξ (idx j)
+  let Fs : Finset ιY → Lp H 2 P := fun s ↦
+    c • ∑ j ∈ I, whiteNoiseFinLp hξ bY (L j) (idx j) s
+  have hsum_tendsto : Tendsto (fun s : Finset ιY ↦
+      ∑ j ∈ I, whiteNoiseFinLp hξ bY (L j) (idx j) s)
+      Filter.atTop (nhds (∑ j ∈ I, whiteNoiseLp P bY (L j) ξ (idx j))) := by
+    classical
+    suffices h_ind : ∀ J : Finset ℕ,
+        (∀ j ∈ J, Summable fun k : ιY ↦ ‖L j (bY k)‖ ^ 2) →
+        Tendsto (fun s : Finset ιY ↦ ∑ j ∈ J, whiteNoiseFinLp hξ bY (L j) (idx j) s)
+          Filter.atTop (nhds (∑ j ∈ J, whiteNoiseLp P bY (L j) ξ (idx j))) from
+      h_ind I hL
+    intro J
+    refine Finset.induction_on J ?_ ?_
+    · intro _; simp
+    · intro j J' hj ih hJ'
+      have h1 : Tendsto (fun s : Finset ιY ↦
+          whiteNoiseFinLp hξ bY (L j) (idx j) s +
+            ∑ k ∈ J', whiteNoiseFinLp hξ bY (L k) (idx k) s)
+          Filter.atTop
+          (nhds (whiteNoiseLp P bY (L j) ξ (idx j) +
+            ∑ k ∈ J', whiteNoiseLp P bY (L k) ξ (idx k))) :=
+        (tendsto_whiteNoiseFinLp hξ bY (hJ' j (Finset.mem_insert_self j J')) (idx j)).add
+          (ih fun k hk ↦ hJ' k (Finset.mem_insert_of_mem hk))
+      simpa only [Finset.sum_insert hj] using h1
+  have hFs_tendsto : Tendsto Fs Filter.atTop (nhds F) :=
+    ((continuous_const_smul c).tendsto _).comp hsum_tendsto
+  have hnorm_tendsto : Tendsto (fun s : Finset ιY ↦ ‖Fs s - F‖ ^ 2) Filter.atTop (nhds 0) := by
+    have h1 := ((hFs_tendsto.sub (tendsto_const_nhds (x := F))).norm).pow 2
+    simpa only [sub_self, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+      zero_pow] using h1
+  have hsum_fin_ae : ∀ (s : Finset ιY) (J : Finset ℕ),
+      ((∑ j ∈ J, whiteNoiseFinLp hξ bY (L j) (idx j) s : Lp H 2 P) : Ω → H) =ᵐ[P]
+        fun ω ↦ ∑ j ∈ J, (L j) (∑ m ∈ s, ξ (idx j) m ω • bY m) := by
+    intro s J
+    classical
+    refine Finset.induction_on J ?_ ?_
+    · filter_upwards [Lp.coeFn_zero H 2 P] with ω hω
+      simp only [Finset.sum_empty, hω, Pi.zero_apply]
+    · intro a J' ha ih
+      filter_upwards [Lp.coeFn_add (whiteNoiseFinLp hξ bY (L a) (idx a) s)
+        (∑ j ∈ J', whiteNoiseFinLp hξ bY (L j) (idx j) s),
+        (memLp_whiteNoiseFinSum hξ bY (L a) (idx a) s).coeFn_toLp, ih] with ω hadd ha_coe hJ'
+      simp only [Finset.sum_insert ha, Pi.add_apply, hadd, hJ']
+      rw [whiteNoiseFinLp, ha_coe, whiteNoiseFinSum, map_sum]
+      simp only [map_smul]
+  have hsum_lim_ae : ∀ (J : Finset ℕ),
+      ((∑ j ∈ J, whiteNoiseLp P bY (L j) ξ (idx j) : Lp H 2 P) : Ω → H) =ᵐ[P]
+        fun ω ↦ ∑ j ∈ J, whiteNoiseApply P bY (L j) ξ (idx j) ω := by
+    intro J
+    classical
+    refine Finset.induction_on J ?_ ?_
+    · filter_upwards [Lp.coeFn_zero H 2 P] with ω hω
+      simp only [Finset.sum_empty, hω, Pi.zero_apply]
+    · intro a J' ha ih
+      filter_upwards [Lp.coeFn_add (whiteNoiseLp P bY (L a) ξ (idx a))
+        (∑ j ∈ J', whiteNoiseLp P bY (L j) ξ (idx j)), ih] with ω hadd hJ'
+      simp only [Finset.sum_insert ha, Pi.add_apply, hadd, hJ', whiteNoiseApply]
+  have heq : ∀ s : Finset ιY,
+      ‖Fs s - F‖ ^ 2 =
+        ∫ ω, ‖c • (∑ j ∈ I, (L j) (∑ m ∈ s, ξ (idx j) m ω • bY m)) -
+          c • (∑ j ∈ I, whiteNoiseApply P bY (L j) ξ (idx j) ω)‖ ^ 2 ∂P := by
+    intro s
+    have hnorm_lp : ‖Fs s - F‖ ^ 2 =
+        ∫ ω, ‖((Fs s - F : Lp H 2 P) : Ω → H) ω‖ ^ 2 ∂P := by
+      rw [← real_inner_self_eq_norm_sq, L2.inner_def]
+      simp only [real_inner_self_eq_norm_sq]
+    rw [hnorm_lp]
+    refine integral_congr_ae ?_
+    filter_upwards [Lp.coeFn_sub (Fs s) F,
+      Lp.coeFn_smul c (∑ j ∈ I, whiteNoiseFinLp hξ bY (L j) (idx j) s),
+      Lp.coeFn_smul c (∑ j ∈ I, whiteNoiseLp P bY (L j) ξ (idx j)),
+      hsum_fin_ae s I, hsum_lim_ae I] with ω hsub hsm1 hsm2 hs1 hs2
+    simp only [Fs, F, Pi.sub_apply, Pi.smul_apply] at hsub hsm1 hsm2
+    rw [hsub, hsm1, hsm2, hs1, hs2]
+  simp_rw [heq] at hnorm_tendsto
+  exact hnorm_tendsto
 
 end WhiteNoiseApply
 

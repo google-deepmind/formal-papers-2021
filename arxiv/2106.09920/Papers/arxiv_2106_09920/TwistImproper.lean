@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tyler Sypherd, Richard Nock, Lalitha
-   Sankar, "Being Properly Improper", arXiv:2106.09920 (v1), https://arxiv.org/abs/2106.09920.
+   Sankar, "Being Properly Improper", arXiv:2106.09920 (v2), https://arxiv.org/abs/2106.09920.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ import Mathlib.Topology.Algebra.Order.Field
 # Twist-Improperness of Focal Loss and Super Loss
 
 This module formalizes the twist-improperness results of Sypherd, Nock, and Sankar,
-*Being Properly Improper* (`arXiv:2106.09920v1`), under standard Lean axioms:
+*Being Properly Improper* (`arXiv:2106.09920v2`), under standard Lean axioms:
 
 1. **Focal loss**: definition of the focal loss family `focalLoss γ` (`γ ≥ 0`), symmetry,
    agreement at `γ = 0` with logarithmic loss `alphaLoss 1`, well-behavedness (`IsWellBehaved`),

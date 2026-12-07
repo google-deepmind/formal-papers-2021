@@ -16,7 +16,7 @@ public import Papers.arxiv_2108_06864.ClassicalInvariants
 /-!
 # Arc Space Invariant Theory for $\mathrm{GL}_h(K)$ (Lemma 4.6, Theorems 4.7 & 1.9, Corollary 1.10)
 
-Main invariant-theoretic results of `arXiv:2108.06864v1` for $G = \mathrm{GL}_h(K)$ acting on the
+Main invariant-theoretic results of `arXiv:2108.06864v4` for $G = \mathrm{GL}_h(K)$ acting on the
 arc space $J_\infty(V)$ of $V = W^{\oplus p} \oplus (W^*)^{\oplus q}$, proved under standard Lean
 axioms:
 
@@ -64,7 +64,7 @@ axioms:
 ## Source correspondence
 
 - Andrew R. Linshaw and Bailin Song, *Standard monomials and invariant theory for arc spaces I:
-  general linear group*, `arXiv:2108.06864v1` (`main.tex`):
+  general linear group*, `arXiv:2108.06864v4` (`main.tex`):
   - Section 4, Subsection 4.5 (`lemma:equalGLinvariant`, `thm:JGLinvariant`),
   - Section 1, Subsection 1.8 (`equ:invariantmap`, `equ:invariantringmap`, `thm:main`,
     `cor:quotient`), and Section 4 proof of `thm:main` and `cor:quotient`.

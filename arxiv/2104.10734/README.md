@@ -1,7 +1,9 @@
-# Digraphs with Exactly One Eulerian Tour (`arXiv:2104.10734v1`)
+# Digraphs with Exactly One Eulerian Tour (`arXiv:2104.10734v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Formalization in Lean 4 of Luz Grisales, Antoine Labelle, Rodrigo Posada, and Stoyan Dimitrov,
-*Digraphs with exactly one Eulerian tour* (`arXiv:2104.10734v1`, submitted 2021-04-21), proving
+*Digraphs with exactly one Eulerian tour* (`arXiv:2104.10734v3`, submitted 2021-04-21), proving
 both combinatorial bijections for $|A_n| = \frac{1}{2}(n - 1)! C_n$ (`2 ≤ n`) unconditionally under
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
@@ -10,7 +12,7 @@ standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 - **Title**: *Digraphs with exactly one Eulerian tour*
 - **Author(s)**: Luz Grisales, Antoine Labelle, Rodrigo Posada, Stoyan Dimitrov
 - **Copyright**: Copyright © 2021 Luz Grisales, Antoine Labelle, Rodrigo Posada, Stoyan Dimitrov (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.10734 (`arXiv:2104.10734v1`, 2021-04-21); arXiv math.CO (2021)
+- **Source**: https://arxiv.org/abs/2104.10734 (`arXiv:2104.10734v3`, 2021-04-21); arXiv math.CO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -96,7 +98,7 @@ standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 Notes on two minor boundary discrepancies identified when formalizing Luz Grisales, Antoine
 Labelle, Rodrigo Posada, and Stoyan Dimitrov, *Digraphs with exactly one Eulerian tour*,
-`arXiv:2104.10734v1` (`main.tex`, submitted 2021-04-21). Both are
+`arXiv:2104.10734v3` (`main.tex`, submitted 2021-04-21). Both are
 resolved cleanly in the formalized statements, with compiling counterexamples to the unguarded
 literal text.
 

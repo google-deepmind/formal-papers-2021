@@ -41,9 +41,8 @@ Papers.arxiv_2105_07017` using canonical shared carriers (`Matrix.IsOrthonormalC
 
 | File | Contents | Key Declarations |
 | --- | --- | --- |
-| `Papers/arxiv_2105_07017.lean` | Umbrella export | Re-exports all 5 submodules |
 | `Papers/arxiv_2105_07017/Defs.lean` | Section 2 geometry & block-exponential calculus | `Stiefel`, `StiefelTangent`, `IsOrthonormalCompletion`, `exists_orthonormalCompletion`, `canonicalInner`, `covariantAccel`, `IsQuasiGeodesic`, `IsGeodesic`, `riemExp_eq_riemExpEconomy`, `exp_fromBlocks_skew_diagonal` |
-| `Papers/arxiv_2105_07017/EconomyQuasiGeodesics.lean` | Section 3.1 economy-size quasi-geodesics | `IsStiefelRetraction`, `isStiefelRetraction_simpleRetraction`, `proposition_1`, `proposition_2`, `proposition_2_of_isUnit_add_one`, `prop2_counterexample_stiefel_2_1`, `prop2_counterexample_stiefel_3_2` |
+| `Papers/arxiv_2105_07017/EconomyQuasiGeodesics.lean` | Section 3.1 economy-size quasi-geodesics | `IsStiefelRetraction`, `contDiff_uncurry_simpleRetraction`, `isStiefelRetraction_simpleRetraction`, `proposition_1`, `proposition_2`, `proposition_2_of_isUnit_add_one`, `prop2_counterexample_stiefel_2_1`, `prop2_counterexample_stiefel_3_2` |
 | `Papers/arxiv_2105_07017/ShortQuasiGeodesics.lean` | Section 3.2 short quasi-geodesics & Cartan decomposition | `cartanV`, `cartanH`, `skewAdjoint_eq_cartanV_add_cartanH`, `proposition_3`, `two_mul_le_of_stiefel_orth`, `exists_orth_compactSVD`, `algShortQuasiGeodesic_spec` |
 | `Papers/arxiv_2105_07017/BCHBound.lean` | Section 3.2 fourth-order BCH expansion & fifth-order $C$-block bound | `bchOrder4_toBlocks₂₂`, `bchOrder4_toBlocks₂₂_c1`, `hasDerivAt_exp_comp`, `bch_remainder_bound`, `norm_shortQG_C_block_le`, `exists_bch_bound_nontrivial` |
 | `Papers/arxiv_2105_07017/Algorithm2BCH.lean` | End-to-end Algorithm 2 + fifth-order $C$-block bound | `algShortQuasiGeodesic_bch_spec` |

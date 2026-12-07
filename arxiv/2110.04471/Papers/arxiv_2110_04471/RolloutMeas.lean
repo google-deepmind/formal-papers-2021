@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Guanlin Liu, Lifeng Lai, "Provably
    Efficient Black-Box Action Poisoning Attacks Against Reinforcement Learning",
-   arXiv:2110.04471 (v1), https://arxiv.org/abs/2110.04471. Original paper copyright (c) 2021
+   arXiv:2110.04471 (v2), https://arxiv.org/abs/2110.04471. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -17,7 +17,7 @@ public import Papers.arxiv_2110_04471.Algorithms
 Develops step-filtration index inequalities, finite-fiber measurability helpers, and measurability
 and integrability properties for rollout coordinates, LCB-H statistics, and UCB-H tables in Guanlin
 Liu and Lifeng Lai, *Provably Efficient Black-Box Action Poisoning Attacks Against Reinforcement
-Learning* (`arXiv:2110.04471v1`).
+Learning* (`arXiv:2110.04471v2`).
 
 ## Main declarations
 

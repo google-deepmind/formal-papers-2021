@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lorenzo Miretti, Emil Björnson, David
    Gesbert, "Team MMSE Precoding with Applications to Cell-free Massive MIMO", arXiv:2104.15027
-   (v1), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
+   (v2), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -19,24 +19,24 @@ import Mathlib.MeasureTheory.Function.L2Space
 # MMSE-to-SINR Equivalence and M-Matrix UL-DL Power Allocation Duality
 
 Formalization of Appendix A-A (`ms.tex:489-524`) and Part 1 of repaired Theorem 1
-(`th:duality_WMSE`, `ms.tex:131-136`) for `arXiv:2104.15027v1`, proving exact MSE-to-UatF SINR
+(`th:duality_WMSE`, `ms.tex:131-136`) for `arXiv:2104.15027v2`, proving exact MSE-to-UatF SINR
 equivalence, M-matrix UL-DL power allocation duality, equality of dual UatF and downlink hardening
 rate regions, and sum-power saturation for non-null precoders.
 
 ## Main declarations
 
-* `Papers.«arxiv-2104.15027».memLp_effectiveGain_of_hasFiniteMSE`,
-  `Papers.«arxiv-2104.15027».mseObjective_smul_formula`,
-  `Papers.«arxiv-2104.15027».neg_logb2_mseObjective_le_uatfRate`,
-  `Papers.«arxiv-2104.15027».exists_smul_mseObjective_eq_inv_one_add_uatfSINR`,
-  `Papers.«arxiv-2104.15027».uatfRate_eq_neg_logb2_mseObjective_of_isTeamOptimal`
-* `Papers.«arxiv-2104.15027».zMatrix_transpose_duality`,
-  `Papers.«arxiv-2104.15027».ul_to_dl_power_allocation`,
-  `Papers.«arxiv-2104.15027».dl_to_ul_power_allocation`
-* `Papers.«arxiv-2104.15027».uatfRateRegion_eq_hardeningRateRegion`,
-  `Papers.«arxiv-2104.15027».regUatFRateRegion_eq_regHardeningRateRegion`,
-  `Papers.«arxiv-2104.15027».activeHardeningRateRegion_eq_regHardeningRateRegion`,
-  `Papers.«arxiv-2104.15027».duality_achievable`
+* `Papers.arxiv_2104_15027.memLp_effectiveGain_of_hasFiniteMSE`,
+  `Papers.arxiv_2104_15027.mseObjective_smul_formula`,
+  `Papers.arxiv_2104_15027.neg_logb2_mseObjective_le_uatfRate`,
+  `Papers.arxiv_2104_15027.exists_smul_mseObjective_eq_inv_one_add_uatfSINR`,
+  `Papers.arxiv_2104_15027.uatfRate_eq_neg_logb2_mseObjective_of_isTeamOptimal`
+* `Papers.arxiv_2104_15027.zMatrix_transpose_duality`,
+  `Papers.arxiv_2104_15027.ul_to_dl_power_allocation`,
+  `Papers.arxiv_2104_15027.dl_to_ul_power_allocation`
+* `Papers.arxiv_2104_15027.uatfRateRegion_eq_hardeningRateRegion`,
+  `Papers.arxiv_2104_15027.regUatFRateRegion_eq_regHardeningRateRegion`,
+  `Papers.arxiv_2104_15027.activeHardeningRateRegion_eq_regHardeningRateRegion`,
+  `Papers.arxiv_2104_15027.duality_achievable`
 -/
 
 public section

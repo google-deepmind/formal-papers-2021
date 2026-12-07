@@ -491,8 +491,8 @@ theorem finiteCellSum_def (v : VelocityField 2) (σ : ℝ) (N : ℕ) (g : SpaceT
     finiteCellSum v σ N g = fun p ↦
       (1 / (N : ℝ)) * ∑ i ∈ Finset.range N, ∫ y : UnitAddTorus (Fin 2),
         g (p.1 + ((((i : ℝ) + 1 / 2) * (1 / (N : ℝ)) : ℝ) : UnitAddCircle), y)
-          ∂(multiStepKernel2D v σ (1 / (N : ℝ)) p.1 i p.2) := by
-  rfl
+          ∂(multiStepKernel2D v σ (1 / (N : ℝ)) p.1 i p.2) :=
+  by rfl
 
 /-- Pointwise evaluation of `finiteCellSum`. -/
 @[simp] theorem finiteCellSum_apply (v : VelocityField 2) (σ : ℝ) (N : ℕ)
@@ -500,8 +500,8 @@ theorem finiteCellSum_def (v : VelocityField 2) (σ : ℝ) (N : ℕ) (g : SpaceT
     finiteCellSum v σ N g p =
       (1 / (N : ℝ)) * ∑ i ∈ Finset.range N, ∫ y : UnitAddTorus (Fin 2),
         g (p.1 + ((((i : ℝ) + 1 / 2) * (1 / (N : ℝ)) : ℝ) : UnitAddCircle), y)
-          ∂(multiStepKernel2D v σ (1 / (N : ℝ)) p.1 i p.2) := by
-  rfl
+          ∂(multiStepKernel2D v σ (1 / (N : ℝ)) p.1 i p.2) :=
+  by rfl
 
 /-- Spatial zero mean of `finiteCellSum` when `g` is bounded, measurable, and spatial mean-zero. -/
 theorem finiteCellSum_meanZero (v : VelocityField 2) (σ : ℝ) (N : ℕ) {g : SpaceTimeTorus 2 → ℝ}

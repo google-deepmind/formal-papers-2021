@@ -12,25 +12,25 @@ module
 
 public import Papers.arxiv_2108_06794.ModulesAndSemidirect
 public import Mathlib.Algebra.Polynomial.AlgebraMap
-public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.GroupTheory.QuotientGroup.Basic
+import Mathlib.Algebra.Polynomial.Div
 
 /-!
-# Automorphism Group of a Cyclic Leibniz Algebra of Type (II) (Section 3)
+# Automorphism Group of a Cyclic Leibniz Algebra of Type (II) (Section 4)
 
-This module formalizes Section 3 of Kurdachenko, Pypka, and Subbotin (`arXiv:2108.06794`):
-1. `typeIICentralizerEnd`, `typeIICentralizerAut`, `typeIICentralizerAut_normal` (`L3.1`),
+This module formalizes Section 4 of Kurdachenko, Pypka, and Subbotin (`arXiv:2108.06794`):
+1. `typeIICentralizerEnd`, `typeIICentralizerAut`, `typeIICentralizerAut_normal` (Lemma 4.1),
    `typeIIRightCenterCoeffHom`, and `typeIICentralizerAut_eq_ker`: the centralizer `D` of `F c` in
    `End_{[,]}(L)` is a submonoid, `C = D ∩ Aut_{[,]}(L)` is a normal subgroup of `Aut_{[,]}(L)`,
    and `Aut_{[,]}(L) ⧸ C` embeds into `Fˣ`.
-2. `typeIIPoly`, `typeIIQuotRing`, and `lemma_3_2` (`L3.2`): `D` is isomorphic as a
+2. `typeIIPoly`, `typeIIQuotRing`, and `lemma_3_2` (Lemma 4.2): `D` is isomorphic as a
    multiplicative monoid to `F[X] ⧸ (a(X))` where `a(X) = ∑_{k=0}^{n-2} α_{k+2} X^k - X^{n-1}`.
-3. `theorem_B_normal_subgroup` and `theorem_B_quotient` (`TB`): `C ≃* (F[X] ⧸ (a(X)))ˣ` and
-   `Aut_{[,]}(L) ⧸ C` is isomorphic to a subgroup of `Fˣ`.
+3. `theorem_B_normal_subgroup` and `theorem_B_quotient` (Theorem 4.3 / Theorem B):
+   `C ≃* (F[X] ⧸ (a(X)))ˣ` and `Aut_{[,]}(L) ⧸ C` is isomorphic to a subgroup of `Fˣ`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2108_06794
 
@@ -39,13 +39,13 @@ open LeftLeibnizAlgebra LeftLeibnizIdeal Polynomial
 universe u v
 
 /-- The characteristic polynomial `a(X) = α₂ + α₃ X + ... + αₙ X^{n-2} - X^{n-1}` of a cyclic
-Leibniz algebra of type (II) (Lemma 3.2). -/
+Leibniz algebra of type (II) (Lemma 4.2). -/
 noncomputable def typeIIPoly (F : Type u) [Field F] {n : ℕ} (hn : 2 ≤ n) (α : Fin n → F) :
     Polynomial F :=
   (∑ k : Fin (n - 1), Polynomial.C (α ⟨k.1 + 1, by omega⟩) * Polynomial.X ^ (k : ℕ)) -
     Polynomial.X ^ (n - 1)
 
-/-- The quotient ring `F[X] ⧸ (a(X))` governing `D` and `C` in type (II) (Lemma 3.2). -/
+/-- The quotient ring `F[X] ⧸ (a(X))` governing `D` and `C` in type (II) (Lemma 4.2). -/
 abbrev typeIIQuotRing (F : Type u) [Field F] {n : ℕ} (hn : 2 ≤ n) (α : Fin n → F) : Type u :=
   Polynomial F ⧸ Ideal.span {typeIIPoly F hn α}
 
@@ -88,7 +88,7 @@ variable {F : Type u} {L : Type v} [Field F] [LeftLeibnizRing L] [LeftLeibnizAlg
 variable {n : ℕ} {b : Module.Basis (Fin n) F L} {α : Fin n → F}
 
 /-- The centralizer `D = {f ∈ End_{[,]}(L) | f c = c}` of `F c` in `End_{[,]}(L)`
-(Lemma 3.1). -/
+(Lemma 4.1). -/
 def typeIICentralizerEnd (h : IsCyclicLeibnizBasis b α) (hII : IsTypeII h) :
     Submonoid (LeibnizHom F L L) where
   carrier := {f : LeibnizHom F L L | f (typeIIElement h hII) = typeIIElement h hII}
@@ -97,7 +97,7 @@ def typeIICentralizerEnd (h : IsCyclicLeibnizBasis b α) (hII : IsTypeII h) :
     change f (g (typeIIElement h hII)) = typeIIElement h hII
     rw [hg, hf]
 
-/-- The centralizer `C = D ∩ Aut_{[,]}(L)` of `F c` in `Aut_{[,]}(L)` (Lemma 3.1). -/
+/-- The centralizer `C = D ∩ Aut_{[,]}(L)` of `F c` in `Aut_{[,]}(L)` (Lemma 4.1). -/
 def typeIICentralizerAut (h : IsCyclicLeibnizBasis b α) (hII : IsTypeII h) :
     Subgroup (LeibnizEquiv F L L) where
   carrier := {f : LeibnizEquiv F L L | f (typeIIElement h hII) = typeIIElement h hII}
@@ -143,7 +143,7 @@ lemma typeII_aut_scale_typeIIElement (h : IsCyclicLeibnizBasis b α) (hII : IsTy
     rw [sub_smul, ← hγ, hr, sub_self]
   exact sub_eq_zero.mp ((smul_eq_zero.mp hsmul).resolve_right (typeIIElement_ne_zero h hII))
 
-/-- **Lemma 3.1** (``): The centralizer `C = D ∩ Aut_{[,]}(L)` of `F c` in
+/-- **Lemma 4.1** (`main.tex:536-538`): The centralizer `C = D ∩ Aut_{[,]}(L)` of `F c` in
 `Aut_{[,]}(L)` is a normal subgroup of `Aut_{[,]}(L)`. -/
 theorem typeIICentralizerAut_normal (h : IsCyclicLeibnizBasis b α) (hII : IsTypeII h) :
     (typeIICentralizerAut h hII).Normal where
@@ -225,7 +225,8 @@ noncomputable def typeIIDecompEquiv (h : IsCyclicLeibnizBasis b α) (hII : IsTyp
 lemma typeIIDecompEquiv_apply (h : IsCyclicLeibnizBasis b α) (hII : IsTypeII h)
     (p : derivedIdeal F L × F) :
     typeIIDecompEquiv h hII p = (p.1 : L) + p.2 • typeIIElement h hII :=
-  LinearEquiv.ofBijective_apply _ _
+  show typeIIDecompEquiv h hII p = (p.1 : L) + p.2 • typeIIElement h hII from
+    LinearEquiv.ofBijective_apply _ _
 
 lemma typeIIDecompEquiv_symm_typeIIElement (h : IsCyclicLeibnizBasis b α) (hII : IsTypeII h) :
     (typeIIDecompEquiv h hII).symm (typeIIElement h hII) = (0, 1) := by
@@ -266,7 +267,7 @@ lemma typeII_bracket_decomp (h : IsCyclicLeibnizBasis b α) (hII : IsTypeII h) (
   rfl
 
 /-- Lift an `F`-linear endomorphism `ψ` of `[L, L]` commuting with `l_c` to an element of `D`
-(`h^↑` in Lemma 3.2). -/
+(`h^↑` in Lemma 4.2). -/
 noncomputable def typeIILiftEnd (h : IsCyclicLeibnizBasis b α) (hII : IsTypeII h)
     (ψ : Module.End F (derivedIdeal F L))
     (hcomm : ∀ a : derivedIdeal F L,
@@ -369,7 +370,7 @@ lemma typeII_lc_pow_basis1 (h : IsCyclicLeibnizBasis b α) (hII : IsTypeII h)
     exact h.step (m + 1) (by omega)
 
 /-- `(l_c ^ (n - 1))(b 1) = ∑_{k=0}^{n-2} α_{k+2} • (l_c ^ k)(b 1)`, so `a(l_c)(b 1) = 0`
-(Lemma 3.2). -/
+(Lemma 4.2). -/
 lemma typeII_lc_pow_last (h : IsCyclicLeibnizBasis b α) (hII : IsTypeII h) :
     (((abelianIdealLeftMul (derivedIdeal F L) (typeIIElement h hII)) ^ (n - 1))
       ⟨b ⟨1, hII.1⟩, IsCyclicLeibnizBasis.basis_mem_derivedIdeal h (by dsimp; omega)⟩ : L) =
@@ -443,7 +444,7 @@ lemma typeII_derivedIdeal_linMap_ext (h : IsCyclicLeibnizBasis b α) (hII : IsTy
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   rw [map_smul, map_smul, hbasis k]
 
-/-- **Lemma 3.2** (``): The centralizer `D` of `F c` in `End_{[,]}(L)` is isomorphic
+/-- **Lemma 4.2** (`main.tex:555-557`): The centralizer `D` of `F c` in `End_{[,]}(L)` is isomorphic
 as a multiplicative monoid to the quotient ring `F[X] ⧸ (a(X))`. -/
 noncomputable def lemma_3_2 (h : IsCyclicLeibnizBasis b α) (hII : IsTypeII h) :
     typeIICentralizerEnd h hII ≃* typeIIQuotRing F hII.1 α := by
@@ -686,14 +687,15 @@ def typeIICentralizerAutUnitsEquiv (h : IsCyclicLeibnizBasis b α) (hII : IsType
   right_inv u := by ext x; rfl
   map_mul' f g := by ext x; rfl
 
-/-- **Theorem B (Part 1)** (``): The normal subgroup `C = D ∩ Aut_{[,]}(L)` of
-`Aut_{[,]}(L)` in type (II) is isomorphic to the unit group `(F[X] ⧸ (a(X)))ˣ`. -/
+/-- **Theorem B (Part 1)** (Theorem 4.3, `main.tex:687-691`): The normal subgroup
+`C = D ∩ Aut_{[,]}(L)` of `Aut_{[,]}(L)` in type (II) is isomorphic to the unit group
+`(F[X] ⧸ (a(X)))ˣ`. -/
 theorem theorem_B_normal_subgroup (h : IsCyclicLeibnizBasis b α) (hII : IsTypeII h) :
     Nonempty (typeIICentralizerAut h hII ≃* (typeIIQuotRing F hII.1 α)ˣ) :=
   ⟨(typeIICentralizerAutUnitsEquiv h hII).trans (Units.mapEquiv (lemma_3_2 h hII))⟩
 
-/-- **Theorem B (Part 2)** (``): The quotient `Aut_{[,]}(L) ⧸ C` in type (II) is
-isomorphic to a subgroup of the multiplicative group `Fˣ`. -/
+/-- **Theorem B (Part 2)** (Theorem 4.3, `main.tex:687-691`): The quotient `Aut_{[,]}(L) ⧸ C` in
+type (II) is isomorphic to a subgroup of the multiplicative group `Fˣ`. -/
 theorem theorem_B_quotient (h : IsCyclicLeibnizBasis b α) (hII : IsTypeII h) :
     have := typeIICentralizerAut_normal h hII
     Nonempty (LeibnizEquiv F L L ⧸ typeIICentralizerAut h hII ≃*

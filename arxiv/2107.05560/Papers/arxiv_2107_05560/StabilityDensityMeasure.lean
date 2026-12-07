@@ -37,7 +37,7 @@ This module formalizes the stability/instability classification of one-loop evol
 the Fibonacci-root and rational-multiple-of-`\pi` characterizations of stable parameters, the
 boundary-stability, countability, and slice-density theorems, and the 1D, 2D, 3D, and `SU(2)`
 measure-zero theorems under standard Lean axioms, following Song, Smith, Luo, and Wang
-(`arXiv:2107.05560v1`).
+(`arXiv:2107.05560v3`).
 
 ## Main declarations
 

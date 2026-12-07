@@ -1,13 +1,13 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jingbo Liu, "g-invariant on unary Hermitian
-   lattices over imaginary quadratic fields with class number 2 or 3", arXiv:2111.10825,
-   https://arxiv.org/abs/2111.10825, DOI: https://doi.org/10.1016/j.jalgebra.2022.12.007.
-   Original paper copyright (c) 2023 the author(s), licensed under CC BY 4.0
+   lattices over imaginary quadratic fields with class number 2 or 3", arXiv:2111.10825v3,
+   https://arxiv.org/abs/2111.10825v3, DOI: https://doi.org/10.1016/j.jalgebra.2022.12.007.
+   Original paper copyright (c) 2021 Jingbo Liu, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
+   author is implied. See README.md.
 -/
 
 public import PaperLib.RingTheory.DedekindDomain.Steinitz
@@ -20,9 +20,9 @@ import Mathlib.LinearAlgebra.Matrix.Adjugate
 /-!
 # Hermitian Spaces, Orthonormal Lattices `I_m`, Scale, Volume, Discriminant, and Modularity
 
-Structural definitions and foundational theorems for Section 1 (`\label{Sec:Int}`) and Section 2
-(`\label{Sec:Pre}`) of Jingbo Liu, *g-invariant on unary Hermitian lattices over imaginary quadratic
-fields with class number 2 or 3* (`arXiv:2111.10825`), proved under standard Lean axioms:
+Structural definitions and foundational theorems for Section 1 and Section 2 of Jingbo Liu,
+*g-invariant on unary Hermitian lattices over imaginary quadratic fields with class number 2 or 3*
+(`arXiv:2111.10825v3`), proved under standard Lean axioms:
 
 1. **Hermitian spaces, positive-definite integral lattices, representations, and `I_m`**:
    - `Papers.arxiv_2111_10825.HermitianSpace`,
@@ -62,7 +62,7 @@ fields with class number 2 or 3* (`arXiv:2111.10825`), proved under standard Lea
 
 ## Source correspondence
 
-- `main.tex` (`\label{Sec:Int}`, `\label{Sec:Pre}`, lines 127–194).
+- `main.tex` (Sections 1–2, lines 127–194).
 
 ## Formalization notes
 
@@ -297,8 +297,11 @@ structure PosDefHermitianLattice (d : ℕ) [NeZero d] where
   /-- Proof that `L` is a positive-definite integral full lattice on `(V, H)`. -/
   isPosDefIntegral : IsPosDefIntegralLattice hermitian lattice
 
-attribute [instance] PosDefHermitianLattice.addCommGroup PosDefHermitianLattice.moduleField
-  PosDefHermitianLattice.moduleInt PosDefHermitianLattice.isScalarTower
+attribute [instance]
+  Papers.arxiv_2111_10825.PosDefHermitianLattice.addCommGroup
+  Papers.arxiv_2111_10825.PosDefHermitianLattice.moduleField
+  Papers.arxiv_2111_10825.PosDefHermitianLattice.moduleInt
+  Papers.arxiv_2111_10825.PosDefHermitianLattice.isScalarTower
 
 /-- Rank (`dim_E V`) of a bundled positive-definite integral Hermitian lattice. -/
 def PosDefHermitianLattice.rank {d : ℕ} [NeZero d] (Λ : PosDefHermitianLattice d) : ℕ :=

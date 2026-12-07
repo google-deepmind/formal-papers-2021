@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Viswanathan Ramachandran, Gabriele Liga,
    Astrid Barreiro, Alex Alvarado, "Capacity Region Bounds for the K user Dispersive Nonlinear
-   Optical WDM Channel with Peak Power Constraints", arXiv:2110.09405 (v1),
+   Optical WDM Channel with Peak Power Constraints", arXiv:2110.09405 (v3),
    https://arxiv.org/abs/2110.09405. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -30,7 +30,7 @@ Formalization of the discrete-time first-order regular perturbative $K$-user wav
 multiplexed (WDM) optical fiber interference channel model from Section II (`\label{sec:model}`,
 and Example 1 `\label{ex:1}`) and the quadrature decomposition
 (`\label{eq:Kvar1}`–`\label{eq:Kvar2}`) of Ramachandran, Liga, Barreiro, and Alvarado
-(`arXiv:2110.09405v1`), in Lean with standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+(`arXiv:2110.09405v3`), in Lean with standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Main declarations
 
@@ -72,7 +72,7 @@ and Example 1 `\label{ex:1}`) and the quadrature decomposition
 
 ## Source correspondence
 
-From `arxiv.tex` (`arXiv:2110.09405v1`, Section II):
+From `arxiv.tex` (`arXiv:2110.09405v3`, Section II):
 - Eq. (4) and Eqs. (8)–(9):
   `perturbativeCoeff`, `perturbativeCoeff_twoPulse_nonneg`, `twoPulseCoeff`, `twoPulseCoeff_nonneg`.
 - Eq. (3), Eq. (6), Footnote 2, Eq. (5): `interfererSet`, `memoryWindow`, `zeroPadSymbol`,

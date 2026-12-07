@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sina Rezaei Aghdam, Ehsan Amid, Marija
    Furdek, Alexandre Graell i Amat, "Privacy-Preserving Wireless Federated Learning Exploiting
-   Inherent Hardware Impairments", arXiv:2102.10639 (v1), https://arxiv.org/abs/2102.10639.
+   Inherent Hardware Impairments", arXiv:2102.10639 (v2), https://arxiv.org/abs/2102.10639.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 # Effective Noise Gaussian Law, Physical Channel Process, and Differential Privacy
 
 This module formalizes Sections II-C and II-D of Sina Rezaei Aghdam, Ehsan Amid, Marija Furdek,
-and Alexandre Graell i Amat (`arXiv:2102.10639v1`), proving via characteristic functions that the
+and Alexandre Graell i Amat (`arXiv:2102.10639v2`), proving via characteristic functions that the
 sum of receiver thermal noise and $K$ independent power-dependent hardware-distortion vectors has
 exact isotropic Gaussian distribution $\mathcal{N}(\mathbf{0}, (\sigma^{(t)})^2 \mathbf{I}_d)$,
 equating the physical multi-round server observation law with `flObservationLaw`, and formalizing
@@ -49,7 +49,7 @@ Lemma 3.17 privacy-loss tail sufficiency.
 
 ## Source correspondence
 
-From `CAMAD_v1.tex` (`arXiv:2102.10639v1`, Section II,
+From `CAMAD_v1.tex` (`arXiv:2102.10639v2`, Section II,
 compiled Eqs. (8)–(13)):
 
 - Eqs. (8)–(10) (`\label{eq:y_t_2}`, `\label{eq:b_k^t}`, `\label{eq:std}`, lines 288–299):

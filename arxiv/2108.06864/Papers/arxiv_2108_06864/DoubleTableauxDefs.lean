@@ -50,7 +50,7 @@ ordering of double tableaux $\mathcal{T}$:
 ## Source correspondence
 
 - Andrew R. Linshaw and Bailin Song, *Standard monomials and invariant theory for arc spaces I:
-  general linear group*, `arXiv:2108.06864v1` (`main.tex`):
+  general linear group*, `arXiv:2108.06864v4` (`main.tex`):
   - Section 3, Subsection 3.1 and Section 4, Subsection 4.3: `ArcBVar`, `ArcBPoly`, `ArcBRing`,
     `tildeQHom`, `qHom`, `intQHom`, `arcCSubalgebra`.
   - Section 3, Subsection 3.2 (`eqn:table`, `eqn:tableE`): `DoubleTableau`,

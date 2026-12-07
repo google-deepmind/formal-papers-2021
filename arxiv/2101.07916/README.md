@@ -1,5 +1,7 @@
 # Soliton Solutions to the Curve Shortening Flow on the 2-Dimensional Hyperbolic Plane (`arXiv:2101.07916`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 (`v4.36.0`) formalization of Fábio Nunes da Silva and Keti Tenenblat, *"Soliton Solutions to the Curve Shortening Flow on the 2-dimensional hyperbolic plane"*, `arXiv:2101.07916v2` (`soliton_v2.tex`), strictly inside `namespace Papers.arxiv_2101_07916`.
 
 ## Formalization Notes

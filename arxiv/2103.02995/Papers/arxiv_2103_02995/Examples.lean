@@ -24,7 +24,7 @@ import TauCeti.GroupTheory.PresentedGroup
 /-!
 # Section 5: Concrete Examples (Motivating Monoid, O'Hare Monoid, and Higman's Example)
 
-Formalizes Section 5 (`\label{sec:Examples}`, L2147–2470) of Gray and Ruškuc, *On groups of units
+Formalizes Section 5 (L2147–2470) of Gray and Ruškuc, *On groups of units
 of special and one-relator inverse monoids* (`arXiv:2103.02995v2`), together with the remaining
 unit-presentation and non-isomorphism statements for the Section 3 motivating example (L702–715),
 under standard Lean axioms.
@@ -36,7 +36,7 @@ under standard Lean axioms.
   - `sec3MotivatingUnitsEquiv`: `Gp⟨x, t | x t² x t³ x t² x = 1⟩ ≃* U(Inv⟨a, b, c | …⟩)` via
     Corollary 3.13 (`HasPosetMarkers` on `{a, bcb⁻¹}`);
   - `sec3Motivating_isOneRelatorGroup_units` and `sec3Motivating_units_not_mulEquiv_naive`.
-- **Subsection 5.1: O'Hare monoid** (`\label{subsec:Ohare}`, L2185–2332):
+- **Subsection 5.1: O'Hare monoid** (L2185–2332):
   - `ohareNaivePresentedGroupEquivFreeGroup`: `H = Gp⟨α, β, γ, δ | α β γ δ β = 1⟩ ≃* F₃`;
   - `ohareAltRel`, `ohareEquivAlt`: alternative relator `u = (aba⁻¹)(aca⁻¹)(ad)…` presenting
     `OHare`;
@@ -46,7 +46,7 @@ under standard Lean axioms.
     poset markers (Theorem 3.11 / Corollary 3.13);
   - `ohareUnits_tietze_step1`, `ohareUnits_tietze_step2`, `ohareUnits_mulEquiv_freeGroup`,
     `ohare_isOneRelatorGroup_units`, `ohare_units_not_mulEquiv_naive`: `U(OHare) ≃* F₂ ≇ H`.
-- **Subsection 5.2: The G. Higman / Pride example** (`\label{thm_Higman}`, L2364–2470):
+- **Subsection 5.2: The G. Higman / Pride example** (Proposition 5.1, L2364–2470):
   - `bs23_closure_a4_b_eq_top`: in `B = Gp⟨a, b | b⁻¹ a² b a⁻³ = 1⟩`, `⟨a⁴, b⟩ = B`;
   - `higmanX_isNielsenReduced`, `higmanX_lift_injective`, `higmanX_basisEquiv`:
     `X = {ab⁻¹a², b, a⁴}` is Nielsen reduced and freely generates a rank-3 subgroup of `F_{a,b}`;
@@ -58,8 +58,8 @@ under standard Lean axioms.
 
 - Section 3 motivating example (`main.tex` L702–715) and Section 5
   opening (L2154–2176).
-- Subsection 5.1 (`\label{subsec:Ohare}`, L2185–2332).
-- Subsection 5.2 and Proposition 5.1 (`\label{thm_Higman}`, L2364–2470).
+- Subsection 5.1 (L2185–2332).
+- Subsection 5.2 and Proposition 5.1 (L2364–2470).
 -/
 
 public section
@@ -438,7 +438,7 @@ theorem sec3Motivating_units_not_mulEquiv_naive :
   revert hcard
   decide
 
-/-! ## 2. Subsection 5.1: The O'Hare Monoid (`\label{subsec:Ohare}`, `L2185–2333`) -/
+/-! ## 2. Subsection 5.1: The O'Hare Monoid (`L2185–2333`) -/
 
 /-- Relator `α β γ δ β` defining the naive piece group `H = Gp⟨α, β, γ, δ | α β γ δ β = 1⟩`
 for the O'Hare monoid (`L2218`). -/
@@ -1032,7 +1032,7 @@ theorem ohare_units_not_mulEquiv_naive :
   revert hcard
   decide
 
-/-! ## 3. Subsection 5.2: The G. Higman / Pride Example (`\label{thm_Higman}`, `L2364–2470`) -/
+/-! ## 3. Subsection 5.2: The G. Higman / Pride Example (Proposition 5.1, `L2364–2470`) -/
 
 /-- Defining relator `b⁻¹ a² b a⁻³` (`false ↦ a`, `true ↦ b`) of the Baumslag–Solitar group
 `BS(2, 3)` (`L2372`). -/
@@ -1364,7 +1364,7 @@ def higmanKEquivFreeGroup :
     intro b
     cases b <;> simp [g, f, y, z]
 
-/-- **Proposition 5.1** (`\label{thm_Higman}`, `L2410–2454`): although `X = {a b⁻¹ a², b, a⁴}`
+/-- **Proposition 5.1** (`L2410–2454`): although `X = {a b⁻¹ a², b, a⁴}`
 is Nielsen reduced (hence a free basis of `⟨X⟩ ≤ F_{a,b}`), the induced homomorphism
 `φ̂ : Gp⟨x, y, z | xyz⁻¹ = 1⟩ →* Gp⟨a, b | (ab⁻¹a²) b a⁻⁴ = 1⟩` fails to be injective (`z² y ≠ y z³`
 in `K`, whereas `φ̂(z² y) = a⁸ b = b a¹² = φ̂(y z³)` in `G`); thus `X` is *not* free for

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Milad Sefidgaran and Aslan Tchamkerten,
-   "Zero-Error Sum Modulo Two with a Common Observation", arXiv:2102.00697 (v1),
+   "Zero-Error Sum Modulo Two with a Common Observation", arXiv:2102.00697 (v2),
    https://arxiv.org/abs/2102.00697. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2102_00697.EntropyCalculus
 Formalizes Section II (``), Lemma 1
 (``), ``, and the cut-set bound
 (``) of Milad Sefidgaran and Aslan Tchamkerten,
-*"Zero-Error Sum Modulo Two with a Common Observation"* (`arXiv:2102.00697v1`):
+*"Zero-Error Sum Modulo Two with a Common Observation"* (`arXiv:2102.00697v2`):
 
 - **Markov sources $X - Z - Y$ and block realizations (`MarkovSources`)**:
   `sourceX`, `sourceZ`, `sourceY`, `sourceXor`, `blockSourcePMF` ($\mu^{\otimes n}$),

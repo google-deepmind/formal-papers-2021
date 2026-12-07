@@ -24,7 +24,7 @@ import Mathlib.Topology.UnitInterval
 
 This module formalizes Section 6 (including Subsections 6.1 and 6.2) of Hussain Rashed's paper
 *"The Stone's Representation Theorems and compactifications of a discrete space"*
-(`arXiv:2112.07821v1`). It covers point ultrafilters `pointUltrafilter ℬ x`, separation of points
+(`arXiv:2112.07821v2`). It covers point ultrafilters `pointUltrafilter ℬ x`, separation of points
 `SeparatesPoints`, sharp singleton-membership criteria (`∀ x, {x} ∈ ℬ`) for discreteness and
 `IsHausdorffCompactification`, end and one-point compactifications (`commensuratedSubalgebra`,
 `finiteCofiniteSubalgebra`, `OnePoint X`), filter convergence and pushforward filters
@@ -56,7 +56,7 @@ In namespace `Papers.arxiv_2112_07821`: `pointUltrafilter`,
 
 ## Source correspondence
 
-From `main.tex` (Section 6, `arXiv:2112.07821v1`, lines 631–753):
+From `main.tex` (Section 6, `arXiv:2112.07821v2`, lines 631–753):
 
 - Lemma 6.1 (`\label{DenseSupOfStone}`, lines 633–638): `pointUltrafilter`,
   `mem_pointUltrafilter_iff`, `denseRange_pointUltrafilter`,
@@ -105,7 +105,7 @@ From `main.tex` (Section 6, `arXiv:2112.07821v1`, lines 631–753):
 
 ## Formalization Notes
 
-In `main.tex` (`arXiv:2112.07821v1`), Section 6 has seven statement
+In `main.tex` (`arXiv:2112.07821v2`), Section 6 has seven statement
 discrepancies (documented in full in `README.md#formalization-notes`):
 
 1. **Lemma 6.1 (`\label{DenseSupOfStone}`, lines 633–638)**: Implicitly assumes `{x} ∈ ℬ`. For

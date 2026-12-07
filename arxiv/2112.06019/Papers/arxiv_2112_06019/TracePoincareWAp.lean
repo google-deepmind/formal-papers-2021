@@ -16,7 +16,7 @@ module
 -/
 
 public import PaperLib.Analysis.OperatorBV.Korn
-public import Papers.arxiv_2112_06019.Defs
+import Papers.arxiv_2112_06019.Defs
 public import Papers.arxiv_2112_06019.Poincare
 
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp

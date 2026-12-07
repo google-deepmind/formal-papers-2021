@@ -56,7 +56,7 @@ with $d$-disjunctness), and the COMP efficiency ratio on random designs under st
 
 ## Source correspondence
 
-Corresponds to `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.tex`):
+Corresponds to `arXiv:2101.06130v2` (`Group-testing-revision-submission-second.tex`):
 - Section 4.5 (`\label{sec:disj}`, lines 2133–2153) — `colSupport`, `setSupport`,
   `IsDisjunctMatrix`, `isDisjunctMatrix_iff_isCoverFree`, `compDecode`, `compDecodeTarget`,
   `subset_compDecodeTarget`, `binaryTestFun_compDecodeTarget_eq`,

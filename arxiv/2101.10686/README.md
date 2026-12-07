@@ -1,5 +1,7 @@
 # Maclaurin's Series Expansions for Powers of Inverse (Hyperbolic) Sine and Tangent Functions
 
+> This formalization is of v8 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Bai-Ni Guo, Dongkyu Lim, and Feng Qi**, *"Maclaurin's series expansions
 for positive integer powers of inverse (hyperbolic) sine and related functions, specific values of
 partial Bell polynomials, and two applications"*, `arXiv:2101.10686v8`.

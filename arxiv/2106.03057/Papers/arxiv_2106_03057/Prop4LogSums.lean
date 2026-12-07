@@ -18,13 +18,13 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.NumberTheory.Chebyshev
 
 /-!
-# Logarithmic `L`-Sums and Prime-Factor Growth Bounds for Proposition 3.3
+# Logarithmic `L`-Sums and Prime-Factor Growth Bounds for Proposition 3.4
 
 This module formalizes coefficient dominance, weighted logarithmic `L`-sum bounds
 (`sum_Icc_vonMangoldt_freeCoeff_div_le`, `sum_Icc_vonMangoldtTwo_add_le`), and uniform
-prime-factor growth bounds (`exists_T₀_omega_mul_le`) for Proposition 3.3 (``) in
+prime-factor growth bounds (`exists_T₀_omega_mul_le`) for Proposition 3.4 in
 Peng Gao's paper *Sharp lower bounds for moments of $\zeta'(\rho)$* (`arXiv:2106.03057v1`,
-`BoundsDerZetafcn.tex`, Section 3.2), under standard Lean axioms.
+`BoundsDerZetafcn.tex`, Subsection 3.7), under standard Lean axioms.
 -/
 
 public section

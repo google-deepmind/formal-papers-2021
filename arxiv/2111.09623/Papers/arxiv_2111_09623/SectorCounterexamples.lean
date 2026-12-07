@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: R B Paris, "The asymptotic expansion of a
-   Mathieu-exponential series", arXiv:2111.09623 (v1), https://arxiv.org/abs/2111.09623. Original
+   Mathieu-exponential series", arXiv:2111.09623 (v2), https://arxiv.org/abs/2111.09623. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -46,7 +46,7 @@ counterexamples complementing `BesselSumsPolar`, `ContourDecompositions`, and
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2111.09623v1`), Section 3 (``,
+* `main.tex` (`arXiv:2111.09623v2`), Section 3 (``,
   ``, ``, lines 332–356).
 
 ## Formalization Notes

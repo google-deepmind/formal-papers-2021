@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Helmut Prodinger, "Weighted unary-binary
-   trees, Hex-trees, marked ordered trees, and related structures", arXiv:2106.14782 (v1),
+   trees, Hex-trees, marked ordered trees, and related structures", arXiv:2106.14782 (v2),
    https://arxiv.org/abs/2106.14782. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ Formalization of `c`-coloured Motzkin paths, their generating series, and the re
 combinatorial bijection between multi-edge plane trees and `3`-coloured Motzkin paths from
 Section 6 ("A bijection between multi-edge trees and 3-coloured Motzkin paths", lines 942–1401)
 of Helmut Prodinger, *"Weighted unary-binary trees, Hex-trees, marked ordered trees, and related
-structures"* (`arXiv:2106.14782v1`, text revision August 16, 2021), under standard Lean axioms.
+structures"* (`arXiv:2106.14782v2`, text revision August 16, 2021), under standard Lean axioms.
 
 ## Main declarations
 

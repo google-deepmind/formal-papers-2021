@@ -1,5 +1,7 @@
 # A Branch-and-Cut Algorithm for Submodular Interdiction Games (`arXiv:2103.15788`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization of the mathematical theory in
 *A branch-and-cut algorithm for submodular interdiction games* by Kübra Tanınmış and Markus Sinnl.
 
@@ -9,7 +11,7 @@ Lean 4 (`v4.36.0`, `module` system) formalization of the mathematical theory in
 - **Authors**: Kübra Tanınmış, Markus Sinnl
 - **Copyright**: Copyright © 2021 Kübra Tanınmış and Markus Sinnl (retained by the authors under
   the license below)
-- **Source**: `arXiv:2103.15788` (<https://arxiv.org/abs/2103.15788>), published in *INFORMS
+- **Source**: `arXiv:2103.15788v1` (<https://arxiv.org/abs/2103.15788>), published in *INFORMS
   Journal on Computing* (DOI: `10.1287/ijoc.2022.1196`); compiled LaTeX source staged at
   `Submodular_Interdiction_Arxiv.tex`
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`) —

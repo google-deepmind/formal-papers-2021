@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrew Lauziere, Ryan Christensen, Hari
    Shroff, Radu Balan, "An Exact Hypergraph Matching Algorithm for Nuclear Identification in
-   Embryonic Caenorhabditis elegans", arXiv:2104.10003 (v1), https://arxiv.org/abs/2104.10003,
+   Embryonic Caenorhabditis elegans", arXiv:2104.10003 (v3), https://arxiv.org/abs/2104.10003,
    DOI: https://doi.org/10.1371/journal.pone.0277343. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -21,10 +21,10 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# Hypergraphical Objective Decomposition (`arXiv:2104.10003v1`)
+# Hypergraphical Objective Decomposition (`arXiv:2104.10003v3`)
 
 Formalizes Supporting Information *Hypergraphical Objective Decomposition* (Theorem 1) of
-`arXiv:2104.10003v1` (`plos_latex_template.tex`, lines 677–894)
+`arXiv:2104.10003v3` (`plos_latex_template.tex`, lines 677–894)
 under standard Lean axioms: forward nested sums (Eq. (7)), reversed branch sums (Eq. (5) and
 Theorem 1's `Ξ^{(d)}_m` display), branch hyperedge partition, single- and plural-branching
 proofs (`single_branch_{three,four,succ}`, `plural_branch_{four,succ}`), Theorem 1

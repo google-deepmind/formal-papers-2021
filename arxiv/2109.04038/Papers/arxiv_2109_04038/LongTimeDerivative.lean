@@ -25,7 +25,7 @@ Long-time accelerated series expansion for the time derivative `deriv (gammaPare
 `gammaParetoSuperCDF` (`GPC_ℱ`), and `deriv (gammaParetoConv a b α β)` (`GPC'`) from Carl A.
 Wesolowski, Jane Alcorn, and Geoffrey T. Tucker, *A series acceleration algorithm for the
 gamma-Pareto (type I) convolution and related functions of interest for pharmacokinetics*
-(`arXiv:2109.04038v1`), proved in Lean with standard Lean axioms.
+(`arXiv:2109.04038v2`), proved in Lean with standard Lean axioms.
 
 ## Main declarations
 
@@ -45,7 +45,7 @@ gamma-Pareto (type I) convolution and related functions of interest for pharmaco
 
 ## Source correspondence
 
-* `arXiv:2109.04038v1` (`New_GPC_algorithm_accepted_pdflatex.tex`):
+* `arXiv:2109.04038v2` (`New_GPC_algorithm_accepted_pdflatex.tex`):
   * Subsection `Other long-t functions; the integrals and derivative`:
     `gpcDerivLongTerm`, `gpcDerivLongTermReg`,
     `hasDerivAt_gammaParetoConv_longSeries_regularized`,

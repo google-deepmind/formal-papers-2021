@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the Lagrangian reduction and contiguity/ordering lemma for Section 3.2
 (`pbca.tex:58-318`) of Bhadane, Wagner, and Acharya (2021), *Principal Bit Analysis: Autoencoding
-with Schur-Concave Loss* (`arXiv:2106.02796v1`):
+with Schur-Concave Loss* (`arXiv:2106.02796v2`):
 
 1. **Lagrangian and distortion reduction (`eq:PBA_OPT` → `eq:PBA_REDUCED_OPT`)**:
    `pbaRate`, `pbaLagrangian`, `pbaDiagLagrangian`, and the exact distortion bijection

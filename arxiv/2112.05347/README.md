@@ -1,5 +1,7 @@
 # Formalization of *On the $2$-binomial complexity of the generalized Thue-Morse words* (`arXiv:2112.05347v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All numbered definitions, lemmas, propositions, theorems, and corollaries in the compiled source (`main.tex`, `arXiv:2112.05347v1`) hold as stated and are formalized verbatim under standard Lean axioms. One minor typographical discrepancy occurs in an unnumbered remark in Section 1:

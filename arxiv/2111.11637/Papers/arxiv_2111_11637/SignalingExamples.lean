@@ -19,7 +19,7 @@ public import Papers.arxiv_2111_11637.EntropyMax
 
 This module formalizes the remaining mathematical claims of Section VII (`sec: signaling`,
 lines 1575–1653) of Chen, Li, Zhang, Zhang, and Zhou, *On the Capacity of MISO Optical Intensity
-Channels With Per-Antenna Intensity Constraints* (`arXiv:2111.11637v3`):
+Channels With Per-Antenna Intensity Constraints* (`arXiv:2111.11637v2`):
 
 * Total-average deterministic partition special case (`Remark`, lines 1575–1577), including the
   Case-1 disproof `disproof_remark_totalAvg_raw_signal` of the unclipped literal formula

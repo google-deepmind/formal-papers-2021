@@ -23,7 +23,7 @@ mapping properties of the discrete convolution $\Psi \star_h \Phi$ on polynomial
 discrete Schwartz lattice spaces, sesquilinear duality and discrete Fourier convolution theorems,
 scalar-kernel specializations, and explicit Schwartz counterexamples for the un-swapped Clifford
 identities in Section 2.2 of Nelson Faustino, *On fractional semidiscrete Dirac operators of
-Lévy-Leblond type* (`arXiv:2105.00355v1`), under standard Lean axioms.
+Lévy-Leblond type* (`arXiv:2105.00355v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -57,7 +57,7 @@ Lévy-Leblond type* (`arXiv:2105.00355v1`), under standard Lean axioms.
 
 ## Formalization Notes
 
-* Section 2.2 (`LevyLeblond_Preprint.tex:392`, `arXiv:2105.00355v1`) writes the convolution
+* Section 2.2 (`LevyLeblond_Preprint.tex:392`, `arXiv:2105.00355v2`) writes the convolution
   duality identity as $\langle \Psi \star_h \Phi, g \rangle_h = \langle \Psi, \widetilde{\Phi}
   \star_h g \rangle_h$. Under eq. `discreteConvolution` (`(\Psi \star_h \Phi)(x) = \sum_y h^n
   \Phi(y)\Psi(x - y)`), $(\widetilde{\Phi} \star_h g)(z) = \sum_u h^n g(u)\widetilde{\Phi}(z - u)$
@@ -66,7 +66,7 @@ Lévy-Leblond type* (`arXiv:2105.00355v1`), under standard Lean axioms.
   fails. Reversing the right-hand convolution arguments to $g \star_h \widetilde{\Phi}$ yields the
   valid identity $\langle \Psi \star_h \Phi, g \rangle_h = \langle \Psi, g \star_h \widetilde{\Phi}
   \rangle_h$ (`lpInner_discreteConv_left`).
-* Section 2.2 (`LevyLeblond_Preprint.tex:396-403`, `arXiv:2105.00355v1`) writes
+* Section 2.2 (`LevyLeblond_Preprint.tex:396-403`, `arXiv:2105.00355v2`) writes
   $\mathcal{F}_h[\Psi \star_h \Phi] = (\mathcal{F}_h \Psi)(\mathcal{F}_h \Phi)$ on $Q_h$ (and writes
   $\langle \cdot, \cdot \rangle_h$ in place of $\langle \cdot, \cdot \rangle_{Q_h}$ at line 401).
   With the normalization $h^n / (2\pi)^{n/2}$ of eq. `discreteFh`, convolution carries a factor
@@ -953,7 +953,7 @@ private theorem discreteFourier_schwartzSingle_zero {n p q : ℕ} {h : ℝ} (hh 
 
 /-- Explicit `SchwartzLattice` counterexample to the un-swapped duality formula
 $\langle \Psi \star_h \Phi, g \rangle_h = \langle \Psi, \widetilde{\Phi} \star_h g \rangle_h$ in
-`LevyLeblond_Preprint.tex:392` (`arXiv:2105.00355v1`) for every $n \ge 1$ and $h > 0$. -/
+`LevyLeblond_Preprint.tex:392` (`arXiv:2105.00355v2`) for every $n \ge 1$ and $h > 0$. -/
 theorem discreteConv_duality_counterexample {n : ℕ} (hn : 1 ≤ n) {h : ℝ} (hh : 0 < h) :
     let Ψ : SchwartzLattice n h (ClComplex n n) := schwartzSingle n h 0 1
     let Φ : SchwartzLattice n h (ClComplex n n) :=
@@ -991,7 +991,7 @@ theorem discreteConv_duality_counterexample {n : ℕ} (hn : 1 ≤ n) {h : ℝ} (
 
 /-- Explicit `SchwartzLattice` counterexample at $\xi = 0 \in Q_h$ to the Fourier convolution
 formula $\mathcal{F}_h[\Psi \star_h \Phi] = (\mathcal{F}_h \Psi)(\mathcal{F}_h \Phi)$ in
-`LevyLeblond_Preprint.tex:402` (`arXiv:2105.00355v1`) for every $n \ge 1$ and $h > 0$, showing
+`LevyLeblond_Preprint.tex:402` (`arXiv:2105.00355v2`) for every $n \ge 1$ and $h > 0$, showing
 that both the missing $(2\pi)^{n/2}$ factor and the un-swapped Clifford factor order fail
 independently. -/
 theorem discreteFourier_discreteConv_counterexample {n : ℕ} (hn : 1 ≤ n) {h : ℝ} (hh : 0 < h) :

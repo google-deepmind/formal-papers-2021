@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Avijit Mandal, Rajarshi Bhattacharjee,
    Abhishek Sinha, "Optimizing Age-of-Information in Adversarial Environments with Channel State
-   Information", arXiv:2109.12353 (v1), https://arxiv.org/abs/2109.12353. Original paper
+   Information", arXiv:2109.12353 (v2), https://arxiv.org/abs/2109.12353. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.Tactic
 # Proposition 2 for $N = 3$ Users, Policy Existence, and Multi-Interval Non-Vacuity
 
 This module completes the competitive-ratio analysis of `MA-CSIT` for $N = 3$ users from
-Section III-B and the Appendix of arXiv:2109.12353v1 under standard Lean axioms:
+Section III-B and the Appendix of arXiv:2109.12353v2 under standard Lean axioms:
 
 - **Unconditional Horizon Proposition 2** (`prop2_threeUser_totalAoI_le_eight_thirds`): for any
   3-user channel sequence $\sigma$, any `MA-CSIT` policy $\pi_{\mathrm{MA}}$ from `initAge = 0`,

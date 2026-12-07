@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gennaro Auricchio, Luca Ferrarini, Stefano
    Gualandi, Greta Lanzarotto, Ludovico Pernazza, "A SAT Encoding to Compute Aperiodic Tiling
-   Rhythmic Canons", arXiv:2112.05249 (v2), https://arxiv.org/abs/2112.05249. Original paper
+   Rhythmic Canons", arXiv:2112.05249 (v1), https://arxiv.org/abs/2112.05249. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import PaperLib.Combinatorics.Additive.CyclicTiling
 # Rhythmic Canons, Periodicity, and Aperiodic Complements: Core Definitions
 
 This module formalizes the foundational definitions of Section 2 of Auricchio, Ferrarini,
-Gualandi, Lanzarotto, and Pernazza (`arXiv:2112.05249v2`): rhythms in `ZMod n`, the addition map
+Gualandi, Lanzarotto, and Pernazza (`arXiv:2112.05249v1`): rhythms in `ZMod n`, the addition map
 `σ : A × B → ZMod n`, sumsets and direct sums `A ⊕ B`, tiling rhythmic canons, voice-onset grids,
 periodic and aperiodic rhythms, characteristic polynomials, Vuza canons, maximal proper divisors
 `𝒟_n`, and the Aperiodic Tiling Complements Problem.

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Matthew E. Levine and Andrew M. Stuart, "A Framework for Machine Learning of Model Error in
-Dynamical Systems", arXiv:2107.06658 (v1), https://arxiv.org/abs/2107.06658. Original paper
+Dynamical Systems", arXiv:2107.06658 (v3), https://arxiv.org/abs/2107.06658. Original paper
 copyright (c) 2021 Matthew E. Levine and Andrew M. Stuart, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -22,7 +22,7 @@ Formalizes Section 5.3.2 (`\label{eq:hdag}`, `\label{eq:fgmdag2}`, `\label{eq:id
 Section 6.4 Examples 1 & 2 (`\label{eq:l63_4da}`, `\label{eq:l63_4db}`), and the vector-valued
 two-layer neural network approximation lemma in Section 8.3 (Appendix) (`\label{eq:ghapprox}`)
 of Matthew E. Levine and Andrew M. Stuart, *A Framework for Machine Learning of Model Error in
-Dynamical Systems* (`arXiv:2107.06658v1`):
+Dynamical Systems* (`arXiv:2107.06658v3`):
 
 1. **Invariant manifold identity (`\label{eq:identity}`) & Lorenz '63 examples**:
    `contDiff_errorTimeDerivField` (`C¹` regularity of `h†`),
@@ -50,7 +50,7 @@ Dynamical Systems* (`arXiv:2107.06658v1`):
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2107.06658v1`):
+Corresponds to `main.tex` (`arXiv:2107.06658v3`):
 * Section 5.3.2 (`\label{eq:hdag}`, `\label{eq:fgmdag2}`, `\label{eq:identity}`):
   `contDiff_errorTimeDerivField`, `hasDerivAt_error_discrepancy_augmented`,
   `coupledSol_lifted_solves_augmented`.

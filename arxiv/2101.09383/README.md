@@ -1,5 +1,7 @@
 # The Lightning Model (`arXiv:2101.09383`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 (`v4.36.0`, `module` system) of James T. Campbell, Alexandra Deane,
 and Anthony Quas, *The Lightning Model*
 (`Lightning_Model_revise_jtp.tex`, `arXiv:2101.09383`), proved under
@@ -92,7 +94,7 @@ All counterexamples, quantitative bounds, and amended statements cited below are
 - **Title**: *The Lightning Model*
 - **Author(s)**: James T. Campbell, Alexandra Deane, Anthony Quas
 - **Copyright**: Copyright © 2021 James T. Campbell, Alexandra Deane, Anthony Quas (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.09383 (`arXiv:2101.09383`); arXiv math.PR (2021)
+- **Source**: https://arxiv.org/abs/2101.09383 (`arXiv:2101.09383v3`); arXiv math.PR (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

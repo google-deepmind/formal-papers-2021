@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Trung Pham, Christopher Hoyle,
    "Reliability-based topology optimization under random-field material model",
-   arXiv:2112.14802, https://arxiv.org/abs/2112.14802. Original paper copyright (c) 2021 the
+   arXiv:2112.14802v1, https://arxiv.org/abs/2112.14802. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -11,25 +11,31 @@ module
 -/
 
 public import Papers.arxiv_2112_14802.TopologyOpt
+public import Papers.arxiv_2112_14802.PlaneStressQ1
 public import Papers.arxiv_2112_14802.KarhunenLoeve
 public import Papers.arxiv_2112_14802.HermiteSRS
+public import Papers.arxiv_2112_14802.InverseReliability
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import TauCeti.Probability.Distributions.Gaussian.Affine
 
 /-!
 # MBB and L-Shaped Beam Benchmarks
 
-Formalization of Section 4 benchmark specifications (Pham and Hoyle, `arXiv:2112.14802`),
+Formalization of Section 4 benchmark specifications (Pham and Hoyle, `arXiv:2112.14802v1`),
 covering common physical/SIMP/KL/SRS parameters, exact midpoint and monotonicity properties of
 the target reliability levels and uniform Young's modulus bounds, the `120 × 20` and `60 × 20`
 MBB symmetry reduction, the `60 × 60` L-shaped mesh with passive `30 × 30` void-quadrant pinning,
-and joint intended-domain non-vacuity and Section 5 monotonicity instantiations on concrete
-multi-DOF 2D `Q_1` bilinear finite-element meshes under standard Lean axioms.
+coupled vector 2D plane-stress `Q_1` finite-element meshes with physical beam boundary conditions,
+and joint intended-domain non-vacuity and Section 5 monotonicity instantiations under standard Lean
+axioms.
 
 ## Main declarations
 
@@ -45,28 +51,30 @@ multi-DOF 2D `Q_1` bilinear finite-element meshes under standard Lean axioms.
 - L-shaped beam void-quadrant pinning: `LShapeGridElem`, `lShapeAllowableDisp`, `lShapeCenter`,
   `IsLShapeVoidElem`, `card_lShapeVoidElems`, `card_lShapeActiveElems`, `pinLShapeVoid`,
   `lShape_volumeFraction_pinLShapeVoid_max`, `lShape_volumeFraction_pinLShapeVoid_mem_Icc`.
-- Concrete `Q_1` meshes and joint non-vacuity: `benchSmallQ1Mesh`, `lShapeFullQ1Mesh`,
-  `benchSquareQ1Mesh`, `benchSmallUnitQ1Mesh`, `lShapeUnitQ1Mesh`, `benchSmallFilteredDensity`,
-  `benchmark_joint_nonvacuity`, `benchmark_unitQ1_numeric_nonvacuity`.
+- Concrete `Q_1` meshes and joint non-vacuity: `benchSmallQ1Mesh`, `mbbHalfQ1Mesh`,
+  `mbbFullQ1Mesh`, `lShapeFullQ1Mesh`, `benchSquareQ1Mesh`, `benchSmallUnitQ1Mesh`,
+  `lShapeUnitQ1Mesh`, `benchSmallFilteredDensity`, `benchmark_joint_nonvacuity`,
+  `benchmark_unitQ1_numeric_nonvacuity` (and full-scale `60 × 20` MBB / `60 × 60` L-shaped
+  instantiations in `BenchmarkNonVacuity.lean`).
 
 ## Source correspondence
 
-- `rbto.tex`, Section 4 (`\label{results}`, lines 224–397):
+- `rbto.tex`, Section 4 (lines 224–397):
   - Common implementation settings (lines 75, 228–230, 246, 272): benchmark constants,
     constitutive plane-stress positive definiteness and isotropy, midpoint identity (line 324),
     target failure probabilities, exponential covariance PSD, and 17-point SRS regression.
-  - Section 4.1 (`\label{mbb}`, lines 231–239): `120 × 20` full MBB mesh, `60 × 20` symmetry
-    half-mesh, element centers, `u^0 = 170`, and exact reflection volume/volume-fraction scaling.
-  - Section 4.2 (`\label{L-shaped}`, lines 326–397): `60 × 60` L-shaped mesh (`3600` elements),
-    `u^0 = 100`, passive `30 × 30` void quadrant (`900` elements) pinned to `0.001`, active
-    region (`2700` elements), and achievable volume-fraction range `[1 / 1000, 3001 / 4000]`.
+  - Section 4.1 (lines 231–239): `120 × 20` full MBB mesh, `60 × 20` symmetry half-mesh,
+    element centers, `u^0 = 170`, and exact reflection volume/volume-fraction scaling.
+  - Section 4.2 (lines 326–397): `60 × 60` L-shaped mesh (`3600` elements), `u^0 = 100`, passive
+    `30 × 30` void quadrant (`900` elements) pinned to `0.001`, active region (`2700` elements),
+    and achievable volume-fraction range `[1 / 1000, 3001 / 4000]`.
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -95,86 +103,62 @@ section BenchmarkParameters
 
 /-- Isotropic Poisson's ratio `ν = 0.3` used in both numerical benchmarks. -/
 def benchPoissonsRatio : ℝ := 3 / 10
-
 /-- Definitional expansion of `benchPoissonsRatio`. -/
-theorem benchPoissonsRatio_def : benchPoissonsRatio = 3 / 10 := rfl
-
+theorem benchPoissonsRatio_def : benchPoissonsRatio = 3 / 10 := by rfl
 /-- SIMP penalization factor `p = 3` used in both numerical benchmarks. -/
 def benchSimpPenalty : ℝ := 3
-
 /-- Definitional expansion of `benchSimpPenalty`. -/
-theorem benchSimpPenalty_def : benchSimpPenalty = 3 := rfl
-
+theorem benchSimpPenalty_def : benchSimpPenalty = 3 := by rfl
 /-- Density-filter minimum length scale `r_min = 1.5` used in both numerical benchmarks. -/
 def benchFilterRadius : ℝ := 3 / 2
-
 /-- Definitional expansion of `benchFilterRadius`. -/
-theorem benchFilterRadius_def : benchFilterRadius = 3 / 2 := rfl
-
+theorem benchFilterRadius_def : benchFilterRadius = 3 / 2 := by rfl
 /-- Exponential covariance correlation lengths `l_1 = l_2 = 0.6`. -/
 def benchCorrLength : ℝ := 3 / 5
-
 /-- Definitional expansion of `benchCorrLength`. -/
-theorem benchCorrLength_def : benchCorrLength = 3 / 5 := rfl
-
+theorem benchCorrLength_def : benchCorrLength = 3 / 5 := by rfl
 /-- Lower density bound `ρ_min = 0.001` used in SIMP and void-region pinning. -/
 def benchMinDensity : ℝ := 1 / 1000
-
 /-- Definitional expansion of `benchMinDensity`. -/
-theorem benchMinDensity_def : benchMinDensity = 1 / 1000 := rfl
-
+theorem benchMinDensity_def : benchMinDensity = 1 / 1000 := by rfl
 /-- Truncated Karhunen–Loève expansion order `M = 2`. -/
 def benchKlOrder : ℕ := 2
-
 /-- Definitional expansion of `benchKlOrder`. -/
-theorem benchKlOrder_def : benchKlOrder = 2 := rfl
-
+theorem benchKlOrder_def : benchKlOrder = 2 := by rfl
 /-- Total-degree order `p_SRS = 3` of the Hermite stochastic response surface. -/
 def benchSrsOrder : ℕ := 3
-
 /-- Definitional expansion of `benchSrsOrder`. -/
-theorem benchSrsOrder_def : benchSrsOrder = 3 := rfl
-
+theorem benchSrsOrder_def : benchSrsOrder = 3 := by rfl
 /-- Number of stochastic response surface collocation points (`17`). -/
 def benchSrsCollocationCount : ℕ := 17
-
 /-- Definitional expansion of `benchSrsCollocationCount`. -/
-theorem benchSrsCollocationCount_def : benchSrsCollocationCount = 17 := rfl
-
+theorem benchSrsCollocationCount_def : benchSrsCollocationCount = 17 := by rfl
 /-- The three target reliability indices `{2.0, 2.5, 3.0}`. -/
 def benchReliabilityTargets : Fin 3 → ℝ := ![2, 5 / 2, 3]
-
 /-- Definitional expansion of `benchReliabilityTargets`. -/
-theorem benchReliabilityTargets_def : benchReliabilityTargets = ![2, 5 / 2, 3] := rfl
-
-@[simp, grind =] theorem benchReliabilityTargets_0 : benchReliabilityTargets 0 = 2 := rfl
-@[simp, grind =] theorem benchReliabilityTargets_1 : benchReliabilityTargets 1 = 5 / 2 := rfl
-@[simp, grind =] theorem benchReliabilityTargets_2 : benchReliabilityTargets 2 = 3 := rfl
-
+theorem benchReliabilityTargets_def : benchReliabilityTargets = ![2, 5 / 2, 3] := by rfl
+@[simp, grind =] theorem benchReliabilityTargets_0 : benchReliabilityTargets 0 = 2 := by rfl
+@[simp, grind =] theorem benchReliabilityTargets_1 : benchReliabilityTargets 1 = 5 / 2 := by rfl
+@[simp, grind =] theorem benchReliabilityTargets_2 : benchReliabilityTargets 2 = 3 := by rfl
 /-- The four uniform Young's modulus parameter pairs `(a, b)` in Section 4. -/
 def benchUniformBounds : Fin 4 → ℝ × ℝ :=
   ![(1, 11 / 10), (1, 13 / 10), (1, 15 / 10), (1, 17 / 10)]
-
 /-- Definitional expansion of `benchUniformBounds`. -/
 theorem benchUniformBounds_def :
-    benchUniformBounds = ![(1, 11 / 10), (1, 13 / 10), (1, 15 / 10), (1, 17 / 10)] := rfl
-
-@[simp, grind =] theorem benchUniformBounds_0 : benchUniformBounds 0 = (1, 11 / 10) := rfl
-@[simp, grind =] theorem benchUniformBounds_1 : benchUniformBounds 1 = (1, 13 / 10) := rfl
-@[simp, grind =] theorem benchUniformBounds_2 : benchUniformBounds 2 = (1, 15 / 10) := rfl
-@[simp, grind =] theorem benchUniformBounds_3 : benchUniformBounds 3 = (1, 17 / 10) := rfl
-
+    benchUniformBounds = ![(1, 11 / 10), (1, 13 / 10), (1, 15 / 10), (1, 17 / 10)] := by rfl
+@[simp, grind =] theorem benchUniformBounds_0 : benchUniformBounds 0 = (1, 11 / 10) := by rfl
+@[simp, grind =] theorem benchUniformBounds_1 : benchUniformBounds 1 = (1, 13 / 10) := by rfl
+@[simp, grind =] theorem benchUniformBounds_2 : benchUniformBounds 2 = (1, 15 / 10) := by rfl
+@[simp, grind =] theorem benchUniformBounds_3 : benchUniformBounds 3 = (1, 17 / 10) := by rfl
 /-- The four deterministic Young's moduli `{1.05, 1.15, 1.25, 1.35}` used in DTO comparisons. -/
 def benchDtoMeanModuli : Fin 4 → ℝ := ![21 / 20, 23 / 20, 25 / 20, 27 / 20]
-
 /-- Definitional expansion of `benchDtoMeanModuli`. -/
 theorem benchDtoMeanModuli_def :
-    benchDtoMeanModuli = ![21 / 20, 23 / 20, 25 / 20, 27 / 20] := rfl
-
-@[simp, grind =] theorem benchDtoMeanModuli_0 : benchDtoMeanModuli 0 = 21 / 20 := rfl
-@[simp, grind =] theorem benchDtoMeanModuli_1 : benchDtoMeanModuli 1 = 23 / 20 := rfl
-@[simp, grind =] theorem benchDtoMeanModuli_2 : benchDtoMeanModuli 2 = 25 / 20 := rfl
-@[simp, grind =] theorem benchDtoMeanModuli_3 : benchDtoMeanModuli 3 = 27 / 20 := rfl
+    benchDtoMeanModuli = ![21 / 20, 23 / 20, 25 / 20, 27 / 20] := by rfl
+@[simp, grind =] theorem benchDtoMeanModuli_0 : benchDtoMeanModuli 0 = 21 / 20 := by rfl
+@[simp, grind =] theorem benchDtoMeanModuli_1 : benchDtoMeanModuli 1 = 23 / 20 := by rfl
+@[simp, grind =] theorem benchDtoMeanModuli_2 : benchDtoMeanModuli 2 = 25 / 20 := by rfl
+@[simp, grind =] theorem benchDtoMeanModuli_3 : benchDtoMeanModuli 3 = 27 / 20 := by rfl
 
 /-- Plane-stress constitutive positive definiteness at `ν = benchPoissonsRatio` reduces to `0 < E`.
 -/
@@ -182,78 +166,63 @@ theorem posDef_planeStressStiffness2D_benchPoissonsRatio_iff (E : ℝ) :
     (Elasticity.planeStressStiffness2D E benchPoissonsRatio).PosDef ↔ 0 < E := by
   rw [Elasticity.posDef_planeStressStiffness2D_iff, benchPoissonsRatio_def]
   exact ⟨fun h ↦ h.1, fun hE ↦ ⟨hE, by norm_num, by norm_num⟩⟩
-
 /-- Plane-stress frame-rotation isotropy holds at `ν = benchPoissonsRatio` for all `E` and `θ`. -/
 theorem rotateStiffness2D_planeStressStiffness2D_benchPoissonsRatio (E θ : ℝ) :
     Elasticity.rotateStiffness2D (Elasticity.planeStressStiffness2D E benchPoissonsRatio) θ =
       Elasticity.planeStressStiffness2D E benchPoissonsRatio := by
   refine Elasticity.rotateStiffness2D_planeStressStiffness2D ?_ ?_ θ <;>
     (rw [benchPoissonsRatio_def]; norm_num)
-
 /-- SIMP-modulated plane-stress stiffness at `ν = benchPoissonsRatio` is PD whenever `0 < ρ` and
 `0 < E₀`. -/
 theorem posDef_planeStressStiffness2D_simp_bench {ρ E₀ : ℝ} (hρ : 0 < ρ) (hE : 0 < E₀) :
     (Elasticity.planeStressStiffness2D (simpModulus ρ E₀ benchSimpPenalty)
       benchPoissonsRatio).PosDef := by
   rw [posDef_planeStressStiffness2D_simpModulus_iff hρ hE, benchPoissonsRatio_def]; norm_num
-
 /-- Exact midpoint relation between the uniform Young's modulus bounds and DTO mean moduli. -/
 theorem benchUniformBounds_midpoint (k : Fin 4) :
     ((benchUniformBounds k).1 + (benchUniformBounds k).2) / 2 = benchDtoMeanModuli k := by
   fin_cases k <;> simp <;> norm_num
-
 /-- Strict positivity and strict ordering `0 < a < b` for every benchmark uniform pair `(a, b)`.
 -/
 theorem benchUniformBounds_pos_lt (k : Fin 4) :
     0 < (benchUniformBounds k).1 ∧ (benchUniformBounds k).1 < (benchUniformBounds k).2 := by
   fin_cases k <;> simp <;> norm_num
-
 /-- Lower endpoint of every benchmark uniform modulus pair equals `1`. -/
 theorem benchUniformBounds_fst_eq_one (k : Fin 4) : (benchUniformBounds k).1 = 1 := by
   fin_cases k <;> simp
-
 /-- Every benchmark uniform upper bound is at most `17 / 10`. -/
 theorem benchUniformBounds_snd_le (k : Fin 4) : (benchUniformBounds k).2 ≤ 17 / 10 := by
   fin_cases k <;> simp <;> norm_num
-
 /-- Every benchmark DTO mean modulus lies in `[1, 17 / 10]`. -/
 theorem benchDtoMeanModuli_mem_Icc (k : Fin 4) :
     benchDtoMeanModuli k ∈ Set.Icc (1 : ℝ) (17 / 10) := by
   fin_cases k <;> simp <;> constructor <;> norm_num
-
 /-- Strict monotonicity of the benchmark uniform upper bounds `b`. -/
 theorem strictMono_benchUniformBounds_upper :
     StrictMono (fun k : Fin 4 ↦ (benchUniformBounds k).2) := by
   intro i j hij; fin_cases i <;> fin_cases j <;> simp_all <;> norm_num
-
 /-- Strict monotonicity of the benchmark DTO mean moduli. -/
 theorem strictMono_benchDtoMeanModuli : StrictMono benchDtoMeanModuli := by
   intro i j hij; fin_cases i <;> fin_cases j <;> simp_all <;> norm_num
-
 /-- Strict monotonicity of the three benchmark target reliability indices `{2.0, 2.5, 3.0}`. -/
 theorem strictMono_benchReliabilityTargets : StrictMono benchReliabilityTargets := by
   intro i j hij; fin_cases i <;> fin_cases j <;> simp_all <;> norm_num
-
 /-- Strict positivity of every benchmark target reliability index. -/
 theorem benchReliabilityTargets_pos (k : Fin 3) : 0 < benchReliabilityTargets k := by
   fin_cases k <;> simp
-
 /-- Strict antitonicity of the induced benchmark target failure probabilities `Φ(-β)`. -/
 theorem strictAnti_targetFailureProb_bench :
     StrictAnti (fun k : Fin 3 ↦ targetFailureProb (benchReliabilityTargets k)) :=
   targetFailureProb_strictAnti.comp_strictMono strictMono_benchReliabilityTargets
-
 /-- Strict positivity of every benchmark target failure probability. -/
 theorem targetFailureProb_bench_pos (k : Fin 3) :
     0 < targetFailureProb (benchReliabilityTargets k) :=
   targetFailureProb_pos (benchReliabilityTargets k)
-
 /-- Every benchmark target failure probability is strictly less than `1 / 2` because `β > 0`. -/
 theorem targetFailureProb_bench_lt_half (k : Fin 3) :
     targetFailureProb (benchReliabilityTargets k) < 1 / 2 := by
   simpa only [targetFailureProb_zero] using
     targetFailureProb_strictAnti (benchReliabilityTargets_pos k)
-
 /-- Positive semidefiniteness of `expCov2D` at correlation lengths `benchCorrLength` on any
 finite set of 2D points. -/
 theorem posSemidef_expCov2D_benchCorrLength {ι : Type*} [Finite ι]
@@ -281,7 +250,7 @@ def benchSrsCollocationPts : Fin 17 → Fin 2 → ℝ :=
 /-- Definitional expansion of `benchSrsCollocationPts`. -/
 theorem benchSrsCollocationPts_def (q : Fin 17) :
     benchSrsCollocationPts q =
-      if h : (q : ℕ) < 10 then unisolventPtsN2P3 ⟨q.1, h⟩ else ![((q : ℕ) : ℝ), 4] := rfl
+      if h : (q : ℕ) < 10 then unisolventPtsN2P3 ⟨q.1, h⟩ else ![((q : ℕ) : ℝ), 4] := by rfl
 
 private lemma unisolventPtsN2P3_second_le_three (r : Fin 10) : unisolventPtsN2P3 r 1 ≤ 3 := by
   fin_cases r <;> simp [unisolventPtsN2P3_def] <;> norm_num
@@ -361,7 +330,7 @@ def mbbHalfCenter (e : MbbHalfElem) : EuclideanSpace ℝ (Fin 2) :=
 
 /-- Definitional expansion of `mbbHalfCenter`. -/
 theorem mbbHalfCenter_def (e : MbbHalfElem) :
-    mbbHalfCenter e = WithLp.toLp 2 ![((e.1 : ℕ) : ℝ) + 1 / 2, ((e.2 : ℕ) : ℝ) + 1 / 2] := rfl
+    mbbHalfCenter e = WithLp.toLp 2 ![((e.1 : ℕ) : ℝ) + 1 / 2, ((e.2 : ℕ) : ℝ) + 1 / 2] := by rfl
 
 /-- Element centroid coordinates `(i + 1/2, j + 1/2)` in `[0, 120] × [0, 20]` for the full MBB
 domain. -/
@@ -370,13 +339,13 @@ def mbbFullCenter (e : MbbFullElem) : EuclideanSpace ℝ (Fin 2) :=
 
 /-- Definitional expansion of `mbbFullCenter`. -/
 theorem mbbFullCenter_def (e : MbbFullElem) :
-    mbbFullCenter e = WithLp.toLp 2 ![((e.1 : ℕ) : ℝ) + 1 / 2, ((e.2 : ℕ) : ℝ) + 1 / 2] := rfl
+    mbbFullCenter e = WithLp.toLp 2 ![((e.1 : ℕ) : ℝ) + 1 / 2, ((e.2 : ℕ) : ℝ) + 1 / 2] := by rfl
 
 /-- Maximum allowable midpoint vertical displacement `u^0 = 170` for the MBB beam benchmark. -/
 def mbbAllowableDisp : ℝ := 170
 
 /-- Definitional expansion of `mbbAllowableDisp`. -/
-theorem mbbAllowableDisp_def : mbbAllowableDisp = 170 := rfl
+theorem mbbAllowableDisp_def : mbbAllowableDisp = 170 := by rfl
 
 /-- Horizontal reflection map lifting a `60 × 20` half-domain density `ρ_half` to a symmetric
 `120 × 20` full-domain density, matching `ρ_half (i, j)` for `i < 60` and `ρ_half (119 - i, j)`
@@ -389,7 +358,7 @@ def mirrorMbbDensity (ρ_half : MbbHalfElem → ℝ) (e : MbbFullElem) : ℝ :=
 theorem mirrorMbbDensity_def (ρ_half : MbbHalfElem → ℝ) (e : MbbFullElem) :
     mirrorMbbDensity ρ_half e =
       if h : (e.1 : ℕ) < 60 then ρ_half (⟨e.1, h⟩, e.2)
-      else ρ_half (⟨119 - (e.1 : ℕ), by omega⟩, e.2) := rfl
+      else ρ_half (⟨119 - (e.1 : ℕ), by omega⟩, e.2) := by rfl
 
 /-- Evaluation of `mirrorMbbDensity` on the left half `i < 60`. -/
 @[simp, grind =]
@@ -487,7 +456,8 @@ theorem meshVolume_mirrorMbbDensity_of_unitVol {Dof₁ Dof₂ : Type*} [Fintype 
     (hvol₁ : ∀ e, M_full.elemVol e = 1) (hvol₂ : ∀ e, M_half.elemVol e = 1)
     (ρ_half : MbbHalfElem → ℝ) :
     meshVolume M_full (mirrorMbbDensity ρ_half) = 2 * meshVolume M_half ρ_half := by
-  simp only [meshVolume_def, hvol₁, hvol₂, one_mul, sum_mirrorMbbDensity]
+  simp only [meshVolume_def M_full, meshVolume_def M_half, hvol₁, hvol₂, one_mul,
+    sum_mirrorMbbDensity]
 
 /-- Exact `volumeFraction` equality for any unit-volume MBB full and half `ElasticMesh`
 realizations. -/
@@ -521,7 +491,7 @@ beam. -/
 def lShapeAllowableDisp : ℝ := 100
 
 /-- Definitional expansion of `lShapeAllowableDisp`. -/
-theorem lShapeAllowableDisp_def : lShapeAllowableDisp = 100 := rfl
+theorem lShapeAllowableDisp_def : lShapeAllowableDisp = 100 := by rfl
 
 /-- Element centroid coordinates `(i + 1/2, j + 1/2)` in `[0, 60]²` for the L-shaped mesh. -/
 def lShapeCenter (e : LShapeGridElem) : EuclideanSpace ℝ (Fin 2) :=
@@ -529,22 +499,21 @@ def lShapeCenter (e : LShapeGridElem) : EuclideanSpace ℝ (Fin 2) :=
 
 /-- Definitional expansion of `lShapeCenter`. -/
 theorem lShapeCenter_def (e : LShapeGridElem) :
-    lShapeCenter e = WithLp.toLp 2 ![((e.1 : ℕ) : ℝ) + 1 / 2, ((e.2 : ℕ) : ℝ) + 1 / 2] := rfl
+    lShapeCenter e = WithLp.toLp 2 ![((e.1 : ℕ) : ℝ) + 1 / 2, ((e.2 : ℕ) : ℝ) + 1 / 2] := by rfl
 
 /-- Passive void-quadrant predicate identifying the removed upper-right `30 × 30` quadrant
 `30 ≤ e.1 ∧ 30 ≤ e.2` of the `60 × 60` L-shaped mesh. -/
 def IsLShapeVoidElem (e : LShapeGridElem) : Prop := 30 ≤ (e.1 : ℕ) ∧ 30 ≤ (e.2 : ℕ)
 
 /-- Decidability of `IsLShapeVoidElem`. -/
-instance : DecidablePred IsLShapeVoidElem := fun e ↦
+scoped instance instDecidablePredIsLShapeVoidElem : DecidablePred IsLShapeVoidElem := fun e ↦
   inferInstanceAs (Decidable (30 ≤ (e.1 : ℕ) ∧ 30 ≤ (e.2 : ℕ)))
 
 /-- Definitional expansion of `IsLShapeVoidElem`. -/
 theorem isLShapeVoidElem_def (e : LShapeGridElem) :
-    IsLShapeVoidElem e = (30 ≤ (e.1 : ℕ) ∧ 30 ≤ (e.2 : ℕ)) := rfl
+    IsLShapeVoidElem e = (30 ≤ (e.1 : ℕ) ∧ 30 ≤ (e.2 : ℕ)) := by rfl
 
 /-- Simp characterization of `IsLShapeVoidElem`. -/
-@[simp, grind =]
 theorem isLShapeVoidElem_iff (e : LShapeGridElem) :
     IsLShapeVoidElem e ↔ 30 ≤ (e.1 : ℕ) ∧ 30 ≤ (e.2 : ℕ) := Iff.rfl
 
@@ -594,7 +563,7 @@ def pinLShapeVoid (ρ : LShapeGridElem → ℝ) (e : LShapeGridElem) : ℝ :=
 /-- Definitional expansion of `pinLShapeVoid`. -/
 theorem pinLShapeVoid_def (ρ : LShapeGridElem → ℝ) (e : LShapeGridElem) :
     pinLShapeVoid ρ e =
-      if 30 ≤ (e.1 : ℕ) ∧ 30 ≤ (e.2 : ℕ) then benchMinDensity else ρ e := rfl
+      if 30 ≤ (e.1 : ℕ) ∧ 30 ≤ (e.2 : ℕ) then benchMinDensity else ρ e := by rfl
 
 /-- On passive void-quadrant elements, `pinLShapeVoid` evaluates to `benchMinDensity`. -/
 theorem pinLShapeVoid_of_void (ρ : LShapeGridElem → ℝ) {e : LShapeGridElem}
@@ -718,34 +687,93 @@ end LShapedBeam
 
 section ConcreteQ1AndNonVacuity
 
-/-- Concrete non-degenerate `3 × 3` bilinear `Q_1` finite-element mesh (`9` elements, `4`
-interior DOFs) constructed via `q1GridElasticMesh`. -/
-def benchSmallQ1Mesh : ElasticMesh (Fin 3 × Fin 3) (Fin 2 × Fin 2) :=
-  q1GridElasticMesh 2 0 one_pos
+/-- Lower bound `-1 < benchPoissonsRatio` required for plane-stress coercivity. -/
+theorem neg_one_lt_benchPoissonsRatio : -1 < benchPoissonsRatio := by
+  rw [benchPoissonsRatio_def]; norm_num
+/-- Upper bound `benchPoissonsRatio < 1` required for plane-stress coercivity. -/
+theorem benchPoissonsRatio_lt_one : benchPoissonsRatio < 1 := by
+  rw [benchPoissonsRatio_def]; norm_num
+
+/-- Concrete non-degenerate `3 × 3` coupled vector 2D plane-stress bilinear `Q_1` finite-element
+mesh (`9` elements, `ν = benchPoissonsRatio`, MBB half-symmetry BCs `mbbHalfFixed 3 3`). -/
+def benchSmallQ1Mesh : ElasticMesh (Fin 3 × Fin 3) (FreeGridDof 3 3 (mbbHalfFixed 3 3)) :=
+  planeStressQ1GridElasticMesh 3 3 (by decide) (by decide) (mbbHalfFixed 3 3)
+    (isRigidGridEliminating_mbbHalfFixed (by decide)) one_pos
+    neg_one_lt_benchPoissonsRatio benchPoissonsRatio_lt_one
 
 /-- Definitional expansion of `benchSmallQ1Mesh`. -/
-theorem benchSmallQ1Mesh_def : benchSmallQ1Mesh = q1GridElasticMesh 2 0 one_pos := rfl
+theorem benchSmallQ1Mesh_def :
+    benchSmallQ1Mesh = planeStressQ1GridElasticMesh 3 3 (by decide) (by decide)
+      (mbbHalfFixed 3 3) (isRigidGridEliminating_mbbHalfFixed (by decide)) one_pos
+      neg_one_lt_benchPoissonsRatio benchPoissonsRatio_lt_one := by rfl
 
-/-- Exact `60 × 60` bilinear `Q_1` finite-element mesh (`3600` elements, `3481` interior DOFs)
-constructed via `q1GridElasticMesh`. -/
-def lShapeFullQ1Mesh : ElasticMesh LShapeGridElem (Fin 59 × Fin 59) :=
-  q1GridElasticMesh 59 0 one_pos
+/-- Exact `60 × 20` MBB symmetry half-domain coupled vector 2D plane-stress `Q_1` finite-element
+mesh (`1200` elements, `ν = benchPoissonsRatio`, symmetry + roller BCs `mbbHalfFixed 60 20`). -/
+def mbbHalfQ1Mesh : ElasticMesh MbbHalfElem (FreeGridDof 60 20 (mbbHalfFixed 60 20)) :=
+  planeStressQ1GridElasticMesh 60 20 (by decide) (by decide) (mbbHalfFixed 60 20)
+    (isRigidGridEliminating_mbbHalfFixed (by decide)) one_pos
+    neg_one_lt_benchPoissonsRatio benchPoissonsRatio_lt_one
+
+/-- Definitional expansion of `mbbHalfQ1Mesh`. -/
+theorem mbbHalfQ1Mesh_def :
+    mbbHalfQ1Mesh = planeStressQ1GridElasticMesh 60 20 (by decide) (by decide)
+      (mbbHalfFixed 60 20) (isRigidGridEliminating_mbbHalfFixed (by decide)) one_pos
+      neg_one_lt_benchPoissonsRatio benchPoissonsRatio_lt_one := by rfl
+
+/-- Exact `120 × 20` full MBB beam coupled vector 2D plane-stress `Q_1` finite-element mesh
+(`2400` elements, `ν = benchPoissonsRatio`, simply-supported BCs `mbbFullFixed 120 20`). -/
+def mbbFullQ1Mesh : ElasticMesh MbbFullElem (FreeGridDof 120 20 (mbbFullFixed 120 20)) :=
+  planeStressQ1GridElasticMesh 120 20 (by decide) (by decide) (mbbFullFixed 120 20)
+    (isRigidGridEliminating_mbbFullFixed (by decide)) one_pos
+    neg_one_lt_benchPoissonsRatio benchPoissonsRatio_lt_one
+
+/-- Definitional expansion of `mbbFullQ1Mesh`. -/
+theorem mbbFullQ1Mesh_def :
+    mbbFullQ1Mesh = planeStressQ1GridElasticMesh 120 20 (by decide) (by decide)
+      (mbbFullFixed 120 20) (isRigidGridEliminating_mbbFullFixed (by decide)) one_pos
+      neg_one_lt_benchPoissonsRatio benchPoissonsRatio_lt_one := by rfl
+
+/-- Exact `60 × 60` L-shaped beam coupled vector 2D plane-stress bilinear `Q_1` finite-element
+mesh (`3600` elements, `ν = benchPoissonsRatio`, top-edge clamping `lShapeFixed 60 60 30`). -/
+def lShapeFullQ1Mesh : ElasticMesh LShapeGridElem (FreeGridDof 60 60 (lShapeFixed 60 60 30)) :=
+  planeStressQ1GridElasticMesh 60 60 (by decide) (by decide) (lShapeFixed 60 60 30)
+    (isRigidGridEliminating_lShapeFixed (by decide) (by decide)) one_pos
+    neg_one_lt_benchPoissonsRatio benchPoissonsRatio_lt_one
 
 /-- Definitional expansion of `lShapeFullQ1Mesh`. -/
-theorem lShapeFullQ1Mesh_def : lShapeFullQ1Mesh = q1GridElasticMesh 59 0 one_pos := rfl
+theorem lShapeFullQ1Mesh_def :
+    lShapeFullQ1Mesh = planeStressQ1GridElasticMesh 60 60 (by decide) (by decide)
+      (lShapeFixed 60 60 30) (isRigidGridEliminating_lShapeFixed (by decide) (by decide)) one_pos
+      neg_one_lt_benchPoissonsRatio benchPoissonsRatio_lt_one := by rfl
 
-/-- General `(m + 2) × (m + 2)` multi-DOF square bilinear `Q_1` finite-element mesh constructed
-via `q1GridElasticMesh`. -/
+/-- Maximum achievable `volumeFraction` on the coupled `60 × 60` mesh `lShapeFullQ1Mesh` under
+void pinning is `3001 / 4000`. -/
+theorem lShapeFullQ1Mesh_volumeFraction_max :
+    volumeFraction lShapeFullQ1Mesh (pinLShapeVoid (fun _ ↦ 1)) = 3001 / 4000 := by
+  have hvol : ∀ e : LShapeGridElem, lShapeFullQ1Mesh.elemVol e = 1 := fun e ↦ by
+    rw [lShapeFullQ1Mesh_def, planeStressQ1GridElasticMesh_elemVol, one_pow]
+  have htot : (∑ e : LShapeGridElem, lShapeFullQ1Mesh.elemVol e) = 3600 := by simp [hvol]
+  rw [volumeFraction_def, meshVolume_def, htot]
+  simpa only [hvol, one_mul] using lShape_volumeFraction_pinLShapeVoid_max
+
+/-- General `(m + 2) × (m + 2)` multi-DOF coupled vector 2D plane-stress bilinear `Q_1`
+finite-element mesh (`ν = benchPoissonsRatio`, `mbbHalfFixed`). -/
 def benchSquareQ1Mesh (m : ℕ) :
-    ElasticMesh (Fin (m + 2) × Fin (m + 2)) (Fin (m + 1) × Fin (m + 1)) :=
-  q1GridElasticMesh (m + 1) 0 one_pos
+    ElasticMesh (Fin (m + 2) × Fin (m + 2))
+      (FreeGridDof (m + 2) (m + 2) (mbbHalfFixed (m + 2) (m + 2))) :=
+  planeStressQ1GridElasticMesh (m + 2) (m + 2) (Nat.succ_pos _) (Nat.succ_pos _)
+    (mbbHalfFixed (m + 2) (m + 2)) (isRigidGridEliminating_mbbHalfFixed (Nat.succ_pos _)) one_pos
+    neg_one_lt_benchPoissonsRatio benchPoissonsRatio_lt_one
 
 /-- Definitional expansion of `benchSquareQ1Mesh`. -/
 theorem benchSquareQ1Mesh_def (m : ℕ) :
-    benchSquareQ1Mesh m = q1GridElasticMesh (m + 1) 0 one_pos := rfl
+    benchSquareQ1Mesh m = planeStressQ1GridElasticMesh (m + 2) (m + 2) (Nat.succ_pos _)
+      (Nat.succ_pos _) (mbbHalfFixed (m + 2) (m + 2))
+      (isRigidGridEliminating_mbbHalfFixed (Nat.succ_pos _)) one_pos
+      neg_one_lt_benchPoissonsRatio benchPoissonsRatio_lt_one := by rfl
 
-/-- Transparent unit-volume `3 × 3` `Q_1` bilinear mesh built directly from `q1CellUnitStiffness`
-and `Matrix.q1Stiffness2D`. -/
+/-- Auxiliary scalar `3 × 3` unit-volume `Q_1` bilinear mesh built directly from
+`q1CellUnitStiffness` and `Matrix.q1Stiffness2D` for explicit DST-I spectral numerics. -/
 def benchSmallUnitQ1Mesh : ElasticMesh (Fin 3 × Fin 3) (Fin 2 × Fin 2) where
   elemVol := fun _ ↦ 1
   unitStiffness := fun e ↦ q1CellUnitStiffness 2 0 1 e.1 e.2
@@ -754,7 +782,7 @@ def benchSmallUnitQ1Mesh : ElasticMesh (Fin 3 × Fin 3) (Fin 2 × Fin 2) where
   sum_unitStiffness_posDef := by
     rw [sum_q1CellUnitStiffness_eq_q1Stiffness2D]; exact Matrix.posDef_q1Stiffness2D 2 one_pos
 
-/-- Transparent unit-volume `60 × 60` `Q_1` bilinear mesh on `LShapeGridElem` built directly
+/-- Auxiliary scalar `60 × 60` unit-volume `Q_1` bilinear mesh on `LShapeGridElem` built directly
 from `q1CellUnitStiffness`. -/
 def lShapeUnitQ1Mesh : ElasticMesh LShapeGridElem (Fin 59 × Fin 59) where
   elemVol := fun _ ↦ 1
@@ -779,7 +807,7 @@ def benchSmallCenter (e : Fin 3 × Fin 3) : EuclideanSpace ℝ (Fin 2) :=
 
 /-- Definitional expansion of `benchSmallCenter`. -/
 theorem benchSmallCenter_def (e : Fin 3 × Fin 3) :
-    benchSmallCenter e = WithLp.toLp 2 ![((e.1 : ℕ) : ℝ) + 1 / 2, ((e.2 : ℕ) : ℝ) + 1 / 2] := rfl
+    benchSmallCenter e = WithLp.toLp 2 ![((e.1 : ℕ) : ℝ) + 1 / 2, ((e.2 : ℕ) : ℝ) + 1 / 2] := by rfl
 
 /-- Raw non-constant admissible density field on the `3 × 3` grid (`1 / 2` at `(0, 0)`, `1`
 elsewhere). -/
@@ -787,7 +815,7 @@ def benchSmallRawDensity (e : Fin 3 × Fin 3) : ℝ := if e = (0, 0) then 1 / 2 
 
 /-- Definitional expansion of `benchSmallRawDensity`. -/
 theorem benchSmallRawDensity_def (e : Fin 3 × Fin 3) :
-    benchSmallRawDensity e = if e = (0, 0) then 1 / 2 else 1 := rfl
+    benchSmallRawDensity e = if e = (0, 0) then 1 / 2 else 1 := by rfl
 
 /-- Filtered density field on any `3 × 3` `ElasticMesh` produced by applying the cone density
 filter (`r_min = 1.5`) to `benchSmallRawDensity`. -/
@@ -797,7 +825,7 @@ def benchSmallFilteredDensity (elemVol : Fin 3 × Fin 3 → ℝ) (e : Fin 3 × F
 /-- Definitional expansion of `benchSmallFilteredDensity`. -/
 theorem benchSmallFilteredDensity_def (elemVol : Fin 3 × Fin 3 → ℝ) (e : Fin 3 × Fin 3) :
     benchSmallFilteredDensity elemVol e =
-      filteredDensity benchSmallCenter elemVol benchFilterRadius benchSmallRawDensity e := rfl
+      filteredDensity benchSmallCenter elemVol benchFilterRadius benchSmallRawDensity e := by rfl
 
 private lemma benchSmallRawDensity_admissible :
     IsAdmissibleDensity benchMinDensity benchSmallRawDensity := by
@@ -874,11 +902,16 @@ theorem benchSmallFilteredDensity_nonconst {elemVol : Fin 3 × Fin 3 → ℝ}
   rw [benchSmallFilteredDensity_two_two hvol]
   exact (benchSmallFilteredDensity_zero_zero_lt_one hvol).ne
 
-/-- Existence of the first two cosine eigenfrequencies and strictly positive tensor-product
-Fredholm eigenvalues for `expCov2D benchCorrLength benchCorrLength` on `[0, 3]²`. -/
+/-- Existence of the first two cosine eigenfrequencies and strictly positive, distinct,
+normalized, and $L^2([0, 3]^2)$-orthogonal tensor-product Fredholm eigenpairs for
+`expCov2D benchCorrLength benchCorrLength` on `[0, 3]²`. -/
 theorem exists_benchExpCov2D_eigenmodes :
     ∃ (lam : Fin 2 → ℝ) (φ : Fin 2 → EuclideanSpace ℝ (Fin 2) → ℝ),
       (∀ i, 0 < lam i) ∧
+      lam 0 ≠ lam 1 ∧
+      (∀ i, φ i (WithLp.toLp 2 ![3 / 2, 3 / 2]) = 1) ∧
+      (∫ x₁ in (0 : ℝ)..3, ∫ x₂ in (0 : ℝ)..3,
+        φ 0 (WithLp.toLp 2 ![x₁, x₂]) * φ 1 (WithLp.toLp 2 ![x₁, x₂]) = 0) ∧
       (∀ (i : Fin 2) (s : EuclideanSpace ℝ (Fin 2)),
         s 0 ∈ Set.Icc (0 : ℝ) 3 → s 1 ∈ Set.Icc (0 : ℝ) 3 →
         ∫ x₁ in (0 : ℝ)..3, ∫ x₂ in (0 : ℝ)..3,
@@ -886,65 +919,107 @@ theorem exists_benchExpCov2D_eigenmodes :
             φ i (WithLp.toLp 2 ![x₁, x₂]) = lam i * φ i s) := by
   have ha : (0 : ℝ) < 3 / 2 := by norm_num
   have hl : 0 < benchCorrLength := by rw [benchCorrLength_def]; norm_num
-  obtain ⟨ω₁, _, hω₁_eq, _⟩ := exists_expCov1D_cos_eigenfreq ha hl
+  obtain ⟨ω₁, hω₁_mem, hω₁_eq, _⟩ := exists_expCov1D_cos_eigenfreq ha hl
   let g : ℝ → ℝ := fun ω ↦ benchCorrLength * ω * Real.sin (ω * (3 / 2)) - Real.cos (ω * (3 / 2))
   have hg_lo : 0 < g (Real.pi / (3 / 2)) := by
     simp [g, show Real.pi / (3 / 2) * (3 / 2) = Real.pi by ring]
   have hg_hi : g (3 * Real.pi / (2 * (3 / 2))) < 0 := by
-    have harg : 3 * Real.pi / (2 * (3 / 2)) * (3 / 2) = 3 * Real.pi / 2 := by ring
-    have hsin : Real.sin (3 * Real.pi / 2) = -1 := by
-      rw [show (3 * Real.pi / 2 : ℝ) = Real.pi / 2 + Real.pi by ring, Real.sin_add_pi,
-        Real.sin_pi_div_two]
-    have hcos : Real.cos (3 * Real.pi / 2) = 0 := by
-      rw [show (3 * Real.pi / 2 : ℝ) = Real.pi / 2 + Real.pi by ring, Real.cos_add_pi,
-        Real.cos_pi_div_two, neg_zero]
-    simp only [g, harg, hsin, hcos, mul_neg_one, sub_zero, neg_lt_zero]
-    have hpi : 0 < Real.pi := Real.pi_pos; positivity
-  obtain ⟨ω₂, _, hω₂_sub⟩ := intermediate_value_Ioo' (by nlinarith [Real.pi_pos])
+    dsimp only [g]
+    rw [show 3 * Real.pi / (2 * (3 / 2)) * (3 / 2) = Real.pi / 2 + Real.pi by ring,
+      Real.sin_add_pi, Real.sin_pi_div_two, Real.cos_add_pi, Real.cos_pi_div_two]
+    nlinarith [hl, Real.pi_pos]
+  obtain ⟨ω₂, hω₂_mem, hω₂_sub⟩ := intermediate_value_Ioo' (by nlinarith [Real.pi_pos])
     (by fun_prop : Continuous g).continuousOn ⟨hg_hi, hg_lo⟩
   have hω₂_eq := sub_eq_zero.mp hω₂_sub
+  have hω_lt : ω₁ < ω₂ := by linarith [hω₁_mem.2, hω₂_mem.1, Real.pi_pos]
   let lam₁ := 2 * benchCorrLength / (1 + benchCorrLength ^ 2 * ω₁ ^ 2)
   let lam₂ := 2 * benchCorrLength / (1 + benchCorrLength ^ 2 * ω₂ ^ 2)
   have hlam₁_pos : 0 < lam₁ := by dsimp [lam₁]; positivity
   have hlam₂_pos : 0 < lam₂ := by dsimp [lam₂]; positivity
+  have hω_sq_lt : ω₁ ^ 2 < ω₂ ^ 2 := by nlinarith [hω₁_mem.1, hω_lt]
+  have hlam_lt : lam₂ < lam₁ := div_lt_div_of_pos_left (by positivity) (by positivity)
+    (by nlinarith [hω_sq_lt, sq_pos_of_pos hl])
   let ψ : Fin 2 → ℝ → ℝ :=
     ![fun x ↦ Real.cos (ω₁ * (x - 3 / 2)), fun x ↦ Real.cos (ω₂ * (x - 3 / 2))]
   let lam : Fin 2 → ℝ := ![lam₁ * lam₁, lam₂ * lam₁]
   let φ : Fin 2 → EuclideanSpace ℝ (Fin 2) → ℝ :=
     ![fun s ↦ ψ 0 (s 0) * ψ 0 (s 1), fun s ↦ ψ 1 (s 0) * ψ 0 (s 1)]
+  have hlam_ne : lam 0 ≠ lam 1 := (mul_lt_mul_of_pos_right hlam_lt hlam₁_pos).ne'
+  have hnorm : ∀ i, φ i (WithLp.toLp 2 ![3 / 2, 3 / 2]) = 1 := fun i ↦ by
+    fin_cases i <;> simp [φ, ψ]
+  have horth_1d : ∫ x in (0 : ℝ)..3, ψ 0 x * ψ 1 x = 0 := by
+    let F : ℝ → ℝ := fun t ↦ ω₂ * Real.cos (ω₁ * t) * Real.sin (ω₂ * t) -
+      ω₁ * Real.sin (ω₁ * t) * Real.cos (ω₂ * t)
+    have hF : ∀ u : ℝ, HasDerivAt F
+        ((ω₂ ^ 2 - ω₁ ^ 2) * (Real.cos (ω₁ * u) * Real.cos (ω₂ * u))) u := fun u ↦ by
+      have hcs : ∀ ω : ℝ, HasDerivAt (fun t ↦ Real.cos (ω * t)) (-Real.sin (ω * u) * ω) u ∧
+          HasDerivAt (fun t ↦ Real.sin (ω * t)) (Real.cos (ω * u) * ω) u := fun ω ↦
+        ⟨by simpa only [id_eq, mul_one] using ((hasDerivAt_id u).const_mul ω).cos,
+          by simpa only [id_eq, mul_one] using ((hasDerivAt_id u).const_mul ω).sin⟩
+      convert (((hcs ω₁).1.const_mul ω₂).mul (hcs ω₂).2).sub
+        (((hcs ω₁).2.const_mul ω₁).mul (hcs ω₂).1) using 1; ring
+    have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt (fun u _ ↦ hF u)
+      ((by fun_prop : Continuous _).intervalIntegrable (-(3 / 2 : ℝ)) (3 / 2))
+    rw [intervalIntegral.integral_const_mul] at hftc
+    have hFa : benchCorrLength * F (3 / 2) = 0 := by
+      have h1 : benchCorrLength * F (3 / 2) =
+          (benchCorrLength * ω₂ * Real.sin (ω₂ * (3 / 2))) * Real.cos (ω₁ * (3 / 2)) -
+          (benchCorrLength * ω₁ * Real.sin (ω₁ * (3 / 2))) * Real.cos (ω₂ * (3 / 2)) := by
+        dsimp only [F]; ring
+      rw [h1, hω₂_eq, hω₁_eq]; ring
+    have hFa0 : F (3 / 2) = 0 := (mul_eq_zero.mp hFa).resolve_left hl.ne'
+    have hFneg : F (-(3 / 2)) = -F (3 / 2) := by
+      simp only [F, mul_neg, Real.cos_neg, Real.sin_neg]; ring
+    have hsym_zero : ∫ u in (-(3 / 2 : ℝ))..(3 / 2), Real.cos (ω₁ * u) * Real.cos (ω₂ * u) = 0 := by
+      have hmul : (ω₂ ^ 2 - ω₁ ^ 2) *
+          ∫ u in (-(3 / 2 : ℝ))..(3 / 2), Real.cos (ω₁ * u) * Real.cos (ω₂ * u) = 0 := by
+        rw [hftc, hFneg, hFa0]; ring
+      exact (mul_eq_zero.mp hmul).resolve_left (by nlinarith [hω₁_mem.1, hω_lt])
+    have hsub := intervalIntegral.integral_comp_sub_right (a := (0 : ℝ)) (b := (3 : ℝ))
+      (fun u ↦ Real.cos (ω₁ * u) * Real.cos (ω₂ * u)) (3 / 2)
+    rw [show (0 : ℝ) - 3 / 2 = -(3 / 2) by norm_num,
+      show (3 : ℝ) - 3 / 2 = 3 / 2 by norm_num] at hsub
+    simpa [ψ] using hsub.trans hsym_zero
+  have horth_2d : ∫ x₁ in (0 : ℝ)..3, ∫ x₂ in (0 : ℝ)..3,
+      φ 0 (WithLp.toLp 2 ![x₁, x₂]) * φ 1 (WithLp.toLp 2 ![x₁, x₂]) = 0 := by
+    have hrew : ∀ x₁ : ℝ, (∫ x₂ in (0 : ℝ)..3,
+          φ 0 (WithLp.toLp 2 ![x₁, x₂]) * φ 1 (WithLp.toLp 2 ![x₁, x₂])) =
+        (ψ 0 x₁ * ψ 1 x₁) * ∫ x₂ in (0 : ℝ)..3, ψ 0 x₂ * ψ 0 x₂ := fun x₁ ↦ by
+      rw [← intervalIntegral.integral_const_mul]
+      refine intervalIntegral.integral_congr fun x₂ _ ↦ ?_
+      simp only [φ, Matrix.cons_val_zero, Matrix.cons_val_one]; ring
+    simp_rw [hrew, intervalIntegral.integral_mul_const, horth_1d, zero_mul]
   have h1d : ∀ (k : Fin 2) (s : ℝ), s ∈ Set.Icc (0 : ℝ) 3 →
       ∫ t in (0 : ℝ)..3, expCov1D benchCorrLength s t * ψ k t =
-        (if k = 0 then lam₁ else lam₂) * ψ k s := by
-    intro k s hs
+        (if k = 0 then lam₁ else lam₂) * ψ k s := fun k s hs ↦ by
     have hs' : s - 3 / 2 ∈ Set.Icc (-(3 / 2 : ℝ)) (3 / 2) :=
       ⟨by linarith [hs.1], by linarith [hs.2]⟩
+    have hsub := intervalIntegral.integral_comp_sub_right (a := (0 : ℝ)) (b := (3 : ℝ))
+      (fun u ↦ expCov1D benchCorrLength (s - 3 / 2) u *
+        Real.cos ((if k = 0 then ω₁ else ω₂) * u)) (3 / 2)
+    rw [show (0 : ℝ) - 3 / 2 = -(3 / 2) by norm_num,
+      show (3 : ℝ) - 3 / 2 = 3 / 2 by norm_num] at hsub
     have hshift : (∫ t in (0 : ℝ)..3, expCov1D benchCorrLength s t * ψ k t) =
         ∫ u in (-(3 / 2 : ℝ))..(3 / 2), expCov1D benchCorrLength (s - 3 / 2) u *
             Real.cos ((if k = 0 then ω₁ else ω₂) * u) := by
-      have hsub := intervalIntegral.integral_comp_sub_right (a := (0 : ℝ)) (b := (3 : ℝ))
-        (fun u ↦ expCov1D benchCorrLength (s - 3 / 2) u *
-          Real.cos ((if k = 0 then ω₁ else ω₂) * u)) (3 / 2)
-      rw [show (0 : ℝ) - 3 / 2 = -(3 / 2) by norm_num,
-        show (3 : ℝ) - 3 / 2 = 3 / 2 by norm_num] at hsub
-      rw [← hsub]
-      refine intervalIntegral.integral_congr fun t _ ↦ ?_
-      have hcov : expCov1D benchCorrLength (s - 3 / 2) (t - 3 / 2) =
-          expCov1D benchCorrLength s t := by simp only [expCov1D_apply]; congr 2; ring_nf
-      rw [hcov]; fin_cases k <;> simp [ψ]
+      rw [← hsub]; refine intervalIntegral.integral_congr fun t _ ↦ ?_
+      rw [show expCov1D benchCorrLength (s - 3 / 2) (t - 3 / 2) =
+        expCov1D benchCorrLength s t by simp only [expCov1D_apply]; congr 2; ring_nf]
+      fin_cases k <;> simp [ψ]
     rw [hshift]; fin_cases k
     · simpa [ψ] using intervalIntegral_expCov1D_mul_cos hl.ne' hω₁_eq hs'
     · simpa [ψ] using intervalIntegral_expCov1D_mul_cos hl.ne' hω₂_eq hs'
-  refine ⟨lam, φ, fun i ↦ by
+  have hlam_pos : ∀ i, 0 < lam i := fun i ↦ by
     fin_cases i
     · exact mul_pos hlam₁_pos hlam₁_pos
-    · exact mul_pos hlam₂_pos hlam₁_pos, ?_⟩
+    · exact mul_pos hlam₂_pos hlam₁_pos
+  refine ⟨lam, φ, hlam_pos, hlam_ne, hnorm, horth_2d, ?_⟩
   intro i s hs0 hs1
   have hinner : ∀ x₁ : ℝ, (∫ x₂ in (0 : ℝ)..3,
         expCov2D benchCorrLength benchCorrLength s (WithLp.toLp 2 ![x₁, x₂]) *
           φ i (WithLp.toLp 2 ![x₁, x₂])) =
       (expCov1D benchCorrLength (s 0) x₁ * ψ (if i = 0 then 0 else 1) x₁) *
-        (lam₁ * ψ 0 (s 1)) := by
-    intro x₁
+        (lam₁ * ψ 0 (s 1)) := fun x₁ ↦ by
     have hrew : (fun x₂ ↦ expCov2D benchCorrLength benchCorrLength s (WithLp.toLp 2 ![x₁, x₂]) *
           φ i (WithLp.toLp 2 ![x₁, x₂])) =
         fun x₂ ↦ (expCov1D benchCorrLength (s 0) x₁ * ψ (if i = 0 then 0 else 1) x₁) *
@@ -954,12 +1029,13 @@ theorem exists_benchExpCov2D_eigenmodes :
     have h1 := h1d 0 (s 1) hs1; simp only [↓reduceIte] at h1; rw [h1]
   simp_rw [hinner]; rw [intervalIntegral.integral_mul_const]
   fin_cases i
-  · change (∫ x in (0 : ℝ)..3, expCov1D benchCorrLength (s 0) x * ψ 0 x) *
+  · have h0 := h1d 0 (s 0) hs0; simp only [↓reduceIte] at h0
+    change (∫ x in (0 : ℝ)..3, expCov1D benchCorrLength (s 0) x * ψ 0 x) *
       (lam₁ * ψ 0 (s 1)) = lam 0 * φ 0 s
-    have h0 := h1d 0 (s 0) hs0; simp only [↓reduceIte] at h0; rw [h0]; simp [lam, φ, ψ]; ring
-  · change (∫ x in (0 : ℝ)..3, expCov1D benchCorrLength (s 0) x * ψ 1 x) *
+    rw [h0]; simp [lam, φ, ψ]; ring
+  · have h1 := h1d 1 (s 0) hs0; simp only [Fin.reduceEq, ↓reduceIte] at h1
+    change (∫ x in (0 : ℝ)..3, expCov1D benchCorrLength (s 0) x * ψ 1 x) *
       (lam₁ * ψ 0 (s 1)) = lam 1 * φ 1 s
-    have h1 := h1d 1 (s 0) hs0; simp only [Fin.reduceEq, ↓reduceIte] at h1
     rw [h1]; simp [lam, φ, ψ]; ring
 
 /-- Truncated 2-mode Karhunen–Loève random field on `EuclideanSpace ℝ (Fin 2)`. -/
@@ -973,7 +1049,7 @@ theorem benchKlRandomField_def {Ω : Type*} (Ξ : Ω → EuclideanSpace ℝ (Fin
     (lam : Fin 2 → ℝ) (e : Fin 2 → EuclideanSpace ℝ (Fin 2) → ℝ)
     (ω : Ω) (x : EuclideanSpace ℝ (Fin 2)) :
     benchKlRandomField Ξ lam e ω x =
-      klTruncatedField (fun _ ↦ 0) lam (fun i ω ↦ Ξ ω i) e ω x := rfl
+      klTruncatedField (fun _ ↦ 0) lam (fun i ω ↦ Ξ ω i) e ω x := by rfl
 
 /-- Uniform-CDF random Young's modulus field `E(ω, el) = a + (b - a) * Φ(y(ω, center el))`. -/
 def benchUniformModulusField {Ω Elem : Type*} (Ξ : Ω → EuclideanSpace ℝ (Fin 2))
@@ -986,7 +1062,7 @@ theorem benchUniformModulusField_def {Ω Elem : Type*} (Ξ : Ω → EuclideanSpa
     (lam : Fin 2 → ℝ) (e : Fin 2 → EuclideanSpace ℝ (Fin 2) → ℝ)
     (center : Elem → EuclideanSpace ℝ (Fin 2)) (a b : ℝ) (ω : Ω) (el : Elem) :
     benchUniformModulusField Ξ lam e center a b ω el =
-      a + (b - a) * cdf (gaussianReal 0 1) (benchKlRandomField Ξ lam e ω (center el)) := rfl
+      a + (b - a) * cdf (gaussianReal 0 1) (benchKlRandomField Ξ lam e ω (center el)) := by rfl
 
 /-- Pointwise bounds `a ≤ E(ω, el) ≤ b` for `benchUniformModulusField` whenever `a ≤ b`. -/
 theorem benchUniformModulusField_mem_Icc {Ω Elem : Type*} (Ξ : Ω → EuclideanSpace ℝ (Fin 2))
@@ -1000,96 +1076,6 @@ theorem benchUniformModulusField_mem_Icc {Ω Elem : Type*} (Ξ : Ω → Euclidea
     (benchKlRandomField Ξ lam e ω (center el))
   exact ⟨by linarith [mul_nonneg (sub_nonneg.mpr hab) hΦ_pos.le],
     by nlinarith [sub_nonneg.mpr hab]⟩
-
-private lemma poissonTridiagEigenvalue_two_val (k : Fin 2) :
-    poissonTridiagEigenvalue 2 k = if k = 0 then 1 else 3 := by
-  rw [poissonTridiagEigenvalue_apply]; fin_cases k
-  · rw [show Real.pi * ((0 : ℕ) + 1 : ℝ) / ((2 : ℕ) + 1 : ℝ) = Real.pi / 3 by ring,
-      Real.cos_pi_div_three]; norm_num
-  · rw [show Real.pi * ((1 : ℕ) + 1 : ℝ) / ((2 : ℕ) + 1 : ℝ) = Real.pi - Real.pi / 3 by ring,
-      Real.cos_pi_sub, Real.cos_pi_div_three]; norm_num
-
-private lemma massTridiagEigenvalue_two_val (k : Fin 2) :
-    massTridiagEigenvalue 2 k = if k = 0 then 5 else 3 := by
-  rw [massTridiagEigenvalue_apply]; fin_cases k
-  · rw [show Real.pi * ((0 : ℕ) + 1 : ℝ) / ((2 : ℕ) + 1 : ℝ) = Real.pi / 3 by ring,
-      Real.cos_pi_div_three]; norm_num
-  · rw [show Real.pi * ((1 : ℕ) + 1 : ℝ) / ((2 : ℕ) + 1 : ℝ) = Real.pi - Real.pi / 3 by ring,
-      Real.cos_pi_sub, Real.cos_pi_div_three]; norm_num
-
-/-- Exact spectrum of `q1Stiffness2D 2 1`: `5 / 3` at mode `(0, 0)` and `3` at the other three
-modes. -/
-theorem q1Stiffness2DEigenvalue_two_one (k : Fin 2 × Fin 2) :
-    q1Stiffness2DEigenvalue 2 1 k = if k = (0, 0) then 5 / 3 else 3 := by
-  rw [q1Stiffness2DEigenvalue_eq_of_ne_zero 2 one_ne_zero k,
-    poissonTridiagEigenvalue_two_val, poissonTridiagEigenvalue_two_val,
-    massTridiagEigenvalue_two_val, massTridiagEigenvalue_two_val]
-  rcases k with ⟨k₁, k₂⟩; fin_cases k₁ <;> fin_cases k₂ <;> norm_num
-
-private lemma inv_q1Stiffness2D_two_one_eq :
-    (Matrix.q1Stiffness2D 2 1)⁻¹ =
-      Matrix.dstMatrix2D 2 *
-        Matrix.diagonal (fun k ↦ (Matrix.q1Stiffness2DEigenvalue 2 1 k)⁻¹) *
-        Matrix.dstMatrix2D 2 := by
-  let S := Matrix.dstMatrix2D 2; let K := Matrix.q1Stiffness2D 2 1
-  let d := Matrix.q1Stiffness2DEigenvalue 2 1
-  have hK : K = S * Matrix.diagonal d * S := by
-    calc K = (S * S) * K * (S * S) := by rw [Matrix.dstMatrix2D_mul_self]; simp
-      _ = S * ((S * K * S) * S) := by
-          rw [Matrix.mul_assoc S S K, Matrix.mul_assoc S (S * K) (S * S),
-            ← Matrix.mul_assoc (S * K) S S]
-      _ = S * Matrix.diagonal d * S := by
-          rw [Matrix.dstMatrix2D_mul_q1Stiffness2D_mul_dstMatrix2D 2 1, ← Matrix.mul_assoc]
-  refine Matrix.inv_eq_right_inv ?_
-  have hd : Matrix.diagonal d * Matrix.diagonal (fun k ↦ (d k)⁻¹) = 1 := by
-    rw [Matrix.diagonal_mul_diagonal]; ext i j; by_cases hij : i = j
-    · subst hij; simp only [Matrix.diagonal_apply_eq, Matrix.one_apply_eq]
-      exact mul_inv_cancel₀ (Matrix.q1Stiffness2DEigenvalue_pos 2 one_ne_zero i).ne'
-    · simp [hij]
-  calc K * (S * Matrix.diagonal (fun k ↦ (d k)⁻¹) * S)
-      = S * (Matrix.diagonal d * (Matrix.diagonal (fun k ↦ (d k)⁻¹) * S)) := by
-          rw [hK]; simp only [Matrix.mul_assoc]
-          rw [← Matrix.mul_assoc S S, Matrix.dstMatrix2D_mul_self, Matrix.one_mul]
-    _ = 1 := by
-          rw [← Matrix.mul_assoc (Matrix.diagonal d), hd, Matrix.one_mul,
-            Matrix.dstMatrix2D_mul_self]
-
-private lemma dotProduct_inv_q1Stiffness2D_two_one_spectral (f : Fin 2 × Fin 2 → ℝ) :
-    f ⬝ᵥ ((Matrix.q1Stiffness2D 2 1)⁻¹ *ᵥ f) =
-        ∑ k, (Matrix.q1Stiffness2DEigenvalue 2 1 k)⁻¹ * (Matrix.dstMatrix2D 2 *ᵥ f) k ^ 2 ∧
-      f ⬝ᵥ f = ∑ k, (Matrix.dstMatrix2D 2 *ᵥ f) k ^ 2 := by
-  let S := Matrix.dstMatrix2D 2
-  let Dinv := Matrix.diagonal (fun k ↦ (Matrix.q1Stiffness2DEigenvalue 2 1 k)⁻¹)
-  have hS_symm : Sᵀ = S := Matrix.transpose_dstMatrix2D 2
-  refine ⟨?_, ?_⟩
-  · have hmul : (S * Dinv * S) *ᵥ f = S *ᵥ (Dinv *ᵥ (S *ᵥ f)) := by
-      rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec]
-    rw [inv_q1Stiffness2D_two_one_eq, show S * Dinv * S = Matrix.dstMatrix2D 2 * Dinv * S from rfl,
-      hmul, dotProduct_mulVec, ← Matrix.mulVec_transpose, hS_symm]
-    simp only [Dinv, dotProduct, mulVec_diagonal, sq]
-    exact Finset.sum_congr rfl fun k _ ↦ by ring
-  · have hdot : (S *ᵥ f) ⬝ᵥ (S *ᵥ f) = f ⬝ᵥ f := by
-      rw [dotProduct_mulVec, ← Matrix.mulVec_transpose, hS_symm, Matrix.mulVec_mulVec,
-        Matrix.dstMatrix2D_mul_self, Matrix.one_mulVec]
-    simpa [dotProduct, sq] using hdot.symm
-
-/-- Spectral upper bound `f ⬝ᵥ ((q1Stiffness2D 2 1)⁻¹ *ᵥ f) ≤ (3 / 5) * (f ⬝ᵥ f)` on `Fin 2 ×
-Fin 2`. -/
-theorem dotProduct_inv_q1Stiffness2D_two_one_le (f : Fin 2 × Fin 2 → ℝ) :
-    f ⬝ᵥ ((Matrix.q1Stiffness2D 2 1)⁻¹ *ᵥ f) ≤ (3 / 5) * (f ⬝ᵥ f) := by
-  obtain ⟨hq, hn⟩ := dotProduct_inv_q1Stiffness2D_two_one_spectral f
-  rw [hq, hn, Finset.mul_sum]
-  refine Finset.sum_le_sum fun k _ ↦ mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
-  rw [q1Stiffness2DEigenvalue_two_one]; split_ifs <;> norm_num
-
-/-- Spectral lower bound `(1 / 3) * (f ⬝ᵥ f) ≤ f ⬝ᵥ ((q1Stiffness2D 2 1)⁻¹ *ᵥ f)` on `Fin 2 ×
-Fin 2`. -/
-theorem le_dotProduct_inv_q1Stiffness2D_two_one (f : Fin 2 × Fin 2 → ℝ) :
-    (1 / 3) * (f ⬝ᵥ f) ≤ f ⬝ᵥ ((Matrix.q1Stiffness2D 2 1)⁻¹ *ᵥ f) := by
-  obtain ⟨hq, hn⟩ := dotProduct_inv_q1Stiffness2D_two_one_spectral f
-  rw [hq, hn, Finset.mul_sum]
-  refine Finset.sum_le_sum fun k _ ↦ mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
-  rw [q1Stiffness2DEigenvalue_two_one]; split_ifs <;> norm_num
 
 private lemma inv_smul_posDef {I : Type*} [Fintype I] [DecidableEq I] {c : ℝ} (hc : 0 < c)
     {A : Matrix I I ℝ} (hA : A.PosDef) : (c • A)⁻¹ = c⁻¹ • A⁻¹ := by
@@ -1114,128 +1100,152 @@ private lemma not_posSemidef_expCov2DLiteralLine1_benchSmall :
           (benchSmallCenter i) (benchSmallCenter j)).PosSemidef := by
   let K := Matrix.of fun i j : Fin 3 × Fin 3 ↦
     expCov2DLiteralLine1 benchCorrLength benchCorrLength (benchSmallCenter i) (benchSmallCenter j)
-  let v : Fin 3 × Fin 3 → ℝ := fun e ↦ if e = (0, 0) then 1 else if e = (1, 1) then -1 else 0
+  let v : Fin 3 × Fin 3 → ℝ := Pi.single (0, 0) 1 - Pi.single (1, 1) 1
   intro hpsd
   have hge : 0 ≤ v ⬝ᵥ (K *ᵥ v) := by
     simpa only [star_trivial] using hpsd.dotProduct_mulVec_nonneg v
-  have h01 : (0, 0) ≠ ((1, 1) : Fin 3 × Fin 3) := by decide
-  have hmul : ∀ i, (K *ᵥ v) i = K i (0, 0) - K i (1, 1) := fun i ↦ by
-    rw [Matrix.mulVec, dotProduct, ← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ (0, 0)),
-      Finset.sum_eq_single (1, 1) (fun j hj hne ↦ by simp [v, (Finset.mem_erase.mp hj).1, hne])
-        (fun h ↦ absurd (Finset.mem_erase.mpr ⟨h01.symm, Finset.mem_univ _⟩) h)]
-    simp only [v, ↓reduceIte, h01.symm]; ring
   have hquad : v ⬝ᵥ (K *ᵥ v) = K (0, 0) (0, 0) + K (1, 1) (1, 1) -
       K (0, 0) (1, 1) - K (1, 1) (0, 0) := by
-    rw [dotProduct, ← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ (0, 0)),
-      Finset.sum_eq_single (1, 1) (fun i hi hne ↦ by simp [v, (Finset.mem_erase.mp hi).1, hne])
-        (fun h ↦ absurd (Finset.mem_erase.mpr ⟨h01.symm, Finset.mem_univ _⟩) h),
-      hmul (0, 0), hmul (1, 1)]
-    simp only [v, ↓reduceIte, h01.symm]; ring
+    simp only [v, Matrix.mulVec_sub, Matrix.mulVec_single, dotProduct_sub, sub_dotProduct,
+      MulOpposite.op_one, one_smul, single_dotProduct, one_mul, Matrix.col_apply]
+    ring
   have hk01 : K (0, 0) (1, 1) = Real.exp (25 / 9) := by
-    simp only [K, Matrix.of_apply, expCov2DLiteralLine1_apply, benchSmallCenter_def,
-      Matrix.cons_val_zero, Matrix.cons_val_one, benchCorrLength_def]; norm_num
+    simp [K, expCov2DLiteralLine1_apply, benchSmallCenter_def, benchCorrLength_def]; norm_num
   have hk10 : K (1, 1) (0, 0) = Real.exp (25 / 9) := by
-    simp only [K, Matrix.of_apply, expCov2DLiteralLine1_apply, benchSmallCenter_def,
-      Matrix.cons_val_zero, Matrix.cons_val_one, benchCorrLength_def]; norm_num
+    simp [K, expCov2DLiteralLine1_apply, benchSmallCenter_def, benchCorrLength_def]; norm_num
   rw [hquad, show K (0, 0) (0, 0) = 1 by simp [K, expCov2DLiteralLine1_apply],
     show K (1, 1) (1, 1) = 1 by simp [K, expCov2DLiteralLine1_apply], hk01, hk10] at hge
   linarith [Real.one_lt_exp_iff.mpr (by norm_num : (0 : ℝ) < 25 / 9)]
 
-private lemma benchmark_dto_rbto_package
-    (M : ElasticMesh (Fin 3 × Fin 3) (Fin 2 × Fin 2))
-    (lam : Fin 2 → ℝ) (modes : Fin 2 → EuclideanSpace ℝ (Fin 2) → ℝ)
-    (u0_val : ℝ)
-    (hdisp_le : ∀ {E₀ : Fin 3 × Fin 3 → ℝ}, (∀ e, 1 ≤ E₀ e) →
-      equilibriumDisp M benchSimpPenalty (benchSmallFilteredDensity M.elemVol) E₀
-        (Pi.single (0, 0) 1) (0, 0) ≤ u0_val)
-    (hdisp_void_gt : ∀ {E₀ : Fin 3 × Fin 3 → ℝ}, (∀ e, 1 ≤ E₀ e) → (∀ e, E₀ e ≤ 17 / 10) →
+/-- Shared single-DOF displacement monotonicity bounds comparing any density `ρ ≥ 1 / 2` at
+`u0 = equilibriumDisp M 3 (fun _ ↦ 1 / 2) (fun _ ↦ 1) (Pi.single dof₀ 1) dof₀` against all
+random/mean moduli `E₀ ∈ [1, 17 / 10]` and the void design `ρ ≡ ρ_min`. -/
+theorem equilibriumDisp_half_vs_void {Elem Dof : Type*} [Fintype Elem] [Fintype Dof]
+    [DecidableEq Dof] (M : ElasticMesh Elem Dof) (ρ : Elem → ℝ)
+    (hρ_half : ∀ e, 1 / 2 ≤ ρ e) (dof₀ : Dof) :
+    let f : Dof → ℝ := Pi.single dof₀ 1
+    let u0_val := equilibriumDisp M benchSimpPenalty (fun _ ↦ 1 / 2) (fun _ ↦ 1) f dof₀
+    0 < u0_val ∧
+    (∀ {E₀ : Elem → ℝ}, (∀ e, 1 ≤ E₀ e) →
+      equilibriumDisp M benchSimpPenalty ρ E₀ f dof₀ ≤ u0_val) ∧
+    (∀ {E₀ : Elem → ℝ}, (∀ e, 1 ≤ E₀ e) → (∀ e, E₀ e ≤ 17 / 10) →
+      u0_val < equilibriumDisp M benchSimpPenalty (fun _ ↦ benchMinDensity) E₀ f dof₀) := by
+  intro f u0_val
+  have hp_nonneg : (0 : ℝ) ≤ benchSimpPenalty := by rw [benchSimpPenalty_def]; norm_num
+  have hρmin_pos : (0 : ℝ) < benchMinDensity := by rw [benchMinDensity_def]; norm_num
+  have hK_half : (assembledStiffness M benchSimpPenalty (fun _ ↦ 1 / 2) (fun _ ↦ 1)).PosDef :=
+    assembledStiffness_posDef M hp_nonneg (by norm_num) one_pos (fun _ ↦ le_rfl) (fun _ ↦ le_rfl)
+  have hu0_pos : 0 < u0_val := by
+    have hne : f ≠ 0 := fun h0 ↦ by simpa [f] using congrFun h0 dof₀
+    simpa [u0_val, f, equilibriumDisp_single_eq_inv_mul_compliance] using
+      structuralCompliance_pos M hK_half hne
+  refine ⟨hu0_pos, fun hE₀ ↦ equilibriumDisp_single_antitone M hp_nonneg hK_half
+      (fun _ ↦ by norm_num) hρ_half (fun _ ↦ zero_le_one) hE₀ dof₀ zero_le_one,
+    fun hE₀_ge hE₀_le ↦ ?_⟩
+  have hK_void := assembledStiffness_posDef M hp_nonneg hρmin_pos one_pos (fun _ ↦ le_rfl) hE₀_ge
+  have hle_void := equilibriumDisp_single_antitone M hp_nonneg hK_void (fun _ ↦ hρmin_pos.le)
+    (fun _ ↦ le_rfl) (fun e ↦ zero_le_one.trans (hE₀_ge e)) hE₀_le dof₀ zero_le_one
+  have hscale_half : u0_val = (simpModulus (1 / 2) 1 benchSimpPenalty)⁻¹ *
+      ((∑ e, M.unitStiffness e)⁻¹ *ᵥ f) dof₀ :=
+    congrFun (equilibriumDisp_const_scale M (by norm_num) one_pos f) dof₀
+  have hscale_void : equilibriumDisp M benchSimpPenalty (fun _ ↦ benchMinDensity)
+      (fun _ ↦ 17 / 10) f dof₀ = (simpModulus benchMinDensity (17 / 10) benchSimpPenalty)⁻¹ *
+        ((∑ e, M.unitStiffness e)⁻¹ *ᵥ f) dof₀ :=
+    congrFun (equilibriumDisp_const_scale M hρmin_pos (by norm_num) f) dof₀
+  have hsimp_lt : simpModulus benchMinDensity (17 / 10) benchSimpPenalty <
+      simpModulus (1 / 2) 1 benchSimpPenalty := by
+    rw [simpModulus_def, simpModulus_def, benchMinDensity_def, benchSimpPenalty_def]; norm_num
+  have hinv_lt := (inv_lt_inv₀ (simpModulus_pos (by norm_num) one_pos)
+    (simpModulus_pos hρmin_pos (by norm_num))).mpr hsimp_lt
+  have href_pos := pos_of_mul_pos_right (hscale_half ▸ hu0_pos)
+    (inv_nonneg.mpr (simpModulus_pos (by norm_num) one_pos).le)
+  have hlt : u0_val < equilibriumDisp M benchSimpPenalty (fun _ ↦ benchMinDensity)
+      (fun _ ↦ 17 / 10) f dof₀ := by
+    rw [hscale_half, hscale_void]; exact mul_lt_mul_of_pos_right hinv_lt href_pos
+  exact lt_of_lt_of_le hlt hle_void
+
+/-- General DTO/RBTO feasibility, void infeasibility, and Section 5 monotonicity package for any
+benchmark `ElasticMesh Elem Dof` satisfying upper and void-lower displacement bounds at `dof₀`. -/
+theorem benchmark_dto_rbto_package {Elem Dof : Type*} [Fintype Elem] [Fintype Dof]
+    [DecidableEq Dof] (M : ElasticMesh Elem Dof) (center : Elem → EuclideanSpace ℝ (Fin 2))
+    (ρ : Elem → ℝ) (hρ_adm : IsAdmissibleDensity benchMinDensity ρ) (dof₀ : Dof)
+    (lam : Fin 2 → ℝ) (modes : Fin 2 → EuclideanSpace ℝ (Fin 2) → ℝ) (u0_val : ℝ)
+    (hdisp_le : ∀ {E₀ : Elem → ℝ}, (∀ e, 1 ≤ E₀ e) →
+      equilibriumDisp M benchSimpPenalty ρ E₀ (Pi.single dof₀ 1) dof₀ ≤ u0_val)
+    (hdisp_void_gt : ∀ {E₀ : Elem → ℝ}, (∀ e, 1 ≤ E₀ e) → (∀ e, E₀ e ≤ 17 / 10) →
       u0_val < equilibriumDisp M benchSimpPenalty (fun _ ↦ benchMinDensity) E₀
-        (Pi.single (0, 0) 1) (0, 0)) :
+        (Pi.single dof₀ 1) dof₀) :
     let P : Measure (EuclideanSpace ℝ (Fin 2)) := multivariateGaussian 0 1
-    let E : Fin 4 → EuclideanSpace ℝ (Fin 2) → Fin 3 × Fin 3 → ℝ :=
-      fun k ω e ↦ benchUniformModulusField id lam modes benchSmallCenter
+    let E : Fin 4 → EuclideanSpace ℝ (Fin 2) → Elem → ℝ :=
+      fun k ω e ↦ benchUniformModulusField id lam modes center
         (benchUniformBounds k).1 (benchUniformBounds k).2 ω e
     (∀ k : Fin 4,
       IsDtoFeasible M benchSimpPenalty benchMinDensity
-        (fun _ ↦ benchDtoMeanModuli k) (Pi.single (0, 0) 1) (fun _ : Fin 1 ↦ (0, 0))
-        (fun _ : Fin 1 ↦ u0_val) (benchSmallFilteredDensity M.elemVol) ∧
+        (fun _ ↦ benchDtoMeanModuli k) (Pi.single dof₀ 1) (fun _ : Fin 1 ↦ dof₀)
+        (fun _ : Fin 1 ↦ u0_val) ρ ∧
       ¬ IsDtoFeasible M benchSimpPenalty benchMinDensity
-        (fun _ ↦ benchDtoMeanModuli k) (Pi.single (0, 0) 1) (fun _ : Fin 1 ↦ (0, 0))
+        (fun _ ↦ benchDtoMeanModuli k) (Pi.single dof₀ 1) (fun _ : Fin 1 ↦ dof₀)
         (fun _ : Fin 1 ↦ u0_val) (fun _ ↦ benchMinDensity)) ∧
     (∀ (i : Fin 3) (k : Fin 4),
       IsRbtoRiaFeasible M P benchSimpPenalty benchMinDensity
-        (E k) (Pi.single (0, 0) 1) (fun _ : Fin 1 ↦ (0, 0)) (fun _ : Fin 1 ↦ u0_val)
-        (fun _ ↦ targetFailureProb (benchReliabilityTargets i))
-        (benchSmallFilteredDensity M.elemVol) ∧
+        (E k) (Pi.single dof₀ 1) (fun _ : Fin 1 ↦ dof₀) (fun _ : Fin 1 ↦ u0_val)
+        (fun _ ↦ targetFailureProb (benchReliabilityTargets i)) ρ ∧
       ¬ IsRbtoRiaFeasible M P benchSimpPenalty benchMinDensity
-        (E k) (Pi.single (0, 0) 1) (fun _ : Fin 1 ↦ (0, 0)) (fun _ : Fin 1 ↦ u0_val)
+        (E k) (Pi.single dof₀ 1) (fun _ : Fin 1 ↦ dof₀) (fun _ : Fin 1 ↦ u0_val)
         (fun _ ↦ targetFailureProb (benchReliabilityTargets i)) (fun _ ↦ benchMinDensity)) ∧
     (∀ (k : Fin 4) {i₁ i₂ : Fin 3}, i₁ ≤ i₂ →
       optimalRbtoVolume M P benchSimpPenalty benchMinDensity (E k)
-        (Pi.single (0, 0) 1) (fun _ : Fin 1 ↦ (0, 0)) (fun _ : Fin 1 ↦ u0_val)
+        (Pi.single dof₀ 1) (fun _ : Fin 1 ↦ dof₀) (fun _ : Fin 1 ↦ u0_val)
         (fun _ ↦ targetFailureProb (benchReliabilityTargets i₁)) ≤
       optimalRbtoVolume M P benchSimpPenalty benchMinDensity (E k)
-        (Pi.single (0, 0) 1) (fun _ : Fin 1 ↦ (0, 0)) (fun _ : Fin 1 ↦ u0_val)
+        (Pi.single dof₀ 1) (fun _ : Fin 1 ↦ dof₀) (fun _ : Fin 1 ↦ u0_val)
         (fun _ ↦ targetFailureProb (benchReliabilityTargets i₂))) ∧
     (∀ (i : Fin 3) {k₁ k₂ : Fin 4}, k₁ ≤ k₂ →
       optimalRbtoVolume M P benchSimpPenalty benchMinDensity (E k₂)
-        (Pi.single (0, 0) 1) (fun _ : Fin 1 ↦ (0, 0)) (fun _ : Fin 1 ↦ u0_val)
+        (Pi.single dof₀ 1) (fun _ : Fin 1 ↦ dof₀) (fun _ : Fin 1 ↦ u0_val)
         (fun _ ↦ targetFailureProb (benchReliabilityTargets i)) ≤
       optimalRbtoVolume M P benchSimpPenalty benchMinDensity (E k₁)
-        (Pi.single (0, 0) 1) (fun _ : Fin 1 ↦ (0, 0)) (fun _ : Fin 1 ↦ u0_val)
+        (Pi.single dof₀ 1) (fun _ : Fin 1 ↦ dof₀) (fun _ : Fin 1 ↦ u0_val)
         (fun _ ↦ targetFailureProb (benchReliabilityTargets i))) := by
   intro P E
-  let f : Fin 2 × Fin 2 → ℝ := Pi.single (0, 0) 1
-  let dofIdx : Fin 1 → Fin 2 × Fin 2 := fun _ ↦ (0, 0)
-  let ρ : Fin 3 × Fin 3 → ℝ := benchSmallFilteredDensity M.elemVol
-  let ρ_void : Fin 3 × Fin 3 → ℝ := fun _ ↦ benchMinDensity
-  let u0 : Fin 1 → ℝ := fun _ ↦ u0_val
-  have hΞ : HasLaw (id : EuclideanSpace ℝ (Fin 2) → _) (multivariateGaussian 0 1) P :=
-    ⟨aemeasurable_id, Measure.map_id⟩
-  have hP : IsProbabilityMeasure P := hΞ.isProbabilityMeasure
+  let f : Dof → ℝ := Pi.single dof₀ 1; let dofIdx : Fin 1 → Dof := fun _ ↦ dof₀
+  let ρ_void : Elem → ℝ := fun _ ↦ benchMinDensity; let u0 : Fin 1 → ℝ := fun _ ↦ u0_val
+  have hP : IsProbabilityMeasure P :=
+    (inferInstance : IsProbabilityMeasure (multivariateGaussian 0 1))
   have hp_nonneg : (0 : ℝ) ≤ benchSimpPenalty := by rw [benchSimpPenalty_def]; norm_num
   have hρmin_pos : (0 : ℝ) < benchMinDensity := by rw [benchMinDensity_def]; norm_num
-  have hρ_adm : IsAdmissibleDensity benchMinDensity ρ :=
-    benchSmallFilteredDensity_admissible M.elemVol_pos
   have hE_ge_one : ∀ k ω e, 1 ≤ E k ω e := fun k ω e ↦ by
-    dsimp only [E]
-    have hmem := benchUniformModulusField_mem_Icc id lam modes benchSmallCenter
-      (benchUniformBounds_pos_lt k).2.le ω e
-    simpa only [benchUniformBounds_fst_eq_one k] using hmem.1
-  have hE_le : ∀ k ω e, E k ω e ≤ 17 / 10 := fun k ω e ↦ by
-    dsimp only [E]
-    exact (benchUniformModulusField_mem_Icc id lam modes benchSmallCenter
+    simpa only [E, benchUniformBounds_fst_eq_one k] using (benchUniformModulusField_mem_Icc id lam
+      modes center (benchUniformBounds_pos_lt k).2.le ω e).1
+  have hE_le : ∀ k ω e, E k ω e ≤ 17 / 10 := fun k ω e ↦
+    (benchUniformModulusField_mem_Icc id lam modes center
       (benchUniformBounds_pos_lt k).2.le ω e).2.trans (benchUniformBounds_snd_le k)
-  have hdto : ∀ k : Fin 4,
-      IsDtoFeasible M benchSimpPenalty benchMinDensity (fun _ ↦ benchDtoMeanModuli k) f dofIdx
-          u0 ρ ∧
-        ¬ IsDtoFeasible M benchSimpPenalty benchMinDensity (fun _ ↦ benchDtoMeanModuli k) f dofIdx
-          u0 ρ_void := fun k ↦ by
+  have hdto : ∀ k : Fin 4, IsDtoFeasible M benchSimpPenalty benchMinDensity
+      (fun _ ↦ benchDtoMeanModuli k) f dofIdx u0 ρ ∧
+      ¬ IsDtoFeasible M benchSimpPenalty benchMinDensity
+        (fun _ ↦ benchDtoMeanModuli k) f dofIdx u0 ρ_void := fun k ↦ by
     have hmem := benchDtoMeanModuli_mem_Icc k
     simp only [isDtoFeasible_iff_of_modulus_lower M hp_nonneg hρmin_pos one_pos fun _ ↦ hmem.1]
-    refine ⟨⟨hρ_adm, fun _ ↦ hdisp_le (fun _ ↦ hmem.1)⟩, fun hfeas ↦ ?_⟩
-    have hle := hfeas.2 0
-    have hgt := hdisp_void_gt (E₀ := fun _ ↦ benchDtoMeanModuli k)
-      (fun _ ↦ hmem.1) (fun _ ↦ hmem.2)
-    linarith
-  have hrbto : ∀ (i : Fin 3) (k : Fin 4),
-      IsRbtoRiaFeasible M P benchSimpPenalty benchMinDensity
-          (E k) f dofIdx u0 (fun _ ↦ targetFailureProb (benchReliabilityTargets i)) ρ ∧
-        ¬ IsRbtoRiaFeasible M P benchSimpPenalty benchMinDensity
-          (E k) f dofIdx u0 (fun _ ↦ targetFailureProb (benchReliabilityTargets i)) ρ_void := by
-    intro i k
-    simp only [isRbtoRiaFeasible_iff_of_modulus_lower M P hp_nonneg hρmin_pos one_pos
-      (hE_ge_one k)]; constructor
+    exact ⟨⟨hρ_adm, fun _ ↦ hdisp_le (fun _ ↦ hmem.1)⟩, fun hfeas ↦ by
+      linarith [hfeas.2 0, hdisp_void_gt (E₀ := fun _ ↦ benchDtoMeanModuli k)
+        (fun _ ↦ hmem.1) (fun _ ↦ hmem.2)]⟩
+  have hrbto : ∀ (i : Fin 3) (k : Fin 4), IsRbtoRiaFeasible M P benchSimpPenalty benchMinDensity
+      (E k) f dofIdx u0 (fun _ ↦ targetFailureProb (benchReliabilityTargets i)) ρ ∧
+      ¬ IsRbtoRiaFeasible M P benchSimpPenalty benchMinDensity (E k) f dofIdx u0
+        (fun _ ↦ targetFailureProb (benchReliabilityTargets i)) ρ_void := fun i k ↦ by
+    simp only [isRbtoRiaFeasible_iff_of_modulus_lower M P hp_nonneg hρmin_pos one_pos (hE_ge_one k)]
+    constructor
     · refine ⟨hρ_adm, fun _ ↦ ?_⟩
       have hempty : {ω | dispLimitState M benchSimpPenalty (u0 0) (dofIdx 0) f ρ (E k ω) < 0} =
           ∅ := by
-        ext ω; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false,
-          dispLimitState_lt_zero_iff, not_lt]; exact hdisp_le (hE_ge_one k ω)
+        ext ω; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_lt,
+          dispLimitState_def, sub_nonneg]
+        exact hdisp_le (hE_ge_one k ω)
       rw [hempty, measureReal_empty]; exact (targetFailureProb_bench_pos i).le
     · intro hfeas
       have huniv : {ω | dispLimitState M benchSimpPenalty (u0 0) (dofIdx 0) f ρ_void (E k ω) < 0} =
           Set.univ := by
-        ext ω; simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true, dispLimitState_lt_zero_iff]
+        ext ω; simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true, dispLimitState_def, sub_neg]
         exact hdisp_void_gt (hE_ge_one k ω) (hE_le k ω)
       have hprob := hfeas.2 0; rw [huniv, probReal_univ] at hprob
       linarith [targetFailureProb_bench_lt_half i]
@@ -1243,37 +1253,37 @@ private lemma benchmark_dto_rbto_package
       optimalRbtoVolume_mono_reliability_const (strictMono_benchReliabilityTargets.monotone hi)
         ⟨ρ, (hrbto i₂ k).1⟩, ?_⟩
   intro i k₁ k₂ hk
-  have ha : (0 : ℝ) < (benchUniformBounds k₁).1 := (benchUniformBounds_pos_lt k₁).1
   have h1 : (benchUniformBounds k₂).1 = (benchUniformBounds k₁).1 := by
     rw [benchUniformBounds_fst_eq_one k₂, benchUniformBounds_fst_eq_one k₁]
   have hE_eq : E k₂ = fun ω e ↦ (benchUniformBounds k₁).1 +
       ((benchUniformBounds k₂).2 - (benchUniformBounds k₁).1) *
-        cdf (gaussianReal 0 1) (benchKlRandomField id lam modes ω (benchSmallCenter e)) := by
+        cdf (gaussianReal 0 1) (benchKlRandomField id lam modes ω (center e)) := by
     ext ω e; simp only [E, benchUniformModulusField_def, h1]
   have hmem_k1 : ρ ∈ {ρ | IsRbtoRiaFeasible M P benchSimpPenalty benchMinDensity
       (fun ω e ↦ (benchUniformBounds k₁).1 +
         ((benchUniformBounds k₁).2 - (benchUniformBounds k₁).1) *
-          cdf (gaussianReal 0 1) (benchKlRandomField id lam modes ω (benchSmallCenter e)))
-      (Pi.single (0, 0) 1) dofIdx u0
-      (fun _ ↦ targetFailureProb (benchReliabilityTargets i)) ρ} := by
+          cdf (gaussianReal 0 1) (benchKlRandomField id lam modes ω (center e)))
+      f dofIdx u0 (fun _ ↦ targetFailureProb (benchReliabilityTargets i)) ρ} := by
     simpa only [Set.mem_ofPred_eq, E, benchUniformModulusField_def, f] using (hrbto i k₁).1
   dsimp only [E] at hE_eq ⊢; rw [hE_eq]
-  exact optimalRbtoVolume_single_antitone_uniform_upper (M := M) (P := P) (dof₀ := (0, 0))
+  exact optimalRbtoVolume_single_antitone_uniform_upper (M := M) (P := P) (dof₀ := dof₀)
     (c := 1) (dofIdx := dofIdx) (u0 := u0)
-    (P0 := fun _ ↦ targetFailureProb (benchReliabilityTargets i)) hp_nonneg hρmin_pos ha
-    (benchUniformBounds_pos_lt k₁).2.le (strictMono_benchUniformBounds_upper.monotone hk)
-    (fun ω e ↦ benchKlRandomField id lam modes ω (benchSmallCenter e)) rfl zero_le_one ⟨ρ, hmem_k1⟩
+    (P0 := fun _ ↦ targetFailureProb (benchReliabilityTargets i)) hp_nonneg hρmin_pos
+    (benchUniformBounds_pos_lt k₁).1 (benchUniformBounds_pos_lt k₁).2.le
+    (strictMono_benchUniformBounds_upper.monotone hk)
+    (fun ω e ↦ benchKlRandomField id lam modes ω (center e)) rfl zero_le_one ⟨ρ, hmem_k1⟩
 
 /-- **Headline joint intended-domain non-vacuity and Section 5 monotonicity theorem** on the
-concrete multi-DOF 2D `Q_1` bilinear mesh `benchSmallQ1Mesh = q1GridElasticMesh 2 0 one_pos` (`9`
-elements, `4` interior DOFs) using the exact Section 4 parameters (`ν = 3/10`, `p = 3`,
-`r_min = 3/2`, `l_1 = l_2 = 3/5`, `ρ_min = 1/1000`, `M = 2` KL modes, `Ξ ~ N(0, I_2)`),
-uniform bounds `(1, 1.1)`–`(1, 1.7)`, DTO mean moduli `1.05`–`1.35`, and target reliability indices
-`β ∈ {2, 2.5, 3}`:
-1. Element SIMP isotropic plane-stress stiffness matrices are PD and frame-rotation invariant;
-2. The 9-center `expCov2D` covariance matrix is PSD whereas `expCov2DLiteralLine1` fails PSD;
-3. Global stiffness is PD for all `ω`, yielding unique structural equilibrium;
-4. All 4 DTO and 12 RBTO RIA feasible sets are nonempty (witnessed by the non-constant filtered
+concrete multi-DOF coupled vector 2D plane-stress bilinear mesh `benchSmallQ1Mesh` (`3 × 3`, `9`
+elements, `20` free displacement DOFs under `mbbHalfFixed 3 3`) using the exact Section 4
+parameters (`ν = 3/10`, `p = 3`, `r_min = 3/2`, `l_1 = l_2 = 3/5`, `ρ_min = 1/1000`, `M = 2` KL
+modes, `Ξ ~ N(0, I_2)`), uniform bounds `(1, 1.1)`–`(1, 1.7)`, DTO mean moduli `1.05`–`1.35`, and
+target reliability indices `β ∈ {2, 2.5, 3}`:
+1. Nontrivial distinct orthogonal Fredholm cosine eigenpairs `(lam, modes)` on `[0, 3]²`;
+2. Element SIMP isotropic plane-stress stiffness matrices are PD and frame-rotation invariant;
+3. The 9-center `expCov2D` covariance matrix is PSD whereas `expCov2DLiteralLine1` fails PSD;
+4. Global coupled plane-stress stiffness is PD for all `ω`, yielding unique structural equilibrium;
+5. All 4 DTO and 12 RBTO feasible sets are nonempty (witnessed by the non-constant filtered
    density `benchSmallFilteredDensity`) while the all-void density `ρ ≡ ρ_min` is infeasible, and
    both Section 5 monotonicity trends (`optimalRbtoVolume` nondecreasing in `β` and nonincreasing
    in `b`) hold non-vacuously. -/
@@ -1281,17 +1291,27 @@ theorem benchmark_joint_nonvacuity :
     let M := benchSmallQ1Mesh
     let P : Measure (EuclideanSpace ℝ (Fin 2)) := multivariateGaussian 0 1
     let Ξ : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2) := id
-    let f : Fin 2 × Fin 2 → ℝ := Pi.single (0, 0) 1
-    let dofIdx : Fin 1 → Fin 2 × Fin 2 := fun _ ↦ (0, 0)
+    let dof₀ : FreeGridDof 3 3 (mbbHalfFixed 3 3) := ⟨((0, 3), 1), by decide⟩
+    let f : FreeGridDof 3 3 (mbbHalfFixed 3 3) → ℝ := Pi.single dof₀ 1
+    let dofIdx : Fin 1 → FreeGridDof 3 3 (mbbHalfFixed 3 3) := fun _ ↦ dof₀
     let ρ : Fin 3 × Fin 3 → ℝ := benchSmallFilteredDensity M.elemVol
     let ρ_void : Fin 3 × Fin 3 → ℝ := fun _ ↦ benchMinDensity
     let u0 : Fin 1 → ℝ :=
-      fun _ ↦ equilibriumDisp M benchSimpPenalty (fun _ ↦ 1 / 2) (fun _ ↦ 1) f (0, 0)
+      fun _ ↦ equilibriumDisp M benchSimpPenalty (fun _ ↦ 1 / 2) (fun _ ↦ 1) f dof₀
     ∃ (lam : Fin 2 → ℝ) (modes : Fin 2 → EuclideanSpace ℝ (Fin 2) → ℝ),
       let E : Fin 4 → EuclideanSpace ℝ (Fin 2) → Fin 3 × Fin 3 → ℝ :=
         fun k ω e ↦ benchUniformModulusField Ξ lam modes benchSmallCenter
           (benchUniformBounds k).1 (benchUniformBounds k).2 ω e
-      IsProbabilityMeasure P ∧ iIndepFun (fun i ω ↦ Ξ ω i) P ∧ (∀ i, 0 < lam i) ∧
+      IsProbabilityMeasure P ∧ iIndepFun (fun i ω ↦ Ξ ω i) P ∧
+      (∀ i, 0 < lam i) ∧ lam 0 ≠ lam 1 ∧
+      (∀ i, modes i (WithLp.toLp 2 ![3 / 2, 3 / 2]) = 1) ∧
+      (∫ x₁ in (0 : ℝ)..3, ∫ x₂ in (0 : ℝ)..3,
+        modes 0 (WithLp.toLp 2 ![x₁, x₂]) * modes 1 (WithLp.toLp 2 ![x₁, x₂]) = 0) ∧
+      (∀ (i : Fin 2) (s : EuclideanSpace ℝ (Fin 2)),
+        s 0 ∈ Set.Icc (0 : ℝ) 3 → s 1 ∈ Set.Icc (0 : ℝ) 3 →
+        ∫ x₁ in (0 : ℝ)..3, ∫ x₂ in (0 : ℝ)..3,
+          expCov2D benchCorrLength benchCorrLength s (WithLp.toLp 2 ![x₁, x₂]) *
+            modes i (WithLp.toLp 2 ![x₁, x₂]) = lam i * modes i s) ∧
       (0 < u0 0) ∧ (IsAdmissibleDensity benchMinDensity ρ ∧ ρ (0, 0) ≠ ρ (2, 2)) ∧
       (∀ k ω e,
         (Elasticity.planeStressStiffness2D
@@ -1330,13 +1350,15 @@ theorem benchmark_joint_nonvacuity :
           (fun _ ↦ targetFailureProb (benchReliabilityTargets i)) ≤
         optimalRbtoVolume M P benchSimpPenalty benchMinDensity (E k₁) f dofIdx u0
           (fun _ ↦ targetFailureProb (benchReliabilityTargets i))) := by
-  obtain ⟨lam, modes, hlam_pos, _⟩ := exists_benchExpCov2D_eigenmodes; refine ⟨lam, modes, ?_⟩
+  obtain ⟨lam, modes, hlam_pos, hlam_ne, hmodes_norm, hmodes_orth, hmodes_eig⟩ :=
+    exists_benchExpCov2D_eigenmodes
+  refine ⟨lam, modes, ?_⟩
   let M := benchSmallQ1Mesh; let P : Measure (EuclideanSpace ℝ (Fin 2)) := multivariateGaussian 0 1
   let Ξ : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2) := id
-  let f : Fin 2 × Fin 2 → ℝ := Pi.single (0, 0) 1
+  let dof₀ : FreeGridDof 3 3 (mbbHalfFixed 3 3) := ⟨((0, 3), 1), by decide⟩
+  let f : FreeGridDof 3 3 (mbbHalfFixed 3 3) → ℝ := Pi.single dof₀ 1
   let ρ : Fin 3 × Fin 3 → ℝ := benchSmallFilteredDensity M.elemVol
-  let ρ_void : Fin 3 × Fin 3 → ℝ := fun _ ↦ benchMinDensity
-  let u0_val : ℝ := equilibriumDisp M benchSimpPenalty (fun _ ↦ 1 / 2) (fun _ ↦ 1) f (0, 0)
+  let u0_val : ℝ := equilibriumDisp M benchSimpPenalty (fun _ ↦ 1 / 2) (fun _ ↦ 1) f dof₀
   let E : Fin 4 → EuclideanSpace ℝ (Fin 2) → Fin 3 × Fin 3 → ℝ :=
     fun k ω e ↦ benchUniformModulusField Ξ lam modes benchSmallCenter
       (benchUniformBounds k).1 (benchUniformBounds k).2 ω e
@@ -1352,53 +1374,17 @@ theorem benchmark_joint_nonvacuity :
     dsimp only [E]; simpa only [benchUniformBounds_fst_eq_one k] using
       (benchUniformModulusField_mem_Icc Ξ lam modes benchSmallCenter
         (benchUniformBounds_pos_lt k).2.le ω e).1
-  have hK_half : (assembledStiffness M benchSimpPenalty (fun _ ↦ 1 / 2) (fun _ ↦ 1)).PosDef :=
-    assembledStiffness_posDef M hp_nonneg (by norm_num) one_pos (fun _ ↦ le_rfl) (fun _ ↦ le_rfl)
-  have hu0_pos : 0 < u0_val := by
-    have hne : f ≠ 0 := fun h0 ↦ by simpa [f] using congrFun h0 (0, 0)
-    simpa [u0_val, f, equilibriumDisp_single_eq_inv_mul_compliance] using
-      structuralCompliance_pos M hK_half hne
-  have hdisp_le : ∀ {E₀ : Fin 3 × Fin 3 → ℝ}, (∀ e, 1 ≤ E₀ e) →
-      equilibriumDisp M benchSimpPenalty ρ E₀ f (0, 0) ≤ u0_val := fun hE₀ ↦
-    equilibriumDisp_single_antitone M hp_nonneg hK_half (fun _ ↦ by norm_num) hρ_half
-      (fun _ ↦ zero_le_one) hE₀ (0, 0) zero_le_one
-  have hdisp_void_gt : ∀ {E₀ : Fin 3 × Fin 3 → ℝ},
-      (∀ e, 1 ≤ E₀ e) → (∀ e, E₀ e ≤ 17 / 10) →
-      u0_val < equilibriumDisp M benchSimpPenalty ρ_void E₀ f (0, 0) := by
-    intro E₀ hE₀_ge hE₀_le
-    have hK_void := assembledStiffness_posDef M hp_nonneg hρmin_pos one_pos (fun _ ↦ le_rfl) hE₀_ge
-    have hle_void := equilibriumDisp_single_antitone M hp_nonneg hK_void (fun _ ↦ hρmin_pos.le)
-      (fun _ ↦ le_rfl) (fun e ↦ zero_le_one.trans (hE₀_ge e)) hE₀_le (0, 0) zero_le_one
-    have hscale_half : u0_val = (simpModulus (1 / 2) 1 benchSimpPenalty)⁻¹ *
-        ((∑ e, M.unitStiffness e)⁻¹ *ᵥ f) (0, 0) := by
-      simp only [u0_val]; rw [equilibriumDisp_const_scale M (by norm_num) one_pos f]; rfl
-    have hscale_void : equilibriumDisp M benchSimpPenalty ρ_void (fun _ ↦ 17 / 10) f (0, 0) =
-        (simpModulus benchMinDensity (17 / 10) benchSimpPenalty)⁻¹ *
-          ((∑ e, M.unitStiffness e)⁻¹ *ᵥ f) (0, 0) := by
-      rw [equilibriumDisp_const_scale M hρmin_pos (by norm_num) f]; rfl
-    have hsimp_lt : simpModulus benchMinDensity (17 / 10) benchSimpPenalty <
-        simpModulus (1 / 2) 1 benchSimpPenalty := by
-      rw [simpModulus_def, simpModulus_def, benchMinDensity_def, benchSimpPenalty_def]; norm_num
-    have hinv_lt : (simpModulus (1 / 2) 1 benchSimpPenalty)⁻¹ <
-        (simpModulus benchMinDensity (17 / 10) benchSimpPenalty)⁻¹ :=
-      (inv_lt_inv₀ (simpModulus_pos (by norm_num) one_pos)
-        (simpModulus_pos hρmin_pos (by norm_num))).mpr hsimp_lt
-    have href_pos : 0 < ((∑ e, M.unitStiffness e)⁻¹ *ᵥ f) (0, 0) := pos_of_mul_pos_right
-      (hscale_half ▸ hu0_pos) (inv_nonneg.mpr (simpModulus_pos (by norm_num) one_pos).le)
-    have hlt_void :
-        u0_val < equilibriumDisp M benchSimpPenalty ρ_void (fun _ ↦ 17 / 10) f (0, 0) := by
-      rw [hscale_half, hscale_void]; exact mul_lt_mul_of_pos_right hinv_lt href_pos
-    exact lt_of_lt_of_le hlt_void hle_void
+  obtain ⟨hu0_pos, hdisp_le, hdisp_void_gt⟩ := equilibriumDisp_half_vs_void M ρ hρ_half dof₀
   obtain ⟨hdto, hrbto, hmono_b, hanti_m⟩ :=
-    benchmark_dto_rbto_package M lam modes u0_val hdisp_le hdisp_void_gt
-  refine ⟨hP, iIndepFun_klGaussianCoords hΞ, hlam_pos, hu0_pos,
-    ⟨hρ_adm, benchSmallFilteredDensity_nonconst M.elemVol_pos⟩, ?_, ?_, ?_, ?_,
-    hdto, hrbto, hmono_b, hanti_m⟩
+    benchmark_dto_rbto_package M benchSmallCenter ρ hρ_adm dof₀ lam modes u0_val
+      hdisp_le hdisp_void_gt
+  refine ⟨hP, iIndepFun_klGaussianCoords hΞ, hlam_pos, hlam_ne, hmodes_norm, hmodes_orth,
+    hmodes_eig, hu0_pos, ⟨hρ_adm, benchSmallFilteredDensity_nonconst M.elemVol_pos⟩,
+    ?_, ?_, ?_, ?_, hdto, hrbto, hmono_b, hanti_m⟩
   · intro k ω e
     exact ⟨posDef_planeStressStiffness2D_simp_bench (hρ_pos e)
         (lt_of_lt_of_le zero_lt_one (hE_ge_one k ω e)),
-      fun θ ↦ rotateStiffness2D_planeStressStiffness2D_simpModulus
-        (by rw [benchPoissonsRatio_def]; norm_num) (by rw [benchPoissonsRatio_def]; norm_num) θ⟩
+      fun θ ↦ rotateStiffness2D_planeStressStiffness2D_benchPoissonsRatio _ θ⟩
   · exact posSemidef_expCov2D_benchCorrLength benchSmallCenter
   · exact not_posSemidef_expCov2DLiteralLine1_benchSmall
   · intro k ω; rw [isAdmissibleDensity_iff] at hρ_adm
@@ -1406,10 +1392,11 @@ theorem benchmark_joint_nonvacuity :
       (fun e ↦ (hρ_adm e).1) (hE_ge_one k ω)
     exact ⟨hK, existsUnique_equilibrium_eq M hK f⟩
 
-/-- Companion numerical non-vacuity and Section 5 monotonicity instantiation on
-`benchSmallUnitQ1Mesh` (`3 × 3` unit-square `Q_1` elements, `4` interior DOFs) with explicit
-numerical displacement bound `u0 = 5`, verifying `disp(ρ) ≤ 24 / 5 < 5 < 10^10 / 51 ≤ disp(ρ_min)`
-via the exact DST-I spectrum of `Matrix.q1Stiffness2D 2 1`. -/
+/-- Companion numerical non-vacuity and Section 5 monotonicity instantiation on the auxiliary
+scalar mesh `benchSmallUnitQ1Mesh` (`3 × 3` unit-square `Q_1` elements, `4` interior DOFs) with
+explicit numerical displacement bound `u0 = 5`, verifying `disp(ρ) ≤ 24 / 5 < 5 < 10^10 / 51 ≤
+disp(ρ_min)` via the exact DST-I spectrum of `Matrix.q1Stiffness2D 2 1` and nontrivial orthogonal
+Fredholm cosine modes. -/
 theorem benchmark_unitQ1_numeric_nonvacuity :
     let M := benchSmallUnitQ1Mesh
     let P : Measure (EuclideanSpace ℝ (Fin 2)) := multivariateGaussian 0 1
@@ -1419,6 +1406,15 @@ theorem benchmark_unitQ1_numeric_nonvacuity :
       let E : Fin 4 → EuclideanSpace ℝ (Fin 2) → Fin 3 × Fin 3 → ℝ :=
         fun k ω e ↦ benchUniformModulusField id lam modes benchSmallCenter
           (benchUniformBounds k).1 (benchUniformBounds k).2 ω e
+      (∀ i, 0 < lam i) ∧ lam 0 ≠ lam 1 ∧
+      (∀ i, modes i (WithLp.toLp 2 ![3 / 2, 3 / 2]) = 1) ∧
+      (∫ x₁ in (0 : ℝ)..3, ∫ x₂ in (0 : ℝ)..3,
+        modes 0 (WithLp.toLp 2 ![x₁, x₂]) * modes 1 (WithLp.toLp 2 ![x₁, x₂]) = 0) ∧
+      (∀ (i : Fin 2) (s : EuclideanSpace ℝ (Fin 2)),
+        s 0 ∈ Set.Icc (0 : ℝ) 3 → s 1 ∈ Set.Icc (0 : ℝ) 3 →
+        ∫ x₁ in (0 : ℝ)..3, ∫ x₂ in (0 : ℝ)..3,
+          expCov2D benchCorrLength benchCorrLength s (WithLp.toLp 2 ![x₁, x₂]) *
+            modes i (WithLp.toLp 2 ![x₁, x₂]) = lam i * modes i s) ∧
       (∀ k : Fin 4,
         IsDtoFeasible M benchSimpPenalty benchMinDensity
           (fun _ ↦ benchDtoMeanModuli k) f (fun _ : Fin 1 ↦ (0, 0)) (fun _ : Fin 1 ↦ 5) ρ ∧
@@ -1441,12 +1437,16 @@ theorem benchmark_unitQ1_numeric_nonvacuity :
           (fun _ : Fin 1 ↦ 5) (fun _ ↦ targetFailureProb (benchReliabilityTargets i)) ≤
         optimalRbtoVolume M P benchSimpPenalty benchMinDensity (E k₁) f (fun _ : Fin 1 ↦ (0, 0))
           (fun _ : Fin 1 ↦ 5) (fun _ ↦ targetFailureProb (benchReliabilityTargets i))) := by
-  obtain ⟨lam, modes, _, _⟩ := exists_benchExpCov2D_eigenmodes; refine ⟨lam, modes, ?_⟩
+  obtain ⟨lam, modes, hlam_pos, hlam_ne, hmodes_norm, hmodes_orth, hmodes_eig⟩ :=
+    exists_benchExpCov2D_eigenmodes
+  refine ⟨lam, modes, hlam_pos, hlam_ne, hmodes_norm, hmodes_orth, hmodes_eig, ?_⟩
   let M := benchSmallUnitQ1Mesh; let f : Fin 2 × Fin 2 → ℝ := Pi.single (0, 0) 1
   let ρ : Fin 3 × Fin 3 → ℝ := benchSmallFilteredDensity M.elemVol
   let ρ_void : Fin 3 × Fin 3 → ℝ := fun _ ↦ benchMinDensity
   have hp_nonneg : (0 : ℝ) ≤ benchSimpPenalty := by rw [benchSimpPenalty_def]; norm_num
   have hρmin_pos : (0 : ℝ) < benchMinDensity := by rw [benchMinDensity_def]; norm_num
+  have hρ_adm : IsAdmissibleDensity benchMinDensity ρ :=
+    benchSmallFilteredDensity_admissible M.elemVol_pos
   have hρ_half : ∀ e, 1 / 2 ≤ ρ e := benchSmallFilteredDensity_ge_half M.elemVol_pos
   have hsum_unit : (∑ e : Fin 3 × Fin 3, M.unitStiffness e) = Matrix.q1Stiffness2D 2 1 :=
     sum_q1CellUnitStiffness_eq_q1Stiffness2D 2 0 1
@@ -1454,8 +1454,7 @@ theorem benchmark_unitQ1_numeric_nonvacuity :
   have hK_half : (assembledStiffness M benchSimpPenalty (fun _ ↦ 1 / 2) (fun _ ↦ 1)).PosDef :=
     assembledStiffness_posDef M hp_nonneg (by norm_num) one_pos (fun _ ↦ le_rfl) (fun _ ↦ le_rfl)
   have hdisp_le_five : ∀ {E₀ : Fin 3 × Fin 3 → ℝ}, (∀ e, 1 ≤ E₀ e) →
-      equilibriumDisp M benchSimpPenalty ρ E₀ f (0, 0) ≤ 5 := by
-    intro E₀ hE₀
+      equilibriumDisp M benchSimpPenalty ρ E₀ f (0, 0) ≤ 5 := fun hE₀ ↦ by
     have h1 := equilibriumDisp_single_antitone M hp_nonneg hK_half (fun _ ↦ by norm_num) hρ_half
       (fun _ ↦ zero_le_one) hE₀ (0, 0) zero_le_one
     have h2 : equilibriumDisp M benchSimpPenalty (fun _ ↦ 1 / 2) (fun _ ↦ 1) f (0, 0) =
@@ -1468,8 +1467,7 @@ theorem benchmark_unitQ1_numeric_nonvacuity :
       simpa [hf_dot] using dotProduct_inv_q1Stiffness2D_two_one_le f]
   have hdisp_void_gt_five : ∀ {E₀ : Fin 3 × Fin 3 → ℝ},
       (∀ e, 1 ≤ E₀ e) → (∀ e, E₀ e ≤ 17 / 10) →
-      5 < equilibriumDisp M benchSimpPenalty ρ_void E₀ f (0, 0) := by
-    intro E₀ hE₀_ge hE₀_le
+      5 < equilibriumDisp M benchSimpPenalty ρ_void E₀ f (0, 0) := fun hE₀_ge hE₀_le ↦ by
     have hK_void := assembledStiffness_posDef M hp_nonneg hρmin_pos one_pos (fun _ ↦ le_rfl) hE₀_ge
     have h1 := equilibriumDisp_single_antitone M hp_nonneg hK_void (fun _ ↦ hρmin_pos.le)
       (fun _ ↦ le_rfl) (fun e ↦ zero_le_one.trans (hE₀_ge e)) hE₀_le (0, 0) zero_le_one
@@ -1481,9 +1479,9 @@ theorem benchmark_unitQ1_numeric_nonvacuity :
       change (10 ^ 10 / 17 : ℝ) * ((Matrix.q1Stiffness2D 2 1)⁻¹ *ᵥ f) (0, 0) = _; congr 1; simp [f]
     linarith [h1, h2, show (1 / 3 : ℝ) ≤ f ⬝ᵥ ((Matrix.q1Stiffness2D 2 1)⁻¹ *ᵥ f) by
       simpa [hf_dot] using le_dotProduct_inv_q1Stiffness2D_two_one f]
-  exact benchmark_dto_rbto_package M lam modes 5 hdisp_le_five hdisp_void_gt_five
+  exact benchmark_dto_rbto_package M benchSmallCenter ρ hρ_adm (0, 0) lam modes 5
+    hdisp_le_five hdisp_void_gt_five
 
 end ConcreteQ1AndNonVacuity
-
 end Papers.arxiv_2112_14802
 end

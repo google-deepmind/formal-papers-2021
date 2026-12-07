@@ -1,10 +1,12 @@
-# Lessons from the German Tank Problem (`arXiv:2101.08162v1`)
+# Lessons from the German Tank Problem (`arXiv:2101.08162v2`)
 
-Lean 4 formalization of George Clark, Alex Gonye, and Steven J. Miller, *Lessons from the German Tank Problem* (`arXiv:2101.08162v1`, compiled source `GTPv10.tex`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of George Clark, Alex Gonye, and Steven J. Miller, *Lessons from the German Tank Problem* (`arXiv:2101.08162v2`, compiled source `GTPv10.tex`).
 
 ## Formalization Notes
 
-The following three minor typographical discrepancies were identified in the compiled source `GTPv10.tex` (`arXiv:2101.08162v1`) during formalization. Each is resolved in the Lean modules and accompanied by a compiling counterexample in [`Papers/arxiv_2101_08162/Regression.lean`](Papers/arxiv_2101_08162/Regression.lean).
+The following three minor typographical discrepancies were identified in the compiled source `GTPv10.tex` (`arXiv:2101.08162v2`) during formalization. Each is resolved in the Lean modules and accompanied by a compiling counterexample in [`Papers/arxiv_2101_08162/Regression.lean`](Papers/arxiv_2101_08162/Regression.lean).
 
 1. **Sign in intermediate decomposition of $T_2$ (`GTPv10.tex`, Section 3.2, line 455)**
    - *Source statement*: After rewriting $T_2$ as a difference of two positive sums $T_{21}$ and $T_{22}$, line 455 prints `= T_{21} + T_{22}` instead of `= T_{21} - T_{22}`, although line 464 immediately substitutes the correct signs $\mathbb{E}[S] = T_1 + T_{22} - T_{21} = N(k - 1) + (k - 1) - T_{21}$.
@@ -23,14 +25,14 @@ The following three minor typographical discrepancies were identified in the com
 - **Title**: *Lessons from the German Tank Problem*
 - **Author(s)**: George Clark, Alex Gonye, Steven J Miller
 - **Copyright**: Copyright © 2021 George Clark, Alex Gonye, Steven J Miller (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.08162 (`arXiv:2101.08162v1`); arXiv stat.OT (2021)
+- **Source**: https://arxiv.org/abs/2101.08162 (`arXiv:2101.08162v2`); arXiv stat.OT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-All mathematical definitions, combinatorial identities, probability mass functions, closed-form expectations, unbiased estimators, boundary/monotonicity checks, ordinary least squares derivations, and functional-form approximations in Sections 2–3 and Appendix A of `GTPv10.tex` (`arXiv:2101.08162v1`) are formalized and proved in Lean 4 **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero custom axioms.
+All mathematical definitions, combinatorial identities, probability mass functions, closed-form expectations, unbiased estimators, boundary/monotonicity checks, ordinary least squares derivations, and functional-form approximations in Sections 2–3 and Appendix A of `GTPv10.tex` (`arXiv:2101.08162v2`) are formalized and proved in Lean 4 **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero custom axioms.
 
 Section 1 (historical motivation), Section 4 (historical WW2 table comparing espionage and statistical estimates, Figure `fig:spiesversusstats`), and the Monte Carlo simulation figures in Appendix A (`fig:bday10000sims10000to100000sim`, `fig:listplot1000Nminusmvsmk`, `fig:lsfkis1`, `fig:lsfkis5`, `fig:avekNm`, `fig:listplot10000logmk`, `fig:sniffoutk`) are historical or empirical illustrations rather than mathematical theorems; the analytical formulas behind them are formalized in `KnownMinimum.lean` and `Regression.lean`.
 

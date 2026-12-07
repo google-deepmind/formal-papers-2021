@@ -21,7 +21,7 @@ import TauCeti.Analysis.Matrix.L2OpNorm
 
 This module formalizes Theorem 1(iii), Remark 2, and
 Theorem 3 from Sections 3.2, 3.4 and Appendices A.2.1, A.2.3 of Mikhaeil,
-Monfared, and Durstewitz (`arXiv:2110.07238v1`) under standard Lean axioms:
+Monfared, and Durstewitz (`arXiv:2110.07238v3`) under standard Lean axioms:
 
 - **Theorem 1(iii) PLRNN orthant locking (`neurips_2022.tex` lines 386--387, 1653--1769)**:
   `plrnn_basin_eventually_same_region`, `plrnn_cycle_region_jacobian_and_bptt_bounded`,

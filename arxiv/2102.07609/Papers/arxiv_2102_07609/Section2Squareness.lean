@@ -7,7 +7,7 @@ module
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without
    warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See
-   Papers/arxiv-2102.07609/README.md.
+   README.md.
 -/
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -27,65 +27,65 @@ Dimensional Set-Valued Mapping*, `arXiv:2102.07609v2`
 ## Main declarations
 
 - **Modulus of squareness**:
-  `Papers.«arxiv-2102.07609».existsUnique_mem_segment_norm_eq_one`,
-  `Papers.«arxiv-2102.07609».unitSphereSegmentPoint`,
-  `Papers.«arxiv-2102.07609».unitSphereSegmentPoint_mem_segment`,
-  `Papers.«arxiv-2102.07609».norm_unitSphereSegmentPoint`,
-  `Papers.«arxiv-2102.07609».unitSphereSegmentPoint_unique`,
-  `Papers.«arxiv-2102.07609».eq_unitSphereSegmentPoint_iff`,
-  `Papers.«arxiv-2102.07609».squarenessRatio`,
-  `Papers.«arxiv-2102.07609».squarenessRatio_def`,
-  `Papers.«arxiv-2102.07609».one_le_squarenessRatio`,
-  `Papers.«arxiv-2102.07609».modulusOfSquareness`,
-  `Papers.«arxiv-2102.07609».modulusOfSquareness_def`,
-  `Papers.«arxiv-2102.07609».banachSquarenessBound`,
-  `Papers.«arxiv-2102.07609».banachSquarenessBound_def`,
-  `Papers.«arxiv-2102.07609».hilbertSquarenessBound`,
-  `Papers.«arxiv-2102.07609».hilbertSquarenessBound_def`,
-  `Papers.«arxiv-2102.07609».hilbertSquarenessBound_eq_one_div_sqrt`,
-  `Papers.«arxiv-2102.07609».bddAbove_setOf_squarenessRatio`,
-  `Papers.«arxiv-2102.07609».modulusOfSquareness_nonneg`,
-  `Papers.«arxiv-2102.07609».squarenessRatio_le_modulusOfSquareness`,
-  `Papers.«arxiv-2102.07609».one_le_modulusOfSquareness`,
-  `Papers.«arxiv-2102.07609».modulusOfSquareness_le_banachSquarenessBound`,
-  `Papers.«arxiv-2102.07609».modulusOfSquareness_le_hilbertSquarenessBound`,
-  `Papers.«arxiv-2102.07609».modulusOfSquareness_real_eq_one`,
-  `Papers.«arxiv-2102.07609».modulusOfSquareness_real_half_ne_hilbertSquarenessBound`,
-  `Papers.«arxiv-2102.07609».not_forall_modulusOfSquareness_eq_hilbertSquarenessBound`,
-  `Papers.«arxiv-2102.07609».modulusOfSquareness_eq_hilbertSquarenessBound`.
+  `Papers.arxiv_2102_07609.existsUnique_mem_segment_norm_eq_one`,
+  `Papers.arxiv_2102_07609.unitSphereSegmentPoint`,
+  `Papers.arxiv_2102_07609.unitSphereSegmentPoint_mem_segment`,
+  `Papers.arxiv_2102_07609.norm_unitSphereSegmentPoint`,
+  `Papers.arxiv_2102_07609.unitSphereSegmentPoint_unique`,
+  `Papers.arxiv_2102_07609.eq_unitSphereSegmentPoint_iff`,
+  `Papers.arxiv_2102_07609.squarenessRatio`,
+  `Papers.arxiv_2102_07609.squarenessRatio_def`,
+  `Papers.arxiv_2102_07609.one_le_squarenessRatio`,
+  `Papers.arxiv_2102_07609.modulusOfSquareness`,
+  `Papers.arxiv_2102_07609.modulusOfSquareness_def`,
+  `Papers.arxiv_2102_07609.banachSquarenessBound`,
+  `Papers.arxiv_2102_07609.banachSquarenessBound_def`,
+  `Papers.arxiv_2102_07609.hilbertSquarenessBound`,
+  `Papers.arxiv_2102_07609.hilbertSquarenessBound_def`,
+  `Papers.arxiv_2102_07609.hilbertSquarenessBound_eq_one_div_sqrt`,
+  `Papers.arxiv_2102_07609.bddAbove_setOf_squarenessRatio`,
+  `Papers.arxiv_2102_07609.modulusOfSquareness_nonneg`,
+  `Papers.arxiv_2102_07609.squarenessRatio_le_modulusOfSquareness`,
+  `Papers.arxiv_2102_07609.one_le_modulusOfSquareness`,
+  `Papers.arxiv_2102_07609.modulusOfSquareness_le_banachSquarenessBound`,
+  `Papers.arxiv_2102_07609.modulusOfSquareness_le_hilbertSquarenessBound`,
+  `Papers.arxiv_2102_07609.modulusOfSquareness_real_eq_one`,
+  `Papers.arxiv_2102_07609.modulusOfSquareness_real_half_ne_hilbertSquarenessBound`,
+  `Papers.arxiv_2102_07609.not_forall_modulusOfSquareness_eq_hilbertSquarenessBound`,
+  `Papers.arxiv_2102_07609.modulusOfSquareness_eq_hilbertSquarenessBound`.
 
 ## Source correspondence
 
-- `\label{D-OM-XY}`, `\label{D-OM}`:
-  `Papers.«arxiv-2102.07609».existsUnique_mem_segment_norm_eq_one`,
-  `Papers.«arxiv-2102.07609».unitSphereSegmentPoint`,
-  `Papers.«arxiv-2102.07609».squarenessRatio`.
-- `\label{D-XI-B}`, `\label{D-XI}`:
-  `Papers.«arxiv-2102.07609».modulusOfSquareness`,
-  `Papers.«arxiv-2102.07609».one_le_modulusOfSquareness`.
-- `\label{FI-PS}`, `\label{F-B}`, `\label{PS-H}`, `\label{XI}`:
-  `Papers.«arxiv-2102.07609».banachSquarenessBound`,
-  `Papers.«arxiv-2102.07609».hilbertSquarenessBound`,
-  `Papers.«arxiv-2102.07609».modulusOfSquareness_le_banachSquarenessBound`,
-  `Papers.«arxiv-2102.07609».modulusOfSquareness_le_hilbertSquarenessBound`,
-  `Papers.«arxiv-2102.07609».modulusOfSquareness_eq_hilbertSquarenessBound`,
-  `Papers.«arxiv-2102.07609».modulusOfSquareness_real_eq_one`,
-  `Papers.«arxiv-2102.07609».modulusOfSquareness_real_half_ne_hilbertSquarenessBound`,
-  `Papers.«arxiv-2102.07609».not_forall_modulusOfSquareness_eq_hilbertSquarenessBound`.
+- Eq. (2.1), Eq. (2.19):
+  `Papers.arxiv_2102_07609.existsUnique_mem_segment_norm_eq_one`,
+  `Papers.arxiv_2102_07609.unitSphereSegmentPoint`,
+  `Papers.arxiv_2102_07609.squarenessRatio`.
+- Eq. (2.2), Eq. (2.20):
+  `Papers.arxiv_2102_07609.modulusOfSquareness`,
+  `Papers.arxiv_2102_07609.one_le_modulusOfSquareness`.
+- Eq. (2.3), Eq. (2.4), Eq. (2.5), Eq. (2.21):
+  `Papers.arxiv_2102_07609.banachSquarenessBound`,
+  `Papers.arxiv_2102_07609.hilbertSquarenessBound`,
+  `Papers.arxiv_2102_07609.modulusOfSquareness_le_banachSquarenessBound`,
+  `Papers.arxiv_2102_07609.modulusOfSquareness_le_hilbertSquarenessBound`,
+  `Papers.arxiv_2102_07609.modulusOfSquareness_eq_hilbertSquarenessBound`,
+  `Papers.arxiv_2102_07609.modulusOfSquareness_real_eq_one`,
+  `Papers.arxiv_2102_07609.modulusOfSquareness_real_half_ne_hilbertSquarenessBound`,
+  `Papers.arxiv_2102_07609.not_forall_modulusOfSquareness_eq_hilbertSquarenessBound`.
 
 ## Formalization notes
 
-As a source divergence in equations `\label{PS-H}` (lines `1735–1739`) and `\label{XI}` (lines
+As a source divergence in equations Eq. (2.5) (lines `1735–1739`) and Eq. (2.21) (lines
 `2140–2142`), $\xi_X(\beta) = (1 - \beta^2)^{-1/2}$ is stated for every Euclidean space $X$
 without assuming $\dim_{\mathbb{R}} X \ge 2$. On $X = \mathbb{R}$, $\xi_{\mathbb{R}}(\beta) = 1$
-for all $\beta \in [0, 1)$ (`Papers.«arxiv-2102.07609».modulusOfSquareness_real_eq_one`), refuting
+for all $\beta \in [0, 1)$ (`Papers.arxiv_2102_07609.modulusOfSquareness_real_eq_one`), refuting
 the equality at $\beta = 1/2$
-(`Papers.«arxiv-2102.07609».modulusOfSquareness_real_half_ne_hilbertSquarenessBound`,
-`Papers.«arxiv-2102.07609».not_forall_modulusOfSquareness_eq_hilbertSquarenessBound`). The upper
+(`Papers.arxiv_2102_07609.modulusOfSquareness_real_half_ne_hilbertSquarenessBound`,
+`Papers.arxiv_2102_07609.not_forall_modulusOfSquareness_eq_hilbertSquarenessBound`). The upper
 bound $\xi_X(\beta) \le (1 - \beta^2)^{-1/2}$ holds unconditionally in every real inner product
-space (`Papers.«arxiv-2102.07609».modulusOfSquareness_le_hilbertSquarenessBound`), while exact
+space (`Papers.arxiv_2102_07609.modulusOfSquareness_le_hilbertSquarenessBound`), while exact
 equality holds whenever $2 \le \mathrm{rank}_{\mathbb{R}} X$
-(`Papers.«arxiv-2102.07609».modulusOfSquareness_eq_hilbertSquarenessBound`).
+(`Papers.arxiv_2102_07609.modulusOfSquareness_eq_hilbertSquarenessBound`).
 -/
 
 namespace Papers.arxiv_2102_07609
@@ -164,7 +164,7 @@ theorem existsUnique_mem_segment_norm_eq_one {x y : X} (hy : ‖y‖ < 1) (hx : 
 noncomputable def unitSphereSegmentPoint (x y : X) (hy : ‖y‖ < 1) (hx : 1 < ‖x‖) : X :=
   (existsUnique_mem_segment_norm_eq_one hy hx).choose
 
-/-- The point `Papers.«arxiv-2102.07609».unitSphereSegmentPoint x y hy hx` lies on
+/-- The point `Papers.arxiv_2102_07609.unitSphereSegmentPoint x y hy hx` lies on
 `segment ℝ x y`. -/
 theorem unitSphereSegmentPoint_mem_segment {x y : X} (hy : ‖y‖ < 1) (hx : 1 < ‖x‖) :
     unitSphereSegmentPoint x y hy hx ∈ segment ℝ x y :=
@@ -175,8 +175,8 @@ theorem norm_unitSphereSegmentPoint {x y : X} (hy : ‖y‖ < 1) (hx : 1 < ‖x�
     ‖unitSphereSegmentPoint x y hy hx‖ = 1 :=
   ((existsUnique_mem_segment_norm_eq_one hy hx).choose_spec.1).2
 
-/-- Uniqueness of `Papers.«arxiv-2102.07609».unitSphereSegmentPoint`: any `z ∈ segment ℝ x y` of
-norm `1` equals `Papers.«arxiv-2102.07609».unitSphereSegmentPoint x y hy hx`. -/
+/-- Uniqueness of `Papers.arxiv_2102_07609.unitSphereSegmentPoint`: any `z ∈ segment ℝ x y` of
+norm `1` equals `Papers.arxiv_2102_07609.unitSphereSegmentPoint x y hy hx`. -/
 theorem unitSphereSegmentPoint_unique {x y z : X} (hy : ‖y‖ < 1) (hx : 1 < ‖x‖)
     (hz_seg : z ∈ segment ℝ x y) (hz_norm : ‖z‖ = 1) :
     z = unitSphereSegmentPoint x y hy hx :=
@@ -287,7 +287,7 @@ theorem modulusOfSquareness_le_banachSquarenessBound {β : ℝ} (hβ0 : 0 ≤ β
 end NormedSpaceExplicit
 
 /-- Every admissible squareness ratio with `‖y‖ ≤ β < 1` is bounded above by
-`Papers.«arxiv-2102.07609».modulusOfSquareness X β`. -/
+`Papers.arxiv_2102_07609.modulusOfSquareness X β`. -/
 theorem squarenessRatio_le_modulusOfSquareness {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {x y : X} {β : ℝ} (hy : ‖y‖ < 1) (hx : 1 < ‖x‖) (hyβ : ‖y‖ ≤ β) (hβ1 : β < 1) :
     squarenessRatio x y hy hx ≤ modulusOfSquareness X β := by
@@ -457,7 +457,7 @@ theorem modulusOfSquareness_le_hilbertSquarenessBound {β : ℝ} (hβ0 : 0 ≤ �
     rintro r ⟨x, y, hy, hx, hyβ, rfl⟩
     exact squarenessRatio_le_hilbertSquarenessBound hy hx hyβ hβ0 hβ1
 
-/-- Sharp repaired Euclidean modulus-of-squareness formula (`\label{PS-H}` and `\label{XI}`): in
+/-- Sharp repaired Euclidean modulus-of-squareness formula (Eq. (2.5) and Eq. (2.21)): in
 every real inner product space `X` with $2 \le \mathrm{rank}_{\mathbb{R}} X$,
 $\xi_X(\beta) = (1 - \beta^2)^{-1/2}$ for all $\beta \in [0, 1)$. -/
 theorem modulusOfSquareness_eq_hilbertSquarenessBound (hrank : 2 ≤ Module.rank ℝ X)
@@ -555,7 +555,7 @@ theorem modulusOfSquareness_real_eq_one {β : ℝ} (hβ0 : 0 ≤ β) (hβ1 : β 
           (by norm_num)).symm, Real.norm_eq_abs, Real.norm_eq_abs,
         abs_of_pos (by linarith : 0 < x - 1), abs_of_pos hx_pos, div_self (by linarith)]
 
-/-- Disproof of the unguarded one-dimensional case of `\label{PS-H}` and `\label{XI}`: on the
+/-- Disproof of the unguarded one-dimensional case of Eq. (2.5) and Eq. (2.21): on the
 one-dimensional Euclidean space `ℝ` at $\beta = 1/2 \in [0, 1)$,
 $\xi_{\mathbb{R}}(1/2) = 1 \ne (1 - (1/2)^2)^{-1/2} = \psi(1/2)$. -/
 theorem modulusOfSquareness_real_half_ne_hilbertSquarenessBound :
@@ -568,7 +568,7 @@ theorem modulusOfSquareness_real_half_ne_hilbertSquarenessBound :
     (show Real.sqrt (1 - (1 / 2 : ℝ) ^ 2) = 1 by field_simp [hsqrt_pos.ne'] at h; linarith)
   rw [Real.sq_sqrt (by norm_num)] at hsq; norm_num at hsq
 
-/-- Negation of the unguarded universal Euclidean equality (`\label{PS-H}`, `\label{XI}`):
+/-- Negation of the unguarded universal Euclidean equality (Eq. (2.5), Eq. (2.21)):
 `modulusOfSquareness X β = hilbertSquarenessBound β` fails over all nontrivial finite-dimensional
 real inner product spaces `X` and `β ∈ [0, 1)`. -/
 theorem not_forall_modulusOfSquareness_eq_hilbertSquarenessBound :

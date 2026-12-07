@@ -20,7 +20,7 @@ import TauCeti.InformationTheory.Coding.RowOperations
 
 This module formalizes Section 3 ("Lau-Tan cryptosystem") of Wenshuo Guo and Fang-Wei Fu,
 *Polynomial-Time Key Recovery Attack on the Lau-Tan Cryptosystem Based on Gabidulin Codes*
-(`arXiv:2112.15466v1`), together with the equivalent-private-key decryption framework referenced in
+(`arXiv:2112.15466v2`), together with the equivalent-private-key decryption framework referenced in
 Section 4, under standard Lean axioms.
 
 ## Main declarations
@@ -46,7 +46,7 @@ Section 4, under standard Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2112.15466v1`, Section 3 `\label{section3}`,
+* `main.tex` (`arXiv:2112.15466v2`, Section 3 `\label{section3}`,
   lines 192–201; Section 4, lines 204, 332).
 
 ## Formalization Notes

@@ -1,5 +1,7 @@
 # Fine-grained Meta-Theorems for Vertex Integrity (`arXiv:2109.10333`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Michael Lampis and Valia Mitsou, *Fine-grained Meta-Theorems for Vertex Integrity* (`arXiv:2109.10333`, *Logical Methods in Computer Science* 20(4:18), 2024).
 
 All paper-specific definitions, reductions, algorithms, and theorems are formalized under `namespace Papers.arxiv_2109_10333` and re-exported by [`Papers/arxiv_2109_10333.lean`](Papers/arxiv_2109_10333/), built on standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero megatheorem axioms. Textbook-general vertex-integrity definitions and characterizations live in [`PaperLib/Combinatorics/SimpleGraph/VertexIntegrity.lean`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Combinatorics/SimpleGraph/VertexIntegrity.lean) (`namespace PaperLib`).
@@ -9,7 +11,7 @@ All paper-specific definitions, reductions, algorithms, and theorems are formali
 - **Title**: *Fine-grained Meta-Theorems for Vertex Integrity*
 - **Author(s)**: Michael Lampis, Valia Mitsou
 - **Copyright**: Michael Lampis and Valia Mitsou
-- **Source**: https://arxiv.org/abs/2109.10333 (`arXiv:2109.10333`); DOI: https://doi.org/10.46298/lmcs-20(4:18)2024; Logical Methods in Computer Science, Volume 20, Issue 4 (December 3, 2024) lmcs:9398
+- **Source**: https://arxiv.org/abs/2109.10333 (`arXiv:2109.10333v2`); DOI: https://doi.org/10.46298/lmcs-20(4:18)2024; Logical Methods in Computer Science, Volume 20, Issue 4 (December 3, 2024) lmcs:9398
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

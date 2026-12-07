@@ -60,17 +60,16 @@ Section 4 of Petrakova and Krivorotko, *Mean field game for modeling of COVID-19
 ## Source correspondence
 
 - `ArticleMFG_COVID.tex`, Section 4:
-  grid & ghost cells, discrete norms (Propositions 2–3),
-  Shaydurov matrices & CFL M-matrix Remark 1 (–,
-  ), and Remark 3 consistency (,
-  ).
+  grid & ghost cells (Eq. (30)), discrete norms (Eq. (50), Propositions 2–3),
+  Shaydurov matrices & CFL M-matrix Remark 1 (Eqs. (34)–(43)),
+  and Remark 3 consistency (Eqs. (8), (34)–(35), (49)).
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open scoped Matrix ContDiff Topology
 
@@ -82,10 +81,10 @@ section GridAndNorms
 
 /-- Uniform time step $\tau = T / M$ for horizon $T \in \mathbb{R}$ and $M \in \mathbb{N}$. -/
 noncomputable def timeStep (T : ℝ) (M : ℕ) : ℝ := T / (M : ℝ)
-@[simp, grind =] theorem timeStep_def (T : ℝ) (M : ℕ) : timeStep T M = T / (M : ℝ) := rfl
+@[simp, grind =] theorem timeStep_def (T : ℝ) (M : ℕ) : timeStep T M = T / (M : ℝ) := by rfl
 /-- Uniform time grid node $t_k = k \tau$ for $T \in \mathbb{R}$ and $M, k \in \mathbb{N}$. -/
 noncomputable def timeNode (T : ℝ) (M k : ℕ) : ℝ := (k : ℝ) * timeStep T M
-theorem timeNode_def (T : ℝ) (M k : ℕ) : timeNode T M k = (k : ℝ) * timeStep T M := rfl
+theorem timeNode_def (T : ℝ) (M k : ℕ) : timeNode T M k = (k : ℝ) * timeStep T M := by rfl
 @[simp, grind =] theorem timeNode_zero (T : ℝ) (M : ℕ) : timeNode T M 0 = 0 := by
   simp [timeNode_def]
 /-- Right endpoint identity $t_M = T$ when $M > 0$. -/
@@ -93,13 +92,13 @@ theorem timeNode_last (T : ℝ) {M : ℕ} [NeZero M] : timeNode T M M = T := by
   rw [timeNode_def, timeStep_def, mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr (NeZero.ne M))]
 /-- Uniform spatial mesh width $h = 1 / N$ on $[0, 1]$. -/
 noncomputable def spaceStep (N : ℕ) : ℝ := 1 / (N : ℝ)
-theorem spaceStep_def (N : ℕ) : spaceStep N = 1 / (N : ℝ) := rfl
+theorem spaceStep_def (N : ℕ) : spaceStep N = 1 / (N : ℝ) := by rfl
 /-- Strict positivity $h > 0$ of `spaceStep` when $N > 0$. -/
 theorem spaceStep_pos (N : ℕ) [NeZero N] : 0 < spaceStep N :=
   one_div_pos.mpr (Nat.cast_pos.mpr (NeZero.pos N))
 /-- Spatial cell-interface coordinate $x_j = j h$ for $N, j \in \mathbb{N}$. -/
 noncomputable def spaceInterface (N j : ℕ) : ℝ := (j : ℝ) * spaceStep N
-theorem spaceInterface_def (N j : ℕ) : spaceInterface N j = (j : ℝ) * spaceStep N := rfl
+theorem spaceInterface_def (N j : ℕ) : spaceInterface N j = (j : ℝ) * spaceStep N := by rfl
 @[simp, grind =] theorem spaceInterface_zero (N : ℕ) : spaceInterface N 0 = 0 := by
   simp [spaceInterface_def]
 /-- Right boundary identity $x_N = 1$ when $N > 0$. -/
@@ -107,7 +106,7 @@ theorem spaceInterface_last (N : ℕ) [NeZero N] : spaceInterface N N = 1 := by
   rw [spaceInterface_def, spaceStep_def, mul_one_div_cancel (Nat.cast_ne_zero.mpr (NeZero.ne N))]
 /-- Staggered cell-center coordinate $x_{j + 1/2} = (j + 1/2) h$ indexed by $j \in \mathbb{Z}$. -/
 noncomputable def cellCenter (N : ℕ) (j : ℤ) : ℝ := ((j : ℝ) + 1 / 2) * spaceStep N
-theorem cellCenter_def (N : ℕ) (j : ℤ) : cellCenter N j = ((j : ℝ) + 1 / 2) * spaceStep N := rfl
+theorem cellCenter_def (N : ℕ) (j : ℤ) : cellCenter N j = ((j : ℝ) + 1 / 2) * spaceStep N := by rfl
 /-- Shifting the integer cell index by $1$ advances `cellCenter` by $h$. -/
 theorem cellCenter_add_one (N : ℕ) (j : ℤ) :
     cellCenter N (j + 1) = cellCenter N j + spaceStep N := by
@@ -117,27 +116,27 @@ theorem cellCenter_sub_one (N : ℕ) (j : ℤ) :
     cellCenter N (j - 1) = cellCenter N j - spaceStep N := by
   rw [cellCenter_def, cellCenter_def]; push_cast; ring
 /-- Clamped left neighbor index $\max(j - 1, 0)$ in `Fin N`. -/
-def leftCellIdx {N : ℕ} (j : Fin N) : Fin N :=
+@[expose] def leftCellIdx {N : ℕ} (j : Fin N) : Fin N :=
   ⟨j.1 - 1, Nat.lt_of_le_of_lt (Nat.sub_le _ _) j.2⟩
 theorem leftCellIdx_def {N : ℕ} (j : Fin N) :
-    leftCellIdx j = ⟨j.1 - 1, Nat.lt_of_le_of_lt (Nat.sub_le _ _) j.2⟩ := rfl
-@[simp, grind =] theorem val_leftCellIdx {N : ℕ} (j : Fin N) : (leftCellIdx j).1 = j.1 - 1 := rfl
+    leftCellIdx j = ⟨j.1 - 1, Nat.lt_of_le_of_lt (Nat.sub_le _ _) j.2⟩ := by rfl
+@[simp, grind =] theorem val_leftCellIdx {N : ℕ} (j : Fin N) : (leftCellIdx j).1 = j.1 - 1 := by rfl
 /-- Clamped right neighbor index $\min(j + 1, N - 1)$ in `Fin N`. -/
-def rightCellIdx {N : ℕ} [NeZero N] (j : Fin N) : Fin N :=
+@[expose] def rightCellIdx {N : ℕ} [NeZero N] (j : Fin N) : Fin N :=
   ⟨min (j.1 + 1) (N - 1),
     Nat.lt_of_le_of_lt (Nat.min_le_right _ _) (Nat.sub_lt (NeZero.pos N) Nat.one_pos)⟩
 theorem rightCellIdx_def {N : ℕ} [NeZero N] (j : Fin N) :
     rightCellIdx j = ⟨min (j.1 + 1) (N - 1),
-      Nat.lt_of_le_of_lt (Nat.min_le_right _ _) (Nat.sub_lt (NeZero.pos N) Nat.one_pos)⟩ := rfl
+      Nat.lt_of_le_of_lt (Nat.min_le_right _ _) (Nat.sub_lt (NeZero.pos N) Nat.one_pos)⟩ := by rfl
 @[simp, grind =] theorem val_rightCellIdx {N : ℕ} [NeZero N] (j : Fin N) :
-    (rightCellIdx j).1 = min (j.1 + 1) (N - 1) := rfl
+    (rightCellIdx j).1 = min (j.1 + 1) (N - 1) := by rfl
 /-- Homogeneous Neumann ghost extension of $u : \mathrm{Fin}\,N \to \mathbb{R}$ to $\mathbb{Z}$. -/
 def neumannExtend {N : ℕ} [NeZero N] (u : Fin N → ℝ) (j : ℤ) : ℝ :=
   u ⟨min (max j 0).toNat (N - 1),
     Nat.lt_of_le_of_lt (Nat.min_le_right _ _) (Nat.sub_lt (NeZero.pos N) Nat.one_pos)⟩
 theorem neumannExtend_def {N : ℕ} [NeZero N] (u : Fin N → ℝ) (j : ℤ) :
     neumannExtend u j = u ⟨min (max j 0).toNat (N - 1),
-      Nat.lt_of_le_of_lt (Nat.min_le_right _ _) (Nat.sub_lt (NeZero.pos N) Nat.one_pos)⟩ := rfl
+      Nat.lt_of_le_of_lt (Nat.min_le_right _ _) (Nat.sub_lt (NeZero.pos N) Nat.one_pos)⟩ := by rfl
 @[simp, grind =] theorem neumannExtend_coe {N : ℕ} [NeZero N] (u : Fin N → ℝ) (j : Fin N) :
     neumannExtend u (j : ℤ) = u j := by rw [neumannExtend_def]; congr 1; ext; dsimp; omega
 /-- Left homogeneous Neumann ghost condition $u_{-1/2} = u_{1/2}$. -/
@@ -167,7 +166,7 @@ theorem reconSpace_def {N : ℕ} [NeZero N] (u : Fin N → ℝ) (x : ℝ) :
       (1 - (x * (N : ℝ) - 1 / 2 - (⌊x * (N : ℝ) - 1 / 2⌋ : ℝ))) *
           neumannExtend u ⌊x * (N : ℝ) - 1 / 2⌋ +
         (x * (N : ℝ) - 1 / 2 - (⌊x * (N : ℝ) - 1 / 2⌋ : ℝ)) *
-          neumannExtend u (⌊x * (N : ℝ) - 1 / 2⌋ + 1) := rfl
+          neumannExtend u (⌊x * (N : ℝ) - 1 / 2⌋ + 1) := by rfl
 /-- Pointwise evaluation of `EpidemicMFG.reconSpace` at $x_{j + 1/2}$ recovers $u_j$. -/
 @[simp, grind =] theorem reconSpace_cellCenter {N : ℕ} [NeZero N] (u : Fin N → ℝ) (j : Fin N) :
     reconSpace u (cellCenter N (j : ℤ)) = u j := by
@@ -384,9 +383,9 @@ theorem integral_reconSpace_eq_sum {N : ℕ} [NeZero N] (u : Fin N → ℝ) :
 def gridInner (h : ℝ) {N : ℕ} (a b : Fin N → ℝ) : ℝ := h * ∑ j : Fin N, a j * b j
 /-- Definitional unfolding of `EpidemicMFG.gridInner`. -/
 theorem gridInner_def (h : ℝ) {N : ℕ} (a b : Fin N → ℝ) :
-    gridInner h a b = h * ∑ j : Fin N, a j * b j := rfl
+    gridInner h a b = h * ∑ j : Fin N, a j * b j := by rfl
 @[simp, grind =] theorem gridInner_eq_mul_dotProduct (h : ℝ) {N : ℕ} (a b : Fin N → ℝ) :
-    gridInner h a b = h * (a ⬝ᵥ b) := rfl
+    gridInner h a b = h * (a ⬝ᵥ b) := by rfl
 /-- Symmetry of `EpidemicMFG.gridInner`. -/
 theorem gridInner_comm (h : ℝ) {N : ℕ} (a b : Fin N → ℝ) :
     gridInner h a b = gridInner h b a := by
@@ -400,7 +399,7 @@ theorem gridInner_mulVec_left (h : ℝ) {N : ℕ} (B : Matrix (Fin N) (Fin N) �
 def gridL1Norm (h : ℝ) {N : ℕ} (u : Fin N → ℝ) : ℝ := ∑ j : Fin N, |u j| * h
 /-- Definitional unfolding of `EpidemicMFG.gridL1Norm`. -/
 theorem gridL1Norm_def (h : ℝ) {N : ℕ} (u : Fin N → ℝ) :
-    gridL1Norm h u = ∑ j : Fin N, |u j| * h := rfl
+    gridL1Norm h u = ∑ j : Fin N, |u j| * h := by rfl
 @[simp] theorem gridL1Norm_zero (h : ℝ) (N : ℕ) : gridL1Norm h (0 : Fin N → ℝ) = 0 := by
   simp [gridL1Norm_def]
 /-- Nonnegativity of `EpidemicMFG.gridL1Norm` when $h \ge 0$. -/
@@ -426,7 +425,8 @@ theorem integral_reconSpace_eq_gridL1Norm {N : ℕ} [NeZero N] {u : Fin N → �
   rw [integral_reconSpace_eq_sum, gridL1Norm_of_nonneg _ hu]
 /-- Discrete $L^\infty(0, 1)$ grid norm $\|v\|_{\infty,h} = \max_{0 \le j < N} |v_j|$. -/
 def gridLinftyNorm {N : ℕ} (v : Fin N → ℝ) : ℝ := ‖v‖
-@[simp, grind =] theorem gridLinftyNorm_def {N : ℕ} (v : Fin N → ℝ) : gridLinftyNorm v = ‖v‖ := rfl
+@[simp, grind =] theorem gridLinftyNorm_def {N : ℕ} (v : Fin N → ℝ) : gridLinftyNorm v = ‖v‖ :=
+  by rfl
 /-- On a nonempty grid, `EpidemicMFG.gridLinftyNorm` equals $\max_{j \in \mathrm{Fin}\,N} |v_j|$. -/
 theorem gridLinftyNorm_eq_sup' {N : ℕ} [NeZero N] (v : Fin N → ℝ) :
     gridLinftyNorm v = Finset.univ.sup' Finset.univ_nonempty (fun j ↦ |v j|) := by
@@ -469,20 +469,20 @@ section StencilMatrices
 noncomputable def shaydurovGamma1 (τ h αL : ℝ) : ℝ := (1 / (8 * τ)) * (1 + 4 * τ / h * αL)
 /-- Definitional unfolding of `EpidemicMFG.shaydurovGamma1`. -/
 theorem shaydurovGamma1_def (τ h αL : ℝ) :
-    shaydurovGamma1 τ h αL = (1 / (8 * τ)) * (1 + 4 * τ / h * αL) := rfl
+    shaydurovGamma1 τ h αL = (1 / (8 * τ)) * (1 + 4 * τ / h * αL) := by rfl
 /-- Central Shaydurov weight $\gamma_2(\tau, h, \alpha_L, \alpha_R)$. -/
 noncomputable def shaydurovGamma2 (τ h αL αR : ℝ) : ℝ :=
   (1 / (8 * τ)) * (3 + 4 * τ / h * αL) + (1 / (8 * τ)) * (3 - 4 * τ / h * αR)
 /-- Definitional unfolding of `EpidemicMFG.shaydurovGamma2`. -/
 theorem shaydurovGamma2_def (τ h αL αR : ℝ) :
     shaydurovGamma2 τ h αL αR =
-      (1 / (8 * τ)) * (3 + 4 * τ / h * αL) + (1 / (8 * τ)) * (3 - 4 * τ / h * αR) := rfl
+      (1 / (8 * τ)) * (3 + 4 * τ / h * αL) + (1 / (8 * τ)) * (3 - 4 * τ / h * αR) := by rfl
 /-- Right Shaydurov weight $\gamma_3(\tau, h, \alpha_R) = \frac{1}{8\tau}(1 - \frac{4\tau}{h}
 \alpha_R)$. -/
 noncomputable def shaydurovGamma3 (τ h αR : ℝ) : ℝ := (1 / (8 * τ)) * (1 - 4 * τ / h * αR)
 /-- Definitional unfolding of `EpidemicMFG.shaydurovGamma3`. -/
 theorem shaydurovGamma3_def (τ h αR : ℝ) :
-    shaydurovGamma3 τ h αR = (1 / (8 * τ)) * (1 - 4 * τ / h * αR) := rfl
+    shaydurovGamma3 τ h αR = (1 / (8 * τ)) * (1 - 4 * τ / h * αR) := by rfl
 /-- Nonnegativity of `EpidemicMFG.shaydurovGamma1` under $\tau |\alpha_L| \le h / 4$. -/
 theorem shaydurovGamma1_nonneg {τ h αL : ℝ} (hτ : 0 < τ) (hh : 0 < h)
     (hcfl : τ * |αL| ≤ h / 4) : 0 ≤ shaydurovGamma1 τ h αL := by
@@ -530,7 +530,7 @@ noncomputable def discDiffusion (h σ : ℝ) {N : ℕ} [NeZero N] (u : Fin N →
 /-- Definitional unfolding of `EpidemicMFG.discDiffusion`. -/
 theorem discDiffusion_def (h σ : ℝ) {N : ℕ} [NeZero N] (u : Fin N → ℝ) (j : Fin N) :
     discDiffusion h σ u j =
-      -(σ ^ 2 / (2 * h ^ 2)) * (u (leftCellIdx j) - 2 * u j + u (rightCellIdx j)) := rfl
+      -(σ ^ 2 / (2 * h ^ 2)) * (u (leftCellIdx j) - 2 * u j + u (rightCellIdx j)) := by rfl
 
 /-- Implicit Shaydurov mass-diffusion matrix $\mathbb{A} \in \mathbb{R}^{N \times N}$ with
 homogeneous Neumann ghost reflections. -/
@@ -544,12 +544,12 @@ theorem shaydurovA_def {N : ℕ} [NeZero N] (τ h σ : ℝ) :
     shaydurovA (N := N) τ h σ = Matrix.of fun j l ↦
       (if l = leftCellIdx j then 1 / (8 * τ) - σ ^ 2 / (2 * h ^ 2) else 0) +
         (if l = j then 3 / (4 * τ) + σ ^ 2 / h ^ 2 else 0) +
-        (if l = rightCellIdx j then 1 / (8 * τ) - σ ^ 2 / (2 * h ^ 2) else 0) := rfl
+        (if l = rightCellIdx j then 1 / (8 * τ) - σ ^ 2 / (2 * h ^ 2) else 0) := by rfl
 @[simp, grind =] theorem shaydurovA_apply {N : ℕ} [NeZero N] (τ h σ : ℝ) (j l : Fin N) :
     shaydurovA τ h σ j l =
       (if l = leftCellIdx j then 1 / (8 * τ) - σ ^ 2 / (2 * h ^ 2) else 0) +
         (if l = j then 3 / (4 * τ) + σ ^ 2 / h ^ 2 else 0) +
-        (if l = rightCellIdx j then 1 / (8 * τ) - σ ^ 2 / (2 * h ^ 2) else 0) := rfl
+        (if l = rightCellIdx j then 1 / (8 * τ) - σ ^ 2 / (2 * h ^ 2) else 0) := by rfl
 /-- Exact stencil action of `EpidemicMFG.shaydurovA` on $u : \mathrm{Fin}\,N \to \mathbb{R}$. -/
 @[simp, grind =] theorem shaydurovA_mulVec {N : ℕ} [NeZero N] (τ h σ : ℝ) (u : Fin N → ℝ)
     (j : Fin N) :
@@ -616,13 +616,13 @@ theorem shaydurovB_def {N : ℕ} [NeZero N] (τ h : ℝ) (α : Fin (N + 1) → �
     shaydurovB τ h α = Matrix.of fun j l ↦
       (if l = leftCellIdx j then shaydurovGamma1 τ h (α j.castSucc) else 0) +
         (if l = j then shaydurovGamma2 τ h (α j.castSucc) (α j.succ) else 0) +
-        (if l = rightCellIdx j then shaydurovGamma3 τ h (α j.succ) else 0) := rfl
+        (if l = rightCellIdx j then shaydurovGamma3 τ h (α j.succ) else 0) := by rfl
 @[simp, grind =] theorem shaydurovB_apply {N : ℕ} [NeZero N] (τ h : ℝ) (α : Fin (N + 1) → ℝ)
     (j l : Fin N) :
     shaydurovB τ h α j l =
       (if l = leftCellIdx j then shaydurovGamma1 τ h (α j.castSucc) else 0) +
         (if l = j then shaydurovGamma2 τ h (α j.castSucc) (α j.succ) else 0) +
-        (if l = rightCellIdx j then shaydurovGamma3 τ h (α j.succ) else 0) := rfl
+        (if l = rightCellIdx j then shaydurovGamma3 τ h (α j.succ) else 0) := by rfl
 /-- Exact stencil action of `EpidemicMFG.shaydurovB` on $u : \mathrm{Fin}\,N \to \mathbb{R}$. -/
 @[simp, grind =] theorem shaydurovB_mulVec {N : ℕ} [NeZero N] (τ h : ℝ) (α : Fin (N + 1) → ℝ)
     (u : Fin N → ℝ) (j : Fin N) :
@@ -654,11 +654,11 @@ def shaydurovBlockMatrix {M N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ)
 theorem shaydurovBlockMatrix_def {M N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ)
     (B : Fin M → Matrix (Fin N) (Fin N) ℝ) :
     shaydurovBlockMatrix A B = Matrix.of fun p q ↦
-      if p.1 = q.1 then A p.2 q.2 else if p.1.1 = q.1.1 + 1 then -B p.1 p.2 q.2 else 0 := rfl
+      if p.1 = q.1 then A p.2 q.2 else if p.1.1 = q.1.1 + 1 then -B p.1 p.2 q.2 else 0 := by rfl
 @[simp, grind =] theorem shaydurovBlockMatrix_apply {M N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ)
     (B : Fin M → Matrix (Fin N) (Fin N) ℝ) (p q : Fin M × Fin N) :
     shaydurovBlockMatrix A B p q =
-      if p.1 = q.1 then A p.2 q.2 else if p.1.1 = q.1.1 + 1 then -B p.1 p.2 q.2 else 0 := rfl
+      if p.1 = q.1 then A p.2 q.2 else if p.1.1 = q.1.1 + 1 then -B p.1 p.2 q.2 else 0 := by rfl
 /-- Space-time Shaydurov FPK matrix $\mathfrak{A}^i$. -/
 noncomputable def shaydurovSpaceTimeMatrix {M N : ℕ} [NeZero N] (τ h σ : ℝ)
     (α : Fin M → Fin (N + 1) → ℝ) : Matrix (Fin M × Fin N) (Fin M × Fin N) ℝ :=
@@ -667,7 +667,7 @@ noncomputable def shaydurovSpaceTimeMatrix {M N : ℕ} [NeZero N] (τ h σ : ℝ
 theorem shaydurovSpaceTimeMatrix_def {M N : ℕ} [NeZero N] (τ h σ : ℝ)
     (α : Fin M → Fin (N + 1) → ℝ) :
     shaydurovSpaceTimeMatrix τ h σ α =
-      shaydurovBlockMatrix (shaydurovA τ h σ) (fun k ↦ shaydurovB τ h (α k)) := rfl
+      shaydurovBlockMatrix (shaydurovA τ h σ) (fun k ↦ shaydurovB τ h (α k)) := by rfl
 /-- Action of `EpidemicMFG.shaydurovBlockMatrix` at the initial time block $k = 0$. -/
 theorem shaydurovBlockMatrix_mulVec_zero {M N : ℕ} [NeZero M] (A : Matrix (Fin N) (Fin N) ℝ)
     (B : Fin M → Matrix (Fin N) (Fin N) ℝ) (w : Fin M × Fin N → ℝ) (j : Fin N) :
@@ -1052,28 +1052,28 @@ noncomputable def fpkLinearOp (σ : ℝ) (u α : ℝ → ℝ → ℝ) (t x : ℝ
 /-- Definitional unfolding of `EpidemicMFG.fpkLinearOp`. -/
 theorem fpkLinearOp_def (σ : ℝ) (u α : ℝ → ℝ → ℝ) (t x : ℝ) :
     fpkLinearOp σ u α t x = deriv (fun s ↦ u s x) t + deriv (fun y ↦ α t y * u t y) x -
-      (σ ^ 2 / 2) * iteratedDeriv 2 (u t) x := rfl
+      (σ ^ 2 / 2) * iteratedDeriv 2 (u t) x := by rfl
 /-- Interior discrete Shaydurov FPK stencil operator at $(t, x)$ with step sizes $(\tau, h)$. -/
 noncomputable def shaydurovLinearScheme (τ h σ : ℝ) (u α : ℝ → ℝ → ℝ) (t x : ℝ) : ℝ :=
   ((1 / (8 * τ) - σ ^ 2 / (2 * h ^ 2)) * (u t (x - h) + u t (x + h)) +
       (3 / (4 * τ) + σ ^ 2 / h ^ 2) * u t x) -
-    (shaydurovGamma1 τ h (α (t - τ) (x - h / 2)) * u (t - τ) (x - h) +
-      shaydurovGamma2 τ h (α (t - τ) (x - h / 2)) (α (t - τ) (x + h / 2)) * u (t - τ) x +
-      shaydurovGamma3 τ h (α (t - τ) (x + h / 2)) * u (t - τ) (x + h))
-/-- Definitional unfolding of `EpidemicMFG.shaydurovLinearScheme`. -/
+    (shaydurovGamma1 τ h (α t (x - h / 2)) * u (t - τ) (x - h) +
+      shaydurovGamma2 τ h (α t (x - h / 2)) (α t (x + h / 2)) * u (t - τ) x +
+      shaydurovGamma3 τ h (α t (x + h / 2)) * u (t - τ) (x + h))
+/-- Definitional unfolding of `shaydurovLinearScheme`. -/
 theorem shaydurovLinearScheme_def (τ h σ : ℝ) (u α : ℝ → ℝ → ℝ) (t x : ℝ) :
     shaydurovLinearScheme τ h σ u α t x =
       ((1 / (8 * τ) - σ ^ 2 / (2 * h ^ 2)) * (u t (x - h) + u t (x + h)) +
           (3 / (4 * τ) + σ ^ 2 / h ^ 2) * u t x) -
-        (shaydurovGamma1 τ h (α (t - τ) (x - h / 2)) * u (t - τ) (x - h) +
-          shaydurovGamma2 τ h (α (t - τ) (x - h / 2)) (α (t - τ) (x + h / 2)) * u (t - τ) x +
-          shaydurovGamma3 τ h (α (t - τ) (x + h / 2)) * u (t - τ) (x + h)) := rfl
-/-- At every interior cell $1 \le j < N - 1$, $(\mathbb{A} u_t)_j - (\mathbb{B}_{t - \tau}
-u_{t - \tau})_j$ coincides with `EpidemicMFG.shaydurovLinearScheme` at $x_{j + 1/2}$. -/
+        (shaydurovGamma1 τ h (α t (x - h / 2)) * u (t - τ) (x - h) +
+          shaydurovGamma2 τ h (α t (x - h / 2)) (α t (x + h / 2)) * u (t - τ) x +
+          shaydurovGamma3 τ h (α t (x + h / 2)) * u (t - τ) (x + h)) := by rfl
+/-- At every interior cell $1 \le j < N - 1$, $(\mathbb{A} u_t)_j - (\mathbb{B}_t
+u_{t - \tau})_j$ coincides with `shaydurovLinearScheme` at $x_{j + 1/2}$. -/
 theorem shaydurovLinearScheme_eq_matrix_stencil {N : ℕ} [NeZero N] (τ σ : ℝ)
     (u α : ℝ → ℝ → ℝ) (t : ℝ) {j : Fin N} (hjL : 1 ≤ j.1) (hjR : j.1 + 1 < N) :
     (shaydurovA τ (spaceStep N) σ *ᵥ fun l ↦ u t (cellCenter N (l : ℤ))) j -
-      (shaydurovB τ (spaceStep N) (fun r ↦ α (t - τ) (spaceInterface N r.1)) *ᵥ
+      (shaydurovB τ (spaceStep N) (fun r ↦ α t (spaceInterface N r.1)) *ᵥ
         fun l ↦ u (t - τ) (cellCenter N (l : ℤ))) j =
       shaydurovLinearScheme τ (spaceStep N) σ u α t (cellCenter N (j : ℤ)) := by
   have hL : cellCenter N ((leftCellIdx j : Fin N) : ℤ) = cellCenter N (j : ℤ) - spaceStep N := by
@@ -1237,8 +1237,8 @@ private lemma exists_abs_le_on_box (T : ℝ) {F : ℝ × ℝ → ℝ} (hF : Cont
     fun p hp ↦ (Real.norm_eq_abs (F p) ▸ hB p hp).trans (le_max_left _ _)⟩
 private lemma shaydurovLinearScheme_sub_fpkLinearOp_eq {τ h : ℝ} (hτ : 0 < τ) (hh : 0 < h)
     (σ : ℝ) (u α : ℝ → ℝ → ℝ) (t x : ℝ)
-    (hbw : deriv (fun y ↦ α (t - τ) y * u (t - τ) y) x =
-      deriv (α (t - τ)) x * u (t - τ) x + α (t - τ) x * deriv (u (t - τ)) x) :
+    (ht_deriv : deriv (fun y ↦ α t y * u t y) x =
+      deriv (α t) x * u t x + α t x * deriv (u t) x) :
     shaydurovLinearScheme τ h σ u α t x - fpkLinearOp σ u α t x =
       ((1 / 8) * ((u t (x - h) - u (t - τ) (x - h)) / τ - deriv (fun s ↦ u s (x - h)) t) +
         (6 / 8) * ((u t x - u (t - τ) x) / τ - deriv (fun s ↦ u s x) t) +
@@ -1246,22 +1246,22 @@ private lemma shaydurovLinearScheme_sub_fpkLinearOp_eq {τ h : ℝ} (hτ : 0 < �
         (deriv (fun s ↦ u s (x + h)) t - 2 * deriv (fun s ↦ u s x) t +
           deriv (fun s ↦ u s (x - h)) t) / 8) +
       (-(σ ^ 2 / 2) * ((u t (x + h) - 2 * u t x + u t (x - h)) / h ^ 2 - iteratedDeriv 2 (u t) x)) +
-      (((α (t - τ) (x + h / 2) - α (t - τ) (x - h / 2)) / h - deriv (α (t - τ)) x) *
+      (((α t (x + h / 2) - α t (x - h / 2)) / h - deriv (α t) x) *
           ((u (t - τ) (x - h) + 2 * u (t - τ) x + u (t - τ) (x + h)) / 4) +
-        deriv (α (t - τ)) x * ((u (t - τ) (x + h) - 2 * u (t - τ) x + u (t - τ) (x - h)) / 4) +
-        ((α (t - τ) (x + h / 2) - 2 * α (t - τ) x + α (t - τ) (x - h / 2)) / 2) *
+        deriv (α t) x * ((u (t - τ) (x + h) - 2 * u (t - τ) x + u (t - τ) (x - h)) / 4) +
+        ((α t (x + h / 2) - 2 * α t x + α t (x - h / 2)) / 2) *
           ((u (t - τ) (x + h) - u (t - τ) (x - h)) / (2 * h)) +
-        α (t - τ) x * ((u (t - τ) (x + h) - u (t - τ) (x - h)) / (2 * h) -
+        α t x * ((u (t - τ) (x + h) - u (t - τ) (x - h)) / (2 * h) -
           deriv (u (t - τ)) x)) +
-      (deriv (fun y ↦ α (t - τ) y * u (t - τ) y) x - deriv (fun y ↦ α t y * u t y) x) := by
+      (deriv (α t) x * (u (t - τ) x - u t x) +
+        α t x * (deriv (u (t - τ)) x - deriv (u t) x)) := by
   rw [shaydurovLinearScheme_def, fpkLinearOp_def, shaydurovGamma1_def, shaydurovGamma2_def,
-    shaydurovGamma3_def, hbw]
+    shaydurovGamma3_def, ht_deriv]
   field_simp [hτ.ne', hh.ne', (by positivity : 8 * τ ≠ 0), (by positivity : 2 * h ≠ 0),
     (by positivity : h ^ 2 ≠ 0)]; ring
 
-/-- Uniform $O(\tau + h^2)$ consistency of `EpidemicMFG.shaydurovLinearScheme` for
-`EpidemicMFG.fpkLinearOp` on $[0, T] \times [0, 1]$ whenever $u \in C^4(\mathbb{R}^2)$ and
-$\alpha \in C^3(\mathbb{R}^2)$. -/
+/-- Uniform $O(\tau + h^2)$ consistency of `shaydurovLinearScheme` for `fpkLinearOp` on
+$[0, T] \times [0, 1]$ whenever $u \in C^4(\mathbb{R}^2)$ and $\alpha \in C^3(\mathbb{R}^2)$. -/
 theorem exists_shaydurovLinearScheme_sub_fpkLinearOp_le (σ T : ℝ) {u α : ℝ → ℝ → ℝ}
     (hu : ContDiff ℝ 4 (Function.uncurry u)) (hα : ContDiff ℝ 3 (Function.uncurry α)) :
     ∃ C ≥ 0, ∀ {τ h t x : ℝ}, 0 < τ → 0 < h →
@@ -1271,12 +1271,9 @@ theorem exists_shaydurovLinearScheme_sub_fpkLinearOp_le (σ T : ℝ) {u α : ℝ
   let ut : ℝ → ℝ → ℝ := fun s y ↦ deriv (fun θ ↦ u θ y) s
   have hut : ContDiff ℝ ((3 : ℕ) : WithTop ℕ∞) (Function.uncurry ut) :=
     contDiff_deriv_fst (n := 3) hu
-  let advx : ℝ → ℝ → ℝ := fun s x ↦ deriv (fun y ↦ α s y * u s y) x
-  have hadvx : ContDiff ℝ ((2 : ℕ) : WithTop ℕ∞) (Function.uncurry advx) := by
-    have hmul : ContDiff ℝ ((1 + 2 : ℕ) : WithTop ℕ∞)
-        (fun p : ℝ × ℝ ↦ α p.1 p.2 * u p.1 p.2) := hα.mul (hu.of_le (by norm_num))
-    convert contDiff_iteratedDeriv_snd 1 2 hmul using 1
-    ext ⟨s, x⟩; simp [Function.uncurry, advx, iteratedDeriv_one]
+  let ux : ℝ → ℝ → ℝ := fun s y ↦ deriv (u s) y
+  have hux : ContDiff ℝ ((3 : ℕ) : WithTop ℕ∞) (Function.uncurry ux) := by
+    convert contDiff_iteratedDeriv_snd 1 3 hu using 1; ext ⟨s, y⟩; simp [ux, iteratedDeriv_one]
   obtain ⟨B₁, hB₁0, hB₁⟩ := exists_abs_le_on_box T <|
     ((contDiff_iteratedDeriv_fst 2 2 hu).continuous.abs.add
       (contDiff_iteratedDeriv_snd 2 1 hut).continuous.abs).add
@@ -1289,14 +1286,15 @@ theorem exists_shaydurovLinearScheme_sub_fpkLinearOp_le (σ T : ℝ) {u α : ℝ
     ((hα.continuous.abs.add (contDiff_iteratedDeriv_snd 1 2 hα).continuous.abs).add
       (contDiff_iteratedDeriv_snd 2 1 hα).continuous.abs).add
       (contDiff_iteratedDeriv_snd 3 0 hα).continuous.abs
-  obtain ⟨B₄, hB₄0, hB₄⟩ := exists_abs_le_on_box T (contDiff_deriv_fst (n := 1) hadvx).continuous
+  obtain ⟨B₄, hB₄0, hB₄⟩ := exists_abs_le_on_box T <|
+    hut.continuous.abs.add (contDiff_deriv_fst (n := 2) hux).continuous.abs
   let M : ℝ := max (max B₁ B₂) (max B₃ B₄)
   have hM0 : 0 ≤ M := le_trans hB₁0 ((le_max_left _ _).trans (le_max_left _ _))
   have hm1 : B₁ ≤ M := (le_max_left _ _).trans (le_max_left _ _)
   have hm2 : B₂ ≤ M := (le_max_right _ _).trans (le_max_left _ _)
   have hm3 : B₃ ≤ M := (le_max_left _ _).trans (le_max_right _ _)
   have hm4 : B₄ ≤ M := (le_max_right _ _).trans (le_max_right _ _)
-  refine ⟨2 * M + (M / 4 + σ ^ 2 * M + 2 * M ^ 2), by positivity,
+  refine ⟨M + 2 * M ^ 2 + (M / 4 + σ ^ 2 * M + 2 * M ^ 2), by positivity,
     fun {τ h t x} hτ hh htL htR hxL hxR ↦ ?_⟩
   have hmem : ∀ {s y}, s ∈ Set.Icc (t - τ) t → y ∈ Set.Icc (x - h) (x + h) →
       (s, y) ∈ Set.Icc (0 : ℝ) T ×ˢ Set.Icc (0 : ℝ) 1 := fun hs hy ↦
@@ -1305,7 +1303,7 @@ theorem exists_shaydurovLinearScheme_sub_fpkLinearOp_le (σ T : ℝ) {u α : ℝ
   have ht0 : t - τ ∈ Set.Icc (t - τ) t := ⟨le_rfl, by linarith⟩
   have ht1 : t ∈ Set.Icc (t - τ) t := ⟨by linarith, le_rfl⟩
   have hx0 : x ∈ Set.Icc (x - h) (x + h) := ⟨by linarith, by linarith⟩
-  let w := u (t - τ); let b := α (t - τ)
+  let w := u (t - τ); let b := α t
   have hb1 : ∀ {s y}, s ∈ Set.Icc (t - τ) t → y ∈ Set.Icc (x - h) (x + h) →
       |iteratedDeriv 2 (fun θ ↦ u θ y) s| + |iteratedDeriv 2 (ut s) y| +
         |iteratedDeriv 4 (u s) y| ≤ M := fun {s y} hs hy ↦ by
@@ -1327,14 +1325,14 @@ theorem exists_shaydurovLinearScheme_sub_fpkLinearOp_le (σ T : ℝ) {u α : ℝ
       linarith [hb1 ht1 hy, abs_nonneg (iteratedDeriv 2 (fun θ ↦ u θ y) t),
         abs_nonneg (iteratedDeriv 2 (ut t) y)]
   have hw_cd : ContDiff ℝ 3 w := (contDiff_slice_snd hu (t - τ)).of_le (by norm_num)
-  have hb_cd : ContDiff ℝ 3 b := contDiff_slice_snd hα (t - τ)
+  have hb_cd : ContDiff ℝ 3 b := contDiff_slice_snd hα t
   have hw_bd : ∀ y ∈ Set.Icc (x - h) (x + h),
       |w y| + |deriv w y| + |iteratedDeriv 2 w y| + |iteratedDeriv 3 w y| ≤ M := fun y hy ↦ by
     have h := (le_abs_self _).trans ((hB₂ (t - τ, y) (hmem ht0 hy)).trans hm2)
     simpa only [Pi.add_apply, Function.uncurry, w, iteratedDeriv_one] using h
   have hb_bd : ∀ y ∈ Set.Icc (x - h) (x + h),
       |b y| + |deriv b y| + |iteratedDeriv 2 b y| + |iteratedDeriv 3 b y| ≤ M := fun y hy ↦ by
-    have h := (le_abs_self _).trans ((hB₃ (t - τ, y) (hmem ht0 hy)).trans hm3)
+    have h := (le_abs_self _).trans ((hB₃ (t, y) (hmem ht1 hy)).trans hm3)
     simpa only [Pi.add_apply, Function.uncurry, b, iteratedDeriv_one] using h
   have hDb : |(b (x + h / 2) - b (x - h / 2)) / h - deriv b x| ≤ M * (h / 2) ^ 2 := by
     rw [show (b (x + h / 2) - b (x - h / 2)) / h =
@@ -1367,14 +1365,29 @@ theorem exists_shaydurovLinearScheme_sub_fpkLinearOp_le (σ T : ℝ) {u α : ℝ
         linarith [hw_bd y hy, abs_nonneg (w y), abs_nonneg (iteratedDeriv 2 w y),
           abs_nonneg (iteratedDeriv 3 w y)]
     rw [abs_div, abs_of_pos (by positivity : 0 < 2 * h), div_le_iff₀ (by positivity)]; linarith
-  have hbw_deriv : deriv (fun y ↦ b y * w y) x = deriv b x * w x + b x * deriv w x :=
+  have ht_deriv : deriv (fun y ↦ b y * u t y) x = deriv b x * u t x + b x * deriv (u t) x :=
     ((((hb_cd.of_le (by norm_num)).differentiable one_ne_zero x).hasDerivAt).mul
-      (((hw_cd.of_le (by norm_num)).differentiable one_ne_zero x).hasDerivAt)).deriv
-  have hadv_t : |deriv (fun y ↦ b y * w y) x - deriv (fun y ↦ α t y * u t y) x| ≤ M * τ := by
+      ((((contDiff_slice_snd hu t).of_le (by norm_num)).differentiable
+        one_ne_zero x).hasDerivAt)).deriv
+  have hbx : |b x| ≤ M := by
+    linarith [hb_bd x hx0, abs_nonneg (deriv b x), abs_nonneg (iteratedDeriv 2 b x),
+      abs_nonneg (iteratedDeriv 3 b x)]
+  have hdbx : |deriv b x| ≤ M := by
+    linarith [hb_bd x hx0, abs_nonneg (b x), abs_nonneg (iteratedDeriv 2 b x),
+      abs_nonneg (iteratedDeriv 3 b x)]
+  have hb4 : ∀ {s}, s ∈ Set.Icc (t - τ) t → |ut s x| + |deriv (fun θ ↦ ux θ x) s| ≤ M := by
+    intro s hs; simpa only [Pi.add_apply, Function.uncurry] using
+      (le_abs_self _).trans ((hB₄ (s, x) (hmem hs hx0)).trans hm4)
+  have hu_t : |w x - u t x| ≤ M * τ := by
     rw [abs_sub_comm]
-    refine (abs_mvt_le (a := t - τ) (b := t) (by linarith) hM0
-      ((contDiff_slice_fst hadvx x).of_le (by norm_num)) fun s hs ↦ ?_).trans_eq (by ring)
-    exact (hB₄ (s, x) (hmem hs hx0)).trans hm4
+    refine (abs_mvt_le (a := t - τ) (b := t) (by linarith) hM0 ((contDiff_slice_fst hu x).of_le
+      (by norm_num)) fun s hs ↦ ?_).trans_eq (by ring)
+    linarith [hb4 hs, abs_nonneg (deriv (fun θ ↦ ux θ x) s)]
+  have hux_t : |deriv w x - deriv (u t) x| ≤ M * τ := by
+    rw [abs_sub_comm]
+    refine (abs_mvt_le (a := t - τ) (b := t) (by linarith) hM0 ((contDiff_slice_fst hux x).of_le
+      (by norm_num)) fun s hs ↦ ?_).trans_eq (by ring)
+    linarith [hb4 hs, abs_nonneg (ut s x)]
   let E_mass := (1 / 8) * ((u t (x - h) - w (x - h)) / τ - deriv (fun s ↦ u s (x - h)) t) +
     (6 / 8) * ((u t x - w x) / τ - deriv (fun s ↦ u s x) t) +
     (1 / 8) * ((u t (x + h) - w (x + h)) / τ - deriv (fun s ↦ u s (x + h)) t) +
@@ -1387,7 +1400,7 @@ theorem exists_shaydurovLinearScheme_sub_fpkLinearOp_le (σ T : ℝ) {u α : ℝ
     deriv b x * ((w (x + h) - 2 * w x + w (x - h)) / 4) +
     ((b (x + h / 2) - 2 * b x + b (x - h / 2)) / 2) * ((w (x + h) - w (x - h)) / (2 * h)) +
     b x * ((w (x + h) - w (x - h)) / (2 * h) - deriv w x)
-  let E_adv := deriv (fun y ↦ b y * w y) x - deriv (fun y ↦ α t y * u t y) x
+  let E_adv := deriv b x * (w x - u t x) + b x * (deriv w x - deriv (u t) x)
   have hEmass : |E_mass| ≤ M * τ + (M / 4) * h ^ 2 := by
     dsimp only [E_mass]
     have htri := abs_add4_le ((1 / 8) * ((u t (x - h) - w (x - h)) / τ -
@@ -1401,12 +1414,6 @@ theorem exists_shaydurovLinearScheme_sub_fpkLinearOp_le (σ T : ℝ) {u α : ℝ
     dsimp only [E_diff]; rw [abs_mul, abs_neg, abs_of_nonneg (by positivity : 0 ≤ σ ^ 2 / 2)]
     nlinarith [sq_nonneg σ]
   have hEflux : |E_flux| ≤ 2 * M ^ 2 * h ^ 2 := by
-    have hbx : |b x| ≤ M := by
-      linarith [hb_bd x hx0, abs_nonneg (deriv b x), abs_nonneg (iteratedDeriv 2 b x),
-        abs_nonneg (iteratedDeriv 3 b x)]
-    have hdbx : |deriv b x| ≤ M := by
-      linarith [hb_bd x hx0, abs_nonneg (b x), abs_nonneg (iteratedDeriv 2 b x),
-        abs_nonneg (iteratedDeriv 3 b x)]
     have p1 : |((b (x + h / 2) - b (x - h / 2)) / h - deriv b x) *
         ((w (x - h) + 2 * w x + w (x + h)) / 4)| ≤ (M / 4) * M * h ^ 2 := by
       rw [abs_mul]; exact (mul_le_mul hDb hAw_bd (abs_nonneg _) (by positivity)).trans_eq (by ring)
@@ -1419,17 +1426,19 @@ theorem exists_shaydurovLinearScheme_sub_fpkLinearOp_le (σ T : ℝ) {u α : ℝ
       exact mul_le_mul (by linarith) hDw_bd (abs_nonneg _) (by positivity)
     have p4 : |b x * ((w (x + h) - w (x - h)) / (2 * h) - deriv w x)| ≤ M * (M * h ^ 2) := by
       rw [abs_mul]; exact mul_le_mul hbx hDw (abs_nonneg _) hM0
-    have htri := abs_add4_le (((b (x + h / 2) - b (x - h / 2)) / h - deriv b x) *
-      ((w (x - h) + 2 * w x + w (x + h)) / 4))
-      (deriv b x * ((w (x + h) - 2 * w x + w (x - h)) / 4))
-      (((b (x + h / 2) - 2 * b x + b (x - h / 2)) / 2) * ((w (x + h) - w (x - h)) / (2 * h)))
-      (b x * ((w (x + h) - w (x - h)) / (2 * h) - deriv w x))
-    linarith [show (M / 4) * M * h ^ 2 + M * ((M / 2) * h ^ 2) + ((M / 4) * h ^ 2) * M +
-      M * (M * h ^ 2) = 2 * M ^ 2 * h ^ 2 by ring]
-  rw [shaydurovLinearScheme_sub_fpkLinearOp_eq hτ hh σ u α t x hbw_deriv]
+    dsimp only [E_flux]
+    exact ((abs_add4_le _ _ _ _).trans (add_le_add (add_le_add (add_le_add p1 p2) p3)
+      p4)).trans_eq (by ring)
+  have hEadv : |E_adv| ≤ 2 * M ^ 2 * τ := by
+    have p1 := mul_le_mul hdbx hu_t (abs_nonneg _) hM0
+    have p2 := mul_le_mul hbx hux_t (abs_nonneg _) hM0
+    rw [← abs_mul] at p1 p2
+    exact (abs_add_le _ _).trans (by linarith)
+  rw [shaydurovLinearScheme_sub_fpkLinearOp_eq hτ hh σ u α t x ht_deriv]
   change |E_mass + E_diff + E_flux + E_adv| ≤ _
   have htri := abs_add4_le E_mass E_diff E_flux E_adv
-  nlinarith [hτ.le, sq_nonneg h, (by positivity : 0 ≤ M / 4 + σ ^ 2 * M + 2 * M ^ 2)]
+  nlinarith [hτ.le, sq_nonneg h, (by positivity : 0 ≤ M / 4 + σ ^ 2 * M + 2 * M ^ 2),
+    (by positivity : 0 ≤ M + 2 * M ^ 2)]
 /-- Uniform $O(\tau + h^2)$ residual bound for any smooth solution $u$ of `fpkLinearOp σ u α = f`
 on $[0, T] \times [0, 1]$. -/
 theorem exists_shaydurovFPKResidual_le (σ T : ℝ) {u α f : ℝ → ℝ → ℝ}

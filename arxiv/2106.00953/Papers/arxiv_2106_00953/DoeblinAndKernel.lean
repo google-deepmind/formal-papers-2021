@@ -43,7 +43,9 @@ periodic Gaussian transition density used by the 2D splitting scheme:
 ## Main declarations
 
 * `Papers.«arxiv-2106.00953».doeblinMinorized_of_density_ball`,
+  `Papers.«arxiv-2106.00953».doeblin_ball_measure_le_one`,
   `Papers.«arxiv-2106.00953».proposition_4_1`,
+  `Papers.«arxiv-2106.00953».proposition_4_1_unconditional`,
   `Papers.«arxiv-2106.00953».proposition_4_1_boundary_counterexample`
 * `Papers.«arxiv-2106.00953».inverseOperator_bound_of_tendsto`,
   `Papers.«arxiv-2106.00953».prop_inverseOperator`
@@ -130,6 +132,57 @@ theorem doeblinMinorized_of_density_ball {S : Type*} [MetricSpace S]
         rw [ENNReal.mul_inv_cancel hμ_ne_zero hμ_ne_top, one_mul]
     _ ≤ P x E := lintegral_kernel_of_density hp_meas hP_dens (hlow x) hE
 
+private theorem doeblinMinorized_of_continuous_density_ball {S : Type*} [MetricSpace S]
+    [MeasurableSpace S] [BorelSpace S] {μ : Measure S} [IsProbabilityMeasure μ]
+    {P : Kernel S S} {p : S → S → ℝ}
+    (hp_cont : Continuous p.uncurry) (hp_nn : ∀ x y, 0 ≤ p x y)
+    (hP_dens : ∀ x (E : Set S), MeasurableSet E →
+      P x E = ∫⁻ y in E, ENNReal.ofNNReal ⟨p x y, hp_nn x y⟩ ∂μ)
+    {z₀ : S} {r δ : ℝ} (hU₀_pos : 0 < μ.real (Metric.ball z₀ r)) (hδ : 0 < δ)
+    (hlow : ∀ x, ∀ y ∈ Metric.ball z₀ r, δ ≤ p x y) :
+    IsDoeblinMinorized P (δ * μ.real (Metric.ball z₀ r))
+      ((μ (Metric.ball z₀ r))⁻¹ • μ.restrict (Metric.ball z₀ r)) := by
+  have hp_meas : ∀ x, Measurable (p x) := fun x ↦
+    (hp_cont.comp (continuous_const.prodMk continuous_id)).measurable
+  have hP_dens' : ∀ x (E : Set S), MeasurableSet E →
+      P x E = ∫⁻ y in E, ENNReal.ofReal (p x y) ∂μ := fun x E hE ↦
+    (hP_dens x E hE).trans
+      (lintegral_congr fun y ↦ (ENNReal.ofReal_eq_coe_nnreal (hp_nn x y)).symm)
+  exact doeblinMinorized_of_density_ball hp_meas hP_dens' hU₀_pos hδ hlow
+
+private theorem invariant_measure_and_tvDist_of_density_ball {S : Type*} [MetricSpace S]
+    [Nonempty S] [MeasurableSpace S] [BorelSpace S] {μ : Measure S} [IsProbabilityMeasure μ]
+    {P : Kernel S S} [IsMarkovKernel P] {p : S → S → ℝ}
+    (hp_cont : Continuous p.uncurry) (hp_nn : ∀ x y, 0 ≤ p x y)
+    (hP_dens : ∀ x (E : Set S), MeasurableSet E →
+      P x E = ∫⁻ y in E, ENNReal.ofNNReal ⟨p x y, hp_nn x y⟩ ∂μ)
+    {z₀ : S} {r δ : ℝ} (hU₀_pos : 0 < μ.real (Metric.ball z₀ r)) (hδ : 0 < δ)
+    (hlow : ∀ x, ∀ y ∈ Metric.ball z₀ r, δ ≤ p x y) :
+    ∃ πₘ : Measure S, IsProbabilityMeasure πₘ ∧ P.Invariant πₘ ∧
+      (∀ π', IsProbabilityMeasure π' ∧ P.Invariant π' → π' = πₘ) ∧
+      ∀ (n : ℕ) (x : S),
+        tvDist ((P ^ n) x) πₘ ≤ 2 * (1 - δ * μ.real (Metric.ball z₀ r)) ^ n := by
+  set ε : ℝ := δ * μ.real (Metric.ball z₀ r)
+  have hε0 : 0 < ε := mul_pos hδ hU₀_pos
+  have hmin := doeblinMinorized_of_continuous_density_ball hp_cont hp_nn hP_dens hU₀_pos hδ hlow
+  have h1ε_nn : 0 ≤ 1 - ε := sub_nonneg.mpr hmin.eps_le_one
+  let V : S → ℝ := fun _ ↦ 1
+  have hdrift : ∀ x : S, Integrable V (P x) ∧ ∫ y, V y ∂(P x) ≤ 0 * V x + 1 := fun x ↦
+    ⟨integrable_const 1, by simp [V]⟩
+  obtain ⟨πₘ, ⟨hπ_prob, hπ_inv⟩, hπ_uniq⟩ :=
+    existsUnique_invariant_of_drift_minorization (V := V) measurable_const
+      (fun _ ↦ zero_le_one) le_rfl zero_lt_one zero_le_one (by norm_num : (2 * 1 / (1 - 0 : ℝ)) < 3)
+      hε0 hdrift (hmin.isSmallSetDoeblinMinorized {x | V x ≤ 3})
+  refine ⟨πₘ, hπ_prob, hπ_inv, hπ_uniq, fun n x ↦ ?_⟩
+  have hcomp : ((P ^ n : Kernel S S) ∘ₘ Measure.dirac x) = (P ^ n) x :=
+    Measure.dirac_bind (P ^ n).measurable x
+  have h1 := hmin.tvDist_pow_comp_invariant_le (μ := Measure.dirac x) hπ_inv n
+  rw [hcomp] at h1
+  have htv_dirac : tvDist (Measure.dirac x) πₘ ≤ 2 :=
+    tvDist_le_add.trans_eq (by norm_num [Measure.real, measure_univ])
+  exact h1.trans (mul_le_mul_of_nonneg_left htv_dirac (pow_nonneg h1ε_nn n) |>.trans_eq
+    (mul_comm _ 2))
+
 /-- **Proposition 4.1 (`pro:doobs`)**: Doeblin uniform geometric ergodicity and invariant-measure
 uniqueness on a metric space (generalizing the compact-metric hypothesis) for a Markov kernel with
 continuous nonnegative density minorized on a ball $U_0$ with $\delta \mu(U_0) \in (0, 1)$. -/
@@ -149,51 +202,25 @@ theorem proposition_4_1 {S : Type*} [MetricSpace S] [Nonempty S]
       ∀ (φ : S → ℝ) {M : ℝ}, 0 ≤ M → Measurable φ → (∀ x, |φ x| ≤ M) →
         ∀ (n : ℕ) (x : S),
           |(∫ y, φ y ∂((P ^ n) x)) - ∫ y, φ y ∂πₘ| ≤ C * M * Real.exp (-ρ * n) := by
-  set U₀ : Set S := Metric.ball z₀ r
-  set ε : ℝ := δ * μ.real U₀
+  set ε : ℝ := δ * μ.real (Metric.ball z₀ r)
   have hε0 : 0 < ε := mul_pos hδ hU₀_pos
-  have hp_meas : ∀ x, Measurable (p x) := fun x ↦
-    (hp_cont.comp (continuous_const.prodMk continuous_id)).measurable
-  have hP_dens' : ∀ x (E : Set S), MeasurableSet E →
-      P x E = ∫⁻ y in E, ENNReal.ofReal (p x y) ∂μ := fun x E hE ↦
-    (hP_dens x E hE).trans
-      (lintegral_congr fun y ↦ (ENNReal.ofReal_eq_coe_nnreal (hp_nn x y)).symm)
-  have hmin := doeblinMinorized_of_density_ball hp_meas hP_dens' hU₀_pos hδ hlow
-  let V : S → ℝ := fun _ ↦ 1
-  have hdrift : ∀ x : S, Integrable V (P x) ∧ ∫ y, V y ∂(P x) ≤ 0 * V x + 1 := fun x ↦ by
-    refine ⟨integrable_const 1, ?_⟩
-    simp [V]
-  obtain ⟨πₘ, ⟨hπ_prob, hπ_inv⟩, hπ_uniq⟩ :=
-    existsUnique_invariant_of_drift_minorization (V := V) measurable_const
-      (fun _ ↦ zero_le_one) le_rfl zero_lt_one zero_le_one (by norm_num : (2 * 1 / (1 - 0 : ℝ)) < 3)
-      hε0 hdrift (hmin.isSmallSetDoeblinMinorized {x | V x ≤ 3})
   have h1ε_pos : 0 < 1 - ε := sub_pos.mpr hlt
-  have h1ε_le : 1 - ε ≤ 1 := sub_le_self 1 hε0.le
   set ρ : ℝ := Real.log (1 / (1 - ε))
   set C : ℝ := 2 / (1 - ε)
   have hρ_pos : 0 < ρ := Real.log_pos (one_lt_one_div h1ε_pos (by linarith))
   have hC_pos : 0 < C := div_pos zero_lt_two h1ε_pos
-  have hC_ge_two : 2 ≤ C := by
-    rw [le_div_iff₀ h1ε_pos]
-    nlinarith
+  have hC_ge_two : 2 ≤ C := by rw [le_div_iff₀ h1ε_pos]; nlinarith
   have hexp_eq : ∀ n : ℕ, Real.exp (-ρ * n) = (1 - ε) ^ n := fun n ↦ by
     have hlog : -ρ = Real.log (1 - ε) := by
       simp only [ρ, one_div, Real.log_inv, neg_neg]
     rw [show -ρ * n = (n : ℝ) * (-ρ) by ring, Real.exp_nat_mul, hlog, Real.exp_log h1ε_pos]
+  obtain ⟨πₘ, hπ_prob, hπ_inv, hπ_uniq, htv⟩ :=
+    invariant_measure_and_tvDist_of_density_ball hp_cont hp_nn hP_dens hU₀_pos hδ hlow
   refine ⟨πₘ, ⟨hπ_prob, hπ_inv, hρ_pos, hC_pos, fun φ {M} hM hφm hφb n x ↦ ?_⟩,
     fun π' ⟨h1, h2, _⟩ ↦ hπ_uniq π' ⟨h1, h2⟩⟩
-  have hcomp : ((P ^ n : Kernel S S) ∘ₘ Measure.dirac x) = (P ^ n) x :=
-    Measure.dirac_bind (P ^ n).measurable x
-  have htv : tvDist ((P ^ n) x) πₘ ≤ 2 * (1 - ε) ^ n := by
-    have h1 := hmin.tvDist_pow_comp_invariant_le (μ := Measure.dirac x) hπ_inv n
-    rw [hcomp] at h1
-    have htv_dirac : tvDist (Measure.dirac x) πₘ ≤ 2 :=
-      tvDist_le_add.trans_eq (by norm_num [Measure.real, measure_univ])
-    exact h1.trans (mul_le_mul_of_nonneg_left htv_dirac (pow_nonneg h1ε_pos.le n) |>.trans_eq
-      (mul_comm _ 2))
   calc |(∫ y, φ y ∂((P ^ n) x)) - ∫ y, φ y ∂πₘ|
       ≤ M * tvDist ((P ^ n) x) πₘ := abs_integral_sub_le_mul_tvDist hM hφm hφb
-    _ ≤ M * (2 * (1 - ε) ^ n) := mul_le_mul_of_nonneg_left htv hM
+    _ ≤ M * (2 * (1 - ε) ^ n) := mul_le_mul_of_nonneg_left (htv n x) hM
     _ = 2 * M * Real.exp (-ρ * n) := by rw [hexp_eq n]; ring
     _ ≤ C * M * Real.exp (-ρ * n) := by gcongr
 
@@ -231,6 +258,48 @@ theorem proposition_4_1_boundary_counterexample :
     fun _ _ _ ↦ le_rfl, by rw [hμ_real, mul_one], by rw [hμ_real]; norm_num, ?_⟩
   rw [hμ_real]
   norm_num
+
+/-- Under the literal density-minorization hypotheses of Proposition 4.1 (`pro:doobs`),
+`δ * μ.real (Metric.ball z₀ r) ≤ 1` holds automatically. -/
+theorem doeblin_ball_measure_le_one {S : Type*} [MetricSpace S]
+    [MeasurableSpace S] [BorelSpace S] {μ : Measure S} [IsProbabilityMeasure μ]
+    {P : Kernel S S} [IsMarkovKernel P] {p : S → S → ℝ}
+    (hp_cont : Continuous p.uncurry) (hp_nn : ∀ x y, 0 ≤ p x y)
+    (hP_dens : ∀ x (E : Set S), MeasurableSet E →
+      P x E = ∫⁻ y in E, ENNReal.ofNNReal ⟨p x y, hp_nn x y⟩ ∂μ)
+    {z₀ : S} {r δ : ℝ} (hU₀_pos : 0 < μ.real (Metric.ball z₀ r)) (hδ : 0 < δ)
+    (hlow : ∀ x, ∀ y ∈ Metric.ball z₀ r, δ ≤ p x y) :
+    δ * μ.real (Metric.ball z₀ r) ≤ 1 := by
+  have : Nonempty S := ⟨z₀⟩
+  exact
+    (doeblinMinorized_of_continuous_density_ball hp_cont hp_nn hP_dens hU₀_pos hδ hlow).eps_le_one
+
+/-- **Unconditional Proposition 4.1 (`pro:doobs`)**: without the strict inequality
+$\delta \mu(U_0) < 1$, unique invariance and geometric contraction with factor
+$(1 - \delta \mu(U_0))^n$ still hold for all $\delta \mu(U_0) \in (0, 1]$ (including the
+degenerate boundary $\delta \mu(U_0) = 1$ where the real formulas for $\rho, C$ fail). -/
+theorem proposition_4_1_unconditional {S : Type*} [MetricSpace S] [Nonempty S]
+    [MeasurableSpace S] [BorelSpace S] {μ : Measure S} [IsProbabilityMeasure μ]
+    {P : Kernel S S} [IsMarkovKernel P] {p : S → S → ℝ}
+    (hp_cont : Continuous p.uncurry) (hp_nn : ∀ x y, 0 ≤ p x y)
+    (hP_dens : ∀ x (E : Set S), MeasurableSet E →
+      P x E = ∫⁻ y in E, ENNReal.ofNNReal ⟨p x y, hp_nn x y⟩ ∂μ)
+    {z₀ : S} {r δ : ℝ} (hU₀_pos : 0 < μ.real (Metric.ball z₀ r)) (hδ : 0 < δ)
+    (hlow : ∀ x, ∀ y ∈ Metric.ball z₀ r, δ ≤ p x y) :
+    ∃! πₘ : Measure S, IsProbabilityMeasure πₘ ∧ P.Invariant πₘ ∧
+      ∀ (φ : S → ℝ) {M : ℝ}, 0 ≤ M → Measurable φ → (∀ x, |φ x| ≤ M) →
+        ∀ (n : ℕ) (x : S),
+          |(∫ y, φ y ∂((P ^ n) x)) - ∫ y, φ y ∂πₘ| ≤
+            2 * M * (1 - δ * μ.real (Metric.ball z₀ r)) ^ n := by
+  obtain ⟨πₘ, hπ_prob, hπ_inv, hπ_uniq, htv⟩ :=
+    invariant_measure_and_tvDist_of_density_ball hp_cont hp_nn hP_dens hU₀_pos hδ hlow
+  refine ⟨πₘ, ⟨hπ_prob, hπ_inv, fun φ {M} hM hφm hφb n x ↦ ?_⟩,
+    fun π' ⟨h1, h2, _⟩ ↦ hπ_uniq π' ⟨h1, h2⟩⟩
+  calc |(∫ y, φ y ∂((P ^ n) x)) - ∫ y, φ y ∂πₘ|
+      ≤ M * tvDist ((P ^ n) x) πₘ := abs_integral_sub_le_mul_tvDist hM hφm hφb
+    _ ≤ M * (2 * (1 - δ * μ.real (Metric.ball z₀ r)) ^ n) :=
+        mul_le_mul_of_nonneg_left (htv n x) hM
+    _ = 2 * M * (1 - δ * μ.real (Metric.ball z₀ r)) ^ n := by ring
 
 end PropDoobs
 

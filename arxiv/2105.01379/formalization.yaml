@@ -50,14 +50,14 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 
 fidelity:
-  divergences: "None"
+  divergences: "Minor benign repairs and clarifications documented in README.md (causal independence in Condition 2, k+1 index in Eq. 2.16 prose, both row-wise Sec. 3.2/App. D and target-wise Sec. 3.4 Remark effective measurement covariances, explicit valid-measurement coverage hCovMeas in Corollary 1, localized track-init hypothesis in Sec. 3.5, and balanced ΔT^3/3 entry in Sec. 4 processNoiseCov)."
 
 review:
   status: "agent-reviewed"

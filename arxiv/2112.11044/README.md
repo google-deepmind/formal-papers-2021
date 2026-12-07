@@ -1,5 +1,7 @@
 # Extending Merge Resolution to a Family of Proof Systems (`arXiv:2112.11044`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Sravanthi Chede and Anil Shukla, *Extending Merge Resolution to a Family of Proof Systems* (`arXiv:2112.11044`, 2021), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero custom axioms.
 
 All sound definitions, lemmas, propositions, claims, examples, remarks, and theorems from Sections 2–6 (including soundness and refutational completeness of `MRes-R`, `MRes-M` simulation of `MRes`, linear-time conversion of any `MRes-R` proof into `MRes-T`, and the $2^{n-1}$ lower bound for regular `MRes-R` refutations of $\mathsf{CR}_n$) are proved unconditionally. For Section 5.3 (`eFrege+∀red` simulation of `MRes-T` and `MRes-R`), we formalize a counterexample to the single-bit `Induction 2` case (iii) step (`ind2_oneBit_counterexample`) and establish the exact unconditional equivalence between polynomial simulation of `MRes-T`/`MRes-R` by `eFrege+∀red` and polynomial boundedness of propositional Extended Frege (`PropositionalEFregePolyBounded`), together with unconditional positive simulations for certified, select-isomorphic, and unbounded-size `MRes-T` refutations (see `## Formalization Notes`).
@@ -9,7 +11,7 @@ All sound definitions, lemmas, propositions, claims, examples, remarks, and theo
 - **Title**: *Extending Merge Resolution to a Family of Proof Systems*
 - **Author(s)**: Sravanthi Chede, Anil Shukla
 - **Copyright**: Copyright © 2021 Sravanthi Chede, Anil Shukla (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.11044 (`arXiv:2112.11044`)
+- **Source**: https://arxiv.org/abs/2112.11044 (`arXiv:2112.11044v1`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

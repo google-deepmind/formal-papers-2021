@@ -10,7 +10,6 @@ proofs translated and formalized in Lean 4; no endorsement by the original autho
 README.md. -/
 
 public import Mathlib.Analysis.ODE.Gronwall
-public import Mathlib.Analysis.ODE.PicardLindelof
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Papers.arxiv_2101_03250.JumpPaths
@@ -19,6 +18,7 @@ public import Papers.arxiv_2101_03250.LampertiTransform
 
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.ODE.PicardLindelof
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Tactic.Positivity
@@ -27,16 +27,15 @@ import Mathlib.Tactic.Positivity
 # Pathwise Lamperti Construction and Uniqueness for Regime-Switching SDEs
 
 Global existence and uniqueness of continuous-path ODEs under half-plane local Lipschitz and
-linear growth, the Section 3.2 pathwise Lamperti flow `lampertiFlowY` (`Y_{i,b,r}`,
-`\label{eq:zetadef1}`), recursive jump-epoch solution `lampertiJumpSol` (`S_t`, `\label{eqn:St}`,
-`\label{eqn:Stn}`), Theorem 3.3 (`\label{th:pathofL}`), and the pathwise Lamperti representation
-`ae_eq_lampertiHInv_lampertiJumpSol` and pathwise uniqueness `regimeSwitchingSDE_pathwise_unique`
-for `IsRegimeSwitchingSDESol` solutions.
+linear growth, the Section 3.2 pathwise Lamperti flow `lampertiFlowY` (`Y_{i,b,r}`, Eq. (3.4)),
+recursive jump-epoch solution `lampertiJumpSol` (`S_t`, Eqs. (3.5)–(3.6)), Theorem 3.4, and
+the pathwise Lamperti representation `ae_eq_lampertiHInv_lampertiJumpSol` and pathwise
+uniqueness `regimeSwitchingSDE_pathwise_unique` for `IsRegimeSwitchingSDESol` solutions.
 Erratum note: line 562 writes `S_0 = x_0` for `L_0 = h_{J_0}(0, x_0)` (line 466); we use
 `lampertiH σ x₀ (J 0) 0 x₀`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Topology MeasureTheory
 open scoped NNReal
@@ -54,7 +53,7 @@ noncomputable def odeBoundRadius (E r T b M_w : ℝ) : ℝ :=
   gronwallBound |b| E (E * (1 + r + T + M_w)) T
 
 theorem odeBoundRadius_def (E r T b M_w : ℝ) :
-    odeBoundRadius E r T b M_w = gronwallBound |b| E (E * (1 + r + T + M_w)) T := rfl
+    odeBoundRadius E r T b M_w = gronwallBound |b| E (E * (1 + r + T + M_w)) T := by rfl
 
 theorem odeBoundRadius_nonneg {E r T b M_w : ℝ} (hE : 0 ≤ E) (hr : 0 ≤ r) (hT : 0 ≤ T)
     (hM : 0 ≤ M_w) : 0 ≤ odeBoundRadius E r T b M_w :=
@@ -378,11 +377,11 @@ theorem exists_continuous_ode_sol {g : ℝ → ℝ → ℝ} (hg_loc : IsLocallyL
 
 end ContinuousPathODE
 
-/-! ### 2. Pathwise Lamperti Flow `lampertiFlowY`, `lampertiJumpSol`, and Theorem 3.3 -/
+/-! ### 2. Pathwise Lamperti Flow `lampertiFlowY`, `lampertiJumpSol`, and Theorem 3.4 -/
 
 section PathwiseLamperti
 
-/-- Pathwise Lamperti flow `Y_{i,b,r}` (`\label{eq:zetadef1}`). -/
+/-- Pathwise Lamperti flow `Y_{i,b,r}` (Eq. (3.4)). -/
 noncomputable def lampertiFlowY (μ σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ) (W : ℝ≥0 → ℝ)
     (i : E) (b : ℝ) (r : ℝ≥0) : ℝ≥0 → ℝ :=
   @dite (ℝ≥0 → ℝ) (RegimeSDEAssump1 μ σ ∧ RegimeSDEAssump2 σ ∧ Continuous W)
@@ -423,7 +422,7 @@ theorem continuous_lampertiFlowY (μ σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ
   · exact (lampertiFlowY_spec h.1 h.2.1 x₀ h.2.2 i b r).1
   · dsimp only [lampertiFlowY]; rw [dite_eq_right fun h' ↦ (h h').elim]; exact continuous_const
 
-/-- Integral equation (`\label{eq:zetadef1}`) satisfied by `lampertiFlowY`. -/
+/-- Integral equation (Eq. (3.4)) satisfied by `lampertiFlowY`. -/
 theorem lampertiFlowY_eq_add_integral (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ)
     (x₀ : ℝ) {W : ℝ≥0 → ℝ} (hW : Continuous W) (i : E) (b : ℝ) (r t : ℝ≥0) :
     lampertiFlowY μ σ x₀ W i b r t = b +
@@ -471,7 +470,7 @@ private lemma continuous_flowShift (μ σ : E → ℝ → ℝ → ℝ) (x₀ : �
   (((continuous_lampertiFlowY μ σ x₀ W i b r).comp (continuous_id.sub continuous_const)).add hW).sub
     continuous_const
 
-/-- Recursive values of `S_{t_m}` at the jump epochs `t_m` (`\label{eqn:Stn}`). -/
+/-- Recursive values of `S_{t_m}` at the jump epochs `t_m` (Eq. (3.6)). -/
 noncomputable def lampertiJumpEpochVal (μ σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ) (J : ℝ≥0 → E)
     (W : ℝ≥0 → ℝ) (T : ℝ≥0) : ℕ → ℝ
   | 0 => lampertiH σ x₀ (J 0) 0 x₀
@@ -487,16 +486,16 @@ noncomputable def lampertiJumpEpochVal (μ σ : E → ℝ → ℝ → ℝ) (x₀
 /-- Index of the most recent jump epoch `t_k ≤ t` on `[0, T]`. -/
 noncomputable def jumpEpochIdx (J : ℝ≥0 → E) (T t : ℝ≥0) : Fin (jumpCount J T + 1) :=
   (Finset.univ.filter fun k : Fin (jumpCount J T + 1) ↦ jumpEpoch J T k ≤ t).max'
-    ⟨0, Finset.mem_filter.mpr ⟨Finset.mem_univ 0, zero_le⟩⟩
+    ⟨0, Finset.mem_filter.mpr ⟨Finset.mem_univ 0, by simp⟩⟩
 
 private lemma jumpEpoch_jumpEpochIdx_le (J : ℝ≥0 → E) (T t : ℝ≥0) :
-    jumpEpoch J T (jumpEpochIdx J T t) ≤ t :=
-  (Finset.mem_filter.mp (Finset.max'_mem
+    jumpEpoch J T (jumpEpochIdx J T t) ≤ t := by
+  exact (Finset.mem_filter.mp (Finset.max'_mem
     (Finset.univ.filter fun k : Fin (jumpCount J T + 1) ↦ jumpEpoch J T k ≤ t) _)).2
 
 private lemma le_jumpEpochIdx_of_le (J : ℝ≥0 → E) {T t : ℝ≥0}
-    {k : Fin (jumpCount J T + 1)} (hk : jumpEpoch J T k ≤ t) : k ≤ jumpEpochIdx J T t :=
-  Finset.le_max' (Finset.univ.filter fun j : Fin (jumpCount J T + 1) ↦ jumpEpoch J T j ≤ t)
+    {k : Fin (jumpCount J T + 1)} (hk : jumpEpoch J T k ≤ t) : k ≤ jumpEpochIdx J T t := by
+  exact Finset.le_max' (Finset.univ.filter fun j : Fin (jumpCount J T + 1) ↦ jumpEpoch J T j ≤ t)
     k (Finset.mem_filter.mpr ⟨Finset.mem_univ k, hk⟩)
 
 private lemma jumpEpochIdx_jumpEpoch {J : ℝ≥0 → E} (hJ : IsCadlagJumpPath J) (T : ℝ≥0)
@@ -504,7 +503,7 @@ private lemma jumpEpochIdx_jumpEpoch {J : ℝ≥0 → E} (hJ : IsCadlagJumpPath 
   le_antisymm ((strictMono_jumpEpoch hJ).le_iff_le.mp (jumpEpoch_jumpEpochIdx_le J T _))
     (le_jumpEpochIdx_of_le J le_rfl)
 
-/-- Recursive pathwise Lamperti solution `S_t` (`\label{eqn:St}`, `\label{eqn:Stn}`). -/
+/-- Recursive pathwise Lamperti solution `S_t` (Eqs. (3.5)–(3.6)). -/
 noncomputable def lampertiJumpSol (μ σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ) (J : ℝ≥0 → E)
     (W : ℝ≥0 → ℝ) (T t : ℝ≥0) : ℝ :=
   let k := jumpEpochIdx J T t; let t_k := jumpEpoch J T k
@@ -521,10 +520,11 @@ theorem lampertiJumpSol_jumpEpoch (h₁ : RegimeSDEAssump1 μ σ) (h₂ : Regime
 
 theorem lampertiJumpSol_zero (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ)
     (x₀ : ℝ) {J : ℝ≥0 → E} (hJ : IsCadlagJumpPath J) {W : ℝ≥0 → ℝ} (hW : Continuous W)
-    (T : ℝ≥0) : lampertiJumpSol μ σ x₀ J W T 0 = lampertiH σ x₀ (J 0) 0 x₀ :=
-  lampertiJumpSol_jumpEpoch h₁ h₂ x₀ hJ hW T 0
+    (T : ℝ≥0) : lampertiJumpSol μ σ x₀ J W T 0 = lampertiH σ x₀ (J 0) 0 x₀ := by
+  have h := lampertiJumpSol_jumpEpoch h₁ h₂ x₀ hJ hW T 0
+  rwa [jumpEpoch_zero] at h
 
-/-- Inter-jump flow formula (`\label{eqn:St}`) on `[t_k, t_{k+1})`. -/
+/-- Inter-jump flow formula (Eq. (3.5)) on `[t_k, t_{k+1})`. -/
 theorem lampertiJumpSol_eq_on_Ico (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ)
     (x₀ : ℝ) {J : ℝ≥0 → E} (hJ : IsCadlagJumpPath J) {W : ℝ≥0 → ℝ} (hW : Continuous W)
     (T : ℝ≥0) (k : Fin (jumpCount J T)) {t : ℝ≥0}
@@ -603,7 +603,7 @@ private lemma mem_Ico_or_Ici_jumpEpoch {J : ℝ≥0 → E} (hJ : IsCadlagJumpPat
   · exact (mem_Ico_or_Icc_jumpEpoch J ht).imp_right fun h ↦ h.1
   · exact Or.inr ((jumpEpoch_le hJ _).trans (not_le.mp ht).le)
 
-/-- Theorem 3.3 (`\label{th:pathofL}`), part 1: `lampertiJumpSol` is càdlàg on `ℝ≥0`. -/
+/-- Theorem 3.4, part 1: `lampertiJumpSol` is càdlàg on `ℝ≥0`. -/
 theorem isCadlag_lampertiJumpSol (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ)
     (x₀ : ℝ) {J : ℝ≥0 → E} (hJ : IsCadlagJumpPath J) {W : ℝ≥0 → ℝ} (hW : Continuous W)
     (T : ℝ≥0) : IsCadlag (lampertiJumpSol μ σ x₀ J W T) := by
@@ -620,7 +620,8 @@ theorem isCadlag_lampertiJumpSol (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeS
   · by_cases ht0 : t = 0
     · subst ht0; exact ⟨S 0, (by simp [nhdsWithin] : (𝓝[<] (0 : ℝ≥0)) = ⊥) ▸ tendsto_bot⟩
     · let M := Finset.univ.filter fun k : Fin (jumpCount J T + 1) ↦ jumpEpoch J T k < t
-      let k := M.max' ⟨0, Finset.mem_filter.mpr ⟨Finset.mem_univ 0, pos_iff_ne_zero.mpr ht0⟩⟩
+      let k := M.max' ⟨0, Finset.mem_filter.mpr
+        ⟨Finset.mem_univ 0, by simp [pos_iff_ne_zero.mpr ht0]⟩⟩
       have hk_lt : jumpEpoch J T k < t := (Finset.mem_filter.mp (Finset.max'_mem M _)).2
       refine ⟨flowShift μ σ x₀ W (J (jumpEpoch J T k)) (S (jumpEpoch J T k))
         (jumpEpoch J T k) t, ((continuous_flowShift μ σ x₀ hW _ _ _).continuousAt.tendsto.mono_left
@@ -660,7 +661,7 @@ private lemma integral_flow_shift_eq (h₁ : RegimeSDEAssump1 μ σ) (h₂ : Reg
       rw [add_sub_cancel, hsub, add_tsub_cancel_of_le hv.1, ← hS _ hv]
   linarith [hshift, hcongr]
 
-/-- Theorem 3.3 (`\label{th:pathofL}`), part 2: inter-jump integral equation on `[t_k, t_{k+1})`. -/
+/-- Theorem 3.4, part 2: inter-jump integral equation on `[t_k, t_{k+1})`. -/
 theorem lampertiJumpSol_integral_on_Ico (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ)
     (x₀ : ℝ) {J : ℝ≥0 → E} (hJ : IsCadlagJumpPath J) {W : ℝ≥0 → ℝ} (hW : Continuous W)
     (T : ℝ≥0) (k : Fin (jumpCount J T)) {t : ℝ≥0}
@@ -674,7 +675,7 @@ theorem lampertiJumpSol_integral_on_Ico (h₁ : RegimeSDEAssump1 μ σ) (h₂ : 
   exact integral_flow_shift_eq h₁ h₂ x₀ hW _ _ ht.1 fun v hv ↦
     lampertiJumpSol_eq_on_Ico h₁ h₂ x₀ hJ hW T k ⟨hv.1, hv.2.trans_lt ht.2⟩
 
-/-- Theorem 3.3 (`\label{th:pathofL}`), part 3: jump size at `t_{k+1}` (`\label{eqn:Stn}`). -/
+/-- Theorem 3.4, part 3: jump size at `t_{k+1}` (Eq. (3.6)). -/
 theorem lampertiJumpSol_jump (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ)
     (x₀ : ℝ) {J : ℝ≥0 → E} (hJ : IsCadlagJumpPath J) {W : ℝ≥0 → ℝ} (hW : Continuous W)
     (T : ℝ≥0) (k : Fin (jumpCount J T)) :
@@ -725,7 +726,7 @@ private lemma unique_flowShift_of_integral (h₁ : RegimeSDEAssump1 μ σ) (h₂
     have h1 := hS'_int (a + s) (hmaps ⟨zero_le, hs⟩); rw [NNReal.coe_add] at h1
     rw [hcongr, hshift]; dsimp only [Y]; linarith [h1]
 
-/-- Theorem 3.3 (`\label{th:pathofL}`), part 4: uniqueness of the càdlàg pathwise solution on
+/-- Theorem 3.4, part 4: uniqueness of the càdlàg pathwise solution on
 `[0, T]`. -/
 theorem lampertiJumpSol_unique (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ)
     (x₀ : ℝ) {J : ℝ≥0 → E} (hJ : IsCadlagJumpPath J) {W : ℝ≥0 → ℝ} (hW : Continuous W)
@@ -909,10 +910,9 @@ private lemma integrableOn_Iic_lampertiDrift_jumpPath
   unfold IntegrableOn; rw [← Set.Icc_bot, ← restrict_Ioc_eq_restrict_Icc]; exact hfull
 
 /-- **Pathwise Lamperti representation of a regime-switching SDE solution** (combining
-Theorem 3.1 `\label{th:Lamperti1}`, Remark 3.1 `\label{rem:Lamperti1}`, and Theorem 3.3
-`\label{th:pathofL}`): if `X` solves the regime-switching SDE (1.1) driven by `(W, J)`, then
-`P`-almost surely for all `t ≤ T`, `X t ω = h^{-1}_{J_t(ω)}(t, S_t(ω))`, where `S` is the
-recursive pathwise Lamperti solution `lampertiJumpSol`. -/
+Theorem 3.1, Remark 3.2, and Theorem 3.4): if `X` solves the regime-switching SDE (1.1) driven by
+`(W, J)`, then `P`-almost surely for all `t ≤ T`, `X t ω = h^{-1}_{J_t(ω)}(t, S_t(ω))`, where `S` is
+the recursive pathwise Lamperti solution `lampertiJumpSol`. -/
 theorem ae_eq_lampertiHInv_lampertiJumpSol {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {ℱ : Filtration ℝ≥0 mΩ} {W : ℝ≥0 → Ω → ℝ} {P : Measure Ω} {X : ℝ≥0 → Ω → ℝ}
     {J : ℝ≥0 → Ω → E}
@@ -1040,7 +1040,7 @@ theorem ae_eq_lampertiHInv_lampertiJumpSol {Ω : Type*} {mΩ : MeasurableSpace �
   rw [← hL_eq t ht]
   exact (lampertiHInv_lampertiH hb t.coe_nonneg hcont_σ x₀ (X t ω)).symm
 
-/-- **Pathwise uniqueness for the regime-switching SDE (1.1)** (Remark 3.1 + Theorem 3.3):
+/-- **Pathwise uniqueness for the regime-switching SDE (1.1)** (Remark 3.2 + Theorem 3.4):
 any two `IsRegimeSwitchingSDESol` solutions `X₁, X₂` driven by the same `(ℱ, W, P)` and càdlàg
 jump process `J` starting from `x₀` are indistinguishable (`P`-a.s.
 `∀ t : ℝ≥0, X₁ t ω = X₂ t ω`). -/

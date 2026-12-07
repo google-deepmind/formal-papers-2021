@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jose Guadalupe Romero, Bowen Yi, "Immersion
    and invariance orbital stabilization of underactuated mechanical systems with collocated
-   pre-feedback", arXiv:2109.06724 (v1), https://arxiv.org/abs/2109.06724. Original paper
+   pre-feedback", arXiv:2109.06724 (v2), https://arxiv.org/abs/2109.06724. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ This module constructs non-trivial periodic orbits for the 1-DOF conservative me
 system `\eqref{tsys}` (`ξ̇₁ = ξ₂`, `ξ̇₂ = ρ(ξ₁) + β(ξ₁) ξ₂²`) with Hamiltonian energy
 `ℋ(ξ₁, ξ₂) = ½ m(ξ₁) ξ₂² + U(ξ₁)` (`\eqref{Hxi}`, `\eqref{tsyst_H}`) on potential wells
 `[a_min, b_min]` surrounding an isolated local minimum `ξ₁*`, verifying condition **Y1** in the
-proof of **Proposition 2** of Romero and Yi (`arXiv:2109.06724v1`) under standard
+proof of **Proposition 2** of Romero and Yi (`arXiv:2109.06724v2`) under standard
 Lean axioms.
 
 ## Main declarations
@@ -38,7 +38,7 @@ Lean axioms.
 ## Source correspondence
 
 - Section 3, proof of Proposition 2 (`\label{pro2}`, lines 572–626) and target
-  Hamiltonian system `\eqref{tsys}`–`\eqref{tsyst_H}` of `arXiv:2109.06724v1`.
+  Hamiltonian system `\eqref{tsys}`–`\eqref{tsyst_H}` of `arXiv:2109.06724v2`.
 
 ## Formalization Notes
 

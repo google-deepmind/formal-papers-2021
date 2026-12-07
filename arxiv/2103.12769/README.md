@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2103.12769v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Mono-monostatic polyhedra with uniform point masses have at least 8 vertices* by Sándor Bozóki, Gábor Domokos, Flórián Kovács, and Krisztina Regős (`arXiv:2103.12769v1`, 2021-03-23).
 
 ## Formalization Notes

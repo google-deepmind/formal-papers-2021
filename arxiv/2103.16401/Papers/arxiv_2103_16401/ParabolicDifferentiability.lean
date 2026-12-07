@@ -16,7 +16,7 @@ public import Papers.arxiv_2103_16401.TangentRectifiability
 
 This module formalizes Theorem 5.2 (`\label{diffthm}`) and Lemma 5.4 (`\label{difflm}`) from
 Section 5 (`\label{Paradiff}`, lines 602–744) of Pertti Mattila's *Parabolic rectifiability,
-tangent planes and tangent measures* (`arXiv:2103.16401v2`):
+tangent planes and tangent measures* (`arXiv:2103.16401v4`):
 
 1. **Lemma 5.4 (`\label{difflm}`, lines 717–741)**: if $V \in P(n, m)$ (resp. $H(n, m)$,
    $V(n, m)$), $A \subseteq V$, $g(A) \subseteq V^\perp$, and $g$ is parabolically differentiable
@@ -29,7 +29,7 @@ tangent planes and tangent measures* (`arXiv:2103.16401v2`):
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2103.16401v2`, Section 5 `\label{Paradiff}`):
+* `main.tex` (`arXiv:2103.16401v4`, Section 5 `\label{Paradiff}`):
   * Lemma 5.4 `\label{difflm}` (lines 717–741):
     `ParabolicSpace.isLGRectifiable_parabolicGraph_of_parabolicDifferentiableWithinAt`,
     `ParabolicSpace.isHorizontallyLGRectifiable_parabolicGraph_of_parabolicDifferentiableWithinAt`,

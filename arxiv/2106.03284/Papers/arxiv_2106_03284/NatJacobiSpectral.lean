@@ -17,7 +17,7 @@ public import Papers.arxiv_2106_03284.NatBirthDeath
 
 Formalization under standard Lean axioms of the Hilbert-space spectral theory of the semi-infinite
 Jacobi operator `\mathcal H` in Section 3 (`Discrete time Birth and Death process`) of Ryu Sasaki,
-*Exactly solvable discrete time birth and death processes*, `arXiv:2106.03284v2`
+*Exactly solvable discrete time birth and death processes*, `arXiv:2106.03284v1`
 (`main.tex`, lines 432–623), on `ℓ²(ℕ)` (`lp (fun _ : ℕ ↦ ℝ) 2`):
 
 1. **Bounded symmetric continuous linear realization of `\mathcal H` on `ℓ²(ℕ)`**:

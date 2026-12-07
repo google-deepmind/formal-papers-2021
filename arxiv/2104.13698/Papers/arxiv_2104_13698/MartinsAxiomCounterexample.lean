@@ -12,16 +12,17 @@ module
 -/
 
 public import PaperLib.Topology.Cardinal.ModelDowCompactum
-public import Papers.arxiv_2104_13698.Defs
+public import PaperLib.Topology.Cardinal.OmegaOneFree
 
 import PaperLib.SetTheory.IteratedProperForcing.PfaForcingExt
+import Papers.arxiv_2104_13698.Defs
 
 /-!
 # Martin's Axiom Counterexample (`arXiv:2104.13698`, Section 2: "$\mathsf{MA}$ is not enough")
 
 This module formalizes Section 2 (*"$\mathsf{MA}$ is not enough"*, lines 161–198)
 of Alan Dow and Klaas Pieter Hart, *"$\mathsf{PFA}$ and $\omega_1$-free compact spaces"*,
-`arXiv:2104.13698v2` (*Acta Mathematica Hungarica*, 2022), showing that the conjunction of Martin's
+`arXiv:2104.13698v3` (*Acta Mathematica Hungarica*, 2022), showing that the conjunction of Martin's
 Axiom $\mathsf{MA}$ and $\mathfrak{c} = \aleph_2$ does not imply Juhász's compact first-countable /
 converging $\omega_1$-sequence dichotomy:
 
@@ -76,7 +77,7 @@ converging $\omega_1$-sequence dichotomy:
 
 ## Source correspondence
 
-In `main.tex` (`arXiv:2104.13698v2`, Section 2,
+In `main.tex` (`arXiv:2104.13698v3`, Section 2,
 lines 161–198):
 
 - Lines 174–175 (*"$X$ is not first-countable at all points that are not in $Y$"*):

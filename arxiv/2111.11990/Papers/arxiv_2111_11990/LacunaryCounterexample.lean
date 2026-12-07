@@ -54,7 +54,7 @@ $\sup_{0 < r < 1} T(f')(r) = +\infty$.
 
 ## Source correspondence
 
-* `arXiv:2111.11990v1`, Abstract and Section 3 opening: existence of $f \in A(\mathbb{D})$ with
+* `arXiv:2111.11990v2`, Abstract and Section 3 opening: existence of $f \in A(\mathbb{D})$ with
   $f' \notin N^+$, proved unconditionally via a lacunary power series (`lacunaryDiskFun`,
   `not_inNevanlinnaClass_diskDeriv_lacunaryDiskFun`,
   `exists_diskAlgebra_deriv_not_inNevanlinnaClass`).

@@ -270,7 +270,7 @@ theorem stepKernelMultiD_def {d : ℕ} (v : VelocityField d) (M : Matrix (Fin d)
     stepKernelMultiD v M dt τ x = (stdGaussianMultiD d).map fun ξ ↦
       torusStepDetMultiD v dt τ x +
         fun i ↦ ((Real.sqrt dt * M.mulVec ξ i : ℝ) : UnitAddCircle) := by
-  rw [stepKernelMultiD_def, Kernel.comap_apply, stepKernelMultiDMap_apply]
+  rw [stepKernelMultiD_def v, Kernel.comap_apply, stepKernelMultiDMap_apply v]
 
 instance instIsMarkovKernelStepKernelMultiD {d : ℕ} (v : VelocityField d)
     (M : Matrix (Fin d) (Fin d) ℝ) (dt : ℝ) (τ : UnitAddCircle) :

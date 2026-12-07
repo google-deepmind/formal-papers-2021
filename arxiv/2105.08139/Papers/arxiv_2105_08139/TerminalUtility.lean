@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrey Sarantsev, "Optimal Portfolio with
-   Power Utility of Absolute and Relative Wealth", arXiv:2105.08139 (v1),
+   Power Utility of Absolute and Relative Wealth", arXiv:2105.08139 (v2),
    https://arxiv.org/abs/2105.08139. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -11,8 +11,7 @@ module
 -/
 
 public import Papers.arxiv_2105_08139.Hamiltonian
-public import PaperLib.Probability.StochasticCalculus.MultiGirsanov.Basic
-public import PaperLib.Probability.StochasticCalculus.MultiGirsanov.ExponentialMartingale
+public import PaperLib.Probability.StochasticCalculus.IndepGirsanov.Exponential
 
 /-!
 # Terminal Power Utility, Log-Wealth Itô Decomposition, and Girsanov Density
@@ -20,7 +19,9 @@ public import PaperLib.Probability.StochasticCalculus.MultiGirsanov.ExponentialM
 This module formalizes the combined absolute-and-relative terminal power utility functional
 $\mathcal{U} = V(T)^{1-\gamma}\prod_{j=1}^k V_j(T)^{-\gamma_j}$, its relative-wealth and
 log-exponential representations, the Itô semimartingale decomposition of the weighted log-wealth
-process, and the Girsanov Radon–Nikodym factorization from `arXiv:2105.08139v1` (Andrey
+process, and the Girsanov Radon–Nikodym factorization on an arbitrary filtered probability space
+`(\Omega, \mathcal{F}, (\mathcal{F}_t)_{t \ge 0}, \mathbb{P})` carrying an `M`-dimensional
+independent filtered continuous Brownian motion `W`, from `arXiv:2105.08139v2` (Andrey
 Sarantsev, "Optimal Portfolio with Power Utility of Absolute and Relative Wealth"), Section 2.2
 and Section 3.1, under standard Lean axioms.
 
@@ -28,29 +29,29 @@ and Section 3.1, under standard Lean axioms.
 
 * `Papers.arxiv_2105_08139.terminalUtility`,
   `Papers.arxiv_2105_08139.expectedTerminalUtility`: combined absolute-and-relative terminal
-  power utility and its expectation under the multi-Wiener measure.
+  power utility and its expectation under the ambient probability measure `P`.
 * `Papers.arxiv_2105_08139.terminalUtility_eq_relative`,
   `Papers.arxiv_2105_08139.terminalUtility_eq_exp`: relative-wealth product factorization and
-  log-exponential identity (`\label{eq:utility}`, Equations `(94)` and `(252)`).
+  log-exponential identity (Eq. (3) and Section 3.1).
 * `Papers.arxiv_2105_08139.weightedLogWealth`, `Papers.arxiv_2105_08139.girsanovWeight`,
   `Papers.arxiv_2105_08139.isMultiLocalItoProcess_weightedLog`: weighted log-wealth process and
-  its localized Itô SDE $\mathrm{d}L(t) = F(\pi(t))\,\mathrm{d}t + \mathrm{d}\mathcal{M}(t)$.
+  its localized Itô SDE $\mathrm{d}L(t) = F(\pi(t))\,\mathrm{d}t + \mathrm{d}\mathcal{M}(t)$
+  (Eq. (16)).
 * `Papers.arxiv_2105_08139.terminalUtility_eq_exp_integral_mul_stochasticExp`: almost-sure
   Radon–Nikodym factorization $\mathcal{U} = \exp\bigl(\int_0^T H(s, \pi(s))\,\mathrm{d}s\bigr)
   \mathcal{E}(\mathcal{M})_T$.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2105.08139v1`):
-  Section 2.2 (`\label{eq:utility}`, Equations `(94)` and `(252)`) and
-  Section 3.1 (Equations `(250)`–`(278)`).
+* `main.tex` (`arXiv:2105.08139v2`):
+  Section 2.2 (Eq. (3) and surrounding displays) and Section 3.1 (Eq. (16) and surrounding proof).
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -65,44 +66,52 @@ section UtilityDefinitions
 
 /-- Combined terminal power utility of absolute wealth and relative wealth against `k` benchmark
 portfolios: $\mathcal{U} = V(T)^{1 - \gamma} \prod_{j=1}^k V_j(T)^{-\gamma_j}$. -/
-def terminalUtility {N M : ℕ} (mkt : ContinuousMarket N M) {k : ℕ}
+def terminalUtility {N M : ℕ} {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω} {W : Fin M → ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredIndepPreBrownian ℱ W P) (mkt : ContinuousMarket N M) {k : ℕ}
     (γ : ℝ) (γBench : Fin k → ℝ) (ρ : Fin k → ℝ≥0 → Fin N → ℝ)
-    (T : ℝ≥0) (π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ)
-    (ω : MultiWienerSpace (Fin M)) : ℝ :=
-  wealthProcess mkt π T ω ^ (1 - γ) *
-    ∏ j : Fin k, wealthProcess mkt (fun t _ ↦ ρ j t) T ω ^ (-γBench j)
+    (T : ℝ≥0) (π : ℝ≥0 → Ω → Fin N → ℝ) (ω : Ω) : ℝ :=
+  wealthProcess hW mkt π T ω ^ (1 - γ) *
+    ∏ j : Fin k, wealthProcess hW mkt (fun t _ ↦ ρ j t) T ω ^ (-γBench j)
 
 /-- Definitional formula for `terminalUtility`. -/
-theorem terminalUtility_def {N M : ℕ} (mkt : ContinuousMarket N M) {k : ℕ}
+theorem terminalUtility_def {N M : ℕ} {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω} {W : Fin M → ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredIndepPreBrownian ℱ W P) (mkt : ContinuousMarket N M) {k : ℕ}
     (γ : ℝ) (γBench : Fin k → ℝ) (ρ : Fin k → ℝ≥0 → Fin N → ℝ)
-    (T : ℝ≥0) (π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ) :
-    terminalUtility mkt γ γBench ρ T π = fun ω ↦
-      wealthProcess mkt π T ω ^ (1 - γ) *
-        ∏ j : Fin k, wealthProcess mkt (fun t _ ↦ ρ j t) T ω ^ (-γBench j) := rfl
+    (T : ℝ≥0) (π : ℝ≥0 → Ω → Fin N → ℝ) :
+    terminalUtility hW mkt γ γBench ρ T π = fun ω ↦
+      wealthProcess hW mkt π T ω ^ (1 - γ) *
+        ∏ j : Fin k, wealthProcess hW mkt (fun t _ ↦ ρ j t) T ω ^ (-γBench j) := by rfl
 
 /-- Pointwise evaluation of `terminalUtility`. -/
 @[simp, grind =]
-theorem terminalUtility_apply {N M : ℕ} (mkt : ContinuousMarket N M) {k : ℕ}
+theorem terminalUtility_apply {N M : ℕ} {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω} {W : Fin M → ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredIndepPreBrownian ℱ W P) (mkt : ContinuousMarket N M) {k : ℕ}
     (γ : ℝ) (γBench : Fin k → ℝ) (ρ : Fin k → ℝ≥0 → Fin N → ℝ)
-    (T : ℝ≥0) (π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ)
-    (ω : MultiWienerSpace (Fin M)) :
-    terminalUtility mkt γ γBench ρ T π ω =
-      wealthProcess mkt π T ω ^ (1 - γ) *
-        ∏ j : Fin k, wealthProcess mkt (fun t _ ↦ ρ j t) T ω ^ (-γBench j) := rfl
+    (T : ℝ≥0) (π : ℝ≥0 → Ω → Fin N → ℝ) (ω : Ω) :
+    terminalUtility hW mkt γ γBench ρ T π ω =
+      wealthProcess hW mkt π T ω ^ (1 - γ) *
+        ∏ j : Fin k, wealthProcess hW mkt (fun t _ ↦ ρ j t) T ω ^ (-γBench j) := by rfl
 
-/-- Expected terminal utility $\mathbb{E}[\mathcal{U}]$ under the canonical multi-Wiener
-probability measure. -/
-def expectedTerminalUtility {N M : ℕ} (mkt : ContinuousMarket N M) {k : ℕ}
+/-- Expected terminal utility $\mathbb{E}[\mathcal{U}]$ under the ambient probability measure
+`P`. -/
+def expectedTerminalUtility {N M : ℕ} {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω} {W : Fin M → ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredIndepPreBrownian ℱ W P) (mkt : ContinuousMarket N M) {k : ℕ}
     (γ : ℝ) (γBench : Fin k → ℝ) (ρ : Fin k → ℝ≥0 → Fin N → ℝ)
-    (T : ℝ≥0) (π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ) : ℝ :=
-  ∫ ω, terminalUtility mkt γ γBench ρ T π ω ∂(multiWienerMeasure (Fin M))
+    (T : ℝ≥0) (π : ℝ≥0 → Ω → Fin N → ℝ) : ℝ :=
+  ∫ ω, terminalUtility hW mkt γ γBench ρ T π ω ∂P
 
 /-- Definitional formula for `expectedTerminalUtility`. -/
-theorem expectedTerminalUtility_def {N M : ℕ} (mkt : ContinuousMarket N M) {k : ℕ}
+theorem expectedTerminalUtility_def {N M : ℕ} {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω} {W : Fin M → ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredIndepPreBrownian ℱ W P) (mkt : ContinuousMarket N M) {k : ℕ}
     (γ : ℝ) (γBench : Fin k → ℝ) (ρ : Fin k → ℝ≥0 → Fin N → ℝ)
-    (T : ℝ≥0) (π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ) :
-    expectedTerminalUtility mkt γ γBench ρ T π =
-      ∫ ω, terminalUtility mkt γ γBench ρ T π ω ∂(multiWienerMeasure (Fin M)) := rfl
+    (T : ℝ≥0) (π : ℝ≥0 → Ω → Fin N → ℝ) :
+    expectedTerminalUtility hW mkt γ γBench ρ T π =
+      ∫ ω, terminalUtility hW mkt γ γBench ρ T π ω ∂P := by rfl
 
 private lemma prod_rpow_eq_rpow_sum {k : ℕ} {V : ℝ} (hV : 0 < V) (f : Fin k → ℝ) :
     (∏ j : Fin k, V ^ f j) = V ^ (∑ j : Fin k, f j) := by
@@ -114,21 +123,23 @@ private lemma prod_rpow_eq_rpow_sum {k : ℕ} {V : ℝ} (hV : 0 < V) (f : Fin k 
 
 /-- Relative-wealth product factorization of `terminalUtility`:
 $\mathcal{U} = V(T)^{1 - \gamma - \sum_j \gamma_j} \prod_{j=1}^k (V(T) / V_j(T))^{\gamma_j}$. -/
-theorem terminalUtility_eq_relative {N M : ℕ} (mkt : ContinuousMarket N M) {k : ℕ}
+theorem terminalUtility_eq_relative {N M : ℕ} {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω} {W : Fin M → ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredIndepPreBrownian ℱ W P) (mkt : ContinuousMarket N M) {k : ℕ}
     (γ : ℝ) (γBench : Fin k → ℝ) (ρ : Fin k → ℝ≥0 → Fin N → ℝ)
-    (T : ℝ≥0) (π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ)
-    (ω : MultiWienerSpace (Fin M)) :
-    terminalUtility mkt γ γBench ρ T π ω =
-      wealthProcess mkt π T ω ^ (1 - γ - ∑ j : Fin k, γBench j) *
+    (T : ℝ≥0) (π : ℝ≥0 → Ω → Fin N → ℝ) (ω : Ω) :
+    terminalUtility hW mkt γ γBench ρ T π ω =
+      wealthProcess hW mkt π T ω ^ (1 - γ - ∑ j : Fin k, γBench j) *
         ∏ j : Fin k,
-          (wealthProcess mkt π T ω / wealthProcess mkt (fun t _ ↦ ρ j t) T ω) ^ γBench j := by
-  set V := wealthProcess mkt π T ω
-  have hV : 0 < V := wealthProcess_pos mkt π T ω
-  have hVj (j : Fin k) : 0 < wealthProcess mkt (fun t _ ↦ ρ j t) T ω :=
-    wealthProcess_pos mkt (fun t _ ↦ ρ j t) T ω
+          (wealthProcess hW mkt π T ω /
+            wealthProcess hW mkt (fun t _ ↦ ρ j t) T ω) ^ γBench j := by
+  set V := wealthProcess hW mkt π T ω
+  have hV : 0 < V := wealthProcess_pos hW mkt π T ω
+  have hVj (j : Fin k) : 0 < wealthProcess hW mkt (fun t _ ↦ ρ j t) T ω :=
+    wealthProcess_pos hW mkt (fun t _ ↦ ρ j t) T ω
   have hterm (j : Fin k) :
-      (V / wealthProcess mkt (fun t _ ↦ ρ j t) T ω) ^ γBench j =
-        V ^ γBench j * wealthProcess mkt (fun t _ ↦ ρ j t) T ω ^ (-γBench j) := by
+      (V / wealthProcess hW mkt (fun t _ ↦ ρ j t) T ω) ^ γBench j =
+        V ^ γBench j * wealthProcess hW mkt (fun t _ ↦ ρ j t) T ω ^ (-γBench j) := by
     rw [Real.div_rpow hV.le (hVj j).le, Real.rpow_neg (hVj j).le, div_eq_mul_inv]
   simp_rw [hterm, Finset.prod_mul_distrib]
   rw [prod_rpow_eq_rpow_sum hV γBench, ← mul_assoc, ← Real.rpow_add hV]
@@ -136,49 +147,54 @@ theorem terminalUtility_eq_relative {N M : ℕ} (mkt : ContinuousMarket N M) {k 
   rw [hexp, terminalUtility_apply]
 
 /-- Weighted log-wealth process
-$L(t) = (1 - \gamma) \ln V(t) - \sum_{j=1}^k \gamma_j \ln V_j(t)$ from Equation `(257)`. -/
-def weightedLogWealth {N M : ℕ} (mkt : ContinuousMarket N M) {k : ℕ}
+$L(t) = (1 - \gamma) \ln V(t) - \sum_{j=1}^k \gamma_j \ln V_j(t)$ from Eq. (16). -/
+def weightedLogWealth {N M : ℕ} {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω} {W : Fin M → ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredIndepPreBrownian ℱ W P) (mkt : ContinuousMarket N M) {k : ℕ}
     (γ : ℝ) (γBench : Fin k → ℝ) (ρ : Fin k → ℝ≥0 → Fin N → ℝ)
-    (π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ)
-    (t : ℝ≥0) (ω : MultiWienerSpace (Fin M)) : ℝ :=
-  (1 - γ) * Real.log (wealthProcess mkt π t ω) -
-    ∑ j : Fin k, γBench j * Real.log (wealthProcess mkt (fun s _ ↦ ρ j s) t ω)
+    (π : ℝ≥0 → Ω → Fin N → ℝ) (t : ℝ≥0) (ω : Ω) : ℝ :=
+  (1 - γ) * Real.log (wealthProcess hW mkt π t ω) -
+    ∑ j : Fin k, γBench j * Real.log (wealthProcess hW mkt (fun s _ ↦ ρ j s) t ω)
 
 /-- Definitional formula for `weightedLogWealth`. -/
-theorem weightedLogWealth_def {N M : ℕ} (mkt : ContinuousMarket N M) {k : ℕ}
+theorem weightedLogWealth_def {N M : ℕ} {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω} {W : Fin M → ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredIndepPreBrownian ℱ W P) (mkt : ContinuousMarket N M) {k : ℕ}
     (γ : ℝ) (γBench : Fin k → ℝ) (ρ : Fin k → ℝ≥0 → Fin N → ℝ)
-    (π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ) :
-    weightedLogWealth mkt γ γBench ρ π = fun t ω ↦
-      (1 - γ) * Real.log (wealthProcess mkt π t ω) -
-        ∑ j : Fin k, γBench j * Real.log (wealthProcess mkt (fun s _ ↦ ρ j s) t ω) := rfl
+    (π : ℝ≥0 → Ω → Fin N → ℝ) :
+    weightedLogWealth hW mkt γ γBench ρ π = fun t ω ↦
+      (1 - γ) * Real.log (wealthProcess hW mkt π t ω) -
+        ∑ j : Fin k, γBench j * Real.log (wealthProcess hW mkt (fun s _ ↦ ρ j s) t ω) := by rfl
 
 /-- Pointwise evaluation of `weightedLogWealth`. -/
 @[simp, grind =]
-theorem weightedLogWealth_apply {N M : ℕ} (mkt : ContinuousMarket N M) {k : ℕ}
+theorem weightedLogWealth_apply {N M : ℕ} {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω} {W : Fin M → ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredIndepPreBrownian ℱ W P) (mkt : ContinuousMarket N M) {k : ℕ}
     (γ : ℝ) (γBench : Fin k → ℝ) (ρ : Fin k → ℝ≥0 → Fin N → ℝ)
-    (π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ)
-    (t : ℝ≥0) (ω : MultiWienerSpace (Fin M)) :
-    weightedLogWealth mkt γ γBench ρ π t ω =
-      (1 - γ) * Real.log (wealthProcess mkt π t ω) -
-        ∑ j : Fin k, γBench j * Real.log (wealthProcess mkt (fun s _ ↦ ρ j s) t ω) := rfl
+    (π : ℝ≥0 → Ω → Fin N → ℝ) (t : ℝ≥0) (ω : Ω) :
+    weightedLogWealth hW mkt γ γBench ρ π t ω =
+      (1 - γ) * Real.log (wealthProcess hW mkt π t ω) -
+        ∑ j : Fin k, γBench j * Real.log (wealthProcess hW mkt (fun s _ ↦ ρ j s) t ω) := by rfl
 
 /-- Log-exponential representation of `terminalUtility`:
 $\mathcal{U} = \exp\bigl((1 - \gamma)\ln V(T) - \sum_{j=1}^k \gamma_j \ln V_j(T)\bigr)$. -/
-theorem terminalUtility_eq_exp {N M : ℕ} (mkt : ContinuousMarket N M) {k : ℕ}
+theorem terminalUtility_eq_exp {N M : ℕ} {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω} {W : Fin M → ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredIndepPreBrownian ℱ W P) (mkt : ContinuousMarket N M) {k : ℕ}
     (γ : ℝ) (γBench : Fin k → ℝ) (ρ : Fin k → ℝ≥0 → Fin N → ℝ)
-    (T : ℝ≥0) (π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ)
-    (ω : MultiWienerSpace (Fin M)) :
-    terminalUtility mkt γ γBench ρ T π ω =
-      Real.exp ((1 - γ) * Real.log (wealthProcess mkt π T ω) -
-        ∑ j : Fin k, γBench j * Real.log (wealthProcess mkt (fun t _ ↦ ρ j t) T ω)) := by
-  set V := wealthProcess mkt π T ω
-  have hV : 0 < V := wealthProcess_pos mkt π T ω
-  have hVj (j : Fin k) : 0 < wealthProcess mkt (fun t _ ↦ ρ j t) T ω :=
-    wealthProcess_pos mkt (fun t _ ↦ ρ j t) T ω
+    (T : ℝ≥0) (π : ℝ≥0 → Ω → Fin N → ℝ) (ω : Ω) :
+    terminalUtility hW mkt γ γBench ρ T π ω =
+      Real.exp ((1 - γ) * Real.log (wealthProcess hW mkt π T ω) -
+        ∑ j : Fin k, γBench j * Real.log (wealthProcess hW mkt (fun t _ ↦ ρ j t) T ω)) := by
+  set V := wealthProcess hW mkt π T ω
+  have hV : 0 < V := wealthProcess_pos hW mkt π T ω
+  have hVj (j : Fin k) : 0 < wealthProcess hW mkt (fun t _ ↦ ρ j t) T ω :=
+    wealthProcess_pos hW mkt (fun t _ ↦ ρ j t) T ω
   rw [terminalUtility_apply, Real.rpow_def_of_pos hV (1 - γ)]
   have hterm (j : Fin k) :
-      wealthProcess mkt (fun t _ ↦ ρ j t) T ω ^ (-γBench j) =
-        Real.exp (-(γBench j * Real.log (wealthProcess mkt (fun t _ ↦ ρ j t) T ω))) := by
+      wealthProcess hW mkt (fun t _ ↦ ρ j t) T ω ^ (-γBench j) =
+        Real.exp (-(γBench j * Real.log (wealthProcess hW mkt (fun t _ ↦ ρ j t) T ω))) := by
     rw [Real.rpow_def_of_pos (hVj j) (-γBench j)]
     ring_nf
   simp_rw [hterm, ← Real.exp_sum, ← Real.exp_add]
@@ -195,30 +211,28 @@ section GirsanovFactorization
 /-- Multi-Brownian Girsanov drift weight
 $\theta_m(s, \omega) = (1 - \gamma)\sum_i \pi_i(s, \omega)\Sigma_{im}(s) -
 \sum_{j=1}^k \gamma_j \sum_i \rho_{ji}(s)\Sigma_{im}(s)$. -/
-def girsanovWeight {N M : ℕ} (mkt : ContinuousMarket N M) {k : ℕ}
+def girsanovWeight {N M : ℕ} {Ω : Type*} (mkt : ContinuousMarket N M) {k : ℕ}
     (γ : ℝ) (γBench : Fin k → ℝ) (ρ : Fin k → ℝ≥0 → Fin N → ℝ)
-    (π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ)
-    (m : Fin M) (s : ℝ≥0) (ω : MultiWienerSpace (Fin M)) : ℝ :=
+    (π : ℝ≥0 → Ω → Fin N → ℝ) (m : Fin M) (s : ℝ≥0) (ω : Ω) : ℝ :=
   (1 - γ) * portfolioDiffRate mkt π m s ω -
     ∑ j : Fin k, γBench j * portfolioDiffRate mkt (fun t _ ↦ ρ j t) m s ω
 
 /-- Definitional formula for `girsanovWeight`. -/
-theorem girsanovWeight_def {N M : ℕ} (mkt : ContinuousMarket N M) {k : ℕ}
+theorem girsanovWeight_def {N M : ℕ} {Ω : Type*} (mkt : ContinuousMarket N M) {k : ℕ}
     (γ : ℝ) (γBench : Fin k → ℝ) (ρ : Fin k → ℝ≥0 → Fin N → ℝ)
-    (π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ) :
+    (π : ℝ≥0 → Ω → Fin N → ℝ) :
     girsanovWeight mkt γ γBench ρ π = fun m s ω ↦
       (1 - γ) * portfolioDiffRate mkt π m s ω -
-        ∑ j : Fin k, γBench j * portfolioDiffRate mkt (fun t _ ↦ ρ j t) m s ω := rfl
+        ∑ j : Fin k, γBench j * portfolioDiffRate mkt (fun t _ ↦ ρ j t) m s ω := by rfl
 
 /-- Pointwise evaluation of `girsanovWeight`. -/
 @[simp, grind =]
-theorem girsanovWeight_apply {N M : ℕ} (mkt : ContinuousMarket N M) {k : ℕ}
+theorem girsanovWeight_apply {N M : ℕ} {Ω : Type*} (mkt : ContinuousMarket N M) {k : ℕ}
     (γ : ℝ) (γBench : Fin k → ℝ) (ρ : Fin k → ℝ≥0 → Fin N → ℝ)
-    (π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ)
-    (m : Fin M) (s : ℝ≥0) (ω : MultiWienerSpace (Fin M)) :
+    (π : ℝ≥0 → Ω → Fin N → ℝ) (m : Fin M) (s : ℝ≥0) (ω : Ω) :
     girsanovWeight mkt γ γBench ρ π m s ω =
       (1 - γ) * portfolioDiffRate mkt π m s ω -
-        ∑ j : Fin k, γBench j * portfolioDiffRate mkt (fun t _ ↦ ρ j t) m s ω := rfl
+        ∑ j : Fin k, γBench j * portfolioDiffRate mkt (fun t _ ↦ ρ j t) m s ω := by rfl
 
 private lemma dotProduct_cov_mulVec_eq {N M : ℕ} (mkt : ContinuousMarket N M) (s : ℝ≥0)
     (p q : Fin N → ℝ) :
@@ -241,19 +255,17 @@ private lemma dotProduct_cov_mulVec_eq {N M : ℕ} (mkt : ContinuousMarket N M) 
   simp_rw [Finset.sum_mul]
   exact Finset.sum_comm
 
-private lemma portfolioDriftRate_eq_dot {N M : ℕ} (mkt : ContinuousMarket N M)
-    (π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ)
-    (s : ℝ≥0) (ω : MultiWienerSpace (Fin M)) :
+private lemma portfolioDriftRate_eq_dot {N M : ℕ} {Ω : Type*} (mkt : ContinuousMarket N M)
+    (π : ℝ≥0 → Ω → Fin N → ℝ) (s : ℝ≥0) (ω : Ω) :
     portfolioDriftRate mkt π s ω =
       (π s ω) ⬝ᵥ mkt.drift s + (1 - ∑ i : Fin N, π s ω i) * mkt.rate s -
         (1 / 2 : ℝ) * ((π s ω) ⬝ᵥ (mkt.cov s).mulVec (π s ω)) := by
   rw [portfolioDriftRate_apply, dotProduct_cov_mulVec_eq]
   simp only [dotProduct, sq]
 
-private lemma girsanovWeight_eq_sum_vol {N M : ℕ} (mkt : ContinuousMarket N M) {k : ℕ}
+private lemma girsanovWeight_eq_sum_vol {N M : ℕ} {Ω : Type*} (mkt : ContinuousMarket N M) {k : ℕ}
     (γ : ℝ) (γBench : Fin k → ℝ) (ρ : Fin k → ℝ≥0 → Fin N → ℝ)
-    (π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ)
-    (m : Fin M) (s : ℝ≥0) (ω : MultiWienerSpace (Fin M)) :
+    (π : ℝ≥0 → Ω → Fin N → ℝ) (m : Fin M) (s : ℝ≥0) (ω : Ω) :
     girsanovWeight mkt γ γBench ρ π m s ω =
       ∑ i : Fin N, terminalDiffVector γ γBench ρ s (π s ω) i * mkt.vol s i m := by
   have hswap : (∑ j : Fin k, ∑ i : Fin N, γBench j * (ρ j s i * mkt.vol s i m)) =
@@ -262,47 +274,43 @@ private lemma girsanovWeight_eq_sum_vol {N M : ℕ} (mkt : ContinuousMarket N M)
   simp only [portfolioDiffRate_apply, terminalDiffVector_apply, sub_mul, Finset.sum_sub_distrib,
     Finset.sum_mul, Finset.mul_sum, mul_assoc, hswap]
 
-private lemma sum_sq_girsanovWeight_eq {N M : ℕ} (mkt : ContinuousMarket N M) {k : ℕ}
+private lemma sum_sq_girsanovWeight_eq {N M : ℕ} {Ω : Type*} (mkt : ContinuousMarket N M) {k : ℕ}
     (γ : ℝ) (γBench : Fin k → ℝ) (ρ : Fin k → ℝ≥0 → Fin N → ℝ)
-    (π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ)
-    (s : ℝ≥0) (ω : MultiWienerSpace (Fin M)) :
+    (π : ℝ≥0 → Ω → Fin N → ℝ) (s : ℝ≥0) (ω : Ω) :
     (∑ m : Fin M, (girsanovWeight mkt γ γBench ρ π m s ω) ^ 2) =
       terminalDiffTerm mkt γ γBench ρ s (π s ω) := by
   simp_rw [girsanovWeight_eq_sum_vol, sq]
   rw [terminalDiffTerm_apply, quadDiffSlice_def, dotProduct_cov_mulVec_eq]
-  rfl
+  simp [terminalDiffVector_apply, quadDiffVecSlice_apply]
 
 /-- Strong predictability of each coordinate of `girsanovWeight mkt γ γBench ρ π`. -/
-theorem isStronglyPredictable_girsanovWeight {N M : ℕ} (mkt : ContinuousMarket N M) {k : ℕ}
+theorem isStronglyPredictable_girsanovWeight {N M : ℕ} {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    (ℱ : Filtration ℝ≥0 mΩ) (mkt : ContinuousMarket N M) {k : ℕ}
     (γ : ℝ) (γBench : Fin k → ℝ) {ρ : Fin k → ℝ≥0 → Fin N → ℝ}
     (hρ : ∀ j : Fin k, IsDeterministicBoundedPortfolio N (ρ j))
-    {π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ} (hπ : IsPortfolio N π)
-    (m : Fin M) :
-    IsStronglyPredictable (multiWienerFiltration (Fin M))
-      (girsanovWeight mkt γ γBench ρ π m) := by
-  have hvol (i : Fin N) : IsStronglyPredictable (multiWienerFiltration (Fin M))
-      (fun s (_ : MultiWienerSpace (Fin M)) ↦ mkt.vol s i m) :=
+    {π : ℝ≥0 → Ω → Fin N → ℝ} (hπ : IsPortfolio ℱ N π) (m : Fin M) :
+    IsStronglyPredictable ℱ (girsanovWeight mkt γ γBench ρ π m) := by
+  have hvol (i : Fin N) : IsStronglyPredictable ℱ (fun s (_ : Ω) ↦ mkt.vol s i m) :=
     (((measurable_pi_apply m).comp ((measurable_pi_apply i).comp mkt.measurable_vol)).comp
-      (multiWienerFiltration (Fin M)).measurable_fst_predictable).stronglyMeasurable
-  have hdiff_π : IsStronglyPredictable (multiWienerFiltration (Fin M))
-      (portfolioDiffRate mkt π m) := by
-    change StronglyMeasurable[(multiWienerFiltration (Fin M)).predictable] _
+      ℱ.measurable_fst_predictable).stronglyMeasurable
+  have hdiff_π : IsStronglyPredictable ℱ (portfolioDiffRate mkt π m) := by
+    change StronglyMeasurable[ℱ.predictable] _
     rw [show Function.uncurry (portfolioDiffRate mkt π m) =
         ∑ i : Fin N, Function.uncurry (fun s ω ↦ π s ω i * mkt.vol s i m) by
       ext ⟨s, ω⟩; simp]
-    exact Finset.stronglyMeasurable_sum Finset.univ fun i _ ↦ (hπ i).mul (hvol i)
-  have hdiff_ρ (j : Fin k) : IsStronglyPredictable (multiWienerFiltration (Fin M))
-      (portfolioDiffRate mkt (fun t _ ↦ ρ j t) m) := by
-    change StronglyMeasurable[(multiWienerFiltration (Fin M)).predictable] _
-    rw [show Function.uncurry
-        (portfolioDiffRate mkt (fun t (_ : MultiWienerSpace (Fin M)) ↦ ρ j t) m) =
-        ∑ i : Fin N, Function.uncurry (fun s (_ : MultiWienerSpace (Fin M)) ↦
-          ρ j s i * mkt.vol s i m) by ext ⟨s, ω⟩; simp]
     exact Finset.stronglyMeasurable_sum Finset.univ fun i _ ↦
-      ((hρ j).isBoundedPortfolio.isPortfolio i).mul (hvol i)
-  have hsum : IsStronglyPredictable (multiWienerFiltration (Fin M))
+      ((isPortfolio_iff ℱ N π).mp hπ i).mul (hvol i)
+  have hdiff_ρ (j : Fin k) : IsStronglyPredictable ℱ
+      (portfolioDiffRate mkt (fun t _ ↦ ρ j t) m) := by
+    change StronglyMeasurable[ℱ.predictable] _
+    rw [show Function.uncurry (portfolioDiffRate mkt (fun t (_ : Ω) ↦ ρ j t) m) =
+        ∑ i : Fin N, Function.uncurry (fun s (_ : Ω) ↦ ρ j s i * mkt.vol s i m) by
+      ext ⟨s, ω⟩; simp]
+    exact Finset.stronglyMeasurable_sum Finset.univ fun i _ ↦
+      ((isPortfolio_iff ℱ N _).mp ((hρ j).isBoundedPortfolio ℱ).isPortfolio i).mul (hvol i)
+  have hsum : IsStronglyPredictable ℱ
       (fun s ω ↦ ∑ j : Fin k, γBench j * portfolioDiffRate mkt (fun t _ ↦ ρ j t) m s ω) := by
-    change StronglyMeasurable[(multiWienerFiltration (Fin M)).predictable] _
+    change StronglyMeasurable[ℱ.predictable] _
     rw [show Function.uncurry (fun s ω ↦
         ∑ j : Fin k, γBench j * portfolioDiffRate mkt (fun t _ ↦ ρ j t) m s ω) =
         ∑ j : Fin k, Function.uncurry (fun s ω ↦
@@ -311,15 +319,16 @@ theorem isStronglyPredictable_girsanovWeight {N M : ℕ} (mkt : ContinuousMarket
   exact (hdiff_π.const_mul (1 - γ)).sub hsum
 
 /-- Uniform bound on `girsanovWeight mkt γ γBench ρ π` for bounded portfolios and benchmarks. -/
-theorem exists_bound_girsanovWeight {N M : ℕ} (mkt : ContinuousMarket N M) {k : ℕ}
+theorem exists_bound_girsanovWeight {N M : ℕ} {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {ℱ : Filtration ℝ≥0 mΩ} (mkt : ContinuousMarket N M) {k : ℕ}
     (γ : ℝ) (γBench : Fin k → ℝ) {ρ : Fin k → ℝ≥0 → Fin N → ℝ}
     (hρ : ∀ j : Fin k, IsDeterministicBoundedPortfolio N (ρ j))
-    {π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ} (hπ : IsBoundedPortfolio N π) :
-    ∃ K : ℝ, ∀ (m : Fin M) (s : ℝ≥0) (ω : MultiWienerSpace (Fin M)),
+    {π : ℝ≥0 → Ω → Fin N → ℝ} (hπ : IsBoundedPortfolio ℱ N π) :
+    ∃ K : ℝ, ∀ (m : Fin M) (s : ℝ≥0) (ω : Ω),
       |girsanovWeight mkt γ γBench ρ π m s ω| ≤ K := by
   obtain ⟨Cπ, hCπ⟩ := hπ.exists_bound
   obtain ⟨Cσ, hCσ⟩ := mkt.bounded_vol
-  choose Cρ hCρ using fun j : Fin k ↦ (hρ j).2
+  choose Cρ hCρ using fun j : Fin k ↦ ((isDeterministicBoundedPortfolio_iff _ _).mp (hρ j)).2
   let Cπ' := max 0 Cπ
   let Cσ' := max 0 Cσ
   let Cρ' := fun j : Fin k ↦ max 0 (Cρ j)
@@ -418,111 +427,118 @@ theorem measurable_quadSlice {N M : ℕ} (mkt : ContinuousMarket N M)
           (hq l)))
   exact (h1.add h2).sub h3
 
-private lemma locallyBrownianIntegrable_portfolioDiffRate {N M : ℕ} (mkt : ContinuousMarket N M)
-    {π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ} (hπ : IsBoundedPortfolio N π) (m : Fin M) :
-    LocallyBrownianIntegrable (multiWienerFiltration (Fin M)) (multiWienerMeasure (Fin M))
-      (portfolioDiffRate mkt π m) :=
-  (isMultiLocalItoProcess_wealthLogProcess mkt hπ).locallyBrownianIntegrable_diff m
+private lemma locallyBrownianIntegrable_portfolioDiffRate {N M : ℕ}
+    {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω}
+    {W : Fin M → ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredIndepPreBrownian ℱ W P)
+    (hcW : ∀ m : Fin M, ∀ᵐ ω ∂P, Continuous (fun t ↦ W m t ω))
+    (mkt : ContinuousMarket N M) {π : ℝ≥0 → Ω → Fin N → ℝ} (hπ : IsBoundedPortfolio ℱ N π)
+    (m : Fin M) :
+    LocallyBrownianIntegrable ℱ P (portfolioDiffRate mkt π m) :=
+  (isMultiLocalItoProcess_wealthLogProcess hW hcW mkt hπ).locallyBrownianIntegrable_diff m
 
-private lemma locallyBrownianIntegrable_finsetSum {M : ℕ} {ι : Type*} (s : Finset ι)
-    (b : ι → ℝ≥0 → MultiWienerSpace (Fin M) → ℝ)
-    (hb : ∀ j ∈ s, LocallyBrownianIntegrable (multiWienerFiltration (Fin M))
-      (multiWienerMeasure (Fin M)) (b j)) :
-    LocallyBrownianIntegrable (multiWienerFiltration (Fin M)) (multiWienerMeasure (Fin M))
-      (fun t ω ↦ ∑ j ∈ s, b j t ω) := by
+private lemma locallyBrownianIntegrable_finsetSum {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω} {ι : Type*} (s : Finset ι)
+    (b : ι → ℝ≥0 → Ω → ℝ)
+    (hb : ∀ j ∈ s, LocallyBrownianIntegrable ℱ P (b j)) :
+    LocallyBrownianIntegrable ℱ P (fun t ω ↦ ∑ j ∈ s, b j t ω) := by
   classical
   induction s using Finset.induction with
   | empty =>
     simpa only [Finset.sum_empty] using
-      (locallyBrownianIntegrable_const_iff (P := multiWienerMeasure (Fin M))).mpr
-        stronglyMeasurable_const
+      (locallyBrownianIntegrable_const_iff (ℱ := ℱ) (P := P)).mpr stronglyMeasurable_const
   | @insert j s hj ih =>
     simp_rw [Finset.sum_insert hj]
     exact (hb j (Finset.mem_insert_self j s)).add
       (ih fun i hi ↦ hb i (Finset.mem_insert_of_mem hi))
 
-private lemma multiWienerLocalItoIntegral_sum_indist {M : ℕ} {ι : Type*} (s : Finset ι)
-    (b : ι → Fin M → ℝ≥0 → MultiWienerSpace (Fin M) → ℝ)
-    (hb : ∀ j ∈ s, ∀ m : Fin M, LocallyBrownianIntegrable (multiWienerFiltration (Fin M))
-      (multiWienerMeasure (Fin M)) (b j m)) :
-    multiWienerLocalItoIntegral (fun m t ω ↦ ∑ j ∈ s, b j m t ω) ≡ᵐ[multiWienerMeasure (Fin M)]
-      fun t ω ↦ ∑ j ∈ s, multiWienerLocalItoIntegral (b j) t ω := by
+private lemma multiLocalItoIntegral_sum_indist {M : ℕ}
+    {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω}
+    {W : Fin M → ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredIndepPreBrownian ℱ W P)
+    (hcW : ∀ m : Fin M, ∀ᵐ ω ∂P, Continuous (fun t ↦ W m t ω))
+    {ι : Type*} (s : Finset ι) (b : ι → Fin M → ℝ≥0 → Ω → ℝ)
+    (hb : ∀ j ∈ s, ∀ m : Fin M, LocallyBrownianIntegrable ℱ P (b j m)) :
+    multiLocalItoIntegral hW (fun m t ω ↦ ∑ j ∈ s, b j m t ω) ≡ᵐ[P]
+      fun t ω ↦ ∑ j ∈ s, multiLocalItoIntegral hW (b j) t ω := by
   classical
   induction s using Finset.induction with
   | empty =>
     filter_upwards [ae_all_iff.mpr fun m : Fin M ↦
-      (isFilteredPreBrownianReal_multiWienerCoord m).localItoIntegral_zero_indist
-        (.of_forall (continuous_multiWienerCoord m))] with ω hω t
-    simp only [Finset.sum_empty, multiWienerLocalItoIntegral_apply]
+      (hW.coord_isFilteredPreBrownianReal m).localItoIntegral_zero_indist (hcW m)] with ω hω t
+    simp only [Finset.sum_empty, multiLocalItoIntegral_apply]
     exact Finset.sum_eq_zero fun m _ ↦ hω m t
   | @insert j s hj ih =>
     have hb_j := hb j (Finset.mem_insert_self j s)
     have hb_s := ih fun i hi ↦ hb i (Finset.mem_insert_of_mem hi)
-    have hb_sum : ∀ m : Fin M, LocallyBrownianIntegrable (multiWienerFiltration (Fin M))
-        (multiWienerMeasure (Fin M)) (fun t ω ↦ ∑ i ∈ s, b i m t ω) :=
+    have hb_sum : ∀ m : Fin M, LocallyBrownianIntegrable ℱ P (fun t ω ↦ ∑ i ∈ s, b i m t ω) :=
       fun m ↦ locallyBrownianIntegrable_finsetSum s (fun i ↦ b i m)
         fun i hi ↦ hb i (Finset.mem_insert_of_mem hi) m
-    have hadd := multiWienerLocalItoIntegral_add_indist hb_j hb_sum
+    have hadd := hW.multiLocalItoIntegral_add_indist hcW hb_j hb_sum
     filter_upwards [hadd, hb_s] with ω hωadd hωs t
     simp only [Finset.sum_insert hj]
     have h1 := hωadd t
-    simp only [Pi.add_apply] at h1
     exact h1.trans (by rw [hωs t])
 
-private lemma multiWienerLocalItoIntegral_girsanovWeight_indist {N M : ℕ}
+private lemma multiLocalItoIntegral_girsanovWeight_indist {N M : ℕ}
+    {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω}
+    {W : Fin M → ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredIndepPreBrownian ℱ W P)
+    (hcW : ∀ m : Fin M, ∀ᵐ ω ∂P, Continuous (fun t ↦ W m t ω))
     (mkt : ContinuousMarket N M) {k : ℕ} (γ : ℝ) (γBench : Fin k → ℝ)
     {ρ : Fin k → ℝ≥0 → Fin N → ℝ} (hρ : ∀ j : Fin k, IsDeterministicBoundedPortfolio N (ρ j))
-    {π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ} (hπ : IsBoundedPortfolio N π) :
-    multiWienerLocalItoIntegral (girsanovWeight mkt γ γBench ρ π) ≡ᵐ[multiWienerMeasure (Fin M)]
-      fun t ω ↦ (1 - γ) * multiWienerLocalItoIntegral (portfolioDiffRate mkt π) t ω -
+    {π : ℝ≥0 → Ω → Fin N → ℝ} (hπ : IsBoundedPortfolio ℱ N π) :
+    multiLocalItoIntegral hW (girsanovWeight mkt γ γBench ρ π) ≡ᵐ[P]
+      fun t ω ↦ (1 - γ) * multiLocalItoIntegral hW (portfolioDiffRate mkt π) t ω -
         ∑ j : Fin k, γBench j *
-          multiWienerLocalItoIntegral (portfolioDiffRate mkt (fun s _ ↦ ρ j s)) t ω := by
-  have hbπ := locallyBrownianIntegrable_portfolioDiffRate mkt hπ
+          multiLocalItoIntegral hW (portfolioDiffRate mkt (fun s _ ↦ ρ j s)) t ω := by
+  have hbπ := locallyBrownianIntegrable_portfolioDiffRate hW hcW mkt hπ
   have hbρ (j : Fin k) :=
-    locallyBrownianIntegrable_portfolioDiffRate mkt (hρ j).isBoundedPortfolio
-  have hterm1 := multiWienerLocalItoIntegral_const_mul_indist (1 - γ) hbπ
-  have hterm2_j (j : Fin k) := multiWienerLocalItoIntegral_const_mul_indist (γBench j) (hbρ j)
-  have hterm2 := multiWienerLocalItoIntegral_sum_indist Finset.univ
+    locallyBrownianIntegrable_portfolioDiffRate hW hcW mkt ((hρ j).isBoundedPortfolio ℱ)
+  have hterm1 := hW.multiLocalItoIntegral_const_mul_indist hcW (1 - γ) hbπ
+  have hterm2_j (j : Fin k) := hW.multiLocalItoIntegral_const_mul_indist hcW (γBench j) (hbρ j)
+  have hterm2 := multiLocalItoIntegral_sum_indist hW hcW Finset.univ
     (fun j m s ω ↦ γBench j * portfolioDiffRate mkt (fun t _ ↦ ρ j t) m s ω)
     fun j _ m ↦ (hbρ j m).const_mul (γBench j)
-  have hloc1 : ∀ m : Fin M, LocallyBrownianIntegrable (multiWienerFiltration (Fin M))
-      (multiWienerMeasure (Fin M)) (fun s ω ↦ (1 - γ) * portfolioDiffRate mkt π m s ω) :=
+  have hloc1 : ∀ m : Fin M, LocallyBrownianIntegrable ℱ P
+      (fun s ω ↦ (1 - γ) * portfolioDiffRate mkt π m s ω) :=
     fun m ↦ (hbπ m).const_mul (1 - γ)
-  have hloc2 : ∀ m : Fin M, LocallyBrownianIntegrable (multiWienerFiltration (Fin M))
-      (multiWienerMeasure (Fin M))
+  have hloc2 : ∀ m : Fin M, LocallyBrownianIntegrable ℱ P
       (fun s ω ↦ ∑ j : Fin k, γBench j * portfolioDiffRate mkt (fun t _ ↦ ρ j t) m s ω) :=
     fun m ↦ locallyBrownianIntegrable_finsetSum Finset.univ
       (fun j s ω ↦ γBench j * portfolioDiffRate mkt (fun t _ ↦ ρ j t) m s ω)
       fun j _ ↦ (hbρ j m).const_mul (γBench j)
-  have hsub := multiWienerLocalItoIntegral_sub_indist hloc1 hloc2
+  have hsub := hW.multiLocalItoIntegral_sub_indist hcW hloc1 hloc2
   filter_upwards [hsub, hterm1, hterm2, ae_all_iff.mpr hterm2_j] with ω hωsub hω1 hω2 hω2j t
   have h0 : girsanovWeight mkt γ γBench ρ π = fun m s ω ↦
       (1 - γ) * portfolioDiffRate mkt π m s ω -
-        ∑ j : Fin k, γBench j * portfolioDiffRate mkt (fun r _ ↦ ρ j r) m s ω := rfl
+        ∑ j : Fin k, γBench j * portfolioDiffRate mkt (fun r _ ↦ ρ j r) m s ω := by rfl
   rw [h0]
   have hs := hωsub t
-  simp only [Pi.sub_apply] at hs
   rw [hs, hω1 t, hω2 t]
   congr 1
   exact Finset.sum_congr rfl fun j _ ↦ hω2j j t
 
-/-- Equation `\label{eq:ito-log}`: for any bounded portfolio `π` and deterministic bounded
-benchmarks `ρ`, the weighted log-wealth process `weightedLogWealth mkt γ γBench ρ π` is a
-localized multi-Brownian Itô process starting at `0` with drift `terminalDriftTerm` and
-diffusion vector `girsanovWeight`. -/
-theorem isMultiLocalItoProcess_weightedLog {N M : ℕ} (mkt : ContinuousMarket N M) {k : ℕ}
-    (γ : ℝ) (γBench : Fin k → ℝ) {ρ : Fin k → ℝ≥0 → Fin N → ℝ}
-    (hρ : ∀ j : Fin k, IsDeterministicBoundedPortfolio N (ρ j))
-    {π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ} (hπ : IsBoundedPortfolio N π) :
-    IsMultiLocalItoProcess (weightedLogWealth mkt γ γBench ρ π) (fun _ ↦ 0)
+/-- Eq. (16): for any bounded portfolio `π` and deterministic bounded benchmarks `ρ`, the weighted
+log-wealth process `weightedLogWealth hW mkt γ γBench ρ π` is a filtered multi-Brownian Itô process
+starting at `0` with drift `terminalDriftTerm` and diffusion vector `girsanovWeight`. -/
+theorem isMultiLocalItoProcess_weightedLog {N M : ℕ}
+    {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω}
+    {W : Fin M → ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredIndepPreBrownian ℱ W P)
+    (hcW : ∀ m : Fin M, ∀ᵐ ω ∂P, Continuous (fun t ↦ W m t ω))
+    (mkt : ContinuousMarket N M) {k : ℕ} (γ : ℝ) (γBench : Fin k → ℝ)
+    {ρ : Fin k → ℝ≥0 → Fin N → ℝ} (hρ : ∀ j : Fin k, IsDeterministicBoundedPortfolio N (ρ j))
+    {π : ℝ≥0 → Ω → Fin N → ℝ} (hπ : IsBoundedPortfolio ℱ N π) :
+    IsFilteredMultiItoProcess ℱ W P (weightedLogWealth hW mkt γ γBench ρ π) (fun _ ↦ 0)
       (fun s ω ↦ terminalDriftTerm mkt γ γBench ρ s (π s ω))
       (girsanovWeight mkt γ γBench ρ π) := by
-  have hXπ := (isMultiLocalItoProcess_wealthLogProcess mkt hπ).smul (1 - γ)
+  have hXπ := (isMultiLocalItoProcess_wealthLogProcess hW hcW mkt hπ).smul (1 - γ)
   have hBench : ∀ m : ℕ, (hm : m ≤ k) →
-      IsMultiLocalItoProcess
+      IsFilteredMultiItoProcess ℱ W P
         (fun t ω ↦ ∑ j : Fin m,
           γBench ⟨j.1, lt_of_lt_of_le j.2 hm⟩ *
-            wealthLogProcess mkt (fun s _ ↦ ρ ⟨j.1, lt_of_lt_of_le j.2 hm⟩ s) t ω)
+            wealthLogProcess hW mkt (fun s _ ↦ ρ ⟨j.1, lt_of_lt_of_le j.2 hm⟩ s) t ω)
         (fun _ ↦ 0)
         (fun t ω ↦ ∑ j : Fin m,
           γBench ⟨j.1, lt_of_lt_of_le j.2 hm⟩ *
@@ -534,24 +550,24 @@ theorem isMultiLocalItoProcess_weightedLog {N M : ℕ} (mkt : ContinuousMarket N
     induction m with
     | zero =>
       intro _
-      convert IsMultiLocalItoProcess.const (κ := Fin M) (ξ := fun _ ↦ (0 : ℝ))
+      convert IsFilteredMultiItoProcess.const hW hcW (ξ := fun _ ↦ (0 : ℝ))
         stronglyMeasurable_const
       all_goals simp
     | succ m ih =>
       intro hm
       have hm' : m ≤ k := Nat.le_of_succ_le hm
-      have hterm := (isMultiLocalItoProcess_wealthLogProcess mkt
-        (hρ ⟨m, hm⟩).isBoundedPortfolio).smul (γBench ⟨m, hm⟩)
+      have hterm := (isMultiLocalItoProcess_wealthLogProcess hW hcW mkt
+        ((hρ ⟨m, hm⟩).isBoundedPortfolio ℱ)).smul (γBench ⟨m, hm⟩)
       have hadd := (ih hm').add hterm
       rwa [show (fun t ω ↦ ∑ j : Fin m, γBench ⟨j.1, lt_of_lt_of_le j.2 hm'⟩ *
-            wealthLogProcess mkt (fun s _ ↦ ρ ⟨j.1, lt_of_lt_of_le j.2 hm'⟩ s) t ω) +
+            wealthLogProcess hW mkt (fun s _ ↦ ρ ⟨j.1, lt_of_lt_of_le j.2 hm'⟩ s) t ω) +
           (fun t ω ↦ γBench ⟨m, hm⟩ *
-            wealthLogProcess mkt (fun s _ ↦ ρ ⟨m, hm⟩ s) t ω) =
+            wealthLogProcess hW mkt (fun s _ ↦ ρ ⟨m, hm⟩ s) t ω) =
           fun t ω ↦ ∑ j : Fin (m + 1), γBench ⟨j.1, lt_of_lt_of_le j.2 hm⟩ *
-            wealthLogProcess mkt (fun s _ ↦ ρ ⟨j.1, lt_of_lt_of_le j.2 hm⟩ s) t ω
+            wealthLogProcess hW mkt (fun s _ ↦ ρ ⟨j.1, lt_of_lt_of_le j.2 hm⟩ s) t ω
           by ext t ω; simp [Fin.sum_univ_castSucc, Fin.val_castSucc, Fin.val_last],
-        show (fun _ : MultiWienerSpace (Fin M) ↦ (0 : ℝ)) +
-          (fun _ : MultiWienerSpace (Fin M) ↦ γBench ⟨m, hm⟩ * 0) = fun _ ↦ 0
+        show (fun _ : Ω ↦ (0 : ℝ)) +
+          (fun _ : Ω ↦ γBench ⟨m, hm⟩ * 0) = fun _ ↦ 0
           by ext; simp,
         show (fun t ω ↦ ∑ j : Fin m, γBench ⟨j.1, lt_of_lt_of_le j.2 hm'⟩ *
             portfolioDriftRate mkt (fun s _ ↦ ρ ⟨j.1, lt_of_lt_of_le j.2 hm'⟩ s) t ω) +
@@ -568,13 +584,13 @@ theorem isMultiLocalItoProcess_weightedLog {N M : ℕ} (mkt : ContinuousMarket N
             portfolioDiffRate mkt (fun s _ ↦ ρ ⟨j.1, lt_of_lt_of_le j.2 hm⟩ s) l t ω
           by ext l t ω; simp [Fin.sum_univ_castSucc, Fin.val_castSucc, Fin.val_last]] at hadd
   have hSub := hXπ.sub (hBench k le_rfl)
-  rwa [show (fun t ω ↦ (1 - γ) * wealthLogProcess mkt π t ω) -
+  rwa [show (fun t ω ↦ (1 - γ) * wealthLogProcess hW mkt π t ω) -
       (fun t ω ↦ ∑ j : Fin k, γBench ⟨j.1, lt_of_lt_of_le j.2 le_rfl⟩ *
-        wealthLogProcess mkt (fun s _ ↦ ρ ⟨j.1, lt_of_lt_of_le j.2 le_rfl⟩ s) t ω) =
-      weightedLogWealth mkt γ γBench ρ π
+        wealthLogProcess hW mkt (fun s _ ↦ ρ ⟨j.1, lt_of_lt_of_le j.2 le_rfl⟩ s) t ω) =
+      weightedLogWealth hW mkt γ γBench ρ π
       by ext t ω; simp [weightedLogWealth_apply, wealthProcess_apply],
-    show (fun _ : MultiWienerSpace (Fin M) ↦ (1 - γ) * 0) -
-      (fun _ : MultiWienerSpace (Fin M) ↦ (0 : ℝ)) = fun _ ↦ 0
+    show (fun _ : Ω ↦ (1 - γ) * 0) -
+      (fun _ : Ω ↦ (0 : ℝ)) = fun _ ↦ 0
       by ext; simp,
     show (fun t ω ↦ (1 - γ) * portfolioDriftRate mkt π t ω) -
       (fun t ω ↦ ∑ j : Fin k, γBench ⟨j.1, lt_of_lt_of_le j.2 le_rfl⟩ *
@@ -592,49 +608,45 @@ theorem isMultiLocalItoProcess_weightedLog {N M : ℕ} (mkt : ContinuousMarket N
 /-- Almost-sure Radon–Nikodym factorization of `terminalUtility`:
 $\mathcal{U} = \exp\bigl(\int_0^T H(s, \pi(s))\,\mathrm{d}s\bigr)\,\mathcal{E}(\mathcal{M})_T$. -/
 theorem terminalUtility_eq_exp_integral_mul_stochasticExp {N M : ℕ}
+    {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω}
+    {W : Fin M → ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredIndepPreBrownian ℱ W P)
+    (hcW : ∀ m : Fin M, ∀ᵐ ω ∂P, Continuous (fun t ↦ W m t ω))
     (mkt : ContinuousMarket N M) {k : ℕ} (γ : ℝ) (γBench : Fin k → ℝ)
     {ρ : Fin k → ℝ≥0 → Fin N → ℝ} (hρ : ∀ j : Fin k, IsDeterministicBoundedPortfolio N (ρ j))
-    (T : ℝ≥0) {π : ℝ≥0 → MultiWienerSpace (Fin M) → Fin N → ℝ}
-    (hπ : IsBoundedPortfolio N π) :
-    ∀ᵐ ω ∂(multiWienerMeasure (Fin M)),
-      terminalUtility mkt γ γBench ρ T π ω =
+    (T : ℝ≥0) {π : ℝ≥0 → Ω → Fin N → ℝ} (hπ : IsBoundedPortfolio ℱ N π) :
+    ∀ᵐ ω ∂P,
+      terminalUtility hW mkt γ γBench ρ T π ω =
         Real.exp (∫ s in Set.Ioc 0 T, terminalHamiltonian mkt γ γBench ρ s (π s ω) ∂nnvolume) *
-          multiStochasticExp (girsanovWeight mkt γ γBench ρ π) T ω := by
+          indepStochasticExp hW (girsanovWeight mkt γ γBench ρ π) T ω := by
   let θ := girsanovWeight mkt γ γBench ρ π
-  have hθ_pred := isStronglyPredictable_girsanovWeight mkt γ γBench hρ hπ.isPortfolio
+  have hθ_pred := isStronglyPredictable_girsanovWeight ℱ mkt γ γBench hρ hπ.isPortfolio
   obtain ⟨Kθ, hKθ⟩ := exists_bound_girsanovWeight mkt γ γBench hρ hπ
-  have hIto := multiWienerLocalItoIntegral_girsanovWeight_indist mkt γ γBench hρ hπ
+  have hIto := multiLocalItoIntegral_girsanovWeight_indist hW hcW mkt γ γBench hρ hπ
   filter_upwards [hIto.ae_eq_eval T] with ω hω
   have hqv_int (m : Fin M) :
       IntegrableOn (fun s ↦ (θ m s ω) ^ 2) (Set.Ioc 0 T) nnvolume := by
     have hmeas : Measurable (fun s ↦ (θ m s ω) ^ 2) :=
-      ((((hθ_pred m).mono (multiWienerFiltration (Fin M)).predictable_le_prod).measurable).comp
+      ((((hθ_pred m).mono ℱ.predictable_le_prod).measurable).comp
         (measurable_id.prodMk measurable_const)).pow_const 2
     exact IntegrableOn.of_bound (by rw [nnvolume_Ioc]; exact ENNReal.coe_lt_top)
       hmeas.aestronglyMeasurable ((max 0 Kθ) ^ 2) (.of_forall fun s ↦ by
         rw [Real.norm_eq_abs, abs_pow]
         exact pow_le_pow_left₀ (abs_nonneg _) ((hKθ m s ω).trans (le_max_right 0 Kθ)) 2)
   have hstoch_exp :
-      multiStochasticExp θ T ω =
-        Real.exp (multiWienerLocalItoIntegral θ T ω -
+      indepStochasticExp hW θ T ω =
+        Real.exp (multiLocalItoIntegral hW θ T ω -
           (1 / 2 : ℝ) * ∫ s in Set.Ioc 0 T,
             terminalDiffTerm mkt γ γBench ρ s (π s ω) ∂nnvolume) := by
-    rw [multiStochasticExp_apply]
-    have hcoord (m : Fin M) :
-        (isFilteredPreBrownianReal_multiWienerCoord m).stochasticExp (θ m) T ω =
-          Real.exp ((isFilteredPreBrownianReal_multiWienerCoord m).localItoIntegral (θ m) T ω -
-            (1 / 2 : ℝ) * itoQuadVar (θ m) T ω) :=
-      (isFilteredPreBrownianReal_multiWienerCoord m).stochasticExp_apply (θ m) T ω
-    simp_rw [hcoord, ← Real.exp_sum, Finset.sum_sub_distrib, ← Finset.mul_sum,
-      ← multiWienerLocalItoIntegral_apply]
-    congr 2
+    rw [indepStochasticExp_eq_exp_multiLocalItoIntegral]
+    congr 3
+    rw [multiItoQuadVar_apply]
     have hqv_eq : (∑ m : Fin M, itoQuadVar (θ m) T ω) =
         ∑ m : Fin M, ∫ s in Set.Ioc 0 T, (θ m s ω) ^ 2 ∂nnvolume := by
       simp_rw [itoQuadVar_apply]
     rw [hqv_eq, ← integral_finsetSum Finset.univ fun m _ ↦ hqv_int m]
-    congr 2
-    ext s
-    exact sum_sq_girsanovWeight_eq mkt γ γBench ρ π s ω
+    exact setIntegral_congr_fun measurableSet_Ioc fun s _ ↦
+      sum_sq_girsanovWeight_eq mkt γ γBench ρ π s ω
   obtain ⟨CA, hCA⟩ := mkt.bounded_cov
   obtain ⟨Cg, hCg⟩ := mkt.bounded_drift
   obtain ⟨Cr, hCr⟩ := mkt.bounded_rate
@@ -655,15 +667,15 @@ theorem terminalUtility_eq_exp_integral_mul_stochasticExp {N M : ℕ}
       ((hCr s).trans (le_max_right 0 Cr)) (hq_bdd s)
   obtain ⟨Cπ, hCπ⟩ := hπ.exists_bound
   have hint_π := hint_q
-    (fun i ↦ (((hπ.isPortfolio i).mono
-      (multiWienerFiltration (Fin M)).predictable_le_prod).measurable).comp
-      (measurable_id.prodMk measurable_const))
+    (fun i ↦
+      ((((isPortfolio_iff ℱ N π).mp hπ.isPortfolio i).mono ℱ.predictable_le_prod).measurable).comp
+        (measurable_id.prodMk measurable_const))
     (le_max_left 0 Cπ) (fun s i ↦ (hCπ s ω i).trans (le_max_right 0 Cπ))
   have hint_ρ (j : Fin k) : IntegrableOn (fun s ↦ ρ j s ⬝ᵥ mkt.drift s +
       (1 - ∑ i : Fin N, ρ j s i) * mkt.rate s -
       (1 / 2 : ℝ) * (ρ j s ⬝ᵥ (mkt.cov s).mulVec (ρ j s))) (Set.Ioc 0 T) nnvolume := by
-    obtain ⟨Cj, hCj⟩ := (hρ j).2
-    exact hint_q (hρ j).1 (le_max_left 0 Cj) fun s i ↦ (hCj s i).trans (le_max_right 0 Cj)
+    obtain ⟨hρ_meas, Cj, hCj⟩ := (isDeterministicBoundedPortfolio_iff _ _).mp (hρ j)
+    exact hint_q hρ_meas (le_max_left 0 Cj) fun s i ↦ (hCj s i).trans (le_max_right 0 Cj)
   have hint_F : IntegrableOn (fun s ↦ terminalDriftTerm mkt γ γBench ρ s (π s ω))
       (Set.Ioc 0 T) nnvolume := by
     simp only [terminalDriftTerm_apply, quadDriftSlice_def]
@@ -694,15 +706,16 @@ theorem terminalUtility_eq_exp_integral_mul_stochasticExp {N M : ℕ}
             (∫ s in Set.Ioc 0 T, terminalDiffTerm mkt γ γBench ρ s (π s ω) ∂nnvolume) := by
     have hadd := integral_add hint_F (hint_G.const_mul (1 / 2 : ℝ))
     rw [integral_const_mul] at hadd
-    exact hadd
+    simpa only [terminalHamiltonian_apply, quadHamiltonianSlice_def, terminalDriftTerm_apply,
+      terminalDiffTerm_apply] using hadd
   have hsum_split :
       (∑ j : Fin k, γBench j *
         (∫ s in Set.Ioc 0 T, portfolioDriftRate mkt (fun t _ ↦ ρ j t) s ω ∂nnvolume +
-          multiWienerLocalItoIntegral (portfolioDiffRate mkt (fun t _ ↦ ρ j t)) T ω)) =
+          multiLocalItoIntegral hW (portfolioDiffRate mkt (fun t _ ↦ ρ j t)) T ω)) =
       (∑ j : Fin k, γBench j *
         ∫ s in Set.Ioc 0 T, portfolioDriftRate mkt (fun t _ ↦ ρ j t) s ω ∂nnvolume) +
       (∑ j : Fin k, γBench j *
-        multiWienerLocalItoIntegral (portfolioDiffRate mkt (fun t _ ↦ ρ j t)) T ω) := by
+        multiLocalItoIntegral hW (portfolioDiffRate mkt (fun t _ ↦ ρ j t)) T ω) := by
     simp_rw [mul_add, Finset.sum_add_distrib]
   rw [terminalUtility_eq_exp, hstoch_exp, ← Real.exp_add]
   congr 1

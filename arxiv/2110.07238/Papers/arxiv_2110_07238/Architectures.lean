@@ -29,7 +29,7 @@ import TauCeti.Analysis.Matrix.L2OpNorm
 
 This module formalizes the discrete-time RNN architectures, step transition maps, regularity
 properties, and Jacobian formulas from Sections 3.1 and Appendix A.1 of Mikhaeil, Monfared, and
-Durstewitz (`arXiv:2110.07238v1`):
+Durstewitz (`arXiv:2110.07238v3`):
 
 - Non-autonomous to autonomous state-space lifting (`liftNonAut`), converting
   $x_{t+1} = F(x_t, t)$ on $\mathbb{R}^n$ into $z_{t+1} = G(z_t)$ on $\mathbb{R}^n \times
@@ -78,7 +78,7 @@ Durstewitz (`arXiv:2110.07238v1`):
 ## Formalization notes
 
 See `Papers/arxiv_2110_07238/README.md`, `ErrataCycleHyperplane.lean`, `ErrataCycleAndChaos.lean`,
-and `ErrataUnitaryAndTruncation.lean` for statement discrepancies in `arXiv:2110.07238v1`.
+and `ErrataUnitaryAndTruncation.lean` for statement discrepancies in `arXiv:2110.07238v3`.
 -/
 
 public section

@@ -1,8 +1,10 @@
 # Formalization of `arXiv:2106.07585v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a Lean 4 formalization of Jasmina Djordjevic, Sanja Konjik, Darko Mitrović, and Andrej Novak, *Global Controllability for Quasilinear Non-negative Definite System of ODEs and SDEs* (`arXiv:2106.07585v1`).
 
-All definitions, sound structural theorems, standing-hypothesis non-vacuity witnesses, and formal counterexamples are proved without `sorry` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in `namespace Papers.arxiv_2106_07585`. Four compiled results in the source preprint—Proposition 2.3, Theorem 3.1, Theorem 4.1, and Theorem 4.2—do not hold as stated under their standing hypotheses and are formally refuted rather than proved; see `## Refuted Key Results` and `## Formalization Notes`.
+All definitions, sound structural theorems, standing-hypothesis non-vacuity witnesses, and formal counterexamples are proved without `sorry` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in `namespace Papers.arxiv_2106_07585`. Four compiled results in the source preprint—Proposition 2.3, Theorem 3.1, Theorem 4.1, and Theorem 4.2—do not hold as stated under their standing hypotheses and are formally refuted rather than proved; see `## Formalization Notes`.
 
 ## Formalization Notes
 
@@ -31,6 +33,8 @@ All compiled items below refer to `JOTA-Rev-Arxiv.tex` (`arXiv:2106.07585v1`). E
 - **Uniqueness discrepancy**: Both theorems assert uniqueness of $y$ and $(u, Z)$. For $A = 0, B = 1$ at $y^0 = 0, y^T = 0$, `Papers.arxiv_2106_07585.thm_T_control_S_uniqueness_refuted` and `Papers.arxiv_2106_07585.thm_main_S_uniqueness_refuted` exhibit distinct state-control pairs; furthermore, `Papers.arxiv_2106_07585.exists_uncontrolled_nonzero_stoch_solution` shows that even with the control fixed at $u = 0$, $(y, Z) = (W, 1)$ solves the problem alongside $(0, 0)$ with $E[\|y(1)\|^2] = 1 \neq 0$, because any martingale term has zero expectation.
 - **Standing-hypothesis non-vacuity and sound Section 4 results**: Joint satisfiability on the complete null-augmented Wiener space is proved in `Papers.arxiv_2106_07585.thm_stochastic_nonvacuity`, alongside the sound $y^0 = 0$ superposition lemma `Papers.arxiv_2106_07585.linearStochSde_reduce_zero_init` and the expectation integrating-factor identities (`stochSde_coord_integral_expectation_eq`, `expectation_exp_ode_identity`, `stochSde_expectation_ode_identity`).
 
+Downstream results not formalized: none (no subsequent compiled theorem, proposition, lemma, or corollary in `JOTA-Rev-Arxiv.tex` relies positively on Proposition 2.3, Theorem 3.1, Theorem 4.1, or Theorem 4.2; Section 5 presents numerical population-dynamics simulations and an unproved outlook remark, Remark 5.1).
+
 ## Source & Attribution
 
 - **Title**: *Global Controllability for Quasilinear Non-negative Definite System of ODEs and SDEs*
@@ -40,15 +44,6 @@ All compiled items below refer to `JOTA-Rev-Arxiv.tex` (`arXiv:2106.07585v1`). E
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-- **Proposition 2.3** (`JOTA-Rev-Arxiv.tex:315-327`, `arXiv:2106.07585v1`): refuted by `Papers.arxiv_2106_07585.prop_p1_1_refuted` (with non-vacuity witness `Papers.arxiv_2106_07585.prop_p1_1_nonvacuity`). The valid perturbed-Gramian equivalence and the nonvanishing-curve repair are proved in `Papers.arxiv_2106_07585.kalmanRank_iff_perturbedPorousGramian_posDef` and `Papers.arxiv_2106_07585.porousGramian_posDef_of_kalmanRank_of_nonvanishing`. See `## Formalization Notes`.
-- **Theorem 3.1** (`JOTA-Rev-Arxiv.tex:469-472`, `arXiv:2106.07585v1`): refuted in uniqueness by `Papers.arxiv_2106_07585.thm_main_T_uniqueness_refuted`, in existence under original/literal `(iii)'` by `Papers.arxiv_2106_07585.thm_main_T_existence_refuted`, and in existence under sign-corrected `(iii)'` by `Papers.arxiv_2106_07585.thm_main_T_correctedGramian_existence_refuted` (with joint non-vacuity witness `Papers.arxiv_2106_07585.thm_main_T_nonvacuity`). See `## Formalization Notes`.
-- **Theorem 4.1** (`JOTA-Rev-Arxiv.tex:623-628`, `arXiv:2106.07585v1`): refuted in existence by `Papers.arxiv_2106_07585.thm_T_control_S_existence_refuted` and in uniqueness by `Papers.arxiv_2106_07585.thm_T_control_S_uniqueness_refuted` (plus `Papers.arxiv_2106_07585.exists_uncontrolled_nonzero_stoch_solution`; non-vacuity in `Papers.arxiv_2106_07585.thm_stochastic_nonvacuity`). See `## Formalization Notes`.
-- **Theorem 4.2** (`JOTA-Rev-Arxiv.tex:703-706`, `arXiv:2106.07585v1`): refuted in existence by `Papers.arxiv_2106_07585.thm_main_S_existence_refuted` and in uniqueness by `Papers.arxiv_2106_07585.thm_main_S_uniqueness_refuted` (plus `Papers.arxiv_2106_07585.exists_uncontrolled_nonzero_stoch_solution`; non-vacuity in `Papers.arxiv_2106_07585.thm_stochastic_nonvacuity`). See `## Formalization Notes`.
-
-Downstream results not formalized (depend on refuted Proposition 2.3, Theorem 3.1, Theorem 4.1, and Theorem 4.2): none (no subsequent compiled theorem, proposition, lemma, or corollary in `JOTA-Rev-Arxiv.tex` relies positively on these claims; Section 5 presents numerical population-dynamics simulations and an unproved outlook remark, Remark 5.1).
 
 ## Module Map
 

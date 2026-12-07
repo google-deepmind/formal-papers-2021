@@ -19,7 +19,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 # Complete, Arbitrary, and Constant-Weight Runtime Bounds for the Auction Algorithm
 
 Formalizes the neighbor-comparison trace cost and the deterministic and randomized runtime bounds
-of Khosla and Anand (`arXiv:2101.07155v1`, Section 1.1 `Theorem 1` and Section 2.3.1 `Remark`),
+of Khosla and Anand (`arXiv:2101.07155v1`, Section 1.2 `Theorem 1` and Section 2.3.1 `Remark`),
 together with a counterexample showing necessity of the `+ ε` additive term on constant-weight
 instances and a weighted complete bipartite non-vacuity witness.
 
@@ -636,7 +636,7 @@ private lemma chooseBest_eq_of_lt_others {U V : Type*} (G : SimpleGraph (U ⊕ V
   by_contra hne
   linarith [hlt _ (chooseBest_mem G w label u hN) hne, chooseBest_le G w label u hN hv₀]
 
-/-- **Omitted `+ ε` counterexample (`approach.tex`, Section 1.1 `Theorem 1` and Eq. `p. 6`)**:
+/-- **Omitted `+ ε` counterexample (`approach.tex`, Section 1.2 `Theorem 1` and Eq. `p. 6`)**:
 On `K_{2, 2}` (`Fin 2 ⊕ Fin 2`) with constant weight `w ≡ 0` and `ε = 1`, `wMax - wMin = 0` so
 any bound omitting `+ ε` evaluates to `0`, whereas for both `B = paperThreshold G w 1` and
 `B = 2`, the Auction algorithm performs `2` moves and `4` neighbor comparisons. -/

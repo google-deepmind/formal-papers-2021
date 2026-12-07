@@ -1,19 +1,21 @@
-# A Constructive Proof of the Bollobás–Varopoulos Theorem (`arXiv:2110.11336v1`)
+# A Constructive Proof of the Bollobás–Varopoulos Theorem (`arXiv:2110.11336v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Dylanger S. Pittman, *"A constructive proof of the Bollobás-Varopoulos
-theorem"* (`arXiv:2110.11336v1`, 2021-10-19).
+theorem"* (`arXiv:2110.11336v2`, 2021-10-19).
 
 ## Formalization Notes
 
 All numbered theorem and corollary statements in Dylanger S. Pittman, *"A constructive proof of the
-Bollobás-Varopoulos theorem"* (`arXiv:2110.11336v1`, `Boll-Vara.tex` — Theorem 1.1 and
+Bollobás-Varopoulos theorem"* (`arXiv:2110.11336v2`, `Boll-Vara.tex` — Theorem 1.1 and
 Corollaries 2.1–2.5) hold as stated and are proved in Lean without adding extra hypotheses beyond
 measurable-set membership for sets evaluated under $\nu$.
 
 Two intermediate steps inside Section 3's proof of Theorem 1.1 (`Boll-Vara.tex`, lines 184–281)
 require adjustment during formalization:
 
-### 1. Venn-diagram minterm formula (`Boll-Vara.tex`, lines 186–196, `arXiv:2110.11336v1`)
+### 1. Venn-diagram minterm formula (`Boll-Vara.tex`, lines 186–196, `arXiv:2110.11336v2`)
 
 - **Compiled source passage**: For a nonempty subset $Q \subseteq [n]$, line 186 defines
   $$S_Q = \left(\bigcap_{i \in Q} A_i\right) \setminus \left(\bigcap_{i \notin Q} A_i\right),$$
@@ -37,7 +39,7 @@ require adjustment during formalization:
   for which pairwise disjointness (`disjoint_vennAtom`) and the exact union decompositions
   (`eq_biUnion_vennAtom`, `biUnion_eq_biUnion_vennAtom`, `iUnion_eq_biUnion_vennAtom`) hold.
 
-### 2. Passage from dyadic $\xi$-approximations to the limit (`Boll-Vara.tex`, lines 258–263, `arXiv:2110.11336v1`)
+### 2. Passage from dyadic $\xi$-approximations to the limit (`Boll-Vara.tex`, lines 258–263, `arXiv:2110.11336v2`)
 
 - **Compiled source passage**: Setting $\xi_i = \xi / 2^i$ for $i \in \mathbb{N} \cup \{0\}$,
   lines 258–263 observe that the numerical demands $\xi_i d_{k, \xi_i}$ are monotonically
@@ -75,7 +77,7 @@ require adjustment during formalization:
 - **Title**: *A constructive proof of the Bollobás-Varopoulos theorem*
 - **Author(s)**: Dylanger S. Pittman
 - **Copyright**: Copyright © 2021 Dylanger S. Pittman (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.11336 (`arXiv:2110.11336v1`, submitted 2021-10-19); arXiv math.FA (2021)
+- **Source**: https://arxiv.org/abs/2110.11336 (`arXiv:2110.11336v2`, submitted 2021-10-19); arXiv math.FA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -101,7 +103,7 @@ localization to measurable subsets $S_i \subseteq A$ of a finite-measure measura
 an arbitrary (possibly infinite) atomless measure $\nu$
 (`Papers.arxiv_2110_11336.bollobas_varopoulos_of_subset_lt_top`).
 
-All theorem and corollary statements hold as stated in `arXiv:2110.11336v1`. Two intermediate
+All theorem and corollary statements hold as stated in `arXiv:2110.11336v2`. Two intermediate
 steps in Section 3's proof (the subtracted term in the Venn-diagram minterm formula and the passage
 from dyadic $\xi$-approximations to the limit) are adjusted as documented in `## Formalization Notes`.
 

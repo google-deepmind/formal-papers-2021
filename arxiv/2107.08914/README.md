@@ -1,5 +1,7 @@
 # Semigroup Property of Fractional Differential Operators and Its Applications (`arXiv:2107.08914`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization of N. D. Cong, *"Semigroup property of fractional differential operators and its applications"* (`arXiv:2107.08914v1`, 2021-07-19) in Lean 4, strictly inside `namespace Papers.arxiv_2107_08914` and proved completely under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero custom axioms.
 
 All compiled definitions, theorems, propositions, corollaries, mathematical remarks, and Section 5 illustrative examples in `main.tex` are formalized on canonical `Mathlib` and `PaperLib` fractional-calculus, Mittag-Leffler, and Matignon-stability carriers. Several compiled source statements contain repairable typos or missing domain hypotheses (in Definition 2, Proposition 11(iii), Theorem 13 / Eq. (11), Theorem 15 / Eq. (14), Theorem 17 / Eqs. (16)–(17), Example 18 / Eqs. (18)–(20), and Example 19 / Eqs. (21)–(22)); every such discrepancy is proved false by an explicit counterexample and proved in repaired form as documented in [Formalization Notes](#formalization-notes).

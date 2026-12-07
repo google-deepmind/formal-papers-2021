@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Adrián Esteban-Pérez and Juan M. Morales, "Distributionally Robust Optimal Power Flow with
-Contextual Information", arXiv:2109.07896v2 (2021), https://arxiv.org/abs/2109.07896.
+Contextual Information", arXiv:2109.07896v3 (2021), https://arxiv.org/abs/2109.07896.
 Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2109_07896.ObjectiveReformulation
 # CVaR Approximation and Exact LP Reformulation of Distributionally Robust OPF Chance Constraints
 
 Formalization of Section 3 of Adrián Esteban-Pérez and Juan M. Morales,
-*Distributionally Robust Optimal Power Flow with Contextual Information* (`arXiv:2109.07896v2`),
+*Distributionally Robust Optimal Power Flow with Contextual Information* (`arXiv:2109.07896v3`),
 together with its integration with the Section 2 DRCC-OPF model, the Section 4 objective LP
 reformulation, and the Appendix B real-time re-dispatch model (all inside
 `namespace Papers.arxiv_2109_07896.DCOPF`):

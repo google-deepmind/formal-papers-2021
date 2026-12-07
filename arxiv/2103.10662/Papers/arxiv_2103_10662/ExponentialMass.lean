@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bijan Bagchi, Achal Vinod, "Ermakov-Pinney
-   equation for time-varying mass systems", arXiv:2103.10662 (v1),
+   equation for time-varying mass systems", arXiv:2103.10662 (v3),
    https://arxiv.org/abs/2103.10662. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -30,7 +30,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 Formalization of Sections 4–5 and Figure 1 (Eqs. `(4.1)`–`(4.7)`, Errata 2 and 3, full joint
 non-vacuity across Sections 2–4, and the Figure 1 exponential-mass parameter family) of
 Bijan Bagchi and Achal Vinod, *Ermakov-Pinney equation for time-varying mass systems*,
-`arXiv:2103.10662v1`, proved under standard Lean axioms.
+`arXiv:2103.10662v3`, proved under standard Lean axioms.
 
 ## Main declarations
 

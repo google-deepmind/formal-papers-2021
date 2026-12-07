@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Fabio Camilli, Adriano Festa, "A system of
    of Hamilton-Jacobi equations characterizing geodesic centroidal tessellations",
-   arXiv:2106.10663 (v1), https://arxiv.org/abs/2106.10663. Original paper copyright (c) 2021
+   arXiv:2106.10663 (v3), https://arxiv.org/abs/2106.10663. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -20,7 +20,7 @@ import Mathlib.Analysis.MeanInequalities
 # Concrete Geodesic Metric Families and Minkowski Support-Function Repair
 
 Concrete control-set fields and support Hamiltonians from Remark 2.2 and Remark 2.4 of
-Camilli–Festa (`arXiv:2106.10663v1`): conformal isotropic control sets $C(x) = a(x) B(0, 1)$,
+Camilli–Festa (`arXiv:2106.10663v3`): conformal isotropic control sets $C(x) = a(x) B(0, 1)$,
 Euclidean distance ($a \equiv 1$), Riemannian control sets $C(x) = A(x) B(0, 1)$ and positive
 definite matrix square roots $C(x) = A(x)^{1/2} B(0, 1)$ (including the anisotropic metric
 `anidistMetricMatrix` of Figure `anidist.png`), Minkowski $L^s$ unit balls ($1 \le s$, $s = 1$,
@@ -60,7 +60,7 @@ $H(x, p) = \max_n H_n(x, p)$ with their convex-hull union control fields.
 
 ## Source correspondence
 
-Read against `Camilli_Festa_17_5_22.tex` (`arXiv:2106.10663v1`):
+Read against `Camilli_Festa_17_5_22.tex` (`arXiv:2106.10663v3`):
 
 * Remark 2.2: `euclideanControlField`, `isAdmissible_euclideanControlField`,
   `geodesicDist_euclidean`.

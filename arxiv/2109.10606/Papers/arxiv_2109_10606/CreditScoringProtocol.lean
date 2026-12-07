@@ -31,7 +31,7 @@ This module formalizes the complete privacy-preserving credit scoring protocol o
 Andolfo et al., *Privacy-preserving Credit Scoring via Functional Encryption* (`arXiv:2109.10606`,
 Section 4, Steps 1(f) and 2–8, Equations (2)–(7), `main.tex:139-228`), connecting the neural
 network algebra (`NeuralNetwork.lean`) and bilinear-pairing SGP scheme (`SGPScheme.lean`) to
-`Cslib.Crypto.FE` and `Cslib.Crypto.PairingGroupFamily`.
+`SymmetricFE`, `Cslib.Crypto.FE.Functionality`, and `Cslib.Crypto.PairingGroupFamily`.
 
 ## Main definitions
 
@@ -39,7 +39,7 @@ network algebra (`NeuralNetwork.lean`) and bilinear-pairing SGP scheme (`SGPSche
   functionality `w, x ↦ squareElemWise (X * Pr) * w` as a `Cslib.Crypto.FE.Functionality`.
 * `Papers.arxiv_2109_10606.creditScoringFE`,
   `Papers.arxiv_2109_10606.creditScoringFEOfPairingFamily`: full Steps 3–8 protocol instantiated
-  as a `Cslib.Crypto.FE` scheme (`GenerateMasterKey`, `Encrypt(X, X, msk)` + `projectEncryption`,
+  as a `SymmetricFE` scheme (`GenerateMasterKey`, `Encrypt(X, X, msk)` + `projectEncryption`,
   `projectSecKey` + `DeriveKey(_, Diag_i)`, and `Decrypt(ProjC, feKey_i, Diag_i)`).
 * `Papers.arxiv_2109_10606.protocolEvalGroup`, `Papers.arxiv_2109_10606.protocolEvalScalar`:
   deterministic Steps 4–8 evaluation helpers in `GT` and `ZMod q`.
@@ -47,8 +47,8 @@ network algebra (`NeuralNetwork.lean`) and bilinear-pairing SGP scheme (`SGPSche
 ## Main results
 
 * `Papers.arxiv_2109_10606.creditScoringFE_correct`,
-  `Papers.arxiv_2109_10606.creditScoringFEOfPairingFamily_correct`: `Cslib.Crypto.FE.Correct`
-  for the projected credit-scoring FE scheme.
+  `Papers.arxiv_2109_10606.creditScoringFEOfPairingFamily_correct`: `SymmetricFE.Correct`
+  for the projected credit-scoring symmetric FE scheme.
 * `Papers.arxiv_2109_10606.protocol_group_decrypt_eq_nnPrediction`,
   `Papers.arxiv_2109_10606.protocol_scalar_decrypt_eq_nnPrediction`: Steps 4–8 decryption
   recovers the exact neural network score of Equation (2) for every label `i`.
@@ -60,10 +60,11 @@ network algebra (`NeuralNetwork.lean`) and bilinear-pairing SGP scheme (`SGPSche
 * `Papers.arxiv_2109_10606.exists_distinct_borrower_same_projection`: whenever `d < n` (such as
   `d = 20 < 130 = n` in X-Margin, `main.tex:153`), every borrower vector collides with a distinct
   borrower under `Prᵀ *ᵥ ·` and hence under `projectEncryption`.
-* `Papers.arxiv_2109_10606.creditScoringFE_advantage_ssExperiment_eq_zero_of_proj_eq`:
-  unconditional zero semantic-security advantage in `Cslib.Crypto.FE.ssExperiment` against any
-  adversary whose challenge pairs share the same projected hidden vector
-  `Prᵀ *ᵥ msg₀ = Prᵀ *ᵥ msg₁`.
+* `Papers.arxiv_2109_10606.creditScoringFE_advantage_ssExperiment_eq_zero_of_proj_eq`,
+  `Papers.arxiv_2109_10606.creditScoringFE_advantage_indCpaExperiment_eq_zero_of_proj_eq`:
+  unconditional zero advantage in both single-challenge `SymmetricFE.ssExperiment` and adaptive
+  multi-challenge `SymmetricFE.indCpaExperiment` against any adversary whose challenge pairs share
+  the same projected hidden vector `Prᵀ *ᵥ msg₀ = Prᵀ *ᵥ msg₁`.
 -/
 
 public section
@@ -73,7 +74,7 @@ namespace Papers.arxiv_2109_10606
 open scoped Matrix BigOperators
 open Cslib Cslib.Crypto
 
-/-! ### Credit-Scoring `Cslib.Crypto.FE` Instantiation (Steps 3–8, `main.tex:163-196`) -/
+/-! ### Credit-Scoring `SymmetricFE` Instantiation (Steps 3–8, `main.tex:163-196`) -/
 
 section CreditScoringFE
 
@@ -97,8 +98,8 @@ theorem creditScoringFunctionality_eval_eq_nnPrediction {q n d l : ℕ}
   exact congrArg some (nnPrediction_eq_bilinearPoly_projected X Pr D i).symm
 
 /-- End-to-end credit-scoring protocol (Steps 3–8, `main.tex:163-196`) packaged as a
-`Cslib.Crypto.FE` scheme:
-* `setup` runs `GenerateMasterKey` (Step 3).
+`SymmetricFE` scheme:
+* `setup` runs `GenerateMasterKey` (Step 3), keeping `msk` secret from adversaries.
 * `encrypt` runs `Encrypt(X, X, msk)` (Step 4) followed by `projectEncryption(c, Pr)` (Step 5).
 * `keyGen` runs `projectSecKey(msk, Pr)` (Step 6) followed by `DeriveKey(ProjSecKey, Diag_i)`
   (Step 7).
@@ -109,12 +110,10 @@ noncomputable def creditScoringFE {q n d : ℕ} [NeZero q] {G₀ G₁ GT : Type}
     (e : G₀ →ₗ[ZMod q] G₁ →ₗ[ZMod q] GT) (g₀ : G₀) (g₁ : G₁) (gT : GT)
     (hbij : Function.Bijective fun α : ZMod q => α • gT)
     (Pr : Matrix (Fin n) (Fin d) (ZMod q)) :
-    FE (SGPMasterKey q n n) (SGPMasterKey q n n)
+    SymmetricFE (SGPMasterKey q n n)
       (Fin d → ZMod q) (SGPFunctionalKey G₁ q d d)
       (Fin n → ZMod q) (SGPCiphertext G₀ G₁ d d) (ZMod q) where
-  setup := do
-    let msk ← sgpGenerateMasterKey q n n
-    return (msk, msk)
+  setup := sgpGenerateMasterKey q n n
   keyGen msk w :=
     let projMsk := projectSecKey msk Pr
     let diagW := Matrix.diagonal w
@@ -123,7 +122,8 @@ noncomputable def creditScoringFE {q n d : ℕ} [NeZero q] {G₀ G₁ GT : Type}
   decrypt sk projC :=
     some (sgpDecryptScalar e gT hbij projC sk.keyElem sk.funcMatrix)
 
-/-- `Cslib.Crypto.FE.Correct` for the projected credit-scoring FE scheme (`main.tex:163-196`). -/
+/-- `SymmetricFE.Correct` for the projected credit-scoring symmetric FE scheme
+(`main.tex:163-196`). -/
 theorem creditScoringFE_correct {q n d : ℕ} [NeZero q] {G₀ G₁ GT : Type}
     [AddCommGroup G₀] [AddCommGroup G₁] [AddCommGroup GT]
     [Module (ZMod q) G₀] [Module (ZMod q) G₁] [Module (ZMod q) GT]
@@ -132,16 +132,14 @@ theorem creditScoringFE_correct {q n d : ℕ} [NeZero q] {G₀ G₁ GT : Type}
     (hbij : Function.Bijective fun α : ZMod q => α • gT)
     (Pr : Matrix (Fin n) (Fin d) (ZMod q)) :
     (creditScoringFE e g₀ g₁ gT hbij Pr).Correct (creditScoringFunctionality Pr) := by
-  intro keys hkeys w x y hy sk hsk projC hprojC
+  intro msk _hmsk w x y hy sk hsk projC hprojC
   simp only [creditScoringFunctionality, Option.some.injEq] at hy
   subst hy
-  simp only [creditScoringFE, ProbComp.eval_bind, ProbComp.eval_pure, ProbComp.eval_map,
-    PMF.mem_support_bind_iff, PMF.support_pure, Set.mem_singleton_iff] at hkeys hsk hprojC
-  rcases hkeys with ⟨msk, _, hkeys_eq⟩
+  simp only [creditScoringFE, ProbComp.eval_pure, ProbComp.eval_map,
+    PMF.support_pure, Set.mem_singleton_iff] at hsk hprojC
   rw [PMF.mem_support_map_iff] at hprojC
   rcases hprojC with ⟨c, hc, hprojC_eq⟩
   rcases mem_support_sgpEncrypt hc with ⟨γ, W, hc_eq⟩
-  subst hkeys_eq
   subst hsk
   subst hc_eq
   subst hprojC_eq
@@ -153,7 +151,7 @@ theorem creditScoringFE_correct {q n d : ℕ} [NeZero q] {G₀ G₁ GT : Type}
 /-- Direct instantiation of `creditScoringFE` over an upstream `Cslib.Crypto.PairingGroupFamily`. -/
 noncomputable def creditScoringFEOfPairingFamily (P : PairingGroupFamily) (dP : P.G₀.Desc)
     {n d : ℕ} (Pr : Matrix (Fin n) (Fin d) (ZMod (P.G₀.order dP))) :
-    FE (SGPMasterKey (P.G₀.order dP) n n) (SGPMasterKey (P.G₀.order dP) n n)
+    SymmetricFE (SGPMasterKey (P.G₀.order dP) n n)
       (Fin d → ZMod (P.G₀.order dP))
       (SGPFunctionalKey (P.G₁.Carrier dP) (P.G₀.order dP) d d)
       (Fin n → ZMod (P.G₀.order dP))
@@ -161,7 +159,7 @@ noncomputable def creditScoringFEOfPairingFamily (P : PairingGroupFamily) (dP : 
   creditScoringFE (P.pair dP) (P.G₀.generator dP) (P.G₁.generator dP) (P.GT.generator dP)
     (P.GT.toFamily.smul_generator_bijective dP) Pr
 
-/-- `Cslib.Crypto.FE.Correct` for `creditScoringFEOfPairingFamily` on any
+/-- `SymmetricFE.Correct` for `creditScoringFEOfPairingFamily` on any
 `Cslib.Crypto.PairingGroupFamily`. -/
 theorem creditScoringFEOfPairingFamily_correct (P : PairingGroupFamily) (dP : P.G₀.Desc)
     {n d : ℕ} (Pr : Matrix (Fin n) (Fin d) (ZMod (P.G₀.order dP))) :
@@ -204,8 +202,7 @@ theorem protocolEvalGroup_eq
         (projectEncryption
           (sgpEncryptDet g₀ g₁ msk (fun r => X 0 r) (fun r => X 0 r) γ W) Pr)
         (sgpDeriveKey g₁ (projectSecKey msk Pr) (labelDiag D i))
-        (labelDiag D i) := by
-  rfl
+        (labelDiag D i) := by rfl
 
 /-- Execute Steps 4–8 of the credit-scoring protocol (`main.tex:168-196`) recovering the scalar
 score in `ZMod q` for label `i`. -/
@@ -319,18 +316,9 @@ theorem protocol_int_softMax_eq_defaultProbabilities [NeZero q]
 
 end EndToEnd
 
-/-! ### Projection-Kernel Privacy and `Cslib.Crypto.FE.ssExperiment` -/
+/-! ### Projection-Kernel Privacy, `SymmetricFE.ssExperiment`, and `SymmetricFE.indCpaExperiment` -/
 
 section Privacy
-
-private theorem pmf_bind_congr {α β : Type*} (p : PMF α) {f g : α → PMF β}
-    (h : ∀ a ∈ p.support, f a = g a) : p.bind f = p.bind g := by
-  ext b
-  simp only [PMF.bind_apply]
-  refine tsum_congr fun a => ?_
-  by_cases ha : p a = 0
-  · simp [ha]
-  · rw [h a (Function.mem_support.mpr ha)]
 
 /-- Two borrower records with the same hidden-layer projection `Prᵀ *ᵥ x₀ = Prᵀ *ᵥ x₁` induce
 identically distributed projected ciphertexts in `creditScoringFE`. -/
@@ -348,7 +336,8 @@ theorem creditScoringFE_encrypt_eq_of_proj_eq {q n d : ℕ} [NeZero q] {G₀ G�
   rw [eval_projectEncryption_sgpEncrypt, eval_projectEncryption_sgpEncrypt, hproj]
 
 /-- Any pair of borrower records with equal hidden-layer projection `Prᵀ *ᵥ msg₀ = Prᵀ *ᵥ msg₁`
-is admissible in `Cslib.Crypto.FE.ssExperiment` for every list of queried label weight vectors. -/
+is admissible in `SymmetricFE.ssExperiment` and `SymmetricFE.indCpaExperiment` for every list
+of queried label weight vectors. -/
 theorem creditScoringFunctionality_admissible_of_proj_eq {q n d : ℕ}
     (Pr : Matrix (Fin n) (Fin d) (ZMod q)) (queried : List (Fin d → ZMod q))
     (pair : MessagePair (Fin n → ZMod q))
@@ -356,8 +345,8 @@ theorem creditScoringFunctionality_admissible_of_proj_eq {q n d : ℕ}
     (creditScoringFunctionality Pr).admissible queried pair = true := by
   simp [FE.Functionality.admissible, creditScoringFunctionality, hproj]
 
-/-- Negated borrower pairs `(x, -x)` are always admissible in `Cslib.Crypto.FE.ssExperiment` for
-`creditScoringFunctionality Pr` regardless of which label weight vectors are queried. -/
+/-- Negated borrower pairs `(x, -x)` are always admissible for `creditScoringFunctionality Pr`
+regardless of which label weight vectors are queried. -/
 theorem creditScoringFunctionality_admissible_neg {q n d : ℕ}
     (Pr : Matrix (Fin n) (Fin d) (ZMod q)) (queried : List (Fin d → ZMod q))
     (x : Fin n → ZMod q) :
@@ -395,7 +384,8 @@ theorem exists_distinct_borrower_same_projection {q n d : ℕ} [Fact q.Prime]
   · rw [Matrix.mulVec_add, Matrix.mulVec_sub, huv_proj, sub_self, add_zero]
 
 /-- Unconditional information-theoretic privacy on `ker Prᵀ` cosets in
-`Cslib.Crypto.FE.ssExperiment`: against any adversary `A` whose challenge pairs always satisfy
+`SymmetricFE.ssExperiment`: against any symmetric-key adversary `A` (receiving only `skNull`,
+with oracle access to both `keyGen` and `encrypt`, never `msk`) whose challenge pairs satisfy
 `Prᵀ *ᵥ pair.msg₀ = Prᵀ *ᵥ pair.msg₁`, the two semantic-security experiments (`b = false` and
 `b = true`) have identical output distributions. -/
 theorem creditScoringFE_eval_ssExperiment_eq_of_proj_eq {q n d : ℕ} [NeZero q]
@@ -405,32 +395,26 @@ theorem creditScoringFE_eval_ssExperiment_eq_of_proj_eq {q n d : ℕ} [NeZero q]
     (e : G₀ →ₗ[ZMod q] G₁ →ₗ[ZMod q] GT) (g₀ : G₀) (g₁ : G₁) (gT : GT)
     (hbij : Function.Bijective fun α : ZMod q => α • gT)
     (Pr : Matrix (Fin n) (Fin d) (ZMod q))
-    (A : FE.Adversary (SGPMasterKey q n n) (Fin d → ZMod q) (SGPFunctionalKey G₁ q d d)
+    (A : SymmetricFE.Adversary (Fin d → ZMod q) (SGPFunctionalKey G₁ q d d)
       (Fin n → ZMod q) (SGPCiphertext G₀ G₁ d d) σ)
-    (hA : ∀ keys ∈ (ProbComp.eval (creditScoringFE e g₀ g₁ gT hbij Pr).setup).support,
+    (hA : ∀ msk ∈ (ProbComp.eval (creditScoringFE e g₀ g₁ gT hbij Pr).setup).support,
       ∀ skNull ∈ (ProbComp.eval
-        ((creditScoringFE e g₀ g₁ gT hbij Pr).keyGen keys.2
+        ((creditScoringFE e g₀ g₁ gT hbij Pr).keyGen msk
           (creditScoringFunctionality Pr).null)).support,
       ∀ out ∈ (ProbComp.eval
-        ((A.choose keys.1 skNull).runLog
-          ((creditScoringFE e g₀ g₁ gT hbij Pr).keyGen keys.2))).support,
+        (((A.choose skNull).runState
+          ((creditScoringFE e g₀ g₁ gT hbij Pr).ssOracle msk)).run [])).support,
       Prᵀ *ᵥ out.1.1.msg₀ = Prᵀ *ᵥ out.1.1.msg₁) :
     ProbComp.eval ((creditScoringFE e g₀ g₁ gT hbij Pr).ssExperiment
       (creditScoringFunctionality Pr) A false) =
     ProbComp.eval ((creditScoringFE e g₀ g₁ gT hbij Pr).ssExperiment
-      (creditScoringFunctionality Pr) A true) := by
-  simp only [FE.ssExperiment, ProbComp.eval_bind]
-  refine pmf_bind_congr _ fun keys hkeys => ?_
-  refine pmf_bind_congr _ fun skNull hskNull => ?_
-  refine pmf_bind_congr _ fun out hout => ?_
-  rcases out with ⟨⟨pair, state⟩, log₁⟩
-  have hproj : Prᵀ *ᵥ pair.msg₀ = Prᵀ *ᵥ pair.msg₁ := hA keys hkeys skNull hskNull _ hout
-  have henc := creditScoringFE_encrypt_eq_of_proj_eq e g₀ g₁ gT hbij Pr keys.1 hproj
-  simp only [MessagePair.select, Bool.cond_false, Bool.cond_true]
-  rw [henc]
+      (creditScoringFunctionality Pr) A true) :=
+  SymmetricFE.eval_ssExperiment_eq_of_encrypt_congr _ _ A fun msk hmsk skNull hskNull out hout =>
+    creditScoringFE_encrypt_eq_of_proj_eq e g₀ g₁ gT hbij Pr msk
+      (hA msk hmsk skNull hskNull out hout)
 
-/-- Unconditional zero semantic-security advantage in `Cslib.Crypto.FE.ssExperiment` against any
-adversary whose challenge pairs share the same hidden-layer projection. -/
+/-- Unconditional zero semantic-security advantage in `SymmetricFE.ssExperiment` against any
+symmetric-key adversary whose challenge pairs share the same hidden-layer projection. -/
 theorem creditScoringFE_advantage_ssExperiment_eq_zero_of_proj_eq {q n d : ℕ} [NeZero q]
     {G₀ G₁ GT σ : Type}
     [AddCommGroup G₀] [AddCommGroup G₁] [AddCommGroup GT]
@@ -438,15 +422,15 @@ theorem creditScoringFE_advantage_ssExperiment_eq_zero_of_proj_eq {q n d : ℕ} 
     (e : G₀ →ₗ[ZMod q] G₁ →ₗ[ZMod q] GT) (g₀ : G₀) (g₁ : G₁) (gT : GT)
     (hbij : Function.Bijective fun α : ZMod q => α • gT)
     (Pr : Matrix (Fin n) (Fin d) (ZMod q))
-    (A : FE.Adversary (SGPMasterKey q n n) (Fin d → ZMod q) (SGPFunctionalKey G₁ q d d)
+    (A : SymmetricFE.Adversary (Fin d → ZMod q) (SGPFunctionalKey G₁ q d d)
       (Fin n → ZMod q) (SGPCiphertext G₀ G₁ d d) σ)
-    (hA : ∀ keys ∈ (ProbComp.eval (creditScoringFE e g₀ g₁ gT hbij Pr).setup).support,
+    (hA : ∀ msk ∈ (ProbComp.eval (creditScoringFE e g₀ g₁ gT hbij Pr).setup).support,
       ∀ skNull ∈ (ProbComp.eval
-        ((creditScoringFE e g₀ g₁ gT hbij Pr).keyGen keys.2
+        ((creditScoringFE e g₀ g₁ gT hbij Pr).keyGen msk
           (creditScoringFunctionality Pr).null)).support,
       ∀ out ∈ (ProbComp.eval
-        ((A.choose keys.1 skNull).runLog
-          ((creditScoringFE e g₀ g₁ gT hbij Pr).keyGen keys.2))).support,
+        (((A.choose skNull).runState
+          ((creditScoringFE e g₀ g₁ gT hbij Pr).ssOracle msk)).run [])).support,
       Prᵀ *ᵥ out.1.1.msg₀ = Prᵀ *ᵥ out.1.1.msg₁) :
     Experiment.advantage
       ((creditScoringFE e g₀ g₁ gT hbij Pr).ssExperiment (creditScoringFunctionality Pr) A false)
@@ -454,6 +438,68 @@ theorem creditScoringFE_advantage_ssExperiment_eq_zero_of_proj_eq {q n d : ℕ} 
       0 := by
   simp only [Experiment.advantage,
     creditScoringFE_eval_ssExperiment_eq_of_proj_eq e g₀ g₁ gT hbij Pr A hA, Game.advantage_self]
+
+/-- Unconditional information-theoretic privacy on `ker Prᵀ` cosets in the adaptive
+multi-challenge left-or-right IND-CPA game `SymmetricFE.indCpaExperiment`: against any
+symmetric-key adversary `A` whose queried pairs satisfy `Prᵀ *ᵥ pair.msg₀ = Prᵀ *ᵥ pair.msg₁`,
+the two IND-CPA experiments (`b = false` and `b = true`) have identical output distributions. -/
+theorem creditScoringFE_eval_indCpaExperiment_eq_of_proj_eq {q n d : ℕ} [NeZero q]
+    {G₀ G₁ GT : Type}
+    [AddCommGroup G₀] [AddCommGroup G₁] [AddCommGroup GT]
+    [Module (ZMod q) G₀] [Module (ZMod q) G₁] [Module (ZMod q) GT]
+    (e : G₀ →ₗ[ZMod q] G₁ →ₗ[ZMod q] GT) (g₀ : G₀) (g₁ : G₁) (gT : GT)
+    (hbij : Function.Bijective fun α : ZMod q => α • gT)
+    (Pr : Matrix (Fin n) (Fin d) (ZMod q))
+    (A : SGPFunctionalKey G₁ q d d → ProbOracleComp
+      (SymmetricFE.indCpaOracleSpec (Fin d → ZMod q) (SGPFunctionalKey G₁ q d d)
+        (Fin n → ZMod q) (SGPCiphertext G₀ G₁ d d)) Bool)
+    (hA : ∀ msk ∈ (ProbComp.eval (creditScoringFE e g₀ g₁ gT hbij Pr).setup).support,
+      ∀ skNull ∈ (ProbComp.eval
+        ((creditScoringFE e g₀ g₁ gT hbij Pr).keyGen msk
+          (creditScoringFunctionality Pr).null)).support,
+      ∀ out ∈ (ProbComp.eval
+        (((A skNull).runState
+          ((creditScoringFE e g₀ g₁ gT hbij Pr).indCpaOracle msk false)).run ([], []))).support,
+      ∀ pair ∈ out.2.2, Prᵀ *ᵥ pair.msg₀ = Prᵀ *ᵥ pair.msg₁) :
+    ProbComp.eval ((creditScoringFE e g₀ g₁ gT hbij Pr).indCpaExperiment
+      (creditScoringFunctionality Pr) A false) =
+    ProbComp.eval ((creditScoringFE e g₀ g₁ gT hbij Pr).indCpaExperiment
+      (creditScoringFunctionality Pr) A true) :=
+  SymmetricFE.eval_indCpaExperiment_eq_of_encrypt_congr _ _ A
+    fun msk hmsk skNull hskNull out hout pair hpair =>
+      creditScoringFE_encrypt_eq_of_proj_eq e g₀ g₁ gT hbij Pr msk
+        (hA msk hmsk skNull hskNull out hout pair hpair)
+
+/-- Unconditional zero advantage in the adaptive multi-challenge left-or-right IND-CPA game
+`SymmetricFE.indCpaExperiment` against any symmetric-key adversary whose queried challenge pairs
+share the same hidden-layer projection. -/
+theorem creditScoringFE_advantage_indCpaExperiment_eq_zero_of_proj_eq {q n d : ℕ} [NeZero q]
+    {G₀ G₁ GT : Type}
+    [AddCommGroup G₀] [AddCommGroup G₁] [AddCommGroup GT]
+    [Module (ZMod q) G₀] [Module (ZMod q) G₁] [Module (ZMod q) GT]
+    (e : G₀ →ₗ[ZMod q] G₁ →ₗ[ZMod q] GT) (g₀ : G₀) (g₁ : G₁) (gT : GT)
+    (hbij : Function.Bijective fun α : ZMod q => α • gT)
+    (Pr : Matrix (Fin n) (Fin d) (ZMod q))
+    (A : SGPFunctionalKey G₁ q d d → ProbOracleComp
+      (SymmetricFE.indCpaOracleSpec (Fin d → ZMod q) (SGPFunctionalKey G₁ q d d)
+        (Fin n → ZMod q) (SGPCiphertext G₀ G₁ d d)) Bool)
+    (hA : ∀ msk ∈ (ProbComp.eval (creditScoringFE e g₀ g₁ gT hbij Pr).setup).support,
+      ∀ skNull ∈ (ProbComp.eval
+        ((creditScoringFE e g₀ g₁ gT hbij Pr).keyGen msk
+          (creditScoringFunctionality Pr).null)).support,
+      ∀ out ∈ (ProbComp.eval
+        (((A skNull).runState
+          ((creditScoringFE e g₀ g₁ gT hbij Pr).indCpaOracle msk false)).run ([], []))).support,
+      ∀ pair ∈ out.2.2, Prᵀ *ᵥ pair.msg₀ = Prᵀ *ᵥ pair.msg₁) :
+    Experiment.advantage
+      ((creditScoringFE e g₀ g₁ gT hbij Pr).indCpaExperiment
+        (creditScoringFunctionality Pr) A false)
+      ((creditScoringFE e g₀ g₁ gT hbij Pr).indCpaExperiment
+        (creditScoringFunctionality Pr) A true) =
+      0 := by
+  simp only [Experiment.advantage,
+    creditScoringFE_eval_indCpaExperiment_eq_of_proj_eq e g₀ g₁ gT hbij Pr A hA,
+    Game.advantage_self]
 
 end Privacy
 

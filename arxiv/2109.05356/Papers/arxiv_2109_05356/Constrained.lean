@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Priyank Srivastava, Guido Cavraro, Jorge
    Cortes, "Agent-Supervisor Coordination for Decentralized Event-Triggered Optimization",
-   arXiv:2109.05356 (v1), https://arxiv.org/abs/2109.05356, DOI:
+   arXiv:2109.05356 (v2), https://arxiv.org/abs/2109.05356, DOI:
    https://doi.org/10.1109/LCSYS.2021.3135510. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -73,7 +73,7 @@ its convergence and non-Zeno guarantees, built on canonical carriers `Optimizati
 
 ## Source correspondence
 
-Anchored to `main.tex` (`arXiv:2109.05356v1`, Sections III and V):
+Anchored to `main.tex` (`arXiv:2109.05356v2`, Sections III and V):
 
 - Section III (``, eq (7), Assumption 1): `ConstrainedAssumptions`,
   `productSet_isCompact`, `exists_lipschitz_const_productSet`.
@@ -88,7 +88,7 @@ Anchored to `main.tex` (`arXiv:2109.05356v1`, Sections III and V):
 
 ## Formalization Notes
 
-In `main.tex` (`arXiv:2109.05356v1`), ``
+In `main.tex` (`arXiv:2109.05356v2`), ``
 assumes `lam < barLam = 1 / barH` and omits the degenerate cases `barH = 0` (affine local costs,
 where no upper bound on `lam` is needed) and `barL_g = 0` (affine coupling cost, where
 `barTau = log(sigma / (lam * barL_g) + 1)` divides by zero and no trigger ever fires). Here

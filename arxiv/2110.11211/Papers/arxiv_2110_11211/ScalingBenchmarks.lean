@@ -23,7 +23,7 @@ Formalizes the weak and strong scaling coarse-to-fine degree-of-freedom ratios, 
 multi-dimensional weak-scaling discretization identity, layer-`0` processor count invariance under
 `P̂ = 2^{L - 8}`, and manufactured `d`-dimensional Poisson benchmark solution of Section 4
 (`experiments.tex`) from M. Griebel, M. A. Schweitzer, and L. Troska, *"A dimension-oblivious
-domain decomposition method based on space-filling curves"*, SISC 2023 (`arXiv:2110.11211v2`)
+domain decomposition method based on space-filling curves"*, SISC 2023 (`arXiv:2110.11211v3`)
 under standard Lean axioms:
 
 1. **Weak and strong scaling ratios and isotropic level identity**: coarse-to-fine
@@ -82,7 +82,7 @@ under standard Lean axioms:
 
 ## Formalization Notes
 
-In `experiments.tex` (line 250, `arXiv:2110.11211v2`), under the
+In `experiments.tex` (line 250, `arXiv:2110.11211v3`), under the
 parallelization factor `P̂ = 2^{L - 8}` from line 238, the layer-`0` processor count per
 subproblem is `2^{L + d - 9}` rather than `2^{L + d - 1}`, preserving `L + d` invariance.
 Verified in `Papers.arxiv_2110_11211.layerProcessors_zero_eq`,

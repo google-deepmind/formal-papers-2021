@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2104.13236v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *"UAV-Assisted Underwater Sensor Networks using RF and Optical Wireless Links"* by Pouya Agheli, Hamzeh Beyranvand, and Mohammad Javad Emadi (`Manuscript.tex`, `arXiv:2104.13236v1`). All declarations live inside `namespace Papers.arxiv_2104_13236` and are proved entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and no additional axioms.
 
 ## Formalization Notes

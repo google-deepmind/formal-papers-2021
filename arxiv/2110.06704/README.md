@@ -1,5 +1,7 @@
 # An Upper Bound for the First Positive Eigenvalue of the Kohn Laplacian on Reinhardt Real Hypersurfaces
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 This document records two minor typographical/proof-step discrepancies observed in the compiled source `main.tex` (`arXiv:2110.06704v1`) together with compiling counterexamples and amended statements in `Papers/arxiv_2110_06704/Errata.lean`.

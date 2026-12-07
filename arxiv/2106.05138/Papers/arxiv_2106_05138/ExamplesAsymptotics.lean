@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hanna Okrasińska-Płociniczak, Łukasz
    Płociniczak, "Second order scheme for self-similar solutions of a time-fractional porous
-   medium equation on the half-line", arXiv:2106.05138v1, https://arxiv.org/abs/2106.05138, DOI:
+   medium equation on the half-line", arXiv:2106.05138v2, https://arxiv.org/abs/2106.05138, DOI:
    https://doi.org/10.1016/j.amc.2022.127033. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -18,7 +18,7 @@ public import Papers.arxiv_2106_05138.SelfSimilarPde
 # Numerical Examples, Large-$m$ Asymptotics, and Complexity Comparison
 
 Formalizes all formalizable mathematical content of Section 4
-of Okrasińska-Płociniczak and Płociniczak (`arXiv:2106.05138v1`):
+of Okrasińska-Płociniczak and Płociniczak (`arXiv:2106.05138v2`):
 
 1. **Section 4.1 — Exact Constant Benchmark**: exact constant
    solution `constantBenchmarkSol`, evaluation at $(\gamma, m) = (0, 1)$, and zero numerical error
@@ -67,7 +67,7 @@ of Okrasińska-Płociniczak and Płociniczak (`arXiv:2106.05138v1`):
 
 ## Source correspondence
 
-`arXiv:2106.05138v1` (`main3.tex`, Section 4):
+`arXiv:2106.05138v2` (`main3.tex`, Section 4):
 * Section 4.1: `constantBenchmarkSol`,
   `constantBenchmarkSol_gamma0_m1`, `explicitVolterraSeq_unit_const_error_zero`.
 * Section 4.2: `sec42Kernel`, `continuousOn_sec42Kernel`, `sec42Kernel_bounds`,

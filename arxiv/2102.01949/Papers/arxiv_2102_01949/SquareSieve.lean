@@ -59,7 +59,7 @@ All declarations live in `namespace Papers.arxiv_2102_01949`:
 
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2102_01949
 
@@ -80,7 +80,7 @@ noncomputable def gammaAlpha (α : ℝ) (m : ℕ) : ℝ :=
 theorem gammaAlpha_def (α : ℝ) (m : ℕ) :
     gammaAlpha α m =
       if m = 3 then min (α / (4 - 3 * α)) (3 * α / (6 - α))
-      else (m : ℝ) * α / (2 * (m : ℝ) + 2 * α - α * (m : ℝ)) := rfl
+      else (m : ℝ) * α / (2 * (m : ℝ) + 2 * α - α * (m : ℝ)) := by rfl
 
 /-- Explicit exponent $\gamma_m$ in the main square-sparsity theorem (Theorem 1.2):
 $\gamma_3 = 677 / 1969$ and $\gamma_m = 677 m / (1323 m + 1354)$ for $m \ge 4$. -/
@@ -90,7 +90,7 @@ noncomputable def gammaExp (m : ℕ) : ℝ :=
 /-- Definitional unfolding of `gammaExp`. -/
 theorem gammaExp_def (m : ℕ) :
     gammaExp m =
-      if m = 3 then (677 : ℝ) / 1969 else (677 * (m : ℝ)) / (1323 * (m : ℝ) + 1354) := rfl
+      if m = 3 then (677 : ℝ) / 1969 else (677 * (m : ℝ)) / (1323 * (m : ℝ) + 1354) := by rfl
 
 private noncomputable def optBeta (α : ℝ) (m : ℕ) : ℝ :=
   if m = 3 then min (1 / (4 - 3 * α)) (3 / (6 - α))
@@ -303,7 +303,7 @@ noncomputable def squareExpBox {m : ℕ} (c : Fin m → ℤ) (g K : ℕ) : Finse
 /-- Definitional unfolding of `squareExpBox`. -/
 theorem squareExpBox_def {m : ℕ} (c : Fin m → ℤ) (g K : ℕ) :
     squareExpBox c g K =
-      (by classical exact (expBox m K).filter fun k ↦ ∃ n : ℕ, expForm c g k = (n : ℤ) ^ 2) :=
+      (by classical exact (expBox m K).filter fun k ↦ ∃ n : ℕ, expForm c g k = (n : ℤ) ^ 2) := by
   rfl
 
 /-- Membership characterization for `squareExpBox`. -/

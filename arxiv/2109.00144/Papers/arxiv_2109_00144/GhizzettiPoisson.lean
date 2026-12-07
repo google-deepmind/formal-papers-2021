@@ -26,7 +26,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Module
 
 This module formalizes the second half of Section 3 (Theorem 2 and Equation 20) of Manfred Marvin
 Marchione and Enzo Orsingher, *Hitting distribution of a correlated planar Brownian motion in a
-disk* (`arXiv:2109.00144v1`), under standard Lean axioms.
+disk* (`arXiv:2109.00144v3`), under standard Lean axioms.
 
 Solving the transformed Dirichlet problem on the circular annulus
 $\{(r, \theta) : q < r < 1,\; 0 \le \theta \le 2\pi\}$ with inner radius
@@ -70,7 +70,7 @@ annulus Dirichlet problem with continuous boundary extension up to $r = 1$.
 
 ## Source correspondence
 
-Section 3 (Theorem 2 and Equation 20) of `MarchioneOrsingherManuscript.tex` (`arXiv:2109.00144v1`):
+Section 3 (Theorem 2 and Equation 20) of `MarchioneOrsingherManuscript.tex` (`arXiv:2109.00144v3`):
 * Classical Poisson kernel (``): `classicalPoissonKernel` (`_pos`,
   `_zero`, `_neg_angle`, `_add_two_pi`, `_eq_poissonKernel`), `hasSum_classicalPoissonKernel`.
 * Separation of variables and modes (``, ``, ``):

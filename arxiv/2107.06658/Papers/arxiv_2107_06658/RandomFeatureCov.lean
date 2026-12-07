@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Matthew E. Levine and Andrew M. Stuart, "A Framework for Machine Learning of Model Error in
-Dynamical Systems", arXiv:2107.06658 (v1), https://arxiv.org/abs/2107.06658. Original paper
+Dynamical Systems", arXiv:2107.06658 (v3), https://arxiv.org/abs/2107.06658. Original paper
 copyright (c) 2021 Matthew E. Levine and Andrew M. Stuart, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -22,7 +22,7 @@ Matrix outer products, time-averaged random-feature covariances `Z`, cross-covar
 Frobenius inner product identities, and positive semidefiniteness / definiteness of `Z + λ I`
 from Section 5.1.1 (`\label{ssec:ImpMarkCont}`, `\label{eq:ZY}`) and Section 8.5 (Appendix,
 `\label{sec:ipderivation}`) of Matthew E. Levine and Andrew M. Stuart, *A Framework for Machine
-Learning of Model Error in Dynamical Systems* (`arXiv:2107.06658v1`).
+Learning of Model Error in Dynamical Systems* (`arXiv:2107.06658v3`).
 
 ## Main declarations
 
@@ -41,7 +41,7 @@ Learning of Model Error in Dynamical Systems* (`arXiv:2107.06658v1`).
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2107.06658v1`):
+Corresponds to `main.tex` (`arXiv:2107.06658v3`):
 * Section 5.1.1 (`\label{eq:ZY}`) & Section 8.5 / Appendix (`\label{sec:ipderivation}`):
   `outerProd`, `matrixTimeAvg`, `rfCovMatrix`, `rfCrossMatrix`, `posSemidef_rfCovMatrix`,
   `posDef_rfCovMatrix_add_smul_one`.

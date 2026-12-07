@@ -25,7 +25,7 @@ import TauCeti.GroupTheory.PresentedGroup
 # Section 3 (Part 2B-1): Private-Marker Substitutions (Full-Support Case)
 
 Formalizes the unconditional freeness of private-marker families, presentation invariance lemmas,
-and the full-support case of Theorem 3.8 (`\label{thm:markers}`, L1130–1139, proof L1247–1305) of
+and the full-support case of Theorem 3.8 (L1130–1139, proof L1247–1305) of
 Gray and Ruškuc, *On groups of units of special and one-relator inverse monoids*
 (`arXiv:2103.02995v2`), building on `Papers.arxiv_2103_02995.MarkerSubstitutions` under standard
 Lean axioms.
@@ -33,12 +33,12 @@ Lean axioms.
 ## Main declarations
 
 - `lift_injective_of_private_markers`: unconditional freeness of a family with private markers.
-- `freeForSubstitutionFreeGroup_of_private_markers_of_all_mem`: Theorem 3.8 (`\label{thm:markers}`)
+- `freeForSubstitutionFreeGroup_of_private_markers_of_all_mem`: Theorem 3.8
   when all generators of `β` occur in `cyclicallyReduce r`.
 
 ## Source correspondence
 
-- Theorem 3.8 (`\label{thm:markers}`, `main.tex` L1130–1139, proof
+- Theorem 3.8 (`main.tex` L1130–1139, proof
   L1247–1305). In L1298–1299, our induction tracks the sum `∑ i, (p i).toWord.length` instead of
   the freely reduced length `|r(p₁, …, pₙ)|`, avoiding adjacent-piece cancellations across pieces.
 -/
@@ -376,7 +376,7 @@ theorem freeForSubstitutionFreeGroup_singleton_of_finset {α : Type u} {β : Typ
     rw [Subgroup.mem_comap, hgB_map] at hm
     exact (QuotientGroup.eq_one_iff g).mpr hm
 
-/-! ## 2. Theorem 3.8 (`\label{thm:markers}`): Full-Support Case -/
+/-! ## 2. Theorem 3.8: Full-Support Case -/
 
 theorem injective_of_private_markers {α : Type u} {β : Type v} [DecidableEq α]
     {p : β → FreeGroup α} {a : β → α}
@@ -889,7 +889,7 @@ private lemma freeForSubstitutionFreeGroup_of_private_markers_of_all_mem_aux
         rw [freeForSubstitutionFreeGroup_iff, ← hbig_eq]
         exact hbig_inj
 
-/-- **Theorem 3.8 (Full-Support Case)** (`\label{thm:markers}`, L1130–1139, L1247–1305): if
+/-- **Theorem 3.8 (Full-Support Case)** (L1130–1139, L1247–1305): if
 every generator `i : β` appears in `cyclicallyReduce r` and `p : β → FreeGroup α` has private
 markers `a : β → α`, then `p` is free for substitution into `PresentedGroup {r}`, without
 requiring `[Nontrivial β]` or cyclic reduction of the pieces `p i`. -/

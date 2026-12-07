@@ -30,9 +30,10 @@ under standard Lean axioms.
 
 * `rkhsGramMatrix`, `rkhsGramMatrix_eq_sampleGramMatrix`, `rkhsGramMatrix_eq_gram`,
   `posSemidef_rkhsGramMatrix`: empirical RKHS kernel Gram matrix $A = K(X, X)$.
-* `exists_posDef_cholesky`, `isLowerTriangular_inv`: existence of a positive-diagonal invertible
-  lower-triangular Cholesky factor $A = L L^\top$ for every real positive-definite matrix, and
-  preservation of lower triangularity under inversion.
+* `exists_posDef_cholesky`, `inv_mul_of_isUnit`, `mul_inv_of_isUnit`, `isLowerTriangular_inv`:
+  existence of a positive-diagonal invertible lower-triangular Cholesky factor $A = L L^\top$
+  for every real positive-definite matrix, matrix-inverse identities, and preservation of lower
+  triangularity under inversion.
 * `newtonBasisVec`, `inner_newtonBasisVec_eq`, `choleskyInvTranspose_gram_eq_one`,
   `inner_newtonBasisVec_of_cholesky`, `orthonormal_newtonBasisVec_of_cholesky`,
   `span_newtonBasisVec_eq_span`, `span_newtonBasisVec_eq_of_cholesky`: Newton basis

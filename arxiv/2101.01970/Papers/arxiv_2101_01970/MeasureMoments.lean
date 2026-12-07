@@ -42,7 +42,7 @@ axioms:
   `kineticNonlocalDrift`, `two_mul_integral_inner_kineticNonlocalDrift_mem_Icc`.
 
 ## Source correspondence
-* `arXiv:2101.01970v1` (`AHKS21.tex`):
+* `arXiv:2101.01970v2` (`AHKS21.tex`):
   * Section 3 (`\label{sec:mean-field}`, lines 263–575): `firstMoment`, `secondMoment`,
     `measureVariance`, `jointCovariance`, `jointCorrelation`, `condFirstMoment`, `nonlocalDrift`.
   * Section 5.2 (`\eqref{eq:MF_CS}`, lines 808–815): `kineticNonlocalDrift`,

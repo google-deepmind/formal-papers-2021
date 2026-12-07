@@ -2,7 +2,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Matija Bucić and Amir Khamseh,
-"The (t-1)-chromatic Ramsey number for paths", arXiv:2101.00779 (v1),
+"The (t-1)-chromatic Ramsey number for paths", arXiv:2101.00779 (v2),
 https://arxiv.org/abs/2101.00779. Original paper copyright (c) 2021 the authors,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode, Section 5).
@@ -19,7 +19,7 @@ import Mathlib.Algebra.BigOperators.Fin
 
 Foundational definitions, palette-reindexing bounds, prefix stabilization (Lemma 2.2), and the
 threshold formula $s(\ell_1, \dots, \ell_k)$ from Sections 1–3 of Matija Bucić and Amir Khamseh,
-*The $(t-1)$-chromatic Ramsey number for paths* (`arXiv:2101.00779v1`).
+*The $(t-1)$-chromatic Ramsey number for paths* (`arXiv:2101.00779v2`).
 -/
 
 public section

@@ -22,7 +22,7 @@ import Mathlib.Tactic.FinCases
 # Preservation of the Ultra-Fréchet Property under Forcing (`arXiv:2104.13698`, Section 3)
 
 This module formalizes Lemma 7 and the post-forcing preservation remarks from Alan Dow and Klaas
-Pieter Hart, *"$\mathsf{PFA}$ and $\omega_1$-free compact spaces"*, `arXiv:2104.13698v2` (*Acta
+Pieter Hart, *"$\mathsf{PFA}$ and $\omega_1$-free compact spaces"*, `arXiv:2104.13698v3` (*Acta
 Mathematica Hungarica*, 2022):
 
 1. **Luzin-family convergence (`main.tex`, lines 384–408)**:
@@ -64,7 +64,7 @@ Mathematica Hungarica*, 2022):
 
 ## Source correspondence
 
-In `main.tex` (`arXiv:2104.13698v2`):
+In `main.tex` (`arXiv:2104.13698v3`):
 
 - Section 3, Lemma 7, Luzin-family convergence subargument (lines 384–408):
   `tendsto_of_isLuzinFamily_tendsto`, `not_isOmegaOneFree_of_isLuzinFamily_tendsto`

@@ -22,6 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2111.04170"
     source_category: "arxiv"
     arxiv: "2111.04170"
+    arxiv_version: "v2"
     doi: "10.1007/978-3-031-07171-3_16"
     venue: "In: C. Constanda et al. (eds.), Integral Methods in Science and Engineering, Springer Nature Switzerland, 2022, 227-243"
 

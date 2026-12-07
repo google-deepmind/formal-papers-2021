@@ -1,9 +1,0 @@
-✔ [8122/8128] Built Papers.arxiv_2105_12416.FilteringSetup (8.5s)
-✔ [8124/8128] Built Papers.arxiv_2105_12416.ConditionalProjection (6.2s)
-✔ [8126/8128] Built Papers.arxiv_2105_12416.MainTheorem (10s)
-Build completed successfully (8128 jobs).
-duplicate-declarations: checked 5 local modules and 6474 dependency modules; no duplicate declarations.
-axioms: audited 336 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).
-axioms-used: ["propext","Classical.choice","Quot.sound","PaperLib.ProbabilityTheory.kunita_pardoux_benth_zakai_wellposed"]
-[«arxiv-2105-12416»/Papers_arxiv_2105_12416:default] Axiom audit: 4380 declarations checked; axioms used: [Quot.sound, Classical.choice, _private.PaperLib.Probability.StochasticCalculus.Filtering.ZakaiFeynmanKac.0.PaperLib.ProbabilityTheory.kunita_pardoux_benth_zakai_wellposed.megatheoremAx, propext]
--- Linting passed for «arxiv-2105-12416»/Papers_arxiv_2105_12416:default.

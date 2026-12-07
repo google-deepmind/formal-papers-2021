@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arkadiusz Jadczyk, "On the bundle of
-   Clifford algebras over the space of quadratic forms", arXiv:2103.09767 (v1),
+   Clifford algebras over the space of quadratic forms", arXiv:2103.09767 (v4),
    https://arxiv.org/abs/2103.09767, DOI: https://doi.org/10.1007/s00006-022-01251-x. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -23,7 +23,7 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 Given a commutative ring `R` and an `R`-module `M`, this module develops the graded operator
 calculus on `TensorAlgebra R M` underlying Bourbaki's deformation theory of tensor and Clifford
 algebras, formalizing Section 1 (through `\label{lem:par}` and pairing definitions) of Jadczyk
-(`arXiv:2103.09767v1`, `main.tex`, lines 143–328):
+(`arXiv:2103.09767v4`, `main.tex`, lines 143–328):
 
 1. **Grade involution, word reversal, and `ℤ₂`-parity (`TensorAlgebra.evenOdd`)**: pure-tensor
    and homogeneous-component formulas for `TensorAlgebra.involute` and `TensorAlgebra.reverse`,

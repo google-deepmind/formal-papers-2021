@@ -1,18 +1,20 @@
-# Planar Turán Number of Double Stars (`arXiv:2110.10515v1`)
+# Planar Turán Number of Double Stars (`arXiv:2110.10515v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Debarun Ghosh, Ervin Győri, Addisu Paulos, and Chuanqi Xiao,
-*"Planar Tur\'an Number of Double Stars"* (`arXiv:2110.10515v1`, 2021).
+*"Planar Tur\'an Number of Double Stars"* (`arXiv:2110.10515v3`, 2021).
 
 ## Formalization Notes
 
 The notes below record two minor statement discrepancies identified while formalizing
 Debarun Ghosh, Ervin Győri, Addisu Paulos, and Chuanqi Xiao,
-*"Planar Tur\'an Number of Double Stars"* (`arXiv:2110.10515v1`, 2021), along with
+*"Planar Tur\'an Number of Double Stars"* (`arXiv:2110.10515v3`, 2021), along with
 their compiling Lean 4 counterexample witnesses and sharp amended statements.
 
 ### 1. Theorem 1(v) (`\label{doublestarsmain}`, `main.tex`, line 164)
 
-- **Compiled source statement (`arXiv:2110.10515v1`)**:
+- **Compiled source statement (`arXiv:2110.10515v3`)**:
   For $n \ge 3$, $\frac{5}{2}n - 5 \le \mathrm{ex}_{\mathcal{P}}(n, S_{3,3}) \le \frac{5}{2}n - 2$.
 - **Note**:
   In Section 6 (`main.tex`, lines 1014–1016), the authors construct $G_n$ by joining two apex
@@ -46,7 +48,7 @@ their compiling Lean 4 counterexample witnesses and sharp amended statements.
 
 ### 2. Claim 18 (`\label{cm1}`, `main.tex`, lines 2421–2423)
 
-- **Compiled source statement (`arXiv:2110.10515v1`)**:
+- **Compiled source statement (`arXiv:2110.10515v3`)**:
   "$G_n$ is an $S_{3,5}$-free planar graph containing $\frac{8}{3}n$ edges."
 - **Note**:
   In Section 8 (`main.tex`, lines 2224–2349), for $n$ divisible by $3$ ($m = n / 3 \ge 1$), the
@@ -79,7 +81,7 @@ their compiling Lean 4 counterexample witnesses and sharp amended statements.
 - **Title**: *Planar Tur\'an Number of Double Stars*
 - **Author(s)**: Debarun Ghosh, Ervin Győri, Addisu Paulos, Chuanqi Xiao
 - **Copyright**: Copyright © 2021 Debarun Ghosh, Ervin Győri, Addisu Paulos, Chuanqi Xiao (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.10515 (`arXiv:2110.10515v1`); arXiv math.CO (2021)
+- **Source**: https://arxiv.org/abs/2110.10515 (`arXiv:2110.10515v3`); arXiv math.CO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -87,7 +89,7 @@ their compiling Lean 4 counterexample witnesses and sharp amended statements.
 ## Scope
 
 All definitions, intermediate lemmas, structural claims, extremal constructions, main-theorem
-parts, open-conjecture predicates, and statement-discrepancy witnesses of `arXiv:2110.10515v1`
+parts, open-conjecture predicates, and statement-discrepancy witnesses of `arXiv:2110.10515v3`
 are formalized inside `namespace Papers.«arxiv-2110.10515»` under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`), with zero custom or external axioms.
 
@@ -97,7 +99,7 @@ Every result is stated directly on canonical shared graph-theoretic carriers:
 - `SimpleGraph.planarExtremalNumber` ($\mathrm{ex}_{\mathcal{P}}(n, F)$),
 - `SimpleGraph.icosahedronGraph` (Section 8 lower bound for $S_{3,4}$).
 
-Two minor statement discrepancies in `arXiv:2110.10515v1` are documented in `## Formalization Notes` together
+Two minor statement discrepancies in `arXiv:2110.10515v3` are documented in `## Formalization Notes` together
 with compiling disproof witnesses and sharp amended statements:
 1. **Theorem 1(v)** (`main.tex`, line 164): the unfloored lower bound
    $\frac{5}{2}n - 5 \le \mathrm{ex}_{\mathcal{P}}(n, S_{3,3})$ holds for all even $n \ge 4$

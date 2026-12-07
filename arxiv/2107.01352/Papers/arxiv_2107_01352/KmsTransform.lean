@@ -38,7 +38,7 @@ and A. Jarosz, *"Cleaning large-dimensional covariance matrices for correlated s
    $(2\pi)^{-1} \int_0^{2\pi} g_\tau(\theta) \cos(k\theta)\,d\theta = e^{-k / \tau}$.
 2. Limiting KMS spectral probability measure `kmsSpectralMeasure`, compact support bounds, unit
    mean `measureMoment_kmsSpectralMeasure_one`, and `hasCompactNonzeroMean_kmsSpectralMeasure`.
-3. Literal closed-form formula `expDecayChiLiteral` (``) and origin-analytic
+3. Literal closed-form formula `expDecayChiLiteral` (Eq. (54)) and origin-analytic
    continuation `expDecayChi`, agreement on the right half-plane $\mathrm{Re}\,z > 0$, analytic
    continuation of $\psi_{\rho_{\mathrm{KMS}}}$ via identity theorem on balls, and exact equality
    `eventually_chiTransform_kmsSpectralMeasure` near $0$.
@@ -57,7 +57,7 @@ and A. Jarosz, *"Cleaning large-dimensional covariance matrices for correlated s
 ## Source correspondence
 
 Corresponds to `main.tex` (`arXiv:2107.01352`), lines 408–420
-(``).
+(Eq. (54)).
 
 ## Formalization Notes
 
@@ -423,7 +423,7 @@ theorem hasCompactNonzeroMean_kmsSpectralMeasure {τ : ℝ} (hτ : 0 < τ) :
     (sub_pos.mpr hr_lt).le, kmsSpectralMeasure_support_subset hτ⟩, ?_⟩
   rw [measureMoment_kmsSpectralMeasure_one hτ]; exact one_ne_zero
 
-/-- Literal closed-form $\chi$-transform formula (``)
+/-- Literal closed-form $\chi$-transform formula (Eq. (54))
 $\chi_{\mathrm{KMS}}^{\mathrm{lit}}(z) = \big(\gamma + \sqrt{\gamma^2 - 1 + 1/z^2}\big)^{-1}$. -/
 def expDecayChiLiteral (τ : ℝ) (z : ℂ) : ℂ :=
   ((kmsGamma τ : ℂ) + ((kmsGamma τ : ℂ) ^ 2 - 1 + 1 / z ^ 2) ^ (1 / 2 : ℂ))⁻¹

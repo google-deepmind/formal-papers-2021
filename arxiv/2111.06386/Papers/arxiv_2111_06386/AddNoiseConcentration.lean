@@ -506,7 +506,12 @@ theorem addNoiseCode_errorProb_le {M : Type*} [MeasurableSpace M]
       (K.card : ℝ) * Real.exp (-(1 / 8 : ℝ) * (overlayBlockSize K n : ℝ) * δ ^ 2) := by
   classical
   by_cases hM0 : Fintype.card M = 0
-  · simp only [codeErrorProb_def, hM0, Nat.cast_zero, div_zero, zero_add]; positivity
+  · have hzero : codeErrorProb (addNoiseCode H ρDec ρDelta δ K f t) ρDec = 0 := by
+      simp [codeErrorProb_def, hM0]
+    have hsum : (∑ m : M, ((addNoiseEncoder H ρDelta f t m) ∗ iidGaussian n ρDec).real
+        {y | H.decoder y ≠ m}) / (Fintype.card M : ℝ) = 0 := by
+      simp [hM0]
+    rw [hzero, hsum, zero_add]; positivity
   have hM_pos : (0 : ℝ) < (Fintype.card M : ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hM0)
   set ℓ := overlayBlockSize K n
   let S_err (m : M) : Set (Fin n → ℝ) := {y | H.decoder y ≠ m}

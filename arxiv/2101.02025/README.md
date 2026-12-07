@@ -1,5 +1,7 @@
 # Formalization of "A formula to solve sextic degree equation" (`arXiv:2101.02025v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 During the Lean 4 formalization of Rodrigo Jose Martinelli Biglia Andrade, *"A formula to solve sextic degree equation"* (`arXiv:2101.02025v1`, `A_formula_to_solve_sextic_degree_equation.tex`), three minor typographical and omission discrepancies were identified between the printed equations in Section 5 and the underlying algebraic derivation in Section 4. All three are documented below and verified with explicit counterexamples in `Papers/arxiv_2101_02025/Errata.lean`.

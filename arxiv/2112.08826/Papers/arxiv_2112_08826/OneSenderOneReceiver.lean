@@ -21,7 +21,7 @@ abstraction of the 2-process Chandra–Toueg failure detector (`forte21/encoding
 exact trace equivalence with 2-process partial-synchrony runs of `chandraTouegAlg timeoutInit`,
 lifts the equivalence to all `N ≥ 2` via `CutoffVerification`, and verifies Strong Accuracy,
 Eventual Strong Accuracy, and Strong Completeness directly on the reduced one-sender /
-one-receiver system (`arXiv:2112.08826v1`).
+one-receiver system (`arXiv:2112.08826v4`).
 
 ## Main declarations
 

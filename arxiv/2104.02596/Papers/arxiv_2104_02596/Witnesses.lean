@@ -54,7 +54,7 @@ time-varying, and multiple-consensus convergence theorems on `Fin 3` over
 
 ## Source correspondence
 
-From `arxiv.tex` (`arXiv:2104.02596v1`), Sections 2 and 3:
+From `arxiv.tex` (`arXiv:2104.02596v5`), Sections 2 and 3:
 
 * Section 2.1, equations– and lines 353–356:
   `qu_s3_equiv_alg_s4`, `staticAccGTSeq_nonstrong_x_succ_eq_qu_s3`.

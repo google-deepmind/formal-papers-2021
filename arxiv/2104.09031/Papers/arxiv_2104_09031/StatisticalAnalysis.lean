@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted from: Meysam Mahjoob, Seyed Sajjad Fazeli, Soodabeh Milanlouei, and Leyla Sadat
    Tavassoli, "A Modified Adaptive Genetic Algorithm for Multi-product Multi-period Inventory
-   Routing Problem", arXiv:2104.09031 (v1), https://arxiv.org/abs/2104.09031.
+   Routing Problem", arXiv:2104.09031 (v2), https://arxiv.org/abs/2104.09031.
    Copyright (c) 2021 the authors, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/,
    https://creativecommons.org/licenses/by/4.0/legalcode), provided without warranties
@@ -21,14 +21,14 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 
 /-!
-# Paired Student's $t$-Test Statistical Analysis (`arXiv:2104.09031v1`)
+# Paired Student's $t$-Test Statistical Analysis (`arXiv:2104.09031v2`)
 
 Multi-run problem averaging, paired Student's $t$-statistic, two-sided Student's $t$ $p$-values
 and critical values on `TauCeti.Probability.studentTMeasure` (via
 `ProbabilityTheory.studentTTwoSidedPValue` and `ProbabilityTheory.studentTCritical`), three-way
 confidence-interval hypothesis-test duality, and analytical verification of the 96-instance
 five-run paired $t$-test reported in Section 4.2 of Mahjoob, Fazeli, Milanlouei, and Tavassoli
-(`arXiv:2104.09031v1`), where paired differences are formed in the order `MAGA - CHMPIRP` so
+(`arXiv:2104.09031v2`), where paired differences are formed in the order `MAGA - CHMPIRP` so
 negative mean differences (`-49.47`) and $t$-statistics (`-9.52`) reflect lower objective costs
 for MAGA.
 
@@ -61,7 +61,7 @@ for MAGA.
 
 ## Source correspondence
 
-Corresponds to `Manuscript.tex` (`arXiv:2104.09031v1`),
+Corresponds to `Manuscript.tex` (`arXiv:2104.09031v2`),
 Section 4.2 (`\subsection{Statistical Analysis}`):
 
 - Five-run per-instance averaging and paired differences: `instanceRunMean`, `pairedDiff`,

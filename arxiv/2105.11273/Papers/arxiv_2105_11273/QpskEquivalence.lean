@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bingli Jiao, Mingxi Yin, Yuli Yang,
-   "Application of Opportunistic Bit to Multilevel Codes", arXiv:2105.11273 (v1),
+   "Application of Opportunistic Bit to Multilevel Codes", arXiv:2105.11273 (v2),
    https://arxiv.org/abs/2105.11273. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 This module formalizes the axis-aligned QPSK constellation and multilevel coding (MLC) analysis
 from Section II-B (lines 260-278, Equation `(eq_QMI_L)`, and Equation `(2-7)`) of Bingli Jiao,
 Mingxi Yin, and Yuli Yang, *"Application of Opportunistic Bit to Multilevel Codes"*
-(`arXiv:2105.11273v1`):
+(`arXiv:2105.11273v2`):
 
 * Axis-aligned QPSK constellation $\{(\pm\sqrt{\gamma}, 0), (0, \pm\sqrt{\gamma})\}$ with average
   symbol energy $\gamma$ and unit-variance complex AWGN $W_2 \sim \mathcal{CN}(0, 1)$.

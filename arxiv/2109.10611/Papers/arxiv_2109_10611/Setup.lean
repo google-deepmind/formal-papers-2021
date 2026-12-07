@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mohamad T. Shahab and Daniel E. Miller, "Model Reference Adaptive Control with Linear-like
-Closed-loop Behavior", arXiv:2109.10611 (v1), https://arxiv.org/abs/2109.10611. Original paper
+Closed-loop Behavior", arXiv:2109.10611 (v2), https://arxiv.org/abs/2109.10611. Original paper
 copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -20,7 +20,7 @@ public import Mathlib.Analysis.Complex.Basic
 This module formalizes the foundational notation from Section I and the discrete-time linear
 time-invariant plant, reference model, minimum-phase parameter assumptions, polynomial long
 division, and predictor-form representation from Section II of Shahab and Miller
-(`arXiv:2109.10611v1`).
+(`arXiv:2109.10611v2`).
 
 ## Main declarations
 
@@ -74,12 +74,12 @@ division, and predictor-form representation from Section II of Shahab and Miller
   `Papers.arxiv_2109_10611.inner_sub_nearestPointProj_le_zero`,
   `Papers.arxiv_2109_10611.norm_nearestPointProj_sub_sq_add_le`,
   `Papers.arxiv_2109_10611.norm_nearestPointProj_sub_le`.
-- Section II, `\label{plant2}`:
+- Section II, Eq. (2):
   `Papers.arxiv_2109_10611.PlantParams`, `Papers.arxiv_2109_10611.SatisfiesPlant`,
   `Papers.arxiv_2109_10611.satisfiesPlant_iff_solve_y`,
   `Papers.arxiv_2109_10611.satisfiesPlant_solve_u`,
   `Papers.arxiv_2109_10611.plantPolyA`, `Papers.arxiv_2109_10611.plantPolyB`.
-- `\label{plantRef1}`, Remark 1:
+- Eq. (3), Remark 1:
   `Papers.arxiv_2109_10611.RefModelParams`, `Papers.arxiv_2109_10611.weightedOutput`,
   `Papers.arxiv_2109_10611.weightedOutput_eq`, `Papers.arxiv_2109_10611.SatisfiesRefModel`,
   `Papers.arxiv_2109_10611.refPolyL`, `Papers.arxiv_2109_10611.trackingError`,
@@ -90,7 +90,7 @@ division, and predictor-form representation from Section II of Shahab and Miller
 - Assumption 1: `Papers.arxiv_2109_10611.HasRootsInOpenUnitDisk`,
   `Papers.arxiv_2109_10611.IsAdmissiblePlantSet`,
   `Papers.arxiv_2109_10611.exists_pos_le_abs_b0_of_isAdmissiblePlantSet`.
-- `\label{alpha1}`, `\label{plantM2}`:
+- Eq. (5), Eq. (8):
   `Papers.arxiv_2109_10611.divCoeffF`,
   `Papers.arxiv_2109_10611.sum_aCoeff_mul_divCoeffF_eq_lCoeff`,
   `Papers.arxiv_2109_10611.alphaCoeff`, `Papers.arxiv_2109_10611.betaCoeff`,
@@ -127,7 +127,7 @@ private lemma sum_range_eq_add_Ico (f : ℕ → ℝ) {m n : ℕ} (h : m ≤ n) :
   rcases Nat.exists_eq_add_of_le h with ⟨k, rfl⟩
   rw [Finset.sum_range_add, Finset.sum_Ico_eq_sum_range, Nat.add_sub_cancel_left]
 
-private lemma continuous_finset_sum_vec {X : Type*} [TopologicalSpace X]
+lemma continuous_finset_sum_vec {X : Type*} [TopologicalSpace X]
     {E : Type*} [AddCommMonoid E] [TopologicalSpace E] [ContinuousAdd E]
     {ι : Type*} (s : Finset ι) {f : ι → X → E} (hf : ∀ i ∈ s, Continuous (f i)) :
     Continuous (fun x ↦ ∑ i ∈ s, f i x) := by
@@ -199,7 +199,7 @@ theorem continuous_euclideanSpace_iff {X : Type*} [TopologicalSpace X] {p : ℕ}
     exact continuous_finset_sum_vec Finset.univ fun j _ ↦ (hcoord j).smul continuous_const
 
 /-- Action of a real $p \times q$ matrix $A$ on a Euclidean vector $x \in \mathbb{R}^q$. -/
-noncomputable def matMulVec {p q : ℕ} (A : Matrix (Fin p) (Fin q) ℝ)
+@[expose] noncomputable def matMulVec {p q : ℕ} (A : Matrix (Fin p) (Fin q) ℝ)
     (x : EuclideanSpace ℝ (Fin q)) : EuclideanSpace ℝ (Fin p) :=
   Matrix.toEuclideanLin A x
 
@@ -241,7 +241,7 @@ theorem matMulVec_mul {p q r : ℕ} (A : Matrix (Fin p) (Fin q) ℝ)
 
 /-- The induced Euclidean operator norm $\|A\| = \sup_{\|x\| \le 1} \|A x\|$ of a real $p \times q$
 matrix $A$. -/
-noncomputable def matOpNorm {p q : ℕ} (A : Matrix (Fin p) (Fin q) ℝ) : ℝ :=
+@[expose] noncomputable def matOpNorm {p q : ℕ} (A : Matrix (Fin p) (Fin q) ℝ) : ℝ :=
   ‖(Matrix.toEuclideanLin A).toContinuousLinearMap‖
 
 /-- The induced Euclidean operator norm of any matrix is nonnegative. -/
@@ -497,17 +497,17 @@ structure PlantParams (n m : ℕ) where
 
 /-- Extended output coefficient sequence $a_i$ ($i \in \mathbb{N}$), with $a_0 = 1$,
 $a_{i+1} = a(i)$ for $i < n$, and $a_i = 0$ for $i > n$. -/
-def PlantParams.aCoeff {n m : ℕ} (θ : PlantParams n m) : ℕ → ℝ
+@[expose] def PlantParams.aCoeff {n m : ℕ} (θ : PlantParams n m) : ℕ → ℝ
   | 0 => 1
   | i + 1 => if h : i < n then θ.a ⟨i, h⟩ else 0
 
 /-- Extended input coefficient sequence $b_i$ ($i \in \mathbb{N}$), with $b_i = b(i)$ for
 $i \le m$ and $b_i = 0$ for $i > m$. -/
-def PlantParams.bCoeff {n m : ℕ} (θ : PlantParams n m) (i : ℕ) : ℝ :=
+@[expose] def PlantParams.bCoeff {n m : ℕ} (θ : PlantParams n m) (i : ℕ) : ℝ :=
   if h : i < m + 1 then θ.b ⟨i, h⟩ else 0
 
 /-- The high-frequency gain $b_0$ of the plant. -/
-def PlantParams.b0 {n m : ℕ} (θ : PlantParams n m) : ℝ :=
+@[expose] def PlantParams.b0 {n m : ℕ} (θ : PlantParams n m) : ℝ :=
   θ.b 0
 
 export PlantParams (aCoeff bCoeff b0)
@@ -552,7 +552,7 @@ noncomputable def PlantParams.toVec {n m : ℕ} (θ : PlantParams n m) :
     if h : i.1 < n then θ.a ⟨i.1, h⟩ else θ.b ⟨i.1 - n, by omega⟩
 
 /-- Inverse coordinate map from $\mathbb{R}^{n+m+1}$ to `PlantParams n m`. -/
-def PlantParams.ofVec {n m : ℕ} (v : EuclideanSpace ℝ (Fin (n + m + 1))) :
+@[expose] def PlantParams.ofVec {n m : ℕ} (v : EuclideanSpace ℝ (Fin (n + m + 1))) :
     PlantParams n m where
   a := fun i ↦ v.ofLp ⟨i.1, by omega⟩
   b := fun i ↦ v.ofLp ⟨n + i.1, by omega⟩
@@ -651,7 +651,8 @@ theorem PlantParams.continuous_b0 {n m : ℕ} :
 
 /-- Discrete-time LTI plant difference equation at time $t \in \mathbb{Z}$ with delay $d$:
 $\sum_{i=0}^n a_i y(t - i) = \sum_{i=0}^m b_i u(t - d - i) + w(t)$. -/
-def SatisfiesPlant {n m : ℕ} (d : ℕ) (θ : PlantParams n m) (y u w : ℤ → ℝ) (t : ℤ) : Prop :=
+@[expose] def SatisfiesPlant {n m : ℕ} (d : ℕ) (θ : PlantParams n m) (y u w : ℤ → ℝ)
+    (t : ℤ) : Prop :=
   ∑ i ∈ Finset.range (n + 1), θ.aCoeff i * y (t - i) =
     (∑ i ∈ Finset.range (m + 1), θ.bCoeff i * u (t - d - i)) + w t
 
@@ -700,7 +701,7 @@ noncomputable def plantPolyA {n m : ℕ} (θ : PlantParams n m) : Polynomial ℝ
   ∑ i ∈ Finset.range (n + 1), C (θ.aCoeff i) * X ^ (n - i)
 
 /-- Reciprocal input polynomial $z^m \mathbf{B}(z^{-1}) = \sum_{i=0}^m b_i z^{m - i}$. -/
-noncomputable def plantPolyB {n m : ℕ} (θ : PlantParams n m) : Polynomial ℝ :=
+@[expose] noncomputable def plantPolyB {n m : ℕ} (θ : PlantParams n m) : Polynomial ℝ :=
   ∑ i ∈ Finset.range (m + 1), C (θ.bCoeff i) * X ^ (m - i)
 
 /-! ### Reference model and tracking errors -/
@@ -715,13 +716,13 @@ structure RefModelParams (n' d : ℕ) where
 
 /-- Extended denominator coefficient sequence $l_i$ ($i \in \mathbb{N}$), with $l_0 = 1$,
 $l_{i+1} = l(i)$ for $i < n'$, and $l_i = 0$ for $i > n'$. -/
-def RefModelParams.lCoeff {n' d : ℕ} (ref : RefModelParams n' d) : ℕ → ℝ
+@[expose] def RefModelParams.lCoeff {n' d : ℕ} (ref : RefModelParams n' d) : ℕ → ℝ
   | 0 => 1
   | i + 1 => if h : i < n' then ref.l ⟨i, h⟩ else 0
 
 /-- Extended numerator coefficient sequence $h_i$ ($i \in \mathbb{N}$), with $h_i = h(i)$ for
 $i \le n' - d$ and $h_i = 0$ for $i > n' - d$. -/
-def RefModelParams.hCoeff {n' d : ℕ} (ref : RefModelParams n' d) (i : ℕ) : ℝ :=
+@[expose] def RefModelParams.hCoeff {n' d : ℕ} (ref : RefModelParams n' d) (i : ℕ) : ℝ :=
   if h : i < n' - d + 1 then ref.h ⟨i, h⟩ else 0
 
 export RefModelParams (lCoeff hCoeff)
@@ -744,7 +745,7 @@ theorem RefModelParams.lCoeff_of_gt {n' d : ℕ} (ref : RefModelParams n' d) {i 
     simp [hnot]
 
 /-- Weighted system output $\overline{y}(t) = \sum_{j=0}^{n'} l_j y(t - j)$. -/
-def weightedOutput {n' d : ℕ} (ref : RefModelParams n' d) (y : ℤ → ℝ) (t : ℤ) : ℝ :=
+@[expose] def weightedOutput {n' d : ℕ} (ref : RefModelParams n' d) (y : ℤ → ℝ) (t : ℤ) : ℝ :=
   ∑ j ∈ Finset.range (n' + 1), ref.lCoeff j * y (t - j)
 
 /-- Expansion $\overline{y}(t) = y(t) + \sum_{j=1}^{n'} l_j y(t - j)$ splitting off the leading
@@ -762,22 +763,24 @@ theorem weightedOutput_eq {n' d : ℕ} (ref : RefModelParams n' d) (y : ℤ → 
 
 /-- Discrete-time reference model difference equation at time $t \in \mathbb{Z}$:
 $\overline{y}^*(t) = \sum_{i=0}^{n'-d} h_i r(t - d - i)$. -/
-def SatisfiesRefModel {n' d : ℕ} (ref : RefModelParams n' d) (yStar r : ℤ → ℝ) (t : ℤ) : Prop :=
+@[expose] def SatisfiesRefModel {n' d : ℕ} (ref : RefModelParams n' d) (yStar r : ℤ → ℝ)
+    (t : ℤ) : Prop :=
   weightedOutput ref yStar t =
     ∑ i ∈ Finset.range (n' - d + 1), ref.hCoeff i * r (t - d - i)
 
 /-- Reciprocal reference denominator polynomial
 $z^{n'} \mathbf{L}(z^{-1}) = \sum_{i=0}^{n'} l_i z^{n' - i}$. -/
-noncomputable def refPolyL {n' d : ℕ} (ref : RefModelParams n' d) : Polynomial ℝ :=
+@[expose] noncomputable def refPolyL {n' d : ℕ} (ref : RefModelParams n' d) : Polynomial ℝ :=
   ∑ i ∈ Finset.range (n' + 1), C (ref.lCoeff i) * X ^ (n' - i)
 
 /-- The output tracking error $\varepsilon(t) = y(t) - y^*(t)$. -/
-def trackingError (y yStar : ℤ → ℝ) (t : ℤ) : ℝ :=
+@[expose] def trackingError (y yStar : ℤ → ℝ) (t : ℤ) : ℝ :=
   y t - yStar t
 
 /-- The auxiliary (filtered) tracking error
 $\overline{\varepsilon}(t) = \overline{y}(t) - \overline{y}^*(t)$. -/
-def auxTrackingError {n' d : ℕ} (ref : RefModelParams n' d) (y yStar : ℤ → ℝ) (t : ℤ) : ℝ :=
+@[expose] def auxTrackingError {n' d : ℕ} (ref : RefModelParams n' d) (y yStar : ℤ → ℝ)
+    (t : ℤ) : ℝ :=
   weightedOutput ref y t - weightedOutput ref yStar t
 
 /-- Linearity of `weightedOutput` expressing the auxiliary tracking error as the weighted output
@@ -790,7 +793,7 @@ theorem auxTrackingError_eq_weightedOutput_trackingError {n' d : ℕ} (ref : Ref
 
 /-- The $d$-step-ahead reference model specialization with $\mathbf{L}(z^{-1}) = 1$ ($l_j = 0$)
 and $\mathbf{H}(z^{-1}) = 1$ ($h_0 = 1$, $h_i = 0$ for $i \ge 1$). -/
-def dStepAheadRefModel (n' d : ℕ) : RefModelParams n' d where
+@[expose] def dStepAheadRefModel (n' d : ℕ) : RefModelParams n' d where
   l := fun _ ↦ 0
   h := fun i ↦ if i.1 = 0 then 1 else 0
 
@@ -820,14 +823,14 @@ theorem satisfiesRefModel_dStepAhead_iff {n' d : ℕ} (hd : d ≤ n') (yStar r :
 
 /-- Predicate asserting that every complex root of a real polynomial $P$ lies strictly inside the
 open unit disk $\{z \in \mathbb{C} \mid |z| < 1\}$. -/
-def HasRootsInOpenUnitDisk (P : Polynomial ℝ) : Prop :=
+@[expose] def HasRootsInOpenUnitDisk (P : Polynomial ℝ) : Prop :=
   ∀ z : ℂ, Polynomial.aeval z P = 0 → ‖z‖ < 1
 
 /-- Admissibility predicate for the plant parameter set $\mathcal{S}_{ab}$:
 $\mathcal{S}_{ab}$ is nonempty and compact, every $\theta \in \mathcal{S}_{ab}$ has $b_0 \ne 0$
 and minimum-phase numerator polynomial $z^m \mathbf{B}(z^{-1})$, and $b_0$ has constant sign across
 $\mathcal{S}_{ab}$. -/
-def IsAdmissiblePlantSet {n m : ℕ} (S_ab : Set (PlantParams n m)) : Prop :=
+@[expose] def IsAdmissiblePlantSet {n m : ℕ} (S_ab : Set (PlantParams n m)) : Prop :=
   IsCompact S_ab ∧ S_ab.Nonempty ∧
     (∀ θ ∈ S_ab, θ.b0 ≠ 0 ∧ HasRootsInOpenUnitDisk (plantPolyB θ)) ∧
     (∀ θ₁ ∈ S_ab, ∀ θ₂ ∈ S_ab, 0 < θ₁.b0 * θ₂.b0)
@@ -860,8 +863,8 @@ def divCoeffF {n m n' d : ℕ} (θ : PlantParams n m) (ref : RefModelParams n' d
 
 @[simp]
 theorem divCoeffF_zero {n m n' d : ℕ} (θ : PlantParams n m) (ref : RefModelParams n' d) :
-    divCoeffF θ ref 0 = 1 := by
-  rw [divCoeffF]
+    divCoeffF θ ref 0 = 1 :=
+  divCoeffF.eq_1 θ ref
 
 /-- Unfolding recurrence for `divCoeffF` at $k + 1$. -/
 theorem divCoeffF_succ {n m n' d : ℕ} (θ : PlantParams n m) (ref : RefModelParams n' d) (k : ℕ) :
@@ -908,7 +911,8 @@ theorem sum_divCoeffF_mul_aCoeff_eq_lCoeff {n m n' d : ℕ} (θ : PlantParams n 
 
 /-- Remainder coefficients $\alpha_i = l_{d+i} - \sum_{k=0}^{d-1} f_k a_{d+i-k}$ from the
 $d$-step polynomial division of $\mathbf{L}(z^{-1})$ by $\mathbf{A}(z^{-1})$. -/
-def alphaCoeff {n m n' d : ℕ} (θ : PlantParams n m) (ref : RefModelParams n' d) (i : ℕ) : ℝ :=
+@[expose] def alphaCoeff {n m n' d : ℕ} (θ : PlantParams n m) (ref : RefModelParams n' d)
+    (i : ℕ) : ℝ :=
   ref.lCoeff (d + i) - ∑ k ∈ Finset.range d, divCoeffF θ ref k * θ.aCoeff (d + i - k)
 
 /-- For $1 \le d$, $n' \le n$, and $i \ge n$, the remainder coefficient $\alpha_i$ vanishes. -/
@@ -924,7 +928,8 @@ theorem alphaCoeff_eq_zero_of_ge {n m n' d : ℕ} (θ : PlantParams n m) (ref : 
 
 /-- Product coefficients $\beta_r = \sum_{k=0}^{\min(d-1, r)} f_k b_{r-k}$ of
 $\boldsymbol{\beta}(z^{-1}) = \mathbf{F}(z^{-1}) \mathbf{B}(z^{-1})$. -/
-def betaCoeff {n m n' d : ℕ} (θ : PlantParams n m) (ref : RefModelParams n' d) (r : ℕ) : ℝ :=
+@[expose] def betaCoeff {n m n' d : ℕ} (θ : PlantParams n m) (ref : RefModelParams n' d)
+    (r : ℕ) : ℝ :=
   ∑ k ∈ Finset.range d, if k ≤ r then divCoeffF θ ref k * θ.bCoeff (r - k) else 0
 
 /-- The leading predictor input coefficient satisfies $\beta_0 = b_0$ whenever $d \ge 1$. -/
@@ -1311,8 +1316,8 @@ theorem inner_regressorVec_predictorParam {n m n' d : ℕ} (θ : PlantParams n m
 
 /-- The filtered disturbance signal $\overline{w}(t) = \sum_{k=0}^{d-1} f_k w(t + d - k)$ in the
 predictor-form plant model. -/
-def filteredDisturbance {n m n' d : ℕ} (θ : PlantParams n m) (ref : RefModelParams n' d)
-    (w : ℤ → ℝ) (t : ℤ) : ℝ :=
+@[expose] def filteredDisturbance {n m n' d : ℕ} (θ : PlantParams n m)
+    (ref : RefModelParams n' d) (w : ℤ → ℝ) (t : ℤ) : ℝ :=
   ∑ k ∈ Finset.range d, divCoeffF θ ref k * w (t + d - k)
 
 @[simp]
@@ -1426,7 +1431,7 @@ theorem continuous_predictorParam {n m n' d : ℕ} (ref : RefModelParams n' d) :
 
 /-- The image set $\mathcal{S}_{\alpha\beta} = \{\theta^*(\theta) \mid \theta \in \mathcal{S}_{ab}\}
 \subseteq \mathbb{R}^{n+m+d}$ of admissible predictor parameters. -/
-noncomputable def predictorParamSet {n m n' d : ℕ} (S_ab : Set (PlantParams n m))
+@[expose] noncomputable def predictorParamSet {n m n' d : ℕ} (S_ab : Set (PlantParams n m))
     (ref : RefModelParams n' d) :
     Set (EuclideanSpace ℝ (Fin (n + m + d))) :=
   (fun θ ↦ predictorParam θ ref) '' S_ab
@@ -1440,7 +1445,7 @@ theorem isCompact_predictorParamSet {n m n' d : ℕ} {S_ab : Set (PlantParams n 
 
 /-- The $(n + 1)$-th coordinate (0-indexed coordinate $n$, corresponding to $\beta_0$) of a
 predictor vector $v \in \mathbb{R}^{n+m+d}$ when $d \ge 1$. -/
-def beta0Coord {n m d : ℕ} (hd : 1 ≤ d) (v : EuclideanSpace ℝ (Fin (n + m + d))) : ℝ :=
+@[expose] def beta0Coord {n m d : ℕ} (hd : 1 ≤ d) (v : EuclideanSpace ℝ (Fin (n + m + d))) : ℝ :=
   v.ofLp ⟨n, by omega⟩
 
 /-- Continuity of the $\beta_0$-coordinate projection $v \mapsto \mathrm{beta0Coord}(v)$. -/
@@ -1459,7 +1464,7 @@ theorem beta0Coord_predictorParam {n m n' d : ℕ} (hd : 1 ≤ d) (θ : PlantPar
 /-- Admissibility predicate for a convex compact predictor parameter domain
 $\mathcal{S} \subseteq \mathbb{R}^{n+m+d}$ containing $\mathcal{S}_{\alpha\beta}$ on which the
 $\beta_0$-coordinate never vanishes. -/
-def IsAdmissiblePredictorSet {n m d : ℕ} (hd : 1 ≤ d)
+@[expose] def IsAdmissiblePredictorSet {n m d : ℕ} (hd : 1 ≤ d)
     (S_αβ S : Set (EuclideanSpace ℝ (Fin (n + m + d)))) : Prop :=
   IsCompact S ∧ Convex ℝ S ∧ S_αβ ⊆ S ∧ ∀ v ∈ S, beta0Coord hd v ≠ 0
 

@@ -280,8 +280,8 @@ structure TimedPoint (X : Type*) where
 
 /-- The lifetime of any timed point equals the window duration `W`. -/
 theorem expTime_sub_arrTime {X : Type*} (W : ℝ) (p : TimedPoint X) :
-    expTime W p - p.arrTime = W := by
-  simp [expTime]
+    expTime W p - p.arrTime = W :=
+  add_sub_cancel_left p.arrTime W
 
 /-- Strict monotonicity of expiration time in arrival time. -/
 theorem expTime_lt_expTime_iff {X : Type*} {W : ℝ} {p q : TimedPoint X} :

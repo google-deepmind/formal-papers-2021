@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alexander P. Kartun-Giles, Kostas Koufos,
-   Nicolas Privault, "Connectivity of 1d random geometric graphs", arXiv:2105.07731 (v1),
+   Nicolas Privault, "Connectivity of 1d random geometric graphs", arXiv:2105.07731 (v2),
    https://arxiv.org/abs/2105.07731. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import Mathlib.Tactic.Ring
 This module formalizes under standard Lean axioms the formal power series machinery, restricted
 integer partition generating functions, Gaussian $q$-binomial identities, and negative-binomial
 finite product expansions used in the connectivity analysis of one-dimensional random geometric
-graphs (`arXiv:2105.07731v1`).
+graphs (`arXiv:2105.07731v2`).
 
 ## Main declarations
 

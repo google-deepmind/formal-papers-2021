@@ -45,7 +45,7 @@ approximation machinery used for integral-average majorization and log-majorizat
 
 ## Source correspondence
 
-Read against `TProd_Major_Ind_v3.tex` (`arXiv:2109.10880v1`):
+Read against `TProd_Major_Ind_v3.tex` (`arXiv:2109.10880v2`):
 
 * Line 783 convention (`log 0 = -∞`, `exp(-∞) = 0`) and `\label{eq:35}`--`\label{eq:42}`:
   `expIntegralLog`, `tendsto_exp_integral_log_add`, `exists_convex_comb_integral_approx`,

@@ -32,7 +32,7 @@ boundedness and Kurdyka--Łojasiewicz assumptions, sure weak convergence, almost
 convergence and polynomial convergence rates for Random Reshuffling (`RR`) and the Shuffled
 Proximal Point Method (`PPM`), and a 2D nonconvex finite-sum joint non-vacuity witness from Xiao
 Li, Andre Milzarek, and Junwen Qiu, *Convergence of Random Reshuffling Under The
-Kurdyka-{\L}ojasiewicz Inequality* (`arXiv:2110.04926v1`).
+Kurdyka-{\L}ojasiewicz Inequality* (`arXiv:2110.04926v4`).
 
 ## Main declarations
 

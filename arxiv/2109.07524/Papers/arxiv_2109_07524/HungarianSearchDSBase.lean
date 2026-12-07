@@ -91,15 +91,15 @@ def hsKeyE3 (inst : BicliqueInstance nS nT) (σR : LeftV nS nT → ℤ) (σB : R
     (ofLex (hsKeyB1 σB u)).2 = u.val + 1 := by rfl
 @[simp] theorem hsKeyE2_fst (inst : BicliqueInstance nS nT) (σR : LeftV nS nT → ℤ)
     (σB : RightV nS nT → ℤ) (u : Fin nS) :
-    (ofLex (hsKeyE2 inst σR σB u)).1 = (inst.wE2 u : ℤ) - σR (Sum.inl u) - σB (Sum.inr u) := by
-  rfl
+    (ofLex (hsKeyE2 inst σR σB u)).1 =
+      (inst.wE2 u : ℤ) - σR (Sum.inl u) - σB (Sum.inr u) := by rfl
 @[simp] theorem hsKeyE2_snd (inst : BicliqueInstance nS nT) (σR : LeftV nS nT → ℤ)
     (σB : RightV nS nT → ℤ) (u : Fin nS) :
     (ofLex (hsKeyE2 inst σR σB u)).2 = 2 * u.val := by rfl
 @[simp] theorem hsKeyE3_fst (inst : BicliqueInstance nS nT) (σR : LeftV nS nT → ℤ)
     (σB : RightV nS nT → ℤ) (v : Fin nT) :
-    (ofLex (hsKeyE3 inst σR σB v)).1 = (inst.wE3 v : ℤ) - σR (Sum.inr v) - σB (Sum.inl v) := by
-  rfl
+    (ofLex (hsKeyE3 inst σR σB v)).1 =
+      (inst.wE3 v : ℤ) - σR (Sum.inr v) - σB (Sum.inl v) := by rfl
 @[simp] theorem hsKeyE3_snd (inst : BicliqueInstance nS nT) (σR : LeftV nS nT → ℤ)
     (σB : RightV nS nT → ℤ) (v : Fin nT) :
     (ofLex (hsKeyE3 inst σR σB v)).2 = 2 * v.val + 1 := by rfl
@@ -135,18 +135,27 @@ theorem hsKeyB1_inj (σB : RightV nS nT → ℤ) : Function.Injective (hsKeyB1 �
   Fin.ext (by have h2 := congrArg (fun x => (ofLex x).2) h; simp only [hsKeyB1_snd] at h2; omega)
 
 theorem hsKeyE2_inj (inst : BicliqueInstance nS nT) (σR : LeftV nS nT → ℤ)
-    (σB : RightV nS nT → ℤ) : Function.Injective (hsKeyE2 inst σR σB) := fun _ _ h =>
-  Fin.ext (by have h2 := congrArg (fun x => (ofLex x).2) h; simp only [hsKeyE2_snd] at h2; omega)
+    (σB : RightV nS nT → ℤ) : Function.Injective (hsKeyE2 inst σR σB) := fun u₁ u₂ h =>
+  Fin.ext (by
+    have h2 := congrArg (fun x => (ofLex x).2)
+      (h : hsKeyE2 inst σR σB u₁ = hsKeyE2 inst σR σB u₂)
+    simp only [hsKeyE2_snd] at h2
+    omega)
 
 theorem hsKeyE3_inj (inst : BicliqueInstance nS nT) (σR : LeftV nS nT → ℤ)
-    (σB : RightV nS nT → ℤ) : Function.Injective (hsKeyE3 inst σR σB) := fun _ _ h =>
-  Fin.ext (by have h2 := congrArg (fun x => (ofLex x).2) h; simp only [hsKeyE3_snd] at h2; omega)
+    (σB : RightV nS nT → ℤ) : Function.Injective (hsKeyE3 inst σR σB) := fun v₁ v₂ h =>
+  Fin.ext (by
+    have h2 := congrArg (fun x => (ofLex x).2)
+      (h : hsKeyE3 inst σR σB v₁ = hsKeyE3 inst σR σB v₂)
+    simp only [hsKeyE3_snd] at h2
+    omega)
 
 theorem hsKeyE2_ne_hsKeyE3 (inst : BicliqueInstance nS nT) (σR : LeftV nS nT → ℤ)
     (σB : RightV nS nT → ℤ) (u : Fin nS) (v : Fin nT) :
     hsKeyE2 inst σR σB u ≠ hsKeyE3 inst σR σB v := fun h => by
-  have := congrArg (fun x => (ofLex x).2) h
-  simp only [hsKeyE2_snd, hsKeyE3_snd] at this
+  have h2 := congrArg (fun x => (ofLex x).2)
+    (h : hsKeyE2 inst σR σB u = hsKeyE3 inst σR σB v)
+  simp only [hsKeyE2_snd, hsKeyE3_snd] at h2
   omega
 
 /-- Value of a paired two-heap component (`E₁` or bi-clique `k`): `w + min(hR) + min(hB)` when
@@ -294,8 +303,7 @@ def hsTreeBound (inst : BicliqueInstance nS nT) : ℕ :=
   2 * Nat.log 2 (inst.coverSize + nS + nT + 3) + 1
 
 theorem hsTreeBound_eq (inst : BicliqueInstance nS nT) :
-    hsTreeBound inst = 2 * Nat.log 2 (inst.coverSize + nS + nT + 3) + 1 := by
-  rfl
+    hsTreeBound inst = 2 * Nat.log 2 (inst.coverSize + nS + nT + 3) + 1 := by rfl
 
 end HeapKeysAndSync
 
@@ -314,15 +322,22 @@ def buildHS1BHeap (nS nT : ℕ) (σB : RightV nS nT → ℤ) : AVLTree MatchKey 
   avlInsertMany ((List.finRange nS).map (hsKeyB1 σB)) .nil
 
 theorem valid_buildHSBHeap (inst : BicliqueInstance nS nT) (σB : RightV nS nT → ℤ)
-    (k : Fin inst.cliques.length) : (buildHSBHeap inst σB k).1.Valid :=
-  valid_avlInsertMany _ AVLTree.valid_nil
+    (k : Fin inst.cliques.length) : (buildHSBHeap inst σB k).1.Valid := by
+  dsimp only [buildHSBHeap]
+  exact valid_avlInsertMany
+    (((List.finRange nT).filter fun v => decide (v ∈ (inst.cliques.get k).Q)).map (hsKeyB0 σB))
+    AVLTree.valid_nil
 
 theorem elements_buildHSBHeap (inst : BicliqueInstance nS nT) (σB : RightV nS nT → ℤ)
     (k : Fin inst.cliques.length) :
     (buildHSBHeap inst σB k).1.elements = (inst.cliques.get k).Q.image (hsKeyB0 σB) := by
   simp only [buildHSBHeap, elements_avlInsertMany, AVLTree.elements_nil, Finset.empty_union]
-  ext x
-  simp [List.mem_toFinset]
+  have hQ : (inst.cliques.get k).Q.image (hsKeyB0 σB) =
+      (((List.finRange nT).filter fun v => decide (v ∈ (inst.cliques.get k).Q)).map
+        (hsKeyB0 σB)).toFinset := by
+    ext x
+    simp [List.mem_toFinset]
+  exact hQ.symm
 
 theorem visits_buildHSBHeap_le (inst : BicliqueInstance nS nT) (σB : RightV nS nT → ℤ)
     (k : Fin inst.cliques.length) :

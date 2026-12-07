@@ -10,6 +10,7 @@ module
    Lean 4; no endorsement by the original author is implied.
    See README.md. -/
 
+public import Papers.arxiv_2109_05004.BlindCone
 public import Papers.arxiv_2109_05004.BoltzmannExample
 public import Papers.arxiv_2109_05004.InteractionMorawetz
 public import Papers.arxiv_2109_05004.InteractionUncertainty
@@ -37,7 +38,7 @@ instantiation under standard Lean axioms (`propext`, `Classical.choice`, `Quot.s
   `Papers.arxiv_2109_05004.IsMesoscopicSolution.twoParticleTotalMass_eq`,
   `Papers.arxiv_2109_05004.IsMesoscopicSolution.tendsto_twoParticleTotalMass_cesaro`:
   two-particle phase-space mass integrated over a bundle `S`, full two-particle mass, conservation
-  of `M(0)²`, and Cesàro time-average identity (Equation (4.1) `\label{m^2}`).
+  of `M(0)²`, and Cesàro time-average identity (Equation (4.1)).
 * `Papers.arxiv_2109_05004.IsMesoscopicSolution.integrableOn_nearComplementMass`,
   `Papers.arxiv_2109_05004.IsMesoscopicSolution.tendsto_nearComplementMass_cesaro`:
   global time integrability on `(0, ∞)` and Cesàro vanishing of two-particle interactions in the
@@ -47,7 +48,7 @@ instantiation under standard Lean axioms (`propext`, `Classical.choice`, `Quot.s
   far-complement region `N_R(c, v)`.
 * `Papers.arxiv_2109_05004.IsMesoscopicSolution.tendsto_puncturedBlindCone_cesaro`:
   time-averaged concentration of two-particle interactions inside the punctured blind cone bundle
-  `Γ(c, v)` for all `c, v > 0` in dimension `n ≥ 2` (Theorem 4.1 `\label{conc}`).
+  `Γ(c, v)` for all `c, v > 0` (Theorem 4.1).
 * `Papers.arxiv_2109_05004.isMesoscopicInteraction_hardSphere_gaussianKineticProfile`,
   `Papers.arxiv_2109_05004.isMesoscopicSolution_gaussianKineticProfile`,
   `Papers.arxiv_2109_05004.hasSpatialLocalization_gaussianKineticProfile`,
@@ -61,24 +62,24 @@ instantiation under standard Lean axioms (`propext`, `Classical.choice`, `Quot.s
 ## Source correspondence
 
 * `main.tex` (`arXiv:2109.05004v1`):
-  - Section 4, Equation (4.1) `\label{m^2}` (lines 365–369):
+  - Section 4, Equation (4.1) (lines 365–369):
     `Papers.arxiv_2109_05004.twoParticleTotalMass`,
     `Papers.arxiv_2109_05004.IsMesoscopicSolution.twoParticleTotalMass_eq`,
     `Papers.arxiv_2109_05004.IsMesoscopicSolution.tendsto_twoParticleTotalMass_cesaro`.
-  - Section 4, Theorem 4.1 `\label{conc}` (lines 372–413):
+  - Section 4, Theorem 4.1 (lines 372–413):
     `Papers.arxiv_2109_05004.twoParticleBundleMass`,
     `Papers.arxiv_2109_05004.IsMesoscopicSolution.integrableOn_nearComplementMass`,
     `Papers.arxiv_2109_05004.IsMesoscopicSolution.tendsto_nearComplementMass_cesaro`,
     `Papers.arxiv_2109_05004.IsMesoscopicSolution.farComplementMass_le`,
     `Papers.arxiv_2109_05004.IsMesoscopicSolution.tendsto_puncturedBlindCone_cesaro`.
-  - Section 1, Definition 1.1 and Equations (1.1)–(1.3), `\label{localization}`:
+  - Section 1, Definition 1.1 and Equations (1.1)–(1.3), spatial localization:
     `Papers.arxiv_2109_05004.isMesoscopicInteraction_hardSphere_gaussianKineticProfile`,
     `Papers.arxiv_2109_05004.isMesoscopicSolution_gaussianKineticProfile`,
     `Papers.arxiv_2109_05004.hasSpatialLocalization_gaussianKineticProfile`,
     `Papers.arxiv_2109_05004.gaussianKineticProfile_concentration_and_morawetz_witness`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory
 
@@ -95,7 +96,7 @@ section TwoParticleMass
 
 /-- Two-particle phase-space interaction mass `∬_S f(x, ξ, t) f(x₀, ξ₀, t) dq` over a subset `S`
 of two-particle phase space, with `q.1 = (x₀, ξ₀)` and `q.2 = (x, ξ)`. -/
-noncomputable def twoParticleBundleMass {n : ℕ}
+@[expose] noncomputable def twoParticleBundleMass {n : ℕ}
     (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ)
     (S : Set ((EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) ×
       (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n))))
@@ -113,7 +114,7 @@ theorem twoParticleBundleMass_def {n : ℕ}
 
 /-- Total two-particle phase-space interaction mass
 `∬_{ℝ^{4n}} f(x, ξ, t) f(x₀, ξ₀, t) dq` at time `t`. -/
-noncomputable def twoParticleTotalMass {n : ℕ}
+@[expose] noncomputable def twoParticleTotalMass {n : ℕ}
     (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) (t : ℝ) : ℝ :=
   ∫ q : (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) ×
         (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)),
@@ -197,8 +198,7 @@ theorem IsMesoscopicSolution.twoParticleTotalMass_eq_add_near_add_far {n : ℕ}
     setIntegral_union hdisj₁ (measurableSet_nearComplementSet R c v)
       hint.integrableOn hint.integrableOn]
 
-/-- Equation (4.1) (`\label{m^2}`): time-averaged total two-particle mass converges to `M(0)²` as
-`T → +∞`. -/
+/-- Equation (4.1): time-averaged total two-particle mass converges to `M(0)²` as `T → +∞`. -/
 theorem IsMesoscopicSolution.tendsto_twoParticleTotalMass_cesaro {n : ℕ}
     {I : (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) →
       EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
@@ -356,8 +356,8 @@ end MeasurabilityHelpers
 section ComplementEstimates
 
 /-- Global time integrability on `(0, ∞)` of two-particle interactions in the near-complement set
-`M_R(c, v)` in dimension `n ≥ 2` for `R, v > 0`. -/
-theorem IsMesoscopicSolution.integrableOn_nearComplementMass {n : ℕ} (hn : 2 ≤ n)
+`M_R(c, v)` for `R, v > 0`. -/
+theorem IsMesoscopicSolution.integrableOn_nearComplementMass {n : ℕ}
     {I : (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) →
       EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
     {f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
@@ -369,7 +369,7 @@ theorem IsMesoscopicSolution.integrableOn_nearComplementMass {n : ℕ} (hn : 2 �
   have h_mor : IntegrableOn
       (fun t ↦ ((R + 1) / v ^ 2) * ((R + 1)⁻¹ * interactionMorawetzBallIntegral f (R + 1) t))
       (Set.Ioi (0 : ℝ)) volume :=
-    (hsol.integrableOn_interactionMorawetz hn hR').const_mul ((R + 1) / v ^ 2)
+    (hsol.integrableOn_interactionMorawetz hR').const_mul ((R + 1) / v ^ 2)
   have h_meas : AEStronglyMeasurable
       (fun t ↦ twoParticleBundleMass f (nearComplementSet R c v) t)
       (volume.restrict (Set.Ioi (0 : ℝ))) := by
@@ -424,7 +424,7 @@ theorem IsMesoscopicSolution.integrableOn_nearComplementMass {n : ℕ} (hn : 2 �
 
 /-- Cesàro time-average vanishing of two-particle interactions in `nearComplementSet R c v` as
 `T → +∞`. -/
-theorem IsMesoscopicSolution.tendsto_nearComplementMass_cesaro {n : ℕ} (hn : 2 ≤ n)
+theorem IsMesoscopicSolution.tendsto_nearComplementMass_cesaro {n : ℕ}
     {I : (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) →
       EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
     {f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
@@ -434,7 +434,7 @@ theorem IsMesoscopicSolution.tendsto_nearComplementMass_cesaro {n : ℕ} (hn : 2
       atTop (nhds 0) := by
   let g : ℝ → ℝ := fun t ↦ twoParticleBundleMass f (nearComplementSet R c v) t
   have hg_int : IntegrableOn g (Set.Ioi (0 : ℝ)) volume :=
-    hsol.integrableOn_nearComplementMass hn hR hv
+    hsol.integrableOn_nearComplementMass hR hv
   let C : ℝ := ∫ t in Set.Ioi (0 : ℝ), g t
   have h_upper : Tendsto (fun T : ℝ ↦ T⁻¹ * C) atTop (nhds 0) := by
     simpa using tendsto_inv_atTop_zero.mul_const C
@@ -507,15 +507,15 @@ theorem IsMesoscopicSolution.farComplementMass_le {n : ℕ}
 
 end ComplementEstimates
 
-/-! ### Theorem 4.1 (`\label{conc}`): Concentration of two-particle interactions -/
+/-! ### Theorem 4.1: Concentration of two-particle interactions -/
 
 section ConcentrationTheorem
 
-/-- Theorem 4.1 (`\label{conc}`, Concentration of 2-particle interactions): in Euclidean dimension
-`n ≥ 2`, for any mesoscopic kinetic solution `f` with finite initial mass, energy, and spatial
+/-- Theorem 4.1 (Concentration of 2-particle interactions):
+for any mesoscopic kinetic solution `f` with finite initial mass, energy, and spatial
 localization, and any `c > 0` and `v > 0`, the time-averaged two-particle interaction mass in the
 punctured blind cone bundle `Γ(c, v)` converges to `M(0)²` as `T → +∞`. -/
-theorem IsMesoscopicSolution.tendsto_puncturedBlindCone_cesaro {n : ℕ} (hn : 2 ≤ n)
+theorem IsMesoscopicSolution.tendsto_puncturedBlindCone_cesaro {n : ℕ}
     {I : (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) →
       EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
     {f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
@@ -548,7 +548,7 @@ theorem IsMesoscopicSolution.tendsto_puncturedBlindCone_cesaro {n : ℕ} (hn : 2
       have h3 : ε * ((2 * N + 1) / ε) = 2 * N + 1 := mul_div_cancel₀ _ hε.ne'
       nlinarith
     obtain ⟨T₁, hT₁⟩ := Metric.tendsto_atTop.mp
-      (hsol.tendsto_nearComplementMass_cesaro hn (R := R) (c := c) hR hv) (ε / 2) (half_pos hε)
+      (hsol.tendsto_nearComplementMass_cesaro (R := R) (c := c) hR hv) (ε / 2) (half_pos hε)
     refine ⟨max 1 T₁, fun T hT ↦ ?_⟩
     have hT_pos : 0 < T := lt_of_lt_of_le zero_lt_one ((le_max_left 1 T₁).trans hT)
     have hT_T₁ : T₁ ≤ T := (le_max_right 1 T₁).trans hT
@@ -670,8 +670,7 @@ theorem isMesoscopicSolution_gaussianKineticProfile :
     integrable_gaussianKineticProfile_zero,
     integrable_gaussianKineticProfile_zero_mul_norm_sq⟩
 
-/-- Spatial localization (`\label{localization}`) holds for `gaussianKineticProfile` with
-`I = 0`. -/
+/-- Spatial localization holds for `gaussianKineticProfile` with `I = 0`. -/
 theorem hasSpatialLocalization_gaussianKineticProfile :
     HasSpatialLocalization (fun _ _ _ _ ↦ 0) gaussianKineticProfile := by
   have h_zero_phase :
@@ -712,8 +711,8 @@ theorem isMesoscopicSolution_hardSphere_gaussianKineticProfile :
     integrable_gaussianKineticProfile_zero,
     integrable_gaussianKineticProfile_zero_mul_norm_sq⟩
 
-/-- Spatial localization (`\label{localization}`) holds for `gaussianKineticProfile` under the
-hard-sphere Boltzmann collision operator `hardSphereCollisionOp`. -/
+/-- Spatial localization holds for `gaussianKineticProfile` under the hard-sphere Boltzmann
+collision operator `hardSphereCollisionOp`. -/
 theorem hasSpatialLocalization_hardSphere_gaussianKineticProfile :
     HasSpatialLocalization hardSphereCollisionOp gaussianKineticProfile := by
   have h_zero_phase :
@@ -753,10 +752,10 @@ theorem gaussianKineticProfile_concentration_and_morawetz_witness :
     simp_rw [gaussianKineticProfile_apply]
     fun_prop
   refine ⟨hM,
-    fun hR ↦ hsol.interaction_morawetz_estimate (by decide : 2 ≤ 3) hR,
+    fun hR ↦ hsol.interaction_morawetz_estimate hR,
     hsol.interactionRelAngularNorm_lt (by decide : 1 ≤ 3) hloc hM,
     hsol.tendsto_interactionUncertainty_atTop_of_continuous (by decide : 1 ≤ 3) hloc hM hcont,
-    fun hc hv ↦ hsol.tendsto_puncturedBlindCone_cesaro (by decide : 2 ≤ 3) hloc hc hv⟩
+    fun hc hv ↦ hsol.tendsto_puncturedBlindCone_cesaro hloc hc hv⟩
 
 end BoltzmannMaxwellianWitness
 

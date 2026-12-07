@@ -26,7 +26,7 @@ import TauCeti.Analysis.Calculus.ParametricIntegral.Basic
 This module formalizes the higher-dimensional harmonic boundary Schwarz lemmas and their sharp
 spherical-cap extremal mappings from Sections 2 and 4 of M. Mateljević and N. Mutavdžić,
 *"The Boundary Schwarz lemma for harmonic and pluriharmonic mappings and some generalisations"*
-(`arXiv:2111.02384v1`, source `SchNM_MM_Malay.tex`):
+(`arXiv:2111.02384v5`, source `SchNM_MM_Malay.tex`):
 
 1. **Theorem 2.12 (`\label{DKalHil}`, `SchNM_MM_Malay.tex:731-774`)**: boundary radial derivative
    `limsup` and `closedBall`/`DifferentiableAt` boundary-normal lower bounds with Kalaj's

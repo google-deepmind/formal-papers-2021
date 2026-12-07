@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mingyao Cui, Linglong Dai, "Near-Field
-   Wideband Beamforming for Extremely Large Antenna Arrays", arXiv:2109.10054 (v1),
+   Wideband Beamforming for Extremely Large Antenna Arrays", arXiv:2109.10054 (v4),
    https://arxiv.org/abs/2109.10054. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -35,7 +35,7 @@ integration by parts, unconditional existence of the largest threshold root $\be
 every $\Delta \in (0, 1)$, joint non-vacuity of Lemma 3 on the Table I THz ELAA configuration, a
 Cornu-spiral counterexample showing that `fresnelGain` is not globally antitone (refuting Lemma 3
 for arbitrary roots without the tail-dominance condition), and counterexamples to three additional
-compiled formula and monotonicity discrepancies in `arXiv:2109.10054v1`.
+compiled formula and monotonicity discrepancies in `arXiv:2109.10054v4`.
 
 ## Main declarations
 
@@ -60,7 +60,7 @@ compiled formula and monotonicity discrepancies in `arXiv:2109.10054v1`.
   `Papers.arxiv_2109_10054.errata_subarray_rayleigh_lambda_sq`,
   `Papers.arxiv_2109_10054.errata_geometryLoss_strictly_increasing_on_nonneg`:
   Counterexample theorems for the compiled discrepancies at lines 832, 1473, and 1495–1497 of
-  `THz_NF_BF_maintext_single.tex` (`arXiv:2109.10054v1`).
+  `THz_NF_BF_maintext_single.tex` (`arXiv:2109.10054v4`).
 
 ## Source correspondence
 

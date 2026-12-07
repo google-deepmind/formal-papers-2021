@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shailesh Trivedi,
    "Bounded point evaluation for operators with the wandering subspace property",
-   arXiv:2109.10846 (v1), https://arxiv.org/abs/2109.10846.
+   arXiv:2109.10846 (v2), https://arxiv.org/abs/2109.10846.
    Original paper copyright (c) 2021 Shailesh Trivedi, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -21,7 +21,7 @@ import Mathlib.Analysis.Complex.RemovableSingularity
 
 Standing operator-theoretic definitions and foundational lemmas formalized under standard Lean
 axioms for Shailesh Trivedi, *Bounded point evaluation for operators with the wandering subspace
-property* (`arXiv:2109.10846v1`):
+property* (`arXiv:2109.10846v2`):
 
 1. Continuous linear restriction `restrictSubmodule` to an invariant submodule.
 2. Circular operators (`IsCircular`), rotational invariance of their spectra, and circularity of
@@ -60,15 +60,15 @@ property* (`arXiv:2109.10846v1`):
 
 ## Source correspondence
 
-* Section 1 standing definitions (`arXiv:2109.10846v1`, `main.tex`, line 412):
+* Section 1 standing definitions (`arXiv:2109.10846v2`, `main.tex`, line 412):
   `IsLeftInvertible`, `isLeftInvertible_iff_isUnit_adjoint_comp_self`, `cauchyDual`,
   `IsAnalyticOperator`.
-* Section 2 circular operators (`arXiv:2109.10846v1`, `main.tex`, line 492) and restriction
+* Section 2 circular operators (`arXiv:2109.10846v2`, `main.tex`, line 492) and restriction
   properties used in Proposition 2.7 (lines 621–624):
   `IsCircular`, `isCircular_restrictSubmodule`, `IsCircular.restrictSubmodule`,
   `IsAnalyticOperator.restrictSubmodule`,
   `IsAnalyticOperator.eq_bot_of_injective_of_finiteDimensional`.
-* Section 2 local spectral radius $r_T(x)$ (`arXiv:2109.10846v1`, `main.tex`, lines 605–606),
+* Section 2 local spectral radius $r_T(x)$ (`arXiv:2109.10846v2`, `main.tex`, lines 605–606),
   local resolvent $\rho_T(x)$ and local spectrum $\sigma_T(x)$ (line 673), and Theorem 2.9
   (lines 675–677):
   `localSpectralRadius`, `localSpectralRadius_le_spectralRadius`, `localResolvent`,

@@ -1,5 +1,7 @@
 # Formalization of *Optimal conditions for $(L_1;L_2)$ to be forcibly bigraphic*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 See `## Formalization Notes` for mathematical notes on Theorem 1.4 and Section 3.
@@ -10,7 +12,7 @@ Source: Jiyun Guo and Yuqin Zhang, *Optimal conditions for $(L_1;L_2)$ to be for
 
 - **Title**: Optimal conditions for $(L_1;L_2)$ to be forcibly bigraphic
 - **Authors**: Jiyun Guo, Yuqin Zhang
-- **Source**: https://arxiv.org/abs/2104.13068 (`arXiv:2104.13068`, `math.CO`, dated 2021-04-27; the staged source in the source archive does not record an explicit `vN` version tag)
+- **Source**: https://arxiv.org/abs/2104.13068 (`arXiv:2104.13068v1`, `math.CO`, dated 2021-04-27; the staged source in the source archive does not record an explicit `vN` version tag)
 - **Copyright**: Copyright © 2021 Jiyun Guo and Yuqin Zhang (retained under the Creative Commons Attribution 4.0 International license; no explicit copyright notice line appears in `main.tex`).
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ (legal text: https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Disclaimer of Warranties**: The source preprint and this adapted formalization are provided as-is without warranties of any kind (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).

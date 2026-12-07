@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pedro F. da Silva Júnior, "On the
-   Integrability of Pfaffian Forms on ${\mathbb R}^{n}$", arXiv:2110.08337 (v1),
+   Integrability of Pfaffian Forms on ${\mathbb R}^{n}$", arXiv:2110.08337 (v3),
    https://arxiv.org/abs/2110.08337. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -69,12 +69,12 @@ variables on open subsets of Euclidean space, under standard Lean axioms:
 
 ## Source correspondence
 
-* `arXiv:2110.08337v1`, Section 2.1, Equations (1)–(7) and Theorem 1 (`main.tex:122-173`):
+* `arXiv:2110.08337v3`, Section 2.1, Equations (1)–(7) and Theorem 1 (`main.tex:122-173`):
   `twoVarODESlope`, `integratingFactor_eq_div_pfaffianComponent`,
   `locallyIntegrableOn_fin_two`.
-* `arXiv:2110.08337v1`, Section 2.2, Equations (29)–(30) (`main.tex:360-368`):
+* `arXiv:2110.08337v3`, Section 2.2, Equations (29)–(30) (`main.tex:360-368`):
   `integrableOn_pullback_two_var_form`.
-* `arXiv:2110.08337v1`, Section 2.1, Equations (8)–(11) and Theorem 2 (`main.tex:177-208, 268`):
+* `arXiv:2110.08337v3`, Section 2.1, Equations (8)–(11) and Theorem 2 (`main.tex:177-208, 268`):
   `curl3D`, `curl3D_gradient_eq_zero`, `isInexactOn_of_curl3D_ne_zero`,
   `curl3D_smul_eq`, `inner_pfaffianVectorField_curl3D_eq_zero_of_isIntegrableOn`,
   `inner_pfaffianVectorField_curl3D_eq_zero_of_isLocallyIntegrableOn`,
@@ -83,7 +83,7 @@ variables on open subsets of Euclidean space, under standard Lean axioms:
 
 ## Formalization notes
 
-In `arXiv:2110.08337v1` (`main.tex:78, 122`), "non-singular in `B`" is parenthetically glossed as
+In `arXiv:2110.08337v3` (`main.tex:78, 122`), "non-singular in `B`" is parenthetically glossed as
 `IsNotIdenticallyNullOn`, whereas dividing by `F_2` (or `F_1`) in Equation (3) (`main.tex:139-143`)
 requires pointwise non-singularity `IsNonsingularOn ω B`. The forms `-x_2 dx_1 + x_1 dx_2` on `ℝ²`
 (`counterexample_two_vars_notIdenticallyNull`) and `-x_2 dx_1 + x_1 dx_2 + 0 dx_3` on `ℝ³`
@@ -956,7 +956,7 @@ theorem forall_clairautTerm_fin_three_eq_zero_iff
     simp [clairautTerm_apply] at h012
     fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [clairautTerm_apply] <;> linarith
 
-/-- **Theorem 2 (`arXiv:2110.08337v1`, Theorem 2)**: a smooth pointwise non-singular Pfaffian
+/-- **Theorem 2 (`arXiv:2110.08337v3`, Theorem 2)**: a smooth pointwise non-singular Pfaffian
 `1`-form `ω` in three variables on an open set `B ⊆ ℝ³` is locally integrable on `B` if and only
 if `F(x) · (∇ × F)(x) = 0` at every `x ∈ B`. -/
 theorem locallyIntegrableOn_fin_three_iff

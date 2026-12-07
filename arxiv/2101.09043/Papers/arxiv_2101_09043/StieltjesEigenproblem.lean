@@ -57,20 +57,18 @@ Zhang and Haimei Huo, *Homotopy Methods for Eigenvector-Dependent Nonlinear Eige
 ## Source correspondence
 
 * `nonlinear_eigenvalue_problem.tex`:
-  * `\label{sec 2: existence of solution}`: `minEigenvalue`, `exists_pos_solution_stieltjes`,
-    `unique_pos_solution_stieltjes`
-  * `\label{sec2: normalization solution}`: `posSolution`, `posSolution_strictMono`,
-    `continuousOn_posSolution`, `tendsto_posSolution_atTop`, `tendsto_posSolution_nhdsGT`
-  * `\label{sec 2: unique normalization solution}`: `existsUnique_pos_normalized_stieltjes`
-  * `\label{sec 2: thm-positive-eigenvector}`: `existsUnique_pos_nonlinearEigenpair1D`,
-    `existsUnique_pos_nonlinearEigenpair2D`
+  * Lemma 2.2: `minEigenvalue`, `exists_pos_solution_stieltjes`, `unique_pos_solution_stieltjes`
+  * Lemma 2.3: `posSolution`, `posSolution_strictMono`, `continuousOn_posSolution`,
+    `tendsto_posSolution_atTop`, `tendsto_posSolution_nhdsGT`
+  * Remark 2.4: `existsUnique_pos_normalized_stieltjes`
+  * Theorem 2.5: `existsUnique_pos_nonlinearEigenpair1D`, `existsUnique_pos_nonlinearEigenpair2D`
 
 ## Formalization notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open Matrix Filter Topology
 open scoped BigOperators

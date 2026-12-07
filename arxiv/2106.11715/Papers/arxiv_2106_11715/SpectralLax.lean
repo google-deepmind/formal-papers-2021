@@ -26,7 +26,7 @@ import Mathlib.Tactic
 This module formalizes the spectral $R$-matrix, the spectral Lax operator $\mathcal{L}(u)$ of
 $U'_q(\mathfrak{sl}_2)$, its FRT presentation equivalence, and its quantum determinant from the
 opening of Section 4 (`\label{sec4}`, `main.tex` lines 1453--1512)
-of Pascal Baseilhac, *Freidel--Maillet type presentations of $U_q(sl_2)$* (`arXiv:2106.11715v1`)
+of Pascal Baseilhac, *Freidel--Maillet type presentations of $U_q(sl_2)$* (`arXiv:2106.11715v2`)
 under standard Lean axioms.
 
 ## Main declarations

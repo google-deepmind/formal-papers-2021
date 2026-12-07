@@ -21,12 +21,12 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
-# Intended-Domain Non-Vacuity Witness for DPG-RR (`arXiv:2111.03820v1`)
+# Intended-Domain Non-Vacuity Witness for DPG-RR (`arXiv:2111.03820v2`)
 
 Formalizes **Example 1** (distributed binary logistic regression with cross-entropy loss) and the
 `ℓ₁`-regularized composite problem `\eqref{black_box}` of Xia Jiang, Xianlin Zeng, Jian Sun, Jie
 Chen, and Lihua Xie, *Distributed stochastic proximal algorithm with random reshuffling for
-non-smooth finite-sum optimization* (`arXiv:2111.03820v1`), coupled with a genuinely time-varying
+non-smooth finite-sum optimization* (`arXiv:2111.03820v2`), coupled with a genuinely time-varying
 `3`-agent communication network (`Matrix.lazyPeriodicFinThree`), under standard Lean axioms.
 
 ## Main declarations
@@ -56,7 +56,7 @@ non-smooth finite-sum optimization* (`arXiv:2111.03820v1`), coupled with a genui
 
 ## Source correspondence
 
-Read against `TNNLS-2021-P-19414.R1.tex` (`arXiv:2111.03820v1`):
+Read against `TNNLS-2021-P-19414.R1.tex` (`arXiv:2111.03820v2`):
 
 * `Example 1` (L537–538): distributed binary logistic regression with `Real.softplus` cross-entropy
   loss (`example1Feature`, `example1Label`, `example1Problem`).

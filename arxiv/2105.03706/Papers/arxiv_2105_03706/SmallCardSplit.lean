@@ -14,6 +14,7 @@ module
 public import Papers.arxiv_2105_03706.UpperBoundStats
 
 import Mathlib.Analysis.Real.Pi.Bounds
+import Papers.arxiv_2105_03706.GaussianCdf
 import Papers.arxiv_2105_03706.SmallCardSplitCommon
 
 /-!
@@ -22,11 +23,11 @@ import Papers.arxiv_2105_03706.SmallCardSplitCommon
 This module formalizes the random balanced-partition (coin-flip) Berry–Esseen upper bound for
 $B_k[1]$ subsets $A \subseteq \{1, \dots, n\}$ in the intermediate regime
 $k^{5/3} \le |A| < k^{5/2}$ with $\delta = \mathrm{Var}(A) / n^2 \ge \pi / 24$ from Section 2
-(`\label{thm: normal upper bound}`) of Johnston, Tait, and Timmons (`arXiv:2105.03706v2`).
+(Theorem 1.6) of Johnston, Tait, and Timmons (`arXiv:2105.03706v2`).
 
 ## Main declarations
 
-* `Papers.«arxiv-2105.03706».card_pow_le_normal_upper_bound_one_of_mid_delta_ge`: establishes
+* `Papers.arxiv_2105_03706.card_pow_le_normal_upper_bound_one_of_mid_delta_ge`: establishes
   `|A|^k ≤ ⌈k/2⌉! * ⌊k/2⌋! * √(π * k / 2) * (1 + 600 * k^(-1/3)) * n` for `10^12 ≤ k`, `1 ≤ n`,
   `k^(5/3) ≤ |A| < k^(5/2)`, and `π / 24 ≤ intVariance A / n^2` under standard Lean axioms.
 -/

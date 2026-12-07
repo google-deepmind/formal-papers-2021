@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chen Ling, Jinjie Liu, Chen Ouyang, Liqun
-   Qi, "ST-SVD Factorization and s-Diagonal Tensors", arXiv:2104.05329 (v1),
+   Qi, "ST-SVD Factorization and s-Diagonal Tensors", arXiv:2104.05329 (v3),
    https://arxiv.org/abs/2104.05329. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -55,7 +55,7 @@ the Kilmer–Martin tensor-tensor product (`tProd`), and the orthogonal tensor g
 
 ## Source correspondence
 
-Corresponds to `LLOQnew.tex` (`arXiv:2104.05329v1`), Section 2
+Corresponds to `LLOQnew.tex` (`arXiv:2104.05329v3`), Section 2
 ("Preliminaries", lines 153–184):
 * Lines 156–157 (`T(m, n, p)`, frontal slices `A^{(k)}`, entries `A(i, j, k)`): `Tensor3`,
   `frontalSlice`, `frontalSliceLinearEquiv`, `diagTube`.

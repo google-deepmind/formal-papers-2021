@@ -24,7 +24,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 # Bounds on the Sombor Coindex of Graph Operations
 
 Formalization (under standard Lean axioms) of Section 5 of Phanjoubam Chinglensana and
-Sainkupar Mn Mawiong, *"On Sombor coindex of graphs"* (`arXiv:2109.03108v1`,
+Sainkupar Mn Mawiong, *"On Sombor coindex of graphs"* (`arXiv:2109.03108v2`,
 `main.tex` lines 271–358), on canonical `SimpleGraph` carriers
 with `SimpleGraph.somborCoindex` from `PaperLib.Combinatorics.TopologicalIndex.Coindex`.
 

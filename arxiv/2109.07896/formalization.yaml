@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2109.07896"
-  description: "Lean 4 formalization of \"Distributionally Robust Optimal Power Flow with Contextual Information\" (arXiv:2109.07896v2)."
+  description: "Lean 4 formalization of \"Distributionally Robust Optimal Power Flow with Contextual Information\" (arXiv:2109.07896v3)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2109.07896"
     source_category: "arxiv"
     arxiv: "2109.07896"
-    arxiv_version: "v2"
+    arxiv_version: "v3"
     submitted_date: "2021-09-16"
     updated_date: "2022-10-04"
 

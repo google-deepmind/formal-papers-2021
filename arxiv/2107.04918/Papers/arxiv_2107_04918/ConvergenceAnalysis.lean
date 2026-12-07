@@ -34,7 +34,7 @@ Formalizes the convergence theorems of Section 3 (`thm:convergence`, `cor:conver
    (`0 < ε_opt = ε_0, 0 = ν_opt = ν_0`).
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 open scoped InnerProductSpace Pointwise ENNReal NNReal
@@ -53,6 +53,7 @@ abbrev StepSample (H : Type*) [NormedAddCommGroup H] (m : ℕ) :=
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
 /-- Finite-horizon product probability measure on `Fin k → StepSample H m`. -/
+@[expose]
 noncomputable def prefixMeasure [MeasureSpace H] (m k : ℕ) :
     Measure (Fin k → StepSample H m) :=
   Measure.pi (fun _ : Fin k ↦ stepSampleMeasure m)
@@ -63,6 +64,7 @@ instance instIsProbabilityMeasurePrefix [MeasureSpace H] [BorelSpace H]
   dsimp [prefixMeasure]; infer_instance
 
 /-- Canonical zero-padded extension of a length-`k` sample prefix to `ℕ → StepSample H m`. -/
+@[expose]
 def extendPrefix (m k : ℕ) (u : Fin k → StepSample H m) : ℕ → StepSample H m :=
   fun n ↦ if h : n < k then u ⟨n, h⟩ else fun _ ↦ ⟨0, Metric.mem_closedBall_self zero_le_one⟩
 
@@ -92,9 +94,9 @@ structure IsAdaptedGSRun [MeasurableSpace H] [BorelSpace H]
   meas_x : ∀ k, Measurable (fun ω ↦ (R ω).x k)
   meas_eps : ∀ k, Measurable (fun ω ↦ (R ω).eps k)
   meas_nu : ∀ k, Measurable (fun ω ↦ (R ω).nu k)
-  meas_active : ∀ k, MeasurableSet {ω | (R ω).active k}
+  meas_active : ∀ k, MeasurableSet {ω | k ∈ (R ω).active}
   nonanticipating : ∀ k ω₁ ω₂, (∀ j < k, ω₁ j = ω₂ j) →
-    ((R ω₁).active k ↔ (R ω₂).active k) ∧
+    (k ∈ (R ω₁).active ↔ k ∈ (R ω₂).active) ∧
     (R ω₁).x k = (R ω₂).x k ∧
     (R ω₁).eps k = (R ω₂).eps k ∧
     (R ω₁).nu k = (R ω₂).nu k
@@ -104,7 +106,7 @@ lemma IsAdaptedGSRun.prefix_congr [MeasurableSpace H] [BorelSpace H]
     {R : (ℕ → StepSample H P.m) → GSRun f D P} (hR : IsAdaptedGSRun R)
     {k : ℕ} {u : Fin k → StepSample H P.m} {ω : ℕ → StepSample H P.m}
     (hu : (fun j : Fin k ↦ ω j.1) = u) :
-    ((R ω).active k ↔ (R (extendPrefix P.m k u)).active k) ∧
+    (k ∈ (R ω).active ↔ k ∈ (R (extendPrefix P.m k u)).active) ∧
     (R ω).x k = (R (extendPrefix P.m k u)).x k ∧
     (R ω).eps k = (R (extendPrefix P.m k u)).eps k ∧
     (R ω).nu k = (R (extendPrefix P.m k u)).nu k :=
@@ -199,14 +201,14 @@ theorem ae_forall_active_sample_mem_D [MeasureSpace H] [BorelSpace H]
     [(volume : Measure H).IsAddHaarMeasure]
     {f : H → ℝ} {D : Set H} (hH : SatisfiesHypothesisH f D) {P : GSParams H}
     {R : (ℕ → StepSample H P.m) → GSRun f D P} (hR : IsAdaptedGSRun R) :
-    ∀ᵐ ω ∂(gsProductMeasure (H := H) P.m), ∀ k i, (R ω).active k → (R ω).sample k i ∈ D := by
+    ∀ᵐ ω ∂(gsProductMeasure (H := H) P.m), ∀ k i, k ∈ (R ω).active → (R ω).sample k i ∈ D := by
   rw [ae_all_iff]
   intro k
   rw [ae_all_iff]
   intro i
   let A : Set (Fin (k + 1) → StepSample H P.m) :=
     {v | let u : Fin k → StepSample H P.m := Fin.init v
-      (R (extendPrefix P.m k u)).active k ∧
+      k ∈ (R (extendPrefix P.m k u)).active ∧
       (R (extendPrefix P.m k u)).x k +
         (R (extendPrefix P.m k u)).eps k • (v (Fin.last k) i).1 ∉ D}
   have hmeas_ext : Measurable (fun v : Fin (k + 1) → StepSample H P.m ↦
@@ -214,7 +216,7 @@ theorem ae_forall_active_sample_mem_D [MeasureSpace H] [BorelSpace H]
     (measurable_extendPrefix P.m k).comp
       (Measurable.of_eval fun j ↦ measurable_pi_apply j.castSucc)
   have hmeas_act : MeasurableSet
-      {v : Fin (k + 1) → StepSample H P.m | (R (extendPrefix P.m k (Fin.init v))).active k} :=
+      {v : Fin (k + 1) → StepSample H P.m | k ∈ (R (extendPrefix P.m k (Fin.init v))).active} :=
     hR.meas_active k |>.preimage hmeas_ext
   have hmeas_pt : Measurable (fun v : Fin (k + 1) → StepSample H P.m ↦
       (R (extendPrefix P.m k (Fin.init v))).x k +
@@ -227,7 +229,7 @@ theorem ae_forall_active_sample_mem_D [MeasureSpace H] [BorelSpace H]
     exact hx.add (heps.smul hz)
   have hA_meas : MeasurableSet A :=
     hmeas_act.inter (hH.isOpen_D.isClosed_compl.measurableSet.preimage hmeas_pt)
-  have hsub : {ω : ℕ → StepSample H P.m | ¬ ((R ω).active k → (R ω).sample k i ∈ D)} ⊆
+  have hsub : {ω : ℕ → StepSample H P.m | ¬ (k ∈ (R ω).active → (R ω).sample k i ∈ D)} ⊆
       (fun ω (j : Fin (k + 1)) ↦ ω j.1) ⁻¹' A := by
     intro ω hω
     push Not at hω
@@ -248,7 +250,7 @@ theorem ae_forall_active_sample_mem_D [MeasureSpace H] [BorelSpace H]
     intro u
     dsimp [A]
     simp only [Fin.init_snoc, Fin.snoc_last]
-    by_cases hact_u : (R (extendPrefix P.m k u)).active k
+    by_cases hact_u : k ∈ (R (extendPrefix P.m k u)).active
     · set Ru := R (extendPrefix P.m k u)
       have heps_ne : Ru.eps k ≠ 0 := (Ru.eps_pos k hact_u).ne'
       let S_bad : Set H := (Ru.eps k • ·) ⁻¹' ((-Ru.x k) +ᵥ Dᶜ)
@@ -270,7 +272,7 @@ theorem ae_forall_active_sample_mem_D [MeasureSpace H] [BorelSpace H]
       let s_all : Fin P.m → Set (Metric.closedBall (0 : H) 1) :=
         fun j ↦ if j = i then {w | w.1 ∈ S_bad} else univ
       have hfiber_eq : {z : StepSample H P.m |
-          Ru.active k ∧ Ru.x k + Ru.eps k • (z i).1 ∉ D} = Set.pi univ s_all := by
+          k ∈ Ru.active ∧ Ru.x k + Ru.eps k • (z i).1 ∉ D} = Set.pi univ s_all := by
         ext z
         simp only [mem_ofPred_eq, hact_u, true_and, mem_univ_pi, s_all]
         refine ⟨fun hz j ↦ ?_, fun hall ↦ ?_⟩
@@ -282,7 +284,7 @@ theorem ae_forall_active_sample_mem_D [MeasureSpace H] [BorelSpace H]
       rw [hfiber_eq, stepSampleMeasure_def, Measure.pi_pi]
       exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [s_all, hu_ball_null])
     · have hemp : {z : StepSample H P.m |
-          (R (extendPrefix P.m k u)).active k ∧
+          k ∈ (R (extendPrefix P.m k u)).active ∧
             (R (extendPrefix P.m k u)).x k +
               (R (extendPrefix P.m k u)).eps k • (z i).1 ∉ D} = ∅ := by
         ext z; simp [hact_u]
@@ -423,7 +425,7 @@ private def gsMissPrefix {f : H → ℝ} {D : Set H} {P : GSParams H}
         gsMissPrefix R K M epsMin cbar τ c r n ∧
       (M ≤ gsVisitCount R K cbar τ n (Fin.init v) ∨ n < K ∨
         let Rn := R (extendPrefix P.m n (Fin.init v))
-        Rn.active n ∧ epsMin ≤ Rn.eps n ∧
+        n ∈ Rn.active ∧ epsMin ≤ Rn.eps n ∧
         (Rn.x n ∈ Metric.ball cbar τ →
           ∃ i, Rn.x n + Rn.eps n • (v (Fin.last n) i).1 ∉ Metric.ball (c i) r))}
 
@@ -452,7 +454,7 @@ private def gsMissPrefix {f : H → ℝ} {D : Set H} {P : GSParams H}
           gsMissPrefix R K M epsMin cbar τ c r n ∧
         (M ≤ gsVisitCount R K cbar τ n (Fin.init v) ∨ n < K ∨
           let Rn := R (extendPrefix P.m n (Fin.init v))
-          Rn.active n ∧ epsMin ≤ Rn.eps n ∧
+          n ∈ Rn.active ∧ epsMin ≤ Rn.eps n ∧
           (Rn.x n ∈ Metric.ball cbar τ →
             ∃ i, Rn.x n + Rn.eps n • (v (Fin.last n) i).1 ∉ Metric.ball (c i) r))} := rfl
 
@@ -469,7 +471,7 @@ theorem ae_frequently_visit_ball_and_sample [MeasureSpace H] [BorelSpace H]
     {c : Fin P.m → H} {r : ℝ} (hr : 0 < r)
     (hnear : ∀ i : Fin P.m, ∃ y₀ ∈ Metric.ball (c i) (r / 2), ‖y₀ - cbar‖ < epsMin / 2) :
     ∀ᵐ ω ∂(gsProductMeasure (H := H) P.m),
-      (∀ k, (R ω).active k) →
+      (∀ k, k ∈ (R ω).active) →
       (∃ K, ∀ k ≥ K, epsMin ≤ (R ω).eps k) →
       (∃ᶠ k in atTop, (R ω).x k ∈ Metric.ball cbar τ) →
       ∃ᶠ k in atTop,
@@ -485,7 +487,7 @@ theorem ae_frequently_visit_ball_and_sample [MeasureSpace H] [BorelSpace H]
       (ENNReal.coe_ne_zero.2 h1p_pos.ne') ENNReal.coe_ne_top]
   rw [eventually_iff_exists_mem]
   let BadK (K : ℕ) : Set (ℕ → StepSample H P.m) :=
-    {ω | (∀ k ≥ K, (R ω).active k ∧ epsMin ≤ (R ω).eps k) ∧
+    {ω | (∀ k ≥ K, k ∈ (R ω).active ∧ epsMin ≤ (R ω).eps k) ∧
       (∃ᶠ k in atTop, (R ω).x k ∈ Metric.ball cbar τ) ∧
       ∀ k ≥ K, (R ω).x k ∈ Metric.ball cbar τ →
         ∃ i, (R ω).sample k i ∉ Metric.ball (c i) r}
@@ -531,7 +533,7 @@ theorem ae_frequently_visit_ball_and_sample [MeasureSpace H] [BorelSpace H]
             measurableSet_Ici.preimage ((hvisit_meas n).comp hinit)
           have hact_m : MeasurableSet
               {v : Fin (n + 1) → StepSample H P.m |
-                (R (extendPrefix P.m n (Fin.init v))).active n} :=
+                n ∈ (R (extendPrefix P.m n (Fin.init v))).active} :=
             (hR.meas_active n).preimage hext
           have heps_m : MeasurableSet
               {v : Fin (n + 1) → StepSample H P.m |
@@ -558,7 +560,7 @@ theorem ae_frequently_visit_ball_and_sample [MeasureSpace H] [BorelSpace H]
           have hstep_m : MeasurableSet
               {v : Fin (n + 1) → StepSample H P.m |
                 let Rn := R (extendPrefix P.m n (Fin.init v))
-                Rn.active n ∧ epsMin ≤ Rn.eps n ∧
+                n ∈ Rn.active ∧ epsMin ≤ Rn.eps n ∧
                 (Rn.x n ∈ Metric.ball cbar τ →
                   ∃ i, Rn.x n + Rn.eps n • (v (Fin.last n) i).1 ∉ Metric.ball (c i) r)} := by
             dsimp only
@@ -571,7 +573,7 @@ theorem ae_frequently_visit_ball_and_sample [MeasureSpace H] [BorelSpace H]
           · have huniv : {v : Fin (n + 1) → StepSample H P.m |
                 n < K ∨
                 let Rn := R (extendPrefix P.m n (Fin.init v))
-                Rn.active n ∧ epsMin ≤ Rn.eps n ∧
+                n ∈ Rn.active ∧ epsMin ≤ Rn.eps n ∧
                 (Rn.x n ∈ Metric.ball cbar τ →
                   ∃ i, Rn.x n + Rn.eps n • (v (Fin.last n) i).1 ∉ Metric.ball (c i) r)} =
                 univ := by
@@ -580,12 +582,12 @@ theorem ae_frequently_visit_ball_and_sample [MeasureSpace H] [BorelSpace H]
           · have heq : {v : Fin (n + 1) → StepSample H P.m |
                 n < K ∨
                 let Rn := R (extendPrefix P.m n (Fin.init v))
-                Rn.active n ∧ epsMin ≤ Rn.eps n ∧
+                n ∈ Rn.active ∧ epsMin ≤ Rn.eps n ∧
                 (Rn.x n ∈ Metric.ball cbar τ →
                   ∃ i, Rn.x n + Rn.eps n • (v (Fin.last n) i).1 ∉ Metric.ball (c i) r)} =
                 {v |
                 let Rn := R (extendPrefix P.m n (Fin.init v))
-                Rn.active n ∧ epsMin ≤ Rn.eps n ∧
+                n ∈ Rn.active ∧ epsMin ≤ Rn.eps n ∧
                 (Rn.x n ∈ Metric.ball cbar τ →
                   ∃ i, Rn.x n + Rn.eps n • (v (Fin.last n) i).1 ∉ Metric.ball (c i) r)} := by
               ext v; simp [hnK]
@@ -637,7 +639,7 @@ theorem ae_frequently_visit_ball_and_sample [MeasureSpace H] [BorelSpace H]
                 rw [lintegral_const, measure_univ, mul_one]
               · have hKn : K ≤ n := Nat.not_lt.1 hnK
                 let Rn := R (extendPrefix P.m n u)
-                by_cases hact_eps : Rn.active n ∧ epsMin ≤ Rn.eps n
+                by_cases hact_eps : n ∈ Rn.active ∧ epsMin ≤ Rn.eps n
                 · by_cases hx_ball : Rn.x n ∈ Metric.ball cbar τ
                   · let Z_miss : Set (StepSample H P.m) :=
                       {z | ∃ i, Rn.x n + Rn.eps n • (z i).1 ∉ Metric.ball (c i) r}

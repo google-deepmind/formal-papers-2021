@@ -1025,11 +1025,11 @@ theorem exists_nonisomorphic_tensorIrreducibleModules :
 
 end NonVacuity
 
-/-! ### 4. Compiling Source-Errata Counterexamples (`README.md#formalization-notes`) -/
+/-! ### 4. Compiling Counterexamples (`README.md#formalization-notes`) -/
 
 section SourceErrata
 
-/-- **Erratum 1 ( part 2, line 115)**: Disproves the literal conjunction
+/-- **Formalization Note 1 (Lemma 2.1, part 2, line 115)**: Disproves the literal conjunction
 "`α ∉ ℤ` and `β ∉ {0, 1}`" in Lemma 2.1(2) by exhibiting irreducible intermediate series modules
 `V_{0, 2}` (where `α = 0 ∈ ℤ`) and `V_{1/2, 0}` (where `β = 0 ∈ {0, 1}`). -/
 theorem erratum_lemma_2_1_part_2_counterexample :
@@ -1043,8 +1043,8 @@ theorem erratum_lemma_2_1_part_2_counterexample :
   have hm2 : m < (1 : ℤ) := (Int.cast_lt (R := ℝ)).mp (by push_cast; linarith)
   omega
 
-/-- **Erratum 2 (Proposition 3.1, Eq. `(3.2)`, lines 171–175)**: Disproves the assertion that
-Eq. `(3.2)` has only finitely many solutions for `n` by showing that for `(α, β) = (0, 0)`,
+/-- **Formalization Note 2 (Proposition 3.1, Eq. `(3.2)`, lines 171–175)**: Disproves the assertion
+that Eq. `(3.2)` has only finitely many solutions for `n` by showing that for `(α, β) = (0, 0)`,
 `m = -1`, and `i = 1`, both sides vanish identically for every `n : ℕ`. -/
 theorem erratum_eq_3_2_counterexample :
     ∀ n : ℕ,

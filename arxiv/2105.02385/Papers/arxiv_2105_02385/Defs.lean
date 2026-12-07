@@ -60,17 +60,17 @@ Brownian motion and n-th order fractional Brownian motion* (`arXiv:2105.02385`).
 ## Source correspondence
 
 * `TriGladysehv_210504.tex` (`arXiv:2105.02385`):
-  * ``: `Papers.arxiv_2105_02385.weightedQuadraticVar`.
-  * ``: `Papers.arxiv_2105_02385.HasCriticalExponentOn`.
-  * ``: `Papers.arxiv_2105_02385.incrCov`.
-  * ``, `` (`a_{m,n}`):
+  * Eq. (1.1): `Papers.arxiv_2105_02385.weightedQuadraticVar`.
+  * Eq. (2.1): `Papers.arxiv_2105_02385.HasCriticalExponentOn`.
+  * Eq. (2.6): `Papers.arxiv_2105_02385.incrCov`.
+  * Proof of Proposition 2.3 and Eq. (3.16) (`a_{m,n}`):
     `Papers.arxiv_2105_02385.doubleIncrCovSum`,
     `Papers.arxiv_2105_02385.scaledDoubleIncrCovSum`.
-  * `` (`L_1, L_2, L_3`):
+  * Lemma 3.1 (`L_1, L_2, L_3`):
     `Papers.arxiv_2105_02385.trifbmBoundConst₁`,
     `Papers.arxiv_2105_02385.trifbmBoundConst₂`,
     `Papers.arxiv_2105_02385.trifbmBoundConst₃`.
-  * ``:
+  * Eq. (3.8):
     `Papers.arxiv_2105_02385.integral_weightedQuadraticVar_one`,
     `Papers.arxiv_2105_02385.cov_weightedQuadraticVar_one`,
     `Papers.arxiv_2105_02385.variance_weightedQuadraticVar_one`.
@@ -1412,6 +1412,66 @@ theorem tendsto_atTop_ae_of_contDiffOn_Ioi_two
   simp only [f, mul_one, hcoe₁, hcoe₂]
 
 end AsymptoticHelpers
+
+section GaussianCovarianceHelpers
+
+/-- Scaling and time-rescaling preserves `IsGaussianProcess`. -/
+theorem isGaussianProcess_scale {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {P : Measure Ω} {X : ℝ≥0 → Ω → ℝ} (hX : IsGaussianProcess X P) (c : ℝ) (T : ℝ≥0) :
+    IsGaussianProcess (fun t ω ↦ c * X (T * t) ω) P := by
+  have hP := hX.isProbabilityMeasure
+  refine ⟨fun I ↦ ?_⟩
+  classical
+  let J : Finset ℝ≥0 := I.image (T * ·)
+  let L : (J → ℝ) →L[ℝ] (I → ℝ) :=
+    { toFun x t := c * x ⟨T * t.1, Finset.mem_image_of_mem _ t.2⟩
+      map_add' x y := by ext t; simp only [Pi.add_apply]; ring
+      map_smul' a x := by ext t; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring }
+  have hcomp :
+      (fun ω ↦ I.restrict (fun t ↦ c * X (T * t) ω)) =
+        L ∘ (fun ω ↦ J.restrict (fun s ↦ X s ω)) := by
+    ext ω t; rfl
+  rw [hcomp]
+  exact (hX.hasGaussianLaw J).map L
+
+/-- Increment second moment `∫ ω, (X t ω - X s ω) ^ 2 ∂P` for a centered Gaussian process with
+covariance kernel `K`. -/
+theorem integral_sub_sq_of_cov {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {P : Measure Ω} {X : ℝ≥0 → Ω → ℝ} {K : ℝ≥0 → ℝ≥0 → ℝ}
+    (hX_gp : IsGaussianProcess X P) (hX_mean : ∀ t, ∫ ω, X t ω ∂P = 0)
+    (hX_cov : ∀ s t, cov[X s, X t; P] = K s t) (s t : ℝ≥0) :
+    ∫ ω, (X t ω - X s ω) ^ 2 ∂P = K t t + K s s - 2 * K s t := by
+  have := hX_gp.isProbabilityMeasure
+  have ht := hX_gp.hasGaussianLaw_eval t
+  have hs := hX_gp.hasGaussianLaw_eval s
+  have hsub := hX_gp.hasGaussianLaw_sub (s := t) (t := s)
+  have hmean : ∫ ω, (X t - X s) ω ∂P = 0 := by
+    change ∫ ω, (X t ω - X s ω) ∂P = 0
+    rw [integral_sub ht.integrable hs.integrable, hX_mean t, hX_mean s, sub_zero]
+  have hvar : Var[X t - X s; P] = K t t + K s s - 2 * K s t := by
+    rw [variance_sub ht.memLp_two hs.memLp_two, ← covariance_self ht.aemeasurable,
+      ← covariance_self hs.aemeasurable, hX_cov t t, hX_cov s s, covariance_comm, hX_cov s t]
+    ring
+  have hv := variance_eq_sub hsub.memLp_two
+  rw [hvar, hmean, zero_pow two_ne_zero, sub_zero] at hv
+  simpa [Pi.pow_apply, Pi.sub_apply] using hv.symm
+
+/-- A centered Gaussian random variable with zero covariance at `(0, 0)` vanishes `P`-a.s. -/
+theorem eval_zero_ae_eq_zero_of_cov {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {P : Measure Ω} {X : ℝ≥0 → Ω → ℝ} {K : ℝ≥0 → ℝ≥0 → ℝ}
+    (hX_gp : IsGaussianProcess X P) (hX_mean : ∀ t, ∫ ω, X t ω ∂P = 0)
+    (hX_cov : ∀ s t, cov[X s, X t; P] = K s t) (hK0 : K 0 0 = 0) :
+    ∀ᵐ ω ∂P, X 0 ω = 0 := by
+  have := hX_gp.isProbabilityMeasure
+  have h0 := hX_gp.hasGaussianLaw_eval 0
+  have hvar : Var[X 0; P] = 0 := by
+    rw [← covariance_self h0.aemeasurable, hX_cov 0 0, hK0]
+  have hlaw : HasLaw (X 0) (gaussianReal 0 0) P := ⟨h0.aemeasurable, by
+    rw [h0.map_eq_gaussianReal, hX_mean 0, hvar, Real.toNNReal_zero]⟩
+  rw [gaussianReal_zero_var] at hlaw
+  exact hlaw.ae_eq_of_dirac
+
+end GaussianCovarianceHelpers
 
 end
 

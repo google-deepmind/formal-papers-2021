@@ -12,9 +12,11 @@ module
 -/
 
 public import Papers.arxiv_2103_07319.MeanFieldStability
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
 
 import PaperLib.Analysis.ODE.AutonomousFlow
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.Analysis.ODE.Gronwall
 import TauCeti.Dynamics.Flow.OfLipschitz
 
 /-!
@@ -527,22 +529,24 @@ theorem existsUnique_partitionedMeanFieldSolution_hypercube {V κ : Type*} [Fint
   have hP_inv : ∀ t ≥ 0, ∀ i, P t i ∈ Icc (0 : ℝ) 1 :=
     clampedPartitionedField_hypercube_invariant H cat hβ hδ hf_nn hP_ext (fun i ↦ hP_zero ▸ hP₀ i)
   have hP_sol : IsMeanFieldSolution (partitionedMeanFieldVectorField H cat β δ f) P :=
-    fun t ht ↦ by
+    (IsMeanFieldSolution_def _ _).mpr fun t ht ↦ by
       rw [← clampedPartitionedField_eq_of_mem_Icc H cat β δ f (hP_inv t ht)]
       exact hP_ext t ht
   refine ⟨P, hP_zero, hP_sol, hP_inv, fun Q hQ0 hQ_sol t ht ↦ ?_⟩
   have hQ_inv : ∀ s ≥ 0, ∀ i, Q s i ∈ Icc (0 : ℝ) 1 :=
     partitionedMeanField_hypercube_invariant H cat hβ hδ hf0 hf_nn (fun k ↦ hf_diff k) hQ_sol
       (fun i ↦ hQ0 ▸ hP₀ i)
+  have hQ_sol' := (IsMeanFieldSolution_def _ _).mp hQ_sol
+  have hP_sol' := (IsMeanFieldSolution_def _ _).mp hP_sol
   have hQ_cont : ContinuousOn (fun s ↦ Q s - P s) (Ici 0) :=
-    fun s hs ↦ ((hQ_sol s hs).continuousAt.continuousWithinAt).sub
-      ((hP_sol s hs).continuousAt.continuousWithinAt)
+    fun s hs ↦ ((hQ_sol' s hs).continuousAt.continuousWithinAt).sub
+      ((hP_sol' s hs).continuousAt.continuousWithinAt)
   rcases eq_or_lt_of_le (show (0 : ℝ) ≤ t from ht) with rfl | ht_pos
   · exact hQ0.trans hP_zero.symm
   · have hgron := norm_le_gronwallBound_of_norm_deriv_right_le
       (f := fun s ↦ Q s - P s) (δ := 0) (K := (K : ℝ)) (ε := 0) (a := 0) (b := t)
       (hQ_cont.mono Icc_subset_Ici_self)
-      (fun s hs ↦ ((hQ_sol s hs.1).sub (hP_sol s hs.1)).hasDerivWithinAt)
+      (fun s hs ↦ ((hQ_sol' s hs.1).sub (hP_sol' s hs.1)).hasDerivWithinAt)
       (by simp [hQ0, hP_zero])
       (fun s hs ↦ by
         have hQs := clampedPartitionedField_eq_of_mem_Icc H cat β δ f (hQ_inv s hs.1)
@@ -702,7 +706,8 @@ theorem exists_local_partitionedMeanFieldSolution {V κ : Type*} [Fintype V] [De
   obtain ⟨ξ, hξ0, hξ_sol, _⟩ :=
     hflow (WithLp.toLp 2 P₀) Submodule.mem_top (by simpa using hP₀)
   let P : ℝ → (V → ℝ) := fun t ↦ ofE (ξ t)
-  refine ⟨P, by simp [P, hξ0, hofE], fun t ht ↦ ?_, fun t ht ↦ ?_, ?_⟩
+  refine ⟨P, by simp [P, hξ0, hofE], (IsMeanFieldSolution_def _ _).mpr fun t ht ↦ ?_,
+    fun t ht ↦ ?_, ?_⟩
   · have hd := (ofE.hasFDerivAt (x := ξ t)).comp_hasDerivAt t (hξ_sol t ht).2.2.1
     have hcoord : ∀ i : V, HasFDerivAt (fun s ↦ P s i)
         ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : V ↦ ℝ) i).comp

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jianping Ye, Caleb Wan, Samy Wu Fung,
-   "Adaptive Uncertainty-Weighted ADMM for Distributed Optimization", arXiv:2109.01089v2,
+   "Adaptive Uncertainty-Weighted ADMM for Distributed Optimization", arXiv:2109.01089v3,
    https://arxiv.org/abs/2109.01089. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 
 Complete proofs of the restriction-interval contraction properties, Lemma 4.1, Lemma A.1,
 Theorem A.1, and Theorem 4.1 of Jianping Ye, Caleb Wan, and Samy Wu Fung,
-*Adaptive Uncertainty-Weighted ADMM for Distributed Optimization* (`arXiv:2109.01089v2`,
+*Adaptive Uncertainty-Weighted ADMM for Distributed Optimization* (`arXiv:2109.01089v3`,
 `mainJANO_revised.tex`), formalized under standard Lean axioms.
 
 ## Main declarations
@@ -62,7 +62,7 @@ Theorem A.1, and Theorem 4.1 of Jianping Ye, Caleb Wan, and Samy Wu Fung,
 
 ## Source correspondence
 
-Anchored to `mainJANO_revised.tex` (`arXiv:2109.01089v2`):
+Anchored to `mainJANO_revised.tex` (`arXiv:2109.01089v3`):
 
 - Algorithm 1 and Appendix A (restriction-interval contraction): `intervalUpper_div_lower`,
   `intervalUpper_eq_add_div_sq`, `intervalLower_le_intervalUpper`, `intervalUpper_antitone`,

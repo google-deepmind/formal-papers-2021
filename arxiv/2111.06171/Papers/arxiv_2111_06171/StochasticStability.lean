@@ -71,7 +71,7 @@ concrete stochastic quadratic benchmark for the Stochastic Proximal Point Algori
 ## Source correspondence
 
 From `sppam-l4dc2022-final.tex` and
-`supplement.tex` (`arXiv:2111.06171v1`):
+`supplement.tex` (`arXiv:2111.06171v5`):
 
 * Section 4: `sppamDetStep`, `sppamPair`, `sppamIter`.
 * Theorem 1:

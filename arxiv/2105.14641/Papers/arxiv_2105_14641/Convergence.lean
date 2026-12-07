@@ -21,7 +21,7 @@ import Mathlib.Topology.Sequences
 /-!
 # Block Coordinate Ascent Method: Convergence and Stationarity Analysis
 
-This module formalizes Algorithm 1 (`\label{alg:AO}`, lines 520–548) and Section III.C
+This module formalizes Algorithm 1 (lines 520–548) and Section III.C
 (Convergence Analysis, lines 551–572) of `Draft_Vaibhav_v5.tex`
 (`arXiv:2105.14641v1`) under standard Lean axioms.
 
@@ -55,12 +55,12 @@ This module formalizes Algorithm 1 (`\label{alg:AO}`, lines 520–548) and Secti
 ## Source correspondence
 
 `Draft_Vaibhav_v5.tex`:
-- Algorithm 1 (`\label{alg:AO}`, lines 520–548): Block Coordinate Ascent Method.
+- Algorithm 1 (lines 520–548): Block Coordinate Ascent Method.
 - Section III.C (lines 551–572): Convergence analysis of Algorithm 1.
 
 ## Formalization Notes
 
-- Section III.C (lines 553–571): because Algorithm 1 updates `\mathbf{w}_n` via `\eqref{eq:W_Opt}`
+- Section III.C (lines 553–571): because Algorithm 1 updates `\mathbf{w}_n` via Eq. (8)
   (`\Vert\mathbf{w}_n\Vert^2 = P` for all `n \ge 1`), in the single-antenna boundary case `N = 1`
   when `\lvert z_b(\boldsymbol{\theta})\rvert < \lvert z_e(\boldsymbol{\theta})\rvert` and
   `\mathbf{w}_0 = \mathbf{0}`, step `0 \to 1` strictly decreases `f` and subsequential limit points
@@ -183,10 +183,10 @@ theorem sinrRatio_le_phaseSweep (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
         (phaseSweep H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat w θ) :=
   sinrRatio_le_phaseSweepAux H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat w hθ N_ris le_rfl
 
-/-- One outer iteration of Algorithm 1 (`\label{alg:AO}`, lines 3–8): given
+/-- One outer iteration of Algorithm 1 (lines 3–8): given
 `(\mathbf{w}, \boldsymbol{\theta})`, update
-`\mathbf{w}' = \mathbf{w}_{\mathrm{opt}}(\boldsymbol{\theta})` via `\eqref{eq:W_Opt}` and
-sweep `\boldsymbol{\theta}'` element-by-element via `\eqref{eq:Theta_l_Opt}`. -/
+`\mathbf{w}' = \mathbf{w}_{\mathrm{opt}}(\boldsymbol{\theta})` via Eq. (8) and
+sweep `\boldsymbol{\theta}'` element-by-element via Eq. (19). -/
 noncomputable def bcamStep [NeZero N] (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
     (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
     (P : ℝ) (hP : 0 < P)
@@ -541,7 +541,7 @@ theorem bcamIterates_exists_convergent_subsequence (hN : 2 ≤ N)
       hφ_mono.tendsto_atTop
   exact ⟨p_star.1, p_star.2, φ, hp_mem, hφ_mono, hφ_lim, tendsto_nhds_unique hlim1 hlim2⟩
 
-/-- Block-coordinate stationarity (Bertsekas, Section 2.7) for `\eqref{eq:OptProbFinal}`:
+/-- Block-coordinate stationarity (Bertsekas, Section 2.7) for Eq. (5):
 `\mathbf{w}_\ast` globally maximizes `f(\cdot, \boldsymbol{\theta}_\ast)` over `\mathcal{S}_w`,
 and each `\theta_{\ast,l}` globally maximizes `\theta_l \mapsto f(\mathbf{w}_\ast,
 \mathrm{update}\ \boldsymbol{\theta}_\ast\ l\ \theta_l)` over the unit circle. -/

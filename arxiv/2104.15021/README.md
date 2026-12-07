@@ -1,4 +1,6 @@
-# Formalizing the Face Lattice of Polyhedra (`arXiv:2104.15021v1`)
+# Formalizing the Face Lattice of Polyhedra (`arXiv:2104.15021v4`)
+
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of *Formalizing the Face Lattice of Polyhedra* by Xavier Allamigeon,
 Ricardo D. Katz, and Pierre-Yves Strub, proved under **standard Lean axioms** (`propext`,
@@ -11,7 +13,7 @@ hypotheses.
 - **Author(s)**: Xavier Allamigeon, Ricardo D. Katz, Pierre-Yves Strub
 - **Copyright**: Copyright © 2021 Xavier Allamigeon, Ricardo D. Katz, Pierre-Yves Strub (retained
   under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.15021 (`arXiv:2104.15021v1`);
+- **Source**: https://arxiv.org/abs/2104.15021 (`arXiv:2104.15021v4`);
   DOI: https://doi.org/10.46298/lmcs-18(2:10)2022; Logical Methods in Computer Science, Volume 18,
   Issue 2 (May 18, 2022) lmcs:7436
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
@@ -25,7 +27,7 @@ hypotheses.
 
 ## Scope
 
-All results across Sections 1–5 of `journalR.tex` (`arXiv:2104.15021v1`)
+All results across Sections 1–5 of `journalR.tex` (`arXiv:2104.15021v4`)
 are proved unconditionally over an arbitrary linearly ordered field
 `[Field R] [LinearOrder R] [IsStrictOrderedRing R]` under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`), together with `ℝ`-bridges to `TauCeti.IsConvexPolyhedron`,
@@ -43,7 +45,7 @@ relaxed to pointedness in `isAtomistic_faceLattice` or `isCoatomistic_faceLattic
 
 ## Formalization Notes
 
-- **`Lemma graded` (`journalR.tex:732–735`, `arXiv:2104.15021v1`)**: As stated in Section 4.1 for
+- **`Lemma graded` (`journalR.tex:732–735`, `arXiv:2104.15021v4`)**: As stated in Section 4.1 for
   arbitrary (possibly unpointed) polyhedra `P : Polyhedron R n` and `Q = ⊥`, the intermediate-face
   statement `Q ≤ Q' → pdim Q + 1 < pdim Q' → ∃ F ∈ faceSet P, Q < F ∧ F < Q'` does not hold when `P`
   has a nontrivial lineality space. The proof outline (`journalR.tex:737`) reduces to nonempty `Q`,

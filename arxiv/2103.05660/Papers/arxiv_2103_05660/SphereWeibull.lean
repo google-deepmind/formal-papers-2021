@@ -91,10 +91,10 @@ def vecMinCoordSq (v : Fin d → ℝ) : ℝ :=
 theorem vecMinCoordSq_def (v : Fin d → ℝ) :
     vecMinCoordSq v = Finset.univ.inf' Finset.univ_nonempty (fun i : Fin d ↦ (v i) ^ 2) := by rfl
 
-@[simp, grind =] theorem le_vecMinCoordSq_iff {v : Fin d → ℝ} {c : ℝ} :
+theorem le_vecMinCoordSq_iff {v : Fin d → ℝ} {c : ℝ} :
     c ≤ vecMinCoordSq v ↔ ∀ i : Fin d, c ≤ (v i) ^ 2 := by simp [vecMinCoordSq_def]
 
-@[simp, grind =] theorem lt_vecMinCoordSq_iff {v : Fin d → ℝ} {c : ℝ} :
+theorem lt_vecMinCoordSq_iff {v : Fin d → ℝ} {c : ℝ} :
     c < vecMinCoordSq v ↔ ∀ i : Fin d, c < (v i) ^ 2 := by simp [vecMinCoordSq_def]
 
 /-- Each squared coordinate dominates `vecMinCoordSq`. -/
@@ -960,7 +960,7 @@ theorem exists_integral_sphereMinCoordSq_le :
   have hlayer := hv_int.integral_eq_integral_meas_lt (ae_of_all _ vecMinCoordSq_nonneg)
   have hpi_tail (t : ℝ) : μ_pi.real {v : Fin d → ℝ | t < vecMinCoordSq v} = S t ^ d := by
     have hset : {v : Fin d → ℝ | t < vecMinCoordSq v} =
-        Set.univ.pi fun _ : Fin d ↦ {y : ℝ | t < y ^ 2} := by ext v; simp
+        Set.univ.pi fun _ : Fin d ↦ {y : ℝ | t < y ^ 2} := by ext v; simp [lt_vecMinCoordSq_iff]
     rw [hset, measureReal_def, Measure.pi_pi, ENNReal.toReal_prod]; simp [S, measureReal_def]
   have hS_int_val : ∫ t in Ioi (0 : ℝ), S t = 1 := by
     have hsq_g : Integrable (fun y : ℝ ↦ y ^ 2) (gaussianReal 0 1) :=

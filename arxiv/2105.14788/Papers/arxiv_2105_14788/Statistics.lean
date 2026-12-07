@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Qing Zhou, Songfeng Lu, "Hash function
-   based on controlled alternate quantum walks with memory", arXiv:2105.14788v1,
+   based on controlled alternate quantum walks with memory", arXiv:2105.14788v2,
    https://arxiv.org/abs/2105.14788. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the mathematical definitions, identities, and distributions in Section 4
 (`main.tex:220-413`, Subsections 4.2–4.4, Equations (9)–(13)) of Qing Zhou and Songfeng Lu,
-*Hash function based on controlled alternate quantum walks with memory* (`arXiv:2105.14788v1`).
+*Hash function based on controlled alternate quantum walks with memory* (`arXiv:2105.14788v2`).
 
 ## Main definitions
 

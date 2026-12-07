@@ -24,7 +24,7 @@ characteristic flow, global existence, uniqueness, nonnegativity, and energy-she
 preservation for the 1D confining linear transport equation (`\eqref{eq:transport}`,
 `\label{thm:main}`), and the uniform $L^\infty$ commuting-field estimate
 (`\label{lem:infinity-est}`) from Sanchit Chaturvedi and Jonathan Luk, *Phase mixing for
-solutions to 1D transport equation in a confining potential* (`arXiv:2109.12402v1`,
+solutions to 1D transport equation in a confining potential* (`arXiv:2109.12402v2`,
 `Glassey.VP.210924.tex`), under standard Lean axioms.
 
 ## Main declarations

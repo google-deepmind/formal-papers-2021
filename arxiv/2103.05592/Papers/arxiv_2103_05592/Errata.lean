@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Virgilio P. Sison, Charles R. Repizo,
    "One-Sided $k$-Orthogonal Matrices Over Finite Semi-Local Rings And Their Codes",
-   arXiv:2103.05592 (v1), https://arxiv.org/abs/2103.05592. Original paper copyright (c) 2021
+   arXiv:2103.05592 (v2), https://arxiv.org/abs/2103.05592. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -24,10 +24,10 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.FinCases
 
 /-!
-# Source Discrepancy Witnesses and Counterexamples for `arXiv:2103.05592v1`
+# Source Discrepancy Witnesses and Counterexamples for `arXiv:2103.05592v2`
 
 This module formalizes compiling witnesses on canonical carriers under standard Lean axioms for
-four discrepancies identified in the compiled text of `arXiv:2103.05592v1`:
+four discrepancies identified in the compiled text of `arXiv:2103.05592v2`:
 
 1. **Non-unit group identities in $O_n(k, R)$**: for $k = 0 \ne 1$ over $\mathbb{Z}_3$ ($n = 2$),
    $O_2(0, \mathbb{Z}_3)$ has cardinality $1$ and forms a trivial group; moreover, for
@@ -71,7 +71,7 @@ four discrepancies identified in the compiled text of `arXiv:2103.05592v1`:
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2103.05592v1`), `main.tex:55-58`,
+* `main.tex` (`arXiv:2103.05592v2`), `main.tex:55-58`,
   `main.tex:181`, `main.tex:202-205`, `main.tex:211-218`, and `main.tex:226-233`.
   See `README.md#formalization-notes` for detailed commentary.
 -/

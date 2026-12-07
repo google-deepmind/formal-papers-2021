@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Wiebke Bartolomaeus, Youness Boutaib,
    Sandra Nestler, Holger Rauhut, "Path classification by stochastic linear recurrent neural
-   networks", arXiv:2108.03090 (v1), https://arxiv.org/abs/2108.03090, DOI:
+   networks", arXiv:2108.03090 (v2), https://arxiv.org/abs/2108.03090, DOI:
    https://doi.org/10.1186/s13662-022-03686-9. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -43,7 +43,7 @@ Gaussian cumulative distribution function and Rademacher / interval-integral $L^
 
 ## Source correspondence
 
-Formalizes results from `arXiv:2108.03090v1` (`Section 3.2` and `Section 3.3`):
+Formalizes results from `arXiv:2108.03090v2` (`Section 3.2` and `Section 3.3`):
 - `Theorem 3.7`: `Papers.arxiv_2108_03090.rademacher_generalization_bound`.
 - `Theorem 3.8` (analytic & Rademacher contraction helpers):
   `Papers.arxiv_2108_03090.lipschitzWith_standardGaussianCDF`,

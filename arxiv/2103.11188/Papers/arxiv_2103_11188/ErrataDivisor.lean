@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isabella Panaccione, "Attaining Sudan's
-   decoding radius with no genus penalty for algebraic geometry codes", arXiv:2103.11188 (v1),
+   decoding radius with no genus penalty for algebraic geometry codes", arXiv:2103.11188 (v2),
    https://arxiv.org/abs/2103.11188. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import TauCeti.FieldTheory.FunctionField.RiemannRoch.Uniqueness
 
 This module defines the literal printed Section 4 locator and power-kernel spaces of Isabella
 Panaccione, *"Attaining Sudan's decoding radius with no genus penalty for algebraic geometry
-codes"* (`arXiv:2103.11188v1`), and constructs concrete `RatFunc (ZMod 7)` (`Fin 6 → ZMod 7`)
+codes"* (`arXiv:2103.11188v2`), and constructs concrete `RatFunc (ZMod 7)` (`Fin 6 → ZMod 7`)
 counterexamples satisfying all standing hypotheses (`1 ≤ t`, `t + 2g ≤ deg F < n`,
 `g - 1 ≤ deg G ≤ n`, `G ≤ G'`, `(W + D - G').dim = 0`, `IsReceivedWord`, and `0 ≤ deg G`):
 
@@ -48,7 +48,7 @@ counterexamples satisfying all standing hypotheses (`1 ≤ t`, `t + 2g ≤ deg F
 
 ## Source correspondence
 
-- `ms.tex` (`arXiv:2103.11188v1`):
+- `ms.tex` (`arXiv:2103.11188v2`):
   - Section 4.1 (`ms.tex:829–832`): `erratum1_dimZ_counterexample`.
   - Section 4.2 (`ms.tex:844–851, 861`):
     `printedLocatorStepSpace`, `printedPowerErrorLocatingKernel`,

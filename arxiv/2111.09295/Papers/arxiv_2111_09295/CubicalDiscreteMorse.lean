@@ -22,7 +22,7 @@ import Mathlib.Tactic
 
 This module formalizes the foundational cubical discrete Morse theory and neighborhood
 operations from Lenseth and Goldfarb, *"Merging discrete Morse vector fields: a case of stubborn
-geometric parallelization"*, `arXiv:2111.09295v1` (Notation `QWRC`, Definition `Adj`, Definition
+geometric parallelization"*, `arXiv:2111.09295v2` (Notation `QWRC`, Definition `Adj`, Definition
 `klocal`, and the cubical Forman correspondence between acyclic discrete vector fields and discrete
 Morse functions).
 

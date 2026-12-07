@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohsen Jannesari, "On minimal doubly
-   resolving sets in graphs", arXiv:2106.03080 (arXiv:2106.03080v1),
+   resolving sets in graphs", arXiv:2106.03080 (arXiv:2106.03080v2),
    https://arxiv.org/abs/2106.03080. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import TauCeti.Combinatorics.SimpleGraph.PathGraph
 
 This module formalizes the diameter and degree bounds, degree-at-most-two graph classification,
 and the universal-vertex extremal classification ($\Delta(G) = \psi(G) = n - 1$) from Mohsen
-Jannesari, *On doubly resolving sets in graphs* (`arXiv:2106.03080v1`), using the canonical
+Jannesari, *On doubly resolving sets in graphs* (`arXiv:2106.03080v2`), using the canonical
 `PaperLib` carriers `SimpleGraph.DoublyResolves`, `SimpleGraph.IsDoublyResolvingSet`, and
 `SimpleGraph.doublyMetricDim`:
 

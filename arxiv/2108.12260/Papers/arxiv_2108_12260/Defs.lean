@@ -106,7 +106,7 @@ All references are to `arXiv:2108.12260v1`:
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2108_12260
 
@@ -122,6 +122,7 @@ variable {R : Type*} [CommSemiring R]
 variable (R) in
 /-- The set of annihilating ideals of a commutative semiring `R`, consisting of all nonzero ideals
 `I : Ideal R` whose annihilator `I.annihilator` is also nonzero. -/
+@[expose]
 def annihilatingIdeals : Set (Ideal R) :=
   {I : Ideal R | I ≠ ⊥ ∧ I.annihilator ≠ ⊥}
 
@@ -186,6 +187,7 @@ variable (R) in
 /-- The annihilating-ideal graph `annihilatingIdealGraph R` of a commutative semiring `R`: its
 vertices are `annihilatingIdeals R`, and two distinct vertices `I, J` are adjacent if and only if
 `I.1 * J.1 = ⊥`. -/
+@[expose]
 def annihilatingIdealGraph : SimpleGraph (annihilatingIdeals R) where
   Adj I J := I ≠ J ∧ I.1 * J.1 = ⊥
   symm := ⟨fun I J h ↦ ⟨h.1.symm, mul_comm I.1 J.1 ▸ h.2⟩⟩
@@ -260,6 +262,7 @@ theorem map_mem_annihilatingIdeals (e : R ≃+* S) {I : Ideal R}
 
 /-- A ring isomorphism `e : R ≃+* S` induces a graph isomorphism between the annihilating-ideal
 graphs `annihilatingIdealGraph R` and `annihilatingIdealGraph S`. -/
+@[expose]
 def ringEquivAnnihilatingIdealGraphIso (e : R ≃+* S) :
     annihilatingIdealGraph R ≃g annihilatingIdealGraph S where
   toFun I := ⟨I.1.map (e : R →+* S), map_mem_annihilatingIdeals e I.2⟩
@@ -489,6 +492,7 @@ section DivisorGraph
 
 /-- The canonical divisor graph on proper nontrivial divisors `{m : ℕ // m ∣ n ∧ 1 < m ∧ m < n}`
 of `n`, in which distinct vertices `m₁, m₂` are adjacent if and only if `n ∣ m₁.1 * m₂.1`. -/
+@[expose]
 def annihilatingDivisorGraph (n : ℕ) : SimpleGraph {m : ℕ // m ∣ n ∧ 1 < m ∧ m < n} where
   Adj m₁ m₂ := m₁ ≠ m₂ ∧ n ∣ m₁.1 * m₂.1
   symm := ⟨fun m₁ m₂ h ↦ ⟨h.1.symm, mul_comm m₁.1 m₂.1 ▸ h.2⟩⟩
@@ -520,6 +524,7 @@ scoped instance instDecidableRelAnnihilatingDivisorGraphAdj (n : ℕ) :
 
 /-- Canonical graph isomorphism between `annihilatingIdealGraph (ZMod n)` and
 `annihilatingDivisorGraph n` for every `n : ℕ`. -/
+@[expose]
 noncomputable def annihilatingIdealGraphIso (n : ℕ) :
     annihilatingIdealGraph (ZMod n) ≃g annihilatingDivisorGraph n where
   toFun I :=

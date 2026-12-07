@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Mengmeng Song, Hongying Liu, Yong Xia,
 "On Local Minimizers of Quadratically Constrained Nonconvex Homogeneous Quadratic Optimization
-with at Most Two Constraints", arXiv:2107.05816 (v1), https://arxiv.org/abs/2107.05816.
+with at Most Two Constraints", arXiv:2107.05816 (v2), https://arxiv.org/abs/2107.05816.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -22,7 +22,7 @@ import Papers.arxiv_2107_05816.SingleConstraint
 # Preliminaries and Compactness Characterizations for (QQ2)
 
 Formalization of Section 2 of `HCDT_20200429.tex`
-(`arXiv:2107.05816v1`), bridging the conic-optimization prerequisites onto `EuclideanSpace ℝ n`
+(`arXiv:2107.05816v2`), bridging the conic-optimization prerequisites onto `EuclideanSpace ℝ n`
 and establishing the exact compactness characterizations for `(QQ2)` and `(QQ2ee)`:
 
 1. **Conic and quadratic-form prerequisites (Lemmas 2.1–2.3, Theorems 2.4–2.7)**:
@@ -64,7 +64,7 @@ and establishing the exact compactness characterizations for `(QQ2)` and `(QQ2ee
 
 Formalizes Section 2 (`\label{s:p}`, Lemmas `\ref{le:peng}`–`\ref{le:S-Lemma}`, Theorems
 `\ref{th:More}`–`\ref{le:HCDT_ee}`, Remark `\ref{re:ap}`, and Theorem `\ref{rem:PolyakB}`) of
-`HCDT_20200429.tex` (`arXiv:2107.05816v1`).
+`HCDT_20200429.tex` (`arXiv:2107.05816v2`).
 
 ## Formalization Notes
 

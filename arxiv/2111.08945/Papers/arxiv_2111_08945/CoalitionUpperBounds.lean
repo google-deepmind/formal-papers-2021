@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Davood Bakhshesh, Michael A. Henning,
-   Dinabandhu Pradhan, "On the coalition number of trees", arXiv:2111.08945 (v1),
+   Dinabandhu Pradhan, "On the coalition number of trees", arXiv:2111.08945 (v3),
    https://arxiv.org/abs/2111.08945. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Tactic.Linarith
 
 Formalizes the general upper bounds on the coalition number $C(G)$ of a finite simple graph $G$
 in terms of its minimum degree $\delta = \delta(G)$ and maximum degree $\Delta = \Delta(G)$
-from `arXiv:2111.08945v1`, Section 1.1 (`\label{thm:bound1}`, citing Haynes, Hedetniemi,
+from `arXiv:2111.08945v3`, Section 1.1 (`\label{thm:bound1}`, citing Haynes, Hedetniemi,
 Hedetniemi, McRae, and Mohan `[coal2]`), under standard Lean axioms:
 
 1. **Unconditional quadratic maximum-degree bound**:

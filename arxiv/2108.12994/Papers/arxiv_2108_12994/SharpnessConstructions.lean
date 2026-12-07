@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Saieed Akbari, Arash Beikmohammadi, Sandi
    Klavžar, Nazanin Movarraei, "On the chromatic vertex stability number of graphs",
-   arXiv:2108.12994 (arXiv:2108.12994v1), https://arxiv.org/abs/2108.12994, DOI:
+   arXiv:2108.12994 (arXiv:2108.12994v2), https://arxiv.org/abs/2108.12994, DOI:
    https://doi.org/10.1016/j.ejc.2021.103504. Original paper copyright (c) 2022 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,7 +23,7 @@ Formalization of the sharpness construction $G_k$ at $\chi(G_k) = (\Delta(G_k) +
 unbounded-ratio construction $G'_k$ with $\mathrm{ivs}_\chi(G'_k) / \mathrm{vs}_\chi(G'_k) > r$
 from Section 3 (`\label{sec:discuss}`, lines 319–326) of Saieed Akbari, Arash Beikmohammadi, Sandi
 Klavžar, and Nazanin Movarraei, *On the chromatic vertex stability number of graphs*
-(`arXiv:2108.12994v1`).
+(`arXiv:2108.12994v2`).
 
 ## Main declarations
 
@@ -51,7 +51,7 @@ Klavžar, and Nazanin Movarraei, *On the chromatic vertex stability number of gr
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2108.12994v1`), Section 3:
+Corresponds to `main.tex` (`arXiv:2108.12994v2`), Section 3:
 - Sharpness at $\chi(G_k) = \frac{\Delta(G_k) + 1}{2}$ (`main.tex` lines 319–321):
   `doubleCliqueWedgeGraph`, `oddHalfDeltaBridgeGraph`, `oddHalfDeltaBridgeGraph_invariants`,
   `exists_chromaticNumber_eq_maxDegree_add_one_div_two_and_lt`.

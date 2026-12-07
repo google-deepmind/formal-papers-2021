@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: G. M. Feldman,
    "Solution of the Kac--Bernstein functional equation on Abelian groups in the class of positive
-   functions", arXiv:2102.01592 (v2), https://arxiv.org/abs/2102.01592.
+   functions", arXiv:2102.01592 (v1), https://arxiv.org/abs/2102.01592.
    Original paper copyright (c) 2021 G. M. Feldman, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -22,7 +22,7 @@ import Mathlib.RingTheory.PrincipalIdealDomain
 
 This module develops the core algebraic and functional-equation definitions together with the
 unit-circle character extension theorem for G. M. Feldman, *Solution of the Kac--Bernstein
-functional equation on Abelian groups in the class of positive functions* (`arXiv:2102.01592v2`).
+functional equation on Abelian groups in the class of positive functions* (`arXiv:2102.01592v1`).
 
 Given an additive commutative group $X$, we formalize:
 1. The $n$-multiple image subgroup $X^{(n)} = \{n x \mid x \in X\}$

@@ -1,5 +1,7 @@
 # Formalization of *Indices of equilibrium points of linear control systems with saturated state feedback*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a Lean 4 formalization of the theoretical results in Xiao-Song Yang and
 Weisheng Huang, *Indices of equilibrium points of linear control systems with saturated state
 feedback* (`arXiv:2101.07474v1`), proved entirely under standard Lean axioms with zero `sorry`s.

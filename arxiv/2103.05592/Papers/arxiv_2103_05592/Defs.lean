@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Virgilio P. Sison, Charles R. Repizo,
    "One-Sided $k$-Orthogonal Matrices Over Finite Semi-Local Rings And Their Codes",
-   arXiv:2103.05592 (v1), https://arxiv.org/abs/2103.05592. Original paper copyright (c) 2021
+   arXiv:2103.05592 (v2), https://arxiv.org/abs/2103.05592. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -25,7 +25,7 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 This module defines the fundamental matrix predicates, subsemigroups, ideal congruences, and
 Chinese Remainder maps for formalizing Sison and Repizo's paper on one-sided $k$-orthogonal
-matrices over finite semi-local commutative rings (`arXiv:2103.05592v1`).
+matrices over finite semi-local commutative rings (`arXiv:2103.05592v2`).
 
 ## Main declarations
 
@@ -56,7 +56,7 @@ matrices over finite semi-local commutative rings (`arXiv:2103.05592v1`).
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2103.05592v1`), §§2.1, 3.1, 3.3
+* `main.tex` (`arXiv:2103.05592v2`), §§2.1, 3.1, 3.3
   (Theorem 2.1, Definition 3.1, Eq. (1), Eq. (2), Eq. (3)).
 
 ## Formalization Notes

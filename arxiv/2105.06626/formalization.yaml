@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2105.06626"
     source_category: "arxiv"
     arxiv: "2105.06626"
+    arxiv_version: "v1"
     submitted_date: "2021-05-13"
     doi: "10.1002/mma.7453"
     venue: "Math. Meth. Appl. Sci. 44 (2021) 1-24"

@@ -1,5 +1,7 @@
 # Formalization of *Interval constraint programming for globally solving catalog-based categorical optimization* (`arXiv:2104.03652v5`)
 
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a Lean 4 formalization of Charlie Vanaret's paper *Interval constraint programming for globally solving catalog-based categorical optimization* (`arXiv:2104.03652v5`, compiled from `Vanaret.tex` strictly through `\end{document}` at line 901; DOI `10.1007/s10898-023-01362-0`).
 
 Every sound definition, theorem, lemma, algorithm invariant, and numerical trace in the paper—along with a proved counterexample and sharp repair for the minor algebraic simplification mistake in Appendix A.2 (see [Formalization Notes](#formalization-notes))—is formalized in `Papers/arxiv_2104_03652/` and its supporting interval-contractor modules in `PaperLib/Optimization/IntervalContractor/` strictly **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s, zero external axioms, and zero unproved hypotheses.

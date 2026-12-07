@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joachim Paulusch, Sebastian Schlütter,
-   "Taylor Expansion of homogeneous functions", arXiv:2107.06526 (v1),
+   "Taylor Expansion of homogeneous functions", arXiv:2107.06526 (v4),
    https://arxiv.org/abs/2107.06526. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Data.Nat.Choose.Sum
 # Taylor Expansion of Homogeneous Functions
 
 This module completes the formalization of Joachim Paulusch and Sebastian Schlütter,
-"Taylor Expansion of homogeneous functions" (`arXiv:2107.06526v1`):
+"Taylor Expansion of homogeneous functions" (`arXiv:2107.06526v4`):
 
 1. **Symmetric multilinear binomial expansion** (`symmetric_multilinear_padRight_sub`,
    corresponding to displays (8)–(9) in `main.tex`): expanding the first `k` slots `(b - a)` of
@@ -61,7 +61,7 @@ This module completes the formalization of Joachim Paulusch and Sebastian Schlü
 
 ## Source correspondence
 
-* `main.tex` (arXiv:2107.06526v1), Theorem 1 (``),
+* `main.tex` (arXiv:2107.06526v4), Theorem 1 (``),
   Corollary 2 (``), Remark 3, and displays (8)–(11).
 -/
 

@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2104.10976`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Helge Knutsen, *"Daubechies' Time-Frequency Localization Operator on Cantor Type Sets II"*, Journal of Functional Analysis **282** (2022), 109412 (`arXiv:2104.10976v1`, DOI: `10.1016/j.jfa.2022.109412`).
 
 ## Scope

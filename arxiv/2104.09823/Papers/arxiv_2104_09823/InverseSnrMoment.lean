@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lotte Weedage, Clara Stegehuis, Suzan
    Bayhan, "Impact of Multi-connectivity on Channel Capacity and Outage Probability in Wireless
-   Networks", arXiv:2104.09823 (v1), https://arxiv.org/abs/2104.09823, DOI:
+   Networks", arXiv:2104.09823 (v2), https://arxiv.org/abs/2104.09823, DOI:
    https://doi.org/10.1109/TVT.2023.3242358. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -23,7 +23,7 @@ import TauCeti.Probability.Density
 
 This module formalizes the inverse-SNR moment `E[SNR_j⁻¹]` and the `I₂` estimate of Appendix A-A
 of Weedage, Stegehuis, and Bayhan, *Impact of Multi-connectivity on Channel Capacity and Outage
-Probability in Wireless Networks* (`arXiv:2104.09823v1`), together with the concrete standing-regime
+Probability in Wireless Networks* (`arXiv:2104.09823v2`), together with the concrete standing-regime
 counterexample to the convexity reversal printed in `\label{eq:I2_approx}`.
 
 ## Main declarations

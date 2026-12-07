@@ -67,7 +67,7 @@ of Hu, Li, and Li (`arXiv:2107.02465`):
 * Proposition 2.1, Eq. (7): `condExp_coordRV_mem_Icc`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -82,7 +82,7 @@ section CredalSet
 
 /-- Credal set `𝒫` of Borel probability measures `P` on `ℝ^n` satisfying `E_P[φ] ≤ 𝔼̂[φ(X)]` for
 all `φ ∈ C_{b,Lip}(ℝ^n)` (Eq. (3)). -/
-def credalSet {Ω : Type*} (S : SublinearExpectationSpace Ω) {n : ℕ}
+@[expose] def credalSet {Ω : Type*} (S : SublinearExpectationSpace Ω) {n : ℕ}
     (X : Fin n → Ω → ℝ) : Set (ProbabilityMeasure (Fin n → ℝ)) :=
   {P : ProbabilityMeasure (Fin n → ℝ) |
     ∀ (φ : (Fin n → ℝ) → ℝ), IsBoundedLipschitz φ →
@@ -1454,7 +1454,7 @@ theorem expect_eq_max_integral_of_isLipschitz {Ω : Type*}
   exact ge_of_tendsto htend (Eventually.of_forall hS_bound)
 
 /-- Representation of `𝔼̂[φ(X)]` as the supremum over `credalSet S X` for `φ ∈ C_{Lip}(ℝ^n)`
-(`\label{e2}`). -/
+(Eq. (5)). -/
 theorem expect_eq_sSup_integral_of_isLipschitz {Ω : Type*}
     {S : SublinearExpectationSpace Ω} (hS : IsSublinearExpectationSpace S)
     (hcomp : IsComplete S) {n : ℕ} {X : Fin n → Ω → ℝ} (hX : ∀ i, X i ∈ S.carrier)

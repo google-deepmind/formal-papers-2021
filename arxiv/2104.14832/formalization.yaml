@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2104.14832"
     source_category: "arxiv"
     arxiv: "2104.14832"
+    arxiv_version: "v1"
     submitted_date: "2021-04-30"
     venue: "Journal of Nonlinear and Convex Analysis, Volume 22, Number 4, 801-817, 2021"
 

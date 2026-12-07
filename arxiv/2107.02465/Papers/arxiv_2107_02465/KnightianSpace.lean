@@ -44,7 +44,7 @@ together with its finite-cylinder dynamic programming representation `dpExpect`.
   `IsSublinearExpectationSpace`, and `IsComplete` used to witness non-vacuity of the main results.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -52,6 +52,8 @@ open Filter Finset MeasureTheory Set
 open scoped ENNReal NNReal ProbabilityTheory Topology
 
 namespace Papers.arxiv_2107_02465
+
+open scoped Papers.arxiv_2107_02465
 
 section KnightianSpaceConstruction
 
@@ -200,7 +202,7 @@ private lemma integral_adaptMeas_eq {Y : (ℕ → Bool) → ℝ} (p : AdaptStrat
 
 /-- One-step Knightian upper expectation on `Bool` over transition probabilities in
 `[1/4, 3/4]`. -/
-def stepExpect (g : Bool → ℝ) : ℝ :=
+@[expose] def stepExpect (g : Bool → ℝ) : ℝ :=
   max ((3 / 4 : ℝ) * g true + (1 / 4 : ℝ) * g false)
       ((1 / 4 : ℝ) * g true + (3 / 4 : ℝ) * g false)
 
@@ -235,7 +237,7 @@ private lemma stepExpect_convex_le {q : ℝ} (hq : q ∈ Set.Icc (1 / 2 : ℝ) (
 
 /-- Backward dynamic-programming nonlinear expectation on finite coin-flip cylinders
 `Fin k → Bool`. -/
-def dpExpect : (k : ℕ) → ((Fin k → Bool) → ℝ) → ℝ
+@[expose] def dpExpect : (k : ℕ) → ((Fin k → Bool) → ℝ) → ℝ
   | 0, g => g Fin.elim0
   | k + 1, g => dpExpect k (fun x : Fin k → Bool ↦ stepExpect (fun b : Bool ↦ g (Fin.snoc x b)))
 

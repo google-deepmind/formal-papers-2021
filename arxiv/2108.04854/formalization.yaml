@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2108.04854"
     source_category: "arxiv"
     arxiv: "2108.04854"
+    arxiv_version: "v2"
     submitted_date: "2021-08-10"
     updated_date: "2022-11-22"
     doi: "10.1016/j.ecosta.2023.05.005"

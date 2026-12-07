@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Behzad Chitsaz, Ahmad Khonsari, Masoumeh
    Moradian, Aresh Dadlani, Mohammad Sadegh Talebi, "Scaling Power Management in Cloud Data
-   Centers: A Multi-Level Continuous-Time MDP Approach", arXiv:2108.01292 (v1),
+   Centers: A Multi-Level Continuous-Time MDP Approach", arXiv:2108.01292 (v2),
    https://arxiv.org/abs/2108.01292, DOI: https://doi.org/10.1109/TSC.2024.3354202. Original
    paper copyright (c) 2023 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -37,7 +37,7 @@ meta-state birth-death balance uniqueness, and conditional intra-level expectati
 
 ## Source correspondence
 Sections 4.1, 4.2, and 5.1 (``, ``, ``) of
-`ArXiv_TSC_submission.tex` (`arXiv:2108.01292v1`), including `\eqref{eq5}`, `\eqref{eq9}`,
+`ArXiv_TSC_submission.tex` (`arXiv:2108.01292v2`), including `\eqref{eq5}`, `\eqref{eq9}`,
 `\eqref{eq21}`, Lemma 2 (``), and `\eqref{eq:I_agg_average}`.
 
 ## Formalization Notes

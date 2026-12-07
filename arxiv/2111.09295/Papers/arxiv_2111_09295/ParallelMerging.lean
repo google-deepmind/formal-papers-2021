@@ -21,7 +21,7 @@ import Mathlib.Tactic
 
 This module formalizes the general parallelization and merging results of Sections 2 and 3 of
 Douglas Lenseth and Boris Goldfarb, *"Merging discrete Morse vector fields: a case of stubborn
-geometric parallelization"*, `arXiv:2111.09295v1`, under standard Lean axioms.
+geometric parallelization"*, `arXiv:2111.09295v2`, under standard Lean axioms.
 
 ## Main declarations
 

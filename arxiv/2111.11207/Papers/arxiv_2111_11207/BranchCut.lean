@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maria-Florina Balcan, Siddharth Prasad,
    Tuomas Sandholm, Ellen Vitercik, "Improved Sample Complexity Bounds for Branch-and-Cut",
-   arXiv:2111.11207 (v1), https://arxiv.org/abs/2111.11207. Original paper copyright (c) 2021
+   arXiv:2111.11207 (v2), https://arxiv.org/abs/2111.11207. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -24,7 +24,7 @@ import Mathlib.Tactic.NormNum
 
 Formalization under standard Lean axioms of Sections 4.0, 4.1.1, and 4.1.2 (lines 190–220) of
 Balcan, Prasad, Sandholm, and Vitercik, *Improved Sample Complexity Bounds for Branch-and-Cut*
-(`arXiv:2111.11207v1`); Chvátal–Gomory cutting-plane waves (Section 4.2) and simultaneous
+(`arXiv:2111.11207v2`); Chvátal–Gomory cutting-plane waves (Section 4.2) and simultaneous
 multi-action branch-and-cut (Section 4.3) continue in `CuttingPlanes.lean`:
 
 - **Canonical integer-programming node geometry and fathoming (Section 4.0)**: `IPConstraint`,

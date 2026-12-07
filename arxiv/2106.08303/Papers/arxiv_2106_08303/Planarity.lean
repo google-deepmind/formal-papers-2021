@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jesse Geneson, Eunjeong Yi, "The distance-k
-   dimension of graphs", arXiv:2106.08303v1, https://arxiv.org/abs/2106.08303. Original paper
+   dimension of graphs", arXiv:2106.08303v2, https://arxiv.org/abs/2106.08303. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ public import Papers.arxiv_2106_08303.PlanarCounterexamples
 # Planarity and the Distance-$k$ Dimension of Graphs
 Formalizes the planarity implications in Section 4 (`\label{s:planar}`, Figure 1(a)
 `\label{fig_planarity}(a)`) of Jesse Geneson and Eunjeong Yi, *The distance-$k$ dimension of
-graphs* (`arXiv:2106.08303v1`), on canonical `SimpleGraph` carriers (the constructive
+graphs* (`arXiv:2106.08303v2`), on canonical `SimpleGraph` carriers (the constructive
 counterexamples using Figure 1(b) and subdivided cliques appear in `PlanarCounterexamples.lean`):
 * **Theorem 4.1**: `isTopologicallyPlanar_iff_not_isMinor`
   (and Kuratowski-Wagner equivalence `isKuratowskiPlanar_iff_isWagnerPlanar`).

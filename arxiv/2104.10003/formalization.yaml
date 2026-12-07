@@ -26,7 +26,7 @@ sources:
     url: "https://arxiv.org/abs/2104.10003"
     source_category: "arxiv"
     arxiv: "2104.10003"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     submitted_date: "2021-04-20"
     updated_date: "2022-07-09"
     doi: "10.1371/journal.pone.0277343"

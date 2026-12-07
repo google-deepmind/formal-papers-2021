@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2102.08379v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Bhawesh Mishra, *Polynomials Consisting of Quadratic Factors with Roots
 Modulo Any Positive Integer* (`arXiv:2102.08379v1`, *The American Mathematical Monthly* 129(2),
 2022, 178–182).

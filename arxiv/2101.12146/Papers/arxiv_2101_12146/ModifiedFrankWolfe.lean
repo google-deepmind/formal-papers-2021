@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Navneet Garg, Tharmalingam Ratnarajah,
    "Low-complexity Rank-Efficient Tensor Completion For Prediction And Online Wireless Edge
-   Caching", arXiv:2101.12146 (v1), https://arxiv.org/abs/2101.12146. Public domain dedication
+   Caching", arXiv:2101.12146 (v3), https://arxiv.org/abs/2101.12146. Public domain dedication
    under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without
    warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 
 Modified Frank-Wolfe subproblems for Tensor-Ring (TR) latent nuclear norm completion from Navneet
 Garg and Tharmalingam Ratnarajah, *"Low-complexity Rank-Efficient Tensor Completion For Prediction
-And Online Wireless Edge Caching"* (`arXiv:2101.12146v1`), proved under standard Lean axioms on
+And Online Wireless Edge Caching"* (`arXiv:2101.12146v3`), proved under standard Lean axioms on
 canonical `PaperLib` matrix SVD, nuclear-norm, and multiway Frobenius carriers.
 
 ## Main declarations
@@ -39,7 +39,7 @@ canonical `PaperLib` matrix SVD, nuclear-norm, and multiway Frobenius carriers.
   `maxSingularValue`–`availableModeRank_eq_zero_iff`.
 
 ## Formalization Notes
-* Section III.A.1 Remark (`arXiv:2101.12146v1`, lines 636–645, Eq. (14)): minimum-dimension modes
+* Section III.A.1 Remark (`arXiv:2101.12146v3`, lines 636–645, Eq. (14)): minimum-dimension modes
   maximize the worst-case bound `sq_frobeniusNorm_le_min_dim_mul_sq_unfoldMaxSingularValue`, while
   `exists_fourthOrder_minDimMode_not_maxSingularValue` gives a nonzero nonnegative tensor on
   $I = (4, 4, 2, 2)$, $d = 1$ with min-dim $\sigma_{\max} = 1 < \sqrt{2} =

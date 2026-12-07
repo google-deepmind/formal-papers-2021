@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Magali Bardet, Rocco Mora, Jean-Pierre
    Tillich, "Decoding Reed-Solomon codes by solving a bilinear system with a Gr\"obner basis
-   approach", arXiv:2102.02544 (v1), https://arxiv.org/abs/2102.02544. Original paper copyright
+   approach", arXiv:2102.02544 (v3), https://arxiv.org/abs/2102.02544. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ public import Papers.arxiv_2102_02544.ErrorEvaluator
 This module formalizes the symbolic error evaluator polynomial
 $\Omega(X) = -(\Lambda(X) R(X) \div G(X))$ (`symbolicErrorEvaluator`), its degree, total-degree,
 variable-support, and key-equation properties, and the power-decoding degree parameter $q_s$
-(`powerMaxIndex`) from Section 3.2 of Bardet, Mora, and Tillich (`arXiv:2102.02544v1`).
+(`powerMaxIndex`) from Section 3.2 of Bardet, Mora, and Tillich (`arXiv:2102.02544v3`).
 
 ## Main declarations
 
@@ -41,7 +41,7 @@ variable-support, and key-equation properties, and the power-decoding degree par
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2102.02544v1`, Section 3.2):
+- `main.tex` (`arXiv:2102.02544v3`, Section 3.2):
   - Symbolic error evaluator `\label{eq:definitionOmega}`, degree bound `< t`, total degree `≤ 1`
     in $\lambda_j$, membership $\Lambda P - \Lambda R - \Omega G \in_{\mathrm{coef}}
     \mathcal{I}_2$, and direct key-equation span and evaluation derivations (Item 2):

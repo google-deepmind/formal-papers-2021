@@ -44,7 +44,7 @@ representation of binary minima.
 
 ## Source correspondence
 
-In `arXiv:2110.00912v1`:
+In `arXiv:2110.00912v4`:
 - Section `\ref{sec:nonlinearmodel}`:
   - Triangular fundamental diagram `\eqref{eq:triangular_model}` (Fig. `\ref{fig:Fund_diag}`):
     `triangularFlux`, `triangularFlux_of_ge`, `triangularFlux_eq_min`,

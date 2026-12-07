@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Fabio Camilli, Adriano Festa, "A system of
    of Hamilton-Jacobi equations characterizing geodesic centroidal tessellations",
-   arXiv:2106.10663 (v1), https://arxiv.org/abs/2106.10663. Original paper copyright (c) 2021
+   arXiv:2106.10663 (v3), https://arxiv.org/abs/2106.10663. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -15,7 +15,7 @@ public import Papers.arxiv_2106_10663.GeodesicMetric
 /-!
 # Geodesic Power Diagrams and Capacity-Constrained Duality
 
-Formalization of Section 3 of Camilli–Festa (`arXiv:2106.10663v1`)
+Formalization of Section 3 of Camilli–Festa (`arXiv:2106.10663v3`)
 covering geodesic power diagram cells and capacity-constrained convex duality (the $2K$-parameter
 HJ equivalence, saddle-point characterization, and Euclidean capacity realization results live in
 `PowerDiagramHJ.lean`):
@@ -46,7 +46,7 @@ HJ equivalence, saddle-point characterization, and Euclidean capacity realizatio
 
 ## Source correspondence
 
-Read against `Camilli_Festa_17_5_22.tex` (`arXiv:2106.10663v1`):
+Read against `Camilli_Festa_17_5_22.tex` (`arXiv:2106.10663v3`):
 
 * Section 3: `\eqref{eq:pw_def}`–`\eqref{eq:pw_reg_func}`,
   dual supergradient optimality, and capacity-constrained transport optimality

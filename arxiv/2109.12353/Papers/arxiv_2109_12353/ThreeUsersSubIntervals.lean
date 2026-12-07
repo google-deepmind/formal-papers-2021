@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Avijit Mandal, Rajarshi Bhattacharjee,
    Abhishek Sinha, "Optimizing Age-of-Information in Adversarial Environments with Channel State
-   Information", arXiv:2109.12353 (v1), https://arxiv.org/abs/2109.12353. Original paper
+   Information", arXiv:2109.12353 (v2), https://arxiv.org/abs/2109.12353. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.Tactic
 # Three-User Sub-Intervals and Case 1 Competitive Ratio Analysis
 
 This module formalizes Section III-B (*Competitive ratio of the `MA-CSIT` policy for $N = 3$
-users*, Eqs. (14)–(31)) of arXiv:2109.12353v1:
+users*, Eqs. (14)–(31)) of arXiv:2109.12353v2:
 
 - **Equations (14)–(16)** (`eq14_threeUser_intervalCost_diff`,
   `eq15_threeUser_intervalCost_decomp`, `eq16_threeUser_intervalCost_le_add_residue`): 3-user

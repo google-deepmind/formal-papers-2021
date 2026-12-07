@@ -1,5 +1,7 @@
 # The Erdős–Faber–Lovász Conjecture Revisited (`arXiv:2103.00875`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of John Baptist Gauci and Jean Paul Zerafa, *The Erdős–Faber–Lovász Conjecture revisited* (`arXiv:2103.00875`, *Note di Matematica* 41, No. 2, 1–8 (2021), DOI: `10.1285/i15900932v41n2p1`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of John Baptist Gauci and Jean Paul Zerafa, *The Erdős–F
 - **Title**: *The Erdős–Faber–Lovász Conjecture revisited*
 - **Author(s)**: John Baptist Gauci, Jean Paul Zerafa (Department of Mathematics, University of Malta, Malta)
 - **Copyright**: Copyright © 2021 John Baptist Gauci and Jean Paul Zerafa (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.00875 (`arXiv:2103.00875`); DOI: https://doi.org/10.1285/i15900932v41n2p1 (`10.1285/i15900932v41n2p1`); *Note Mat.* 41, No. 2, 1–8 (2021), publication date `2021-03-01` (staged source: `EFLnote7DEC2021.tex`).
+- **Source**: https://arxiv.org/abs/2103.00875 (`arXiv:2103.00875v2`); DOI: https://doi.org/10.1285/i15900932v41n2p1 (`10.1285/i15900932v41n2p1`); *Note Mat.* 41, No. 2, 1–8 (2021), publication date `2021-03-01` (staged source: `EFLnote7DEC2021.tex`).
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules (`Papers/arxiv_2103_00875.lean` and `Papers/arxiv_2103_00875/*.lean`) and companion `README.md` is an AI-generated mathematical formalization adapted from `EFLnote7DEC2021.tex`. No endorsement by or affiliation with the original authors or copyright holders is implied.

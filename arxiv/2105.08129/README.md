@@ -1,5 +1,7 @@
 # Fourier Decay for Homogeneous Self-Affine Measures (`arXiv:2105.08129v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Boris Solomyak, *"Fourier decay for homogeneous self-affine measures"* (`arXiv:2105.08129v2`, DOI: `10.4171/jfg/119`, *Journal of Fractal Geometry*, 2022; with `NOTICE` recording `arXiv ID: 2105.08129`, publication date `2022-07-27`, and DOI `10.4171/jfg/119`). All definitions, propositions, lemmas, theorems, and corollaries are formalized and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside `namespace Papers.arxiv_2105_08129`.
 
 ## Formalization Notes

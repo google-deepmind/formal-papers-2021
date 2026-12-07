@@ -22,7 +22,7 @@ import Mathlib.Analysis.Normed.Module.Connected
 This module formalizes in Lean with standard Lean axioms the complex-argument Hurwitz zeta
 function $\zeta(s, \alpha)$ and its Dirichlet series, shift, and half-parameter identities from
 Section 1 of R. B. Paris, *"A note on some infinite sums of Hurwitz zeta functions"*,
-arXiv:2104.00957v1.
+arXiv:2104.00957v2.
 
 ## Main declarations
 

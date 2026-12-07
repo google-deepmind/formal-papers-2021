@@ -19,7 +19,7 @@ import Mathlib.Tactic.Linarith
 # Section 6 Case `n = 9, a = 1, k = 1` Minor Contradiction (`arXiv:2110.10515`, Section 6)
 
 Formalizes the `9`-vertex `(a = 1, k = 1)` degree-partition elimination (`cm5_n9_a1_k1_absurd`)
-used in Lemma `\ref{cm5}` of Ghosh–Győri–Paulos–Xiao (`arXiv:2110.10515v1`) under standard Lean
+used in Lemma `\ref{cm5}` of Ghosh–Győri–Paulos–Xiao (`arXiv:2110.10515v3`) under standard Lean
 axioms via outerplanar neighborhood bounds and explicit $K_{3,3}$ minors.
 
 ## Main declarations

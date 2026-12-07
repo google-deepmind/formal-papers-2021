@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Michael Bildhauer, Martin Fuchs,
    "Liouville-type results in two dimensions for stationary points of functionals with linear
-   growth", arXiv:2101.00623 (v1), https://arxiv.org/abs/2101.00623. Original paper copyright
+   growth", arXiv:2101.00623 (v2), https://arxiv.org/abs/2101.00623. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -57,7 +57,7 @@ import TauCeti.Analysis.Calculus.Gradient
 # Planar Bernstein Theorem for Radial Variational Integrals of Linear Growth
 
 This module proves the scalar two-dimensional Bernstein theorem in Lean with standard axioms for
-`arXiv:2101.00623v1`: every global `C²` stationary point `u : ℝ² → ℝ` of a strictly convex radial
+`arXiv:2101.00623v2`: every global `C²` stationary point `u : ℝ² → ℝ` of a strictly convex radial
 energy density `F(Z) = g(‖Z‖)` of linear growth satisfying `g'_+(0) = 0`, `g''_+(t) > 0` for
 `t > 0`, `a₁ t - a₂ ≤ g(t) ≤ a₃ t + a₄`, and `g''_+(t) ≤ a₅ (1 + t)^(-μ)` with `μ ≥ 3` is an
 affine function on `ℝ²`, without any a priori growth or boundedness assumption on `u` or `∇ u`.
@@ -1065,7 +1065,7 @@ private lemma gradient_eq_const_of_fderiv_zero_on_ne {u : EuclideanSpace ℝ (Fi
     intro x y; rw [hto_x₀ x, hto_x₀ y]
 
 /-- Scalar two-dimensional Bernstein theorem for radial integrands of linear growth (Theorem 1.2 of
-`arXiv:2101.00623v1`), proved unconditionally in Lean under standard Lean axioms: every global `C²`
+`arXiv:2101.00623v2`), proved unconditionally in Lean under standard Lean axioms: every global `C²`
 stationary point `u : ℝ² → ℝ` of `Z ↦ g ‖Z‖` under strict convexity `g'_+(0) = 0`, `g''_+ > 0`,
 upper linear growth `g(t) ≤ a₃ t + a₄`, and decay `g''_+(t) ≤ a₅ (1 + t)^(-μ)` with `3 ≤ μ` is an
 affine function on `ℝ²`. (The lower linear bound `a₁ t - a₂ ≤ g(t)` and constant sign conditions
@@ -1107,7 +1107,7 @@ theorem bernstein_radial_linear_growth {g : ℝ → ℝ}
   have hux : u x = ⟪w, x⟫ + u 0 := sub_eq_zero.1 hconst
   rw [hux]; rfl
 
-/-- Bundled statement of Theorem 1.2 of `arXiv:2101.00623v1` taking an `IsAdmissibleRadialProfile`
+/-- Bundled statement of Theorem 1.2 of `arXiv:2101.00623v2` taking an `IsAdmissibleRadialProfile`
 predicate (encoding Eqs. (1.7)–(1.9) with all constants `a₁, a₃, a₅ > 0`, `a₂, a₄ ≥ 0`) together
 with `3 ≤ μ`. -/
 theorem IsAdmissibleRadialProfile.exists_affineMap_of_isScalarEulerSolution {g : ℝ → ℝ} {μ : ℝ}

@@ -24,7 +24,7 @@ import TauCeti.Probability.Moments.Variance
 /-!
 # Model (2) Signal-in-White-Noise Minimax Bounds and Refutations for `arXiv:2104.06355v1`
 
-This module formalizes Section 4.1 (Model `\eqref{mod2}`: signal in white Gaussian noise) of
+This module formalizes Section 4.1 (Model (2): signal in white Gaussian noise) of
 M. V. Burnashev, *"On Minimax Detection of Gaussian Stochastic Sequences and Gaussian Stationary
 Signals"* (`arXiv:2104.06355v1`):
 
@@ -36,10 +36,10 @@ Signals"* (`arXiv:2104.06355v1`):
   `repairedSignalClass` and `repairedSignalCommClass` via `Matrix.log_det_convex_combination_ge`.
 * **Repaired Corollaries 2 and 3**: inner bounds `repaired_corollary_2` and
   `repaired_corollary_3` showing `tFactor ≥ e^{-o(n)}` (and its simultaneous-eigenvalue form
-  `\eqref{Theor122}`) implies both `SignalLRTRateClass` and `SignalMinimaxRateClass`.
-* **Case-2 refutations of literal Corollaries 2 and 3**:
+  Eq. (89)) implies both `SignalLRTRateClass` and `SignalMinimaxRateClass`.
+* **Refutations of literal Corollaries 2 and 3**:
   * `corollary_2_and_3_literal_le_refuted`: `S_n = 2 I_n`, `V_n = (1 / 2) I_n` satisfies
-    literal `\eqref{Theor101}` / `\eqref{defV2}` (`tFactor = (2 / 3)^n ≤ 1 ≤ e^{o(n)}`) yet
+    literal Corollary 2 (`tFactor = (2 / 3)^n ≤ 1 ≤ e^{o(n)}`) yet
     violates `SignalMinimaxRateClass` and `SignalLRTRateClass`.
   * `literal_tFactor_sublevel_not_convex` and `literal_tFactor_asymptotic_not_convex`:
     non-convexity of literal `tFactor ≤ 1` and `tFactor ≤ e^{o(n)}`.
@@ -49,15 +49,15 @@ Signals"* (`arXiv:2104.06355v1`):
 
 ## Source correspondence
 
-* `main.tex`, Section 4.1 (`\eqref{assump0a}`--`\eqref{Cor3}`).
+* `main.tex`, Section 4.1 (`main.tex:1265-1404`, Assumptions III–IV, Corollaries 2–3).
 
 ## Formalization Notes
 
-* Literal `\eqref{Theor101}` and `\eqref{defV2}` reverse the sign of the compatibility exponent
+* Literal Eq. (88) and Eq. (91) reverse the sign of the compatibility exponent
   (`t(S_n, V_n) ≤ e^{o(n)}` instead of `t(S_n, V_n) ≥ e^{-o(n)}`); the reversed sublevel sets
   are non-convex and admit slower-decaying alternatives violating `SignalMinimaxRateClass`.
 * Even with the corrected `t(S_n, V_n) ≥ e^{-o(n)}` condition, the outer equality claimed in
-  Corollary 2 (`\eqref{Theor101}`) and asymptotic optimality of the `1 + S_n` LRT fail on
+  Corollary 2 and asymptotic optimality of the `1 + S_n` LRT fail on
   commuting positive-definite alternatives.
 -/
 
@@ -72,8 +72,8 @@ namespace Papers.arxiv_2104_06355
 
 /-! ### 1. Model (2) rate classes, automatic compatibility, and convexity -/
 
-/-- Minimax rate equivalence for signal-in-white-noise model (2) (`\eqref{mod2}`,
-`\eqref{noise1}`): every matrix in `𝒮 n` is positive definite, and the shifted covariance family
+/-- Minimax rate equivalence for signal-in-white-noise model (2) (Eq. (2),
+Eq. (87)): every matrix in `𝒮 n` is positive definite, and the shifted covariance family
 `{ 1 + V | V ∈ 𝒮 n }` has the same minimax error exponent as `1 + S n`. -/
 def SignalMinimaxRateClass (α : ℝ) (S : ∀ n, Matrix (Fin n) (Fin n) ℝ)
     (𝒮 : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)) : Prop :=
@@ -87,7 +87,7 @@ theorem signalMinimaxRateClass_def (α : ℝ) (S : ∀ n, Matrix (Fin n) (Fin n)
       MinimaxRateClass α (fun n ↦ 1 + S n) (fun n ↦ { 1 + V | V ∈ 𝒮 n }) :=
   Iff.rfl
 
-/-- LRT rate preservation for signal-in-white-noise model (2) (`\eqref{mod2}`, `\eqref{noise1}`):
+/-- LRT rate preservation for signal-in-white-noise model (2) (Eq. (2), Eq. (87)):
 every matrix in `𝒮 n` is positive definite, and `D` achieves `LRTRateClass` for `1 + S n`
 against `{ 1 + V | V ∈ 𝒮 n }`. -/
 def SignalLRTRateClass (α : ℝ) (S : ∀ n, Matrix (Fin n) (Fin n) ℝ)
@@ -187,7 +187,7 @@ private lemma one_le_eigenvalue_one_add_of_posSemidef {n : ℕ} {S : Matrix (Fin
   linarith
 
 /-- Any family of positive-semidefinite matrices automatically satisfies `AssumptionII` for
-`{ 1 + S | S ∈ 𝒮 n }` (`\eqref{assump3a}` holds automatically with `δ = 1`, `C = 1`, `N = 1`). -/
+`{ 1 + S | S ∈ 𝒮 n }` (Eq. (85) holds automatically with `δ = 1`, `C = 1`, `N = 1`). -/
 theorem assumptionII_one_add_of_posSemidef {𝒮 : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)}
     (hpsd : ∀ n, ∀ S ∈ 𝒮 n, S.PosSemidef) :
     AssumptionII (fun n ↦ { 1 + S | S ∈ 𝒮 n }) := by
@@ -211,14 +211,14 @@ theorem assumptionII_one_add_of_posSemidef {𝒮 : ∀ n, Set (Matrix (Fin n) (F
       ≤ (n : ℝ)⁻¹ * (n : ℝ) := mul_le_mul_of_nonneg_left hsum (inv_nonneg.mpr hn_pos.le)
     _ = 1 := inv_mul_cancel₀ hn_pos.ne'
 
-/-- `AssumptionIV` (`\eqref{assump3a}`) holds automatically for every family of positive-definite
+/-- `AssumptionIV` (Eq. (85)) holds automatically for every family of positive-definite
 signal covariance matrices (with `δ = 1`, `C = 1`, `N = 1`). -/
 theorem assumptionIV_of_posSemidef {𝒮 : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)}
     (hpos : ∀ n, ∀ S ∈ 𝒮 n, S.PosDef) : AssumptionIV 𝒮 := by
   rw [assumptionIV_def]
   exact ⟨hpos, assumptionII_one_add_of_posSemidef fun n S hS ↦ (hpos n S hS).posSemidef⟩
 
-/-- Exact determinant factorization of `tFactor S V` (`\eqref{Theor121}`) without commutativity:
+/-- Exact determinant factorization of `tFactor S V` (Eq. (86)) without commutativity:
 for `S.PosDef` and any `V`,
 `tFactor S V = S.det * (S⁻¹ + (2 : ℝ) • 1 + V).det / (1 + S).det ^ 2`. -/
 theorem tFactor_eq_mul_det_inv_add_two_add {n : ℕ} {S : Matrix (Fin n) (Fin n) ℝ}
@@ -261,7 +261,7 @@ theorem tFactor_pos {n : ℕ} {S V : Matrix (Fin n) (Fin n) ℝ}
   exact sq_pos_of_pos (inv_pos.mpr (fFactor_pos hS1 hV1 hcompat))
 
 /-- Repaired compatibility class `{ V | V.PosDef ∧ c ≤ tFactor S V }` for model (2)
-(`\eqref{Theor101}`). -/
+(Eq. (88)). -/
 def repairedSignalClass {n : ℕ} (S : Matrix (Fin n) (Fin n) ℝ) (c : ℝ) :
     Set (Matrix (Fin n) (Fin n) ℝ) :=
   { V | V.PosDef ∧ c ≤ tFactor S V }
@@ -326,7 +326,7 @@ theorem convex_repairedSignalClass {n : ℕ} {S : Matrix (Fin n) (Fin n) ℝ}
   exact ⟨hV, by rw [ht_eq V]; exact (div_le_iff₀' hk_pos).mp hdet_V⟩
 
 /-- Commuting repaired compatibility class `{ V | V.PosDef ∧ Commute S V ∧ c ≤ tFactor S V }`
-for model (2) (`\eqref{defCS}`, `\eqref{defV2}`). -/
+for model (2) (Eq. (90), Eq. (91)). -/
 def repairedSignalCommClass {n : ℕ} (S : Matrix (Fin n) (Fin n) ℝ) (c : ℝ) :
     Set (Matrix (Fin n) (Fin n) ℝ) :=
   { V | V.PosDef ∧ Commute S V ∧ c ≤ tFactor S V }
@@ -345,19 +345,19 @@ theorem convex_repairedSignalCommClass {n : ℕ} {S : Matrix (Fin n) (Fin n) ℝ
   have hmem := convex_repairedSignalClass hS hc ⟨hV₁, ht₁⟩ ⟨hV₂, ht₂⟩ ha hb hab
   exact ⟨hmem.1, (hc₁.smul_right a).add_right (hc₂.smul_right b), hmem.2⟩
 
-/-! ### 2. Repaired Corollary 2 and Repaired Corollary 3 (`\eqref{Theor101}`, `\eqref{Cor3}`) -/
+/-! ### 2. Repaired Corollary 2 and Repaired Corollary 3 (Eq. (88), Eq. (92)) -/
 
 private lemma image_one_add_singleton {n : ℕ} (S : Matrix (Fin n) (Fin n) ℝ) :
     { 1 + X | X ∈ ({S} : Set (Matrix (Fin n) (Fin n) ℝ)) } = {1 + S} := by
   ext M; simp
 
-/-- **Repaired Corollary 2 (`\eqref{Theor101}`)**: if `{S n}` satisfies `AssumptionIII` (from
+/-- **Repaired Corollary 2 (Eq. (88))**: if `{S n}` satisfies `AssumptionIII` (from
 which `AssumptionIV` follows automatically), `S n ∈ 𝒮 n`, every `V ∈ 𝒮 n` is positive definite,
 and `tFactor (S n) V ≥ exp(-o(n))` uniformly over `V ∈ 𝒮 n`, then the LRT for `1 + S n`
 achieves `SignalLRTRateClass` and `SignalMinimaxRateClass`. -/
 theorem repaired_corollary_2 {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
     {S : ∀ n, Matrix (Fin n) (Fin n) ℝ} {L : ℝ}
-    (hIII : AssumptionIII (fun n ↦ {S n}) L)
+    (hIII : AssumptionIII (fun _ : Unit ↦ S) (fun _ ↦ L))
     {𝒮 : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)}
     (hmem : ∀ n, S n ∈ 𝒮 n)
     (hpos : ∀ n, ∀ V ∈ 𝒮 n, V.PosDef)
@@ -367,26 +367,26 @@ theorem repaired_corollary_2 {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
         (fun n ↦ acceptRegion (1 + S n) (klDivOne (1 + S n) - mu0 α (1 + S n))) ∧
       SignalMinimaxRateClass α S 𝒮 := by
   have hIII' := (assumptionIII_def _ _).mp hIII
-  have hIV' := (assumptionIV_def _).mp (assumptionIV_of_posSemidef hIII'.1)
-  have hI : AssumptionI (fun n ↦ {1 + S n}) L := by
-    simpa only [image_one_add_singleton] using hIII'.2
+  have hIV' := (assumptionIV_def _).mp (assumptionIV_of_posSemidef (𝒮 := fun n ↦ {S n})
+    fun n W hW ↦ hW ▸ hIII'.1 () n)
+  have hI : AssumptionI (fun _ : Unit ↦ fun n ↦ 1 + S n) (fun _ ↦ L) := hIII'.2
   have hII : AssumptionII (fun n ↦ {1 + S n}) := by
     simpa only [image_one_add_singleton] using hIV'.2
   let 𝒱 : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ) := fun n ↦ { 1 + V | V ∈ 𝒮 n }
   have hcompat' : ∀ n, ∀ W ∈ 𝒱 n, W.PosDef ∧ (1 + W⁻¹ - (1 + S n)⁻¹).PosDef := by
     rintro n _ ⟨V, hVmem, rfl⟩
     exact ⟨posDef_one_add_of_posSemidef (hpos n V hVmem).posSemidef,
-      posDef_one_add_one_add_inv_sub_inv (hIII'.1 n (S n) rfl).posSemidef
+      posDef_one_add_one_add_inv_sub_inv (hIII'.1 () n).posSemidef
         (hpos n V hVmem).posSemidef⟩
   have hf' : ∀ δ > 0, ∀ᶠ n in atTop, ∀ W ∈ 𝒱 n,
       fFactor (1 + S n) W ≤ Real.exp (δ * (n : ℝ)) := by
     intro δ hδ
     filter_upwards [ht (2 * δ) (by positivity)] with n hn
     rintro _ ⟨V, hVmem, rfl⟩
-    have hS1 := posDef_one_add_of_posSemidef (hIII'.1 n (S n) rfl).posSemidef
+    have hS1 := posDef_one_add_of_posSemidef (hIII'.1 () n).posSemidef
     have hV1 := posDef_one_add_of_posSemidef (hpos n V hVmem).posSemidef
     have hcp := posDef_one_add_one_add_inv_sub_inv
-      (hIII'.1 n (S n) rfl).posSemidef (hpos n V hVmem).posSemidef
+      (hIII'.1 () n).posSemidef (hpos n V hVmem).posSemidef
     have hf_pos := fFactor_pos hS1 hV1 hcp
     have hle_t : (Real.exp (-(δ * (n : ℝ)))) ^ 2 ≤ (fFactor (1 + S n) (1 + V))⁻¹ ^ 2 := by
       rw [sq, ← Real.exp_add, ← tFactor_eq_fFactor_inv_sq hS1 hV1 hcp,
@@ -401,11 +401,11 @@ theorem repaired_corollary_2 {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
   obtain ⟨hLRT, hMM⟩ := theorem_1_inner_bound hα0 hα1 hI hII hmem' hcompat' hf'
   exact ⟨⟨hpos, hLRT⟩, ⟨hpos, hMM⟩⟩
 
-/-- **Repaired Corollary 3 (`\eqref{Theor122}`, `\eqref{Cor3}`)**: commuting signal-in-noise
+/-- **Repaired Corollary 3 (Eqs. (89), (92))**: commuting signal-in-noise
 inner bound in terms of simultaneous eigenvalues `μ_i(S_n), ν_i(V_n)`. -/
 theorem repaired_corollary_3 {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
     {S : ∀ n, Matrix (Fin n) (Fin n) ℝ} {L : ℝ}
-    (hIII : AssumptionIII (fun n ↦ {S n}) L)
+    (hIII : AssumptionIII (fun _ : Unit ↦ S) (fun _ ↦ L))
     {𝒮 : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)}
     (hmem : ∀ n, S n ∈ 𝒮 n)
     (hcomm : ∀ n, ∀ V ∈ 𝒮 n, V.PosDef ∧ Commute (S n) V)
@@ -423,14 +423,14 @@ theorem repaired_corollary_3 {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
   refine repaired_corollary_2 hα0 hα1 hIII hmem hpos fun δ hδ ↦ ?_
   filter_upwards [heig δ hδ] with n hn V hV
   obtain ⟨Q, hQ, mu, nu, hQS, hQV, hle⟩ := hn V hV
-  have hS_pd := hIII'.1 n (S n) rfl
+  have hS_pd := hIII'.1 () n
   have hV_pd := hpos n V hV
   rwa [tFactor_of_orthogonal_diag (posDef_one_add_of_posSemidef hS_pd.posSemidef)
     (posDef_one_add_of_posSemidef hV_pd.posSemidef) hQ hQS hQV
     (posDef_one_add_one_add_inv_sub_inv hS_pd.posSemidef hV_pd.posSemidef)]
 
 /-- Simultaneous-eigenvalue product lower bound for any element of `repairedSignalCommClass S c`
-(`\eqref{Theor122}`). -/
+(Eq. (89)). -/
 theorem repairedSignalCommClass_eigenvalue_formula {n : ℕ} {S V : Matrix (Fin n) (Fin n) ℝ}
     (hS : S.PosDef) {c : ℝ} (hV : V ∈ repairedSignalCommClass S c) :
     ∃ (mu nu : Fin n → ℝ),
@@ -462,7 +462,8 @@ theorem repairedSignalCommClass_eigenvalue_formula {n : ℕ} {S V : Matrix (Fin 
 /-- Unit-threshold core class `repairedSignalClass (S n) 1` is convex (without commutativity),
 contains `S n`, and satisfies both `SignalLRTRateClass` and `SignalMinimaxRateClass`. -/
 theorem repaired_signal_core_class {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
-    {S : ∀ n, Matrix (Fin n) (Fin n) ℝ} {L : ℝ} (hIII : AssumptionIII (fun n ↦ {S n}) L) :
+    {S : ∀ n, Matrix (Fin n) (Fin n) ℝ} {L : ℝ}
+    (hIII : AssumptionIII (fun _ : Unit ↦ S) (fun _ ↦ L)) :
     let 𝒮 : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ) := fun n ↦ repairedSignalClass (S n) 1
     (∀ n, Convex ℝ (𝒮 n)) ∧
     (∀ n, S n ∈ 𝒮 n) ∧
@@ -470,7 +471,7 @@ theorem repaired_signal_core_class {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
       (fun n ↦ acceptRegion (1 + S n) (klDivOne (1 + S n) - mu0 α (1 + S n))) ∧
     SignalMinimaxRateClass α S 𝒮 := by
   intro 𝒮
-  have hS_pd (n : ℕ) : (S n).PosDef := ((assumptionIII_def _ _).mp hIII).1 n (S n) rfl
+  have hS_pd (n : ℕ) : (S n).PosDef := ((assumptionIII_def _ _).mp hIII).1 () n
   have hmem : ∀ n, S n ∈ 𝒮 n := fun n ↦ mem_repairedSignalClass_self (hS_pd n) le_rfl
   obtain ⟨hLRT, hMM⟩ := repaired_corollary_2 hα0 hα1 hIII hmem (fun _ _ hV ↦ hV.1)
     fun δ hδ ↦ Eventually.of_forall fun n V hV ↦
@@ -535,10 +536,11 @@ private lemma two_mul_klDivOne_diagonal {n : ℕ} {d : Fin n → ℝ} (hd : ∀ 
   ring
 
 private lemma assumptionI_singleton_smul_one {c : ℝ} (hc : 0 < c) (hne : c ≠ 1) :
-    AssumptionI (fun n ↦ {c • (1 : Matrix (Fin n) (Fin n) ℝ)}) (klScalarDiv c) := by
+    AssumptionI (fun (_ : Unit) n ↦ c • (1 : Matrix (Fin n) (Fin n) ℝ))
+      (fun _ ↦ klScalarDiv c) := by
   rw [assumptionI_iff]
-  refine ⟨klScalarDiv_pos hc hne, fun n A hA ↦ hA ▸ posDef_smul_one hc, fun ε hε ↦ ⟨1, ?_⟩⟩
-  intro n hn A hA hM; subst hA
+  refine ⟨fun _ ↦ klScalarDiv_pos hc hne, fun _ _ ↦ posDef_smul_one hc, fun ε hε ↦ ⟨1, ?_⟩⟩
+  intro n hn _ hM
   have hkl : ∑ i : Fin n, klScalarDiv (hM.1.eigenvalues i) =
       2 * klDivOne (c • (1 : Matrix (Fin n) (Fin n) ℝ)) := by
     rw [klDivOne_eq_sum_eigenvalues hM]; ring
@@ -603,10 +605,11 @@ private lemma prod_ite_lt (n k : ℕ) (hk : k ≤ n) (a b : ℝ) :
     filter_card_lt n k hk, filter_card_ge n k hk]
 
 private lemma tendsto_mu0_div_n_zero_of_singleton {M : ∀ n, Matrix (Fin n) (Fin n) ℝ} {L α : ℝ}
-    (hI : AssumptionI (fun n ↦ {M n}) L) (hII : AssumptionII (fun n ↦ {M n}))
+    (hI : AssumptionI (fun _ : Unit ↦ M) (fun _ ↦ L)) (hII : AssumptionII (fun n ↦ {M n}))
     (hα0 : 0 < α) (hα1 : α < 1) :
     Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ * mu0 α (M n)) atTop (𝓝 0) := by
-  have hpos := ((assumptionI_iff _ _).mp hI).2.1
+  have hpos : ∀ n, ∀ A ∈ ({M n} : Set _), A.PosDef := fun n A hA ↦
+    hA ▸ ((assumptionI_iff _ _).mp hI).2.1 () n
   refine Metric.tendsto_atTop.mpr fun ε hε ↦ ?_
   obtain ⟨N_u, hN_u⟩ := assumptionII_mu0_div_n_tendsto_zero hII hpos hα0 hα1 (ε / 2) (by linarith)
   obtain ⟨N_s, hN_s⟩ := Metric.tendsto_atTop.mp
@@ -628,10 +631,9 @@ private lemma tendsto_mu0_div_n_zero_of_singleton {M : ∀ n, Matrix (Fin n) (Fi
   rw [Real.dist_eq, sub_zero, abs_lt]
   exact ⟨by linarith [hs.1, hk.1], by linarith⟩
 
-/-! ### 4. Case-2 refutations of literal Corollary 2 and Corollary 3 -/
+/-! ### 4. Refutations of literal Corollary 2 and Corollary 3 -/
 
-/-- **Case-2 Refutation of literal Corollary 2 and Corollary 3 (`\eqref{Theor101}`,
-`\eqref{defV2}` with `≤ e^{o(n)}`)**:
+/-- **Refutation of literal Corollary 2 and Corollary 3 (Eqs. (88), (91) with `≤ e^{o(n)}`)**:
 `S_n = 2 I_n` and `V_n = (1 / 2) I_n` satisfy `AssumptionIII`, `AssumptionIV`, `PosDef`,
 `Commute`, `(1 + (1 + V_n)⁻¹ - (1 + S_n)⁻¹).PosDef`, and `tFactor S_n V_n = (2 / 3)^n ≤ 1`
 (hence `≤ exp(δ * n)` for every `δ > 0`), yet `{S_n, V_n}` fails `SignalMinimaxRateClass` (and
@@ -639,7 +641,9 @@ every `SignalLRTRateClass`) for every `0 < α < 1`. -/
 theorem corollary_2_and_3_literal_le_refuted {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) :
     let S : ∀ n, Matrix (Fin n) (Fin n) ℝ := fun _ ↦ (2 : ℝ) • 1
     let V : ∀ n, Matrix (Fin n) (Fin n) ℝ := fun _ ↦ (1 / 2 : ℝ) • 1
-    AssumptionIII (fun n ↦ {S n}) (klScalarDiv 3) ∧
+    AssumptionIII (fun _ : Unit ↦ S) (fun _ ↦ klScalarDiv 3) ∧
+    AssumptionIII (fun b : Bool ↦ fun n ↦ if b then S n else V n)
+      (fun b ↦ if b then klScalarDiv 3 else klScalarDiv (3 / 2)) ∧
     AssumptionIV (fun n ↦ {S n}) ∧
     AssumptionIV (fun n ↦ {S n, V n}) ∧
     (∀ n, (S n).PosDef ∧ (V n).PosDef ∧ Commute (S n) (V n)) ∧
@@ -655,18 +659,32 @@ theorem corollary_2_and_3_literal_le_refuted {α : ℝ} (hα0 : 0 < α) (hα1 : 
   have hpos_pair : ∀ n, ∀ W ∈ ({S n, V n} : Set _), W.PosDef := fun n W hW ↦ by
     rcases hW with rfl | rfl <;> [exact hS_pd n; exact hV_pd n]
   have h1S_eq (n : ℕ) : (1 : Matrix (Fin n) (Fin n) ℝ) + S n = (3 : ℝ) • 1 := by
-    rw [show (1 : Matrix (Fin n) (Fin n) ℝ) + S n = (1 + 2 : ℝ) • 1 from by simp [S, add_smul]]
-    norm_num
+    ext i j; by_cases h : i = j <;> simp [S, h]; norm_num
   have h1V_eq (n : ℕ) : (1 : Matrix (Fin n) (Fin n) ℝ) + V n = (3 / 2 : ℝ) • 1 := by
-    rw [show (1 : Matrix (Fin n) (Fin n) ℝ) + V n = (1 + 1 / 2 : ℝ) • 1 from by
-      simp [V, add_smul]]
-    norm_num
-  have hI_S : AssumptionI (fun n ↦ {1 + S n}) (klScalarDiv 3) := by
+    ext i j; by_cases h : i = j <;> simp [V, h]; norm_num
+  have hI_S : AssumptionI (fun _ : Unit ↦ fun n ↦ 1 + S n) (fun _ ↦ klScalarDiv 3) := by
     simpa only [h1S_eq] using
       assumptionI_singleton_smul_one (by norm_num : (0 : ℝ) < 3) (by norm_num)
-  have hIII : AssumptionIII (fun n ↦ {S n}) (klScalarDiv 3) := by
-    rw [assumptionIII_def]
-    exact ⟨fun n W hW ↦ hW ▸ hS_pd n, by simpa only [image_one_add_singleton] using hI_S⟩
+  have hI_pair : AssumptionI (fun b : Bool ↦ fun n ↦ 1 + if b then S n else V n)
+      (fun b ↦ if b then klScalarDiv 3 else klScalarDiv (3 / 2)) := by
+    rw [assumptionI_iff]
+    refine ⟨fun b ↦ by cases b <;> exact klScalarDiv_pos (by norm_num) (by norm_num),
+      fun b n ↦ by cases b <;> exact posDef_one_add_of_posSemidef (by
+        first | exact (hV_pd n).posSemidef | exact (hS_pd n).posSemidef),
+      fun _ hε ↦ ⟨1, fun n hn b hApd ↦ ?_⟩⟩
+    have hkl : ∑ i : Fin n, klScalarDiv (hApd.1.eigenvalues i) =
+        2 * klDivOne (1 + if b then S n else V n) := by rw [klDivOne_eq_sum_eigenvalues hApd]; ring
+    rw [hkl]
+    cases b <;> simp only [↓reduceIte, Bool.false_eq_true]
+    · rw [h1V_eq, two_mul_klDivOne_smul_one n (by norm_num), ← mul_assoc,
+        inv_mul_cancel₀ (Nat.cast_pos.mpr hn).ne', one_mul, sub_self, abs_zero]; exact hε
+    · rw [h1S_eq, two_mul_klDivOne_smul_one n (by norm_num), ← mul_assoc,
+        inv_mul_cancel₀ (Nat.cast_pos.mpr hn).ne', one_mul, sub_self, abs_zero]; exact hε
+  have hIII_pair : AssumptionIII (fun b : Bool ↦ fun n ↦ if b then S n else V n)
+      (fun b ↦ if b then klScalarDiv 3 else klScalarDiv (3 / 2)) :=
+    (assumptionIII_def _ _).mpr ⟨fun b n ↦ by cases b <;> [exact hV_pd n; exact hS_pd n], hI_pair⟩
+  have hIII : AssumptionIII (fun _ : Unit ↦ S) (fun _ ↦ klScalarDiv 3) :=
+    (assumptionIII_def _ _).mpr ⟨fun _ n ↦ hS_pd n, hI_S⟩
   have ht (n : ℕ) : tFactor (S n) (V n) = (2 / 3 : ℝ) ^ n ∧ tFactor (S n) (V n) ≤ 1 := by
     have hS_d : S n = Matrix.diagonal (fun _ : Fin n ↦ (2 : ℝ)) := by
       ext i j; by_cases hij : i = j <;> simp [S, hij]
@@ -682,7 +700,7 @@ theorem corollary_2_and_3_literal_le_refuted {α : ℝ} (hα0 : 0 < α) (hα1 : 
     rcases hmm with ⟨_, _, _, d, hlimS, hlimMM⟩
     have hII_S : AssumptionII (fun n ↦ {1 + S n}) := by
       simpa only [h1S_eq] using assumptionII_singleton_smul_one (by norm_num : (0 : ℝ) < 3)
-    have hI_V : AssumptionI (fun n ↦ {1 + V n}) (klScalarDiv (3 / 2)) := by
+    have hI_V : AssumptionI (fun _ : Unit ↦ fun n ↦ 1 + V n) (fun _ ↦ klScalarDiv (3 / 2)) := by
       simpa only [h1V_eq] using
         assumptionI_singleton_smul_one (by norm_num : (0 : ℝ) < 3 / 2) (by norm_num)
     have hII_V : AssumptionII (fun n ↦ {1 + V n}) := by
@@ -707,12 +725,12 @@ theorem corollary_2_and_3_literal_le_refuted {α : ℝ} (hα0 : 0 < α) (hα1 : 
         show (3 : ℝ) / 2 = 3 / (2 : ℝ) by norm_num, Real.log_div (by norm_num) (by norm_num)]
       ring
     linarith [hdiff, Real.log_two_gt_d9]
-  exact ⟨hIII, assumptionIV_of_posSemidef fun n W hW ↦ hW ▸ hS_pd n,
+  exact ⟨hIII, hIII_pair, assumptionIV_of_posSemidef fun n W hW ↦ hW ▸ hS_pd n,
     assumptionIV_of_posSemidef hpos_pair, fun n ↦ ⟨hS_pd n, hV_pd n, hcomm n⟩,
     fun n ↦ posDef_one_add_one_add_inv_sub_inv (hS_pd n).posSemidef (hV_pd n).posSemidef,
     ht, hnot_mm, fun _ hD ↦ hnot_mm (hD.signalMinimaxRateClass hα0.le hα1)⟩
 
-/-- **Non-convexity of literal `tFactor ≤ 1` in `Fin 2`** (`\eqref{Theor101}`, `\eqref{defV2}`):
+/-- **Non-convexity of literal `tFactor ≤ 1` in `Fin 2`** (Eq. (88), Eq. (91)):
 for `S = 2 I_2`, `V₁ = diag(1/2, 4)` and `V₂ = diag(4, 1/2)` commute with `S` and satisfy
 `tFactor S V₁ = tFactor S V₂ = 26 / 27 ≤ 1`, yet their midpoint `Vmid = (9 / 4) I_2` has
 `tFactor S Vmid = 361 / 324 > 1`. -/
@@ -833,7 +851,7 @@ theorem literal_tFactor_asymptotic_not_convex :
     push_cast; ring
   rw [hmul, Real.exp_nat_mul, Real.exp_log (by norm_num)]
 
-/-! ### 5. Case-2 refutation of Corollary 2 outer equality and LRT optimality -/
+/-! ### 5. Refutation of Corollary 2 outer equality and LRT optimality -/
 
 /-- Reference diagonal signal covariance `S_n = diag(1/10000, ..., 999, ...)` for the
 Corollary 2 outer-equality counterexample. -/
@@ -876,8 +894,9 @@ private lemma signalOuterV_one_add (n : ℕ) :
 `L = (1 / 2) * (klScalarDiv (10001 / 10000) + klScalarDiv 1000)`. -/
 theorem signalOuter_assumptions :
     let L : ℝ := (1 / 2 : ℝ) * (klScalarDiv (10001 / 10000) + klScalarDiv 1000)
-    AssumptionIII (fun n ↦ {signalOuterS n}) L ∧
-    AssumptionIII (fun n ↦ {signalOuterS n, signalOuterV n}) L ∧
+    AssumptionIII (fun _ : Unit ↦ signalOuterS) (fun _ ↦ L) ∧
+    AssumptionIII (fun b : Bool ↦ fun n ↦ if b then signalOuterS n else signalOuterV n)
+      (fun _ ↦ L) ∧
     AssumptionIV (fun n ↦ {signalOuterS n}) ∧
     AssumptionIV (fun n ↦ {signalOuterS n, signalOuterV n}) ∧
     (∀ n, (signalOuterS n).PosDef ∧ (signalOuterV n).PosDef ∧
@@ -909,20 +928,23 @@ theorem signalOuter_assumptions :
     simp_rw [apply_ite klScalarDiv]
     exact sum_ite_lt n (n / 2) (Nat.div_le_self n 2) b a
   have hI_pair :
-      AssumptionI (fun n ↦ { 1 + W | W ∈ ({signalOuterS n, signalOuterV n} : Set _) }) L := by
+      AssumptionI (fun p : Bool ↦ fun n ↦
+        1 + if p then signalOuterS n else signalOuterV n) (fun _ ↦ L) := by
     rw [assumptionI_iff]
-    refine ⟨hL_pos, fun n _ ⟨W, hW, hEq⟩ ↦
-        hEq ▸ posDef_one_add_of_posSemidef (hpos_pair n W hW).posSemidef, ?_⟩
+    refine ⟨fun _ ↦ hL_pos, fun p n ↦ by
+      cases p <;> simp only [Bool.false_eq_true, ↓reduceIte]
+      · exact posDef_one_add_of_posSemidef (hV_pd n).posSemidef
+      · exact posDef_one_add_of_posSemidef (hS_pd n).posSemidef, ?_⟩
     intro ε hε
     let K : ℝ := |a - b| + 1
     obtain ⟨N0, hN0⟩ := exists_nat_gt (K / ε)
-    refine ⟨max N0 1, fun n hn _ ⟨W, hW, hWeq⟩ hpd ↦ ?_⟩
-    subst hWeq
+    refine ⟨max N0 1, fun n hn p hpd ↦ ?_⟩
     have hn1 : 1 ≤ n := le_trans (le_max_right N0 1) hn
     have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn1
     have hK_lt : K < (n : ℝ) * ε :=
       (div_lt_iff₀ hε).mp (lt_of_lt_of_le hN0 (Nat.cast_le.mpr (le_trans (le_max_left _ 1) hn)))
-    have hkl_sum : ∑ i : Fin n, klScalarDiv (hpd.1.eigenvalues i) = 2 * klDivOne (1 + W) := by
+    have hkl_sum : ∑ i : Fin n, klScalarDiv (hpd.1.eigenvalues i) =
+        2 * klDivOne (1 + if p then signalOuterS n else signalOuterV n) := by
       rw [klDivOne_eq_sum_eigenvalues hpd]; ring
     rw [hkl_sum]
     have h_half_diff : |((n / 2 : ℕ) : ℝ) - ((n - n / 2 : ℕ) : ℝ)| ≤ 1 := by
@@ -933,7 +955,7 @@ theorem signalOuter_assumptions :
       exact abs_le.mpr ⟨by linarith, by linarith⟩
     have h_add_nat : ((n / 2 : ℕ) : ℝ) + ((n - n / 2 : ℕ) : ℝ) = (n : ℝ) := by
       rw [Nat.cast_sub (Nat.div_le_self n 2)]; ring
-    have hbound (x y : ℝ) (hx : |x - y| = |a - b|)
+    have hbound {W : Matrix (Fin n) (Fin n) ℝ} (x y : ℝ) (hx : |x - y| = |a - b|)
         (hval : 2 * klDivOne (1 + W) = ((n / 2 : ℕ) : ℝ) * x + ((n - n / 2 : ℕ) : ℝ) * y)
         (hLxy : L = (1 / 2 : ℝ) * (x + y)) :
         |(n : ℝ)⁻¹ * (2 * klDivOne (1 + W)) - L| < ε := by
@@ -953,23 +975,20 @@ theorem signalOuter_assumptions :
         dsimp [K]; linarith [abs_nonneg (a - b)]
       exact (mul_le_mul_of_nonneg_left hle_K (inv_nonneg.mpr hn_pos.le)).trans_lt
         (by rwa [inv_mul_lt_iff₀ hn_pos])
-    rcases hW with rfl | rfl
-    · exact hbound a b rfl (h1S_kl n) rfl
+    cases p <;> simp only [↓reduceIte, Bool.false_eq_true]
     · exact hbound b a (abs_sub_comm b a) (h1V_kl n) (by dsimp [L, a, b]; ring)
-  have hIII_pair := (assumptionIII_def _ _).mpr ⟨hpos_pair, hI_pair⟩
-  have hIII_S : AssumptionIII (fun n ↦ {signalOuterS n}) L := by
-    have hI_p := (assumptionI_iff _ _).mp hI_pair
-    rw [assumptionIII_def, assumptionI_iff]
-    refine ⟨hpos_S, hI_p.1, ?_, ?_⟩
-    · rintro n _ ⟨W, hW, rfl⟩
-      rcases Set.mem_singleton_iff.mp hW with rfl
-      exact hI_p.2.1 n (1 + signalOuterS n) ⟨signalOuterS n, Set.mem_insert _ _, rfl⟩
-    · intro ε hε
-      obtain ⟨N, hN⟩ := hI_p.2.2 ε hε
-      refine ⟨N, fun n hn _ hM hpd ↦ ?_⟩
-      rcases hM with ⟨W, hW, rfl⟩
-      rcases Set.mem_singleton_iff.mp hW with rfl
-      exact hN n hn (1 + signalOuterS n) ⟨signalOuterS n, Set.mem_insert _ _, rfl⟩ hpd
+    · exact hbound a b rfl (h1S_kl n) rfl
+  have hIII_pair : AssumptionIII
+      (fun b : Bool ↦ fun n ↦ if b then signalOuterS n else signalOuterV n) (fun _ ↦ L) :=
+    (assumptionIII_def _ _).mpr ⟨fun b n ↦ by
+      cases b <;> simp only [Bool.false_eq_true, ↓reduceIte]
+      · exact hV_pd n
+      · exact hS_pd n, hI_pair⟩
+  have hIII_S : AssumptionIII (fun _ : Unit ↦ signalOuterS) (fun _ ↦ L) := by
+    have hIp := (assumptionI_iff _ _).mp hI_pair
+    refine (assumptionIII_def _ _).mpr ⟨fun _ n ↦ hS_pd n, (assumptionI_iff _ _).mpr ?_⟩
+    exact ⟨fun _ ↦ hIp.1 true, fun _ n ↦ hIp.2.1 true n, fun ε hε ↦
+      let ⟨N, hN⟩ := hIp.2.2 ε hε; ⟨N, fun n hn _ hpd ↦ hN n hn true hpd⟩⟩
   exact ⟨hIII_S, hIII_pair, assumptionIV_of_posSemidef hpos_S,
     assumptionIV_of_posSemidef hpos_pair, fun n ↦ ⟨hS_pd n, hV_pd n, hcomm n⟩⟩
 
@@ -981,20 +1000,14 @@ theorem signalOuter_minimaxRateClass {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) 
   obtain ⟨hIII_S, hIII_pair, hIV_S, _, hpd⟩ := signalOuter_assumptions
   have hpos : ∀ n, ∀ W ∈ ({signalOuterS n, signalOuterV n} : Set _), W.PosDef := by
     intro n W hW; rcases hW with rfl | rfl <;> [exact (hpd n).1; exact (hpd n).2.1]
-  have hI_S : AssumptionI (fun n ↦ {1 + signalOuterS n}) L := by
-    simpa only [image_one_add_singleton] using ((assumptionIII_def _ _).mp hIII_S).2
+  have hI_S : AssumptionI (fun _ : Unit ↦ fun n ↦ 1 + signalOuterS n) (fun _ ↦ L) :=
+    ((assumptionIII_def _ _).mp hIII_S).2
   have hII_S : AssumptionII (fun n ↦ {1 + signalOuterS n}) := by
     simpa only [image_one_add_singleton] using ((assumptionIV_def _).mp hIV_S).2
-  have hI_V : AssumptionI (fun n ↦ {1 + signalOuterV n}) L := by
-    have hp := (assumptionI_iff _ _).mp ((assumptionIII_def _ _).mp hIII_pair).2
-    rw [assumptionI_iff]
-    refine ⟨hp.1, fun n _ hM ↦ ?_, fun ε hε ↦ ?_⟩
-    · rcases Set.mem_singleton_iff.mp hM with rfl
-      exact posDef_one_add_of_posSemidef (hpd n).2.1.posSemidef
-    · obtain ⟨N, hN⟩ := hp.2.2 ε hε
-      refine ⟨N, fun n hn _ hM hpd' ↦ ?_⟩
-      rcases Set.mem_singleton_iff.mp hM with rfl
-      exact hN n hn (1 + signalOuterV n) ⟨signalOuterV n, Set.mem_insert_of_mem _ rfl, rfl⟩ hpd'
+  have hI_V : AssumptionI (fun _ : Unit ↦ fun n ↦ 1 + signalOuterV n) (fun _ ↦ L) := by
+    have hIp := (assumptionI_iff _ _).mp ((assumptionIII_def _ _).mp hIII_pair).2
+    refine (assumptionI_iff _ _).mpr ⟨fun _ ↦ hIp.1 false, fun _ n ↦ hIp.2.1 false n, ?_⟩
+    intro ε hε; obtain ⟨N, hN⟩ := hIp.2.2 ε hε; exact ⟨N, fun n hn _ hpd ↦ hN n hn false hpd⟩
   have hII_V : AssumptionII (fun n ↦ {1 + signalOuterV n}) := by
     simpa only [image_one_add_singleton] using assumptionII_one_add_of_posSemidef
       fun n W hW ↦ (Set.mem_singleton_iff.mp hW) ▸ (hpd n).2.1.posSemidef
@@ -1289,8 +1302,8 @@ theorem signalOuter_not_lrtRateClass {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
   intro hlrt
   obtain ⟨hIII_S, _, hIV_S, _, _⟩ := signalOuter_assumptions
   let L : ℝ := (1 / 2 : ℝ) * (klScalarDiv (10001 / 10000) + klScalarDiv 1000)
-  have hI_S : AssumptionI (fun n ↦ {1 + signalOuterS n}) L := by
-    simpa only [image_one_add_singleton] using ((assumptionIII_def _ _).mp hIII_S).2
+  have hI_S : AssumptionI (fun _ : Unit ↦ fun n ↦ 1 + signalOuterS n) (fun _ ↦ L) :=
+    ((assumptionIII_def _ _).mp hIII_S).2
   have hII_S : AssumptionII (fun n ↦ {1 + signalOuterS n}) := by
     simpa only [image_one_add_singleton] using ((assumptionIV_def _).mp hIV_S).2
   rw [signalLRTRateClass_def, lrtRateClass_def] at hlrt
@@ -1445,7 +1458,7 @@ theorem signalOuter_not_lrtRateClass {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
     dsimp [L]; linarith
   linarith
 
-/-- **Case-2 Refutation of Corollary 2 outer equality (`\eqref{Theor101}`) and LRT optimality**:
+/-- **Refutation of Corollary 2 outer equality (Eq. (88)) and LRT optimality**:
 Under all standing hypotheses (`AssumptionIII`, `AssumptionIV`, `PosDef`, `Commute`, `0 < α < 1`),
 `{signalOuterS n, signalOuterV n}` belongs to `SignalMinimaxRateClass` with reference
 `signalOuterS n`, yet `tFactor (signalOuterS n) (signalOuterV n)` decays exponentially
@@ -1453,8 +1466,9 @@ Under all standing hypotheses (`AssumptionIII`, `AssumptionIV`, `PosDef`, `Commu
 `SignalLRTRateClass`. -/
 theorem corollary_2_outer_equality_refuted {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) :
     let L : ℝ := (1 / 2 : ℝ) * (klScalarDiv (10001 / 10000) + klScalarDiv 1000)
-    AssumptionIII (fun n ↦ {signalOuterS n}) L ∧
-    AssumptionIII (fun n ↦ {signalOuterS n, signalOuterV n}) L ∧
+    AssumptionIII (fun _ : Unit ↦ signalOuterS) (fun _ ↦ L) ∧
+    AssumptionIII (fun b : Bool ↦ fun n ↦ if b then signalOuterS n else signalOuterV n)
+      (fun _ ↦ L) ∧
     AssumptionIV (fun n ↦ {signalOuterS n, signalOuterV n}) ∧
     (∀ n, Commute (signalOuterS n) (signalOuterV n)) ∧
     SignalMinimaxRateClass α signalOuterS (fun n ↦ {signalOuterS n, signalOuterV n}) ∧

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrej Bauer, "Instance reducibility and
-   Weihrauch degrees", arXiv:2106.01734 (v2), https://arxiv.org/abs/2106.01734, DOI:
+   Weihrauch degrees", arXiv:2106.01734 (v5), https://arxiv.org/abs/2106.01734, DOI:
    https://doi.org/10.46298/lmcs-18(3:20)2022. Original paper copyright (c) 2022 Andrej Bauer,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (Section 5; see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -17,7 +17,7 @@ public import Papers.arxiv_2106_01734.RealizabilityPred
 # Extended and Ordinary Weihrauch Degrees in Realizability Models
 
 This file formalizes Sections 3.4–3.5 of Andrej Bauer, *Instance reducibility and Weihrauch degrees*
-(`arXiv:2106.01734v2`, `realizability.tex`), under standard Lean axioms:
+(`arXiv:2106.01734v5`, `realizability.tex`), under standard Lean axioms:
 * Section 3.4 (``): extended Weihrauch predicates `f : A → 𝒫(𝒫(A))`,
   their supports, extended Weihrauch reducibility `ExtWeihrauchLe` (`≤_W`), quotient poset
   `ExtWeihrauchDegree`, the preorder equivalence and degree `OrderIso` with instance reductions on

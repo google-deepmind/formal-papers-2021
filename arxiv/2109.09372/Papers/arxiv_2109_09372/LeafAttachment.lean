@@ -15,7 +15,7 @@ Formalization of Section 4 (*Geodesic transversal and leaf attachment operations
 
 * Paul Manuel, Boštjan Brešar, and Sandi Klavžar,
   *The geodesic transversal problem on some networks*,
-  `arXiv:2109.09372v1` (`https://arxiv.org/abs/2109.09372`),
+  `arXiv:2109.09372v2` (`https://arxiv.org/abs/2109.09372`),
   dedicated to the public domain under `CC0 1.0` (`CC0 1.0 Universal`,
   `https://creativecommons.org/publicdomain/zero/1.0/`).
 
@@ -101,7 +101,7 @@ Corresponds to `geodesic_transversal_problem_on_networks.tex`
 
 ## Formalization notes
 
-* Proposition 4.1 (Section 4, line 244 of `arXiv:2109.09372v1`): the identities
+* Proposition 4.1 (Section 4, line 244 of `arXiv:2109.09372v2`): the identities
   $\mathrm{gpack}(\mathrm{cor}(G)) = \alpha'(G)$ and $\mathrm{gt}(\mathrm{cor}(G)) = \beta(G)$
   are stated for arbitrary graphs without excluding isolated vertices. On the nontrivial graph
   $K_2 \sqcup K_1$ (`edgePlusIsolatedFin3` on `Fin 3`), `maxMatchingSize = 1` and

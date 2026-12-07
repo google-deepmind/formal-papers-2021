@@ -55,7 +55,7 @@ space `H` across convex, strongly convex, and smooth non-convex objectives.
 
 ## Source correspondence
 
-From `PIAG1.tex` (`arXiv:2109.04522v1`, Subsection 4.2
+From `PIAG1.tex` (`arXiv:2109.04522v2`, Subsection 4.2
 `` and Appendix D ``):
 
 * Algorithm 3 (``, ``):

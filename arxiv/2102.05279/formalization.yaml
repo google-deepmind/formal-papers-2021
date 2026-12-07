@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2102.05279"
     source_category: "arxiv"
     arxiv: "2102.05279"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-02-10"
     venue: "Markov Processes and Related Fields, v.28, Issue 1, 113-148 (2022)"
 

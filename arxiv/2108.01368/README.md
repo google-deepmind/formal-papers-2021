@@ -1,15 +1,17 @@
-# Robust Compressed Sensing MRI with Deep Generative Priors (`arXiv:2108.01368v1`)
+# Robust Compressed Sensing MRI with Deep Generative Priors (`arXiv:2108.01368v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the mathematical definitions, lemmas, and theorems in Ajil Jalal, Marius
 Arvinte, Giannis Daras, Eric Price, Alexandros G. Dimakis, and Jonathan I. Tamir, *Robust
-Compressed Sensing MRI with Deep Generative Priors* (`arXiv:2108.01368v1`).
+Compressed Sensing MRI with Deep Generative Priors* (`arXiv:2108.01368v2`).
 
 ## Source & Attribution
 
 - **Title**: *Robust Compressed Sensing MRI with Deep Generative Priors*
 - **Author(s)**: Ajil Jalal, Marius Arvinte, Giannis Daras, Eric Price, Alexandros G. Dimakis, Jonathan I. Tamir
 - **Copyright**: Copyright © 2021 Ajil Jalal, Marius Arvinte, Giannis Daras, Eric Price, Alexandros G. Dimakis, Jonathan I. Tamir (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.01368 (`arXiv:2108.01368v1`); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2108.01368 (`arXiv:2108.01368v2`); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the accompanying [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -54,11 +56,11 @@ statements are proved **unconditionally under standard Lean axioms** (`propext`,
 
 ## Formalization Notes
 
-### Statement Notes & Errata (`arXiv:2108.01368v1`)
+### Statement Notes & Errata (`arXiv:2108.01368v2`)
 
 The entries below record discrepancies between the literal statement of Theorem 3.3 in Ajil Jalal,
 Marius Arvinte, Giannis Daras, Eric Price, Alexandros G. Dimakis, and Jonathan I. Tamir, *Robust
-Compressed Sensing MRI with Deep Generative Priors* (`arXiv:2108.01368v1`, `main.tex`), and the
+Compressed Sensing MRI with Deep Generative Priors* (`arXiv:2108.01368v2`, `main.tex`), and the
 actual mathematical hypotheses and bounds supported by its proof (`main.tex:991-1111`), together
 with formal counterexamples and repaired formulations proved under standard Lean axioms.
 

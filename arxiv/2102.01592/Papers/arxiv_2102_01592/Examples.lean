@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: G. M. Feldman,
    "Solution of the Kac--Bernstein functional equation on Abelian groups in the class of positive
-   functions", arXiv:2102.01592 (v2), https://arxiv.org/abs/2102.01592.
+   functions", arXiv:2102.01592 (v1), https://arxiv.org/abs/2102.01592.
    Original paper copyright (c) 2021 G. M. Feldman, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -19,7 +19,7 @@ public import Papers.arxiv_2102_01592.Defs
 
 This module formalizes the concrete group-theoretic counterexamples, sharpness constructions, and
 sufficiency/converse remarks from Section 3 of G. M. Feldman, *Solution of the Kac--Bernstein
-functional equation on Abelian groups in the class of positive functions* (`arXiv:2102.01592v2`):
+functional equation on Abelian groups in the class of positive functions* (`arXiv:2102.01592v1`):
 
 1. **Sharpness of $X^{(4)}$ versus $X^{(2)}$ on $(\mathbb{Z}/4\mathbb{Z})^2$**: explicit
    $\pm 1$-valued Hermitian functions `Papers.arxiv_2102_01592.remark31F` and

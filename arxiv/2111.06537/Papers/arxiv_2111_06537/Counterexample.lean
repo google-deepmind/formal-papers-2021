@@ -20,7 +20,7 @@ import TauCeti.Probability.Distributions.Gaussian.Moments
 /-!
 # Unbounded Approximation Ratios of Myopic EI and EI-PUC Policies (Theorem 1)
 
-This module formalizes Theorem 1 (``, ``)
+This module formalizes Theorem 1
 from Section 3.2 and Supplement Section 1 of Raul Astudillo, Daniel R. Jiang, Maximilian Balandat,
 Eytan Bakshy, and Peter I. Frazier, *Multi-Step Budgeted Bayesian Optimization with Unknown
 Evaluation Costs* (`arXiv:2111.06537v1`), under standard Lean axioms.
@@ -53,8 +53,7 @@ Evaluation Costs* (`arXiv:2111.06537v1`), under standard Lean axioms.
 
 ## Source correspondence
 
-- Section 3.2 (``) and Supplement Section 1 (``,
-  ``, Equation (4) ``).
+- Section 3.2 and Supplement Section 1 (Equation (4)).
 
 ## Formalization Notes
 
@@ -546,13 +545,11 @@ private lemma counterexampleBOInstance_policyValue_le_integral_sum_abs
           (Finset.single_le_sum (f := fun x : CounterexampleArm ε δ ↦ |ω x|)
             (fun x _ ↦ abs_nonneg (ω x)) (Finset.mem_univ _))
   rw [BOInstance.policyValue_def]; split_ifs with hB
-  · by_cases hint : Integrable
-        (fun ω ↦ datasetUtility (P.trajectory π ω (P.trajStoppingTime π ω)) -
-          datasetUtility P.initData) P.prior
-    · refine integral_mono hint hint_bound fun ω ↦ ?_
-      rw [counterexampleBOInstance_initData_utility, sub_zero]
-      exact htraj_le ω (P.trajStoppingTime π ω)
-    · rw [integral_undef hint]; exact hbound_nonneg
+  · refine integral_mono_of_nonneg
+      (ae_of_all _ fun ω ↦ sub_nonneg.mpr (P.initData_utility_le_trajectory hinit_ne π ω _))
+      hint_bound (ae_of_all _ fun ω ↦ ?_)
+    simp only [counterexampleBOInstance_initData_utility, sub_zero]
+    exact htraj_le ω (P.trajStoppingTime π ω)
   · exact hbound_nonneg
 
 /-- The range of policy values on `counterexampleBOInstance ε δ σLow hε hδ` is bounded above. -/
@@ -707,7 +704,9 @@ theorem inv_sqrt_two_pi_le_counterexampleBOInstance_optimalValue
     (Real.sqrt (2 * Real.pi))⁻¹ ≤ (counterexampleBOInstance ε δ σLow hε hδ).optimalValue := by
   rw [← counterexampleBOInstance_policyValue_measureHighArmPolicy ε δ σLow hε hδ]
   exact (counterexampleBOInstance ε δ σLow hε hδ).le_optimalValue
-    (counterexampleBOInstance_bddAbove_range_policyValue ε δ σLow hε hδ) (measureHighArmPolicy ε δ)
+    ((counterexampleBOInstance_bddAbove_range_policyValue ε δ σLow hε hδ).mono
+      (by rintro _ ⟨π, rfl⟩; exact ⟨π.1, rfl⟩))
+    (isMeasurablePolicy_const _)
 
 /-- Cumulative cost along the trajectory of `measureLowArmsPolicy` at step $k$:
 $s(\mathcal{D}_k) = \varepsilon + k \varepsilon$. -/
@@ -1167,12 +1166,11 @@ theorem counterexampleBOInstance_policyValue_le_of_step0_lowCost
       · rw [hx0, hω0]; exact zero_le_maxZeroCoord _ _
       · obtain ⟨i, hi⟩ := eq_lowCostArm_of_ne hx0 hpt_ne
         rw [hi]; exact eval_le_maxZeroCoord (fun j ↦ ω (lowCostArm ε δ j)) i
+  have hinit_ne : P.initData ≠ [] := List.cons_ne_nil _ _
   rw [BOInstance.policyValue_def, ite_eq_left_iff.mpr (fun h ↦ (h hB).elim), ← hint_eq]
-  by_cases hint : Integrable
-      (fun ω ↦ datasetUtility (P.trajectory π ω (P.trajStoppingTime π ω)) -
-        datasetUtility P.initData) P.prior
-  · exact integral_mono_ae hint hint_all (hae_zero.mono hutil_le)
-  · rw [integral_undef hint, hint_eq]; exact integral_maxZeroCoord_nonneg _ _
+  exact integral_mono_of_nonneg
+    (ae_of_all _ fun ω ↦ sub_nonneg.mpr (P.initData_utility_le_trajectory hinit_ne π ω _))
+    hint_all (hae_zero.mono hutil_le)
 
 /-- Every budget-feasible or unconstrained EI-PUC policy on `counterexampleBOInstance ε δ ε hε hδ`
 (with $0 < \varepsilon \le 1 + \delta$) selects a low-cost arm at step `0`, and therefore avoids
@@ -1232,7 +1230,9 @@ theorem integral_maxZeroCoord_le_counterexampleBOInstance_optimalValue
       (counterexampleBOInstance ε δ σLow hε hδ).optimalValue := by
   rw [← counterexampleBOInstance_policyValue_measureLowArmsPolicy ε δ σLow hε hδ]
   exact (counterexampleBOInstance ε δ σLow hε hδ).le_optimalValue
-    (counterexampleBOInstance_bddAbove_range_policyValue ε δ σLow hε hδ) (measureLowArmsPolicy ε δ)
+    ((counterexampleBOInstance_bddAbove_range_policyValue ε δ σLow hε hδ).mono
+      (by rintro _ ⟨π, rfl⟩; exact ⟨π.1, rfl⟩))
+    (isMeasurablePolicy_timeDependent _)
 
 /-! ### Section 5: Unbounded Approximation Ratio Theorems (Theorem 1) -/
 
@@ -1324,7 +1324,9 @@ theorem unbounded_approximation_ratio_ei {ρ δ : ℝ} (hρ : 0 < ρ) (hδ : 0 <
   have hε_lt_one : ε < 1 := by linarith
   have hε_le_div : ε ≤ (1 + δ) / (Real.exp (M ^ 2) + 1) := min_le_right _ _
   have h1le_exp : 1 ≤ Real.exp (M ^ 2) := Real.one_le_exp (sq_nonneg M)
-  have hε_le_1δ : ε ≤ 1 + δ := hε_le_div.trans (div_le_self (by linarith) (by linarith))
+  have h2ε : 2 * ε ≤ 1 + δ := by
+    have h1 : ε * (Real.exp (M ^ 2) + 1) ≤ 1 + δ := (le_div_iff₀ (by positivity)).mp hε_le_div
+    nlinarith
   refine ⟨ε, hε_pos, hε_lt_one, isEIPolicy_greedyEIPolicy _, fun π hπ ↦ ?_⟩
   rw [counterexampleBOInstance_policyValue_of_isEIPolicy hε_pos hε_lt_one hδ hπ]
   refine ⟨hvHigh_pos, ?_⟩
@@ -1355,12 +1357,12 @@ theorem unbounded_approximation_ratio_ei {ρ δ : ℝ} (hρ : 0 < ρ) (hδ : 0 <
           mul_le_mul_of_nonneg_left hM_le_sqrt (by positivity)
     linarith
   exact hstrict.trans_le
-    ((integral_maxZeroCoord_budgetedLowCostSteps_ge hε_pos hε_lt_one hε_le_1δ).trans
+    ((integral_maxZeroCoord_budgetedLowCostSteps_ge hε_pos hε_lt_one h2ε).trans
       (integral_maxZeroCoord_le_counterexampleBOInstance_optimalValue ε δ (1 - ε) hε_pos hδ))
 
-/-- **Theorem 1 (``, ``)**: for any
-arbitrarily large $\rho > 0$ and each baseline method $m \in \{\mathrm{EI},
-\mathrm{EI\text{-}PUC}\}$, there exists a finite domain size $M$, independent zero-mean Gaussian
+/-- **Theorem 1**: for any arbitrarily large $\rho > 0$ and each baseline method
+$m \in \{\mathrm{EI}, \mathrm{EI\text{-}PUC}\}$, there exists a finite domain size $M$, independent
+zero-mean Gaussian
 prior parameters $(\sigma, c)$ with $\sigma(x) \ge 0$ and $c(x) > 0$, a budget-feasible Bayesian
 optimization problem instance `P` built from $(\sigma, c)$ with nonempty consistent initial
 dataset $\mathcal{D}_0$, and a canonical greedy $m$-policy $\pi$

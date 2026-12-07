@@ -13,11 +13,11 @@ module
 public import Papers.arxiv_2110_05385.TermRestrictedExamples
 
 /-!
-# Formalization Notes Counterexamples (`arXiv:2110.05385v1`)
+# Formalization Notes Counterexamples (`arXiv:2110.05385v3`)
 
 This module constructs explicit counterexamples on canonical polynomial and free-module carriers to
 three literal statements in Martin Kreuzer, Le Ngoc Long, and Lorenzo Robbiano, *Restricted Gröbner
-fans and re-embeddings of affine algebras* (`arXiv:2110.05385v1`), verifying every standing and
+fans and re-embeddings of affine algebras* (`arXiv:2110.05385v3`), verifying every standing and
 local hypothesis and connecting each counterexample to its sharp repair.
 
 ## 1. Proposition 4.2(d) (`main.tex`, lines 975–979)

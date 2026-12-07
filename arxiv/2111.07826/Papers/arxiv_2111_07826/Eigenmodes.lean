@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maria I. Delova, Olga S. Rozanova,
    "The Interplay of Regularizing Factors in the Model of Upper Hybrid Oscillations of Cold
-   Plasma", arXiv:2111.07826 (v1), https://arxiv.org/abs/2111.07826, DOI:
+   Plasma", arXiv:2111.07826 (v3), https://arxiv.org/abs/2111.07826, DOI:
    https://doi.org/10.1016/j.jmaa.2022.126449. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -24,7 +24,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 Complex eigenmodes of the `4 × 4` Radon matrix `uhM B₀ ν`, exponential modal representation of
 the Radon linear system (`` and `\eqref{Q}`), rational eigenvector formulas `\bv_1,
-\bv_k`, and boundary counterexamples (`arXiv:2111.07826v1`,
+\bv_k`, and boundary counterexamples (`arXiv:2111.07826v3`,
 `Hybrid2.tex`, ll. 331–346, 378–391), under standard Lean axioms.
 
 ## Main declarations
@@ -46,7 +46,7 @@ the Radon linear system (`` and `\eqref{Q}`), rational eigenvector formulas `\bv
 
 ## Source correspondence
 
-* `Hybrid2.tex` (`arXiv:2111.07826v1`):
+* `Hybrid2.tex` (`arXiv:2111.07826v3`):
   * Lemma 2 (``, ll. 331–346) and `\eqref{Q}` (l. 343): `uhEigenval`, `uhEigenmode`,
     `injective_uhEigenval`, `linearIndependent_uhEigenmode`, `bijective_uhEigenmode_sum`,
     `existsUnique_uhEigenmode_init`, `existsUnique_uhEigenmode_expansion`,

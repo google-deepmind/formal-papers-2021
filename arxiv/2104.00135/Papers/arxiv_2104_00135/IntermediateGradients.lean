@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Amie Albrecht, Phil Howlett, Peter Pudney
    (compiled TeX header order: Phil Howlett, Peter Pudney, Amie Albrecht), "Optimal driving
    strategies for a fleet of trains on level track with prescribed intermediate signal times and
-   safe separation", arXiv:2104.00135v2, https://arxiv.org/abs/2104.00135.
+   safe separation", arXiv:2104.00135v4, https://arxiv.org/abs/2104.00135.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Cost Gradients with Respect to Signal Times and Progressive Multi-Stage Equations
 
 This module formalizes the partial derivatives of optimal journey tractive cost with respect to
-prescribed intermediate and final signal times $(h_1, h_2)$ from `arXiv:2104.00135v2` for both
+prescribed intermediate and final signal times $(h_1, h_2)$ from `arXiv:2104.00135v4` for both
 two-speedhold and rapid-transit-final-section two-section strategies, together with the progressive
 three-stage traversal-time equations, speed-ordering comparisons, and coasting-reversal behavior in
 Lean under standard Lean axioms.
@@ -60,13 +60,13 @@ Lean under standard Lean axioms.
 
 ## Source correspondence
 
-* `arXiv:2104.00135v2` (`tsft_arxiv_20220211.tex`):
-  * `` (``–``, lines 1412–1567):
+* `arXiv:2104.00135v4` (`tsft_arxiv_20220616.tex`):
+  * Appendix A.2, Eqs. (62)–(88) (lines 1412–1567):
     `case1Time1_deriv_rel`, `case1Time2_deriv_rel`, `hasDerivAt_case1Cost_param`,
     `hasDerivAt_case1Cost_h₁`, `hasDerivAt_case1Cost_h₂`, `case2_accelCost_elim`,
     `case2_accelCost_elim_h₁`, `case2_accelCost_elim_h₂`, `hasDerivAt_case2Cost_param`,
     `hasDerivAt_case2Cost_h₁`, `hasDerivAt_case2Cost_h₂`.
-  * `` (lines 565–589):
+  * §8 (lines 565–589):
     `progStage1Time`, `progStage2Time1`, `progStage2Time2`, `progStage3Time1`, `progStage3Time2`,
     `progStage3Time3`, `progStage3CoastTime1`, `progStage2_speeds_lt_and_gt`,
     `progStage3_speeds_comparison`, `progStage3_no_accel_of_V₂_le_V₁₂`,
@@ -74,35 +74,35 @@ Lean under standard Lean axioms.
 
 ## Formalization Notes
 
-* Intermediate algebra displays in Appendix A.2 (``, lines 1440, 1445, 1455, 1520,
-  1525, and 1535 of `arXiv:2104.00135v2`, `tsft_arxiv_20220211.tex`; also cross-referenced in
+* Intermediate algebra displays in Appendix A.2 (lines 1440, 1445, 1455, 1520,
+  1525, and 1535 of `arXiv:2104.00135v4`, `tsft_arxiv_20220616.tex`; also cross-referenced in
   `README.md#formalization-notes`) contain minor typographical slips in intermediate
   partial-derivative terms (such as writing $\xi_2 \partial V_2 / \partial h_1$ where
   $\xi_1 \partial V_1 / \partial h_2$ is intended on line 1440, omitting the $U_2$ boundary term on
   lines 1445 and 1455, writing $t_b'(U_1)$ for $t_b'(U_2)$ on lines 1520 and 1525, and omitting
-  $\xi_1$ on line 1535) that cancel out in the final gradient identities ``,
-  ``, ``, and ``. All intermediate sensitivity
-  identities and final cost gradients are proved in exact form here.
+  $\xi_1$ on line 1535) that cancel out in the final gradient identities Eqs. (71), (72), (86),
+  and (88). All intermediate sensitivity identities and final cost gradients are proved in exact
+  form here.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2104_00135
 
 private lemma accelTimeIntegrand_def (M : TrainPerformance) (v : ℝ) :
-    accelTimeIntegrand M v = 1 / (M.tractionBound v - M.resistance v) := rfl
+    accelTimeIntegrand M v = 1 / (M.tractionBound v - M.resistance v) := by rfl
 
 private lemma accelDistIntegrand_def (M : TrainPerformance) (v : ℝ) :
-    accelDistIntegrand M v = v / (M.tractionBound v - M.resistance v) := rfl
+    accelDistIntegrand M v = v / (M.tractionBound v - M.resistance v) := by rfl
 
 private lemma accelCostIntegrand_def (M : TrainPerformance) (v : ℝ) :
-    accelCostIntegrand M v = v * M.tractionBound v / (M.tractionBound v - M.resistance v) := rfl
+    accelCostIntegrand M v = v * M.tractionBound v / (M.tractionBound v - M.resistance v) := by rfl
 
 private lemma coastTimeIntegrand_def (R : TrainResistance) (v : ℝ) :
-    coastTimeIntegrand R v = 1 / R.resistance v := rfl
+    coastTimeIntegrand R v = 1 / R.resistance v := by rfl
 
 private lemma coastDistIntegrand_def (R : TrainResistance) (v : ℝ) :
-    coastDistIntegrand R v = v / R.resistance v := rfl
+    coastDistIntegrand R v = v / R.resistance v := by rfl
 
 private lemma hasDerivAt_integral_upper {f : ℝ → ℝ} {a b : ℝ} {s : Set ℝ}
     (hs : IsOpen s) (hmem : b ∈ s) (hcont : ContinuousOn f s)
@@ -144,14 +144,16 @@ theorem case1Time1_deriv_rel (M : TrainPerformance) (x₀ x₁ : ℝ) {u₁ v₁
   have hd_u := (hasDerivAt_accel_upper M le_rfl M.vSup_pos hu₁ hu₁_sup).1.comp s₀ hdu₁
   have ht_u := (hasDerivAt_accel_upper M le_rfl M.vSup_pos hu₁ hu₁_sup).2.1.comp s₀ hdu₁
   have hh₁ : HasDerivAt (fun s ↦ case1Hold1 M x₀ x₁ (u₁ s))
-      (-accelDistIntegrand M (u₁ s₀) * u₁') s₀ :=
-    ((hasDerivAt_const s₀ (x₁ - x₀)).fun_sub hd_u).congr_deriv (by ring)
+      (-accelDistIntegrand M (u₁ s₀) * u₁') s₀ := by
+    simp only [case1Hold1_def]
+    exact ((hasDerivAt_const s₀ (x₁ - x₀)).fun_sub hd_u).congr_deriv (by ring)
   have hdiv := hh₁.fun_div hdv₁ hv₁.ne'
   have hτ₁ : HasDerivAt (fun s ↦ case1Time1 M x₀ x₁ (u₁ s) (v₁ s))
       (accelTimeIntegrand M (u₁ s₀) * u₁' +
         ((-accelDistIntegrand M (u₁ s₀) * u₁') * v₁ s₀ -
-          case1Hold1 M x₀ x₁ (u₁ s₀) * v₁') / (v₁ s₀) ^ 2) s₀ :=
-    ht_u.fun_add hdiv
+          case1Hold1 M x₀ x₁ (u₁ s₀) * v₁') / (v₁ s₀) ^ 2) s₀ := by
+    simp only [case1Time1_def]
+    exact ht_u.fun_add hdiv
   have heq := hτ₁.unique (hdh₁.congr_of_eventuallyEq htime₁)
   rw [accelDistIntegrand_eq_mul] at heq
   have hmul := congrArg (fun z ↦ (v₁ s₀) ^ 2 * z) heq
@@ -200,6 +202,7 @@ theorem case1Time2_deriv_rel (M : TrainPerformance) (x₁ x₂ : ℝ) {u₁ u₂
         accelDistIntegrand M (u₁ s₀) * u₁' +
         (coastDistIntegrand M.toTrainResistance (u₂ s₀) - brakeDistIntegrand M (u₂ s₀)) * u₂')
       s₀ := by
+    simp only [case1Hold2_def]
     have h1 := (((hasDerivAt_const s₀ (x₂ - x₁)).fun_sub had).fun_sub hcd).fun_sub hbd
     exact h1.congr_deriv (by ring)
   have hτ₂ : HasDerivAt (fun s ↦ case1Time2 M x₁ x₂ (u₁ s) (u₂ s) (v₂ s))
@@ -211,8 +214,9 @@ theorem case1Time2_deriv_rel (M : TrainPerformance) (x₁ x₂ : ℝ) {u₁ u₂
           accelDistIntegrand M (u₁ s₀) * u₁' +
           (coastDistIntegrand M.toTrainResistance (u₂ s₀) - brakeDistIntegrand M (u₂ s₀)) * u₂') *
             v₂ s₀ -
-          case1Hold2 M x₁ x₂ (u₁ s₀) (u₂ s₀) (v₂ s₀) * v₂') / (v₂ s₀) ^ 2) s₀ :=
-    ((hat.fun_add hct).fun_add hbt).fun_add (hh₂.fun_div hdv₂ hv₂.ne')
+          case1Hold2 M x₁ x₂ (u₁ s₀) (u₂ s₀) (v₂ s₀) * v₂') / (v₂ s₀) ^ 2) s₀ := by
+    simp only [case1Time2_def]
+    exact ((hat.fun_add hct).fun_add hbt).fun_add (hh₂.fun_div hdv₂ hv₂.ne')
   have heq := hτ₂.unique ((hdh₂.fun_sub hdh₁).congr_of_eventuallyEq htime₂)
   rw [accelDistIntegrand_eq_mul, coastDistIntegrand_eq_mul, accelDistIntegrand_eq_mul,
     coastDistIntegrand_eq_mul, brakeDistIntegrand_eq_mul] at heq
@@ -261,13 +265,15 @@ theorem hasDerivAt_case1Cost_param (M : TrainPerformance) (x₀ x₁ x₂ : ℝ)
     ((continuousOn_brakeDistIntegrand M).mono Set.Ioi_subset_Ici_self)
     (intervalIntegrable_brakeDistIntegrand M le_rfl hu₂.le)).comp s₀ hdu₂.hasDerivAt
   have hh₁ : HasDerivAt (fun s ↦ case1Hold1 M x₀ x₁ (u₁ s))
-      (-accelDistIntegrand M (u₁ s₀) * deriv u₁ s₀) s₀ :=
-    ((hasDerivAt_const s₀ (x₁ - x₀)).fun_sub had_u).congr_deriv (by ring)
+      (-accelDistIntegrand M (u₁ s₀) * deriv u₁ s₀) s₀ := by
+    simp only [case1Hold1_def]
+    exact ((hasDerivAt_const s₀ (x₁ - x₀)).fun_sub had_u).congr_deriv (by ring)
   have hh₂ : HasDerivAt (fun s ↦ case1Hold2 M x₁ x₂ (u₁ s) (u₂ s) (v₂ s))
       (-(accelDistIntegrand M (v₂ s₀) + coastDistIntegrand M.toTrainResistance (v₂ s₀)) * v₂' +
         accelDistIntegrand M (u₁ s₀) * deriv u₁ s₀ +
         (coastDistIntegrand M.toTrainResistance (u₂ s₀) - brakeDistIntegrand M (u₂ s₀)) *
           deriv u₂ s₀) s₀ := by
+    simp only [case1Hold2_def]
     have h1 := (((hasDerivAt_const s₀ (x₂ - x₁)).fun_sub had_2).fun_sub hcd).fun_sub hbd
     exact h1.congr_deriv (by ring)
   have hr₁ := ((M.differentiableOn_resistance (v₁ s₀) hv₁.le).hasDerivAt).comp s₀ hdv₁
@@ -282,8 +288,9 @@ theorem hasDerivAt_case1Cost_param (M : TrainPerformance) (x₀ x₁ x₂ : ℝ)
                 v₂' +
               accelDistIntegrand M (u₁ s₀) * deriv u₁ s₀ +
               (coastDistIntegrand M.toTrainResistance (u₂ s₀) - brakeDistIntegrand M (u₂ s₀)) *
-                deriv u₂ s₀))) s₀ :=
-    (hac.fun_add (hr₁.fun_mul hh₁)).fun_add (hr₂.fun_mul hh₂)
+                deriv u₂ s₀))) s₀ := by
+    simp only [case1Cost_def]
+    exact (hac.fun_add (hr₁.fun_mul hh₁)).fun_add (hr₂.fun_mul hh₂)
   refine hJ.congr_deriv ?_
   have hcancel_v₂ : accelCostIntegrand M (v₂ s₀) -
       M.resistance (v₂ s₀) *
@@ -459,6 +466,7 @@ theorem case2_accelCost_elim (M : TrainPerformance) (x₁ x₂ : ℝ)
         accelDistIntegrand M (u₁ s₀) * u₁' +
         (coastDistIntegrand M.toTrainResistance (u₂ s₀) - brakeDistIntegrand M (u₂ s₀)) * u₂')
       s₀ := by
+    simp only [case1Hold2_def]
     have h1 := (((hasDerivAt_const s₀ (x₂ - x₁)).fun_sub had).fun_sub hcd).fun_sub hbd
     exact h1.congr_deriv (by ring)
   have hτ₂ : HasDerivAt (fun s ↦ case2Time2 M (u₁ s) (u₂ s) (v₂ s))
@@ -466,6 +474,7 @@ theorem case2_accelCost_elim (M : TrainPerformance) (x₁ x₂ : ℝ)
         accelTimeIntegrand M (u₁ s₀) * u₁' -
         (coastTimeIntegrand M.toTrainResistance (u₂ s₀) - brakeTimeIntegrand M (u₂ s₀)) * u₂')
       s₀ := by
+    simp only [case2Time2_def]
     have h1 := (hat.fun_add hct).fun_add hbt
     exact h1.congr_deriv (by ring)
   have hd_zero := hh₂.unique ((hasDerivAt_const s₀ 0).congr_of_eventuallyEq hdist₂)
@@ -567,14 +576,16 @@ theorem hasDerivAt_case2Cost_param (M : TrainPerformance) (x₀ x₁ x₂ : ℝ)
   have had_u :=
     ((hasDerivAt_accel_upper M le_rfl M.vSup_pos hu₁ hu₁_sup).1).comp s₀ hdu₁.hasDerivAt
   have hh₁ : HasDerivAt (fun s ↦ case1Hold1 M x₀ x₁ (u₁ s))
-      (-accelDistIntegrand M (u₁ s₀) * deriv u₁ s₀) s₀ :=
-    ((hasDerivAt_const s₀ (x₁ - x₀)).fun_sub had_u).congr_deriv (by ring)
+      (-accelDistIntegrand M (u₁ s₀) * deriv u₁ s₀) s₀ := by
+    simp only [case1Hold1_def]
+    exact ((hasDerivAt_const s₀ (x₁ - x₀)).fun_sub had_u).congr_deriv (by ring)
   have hr₁ := ((M.differentiableOn_resistance (v₁ s₀) hv₁.le).hasDerivAt).comp s₀ hdv₁
   have hJ : HasDerivAt (fun s ↦ case2Cost M x₀ x₁ (u₁ s) (v₁ s) (v₂ s))
       (accelCostIntegrand M (v₂ s₀) * v₂' +
         (deriv M.resistance (v₁ s₀) * v₁' * case1Hold1 M x₀ x₁ (u₁ s₀) +
-          M.resistance (v₁ s₀) * (-accelDistIntegrand M (u₁ s₀) * deriv u₁ s₀))) s₀ :=
-    hac.fun_add (hr₁.fun_mul hh₁)
+          M.resistance (v₁ s₀) * (-accelDistIntegrand M (u₁ s₀) * deriv u₁ s₀))) s₀ := by
+    simp only [case2Cost_def]
+    exact hac.fun_add (hr₁.fun_mul hh₁)
   refine hJ.congr_deriv ?_
   have hsub₁ : deriv M.resistance (v₁ s₀) * v₁' * case1Hold1 M x₀ x₁ (u₁ s₀) =
       -M.psi (v₁ s₀) * h₁' +
@@ -674,7 +685,8 @@ noncomputable def progStage1Time (M : TrainPerformance) (x₀ x₁ V₁ : ℝ) :
 theorem progStage1Time_def (M : TrainPerformance) (x₀ x₁ V₁ : ℝ) :
     progStage1Time M x₀ x₁ V₁ =
       (∫ v in 0..V₁, accelTimeIntegrand M v) +
-        (x₁ - x₀ - ∫ v in 0..V₁, accelDistIntegrand M v) / V₁ := rfl
+        (x₁ - x₀ - ∫ v in 0..V₁, accelDistIntegrand M v) / V₁ := by
+  rw [progStage1Time, case1Time1_def M, case1Hold1_def M]
 
 /-- Stage-2 first-section traversal time with maximum-acceleration transition from $V_1$ to
 $U_1 = U_s(V_1, V_2)$ at $x_1$. -/
@@ -685,7 +697,8 @@ noncomputable def progStage2Time1 (M : TrainPerformance) (x₀ x₁ V₁ V₂ : 
 theorem progStage2Time1_def (M : TrainPerformance) (x₀ x₁ V₁ V₂ : ℝ) :
     progStage2Time1 M x₀ x₁ V₁ V₂ =
       (∫ v in 0..M.switchingSpeed V₁ V₂, accelTimeIntegrand M v) +
-        (x₁ - x₀ - ∫ v in 0..M.switchingSpeed V₁ V₂, accelDistIntegrand M v) / V₁ := rfl
+        (x₁ - x₀ - ∫ v in 0..M.switchingSpeed V₁ V₂, accelDistIntegrand M v) / V₁ := by
+  rw [progStage2Time1, case1Time1_def M, case1Hold1_def M]
 
 /-- Stage-2 second-section traversal time with acceleration from $U_1 = U_s(V_1, V_2)$ to $V_2$
 and speedhold at $V_2$. -/
@@ -697,7 +710,7 @@ noncomputable def progStage2Time2 (M : TrainPerformance) (x₁ x₂ V₁ V₂ : 
 theorem progStage2Time2_def (M : TrainPerformance) (x₁ x₂ V₁ V₂ : ℝ) :
     progStage2Time2 M x₁ x₂ V₁ V₂ =
       (∫ v in M.switchingSpeed V₁ V₂..V₂, accelTimeIntegrand M v) +
-        (x₂ - x₁ - ∫ v in M.switchingSpeed V₁ V₂..V₂, accelDistIntegrand M v) / V₂ := rfl
+        (x₂ - x₁ - ∫ v in M.switchingSpeed V₁ V₂..V₂, accelDistIntegrand M v) / V₂ := by rfl
 
 /-- Stage-3 first-section traversal time with speedhold at $V_1$ and maximum-acceleration
 transition to $U_1 = U_s(V_1, V_2)$. -/
@@ -708,7 +721,8 @@ noncomputable def progStage3Time1 (M : TrainPerformance) (x₀ x₁ V₁ V₂ : 
 theorem progStage3Time1_def (M : TrainPerformance) (x₀ x₁ V₁ V₂ : ℝ) :
     progStage3Time1 M x₀ x₁ V₁ V₂ =
       (∫ v in 0..M.switchingSpeed V₁ V₂, accelTimeIntegrand M v) +
-        (x₁ - x₀ - ∫ v in 0..M.switchingSpeed V₁ V₂, accelDistIntegrand M v) / V₁ := rfl
+        (x₁ - x₀ - ∫ v in 0..M.switchingSpeed V₁ V₂, accelDistIntegrand M v) / V₁ := by
+  rw [progStage3Time1, case1Time1_def M, case1Hold1_def M]
 
 /-- Stage-3 second-section traversal time with acceleration from $U_1 = U_s(V_1, V_2)$ through
 speedhold at $V_2$ to $U_2 = U_s(V_2, V_3)$. -/
@@ -722,7 +736,7 @@ theorem progStage3Time2_def (M : TrainPerformance) (x₁ x₂ V₁ V₂ V₃ : �
       (∫ v in M.switchingSpeed V₁ V₂..M.switchingSpeed V₂ V₃, accelTimeIntegrand M v) +
         (x₂ - x₁ -
           ∫ v in M.switchingSpeed V₁ V₂..M.switchingSpeed V₂ V₃, accelDistIntegrand M v) / V₂ :=
-  rfl
+  by rfl
 
 /-- Stage-3 third-section traversal time with acceleration from $U_2 = U_s(V_2, V_3)$ to $V_3$
 and speedhold at $V_3$. -/
@@ -734,7 +748,7 @@ noncomputable def progStage3Time3 (M : TrainPerformance) (x₂ x₃ V₂ V₃ : 
 theorem progStage3Time3_def (M : TrainPerformance) (x₂ x₃ V₂ V₃ : ℝ) :
     progStage3Time3 M x₂ x₃ V₂ V₃ =
       (∫ v in M.switchingSpeed V₂ V₃..V₃, accelTimeIntegrand M v) +
-        (x₃ - x₂ - ∫ v in M.switchingSpeed V₂ V₃..V₃, accelDistIntegrand M v) / V₃ := rfl
+        (x₃ - x₂ - ∫ v in M.switchingSpeed V₂ V₃..V₃, accelDistIntegrand M v) / V₃ := by rfl
 
 /-- Revised Stage-3 first-section traversal time when $V_2 < V_1$ reverses the transition at $x_1$
 from maximum acceleration to coasting from $V_1$ down to $U_1 = U_s(V_1, V_2)$. -/
@@ -750,7 +764,8 @@ theorem progStage3CoastTime1_def (M : TrainPerformance) (x₀ x₁ V₁ V₂ : �
       (∫ v in 0..V₁, accelTimeIntegrand M v) +
         (∫ v in M.switchingSpeed V₁ V₂..V₁, coastTimeIntegrand M.toTrainResistance v) +
         (case1Hold1 M x₀ x₁ V₁ -
-          ∫ v in M.switchingSpeed V₁ V₂..V₁, coastDistIntegrand M.toTrainResistance v) / V₁ := rfl
+          ∫ v in M.switchingSpeed V₁ V₂..V₁, coastDistIntegrand M.toTrainResistance v) / V₁ :=
+  by rfl
 
 private lemma case1Hold1_antitone_on (M : TrainPerformance) (x₀ x₁ : ℝ) {a b : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b) (hb_sup : b < M.vSup) :
@@ -777,9 +792,17 @@ private lemma progStage1_strictAnti (M : TrainPerformance) {x₀ x₁ a b : ℝ}
     have hV_sup : V < M.vSup := lt_of_le_of_lt hV.2 hb_sup
     have had := (hasDerivAt_accel_upper M le_rfl M.vSup_pos hV_pos hV_sup).1
     have hat := (hasDerivAt_accel_upper M le_rfl M.vSup_pos hV_pos hV_sup).2.1
-    have hh₁ : HasDerivAt (fun w ↦ case1Hold1 M x₀ x₁ w) (-accelDistIntegrand M V) V :=
-      ((hasDerivAt_const V (x₁ - x₀)).fun_sub had).congr_deriv (by ring)
-    have hτ := hat.fun_add (hh₁.fun_div (hasDerivAt_id' V) hV_pos.ne')
+    have hh₁ : HasDerivAt (fun w ↦ case1Hold1 M x₀ x₁ w) (-accelDistIntegrand M V) V := by
+      simp only [case1Hold1_def]
+      exact ((hasDerivAt_const V (x₁ - x₀)).fun_sub had).congr_deriv (by ring)
+    have hτ : HasDerivAt (progStage1Time M x₀ x₁)
+        (accelTimeIntegrand M V +
+          (-accelDistIntegrand M V * V - case1Hold1 M x₀ x₁ V * 1) / V ^ 2) V := by
+      have heq : progStage1Time M x₀ x₁ =
+          fun w ↦ (∫ v in 0..w, accelTimeIntegrand M v) + case1Hold1 M x₀ x₁ w / w := by
+        ext w; rw [progStage1Time_def, case1Hold1_def]
+      rw [heq]
+      exact hat.fun_add (hh₁.fun_div (hasDerivAt_id' V) hV_pos.ne')
     refine hτ.congr_deriv ?_
     rw [accelDistIntegrand_eq_mul]
     field_simp [hV_pos.ne']

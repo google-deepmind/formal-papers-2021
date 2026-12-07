@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Emir Syahreza Fadhilla, Bobby Eka Gunara,
    Ardian Nata Atmaja, "BPS Skyrmions of Generalized Skyrme Model In Higher Dimensions",
-   arXiv:2108.08694 (v1), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
+   arXiv:2108.08694 (v3), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -30,7 +30,7 @@ import TauCeti.RingTheory.MvPolynomial.Symmetric.Sum
 # Winding-Number Polynomials and Effective Hedgehog Skyrme Lagrangian
 
 This module formalizes the combinatorial invariants and effective Lagrangian reduction of
-Section 2.2 (eq. (192), (198)–(208)) of `arXiv:2108.08694v1` (Fadhilla–Gunara–Atmaja):
+Section 2.2 (eq. (192), (198)–(208)) of `arXiv:2108.08694v3` (Fadhilla–Gunara–Atmaja):
 * winding-number symmetric invariants `windingK d n w`, Vandermonde positivity/sharpness bounds,
   Pascal identities, and top/sub-top reductions `windingK_top_eq_zero`, `windingK_pred_eq_prod_sq`;
 * splitting of elementary symmetric polynomials on the even and odd hedgehog strain eigenvalues and
@@ -158,7 +158,7 @@ theorem windingK_of_sq_eq_one {d n : ℕ} (hd : 1 ≤ d) {w : Fin (d / 2) → �
     rw [Nat.add_sub_cancel, Nat.sub_sub_self (Finset.mem_range_succ_iff.mp hi)]
 
 /-- Vandermonde lower bound `{}_d K_n(w) ≥ C(d - 1, n)` whenever all winding numbers are nonzero;
-for `1 ≤ n ≤ d - 1`, `C(d - 1, n) = C(d, n) - C(d - 1, n - 1)`. Note that `arXiv:2108.08694v1`
+for `1 ≤ n ≤ d - 1`, `C(d - 1, n) = C(d, n) - C(d - 1, n - 1)`. Note that `arXiv:2108.08694v3`
 line 210 states equality holds only when `n₁ = ... = n_N = 1`, which actually requires `w_k^2 = 1`
 (allowing sign flips) and `1 ≤ n ≤ d - 1` (since `{}_d K_0(w) = 1` and `{}_d K_d(w) = 0` for all
 `w`). -/
@@ -177,7 +177,7 @@ theorem windingK_pos {d n : ℕ} (hd : 1 ≤ d) (hn : n ≤ d - 1) {w : Fin (d /
   lt_of_lt_of_le (Nat.cast_pos.mpr (Nat.choose_pos hn)) (windingK_ge_choose hd hw)
 
 /-- Equality characterization in the Vandermonde bound for `2 ≤ d` and `1 ≤ n ≤ d - 1`:
-`{}_d K_n(w) = C(d - 1, n)` iff `∀ k, w k ^ 2 = 1`. In `arXiv:2108.08694v1` line 210
+`{}_d K_n(w) = C(d - 1, n)` iff `∀ k, w k ^ 2 = 1`. In `arXiv:2108.08694v3` line 210
 (`n₁ = ... = n_N = 1`), both the sign condition `w_k^2 = 1` and the degree range `1 ≤ n ≤ d - 1`
 are needed (as `{}_d K_0(w) = 1` and `{}_d K_d(w) = 0` hold identically). -/
 theorem windingK_eq_choose_iff {d n : ℕ} (hd : 2 ≤ d) (hn1 : 1 ≤ n) (hnd : n ≤ d - 1)
@@ -210,7 +210,7 @@ theorem windingK_eq_choose_iff {d n : ℕ} (hd : 2 ≤ d) (hn1 : 1 ≤ n) (hnd :
           (esymm_eval_sq_strictMono_of_gt (by omega) le_rfl hw ⟨k₀, hk₀_gt⟩) hch
   linarith
 
-/-- Pascal identity form matching eq. (208) of `arXiv:2108.08694v1`:
+/-- Pascal identity form matching eq. (208) of `arXiv:2108.08694v3`:
 `C(d - 1, n) = C(d, n) - C(d - 1, n - 1)` for `1 ≤ n ≤ d`. -/
 theorem choose_pred_eq_sub {d n : ℕ} (hn : 1 ≤ n) (hnd : n ≤ d) :
     (Nat.choose (d - 1) n : ℤ) = Nat.choose d n - Nat.choose (d - 1) (n - 1) := by
@@ -386,7 +386,7 @@ private lemma generalizedSkyrmeLagrangian_hedgehog_aux {d : ℕ} (γ₀ : ℝ) (
     rw [Finset.mul_sum, ← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun n hn ↦ by rw [heig n hn]; ring]; ring
 
-/-- Effective static Skyrme Lagrangian (eq. (192) of `arXiv:2108.08694v1`) for the
+/-- Effective static Skyrme Lagrangian (eq. (192) of `arXiv:2108.08694v3`) for the
 even-dimensional hedgehog ansatz on the regular locus under any inverse diagonal metric matching
 `g^{kk}`. -/
 theorem generalizedSkyrmeLagrangian_hedgehogEven_of_inv {N : ℕ} (γ₀ : ℝ) (γ : ℕ → ℝ) (V : ℝ)
@@ -415,7 +415,7 @@ theorem generalizedSkyrmeLagrangian_hedgehogEven_of_inv {N : ℕ} (γ₀ : ℝ) 
   rw [esymm_eigenvalues_hedgehogEven_of_inv hn.2 φ hg hr hsin hcos hξ,
     esymm_hedgehogStrainEigenvaluesEven (by omega) hn.1]
 
-/-- Effective static Skyrme Lagrangian (eq. (192) of `arXiv:2108.08694v1`) for the
+/-- Effective static Skyrme Lagrangian (eq. (192) of `arXiv:2108.08694v3`) for the
 odd-dimensional hedgehog ansatz on the regular locus under any inverse diagonal metric matching
 `g^{kk}`. -/
 theorem generalizedSkyrmeLagrangian_hedgehogOdd_of_inv {N : ℕ} (γ₀ : ℝ) (γ : ℕ → ℝ) (V : ℝ)

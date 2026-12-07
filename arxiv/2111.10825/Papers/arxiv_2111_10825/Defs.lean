@@ -1,13 +1,13 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jingbo Liu, "g-invariant on unary Hermitian
-   lattices over imaginary quadratic fields with class number 2 or 3", arXiv:2111.10825,
-   https://arxiv.org/abs/2111.10825, DOI: https://doi.org/10.1016/j.jalgebra.2022.12.007.
-   Original paper copyright (c) 2023 the author(s), licensed under CC BY 4.0
+   lattices over imaginary quadratic fields with class number 2 or 3", arXiv:2111.10825v3,
+   https://arxiv.org/abs/2111.10825v3, DOI: https://doi.org/10.1016/j.jalgebra.2022.12.007.
+   Original paper copyright (c) 2021 Jingbo Liu, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
+   author is implied. See README.md.
 -/
 
 public import Mathlib.Algebra.QuadraticAlgebra.Basic
@@ -22,9 +22,9 @@ import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.ClassGroup
 /-!
 # Imaginary Quadratic Field Model, Conjugation, and Integral Basis `1, ω_d`
 
-Field-theoretic and ideal-theoretic foundations for Section 1 (`\label{Sec:Int}`) and Section 2
-(`\label{Sec:Pre}`) of Jingbo Liu, *g-invariant on unary Hermitian lattices over imaginary quadratic
-fields with class number 2 or 3* (`arXiv:2111.10825`), proved under standard Lean axioms:
+Field-theoretic and ideal-theoretic foundations for Section 1 and Section 2 of Jingbo Liu,
+*g-invariant on unary Hermitian lattices over imaginary quadratic fields with class number 2 or 3*
+(`arXiv:2111.10825v3`), proved under standard Lean axioms:
 
 - `Papers.arxiv_2111_10825.ImagQuadField`: the imaginary quadratic field
   `QuadraticAlgebra ℚ ((-d : ℤ) : ℚ) 0` for `d : ℕ`.
@@ -58,7 +58,7 @@ fields with class number 2 or 3* (`arXiv:2111.10825`), proved under standard Lea
 
 ## Source correspondence
 
-- `main.tex` (`\label{Sec:Int}`, `\label{Sec:Pre}`, lines 127–194).
+- `main.tex` (Sections 1–2, lines 127–194).
 
 ## Formalization notes
 

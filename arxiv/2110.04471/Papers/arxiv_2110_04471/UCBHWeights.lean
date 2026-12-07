@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Guanlin Liu, Lifeng Lai, "Provably
    Efficient Black-Box Action Poisoning Attacks Against Reinforcement Learning",
-   arXiv:2110.04471 (v1), https://arxiv.org/abs/2110.04471. Original paper copyright (c) 2021
+   arXiv:2110.04471 (v2), https://arxiv.org/abs/2110.04471. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ Establishes the Jin et al. (2018) Lemma 4.1 properties of the UCB-H learning-rat
 `ucbWeight0` and `ucbWeight`, visit-episode indexing `ucbVisitEp`, the closed-form UCB-H
 $Q$-table expansion (`eq. (24)`), value table bounds, and the weighted Azuma concentration
 events `ucbEventE1` and `ucbEventE2` for Guanlin Liu and Lifeng Lai, *Provably Efficient
-Black-Box Action Poisoning Attacks Against Reinforcement Learning* (`arXiv:2110.04471v1`).
+Black-Box Action Poisoning Attacks Against Reinforcement Learning* (`arXiv:2110.04471v2`).
 
 ## Main declarations
 

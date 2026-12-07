@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Aditya Gopalan, Venkatesh Saligrama,
-   Braghadeesh Lakshminarayanan, "Bandit Quickest Changepoint Detection", arXiv:2107.10492 (v1),
+   Braghadeesh Lakshminarayanan, "Bandit Quickest Changepoint Detection", arXiv:2107.10492 (v3),
    https://arxiv.org/abs/2107.10492. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ This module combines the universal information-theoretic lower bounds (`LowerBou
 non-asymptotic detection delay upper bounds (`DetectionDelay.lean`), uniform pre-change queue
 stability and polynomial gap scaling (`QueueStability.lean`), and linear Gaussian sparse-change
 sensing (`GaussianSensing.lean`) of Gopalan, Saligrama, and Lakshminarayanan,
-*Bandit Quickest Changepoint Detection* (`arXiv:2107.10492v1`), proved under standard Lean axioms.
+*Bandit Quickest Changepoint Detection* (`arXiv:2107.10492v3`), proved under standard Lean axioms.
 
 ## Main declarations
 

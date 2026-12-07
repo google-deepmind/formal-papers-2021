@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Albert T. Schmitz, Nicolas P. D. Sawaya,
 Sonika Johri, and A.Y. Matsuura, "Graph Optimization Perspective for Low-Depth Trotter-Suzuki
-Decomposition", arXiv:2103.08602 (v1), https://arxiv.org/abs/2103.08602.
+Decomposition", arXiv:2103.08602 (v2), https://arxiv.org/abs/2103.08602.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the product-of-Pauli-rotations (PoPR) closed-cycle circuit synthesis,
 general Clifford$+R_Z$ to PoPR conversion, and the Trotter-cycle graph-optimization formulation from
-Sections 3.1, 3.3, 3.3.1, 3.3.2, and 4 of `arXiv:2103.08602v1`:
+Sections 3.1, 3.3, 3.3.1, 3.3.2, and 4 of `arXiv:2103.08602v2`:
 1. Sequential PoPR unitaries `poprUnitary` (Eq. 17), closed-cycle synthesis circuits
    `PoprCircuitStep` and `poprCircuitCLM`, the general residual-Pauli cycle reduction theorem
    `exists_signs_poprUnitary_eq_residualPauli_mul_circuit` (Eq. 20), and the exact sign-free
@@ -70,7 +70,7 @@ Sections 3.1, 3.3, 3.3.1, 3.3.2, and 4 of `arXiv:2103.08602v1`:
 
 ## Source correspondence
 
-- `circsynth_paper.tex` (`arXiv:2103.08602v1`):
+- `circsynth_paper.tex` (`arXiv:2103.08602v2`):
   - Section 3.1, Eqs. (12)–(13) (lines 246–259): `RealizesSignedFrame`,
     `realizesSignedFrame_cliffordConj`, `realizesSignedFrame_mul_residualPauli`,
     `realizesSignedFrame_unique`, `exists_unsigned_realizesSignedFrame`

@@ -15,7 +15,7 @@ public import Papers.arxiv_2104_11613.InductiveConstruction
 import Mathlib.SetTheory.Cardinal.Ordinal
 
 /-!
-# Erdős–Milner Ordinal Partition Theorem and Larson's Lemma (`arXiv:2104.11613v1`)
+# Erdős–Milner Ordinal Partition Theorem and Larson's Lemma (`arXiv:2104.11613v2`)
 
 This module proves the main theorems of Paulson's formalization of Erdős–Milner
 (`theorem-partition.tex`):

@@ -24,7 +24,7 @@ import TauCeti.Combinatorics.Graph.Delete
 Formalization of the caterpillar-bond multigraph `D_n(a_0, ..., a_{n-1}; b_1, ..., b_{n-1})`,
 Lemma 1 (``), the root-deletion denominator identity, and the simple-graph
 bridges to `SimpleGraph.caterpillarGraph` and `SimpleGraph.pathGraph` (`\eqref{caterpillar-cf}`,
-`Z(S_n) = F_{n+1}`) from Sections 1–2 of Komatsu (`arXiv:2105.08277v1`).
+`Z(S_n) = F_{n+1}`) from Sections 1–2 of Komatsu (`arXiv:2105.08277v2`).
 
 ## Main declarations
 

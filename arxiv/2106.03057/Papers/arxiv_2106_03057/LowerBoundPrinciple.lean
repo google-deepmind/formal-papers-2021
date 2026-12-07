@@ -267,7 +267,7 @@ private lemma norm_blockPoly_le_norm_auxPolyQ {k : ℝ} (hk : 0 < k) {j : ℕ} (
   · rw [hQ_norm]; exact pow_le_pow_left₀ (by positivity) hbase_le K
   · rw [hQ_norm]; exact one_le_pow₀ h1_le_base
 
-/-! ## Section 3: Lemma 3.1 (Pointwise Block-Polynomial Bounds) -/
+/-! ## Section 3: Lemma 3.2 (Pointwise Block-Polynomial Bounds) -/
 
 private lemma auxPolyQ_rpow_le_rhs {k : ℝ} (hk0 : 0 < k) {j : ℕ} (hj : 1 ≤ j) {T : ℝ}
     (hT : Real.exp 1 < T) (s : ℂ) {x r A : ℝ} (hQ1 : 1 ≤ ‖auxPolyQ k j T s‖)
@@ -424,7 +424,7 @@ theorem lem_N_bounds_large {M j : ℕ} {k T : ℝ} (s : ℂ) (hk : 1 / 2 < k)
         rw [← Real.rpow_natCast ‖auxPolyQ k j T s‖ 2, ← Real.rpow_mul (norm_nonneg _)]; norm_num)
     exact auxPolyQ_rpow_le_rhs hk0 hj hT s hQ1 hprod_le hexp_le
 
-/-! ## Section 4: Lemma 3.2 (Uniform Heap–Soundararajan Lower-Bound Principle) -/
+/-! ## Section 4: Lemma 3.3 (Uniform Heap–Soundararajan Lower-Bound Principle) -/
 
 private lemma exp_gt_e_of_exp_exp_10 {M : ℕ} {T : ℝ}
     (hT : Real.exp (Real.exp (10 ^ ((M : ℝ) / 2))) ≤ T) : Real.exp 1 < T := by

@@ -1,8 +1,8 @@
 module
 /- Source paper attribution (adapted work):
    Author: Michael P. May, "Properties of Higher-Order Prime Number Sequences",
-   Missouri J. Math. Sci. 32(2) (2020), DOI: 10.35834/2020/3202158, arXiv:2108.04662 (v1),
-   https://arxiv.org/abs/2108.04662v1. Copyright (c) 2020-2021 Michael P. May.
+   Missouri J. Math. Sci. 32(2) (2020), DOI: 10.35834/2020/3202158, arXiv:2108.04662 (v2),
+   https://arxiv.org/abs/2108.04662v2. Copyright (c) 2020-2021 Michael P. May.
    Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/ ; legal code:
    https://creativecommons.org/licenses/by/4.0/legalcode), provided without warranties
    (Section 5 disclaimer of warranties). This Lean 4 file is an AI-generated formalization
@@ -18,7 +18,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Group
 
 This module formalizes Section 2 (together with the lateral cross-summation identities revisited in
 Sections 3 and 4) of Michael P. May, *Properties of Higher-Order Prime Number Sequences*,
-Missouri J. Math. Sci. 32(2) (2020), `arXiv:2108.04662v1`.
+Missouri J. Math. Sci. 32(2) (2020), `arXiv:2108.04662v2`.
 
 We first model finite and infinite alternating set sums (`Set.partialAlternatingSum` and
 `Set.alternatingSum`), where alternating signs represent set difference `\` and set union `∪`. For

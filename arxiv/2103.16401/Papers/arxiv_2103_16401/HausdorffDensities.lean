@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pertti Mattila, "Parabolic rectifiability,
-   tangent planes and tangent measures", arXiv:2103.16401 (v2), https://arxiv.org/abs/2103.16401.
+   tangent planes and tangent measures", arXiv:2103.16401 (v4), https://arxiv.org/abs/2103.16401.
    Original paper copyright (c) 2021 Pertti Mattila, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -38,7 +38,7 @@ almost everywhere inside and outside $\mathcal{H}^s$-measurable sets of finite m
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2103.16401v2`):
+* `main.tex` (`arXiv:2103.16401v4`):
   * Section 2 `\label{Preli}`, Lemma 2.1 `\label{Hs}` (lines 174–189):
     `ParabolicSpace.euclideanHausdorff_le_hausdorffMeasure`,
     `ParabolicSpace.exists_pos_mul_hausdorffMeasure_succ_le_euclideanHausdorff`,

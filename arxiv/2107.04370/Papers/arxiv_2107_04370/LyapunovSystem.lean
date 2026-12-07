@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xiaomeng Chen, Lingying Huang, Lidong He,
    Subhrakanti Dey, Ling Shi, "A Differential Private Method for Distributed Optimization in
-   Directed Networks via State Decomposition", arXiv:2107.04370 (v1),
+   Directed Networks via State Decomposition", arXiv:2107.04370 (v2),
    https://arxiv.org/abs/2107.04370. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 # Expected Lyapunov System of SD-Push-Pull (Lemma 9, `\label{mainl}`)
 
 Formalizes Lemma 9 (`\label{mainl}`, `\label{ine}`, `(13)`–`(15)`) of Chen, Huang, He, Dey, and
-Shi (`arXiv:2107.04370v1`), proving:
+Shi (`arXiv:2107.04370v2`), proving:
 
 * `Papers.«arxiv-2107.04370».sdPushPull_lyapunov_step`: under Assumptions 1–3, when `0 < η`,
   `η < 1 / L`, and `η' = effStepSize η u v < 1 / (μ + L)`, the expected Lyapunov vector

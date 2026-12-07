@@ -23,7 +23,7 @@ import TauCeti.Analysis.Matrix.MeasurableSpace
 This module formalizes the sketching definitions, importance-sampling matrices, coherence
 invariants, and `(γ, δ, ε)`-accurate sketching matrix interface of Linjian Ma and Edgar Solomonik,
 *Fast and Accurate Randomized Algorithms for Low-rank Tensor Decompositions*
-(`arXiv:2104.01101v1`), under standard Lean axioms:
+(`arXiv:2104.01101v2`), under standard Lean axioms:
 
 1. **Column-space leverage scores (`colSpaceLeverageScore`)**: basis-invariant row leverage scores
    via `colSpaceProjector`, equivalence with `Matrix.leverageScore` and squared row norms on any

@@ -20,7 +20,7 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 # Section 3: Flow Jacobian ODE (`\eqref{Jacobian}`) and Joint Local Lipschitz Flow
 
 This module formalizes two core components of Section 3 (`main.tex:847-870`) in
-Benedetto–Caglioti–Rossi (`arXiv:2110.08099v1`):
+Benedetto–Caglioti–Rossi (`arXiv:2110.08099v2`):
 
 1. **Exact Jacobian ODE on the regular locus (`gammaN`,
    `sum_resolvedWeightMatrix_eq_gammaN_of_isRegularAgentState`,

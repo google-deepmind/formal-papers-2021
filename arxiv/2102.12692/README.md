@@ -1,5 +1,7 @@
 # New Identities for the Shannon Function and Applications (`arXiv:2102.12692v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Aiden A. Bruen, *New identities for the Shannon function and
 applications* (titled *New identities for the Shannon-Wiener entropy function with
 applications* in the LaTeX body), [`arXiv:2102.12692v1`](https://arxiv.org/abs/2102.12692).

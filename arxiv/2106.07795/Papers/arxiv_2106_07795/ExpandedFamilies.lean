@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 Formalizes Sections 4.0 and 4.1 (lines 464–529) of Abinash Nayak,
 *Interpretation of Plug-and-Play (PnP) algorithms from a different angle*
-(`arXiv:2106.07795v1`, https://arxiv.org/abs/2106.07795, dedicated to the public domain under
+(`arXiv:2106.07795v2`, https://arxiv.org/abs/2106.07795, dedicated to the public domain under
 CC0 1.0).
 
 ## Main declarations
@@ -83,7 +83,7 @@ CC0 1.0).
 
 ## Formalization Notes
 
-Two statement discrepancies on line 494 of `arXiv:2106.07795v1` are documented with explicit
+Two statement discrepancies on line 494 of `arXiv:2106.07795v2` are documented with explicit
 counterexamples on `EuclideanSpace ℝ (Fin 2)` and sharp repaired theorems:
 1. Line 494 states that when `ε₁(δ) = ε₂(δ)`, `ℐ₄ = ℐ₃'`. While `ℐ₃' ⊆ ℐ₄` holds for `ε₁ ≤ ε₂`
    (`Papers.arxiv_2106_07795.structuredFamilyI3Prime_subset_structuredFamilyI4`), the reverse

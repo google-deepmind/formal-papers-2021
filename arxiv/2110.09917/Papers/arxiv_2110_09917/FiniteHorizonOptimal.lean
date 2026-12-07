@@ -27,54 +27,54 @@ including the heterogeneous-epoch generalization.
 
 ## Main declarations
 
-* `ProbabilityTheory.PackageDelivery.rewardToRiskRatioReal`,
-  `ProbabilityTheory.PackageDelivery.rewardToRiskRatio`: real reward-to-risk ratio
+* `Papers.arxiv_2110_09917.rewardToRiskRatioReal`,
+  `Papers.arxiv_2110_09917.rewardToRiskRatio`: real reward-to-risk ratio
   $\gamma_j = r_j \rho_j / (1 - \rho_j^2)$ and its `WithTop ℝ` extension (`⊤` when $\rho_j = 1$).
-* `ProbabilityTheory.PackageDelivery.epochValue`: single-epoch Bellman objective
+* `Papers.arxiv_2110_09917.epochValue`: single-epoch Bellman objective
   $E(\mathcal{C}_h \mid \alpha_h = 1) + \bar{\rho}(\mathcal{C}_h) v$.
-* `ProbabilityTheory.PackageDelivery.ordering_of_cycles`,
-  `ProbabilityTheory.PackageDelivery.ordering_of_cycles_bellman`: every optimal epoch plan orders
+* `Papers.arxiv_2110_09917.ordering_of_cycles`,
+  `Papers.arxiv_2110_09917.ordering_of_cycles_bellman`: every optimal epoch plan orders
   deliveries by non-increasing reward-to-risk ratio.
-* `ProbabilityTheory.PackageDelivery.mem_of_optimal_coe_lt_r2r`,
-  `ProbabilityTheory.PackageDelivery.notMem_of_optimal_r2r_lt_coe`,
-  `ProbabilityTheory.PackageDelivery.epochValue_eq_filter_gt_of_sorted`: strict threshold inclusion
+* `Papers.arxiv_2110_09917.mem_of_optimal_coe_lt_r2r`,
+  `Papers.arxiv_2110_09917.notMem_of_optimal_r2r_lt_coe`,
+  `Papers.arxiv_2110_09917.epochValue_eq_filter_gt_of_sorted`: strict threshold inclusion
   ($\gamma_j > \theta + V_{h+1}$), exclusion ($\gamma_j < \theta + V_{h+1}$), and tie invariance
   ($\gamma_j = \theta + V_{h+1}$).
-* `ProbabilityTheory.PackageDelivery.optimal_plan_of_r2r_threshold`,
-  `ProbabilityTheory.PackageDelivery.solveRSPD`,
-  `ProbabilityTheory.PackageDelivery.solveRSPD_optimal`,
-  `ProbabilityTheory.PackageDelivery.solveRSPD_sublist`,
-  `ProbabilityTheory.PackageDelivery.solveRSPD_subset`: backward greedy optimal solver, optimality
+* `Papers.arxiv_2110_09917.optimal_plan_of_r2r_threshold`,
+  `Papers.arxiv_2110_09917.solveRSPD`,
+  `Papers.arxiv_2110_09917.solveRSPD_optimal`,
+  `Papers.arxiv_2110_09917.solveRSPD_sublist`,
+  `Papers.arxiv_2110_09917.solveRSPD_subset`: backward greedy optimal solver, optimality
   theorem, and epoch-to-epoch subset/sublist monotonicity
   ($\mathcal{C}_h \subseteq \mathcal{C}_{h+1}$).
-* `ProbabilityTheory.PackageDelivery.solveHetRSPD`,
-  `ProbabilityTheory.PackageDelivery.solveHetRSPD_optimal`: heterogeneous-epoch solver and
+* `Papers.arxiv_2110_09917.solveHetRSPD`,
+  `Papers.arxiv_2110_09917.solveHetRSPD_optimal`: heterogeneous-epoch solver and
   optimality theorem when available package sets $\mathcal{T}_h$ vary across epochs.
 
 ## Source correspondence
 
 Corresponds to Section III and Subsection III-A (`2_single_agent_optimal_walks.tex` and
 `variants.tex` lines 1–103) of `arXiv:2110.09917v1`:
-* Definition 2 (``, ``):
+* Definition 2 (`2_single_agent_optimal_walks.tex` lines 5–13, Eq. (9)):
   `rewardToRiskRatioReal`, `rewardToRiskRatio`.
-* Lemma 1 (``, ``,
-  ``, ``):
+* Lemma 1 (`2_single_agent_optimal_walks.tex` lines 20–47, Eqs. (10)–(12)):
   `epochValue_swap_adjacent`, `rewardToRiskRatio_lt_iff_cross`, `ordering_of_cycles`,
   `ordering_of_cycles_fin`, `ordering_of_cycles_bellman`.
-* Lemma 2 (``, ``) and tie remark:
+* Lemma 2 (`variants.tex` lines 2–36, Eqs. (13)–(16)) and tie remark:
   `mem_of_optimal_coe_lt_r2r`, `epochValue_append_singleton_eq_of_r2r_eq`,
   `epochValue_eq_filter_gt_of_sorted`.
-* Lemma 3 (``, ``):
+* Lemma 3 (`variants.tex` lines 40–49, Eq. (17)):
   `notMem_of_optimal_r2r_lt_coe`.
-* Corollary 1 (``):
+* Corollary 1 (`variants.tex` lines 51–59):
   `optimal_plan_of_r2r_threshold`, `optimal_plan_of_r2r_threshold_bellman`.
-* Corollary 2 (``):
+* Corollary 2 (`variants.tex` lines 63–71):
   `r2r_threshold_subset`, `solveRSPD_sublist`, `solveRSPD_subset`.
-* Algorithm 1 (``): `sortedPackages`, `thresholdEpochPlan`, `algoBellmanValue`,
-  `solveRSPD`, `solveRSPD_optimal` (correctness/optimality; asymptotic runtime informal).
+* Algorithm 1 (`variants.tex` lines 77–95): `sortedPackages`, `thresholdEpochPlan`,
+  `algoBellmanValue`, `solveRSPD`, `solveRSPD_optimal` (timed `mergeSort` implementation and
+  asymptotic complexity bounds formalized in `TimedAlgorithms`).
 * Corollary 3 (`variants.tex` lines 97–102): `PackageDeliveryProblem.restrict`,
-  `hetRemainingBellmanValue`, `solveHetRSPD`, `solveHetRSPD_optimal` (feasibility, ordering, and
-  optimality; $Kn + O(n \log n)$ runtime claim informal).
+  `hetRemainingBellmanValue`, `solveHetRSPD`, `solveHetRSPD_optimal` (timed $Kn + O(n \log n)$
+  solver and `CostIsBigO` bound formalized in `AlgorithmComplexity`).
 
 ## Formalization Notes
 
@@ -83,12 +83,12 @@ threshold-optimal plans constructed by Corollary 1 / Algorithm 1, as well as for
 plans whenever $V_{h+1} > V_{h+2}$).
 -/
 
-@[expose] public section
+public section
 noncomputable section
 
 open scoped BigOperators
 
-namespace ProbabilityTheory.PackageDelivery
+namespace Papers.arxiv_2110_09917
 
 /-! ### Reward-to-Risk Ratio -/
 
@@ -103,7 +103,7 @@ def rewardToRiskRatioReal (i : ι) : ℝ :=
 
 /-- Definitional unfolding of `rewardToRiskRatioReal`. -/
 lemma rewardToRiskRatioReal_def (i : ι) :
-    rewardToRiskRatioReal P i = P.reward i * P.survProb i / (1 - P.survProb i ^ 2) := rfl
+    rewardToRiskRatioReal P i = P.reward i * P.survProb i / (1 - P.survProb i ^ 2) := by rfl
 
 /-- Extended reward-to-risk ratio in `WithTop ℝ`, taking `⊤` when $\rho_i = 1$ (zero risk) and
 `rewardToRiskRatioReal P i` when $\rho_i < 1$. -/
@@ -113,7 +113,7 @@ def rewardToRiskRatio (i : ι) : WithTop ℝ :=
 /-- Definitional unfolding of `rewardToRiskRatio`. -/
 lemma rewardToRiskRatio_def (i : ι) :
     rewardToRiskRatio P i =
-      if P.survProb i = 1 then ⊤ else (rewardToRiskRatioReal P i : WithTop ℝ) := rfl
+      if P.survProb i = 1 then ⊤ else (rewardToRiskRatioReal P i : WithTop ℝ) := by rfl
 
 private lemma one_sub_survProb_sq_nonneg (i : ι) : 0 ≤ 1 - P.survProb i ^ 2 := by
   have h0 := P.survProb_nonneg i
@@ -263,7 +263,7 @@ def epochValue (v : ℝ) (C : List ι) : ℝ :=
   epochExpectedReward P C + epochSurvProb P C * v
 
 lemma epochValue_def (v : ℝ) (C : List ι) :
-    epochValue P v C = epochExpectedReward P C + epochSurvProb P C * v := rfl
+    epochValue P v C = epochExpectedReward P C + epochSurvProb P C * v := by rfl
 
 @[simp]
 lemma epochValue_nil (v : ℝ) : epochValue P v [] = v := by
@@ -837,8 +837,8 @@ theorem r2r_threshold_subset {ι : Type*} (P : PackageDeliveryProblem ι) {t₁ 
     (h₂ : ∀ i : ι, i ∈ C₂.1 ↔ (t₂ : WithTop ℝ) < rewardToRiskRatio P i) :
     C₂.1 ⊆ C₁.1 := by
   intro i hi
-  rw [h₁]
-  exact lt_of_le_of_lt (WithTop.coe_le_coe.mpr ht) ((h₂ i).mp hi)
+  have hlt : (t₂ : WithTop ℝ) < rewardToRiskRatio P i := (h₂ i).mp hi
+  exact (h₁ i).mpr (lt_of_le_of_lt (WithTop.coe_le_coe.mpr ht) hlt)
 
 private lemma list_filter_sublist_of_imp {α : Type*} {p q : α → Bool}
     (hpq : ∀ a, q a = true → p a = true) : ∀ l : List α, List.Sublist (l.filter q) (l.filter p)
@@ -933,20 +933,20 @@ def algoBellmanValue : ℕ → ℝ
     epochExpectedReward P C.1 + epochSurvProb P C.1 * algoBellmanValue m
 
 @[simp]
-lemma algoBellmanValue_zero : algoBellmanValue P 0 = 0 := rfl
+lemma algoBellmanValue_zero : algoBellmanValue P 0 = 0 := by rfl
 
 /-- Step unfolding of `algoBellmanValue` in terms of `epochValue`. -/
 lemma algoBellmanValue_succ (m : ℕ) :
     algoBellmanValue P (m + 1) =
       epochValue P (algoBellmanValue P m)
-        (thresholdEpochPlan P (P.failureCost + algoBellmanValue P m)).1 := rfl
+        (thresholdEpochPlan P (P.failureCost + algoBellmanValue P m)).1 := by rfl
 
 /-- Exact coincidence between the backward threshold-value recursion `algoBellmanValue P m` and
 `remainingBellmanValue P m`. -/
 theorem algoBellmanValue_eq_remainingBellmanValue (m : ℕ) :
     algoBellmanValue P m = remainingBellmanValue P m := by
   induction m with
-  | zero => rfl
+  | zero => rw [algoBellmanValue_zero, remainingBellmanValue_zero]
   | succ m ih =>
     rw [algoBellmanValue_succ, ih, remainingBellmanValue_succ]
     have hopt := optimal_plan_of_r2r_threshold P (remainingBellmanValue_nonneg P m)
@@ -1035,37 +1035,40 @@ def PackageDeliveryProblem.restrict {ι : Type*} (P : PackageDeliveryProblem ι)
   survProb_le_one x := P.survProb_le_one x.1
   failureCost_nonneg := P.failureCost_nonneg
 
-private lemma epochSurvProb_map_val {ι : Type*} (P : PackageDeliveryProblem ι) (S : Finset ι)
+lemma restrict_failureCost {ι : Type*} (P : PackageDeliveryProblem ι) (S : Finset ι) :
+    (P.restrict S).failureCost = P.failureCost := by rfl
+
+lemma epochSurvProb_map_val {ι : Type*} (P : PackageDeliveryProblem ι) (S : Finset ι)
     (C : List { i : ι // i ∈ S }) :
     epochSurvProb P (C.map Subtype.val) = epochSurvProb (P.restrict S) C := by
   induction C with
   | nil => simp
   | cons x xs ih =>
-    rw [List.map_cons, epochSurvProb_cons, ih, epochSurvProb_cons]
+    rw [List.map_cons, epochSurvProb_cons P, ih, epochSurvProb_cons (P.restrict S)]
     rfl
 
-private lemma epochGrossReward_map_val {ι : Type*} (P : PackageDeliveryProblem ι) (S : Finset ι)
+lemma epochGrossReward_map_val {ι : Type*} (P : PackageDeliveryProblem ι) (S : Finset ι)
     (C : List { i : ι // i ∈ S }) :
     epochGrossReward P (C.map Subtype.val) = epochGrossReward (P.restrict S) C := by
   induction C with
   | nil => simp
   | cons x xs ih =>
-    rw [List.map_cons, epochGrossReward_cons, ih, epochGrossReward_cons]
+    rw [List.map_cons, epochGrossReward_cons P, ih, epochGrossReward_cons (P.restrict S)]
     rfl
 
-private lemma epochExpectedReward_map_val {ι : Type*} (P : PackageDeliveryProblem ι) (S : Finset ι)
+lemma epochExpectedReward_map_val {ι : Type*} (P : PackageDeliveryProblem ι) (S : Finset ι)
     (C : List { i : ι // i ∈ S }) :
     epochExpectedReward P (C.map Subtype.val) = epochExpectedReward (P.restrict S) C := by
-  rw [epochExpectedReward_def, epochExpectedReward_def, epochGrossReward_map_val,
-    epochSurvProb_map_val]
-  rfl
+  rw [epochExpectedReward_def P, epochExpectedReward_def (P.restrict S),
+    epochGrossReward_map_val P, epochSurvProb_map_val P, restrict_failureCost P S]
 
-private lemma epochValue_map_val {ι : Type*} (P : PackageDeliveryProblem ι) (S : Finset ι)
+lemma epochValue_map_val {ι : Type*} (P : PackageDeliveryProblem ι) (S : Finset ι)
     (v : ℝ) (C : List { i : ι // i ∈ S }) :
     epochValue P v (C.map Subtype.val) = epochValue (P.restrict S) v C := by
-  rw [epochValue_def, epochValue_def, epochExpectedReward_map_val, epochSurvProb_map_val]
+  rw [epochValue_def P, epochValue_def (P.restrict S), epochExpectedReward_map_val P,
+    epochSurvProb_map_val P]
 
-private lemma rewardToRiskRatio_restrict {ι : Type*} (P : PackageDeliveryProblem ι) (S : Finset ι)
+lemma rewardToRiskRatio_restrict {ι : Type*} (P : PackageDeliveryProblem ι) (S : Finset ι)
     (x : { i : ι // i ∈ S }) :
     rewardToRiskRatio (P.restrict S) x = rewardToRiskRatio P x.1 := by
   simp [rewardToRiskRatio_def, rewardToRiskRatioReal_def, PackageDeliveryProblem.restrict]
@@ -1079,6 +1082,16 @@ def hetRemainingBellmanValue : (K : ℕ) → (Fin K → Finset ι) → ℝ
   | K + 1, avail =>
     Finset.univ.sup' Finset.univ_nonempty fun C : EpochPlan { i : ι // i ∈ avail 0 } ↦
       epochValue (P.restrict (avail 0)) (hetRemainingBellmanValue K fun j ↦ avail j.succ) C.1
+
+@[simp]
+lemma hetRemainingBellmanValue_zero (avail : Fin 0 → Finset ι) :
+    hetRemainingBellmanValue P 0 avail = 0 := by rfl
+
+lemma hetRemainingBellmanValue_succ (K : ℕ) (avail : Fin (K + 1) → Finset ι) :
+    hetRemainingBellmanValue P (K + 1) avail =
+      Finset.univ.sup' Finset.univ_nonempty fun C : EpochPlan { i : ι // i ∈ avail 0 } ↦
+        epochValue (P.restrict (avail 0))
+          (hetRemainingBellmanValue P K fun j ↦ avail j.succ) C.1 := by rfl
 
 /-- Nonnegativity of the heterogeneous-epoch Bellman value. -/
 lemma hetRemainingBellmanValue_nonneg (K : ℕ) (avail : Fin K → Finset ι) :
@@ -1213,7 +1226,7 @@ theorem solveHetRSPD_optimal (K : ℕ) (avail : Fin K → Finset ι) :
 
 end HeterogeneousEpochs
 
-end ProbabilityTheory.PackageDelivery
+end Papers.arxiv_2110_09917
 
 end
 end

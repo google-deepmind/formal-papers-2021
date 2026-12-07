@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Mengmeng Song, Hongying Liu, Yong Xia,
 "On Local Minimizers of Quadratically Constrained Nonconvex Homogeneous Quadratic Optimization
-with at Most Two Constraints", arXiv:2107.05816 (v1), https://arxiv.org/abs/2107.05816.
+with at Most Two Constraints", arXiv:2107.05816 (v2), https://arxiv.org/abs/2107.05816.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -25,7 +25,7 @@ import PaperLib.Optimization.Conic.HomogQCQPConjectures
 # Necessary and Sufficient Conditions for Strict Local Non-Global Minimizers of `(QQ2)`
 
 Formalization of Section 4.2 of
-`HCDT_20200429.tex` (`arXiv:2107.05816v1`) on `EuclideanSpace ℝ n`:
+`HCDT_20200429.tex` (`arXiv:2107.05816v2`) on `EuclideanSpace ℝ n`:
 
 1. **Characterization of strict local non-global minimizers of `(QQ2)`**:
    in dimension `3 ≤ Fintype.card n` under Polyak's regularity assumptions `(C1)`–`(C2)`, a point
@@ -54,7 +54,7 @@ Formalization of Section 4.2 of
 
 Formalizes Section 4.2 (`\label{sec:cytjygjx}`: Theorem 4.4 `\label{th:HCDT_l_1}` and
 Corollary 4.5 `\label{re:nonst}`) of `HCDT_20200429.tex`
-(`arXiv:2107.05816v1`).
+(`arXiv:2107.05816v2`).
 
 ## Formalization Notes
 

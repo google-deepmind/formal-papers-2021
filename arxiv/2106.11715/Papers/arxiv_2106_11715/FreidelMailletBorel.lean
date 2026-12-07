@@ -23,7 +23,7 @@ import Mathlib.Tactic
 # Borel Subalgebra and Modified $(R^{(0)})^{-1}$ Freidel--Maillet Presentations
 
 This module formalizes Remark 3.7, equation `(3.50)`, and Remark 3.8 of Subsection 3.3 of
-Pascal Baseilhac, *Freidel--Maillet type presentations of $U_q(sl_2)$* (`arXiv:2106.11715v1`,
+Pascal Baseilhac, *Freidel--Maillet type presentations of $U_q(sl_2)$* (`arXiv:2106.11715v2`,
 `main.tex` lines 1172--1229) under standard Lean axioms.
 
 ## Main declarations

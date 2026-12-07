@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Martina Mammarella, Victor Mirasierra,
    Matthias Lorenzen, Teodoro Alamo, Fabrizio Dabbene, "Chance constrained sets approximation: A
-   probabilistic scaling approach -- EXTENDED VERSION", arXiv:2101.06052 (v1),
+   probabilistic scaling approach -- EXTENDED VERSION", arXiv:2101.06052 (v2),
    https://arxiv.org/abs/2101.06052. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -77,7 +77,7 @@ specifications, proved under standard Lean axioms.
 
 ## Source correspondence
 
-Anchored to `Prob_scaling_Automatica.tex` (`arXiv:2101.06052v1`):
+Anchored to `Prob_scaling_Automatica.tex` (`arXiv:2101.06052v2`):
 - Subsection 1.1 (`189-198`, `\eqref{eq:bin}`): `card_lt_orderStatistic_le`,
   `ncard_lt_orderStatistic_le`.
 - Section 4 (`638-776`, `\eqref{SASgamma}`, ``, ``,

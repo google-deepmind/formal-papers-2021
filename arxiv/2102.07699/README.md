@@ -1,16 +1,18 @@
 # Anti-Concentration of Random Variables from Zero-Free Regions (`arXiv:2102.07699`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization of **Marcus Michelen** and **Julian Sahasrabudhe**, *"Anti-concentration of random variables from zero-free regions"*, `arXiv:2102.07699`, published in *Discrete Analysis* 2022:13 (published 7 October 2022, `DOI: 10.19086/da.38590`, staged source `michelen2022.tex`).
 
 ## Source & Attribution
 
 - **Title**: *Anti-concentration of random variables from zero-free regions*
 - **Authors**: Marcus Michelen and Julian Sahasrabudhe
-- **Source**: `arXiv:2102.07699` (published *Discrete Analysis* 2022:13 source `michelen2022.tex`, published 7 October 2022; arXiv revision suffix unrecorded), https://arxiv.org/abs/2102.07699; DOI: https://doi.org/10.19086/da.38590
+- **Source**: `arXiv:2102.07699v2` (published *Discrete Analysis* 2022:13 source `michelen2022.tex`, published 7 October 2022; arXiv revision suffix unrecorded), https://arxiv.org/abs/2102.07699; DOI: https://doi.org/10.19086/da.38590
 - **Copyright**: Copyright © 2021–2022 Marcus Michelen and Julian Sahasrabudhe (retained under the Creative Commons Attribution 4.0 International license)
 - **License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`), https://creativecommons.org/licenses/by/4.0/ (legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided without warranties as set forth in Section 5 of the Creative Commons Attribution 4.0 International Public License (https://creativecommons.org/licenses/by/4.0/legalcode).
-- **Adaptation Notice**: The Lean 4 formalization files in `Papers/arxiv_2102_07699/` and `Papers/arxiv_2102_07699.lean`, together with this `README.md`, are an AI-generated adaptation translating the mathematical definitions, lemmas, and proofs of the source work into Lean 4.
+- **Adaptation Notice**: The Lean 4 formalization files in `Papers/arxiv_2102_07699/`, together with this `README.md`, are an AI-generated adaptation translating the mathematical definitions, lemmas, and proofs of the source work into Lean 4.
 - **Non-Endorsement**: No endorsement by the original authors or by *Discrete Analysis* is implied.
 
 ## Scope
@@ -41,18 +43,18 @@ The formalization builds directly on reusable library modules in `PaperLib/`:
 
 ## Section-to-Module Mapping
 
-| Paper Section & Labels | Results (Continuous Paper Numbering) | Lean Module |
+| Paper Section | Results (Continuous Paper Numbering) | Lean Module |
 | :--- | :--- | :--- |
-| Section 1.1 (`conj:lin-var`, `thm:Var-lower-bound`, `cor:Gauss-flux`, `cor:LwO`) | Conjecture 1, Theorem 2, Corollaries 3 & 4 | [`SharpnessAndCorollaries.lean`](Papers/arxiv_2102_07699/SharpnessAndCorollaries.lean) |
-| Section 1.3 (`subsec:discuss`) | Scaled Bernoulli sharpness family $X = k \sum_{j=1}^m X_j$ & joint non-vacuity | [`SharpnessExample.lean`](Papers/arxiv_2102_07699/SharpnessExample.lean) |
-| Section 2 (`sec:definitions`, `obs:basic-vp-facts`) | Sectors, $f_X$, $u_X$, symmetry, weak positivity, log growth, Observation 5 | [`Defs.lean`](Papers/arxiv_2102_07699/Defs.lean), [`PotentialAndCumulants.lean`](Papers/arxiv_2102_07699/PotentialAndCumulants.lean) |
-| Section 3 (`sec:Var-and-phi`, `lem:Var-and-phi`, `lem:decreasing`, `lem:CumulantDecay`, `lem:BES`) | Lemmas 6, 7, 8, 9 | [`CumulantSeries.lean`](Papers/arxiv_2102_07699/CumulantSeries.lean), [`CumulantDomination.lean`](Papers/arxiv_2102_07699/CumulantDomination.lean), [`PotentialAndCumulants.lean`](Papers/arxiv_2102_07699/PotentialAndCumulants.lean), [`SectorPoisson.lean`](Papers/arxiv_2102_07699/SectorPoisson.lean), [`SharpnessAndCorollaries.lean`](Papers/arxiv_2102_07699/SharpnessAndCorollaries.lean) |
-| Section 4 (`sec:connection-to-mellin`, `lem:phi-at-least-H_r`, `obs:B-motion-hits-side`, `lem:vp-compare`, `lem:IntFormForDiff`, `lem:Ratio-PKernel-and-ts`) | Lemma 10, Observation 11, Lemmas 12, 13, 14 | [`BrownianExitBridge.lean`](Papers/arxiv_2102_07699/BrownianExitBridge.lean), [`SectorPoisson.lean`](Papers/arxiv_2102_07699/SectorPoisson.lean) |
-| Section 5 (`sec:mellin-comp`, `lem:whole-log-int`, `lem:L-form`, `fact:int-formula`) | Lemmas 15 & 16, Fact 17 | [`MellinAndTruncation.lean`](Papers/arxiv_2102_07699/MellinAndTruncation.lean), [`MellinBounds.lean`](Papers/arxiv_2102_07699/MellinBounds.lean) |
-| Section 6 (`sec:truncation`, `lem:mainLogBound`, `lem:mainLogBound2`, `obs:L-stuff`, `lem:int-0-to-1`, `lem:sign-change`, `lem:small-log-bound`) | Lemmas 18 & 19, Observation 20, Lemmas 21, 22, 23 | [`MellinAndTruncation.lean`](Papers/arxiv_2102_07699/MellinAndTruncation.lean), [`MellinBounds.lean`](Papers/arxiv_2102_07699/MellinBounds.lean) |
-| Section 7 (`sec:proof`, `thm:Var-lower-bound-sharper`, `thm:Os-thm`) | Theorems 24 & 25 | `PaperLib.Analysis.Polynomial.Obrechkoff`, [`SharpnessAndCorollaries.lean`](Papers/arxiv_2102_07699/SharpnessAndCorollaries.lean) |
-| Appendix A (`sec:mellin-appendix`, `fact:UHP`, `cor:poisson-sector`, `lem:poisson-integration-sector`, `lem:upper-bound`) | Fact 26, Corollary 27, Lemmas 28 & 29 | [`BrownianExitBridge.lean`](Papers/arxiv_2102_07699/BrownianExitBridge.lean), [`AppendixPoisson.lean`](Papers/arxiv_2102_07699/AppendixPoisson.lean) |
-| Appendix B (`sec:trunc-appendix`, `obs:bound-on-A`) | Observation 30 and rational representation of $L_{\theta,\tau}$ | [`MellinAndTruncation.lean`](Papers/arxiv_2102_07699/MellinAndTruncation.lean) |
+| Section 1.1 (Main Results & Corollaries) | Conjecture 1, Theorem 2, Corollaries 3 & 4 | [`SharpnessAndCorollaries.lean`](Papers/arxiv_2102_07699/SharpnessAndCorollaries.lean) |
+| Section 1.3 (Sharpness of Results) | Scaled Bernoulli sharpness family $X = k \sum_{j=1}^m X_j$ & joint non-vacuity | [`SharpnessExample.lean`](Papers/arxiv_2102_07699/SharpnessExample.lean) |
+| Section 2 (Basic Definitions and Properties) | Sectors, $f_X$, $u_X$, symmetry, weak positivity, log growth, Observation 5 | [`Defs.lean`](Papers/arxiv_2102_07699/Defs.lean), [`PotentialAndCumulants.lean`](Papers/arxiv_2102_07699/PotentialAndCumulants.lean) |
+| Section 3 (Relating $\varphi_\gamma$ to Variance) | Lemmas 6, 7, 8, 9 | [`CumulantSeries.lean`](Papers/arxiv_2102_07699/CumulantSeries.lean), [`CumulantDomination.lean`](Papers/arxiv_2102_07699/CumulantDomination.lean), [`PotentialAndCumulants.lean`](Papers/arxiv_2102_07699/PotentialAndCumulants.lean), [`SectorPoisson.lean`](Papers/arxiv_2102_07699/SectorPoisson.lean), [`SharpnessAndCorollaries.lean`](Papers/arxiv_2102_07699/SharpnessAndCorollaries.lean) |
+| Section 4 (Connection to a Mellin Transform) | Lemma 10, Observation 11, Lemmas 12, 13, 14 | [`BrownianExitBridge.lean`](Papers/arxiv_2102_07699/BrownianExitBridge.lean), [`SectorPoisson.lean`](Papers/arxiv_2102_07699/SectorPoisson.lean) |
+| Section 5 (A Mellin Transform Calculation) | Lemmas 15 & 16, Fact 17 | [`MellinAndTruncation.lean`](Papers/arxiv_2102_07699/MellinAndTruncation.lean), [`MellinBounds.lean`](Papers/arxiv_2102_07699/MellinBounds.lean) |
+| Section 6 (Truncating the Mellin Transform) | Lemmas 18 & 19, Observation 20, Lemmas 21, 22, 23 | [`MellinAndTruncation.lean`](Papers/arxiv_2102_07699/MellinAndTruncation.lean), [`MellinBounds.lean`](Papers/arxiv_2102_07699/MellinBounds.lean) |
+| Section 7 (The Proof of Theorem 2) | Theorems 24 & 25 | `PaperLib.Analysis.Polynomial.Obrechkoff`, [`SharpnessAndCorollaries.lean`](Papers/arxiv_2102_07699/SharpnessAndCorollaries.lean) |
+| Appendix A (Details from Section 4) | Fact 26, Corollary 27, Lemmas 28 & 29 | [`BrownianExitBridge.lean`](Papers/arxiv_2102_07699/BrownianExitBridge.lean), [`AppendixPoisson.lean`](Papers/arxiv_2102_07699/AppendixPoisson.lean) |
+| Appendix B (Calculations from Section 6) | Observation 30 and rational representation of $L_{\theta,\tau}$ | [`MellinAndTruncation.lean`](Papers/arxiv_2102_07699/MellinAndTruncation.lean) |
 
 ## Formalization Notes
 

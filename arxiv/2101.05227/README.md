@@ -1,8 +1,10 @@
 # Hausdorff Operators on Some Spaces of Holomorphic Functions on the Unit Disc
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of A. R. Mirotin, *Hausdorff Operators on Some Spaces of Holomorphic Functions on the Unit Disc* (`arXiv:2101.05227`).
 
-**Important Notice on Refuted Key Result**: Theorem 3(2) (`main.tex:314-321`) does not hold as stated in the sufficiency direction; we formalize its explicit refutation under all standing hypotheses in `Papers.arxiv_2101_05227.not_theorem3_2_iff` (see [Refuted Key Results](#refuted-key-results) and [Formalization Notes](#formalization-notes)), while Corollary 1 (`main.tex:474-479`) holds without assuming boundedness of $\mathcal{H}_{K,\mu}$ and is proved directly in `Papers.arxiv_2101_05227.corollary1`. In addition, the literal unguarded statement of Lemma 1 (`main.tex:93-108`) has a counterexample formalized in `Papers.arxiv_2101_05227.not_lemma1_bochner_integral_eval_ae`, and the repaired continuous-evaluation and weighted-$L^1$ Bochner evaluation theorems used in the main proofs are formalized in `Defs.lean` (see [Formalization Notes](#formalization-notes)).
+**Important Notice**: Theorem 3(2) (`main.tex:314-321`) does not hold as stated in the sufficiency direction; we formalize its explicit refutation under all standing hypotheses in `Papers.arxiv_2101_05227.not_theorem3_2_iff` (see [Formalization Notes](#formalization-notes)), while Corollary 1 (`main.tex:474-479`) holds without assuming boundedness of $\mathcal{H}_{K,\mu}$ and is proved directly in `Papers.arxiv_2101_05227.corollary1`. In addition, the literal unguarded statement of Lemma 1 (`main.tex:93-108`) has a counterexample formalized in `Papers.arxiv_2101_05227.not_lemma1_bochner_integral_eval_ae`, and the repaired continuous-evaluation and weighted-$L^1$ Bochner evaluation theorems used in the main proofs are formalized in `Defs.lean` (see [Formalization Notes](#formalization-notes)).
 
 ## Formalization Notes
 
@@ -17,18 +19,19 @@ Lemma 1 asserts that if $(X, m)$ is a measure space, $\mathcal{F}(X)$ is a Banac
   - `Papers.arxiv_2101_05227.bochner_integral_eval_of_continuous_eval`: exact pointwise evaluation when point evaluations are continuous linear functionals (used for Theorems 1, 2, 3(1), 5).
   - `Papers.arxiv_2101_05227.bochner_integral_eval_ae_of_weighted_l1`: $m$-a.e. evaluation under joint `AEStronglyMeasurable` on $\Omega \times X$ and a continuous positively weighted $L^1(X, m)$ embedding, deriving Fubini product integrability via Tonelli (used on `MeasureTheory.Lp` in `BergmanApprox.lean` for Theorem 4).
 
-### 2. Theorem 3(2) (`main.tex:314-321`, proof `main.tex:390-468`) — Refuted Sufficiency Direction
+### 2. Theorem 3(2) (`main.tex:314-321`, proof `main.tex:390-468`) — Sufficiency Direction Counterexample
 
 Theorem 3(2) asserts that for $0 < p < 1$ and $K(w)/(1 - |w|)^{1/p} \in L^1(\mu)$, the Hausdorff operator $\mathcal{H}_{K,\mu}$ is bounded on $H^p(\mathbb{D})$ if and only if for every $g \in \widetilde{\Lambda}_p$, the sequence
 $$c_n = \int_{\mathbb{D}} K(w)\left(\frac{g(0)}{\overline{w}^n} + \underset{z=\overline{w}}{\mathrm{res}}\left(\left(\frac{wz-1}{z-\overline{w}}\right)^n\frac{g(z)}{z}\right)\right)d\mu(w),\quad n \in \mathbb{Z}_+\eqno(4)$$
 is the sequence of Fourier coefficients of some function $h \in \widetilde{\Lambda}_p$.
 
-- **Proof gap and counterexample**: At `main.tex:390`, Dunford–Schwartz Theorem II.2.7 is applied to $\mathcal{H}_{K,\mu}$ without first establishing that $\mathcal{H}_{K,\mu}$ maps $H^p(\mathbb{D})$ into $H^p(\mathbb{D})$ (for $0 < p < 1$, $H^p(\mathbb{D})$ is not locally convex, so weighted $L^1$ integrability of $K(w)/(1-|w|)^{1/p}$ does not yield Bochner-integral or $p$-norm convergence in $H^p(\mathbb{D})$). Because $(H^p(\mathbb{D}))^* \cong \widetilde{\Lambda}_p$ is a Banach space and the dual action of $C_{\varphi_w}$ on $\widetilde{\Lambda}_p$ is bounded by $O((1-|w|)^{-1/p})$, condition (4) holds whenever $K(w)/(1-|w|)^{1/p} \in L^1(\mu)$ and $\mu(\{0\}) = 0$, even when $\mathcal{H}_{K,\mu}$ is unbounded on $H^p(\mathbb{D})$.
+- **Proof gap and counterexample**: At `main.tex:390`, Dunford–Schwartz Theorem II.2.7 is applied to $\mathcal{H}_{K,\mu}$ without first establishing that $\mathcal{H}_{K,\mu}$ maps $H^p(\mathbb{D})$ into $H^p(\mathbb{D})$ (for $0 < p < 1$, $H^p(\mathbb{D})$ is not locally convex, so weighted $L^1$ integrability of $K(w)/(1-|w|)^{1/p}$ does not yield Bochner-integral or $p$-norm convergence in $H^p(\mathbb{D})$). Because $(H^p(\mathbb{D}))^* \cong \widetilde{\Lambda}_p$ is a Banach space and the dual action of $C_{\varphi_w}$ on $\widetilde{\Lambda}_p$ is bounded by $((1+|w|)/(1-|w|))^{1/p}$, condition (4) holds whenever $K(w)/(1-|w|)^{1/p} \in L^1(\mu)$ and $\mu(\{0\}) = 0$, even when $\mathcal{H}_{K,\mu}$ is unbounded on $H^p(\mathbb{D})$.
 - **Formalized refutation**: For $p = 1/2$, $K(w) = 1$, and $\mu = \sum_{j=0}^\infty (j+1)^{-2} \delta_{i/(2(j+1))}$ (`Papers.arxiv_2101_05227.muCounterexample`):
   - All standing hypotheses hold (`Papers.arxiv_2101_05227.theorem3_2_counterexample_nonvacuous`, including `muCounterexample {0} = 0` and $K(w)/(1-|w|)^2 \in L^1(\mu)$).
   - Condition (4) holds for every $g \in \widetilde{\Lambda}_{1/2}$ (`Papers.arxiv_2101_05227.theorem3_2_eq4_holds_for_counterexample`).
   - Nevertheless, $\mathcal{H}_{1,\mu}$ is unbounded on $H^{1/2}(\mathbb{D})$ (`Papers.arxiv_2101_05227.not_isBoundedHausdorffOnHardy_muCounterexample` and `Papers.arxiv_2101_05227.not_exists_radialMean_bound_muCounterexample`), tested on the normalized reproducing kernels $k_r(z) = (1 - r^2)^2 / (1 - r z)^4$.
   - This yields the refutation `Papers.arxiv_2101_05227.not_theorem3_2_iff` and explicit witness `Papers.arxiv_2101_05227.exists_counterexample_theorem3_2_sufficiency` under standard Lean axioms.
+- **Downstream results**: No downstream results were left unformalized; Corollary 1 (`main.tex:474-479`), although derived in `main.tex:471` from Theorem 3(2), does not depend on the false equivalence and is proved directly in `Papers.arxiv_2101_05227.corollary1`.
 
 ### 3. Pole-Splitting Convention at $w = 0$ in Equation (4) (`main.tex:317-318, 431-433`)
 
@@ -51,7 +54,7 @@ In `main.tex:471`, Corollary 1 is obtained by specializing Theorem 3(2) at $g(z)
 - **Title**: *Hausdorff Operators on Some Spaces of Holomorphic Functions on the Unit Disc*
 - **Author(s)**: A. R. Mirotin
 - **Copyright**: Copyright © 2021 A. R. Mirotin (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.05227 (`arXiv:2101.05227`); arXiv math.FA (2021)
+- **Source**: https://arxiv.org/abs/2101.05227 (`arXiv:2101.05227v1`); arXiv math.FA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -68,14 +71,6 @@ All declarations in this formalization are proved under standard Lean axioms (`p
   - Section 2.3 & Section 3 Hardy Spaces (`Hardy.lean`): Boundedness and operator norm bound of $\mathcal{H}_{K,\mu}$ on Hardy spaces $H^p(\mathbb{D})$ for $1 \le p < \infty$ (Theorem 3(1)), and strong identity approximation $\lim_{\varepsilon \to 0^+} \|\mathcal{H}_\varepsilon f - f\|_{H^p} = 0$ (Theorem 5).
   - Section 2.3 Corollary 1 (`HardyCorollary.lean`): Direct proof (`Papers.arxiv_2101_05227.corollary1`) that for $0 < p < 1$ and $K(w)/(1 - |w|)^{1/p} \in L^1(\mu)$, the sequence $c_n = n \int_{\mathbb{D}} K(w) w^{n-1}(|w|^2 - 1)\, d\mu(w)$ consists of the boundary Fourier coefficients of a function $h \in \widetilde{\Lambda}_p$ (`corollary1WitnessFun`), without assuming boundedness of $\mathcal{H}_{K,\mu}$.
   - Section 2.3 Theorem 3(2) refutation (`HardyCounterexample.lean`, `HardyEq4.lean`, `HardyRefutation.lean`): Disproof of the stated equivalence in Theorem 3(2) under all standing hypotheses using an explicit finite positive atomic measure $\mu = \sum_{j=0}^\infty (j+1)^{-2} \delta_{i/(2(j+1))}$ at $p = 1/2$, $K \equiv 1$.
-
-## Refuted Key Results
-
-- **Theorem 3(2)** (`main.tex:314-321`, `arXiv:2101.05227`): Disproved in `Papers.arxiv_2101_05227.not_theorem3_2_iff` and `Papers.arxiv_2101_05227.exists_counterexample_theorem3_2_sufficiency`, with joint standing-hypothesis witness `Papers.arxiv_2101_05227.theorem3_2_counterexample_nonvacuous`, direct dual-condition verification `Papers.arxiv_2101_05227.theorem3_2_eq4_holds_for_counterexample`, and unboundedness proofs `Papers.arxiv_2101_05227.not_isBoundedHausdorffOnHardy_muCounterexample` and `Papers.arxiv_2101_05227.not_exists_radialMean_bound_muCounterexample` (all proved under standard Lean axioms only, using $p = 1/2$, $K \equiv 1$, and $\mu = \sum_{j=0}^\infty (j+1)^{-2} \delta_{i/(2(j+1))}$).
-
-In `main.tex:390`, Dunford–Schwartz Theorem II.2.7 is invoked without first proving that $\mathcal{H}_{K,\mu}$ maps $H^p(\mathbb{D})$ into $H^p(\mathbb{D})$ ($0 < p < 1$). Because $(H^p(\mathbb{D}))^* \cong \widetilde{\Lambda}_p$ is a Banach space on which adjoints of $C_{\varphi_w}$ are bounded by $((1+|w|)/(1-|w|))^{1/p}$, equation (4) holds whenever $K(w)/(1-|w|)^{1/p} \in L^1(\mu)$ and $\mu(\{0\}) = 0$, regardless of whether $\mathcal{H}_{K,\mu}$ maps $H^p$ boundedly into $H^p$. See [Formalization Notes](#formalization-notes) for further details.
-
-Downstream results not formalized (depend on refuted Theorem 3(2)): None. Corollary 1 (`main.tex:474-479`), although derived in `main.tex:471` from Theorem 3(2), does not depend on the false equivalence and is proved directly in `Papers.arxiv_2101_05227.corollary1`.
 
 ## Module Map
 

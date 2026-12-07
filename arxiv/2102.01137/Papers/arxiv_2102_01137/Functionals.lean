@@ -54,7 +54,7 @@ estimates for Einstein–de Sitter waves.
 
 ## Source correspondence
 
-* `arXiv:2102.01137v1`:
+* `arXiv:2102.01137v2`:
   - `\eqref{F1def}`: `Papers.arxiv_2102_01137.functionalU`
   - `\eqref{F2def}`: `Papers.arxiv_2102_01137.functionalV`
   - `\eqref{Cfg}`: `Papers.arxiv_2102_01137.initDataConst`

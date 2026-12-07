@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jose Guadalupe Romero, Bowen Yi, "Immersion
    and invariance orbital stabilization of underactuated mechanical systems with collocated
-   pre-feedback", arXiv:2109.06724 (v1), https://arxiv.org/abs/2109.06724. Original paper
+   pre-feedback", arXiv:2109.06724 (v2), https://arxiv.org/abs/2109.06724. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -51,7 +51,7 @@ showing that a serial 3-link rotary double pendulum violates **A1**.
 ## Source correspondence
 
 - Section 2 (`\label{sec3}`, Footnote 2, line 383) and Section 4 (`\label{sec:discussion}`,
-  Discussion **D2**, lines 895–900) of `arXiv:2109.06724v1`.
+  Discussion **D2**, lines 895–900) of `arXiv:2109.06724v2`.
 
 ## Formalization Notes
 

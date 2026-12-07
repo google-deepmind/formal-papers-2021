@@ -1,5 +1,7 @@
 # SWIPT-Enabled Multiple Access Channel: Effects of Decoding Cost and Non-linear EH Model
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record factual statement discrepancies identified during the Lean 4 formalization of
@@ -93,7 +95,9 @@ theorems compile under standard Lean axioms (`propext`, `Classical.choice`, `Quo
      and $\tilde{P}_{u2} = P_{U2} + 1/c + \beta$ whenever $E D - F C \neq 0$, which upon
      substitution into (52)–(53) yields $\tilde{P}_{12} = -1/b < 0$ and
      $\tilde{P}_{21} = -1/c < 0$ for every non-degenerate parameter choice.
-   - *Disproof & repair*: `Papers.arxiv_2111_06444.not_isCoopP4Feasible_coopMatrix` proves that
+   - *Disproof & repair*: `Papers.arxiv_2111_06444.not_isCoopP4Feasible_coopMatrix` (with exact algebraic evaluations
+     `Papers.arxiv_2111_06444.coopElimP12_coopMatrix_eq` and
+     `Papers.arxiv_2111_06444.coopElimP21_coopMatrix_eq`) proves that
      (57) paired with (52)–(53) is never feasible for $\mathbf{P4}$ whenever $b, c, \mu_1, \mu_2 > 0$
      and $1 - \beta^2 b c \neq 0$. `Papers.arxiv_2111_06444.coopP4_optimal_characterization`
      proves the sound active-cooperation characterization (all four constraints equal, linear
@@ -104,7 +108,10 @@ theorems compile under standard Lean axioms (`propext`, `Classical.choice`, `Quo
      gives negative powers), an active interior cooperation global optimum with $P_{u1}, P_{u2} > 0$
      exists and strictly outperforms both non-cooperative allocations and classical simultaneous
      decoding (also refuting the Remark 5 claim at `main.tex:550-551` that negative powers from (57)
-     imply cooperation is suboptimal).
+     imply cooperation is suboptimal). No downstream results in the paper are left unformalized due to
+     this discrepancy: Eq. (58) for $\tilde{\rho}$ and the linear eliminations (52)–(53) at
+     active-cooperation optima are formalized in `Papers.arxiv_2111_06444.coopP4_optimal_characterization`,
+     and Section IV analyzes Problem $\mathbf{P3}$ with the non-linear rectifier directly.
 
 ## Source & Attribution
 
@@ -132,25 +139,9 @@ All modules compile without `sorry` and depend strictly on standard Lean axioms 
 Where compiled source statements contained domain or formula discrepancies (Remark 2, Theorem 4,
 Lemma 3 / Appendix B, Lemma 4, and Theorem 5 / Remark 5), compiling counterexamples, disproofs, and
 amended theorems are documented in `## Formalization Notes`. In particular, Theorem 5's
-unconstrained $2 \times 2$ matrix power formula (57) is formally refuted
-below under standard Lean axioms, while its active-cooperation power-splitting formula (58)
+unconstrained $2 \times 2$ matrix power formula (57) is formally disproved in `## Formalization Notes`
+under standard Lean axioms, while its active-cooperation power-splitting formula (58)
 and linear eliminations (52)–(53) are proved in full.
-
-## Refuted Key Results
-
-- **Theorem 5, Eq. (57) (`main.tex:514-547`, `arXiv:2111.06444v1`)** — Formally disproved by
-  `Papers.arxiv_2111_06444.not_isCoopP4Feasible_coopMatrix` (with exact algebraic evaluations
-  `Papers.arxiv_2111_06444.coopElimP12_coopMatrix_eq` and
-  `Papers.arxiv_2111_06444.coopElimP21_coopMatrix_eq` showing $\tilde{P}_{12} = -1/b < 0$ and
-  $\tilde{P}_{21} = -1/c < 0$ for every $b, c, \mu_1, \mu_2 > 0$ with $1 - \beta^2 b c \neq 0$,
-  paired with the joint standing-hypothesis non-vacuity and active-cooperation existence witness
-  `Papers.arxiv_2111_06444.coopBenchmark_active_optimal_and_outperforms`, which also refutes the
-  consequent Remark 5 claim at `main.tex:550-551` that negative powers from (57) imply cooperation
-  is suboptimal); see `## Formalization Notes` item 5.
-  Downstream results not formalized (depend on refuted Theorem 5, Eq. (57)): None (Eq. (58) for
-  $\tilde{\rho}$ and the linear eliminations (52)–(53) at active-cooperation optima are formalized
-  in `Papers.arxiv_2111_06444.coopP4_optimal_characterization`, and Section IV analyzes
-  Problem $\mathbf{P3}$ with the non-linear rectifier directly).
 
 ## Module Map
 

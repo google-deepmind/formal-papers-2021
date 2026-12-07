@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Virgilio P. Sison, Charles R. Repizo,
    "One-Sided $k$-Orthogonal Matrices Over Finite Semi-Local Rings And Their Codes",
-   arXiv:2103.05592 (v1), https://arxiv.org/abs/2103.05592. Original paper copyright (c) 2021
+   arXiv:2103.05592 (v2), https://arxiv.org/abs/2103.05592. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -26,7 +26,7 @@ import Papers.arxiv_2103_05592.Transport
 /-!
 # Orthogonal, Antiorthogonal, Self-Orthogonal, and LCD Linear Codes over Commutative Rings
 
-This module formalizes the coding-theoretic results of Sison and Repizo (`arXiv:2103.05592v1`)
+This module formalizes the coding-theoretic results of Sison and Repizo (`arXiv:2103.05592v2`)
 under standard Lean axioms: the equivalence of left and right antiorthogonality over arbitrary
 commutative rings, characterizations of self-dual and weakly self-dual leading-systematic codes,
 characterization of weakly self-dual row-generated codes via row right self-orthogonal generator
@@ -72,7 +72,7 @@ matrices over $\mathbb{Z}_3$ and $\mathbb{Z}_6$.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2103.05592v1`), §2.3 (`main.tex:66-72`),
+* `main.tex` (`arXiv:2103.05592v2`), §2.3 (`main.tex:66-72`),
   §3.3 (`main.tex:329-376`, Propositions 3.27, 3.28, 3.31, 3.34, Examples 3.29–3.33), and §4
   (`main.tex:379-386`).
 

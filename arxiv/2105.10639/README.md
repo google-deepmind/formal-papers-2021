@@ -1,5 +1,7 @@
 # Simultaneous Distributed Estimation and Attack Detection/Isolation in Social Networks: Structural Observability, Kronecker-Product Network, and Chi-Square Detector
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Authors**: Mohammadreza Doostmohammadian, Themistoklis Charalambous, Miadreza Shafie-khah, Nader Meskin, Usman A. Khan
 - **Source**: `arXiv:2105.10639v1` ([https://arxiv.org/abs/2105.10639](https://arxiv.org/abs/2105.10639))
 - **Umbrella Module**: `Papers.arxiv_2105_10639` (`Papers/arxiv_2105_10639.lean`)

@@ -1,5 +1,7 @@
 # Formalization of *Quasi-Stirling Polynomials on Multisets* (`arXiv:2106.04347`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Source checked: `multis.tex` (`arXiv:2106.04347`).
@@ -79,7 +81,7 @@ Source checked: `multis.tex` (`arXiv:2106.04347`).
 - **Title**: *Quasi-Stirling Polynomials on Multisets*
 - **Author(s)**: Sherry H. F. Yan, Xue Zhu
 - **Copyright**: Copyright © 2022 Sherry H. F. Yan, Xue Zhu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.04347 (`arXiv:2106.04347`); DOI: https://doi.org/10.1016/j.aam.2022.102415; Advances in Applied Mathematics (Rank #207)
+- **Source**: https://arxiv.org/abs/2106.04347 (`arXiv:2106.04347v1`); DOI: https://doi.org/10.1016/j.aam.2022.102415; Advances in Applied Mathematics (Rank #207)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

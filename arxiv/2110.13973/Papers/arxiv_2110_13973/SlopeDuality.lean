@@ -39,14 +39,14 @@ and Benjamin Van Roy), proved under standard Lean axioms.
 ## Source correspondence
 
 In `neurips_arxiv.tex` (`arXiv:2110.13973v1`):
-- Section 2.3 (``, lines 191–200) & Appendix C (``,
-  lines 457–490): `lemma_rd_slope_weak_duality_ennreal`, `lemma_rd_slope_weak_duality`,
+- Section 2.3 (`Lemma 1`, lines 191–200) & Appendix C (`Lemma 1`, lines 457–490):
+  `lemma_rd_slope_weak_duality_ennreal`, `lemma_rd_slope_weak_duality`,
   `lemma_rd_slope_max_of_strict_feasible`, `lemma_rd_slope_sup_fintype`,
   `lemma_rd_slope_converse`.
 
 ## Formalization Notes
 
-In Section 2.3 and Appendix C (`` of `arXiv:2110.13973v1`), the forward
+In Section 2.3 and Appendix C (`Lemma 1` of `arXiv:2110.13973v1`), the forward
 identity $\mathcal{R}(D) = \max_{\beta \ge 0} (\mathcal{F}(\beta) - \beta D)$ omits Csiszár's
 interior strict-feasibility condition $D > D_{\min}$ (Csiszár 1974, Lemma 1.2): at the boundary
 threshold $D = D_{\min}$ the supremum need not be attained by any finite $\beta \ge 0$, and on

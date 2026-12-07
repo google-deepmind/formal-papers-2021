@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Song Liu, "Estimating the Arc Length of the
-   Optimal ROC Curve and Lower Bounding the Maximal AUC", arXiv:2110.09651v1,
+   Optimal ROC Curve and Lower Bounding the Maximal AUC", arXiv:2110.09651v3,
    https://arxiv.org/abs/2110.09651. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import TauCeti.Probability.Density
 
 Formalizes Erratum #3 (Appendix E, `\label{sec:proof.them.1}`, lines 1263–1288) of Song Liu,
 *Estimating the Arc Length of the Optimal ROC Curve and Lower Bounding the Maximal AUC*
-(`arXiv:2110.09651v1`, `neurips_2022.tex`):
+(`arXiv:2110.09651v3`, `neurips_2022.tex`):
 
 On the 4-point RKHS model `(fourPointPosMeasure, fourPointNegMeasure, fourPointFeature,
 fourPointTarget)` on `Fin 4 → EuclideanSpace ℝ (Fin 2)` satisfying **all** standing assumptions
@@ -53,7 +53,7 @@ lines 1263–1288).
 
 ## Formalization notes
 
-- Appendix E (`arXiv:2110.09651v1`, lines 1263–1288): `a ≤ ‖ũ‖² / 2` fails under
+- Appendix E (`arXiv:2110.09651v3`, lines 1263–1288): `a ≤ ‖ũ‖² / 2` fails under
   `δ ≤ (4 * max(B₊, B₋))⁻¹` even when Assumptions 1, 2, and 3 all hold.
 -/
 

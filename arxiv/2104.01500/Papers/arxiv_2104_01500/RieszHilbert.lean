@@ -28,7 +28,7 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
 This module formalizes the Riesz–Hilbert pseudo-differential operators, the fractional
 Riesz–Hilbert transform, the Clifford spectral projections, and the Dirac Fourier-sign analysis
 from Nelson Faustino, *On Fundamental Solutions of Higher-Order Space-Fractional Dirac equations*
-(`arXiv:2104.01500v1`):
+(`arXiv:2104.01500v2`):
 
 * `fracLaplacianSymbol`, `fracLaplacianFun`, `paperFourierL2`, `fracLaplacianFromL2`: fractional
   Laplacian $(-\Delta)^{\alpha/2} = \mathcal{F}^{-1} |\xi|^\alpha \mathcal{F}$ and $\alpha = 2m$

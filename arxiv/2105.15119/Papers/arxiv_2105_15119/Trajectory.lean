@@ -21,7 +21,7 @@ Formalization of joint hidden/observable state dynamics, history-dependent polic
 levels ($\mathbf{L}_0$–$\mathbf{L}_3$), the Ionescu–Tulcea trajectory probability measure and
 discounted cost objective (`eq: objective`), renewal cycle-counting and elapsed-time identities, and
 a concrete greedy observable policy witness on `twoAssetWitness` from da Costa et al.
-(`arXiv:2105.15119v1`), proved under standard Lean axioms.
+(`arXiv:2105.15119v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -54,7 +54,7 @@ a concrete greedy observable policy witness on `twoAssetWitness` from da Costa e
 
 ## Source correspondence
 
-In `problem.tex` (`arXiv:2105.15119v1`):
+In `problem.tex` (`arXiv:2105.15119v2`):
 
 - ``, ``: `NetworkState`,
   `NetworkState.toObsState`, `nextObsElapsed`,

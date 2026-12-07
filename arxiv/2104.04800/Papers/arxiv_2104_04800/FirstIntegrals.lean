@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: C. Muriel, M. C. Nucci, "Generalized
    symmetries, first integrals, and exact solutions of chains of differential equations",
-   arXiv:2104.04800 (v1), https://arxiv.org/abs/2104.04800, DOI:
+   arXiv:2104.04800 (v2), https://arxiv.org/abs/2104.04800, DOI:
    https://doi.org/10.46298/ocnmp.7360. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -34,7 +34,7 @@ import Mathlib.Tactic.Ring
 
 Formalizes Section 3 (Eq. (18)–(28), and Theorem 2)
 of C. Muriel and M. C. Nucci, *Generalized symmetries, first integrals, and exact solutions of
-chains of differential equations* (`arXiv:2104.04800v1`):
+chains of differential equations* (`arXiv:2104.04800v2`):
 
 1. **General ratio quotient identity (Eq. (18))**:
    `restrictedTotalDeriv_div_eq_zero_of_lambda` proving $\mathbf{A}_n(\rho_1 / \rho_2) = 0$
@@ -62,7 +62,7 @@ open Finset Matrix
 /-! ### 1. Ratio First Integrals `I_{(n;i,j)}` and `I_{(n;i)}` (Eq. (18)–(21)) -/
 
 /-- General ratio first integral `I_{(n;i,j)} = H_{n,i} / H_{n,j} = ρ_{n,i} / ρ_{n,j}` from
-Eq. (19) of `arXiv:2104.04800v1`. -/
+Eq. (19) of `arXiv:2104.04800v2`. -/
 @[expose, nolint defsWithUnderscore]
 noncomputable def ratioFirstIntegral (k m : ℝ) (n i j : ℕ) (p : JetPoint) : ℝ :=
   symPolyH k m n i p / symPolyH k m n j p
@@ -71,7 +71,7 @@ theorem ratioFirstIntegral_def (k m : ℝ) (n i j : ℕ) (p : JetPoint) :
     ratioFirstIntegral k m n i j p = symPolyH k m n i p / symPolyH k m n j p := rfl
 
 /-- Standard basis of `n - 1` first integrals `I_{(n;i)} = I_{(n;i,1)} = H_{n,i} / P_{n-1}`
-from Eq. (20) of `arXiv:2104.04800v1`. -/
+from Eq. (20) of `arXiv:2104.04800v2`. -/
 @[expose, nolint defsWithUnderscore]
 noncomputable def firstIntegral (k m : ℝ) (n i : ℕ) (p : JetPoint) : ℝ :=
   ratioFirstIntegral k m n i 1 p
@@ -538,7 +538,7 @@ theorem firstIntegral_const_on_solution_nat (k : ℝ) (m : ℕ) {n i : ℕ} (hi1
 
 /-- `(n - 1) × (n - 1)` Jacobian submatrix
 `M̄ = ∂(I_{(n;2)}, ..., I_{(n;n)}) / ∂(u_1, ..., u_{n-1})`
-from Eq. (22)–(28) of `arXiv:2104.04800v1`. -/
+from Eq. (22)–(28) of `arXiv:2104.04800v2`. -/
 @[expose, nolint defsWithUnderscore]
 noncomputable def subJacobianM (k m : ℝ) (n : ℕ) (p : JetPoint) :
     Matrix (Fin (n - 1)) (Fin (n - 1)) ℝ :=
@@ -546,7 +546,7 @@ noncomputable def subJacobianM (k m : ℝ) (n : ℕ) (p : JetPoint) :
 
 /-- `(n - 1) × (n + 1)` full Jacobian matrix
 `M = ∂(I_{(n;2)}, ..., I_{(n;n)}) / ∂(t, u_0, u_1, ..., u_{n-1})` from Eq. (22) of
-`arXiv:2104.04800v1`. -/
+`arXiv:2104.04800v2`. -/
 @[expose, nolint defsWithUnderscore]
 noncomputable def fullJacobianM (k m : ℝ) (n : ℕ) (p : JetPoint) :
     Matrix (Fin (n - 1)) (Fin (n + 1)) ℝ :=

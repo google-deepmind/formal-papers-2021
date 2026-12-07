@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Matthew de Brecht, "Constructing the space
-   of valuations of a quasi-Polish space as a space of ideals", arXiv:2106.15780 (v1),
+   of valuations of a quasi-Polish space as a space of ideals", arXiv:2106.15780 (v2),
    https://arxiv.org/abs/2106.15780. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ This module proves that `fV` and `gV` are mutually inverse homeomorphisms betwee
 transitive relation `r : α → α → Prop`, derives the remark cover formula for `gV`, deduces that
 the space of valuations on any quasi-Polish space is again quasi-Polish, exhibits non-vacuity
 witnesses on `IdealSpace.parityLt`, and gives compiling counterexamples and sharp repairs for two
-proof-step discrepancies in `arXiv:2106.15780v1`, all under standard Lean axioms.
+proof-step discrepancies in `arXiv:2106.15780v2`, all under standard Lean axioms.
 
 ## Main declarations
 
@@ -46,12 +46,12 @@ proof-step discrepancies in `arXiv:2106.15780v1`, all under standard Lean axioms
   `Papers.arxiv_2106_15780.erratum_line299_repaired_maximal_diff_lt_top`,
   `Papers.arxiv_2106_15780.erratum_line363_inclusion_counterexample`,
   `Papers.arxiv_2106_15780.erratum_line363_repaired`: formal counterexamples and sharp repairs
-  for the two proof-step discrepancies in `arXiv:2106.15780v1`.
+  for the two proof-step discrepancies in `arXiv:2106.15780v2`.
 
 ## Source correspondence
 
 - Source preprint: Matthew de Brecht, "Constructing the space of valuations of a quasi-Polish
-  space as a space of ideals", `arXiv:2106.15780v1`.
+  space as a space of ideals", `arXiv:2106.15780v2`.
 - `Arxiv_Valuations.tex`, `` (lines 346–373): `gV_fV`, `fV_gV`,
   `valuationHomeomorphIdealSpace`.
 - `Arxiv_Valuations.tex`, Remark (lines 375–378): `gV_apply_eq_sSup_of_eq_biUnion`.
@@ -60,7 +60,7 @@ proof-step discrepancies in `arXiv:2106.15780v1`, all under standard Lean axioms
 
 ## Formalization Notes
 
-- In `Arxiv_Valuations.tex` (`arXiv:2106.15780v1`, line 299), the directedness proof for
+- In `Arxiv_Valuations.tex` (`arXiv:2106.15780v2`, line 299), the directedness proof for
   $f_V(\nu)$ handles the case where some $G \in P$ satisfies $\nu(U_G) = \infty$ by applying (5)
   (`\ref{form:sum3}`), which assumes $h(G) \neq \emptyset$. However, line 246 sets
   $h(G) = \emptyset$ whenever $\nu(U_G) = \nu(V_G)$, which occurs if a non-maximal $G \in P$
@@ -68,7 +68,7 @@ proof-step discrepancies in `arXiv:2106.15780v1`, all under standard Lean axioms
   $G_0 \in P$ of maximum cardinality among those $G \in P$ with $\nu(U_G) = \infty$ forces
   $\nu(V_{G_0}) < \infty = \nu(U_{G_0})$, so $h(G_0) \neq \emptyset$ and (5) applies
   (`erratum_line299_repaired_maximal_diff_lt_top`).
-- In `Arxiv_Valuations.tex` (`arXiv:2106.15780v1`, line 363), the proof of $I \subseteq f_V(g_V(I))$
+- In `Arxiv_Valuations.tex` (`arXiv:2106.15780v2`, line 363), the proof of $I \subseteq f_V(g_V(I))$
   chooses $s \in I$ with $r \prec_V s$ and $\mathrm{dom}(r) \prec_U \mathrm{dom}(s)$ and claims
   for every non-empty $F \subseteq \mathrm{dom}(r)$ that
   $\bigcup_{c \in \mathrm{dom}(s)} [c]_{\prec} \subseteq \bigcup_{b \in F} [b]_{\prec}$. This

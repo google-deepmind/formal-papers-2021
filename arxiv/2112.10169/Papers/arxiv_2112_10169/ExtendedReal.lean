@@ -22,7 +22,7 @@ import Mathlib.Topology.Instances.Real.Lemmas
 Extended real analysis on `WithBot ℝ` ($\underline{\mathbb{R}} = \mathbb{R} \cup \{-\infty\}$),
 positive scalar multiplication, joint continuity of addition in the order topology, upper
 semicontinuity of finite sums, embedding into `EReal`, and compact supremum comparison lemmas for
-sum-of-translates extremal problems (`arXiv:2112.10169v2`, Lemma 3.2).
+sum-of-translates extremal problems (`arXiv:2112.10169v3`, Lemma 3.2).
 
 ## Main declarations
 
@@ -44,7 +44,7 @@ sum-of-translates extremal problems (`arXiv:2112.10169v2`, Lemma 3.2).
 
 ## Source correspondence
 
-Corresponds to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v2`):
+Corresponds to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v3`):
 Section 2 ($\underline{\mathbb{R}} = \mathbb{R} \cup \{-\infty\}$ conventions, lines 302–316) and
 Section 3 (`\label{lem:trivi}`, lines 572–587 and 754–783).
 

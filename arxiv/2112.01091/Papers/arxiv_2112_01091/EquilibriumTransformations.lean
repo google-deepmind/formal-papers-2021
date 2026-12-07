@@ -25,7 +25,7 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 This module formalizes the first part of Section 5 (`\label{sec4}`, lines 1099–1182) of Angèle
 Bouley and Claudio Landim, *Thermodynamics of nonequilibrium driven diffusive systems in weak
-contact with boundary reservoirs* (`arXiv:2112.01091v1`), all proved under standard Lean axioms:
+contact with boundary reservoirs* (`arXiv:2112.01091v2`), all proved under standard Lean axioms:
 
 1. **Infinite-horizon work, repaired `\eqref{11}`, and strict irreversibility** (`totalWork`,
    `tendsto_workFunctional_totalWork`, `IsEquilibriumState.bulk_dissipation_eq_zero`,
@@ -77,7 +77,7 @@ relaxation-path quasi-potential identity (`\eqref{exw=qp}`) are formalized in
 
 ## Formalization Notes
 
-* `arXiv:2112.01091v1`, Section 5, equation `\eqref{11}` (`main.tex` line 1150): the boundary
+* `arXiv:2112.01091v2`, Section 5, equation `\eqref{11}` (`main.tex` line 1150): the boundary
   dissipation integral is printed with a leading minus sign
   `-\int_0^\infty dt \int_{\partial\Omega} \mathfrak{A}_{\lambda(t)}(u(t), f'(u(t)) - \lambda(t))`
   rather than a plus sign `+`, whereas passing to the $T \to \infty$ limit in `\eqref{04}` and the

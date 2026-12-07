@@ -15,9 +15,11 @@ module
    implied. See README.md.
 -/
 
-public import Papers.arxiv_2112_06019.Defs
+public import PaperLib.Analysis.OperatorBV.Nullspace
+public import PaperLib.Analysis.OperatorBV.Projection
 public import Papers.arxiv_2112_06019.ScalingMeasure
 
+import Papers.arxiv_2112_06019.Defs
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 /-!

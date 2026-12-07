@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2102.05945"
     source_category: "arxiv"
     arxiv: "2102.05945"
+    arxiv_version: "v1"
     submitted_date: "2021-02-11"
     doi: "10.4230/LIPIcs.ITP.2021.26"
 

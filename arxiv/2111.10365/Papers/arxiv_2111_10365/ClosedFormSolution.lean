@@ -22,7 +22,7 @@ This module formalizes the block-bordered structure, positive definiteness, expl
 and closed-form KKT solution of the decoupled per-TTD linearly constrained quadratic program
 (10), together with global optimality and uniqueness in (8) and (9), from Section V and
 Appendix B of Dang Qua Nguyen and Taejoon Kim, *Joint Delay and Phase Precoding Under True-Time
-Delay Constraints for THz Massive MIMO* (`arXiv:2111.10365v1`), under standard Lean axioms.
+Delay Constraints for THz Massive MIMO* (`arXiv:2111.10365v4`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -50,7 +50,7 @@ Delay Constraints for THz Massive MIMO* (`arXiv:2111.10365v1`), under standard L
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2111.10365v1`):
+Corresponds to `main.tex` (`arXiv:2111.10365v4`):
 * Appendix B:
   `etaParam`, `hessianMat_submatrix_finSumUnitEquiv`, `schurComplementScalar_hessianMat`,
   `hessianMat_posDef_iff`, `hessianMatInv`, `hessianMat_inv_eq`,
@@ -68,7 +68,7 @@ Corresponds to `main.tex` (`arXiv:2111.10365v1`):
 
 ## Formalization Notes
 
-* In Appendix B of `arXiv:2111.10365v1`,
+* In Appendix B of `arXiv:2111.10365v4`,
   stationarity (17) states $2 \mathbf{C}\mathbf{a}_m^{(l)} - 2\mathbf{d}_m^{(l)} +
   \lambda_1 \mathbf{e}_{N+1} - \lambda_2 \mathbf{e}_{N+1} = 0$, which for
   $\lambda_1 > 0, \lambda_2 = 0$ yields $\mathbf{a}_m^{(l)} = \mathbf{C}^{-1}(\mathbf{d}_m^{(l)} -

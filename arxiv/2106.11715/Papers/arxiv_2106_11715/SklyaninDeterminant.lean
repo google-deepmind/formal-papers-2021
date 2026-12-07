@@ -27,7 +27,7 @@ expansion into the central elements $\Gamma_0$ and $\Gamma_1$ of $\mathcal{A}$, 
 algebra specializations $\varphi_c, \varphi_e, \varphi'_c : \mathcal{A} \to U_q(\mathfrak{sl}_2)$
 (together with the cyclic rotation specialization $r \circ \varphi_e$) from Section 4
 (`\label{sec4}`, `main.tex` lines 1589--1668) of Pascal Baseilhac,
-*Freidel--Maillet type presentations of $U_q(sl_2)$* (`arXiv:2106.11715v1`) under standard Lean
+*Freidel--Maillet type presentations of $U_q(sl_2)$* (`arXiv:2106.11715v2`) under standard Lean
 axioms.
 
 ## Main declarations

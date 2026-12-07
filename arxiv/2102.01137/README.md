@@ -1,20 +1,22 @@
 # Blow-up and lifespan estimates for a damped wave equation in the Einstein–de Sitter spacetime with nonlinearity of derivative type
 
-Lean 4 formalization of **arXiv:2102.01137v1** (DOI: `10.1007/s00030-022-00754-7`), by **Makram Hamouda**, **Mohamed Ali Hamza**, and **Alessandro Palmieri**.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of **arXiv:2102.01137v2** (DOI: `10.1007/s00030-022-00754-7`), by **Makram Hamouda**, **Mohamed Ali Hamza**, and **Alessandro Palmieri**.
 
 ## Source & Attribution
 
 - **Title**: *Blow-up and lifespan estimates for a damped wave equation in the Einstein-de Sitter spacetime with nonlinearity of derivative type*
 - **Author(s)**: Makram Hamouda, Mohamed Ali Hamza, Alessandro Palmieri
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2102.01137 (`arXiv:2102.01137v1`); DOI: https://doi.org/10.1007/s00030-022-00754-7; arXiv math.AP (2021)
+- **Source**: https://arxiv.org/abs/2102.01137 (`arXiv:2102.01137v2`); DOI: https://doi.org/10.1007/s00030-022-00754-7; arXiv math.AP (2021)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-This formalization establishes in Lean 4 (under standard Lean axioms `propext`, `Classical.choice`, `Quot.sound`) all mathematical results of Sections 1–4 of `arXiv:2102.01137v1` in namespace `Papers.arxiv_2102_01137` for the semilinear damped wave equation in the generalized Einstein–de Sitter spacetime:
+This formalization establishes in Lean 4 (under standard Lean axioms `propext`, `Classical.choice`, `Quot.sound`) all mathematical results of Sections 1–4 of `arXiv:2102.01137v2` in namespace `Papers.arxiv_2102_01137` for the semilinear damped wave equation in the generalized Einstein–de Sitter spacetime:
 
 $$u_{tt} - t^{-2k}\Delta u + \frac{\mu}{t} u_t = |u_t|^p \quad \text{in } \mathbb{R}^N \times [1, T), \qquad u(x, 1) = \varepsilon f(x),\quad u_t(x, 1) = \varepsilon g(x),$$
 
@@ -53,4 +55,4 @@ lake env .lake/build/bin/module-system 'Papers.arxiv_2102_01137'
 
 ## Formalization Notes
 
-Source: Makram Hamouda, Mohamed Ali Hamza, and Alessandro Palmieri, *Blow-up and lifespan estimates for a damped wave equation in the Einstein-de Sitter spacetime with nonlinearity of derivative type*, `arXiv:2102.01137v1` (DOI: `10.1007/s00030-022-00754-7`).
+Source: Makram Hamouda, Mohamed Ali Hamza, and Alessandro Palmieri, *Blow-up and lifespan estimates for a damped wave equation in the Einstein-de Sitter spacetime with nonlinearity of derivative type*, `arXiv:2102.01137v2` (DOI: `10.1007/s00030-022-00754-7`).

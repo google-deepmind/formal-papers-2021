@@ -13,13 +13,13 @@ module
 public import Papers.arxiv_2101_01247.Defs
 
 /-!
-# Truncated-SVD Postprocessing and Asymptotic Cost Analysis (`arXiv:2101.01247v1`)
+# Truncated-SVD Postprocessing and Asymptotic Cost Analysis (`arXiv:2101.01247v2`)
 
 Truncated-SVD postprocessing error and rank guarantees, subspace Eckart–Young optimality under
 exact projection `Uᵀ * A = B * Vᵀ`, two-stage oversampling stopping bounds, and asymptotic
 floating-point operation cost models for `randQB`, `randQB_EI`, `bGKL`, and `randUBV` from Eric
 Hallman, *A Block Bidiagonalization Method for Fixed-Accuracy Low-Rank Matrix Approximation*
-(`arXiv:2101.01247v1`).
+(`arXiv:2101.01247v2`).
 
 ## Main declarations
 

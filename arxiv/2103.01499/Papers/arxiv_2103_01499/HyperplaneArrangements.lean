@@ -42,7 +42,7 @@ bounds for convolutional neural networks under standard Lean axioms.
 
 ## Source correspondence
 
-Corresponds to `iclr2022_conference.tex` (`arXiv:2103.01499v1`):
+Corresponds to `iclr2022_conference.tex` (`arXiv:2103.01499v3`):
 - Hyperplane arrangements, `(2 D_i - I_n) X w ≥ 0` cone constraints, and `P ≤ 2 r (e (n-1)/r)^r`
   (`iclr2022_conference.tex:464-468, 1154-1167, 1293-1295`, `\label{sec:hyperplane_arrangements}`).
 - Stacked CNN patch matrix `M = [X_1; ...; X_K] ∈ ℝ^{nK × h}` and patch arrangement complexity

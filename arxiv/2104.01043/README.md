@@ -1,5 +1,7 @@
 # Quantum Algorithms and Oracles with the Scalable ZX-calculus (`arXiv:2104.01043`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of **Quantum Algorithms and Oracles with the Scalable ZX-calculus** by Titouan Carette, Yohann D'Anello, and Simon Perdrix (`arXiv:2104.01043`, DOI `10.4204/EPTCS.343.10`), verified unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero additional axioms.
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 (`v4.36.0`) formalization of **Quantum Algorithms and Oracles with the Sc
 - **Title**: *Quantum Algorithms and Oracles with the Scalable ZX-calculus*
 - **Author(s)**: Titouan Carette, Yohann D'Anello, Simon Perdrix
 - **Copyright**: Copyright © 2021 Titouan Carette, Yohann D'Anello, Simon Perdrix (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.01043 (`arXiv:2104.01043`); DOI: https://doi.org/10.4204/EPTCS.343.10
+- **Source**: https://arxiv.org/abs/2104.01043 (`arXiv:2104.01043v2`); DOI: https://doi.org/10.4204/EPTCS.343.10
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

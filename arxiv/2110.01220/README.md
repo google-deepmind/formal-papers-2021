@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2110.01220v1` in Lean 4
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record mathematical statement discrepancies observed in the compiled source `A_new_sequential_optimality_condition_for_CCOP_arxiv_211004.tex` (`arXiv:2110.01220v1`) during formalization, together with Lean counterexamples and the amended formulations used in the main theorems.

@@ -49,8 +49,7 @@ restoration operators, and exact complex-phasor bridges to `ℂ`:
 
 Anchored to `arXiv:2110.11244` (`arXiv:2110.11244`, `v1`):
 
-- `Background.tex` (``–``): complex power
-  relation `(vR + j vI) * conj(I_R + j I_I) = P + j Q`.
+- `Background.tex`: complex power relation `(vR + j vI) * conj(I_R + j I_I) = P + j Q`.
 - `Results.tex` (lines 65, 83): `phasorMag`, `defaultInfeasibilityThreshold`
   (`\epsilon_{If} = 1\text{e-}3`), `maxPhaseCurrentMag`, `thresholdedInfeasibleNodeCount`,
   `missingActivePower`, `missingReactivePower`, and `restoredNetwork`.
@@ -60,7 +59,7 @@ Anchored to `arXiv:2110.11244` (`arXiv:2110.11244`, `v1`):
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2110_11244
 
@@ -69,7 +68,7 @@ open scoped BigOperators
 /-! ### 1. Phasor Magnitude and Complex Norm Bridges -/
 
 /-- Complex phasor magnitude `Real.sqrt (xR^2 + xI^2)`. -/
-noncomputable def phasorMag (xR xI : ℝ) : ℝ :=
+@[expose] noncomputable def phasorMag (xR xI : ℝ) : ℝ :=
   Real.sqrt (xR ^ 2 + xI ^ 2)
 
 /-- Definitional unfolding of `phasorMag`. -/
@@ -130,7 +129,7 @@ theorem voltageMagSq_eq_normSq_complex {ι : Type*} (vR vI : ι → ℝ) (i : ι
 
 /-- Default numerical reporting threshold `1e-3` used to classify nonzero infeasibility
 currents. -/
-noncomputable def defaultInfeasibilityThreshold : ℝ := 1 / 1000
+@[expose] noncomputable def defaultInfeasibilityThreshold : ℝ := 1 / 1000
 
 /-- Definitional unfolding of `defaultInfeasibilityThreshold`. -/
 theorem defaultInfeasibilityThreshold_def :
@@ -143,7 +142,8 @@ theorem defaultInfeasibilityThreshold_pos : 0 < defaultInfeasibilityThreshold :=
 
 /-- Maximum infeasibility current phasor magnitude across the three phases `{A, B, C}` at node
 `b`. -/
-noncomputable def maxPhaseCurrentMag {β : Type*} (ifR ifI : β × ThreePhase → ℝ) (b : β) : ℝ :=
+@[expose] noncomputable def maxPhaseCurrentMag {β : Type*} (ifR ifI : β × ThreePhase → ℝ)
+    (b : β) : ℝ :=
   (Finset.univ : Finset ThreePhase).sup' Finset.univ_nonempty
     (fun φ ↦ phasorMag (ifR (b, φ)) (ifI (b, φ)))
 
@@ -186,7 +186,7 @@ theorem maxPhaseCurrentMag_eq_zero_iff {β : Type*} (ifR ifI : β × ThreePhase 
 
 /-- Number of nodes `b : β` whose maximal phase infeasibility current magnitude strictly exceeds
 `εIf`. -/
-noncomputable def thresholdedInfeasibleNodeCount {β : Type*} [Fintype β] (εIf : ℝ)
+@[expose] noncomputable def thresholdedInfeasibleNodeCount {β : Type*} [Fintype β] (εIf : ℝ)
     (ifR ifI : β × ThreePhase → ℝ) : ℕ :=
   (@Finset.filter β (fun b ↦ εIf < maxPhaseCurrentMag ifR ifI b) (Classical.decPred _)
     Finset.univ).card
@@ -217,7 +217,7 @@ theorem thresholdedInfeasibleNodeCount_eq_zero_iff {β : Type*} [Fintype β] (ε
 /-! ### 3. Missing Power, Complex Power Identities, and Network Restoration -/
 
 /-- Missing active power `vR * ifR + vI * ifI` supplied by the infeasibility currents. -/
-def missingActivePower {ι : Type*} (vR vI ifR ifI : ι → ℝ) : ι → ℝ :=
+@[expose] def missingActivePower {ι : Type*} (vR vI ifR ifI : ι → ℝ) : ι → ℝ :=
   fun i ↦ vR i * ifR i + vI i * ifI i
 
 /-- Definitional unfolding of `missingActivePower`. -/
@@ -228,7 +228,7 @@ theorem missingActivePower_def {ι : Type*} (vR vI ifR ifI : ι → ℝ) :
     missingActivePower vR vI ifR ifI i = vR i * ifR i + vI i * ifI i := rfl
 
 /-- Missing reactive power `vI * ifR - vR * ifI` supplied by the infeasibility currents. -/
-def missingReactivePower {ι : Type*} (vR vI ifR ifI : ι → ℝ) : ι → ℝ :=
+@[expose] def missingReactivePower {ι : Type*} (vR vI ifR ifI : ι → ℝ) : ι → ℝ :=
   fun i ↦ vI i * ifR i - vR i * ifI i
 
 /-- Definitional unfolding of `missingReactivePower`. -/
@@ -273,7 +273,8 @@ theorem complex_voltage_mul_star_nonlinearCurrent {ι : Type*} {p vR vI q : ι �
 
 /-- Network obtained by subtracting the missing active and reactive power from `net`, restoring
 power-flow feasibility without infeasibility currents. -/
-def restoredNetwork {ι : Type*} (net : ACNetwork ι) (vR vI ifR ifI : ι → ℝ) : ACNetwork ι where
+@[expose] def restoredNetwork {ι : Type*} (net : ACNetwork ι) (vR vI ifR ifI : ι → ℝ) :
+    ACNetwork ι where
   conductance := net.conductance
   susceptance := net.susceptance
   activePower := net.activePower - missingActivePower vR vI ifR ifI
@@ -308,6 +309,6 @@ theorem restoredNetwork_def {ι : Type*} (net : ACNetwork ι) (vR vI ifR ifI : �
 /-- Restoration with zero infeasibility currents leaves `net` unchanged. -/
 theorem restoredNetwork_zero {ι : Type*} (net : ACNetwork ι) (vR vI : ι → ℝ) :
     restoredNetwork net vR vI 0 0 = net := by
-  ext i j <;> simp
+  ext i j <;> simp [restoredNetwork_def net]
 
 end Papers.arxiv_2110_11244

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -22,7 +22,7 @@ import Mathlib.NumberTheory.Real.GoldenRatio
 This module formalizes the binary and Fibonacci (Zeckendorf) numeration systems, Binet and
 geometric-sum formulas for Fibonacci numbers, carry-remainder rules, and the four-periodic
 Fibonacci multiplication law from Shai Haran, *Meditations on the Farey Fractal*
-(`arXiv:2105.14537v1`).
+(`arXiv:2105.14537v2`).
 
 ## Main declarations
 
@@ -47,8 +47,8 @@ Fibonacci multiplication law from Shai Haran, *Meditations on the Farey Fractal*
 
 ## Source correspondence
 
-* `fib.tex`, `` (lines 3101–3107): `Papers.arxiv_2105_14537.fib_eq_binet`.
-* `fib.tex`, `` (lines 3501–3508): `Papers.arxiv_2105_14537.IsBinaryExpRep`,
+* `fib.tex`, (8.9) (lines 3101–3107): `Papers.arxiv_2105_14537.fib_eq_binet`.
+* `fib.tex`, (9.11) (lines 3501–3508): `Papers.arxiv_2105_14537.IsBinaryExpRep`,
   `Papers.arxiv_2105_14537.isBinaryExpRep_iff_isChain`, `Papers.arxiv_2105_14537.binaryExpSum`,
   `Papers.arxiv_2105_14537.binaryExp`, `Papers.arxiv_2105_14537.binaryExpEquiv`,
   `Papers.arxiv_2105_14537.existsUnique_binaryExpRep`,
@@ -56,10 +56,10 @@ Fibonacci multiplication law from Shai Haran, *Meditations on the Farey Fractal*
   `Papers.arxiv_2105_14537.binaryExp_two_pow_add_self`,
   `Papers.arxiv_2105_14537.two_pow_mul_two_pow`,
   `Papers.arxiv_2105_14537.binaryExp_two_pow_mul`, `Papers.arxiv_2105_14537.binaryExpSum_mul`.
-* `fib.tex`, `` (lines 3509–3518): `Papers.arxiv_2105_14537.fib_succ_eq_geom_sum`,
+* `fib.tex`, (9.12) (lines 3509–3518): `Papers.arxiv_2105_14537.fib_succ_eq_geom_sum`,
   `Papers.arxiv_2105_14537.fibUnshifted`, `Papers.arxiv_2105_14537.fibUnshifted_eq_binet`,
   `Papers.arxiv_2105_14537.fibUnshifted_eq_geom_sum`.
-* `fib.tex`, `` and carry-remainder rules (lines 3519–3528):
+* `fib.tex`, (9.13) and carry-remainder rules (lines 3519–3528):
   `Papers.arxiv_2105_14537.fibBasis`, `Papers.arxiv_2105_14537.IsZeckendorfExpRep`,
   `Papers.arxiv_2105_14537.zeckendorfExpSum`, `Papers.arxiv_2105_14537.zeckendorfExp`,
   `Papers.arxiv_2105_14537.zeckendorfExpEquiv`, `Papers.arxiv_2105_14537.zeckendorfExpRepEquiv`,
@@ -90,11 +90,11 @@ Fibonacci multiplication law from Shai Haran, *Meditations on the Farey Fractal*
 
 ## Formalization Notes
 
-* **Index-shift discrepancy between `` and `` / `(⋆)_{n, m}`
-  (`arXiv:2105.14537v1`, `fib.tex:3512–3542`)**: Equation `` defines the Fibonacci
-  sequence with `a_1 = a_2 = 1` (`a_n = Nat.fib n`), and `` sets `φ^n := a_{1 + n}`
+* **Index-shift discrepancy between (9.12) and (9.13) / `(⋆)_{n, m}`
+  (`arXiv:2105.14537v2`, `fib.tex:3512–3542`)**: Equation (8.9) defines the Fibonacci
+  sequence with `a_1 = a_2 = 1` (`a_n = Nat.fib n`), and (9.12) sets `φ^n := a_{1 + n}`
   (`Papers.arxiv_2105_14537.fibUnshifted`), which repeats the initial value `φ^0 = a_1 = 1 = a_2 =
-  φ^1`. Under `φ^n = a_{1 + n}`, uniqueness of the non-consecutive representation ``
+  φ^1`. Under `φ^n = a_{1 + n}`, uniqueness of the non-consecutive representation (9.13)
   (`n_j > n_{j + 1} + 1`, `n_j ≥ 0`) fails at `R = 1` (`[0]` and `[1]` both evaluate to `1`;
   `Papers.arxiv_2105_14537.fibUnshifted_nonunique_one`,
   `Papers.arxiv_2105_14537.not_existsUnique_fibUnshifted_one`), and the diagonal odd product

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tyler Sypherd, Richard Nock, Lalitha
-   Sankar, "Being Properly Improper", arXiv:2106.09920 (v1), https://arxiv.org/abs/2106.09920.
+   Sankar, "Being Properly Improper", arXiv:2106.09920 (v2), https://arxiv.org/abs/2106.09920.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Papers.arxiv_2106_09920.CPELosses
 # Population Cross-Entropy, Binary KL Divergence, and Bayes Blunting
 
 Defines population cross-entropy, averaged binary entropy, and population KL divergence for
-Sypherd, Nock, and Sankar, *Being Properly Improper* (`arXiv:2106.09920v1`), establishes
+Sypherd, Nock, and Sankar, *Being Properly Improper* (`arXiv:2106.09920v2`), establishes
 uniform derivative and slope bounds under Bayes blunting twists, and proves Theorem 9, its
 interior and SLN corollaries, and the `p = 1 / 2` SLN
 counterexample, under standard Lean axioms.

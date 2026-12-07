@@ -32,7 +32,7 @@ import TauCeti.NumberTheory.Padics.RingHoms
 
 This file builds the general-`S` Chebotarev bridge and exact mod-`Π` Galois image results needed
 for Section 4 (`Theorem \ref{maincount}`, `main.tex:538-619`) of Nuno Arala's paper
-*"On the density of a set of primes associated to an elliptic curve"* (`arXiv:2111.02562v1`,
+*"On the density of a set of primes associated to an elliptic curve"* (`arXiv:2111.02562v3`,
 *Journal of Number Theory*, 2023):
 
 1. **General-`S` Chebotarev bridge (`avoidFinsetPrimeSet`)**: multiplicative CRT identification

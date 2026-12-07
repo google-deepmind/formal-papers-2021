@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 Formalizes the shared bond-indicator identities, walk-sum trichotomy (`n`, `2n`, `3n`), walk-sum
 `n` and `3n` boundary counts, and the bijective characterization of balanced bond sets with walk
 sum `2n` via their absent-arc-`3` vertex sets on $C_n^+(1, 3)$ ($n > 3$) from Section 4.2 of
-Engelthaler, Hellerman, and Hudgins (`arXiv:2107.13051v1`).
+Engelthaler, Hellerman, and Hudgins (`arXiv:2107.13051v2`).
 
 All proofs hold under standard Lean axioms.
 
@@ -48,7 +48,7 @@ All proofs hold under standard Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2107.13051` (`arXiv:2107.13051v1`, Section 4.2, lines 700–922):
+- `arXiv:2107.13051` (`arXiv:2107.13051v2`, Section 4.2, lines 700–922):
   walk-sum decomposition and absent-arc-`3` reduction shared by self-intersection-free pseudo
   orbits (`N = 0`) and pseudo orbits with `N > 0` `2`-encounters of length zero on $C_n^+(1, 3)$.
 

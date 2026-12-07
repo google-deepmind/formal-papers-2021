@@ -1,15 +1,17 @@
-# On the Difficulty of Learning Chaotic Dynamics with RNNs (`arXiv:2110.07238v1`)
+# On the Difficulty of Learning Chaotic Dynamics with RNNs (`arXiv:2110.07238v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the mathematical definitions, propositions, theorems, corollaries, and
 proofs in Jonas M. Mikhaeil, Zahra Monfared, and Daniel Durstewitz, *On the difficulty of learning
-chaotic dynamics with RNNs* (`arXiv:2110.07238v1`, NeurIPS 2022).
+chaotic dynamics with RNNs* (`arXiv:2110.07238v3`, NeurIPS 2022).
 
 ## Source & Attribution
 
 - **Title**: *On the difficulty of learning chaotic dynamics with RNNs*
 - **Author(s)**: Jonas M. Mikhaeil, Zahra Monfared, Daniel Durstewitz
 - **Copyright**: Copyright © 2021 Jonas M. Mikhaeil, Zahra Monfared, Daniel Durstewitz (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.07238 (`arXiv:2110.07238v1`); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2110.07238 (`arXiv:2110.07238v3`); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` (including `## Formalization Notes`) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -18,8 +20,8 @@ chaotic dynamics with RNNs* (`arXiv:2110.07238v1`, NeurIPS 2022).
 
 - **Formalized mathematical scope**: Covers all mathematical definitions, intermediate lemmas,
   theorems, propositions, corollaries, and analytical derivations in Section 3, Section 4.1, and
-  Appendices A.1--A.3 and A.7 of `neurips_2022.tex` (`arXiv:2110.07238v1`).
-- **Statement repairs**: Five compiled claims/equations in `arXiv:2110.07238v1` (Theorem 1(i)/(iii)
+  Appendices A.1--A.3 and A.7 of `neurips_2022.tex` (`arXiv:2110.07238v3`).
+- **Statement repairs**: Five compiled claims/equations in `arXiv:2110.07238v3` (Theorem 1(i)/(iii)
   on switching hyperplanes, Theorem 2(ii) parameter/readout coupling, Theorem 4(ii) singular early
   Jacobians, Proposition 2 positive-bias unitary RNNs, and Appendix A.7 non-strict forcing index
   truncation) require explicit regularity or coupling hypotheses; each is paired with a compiling
@@ -56,7 +58,7 @@ All declarations live in `namespace Papers.arxiv_2110_07238` across the standalo
 ## Formalization Notes
 
 Five mathematical statement discrepancies in `neurips_2022.tex`
-(`arXiv:2110.07238v1`) are paired below with compiling Lean 4 counterexamples on genuine
+(`arXiv:2110.07238v3`) are paired below with compiling Lean 4 counterexamples on genuine
 `PLRNN`, `UnitaryRNN`, and `StandardRNN` carriers and sharp repaired theorems proved under standard
 Lean axioms.
 

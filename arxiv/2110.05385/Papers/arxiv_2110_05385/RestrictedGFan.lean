@@ -19,7 +19,7 @@ public import TauCeti.RingTheory.MvPolynomial.Groebner.Reduced
 
 This module formalizes Section 5 (``, lines 1175–1462) of
 Kreuzer, Long, and Robbiano, *Restricted Gröbner fans and re-embeddings of affine algebras*
-(`arXiv:2110.05385v1`).
+(`arXiv:2110.05385v3`).
 
 ## Main declarations
 

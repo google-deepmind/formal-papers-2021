@@ -16,7 +16,7 @@ public import Papers.arxiv_2112_11029.Homeomorphism
 # Extensions to the Periodic Case under Condition `(PM_0)`
 
 This module formalizes Section 7 of Bálint Farkas, Béla Nagy, and Szilárd Gy. Révész,
-*A homeomorphism theorem for sums of translates* (`arXiv:2112.11029v1`) under standard Lean
+*A homeomorphism theorem for sums of translates* (`arXiv:2112.11029v3`) under standard Lean
 axioms.
 
 ## Main declarations

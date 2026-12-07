@@ -1,10 +1,12 @@
-# Formalization of `arXiv:2104.12802v1` (*Inf-Sup-Constant-Free State Error Estimator for Model Order Reduction of Parametric Systems in Electromagnetics*)
+# Formalization of `arXiv:2104.12802v3` (*Inf-Sup-Constant-Free State Error Estimator for Model Order Reduction of Parametric Systems in Electromagnetics*)
 
-Lean 4 formalization of the mathematical theory in Chellappa, Feng, de la Rubia, and Benner (`arXiv:2104.12802v1`), proved entirely inside `namespace Papers.arxiv_2104_12802` on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero external megatheorems and zero `sorry`s.
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of the mathematical theory in Chellappa, Feng, de la Rubia, and Benner (`arXiv:2104.12802v3`), proved entirely inside `namespace Papers.arxiv_2104_12802` on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero external megatheorems and zero `sorry`s.
 
 ## Formalization Notes
 
-All notes below pertain strictly to compiled source text in `InfSup_Free_Error_Estimation_MPITemplate.tex` (`arXiv:2104.12802v1`).
+All notes below pertain strictly to compiled source text in `InfSup_Free_Error_Estimation_MPITemplate.tex` (`arXiv:2104.12802v3`).
 
 1. **Section 4 (Eqs. (15), (17), (19), (20), lines 389–437): real-bilinear transpose forms applied to complex state vectors**
    - **Compiled claim**: In Sections 2 and 5, the standing parametric system $A(\mu) x(\mu) = b(\mu)$ is complex-valued ($A(\mu) \in \mathbb{C}^{n \times n}$, $x(\mu), \hat{x}(\mu), e(\mu) \in \mathbb{C}^n$, with $\Sigma = I$ in Subsection 4.1 and Section 5). Reviewing [41], Section 4 writes the randomized estimator formulas using unconjugated transpose products
@@ -25,14 +27,14 @@ All notes below pertain strictly to compiled source text in `InfSup_Free_Error_E
 - **Title**: *Inf-Sup-Constant-Free State Error Estimator for Model Order Reduction of Parametric Systems in Electromagnetics*
 - **Author(s)**: Sridhar Chellappa, Lihong Feng, Valentín de la Rubia, Peter Benner
 - **Copyright**: Copyright © 2021 Sridhar Chellappa, Lihong Feng, Valentín de la Rubia, Peter Benner (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.12802 (`arXiv:2104.12802v1`); arXiv math.NA (2021)
+- **Source**: https://arxiv.org/abs/2104.12802 (`arXiv:2104.12802v3`); arXiv math.NA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope & Formalization Notes
 
-- **Formalized mathematical content (`InfSup_Free_Error_Estimation_MPITemplate.tex`, `arXiv:2104.12802v1`)**:
+- **Formalized mathematical content (`InfSup_Free_Error_Estimation_MPITemplate.tex`, `arXiv:2104.12802v3`)**:
   - **Section 2 (Subsection 2.1, Remark 1)**: Parametric full-order system `A x = b`, Galerkin ROM `Vᵀ A V z = Vᵀ b`, multi-input matrix extension (`IsMultiInputFomSol`, `IsMultiInputGalerkinRomSol`, port-by-port decoupling), residual-error identities (`linearResidual_eq_toEuclideanLin_error`, `error_eq_inv_linearResidual`), Galerkin orthogonality (`galerkinRhs_linearResidual_eq_zero`), Proposition 1 (`norm_sub_sandwich_singularValues`), and `Fin 2` overestimation/underestimation sharpness witnesses (`exists_stdErrorEstimator_overestimation_witness`, `exists_residual_underestimation_witness`).
   - **Section 3 (Subsection 3.1, Remarks 2–3, Algorithm 1)**: Residual-system ROM (`IsResidualRomSol`), Theorem 1 (Eq. (11)) over real and complex bases (`norm_error_sub_le_proposed_and_le_add`, `norm_error_sub_le_proposed_and_le_add_realEmbed`), Algorithm 1 Step 9 residual-of-residual singular-value reliability bounds (`norm_sub_estimator_sandwich_singularValues`, `norm_error_sub_le_add_inv_minSingularValue_mul_norm_resOfEst`), trajectory decomposition and exactness on `range V_e` (`liftReducedVec_eq_error_of_mem_range`, `exact_estimator_of_x_mem_range_and_subspace`), Theorem 2 collapse for `V_e = V` and `range V_e ≤ range V` (`proposedEstimator_eq_zero_of_eq`, `proposedEstimator_eq_zero_of_range_le`, `residualRomSol_eq_zero_of_orth_fromCols_of_range_le`), column concatenation and orthonormalization `orth([V_r, V])` (`range_mulVecLin_fromCols`, `exists_orth_unitaryCols_of_rank_eq`, `exists_span_preserving_unitaryCols`), paired Algorithm 1 greedy loop with snapshot reproduction, `μ* ≠ μ_e*` separation, and finite-step termination (`alg1GreedyIter_converges_at_card`, `alg1Linear_posDef_real_converges_at_card`, `alg1Realified_posDef_converges_at_card`).
   - **Section 4 (Subsection 4.1)**: Real covariance-weighted quadratic forms and multivariate Gaussian expectations (`covWeightedNormSq`, `integral_dotProduct_sq_multivariateGaussian`, `quadForm_integral_outer_multivariateGaussian`, `integral_dotProduct_sq_stdGaussian`), empirical and dual Monte Carlo estimators (`empiricalSampleNormEst`, `randomizedDualEst`), algebraic/full/reduced dual equivalences (`empiricalSampleNormEst_eq_randomizedDualEst`, `randomizedDualEst_eq_empiricalSampleNormEst_of_eq` for `V_rd = V_e`), complex Hermitian/modulus-squared repairs (`complexCovWeightedNormSq`, `empiricalSampleNormEstComplex`, `randomizedDualEstComplex`, `integral_norm_dotProduct_sq_multivariateGaussian`), and `Fin 1` counterexamples documenting the two Section 4 statement discrepancies detailed in `## Formalization Notes`.

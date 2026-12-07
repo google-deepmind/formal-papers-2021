@@ -24,7 +24,7 @@ import Mathlib.Combinatorics.Pigeonhole
 This module formalizes Section 1.1 (Claim 1.2, `\label{claim_CFL_1}`) and the Section 3
 conjecture-translation bridge (Conjecture 3.1 $\implies$ Conjecture 3.2) of Nati Linial and
 Adi Shraibman, *"Larger Corner-Free Sets from Better NOF Exactly-$N$ Protocols"*
-(`arXiv:2102.00421v1`), using standard Lean axioms only.
+(`arXiv:2102.00421v2`), using standard Lean axioms only.
 
 ## Main declarations
 

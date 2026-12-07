@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Rahul Ghosh,
 "Position-dependent mass Dirac equation and local Fermi velocity",
-arXiv:2107.01668 (v1), https://arxiv.org/abs/2107.01668,
+arXiv:2107.01668 (v2), https://arxiv.org/abs/2107.01668,
 DOI: https://doi.org/10.1088/1751-8121/ac3ce0.
 Original paper copyright (c) 2021 Rahul Ghosh, licensed under Creative Commons
 Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/),
@@ -24,7 +24,7 @@ public import Papers.arxiv_2107_01668.PositionDependentMass
 # Free-Particle Square-Well Transformation and Shifted Half-Harmonic Oscillator
 
 This module formalizes Sections 5.1 and 5.2 of Rahul Ghosh, *Position-dependent mass Dirac
-equation and local Fermi velocity* (`arXiv:2107.01668v1`, `main.tex`,
+equation and local Fermi velocity* (`arXiv:2107.01668v2`, `main.tex`,
 lines 212–267), together with the physicists' Hermite polynomial API reused in Section 6:
 
 1. **Section 5.1 (Free Particle / Infinite Square Well, lines 214–248)**:

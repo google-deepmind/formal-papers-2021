@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tristan Deleu, Yoshua Bengio, "Structured
-   Sparsity Inducing Adaptive Optimizers for Deep Learning", arXiv:2102.03869 (v1),
+   Sparsity Inducing Adaptive Optimizers for Deep Learning", arXiv:2102.03869 (v2),
    https://arxiv.org/abs/2102.03869. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -47,7 +47,7 @@ Structured penalty specializations and intended-domain non-vacuity witnesses liv
 
 ## Source correspondence
 
-Anchored to `main.tex` (`arXiv:2102.03869v1`):
+Anchored to `main.tex` (`arXiv:2102.03869v2`):
 - `\label{cor:fixed-batch-size}` (Section 5 & Appendix B, `\eqref{eq:proof-corollary-substitute}`):
   `batchStreamLaw`, `minibatch_variance_le`, `minibatch_variance_pi_le`,
   `causal_minibatch_variance_pi_le`, `inexact_proxgen_fixed_batch_complexity`,

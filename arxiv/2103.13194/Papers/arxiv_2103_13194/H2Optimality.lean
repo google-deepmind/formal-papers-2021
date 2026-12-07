@@ -25,7 +25,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 This module formalizes the MIMO `H₂`-optimality conditions (Theorem 2.6, `\label{thm:H2optimal}`)
 for pole-residue and real Hurwitz state-space reduced-order models from Tobias Breiten and
 Benjamin Unger, *Passivity preserving model reduction via spectral factorization*
-(`arXiv:2103.13194v1`).
+(`arXiv:2103.13194v3`).
 -/
 
 open Complex Filter MeasureTheory Set Topology

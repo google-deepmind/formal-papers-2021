@@ -1,20 +1,22 @@
-# Learning Low-Degree Functions from a Logarithmic Number of Random Queries (`arXiv:2109.10162v1`)
+# Learning Low-Degree Functions from a Logarithmic Number of Random Queries (`arXiv:2109.10162v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the preprint *"Learning low-degree functions from a logarithmic number of
-random queries"* by Alexandros Eskenazis and Paata Ivanisvili (`arXiv:2109.10162v1`).
+random queries"* by Alexandros Eskenazis and Paata Ivanisvili (`arXiv:2109.10162v3`).
 
 ## Formalization Notes
 
 This document records three boundary statement discrepancies encountered while formalizing
 Alexandros Eskenazis and Paata Ivanisvili, *"Learning low-degree functions from a logarithmic number
-of random queries"* (`arXiv:2109.10162v1`, `BH-learning.tex`),
+of random queries"* (`arXiv:2109.10162v3`, `BH-learning.tex`),
 together with their compiling counterexamples and amended statements in Lean 4.
 
 ---
 
 ### 1. Ambient Dimension $n = 1$ in Theorem 2 and Theorem 1
 
-- **Source location (`arXiv:2109.10162v1`)**: `BH-learning.tex`, Section 1.1, Theorem 1
+- **Source location (`arXiv:2109.10162v3`)**: `BH-learning.tex`, Section 1.1, Theorem 1
   (Equation (3), lines 130–136); Section 1.2, Theorem 2 (Equation (6), lines 159–165);
   Section 2, Proof of Theorem 2 (lines 240–247).
 - **Note**: In the proof of Theorem 2 (Equation (20), line 242), the authors establish that
@@ -62,7 +64,7 @@ together with their compiling counterexamples and amended statements in Lean 4.
 
 ### 2. Degree $d = 1$ Vanishing of $\sqrt{\log d}$ in Theorem 1
 
-- **Source location (`arXiv:2109.10162v1`)**: `BH-learning.tex`, Section 1.1, Theorem 1
+- **Source location (`arXiv:2109.10162v3`)**: `BH-learning.tex`, Section 1.1, Theorem 1
   (Equation (3), lines 130–136) and Section 2, Proof of Theorem 1 (lines 278–280).
 - **Note**: In Theorem 1, the first branch of the minimum is written as
   $\frac{\exp(C d^{3/2}\sqrt{\log d})}{\varepsilon^{d+1}} \log(n/\delta)$ where $C \in (0, \infty)$
@@ -105,7 +107,7 @@ together with their compiling counterexamples and amended statements in Lean 4.
 
 ### 3. Small-$\ell$ Constant in the Second Inequality of Corollary 3 (Equation (28))
 
-- **Source location (`arXiv:2109.10162v1`)**: `BH-learning.tex`, Section 3, Remark 2, Corollary 3
+- **Source location (`arXiv:2109.10162v3`)**: `BH-learning.tex`, Section 3, Remark 2, Corollary 3
   (Equation (28), lines 328–346).
 - **Note**: The second inequality of Corollary 3 states that for all $\ell \in \{1, \ldots,
   d\}$,
@@ -150,14 +152,14 @@ together with their compiling counterexamples and amended statements in Lean 4.
 - **Title**: *Learning low-degree functions from a logarithmic number of random queries*
 - **Author(s)**: Alexandros Eskenazis, Paata Ivanisvili
 - **Copyright**: Copyright © 2021 Alexandros Eskenazis, Paata Ivanisvili (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.10162 (`arXiv:2109.10162v1`); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2109.10162 (`arXiv:2109.10162v3`); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-This formalization verifies all compiled statements and proofs of `arXiv:2109.10162v1`
+This formalization verifies all compiled statements and proofs of `arXiv:2109.10162v3`
 unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 - **Subexponential Discrete Bohnenblust–Hille Foundation**:
@@ -181,7 +183,7 @@ unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot
   `exists_const_corollary3_large_level_l1_fourier_bound`,
   `exists_const_corollary3_level_l1_fourier_bound`,
   `exists_const_boolQueryLearner_cubeExpect_lt_four_mul_exp`).
-- Three boundary statement discrepancies in `arXiv:2109.10162v1` ($n = 1$ in Theorems 1–2,
+- Three boundary statement discrepancies in `arXiv:2109.10162v3` ($n = 1$ in Theorems 1–2,
   $d = 1$ in Theorem 1, and small $\ell$ in the second inequality of Corollary 3) are documented in
   `## Formalization Notes` together with compiling counterexamples and sharp repaired
   theorems.

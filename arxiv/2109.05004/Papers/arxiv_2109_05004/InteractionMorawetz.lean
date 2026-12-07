@@ -10,15 +10,13 @@ module
    Lean 4; no endorsement by the original author is implied.
    See README.md. -/
 
+public import Papers.arxiv_2109_05004.BlindCone
 public import Papers.arxiv_2109_05004.Mesoscopic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Papers.arxiv_2109_05004.InteractionMorawetzBulk
 import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
@@ -40,17 +38,14 @@ Formalization of Section 2 of `main.tex` (`arXiv:2109.05004v1`) on
   `Papers.arxiv_2109_05004.IsMesoscopicSolution.twoParticleLocalizedAngularMomentum_lt`:
   two-particle localized angular momentum `A_L(t)` (Definition 2.1), phase-space integrability,
   and uniform time-independent bounds `|A_L(t)| ≤ (M(0) + E(0))²` and `A_L(t) < (M(0) + E(0))²`
-  for `M(0) > 0` (unnumbered Remark / Eq. (2.1) `\label{albound}`).
-* `Papers.arxiv_2109_05004.IsMesoscopicSolution.integrableOn_twoParticleRadialBulk_Ioi`,
-  `Papers.arxiv_2109_05004.IsMesoscopicSolution.twoParticleRadialBulk_Ioi_le`:
-  space-time integrability and a priori bound `≤ 2 (M(0) + E(0))²` for the two-particle radial
-  angular dissipation integral on `ℝ^{4n} × (0, ∞)` in dimension `n ≥ 2`.
+  for `M(0) > 0` (unnumbered Remark / Eq. (2.1)).
 * `Papers.arxiv_2109_05004.morawetzComplementIntegral`,
   `Papers.arxiv_2109_05004.morawetzComplementIntegral_def`,
   `Papers.arxiv_2109_05004.IsMesoscopicSolution.integrableOn_morawetzComplementIntegral`,
-  `Papers.arxiv_2109_05004.IsMesoscopicSolution.morawetzComplementIntegral_lt`:
+  `Papers.arxiv_2109_05004.IsMesoscopicSolution.morawetzComplementIntegral_lt`,
+  `Papers.arxiv_2109_05004.IsMesoscopicSolution.morawetzComplementIntegral_lt_of_pos`:
   blind-cone complement two-particle relative kinetic energy integral, integrability on `(0, ∞)`,
-  and bound `< 2 (M(0) + E(0))² + 1` (Equation (2.4) `\label{blremoved}`).
+  and sharp bounds `< (M(0) + E(0))² + 1` (and `< (M(0) + E(0))²` for `M(0) > 0`, Equation (2.4)).
 * `Papers.arxiv_2109_05004.interactionMorawetzConstant`,
   `Papers.arxiv_2109_05004.interactionMorawetzConstant_def`,
   `Papers.arxiv_2109_05004.interactionMorawetzConstant_pos`,
@@ -59,36 +54,44 @@ Formalization of Section 2 of `main.tex` (`arXiv:2109.05004v1`) on
   `Papers.arxiv_2109_05004.IsMesoscopicSolution.integrableOn_interactionMorawetz`,
   `Papers.arxiv_2109_05004.IsMesoscopicSolution.interaction_morawetz_estimate`:
   the kinetic interaction Morawetz estimate `R⁻¹ ∫₀^∞ ∬_{‖x - x₀‖ < R} f(x, ξ, t) f(x₀, ξ₀, t)
-  ‖ξ - ξ₀‖² dq dt < W(M(0), E(0))` for `n ≥ 2` and `R > 0` (Theorem 2.1 `\label{kime}`).
+  ‖ξ - ξ₀‖² dq dt < W(M(0), E(0))` for any dimension `n` and `R > 0` (Theorem 2.1).
 
 ## Source correspondence
 
 * `main.tex` (`arXiv:2109.05004v1`):
   - Section 2, Definition 2.1 (lines 154–158):
     `Papers.arxiv_2109_05004.twoParticleLocalizedAngularMomentum`.
-  - Section 2, unnumbered Remark / Eq. (2.1) `\label{albound}` (lines 159–165):
+  - Section 2, unnumbered Remark / Eq. (2.1) (lines 159–165):
     `Papers.arxiv_2109_05004.IsMesoscopicSolution.abs_twoParticleLocalizedAngularMomentum_le`,
     `Papers.arxiv_2109_05004.IsMesoscopicSolution.twoParticleLocalizedAngularMomentum_lt`.
-  - Section 2, Equation (2.4) `\label{blremoved}` (lines 213–217):
+  - Section 2, Equation (2.4) (lines 213–217):
     `Papers.arxiv_2109_05004.morawetzComplementIntegral`,
     `Papers.arxiv_2109_05004.IsMesoscopicSolution.integrableOn_morawetzComplementIntegral`,
-    `Papers.arxiv_2109_05004.IsMesoscopicSolution.morawetzComplementIntegral_lt`.
-  - Section 2, Theorem 2.1 `\label{kime}` (lines 167–249):
+    `Papers.arxiv_2109_05004.IsMesoscopicSolution.morawetzComplementIntegral_lt`,
+    `Papers.arxiv_2109_05004.IsMesoscopicSolution.morawetzComplementIntegral_lt_of_pos`.
+  - Section 2, Theorem 2.1 (lines 167–249):
     `Papers.arxiv_2109_05004.interactionMorawetzConstant`,
     `Papers.arxiv_2109_05004.interactionMorawetzBallIntegral`,
     `Papers.arxiv_2109_05004.IsMesoscopicSolution.integrableOn_interactionMorawetz`,
     `Papers.arxiv_2109_05004.IsMesoscopicSolution.interaction_morawetz_estimate`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory
 
 namespace Papers.arxiv_2109_05004
+
 private abbrev RVec (n : ℕ) := EuclideanSpace ℝ (Fin n)
 private abbrev Phase (n : ℕ) := RVec n × RVec n
 private abbrev TwoPhase (n : ℕ) := Phase n × Phase n
 private abbrev KOp (n : ℕ) := (RVec n → RVec n → ℝ → ℝ) → RVec n → RVec n → ℝ → ℝ
+private noncomputable abbrev ProdIoc (n : ℕ) (T : ℝ) : Measure (TwoPhase n × ℝ) :=
+  volume.prod (volume.restrict (Set.Ioc (0 : ℝ) T))
+private noncomputable abbrev ProdIoi (n : ℕ) : Measure (TwoPhase n × ℝ) :=
+  volume.prod (volume.restrict (Set.Ioi (0 : ℝ)))
+private noncomputable abbrev MassEnergy {n : ℕ} (f : RVec n → RVec n → ℝ → ℝ) : ℝ :=
+  totalMass f 0 + totalEnergy f 0
 
 /-! ### Two-particle localized angular momentum and uniform bounds -/
 
@@ -96,7 +99,7 @@ section LocalizedAngularMomentum
 
 /-- Two-particle localized angular momentum `A_L(t)` at time `t` (Definition 2.1), integrating
 `f(x, ξ, t) f(x₀, ξ₀, t) ⟪‖x - x₀‖⁻¹ • (x - x₀), ξ - ξ₀⟫` over `q = ((x₀, ξ₀), (x, ξ))`. -/
-noncomputable def twoParticleLocalizedAngularMomentum {n : ℕ}
+@[expose] noncomputable def twoParticleLocalizedAngularMomentum {n : ℕ}
     (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) (t : ℝ) : ℝ :=
   ∫ q : (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) ×
       (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)),
@@ -112,6 +115,7 @@ theorem twoParticleLocalizedAngularMomentum_def {n : ℕ}
         f q.2.1 q.2.2 t * f q.1.1 q.1.2 t *
           inner ℝ (‖q.2.1 - q.1.1‖⁻¹ • (q.2.1 - q.1.1)) (q.2.2 - q.1.2) :=
   rfl
+
 private lemma abs_inner_unit_le_norm {n : ℕ} (u w : RVec n) :
     |inner ℝ (‖u‖⁻¹ • u) w| ≤ ‖w‖ := by
   have h_unit : ‖‖u‖⁻¹ • u‖ ≤ 1 := by
@@ -119,34 +123,38 @@ private lemma abs_inner_unit_le_norm {n : ℕ} (u w : RVec n) :
     by_cases hu : ‖u‖ = 0 <;> simp [hu]
   exact (abs_real_inner_le_norm _ _).trans
     ((mul_le_mul_of_nonneg_right h_unit (norm_nonneg w)).trans_eq (one_mul _))
+
 private lemma norm_sub_le_one_add_sq_mul {n : ℕ} (ξ ξ₀ : RVec n) :
     ‖ξ - ξ₀‖ + 1 / 2 ≤ (1 + ‖ξ‖ ^ 2) * (1 + ‖ξ₀‖ ^ 2) := by
-  have h_tri := norm_sub_le ξ ξ₀
+  have := norm_sub_le ξ ξ₀
   nlinarith [sq_nonneg (‖ξ‖ - 1 / 2), sq_nonneg (‖ξ₀‖ - 1 / 2),
     mul_nonneg (sq_nonneg ‖ξ‖) (sq_nonneg ‖ξ₀‖)]
+
 private lemma norm_sub_sq_le_two_mul_one_add_sq {n : ℕ} (ξ ξ₀ : RVec n) :
     ‖ξ - ξ₀‖ ^ 2 ≤ 2 * ((1 + ‖ξ‖ ^ 2) * (1 + ‖ξ₀‖ ^ 2)) := by
-  have h_sq : ‖ξ - ξ₀‖ ^ 2 ≤ (‖ξ‖ + ‖ξ₀‖) ^ 2 :=
-    pow_le_pow_left₀ (norm_nonneg _) (norm_sub_le ξ ξ₀) 2
+  have : ‖ξ - ξ₀‖ ^ 2 ≤ (‖ξ‖ + ‖ξ₀‖) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) (norm_sub_le ξ ξ₀) 2
   nlinarith [sq_nonneg (‖ξ‖ - ‖ξ₀‖), mul_nonneg (sq_nonneg ‖ξ‖) (sq_nonneg ‖ξ₀‖)]
+
 private lemma integrable_twoPhase_prod {n : ℕ} {g₁ g₂ : Phase n → ℝ}
     (hg₁ : Integrable g₁ volume) (hg₂ : Integrable g₂ volume) :
     Integrable (fun q : TwoPhase n ↦ g₁ q.2 * g₂ q.1) volume :=
   ((Measure.measurePreserving_swap (μ := (volume : Measure (Phase n)))
     (ν := (volume : Measure (Phase n)))).integrable_comp_emb
     (Homeomorph.prodComm (Phase n) (Phase n)).measurableEmbedding).mpr (hg₁.mul_prod hg₂)
+
 private lemma integral_twoPhase_prod {n : ℕ} (g₁ g₂ : Phase n → ℝ) :
     (∫ q : TwoPhase n, g₁ q.2 * g₂ q.1) = (∫ p : Phase n, g₁ p) * (∫ p : Phase n, g₂ p) := by
   rw [← integral_prod_mul, Measure.volume_eq_prod]
   exact (Measure.measurePreserving_swap (μ := (volume : Measure (Phase n)))
     (ν := (volume : Measure (Phase n)))).integral_comp
-    (Homeomorph.prodComm (Phase n) (Phase n)).measurableEmbedding
-    (fun r : Phase n × Phase n ↦ g₁ r.1 * g₂ r.2)
+    (Homeomorph.prodComm (Phase n) (Phase n)).measurableEmbedding (fun r ↦ g₁ r.1 * g₂ r.2)
+
 private lemma integrable_mass_plus_energy_slice {n : ℕ} {I : KOp n}
     {f : RVec n → RVec n → ℝ → ℝ} (hsol : IsMesoscopicSolution I f) {t : ℝ} (ht : 0 ≤ t) :
     Integrable (fun p : Phase n ↦ f p.1 p.2 t * (1 + ‖p.2‖ ^ 2)) volume :=
   ((hsol.integrable_timeSlice ht).add (hsol.integrable_timeSlice_energy ht)).congr
     (Filter.Eventually.of_forall fun p ↦ by simp only [Pi.add_apply]; ring)
+
 private lemma integral_mass_plus_energy_slice {n : ℕ} {I : KOp n}
     {f : RVec n → RVec n → ℝ → ℝ} (hsol : IsMesoscopicSolution I f) {t : ℝ} (ht : 0 ≤ t) :
     (∫ p : Phase n, f p.1 p.2 t * (1 + ‖p.2‖ ^ 2)) = totalMass f 0 + totalEnergy f 0 := by
@@ -154,6 +162,7 @@ private lemma integral_mass_plus_energy_slice {n : ℕ} {I : KOp n}
       fun p ↦ f p.1 p.2 t + f p.1 p.2 t * ‖p.2‖ ^ 2 from funext fun p ↦ by ring,
     integral_add (hsol.integrable_timeSlice ht) (hsol.integrable_timeSlice_energy ht),
     ← totalMass_def, ← totalEnergy_def, hsol.totalMass_eq ht, hsol.totalEnergy_eq ht]
+
 private lemma norm_twoPhase_radial_inner_le {n : ℕ} {I : KOp n} {f : RVec n → RVec n → ℝ → ℝ}
     (hsol : IsMesoscopicSolution I f) {t : ℝ} (ht : 0 ≤ t) (q : TwoPhase n) :
     ‖f q.2.1 q.2.2 t * f q.1.1 q.1.2 t *
@@ -224,7 +233,7 @@ theorem IsMesoscopicSolution.twoParticleLocalizedAngularMomentum_lt {n : ℕ}
         (fun p : Phase n ↦ f p.1 p.2 t * (1 + ‖p.2‖ ^ 2)),
       integral_mass_plus_energy_slice hsol ht, sq]
   have h_mass_int : (∫ q : TwoPhase n, f q.2.1 q.2.2 t * f q.1.1 q.1.2 t) = totalMass f 0 ^ 2 := by
-    rw [integral_twoPhase_prod (fun p : Phase n ↦ f p.1 p.2 t) (fun p : Phase n ↦ f p.1 p.2 t),
+    rw [integral_twoPhase_prod (fun p : Phase n ↦ f p.1 p.2 t) (fun p ↦ f p.1 p.2 t),
       ← totalMass_def, hsol.totalMass_eq ht, sq]
   have h_gap : (1 / 2 : ℝ) * totalMass f 0 ^ 2 ≤
       (totalMass f 0 + totalEnergy f 0) ^ 2 - twoParticleLocalizedAngularMomentum f t := by
@@ -244,803 +253,83 @@ theorem IsMesoscopicSolution.twoParticleLocalizedAngularMomentum_lt {n : ℕ}
 
 end LocalizedAngularMomentum
 
-/-! ### Two-particle radial angular bulk estimate along characteristics -/
+/-! ### Blind-cone complement Morawetz estimate -/
 
-section RadialAngularBulkEstimate
-private def charShiftHomeomorph {n : ℕ} (t : ℝ) : Phase n ≃ₜ Phase n where
-  toFun p := (p.1 + t • p.2, p.2)
-  invFun p := (p.1 + (-t) • p.2, p.2)
-  left_inv p := by ext <;> simp [add_assoc]
-  right_inv p := by ext <;> simp [add_assoc]
-  continuous_toFun := by fun_prop
-  continuous_invFun := by fun_prop
-private lemma measurePreserving_charShift {n : ℕ} (t : ℝ) :
-    MeasurePreserving (charShiftHomeomorph t : Phase n → Phase n) volume volume := by
-  rw [Measure.volume_eq_prod]
-  exact (Measure.measurePreserving_swap (μ := (volume : Measure (RVec n)))
-    (ν := (volume : Measure (RVec n)))).comp
-    (((MeasurePreserving.id volume).skew_product (g := fun ξ x ↦ x + t • ξ) (by fun_prop)
-      (Filter.Eventually.of_forall fun ξ ↦
-        (measurePreserving_add_right volume (t • ξ)).map_eq)).comp
-      (Measure.measurePreserving_swap (μ := (volume : Measure (RVec n)))
-        (ν := (volume : Measure (RVec n)))))
-private def twoCharShiftHomeomorph {n : ℕ} (t : ℝ) : TwoPhase n ≃ₜ TwoPhase n :=
-  (charShiftHomeomorph t).prodCongr (charShiftHomeomorph t)
-private lemma measurePreserving_twoCharShift {n : ℕ} (t : ℝ) :
-    MeasurePreserving (twoCharShiftHomeomorph t : TwoPhase n → TwoPhase n) volume volume :=
-  (measurePreserving_charShift t).prod (measurePreserving_charShift t)
-private lemma integrable_comp_twoCharShift_iff {n : ℕ} (t : ℝ) {g : TwoPhase n → ℝ} :
-    Integrable (fun q : TwoPhase n ↦
-      g ((q.1.1 + t • q.1.2, q.1.2), (q.2.1 + t • q.2.2, q.2.2))) volume ↔ Integrable g volume :=
-  (measurePreserving_twoCharShift t).integrable_comp_emb
-    (twoCharShiftHomeomorph t).measurableEmbedding
-private lemma integral_comp_twoCharShift {n : ℕ} (t : ℝ) (g : TwoPhase n → ℝ) :
-    (∫ q : TwoPhase n, g ((q.1.1 + t • q.1.2, q.1.2), (q.2.1 + t • q.2.2, q.2.2))) =
-      ∫ q : TwoPhase n, g q :=
-  (measurePreserving_twoCharShift t).integral_comp
-    (twoCharShiftHomeomorph t).measurableEmbedding g
-private lemma measurePreserving_fiberProd {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
-    {μ : Measure α} {ν : Measure β} [SigmaFinite μ] [SigmaFinite ν]
-    (φ : β → α → α) (h_meas : Measurable fun p : α × β ↦ (φ p.2 p.1, p.2))
-    (h_mp : ∀ t, MeasurePreserving (φ t) μ μ) :
-    MeasurePreserving (fun p : α × β ↦ (φ p.2 p.1, p.2)) (μ.prod ν) (μ.prod ν) := by
-  refine ⟨h_meas, (Measure.prod_eq (μ := μ) (ν := ν) fun A B hA hB ↦ ?_).symm⟩
-  rw [Measure.map_apply h_meas (hA.prod hB), Measure.prod_apply_symm (h_meas (hA.prod hB))]
-  simp_rw [show ∀ t : β,
-      μ ((fun x : α ↦ (x, t)) ⁻¹' ((fun p : α × β ↦ (φ p.2 p.1, p.2)) ⁻¹' (A ×ˢ B))) =
-        B.indicator 1 t * μ A from fun t ↦ by
-      by_cases htB : t ∈ B
-      · rw [show ((fun x : α ↦ (x, t)) ⁻¹' ((fun p : α × β ↦ (φ p.2 p.1, p.2)) ⁻¹' (A ×ˢ B))) =
-            φ t ⁻¹' A by ext x; simp [htB],
-          (h_mp t).measure_preimage hA.nullMeasurableSet, Set.indicator_of_mem htB, Pi.one_apply,
-          one_mul]
-      · rw [show ((fun x : α ↦ (x, t)) ⁻¹' ((fun p : α × β ↦ (φ p.2 p.1, p.2)) ⁻¹' (A ×ˢ B))) = ∅ by
-            ext x; simp [htB],
-          measure_empty, Set.indicator_of_notMem htB, zero_mul]]
-  rw [show (fun t : β ↦ B.indicator (1 : β → ENNReal) t * μ A) =
-      B.indicator (fun _ ↦ μ A) from funext fun t ↦ by by_cases ht : t ∈ B <;> simp [ht],
-    lintegral_indicator hB, setLIntegral_const, mul_comm]
-private noncomputable def regRadialInner {n : ℕ} (ε : ℝ) (u w : RVec n) : ℝ :=
-  (√(‖u‖ ^ 2 + ε ^ 2))⁻¹ * inner ℝ u w
-private noncomputable def regBulkWeight {n : ℕ} (ε : ℝ) (u w : RVec n) : ℝ :=
-  ‖u‖ ^ 2 * ‖w‖ ^ 2 * Real.sin (InnerProductGeometry.angle u w) ^ 2 / (√(‖u‖ ^ 2 + ε ^ 2)) ^ 3
-private noncomputable def regDerivWeight {n : ℕ} (ε : ℝ) (u w : RVec n) : ℝ :=
-  (‖u‖ ^ 2 * ‖w‖ ^ 2 * Real.sin (InnerProductGeometry.angle u w) ^ 2 + ε ^ 2 * ‖w‖ ^ 2) /
-    (√(‖u‖ ^ 2 + ε ^ 2)) ^ 3
-private noncomputable def bulkWeight {n : ℕ} (u w : RVec n) : ℝ :=
-  ‖u‖⁻¹ * ‖w‖ ^ 2 * Real.sin (InnerProductGeometry.angle u w) ^ 2
-private lemma abs_regRadialInner_le {n : ℕ} {ε : ℝ} (hε : 0 < ε) (u w : RVec n) :
-    |regRadialInner ε u w| ≤ ‖w‖ := by
-  dsimp only [regRadialInner]
-  have hr_pos : 0 < √(‖u‖ ^ 2 + ε ^ 2) := Real.sqrt_pos.mpr (by positivity)
-  have hu_le : ‖u‖ ≤ √(‖u‖ ^ 2 + ε ^ 2) := Real.le_sqrt_of_sq_le (by linarith [sq_nonneg ε])
-  rw [abs_mul, abs_of_nonneg (inv_nonneg.mpr hr_pos.le)]
-  exact ((mul_le_mul_of_nonneg_left (abs_real_inner_le_norm u w) (inv_nonneg.mpr hr_pos.le)).trans
-    (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hu_le (norm_nonneg w))
-      (inv_nonneg.mpr hr_pos.le))).trans_eq (by field_simp [hr_pos.ne'])
-private lemma abs_regRadialInner_le_one_add_sq_mul {n : ℕ} {ε : ℝ} (hε : 0 < ε)
-    (u ξ ξ₀ : RVec n) : |regRadialInner ε u (ξ - ξ₀)| ≤ (1 + ‖ξ‖ ^ 2) * (1 + ‖ξ₀‖ ^ 2) := by
-  linarith [abs_regRadialInner_le hε u (ξ - ξ₀), norm_sub_le_one_add_sq_mul ξ ξ₀]
-private lemma regBulkWeight_nonneg {n : ℕ} (ε : ℝ) (u w : RVec n) : 0 ≤ regBulkWeight ε u w := by
-  dsimp only [regBulkWeight]; positivity
-private lemma bulkWeight_nonneg {n : ℕ} (u w : RVec n) : 0 ≤ bulkWeight u w := by
-  dsimp only [bulkWeight]; positivity
-private lemma regBulkWeight_le_regDerivWeight {n : ℕ} (ε : ℝ) (u w : RVec n) :
-    regBulkWeight ε u w ≤ regDerivWeight ε u w := by
-  dsimp only [regBulkWeight, regDerivWeight]
-  exact div_le_div_of_nonneg_right (by linarith [mul_nonneg (sq_nonneg ε) (sq_nonneg ‖w‖)])
-    (pow_nonneg (Real.sqrt_nonneg _) 3)
-private lemma regDerivWeight_nonneg {n : ℕ} (ε : ℝ) (u w : RVec n) : 0 ≤ regDerivWeight ε u w :=
-  (regBulkWeight_nonneg ε u w).trans (regBulkWeight_le_regDerivWeight ε u w)
-private lemma regDerivWeight_le {n : ℕ} {ε : ℝ} (hε : 0 < ε) (u w : RVec n) :
-    regDerivWeight ε u w ≤ ε⁻¹ * ‖w‖ ^ 2 := by
-  dsimp only [regDerivWeight]
-  have hr_pos : 0 < √(‖u‖ ^ 2 + ε ^ 2) := Real.sqrt_pos.mpr (by positivity)
-  have hε_le : ε ≤ √(‖u‖ ^ 2 + ε ^ 2) := Real.le_sqrt_of_sq_le (by linarith [sq_nonneg ‖u‖])
-  have hr_sq : √(‖u‖ ^ 2 + ε ^ 2) ^ 2 = ‖u‖ ^ 2 + ε ^ 2 := Real.sq_sqrt (by positivity)
-  have h_sin_le : Real.sin (InnerProductGeometry.angle u w) ^ 2 ≤ 1 := by
-    rw [← sq_abs]; exact pow_le_one₀ (abs_nonneg _) (Real.abs_sin_le_one _)
-  have h_num : ‖u‖ ^ 2 * ‖w‖ ^ 2 * Real.sin (InnerProductGeometry.angle u w) ^ 2 + ε ^ 2 * ‖w‖ ^ 2 ≤
-      √(‖u‖ ^ 2 + ε ^ 2) ^ 2 * ‖w‖ ^ 2 := by
-    rw [hr_sq]; nlinarith [sq_nonneg ‖u‖, sq_nonneg ‖w‖, mul_nonneg (sq_nonneg ‖u‖) (sq_nonneg ‖w‖)]
-  exact ((div_le_div_of_nonneg_right h_num (pow_nonneg hr_pos.le 3)).trans_eq
-    (by field_simp [hr_pos.ne'])).trans
-    (mul_le_mul_of_nonneg_right (inv_anti₀ hε hε_le) (sq_nonneg ‖w‖))
-private lemma hasDerivAt_regRadialInner {n : ℕ} {ε : ℝ} (hε : 0 < ε) (u w : RVec n) (t : ℝ) :
-    HasDerivAt (fun s ↦ regRadialInner ε (u + s • w) w) (regDerivWeight ε (u + t • w) w) t := by
-  set g : ℝ → RVec n := fun s ↦ u + s • w; set r : ℝ → ℝ := fun s ↦ √(‖g s‖ ^ 2 + ε ^ 2)
-  have hr_pos : 0 < r t := Real.sqrt_pos.mpr (by positivity)
-  have hg_deriv : HasDerivAt g w t := by
-    simpa [g, one_smul] using ((hasDerivAt_id t).smul_const w).const_add u
-  have h_r : HasDerivAt r (inner ℝ (g t) w / r t) t := by
-    convert (hg_deriv.norm_sq.add_const (ε ^ 2)).sqrt (by positivity) using 1
-    dsimp only [r]; field_simp [hr_pos.ne']
-  have h_inn : HasDerivAt (fun s ↦ inner ℝ (g s) w) (‖w‖ ^ 2) t := by
-    convert hg_deriv.inner ℝ (hasDerivAt_const t w) using 1; simp
-  have h_prod := (h_r.inv hr_pos.ne').mul h_inn
-  change HasDerivAt (fun s ↦ (r s)⁻¹ * inner ℝ (g s) w) (regDerivWeight ε (g t) w) t
-  convert h_prod using 1
-  have h_cs : 0 ≤ inner ℝ (g t) (g t) * inner ℝ w w - inner ℝ (g t) w * inner ℝ (g t) w :=
-    sub_nonneg.mpr (real_inner_mul_inner_self_le (g t) w)
-  have h_sin_sq : (Real.sin (InnerProductGeometry.angle (g t) w) * (‖g t‖ * ‖w‖)) ^ 2 =
-      ‖g t‖ ^ 2 * ‖w‖ ^ 2 - inner ℝ (g t) w ^ 2 := by
-    rw [InnerProductGeometry.sin_angle_mul_norm_mul_norm, Real.sq_sqrt h_cs,
-      real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq]; ring
-  have hr_sq : r t ^ 2 = ‖g t‖ ^ 2 + ε ^ 2 := Real.sq_sqrt (by positivity)
-  dsimp only [regDerivWeight]
-  calc (‖g t‖ ^ 2 * ‖w‖ ^ 2 * Real.sin (InnerProductGeometry.angle (g t) w) ^ 2 +
-        ε ^ 2 * ‖w‖ ^ 2) / r t ^ 3 =
-      ((Real.sin (InnerProductGeometry.angle (g t) w) * (‖g t‖ * ‖w‖)) ^ 2 +
-        ε ^ 2 * ‖w‖ ^ 2) / r t ^ 3 := by ring
-    _ = (r t ^ 2 * ‖w‖ ^ 2 - inner ℝ (g t) w ^ 2) / r t ^ 3 := by rw [h_sin_sq, hr_sq]; ring
-    _ = -(inner ℝ (g t) w / r t) / r t ^ 2 * inner ℝ (g t) w + (r t)⁻¹ * ‖w‖ ^ 2 := by
-      field_simp [hr_pos.ne']; ring
+section BlindConeComplementEstimate
+
+private lemma sqrt_eight_cube_mul_le {M E : ℝ} (hM : 0 ≤ M) (hE : 0 ≤ E) :
+    √(8 * M ^ 3 * E) ≤ (M + E) ^ 2 := by
+  have h_id : (M + E) ^ 4 - 8 * M ^ 3 * E = (M - E) ^ 4 + 8 * M * E ^ 3 := by ring
+  have h_sq : 8 * M ^ 3 * E ≤ ((M + E) ^ 2) ^ 2 := by
+    nlinarith [sq_nonneg ((M - E) ^ 2), mul_nonneg hM (pow_nonneg hE 3)]
+  exact Real.sqrt_le_iff.mpr ⟨by positivity, h_sq⟩
+
+private lemma sqrt_eight_cube_mul_lt {M E : ℝ} (hM : 0 < M) (hE : 0 ≤ E) :
+    √(8 * M ^ 3 * E) < (M + E) ^ 2 := by
+  rcases eq_or_lt_of_le hE with rfl | hE_pos
+  · simp [pow_pos hM 2]
+  · have h_id : (M + E) ^ 4 - 8 * M ^ 3 * E = (M - E) ^ 4 + 8 * M * E ^ 3 := by ring
+    have h_lt : 8 * M ^ 3 * E < ((M + E) ^ 2) ^ 2 := by
+      nlinarith [sq_nonneg ((M - E) ^ 2), mul_pos hM (pow_pos hE_pos 3)]
+    exact Real.sqrt_lt' (by positivity) |>.mpr h_lt
+
+private lemma restrict_univ_prod_twoPhase {n : ℕ} (s : Set ℝ) :
+    (volume.restrict (Set.univ ×ˢ s) : Measure (TwoPhase n × ℝ)) =
+      volume.prod (volume.restrict s) := by
+  rw [Measure.volume_eq_prod, ← Measure.prod_restrict, Measure.restrict_univ]
+
+private lemma iUnion_Ioc_nat_add_one :
+    (⋃ m : ℕ, Set.Ioc (0 : ℝ) ((m : ℝ) + 1)) = Set.Ioi (0 : ℝ) := by
+  ext t; simp only [Set.mem_iUnion, Set.mem_Ioc, Set.mem_Ioi]
+  exact ⟨fun ⟨_, ht, _⟩ ↦ ht, fun ht ↦ let ⟨m, hm⟩ := exists_nat_gt t; ⟨m, ht, by linarith⟩⟩
+
+private lemma aestronglyMeasurable_twoPhase_Ioi_of_Ioc {n : ℕ} {g : TwoPhase n × ℝ → ℝ}
+    (hg : ∀ m : ℕ, AEStronglyMeasurable g (ProdIoc n ((m : ℝ) + 1))) :
+    AEStronglyMeasurable g (ProdIoi n) := by
+  dsimp only [ProdIoi]
+  rw [← restrict_univ_prod_twoPhase, ← iUnion_Ioc_nat_add_one, Set.prod_iUnion,
+    aestronglyMeasurable_iUnion_iff]
+  intro m; rw [restrict_univ_prod_twoPhase]; exact hg m
+
+private lemma ae_twoPhase_ne_diag {n : ℕ} (hn : 1 ≤ n) :
+    ∀ᵐ q : TwoPhase n ∂volume, q.2.1 ≠ q.1.1 := by
+  have h_bot : (⊥ : Submodule ℝ (RVec n)) ≠ ⊤ := fun h_top ↦ by
+    have h_rank : Module.finrank ℝ (⊥ : Submodule ℝ (RVec n)) = 0 := finrank_bot ℝ _
+    rw [h_top, finrank_top, finrank_euclideanSpace_fin] at h_rank; omega
+  have h_pt : ∀ x₀ : RVec n, volume ({x₀} : Set (RVec n)) = 0 := fun x₀ ↦ by
+    rw [← show ((fun x : RVec n ↦ x + -x₀) ⁻¹' ({(0 : RVec n)} : Set _)) = {x₀} by
+      ext x; simp [eq_comm], measure_preimage_add_right]
+    simpa using Measure.addHaar_submodule volume (⊥ : Submodule ℝ (RVec n)) h_bot
+  rw [ae_iff]; simp only [ne_eq, Decidable.not_not]
+  rw [Measure.volume_eq_prod, Measure.prod_apply
+    ((isClosed_eq continuous_snd.fst continuous_fst.fst).measurableSet)]
+  refine (lintegral_congr_ae (Filter.Eventually.of_forall fun p₀ : Phase n ↦ ?_)).trans
+    lintegral_zero
+  rw [show Prod.mk p₀ ⁻¹' {q : TwoPhase n | q.2.1 = q.1.1} =
+      ({p₀.1} : Set (RVec n)) ×ˢ (Set.univ : Set (RVec n)) by ext p₁; simp,
+    Measure.volume_eq_prod, Measure.prod_prod, h_pt p₀.1, zero_mul]
+
 private lemma measurable_angle_of_measurable {n : ℕ} {α : Type*} [MeasurableSpace α]
     {u v : α → RVec n} (hu : Measurable u) (hv : Measurable v) :
     Measurable (fun a ↦ InnerProductGeometry.angle (u a) (v a)) :=
   Real.continuous_arccos.measurable.comp
     ((isBoundedBilinearMap_inner.continuous.measurable.comp (hu.prodMk hv)).div
       (hu.norm.mul hv.norm))
-private lemma measurable_sin_sq_angle {n : ℕ} {α : Type*} [MeasurableSpace α]
-    {u v : α → RVec n} (hu : Measurable u) (hv : Measurable v) :
-    Measurable (fun a ↦ Real.sin (InnerProductGeometry.angle (u a) (v a)) ^ 2) :=
-  (Real.continuous_sin.measurable.comp (measurable_angle_of_measurable hu hv)).pow_const 2
-private lemma measurable_regRadialInner_of_measurable {n : ℕ} {α : Type*} [MeasurableSpace α]
-    (ε : ℝ) {u v : α → RVec n} (hu : Measurable u) (hv : Measurable v) :
-    Measurable (fun a ↦ regRadialInner ε (u a) (v a)) :=
-  (Real.continuous_sqrt.measurable.comp ((hu.norm.pow_const 2).add measurable_const)).inv.mul
-    (isBoundedBilinearMap_inner.continuous.measurable.comp (hu.prodMk hv))
-private lemma measurable_regBulkWeight_of_measurable {n : ℕ} {α : Type*} [MeasurableSpace α]
-    (ε : ℝ) {u v : α → RVec n} (hu : Measurable u) (hv : Measurable v) :
-    Measurable (fun a ↦ regBulkWeight ε (u a) (v a)) :=
-  (((hu.norm.pow_const 2).mul (hv.norm.pow_const 2)).mul (measurable_sin_sq_angle hu hv)).div
-    ((Real.continuous_sqrt.measurable.comp ((hu.norm.pow_const 2).add measurable_const)).pow_const
-      3)
-private lemma measurable_regDerivWeight_of_measurable {n : ℕ} {α : Type*} [MeasurableSpace α]
-    (ε : ℝ) {u v : α → RVec n} (hu : Measurable u) (hv : Measurable v) :
-    Measurable (fun a ↦ regDerivWeight ε (u a) (v a)) :=
-  ((((hu.norm.pow_const 2).mul (hv.norm.pow_const 2)).mul (measurable_sin_sq_angle hu hv)).add
-    (measurable_const.mul (hv.norm.pow_const 2))).div
-    ((Real.continuous_sqrt.measurable.comp ((hu.norm.pow_const 2).add measurable_const)).pow_const
-      3)
-private lemma measurable_bulkWeight_of_measurable {n : ℕ} {α : Type*} [MeasurableSpace α]
-    {u v : α → RVec n} (hu : Measurable u) (hv : Measurable v) :
-    Measurable (fun a ↦ bulkWeight (u a) (v a)) :=
-  (hu.norm.inv.mul (hv.norm.pow_const 2)).mul (measurable_sin_sq_angle hu hv)
-private lemma intervalIntegrable_of_bound_const {g : ℝ → ℝ} {T C : ℝ} (hT : 0 ≤ T)
-    (hm : AEStronglyMeasurable g (volume.restrict (Set.Ioc 0 T)))
-    (hb : ∀ s ∈ Set.Ioc 0 T, ‖g s‖ ≤ C) : IntervalIntegrable g volume 0 T := by
-  refine IntervalIntegrable.mono_fun' (g := fun _ ↦ C) intervalIntegrable_const
-    (by rwa [Set.uIoc_of_le hT]) ?_
-  change ∀ᵐ s ∂volume.restrict (Set.uIoc 0 T), ‖g s‖ ≤ C
-  rw [MeasureTheory.ae_restrict_iff' measurableSet_uIoc, Set.uIoc_of_le hT]
-  exact Filter.Eventually.of_forall hb
-private lemma char_trajectory_le {n : ℕ} {I : KOp n} {f : RVec n → RVec n → ℝ → ℝ}
-    (hsol : IsMesoscopicSolution I f) {T : ℝ} (hT : 0 ≤ T) {G : Phase n → ℝ}
-    (hG_bound : ∀ p, ∀ s ∈ Set.Icc (0 : ℝ) T, |I f (p.1 + s • p.2) p.2 s| ≤ G p)
-    (p : Phase n) {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) T) :
-    f (p.1 + s • p.2) p.2 s ≤ f p.1 p.2 0 + T * G p := by
-  have hint : IntervalIntegrable (fun r ↦ I f (p.1 + r • p.2) p.2 r) volume 0 s :=
-    intervalIntegrable_of_bound_const hs.1
-      (hsol.2.2.2.1.comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable
-      fun r hr ↦ by rw [Real.norm_eq_abs]; exact hG_bound p r ⟨hr.1.le, hr.2.trans hs.2⟩
-  rw [hsol.2.2.1.integral_eq p.1 p.2 hs.1 hint]
-  have h_norm := intervalIntegral.norm_integral_le_of_norm_le_const (a := (0 : ℝ)) (b := s)
-    (C := G p) fun r hr ↦ by
-      rw [Set.uIoc_of_le hs.1] at hr; rw [Real.norm_eq_abs]
-      exact hG_bound p r ⟨hr.1.le, hr.2.trans hs.2⟩
-  rw [sub_zero, abs_of_nonneg hs.1, Real.norm_eq_abs] at h_norm
-  linarith [(le_abs_self _).trans h_norm,
-    mul_le_mul_of_nonneg_right hs.2 ((abs_nonneg _).trans (hG_bound p 0 ⟨le_rfl, hT⟩))]
-private lemma aestronglyMeasurable_charShift_prod {n : ℕ} {I : KOp n}
-    {f : RVec n → RVec n → ℝ → ℝ} (hsol : IsMesoscopicSolution I f) {T : ℝ} (hT : 0 ≤ T) :
-    AEStronglyMeasurable (fun q : Phase n × ℝ ↦ f (q.1.1 + q.2 • q.1.2) q.1.2 q.2)
-      (volume.prod (volume.restrict (Set.Ioc (0 : ℝ) T))) := by
-  obtain ⟨G₁, _, _, hG₁_bound⟩ := hsol.2.2.2.2.1 T hT
-  have h_ind_meas : Measurable (fun r : (Phase n × ℝ) × ℝ ↦
-      (Set.Ioc (0 : ℝ) r.1.2).indicator (fun s ↦ I f (r.1.1.1 + s • r.1.1.2) r.1.1.2 s) r.2) :=
-    (hsol.2.2.2.1.comp ((measurable_fst.comp measurable_fst).prodMk measurable_snd)).indicator
-      ((measurableSet_lt measurable_const measurable_snd).inter
-        (measurableSet_le measurable_snd (measurable_snd.comp measurable_fst)))
-  refine (hsol.2.2.2.2.2.1.aestronglyMeasurable.comp_fst.add
-    (h_ind_meas.stronglyMeasurable.integral_prod_right' (ν := volume)).aestronglyMeasurable).congr
-    ((Measure.quasiMeasurePreserving_snd.ae (ae_restrict_mem measurableSet_Ioc)).mono fun q hq ↦ ?_)
-  dsimp only [Pi.add_apply]
-  have hint : IntervalIntegrable (fun s ↦ I f (q.1.1 + s • q.1.2) q.1.2 s) volume 0 q.2 :=
-    intervalIntegrable_of_bound_const hq.1.le
-      (hsol.2.2.2.1.comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable
-      fun s hs ↦ by rw [Real.norm_eq_abs]; exact hG₁_bound q.1 s ⟨hs.1.le, hs.2.trans hq.2⟩
-  rw [hsol.2.2.1.integral_eq q.1.1 q.1.2 hq.1.le hint,
-    intervalIntegral.integral_of_le hq.1.le, integral_indicator measurableSet_Ioc]
-private lemma aestronglyMeasurable_eval_prod {n : ℕ} {I : KOp n} {f : RVec n → RVec n → ℝ → ℝ}
-    (hsol : IsMesoscopicSolution I f) {T : ℝ} (hT : 0 ≤ T) :
-    AEStronglyMeasurable (fun q : Phase n × ℝ ↦ f q.1.1 q.1.2 q.2)
-      (volume.prod (volume.restrict (Set.Ioc (0 : ℝ) T))) := by
-  have h_mp := measurePreserving_fiberProd (ν := volume.restrict (Set.Ioc (0 : ℝ) T))
-    (fun (t : ℝ) (p : Phase n) ↦ (p.1 + (-t) • p.2, p.2)) (by fun_prop)
-    (fun t ↦ measurePreserving_charShift (-t))
-  exact ((aestronglyMeasurable_charShift_prod hsol hT).comp_measurePreserving h_mp).congr
-    (Filter.Eventually.of_forall fun q ↦ by simp [neg_smul])
-private lemma aestronglyMeasurable_lift_twoPhase {n : ℕ} {g : Phase n × ℝ → ℝ} {T : ℝ}
-    {proj : TwoPhase n → Phase n} (hproj : QuasiMeasurePreserving proj volume volume)
-    (hg : AEStronglyMeasurable g (volume.prod (volume.restrict (Set.Ioc (0 : ℝ) T)))) :
-    AEStronglyMeasurable (fun r : TwoPhase n × ℝ ↦ g (proj r.1, r.2))
-      (volume.prod (volume.restrict (Set.Ioc (0 : ℝ) T))) := by
-  exact hg.comp_quasiMeasurePreserving (hproj.prodMap (QuasiMeasurePreserving.id _))
-private lemma integrable_mul_one_add_norm_sq {n : ℕ} {G : Phase n → ℝ}
-    (hG : Integrable G volume) (hG_en : Integrable (fun p : Phase n ↦ G p * ‖p.2‖ ^ 2) volume) :
-    Integrable (fun p : Phase n ↦ G p * (1 + ‖p.2‖ ^ 2)) volume :=
-  (hG.add hG_en).congr (Filter.Eventually.of_forall fun p ↦ by simp only [Pi.add_apply]; ring)
-private lemma integrable_twoPhase_charMajorant {n : ℕ} {I : KOp n}
-    {f : RVec n → RVec n → ℝ → ℝ} (hsol : IsMesoscopicSolution I f) {T : ℝ} (hT : 0 ≤ T) :
-    ∃ H : Phase n → ℝ, Integrable (fun p : Phase n ↦ H p * (1 + ‖p.2‖ ^ 2)) volume ∧
-      ∀ (p : Phase n) (s : ℝ), s ∈ Set.Icc (0 : ℝ) T →
-        0 ≤ f (p.1 + s • p.2) p.2 s ∧ f (p.1 + s • p.2) p.2 s ≤ H p := by
-  obtain ⟨G, hG, hG_en, hG_bound⟩ := hsol.2.2.2.2.1 T hT
-  refine ⟨fun p ↦ f p.1 p.2 0 + T * G p, ?_, fun p s hs ↦
-    ⟨hsol.1 (p.1 + s • p.2) p.2 s hs.1, char_trajectory_le hsol hT hG_bound p hs⟩⟩
-  exact ((integrable_mass_plus_energy_slice hsol le_rfl).add
-    ((integrable_mul_one_add_norm_sq hG hG_en).const_mul T)).congr
-    (Filter.Eventually.of_forall fun p ↦ by simp only [Pi.add_apply]; ring)
-private noncomputable abbrev ProdIoc (n : ℕ) (T : ℝ) : Measure (TwoPhase n × ℝ) :=
-  volume.prod (volume.restrict (Set.Ioc (0 : ℝ) T))
-private noncomputable abbrev ProdIoi (n : ℕ) : Measure (TwoPhase n × ℝ) :=
-  volume.prod (volume.restrict (Set.Ioi (0 : ℝ)))
-private noncomputable abbrev MassEnergy {n : ℕ} (f : RVec n → RVec n → ℝ → ℝ) : ℝ :=
-  totalMass f 0 + totalEnergy f 0
-private lemma aestronglyMeasurable_twoPhase_prod_eval {n : ℕ} {I₁ I₂ : KOp n}
-    {f₁ f₂ : RVec n → RVec n → ℝ → ℝ}
-    (hsol₁ : IsMesoscopicSolution I₁ f₁) (hsol₂ : IsMesoscopicSolution I₂ f₂)
-    {T : ℝ} (hT : 0 ≤ T) :
-    AEStronglyMeasurable (fun r : TwoPhase n × ℝ ↦ f₂ r.1.2.1 r.1.2.2 r.2 * f₁ r.1.1.1 r.1.1.2 r.2)
-      (ProdIoc n T) :=
-  (aestronglyMeasurable_lift_twoPhase Measure.quasiMeasurePreserving_snd
-    (aestronglyMeasurable_eval_prod hsol₂ hT)).mul
-    (aestronglyMeasurable_lift_twoPhase Measure.quasiMeasurePreserving_fst
-      (aestronglyMeasurable_eval_prod hsol₁ hT))
-private noncomputable def regInterSnd {n : ℕ} (I₂ : KOp n) (f₂ f₁ : RVec n → RVec n → ℝ → ℝ)
-    (ε : ℝ) (q : TwoPhase n) (s : ℝ) : ℝ :=
-  I₂ f₂ (q.2.1 + s • q.2.2) q.2.2 s * f₁ (q.1.1 + s • q.1.2) q.1.2 s *
-    regRadialInner ε ((q.2.1 - q.1.1) + s • (q.2.2 - q.1.2)) (q.2.2 - q.1.2)
-private noncomputable def regInterFst {n : ℕ} (f₂ : RVec n → RVec n → ℝ → ℝ)
-    (I₁ : KOp n) (f₁ : RVec n → RVec n → ℝ → ℝ) (ε : ℝ) (q : TwoPhase n) (s : ℝ) : ℝ :=
-  f₂ (q.2.1 + s • q.2.2) q.2.2 s * I₁ f₁ (q.1.1 + s • q.1.2) q.1.2 s *
-    regRadialInner ε ((q.2.1 - q.1.1) + s • (q.2.2 - q.1.2)) (q.2.2 - q.1.2)
-private noncomputable def regBulkTerm {n : ℕ} (f₂ f₁ : RVec n → RVec n → ℝ → ℝ)
-    (ε : ℝ) (q : TwoPhase n) (s : ℝ) : ℝ :=
-  f₂ (q.2.1 + s • q.2.2) q.2.2 s * f₁ (q.1.1 + s • q.1.2) q.1.2 s *
-    regDerivWeight ε ((q.2.1 - q.1.1) + s • (q.2.2 - q.1.2)) (q.2.2 - q.1.2)
-private noncomputable def regFluxTerm {n : ℕ} (f₂ f₁ : RVec n → RVec n → ℝ → ℝ)
-    (ε : ℝ) (q : TwoPhase n) (s : ℝ) : ℝ :=
-  f₂ (q.2.1 + s • q.2.2) q.2.2 s * f₁ (q.1.1 + s • q.1.2) q.1.2 s *
-    regRadialInner ε ((q.2.1 - q.1.1) + s • (q.2.2 - q.1.2)) (q.2.2 - q.1.2)
-private lemma regInterSnd_integral_eq_zero {n : ℕ} {I₁ I₂ : KOp n} {f₁ f₂ : RVec n → RVec n → ℝ → ℝ}
-    (hsol₁ : IsMesoscopicSolution I₁ f₁) (hsol₂ : IsMesoscopicSolution I₂ f₂)
-    {ε T : ℝ} (hε : 0 < ε) (hT : 0 < T) :
-    Integrable (fun r : TwoPhase n × ℝ ↦ regInterSnd I₂ f₂ f₁ ε r.1 r.2) (ProdIoc n T) ∧
-    (∫ q : TwoPhase n, ∫ s in Set.Ioc (0 : ℝ) T, regInterSnd I₂ f₂ f₁ ε q s) = 0 := by
-  obtain ⟨G₂, hG₂, hG₂_en, hG₂_bound⟩ := hsol₂.2.2.2.2.1 T hT.le
-  obtain ⟨H₁, hH₁_int, hH₁_bound⟩ := integrable_twoPhase_charMajorant hsol₁ hT.le
-  have hG₂_me := integrable_mul_one_add_norm_sq hG₂ hG₂_en
-  have h_dom := integrable_twoPhase_prod hG₂_me hH₁_int
-  have h_pt : ∀ (q : TwoPhase n) (s : ℝ), s ∈ Set.Ioc (0 : ℝ) T →
-      ‖regInterSnd I₂ f₂ f₁ ε q s‖ ≤ (G₂ q.2 * (1 + ‖q.2.2‖ ^ 2)) * (H₁ q.1 * (1 + ‖q.1.2‖ ^ 2)) :=
-    fun q s hs ↦ by
-      obtain ⟨hf_nn, hf_le⟩ := hH₁_bound q.1 s (Set.Ioc_subset_Icc_self hs)
-      have hG_b := hG₂_bound q.2 s (Set.Ioc_subset_Icc_self hs)
-      dsimp only [regInterSnd]; rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_of_nonneg hf_nn]
-      exact (mul_le_mul (mul_le_mul hG_b hf_le hf_nn ((abs_nonneg _).trans hG_b))
-        (abs_regRadialInner_le_one_add_sq_mul hε _ q.2.2 q.1.2) (abs_nonneg _)
-        (mul_nonneg ((abs_nonneg _).trans hG_b) (hf_nn.trans hf_le))).trans_eq (by ring)
-  have h_joint : Integrable (fun r : TwoPhase n × ℝ ↦ regInterSnd I₂ f₂ f₁ ε r.1 r.2)
-      (ProdIoc n T) := by
-    have : IsFiniteMeasure (volume.restrict (Set.Ioc (0 : ℝ) T)) := ⟨by simp [Real.volume_Ioc]⟩
-    refine (h_dom.mul_prod (integrable_const (1 : ℝ))).mono'
-      (((hsol₂.2.2.2.1.comp (measurable_fst.snd.prodMk measurable_snd)).aestronglyMeasurable.mul
-        (aestronglyMeasurable_lift_twoPhase Measure.quasiMeasurePreserving_fst
-          (aestronglyMeasurable_charShift_prod hsol₁ hT.le))).mul
-        (measurable_regRadialInner_of_measurable ε
-          (by fun_prop) (by fun_prop)).aestronglyMeasurable)
-      ((Measure.quasiMeasurePreserving_snd.ae (ae_restrict_mem measurableSet_Ioc)).mono
-        fun r hr ↦ by rw [mul_one]; exact h_pt r.1 r.2 hr)
-  refine ⟨h_joint, ?_⟩
-  rw [integral_integral_swap
-    (f := fun (q : TwoPhase n) (s : ℝ) ↦ regInterSnd I₂ f₂ f₁ ε q s) h_joint]
-  refine setIntegral_eq_zero_of_forall_eq_zero fun s hs ↦ ?_
-  have h_shift_eq : (fun q : TwoPhase n ↦ regInterSnd I₂ f₂ f₁ ε q s) = fun q : TwoPhase n ↦
-      I₂ f₂ (q.2.1 + s • q.2.2) q.2.2 s * f₁ (q.1.1 + s • q.1.2) q.1.2 s *
-        regRadialInner ε ((q.2.1 + s • q.2.2) - (q.1.1 + s • q.1.2)) (q.2.2 - q.1.2) :=
-    funext fun q ↦ by
-      dsimp only [regInterSnd]; rw [show (q.2.1 - q.1.1) + s • (q.2.2 - q.1.2) =
-        (q.2.1 + s • q.2.2) - (q.1.1 + s • q.1.2) by module]
-  rw [h_shift_eq, integral_comp_twoCharShift s (fun q : TwoPhase n ↦
-    I₂ f₂ q.2.1 q.2.2 s * f₁ q.1.1 q.1.2 s * regRadialInner ε (q.2.1 - q.1.1) (q.2.2 - q.1.2))]
-  have h_sl : Integrable (fun q : TwoPhase n ↦ I₂ f₂ q.2.1 q.2.2 s * f₁ q.1.1 q.1.2 s *
-      regRadialInner ε (q.2.1 - q.1.1) (q.2.2 - q.1.2)) volume := by
-    refine (integrable_comp_twoCharShift_iff s).mp ?_; rw [← h_shift_eq]
-    have h_f0 : AEStronglyMeasurable (fun q : TwoPhase n ↦ f₁ (q.1.1 + s • q.1.2) q.1.2 s) volume :=
-      (((measurePreserving_charShift s).integrable_comp_emb
-        (charShiftHomeomorph s).measurableEmbedding).mpr
-        (hsol₁.integrable_timeSlice hs.1.le)).aestronglyMeasurable.comp_fst
-    exact h_dom.mono'
-      (((hsol₂.2.2.2.1.comp (measurable_snd.prodMk measurable_const)).aestronglyMeasurable.mul
-        h_f0).mul (measurable_regRadialInner_of_measurable ε
-          (by fun_prop) (by fun_prop)).aestronglyMeasurable)
-      (Filter.Eventually.of_forall fun q ↦ h_pt q s hs)
-  rw [Measure.volume_eq_prod, integral_prod _ h_sl]
-  refine integral_eq_zero_of_ae (Filter.Eventually.of_forall fun p₀ ↦ ?_)
-  have h_p₁_int : Integrable (fun p₁ : Phase n ↦ I₂ f₂ p₁.1 p₁.2 s * f₁ p₀.1 p₀.2 s *
-      regRadialInner ε (p₁.1 - p₀.1) (p₁.2 - p₀.2)) (volume.prod volume) := by
-    rw [← Measure.volume_eq_prod]
-    refine ((measurePreserving_charShift s).integrable_comp_emb
-      (charShiftHomeomorph s).measurableEmbedding).mp ?_
-    refine (hG₂_me.const_mul (f₁ p₀.1 p₀.2 s * (1 + ‖p₀.2‖ ^ 2))).mono'
-      (((hsol₂.2.2.2.1.comp (measurable_id.prodMk measurable_const)).aestronglyMeasurable.mul
-        aestronglyMeasurable_const).mul (measurable_regRadialInner_of_measurable ε
-          (by fun_prop) (by fun_prop)).aestronglyMeasurable)
-      (Filter.Eventually.of_forall fun p₁ ↦ ?_)
-    have hf₀_nn := hsol₁.1 p₀.1 p₀.2 s hs.1.le
-    have hG_b := hG₂_bound p₁ s (Set.Ioc_subset_Icc_self hs)
-    change ‖I₂ f₂ (p₁.1 + s • p₁.2) p₁.2 s * f₁ p₀.1 p₀.2 s *
-      regRadialInner ε ((p₁.1 + s • p₁.2) - p₀.1) (p₁.2 - p₀.2)‖ ≤ _
-    rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_of_nonneg hf₀_nn]
-    exact (mul_le_mul (mul_le_mul_of_nonneg_right hG_b hf₀_nn)
-      (abs_regRadialInner_le_one_add_sq_mul hε _ p₁.2 p₀.2) (abs_nonneg _)
-      (mul_nonneg ((abs_nonneg _).trans hG_b) hf₀_nn)).trans_eq (by ring)
-  change (∫ y : Phase n, I₂ f₂ (p₀, y).2.1 (p₀, y).2.2 s * f₁ (p₀, y).1.1 (p₀, y).1.2 s *
-    regRadialInner ε ((p₀, y).2.1 - (p₀, y).1.1) ((p₀, y).2.2 - (p₀, y).1.2)
-    ∂(volume.prod volume)) = 0
-  rw [integral_prod _ h_p₁_int]
-  refine integral_eq_zero_of_ae (Filter.Eventually.of_forall fun x ↦ ?_)
-  simp_rw [show (fun ξ : RVec n ↦
-      I₂ f₂ x ξ s * f₁ p₀.1 p₀.2 s * regRadialInner ε (x - p₀.1) (ξ - p₀.2)) = fun ξ ↦
-      (f₁ p₀.1 p₀.2 s * (√(‖x - p₀.1‖ ^ 2 + ε ^ 2))⁻¹) *
-        (I₂ f₂ x ξ s * inner ℝ (x - p₀.1) ξ - inner ℝ (x - p₀.1) p₀.2 * I₂ f₂ x ξ s) by
-    ext ξ; dsimp only [regRadialInner]; rw [inner_sub_right]; ring]
-  rw [integral_const_mul, integral_sub (hsol₂.2.1.integrable_inner x (x - p₀.1) hs.1.le)
-      ((hsol₂.2.1.integrable_mass x hs.1.le).const_mul _),
-    integral_const_mul, hsol₂.2.1.integral_inner_eq_zero x (x - p₀.1) hs.1.le,
-    hsol₂.2.1.integral_mass_eq_zero x hs.1.le]
-  simp
-private lemma regInterFst_integral_eq_zero {n : ℕ} {I₁ I₂ : KOp n} {f₁ f₂ : RVec n → RVec n → ℝ → ℝ}
-    (hsol₁ : IsMesoscopicSolution I₁ f₁) (hsol₂ : IsMesoscopicSolution I₂ f₂)
-    {ε T : ℝ} (hε : 0 < ε) (hT : 0 < T) :
-    Integrable (fun r : TwoPhase n × ℝ ↦ regInterFst f₂ I₁ f₁ ε r.1 r.2) (ProdIoc n T) ∧
-    (∫ q : TwoPhase n, ∫ s in Set.Ioc (0 : ℝ) T, regInterFst f₂ I₁ f₁ ε q s) = 0 := by
-  obtain ⟨h_snd, h_zero⟩ := regInterSnd_integral_eq_zero hsol₂ hsol₁ hε hT
-  have h_swap_pt : ∀ (q : TwoPhase n) (s : ℝ),
-      regInterFst f₂ I₁ f₁ ε q s = regInterSnd I₁ f₁ f₂ ε (q.2, q.1) s := fun ⟨p₀, p₁⟩ s ↦ by
-    dsimp only [regInterFst, regInterSnd, regRadialInner]
-    rw [show (p₀.1 - p₁.1) + s • (p₀.2 - p₁.2) = -((p₁.1 - p₀.1) + s • (p₁.2 - p₀.2)) by module,
-      show p₀.2 - p₁.2 = -(p₁.2 - p₀.2) by module,
-      norm_neg, inner_neg_left, inner_neg_right, neg_neg]; ring
-  let swapHomeo : TwoPhase n × ℝ ≃ₜ TwoPhase n × ℝ :=
-    (Homeomorph.prodComm (Phase n) (Phase n)).prodCongr (Homeomorph.refl ℝ)
-  have h_mp : MeasurePreserving swapHomeo (ProdIoc n T) (ProdIoc n T) :=
-    (Measure.measurePreserving_swap (μ := (volume : Measure (Phase n)))
-      (ν := (volume : Measure (Phase n)))).prod (MeasurePreserving.id _)
-  refine ⟨?_, ?_⟩
-  · rw [show (fun r : TwoPhase n × ℝ ↦ regInterFst f₂ I₁ f₁ ε r.1 r.2) =
-        fun r : TwoPhase n × ℝ ↦ regInterSnd I₁ f₁ f₂ ε (r.1.2, r.1.1) r.2 from
-      funext fun r ↦ h_swap_pt r.1 r.2]
-    exact (h_mp.integrable_comp_emb swapHomeo.measurableEmbedding).mpr h_snd
-  · simp_rw [h_swap_pt]; rw [Measure.volume_eq_prod]
-    exact ((Measure.measurePreserving_swap (μ := (volume : Measure (Phase n)))
-      (ν := (volume : Measure (Phase n)))).integral_comp
-      (Homeomorph.prodComm (Phase n) (Phase n)).measurableEmbedding
-      (fun q : TwoPhase n ↦ ∫ s in Set.Ioc (0 : ℝ) T, regInterSnd I₁ f₁ f₂ ε q s)).trans h_zero
-private lemma regFluxTerm_slice_bound {n : ℕ} {I₁ I₂ : KOp n} {f₁ f₂ : RVec n → RVec n → ℝ → ℝ}
-    (hsol₁ : IsMesoscopicSolution I₁ f₁) (hsol₂ : IsMesoscopicSolution I₂ f₂)
-    {ε : ℝ} (hε : 0 < ε) {s : ℝ} (hs : 0 ≤ s) :
-    Integrable (fun q : TwoPhase n ↦ regFluxTerm f₂ f₁ ε q s) volume ∧
-      |∫ q : TwoPhase n, regFluxTerm f₂ f₁ ε q s| ≤ MassEnergy f₂ * MassEnergy f₁ := by
-  have h_dom := integrable_twoPhase_prod (integrable_mass_plus_energy_slice hsol₂ hs)
-    (integrable_mass_plus_energy_slice hsol₁ hs)
-  have h_pt : ∀ q : TwoPhase n, ‖f₂ q.2.1 q.2.2 s * f₁ q.1.1 q.1.2 s *
-      regRadialInner ε (q.2.1 - q.1.1) (q.2.2 - q.1.2)‖ ≤
-      (f₂ q.2.1 q.2.2 s * (1 + ‖q.2.2‖ ^ 2)) * (f₁ q.1.1 q.1.2 s * (1 + ‖q.1.2‖ ^ 2)) := fun q ↦ by
-    have hf_nn := mul_nonneg (hsol₂.1 q.2.1 q.2.2 s hs) (hsol₁.1 q.1.1 q.1.2 s hs)
-    rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg hf_nn]
-    exact (mul_le_mul_of_nonneg_left
-      (abs_regRadialInner_le_one_add_sq_mul hε _ q.2.2 q.1.2) hf_nn).trans_eq (by ring)
-  have h_unshifted : Integrable (fun q : TwoPhase n ↦ f₂ q.2.1 q.2.2 s * f₁ q.1.1 q.1.2 s *
-      regRadialInner ε (q.2.1 - q.1.1) (q.2.2 - q.1.2)) volume :=
-    h_dom.mono' ((integrable_twoPhase_prod (hsol₂.integrable_timeSlice hs)
-      (hsol₁.integrable_timeSlice hs)).aestronglyMeasurable.mul
-      (measurable_regRadialInner_of_measurable ε
-        (by fun_prop) (by fun_prop)).aestronglyMeasurable)
-      (Filter.Eventually.of_forall h_pt)
-  have h_eq : (fun q : TwoPhase n ↦ regFluxTerm f₂ f₁ ε q s) = fun q : TwoPhase n ↦
-      f₂ (q.2.1 + s • q.2.2) q.2.2 s * f₁ (q.1.1 + s • q.1.2) q.1.2 s *
-        regRadialInner ε ((q.2.1 + s • q.2.2) - (q.1.1 + s • q.1.2)) (q.2.2 - q.1.2) :=
-    funext fun q ↦ by
-      dsimp only [regFluxTerm]; rw [show (q.2.1 - q.1.1) + s • (q.2.2 - q.1.2) =
-        (q.2.1 + s • q.2.2) - (q.1.1 + s • q.1.2) by module]
-  refine ⟨by rw [h_eq]; exact (integrable_comp_twoCharShift_iff s).mpr h_unshifted, ?_⟩
-  rw [h_eq, integral_comp_twoCharShift s (fun q : TwoPhase n ↦
-    f₂ q.2.1 q.2.2 s * f₁ q.1.1 q.1.2 s * regRadialInner ε (q.2.1 - q.1.1) (q.2.2 - q.1.2)),
-    ← Real.norm_eq_abs]
-  refine (norm_integral_le_integral_norm _).trans
-    ((integral_mono h_unshifted.norm h_dom h_pt).trans_eq ?_)
-  rw [integral_twoPhase_prod (fun p : Phase n ↦ f₂ p.1 p.2 s * (1 + ‖p.2‖ ^ 2))
-      (fun p : Phase n ↦ f₁ p.1 p.2 s * (1 + ‖p.2‖ ^ 2)),
-    integral_mass_plus_energy_slice hsol₂ hs, integral_mass_plus_energy_slice hsol₁ hs]
-private def unshiftProdHomeomorph {n : ℕ} : TwoPhase n × ℝ ≃ₜ TwoPhase n × ℝ where
-  toFun r := (((r.1.1.1 + (-r.2) • r.1.1.2, r.1.1.2), (r.1.2.1 + (-r.2) • r.1.2.2, r.1.2.2)), r.2)
-  invFun r := (((r.1.1.1 + r.2 • r.1.1.2, r.1.1.2), (r.1.2.1 + r.2 • r.1.2.2, r.1.2.2)), r.2)
-  left_inv r := by ext <;> simp [add_assoc]
-  right_inv r := by ext <;> simp [add_assoc]
-  continuous_toFun := by fun_prop
-  continuous_invFun := by fun_prop
-private lemma measurePreserving_unshiftProd {n : ℕ} (T : ℝ) :
-    MeasurePreserving (unshiftProdHomeomorph (n := n) : TwoPhase n × ℝ → TwoPhase n × ℝ)
-      (ProdIoc n T) (ProdIoc n T) :=
-  measurePreserving_fiberProd (fun t : ℝ ↦ (twoCharShiftHomeomorph (-t) : TwoPhase n → TwoPhase n))
-    unshiftProdHomeomorph.continuous.measurable (fun t ↦ measurePreserving_twoCharShift (-t))
-private lemma aestronglyMeasurable_char_Ioc {n : ℕ} {I : KOp n} {f : RVec n → RVec n → ℝ → ℝ}
-    (hsol : IsMesoscopicSolution I f) (p : Phase n) (T : ℝ) :
-    AEStronglyMeasurable (fun s ↦ f (p.1 + s • p.2) p.2 s)
-      (volume.restrict (Set.Ioc (0 : ℝ) T)) :=
-  (ContinuousOn.aestronglyMeasurable (fun s (hs : s ∈ Set.Icc 0 T) ↦
-    (hsol.2.2.1 p.1 p.2 s hs.1).continuousAt.continuousWithinAt)
-    measurableSet_Icc).mono_measure (Measure.restrict_mono Set.Ioc_subset_Icc_self le_rfl)
-private lemma intervalIntegrable_mul₃_of_bound {a b c : ℝ → ℝ} {T A B C : ℝ} (hT : 0 ≤ T)
-    (ha_m : AEStronglyMeasurable a (volume.restrict (Set.Ioc 0 T)))
-    (hb_m : AEStronglyMeasurable b (volume.restrict (Set.Ioc 0 T)))
-    (hc_m : AEStronglyMeasurable c (volume.restrict (Set.Ioc 0 T)))
-    (ha : ∀ s ∈ Set.Ioc 0 T, |a s| ≤ A) (hb : ∀ s ∈ Set.Ioc 0 T, |b s| ≤ B)
-    (hc : ∀ s ∈ Set.Ioc 0 T, |c s| ≤ C) :
-    IntervalIntegrable (fun s ↦ a s * b s * c s) volume 0 T :=
-  intervalIntegrable_of_bound_const hT ((ha_m.mul hb_m).mul hc_m) fun s hs ↦ by
-    rw [Real.norm_eq_abs, abs_mul, abs_mul]
-    exact mul_le_mul
-      (mul_le_mul (ha s hs) (hb s hs) (abs_nonneg _) ((abs_nonneg _).trans (ha s hs)))
-      (hc s hs) (abs_nonneg _)
-      (mul_nonneg ((abs_nonneg _).trans (ha s hs)) ((abs_nonneg _).trans (hb s hs)))
-private lemma regBulkTerm_ftc {n : ℕ} {I₁ I₂ : KOp n} {f₁ f₂ : RVec n → RVec n → ℝ → ℝ}
-    (hsol₁ : IsMesoscopicSolution I₁ f₁) (hsol₂ : IsMesoscopicSolution I₂ f₂)
-    {ε T : ℝ} (hε : 0 < ε) (hT : 0 < T) {G₁ G₂ H₁ H₂ : Phase n → ℝ}
-    (hG₁ : ∀ p, ∀ s ∈ Set.Icc (0 : ℝ) T, |I₁ f₁ (p.1 + s • p.2) p.2 s| ≤ G₁ p)
-    (hG₂ : ∀ p, ∀ s ∈ Set.Icc (0 : ℝ) T, |I₂ f₂ (p.1 + s • p.2) p.2 s| ≤ G₂ p)
-    (hH₁ : ∀ p, ∀ s ∈ Set.Icc (0 : ℝ) T,
-      0 ≤ f₁ (p.1 + s • p.2) p.2 s ∧ f₁ (p.1 + s • p.2) p.2 s ≤ H₁ p)
-    (hH₂ : ∀ p, ∀ s ∈ Set.Icc (0 : ℝ) T,
-      0 ≤ f₂ (p.1 + s • p.2) p.2 s ∧ f₂ (p.1 + s • p.2) p.2 s ≤ H₂ p)
-    (q : TwoPhase n) :
-    (∫ s in Set.Ioc (0 : ℝ) T, regBulkTerm f₂ f₁ ε q s) =
-      (regFluxTerm f₂ f₁ ε q T - regFluxTerm f₂ f₁ ε q 0) -
-        (∫ s in Set.Ioc (0 : ℝ) T, regInterSnd I₂ f₂ f₁ ε q s) -
-        (∫ s in Set.Ioc (0 : ℝ) T, regInterFst f₂ I₁ f₁ ε q s) := by
-  have h_m₁ := aestronglyMeasurable_char_Ioc hsol₁ q.1 T
-  have h_m₂ := aestronglyMeasurable_char_Ioc hsol₂ q.2 T
-  have h_u : Measurable fun s : ℝ ↦ (q.2.1 - q.1.1) + s • (q.2.2 - q.1.2) := by fun_prop
-  have h_ri_m : AEStronglyMeasurable
-      (fun s ↦ regRadialInner ε ((q.2.1 - q.1.1) + s • (q.2.2 - q.1.2)) (q.2.2 - q.1.2))
-      (volume.restrict (Set.Ioc 0 T)) :=
-    (measurable_regRadialInner_of_measurable ε h_u measurable_const).aestronglyMeasurable
-  have h_ii_snd : IntervalIntegrable (regInterSnd I₂ f₂ f₁ ε q) volume 0 T :=
-    intervalIntegrable_mul₃_of_bound hT.le
-      (hsol₂.2.2.2.1.comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable h_m₁ h_ri_m
-      (fun s hs ↦ hG₂ q.2 s (Set.Ioc_subset_Icc_self hs))
-      (fun s hs ↦ by
-        obtain ⟨nn, _⟩ := hH₁ q.1 s (Set.Ioc_subset_Icc_self hs); rwa [abs_of_nonneg nn])
-      (fun _ _ ↦ abs_regRadialInner_le hε _ _)
-  have h_ii_fst : IntervalIntegrable (regInterFst f₂ I₁ f₁ ε q) volume 0 T :=
-    intervalIntegrable_mul₃_of_bound hT.le h_m₂
-      (hsol₁.2.2.2.1.comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable h_ri_m
-      (fun s hs ↦ by
-        obtain ⟨nn, _⟩ := hH₂ q.2 s (Set.Ioc_subset_Icc_self hs); rwa [abs_of_nonneg nn])
-      (fun s hs ↦ hG₁ q.1 s (Set.Ioc_subset_Icc_self hs))
-      (fun _ _ ↦ abs_regRadialInner_le hε _ _)
-  have h_ii_bulk : IntervalIntegrable (regBulkTerm f₂ f₁ ε q) volume 0 T :=
-    intervalIntegrable_mul₃_of_bound hT.le h_m₂ h_m₁
-      (measurable_regDerivWeight_of_measurable ε h_u
-        (measurable_const (a := q.2.2 - q.1.2))).aestronglyMeasurable
-      (fun s hs ↦ by
-        obtain ⟨nn, _⟩ := hH₂ q.2 s (Set.Ioc_subset_Icc_self hs); rwa [abs_of_nonneg nn])
-      (fun s hs ↦ by
-        obtain ⟨nn, _⟩ := hH₁ q.1 s (Set.Ioc_subset_Icc_self hs); rwa [abs_of_nonneg nn])
-      (fun s _ ↦ by
-        rw [abs_of_nonneg (regDerivWeight_nonneg ε _ _)]; exact regDerivWeight_le hε _ _)
-  have h_deriv : ∀ s ∈ Set.uIcc (0 : ℝ) T, HasDerivAt (regFluxTerm f₂ f₁ ε q)
-      (regInterSnd I₂ f₂ f₁ ε q s + regInterFst f₂ I₁ f₁ ε q s + regBulkTerm f₂ f₁ ε q s) s := by
-    intro s hs; rw [Set.uIcc_of_le hT.le] at hs
-    convert ((hsol₂.2.2.1 q.2.1 q.2.2 s hs.1).mul (hsol₁.2.2.1 q.1.1 q.1.2 s hs.1)).mul
-      (hasDerivAt_regRadialInner hε (q.2.1 - q.1.1) (q.2.2 - q.1.2) s) using 1
-    · rfl
-    · simp only [Pi.mul_apply, regInterSnd, regInterFst, regBulkTerm]; ring
-  have h_ftc_eq := intervalIntegral.integral_eq_sub_of_hasDerivAt h_deriv
-    ((h_ii_snd.add h_ii_fst).add h_ii_bulk)
-  rw [intervalIntegral.integral_add (h_ii_snd.add h_ii_fst) h_ii_bulk,
-    intervalIntegral.integral_add h_ii_snd h_ii_fst, intervalIntegral.integral_of_le hT.le,
-    intervalIntegral.integral_of_le hT.le, intervalIntegral.integral_of_le hT.le] at h_ftc_eq
-  linarith
-private noncomputable def twoPhaseRegBulkIntegrand {n : ℕ}
-    (f₂ f₁ : RVec n → RVec n → ℝ → ℝ) (ε : ℝ) (r : TwoPhase n × ℝ) : ℝ :=
-  f₂ r.1.2.1 r.1.2.2 r.2 * f₁ r.1.1.1 r.1.1.2 r.2 *
-    regBulkWeight ε (r.1.2.1 - r.1.1.1) (r.1.2.2 - r.1.1.2)
-private lemma regBulkTerm_integral_le {n : ℕ} {I₁ I₂ : KOp n} {f₁ f₂ : RVec n → RVec n → ℝ → ℝ}
-    (hsol₁ : IsMesoscopicSolution I₁ f₁) (hsol₂ : IsMesoscopicSolution I₂ f₂)
-    {ε T : ℝ} (hε : 0 < ε) (hT : 0 < T) :
-    Integrable (twoPhaseRegBulkIntegrand f₂ f₁ ε) (ProdIoc n T) ∧
-    (∫ r : TwoPhase n × ℝ, twoPhaseRegBulkIntegrand f₂ f₁ ε r ∂(ProdIoc n T)) ≤
-      2 * (MassEnergy f₂ * MassEnergy f₁) := by
-  obtain ⟨G₁, _, _, hG₁⟩ := hsol₁.2.2.2.2.1 T hT.le
-  obtain ⟨G₂, _, _, hG₂⟩ := hsol₂.2.2.2.2.1 T hT.le
-  obtain ⟨hSnd_int, hSnd_zero⟩ := regInterSnd_integral_eq_zero hsol₁ hsol₂ hε hT
-  obtain ⟨hFst_int, hFst_zero⟩ := regInterFst_integral_eq_zero hsol₁ hsol₂ hε hT
-  obtain ⟨H₁, hH₁_int, hH₁⟩ := integrable_twoPhase_charMajorant hsol₁ hT.le
-  obtain ⟨H₂, hH₂_int, hH₂⟩ := integrable_twoPhase_charMajorant hsol₂ hT.le
-  have hΦT := regFluxTerm_slice_bound hsol₁ hsol₂ hε hT.le
-  have hΦ0 := regFluxTerm_slice_bound hsol₁ hsol₂ hε le_rfl
-  let B_der : TwoPhase n × ℝ → ℝ := fun r ↦ f₂ r.1.2.1 r.1.2.2 r.2 *
-    f₁ r.1.1.1 r.1.1.2 r.2 * regDerivWeight ε (r.1.2.1 - r.1.1.1) (r.1.2.2 - r.1.1.2)
-  have hB_joint : Integrable (fun r : TwoPhase n × ℝ ↦ regBulkTerm f₂ f₁ ε r.1 r.2)
-      (ProdIoc n T) := by
-    have : IsFiniteMeasure (volume.restrict (Set.Ioc (0 : ℝ) T)) := ⟨by simp [Real.volume_Ioc]⟩
-    refine (((integrable_twoPhase_prod hH₂_int hH₁_int).const_mul (2 * ε⁻¹)).mul_prod
-      (integrable_const (1 : ℝ))).mono'
-      (((aestronglyMeasurable_lift_twoPhase Measure.quasiMeasurePreserving_snd
-          (aestronglyMeasurable_charShift_prod hsol₂ hT.le)).mul
-        (aestronglyMeasurable_lift_twoPhase Measure.quasiMeasurePreserving_fst
-          (aestronglyMeasurable_charShift_prod hsol₁ hT.le))).mul
-        (measurable_regDerivWeight_of_measurable ε
-          (by fun_prop) (by fun_prop)).aestronglyMeasurable)
-      ((Measure.quasiMeasurePreserving_snd.ae (ae_restrict_mem measurableSet_Ioc)).mono
-        fun r hr ↦ ?_)
-    obtain ⟨hf₂_nn, hf₂_le⟩ := hH₂ r.1.2 r.2 (Set.Ioc_subset_Icc_self hr)
-    obtain ⟨hf₁_nn, hf₁_le⟩ := hH₁ r.1.1 r.2 (Set.Ioc_subset_Icc_self hr)
-    let u := (r.1.2.1 - r.1.1.1) + r.2 • (r.1.2.2 - r.1.1.2); let w := r.1.2.2 - r.1.1.2
-    change ‖f₂ _ _ _ * f₁ _ _ _ * regDerivWeight ε u w‖ ≤ _
-    rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_of_nonneg hf₂_nn, abs_of_nonneg hf₁_nn,
-      abs_of_nonneg (regDerivWeight_nonneg ε u w), mul_one]
-    have h_w : regDerivWeight ε u w ≤ 2 * ε⁻¹ * ((1 + ‖r.1.2.2‖ ^ 2) * (1 + ‖r.1.1.2‖ ^ 2)) :=
-      (regDerivWeight_le hε u w).trans ((mul_le_mul_of_nonneg_left
-        (norm_sub_sq_le_two_mul_one_add_sq r.1.2.2 r.1.1.2)
-        (inv_nonneg.mpr hε.le)).trans_eq (by ring))
-    exact (mul_le_mul (mul_le_mul hf₂_le hf₁_le hf₁_nn (hf₂_nn.trans hf₂_le)) h_w
-      (regDerivWeight_nonneg ε u w)
-      (mul_nonneg (hf₂_nn.trans hf₂_le) (hf₁_nn.trans hf₁_le))).trans_eq (by ring)
-  have h_sh_le : (∫ r : TwoPhase n × ℝ, regBulkTerm f₂ f₁ ε r.1 r.2 ∂(ProdIoc n T)) ≤
-      2 * (MassEnergy f₂ * MassEnergy f₁) := by
-    rw [integral_prod _ hB_joint]; simp_rw [regBulkTerm_ftc hsol₁ hsol₂ hε hT hG₁ hG₂ hH₁ hH₂]
-    have hΦ_diff := hΦT.1.sub hΦ0.1
-    have h_sub1 := integral_sub (hΦ_diff.sub hSnd_int.integral_prod_left)
-      hFst_int.integral_prod_left
-    have h_sub2 := integral_sub hΦ_diff hSnd_int.integral_prod_left
-    have h_sub3 := integral_sub hΦT.1 hΦ0.1
-    simp only [Pi.sub_apply] at h_sub1 h_sub2
-    linarith [h_sub1, h_sub2, h_sub3, hSnd_zero, hFst_zero,
-      (abs_le.mp hΦT.2).2, (abs_le.mp hΦ0.2).1]
-  have hψ_mp := measurePreserving_unshiftProd (n := n) T
-  have hψ_comp : ∀ r : TwoPhase n × ℝ,
-      regBulkTerm f₂ f₁ ε (unshiftProdHomeomorph r).1 (unshiftProdHomeomorph r).2 = B_der r :=
-    fun r ↦ by
-      change f₂ ((r.1.2.1 + (-r.2) • r.1.2.2) + r.2 • r.1.2.2) r.1.2.2 r.2 *
-          f₁ ((r.1.1.1 + (-r.2) • r.1.1.2) + r.2 • r.1.1.2) r.1.1.2 r.2 *
-          regDerivWeight ε (((r.1.2.1 + (-r.2) • r.1.2.2) - (r.1.1.1 + (-r.2) • r.1.1.2)) +
-            r.2 • (r.1.2.2 - r.1.1.2)) (r.1.2.2 - r.1.1.2) = _
-      rw [show (r.1.1.1 + (-r.2) • r.1.1.2) + r.2 • r.1.1.2 = r.1.1.1 by module,
-        show (r.1.2.1 + (-r.2) • r.1.2.2) + r.2 • r.1.2.2 = r.1.2.1 by module,
-        show (r.1.2.1 + (-r.2) • r.1.2.2 - (r.1.1.1 + (-r.2) • r.1.1.2)) +
-          r.2 • (r.1.2.2 - r.1.1.2) = r.1.2.1 - r.1.1.1 by module]
-  have hB_pull : Integrable B_der (ProdIoc n T) :=
-    ((hψ_mp.integrable_comp_emb unshiftProdHomeomorph.measurableEmbedding).mpr hB_joint).congr
-      (Filter.Eventually.of_forall hψ_comp)
-  have h_dom_ae : ∀ᵐ r ∂(ProdIoc n T), twoPhaseRegBulkIntegrand f₂ f₁ ε r ≤ B_der r :=
-    (Measure.quasiMeasurePreserving_snd.ae (ae_restrict_mem measurableSet_Ioc)).mono fun r hr ↦
-      mul_le_mul_of_nonneg_left (regBulkWeight_le_regDerivWeight ε _ _)
-        (mul_nonneg (hsol₂.1 r.1.2.1 r.1.2.2 r.2 hr.1.le) (hsol₁.1 r.1.1.1 r.1.1.2 r.2 hr.1.le))
-  have hB0_joint : Integrable (twoPhaseRegBulkIntegrand f₂ f₁ ε) (ProdIoc n T) :=
-    hB_pull.mono' ((aestronglyMeasurable_twoPhase_prod_eval hsol₁ hsol₂ hT.le).mul
-      (measurable_regBulkWeight_of_measurable ε (by fun_prop) (by fun_prop)).aestronglyMeasurable)
-      ((Measure.quasiMeasurePreserving_snd.ae (ae_restrict_mem measurableSet_Ioc)).mono
-        fun r hr ↦ by
-          have hf_nn := mul_nonneg (hsol₂.1 r.1.2.1 r.1.2.2 r.2 hr.1.le)
-            (hsol₁.1 r.1.1.1 r.1.1.2 r.2 hr.1.le)
-          dsimp only [twoPhaseRegBulkIntegrand]
-          rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg hf_nn (regBulkWeight_nonneg ε _ _))]
-          exact mul_le_mul_of_nonneg_left (regBulkWeight_le_regDerivWeight ε _ _) hf_nn)
-  refine ⟨hB0_joint, ((integral_mono_ae hB0_joint hB_pull h_dom_ae).trans_eq ?_).trans h_sh_le⟩
-  rw [← hψ_mp.integral_comp unshiftProdHomeomorph.measurableEmbedding
-    (fun r : TwoPhase n × ℝ ↦ regBulkTerm f₂ f₁ ε r.1 r.2)]
-  exact integral_congr_ae (Filter.Eventually.of_forall fun r ↦ (hψ_comp r).symm)
-private lemma volume_singleton_euclidean_eq_zero {n : ℕ} (hn : 2 ≤ n) (x₀ : RVec n) :
-    volume ({x₀} : Set (RVec n)) = 0 := by
-  have h_bot : (⊥ : Submodule ℝ (RVec n)) ≠ ⊤ := fun h_top ↦ by
-    have h_rank : Module.finrank ℝ (⊥ : Submodule ℝ (RVec n)) = 0 := finrank_bot ℝ _
-    rw [h_top, finrank_top, finrank_euclideanSpace_fin] at h_rank; omega
-  rw [← show ((fun x : RVec n ↦ x + -x₀) ⁻¹' ({(0 : RVec n)} : Set _)) = {x₀} by
-    ext x; simp [eq_comm], measure_preimage_add_right]
-  simpa using Measure.addHaar_submodule volume (⊥ : Submodule ℝ (RVec n)) h_bot
-private lemma twoPhase_diag_volume_zero {n : ℕ} (hn : 2 ≤ n) :
-    volume {q : TwoPhase n | q.2.1 = q.1.1} = 0 := by
-  have hD_meas : MeasurableSet {q : TwoPhase n | q.2.1 = q.1.1} :=
-    (isClosed_eq continuous_snd.fst continuous_fst.fst).measurableSet
-  rw [Measure.volume_eq_prod, Measure.prod_apply hD_meas]
-  refine (lintegral_congr_ae (Filter.Eventually.of_forall fun p₀ : Phase n ↦ ?_)).trans
-    lintegral_zero
-  rw [show Prod.mk p₀ ⁻¹' {q : TwoPhase n | q.2.1 = q.1.1} =
-      ({p₀.1} : Set (RVec n)) ×ˢ (Set.univ : Set (RVec n)) by ext p₁; simp,
-    Measure.volume_eq_prod, Measure.prod_prod, volume_singleton_euclidean_eq_zero hn p₀.1, zero_mul]
-private lemma ae_twoPhase_ne_diag {n : ℕ} (hn : 2 ≤ n) :
-    ∀ᵐ q : TwoPhase n ∂volume, q.2.1 ≠ q.1.1 := by
-  rw [ae_iff]; simpa [ne_eq] using twoPhase_diag_volume_zero hn
-private lemma tendsto_regBulkWeight_zero {n : ℕ} {u : RVec n} (hu : u ≠ 0) (w : RVec n) :
-    Tendsto (fun k : ℕ ↦ regBulkWeight (((k : ℝ) + 1)⁻¹) u w) atTop (nhds (bulkWeight u w)) := by
-  have h_eps : Tendsto (fun k : ℕ ↦ ((k : ℝ) + 1)⁻¹) atTop (nhds 0) :=
-    tendsto_inv_atTop_zero.comp (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds)
-  have h_sq : Tendsto (fun k : ℕ ↦ ‖u‖ ^ 2 + (((k : ℝ) + 1)⁻¹) ^ 2) atTop (nhds (‖u‖ ^ 2)) := by
-    simpa using tendsto_const_nhds.add (h_eps.pow 2)
-  have h_sqrt : Tendsto (fun k : ℕ ↦ √(‖u‖ ^ 2 + (((k : ℝ) + 1)⁻¹) ^ 2)) atTop (nhds ‖u‖) := by
-    have h_s := (Real.continuous_sqrt.tendsto (‖u‖ ^ 2)).comp h_sq
-    rwa [Real.sqrt_sq (norm_nonneg u)] at h_s
-  have hu_pos : 0 < ‖u‖ := norm_pos_iff.mpr hu
-  have h_div : Tendsto (fun k : ℕ ↦ regBulkWeight (((k : ℝ) + 1)⁻¹) u w) atTop
-      (nhds (‖u‖ ^ 2 * ‖w‖ ^ 2 * Real.sin (InnerProductGeometry.angle u w) ^ 2 / ‖u‖ ^ 3)) :=
-    tendsto_const_nhds.div (h_sqrt.pow 3) (pow_ne_zero 3 hu_pos.ne')
-  convert h_div using 2; dsimp only [bulkWeight]; field_simp [hu_pos.ne']
-private lemma restrict_univ_prod_twoPhase {n : ℕ} (s : Set ℝ) :
-    (volume.restrict (Set.univ ×ˢ s) : Measure (TwoPhase n × ℝ)) =
-      volume.prod (volume.restrict s) := by
-  rw [Measure.volume_eq_prod, ← Measure.prod_restrict, Measure.restrict_univ]
-private lemma iUnion_Ioc_nat_add_one :
-    (⋃ m : ℕ, Set.Ioc (0 : ℝ) ((m : ℝ) + 1)) = Set.Ioi (0 : ℝ) := by
-  ext t; simp only [Set.mem_iUnion, Set.mem_Ioc, Set.mem_Ioi]
-  exact ⟨fun ⟨_, ht, _⟩ ↦ ht, fun ht ↦ let ⟨m, hm⟩ := exists_nat_gt t; ⟨m, ht, by linarith⟩⟩
-private lemma aestronglyMeasurable_twoPhase_Ioi_of_Ioc {n : ℕ} {g : TwoPhase n × ℝ → ℝ}
-    (hg : ∀ m : ℕ, AEStronglyMeasurable g (ProdIoc n ((m : ℝ) + 1))) :
-    AEStronglyMeasurable g (ProdIoi n) := by
-  dsimp only [ProdIoi]
-  rw [← restrict_univ_prod_twoPhase, ← iUnion_Ioc_nat_add_one,
-    show (Set.univ ×ˢ ⋃ m : ℕ, Set.Ioc (0 : ℝ) ((m : ℝ) + 1)) =
-      ⋃ m : ℕ, Set.univ ×ˢ Set.Ioc (0 : ℝ) ((m : ℝ) + 1) by ext r; simp,
-    aestronglyMeasurable_iUnion_iff]
-  intro m; rw [restrict_univ_prod_twoPhase]; exact hg m
+
+private noncomputable def bulkWeight {n : ℕ} (u w : RVec n) : ℝ :=
+  ‖u‖⁻¹ * ‖w‖ ^ 2 * Real.sin (InnerProductGeometry.angle u w) ^ 2
+
+private lemma bulkWeight_nonneg {n : ℕ} (u w : RVec n) : 0 ≤ bulkWeight u w := by
+  dsimp only [bulkWeight]; positivity
+
 private noncomputable def twoPhaseBulkIntegrand {n : ℕ}
     (f₂ f₁ : RVec n → RVec n → ℝ → ℝ) (r : TwoPhase n × ℝ) : ℝ :=
   f₂ r.1.2.1 r.1.2.2 r.2 * f₁ r.1.1.1 r.1.1.2 r.2 *
     bulkWeight (r.1.2.1 - r.1.1.1) (r.1.2.2 - r.1.1.2)
-private lemma aestronglyMeasurable_twoPhase_bulk_Ioi {n : ℕ} {I₁ I₂ : KOp n}
-    {f₁ f₂ : RVec n → RVec n → ℝ → ℝ}
-    (hsol₁ : IsMesoscopicSolution I₁ f₁) (hsol₂ : IsMesoscopicSolution I₂ f₂) :
-    AEStronglyMeasurable (twoPhaseBulkIntegrand f₂ f₁) (ProdIoi n) :=
-  aestronglyMeasurable_twoPhase_Ioi_of_Ioc fun _ ↦
-    (aestronglyMeasurable_twoPhase_prod_eval hsol₁ hsol₂ (by positivity)).mul
-      (measurable_bulkWeight_of_measurable (by fun_prop) (by fun_prop)).aestronglyMeasurable
-private lemma lintegral_twoParticleRadialBulk_twoSol_Ioi_le {n : ℕ} (hn : 2 ≤ n)
-    {I₁ I₂ : KOp n} {f₁ f₂ : RVec n → RVec n → ℝ → ℝ}
-    (hsol₁ : IsMesoscopicSolution I₁ f₁) (hsol₂ : IsMesoscopicSolution I₂ f₂) :
-    (∫⁻ r : TwoPhase n × ℝ in Set.univ ×ˢ Set.Ioi (0 : ℝ),
-      ENNReal.ofReal (twoPhaseBulkIntegrand f₂ f₁ r)) ≤
-      ENNReal.ofReal (2 * (MassEnergy f₂ * MassEnergy f₁)) := by
-  let g := twoPhaseBulkIntegrand f₂ f₁
-  have h_meas : AEStronglyMeasurable g (volume.restrict (Set.univ ×ˢ Set.Ioi (0 : ℝ))) := by
-    rw [restrict_univ_prod_twoPhase]; exact aestronglyMeasurable_twoPhase_bulk_Ioi hsol₁ hsol₂
-  let ψ_m : ℕ → TwoPhase n × ℝ → ENNReal := fun m ↦
-    (Set.univ ×ˢ Set.Ioc (0 : ℝ) ((m : ℝ) + 1)).indicator (fun r ↦ ENNReal.ofReal (g r))
-  have h_sup_eq : (∫⁻ r, ENNReal.ofReal (g r) ∂volume.restrict (Set.univ ×ˢ Set.Ioi (0 : ℝ))) =
-      ∫⁻ r, ⨆ m : ℕ, ψ_m m r ∂volume.restrict (Set.univ ×ˢ Set.Ioi (0 : ℝ)) := by
-    refine lintegral_congr_ae ((ae_restrict_mem (MeasurableSet.univ.prod measurableSet_Ioi)).mono
-      fun r hr ↦ ?_)
-    obtain ⟨m, hm⟩ := exists_nat_gt r.2; refine le_antisymm ?_ (iSup_le fun k ↦ ?_)
-    · have hm_mem : r ∈ Set.univ ×ˢ Set.Ioc (0 : ℝ) ((m : ℝ) + 1) :=
-        ⟨Set.mem_univ _, ⟨hr.2, by linarith⟩⟩
-      exact (Set.indicator_of_mem hm_mem (f := fun r ↦ ENNReal.ofReal (g r))).symm.trans_le
-        (le_iSup (fun k ↦ ψ_m k r) m)
-    · by_cases hk : r ∈ Set.univ ×ˢ Set.Ioc (0 : ℝ) ((k : ℝ) + 1)
-      · simp [ψ_m, hk]
-      · simp [ψ_m, hk]
-  have h_iSup_swap :
-      (∫⁻ r, ⨆ m : ℕ, ψ_m m r ∂volume.restrict (Set.univ ×ˢ Set.Ioi (0 : ℝ))) =
-        ⨆ m : ℕ, ∫⁻ r, ψ_m m r ∂volume.restrict (Set.univ ×ˢ Set.Ioi (0 : ℝ)) :=
-    lintegral_iSup'
-      (fun m ↦ (ENNReal.measurable_ofReal.comp_aemeasurable h_meas.aemeasurable).indicator
-        (MeasurableSet.univ.prod measurableSet_Ioc))
-      (Filter.Eventually.of_forall fun r m k hmk ↦ by
-        by_cases hm : r ∈ Set.univ ×ˢ Set.Ioc (0 : ℝ) ((m : ℝ) + 1)
-        · have hk : r ∈ Set.univ ×ˢ Set.Ioc (0 : ℝ) ((k : ℝ) + 1) :=
-            ⟨Set.mem_univ _, ⟨hm.2.1, by have := Nat.cast_le (α := ℝ).mpr hmk; linarith [hm.2.2]⟩⟩
-          simp [ψ_m, hm, hk]
-        · simp [ψ_m, hm])
-  change (∫⁻ r, ENNReal.ofReal (g r) ∂volume.restrict (Set.univ ×ˢ Set.Ioi (0 : ℝ))) ≤ _
-  rw [h_sup_eq, h_iSup_swap]; refine iSup_le fun m ↦ ?_; dsimp only [ψ_m]
-  rw [lintegral_indicator (MeasurableSet.univ.prod measurableSet_Ioc),
-    Measure.restrict_restrict (MeasurableSet.univ.prod measurableSet_Ioc),
-    Set.inter_eq_left.mpr (Set.prod_mono_right Set.Ioc_subset_Ioi_self),
-    restrict_univ_prod_twoPhase]
-  let T : ℝ := (m : ℝ) + 1; have hT : 0 < T := by positivity
-  let B_k : ℕ → TwoPhase n × ℝ → ℝ := fun k ↦ twoPhaseRegBulkIntegrand f₂ f₁ (((k : ℝ) + 1)⁻¹)
-  have h_ae_lim : ∀ᵐ r ∂(ProdIoc n T),
-      Tendsto (fun k : ℕ ↦ ENNReal.ofReal (B_k k r)) atTop (nhds (ENNReal.ofReal (g r))) :=
-    ((Measure.quasiMeasurePreserving_fst (μ := (volume : Measure (TwoPhase n)))
-      (ν := volume.restrict (Set.Ioc (0 : ℝ) T))).ae (ae_twoPhase_ne_diag hn)).mono
-      fun r hr_ne ↦ ENNReal.continuous_ofReal.continuousAt.tendsto.comp
-        (tendsto_const_nhds.mul (tendsto_regBulkWeight_zero (sub_ne_zero.mpr hr_ne) _))
-  rw [lintegral_congr_ae (h_ae_lim.mono fun r hr ↦ hr.liminf_eq.symm)]
-  refine (lintegral_liminf_le' fun k ↦ ENNReal.measurable_ofReal.comp_aemeasurable
-    (regBulkTerm_integral_le hsol₁ hsol₂ (inv_pos.mpr (Nat.cast_add_one_pos k))
-      hT).1.aemeasurable).trans
-    (liminf_le_of_le ⟨⊥, Filter.Eventually.of_forall fun _ ↦ bot_le⟩ fun b hb ↦ ?_)
-  obtain ⟨k, hk⟩ := hb.exists
-  obtain ⟨hBk_int, hBk_le⟩ :=
-    regBulkTerm_integral_le hsol₁ hsol₂ (inv_pos.mpr (Nat.cast_add_one_pos k)) hT
-  have hBk_nn : 0 ≤ᵐ[ProdIoc n T] B_k k :=
-    (Measure.quasiMeasurePreserving_snd.ae (ae_restrict_mem measurableSet_Ioc)).mono
-      fun r hr ↦ mul_nonneg (mul_nonneg (hsol₂.1 r.1.2.1 r.1.2.2 r.2 hr.1.le)
-        (hsol₁.1 r.1.1.1 r.1.1.2 r.2 hr.1.le)) (regBulkWeight_nonneg _ _ _)
-  refine hk.trans ?_; change (∫⁻ r : TwoPhase n × ℝ, ENNReal.ofReal (B_k k r) ∂(ProdIoc n T)) ≤ _
-  rw [← ofReal_integral_eq_lintegral_ofReal hBk_int hBk_nn]; exact ENNReal.ofReal_le_ofReal hBk_le
-private lemma integrableOn_twoParticleRadialBulk_twoSol_Ioi {n : ℕ} (hn : 2 ≤ n)
-    {I₁ I₂ : KOp n} {f₁ f₂ : RVec n → RVec n → ℝ → ℝ}
-    (hsol₁ : IsMesoscopicSolution I₁ f₁) (hsol₂ : IsMesoscopicSolution I₂ f₂) :
-    IntegrableOn (twoPhaseBulkIntegrand f₂ f₁) (Set.univ ×ˢ Set.Ioi (0 : ℝ)) volume ∧
-    (∫ r : TwoPhase n × ℝ in Set.univ ×ˢ Set.Ioi (0 : ℝ), twoPhaseBulkIntegrand f₂ f₁ r) ≤
-      2 * (MassEnergy f₂ * MassEnergy f₁) := by
-  have h_meas : AEStronglyMeasurable (twoPhaseBulkIntegrand f₂ f₁)
-      (volume.restrict (Set.univ ×ˢ Set.Ioi (0 : ℝ))) := by
-    rw [restrict_univ_prod_twoPhase]; exact aestronglyMeasurable_twoPhase_bulk_Ioi hsol₁ hsol₂
-  have h_nn : ∀ᵐ r : TwoPhase n × ℝ ∂(volume.restrict (Set.univ ×ˢ Set.Ioi (0 : ℝ))),
-      0 ≤ twoPhaseBulkIntegrand f₂ f₁ r :=
-    (ae_restrict_mem (MeasurableSet.univ.prod measurableSet_Ioi)).mono fun r hr ↦
-      mul_nonneg (mul_nonneg (hsol₂.1 r.1.2.1 r.1.2.2 r.2 hr.2.le)
-        (hsol₁.1 r.1.1.1 r.1.1.2 r.2 hr.2.le)) (bulkWeight_nonneg _ _)
-  have h_lint := lintegral_twoParticleRadialBulk_twoSol_Ioi_le hn hsol₁ hsol₂
-  have h_int : IntegrableOn (twoPhaseBulkIntegrand f₂ f₁) (Set.univ ×ˢ Set.Ioi (0 : ℝ)) volume :=
-    ⟨h_meas, by
-      rw [HasFiniteIntegral, lintegral_congr_ae (h_nn.mono fun r hr ↦ Real.eNorm_of_nonneg hr)]
-      exact lt_of_le_of_lt h_lint ENNReal.ofReal_lt_top⟩
-  have h_me_nn : ∀ {I' : KOp n} {f' : RVec n → RVec n → ℝ → ℝ},
-      IsMesoscopicSolution I' f' → 0 ≤ MassEnergy f' := fun h' ↦
-    add_nonneg (integral_nonneg fun p ↦ h'.1 p.1 p.2 0 le_rfl)
-      (integral_nonneg fun p ↦ mul_nonneg (h'.1 p.1 p.2 0 le_rfl) (sq_nonneg _))
-  refine ⟨h_int, ?_⟩
-  rw [← ENNReal.ofReal_le_ofReal_iff (mul_nonneg (by norm_num)
-      (mul_nonneg (h_me_nn hsol₂) (h_me_nn hsol₁))),
-    ofReal_integral_eq_lintegral_ofReal h_int h_nn]
-  exact h_lint
-
-/-- Space-time integrability on `ℝ^{4n} × (0, ∞)` of the two-particle radial angular dissipation
-integrand in dimension `n ≥ 2`. -/
-theorem IsMesoscopicSolution.integrableOn_twoParticleRadialBulk_Ioi {n : ℕ} (hn : 2 ≤ n)
-    {I : (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) →
-      EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
-    {f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
-    (hsol : IsMesoscopicSolution I f) :
-    IntegrableOn (fun r : ((EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) ×
-        (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n))) × ℝ ↦
-      f r.1.2.1 r.1.2.2 r.2 * f r.1.1.1 r.1.1.2 r.2 *
-        (‖r.1.2.1 - r.1.1.1‖⁻¹ * ‖r.1.2.2 - r.1.1.2‖ ^ 2 *
-          Real.sin (InnerProductGeometry.angle (r.1.2.1 - r.1.1.1) (r.1.2.2 - r.1.1.2)) ^ 2))
-      (Set.univ ×ˢ Set.Ioi (0 : ℝ)) volume :=
-  (integrableOn_twoParticleRadialBulk_twoSol_Ioi hn hsol hsol).1
-
-/-- Global a priori bound `≤ 2 (M(0) + E(0))²` for the two-particle radial angular dissipation
-integral on `ℝ^{4n} × (0, ∞)` in dimension `n ≥ 2`. -/
-theorem IsMesoscopicSolution.twoParticleRadialBulk_Ioi_le {n : ℕ} (hn : 2 ≤ n)
-    {I : (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) →
-      EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
-    {f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
-    (hsol : IsMesoscopicSolution I f) :
-    (∫ r : ((EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) ×
-        (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n))) × ℝ
-        in Set.univ ×ˢ Set.Ioi (0 : ℝ),
-      f r.1.2.1 r.1.2.2 r.2 * f r.1.1.1 r.1.1.2 r.2 *
-        (‖r.1.2.1 - r.1.1.1‖⁻¹ * ‖r.1.2.2 - r.1.1.2‖ ^ 2 *
-          Real.sin (InnerProductGeometry.angle (r.1.2.1 - r.1.1.1) (r.1.2.2 - r.1.1.2)) ^ 2)) ≤
-      2 * (totalMass f 0 + totalEnergy f 0) ^ 2 := by
-  have h := (integrableOn_twoParticleRadialBulk_twoSol_Ioi hn hsol hsol).2
-  dsimp only [twoPhaseBulkIntegrand, bulkWeight, MassEnergy] at h; rwa [← sq] at h
-
-end RadialAngularBulkEstimate
-
-/-! ### Blind-cone complement Morawetz estimate -/
-
-section BlindConeComplementEstimate
 
 /-- Two-particle relative kinetic energy integral over spatial separation `‖x - x₀‖ < R` outside
 the blind cone `blindCone x₀ ξ₀ x c`. -/
-noncomputable def morawetzComplementIntegral {n : ℕ}
+@[expose] noncomputable def morawetzComplementIntegral {n : ℕ}
     (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) (R c t : ℝ) : ℝ :=
   ∫ q in {q : (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) ×
       (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) |
@@ -1056,33 +345,36 @@ theorem morawetzComplementIntegral_def {n : ℕ}
           q.2.1 ∈ Metric.ball q.1.1 R ∧ q.2.2 ∉ blindCone q.1.1 q.1.2 q.2.1 c},
         f q.2.1 q.2.2 t * f q.1.1 q.1.2 t * ‖q.2.2 - q.1.2‖ ^ 2 :=
   rfl
+
 private def morawetzComplementSet {n : ℕ} (R c : ℝ) : Set (TwoPhase n) :=
   {q : TwoPhase n | q.2.1 ∈ Metric.ball q.1.1 R ∧ q.2.2 ∉ blindCone q.1.1 q.1.2 q.2.1 c}
+
 private lemma measurableSet_shifted_ball_twoPhase {n : ℕ} (O : RVec n) (R : ℝ) :
-    MeasurableSet {q : TwoPhase n | q.2.1 ∈ Metric.ball (q.1.1 + O) R} := by
-  simp only [Metric.mem_ball]
-  exact (isOpen_lt (continuous_snd.fst.dist (continuous_fst.fst.add continuous_const))
+    MeasurableSet {q : TwoPhase n | q.2.1 ∈ Metric.ball (q.1.1 + O) R} :=
+  (isOpen_lt (continuous_snd.fst.dist (continuous_fst.fst.add continuous_const))
     continuous_const).measurableSet
+
 private lemma measurableSet_ball_twoPhase {n : ℕ} (R : ℝ) :
     MeasurableSet {q : TwoPhase n | q.2.1 ∈ Metric.ball q.1.1 R} := by
   simpa using measurableSet_shifted_ball_twoPhase (n := n) 0 R
+
 private lemma measurableSet_shifted_not_blindCone_twoPhase {n : ℕ} (O : RVec n) (c : ℝ) :
     MeasurableSet {q : TwoPhase n | q.2.2 ∉ blindCone (q.1.1 + O) q.1.2 q.2.1 c} := by
   rw [show {q : TwoPhase n | q.2.2 ∉ blindCone (q.1.1 + O) q.1.2 q.2.1 c} =
       {q : TwoPhase n | InnerProductGeometry.angle (q.2.1 - (q.1.1 + O)) (q.2.2 - q.1.2) ∈
         Set.Icc c (Real.pi - c)} by ext q; simp only [Set.mem_ofPred_eq, not_mem_blindCone]]
   exact (measurable_angle_of_measurable (by fun_prop) (by fun_prop)) isClosed_Icc.measurableSet
+
 private lemma measurableSet_morawetzComplementSet {n : ℕ} (R c : ℝ) :
-    MeasurableSet (morawetzComplementSet (n := n) R c) := by
-  rw [show morawetzComplementSet (n := n) R c = {q : TwoPhase n | q.2.1 ∈ Metric.ball q.1.1 R} ∩
-      {q : TwoPhase n | q.2.2 ∉ blindCone (q.1.1 + 0) q.1.2 q.2.1 c} by
-    ext q; simp [morawetzComplementSet]]
-  exact (measurableSet_ball_twoPhase (n := n) R).inter
-    (measurableSet_shifted_not_blindCone_twoPhase 0 c)
+    MeasurableSet (morawetzComplementSet (n := n) R c) :=
+  (measurableSet_ball_twoPhase (n := n) R).inter (by
+    simpa only [add_zero] using measurableSet_shifted_not_blindCone_twoPhase (n := n) 0 c)
+
 private noncomputable def morawetzComplementIntegrandTwoSol {n : ℕ}
     (f₂ f₁ : RVec n → RVec n → ℝ → ℝ) (R c : ℝ) (r : TwoPhase n × ℝ) : ℝ :=
   (Real.sin c ^ 2 / R) * (morawetzComplementSet (n := n) R c).indicator 1 r.1 *
     (f₂ r.1.2.1 r.1.2.2 r.2 * f₁ r.1.1.1 r.1.1.2 r.2 * ‖r.1.2.2 - r.1.1.2‖ ^ 2)
+
 private lemma morawetzComplementIntegrandTwoSol_le_bulk {n : ℕ} {R c : ℝ} (hR : 0 < R)
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ Real.pi / 2) {f₂ f₁ : RVec n → RVec n → ℝ → ℝ}
     {r : TwoPhase n × ℝ} (hf_nn : 0 ≤ f₂ r.1.2.1 r.1.2.2 r.2 * f₁ r.1.1.1 r.1.1.2 r.2)
@@ -1103,56 +395,71 @@ private lemma morawetzComplementIntegrandTwoSol_le_bulk {n : ℕ} {R c : ℝ} (h
     exact (mul_le_mul_of_nonneg_left h_w hf_nn).trans_eq' (by ring)
   · rw [Set.indicator_of_notMem hq, mul_zero, zero_mul]
     exact mul_nonneg hf_nn (bulkWeight_nonneg _ _)
+
 private noncomputable def morawetzComplementSlice {n : ℕ}
     (f₂ f₁ : RVec n → RVec n → ℝ → ℝ) (R c t : ℝ) : ℝ :=
   (Real.sin c ^ 2 / R) * ∫ q : TwoPhase n in morawetzComplementSet (n := n) R c,
     f₂ q.2.1 q.2.2 t * f₁ q.1.1 q.1.2 t * ‖q.2.2 - q.1.2‖ ^ 2
-private lemma integrable_morawetzComplementTwoSol_Ioi {n : ℕ} (hn : 2 ≤ n)
+
+private lemma integrable_morawetzComplementTwoSol_Ioi {n : ℕ}
     {I₁ I₂ : KOp n} {f₁ f₂ : RVec n → RVec n → ℝ → ℝ}
     (hsol₁ : IsMesoscopicSolution I₁ f₁) (hsol₂ : IsMesoscopicSolution I₂ f₂)
+    (hM : totalMass f₁ 0 = totalMass f₂ 0) (hE : totalEnergy f₁ 0 = totalEnergy f₂ 0)
+    (hV : ∀ i, totalMomentum f₁ 0 i = totalMomentum f₂ 0 i)
     {R c : ℝ} (hR : 0 < R) (hc₀ : 0 ≤ c) (hc₁ : c ≤ Real.pi / 2) :
     IntegrableOn (morawetzComplementSlice f₂ f₁ R c) (Set.Ioi (0 : ℝ)) volume ∧
     (∫ t in Set.Ioi (0 : ℝ), morawetzComplementSlice f₂ f₁ R c t) ≤
-      2 * (MassEnergy f₂ * MassEnergy f₁) := by
-  obtain ⟨h_bulk_on, h_bulk_le⟩ := integrableOn_twoParticleRadialBulk_twoSol_Ioi hn hsol₁ hsol₂
-  rw [IntegrableOn, restrict_univ_prod_twoPhase] at h_bulk_on
-  rw [restrict_univ_prod_twoPhase] at h_bulk_le
-  have h_le_ae : ∀ᵐ r ∂(ProdIoi n),
-      morawetzComplementIntegrandTwoSol f₂ f₁ R c r ≤ twoPhaseBulkIntegrand f₂ f₁ r := by
-    filter_upwards [Measure.quasiMeasurePreserving_snd.ae (ae_restrict_mem measurableSet_Ioi),
-      (Measure.quasiMeasurePreserving_fst (μ := (volume : Measure (TwoPhase n)))
-        (ν := volume.restrict (Set.Ioi (0 : ℝ)))).ae (ae_twoPhase_ne_diag hn)] with r hr hne
-    exact morawetzComplementIntegrandTwoSol_le_bulk hR hc₀ hc₁
-      (mul_nonneg (hsol₂.1 r.1.2.1 r.1.2.2 r.2 hr.le) (hsol₁.1 r.1.1.1 r.1.1.2 r.2 hr.le)) hne
-  have h_int : Integrable (morawetzComplementIntegrandTwoSol f₂ f₁ R c) (ProdIoi n) := by
-    refine h_bulk_on.mono' (aestronglyMeasurable_twoPhase_Ioi_of_Ioc fun _ ↦
-      (aestronglyMeasurable_const.mul
-        (((measurable_const : Measurable (1 : TwoPhase n → ℝ)).indicator
-          (measurableSet_morawetzComplementSet R c)).comp measurable_fst).aestronglyMeasurable).mul
-        ((aestronglyMeasurable_twoPhase_prod_eval hsol₁ hsol₂ (by positivity)).mul
-          ((by fun_prop : Measurable fun r : TwoPhase n × ℝ ↦
-            ‖r.1.2.2 - r.1.1.2‖ ^ 2).aestronglyMeasurable))) ?_
-    filter_upwards [Measure.quasiMeasurePreserving_snd.ae (ae_restrict_mem measurableSet_Ioi),
-      h_le_ae] with r hr _
-    have h_nn : 0 ≤ morawetzComplementIntegrandTwoSol f₂ f₁ R c r :=
-      mul_nonneg (mul_nonneg (by positivity) (Set.indicator_nonneg (fun _ _ ↦ zero_le_one) _))
-        (mul_nonneg (mul_nonneg (hsol₂.1 r.1.2.1 r.1.2.2 r.2 hr.le)
-          (hsol₁.1 r.1.1.1 r.1.1.2 r.2 hr.le)) (sq_nonneg _))
-    rwa [Real.norm_eq_abs, abs_of_nonneg h_nn]
-  have h_slice : ∀ t : ℝ, (∫ q : TwoPhase n, morawetzComplementIntegrandTwoSol f₂ f₁ R c (q, t)) =
-      morawetzComplementSlice f₂ f₁ R c t := fun t ↦ by
-    dsimp only [morawetzComplementIntegrandTwoSol, morawetzComplementSlice]
-    rw [← integral_indicator (measurableSet_morawetzComplementSet R c), ← integral_const_mul]
-    exact integral_congr_ae (Filter.Eventually.of_forall fun q ↦ by
-      by_cases hq : q ∈ morawetzComplementSet R c <;> simp [hq])
-  refine ⟨h_int.integral_prod_right.congr (Filter.Eventually.of_forall h_slice), ?_⟩
-  rw [setIntegral_congr_fun measurableSet_Ioi fun t _ ↦ (h_slice t).symm,
-    ← integral_prod_symm (morawetzComplementIntegrandTwoSol f₂ f₁ R c) h_int]
-  exact (integral_mono_ae h_int h_bulk_on h_le_ae).trans h_bulk_le
+      √(8 * totalMass f₂ 0 ^ 3 * totalEnergy f₂ 0) := by
+  by_cases hn : 1 ≤ n
+  · obtain ⟨h_bulk_on, h_bulk_le⟩ :=
+      integrableOn_twoParticleRadialBulk_twoSol_Ioi hsol₁ hsol₂ hM hE hV
+    rw [IntegrableOn, restrict_univ_prod_twoPhase] at h_bulk_on
+    rw [restrict_univ_prod_twoPhase] at h_bulk_le
+    have h_le_ae : ∀ᵐ r ∂(ProdIoi n),
+        morawetzComplementIntegrandTwoSol f₂ f₁ R c r ≤ twoPhaseBulkIntegrand f₂ f₁ r := by
+      filter_upwards [Measure.quasiMeasurePreserving_snd.ae (ae_restrict_mem measurableSet_Ioi),
+        (Measure.quasiMeasurePreserving_fst (μ := (volume : Measure (TwoPhase n)))
+          (ν := volume.restrict (Set.Ioi (0 : ℝ)))).ae (ae_twoPhase_ne_diag hn)] with r hr hne
+      exact morawetzComplementIntegrandTwoSol_le_bulk hR hc₀ hc₁
+        (mul_nonneg (hsol₂.1 r.1.2.1 r.1.2.2 r.2 hr.le) (hsol₁.1 r.1.1.1 r.1.1.2 r.2 hr.le)) hne
+    have h_ind_m : Measurable (fun r : TwoPhase n × ℝ ↦
+        (morawetzComplementSet (n := n) R c).indicator (1 : TwoPhase n → ℝ) r.1) :=
+      ((measurable_const : Measurable (1 : TwoPhase n → ℝ)).indicator
+        (measurableSet_morawetzComplementSet R c)).comp measurable_fst
+    have h_int : Integrable (morawetzComplementIntegrandTwoSol f₂ f₁ R c) (ProdIoi n) := by
+      refine h_bulk_on.mono' (aestronglyMeasurable_twoPhase_Ioi_of_Ioc fun _ ↦
+        (aestronglyMeasurable_const.mul h_ind_m.aestronglyMeasurable).mul
+          ((aestronglyMeasurable_twoPhase_prod_eval_Ioc hsol₁ hsol₂ (by positivity)).mul
+            ((by fun_prop : Measurable fun r : TwoPhase n × ℝ ↦
+              ‖r.1.2.2 - r.1.1.2‖ ^ 2).aestronglyMeasurable))) ?_
+      filter_upwards [Measure.quasiMeasurePreserving_snd.ae (ae_restrict_mem measurableSet_Ioi),
+        h_le_ae] with r hr _
+      have h_nn : 0 ≤ morawetzComplementIntegrandTwoSol f₂ f₁ R c r :=
+        mul_nonneg (mul_nonneg (by positivity) (Set.indicator_nonneg (fun _ _ ↦ zero_le_one) _))
+          (mul_nonneg (mul_nonneg (hsol₂.1 r.1.2.1 r.1.2.2 r.2 hr.le)
+            (hsol₁.1 r.1.1.1 r.1.1.2 r.2 hr.le)) (sq_nonneg _))
+      rwa [Real.norm_eq_abs, abs_of_nonneg h_nn]
+    have h_slice : ∀ t : ℝ, (∫ q : TwoPhase n, morawetzComplementIntegrandTwoSol f₂ f₁ R c (q, t)) =
+        morawetzComplementSlice f₂ f₁ R c t := fun t ↦ by
+      dsimp only [morawetzComplementIntegrandTwoSol, morawetzComplementSlice]
+      rw [← integral_indicator (measurableSet_morawetzComplementSet R c), ← integral_const_mul]
+      exact integral_congr_ae (Filter.Eventually.of_forall fun q ↦ by
+        by_cases hq : q ∈ morawetzComplementSet R c <;> simp [hq])
+    refine ⟨h_int.integral_prod_right.congr (Filter.Eventually.of_forall h_slice), ?_⟩
+    rw [setIntegral_congr_fun measurableSet_Ioi fun t _ ↦ (h_slice t).symm,
+      ← integral_prod_symm (morawetzComplementIntegrandTwoSol f₂ f₁ R c) h_int]
+    exact (integral_mono_ae h_int h_bulk_on h_le_ae).trans h_bulk_le
+  · have hq : ∀ q : TwoPhase n, q.2.2 - q.1.2 = 0 := fun q ↦ by
+      ext i; exact Fin.elim0 ((by omega : n = 0) ▸ i)
+    rw [show morawetzComplementSlice f₂ f₁ R c = 0 from funext fun t ↦ by
+      simp [morawetzComplementSlice, hq]]
+    refine ⟨integrableOn_zero, ?_⟩
+    simp only [Pi.zero_apply, integral_zero]
+    exact Real.sqrt_nonneg _
 
 /-- Time-integrability on `(0, ∞)` of the blind-cone complement Morawetz integral
-(Equation (2.4) `\label{blremoved}`). -/
-theorem IsMesoscopicSolution.integrableOn_morawetzComplementIntegral {n : ℕ} (hn : 2 ≤ n)
+(Equation (2.4)). -/
+theorem IsMesoscopicSolution.integrableOn_morawetzComplementIntegral {n : ℕ}
     {I : (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) →
       EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
     {f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
@@ -1160,21 +467,36 @@ theorem IsMesoscopicSolution.integrableOn_morawetzComplementIntegral {n : ℕ} (
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ Real.pi / 2) :
     IntegrableOn (fun t ↦ (Real.sin c ^ 2 / R) * morawetzComplementIntegral f R c t)
       (Set.Ioi (0 : ℝ)) volume :=
-  (integrable_morawetzComplementTwoSol_Ioi hn hsol hsol hR hc₀ hc₁).1
+  (integrable_morawetzComplementTwoSol_Ioi hsol hsol rfl rfl (fun _ ↦ rfl) hR hc₀ hc₁).1
 
-/-- Blind-cone complement Morawetz estimate over `(0, ∞)` (Equation (2.4) `\label{blremoved}`). -/
-theorem IsMesoscopicSolution.morawetzComplementIntegral_lt {n : ℕ} (hn : 2 ≤ n)
+/-- Blind-cone complement Morawetz estimate over `(0, ∞)` (Equation (2.4)). -/
+theorem IsMesoscopicSolution.morawetzComplementIntegral_lt {n : ℕ}
     {I : (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) →
       EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
     {f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
     (hsol : IsMesoscopicSolution I f) {R c : ℝ} (hR : 0 < R)
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ Real.pi / 2) :
     (∫ t in Set.Ioi (0 : ℝ), (Real.sin c ^ 2 / R) * morawetzComplementIntegral f R c t) <
-      2 * (totalMass f 0 + totalEnergy f 0) ^ 2 + 1 := by
-  have h_le := (integrable_morawetzComplementTwoSol_Ioi hn hsol hsol hR hc₀ hc₁).2
+      (totalMass f 0 + totalEnergy f 0) ^ 2 + 1 := by
+  have h_le :=
+    (integrable_morawetzComplementTwoSol_Ioi hsol hsol rfl rfl (fun _ ↦ rfl) hR hc₀ hc₁).2.trans
+      (sqrt_eight_cube_mul_le (hsol.nonneg_totalMass le_rfl) (hsol.nonneg_totalEnergy le_rfl))
   simp_rw [morawetzComplementIntegral_def]
-  dsimp only [morawetzComplementSlice, morawetzComplementSet, MassEnergy] at h_le
-  rw [← sq] at h_le; linarith
+  dsimp only [morawetzComplementSlice, morawetzComplementSet] at h_le
+  linarith
+
+/-- Strict blind-cone complement Morawetz estimate `< (M(0) + E(0))²` over `(0, ∞)` when
+`0 < M(0)` (Equation (2.4)). -/
+theorem IsMesoscopicSolution.morawetzComplementIntegral_lt_of_pos {n : ℕ}
+    {I : (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) →
+      EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
+    {f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
+    (hsol : IsMesoscopicSolution I f) (hM : 0 < totalMass f 0) {R c : ℝ} (hR : 0 < R)
+    (hc₀ : 0 ≤ c) (hc₁ : c ≤ Real.pi / 2) :
+    (∫ t in Set.Ioi (0 : ℝ), (Real.sin c ^ 2 / R) * morawetzComplementIntegral f R c t) <
+      (totalMass f 0 + totalEnergy f 0) ^ 2 :=
+  (integrable_morawetzComplementTwoSol_Ioi hsol hsol rfl rfl (fun _ ↦ rfl) hR hc₀ hc₁).2.trans_lt
+    (sqrt_eight_cube_mul_lt hM (hsol.nonneg_totalEnergy le_rfl))
 
 end BlindConeComplementEstimate
 
@@ -1184,7 +506,7 @@ section KineticInteractionMorawetz
 
 /-- Explicit constant `W(M, E)` in the kinetic interaction Morawetz estimate depending only on
 initial total mass `M` and total kinetic energy `E`. -/
-noncomputable def interactionMorawetzConstant (M E : ℝ) : ℝ :=
+@[expose] noncomputable def interactionMorawetzConstant (M E : ℝ) : ℝ :=
   (13 / Real.sin morawetzApexAngle ^ 2) * (M + E) ^ 2 + 1
 
 /-- Unfolding identity for `interactionMorawetzConstant`. -/
@@ -1195,12 +517,10 @@ theorem interactionMorawetzConstant_def (M E : ℝ) :
 
 /-- Positivity of the kinetic interaction Morawetz constant `W(M, E)`. -/
 theorem interactionMorawetzConstant_pos (M E : ℝ) : 0 < interactionMorawetzConstant M E := by
-  rw [interactionMorawetzConstant]
-  have h1 : 0 ≤ (13 / Real.sin morawetzApexAngle ^ 2) * (M + E) ^ 2 := by positivity
-  linarith
+  unfold interactionMorawetzConstant; positivity
 
 /-- Two-particle relative kinetic energy integral over spatial separation `‖x - x₀‖ < R`. -/
-noncomputable def interactionMorawetzBallIntegral {n : ℕ}
+@[expose] noncomputable def interactionMorawetzBallIntegral {n : ℕ}
     (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) (R t : ℝ) : ℝ :=
   ∫ q in {q : (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) ×
       (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) |
@@ -1216,31 +536,33 @@ theorem interactionMorawetzBallIntegral_def {n : ℕ}
           q.2.1 ∈ Metric.ball q.1.1 R},
         f q.2.1 q.2.2 t * f q.1.1 q.1.2 t * ‖q.2.2 - q.1.2‖ ^ 2 :=
   rfl
-private def spaceShiftHomeomorph {n : ℕ} (O : RVec n) : Phase n ≃ₜ Phase n where
-  toFun p := (p.1 + O, p.2)
-  invFun p := (p.1 + (-O), p.2)
-  left_inv p := by ext <;> simp [add_assoc]
-  right_inv p := by ext <;> simp [add_assoc]
-  continuous_toFun := by fun_prop
-  continuous_invFun := by fun_prop
+
+private def spaceShiftHomeomorph {n : ℕ} (O : RVec n) : Phase n ≃ₜ Phase n :=
+  ⟨⟨fun p ↦ (p.1 + O, p.2), fun p ↦ (p.1 + (-O), p.2),
+    fun p ↦ by ext <;> simp [add_assoc], fun p ↦ by ext <;> simp [add_assoc]⟩,
+    by fun_prop, by fun_prop⟩
+
 private lemma measurePreserving_spaceShift {n : ℕ} (O : RVec n) :
     MeasurePreserving (spaceShiftHomeomorph O : Phase n → Phase n) volume volume := by
   rw [Measure.volume_eq_prod]
   exact (measurePreserving_add_right volume O).prod (MeasurePreserving.id volume)
+
 private lemma isMesoscopicSolution_spaceShift {n : ℕ} {I : KOp n} {f : RVec n → RVec n → ℝ → ℝ}
     (hsol : IsMesoscopicSolution I f) (O : RVec n) :
     IsMesoscopicSolution (fun g y η t ↦ I (fun x' ξ' s ↦ g (x' + O) ξ' s) (y - O) η t)
       (fun y η t ↦ f (y - O) η t) := by
-  have h_self : (fun x' ξ' s ↦ f ((x' + O) - O) ξ' s) = f := by
-    ext x' ξ' s; simp [add_sub_cancel_right]
+  have h_self : (fun x' ξ' s ↦ f ((x' + O) - O) ξ' s) = f := by ext x' ξ' s; simp
   have h_mp : ∀ {g : Phase n → ℝ}, Integrable g volume →
       Integrable (fun p : Phase n ↦ g (p.1 + (-O), p.2)) volume := fun hg ↦
     ((measurePreserving_spaceShift (-O)).integrable_comp_emb
       (spaceShiftHomeomorph (-O)).measurableEmbedding).mpr hg
   refine ⟨fun y η t ht ↦ hsol.1 (y - O) η t ht,
     fun y t ht ↦ by simp only [h_self]; exact hsol.2.1 (y - O) t ht,
-    fun y η t ht ↦ ?_, ?_, ?_, ?_, ?_⟩
-  · simp only [h_self]; convert hsol.2.2.1 (y - O) η t ht using 1 <;> simp [sub_add_eq_add_sub]
+    fun y η t ht ↦ by
+      simp only [h_self]; convert hsol.2.2.1 (y - O) η t ht using 1 <;> simp [sub_add_eq_add_sub],
+    ?_, ?_, (h_mp hsol.2.2.2.2.2.1).congr (Filter.Eventually.of_forall fun p ↦ by
+      simp [sub_eq_add_neg]),
+    (h_mp hsol.2.2.2.2.2.2).congr (Filter.Eventually.of_forall fun p ↦ by simp [sub_eq_add_neg])⟩
   · simp only [h_self]
     rw [show (fun q : (RVec n × RVec n) × ℝ ↦ I f (q.1.1 + q.2 • q.1.2 - O) q.1.2 q.2) =
         (fun q : (RVec n × RVec n) × ℝ ↦ I f (q.1.1 + q.2 • q.1.2) q.1.2 q.2) ∘
@@ -1251,15 +573,13 @@ private lemma isMesoscopicSolution_spaceShift {n : ℕ} {I : KOp n} {f : RVec n 
     refine ⟨fun p : Phase n ↦ G (p.1 + (-O), p.2), h_mp hG, h_mp hG_en, fun p s hs ↦ ?_⟩
     have h_eq : (p.1 + -O) + s • p.2 = p.1 + s • p.2 - O := by module
     dsimp only; rw [h_self, ← h_eq]; exact hG_bound (p.1 + -O, p.2) s hs
-  · exact (h_mp hsol.2.2.2.2.2.1).congr
-      (Filter.Eventually.of_forall fun p ↦ by simp [sub_eq_add_neg])
-  · exact (h_mp hsol.2.2.2.2.2.2).congr
-      (Filter.Eventually.of_forall fun p ↦ by simp [sub_eq_add_neg])
+
 private noncomputable def shiftedObserverComplementIntegral {n : ℕ}
     (f : RVec n → RVec n → ℝ → ℝ) (O : RVec n) (R c t : ℝ) : ℝ :=
   ∫ q in {q : TwoPhase n |
       q.2.1 ∈ Metric.ball (q.1.1 + O) (2 * R) ∧ q.2.2 ∉ blindCone (q.1.1 + O) q.1.2 q.2.1 c},
     f q.2.1 q.2.2 t * f q.1.1 q.1.2 t * ‖q.2.2 - q.1.2‖ ^ 2
+
 private lemma shiftedObserverComplementIntegral_eq {n : ℕ}
     (f : RVec n → RVec n → ℝ → ℝ) (O : RVec n) (R c t : ℝ) :
     shiftedObserverComplementIntegral f O R c t =
@@ -1277,43 +597,52 @@ private lemma shiftedObserverComplementIntegral_eq {n : ℕ}
   rw [← integral_indicator hS_meas,
     ← integral_indicator (measurableSet_morawetzComplementSet (2 * R) c)]
   conv_rhs => rw [← hφ_mp.integral_comp φ.measurableEmbedding]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun q ↦ ?_); dsimp only
+  refine integral_congr_ae (Filter.Eventually.of_forall fun q ↦ ?_)
+  have hφq : φ q = ((q.1.1 + O, q.1.2), q.2) := rfl
+  change S_O.indicator (fun q ↦ f q.2.1 q.2.2 t * f q.1.1 q.1.2 t * ‖q.2.2 - q.1.2‖ ^ 2) q =
+    (morawetzComplementSet (2 * R) c).indicator
+      (fun q ↦ f q.2.1 q.2.2 t * f (q.1.1 - O) q.1.2 t * ‖q.2.2 - q.1.2‖ ^ 2) (φ q)
   by_cases hq : q ∈ S_O
   · have hq' : φ q ∈ morawetzComplementSet (2 * R) c := by
-      simpa [φ, S_O, spaceShiftHomeomorph, morawetzComplementSet] using hq
-    rw [Set.indicator_of_mem hq, Set.indicator_of_mem hq']
-    simp [φ, spaceShiftHomeomorph, add_sub_cancel_right]
+      simpa [hφq, S_O, morawetzComplementSet] using hq
+    rw [Set.indicator_of_mem hq, Set.indicator_of_mem hq', hφq]; simp [add_sub_cancel_right]
   · have hq' : φ q ∉ morawetzComplementSet (2 * R) c := by
-      simpa [φ, S_O, spaceShiftHomeomorph, morawetzComplementSet] using hq
+      simpa [hφq, S_O, morawetzComplementSet] using hq
     rw [Set.indicator_of_notMem hq, Set.indicator_of_notMem hq']
-private lemma shifted_observer_morawetz_bound {n : ℕ} (hn : 2 ≤ n)
+
+private lemma shifted_observer_morawetz_bound {n : ℕ}
     {I : KOp n} {f : RVec n → RVec n → ℝ → ℝ} (hsol : IsMesoscopicSolution I f)
     (O : RVec n) {R : ℝ} (hR : 0 < R) :
     IntegrableOn (fun t ↦ R⁻¹ * shiftedObserverComplementIntegral f O R morawetzApexAngle t)
       (Set.Ioi (0 : ℝ)) volume ∧
     (∫ t in Set.Ioi (0 : ℝ), R⁻¹ * shiftedObserverComplementIntegral f O R morawetzApexAngle t) ≤
-      (4 / Real.sin morawetzApexAngle ^ 2) * MassEnergy f ^ 2 := by
+      (2 / Real.sin morawetzApexAngle ^ 2) * MassEnergy f ^ 2 := by
   let f_O : RVec n → RVec n → ℝ → ℝ := fun y η s ↦ f (y - O) η s
   have h_sh : ∀ g : Phase n → ℝ, (∫ p : Phase n, g (p.1 + (-O), p.2)) = ∫ p : Phase n, g p :=
     (measurePreserving_spaceShift (-O)).integral_comp
       (spaceShiftHomeomorph (-O)).measurableEmbedding
   have hM_O : totalMass f_O 0 = totalMass f 0 := by
-    rw [totalMass_def, totalMass_def]
-    simpa [f_O, sub_eq_add_neg] using h_sh (fun p ↦ f p.1 p.2 0)
+    simpa [totalMass_def, f_O, sub_eq_add_neg] using h_sh (fun p ↦ f p.1 p.2 0)
   have hE_O : totalEnergy f_O 0 = totalEnergy f 0 := by
-    rw [totalEnergy_def, totalEnergy_def]
-    simpa [f_O, sub_eq_add_neg] using h_sh (fun p ↦ f p.1 p.2 0 * ‖p.2‖ ^ 2)
-  obtain ⟨h_int_O, h_le_O⟩ := integrable_morawetzComplementTwoSol_Ioi hn
-    (isMesoscopicSolution_spaceShift hsol O) hsol (R := 2 * R) (c := morawetzApexAngle)
-    (by positivity) morawetzApexAngle_pos.le morawetzApexAngle_lt_pi_div_two.le
-  dsimp only [MassEnergy] at h_le_O; rw [hM_O, hE_O, ← sq] at h_le_O
+    simpa [totalEnergy_def, f_O, sub_eq_add_neg] using h_sh (fun p ↦ f p.1 p.2 0 * ‖p.2‖ ^ 2)
+  have hV_O : ∀ i, totalMomentum f_O 0 i = totalMomentum f 0 i := fun i ↦ by
+    simpa [totalMomentum_def, f_O, sub_eq_add_neg] using h_sh (fun p ↦ f p.1 p.2 0 * p.2 i)
+  obtain ⟨h_int_O, h_le_O⟩ := integrable_morawetzComplementTwoSol_Ioi
+    (isMesoscopicSolution_spaceShift hsol O) hsol hM_O hE_O hV_O (R := 2 * R)
+    (c := morawetzApexAngle) (by positivity) morawetzApexAngle_pos.le
+    morawetzApexAngle_lt_pi_div_two.le
+  have h_le_sq : (∫ t in Set.Ioi (0 : ℝ),
+      morawetzComplementSlice f f_O (2 * R) morawetzApexAngle t) ≤ MassEnergy f ^ 2 :=
+    h_le_O.trans (sqrt_eight_cube_mul_le (hsol.nonneg_totalMass le_rfl)
+      (hsol.nonneg_totalEnergy le_rfl))
   have h_scale : (fun t : ℝ ↦ R⁻¹ * shiftedObserverComplementIntegral f O R morawetzApexAngle t) =
       fun t : ℝ ↦ (2 / Real.sin morawetzApexAngle ^ 2) *
         morawetzComplementSlice f f_O (2 * R) morawetzApexAngle t := by
     ext t; dsimp only [morawetzComplementSlice, f_O]; rw [shiftedObserverComplementIntegral_eq]
     field_simp [hR.ne', sin_morawetzApexAngle_pos.ne']
   rw [h_scale]; refine ⟨h_int_O.const_mul _, ?_⟩; rw [integral_const_mul]
-  exact (mul_le_mul_of_nonneg_left h_le_O (by positivity)).trans_eq (by ring)
+  exact mul_le_mul_of_nonneg_left h_le_sq (by positivity)
+
 private lemma integrable_twoPhase_relVelSq {n : ℕ} {I : KOp n}
     {f : RVec n → RVec n → ℝ → ℝ} (hsol : IsMesoscopicSolution I f) {t : ℝ} (ht : 0 ≤ t) :
     Integrable (fun q : TwoPhase n ↦
@@ -1328,10 +657,16 @@ private lemma integrable_twoPhase_relVelSq {n : ℕ} {I : KOp n}
   rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg hf_nn, abs_of_nonneg (sq_nonneg _)]
   exact (mul_le_mul_of_nonneg_left (norm_sub_sq_le_two_mul_one_add_sq q.2.2 q.1.2) hf_nn).trans_eq
     (by ring)
+
+private lemma interactionMorawetzBallIntegral_nonneg {n : ℕ} {I : KOp n}
+    {f : RVec n → RVec n → ℝ → ℝ} (hsol : IsMesoscopicSolution I f) {R t : ℝ} (ht : 0 ≤ t) :
+    0 ≤ interactionMorawetzBallIntegral f R t :=
+  setIntegral_nonneg (measurableSet_ball_twoPhase R) fun q _ ↦
+    mul_nonneg (mul_nonneg (hsol.1 q.2.1 q.2.2 t ht) (hsol.1 q.1.1 q.1.2 t ht)) (sq_nonneg _)
+
 private lemma interactionMorawetzBallIntegral_le_three_observers {n : ℕ} (hn : 2 ≤ n)
     {I : KOp n} {f : RVec n → RVec n → ℝ → ℝ} (hsol : IsMesoscopicSolution I f)
     {R t : ℝ} (hR : 0 < R) (ht : 0 ≤ t) :
-    0 ≤ interactionMorawetzBallIntegral f R t ∧
     interactionMorawetzBallIntegral f R t ≤
       shiftedObserverComplementIntegral f (morawetzObserver₁ hn R) R morawetzApexAngle t +
         shiftedObserverComplementIntegral f (morawetzObserver₂ hn R) R morawetzApexAngle t +
@@ -1345,127 +680,182 @@ private lemma interactionMorawetzBallIntegral_le_three_observers {n : ℕ} (hn :
   let B_set : Set (TwoPhase n) := {q | q.2.1 ∈ Metric.ball q.1.1 R}
   let S_obs : RVec n → Set (TwoPhase n) := fun O ↦
     {q | q.2.1 ∈ Metric.ball (q.1.1 + O) (2 * R) ∧ q.2.2 ∉ blindCone (q.1.1 + O) q.1.2 q.2.1 c}
-  have hB_meas : MeasurableSet B_set := measurableSet_ball_twoPhase R
   have hS_meas : ∀ O : RVec n, MeasurableSet (S_obs O) := fun O ↦
     (measurableSet_shifted_ball_twoPhase O (2 * R)).inter
       (measurableSet_shifted_not_blindCone_twoPhase O c)
-  refine ⟨setIntegral_nonneg hB_meas fun q _ ↦ hW_nn q, ?_⟩
-  have h_int_S : ∀ O : RVec n, Integrable ((S_obs O).indicator W) volume := fun O ↦
-    hW_int.indicator (hS_meas O)
-  rw [interactionMorawetzBallIntegral_def, ← integral_indicator hB_meas,
-    shiftedObserverComplementIntegral, ← integral_indicator (hS_meas obs₁),
-    shiftedObserverComplementIntegral, ← integral_indicator (hS_meas obs₂),
-    shiftedObserverComplementIntegral, ← integral_indicator (hS_meas obs₃)]
-  have h_a1 := integral_add (h_int_S obs₁) (h_int_S obs₂)
-  have h_a2 := integral_add ((h_int_S obs₁).add (h_int_S obs₂)) (h_int_S obs₃)
-  have h_mono : (∫ q : TwoPhase n, B_set.indicator W q) ≤
-      ∫ q : TwoPhase n, (((S_obs obs₁).indicator W + (S_obs obs₂).indicator W) +
-        (S_obs obs₃).indicator W) q := by
-    refine integral_mono (hW_int.indicator hB_meas)
-      (((h_int_S obs₁).add (h_int_S obs₂)).add (h_int_S obs₃)) fun q ↦ ?_
-    by_cases hq : q ∈ B_set
+  have h_int_S : ∀ O : RVec n, Integrable ((S_obs O).indicator W) volume :=
+    fun O ↦ hW_int.indicator (hS_meas O)
+  change (∫ q in B_set, W q) ≤
+    (∫ q in S_obs obs₁, W q) + (∫ q in S_obs obs₂, W q) + (∫ q in S_obs obs₃, W q)
+  rw [← integral_indicator (measurableSet_ball_twoPhase R), ← integral_indicator (hS_meas obs₁),
+    ← integral_indicator (hS_meas obs₂), ← integral_indicator (hS_meas obs₃)]
+  refine (integral_mono (hW_int.indicator (measurableSet_ball_twoPhase R))
+    (((h_int_S obs₁).add (h_int_S obs₂)).add (h_int_S obs₃)) fun q ↦ ?_).trans_eq ?_
+  · by_cases hq : q ∈ B_set
     · rw [Set.indicator_of_mem hq]
       obtain ⟨⟨hb₁, hb₂⟩, hb₃⟩ := ball_subset_inter_observer_balls hn hR q.1.1 hq
-      have h_ind_eq : ∀ (O : RVec n), q.2.1 ∈ Metric.ball (q.1.1 + O) (2 * R) →
-          (S_obs O).indicator W q =
-            (blindCone (q.1.1 + O) q.1.2 q.2.1 c)ᶜ.indicator (1 : RVec n → ℝ) q.2.2 * W q := by
-        intro O hb; by_cases hc_mem : q.2.2 ∈ blindCone (q.1.1 + O) q.1.2 q.2.1 c
-        · rw [Set.indicator_of_notMem (fun h : q ∈ S_obs O ↦ h.2 hc_mem),
-            Set.indicator_of_notMem (not_not.mpr hc_mem), zero_mul]
-        · rw [Set.indicator_of_mem (⟨hb, hc_mem⟩ : q ∈ S_obs O),
-            Set.indicator_of_mem (show q.2.2 ∈ _ from hc_mem), Pi.one_apply, one_mul]
-      dsimp only [Pi.add_apply]; rw [h_ind_eq obs₁ hb₁, h_ind_eq obs₂ hb₂, h_ind_eq obs₃ hb₃]
+      have h_ind : ∀ O : RVec n, q.2.1 ∈ Metric.ball (q.1.1 + O) (2 * R) → (S_obs O).indicator W q =
+          (blindCone (q.1.1 + O) q.1.2 q.2.1 c)ᶜ.indicator (1 : RVec n → ℝ) q.2.2 * W q := by
+        intro O hb; by_cases hc : q.2.2 ∈ blindCone (q.1.1 + O) q.1.2 q.2.1 c
+        · have h_not : q ∉ S_obs O := fun h ↦ h.2 hc
+          rw [Set.indicator_of_notMem h_not, Set.indicator_of_notMem (by simp [hc]), zero_mul]
+        · have h_mem : q ∈ S_obs O := ⟨hb, hc⟩
+          rw [Set.indicator_of_mem h_mem, Set.indicator_of_mem hc, Pi.one_apply, one_mul]
+      dsimp only [Pi.add_apply]; rw [h_ind obs₁ hb₁, h_ind obs₂ hb₂, h_ind obs₃ hb₃]
       exact ((one_mul (W q)).symm.trans_le (mul_le_mul_of_nonneg_right
         (one_le_sum_compl_blindCone_indicator hn hR hq q.1.2 q.2.2) (hW_nn q))).trans_eq (by ring)
     · dsimp only [Pi.add_apply]; rw [Set.indicator_of_notMem hq]
       exact add_nonneg (add_nonneg (Set.indicator_nonneg (fun _ _ ↦ hW_nn _) _)
         (Set.indicator_nonneg (fun _ _ ↦ hW_nn _) _)) (Set.indicator_nonneg (fun _ _ ↦ hW_nn _) _)
-  simp only [Pi.add_apply, W] at h_a1 h_a2 h_mono; rw [h_a2, h_a1] at h_mono; exact h_mono
+  · exact (integral_add ((h_int_S obs₁).add (h_int_S obs₂)) (h_int_S obs₃)).trans
+      (congrArg (· + _) (integral_add (h_int_S obs₁) (h_int_S obs₂)))
 
-/-- Kinetic interaction Morawetz time-integrability on `(0, ∞)` (Theorem 2.1 `\label{kime}`). -/
-theorem IsMesoscopicSolution.integrableOn_interactionMorawetz {n : ℕ} (hn : 2 ≤ n)
+private lemma aestronglyMeasurable_ball_relVelSq {n : ℕ} {I : KOp n}
+    {f : RVec n → RVec n → ℝ → ℝ} (hsol : IsMesoscopicSolution I f) (R : ℝ) {T : ℝ}
+    (hT : 0 ≤ T) :
+    AEStronglyMeasurable (fun r : TwoPhase n × ℝ ↦
+        R⁻¹ * ({q : TwoPhase n | q.2.1 ∈ Metric.ball q.1.1 R}.indicator 1 r.1 *
+          (f r.1.2.1 r.1.2.2 r.2 * f r.1.1.1 r.1.1.2 r.2 * ‖r.1.2.2 - r.1.1.2‖ ^ 2)))
+      (ProdIoc n T) :=
+  aestronglyMeasurable_const.mul ((((measurable_const : Measurable (1 : TwoPhase n → ℝ)).indicator
+      (measurableSet_ball_twoPhase R)).comp measurable_fst).aestronglyMeasurable.mul
+    ((aestronglyMeasurable_twoPhase_prod_eval_Ioc hsol hsol hT).mul
+      ((by fun_prop : Measurable fun r : TwoPhase n × ℝ ↦
+        ‖r.1.2.2 - r.1.1.2‖ ^ 2).aestronglyMeasurable)))
+
+private lemma aestronglyMeasurable_interactionMorawetzBall_Ioi {n : ℕ} {I : KOp n}
+    {f : RVec n → RVec n → ℝ → ℝ} (hsol : IsMesoscopicSolution I f) (R : ℝ) :
+    AEStronglyMeasurable (fun t ↦ R⁻¹ * interactionMorawetzBallIntegral f R t)
+      (volume.restrict (Set.Ioi (0 : ℝ))) := by
+  rw [← iUnion_Ioc_nat_add_one, aestronglyMeasurable_iUnion_iff]; intro m
+  refine (AEStronglyMeasurable.integral_prod_right' ((aestronglyMeasurable_ball_relVelSq hsol R
+    (by positivity)).comp_measurePreserving Measure.measurePreserving_swap)).congr
+    (Filter.Eventually.of_forall fun t ↦ ?_)
+  dsimp only [interactionMorawetzBallIntegral]
+  rw [← integral_indicator (measurableSet_ball_twoPhase (n := n) R), ← integral_const_mul]
+  refine integral_congr_ae (Filter.Eventually.of_forall fun q ↦ ?_)
+  dsimp only [Function.comp_apply, Prod.swap_prod_mk]
+  by_cases hq : q ∈ {q : TwoPhase n | q.2.1 ∈ Metric.ball q.1.1 R}
+  · rw [Set.indicator_of_mem hq, Set.indicator_of_mem hq, Pi.one_apply, one_mul]
+  · rw [Set.indicator_of_notMem hq, Set.indicator_of_notMem hq, zero_mul, mul_zero]
+
+private lemma lintegral_ofReal_restrict_eq_iSup {α : Type*} [MeasurableSpace α]
+    {μ : Measure α} {S : Set α} {s : ℕ → Set α}
+    (hs_m : ∀ m, MeasurableSet (s m)) (hs_mono : Monotone s) (hs_sub : ∀ m, s m ⊆ S)
+    (hs_eq : (⋃ m, s m) = S) {g : α → ℝ} (hg : AEMeasurable g (μ.restrict S)) :
+    (∫⁻ x in S, ENNReal.ofReal (g x) ∂μ) = ⨆ m : ℕ, ∫⁻ x in s m, ENNReal.ofReal (g x) ∂μ := by
+  have hS_m : MeasurableSet S := hs_eq ▸ MeasurableSet.iUnion hs_m
+  have h_sup : (fun x ↦ ENNReal.ofReal (g x)) =ᵐ[μ.restrict S]
+      fun x ↦ ⨆ m : ℕ, (s m).indicator (ENNReal.ofReal ∘ g) x :=
+    (ae_restrict_mem hS_m).mono fun x hx ↦ by
+      rw [← hs_eq, Set.mem_iUnion] at hx; obtain ⟨m, hm⟩ := hx
+      have h_le : ENNReal.ofReal (g x) ≤ ⨆ k : ℕ, (s k).indicator (ENNReal.ofReal ∘ g) x := by
+        simpa [hm] using le_iSup (fun k : ℕ ↦ (s k).indicator (ENNReal.ofReal ∘ g) x) m
+      exact le_antisymm h_le (iSup_le fun k ↦ by by_cases hk : x ∈ s k <;> simp [hk])
+  rw [lintegral_congr_ae h_sup, lintegral_iSup'
+    (fun m ↦ (ENNReal.measurable_ofReal.comp_aemeasurable hg).indicator (hs_m m))
+    (Filter.Eventually.of_forall fun x m k hmk ↦ by
+      by_cases hm : x ∈ s m <;> simp [hm, fun h ↦ hs_mono hmk h])]
+  refine iSup_congr fun m ↦ ?_
+  rw [lintegral_indicator (hs_m m), Measure.restrict_restrict (hs_m m),
+    Set.inter_eq_left.mpr (hs_sub m)]; rfl
+
+private lemma interactionMorawetz_Ioi_bound {n : ℕ} {I : KOp n} {f : RVec n → RVec n → ℝ → ℝ}
+    (hsol : IsMesoscopicSolution I f) {R : ℝ} (hR : 0 < R) :
+    IntegrableOn (fun t ↦ R⁻¹ * interactionMorawetzBallIntegral f R t)
+      (Set.Ioi (0 : ℝ)) volume ∧
+    (∫ t in Set.Ioi (0 : ℝ), R⁻¹ * interactionMorawetzBallIntegral f R t) ≤
+      (12 / Real.sin morawetzApexAngle ^ 2) * MassEnergy f ^ 2 := by
+  by_cases hn : 2 ≤ n
+  · obtain ⟨h1, hb1⟩ := shifted_observer_morawetz_bound hsol (morawetzObserver₁ hn R) hR
+    obtain ⟨h2, hb2⟩ := shifted_observer_morawetz_bound hsol (morawetzObserver₂ hn R) hR
+    obtain ⟨h3, hb3⟩ := shifted_observer_morawetz_bound hsol (morawetzObserver₃ hn R) hR
+    have h_pt : ∀ᵐ t ∂(volume.restrict (Set.Ioi (0 : ℝ))),
+        R⁻¹ * interactionMorawetzBallIntegral f R t ≤
+          ((fun t ↦ R⁻¹ * shiftedObserverComplementIntegral f (morawetzObserver₁ hn R)
+              R morawetzApexAngle t) +
+            (fun t ↦ R⁻¹ * shiftedObserverComplementIntegral f (morawetzObserver₂ hn R)
+              R morawetzApexAngle t) +
+            (fun t ↦ R⁻¹ * shiftedObserverComplementIntegral f (morawetzObserver₃ hn R)
+              R morawetzApexAngle t)) t :=
+      (ae_restrict_mem measurableSet_Ioi).mono fun t ht ↦
+        (mul_le_mul_of_nonneg_left (interactionMorawetzBallIntegral_le_three_observers
+          hn hsol hR ht.le) (inv_nonneg.mpr hR.le)).trans_eq (by simp [Pi.add_apply]; ring)
+    have h_int : IntegrableOn (fun t ↦ R⁻¹ * interactionMorawetzBallIntegral f R t)
+        (Set.Ioi (0 : ℝ)) volume := ((h1.add h2).add h3).mono'
+      (aestronglyMeasurable_interactionMorawetzBall_Ioi hsol R)
+      (((ae_restrict_mem measurableSet_Ioi).and h_pt).mono fun t ⟨ht, _⟩ ↦ by
+        rwa [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (inv_nonneg.mpr hR.le)
+          (interactionMorawetzBallIntegral_nonneg hsol ht.le))])
+    have h_a1 := integral_add (μ := volume.restrict (Set.Ioi (0 : ℝ))) (h1.add h2) h3
+    have h_a2 := integral_add (μ := volume.restrict (Set.Ioi (0 : ℝ))) h1 h2
+    have h_mono := integral_mono_ae h_int ((h1.add h2).add h3) h_pt
+    simp only [Pi.add_apply] at h_a1 h_a2 h_mono; rw [h_a1, h_a2] at h_mono
+    have h_sum : (2 : ℝ) / Real.sin morawetzApexAngle ^ 2 * MassEnergy f ^ 2 +
+        2 / Real.sin morawetzApexAngle ^ 2 * MassEnergy f ^ 2 +
+        2 / Real.sin morawetzApexAngle ^ 2 * MassEnergy f ^ 2 ≤
+        12 / Real.sin morawetzApexAngle ^ 2 * MassEnergy f ^ 2 := by
+      rw [show (2 : ℝ) / Real.sin morawetzApexAngle ^ 2 * MassEnergy f ^ 2 +
+          2 / Real.sin morawetzApexAngle ^ 2 * MassEnergy f ^ 2 +
+          2 / Real.sin morawetzApexAngle ^ 2 * MassEnergy f ^ 2 =
+          6 / Real.sin morawetzApexAngle ^ 2 * MassEnergy f ^ 2 by ring]
+      gcongr; norm_num
+    exact ⟨h_int, by linarith [h_mono, hb1, hb2, hb3, h_sum]⟩
+  · let g : ℝ → ℝ := fun t ↦ R⁻¹ * interactionMorawetzBallIntegral f R t
+    have hg_meas := aestronglyMeasurable_interactionMorawetzBall_Ioi hsol R
+    have h_nn : ∀ᵐ t ∂(volume.restrict (Set.Ioi (0 : ℝ))), 0 ≤ g t :=
+      (ae_restrict_mem measurableSet_Ioi).mono fun t ht ↦
+        mul_nonneg (inv_nonneg.mpr hR.le) (interactionMorawetzBallIntegral_nonneg hsol ht.le)
+    have h_lint : (∫⁻ t in Set.Ioi (0 : ℝ), ENNReal.ofReal (g t)) ≤
+        ENNReal.ofReal (8 * MassEnergy f ^ 2) := by
+      rw [lintegral_ofReal_restrict_eq_iSup
+        (s := fun m : ℕ ↦ Set.Ioc (0 : ℝ) ((m : ℝ) + 1)) (fun _ ↦ measurableSet_Ioc)
+        (fun m k hmk ↦ Set.Ioc_subset_Ioc_right (by gcongr))
+        (fun _ ↦ Set.Ioc_subset_Ioi_self) iUnion_Ioc_nat_add_one hg_meas.aemeasurable]
+      refine iSup_le fun m ↦ ?_
+      have h_m := hsol.interactionMorawetzBall_Ioc_le hR m
+      dsimp only [g, interactionMorawetzBallIntegral]
+      rw [← ofReal_integral_eq_lintegral_ofReal h_m.1
+        ((ae_restrict_mem measurableSet_Ioc).mono fun t ht ↦
+          mul_nonneg (inv_nonneg.mpr hR.le) (interactionMorawetzBallIntegral_nonneg hsol ht.1.le))]
+      exact ENNReal.ofReal_le_ofReal h_m.2
+    have h_int : IntegrableOn g (Set.Ioi (0 : ℝ)) volume := ⟨hg_meas, by
+      rw [HasFiniteIntegral, lintegral_congr_ae (h_nn.mono fun t ht ↦ Real.eNorm_of_nonneg ht)]
+      exact h_lint.trans_lt ENNReal.ofReal_lt_top⟩
+    have h_sin_lt : Real.sin morawetzApexAngle < 1 / 20 := by
+      simpa [morawetzApexAngle_def] using Real.sin_lt morawetzApexAngle_pos
+    have h_coeff : (8 : ℝ) ≤ 12 / Real.sin morawetzApexAngle ^ 2 :=
+      (le_div_iff₀ (sq_pos_of_pos sin_morawetzApexAngle_pos)).mpr
+        (by nlinarith [sin_morawetzApexAngle_pos, h_sin_lt])
+    refine ⟨h_int, ?_⟩
+    rw [← ofReal_integral_eq_lintegral_ofReal h_int h_nn,
+      ENNReal.ofReal_le_ofReal_iff (by positivity)] at h_lint
+    exact h_lint.trans (mul_le_mul_of_nonneg_right h_coeff (sq_nonneg _))
+
+/-- Kinetic interaction Morawetz time-integrability on `(0, ∞)` (Theorem 2.1). -/
+theorem IsMesoscopicSolution.integrableOn_interactionMorawetz {n : ℕ}
     {I : (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) →
       EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
     {f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
     (hsol : IsMesoscopicSolution I f) {R : ℝ} (hR : 0 < R) :
     IntegrableOn (fun t ↦ R⁻¹ * interactionMorawetzBallIntegral f R t)
-      (Set.Ioi (0 : ℝ)) volume := by
-  obtain ⟨h1, _⟩ := shifted_observer_morawetz_bound hn hsol (morawetzObserver₁ hn R) hR
-  obtain ⟨h2, _⟩ := shifted_observer_morawetz_bound hn hsol (morawetzObserver₂ hn R) hR
-  obtain ⟨h3, _⟩ := shifted_observer_morawetz_bound hn hsol (morawetzObserver₃ hn R) hR
-  have hB_meas := measurableSet_ball_twoPhase (n := n) R
-  have h_meas : AEStronglyMeasurable (fun t ↦ R⁻¹ * interactionMorawetzBallIntegral f R t)
-      (volume.restrict (Set.Ioi (0 : ℝ))) := by
-    rw [← iUnion_Ioc_nat_add_one, aestronglyMeasurable_iUnion_iff]
-    intro m; let T : ℝ := (m : ℝ) + 1; have hT : 0 < T := by positivity
-    have h_joint_meas : AEStronglyMeasurable (fun r : TwoPhase n × ℝ ↦
-        R⁻¹ * ({q : TwoPhase n | q.2.1 ∈ Metric.ball q.1.1 R}.indicator 1 r.1 *
-          (f r.1.2.1 r.1.2.2 r.2 * f r.1.1.1 r.1.1.2 r.2 * ‖r.1.2.2 - r.1.1.2‖ ^ 2)))
-        (ProdIoc n T) :=
-      aestronglyMeasurable_const.mul
-        ((((measurable_const : Measurable (1 : TwoPhase n → ℝ)).indicator
-          hB_meas).comp measurable_fst).aestronglyMeasurable.mul
-          ((aestronglyMeasurable_twoPhase_prod_eval hsol hsol hT.le).mul
-            ((by fun_prop : Measurable fun r : TwoPhase n × ℝ ↦
-              ‖r.1.2.2 - r.1.1.2‖ ^ 2).aestronglyMeasurable)))
-    refine (AEStronglyMeasurable.integral_prod_right'
-      (h_joint_meas.comp_measurePreserving Measure.measurePreserving_swap)).congr
-      (Filter.Eventually.of_forall fun t ↦ ?_)
-    dsimp only [interactionMorawetzBallIntegral]
-    rw [← integral_indicator hB_meas, ← integral_const_mul]
-    refine integral_congr_ae (Filter.Eventually.of_forall fun q ↦ ?_)
-    simp only [Function.comp_apply, Prod.swap_prod_mk]
-    by_cases hq : q ∈ {q : TwoPhase n | q.2.1 ∈ Metric.ball q.1.1 R}
-    · rw [Set.indicator_of_mem hq, Set.indicator_of_mem hq, Pi.one_apply, one_mul]
-    · rw [Set.indicator_of_notMem hq, Set.indicator_of_notMem hq, zero_mul, mul_zero]
-  refine ((h1.add h2).add h3).mono' h_meas ((ae_restrict_mem measurableSet_Ioi).mono fun t ht ↦ ?_)
-  obtain ⟨h_nn, h_le⟩ := interactionMorawetzBallIntegral_le_three_observers hn hsol hR ht.le
-  rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (inv_nonneg.mpr hR.le) h_nn)]
-  exact (mul_le_mul_of_nonneg_left h_le (inv_nonneg.mpr hR.le)).trans_eq
-    (by simp [Pi.add_apply]; ring)
+      (Set.Ioi (0 : ℝ)) volume :=
+  (interactionMorawetz_Ioi_bound hsol hR).1
 
-/-- Kinetic interaction Morawetz estimate (Theorem 2.1 `\label{kime}`): for any spatial dimension
-`n ≥ 2` and radius `R > 0`, the time-integrated two-particle relative kinetic energy within
+/-- Kinetic interaction Morawetz estimate (Theorem 2.1): for any spatial dimension
+`n` and radius `R > 0`, the time-integrated two-particle relative kinetic energy within
 distance `R` scaled by `R⁻¹` is strictly bounded by `W(M(0), E(0))`. -/
-theorem IsMesoscopicSolution.interaction_morawetz_estimate {n : ℕ} (hn : 2 ≤ n)
+theorem IsMesoscopicSolution.interaction_morawetz_estimate {n : ℕ}
     {I : (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ) →
       EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
     {f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
     (hsol : IsMesoscopicSolution I f) {R : ℝ} (hR : 0 < R) :
     R⁻¹ * ∫ t in Set.Ioi (0 : ℝ), interactionMorawetzBallIntegral f R t <
       interactionMorawetzConstant (totalMass f 0) (totalEnergy f 0) := by
-  let obs₁ := morawetzObserver₁ hn R; let obs₂ := morawetzObserver₂ hn R
-  let obs₃ := morawetzObserver₃ hn R
-  obtain ⟨h1, hb1⟩ := shifted_observer_morawetz_bound hn hsol obs₁ hR
-  obtain ⟨h2, hb2⟩ := shifted_observer_morawetz_bound hn hsol obs₂ hR
-  obtain ⟨h3, hb3⟩ := shifted_observer_morawetz_bound hn hsol obs₃ hR
-  have h_pt : ∀ᵐ t ∂(volume.restrict (Set.Ioi (0 : ℝ))),
-      R⁻¹ * interactionMorawetzBallIntegral f R t ≤
-        ((fun t ↦ R⁻¹ * shiftedObserverComplementIntegral f obs₁ R morawetzApexAngle t) +
-          (fun t ↦ R⁻¹ * shiftedObserverComplementIntegral f obs₂ R morawetzApexAngle t) +
-          (fun t ↦ R⁻¹ * shiftedObserverComplementIntegral f obs₃ R morawetzApexAngle t)) t := by
-    refine (ae_restrict_mem measurableSet_Ioi).mono fun t ht ↦ ?_
-    obtain ⟨_, h_le⟩ := interactionMorawetzBallIntegral_le_three_observers hn hsol hR ht.le
-    dsimp only [Pi.add_apply]
-    exact (mul_le_mul_of_nonneg_left h_le (inv_nonneg.mpr hR.le)).trans_eq (by ring)
-  have h_sum_le : (∫ t in Set.Ioi (0 : ℝ), R⁻¹ * interactionMorawetzBallIntegral f R t) ≤
-      (12 / Real.sin morawetzApexAngle ^ 2) * MassEnergy f ^ 2 := by
-    have h_a1 := integral_add (μ := volume.restrict (Set.Ioi (0 : ℝ))) (h1.add h2) h3
-    have h_a2 := integral_add (μ := volume.restrict (Set.Ioi (0 : ℝ))) h1 h2
-    have h_mono := integral_mono_ae (hsol.integrableOn_interactionMorawetz hn hR)
-      ((h1.add h2).add h3) h_pt
-    simp only [Pi.add_apply] at h_a1 h_a2 h_mono; rw [h_a1, h_a2] at h_mono
-    have h_alg : (4 / Real.sin morawetzApexAngle ^ 2) * MassEnergy f ^ 2 +
-        (4 / Real.sin morawetzApexAngle ^ 2) * MassEnergy f ^ 2 +
-        (4 / Real.sin morawetzApexAngle ^ 2) * MassEnergy f ^ 2 =
-        (12 / Real.sin morawetzApexAngle ^ 2) * MassEnergy f ^ 2 := by ring
-    linarith [h_mono, hb1, hb2, hb3, h_alg]
+  have h_sum_le := (interactionMorawetz_Ioi_bound hsol hR).2
   rw [← integral_const_mul, interactionMorawetzConstant]; dsimp only [MassEnergy] at h_sum_le
-  have h_sin_pos : 0 < Real.sin morawetzApexAngle ^ 2 := sq_pos_of_pos sin_morawetzApexAngle_pos
-  have h_sq_nonneg : 0 ≤ (totalMass f 0 + totalEnergy f 0) ^ 2 := sq_nonneg _
-  have h_coeff : 12 / Real.sin morawetzApexAngle ^ 2 ≤ 13 / Real.sin morawetzApexAngle ^ 2 :=
-    div_le_div_of_nonneg_right (by norm_num) h_sin_pos.le
-  nlinarith
+  nlinarith [div_le_div_of_nonneg_right (by norm_num : (12 : ℝ) ≤ 13)
+    (sq_nonneg (Real.sin morawetzApexAngle)), sq_nonneg (totalMass f 0 + totalEnergy f 0)]
 
 end KineticInteractionMorawetz
 

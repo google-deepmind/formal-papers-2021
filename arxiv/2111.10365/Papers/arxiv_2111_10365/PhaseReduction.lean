@@ -24,7 +24,7 @@ This module formalizes the unit-circle chord-to-phase reduction, the phase-domai
 approximation, the composite matrix reformulation, and the per-TTD decoupled linearly constrained
 quadratic program (LCQP) from Section V and Appendix A of Dang Qua Nguyen and Taejoon Kim,
 *Joint Delay and Phase Precoding Under True-Time Delay Constraints for THz Massive MIMO*
-(`arXiv:2111.10365v1`), under standard Lean axioms.
+(`arXiv:2111.10365v4`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -55,7 +55,7 @@ quadratic program (LCQP) from Section V and Appendix A of Dang Qua Nguyen and Ta
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2111.10365v1`):
+Corresponds to `main.tex` (`arXiv:2111.10365v4`):
 * Appendix A and Section V: `realMod`,
   `norm_exp_sub_exp_eq`, `argminOn_norm_exp_sub_exp_eq_argminOn_abs_sub`,
   `lemma2_unconstrained_counterexample`, `lemma2_mod_domain_counterexample`.
@@ -73,7 +73,7 @@ Corresponds to `main.tex` (`arXiv:2111.10365v1`):
 
 ## Formalization Notes
 
-* In Section V of `arXiv:2111.10365v1`, it is asserted for all $x_0 \in \mathbb{R}$
+* In Section V of `arXiv:2111.10365v4`, it is asserted for all $x_0 \in \mathbb{R}$
   that $\arg\min_{y : \bmod(y,\pi) \neq x_0} |e^{jx_0} - e^{jy}| =
   \arg\min_{y : \bmod(y,\pi) \neq x_0} |x_0 - y|$. This fails when $x_0 = 2\pi$ (where
   $S = \mathbb{R}$ and $0$ minimizes $|e^{j 2\pi} - e^{jy}|$ but not $|2\pi - y|$,
@@ -82,7 +82,7 @@ Corresponds to `main.tex` (`arXiv:2111.10365v1`):
   (`lemma2_mod_domain_counterexample`). The proof in Appendix A implicitly restricts to
   $|x_0 - y| \le \pi$, on which the equality holds
   (`argminOn_norm_exp_sub_exp_eq_argminOn_abs_sub`).
-* In Section V of `arXiv:2111.10365v1`, problem (8) is claimed to be
+* In Section V of `arXiv:2111.10365v4`, problem (8) is claimed to be
   equivalent to (6)--(7) by applying the phase-reduction
   lemma termwise. Because phase wrapping occurs over $2\pi$ while the delay box bounds
   $\vartheta_m^{(l)} \in [0, \vartheta_{\max}]$ do not restrict each per-subcarrier phase

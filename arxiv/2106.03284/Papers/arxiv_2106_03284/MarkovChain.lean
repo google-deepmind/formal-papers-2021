@@ -16,7 +16,7 @@ public import Mathlib.LinearAlgebra.Matrix.Stochastic
 
 Formalization under standard Lean axioms of the general Markov-chain foundations of Section 2
 (`Markov chain`) of Ryu Sasaki, *Exactly solvable discrete time birth and death processes*,
-`arXiv:2106.03284v2` (`main.tex`, lines 148–215), for both finite
+`arXiv:2106.03284v1` (`main.tex`, lines 148–215), for both finite
 state spaces (specializing to `Fin (N + 1)`) and the semi-infinite lattice `ℕ` (`ℤ_{≥ 0}`):
 
 1. **Column-stochastic transition operators and probability distributions**:

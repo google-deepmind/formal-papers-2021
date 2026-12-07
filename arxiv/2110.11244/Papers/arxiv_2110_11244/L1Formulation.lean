@@ -54,18 +54,17 @@ programs (`l1NormNLP`, `l1NormPQNLP`) and their smooth split-source reformulatio
 
 ## Source correspondence
 
-Anchored to `arXiv:2110.11244v1`:
+Anchored to `arXiv:2110.11244v2`:
 
-- `Methodology.tex` (lines 77–115, ``–``):
-  equivalence between the nonsmooth $L_1$ formulation and the smooth positive/negative split
-  current-source reformulation.
+- `Methodology.tex` (lines 77–115): equivalence between the nonsmooth $L_1$ formulation and the
+  smooth positive/negative split current-source reformulation.
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped Topology BigOperators

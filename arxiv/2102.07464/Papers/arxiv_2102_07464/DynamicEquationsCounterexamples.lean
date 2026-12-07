@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Paul Dommel and Alois Pichler, "Foundations of Multistage Stochastic Programming",
-arXiv:2102.07464 (v1), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
+arXiv:2102.07464 (v2), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -16,7 +16,7 @@ public import Papers.arxiv_2102_07464.DynamicEquations
 
 This module provides the sharpness counterexamples and positive intended-domain witness for
 Corollary 4.11 of Paul Dommel and Alois Pichler,
-*Foundations of Multistage Stochastic Programming* (`arXiv:2102.07464v1`, Section 4.3).
+*Foundations of Multistage Stochastic Programming* (`arXiv:2102.07464v2`, Section 4.3).
 
 ## Main declarations
 
@@ -33,7 +33,7 @@ Corollary 4.11 of Paul Dommel and Alois Pichler,
 
 ## Source correspondence
 
-Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v1`,
+Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v2`,
 Section 4.3, Corollary 4.11).
 -/
 

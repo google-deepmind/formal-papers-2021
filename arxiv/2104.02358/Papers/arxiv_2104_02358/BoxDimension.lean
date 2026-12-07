@@ -3,7 +3,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Enhui Shi and Hui Xu,
-"A dynamical argument for a Ramsey property", arXiv:2104.02358 (v1),
+"A dynamical argument for a Ramsey property", arXiv:2104.02358 (v3),
 https://arxiv.org/abs/2104.02358. Original paper copyright (c) 2021 Enhui Shi and Hui Xu,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -24,7 +24,7 @@ import PaperLib.Topology.MetricSpace.SeparatedSet
 
 This module formalizes the lower box-counting dimension asymptotics and scale-change
 super-polynomiality results of Enhui Shi and Hui Xu, *A dynamical argument for a Ramsey property*
-(`arXiv:2104.02358v1`), building on `Papers.arxiv_2104_02358.SeparatedPacking` and
+(`arXiv:2104.02358v3`), building on `Papers.arxiv_2104_02358.SeparatedPacking` and
 `Papers.arxiv_2104_02358.SuperPolynomial`:
 
 1. **Lower box-counting dimension via diameter covering and separation numbers**: connecting
@@ -54,7 +54,7 @@ super-polynomiality results of Enhui Shi and Hui Xu, *A dynamical argument for a
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2104.02358v1`):
+Source file: `main.tex` (`arXiv:2104.02358v3`):
 - Section 1 (lines 146–160, Eqs. (1.1)–(1.3)): `coveringNumber_univ_le_diamCoveringNumber`,
   `maxSeparatedCard_le_packingNumber_univ`,
   `lowerBoxDim_univ_eq_liminf_of_diamCoveringNumber_sandwich`,

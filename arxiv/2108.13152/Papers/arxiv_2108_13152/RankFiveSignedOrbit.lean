@@ -25,7 +25,7 @@ import Mathlib.Tactic.Group
 
 This module establishes the signed $10$-orbit parameterization for any nontrivial homomorphism
 $\psi : \mathrm{SAut}(F_5) \to A_{17}$ in Reemon Spector, *"On the Smallest Non-trivial Action of
-$\mathrm{SAut}(F_n)$ for Small $n$"* (`arXiv:2108.13152v1`), proved under standard Lean axioms:
+$\mathrm{SAut}(F_n)$ for Small $n$"* (`arXiv:2108.13152v2`), proved under standard Lean axioms:
 
 - **Subgroup of order $12$ in $A_5$**: every subgroup $K \le A_5$ of cardinality $12$ fixes a
   point of $\mathrm{Fin}\,5$.

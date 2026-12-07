@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zijian Zhang, Linglong Dai, Xibi Chen,
    Changhao Liu, Fan Yang, Robert Schober, H. Vincent Poor, "Active RIS vs. Passive RIS: Which
-   Will Prevail in 6G?", arXiv:2103.15154 (v1), https://arxiv.org/abs/2103.15154, DOI:
+   Will Prevail in 6G?", arXiv:2103.15154 (v8), https://arxiv.org/abs/2103.15154, DOI:
    https://doi.org/10.1109/TCOMM.2022.3231893. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -55,7 +55,7 @@ Algorithm 2:
 
 ## Source correspondence
 
-Corresponds to `ActiveRIS-double.tex` (`arXiv:2103.15154v1`):
+Corresponds to `ActiveRIS-double.tex` (`arXiv:2103.15154v8`):
 * Section VI-B: computational complexity of Algorithm 1 via Eqs. (14),
   (15), (17), and (20), yielding `O(log₂(1/ε) I_o (M^{4.5} K^{4.5} + N^{4.5}))`; and of
   Algorithm 2 via Eqs. (30)-(31), yielding `O(I_s K N^3)`.

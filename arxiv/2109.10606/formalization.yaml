@@ -30,6 +30,7 @@ sources:
     url: "https://arxiv.org/abs/2109.10606"
     source_category: "arxiv"
     arxiv: "2109.10606"
+    arxiv_version: "v1"
     doi: "10.1007/978-3-030-87010-2_3"
     language: "en"
     note: "arXiv open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)."
@@ -54,9 +55,9 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 

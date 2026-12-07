@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sina Rezaei Aghdam, Ehsan Amid, Marija
    Furdek, Alexandre Graell i Amat, "Privacy-Preserving Wireless Federated Learning Exploiting
-   Inherent Hardware Impairments", arXiv:2102.10639 (v1), https://arxiv.org/abs/2102.10639.
+   Inherent Hardware Impairments", arXiv:2102.10639 (v2), https://arxiv.org/abs/2102.10639.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 
 This module formalizes the privacy-loss decomposition, roundwise sensitivity bound, cumulative
 privacy SNR, and totalized Gaussian tail predicates of Section III in Sina Rezaei Aghdam, Ehsan
-Amid, Marija Furdek, and Alexandre Graell i Amat (`arXiv:2102.10639v1`).
+Amid, Marija Furdek, and Alexandre Graell i Amat (`arXiv:2102.10639v2`).
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ Amid, Marija Furdek, and Alexandre Graell i Amat (`arXiv:2102.10639v1`).
 
 ## Source correspondence
 
-From `CAMAD_v1.tex` (`arXiv:2102.10639v1`,
+From `CAMAD_v1.tex` (`arXiv:2102.10639v2`,
 Section III, compiled Eqs. (14)–(18) and (21)–(24)):
 
 - Eqs. (14)–(17) (`\label{eq:PLoss_2}`, `\label{eq:ConditionalPDF}`, `\label{eq:PLoss_3}`,

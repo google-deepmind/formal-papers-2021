@@ -1,5 +1,7 @@
 # On the Lie-Solvability of Novikov Algebras (`arXiv:2112.13457`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Kaisar Tulenbaev, Ualbai Umirbaev, and Viktor Zhelyabin, *"On the Lie-solvability of Novikov algebras"* (`arXiv:2112.13457`). Every theorem, proposition, lemma, and counterexample is proved **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with no additional axioms.
 
 ## Formalization Notes
@@ -48,7 +50,7 @@ Let $W = \mathrm{NovikovWitt}\ \mathbb{Q}$ be the infinite-dimensional Witt-type
 - **Title**: *On the Lie-solvability of Novikov algebras*
 - **Author(s)**: Kaisar Tulenbaev, Ualbai Umirbaev, Viktor Zhelyabin
 - **Copyright**: Copyright © 2022 Kaisar Tulenbaev, Ualbai Umirbaev, Viktor Zhelyabin (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.13457 (`arXiv:2112.13457`); DOI: https://doi.org/10.1142/s0219498823501177; Journal of Algebra and Its Applications
+- **Source**: https://arxiv.org/abs/2112.13457 (`arXiv:2112.13457v1`); DOI: https://doi.org/10.1142/s0219498823501177; Journal of Algebra and Its Applications
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

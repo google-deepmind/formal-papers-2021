@@ -50,7 +50,7 @@ This module formalizes the canonical differential graded Poisson algebra of Sect
 ## Source correspondence
 
 - `gradedPA_non-geom-fluxes2.tex` (`arXiv:2106.09601v1`):
-  Section 2.1 `\label{can_sym}`, and `\label{std-rhoC}`.
+  Section 2.1 (lines 75–150, Eq. (2.7)).
 
 ## Formalization Notes
 
@@ -631,7 +631,7 @@ theorem rFluxGeneral_zero_hFlux {d : ℕ}
   ext x i j k; simp [rFluxGeneral]
 
 /-- Canonical dual anchor `ρtilde_can = [[0], [1]]` corresponding to `ρ(χ_j) = p_j`, `ρ(θ^j) = 0`
-(Eq. (2.7) `\label{std-rhoC}`). -/
+(Eq. (2.7)). -/
 def canonicalDualAnchor (d : ℕ) : Matrix (Fin d ⊕ Fin d) (Fin d) ℝ :=
   Matrix.of fun α i ↦ match α with
     | Sum.inl _ => 0
@@ -663,7 +663,7 @@ theorem canonicalDualAnchor_isotropic (d : ℕ) :
   simp [canonicalDualAnchor_def, Matrix.mul_apply, Fintype.sum_sum_type]
 
 /-- Cubic odd flux element `(1/3!) C^{αβγ} ξ_α ξ_β ξ_γ` in `ExteriorAlgebra ℝ (Fin d ⊕ Fin d → ℝ)`
-(Eq. (2.4) `\label{hamil}` and §4 lines 430–432). -/
+(Eq. (2.4) and §4 lines 430–432). -/
 def cubicFluxElement {d : ℕ} (C : (Fin d ⊕ Fin d) → (Fin d ⊕ Fin d) → (Fin d ⊕ Fin d) → ℝ) :
     ExteriorAlgebra ℝ (Fin d ⊕ Fin d → ℝ) :=
   (6⁻¹ : ℝ) • ∑ α : Fin d ⊕ Fin d, ∑ β : Fin d ⊕ Fin d, ∑ γ : Fin d ⊕ Fin d,

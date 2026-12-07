@@ -13,12 +13,12 @@ module
 
 public import Papers.arxiv_2106_09601.CoordinateFluxes
 public import Papers.arxiv_2106_09601.DeformedPoisson
-public import Papers.arxiv_2106_09601.Defs
 public import Papers.arxiv_2106_09601.FrameConnection
 public import Papers.arxiv_2106_09601.SubbundleConnections
 
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Papers.arxiv_2106_09601.Defs
 
 /-!
 # Open-String Ricci Decomposition, Half-Densities, and `D̃_G` Metricity (§5.1)
@@ -27,7 +27,7 @@ This module formalizes the local tensorial identities of Section 5.1 of `arXiv:2
 (E. Boffo and P. Schupp) leading up to the open-string `Q, R`-flux action under standard Lean
 axioms:
 
-1. **Contravariant Ricci decomposition (Eq. (5.3) `\label{beta}`)**: expansion of
+1. **Contravariant Ricci decomposition (Eq. (5.3))**: expansion of
    `contravariantRicciCoord` into `contravariantSymRicciCoord`, symmetric quadratic `R`/`𝒳`
    contractions, and antisymmetric covariant divergences `contravariantDivSym21`.
 2. **Trace and symmetry of `Ric_G` (line 682)**: `∑_k S^{kj}_k = 1/2 (G⁻¹ + Π)^{jl} ∂_l ln det G⁻¹`
@@ -41,7 +41,7 @@ axioms:
 ## Source correspondence
 
 - `gradedPA_non-geom-fluxes2.tex` (`arXiv:2106.09601v1`):
-  Section 5.1 (`\label{beta}`, lines 667–696).
+  Section 5.1 (Eq. (5.3), lines 667–696).
 
 ## Formalization Notes
 

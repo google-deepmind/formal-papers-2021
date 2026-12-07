@@ -23,7 +23,7 @@ import Papers.arxiv_2111_15426.Convergence
 
 Formalizes the adaptive step-size invariants, linear weight growth $w_k$, Lyapunov potential,
 and $O(1 / k^2)$ primal–dual ergodic saddle-gap rate for the adaptive Lasso nonlinear PDHG
-algorithm (`\eqref{eq:kl-lasso-alg}`, `\eqref{eq:alg_l1}` repaired).
+algorithm (Eq. (13), Eq. (14) repaired).
 
 ## Main declarations
 
@@ -39,22 +39,22 @@ algorithm (`\eqref{eq:kl-lasso-alg}`, `\eqref{eq:alg_l1}` repaired).
   `Papers.arxiv_2111_15426.lasso_ergodic_gap_le`,
   `Papers.arxiv_2111_15426.lasso_sublinear_rate_bound`:
   adaptive Lyapunov potential and repaired $O(1 / k^2)$ ergodic saddle-gap bound for
-  `\eqref{eq:alg_l1}` whenever $\tau^{(0)} \sigma^{(0)} \|A\|_{\mathrm{op}}^2 \le 4 / m$.
+  Eq. (14) whenever $\tau^{(0)} \sigma^{(0)} \|A\|_{\mathrm{op}}^2 \le 4 / m$.
 
 ## Source correspondence
 
 - `2_methodology.tex`, Section 3:
-  Lasso adaptive step-size recurrence `\eqref{eq:kl-lasso-alg}` & `\eqref{eq:alg_l1}` and
+  Lasso adaptive step-size recurrence Eq. (13) & Eq. (14) and
   repaired $O(1/k^2)$ ergodic rate (`lasso_ergodic_gap_le`, `lasso_sublinear_rate_bound`).
 
 ## Formalization Notes
 
 See `README.md#formalization-notes` and `Papers/arxiv_2111_15426/Counterexamples.lean`
-for the formal counterexamples establishing why the $4/m$ Pinsker factor, the $m/2$ step-size
-scaling in `\eqref{eq:alg_l1}`, and the repaired Lasso rate expression are required.
+for the formal counterexamples establishing why the $4/m$ Pinsker factor, the $2/m$ step-size
+scaling in Eq. (14), and the repaired Lasso rate expression are required.
 -/
 
-@[expose] public section
+public section
 
 open Filter Matrix Metric Set
 open scoped BigOperators ENNReal NNReal RealInnerProductSpace Topology
@@ -67,7 +67,7 @@ section LassoConvergence
 
 /-- Repaired initial dual step-size $\sigma^{(0)} = \frac{2}{m \tau^{(0)} \|A\|_{\mathrm{op}}^2}$
 for the Lasso nonlinear PDHG algorithm (`2_methodology.tex`, line 115 repaired). -/
-noncomputable def lassoSigma0 (m : ℕ) (opA τ0 : ℝ) : ℝ :=
+@[expose] noncomputable def lassoSigma0 (m : ℕ) (opA τ0 : ℝ) : ℝ :=
   2 / ((m : ℝ) * τ0 * opA ^ 2)
 
 lemma lassoSigma0_def (m : ℕ) (opA τ0 : ℝ) :
@@ -75,7 +75,7 @@ lemma lassoSigma0_def (m : ℕ) (opA τ0 : ℝ) :
 
 /-- Telescoping weight sequence $w_k$ for the adaptive Lasso scheme:
 $w_0 = 1$, $w_{k+1} = w_k / \rho^{(k+1)}$. -/
-noncomputable def lassoWeight (ρ0 σ0 τ0 : ℝ) : ℕ → ℝ
+@[expose] noncomputable def lassoWeight (ρ0 σ0 τ0 : ℝ) : ℕ → ℝ
   | 0 => 1
   | k + 1 =>
     let (ρk, _, _) := lassoStepParams ρ0 σ0 τ0 (k + 1)
@@ -283,13 +283,13 @@ lemma lassoWeight_ge_one {ρ0 σ0 τ0 : ℝ} (hρ0 : 0 < ρ0) (hσ0 : 0 < σ0) (
 
 /-! ### 2. Adaptive Lasso Lyapunov potential and ergodic $O(1 / k^2)$ saddle-gap bound -/
 
-/-- Adaptive Lyapunov potential for the Lasso nonlinear PDHG sequence `\eqref{eq:alg_l1}` at
+/-- Adaptive Lyapunov potential for the Lasso nonlinear PDHG sequence Eq. (14) at
 step $M$ relative to reference point $(\theta, s) \in \mathbb{R}^n \times [0, 1]^m$:
 $$V_M(\theta, s) = \frac{1}{2\tau^{(0)}}\|\theta - \theta^{(M)}\|_2^2 +
 \frac{w_M}{\sigma^{(M)}} D_H(s, s^{(M)}) +
 \frac{1}{2\tau^{(0)}}\|\theta^{(M)} - \theta^{(M-1)}\|_2^2 +
 \mathbf{1}_{M \ge 1}\, w_{M-1}\langle s^{(M)} - s, A(\theta^{(M)} - \theta^{(M-1)})\rangle.$$ -/
-noncomputable def lassoLyapunov (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def lassoLyapunov (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (ρ0 σ0 τ0 : ℝ) (θ : EuclideanSpace ℝ (Fin n)) (s : EuclideanSpace ℝ (Fin m))
     (seq : ℕ → PDHGState m n) (M : ℕ) : ℝ :=
   let w := lassoWeight ρ0 σ0 τ0
@@ -636,7 +636,7 @@ lemma lassoLyapunov_coercive_le {m n : ℕ} (hm : 0 < m) (A : Matrix (Fin m) (Fi
     linarith [hfinal_cross]
 
 /-- **Weighted ergodic saddle-gap bound** for the adaptive Lasso PDHG algorithm
-(`\eqref{eq:kl-lasso-alg}`, `\eqref{eq:alg_l1}` repaired):
+(Eq. (13), Eq. (14) repaired):
 whenever $\tau^{(0)} \sigma^{(0)} \|A\|_{\mathrm{op}}^2 \le \frac{4}{m}$ (in particular for
 $\sigma^{(0)} = \frac{2}{m \tau^{(0)} \|A\|_{\mathrm{op}}^2}$), for every $N \ge 1$ and
 reference $(\theta, s) \in \mathbb{R}^n \times [0, 1]^m$,
@@ -799,7 +799,7 @@ theorem lasso_ergodic_gap_le {m n : ℕ} (hm : 0 < m) (A : Matrix (Fin m) (Fin n
     exact hmul.trans_eq heq_lhs
   exact hdiff_le.trans hsum_le
 
-/-- **Lasso $O(1 / k^2)$ ergodic saddle-gap bound** (`\eqref{eq:alg_l1}` repaired):
+/-- **Lasso $O(1 / k^2)$ ergodic saddle-gap bound** (Eq. (14) repaired):
 $$L(\bar{\theta}^{(N)}, s) - L(\theta, \bar{s}^{(N)}) \le
 \frac{\frac{1}{2\tau^{(0)}}\|\theta - \theta^{(0)}\|_2^2 + \frac{1}{\sigma^{(0)}} D_H(s, s^{(0)})}
 {m \left(N + \frac{\sqrt{1 + \sigma^{(0)}} - 1}{2} N(N - 1)\right)}.$$ -/

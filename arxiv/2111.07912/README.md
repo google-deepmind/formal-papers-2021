@@ -1,5 +1,7 @@
 # $q$-Rationals and Finite Schubert Varieties (`arXiv:2111.07912`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record minor statement and index discrepancies encountered while formalizing Nicholas Ovenhouse, *"$q$-Rationals and Finite Schubert Varieties"* (`arXiv:2111.07912`, DOI `10.5802/crmath.446`, `qrats.tex`), together with the compiling Lean witnesses, counterexamples, and repairs inside `namespace Papers.arxiv_2111_07912`.
@@ -43,7 +45,7 @@ The notes below record minor statement and index discrepancies encountered while
 - **Title**: *$q$-Rationals and Finite Schubert Varieties*
 - **Author(s)**: Nicholas Ovenhouse
 - **Copyright**: Copyright © 2023 Nicholas Ovenhouse (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.07912 (`arXiv:2111.07912`); DOI: https://doi.org/10.5802/crmath.446; Comptes Rendus. Mathématique
+- **Source**: https://arxiv.org/abs/2111.07912 (`arXiv:2111.07912v1`); DOI: https://doi.org/10.5802/crmath.446; Comptes Rendus. Mathématique
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

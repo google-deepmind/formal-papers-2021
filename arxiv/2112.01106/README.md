@@ -1,5 +1,7 @@
 # The Frobenius Problem for Generalized Repunit Numerical Semigroups
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Manuel B. Branco, Isabel Colaço, and Ignacio Ojeda,
 *The Frobenius problem for generalized repunit numerical semigroups* (`arXiv:2112.01106`,
 published in *Mediterranean Journal of Mathematics* **20**, 16 (2023),
@@ -85,7 +87,7 @@ Each counterexample below satisfies all standing assumptions of the paper (`b > 
 - **Title**: *The Frobenius Problem for Generalized Repunit Numerical Semigroups*
 - **Author(s)**: Manuel B. Branco, Isabel Colaço, Ignacio Ojeda
 - **Copyright**: Copyright © 2021 Manuel B. Branco, Isabel Colaço, Ignacio Ojeda (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.01106 (`arXiv:2112.01106`); DOI: https://doi.org/10.1007/s00009-022-02233-w; Mediterranean Journal of Mathematics 20, 16 (2023)
+- **Source**: https://arxiv.org/abs/2112.01106 (`arXiv:2112.01106v3`); DOI: https://doi.org/10.1007/s00009-022-02233-w; Mediterranean Journal of Mathematics 20, 16 (2023)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

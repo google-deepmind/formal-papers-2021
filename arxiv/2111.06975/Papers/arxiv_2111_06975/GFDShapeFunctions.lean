@@ -22,7 +22,7 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 
 This module formalizes the construction and analytical properties of the local linear trial and
 test functions of the Fragile Points Method (FPM) via Generalized Finite Differences (GFD),
-following Section 2.2 of Mountris, Dong, Guan, Atluri, and Pueyo (arXiv:2111.06975v1):
+following Section 2.2 of Mountris, Dong, Guan, Atluri, and Pueyo (arXiv:2111.06975v2):
 
 1. **Weighted GFD discrete `L²` functional (`gfdObjective`)**: measures the weighted squared
    first-order Taylor residual across a compact support cloud `xSupp` around a subdomain center
@@ -67,7 +67,7 @@ following Section 2.2 of Mountris, Dong, Guan, Atluri, and Pueyo (arXiv:2111.069
 
 ## Source correspondence
 
-- Section 2.2 (`arXiv:2111.06975v1`): `gfdObjective`, `gfdDesignMatrix`, `gfdDiffLeft`,
+- Section 2.2 (`arXiv:2111.06975v2`): `gfdObjective`, `gfdDesignMatrix`, `gfdDiffLeft`,
   `gfdDiffRight`, `gfdDiffMatrix`, `gfdGradMatrix`, `fpmShapeRow`, `fpmTrialFun`, and their
   least-squares, reproduction, gradient, and discontinuity theorems.
 

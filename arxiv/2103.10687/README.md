@@ -1,5 +1,7 @@
 # Low Differentially Uniform Permutations from Dobbertin APN Function over $\mathbb{F}_{2^n}$
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of the cryptographic constructions, differential-uniformity
 theorems, algebraic-degree bounds, and nonlinearity bounds of Yan-Ping Wang, WeiGuo Zhang, and
 Zhengbang Zha (`arXiv:2103.10687v1`), including unconditional proofs of the cited external theorems

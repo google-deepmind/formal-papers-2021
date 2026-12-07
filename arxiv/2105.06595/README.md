@@ -1,30 +1,32 @@
-# Formalization of arXiv:2105.06595 (`arXiv:2105.06595v1`)
+# Formalization of arXiv:2105.06595 (`arXiv:2105.06595v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-The following notes record mathematical boundary hypotheses and minor typographical discrepancies observed in the compiled TeX source (`lanczos_spec_body.tex` and `lanczos_spec_appendix.tex` of `arXiv:2105.06595v1`) together with how they are handled in the Lean formalization.
+The following notes record mathematical boundary hypotheses and minor typographical discrepancies observed in the compiled TeX source (`lanczos_spec_body.tex` and `lanczos_spec_appendix.tex` of `arXiv:2105.06595v2`) together with how they are handled in the Lean formalization.
 
-1. **Boundary cases of the Beta law for the weighted CESM (``, `lanczos_spec_body.tex:392-399`, `arXiv:2105.06595v1`)**
+1. **Boundary cases of the Beta law for the weighted CESM (``, `lanczos_spec_body.tex:392-399`, `arXiv:2105.06595v2`)**
    - *Discrepancy*: The lemma states $\Psi[\mathbf{A}, \mathbf{v}](x) \sim \mathrm{Beta}(m/2, (n - m)/2)$ for $m = n \Phi[\mathbf{A}](x)$ without restricting $x$ so that $0 < m < n$. When $m = 0$ (i.e., $x < \lambda_{\min}[\mathbf{A}]$) or $m = n$ (i.e., $x \ge \lambda_{\max}[\mathbf{A}]$), one shape parameter vanishes and the Beta density is undefined, whereas $\Psi[\mathbf{A}, \mathbf{v}](x)$ is deterministically $0$ or $1$.
    - *Formalization & witnesses*: `hasLaw_weightedCesm_betaMeasure` in [`WeightedCesmConcentration.lean`](Papers/arxiv_2105_06595/WeightedCesmConcentration.lean) assumes `0 < m` and `m < n`, while `hasLaw_weightedCesm_dirac_zero` and `hasLaw_weightedCesm_dirac_one` cover the deterministic endpoints, `not_hasLaw_weightedCesm_betaMeasure_of_card_eq_zero` and `not_hasLaw_weightedCesm_betaMeasure_of_card_eq_dim` verify failure of the degenerate Beta parameters, and `integral_weightedCesm_eq_cesm` establishes unbiasedness for all $x \in \mathbb{R}$.
 
-2. **Simple-spectrum hypothesis for exact $n$-step Lanczos (``, `lanczos_spec_body.tex:264-268`, `arXiv:2105.06595v1`)**
+2. **Simple-spectrum hypothesis for exact $n$-step Lanczos (``, `lanczos_spec_body.tex:264-268`, `arXiv:2105.06595v2`)**
    - *Discrepancy*: The remark states that running the Lanczos algorithm for $k = n$ iterations on any vector having nonzero projection onto each eigenvector yields an $n \times n$ tridiagonal matrix with the same eigenvalues as $\mathbf{A}$. When $\mathbf{A}$ has repeated eigenvalues, an invariant subspace breakdown can occur at step $1$ even when the starting vector has nonzero inner product with every vector in an orthonormal eigenbasis.
    - *Formalization & witness*: `exists_not_exact_lanczos_of_repeated_eigenvalues` in [`KarlinShapleyAndInterlacing.lean`](Papers/arxiv_2105_06595/KarlinShapleyAndInterlacing.lean) exhibits $\mathbf{A} = I_2$ and a unit vector having nonzero projection onto both eigenvectors for which the $2 \times 2$ Lanczos matrix has characteristic polynomial and CESM distinct from $\mathbf{A}$. Theorem `exact_lanczos_charpoly_and_cesm` adds the missing simple-spectrum hypothesis `Function.Injective hA.eigenvalues`.
 
-3. **Non-degeneracy hypotheses in the moment-matching Wasserstein bound (``, `lanczos_spec_body.tex:329-338`, `arXiv:2105.06595v1`)**
+3. **Non-degeneracy hypotheses in the moment-matching Wasserstein bound (``, `lanczos_spec_body.tex:329-338`, `arXiv:2105.06595v2`)**
    - *Discrepancy*: The proposition writes $d_{\mathrm{W}}(\mu, \nu) \le 2(b - a)(1 + \pi^2/2) s^{-1} < 12(b - a) s^{-1}$ without explicitly requiring $a < b$ (for the strict inequality) and positive moment degree $s \ge 1$. When $a = b$, $12(b - a) s^{-1} = 0$, so strict inequality fails; when $s = 0$, $s^{-1}$ is undefined and degree-$0$ moment matching only equates total mass.
    - *Formalization & witnesses*: `wassersteinDist_le_of_momentsEqualUpTo` in [`WassersteinBounds.lean`](Papers/arxiv_2105_06595/WassersteinBounds.lean) assumes `1 ≤ s`, and `wassersteinDist_lt_of_momentsEqualUpTo` assumes both `1 ≤ s` and `a < b`. Both hypotheses are verified necessary by `not_wassersteinDist_lt_of_eq` and `not_wassersteinDist_le_of_s_zero`.
 
-4. **Added-point normalization and tail exponent (``, `lanczos_spec_appendix.tex:367-421`, `arXiv:2105.06595v1`)**
+4. **Added-point normalization and tail exponent (``, `lanczos_spec_appendix.tex:367-421`, `arXiv:2105.06595v2`)**
    - *Discrepancy*: First, line 367 sets $\bar{\mathbf{v}}_i = [\mathbf{v}_i; z]$ without normalizing, so $\|\bar{\mathbf{v}}_i\|^2 = 1 + z^2$ and $\Psi[\bar{\mathbf{A}}, \bar{\mathbf{v}}_i]$ has total mass $1 + z^2 \ne 1$ when $z \ne 0$. Second, line 398 writes the tail probability $1 - 2\exp(-n_{\mathrm{v}}(n+2)t^{-2})$ with $t^{-2}$ in the exponent instead of $t^2$.
    - *Formalization*: [`WeightedCesmConcentration.lean`](Papers/arxiv_2105_06595/WeightedCesmConcentration.lean) defines both the unnormalized decomposition (`weightedCesm_augmentedVec_eq`) and the unit-normalized vector $(1 + z^2)^{-1/2} \bar{\mathbf{v}}_i$ (`weightedCesm_augmented_eq`, `integral_weightedCesm_augmented_eq`), proving concentration with the corrected exponent $-n_{\mathrm{v}}(n+2)t^2$ (`augmented_weightedCesm_normalized_concentration`), combined with Gaussian quadrature interlacing in `added_points_interlace_and_full_bound` in [`WassersteinBounds.lean`](Papers/arxiv_2105_06595/WassersteinBounds.lean).
 
-5. **Smooth Gaussian quadrature remainder integrand (``, `lanczos_spec_appendix.tex:479`, `arXiv:2105.06595v1`)**
+5. **Smooth Gaussian quadrature remainder integrand (``, `lanczos_spec_appendix.tex:479`, `arXiv:2105.06595v2`)**
    - *Discrepancy*: Line 479 writes the error formula with $\int \prod_{i=1}^k p_k(s)^2\,\mathrm{d}\mu(s)$ (giving $p_k(s)^{2k}$ inside the integral) instead of $\int p_k(s)^2\,\mathrm{d}\mu(s)$ (or $\int \prod_{i=1}^k (s - \theta_i)^2\,\mathrm{d}\mu(s)$).
    - *Formalization & witness*: `not_gaussQuad_smooth_error_prod_typo` in [`SmoothAnalyticBounds.lean`](Papers/arxiv_2105_06595/SmoothAnalyticBounds.lean) constructs an explicit $k = 2$ example on $\{-1, 0, 1\}$ with $f(s) = s^4$ where the true quadrature error is $2/9$ whereas the literal $k$-fold product gives $2/27$ for every $\xi \in [-1, 1]$. Theorem `gaussQuad_smooth_error` formalizes the corrected remainder $\frac{f^{(2k)}(\xi)}{(2k)!} \int p_k(s)^2\,\mathrm{d}\mu(s)$.
 
-6. **Indexing and notation slips in supporting statements (`arXiv:2105.06595v1`)**
+6. **Indexing and notation slips in supporting statements (`arXiv:2105.06595v2`)**
    - *`` (`lanczos_spec_body.tex:354,359`)*: Writes upper summation index $n$ and $[\theta_i]_{n+1}, [d_i]_{n+1}$ rather than $k$ and $k + 1$ (matching `lanczos_spec_body.tex:608,857`); formalized with $k$ in `slq_apost_wassersteinDist` in [`KarlinShapleyAndInterlacing.lean`](Papers/arxiv_2105_06595/KarlinShapleyAndInterlacing.lean).
    - *`` (`lanczos_spec_body.tex:535`)*: Writes codomain $[0, 1]$ instead of $[-1, 1]$ for $\gamma = \mu - \nu$, with sign changes occurring on $(a, b)$; formalized in `karlin_shapley_moments_cdf` in [`KarlinShapleyAndInterlacing.lean`](Papers/arxiv_2105_06595/KarlinShapleyAndInterlacing.lean).
    - *`` (`lanczos_spec_appendix.tex:494,512`)*: Describes the Bernstein ellipse parameter $\rho > 1$ as the sum of major and minor axes rather than semi-axes, and line 512 writes $i(\rho + \rho^{-1})/2$ instead of $i(\rho - \rho^{-1})/2$ for the uppermost imaginary vertex; formalized using `Complex.bernsteinEllipse ρ` (whose semi-axes $(\rho + \rho^{-1})/2$ and $(\rho - \rho^{-1})/2$ sum to $\rho$) in `lanczos_quadrature_analytic_bound` in [`SmoothAnalyticBounds.lean`](Papers/arxiv_2105_06595/SmoothAnalyticBounds.lean).
@@ -34,14 +36,14 @@ The following notes record mathematical boundary hypotheses and minor typographi
 - **Title**: *Analysis of stochastic Lanczos quadrature for spectrum approximation*
 - **Author(s)**: Tyler Chen, Thomas Trogdon, Shashanka Ubaru
 - **Copyright**: Copyright © 2021 Tyler Chen, Thomas Trogdon, Shashanka Ubaru (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.06595 (`arXiv:2105.06595v1`); arXiv cs.DS (2021)
+- **Source**: https://arxiv.org/abs/2105.06595 (`arXiv:2105.06595v2`); arXiv cs.DS (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-All compiled mathematical definitions, lemmas, propositions, theorems, and corollaries of `arXiv:2105.06595v1` (`lanczos_spec.tex`, `lanczos_spec_body.tex`, and `lanczos_spec_appendix.tex`, strictly up to `\end{document}`) are formalized in `Papers/arxiv_2105_06595/` under `namespace Papers.arxiv_2105_06595` and proved strictly under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero custom axioms, zero `sorry`s, and zero megatheorems.
+All compiled mathematical definitions, lemmas, propositions, theorems, and corollaries of `arXiv:2105.06595v2` (`lanczos_spec.tex`, `lanczos_spec_body.tex`, and `lanczos_spec_appendix.tex`, strictly up to `\end{document}`) are formalized in `Papers/arxiv_2105_06595/` under `namespace Papers.arxiv_2105_06595` and proved strictly under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero custom axioms, zero `sorry`s, and zero megatheorems.
 
 Notes on scope:
 - The Beta law of the weighted CESM (`thm:psi_beta`) is proved directly on `TauCeti.Probability.uniformSphereMeasure` via orthogonal invariance and Dirichlet coordinate projections (`TauCeti.Probability.Distributions.Uniform.Sphere.Dirichlet`); the auxiliary chi-square density formula in Appendix B (`lanczos_spec_appendix.tex:159-165`) is background motivation for that proof and is subsumed by the direct spherical Beta proof.
@@ -68,7 +70,7 @@ Notes on scope:
 
 ## Statement Correspondence
 
-| Compiled Source Item (`arXiv:2105.06595v1`) | Lean Declaration(s) | Module |
+| Compiled Source Item (`arXiv:2105.06595v2`) | Lean Declaration(s) | Module |
 |:--- |:--- |:--- |
 | CESM $\Phi[\mathbf{A}]$, weighted CESM $\Psi[\mathbf{A}, \mathbf{v}]$, `I[A]`, `sampleAvg` | `cesm`, `weightedCesm`, `maxEig`, `minEig`, `spectralDiameter`, `sampleAvg` | `Defs.lean` |
 | Equal moments up to degree $s$ (`body:192-199`) | `MomentsEqualUpTo`, `momentsEqualUpTo_iff` | `Defs.lean` |

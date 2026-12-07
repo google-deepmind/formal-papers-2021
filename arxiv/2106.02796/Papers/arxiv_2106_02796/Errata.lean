@@ -19,9 +19,9 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Convex.Deriv
 
 /-!
-# Formal Counterexamples to Source Discrepancies (`arXiv:2106.02796v1`)
+# Formal Counterexamples to Source Discrepancies (`arXiv:2106.02796v2`)
 
-Two-dimensional (`Fin 2`) counterexamples for the five discrepancies in `arXiv:2106.02796v1`:
+Two-dimensional (`Fin 2`) counterexamples for the five discrepancies in `arXiv:2106.02796v2`:
 `erratum_posSemidef_counterexample`, `erratum_posSemidef_lagrangian_counterexample`,
 `erratum_missing_continuity_counterexample`, `erratum_rows_vs_columns_counterexample`,
 `erratum_literal_algPBA_lagrange_suboptimal`, `erratum_omitted_r0_candidate_suboptimal`, and

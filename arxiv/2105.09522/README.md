@@ -1,5 +1,7 @@
 # Formalization of *Matchings with Group Fairness Constraints: Online and Offline Algorithms* (`arXiv:2105.09522`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of all definitions, models, lemmas, propositions, facts, and theorems in the compiled full version (`\Fulltrue`) of `main.tex`, proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`, zero `admit`, zero `native_decide`, and zero megatheorem or conjecture axioms.
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 (`v4.36.0`) formalization of all definitions, models, lemmas, proposition
 - **Title**: *Matchings with Group Fairness Constraints: Online and Offline Algorithms*
 - **Author(s)**: Govind S. Sankar, Anand Louis, Meghana Nasre, Prajakta Nimbhorkar
 - **Copyright**: Copyright © 2021 Govind S. Sankar, Anand Louis, Meghana Nasre, Prajakta Nimbhorkar (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.09522 (`arXiv:2105.09522`)
+- **Source**: https://arxiv.org/abs/2105.09522 (`arXiv:2105.09522v1`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

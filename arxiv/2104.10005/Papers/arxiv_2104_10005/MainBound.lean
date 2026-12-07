@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Vojtech Dvorak, Ohad Klein, "Probability
-   Mass of Rademacher Sums Beyond One Standard Deviation", arXiv:2104.10005v2,
+   Mass of Rademacher Sums Beyond One Standard Deviation", arXiv:2104.10005v4,
    https://arxiv.org/abs/2104.10005, DOI: https://doi.org/10.1137/21m1428212. Original paper
    copyright (c) 2022 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -22,13 +22,13 @@ public import Papers.arxiv_2104_10005.ThreeClasses
 import Mathlib.Tactic
 
 /-!
-# Unconditional Headline Theorems and Normalized Tail Bounds for `arXiv:2104.10005v2`
+# Unconditional Headline Theorems and Normalized Tail Bounds for `arXiv:2104.10005v4`
 
 This module instantiates `dpAssumptions : DPAssumptions` via the certified dynamic-programming
 soundness theorem `dpBound_le_cubeProb_gt`, the certified pointwise `stash_*` and three-class
 bounds (`DPCert`), and the kernel-verified 2D and 3D adaptive mesh bounds (`MeshBounds`), and
 exports all unconditional headline theorems and normalized Rademacher bounds of
-`arXiv:2104.10005v2` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+`arXiv:2104.10005v4` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source correspondence
 

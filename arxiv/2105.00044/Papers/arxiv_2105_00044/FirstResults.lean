@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hortensia Galeana-Sánchez, Miguel
-   Tecpa-Galván, "On $(k,l,H)$-kernels by walks and the H-class digraph", arXiv:2105.00044 (v1),
+   Tecpa-Galván, "On $(k,l,H)$-kernels by walks and the H-class digraph", arXiv:2105.00044 (v2),
    https://arxiv.org/abs/2105.00044. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2105_00044.WalkObstructions
 
 This module formalizes Lemmas 3.2–3.5, Theorem 3.6, and Corollaries 3.7–3.8 of Section 3 of
 Hortensia Galeana-Sánchez and Miguel Tecpa-Galván, *On $(k,l,H)$-kernels by walks and the
-$H$-class digraph* (`arXiv:2105.00044v1`):
+$H$-class digraph* (`arXiv:2105.00044v2`):
 
 1. **Lemma 3.2 (`\label{c1.l1}`)**: `isHDigraph_arcInduce_sUnion_of_isPairwiseIndep` — if
    $\mathcal{S}$ is independent in $C_{\mathscr{F}}(D)$, then $D\langle \bigcup_{F \in \mathcal{S}}
@@ -54,7 +54,7 @@ $H$-class digraph* (`arXiv:2105.00044v1`):
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2105.00044v1`, Section 3, lines 189–271):
+- `main.tex` (`arXiv:2105.00044v2`, Section 3, lines 189–271):
   - `\label{c1.l1}` (Lemma 3.2): `isHDigraph_arcInduce_sUnion_of_isPairwiseIndep`
   - `\label{c1.l2}` (Lemma 3.3): `IsStronglyConnected.hClassDigraph`
   - `\label{unilateral.lema}` (Lemma 3.4): `ne_of_mem_isPathKernel_arcInduce_of_isUnilateral`

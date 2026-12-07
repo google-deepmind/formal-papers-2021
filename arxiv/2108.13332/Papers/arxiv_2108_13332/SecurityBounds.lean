@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Debarnab Mitra, Lev Tauz, Lara Dolecek,
    "Overcoming Data Availability Attacks in Blockchain Systems: Short Code-Length LDPC Code
-   Design for Coded Merkle Tree", arXiv:2108.13332 (v2), https://arxiv.org/abs/2108.13332, DOI:
+   Design for Coded Merkle Tree", arXiv:2108.13332 (v3), https://arxiv.org/abs/2108.13332, DOI:
    https://doi.org/10.1109/TCOMM.2022.3194138. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -31,7 +31,7 @@ import TauCeti.Probability.ProbabilityMassFunction.Finite
 # Reconstruction Fraction, Coupon-Collector Bounds, and Weak-Layer Bounds
 
 This module proves the coding-theoretic, combinatorial, and layerwise probability prerequisites
-used in Section V of Mitra–Tauz–Dolecek (`arXiv:2108.13332v2`) under standard Lean axioms:
+used in Section V of Mitra–Tauz–Dolecek (`arXiv:2108.13332v3`) under standard Lean axioms:
 
 1. **Reconstruction fraction $\eta_{\mathrm{rec}}$ and peeling recovery**: defines `recBaseCount`
    and `etaRec`, proves `etaRec_eq_sup'`, positivity and unit bounds under

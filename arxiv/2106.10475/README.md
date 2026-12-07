@@ -1,5 +1,7 @@
 # On the Perron Solution of the Caloric Dirichlet Problem (`arXiv:2106.10475v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Alessia E. Kogoj and Ermanno Lanconelli, *"On the Perron solution of the caloric Dirichlet problem: an elementary approach"*, `arXiv:2106.10475v1` (`dirichlet.tex`), published in *Journal of Evolution Equations* (DOI [`10.1007/s00028-022-00795-6`](https://doi.org/10.1007/s00028-022-00795-6)).
 
 ## Formalization Notes

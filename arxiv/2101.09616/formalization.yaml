@@ -26,6 +26,7 @@ sources:
     url: "https://arxiv.org/abs/2101.09616"
     source_category: "arxiv"
     arxiv: "2101.09616"
+    arxiv_version: "v4"
     submitted_date: "2021-01-23"
     updated_date: "2023-05-08"
     doi: "10.46298/jtcam.7337"

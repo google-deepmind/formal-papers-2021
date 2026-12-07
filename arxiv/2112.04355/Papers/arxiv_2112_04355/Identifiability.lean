@@ -87,7 +87,7 @@ In `autosam.tex`:
 
 ## Formalization Notes
 
-In `autosam.tex` (arXiv:2112.04355v1):
+In `autosam.tex` (arXiv:2112.04355v2):
 1.  (line 370) writes the upper summation bound `k = 0..N` rather than `k = 0..N-1`
    (as in line 366). Including `k = N` in `empiricalCov` can make the `k = 0..N` covariance
    positive definite even when the `k = 0..N-1` regression dataset fails to yield a unique

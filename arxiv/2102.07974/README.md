@@ -1,16 +1,18 @@
 # Follow-the-Regularized-Leader Routes to Chaos in Routing Games
 
-Lean 4 formalization of Jakub Bielawski, Thiparat Chotibut, Fryderyk Falniowski, Grzegorz Kosiorowski, Michał Misiurewicz, and Georgios Piliouras, *Follow-the-Regularized-Leader Routes to Chaos in Routing Games*, `arXiv:2102.07974v1` (ICML 2021, PMLR 139:925–935).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Jakub Bielawski, Thiparat Chotibut, Fryderyk Falniowski, Grzegorz Kosiorowski, Michał Misiurewicz, and Georgios Piliouras, *Follow-the-Regularized-Leader Routes to Chaos in Routing Games*, `arXiv:2102.07974v2` (ICML 2021, PMLR 139:925–935).
 
 ## Formalization Notes
 
-The notes below record mathematical discrepancies identified in the compiled LaTeX source (`FoReL_arxiv_submission.tex`, lines 1–1166) of Jakub Bielawski, Thiparat Chotibut, Fryderyk Falniowski, Grzegorz Kosiorowski, Michał Misiurewicz, and Georgios Piliouras, *Follow-the-Regularized-Leader Routes to Chaos in Routing Games*, `arXiv:2102.07974v1`, together with sharp repaired formalizations and compiling Lean 4 counterexamples.
+The notes below record mathematical discrepancies identified in the compiled LaTeX source (`FoReL_arxiv_submission.tex`, lines 1–1166) of Jakub Bielawski, Thiparat Chotibut, Fryderyk Falniowski, Grzegorz Kosiorowski, Michał Misiurewicz, and Georgios Piliouras, *Follow-the-Regularized-Leader Routes to Chaos in Routing Games*, `arXiv:2102.07974v2`, together with sharp repaired formalizations and compiling Lean 4 counterexamples.
 
 ---
 
 ### 1. Boundary Inclusion $a = -2\Psi'(b)$ in Corollary 6.3 (Section 6.1)
 
-* **Source location**: `FoReL_arxiv_submission.tex`, lines 560–562 (Corollary 6.3), `arXiv:2102.07974v1`.
+* **Source location**: `FoReL_arxiv_submission.tex`, lines 560–562 (Corollary 6.3), `arXiv:2102.07974v2`.
 * **Note**: Corollary 6.3 states that under $\Psi''' < 0$ on $(0, 1)$, the Nash equilibrium $b$ attracts all points from $(0, 1)$ *"if and only if $a \in (0, -2\Psi'(b))$"*. At the period-doubling boundary $a = -2\Psi'(b)$ (where $f'_{a,b}(b) = -1$), Lemma 6.1 and $\Psi''' < 0$ still exclude period-$2$ points of $f_{a,b}$ in $(0, 1)$, so every trajectory starting in $(0, 1)$ still converges to $b$. Across all $a \in \mathbb{R}$, global attraction on $(0, 1)$ holds if and only if $a \in (0, -2\Psi'(b)]$; the open interval $(0, -2\Psi'(b))$ instead characterizes hyperbolic linear stability $|f'_{a,b}(b)| < 1$ combined with global attraction.
 * **Amended statements in Lean**: `IsSSCRegularizer.tendsto_all_Ioo_iff_mem_Ioc` (equivalence with `Set.Ioc 0 (-2 * deriv (psiOf R) b)`) and `IsSSCRegularizer.hyperbolic_and_global_attracting_fixedPt_iff` in [`CesaroAndStability.lean`](Papers/arxiv_2102_07974/CesaroAndStability.lean).
 * **Lean counterexample**: `shannonReg_boundary_global_attraction` in [`CesaroAndStability.lean`](Papers/arxiv_2102_07974/CesaroAndStability.lean) verifies that for `shannonReg` at $b = 1/2$ and $a = 8 = -2\Psi'(1/2)$, $a \notin (0, -2\Psi'(1/2))$ and $|f'_{8, 1/2}(1/2)| = 1$, yet every $x \in (0, 1)$ converges to $1/2$:
@@ -34,7 +36,7 @@ example :
 
 ### 2. Game Symmetry Hypothesis in Corollary 6.5 (Section 6.2)
 
-* **Source location**: `FoReL_arxiv_submission.tex`, lines 729–741 (Corollary 6.5), compared with lines 167 and 603–607, `arXiv:2102.07974v1`.
+* **Source location**: `FoReL_arxiv_submission.tex`, lines 729–741 (Corollary 6.5), compared with lines 167 and 603–607, `arXiv:2102.07974v2`.
 * **Note**: Corollary 6.5 writes *"when applied to symmetric linear congestion games with only two strategies/paths"*. In algorithmic game theory, "symmetric congestion game" can refer to player symmetry (all players share the same strategy set, as in non-atomic routing) rather than link-cost symmetry ($b = 1/2$, $\alpha = \beta$). In the paper's link-symmetry notation (`FoReL_arxiv_submission.tex`, line 805), symmetric games correspond to $b = 1/2$; for every $R \in \mathbf{SSC}$ and every $a > 0$, the symmetric map $f_a = f_{a, 1/2}$ has no periodic points of minimal period $> 2$ and no Li–Yorke pairs (as Section 1, line 167 notes). Thus coexistence of an attracting Nash equilibrium with Li–Yorke chaos and all even periods occurs under player symmetry with **asymmetric** link costs ($b \in (0, 1) \setminus \{1/2\}$, such as Proposition 6.4's $b = 0.61$).
 * **Amended statement in Lean**: `exists_forel_coexistence_positive_measure_chaos_even_periods` in [`Coexistence.lean`](Papers/arxiv_2102_07974/Coexistence.lean) states the result with $b \in (0, 1)$.
 * **Lean counterexample**: `IsSSCRegularizer.minimalPeriod_dvd_two_of_symmForelMap` and `IsSSCRegularizer.not_isLiYorkeChaoticOn_symmForelMap` in [`LargeDemandAndSymmetric.lean`](Papers/arxiv_2102_07974/LargeDemandAndSymmetric.lean) prove that for every `R` with `IsSSCRegularizer R` and every `a > 0`, symmetric $b = 1/2$ cannot realize any minimal period $> 2$ or Li–Yorke chaos:
@@ -56,7 +58,7 @@ example {R : ℝ × ℝ → ℝ} (hR : IsSSCRegularizer R) {a : ℝ} (ha : 0 < a
 
 ### 3. Regularizer Sign Convention in Captions of Figures 1–3 (Section 6.2)
 
-* **Source location**: `FoReL_arxiv_submission.tex`, lines 157 (Figure 1), 578 (Figure 2), and 617 (Figure 3), compared with lines 595 and 622 (Section 6.2), `arXiv:2102.07974v1`.
+* **Source location**: `FoReL_arxiv_submission.tex`, lines 157 (Figure 1), 578 (Figure 2), and 617 (Figure 3), compared with lines 595 and 622 (Section 6.2), `arXiv:2102.07974v2`.
 * **Note**: The captions of Figures 1–3 write the coexistence regularizer as
   $$r(x) = (1 - x)\log(1 - x) + x\log x - 0.4167\log(-x^2 + x + 0.11)$$
   (with $-\frac{5}{12}$ in place of $-0.4167$ in Figure 1). Differentiating that caption expression would produce a subtracted barrier term in $\Psi = -r'$ with $\Psi'''(x) < 0$ everywhere on $(0, 1)$, so by Theorem 6.2 every trajectory starting in $(0, 1)$ at $a = 3.25 < -2\Psi'(0.61)$ would converge globally to $b = 0.61$ without chaos. The $+0.4167\log(-x^2 + x + 0.11)$ sign is required to yield the $\Psi(x) = \log(1 - x) - \log x + 0.4167(\frac{1}{1.1 - x} - \frac{1}{x + 0.1})$ analyzed in Section 6.2 (lines 595 and 622).
@@ -82,7 +84,7 @@ example :
 
 ### 4. Countable Preimage Fibers and Attracting Period-Two Orbits in Theorem 7.3(2) (Section 7.2)
 
-* **Source location**: `FoReL_arxiv_submission.tex`, lines 810–813 (Theorem 7.3), `arXiv:2102.07974v1`.
+* **Source location**: `FoReL_arxiv_submission.tex`, lines 810–813 (Theorem 7.3), `arXiv:2102.07974v2`.
 * **Discrepancies**:
   1. **Uncountable preimage of $1/2$ under $\mathcal{C}^2$ regularity alone**: The proof of Theorem 7.3(2) takes $a_b = -2\Psi'(1/2)$ and asserts that for $a > a_b$, only countably many initial points in $(0, 1)$ have trajectories eventually reaching $1/2$. Because $\mathbf{SSC}$ assumes only $r \in \mathcal{C}^2((0, 1))$ rather than real-analyticity or isolated critical points of $\Psi(x) + a(x - 1/2)$, $\Psi$ can be affine of slope $-a$ on a non-degenerate subinterval away from $1/2$, sending an entire subinterval to $1/2$ in one step (for instance, at $a = 4 > -2\Psi'(1/2) = 3$).
   2. **Non-attracting period-two orbits even with finite fibers**: Theorem 7.3(2) states that all points outside the preimage of $1/2$ are attracted by periodic *attracting* orbits $\{\sigma_a, 1 - \sigma_a\}$. Even when $f_a$ has finite point fibers and $a > -2\Psi'(1/2)$, $2\Psi(x) + a(x - 1/2)$ can vanish at a point $\sigma \in (0, 1/2)$ where $-2\Psi'(\sigma) < a$, making $\{\sigma, 1 - \sigma\}$ a **repelling** period-$2$ orbit with $|(f_a^2)'(\sigma)| > 1$ whose own points never hit $1/2$ and do not converge to any attracting period-$2$ orbit.
@@ -121,7 +123,7 @@ example :
 
 ### 5. Strict Symmetric Concavity and Boundary Slope in Example A.2 (Appendix A)
 
-* **Source location**: `FoReL_arxiv_submission.tex`, lines 1032–1048 (Example A.2), `arXiv:2102.07974v1`.
+* **Source location**: `FoReL_arxiv_submission.tex`, lines 1032–1048 (Example A.2), `arXiv:2102.07974v2`.
 * **Discrepancies**: Example A.2 assumes only that $\eta \in \mathcal{C}^2((0, 1))$ is *concave* ($\eta'' \le 0$) and asserts (1) that $r(x) = -\eta(x) - \eta(1 - x)$ is strictly convex with finite limit $\lim_{x \to 1^-} \eta'(x)$, and (2) that $R = -H_\eta \in \mathbf{SSC}$ if and only if $\lim_{x \to 0^+} \eta'(x) = +\infty$. Both deductions can fail:
   1. If $\eta$ is merely concave with $\eta''(x) + \eta''(1 - x) = 0$ at some $x \in (0, 1)$ (e.g., linear $\eta \equiv 0$, or vanishing on $[1/2, 1)$), then $r''(x) = 0$ so $R \notin \mathbf{SSC}$.
   2. Even when $\eta''(x) < 0$ everywhere on $(0, 1)$, $\lim_{x \to 1^-} \eta'(x)$ may equal $-\infty$ (e.g., $\eta(x) = \sqrt{1 - x}$), in which case $\lim_{x \to 0^+} r'(x) = -\infty$ still holds and $R \in \mathbf{SSC}$ even though $\lim_{x \to 0^+} \eta'(x) = -1/2 \ne +\infty$.
@@ -151,7 +153,7 @@ example :
 
 ### 6. Homeomorphism Threshold for the Log-Barrier Map (Appendix B)
 
-* **Source location**: `FoReL_arxiv_submission.tex`, lines 1111–1113 (Appendix B), `arXiv:2102.07974v1`.
+* **Source location**: `FoReL_arxiv_submission.tex`, lines 1111–1113 (Appendix B), `arXiv:2102.07974v2`.
 * **Note**: Appendix B states *"by Lemma 3.2(ii), if $a \le -\Psi'(b)$ then $f_{a,b}$ is a homeomorphism"*. Lemma 3.2(ii) (line 340) is the reflection conjugacy $\varphi \circ f_{a,b} = f_{a, 1 - b} \circ \varphi$, rather than a monotonicity criterion. Moreover, for the log-barrier regularizer, $\Psi'(x) = -\frac{1}{x^2} - \frac{1}{(1 - x)^2}$ attains its maximum $\Psi'(1/2) = -8$ at $1/2$. Whenever $a > 8$, $\Psi'(x) + a$ vanishes at two critical points in $(0, 1)$, so for $b \neq 1/2$ and any $a \in (8, -\Psi'(b)]$, $f_{a,b}$ is already non-monotone and fails to be injective (hence is not a homeomorphism).
 * **Amended statement in Lean**: `schwarzian_forelMap_logBarrierReg_neg_of_eight_lt` and `hasNegSchwarzianOn_forelMap_logBarrierReg` in [`SchwarzianRegularity.lean`](Papers/arxiv_2102_07974/SchwarzianRegularity.lean) separate the global folding threshold $a > 8$ from $a > -\Psi'(b) \ge 8$.
 * **Lean counterexample**: `not_injective_forelMap_logBarrierReg_ten_tenth` in [`SchwarzianRegularity.lean`](Papers/arxiv_2102_07974/SchwarzianRegularity.lean) proves for $b = 1/10$ and $a = 10$ that $8 < 10 < -\Psi'(1/10) = 9000/81$, $f_{10, 1/10}$ has an interior critical point in $(0, 1)$, and $\neg \mathrm{Function.Injective}(f_{10, 1/10})$:
@@ -174,16 +176,16 @@ example :
 - **Title**: *Follow-the-Regularized-Leader Routes to Chaos in Routing Games*
 - **Author(s)**: Jakub Bielawski, Thiparat Chotibut, Fryderyk Falniowski, Grzegorz Kosiorowski, Michał Misiurewicz, Georgios Piliouras
 - **Copyright**: Copyright © 2021 Jakub Bielawski, Thiparat Chotibut, Fryderyk Falniowski, Grzegorz Kosiorowski, Michał Misiurewicz, Georgios Piliouras (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.07974 (`arXiv:2102.07974v1`); Proceedings of the 38th International Conference on Machine Learning, PMLR 139:925-935, 2021
+- **Source**: https://arxiv.org/abs/2102.07974 (`arXiv:2102.07974v2`); Proceedings of the 38th International Conference on Machine Learning, PMLR 139:925-935, 2021
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Scope
 
-All formalizable definitions, propositions, lemmas, theorems, and corollaries of `arXiv:2102.07974v1` (Sections 2–7, Table 1, and Appendices A–B; Section 8 consists of experimental bifurcation plots without theorems) are proved in Lean 4 under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).
+All formalizable definitions, propositions, lemmas, theorems, and corollaries of `arXiv:2102.07974v2` (Sections 2–7, Table 1, and Appendices A–B; Section 8 consists of experimental bifurcation plots without theorems) are proved in Lean 4 under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).
 
-Six compiled-source mathematical discrepancies in `arXiv:2102.07974v1` are analyzed with sharp amended hypotheses and verified counterexamples in `## Formalization Notes`:
+Six compiled-source mathematical discrepancies in `arXiv:2102.07974v2` are analyzed with sharp amended hypotheses and verified counterexamples in `## Formalization Notes`:
 1. Boundary inclusion `a = -2 * Ψ'(b)` for global convergence in Corollary 6.3 (`a ∈ (0, -2 * Ψ'(b)]`, witnessed by `shannonReg_boundary_global_attraction`).
 2. Asymmetry (`b ∈ (0, 1) \ {1/2}`) in Corollary 6.5 (symmetric games `b = 1/2` permit no minimal periods `> 2` and no Li–Yorke chaos).
 3. Sign convention of the barrier perturbation in Figure 1–3 captions vs. Section 6.2 (`coexistenceRegCaptionSign_global_convergence`).
@@ -206,4 +208,4 @@ Six compiled-source mathematical discrepancies in `arXiv:2102.07974v1` are analy
 | Table 1, App. A (Examples A.1–A.4) | `Papers/arxiv_2102_07974/EntropiesAndRegularity.lean` | `shannonReg`, `arimotoReg`, `isSSCRegularizer_arimotoReg_iff_of_concave`, `arimoto_sqrt_one_sub_counterexample`, `arimoto_zero_counterexample`, `logBarrierReg`, `isSSCRegularizer_logBarrierReg`, `hctReg`, `isSSCRegularizer_hctReg`, `euclideanReg`, `not_isSSCRegularizer_euclideanReg`, `renyiReg`, `isSSCRegularizer_renyiReg` |
 | App. B (Schwarzian derivative & critical-point obstruction) | `Papers/arxiv_2102_07974/SchwarzianRegularity.lean` | `IsSSCRegularizer.schwarzian_forelMap_relation`, `schwarzian_psiOf_logBarrierReg`, `hasNegSchwarzianOn_forelMap_logBarrierReg`, `exists_critical_pt_of_periodic_attracting_logBarrierReg`, `not_injective_forelMap_logBarrierReg_ten_tenth` |
 | Sec. 7.2 Concrete Witnesses & Counterexamples | `Papers/arxiv_2102_07974/Counterexamples.lean` | `countable_eventually_half_shannonReg`, `countable_eventually_half_logBarrierReg`, `countable_eventually_half_hctReg`, `uncountableFiberReg`, `errata_theorem_7_3_uncountable_preimage_half`, `repellingPeriodTwoReg`, `errata_theorem_7_3_repelling_period_two` |
-| Formalization notes & counterexamples | `## Formalization Notes` | Compiled-source discrepancies in `arXiv:2102.07974v1` and Lean counterexamples |
+| Formalization notes & counterexamples | `## Formalization Notes` | Compiled-source discrepancies in `arXiv:2102.07974v2` and Lean counterexamples |

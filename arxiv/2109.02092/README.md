@@ -1,5 +1,7 @@
 # Long Colimits of Topological Groups IV: Spaces with Socks
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Rafael Dahmen and Gábor Lukács, *"Long colimits of topological groups IV:
 Spaces with socks"* (`arXiv:2109.02092v1`).
 

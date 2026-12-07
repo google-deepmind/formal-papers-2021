@@ -1,14 +1,16 @@
-# Time-of-Use Pricing for Energy Storage Investment (`arXiv:2112.06358v1`)
+# Time-of-Use Pricing for Energy Storage Investment (`arXiv:2112.06358v3`)
 
-Lean 4 formalization under standard Lean axioms of the mathematical models, propositions, theorems, threshold-search algorithm, and model generalizations in *Time-of-use Pricing for Energy Storage Investment* (`arXiv:2112.06358v1`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization under standard Lean axioms of the mathematical models, propositions, theorems, threshold-search algorithm, and model generalizations in *Time-of-use Pricing for Energy Storage Investment* (`arXiv:2112.06358v3`).
 
 ## Formalization Notes
 
-The following three statement refinements in `arXiv:2112.06358v1` (`Appendix.tex`) were identified during formalization and verified with concrete finite-probability counterexamples under standard Lean axioms.
+The following three statement refinements in `arXiv:2112.06358v3` (`Appendix.tex`) were identified during formalization and verified with concrete finite-probability counterexamples under standard Lean axioms.
 
 ### 1. Positive Lower Peak-Demand Support in Proposition 5
 
-- **Source location**: Section VI-B2, Proposition 5 (`Appendix.tex` lines 483–490) and Appendix C (`Appendix.tex` lines 770–773), in `arXiv:2112.06358v1`.
+- **Source location**: Section VI-B2, Proposition 5 (`Appendix.tex` lines 483–490) and Appendix C (`Appendix.tex` lines 770–773), in `arXiv:2112.06358v3`.
 - **Statement note**: Proposition 4 (`Appendix.tex` line 469) explicitly assumes a positive lower peak-demand support $\underline{\mathcal{D}}_i^p > 0$ for every user $i$, whereas Proposition 5 omits $\underline{\mathcal{D}}_i^p > 0$ while concluding that the $N$ users who invest in positive storage capacity ($c_i^* > 0$) under scheme `PI` belong to the lowest $N'$ storage-cost types $\theta^1 < \theta^2 < \dots < \theta^{N'}$. When $\underline{\mathcal{D}}_i^p = 0$ is permitted, a user $i$ with $\theta_i < p^\Delta$ whose peak demand assigns sufficiently large probability mass to $0$ has unique Stage-II optimal capacity $c_i^*(p^\Delta) = D_i^{p,1} = 0$ by Proposition 2, even while a higher-cost user $j$ ($\theta_j > \theta_i$) with positive peak demand invests $c_j^*(p^\Delta) > 0$.
 - **Lean counterexample & amended statements** (`Papers/arxiv_2112_06358/InvestmentStructure.lean`):
   - Counterexample (`prop_pi_zero_lower_support_counterexample`): in a two-user, two-type, two-scenario instance with $\theta = (1, 2)$, scenario weights $w = (9/10, 1/10)$, $D_0^p = (0, 10)$ ($\underline{\mathcal{D}}_0^p = 0$), $D_1^p = (10, 10)$ ($\underline{\mathcal{D}}_1^p = 10$), $D^o = 0$, $\alpha = 24$, $\beta = \gamma = 0$, and $H^p = H^o = 12$, every global `PI`-optimal price spread $p^{\Delta*} \geq 0$ lies in $(2, 10]$ and induces $c_0^*(p^{\Delta*}) = 0$ and $c_1^*(p^{\Delta*}) = 10 > 0$, so the set of positive-investing types is $\{\text{type } 2\}$ rather than $\{\text{type } 1\}$.
@@ -16,7 +18,7 @@ The following three statement refinements in `arXiv:2112.06358v1` (`Appendix.tex
 
 ### 2. Within-Type Demand Correlation in Proposition 6
 
-- **Source location**: Section VI-C, Proposition 6 (`Appendix.tex` lines 505–510) and Appendix D.1 (`Appendix.tex` lines 788–854), in `arXiv:2112.06358v1`.
+- **Source location**: Section VI-C, Proposition 6 (`Appendix.tex` lines 505–510) and Appendix D.1 (`Appendix.tex` lines 788–854), in `arXiv:2112.06358v3`.
 - **Statement note**: Appendix D.1 (`Appendix.tex` lines 789–795) bounds the performance ratio via $\kappa^{\text{PT}} \leq \min(SC^l / SC^{\text{SO}}, SC^h / SC^{\text{SO}}) \leq \min((H^p + H^o)/H^o, (H^p + H^o)/H^p)$ by comparing against two candidate ToU price spreads ($p^\Delta = 0$ inducing zero storage $SC^l$, and high $p^\Delta$ inducing full peak-to-off-peak shifting $SC^h$). Because scheme `PI` minimizes the true user-induced social cost over $p^\Delta \geq 0$, that inequality holds unconditionally for $\kappa^{\text{PI}}$ as $\theta \to 0^+$, and hence also holds for $\kappa^{\text{PT}}$ whenever within-type peak demands are positively collinear or each type is a singleton (matching Assumption A2 in Appendix D.2, `Appendix.tex` line 861). Under scheme `PT` with negatively correlated users inside a single type, however, Stage I minimizes the *type-aggregated* social cost (Eq. (9)), whose global minimizers can select an intermediate price spread where individual users under-invest relative to both $SC^h$ and $SC^{\text{SO}}$.
 - **Lean counterexample & amended statements** (`Papers/arxiv_2112_06358/PerformanceBounds.lean`):
   - Counterexample (`prop_zerocost_pt_uncorrelated_counterexample`): in a 5-user, 1-type, 6-scenario uniform-probability instance with $H^p = 2$, $H^o = 22$ ($H^p + H^o = 24$), $\alpha = 1$, $\beta = \gamma = 0$, $D_i^o = 0$, and positive integer peak demands $D_i^p(\omega) \in \{1, 106, 116\}$ (satisfying $H^o D_a^p(\omega) - H^p D_a^o(\omega) > 0$ and $\underline{\mathcal{D}}_i^p = 1 > 0$), for every $\varepsilon \in (0, 1/10)$ with type cost $\theta = \varepsilon$, every global minimizer $p^{\Delta,\text{PT}} \geq 0$ of `Problem PT-Stage-I` lies in $(\varepsilon, 6\varepsilon/5]$, where every user's unique Stage-II optimal capacity is $1$, yielding $\kappa^{\text{PT}}(\varepsilon) > \min((H^p + H^o)/H^o, (H^p + H^o)/H^p) = 12/11$.
@@ -24,7 +26,7 @@ The following three statement refinements in `arXiv:2112.06358v1` (`Appendix.tex
 
 ### 3. Residual Inelastic Storage Constraint in Appendix H (`Problem PT-Stage-II`)
 
-- **Source location**: Appendix H, `Problem PT-Stage-II` Period-2 display (`Appendix.tex` lines 1048–1053) and Stage-II / Stage-I solution method (`Appendix.tex` lines 1078–1088), in `arXiv:2112.06358v1`.
+- **Source location**: Appendix H, `Problem PT-Stage-II` Period-2 display (`Appendix.tex` lines 1048–1053) and Stage-II / Stage-I solution method (`Appendix.tex` lines 1078–1088), in `arXiv:2112.06358v3`.
 - **Statement note**: In Appendix H, the Period-2 optimization display (`Appendix.tex` lines 1049–1052) writes the storage discharge upper bound as $s_k \leq D_k^p$ alongside $0 \leq s_k \leq c_k$ and $0 \leq q_k \leq D_k^e$ (together with the typographical parenthesization $(p^p D_k^p - q_k - s_k)$ in place of $p^p(D_k^p - q_k - s_k)$), whereas the Stage-II derivation (`Appendix.tex` lines 1080–1081) states that for $p^\Delta > e_k$, type $k$ shifts all elastic demand $\mathcal{D}_k^e$ from peak to off-peak so that storage investment and operation depend on the residual peak demand $\mathcal{D}_k^{p'} = \mathcal{D}_k^p - \mathcal{D}_k^e$ as in Propositions 1 and 2, and the Stage-I search (`Appendix.tex` line 1087) adjoins $\{e_k, k \in \mathcal{K}\}$ to the threshold price set. On stochastic demand realizations, neither the literal bound $s_k \leq D_k^p$ nor the coupled non-negative peak-load bound $q_k + s_k \leq D_k^p$ reduces Stage-II storage sizing to $\mathcal{D}_k^p - \mathcal{D}_k^e$: under $q_k + s_k \leq D_k^p$, storage capacity installed for high-demand scenarios displaces elastic shifting $q_k$ in low-demand scenarios to avoid the unit shift-inconvenience cost $e_k$, and under $s_k \leq D_k^p$, storage discharges up to $D_k^p$ independently of $q_k$. Decoupling storage discharge onto the inelastic peak demand via $s_k \leq D_k^p - D_k^e$ (matching the inelastic/elastic decomposition in `Appendix.tex` lines 1003–1005) and evaluating $\mathcal{P}_k$ on $\mathcal{D}_k^p - \mathcal{D}_k^e$ yields the exact Stage-II and Stage-I characterization stated in Appendix H.
 - **Lean counterexample & amended statements** (`Papers/arxiv_2112_06358/Generalizations.lean`):
   - Counterexample (`elastic_period2_constraint_counterexample`): in a two-scenario equiprobable instance $w = (1/2, 1/2)$ with $D^p = (10, 20)$, $D^e = (3, 6)$ ($0 \leq D^e \leq D^p$), $D^o = (0, 0)$, $\theta = 5$, $e = 4$ ($0 \leq e < \theta$), $p^p = 8$, and $p^o = 0$ ($p^\Delta = 8 > e$), Proposition 2 applied to the residual peak demand $D^p - D^e = (7, 14)$ yields `optCapRV 5 8 w (Dp - De) = 7`, whereas capacity $c = 10$ achieves strictly lower Stage-II expected cost under both `literalElasticStage2Obj` ($s_k \leq D_k^p$, cost $\leq 72 < 81$) and `coupledElasticStage2Obj` ($q_k + s_k \leq D_k^p$, cost $\leq 78 < 81$).
@@ -35,14 +37,14 @@ The following three statement refinements in `arXiv:2112.06358v1` (`Appendix.tex
 - **Title**: *Time-of-use Pricing for Energy Storage Investment*
 - **Author(s)**: Dongwei Zhao, Hao Wang, Jianwei Huang, Xiaojun Lin
 - **Copyright**: Copyright © 2021 Dongwei Zhao, Hao Wang, Jianwei Huang, Xiaojun Lin (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.06358 (`arXiv:2112.06358v1`); arXiv eess.SY (2021)
+- **Source**: https://arxiv.org/abs/2112.06358 (`arXiv:2112.06358v3`); arXiv eess.SY (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-Every analytical definition, proposition, theorem, algorithm correctness guarantee, and model generalization in Sections III–VI and Appendices A–D and H–I of `arXiv:2112.06358v1` is proved inside `namespace Papers.arxiv_2112_06358` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no imported megatheorems or unproved conjecture assumptions:
+Every analytical definition, proposition, theorem, algorithm correctness guarantee, and model generalization in Sections III–VI and Appendices A–D and H–I of `arXiv:2112.06358v3` is proved inside `namespace Papers.arxiv_2112_06358` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no imported megatheorems or unproved conjecture assumptions:
 
 - **Formalized analytical content**: Section III system model (annuity scaling, quadratic hourly and period supply costs), Section IV two-stage optimization formulation (`PT`, `PI`, Period-2 operational dispatch, Stage-II and Stage-I problems), Section V & Appendices A–B Stage-II solutions under general and discrete demand distributions (Propositions 1 and 2), Stage-I step-wise social cost structure (Theorem 1), linear-size perturbed threshold search (Algorithm 1), Section VI & Appendices C–D social-optimum benchmark `SO`, social-cost ordering (Proposition 3), within-type positive collinearity (`PT = PI`), `SO` and `PI` storage investment structures (Propositions 4 and 5), asymptotic zero-storage-cost ratio bound and tightness (Proposition 6), high-storage-cost exactness (Proposition 7), Appendix H elastic demand generalization, and Appendix I imperfect charge/discharge efficiency and degradation-cost generalization.
 - **Empirical simulations**: Section VII and Appendices E–G report numerical experiments on Austin and New York household net-load datasets and contain no additional mathematical theorems.
@@ -50,7 +52,7 @@ Every analytical definition, proposition, theorem, algorithm correctness guarant
 
 ## Section-to-Module Mapping
 
-| Source section (`arXiv:2112.06358v1`) | Lean module | Main results |
+| Source section (`arXiv:2112.06358v3`) | Lean module | Main results |
 |:--- |:--- |:--- |
 | Sections III, IV-B, V-A1 & Appendix A (Eqs. (1)–(8), Proposition 1) | `Papers/arxiv_2112_06358/Basic.lean` | `annuityFactor`, `periodSupplyCost`, `convexOn_periodSupplyCost`, `period2Value_eq`, `stage2ExpectedCost_eq_stage2CdfObjective`, `isMinOn_stage2ExpectedCost_of_lt`, `isMinOn_stage2ExpectedCost_of_gt`, `isMinOn_stage2ExpectedCost_iff_of_eq`, `isMinOn_stage2ExpectedCost_stage2OptCap` |
 | Section V-A2 & Appendix A (Proposition 2, Eq. (11)) | `Papers/arxiv_2112_06358/DiscreteStage2.lean` | `discreteThresholdFinset`, `card_discreteThresholdFinset_le`, `exists_discrete_regime_of_le`, `isMinOn_discreteStage2_iff_of_strict_between`, `isMinOn_discreteStage2_iff_of_eq_threshold`, `isMinOn_discreteStage2_optCapTable`, `optCapTable_const_on_Ioc` |

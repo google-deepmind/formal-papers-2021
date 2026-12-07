@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2109.02819"
     source_category: "arxiv"
     arxiv: "2109.02819"
+    arxiv_version: "v1"
     submitted_date: "2021-09-06"
     doi: "10.1080/03081087.2021.1882370"
     venue: "Linear and Multilinear Algebra 70 (19) (2022) 4455-4466"

@@ -1,10 +1,12 @@
 # On Homogeneity of Cantor Cubes (`arXiv:2109.07214`)
 
-Lean 4 formalization of E. Shchepin and V. Valov, *On homogeneity of Cantor cubes*, `arXiv:2109.07214` (`arXiv:2109.07214v1`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of E. Shchepin and V. Valov, *On homogeneity of Cantor cubes*, `arXiv:2109.07214` (`arXiv:2109.07214v2`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-Source: E. Shchepin and V. Valov, *On homogeneity of Cantor cubes*, `arXiv:2109.07214` (`arXiv:2109.07214v1`), DOI: https://doi.org/10.4153/s0008439523000188 (`main.tex`).
+Source: E. Shchepin and V. Valov, *On homogeneity of Cantor cubes*, `arXiv:2109.07214` (`arXiv:2109.07214v2`), DOI: https://doi.org/10.4153/s0008439523000188 (`main.tex`).
 
 ### 1. Finite-Factor Condition at $\tau = \aleph_0$ in Lemma 2.2 and Corollary 2.3
 
@@ -39,14 +41,14 @@ When $\tau = \aleph_0$ and all relevant factors $X_\alpha$ are finite (as holds 
 - **Title**: *On homogeneity of Cantor cubes*
 - **Author(s)**: E. Shchepin, V. Valov
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2109.07214 (`arXiv:2109.07214`, staged preprint `arXiv:2109.07214v1`); DOI: https://doi.org/10.4153/s0008439523000188; *Canadian Mathematical Bulletin* (2023)
+- **Source**: https://arxiv.org/abs/2109.07214 (`arXiv:2109.07214`, staged preprint `arXiv:2109.07214v2`); DOI: https://doi.org/10.4153/s0008439523000188; *Canadian Mathematical Bulletin* (2023)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope & Verification Summary
 
-Every theorem, proposition, lemma, corollary, claim, and cited prerequisite in `main.tex` (`arXiv:2109.07214v1`) is formalized in `namespace Papers.arxiv_2109_07214` (building on reusable `PaperLib.Topology` foundations) and proved directly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero custom axioms, zero megatheorems, and zero external conjecture hypotheses:
+Every theorem, proposition, lemma, corollary, claim, and cited prerequisite in `main.tex` (`arXiv:2109.07214v2`) is formalized in `namespace Papers.arxiv_2109_07214` (building on reusable `PaperLib.Topology` foundations) and proved directly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero custom axioms, zero megatheorems, and zero external conjecture hypotheses:
 
 - **Reusable `PaperLib/Topology/` foundations**:
   - `PaperLib/Topology/Dimension/MichaelSelection.lean`: ultraparacompactness of zero-dimensional paracompact Hausdorff spaces, Michael's 1956 zero-dimensional continuous selection theorem, `IsAbsoluteExtensorForCompactZeroDim`, and `IsAbsoluteExtensorForZeroDim`.

@@ -27,9 +27,9 @@ import TauCeti.Analysis.Sobolev.BesselPotential.Rellich
 /-!
 # Perturbed Logarithmic Stability, Radial Decay Conditions, Appendix Geometry, and Erratum 1
 
-Formalization of Section 2.3 (Theorem 2.6, `\label{logestimate}`), radial stability constants
-`c_M(r), σ_M(r)` and decay condition `(2)` (`\label{mu-condition}`), Section 8 Appendix
-(`\label{sec:appendix}`) ball-chain geometry and `h`-optimization algebra, and Erratum 1
+Formalization of Section 2.3 (Theorem 2.6), radial stability constants
+`c_M(r), σ_M(r)` and decay condition Eq. `(2)`, Section 8 Appendix
+ball-chain geometry and `h`-optimization algebra, and Erratum 1
 counterexamples for Giovanni Covi, *Uniqueness for the Fractional Calderón Problem with Quasilocal
 Perturbations*, `arXiv:2110.11063v1`.
 
@@ -53,13 +53,13 @@ Perturbations*, `arXiv:2110.11063v1`.
 ## Source correspondence
 
 * `MAIN.tex`:
-  * Section 2.3 (lines 308–326, `\label{logestimate}`): `perturbedLogConst`, `perturbedLogExp`,
+  * Section 2.3 (lines 308–326, Theorem 2.6): `perturbedLogConst`, `perturbedLogExp`,
     `logStability_perturbed`, `logStability_unperturbed`, `logStability_perturbed_rescaled`.
-  * Section 1 (lines 184–186, `\label{mu-condition}`), Section 4.1 (lines 442–444), and Step 1 of
-    Theorem 5.1 (`\label{Qrunge}`): `exteriorShell`, `radialLogConst`, `radialLogExp`,
+  * Section 1 (lines 184–186, Eq. `(2)`), Section 4.1 (lines 442–444), and Step 1 of
+    Theorem 5.1: `exteriorShell`, `radialLogConst`, `radialLogExp`,
     `logStability_perturbed_radial`, `SatisfiesDecayCondition`, `tendsto_radialLog_mul_const`,
     `exists_large_radius_for_Qrunge`.
-  * Section 8 Appendix (lines 720–841, `\label{sec:appendix}`): `appendixRadius`, `upwardHeight`,
+  * Section 8 Appendix (lines 720–841): `appendixRadius`, `upwardHeight`,
     `downwardHeight`, `appendix_initial_ball_subset`, `appendix_upward_ball_subset`,
     `appendix_three_ball_iter`, `appendix_downward_height_sq_ineq`,
     `appendix_downward_height_sum_ineq`, `appendix_downward_ball_subset`, `exp_neg_le_rpow`,
@@ -67,11 +67,11 @@ Perturbations*, `arXiv:2110.11063v1`.
 
 ## Formalization notes
 
-* **Erratum 1 (Theorem 2.6, lines 312–316, and Appendix `(5)`, line 740)**:
+* **Erratum 1 (Theorem 2.6, lines 312–316, and Appendix Eq. `(7)`, lines 739–741)**:
   1. Without `η = ‖(-Δ)^s w‖_{H^{-s}(W)} < 1` (or `E₀`-rescaling), the unrescaled modulus
      `|log η|^{-σ}` is singular at `η = 1` (`exists_eta_one_singularity_for_theorem_2_6`), and
      for `1 < η → ∞` the literal inequality fails (`not_uniform_wellPosedness_in_appendix`).
-  2. The uniform well-posedness bound `‖w‖_{H^s} ≤ c_{Ω, M} ‖v‖_{L²(Ω)}` in Appendix `(5)` fails
+  2. The uniform well-posedness bound `‖w‖_{H^s} ≤ c_{Ω, M} ‖v‖_{L²(Ω)}` in Appendix Eq. `(7)` fails
      for `Ψ_ε = -(λ₁ - ε) I` near the first Dirichlet eigenvalue `λ₁` of `(-Δ)^s` on `Ω`
      (`not_uniform_wellPosedness_in_appendix`).
   3. Under `η < 1`, Theorem 2.6 holds uniformly in `M` without `C_wp(Ψ)` (`logStability_perturbed`).

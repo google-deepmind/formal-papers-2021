@@ -1,8 +1,8 @@
 module
 /- Source paper attribution (adapted work):
    Author: Michael P. May, "Properties of Higher-Order Prime Number Sequences",
-   Missouri J. Math. Sci. 32(2) (2020), DOI: 10.35834/2020/3202158, arXiv:2108.04662 (v1),
-   https://arxiv.org/abs/2108.04662v1. Copyright (c) 2020-2021 Michael P. May.
+   Missouri J. Math. Sci. 32(2) (2020), DOI: 10.35834/2020/3202158, arXiv:2108.04662 (v2),
+   https://arxiv.org/abs/2108.04662v2. Copyright (c) 2020-2021 Michael P. May.
    Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/ ; legal code:
    https://creativecommons.org/licenses/by/4.0/legalcode), provided without warranties
    (Section 5 disclaimer of warranties). This Lean 4 file is an AI-generated formalization
@@ -19,7 +19,7 @@ $\lfloor \underline{\mathbb{N}} \rfloor = \mathbb{P}'$ (including the complete v
 $\{1, \dots, 100\}$), and the first extension to the prime numbers
 $\lfloor \underline{\mathbb{P}} \rfloor = \mathbb{P}'' = \mathbb{P}_I$ from Section 3 and the
 first half of Section 4 of Michael P. May, *Properties of Higher-Order Prime Number Sequences*,
-Missouri J. Math. Sci. 32(2) (2020), `arXiv:2108.04662v1`.
+Missouri J. Math. Sci. 32(2) (2020), `arXiv:2108.04662v2`.
 
 For any subset $S \subseteq \mathbb{N}$, the canonical N-sieve set `Nat.nSieve S` consists of the
 primes $p$ whose $1$-based prime index $\pi(p)$ belongs to $S$ without itself belonging to

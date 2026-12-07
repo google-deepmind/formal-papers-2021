@@ -1,18 +1,20 @@
 # The BLUES Function Method Applied to Partial Differential Equations and Analytic Approximants for Interface Growth Under Shear
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *The BLUES function method applied to partial differential equations and analytic approximants for interface growth under shear*
 - **Author(s)**: Jonas Berx, Joseph O. Indekeu
 - **Copyright**: Copyright © 2021 Jonas Berx, Joseph O. Indekeu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.08356 (`arXiv:2103.08356v1`); DOI: https://doi.org/10.1103/PhysRevResearch.3.033113; Phys. Rev. Research 3, 033113 (2021)
+- **Source**: https://arxiv.org/abs/2103.08356 (`arXiv:2103.08356v4`); DOI: https://doi.org/10.1103/PhysRevResearch.3.033113; Phys. Rev. Research 3, 033113 (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-This formalization establishes the analytical definitions, recursive approximation schemes, integral evaluations, Fourier mode expansions, perturbation-theory comparisons, and asymptotic size-excess formulas of `arXiv:2103.08356v1` in Lean 4 (`namespace Papers.arxiv_2103_08356`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Numerical PDE simulations and plotted figures (`Figures 1–14`) are visual/numerical illustrations outside deductive verification, while the analytical formulations and exact asymptotic quantities reported alongside them (including the GVIM error limit $(16\mathrm{e})^{-1}$ and the benchmark size-excess sequence $\Delta^{(n=0,\dots,4)}_{\mathrm{BLUES}}$) are formalized and proved; the seven minor algebraic/typographical formula discrepancies in the compiled preprint are documented with explicit counterexamples and exact repairs in [Formalization Notes](#formalization-notes).
+This formalization establishes the analytical definitions, recursive approximation schemes, integral evaluations, Fourier mode expansions, perturbation-theory comparisons, and asymptotic size-excess formulas of `arXiv:2103.08356v4` in Lean 4 (`namespace Papers.arxiv_2103_08356`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Numerical PDE simulations and plotted figures (`Figures 1–14`) are visual/numerical illustrations outside deductive verification, while the analytical formulations and exact asymptotic quantities reported alongside them (including the GVIM error limit $(16\mathrm{e})^{-1}$ and the benchmark size-excess sequence $\Delta^{(n=0,\dots,4)}_{\mathrm{BLUES}}$) are formalized and proved; the seven minor algebraic/typographical formula discrepancies in the compiled preprint are documented with explicit counterexamples and exact repairs in [Formalization Notes](#formalization-notes).
 
 ## Module Map
 
@@ -26,11 +28,11 @@ This formalization establishes the analytical definitions, recursive approximati
 - [`InterfacePeriodicFourier.lean`](Papers/arxiv_2103_08356/InterfacePeriodicFourier.lean): Section 5.2 and Appendix B Fourier harmonic projection, long-time decay of positive harmonics, second-order perturbation theory hierarchy $u_{\mathrm{PT}}^{(2)}$ with exact heat damping, and second-order asymptotic size excess $\Delta^{(n=0,1,2)}_{\mathrm{BLUES}}$.
 - [`SizeExcessKernel.lean`](Papers/arxiv_2103_08356/SizeExcessKernel.lean): Pure `Init`-only kernel-reducible rational and trigonometric-exponential polynomial arithmetic and decision checks supporting [`InterfacePeriodicSizeExcess.lean`](Papers/arxiv_2103_08356/InterfacePeriodicSizeExcess.lean).
 - [`InterfacePeriodicSizeExcess.lean`](Papers/arxiv_2103_08356/InterfacePeriodicSizeExcess.lean): Equivalence of `bluesIter` at $n = 0, 1, 2$ with closed-form periodic approximants and exact rational evaluation at $D = \alpha = 1, \beta = -1$ of $\Delta^{(n=0,\dots,4)}_{\mathrm{BLUES}}$ (`0`, `1/4`, `25/96`, `9818293/40550400`, and `783426724572559095135349494055765093820463409/3322108186398257987231020009530877752115200000`).
-- [`ErrataCounterexamples.lean`](Papers/arxiv_2103_08356/ErrataCounterexamples.lean) & [Formalization Notes](#formalization-notes): Verified counterexamples under standing assumptions and exact repairs for the seven compiled formula discrepancies in `arXiv:2103.08356v1`.
+- [`ErrataCounterexamples.lean`](Papers/arxiv_2103_08356/ErrataCounterexamples.lean) & [Formalization Notes](#formalization-notes): Verified counterexamples under standing assumptions and exact repairs for the seven compiled formula discrepancies in `arXiv:2103.08356v4`.
 
 ## Formalization Notes
 
-The following typographical and algebraic discrepancies appear in the compiled LaTeX source (`BLUESPDE21JulyResub.tex`) of Jonas Berx and Joseph O. Indekeu, *The BLUES function method applied to partial differential equations and analytic approximants for interface growth under shear*, `arXiv:2103.08356v1` (*Phys. Rev. Research* 3, 033113 (2021)). Each discrepancy is accompanied by a verified counterexample in `Papers/arxiv_2103_08356/ErrataCounterexamples.lean` and the exact formula in the corresponding formalization module.
+The following typographical and algebraic discrepancies appear in the compiled LaTeX source (`BLUESPDE21JulyResub.tex`) of Jonas Berx and Joseph O. Indekeu, *The BLUES function method applied to partial differential equations and analytic approximants for interface growth under shear*, `arXiv:2103.08356v4` (*Phys. Rev. Research* 3, 033113 (2021)). Each discrepancy is accompanied by a verified counterexample in `Papers/arxiv_2103_08356/ErrataCounterexamples.lean` and the exact formula in the corresponding formalization module.
 
 ### 1. Nonlinear Black–Scholes First BLUES Approximant (`eq:black_scholes_blues_approximants`, line 516)
 

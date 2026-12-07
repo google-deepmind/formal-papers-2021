@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "Papers.arxiv_2105_13678"
-  description: "Lean 4 formalization of \"An efficient hybrid hash based privacy amplification algorithm for quantum key distribution\" (arxiv:2105.13678v1)."
+  description: "Lean 4 formalization of \"An efficient hybrid hash based privacy amplification algorithm for quantum key distribution\" (arxiv:2105.13678v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -23,8 +23,8 @@ sources:
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2021
-    arxiv_version: "v1"
-    url: "https://arxiv.org/abs/2105.13678v1"
+    arxiv_version: "v2"
+    url: "https://arxiv.org/abs/2105.13678v2"
     source_category: "arxiv"
     arxiv: "2105.13678"
     language: "en"

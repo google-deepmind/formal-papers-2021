@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pierre Baudot, "On Information Links",
-   arXiv:2103.02002 (v1), https://arxiv.org/abs/2103.02002, DOI:
+   arXiv:2103.02002 (v3), https://arxiv.org/abs/2103.02002, DOI:
    https://doi.org/10.1007/978-3-030-80209-7_68. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -17,7 +17,7 @@ public import Papers.arxiv_2103_02002.MutualInformation
 Formalization of conditional subset entropy, conditional multivariate mutual information
 (conditional co-information), conditional interaction information, nonnegativity via polymatroid
 monotonicity and submodularity, the conditioning chain rule, and Matsuda's chain-rule inequalities
-from Sections 1 and 2 of Pierre Baudot, *On Information Links* (`arXiv:2103.02002v1`), under
+from Sections 1 and 2 of Pierre Baudot, *On Information Links* (`arXiv:2103.02002v3`), under
 standard Lean axioms.
 
 ## Main declarations

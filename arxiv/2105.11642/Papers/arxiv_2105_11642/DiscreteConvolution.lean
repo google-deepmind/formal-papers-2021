@@ -11,7 +11,9 @@ module
 -/
 
 public import Mathlib.Algebra.MonoidAlgebra.Basic
-public import Papers.arxiv_2105_11642.CircleMaximizer
+public import Papers.arxiv_2105_11642.DualConjugation
+
+import Papers.arxiv_2105_11642.CircleMaximizer
 
 /-!
 # Convolution on the Integers and Discrete Groups (Section 4)
@@ -47,15 +49,15 @@ Remarks 4.4–4.6 are formalized in `Papers.arxiv_2105_11642.GroupConvolution`.
 
 ## Source correspondence
 
-* `main.tex`: Section 4, Theorems
-  `\label{th:powersofg}` and `\label{th:light}`, and Remark `\label{rm:Counterparts}`.
+* `main.tex`: Section 4, Theorems 4.1 (`main.tex:1000-1054`) and 4.2 (`main.tex:1176-1220`),
+  and Remark 4.3 (`main.tex:1229-1268`).
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open AddCircle Complex Filter Matrix MeasureTheory Metric Set Topology
 open scoped ComplexConjugate ENNReal Finset Matrix NNReal
@@ -311,7 +313,7 @@ private lemma fourierCoeff_primalPower_trigExpSum_eq_zero {T : ℝ} [Fact (0 < T
   have hne : ∑ i : Fin (2 * j - 1), u i ≠ n := fun h ↦ hn (Finset.mem_image.mpr ⟨u, hu, h⟩)
   simp [Ne.symm hne]
 
-/-- **Light version of Theorem 4.1 (`\label{th:powersofg}`, lines 1052–1054)**: when $g$ is a
+/-- **Light version of Theorem 4.1 (`main.tex:1052-1054`)**: when $g$ is a
 trigonometric polynomial, the function $G$ of Theorem 4.1 is also a trigonometric polynomial. -/
 theorem theorem_powers_of_g_trigPoly {T : ℝ} [Fact (0 < T)] {j : ℕ} (hj : 1 ≤ j)
     (S : Finset ℤ) (a : ℤ → ℂ) :
@@ -404,7 +406,7 @@ noncomputable def discreteGramPow (j : ℕ) (a : AddMonoidAlgebra ℂ ℤ) : Add
   (discreteInvolution a * a) ^ j
 
 theorem discreteGramPow_def (j : ℕ) (a : AddMonoidAlgebra ℂ ℤ) :
-    discreteGramPow j a = (discreteInvolution a * a) ^ j := rfl
+    discreteGramPow j a = (discreteInvolution a * a) ^ j := by rfl
 
 /-- The alternating $(2j-1)$-fold convolution product $(a * \tilde a)^{*(j-1)} * a$ in
 `AddMonoidAlgebra ℂ ℤ`. -/
@@ -412,7 +414,7 @@ noncomputable def discreteAltPow (j : ℕ) (a : AddMonoidAlgebra ℂ ℤ) : AddM
   (a * discreteInvolution a) ^ (j - 1) * a
 
 theorem discreteAltPow_def (j : ℕ) (a : AddMonoidAlgebra ℂ ℤ) :
-    discreteAltPow j a = (a * discreteInvolution a) ^ (j - 1) * a := rfl
+    discreteAltPow j a = (a * discreteInvolution a) ^ (j - 1) * a := by rfl
 
 /-- The trigonometric polynomial $\sum_{n \in \mathrm{supp}(a)} a(n) e_n$ associated to a
 finitely supported sequence $a \in \mathbb{C}[\mathbb{Z}]$. -/
@@ -779,7 +781,7 @@ noncomputable def groupGramPow {Γ : Type*} [Group Γ] (j : ℕ) (a : MonoidAlge
   (groupInvolution a * a) ^ j
 
 theorem groupGramPow_def {Γ : Type*} [Group Γ] (j : ℕ) (a : MonoidAlgebra ℂ Γ) :
-    groupGramPow j a = (groupInvolution a * a) ^ j := rfl
+    groupGramPow j a = (groupInvolution a * a) ^ j := by rfl
 
 /-- The alternating $(2j-1)$-fold convolution product $(a * \tilde a)^{*(j-1)} * a$ in
 `MonoidAlgebra ℂ Γ`. -/
@@ -788,7 +790,7 @@ noncomputable def groupAltPow {Γ : Type*} [Group Γ] (j : ℕ) (a : MonoidAlgeb
   (a * groupInvolution a) ^ (j - 1) * a
 
 theorem groupAltPow_def {Γ : Type*} [Group Γ] (j : ℕ) (a : MonoidAlgebra ℂ Γ) :
-    groupAltPow j a = (a * groupInvolution a) ^ (j - 1) * a := rfl
+    groupAltPow j a = (a * groupInvolution a) ^ (j - 1) * a := by rfl
 
 /-- **Remark 4.3**: for any discrete group $\Gamma$, $j \ge 1$,
 $b \in \mathbb{C}[\Gamma]$, and $\gamma \in \Gamma$, setting $d(t) = b + t \delta_\gamma$,

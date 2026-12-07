@@ -19,7 +19,7 @@ import TauCeti.Analysis.Convex.EffectiveDomain
 # Quantitative and Asymptotic Q-ADMM Convergence and Indicator-Projection `q`-Update
 
 Formalizes the convergence guarantees in Section V-D and the `q`-indicator projection in
-Section V-E of Flamant, Miron, and Brie (`arXiv:2102.02763v1`) for general extended-real
+Section V-E of Flamant, Miron, and Brie (`arXiv:2102.02763v2`) for general extended-real
 objectives `f : QVec n → EReal` and `g : QVec m → EReal` under standard Lean axioms:
 
 - **Section V-D quantitative $O(1/N)$ rates and Lyapunov decay**: `qadmm_step_variational_le` and

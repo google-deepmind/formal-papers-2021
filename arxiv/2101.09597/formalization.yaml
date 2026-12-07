@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2101.09597"
     source_category: "arxiv"
     arxiv: "2101.09597"
+    arxiv_version: "v2"
     doi: "10.1016/j.ejc.2022.103515"
     venue: "European Journal of Combinatorics"
 

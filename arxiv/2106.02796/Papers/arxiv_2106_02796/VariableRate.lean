@@ -31,7 +31,7 @@ import Mathlib.Topology.Order.OrderClosed
 # Application to Variable-Rate Compression (`variable.tex`)
 
 Formalization of Section 4 (``) of Bhadane, Wagner, and Acharya
-(`arXiv:2106.02796v1`):
+(`arXiv:2106.02796v2`):
 
 - `uniformDither`: the dither distribution $\mathrm{Unif}[-1/2, 1/2]$ on $\mathbb{R}$, with zero
   mean and variance $1 / 12$.

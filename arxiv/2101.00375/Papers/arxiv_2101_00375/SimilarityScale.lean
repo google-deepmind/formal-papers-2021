@@ -22,7 +22,7 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 
 Formalization of the Qian–Zheng 1D transition kernel asymptotics and scale-invariant vorticity
 breakdown/creation time in Section 4 of Jiawei Li and Zhongmin Qian, *"The vortex dynamics in
-incompressible viscous turbulent flows"* (`arXiv:2101.00375v1`), proved under standard Lean
+incompressible viscous turbulent flows"* (`arXiv:2101.00375v2`), proved under standard Lean
 axioms.
 
 ## Main declarations and source correspondence

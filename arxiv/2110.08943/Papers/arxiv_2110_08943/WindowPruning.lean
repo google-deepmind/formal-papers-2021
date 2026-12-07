@@ -49,7 +49,7 @@ standard Lean axioms:
 
 ## Source correspondence
 
-Corresponds to `computational_paper.tex` (`arXiv:2110.08943v2`):
+Corresponds to `computational_paper.tex` (`arXiv:2110.08943v4`):
 - ``, ``, ``: `GridDoesNotDominate`,
   `not_gridDoesNotDominate_of_dominating`, `limitedBroadcastDomNum_strip_sub_twelve_le`.
 - ``, ``: `GridForbiddenBroadcast`,

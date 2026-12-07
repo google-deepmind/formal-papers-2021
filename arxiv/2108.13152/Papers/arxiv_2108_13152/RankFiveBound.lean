@@ -24,7 +24,7 @@ import Mathlib.Tactic.Group
 
 This module proves Theorem 3.10 (``, `main.tex:223-238`) of Reemon Spector,
 *"On the Smallest Non-trivial Action of $\mathrm{SAut}(F_n)$ for Small $n$"*
-(`arXiv:2108.13152v1`), unconditionally under standard Lean axioms (`propext`, `Classical.choice`,
+(`arXiv:2108.13152v2`), unconditionally under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`):
 
 - **$A_6$-orbit decomposition on $17$ points**: applying `exists_alt_six_embedding_pair` to any

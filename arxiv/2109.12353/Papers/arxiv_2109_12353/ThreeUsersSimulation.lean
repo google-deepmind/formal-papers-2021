@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Avijit Mandal, Rajarshi Bhattacharjee,
    Abhishek Sinha, "Optimizing Age-of-Information in Adversarial Environments with Channel State
-   Information", arXiv:2109.12353 (v1), https://arxiv.org/abs/2109.12353. Original paper
+   Information", arXiv:2109.12353 (v2), https://arxiv.org/abs/2109.12353. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.Tactic
 # Section IV-B: Tightness Construction for $N = 3$ Users
 
 This module formalizes Section IV-B (*Simulation Results: $N = 3$ users case*, Fig. 6) of
-arXiv:2109.12353v1 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+arXiv:2109.12353v2 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 - **Periodic channel and policy construction** (`simThreeUserPeriodicEnv`,
   `simThreeUserPeriodicMA`, `simThreeUserPeriodicMA_isMACSIT`, `simThreeUserPeriodicAlt`):

@@ -1,18 +1,20 @@
 # Ergodic Rate Analysis of Reconfigurable Intelligent Surface-Aided Massive MIMO Systems with ZF Detectors
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *Ergodic Rate Analysis of Reconfigurable Intelligent Surface-Aided Massive MIMO Systems with ZF Detectors*
 - **Author(s)**: Kangda Zhi, Cunhua Pan, Hong Ren, Kezhi Wang
 - **Copyright**: Copyright © 2021 Kangda Zhi, Cunhua Pan, Hong Ren, Kezhi Wang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.07925 (`arXiv:2107.07925v1`); arXiv cs.IT (2021); published in *IEEE Communications Letters*, vol. 26, no. 2, pp. 264–268, Feb. 2022
+- **Source**: https://arxiv.org/abs/2107.07925 (`arXiv:2107.07925v2`); arXiv cs.IT (2021); published in *IEEE Communications Letters*, vol. 26, no. 2, pp. 264–268, Feb. 2022
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-This directory formalizes the mathematical definitions, probability distributions, matrix identities, ergodic rate bounds, asymptotic scaling laws, and passive beamforming optimization results of `arXiv:2107.07925v1` inside `namespace Papers.arxiv_2107_07925` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+This directory formalizes the mathematical definitions, probability distributions, matrix identities, ergodic rate bounds, asymptotic scaling laws, and passive beamforming optimization results of `arXiv:2107.07925v2` inside `namespace Papers.arxiv_2107_07925` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 * **Section II (System Model, Eqs. (1)–(10))**: Uplink RIS-aided massive MIMO channel model with $M$ base-station (BS) antennas, $N$ RIS reflecting elements, and $K$ single-antenna users ($M > K$), uniform square planar array (USPA) array response vectors, Rician RIS-to-BS channel $\mathbf{H}_2$, LoS user-to-RIS channel $\mathbf{H}_1$, Rayleigh direct user-to-BS channel $\mathbf{D}$, diagonal RIS phase-shift matrix $\mathbf{\Phi}$, aggregated channel $\mathbf{Q} = \mathbf{H}_2\mathbf{\Phi}\mathbf{H}_1 + \mathbf{D}$, zero-forcing (ZF) linear detector $\mathbf{A} = \mathbf{Q}(\mathbf{Q}^H\mathbf{Q})^{-1}$, post-ZF Gaussian noise covariance $\sigma^2(\mathbf{Q}^H\mathbf{Q})^{-1}$, instantaneous SINR, and the Jensen ergodic rate lower bound via convexity of $x \mapsto \log_2(1 + c/x)$ on $(0, \infty)$.
 * **Section III (Statistical Rate Analysis, Eqs. (11)–(22))**: Column-wise decomposition of $\mathbf{Q}^H$, standard proper complex Gaussian laws and mutual independence of the columns of $\tilde{\mathbf{H}}_2^H$ and $\tilde{\mathbf{D}}^H$, affine transformation and convolution of independent proper complex Gaussian vectors, complex matrix-normal law of $\mathbf{Q}$ and Kronecker covariance of $\mathrm{vec}(\mathbf{Q}^H)$, noncentral complex Wishart distribution and exact first-order moment of $\mathbf{Q}^H\mathbf{Q}$ under the rank-one LoS identity $\bar{\mathbf{H}}_2^H\bar{\mathbf{H}}_2 = M \mathbf{a}_N\mathbf{a}_N^H$, first-order moment matching with the virtual central Wishart law $\mathcal{CW}_K(M, \mathbf{\Sigma}_{\mathrm{eff}})$, exact central Wishart inverse expectation $\mathbb{E}[\mathbf{W}^{-1}] = \frac{1}{M-K}\mathbf{\Sigma}_{\mathrm{eff}}^{-1}$ for $M > K$, and substitution into the Jensen lower bound to obtain Eq. (22).
@@ -22,7 +24,7 @@ This directory formalizes the mathematical definitions, probability distribution
 
 ## Formalization Notes
 
-To make all implicit analytical conventions and boundary hypotheses fully explicit in Lean 4, the formalization records the following clarifications relative to the exposition in `arXiv:2107.07925v1`:
+To make all implicit analytical conventions and boundary hypotheses fully explicit in Lean 4, the formalization records the following clarifications relative to the exposition in `arXiv:2107.07925v2`:
 
 1. **Non-aliasing spatial-frequency hypothesis in Corollary 4 (Eqs. (24)–(25))**: The large-$N$ asymptotic diagonalization $\frac{1}{N}\mathbf{H}_1^H\mathbf{H}_1 \to \mathrm{diag}(\alpha_1, \dots, \alpha_K)$ relies on distinct users having non-aliasing USPA spatial frequencies; if two users share identical (or aliased) spatial frequencies, the corresponding off-diagonal entry of $\frac{1}{N}\mathbf{H}_1^H\mathbf{H}_1$ does not vanish as $N \to \infty$. The formalization makes this generic non-aliasing condition explicit via the hypothesis `hAngles` in `tendsto_inv_sq_mul_uspaChannelH1_conjTranspose_mul` and `tendsto_lambdaRateLowerBound_sub_uspaApproxRate`.
 2. **Exact finite-$N$ $\delta \to 0$ limit of Eq. (25) versus Eq. (22)**: In the discussion following Corollary 4, the text remarks that Eq. (25) tends to Eq. (22) as $\delta \to 0$. At finite $N$, sending $\delta \to 0$ in Eq. (22) removes the rank-one LoS term and yields Eq. (24) with $\mathbf{\Lambda} = \beta\mathbf{H}_1^H\mathbf{H}_1 + \mathbf{\Omega}_d$, whereas Eq. (25) already applies the large-$N$ diagonal approximation $\mathbf{H}_1^H\mathbf{H}_1 \approx N\,\mathrm{diag}(\alpha_1, \dots, \alpha_K)$ and therefore converges as $\delta \to 0$ to $\log_2\!\left(1 + \frac{p(M-K)}{\sigma^2}(N\alpha_k\beta + \gamma_k)\right)$ (matching Eq. (22) when $\mathbf{H}_1^H\mathbf{H}_1$ is diagonal or asymptotically as $N \to \infty$). The formalization proves this exact finite-$N$ limit in `tendsto_uspaApproxRate_rician_zero` alongside the $\delta \to \infty$ reduction to Eq. (23) in `tendsto_uspaApproxRate_rician_atTop`.

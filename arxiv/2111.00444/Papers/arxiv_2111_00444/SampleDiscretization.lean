@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jieao Zhu, Zijian Zhang, Zhongzhichao Wan,
-   Linglong Dai, "Finite-Time Capacity: Making Exceed-Shannon Possible?", arXiv:2111.00444 (v1),
+   Linglong Dai, "Finite-Time Capacity: Making Exceed-Shannon Possible?", arXiv:2111.00444 (v3),
    https://arxiv.org/abs/2111.00444. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -23,7 +23,7 @@ import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 
 This module proves the Section II and Appendix A finite-sample stochastic-process results of
 Jieao Zhu, Zijian Zhang, Zhongzhichao Wan, and Linglong Dai, *"Finite-Time Capacity: Making
-Exceed-Shannon Possible?"* (`arXiv:2111.00444v1`, `journal.tex`):
+Exceed-Shannon Possible?"* (`arXiv:2111.00444v3`, `journal.tex`):
 
 1. **Kolmogorov realization of stationary additive Gaussian waveform channels**:
    `Papers.arxiv_2111_00444.exists_stationary_additiveGaussianChannel`.

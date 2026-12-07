@@ -21,7 +21,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 This module formalizes the elimination of the free-surface elevation $\eta$ and the resulting
 second-order (2+1)-dimensional single nonlinear wave equation for the velocity-potential function
 $f(x, y, t)$ in Section 4 (``, ``, ``, lines 277–372)
-of `arXiv:2108.11150v1` (Anna Karczewska and Piotr Rozmej, *Boussinesq's equations for
+of `arXiv:2108.11150v3` (Anna Karczewska and Piotr Rozmej, *Boussinesq's equations for
 (2+1)-dimensional surface gravity waves in an ideal fluid model*), under the Case 2 scaling
 $\alpha = A\beta, \gamma = G\beta, \delta = D\beta^2$. All proofs rely exclusively on standard
 Lean axioms.

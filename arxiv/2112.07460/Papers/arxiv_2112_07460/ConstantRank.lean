@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ewa M. Bednarczuk, Krzysztof W. Leśniewski,
    Krzysztof E. Rutkowski, "Abadie condition for infinite programming problems under Relaxed
-   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v1,
+   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v5,
    https://arxiv.org/abs/2112.07460. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,12 +20,12 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-!
-# Predual Sections, Constant Rank Conditions (`CRC`, `CRC+`), and `RCRCQ+` (`arXiv:2112.07460v1`)
+# Predual Sections, Constant Rank Conditions (`CRC`, `CRC+`), and `RCRCQ+` (`arXiv:2112.07460v5`)
 
 This module formalizes Condition (C) (`HasSubsetDualSection`), Fact 3.1, the Constant Rank Condition
 (`CRC`, Definition 3.1), Constant Rank Condition Plus (`CRC+`, Definition 3.5), and Relaxed Constant
 Rank Constraint Qualification Plus (`RCRCQ+`, Definition 6.1) from Sections 3 and 6 of
-Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v1`):
+Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v5`):
 
 1. **Predual sections (`HasSubsetDualSection`, Condition (C) / 6)**:
    continuous linear realization of `StrongDual ℝ X₁` inside `E`, proved automatically for
@@ -61,7 +61,7 @@ Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v1`):
 
 ## Source correspondence
 
-Anchored to `atricle_arxiv.tex` (`arXiv:2112.07460v1`):
+Anchored to `atricle_arxiv.tex` (`arXiv:2112.07460v5`):
 - `\label{definition:crc}` (L943–964): `HoldsCRC`.
 - Remark 3.2 (L1022–1031): `holdsCRC_iff_constant_finrank_of_finite`.
 - Fact 3.1 (`\label{fact}`, L1041–1048): `subset_basis_equiv_iff_condSummable`.

@@ -1,5 +1,7 @@
 # Recurrence Ranks and Moment Sequences (`arXiv:2101.00302v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record the statement clarifications made while formalizing Joshua Cooper and Grant Fickes, *Recurrence Ranks and Moment Sequences* (`arXiv:2101.00302v1`, `main.tex`). All line references refer strictly to the compiled body of `main.tex` in `arXiv:2101.00302v1`. Each mathematical discrepancy is backed by a compiled Lean 4 counterexample in [`Errata.lean`](Papers/arxiv_2101_00302/Errata.lean) proved under standard Lean axioms.

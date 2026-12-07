@@ -26,8 +26,8 @@ import Papers.arxiv_2104_10494.SzlenkTrees
 
 Formalization of the renorming equivalence theorems in Section 3 and the Introduction of
 Yoël Perreau, *On the embeddability of countably branching bundle graphs into dual spaces*
-(`arXiv:2104.10494v1`), proved under standard Lean axioms together with the published Szlenk
-renorming theorem (`PaperLib.Analysis.BanachLocalTheory.SzlenkRenorming`).
+(`arXiv:2104.10494v1`), proved under standard Lean axioms (building on the Szlenk renorming
+theorem proved in `PaperLib.Analysis.BanachLocalTheory.SzlenkRenorming`).
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ renorming theorem (`PaperLib.Analysis.BanachLocalTheory.SzlenkRenorming`).
 ## Source correspondence
 
 * `cbbg_in_dual_spaces.tex`:
-  - Introduction Theorem C (`\label{thmC}`, `L72–88`): `theorem_C_tfae`.
+  - Introduction Theorem C (`L72–88`): `theorem_C_tfae`.
   - Section 3.1 Theorem 3.8 (`L591–605`): `renorming_tfae_of_weakStarUncond`.
   - Section 3.3 Corollary 3.13 (`L698–702`): `weakSzlenkIndex_le_omega_and_hasPCP_of_isAMUC`.
   - Section 3.3 Proposition 3.14 (`L706–711`):
@@ -299,7 +299,7 @@ theorem renorming_tfae_of_weakStarUncond
     exact le_of_not_gt hNotGt
   tfae_finish
 
-/-- **Introduction Theorem C** (`\label{thmC}`, `cbbg_in_dual_spaces.tex:72–88`): for a separable
+/-- **Introduction Theorem C** (`cbbg_in_dual_spaces.tex:72–88`): for a separable
 Banach space `X` whose dual has a weak$^*$ unconditional asymptotic structure, `Sz(X) ≤ ω`,
 existence of an equivalent `AUC^*` norm on `StrongDual ℝ X`, existence of an equivalent `AMUC^*`
 norm on `StrongDual ℝ X`, and property `¬(*)` are equivalent. -/

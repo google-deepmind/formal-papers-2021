@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Erich Cavalcanti, "Feynman Amplitudes in Periodically Compactified Spaces -- Spin 0",
-arXiv:2105.14425 (v1), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
+arXiv:2105.14425 (v2), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -23,7 +23,7 @@ import Papers.arxiv_2105_14425.SymanzikTwoTrees
 /-!
 # Near-Bulk Jacobi-Resummed Parametric Representation
 
-Mathematical results of Section 4 (``) of `arXiv:2105.14425v1` prior to
+Mathematical results of Section 4 (``) of `arXiv:2105.14425v2` prior to
 sectorization for spin-0 Feynman amplitudes on `ℝ^{D - d} × ∏_{α=1}^d S^1_{L_α}`, proved under
 standard Lean axioms (sectorization and Bessel-K proper-time integration are proved in
 `NearBulkSectorized.lean`):
@@ -50,7 +50,7 @@ standard Lean axioms (sectorization and Bessel-K proper-time integration are pro
 
 ## Source correspondence
 
-`CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v1`):
+`CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v2`):
 - Section 4 (``), Eqs. (508)–(569), ``:
   `summable_nearBulk_series`, `compactifiedSimplifiedIntegrand_eq_nearBulkIntegrand`,
   `compactifiedSimplifiedAmplitude_eq_nearBulkAmplitude`.

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Saptarshi Chakraborty, Debolina Paul,
    Swagatam Das, "t-Entropy: A New Measure of Uncertainty with Some Applications",
-   arXiv:2105.00316 (v1), https://arxiv.org/abs/2105.00316. Original paper copyright (c) 2021
+   arXiv:2105.00316 (v2), https://arxiv.org/abs/2105.00316. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -24,7 +24,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 
 Conditional and joint $t$-entropy inequalities and equality characterizations from
 Saptarshi Chakraborty, Debolina Paul, and Swagatam Das, *"t-Entropy: A New Measure of
-Uncertainty with Some Applications"* (`arXiv:2105.00316v1`), proved under standard Lean axioms.
+Uncertainty with Some Applications"* (`arXiv:2105.00316v2`), proved under standard Lean axioms.
 
 ## Main declarations
 

@@ -25,7 +25,7 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 # Cameron--Storvick Theorem for the Generalized Analytic Feynman Integral
 
 This module formalizes Section 4 (`main.tex`, lines 674--980) of Jae Gil Choi, *Cameron--Storvick
-theorem associated with Gaussian paths on function space* (`arXiv:2104.06542v1`):
+theorem associated with Gaussian paths on function space* (`arXiv:2104.06542v2`):
 
 * The open right half-plane `ℂ_+`, punctured closed right half-plane `\widetilde{ℂ}_+`
   (`neg_I_mul_mem_slitPlane`), and scale-invariant measurability on `C_{a,b}[0, T]`.
@@ -46,7 +46,7 @@ theorem associated with Gaussian paths on function space* (`arXiv:2104.06542v1`)
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2104.06542v1`), Section 4 (lines 674--980).
+* `main.tex` (`arXiv:2104.06542v2`), Section 4 (lines 674--980).
 * Note on Theorem 4.3, Corollary 4.4, and Corollary 4.6 (`main.tex` lines 836--971): the
   preprint omits the hypothesis `(\theta \odot k_2, a)_{C'_{a,b}} \ne 0` in the `(1) & (2) ⇒ (3)`
   direction. On classical Wiener space `wienerUnitParams`, `(\theta \odot k_2, a)_{C'_{a,b}} = 0`,

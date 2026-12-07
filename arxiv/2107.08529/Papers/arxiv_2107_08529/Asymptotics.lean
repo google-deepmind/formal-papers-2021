@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Min Tsao, "Regression model selection via log-likelihood ratio and constrained minimum criterion",
-arXiv:2107.08529 (v1), https://arxiv.org/abs/2107.08529. Original paper copyright (c) 2021 the
+arXiv:2107.08529 (v2), https://arxiv.org/abs/2107.08529. Original paper copyright (c) 2021 the
 author, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
 statements and proofs translated and formalized in Lean 4; no endorsement by the original author
@@ -18,7 +18,7 @@ import TauCeti.Probability.Distributions.Gaussian.ChiSquared
 # Asymptotic Consistency and True-Model Selection Lower Bound for the CMC
 
 Formalization of Section 2 (Theorem 2.1) of Min Tsao, *Regression model selection via
-log-likelihood ratio and constrained minimum criterion* (`arXiv:2107.08529v1`,
+log-likelihood ratio and constrained minimum criterion* (`arXiv:2107.08529v2`,
 `main.tex`), establishing the large-sample properties of the
 Constrained Minimum Criterion (CMC):
 
@@ -71,7 +71,7 @@ Constrained Minimum Criterion (CMC):
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2107.08529v1`, Section 2):
+From `main.tex` (`arXiv:2107.08529v2`, Section 2):
 
 * Assumptions (Eqs. (5), (6), (8)):
   `FullMLEConsistent`, `LogLikRatioTendstoChiSquared`, `ConfidenceRegionShrinks`.

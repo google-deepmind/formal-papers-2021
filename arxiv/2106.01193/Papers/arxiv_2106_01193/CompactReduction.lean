@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohit Lal Bera, Sergi Julià-Farré, Maciej
    Lewenstein, Manabendra Nath Bera, "Quantum Heat Engines with Carnot Efficiency at Maximum
-   Power", arXiv:2106.01193 (v1), https://arxiv.org/abs/2106.01193, DOI:
+   Power", arXiv:2106.01193 (v3), https://arxiv.org/abs/2106.01193, DOI:
    https://doi.org/10.1103/PhysRevResearch.4.013157. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -19,7 +19,7 @@ public import Papers.arxiv_2106_01193.OneStepCycle
 
 This module formalizes the reduction of the four-qubit working-plus-battery system
 `S₁ S₂ S_{W₁} S_{W₂}` to a compact two-level system `S`, its isometric lifting into 6-body
-semi-local thermal operations (SLTOs), and Appendices B and C of `arXiv:2106.01193v1` under
+semi-local thermal operations (SLTOs), and Appendices B and C of `arXiv:2106.01193v3` under
 standard Lean axioms.
 
 ## Main declarations
@@ -41,7 +41,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-`QuantSup_PowerEff_PRR_V22.tex` (`arXiv:2106.01193v1`):
+`QuantSup_PowerEff_PRR_V22.tex` (`arXiv:2106.01193v3`):
 - Section III, `\label{eq:OverAllST}`.
 - Appendix B (`\label{eq:OveralAllTrans}`–`\label{eq:maxWork}`) & Appendix C.
 

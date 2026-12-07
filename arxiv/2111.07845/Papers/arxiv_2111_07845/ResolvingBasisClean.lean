@@ -23,7 +23,7 @@ Establishes the attachment-set cardinalities on Type A, Type B, and Type C compo
 terminal-vertex bridge `isTerminalOf_ambient_of_isCleanTerminal`, the cardinality bound and Type C
 nonemptiness of `cleanTerminalBasis`, singleton metric generation on finite path graphs, and
 characterizations of `compProj` on spine and terminal-branch vertices, from Sections 3.1–3.3 of
-Bousquet, Deschamps, Parreau, and Pelayo (`arXiv:2111.07845v1`,
+Bousquet, Deschamps, Parreau, and Pelayo (`arXiv:2111.07845v2`,
 `main.tex`), under standard Lean axioms.
 
 ## Main declarations

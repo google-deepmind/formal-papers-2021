@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Example 1: Global Well-Posedness, Sharpness, and Spectral Riccati Solution
 
 Formalizes Section 4.1 (`\label{Ex2H}`, lines 824–958)
-of `arXiv:2111.02636v1` under standard Lean axioms: global uniqueness for any symmetric PSD `Q`
+of `arXiv:2111.02636v2` under standard Lean axioms: global uniqueness for any symmetric PSD `Q`
 (`isHamiltonianSolution_ex1_indist`), monotonicity-assumption sharpness, and the closed-form
 spectral Riccati solution for `ex1BenchmarkMatrix n lam` ($n \ge 1$, $0 \le \lambda \le 1$).
 

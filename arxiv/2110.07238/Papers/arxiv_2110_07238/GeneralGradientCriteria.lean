@@ -27,7 +27,7 @@ import TauCeti.Analysis.Matrix.L2OpNorm
 # General Jacobian and BPTT Gradient Convergence Criteria (Theorem 4)
 
 Formalizes Theorem 4 (Appendix A.3.2, lines 2046--2167) of Mikhaeil,
-Monfared, and Durstewitz (`arXiv:2110.07238v1`) under standard Lean axioms:
+Monfared, and Durstewitz (`arXiv:2110.07238v3`) under standard Lean axioms:
 
 - **Theorem 4(i)**: boundedness of `clmProd`, `matProd`, `bpttTangent`, `bpttVecTangent`, and
   step-loss gradients when `Summable (fun k ↦ ‖Dz k‖)` (plus convergence of products to `0`).

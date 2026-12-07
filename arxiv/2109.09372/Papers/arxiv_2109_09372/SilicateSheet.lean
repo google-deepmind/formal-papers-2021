@@ -15,7 +15,7 @@ for:
 
 * Paul Manuel, Boštjan Brešar, and Sandi Klavžar,
   *The geodesic transversal problem on some networks*,
-  `arXiv:2109.09372v1` (`https://arxiv.org/abs/2109.09372`),
+  `arXiv:2109.09372v2` (`https://arxiv.org/abs/2109.09372`),
   dedicated to the public domain under `CC0 1.0 Universal`
   (`https://creativecommons.org/publicdomain/zero/1.0/`).
 
@@ -77,7 +77,7 @@ Corresponds to `geodesic_transversal_problem_on_networks.tex`
 
 ## Formalization notes
 
-* Line 341 of `arXiv:2109.09372v1` writes $|V(H)| = 6r^2$ in $\mathrm{gt}(H) = |V(H)| - |M| =
+* Line 341 of `arXiv:2109.09372v2` writes $|V(H)| = 6r^2$ in $\mathrm{gt}(H) = |V(H)| - |M| =
   6r^2 - 3(r^2 - r) = 3(r^2 + r)$, conflating $|V(H)|$ with $|V(G)| = 6r^2$ for the underlying
   $r$-layer hexagonal carbon nanosheet `G = hexCarbonNanosheet r`. For `H`,
   `card_hexagonalSilicateSheet` establishes $|V(H)| = 21r^2 + 3r$; at `r = 1`,

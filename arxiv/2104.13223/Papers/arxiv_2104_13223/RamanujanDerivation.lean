@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sarth Chavan,
-   "An elementary proof of Ramanujan's identity for odd zeta values", arXiv:2104.13223v1
+   "An elementary proof of Ramanujan's identity for odd zeta values", arXiv:2104.13223v4
    (2021-04-26), https://arxiv.org/abs/2104.13223. Original paper copyright (c) 2021 Sarth Chavan,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -21,7 +21,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 This module formalizes the second half of Section 4 (Eqs. ``–``, the
 unnumbered index-swap display at line 363, and the reindexed odd-zeta identity at line 390, lines
 336–396) of Sarth Chavan, *An elementary proof of Ramanujan's identity for odd zeta values*
-(`arXiv:2104.13223v1`, `2021-04-26`, `main.tex`), establishing:
+(`arXiv:2104.13223v4`, `2021-04-26`, `main.tex`), establishing:
 1. specialization of the quasisymmetric-zeta partial-fraction identity to $x_k = \alpha^2 k^2$ and
    $z_m = \pi^2 m^2$ (``), Euler-formula transformation into Bernoulli numbers under
    $\alpha\beta = \pi^2$ (``), and absorption of $\frac{\Re\,\zeta(2n+2)}{2\alpha^{n+1}}$
@@ -67,7 +67,7 @@ unnumbered index-swap display at line 363, and the reindexed odd-zeta identity a
 
 ## Formalization Notes
 
-* In `arXiv:2104.13223v1` (`2021-04-26`, `main.tex`), Section 4,
+* In `arXiv:2104.13223v4` (`2021-04-26`, `main.tex`), Section 4,
   line 363, the intermediate display preceding Eq. `` writes
   $k^{2n}(\alpha^2 m^2 + \beta k^2)$ in place of $k^{2n}(\alpha m^2 + \beta k^2)$ when swapping
   summation indices $k \leftrightarrow m$.

@@ -1,20 +1,22 @@
-# The $(t-1)$-Chromatic Ramsey Number for Paths (`arXiv:2101.00779v1`)
+# The $(t-1)$-Chromatic Ramsey Number for Paths (`arXiv:2101.00779v2`)
 
-Lean 4 formalization of *The $(t-1)$-chromatic Ramsey number for paths* by Matija Bucić and Amir Khamseh (`arXiv:2101.00779v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of *The $(t-1)$-chromatic Ramsey number for paths* by Matija Bucić and Amir Khamseh (`arXiv:2101.00779v2`).
 
 ## Source & Attribution
 
 - **Title**: *The $(t-1)$-chromatic Ramsey number for paths*
 - **Authors**: Matija Bucić and Amir Khamseh
 - **Copyright**: Copyright © 2021 Matija Bucić and Amir Khamseh (retained under CC BY 4.0)
-- **Source**: https://arxiv.org/abs/2101.00779 (`arXiv:2101.00779v1`, submitted 2021-01-04, updated 2021-06-26)
+- **Source**: https://arxiv.org/abs/2101.00779 (`arXiv:2101.00779v2`, submitted 2021-01-04, updated 2021-06-26)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`), https://creativecommons.org/licenses/by/4.0/ (legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: The original paper is provided without warranties of any kind (see Section 5 of CC BY 4.0, https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules (`Papers/arxiv_2101_00779.lean` and `Papers/arxiv_2101_00779/*.lean`) and companion documentation (`README.md`) are an AI-generated formalization adapted from the source preprint; mathematical definitions, statements, and proofs were translated and formalized in Lean 4. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-This formalization establishes every mathematical definition, lemma, proposition, claim, and theorem in Sections 1–3 of `arXiv:2101.00779v1` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no custom axioms or external assumptions:
+This formalization establishes every mathematical definition, lemma, proposition, claim, and theorem in Sections 1–3 of `arXiv:2101.00779v2` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no custom axioms or external assumptions:
 
 1. **Diagonal $(t-1)$-chromatic path Ramsey formula** (Theorem 1.1): for all integers $\ell, t \ge 2$,
    $$R_{t-1}^t(P_\ell) = \ell + \left\lfloor \frac{\ell - 2}{2^t - 2} \right\rfloor.$$
@@ -47,7 +49,7 @@ This formalization establishes every mathematical definition, lemma, proposition
 
 ## Formalization Notes
 
-- **Section 4, Concluding remarks (`main.tex:740`, `arXiv:2101.00779v1`) — strict upper bound $n < 2^t$ for color-avoiding Hamilton paths**:
+- **Section 4, Concluding remarks (`main.tex:740`, `arXiv:2101.00779v2`) — strict upper bound $n < 2^t$ for color-avoiding Hamilton paths**:
   - The compiled text remarks: *"A particularly nice instance of our result is that if $n \le 2^t$ then in any $t$ colouring of $K_n$ we can find a Hamilton path avoiding some colour."*
   - All numbered theorems, propositions, lemmas, and claims in Sections 1–3 hold verbatim, and Theorem 1.1 gives $R_{t-1}^t(P_n) = n + \lfloor (n - 2) / (2^t - 2) \rfloor$ for all $n, t \ge 2$. Evaluating this formula at the boundary $n = 2^t$ yields $\lfloor (2^t - 2) / (2^t - 2) \rfloor = 1$, so $R_{t-1}^t(P_{2^t}) = 2^t + 1 > 2^t$ (`Papers.arxiv_2101_00779.chromaticRamseyNumber_sub_one_pathGraph_two_pow`). Consequently, for every integer $t \ge 2$, the complete graph $K_{2^t}$ admits a $t$-edge-coloring containing no color-avoiding Hamilton path $P_{2^t}$ (formalized as `Papers.arxiv_2101_00779.not_isAvoidColorRamsey_top_pathGraph_two_pow` and `Papers.arxiv_2101_00779.not_isChromaticRamsey_top_sub_one_pathGraph_two_pow`, with the concrete $t = 3, n = 8$ witness `Papers.arxiv_2101_00779.not_isChromaticRamsey_top_fin_eight_pathGraph_eight`).
   - The sharp condition for $R_{t-1}^t(P_n) = n$ is the strict inequality $2 \le n < 2^t$, proved in `Papers.arxiv_2101_00779.chromaticRamseyNumber_sub_one_pathGraph_eq_self_of_lt_two_pow` and `Papers.arxiv_2101_00779.isAvoidColorRamsey_top_pathGraph_self_of_lt_two_pow`.

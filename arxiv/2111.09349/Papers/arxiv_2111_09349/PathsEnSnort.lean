@@ -18,7 +18,7 @@ public import Papers.arxiv_2111_09349.GraphDist
 Polynomial profiles, initial tables, formal disproofs of the literal formulas, and the repaired
 generating function for `EnSnort(k)` played on path graphs `P_n`, following Section 3.2 of
 *The Polynomial Profile of Distance Games on Paths and Cycles* (Svenja Huntemann and Lexi A. Nash,
-`arXiv:2111.09349v2`), under standard Lean axioms.
+`arXiv:2111.09349v1`), under standard Lean axioms.
 -/
 
 public section

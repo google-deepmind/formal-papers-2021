@@ -48,7 +48,7 @@ $\widetilde{B}(k, m)$, under standard Lean axioms.
 
 ## Source correspondence
 
-Source file: `main_v3.tex` (`arXiv:2107.09149v3`):
+Source file: `main_v3.tex` (`arXiv:2107.09149v1`):
 - Section 4 (pp. 10–11, lines 699–717, 940, 961): `fallingFactorial`, `tildeB`,
   `tildeB_zero_left`, `tildeB_one_left`, `growthConst_eq_mul_tildeB`.
 - Section 4 (p. 11, lines 719–738, `\label{L:sum2}`): `barLowerDiagram`, `barUpperDiagram`,
@@ -65,7 +65,7 @@ Source file: `main_v3.tex` (`arXiv:2107.09149v3`):
 
 ## Formalization notes
 
-- In `arXiv:2107.09149v3`, Section 4, Lemma 4.5 (`\label{L:sum2}`, lines 719–734), $\bar\lambda$ is
+- In `arXiv:2107.09149v1`, Section 4, Lemma 4.5 (`\label{L:sum2}`, lines 719–734), $\bar\lambda$ is
   defined with $\bar\lambda_i = \mu_r$ for $r \le i \le k$ without clipping against $\lambda_i$
   (compare $\max(\mu_i, \lambda_r)$ in Lemma 3.2) or assuming $\mu_r \le \lambda_k$. When
   $\lambda_k < \mu_r$ — e.g. $k = 3$, $r = 2$, $\mu = (3, 2, 1) \in \Lambda(3)$, and

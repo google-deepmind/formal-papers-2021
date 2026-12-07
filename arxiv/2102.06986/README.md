@@ -1,8 +1,10 @@
-# How Framelets Enhance Graph Neural Networks (`arXiv:2102.06986v1`)
+# How Framelets Enhance Graph Neural Networks (`arXiv:2102.06986v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-All references below are to the compiled text of `camera_ready.tex` (`arXiv:2102.06986v1`).
+All references below are to the compiled text of `camera_ready.tex` (`arXiv:2102.06986v3`).
 
 1. **Scale index and missing complex conjugation in Proposition 2 (`camera_ready.tex:685, 697–698`, ``)**
    - *Statement discrepancy*: Eq. `` (`camera_ready.tex:685`) defines $\mathbf{v}_0 = \{\langle f, \boldsymbol{\varphi}_{0,p}\rangle\}_{p \in V}$ and $\mathbf{w}_j^r = \{\langle f, \boldsymbol{\psi}_{j,p}^r\rangle\}_{p \in V}$ using $\langle f, g\rangle := \sum_v f(v)\overline{g(v)}$ (`camera_ready.tex:515`), whereas Proposition 2 (`camera_ready.tex:697–698`) writes $\mathbf{v}_0 = U \widehat{\alpha}(\Lambda/2) U^{\top} f$ and $\mathbf{w}_j^r = U \widehat{\beta}^{(r)}(\Lambda/2^{j+1}) U^{\top} f$, shifting the dilation scale from $2^j$ to $2^{j+1}$ and using real transpose $U^{\top}$ without conjugating the filter symbols $\widehat{\alpha}, \widehat{\beta}^{(r)}$.
@@ -38,14 +40,14 @@ All references below are to the compiled text of `camera_ready.tex` (`arXiv:2102
 - **Title**: *How Framelets Enhance Graph Neural Networks*
 - **Author(s)**: Xuebin Zheng, Bingxin Zhou, Junbin Gao, Yu Guang Wang, Pietro Lio, Ming Li, Guido Montufar
 - **Copyright**: Copyright © 2021 Xuebin Zheng, Bingxin Zhou, Junbin Gao, Yu Guang Wang, Pietro Lio, Ming Li, Guido Montufar (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.06986 (`arXiv:2102.06986v1`); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2102.06986 (`arXiv:2102.06986v3`); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-This formalization covers all mathematical definitions, constructions, intermediate steps, and all five formalizable mathematical results from `camera_ready.tex` (`arXiv:2102.06986v1`) strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero additional axioms or conjecture hypotheses:
+This formalization covers all mathematical definitions, constructions, intermediate steps, and all five formalizable mathematical results from `camera_ready.tex` (`arXiv:2102.06986v3`) strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero additional axioms or conjecture hypotheses:
 
 - **Section 3 & Appendix A** (`Defs.lean`): graph Hilbert space `EuclideanSpace ℂ V`, unnormalized weighted graph Laplacian via canonical `ElectricalNetwork.ResistorNetwork.laplacianMatrix` bridged to `SimpleGraph.lapMatrix` (`laplacianMatrix_simpleGraph_one`), filter-mask Fourier series `maskFourierSeries`, two-scale refinement predicates `SatisfiesRefinement` and `SatisfiesL1Refinement`, Haar-type filter bank symbols `(cos (x / 2), sin (x / 2))`, undecimated graph framelets `lowPassFramelet` / `highPassFramelet`, `undecimatedFrameletSystem`, scale projections, recursive filter-bank operators `filterBankLowPassOp` / `filterBankHighPassOp`, Chebyshev-approximated polynomial operators `polyLowPassOp` / `polyHighPassOp`, and stacked tensor matrix `stackedAnalysisMatrix`.
 - **Appendix B — Theorem 1** (`TightnessEquivalence.lean`): complete five-way `List.TFAE` equivalence (`ufs_tightness_symbol_tfae` and `ufs_tightness_l1_tfae`) of framelet tightness across all starting scales `J₁ ∈ [1, J]`, two-scale projection identities, energy-conservation identities, Fourier symbol partition identities, and active-spectrum filter-bank partition identities, together with global partition-of-unity sufficiency (`ufsTightAllScales_of_global_partition_of_unity`).

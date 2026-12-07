@@ -19,7 +19,7 @@ public import Papers.arxiv_2104_01101.GaussianWishartBound
 This module formalizes the randomized range finder initialization (`Init-RRF`, Algorithm 3) and
 subspace approximation theorem (Theorem 5.1) of Linjian Ma and Edgar Solomonik,
 *Fast and Accurate Randomized Algorithms for Low-rank Tensor Decompositions*
-(`arXiv:2104.01101v1`, Section 5, `contents/init.tex`), under standard Lean axioms:
+(`arXiv:2104.01101v2`, Section 5, `contents/init.tex`), under standard Lean axioms:
 
 1. **Composite sketching matrices (`compositeSketchMatrix`, `IsCompositeSketchingEnsemble`,
    `exists_compositeSketchingEnsemble`)**: formalization of Definition 5 (``),

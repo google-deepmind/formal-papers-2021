@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marco Federici, Ryota Tomioka, Patrick
-   Forré, "An Information-theoretic Approach to Distribution Shifts", arXiv:2106.03783 (v1),
+   Forré, "An Information-theoretic Approach to Distribution Shifts", arXiv:2106.03783 (v2),
    https://arxiv.org/abs/2106.03783. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,11 +21,11 @@ import TauCeti.InformationTheory.KullbackLeibler.Finite
 import Mathlib.Basic.Real.Basic
 
 /-!
-# Cow/Camel Lack-of-Training-Diversity Example (`arXiv:2106.03783v1`, Appendix G)
+# Cow/Camel Lack-of-Training-Diversity Example (`arXiv:2106.03783v2`, Appendix G)
 
 Formalization of Appendix G (`app:pred_info`, `sections/neurips/appendix.tex:672-719`) of
 Federici, Tomioka, and Forré, *"An Information-theoretic Approach to Distribution Shifts"*
-(`arXiv:2106.03783v1`), using standard Lean axioms.
+(`arXiv:2106.03783v2`), using standard Lean axioms.
 
 The sample space `CowCamelSample := Bool × Bool × Bool × Fin 3 × Bool` models `(A, B, Y, E, T)`:
 animal features `A` (`false` = patches/cow, `true` = humps/camel), background `B`

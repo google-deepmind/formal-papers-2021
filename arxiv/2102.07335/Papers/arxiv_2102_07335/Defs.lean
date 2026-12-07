@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammad Sababheh, Shiva Sheybani, Hamid
-   Reza Moradi, "Matrix Fej\'{e}r and Levin-Ste\v{c}kin Inequalities", arXiv:2102.07335v1,
+   Reza Moradi, "Matrix Fej\'{e}r and Levin-Ste\v{c}kin Inequalities", arXiv:2102.07335v2,
    https://arxiv.org/abs/2102.07335. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import TauCeti.Analysis.Matrix.FunctionalCalculus
 # Definitions, Matrix Interval Integrals, and Foundational Inequalities
 
 This module formalizes the foundational definitions and Section 1 preliminary results of
-Sababheh–Sheybani–Moradi (`arXiv:2102.07335v1`):
+Sababheh–Sheybani–Moradi (`arXiv:2102.07335v2`):
 
 1. **Symmetric weight functions on $[0, 1]$**: `IsSymmetricOnUnit`, symmetry of weighted integrals
    under $t \mapsto 1 - t$, and the classical scalar Fejér double inequality on $[a, b]$ with its
@@ -62,13 +62,13 @@ Sababheh–Sheybani–Moradi (`arXiv:2102.07335v1`):
 
 ## Source correspondence
 
-Read against `main.tex` (`arXiv:2102.07335v1`):
+Read against `main.tex` (`arXiv:2102.07335v2`):
 
 * Section 1, lines 55–62: `IsSymmetricOnUnit`, `scalar_fejer_lower_le`, `scalar_fejer_upper_le`,
   `scalar_fejer_bounds`, `scalar_fejer_const_one_bounds`.
 * Section 1, lines 65–72: `EigenvalueLE`, `MatrixWeaklySubmajorizedBy`, `eigenvalueLE_of_le`,
   `matrixWeaklySubmajorizedBy_of_eigenvalueLE`, `matrixWeaklySubmajorizedBy_of_le`.
-* Section 2, lines 110–111 (`\cite[Theorem 1.2]{mond-pecaric}`): `re_inner_mem_of_spectrum_subset`,
+* Section 2, lines 110–111 (Mond–Pečarić, Theorem 1.2): `re_inner_mem_of_spectrum_subset`,
   `apply_re_inner_le_re_inner_cfc`.
 
 ## Formalization Notes
@@ -170,7 +170,7 @@ theorem IsSymmetricOnUnit.integral_unit_eq_two_mul_half {p : ℝ → ℝ} (hp : 
   rw [← intervalIntegral.integral_add_adjacent_intervals h1 h2, hp.integral_half_to_one]
   ring
 
-/-- Pointwise midpoint convexity bound (``, Section 2, lines 97–99): for a convex
+/-- Pointwise midpoint convexity bound (Eq. (2.1), Section 2, lines 97–99): for a convex
 function $f$ on a convex set $J \subseteq \mathbb{R}$, $a, b \in J$, and $t \in [0, 1]$,
 $f(\frac{a+b}{2}) \le \frac{f((1-t)a + tb) + f((1-t)b + ta)}{2}$. -/
 theorem convexOn_midpoint_le_avg_symm {J : Set ℝ} {f : ℝ → ℝ} (hf : ConvexOn ℝ J f)
@@ -199,7 +199,7 @@ theorem convexOn_avg_symm_le_avg_endpoints {J : Set ℝ} {f : ℝ → ℝ} (hf :
   simp only [smul_eq_mul] at h1 h2
   linarith
 
-/-- Lower scalar Fejér inequality (``, Section 1 line 61 and Section 2 line 104):
+/-- Lower scalar Fejér inequality (Eq. (2.2), Section 1 line 61 and Section 2 line 104):
 if $f$ is convex and continuous on a convex set $J \subseteq \mathbb{R}$, $a, b \in J$, and
 $p : \mathbb{R} \to \mathbb{R}$ is continuous, nonnegative, and symmetric about $\frac{1}{2}$ on
 $[0, 1]$, then
@@ -662,7 +662,7 @@ theorem isHermitian_and_spectrum_convex_combo_subset {n 𝕜 : Type*} [RCLike �
     (sub_nonneg.mpr ht.2) ht.1 (sub_add_cancel 1 t)
 
 /-- **Mond–Pečarić / operator Jensen inequality for Hermitian matrices**
-(`\cite[Theorem 1.2]{mond-pecaric}`, Section 2, line 111): for a Hermitian matrix $A$ with
+(Mond–Pečarić, Theorem 1.2; Section 2, line 111): for a Hermitian matrix $A$ with
 spectrum in a convex set $J \subseteq \mathbb{R}$, a convex function $f : J \to \mathbb{R}$, and
 any unit vector $x \in \mathbb{C}^n$,
 $f(\mathrm{re}\langle A x, x \rangle) \le \mathrm{re}\langle f(A) x, x \rangle$. -/

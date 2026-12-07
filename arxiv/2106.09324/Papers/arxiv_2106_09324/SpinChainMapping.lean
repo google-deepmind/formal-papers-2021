@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. P. Sowa, J. Fransson, "Solving the
-   Bose-Hubbard model in new ways", arXiv:2106.09324 (v1), https://arxiv.org/abs/2106.09324,
+   Bose-Hubbard model in new ways", arXiv:2106.09324 (v3), https://arxiv.org/abs/2106.09324,
    DOI: https://doi.org/10.22331/q-2022-06-02-728. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -18,7 +18,7 @@ import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 # Holstein-Primakoff Spin Representation and Anisotropic Spin Chain Mapping
 
 Formalizes Section 5 (`sec-physical`, lines 511–612) of A. P. Sowa and J. Fransson, *Solving the
-Bose-Hubbard model in new ways* (`arXiv:2106.09324v1`), under standard Lean axioms: single-mode
+Bose-Hubbard model in new ways* (`arXiv:2106.09324v3`), under standard Lean axioms: single-mode
 Spin-$S$ ($2S = M \in \mathbb{N}_+$) HP representation on `hpPhysicalSubspace M` with
 $\mathfrak{su}(2)$ brackets and Casimir identity; comparison with Kastrup's $\mathfrak{su}(1,1)$
 model and inverse HP bridge; periodic and open $L$-site spin chains mapped to Bose-Hubbard

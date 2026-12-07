@@ -32,7 +32,7 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Comparison
 # Cholesky-Rotation Linear Transformation from the Disk to the Canonical Ellipse
 
 This module formalizes Sections 1 and 2 of Manfred Marvin Marchione and Enzo Orsingher, *Hitting
-distribution of a correlated planar Brownian motion in a disk* (`arXiv:2109.00144v1`), under
+distribution of a correlated planar Brownian motion in a disk* (`arXiv:2109.00144v3`), under
 standard Lean axioms.
 
 Given a disk $C_R = \{(x, y) \in \mathbb{R}^2 : x^2 + y^2 < R^2\}$ of radius $R > 0$ and a
@@ -81,7 +81,7 @@ independent planar Brownian motion.
 
 Corresponds to Sections 1–2 (`Introduction` and `Cholesky decomposition: transforming the circle
 into an ellipse`) of `MarchioneOrsingherManuscript.tex`
-(`arXiv:2109.00144v1`):
+(`arXiv:2109.00144v3`):
 * Correlated Dirichlet problem (``, ``):
   `correlatedLaplacian`, `eqOn_of_correlatedLaplacian_eq_zero`.
 * Linear transformation and Cholesky-rotation factorization (``,

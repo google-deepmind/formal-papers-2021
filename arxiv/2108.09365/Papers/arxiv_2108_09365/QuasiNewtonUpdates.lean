@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
 Title: L-DQN: An Asynchronous Limited-Memory Distributed Quasi-Newton Method
 Authors: Bugra Can, Saeed Soori, Maryam Mehri Dehnavi, Mert Gürbüzbalaban
-Source: arXiv:2108.09365 (arXiv:2108.09365v1), https://arxiv.org/abs/2108.09365
+Source: arXiv:2108.09365 (arXiv:2108.09365v2), https://arxiv.org/abs/2108.09365
 Copyright: Copyright (c) 2021 the author(s)
 License: Creative Commons Attribution 4.0 International (CC BY 4.0)
 License URL: https://creativecommons.org/licenses/by/4.0/
@@ -53,7 +53,7 @@ Limited-Memory Distributed Quasi-Newton (L-DQN) method on `EuclideanSpace ℝ (F
 
 ## Source correspondence
 
-Anchored to `arXiv:2108.09365v1`:
+Anchored to `arXiv:2108.09365v2`:
 * `Introduction.tex` (``): `avgObjective`,
   `sum_gradient_eq_zero_of_isMinOn`.
 * `LDQN.tex` (``, ``,

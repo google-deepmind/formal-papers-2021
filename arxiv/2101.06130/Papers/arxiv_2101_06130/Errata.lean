@@ -26,10 +26,10 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Source Counterexamples and Sharp Repairs for `arXiv:2101.06130v1`
+# Source Counterexamples and Sharp Repairs for `arXiv:2101.06130v2`
 
 This module formalizes genuine domain counterexamples and sharp mathematical repairs for five
-statements in `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.tex`), verified under
+statements in `arXiv:2101.06130v2` (`Group-testing-revision-submission-second.tex`), verified under
 standard Lean axioms.
 
 ## Main declarations
@@ -63,7 +63,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-Corresponds to `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.tex`):
+Corresponds to `arXiv:2101.06130v2` (`Group-testing-revision-submission-second.tex`):
 - Section 2.3, lines 674–691 (`\eqref{eq:lie_red0}`).
 - Section 3.1 (line 1092), Section 3.2 (`\eqref{q_n}`, line 1207), and Section 4.1
   (`\eqref{q_n2}`, line 1517; line 1671).
@@ -74,7 +74,7 @@ Corresponds to `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.t
 
 ## Formalization notes
 
-Documents and repairs five statement discrepancies in `arXiv:2101.06130v1`: (1) fixed-value $L$-lie
+Documents and repairs five statement discrepancies in `arXiv:2101.06130v2`: (1) fixed-value $L$-lie
 identifiability when $y \in \mathcal{Y}$ is obtainable by correct answers; (2) diagonal $l = m = p$
 evaluation in closed-form Rényi ratios on $\mathcal{P}_n^{\le d}$; (3) omitted factorial $(l - p)!$
 for $m < l$ in Section 5.1(b); (4) exact-recovery maximizer index $p = d - 1$ and sparse-regime

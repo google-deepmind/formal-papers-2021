@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2111.03190` in Lean 4
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Chen Greif and Yunhui He**, *"A closed-form multigrid smoothing factor for an additive Vanka-type smoother applied to the Poisson equation"* (`arXiv:2111.03190`, `mass_Vanka.tex`).
 
 All theorems and definitions in this development are formalized inside `namespace Papers.arxiv_2111_03190` and verified completely under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero custom axioms.
@@ -66,7 +68,7 @@ The notes below record typographical discrepancies identified in the compiled La
 - **Title**: *A closed-form multigrid smoothing factor for an additive Vanka-type smoother applied to the Poisson equation*
 - **Author(s)**: Chen Greif, Yunhui He
 - **Copyright**: Copyright © 2021 Chen Greif, Yunhui He (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.03190 (`arXiv:2111.03190`); arXiv math.NA (2021)
+- **Source**: https://arxiv.org/abs/2111.03190 (`arXiv:2111.03190v1`); arXiv math.NA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

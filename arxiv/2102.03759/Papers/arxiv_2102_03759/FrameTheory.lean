@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Royee Yosibash and Ram Zamir,
-"Frame Codes For Distributed Coded Computation", arXiv:2102.03759 (v1),
+"Frame Codes For Distributed Coded Computation", arXiv:2102.03759 (v2),
 https://arxiv.org/abs/2102.03759. Original paper copyright (c) 2021 the author(s),
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -24,7 +24,7 @@ import TauCeti.Probability.Distributions.MarchenkoPastur.ResolventTransform
 # Finite Frames, Equiangular Tight Frames, and Spectral Densities
 
 This module formalizes Sections V-A, V-B, and V-C of Royee Yosibash and Ram Zamir,
-"Frame Codes For Distributed Coded Computation" (`arXiv:2102.03759v1`), working over canonical
+"Frame Codes For Distributed Coded Computation" (`arXiv:2102.03759v2`), working over canonical
 upstream finite-frame, Gaussian product-measure, and Marchenko–Pastur carriers under standard Lean
 axioms.
 
@@ -116,13 +116,13 @@ number.
 
 ## Formalization notes
 
-* `main.tex:279` (`arXiv:2102.03759v1`): states entry variance $1 / \sqrt{m}$ instead of $1 / m$
+* `main.tex:279` (`arXiv:2102.03759v2`): states entry variance $1 / \sqrt{m}$ instead of $1 / m$
   for asymptotically unit-norm columns of an $m \times n$ i.i.d. Gaussian frame (witnessed on
   `MeasureTheory.Measure.pi` of `ProbabilityTheory.gaussianReal 0 v` by
   `tendsto_integral_norm_sq_gaussianColMeasure_literal_atTop`,
   `not_tendsto_integral_norm_sq_gaussianColMeasure_literal_one`, and
   `gaussian_col_expected_norm_sq_counterexample`).
-* `main.tex:288` (`arXiv:2102.03759v1`): states the asymptotic noise amplification as
+* `main.tex:288` (`arXiv:2102.03759v2`): states the asymptotic noise amplification as
   $1 / (\beta - 1)$ instead of $\beta / (1 - \beta) = 1 / (\beta^{-1} - 1)$ under the paper's
   convention $\beta = m / k \in (0, 1)$ (witnessed by `literalMpNoiseAmp_neg` and
   `literalMpNoiseAmp_counterexample`, and repaired by `mpAsymptoticNoiseAmp`).

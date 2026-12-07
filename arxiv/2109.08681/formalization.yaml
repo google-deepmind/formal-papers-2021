@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2109.08681"
     source_category: "arxiv"
     arxiv: "2109.08681"
+    arxiv_version: "v1"
     submitted_date: "2021-09-16"
     doi: "10.4204/EPTCS.345.44"
     venue: "EPTCS 345, 2021, pp. 276-285"

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Konstantinos Konstantinidis, Aditya
-   Ramamoorthy, "Aspis: Robust Detection for Distributed Learning", arXiv:2108.02416 (v1),
+   Ramamoorthy, "Aspis: Robust Detection for Distributed Learning", arXiv:2108.02416 (v3),
    https://arxiv.org/abs/2108.02416. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import TauCeti.Data.Finset.Powerset
 # Aspis Disagreement-Set Combinatorics and Fixed-Disagreement Attack
 
 This module formalizes the disagreement-set optimization problem, Vandermonde–symmetry identity,
-and fixed-disagreement-set attack construction of Aspis (`arXiv:2108.02416v1`, Section 4.2,
+and fixed-disagreement-set attack construction of Aspis (`arXiv:2108.02416v3`, Section 4.2,
 Theorem 1 achievability, Appendix A.2, and Figure 2(b)):
 
 1. **Vandermonde + symmetry identity**: For all $q \in \mathbb{N}$ and odd $r = 2r' - 1$,
@@ -59,7 +59,7 @@ Theorem 1 achievability, Appendix A.2, and Figure 2(b)):
 
 ## Source correspondence
 
-From `mlsys_2022.tex` (`arXiv:2108.02416v1`):
+From `mlsys_2022.tex` (`arXiv:2108.02416v3`):
 
 - Section 4.2 (Eqs. (6)–(7)):
   `activeAdvFiles`, `corruptedFilesOfDisagreement`, `optimal_disagreement_max`.

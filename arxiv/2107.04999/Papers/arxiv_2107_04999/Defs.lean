@@ -48,11 +48,11 @@ $E(u, \tau)$ from Mtiri–Selmi–Zaidi (`arXiv:2107.04999`).
 
 From `main.tex`:
 
-* `\label{11}` — `IsMixedNeumannSol`.
-* `\label{12}` — `IsMixedDirichletSol`.
+* Eq. (1.2) — `IsMixedNeumannSol`.
+* Eq. (1.3) — `IsMixedDirichletSol`.
 * Definition 1.1 — `stabilityForm`, `IsStableSol`, `IsStableOutsideCompact`,
   `HasMorseIndexEq`.
-* `\label{M1}`, `\label{lb}` — `rescaledSol`, `monotonicityEnergy`, `bulkMonotonicityEnergy`.
+* Eqs. (1.8) and (3.4) — `rescaledSol`, `monotonicityEnergy`, `bulkMonotonicityEnergy`.
 
 ## Formalization Notes
 

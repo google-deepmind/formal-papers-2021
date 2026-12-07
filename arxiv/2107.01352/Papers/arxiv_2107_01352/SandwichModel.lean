@@ -56,13 +56,13 @@ A. Jarosz, *"Cleaning large-dimensional covariance matrices for correlated sampl
 ## Source correspondence
 
 Corresponds to `main.tex` (`arXiv:2107.01352`), lines 236–291:
-* ``: `wishartMatrix`.
-* ``, ``, ``,
-  ``, ``: `sandwichData`, `sampleEstimator_sandwichData`,
+* Eq. (37): `wishartMatrix`.
+* Eq. (30), Eq. (31), Eq. (32),
+  Eq. (35), Eq. (36): `sandwichData`, `sampleEstimator_sandwichData`,
   `IsIsotropicNoise`, `stdGaussianMatrixMeasure`, `isIsotropicNoise_stdGaussian`,
   `integral_sandwichData_one_mul_sandwichData_one`, `integral_sandwichData_mul_sandwichData`,
   `integral_sampleEstimator_sandwichData`, `eq_and_eq_of_mul_eq_mul_of_trace_eq`.
-* ``, ``: `autocorrelationToeplitz`, `expDecayAutocorr`,
+* Eq. (33), Eq. (34): `autocorrelationToeplitz`, `expDecayAutocorr`,
   `kmsMatrix`, `posDef_kmsMatrix`.
 
 ## Formalization Notes

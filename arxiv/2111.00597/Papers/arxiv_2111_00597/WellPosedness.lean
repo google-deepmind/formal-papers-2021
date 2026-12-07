@@ -22,7 +22,7 @@ triple `(y*, p*, u*)` via `GameTheory.existsUnique_isVariationalInequalitySol_of
 and defines the truth finite-horizon optimal value function $J^\ast$ and FE-MPC feedback law
 $\kappa(y_0) = u^{\ast,1}$ from Sections 1.4 and 1.5 of Saskia Dietze and Martin A. Grepl,
 *"Reduced Order Model Predictive Control for Parametrized Parabolic Partial Differential
-Equations"* (`arXiv:2111.00597`, `2021-10-31`, compiled source `rb_mpc_arxiv.tex`).
+Equations"* (`arXiv:2111.00597v2`, updated `2022-10-25`, compiled source `rb_mpc_arxiv.tex`).
 
 ## Main declarations
 
@@ -53,7 +53,7 @@ Equations"* (`arXiv:2111.00597`, `2021-10-31`, compiled source `rb_mpc_arxiv.tex
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -448,7 +448,8 @@ theorem existsUnique_optimalityTriple (hK : 0 < K)
             S.lam * ‖(u₁ - u₂) k‖ ^ 2 - S.controlForm (δu k) (δp k) := by
         intro k
         have heq : (e.symm (S.lam • δu - S.controlAdjoint δp)) k =
-            S.lam • (u₁ - u₂) k - S.controlAdjointVec (δp k) := rfl
+            S.lam • (u₁ - u₂) k - S.controlAdjointVec (δp k) := by
+          rw [controlAdjoint_def]; rfl
         rw [heq, inner_sub_left, real_inner_smul_left, real_inner_self_eq_norm_sq,
           S.inner_controlAdjointVec]
         rfl
@@ -458,7 +459,7 @@ theorem existsUnique_optimalityTriple (hK : 0 < K)
         S.τ * S.σ₁ * ∑ k : Fin K, S.obsInner (δy k.succ) (δy k.succ) +
           S.σ₂ * S.obsInner (δy (Fin.last K)) (δy (Fin.last K)) := by
       have h1 := S.sum_obsInner_eq_controlInner_of_eq hK (y_d := 0) (y := δy) (p := δp)
-        (z := δy) (h := δu) rfl
+        (z := δy) (h := δu) (S.stateTrajectory_zero 0 δu)
         (fun k ↦ (S.isStateSolution_stateTrajectory 0 δu).2 k (δp k))
         (fun k hk ↦ S.apply_adjointTrajectory_lt hK 0 δy hk (δy k.succ))
         (S.apply_adjointTrajectory_last hK 0 δy (δy (Fin.last K)))
@@ -479,7 +480,7 @@ theorem existsUnique_optimalityTriple (hK : 0 < K)
     rw [hinner]
     linarith
   set Cp : ℝ := (S.controlDualNormSq / S.αLB ^ 2) *
-      (2 * S.C_D ^ 4 * S.σ₁ ^ 2 / S.αLB ^ 2 + S.σ₂ ^ 2)
+      (2 * S.cD ^ 4 * S.σ₁ ^ 2 / S.αLB ^ 2 + S.σ₂ ^ 2)
   have hCp_nonneg : 0 ≤ Cp := by
     have := S.controlDualNormSq_nonneg
     have := S.hαLB_pos.le
@@ -507,7 +508,8 @@ theorem existsUnique_optimalityTriple (hK : 0 < K)
     have h_y : S.mass (δy (Fin.last K)) (δy (Fin.last K)) +
         S.τ * ∑ k : Fin K, S.a (δy k.succ) (δy k.succ) ≤
         (S.controlDualNormSq / S.αLB) * (S.τ * ‖u₁ - u₂‖ ^ 2) := by
-      have h := S.mass_last_add_sum_a_le_of_stateEq (y := δy) (u := δu) rfl
+      have h := S.mass_last_add_sum_a_le_of_stateEq (y := δy) (u := δu)
+        (S.stateTrajectory_zero 0 δu)
         (fun k ↦ (S.isStateSolution_stateTrajectory 0 δu).2 k (δy k.succ))
       have hc : controlNormSq S.τ δu = S.τ * ‖u₁ - u₂‖ ^ 2 := by
         rw [controlNormSq_def, PiLp.norm_sq_eq_of_L2 _ (u₁ - u₂)]
@@ -527,16 +529,16 @@ theorem existsUnique_optimalityTriple (hK : 0 < K)
     have ha_p_nonneg : ∀ k : Fin K, S.αLB * ‖δp k‖ ^ 2 ≤ S.a (δp k) (δp k) :=
       fun k ↦ S.ha_coercive _
     have hobs_sum : S.τ * ∑ k : Fin K, S.obsInner (δy k.succ) (δy k.succ) ≤
-        (S.C_D ^ 2 / S.αLB) * (S.τ * ∑ k : Fin K, S.a (δy k.succ) (δy k.succ)) := by
+        (S.cD ^ 2 / S.αLB) * (S.τ * ∑ k : Fin K, S.a (δy k.succ) (δy k.succ)) := by
       have h1 : ∑ k : Fin K, S.obsInner (δy k.succ) (δy k.succ) ≤
-          ∑ k : Fin K, (S.C_D ^ 2 / S.αLB) * S.a (δy k.succ) (δy k.succ) := by
+          ∑ k : Fin K, (S.cD ^ 2 / S.αLB) * S.a (δy k.succ) (δy k.succ) := by
         refine Finset.sum_le_sum fun k _ ↦ ?_
         have hcd := S.obsInner_self_le_C_D_sq (δy k.succ)
         have ha := ha_y_nonneg k
         have hα := S.hαLB_pos
-        calc S.obsInner (δy k.succ) (δy k.succ) ≤ S.C_D ^ 2 * ‖δy k.succ‖ ^ 2 := hcd
-          _ = (S.C_D ^ 2 / S.αLB) * (S.αLB * ‖δy k.succ‖ ^ 2) := by field_simp [hα.ne']
-          _ ≤ (S.C_D ^ 2 / S.αLB) * S.a (δy k.succ) (δy k.succ) :=
+        calc S.obsInner (δy k.succ) (δy k.succ) ≤ S.cD ^ 2 * ‖δy k.succ‖ ^ 2 := hcd
+          _ = (S.cD ^ 2 / S.αLB) * (S.αLB * ‖δy k.succ‖ ^ 2) := by field_simp [hα.ne']
+          _ ≤ (S.cD ^ 2 / S.αLB) * S.a (δy k.succ) (δy k.succ) :=
             mul_le_mul_of_nonneg_left ha (div_nonneg (sq_nonneg _) hα.le)
       rw [← Finset.mul_sum] at h1
       nlinarith [S.hτ_pos.le]
@@ -558,32 +560,32 @@ theorem existsUnique_optimalityTriple (hK : 0 < K)
     have hm_p := S.mass_self_nonneg (δp ⟨0, hK⟩)
     have h_p_sq : ∑ k : Fin K, ‖δp k‖ ^ 2 ≤ Cp * ‖u₁ - u₂‖ ^ 2 := by
       have h1 : S.τ * (S.αLB * ∑ k : Fin K, ‖δp k‖ ^ 2) ≤
-          (2 * S.C_D ^ 2 * S.σ₁ ^ 2 / S.αLB) *
+          (2 * S.cD ^ 2 * S.σ₁ ^ 2 / S.αLB) *
               (S.τ * ∑ k : Fin K, S.obsInner (δy k.succ) (δy k.succ)) +
             S.σ₂ ^ 2 * S.obsInner (δy (Fin.last K)) (δy (Fin.last K)) := by
-        have h_assoc : (2 * S.C_D ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) *
+        have h_assoc : (2 * S.cD ^ 2 * S.σ₁ ^ 2 * S.τ / S.αLB) *
               ∑ k : Fin K, S.obsInner (δy k.succ) (δy k.succ) =
-            (2 * S.C_D ^ 2 * S.σ₁ ^ 2 / S.αLB) *
+            (2 * S.cD ^ 2 * S.σ₁ ^ 2 / S.αLB) *
               (S.τ * ∑ k : Fin K, S.obsInner (δy k.succ) (δy k.succ)) := by ring
         linarith
       have hα_pos := S.hαLB_pos
       have hσ₁ := S.hσ₁_nonneg
       have hCD := S.hC_D_nonneg
-      have h2 : (2 * S.C_D ^ 2 * S.σ₁ ^ 2 / S.αLB) *
+      have h2 : (2 * S.cD ^ 2 * S.σ₁ ^ 2 / S.αLB) *
             (S.τ * ∑ k : Fin K, S.obsInner (δy k.succ) (δy k.succ)) +
             S.σ₂ ^ 2 * S.obsInner (δy (Fin.last K)) (δy (Fin.last K)) ≤
           S.τ * (S.αLB * (Cp * ‖u₁ - u₂‖ ^ 2)) := by
-        have h_first : (2 * S.C_D ^ 2 * S.σ₁ ^ 2 / S.αLB) *
+        have h_first : (2 * S.cD ^ 2 * S.σ₁ ^ 2 / S.αLB) *
               (S.τ * ∑ k : Fin K, S.obsInner (δy k.succ) (δy k.succ)) ≤
-            (2 * S.C_D ^ 2 * S.σ₁ ^ 2 / S.αLB) *
-              ((S.C_D ^ 2 / S.αLB) * ((S.controlDualNormSq / S.αLB) * (S.τ * ‖u₁ - u₂‖ ^ 2))) :=
+            (2 * S.cD ^ 2 * S.σ₁ ^ 2 / S.αLB) *
+              ((S.cD ^ 2 / S.αLB) * ((S.controlDualNormSq / S.αLB) * (S.τ * ‖u₁ - u₂‖ ^ 2))) :=
           mul_le_mul_of_nonneg_left
             (hobs_sum.trans (mul_le_mul_of_nonneg_left h_ey (by positivity))) (by positivity)
         have h_second : S.σ₂ ^ 2 * S.obsInner (δy (Fin.last K)) (δy (Fin.last K)) ≤
             S.σ₂ ^ 2 * ((S.controlDualNormSq / S.αLB) * (S.τ * ‖u₁ - u₂‖ ^ 2)) :=
           mul_le_mul_of_nonneg_left h_mK (sq_nonneg _)
-        have h_eq : (2 * S.C_D ^ 2 * S.σ₁ ^ 2 / S.αLB) *
-              ((S.C_D ^ 2 / S.αLB) * ((S.controlDualNormSq / S.αLB) * (S.τ * ‖u₁ - u₂‖ ^ 2))) +
+        have h_eq : (2 * S.cD ^ 2 * S.σ₁ ^ 2 / S.αLB) *
+              ((S.cD ^ 2 / S.αLB) * ((S.controlDualNormSq / S.αLB) * (S.τ * ‖u₁ - u₂‖ ^ 2))) +
             S.σ₂ ^ 2 * ((S.controlDualNormSq / S.αLB) * (S.τ * ‖u₁ - u₂‖ ^ 2)) =
             S.τ * (S.αLB * (Cp * ‖u₁ - u₂‖ ^ 2)) := by
           have hα := S.hαLB_pos.ne'
@@ -594,7 +596,7 @@ theorem existsUnique_optimalityTriple (hK : 0 < K)
         S.controlDualNormSq * Cp * ‖u₁ - u₂‖ ^ 2 := by
       have hsum_adj : ‖e.symm (S.controlAdjoint δp)‖ ^ 2 =
           ∑ k : Fin K, ‖S.controlAdjointVec (δp k)‖ ^ 2 := by
-        rw [PiLp.norm_sq_eq_of_L2 _ (e.symm (S.controlAdjoint δp))]
+        rw [PiLp.norm_sq_eq_of_L2 _ (e.symm (S.controlAdjoint δp)), controlAdjoint_def]
         exact Finset.sum_congr rfl fun k _ ↦ rfl
       have hstep_adj : ∀ k : Fin K, ‖S.controlAdjointVec (δp k)‖ ^ 2 ≤
           S.controlDualNormSq * ‖δp k‖ ^ 2 := by
@@ -721,7 +723,7 @@ theorem optimalValue_def (hK : 0 < K) {U_ad : Set (Fin K → EuclideanSpace ℝ 
     S.optimalValue hK hne hclosed hconv y₀ y_d u_d =
       S.costFunctional hK y_d u_d
         (S.optimalTriple hK hne hclosed hconv y₀ y_d u_d).1
-        (S.optimalTriple hK hne hclosed hconv y₀ y_d u_d).2.2 := rfl
+        (S.optimalTriple hK hne hclosed hconv y₀ y_d u_d).2.2 := by rfl
 
 theorem optimalValue_nonneg (hK : 0 < K) {U_ad : Set (Fin K → EuclideanSpace ℝ (Fin m))}
     (hne : U_ad.Nonempty) (hclosed : IsClosed U_ad) (hconv : Convex ℝ U_ad)
@@ -777,7 +779,7 @@ theorem optimalFeedback_def (hK : 0 < K) {U_ad : Set (Fin K → EuclideanSpace �
     (hne : U_ad.Nonempty) (hclosed : IsClosed U_ad) (hconv : Convex ℝ U_ad)
     (y_d : Fin K → Y) (u_d : Fin K → EuclideanSpace ℝ (Fin m)) (y₀ : Y) :
     S.optimalFeedback hK hne hclosed hconv y_d u_d y₀ =
-      (S.optimalTriple hK hne hclosed hconv y₀ y_d u_d).2.2 ⟨0, hK⟩ := rfl
+      (S.optimalTriple hK hne hclosed hconv y₀ y_d u_d).2.2 ⟨0, hK⟩ := by rfl
 
 end ParabolicOcp
 

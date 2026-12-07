@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Xiang Zhang, Kai Wan, Hua Sun, Mingyue Ji, and Giuseppe Caire, "A New Design of Cache-aided
-Multiuser Private Information Retrieval with Uncoded Prefetching", arXiv:2102.01643 (v1),
+Multiuser Private Information Retrieval with Uncoded Prefetching", arXiv:2102.01643 (v2),
 https://arxiv.org/abs/2102.01643. Original paper copyright (c) 2021 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import TauCeti.Probability.ProbabilityMassFunction.Finite
 # First-Principles Information-Theoretic Converses for Cache-Aided MuPIR
 
 First-principles information-theoretic converse bounds for `K = 2` cache-aided multiuser private
-information retrieval (`arXiv:2102.01643v1`), proved entirely under standard Lean axioms without
+information retrieval (`arXiv:2102.01643v2`), proved entirely under standard Lean axioms without
 any external axioms or megatheorems:
 
 - Single-user cache-aided PIR converse (`singleUser_converse_bound`, `(1 - M / 2) * (1 + 1 / N) ≤
@@ -46,7 +46,7 @@ any external axioms or megatheorems:
 
 ## Source correspondence
 
-Corresponds to `Uncoded_MuPIR_ISIT_arXIV_v1.tex` (`arXiv:2102.01643v1`), Section III
+Corresponds to `Uncoded_MuPIR_ISIT_arXIV_v1.tex` (`arXiv:2102.01643v2`), Section III
 (``, ``,
 ``).
 

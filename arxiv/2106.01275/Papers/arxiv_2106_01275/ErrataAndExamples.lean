@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Heather Switzer, Andreas Stathopoulos, Eloy
    Romero, Jesse Laeuchli, Kostas Orginos, "Probing for the Trace Estimation of a Permuted
-   Matrix Inverse Corresponding to a Lattice Displacement", arXiv:2106.01275 (v1),
+   Matrix Inverse Corresponding to a Lattice Displacement", arXiv:2106.01275 (v2),
    https://arxiv.org/abs/2106.01275. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Papers.arxiv_2106_01275.ExperimentalMetrics
 # Formalization Notes Counterexamples, $32^3 \times 64$ Benchmarks, and Joint Laplacian Non-Vacuity
 
 This module provides compiling counterexamples on genuine mathematical carriers for every
-mathematical discrepancy in `arXiv:2106.01275v1`, formal verification of the $32^3 \times 64$
+mathematical discrepancy in `arXiv:2106.01275v2`, formal verification of the $32^3 \times 64$
 Lattice QCD tile-size and color-count benchmark tables, and a joint intended-domain non-vacuity
 verification on a concrete 2D shifted toroidal Laplacian:
 

@@ -17,8 +17,8 @@ public import Papers.arxiv_2103_07146.Basic
 (`arXiv:2103.07146v1`)
 
 Rational descriptor-form transfer functions, exact bitangential interpolation, Petrov–Galerkin
-model reduction, and truncated-SVD pencil projection for Section 2 (``,
-`\eqref{eq:SVD}`–`\eqref{eq:E_D0}`, lines 335–355) of Palitta and Lefteriu (*An efficient,
+model reduction, and truncated-SVD pencil projection for Section 2 (Eqs. (29)–(30),
+lines 335–355) of Palitta and Lefteriu (*An efficient,
 memory-saving approach for the Loewner framework*, `arXiv:2103.07146v1`,
 `main.tex`) over standard Lean axioms:
 
@@ -32,7 +32,7 @@ memory-saving approach for the Loewner framework*, `arXiv:2103.07146v1`,
    `reducedLoewnerTransfer_mulVec_col`, `row_vecMul_reducedLoewnerTransfer`) and exact recovery and
    invertibility of the SVD-projected pencil (`projected_pencil_eq_of_svd`,
    `projected_pencil_eq_of_truncated_svd`, `isUnit_projected_pencil_of_svd`,
-   `\eqref{eq:SVD}`–`\eqref{eq:E_D0}`).
+   Eqs. (29)–(30)).
 4. **Non-vacuity witnesses**: a concrete `2 × 2` rational SISO bitangential realization witness
    (`siso_fin_two_bitangential_interp_rat`) and a `4 × 4` complex-conjugate frequency partition
    witness (`conj_partition_fin_four_witness`).
@@ -244,7 +244,7 @@ theorem row_vecMul_reducedLoewnerTransfer [DecidableEq ι] [Fintype κ_p] [Finty
 /-- Under a rank-`n` SVD factorization `S_mat - x • L_mat = Y_nᴴ * Sigma_n * X_nᴴ` with orthonormal
 columns (`Y_n * Y_nᴴ = 1` and `X_nᴴ * X_n = 1`), the Petrov–Galerkin projected pencil
 `Y_n * S_mat * X_n -
-  x • (Y_n * L_mat * X_n)` equals `Sigma_n` (`\eqref{eq:SVD}`–`\eqref{eq:E_D0}`). -/
+  x • (Y_n * L_mat * X_n)` equals `Sigma_n` (Eqs. (29)–(30)). -/
 theorem projected_pencil_eq_of_svd [StarRing K]
     {L_mat S_mat : Matrix ι ι K} {Y_n : Matrix κ_n ι K} {X_n : Matrix ι κ_n K}
     {Sigma_n : Matrix κ_n κ_n K} {x : K}
@@ -269,7 +269,7 @@ theorem projected_pencil_eq_of_svd [StarRing K]
 orthonormal retained factors (`Y_n * Y_nᴴ = 1`, `X_nᴴ * X_n = 1`) orthogonal to the truncated
 tail blocks (`Y_n * Y_tailᴴ = 0`, `X_tailᴴ * X_n = 0`), the Petrov–Galerkin projected pencil
 `Y_n * S_mat * X_n - x • (Y_n * L_mat * X_n)` recovers `Sigma_n` even when `Sigma_tail ≠ 0`
-(`\eqref{eq:SVD}`–`\eqref{eq:E_D0}`). -/
+(Eqs. (29)–(30)). -/
 theorem projected_pencil_eq_of_truncated_svd [StarRing K] {κ_tail : Type*} [Fintype κ_tail]
     {L_mat S_mat : Matrix ι ι K} {Y_n : Matrix κ_n ι K} {X_n : Matrix ι κ_n K}
     {Sigma_n : Matrix κ_n κ_n K} {Y_tail : Matrix κ_tail ι K} {X_tail : Matrix ι κ_tail K}

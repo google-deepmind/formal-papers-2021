@@ -20,7 +20,7 @@ public import PaperLib.Optimization.VariationalAnalysis.ProximalCalculus
 
 Instantiates the Section V-D general Q-ADMM convergence framework (`QuaternionADMMConvergence`) on
 the Section VI-B 3D basis pursuit denoising problem (`BasisPursuitDenoising`, `prob:3DLasso`,
-eqs. (102)–(114)) of Flamant, Miron, and Brie (`arXiv:2102.02763v1`) under standard Lean axioms:
+eqs. (102)–(114)) of Flamant, Miron, and Brie (`arXiv:2102.02763v2`) under standard Lean axioms:
 
 - **Extended-real block formulation**: `bpdnPureQuatSet` (`{q | Re(D q) = 0}`), closedness,
   convexity, and the proper convex lower-semicontinuous block objective `bpdnQuatBlockObj`.

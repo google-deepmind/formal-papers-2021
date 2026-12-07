@@ -34,7 +34,7 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 # Double Unitary Matrix (DUM) Model & Unitarity Invariance (`arXiv:2103.17029` §3.3)
 
 Formalization of Section 3.3 of `main.tex` (`ll. 585–677`):
-the double unitary matrix (DUM) model (`\eqref{C-17}` with `κ = κ₁ + κ₂`), repaired unitarity
+the double unitary matrix (DUM) model (`Eq. (3.15)` with `κ = κ₁ + κ₂`), repaired unitarity
 invariance (`Lemma 3.2`) for Hamiltonian rank-4 free flows `((-i H_j) ⊗ₖ 1)` and
 `((-i G_j) ⊗ₖ 1)`, global forward existence and uniqueness on `U(n) × U(m)`, repaired energy
 dissipation (`Corollary 3.1`, `-1 / (κ * N)`), and a concrete non-commuting `U(2) × U(3)` witness.
@@ -48,15 +48,15 @@ dissipation (`Corollary 3.1`, `-1 / (κ * N)`), and a concrete non-commuting `U(
 
 ## Source correspondence
 
-- Repaired `Lemma 3.2` (`ll. 589–598`), `\eqref{C-17}` (`ll. 651–660`), Repaired `Cor 3.1`
+- Repaired `Lemma 3.2` (`ll. 589–598`), `Eq. (3.15)` (`ll. 651–660`), Repaired `Cor 3.1`
   (`ll. 666–671`): `repaired_lemma3_2_unitary_invariance`, `dumRhsU`, `dumRhsV`, `IsDUMSol`,
   `existsUnique_isDUMSol`, `repaired_cor3_1_dmPotential_hasDerivWithinAt`.
 
 ## Formalization Notes
 
 1. `Lemma 3.2` omits that `B j`, `C j` must induce skew-Hermitian left/right matrix actions
-   (e.g. `(-i H j) ⊗ₖ 1`) rather than arbitrary rank-4 skew-Hermitian tensors `\eqref{C-10-1-1}`.
-2. `\eqref{C-17}` prints `κ₁` in the `V_j` coupling instead of `κ = κ₁ + κ₂`.
+   (e.g. `(-i H j) ⊗ₖ 1`) rather than arbitrary rank-4 skew-Hermitian tensors `Eq. (3.6)`.
+2. `Eq. (3.15)` prints `κ₁` in the `V_j` coupling instead of `κ = κ₁ + κ₂`.
 3. `Corollary 3.1` prints `-κ / N` instead of `-1 / (κ * N)` (counterexamples in `Errata.lean`).
 -/
 
@@ -77,7 +77,7 @@ section FintypeOnly
 
 variable [Fintype n] [Fintype m]
 
-/-- Right-hand side of the DUM model `\eqref{C-17}` / `\eqref{Z-0}` for `U j`. -/
+/-- Right-hand side of the DUM model `Eq. (3.15)` / `Eq. (4.1)` for `U j`. -/
 noncomputable def dumRhsU (H : Fin N → Matrix n n ℂ) (κ : ℝ)
     (U : Fin N → Matrix n n ℂ) (V : Fin N → Matrix m m ℂ) (j : Fin N) : Matrix n n ℂ :=
   -(Complex.I • (H j * U j)) +
@@ -99,7 +99,7 @@ theorem dumRhsU_apply (H : Fin N → Matrix n n ℂ) (κ : ℝ)
         (⟪V j, V k⟫_ℂ * U k a b - ⟪V k, V j⟫_ℂ * (U j * (U k)ᴴ * U j) a b)) := by
   simp [dumRhsU, Matrix.sum_apply]
 
-/-- Right-hand side of the DUM model `\eqref{C-17}` / `\eqref{Z-0}` for `V j` (with `κ`, repairing
+/-- Right-hand side of the DUM model `Eq. (3.15)` / `Eq. (4.1)` for `V j` (with `κ`, repairing
 the source typo `κ₁`). -/
 @[expose] noncomputable def dumRhsV (G : Fin N → Matrix m m ℂ) (κ : ℝ)
     (U : Fin N → Matrix n n ℂ) (V : Fin N → Matrix m m ℂ) (j : Fin N) : Matrix m m ℂ :=
@@ -169,7 +169,7 @@ section UnitaryDUM
 
 variable [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
 
-/-- Forward solution predicate on `[0, ∞)` for the DUM model `\eqref{C-17}` on
+/-- Forward solution predicate on `[0, ∞)` for the DUM model `Eq. (3.15)` on
 `U(n) × U(m)` with Hermitian natural frequencies `(H j)ᴴ = H j`, `(G j)ᴴ = G j`. -/
 @[expose] def IsDUMSol (H : Fin N → Matrix n n ℂ) (G : Fin N → Matrix m m ℂ) (κ : ℝ)
     (U : ℝ → Fin N → Matrix n n ℂ) (V : ℝ → Fin N → Matrix m m ℂ) : Prop :=
@@ -233,10 +233,10 @@ private lemma isDUMSol_iff_isMUMSol (H : Fin N → Matrix n n ℂ) (G : Fin N �
     obtain ⟨h2a, h2b⟩ := hU₀.mpr h2
     exact ⟨h1a, h1b, h2a, h2b, hderiv.mpr h3⟩
 
-/-- Repaired Lemma 3.2: for the DM model `\eqref{C-10-1}` with Hamiltonian rank-4 free flows
+/-- Repaired Lemma 3.2: for the DM model `Eq. (3.5)` with Hamiltonian rank-4 free flows
 `((-i H j) ⊗ₖ 1)` and `((-i G j) ⊗ₖ 1)` (`(H j)ᴴ = H j`, `(G j)ᴴ = G j`) and unitary initial
 data `U 0 j ∈ U(n)`, `V 0 j ∈ U(m)`, unitarity is conserved for all `t ≥ 0` and `(U, V)` solves
-the DUM model `\eqref{C-17}` with `κ = κ₁ + κ₂`. -/
+the DUM model `Eq. (3.15)` with `κ = κ₁ + κ₂`. -/
 theorem repaired_lemma3_2_unitary_invariance
     {H : Fin N → Matrix n n ℂ} (hH : ∀ j, (H j)ᴴ = H j)
     {G : Fin N → Matrix m m ℂ} (hG : ∀ j, (G j)ᴴ = G j)
@@ -299,7 +299,7 @@ theorem mem_unitaryGroup_of_isDUMSol {H : Fin N → Matrix n n ℂ} {G : Fin N �
   · have h1 := mem_unitaryGroup_of_isMUMSol hmum ht j 1
     rw [dmPackMat_one] at h1; convert h1 <;> rfl
 
-/-- Global forward existence and uniqueness on `[0, ∞)` for the DUM model `\eqref{C-17}` on
+/-- Global forward existence and uniqueness on `[0, ∞)` for the DUM model `Eq. (3.15)` on
 `U(n) × U(m)`. -/
 theorem existsUnique_isDUMSol
     {H : Fin N → Matrix n n ℂ} (hH : ∀ j, (H j)ᴴ = H j)

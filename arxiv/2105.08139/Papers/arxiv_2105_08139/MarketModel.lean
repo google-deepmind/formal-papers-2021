@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrey Sarantsev, "Optimal Portfolio with
-   Power Utility of Absolute and Relative Wealth", arXiv:2105.08139 (v1),
+   Power Utility of Absolute and Relative Wealth", arXiv:2105.08139 (v2),
    https://arxiv.org/abs/2105.08139. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -10,15 +10,18 @@ module
    authors is implied. See README.md.
 -/
 
-public import PaperLib.Probability.HypoellipticDiffusion.WienerSpace
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Matrix.HermitianFunctionalCalculus
+public import Mathlib.Analysis.Matrix.MeasurableSpace
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 /-!
 # Power Utility, Symmetric Matrix Square Root, and Continuous-Time Market Model
@@ -26,7 +29,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 This module formalizes the power/logarithmic utility function and its constant relative risk
 aversion identity, the continuous-functional-calculus symmetric matrix square root and uniform
 ellipticity inverse bounds, and the continuous-time financial market model from
-`arXiv:2105.08139v1` (Andrey Sarantsev, "Optimal Portfolio with Power Utility of Absolute and
+`arXiv:2105.08139v2` (Andrey Sarantsev, "Optimal Portfolio with Power Utility of Absolute and
 Relative Wealth"), Section 1.1 and Section 2.1, under standard Lean axioms.
 
 ## Main declarations
@@ -45,7 +48,7 @@ Relative Wealth"), Section 1.1 and Section 2.1, under standard Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2105.08139v1`):
+* `main.tex` (`arXiv:2105.08139v2`):
   Section 1.1, Section 2.1, and Section 2.2 (Assumptions 2–3).
 
 ## Formalization Notes
@@ -53,7 +56,7 @@ Relative Wealth"), Section 1.1 and Section 2.1, under standard Lean axioms.
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -73,7 +76,7 @@ def powerUtility (γ x : ℝ) : ℝ :=
 
 /-- Definitional formula for `powerUtility`. -/
 theorem powerUtility_def (γ x : ℝ) :
-    powerUtility γ x = if γ = 0 then Real.log x else x ^ γ / γ := rfl
+    powerUtility γ x = if γ = 0 then Real.log x else x ^ γ / γ := by rfl
 
 /-- At $\gamma = 0$, `powerUtility 0` reduces to the natural logarithm. -/
 @[simp]
@@ -137,7 +140,7 @@ def covSqrt {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) : Matrix (Fin N) (Fin N) 
 
 /-- Definitional formula for `covSqrt`. -/
 theorem covSqrt_def {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) :
-    covSqrt A = cfc (p := IsSelfAdjoint) Real.sqrt A := rfl
+    covSqrt A = cfc (p := IsSelfAdjoint) Real.sqrt A := by rfl
 
 /-- `covSqrt A` is always symmetric. -/
 @[simp]
@@ -428,18 +431,18 @@ def cov {N M : ℕ} (mkt : ContinuousMarket N M) (t : ℝ≥0) : Matrix (Fin N) 
 
 /-- Definitional formula for `ContinuousMarket.cov`. -/
 theorem cov_def {N M : ℕ} (mkt : ContinuousMarket N M) (t : ℝ≥0) :
-    mkt.cov t = mkt.vol t * (mkt.vol t)ᵀ := rfl
+    mkt.cov t = mkt.vol t * (mkt.vol t)ᵀ := by rfl
 
 /-- Entrywise expansion of the instantaneous covariance matrix. -/
 @[simp]
 theorem cov_apply {N M : ℕ} (mkt : ContinuousMarket N M) (t : ℝ≥0) (i j : Fin N) :
     mkt.cov t i j = ∑ k : Fin M, mkt.vol t i k * mkt.vol t j k := by
-  simp [cov, Matrix.mul_apply]
+  simp [mkt.cov_def, Matrix.mul_apply]
 
 /-- The instantaneous covariance matrix `mkt.cov t` is symmetric. -/
 theorem cov_isSymm {N M : ℕ} (mkt : ContinuousMarket N M) (t : ℝ≥0) :
     (mkt.cov t).IsSymm := by
-  ext i j; simp [mul_comm]
+  ext i j; simp only [Matrix.transpose_apply, mkt.cov_apply, mul_comm]
 
 /-- The instantaneous covariance matrix `mkt.cov t` is positive semidefinite. -/
 theorem cov_posSemidef {N M : ℕ} (mkt : ContinuousMarket N M) (t : ℝ≥0) :
@@ -534,6 +537,34 @@ theorem cov_ofCov {N : ℕ} (g : ℝ≥0 → Fin N → ℝ) (r : ℝ≥0 → ℝ
     (posDef_of_uniformElliptic (hA_symm t) hε (hA_ellip t)).posSemidef
   change (covSqrt (A t) * (covSqrt (A t))ᵀ) i j = A t i j
   rw [covSqrt_mul_transpose_self hpsd]
+
+/-- The instantaneous drift vector of `ContinuousMarket.ofCov` recovers `g`. -/
+@[simp]
+theorem drift_ofCov {N : ℕ} (g : ℝ≥0 → Fin N → ℝ) (r : ℝ≥0 → ℝ)
+    (A : ℝ≥0 → Matrix (Fin N) (Fin N) ℝ)
+    (hg_meas : Measurable g) (hr_meas : Measurable r) (hA_meas : Measurable A)
+    (hg_bdd : ∃ C : ℝ, ∀ (t : ℝ≥0) (i : Fin N), |g t i| ≤ C)
+    (hr_bdd : ∃ C : ℝ, ∀ t : ℝ≥0, |r t| ≤ C)
+    (hA_bdd : ∃ C : ℝ, ∀ (t : ℝ≥0) (i j : Fin N), |A t i j| ≤ C)
+    (hA_symm : ∀ t : ℝ≥0, (A t).IsSymm)
+    (ε : ℝ) (hε : 0 < ε)
+    (hA_ellip : ∀ (t : ℝ≥0) (x : Fin N → ℝ), ε * (x ⬝ᵥ x) ≤ x ⬝ᵥ ((A t).mulVec x)) :
+    (ContinuousMarket.ofCov g r A hg_meas hr_meas hA_meas hg_bdd hr_bdd hA_bdd
+      hA_symm ε hε hA_ellip).drift = g := by rfl
+
+/-- The instantaneous short rate of `ContinuousMarket.ofCov` recovers `r`. -/
+@[simp]
+theorem rate_ofCov {N : ℕ} (g : ℝ≥0 → Fin N → ℝ) (r : ℝ≥0 → ℝ)
+    (A : ℝ≥0 → Matrix (Fin N) (Fin N) ℝ)
+    (hg_meas : Measurable g) (hr_meas : Measurable r) (hA_meas : Measurable A)
+    (hg_bdd : ∃ C : ℝ, ∀ (t : ℝ≥0) (i : Fin N), |g t i| ≤ C)
+    (hr_bdd : ∃ C : ℝ, ∀ t : ℝ≥0, |r t| ≤ C)
+    (hA_bdd : ∃ C : ℝ, ∀ (t : ℝ≥0) (i j : Fin N), |A t i j| ≤ C)
+    (hA_symm : ∀ t : ℝ≥0, (A t).IsSymm)
+    (ε : ℝ) (hε : 0 < ε)
+    (hA_ellip : ∀ (t : ℝ≥0) (x : Fin N → ℝ), ε * (x ⬝ᵥ x) ≤ x ⬝ᵥ ((A t).mulVec x)) :
+    (ContinuousMarket.ofCov g r A hg_meas hr_meas hA_meas hg_bdd hr_bdd hA_bdd
+      hA_symm ε hε hA_ellip).rate = r := by rfl
 
 end ContinuousMarket
 

@@ -28,7 +28,7 @@ import Mathlib.Topology.Order.IntermediateValue
 # Geometric State Representation, Fundamental Theorem, and Finite Dutch Book Theorem
 
 This module formalizes Sections 1.4–1.5 and Sections 2.1–2.3 of Daniele Mundici's
-*"De Finetti for mathematics undergraduates"* (`arXiv:2107.00250v1`) under standard Lean axioms:
+*"De Finetti for mathematics undergraduates"* (`arXiv:2107.00250v2`) under standard Lean axioms:
 
 1. **§1.4 (``, ``)**: `standardSimplex n`,
    `stateVec σ`, `sum_stateVec_eq_one`, `stateVec_mem_standardSimplex`,
@@ -56,7 +56,7 @@ This module formalizes Sections 1.4–1.5 and Sections 2.1–2.3 of Daniele Mund
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2107.00250v1`):
+- `main.tex` (`arXiv:2107.00250v2`):
   - ``, ``: §1.4 simplex state representation.
   - ``, ``: §1.5 Fundamental Theorem of Probability.
   - ``, ``, ``: §§2.1–2.2.

@@ -18,7 +18,7 @@ public import PaperLib.Analysis.OrthogonalPolynomials.HypergeometricSummation
 
 Formalization under standard Lean axioms of Sections 4.1 (`\label{kra}`, `main.tex:732–758`) and
 4.2 (`\label{hah}`, `main.tex:760–784`) of Ryu Sasaki, *Exactly solvable discrete time birth and
-death processes*, `arXiv:2106.03284v2`:
+death processes*, `arXiv:2106.03284v1`:
 
 1. **Krawtchouk / Ehrenfest (`§4.1`)**: rates `B(x) = p(N - x)`, `D(x) = (1 - p)x` (`0 < p < 1`),
    `\mathcal E(n) = n`, `\eta(x) = x`, `\check P_n(x) = {}_2F_1(-n, -x; -N; p^{-1})`, binomial

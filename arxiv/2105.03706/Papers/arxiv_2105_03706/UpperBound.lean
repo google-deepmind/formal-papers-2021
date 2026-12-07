@@ -15,6 +15,7 @@ public import Papers.arxiv_2105_03706.UpperBoundStats
 
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Data.Nat.Choose.Sum
+import Papers.arxiv_2105_03706.GaussianCdf
 import Papers.arxiv_2105_03706.SmallCardDisjoint
 import Papers.arxiv_2105_03706.SmallCardDisjointPairs
 import Papers.arxiv_2105_03706.SmallCardSplit
@@ -24,30 +25,30 @@ import Papers.arxiv_2105_03706.SmallCardVariance
 /-!
 # Normal-Approximation Upper Bounds on $B_k[g]$ Sets
 
-This module proves Theorem `\label{thm: normal upper bound}` of Johnston, Tait, and Timmons
-(`arXiv:2105.03706v2`), building on `Papers/arxiv-2105.03706/UpperBoundStats.lean` and the
+This module proves Theorem 1.6 of Johnston, Tait, and Timmons
+(`arXiv:2105.03706v2`), building on `Papers/arxiv_2105_03706/UpperBoundStats.lean` and the
 small-cardinality $B_k[1]$ modules (`SmallCardDisjoint`, `SmallCardDisjointPairs`,
 `SmallCardSplit`, `SmallCardSplitMid`, `SmallCardVariance`) to establish the unconditional
 $O(k^{-1/3})$ normal-approximation upper bounds on $B_k[g]$ subsets of $\{1, \dots, n\}$ and on
-the extremal function $F_{k,g}(n)$ (`Papers.«arxiv-2105.03706».maxAddSidonCard`) for all
+the extremal function $F_{k,g}(n)$ (`Papers.arxiv_2105_03706.maxAddSidonCard`) for all
 `1 ≤ k`, `1 ≤ g`, and `1 ≤ n`:
 
 * **Case `g = 1` (unconditional)**:
-  `Papers.«arxiv-2105.03706».exists_const_card_le_normal_upper_bound_one` and
-  `Papers.«arxiv-2105.03706».exists_const_maxAddSidonCard_le_normal_upper_bound_one` (together with
+  `Papers.arxiv_2105_03706.exists_const_card_le_normal_upper_bound_one` and
+  `Papers.arxiv_2105_03706.exists_const_maxAddSidonCard_le_normal_upper_bound_one` (together with
   the intermediate large-cardinality, large-`n`, and additive forms
-  `Papers.«arxiv-2105.03706».exists_const_card_le_normal_upper_bound_one_of_card_ge`,
-  `Papers.«arxiv-2105.03706».exists_const_card_le_normal_upper_bound_one_of_large_n`,
-  `Papers.«arxiv-2105.03706».exists_const_maxAddSidonCard_le_normal_upper_bound_one_of_large_n`,
-  `Papers.«arxiv-2105.03706».exists_const_card_le_normal_upper_bound_one_add`, and
-  `Papers.«arxiv-2105.03706».exists_const_maxAddSidonCard_le_normal_upper_bound_one_add`).
+  `Papers.arxiv_2105_03706.exists_const_card_le_normal_upper_bound_one_of_card_ge`,
+  `Papers.arxiv_2105_03706.exists_const_card_le_normal_upper_bound_one_of_large_n`,
+  `Papers.arxiv_2105_03706.exists_const_maxAddSidonCard_le_normal_upper_bound_one_of_large_n`,
+  `Papers.arxiv_2105_03706.exists_const_card_le_normal_upper_bound_one_add`, and
+  `Papers.arxiv_2105_03706.exists_const_maxAddSidonCard_le_normal_upper_bound_one_add`).
 * **Case `g > 1` (unconditional)**:
-  `Papers.«arxiv-2105.03706».exists_const_card_le_normal_upper_bound_gt_one` and
-  `Papers.«arxiv-2105.03706».exists_const_maxAddSidonCard_le_normal_upper_bound_gt_one`.
+  `Papers.arxiv_2105_03706.exists_const_card_le_normal_upper_bound_gt_one` and
+  `Papers.arxiv_2105_03706.exists_const_maxAddSidonCard_le_normal_upper_bound_gt_one`.
 
 ## Main declarations
 
-All declarations below live in `Papers.«arxiv-2105.03706»`:
+All declarations below live in `Papers.arxiv_2105_03706`:
 
 * `exists_const_card_le_normal_upper_bound_one`,
   `exists_const_maxAddSidonCard_le_normal_upper_bound_one`.
@@ -61,7 +62,7 @@ All declarations below live in `Papers.«arxiv-2105.03706»`:
 
 ## Source correspondence
 
-* `\label{thm: normal upper bound}` (`main.tex:97-114, 283-343`):
+* Theorem 1.6 (`main.tex:97-114, 283-343`):
   `exists_const_card_le_normal_upper_bound_one`,
   `exists_const_maxAddSidonCard_le_normal_upper_bound_one`,
   `exists_const_card_le_normal_upper_bound_gt_one`,
@@ -74,7 +75,7 @@ All declarations below live in `Papers.«arxiv-2105.03706»`:
 
 ## Formalization notes
 
-* In `\label{thm: normal upper bound}` (`main.tex:100-106, 312-321`), overlapping positive and
+* In Theorem 1.6 (`main.tex:100-106, 312-321`), overlapping positive and
   negative summands ($a_i = b_j$) in $\sum_{i=1}^{\lceil k/2 \rceil} a_i - \sum_{j=1}^{\lfloor
   k/2 \rfloor} b_j = c$ contribute up to $\lceil k/2 \rceil \lfloor k/2 \rfloor |A|^{k-1}$ tuples,
   directly yielding the $O(k^{-1/3})$ remainder when $|A| \ge k^{5/2}$
@@ -85,7 +86,7 @@ All declarations below live in `Papers.«arxiv-2105.03706»`:
   `SmallCardSplitMid`) establishes the unconditional $g = 1$ bound for all $1 \le k$ and $1 \le n$
   (`exists_const_card_le_normal_upper_bound_one` and
   `exists_const_maxAddSidonCard_le_normal_upper_bound_one`).
-* In `\label{thm: normal upper bound}` (`main.tex:333`), the parameter `t = k^(1/3) n` is chosen as
+* In Theorem 1.6 (`main.tex:333`), the parameter `t = k^(1/3) n` is chosen as
   an integer; we take `t = ⌈k^(1/3) n⌉₊`, so `k^(1/3) n ≤ t ≤ 2 k^(1/3) n`, which yields the
   identical $O(k^{-1/3})$ rate.
 -/

@@ -21,8 +21,8 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 # Discrete Adjoint HJB Scheme, Maximum-Norm Stability, and Control Optimality
 
 Lean 4 formalization (under standard Lean axioms) of the discrete optimal control problem from
-Section 4.2 (`\eqref{eq_47}`–`\eqref{eq_58}` and Proposition 3,
-`\eqref{eq_Asessm2_1}`–`\eqref{eq_Asessm2_2}`) of Petrakova and Krivorotko, *Mean field game for
+Section 4.2 (Eqs. (47)–(60) and Proposition 3,
+Eqs. (58)–(59)) of Petrakova and Krivorotko, *Mean field game for
 modeling of COVID-19 spread* (`ArticleMFG_COVID.tex`): the discrete
 Mean Field Game cost functional, weak FPK residual, saddle-point Lagrangian and equivalence,
 backward adjoint HJB scheme, errata disproofs, sharp repaired discrete maximum-norm bounds, and
@@ -30,13 +30,12 @@ feedback control optimality.
 
 ## Main declarations
 
-- **Discrete running cost and objective functional (`\eqref{eq_47}`–`\eqref{eq_48}`)**:
+- **Discrete running cost and objective functional (Eqs. (47)–(48))**:
   `discRunningCost`, `discMfgCostFunctional`, `discMfgCostFunctional_nonneg`.
-- **Discrete weak FPK residual and summation by parts (`\eqref{eq_51}`)**:
+- **Discrete weak FPK residual and summation by parts (Eq. (51))**:
   `discWeakResidual`, `discWeakResidual_smul_test`, `discWeakResidual_eq_zero_of_step`,
   `discWeakResidual_eq_adjoint_sum`.
-- **Discrete Lagrangian, saddle-point equivalence, and adjoint HJB system (`\eqref{eq_52}`–
-  `\eqref{eq_57}`)**:
+- **Discrete Lagrangian, saddle-point equivalence, and adjoint HJB system (Eqs. (52)–(57))**:
   `discMfgLagrangian`, `discMfgLagrangian_eq_cost_of_step`,
   `sSup_discMfgLagrangian_eq_cost_of_step`, `discMfgLagrangian_unbounded_of_step_ne`,
   `discHJBSource`, `IsDiscHJBSolution`, `IsDiscHJBScaledSolution`, `solveDiscHJBFromTerm`,
@@ -45,14 +44,14 @@ feedback control optimality.
   `hasDerivAt_discMfgLagrangian_m_interior`, `hasDerivAt_discMfgLagrangian_m_last_of_ne_I`,
   `hasDerivAt_discMfgLagrangian_m_last_I`.
 - **Errata disproofs and sharp repaired discrete $L^\infty$ bounds (Proposition 3,
-  `\eqref{eq_Asessm2_1}`–`\eqref{eq_Asessm2_2}`)**:
+  Eqs. (58)–(59))**:
   `exists_discHJB_violates_linfty_bound_without_zero_boundary_S`,
   `exists_discHJB_violates_linfty_bound_I_of_tau_gt_one`, `gridLinftyNorm_le_of_backward_step`,
   `IsDiscHJBSolution.sup_gridLinftyNorm_le_of_ne_I`,
   `IsDiscHJBSolution.sup_gridLinftyNorm_I_le_tau`,
   `IsDiscHJBSolution.sup_gridLinftyNorm_I_le_of_timeStep_le_one`,
   `IsDiscHJBScaledSolution.sup_gridLinftyNorm_I_le`.
-- **Discrete control optimality and unique feedback inversion (`\eqref{eq_58}`)**:
+- **Discrete control optimality and unique feedback inversion (Eq. (60))**:
   `SatisfiesDiscControlOptimality`, `discOptimalControl`,
   `satisfiesDiscControlOptimality_discOptimalControl`,
   `eq_discOptimalControl_of_satisfiesDiscControlOptimality`,
@@ -60,22 +59,21 @@ feedback control optimality.
 
 ## Source correspondence
 
-- `ArticleMFG_COVID.tex`, Section 4.2 (`\eqref{eq_47}`–
-  `\eqref{eq_58}`, Proposition 3, `\eqref{eq_Asessm2_1}`–`\eqref{eq_Asessm2_2}`).
+- `ArticleMFG_COVID.tex`, Section 4.2 (Eqs. (47)–(60), Proposition 3, Eqs. (58)–(59)).
 
 ## Formalization Notes
 
-- **Equation `\eqref{eq_57}` missing $\tau$-factor**: Differentiating `\eqref{eq_52}` in $m_M^I$
-  gives $\tau \mathbb{A} v_M^I = m_M^I$ (`IsDiscHJBScaledSolution`), whereas `\eqref{eq_57}` writes
+- **Equation (57) missing $\tau$-factor**: Differentiating Eq. (52) in $m_M^I$
+  gives $\tau \mathbb{A} v_M^I = m_M^I$ (`IsDiscHJBScaledSolution`), whereas Eq. (57) writes
   $\mathbb{A} v_M^I = m_M^I$ (`IsDiscHJBSolution`); see `hasDerivAt_discMfgLagrangian_m_last_I`.
 - **Proposition 3 missing zero-boundary-drift hypothesis and $\tau$-factor on $I$**:
   1. Nonzero boundary drift breaks the $S$-compartment bound under both CFL conditions
      (`exists_discHJB_violates_linfty_bound_without_zero_boundary_S`).
-  2. Unscaled `\eqref{eq_57}` forces $\|v_M^I\|_{\infty, h} = \tau \|m_M^I\|_{\infty, h}$ for
+  2. Unscaled Eq. (57) forces $\|v_M^I\|_{\infty, h} = \tau \|m_M^I\|_{\infty, h}$ for
      $\tau > 1$ (`exists_discHJB_violates_linfty_bound_I_of_tau_gt_one`).
 -/
 
-@[expose] public section
+public section
 
 open scoped Matrix
 
@@ -427,7 +425,7 @@ theorem solveDiscHJB_def :
     solveDiscHJB T β μ ε γ δ σ c₁ c₂ m α =
       solveDiscHJBFromTerm T β μ ε γ δ σ c₁ c₂ m α fun i ↦
         if i = .I then (shaydurovA (timeStep T M) (spaceStep N) (σ .I))⁻¹ *ᵥ m .I (Fin.last M)
-        else 0 := rfl
+        else 0 := by rfl
 
 /-- Explicit backward solver for `IsDiscHJBScaledSolution` from `τ • (𝔸 v_M^I) = m_M^I`. -/
 noncomputable def solveDiscHJBScaled : SIRCCompartment → Fin (M + 1) → Fin N → ℝ :=
@@ -443,7 +441,7 @@ theorem solveDiscHJBScaled_def :
         if i = .I then
           (timeStep T M)⁻¹ •
             ((shaydurovA (timeStep T M) (spaceStep N) (σ .I))⁻¹ *ᵥ m .I (Fin.last M))
-        else 0 := rfl
+        else 0 := by rfl
 
 end LagrangianAndPredicates
 
@@ -1328,7 +1326,7 @@ theorem satisfiesDiscControlOptimality_def
         strategyCostDeriv (α i k.succ r) +
           (v i k.succ ⟨r.1, hrN⟩ -
             v i k.succ ⟨r.1 - 1, Nat.lt_trans (Nat.sub_lt hr0 Nat.one_pos) hrN⟩) /
-            spaceStep N = 0) := rfl
+            spaceStep N = 0) := by rfl
 
 @[simp, grind =]
 theorem satisfiesDiscControlOptimality_iff

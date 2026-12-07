@@ -1,13 +1,15 @@
 # Trakhtenbrot's Theorem in Coq: Finite Model Theory through the Constructive Lens
 
-Lean 4 formalization of Dominik Kirst and Dominique Larchey-Wendling, *Trakhtenbrot's Theorem in Coq: Finite Model Theory through the Constructive Lens* (`arXiv:2104.14445v1`, *Logical Methods in Computer Science*, Volume 18, Issue 2, 2022).
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Dominik Kirst and Dominique Larchey-Wendling, *Trakhtenbrot's Theorem in Coq: Finite Model Theory through the Constructive Lens* (`arXiv:2104.14445v5`, *Logical Methods in Computer Science*, Volume 18, Issue 2, 2022).
 
 All definitions, reductions, decision procedures, enumerations, lemmas, theorems, corollaries, and synthetic undecidability observations in the compiled paper are formalized in `namespace Papers.arxiv_2104_14445` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with every reduction function, decision procedure, enumeration, and finite-model construction implemented computably (no `noncomputable` declarations and no external megatheorems).
 
 ## Scope
 
 - **Computability**: Every computational `def` — reductions, deciders, enumerations, finite quotients, weak powersets, and hereditarily finite set encodings — is computable (`Prop`-level proofs use only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`); zero `noncomputable` declarations).
-- **Completeness**: Covers all compiled mathematical content across Sections 2–7 of `paper.tex` (`arXiv:2104.14445v1`), including:
+- **Completeness**: Covers all compiled mathematical content across Sections 2–7 of `paper.tex` (`arXiv:2104.14445v5`), including:
   - Synthetic decidability, enumerability, many-one reductions, `BPCP`, and constructive finiteness (finite PHP without discreteness, well-foundedness of strict orders, finite decidable quotients, finite discrete bijections, weak powerset).
   - Equality-free constructive first-order logic in unscoped de Bruijn syntax, Tarski semantics, decidability of finite satisfaction, and `SAT`/`FSAT`/`FSAT'`/`FSATEQ`.
   - Direct reduction `BPCP ⪯ FSATEQ(Σ_BPCP; ≡)` (Theorem 3.1, Lemmas 3.2–3.3), plus a bridge equivalence to `PostCorrespondence.Instance.HasFiniteSolution` on non-empty Boolean tiles.
@@ -19,7 +21,7 @@ All definitions, reductions, decision procedures, enumerations, lemmas, theorems
 
 ## Formalization Notes
 
-- **Dual formalization of Separation Logic `*` (Definition 7.1, Theorem 7.4, Corollary 7.5)**: Definition 7.1 in `arXiv:2104.14445v1` writes the heap-splitting semantics of the separating conjunction `*` without an explicit disjointness side-condition on the two subheaps. To stay faithful to the printed text while also covering the standard disjoint-heap semantics, `SeparationLogic.lean` provides both the verbatim semantics (`SLForm.Sat`, `SLSAT`) and the disjoint-split variant (`SLForm.SatDisj`, `SLSATDisj`), and both Theorem 7.4 (`mslsat_reduces_slsat` / `mslsat_reduces_slsatDisj`) and Corollary 7.5 (`fsat'_discrete_reduces_slsat` / `fsat'_discrete_reduces_slsatDisj`, `bpcp_reduces_slsat` / `bpcp_reduces_slsatDisj`) are verified for both versions.
+- **Dual formalization of Separation Logic `*` (Definition 7.1, Theorem 7.4, Corollary 7.5)**: Definition 7.1 in `arXiv:2104.14445v5` writes the heap-splitting semantics of the separating conjunction `*` without an explicit disjointness side-condition on the two subheaps. To stay faithful to the printed text while also covering the standard disjoint-heap semantics, `SeparationLogic.lean` provides both the verbatim semantics (`SLForm.Sat`, `SLSAT`) and the disjoint-split variant (`SLForm.SatDisj`, `SLSATDisj`), and both Theorem 7.4 (`mslsat_reduces_slsat` / `mslsat_reduces_slsatDisj`) and Corollary 7.5 (`fsat'_discrete_reduces_slsat` / `fsat'_discrete_reduces_slsatDisj`, `bpcp_reduces_slsat` / `bpcp_reduces_slsatDisj`) are verified for both versions.
 - **Explicit binary/discrete signature qualification in Corollary 7.5**: The reduction from `FSAT'(Σ)` to `SLSAT` (and `SLSATDisj`) factors through the discrete-to-binary signature reduction (Theorem 4.15) followed by Theorem 7.4 on the binary relational signature. Accordingly, `fsat'_discrete_reduces_slsat` (and `fsat'_discrete_reduces_slsatDisj`) explicitly records the discreteness assumption (`[DecidableEq S.Funcs] [DecidableEq S.Preds]`) on `Σ`, alongside the direct binary-signature reductions `fsat_binary_reduces_slsat` and `fsat_binary_reduces_slsatDisj`.
 
 ## Module Map
@@ -42,7 +44,7 @@ All definitions, reductions, decision procedures, enumerations, lemmas, theorems
 - **Title**: *Trakhtenbrot's Theorem in Coq: Finite Model Theory through the Constructive Lens*
 - **Author(s)**: Dominik Kirst, Dominique Larchey-Wendling
 - **Copyright**: Copyright © 2021 Dominik Kirst, Dominique Larchey-Wendling (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.14445 (`arXiv:2104.14445v1`); DOI: https://doi.org/10.46298/lmcs-18(2:17)2022; Logical Methods in Computer Science, Volume 18, Issue 2 (June 14, 2022) lmcs:7422
+- **Source**: https://arxiv.org/abs/2104.14445 (`arXiv:2104.14445v5`); DOI: https://doi.org/10.46298/lmcs-18(2:17)2022; Logical Methods in Computer Science, Volume 18, Issue 2 (June 14, 2022) lmcs:7422
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

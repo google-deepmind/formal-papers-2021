@@ -8,7 +8,7 @@ public import Papers.arxiv_2103_13525.EMMixture
 /-!
 # Outage Probability under the Two-Component Nakagami-m Mixture Model
 
-Formalizes Section III-B (`Lopez_Martinez_WCL2021-0814.tex`, `arXiv:2103.13525v1`): the Shannon
+Formalizes Section III-B (`Lopez_Martinez_WCL2021-0814.tex`, `arXiv:2103.13525v2`): the Shannon
 rate outage event and CDF reduction (compiled Eq. (13), `Lopez_Martinez_WCL2021-0814.tex:259-261`),
 the closed-form outage probability formula in Proposition 1 (compiled Eq. (12),
 `Lopez_Martinez_WCL2021-0814.tex:248-255`, repaired with mixture weights `ω_i`), monotonicity and
@@ -296,7 +296,7 @@ theorem nakagamiMixtureOP_eq_sum_regularizedGamma {ω m Ω : Fin 2 → ℝ}
   ring
 
 /-- **Proposition 1** / compiled Eq. `(12)` (`Lopez_Martinez_WCL2021-0814.tex:248-255`,
-`arXiv:2103.13525v1`, restoring the mixture weights `ω_i` omitted at line 253): for simplex weights
+`arXiv:2103.13525v2`, restoring the mixture weights `ω_i` omitted at line 253): for simplex weights
 `ω`, positive shape and spread parameters `m, Ω`, and positive transmit power and noise variance
 `P_T, σSq > 0`, the outage probability under the two-component Nakagami-`m` mixture equals
 `nakagamiMixtureOP ω m Ω P_T σSq R_th`. -/

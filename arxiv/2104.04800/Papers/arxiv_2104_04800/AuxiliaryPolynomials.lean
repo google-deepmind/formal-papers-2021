@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: C. Muriel, M. C. Nucci, "Generalized
    symmetries, first integrals, and exact solutions of chains of differential equations",
-   arXiv:2104.04800 (v1), https://arxiv.org/abs/2104.04800, DOI:
+   arXiv:2104.04800 (v2), https://arxiv.org/abs/2104.04800, DOI:
    https://doi.org/10.46298/ocnmp.7360. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -38,7 +38,7 @@ This module isolates the alternating sign factor `σ_n`, the `(n - 1) × (n - 1)
 `S'_{n-1}(t) = (-1)^n S_{n-2}(t)` (Equation (34)), and the unsigned
 polynomial `σ_n S_{n-1}(t)` used in the Section 4 general solution of C. Muriel and M. C. Nucci,
 *Generalized symmetries, first integrals, and exact solutions of chains of differential equations*
-(`arXiv:2104.04800v1`).
+(`arXiv:2104.04800v2`).
 -/
 
 public section

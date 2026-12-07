@@ -59,22 +59,27 @@ black holes* (`arXiv:2110.06652v3`).
 * `Papers.arxiv_2110_06652.exists_dense_open_trace_vanishing`,
   `Papers.arxiv_2110_06652.exists_dense_open_abelian_cycle_vanishing`: generic vanishing of all
   individual simple-cycle traces $\mathrm{Tr}(w)$ (`w ∈ C`) on critical loci when each cycle in `C`
-  meets a subset of arrows `I` in a single arrow (``).
+  meets a subset of arrows `I` in a single arrow (Lemma A.8).
 * `Papers.arxiv_2110_06652.cutSupportedCycles`,
   `Papers.arxiv_2110_06652.genericPotentialSet`,
   `Papers.arxiv_2110_06652.isOpen_genericPotentialSet`,
   `Papers.arxiv_2110_06652.dense_genericPotentialSet`,
   `Papers.arxiv_2110_06652.exists_vanishing_arrow_of_mem_genericPotentialSet`: open dense set of
   generic potentials and vanishing-arrow consequences for Abelian critical points
-  (``).
+  (Definition A.9, Proposition A.10).
 
 ## Source correspondence
 
-* Section 3.2, Appendix A.5 (``, ``).
+* Section 3.2, Appendix A.5 (Lemma A.8, Definition A.9).
 
 ## Formalization notes
 
-None.
+* Relative to Definition A.9 (`refscaling.tex` line 2039), `genericPotentialSetFor V d` intersects
+  the trace-vanishing dense open loci over all arrow subsets `I : Finset (Total V)` and all
+  sub-collections `C ⊆ cutSupportedCycles I` (rather than only weak cuts `I` and
+  `C = cutSupportedCycles I`), supporting arbitrary strong-cut restrictions as well as weak cuts
+  while remaining proved open and dense (`isOpen_genericPotentialSetFor`,
+  `dense_genericPotentialSetFor`, `isOpen_genericPotentialSet`, `dense_genericPotentialSet`).
 -/
 
 public section
@@ -134,7 +139,7 @@ theorem simpleCycleTrace_smul {d : V → ℕ} (w : SimpleCycle V)
     (g : TauCeti.GaugeGroup ℂ (fun i ↦ Fin (d i) → ℂ))
     (φ : TauCeti.dimensionRepSpace ℂ V d) :
     simpleCycleTrace w (g • φ) = simpleCycleTrace w φ :=
-  TauCeti.RepSpace.cycleTrace_smul _ g φ
+  TauCeti.RepSpace.cycleTrace_smul w.isSimpleCycle.choose_spec.choose g φ
 
 /-- `simpleCycleTrace w φ` depends only on the arrow maps of `φ` along `w.arrows`. -/
 theorem simpleCycleTrace_congr {d : V → ℕ} (w : SimpleCycle V)
@@ -199,7 +204,7 @@ theorem cycleDeriv_of_mem {d : V → ℕ} (w : SimpleCycle V) {a : Total V} (ha 
     (φ : TauCeti.dimensionRepSpace ℂ V d) :
     cycleDeriv w a φ = φ.evalPath (complPath w ha) := by
   classical
-  exact dite_eq_left ha
+  exact dite_eq_left (ha : a ∈ w.arrows)
 
 /-- For `a ∉ w.arrows`, the cyclic derivative `cycleDeriv w a φ` vanishes. -/
 @[simp]
@@ -207,7 +212,7 @@ theorem cycleDeriv_of_not_mem {d : V → ℕ} (w : SimpleCycle V) {a : Total V} 
     (φ : TauCeti.dimensionRepSpace ℂ V d) :
     cycleDeriv w a φ = 0 := by
   classical
-  exact dite_eq_right ha
+  exact dite_eq_right (ha : a ∉ w.arrows)
 
 /-- `cycleDeriv w a φ` depends only on the arrow maps of `φ` on `w.arrows` other than `a`. -/
 theorem cycleDeriv_congr {d : V → ℕ} (w : SimpleCycle V) (a : Total V)
@@ -601,7 +606,7 @@ vanishes in `φ`. -/
 theorem simpleCycleTrace_abelian_eq_zero_iff (w : SimpleCycle V)
     (φ : TauCeti.dimensionRepSpace ℂ V (fun _ ↦ 1)) :
     simpleCycleTrace w φ = 0 ↔ ∃ a ∈ w.arrows, φ a.left a.right a.hom = 0 := by
-  rw [simpleCycleTrace_abelian_eq_prod, Finset.prod_eq_zero_iff]
+  rw [simpleCycleTrace_abelian_eq_prod w φ, Finset.prod_eq_zero_iff]
   exact exists_congr fun _ ↦ and_congr_right fun _ ↦ (abelianArrow_eq_zero_iff _).symm
 
 /-- On an Abelian representation `φ` and an arrow `a ∈ w.arrows`, the scalar value of the cyclic
@@ -775,7 +780,7 @@ theorem hasFDerivAt_potentialTraceVal_coord [Fintype V] [∀ a b : V, Fintype (a
 
 end CoordinatePolynomials
 
-/-! ### 4. Generic Vanishing of Simple-Cycle Traces (``) -/
+/-! ### 4. Generic Vanishing of Simple-Cycle Traces (Lemma A.8) -/
 
 section GenericTraceVanishing
 
@@ -1317,7 +1322,7 @@ end FixedQuiver
 
 end GenericTraceVanishing
 
-/-! ### 5. Generic Potentials (``) -/
+/-! ### 5. Generic Potentials (Definition A.9) -/
 
 section GenericPotentials
 

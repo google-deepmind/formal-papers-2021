@@ -26,7 +26,7 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 
 Formalization of the ensemble-averaging framework and periodic-box instantiation from Section 3
 (lines 324–364) of Jiawei Li and Zhongmin Qian, *"The vortex dynamics in incompressible viscous
-turbulent flows"* (`arXiv:2101.00375v1`), proved under standard Lean axioms (`propext`,
+turbulent flows"* (`arXiv:2101.00375v2`), proved under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`).
 
 ## Main declarations

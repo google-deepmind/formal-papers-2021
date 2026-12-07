@@ -1,5 +1,7 @@
 # Stability of Error Bounds for Convex Inequality Constraint Systems (`arXiv:2110.11818v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Zhou Wei, Michel Théra, and Jen-Chih Yao**, *"Characterizations of Stability of Error Bounds for Convex Inequality Constraint Systems"* (`arXiv:2110.11818v2`, compiled LaTeX source `ojmo-sample.tex`).
 
 All definitions, lemmas, propositions, theorems, remarks, and counterexamples of Sections 2–4 are formalized and proved in `namespace Papers.arxiv_2110_11818` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero extra axioms.

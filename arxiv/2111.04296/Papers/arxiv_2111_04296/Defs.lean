@@ -28,24 +28,24 @@ polynomials, and establishes Theorem 2.1 of Yaskov (*Electron. Commun. Probab.* 
   `Fin n`, of cardinality `n.choose d`.
 * `Papers.arxiv_2111_04296.symmetricTensorVector`: vectorization of the symmetric tensor
   `X^{\otimes d}` indexed by `[n]_d` with entries `∏ α ∈ i, X α`.
-* `Papers.arxiv_2111_04296.IsRandomTensorModel`: Definition 1.1 (``).
-* `Papers.arxiv_2111_04296.IsIIDSampleMatrix`: i.i.d. sample columns for `\eqref{e8}`.
+* `Papers.arxiv_2111_04296.IsRandomTensorModel`: Definition 1.1.
+* `Papers.arxiv_2111_04296.IsIIDSampleMatrix`: i.i.d. sample columns for equation (1).
 * `Papers.arxiv_2111_04296.HasEmpiricalMPConvergence`: almost-sure weak convergence of the
-  empirical spectral distribution of `N⁻¹ ∑_{k=1}^N x_{pk} x_{pk}ᵀ` to `μ_ρ` (`\eqref{eq:mpp}`).
+  empirical spectral distribution of `N⁻¹ ∑_{k=1}^N x_{pk} x_{pk}ᵀ` to `μ_ρ` (equation (2)).
 * `Papers.arxiv_2111_04296.ConditionA`: quadratic-form concentration condition `(A)`.
 * `Papers.arxiv_2111_04296.elemSymmRV`: elementary symmetric polynomial `S_n^{(d)}`.
 * `Papers.arxiv_2111_04296.theorem_2_1_part1`, `Papers.arxiv_2111_04296.theorem_2_1_part2`:
-  Theorem 2.1 (``).
+  Theorem 2.1.
 * `Papers.arxiv_2111_04296.rademacherTensorModel_nonvacuous`: non-vacuity witness for the
   symmetric random tensor model.
 
 ## Source correspondence
 
 * `main.tex`:
-  * Equation `\eqref{e8}` (lines 85–88): `IsIIDSampleMatrix` and `Matrix.sampleCovariance`.
-  * Definition 1.1 (``, lines 91–93): `IsRandomTensorModel`.
+  * Equation (1) (lines 85–88): `IsIIDSampleMatrix` and `Matrix.sampleCovariance`.
+  * Definition 1.1 (lines 91–93): `IsRandomTensorModel`.
   * Condition `(A)` (line 115): `ConditionA`.
-  * Theorem 2.1 (``, ``, lines 117–123):
+  * Theorem 2.1 (equation (2), lines 117–123):
     `HasEmpiricalMPConvergence`, `theorem_2_1_part1`, `theorem_2_1_part2`.
   * Display equation on line 150: `elemSymmRV`.
 
@@ -105,9 +105,10 @@ lemma measurable_symmetricTensorVector {Ω : Type*} [MeasurableSpace Ω] {n d : 
   simp only [symmetricTensorVector_apply]
   exact Finset.measurable_prod i.1 fun α _ ↦ hX α
 
-/-- **Definition 1.1 (``)**: a random vector `x` in `ℝ^{[n]_d}` follows the random tensor
+/-- **Definition 1.1**: a random vector `x` in `ℝ^{[n]_d}` follows the random tensor
 model with parameters `d ≤ n` if there exist independent centered unit-variance random variables
 `X_1, …, X_n` such that `x_i = ∏_{α ∈ i} X_α` for every `d`-element subset `i ⊆ {1, …, n}`. -/
+@[expose]
 def IsRandomTensorModel {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (n d : ℕ) (x : Ω → tensorProductIndex n d → ℝ) : Prop :=
   d ≤ n ∧
@@ -134,8 +135,9 @@ lemma IsRandomTensorModel.measurable {Ω : Type*} [MeasurableSpace Ω] {P : Meas
   exact measurable_symmetricTensorVector hX_meas
 
 /-- Independent and identically distributed sample columns `x_{p,1}, …, x_{p,N}` distributed as `x`
-forming the `ι × Fin N` data matrix whose sample covariance is `\widehat{\Sigma}_N` (`\eqref{e8}`).
+forming the `ι × Fin N` data matrix whose sample covariance is `\widehat{\Sigma}_N` (equation (1)).
 -/
+@[expose]
 def IsIIDSampleMatrix {Ω : Type*} [MeasurableSpace Ω] {ι : Type*} (P : Measure Ω)
     (N : ℕ) (x : Ω → ι → ℝ) (X : Ω → Matrix ι (Fin N) ℝ) : Prop :=
   iIndepFun (fun (k : Fin N) (ω : Ω) (i : ι) ↦ X ω i k) P ∧
@@ -143,7 +145,8 @@ def IsIIDSampleMatrix {Ω : Type*} [MeasurableSpace Ω] {ι : Type*} (P : Measur
 
 /-- Almost-sure weak convergence of the empirical spectral distribution `\mu_{\widehat{\Sigma}_N}`
 of the sample covariance matrix `Matrix.sampleCovariance (X N ω)` to the Marchenko–Pastur law
-`\mu_\rho` (`\eqref{eq:mpp}`). -/
+`\mu_\rho` (equation (2)). -/
+@[expose]
 def HasEmpiricalMPConvergence {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     {ι : ℕ → Type*} [∀ N, Fintype (ι N)] [∀ N, DecidableEq (ι N)] [∀ N, Nonempty (ι N)]
     (X : ∀ N, Ω → Matrix (ι N) (Fin N) ℝ) (ρ : ℝ) (hρ : 0 ≤ ρ) : Prop :=
@@ -156,6 +159,7 @@ def HasEmpiricalMPConvergence {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
 
 /-- **Condition `(A)`** (line 115): `(x_pᵀ A_p x_p - tr A_p) / p → 0` in probability for every
 deterministic sequence of symmetric positive semidefinite matrices `A_p` with `‖A_p‖ ≤ 1`. -/
+@[expose]
 def ConditionA {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     {ι : ℕ → Type*} [∀ N, Fintype (ι N)] [∀ N, DecidableEq (ι N)]
     (x : ∀ N, Ω → ι N → ℝ) : Prop :=
@@ -273,7 +277,7 @@ private lemma reindex_spectralMeasure {ι κ : Type*} [Fintype ι] [DecidableEq 
     exact ENNReal.div_self (Nat.cast_ne_zero.2 Fintype.card_ne_zero) (ENNReal.natCast_ne_top _)
   simpa [hcard] using hmeas
 
-/-- **Theorem 2.1 (``, sufficiency)**: if `p(N)/N → ρ > 0`, `{x_{p,k}}_{k=1}^N` are
+/-- **Theorem 2.1 (sufficiency)**: if `p(N)/N → ρ > 0`, `{x_{p,k}}_{k=1}^N` are
 i.i.d. copies of `x_p`, and Condition `(A)` holds, then almost surely the empirical spectral
 distribution of `\widehat{\Sigma}_N` converges weakly to the Marchenko–Pastur law `\mu_\rho`. -/
 theorem theorem_2_1_part1
@@ -355,7 +359,7 @@ theorem theorem_2_1_part1
     simp only [hcov_eq]
   rwa [← hmeas_eq]
 
-/-- **Theorem 2.1 (``, necessity)**: if `p(N)/N → ρ > 0`, `{x_{p,k}}_{k=1}^N` are
+/-- **Theorem 2.1 (necessity)**: if `p(N)/N → ρ > 0`, `{x_{p,k}}_{k=1}^N` are
 i.i.d. copies of an isotropic random vector `x_p` (`𝔼[x_p x_pᵀ] = I_p`), and
 `\mu_{\widehat{\Sigma}_N} \to \mu_\rho` weakly almost surely, then `x_pᵀ x_p / p → 1` in
 probability. -/

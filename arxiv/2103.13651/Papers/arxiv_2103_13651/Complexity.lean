@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Natasa Krejic, Natasa Krklec Jerinkic, Tijana Ostojic, "An inexact restoration-nonsmooth algorithm
 with variable accuracy for stochastic nonsmooth convex optimization problems in machine learning
-and stochastic linear complementarity problems", arXiv:2103.13651 (v3),
+and stochastic linear complementarity problems", arXiv:2103.13651 (v6),
 https://arxiv.org/abs/2103.13651. Original paper copyright (c) 2022 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -19,56 +19,74 @@ import Mathlib.Order.Lattice.Nat
 /-!
 # Worst-Case Complexity and Finite-Sum Convergence of IR-NS
 
-Formalizes Theorem 3.4 (`\label{th_complexity}`) and Corollary 3.1 (finite-sum regime) from
-Section 3 (`Convergence analysis`) of Krejic, Krklec Jerinkic, and Ostojic
-(`arXiv:2103.13651v3`), including:
+Formalizes Theorem 3.4 and Corollary 3.1 (finite-sum regime) from Section 3
+(`Convergence analysis`) of Krejic, Krklec Jerinkic, and Ostojic (`arXiv:2103.13651v6`),
+including:
 
 1. **Pathwise stopping-time complexity
-   (`Papers.«arxiv-2103.13651».exists_stopping_iter_le_complexityBound`)**: proves that an
+   (`Papers.arxiv_2103_13651.exists_stopping_iter_le_complexityBound`)**: proves that an
    iteration `kStop ≤ complexityBound R tBar (f (run.x 0)) (f xStar) (run.γ * run.m ^ 2) αBar ε`
    satisfies `‖gBar kStop‖ ≤ ε / R` and
    `f_{N_{kStop+1}}(x_{kStop}) - f_{N_{kStop+1}}(x^*) ≤ ε`.
-2. **Expected stopping-time suboptimality
-   (`Papers.«arxiv-2103.13651».expected_stopping_suboptimality_le`)**: derives
-   `E[f(x_{kStop}) - f^*] ≤ ε` under stopping-sample unbiasedness.
-3. **End-to-end first-hitting complexity and expected suboptimality
-   (`Papers.«arxiv-2103.13651».ae_first_hitting_complexity_and_expected_suboptimality`)**:
+2. **Unconditional true-objective `O(ε⁻²)` complexity
+   (`Papers.arxiv_2103_13651.exists_true_suboptimality_iter_le_complexityBound`,
+   `Papers.arxiv_2103_13651.ae_true_suboptimality_complexity`)**: proves pathwise and in
+   expectation (with no optional-stopping unbiasedness hypothesis) that within
+   `⌊4 * tBar / ε⌋ + ⌊4 * R^2 * (tBar + f₀ - f^*) / (η * αBar * ε^2)⌋` iterations there
+   exists `kGood` with `‖gBar kGood‖ ≤ ε / (2 * R)`, `t_{kGood} ≤ ε / 4`, and
+   `f(x_{kGood}) - f^* ≤ ε` (hence `E[f(x_{kGood}) - f^*] ≤ ε`).
+3. **Expected stopping-time suboptimality and first-hitting complexity
+   (`Papers.arxiv_2103_13651.expected_stopping_suboptimality_le`,
+   `Papers.arxiv_2103_13651.ae_first_hitting_complexity_and_expected_suboptimality`)**:
    explicitly defines the random first hitting time `kStop ω := Nat.find ...` (line 455 of
-   `oktobar_NKNKJTO_clean.tex`: *"Let `\overline{k}` be the first such iteration"*) and proves
-   both pathwise worst-case bounds and `E[f(x_{kStop}) - f^*] ≤ ε`.
-4. **Counterexample to literal fixed-index formulation of Theorem 3.4
-   (`Papers.«arxiv-2103.13651».literal_fixed_kBar_theorem34_counterexample`)**: constructs an
-   explicit valid `IR-NS` trajectory on `EuclideanSpace ℝ (Fin 1)` where
-   `f(x_{kBar}) - f^* = 1 / 8 > 1 / 16 = ε` at the fixed deterministic index `kBar`.
-5. **Finite-sum specialization (`Papers.«arxiv-2103.13651».eventually_eq_Nmax_of_finiteSum`,
-   `Papers.«arxiv-2103.13651».finiteSum_convergence_and_complexity`)**: Corollary 3.1, showing
-   that for strongly convex finite sums with `h(N) = (Nmax - N) / Nmax`, the full sample `Nmax`
-   is reached in finitely many steps, subsequence convergence holds when `∑ α_k = ∞`, and
-   `O(ε⁻²)` complexity holds with `ε`-independent constants when `α_k ≥ αBar > 0`.
+   `oktobar_NKNKJTO_clean.tex`), proves the unconditional pathwise worst-case bounds, and derives
+   `E[f(x_{kStop}) - f^*] ≤ ε` under stopping-sample unbiasedness.
+4. **Deterministic fixed-index counterexample to Theorem 3.4
+   (`Papers.arxiv_2103_13651.literal_fixed_kBar_theorem34_counterexample`)**: constructs a valid
+   `IsIRNSTrajectory` on `E = EuclideanSpace ℝ (Fin 1)` with `f(x) = (1/2) x_0^2`, `x^* = 0`,
+   `x_0 = 0`, `x_k ∈ D`, `∑' k, t_k ≤ tBar`, and `ε = 1/16`, yet `f(x_{kBar}) - f^* = 1/8 > ε`
+   at the fixed index `kBar`. Full stochastic i.i.d. SAA counterexamples satisfying Assumptions
+   A1–A5, Steps S0–S4, and conditional unbiasedness (eq. (2.6))—refuting both fixed-index
+   `E[f(x_{kBar}) - f^*] ≤ ε` and optional-stopping `E[f(x_{kStop}) - f^*] ≤ ε`—are formalized in
+   `Papers/arxiv_2103_13651/StochasticCounterexamples.lean`.
+5. **Finite-sum specialization (`Papers.arxiv_2103_13651.eventually_eq_Nmax_of_finiteSum`,
+   `Papers.arxiv_2103_13651.exists_uniform_lowerBound_of_strongConvexOn`,
+   `Papers.arxiv_2103_13651.finiteSum_convergence_and_complexity`)**: Corollary 3.1, deriving
+   Assumption A1 from strong convexity for arbitrary finite-sum subsamples, showing that the full
+   sample `Nmax` is reached in finitely many steps, proving subsequence convergence when
+   `∑ α_k = ∞`, and establishing exact `ε`-suboptimality `f(x_k) - f^* ≤ ε` for all
+   `k ≥ k₀ + O(ε⁻²)` with arbitrary pre-`Nmax` subsampling when `α_k ≥ αBar > 0`.
 
 ## Main declarations
 
-* `Papers.«arxiv-2103.13651».exists_stopping_iter_le_complexityBound`,
-  `Papers.«arxiv-2103.13651».expected_stopping_suboptimality_le`,
-  `Papers.«arxiv-2103.13651».ae_first_hitting_complexity_and_expected_suboptimality`,
-  `Papers.«arxiv-2103.13651».literal_fixed_kBar_theorem34_counterexample`.
-* `Papers.«arxiv-2103.13651».eventually_eq_Nmax_of_finiteSum`,
-  `Papers.«arxiv-2103.13651».finiteSum_convergence_and_complexity`.
+* `Papers.arxiv_2103_13651.exists_stopping_iter_le_complexityBound`,
+  `Papers.arxiv_2103_13651.exists_true_suboptimality_iter_le_complexityBound`,
+  `Papers.arxiv_2103_13651.ae_true_suboptimality_complexity`,
+  `Papers.arxiv_2103_13651.expected_stopping_suboptimality_le`,
+  `Papers.arxiv_2103_13651.ae_first_hitting_complexity_and_expected_suboptimality`,
+  `Papers.arxiv_2103_13651.literal_fixed_kBar_theorem34_counterexample`.
+* `Papers.arxiv_2103_13651.eventually_eq_Nmax_of_finiteSum`,
+  `Papers.arxiv_2103_13651.exists_uniform_lowerBound_of_strongConvexOn`,
+  `Papers.arxiv_2103_13651.finiteSum_convergence_and_complexity`.
 
 ## Source correspondence
 
-* `oktobar_NKNKJTO_clean.tex` (`arXiv:2103.13651v3`):
-  - `Theorem 3.4` (`\label{th_complexity}`):
-    `Papers.«arxiv-2103.13651».exists_stopping_iter_le_complexityBound`,
-    `Papers.«arxiv-2103.13651».expected_stopping_suboptimality_le`,
-    `Papers.«arxiv-2103.13651».ae_first_hitting_complexity_and_expected_suboptimality`,
-    `Papers.«arxiv-2103.13651».literal_fixed_kBar_theorem34_counterexample`.
-  - `Corollary 3.1` (lines 477–480):
-    `Papers.«arxiv-2103.13651».eventually_eq_Nmax_of_finiteSum`,
-    `Papers.«arxiv-2103.13651».finiteSum_convergence_and_complexity`.
+* `oktobar_NKNKJTO_clean.tex` (`arXiv:2103.13651v6`):
+  - `Theorem 3.4` (lines 443–473):
+    `Papers.arxiv_2103_13651.exists_stopping_iter_le_complexityBound`,
+    `Papers.arxiv_2103_13651.exists_true_suboptimality_iter_le_complexityBound`,
+    `Papers.arxiv_2103_13651.ae_true_suboptimality_complexity`,
+    `Papers.arxiv_2103_13651.expected_stopping_suboptimality_le`,
+    `Papers.arxiv_2103_13651.ae_first_hitting_complexity_and_expected_suboptimality`,
+    `Papers.arxiv_2103_13651.literal_fixed_kBar_theorem34_counterexample` (and full stochastic
+    i.i.d. SAA counterexamples in `Papers/arxiv_2103_13651/StochasticCounterexamples.lean`).
+  - `Corollary 3.1` (lines 475–480):
+    `Papers.arxiv_2103_13651.eventually_eq_Nmax_of_finiteSum`,
+    `Papers.arxiv_2103_13651.exists_uniform_lowerBound_of_strongConvexOn`,
+    `Papers.arxiv_2103_13651.finiteSum_convergence_and_complexity`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Optimization Set Topology
 open scoped InnerProductSpace ProbabilityTheory
@@ -123,7 +141,7 @@ private lemma suboptimality_of_norm_gBar_le {E : Type*} [NormedAddCommGroup E]
     exact (le_abs_self _).trans h2
   exact ⟨hsub_emp, by linarith⟩
 
-/-- **Theorem 3.4 (`\label{th_complexity}`, pathwise stopping-time complexity)**:
+/-- **Theorem 3.4 (pathwise stopping-time complexity)**:
 Under Assumptions A1–A5, if `run.x k ∈ D` for all `k` (`D` compact with `Metric.diam D ≤ R`,
 `R > 0`), `α_k ≥ αBar > 0`, `∑' k, t_k ≤ tBar`, and `xStar ∈ D` is a global minimizer of `f`,
 then for every `ε > 0` there exists an iteration index
@@ -204,11 +222,222 @@ theorem exists_stopping_iter_le_complexityBound {E : Type*} [NormedAddCommGroup 
       field_simp [hR_pos.ne', hη_pos.ne', hαBar.ne', hε.ne']
     rw [hrew, Nat.cast_add, Nat.cast_one] at hdiv
     have hceil : R ^ 2 * (tBar + f (run.x 0) - f xStar) / (η * αBar) * (ε ^ 2)⁻¹ ≤
-        (K : ℝ) :=
-      Nat.le_ceil _
+        (K : ℝ) := by
+      dsimp [K]
+      rw [complexityBound_apply]
+      exact Nat.le_ceil _
     linarith
 
-/-- **Theorem 3.4 (`\label{th_complexity}`, expected stopping-time suboptimality)**:
+/-- **Theorem 3.4 (unconditional true-objective `O(ε⁻²)` complexity)**:
+Under the exact hypotheses of Theorem 3.4 (Assumptions A1–A5, `α_k ≥ αBar > 0`,
+`∑' k, t_k ≤ tBar`), with no optional-stopping unbiasedness assumption, for every `ε > 0` there
+exists an iteration index
+`kGood ≤ ⌊4 * tBar / ε⌋ + ⌊4 * R^2 * (tBar + f(x_0) - f^*) / (η * αBar * ε^2)⌋` such that
+`‖run.gBar kGood‖ ≤ ε / (2 * R)`, `t_{kGood} ≤ ε / 4`, and the true population objective satisfies
+`f (run.x kGood) - f xStar ≤ ε`. -/
+theorem exists_true_suboptimality_iter_le_complexityBound {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {h : ℕ → ℝ} {f : E → ℝ} {run : IRNSRun E}
+    (hrun : IsIRNSTrajectory h f run) {D Dtilde : Set E}
+    (hD_comp : IsCompact D) (hDtilde_comp : IsCompact Dtilde)
+    (hD_sub : D ⊆ interior Dtilde) (hx_in_D : ∀ k : ℕ, run.x k ∈ D)
+    {xStar : E} (hxStar_mem : xStar ∈ D) (hmin : IsMinOn f Set.univ xStar)
+    {R tBar αBar ε : ℝ} (hR_pos : 0 < R) (hR_diam : Metric.diam D ≤ R)
+    (hαBar : 0 < αBar) (hα_ge : ∀ k : ℕ, αBar ≤ run.α k)
+    (ht_summ : Summable fun k ↦ sublevelError f run.fIter run.fTilde Dtilde k)
+    (ht_le : ∑' k, sublevelError f run.fIter run.fTilde Dtilde k ≤ tBar)
+    (hε : 0 < ε) :
+    let η : ℝ := run.γ * run.m ^ 2
+    let K : ℕ :=
+      Nat.floor (4 * tBar / ε) +
+        Nat.floor (4 * R ^ 2 * (tBar + f (run.x 0) - f xStar) / (η * αBar * ε ^ 2))
+    ∃ kGood ≤ K,
+      ‖run.gBar kGood‖ ≤ ε / (2 * R) ∧
+      sublevelError f run.fIter run.fTilde Dtilde kGood ≤ ε / 4 ∧
+      f (run.x kGood) - f xStar ≤ ε := by
+  classical
+  intro η K
+  have hη_pos : 0 < η := mul_pos hrun.gamma_pos (sq_pos_of_pos hrun.m_pos)
+  have hx_Dt : ∀ k : ℕ, run.x k ∈ Dtilde := fun k ↦ interior_subset (hD_sub (hx_in_D k))
+  let t : ℕ → ℝ := fun k ↦ sublevelError f run.fIter run.fTilde Dtilde k
+  have htnn : ∀ k : ℕ, 0 ≤ t k :=
+    sublevelError_nonneg_of_isIRNSTrajectory hrun hDtilde_comp (hx_Dt 0)
+  let S : Finset ℕ := Finset.range (K + 1)
+  let S₁ : Finset ℕ := S.filter fun k ↦ ε / 4 < t k
+  let S₂ : Finset ℕ := S.filter fun k ↦ ε / (2 * R) < ‖run.gBar k‖
+  have hle_floor_of_lt : ∀ (n : ℕ) (x : ℝ), (n : ℝ) < x → n ≤ Nat.floor x := by
+    intro n x hlt
+    by_contra hgt
+    push Not at hgt
+    have h1 : (Nat.floor x + 1 : ℕ) ≤ n := hgt
+    have h2 : x < (Nat.floor x : ℝ) + 1 := Nat.lt_floor_add_one x
+    have h3 : (Nat.floor x : ℝ) + 1 ≤ (n : ℝ) := by exact_mod_cast h1
+    linarith
+  have hsum_t : ∑ k ∈ S, t k ≤ tBar :=
+    (ht_summ.sum_le_tsum S fun k _ ↦ htnn k).trans ht_le
+  have hcard1 : S₁.card ≤ Nat.floor (4 * tBar / ε) := by
+    by_cases hne : S₁.Nonempty
+    · have hlt : ∑ _k ∈ S₁, (ε / 4) < ∑ k ∈ S₁, t k :=
+        Finset.sum_lt_sum_of_nonempty hne fun k hk ↦ (Finset.mem_filter.1 hk).2
+      have hsub : ∑ k ∈ S₁, t k ≤ ∑ k ∈ S, t k :=
+        Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) fun k _ _ ↦ htnn k
+      rw [Finset.sum_const, nsmul_eq_mul] at hlt
+      have hbound : (S₁.card : ℝ) * (ε / 4) < tBar := hlt.trans_le (hsub.trans hsum_t)
+      have hdiv : (S₁.card : ℝ) < 4 * tBar / ε := by
+        rw [lt_div_iff₀ hε]
+        linarith
+      exact hle_floor_of_lt S₁.card _ hdiv
+    · rw [Finset.not_nonempty_iff_eq_empty.1 hne, Finset.card_empty]
+      exact Nat.zero_le _
+  have hcard2 : S₂.card ≤
+      Nat.floor (4 * R ^ 2 * (tBar + f (run.x 0) - f xStar) / (η * αBar * ε ^ 2)) := by
+    by_cases hne : S₂.Nonempty
+    · have hstep_sum : ∑ k ∈ S, η * run.α k * ‖run.gBar k‖ ^ 2 ≤
+          tBar + f (run.x 0) - f xStar := by
+        have hstep : ∀ k ∈ S, η * run.α k * ‖run.gBar k‖ ^ 2 ≤
+            f (run.x k) - f (run.x (k + 1)) + t k := fun k _ ↦ by
+          have hdesc := objective_descent_with_error hrun hDtilde_comp hx_Dt k
+          linarith
+        have hsum := Finset.sum_le_sum hstep
+        rw [Finset.sum_add_distrib, Finset.sum_range_sub' (fun k ↦ f (run.x k)) (K + 1)] at hsum
+        have hmin_le : f xStar ≤ f (run.x (K + 1)) := hmin (mem_univ (run.x (K + 1)))
+        linarith
+      have hc_pos : 0 < ε / (2 * R) := by positivity
+      have hlt : ∑ _k ∈ S₂, (η * αBar * (ε / (2 * R)) ^ 2) <
+          ∑ k ∈ S₂, η * run.α k * ‖run.gBar k‖ ^ 2 := by
+        refine Finset.sum_lt_sum_of_nonempty hne fun k hk ↦ ?_
+        have hg_gt : ε / (2 * R) < ‖run.gBar k‖ := (Finset.mem_filter.1 hk).2
+        have hsq : (ε / (2 * R)) ^ 2 < ‖run.gBar k‖ ^ 2 := by
+          nlinarith [norm_nonneg (run.gBar k)]
+        have ha : αBar ≤ run.α k := hα_ge k
+        calc η * αBar * (ε / (2 * R)) ^ 2
+            ≤ η * run.α k * (ε / (2 * R)) ^ 2 :=
+              mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ha hη_pos.le) (sq_nonneg _)
+          _ < η * run.α k * ‖run.gBar k‖ ^ 2 :=
+              mul_lt_mul_of_pos_left hsq (mul_pos hη_pos (hαBar.trans_le ha))
+      have hsub : ∑ k ∈ S₂, η * run.α k * ‖run.gBar k‖ ^ 2 ≤
+          ∑ k ∈ S, η * run.α k * ‖run.gBar k‖ ^ 2 :=
+        Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) fun k _ _ ↦
+          mul_nonneg (mul_nonneg hη_pos.le (hαBar.le.trans (hα_ge k))) (sq_nonneg _)
+      rw [Finset.sum_const, nsmul_eq_mul] at hlt
+      have hbound : (S₂.card : ℝ) * (η * αBar * (ε / (2 * R)) ^ 2) <
+          tBar + f (run.x 0) - f xStar := hlt.trans_le (hsub.trans hstep_sum)
+      have hden_pos : 0 < η * αBar * ε ^ 2 := by positivity
+      have hdiv : (S₂.card : ℝ) <
+          4 * R ^ 2 * (tBar + f (run.x 0) - f xStar) / (η * αBar * ε ^ 2) := by
+        rw [lt_div_iff₀ hden_pos]
+        have hrew : (S₂.card : ℝ) * (η * αBar * ε ^ 2) =
+            4 * R ^ 2 * ((S₂.card : ℝ) * (η * αBar * (ε / (2 * R)) ^ 2)) := by
+          field_simp [hR_pos.ne']
+          ring
+        rw [hrew]
+        exact mul_lt_mul_of_pos_left hbound (by positivity)
+      exact hle_floor_of_lt S₂.card _ hdiv
+    · rw [Finset.not_nonempty_iff_eq_empty.1 hne, Finset.card_empty]
+      exact Nat.zero_le _
+  have hunion_lt : (S₁ ∪ S₂).card < S.card := by
+    have h1 : (S₁ ∪ S₂).card ≤ S₁.card + S₂.card := Finset.card_union_le S₁ S₂
+    have h2 : S.card = K + 1 := Finset.card_range (K + 1)
+    omega
+  have hnot_sub : ¬ S ⊆ S₁ ∪ S₂ := fun hsub ↦
+    not_le.2 hunion_lt (Finset.card_le_card hsub)
+  rw [Finset.not_subset] at hnot_sub
+  obtain ⟨kGood, hkGood_mem, hkGood_not⟩ := hnot_sub
+  have hkGood_le : kGood ≤ K := Nat.lt_succ_iff.1 (Finset.mem_range.1 hkGood_mem)
+  have hkGood_not1 : kGood ∉ S₁ := fun h1 ↦ hkGood_not (Finset.mem_union_left S₂ h1)
+  have hkGood_not2 : kGood ∉ S₂ := fun h2 ↦ hkGood_not (Finset.mem_union_right S₁ h2)
+  have ht_le_quarter : t kGood ≤ ε / 4 := by
+    by_contra hgt
+    push Not at hgt
+    exact hkGood_not1 (Finset.mem_filter.2 ⟨hkGood_mem, hgt⟩)
+  have hg_le_half : ‖run.gBar kGood‖ ≤ ε / (2 * R) := by
+    by_contra hgt
+    push Not at hgt
+    exact hkGood_not2 (Finset.mem_filter.2 ⟨hkGood_mem, hgt⟩)
+  have hg_le' : ‖run.gBar kGood‖ ≤ (ε / 2) / R := by
+    rwa [div_div]
+  have hsub := (suboptimality_of_norm_gBar_le hrun hD_comp hDtilde_comp hD_sub hx_in_D hxStar_mem
+    hR_pos hR_diam (half_pos hε) hg_le').2
+  exact ⟨kGood, hkGood_le, hg_le_half, ht_le_quarter, by linarith⟩
+
+/-- **Theorem 3.4 (unconditional stochastic true-objective `O(ε⁻²)` complexity)**:
+Under the exact hypotheses of Theorem 3.4 on a probability space `(Ω, μ)`—with no optional-stopping
+unbiasedness assumption—defining the first iteration `kGood ω` where both
+`‖(run ω).gBar k‖ ≤ ε / (2 * R)` and `t_k(ω) ≤ ε / 4`:
+1. Unconditionally for every `ω : Ω`,
+   `kGood ω ≤ ⌊4 * tBar / ε⌋ + ⌊4 * R^2 * (tBar + f₀ - f xStar) / (γ * m^2 * αBar * ε^2)⌋`,
+   `‖(run ω).gBar (kGood ω)‖ ≤ ε / (2 * R)`,
+   `sublevelError f (run ω).fIter (run ω).fTilde Dtilde (kGood ω) ≤ ε / 4`, and
+   `f ((run ω).x (kGood ω)) - f xStar ≤ ε`.
+2. Whenever `fun ω ↦ f ((run ω).x (kGood ω)) - f xStar` is integrable under `μ`,
+   `∫ ω, (f ((run ω).x (kGood ω)) - f xStar) ∂μ ≤ ε`. -/
+theorem ae_true_suboptimality_complexity
+    {E Ω : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {h : ℕ → ℝ} {f : E → ℝ} {run : Ω → IRNSRun E}
+    (hrun : ∀ ω : Ω, IsIRNSTrajectory h f (run ω))
+    {D Dtilde : Set E} (hD_comp : IsCompact D) (hDtilde_comp : IsCompact Dtilde)
+    (hD_sub : D ⊆ interior Dtilde) (hx_in_D : ∀ (ω : Ω) (k : ℕ), (run ω).x k ∈ D)
+    {xStar : E} (hxStar_mem : xStar ∈ D) (hmin : IsMinOn f Set.univ xStar)
+    {R tBar f₀ γ m αBar ε : ℝ} (hR_pos : 0 < R) (hR_diam : Metric.diam D ≤ R)
+    (hf0 : ∀ ω : Ω, f ((run ω).x 0) ≤ f₀)
+    (hγ : ∀ ω : Ω, (run ω).γ = γ) (hm : ∀ ω : Ω, (run ω).m = m)
+    (hαBar : 0 < αBar) (hα_ge : ∀ (ω : Ω) (k : ℕ), αBar ≤ (run ω).α k)
+    (ht_summ : ∀ ω : Ω, Summable fun k ↦ sublevelError f (run ω).fIter (run ω).fTilde Dtilde k)
+    (ht_le : ∀ ω : Ω, ∑' k, sublevelError f (run ω).fIter (run ω).fTilde Dtilde k ≤ tBar)
+    (hε : 0 < ε) :
+    let K : ℕ :=
+      Nat.floor (4 * tBar / ε) +
+        Nat.floor (4 * R ^ 2 * (tBar + f₀ - f xStar) / (γ * m ^ 2 * αBar * ε ^ 2))
+    let kGood : Ω → ℕ := fun ω ↦
+      @Nat.find (fun k ↦ ‖(run ω).gBar k‖ ≤ ε / (2 * R) ∧
+        sublevelError f (run ω).fIter (run ω).fTilde Dtilde k ≤ ε / 4) (Classical.decPred _) (by
+        obtain ⟨k, _, hg, ht, _⟩ := exists_true_suboptimality_iter_le_complexityBound (hrun ω)
+          hD_comp hDtilde_comp hD_sub (hx_in_D ω) hxStar_mem hmin hR_pos hR_diam hαBar (hα_ge ω)
+          (ht_summ ω) (ht_le ω) hε
+        exact ⟨k, hg, ht⟩)
+    (∀ ω : Ω,
+      kGood ω ≤ K ∧
+      ‖(run ω).gBar (kGood ω)‖ ≤ ε / (2 * R) ∧
+      sublevelError f (run ω).fIter (run ω).fTilde Dtilde (kGood ω) ≤ ε / 4 ∧
+      f ((run ω).x (kGood ω)) - f xStar ≤ ε) ∧
+    (Integrable (fun ω ↦ f ((run ω).x (kGood ω)) - f xStar) μ →
+      ∫ ω, (f ((run ω).x (kGood ω)) - f xStar) ∂μ ≤ ε) := by
+  intro K kGood
+  have hpath : ∀ ω : Ω,
+      kGood ω ≤ K ∧
+      ‖(run ω).gBar (kGood ω)‖ ≤ ε / (2 * R) ∧
+      sublevelError f (run ω).fIter (run ω).fTilde Dtilde (kGood ω) ≤ ε / 4 ∧
+      f ((run ω).x (kGood ω)) - f xStar ≤ ε := fun ω ↦ by
+    obtain ⟨k₀, hk₀_le, hg₀, ht₀, _⟩ := exists_true_suboptimality_iter_le_complexityBound (hrun ω)
+      hD_comp hDtilde_comp hD_sub (hx_in_D ω) hxStar_mem hmin hR_pos hR_diam hαBar (hα_ge ω)
+      (ht_summ ω) (ht_le ω) hε
+    have hkGood_le_k₀ : kGood ω ≤ k₀ :=
+      @Nat.find_min' _ (Classical.decPred _) _ k₀ ⟨hg₀, ht₀⟩
+    have hγ_pos : 0 < γ := hγ ω ▸ (hrun ω).gamma_pos
+    have hm_pos : 0 < m := hm ω ▸ (hrun ω).m_pos
+    have hden_pos : 0 < γ * m ^ 2 * αBar * ε ^ 2 := by positivity
+    have hfrac_le :
+        4 * R ^ 2 * (tBar + f ((run ω).x 0) - f xStar) / (γ * m ^ 2 * αBar * ε ^ 2) ≤
+          4 * R ^ 2 * (tBar + f₀ - f xStar) / (γ * m ^ 2 * αBar * ε ^ 2) := by
+      refine div_le_div_of_nonneg_right ?_ hden_pos.le
+      nlinarith [hf0 ω, sq_nonneg R]
+    have hk₀_bd : k₀ ≤ K := by
+      rw [hγ ω, hm ω] at hk₀_le
+      exact hk₀_le.trans (Nat.add_le_add_left (Nat.floor_mono hfrac_le) _)
+    obtain ⟨hg_le, ht_le_q⟩ :=
+      @Nat.find_spec (fun k ↦ ‖(run ω).gBar k‖ ≤ ε / (2 * R) ∧
+        sublevelError f (run ω).fIter (run ω).fTilde Dtilde k ≤ ε / 4) (Classical.decPred _) _
+    have hg_le' : ‖(run ω).gBar (kGood ω)‖ ≤ (ε / 2) / R := by rwa [div_div]
+    have hsub := (suboptimality_of_norm_gBar_le (hrun ω) hD_comp hDtilde_comp hD_sub (hx_in_D ω)
+      hxStar_mem hR_pos hR_diam (half_pos hε) hg_le').2
+    exact ⟨hkGood_le_k₀.trans hk₀_bd, hg_le, ht_le_q, by linarith⟩
+  refine ⟨hpath, fun hint ↦ ?_⟩
+  have hle : ∫ ω, (f ((run ω).x (kGood ω)) - f xStar) ∂μ ≤ ∫ _ω : Ω, ε ∂μ :=
+    integral_mono_ae hint (integrable_const ε)
+      (Filter.Eventually.of_forall fun ω ↦ (hpath ω).2.2.2)
+  simpa using hle
+
+/-- **Theorem 3.4 (expected stopping-time suboptimality)**:
 when a random stopping index `kStop : Ω → ℕ` satisfies the empirical suboptimality bound
 `f_{N_{kStop+1}}(x_{kStop}) - f_{N_{kStop+1}}(x^*) ≤ ε` almost surely and has conditionally
 unbiased stopping sample expectation, the expected objective suboptimality satisfies
@@ -233,15 +462,15 @@ theorem expected_stopping_suboptimality_le {E Ω : Type*}
     integral_mono_ae hint (integrable_const ε) hae_emp
   simpa using hle
 
-/-- **Theorem 3.4 (`\label{th_complexity}`, end-to-end first-hitting complexity and expected
-suboptimality)**:
+/-- **Theorem 3.4 (end-to-end first-hitting complexity and expected suboptimality)**:
 Under Assumptions A1–A5 on a probability space `(Ω, μ)`, if for every `ω : Ω` the trajectory
 `run ω` stays inside compact `D ⊆ interior Dtilde` (`Metric.diam D ≤ R`, `0 < R`), has
 `f ((run ω).x 0) ≤ f₀`, `(run ω).γ = γ`, `(run ω).m = m`, `αBar ≤ (run ω).α k` (`0 < αBar`),
 and `∑' k, sublevelError f (run ω).fIter (run ω).fTilde Dtilde k ≤ tBar`, then for every `ε > 0`,
 defining the first hitting time `kStop ω := Nat.find ...` (line 455 of
 `oktobar_NKNKJTO_clean.tex`: *"Let `\overline{k}` be the first such iteration"*):
-1. For every `ω : Ω`, `kStop ω ≤ complexityBound R tBar f₀ (f xStar) (γ * m ^ 2) αBar ε`,
+1. Unconditionally for every `ω : Ω`,
+   `kStop ω ≤ complexityBound R tBar f₀ (f xStar) (γ * m ^ 2) αBar ε`,
    `‖(run ω).gBar (kStop ω)‖ ≤ ε / R`,
    `(run ω).fIter (kStop ω + 1) ((run ω).x (kStop ω)) - (run ω).fIter (kStop ω + 1) xStar ≤ ε`,
    and
@@ -270,12 +499,6 @@ theorem ae_first_hitting_complexity_and_expected_suboptimality
           hDtilde_comp hD_sub (hx_in_D ω) hxStar_mem hmin hR_pos hR_diam hαBar (hα_ge ω)
           (ht_summ ω) (ht_le ω) hε
         exact ⟨k, hg⟩)
-    Integrable (fun ω ↦
-      (run ω).fIter (kStop ω + 1) ((run ω).x (kStop ω)) -
-        (run ω).fIter (kStop ω + 1) xStar) μ →
-    (∫ ω, ((run ω).fIter (kStop ω + 1) ((run ω).x (kStop ω)) -
-      (run ω).fIter (kStop ω + 1) xStar) ∂μ =
-      ∫ ω, (f ((run ω).x (kStop ω)) - f xStar) ∂μ) →
     (∀ ω : Ω,
       kStop ω ≤ complexityBound R tBar f₀ (f xStar) (γ * m ^ 2) αBar ε ∧
       ‖(run ω).gBar (kStop ω)‖ ≤ ε / R ∧
@@ -283,8 +506,14 @@ theorem ae_first_hitting_complexity_and_expected_suboptimality
         (run ω).fIter (kStop ω + 1) xStar ≤ ε ∧
       f ((run ω).x (kStop ω)) - f xStar ≤
         ε + 2 * sublevelError f (run ω).fIter (run ω).fTilde Dtilde (kStop ω)) ∧
-    ∫ ω, (f ((run ω).x (kStop ω)) - f xStar) ∂μ ≤ ε := by
-  intro kStop hint hunbiased_stop
+    (Integrable (fun ω ↦
+        (run ω).fIter (kStop ω + 1) ((run ω).x (kStop ω)) -
+          (run ω).fIter (kStop ω + 1) xStar) μ →
+      (∫ ω, ((run ω).fIter (kStop ω + 1) ((run ω).x (kStop ω)) -
+        (run ω).fIter (kStop ω + 1) xStar) ∂μ =
+        ∫ ω, (f ((run ω).x (kStop ω)) - f xStar) ∂μ) →
+      ∫ ω, (f ((run ω).x (kStop ω)) - f xStar) ∂μ ≤ ε) := by
+  intro kStop
   have hpath : ∀ ω : Ω,
       kStop ω ≤ complexityBound R tBar f₀ (f xStar) (γ * m ^ 2) αBar ε ∧
       ‖(run ω).gBar (kStop ω)‖ ≤ ε / R ∧
@@ -312,7 +541,8 @@ theorem ae_first_hitting_complexity_and_expected_suboptimality
     obtain ⟨hsub_emp, hsub_f⟩ := suboptimality_of_norm_gBar_le (hrun ω) hD_comp hDtilde_comp
       hD_sub (hx_in_D ω) hxStar_mem hR_pos hR_diam hε hg_le
     exact ⟨hkStop_le_k₀.trans hk₀_bd, hg_le, hsub_emp, hsub_f⟩
-  refine ⟨hpath, expected_stopping_suboptimality_le hint ?_ hunbiased_stop⟩
+  refine ⟨hpath, fun hint hunbiased_stop ↦
+    expected_stopping_suboptimality_le hint ?_ hunbiased_stop⟩
   exact Filter.Eventually.of_forall fun ω ↦ (hpath ω).2.2.1
 
 private lemma convexOn_half_sq_sub (c : ℝ) :
@@ -339,7 +569,7 @@ private lemma norm_toLp_fin1 (a : ℝ) :
   nlinarith [norm_nonneg (WithLp.toLp 2 ![a] : EuclideanSpace ℝ (Fin 1)), abs_nonneg a]
 
 /-- **Counterexample to the literal fixed-index formulation of Theorem 3.4
-(`\label{th_complexity}`, deterministic `IsIRNSTrajectory` relaxation)**:
+(deterministic `IsIRNSTrajectory` relaxation)**:
 on `E = EuclideanSpace ℝ (Fin 1)` with `f(x) = (1/2) x_0^2`, global minimizer `x^* = 0`,
 `D = closedBall 0 2`, `Dtilde = closedBall 0 3`, `R = 4`, `tBar = 8`, `α_k = 1 / 2`, `ε = 1 / 16`,
 and `kBar = complexityBound R tBar (f 0) (f 0) (γ * m^2) (1 / 2) ε`, there exists a valid
@@ -777,20 +1007,76 @@ theorem eventually_eq_Nmax_of_finiteSum {E : Type*} [NormedAddCommGroup E] [Inne
     le_antisymm (hNt_le k) (hNk_eq ▸ hrun.N_le_Ntilde k)
   exact ⟨hNk_eq, hNt_eq⟩
 
+/-- **Strong convexity implies Assumption A1 for arbitrary finite-sum subsamples
+(Corollary 3.1 preamble, line 476)**:
+if `f_i : E → ℝ` (`i < Nmax`, `0 < Nmax`) are `μ_i`-strongly convex (`μ_i > 0`) on a
+finite-dimensional real inner product space `E`, then there exists a uniform lower bound `C : ℝ`
+such that every `f_i` is continuous, convex, and bounded below by `C`, and every arbitrary
+nonempty finite-sum subsample average `saaObjective (fun x i ↦ fItem i x) idx N`
+(`0 < N`, `∀ j < N, idx j < Nmax`) is convex and bounded below by `C`. -/
+theorem exists_uniform_lowerBound_of_strongConvexOn {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {Nmax : ℕ} (hNmax : 0 < Nmax) {fItem : ℕ → E → ℝ} {μ : ℕ → ℝ}
+    (hμ_pos : ∀ i ∈ Finset.range Nmax, 0 < μ i)
+    (hfItem_sc : ∀ i ∈ Finset.range Nmax, StrongConvexOn Set.univ (μ i) (fItem i)) :
+    ∃ C : ℝ,
+      (∀ i ∈ Finset.range Nmax, Continuous (fItem i) ∧ ConvexOn ℝ Set.univ (fItem i) ∧
+        ∀ x : E, C ≤ fItem i x) ∧
+      (∀ (N : ℕ) (idx : ℕ → ℕ), 0 < N → (∀ j < N, idx j < Nmax) →
+        ConvexOn ℝ Set.univ (saaObjective (fun x i ↦ fItem i x) idx N) ∧
+        ∀ x : E, C ≤ saaObjective (fun x i ↦ fItem i x) idx N x) := by
+  have hconv_i : ∀ i ∈ Finset.range Nmax, ConvexOn ℝ Set.univ (fItem i) := fun i hi ↦
+    strongConvexOn_zero.1 ((hfItem_sc i hi).mono (hμ_pos i hi).le)
+  have hbdd_i : ∀ i ∈ Finset.range Nmax, ∃ c : ℝ, ∀ x : E, c ≤ fItem i x := fun i hi ↦ by
+    obtain ⟨c, hc⟩ := bddBelow_of_strongConvexOn (hfItem_sc i hi) (hμ_pos i hi)
+    exact ⟨c, fun x ↦ hc ⟨x, rfl⟩⟩
+  choose cItem hcItem using hbdd_i
+  let C : ℝ := (Finset.range Nmax).inf' (Finset.nonempty_range_iff.2 hNmax.ne')
+    fun i ↦ if hi : i ∈ Finset.range Nmax then cItem i hi else 0
+  have hC_le : ∀ i ∈ Finset.range Nmax, ∀ x : E, C ≤ fItem i x := fun i hi x ↦ by
+    have h1 : C ≤ if h : i ∈ Finset.range Nmax then cItem i h else 0 :=
+      Finset.inf'_le (f := fun i ↦ if hi : i ∈ Finset.range Nmax then cItem i hi else 0) hi
+    simp only [hi, ↓reduceDIte] at h1
+    exact h1.trans (hcItem i hi x)
+  refine ⟨C, fun i hi ↦ ⟨continuousOn_univ.1 ((hconv_i i hi).continuousOn isOpen_univ),
+    hconv_i i hi, hC_le i hi⟩, fun N idx hN hidx ↦ ?_⟩
+  have hN_pos : (0 : ℝ) < N := Nat.cast_pos.2 hN
+  refine ⟨⟨convex_univ, fun x _ y _ a b ha hb hab ↦ ?_⟩, fun x ↦ ?_⟩
+  · simp only [saaObjective_apply, smul_eq_mul]
+    have hsum : ∑ j ∈ Finset.range N, fItem (idx j) (a • x + b • y) ≤
+        ∑ j ∈ Finset.range N, (a * fItem (idx j) x + b * fItem (idx j) y) :=
+      Finset.sum_le_sum fun j hj ↦ by
+        have hmem : idx j ∈ Finset.range Nmax := Finset.mem_range.2 (hidx j (Finset.mem_range.1 hj))
+        simpa only [smul_eq_mul] using (hconv_i (idx j) hmem).2 (mem_univ x) (mem_univ y) ha hb hab
+    have hmul := mul_le_mul_of_nonneg_left hsum (inv_pos.2 hN_pos).le
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, mul_add] at hmul
+    linarith
+  · rw [saaObjective_apply]
+    have hsum : (N : ℝ) * C ≤ ∑ j ∈ Finset.range N, fItem (idx j) x := by
+      have := Finset.sum_le_sum fun j (hj : j ∈ Finset.range N) ↦
+        hC_le (idx j) (Finset.mem_range.2 (hidx j (Finset.mem_range.1 hj))) x
+      simpa [Finset.sum_const, nsmul_eq_mul] using this
+    calc C = (N : ℝ)⁻¹ * ((N : ℝ) * C) := by field_simp [hN_pos.ne']
+      _ ≤ (N : ℝ)⁻¹ * ∑ j ∈ Finset.range N, fItem (idx j) x :=
+        mul_le_mul_of_nonneg_left hsum (inv_pos.2 hN_pos).le
+
 /-- **Corollary 3.1 (lines 477–480, finite-sum convergence and complexity)**:
 Suppose `f = (Nmax : ℝ)⁻¹ * ∑ i ∈ Finset.range Nmax, f_i` (`0 < Nmax`), where each `f_i : E → ℝ`
 is `μ_i`-strongly convex (`μ_i > 0`) on a finite-dimensional real inner product space `E`. Along
 any valid `IR-NS` trajectory with `h = finiteSumInfeasibility Nmax`, `run.Ntilde k ≤ Nmax`, and
-exact finite-sum SAA objectives for `N_k` and `\tilde{N}_{k+1}`:
+arbitrary pre-`Nmax` subsampling that agrees with the full finite sum `f` whenever `N_k = Nmax`
+or `\tilde{N}_{k+1} = Nmax`:
 1. If `¬ Summable run.α`, then there exists an accumulation point `xStar` of `run.x` which is a
    global minimizer of `f`.
-2. There exist a global minimizer `xStar` of `f`, diameter bound `R > 0`, cumulative error bound
-   `tBar ≥ 0`, and compact enlargement `Dtilde`—all independent of `αBar` and `ε`—such that
-   whenever `αBar ≤ run.α k` for all `k` (`0 < αBar`) and `0 < ε`, there exists
-   `kStop ≤ complexityBound R tBar (f (run.x 0)) (f xStar) (run.γ * run.m ^ 2) αBar ε`
-   with `‖run.gBar kStop‖ ≤ ε / R`,
-   `run.fIter (kStop + 1) (run.x kStop) - run.fIter (kStop + 1) xStar ≤ ε`, and
-   `f (run.x kStop) - f xStar ≤ ε + 2 * sublevelError f run.fIter run.fTilde Dtilde kStop`. -/
+2. There exist a global minimizer `xStar` of `f`, a finite full-sample attainment index `k₀`, and
+   a diameter bound `R > 0`—all independent of `αBar` and `ε`—such that `run.N k = Nmax` and
+   `run.Ntilde k = Nmax` for all `k ≥ k₀`, and whenever `αBar ≤ run.α k` for all `k` (`0 < αBar`)
+   and `0 < ε`, letting
+   `kBar := k₀ + complexityBound R 0 (f (run.x k₀)) (f xStar) (run.γ * run.m ^ 2) αBar ε`:
+   - there exists `kStop` with `k₀ ≤ kStop ≤ kBar`, `‖run.gBar kStop‖ ≤ ε / R`, and exact
+     `ε`-suboptimality `f (run.x kStop) - f xStar ≤ ε`;
+   - by monotone full-sample descent for `k ≥ k₀`, every `k ≥ kBar` satisfies
+     `f (run.x k) - f xStar ≤ ε`. -/
 theorem finiteSum_convergence_and_complexity {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     {Nmax : ℕ} (hNmax : 0 < Nmax) {fItem : ℕ → E → ℝ} {μ : ℕ → ℝ}
@@ -800,23 +1086,25 @@ theorem finiteSum_convergence_and_complexity {E : Type*} [NormedAddCommGroup E]
     (hrun : IsIRNSTrajectory (finiteSumInfeasibility Nmax)
       (saaObjective (fun x i ↦ fItem i x) id Nmax) run)
     (hNt_le : ∀ k : ℕ, run.Ntilde k ≤ Nmax)
-    (hfIter_eq : ∀ k : ℕ, run.fIter k = saaObjective (fun x i ↦ fItem i x) id (run.N k))
-    (hfTilde_eq : ∀ k : ℕ, run.fTilde k = saaObjective (fun x i ↦ fItem i x) id (run.Ntilde k))
+    (hfIter_full : ∀ k : ℕ, run.N k = Nmax →
+      run.fIter k = saaObjective (fun x i ↦ fItem i x) id Nmax)
+    (hfTilde_full : ∀ k : ℕ, run.Ntilde k = Nmax →
+      run.fTilde k = saaObjective (fun x i ↦ fItem i x) id Nmax)
     (hα_div : ¬ Summable run.α) :
     let f := saaObjective (fun x i ↦ fItem i x) id Nmax
     (∃ xStar : E, ∃ φ : ℕ → ℕ, StrictMono φ ∧
       Tendsto (fun i ↦ run.x (φ i)) atTop (𝓝 xStar) ∧ IsMinOn f Set.univ xStar) ∧
-    (∃ (xStar : E) (R tBar : ℝ) (Dtilde : Set E),
+    (∃ (xStar : E) (k₀ : ℕ) (R : ℝ),
       IsMinOn f Set.univ xStar ∧
-      IsCompact Dtilde ∧
-      0 < R ∧ 0 ≤ tBar ∧
+      (∀ k ≥ k₀, run.N k = Nmax ∧ run.Ntilde k = Nmax) ∧
+      0 < R ∧
       ∀ {αBar ε : ℝ}, 0 < αBar → (∀ k : ℕ, αBar ≤ run.α k) → 0 < ε →
-        ∃ kStop ≤ complexityBound R tBar (f (run.x 0)) (f xStar)
-          (run.γ * run.m ^ 2) αBar ε,
+        let kBar : ℕ :=
+          k₀ + complexityBound R 0 (f (run.x k₀)) (f xStar) (run.γ * run.m ^ 2) αBar ε
+        (∃ kStop, k₀ ≤ kStop ∧ kStop ≤ kBar ∧
           ‖run.gBar kStop‖ ≤ ε / R ∧
-          run.fIter (kStop + 1) (run.x kStop) - run.fIter (kStop + 1) xStar ≤ ε ∧
-          f (run.x kStop) - f xStar ≤
-            ε + 2 * sublevelError f run.fIter run.fTilde Dtilde kStop) := by
+          f (run.x kStop) - f xStar ≤ ε) ∧
+        (∀ k ≥ kBar, f (run.x k) - f xStar ≤ ε)) := by
   intro f
   have hNmax_pos : (0 : ℝ) < Nmax := Nat.cast_pos.2 hNmax
   let μAvg : ℝ := (Nmax : ℝ)⁻¹ * ∑ i ∈ Finset.range Nmax, μ i
@@ -851,49 +1139,43 @@ theorem finiteSum_convergence_and_complexity {E : Type*} [NormedAddCommGroup E]
             a * b * (μAvg / 2 * ‖x - y‖ ^ 2) := by
           dsimp [μAvg]; ring
   obtain ⟨k₀, hk₀⟩ := eventually_eq_Nmax_of_finiteSum hNmax hrun hNt_le
-  have hf_step : ∀ j : ℕ,
-      run.fIter (j + 1) (run.x (j + 1)) ≤
-        run.fIter j (run.x j) + run.β * finiteSumInfeasibility Nmax (run.N j) := fun j ↦ by
-    have hs := hrun.armijo_step j
-    have ha3 := hrun.fTilde_sub_fIter_le j
-    have hquad : 0 ≤ run.γ * run.α j * ‖run.p j‖ ^ 2 :=
-      mul_nonneg (mul_nonneg hrun.gamma_pos.le (hrun.alpha_mem j).1.le) (sq_nonneg _)
-    rw [← hrun.x_succ_eq j] at hs
+  have hf_tail_iter : ∀ k ≥ k₀, run.fIter k = f := fun k hk ↦ hfIter_full k (hk₀ k hk).1
+  have hf_tail_tilde : ∀ k ≥ k₀, run.fTilde k = f := fun k hk ↦ hfTilde_full k (hk₀ k hk).2
+  have htail_desc : ∀ k ≥ k₀,
+      f (run.x (k + 1)) ≤ f (run.x k) - (run.γ * run.m ^ 2) * run.α k * ‖run.gBar k‖ ^ 2 := by
+    intro k hk
+    have hs := hrun.armijo_step k
+    rw [← hrun.x_succ_eq k, hf_tail_iter (k + 1) (Nat.le_succ_of_le hk), hf_tail_tilde k hk] at hs
+    have hlow : run.m * ‖run.gBar k‖ ≤ ‖run.p k‖ := hrun.m_norm_gBar_le k
+    have hsq : run.m ^ 2 * ‖run.gBar k‖ ^ 2 ≤ ‖run.p k‖ ^ 2 := by
+      have h := mul_self_le_mul_self (mul_nonneg hrun.m_pos.le (norm_nonneg _)) hlow
+      simpa only [sq, mul_pow] using by nlinarith [h]
+    have hmul : (run.γ * run.m ^ 2) * run.α k * ‖run.gBar k‖ ^ 2 ≤
+        run.γ * run.α k * ‖run.p k‖ ^ 2 := by
+      have hc : 0 ≤ run.γ * run.α k := mul_nonneg hrun.gamma_pos.le (hrun.alpha_mem k).1.le
+      nlinarith
     linarith
-  let C₁ : ℝ := irnsSummabilityBound (run.θ 0) run.r run.β (run.fIter 0 (run.x 0))
-    run.lowerBound (finiteSumInfeasibility Nmax (run.N 0)) (finiteSumInfeasibility Nmax 0)
-  let C₂ : ℝ := max (f (run.x 0) + run.β * C₁)
-    ((Finset.range (k₀ + 1)).sup' Finset.nonempty_range_add_one fun k ↦ f (run.x k))
+  have htail_mono : ∀ {a b : ℕ}, k₀ ≤ a → a ≤ b → f (run.x b) ≤ f (run.x a) := by
+    intro a b ha hab
+    obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hab
+    induction d with
+    | zero => simp
+    | succ d ih =>
+      have hstep := htail_desc (a + d) (by omega)
+      have hquad : 0 ≤ (run.γ * run.m ^ 2) * run.α (a + d) * ‖run.gBar (a + d)‖ ^ 2 :=
+        mul_nonneg (mul_nonneg (mul_nonneg hrun.gamma_pos.le (sq_nonneg _))
+          (hrun.alpha_mem (a + d)).1.le) (sq_nonneg _)
+      rw [← add_assoc]
+      linarith [ih (by omega)]
+  let C₂ : ℝ := (Finset.range (k₀ + 1)).sup' Finset.nonempty_range_add_one fun k ↦ f (run.x k)
   let D : Set E := {x : E | f x ≤ C₂}
   have hx_in_D : ∀ k : ℕ, run.x k ∈ D := fun k ↦ by
     dsimp [D]
     by_cases hk : k ≤ k₀
-    · exact le_trans (Finset.le_sup' (fun j ↦ f (run.x j))
-        (Finset.mem_range.2 (Nat.lt_succ_of_le hk))) (le_max_right _ _)
+    · exact Finset.le_sup' (fun j ↦ f (run.x j)) (Finset.mem_range.2 (Nat.lt_succ_of_le hk))
     · push Not at hk
-      have htail_eq : f (run.x k) ≤ f (run.x k₀) := by
-        have hmono : ∀ m : ℕ, f (run.x (k₀ + m)) ≤ f (run.x k₀) := by
-          intro m
-          induction m with
-          | zero => simp
-          | succ m ih =>
-            have hs := hf_step (k₀ + m)
-            have h1 : run.fIter (k₀ + m + 1) (run.x (k₀ + m + 1)) = f (run.x (k₀ + m + 1)) := by
-              rw [hfIter_eq, (hk₀ (k₀ + m + 1) (by omega)).1]
-            have h2 : run.fIter (k₀ + m) (run.x (k₀ + m)) = f (run.x (k₀ + m)) := by
-              rw [hfIter_eq, (hk₀ (k₀ + m) (by omega)).1]
-            have hh0 : finiteSumInfeasibility Nmax (run.N (k₀ + m)) = 0 := by
-              simp [(hk₀ (k₀ + m) (by omega)).1, finiteSumInfeasibility_apply]
-            rw [h1, h2, hh0, mul_zero, add_zero] at hs
-            rw [← add_assoc]
-            exact hs.trans ih
-        have hk_split : k = k₀ + (k - k₀) := (Nat.add_sub_of_le hk.le).symm
-        rw [hk_split]
-        exact hmono (k - k₀)
-      have hk0_le : f (run.x k₀) ≤ C₂ :=
-        le_trans (Finset.le_sup' (fun j ↦ f (run.x j))
-          (Finset.mem_range.2 (Nat.lt_succ_self k₀))) (le_max_right _ _)
-      exact htail_eq.trans hk0_le
+      exact (htail_mono le_rfl hk.le).trans
+        (Finset.le_sup' (fun j ↦ f (run.x j)) (Finset.mem_range.2 (Nat.lt_succ_self k₀)))
   let Dtilde : Set E := Metric.cthickening 1 D
   have hD_comp : IsCompact D := isCompact_sublevel_of_strongConvexOn hf_sc hμAvg_pos C₂
   have hDtilde_comp : IsCompact Dtilde := hD_comp.cthickening
@@ -902,14 +1184,13 @@ theorem finiteSum_convergence_and_complexity {E : Type*} [NormedAddCommGroup E]
       Metric.mem_cthickening_of_dist_le y x 1 D hx (Metric.mem_ball.1 hy).le,
       Metric.isOpen_ball, Metric.mem_ball_self zero_lt_one⟩
   have ht_zero_tail : ∀ k ≥ k₀, sublevelError f run.fIter run.fTilde Dtilde k = 0 := fun k hk ↦ by
-    have hNk1 : run.N (k + 1) = Nmax := (hk₀ (k + 1) (Nat.le_succ_of_le hk)).1
-    have hNtk : run.Ntilde k = Nmax := (hk₀ k hk).2
     rw [sublevelError_apply]
     have hset : {r : ℝ | ∃ x ∈ Dtilde, ∃ y ∈ Dtilde,
         |f x - run.fIter (k + 1) x| + |f y - run.fTilde k y| = r} = {0} := by
       ext r
-      simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff, hfIter_eq, hfTilde_eq, hNk1, hNtk,
-        f, sub_self, abs_zero, add_zero]
+      simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff,
+        hf_tail_iter (k + 1) (Nat.le_succ_of_le hk), hf_tail_tilde k hk, sub_self, abs_zero,
+        add_zero]
       exact ⟨fun ⟨_, _, _, _, hr⟩ ↦ hr.symm,
         fun hr ↦ ⟨run.x 0, interior_subset (hD_sub (hx_in_D 0)),
           run.x 0, interior_subset (hD_sub (hx_in_D 0)), hr.symm⟩⟩
@@ -921,16 +1202,60 @@ theorem finiteSum_convergence_and_complexity {E : Type*} [NormedAddCommGroup E]
     exists_cluster_point_isMinOn_of_summable hrun hD_comp hDtilde_comp hD_sub hx_in_D hα_div ht_summ
   let R : ℝ := max 1 (Metric.diam D)
   have hR_pos : 0 < R := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
-  let tBar : ℝ := ∑' k, sublevelError f run.fIter run.fTilde Dtilde k
-  have htBar_nn : 0 ≤ tBar :=
-    tsum_nonneg fun k ↦ sublevelError_nonneg_of_isIRNSTrajectory hrun hDtilde_comp
-      (interior_subset (hD_sub (hx_in_D 0))) k
-  refine ⟨⟨xStar, φ, hφ_mono, hx_tend, hmin⟩, xStar, R, tBar, Dtilde,
-    hmin, hDtilde_comp, hR_pos, htBar_nn, fun {αBar ε} hαBar hα_ge hε ↦ ?_⟩
-  obtain ⟨kStop, hkStop_le, hg_le, hemp_le, hsub_le⟩ :=
-    exists_stopping_iter_le_complexityBound hrun hD_comp hDtilde_comp hD_sub hx_in_D
-      hxStar_mem hmin hR_pos (le_max_right _ _) hαBar hα_ge ht_summ le_rfl hε
-  exact ⟨kStop, hkStop_le, hg_le, hemp_le, hsub_le⟩
+  have hR_diam : Metric.diam D ≤ R := le_max_right _ _
+  refine ⟨⟨xStar, φ, hφ_mono, hx_tend, hmin⟩, xStar, k₀, R, hmin, hk₀, hR_pos,
+    fun {αBar ε} hαBar hα_ge hε ↦ ?_⟩
+  intro kBar
+  let η : ℝ := run.γ * run.m ^ 2
+  have hη_pos : 0 < η := mul_pos hrun.gamma_pos (sq_pos_of_pos hrun.m_pos)
+  let K : ℕ := complexityBound R 0 (f (run.x k₀)) (f xStar) η αBar ε
+  have hhex : ∃ j ≤ K, ‖run.gBar (k₀ + j)‖ ≤ ε / R := by
+    by_contra hno
+    push Not at hno
+    have hε₁_pos : 0 < ε / R := div_pos hε hR_pos
+    have hstep : ∀ j ∈ Finset.range (K + 1),
+        η * αBar * (ε / R) ^ 2 ≤ f (run.x (k₀ + j)) - f (run.x (k₀ + (j + 1))) := fun j hj ↦ by
+      have hj_le : j ≤ K := Nat.lt_succ_iff.1 (Finset.mem_range.1 hj)
+      have hg_gt : ε / R < ‖run.gBar (k₀ + j)‖ := hno j hj_le
+      have hg_sq : (ε / R) ^ 2 ≤ ‖run.gBar (k₀ + j)‖ ^ 2 := by
+        have := mul_self_le_mul_self hε₁_pos.le hg_gt.le
+        simpa only [sq] using this
+      have ha : αBar ≤ run.α (k₀ + j) := hα_ge (k₀ + j)
+      have hdesc := htail_desc (k₀ + j) (Nat.le_add_right k₀ j)
+      have hmul : η * αBar * (ε / R) ^ 2 ≤ η * run.α (k₀ + j) * ‖run.gBar (k₀ + j)‖ ^ 2 := by
+        calc η * αBar * (ε / R) ^ 2
+            ≤ η * run.α (k₀ + j) * (ε / R) ^ 2 :=
+              mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ha hη_pos.le) (sq_nonneg _)
+          _ ≤ η * run.α (k₀ + j) * ‖run.gBar (k₀ + j)‖ ^ 2 :=
+              mul_le_mul_of_nonneg_left hg_sq (mul_nonneg hη_pos.le (hαBar.le.trans ha))
+      rw [← add_assoc]
+      linarith
+    have hsum := Finset.sum_le_sum hstep
+    rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul,
+      Finset.sum_range_sub' (fun j ↦ f (run.x (k₀ + j))) (K + 1), add_zero] at hsum
+    have hmin_le : f xStar ≤ f (run.x (k₀ + (K + 1))) := hmin (mem_univ _)
+    have hprod_pos : 0 < η * αBar * (ε / R) ^ 2 := by positivity
+    have hdiv : ((K + 1 : ℕ) : ℝ) ≤ (f (run.x k₀) - f xStar) / (η * αBar * (ε / R) ^ 2) := by
+      rw [le_div_iff₀ hprod_pos]
+      linarith
+    have hrew : (f (run.x k₀) - f xStar) / (η * αBar * (ε / R) ^ 2) =
+        R ^ 2 * (0 + f (run.x k₀) - f xStar) / (η * αBar) * (ε ^ 2)⁻¹ := by
+      field_simp [hR_pos.ne', hη_pos.ne', hαBar.ne', hε.ne']
+      ring
+    rw [hrew, Nat.cast_add, Nat.cast_one] at hdiv
+    have hceil : R ^ 2 * (0 + f (run.x k₀) - f xStar) / (η * αBar) * (ε ^ 2)⁻¹ ≤ (K : ℝ) := by
+      dsimp [K]
+      rw [complexityBound_apply]
+      exact Nat.le_ceil _
+    linarith
+  obtain ⟨j, hj_le, hg_le⟩ := hhex
+  have hsub := (suboptimality_of_norm_gBar_le hrun hD_comp hDtilde_comp hD_sub hx_in_D
+    hxStar_mem hR_pos hR_diam hε hg_le).2
+  rw [ht_zero_tail (k₀ + j) (Nat.le_add_right k₀ j), mul_zero, add_zero] at hsub
+  have hkStop_le : k₀ + j ≤ kBar := Nat.add_le_add_left hj_le k₀
+  refine ⟨⟨k₀ + j, Nat.le_add_right k₀ j, hkStop_le, hg_le, hsub⟩, fun k hk ↦ ?_⟩
+  exact (sub_le_sub_right (htail_mono (Nat.le_add_right k₀ j) (hkStop_le.trans hk)) (f xStar)).trans
+    hsub
 
 end FiniteSumCorollary
 

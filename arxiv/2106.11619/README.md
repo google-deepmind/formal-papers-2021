@@ -1,8 +1,10 @@
-# Fluctuations of a swarm of Brownian bees (`arXiv:2106.11619v1`)
+# Fluctuations of a swarm of Brownian bees (`arXiv:2106.11619v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-The note below records a minor typographical omission identified in the compiled LaTeX source `SSM_revision_final.tex` (`arXiv:2106.11619v1`, published as *Phys. Rev. E* **104**, 054131 (2021)) during formalization, together with its exact formulation and compiling counterexample in `ErrataCounterexamples.lean`.
+The note below records a minor typographical omission identified in the compiled LaTeX source `SSM_revision_final.tex` (`arXiv:2106.11619v2`, published as *Phys. Rev. E* **104**, 054131 (2021)) during formalization, together with its exact formulation and compiling counterexample in `ErrataCounterexamples.lean`.
 
 ### 1. Omitted $1 / N$ Prefactor in Figure 1 Caption (`SSM_revision_final.tex:267`)
 
@@ -18,14 +20,14 @@ The note below records a minor typographical omission identified in the compiled
 - **Title**: *Fluctuations of a swarm of Brownian bees*
 - **Author(s)**: Maor Siboni, Pavel Sasorov, Baruch Meerson
 - **Copyright**: Copyright © 2021 Maor Siboni, Pavel Sasorov, Baruch Meerson (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.11619 (`arXiv:2106.11619v1`); DOI: https://doi.org/10.1103/PhysRevE.104.054131; Phys. Rev. E 104, 054131 (2021)
+- **Source**: https://arxiv.org/abs/2106.11619 (`arXiv:2106.11619v2`); DOI: https://doi.org/10.1103/PhysRevE.104.054131; Phys. Rev. E 104, 054131 (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview
 
-This formalization covers all analytical results in Sections I–V of the compiled source `SSM_revision_final.tex` (`arXiv:2106.11619v1`): the deterministic free-boundary steady state, conservation-law flux balance, linearized periodic Langevin problem, spectral Green's function expansion, two-time covariance and variance of the swarm center of mass $X(t)$, and two-time covariance, $1/f$-noise logarithmic scaling, and microscopic-cutoff variance of the swarm radius $\ell(t)$. Every theorem is proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) without extra axioms.
+This formalization covers all analytical results in Sections I–V of the compiled source `SSM_revision_final.tex` (`arXiv:2106.11619v2`): the deterministic free-boundary steady state, conservation-law flux balance, linearized periodic Langevin problem, spectral Green's function expansion, two-time covariance and variance of the swarm center of mass $X(t)$, and two-time covariance, $1/f$-noise logarithmic scaling, and microscopic-cutoff variance of the swarm radius $\ell(t)$. Every theorem is proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) without extra axioms.
 
 Sections VI and Appendix A report numerical Monte Carlo simulations for $d = 1, 2, 3$ and higher-dimensional heuristic discussion rather than formal analytical theorems, and are accordingly outside the formal theorem scope.
 

@@ -1,5 +1,7 @@
 # Non-Commutative Graphs Based on Finite-Infinite System Couplings (`arXiv:2104.11937v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of G. G. Amosov, A. S. Mokeev, and A. N. Pechen, *"Non-commutative graphs based on finite-infinite system couplings: quantum error correction for a qubit coupled to a coherent field"*, `arXiv:2104.11937v1` (*Phys. Rev. A*, **103**:4, 042407 (2021)).
 
 ## Formalization Notes

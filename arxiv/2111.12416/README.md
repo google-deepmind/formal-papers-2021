@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2111.12416v1`: Slow Passage Through a Hopf-Like Bifurcation in Piecewise Linear Systems
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *Slow passage through a Hopf-like bifurcation in piecewise linear systems: application to elliptic bursting*

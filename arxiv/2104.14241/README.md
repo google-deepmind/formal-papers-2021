@@ -1,5 +1,7 @@
 # Integral Line-of-Sight Path Following Control of Magnetic Helical Microswimmers Subject to Step-Out Frequencies
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of `arXiv:2104.14241v1` in `namespace Papers.arxiv_2104_14241`, verified
 entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Six statement
 discrepancies in the compiled `arXiv:2104.14241v1` manuscript (detailed in

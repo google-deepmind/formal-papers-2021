@@ -1,10 +1,12 @@
 # A Reduced-Bias Weighted Least Squares Estimation of the Extreme Value Index
 
-Lean 4 formalization of E. Ocran, R. Minkah, and K. Doku-Amponsah, *A Reduced-bias weighted least squares estimation of the Extreme Value Index* (`arXiv:2110.08570v1`), carried out under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of E. Ocran, R. Minkah, and K. Doku-Amponsah, *A Reduced-bias weighted least squares estimation of the Extreme Value Index* (`arXiv:2110.08570v2`), carried out under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-This section records mathematical statement discrepancies identified during the formalization of E. Ocran, R. Minkah, and K. Doku-Amponsah, *A Reduced-bias weighted least squares estimation of the Extreme Value Index* (`arXiv:2110.08570v1`, compiled source `WLS-April9-2022.tex`), together with compiling counterexamples in `Papers/arxiv_2110_08570/Counterexamples.lean` and sharp amended theorems proved under standard Lean axioms.
+This section records mathematical statement discrepancies identified during the formalization of E. Ocran, R. Minkah, and K. Doku-Amponsah, *A Reduced-bias weighted least squares estimation of the Extreme Value Index* (`arXiv:2110.08570v2`, compiled source `WLS-April9-2022.tex`), together with compiling counterexamples in `Papers/arxiv_2110_08570/Counterexamples.lean` and sharp amended theorems proved under standard Lean axioms.
 
 ### 1. Uniform Decay Rate of Slope Weights (`Lemma 2`, ``, `WLS-April9-2022.tex:417-424`)
 
@@ -39,14 +41,14 @@ This section records mathematical statement discrepancies identified during the 
 - **Title**: *A Reduced-Bias Weighted least square estimation of the Extreme Value Index*
 - **Author(s)**: E. Ocran, R. Minkah, K. Doku-Amponsah
 - **Copyright**: Copyright © 2021 E. Ocran, R. Minkah, K. Doku-Amponsah (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.08570 (`arXiv:2110.08570v1`); arXiv stat.ME (2021)
+- **Source**: https://arxiv.org/abs/2110.08570 (`arXiv:2110.08570v2`); arXiv stat.ME (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope & Mathematical Notes
 
-- All theoretical definitions, algebraic/optimization identities, and asymptotic results in Sections 1 and 2 of `arXiv:2110.08570v1` (`WLS-April9-2022.tex`) are formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in namespace `Papers.arxiv_2110_08570`.
+- All theoretical definitions, algebraic/optimization identities, and asymptotic results in Sections 1 and 2 of `arXiv:2110.08570v2` (`WLS-April9-2022.tex`) are formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in namespace `Papers.arxiv_2110_08570`.
 - `Theorem 1` (``) is proved directly for the sample weighted log-spacings `weightedLogSpacing` of i.i.d. observations with continuous CDF under `(E4) + (E10)`, $k_n \to \infty$, $k_n / n \to 0$, and $\sqrt{k_n} b(n / k_n) \to 0$ (or $\sqrt{k_n} b((n+1)/(k_n+1)) \to 0$), via Rényi's exponential spacing representation, uniform second-order regular variation, and Abel summation in `TailQuantileSpacing.lean` combined with the `(E7)` triangular-array CLT in `ExpRegressionNormality.lean`. Transfer theorems from the CDF condition `(E2) + (E10)` ($\ell_F$, $b_F$, $\rho_F$ with quantile second-order index $\gamma \rho_F$) and an unconditional shifted-Pareto non-vacuity witness (`exists_theorem1_shiftedPareto_witness`) are also provided in `AsymptoticNormality.lean`.
 - `Lemmas 4–5` are formalized in the independent exponential regression model `(E7)`, and the Section 1 tail and order-statistic definitions (`(E1)`–`(E5)`, `(E9)`, `(E10)`) are verified on concrete strict Pareto, shifted Pareto, and Table 1 Burr distributions and linked via the Hill telescoping identity.
 - Three asymptotic statements in Section 2 (`Lemma 2`, `Lemma 4(ii)`, and `Theorem 1` / `(E18)`) contain sharp rate or constant discrepancies in the preprint; concrete counterexamples under all standing assumptions (including both `(E7)` and sample-spacing shifted-Pareto refutations of `(E18)`) are formalized in `Papers/arxiv_2110_08570/Counterexamples.lean`, and the adjusted formulations are proved in `AsymptoticWeights.lean`, `SlopeAndLyapunov.lean`, `PluginConsistency.lean`, `ExpRegressionNormality.lean`, and `AsymptoticNormality.lean` (see `## Formalization Notes`).

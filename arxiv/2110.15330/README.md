@@ -1,5 +1,7 @@
 # Quantum Conditional Entropy from Information-Theoretic Principles (`arXiv:2110.15330v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the definitions, lemmas, theorems, operational gambling-game
 characterizations, and examples in Sarah Brandsen, Isabelle J. Geng, Mark M. Wilde, and Gilad Gour,
 *"Quantum conditional entropy from information-theoretic principles"*, `arXiv:2110.15330v1`.

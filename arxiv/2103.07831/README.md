@@ -1,5 +1,7 @@
 # On Taylor Series of Zeros with General Base Function (`arXiv:2103.07831v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *On Taylor series of zeros with general base function*

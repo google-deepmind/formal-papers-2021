@@ -1,14 +1,16 @@
 # Variational Symmetries of Lagrangian Systems with Higher-Order Derivatives
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Ege Coban, Ilmar Gahramanov, and Dilara Kosva, *"Variational symmetries
-of Lagrangian systems with higher-order derivatives"* (`arXiv:2112.13440v1`,
+of Lagrangian systems with higher-order derivatives"* (`arXiv:2112.13440v2`,
 *Eur. Phys. J. Plus* (2023) 138: 605).
 
 ## Scope
 
 All definitions, intermediate lemmas, symmetry classifications, conserved integrals,
 cyclic-coordinate reductions, and joint non-vacuity witnesses across Sections 2–5 of
-`varsym.tex` (`arXiv:2112.13440v1`) are formalized inside
+`varsym.tex` (`arXiv:2112.13440v2`) are formalized inside
 `namespace Papers.arxiv_2112_13440` under **standard Lean axioms** (`propext`,
 `Classical.choice`, `Quot.sound`), building on Mathlib's differential calculus (`iteratedDeriv`,
 `fderiv`, `deriv`, `ContDiffAt`, `ContDiffOn`, `ContDiff`, `ContDiffAt.localInverse`) and the
@@ -24,7 +26,7 @@ qualitative outlook with no further mathematical claims.
 - **Title**: *Variational symmetries of Lagrangian systems with higher-order derivatives*
 - **Author(s)**: Ege Coban, Ilmar Gahramanov, Dilara Kosva
 - **Copyright**: Copyright © 2021 Ege Coban, Ilmar Gahramanov, Dilara Kosva (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.13440 (`arXiv:2112.13440v1`); DOI: https://doi.org/10.1140/epjp/s13360-023-04241-5; Eur. Phys. J. Plus (2023) 138: 605
+- **Source**: https://arxiv.org/abs/2112.13440 (`arXiv:2112.13440v2`); DOI: https://doi.org/10.1140/epjp/s13360-023-04241-5; Eur. Phys. J. Plus (2023) 138: 605
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -77,7 +79,7 @@ TeX contains minor notational slips that are normalized directly in the Lean for
 ## Formalization Notes
 
 This document records mathematical statement discrepancies identified in the compiled LaTeX source
-`varsym.tex` (`arXiv:2112.13440v1`; Ege Coban, Ilmar Gahramanov,
+`varsym.tex` (`arXiv:2112.13440v2`; Ege Coban, Ilmar Gahramanov,
 Dilara Kosva, *"Variational symmetries of Lagrangian systems with higher-order derivatives"*,
 Eur. Phys. J. Plus (2023) 138: 605) during formalization in Lean 4. Every discrepancy below is
 formally refuted on canonical carriers under standard Lean axioms (`propext`, `Classical.choice`,
@@ -86,7 +88,7 @@ downstream proofs.
 
 ### 1. Section 4.2 — Missing `-x² \dot{x} \partial_x \zeta` term in the `\ddot{x}²` PDE (`varsym.tex:331`)
 
-- **Compiled source claim (`varsym.tex:331`, `arXiv:2112.13440v1`)**: Substituting
+- **Compiled source claim (`varsym.tex:331`, `arXiv:2112.13440v2`)**: Substituting
   `L = \dot{x}^4 + 3 x^2 \ddot{x}^2` into the second-order symmetry condition prints the
   `\ddot{x}^2`-coefficient equation as `x \eta + x^2 \partial_x \eta - (3/2) x^2 d\zeta/dt = 0`,
   treating `d\zeta/dt = \dot{x} \partial_x \zeta + \partial_t \zeta` with coefficient `-3/2` on
@@ -104,7 +106,7 @@ downstream proofs.
 
 ### 2. Section 4.2 — Wrong denominator exponent on `4 \dot{x}^3 A' / x` (`varsym.tex:344`)
 
-- **Compiled source claim (`varsym.tex:344`, `arXiv:2112.13440v1`)**: The second gauge PDE prints
+- **Compiled source claim (`varsym.tex:344`, `arXiv:2112.13440v2`)**: The second gauge PDE prints
   `3 x \dot{x}^3 \zeta'' + 4 (\dot{x}^3 / x^2) A' - 4 (\dot{x}^4 / x^2) A = \dot{x} \partial_x G +
   \partial_t G`.
 - **Discrepancy**: Substituting `\eta = (3/4) x \zeta' + A(t)/x` gives `+ 4 (\dot{x}^3 / x) A'`,
@@ -119,7 +121,7 @@ downstream proofs.
 
 ### 3. Section 4.2 — Missing factor `t` in the `c₄` term of gauge function `G` (`varsym.tex:353`)
 
-- **Compiled source claim (`varsym.tex:353`, `arXiv:2112.13440v1`)**: The `c_4` component of the
+- **Compiled source claim (`varsym.tex:353`, `arXiv:2112.13440v2`)**: The `c_4` component of the
   quartic gauge function prints `36 x \dot{x} - 18 \dot{x}^2 t^2 + 4 \dot{x}^3 t^3 / x - 18 x^2`.
 - **Discrepancy**: Integrating `\partial_{\dot{x}} G = 36 c_4 x t` (since `A''(t) = 6 c_4 t`)
   produces `36 x \dot{x} t`, missing the factor `t` in the printed formula.
@@ -134,7 +136,7 @@ downstream proofs.
 
 ### 4. Section 4.3 — Sign reversal in the third Chern–Simons determining PDE (`varsym.tex:408`)
 
-- **Compiled source claim (`varsym.tex:408`, `arXiv:2112.13440v1`)**: The third symmetry PDE for
+- **Compiled source claim (`varsym.tex:408`, `arXiv:2112.13440v2`)**: The third symmetry PDE for
   `L = (\lambda/2)(\dot{y}\ddot{x} - \dot{x}\ddot{y}) + (m/2)(\dot{x}^2 + \dot{y}^2)` prints
   `+ (m/2)(\dot{x}^2 + \dot{y}^2) d\zeta/dt` on the left-hand side.
 - **Discrepancy**: Combining `L d\zeta/dt = +(m/2)(\dot{x}^2 + \dot{y}^2) d\zeta/dt + \cdots` with
@@ -152,7 +154,7 @@ downstream proofs.
 
 ### 5. Section 4.3 — Wrong coordinate in `I₇` (`varsym.tex:436`)
 
-- **Compiled source claim (`varsym.tex:436`, `arXiv:2112.13440v1`)**: The seventh integral of motion
+- **Compiled source claim (`varsym.tex:436`, `arXiv:2112.13440v2`)**: The seventh integral of motion
   prints `I_7 = \lambda(-\dot{x} + \ddot{x} t) + m(-x + \dot{x} t)`.
 - **Discrepancy**: Setting `c_7 = 1` (`\Gamma_7 = t \partial_y`, `G = m y + (\lambda/2) \dot{x}`) in
   the Rund–Trautman charge yields `m(-y + \dot{y} t)` rather than `m(-x + \dot{x} t)`.
@@ -169,7 +171,7 @@ downstream proofs.
 
 ### 6. Section 5 — Wrong exponent `t²` in `I₄` for `L = \dddot{x}² / 2` (`varsym.tex:510`)
 
-- **Compiled source claim (`varsym.tex:510`, `arXiv:2112.13440v1`)**: The fourth integral of motion
+- **Compiled source claim (`varsym.tex:510`, `arXiv:2112.13440v2`)**: The fourth integral of motion
   for `L = \dddot{x}^2 / 2` prints `-120 x + 120 \dot{x} t - 60 \ddot{x} t^2 + 20 \dddot{x} t^2 -
   5 x^{(4)} t^4 + x^{(5)} t^5`.
 - **Discrepancy**: Integrating `c_4 = 1` (`\eta = t^5`, `\zeta = 0`, `G = 60 \ddot{x} t^2 - 120 \dot{x} t

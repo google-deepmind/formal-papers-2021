@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -16,26 +16,26 @@ import Mathlib.Tactic
 /-!
 # Explicit DNA Layer Vector and Cardinality Recursion for Linear-Norm Coronas
 
-Formalization of the second half of Section 9 (`` and ``,
-`fib.tex:3405--3500`) of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v1`),
+Formalization of the second half of Section 9 (Theorem 2 and Corollary,
+`fib.tex:3405--3500`) of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v2`),
 proved under standard Lean axioms.
 
 ## Main declarations
 
 - Boundary-neighbor index API on `IdealSet`: `IdealSet.lastEdgeIdx`, `IdealSet.leftEdgeIdx`,
   `IdealSet.rightEdgeIdx`, `IdealSet.prevVertex`, `IdealSet.nextVertex`.
-- ``: `linearLambdaPos`, `linearLambdaNeg`, `linearLambdaZeroPos`,
+- Theorem 2: `linearLambdaPos`, `linearLambdaNeg`, `linearLambdaZeroPos`,
   `linearLambdaInftyNeg`, `linearLambdaVec`, `dnaLayer_eq_linearLambdaVec`,
   `linearCoronaIter_eq_compVecCorona_linearLambdaVec`, plus the single-floor extreme-fin
   extension `linearLambdaAllVec`, `dnaLayer_eq_linearLambdaAllVec`,
   `linearCoronaIter_eq_compVecCorona_linearLambdaAllVec`, and boundary witness
   `thm111_topLayer_counterexample`.
-- ``: `floorPos`, `cor112PrintedRHS`, `vecL1Norm_linearDnaEntry`,
+- Corollary: `floorPos`, `cor112PrintedRHS`, `vecL1Norm_linearDnaEntry`,
   `card_linearCoronaIter_pred`, and genuine-carrier counterexample `cor112_counterexample`.
 
 ## Source correspondence
 
-- ``: `Papers.arxiv_2105_14537.linearLambdaPos`,
+- Theorem 2: `Papers.arxiv_2105_14537.linearLambdaPos`,
   `Papers.arxiv_2105_14537.linearLambdaNeg`, `Papers.arxiv_2105_14537.linearLambdaZeroPos`,
   `Papers.arxiv_2105_14537.linearLambdaInftyNeg`, `Papers.arxiv_2105_14537.linearLambdaVec`,
   `Papers.arxiv_2105_14537.dnaLayer_eq_linearLambdaVec`,
@@ -43,16 +43,16 @@ proved under standard Lean axioms.
   `Papers.arxiv_2105_14537.linearLambdaAllVec`,
   `Papers.arxiv_2105_14537.dnaLayer_eq_linearLambdaAllVec`,
   `Papers.arxiv_2105_14537.thm111_topLayer_counterexample`.
-- ``: `Papers.arxiv_2105_14537.floorPos`,
+- Corollary: `Papers.arxiv_2105_14537.floorPos`,
   `Papers.arxiv_2105_14537.cor112PrintedRHS`,
   `Papers.arxiv_2105_14537.card_linearCoronaIter_pred`,
   `Papers.arxiv_2105_14537.cor112_counterexample`.
 
 ## Formalization Notes
 
-1. **Corollary (``, `fib.tex:3476--3498`, `arXiv:2105.14537v1`)**:
+1. **Corollary (unnumbered, `fib.tex:3476--3498`, `arXiv:2105.14537v2`)**:
    Substituting $m(c) = \#c + 1$ into the degree relation $m(b \circ \nu) = 2 m(b) + |\nu|$
-   (``) yields $\#(b \circ \nu) = 2 \cdot \#b + 1 + |\nu|$. In ``,
+   ((6.2)) yields $\#(b \circ \nu) = 2 \cdot \#b + 1 + |\nu|$. In this Corollary,
    the $+ 1$ term from the root mediant is omitted: for every $\alpha, \beta > 0$, $n \ge 1$, and
    $R \in \mathbb{R}$ with $\Phi^{n-1} c_R^{(\alpha, \beta)} \ne \emptyset$, the cardinality
    $\#\Phi^{n-1} c_R^{(\alpha, \beta)}$ equals $1$ plus the printed right-hand side
@@ -60,22 +60,22 @@ proved under standard Lean axioms.
    iterates $\Phi^0 c_5^{(1,1)}$, $\Phi^1 c_5^{(1,1)}$, and $\Phi^2 c_5^{(1,1)}$ are nonempty,
    $\#\Phi^0 c_5^{(1,1)} = 9$, and the printed right-hand side evaluates to $8$
    (`cor112_counterexample`).
-2. **Boundary case $\Phi^n c_R^{(\alpha, \beta)} = \emptyset$ ($m = 1$) in ``
-   (`fib.tex:3406--3470`, `arXiv:2105.14537v1`)**:
+2. **Boundary case $\Phi^n c_R^{(\alpha, \beta)} = \emptyset$ ($m = 1$) in Theorem 2
+   (`fib.tex:3406--3470`, `arXiv:2105.14537v2`)**:
    First, since $b \circ \nu$ is always nonempty, the identity
    $\Phi^{n-1} c_R^{(\alpha, \beta)} = \Phi^n c_R^{(\alpha, \beta)} \circ \lambda_R^n$ requires
    $\Phi^{n-1} c_R^{(\alpha, \beta)} \ne \emptyset$ ($n \le \mathrm{ht}(c_R^{(\alpha, \beta)})$,
-   as in ``). Second, the difference-of-two-floors expressions in ``
-   and `` assume $k_0 > 0$, which holds automatically on every active edge whenever
+   as in (7.10)). Second, the difference-of-two-floors expressions in (9.6)
+   and (9.7) assume $k_0 > 0$, which holds automatically on every active edge whenever
    $\Phi^n c_R^{(\alpha, \beta)} \ne \emptyset$ ($m \ge 2$, `dnaLayer_eq_linearLambdaVec`). At the
    top layer $n = \mathrm{ht}(c_R^{(\alpha, \beta)})$ where $\Phi^n c_R^{(\alpha, \beta)} =
    \emptyset$ ($m = 1$) and $\Phi^{n-1} c_R^{(\alpha, \beta)} \ne \emptyset$, the unique boundary
    edge $[\underline{0}, \underline{\infty}]$ has $k_0 = 0$; at $\alpha = 1$, $\beta = 4$, $n = 1$,
    $R = 6$, the DNA entry is $\lambda_6^1 = (-1)$ while the printed two-floor expression for
    $|\lambda_{\underline{0}}^+|$ gives $2$ (`thm111_topLayer_counterexample`). Using the
-   single-floor formula from ``--`` for the two extreme fins
+   single-floor formula from (9.6)--(9.7) for the two extreme fins
    (`linearLambdaAllVec`) agrees with `linearLambdaVec` whenever $\Phi^n c_R^{(\alpha, \beta)} \ne
-   \emptyset$ and extends `` to all $n \ge 1$ with $\Phi^{n-1} c_R^{(\alpha, \beta)}
+   \emptyset$ and extends Theorem 2 to all $n \ge 1$ with $\Phi^{n-1} c_R^{(\alpha, \beta)}
    \ne \emptyset$ (`dnaLayer_eq_linearLambdaAllVec`).
 -/
 
@@ -223,7 +223,7 @@ theorem leftEdgeIdx_ne_lastEdgeIdx {c : IdealSet} {v : PosRatPair} (hv : v ∈ c
 
 end IdealSet
 
-/-! ### Part 2: Explicit Boundary-Fin Vector and Layer Factorization (``) -/
+/-! ### Part 2: Explicit Boundary-Fin Vector and Layer Factorization (Theorem 2) -/
 
 private lemma carrier_linearCoronaIter_succ_subset {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (R : ℝ)
     (k : ℕ) :
@@ -244,7 +244,7 @@ private lemma nonempty_pred_of_nonempty_linearCoronaIter {α β : ℝ} (hα : 0 
   rwa [show n - 1 + 1 = n by omega]
 
 /-- Positive-fin coefficient $\lambda_{c_i}^+ \le 0$ on $[c_i, c_{i+1}]$ around an interior local
-minimum $v = c_i \in \Phi^{n+1} c_R^{(\alpha, \beta)}$ (``,
+minimum $v = c_i \in \Phi^{n+1} c_R^{(\alpha, \beta)}$ (Theorem 2,
 `fib.tex:3427--3436`). -/
 noncomputable def linearLambdaPos (α β R : ℝ) (n : ℕ) (b : IdealSet) (v : PosRatPair) : ℤ :=
   if (Nat.fib (n + 2) : ℝ) * linearNorm α β v +
@@ -258,7 +258,7 @@ noncomputable def linearLambdaPos (α β R : ℝ) (n : ℕ) (b : IdealSet) (v : 
   else 0
 
 /-- Negative-fin coefficient $\lambda_{c_i}^- \ge 0$ on $[c_{i-1}, c_i]$ around an interior local
-minimum $v = c_i \in \Phi^{n+1} c_R^{(\alpha, \beta)}$ (``,
+minimum $v = c_i \in \Phi^{n+1} c_R^{(\alpha, \beta)}$ (Theorem 2,
 `fib.tex:3437--3444`). -/
 noncomputable def linearLambdaNeg (α β R : ℝ) (n : ℕ) (b : IdealSet) (v : PosRatPair) : ℤ :=
   if (Nat.fib (n + 2) : ℝ) * linearNorm α β v +
@@ -272,7 +272,7 @@ noncomputable def linearLambdaNeg (α β R : ℝ) (n : ℕ) (b : IdealSet) (v : 
   else 0
 
 /-- Left-extreme positive-fin coefficient $\lambda_{\underline{0}}^+ \le 0$ on
-$[\underline{0}, c_1]$ given by the printed two-floor difference in ``
+$[\underline{0}, c_1]$ given by the printed two-floor difference in Theorem 2
 (`fib.tex:3446--3455`). -/
 noncomputable def linearLambdaZeroPos (α β R : ℝ) (n : ℕ) (b : IdealSet) : ℤ :=
   let c₁ := b.vertex (⟨0, b.one_le_m⟩ : Fin b.m).succ
@@ -283,7 +283,7 @@ noncomputable def linearLambdaZeroPos (α β R : ℝ) (n : ℕ) (b : IdealSet) :
   else 0
 
 /-- Right-extreme negative-fin coefficient $\lambda_{\underline{\infty}}^- \ge 0$ on
-$[c_{m-1}, \underline{\infty}]$ given by the printed two-floor difference in ``
+$[c_{m-1}, \underline{\infty}]$ given by the printed two-floor difference in Theorem 2
 (`fib.tex:3457--3466`). -/
 noncomputable def linearLambdaInftyNeg (α β R : ℝ) (n : ℕ) (b : IdealSet) : ℤ :=
   let cm₁ := b.vertex b.lastEdgeIdx.castSucc
@@ -294,7 +294,7 @@ noncomputable def linearLambdaInftyNeg (α β R : ℝ) (n : ℕ) (b : IdealSet) 
   else 0
 
 /-- Complete boundary-fin vector $\lambda_R^n \in \mathbb{Z}\partial\Phi^n c_R^{(\alpha, \beta)}$
-assembled from `` (`fib.tex:3422--3426`). -/
+assembled from Theorem 2 (`fib.tex:3422--3426`). -/
 noncomputable def linearLambdaVec {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (R : ℝ) (n : ℕ) :
     Fin (linearCoronaIter hα hβ R n).1.m → ℤ :=
   let b := (linearCoronaIter hα hβ R n).1
@@ -417,7 +417,7 @@ private lemma linearLambdaInftyNeg_eq_ite_dnaEntry {α β : ℝ} (hα : 0 < α) 
   · rw [ite_eq_right (mt hpos_iff.mpr hgt), ite_eq_right hgt]
 
 /-- Sign and magnitude formulas for $\lambda_{c_i}^+$ and $\lambda_{c_i}^-$ around
-$v \in \Phi^{n+1} c_R^{(\alpha, \beta)}$ (``, `fib.tex:3427--3444`). -/
+$v \in \Phi^{n+1} c_R^{(\alpha, \beta)}$ (Theorem 2, `fib.tex:3427--3444`). -/
 theorem linearLambdaPos_and_Neg_sign_abs {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {R : ℝ} {n : ℕ}
     (hn : 1 ≤ n) {v : PosRatPair} (hv : v ∈ (linearCoronaIter hα hβ R (n + 1)).1) :
     let b := (linearCoronaIter hα hβ R n).1
@@ -448,7 +448,7 @@ theorem linearLambdaPos_and_Neg_sign_abs {α β : ℝ} (hα : 0 < α) (hβ : 0 <
 
 /-- Sign and magnitude formulas for $\lambda_{\underline{0}}^+$ and
 $\lambda_{\underline{\infty}}^-$ when $\Phi^n c_R^{(\alpha, \beta)} \ne \emptyset$
-(``, `fib.tex:3446--3466`). -/
+(Theorem 2, `fib.tex:3446--3466`). -/
 theorem linearLambdaExtreme_sign_abs {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {R : ℝ} {n : ℕ}
     (hn : 1 ≤ n) (hb_ne : (linearCoronaIter hα hβ R n).1.carrier.Nonempty) :
     let b := (linearCoronaIter hα hβ R n).1
@@ -472,7 +472,7 @@ theorem linearLambdaExtreme_sign_abs {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)
 
 /-- Identification of the $n$-th DNA layer vector $\lambda_R^n$ of $c_R^{(\alpha, \beta)}$ with the
 explicit boundary-fin formula `linearLambdaVec` whenever $\Phi^n c_R^{(\alpha, \beta)} \ne
-\emptyset$ (``, `fib.tex:3406--3470`). -/
+\emptyset$ (Theorem 2, `fib.tex:3406--3470`). -/
 theorem dnaLayer_eq_linearLambdaVec {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {R : ℝ} {n : ℕ}
     (hn : 1 ≤ n) (hb_ne : (linearCoronaIter hα hβ R n).1.carrier.Nonempty) :
     linearDnaEntry hα hβ R hn = linearLambdaVec hα hβ R n := by
@@ -574,7 +574,7 @@ theorem dnaLayer_eq_linearLambdaVec {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) 
 
 /-- Layerwise corona factorization $\Phi^{n-1} c_R^{(\alpha, \beta)} = \Phi^n c_R^{(\alpha, \beta)}
 \circ \lambda_R^n$ for $\alpha, \beta > 0$, $n \ge 1$, and nonempty
-$\Phi^n c_R^{(\alpha, \beta)}$ (``, `fib.tex:3411--3412`). -/
+$\Phi^n c_R^{(\alpha, \beta)}$ (Theorem 2, `fib.tex:3411--3412`). -/
 theorem linearCoronaIter_eq_compVecCorona_linearLambdaVec {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)
     {R : ℝ} {n : ℕ} (hn : 1 ≤ n) (hb_ne : (linearCoronaIter hα hβ R n).1.carrier.Nonempty) :
     linearCoronaIter hα hβ R (n - 1) =
@@ -583,10 +583,10 @@ theorem linearCoronaIter_eq_compVecCorona_linearLambdaVec {α β : ℝ} (hα : 0
   exact linearCoronaIter_pred_eq_compVecCorona hα hβ hn
     (nonempty_pred_of_nonempty_linearCoronaIter hα hβ hn hb_ne)
 
-/-! ### Part 3: Truncated Floor, Top-Layer Extension, and Repaired `` -/
+/-! ### Part 3: Truncated Floor, Top-Layer Extension, and Repaired Corollary -/
 
 /-- Nonnegative floor $\lfloor x \rfloor_+ := \max\{0, \lfloor x \rfloor\} \in \mathbb{N}$
-(``, `fib.tex:3477`). -/
+(Corollary, `fib.tex:3477`). -/
 noncomputable def floorPos (x : ℝ) : ℕ :=
   Int.toNat ⌊x⌋
 
@@ -612,7 +612,7 @@ theorem coe_floorPos_of_one_le {x : ℝ} (hx : 1 ≤ x) : (floorPos x : ℤ) = �
   rw [coe_floorPos, max_eq_right]
   exact le_trans (by omega : (0 : ℤ) ≤ 1) (Int.le_floor.mpr (by exact_mod_cast hx))
 
-/-- Boundary-fin vector using the single-floor formulas from ``--`` on
+/-- Boundary-fin vector using the single-floor formulas from (9.6)--(9.7) on
 the two extreme edges, valid for all $n \ge 1$ with $\Phi^{n-1} c_R^{(\alpha, \beta)} \ne
 \emptyset$ (including the top layer $\Phi^n c_R^{(\alpha, \beta)} = \emptyset$). -/
 noncomputable def linearLambdaAllVec {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (R : ℝ) (n : ℕ) :
@@ -831,7 +831,7 @@ theorem linearCoronaIter_eq_compVecCorona_linearLambdaAllVec {α β : ℝ} (hα 
   rw [← dnaLayer_eq_linearLambdaAllVec hα hβ hn hne]
   exact linearCoronaIter_pred_eq_compVecCorona hα hβ hn hne
 
-/-- Printed right-hand side of `` (`fib.tex:3479--3495`). -/
+/-- Printed right-hand side of the Corollary (`fib.tex:3479--3495`). -/
 noncomputable def cor112PrintedRHS {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (R : ℝ) (n : ℕ) : ℕ :=
   let b := (linearCoronaIter hα hβ R n).1
   let c₁ := b.vertex (⟨0, b.one_le_m⟩ : Fin b.m).succ
@@ -850,7 +850,7 @@ noncomputable def cor112PrintedRHS {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (
       vertexLinearNorm α β cm₁ / β - (Nat.fib n : ℝ) / (Nat.fib (n + 1) : ℝ))
 
 /-- Exact $\ell^1$ norm $|\lambda_R^n|$ of the $n$-th DNA layer vector in terms of `floorPos`
-(``, `fib.tex:3482--3495`). -/
+(Corollary, `fib.tex:3482--3495`). -/
 theorem vecL1Norm_linearDnaEntry {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {R : ℝ} {n : ℕ}
     (hn : 1 ≤ n) (hne : (linearCoronaIter hα hβ R (n - 1)).1.carrier.Nonempty) :
     let b := (linearCoronaIter hα hβ R n).1
@@ -992,7 +992,7 @@ theorem vecL1Norm_linearDnaEntry {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {R 
     hsum_pos, hsum_neg, Finset.sum_add_distrib]
   omega
 
-/-- Repaired cardinality recursion for linear-norm corona iterates (``,
+/-- Repaired cardinality recursion for linear-norm corona iterates (Corollary,
 `fib.tex:3476--3498`): whenever $\Phi^{n-1} c_R^{(\alpha, \beta)}$ is nonempty,
 $\#\Phi^{n-1} c_R^{(\alpha, \beta)}$ equals $1$ plus `cor112PrintedRHS`. -/
 theorem card_linearCoronaIter_pred {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {R : ℝ} {n : ℕ}
@@ -1110,7 +1110,7 @@ theorem thm111_topLayer_counterexample :
     rw [hinf0, hzero2]; norm_num
   exact ⟨hne0, hemp1, hdna, hvec⟩
 
-/-- Genuine-carrier counterexample to the unrepaired right-hand side of ``
+/-- Genuine-carrier counterexample to the unrepaired right-hand side of the Corollary
 (`fib.tex:3479--3495`) at $\alpha = 1$, $\beta = 1$, $n = 1$, $R = 5$: all three iterates
 $\Phi^0 c_5^{(1,1)}$, $\Phi^1 c_5^{(1,1)}$, and $\Phi^2 c_5^{(1,1)}$ are nonempty,
 $\#\Phi^0 c_5^{(1,1)} = 9$, and `cor112PrintedRHS` evaluates to $8 \ne 9$. -/

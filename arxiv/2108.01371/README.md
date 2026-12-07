@@ -1,5 +1,7 @@
 # Coordinate-Free Exponentials in `Cl(p, q)` (`p + q = 3`) — Lean 4 Formalization
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization of A. Acus and A. Dargys, *"Coordinate-free exponentials of general multivector (MV) in Cl(p,q) algebras for p+q=3"*, `arXiv:2108.01371v1` (`exp3Brno.tex`).
 
 ## Source & Attribution

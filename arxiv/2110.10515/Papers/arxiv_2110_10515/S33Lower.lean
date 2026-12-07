@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 # Lower-Bound Construction for $S_{3,3}$ (`arXiv:2110.10515`, Section 6)
 
 Formalizes the extremal construction $G_n$ from Section 6 of
-Ghosh–Győri–Paulos–Xiao (`arXiv:2110.10515v1`) under standard Lean axioms on canonical
+Ghosh–Győri–Paulos–Xiao (`arXiv:2110.10515v3`) under standard Lean axioms on canonical
 `SimpleGraph`, `SimpleGraph.doubleStar`, `SimpleGraph.IsTopologicallyPlanar`, and
 `SimpleGraph.planarExtremalNumber` carriers.
 

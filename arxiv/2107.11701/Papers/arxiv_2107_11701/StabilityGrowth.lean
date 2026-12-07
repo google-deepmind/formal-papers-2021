@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Min-Jhe Lu, Wenrui Hao, Chun Liu, John
    Lowengrub, Shuwang Li, "Nonlinear simulation of vascular tumor growth with chemotaxis and the
-   control of necrosis", arXiv:2107.11701, https://arxiv.org/abs/2107.11701, DOI:
+   control of necrosis", arXiv:2107.11701v2, https://arxiv.org/abs/2107.11701, DOI:
    https://doi.org/10.1016/j.jcp.2022.111153. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -27,7 +27,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
-# Linear Stability Analysis: Pressure System, Growth Rates, Errata, and Cristini Limits
+# Linear Stability Analysis: Pressure System, Growth Rates, Repairs, and Cristini Limits
 
 This module completes the linear stability analysis of a radially symmetric vascular tumor with a
 fixed necrotic core of radius `R₀` and perturbed outer boundary `r(θ, t) = R(t) + δ(t) cos(l θ)`.
@@ -322,7 +322,7 @@ theorem hasDerivAt_perturbedPressureDerivR_outer (C₂ D₁ D₂ : ℝ) (l : ℕ
   refine (h0.add hmul).congr_deriv ?_
   simp only [id_eq, zero_mul, add_zero]; ring
 
-/-! ### Exact Pressure Coefficients `(C₁, C₂, D₁, D₂)` and Erratum 2 -/
+/-! ### Exact Pressure Coefficients `(C₁, C₂, D₁, D₂)` and Chemotaxis Repair -/
 
 /-- Radial logarithmic pressure coefficient `C₂`. -/
 def coeffC2 (P A σ_u R₀ R β : ℝ) : ℝ :=
@@ -540,7 +540,7 @@ theorem paper_coeffD_erratum_counterexample :
     simp only [paperCoeffD1_apply, paperCoeffD2_apply]; ring
   linarith
 
-/-! ### Exact Pressure Field, Boundary Traces, and Erratum 3 -/
+/-! ### Exact Pressure Field, Boundary Traces, and Radial Basis Repair -/
 
 /-- Exact repaired radial basis factor multiplying the `-χ_σ S₁` term in the first-order pressure:
 `((R r)^l + (R₀ R)^l (R₀ / r)^l) / (R^(2 l) + R₀^(2 l))`. -/
@@ -606,9 +606,9 @@ theorem hasDerivAt_repairedChiRadialFactor_necrotic_zero {l : ℕ} (hl : 1 ≤ l
   rw [repairedChiRadialFactor_def]
   exact ((h1.add h2).div_const (R ^ (2 * l) + R₀ ^ (2 * l))).congr_deriv (by simp)
 
-/-- Erratum 3 counterexample: the literal radial factor `paperChiRadialFactor` vanishes on the
-outer boundary `r = R` (instead of equalling `1`) and has strictly positive radial derivative
-`l / R₀ ≠ 0` on the necrotic core `r = R₀` (instead of `0`). -/
+/-- Counterexample (`tumor.tex:719, 1460`): the literal radial factor `paperChiRadialFactor`
+vanishes on the outer boundary `r = R` (instead of equalling `1`) and has strictly positive radial
+derivative `l / R₀ ≠ 0` on the necrotic core `r = R₀` (instead of `0`). -/
 theorem paper_chiRadialFactor_erratum_counterexample {l : ℕ} (hl : 1 ≤ l)
     {R₀ R : ℝ} (hR₀ : 0 < R₀) (hR : 0 < R) :
     paperChiRadialFactor l R₀ R R = 0 ∧
@@ -724,7 +724,7 @@ theorem outerPressureFlux_exact_eq {l : ℕ} (hl : 1 ≤ l)
     rw [hpow2, pow_succ R (k + 1), pow_succ R₀ (k + 1), pow_succ R k]
     ring
 
-/-! ### Evolution Equations `dR/dt`, `δ⁻¹ dδ/dt`, `(δ/R)⁻¹ d(δ/R)/dt`, Erratum 4, and `𝒜_c` -/
+/-! ### Evolution Equations `dR/dt`, `δ⁻¹ dδ/dt`, `(δ/R)⁻¹ d(δ/R)/dt`, Sign Repair, and `𝒜_c` -/
 
 /-- Unperturbed tumor radius evolution rate `dR/dt`. -/
 def radiusGrowthRate (P A σ_u R₀ R β : ℝ) : ℝ :=
@@ -779,7 +779,7 @@ theorem pertGrowthRate_apply (l : ℕ) (P A invG χ σ_u R₀ R β : ℝ) :
       -outerPressureFluxPert l P A invG χ σ_u R₀ R β -
         P * (A / 2 + β * outerNutrientPert l σ_u R₀ R β) := by rfl
 
-/-- Expanded form of `pertGrowthRate` (repaired Eq. (1527)–(1532) with `+χ_σ S₁`). -/
+/-- Expanded form of `pertGrowthRate` (repaired Eq. (96), `tumor.tex:1527–1533`, with `+χ_σ S₁`). -/
 theorem pertGrowthRate_eq_expanded (l : ℕ) (P A invG χ σ_u : ℝ) {R₀ R β : ℝ} (hR : R ≠ 0) :
     pertGrowthRate l P A invG χ σ_u R₀ R β =
       (P * A / 2) * ((R ^ 2 - R₀ ^ 2) / R ^ 2 * modeRatio l R₀ R * (l : ℝ) -
@@ -796,7 +796,7 @@ theorem pertGrowthRate_eq_expanded (l : ℕ) (P A invG χ σ_u : ℝ) {R₀ R β
   field_simp [hR]; ring
 
 /-- Literal manuscript formula for `δ⁻¹ dδ/dt` (`tumor.tex:1493–1497, 1527–1532`), which carries
-the unflipped `-χ_σ` sign when negating `-(∂p/∂n)|_Γ` (and also includes the Erratum 2 term). -/
+the unflipped `-χ_σ` sign when negating `-(∂p/∂n)|_Γ` (and also includes the `-(R₀/R) F₀` term). -/
 def paperPertGrowthRate (l : ℕ) (P A invG χ σ_u R₀ R β : ℝ) : ℝ :=
   pertGrowthRate l P A invG 0 σ_u R₀ R β -
     χ * (outerNutrientPert l σ_u R₀ R β - necroticRadialFlux σ_u R₀ R β * (R₀ / R)) *
@@ -820,8 +820,8 @@ theorem shapeGrowthRate_apply (l : ℕ) (P A invG χ σ_u R₀ R β : ℝ) :
     shapeGrowthRate l P A invG χ σ_u R₀ R β =
       pertGrowthRate l P A invG χ σ_u R₀ R β - relRadiusGrowthRate P A σ_u R₀ R β := by rfl
 
-/-- Expanded form of the repaired shape-factor growth rate (matching Eqs. (768)–(778) and
-(1539)–(1550) with the repaired chemotaxis term `+χ_σ S₁`). -/
+/-- Expanded form of the repaired shape-factor growth rate (matching Eq. (50), `tumor.tex:767–779`,
+and Eq. (97), `tumor.tex:1538–1551`, with the repaired chemotaxis term `+χ_σ S₁`). -/
 theorem shapeGrowthRate_eq_expanded (l : ℕ) (P A invG χ σ_u : ℝ) {R₀ R β : ℝ}
     (hR₀ : 0 < R₀) (hR : R₀ < R) (hβ : 0 ≤ β) :
     shapeGrowthRate l P A invG χ σ_u R₀ R β =
@@ -875,9 +875,10 @@ theorem paperShapeGrowthRate_eq_of_chi_zero (l : ℕ) (P A invG σ_u R₀ R β :
       shapeGrowthRate l P A invG 0 σ_u R₀ R β := by
   simp
 
-/-- Erratum 4 counterexample: `paperPertGrowthRate - relRadiusGrowthRate ≠ paperShapeGrowthRate`
-because `paperPertGrowthRate` retains `-χ_σ` instead of `+χ_σ` when negating `-(∂p/∂n)|_Γ`.
-Taking `R₀ = 1, R = 2, l = 2, σ_u = 0` and sufficiently large `β > 0`, `S₁(β) → 0` while
+/-- Counterexample (`tumor.tex:1497, 1532, 1545`): `paperPertGrowthRate - relRadiusGrowthRate`
+differs from `paperShapeGrowthRate` because `paperPertGrowthRate` retains `-χ_σ` instead of
+`+χ_σ` when negating `-(∂p/∂n)|_Γ`. Taking `R₀ = 1, R = 2, l = 2, σ_u = 0` and sufficiently
+large `β > 0`, `S₁(β) → 0` while
 `F₀(β) → (K₀(1) I₁(1) + I₀(1) K₁(1)) / (K₀(1) I₀(2) - I₀(1) K₀(2)) > 0`. -/
 theorem paper_pertGrowthRate_sign_erratum_counterexample :
     ∃ (l : ℕ) (P A invG χ σ_u R₀ R β : ℝ),
@@ -988,10 +989,10 @@ theorem criticalApoptosis_apply (l : ℕ) (P invG χ σ_u R₀ R β : ℝ) :
     criticalApoptosis l P invG χ σ_u R₀ R β =
       -(shapeGrowthRate l P 0 invG χ σ_u R₀ R β) / (P * apoptosisCoeff l R₀ R) := by rfl
 
-/-- Explicit repaired formula for `criticalApoptosis` matching Eqs. (801)–(810) and (1554)–(1564)
-with the repaired chemotaxis term `-(χ_σ / 𝒫) S₁`. -/
+/-- Explicit repaired formula for `criticalApoptosis` (`tumor.tex:802–816` and
+`tumor.tex:1557–1570`) with the repaired chemotaxis term `-(χ_σ / 𝒫) S₁`. -/
 theorem criticalApoptosis_eq_expanded (l : ℕ) {P invG χ σ_u R₀ R β : ℝ}
-    (hR₀ : 0 < R₀) (hR : R₀ < R) (hβ : 0 ≤ β) (hP : P ≠ 0) :
+    (hR₀ : 0 < R₀) (hR : R₀ < R) (hβ : 0 ≤ β) (hP : P ≠ 0) (hcA : apoptosisCoeff l R₀ R ≠ 0) :
     criticalApoptosis l P invG χ σ_u R₀ R β =
       (invG * ((l : ℝ) * ((l : ℝ) ^ 2 - 1) / (P * R ^ 3)) * modeRatio l R₀ R +
         β * (1 / R +
@@ -1007,28 +1008,26 @@ theorem criticalApoptosis_eq_expanded (l : ℕ) {P invG χ σ_u R₀ R β : ℝ}
       apoptosisCoeff l R₀ R := by
   have hRne : R ≠ 0 := (lt_trans hR₀ hR).ne'
   rw [criticalApoptosis_apply, shapeGrowthRate_eq_expanded l P 0 invG χ σ_u hR₀ hR hβ]
-  by_cases hcA : apoptosisCoeff l R₀ R = 0
-  · rw [hcA, mul_zero, div_zero, div_zero]
-  · set cA : ℝ := apoptosisCoeff l R₀ R
-    set m : ℝ := modeRatio l R₀ R
-    set S1 : ℝ := outerNutrientPert l σ_u R₀ R β
-    set F0 : ℝ := necroticRadialFlux σ_u R₀ R β
-    set F1 : ℝ := necroticPertFlux l σ_u R₀ R β
-    set k : ℝ := R ^ l * R₀ ^ l / (R ^ (2 * l) + R₀ ^ (2 * l))
-    set B : ℝ := 1 / R +
-      coeffA1 σ_u R₀ R β * (Real.besselI 1 R - Real.besselI 0 R / R) -
-      coeffA2 σ_u R₀ R β * (Real.besselK 1 R + Real.besselK 0 R / R) +
-      coeffB1 l σ_u R₀ R β * Real.besselI (l : ℝ) R +
-      coeffB2 l σ_u R₀ R β * Real.besselK (l : ℝ) R
-    change -(P * 0 * ((1 - (R₀ / R) ^ 2) * m * ((l : ℝ) / 2) - (R₀ / R) ^ 2) -
-        invG * ((l : ℝ) * ((l : ℝ) ^ 2 - 1) / R ^ 3) * m - P * β * B +
-        χ * S1 * m * ((l : ℝ) / R) +
-        P * (F0 * (R₀ / R ^ 2) * (2 + (l : ℝ) * m) - 2 * F1 * k * (R₀ / R)) -
-        P * (S1 * m * ((l : ℝ) / R))) / (P * cA) =
-      (invG * ((l : ℝ) * ((l : ℝ) ^ 2 - 1) / (P * R ^ 3)) * m + β * B -
-        (χ / P) * S1 * m * ((l : ℝ) / R) - F0 * (R₀ / R ^ 2) * (2 + (l : ℝ) * m) +
-        S1 * m * ((l : ℝ) / R) + 2 * F1 * k * (R₀ / R)) / cA
-    field_simp [hP, hcA, hRne]; ring
+  set cA : ℝ := apoptosisCoeff l R₀ R
+  set m : ℝ := modeRatio l R₀ R
+  set S1 : ℝ := outerNutrientPert l σ_u R₀ R β
+  set F0 : ℝ := necroticRadialFlux σ_u R₀ R β
+  set F1 : ℝ := necroticPertFlux l σ_u R₀ R β
+  set k : ℝ := R ^ l * R₀ ^ l / (R ^ (2 * l) + R₀ ^ (2 * l))
+  set B : ℝ := 1 / R +
+    coeffA1 σ_u R₀ R β * (Real.besselI 1 R - Real.besselI 0 R / R) -
+    coeffA2 σ_u R₀ R β * (Real.besselK 1 R + Real.besselK 0 R / R) +
+    coeffB1 l σ_u R₀ R β * Real.besselI (l : ℝ) R +
+    coeffB2 l σ_u R₀ R β * Real.besselK (l : ℝ) R
+  change -(P * 0 * ((1 - (R₀ / R) ^ 2) * m * ((l : ℝ) / 2) - (R₀ / R) ^ 2) -
+      invG * ((l : ℝ) * ((l : ℝ) ^ 2 - 1) / R ^ 3) * m - P * β * B +
+      χ * S1 * m * ((l : ℝ) / R) +
+      P * (F0 * (R₀ / R ^ 2) * (2 + (l : ℝ) * m) - 2 * F1 * k * (R₀ / R)) -
+      P * (S1 * m * ((l : ℝ) / R))) / (P * cA) =
+    (invG * ((l : ℝ) * ((l : ℝ) ^ 2 - 1) / (P * R ^ 3)) * m + β * B -
+      (χ / P) * S1 * m * ((l : ℝ) / R) - F0 * (R₀ / R ^ 2) * (2 + (l : ℝ) * m) +
+      S1 * m * ((l : ℝ) / R) + 2 * F1 * k * (R₀ / R)) / cA
+  field_simp [hP, hcA, hRne]; ring
 
 /-- Exact affine factorization `shapeGrowthRate = P * apoptosisCoeff * (𝒜 - 𝒜_c)`. -/
 theorem shapeGrowthRate_eq_mul_sub_criticalApoptosis (l : ℕ) {P A invG χ σ_u R₀ R β : ℝ}
@@ -1070,6 +1069,32 @@ theorem shapeGrowthRate_gt_zero_iff (l : ℕ) {P A invG χ σ_u R₀ R β : ℝ}
   rw [shapeGrowthRate_eq_mul_sub_criticalApoptosis l hR₀ hR hβ hP.ne' hcA.ne', mul_pos_iff]
   have hpos : 0 < P * apoptosisCoeff l R₀ R := mul_pos hP hcA
   exact ⟨by rintro (⟨_, h⟩ | ⟨h, _⟩) <;> linarith, fun h ↦ Or.inl ⟨hpos, by linarith⟩⟩
+
+/-- Reversed stable morphological regime in thin viable rims: when `P > 0` and
+`apoptosisCoeff < 0`, `shapeGrowthRate < 0 ↔ 𝒜 > 𝒜_c`. -/
+theorem shapeGrowthRate_lt_zero_iff_of_neg (l : ℕ) {P A invG χ σ_u R₀ R β : ℝ}
+    (hR₀ : 0 < R₀) (hR : R₀ < R) (hβ : 0 ≤ β) (hP : 0 < P) (hcA : apoptosisCoeff l R₀ R < 0) :
+    shapeGrowthRate l P A invG χ σ_u R₀ R β < 0 ↔
+      criticalApoptosis l P invG χ σ_u R₀ R β < A := by
+  rw [shapeGrowthRate_eq_mul_sub_criticalApoptosis l hR₀ hR hβ hP.ne' hcA.ne, mul_neg_iff]
+  have hneg : P * apoptosisCoeff l R₀ R < 0 := mul_neg_of_pos_of_neg hP hcA
+  exact ⟨by rintro (⟨_, h⟩ | ⟨h, _⟩) <;> linarith, fun h ↦ Or.inr ⟨hneg, by linarith⟩⟩
+
+/-- Reversed unstable morphological regime in thin viable rims: when `P > 0` and
+`apoptosisCoeff < 0`, `shapeGrowthRate > 0 ↔ 𝒜 < 𝒜_c`. -/
+theorem shapeGrowthRate_gt_zero_iff_of_neg (l : ℕ) {P A invG χ σ_u R₀ R β : ℝ}
+    (hR₀ : 0 < R₀) (hR : R₀ < R) (hβ : 0 ≤ β) (hP : 0 < P) (hcA : apoptosisCoeff l R₀ R < 0) :
+    0 < shapeGrowthRate l P A invG χ σ_u R₀ R β ↔
+      A < criticalApoptosis l P invG χ σ_u R₀ R β := by
+  rw [shapeGrowthRate_eq_mul_sub_criticalApoptosis l hR₀ hR hβ hP.ne' hcA.ne, mul_pos_iff]
+  have hneg : P * apoptosisCoeff l R₀ R < 0 := mul_neg_of_pos_of_neg hP hcA
+  exact ⟨by rintro (⟨_, h⟩ | ⟨h, _⟩) <;> linarith, fun h ↦ Or.inr ⟨hneg, by linarith⟩⟩
+
+/-- Explicit thin-rim witness (`l = 2`, `R₀ = 4 / 5`, `R = 1`) where `apoptosisCoeff < 0`,
+reversing the `𝒜 < 𝒜_c` stability inequality. -/
+theorem apoptosisCoeff_thin_rim_neg : apoptosisCoeff 2 (4 / 5) 1 < 0 := by
+  simp only [apoptosisCoeff_apply, modeRatio_apply]
+  norm_num
 
 /-! ### Cristini et al. (2003/2010) Limit Recovery (`R₀ → 0+`, then `β → +∞`) -/
 

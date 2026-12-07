@@ -16,19 +16,19 @@ public import Papers.arxiv_2111_05616.StaircaseIndex
 /-!
 # Linear dHDAE Cases: Case 2 (Index 1), RLC Circuit, and Stabilized Stokes
 
-Formalization under standard Lean axioms of Section 3 Case 2 (`\eqref{case2}`), Example 3.3
-(`\label{ex:circuit}`, `fig:circuit`), Example 3.4, and Section 6.2 for Candan Güdücü, Jörg
+Formalization under standard Lean axioms of Section 3 Case 2 (equation (3.4)), Example 3.3
+(Figure 1), Example 3.4, and Section 6.2 for Candan Güdücü, Jörg
 Liesen, Volker Mehrmann, and Daniel B. Szyld,
 *On Non-Hermitian Positive (Semi)Definite Linear Algebraic Systems Arising from Dissipative
-Hamiltonian DAEs* (`arXiv:2111.05616v1`):
+Hamiltonian DAEs* (`arXiv:2111.05616v3`):
 
-1. **General Case 2 (`\eqref{case2}`, index 1)**: `caseTwoDHDAE`, regularity
+1. **General Case 2 (equation (3.4), index 1)**: `caseTwoDHDAE`, regularity
    (`isRegular_caseTwoDHDAE`), index characterization (`diffIndex_caseTwoDHDAE`), positive
    definiteness of the implicit midpoint Hermitian part under `R₂₂.PosDef`
    (`posDef_midpointHermPart_of_posDef_R₂₂`), sharpness witness for `R₂₂ = 0`
    (`exists_caseTwo_singular_midpointHermPart`), and staircase nullspace splitting
    (`staircase_caseTwo_of_diffIndex_eq_one`).
-2. **Example 3.3 (`\label{ex:circuit}`, `fig:circuit`)**: `circuitDHDAE`, KCL/KVL equivalence
+2. **Example 3.3 (Figure 1)**: `circuitDHDAE`, KCL/KVL equivalence
    (`circuit_equations_iff`), Case 2 block identification, regularity/index 1 despite singular
    `E` and `R`, positive definite midpoint Hermitian part, and unit-parameter witness.
 3. **Example 3.4 and Section 6.2**:
@@ -36,14 +36,12 @@ Hamiltonian DAEs* (`arXiv:2111.05616v1`):
    specialization, sign check `stokesStab_J₂₂_sub_R₂₂_eq_and_ne`, nonsingularity and
    positive-real spectrum of `stokesSaddleMatrix`, and `Fin 2 ⊕ Fin 1` witness.
 
-## Source correspondence & errata
+## Source correspondence
 
-- `GudLMS21_arxiv.tex`: Section 3 Case 2, lines 344--407
-  (`fig:circuit`); Section `\label{num:Stokes}`,
-  lines 972--980.
-- In Example 3.4 (`GudLMS21_arxiv.tex`, line 405), `\eqref{P-instat-op-general}` gives
+- `glms.tex`: Section 3 Case 2, lines 326--389; Section 6.2, lines 1005--1014.
+- In Example 3.4 (`glms.tex`, line 387), equation (3.5) gives
   $J_{22} = 0$ and $R_{22} = -C > 0$, so $J_{22} - R_{22} = 0 - (-C) = C$ (negative definite
-  and nonsingular), whereas line 405 writes $J_{22} - R_{22} = -C$
+  and nonsingular), whereas line 387 writes $J_{22} - R_{22} = -C$
   (`stokesStab_J₂₂_sub_R₂₂_eq_and_ne`).
 -/
 
@@ -132,7 +130,7 @@ variable {E₁₁ : Matrix I₁ I₁ 𝕜} {J₁₁ : Matrix I₁ I₁ 𝕜} {J�
   (hJ : (Matrix.fromBlocks J₁₁ J₁₂ J₂₁ J₂₂)ᴴ = -Matrix.fromBlocks J₁₁ J₁₂ J₂₁ J₂₂)
   (hR : (Matrix.fromBlocks R₁₁ R₁₂ R₂₁ R₂₂).PosSemidef)
 
-/-- **Case 2** (`\eqref{case2}`, lines 344--355): block-partitioned dHDAE on `I₁ ⊕ I₂`
+/-- **Case 2** (equation (3.4), `glms.tex`, lines 326--336): block-partitioned dHDAE on `I₁ ⊕ I₂`
 with `E = diag(E₁₁, 0)` and `E₁₁ > 0`. -/
 def caseTwoDHDAE : DHDAESystem (I₁ ⊕ I₂) 𝕜 where
   E := Matrix.fromBlocks E₁₁ 0 0 0
@@ -201,7 +199,7 @@ theorem diffIndex_caseTwoDHDAE_of_nonempty [Nonempty I₂] (h₂₂ : IsUnit (J�
   rw [diffIndex_caseTwoDHDAE hE₁₁ hJ hR h₂₂]
   exact ite_eq_left_iff.mpr fun h ↦ absurd Fintype.card_pos h
 
-/-- **Case 2 midpoint positive definiteness** (`GudLMS21_arxiv.tex`, line 354): if `R₂₂.PosDef`
+/-- **Case 2 midpoint positive definiteness** (`glms.tex`, line 336): if `R₂₂.PosDef`
 and `0 < τ`, then `(caseTwoDHDAE ...).midpointHermPart τ` is positive definite. -/
 theorem posDef_midpointHermPart_of_posDef_R₂₂ (hR₂₂ : R₂₂.PosDef) {τ : ℝ} (hτ : 0 < τ) :
     ((caseTwoDHDAE hE₁₁ hJ hR).midpointHermPart τ).PosDef := by
@@ -276,7 +274,7 @@ theorem exists_caseTwo_singular_midpointHermPart (𝕜 : Type*) [RCLike 𝕜] :
     exact one_ne_zero (congrFun hv0 (Sum.inr 0))
   exact ⟨fun hpd ↦ hsing hpd.isUnit, hsing⟩
 
-/-- **Unitary nullspace splitting for index-1 systems** (`GudLMS21_arxiv.tex`, line 353):
+/-- **Unitary nullspace splitting for index-1 systems** (`glms.tex`, line 335):
 every staircase form `st` of a regular index-1 dHDAE has `n₁ = n₄ = n₅ = 0`, `0 < n₃`,
 `E₂₂.PosDef`, `IsUnit (J₃₃ - R₃₃)`, and conjugates `sys.E` to `fromBlocks st.E₂₂ 0 0 0`. -/
 theorem staircase_caseTwo_of_diffIndex_eq_one {I 𝕜 : Type*} [Fintype I] [DecidableEq I]
@@ -288,13 +286,13 @@ theorem staircase_caseTwo_of_diffIndex_eq_one {I 𝕜 : Type*} [Fintype I] [Deci
         let idx : Fin st.n₂ ⊕ Fin st.n₃ → StaircaseIdx st.n₁ st.n₂ st.n₃ st.n₄ st.n₅ :=
           Sum.elim (fun a ↦ Sum.inl (Sum.inl (Sum.inr a))) (fun b ↦ Sum.inl (Sum.inr b))
         (st.Vᴴ * sys.E * st.V) (idx i) (idx j) = Matrix.fromBlocks st.E₂₂ 0 0 0 i j := by
-  obtain ⟨hn1, hn4, hn3⟩ := st.diffIndex_eq_one_iff.mp h1
+  obtain ⟨hn1, hn4, hn3⟩ := (st.diffIndex_eq_one_iff hreg).mp h1
   refine ⟨hn1, hn4, st.isRegular_iff_n₅_eq_zero.mp hreg, hn3, st.posDef_E₂₂,
     st.isUnit_J₃₃_sub_R₃₃, fun i j ↦ ?_⟩
   intro idx; rw [st.conj_E, staircaseFlow_def]
   rcases i with a | b <;> rcases j with c | d <;> simp [idx]
 
-/-! ### 2. Example 3.3: Five-state RLC circuit (`ex:circuit`, `fig:circuit`) -/
+/-! ### 2. Example 3.3: Five-state RLC circuit (Figure 1) -/
 
 section Example33Circuit
 
@@ -303,7 +301,7 @@ def circuitE (L C₁ C₂ : ℝ) : Matrix (Fin 5) (Fin 5) ℝ := Matrix.diagonal
 /-- Definitional formula for `circuitE`. -/
 theorem circuitE_def (L C₁ C₂ : ℝ) :
     circuitE L C₁ C₂ = Matrix.diagonal ![L, C₁, C₂, 0, 0] := by rfl
-/-- Structure matrix $J$ of the RLC circuit (`\label{ex:circuit}`, line 382). -/
+/-- Structure matrix $J$ of the RLC circuit (`glms.tex`, Example 3.3, line 364). -/
 def circuitJ : Matrix (Fin 5) (Fin 5) ℝ :=
   Matrix.of ![![0, -1, 1, 0, 0], ![1, 0, 0, -1, 0], ![-1, 0, 0, 0, -1],
               ![0, 1, 0, 0, 0], ![0, 0, 1, 0, 0]]
@@ -322,7 +320,7 @@ section CircuitAPI
 variable {L C₁ C₂ R_G R_L R_R : ℝ} (hL : 0 < L) (hC₁ : 0 < C₁) (hC₂ : 0 < C₂)
   (hRG : 0 < R_G) (hRL : 0 < R_L) (hRR : 0 < R_R)
 
-/-- **Example 3.3** (`\label{ex:circuit}`, `fig:circuit`, lines 357--390): the five-state RLC
+/-- **Example 3.3** (Figure 1, `glms.tex`, lines 350--372): the five-state RLC
 circuit modeled as a `DHDAESystem (Fin 5) ℝ` with $L, C_1, C_2, R_G, R_L, R_R > 0$. -/
 def circuitDHDAE : DHDAESystem (Fin 5) ℝ where
   E := circuitE L C₁ C₂
@@ -342,7 +340,7 @@ theorem circuitDHDAE_J : (circuitDHDAE hL hC₁ hC₂ hRG hRL hRR).J = circuitJ 
 theorem circuitDHDAE_R : (circuitDHDAE hL hC₁ hC₂ hRG hRL hRR).R = circuitR R_L R_G R_R := by rfl
 
 /-- Exact equivalence between the five RLC circuit KCL/KVL equations
-(`GudLMS21_arxiv.tex`, lines 372--376) and `circuitDHDAE`. -/
+(`glms.tex`, lines 353--359) and `circuitDHDAE`. -/
 theorem circuit_equations_iff (I_L I_L' V₁ V₁' V₂ V₂' I_G I_G' I_R I_R' E_G : ℝ) :
     (L * I_L' = -R_L * I_L + V₂ - V₁ ∧ C₁ * V₁' = I_L - I_G ∧ C₂ * V₂' = -I_L - I_R ∧
      (0 : ℝ) = -R_G * I_G + V₁ + E_G ∧ (0 : ℝ) = -R_R * I_R + V₂) ↔
@@ -450,11 +448,11 @@ theorem exists_circuitDHDAE_witness :
 
 end Example33Circuit
 
-/-! ### 3. Example 3.4: Stabilized Stokes (`ex:stokes`) and Section 6.2 (`num:Stokes`) -/
+/-! ### 3. Example 3.4: Stabilized Stokes and Section 6.2 -/
 
 section Example34StokesAndSec62
 
-/-- **Section 6.2 saddle-point matrix** (`\label{num:Stokes}`, lines 976--980):
+/-- **Section 6.2 saddle-point matrix** (`glms.tex`, lines 1005--1011):
 `T = [[A, B], [-B^*, C]]` on `I_v ⊕ I_p`. -/
 def stokesSaddleMatrix {I_v I_p 𝕜 : Type*} [Neg 𝕜] [Star 𝕜] (A : Matrix I_v I_v 𝕜)
     (B : Matrix I_v I_p 𝕜) (C : Matrix I_p I_p 𝕜) : Matrix (I_v ⊕ I_p) (I_v ⊕ I_p) 𝕜 :=
@@ -475,7 +473,7 @@ theorem hermPart_stokesSaddleMatrix_of_isHermitian {I_v I_p 𝕜 : Type*} [RCLik
     inv_mul_cancel₀ two_ne_zero, one_mul]
 
 /-- If `(hermPart A).PosDef` and `C.PosDef`, then `hermPart (stokesSaddleMatrix A B C)` is
-positive definite (`\label{num:Stokes}`, line 980). -/
+positive definite (Section 6.2, `glms.tex`, line 1011). -/
 theorem posDef_hermPart_stokesSaddleMatrix {I_v I_p 𝕜 : Type*} [Finite I_v] [Finite I_p]
     [RCLike 𝕜] {A : Matrix I_v I_v 𝕜} (hA : (hermPart A).PosDef) (B : Matrix I_v I_p 𝕜)
     {C : Matrix I_p I_p 𝕜} (hC : C.PosDef) :
@@ -490,7 +488,7 @@ section StokesStabAPI
 variable {M A_S A_H : Matrix I_v I_v 𝕜} {C : Matrix I_p I_p 𝕜} (hM : M.PosDef)
   (hAS : A_S = -A_Sᴴ) (hAH : (-A_H).PosSemidef) (hC : (-C).PosDef) (B : Matrix I_v I_p 𝕜)
 
-/-- **Example 3.4** (`\label{ex:stokes}`, `\eqref{P-instat-op-general}`, lines 393--407):
+/-- **Example 3.4** (equation (3.5), `glms.tex`, lines 375--389):
 stabilized unsteady incompressible Stokes / linearized Navier--Stokes dHDAE on `I_v ⊕ I_p`. -/
 def stokesStabDHDAE : DHDAESystem (I_v ⊕ I_p) 𝕜 where
   E := Matrix.fromBlocks M 0 0 0
@@ -578,7 +576,7 @@ theorem stokesStabDHDAE_midpointMatrix_eq_stokesSaddleMatrix {τ : ℝ} (hτ : 0
 
 end StokesStabAPI
 
-/-- Pure stabilized Stokes specialization `A_S = 0` (`GudLMS21_arxiv.tex`, line 405). -/
+/-- Pure stabilized Stokes specialization `A_S = 0` (`glms.tex`, line 387). -/
 theorem stokesStabDHDAE_pureStokes {M A_H : Matrix I_v I_v 𝕜} {C : Matrix I_p I_p 𝕜}
     (hM : M.PosDef) (hAH : (-A_H).PosSemidef) (hC : (-C).PosDef) (B : Matrix I_v I_p 𝕜) :
     let hAS : (0 : Matrix I_v I_v 𝕜) = -(0 : Matrix I_v I_v 𝕜)ᴴ := by simp
@@ -589,7 +587,7 @@ theorem stokesStabDHDAE_pureStokes {M A_H : Matrix I_v I_v 𝕜} {C : Matrix I_p
    fun _ ↦ diffIndex_stokesStabDHDAE_of_nonempty hM (by simp) hAH hC B,
    fun _ hτ ↦ posDef_midpointHermPart_stokesStabDHDAE hM (by simp) hAH hC B hτ⟩
 
-/-- **Literal sign check at Example 3.4, line 405** (`GudLMS21_arxiv.tex`, lines 397--405):
+/-- **Literal sign check at Example 3.4, line 387** (`glms.tex`, lines 375--389):
 `J₂₂ = 0` and `R₂₂ = -C` yield `J₂₂ - R₂₂ = 0 - (-C) = C` (`IsUnit C`), and whenever
 `Nonempty I_p`, `0 - (-C) ≠ -C` (`C ≠ -C` and `¬ C.PosSemidef`). -/
 theorem stokesStab_J₂₂_sub_R₂₂_eq_and_ne {C : Matrix I_p I_p 𝕜} (hC : (-C).PosDef) :

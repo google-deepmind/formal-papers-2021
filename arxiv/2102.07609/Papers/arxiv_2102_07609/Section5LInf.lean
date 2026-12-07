@@ -7,12 +7,12 @@ module
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without
    warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See
-   Papers/arxiv-2102.07609/README.md.
+   README.md.
 -/
 
 public import Papers.arxiv_2102_07609.Section3TreeOrbit
-public import Papers.arxiv_2102_07609.Section5RectHull
 
+import Papers.arxiv_2102_07609.Section5RectHull
 import PaperLib.Analysis.LipschitzSelection.SegmentSelector
 
 /-!
@@ -21,43 +21,43 @@ import PaperLib.Analysis.LipschitzSelection.SegmentSelector
 Complete formalization (under standard Lean axioms) of Section 5.3 (*Balanced refinements of
 set-valued mappings in `ℓ_∞^2`*, `THE_CORE_VERSION_2_ARXIV_JAN_2022_.tex`, lines `5295–5795`)
 of Pavel Shvartsman, *On the Core of a Low Dimensional Set-Valued Mapping*, `arXiv:2102.07609v2`:
-the refined neighborhood representation of `F^[2]` in `ℓ_∞^2` (`\label{F2-NB}`), the sharp
+the refined neighborhood representation of `F^[2]` in `ℓ_∞^2` (Lemma 5.7), the sharp
 Hausdorff-Lipschitz bound `λ₂ * (3 * λ₂ + λ₁) / (λ₂ - λ₁)` for `1 ≤ λ₁` and `3 * λ₁ ≤ λ₂`, the main
-`γ`-core theorem (`\label{LTI-M}`, `\label{LTI-A}`), its concrete `(1, 3, 15)` specialization and
+`γ`-core theorem (Theorem 5.5, Claim 5.6), its concrete `(1, 3, 15)` specialization and
 `{1, 3, 15}` stabilization property, the standard Lean axioms resolutions of the core and
 stabilization conjectures in `ℓ_∞^2`, and the `60`-Lipschitz Finiteness Principle in `ℓ_∞^2`.
 
 ## Main declarations
 
-All declarations live in `namespace Papers.«arxiv-2102.07609»`:
+All declarations live in `namespace Papers.arxiv_2102_07609`:
 
 - **Refined neighborhood representations of `F^[2]` in `ℓ_∞^2`**:
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_pair_closedThickening_eq_iInter_piLp_top`,
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_pair_add_closedBall_eq_iInter_piLp_top`.
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_pair_closedThickening_eq_iInter_piLp_top`,
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_pair_add_closedBall_eq_iInter_piLp_top`.
 - **Hausdorff-Lipschitz bound and main core theorems in `ℓ_∞^2`**:
-  `Papers.«arxiv-2102.07609».hausdorffEDist_iteratedBalancedRefinement_pair_le_piLp_top`,
-  `Papers.«arxiv-2102.07609».isGammaCore_iteratedBalancedRefinement_piLp_top`,
-  `Papers.«arxiv-2102.07609».isGammaCore_iteratedBalancedRefinement_piLp_top_one_three_fifteen`,
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_piLp_top_one_three_fifteen_eq`.
+  `Papers.arxiv_2102_07609.hausdorffEDist_iteratedBalancedRefinement_pair_le_piLp_top`,
+  `Papers.arxiv_2102_07609.isGammaCore_iteratedBalancedRefinement_piLp_top`,
+  `Papers.arxiv_2102_07609.isGammaCore_iteratedBalancedRefinement_piLp_top_one_three_fifteen`,
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_piLp_top_one_three_fifteen_eq`.
 - **Core conjecture, stabilization conjecture, and `60`-Lipschitz Finiteness Principle in `ℓ_∞^2`**:
-  `Papers.«arxiv-2102.07609».balancedRefinementCoreConjectureFor_two_piLp_top`,
-  `Papers.«arxiv-2102.07609».balancedRefinementStabilizationConjectureFor_two_piLp_top`,
-  `Papers.«arxiv-2102.07609».hasFinitenessPrinciple_two_piLp_top`.
+  `Papers.arxiv_2102_07609.balancedRefinementCoreConjectureFor_two_piLp_top`,
+  `Papers.arxiv_2102_07609.balancedRefinementStabilizationConjectureFor_two_piLp_top`,
+  `Papers.arxiv_2102_07609.hasFinitenessPrinciple_two_piLp_top`.
 
 ## Source correspondence
 
-- `\label{F2-NB}`, `\label{F-KNT}`:
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_pair_closedThickening_eq_iInter_piLp_top`,
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_pair_add_closedBall_eq_iInter_piLp_top`.
-- `\label{H-LTI}`, `\label{LTI-M}`, `\label{LTI-A}`, `\label{PR-LTI}`, `\label{ST-PR}`:
-  `Papers.«arxiv-2102.07609».hausdorffEDist_iteratedBalancedRefinement_pair_le_piLp_top`,
-  `Papers.«arxiv-2102.07609».isGammaCore_iteratedBalancedRefinement_piLp_top`,
-  `Papers.«arxiv-2102.07609».isGammaCore_iteratedBalancedRefinement_piLp_top_one_three_fifteen`,
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_piLp_top_one_three_fifteen_eq`.
-- `\label{BR-IT}`, `\label{ST-IT}`, `\label{FST-C}`:
-  `Papers.«arxiv-2102.07609».balancedRefinementCoreConjectureFor_two_piLp_top`,
-  `Papers.«arxiv-2102.07609».balancedRefinementStabilizationConjectureFor_two_piLp_top`,
-  `Papers.«arxiv-2102.07609».hasFinitenessPrinciple_two_piLp_top`.
+- Lemma 5.7, Eq. (5.12):
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_pair_closedThickening_eq_iInter_piLp_top`,
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_pair_add_closedBall_eq_iInter_piLp_top`.
+- Eq. (5.10), Theorem 5.5, Claim 5.6, Eq. (5.9), Eq. (1.14):
+  `Papers.arxiv_2102_07609.hausdorffEDist_iteratedBalancedRefinement_pair_le_piLp_top`,
+  `Papers.arxiv_2102_07609.isGammaCore_iteratedBalancedRefinement_piLp_top`,
+  `Papers.arxiv_2102_07609.isGammaCore_iteratedBalancedRefinement_piLp_top_one_three_fifteen`,
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_piLp_top_one_three_fifteen_eq`.
+- Conjecture 1.8, Conjecture 1.12, Eq. (1.12):
+  `Papers.arxiv_2102_07609.balancedRefinementCoreConjectureFor_two_piLp_top`,
+  `Papers.arxiv_2102_07609.balancedRefinementStabilizationConjectureFor_two_piLp_top`,
+  `Papers.arxiv_2102_07609.hasFinitenessPrinciple_two_piLp_top`.
 
 ## Formalization notes
 
@@ -71,7 +71,7 @@ public section
 open Metric Set
 open scoped ENNReal NNReal Pointwise
 
-/-! ### Balanced refinements and core theorem in `ℓ_∞^2` (`\label{F2-NB}`, `\label{LTI-M}`) -/
+/-! ### Balanced refinements and core theorem in `ℓ_∞^2` (Lemma 5.7, Theorem 5.5) -/
 
 section PiLpTopBalancedRefinement
 
@@ -278,8 +278,8 @@ private lemma mem_inter_twoDimTreeOrbit_add_closedBall_piLp_top
     exact ⟨Set.add_subset_add_right hsub (ha_T u a' a''),
       Set.add_subset_add_right hsub' (ha_T v b' b'')⟩
 
-/-- **Refined neighborhood representation of `F^[2]` in `ℓ_∞^2` (`ℝ≥0∞` form)** (`\label{F2-NB}`,
-`\label{F-KNT}`): for `1 ≤ λ₁`, `3 * λ₁ ≤ λ₂`, `x : M`, and any `τ : ℝ≥0∞`,
+/-- **Refined neighborhood representation of `F^[2]` in `ℓ_∞^2` (`ℝ≥0∞` form)** (Lemma 5.7,
+Eq. (5.12)): for `1 ≤ λ₁`, `3 * λ₁ ≤ λ₂`, `x : M`, and any `τ : ℝ≥0∞`,
 `closedThickening (F^[2] x) τ =
   ⋂ v u u' u'', closedThickening (T_x(u, u', u'') ∩ closedThickening (F v) (λ₁ * edist x v)) τ`. -/
 theorem iteratedBalancedRefinement_pair_closedThickening_eq_iInter_piLp_top
@@ -325,8 +325,8 @@ theorem iteratedBalancedRefinement_pair_closedThickening_eq_iInter_piLp_top
         mem_inter_twoDimTreeOrbit_add_closedBall_piLp_top hF hFS hlam₁ hlam₂ ha'
           u₁ u₁' u₁'' u₂ u₂' u₂''
 
-/-- **Refined neighborhood representation of `F^[2]` in `ℓ_∞^2` (real-ball form)** (`\label{F2-NB}`,
-`\label{F-KNT}`): for `0 ≤ τ`,
+/-- **Refined neighborhood representation of `F^[2]` in `ℓ_∞^2` (real-ball form)** (Lemma 5.7,
+Eq. (5.12)): for `0 ≤ τ`,
 `iteratedBalancedRefinement [λ₁, λ₂] F x + B(0, τ) =
   ⋂ v u u' u'', ((T_x(u, u', u'') ∩ closedThickening (F v) (λ₁ * edist x v)) + B(0, τ))`. -/
 theorem iteratedBalancedRefinement_pair_add_closedBall_eq_iInter_piLp_top
@@ -475,7 +475,7 @@ private lemma iteratedBalancedRefinement_pair_subset_closedThickening_piLp_top
     exact Set.add_subset_add_right
       (Set.inter_subset_inter_left C (closedThickening_triangle_subset_piLp hru))
 
-/-- **Hausdorff-Lipschitz bound for `F^[2]` in `ℓ_∞^2`** (`\label{H-LTI}`, `\label{LTI-M}`):
+/-- **Hausdorff-Lipschitz bound for `F^[2]` in `ℓ_∞^2`** (Eq. (5.10), Theorem 5.5):
 `hausdorffEDist (F^[2] x) (F^[2] y) ≤ ENNReal.ofReal (λ₂ * (3 * λ₂ + λ₁) / (λ₂ - λ₁)) * edist x y`.
 -/
 theorem hausdorffEDist_iteratedBalancedRefinement_pair_le_piLp_top
@@ -501,9 +501,9 @@ theorem hausdorffEDist_iteratedBalancedRefinement_pair_le_piLp_top
       hF hFS hlam₁ hlam₂ y x)
     (iteratedBalancedRefinement_pair_subset_closedThickening_piLp_top hF hFS hlam₁ hlam₂ x y)
 
-/-- **Main core theorem in `ℓ_∞^2`** (`\label{LTI-M}`, `\label{PR-LTI}`, standard Lean axioms): if
+/-- **Main core theorem in `ℓ_∞^2`** (Theorem 5.5, Eq. (5.9), standard Lean axioms): if
 `F : M → compactConvexDimLe 2 (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ))` satisfies the `(4, 1)`-finite selection
-condition (`\label{LTI-A}`), `1 ≤ λ₁`, `3 * λ₁ ≤ λ₂`, and `λ₂ * (3 * λ₂ + λ₁) / (λ₂ - λ₁) ≤ γ`,
+condition (Claim 5.6), `1 ≤ λ₁`, `3 * λ₁ ≤ λ₂`, and `λ₂ * (3 * λ₂ + λ₁) / (λ₂ - λ₁) ≤ γ`,
 then `iteratedBalancedRefinement [λ₁, λ₂] F` is a `γ`-core of `F`. -/
 theorem isGammaCore_iteratedBalancedRefinement_piLp_top
     {F : M → Set (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ))}
@@ -526,7 +526,7 @@ theorem isGammaCore_iteratedBalancedRefinement_piLp_top
       hF hFS hlam₁ hlam₂ x y).trans ?_
   gcongr; rw [← ENNReal.ofReal_coe_nnreal]; exact ENNReal.ofReal_le_ofReal hγ
 
-/-- **Concrete `(1, 3, 15)` core specialization in `ℓ_∞^2`** (`\label{LTI-M}`, standard Lean
+/-- **Concrete `(1, 3, 15)` core specialization in `ℓ_∞^2`** (Theorem 5.5, standard Lean
 axioms): `iteratedBalancedRefinement [1, 3] F` is a `15`-core of `F`. -/
 theorem isGammaCore_iteratedBalancedRefinement_piLp_top_one_three_fifteen
     {F : M → Set (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ))}
@@ -535,7 +535,7 @@ theorem isGammaCore_iteratedBalancedRefinement_piLp_top_one_three_fifteen
     IsGammaCore 2 15 F (iteratedBalancedRefinement [1, 3] F) :=
   isGammaCore_iteratedBalancedRefinement_piLp_top hF hFS le_rfl (by norm_num) (by norm_num)
 
-/-- **Concrete `{1, 3, 15}` stabilization property in `ℓ_∞^2`** (`\label{LTI-M}`, `\label{ST-PR}`,
+/-- **Concrete `{1, 3, 15}` stabilization property in `ℓ_∞^2`** (Theorem 5.5, Eq. (1.14),
 standard Lean axioms):
 `iteratedBalancedRefinement [1, 3, 15] F = iteratedBalancedRefinement [1, 3] F`. -/
 theorem iteratedBalancedRefinement_piLp_top_one_three_fifteen_eq
@@ -547,8 +547,8 @@ theorem iteratedBalancedRefinement_piLp_top_one_three_fifteen_eq
     (isGammaCore_iteratedBalancedRefinement_piLp_top_one_three_fifteen hF hFS)).2
 
 /-- **Standard Lean axioms resolution of
-`BalancedRefinementCoreConjectureFor M (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ)) 2`** (`\label{LTI-M}`,
-`\label{BR-IT}`) with `(1, 3, 15)`. -/
+`BalancedRefinementCoreConjectureFor M (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ)) 2`** (Theorem 5.5,
+Conjecture 1.8) with `(1, 3, 15)`. -/
 theorem balancedRefinementCoreConjectureFor_two_piLp_top :
     BalancedRefinementCoreConjectureFor M (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ)) 2 := by
   refine ⟨15, [1, 3], by norm_num,
@@ -559,14 +559,14 @@ theorem balancedRefinementCoreConjectureFor_two_piLp_top :
   exact isGammaCore_iteratedBalancedRefinement_piLp_top_one_three_fifteen hF hFS
 
 /-- **Standard Lean axioms resolution of
-`BalancedRefinementStabilizationConjectureFor M (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ)) 2`** (`\label{LTI-M}`,
-`\label{ST-IT}`). -/
+`BalancedRefinementStabilizationConjectureFor M (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ)) 2`** (Theorem 5.5,
+Conjecture 1.12). -/
 theorem balancedRefinementStabilizationConjectureFor_two_piLp_top :
     BalancedRefinementStabilizationConjectureFor M (PiLp ⊤ (fun _ : Fin 2 ↦ ℝ)) 2 :=
   balancedRefinementCoreConjectureFor_two_piLp_top.stabilization
 
 /-- **`60`-Lipschitz Finiteness Principle in `ℓ_∞^2` (under standard Lean axioms)**
-(`\label{LTI-M}`, `\label{FST-C}`): combining the standard Lean axioms `(1, 3, 15)` core theorem
+(Theorem 5.5, Eq. (1.12)): combining the standard Lean axioms `(1, 3, 15)` core theorem
 with the `4`-Lipschitz two-dimensional Steiner selector
 (`exists_lipschitzSelection_of_isGammaCore_finrank_le_two`). -/
 theorem hasFinitenessPrinciple_two_piLp_top :

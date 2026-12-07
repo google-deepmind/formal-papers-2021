@@ -24,7 +24,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 Formalizes the Zamir–Feder subtractive dithered quantization identities in Sections 2 and 4
 (Figure 1 / `fig:blockdiag`, `opti.tex:35-44, 59-75`, `variable.tex:25-38, 58-78`) of Bhadane,
-Wagner, and Acharya (`arXiv:2106.02796v1`), the direct multivariate Gaussian NTC rate for
+Wagner, and Acharya (`arXiv:2106.02796v2`), the direct multivariate Gaussian NTC rate for
 equation (34) (`eq:RD_LAG_MMSE_FACTOR`) and Theorem 6 (`thm:variable_rate`), the Cramér–Rao lower
 bound for `variableRateSL`, and existence of optimal eigenvector-aligned encoders.
 -/

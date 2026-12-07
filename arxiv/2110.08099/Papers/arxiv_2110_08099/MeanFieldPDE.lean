@@ -25,7 +25,7 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 # Rank-Mass Regularity and Characteristic Flows of the Mean-Field Equation
 
 This module formalizes Lemmas 4.1 and 4.2 of Section 4 of Benedetto–Caglioti–Rossi
-(`arXiv:2110.08099v1`, `main.tex:930-1088`):
+(`arXiv:2110.08099v2`, `main.tex:930-1088`):
 
 1. **Rank-mass regularity estimates (`abs_rankMass_radius_sub_le`, `abs_rankMass_center_sub_le`,
    `abs_rankMass_dist_sub_le`)**: Lipschitz dependence of $M[\rho](x, r)$ on $r^d$ and on the

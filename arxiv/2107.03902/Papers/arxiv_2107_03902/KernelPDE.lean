@@ -27,7 +27,7 @@ import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 This module defines the classical anisotropic elliptic PDE solution predicate
 `IsAnisotropicPDESolution` and establishes the analytical properties of the Neumann Green's
 function `greenKernelK` from Yating Niu, *Liouville type theorem of integral equation with
-anisotropic structure* (`arXiv:2107.03902v1`), under standard Lean axioms:
+anisotropic structure* (`arXiv:2107.03902v2`), under standard Lean axioms:
 
 - `IsAnisotropicPDESolution`: $C^2(\overline{\mathbb{R}^d_+})$ solution predicate for
   $\Delta u + \frac{\beta}{y_d} \partial_{y_d} u + F = 0$ in $\mathbb{R}^d_+$ with Neumann

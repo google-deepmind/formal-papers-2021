@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Paul Dommel and Alois Pichler, "Foundations of Multistage Stochastic Programming",
-arXiv:2102.07464 (v1), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
+arXiv:2102.07464 (v2), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.Function.FactorsThrough
 
 This module formalizes Section 2.2 (Lemma 2.1) and the nonanticipativity and filtration framework
 of Section 3 of Paul Dommel and Alois Pichler, *Foundations of Multistage Stochastic Programming*
-(`arXiv:2102.07464v1`), using canonical `Mathlib` and `PaperLib` carriers.
+(`arXiv:2102.07464v2`), using canonical `Mathlib` and `PaperLib` carriers.
 
 ## Main declarations
 
@@ -38,7 +38,7 @@ of Section 3 of Paul Dommel and Alois Pichler, *Foundations of Multistage Stocha
 
 ## Source correspondence
 
-Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v1`).
+Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v2`).
 
 - Lemma 2.1: `doobDynkin_exists_measurable_comp`,
   `doobDynkin_exists_measurable_comp_iff`, `doobDynkin_exists_measurable_comp_real`.

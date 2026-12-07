@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Allen G. Hart, Kevin R. Olding, A. M. G.
    Cox, Olga Isupova, J. H. P. Dawes, "Using Echo State Networks to Approximate Value Functions
-   for Control", arXiv:2102.06258 (v1), https://arxiv.org/abs/2102.06258. Original paper
+   for Control", arXiv:2102.06258 (v2), https://arxiv.org/abs/2102.06258. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -12,7 +12,9 @@ module
 -/
 
 public import PaperLib.Analysis.Matrix.Perturbation
+public import PaperLib.Probability.CentralLimitTheorem.MDependentProcess
 public import PaperLib.Probability.CentralLimitTheorem.MultivariateDelta
+public import PaperLib.Statistics.TimeSeries.Mixing
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Analysis.Matrix.Spectrum
@@ -22,6 +24,12 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.Topology.MetricSpace.Contracting
 public import Papers.arxiv_2102_06258.Defs
 
+import PaperLib.Probability.CentralLimitTheorem.MultivariateMDependent
+import PaperLib.Probability.CentralLimitTheorem.PolyaSlutsky
+import PaperLib.Probability.Ergodic.StationaryProcess
+import PaperLib.Statistics.TimeSeries.MixingCLT
+import PaperLib.Statistics.TimeSeries.MixingMoments
+import Papers.arxiv_2102_06258.DependentCLTHelpers
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -33,7 +41,7 @@ import TauCeti.Analysis.Matrix.Resolvent.Basic
 
 This module formalizes Section 3.2 (online learning for Echo State Networks) and the repaired
 Central Limit Theorem of Section 3.1 of *Using Echo State Networks to Approximate Value Functions
-for Control* (`arXiv:2102.06258v1`), under standard Lean axioms (`propext`, `Classical.choice`,
+for Control* (`arXiv:2102.06258v2`), under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`).
 
 ## Main declarations
@@ -55,20 +63,24 @@ for Control* (`arXiv:2102.06258v1`), under standard Lean axioms (`propext`, `Cla
 - `onlineEulerStep`, `norm_onlineDrift_sub_le`, `contractingWith_onlineEulerStep`,
   `onlineAlgorithmStep`, `onlineAlgorithmRun`: explicit Euler contraction bound and single-step
   and iterated online Q-learning updates.
-- `stationary_iid_multivariate_clt`, `exists_covMatrix_stationary_iid_multivariate_clt`: repaired
-  multivariate Central Limit Theorem for stationary i.i.d. square-integrable processes via weak
-  convergence (`TendstoInDistribution`).
+- `stationary_iid_multivariate_clt`, `exists_covMatrix_stationary_iid_multivariate_clt`,
+  `stationary_mDependent_multivariate_clt`,
+  `exists_covMatrix_stationary_mDependent_multivariate_clt`, `alphaMixingCovMatrix`,
+  `posSemidef_alphaMixingCovMatrix`, `stationary_alphaMixing_multivariate_clt`,
+  `exists_covMatrix_stationary_alphaMixing_multivariate_clt`: repaired multivariate Central Limit
+  Theorems for stationary i.i.d., stationary `m`-dependent `L²`, and stationary `α`-mixing
+  (`α(n) = O(n⁻⁵)`, `L¹²`) processes via weak convergence (`TendstoInDistribution`).
 
 ## Source correspondence
 
-- `main.tex:608-618`: Theorem 3.5 (Central Limit Theorem; repaired here for stationary i.i.d.
-  square-integrable processes with convergence in distribution; see `Counterexamples.lean`,
-  `CLTCounterexamples.lean`, and `README.md` (`## Formalization Notes`) for counterexamples to the
-  literal source statement for arbitrary stationary ergodic processes and arbitrary Borel sets).
-- `main.tex:806-895` (``, ``,
-  ``): Lemma 3.7 (exponential convergence of the online learning ODE and
+- `main.tex:608-618`: Theorem 3.5 (Central Limit Theorem; repaired here for stationary i.i.d. `L²`,
+  stationary `m`-dependent `L²`, and stationary `α`-mixing `L¹²` processes with convergence in
+  distribution; see `Counterexamples.lean`, `CLTCounterexamples.lean`, and `README.md`
+  (`## Formalization Notes`) for counterexamples to the literal source statement for arbitrary
+  stationary ergodic processes and arbitrary Borel sets).
+- `main.tex:806-895`: Lemma 3.7 (exponential convergence of the online learning ODE and
   projected fixed-point characterization).
-- `main.tex:907-938` (``): explicit Euler discretization and Algorithm 1.
+- `main.tex:907-938`: explicit Euler discretization and Algorithm 1.
 -/
 
 open MeasureTheory Filter Topology ProbabilityTheory
@@ -1123,8 +1135,8 @@ lemma onlineAlgorithmStep_fst {𝒜 : Type*} [Fintype 𝒜] [Nonempty 𝒜]
     (zAct : 𝒜 → EuclideanSpace ℝ (Fin d)) (W x : EuclideanSpace ℝ (Fin n)) :
     (onlineAlgorithmStep p α r z zAct (W, x)).1 =
       W - (α * (inner ℝ W x - r -
-        Finset.univ.sup' Finset.univ_nonempty fun a ↦ inner ℝ W (p.update x (zAct a)))) • x := by
-  rfl
+        Finset.univ.sup' Finset.univ_nonempty
+          fun a ↦ inner ℝ W (p.update x (zAct a)))) • x := by rfl
 
 @[simp]
 lemma onlineAlgorithmStep_snd {𝒜 : Type*} [Fintype 𝒜] [Nonempty 𝒜]
@@ -1256,6 +1268,186 @@ theorem exists_covMatrix_stationary_iid_multivariate_clt {μ : Measure (SeqSpace
         atTop id (fun _ ↦ μ) (multivariateGaussian 0 S) :=
   ⟨TauCeti.covMatrix (μ.map fun z : SeqSpace d ↦ z 0), posSemidef_covMatrix_map hLp,
     fun i ↦ stationary_iid_multivariate_clt hstat hindep hLp i HasLaw.id⟩
+
+/-! ### Repaired Central Limit Theorems for stationary `m`-dependent and `α`-mixing processes -/
+
+/-- Repaired multivariate Central Limit Theorem for stationary `m`-dependent square-integrable
+processes on `(ℝ^d)^ℤ`: the centered `1/√ℓ`-normalized partial sums converge in distribution
+(`TendstoInDistribution`) to a centered multivariate Gaussian with truncated long-run covariance
+matrix `S_{a,b} = ∑_{r=-m}^m Cov_μ(Z_{r,a}, Z_{0,b})` (allowing singular `S`). -/
+theorem stationary_mDependent_multivariate_clt {μ : Measure (SeqSpace d)}
+    [IsProbabilityMeasure μ] (hstat : IsStationaryProcess μ) {m : ℕ}
+    (hmdep : IsMDependentProcess (fun k : ℤ ↦ fun z : SeqSpace d ↦ z k) μ m)
+    (hLp : MemLp (fun z : SeqSpace d ↦ z 0) 2 μ) (i : ℤ)
+    (S : Matrix (Fin d) (Fin d) ℝ)
+    (hS : ∀ a b : Fin d,
+      S a b = ∑ r ∈ Finset.Icc (-(m : ℤ)) (m : ℤ),
+        cov[fun z : SeqSpace d ↦ z r a, fun z : SeqSpace d ↦ z 0 b; μ])
+    {Ω' : Type*} [MeasurableSpace Ω'] {P' : Measure Ω'} [IsProbabilityMeasure P']
+    {Z : Ω' → EuclideanSpace ℝ (Fin d)}
+    (hZ : HasLaw Z (multivariateGaussian 0 S) P') :
+    TendstoInDistribution
+      (fun (ℓ : ℕ) (z : SeqSpace d) ↦
+        (Real.sqrt (ℓ : ℝ))⁻¹ •
+          ∑ k ∈ Finset.range ℓ, (z (i + (k : ℤ)) - ∫ z', z' i ∂μ))
+      atTop Z (fun _ ↦ μ) P' := by
+  let c : EuclideanSpace ℝ (Fin d) := ∫ z', z' i ∂μ
+  let X : ℤ → SeqSpace d → EuclideanSpace ℝ (Fin d) := fun t z ↦ z (i + t - 1) - c
+  have hX_stat := isIntStationaryProcess_shifted_centered hstat i c
+  have hX_mdep := isMDependentProcess_shifted_centered hmdep i c
+  have hX0_ident : IdentDistrib (fun z : SeqSpace d ↦ z (i + (0 : ℤ) - 1))
+      (fun z : SeqSpace d ↦ z 0) μ μ :=
+    identDistrib_eval_of_isStationaryProcess hstat (i + 0 - 1)
+  have hX_Lp : MemLp (X 0) 2 μ :=
+    (hX0_ident.memLp_iff.mpr hLp).sub (memLp_const c)
+  have hX_mean : ∫ z, X 0 z ∂μ = 0 := by
+    have hi_ident := identDistrib_eval_of_isStationaryProcess hstat i
+    have hint : Integrable (fun z : SeqSpace d ↦ z (i + (0 : ℤ) - 1)) μ :=
+      (hX0_ident.memLp_iff.mpr hLp).integrable one_le_two
+    rw [show (fun z : SeqSpace d ↦ X 0 z) = fun z ↦ z (i + (0 : ℤ) - 1) - c from rfl,
+      integral_sub hint (integrable_const c)]
+    simp only [integral_const, probReal_univ, one_smul]
+    rw [hX0_ident.integral_eq, ← hi_ident.integral_eq, sub_self]
+  have hS' : ∀ a b : Fin d,
+      S a b = ∑ r ∈ Finset.Icc (-(m : ℤ)) (m : ℤ),
+        cov[fun z : SeqSpace d ↦ X r z a, fun z : SeqSpace d ↦ X 0 z b; μ] := fun a b ↦ by
+    rw [hS a b]
+    refine Finset.sum_congr rfl fun r _ ↦ ?_
+    exact (cov_shifted_centered_eq hstat hLp i r c a b).symm
+  have hclt := tendstoInDistribution_inv_sqrt_smul_sum_Icc_of_isMDependentProcess
+    hX_stat hX_mdep hX_Lp hX_mean S hS' hZ
+  have hfun :
+      (fun (ℓ : ℕ) (z : SeqSpace d) ↦
+        (Real.sqrt (ℓ : ℝ))⁻¹ • ∑ t ∈ Finset.Icc (1 : ℤ) (ℓ : ℤ), X t z) =
+      fun (ℓ : ℕ) (z : SeqSpace d) ↦
+        (Real.sqrt (ℓ : ℝ))⁻¹ •
+          ∑ k ∈ Finset.range ℓ, (z (i + (k : ℤ)) - ∫ z', z' i ∂μ) := by
+    ext ℓ z j
+    simp only [X, c, sum_Icc_shifted_centered_eq_sum_range]
+  rwa [hfun] at hclt
+
+/-- Existential form of the repaired multivariate Central Limit Theorem for stationary
+`m`-dependent `L²` processes: there exists a symmetric positive-semidefinite covariance matrix `S`
+such that for every shift index `i : ℤ`, normalized centered partial sums converge in distribution
+to `multivariateGaussian 0 S`. -/
+theorem exists_covMatrix_stationary_mDependent_multivariate_clt {μ : Measure (SeqSpace d)}
+    [IsProbabilityMeasure μ] (hstat : IsStationaryProcess μ) {m : ℕ}
+    (hmdep : IsMDependentProcess (fun k : ℤ ↦ fun z : SeqSpace d ↦ z k) μ m)
+    (hLp : MemLp (fun z : SeqSpace d ↦ z 0) 2 μ) :
+    ∃ S : Matrix (Fin d) (Fin d) ℝ, S.PosSemidef ∧
+      ∀ i : ℤ, TendstoInDistribution
+        (fun (ℓ : ℕ) (z : SeqSpace d) ↦
+          (Real.sqrt (ℓ : ℝ))⁻¹ •
+            ∑ k ∈ Finset.range ℓ, (z (i + (k : ℤ)) - ∫ z', z' i ∂μ))
+        atTop id (fun _ ↦ μ) (multivariateGaussian 0 S) := by
+  let S : Matrix (Fin d) (Fin d) ℝ := Matrix.of fun a b ↦
+    ∑ r ∈ Finset.Icc (-(m : ℤ)) (m : ℤ),
+      cov[fun z : SeqSpace d ↦ z r a, fun z : SeqSpace d ↦ z 0 b; μ]
+  have hS : ∀ a b : Fin d,
+      S a b = ∑ r ∈ Finset.Icc (-(m : ℤ)) (m : ℤ),
+        cov[fun z : SeqSpace d ↦ z r a, fun z : SeqSpace d ↦ z 0 b; μ] := fun _ _ ↦ rfl
+  have hX_stat := isIntStationaryProcess_shifted_centered hstat 1 0
+  have hX_stat' : IsIntStationaryProcess (fun k : ℤ ↦ fun z : SeqSpace d ↦ z k) μ := by
+    simpa only [add_sub_cancel_right, sub_zero, add_comm (1 : ℤ)] using hX_stat
+  have hS_psd : S.PosSemidef :=
+    posSemidef_sum_cov_Icc_of_isMDependentProcess hX_stat' hmdep hLp S hS
+  exact ⟨S, hS_psd, fun i ↦
+    stationary_mDependent_multivariate_clt hstat hmdep hLp i S hS HasLaw.id⟩
+
+/-- Long-run covariance matrix `S` for a stationary strongly mixing process on `(ℝ^d)^ℤ`, with
+entries
+`Cov(Z_{0,a}, Z_{0,b}) + ∑_{k ≥ 1} Cov(Z_{0,a}, Z_{k,b}) + ∑_{k ≥ 1} Cov(Z_{0,b}, Z_{k,a})`. -/
+@[expose] noncomputable def alphaMixingCovMatrix
+    (μ : Measure (SeqSpace d)) : Matrix (Fin d) (Fin d) ℝ :=
+  Matrix.of fun a b ↦
+    cov[fun z : SeqSpace d ↦ z 0 a, fun z : SeqSpace d ↦ z 0 b; μ] +
+      ∑' k : ℕ, cov[fun z : SeqSpace d ↦ z 0 a, fun z : SeqSpace d ↦ z ((k : ℤ) + 1) b; μ] +
+      ∑' k : ℕ, cov[fun z : SeqSpace d ↦ z 0 b, fun z : SeqSpace d ↦ z ((k : ℤ) + 1) a; μ]
+
+/-- Definitional equation for `alphaMixingCovMatrix`. -/
+theorem alphaMixingCovMatrix_def (μ : Measure (SeqSpace d)) :
+    alphaMixingCovMatrix μ = Matrix.of fun a b ↦
+      cov[fun z : SeqSpace d ↦ z 0 a, fun z : SeqSpace d ↦ z 0 b; μ] +
+        ∑' k : ℕ, cov[fun z : SeqSpace d ↦ z 0 a, fun z : SeqSpace d ↦ z ((k : ℤ) + 1) b; μ] +
+        ∑' k : ℕ, cov[fun z : SeqSpace d ↦ z 0 b, fun z : SeqSpace d ↦ z ((k : ℤ) + 1) a; μ] :=
+  rfl
+
+@[simp]
+lemma alphaMixingCovMatrix_apply (μ : Measure (SeqSpace d)) (a b : Fin d) :
+    alphaMixingCovMatrix μ a b =
+      cov[fun z : SeqSpace d ↦ z 0 a, fun z : SeqSpace d ↦ z 0 b; μ] +
+        ∑' k : ℕ, cov[fun z : SeqSpace d ↦ z 0 a, fun z : SeqSpace d ↦ z ((k : ℤ) + 1) b; μ] +
+        ∑' k : ℕ, cov[fun z : SeqSpace d ↦ z 0 b, fun z : SeqSpace d ↦ z ((k : ℤ) + 1) a; μ] :=
+  rfl
+
+/-- For a stationary `L¹²(μ)` process on `(ℝ^d)^ℤ` with strong mixing rate `α(n) = O(n⁻⁵)`,
+the long-run covariance matrix `alphaMixingCovMatrix μ` is symmetric positive semidefinite. -/
+theorem posSemidef_alphaMixingCovMatrix {μ : Measure (SeqSpace d)} [IsProbabilityMeasure μ]
+    (hstat : IsStationaryProcess μ) (hLp12 : MemLp (fun z : SeqSpace d ↦ z 0) 12 μ)
+    (hα : (processAlphaMixing (fun k : ℤ ↦ fun z : SeqSpace d ↦ z k) μ) =O[atTop]
+      fun n : ℕ ↦ (n : ℝ) ^ (-5 : ℝ)) :
+    (alphaMixingCovMatrix μ).PosSemidef :=
+  posSemidef_alphaMixingCovMatrix_aux hstat hLp12 hα (alphaMixingCovMatrix μ)
+    (alphaMixingCovMatrix_apply μ)
+
+/-- Repaired multivariate Central Limit Theorem for stationary strongly mixing (`α`-mixing)
+processes on `(ℝ^d)^ℤ` with `L¹²(μ)` marginals and polynomial mixing rate `α(n) = O(n⁻⁵)`:
+the centered `1/√ℓ`-normalized partial sums converge in distribution (`TendstoInDistribution`)
+to a centered multivariate Gaussian with long-run covariance matrix `alphaMixingCovMatrix μ`. -/
+theorem stationary_alphaMixing_multivariate_clt {μ : Measure (SeqSpace d)}
+    [IsProbabilityMeasure μ] (hstat : IsStationaryProcess μ)
+    (hLp12 : MemLp (fun z : SeqSpace d ↦ z 0) 12 μ)
+    (hα : (processAlphaMixing (fun k : ℤ ↦ fun z : SeqSpace d ↦ z k) μ) =O[atTop]
+      fun n : ℕ ↦ (n : ℝ) ^ (-5 : ℝ)) (i : ℤ)
+    {Ω' : Type*} [MeasurableSpace Ω'] {P' : Measure Ω'} [IsProbabilityMeasure P']
+    {Z : Ω' → EuclideanSpace ℝ (Fin d)}
+    (hZ : HasLaw Z (multivariateGaussian 0 (alphaMixingCovMatrix μ)) P') :
+    TendstoInDistribution
+      (fun (ℓ : ℕ) (z : SeqSpace d) ↦
+        (Real.sqrt (ℓ : ℝ))⁻¹ •
+          ∑ k ∈ Finset.range ℓ, (z (i + (k : ℤ)) - ∫ z', z' i ∂μ))
+      atTop Z (fun _ ↦ μ) P' := by
+  have hS_psd := posSemidef_alphaMixingCovMatrix hstat hLp12 hα
+  have hmeas : ∀ ℓ : ℕ,
+      AEMeasurable (fun z : SeqSpace d ↦
+        (Real.sqrt (ℓ : ℝ))⁻¹ •
+          ∑ k ∈ Finset.range ℓ, (z (i + (k : ℤ)) - ∫ z', z' i ∂μ)) μ := fun ℓ ↦ by
+    have hsum :
+        Measurable (fun z : SeqSpace d ↦
+          ∑ k ∈ Finset.range ℓ, (z (i + (k : ℤ)) - ∫ z', z' i ∂μ)) :=
+      Finset.measurable_sum _ fun k _ ↦ (measurable_pi_apply (i + (k : ℤ))).sub measurable_const
+    exact (measurable_const_smul _).comp hsum |>.aemeasurable
+  rw [tendstoInDistribution_multivariateGaussian_iff hS_psd hmeas hZ]
+  intro u
+  have h1d := tendstoInDistribution_shiftedInnerProcess_of_alphaMixing hstat hLp12 hα
+    (alphaMixingCovMatrix μ) (alphaMixingCovMatrix_apply μ) hS_psd i u
+  have hpt :
+      (fun (ℓ : ℕ) (z : SeqSpace d) ↦
+        (Real.sqrt (ℓ : ℝ))⁻¹ * ∑ k ∈ Finset.range ℓ, shiftedInnerProcess μ i u k z) =
+      fun (ℓ : ℕ) (z : SeqSpace d) ↦
+        inner ℝ ((Real.sqrt (ℓ : ℝ))⁻¹ •
+          ∑ k ∈ Finset.range ℓ, (z (i + (k : ℤ)) - ∫ z', z' i ∂μ)) u := by
+    ext ℓ z
+    simp only [shiftedInnerProcess_apply, real_inner_smul_left, sum_inner]
+  simpa only [inner_zero_left, hpt] using h1d
+
+/-- Existential form of the repaired multivariate Central Limit Theorem for stationary `α`-mixing
+processes (`α(n) = O(n⁻⁵)`, `L¹²`): there exists a symmetric positive-semidefinite covariance matrix
+`S` such that for every shift index `i : ℤ`, normalized centered partial sums converge in
+distribution to `multivariateGaussian 0 S`. -/
+theorem exists_covMatrix_stationary_alphaMixing_multivariate_clt {μ : Measure (SeqSpace d)}
+    [IsProbabilityMeasure μ] (hstat : IsStationaryProcess μ)
+    (hLp12 : MemLp (fun z : SeqSpace d ↦ z 0) 12 μ)
+    (hα : (processAlphaMixing (fun k : ℤ ↦ fun z : SeqSpace d ↦ z k) μ) =O[atTop]
+      fun n : ℕ ↦ (n : ℝ) ^ (-5 : ℝ)) :
+    ∃ S : Matrix (Fin d) (Fin d) ℝ, S.PosSemidef ∧
+      ∀ i : ℤ, TendstoInDistribution
+        (fun (ℓ : ℕ) (z : SeqSpace d) ↦
+          (Real.sqrt (ℓ : ℝ))⁻¹ •
+            ∑ k ∈ Finset.range ℓ, (z (i + (k : ℤ)) - ∫ z', z' i ∂μ))
+        atTop id (fun _ ↦ μ) (multivariateGaussian 0 S) :=
+  ⟨alphaMixingCovMatrix μ, posSemidef_alphaMixingCovMatrix hstat hLp12 hα,
+    fun i ↦ stationary_alphaMixing_multivariate_clt hstat hLp12 hα i HasLaw.id⟩
 
 end
 

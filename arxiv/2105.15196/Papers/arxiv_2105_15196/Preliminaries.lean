@@ -22,7 +22,7 @@ import TauCeti.Analysis.ODE.ScalarComparison
 
 Foundational definitions and qualitative stability theorems for scalar autonomous ordinary
 differential equations $y' = f(y)$ and one-step finite difference schemes, formalizing Section 2
-of Hoang (`arXiv:2105.15196v2`).
+of Hoang (`arXiv:2105.15196v3`).
 
 ## Main declarations
 

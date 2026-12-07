@@ -18,7 +18,7 @@ public import Papers.arxiv_2111_01617.PolarInnerProduct
 
 This module formalizes Section 4 (eqs. (4.1)–(4.12)) of I. Marquette and C. Quesne,
 *Algebraic construction of associated functions of nondiagonalizable models with anharmonic
-oscillator complex interaction* (`arXiv:2111.01617v1`), and exports the shared quartic ladder-word
+oscillator complex interaction* (`arXiv:2111.01617v3`), and exports the shared quartic ladder-word
 machinery used for orders `n = 4` and `n = 5`.
 
 ## Main declarations

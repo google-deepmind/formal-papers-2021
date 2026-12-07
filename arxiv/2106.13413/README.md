@@ -1,20 +1,22 @@
 # Is the free locally convex space $L(X)$ nuclear? (`arXiv:2106.13413`)
 
-A Lean 4 formalization of Arkady Leiderman and Vladimir Uspenskij, *"Is the free locally convex space $L(X)$ nuclear?"*, `arXiv:2106.13413v2` (2021-09-12).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+A Lean 4 formalization of Arkady Leiderman and Vladimir Uspenskij, *"Is the free locally convex space $L(X)$ nuclear?"*, `arXiv:2106.13413v3` (2021-09-12).
 
 ## Source & Attribution
 
 - **Title**: *Is the free locally convex space $L(X)$ nuclear?*
 - **Author(s)**: Arkady Leiderman, Vladimir Uspenskij
 - **Copyright**: Copyright © 2021 Arkady Leiderman, Vladimir Uspenskij (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.13413v2 (`arXiv:2106.13413v2`, revised 2021-09-12); arXiv math.GN, math.FA (2021)
+- **Source**: https://arxiv.org/abs/2106.13413v3 (`arXiv:2106.13413v3`, revised 2021-09-12); arXiv math.GN, math.FA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-All definitions, lemmas, facts, propositions, theorems, corollaries, and examples across Sections 1–4 of `arXiv:2106.13413v2` are formalized and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no additional axioms. Section 5 of the paper consists solely of open research problems (Problems 5.1–5.7) rather than proved claims.
+All definitions, lemmas, facts, propositions, theorems, corollaries, and examples across Sections 1–4 of `arXiv:2106.13413v3` are formalized and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no additional axioms. Section 5 of the paper consists solely of open research problems (Problems 5.1–5.7) rather than proved claims.
 
 ## Module Structure
 

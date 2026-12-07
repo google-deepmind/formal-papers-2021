@@ -26,7 +26,7 @@ import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
-# Counterexamples for Compiled Source Discrepancies in `arXiv:2107.01131v1`
+# Counterexamples for Compiled Source Discrepancies in `arXiv:2107.01131v3`
 
 Formalizes concrete, unconditional, standard-Lean-axioms counterexamples refuting each compiled
 source discrepancy in `FLO-neurips-2022-camera-ready.tex`:

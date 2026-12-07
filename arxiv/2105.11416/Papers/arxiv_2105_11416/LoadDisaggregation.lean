@@ -29,7 +29,7 @@ decomposition (`\eqref{eq:disagg_lagrange}`), unconditional strong linear progra
 competitive equilibrium prices, revenue adequacy, cost recovery, flexible nodal price upper bounds,
 the equivalent hub-spoke virtual-link clearing formulation (`\eqref{opt:disagg_vl}`), prosumer
 profit identity, and a concrete non-injectivity witness when a self-shift variable at the hub is
-not excluded, from Sections 2.3–2.4 of Zhang and Zavala (`arXiv:2105.11416v1`).
+not excluded, from Sections 2.3–2.4 of Zhang and Zavala (`arXiv:2105.11416v3`).
 
 ## Main declarations
 

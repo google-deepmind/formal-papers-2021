@@ -1,5 +1,7 @@
 # On the Shorey–Tijdeman Diophantine Equation Involving Terms of Lucas Sequences (`arXiv:2105.01569v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Mahadi Ddamulira, Florian Luca, and Robert Tichy, *"On the Shorey–Tijdeman Diophantine equation involving terms of Lucas sequences"* (`arXiv:2105.01569v2`, 2021-08-18 revision), formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) together with the `PaperLib` Matveev linear-forms-in-logarithms megatheorem (`PaperLib.NumberField.matveev_reducedDegree_linearForm_log`, invoked via `NumberField.bakerWustholz_norm_prod_zpow_sub_one`) for Theorem 1 (`shorey_tijdeman_bound`, `shorey_tijdeman_bound_of_nonzero_at_zero`); Theorems 2, 3, and all Section 3 results are proved solely under standard Lean axioms.
 
 ## Source & Attribution

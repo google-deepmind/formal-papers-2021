@@ -10,6 +10,7 @@ module
    original authors is implied. See README.md.
 -/
 
+public import PaperLib.Optimization.BoxProjection.Basic
 public import PaperLib.Optimization.TrustRegion.ProjectedGradient
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -55,21 +56,23 @@ Formalization of Sections 1.4 and 3 (and Appendix A.5) of He, Zha, and Ye
   `Papers.arxiv_2106_02608.infmaxRegularizer`,
   `Papers.arxiv_2106_02608.hasGradientAt_infmaxRegularizer`,
   `Papers.arxiv_2106_02608.discrete_infmax_le_neg_relaxed`:
-  Capped-simplex relaxation set `U`, binary-encouraging regularizer `R(u) = ∑ i, u_i (1 - u_i)`,
-  and exact relaxation inequality between the discrete influence maximization problem (`eq:im`,
-  `eq:im_control`) and the continuous relaxation (`eq:im_relax`).
+  Capped-simplex relaxation set `U` (reusing `BoxProjection.uniformBoxSimplexSet 0 1 n₀`),
+  binary-encouraging regularizer `R(u) = ∑ i, u_i (1 - u_i)`, and exact relaxation inequality
+  between the discrete influence maximization problem (`eq:im`, `eq:im_control`) and the
+  continuous relaxation (`eq:im_relax`).
 - `Papers.arxiv_2106_02608.cappedSimplex_convex`,
   `Papers.arxiv_2106_02608.cappedSimplex_isBounded`,
   `Papers.arxiv_2106_02608.cappedSimplex_isCompact`,
   `Papers.arxiv_2106_02608.cappedSimplex_nonempty_iff`,
   `Papers.arxiv_2106_02608.exists_unique_cappedSimplex_proj`,
   `Papers.arxiv_2106_02608.cappedSimplexProj`,
+  `Papers.arxiv_2106_02608.cappedSimplexProj_eq_boxSimplexProj`,
   `Papers.arxiv_2106_02608.cappedSimplexProj_nonexpansive`,
   `Papers.arxiv_2106_02608.infmaxPGDStep`,
   `Papers.arxiv_2106_02608.infmaxPGDStep_fixedPoint_iff`:
-  Convexity, boundedness, compactness, canonical `Optimization.metricProj` QP orthogonal
-  projection (`eq:im_qp`), and KKT fixed-point characterization for projected gradient descent
-  (`alg:nmf_infmax`).
+  Convexity, boundedness, compactness, canonical `Optimization.metricProj` and
+  `BoxProjection.boxSimplexProj` QP orthogonal projection (`eq:im_qp`), and KKT fixed-point
+  characterization for projected gradient descent (`alg:nmf_infmax`).
 
 ## Source correspondence
 
@@ -141,7 +144,7 @@ lemma ceFlow_zero (u : EuclideanSpace ℝ (Fin 2)) : ceFlow u 0 = WithLp.toLp 2 
 
 lemma ceFlow_hasDerivAt (u : EuclideanSpace ℝ (Fin 2)) (t : ℝ) :
     HasDerivAt (ceFlow u)
-      (nmfFieldHilbert (fun _ _ (_ : Unit) _ ↦ 0) ceTransMatrix 0 0 () (ceFlow u t)) t := by
+      (nmfFieldHilbert (fun _ _ (_ : ℝ) _ ↦ 0) ceTransMatrix 0 0 0 (ceFlow u t)) t := by
   have hexp : HasDerivAt (fun s : ℝ ↦ Real.exp (-u 0 * s)) (Real.exp (-u 0 * t) * (-u 0)) t := by
     simpa using ((hasDerivAt_id t).const_mul (-u 0)).exp
   have h1 : HasDerivAt (fun s : ℝ ↦ 1 - (1 - u 1) * Real.exp (-u 0 * s))
@@ -169,8 +172,8 @@ lemma ceJacGx_apply (x v : EuclideanSpace ℝ (Fin 2)) (i : Fin 2) :
     ceJacGx x v i = (![0, (1 - x 1) * v 0 - x 0 * v 1] : Fin 2 → ℝ) i := by unfold ceJacGx; rfl
 
 lemma hasFDerivAt_ceGx (x : EuclideanSpace ℝ (Fin 2)) :
-    HasFDerivAt (fun z : EuclideanSpace ℝ (Fin 2) ↦ (nmfFieldHilbert (fun _ _ (_ : Unit) _ ↦ 0)
-      ceTransMatrix 0 0 () (WithLp.toLp 2 (z, 0))).fst) (ceJacGx x) x := by
+    HasFDerivAt (fun z : EuclideanSpace ℝ (Fin 2) ↦ (nmfFieldHilbert (fun _ _ (_ : ℝ) _ ↦ 0)
+      ceTransMatrix 0 0 0 (WithLp.toLp 2 (z, 0))).fst) (ceJacGx x) x := by
   have h1 : HasFDerivAt (fun z : EuclideanSpace ℝ (Fin 2) ↦ z 0 * (1 - z 1))
       (((1 - x 1) : ℝ) • PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 2 ↦ ℝ) 0 -
         (x 0 : ℝ) • PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 2 ↦ ℝ) 1) x := by
@@ -255,8 +258,8 @@ theorem thm_infmax_grad_counterexample (R : EuclideanSpace ℝ (Fin 2) → ℝ)
     {u₀ : EuclideanSpace ℝ (Fin 2)} (hu₀ : u₀ = WithLp.toLp 2 ![1 / 2, 1 / 2])
     (hR : DifferentiableAt ℝ R u₀) (s : ℝ → EuclideanSpace ℝ (Fin 2))
     (hs0 : s 0 = WithLp.toLp 2 ![1, 1]) (hs_ode : ∀ t ∈ Icc (0 : ℝ) 2,
-      HasDerivAt s (((fderiv ℝ (fun z ↦ (nmfFieldHilbert (fun _ _ (_ : Unit) _ ↦ 0)
-        ceTransMatrix 0 0 () (WithLp.toLp 2 (z, (ceFlow u₀ t).snd))).fst)
+      HasDerivAt s (((fderiv ℝ (fun z ↦ (nmfFieldHilbert (fun _ _ (_ : ℝ) _ ↦ 0)
+        ceTransMatrix 0 0 0 (WithLp.toLp 2 (z, (ceFlow u₀ t).snd))).fst)
         (ceFlow u₀ t).fst)†) (s t)) t) :
     ¬ HasGradientAt (fun u ↦ R u - ∑ i : Fin 2, (ceFlow u 2).fst i) (gradient R u₀ - s 2) u₀ := by
   have hs_ode' : ∀ t ∈ Icc (0 : ℝ) 2, HasDerivAt s (((ceJacGx (ceFlow u₀ t).fst)†) (s t)) t :=
@@ -414,6 +417,73 @@ theorem infmax_grad_constant_decoupled_eq_forward {V : Type*} [Fintype V]
     simpa using (M†).le_opNorm (w₁ - w₂)
   exact huniq ⟨le_rfl, hT⟩ |>.trans (by simp [q])
 
+/-- End-to-end `thm:infmax-grad` (`eq:infmax-NMF`) in the decoupled constant-`x`-Jacobian regime:
+when `g (x, h) = (M x + c, g₂ h)` with `g₂` of class `C¹`, the forward sensitivity ODE
+`s'(t) = M† (s t)` with `s(0) = 1` gives the exact gradient `∇ L(u) = ∇ R(u) - s(T)`. -/
+theorem infmax_grad_constant_decoupled {V : Type*} [Fintype V] {T : ℝ} (hT : 0 ≤ T)
+    (M : EuclideanSpace ℝ V →L[ℝ] EuclideanSpace ℝ V) (c : EuclideanSpace ℝ V)
+    {g₂ : EuclideanSpace ℝ V → EuclideanSpace ℝ V} (hg₂ : ContDiff ℝ 1 g₂)
+    {m : EuclideanSpace ℝ V → ℝ → NMFState V}
+    {R : EuclideanSpace ℝ V → ℝ} {u gradR : EuclideanSpace ℝ V}
+    {U₀ : Set (EuclideanSpace ℝ V)} (hU₀ : U₀ ∈ 𝓝 u)
+    (hm0 : ∀ v ∈ U₀, m v 0 = WithLp.toLp 2 (v, 0))
+    (hm_ode : ∀ v ∈ U₀, ∀ t ∈ Icc 0 T,
+      HasDerivAt (m v) (WithLp.toLp 2 (M (m v t).fst + c, g₂ (m v t).snd)) t)
+    (hm_cd : ContDiffOn ℝ 1 (Function.uncurry m) (U₀ ×ˢ [[0, T]]))
+    (hR : HasGradientAt R gradR u)
+    {s : ℝ → EuclideanSpace ℝ V}
+    (hs0 : s 0 = WithLp.toLp 2 (fun _ : V ↦ (1 : ℝ))) (hs_cont : ContinuousOn s (Icc 0 T))
+    (hs_ode : ∀ t ∈ Icc 0 T, HasDerivAt s ((M†) (s t)) t) :
+    HasGradientAt (fun v ↦ R v - ∑ i : V, (m v T).fst i) (gradR - s T) u := by
+  let g : NMFState V → NMFState V := fun z ↦ WithLp.toLp 2 (M z.fst + c, g₂ z.snd)
+  let fstL : NMFState V →L[ℝ] EuclideanSpace ℝ V :=
+    WithLp.fstL 2 ℝ (EuclideanSpace ℝ V) (EuclideanSpace ℝ V)
+  let sndL : NMFState V →L[ℝ] EuclideanSpace ℝ V :=
+    WithLp.sndL 2 ℝ (EuclideanSpace ℝ V) (EuclideanSpace ℝ V)
+  let eL := (WithLp.prodContinuousLinearEquiv 2 ℝ (EuclideanSpace ℝ V)
+    (EuclideanSpace ℝ V)).symm.toContinuousLinearMap
+  have hg_cd : ContDiff ℝ 1 g :=
+    eL.contDiff.comp (((M.comp fstL).contDiff.add contDiff_const).prodMk (hg₂.comp sndL.contDiff))
+  let px : ℝ → EuclideanSpace ℝ V := fun t ↦ s (T - t)
+  have hpxT : px T = WithLp.toLp 2 (fun _ : V ↦ (1 : ℝ)) := by simp [px, hs0]
+  have hpx_cont : ContinuousOn px (Icc 0 T) := hs_cont.comp (continuous_const.sub
+    continuous_id).continuousOn fun t ht ↦ ⟨sub_nonneg.mpr ht.2, sub_le_self T ht.1⟩
+  have hpx_ode : ∀ t ∈ Icc 0 T, HasDerivAt px (-((M†) (px t))) t := fun t ht ↦ by
+    have hsub : HasDerivAt (fun r : ℝ ↦ T - r) (-1) t :=
+      ((hasDerivAt_id t).const_sub T).congr_deriv (by ring)
+    exact ((hs_ode (T - t) ⟨sub_nonneg.mpr ht.2, sub_le_self T ht.1⟩).scomp t hsub).congr_deriv
+      (by simp [px])
+  let p : ℝ → NMFState V := fun t ↦ WithLp.toLp 2 (px t, (0 : EuclideanSpace ℝ V))
+  have hpT : p T = nmfTerminalCostate V := by
+    dsimp [p]
+    rw [nmfTerminalCostate_def, hpxT]
+  have hp_cont : ContinuousOn p (Icc 0 T) :=
+    eL.continuous.comp_continuousOn (hpx_cont.prodMk continuousOn_const)
+  have hp_ode : ∀ t ∈ Ioo 0 T, HasDerivAt p (-(((fderiv ℝ g (m u t))†) (p t))) t := by
+    intro t ht
+    have hDg : HasFDerivAt g
+        (eL.comp ((M.comp fstL).prod ((fderiv ℝ g₂ (m u t).snd).comp sndL))) (m u t) := by
+      refine eL.hasFDerivAt.comp (m u t) ((((M.comp fstL).hasFDerivAt.add
+        (hasFDerivAt_const c (m u t))).congr_fderiv (add_zero _)).prodMk ?_)
+      exact ((hg₂.differentiable one_ne_zero) (m u t).snd).hasFDerivAt.comp (m u t)
+        sndL.hasFDerivAt
+    have hadj : ((fderiv ℝ g (m u t))†) (p t) =
+        WithLp.toLp 2 ((M†) (px t), (0 : EuclideanSpace ℝ V)) := by
+      refine ext_inner_right ℝ fun v ↦ ?_
+      rw [ContinuousLinearMap.adjoint_inner_left, hDg.fderiv]
+      simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.prod_apply, eL, fstL, sndL,
+        WithLp.prod_inner_apply, inner_zero_left, add_zero, p,
+        ContinuousLinearMap.adjoint_inner_left]
+      rfl
+    have hd : HasDerivAt p (WithLp.toLp 2 (-((M†) (px t)), (0 : EuclideanSpace ℝ V))) t :=
+      eL.hasFDerivAt.comp_hasDerivAt t
+        ((hpx_ode t (Ioo_subset_Icc_self ht)).prodMk (hasDerivAt_const t _))
+    refine hd.congr_deriv ?_
+    rw [hadj]
+    apply WithLp.ofLp_injective; ext1 <;> simp
+  have hrep := infmax_grad_repaired hT hU₀ hm0 hm_ode hm_cd hg_cd hR hpT hp_cont hp_ode
+  simpa [p, px] using hrep
+
 end InfluenceMaximization
 
 section CappedSimplex
@@ -421,20 +491,17 @@ section CappedSimplex
 variable {V : Type*} [Fintype V]
 
 /-- Continuous capped-simplex relaxation set `U = {u ∈ [0, 1]^V | ∑_{i ∈ V} u_i = n₀}`
-in `EuclideanSpace ℝ V` (`eq:im_relax`). -/
-def cappedSimplex (n₀ : ℝ) : Set (EuclideanSpace ℝ V) :=
-  {u | (∀ i : V, 0 ≤ u i ∧ u i ≤ 1) ∧ ∑ i : V, u i = n₀}
+in `EuclideanSpace ℝ V` (`eq:im_relax`), reusing `BoxProjection.uniformBoxSimplexSet`. -/
+abbrev cappedSimplex (n₀ : ℝ) : Set (EuclideanSpace ℝ V) :=
+  BoxProjection.uniformBoxSimplexSet 0 1 n₀
 
 lemma cappedSimplex_def (n₀ : ℝ) :
     cappedSimplex (V := V) n₀ =
-      {u | (∀ i : V, 0 ≤ u i ∧ u i ≤ 1) ∧ ∑ i : V, u i = n₀} := by
-  unfold cappedSimplex; rfl
+      {u | (∀ i : V, 0 ≤ u i ∧ u i ≤ 1) ∧ ∑ i : V, u i = n₀} := rfl
 
-@[simp]
 lemma mem_cappedSimplex_iff {n₀ : ℝ} {u : EuclideanSpace ℝ V} :
     u ∈ cappedSimplex (V := V) n₀ ↔
-      (∀ i : V, 0 ≤ u i ∧ u i ≤ 1) ∧ ∑ i : V, u i = n₀ := by
-  unfold cappedSimplex; rfl
+      (∀ i : V, 0 ≤ u i ∧ u i ≤ 1) ∧ ∑ i : V, u i = n₀ := Iff.rfl
 
 /-- Regularizer `R(u) = ∑ i, u i * (1 - u i)` from `eq:im_relax`. -/
 def infmaxRegularizer (u : EuclideanSpace ℝ V) : ℝ := ∑ i : V, u i * (1 - u i)
@@ -546,7 +613,7 @@ theorem thm_infmax_grad_counterexample_nonvacuity :
     ∃ u₀ ∈ cappedSimplex (V := Fin 2) 1, ∃ s : ℝ → EuclideanSpace ℝ (Fin 2),
       s 0 = WithLp.toLp 2 ![1, 1] ∧
       (∀ t ∈ Icc (0 : ℝ) 2, HasDerivAt s (((fderiv ℝ (fun z ↦ (nmfFieldHilbert
-        (fun _ _ (_ : Unit) _ ↦ 0) ceTransMatrix 0 0 ()
+        (fun _ _ (_ : ℝ) _ ↦ 0) ceTransMatrix 0 0 0
         (WithLp.toLp 2 (z, (ceFlow u₀ t).snd))).fst) (ceFlow u₀ t).fst)†) (s t)) t) ∧
       ¬ HasGradientAt (fun u ↦ infmaxRegularizer u - ∑ i : Fin 2, (ceFlow u 2).fst i)
         (gradient infmaxRegularizer u₀ - s 2) u₀ := by
@@ -554,7 +621,7 @@ theorem thm_infmax_grad_counterexample_nonvacuity :
   have hu₀_mem : u₀ ∈ cappedSimplex (V := Fin 2) 1 := mem_cappedSimplex_iff.mpr
     ⟨fun i ↦ by fin_cases i <;> norm_num [u₀], by simp [u₀, Fin.sum_univ_two]; norm_num⟩
   have hs_ode : ∀ t ∈ Icc (0 : ℝ) 2, HasDerivAt ceForwardS (((fderiv ℝ (fun z ↦ (nmfFieldHilbert
-      (fun _ _ (_ : Unit) _ ↦ 0) ceTransMatrix 0 0 ()
+      (fun _ _ (_ : ℝ) _ ↦ 0) ceTransMatrix 0 0 0
       (WithLp.toLp 2 (z, (ceFlow u₀ t).snd))).fst) (ceFlow u₀ t).fst)†) (ceForwardS t)) t :=
     fun t _ ↦ by simpa [(hasFDerivAt_ceGx (ceFlow u₀ t).fst).fderiv] using ceForwardS_ode u₀ rfl t
   exact ⟨u₀, hu₀_mem, ceForwardS, ceForwardS_zero, hs_ode,
@@ -567,7 +634,7 @@ with `u₀ = (1/2, 1/2)`, `T = 2`, `R = infmaxRegularizer`, and the exact backwa
 `HasGradientAt L (∇ R(u₀) - (1 + exp(-1), exp(-1))) u₀`. -/
 theorem infmax_grad_repaired_nonvacuity :
     let g : NMFState (Fin 2) → NMFState (Fin 2) :=
-      fun m ↦ nmfFieldHilbert (fun _ _ (_ : Unit) _ ↦ 0) ceTransMatrix 0 0 () m
+      fun m ↦ nmfFieldHilbert (fun _ _ (_ : ℝ) _ ↦ 0) ceTransMatrix 0 0 0 m
     let u₀ : EuclideanSpace ℝ (Fin 2) := WithLp.toLp 2 ![1 / 2, 1 / 2]
     let p : ℝ → NMFState (Fin 2) := fun t ↦ WithLp.toLp 2
       (WithLp.toLp 2 ![1 + (2 - t) * Real.exp (-1) / 2, Real.exp ((t - 2) / 2)],
@@ -707,47 +774,20 @@ theorem infmax_grad_repaired_nonvacuity :
     hg_cd (hasGradientAt_infmaxRegularizer u₀) hpT hp_cont hp_ode, ?_⟩
   apply WithLp.ofLp_injective; ext i; fin_cases i <;> simp [p]
 
-theorem cappedSimplex_convex (n₀ : ℝ) : Convex ℝ (cappedSimplex (V := V) n₀) := by
-  intro u hu v hv a b ha hb hab
-  have hu' := mem_cappedSimplex_iff.mp hu; have hv' := mem_cappedSimplex_iff.mp hv
-  rw [mem_cappedSimplex_iff]
-  refine ⟨fun i ↦ ?_, ?_⟩
-  · have hui := hu'.1 i; have hvi := hv'.1 i
-    simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; constructor <;> nlinarith
-  · simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, Finset.sum_add_distrib,
-      ← Finset.mul_sum, hu'.2, hv'.2]
-    linear_combination n₀ * hab
+theorem cappedSimplex_convex (n₀ : ℝ) : Convex ℝ (cappedSimplex (V := V) n₀) :=
+  BoxProjection.convex_boxSimplexSet _ _ n₀
 
-theorem cappedSimplex_isClosed (n₀ : ℝ) : IsClosed (cappedSimplex (V := V) n₀) := by
-  have h_eq : cappedSimplex (V := V) n₀ =
-      (⋂ i : V, {u : EuclideanSpace ℝ V | u i ∈ Icc (0 : ℝ) 1}) ∩
-        {u : EuclideanSpace ℝ V | ∑ i : V, u i = n₀} := by
-    ext u
-    simp only [mem_cappedSimplex_iff, mem_inter_iff, mem_iInter, mem_ofPred_eq, mem_Icc,
-      forall_and]
-  rw [h_eq]
-  exact (isClosed_iInter fun i ↦ isClosed_Icc.preimage (PiLp.continuous_apply 2 _ i)).inter
-    (isClosed_singleton.preimage (by fun_prop))
+theorem cappedSimplex_isClosed (n₀ : ℝ) : IsClosed (cappedSimplex (V := V) n₀) :=
+  BoxProjection.isClosed_boxSimplexSet _ _ n₀
 
 theorem cappedSimplex_isComplete (n₀ : ℝ) : IsComplete (cappedSimplex (V := V) n₀) :=
-  (cappedSimplex_isClosed n₀).isComplete
-
-private lemma cappedSimplex_norm_le {n₀ : ℝ} {u : EuclideanSpace ℝ V}
-    (hu : u ∈ cappedSimplex (V := V) n₀) : ‖u‖ ≤ √(Fintype.card V) := by
-  have hsq : ‖u‖ ^ 2 ≤ (√(Fintype.card V)) ^ 2 := by
-    rw [Real.sq_sqrt (Nat.cast_nonneg _), PiLp.norm_sq_eq_of_L2]
-    calc ∑ i : V, ‖u i‖ ^ 2 ≤ ∑ _i : V, (1 : ℝ) := Finset.sum_le_sum fun i _ ↦ by
-          have hi := (mem_cappedSimplex_iff.mp hu).1 i
-          rw [Real.norm_of_nonneg hi.1]; nlinarith [hi.1, hi.2]
-      _ = Fintype.card V := by simp
-  exact Real.le_sqrt_of_sq_le (by simpa [Real.sq_sqrt (Nat.cast_nonneg _)] using hsq)
+  BoxProjection.isComplete_boxSimplexSet _ _ n₀
 
 theorem cappedSimplex_isBounded (n₀ : ℝ) : Bornology.IsBounded (cappedSimplex (V := V) n₀) :=
-  Metric.isBounded_iff_subset_closedBall 0 |>.mpr ⟨√(Fintype.card V), fun _ hu ↦ by
-    simpa [Metric.mem_closedBall, dist_zero_right] using cappedSimplex_norm_le hu⟩
+  BoxProjection.isBounded_boxSimplexSet _ _ n₀
 
 theorem cappedSimplex_isCompact (n₀ : ℝ) : IsCompact (cappedSimplex (V := V) n₀) :=
-  Metric.isCompact_of_isClosed_isBounded (cappedSimplex_isClosed n₀) (cappedSimplex_isBounded n₀)
+  BoxProjection.isCompact_boxSimplexSet _ _ n₀
 
 theorem cappedSimplex_nonempty_of_nat {n₀ : ℕ} (hn : n₀ ≤ Fintype.card V) :
     (cappedSimplex (V := V) (n₀ : ℝ)).Nonempty := by
@@ -756,27 +796,9 @@ theorem cappedSimplex_nonempty_of_nat {n₀ : ℕ} (hn : n₀ ≤ Fintype.card V
 
 theorem cappedSimplex_nonempty_iff {n₀ : ℝ} :
     (cappedSimplex (V := V) n₀).Nonempty ↔ 0 ≤ n₀ ∧ n₀ ≤ Fintype.card V := by
-  constructor
-  · rintro ⟨u, hu⟩; rw [mem_cappedSimplex_iff] at hu
-    refine ⟨hu.2 ▸ Finset.sum_nonneg fun i _ ↦ (hu.1 i).1, hu.2 ▸ ?_⟩
-    calc ∑ i : V, u i ≤ ∑ _i : V, (1 : ℝ) := Finset.sum_le_sum fun i _ ↦ (hu.1 i).2
-      _ = Fintype.card V := by simp
-  · rintro ⟨h0, h1⟩
-    by_cases hV : Fintype.card V = 0
-    · have : IsEmpty V := Fintype.card_eq_zero_iff.mp hV
-      have hn0 : n₀ = 0 := by simp at h1; linarith
-      subst hn0
-      exact ⟨0, mem_cappedSimplex_iff.mpr ⟨fun i ↦ ⟨le_rfl, zero_le_one⟩, by simp⟩⟩
-    · have hVpos : (0 : ℝ) < Fintype.card V := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hV)
-      refine ⟨WithLp.toLp 2 (fun _ : V ↦ n₀ / Fintype.card V), mem_cappedSimplex_iff.mpr ?_⟩
-      exact ⟨fun _ ↦ ⟨div_nonneg h0 hVpos.le, (div_le_one hVpos).mpr h1⟩,
-        by simp [mul_div_cancel₀ _ hVpos.ne']⟩
-
-private lemma norm_sub_sq_expand (z p w : EuclideanSpace ℝ V) :
-    ‖w - z‖ ^ 2 = ‖w - p‖ ^ 2 + ‖p - z‖ ^ 2 - 2 * ⟪z - p, w - p⟫_ℝ := by
-  rw [show w - z = (w - p) - (z - p) by abel, norm_sub_sq_real, norm_sub_rev p z,
-    real_inner_comm (w - p) (z - p)]
-  ring
+  change (BoxProjection.boxSimplexSet (fun _ : V ↦ (0 : ℝ)) (fun _ ↦ 1) n₀).Nonempty ↔ _
+  rw [BoxProjection.boxSimplexSet_nonempty_iff]
+  simp [zero_le_one]
 
 /-- Canonical orthogonal projection `Π_U` onto the capped simplex `U = cappedSimplex V n₀`
 solving the quadratic program in `eq:im_qp` and `alg:nmf_infmax`, defined via
@@ -793,6 +815,19 @@ lemma cappedSimplexProj_def (n₀ : ℝ) :
 lemma cappedSimplexProj_apply (n₀ : ℝ) (z : EuclideanSpace ℝ V) :
     cappedSimplexProj (V := V) n₀ z = Optimization.metricProj (cappedSimplex (V := V) n₀) z := by
   unfold cappedSimplexProj; rfl
+
+/-- On nonempty capped simplices `0 ≤ n₀ ≤ Fintype.card V`, `cappedSimplexProj` coincides with
+`BoxProjection.boxSimplexProj (fun _ ↦ 0) (fun _ ↦ 1) n₀`. -/
+theorem cappedSimplexProj_eq_boxSimplexProj {n₀ : ℝ}
+    (hn0 : 0 ≤ n₀) (hn1 : n₀ ≤ Fintype.card V) (z : EuclideanSpace ℝ V) :
+    cappedSimplexProj (V := V) n₀ z =
+      BoxProjection.boxSimplexProj (fun _ : V ↦ (0 : ℝ)) (fun _ ↦ 1) n₀ z := by
+  have hne : (cappedSimplex (V := V) n₀).Nonempty :=
+    (cappedSimplex_nonempty_iff (V := V)).mpr ⟨hn0, hn1⟩
+  rw [cappedSimplexProj_apply,
+    Optimization.metricProj_eq_hilbertProjection hne
+      (cappedSimplex_isClosed n₀) (cappedSimplex_convex n₀)]
+  exact (BoxProjection.boxSimplexProj_eq_hilbertProjection hne z).symm
 
 lemma cappedSimplexProj_mem {n₀ : ℝ} (hn0 : 0 ≤ n₀) (hn1 : n₀ ≤ Fintype.card V)
     (z : EuclideanSpace ℝ V) :
@@ -813,26 +848,27 @@ theorem cappedSimplexProj_variational_iff {n₀ : ℝ}
 lemma cappedSimplexProj_minimizes_sq {n₀ : ℝ} (hn0 : 0 ≤ n₀) (hn1 : n₀ ≤ Fintype.card V)
     (z : EuclideanSpace ℝ V) {w : EuclideanSpace ℝ V} (hw : w ∈ cappedSimplex (V := V) n₀) :
     ‖cappedSimplexProj (V := V) n₀ z - z‖ ^ 2 ≤ ‖w - z‖ ^ 2 := by
-  have hvi := ((cappedSimplexProj_variational_iff hn0 hn1
-    (cappedSimplexProj_mem hn0 hn1 z)).mp rfl) w hw
-  rw [norm_sub_sq_expand z (cappedSimplexProj (V := V) n₀ z) w]
-  linarith [sq_nonneg ‖w - cappedSimplexProj (V := V) n₀ z‖]
+  have hne : (cappedSimplex (V := V) n₀).Nonempty :=
+    (cappedSimplex_nonempty_iff (V := V)).mpr ⟨hn0, hn1⟩
+  rw [cappedSimplexProj_eq_boxSimplexProj hn0 hn1 z]
+  exact pow_le_pow_left₀ (norm_nonneg _) (BoxProjection.norm_boxSimplexProj_sub_le_norm hne z hw) 2
 
 /-- Unique existence of the orthogonal projection onto `cappedSimplex n₀` (`eq:im_qp`). -/
 theorem exists_unique_cappedSimplex_proj {n₀ : ℝ}
     (hn0 : 0 ≤ n₀) (hn1 : n₀ ≤ Fintype.card V) (z : EuclideanSpace ℝ V) :
     ∃! u ∈ cappedSimplex (V := V) n₀,
       ∀ w ∈ cappedSimplex (V := V) n₀, ‖u - z‖ ^ 2 ≤ ‖w - z‖ ^ 2 := by
-  let p := cappedSimplexProj (V := V) n₀ z
-  have hp_mem : p ∈ cappedSimplex (V := V) n₀ := cappedSimplexProj_mem hn0 hn1 z
-  have hvi : ∀ w ∈ cappedSimplex (V := V) n₀, ⟪z - p, w - p⟫_ℝ ≤ 0 :=
-    (cappedSimplexProj_variational_iff hn0 hn1 hp_mem).mp rfl
-  refine ⟨p, ⟨hp_mem, fun w hw ↦ cappedSimplexProj_minimizes_sq hn0 hn1 z hw⟩,
+  have hne : (cappedSimplex (V := V) n₀).Nonempty :=
+    (cappedSimplex_nonempty_iff (V := V)).mpr ⟨hn0, hn1⟩
+  have heq := cappedSimplexProj_eq_boxSimplexProj (V := V) hn0 hn1 z
+  refine ⟨cappedSimplexProj (V := V) n₀ z,
+    ⟨cappedSimplexProj_mem hn0 hn1 z, fun w hw ↦ cappedSimplexProj_minimizes_sq hn0 hn1 z hw⟩,
     fun u' ⟨hu', hmin'⟩ ↦ ?_⟩
-  have hmin_p := hmin' p hp_mem
-  have hnorm0 : ‖u' - p‖ ^ 2 ≤ 0 := by
-    linarith [norm_sub_sq_expand z p u', hvi u' hu']
-  exact sub_eq_zero.mp (norm_eq_zero.mp (by nlinarith [norm_nonneg (u' - p)]))
+  have hle : ‖u' - z‖ ≤
+      ‖BoxProjection.boxSimplexProj (fun _ : V ↦ (0 : ℝ)) (fun _ ↦ 1) n₀ z - z‖ := by
+    rw [← heq]
+    exact le_of_sq_le_sq (hmin' _ (cappedSimplexProj_mem hn0 hn1 z)) (norm_nonneg _)
+  exact (BoxProjection.eq_boxSimplexProj_of_norm_sub_le hne hu' hle).trans heq.symm
 
 theorem cappedSimplexProj_eq_iff_minimizes_sq {n₀ : ℝ}
     (hn0 : 0 ≤ n₀) (hn1 : n₀ ≤ Fintype.card V) {z u : EuclideanSpace ℝ V}

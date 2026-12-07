@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -20,8 +20,8 @@ import Mathlib.Tactic
 /-!
 # The Farey Graph, Reduced Rationals, Mediants, and Edge Areas
 
-Formalization of Section 1 (``, ``) and Section 2 (``--
-``) of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v1`).
+Formalization of Section 1 ((1.5)) and Section 2 ((2.1)--
+(2.7)) of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v2`).
 
 ## Main declarations
 
@@ -43,30 +43,30 @@ Formalization of Section 1 (``, ``) and Section 2 (``--
 
 ## Source correspondence
 
-- ``: `Papers.arxiv_2105_14537.PosRatPair`,
+- Equation (1.5): `Papers.arxiv_2105_14537.PosRatPair`,
   `Papers.arxiv_2105_14537.posRatSet_eq_sdiff_multiples`.
-- ``: `Papers.arxiv_2105_14537.PosRatPair.orderIsoPosRat`,
+- Equation (2.1): `Papers.arxiv_2105_14537.PosRatPair.orderIsoPosRat`,
   `Papers.arxiv_2105_14537.posRatToPosRealHom`,
   `Papers.arxiv_2105_14537.posRatToPosRealHom_injective`,
   `Papers.arxiv_2105_14537.dense_posRatPair_in_Ioi`,
   `Papers.arxiv_2105_14537.Ioi_subset_closure_posRatPair`.
-- ``: `Papers.arxiv_2105_14537.FareyVertex`,
+- Equation (2.2): `Papers.arxiv_2105_14537.FareyVertex`,
   `Papers.arxiv_2105_14537.FareyVertex.zero`, `Papers.arxiv_2105_14537.FareyVertex.infty`,
   `Papers.arxiv_2105_14537.FareyVertex.eq_zero_or_eq_infty_or_exists_posRatPair`.
-- ``: `Papers.arxiv_2105_14537.FareyVertex.det`,
+- Equation (2.3): `Papers.arxiv_2105_14537.FareyVertex.det`,
   `Papers.arxiv_2105_14537.IsFareyEdge`, `Papers.arxiv_2105_14537.FareyEdge`,
   `Papers.arxiv_2105_14537.fareySimpleGraph`.
-- ``: `Papers.arxiv_2105_14537.fareyParallelogram`,
+- Equation (2.4): `Papers.arxiv_2105_14537.fareyParallelogram`,
   `Papers.arxiv_2105_14537.IsFareyEdge.volume_real_fareyParallelogram`,
   `Papers.arxiv_2105_14537.IsFareyEdge.nat_mem_fareyParallelogram_eq`.
-- ``: `Papers.arxiv_2105_14537.fareyEdgeTriangle`,
+- Equation (2.5): `Papers.arxiv_2105_14537.fareyEdgeTriangle`,
   `Papers.arxiv_2105_14537.IsFareyEdge.volume_real_fareyEdgeTriangle`,
   `Papers.arxiv_2105_14537.IsFareyEdge.nat_mem_fareyEdgeTriangle_eq`.
-- ``: `Papers.arxiv_2105_14537.IsFareyEdge.mediant`,
+- Equation (2.6): `Papers.arxiv_2105_14537.IsFareyEdge.mediant`,
   `Papers.arxiv_2105_14537.IsFareyEdge.left_mediant`,
   `Papers.arxiv_2105_14537.IsFareyEdge.mediant_right`,
   `Papers.arxiv_2105_14537.IsFareyEdge.exists_pos_linear_combination_of_between`.
-- ``: `Papers.arxiv_2105_14537.baseTriangle`,
+- Equation (2.7): `Papers.arxiv_2105_14537.baseTriangle`,
   `Papers.arxiv_2105_14537.volume_real_baseTriangle`.
 
 ## Formalization Notes
@@ -74,7 +74,7 @@ Formalization of Section 1 (``, ``) and Section 2 (``--
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_14537
 
@@ -90,12 +90,16 @@ structure FareyVertex where
   y : ℕ
   /-- Coprimality $\gcd(x, y) = 1$. -/
   coprime : Nat.Coprime x y
-  deriving DecidableEq
 
 namespace FareyVertex
 
+/-- Decidable equality on `FareyVertex` via coordinates `(x, y)`. -/
+instance instDecidableEq : DecidableEq FareyVertex := fun a b ↦
+  decidable_of_iff (a.x = b.x ∧ a.y = b.y)
+    ⟨fun ⟨hx, hy⟩ ↦ FareyVertex.ext hx hy, fun h ↦ by subst h; exact ⟨rfl, rfl⟩⟩
+
 /-- Underlying coordinate pair `(v.x, v.y) : ℕ × ℕ` of a Farey vertex. -/
-def toProd (v : FareyVertex) : ℕ × ℕ := (v.x, v.y)
+@[expose] def toProd (v : FareyVertex) : ℕ × ℕ := (v.x, v.y)
 lemma toProd_def (v : FareyVertex) : v.toProd = (v.x, v.y) := rfl
 @[simp, grind =] lemma toProd_fst (v : FareyVertex) : v.toProd.1 = v.x := rfl
 @[simp, grind =] lemma toProd_snd (v : FareyVertex) : v.toProd.2 = v.y := rfl
@@ -110,17 +114,17 @@ instance instInfinite : Infinite FareyVertex :=
     (fun _ _ h ↦ congrArg y h)
 
 /-- Real planar embedding `(v.x, v.y) : ℝ × ℝ` of a Farey vertex. -/
-def toRealProd (v : FareyVertex) : ℝ × ℝ := (v.x, v.y)
+@[expose] def toRealProd (v : FareyVertex) : ℝ × ℝ := (v.x, v.y)
 lemma toRealProd_def (v : FareyVertex) : v.toRealProd = ((v.x : ℝ), (v.y : ℝ)) := rfl
 @[simp, grind =] lemma toRealProd_fst (v : FareyVertex) : v.toRealProd.1 = v.x := rfl
 @[simp, grind =] lemma toRealProd_snd (v : FareyVertex) : v.toRealProd.2 = v.y := rfl
 
 /-- The boundary vertex $\underline{0} = (1, 0) \in \mathcal{G}_0$. -/
-def zero : FareyVertex := ⟨1, 0, Nat.coprime_one_left 0⟩
+@[expose] def zero : FareyVertex := ⟨1, 0, Nat.coprime_one_left 0⟩
 /-- The boundary vertex $\underline{\infty} = (0, 1) \in \mathcal{G}_0$. -/
-def infty : FareyVertex := ⟨0, 1, (Nat.coprime_zero_left 1).mpr rfl⟩
+@[expose] def infty : FareyVertex := ⟨0, 1, (Nat.coprime_zero_left 1).mpr rfl⟩
 /-- The central vertex $\underline{1} = (1, 1) \in \mathcal{G}_0$. -/
-def one : FareyVertex := ⟨1, 1, Nat.coprime_one_left 1⟩
+@[expose] def one : FareyVertex := ⟨1, 1, Nat.coprime_one_left 1⟩
 
 lemma zero_def : zero = ⟨1, 0, Nat.coprime_one_left 0⟩ := rfl
 lemma infty_def : infty = ⟨0, 1, (Nat.coprime_zero_left 1).mpr rfl⟩ := rfl
@@ -136,7 +140,7 @@ lemma one_def : one = ⟨1, 1, Nat.coprime_one_left 1⟩ := rfl
 instance instInhabited : Inhabited FareyVertex := ⟨one⟩
 
 /-- The $\ell^1$ norm $|v|_1 = x + y$ of a Farey vertex $v = (x, y)$. -/
-def l1Norm (v : FareyVertex) : ℕ := v.x + v.y
+@[expose] def l1Norm (v : FareyVertex) : ℕ := v.x + v.y
 lemma l1Norm_def (v : FareyVertex) : v.l1Norm = v.x + v.y := rfl
 @[simp, grind =] lemma l1Norm_zero : zero.l1Norm = 1 := rfl
 @[simp, grind =] lemma l1Norm_infty : infty.l1Norm = 1 := rfl
@@ -214,7 +218,11 @@ structure PosRatPair where
   y_pos : 0 < y
   /-- Coprimality $\gcd(x, y) = 1$. -/
   coprime : Nat.Coprime x y
-  deriving DecidableEq
+
+/-- Decidable equality on `PosRatPair` via coordinates `(x, y)`. -/
+instance PosRatPair.instDecidableEq : DecidableEq PosRatPair := fun a b ↦
+  decidable_of_iff (a.x = b.x ∧ a.y = b.y)
+    ⟨fun ⟨hx, hy⟩ ↦ PosRatPair.ext hx hy, fun h ↦ by subst h; exact ⟨rfl, rfl⟩⟩
 
 /-- Set characterization of reduced positive rational pairs as $(\mathbb{N}^+ \times \mathbb{N}^+)
 \setminus \mathbb{N}^{++} \bullet (\mathbb{N}^+ \times \mathbb{N}^+)$. -/
@@ -246,7 +254,7 @@ theorem posRatSet_eq_sdiff_multiples :
 namespace PosRatPair
 
 /-- The unit pair $\underline{1} = (1, 1) \in \underline{\mathbb{Q}}^+$. -/
-def one : PosRatPair := ⟨1, 1, Nat.one_pos, Nat.one_pos, Nat.coprime_one_left 1⟩
+@[expose] def one : PosRatPair := ⟨1, 1, Nat.one_pos, Nat.one_pos, Nat.coprime_one_left 1⟩
 lemma one_def : one = ⟨1, 1, Nat.one_pos, Nat.one_pos, Nat.coprime_one_left 1⟩ := rfl
 @[simp, grind =] lemma one_x : one.x = 1 := rfl
 @[simp, grind =] lemma one_y : one.y = 1 := rfl
@@ -255,14 +263,14 @@ lemma one_def : one = ⟨1, 1, Nat.one_pos, Nat.one_pos, Nat.coprime_one_left 1�
 instance instInhabited : Inhabited PosRatPair := ⟨one⟩
 
 /-- The $\ell^1$ norm $|v|_1 = x + y$ of $v = (x, y) \in \underline{\mathbb{Q}}^+$. -/
-def l1Norm (v : PosRatPair) : ℕ := v.x + v.y
+@[expose] def l1Norm (v : PosRatPair) : ℕ := v.x + v.y
 lemma l1Norm_def (v : PosRatPair) : v.l1Norm = v.x + v.y := rfl
 @[simp, grind =] lemma l1Norm_one : one.l1Norm = 2 := rfl
 lemma two_le_l1Norm (v : PosRatPair) : 2 ≤ v.l1Norm := by
   have := v.x_pos; have := v.y_pos; rw [l1Norm_def]; omega
 
 /-- Embedding $\underline{\mathbb{Q}}^+ \hookrightarrow \mathcal{G}_0$. -/
-def toVertex (v : PosRatPair) : FareyVertex := ⟨v.x, v.y, v.coprime⟩
+@[expose] def toVertex (v : PosRatPair) : FareyVertex := ⟨v.x, v.y, v.coprime⟩
 /-- Coercion from `PosRatPair` to `FareyVertex`. -/
 instance instCoeFareyVertex : Coe PosRatPair FareyVertex := ⟨toVertex⟩
 lemma toVertex_def (v : PosRatPair) : v.toVertex = ⟨v.x, v.y, v.coprime⟩ := rfl
@@ -314,7 +322,7 @@ lemma lt_iff {u w : PosRatPair} : u < w ↔ u.y * w.x < u.x * w.y := Iff.rfl
 lemma strictMono_toVertex : StrictMono toVertex := fun _ _ h ↦ h
 
 /-- The positive rational number $y / x \in \mathbb{Q}$ represented by $v = (x, y)$. -/
-def toRat (v : PosRatPair) : ℚ := (v.y : ℚ) / (v.x : ℚ)
+@[expose] def toRat (v : PosRatPair) : ℚ := (v.y : ℚ) / (v.x : ℚ)
 lemma toRat_def (v : PosRatPair) : v.toRat = (v.y : ℚ) / (v.x : ℚ) := rfl
 @[simp, grind =] lemma toRat_one : one.toRat = 1 := by simp [toRat_def]
 lemma toRat_pos (v : PosRatPair) : 0 < v.toRat :=
@@ -329,7 +337,7 @@ lemma toRat_pos (v : PosRatPair) : 0 < v.toRat :=
   exact Rat.den_div_eq_of_coprime (Int.natCast_pos.mpr v.x_pos) (by simpa using v.coprime.symm)
 
 /-- Order isomorphism $\underline{\mathbb{Q}}^+ \simeq_o \{q : \mathbb{Q} // 0 < q\}$. -/
-def orderIsoPosRat : PosRatPair ≃o {q : ℚ // 0 < q} where
+@[expose] def orderIsoPosRat : PosRatPair ≃o {q : ℚ // 0 < q} where
   toFun v := ⟨v.toRat, v.toRat_pos⟩
   invFun q :=
     ⟨q.1.den, q.1.num.natAbs, q.1.den_pos,
@@ -369,7 +377,7 @@ theorem FareyVertex.eq_zero_or_eq_infty_or_exists_posRatPair (u : FareyVertex) :
     · exact Or.inr (Or.inr ⟨⟨u.x, u.y, hx, hy, u.coprime⟩, rfl⟩)
 
 /-- Canonical multiplicative group homomorphism $\mathbb{Q}^+ \hookrightarrow \mathbb{R}^+$. -/
-def posRatToPosRealHom : {q : ℚ // 0 < q} →* {r : ℝ // 0 < r} where
+@[expose] def posRatToPosRealHom : {q : ℚ // 0 < q} →* {r : ℝ // 0 < r} where
   toFun q := ⟨(q.1 : ℝ), Rat.cast_pos.mpr q.2⟩
   map_one' := by ext; simp
   map_mul' a b := by ext; simp
@@ -409,6 +417,7 @@ theorem dense_posRatPair_in_Ioi :
 /-! ### Part 2: Farey Graph Edges $\mathcal{G}_1$, Mediants, Parallelograms, and Triangles -/
 
 /-- Oriented planar determinant $x_- y_+ - y_- x_+ \in \mathbb{Z}$ of two Farey vertices. -/
+@[expose]
 def FareyVertex.det (u w : FareyVertex) : ℤ := (u.x : ℤ) * (w.y : ℤ) - (u.y : ℤ) * (w.x : ℤ)
 lemma FareyVertex.det_def (u w : FareyVertex) :
     u.det w = (u.x : ℤ) * (w.y : ℤ) - (u.y : ℤ) * (w.x : ℤ) := rfl
@@ -422,7 +431,7 @@ lemma FareyVertex.le_iff_det_nonneg {u w : FareyVertex} : u ≤ w ↔ 0 ≤ u.de
 
 /-- Two Farey vertices $(u, w)$ form an oriented Farey edge in $\mathcal{G}_1$ when
 $u.x \cdot w.y - u.y \cdot w.x = 1$. -/
-def IsFareyEdge (u w : FareyVertex) : Prop := u.det w = 1
+@[expose] def IsFareyEdge (u w : FareyVertex) : Prop := u.det w = 1
 lemma isFareyEdge_def (u w : FareyVertex) : IsFareyEdge u w ↔ u.det w = 1 := Iff.rfl
 @[simp, grind =] lemma isFareyEdge_iff {u w : FareyVertex} :
     IsFareyEdge u w ↔ (u.x : ℤ) * (w.y : ℤ) - (u.y : ℤ) * (w.x : ℤ) = 1 := Iff.rfl
@@ -435,7 +444,7 @@ instance instDecidableIsFareyEdge (u w : FareyVertex) : Decidable (IsFareyEdge u
 abbrev FareyEdge : Type := {e : FareyVertex × FareyVertex // IsFareyEdge e.1 e.2}
 
 /-- Undirected simple graph structure on `FareyVertex` generated by `IsFareyEdge`. -/
-def fareySimpleGraph : SimpleGraph FareyVertex where
+@[expose] def fareySimpleGraph : SimpleGraph FareyVertex where
   Adj u w := IsFareyEdge u w ∨ IsFareyEdge w u
   symm := ⟨fun _ _ h ↦ h.symm⟩
   loopless := ⟨fun u h ↦ by rcases h with h | h <;> simp [isFareyEdge_iff, mul_comm] at h⟩
@@ -468,7 +477,7 @@ lemma ne_zero_right {u w : FareyVertex} (h : IsFareyEdge u w) : w ≠ FareyVerte
   ((FareyVertex.zero_le u).trans_lt h.lt).ne'
 
 /-- The mediant $v = u + w = (u.x + w.x, u.y + w.y) \in \underline{\mathbb{Q}}^+$. -/
-def mediant {u w : FareyVertex} (h : IsFareyEdge u w) : PosRatPair where
+@[expose] def mediant {u w : FareyVertex} (h : IsFareyEdge u w) : PosRatPair where
   x := u.x + w.x
   y := u.y + w.y
   x_pos := Nat.add_pos_left h.x_pos_left w.x
@@ -517,7 +526,7 @@ theorem exists_pos_linear_combination_of_between {u w z : FareyVertex} (h : IsFa
 end IsFareyEdge
 
 /-- The parallelogram $P_v = \{t_1 u + t_2 w \mid t_1, t_2 \in [0, 1]\} \subseteq \mathbb{R}^2$. -/
-def fareyParallelogram (u w : FareyVertex) : Set (ℝ × ℝ) :=
+@[expose] def fareyParallelogram (u w : FareyVertex) : Set (ℝ × ℝ) :=
   {p | ∃ t₁ ∈ Set.Icc (0 : ℝ) 1, ∃ t₂ ∈ Set.Icc (0 : ℝ) 1,
     p = (t₁ * u.x + t₂ * w.x, t₁ * u.y + t₂ * w.y)}
 lemma fareyParallelogram_def (u w : FareyVertex) :
@@ -526,7 +535,7 @@ lemma fareyParallelogram_def (u w : FareyVertex) :
 
 /-- The upper half-parallelogram triangle $\Delta_v = \{t_1 u + t_2 w \mid t_1, t_2 \in [0, 1],
 1 \le t_1 + t_2\} \subseteq \mathbb{R}^2$. -/
-def fareyEdgeTriangle (u w : FareyVertex) : Set (ℝ × ℝ) :=
+@[expose] def fareyEdgeTriangle (u w : FareyVertex) : Set (ℝ × ℝ) :=
   {p | ∃ t₁ ∈ Set.Icc (0 : ℝ) 1, ∃ t₂ ∈ Set.Icc (0 : ℝ) 1,
     1 ≤ t₁ + t₂ ∧ p = (t₁ * u.x + t₂ * w.x, t₁ * u.y + t₂ * w.y)}
 lemma fareyEdgeTriangle_def (u w : FareyVertex) :
@@ -535,7 +544,7 @@ lemma fareyEdgeTriangle_def (u w : FareyVertex) :
 
 /-- The base triangle $\Delta_0 = \{(t_1, t_2) \in [0, 1]^2 \mid t_1 + t_2 \le 1\} \subseteq
 \mathbb{R}^2$. -/
-def baseTriangle : Set (ℝ × ℝ) :=
+@[expose] def baseTriangle : Set (ℝ × ℝ) :=
   {p | p.1 ∈ Set.Icc (0 : ℝ) 1 ∧ p.2 ∈ Set.Icc (0 : ℝ) 1 ∧ p.1 + p.2 ≤ 1}
 lemma baseTriangle_def :
     baseTriangle = {p | p.1 ∈ Set.Icc (0 : ℝ) 1 ∧ p.2 ∈ Set.Icc (0 : ℝ) 1 ∧ p.1 + p.2 ≤ 1} := rfl

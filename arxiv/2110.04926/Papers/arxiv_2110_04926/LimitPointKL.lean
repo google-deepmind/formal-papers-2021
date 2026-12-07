@@ -22,7 +22,7 @@ import Mathlib.Topology.MetricSpace.Sequences
 Limit-point set properties and uniformized Kurdyka--Łojasiewicz (`KL`) inequalities on compact
 constant-level sets for both `QuasiAdditiveClass` and `LojasiewiczClass` from Xiao Li, Andre
 Milzarek, and Junwen Qiu, *Convergence of Random Reshuffling Under The Kurdyka-{\L}ojasiewicz
-Inequality* (`arXiv:2110.04926v1`).
+Inequality* (`arXiv:2110.04926v4`).
 
 ## Main declarations
 

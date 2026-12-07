@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 # Non-Convex Picky SGD: Convergence Analysis and High-Probability Amplification
 
 Formalization of Sections 3 and 4 of *Asynchronous Stochastic Optimization Robust to Arbitrary
-Delays* (`arXiv:2106.11879v1`), proving the main non-convex convergence theorem (`\cref{thm:main}`)
+Delays* (`arXiv:2106.11879v2`), proving the main non-convex convergence theorem (`\cref{thm:main}`)
 and its high-probability amplification remark via independent repetitions on product spaces.
 
 ## Main declarations

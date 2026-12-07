@@ -24,7 +24,7 @@ import Mathlib.Analysis.InnerProductSpace.Trace
 
 This module formalizes Section 3 (`\label{sec6}`, lines 733–941) of Angèle Bouley and Claudio
 Landim, *Thermodynamics of nonequilibrium driven diffusive systems in weak contact with boundary
-reservoirs* (`arXiv:2112.01091v1`) under standard Lean axioms:
+reservoirs* (`arXiv:2112.01091v2`) under standard Lean axioms:
 
 1. **Laplacian bridge and scalar-diffusivity mediums** (`laplacian_eq_divergence_gradient`,
    `HasScalarDiffusivity`, `IsDiffusiveMedium.freeEnergySecondDeriv_pos`,

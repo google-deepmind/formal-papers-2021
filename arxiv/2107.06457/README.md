@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2107.06457`
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Dirichlet Series Under Standard Convolutions: Variations on Ramanujan's
 Identity for Odd Zeta Values* (`arXiv:2107.06457`; *The Ramanujan Journal*, 2022).
 
@@ -337,7 +339,7 @@ misprints are summarized in Section 2.
 - **Title**: *Dirichlet Series Under Standard Convolutions: Variations on Ramanujan's Identity for Odd Zeta Values*
 - **Author(s)**: Parth Chavan, Sarth Chavan, Christophe Vignat, Tanay Wakhare
 - **Copyright**: Copyright © 2022 Parth Chavan, Sarth Chavan, Christophe Vignat, Tanay Wakhare (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.06457 (`arXiv:2107.06457`); DOI: https://doi.org/10.1007/s11139-022-00624-x; The Ramanujan Journal
+- **Source**: https://arxiv.org/abs/2107.06457 (`arXiv:2107.06457v3`); DOI: https://doi.org/10.1007/s11139-022-00624-x; The Ramanujan Journal
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

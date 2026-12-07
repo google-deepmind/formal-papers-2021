@@ -27,7 +27,7 @@ import Mathlib.MeasureTheory.Measure.Count
 # Maximum-Degree Bounds, Forest Hat Guessing Number, and Independent-Set Peeling
 
 This module formalizes the foundational hat-guessing tools and intermediate bounds used in
-Peter Bradshaw, *On the hat guessing number and guaranteed subgraphs* (`arXiv:2109.13422v1`),
+Peter Bradshaw, *On the hat guessing number and guaranteed subgraphs* (`arXiv:2109.13422v2`),
 proved under standard Lean axioms:
 
 1. **Coloring characterization, complete graphs, and subgraph monotonicity**:

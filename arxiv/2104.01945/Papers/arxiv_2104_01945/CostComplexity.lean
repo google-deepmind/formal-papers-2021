@@ -54,16 +54,13 @@ continuous-time mean-field cost complexity bounds for single-level SVGD and mult
 
 ## Source correspondence
 
-* `arXiv:2104.01945v1`, Section 3.2: cost growth (`\label{asm:Costs}`), fidelity bias decay
-  (`\label{asm:BiasRate}`), and exponential SVGD KL contraction (`\label{asm:SVGDRate}`).
-* `arXiv:2104.01945v1`, Section 3.3: consecutive-level bias decay (`\label{asm:MLBiasRate}`),
-  single-level SVGD cost complexity (`\label{prop:hificostcomp}`, repaired
-  `\eqref{eq:MLSVGD:SLSVGDCost}`, level choice `\eqref{eq:highfidlevel}`), KL triangle
-  decomposition (`\eqref{eq:kltriangle}`, `\eqref{eq:ConstCL}`), bounded-remainder MLSVGD cost
-  complexity (`\label{prop:mlcostcomp}`, `\eqref{eq:mlcostcomp}`), and fast-remainder MLSVGD
-  cost complexity (`\label{prop:MLSVGD:CostsWithConvergentC}`, `\eqref{eq:MLSVGD:FastC}`).
-* `arXiv:2104.01945v1`, Appendix C (`\label{appdx:kltriangle}`): three-measure Kullback–Leibler
-  identity with remainder.
+* `arXiv:2104.01945v1`, Section 3.2: cost growth (Assumption 1), fidelity bias decay
+  (Assumption 2), and exponential SVGD KL contraction (Assumption 3).
+* `arXiv:2104.01945v1`, Section 3.3: consecutive-level bias decay (Assumption 4), single-level
+  SVGD cost complexity (Proposition 1, repaired Eq. (7), level choice Eq. (9)), KL triangle
+  decomposition (Eq. (12), Eq. (13)), bounded-remainder MLSVGD cost complexity (Proposition 2),
+  and fast-remainder MLSVGD cost complexity (Proposition 3, Eq. (24)).
+* `arXiv:2104.01945v1`, Appendix C: three-measure Kullback–Leibler identity with remainder.
 -/
 
 public section
@@ -79,13 +76,13 @@ section Assumptions
 
 /-- Geometric growth bound on per-level density evaluation costs `c l ≤ c₀ * s ^ (γ * l)` for
 all `1 ≤ l`, with `0 < c₀`, `1 < s`, and `0 < γ`. -/
-def IsCostBounded (c : ℕ → ℝ) (c₀ s γ : ℝ) : Prop :=
+@[expose] def IsCostBounded (c : ℕ → ℝ) (c₀ s γ : ℝ) : Prop :=
   0 < c₀ ∧ 1 < s ∧ 0 < γ ∧ ∀ l : ℕ, 1 ≤ l → 0 ≤ c l ∧ c l ≤ c₀ * s ^ (γ * (l : ℝ))
 
 /-- Uniform initial Kullback–Leibler bound `klDiv μ₀ (πseq l) ≤ k₀` and geometric target bias
 decay `klDiv (πseq l) πtar ≤ k₁ * s ^ (-α * l)` for all `1 ≤ l`, with `1 < s` and
 `0 < α, k₀, k₁`. -/
-def IsBiasConvergent {Θ : Type*} [MeasurableSpace Θ] (μ₀ : ProbabilityMeasure Θ)
+@[expose] def IsBiasConvergent {Θ : Type*} [MeasurableSpace Θ] (μ₀ : ProbabilityMeasure Θ)
     (πseq : ℕ → ProbabilityMeasure Θ) (πtar : ProbabilityMeasure Θ) (s α k₀ k₁ : ℝ) : Prop :=
   1 < s ∧ 0 < α ∧ 0 < k₀ ∧ 0 < k₁ ∧
     ∀ l : ℕ, 1 ≤ l →
@@ -95,7 +92,7 @@ def IsBiasConvergent {Θ : Type*} [MeasurableSpace Θ] (μ₀ : ProbabilityMeasu
 
 /-- Uniform exponential Kullback–Leibler contraction of the level-`l` SVGD flow toward `πseq l`
 at rate `0 < lam` for all `1 ≤ l` and `0 ≤ t`. -/
-def IsSVGDContracting {Θ : Type*} [MeasurableSpace Θ]
+@[expose] def IsSVGDContracting {Θ : Type*} [MeasurableSpace Θ]
     (flow : ℕ → ℝ → ProbabilityMeasure Θ → ProbabilityMeasure Θ)
     (πseq : ℕ → ProbabilityMeasure Θ) (lam : ℝ) : Prop :=
   0 < lam ∧
@@ -106,7 +103,7 @@ def IsSVGDContracting {Θ : Type*} [MeasurableSpace Θ]
 
 /-- Geometric Kullback–Leibler decay between consecutive levels `πseq (l - 1)` and `πseq l`
 for all `1 ≤ l`, with `1 < s`, `0 < α`, and `0 < k₂`. -/
-def IsMLBiasConvergent {Θ : Type*} [MeasurableSpace Θ]
+@[expose] def IsMLBiasConvergent {Θ : Type*} [MeasurableSpace Θ]
     (πseq : ℕ → ProbabilityMeasure Θ) (s α k₂ : ℝ) : Prop :=
   1 < s ∧ 0 < α ∧ 0 < k₂ ∧
     ∀ l : ℕ, 1 ≤ l →
@@ -115,7 +112,7 @@ def IsMLBiasConvergent {Θ : Type*} [MeasurableSpace Θ]
 
 /-- Geometric Kullback–Leibler decay between consecutive levels `πseq (l - 1)` and `πseq l`
 for all `2 ≤ l`, used when `πseq 0` is not anchored to `μ₀`. -/
-def IsMLBiasConvergentFromOne {Θ : Type*} [MeasurableSpace Θ]
+@[expose] def IsMLBiasConvergentFromOne {Θ : Type*} [MeasurableSpace Θ]
     (πseq : ℕ → ProbabilityMeasure Θ) (s α k₂ : ℝ) : Prop :=
   1 < s ∧ 0 < α ∧ 0 < k₂ ∧
     ∀ l : ℕ, 2 ≤ l →

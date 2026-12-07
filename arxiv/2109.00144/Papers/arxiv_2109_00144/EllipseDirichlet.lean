@@ -34,7 +34,7 @@ This module bridges the polar-annulus (`GhizzettiPoisson`) and elliptic-coordina
 ellipse (including across the interfocal segment) and pulls the resulting classical solution back
 to the correlated Dirichlet problem on the disk $C_R$, formalizing the global Cartesian assembly of
 Sections 2–5 of Manfred Marvin Marchione and Enzo Orsingher, *Hitting distribution of a correlated
-planar Brownian motion in a disk* (`arXiv:2109.00144v1`), under standard Lean axioms.
+planar Brownian motion in a disk* (`arXiv:2109.00144v3`), under standard Lean axioms.
 
 Because the Ghizzetti conformal factor degenerates at the focal endpoints
 $(\pm\sqrt{a^2 - b^2}, 0)$ and folds the inner circle $r = q$ two-to-one onto the interfocal
@@ -76,7 +76,7 @@ follows from the compact-to-Hausdorff quotient property of the closed-annulus Gh
 ## Source correspondence
 
 Corresponds to Sections 1–5 of `MarchioneOrsingherManuscript.tex`
-(`arXiv:2109.00144v1`):
+(`arXiv:2109.00144v3`):
 * Correlated disk and canonical-ellipse Dirichlet problems (``,
   ``, ``): `ellipseDirichletSolution`,
   `ellipseDirichletSolution_solves_canonicalEllipse`, `diskCorrelatedSolution`,

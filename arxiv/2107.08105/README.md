@@ -1,5 +1,7 @@
 # Irrotational Stokes Flow in Three Systems of Coordinates
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Eleftherios Protopapas, *Irrotational Stokes flow in three system of
 coordinates* (`arXiv:2107.08105`), carried out under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
@@ -51,7 +53,7 @@ Source analyzed: Eleftherios Protopapas, *Irrotational Stokes flow in three syst
 - **Title**: *Irrotational Stokes flow in three system of coordinates*
 - **Author(s)**: Eleftherios Protopapas
 - **Copyright**: Copyright © 2021 Eleftherios Protopapas (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.08105 (`arXiv:2107.08105`); arXiv math.AP (2021)
+- **Source**: https://arxiv.org/abs/2107.08105 (`arXiv:2107.08105v1`); arXiv math.AP (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
   (https://creativecommons.org/licenses/by/4.0/, legal code:
   https://creativecommons.org/licenses/by/4.0/legalcode)

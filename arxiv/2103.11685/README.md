@@ -1,5 +1,7 @@
 # Stabilization and Blow-Up in the Relativistic Model of Cold Collisional Plasma
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Olga S. Rozanova and Eugeniy V. Chizhonkov, *"Stabilization and blow-up in the relativistic model of cold collisional plasma"* (`arXiv:2103.11685v1`, March 2021), built on Mathlib and TauCeti under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`). Every declaration lives strictly inside `namespace Papers.arxiv_2103_11685`.
 
 ## Source & Attribution

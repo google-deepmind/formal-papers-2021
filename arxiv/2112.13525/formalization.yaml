@@ -24,7 +24,9 @@ sources:
     url: "https://arxiv.org/abs/2112.13525"
     source_category: "arxiv"
     arxiv: "2112.13525"
+    arxiv_version: "v1"
     submitted_date: "2021-12-27"
+    doi: "10.1142/s0219498823501566"
 
 classification:
   arxiv:
@@ -44,9 +46,9 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 

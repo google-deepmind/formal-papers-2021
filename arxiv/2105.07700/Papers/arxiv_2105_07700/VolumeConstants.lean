@@ -12,8 +12,9 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import Mathlib.Data.Nat.Factorial.DoubleFactorial
-public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import Papers.arxiv_2105_07700.MinimalEllipsoid
+
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 /-!
 # Volume Constants $\varkappa_n$, $\sigma_n$, $K_n$, and Corollary 1
@@ -38,8 +39,8 @@ the boundary maximum-point characterization on the minimal ellipsoid $E$.
 
 ## Source correspondence
 
-* Section 3 (`\label{nev_s3}`, formulas for $\varkappa_n$, $\sigma_n$, $K_n$), Corollary 1
-  (`\label{corol_1}`), and the remark following Corollary 1.
+* Section 3 (formulas for $\varkappa_n$, $\sigma_n$, $K_n$), Corollary 1,
+  and the remark following Corollary 1.
 
 ## Formalization notes
 
@@ -51,7 +52,7 @@ the boundary maximum-point characterization on the minimal ellipsoid $E$.
   `volRatioK_two_mul_add_one_source_counterexample`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -67,16 +68,31 @@ $n$-dimensional unit Euclidean ball. -/
 def kappa (n : ℕ) : ℝ :=
   Real.pi ^ ((n : ℝ) / 2) / Real.Gamma ((n : ℝ) / 2 + 1)
 
+/-- Definitional unfolding of `kappa`. -/
+theorem kappa_def (n : ℕ) :
+    kappa n = Real.pi ^ ((n : ℝ) / 2) / Real.Gamma ((n : ℝ) / 2 + 1) := by
+  unfold kappa; rfl
+
 /-- The volume $\sigma_n = \frac{1}{n!} \sqrt{n + 1} \left(\frac{n + 1}{n}\right)^{n/2}$ of a
 regular $n$-simplex inscribed in the unit ball $B_n$. -/
 def sigma (n : ℕ) : ℝ :=
   (1 / (n.factorial : ℝ)) * Real.sqrt ((n : ℝ) + 1) *
     (((n : ℝ) + 1) / (n : ℝ)) ^ ((n : ℝ) / 2)
 
+/-- Definitional unfolding of `sigma`. -/
+theorem sigma_def (n : ℕ) :
+    sigma n = (1 / (n.factorial : ℝ)) * Real.sqrt ((n : ℝ) + 1) *
+      (((n : ℝ) + 1) / (n : ℝ)) ^ ((n : ℝ) / 2) := by
+  unfold sigma; rfl
+
 /-- The universal volume ratio $K_n := \varkappa_n / \sigma_n = \mathrm{vol}(E) /
 \mathrm{vol}(S)$ between the minimal ellipsoid $E$ and any $n$-simplex $S$. -/
 def volRatioK (n : ℕ) : ℝ :=
   kappa n / sigma n
+
+/-- Definitional unfolding of `volRatioK`. -/
+theorem volRatioK_def (n : ℕ) : volRatioK n = kappa n / sigma n := by
+  unfold volRatioK; rfl
 
 theorem kappa_pos (n : ℕ) : 0 < kappa n := by
   unfold kappa
@@ -773,7 +789,7 @@ theorem volume_minimalEllipsoid_eq_volRatioK_mul {n : ℕ} (hn : 1 ≤ n)
 
 -- ## Corollary 1 and Remark after Corollary 1
 
-/-- **Corollary 1** (`\label{corol_1}`): Suppose $S$ is a nondegenerate $n$-simplex ($n \ge 1$) with
+/-- **Corollary 1**: Suppose $S$ is a nondegenerate $n$-simplex ($n \ge 1$) with
 minimal ellipsoid $E$, and $S'$ is an arbitrary regular simplex inscribed into $B_n$. If $P : C(E)
 \to \Pi_1(\mathbb{R}^n)$ and $P' : C(B_n) \to \Pi_1(\mathbb{R}^n)$ are the interpolation
 projectors with nodes at the vertices of $S$ and $S'$ respectively, then

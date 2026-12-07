@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lyuben Lichev, "The giant component after
-   percolation of product graphs", arXiv:2103.07325v2, https://arxiv.org/abs/2103.07325, DOI:
+   percolation of product graphs", arXiv:2103.07325v3, https://arxiv.org/abs/2103.07325, DOI:
    https://doi.org/10.1002/jgt.22758. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ public import PaperLib.Probability.Percolation.ThinningSprinkling
 Foundational graph neighborhoods, probability clamping, Cartesian box-product degree and order
 invariants, edge-isoperimetric and balanced-cut preliminaries, sharp vertex-degree Lipschitz bounds,
 connected subset trimming, greedy vertex-disjoint edge matching, and concrete factor families for
-Lyuben Lichev, *The giant component after percolation of product graphs* (`arXiv:2103.07325v2`,
+Lyuben Lichev, *The giant component after percolation of product graphs* (`arXiv:2103.07325v3`,
 `main.tex`), proved under standard Lean axioms.
 
 ## Main declarations
@@ -48,7 +48,7 @@ Lyuben Lichev, *The giant component after percolation of product graphs* (`arXiv
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2103.07325v2`):
+- `main.tex` (`arXiv:2103.07325v3`):
   - Section 1.2 (lines 124–155), Equation (1): `extNeighborSet`,
     `averageDegree_piBoxProd_of_connected`.
   - Section 2.2 (lines 245–270): Theorem 2.5, Corollary 2.6, Observation 2.7.

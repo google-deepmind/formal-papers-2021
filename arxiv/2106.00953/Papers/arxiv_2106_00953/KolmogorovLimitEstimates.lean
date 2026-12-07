@@ -26,13 +26,13 @@ import TauCeti.Topology.Instances.AddCircle.UnitAddTorus
 # Analytical Estimates and Operator Stability for Appendix A (`arxiv-2106.00953`)
 
 Develops the PDE energy and operator-perturbation estimates used in Appendix A
-(`\label{sec:Limit-K-Flow}`) of `TDFlows-JSCV6.tex`
+(`sec:Limit-K-Flow`) of `TDFlows-JSCV6.tex`
 (`arXiv:2106.00953v1`):
 
 1. **Spatial Poincaré & $v$-independent coercivity**: Fourier-Parseval spatial Poincaré inequality
    on `UnitAddTorus (Fin d)` and `SpaceTimeTorus d`, yielding velocity-independent $L^2$ and $H^1_x$
    a priori bounds for `kolmogorovOp v σ u = f`.
-2. **Compact perturbation `cellK` & Proposition 4.2 (`prop:inverseoperator`)**: general-velocity
+2. **Compact perturbation `cellK` & Proposition 4.4 (`prop:inverseoperator`)**: general-velocity
    embedding `tdKolmogorovGeneralFlow3D`, Fredholm invertibility of `id + cellK v hσ` on `L2Zero d`,
    explicit operator-norm convergence `‖cellK (v^ε) - cellK (v^0)‖ ≤ C * |ε|`, and `L2Zero 3`
    convergence via `inverseOperator_bound_of_tendsto`.
@@ -51,12 +51,15 @@ Develops the PDE energy and operator-perturbation estimates used in Appendix A
   `Papers.«arxiv-2106.00953».liftToTorus_kolmogorovOp_coeffs`,
   `Papers.«arxiv-2106.00953».kolmogorov_prop4_2_L2_tendsto`
 
-## Source correspondence & errata
+## Source correspondence
 
 * Compiled source `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`),
-  Appendix A (`\label{sec:Limit-K-Flow}`, line 1050 invoking Proposition 4.2
+  Appendix A (`sec:Limit-K-Flow`, line 1050 invoking Proposition 4.4
   `prop:inverseoperator`).
-* Errata: None.
+
+## Formalization notes
+
+None.
 -/
 
 public section
@@ -345,7 +348,7 @@ lemma norm_sq_liftToTorus_eq {d : ℕ} {u : SpaceTimeTorus d → ℝ}
 
 end PoincareAndCoercivity
 
-/-! ### 2. `cellK` Perturbation and Proposition 4.2 Bridge -/
+/-! ### 2. `cellK` Perturbation and Proposition 4.4 Bridge -/
 
 section CellKPerturbation
 
@@ -372,14 +375,12 @@ def cellK {d : ℕ} (v : GeneralVelocityField d) {σ : ℝ} (hσ : σ ≠ 0) :
 
 /-- Definitional unfolding of `cellK`. -/
 theorem cellK_def {d : ℕ} (v : GeneralVelocityField d) {σ : ℝ} (hσ : σ ≠ 0) :
-    cellK v hσ = (projZeroCLM d).comp ((cellAdvL0Inv v hσ).comp (L2Zero d).subtypeL) := by
-  rfl
+    cellK v hσ = (projZeroCLM d).comp ((cellAdvL0Inv v hσ).comp (L2Zero d).subtypeL) := by rfl
 
 /-- Pointwise evaluation of `cellK`. -/
 @[simp] theorem cellK_apply {d : ℕ} (v : GeneralVelocityField d) {σ : ℝ} (hσ : σ ≠ 0)
     (w : L2Zero d) :
-    cellK v hσ w = projZeroCLM d (cellAdvL0Inv v hσ w.1) := by
-  rfl
+    cellK v hσ w = projZeroCLM d (cellAdvL0Inv v hσ w.1) := by rfl
 
 /-- Compactness of `cellK v hσ` on `L2Zero d`. -/
 theorem isCompactOperator_cellK {d : ℕ} (v : GeneralVelocityField d) {σ : ℝ} (hσ : σ ≠ 0) :
@@ -914,7 +915,7 @@ private theorem sol_l2Zero_eq {d : ℕ} (v : GeneralVelocityField d) {σ : ℝ} 
   simpa only [mFourierCoeff_toLp_vol,
     show (⇑uC : UnitAddTorus (Fin (d + 1)) → ℂ) = liftToTorus u from rfl] using hcoeff
 
-/-- **Proposition 4.2 (`prop:inverseoperator`) application for `(1050)`**: for any smooth spatial
+/-- **Proposition 4.4 (`prop:inverseoperator`) application (line 1050)**: for any smooth spatial
 mean-zero source $f$, if $u_\varepsilon$ solves $\mathcal{L}^\varepsilon u_\varepsilon = -f$
 with zero spatial mean for every $\varepsilon$, then $(I + K_{\mathbf{v}^\varepsilon})^{-1}$
 converges to $(I + K_{\mathbf{v}^0})^{-1}$ via `inverseOperator_bound_of_tendsto`, giving

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Liwei Zhang, Yule Zhang, Jia Wu, Xiantao
    Xiao, "Solving Stochastic Optimization with Expectation Constraints Efficiently by a
-   Stochastic Augmented Lagrangian-Type Algorithm", arXiv:2106.11577v1,
+   Stochastic Augmented Lagrangian-Type Algorithm", arXiv:2106.11577v3,
    https://arxiv.org/abs/2106.11577. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -39,7 +39,7 @@ Core definitions, measurability and convexity properties, unique subproblem mini
 stochastic linearized proximal method of multipliers (SLPMM) primal-dual iterates, and convergence
 constants for Liwei Zhang, Yule Zhang, Jia Wu, and Xiantao Xiao, *Solving Stochastic Optimization
 with Expectation Constraints Efficiently by a Stochastic Augmented Lagrangian-Type Algorithm*
-(`arXiv:2106.11577v1`).
+(`arXiv:2106.11577v3`).
 
 ## Main declarations
 

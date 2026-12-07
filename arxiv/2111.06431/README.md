@@ -1,5 +1,7 @@
 # Stabilization for Euler–Bernoulli Beam Equation with a Local Degenerated Kelvin–Voigt Damping (`arXiv:2111.06431v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Fathi Hassine, *Stabilization for Euler-Bernoulli beam equation with a local degenerated Kelvin-Voigt damping* (`arXiv:2111.06431v1`, `Beam_KV.tex`, Figure `DecayRateBeam.pdf`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
@@ -58,14 +60,14 @@ During formalization of `arXiv:2111.06431v1` (`Beam_KV.tex`), seven minor statem
 - `Papers/arxiv_2111_06431/BeamSemigroup.lean` — Invertibility `0 ∈ ρ(𝒜)` and `1 ∈ ρ(𝒜)`, m-dissipativity of `𝒜`, Lumer–Phillips contraction semigroup `e^{t𝒜}`, classical Cauchy problem existence and uniqueness (`(2.2)`, `beamCauchyProblem_exists_unique`, `beamSemigroup_unique`), and the energy dissipation derivative law `E'(t) = -∫_0^1 a(x) |v''(x, t)|² dx`.
 - `Papers/arxiv_2111_06431/StepanovHardy.lean` — Second-order interval Sobolev carrier `IsInH2Interval` (with `Sobolev.W22Complex` bridges), Stepanov's weighted Hardy inequality (`Lemma 3.1`) bridged to `PaperLib.MeasureTheory.Integral.TwoWeightHardy.FiniteInterval`, and counterexamples for `2K` and swapped limits.
 - `Papers/arxiv_2111_06431/HardyInterpolation.lean` — Power-weighted Hardy inequalities on `(0, 1)` (`Lemma 3.2` for `α ≠ 1`, `Lemma 3.3` for `0 ≤ α ≤ 2`), interval `H²` interpolation inequality (`Lemma 3.4`), and missing-parentheses counterexample.
-- `Papers/arxiv_2111_06431/BeamWeightedHardy.lean` — Applications of weighted Hardy inequalities to `H₀²(-1, 1; ℂ)` elements and `a(x)`-weighted second derivatives (`(4.27)`, `(4.29)`, `(4.52)`, `(4.78)`).
+- `Papers/arxiv_2111_06431/BeamWeightedHardy.lean` — Applications of weighted Hardy inequalities to `H₀²(-1, 1; ℂ)` elements and `a(x)`-weighted second derivatives (`(4.27)`, `(4.29)`, `(4.52)`).
 - `Papers/arxiv_2111_06431/ContradictionEstimates.lean` — Complex conjugation symmetry `λ ↦ -λ`, damping dissipation bounds (`(4.6)`, `(4.16)`), and kinetic/potential energy equipartition (`(4.18)`–`(4.20)`).
-- `Papers/arxiv_2111_06431/InterfaceEstimates.lean` — Uniform left-interval multiplier identity (`(4.17)`) and right-interval tail bound (`(4.76)`).
+- `Papers/arxiv_2111_06431/InterfaceEstimates.lean` — Uniform left-interval multiplier identity (`(4.17)`) and right-interval tail bound (`(4.77)`).
 - `Papers/arxiv_2111_06431/InterfacePointBounds.lean` — Simultaneous selection of `ξ ∈ [λ^{-δ}/2, λ^{-δ}]` controlling `|v(ξ)| + |v'(ξ)| + |M(ξ)| + |M'(ξ)|` (`(4.32)`–`(4.37)`, `(4.39)`).
 - `Papers/arxiv_2111_06431/RiccatiEquations.lean` — Riccati-transformed variables `z_n^±`, Volterra integral representation (`(4.21)`–`(4.60)`), double-integral kernel estimates (`(4.48)`–`(4.59)`), and `(4.21)`/`(4.26)` kernel counterexample (`riccati_literal_psbkv16_counterexample`).
 - `Papers/arxiv_2111_06431/RiccatiKernelBounds.lean` — Piecewise boundary-layer integral bounds for `(1 + λ² a(s)²)^{-p}` (`(4.41)`–`(4.47)`).
 - `Papers/arxiv_2111_06431/RiccatiVolterra.lean` — Picard/Neumann-series contraction solver (`(4.62)`–`(4.64)`), interface trace bounds for `|v(0)|`, `|M'(0)|`, `|M(0)|` (`(4.66)`–`(4.72)`), and `(4.62)` Volterra contraction counterexample (`isValidDelta_volterra_contraction_counterexample`).
-- `Papers/arxiv_2111_06431/RightHeadBound.lean` — Twice-integrated pairing bound on `(0, ξ)` (`(4.77)`–`(4.81)`).
+- `Papers/arxiv_2111_06431/RightHeadBound.lean` — Twice-integrated pairing bound on `(0, ξ)` (`(4.78)`–`(4.83)`).
 - `Papers/arxiv_2111_06431/DecayRateOptimization.lean` — Piecewise decay rate `decayRate` (`τ(α)` on `(0, 5)`, `Figure 1`), admissibility constraints (`(5.1)`–`(5.2)`), Cases 1–4 witnesses for `γ = 2/τ(α) + ε`, and infimum optimality `γ ≥ 2/τ(α)`.
 - `Papers/arxiv_2111_06431/ResolventEstimates.lean` — High-frequency imaginary-axis resolvent lower bound (`(4.41)`–`(5.1)`).
 - `Papers/arxiv_2111_06431/FixedFreqInterface.lean` — Fixed-frequency interior sampling point selection and Volterra Riccati interface trace bounds at `x = 0` for `ω₀ > 0` (`(4.32)`–`(4.39)`).

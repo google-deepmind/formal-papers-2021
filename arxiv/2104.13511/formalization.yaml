@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2104.13511"
     source_category: "arxiv"
     arxiv: "2104.13511"
+    arxiv_version: "v2"
     submitted_date: "2021-04-27"
     updated_date: "2021-04-29"
     venue: "Lectures Notes in Computer Science, Computability in Europe, 2021"

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: J. van Waaij, B. J. K. Kleijn, "Uncertainty
    quantification and testing in a stochastic block model with two unequal communities",
-   arXiv:2105.08478 (v1), https://arxiv.org/abs/2105.08478. Original paper copyright (c) 2021 the
+   arXiv:2105.08478 (v2), https://arxiv.org/abs/2105.08478. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 Formalizes the hierarchical prior normal form, the folded independent Bernoulli(`r`) prior
 (including its uniform specialization at `r = 1 / 2` and its pushforward bridge to
 `ProbabilityTheory.binomial`), and the uniform-on-class-size prior on the identifiable parameter
-space $\Theta_n$ for the planted bisection model (`arXiv:2105.08478v1`), together with their
+space $\Theta_n$ for the planted bisection model (`arXiv:2105.08478v2`), together with their
 normalization identities and pairwise prior-ratio bounds under standard Lean axioms.
 
 While the generic display Eq. (5) (`withmorepriors.tex:633-638`) writes
@@ -52,7 +52,7 @@ and Example 3.3 (`withmorepriors.tex:667-669`) include the homogeneous stratum $
 ## Source correspondence
 
 - `withmorepriors.tex`, Section 3 and
-  Appendix B.3, `arXiv:2105.08478v1`.
+  Appendix B.3, `arXiv:2105.08478v2`.
 
 ## Formalization Notes
 

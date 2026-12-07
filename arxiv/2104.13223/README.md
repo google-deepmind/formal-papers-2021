@@ -1,10 +1,12 @@
 # An Elementary Proof of Ramanujan's Identity for Odd Zeta Values
 
-Lean 4 formalization of Sarth Chavan's article *An elementary proof of Ramanujan's identity for odd zeta values* (`arXiv:2104.13223v1`, `2021-04-26`). All declarations live in `namespace Papers.arxiv_2104_13223`.
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Sarth Chavan's article *An elementary proof of Ramanujan's identity for odd zeta values* (`arXiv:2104.13223v4`, `2021-04-26`). All declarations live in `namespace Papers.arxiv_2104_13223`.
 
 ## Formalization Notes
 
-Three minor statement or intermediate-display discrepancies in `arXiv:2104.13223v1` (`2021-04-26`)—the imaginary-integer poles $i(\mathbb{Z} \setminus \{0\})$ omitted from the domain of Proposition 2.2 (``), a cancelling missing factor of $2$ on the boundary term $-B_{4m}/(4m)!$ in intermediate displays `` and `` of Section 3, and a squared coefficient $\alpha^2 m^2$ in place of $\alpha m^2$ in the unnumbered index-swap display preceding `` in Section 4—are documented with formal counterexamples and amended statements in `## Formalization Notes`. None of these affect Proposition 1.2 (``) or Theorem 1.1 (``), both of which hold verbatim as stated.
+Three minor statement or intermediate-display discrepancies in `arXiv:2104.13223v4` (`2021-04-26`)—the imaginary-integer poles $i(\mathbb{Z} \setminus \{0\})$ omitted from the domain of Proposition 2.2 (``), a cancelling missing factor of $2$ on the boundary term $-B_{4m}/(4m)!$ in intermediate displays `` and `` of Section 3, and a squared coefficient $\alpha^2 m^2$ in place of $\alpha m^2$ in the unnumbered index-swap display preceding `` in Section 4—are documented with formal counterexamples and amended statements in `## Formalization Notes`. None of these affect Proposition 1.2 (``) or Theorem 1.1 (``), both of which hold verbatim as stated.
 
 All citations below refer to compiled `main.tex` corresponding to **Sarth Chavan, *An elementary proof of Ramanujan's identity for odd zeta values*, `arXiv:2104.13223v1` (`2021-04-26`)**. Later revisions of `arXiv:2104.13223`, if any, may adjust equation numbering or address these typographical details. Neither of the main results—Theorem 1.1 (``, Eq. ``) and Proposition 1.2 (``, Eq. ``)—is affected; both hold verbatim as stated in the paper.
 
@@ -12,7 +14,7 @@ All citations below refer to compiled `main.tex` corresponding to **Sarth Chavan
 
 ### 1. Domain of the Complex Mittag-Leffler Expansion for $\coth(\pi x)$
 
-- **Compiled source location (`arXiv:2104.13223v1`, `2021-04-26`)**: Section 2, Proposition 2.2 (``, Eq. ``), `main.tex`, lines 248–255.
+- **Compiled source location (`arXiv:2104.13223v4`, `2021-04-26`)**: Section 2, Proposition 2.2 (``, Eq. ``), `main.tex`, lines 248–255.
 - **Note**: Proposition 2.2 states that for $x \in \mathbb{C} \setminus \{0\}$,
   $$\coth(\pi x) = \frac{1}{\pi x} + \frac{2x}{\pi}\sum_{k=1}^\infty \frac{1}{x^2 + k^2}.$$
   At every nonzero imaginary integer $x = n i$ ($n \in \mathbb{Z} \setminus \{0\}$), however, $\sinh(\pi n i) = i \sin(\pi n) = 0$ while $\cosh(\pi n i) = \cos(\pi n) = (-1)^n \ne 0$, so $\coth(\pi x)$ has a simple pole and the $k = \lvert n \rvert$ summand has vanishing denominator $x^2 + k^2 = -n^2 + n^2 = 0$ (matching Gradshteyn–Ryzhik 1.421.4, which excludes $\pi x \in i\pi\mathbb{Z}$, i.e., $x \in i\mathbb{Z}$).
@@ -27,7 +29,7 @@ All citations below refer to compiled `main.tex` corresponding to **Sarth Chavan
 
 ### 2. Boundary Term Factor of $2$ in Intermediate Section 3 Displays `` and ``
 
-- **Compiled source location (`arXiv:2104.13223v1`, `2021-04-26`)**: Section 3, Eq. (3.4) (``, lines 304–306) and Eq. (3.5) (``, line 308), `main.tex`.
+- **Compiled source location (`arXiv:2104.13223v4`, `2021-04-26`)**: Section 3, Eq. (3.4) (``, lines 304–306) and Eq. (3.5) (``, line 308), `main.tex`.
 - **Note**: Both intermediate displays write $-\frac{B_{4m}}{(4m)!}$ for the boundary term where the true coefficient is $-\frac{2 B_{4m}}{(4m)!}$:
   - In Eq. ``, Euler's formula gives $\zeta(4m) = (2\pi)^{4m}\frac{(-1)^{2m-1} B_{4m}}{2(4m)!} = 2^{4m-1}\pi^{4m}\bigl(-\frac{B_{4m}}{(4m)!}\bigr) = 2^{4m-2}\pi^{4m}\bigl(-\frac{2 B_{4m}}{(4m)!}\bigr)$.
   - In Eq. ``, splitting $\sum_{k=0}^{2m} \frac{(-1)^{k-1} B_{2k} B_{4m-2k}}{(2k)!(4m-2k)!}$ for $m \ge 1$ into the two endpoints $k \in \{0, 2m\}$, the midpoint $k = m$, and the pairs $\{k, 2m - k\}$ ($1 \le k \le m - 1$) contributes $-\frac{B_{4m}}{(4m)!}$ from $k = 0$ and another $-\frac{B_{4m}}{(4m)!}$ from $k = 2m$, summing to $-\frac{2 B_{4m}}{(4m)!}$.
@@ -42,7 +44,7 @@ All citations below refer to compiled `main.tex` corresponding to **Sarth Chavan
 
 ### 3. Exponent on $\alpha$ in the Unnumbered Index-Swap Display Preceding ``
 
-- **Compiled source location (`arXiv:2104.13223v1`, `2021-04-26`)**: Section 4, unnumbered display immediately preceding Eq. (4.8) (``), `main.tex`, line 363.
+- **Compiled source location (`arXiv:2104.13223v4`, `2021-04-26`)**: Section 4, unnumbered display immediately preceding Eq. (4.8) (``), `main.tex`, line 363.
 - **Note**: Using $\alpha\beta = \pi^2$ and then relabeling $k \leftrightarrow m$, line 363 writes
   $$\sum_{k=1}^\infty \sum_{m=1}^\infty \frac{1}{m^{2n}(\alpha^2 k^2 + m^2 \pi^2)} = \frac{1}{\alpha}\sum_{k=1}^\infty \sum_{m=1}^\infty \frac{1}{m^{2n}(\alpha k^2 + \beta m^2)} = \frac{1}{\alpha}\sum_{k=1}^\infty \sum_{m=1}^\infty \frac{1}{k^{2n}(\alpha^2 m^2 + \beta k^2)},$$
   where the final denominator prints $\alpha^2 m^2 + \beta k^2$ instead of $\alpha m^2 + \beta k^2$. Whenever $\alpha \ne 1$ (with $\alpha, \beta > 0$, $\alpha\beta = \pi^2$, $n \ge 1$), every summand with $\alpha^2 m^2 + \beta k^2$ is strictly smaller (for $\alpha > 1$) or strictly larger (for $0 < \alpha < 1$) than the corresponding summand with $\alpha m^2 + \beta k^2$.
@@ -57,7 +59,7 @@ All citations below refer to compiled `main.tex` corresponding to **Sarth Chavan
 - **Title**: *An elementary proof of Ramanujan's identity for odd zeta values*
 - **Author**: Sarth Chavan (Euler Circle, Palo Alto, California 94306)
 - **Copyright**: Copyright © 2021 Sarth Chavan (retained under the Creative Commons Attribution 4.0 International license; no separate copyright notice line appears in the compiled TeX source)
-- **Source**: https://arxiv.org/abs/2104.13223 — formalized from `arXiv:2104.13223v1` (submitted `2021-04-26`, primary classification `math.NT`, MSC 2020 `11M06`;main.tex`). Note that the staged source corresponds to version `v1` (`2021-04-26`); later arXiv revisions, if any, may revise equation numbering or typographical details.
+- **Source**: https://arxiv.org/abs/2104.13223 — formalized from `arXiv:2104.13223v4` (submitted `2021-04-26`, primary classification `math.NT`, MSC 2020 `11M06`;main.tex`). Note that the staged source corresponds to version `v1` (`2021-04-26`); later arXiv revisions, if any, may revise equation numbering or typographical details.
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`), https://creativecommons.org/licenses/by/4.0/ (full legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: The original work is licensed on an "as-is" basis without warranties or conditions of any kind, as set out in Section 5 of CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: The Lean 4 files `Papers/arxiv_2104_13223.lean` and `Papers/arxiv_2104_13223/*.lean`, together with `README.md`, are an AI-generated mathematical formalization adapted from `arXiv:2104.13223v1`, translating its definitions, propositions, theorems, and proofs into Lean 4 and recording formalization notes on minor display slips in `## Formalization Notes`. No endorsement by, or affiliation with, the original author is implied.

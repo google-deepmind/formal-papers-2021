@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tristan Deleu, Yoshua Bengio, "Structured
-   Sparsity Inducing Adaptive Optimizers for Deep Learning", arXiv:2102.03869 (v1),
+   Sparsity Inducing Adaptive Optimizers for Deep Learning", arXiv:2102.03869 (v2),
    https://arxiv.org/abs/2102.03869. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -50,7 +50,7 @@ This module formalizes:
 
 ## Source correspondence
 
-Anchored to `main.tex` (`arXiv:2102.03869v1`):
+Anchored to `main.tex` (`arXiv:2102.03869v2`):
 - `\label{alg:minimization-loss}`, `\label{alg:minimization-composite-loss}` (Section 4 &
   Appendix C): `adaptiveLossStep`, `proxGenStep`, `proxGenStep_zero_penalty`.
 - `\label{tab:optimizers}` (Appendix C.1, Table 3): `sgdPrecond`, `heavyBallMomentumUpdate`,

@@ -22,6 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2112.13766"
     source_category: "arxiv"
     arxiv: "2112.13766"
+    arxiv_version: "v6"
     doi: "10.1216/rmj.2024.54.1511"
     venue: "Rocky Mountain J. Math. 54 (5), 1511-1526, (October 2024)"
 

@@ -1,5 +1,7 @@
 # Permutations of Counters on a Table (`arXiv:2112.04965v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Samuel Korsky's paper *"Permutations of counters on a table"* (`arXiv:2112.04965v2`). All definitions, lemmas, claims, corollaries, and theorems from the compiled preprint (Sections 1–6) are formalized with zero `sorry`s under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), and Section 1 Footnote 1's unshifted reduction claim is documented in `## Formalization Notes` with compiling counterexamples and amended statements.
 
 ## Formalization Notes

@@ -30,7 +30,7 @@ Burnett and Schaub (`arXiv:2112.02678v1`), building on `KeplerianOrbit` and `Kep
 - Jordan eigenvector matrix `Vmat` and inverse `VmatInv` realizing `keplerSphericalConstants`,
   Jordan eigenstructure `LambdaXs *ᵥ vMode i = 0` (`i < 5`) and `LambdaXs *ᵥ vMode 5 = vMode 4`,
   equivalence of the no-drift modal condition `c₆ = 0` with linearized `δa = 0`, and compiling
-  counterexample to the `c₁` subscript omission in `\label{c123sph}`.
+  counterexample to the `c₁` subscript omission in Eq. (25a).
 - Full modal decomposition `keplerMode` / `keplerModalState`, initial-state recovery
   `keplerModalState_self`, rectilinear along-track mode 1 (`keplerMode_zero_eq`), in-plane /
   out-of-plane decoupling (`keplerMode_outOfPlane_planar_zero`,
@@ -41,43 +41,43 @@ Burnett and Schaub (`arXiv:2112.02678v1`), building on `KeplerianOrbit` and `Kep
 
 ## Main declarations
 
-- `Papers.«arxiv-2112.02678».KeplerChiefOrbit.Vmat`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.VmatInv`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.vMode`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.keplerSphericalConstants`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.LambdaXs_mulVec_vMode_of_lt_five`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.LambdaXs_mulVec_vMode_five`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.Vmat_mulVec_keplerSphericalConstants`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.keplerSphericalConstants_drift_eq_zero_iff_linear_da`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.counterexample_kepler_c1_typo`.
-- `Papers.«arxiv-2112.02678».KeplerChiefOrbit.keplerMode`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.keplerModalState`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.keplerModalState_self`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.keplerMode_zero_eq`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.keplerMode_outOfPlane_planar_zero`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.keplerMode_inPlane_outOfPlane_zero`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.modeFiveCenter`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.keplerMode_four_circle`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.keplerMode_five_eq`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.keplerModalState_x_eq_of_eq_ne_zero`.
-- `Papers.«arxiv-2112.02678».KeplerChiefOrbit.A_lvlh_theta`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.Gc`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.hasDerivAt_Gc`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.hasDerivAt_FmatInv_mul_Pxs`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.hasDerivAt_keplerMode`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.hasDerivAt_keplerModalState`.
-- `Papers.«arxiv-2112.02678».eccentricInclinedWitness`,
-  `Papers.«arxiv-2112.02678».eccentricInclinedWitness_properties`.
+- `Papers.arxiv_2112_02678.KeplerChiefOrbit.Vmat`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.VmatInv`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.vMode`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.keplerSphericalConstants`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.LambdaXs_mulVec_vMode_of_lt_five`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.LambdaXs_mulVec_vMode_five`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.Vmat_mulVec_keplerSphericalConstants`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.keplerSphericalConstants_drift_eq_zero_iff_linear_da`,
+  `Papers.arxiv_2112_02678.counterexample_kepler_c1_typo`.
+- `Papers.arxiv_2112_02678.KeplerChiefOrbit.keplerMode`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.keplerModalState`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.keplerModalState_self`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.keplerMode_zero_eq`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.keplerMode_outOfPlane_planar_zero`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.keplerMode_inPlane_outOfPlane_zero`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.modeFiveCenter`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.keplerMode_four_circle`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.keplerMode_five_eq`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.keplerModalState_x_eq_of_eq_ne_zero`.
+- `Papers.arxiv_2112_02678.KeplerChiefOrbit.aLvlhTheta`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.Gc`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.hasDerivAt_Gc`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.hasDerivAt_FmatInv_mul_Pxs`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.hasDerivAt_keplerMode`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.hasDerivAt_keplerModalState`.
+- `Papers.arxiv_2112_02678.eccentricInclinedWitness`,
+  `Papers.arxiv_2112_02678.eccentricInclinedWitness_properties`.
 
 ## Source correspondence
 
 Read against `Burnett_JGCD_arXiv_winter2021.tex`
 (`arXiv:2112.02678v1`):
-- Section 2.1 (`\label{VforRmatSph}`, `\label{c123sph}`, `\label{xModalSol_Msph}`, line 332):
+- Section 2.1 (Eq. (23), Eq. (25), Eq. (17), line 332):
   `Vmat`, `VmatInv`, `keplerSphericalConstants`, `LambdaXs_mulVec_vMode_of_lt_five`,
   `LambdaXs_mulVec_vMode_five`, `keplerModalState_self`, `keplerMode_five_eq`,
   `counterexample_kepler_c1_typo`.
-- Section 4.1 (`\label{table:RO_params}`, lines 688, 713--745): `keplerMode_zero_eq`,
+- Section 4.1 (Table 1, lines 688, 713--745): `keplerMode_zero_eq`,
   `keplerMode_outOfPlane_planar_zero`, `keplerMode_inPlane_outOfPlane_zero`,
   `keplerMode_four_circle`, `keplerSphericalConstants_drift_eq_zero_iff_linear_da`,
   `keplerModalState_x_eq_of_eq_ne_zero`.
@@ -106,7 +106,7 @@ section JordanAndConstants
 
 variable (o : KeplerChiefOrbit)
 
-/-- Jordan eigenvector matrix `[V_{R_{x_s}}]` of `[Λ_{x_s}]` (Eq. `\label{VforRmatSph}`). -/
+/-- Jordan eigenvector matrix `[V_{R_{x_s}}]` of `[Λ_{x_s}]` (Eq. (23)). -/
 noncomputable def Vmat : Matrix (Fin 6) (Fin 6) ℝ := Matrix.of fun i j ↦
   if i.1 = 0 ∧ j.1 = 4 then (2 * o.R21 * o.a / o.gamma) * o.A0 * o.C0 * o.gamma * o.a
   else if i.1 = 1 ∧ j.1 = 0 then 1
@@ -217,7 +217,7 @@ theorem LambdaXs_mulVec_vMode_five (hμ : 0 < o.μ) (ha : 0 < o.a) (he_nonneg : 
   rw [hlam, o.GsMat_θ₀_mulVec_vMode4 hμ ha he_nonneg he_lt]
 
 /-- Fundamental solution constants `(c₁, ..., c₆)` in terms of initial spherical relative
-coordinates `(δr₀, θ_{r,0}, φ_{r,0}, δṙ₀, θ̇_{r,0}, φ̇_{r,0})` (Eq. `\label{c123sph}`). -/
+coordinates `(δr₀, θ_{r,0}, φ_{r,0}, δṙ₀, θ̇_{r,0}, φ̇_{r,0})` (Eq. (25)). -/
 noncomputable def keplerSphericalConstants (xs0 : Fin 6 → ℝ) : Fin 6 → ℝ := fun i ↦
   if i.1 = 0 then -(o.vt0 / (o.vr0 * o.r0)) * xs0 0 + xs0 1 else if i.1 = 1 then xs0 2
   else if i.1 = 2 then (1 / o.C0) * (((1 - o.r0 / o.p) * o.vt0 / o.vr0) * xs0 0 + o.C0 * xs0 3)
@@ -312,14 +312,14 @@ theorem VmatInv_mul_Vmat (hμ : 0 < o.μ) (ha : 0 < o.a) (he_nonneg : 0 ≤ o.e)
   mul_eq_one_comm.mp (o.Vmat_mul_VmatInv hμ ha he_nonneg he_lt hvr0)
 
 /-- Exact recovery of initial spherical relative state from `keplerSphericalConstants`
-(Eq. `\label{c123sph}`). -/
+(Eq. (25)). -/
 theorem Vmat_mulVec_keplerSphericalConstants (hμ : 0 < o.μ) (ha : 0 < o.a) (he_nonneg : 0 ≤ o.e)
     (he_lt : o.e < 1) (hvr0 : o.vr0 ≠ 0) (xs0 : Fin 6 → ℝ) :
     o.Vmat *ᵥ o.keplerSphericalConstants xs0 = xs0 := by
   rw [← o.VmatInv_mulVec hμ ha he_nonneg he_lt, Matrix.mulVec_mulVec,
     o.Vmat_mul_VmatInv hμ ha he_nonneg he_lt hvr0, Matrix.one_mulVec]
 
-/-- Exact recovery of modal constants from `[V_{R_{x_s}}] c` (Eq. `\label{c123sph}`). -/
+/-- Exact recovery of modal constants from `[V_{R_{x_s}}] c` (Eq. (25)). -/
 theorem keplerSphericalConstants_Vmat_mulVec (hμ : 0 < o.μ) (ha : 0 < o.a) (he_nonneg : 0 ≤ o.e)
     (he_lt : o.e < 1) (hvr0 : o.vr0 ≠ 0) (c : Fin 6 → ℝ) :
     o.keplerSphericalConstants (o.Vmat *ᵥ c) = c := by
@@ -337,7 +337,7 @@ theorem Vmat_inv_eq (hμ : 0 < o.μ) (ha : 0 < o.a) (he_nonneg : 0 ≤ o.e) (he_
     (hvr0 : o.vr0 ≠ 0) : o.Vmat⁻¹ = o.VmatInv :=
   Matrix.inv_eq_right_inv (o.Vmat_mul_VmatInv hμ ha he_nonneg he_lt hvr0)
 
-/-- Literal formula from `\label{c123sph}` (`arXiv:2112.02678v1` line 301) using a general
+/-- Literal formula from Eq. (25a) (`arXiv:2112.02678v1` line 301) using a general
 radius `r` instead of `o.r0` in the `c₁` coefficient. -/
 noncomputable def keplerSphericalConstantsTypo (r : ℝ) (xs0 : Fin 6 → ℝ) : Fin 6 → ℝ := fun i ↦
   if i.1 = 0 then -(o.vt0 / (o.vr0 * r)) * xs0 0 + xs0 1
@@ -424,13 +424,13 @@ section ModalSolutionsAndGeometry
 variable (o : KeplerChiefOrbit)
 
 /-- The `i`-th linearly mapped spherical fundamental modal solution `ψᵢ(θ)` in Cartesian LVLH
-coordinates (Eq. `\label{xModalSol_Msph}`). -/
+coordinates (Eq. (17)). -/
 noncomputable def keplerMode (i : Fin 6) (θ : ℝ) : Fin 6 → ℝ :=
   if i.1 < 5 then o.FmatInv θ *ᵥ (o.Pxs θ *ᵥ o.vMode i)
   else o.FmatInv θ *ᵥ (o.Pxs θ *ᵥ ((θ - o.θ₀) • o.vMode 4 + o.vMode 5))
 
 /-- Full eccentric Keplerian spherical-to-Cartesian modal state `x_{c(s)}(θ)`
-(Eq. `\label{xModalSol_Msph}`). -/
+(Eq. (17)). -/
 noncomputable def keplerModalState (c : Fin 6 → ℝ) (θ : ℝ) : Fin 6 → ℝ :=
   (∑ i ∈ ({0, 1, 2, 3, 4} : Finset (Fin 6)), c i • (o.FmatInv θ *ᵥ (o.Pxs θ *ᵥ o.vMode i))) +
     c 5 • (o.FmatInv θ *ᵥ (o.Pxs θ *ᵥ ((θ - o.θ₀) • o.vMode 4 + o.vMode 5)))
@@ -451,7 +451,7 @@ theorem keplerModalState_eq_sum (c : Fin 6 → ℝ) (θ : ℝ) :
   rw [keplerModalState_def, Fin.sum_univ_six]; simp [keplerMode_def, Finset.sum_insert]; abel
 
 /-- Decomposition of the drift mode `ψ₆(θ)` (`i = 5`) into a secularly scaled mode 5 plus a
-periodic vector term (`\label{xModalSol_Msph}`, line 332). -/
+periodic vector term (Eq. (17), line 332). -/
 theorem keplerMode_five_eq (θ : ℝ) :
     o.keplerMode 5 θ =
       (θ - o.θ₀) • o.keplerMode 4 θ + o.FmatInv θ *ᵥ (o.Pxs θ *ᵥ o.vMode 5) := by
@@ -803,7 +803,7 @@ variable (o : KeplerChiefOrbit)
 
 /-- Linearized eccentric Keplerian LVLH plant matrix in argument of latitude `θ`,
 `[A_LVLH,θ(θ)] = (1 / θ̇(θ)) [A_LVLH(θ)]`. -/
-noncomputable def A_lvlh_theta (θ : ℝ) : Matrix (Fin 6) (Fin 6) ℝ :=
+noncomputable def aLvlhTheta (θ : ℝ) : Matrix (Fin 6) (Fin 6) ℝ :=
   let td := o.thetaDot θ; let r3 := (o.radius θ) ^ 3
   Matrix.of fun i j ↦
     if i.1 = 0 ∧ j.1 = 3 then 1 / td else if i.1 = 1 ∧ j.1 = 4 then 1 / td
@@ -814,8 +814,8 @@ noncomputable def A_lvlh_theta (θ : ℝ) : Matrix (Fin 6) (Fin 6) ℝ :=
     else if i.1 = 4 ∧ j.1 = 1 then td - o.μ / (r3 * td) else if i.1 = 4 ∧ j.1 = 3 then -2
     else if i.1 = 5 ∧ j.1 = 2 then -o.μ / (r3 * td) else 0
 
-/-- Entrywise evaluation of `A_lvlh_theta`. -/
-@[simp, grind =] lemma A_lvlh_theta_apply (θ : ℝ) (i j : Fin 6) : o.A_lvlh_theta θ i j =
+/-- Entrywise evaluation of `aLvlhTheta`. -/
+@[simp, grind =] lemma aLvlhTheta_apply (θ : ℝ) (i j : Fin 6) : o.aLvlhTheta θ i j =
     let td := o.thetaDot θ; let r3 := (o.radius θ) ^ 3
     if i.1 = 0 ∧ j.1 = 3 then 1 / td else if i.1 = 1 ∧ j.1 = 4 then 1 / td
     else if i.1 = 2 ∧ j.1 = 5 then 1 / td
@@ -868,7 +868,7 @@ private lemma Gc_eq_GcClosed (hμ : 0 < o.μ) (ha : 0 < o.a) (he_nonneg : 0 ≤ 
 /-- Exact matrix differential equation for the QNS-to-Cartesian Jacobian `[G_c(θ)]`:
 `d[G_c]/dθ = [A_LVLH,θ(θ)] [G_c(θ)] - [G_c(θ)] [A_{δoe}(θ)]`. -/
 theorem hasDerivAt_Gc (hμ : 0 < o.μ) (ha : 0 < o.a) (he_nonneg : 0 ≤ o.e) (he_lt : o.e < 1)
-    (θ : ℝ) : HasDerivAt o.Gc (o.A_lvlh_theta θ * o.Gc θ - o.Gc θ * o.Adoe θ) θ := by
+    (θ : ℝ) : HasDerivAt o.Gc (o.aLvlhTheta θ * o.Gc θ - o.Gc θ * o.Adoe θ) θ := by
   have hp_ne := o.p_ne_zero ha (by linarith) he_lt
   have hh_ne := o.h_ne_zero hμ ha (by linarith) he_lt
   have hr_ne := o.radius_ne_zero ha he_nonneg he_lt θ
@@ -887,7 +887,7 @@ theorem hasDerivAt_Gc (hμ : 0 < o.μ) (ha : 0 < o.a) (he_nonneg : 0 ≤ o.e) (h
   rw [hfun]
   refine hasDerivAt_pi.mpr fun i ↦ hasDerivAt_pi.mpr fun j ↦ ?_
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_six, A_lvlh_theta_apply,
+    simp only [Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_six, aLvlhTheta_apply,
       Adoe_apply, GcClosed, Matrix.of_apply, Fin.isValue, Fin.val_zero, Fin.val_one, Fin.val_two,
       show ((3 : Fin 6).1) = 3 from rfl, show ((4 : Fin 6).1) = 4 from rfl,
       show ((5 : Fin 6).1) = 5 from rfl, and_self, and_false, false_and, ↓reduceIte,
@@ -996,7 +996,7 @@ theorem hasDerivAt_FmatInv_mul_Pxs (hμ : 0 < o.μ) (ha : 0 < o.a) (he_nonneg : 
     (he_lt : o.e < 1) (hinc : Real.sin o.inc ≠ 0) (hq1 : o.q1 ≠ 0) {θ : ℝ}
     (hcos : Real.cos (θ / 2) ≠ 0) :
     HasDerivAt (fun x ↦ o.FmatInv x * o.Pxs x)
-      (o.A_lvlh_theta θ * (o.FmatInv θ * o.Pxs θ) - (o.FmatInv θ * o.Pxs θ) * o.LambdaXs) θ := by
+      (o.aLvlhTheta θ * (o.FmatInv θ * o.Pxs θ) - (o.FmatInv θ * o.Pxs θ) * o.LambdaXs) θ := by
   have hGcP := hasDerivAt_matrix_mul (o.hasDerivAt_Gc hμ ha he_nonneg he_lt θ)
     (o.hasDerivAt_Pdoe ha he_nonneg he_lt hq1 hcos)
   have hC : HasDerivAt (fun _ : ℝ ↦ (o.GsMat o.θ₀)⁻¹) 0 θ :=
@@ -1010,9 +1010,9 @@ theorem hasDerivAt_FmatInv_mul_Pxs (hμ : 0 < o.μ) (ha : 0 < o.a) (he_nonneg : 
   have hGs_inv : (o.GsMat o.θ₀)⁻¹ * o.GsMat o.θ₀ = 1 := by
     rw [o.GsMat_inv_eq hμ ha he_nonneg he_lt hinc, o.GsMatInv_mul_GsMat hμ ha he_nonneg he_lt hinc]
   have h0 : o.FmatInv θ * o.Pxs θ = o.Gc θ * o.Pdoe θ * (o.GsMat o.θ₀)⁻¹ := congrFun hfun θ
-  have hmat : (((o.A_lvlh_theta θ * o.Gc θ - o.Gc θ * o.Adoe θ) * o.Pdoe θ +
+  have hmat : (((o.aLvlhTheta θ * o.Gc θ - o.Gc θ * o.Adoe θ) * o.Pdoe θ +
       o.Gc θ * (o.Adoe θ * o.Pdoe θ - o.Pdoe θ * o.LambdaDoe)) * (o.GsMat o.θ₀)⁻¹ +
-      o.Gc θ * o.Pdoe θ * 0) = o.A_lvlh_theta θ * (o.FmatInv θ * o.Pxs θ) -
+      o.Gc θ * o.Pdoe θ * 0) = o.aLvlhTheta θ * (o.FmatInv θ * o.Pxs θ) -
       (o.FmatInv θ * o.Pxs θ) * o.LambdaXs := by
     rw [h0]
     simp only [Matrix.mul_zero, add_zero, sub_mul, add_mul, mul_sub, Matrix.mul_assoc,
@@ -1025,7 +1025,7 @@ relative-motion ODE `dψᵢ/dθ = [A_LVLH,θ(θ)] ψᵢ(θ)`. -/
 theorem hasDerivAt_keplerMode (hμ : 0 < o.μ) (ha : 0 < o.a) (he_nonneg : 0 ≤ o.e)
     (he_lt : o.e < 1) (hinc : Real.sin o.inc ≠ 0) (hq1 : o.q1 ≠ 0) (i : Fin 6) {θ : ℝ}
     (hcos : Real.cos (θ / 2) ≠ 0) :
-    HasDerivAt (o.keplerMode i) (o.A_lvlh_theta θ *ᵥ o.keplerMode i θ) θ := by
+    HasDerivAt (o.keplerMode i) (o.aLvlhTheta θ *ᵥ o.keplerMode i θ) θ := by
   have hM := o.hasDerivAt_FmatInv_mul_Pxs hμ ha he_nonneg he_lt hinc hq1 hcos
   by_cases hlt : i.1 < 5
   · have hfun : o.keplerMode i = fun x ↦ (o.FmatInv x * o.Pxs x) *ᵥ o.vMode i := by
@@ -1154,7 +1154,7 @@ requiring `cos (θ / 2) ≠ 0`) and solves `dψᵢ/dθ = [A_LVLH,θ(θ)] ψᵢ(�
 theorem hasDerivAt_keplerMode_of_lt_five (hμ : 0 < o.μ) (ha : 0 < o.a) (he_nonneg : 0 ≤ o.e)
     (he_lt : o.e < 1) (hinc : Real.sin o.inc ≠ 0) (hq1 : o.q1 ≠ 0) {i : Fin 6} (hlt : i.1 < 5)
     (θ : ℝ) :
-    HasDerivAt (o.keplerMode i) (o.A_lvlh_theta θ *ᵥ o.keplerMode i θ) θ := by
+    HasDerivAt (o.keplerMode i) (o.aLvlhTheta θ *ᵥ o.keplerMode i θ) θ := by
   let u := o.GsMatInv o.θ₀ *ᵥ o.vMode i
   have hu0 : u 0 = 0 := o.GsMatInv_mulVec_vMode_zero_of_lt_five hμ ha he_nonneg he_lt hinc hlt
   have hfun : o.keplerMode i = fun x ↦ o.Gc x *ᵥ (o.Pdoe x *ᵥ u) := by
@@ -1164,18 +1164,18 @@ theorem hasDerivAt_keplerMode_of_lt_five (hμ : 0 < o.μ) (ha : 0 < o.a) (he_non
   rw [hfun]
   refine (hasDerivAt_matrix_mulVec (o.hasDerivAt_Gc hμ ha he_nonneg he_lt θ)
     (o.hasDerivAt_Pdoe_mulVec_of_zero he_nonneg he_lt hq1 hu0 θ)).congr_deriv ?_
-  have hmat : ((o.A_lvlh_theta θ * o.Gc θ - o.Gc θ * o.Adoe θ) * o.Pdoe θ +
+  have hmat : ((o.aLvlhTheta θ * o.Gc θ - o.Gc θ * o.Adoe θ) * o.Pdoe θ +
       o.Gc θ * (o.Adoe θ * o.Pdoe θ - o.Pdoe θ * o.LambdaDoe)) * o.GsMatInv o.θ₀ =
-      o.A_lvlh_theta θ * (o.Gc θ * o.Pdoe θ * o.GsMatInv o.θ₀) -
+      o.aLvlhTheta θ * (o.Gc θ * o.Pdoe θ * o.GsMatInv o.θ₀) -
       (o.FmatInv θ * o.Pxs θ * o.LambdaXs) := by
     simp only [sub_mul, add_mul, mul_sub, Matrix.mul_assoc, Pxs_def, Gc_def, LambdaXs_def,
       o.GsMat_inv_eq hμ ha he_nonneg he_lt hinc]
     rw [← Matrix.mul_assoc (o.GsMatInv o.θ₀) (o.GsMat o.θ₀),
       o.GsMatInv_mul_GsMat hμ ha he_nonneg he_lt hinc, Matrix.one_mul]
     abel
-  have hcollapse : (o.A_lvlh_theta θ * o.Gc θ - o.Gc θ * o.Adoe θ) *ᵥ (o.Pdoe θ *ᵥ u) +
+  have hcollapse : (o.aLvlhTheta θ * o.Gc θ - o.Gc θ * o.Adoe θ) *ᵥ (o.Pdoe θ *ᵥ u) +
       o.Gc θ *ᵥ ((o.Adoe θ * o.Pdoe θ - o.Pdoe θ * o.LambdaDoe) *ᵥ u) =
-      (((o.A_lvlh_theta θ * o.Gc θ - o.Gc θ * o.Adoe θ) * o.Pdoe θ +
+      (((o.aLvlhTheta θ * o.Gc θ - o.Gc θ * o.Adoe θ) * o.Pdoe θ +
         o.Gc θ * (o.Adoe θ * o.Pdoe θ - o.Pdoe θ * o.LambdaDoe)) * o.GsMatInv o.θ₀) *ᵥ
       o.vMode i := by
     simp only [u, Matrix.mulVec_mulVec, ← Matrix.add_mulVec, Matrix.mul_assoc, add_mul]
@@ -1191,7 +1191,7 @@ for **every** `θ : ℝ` without branch-cut restrictions. -/
 theorem hasDerivAt_keplerModalState_of_drift_eq_zero (hμ : 0 < o.μ) (ha : 0 < o.a)
     (he_nonneg : 0 ≤ o.e) (he_lt : o.e < 1) (hinc : Real.sin o.inc ≠ 0) (hq1 : o.q1 ≠ 0)
     {c : Fin 6 → ℝ} (hc5 : c 5 = 0) (θ : ℝ) :
-    HasDerivAt (o.keplerModalState c) (o.A_lvlh_theta θ *ᵥ o.keplerModalState c θ) θ := by
+    HasDerivAt (o.keplerModalState c) (o.aLvlhTheta θ *ᵥ o.keplerModalState c θ) θ := by
   have hfun : o.keplerModalState c =
       fun x ↦ ∑ i ∈ ({0, 1, 2, 3, 4} : Finset (Fin 6)), c i • o.keplerMode i x := by
     funext x
@@ -1203,7 +1203,7 @@ theorem hasDerivAt_keplerModalState_of_drift_eq_zero (hμ : 0 < o.μ) (ha : 0 < 
   have hsum : HasDerivAt
       (fun x ↦ ∑ i ∈ ({0, 1, 2, 3, 4} : Finset (Fin 6)), c i • o.keplerMode i x)
       (∑ i ∈ ({0, 1, 2, 3, 4} : Finset (Fin 6)),
-        c i • (o.A_lvlh_theta θ *ᵥ o.keplerMode i θ)) θ :=
+        c i • (o.aLvlhTheta θ *ᵥ o.keplerMode i θ)) θ :=
     hasDerivAt_pi.mpr fun j ↦ by
       simpa only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using
         HasDerivAt.fun_sum fun i hi ↦
@@ -1219,12 +1219,12 @@ linearized eccentric Keplerian relative-motion ODE `dx/dθ = [A_LVLH,θ(θ)] x(�
 theorem hasDerivAt_keplerModalState (hμ : 0 < o.μ) (ha : 0 < o.a) (he_nonneg : 0 ≤ o.e)
     (he_lt : o.e < 1) (hinc : Real.sin o.inc ≠ 0) (hq1 : o.q1 ≠ 0) (c : Fin 6 → ℝ) {θ : ℝ}
     (hcos : Real.cos (θ / 2) ≠ 0) :
-    HasDerivAt (o.keplerModalState c) (o.A_lvlh_theta θ *ᵥ o.keplerModalState c θ) θ := by
+    HasDerivAt (o.keplerModalState c) (o.aLvlhTheta θ *ᵥ o.keplerModalState c θ) θ := by
   have hfun : o.keplerModalState c = fun x ↦ ∑ i : Fin 6, c i • o.keplerMode i x :=
     funext fun x ↦ o.keplerModalState_eq_sum c x
   rw [hfun]
   have hsum : HasDerivAt (fun x ↦ ∑ i : Fin 6, c i • o.keplerMode i x)
-      (∑ i : Fin 6, c i • (o.A_lvlh_theta θ *ᵥ o.keplerMode i θ)) θ :=
+      (∑ i : Fin 6, c i • (o.aLvlhTheta θ *ᵥ o.keplerMode i θ)) θ :=
     hasDerivAt_pi.mpr fun j ↦ by
       simpa only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using
         HasDerivAt.fun_sum fun i _ ↦
@@ -1252,6 +1252,12 @@ noncomputable def eccentricInclinedWitness : KeplerChiefOrbit where
   ω := Real.pi / 4
   θ₀ := Real.pi / 2
 
+/-- Unfolded formula for `eccentricInclinedWitness`. -/
+theorem eccentricInclinedWitness_def :
+    eccentricInclinedWitness =
+      { μ := 10, a := 3, e := 2 / 5, inc := Real.pi / 4, ω := Real.pi / 4, θ₀ := Real.pi / 2 } := by
+  rfl
+
 /-- Joint intended-domain witness verifying that `eccentricInclinedWitness` satisfies every physical
 and non-singularity hypothesis (`0 < μ`, `0 < a`, `0 < e < 1`, `sin i ≠ 0`, `q₁ ≠ 0`, `v_{r,0} ≠ 0`,
 `cos (θ₀ / 2) ≠ 0`) together with invertibility, Jordan eigenstructure, initial-state recovery,
@@ -1268,9 +1274,9 @@ theorem eccentricInclinedWitness_properties (xc0 : Fin 6 → ℝ) (θ : ℝ) :
       (o.keplerMode 4 θ 0) ^ 2 + (o.keplerMode 4 θ 1 - o.modeFiveCenter) ^ 2 =
         (o.modeFiveCenter * o.e) ^ 2 ∧
       Function.Periodic (o.keplerMode 4) (2 * Real.pi) ∧
-      HasDerivAt (o.keplerMode 4) (o.A_lvlh_theta θ *ᵥ o.keplerMode 4 θ) θ ∧
+      HasDerivAt (o.keplerMode 4) (o.aLvlhTheta θ *ᵥ o.keplerMode 4 θ) θ ∧
       HasDerivAt (o.keplerModalState (o.keplerSphericalConstants (o.Fmat o.θ₀ *ᵥ xc0)))
-        (o.A_lvlh_theta o.θ₀ *ᵥ
+        (o.aLvlhTheta o.θ₀ *ᵥ
           o.keplerModalState (o.keplerSphericalConstants (o.Fmat o.θ₀ *ᵥ xc0)) o.θ₀) o.θ₀ := by
   intro o
   have hμ : 0 < o.μ := by norm_num [o, eccentricInclinedWitness]

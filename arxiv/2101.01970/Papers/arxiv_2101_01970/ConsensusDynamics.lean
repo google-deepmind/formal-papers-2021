@@ -27,7 +27,7 @@ gains, the variance envelope comparison between closed-loop and open-loop / inex
 end-to-end Cucker–Smale consensus and attraction–repulsion instantiations, and counterexample
 disproofs of the compiled source discrepancies in Giacomo Albi, Michael Herty, Dante Kalise, and
 Chiara
-Segala, *Moment-Driven Predictive Control of Mean-Field Collective Dynamics* (`arXiv:2101.01970v1`),
+Segala, *Moment-Driven Predictive Control of Mean-Field Collective Dynamics* (`arXiv:2101.01970v2`),
 under standard Lean axioms:
 
 1. **Exponential (`cosh`-ratio) first-moment decay**:
@@ -47,7 +47,7 @@ under standard Lean axioms:
    `erratum2b_openLoop_lower_bound_false`, and `erratum2b_inexact_lower_bound_false`.
 
 ## Source correspondence
-* `arXiv:2101.01970v1` (`AHKS21.tex`):
+* `arXiv:2101.01970v2` (`AHKS21.tex`):
   * Section 3.1–3.2 (`\eqref{eq:mf_linear_average}`, `\eqref{eq:ave}`, `\label{lemma_sigmag*}`,
     lines 352–585): `cosh`-ratio first-moment decay and closed-loop vs open-loop variance
     comparison.

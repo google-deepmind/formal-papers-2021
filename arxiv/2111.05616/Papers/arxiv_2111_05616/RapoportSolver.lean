@@ -19,10 +19,10 @@ import Papers.arxiv_2111_05616.Defs
 /-!
 # Rapoport's Minimal-Residual Method, Lanczos Least Squares, and `H⁻¹`-Optimality
 
-Formalizes Section 5.2 (lines 770--824) and the Rapoport rows of Table 5.1 (lines 900 and 905)
+Formalizes Section 5.2 (lines 751--805) and the Rapoport rows of Table 1 (lines 880 and 885)
 of Candan Güdücü, Jörg Liesen, Volker Mehrmann, and Daniel B. Szyld, *On Non-Hermitian Positive
 (Semi)Definite Linear Algebraic Systems Arising from Dissipative Hamiltonian DAEs*
-(`arXiv:2111.05616v1`), proved completely under standard Lean axioms:
+(`arXiv:2111.05616v3`), proved completely under standard Lean axioms:
 
 1. **Rapoport's minimal-residual method (`rapoportIterate`, `rapoportMetric`)**:
    Krylov membership $x_k^R \in \mathcal{K}_k(K, \hat{b})$, Petrov--Galerkin orthogonality
@@ -33,10 +33,10 @@ of Candan Güdücü, Jörg Liesen, Volker Mehrmann, and Daniel B. Szyld, *On Non
    $y_k \in \mathbb{K}^k$ of $\min_y \|\|\hat{b}\|_H e_1 - \tilde{T}_{k+1,k} y\|_2$, normal
    equations $\tilde{T}_{k+1,k}^* \tilde{T}_{k+1,k} y_k = \|\hat{b}\|_H \tilde{T}_{k+1,k}^* e_1$
    with $x_k^R = V_k y_k$.
-3. **$B$-orthogonality, optimality chain `\eqref{eqn:R-bd}`, and finite termination**:
+3. **$B$-orthogonality, optimality chain (5.5), and finite termination**:
    $B$-orthogonality $x_* - x_k^R \perp_B \mathcal{K}_k(K, \hat{b})$ and $B$-energy minimization
    for $B = (I + K)^* H (I + K) > 0$, $H^{-1}$-residual minimization, the nine-step equality
-   chain `\label{eqn:R-bd}`, and finite termination at Krylov breakdown or step $|I|$.
+   chain (5.5), and finite termination at Krylov breakdown or step $|I|$.
 
 ## Main declarations
 
@@ -48,18 +48,17 @@ of Candan Güdücü, Jörg Liesen, Volker Mehrmann, and Daniel B. Szyld, *On Non
   `existsUnique_rapoportIterate_orthog`.
 - **Lanczos least squares**: `IsHLanczosDecomp.existsUnique_isLeastSquaresSol_rapoportIterate`,
   `IsHLanczosDecomp.rapoportIterate_eq`.
-- **$B$-optimality, `\eqref{eqn:R-bd}`, and termination**: `weightedInner_rapoportMetric_orthog`,
+- **$B$-optimality, (5.5), and termination**: `weightedInner_rapoportMetric_orthog`,
   `isLeast_rapoportMetric_energyNorm`, `isLeast_inv_energyNorm_rapoportIterate`,
   `isLeast_residualPolySet_rapoportIterate`, `rapoportIterate_optimality_chain`,
   `rapoportIterate_eq_of_krylovBreakdownIdx_le`, `rapoportIterate_eq_of_card_le`.
 
 ## Source correspondence
 
-- `GudLMS21_arxiv.tex`:
-  - Section 5.2, lines 770--824 (`\label{rap_ort}`, Lanczos least-squares and normal-equations
-    reduction, $B$-orthogonality, and `\label{eqn:R-bd}`).
-  - Table `\label{tabsum}`, lines 900 and 905 (Rapoport characterization and $H^{-1}$-residual
-    minimization).
+- `glms.tex`:
+  - Section 5.2, lines 751--805 (equation (5.4), Lanczos least-squares and normal-equations
+    reduction, $B$-orthogonality, and equation (5.5)).
+  - Table 1, lines 880 and 885 (Rapoport characterization and $H^{-1}$-residual minimization).
 
 ## Formalization Notes
 
@@ -247,7 +246,7 @@ theorem rapoportIterate_orthog {H S : Matrix I I 𝕜} (hH : H.PosDef) (hS : S =
     (isUnit_one_add_precondSkew hH hS) (precondRhs H b) 0 k ?_
   rwa [map_zero, sub_zero, krylovSubspace_one_add_eq]
 
-/-- **Table 5.1 Petrov--Galerkin form of Rapoport's method**: $b - (H + S) x_k^R \perp
+/-- **Table 1 Petrov--Galerkin form of Rapoport's method**: $b - (H + S) x_k^R \perp
 H^{-1}(H + S)\mathcal{K}_k(K, \hat{b})$. -/
 theorem rapoportIterate_orthog_inv_mul_add {H S : Matrix I I 𝕜} (hH : H.PosDef) (hS : S = -Sᴴ)
     (b : EuclideanSpace 𝕜 I) (k : ℕ) {w : EuclideanSpace 𝕜 I}
@@ -464,7 +463,7 @@ theorem isLeast_rapoportMetric_energyNorm {H S : Matrix I I 𝕜} (hH : H.PosDef
   rw [hset, heq, rapoportIterate_def]
   exact hleast
 
-/-- **Table 5.1 $H^{-1}$-residual minimization of Rapoport's method**: $x_k^R$ minimizes
+/-- **Table 1 $H^{-1}$-residual minimization of Rapoport's method**: $x_k^R$ minimizes
 $\|b - (H + S) z\|_{H^{-1}}$ over $z \in \mathcal{K}_k(K, \hat{b})$. -/
 theorem isLeast_inv_energyNorm_rapoportIterate {H S : Matrix I I 𝕜} (hH : H.PosDef)
     (hS : S = -Sᴴ) (b : EuclideanSpace 𝕜 I) (k : ℕ) :
@@ -489,7 +488,7 @@ theorem isLeast_inv_energyNorm_rapoportIterate {H S : Matrix I I 𝕜} (hH : H.P
   rw [hset, heq]
   exact hleast
 
-/-- **Residual-polynomial `IsLeast` characterization of Rapoport's method** (Table 5.1):
+/-- **Residual-polynomial `IsLeast` characterization of Rapoport's method** (Table 1):
 $\|b - (H + S) x_k^R\|_{H^{-1}} =
 \min_{p(0) = 1, \deg p \le k} \|p((H + S) H^{-1}) b\|_{H^{-1}}$. -/
 theorem isLeast_residualPolySet_rapoportIterate {H S : Matrix I I 𝕜} (hH : H.PosDef)
@@ -535,7 +534,7 @@ theorem isLeast_residualPolySet_rapoportIterate {H S : Matrix I I 𝕜} (hH : H.
         ← energyNorm_inv_eq_energyNorm_toEuclideanLin hH.isHermitian hH.isUnit]
   rwa [hset]
 
-/-- **Complete nine-equality Rapoport optimality chain `\eqref{eqn:R-bd}`** unifying the
+/-- **Complete nine-equality Rapoport optimality chain (5.5)** unifying the
 $H^{-1}$-residual norm, $H$-preconditioned residual norm, $B$-error norm, Krylov infima over
 $\mathcal{K}_k(K, \hat{b})$ and $\mathcal{K}_k(I + K, \hat{b})$, and residual-polynomial infima
 in $I + K$ and $(H + S) H^{-1}$. -/

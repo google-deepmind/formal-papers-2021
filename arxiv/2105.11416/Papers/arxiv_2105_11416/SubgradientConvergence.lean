@@ -27,7 +27,7 @@ import TauCeti.Analysis.Convex.SubgradientImage
 Nonsmooth convex subgradient analysis (Appendix A) and partial-subgradient convergence of nodal
 adjusted price differences under large virtual-link capacities (Section 3.2, Theorem 3.8) from
 Zhang and Zavala, *Remunerating Space-Time, Load-Shifting Flexibility from Data Centers in
-Electricity Markets* (`arXiv:2105.11416v1`).
+Electricity Markets* (`arXiv:2105.11416v3`).
 
 ## Main declarations
 

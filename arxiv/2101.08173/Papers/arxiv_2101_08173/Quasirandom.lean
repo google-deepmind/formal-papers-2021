@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Asaf Shapira and Mykhaylo Tyomkyn,
-"Quasirandom Graphs and the Pantograph Equation", arXiv:2101.08173 (v1),
+"Quasirandom Graphs and the Pantograph Equation", arXiv:2101.08173 (v2),
 https://arxiv.org/abs/2101.08173. Original paper copyright (c) 2021 Asaf Shapira and
 Mykhaylo Tyomkyn, licensed under Creative Commons Attribution 4.0 International (CC BY 4.0,
 https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
@@ -16,7 +16,7 @@ public import TauCeti.Combinatorics.DenseGraphLimits.HomDensity.SmallGraphs
 # Asymptotic Labeled Subgraph Counts and Chung–Graham–Wilson Properties
 
 This module formalizes the foundational definitions of Section 2 of Shapira and Tyomkyn
-(*Quasirandom Graphs and the Pantograph Equation*, `arXiv:2101.08173v1`): edge counts for small
+(*Quasirandom Graphs and the Pantograph Equation*, `arXiv:2101.08173v2`): edge counts for small
 pattern graphs, isomorphism invariance of labeled copy counts and homomorphism densities, asymptotic
 labeled copy counts `N(H, G_k) = (1 + o(1)) p^{|E(H)|} |V(G_k)|^{|V(H)|}`, and the three
 Chung–Graham–Wilson properties `(P1)`, `(P2)`, and `(P3)` (``).
@@ -59,7 +59,7 @@ Chung–Graham–Wilson properties `(P1)`, `(P2)`, and `(P3)` (``).
 ## Source correspondence
 
 - Section 2 (`Quasirandom graphs and forcing families`) of `main.tex`
-  (`arXiv:2101.08173v1`, lines 80–139):
+  (`arXiv:2101.08173v2`, lines 80–139):
   - Asymptotic labeled copy counts (lines 86–115): `HasAsymptoticLabelledCopyCount`,
     `hasAsymptoticLabelledCopyCount_def`, `hasAsymptoticLabelledCopyCount_iff`,
     `hasAsymptoticLabelledCopyCount_iff_exists_littleO`, `HasAsymptoticLabelledCopyCount.congr_iso`,

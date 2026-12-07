@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Omar Mustafa, "Confined Klein-Gordon
    oscillator from a (2+1)-dimensional G\"{u}rses to a G\"{u}rses or a pseudo-G\"{u}rses
-   space-time backgrounds: Invariance and isospectrality", arXiv:2110.13833 (v1),
+   space-time backgrounds: Invariance and isospectrality", arXiv:2110.13833 (v2),
    https://arxiv.org/abs/2110.13833, DOI: https://doi.org/10.1140/epjc/s10052-022-10085-7.
    Public domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
@@ -38,7 +38,7 @@ import Mathlib.Tactic.Ring
 Formalization of the spectral energy equation Eq. (21) and qualitative
 spectral properties in Section 2 (lines 241–271), Section 3 (lines 336–344), Section 6
 (lines 527–540), and Figures 1–4 of `Gurses-PDM.tex`
-(`arXiv:2110.13833v1`):
+(`arXiv:2110.13833v2`):
 
 * Eq. (21) residual & equation: `energyEqResidual`, `energyEq`, collapse at `A = B = 0`
   (`energyEq_zero_cornell_iff`), and exact symmetries.

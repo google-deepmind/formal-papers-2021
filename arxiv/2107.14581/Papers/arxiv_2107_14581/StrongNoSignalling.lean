@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Matt Wilson and Giulio Chiribella, "Causality in Higher Order Process Theories",
-arXiv:2107.14581 (v1), https://arxiv.org/abs/2107.14581 (DOI: 10.4204/EPTCS.343.12; EPTCS 343,
+arXiv:2107.14581 (v2), https://arxiv.org/abs/2107.14581 (DOI: 10.4204/EPTCS.343.12; EPTCS 343,
 2021, pp. 265-300). Original paper copyright (c) 2021 Matt Wilson and Giulio Chiribella,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ public import TauCeti.CategoryTheory.Monoidal.Rigid.DoubleDual
 Lean 4 formalization (under standard Lean axioms) of Section 6 ("A stronger no-signalling
 property"), Appendix J ("Wires with no-signalling states"), the tight higher-order process theory
 corollaries stated in Section 1, and Erratum 5 of Matt Wilson and Giulio Chiribella, *Causality in
-Higher Order Process Theories* (`arXiv:2107.14581v1`).
+Higher Order Process Theories* (`arXiv:2107.14581v2`).
 
 ## Main declarations
 

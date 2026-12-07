@@ -8,7 +8,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ajil Jalal, Marius Arvinte, Giannis Daras,
    Eric Price, Alexandros G. Dimakis, Jonathan I. Tamir, "Robust Compressed Sensing MRI with
-   Deep Generative Priors", arXiv:2108.01368 (v1), https://arxiv.org/abs/2108.01368. Original
+   Deep Generative Priors", arXiv:2108.01368 (v2), https://arxiv.org/abs/2108.01368. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.MeasureTheory.Measure.Decomposition.IntegralRNDeriv
 # Mixture Posterior Error and Gaussian Quadratic-Form Tail Bounds
 
 This module formalizes Appendix B.1 (`\label{lemma: ajil1}`) and the Gaussian $\chi^2_m$ tail
-and linear-projection identities used in Appendix B.1 of Jalal et al. (`arXiv:2108.01368v1`):
+and linear-projection identities used in Appendix B.1 of Jalal et al. (`arXiv:2108.01368v2`):
 
 * `posteriorBernoulliProb`, `bernoulli_mixture_posterior_error_le`, and
   `bernoulli_mixture_posterior_error_le_general` (Lemma B.2): for a mixture

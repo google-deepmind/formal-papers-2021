@@ -77,7 +77,7 @@ This module formalizes the basic closure properties of the coinductive signed-di
 
 ## Source correspondence
 
-- `limit.tex` (`arXiv:2103.15702v1`):
+- `limit.tex` (`arXiv:2103.15702v5`):
   - Section ``, Subsection 2.3 (`Basic lemmas`):
     - `` (`CoICompat`): `coICompat`, `cCoICompat`, `cCoICompat_eq`,
       `evalSignedDigit_cCoICompat`.

@@ -1,5 +1,7 @@
 # Formalization of *On the stability and null-controllability of an infinite system of linear differential equations*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All citations below refer to the compiled LaTeX source `main.tex` (`arXiv:2111.13045`). Three compiled statements omit domain restrictions under which they fail as literally quantified; each is documented below together with a formal Lean counterexample on the paper's actual `ℓ²(ℕ, ℝ)` carriers and the corresponding repaired Lean theorem.
@@ -40,7 +42,7 @@ All citations below refer to the compiled LaTeX source `main.tex` (`arXiv:2111.1
 - **Title**: *On the stability and null-controllability of an infinite system of linear differential equations*
 - **Author(s)**: Abdulla Azamov, Gafurjan Ibragimov, Khudoyor Mamayusupov, Marks Ruziboev
 - **Copyright**: Copyright © 2021 Abdulla Azamov, Gafurjan Ibragimov, Khudoyor Mamayusupov, Marks Ruziboev (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.13045 (`arXiv:2111.13045`); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2111.13045 (`arXiv:2111.13045v1`); arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: K. R. Parthasarathy,
 "A pedagogical note on the computation of relative entropy of two n-mode gaussian states",
-arXiv:2102.06708 (v1), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
+arXiv:2102.06708 (v2), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -23,7 +23,7 @@ import TauCeti.LinearAlgebra.SymplecticGroup
 This module formalizes the phase-space, symplectic-form, uncertainty-matrix, and quantum
 characteristic-function results of Section 2 (*Preliminary concepts on gaussian states*) of
 K. R. Parthasarathy, *"A pedagogical note on the computation of relative entropy of two $n$-mode
-gaussian states"*, `arXiv:2102.06708v1`.
+gaussian states"*, `arXiv:2102.06708v2`.
 
 ## Main declarations
 
@@ -31,7 +31,7 @@ gaussian states"*, `arXiv:2102.06708v1`.
   `Papers.«arxiv-2102.06708».symplecticForm_eq_sum`,
   `Papers.«arxiv-2102.06708».transpose_mul_symplecticJ_mul_eq_iff_mem_symplecticGroup`:
   properties of the Dirac inner product, symplectic form, and symplectic group condition
-  $L^T J L = J$ (`\label{sym_metric}`).
+  $L^T J L = J$.
 * `Papers.«arxiv-2102.06708».isHermitian_uncertaintyMatrix`,
   `Papers.«arxiv-2102.06708».charFun_smul`,
   `Papers.«arxiv-2102.06708».charFun_eq_im_form`,
@@ -47,13 +47,13 @@ gaussian states"*, `arXiv:2102.06708v1`.
 
 ## Source correspondence
 
-* Section 2, Eq. (2.11)–(2.21) (`\label{sym_metric}`): all declarations above.
+* Section 2, Eq. (2.11)–(2.21): all declarations above.
 
 ## Formalization notes
 
 * Section 2, lines 152 and 164–165 vs. lines 92, 102, 106, 160, and 182 of `main.tex`: sign
   reversal in $\langle p(\mathbf{u}) \rangle$ and Eq. (2.18), witnessed by
-  `exists_charFun_eq_2_18_printed_ne`. See `Papers/arxiv-2102.06708/README.md`
+  `exists_charFun_eq_2_18_printed_ne`. See `README.md`
   (`## Formalization Notes`).
 -/
 
@@ -180,7 +180,7 @@ theorem diracInner_im_eq_symplecticForm (u m : Fin n → ℂ) :
   simp
   ring
 
-/-- A $2n \times 2n$ real matrix $L$ satisfies $L^T J L = J$ (`\label{sym_metric}`, line 141) if
+/-- A $2n \times 2n$ real matrix $L$ satisfies $L^T J L = J$ (line 141) if
 and only if $L \in \mathrm{Sp}(2n, \mathbb{R})$. -/
 theorem transpose_mul_symplecticJ_mul_eq_iff_mem_symplecticGroup
     (L : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ) :

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jose Guadalupe Romero, Bowen Yi, "Immersion
    and invariance orbital stabilization of underactuated mechanical systems with collocated
-   pre-feedback", arXiv:2109.06724 (v1), https://arxiv.org/abs/2109.06724. Original paper
+   pre-feedback", arXiv:2109.06724 (v2), https://arxiv.org/abs/2109.06724. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ public import Papers.arxiv_2109_06724.UnderactuatedMechanical
 # Constructive I&I Design, FBI Equation, and Closed-Loop Energy-Rate Identity
 
 This module establishes the foundational Section 3 identities and I&I
-verification steps **Y1–Y3** for `IIOrbitalDesign` from Romero and Yi (`arXiv:2109.06724v1`):
+verification steps **Y1–Y3** for `IIOrbitalDesign` from Romero and Yi (`arXiv:2109.06724v2`):
 differential verification of `\eqref{m}` and `\eqref{pote}`, port-Hamiltonian form
 `\eqref{tsyst_H}`, Fréchet calculus and the FBI immersion equation (`\eqref{beta2}`–
 `\eqref{controlc}`), implicit manifold equivalence (`\eqref{impman}`), target periodic orbit
@@ -52,7 +52,7 @@ Lipschitz estimate on `∇_u V_u` from `∂²V_u / ∂x₂ ∂x₁`.
 ## Source correspondence
 
 - Section 3, Assumptions **A2** and **A3**, and equations `\eqref{maths}`–
-  `\eqref{dot_Hx}` of `arXiv:2109.06724v1`.
+  `\eqref{dot_Hx}` of `arXiv:2109.06724v2`.
 
 ## Formalization Notes
 
@@ -770,7 +770,7 @@ theorem closedLoop_energy_deriv_eq (γ₁ γ₂ : ℝ) {x : ℝ → StateVec 4} 
     ring
 
 /-- Exact Fundamental Theorem of Calculus representation of the off-manifold potential gradient
-difference (lines 768–777 of `arXiv:2109.06724v1`):
+difference (lines 768–777 of `arXiv:2109.06724v2`):
 `∇_u V_u(x₁, 𝒦(x₁) + z₁) - ∇_u V_u(x₁, 𝒦(x₁)) = z₁ ∫₀¹ (∂²V_u / ∂x₂ ∂x₁)(x₁, 𝒦(x₁) + s z₁) ds`. -/
 theorem gradU_V_sub_eq_integral {x₁ z₁ : ℝ} (hx₁ : x₁ ∈ design.dom) :
     sys.gradU_V x₁ (design.K_fn x₁ + z₁) - sys.gradU_V x₁ (design.K_fn x₁) =

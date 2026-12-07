@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 - Author: Kan Jiang
 - Title: "On some fractal sets only containing irrationals"
-- Source: arXiv:2103.12914 (v1), https://arxiv.org/abs/2103.12914
+- Source: arXiv:2103.12914 (v6), https://arxiv.org/abs/2103.12914
 - Copyright: Copyright © 2021 Kan Jiang. Retained under CC BY 4.0.
 - License: Creative Commons Attribution 4.0 International (CC BY 4.0),
   https://creativecommons.org/licenses/by/4.0/
@@ -12,7 +12,7 @@ Source paper attribution (adapted work):
 - Disclaimer of warranties: Provided without warranties of any kind; see Section 5
   (Disclaimer of Warranties and Limitation of Liability) of CC BY 4.0.
 - Adaptation notice: This file is an AI-generated Lean 4 formalization adapted and modified
-  from the mathematical content of arXiv:2103.12914v1.
+  from the mathematical content of arXiv:2103.12914v6.
 - Non-endorsement: No endorsement by the original author is implied.
 -/
 
@@ -26,7 +26,7 @@ import Mathlib.Data.Fin.VecNotation
 # Overlapping Homogeneous Self-Similar Sets Only Containing Irrationals
 
 This module formalizes the self-similar iterated function system application of Kan Jiang,
-*On some fractal sets only containing irrationals* (`arXiv:2103.12914v1`), showing that if $K$ is
+*On some fractal sets only containing irrationals* (`arXiv:2103.12914v6`), showing that if $K$ is
 a nowhere-dense attractor in $[0, 1]$ of a homogeneous rational-translation IFS
 $\{f_i(x) = (x + a_i) / q\}_{i = 1}^n$ ($q \ge 3$, $a_i \in \mathbb{Q} \cap [0, q - 1]$), then
 $K - t$, $K + t$, and $(K \setminus \{0\}) / t$ consist solely of irrational numbers whenever

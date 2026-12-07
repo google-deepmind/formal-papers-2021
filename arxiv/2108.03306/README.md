@@ -1,5 +1,7 @@
 # A non-commutative Nullstellensatz (`arXiv:2108.03306v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Zhengheng Bao and Zinovy Reichstein, *A non-commutative Nullstellensatz*, covering the ring of polynomial functions $P_{D,n}$, its center $C_{D,n}$, the non-commutative $K$-radicals $\mathrm{Rad}_D(J)$ and $\mathrm{Rad}'_D(J)$, Theorem 1 ($\mathcal{I}(\mathcal{Z}(J)) = \mathrm{Rad}_D(J)$ and $\mathrm{Rad}_D(J) = \mathrm{Rad}'_D(J)$ when $\mathrm{char}(K) \nmid s!$), the $D$-radical characterization (Proposition 4), the polarization spanning theorem (Proposition 3), the recovery of the Alon–Paran quaternionic Nullstellensatz, the commutative specialization $D = K$ (Laksov's $K$-Nullstellensatz), the finite-field Wedderburn remark, and Laksov's anisotropic counterexample.
 
 ## Formalization Notes

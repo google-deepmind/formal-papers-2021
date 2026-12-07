@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Ali Hamza, Hatem Zaag, "The Blow-Up
-   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v1,
+   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v2,
    https://arxiv.org/abs/2102.00768, DOI: https://doi.org/10.1007/s00205-022-01760-w. Public
    domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
@@ -31,7 +31,7 @@ Establishes Gaussian polynomial-moment integrability, Ornstein–Uhlenbeck integ
 weighted Cauchy–Schwarz and power Jensen inequalities, a quantitative finite-time blow-up horizon
 for superlinear scalar differential inequalities, and the parabolic bootstrap regularity,
 mixed space-time gradient commutation, and center-uniform compact-subslab derivative bounds for the
-similarity transformation $w_{x_0, T}(y, s)$ from Hamza–Zaag (`arXiv:2102.00768v1`).
+similarity transformation $w_{x_0, T}(y, s)$ from Hamza–Zaag (`arXiv:2102.00768v2`).
 
 ## Main declarations
 
@@ -51,7 +51,7 @@ similarity transformation $w_{x_0, T}(y, s)$ from Hamza–Zaag (`arXiv:2102.0076
 
 Formalizes the similarity-variable parabolic equation and regularity infrastructure of Section 1.2
 (`\eqref{A}`), Section 2.1–2.2, Section 3.3 (`\eqref{Abis}`), and Appendix C (`\label{ap:upELc}`)
-in `main.tex` (`arXiv:2102.00768v1`).
+in `main.tex` (`arXiv:2102.00768v2`).
 
 ## Formalization notes
 

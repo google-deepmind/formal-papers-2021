@@ -1,5 +1,7 @@
 # Discrete two-countour system with one-directional motion
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the discrete two-contour cellular automaton dynamical system studied by M. V. Yashina, A. G. Tatashev, and M. J. Fomina in *Discrete two-countour system with one-directional motion* (`arXiv:2104.09464`).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of the discrete two-contour cellular automaton dynamical sy
 - **Title**: *Discrete two-countour system with one-directional motion*
 - **Authors**: M. V. Yashina, A. G. Tatashev, M. J. Fomina
 - **Copyright**: Copyright © 2021 M. V. Yashina, A. G. Tatashev, M. J. Fomina (retained under the CC BY 4.0 license)
-- **Source**: [https://arxiv.org/abs/2104.09464](https://arxiv.org/abs/2104.09464) (`arXiv:2104.09464`, publication date `2021-04-19`, staged TeX source `archiv-OM-27_11_20.tex`)
+- **Source**: [https://arxiv.org/abs/2104.09464](https://arxiv.org/abs/2104.09464) (`arXiv:2104.09464v1`, publication date `2021-04-19`, staged TeX source `archiv-OM-27_11_20.tex`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`), [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/) (legal code: [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Disclaimer of Warranties**: Both the source preprint and this adapted formalization are provided without warranties, as described in Section 5 of CC BY 4.0 ([https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)).
 - **Modifications / Adaptation Notice**: This Lean 4 formalization (`Papers/arxiv_2104_09464.lean`, `Papers/arxiv_2104_09464/*.lean`) and `README.md` are an AI-generated Lean 4 formalization adapted from the source preprint. The definitions, lemmas, and regime theorems of Sections 2–5 are formalized in Lean 4 on canonical `ZMod n × ZMod n` carriers, printed statement/formula discrepancies are repaired with compiling counterexamples (`ErrataCounterexamples.lean` and `## Formalization Notes`), sharp extensions are added where appropriate, and the Section 5 global classification is proved across the full parameter space.

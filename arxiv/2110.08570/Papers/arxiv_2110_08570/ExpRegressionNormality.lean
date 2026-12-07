@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Measure.LevyConvergence
 This module formalizes the exponential regression model `(E7)` asymptotic normality results
 underlying Theorem 1 (``, equation `(E18)`) of Ocran, Minkah, and Doku-Amponsah,
 *A Reduced-bias weighted least squares estimation of the Extreme Value Index*
-(`arXiv:2110.08570v1`), together with sample-size sequence (`along k`) i.i.d. unit-exponential
+(`arXiv:2110.08570v2`), together with sample-size sequence (`along k`) i.i.d. unit-exponential
 bridges under standard Lean axioms.
 
 ## Main declarations (in `Papers.arxiv_2110_08570`)

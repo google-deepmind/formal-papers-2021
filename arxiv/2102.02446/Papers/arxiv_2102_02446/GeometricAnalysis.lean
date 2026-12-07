@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Der-Chen Chang, Ophir Frieder, Chi-Feng
    Hung, Hao-Ren Yao, "The Analysis from Nonlinear Distance Metric to Kernel-based Drug
-   Prescription Prediction System", arXiv:2102.02446 (v1), https://arxiv.org/abs/2102.02446.
+   Prescription Prediction System", arXiv:2102.02446 (v2), https://arxiv.org/abs/2102.02446.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -15,6 +15,7 @@ public import Mathlib.Analysis.InnerProductSpace.Laplacian
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
 public import PaperLib.Analysis.ReproducingKernel.NevanlinnaPick
+public import PaperLib.Geometry.SubRiemannian.ChowRashevsky
 public import PaperLib.Geometry.SubRiemannian.HorizontalConnectivity.PiecewiseCurves
 public import PaperLib.Geometry.SubRiemannian.HorizontalConnectivity.Submanifold
 public import PaperLib.Geometry.SubRiemannian.HorizontalConnectivity.GrushinOperator
@@ -24,6 +25,7 @@ public import PaperLib.Geometry.SubRiemannian.HorizontalConnectivity.TelemanConn
 public import Papers.arxiv_2102_02446.PatientGraph
 public import Papers.arxiv_2102_02446.GraphKernels
 public import Papers.arxiv_2102_02446.UnifiedFramework
+public import TauCeti.Geometry.Manifold.Riemannian.DivergenceTheorem
 
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
@@ -37,7 +39,7 @@ import TauCeti.Geometry.Manifold.VectorField.LieBracket
 # Riemannian and Sub-Riemannian Geometry, Heat Kernels, Connectivity, and Cohort RKHS
 
 Formalization under standard Lean axioms of Sections 3--4 of
-`main.tex` (`arXiv:2102.02446v1`): sum-of-squares elliptic and
+`main.tex` (`arXiv:2102.02446v2`): sum-of-squares elliptic and
 subelliptic operators, formal adjoint integration by parts, Euclidean Gaussian heat kernels and
 RKHS, asymptotic heat kernel expansion, Hamilton--Jacobi PDE, spherical cosine geometry, Chow's
 theorem, generalized $m$-step Grushin brackets and connectivity, Propositions 3.1--3.2, Theorem 3.3,
@@ -45,15 +47,17 @@ subelliptic heat kernel scaling and elliptic reduction, and an end-to-end 4-pati
 
 ## Main declarations
 
-- **Sum-of-squares, Gaussian heat kernel, and Hamilton--Jacobi**:
-  `sumOfSquaresOp_laplacian_and_ibp`, `gaussianComplexKernel`,
+- **Sum-of-squares, Riemannian/Gaussian heat kernels, and Hamilton--Jacobi**:
+  `sumOfSquaresOp_laplacian_and_ibp`, `laplaceBeltrami_green_ibp_manifold`,
+  `gaussianComplexKernel`,
   `posSemidef_scalarKernelMatrix_gaussian`, `gaussianGramMatrix`, `posSemidef_gaussianGramMatrix`,
   `gaussianHeatKernelRKHS`, `gaussianHeatKernel_solves_heat_eq`, `heatKernelAsymptoticApprox`,
   `tendsto_heatKernelAsymptoticApprox_div_gaussian`,
   `repaired_hamiltonJacobi_quadraticAction`, `literalHamiltonJacobiLHS_counterexample`.
 - **Spherical geometry, Chow, Grushin, and Heisenberg**: `sphere_angle_eq_arccos_inner`,
-  `sphere_chordal_cosine_and_erratum_bridge`, `chow_connectivity_and_cc_dist`,
-  `grushin_mstep_brackets_and_connectivity`, `heisenberg_brackets_and_connectivity`.
+  `sphere_chordal_cosine_and_erratum_bridge`, `chow_rashevsky_manifold`,
+  `chow_connectivity_and_cc_dist`, `grushin_mstep_brackets_and_connectivity`,
+  `heisenberg_brackets_and_connectivity`.
 - **Horizontal connectivity (Propositions 3.1--3.2, Theorem 3.3)**:
   `prop31_submanifold_horizontalConnected`, `prop32_foliatedStep_coordinateMap`,
   `prop32_ambient_noninvolutive_counterexample`, `exists_chain_piecewiseHorizontalJoinedIn_of_path`,
@@ -67,7 +71,7 @@ subelliptic heat kernel scaling and elliptic reduction, and an end-to-end 4-pati
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2102.02446v1`): Section 3.1 (lines 122--202),
+From `main.tex` (`arXiv:2102.02446v2`): Section 3.1 (lines 122--202),
 Section 3.2 (Proposition 3.1 lines 212--223, Proposition 3.2 lines 281--300, Theorem 3.3
 lines 441--444), Section 3.3 (lines 462--492), and Section 4 (lines 494--555).
 
@@ -83,7 +87,9 @@ lines 441--444), Section 3.3 (lines 462--492), and Section 4 (lines 494--555).
    `thm33_sharpness_witnesses`), and codimension `>= 2` fails without bracket generation; repaired
    under target/nowhere non-involutivity (`prop32_foliatedStep_coordinateMap`,
    `thm33_codimOne_local_connectivity`) and bracket generation
-   (`thm33_bracketGenerating_local_connectivity`).
+   (`thm33_bracketGenerating_local_connectivity`). While `main.tex` states `C^1` / differentiable
+   distributions, the Lie-bracket / Frobenius step requires `C^(r+1)` with `1 ≤ r` (at least
+   `C^2`), and arbitrary-depth bracket generation uses `C^∞` (`IsBracketGeneratingOn`).
 -/
 
 public section
@@ -111,6 +117,26 @@ theorem sumOfSquaresOp_laplacian_and_ibp {n : ℕ} {f g : EuclideanSpace ℝ (Fi
       ((hf.fderiv_right (m := 1) (by norm_num)).differentiable one_ne_zero x),
     neg_half_sum_formalAdjoint_eq_sumOfSquaresOp _ f x,
     integral_sumOfSquaresOp_mul_eq hf hg hf_supp hg_supp⟩
+
+/-- Laplace–Beltrami Green's first and second integration-by-parts identities for compactly
+supported smooth functions on any boundaryless smooth Riemannian manifold `(M, g)`
+(`main.tex:135–143`). -/
+theorem laplaceBeltrami_green_ibp_manifold {E H M : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
+    (I : ModelWithCorners ℝ E H) [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
+    [T2Space M] [SigmaCompactSpace M] [IsManifold I ∞ M]
+    [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace I x)]
+    [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
+    [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
+    [MeasurableSpace M] [BorelSpace M] {u v : M → ℝ}
+    (hu : ContMDiff I 𝓘(ℝ) 2 u) (hu_supp : HasCompactSupport u) (hv : ContMDiff I 𝓘(ℝ) 2 v) :
+    (∫ x, u x * TauCeti.Manifold.laplaceBeltrami I v x ∂TauCeti.riemannianVolume I M =
+        -∫ x, inner ℝ (TauCeti.Manifold.mgradient I u x) (TauCeti.Manifold.mgradient I v x)
+          ∂TauCeti.riemannianVolume I M) ∧
+      (∫ x, u x * TauCeti.Manifold.laplaceBeltrami I v x ∂TauCeti.riemannianVolume I M =
+        ∫ x, TauCeti.Manifold.laplaceBeltrami I u x * v x ∂TauCeti.riemannianVolume I M) :=
+  ⟨TauCeti.Manifold.integral_mul_laplaceBeltrami (hu.of_le (by norm_num)) hu_supp hv,
+    TauCeti.Manifold.integral_mul_laplaceBeltrami_right_eq_left hu hu_supp hv⟩
 /-- Complex-valued scalar Gaussian heat kernel `(euclideanHeatKernel n t x y : ℂ)`. -/
 noncomputable def gaussianComplexKernel (n : ℕ) (t : ℝ) (x y : EuclideanSpace ℝ (Fin n)) : ℂ :=
   (euclideanHeatKernel n t x y : ℂ)
@@ -310,6 +336,17 @@ theorem sphere_chordal_cosine_and_erratum_bridge {E : Type*} [NormedAddCommGroup
     by rw [cosineDistance_eq_two_mul_sin_half_angle_sq]; ring,
     literalSphereCosineFormula_self_pos_of_ne_zero (norm_ne_zero_iff.mp (by
       rw [mem_sphere_zero_iff_norm.mp hx₁]; norm_num)), cosineDistance_not_triangle_on_unit_sphere⟩
+/-- Chow–Rashevskii theorem on connected smooth boundaryless manifolds (`main.tex:168–179`):
+for any bracket-generating tangent distribution `D` on `M`, every pair of points `q, p : M` is
+joined by both a smooth horizontal curve and an absolutely continuous horizontal curve. -/
+theorem chow_rashevsky_manifold {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [T2Space M] [ConnectedSpace M] [ChartedSpace H M]
+    [BoundarylessManifold I M] [IsManifold I ∞ M]
+    {D : Π x : M, Submodule ℝ (TangentSpace I x)} (hD : IsBracketGenerating I D) (q : M) :
+    smoothHorizontalOrbit I D q = Set.univ ∧ horizontalOrbit I D q = Set.univ :=
+  ⟨chow_rashevsky_smoothHorizontalOrbit hD q, chow_rashevsky hD q⟩
+
 /-- Chow–Rashevskii global horizontal connectivity and finite Carnot–Carathéodory distance. -/
 theorem chow_connectivity_and_cc_dist {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] {U U₁ : Set F} (hU₁ : IsOpen U₁)

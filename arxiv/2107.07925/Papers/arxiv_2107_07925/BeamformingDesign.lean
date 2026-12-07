@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Kangda Zhi, Cunhua Pan, Hong Ren, Kezhi
    Wang, "Ergodic Rate Analysis of Reconfigurable Intelligent Surface-Aided Massive MIMO Systems
-   with ZF Detectors", arXiv:2107.07925 (v1), https://arxiv.org/abs/2107.07925. Original paper
+   with ZF Detectors", arXiv:2107.07925 (v2), https://arxiv.org/abs/2107.07925. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import TauCeti.Analysis.Calculus.FDeriv.OfReal
 
 Formalization of the statistical-CSI sum-rate maximization problem, Rayleigh-quotient
 reformulation, exact conjugate Wirtinger gradient (Lemma 1), and unit-circle projected gradient
-ascent update with strict local ascent from Zhi, Pan, Ren, and Wang (`arXiv:2107.07925v1`,
+ascent update with strict local ascent from Zhi, Pan, Ren, and Wang (`arXiv:2107.07925v2`,
 Section III).
 
 ## Main declarations
@@ -61,7 +61,7 @@ Section III).
 
 ## Source correspondence
 
-* `IRS_ZF.tex` (`arXiv:2107.07925v1`), Section III:
+* `IRS_ZF.tex` (`arXiv:2107.07925v2`), Section III:
   * Problem (28):
     `IsUnitModulusPhaseVec`, `isUnitModulusPhaseVec_iff_phaseShiftMatrixOfVec`,
     `dotProduct_star_self_of_isUnitModulusPhaseVec`, `sumRateObjective`.
@@ -746,7 +746,7 @@ theorem conjWirtingerGrad_sumRateRayleigh_eq_sum_chainRule {N K M : ℕ}
     Complex.ofReal_re_dotProduct_mulVec hAk.isHermitian v]
   ring
 
-/-- **Lemma 1** (`arXiv:2107.07925v1`, Eq. (29)): the conjugate Wirtinger gradient
+/-- **Lemma 1** (`arXiv:2107.07925v2`, Eq. (29)): the conjugate Wirtinger gradient
 `∂R^s(v) / ∂v*` of the Rayleigh-quotient sum-rate function at any nonzero `v ∈ ℂ^N` is given in
 closed form by `sumRateGradient`. -/
 theorem conjWirtingerGrad_sumRateRayleigh {N K M : ℕ} (hN : 0 < N) (hMK : K < M)

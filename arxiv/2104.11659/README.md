@@ -1,5 +1,7 @@
 # Numerical Methods for the Hyperbolic Monge-Ampère Equation Based on the Method of Characteristics
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Maikel W. M. C. Bertens, Ellen M. T. Vugts, Martijn J. H. Anthonissen, Jan H. M. ten Thije Boonkkamp, and Wilbert L. IJzerman**, *"Numerical Methods for the Hyperbolic Monge-Ampère Equation Based on the Method of Characteristics"*, `arXiv:2104.11659v1` (2021; *Partial Differential Equations and Applications*, 2022), proved under standard Lean axioms.
 
 ## Source & Attribution

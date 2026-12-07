@@ -32,7 +32,7 @@ families of homeomorphisms (Claims 1–2 and Proposition 3.1 ``).
 
 ## Source correspondence
 
-- Specification file: `main.tex` (`arXiv:2109.07214v1`), Section 3
+- Specification file: `main.tex` (`arXiv:2109.07214v2`), Section 3
   (Claims 1–2 ``, ``, and Proposition 3.1 ``, lines 267–325).
 
 ## Formalization Notes

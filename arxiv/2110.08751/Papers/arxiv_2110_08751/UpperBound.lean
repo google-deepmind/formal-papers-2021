@@ -14,7 +14,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Jürgen Jost, Raffaella Mulas, and Dong Zhang,
-"Petals and books: The largest Laplacian spectral gap from 1", arXiv:2110.08751 (v2),
+"Petals and books: The largest Laplacian spectral gap from 1", arXiv:2110.08751 (v5),
 https://arxiv.org/abs/2110.08751 (Journal of Graph Theory, https://doi.org/10.1002/jgt.22999).
 Original paper copyright (c) 2023 Jürgen Jost, Raffaella Mulas, and Dong Zhang, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -30,7 +30,7 @@ public import Papers.arxiv_2110_08751.SpectralGap
 # Upper Bound `ε ≤ 1 / 2` on the Normalized Laplacian Spectral Gap from `1`
 
 This module formalizes Section 3.1 (``) of Jürgen Jost, Raffaella Mulas, and
-Dong Zhang, *Petals and books: The largest Laplacian spectral gap from 1* (`arXiv:2110.08751v2`),
+Dong Zhang, *Petals and books: The largest Laplacian spectral gap from 1* (`arXiv:2110.08751v5`),
 proving that every finite connected simple graph `G` on at least `3` vertices satisfies
 `G.normLapGapFromOne ≤ 1 / 2`:
 
@@ -83,7 +83,7 @@ proving that every finite connected simple graph `G` on at least `3` vertices sa
 
 ## Source correspondence
 
-Corresponds to `arXiv:2110.08751v2` (`Gap1.tex`), Section 3.1
+Corresponds to `arXiv:2110.08751v5` (`Gap1.tex`), Section 3.1
 (``, lines 247–523):
 - Lines 308, 328, 521 (`P₄` and `P₅` spectral gap bounds):
   `normLapGapFromOne_pathGraph_four_le_half`,

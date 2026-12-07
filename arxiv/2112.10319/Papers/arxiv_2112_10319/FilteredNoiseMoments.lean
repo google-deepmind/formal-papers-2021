@@ -15,7 +15,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Yue Ju, Tianshi Chen, Biqiang Mu, and
 Lennart Ljung, "A Tutorial on Asymptotic Properties of Regularized Least Squares Estimator
-for Finite Impulse Response Model", arXiv:2112.10319 (v1), https://arxiv.org/abs/2112.10319.
+for Finite Impulse Response Model", arXiv:2112.10319 (v2), https://arxiv.org/abs/2112.10319.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -33,7 +33,7 @@ import Mathlib.Probability.Independence.Integration
 # Moment Bounds for Causal Filtered Linear Processes
 
 This module formalizes the infinite-horizon causal linear-filter second-, fourth-, and
-eighth-moment bounds (Lemmas B.25 and B.26) of `arXiv:2112.10319v1`, uniformly over arbitrary
+eighth-moment bounds (Lemmas B.25 and B.26) of `arXiv:2112.10319v2`, uniformly over arbitrary
 starting shifts `M : ℤ` as well as specialized to `M = 0` (`t ∈ {1, ..., N}`):
 
 1. **Exact Lemma B.25 second-moment bounds** (`4 C_α^4 C_{x4} N` and `C_α^2 C_{x2} C_w N`):

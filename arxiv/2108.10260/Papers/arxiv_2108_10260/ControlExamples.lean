@@ -22,7 +22,7 @@ Formalizes the two constrained optimal control application models of Section 4.1
 (`experiment/experiment.tex:44–147`), their diagram-backed obstacle halfspace geometry
 (`experiment/mass-spring.tex`, `experiment/quadcopter.tex`, `experiment/obstacle.tex`), and the
 benchmark parameter specification and uniqueness proof of Appendix F (`appendix/param.tex:1–40`)
-of *Proportional-Integral Projected Gradient Method for Conic Optimization* (`arXiv:2108.10260v1`).
+of *Proportional-Integral Projected Gradient Method for Conic Optimization* (`arXiv:2108.10260v2`).
 
 ## Main declarations
 

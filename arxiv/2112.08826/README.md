@@ -1,5 +1,7 @@
 # Lean 4 Formalization: *A case study on parametric verification of failure detectors*
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All items below refer to the compiled LaTeX source of Thanh-Hai Tran, Igor Konnov, and Josef Widder, *A case study on parametric verification of failure detectors* (`arXiv:2112.08826v4`, *Logical Methods in Computer Science*, Volume 19, Issue 1 (March 6, 2023) `lmcs:8860`, DOI: `10.46298/lmcs-19(1:17)2023`; entry point `main-journal.tex` with 22 compiled TeX files). All statements are proved **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).

@@ -30,11 +30,11 @@ This module formalizes Section 2 and Appendix (Proof of Corollary 1) of M. V. Bu
 *"On Minimax Detection of Gaussian Stochastic Sequences and Gaussian Stationary Signals"*
 (`arXiv:2104.06355v1`):
 
-* Theorem 3 (`\eqref{Stein11}` and `\eqref{Stein12}`): non-asymptotic lower and upper bounds on
-  `β(α, M_n)` in terms of `D(I_n || M_n)` and the quantile `μ₀(α, M_n)` (`\eqref{defmu0}`).
-* Corollary 1 (`\eqref{lem1a}`): the `(3 C_p n / α)^{1/p}` bound on `μ₀(α, M_n)` for `1 < p ≤ 2`
+* Theorem 3 (Eq. (33) and Eq. (34)): non-asymptotic lower and upper bounds on
+  `β(α, M_n)` in terms of `D(I_n || M_n)` and the quantile `μ₀(α, M_n)` (Eq. (35)).
+* Corollary 1 (Eq. (37)): the `(3 C_p n / α)^{1/p}` bound on `μ₀(α, M_n)` for `1 < p ≤ 2`
   via the Von Bahr--Esseen inequality (`PaperLib.Probability.Martingale.VonBahrEsseen`).
-* Fixed-`α` strong converse and Stein's limit (`\eqref{Stein01}`) under Assumptions I--II, plus a
+* Fixed-`α` strong converse and Stein's limit (Eq. (20)) under Assumptions I--II, plus a
   general Chernoff upper bound on LRT miss probabilities used in minimax and counterexample modules.
 -/
 
@@ -47,7 +47,7 @@ open scoped BigOperators ENNReal Matrix MatrixOrder RealInnerProductSpace Topolo
 
 namespace Papers.arxiv_2104_06355
 
-/-! ### 1. Binary entropy and Theorem 3 lower bound (`\eqref{Stein11}`) -/
+/-! ### 1. Binary entropy and Theorem 3 lower bound (Eq. (33)) -/
 
 private lemma binEntropy_eq (p : ℝ) :
     Real.binEntropy p = -p * Real.log p - (1 - p) * Real.log (1 - p) := by
@@ -105,7 +105,7 @@ theorem binEntropy_div_antitoneOn :
   · have ha1 : a < 1 := hab.trans_lt hb1
     exact hIoo ⟨ha.1, ha1⟩ ⟨hb.1, hb1⟩ hab
 
-/-- Pointwise data-processing lower bound (`\eqref{Stein11}` for any single test `D`). -/
+/-- Pointwise data-processing lower bound (Eq. (33) for any single test `D`). -/
 theorem log_missProbMatrix_ge_of_falseAlarmProb_le {n : ℕ} {α : ℝ}
     (hα0 : 0 ≤ α) (hα1 : α < 1) {M : Matrix (Fin n) (Fin n) ℝ} (hM : M.PosDef)
     {D : Set (EuclideanSpace ℝ (Fin n))} (hDm : MeasurableSet D) (hDα : falseAlarmProb D ≤ α) :
@@ -188,7 +188,7 @@ theorem log_missProbMatrix_ge_of_falseAlarmProb_le {n : ℕ} {α : ℝ}
     Real.exp_le_exp.mpr hlog_lb
   rwa [Real.exp_log hq0] at h1
 
-/-- **Theorem 3 (Lower Bound, `\eqref{Stein11}`)**:
+/-- **Theorem 3 (Lower Bound, Eq. (33))**:
 For `0 ≤ α < 1` and `M.PosDef`, `β(α, M) > 0` and
 `ln β(α, M) ≥ -(D(I_n || M_n) + h(α)) / (1 - α)`. -/
 theorem theorem_3_lower {n : ℕ} {α : ℝ} (hα0 : 0 ≤ α) (hα1 : α < 1)
@@ -238,9 +238,9 @@ theorem LRTRateClass.minimaxRateClass {α : ℝ} (hα0 : 0 ≤ α) (hα1 : α < 
     have hle := minimaxMissProb_le_missProb hℳ (hD n).1 (hD n).2
     exact mul_le_mul_of_nonneg_left (Real.log_le_log hmm_pos hle) hn_nonneg
 
-/-! ### 2. Quantile `μ₀(α, M_n)` (`\eqref{defmu0}`) and Theorem 3 upper bound (`\eqref{Stein12}`) -/
+/-! ### 2. Quantile `μ₀(α, M_n)` (Eq. (35)) and Theorem 3 upper bound (Eq. (34)) -/
 
-/-- Quantile `μ₀(α, M_n)` (`\eqref{defmu0}`):
+/-- Quantile `μ₀(α, M_n)` (Eq. (35)):
 `inf { μ | P_{I_n}(f_M(x) < D(I_n || M_n) - μ) ≤ α }`. -/
 def mu0 {n : ℕ} (α : ℝ) (M : Matrix (Fin n) (Fin n) ℝ) : ℝ :=
   sInf { μ : ℝ | (noiseLaw n).real { x | llrFun M x < klDivOne M - μ } ≤ α }
@@ -390,7 +390,7 @@ theorem falseAlarmProb_acceptRegion_mu0_le {n : ℕ} {α : ℝ} (hα0 : 0 < α) 
     exact (ENNReal.tendsto_toReal (measure_ne_top (noiseLaw n) _)).comp ht
   exact le_of_tendsto ht_real (Eventually.of_forall hmem_k)
 
-/-- Upper bound `\eqref{SteinQ2b}` for any threshold `μ : ℝ` on the acceptance region
+/-- Upper bound Eq. (47) for any threshold `μ : ℝ` on the acceptance region
 `A_μ = { f_M ≥ D(I_n || M_n) - μ }`. -/
 theorem missProbMatrix_acceptRegion_le_exp {n : ℕ} {M : Matrix (Fin n) (Fin n) ℝ}
     (hM : M.PosDef) (μ : ℝ) :
@@ -441,7 +441,7 @@ theorem missProbMatrix_acceptRegion_le_exp {n : ℕ} {M : Matrix (Fin n) (Fin n)
       (s := acceptRegion M (klDivOne M - μ)))
   exact mul_le_of_le_one_right (Real.exp_pos _).le hprob
 
-/-- **Theorem 3 (Upper Bound, `\eqref{Stein12}`)**:
+/-- **Theorem 3 (Upper Bound, Eq. (34))**:
 For `0 < α < 1` and `M.PosDef`, `ln β(α, M) ≤ -D(I_n || M_n) + μ₀(α, M_n)`. -/
 theorem theorem_3_upper {n : ℕ} {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
     {M : Matrix (Fin n) (Fin n) ℝ} (hM : M.PosDef) :
@@ -456,7 +456,7 @@ theorem theorem_3_upper {n : ℕ} {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
   have hlog := Real.log_le_log hsm_pos hexp_le
   rwa [Real.log_exp] at hlog
 
-/-! ### 3. Coordinate diagonalization of `llrFun` and exact quantile equality (`\eqref{defmu0}`) -/
+/-! ### 3. Coordinate diagonalization of `llrFun` and exact quantile equality (Eq. (35)) -/
 
 private lemma toEuclideanLin_mul_apply {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℝ)
     (v : EuclideanSpace ℝ (Fin n)) :
@@ -640,7 +640,7 @@ private lemma noiseLaw_llrFun_eq_const_zero {n : ℕ} {M : Matrix (Fin n) (Fin n
     exact measure_union_null (measure_singleton _) (measure_singleton _)
 
 /-- When `M ≠ I_n`, `μ₀(α, M_n)` solves `P_{I_n}(f_{M_n}(x) ≤ D(I_n || M_n) - μ₀) = α`
-(`\eqref{defmu0}`). -/
+(Eq. (35)). -/
 theorem measure_llr_le_eq_alpha_of_ne_one {n : ℕ} {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
     {M : Matrix (Fin n) (Fin n) ℝ} (hM : M.PosDef) (hne : M ≠ 1) :
     (noiseLaw n).real { x | llrFun M x ≤ klDivOne M - mu0 α M } = α := by
@@ -712,7 +712,7 @@ theorem measure_llr_le_eq_alpha_of_ne_one {n : ℕ} {α : ℝ} (hα0 : 0 < α) (
   have hpos : (0 : ℝ) < ((k : ℝ) + 1)⁻¹ := by positivity
   linarith
 
-/-! ### 4. Corollary 1 (`\eqref{lem1a}`), strong converse, and Stein limit (`\eqref{Stein01}`) -/
+/-! ### 4. Corollary 1 (Eq. (37)), strong converse, and Stein limit (Eq. (20)) -/
 
 private lemma integrable_pow_four_gaussianReal :
     Integrable (fun t : ℝ ↦ t ^ 4) (gaussianReal 0 1) := by
@@ -835,7 +835,7 @@ private lemma integral_abs_sq_sub_one_rpow_le {p : ℝ} (hp1 : 1 < p) (hp2 : p �
   simpa [f] using hpow
 
 /-- Von Bahr--Esseen concentration bound for `llrFun M - klDivOne M` under `P_{I_n}`
-(`\eqref{lem1}`). -/
+(Eq. (83)). -/
 theorem noiseLaw_abs_llrFun_sub_klDivOne_le {n : ℕ} {M : Matrix (Fin n) (Fin n) ℝ}
     (hM : M.PosDef) {p : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) {ν : ℝ} (hν : 0 < ν) :
     (noiseLaw n).real { y | ν ≤ |llrFun M y - klDivOne M| } ≤
@@ -1088,7 +1088,7 @@ theorem mu0_le_of_eigInvSubOnePowerSum {n : ℕ} {α : ℝ} (hα0 : 0 < α) (hα
     rw [mu0_def]
     exact csInf_le (mu0_set_nonempty_bddBelow hα0 hα1 M).2 hmeas_le
 
-/-- **Corollary 1 (`\eqref{lem1a}`)**:
+/-- **Corollary 1 (Eq. (37))**:
 If `n⁻¹ ∑ |λ_i(M_n)⁻¹ - 1|^p ≤ C_p` for some `1 < p ≤ 2`, then
 `μ₀(α, M_n) ≤ (3 C_p n / α)^{1/p}`. -/
 theorem corollary_1 {n : ℕ} {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
@@ -1116,7 +1116,7 @@ theorem corollary_1 {n : ℕ} {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
     have hnum : 3 * eigInvSubOnePowerSum p M ≤ 3 * Cp * (n : ℝ) := by linarith
     exact div_le_div_of_nonneg_right hnum hα0.le
 
-/-- Sequence version of Corollary 1 matching `\eqref{assump3b}`--`\eqref{lem1a}`. -/
+/-- Sequence version of Corollary 1 matching Eq. (36)--Eq. (37). -/
 theorem corollary_1_of_sup {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
     {M : ∀ n, Matrix (Fin n) (Fin n) ℝ} (hM : ∀ n, (M n).PosDef)
     {p : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) {Cp : ℝ}

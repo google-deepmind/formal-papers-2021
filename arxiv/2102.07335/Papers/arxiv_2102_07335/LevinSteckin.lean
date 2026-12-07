@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammad Sababheh, Shiva Sheybani, Hamid
-   Reza Moradi, "Matrix Fej\'{e}r and Levin-Ste\v{c}kin Inequalities", arXiv:2102.07335v1,
+   Reza Moradi, "Matrix Fej\'{e}r and Levin-Ste\v{c}kin Inequalities", arXiv:2102.07335v2,
    https://arxiv.org/abs/2102.07335. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,17 +28,17 @@ import TauCeti.Analysis.Matrix.L2OpNorm
 /-!
 # Scalar and Matrix Levin–Stečkin Inequalities
 
-This module formalizes the classical scalar Levin–Stečkin inequality from Section 1 (``)
-and all results of Section 4 of Sababheh–Sheybani–Moradi (`arXiv:2102.07335v1`):
+This module formalizes the classical scalar Levin–Stečkin inequality from Section 1 (Eq. (1.1))
+and all results of Section 4 of Sababheh–Sheybani–Moradi (`arXiv:2102.07335v2`):
 
-1. **Classical scalar Levin–Stečkin inequality** (``, Section 1 lines 55–59 and Section 4
+1. **Classical scalar Levin–Stečkin inequality** (Eq. (1.1), Section 1 lines 55–59 and Section 4
    line 228): antitonicity of the symmetrized convex profile
    $g(t) = \frac{f(t) + f(1 - t)}{2}$ on $[0, \frac{1}{2}]$ and the inequality
    $\int_0^1 p(t) f(t) \, dt \le \left(\int_0^1 p(t) \, dt\right)\left(\int_0^1 f(t) \, dt\right)$
    for convex continuous $f : [0, 1] \to \mathbb{R}$ and symmetric continuous
    $p : [0, 1] \to \mathbb{R}$ non-decreasing on $[0, \frac{1}{2}]$.
-2. **Supporting-line inequalities and Theorem 4.1** (``, Section 4 lines
-   185–216): subgradient supporting-line bound $f(s) + f'(s)(t - s) \le f(t)$ (``),
+2. **Supporting-line inequalities and Theorem 4.1** (Section 4 lines
+   185–216): subgradient supporting-line bound $f(s) + f'(s)(t - s) \le f(t)$ (Eq. (4.1)),
    its integral form $f(s) + f'(s)(\frac{1}{2} - s) \le \int_0^1 f(t) \, dt$, and the two general
    Levin–Stečkin-type bounds for nonnegative continuous weights $p : [0, 1] \to [0, \infty)$
    without symmetry or monotonicity assumptions.
@@ -48,7 +48,7 @@ and all results of Section 4 of Sababheh–Sheybani–Moradi (`arXiv:2102.07335v
    when $p$ is also symmetric about $\frac{1}{2}$ and non-decreasing on $[0, \frac{1}{2}]$.
 4. **Theorem 4.2** (Section 4 lines 234–247): convexity of the Rayleigh-quotient curve
    $F(t) = \mathrm{re}\langle f((1 - t)A + tB)x, x\rangle$ for operator convex $f$
-   (`\cite[Theorem 1]{dragomir}`) and the Loewner-order operator Levin–Stečkin inequality
+   (Dragomir 2011, Theorem 1) and the Loewner-order operator Levin–Stečkin inequality
    $\int_0^1 p(t) f((1 - t)A + tB) \, dt \le
    \left(\int_0^1 p(t) \, dt\right) \int_0^1 f((1 - t)A + tB) \, dt$.
 5. **Theorem 4.3** (Section 4 lines 250–282): the Mond–Pečarić reverse operator Levin–Stečkin
@@ -75,11 +75,11 @@ and all results of Section 4 of Sababheh–Sheybani–Moradi (`arXiv:2102.07335v
 
 ## Source correspondence
 
-Read against `main.tex` (`arXiv:2102.07335v1`):
+Read against `main.tex` (`arXiv:2102.07335v2`):
 
-* Section 1, lines 55–59 (``) and Section 4, line 228:
+* Section 1, lines 55–59 (Eq. (1.1)) and Section 4, line 228:
   `convexOn_symmetrized_antitoneOn_half`, `scalar_levinSteckin_le`.
-* Section 4, Theorem 4.1 (``), lines 185–216 and `` (line 197):
+* Section 4, Theorem 4.1, lines 185–216 and Eq. (4.1) (line 197):
   `convexOn_add_deriv_mul_sub_le`, `convexOn_add_deriv_mul_half_sub_le_integral`,
   `levinSteckin_general_lower_le`, `levinSteckin_general_upper_le`,
   `levinSteckin_general_bounds`, `levinSteckin_general_deriv_bounds`.
@@ -137,7 +137,7 @@ theorem convexOn_symmetrized_antitoneOn_half {f : ℝ → ℝ}
     rw [h1t_eq, smul_eq_mul, smul_eq_mul] at h2
     linarith
 
-/-- Classical scalar Levin–Stečkin inequality (``, Section 1 lines 55–59 and Section 4
+/-- Classical scalar Levin–Stečkin inequality (Eq. (1.1), Section 1 lines 55–59 and Section 4
 line 228): if $f : \mathbb{R} \to \mathbb{R}$ is convex and continuous on $[0, 1]$, and
 $p : \mathbb{R} \to \mathbb{R}$ is symmetric about $t = \frac{1}{2}$ on $[0, 1]$, non-decreasing
 on $[0, \frac{1}{2}]$, and continuous on $[0, 1]$, then
@@ -242,9 +242,9 @@ theorem scalar_levinSteckin_le {f p : ℝ → ℝ}
   rw [hpf_eq, hf_eq, hpg_unit, hp_unit, hg_unit]
   linarith
 
-/-! ### Supporting-Line Inequality and Theorem 4.1 (``) -/
+/-! ### Supporting-Line Inequality and Theorem 4.1 -/
 
-/-- Supporting-line (subgradient) inequality for a convex differentiable function (``,
+/-- Supporting-line (subgradient) inequality for a convex differentiable function (Eq. (4.1),
 Section 4 line 197): if $f$ is convex on a convex set $S \subseteq \mathbb{R}$ and has derivative
 $f'(s)$ within $S$ at $s \in S$, then $f(s) + f'(s)(t - s) \le f(t)$ for all $t \in S$. -/
 theorem convexOn_add_deriv_mul_sub_le {S : Set ℝ} {f : ℝ → ℝ} (hf : ConvexOn ℝ S f)
@@ -301,7 +301,7 @@ theorem convexOn_add_deriv_mul_half_sub_le_integral {f f' : ℝ → ℝ}
     intervalIntegral.integral_const_mul, integral_id] at hm
   linarith
 
-/-- **Theorem 4.1, first inequality** (``, Section 4 lines 188, 195–205):
+/-- **Theorem 4.1, first inequality** (Section 4, lines 188, 195–205):
 for convex differentiable $f : [0, 1] \to \mathbb{R}$ and nonnegative continuous
 $p : [0, 1] \to [0, \infty)$,
 $\left(\int_0^1 f(t) \, dt\right)\left(\int_0^1 p(t) \, dt\right) +
@@ -363,7 +363,7 @@ theorem levinSteckin_general_lower_le {f f' p : ℝ → ℝ}
     intervalIntegral.integral_const, smul_eq_mul, sub_zero, one_mul] at houter
   exact houter
 
-/-- **Theorem 4.1, second inequality** (``, Section 4 lines 191, 207–215):
+/-- **Theorem 4.1, second inequality** (Section 4, lines 191, 207–215):
 for convex differentiable $f : [0, 1] \to \mathbb{R}$ and nonnegative continuous
 $p : [0, 1] \to [0, \infty)$,
 $\int_0^1 p(t) f(t) \, dt + \frac{1}{2} \int_0^1 p(t) f'(t) \, dt -
@@ -401,7 +401,7 @@ theorem levinSteckin_general_upper_le {f f' p : ℝ → ℝ}
     intervalIntegral.integral_mul_const] at hm
   exact hm
 
-/-- **Theorem 4.1** (``, Section 4 lines 185–216): combined lower and upper
+/-- **Theorem 4.1** (Section 4, lines 185–216): combined lower and upper
 general Levin–Stečkin inequalities for convex differentiable $f : [0, 1] \to \mathbb{R}$ and
 nonnegative continuous $p : [0, 1] \to [0, \infty)$. -/
 theorem levinSteckin_general_bounds {f f' p : ℝ → ℝ}
@@ -420,7 +420,7 @@ theorem levinSteckin_general_bounds {f f' p : ℝ → ℝ}
   ⟨levinSteckin_general_lower_le hf hfd hpc hp_nonneg,
     levinSteckin_general_upper_le hf hfd hpc hp_nonneg⟩
 
-/-- Specialization of **Theorem 4.1** (``) to `deriv f` when $f$ is
+/-- Specialization of **Theorem 4.1** to `deriv f` when $f$ is
 differentiable at every point of $[0, 1]$. -/
 theorem levinSteckin_general_deriv_bounds {f p : ℝ → ℝ}
     (hf : ConvexOn ℝ (Icc (0 : ℝ) 1) f)
@@ -736,7 +736,7 @@ theorem continuousOn_cfc_segment {n 𝕜 : Type*} [RCLike 𝕜] [Fintype n] [Dec
           ht).1.isSelfAdjoint)
       (hfc.mono hIcc_J)
 
-/-- Dragomir's convexity property (`\cite[Theorem 1]{dragomir}`, Section 4 line 239): if $f$ is
+/-- Dragomir's convexity property (Dragomir 2011, Theorem 1; Section 4 line 239): if $f$ is
 operator convex on a convex set $J \subseteq \mathbb{R}$ and $A, B \in \mathcal{M}_n(\mathbb{K})$
 are Hermitian with spectra in $J$, then for every vector
 $x \in \mathrm{EuclideanSpace}\, \mathbb{K}\, n$, the function
@@ -787,7 +787,7 @@ $$\int_0^1 p(t) f((1 - t)A + tB) \, dt \le
   \left(\int_0^1 p(t) \, dt\right) \int_0^1 f((1 - t)A + tB) \, dt$$
 in the Loewner partial order.
 (Note: the codomain restriction $p(t) \ge 0$ written in line 235 is not needed for this proof, as
-the classical Levin–Stečkin inequality `\eqref{3}` holds for every symmetric weight non-decreasing
+the classical Levin–Stečkin inequality Eq. (1.1) holds for every symmetric weight non-decreasing
 on $[0, \frac{1}{2}]$.) -/
 theorem operator_levinSteckin_le {n : Type u} [Fintype n] [DecidableEq n]
     {𝕜 : Type*} [RCLike 𝕜] {J : Set ℝ} (hJ : Convex ℝ J) {f p : ℝ → ℝ}

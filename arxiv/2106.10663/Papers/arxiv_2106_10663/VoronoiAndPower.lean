@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Fabio Camilli, Adriano Festa, "A system of
    of Hamilton-Jacobi equations characterizing geodesic centroidal tessellations",
-   arXiv:2106.10663 (v1), https://arxiv.org/abs/2106.10663. Original paper copyright (c) 2021
+   arXiv:2106.10663 (v3), https://arxiv.org/abs/2106.10663. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ import Mathlib.Analysis.LocallyConvex.Separation
 # Geodesic Centroidal Voronoi Tessellations and Hamilton–Jacobi Equivalences
 
 Formalization of Section 1 (`\eqref{HJ}`) and Section 2 of Camilli–Festa
-(`arXiv:2106.10663v1`) (Section 3 power diagrams are formalized in `PowerDiagrams.lean` and
+(`arXiv:2106.10663v3`) (Section 3 power diagrams are formalized in `PowerDiagrams.lean` and
 `PowerDiagramHJ.lean`; counterexamples and Lloyd limit-point convergence live in
 `GCVTCounterexamples.lean` and `LloydConvergence.lean`):
 

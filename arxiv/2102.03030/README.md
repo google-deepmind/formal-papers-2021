@@ -1,13 +1,15 @@
 # A New Discrete Distribution Arising from a Generalised Random Game and Its Asymptotic Properties
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Authors**: Rudolf Frühwirth, Roman Malina, Winfried Mitaroff
-- **Source**: `arXiv:2102.03030v1` (`FMM_AJPS_Final.tex`)
+- **Source**: `arXiv:2102.03030v2` (`FMM_AJPS_Final.tex`)
 - **Published Reference**: *Asian Journal of Probability and Statistics*, 11(3): 11–20, 2021; Article no. AJPAS.66228 (`DOI: 10.9734/AJPAS/2021/v11i330267`)
 - **Umbrella Module**: `Papers.arxiv_2102_03030` ([`Papers/arxiv_2102_03030.lean`](Papers/arxiv_2102_03030/))
 
 ## Scope
 
-Complete Lean 4 formalization of all definitions, recursions, mode and unimodality characterizations, exact expectations, variances, asymptotic expansions, and weak convergence results in `arXiv:2102.03030v1`, proved unconditionally under standard Lean axioms.
+Complete Lean 4 formalization of all definitions, recursions, mode and unimodality characterizations, exact expectations, variances, asymptotic expansions, and weak convergence results in `arXiv:2102.03030v2`, proved unconditionally under standard Lean axioms.
 
 ## Formalization Notes
 
@@ -33,7 +35,7 @@ None.
 - **Title**: *A new discrete distribution arising from a generalised random game and its asymptotic properties*
 - **Author(s)**: Rudolf Frühwirth, Roman Malina, Winfried Mitaroff
 - **Copyright**: `© 2021 R. Frühwirth, R. Malina and W. Mitaroff.`
-- **Source**: <https://arxiv.org/abs/2102.03030> (`arXiv:2102.03030v1`); DOI: <https://doi.org/10.9734/AJPAS/2021/v11i330267>; *Asian Journal of Probability and Statistics*, 11(3): 11–20, 2021; Article no. AJPAS.66228
+- **Source**: <https://arxiv.org/abs/2102.03030> (`arXiv:2102.03030v2`); DOI: <https://doi.org/10.9734/AJPAS/2021/v11i330267>; *Asian Journal of Probability and Statistics*, 11(3): 11–20, 2021; Article no. AJPAS.66228
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (<https://creativecommons.org/licenses/by/4.0/>, legal code: <https://creativecommons.org/licenses/by/4.0/legalcode>; article text also carries CC BY 2.0 <http://creativecommons.org/licenses/by/2.0>)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see <https://creativecommons.org/licenses/by/4.0/legalcode>).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

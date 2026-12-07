@@ -59,17 +59,17 @@ model, and proves the zero-square ideal theorem and leading-coefficient quotient
 
 ## Source correspondence
 
-- `main.tex`, Section 1 (``):
+- `main.tex`, Section 2 (Lemma 2.1, `main.tex:131-133`):
   `aut_map_leftCenter`, `aut_map_rightCenter`, `aut_map_center`, `aut_map_derivedIdeal`.
-- `main.tex`, Section 1 (``):
+- `main.tex`, Section 2 (Corollary 2.2, `main.tex:163-165`):
   `aut_map_upperCentralSeries`, `aut_map_lowerCentralSeries`, `aut_map_upperHypercenter`,
   `aut_map_lowerHypercenter`.
-- `main.tex`, Section 1 (``):
+- `main.tex`, Section 2 (Lemma 2.3, `main.tex:169-171`):
   `end_map_lowerCentralSeries_le`, `end_map_lowerHypercenter_le`.
-- `main.tex`, Section 1 (``):
+- `main.tex`, Section 2 (Lemma 2.4, `main.tex:180-182`):
   `zeroSquareEndSet`, `mem_zeroSquareEndSet_iff`, `zeroSquareEndSet_mul_left`,
   `zeroSquareEndSet_mul_right`, `zeroSquareEndSet_mul_eq_zero`.
-- `main.tex`, Section 1 (``):
+- `main.tex`, Section 2 (Lemma 2.9, `main.tex:335-337`):
   `leadCoeffHom`, `unitShiftSubgroup`, `unitShiftSubgroup_eq_ker`,
   `unitShiftQuotientEquivRange`.
 
@@ -78,7 +78,7 @@ model, and proves the zero-square ideal theorem and leading-coefficient quotient
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2108_06794
 
@@ -125,7 +125,7 @@ scoped instance instGroupLeibnizEquiv : Group (LeibnizEquiv R L L) where
     (e⁻¹) x = e.symm x := rfl
 
 /-- Canonical monoid homomorphism embedding automorphisms into the endomorphism monoid. -/
-def autToEndHom : LeibnizEquiv R L L →* LeibnizHom R L L where
+@[expose] def autToEndHom : LeibnizEquiv R L L →* LeibnizHom R L L where
   toFun e := e.toLeibnizHom
   map_one' := rfl
   map_mul' _ _ := rfl
@@ -139,13 +139,13 @@ theorem autToEndHom_injective : Function.Injective (autToEndHom (R := R) (L := L
 
 end MonoidGroup
 
-/-! ### Invariance of Characteristic Substructures (`L1.1`, `L1.3`, `C1.2`) -/
+/-! ### Invariance of Characteristic Substructures (Lemma 2.1, Corollary 2.2, Lemma 2.3) -/
 
 section CharacteristicInvariance
 
 variable {R : Type u} {L : Type v} [CommRing R] [LeftLeibnizRing L] [LeftLeibnizAlgebra R L]
 
-/-- An automorphism maps the left center onto itself (Lemma 1.1). -/
+/-- An automorphism maps the left center onto itself (Lemma 2.1). -/
 theorem aut_mem_leftCenter_iff (e : LeibnizEquiv R L L) {x : L} :
     e x ∈ leftCenter R L ↔ x ∈ leftCenter R L := by
   simp only [mem_leftCenter_iff]
@@ -155,7 +155,7 @@ theorem aut_mem_leftCenter_iff (e : LeibnizEquiv R L L) {x : L} :
     exact e.injective (h1.trans (map_zero e).symm)
   · rw [← e.apply_symm_apply y, ← e.map_lie, h (e.symm y), map_zero]
 
-/-- Forward image of `leftCenter R L` under an automorphism equals `leftCenter R L` (Lemma 1.1). -/
+/-- Forward image of `leftCenter R L` under an automorphism equals `leftCenter R L` (Lemma 2.1). -/
 theorem aut_map_leftCenter (e : LeibnizEquiv R L L) :
     (leftCenter R L).map e.toLeibnizHom = leftCenter R L := by
   ext x
@@ -163,7 +163,7 @@ theorem aut_map_leftCenter (e : LeibnizEquiv R L L) :
   refine ⟨fun ⟨y, hy, hyx⟩ ↦ hyx ▸ (aut_mem_leftCenter_iff e).mpr hy, fun hx ↦ ?_⟩
   exact ⟨e.symm x, (aut_mem_leftCenter_iff e).mp (by simpa using hx), e.apply_symm_apply x⟩
 
-/-- An automorphism maps the right center onto itself (Lemma 1.1). -/
+/-- An automorphism maps the right center onto itself (Lemma 2.1). -/
 theorem aut_mem_rightCenter_iff (e : LeibnizEquiv R L L) {x : L} :
     e x ∈ rightCenter R L ↔ x ∈ rightCenter R L := by
   simp only [mem_rightCenter_iff]
@@ -174,7 +174,7 @@ theorem aut_mem_rightCenter_iff (e : LeibnizEquiv R L L) {x : L} :
   · rw [← e.apply_symm_apply y, ← e.map_lie, h (e.symm y), map_zero]
 
 /-- Forward image of `rightCenter R L` under an automorphism equals `rightCenter R L`
-(Lemma 1.1). -/
+(Lemma 2.1). -/
 theorem aut_map_rightCenter (e : LeibnizEquiv R L L) :
     (rightCenter R L).map e.toLeibnizHom = rightCenter R L := by
   ext x
@@ -182,13 +182,13 @@ theorem aut_map_rightCenter (e : LeibnizEquiv R L L) :
   refine ⟨fun ⟨y, hy, hyx⟩ ↦ hyx ▸ (aut_mem_rightCenter_iff e).mpr hy, fun hx ↦ ?_⟩
   exact ⟨e.symm x, (aut_mem_rightCenter_iff e).mp (by simpa using hx), e.apply_symm_apply x⟩
 
-/-- An automorphism maps the two-sided center onto itself (Lemma 1.1). -/
+/-- An automorphism maps the two-sided center onto itself (Lemma 2.1). -/
 theorem aut_mem_center_iff (e : LeibnizEquiv R L L) {x : L} :
     e x ∈ center R L ↔ x ∈ center R L := by
   simp only [mem_center_iff]
   exact and_congr (aut_mem_leftCenter_iff e) (aut_mem_rightCenter_iff e)
 
-/-- Forward image of `center R L` under an automorphism equals `center R L` (Lemma 1.1). -/
+/-- Forward image of `center R L` under an automorphism equals `center R L` (Lemma 2.1). -/
 theorem aut_map_center (e : LeibnizEquiv R L L) :
     (center R L).map e.toLeibnizHom = center R L := by
   ext x
@@ -210,14 +210,14 @@ theorem end_mem_derivedIdeal (f : LeibnizHom R L L) {x : L} (hx : x ∈ derivedI
     f x ∈ derivedIdeal R L :=
   end_map_derivedIdeal_le f ⟨x, hx, rfl⟩
 
-/-- An automorphism maps the derived ideal onto itself (Lemma 1.1). -/
+/-- An automorphism maps the derived ideal onto itself (Lemma 2.1). -/
 theorem aut_mem_derivedIdeal_iff (e : LeibnizEquiv R L L) {x : L} :
     e x ∈ derivedIdeal R L ↔ x ∈ derivedIdeal R L := by
   refine ⟨fun hx ↦ ?_, fun hx ↦ end_mem_derivedIdeal e.toLeibnizHom hx⟩
   simpa using end_mem_derivedIdeal e.symm.toLeibnizHom hx
 
 /-- Forward image of `derivedIdeal R L` under an automorphism equals `derivedIdeal R L`
-(Lemma 1.1). -/
+(Lemma 2.1). -/
 theorem aut_map_derivedIdeal (e : LeibnizEquiv R L L) :
     (derivedIdeal R L).map e.toLeibnizHom = derivedIdeal R L := by
   ext x
@@ -225,7 +225,7 @@ theorem aut_map_derivedIdeal (e : LeibnizEquiv R L L) :
   refine ⟨fun ⟨y, hy, hyx⟩ ↦ hyx ▸ (aut_mem_derivedIdeal_iff e).mpr hy, fun hx ↦ ?_⟩
   exact ⟨e.symm x, (aut_mem_derivedIdeal_iff e).mp (by simpa using hx), e.apply_symm_apply x⟩
 
-/-- Every endomorphism maps every term of the lower central series into itself (Lemma 1.3). -/
+/-- Every endomorphism maps every term of the lower central series into itself (Lemma 2.3). -/
 theorem end_map_lowerCentralSeries_le (f : LeibnizHom R L L) (α : Ordinal.{v}) :
     (lowerCentralSeries R L α).map f.toLinearMap ≤ lowerCentralSeries R L α := by
   induction α using Ordinal.limitRecOn with
@@ -261,7 +261,7 @@ noncomputable def lowerHypercenter (R : Type u) (L : Type v) [CommRing R] [LeftL
     [LeftLeibnizAlgebra R L] : Submodule R L :=
   ⨅ α : Ordinal.{v}, lowerCentralSeries R L α
 
-/-- Every endomorphism maps the lower hypercenter `γ_∞(L)` into itself (Lemma 1.3). -/
+/-- Every endomorphism maps the lower hypercenter `γ_∞(L)` into itself (Lemma 2.3). -/
 theorem end_map_lowerHypercenter_le {R : Type u} {L : Type v} [CommRing R] [LeftLeibnizRing L]
     [LeftLeibnizAlgebra R L] (f : LeibnizHom R L L) :
     (lowerHypercenter R L).map f.toLinearMap ≤ lowerHypercenter R L := by
@@ -272,7 +272,7 @@ theorem end_map_lowerHypercenter_le {R : Type u} {L : Type v} [CommRing R] [Left
     iInf_le (fun ν : Ordinal.{v} ↦ lowerCentralSeries R L ν) α
   exact (Submodule.map_mono hle).trans (end_map_lowerCentralSeries_le f α)
 
-/-- Every automorphism preserves every term of the lower central series (Corollary 1.2). -/
+/-- Every automorphism preserves every term of the lower central series (Corollary 2.2). -/
 theorem aut_map_lowerCentralSeries {R : Type u} {L : Type v} [CommRing R] [LeftLeibnizRing L]
     [LeftLeibnizAlgebra R L] (e : LeibnizEquiv R L L) (α : Ordinal.{v}) :
     (lowerCentralSeries R L α).map e.toLinearMap = lowerCentralSeries R L α := by
@@ -280,7 +280,7 @@ theorem aut_map_lowerCentralSeries {R : Type u} {L : Type v} [CommRing R] [LeftL
   refine ⟨e.symm x, ?_, e.apply_symm_apply x⟩
   exact end_map_lowerCentralSeries_le e.symm.toLeibnizHom α ⟨x, hx, rfl⟩
 
-/-- Every automorphism preserves the lower hypercenter `γ_∞(L)` (Corollary 1.2). -/
+/-- Every automorphism preserves the lower hypercenter `γ_∞(L)` (Corollary 2.2). -/
 theorem aut_map_lowerHypercenter {R : Type u} {L : Type v} [CommRing R] [LeftLeibnizRing L]
     [LeftLeibnizAlgebra R L] (e : LeibnizEquiv R L L) :
     (lowerHypercenter R L).map e.toLinearMap = lowerHypercenter R L := by
@@ -288,7 +288,7 @@ theorem aut_map_lowerHypercenter {R : Type u} {L : Type v} [CommRing R] [LeftLei
   refine ⟨e.symm x, ?_, e.apply_symm_apply x⟩
   exact end_map_lowerHypercenter_le e.symm.toLeibnizHom ⟨x, hx, rfl⟩
 
-/-- Every automorphism preserves every term of the upper central series (Corollary 1.2). -/
+/-- Every automorphism preserves every term of the upper central series (Corollary 2.2). -/
 theorem aut_mem_upperCentralSeries_iff {R : Type u} {L : Type v} [CommRing R] [LeftLeibnizRing L]
     [LeftLeibnizAlgebra R L] (e : LeibnizEquiv R L L) (α : Ordinal.{v}) {x : L} :
     e x ∈ upperCentralSeries R L α ↔ x ∈ upperCentralSeries R L α := by
@@ -315,7 +315,7 @@ theorem aut_mem_upperCentralSeries_iff {R : Type u} {L : Type v} [CommRing R] [L
     exact exists_congr fun μ ↦ and_congr_right fun hμ ↦ ih μ hμ
 
 /-- Forward image of `upperCentralSeries R L α` under an automorphism equals
-`upperCentralSeries R L α` (Corollary 1.2). -/
+`upperCentralSeries R L α` (Corollary 2.2). -/
 theorem aut_map_upperCentralSeries {R : Type u} {L : Type v} [CommRing R] [LeftLeibnizRing L]
     [LeftLeibnizAlgebra R L] (e : LeibnizEquiv R L L) (α : Ordinal.{v}) :
     (upperCentralSeries R L α).map e.toLeibnizHom = upperCentralSeries R L α := by
@@ -331,7 +331,7 @@ noncomputable def upperHypercenter (R : Type u) (L : Type v) [CommRing R] [LeftL
   upperDHypercenter L (adSubalgebra R L) le_rfl
 
 /-- Forward image of `upperHypercenter R L` under an automorphism equals `upperHypercenter R L`
-(Corollary 1.2). -/
+(Corollary 2.2). -/
 theorem aut_map_upperHypercenter {R : Type u} {L : Type v} [CommRing R] [LeftLeibnizRing L]
     [LeftLeibnizAlgebra R L] (e : LeibnizEquiv R L L) :
     (upperHypercenter R L).map e.toLeibnizHom = upperHypercenter R L :=
@@ -381,19 +381,19 @@ structure IsCyclicLeibnizBasis {n : ℕ} (b : Module.Basis (Fin n) F L) (α : Fi
   last : ⁅b ⟨0, hn⟩, b ⟨n - 1, Nat.sub_lt hn Nat.one_pos⟩⁆ = ∑ j : Fin n, α j • b j
 
 /-- A cyclic Leibniz basis is of **type (I)** when `⁅b 0, b (n - 1)⁆ = 0`, i.e., `α = 0`. -/
-def IsTypeI {n : ℕ} {b : Module.Basis (Fin n) F L} {α : Fin n → F}
+@[expose] def IsTypeI {n : ℕ} {b : Module.Basis (Fin n) F L} {α : Fin n → F}
     (_ : IsCyclicLeibnizBasis b α) : Prop :=
   ∀ j : Fin n, α j = 0
 
 /-- A cyclic Leibniz basis is of **type (II)** when the coefficient `α 1` of `b 1 = ⁅b 0, b 0⁆`
 in `⁅b 0, b (n - 1)⁆` is nonzero (in particular `2 ≤ n`). -/
-def IsTypeII {n : ℕ} {b : Module.Basis (Fin n) F L} {α : Fin n → F}
+@[expose] def IsTypeII {n : ℕ} {b : Module.Basis (Fin n) F L} {α : Fin n → F}
     (_ : IsCyclicLeibnizBasis b α) : Prop :=
   ∃ h2 : 1 < n, α ⟨1, h2⟩ ≠ 0
 
 /-- A cyclic Leibniz basis is of **type (III)** when `α 1 = 0` and there is a minimal index
 `t ≥ 2` (corresponding to `a_{t+1}` with `t + 1 ≥ 3`) such that `α t ≠ 0`. -/
-def IsTypeIII {n : ℕ} {b : Module.Basis (Fin n) F L} {α : Fin n → F}
+@[expose] def IsTypeIII {n : ℕ} {b : Module.Basis (Fin n) F L} {α : Fin n → F}
     (_ : IsCyclicLeibnizBasis b α) : Prop :=
   ∃ t : Fin n, 2 ≤ (t : ℕ) ∧ (∀ j : Fin n, (j : ℕ) < t → α j = 0) ∧ α t ≠ 0
 
@@ -573,7 +573,7 @@ theorem unique_fst_add_derived (h : IsCyclicLeibnizBasis b α) {γ₁ γ₂ : F}
 
 /-- Any `F`-linear map `f : L →ₗ[F] L` satisfying `f ⁅b 0, b i⁆ = ⁅f (b 0), f (b i)⁆` for all
 `i : Fin n` and `f (b i) ∈ derivedIdeal F L` for all `i > 0` is a `LeibnizHom F L L`. -/
-def mkLeibnizHomOfBasis (h : IsCyclicLeibnizBasis b α) (f : L →ₗ[F] L)
+@[expose] def mkLeibnizHomOfBasis (h : IsCyclicLeibnizBasis b α) (f : L →ₗ[F] L)
     (h_tail : ∀ i : Fin n, 0 < (i : ℕ) → f (b i) ∈ derivedIdeal F L)
     (h_gen : ∀ i : Fin n, f ⁅b ⟨0, h.hn⟩, b i⁆ = ⁅f (b ⟨0, h.hn⟩), f (b i)⁆) :
     LeibnizHom F L L where
@@ -610,7 +610,7 @@ namespace CyclicLeibnizModel
 variable {F : Type u} [Field F] {n : ℕ} {hn : 1 ≤ n} {α : Fin n → F}
 
 /-- Left multiplication of `e_0` on the `i`-th basis vector in `CyclicLeibnizModel`. -/
-def stepVec (n : ℕ) (α : Fin n → F) (i : Fin n) : Fin n → F :=
+@[expose] def stepVec (n : ℕ) (α : Fin n → F) (i : Fin n) : Fin n → F :=
   if hi : (i : ℕ) + 1 < n then Pi.single ⟨i + 1, hi⟩ 1 else α
 
 private lemma stepVec_zero (hα0 : α ⟨0, hn⟩ = 0) (i : Fin n) :
@@ -622,10 +622,12 @@ private lemma stepVec_zero (hα0 : α ⟨0, hn⟩ = 0) (i : Fin n) :
 
 /-- Bracket on `CyclicLeibnizModel F n hn α` defined by
 `⁅x, y⁆ = x 0 • ∑ i, y i • stepVec n α i`. -/
-def bracketAux (x y : CyclicLeibnizModel F n hn α) : CyclicLeibnizModel F n hn α :=
+@[expose] def bracketAux (x y : CyclicLeibnizModel F n hn α) : CyclicLeibnizModel F n hn α :=
   (x ⟨0, hn⟩) • ∑ i : Fin n, (y i) • stepVec n α i
 
-instance instBracket : Bracket (CyclicLeibnizModel F n hn α) (CyclicLeibnizModel F n hn α) :=
+/-- Bracket instance on `CyclicLeibnizModel F n hn α`. -/
+scoped instance instBracket :
+    Bracket (CyclicLeibnizModel F n hn α) (CyclicLeibnizModel F n hn α) :=
   ⟨bracketAux⟩
 
 private lemma bracket_apply_zero (hα0 : α ⟨0, hn⟩ = 0) (x y : CyclicLeibnizModel F n hn α) :
@@ -634,7 +636,7 @@ private lemma bracket_apply_zero (hα0 : α ⟨0, hn⟩ = 0) (x y : CyclicLeibni
   simp [bracketAux, stepVec_zero hα0]
 
 /-- `CyclicLeibnizModel F n hn α` is a left Leibniz ring whenever `α 0 = 0`. -/
-@[instance_reducible]
+@[expose, instance_reducible]
 def toLeftLeibnizRing (hα0 : α ⟨0, hn⟩ = 0) : LeftLeibnizRing (CyclicLeibnizModel F n hn α) where
   toAddCommGroup := Pi.addCommGroup
   toBracket := instBracket
@@ -659,7 +661,7 @@ def toLeftLeibnizRing (hα0 : α ⟨0, hn⟩ = 0) : LeftLeibnizRing (CyclicLeibn
     ring
 
 /-- `CyclicLeibnizModel F n hn α` is a left Leibniz `F`-algebra whenever `α 0 = 0`. -/
-@[instance_reducible]
+@[expose, instance_reducible]
 def toLeftLeibnizAlgebra (hα0 : α ⟨0, hn⟩ = 0) :
     @LeftLeibnizAlgebra F (CyclicLeibnizModel F n hn α) _
       (@CyclicLeibnizModel.toLeftLeibnizRing F _ n hn α hα0) := by
@@ -714,11 +716,11 @@ end CyclicLeibnizModel
 
 end ConcreteModel
 
-/-! ### Zero-Square Ideal of Endomorphisms (`L1.4`) -/
+/-! ### Zero-Square Ideal of Endomorphisms (Lemma 2.4) -/
 
 /-- The subset `S` of endomorphisms `f : LeibnizHom F L L` whose image lies in
 `derivedIdeal F L`. -/
-def zeroSquareEndSet (F : Type u) (L : Type v) [Field F] [LeftLeibnizRing L]
+@[expose] def zeroSquareEndSet (F : Type u) (L : Type v) [Field F] [LeftLeibnizRing L]
     [LeftLeibnizAlgebra F L] : Set (LeibnizHom F L L) :=
   {f : LeibnizHom F L L | ∀ x : L, f x ∈ derivedIdeal F L}
 
@@ -727,7 +729,7 @@ section ZeroSquareIdeal
 variable {F : Type u} {L : Type v} [Field F] [LeftLeibnizRing L] [LeftLeibnizAlgebra F L]
 variable {n : ℕ} {b : Module.Basis (Fin n) F L} {α : Fin n → F}
 
-/-- An endomorphism maps all of `L` into `derivedIdeal F L` iff `f ^ 2 = 0` (Lemma 1.4). -/
+/-- An endomorphism maps all of `L` into `derivedIdeal F L` iff `f ^ 2 = 0` (Lemma 2.4). -/
 theorem mem_zeroSquareEndSet_iff (h : IsCyclicLeibnizBasis b α) {f : LeibnizHom F L L} :
     f ∈ zeroSquareEndSet F L ↔ f ^ 2 = 0 := by
   constructor
@@ -775,17 +777,17 @@ theorem mem_zeroSquareEndSet_iff (h : IsCyclicLeibnizBasis b α) {f : LeibnizHom
     · exact end_mem_derivedIdeal f
         (IsCyclicLeibnizBasis.basis_mem_derivedIdeal h (Nat.pos_of_ne_zero hi0))
 
-/-- `zeroSquareEndSet F L` is closed under left multiplication by any endomorphism (Lemma 1.4). -/
+/-- `zeroSquareEndSet F L` is closed under left multiplication by any endomorphism (Lemma 2.4). -/
 theorem zeroSquareEndSet_mul_left {f : LeibnizHom F L L} (hf : f ∈ zeroSquareEndSet F L)
     (g : LeibnizHom F L L) : g * f ∈ zeroSquareEndSet F L :=
   fun x ↦ end_mem_derivedIdeal g (hf x)
 
-/-- `zeroSquareEndSet F L` is closed under right multiplication by any endomorphism (Lemma 1.4). -/
+/-- `zeroSquareEndSet F L` is closed under right multiplication by any endomorphism (Lemma 2.4). -/
 theorem zeroSquareEndSet_mul_right {f : LeibnizHom F L L} (hf : f ∈ zeroSquareEndSet F L)
     (g : LeibnizHom F L L) : f * g ∈ zeroSquareEndSet F L :=
   fun x ↦ hf (g x)
 
-/-- Any two elements of `zeroSquareEndSet F L` have zero product (Lemma 1.4). -/
+/-- Any two elements of `zeroSquareEndSet F L` have zero product (Lemma 2.4). -/
 theorem zeroSquareEndSet_mul_eq_zero (h : IsCyclicLeibnizBasis b α) {f g : LeibnizHom F L L}
     (hf : f ∈ zeroSquareEndSet F L) (hg : g ∈ zeroSquareEndSet F L) :
     f * g = 0 := by
@@ -808,14 +810,14 @@ theorem zeroSquareEndSet_mul_eq_zero (h : IsCyclicLeibnizBasis b α) {f g : Leib
 
 end ZeroSquareIdeal
 
-/-! ### Normal Subgroup of Unit-Shift Automorphisms (`L1.9`) -/
+/-! ### Normal Subgroup of Unit-Shift Automorphisms (Lemma 2.9) -/
 
 section UnitShiftSubgroup
 
 variable {F : Type u} {L : Type v} [Field F] [LeftLeibnizRing L] [LeftLeibnizAlgebra F L]
 variable {n : ℕ} {b : Module.Basis (Fin n) F L} {α : Fin n → F} (h : IsCyclicLeibnizBasis b α)
 
-/-- Leading coordinate `b.repr (f (b 0)) 0` of any automorphism `f` is nonzero (Lemma 1.9). -/
+/-- Leading coordinate `b.repr (f (b 0)) 0` of any automorphism `f` is nonzero (Lemma 2.9). -/
 theorem aut_leadCoeff_ne_zero (f : LeibnizEquiv F L L) :
     b.repr (f (b ⟨0, h.hn⟩)) ⟨0, h.hn⟩ ≠ 0 := by
   intro h0
@@ -839,8 +841,8 @@ theorem aut_leadCoeff_ne_zero (f : LeibnizEquiv F L L) :
   exact b.ne_zero ⟨0, h.hn⟩ hb0
 
 /-- Multiplicative homomorphism `ϑ : Aut(L) →* Fˣ` extracting the leading coefficient of `f (b 0)`
-(Lemma 1.9). -/
-noncomputable def leadCoeffHom : LeibnizEquiv F L L →* Fˣ where
+(Lemma 2.9). -/
+@[expose] noncomputable def leadCoeffHom : LeibnizEquiv F L L →* Fˣ where
   toFun f := Units.mk0 (b.repr (f (b ⟨0, h.hn⟩)) ⟨0, h.hn⟩) (aut_leadCoeff_ne_zero h f)
   map_one' := by
     ext
@@ -861,8 +863,8 @@ noncomputable def leadCoeffHom : LeibnizEquiv F L L →* Fˣ where
 @[simp] theorem leadCoeffHom_apply_val (f : LeibnizEquiv F L L) :
     ((leadCoeffHom h f : Fˣ) : F) = b.repr (f (b ⟨0, h.hn⟩)) ⟨0, h.hn⟩ := rfl
 
-/-- The subgroup `U` of automorphisms `f` satisfying `f (b 0) - b 0 ∈ [L, L]` (Lemma 1.9). -/
-def unitShiftSubgroup : Subgroup (LeibnizEquiv F L L) where
+/-- The subgroup `U` of automorphisms `f` satisfying `f (b 0) - b 0 ∈ [L, L]` (Lemma 2.9). -/
+@[expose] def unitShiftSubgroup : Subgroup (LeibnizEquiv F L L) where
   carrier := {f : LeibnizEquiv F L L | f (b ⟨0, h.hn⟩) - b ⟨0, h.hn⟩ ∈ derivedIdeal F L}
   one_mem' := by simp
   mul_mem' {f g} hf hg := by
@@ -879,7 +881,7 @@ def unitShiftSubgroup : Subgroup (LeibnizEquiv F L L) where
     rw [← aut_mem_derivedIdeal_iff f, h1]
     exact Submodule.neg_mem _ hf
 
-/-- `unitShiftSubgroup h` is the kernel of `leadCoeffHom h` (Lemma 1.9). -/
+/-- `unitShiftSubgroup h` is the kernel of `leadCoeffHom h` (Lemma 2.9). -/
 theorem unitShiftSubgroup_eq_ker : unitShiftSubgroup h = (leadCoeffHom h).ker := by
   ext f
   rw [MonoidHom.mem_ker, Units.ext_iff, leadCoeffHom_apply_val, Units.val_one]
@@ -888,13 +890,13 @@ theorem unitShiftSubgroup_eq_ker : unitShiftSubgroup h = (leadCoeffHom h).ker :=
   rw [IsCyclicLeibnizBasis.mem_derivedIdeal_iff h, map_sub, Finsupp.sub_apply,
     Module.Basis.repr_self, Finsupp.single_eq_same, sub_eq_zero]
 
-/-- `unitShiftSubgroup h` is a normal subgroup of `LeibnizEquiv F L L` (Lemma 1.9). -/
-instance unitShiftSubgroup_normal : (unitShiftSubgroup h).Normal := by
+/-- `unitShiftSubgroup h` is a normal subgroup of `LeibnizEquiv F L L` (Lemma 2.9). -/
+scoped instance unitShiftSubgroup_normal : (unitShiftSubgroup h).Normal := by
   rw [unitShiftSubgroup_eq_ker h]
   exact MonoidHom.normal_ker _
 
 /-- The quotient `Aut(L) ⧸ U` is isomorphic to the image subgroup `(leadCoeffHom h).range ≤ Fˣ`
-(Lemma 1.9). -/
+(Lemma 2.9). -/
 noncomputable def unitShiftQuotientEquivRange :
     (LeibnizEquiv F L L ⧸ unitShiftSubgroup h) ≃* (leadCoeffHom h).range :=
   (QuotientGroup.quotientMulEquivOfEq (unitShiftSubgroup_eq_ker h)).trans

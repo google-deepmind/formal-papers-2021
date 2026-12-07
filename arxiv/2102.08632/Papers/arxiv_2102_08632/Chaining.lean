@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Prashant Goyal, Dhiraj Patel, Sivananthan
    Sampath, "Random Sampling in Reproducing Kernel Subspace of Mixed Lebesgue Spaces",
-   arXiv:2102.08632 (v1), https://arxiv.org/abs/2102.08632, DOI: https://doi.org/10.1002/mma.8821.
+   arXiv:2102.08632 (v2), https://arxiv.org/abs/2102.08632, DOI: https://doi.org/10.1002/mma.8821.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,24 +19,24 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.NumberTheory.ZetaValues
-import all Papers.arxiv_2102_08632.Defs
 
 /-!
 # Chaining Tail Bound for Random Sampling
 
 Dyadic chaining bound over the `ε`-nets of `unitConcentratedSet` (`V(R, S, δ)`), combining
 covering-number bounds, sample moment/supremum bounds, and Bernstein's inequality
-(`Random.tex`, Section 4, Lemma 4.3).
+(`Random.tex`, Section 4, Lemma 4.4).
 
 ## Main declarations
 
 * `Papers.«arxiv-2102.08632».lemma4_3_chaining`: exponential tail bound on
   `P {ω | ∃ f ∈ V(R, S₀, δ), lambda ≤ |∑ j, ∑ i, Z_{i, j}(f) ω|}` with constants `G, C₂ > 0`
-  independent of `R, S₀, l, m, lambda`.
+  independent of `R, S₀, l, m, lambda`, for all `0 < R, 0 < S₀` (`Random.tex:403-505` states the
+  proof with `R, S ≥ 1` at line `499`, which here is generalized to all positive `R, S₀`).
 
 ## Source correspondence
 
-* Section 4 (`Random.tex:403-505`): Lemma 4.3.
+* Section 4 (`Random.tex:403-505`): Lemma 4.4.
 -/
 
 public section
@@ -907,8 +907,102 @@ private lemma chaining_E2_prob {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω
           Real.exp (-((2 : ℝ) ^ ((r + 1 : ℕ) : ℝ) / (4 * ((r + 2 : ℕ) : ℝ) ^ 4)) * phi) :=
         by ring
 
+private lemma chaining_C3_le {n : ℕ} (hn : 0 < n) {p q : ℝ≥0∞} {δ C₀ C₁ M_lin k expDen r_min G
+    R S₀ D : ℝ} (hC₀ : 0 ≤ C₀) (hC₁ : 0 ≤ C₁) (hM_lin : 0 ≤ M_lin) (hδ1 : δ < 1)
+    (hk_pos : 0 < k) (hp_pos : 0 < p.toReal) (hq_pos : 0 < q.toReal)
+    (hexpDen_eq : expDen = (n : ℝ) / p.toReal + 1 / q.toReal)
+    (hr_min_pos : 0 < r_min) (hr_min_le1 : r_min ≤ 1)
+    (hr_min_le : r_min ≤ ((1 - δ) ^ 2 / k) ^ ((n ^ 2 + n : ℝ) / expDen))
+    (hG_ge : ((1 + Real.sqrt 2) * C₀ * (3 ^ (n + 1) + 2 * C₁) * M_lin + 9) / r_min ≤ G)
+    (hR : 0 < R) (hS₀ : 0 < S₀) (hD_nn : 0 ≤ D) (hDk : D ≤ k / (1 - δ))
+    {f₀ : Pt n → ℝ} (hf₀_meas : AEStronglyMeasurable f₀ (measR n))
+    (hf₀_bd : ∀ z ∈ cube n R S₀, |f₀ z| ≤ D)
+    (hconc_low : 1 - δ ≤ mixedCubeNorm n R S₀ f₀ p q) :
+    (1 + Real.sqrt 2) * (C₀ * ((R + S₀ + 2) ^ (n + 1) + 2 * C₁) * M_lin) + 9 ≤
+      G * (R + S₀) ^ (n ^ 2 + n) := by
+  set C₃ : ℝ := C₀ * ((R + S₀ + 2) ^ (n + 1) + 2 * C₁) * M_lin
+  set A_lin : ℝ := (1 + Real.sqrt 2) * C₀ * (3 ^ (n + 1) + 2 * C₁) * M_lin + 9
+  have hA_nn : 0 ≤ A_lin := by positivity
+  have hn_pow : n + 1 ≤ n ^ 2 + n := by
+    have : 1 ≤ n ^ 2 := Nat.one_le_pow 2 n hn
+    omega
+  rcases le_or_gt (1 : ℝ) (R + S₀) with hRS1 | hRS1
+  · have hRS3 : R + S₀ + 2 ≤ 3 * (R + S₀) := by linarith only [hRS1]
+    have h1 : (R + S₀ + 2) ^ (n + 1) ≤ (3 * (R + S₀)) ^ (n + 1) :=
+      pow_le_pow_left₀ (by positivity) hRS3 _
+    have h2 : (3 * (R + S₀)) ^ (n + 1) = 3 ^ (n + 1) * (R + S₀) ^ (n + 1) := mul_pow _ _ _
+    have h3 : (R + S₀) ^ (n + 1) ≤ (R + S₀) ^ (n ^ 2 + n) :=
+      pow_le_pow_right₀ hRS1 hn_pow
+    have h4 : (1 : ℝ) ≤ (R + S₀) ^ (n ^ 2 + n) := one_le_pow₀ hRS1
+    have hbr : (R + S₀ + 2) ^ (n + 1) + 2 * C₁ ≤
+        (3 ^ (n + 1) + 2 * C₁) * (R + S₀) ^ (n ^ 2 + n) := by
+      calc (R + S₀ + 2) ^ (n + 1) + 2 * C₁
+          ≤ 3 ^ (n + 1) * (R + S₀) ^ (n ^ 2 + n) + 2 * C₁ * 1 := by
+            nlinarith [pow_nonneg (by norm_num : (0 : ℝ) ≤ 3) (n + 1)]
+        _ ≤ 3 ^ (n + 1) * (R + S₀) ^ (n ^ 2 + n) + 2 * C₁ * (R + S₀) ^ (n ^ 2 + n) := by
+            gcongr
+        _ = (3 ^ (n + 1) + 2 * C₁) * (R + S₀) ^ (n ^ 2 + n) := by ring
+    have hmain : (1 + Real.sqrt 2) * C₃ + 9 ≤ A_lin * (R + S₀) ^ (n ^ 2 + n) := by
+      calc (1 + Real.sqrt 2) * C₃ + 9
+          = (1 + Real.sqrt 2) * C₀ * ((R + S₀ + 2) ^ (n + 1) + 2 * C₁) * M_lin + 9 := by
+            dsimp only [C₃]; ring
+        _ ≤ (1 + Real.sqrt 2) * C₀ * ((3 ^ (n + 1) + 2 * C₁) * (R + S₀) ^ (n ^ 2 + n)) *
+              M_lin + 9 * (R + S₀) ^ (n ^ 2 + n) := by
+            refine add_le_add ?_ (by nlinarith [h4])
+            gcongr
+        _ = A_lin * (R + S₀) ^ (n ^ 2 + n) := by dsimp only [A_lin]; ring
+    have hA_le_G : A_lin ≤ G := (le_div_self hA_nn hr_min_pos hr_min_le1).trans hG_ge
+    exact hmain.trans (mul_le_mul_of_nonneg_right hA_le_G (pow_nonneg (by positivity) _))
+  · have hRS3 : R + S₀ + 2 ≤ 3 := by linarith only [hRS1]
+    have h1 : (R + S₀ + 2) ^ (n + 1) ≤ (3 : ℝ) ^ (n + 1) :=
+      pow_le_pow_left₀ (by positivity) hRS3 _
+    have hmain : (1 + Real.sqrt 2) * C₃ + 9 ≤ A_lin := by
+      calc (1 + Real.sqrt 2) * C₃ + 9
+          = (1 + Real.sqrt 2) * C₀ * ((R + S₀ + 2) ^ (n + 1) + 2 * C₁) * M_lin + 9 := by
+            dsimp only [C₃]; ring
+        _ ≤ (1 + Real.sqrt 2) * C₀ * (3 ^ (n + 1) + 2 * C₁) * M_lin + 9 := by gcongr
+        _ = A_lin := by dsimp only [A_lin]
+    have hvol_top := mixedCubeNorm_le_vol_mul_top (p := p) (q := q) hR.le hS₀.le
+      hf₀_meas hD_nn hf₀_bd
+    have hrp1 : R ^ ((n : ℝ) / p.toReal) ≤ (R + S₀) ^ ((n : ℝ) / p.toReal) :=
+      Real.rpow_le_rpow hR.le (by linarith only [hS₀]) (by positivity)
+    have hrp2 : S₀ ^ (1 / q.toReal) ≤ (R + S₀) ^ (1 / q.toReal) :=
+      Real.rpow_le_rpow hS₀.le (by linarith only [hR]) (by positivity)
+    have hRS_pow : R ^ ((n : ℝ) / p.toReal) * S₀ ^ (1 / q.toReal) ≤ (R + S₀) ^ expDen := by
+      calc R ^ ((n : ℝ) / p.toReal) * S₀ ^ (1 / q.toReal)
+          ≤ (R + S₀) ^ ((n : ℝ) / p.toReal) * (R + S₀) ^ (1 / q.toReal) := by gcongr
+        _ = (R + S₀) ^ expDen := by
+            rw [← Real.rpow_add (by positivity : 0 < R + S₀), hexpDen_eq]
+    have hexpDen_pos : 0 < expDen := by rw [hexpDen_eq]; positivity
+    have hlower_exp : (1 - δ) ^ 2 / k ≤ (R + S₀) ^ expDen := by
+      have h1d_pos : 0 < 1 - δ := sub_pos.2 hδ1
+      have hstep : 1 - δ ≤ (R + S₀) ^ expDen * (k / (1 - δ)) := by
+        calc 1 - δ ≤ mixedCubeNorm n R S₀ f₀ p q := hconc_low
+          _ ≤ D * R ^ ((n : ℝ) / p.toReal) * S₀ ^ (1 / q.toReal) := hvol_top
+          _ = D * (R ^ ((n : ℝ) / p.toReal) * S₀ ^ (1 / q.toReal)) := by ring
+          _ ≤ (k / (1 - δ)) * (R + S₀) ^ expDen := by gcongr
+          _ = (R + S₀) ^ expDen * (k / (1 - δ)) := by ring
+      rw [div_le_iff₀ hk_pos]
+      calc (1 - δ) ^ 2 = (1 - δ) * (1 - δ) := sq _
+        _ ≤ ((R + S₀) ^ expDen * (k / (1 - δ))) * (1 - δ) := by gcongr
+        _ = (R + S₀) ^ expDen * k := by field_simp
+    have hr_min_le_RS : r_min ≤ (R + S₀) ^ (n ^ 2 + n) := by
+      have hexp_nn : 0 ≤ (n ^ 2 + n : ℝ) / expDen := by positivity
+      have hpow := Real.rpow_le_rpow (by positivity) hlower_exp hexp_nn
+      rw [← Real.rpow_mul (by positivity : 0 ≤ R + S₀),
+        mul_div_cancel₀ _ hexpDen_pos.ne'] at hpow
+      have hpow_nat : (R + S₀) ^ ((n : ℝ) ^ 2 + n) = (R + S₀) ^ (n ^ 2 + n) := by
+        rw [show ((n : ℝ) ^ 2 + n) = ((n ^ 2 + n : ℕ) : ℝ) by push_cast; ring, Real.rpow_natCast]
+      exact hr_min_le.trans (hpow.trans_eq hpow_nat)
+    calc (1 + Real.sqrt 2) * C₃ + 9
+        ≤ A_lin := hmain
+      _ = (A_lin / r_min) * r_min := by field_simp
+      _ ≤ G * (R + S₀) ^ (n ^ 2 + n) :=
+          mul_le_mul hG_ge hr_min_le_RS hr_min_pos.le
+            ((div_nonneg (by positivity) hr_min_pos.le).trans hG_ge)
+
 /-- Exponential chaining tail bound on `V(R, S₀, δ)`: for any `n ≥ 1`, `1 ≤ p, q < ∞`,
-`0 < δ < 1`, `R, S₀ ≥ 1`, and i.i.d. uniform samples `W (i, j)` on `cube n R S₀`, with
+`0 < δ < 1`, `R, S₀ > 0`, and i.i.d. uniform samples `W (i, j)` on `cube n R S₀`, with
 `k = max 1 (sup_{x, y} ‖K(x, y, ·, ·)‖_{L^{p', q'}})` (guarding division by `k` when `K = 0`),
 there exist positive constants `G, C₂` depending only on `n, p, q, K, δ` such that for all
 `l, m : ℕ` and `lambda ≥ 0`,
@@ -925,7 +1019,7 @@ theorem lemma4_3_chaining {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     (hδ0 : 0 < δ) (hδ1 : δ < 1) :
     ∃ G C₂ k : ℝ, 0 < G ∧ 0 < C₂ ∧ 1 ≤ k ∧
       (∀ z, mixedFunNorm n (K z) (conjExp p) (conjExp q) ≤ k) ∧
-      ∀ {l m : ℕ} {R S₀ lambda : ℝ}, 1 ≤ R → 1 ≤ S₀ → 0 ≤ lambda →
+      ∀ {l m : ℕ} {R S₀ lambda : ℝ}, 0 < R → 0 < S₀ → 0 ≤ lambda →
         ∀ {W : Fin l × Fin m → Ω → (Fin n → ℝ) × ℝ},
           iIndepFun W P →
           (∀ idx,
@@ -954,13 +1048,20 @@ theorem lemma4_3_chaining {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     positivity
   set M_lin : ℝ := 4 * ((n : ℝ) + 2) * ((n : ℝ) + 3) + 2 * Real.log D_max + 2
   have hM_lin_pos : 0 < M_lin := by positivity
-  set G : ℝ := (1 + Real.sqrt 2) * C₀ * (3 ^ (n + 1) + 2 * C₁) * M_lin +
-    9 / (2 : ℝ) ^ (n ^ 2 + n) + 1
+  have hp_pos : 0 < p.toReal :=
+    zero_lt_one.trans_le (by simpa using ENNReal.toReal_mono hptop hp)
+  have hq_pos : 0 < q.toReal :=
+    zero_lt_one.trans_le (by simpa using ENNReal.toReal_mono hqtop hq)
+  set expDen : ℝ := (n : ℝ) / p.toReal + 1 / q.toReal
+  have hexpDen_pos : 0 < expDen := by positivity
+  set r_min : ℝ := min 1 (((1 - δ) ^ 2 / k) ^ ((n ^ 2 + n : ℝ) / expDen))
+  have hr_min_pos : 0 < r_min :=
+    lt_min zero_lt_one (Real.rpow_pos_of_pos (div_pos (sq_pos_of_pos (sub_pos.2 hδ1)) hk_pos) _)
+  have hr_min_le1 : r_min ≤ 1 := min_le_left _ _
+  set G : ℝ := ((1 + Real.sqrt 2) * C₀ * (3 ^ (n + 1) + 2 * C₁) * M_lin + 9) / r_min + 1
   have hG : 0 < G := by positivity
   refine ⟨G, C₂, k, hG, hC₂, hk1, hKz, ?_⟩
-  intro l m R S₀ lambda hR1 hS₀1 hlam W hW_indep hW_unif
-  have hR : 0 < R := zero_lt_one.trans_le hR1
-  have hS₀ : 0 < S₀ := zero_lt_one.trans_le hS₀1
+  intro l m R S₀ lambda hR hS₀ hlam W hW_indep hW_unif
   have : IsProbabilityMeasure P := hW_indep.isProbabilityMeasure
   dsimp only
   set a : ℝ := Real.exp (G * (R + S₀) ^ (n ^ 2 + n))
@@ -972,6 +1073,14 @@ theorem lemma4_3_chaining {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   · simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero,
       zero_div, Real.exp_zero, mul_one]
     exact measureReal_le_one.trans (by linarith)
+  rcases Set.eq_empty_or_nonempty (unitConcentratedSet n K p q R S₀ δ) with hEmpty | ⟨f₀, hf₀⟩
+  · have hE_empty :
+        {ω | ∃ f ∈ unitConcentratedSet n K p q R S₀ δ,
+          lambda ≤ |∑ j : Fin m, ∑ i : Fin l, centeredSampleRV n R S₀ (W (i, j)) f ω|} = ∅ := by
+      ext ω
+      simp [hEmpty]
+    rw [hE_empty, measureReal_empty]
+    positivity
   set vol_neg : ℝ := R ^ (-((n : ℝ) / p.toReal)) * S₀ ^ (-(1 / q.toReal))
   have hvol_pos : 0 < vol_neg := mul_pos (Real.rpow_pos_of_pos hR _) (Real.rpow_pos_of_pos hS₀ _)
   set den : ℝ := 12 * (l * m : ℝ) * vol_neg + lambda
@@ -984,7 +1093,7 @@ theorem lemma4_3_chaining {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   have hphi_pos : 0 < phi := div_pos (sq_pos_of_pos hlam_pos) hden_pos
   set D : ℝ := sSup ((fun z ↦ mixedFunNorm n (K z) (conjExp p) (conjExp q)) '' cube n R S₀) /
     (1 - δ)
-  obtain ⟨hD_le_k, _, hcov_eps⟩ := hcov R S₀ hR.le hS₀.le
+  obtain ⟨hD_le_k, hf_cube_bd, hcov_eps⟩ := hcov R S₀ hR.le hS₀.le
   have hD_le_Dmax : D ≤ D_max :=
     (hD_le_k.trans (div_le_div_of_nonneg_right (le_max_right 1 k₀) (sub_pos.2 hδ1).le)).trans
       (le_max_right 1 (k / (1 - δ)))
@@ -993,45 +1102,20 @@ theorem lemma4_3_chaining {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   set C₃ : ℝ := C₀ * ((R + S₀ + 2) ^ (n + 1) + 2 * C₁) * M_lin
   have hC₃_nn : 0 ≤ C₃ := by positivity
   have hC₃_le_G9 : (1 + Real.sqrt 2) * C₃ + 9 ≤ G * (R + S₀) ^ (n ^ 2 + n) := by
-    have hRS : 2 ≤ R + S₀ := by linarith only [hR1, hS₀1]
-    have hRS3 : R + S₀ + 2 ≤ 3 * (R + S₀) := by linarith only [hRS]
-    have hn_pow : n + 1 ≤ n ^ 2 + n := by
-      have : 1 ≤ n ^ 2 := Nat.one_le_pow 2 n hn
-      omega
-    have h1 : (R + S₀ + 2) ^ (n + 1) ≤ (3 * (R + S₀)) ^ (n + 1) :=
-      pow_le_pow_left₀ (by positivity) hRS3 _
-    have h2 : (3 * (R + S₀)) ^ (n + 1) = 3 ^ (n + 1) * (R + S₀) ^ (n + 1) := mul_pow _ _ _
-    have h3 : (R + S₀) ^ (n + 1) ≤ (R + S₀) ^ (n ^ 2 + n) :=
-      pow_le_pow_right₀ (by linarith only [hRS]) hn_pow
-    have h4 : (1 : ℝ) ≤ (R + S₀) ^ (n ^ 2 + n) := one_le_pow₀ (by linarith only [hRS])
-    have h2pow : (2 : ℝ) ^ (n ^ 2 + n) ≤ (R + S₀) ^ (n ^ 2 + n) :=
-      pow_le_pow_left₀ zero_le_two hRS _
-    have h9_le : 9 ≤ (9 / (2 : ℝ) ^ (n ^ 2 + n)) * (R + S₀) ^ (n ^ 2 + n) := by
-      rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity)]
-      exact mul_le_mul_of_nonneg_left h2pow (by norm_num)
-    have hbr : (R + S₀ + 2) ^ (n + 1) + 2 * C₁ ≤
-        (3 ^ (n + 1) + 2 * C₁) * (R + S₀) ^ (n ^ 2 + n) := by
-      calc (R + S₀ + 2) ^ (n + 1) + 2 * C₁
-          ≤ 3 ^ (n + 1) * (R + S₀) ^ (n ^ 2 + n) + 2 * C₁ * 1 := by
-            nlinarith [pow_nonneg (by norm_num : (0 : ℝ) ≤ 3) (n + 1)]
-        _ ≤ 3 ^ (n + 1) * (R + S₀) ^ (n ^ 2 + n) + 2 * C₁ * (R + S₀) ^ (n ^ 2 + n) := by
-            gcongr
-        _ = (3 ^ (n + 1) + 2 * C₁) * (R + S₀) ^ (n ^ 2 + n) := by ring
-    have hmain : (1 + Real.sqrt 2) * C₃ ≤
-        ((1 + Real.sqrt 2) * C₀ * (3 ^ (n + 1) + 2 * C₁) * M_lin) * (R + S₀) ^ (n ^ 2 + n) := by
-      calc (1 + Real.sqrt 2) * C₃
-          = (1 + Real.sqrt 2) * C₀ * ((R + S₀ + 2) ^ (n + 1) + 2 * C₁) * M_lin := by
-            dsimp only [C₃]; ring
-        _ ≤ (1 + Real.sqrt 2) * C₀ * ((3 ^ (n + 1) + 2 * C₁) * (R + S₀) ^ (n ^ 2 + n)) *
-              M_lin := by gcongr
-        _ = ((1 + Real.sqrt 2) * C₀ * (3 ^ (n + 1) + 2 * C₁) * M_lin) *
-              (R + S₀) ^ (n ^ 2 + n) := by ring
-    have hG_eq : G * (R + S₀) ^ (n ^ 2 + n) =
-        ((1 + Real.sqrt 2) * C₀ * (3 ^ (n + 1) + 2 * C₁) * M_lin) * (R + S₀) ^ (n ^ 2 + n) +
-          (9 / (2 : ℝ) ^ (n ^ 2 + n)) * (R + S₀) ^ (n ^ 2 + n) + (R + S₀) ^ (n ^ 2 + n) := by
-      dsimp only [G]; ring
-    have hpow_nn : 0 ≤ (R + S₀) ^ (n ^ 2 + n) := pow_nonneg (by positivity) _
-    linarith only [hmain, h9_le, hG_eq, hpow_nn]
+    have h0_mem : (0 : Pt n) ∈ cube n R S₀ := by
+      rw [mem_cube_iff, mem_boxSpace_iff, mem_boxTime_iff]
+      simp only [Prod.fst_zero, Prod.snd_zero, Pi.zero_apply, Set.mem_Icc]
+      exact ⟨fun _ ↦ ⟨by linarith [hR], by linarith [hR]⟩, by linarith [hS₀], by linarith [hS₀]⟩
+    have hD_nn : 0 ≤ D := (abs_nonneg _).trans ((hf_cube_bd f₀ hf₀).1 0 h0_mem)
+    have hDk : D ≤ k / (1 - δ) :=
+      hD_le_k.trans (div_le_div_of_nonneg_right (le_max_right 1 k₀) (sub_pos.2 hδ1).le)
+    have hf₀_conc := (mem_unitConcentratedSet_iff n K p q R S₀ δ).1 hf₀
+    have hf₀V := (mem_concentratedSet_iff n K p q R S₀ δ).1 hf₀_conc.1
+    have hconc_low : 1 - δ ≤ mixedCubeNorm n R S₀ f₀ p q := by
+      simpa [hf₀_conc.2] using hf₀V.2
+    exact chaining_C3_le hn hC₀.le hC₁.le hM_lin_pos.le hδ1 hk_pos hp_pos hq_pos rfl
+      hr_min_pos hr_min_le1 (min_le_right _ _) (by dsimp only [G]; linarith) hR hS₀ hD_nn hDk
+      ((memMixedFun_iff _ _ _ _).1 hf₀V.1.1).1 (hf_cube_bd f₀ hf₀).1 hconc_low
   have hC₃_le_G : (1 + Real.sqrt 2) * C₃ ≤ G * (R + S₀) ^ (n ^ 2 + n) := by
     linarith only [hC₃_le_G9]
   by_cases hbig : C₂ * phi - C₃ < 6
@@ -1049,9 +1133,12 @@ theorem lemma4_3_chaining {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
           exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
         have h1 : 6 * Real.sqrt 2 < 9 := by linarith only [hsq]
         have hC₃_le' : Real.sqrt 2 * C₃ ≤ (1 + Real.sqrt 2) * C₃ := by
-          have : 0 ≤ C₃ := hC₃_nn
-          linarith only [this]
-        linarith only [h1, hC₃_le', hC₃_le_G9, hbr_lt]
+          rw [add_mul, one_mul]
+          exact le_add_of_nonneg_left hC₃_nn
+        have hlt : b * phi < G * (R + S₀) ^ (n ^ 2 + n) :=
+          hbr_lt.trans_le ((add_le_add h1.le hC₃_le').trans_eq (add_comm _ _) |>.trans hC₃_le_G9)
+        rw [neg_mul, ← sub_eq_add_neg]
+        exact sub_nonneg.2 hlt.le
       have hprod : 1 ≤ a * Real.exp (-b * phi) := by
         rw [show a * Real.exp (-b * phi) = Real.exp (G * (R + S₀) ^ (n ^ 2 + n) + (-b * phi)) from
           (Real.exp_add _ _).symm]

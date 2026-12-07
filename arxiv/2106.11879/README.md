@@ -1,14 +1,16 @@
-# Asynchronous Stochastic Optimization Robust to Arbitrary Delays (`arXiv:2106.11879v1`)
+# Asynchronous Stochastic Optimization Robust to Arbitrary Delays (`arXiv:2106.11879v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-All notes below refer to the compiled LaTeX source of `arXiv:2106.11879v1` (submitted 2021-06-22: `arxiv_main.tex`, `paper_main.tex`, `experiments.tex`, `supplementary_neurips.tex`). Every amended statement and accompanying counterexample in `Papers.arxiv_2106_11879.ErrataAndWitnesses` is verified under standard Lean axioms.
+All notes below refer to the compiled LaTeX source of `arXiv:2106.11879v2` (submitted 2021-06-22: `arxiv_main.tex`, `paper_main.tex`, `experiments.tex`, `supplementary_neurips.tex`). Every amended statement and accompanying counterexample in `Papers.arxiv_2106_11879.ErrataAndWitnesses` is verified under standard Lean axioms.
 
 ---
 
 ### 1. Inner-Product Typo in Smooth Convex Inequality (``, `supplementary_neurips.tex:89`)
 
-- **Source text (`arXiv:2106.11879v1`, `supplementary_neurips.tex:86-91`)**: Equation (`eq:convex-fact`) writes
+- **Source text (`arXiv:2106.11879v2`, `supplementary_neurips.tex:86-91`)**: Equation (`eq:convex-fact`) writes
   $$\frac{1}{2\beta}\|\nabla f(x)\|^2 \le f(x) - f(x_\star) \le \nabla f(x) \cdot (f(x) - f(x_\star)).$$
 - **Note**: For dimension $d \ge 2$, $\nabla f(x) \in \mathbb{R}^d$ whereas $f(x) - f(x_\star) \in \mathbb{R}$, so the dot product on the right-hand side has mismatched dimensions. Even in dimension $d = 1$, where the product is scalar multiplication, the inequality fails: for $f(z) = z^2$ ($\beta = 2$, $x_\star = 0$) at $x = 1/4$, we have $f(x) - f(x_\star) = 1/16 > 1/32 = \nabla f(x)(f(x) - f(x_\star))$. As used later in `supplementary_neurips.tex:149`, the intended standard first-order convexity bound is $f(x) - f(x_\star) \le \langle \nabla f(x), x - x_\star \rangle$.
 - **Lean declarations**:
@@ -19,7 +21,7 @@ All notes below refer to the compiled LaTeX source of `arXiv:2106.11879v1` (subm
 
 ### 2. Threshold and Intermediate Bound in Convex Local Improvement (``, `supplementary_neurips.tex:98-118`)
 
-- **Source text (`arXiv:2106.11879v1`, `supplementary_neurips.tex:98-118`)**: Lemma 9 (``) assumes $\|x - x'\| \le \epsilon / (4\beta)$ and states both the intermediate inequality
+- **Source text (`arXiv:2106.11879v2`, `supplementary_neurips.tex:98-118`)**: Lemma 9 (``) assumes $\|x - x'\| \le \epsilon / (4\beta)$ and states both the intermediate inequality
   $$\mathbb{E}\|x - \eta(\nabla f(x') + N) - x_\star\|^2 - \|x - x_\star\|^2 \le -\frac{\eta}{2}\|\nabla f(x')\|^2 + \frac{\eta^2}{2}(\sigma^2 + \|\nabla f(x')\|^2)$$
   and the suboptimality descent bound (``)
   $$\mathbb{E}\|x - \eta(\nabla f(x') + N) - x_\star\|^2 - \|x - x_\star\|^2 \le -\frac{\eta}{4}(f(x') - f(x_\star))$$
@@ -35,7 +37,7 @@ All notes below refer to the compiled LaTeX source of `arXiv:2106.11879v1` (subm
 
 ### 3. Intermediate `1/2`-Factor Step in Improvements Tradeoff Proofs (`paper_main.tex:716-718` & `supplementary_neurips.tex:415-417`)
 
-- **Source text (`arXiv:2106.11879v1`, `paper_main.tex:716-718` and `supplementary_neurips.tex:415-417`)**: In the proofs of Lemma 5 (``) and Lemma 11 (``), after bounding $\sum_{t=1}^T a_t$ from below by $\frac{1}{2}\sum_{t \in G} (a_t + \frac{1}{2\tau}\sum_{i=t-d_t}^{t-1} a_i)$ on the set $G = \{t : d_t \le 2\tau\}$ where each summand is $\ge C$, the displayed derivation writes $\ge |G| C$, omitting the factor $1/2$.
+- **Source text (`arXiv:2106.11879v2`, `paper_main.tex:716-718` and `supplementary_neurips.tex:415-417`)**: In the proofs of Lemma 5 (``) and Lemma 11 (``), after bounding $\sum_{t=1}^T a_t$ from below by $\frac{1}{2}\sum_{t \in G} (a_t + \frac{1}{2\tau}\sum_{i=t-d_t}^{t-1} a_i)$ on the set $G = \{t : d_t \le 2\tau\}$ where each summand is $\ge C$, the displayed derivation writes $\ge |G| C$, omitting the factor $1/2$.
 - **Note**: While the displayed intermediate step $\frac{1}{2}\sum_{t \in G} b_t \ge |G| C$ fails for causal delays (for example, $T = 2$, causal delays $(d_0, d_1) = (0, 1)$ with $\tau = 1/2$, $C = 1$, and $(a_0, a_1) = (1, 0)$, where $G = \{0, 1\}$, both summands equal $1 \ge C$, and $\frac{1}{2}\sum_{t \in G} b_t = 1 < 2 = |G| C$), both Lemma 5 (``) and Lemma 11 (``) remain **true with their exact published constants** (`500` in the non-convex case and `1600` in the convex case) because tightening the history-drop split threshold in the parametric descent bound supplies enough slack (`1/480 \ge 1/500` in the non-convex proof and `1/1024 \ge 1/1600` in the convex proof) to absorb the factor of $1/2$ directly. Both lemmas are therefore proved in Lean with their verbatim published constants.
 - **Lean declarations**:
   - Verbatim theorems: `Papers.arxiv_2106_11879.improvements_tradeoff_sum_ge`, `Papers.arxiv_2106_11879.high_noise_horizon_le` (`NonconvexAnalysis.lean`), `Papers.arxiv_2106_11879.convex_improvements_tradeoff` (`ConvexAnalysis.lean`)
@@ -45,7 +47,7 @@ All notes below refer to the compiled LaTeX source of `arXiv:2106.11879v1` (subm
 
 ### 4. Boundary and Final-Flush Details in Single-Machine Simulator (``, `supplementary_neurips.tex:502, 505, 518-530`)
 
-- **Source text (`arXiv:2106.11879v1`, `supplementary_neurips.tex:502-531`)**: The prose accompanying Algorithm 5 (`Simulate Async`, ``) states that in a sorted sequence $Q$ produced by `Generate Async Sequence` (``), the gradient computation at stage $r$ only happens for the first appearance of $r$ (`line 502`) and during the catch-up loop `while S < r`, the stored read stage satisfies $F[S] = r' < S$ (`line 505`); Algorithm 5 (`lines 518-530`) then terminates immediately after the `for [r, w] in Q` loop.
+- **Source text (`arXiv:2106.11879v2`, `supplementary_neurips.tex:502-531`)**: The prose accompanying Algorithm 5 (`Simulate Async`, ``) states that in a sorted sequence $Q$ produced by `Generate Async Sequence` (``), the gradient computation at stage $r$ only happens for the first appearance of $r$ (`line 502`) and during the catch-up loop `while S < r`, the stored read stage satisfies $F[S] = r' < S$ (`line 505`); Algorithm 5 (`lines 518-530`) then terminates immediately after the `for [r, w] in Q` loop.
 - **Note**: When $n \ge 2$ workers start at initial stage $S = 0$ in `alg:simgen`, multiple workers can read $S = 0$ before the first write increments $S$, producing distinct pairs $(0, 0)$ and $(0, 2)$ with shared read stage $r = 0$, and at $S = 0$ the catch-up step has $F[0] = 0 = S$ (so $r' \le S$ rather than $r' < S$). Moreover, because the `while S < r` loop inside `for [r, w] in Q` only advances $S$ up to $\max_{(r, w) \in Q} r < T$, buffered writes with $w \ge \max r$ remain unapplied in $F$ when the `for` loop exits; appending the final catch-up flush (`while S < T`) applies the remaining buffered updates and makes the simulated trajectory agree identically with `pickyNonconvexIter` at all stages $0 \le t \le T$.
 - **Lean declarations**:
   - Simulator with final flush & equivalence: `Papers.arxiv_2106_11879.simLoop`, `Papers.arxiv_2106_11879.simComplete`, `Papers.arxiv_2106_11879.simCompleteTrajectory_eq_pickyNonconvexIter` (`SimulationModel.lean`, `AsyncSimulation.lean`)
@@ -56,14 +58,14 @@ All notes below refer to the compiled LaTeX source of `arXiv:2106.11879v1` (subm
 - **Title**: *Asynchronous Stochastic Optimization Robust to Arbitrary Delays*
 - **Author(s)**: Alon Cohen, Amit Daniely, Yoel Drori, Tomer Koren, Mariano Schain
 - **Copyright**: Copyright © 2021 Alon Cohen, Amit Daniely, Yoel Drori, Tomer Koren, Mariano Schain (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.11879 (`arXiv:2106.11879v1`, submitted 2021-06-22); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2106.11879 (`arXiv:2106.11879v2`, submitted 2021-06-22); arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Mathematical Scope
 
-This directory contains a Lean 4 formalization of the mathematical definitions, algorithms, lemmas, corollaries, and convergence theorems of `arXiv:2106.11879v1`, verified under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero external megatheorem axioms or unproven conjecture hypotheses.
+This directory contains a Lean 4 formalization of the mathematical definitions, algorithms, lemmas, corollaries, and convergence theorems of `arXiv:2106.11879v2`, verified under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero external megatheorem axioms or unproven conjecture hypotheses.
 
 All declarations reside inside `namespace Papers.arxiv_2106_11879` and are stated on real Hilbert spaces `E` (`[NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]`, generalizing finite-dimensional $\mathbb{R}^d$), using `TauCeti.HasLipschitzGrad`, `ConvexOn`, `IsMinOn`, and `MeasureTheory` probability spaces and discrete filtrations `Filtration ℕ mΩ`.
 

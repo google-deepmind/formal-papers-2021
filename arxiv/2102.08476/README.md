@@ -1,5 +1,7 @@
 # Maximum Coverage in the Data Stream Model: Parameterized and Generalized
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Andrew McGregor, David Tench, and Hoa T. Vu, *"Maximum Coverage in the Data Stream Model: Parameterized and Generalized"* (`arXiv:2102.08476`, ICDT 2021).
 
 All 23 compiled definitions, claims, lemmas, theorems, and corollaries in `main.tex` (together with the Section 2.2 trivial subsampling benchmark and the Section 6.2 insert-delete extension of Theorem 6) are formalized and proved in full **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s, zero megatheorems, and zero custom axioms. All declarations live under `namespace Papers.arxiv_2102_08476` and are exported through `Papers/arxiv_2102_08476.lean`.
@@ -9,7 +11,7 @@ All 23 compiled definitions, claims, lemmas, theorems, and corollaries in `main.
 - **Title**: *Maximum Coverage in the Data Stream Model: Parameterized and Generalized*
 - **Author(s)**: Andrew McGregor, David Tench, Hoa T. Vu
 - **Copyright**: © 2021 Andrew McGregor, David Tench, Hoa T. Vu
-- **Source**: https://arxiv.org/abs/2102.08476 (`arXiv:2102.08476`)
+- **Source**: https://arxiv.org/abs/2102.08476 (`arXiv:2102.08476v1`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

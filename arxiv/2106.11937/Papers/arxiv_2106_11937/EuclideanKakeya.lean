@@ -2,12 +2,13 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jiayin Liu, "On the dimension of Kakeya
-   sets in the first Heisenberg group", arXiv:2106.11937, https://arxiv.org/abs/2106.11937, DOI:
-   https://doi.org/10.1090/proc/15914. Original paper copyright (c) 2022 the author(s), licensed
-   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
-   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
+   sets in the first Heisenberg group", arXiv:2106.11937v2 (2021),
+   https://arxiv.org/abs/2106.11937, DOI: https://doi.org/10.1090/proc/15914. Original paper
+   copyright (c) 2021 Jiayin Liu, licensed under CC BY 4.0
+   (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
+   https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
+   author is implied. See README.md.
 -/
 
 public import PaperLib.MeasureTheory.Geometric.EilenbergCoarea
@@ -23,8 +24,8 @@ import Mathlib.MeasureTheory.Measure.Prod
 # Planar Euclidean Kakeya Dimension `2` and Section 1 Euclidean Dimension Remark
 
 This module formalizes the Euclidean Kakeya and Hausdorff-dimension results from Section 1 of
-`arXiv:2106.11937` (*On the Dimension of Kakeya Sets in the First Heisenberg Group*, by Jiayin
-Liu), proved unconditionally under **standard Lean axioms** (`0` megatheorems):
+`arXiv:2106.11937v2` (*On the Dimension of Kakeya Sets in the First Heisenberg Group*, by Jiayin
+Liu), proved unconditionally under **standard Lean axioms** (zero external theorem axioms):
 
 1. **Euclidean Kakeya sets (`IsEuclideanKakeyaSet`)**: defines Euclidean Kakeya sets in `ℝ^n`
    (containing a unit open line segment parallel to every unit direction `e ∈ S^{n-1}`) and proves
@@ -54,7 +55,7 @@ Liu), proved unconditionally under **standard Lean axioms** (`0` megatheorems):
 
 ## Source correspondence
 
-- `Jiayinkakeya.tex` (`arXiv:2106.11937`), Section 1:
+- `Jiayinkakeya.tex` (`arXiv:2106.11937v2`), Section 1:
   - Lines 288–294: `IsEuclideanKakeyaSet`, `dimH_eq_two_of_isEuclideanKakeyaSet`.
   - Line 308: `euclidCoords`, `xyProj`, `lipschitzWith_one_xyProj`,
     `isEuclideanKakeyaSet_xyProj_of_isKakeyaSet`, `two_le_euclidDimH_of_isKakeyaSet`,

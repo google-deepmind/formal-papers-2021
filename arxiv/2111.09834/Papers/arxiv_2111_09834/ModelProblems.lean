@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jehanzeb Chaudhry, Don Estep, Trevor
    Giannini, Zachary Stevens, Simon Tavener, "Error estimation for the time to a threshold value
-   in evolutionary partial differential equations", arXiv:2111.09834,
+   in evolutionary partial differential equations", arXiv:2111.09834v3,
    https://arxiv.org/abs/2111.09834, DOI: https://doi.org/10.1007/s10543-023-00947-1. Original
    paper copyright (c) 2023 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -12,8 +12,7 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2111_09834.AdjointErrorEstimate
-public import TauCeti.Analysis.Sobolev.W1p.Zero
+public import Papers.arxiv_2111_09834.GeneralHeat
 public import TauCeti.Analysis.Sobolev.W1p.Interval.Representative
 import TauCeti.Analysis.Sobolev.W1p.Interval.Trace
 
@@ -25,10 +24,15 @@ equations) of Chaudhry, Estep, Giannini, Stevens, and Tavener, *"Error estimatio
 threshold value in evolutionary partial differential equations"*
 (`PDE_NSQOI_BIT.tex`).
 
+The general open-domain heat equation on `Ω ⊂ ℝⁿ` (`\S 4.1`, `PDE_NSQOI_BIT.tex`, line 429)
+is formalized in `Papers.arxiv_2111_09834.GeneralHeat` (`*On`), which is re-exported here;
+Section 1 of this module provides the concrete 1D specialization on `Ω = (0, D)` matching the
+abstract, introduction, and `\S 5` numerical examples.
+
 ## Main declarations
 
 * **1D Heat equation (`\S 4.1`, `eq:heat`, `eq:heat_weak`, `heat_error`, `heat_adj`,
-  `heat_adj_inits`)**:
+  `heat_adj_inits`; general `Ω ⊂ ℝⁿ` versions `*On` in `GeneralHeat`)**:
   `heatDomain`, `HeatSpace`, `heatEmbed`, `heatGradL`, `heatLaplacian`,
   `mem_domain_heatLaplacian_iff`, `heatLaplacian_apply_eq`, `heat_ibp`, `heatLaplacian_symm`,
   `heatNegDerivAdjoint`, `hasFormalAdjoint_heatLaplacian`, `hasOperatorSplit_heat`,
@@ -46,7 +50,8 @@ threshold value in evolutionary partial differential equations"*
 
 ## Source correspondence
 
-`PDE_NSQOI_BIT.tex`: `\S 4.1`, `\S 4.2`.
+`PDE_NSQOI_BIT.tex`: `\S 4.1` (general `Ω ⊂ ℝⁿ` in `GeneralHeat.lean`, 1D `(0, D)` specialization
+below), `\S 4.2`.
 
 ## Formalization Notes
 
@@ -81,7 +86,7 @@ private theorem integrableOn_Ioo_of_memLp_two {a b : ℝ} {f : ℝ → ℝ}
   have hfin : IsFiniteMeasure (volume.restrict (Set.Ioo a b)) := ⟨by simp⟩
   exact hf.integrable one_le_two
 
-/-! ### 1. 1D Heat Equation (`\S 4.1`) -/
+/-! ### 1. 1D Heat Equation on `(0, D)` (`\S 4.1`; general `Ω ⊂ ℝⁿ` in `GeneralHeat`) -/
 
 section HeatEquation
 
@@ -365,7 +370,7 @@ theorem hasOperatorSplit_heat {D : ℝ} (hD : 0 < D) :
     rw [huniq]
   rw [happly, heatLaplacian_apply_eq hD u.2 hg]
 
-/-- Weak-to-strong recovery for the 1D heat equation (`\eqref{eq:heat_weak}` → `\eqref{eq:heat}`).
+/-- Weak-to-strong recovery for the 1D heat equation (Section 4.1 weak form display → Eq. (31)).
 -/
 theorem heat_strong_of_weak {D T : ℝ} (hD : 0 < D) {u u_t : ℝ → HeatSpace hD}
     {f : HeatSpace hD → ℝ → Lp ℝ 2 (volume.restrict (heatDomain hD : Set ℝ))}
@@ -378,7 +383,7 @@ theorem heat_strong_of_weak {D T : ℝ} (hD : 0 < D) {u u_t : ℝ → HeatSpace 
     TauCeti.W1p0.denseRange_valueL_two hdom
 
 /-- Strong-to-weak implication for the 1D heat equation
-(`\eqref{eq:heat}` → `\eqref{eq:heat_weak}`). -/
+(Eq. (31) → Section 4.1 weak form display). -/
 theorem heat_weak_of_strong {D T : ℝ} (hD : 0 < D) {u u_t : ℝ → HeatSpace hD}
     {f : HeatSpace hD → ℝ → Lp ℝ 2 (volume.restrict (heatDomain hD : Set ℝ))}
     (hs : HasStrongTimeEvoForm volume (heatDomain hD) (heatEmbed hD) (heatLaplacian hD)
@@ -440,7 +445,7 @@ theorem heat_error_rep {D R τ T : ℝ} (hD : 0 < D) {f : ℝ → ℝ → ℝ �
             (thresholdTime (wQoI volume (heatDomain hD) (heatEmbed hD) w) U R τ T))) :=
   qoiError_eq_err_rep volume (heatDomain hD) hτ ht_t ht_c hw hu_mem hU_mem hJ_mem hJadj_mem hdenom
 
-/-- Computable QoI error estimate for the 1D heat equation (`\eqref{eq:heat_error}`). -/
+/-- Computable QoI error estimate for the 1D heat equation (Section 4.1 error estimate display). -/
 theorem heat_computable_estimate {D R τ T : ℝ} (hD : 0 < D) {f : ℝ → ℝ → ℝ → ℝ} {w : HeatSpace hD}
     {u u_t U : ℝ → HeatSpace hD} {ℰ₁ ℰ₂ ℰ₃ : ℝ} (hτ : 0 ≤ τ)
     (ht_t : thresholdTime (wQoI volume (heatDomain hD) (heatEmbed hD) w) u R τ T ∈
@@ -500,12 +505,14 @@ theorem heat_computable_estimate {D R τ T : ℝ} (hD : 0 < D) {f : ℝ → ℝ 
   computableQoIEstimate_eq_qoiError volume (heatDomain hD) hτ ht_t ht_c hw hu_mem hU_mem
     hJ_mem hJadj_mem hdenom h1 h2 h3 hR1 hR2
 
-/-- First heat adjoint initial condition `ψ⁽¹⁾ = w` (`\eqref{eq:heat_adj_inits}`). -/
+/-- First heat adjoint initial condition `ψ⁽¹⁾ = w`
+(Section 4.1 adjoint initial-condition display). -/
 theorem firstAdjointInit_heat {D : ℝ} (hD : 0 < D) (w : HeatSpace hD) :
     firstAdjointInit volume (heatDomain hD) (heatEmbed hD) w = heatEmbed hD w := by
   rw [firstAdjointInit_def]
 
-/-- Second heat adjoint initial condition `ψ⁽²⁾ = -∇²w = -w_xx` (`\eqref{eq:heat_adj_inits}`). -/
+/-- Second heat adjoint initial condition `ψ⁽²⁾ = -∇²w = -w_xx`
+(Section 4.1 adjoint initial-condition display). -/
 theorem secondAdjointInit_heat {D : ℝ} (hD : 0 < D) (w : HeatSpace hD)
     (hw : w ∈ (heatLaplacian hD).domain) :
     secondAdjointInit volume (heatDomain hD) (heatLaplacian hD) w hw =
@@ -513,7 +520,7 @@ theorem secondAdjointInit_heat {D : ℝ} (hD : 0 < D) (w : HeatSpace hD)
   rw [secondAdjointInit_def]
 
 /-- Third heat adjoint initial condition `ψ⁽³⁾ = ∇_u f^⊤(U, ·, t_c) w`
-(`\eqref{eq:heat_adj_inits}`). -/
+(Section 4.1 adjoint initial-condition display). -/
 theorem thirdAdjointInit_heat {D : ℝ} (hD : 0 < D) (f : ℝ → ℝ → ℝ → ℝ)
     (U_val w : HeatSpace hD) (t_c : ℝ) :
     thirdAdjointInit volume (heatDomain hD) (heatEmbed hD) f U_val w t_c =
@@ -561,7 +568,7 @@ section ShallowWaterEquations
 /-- Two-component state space `ℝ²` (`(η, μ)`) for the 1D shallow water equations. -/
 abbrev SWECoord := EuclideanSpace ℝ (Fin 2)
 
-/-- Mixed Sobolev space `H¹(0, D) × H₀¹(0, D)` for `(η, μ)` (`\eqref{eq:SWE_weak}`). -/
+/-- Mixed Sobolev space `H¹(0, D) × H₀¹(0, D)` for `(η, μ)` (Section 4.2 weak form display). -/
 abbrev SWESpace {D : ℝ} (hD : 0 < D) :=
   TauCeti.W1p volume (heatDomain hD) 2 × TauCeti.W1p0 volume (heatDomain hD) 2
 
@@ -657,18 +664,18 @@ theorem spatialInner_sweEmbed {D : ℝ} (hD : 0 < D) (u v : SWESpace hD) :
   rw [spatialInner_def, spatialInner_def, spatialInner_def, sweEmbed_apply, sweEmbed_apply,
     inner_swePairLp]
 
-/-- Nonlinear 1D shallow water flux `(η, μ) ↦ (μ, μ²/η + (1/2) g η²)` (`\eqref{eq:SWE}`). -/
+/-- Nonlinear 1D shallow water flux `(η, μ) ↦ (μ, μ²/η + (1/2) g η²)` (Section 4.2, Eq. (32)). -/
 def sweNonlinearFlux (g : ℝ) (u : SWECoord) : SWECoord :=
   WithLp.toLp 2 ![u 1, u 1 ^ 2 / u 0 + (1 / 2) * g * u 0 ^ 2]
 
-/-- Mean undisturbed fluid depth `h̄(x) = η̄ - B(x)` (`\eqref{eq:SWE_lin}`). -/
+/-- Mean undisturbed fluid depth `h̄(x) = η̄ - B(x)` (Section 4.2, Eq. (33)). -/
 def sweMeanDepth (etaBar : ℝ) (B : ℝ → ℝ) (x : ℝ) : ℝ := etaBar - B x
 
-/-- Linearized SWE flux matrix `A(x) = [[0, 1], [g h̄(x), 0]]` (`\eqref{eq:SWE_L}`,
-`\eqref{eq:SWE_error}`). -/
+/-- Linearized SWE flux matrix `A(x) = [[0, 1], [g h̄(x), 0]]` (Section 4.2, operator `L` and
+error-estimate displays). -/
 def sweFluxMatrix (g hBar _x : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![0, 1; g * hBar, 0]
 
-/-- Transpose flux matrix `A(x)ᵀ = [[0, g h̄(x)], [1, 0]]` (`\eqref{eq:SWE_adj}`). -/
+/-- Transpose flux matrix `A(x)ᵀ = [[0, g h̄(x)], [1, 0]]` (Section 4.2, adjoint PDE display). -/
 def sweFluxMatrixTranspose (g hBar x : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   (sweFluxMatrix g hBar x)ᵀ
 
@@ -678,8 +685,8 @@ theorem sweFluxMatrixTranspose_eq (g hBar x : ℝ) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [sweFluxMatrixTranspose, sweFluxMatrix]
 
-/-- Pointwise matrix-vector action `A(x) v` for the linearized SWE flux (`\eqref{eq:SWE_error}`).
--/
+/-- Pointwise matrix-vector action `A(x) v` for the linearized SWE flux
+(Section 4.2, error-estimate display). -/
 def sweFluxMul (g : ℝ) (hBar : ℝ → ℝ) (x : ℝ) (v : SWECoord) : SWECoord :=
   WithLp.toLp 2 (sweFluxMatrix g (hBar x) x *ᵥ v.ofLp)
 
@@ -693,7 +700,8 @@ theorem sweFluxMul_apply_one (g : ℝ) (hBar : ℝ → ℝ) (x : ℝ) (v : SWECo
     sweFluxMul g hBar x v 1 = g * hBar x * v 0 := by
   simp [sweFluxMul, sweFluxMatrix, dotProduct, Fin.sum_univ_two]
 
-/-- Pointwise transpose flux action `A(x)ᵀ v` (`\eqref{eq:SWE_adj}`, `\eqref{eq:SWE_adj_inits}`). -/
+/-- Pointwise transpose flux action `A(x)ᵀ v` (Section 4.2, adjoint PDE and adjoint
+initial-condition displays). -/
 def sweFluxTransposeMul (g : ℝ) (hBar : ℝ → ℝ) (x : ℝ) (v : SWECoord) : SWECoord :=
   WithLp.toLp 2 (sweFluxMatrixTranspose g (hBar x) x *ᵥ v.ofLp)
 
@@ -944,7 +952,8 @@ theorem coeFn_sweDepthMulGrad {D : ℝ} (hD : 0 < D) (g : ℝ)
   rfl
 
 /-- First-order spatial differential operator `L₁ = L = [[0, ∂_x], [g h̄ ∂_x, 0]]`
-(`\eqref{eq:SWE_L}`) mapping `(η, μ) ∈ H¹(0, D) × H₀¹(0, D)` to `(μ_x, g h̄ η_x)`. -/
+(Section 4.2, operator `L` display) mapping `(η, μ) ∈ H¹(0, D) × H₀¹(0, D)` to
+`(μ_x, g h̄ η_x)`. -/
 def sweOpL {D : ℝ} (hD : 0 < D) (g : ℝ) (hBar : TauCeti.W1p volume (heatDomain hD) 2) :
     SWESpace hD →L[ℝ] Lp SWECoord 2 (volume.restrict (heatDomain hD : Set ℝ)) :=
   (swePairLp (volume.restrict (heatDomain hD : Set ℝ))).comp
@@ -978,8 +987,8 @@ private theorem spatialInner_sweOpL_sweEmbed {D : ℝ} (hD : 0 < D) (g : ℝ)
         spatialInner volume (heatDomain hD) (sweDepthMulGrad hD g hBar u.1) (heatEmbed hD v.2) := by
   rw [sweOpL_apply, spatialInner_swePairLp_sweEmbed]
 
-/-- Componentwise weak form of the 1D linearized shallow water equations (`\eqref{eq:SWE_weak}`).
--/
+/-- Componentwise weak form of the 1D linearized shallow water equations
+(Section 4.2, weak form display). -/
 def HasSWEWeakForm {D : ℝ} (hD : 0 < D) (g : ℝ) (hBar : TauCeti.W1p volume (heatDomain hD) 2)
     (T : ℝ) (u u_t : ℝ → SWESpace hD)
     (f₁ f₂ : ℝ → Lp ℝ 2 (volume.restrict (heatDomain hD : Set ℝ))) : Prop :=
@@ -1010,8 +1019,9 @@ theorem hasSWEWeakForm_def {D : ℝ} (hD : 0 < D) (g : ℝ)
               spatialInner volume (heatDomain hD) (f₂ t) (heatEmbed hD v₂)) := by
   simp only [HasSWEWeakForm]
 
-/-- Equivalence between `HasSWEWeakForm` (`\eqref{eq:SWE_weak}`) and `HasWeakTimeEvoForm` with
-`L₁ = sweOpL hD g hBar` and `L₂ = sweEmbed hD` (`\eqref{eq:SWE_L}`). -/
+/-- Equivalence between `HasSWEWeakForm` (Section 4.2, weak form display) and
+`HasWeakTimeEvoForm` with `L₁ = sweOpL hD g hBar` and `L₂ = sweEmbed hD`
+(Section 4.2, operator `L` display). -/
 theorem hasSWEWeakForm_iff_hasWeakTimeEvoForm {D : ℝ} (hD : 0 < D) (g : ℝ)
     (hBar : TauCeti.W1p volume (heatDomain hD) 2) (T : ℝ) (u u_t : ℝ → SWESpace hD)
     (f₁ f₂ : ℝ → Lp ℝ 2 (volume.restrict (heatDomain hD : Set ℝ))) :
@@ -1030,7 +1040,7 @@ theorem hasSWEWeakForm_iff_hasWeakTimeEvoForm {D : ℝ} (hD : 0 < D) (g : ℝ)
       ← add_assoc] at hcomp
     exact hcomp
 
-/-- Linearized SWE QoI error representation (`\eqref{eq:SWE_error}`). -/
+/-- Linearized SWE QoI error representation (Section 4.2, error-estimate display). -/
 theorem swe_error_rep_linear {D R τ T : ℝ} (hD : 0 < D) (g : ℝ)
     (hBar : TauCeti.W1p volume (heatDomain hD) 2)
     {f₁ f₂ : ℝ → Lp ℝ 2 (volume.restrict (heatDomain hD : Set ℝ))} {w : SWESpace hD}
@@ -1070,9 +1080,9 @@ theorem swe_error_rep_linear {D R τ T : ℝ} (hD : 0 < D) (g : ℝ)
   exact qoiError_eq_err_rep_linear volume (heatDomain hD) (ι := sweEmbed hD)
     (L₁ := sweOpL hD g hBar) (L₂ := sweEmbed hD) hτ ht_t ht_c hw' hdenom
 
-/-- SWE integration by parts (`\eqref{eq:SWE_adj}`): for `v = (v₁, v₂) ∈ H¹(0, D) × H₀¹(0, D)`,
-`φ = (φ₁, φ₂) ∈ H₀¹(0, D) × H₀¹(0, D)`, and `h̄ ∈ H¹(0, D)`,
-`∫₀ᴰ (φ₁ v₂' + φ₂ g h̄ v₁') dx = ∫₀ᴰ (-(g h̄ φ₂)' v₁ + (-φ₁') v₂) dx`. -/
+/-- SWE integration by parts (Section 4.2, adjoint PDE display): for
+`v = (v₁, v₂) ∈ H¹(0, D) × H₀¹(0, D)`, `φ = (φ₁, φ₂) ∈ H₀¹(0, D) × H₀¹(0, D)`, and
+`h̄ ∈ H¹(0, D)`, `∫₀ᴰ (φ₁ v₂' + φ₂ g h̄ v₁') dx = ∫₀ᴰ (-(g h̄ φ₂)' v₁ + (-φ₁') v₂) dx`. -/
 theorem swe_adjoint_ibp {D : ℝ} (hD : 0 < D) (g : ℝ)
     (hBar : TauCeti.W1p volume (heatDomain hD) 2) (v : SWESpace hD)
     (φ : HeatSpace hD × HeatSpace hD) :
@@ -1271,7 +1281,8 @@ private theorem swe_adjoint_rhs_eq {D : ℝ} (hD : 0 < D) (g : ℝ)
   rw [hng, Pi.neg_apply, TauCeti.W1p.valueL_apply, hv₁, hnf, Pi.neg_apply, heatGradL_apply,
     heatEmbed_apply, hv₂]
 
-/-- First SWE adjoint initial condition `ψ⁽¹⁾ = w` (`\eqref{eq:SWE_adj_inits}`). -/
+/-- First SWE adjoint initial condition `ψ⁽¹⁾ = w`
+(Section 4.2, adjoint initial-condition display). -/
 def sweAdjointInit1 {D : ℝ} (hD : 0 < D) (w : SWESpace hD) :
     Lp SWECoord 2 (volume.restrict (heatDomain hD : Set ℝ)) :=
   firstAdjointInit volume (heatDomain hD) (sweEmbed hD) w
@@ -1281,7 +1292,7 @@ theorem sweAdjointInit1_eq {D : ℝ} (hD : 0 < D) (w : SWESpace hD) :
   rw [sweAdjointInit1, firstAdjointInit_def]
 
 /-- Second SWE adjoint initial condition `ψ⁽²⁾ = -(Aᵀ w)_x = (-(g h̄ w₂)_x, -w_{1,x})`
-(`\eqref{eq:SWE_adj_inits}`). -/
+(Section 4.2, adjoint initial-condition display). -/
 def sweAdjointInit2 {D : ℝ} (hD : 0 < D) (g : ℝ)
     (hBar : TauCeti.W1p volume (heatDomain hD) 2) (w : SWESpace hD) :
     Lp SWECoord 2 (volume.restrict (heatDomain hD : Set ℝ)) :=
@@ -1290,7 +1301,17 @@ def sweAdjointInit2 {D : ℝ} (hD : 0 < D) (g : ℝ)
       (g • w1pMulInterval hD hBar (w.2 : TauCeti.W1p volume (heatDomain hD) 2)),
      -TauCeti.W1p.gradient w.1)
 
-/-- Spatial `L²` adjoint identity `(φ, L v) = (-(Aᵀ φ)_x, v)` (`\eqref{eq:SWE_adj}`). -/
+theorem sweAdjointInit2_eq {D : ℝ} (hD : 0 < D) (g : ℝ)
+    (hBar : TauCeti.W1p volume (heatDomain hD) 2) (w : SWESpace hD) :
+    sweAdjointInit2 hD g hBar w =
+      swePairLp (volume.restrict (heatDomain hD : Set ℝ))
+        (-TauCeti.W1p.gradient
+          (g • w1pMulInterval hD hBar (w.2 : TauCeti.W1p volume (heatDomain hD) 2)),
+         -TauCeti.W1p.gradient w.1) := by
+  rfl
+
+/-- Spatial `L²` adjoint identity `(φ, L v) = (-(Aᵀ φ)_x, v)`
+(Section 4.2, adjoint PDE display). -/
 theorem spatialInner_sweOpL_eq_adjoint {D : ℝ} (hD : 0 < D) (g : ℝ)
     (hBar : TauCeti.W1p volume (heatDomain hD) 2) (v : SWESpace hD)
     (φ : HeatSpace hD × HeatSpace hD) :

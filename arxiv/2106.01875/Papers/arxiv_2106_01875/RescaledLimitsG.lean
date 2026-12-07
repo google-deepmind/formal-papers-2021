@@ -30,7 +30,7 @@ import TauCeti.Probability.Distributions.Pareto.Basic
 This module formalizes the normalizing Pareto prefactor and rescaled first-moment limits in the
 geometric regime $k < 2 / (3 - \tau)$ for $W^{\mathrm{G}}(\varepsilon)$,
 $\overline{W}^{\mathrm{G}}(\varepsilon)$, and the total $k$-clique count $N(\mathcal{K}_k)$ under
-standard Lean axioms for `arXiv:2106.01875v2` (*Cliques in geometric inhomogeneous random graphs*,
+standard Lean axioms for `arXiv:2106.01875v3` (*Cliques in geometric inhomogeneous random graphs*,
 R. Michielan, C. Stegehuis).
 
 ## Main declarations
@@ -42,7 +42,7 @@ R. Michielan, C. Stegehuis).
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2106.01875v2`):
+`main.tex` (`arXiv:2106.01875v3`):
 - ``(ii) (``), Section 4.4 (``
   and rescaled limits for $\mathbb{E}[N(\mathcal{K}_k, W^{\mathrm{G}}(\varepsilon))]$,
   $\mathbb{E}[N(\mathcal{K}_k, \overline{W}^{\mathrm{G}}(\varepsilon))]$, and
@@ -51,7 +51,7 @@ R. Michielan, C. Stegehuis).
 
 ## Formalization Notes
 
-In `arXiv:2106.01875v2`, Eq. `\eqref{eq:JG}`, Theorem `\ref{thm:totalcliques}`(ii), and
+In `arXiv:2106.01875v3`, Eq. `\eqref{eq:JG}`, Theorem `\ref{thm:totalcliques}`(ii), and
 Section 4.4 (`\eqref{eq:geomeanint}`–line 776) omit the Pareto density normalization factor
 $((\tau - 1) w_0^{\tau - 1})^k$ and write $\mu^{1 - k}$ in the denominator
 ($J^{\mathrm{G}} / (\mu^{1 - k} k!)$) rather than $\mu^{k - 1}$ in the denominator

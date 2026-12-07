@@ -34,7 +34,7 @@ weight `ψ(x, t) = φ(x) ρ(t)`, and the generalized Yordanov–Zhang `L^r` spat
 
 ## Source correspondence
 
-* `arXiv:2102.01137v1`:
+* `arXiv:2102.01137v2`:
   - `\eqref{test11}`: `Papers.arxiv_2102_01137.spatialWeight`
   - `\eqref{lambda-eq}`: `Papers.arxiv_2102_01137.pde_spaceTimeWeight`
   - ``, `\eqref{psi}`:

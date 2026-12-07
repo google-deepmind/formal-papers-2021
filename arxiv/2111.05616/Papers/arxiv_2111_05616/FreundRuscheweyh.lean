@@ -21,10 +21,10 @@ import TauCeti.Analysis.Matrix.Eigenvalues.OperatorNorm
 # Freund--Ruscheweyh Polynomial Theorem and Rapoport Convergence Bound
 
 Formalizes the Freund--Ruscheweyh minimax polynomial theorem (`[FreRus86, Thm. 2]`) on
-$1 + i[-\lambda, \lambda]$ and Rapoport's $H^{-1}$-residual convergence bound `\eqref{eqn:Rap-bd}`
-in Section 5.2 (lines 825--840) of Candan Güdücü, Jörg Liesen, Volker Mehrmann, and
+$1 + i[-\lambda, \lambda]$ and Rapoport's $H^{-1}$-residual convergence bound (5.6)
+in Section 5.2 (lines 805--820) of Candan Güdücü, Jörg Liesen, Volker Mehrmann, and
 Daniel B. Szyld, *On Non-Hermitian Positive (Semi)Definite Linear Algebraic Systems Arising from
-Dissipative Hamiltonian DAEs* (`arXiv:2111.05616v1`), proved completely under standard Lean
+Dissipative Hamiltonian DAEs* (`arXiv:2111.05616v3`), proved completely under standard Lean
 axioms:
 
 1. **Freund--Ruscheweyh polynomial theorem (`[FreRus86, Thm. 2]`)**:
@@ -33,7 +33,7 @@ axioms:
    $p(0) = 1$, $\deg(p) \le k$, and
    $\max_{\omega \in [-\lambda, \lambda]} |p(1 + i\omega)| \le
    2 (\lambda / (\sqrt{1 + \lambda^2} + 1))^k$, plus its `[RCLike 𝕜]` scalar-mapped corollary.
-2. **Rapoport convergence bound `\eqref{eqn:Rap-bd}` over $\mathbb{C}$ and $\mathbb{R}$**:
+2. **Rapoport convergence bound (5.6) over $\mathbb{C}$ and $\mathbb{R}$**:
    $H$-unitary spectral polynomial bound `energyNorm_sub_rapoportIterate_le_mul_sSup`, and the
    explicit geometric rate bound
    $\|b - (H + S) x_k^R\|_{H^{-1}} \le 2 (\lambda / (\sqrt{1 + \lambda^2} + 1))^k
@@ -48,9 +48,9 @@ axioms:
 
 ## Source correspondence
 
-- `GudLMS21_arxiv.tex`:
-  - Section 5.2, lines 825--840 (`[FreRus86]` minimax polynomial problem on
-    $1 + i[-\lambda, \lambda]$ and `\label{eqn:Rap-bd}`, citing `[SzyWid93, Thm. 4.3]`).
+- `glms.tex`:
+  - Section 5.2, lines 805--820 (`[FreRus86]` minimax polynomial problem on
+    $1 + i[-\lambda, \lambda]$ and equation (5.6), citing `[SzyWid93, Thm. 4.3]`).
 
 ## Formalization Notes
 
@@ -620,7 +620,7 @@ theorem energyNorm_sub_rapoportIterate_le_mul_sSup [Nonempty I] {H S : Matrix I 
   exact hmin.trans (energyNorm_aeval_one_add_precondSkew_le hH hS b hM_nn
     fun μ hμ ↦ le_csSup hfin.bddAbove ⟨μ, hμ, rfl⟩)
 
-/-- **Rapoport convergence bound `\eqref{eqn:Rap-bd}` over $\mathbb{C}$** (`[FreRus86]`;
+/-- **Rapoport convergence bound (5.6) over $\mathbb{C}$** (`[FreRus86]`;
 `[SzyWid93, Thm. 4.3]`): when $H > 0$, $S = -S^*$, $\lambda > 0$, and every eigenvalue
 $\mu \in \sigma(K)$ satisfies $|\mathrm{Im}(\mu)| \le \lambda$,
 $$\|b - (H + S) x_k^R\|_{H^{-1}} \le
@@ -645,7 +645,7 @@ theorem energyNorm_sub_rapoportIterate_le {H S : Matrix I I ℂ} (hH : H.PosDef)
   rw [hμ_eq]
   exact hp_bd μ.im (abs_le.mp (hspec μ hμ))
 
-/-- **Rapoport convergence bound `\eqref{eqn:Rap-bd}` over $\mathbb{R}$**: when $H > 0$,
+/-- **Rapoport convergence bound (5.6) over $\mathbb{R}$**: when $H > 0$,
 $S = -S^T$, $\lambda > 0$, and every complex eigenvalue $\mu$ of $K = H^{-1} S$ satisfies
 $|\mathrm{Im}(\mu)| \le \lambda$,
 $$\|b - (H + S) x_k^R\|_{H^{-1}} \le

@@ -21,7 +21,7 @@ public import Papers.arxiv_2101_09400.UniformOscillationBound
 
 This module formalizes parameter regularity and conservative amplitude monotonicity for
 Jaime Arango, *Oscillation time and damping coefficients in a nonlinear pendulum*
-(`arXiv:2101.09400v1`):
+(`arXiv:2101.09400v2`):
 
 * `pendulum_joint_lipschitz`: joint Gronwall Lipschitz dependence of `(pendulumX, pendulumV)` on
   initial amplitude `x₀` and damping `α`.

@@ -20,7 +20,7 @@ import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
 # Maximum-Perimeter Circumscribed Polygons and Theorem 5
 
 Formalization of Section 4.1 (``) of Csenge Lili Ködmön and Zsolt Lángi,
-"Extremal convex polygons inscribed in a given convex polygon" (`arXiv:2101.03061v1`), proving the
+"Extremal convex polygons inscribed in a given convex polygon" (`arXiv:2101.03061v3`), proving the
 sharp two-vertex-per-side characterization, the vertex-count bound `m ≤ n`, and Theorem 5.
 
 ## Main declarations
@@ -46,7 +46,7 @@ sharp two-vertex-per-side characterization, the vertex-count bound `m ≤ n`, an
 
 ## Formalization notes
 
-* In `arXiv:2101.03061v1`, proof of Theorem 5 (``, lines 434–438), the
+* In `arXiv:2101.03061v3`, proof of Theorem 5 (``, lines 434–438), the
   paper claims strict concavity of the rotating-line objective; as established in
   `CircumscribedRotation`, both the stated side-length objective and the true total perimeter
   contribution are strictly convex on `(0, π)`. Consequently, no side of a maximum-perimeter
@@ -1039,7 +1039,7 @@ theorem IsMaxPerimeterCircumscribed.two_vertices_on_side {o : Orientation ℝ E 
   omega
 
 /-- Every side of a maximum-perimeter circumscribed polygon contains two distinct consecutive
-vertices of `C`, so `Q` has at most `n` vertices (line 404 of `arXiv:2101.03061v1`). -/
+vertices of `C`, so `Q` has at most `n` vertices (line 404 of `arXiv:2101.03061v3`). -/
 theorem IsMaxPerimeterCircumscribed.vertex_count_le {o : Orientation ℝ E (Fin 2)} {m n : ℕ}
     {Q : Polygon E m} {C : Polygon E n} (hC : C.IsStrictlyPosConvex o)
     (hQ : IsMaxPerimeterCircumscribed o Q C) : m ≤ n := by

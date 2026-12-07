@@ -6,7 +6,7 @@ Authors: The Formal Papers contributors
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Raymond Centner, "Optimal Polynomial
-   Approximants in $L^p$", arXiv:2112.14002v1, https://arxiv.org/abs/2112.14002. Original paper
+   Approximants in $L^p$", arXiv:2112.14002v3, https://arxiv.org/abs/2112.14002. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 # Optimal Polynomial Approximants in $L^p$: Non-Uniqueness in $L^1$ and $L^\infty$
 
 This module formalizes Section 2 (Propositions 2.3 and 2.4) of Raymond Centner's paper
-*Optimal Polynomial Approximants in $L^p$* (`arXiv:2112.14002v1`), proving under standard Lean
+*Optimal Polynomial Approximants in $L^p$* (`arXiv:2112.14002v3`), proving under standard Lean
 axioms that optimal polynomial approximants need not be unique in the extreme Banach spaces
 $L^1(\mathbb{T})$ and $L^\infty(\mathbb{T})$:
 

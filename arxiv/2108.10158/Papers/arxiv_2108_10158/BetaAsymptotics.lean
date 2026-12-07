@@ -14,7 +14,6 @@ public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Probability.Distributions.Beta
 public import Papers.arxiv_2108_10158.AlternatingPartitions
 public import Papers.arxiv_2108_10158.Dyson
-import all Papers.arxiv_2108_10158.Dyson
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
@@ -23,9 +22,9 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 /-!
 # Beta Distribution Asymptotics and Volumes of Alternating Polytopes
 
-This module formalizes Lemma 1 (`\eqref{LBeta-1}`), Theorem 1 (`\eqref{Beta1}` /
-`\eqref{BetaVolume}`), and Theorem 2 (`\eqref{Beta2}`) from Sections 1 and 3 of Pavle Saksida's
-*Nonlinear Fourier transform and probability distributions* (`arXiv:2108.10158`).
+This module formalizes Lemma 1 (`Eq. (18)`), Theorem 1 (`Eq. (2)`), and Theorem 2
+(`main.tex:237–264`) from Sections 1 and 3 of Pavle Saksida's *Nonlinear Fourier transform and
+probability distributions* (`arXiv:2108.10158v1`).
 
 ## Main declarations
 
@@ -33,18 +32,22 @@ This module formalizes Lemma 1 (`\eqref{LBeta-1}`), Theorem 1 (`\eqref{Beta1}` /
   `B(a + 1, b + 1) = a! b! / (a + b + 1)!` of Euler's beta function at positive integers.
 * `Papers.arxiv_2108_10158.tendsto_choose_div_pow`: asymptotic scaling
   `\binom{u_N}{k} / N^k \to \lambda^k / k!` when `u_N / N \to \lambda \ge 0`.
-* `Papers.arxiv_2108_10158.tendsto_scaled_AQ`: Lemma 1 (`\eqref{LBeta-1}`), proving that
-  `(d! / N^{d-1}) AQ_N(l_N, d)` converges to the Beta density `p_\beta(\lambda; d/2, d/2 + 1)`
-  for even `d` and `p_\beta(\lambda; (d+1)/2, (d+1)/2)` for odd `d`.
+* `Papers.arxiv_2108_10158.tendsto_scaled_AQ`, `tendsto_scaled_AQ_Icc`: Lemma 1 (`Eq. (18)`),
+  proving that `(d! / N^{d-1}) AQ_N(l_N, d)` converges to the Beta density
+  `p_\beta(\lambda; d/2, d/2 + 1)` for even `d` and `p_\beta(\lambda; (d+1)/2, (d+1)/2)` for
+  odd `d` (on `(0, 1)` via `ProbabilityTheory.betaPDFReal`, and on all of `[0, 1]` via the
+  continuous density formula).
 * `Papers.arxiv_2108_10158.discreteBetaUnnorm`, `discreteBetaNormFactor`, `discreteBetaPMF`:
   the discrete Beta probability distribution `\mathrm{Beta}_N(a, b)` from Theorem 2.
 * `Papers.arxiv_2108_10158.tendsto_discreteBetaRiemannSum`,
-  `discreteBetaNormFactor_isBigO`, `tendsto_discreteBetaPMF`: Theorem 2 (`\eqref{Beta2}`),
+  `discreteBetaNormFactor_isBigO`, `tendsto_discreteBetaPMF`: Theorem 2 (`main.tex:237–264`),
   establishing Riemann-sum convergence to `1`, the `c(N) = 1 + O(1/N)` normalization rate, and
   pointwise convergence of the discrete PMF to `p_\beta(\lambda; a + 1, b + 1)`.
-* `Papers.arxiv_2108_10158.volume_polytopeProj_eq_betaPDFReal`: Theorem 1 (`\eqref{BetaVolume}`),
-  computing `Vol(D_d(l))` via unimodular increment coordinates decomposing `D_d(l)` into the
-  product of a `((d - 1)/2)`-simplex of side `l` and a `(d/2)`-simplex of side `1 - l`.
+* `Papers.arxiv_2108_10158.volume_polytopeProj_eq_betaPDFReal`,
+  `volume_polytopeProj_eq_Icc`: Theorem 1 (`Eq. (2)`), computing `Vol(D_d(l))` via unimodular
+  increment coordinates decomposing `D_d(l)` into the product of a `((d - 1)/2)`-simplex of
+  side `l` and a `(d/2)`-simplex of side `1 - l` (for `d ≥ 2`, `l ∈ (0, 1)` via `betaPDFReal`,
+  and for all `d ≥ 1`, `l ∈ [0, 1]` via the continuous Beta density formula).
 -/
 
 public section
@@ -66,6 +69,39 @@ theorem beta_nat_add_one (a b : ℕ) :
     ring
   rw [ProbabilityTheory.beta, hsum, Real.Gamma_nat_eq_factorial, Real.Gamma_nat_eq_factorial,
     Real.Gamma_nat_eq_factorial]
+
+private theorem beta_even_half {m : ℕ} (hm : 1 ≤ m) :
+    ProbabilityTheory.beta (m : ℝ) ((m : ℝ) + 1) =
+      (((m - 1).factorial * m.factorial : ℝ) / ((m + m).factorial : ℝ)) := by
+  have hm_eq : (m : ℝ) = ((m - 1 : ℕ) : ℝ) + 1 := by
+    have : m = (m - 1) + 1 := by omega
+    exact_mod_cast this
+  have hadd : (m - 1) + m + 1 = m + m := by omega
+  nth_rw 1 [hm_eq]
+  rw [beta_nat_add_one (m - 1) m, hadd]
+
+private theorem beta_odd_half (m : ℕ) :
+    ProbabilityTheory.beta ((m : ℝ) + 1) ((m : ℝ) + 1) =
+      ((m.factorial * m.factorial : ℝ) / ((2 * m + 1).factorial : ℝ)) := by
+  have hadd : m + m + 1 = 2 * m + 1 := by omega
+  rw [beta_nat_add_one m m, hadd]
+
+private theorem beta_even_d {d : ℕ} (hd : 1 ≤ d) (heven : Even d) :
+    ProbabilityTheory.beta ((d : ℝ) / 2) ((d : ℝ) / 2 + 1) =
+      (((d / 2 - 1).factorial * (d / 2).factorial : ℝ) / (d.factorial : ℝ)) := by
+  obtain ⟨m, rfl⟩ := heven
+  have hm : 1 ≤ m := by omega
+  have hhalf : (m + m) / 2 = m := by omega
+  have hcast : ((m + m : ℕ) : ℝ) / 2 = (m : ℝ) := by push_cast; ring
+  rw [hcast, hhalf, beta_even_half hm]
+
+private theorem beta_odd_d {d : ℕ} (hodd : Odd d) :
+    ProbabilityTheory.beta (((d : ℝ) + 1) / 2) (((d : ℝ) + 1) / 2) =
+      (((d / 2).factorial * (d / 2).factorial : ℝ) / (d.factorial : ℝ)) := by
+  obtain ⟨m, rfl⟩ := hodd
+  have hhalf : (2 * m + 1) / 2 = m := by omega
+  have hcast : (((2 * m + 1 : ℕ) : ℝ) + 1) / 2 = (m : ℝ) + 1 := by push_cast; ring
+  rw [hcast, hhalf, beta_odd_half m]
 
 /-- Explicit polynomial form of `betaPDFReal (a + 1) (b + 1) x` for `x ∈ (0, 1)`. -/
 theorem betaPDFReal_nat_add_one_of_mem_Ioo (a b : ℕ) {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) 1) :
@@ -167,7 +203,7 @@ theorem integral_betaPDFReal_nat_add_one (a b : ℕ) :
     ← intervalIntegral.integral_of_le zero_le_one] at hEq
   exact hEq.symm
 
-/-! ### Asymptotic Binomial Scaling and Lemma 1 (`\eqref{LBeta-1}`) -/
+/-! ### Asymptotic Binomial Scaling and Lemma 1 (`Eq. (18)`) -/
 
 private theorem tendsto_nat_sub_div_atTop (k : ℕ) {u : ℕ → ℕ} {lam : ℝ} (hlam : 0 ≤ lam)
     (hu : Tendsto (fun N : ℕ ↦ (u N : ℝ) / (N : ℝ)) atTop (𝓝 lam)) :
@@ -226,9 +262,114 @@ theorem tendsto_choose_div_pow (k : ℕ) {u : ℕ → ℕ} {lam : ℝ} (hlam : 0
       _ = (Nat.choose (u N) (k + 1) : ℝ) / ((N : ℝ) ^ k * (N : ℝ)) := by
             rw [mul_div_mul_right _ _ hk1]
 
-/-- Lemma 1 (`\eqref{LBeta-1}`): for `1 ≤ d`, `\lambda \in (0, 1)`, and eventually `1 ≤ l_N < N`
-with `l_N / N \to \lambda`, the scaled count `(d! / N^{d - 1}) AQ_N(l_N, d)` converges to the
-Beta probability density `p_\beta(\lambda; d/2, d/2 + 1)` if `d` is even and
+private theorem tendsto_scaled_AQ_prod {d : ℕ} (hd : 1 ≤ d) {lam : ℝ} (hlam : lam ∈ Icc (0 : ℝ) 1)
+    {l : ℕ → ℕ} (hl : ∀ᶠ N in atTop, 1 ≤ l N ∧ l N < N)
+    (hlim : Tendsto (fun N : ℕ ↦ (l N : ℝ) / (N : ℝ)) atTop (𝓝 lam)) :
+    Tendsto (fun N : ℕ ↦ ((d.factorial : ℝ) / (N : ℝ) ^ (d - 1)) * (AQ N (l N) d : ℝ))
+      atTop (𝓝 ((d.factorial : ℝ) *
+        ((lam ^ ((d - 1) / 2) / (((d - 1) / 2).factorial : ℝ)) *
+          ((1 - lam) ^ (d / 2) / ((d / 2).factorial : ℝ))))) := by
+  have hu1 : Tendsto (fun N : ℕ ↦ ((l N - 1 : ℕ) : ℝ) / (N : ℝ)) atTop (𝓝 lam) :=
+    tendsto_nat_sub_div_atTop 1 hlam.1 hlim
+  have hu2 : Tendsto (fun N : ℕ ↦ ((N - l N : ℕ) : ℝ) / (N : ℝ)) atTop (𝓝 (1 - lam)) := by
+    refine (tendsto_const_nhds.sub hlim).congr' ?_
+    filter_upwards [eventually_ge_atTop 1, hl] with N _ ⟨_, hNlt⟩
+    have hN0 : (N : ℝ) ≠ 0 := by positivity
+    rw [Nat.cast_sub hNlt.le, sub_div, div_self hN0]
+  have h1 : Tendsto (fun N : ℕ ↦
+      ((Nat.choose (l N - (if Even d then 1 else 0)) ((d - 1) / 2) : ℝ) /
+        (N : ℝ) ^ ((d - 1) / 2)))
+      atTop (𝓝 (lam ^ ((d - 1) / 2) / (((d - 1) / 2).factorial : ℝ))) := by
+    by_cases heven : Even d
+    · simp only [heven, ↓reduceIte]
+      exact tendsto_choose_div_pow ((d - 1) / 2) hlam.1 hu1
+    · simp only [heven, ↓reduceIte, Nat.sub_zero]
+      exact tendsto_choose_div_pow ((d - 1) / 2) hlam.1 hlim
+  have h2 : Tendsto (fun N : ℕ ↦
+      ((Nat.choose (N - l N - (if Even d then 0 else 1)) (d / 2) : ℝ) / (N : ℝ) ^ (d / 2)))
+      atTop (𝓝 ((1 - lam) ^ (d / 2) / ((d / 2).factorial : ℝ))) := by
+    by_cases heven : Even d
+    · simp only [heven, ↓reduceIte, Nat.sub_zero]
+      exact tendsto_choose_div_pow (d / 2) (by linarith [hlam.2]) hu2
+    · simp only [heven, ↓reduceIte]
+      have hu3 : Tendsto (fun N : ℕ ↦ ((N - l N - 1 : ℕ) : ℝ) / (N : ℝ)) atTop (𝓝 (1 - lam)) :=
+        tendsto_nat_sub_div_atTop 1 (by linarith [hlam.2]) hu2
+      exact tendsto_choose_div_pow (d / 2) (by linarith [hlam.2]) hu3
+  have hprod := tendsto_const_nhds (x := (d.factorial : ℝ)).mul (h1.mul h2)
+  refine hprod.congr' ?_
+  filter_upwards [eventually_ge_atTop d, hl] with N hN ⟨hl1, hlt⟩
+  have hpow : (N : ℝ) ^ (d - 1) = (N : ℝ) ^ ((d - 1) / 2) * (N : ℝ) ^ (d / 2) := by
+    rw [← pow_add]
+    congr 1
+    omega
+  by_cases heven : Even d
+  · have hl0 : l N ≠ 0 := by omega
+    simp only [heven, ↓reduceIte, Nat.sub_zero]
+    rw [AQ_eq_choose_even hd hN hlt heven, ite_eq_right_iff.mpr (fun h ↦ absurd h hl0),
+      Nat.cast_mul, hpow]
+    ring
+  · have hodd : Odd d := Nat.not_even_iff_odd.mp heven
+    simp only [heven, ↓reduceIte, Nat.sub_zero]
+    rw [AQ_eq_choose_odd hd hN hlt hodd, Nat.cast_mul, hpow]
+    ring
+
+private theorem prod_eq_beta_inv {d : ℕ} (hd : 1 ≤ d) (x : ℝ) :
+    (d.factorial : ℝ) * ((x ^ ((d - 1) / 2) / (((d - 1) / 2).factorial : ℝ)) *
+        ((1 - x) ^ (d / 2) / ((d / 2).factorial : ℝ))) =
+      if Even d then
+        (1 / ProbabilityTheory.beta (d / 2) (d / 2 + 1)) * x ^ (d / 2 - 1) * (1 - x) ^ (d / 2)
+      else
+        (1 / ProbabilityTheory.beta ((d + 1) / 2) ((d + 1) / 2)) *
+          x ^ (d / 2) * (1 - x) ^ (d / 2) := by
+  by_cases heven : Even d
+  · rw [ite_eq_left_iff.mpr (fun hne ↦ absurd heven hne)]
+    have hsub : (d - 1) / 2 = d / 2 - 1 := by obtain ⟨m, rfl⟩ := heven; omega
+    have hfac_ne : (((d / 2 - 1).factorial * (d / 2).factorial : ℝ)) ≠ 0 := by positivity
+    rw [hsub, beta_even_d hd heven]; field_simp [hfac_ne]
+  · rw [ite_eq_right_iff.mpr (fun hne ↦ absurd hne heven)]
+    have hodd : Odd d := Nat.not_even_iff_odd.mp heven
+    have hsub : (d - 1) / 2 = d / 2 := by obtain ⟨m, rfl⟩ := hodd; omega
+    have hfac_ne : (((d / 2).factorial * (d / 2).factorial : ℝ)) ≠ 0 := by positivity
+    rw [hsub, beta_odd_d hodd]; field_simp [hfac_ne]
+
+private theorem prod_eq_betaPDFReal {d : ℕ} (hd : 1 ≤ d) {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) 1) :
+    (d.factorial : ℝ) * ((x ^ ((d - 1) / 2) / (((d - 1) / 2).factorial : ℝ)) *
+        ((1 - x) ^ (d / 2) / ((d / 2).factorial : ℝ))) =
+      if Even d then ProbabilityTheory.betaPDFReal (d / 2) (d / 2 + 1) x
+      else ProbabilityTheory.betaPDFReal ((d + 1) / 2) ((d + 1) / 2) x := by
+  by_cases heven : Even d
+  · rw [ite_eq_left_iff.mpr (fun hne ↦ absurd heven hne),
+      betaPDFReal_even_half_of_mem_Ioo hd heven hx]
+    have hsub : (d - 1) / 2 = d / 2 - 1 := by obtain ⟨m, rfl⟩ := heven; omega
+    have hfac_ne : (((d / 2 - 1).factorial * (d / 2).factorial : ℝ)) ≠ 0 := by positivity
+    rw [hsub]; field_simp [hfac_ne]
+  · rw [ite_eq_right_iff.mpr (fun hne ↦ absurd hne heven)]
+    have hodd : Odd d := Nat.not_even_iff_odd.mp heven
+    rw [betaPDFReal_odd_half_of_mem_Ioo hodd hx]
+    have hsub : (d - 1) / 2 = d / 2 := by obtain ⟨m, rfl⟩ := hodd; omega
+    have hfac_ne : (((d / 2).factorial * (d / 2).factorial : ℝ)) ≠ 0 := by positivity
+    rw [hsub]; field_simp [hfac_ne]
+
+/-- Lemma 1 (`Eq. (18)`, `main.tex:754–772`) on the full closed interval `\lambda \in [0, 1]`:
+for `1 ≤ d`, `\lambda \in [0, 1]`, and eventually `1 ≤ l_N < N` with `l_N / N \to \lambda`,
+`(d! / N^{d - 1}) AQ_N(l_N, d)` converges to
+`(1 / B(d/2, d/2 + 1)) \lambda^{d/2 - 1} (1 - \lambda)^{d/2}` when `d` is even and
+`(1 / B((d + 1)/2, (d + 1)/2)) \lambda^{(d - 1)/2} (1 - \lambda)^{(d - 1)/2}` when `d` is odd. -/
+theorem tendsto_scaled_AQ_Icc {d : ℕ} (hd : 1 ≤ d) {lam : ℝ} (hlam : lam ∈ Icc (0 : ℝ) 1)
+    {l : ℕ → ℕ} (hl : ∀ᶠ N in atTop, 1 ≤ l N ∧ l N < N)
+    (hlim : Tendsto (fun N : ℕ ↦ (l N : ℝ) / (N : ℝ)) atTop (𝓝 lam)) :
+    Tendsto (fun N : ℕ ↦ ((d.factorial : ℝ) / (N : ℝ) ^ (d - 1)) * (AQ N (l N) d : ℝ))
+      atTop (𝓝 (if Even d then
+        (1 / ProbabilityTheory.beta (d / 2) (d / 2 + 1)) * lam ^ (d / 2 - 1) * (1 - lam) ^ (d / 2)
+      else
+        (1 / ProbabilityTheory.beta ((d + 1) / 2) ((d + 1) / 2)) *
+          lam ^ (d / 2) * (1 - lam) ^ (d / 2))) := by
+  rw [← prod_eq_beta_inv hd lam]
+  exact tendsto_scaled_AQ_prod hd hlam hl hlim
+
+/-- Lemma 1 (`Eq. (18)`, `main.tex:754–772`): for `1 ≤ d`, `\lambda \in (0, 1)`, and eventually
+`1 ≤ l_N < N` with `l_N / N \to \lambda`, the scaled count `(d! / N^{d - 1}) AQ_N(l_N, d)` converges
+to the Beta probability density `p_\beta(\lambda; d/2, d/2 + 1)` if `d` is even and
 `p_\beta(\lambda; (d + 1)/2, (d + 1)/2)` if `d` is odd. -/
 theorem tendsto_scaled_AQ {d : ℕ} (hd : 1 ≤ d) {lam : ℝ} (hlam : lam ∈ Ioo (0 : ℝ) 1)
     {l : ℕ → ℕ} (hl : ∀ᶠ N in atTop, 1 ≤ l N ∧ l N < N)
@@ -236,61 +377,10 @@ theorem tendsto_scaled_AQ {d : ℕ} (hd : 1 ≤ d) {lam : ℝ} (hlam : lam ∈ I
     Tendsto (fun N : ℕ ↦ ((d.factorial : ℝ) / (N : ℝ) ^ (d - 1)) * (AQ N (l N) d : ℝ))
       atTop (𝓝 (if Even d then ProbabilityTheory.betaPDFReal (d / 2) (d / 2 + 1) lam
         else ProbabilityTheory.betaPDFReal ((d + 1) / 2) ((d + 1) / 2) lam)) := by
-  have hu1 : Tendsto (fun N : ℕ ↦ ((l N - 1 : ℕ) : ℝ) / (N : ℝ)) atTop (𝓝 lam) :=
-    tendsto_nat_sub_div_atTop 1 hlam.1.le hlim
-  have hu2 : Tendsto (fun N : ℕ ↦ ((N - l N : ℕ) : ℝ) / (N : ℝ)) atTop (𝓝 (1 - lam)) := by
-    refine (tendsto_const_nhds.sub hlim).congr' ?_
-    filter_upwards [eventually_ge_atTop 1, hl] with N hN ⟨_, hNlt⟩
-    have hN0 : (N : ℝ) ≠ 0 := by positivity
-    rw [Nat.cast_sub hNlt.le, sub_div, div_self hN0]
-  by_cases heven : Even d
-  · rw [ite_eq_left_iff.mpr (fun h ↦ absurd heven h),
-      betaPDFReal_even_half_of_mem_Ioo hd heven hlam]
-    obtain ⟨m, rfl⟩ := heven
-    have hm : 1 ≤ m := by omega
-    have hhalf : (m + m) / 2 = m := by omega
-    rw [hhalf]
-    have h1 := tendsto_choose_div_pow (m - 1) hlam.1.le hu1
-    have h2 := tendsto_choose_div_pow m (by linarith [hlam.2]) hu2
-    have hprod := tendsto_const_nhds (x := ((m + m).factorial : ℝ)).mul (h1.mul h2)
-    have hlim_eq : ((m + m).factorial : ℝ) *
-        ((lam ^ (m - 1) / ((m - 1).factorial : ℝ)) * ((1 - lam) ^ m / (m.factorial : ℝ))) =
-        ((m + m).factorial : ℝ) / (((m - 1).factorial * m.factorial : ℝ)) *
-          lam ^ (m - 1) * (1 - lam) ^ m := by ring
-    rw [hlim_eq] at hprod
-    refine hprod.congr' ?_
-    filter_upwards [eventually_ge_atTop (m + m), hl] with N hN ⟨h1, hlt⟩
-    rw [AQ_eq_choose_even hd hN hlt ⟨m, rfl⟩,
-      ite_eq_right_iff.mpr (fun h ↦ by omega), Nat.cast_mul]
-    have hsub : (m + m - 1) / 2 = m - 1 := by omega
-    have hpow : m + m - 1 = (m - 1) + m := by omega
-    rw [hsub, hhalf, hpow, pow_add]
-    ring
-  · rw [ite_eq_right_iff.mpr (fun h ↦ absurd h heven)]
-    have hodd : Odd d := Nat.not_even_iff_odd.mp heven
-    rw [betaPDFReal_odd_half_of_mem_Ioo hodd hlam]
-    obtain ⟨m, rfl⟩ := hodd
-    have hhalf : (2 * m + 1) / 2 = m := by omega
-    rw [hhalf]
-    have hu3 : Tendsto (fun N : ℕ ↦ ((N - l N - 1 : ℕ) : ℝ) / (N : ℝ)) atTop (𝓝 (1 - lam)) :=
-      tendsto_nat_sub_div_atTop 1 (by linarith [hlam.2]) hu2
-    have h1 := tendsto_choose_div_pow m hlam.1.le hlim
-    have h2 := tendsto_choose_div_pow m (by linarith [hlam.2]) hu3
-    have hprod := tendsto_const_nhds (x := ((2 * m + 1).factorial : ℝ)).mul (h1.mul h2)
-    have hlim_eq : ((2 * m + 1).factorial : ℝ) *
-        ((lam ^ m / (m.factorial : ℝ)) * ((1 - lam) ^ m / (m.factorial : ℝ))) =
-        ((2 * m + 1).factorial : ℝ) / ((m.factorial * m.factorial : ℝ)) *
-          lam ^ m * (1 - lam) ^ m := by ring
-    rw [hlim_eq] at hprod
-    refine hprod.congr' ?_
-    filter_upwards [eventually_ge_atTop (2 * m + 1), hl] with N hN ⟨_, hlt⟩
-    rw [AQ_eq_choose_odd hd hN hlt ⟨m, rfl⟩, Nat.cast_mul]
-    have hsub : (2 * m + 1 - 1) / 2 = m := by omega
-    have hpow : 2 * m + 1 - 1 = m + m := by omega
-    rw [hsub, hhalf, hpow, pow_add]
-    ring
+  rw [← prod_eq_betaPDFReal hd hlam]
+  exact tendsto_scaled_AQ_prod hd (Ioo_subset_Icc_self hlam) hl hlim
 
-/-! ### Discrete Beta Distribution and Theorem 2 (`\eqref{Beta2}`) -/
+/-! ### Discrete Beta Distribution and Theorem 2 (`main.tex:237–264`) -/
 
 /-- Unnormalized weight of the discrete Beta distribution `\mathrm{Beta}_N(a, b)` at `l/N`. -/
 noncomputable def discreteBetaUnnorm (N a b l : ℕ) : ℝ :=
@@ -519,7 +609,7 @@ theorem tendsto_discreteBetaRiemannSum (a b : ℕ) :
     linarith
   exact lt_of_le_of_lt hb hlt
 
-/-- Theorem 2 (`\eqref{Beta2}`, normalization rate): `c(N) - 1 = O(1 / N)` as `N → ∞`. -/
+/-- Theorem 2 (`main.tex:259–262`, normalization rate): `c(N) - 1 = O(1 / N)` as `N → ∞`. -/
 theorem discreteBetaNormFactor_isBigO (a b : ℕ) :
     (fun N : ℕ ↦ discreteBetaNormFactor N a b - 1) =O[atTop] (fun N : ℕ ↦ (1 : ℝ) / (N : ℝ)) := by
   rw [Asymptotics.isBigO_iff]
@@ -557,7 +647,7 @@ theorem tendsto_discreteBetaNormFactor (a b : ℕ) :
   rw [integral_betaPDFReal_nat_add_one a b] at hsum
   simpa [discreteBetaNormFactor] using hsum.inv₀ one_ne_zero
 
-/-- Theorem 2 (`\eqref{Beta2}`, PMF limit on `[0, 1]`): for eventually `1 ≤ l_N < N` with
+/-- Theorem 2 (`main.tex:253–258`, PMF limit on `[0, 1]`): for eventually `1 ≤ l_N < N` with
 `l_N / N → \lambda \in [0, 1]`, `P_N(l_N / N; a, b)` converges to `p_\beta(\lambda; a + 1, b + 1)`
 on `(0, 1)` and to its continuous boundary limits `(b + 1) \delta_{a, 0}` at `\lambda = 0` and
 `(a + 1) \delta_{b, 0}` at `\lambda = 1`. -/
@@ -633,7 +723,7 @@ theorem tendsto_discreteBetaPMF_Ioo (a b : ℕ) {lam : ℝ} (hlam : lam ∈ Ioo 
     ite_eq_right_iff.mpr (fun h1 ↦ absurd h1 hlam.2.ne)] at h
   exact h
 
-/-! ### Unimodular Increment Coordinates and Theorem 1 (`\eqref{BetaVolume}`) -/
+/-! ### Unimodular Increment Coordinates and Theorem 1 (`Eq. (2)`) -/
 
 /-- The `p`-dimensional standard simplex `{w ∈ ℝ^p | ∀ i, 0 ≤ w_i ∧ ∑ i, w_i ≤ r}` of side `r`. -/
 def standardSimplex (p : ℕ) (r : ℝ) : Set (Fin p → ℝ) :=
@@ -1159,7 +1249,10 @@ private theorem mem_polytopeProj_iff_simplexDiffMap_succ {m : ℕ} (hm1 : 1 ≤ 
     linarith
   have halt_rel := altSumReal_sub_odd_diffSum m y
   constructor
-  · rintro ⟨t, ⟨ht_simp, ht_alt⟩, hty⟩
+  · rw [mem_polytopeProj_iff]
+    rintro ⟨t, ht, hty⟩
+    rw [mem_polytopeHat_iff, mem_orderedSimplex_iff] at ht
+    obtain ⟨ht_simp, ht_alt⟩ := ht
     have hy_eq : ∀ i : Fin m, t ⟨i.1, by omega⟩ = y i := hty
     have ht_last_le_last : t ⟨m, by omega⟩ ≤ y ⟨m - 1, by omega⟩ := by
       rw [← hy_eq ⟨m - 1, by omega⟩]
@@ -1179,9 +1272,8 @@ private theorem mem_polytopeProj_iff_simplexDiffMap_succ {m : ℕ} (hm1 : 1 ≤ 
         refine Finset.sum_congr rfl fun j _ ↦ ?_
         rw [Fin.val_castSucc]
         exact congrArg ((-1 : ℝ) ^ (j : ℕ) * ·) (hy_eq j)
-      have ht_alt' : ∑ j : Fin (m + 1), (-1 : ℝ) ^ (j : ℕ) * t j = l := ht_alt
-      rw [Fin.sum_univ_castSucc, hcongr] at ht_alt'
-      exact ht_alt'
+      rw [altSumReal_apply, Fin.sum_univ_castSucc, hcongr, ← altSumReal_apply y] at ht_alt
+      exact ht_alt
     split_ifs at halt_rel with hev
     · rw [hev.neg_one_pow, one_mul] at ht_alt_split
       refine ⟨hnonneg, ?_, ?_⟩
@@ -1206,7 +1298,9 @@ private theorem mem_polytopeProj_iff_simplexDiffMap_succ {m : ℕ} (hm1 : 1 ≤ 
         rw [hodd.neg_one_pow, neg_one_mul]
         constructor <;> linarith
     let t : Fin (m + 1) → ℝ := fun i ↦ if h : i.1 < m then y ⟨i.1, h⟩ else x
-    refine ⟨t, ⟨⟨fun i ↦ ?_, fun i j hij ↦ ?_⟩, ?_⟩, fun i ↦ ?_⟩
+    rw [mem_polytopeProj_iff]
+    refine ⟨t, mem_polytopeHat_iff.mpr ⟨mem_orderedSimplex_iff.mpr ⟨fun i ↦ ?_, fun i j hij ↦ ?_⟩,
+      ?_⟩, fun i ↦ ?_⟩
     · have hi_lt := i.isLt
       dsimp only [t]
       split_ifs with hi
@@ -1235,10 +1329,9 @@ private theorem mem_polytopeProj_iff_simplexDiffMap_succ {m : ℕ} (hm1 : 1 ≤ 
       have hlast_t : t (Fin.last m) = x := by
         dsimp only [t]
         rw [Fin.val_last, dite_eq_right_iff.mpr (fun h ↦ absurd h (lt_irrefl m))]
-      change ∑ j : Fin (m + 1), (-1 : ℝ) ^ (j : ℕ) * t j = l
-      rw [Fin.sum_univ_castSucc, hcongr, hlast_t]
-      change altSumReal y + (-1 : ℝ) ^ m * ((-1 : ℝ) ^ m * (l - altSumReal y)) = l
-      rw [← mul_assoc, ← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow, one_mul]
+      rw [altSumReal_apply, Fin.sum_univ_castSucc, hcongr, hlast_t, ← altSumReal_apply y]
+      dsimp only [x]
+      rw [Fin.val_last, ← mul_assoc, ← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow, one_mul]
       ring
     · have hi := i.isLt
       dsimp only [t]
@@ -1261,15 +1354,10 @@ private theorem mem_polytopeProj_iff_simplexDiffMap {d : ℕ} (hd : 2 ≤ d) (l 
   obtain ⟨m, rfl⟩ : ∃ m, d = m + 1 := ⟨d - 1, by omega⟩
   exact aux m (by omega) y
 
-/-- Theorem 1 (`\eqref{BetaVolume}`): for `2 ≤ d` and `l \in (0, 1)`, the `(d - 1)`-dimensional
-Lebesgue volume of the projected polytope `D_d(l)` equals `(1 / d!)` times the Beta probability
-density `p_\beta(l; d/2, d/2 + 1)` when `d` is even and `p_\beta(l; (d + 1)/2, (d + 1)/2)` when
-`d` is odd. -/
-theorem volume_polytopeProj_eq_betaPDFReal {d : ℕ} (hd : 2 ≤ d) {l : ℝ} (hl : l ∈ Ioo (0 : ℝ) 1) :
+private theorem volume_polytopeProj_eq_prod {d : ℕ} (hd : 2 ≤ d) {l : ℝ} (hl : l ∈ Icc (0 : ℝ) 1) :
     MeasureTheory.volume.real (polytopeProj d l) =
-      (1 / (d.factorial : ℝ)) *
-        (if Even d then ProbabilityTheory.betaPDFReal (d / 2) (d / 2 + 1) l
-         else ProbabilityTheory.betaPDFReal ((d + 1) / 2) ((d + 1) / 2) l) := by
+      (l ^ ((d - 1) / 2) / (((d - 1) / 2).factorial : ℝ)) *
+        ((1 - l) ^ (d / 2) / ((d / 2).factorial : ℝ)) := by
   let p := (d - 1) / 2
   let q := d / 2
   let eIdx := splitParityEquiv d
@@ -1295,9 +1383,9 @@ theorem volume_polytopeProj_eq_betaPDFReal {d : ℕ} (hd : 2 ≤ d) {l : ℝ} (h
     constructor
     · rintro ⟨⟨hu0, husum⟩, ⟨hv0, hvsum⟩⟩
       refine ⟨fun i ↦ ?_, husum, hvsum⟩
-      have hi := i.isLt
       by_cases hev : Even i.1
-      · rcases hev with ⟨k, hk⟩
+      · have hev' : i.1 % 2 = 0 := Nat.even_iff.mp hev
+        have hi := i.isLt
         have hidx : (⟨2 * (i.1 / 2), by omega⟩ : Fin (d - 1)) = i := by
           ext; dsimp; omega
         have hval : (Φ y).2 ⟨i.1 / 2, by omega⟩ = simplexDiffMap (d - 1) y i := by
@@ -1305,7 +1393,8 @@ theorem volume_polytopeProj_eq_betaPDFReal {d : ℕ} (hd : 2 ≤ d) {l : ℝ} (h
           rw [hidx]
         rw [← hval]
         exact hv0 ⟨i.1 / 2, by omega⟩
-      · rcases Nat.not_even_iff_odd.mp hev with ⟨k, hk⟩
+      · have hodd' : i.1 % 2 = 1 := Nat.not_even_iff.mp hev
+        have hi := i.isLt
         have hidx : (⟨2 * (i.1 / 2) + 1, by omega⟩ : Fin (d - 1)) = i := by
           ext; dsimp; omega
         have hval : (Φ y).1 ⟨i.1 / 2, by omega⟩ = simplexDiffMap (d - 1) y i := by
@@ -1321,35 +1410,64 @@ theorem volume_polytopeProj_eq_betaPDFReal {d : ℕ} (hd : 2 ≤ d) {l : ℝ} (h
       ENNReal.ofReal (l ^ p / (p.factorial : ℝ)) *
         ENNReal.ofReal ((1 - l) ^ q / (q.factorial : ℝ)) := by
     rw [← hpre, hΦ.measure_preimage htarget_meas.nullMeasurableSet, Measure.prod_prod,
-      volume_standardSimplex p hl.1.le, volume_standardSimplex q (by linarith [hl.2])]
-  have hreal : MeasureTheory.volume.real (polytopeProj d l) =
-      (l ^ p / (p.factorial : ℝ)) * ((1 - l) ^ q / (q.factorial : ℝ)) := by
-    have hp_nonneg : 0 ≤ l ^ p / (p.factorial : ℝ) :=
-      div_nonneg (pow_nonneg hl.1.le p) (Nat.cast_nonneg _)
-    have hq_nonneg : 0 ≤ (1 - l) ^ q / (q.factorial : ℝ) :=
-      div_nonneg (pow_nonneg (sub_nonneg.mpr hl.2.le) q) (Nat.cast_nonneg _)
-    rw [Measure.real, hvol, ENNReal.toReal_mul,
-      ENNReal.toReal_ofReal hp_nonneg, ENNReal.toReal_ofReal hq_nonneg]
-  rw [hreal]
-  by_cases heven : Even d
-  · rw [ite_eq_left_iff.mpr (fun h ↦ absurd heven h),
-      betaPDFReal_even_half_of_mem_Ioo (by omega) heven hl]
-    obtain ⟨m, rfl⟩ := heven
-    have hp : ((m + m - 1) / 2) = m - 1 := by omega
-    have hq : ((m + m) / 2) = m := by omega
-    have hd_ne : ((m + m).factorial : ℝ) ≠ 0 := by positivity
-    dsimp only [p, q]
-    rw [hp, hq]
+      volume_standardSimplex p hl.1, volume_standardSimplex q (by linarith [hl.2])]
+  have hp_nonneg : 0 ≤ l ^ p / (p.factorial : ℝ) :=
+    div_nonneg (pow_nonneg hl.1 p) (Nat.cast_nonneg _)
+  have hq_nonneg : 0 ≤ (1 - l) ^ q / (q.factorial : ℝ) :=
+    div_nonneg (pow_nonneg (sub_nonneg.mpr hl.2) q) (Nat.cast_nonneg _)
+  rw [Measure.real, hvol, ENNReal.toReal_mul,
+    ENNReal.toReal_ofReal hp_nonneg, ENNReal.toReal_ofReal hq_nonneg]
+
+/-- Theorem 1 (`Eq. (2)`, `main.tex:197–218`) on the full domain `1 ≤ d` and `l ∈ [0, 1]`:
+the `(d - 1)`-dimensional Lebesgue volume of the projected polytope `D_d(l)` equals `(1 / d!)`
+times `(1 / B(d/2, d/2 + 1)) l^{d/2 - 1} (1 - l)^{d/2}` when `d` is even and
+`(1 / B((d + 1)/2, (d + 1)/2)) l^{(d - 1)/2} (1 - l)^{(d - 1)/2}` when `d` is odd. -/
+theorem volume_polytopeProj_eq_Icc {d : ℕ} (hd : 1 ≤ d) {l : ℝ} (hl : l ∈ Icc (0 : ℝ) 1) :
+    MeasureTheory.volume.real (polytopeProj d l) =
+      (1 / (d.factorial : ℝ)) *
+        (if Even d then
+          (1 / ProbabilityTheory.beta (d / 2) (d / 2 + 1)) * l ^ (d / 2 - 1) * (1 - l) ^ (d / 2)
+         else
+          (1 / ProbabilityTheory.beta ((d + 1) / 2) ((d + 1) / 2)) *
+            l ^ (d / 2) * (1 - l) ^ (d / 2)) := by
+  rcases eq_or_lt_of_le hd with rfl | hd2
+  · have hproj : polytopeProj 1 l = (univ : Set (Fin (1 - 1) → ℝ)) := by
+      refine eq_univ_iff_forall.mpr fun _ ↦ ?_
+      rw [mem_polytopeProj_iff]
+      refine ⟨fun _ ↦ l, mem_polytopeHat_iff.mpr ⟨mem_orderedSimplex_iff.mpr
+        ⟨fun _ ↦ hl, fun _ _ _ ↦ le_rfl⟩, ?_⟩, fun i ↦ Fin.elim0 i⟩
+      rw [altSumReal_succ]
+      have h0 := altSumReal_nonneg_and_le le_rfl (x := (0 : ℝ))
+        (t := Fin.tail (fun _ : Fin 1 ↦ l))
+        (mem_orderedSimplex_iff.mpr ⟨fun i ↦ Fin.elim0 i, fun i ↦ Fin.elim0 i⟩)
+      linarith
+    have hstd0 : standardSimplex 0 0 = univ := by
+      ext w
+      simp [standardSimplex]
+    have hvol0 : volume (univ : Set (Fin (1 - 1) → ℝ)) = 1 := by
+      simpa [hstd0] using volume_standardSimplex 0 le_rfl
+    have hreal1 : MeasureTheory.volume.real (polytopeProj 1 l) = 1 := by
+      rw [hproj, Measure.real, hvol0, ENNReal.toReal_one]
+    have hbeta11 : ProbabilityTheory.beta (1 : ℝ) 1 = 1 := by
+      simpa using beta_nat_add_one 0 0
+    have hodd1 : ¬ Even (1 : ℕ) := by decide
+    rw [hreal1, ite_eq_right_iff.mpr (fun h ↦ absurd h hodd1)]
+    norm_num [hbeta11]
+  · have hd_ne : (d.factorial : ℝ) ≠ 0 := by positivity
+    rw [volume_polytopeProj_eq_prod hd2 hl, ← prod_eq_beta_inv hd l]
     field_simp [hd_ne]
-  · rw [ite_eq_right_iff.mpr (fun h ↦ absurd h heven)]
-    have hodd : Odd d := Nat.not_even_iff_odd.mp heven
-    rw [betaPDFReal_odd_half_of_mem_Ioo hodd hl]
-    obtain ⟨m, rfl⟩ := hodd
-    have hp : ((2 * m + 1 - 1) / 2) = m := by omega
-    have hq : ((2 * m + 1) / 2) = m := by omega
-    have hd_ne : ((2 * m + 1).factorial : ℝ) ≠ 0 := by positivity
-    dsimp only [p, q]
-    rw [hp, hq]
-    field_simp [hd_ne]
+
+/-- Theorem 1 (`Eq. (2)`, `main.tex:197–218`): for `2 ≤ d` and `l \in (0, 1)`, the
+`(d - 1)`-dimensional Lebesgue volume of the projected polytope `D_d(l)` equals `(1 / d!)` times
+the Beta probability density `p_\beta(l; d/2, d/2 + 1)` when `d` is even and
+`p_\beta(l; (d + 1)/2, (d + 1)/2)` when `d` is odd. -/
+theorem volume_polytopeProj_eq_betaPDFReal {d : ℕ} (hd : 2 ≤ d) {l : ℝ} (hl : l ∈ Ioo (0 : ℝ) 1) :
+    MeasureTheory.volume.real (polytopeProj d l) =
+      (1 / (d.factorial : ℝ)) *
+        (if Even d then ProbabilityTheory.betaPDFReal (d / 2) (d / 2 + 1) l
+         else ProbabilityTheory.betaPDFReal ((d + 1) / 2) ((d + 1) / 2) l) := by
+  have hd_ne : (d.factorial : ℝ) ≠ 0 := by positivity
+  rw [volume_polytopeProj_eq_prod hd (Ioo_subset_Icc_self hl), ← prod_eq_betaPDFReal (by omega) hl]
+  field_simp [hd_ne]
 
 end Papers.arxiv_2108_10158

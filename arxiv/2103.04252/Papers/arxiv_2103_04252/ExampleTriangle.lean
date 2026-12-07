@@ -20,7 +20,7 @@ import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 
 Formalization of `Example~\ref{ex-1}` (1) and (2) (Section 4, lines 826–895) of Shiquan Ren and
 Chengyuan Wu, *Weighted Simplicial Complexes and Weighted Analytic Torsions*
-(`arXiv:2103.04252v1`), proved under standard Lean axioms, together with reusable unit-weight
+(`arXiv:2103.04252v2`), proved under standard Lean axioms, together with reusable unit-weight
 chain-basis and Hodge-Laplacian evaluation helpers used across the Section 4 examples.
 
 ## Main declarations

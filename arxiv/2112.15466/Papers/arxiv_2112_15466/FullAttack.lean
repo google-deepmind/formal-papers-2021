@@ -22,7 +22,7 @@ import Mathlib.Tactic.FinCases
 
 This module combines the two phases of the key recovery attack of Wenshuo Guo and Fang-Wei Fu,
 *Polynomial-Time Key Recovery Attack on the Lau-Tan Cryptosystem Based on Gabidulin Codes*
-(`arXiv:2112.15466v1`, Sections 4.2–4.4 and Section 5), records the exact polynomial linear-system
+(`arXiv:2112.15466v2`, Sections 4.2–4.4 and Section 5), records the exact polynomial linear-system
 dimensions of Section 4.4, and constructs an explicit cryptographic-regime Lau-Tan instance at
 $(m, n, k, k', r) = (11, 8, 4, 2, 2)$ over $\mathbb{F}_2$ satisfying every hypothesis of the
 two-phase attack simultaneously (including `LinearizedSystemMinimalDimAssumption`), under standard
@@ -45,7 +45,7 @@ Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2112.15466v1`):
+* `main.tex` (`arXiv:2112.15466v2`):
   - Section 4 intro (lines 203–205) and Section 5 (lines 378–380): two-phase polynomial-time key
     recovery and arbitrary valid ciphertext decryption under the minimal-dimension assumption.
   - Section 4.4 ("Complexity of the attack", lines 348–355): normal-basis circulant substitution

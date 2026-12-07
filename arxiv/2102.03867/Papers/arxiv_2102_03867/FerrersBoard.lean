@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jeffrey B. Remmel and
    Sittipong Thamrongpairoj, "Positional Marked Patterns in Permutations",
-   arXiv:2102.03867 (v1), https://arxiv.org/abs/2102.03867 (DOI: 10.46298/dmtcs.7171).
+   arXiv:2102.03867 (v4), https://arxiv.org/abs/2102.03867 (DOI: 10.46298/dmtcs.7171).
    Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -20,7 +20,7 @@ Square-grid Ferrers board shapes `λ = (λ_1, ..., λ_k)`, rook fillings `S_λ`,
 nonemptiness criterion, subdiagram matching for positional marked patterns on Ferrers boards, the
 topmost-row peeling bijection, factored generating polynomial formulas for `pmp_{1\underline{2}}`
 and `pmp_{\underline{2}1}`, and the Babson–West multi-dominant-cell Ferrers board decomposition with
-explicit fiber bijections `S_n^Q ≃ S_{λ(Q)}` (`arXiv:2102.03867v1`).
+explicit fiber bijections `S_n^Q ≃ S_{λ(Q)}` (`arXiv:2102.03867v4`).
 
 ## Main declarations
 
@@ -47,7 +47,7 @@ explicit fiber bijections `S_n^Q ≃ S_{λ(Q)}` (`arXiv:2102.03867v1`).
 
 Corresponds to Section 5 (`\label{lenn}`, Definition 26, `ND(π)`, `S_n^Q`, `λ(Q)`, Definition 27,
 subdiagram matching on `S_λ`, Lemma 28 `\label{bite}` bijection, and Lemma 29 `\label{equivla1221}`)
-and Section 6 (multi-pattern dominant cells) of `arXiv:2102.03867v1`
+and Section 6 (multi-pattern dominant cells) of `arXiv:2102.03867v4`
 (`pmp.tex`).
 
 ## Formalization notes

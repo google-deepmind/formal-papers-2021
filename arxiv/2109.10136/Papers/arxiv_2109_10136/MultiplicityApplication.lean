@@ -22,7 +22,7 @@ import Mathlib.RingTheory.PowerSeries.Derivative
 # Multiplicity Estimate Application and Necessity of the Slope Inequality
 
 Formalizes Section 4.5 of Stéphane Fischler, *Linear independence of odd zeta values using Siegel's
-lemma* (`arXiv:2109.10136v3`, `siegel_arxiv_v3.tex`): Proposition 3 (`\label{proplemzero}`) and
+lemma* (`arXiv:2109.10136v3`, `siegel_arxiv_v3.tex`): Proposition 3 and
 Remark 2 (parameter-necessity remark) for linear forms in polylogarithms and odd zeta values under
 standard Lean axioms.
 
@@ -32,7 +32,7 @@ standard Lean axioms.
   `Papers.arxiv_2109_10136.proposition_three_odd_zeta`,
   `Papers.arxiv_2109_10136.proposition_three_polylog`:
   multiplicity engine ruling out left-kernel vectors with `x₀ ≠ 0` and asymptotic applications
-  for odd zeta values and polylogarithms (Proposition 3, `\label{proplemzero}`).
+  for odd zeta values and polylogarithms (Proposition 3).
 * `Papers.arxiv_2109_10136.exists_rank_submatrix_and_cofactor_of_row_zero_indep`,
   `Papers.arxiv_2109_10136.exists_cofactor_annihilating_pos_rows`,
   `Papers.arxiv_2109_10136.exists_invertible_scaled_shiftedQ_rowSubmatrix`:
@@ -42,7 +42,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-* `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Section 4.5, Proposition 3 `\label{proplemzero}`
+* `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Section 4.5, Proposition 3
   lines 1474–1480, Remark 2 lines 1505–1508, and proof lines 1512–1735).
 
 ## Formalization notes

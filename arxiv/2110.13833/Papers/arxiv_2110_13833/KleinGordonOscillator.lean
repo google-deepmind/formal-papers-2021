@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Omar Mustafa, "Confined Klein-Gordon
    oscillator from a (2+1)-dimensional G\"{u}rses to a G\"{u}rses or a pseudo-G\"{u}rses
-   space-time backgrounds: Invariance and isospectrality", arXiv:2110.13833 (v1),
+   space-time backgrounds: Invariance and isospectrality", arXiv:2110.13833 (v2),
    https://arxiv.org/abs/2110.13833, DOI: https://doi.org/10.1140/epjc/s10052-022-10085-7.
    Public domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
@@ -35,7 +35,7 @@ import TauCeti.Probability.Distributions.Gamma.Basic
 # Confined Klein–Gordon Oscillator in the `(2+1)`-Dimensional Gürses Background
 
 Formalizes Section 2 (Eqs. 5–16) of `Gurses-PDM.tex`
-(`arXiv:2110.13833v1`) under standard Lean axioms: `coordDeriv`, `coordDeriv_comm`,
+(`arXiv:2110.13833v2`) under standard Lean axioms: `coordDeriv`, `coordDeriv_comm`,
 `kgOscillatorOp`, Eq. (8) `gursesKgOscillator_eq_expanded`, separation `separatedWavefun`
 (`gursesKgOscillator_separated_iff`), unconfined HO eigenstates/orthogonality/completeness
 (`radialHOEigenfun_ode`, `integral_radialHOEigenfun_mul`, `radialHOEigenvalue_eq_of_l2_solution`,

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Royee Yosibash and Ram Zamir,
-"Frame Codes For Distributed Coded Computation", arXiv:2102.03759 (v1),
+"Frame Codes For Distributed Coded Computation", arXiv:2102.03759 (v2),
 https://arxiv.org/abs/2102.03759. Original paper copyright (c) 2021 the author(s),
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -19,7 +19,7 @@ public import Mathlib.Analysis.Matrix.Spectrum
 This file formalizes the distributed linear matrix-vector multiplication model, linear frame-code
 encoding, straggler erasure / column-retain operators, and the noisy least-squares decoding and
 noise-amplification framework from Sections II, III, and IV of Royee Yosibash and Ram Zamir,
-*Frame Codes For Distributed Coded Computation* (`arXiv:2102.03759v1`).
+*Frame Codes For Distributed Coded Computation* (`arXiv:2102.03759v2`).
 
 ## Main declarations
 
@@ -83,7 +83,7 @@ noise-amplification framework from Sections II, III, and IV of Royee Yosibash an
 
 ## Formalization notes
 
-* Equation (3) (``, `main.tex:229`, `arXiv:2102.03759v1`) writes the noise
+* Equation (3) (``, `main.tex:229`, `arXiv:2102.03759v2`) writes the noise
   amplification as $\frac{1}{k}\mathrm{trace}((\mathbf{E}_{\mathrm{dec}}^\ast
   \mathbf{E}_{\mathrm{dec}})^{-1})$. For an $m \times k$ sub-frame $\mathbf{F}_{\mathbf{k}}$
   with least-squares decoder $\mathbf{E}_{\mathrm{dec}} \in \mathbb{C}^{m \times k}$, the

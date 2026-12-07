@@ -20,29 +20,31 @@ public import Papers.arxiv_2101_03405.Decomposition
 public import Papers.arxiv_2101_03405.Defs
 
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.MonotoneConvergence
 
 /-!
 # Algorithm 1 Auxiliary Optimality, MM Descent, and Alternating Convergence
 
 Formalization of Step 3's closed-form auxiliary slack variable updates, Majorization-Minimization
-(MM) descent for the convexified `P2` subproblem, and global alternating-minimization descent and
-convergence for Algorithm 1 in Sheyda Zarandi and Hina Tabassum (*Delay
-Minimization in Sliced Multi-Cell Mobile Edge Computing (MEC) Systems*, `arXiv:2101.03405v1`).
+(MM) descent for the convexified `P2` subproblem, full Augmented Lagrangian + MM inner convergence
+over `RadioComputeAlloc`, and global alternating-minimization descent and convergence for
+Algorithm 1 in Sheyda Zarandi and Hina Tabassum (*Delay Minimization in Sliced Multi-Cell Mobile
+Edge Computing (MEC) Systems*, `arXiv:2101.03405v1`). Joint 2-cell non-vacuity witnesses for these
+theorems are formalized in `Papers.arxiv_2101_03405.Algorithm1Witnesses`.
 
 ## Main declarations
 
 - **Closed-form auxiliary variable optimality**: `rateSurrogate_le_aux`,
-  `isMaxOn_rateSurrogate_aux`, and `isMinOn_p2QuadSurrogate_aux`.
-- **Inner MM descent and convergence for `P2`**: `powerWeightedDelay_ge_of_nonneg`,
-  `p2_mm_step_le`, `p2_mm_antitone`, `p2_mm_tendsto`, and `exists_p2_mm_witness`.
+  `isMaxOn_rateSurrogate_aux`, `isMinOn_p2QuadSurrogate_aux`, and `MECNetwork.p2QuadAuxSafe`.
+- **Inner MM and ALM+MM descent and convergence for `P2`**: `powerWeightedDelay_ge_of_nonneg`,
+  `p2_mm_step_le`, `p2_mm_antitone`, `p2_mm_tendsto`, `ineqAugLagTerm_eq_zero_of_update_eq`,
+  `augLagFun_eq_delaySurrogate_of_fixedPoint`, `p2_alm_mm_step_le`, `p2_alm_mm_antitone`, and
+  `p2_alm_mm_tendsto`.
 - **Outer alternating optimization between `P1` and `P2` (Algorithm 1)**:
   `outer_alternating_step_le`, `outer_alternating_antitone`, `outer_alternating_tendsto`,
-  `exists_augLag_and_alternating_witness`, and `exists_active_outer_alternating_witness`.
+  `MECNetwork.IsInnerAlmMmChain`, `algorithm1_step_le`, `algorithm1_antitone`, and
+  `algorithm1_tendsto`.
 
 ## Source correspondence
 
@@ -57,7 +59,7 @@ without recording the domain restriction `0 < net.rateSurrogateArg P Z u n` need
 that positive-argument domain.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2101_03405
 
@@ -284,689 +286,391 @@ theorem outer_alternating_tendsto {net : MECNetwork M N K U} (hNet : net.IsWellF
   rw [mem_problemFeasibleSet] at hm
   exact weightedDelayDeviation_ge_of_feasible hNet hm
 
-end Algorithm1Convergence
+/-- Positive-valued extension of `MECNetwork.p2QuadAux` defined to be `1` when
+`net.powerUserRate P u ≤ 0` and `net.p2QuadAux P u` when `0 < net.powerUserRate P u`. -/
+@[expose]
+noncomputable def MECNetwork.p2QuadAuxSafe (net : MECNetwork M N K U)
+    (P : Fin U → Fin N → ℝ) (u : Fin U) : ℝ :=
+  if 0 < net.powerUserRate P u then net.p2QuadAux P u else 1
 
-/-! ### Non-vacuity witness for Augmented Lagrangian and Algorithm 1 -/
+/-- `MECNetwork.p2QuadAuxSafe` is always strictly positive. -/
+theorem p2QuadAuxSafe_pos (net : MECNetwork M N K U) (P : Fin U → Fin N → ℝ) (u : Fin U) :
+    0 < net.p2QuadAuxSafe P u := by
+  dsimp only [MECNetwork.p2QuadAuxSafe]
+  split_ifs with hR
+  · exact p2QuadAux_pos net hR
+  · exact zero_lt_one
 
-section Witness
-
-private lemma isWellFormed_twoCell {fLoc capStor hOff pMax bwQ cpuQ : ℝ}
-    (hfLoc : 0 < fLoc) (hCap : 0 < capStor) (hHo : 0 ≤ hOff)
-    (hpMax : 0 ≤ pMax) (hBw : 0 ≤ bwQ) (hCpu : 0 ≤ cpuQ) :
-    (⟨1, 1, fun u ↦ u, fun u ↦ u, fun _ _ _ ↦ 1, fun _ ↦ 1, fun _ ↦ 1, fun _ ↦ fLoc,
-      fun _ ↦ 1, fun _ ↦ capStor, fun m j ↦ if m = j then 0 else hOff, fun _ ↦ pMax,
-      fun _ ↦ bwQ, fun _ ↦ cpuQ, fun _ ↦ 1, fun _ ↦ 1⟩ : MECNetwork 2 2 2 2).IsWellFormed := by
-  refine ⟨by norm_num, by norm_num, fun _ _ _ ↦ by norm_num, fun _ ↦ by norm_num,
-    fun _ ↦ by norm_num, fun _ ↦ hfLoc, fun _ ↦ by norm_num, fun _ ↦ hCap,
-    fun m j ↦ ?_, fun _ ↦ hpMax, fun _ ↦ hBw, fun _ ↦ hCpu, fun _ ↦ by norm_num⟩
-  dsimp only
+/-- `MECNetwork.p2QuadAuxSafe` agrees with `MECNetwork.p2QuadAux` whenever `0 < powerUserRate P u`.
+-/
+lemma p2QuadAuxSafe_eq_p2QuadAux (net : MECNetwork M N K U) (P : Fin U → Fin N → ℝ) {u : Fin U}
+    (hR : 0 < net.powerUserRate P u) :
+    net.p2QuadAuxSafe P u = net.p2QuadAux P u := by
+  change (if 0 < net.powerUserRate P u then net.p2QuadAux P u else 1) = net.p2QuadAux P u
   split_ifs
-  · exact le_rfl
-  · exact hHo
+  rfl
 
-/-- Concrete 2-cell, 2-subchannel, 2-slice, 2-user active-offloading witness demonstrating joint
-non-vacuity of `IsActiveOffloadingPair`, `AugLagMultipliers.IsNonneg`,
-`augLagFun_zero_eq_delaySurrogate_of_feasible`, `augLagMultiplierUpdate_isNonneg`, and strict
-objective descent in `P1` under `exists_isMinOn_p1`. -/
-theorem exists_augLag_and_alternating_witness :
-    ∃ (net : MECNetwork 2 2 2 2) (alloc : RadioComputeAlloc 2 2 2)
-      (y0 y1 : OffloadingPlan 2 2) (mult : AugLagMultipliers 2 2 2 2),
-      net.IsWellFormed ∧
-      net.IsContinuousRelaxedFeasible alloc ∧
-      net.IsOffloadingFeasible y0 ∧
-      net.IsOffloadingFeasible y1 ∧
-      net.IsActiveOffloadingPair alloc y0 ∧
-      net.IsActiveOffloadingPair alloc y1 ∧
-      (∀ u, 0 < net.powerUserRate alloc.power u) ∧
-      (∀ u j, 0 < alloc.cpuFreq u j) ∧
-      0 < y1.edgeFrac 0 0 ∧
-      (mult.IsNonneg ∧ 0 < mult.c3Mult 0) ∧
-      (net.augLagMultiplierUpdate mult 2 alloc).IsNonneg ∧
-      net.augLagFun y1 (net.p2QuadAux alloc.power) (net.rateSurrogateAux alloc.power) 0 2
-        alloc = net.powerWeightedDelay y1 alloc.power alloc.cpuFreq ∧
-      net.weightedDelayDeviation alloc y1 < net.weightedDelayDeviation alloc y0 := by
-  let net : MECNetwork 2 2 2 2 := ⟨1, 1, fun u ↦ u, fun u ↦ u, fun _ _ _ ↦ 1, fun _ ↦ 1,
-    fun _ ↦ 1, fun _ ↦ 1, fun _ ↦ 1, fun _ ↦ 2, fun m j ↦ if m = j then 0 else 1, fun _ ↦ 2,
-    fun _ ↦ 1, fun _ ↦ 1, fun _ ↦ 1, fun _ ↦ 1⟩
-  let alloc : RadioComputeAlloc 2 2 2 :=
-    ⟨fun u n ↦ if u = n then 1 else 0, fun u n ↦ if u = n then 1 else 0,
-      fun _ _ ↦ 1⟩
-  let y0 : OffloadingPlan 2 2 := ⟨fun _ ↦ 0, fun u j ↦ if u = j then 1 else 0⟩
-  let y1 : OffloadingPlan 2 2 := ⟨fun _ ↦ 1 / 2, fun u j ↦ if u = j then 1 / 2 else 0⟩
-  let mult : AugLagMultipliers 2 2 2 2 := ⟨fun _ ↦ 1, fun _ ↦ 1, fun _ _ ↦ 1, fun _ ↦ 1,
-    fun _ _ ↦ 1, fun _ _ ↦ 1⟩
-  have hNet : net.IsWellFormed :=
-    isWellFormed_twoCell (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-      (by norm_num)
-  have hCard : ∀ k : Fin 2, (Finset.univ.filter fun u : Fin 2 ↦ u = k).card = 1 := by decide
-  have hDec : net.IsDecoupledRadioComputeFeasible alloc := by
-    rw [isDecoupledRadioComputeFeasible_iff]
-    refine ⟨fun j n ↦ ?_, fun u n ↦ ?_, fun u ↦ ?_, fun u n ↦ ?_, fun k ↦ ?_, fun k ↦ ?_,
-      fun u j ↦ ?_⟩
-    · fin_cases j <;> fin_cases n <;> simp [net, alloc, cellUsers_def]
-    · fin_cases u <;> fin_cases n <;> simp [alloc, Optimization.isBinary_iff]
-    · fin_cases u <;> simp [net, alloc]
-    · fin_cases u <;> fin_cases n <;> simp [alloc, net]
-    · simp [net, alloc, sliceUsers_def, hCard k]; norm_num
-    · simp [net, alloc, sliceUsers_def, totalEdgeCpu_def, hCard k]
-    · fin_cases u <;> fin_cases j <;> simp [alloc]
-  have hCont : net.IsContinuousRelaxedFeasible alloc :=
-    (isDecoupledRadioComputeFeasible_iff_continuousRelaxed net alloc).mp hDec
-  have hy0 : net.IsOffloadingFeasible y0 := by
-    rw [isOffloadingFeasible_iff]
-    refine ⟨fun u ↦ by fin_cases u <;> simp [net, y0],
-      fun j ↦ by fin_cases j <;> simp [net, y0],
-      fun u ↦ by fin_cases u <;> simp [y0],
-      fun _ ↦ by simp [y0],
-      fun u j ↦ by fin_cases u <;> fin_cases j <;> simp [y0]⟩
-  have hy1 : net.IsOffloadingFeasible y1 := by
-    rw [isOffloadingFeasible_iff]
-    refine ⟨fun u ↦ by norm_num [net, y1],
-      fun j ↦ by rw [Fin.sum_univ_two]; fin_cases j <;> norm_num [net, y1],
-      fun u ↦ by rw [Fin.sum_univ_two]; fin_cases u <;> norm_num [y1],
-      fun _ ↦ by norm_num [y1],
-      fun u j ↦ by fin_cases u <;> fin_cases j <;> norm_num [y1]⟩
-  have hUserRate : ∀ u : Fin 2, net.userDataRate alloc u = 1 := by
-    intro u
-    have hlog : Real.logb 2 (1 + 1) = 1 := by
-      rw [show (1 : ℝ) + 1 = 2 by norm_num, Real.logb_self_eq_one one_lt_two]
-    rw [userDataRate_apply, Fin.sum_univ_two]
-    fin_cases u <;> simp [subchannelRate_apply, interCellInterference_apply, cellUsers_def,
-      net, alloc, hlog]
-  have hCpuPos : ∀ u j : Fin 2, 0 < alloc.cpuFreq u j := fun _ _ ↦ by norm_num [alloc]
-  have hAct0 : net.IsActiveOffloadingPair alloc y0 :=
-    ⟨fun u _ ↦ by rw [hUserRate u]; norm_num, fun u j _ ↦ hCpuPos u j⟩
-  have hAct1 : net.IsActiveOffloadingPair alloc y1 :=
-    ⟨fun u _ ↦ by rw [hUserRate u]; norm_num, fun u j _ ↦ hCpuPos u j⟩
-  have hMult : mult.IsNonneg := by simp [isNonneg_iff, mult]
-  have hMultPos : 0 < mult.c3Mult 0 := by norm_num [mult]
-  have hEdgePos : 0 < y1.edgeFrac 0 0 := by norm_num [y1]
-  have hP : ∀ u n : Fin 2, 0 ≤ alloc.power u n :=
-    fun u n ↦ (hCont.2.2.2.2.1 u n).1
-  have hRate : ∀ u : Fin 2, 0 < net.powerUserRate alloc.power u := fun u ↦
-    powerUserRate_pos_of_subchannelRate_pos hNet hP
-      (powerSubchannelRate_pos_of_pos hNet hP (n := u) (by simp [alloc]) (by simp [net]))
-  have hZeroEq : net.augLagFun y1 (net.p2QuadAux alloc.power)
-      (net.rateSurrogateAux alloc.power) 0 2 alloc =
-      net.powerWeightedDelay y1 alloc.power alloc.cpuFreq := by
-    rw [augLagFun_zero_eq_delaySurrogate_of_feasible y1 _ _ (by norm_num) hCont,
-      delaySurrogate_aux_eq hNet y1 hP alloc.cpuFreq hRate]
-  have hDesc : net.weightedDelayDeviation alloc y1 < net.weightedDelayDeviation alloc y0 := by
-    have hVal1 : net.weightedDelayDeviation alloc y1 = 1 := by
-      rw [weightedDelayDeviation_eq_sum_users, Fin.sum_univ_two]
-      simp [net, y1, alloc, totalUserDelay_apply, localDelay_apply, edgeDelay_apply,
-        commDelay_apply, offloadedBits_apply, handoffDelaySum_apply, offloadCompDelay_apply]
-      norm_num
-    have hVal0 : net.weightedDelayDeviation alloc y0 = 2 := by
-      rw [weightedDelayDeviation_eq_sum_users, Fin.sum_univ_two]
-      simp [net, y0, alloc, totalUserDelay_apply, localDelay_apply, edgeDelay_apply,
-        commDelay_apply, offloadedBits_apply, handoffDelaySum_apply, offloadCompDelay_apply]
-      norm_num
-    linarith
-  exact ⟨net, alloc, y0, y1, mult, hNet, hCont, hy0, hy1, hAct0, hAct1, hRate, hCpuPos,
-    hEdgePos, ⟨hMult, hMultPos⟩, augLagMultiplierUpdate_isNonneg net mult 2 alloc, hZeroEq, hDesc⟩
-
-/-- Concrete 2-cell, 2-subchannel, 2-slice, 2-user active-offloading witness demonstrating joint
-non-vacuity of `outer_alternating_step_le`, `outer_alternating_antitone`, and
-`outer_alternating_tendsto` on `net.p1FeasibleSet` and `net.p2FeasibleSet`, with strictly positive
-edge offloading and strict descent across both the `P1` and `P2` steps. -/
-theorem exists_active_outer_alternating_witness :
-    ∃ (net : MECNetwork 2 2 2 2) (alloc : ℕ → RadioComputeAlloc 2 2 2)
-      (y : ℕ → OffloadingPlan 2 2),
-      net.IsWellFormed ∧
-      (∀ m, (alloc m, y m) ∈ net.problemFeasibleSet) ∧
-      (∀ m, (alloc m, y (m + 1)) ∈ net.problemFeasibleSet) ∧
-      (∀ m, IsMinOn (fun y' ↦ net.weightedDelayDeviation (alloc m) y')
-        (net.p1FeasibleSet (alloc m)) (y (m + 1))) ∧
-      (∀ m, IsMinOn (fun alloc' ↦ net.weightedDelayDeviation alloc' (y (m + 1)))
-        (net.p2FeasibleSet (y (m + 1))) (alloc (m + 1))) ∧
-      (∀ m, 0 < (y m).edgeFrac 0 0) ∧
-      net.weightedDelayDeviation (alloc 0) (y 1) < net.weightedDelayDeviation (alloc 0) (y 0) ∧
-      net.weightedDelayDeviation (alloc 1) (y 1) < net.weightedDelayDeviation (alloc 0) (y 1) := by
-  let net : MECNetwork 2 2 2 2 :=
-    ⟨1, 1, fun u ↦ u, fun u ↦ u, fun _ _ _ ↦ 1, fun _ ↦ 1, fun _ ↦ 1, fun _ ↦ 1 / 10,
-      fun _ ↦ 1, fun _ ↦ 1 / 2, fun m j ↦ if m = j then 0 else 10, fun _ ↦ 1, fun _ ↦ 1 / 4,
-      fun _ ↦ 1 / 2, fun _ ↦ 1, fun _ ↦ 1⟩
-  let alloc₀ : RadioComputeAlloc 2 2 2 :=
-    ⟨fun u n ↦ if u = n then 1 else 0, fun u n ↦ if u = n then 1 else 0, fun _ _ ↦ 1 / 4⟩
-  let alloc₁ : RadioComputeAlloc 2 2 2 :=
-    ⟨fun u n ↦ if u = n then 1 else 0, fun u n ↦ if u = n then 1 else 0,
-      fun u j ↦ if u = j then 1 / 2 else 0⟩
-  let y₀ : OffloadingPlan 2 2 := ⟨fun _ ↦ 3 / 4, fun u j ↦ if u = j then 1 / 4 else 0⟩
-  let y₁ : OffloadingPlan 2 2 := ⟨fun _ ↦ 1 / 2, fun u j ↦ if u = j then 1 / 2 else 0⟩
-  let alloc : ℕ → RadioComputeAlloc 2 2 2 := fun m ↦ if m = 0 then alloc₀ else alloc₁
-  let y : ℕ → OffloadingPlan 2 2 := fun m ↦ if m = 0 then y₀ else y₁
-  have hNet : net.IsWellFormed :=
-    isWellFormed_twoCell (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-      (by norm_num)
-  have hSliceUsers : ∀ k : Fin 2, net.sliceUsers k = {k} := fun k ↦ by
-    ext u; simp [net, mem_sliceUsers_iff]
-  have hCellUsers : ∀ j : Fin 2, net.cellUsers j = {j} := fun j ↦ by
-    ext u; simp [net, mem_cellUsers_iff]
-  have hTotCpu : net.totalEdgeCpu = 1 := by
-    rw [totalEdgeCpu_def, Fin.sum_univ_two]; norm_num [net]
-  have hAlloc₀ : net.IsRadioComputeFeasible alloc₀ := by
-    refine MECNetwork.IsRadioComputeFeasible.of_bounds ?_ ?_ ?_ ?_ ?_ ?_ ?_
-    · intro j n; rw [hCellUsers j,
-      Finset.sum_singleton]; fin_cases j <;> fin_cases n <;> simp [alloc₀]
-    · intro u n; fin_cases u <;> fin_cases n <;> simp [alloc₀, Optimization.isBinary_iff]
-    · intro u; rw [Fin.sum_univ_two]; fin_cases u <;> simp [net, alloc₀]
-    · intro u n; fin_cases u <;> fin_cases n <;> simp [alloc₀]
-    · intro k; rw [hSliceUsers k, Finset.sum_singleton, Fin.sum_univ_two]
-      fin_cases k <;> norm_num [net, alloc₀]
-    · intro k; rw [hSliceUsers k, Finset.sum_singleton, Fin.sum_univ_two, hTotCpu]
-      fin_cases k <;> norm_num [net, alloc₀]
-    · intro u j; norm_num [alloc₀]
-  have hAlloc₁ : net.IsRadioComputeFeasible alloc₁ := by
-    refine MECNetwork.IsRadioComputeFeasible.of_bounds ?_ ?_ ?_ ?_ ?_ ?_ ?_
-    · intro j n; rw [hCellUsers j,
-      Finset.sum_singleton]; fin_cases j <;> fin_cases n <;> simp [alloc₁]
-    · intro u n; fin_cases u <;> fin_cases n <;> simp [alloc₁, Optimization.isBinary_iff]
-    · intro u; rw [Fin.sum_univ_two]; fin_cases u <;> simp [net, alloc₁]
-    · intro u n; fin_cases u <;> fin_cases n <;> simp [alloc₁]
-    · intro k; rw [hSliceUsers k, Finset.sum_singleton, Fin.sum_univ_two]
-      fin_cases k <;> norm_num [net, alloc₁]
-    · intro k; rw [hSliceUsers k, Finset.sum_singleton, Fin.sum_univ_two, hTotCpu]
-      fin_cases k <;> norm_num [net, alloc₁]
-    · intro u j; fin_cases u <;> fin_cases j <;> norm_num [alloc₁]
-  have hy₀ : net.IsOffloadingFeasible y₀ := by
-    rw [isOffloadingFeasible_iff]
-    refine ⟨fun u ↦ by norm_num [net, y₀],
-      fun j ↦ by rw [Fin.sum_univ_two]; fin_cases j <;> norm_num [net, y₀],
-      fun u ↦ by rw [Fin.sum_univ_two]; fin_cases u <;> norm_num [y₀],
-      fun _ ↦ by norm_num [y₀],
-      fun u j ↦ by fin_cases u <;> fin_cases j <;> norm_num [y₀]⟩
-  have hy₁ : net.IsOffloadingFeasible y₁ := by
-    rw [isOffloadingFeasible_iff]
-    refine ⟨fun u ↦ by norm_num [net, y₁],
-      fun j ↦ by rw [Fin.sum_univ_two]; fin_cases j <;> norm_num [net, y₁],
-      fun u ↦ by rw [Fin.sum_univ_two]; fin_cases u <;> norm_num [y₁],
-      fun _ ↦ by norm_num [y₁],
-      fun u j ↦ by fin_cases u <;> fin_cases j <;> norm_num [y₁]⟩
-  have hRate₀ : ∀ u : Fin 2, net.userDataRate alloc₀ u = 1 := by
-    intro u
-    have hlog : Real.logb 2 (1 + 1) = 1 := by
-      rw [show (1 : ℝ) + 1 = 2 by norm_num, Real.logb_self_eq_one one_lt_two]
-    rw [userDataRate_apply, Fin.sum_univ_two]
-    fin_cases u <;> simp [subchannelRate_apply, net, alloc₀, hlog]
-  have hRate₁ : ∀ u : Fin 2, net.userDataRate alloc₁ u = 1 := by
-    intro u
-    have hEq : net.userDataRate alloc₁ u = net.userDataRate alloc₀ u := by
-      simp [userDataRate_apply, subchannelRate_apply, interCellInterference_apply, alloc₀, alloc₁]
-    rw [hEq, hRate₀ u]
-  have hAct₀₀ : net.IsActiveOffloadingPair alloc₀ y₀ := by
-    refine ⟨fun u _ ↦ by rw [hRate₀ u]; norm_num, fun u j _ ↦ by norm_num [alloc₀]⟩
-  have hAct₀₁ : net.IsActiveOffloadingPair alloc₀ y₁ := by
-    refine ⟨fun u _ ↦ by rw [hRate₀ u]; norm_num, fun u j _ ↦ by norm_num [alloc₀]⟩
-  have hAct₁₁ : net.IsActiveOffloadingPair alloc₁ y₁ := by
-    refine ⟨fun u _ ↦ by rw [hRate₁ u]; norm_num, fun u j hj ↦ ?_⟩
-    fin_cases u <;> fin_cases j <;> simp [y₁, alloc₁] at hj ⊢
-  have hFeas : ∀ m, (alloc m, y m) ∈ net.problemFeasibleSet := by
-    rintro (_ | m)
-    · rw [mem_problemFeasibleSet, isProblemFeasible_iff]
-      exact ⟨hAlloc₀, hy₀, hAct₀₀⟩
-    · rw [mem_problemFeasibleSet, isProblemFeasible_iff]
-      exact ⟨hAlloc₁, hy₁, hAct₁₁⟩
-  have hFeas' : ∀ m, (alloc m, y (m + 1)) ∈ net.problemFeasibleSet := by
-    rintro (_ | m)
-    · rw [mem_problemFeasibleSet, isProblemFeasible_iff]
-      exact ⟨hAlloc₀, hy₁, hAct₀₁⟩
-    · rw [mem_problemFeasibleSet, isProblemFeasible_iff]
-      exact ⟨hAlloc₁, hy₁, hAct₁₁⟩
-  have hConst : net.p1ConstTerm = -2 := by
-    rw [p1ConstTerm_def, Fin.sum_univ_two, hSliceUsers 0, hSliceUsers 1]
-    norm_num [net]
-  have hLocCoeff : ∀ u : Fin 2, net.p1LocalCoeff u = 10 := by
-    intro u; rw [p1LocalCoeff_apply]; norm_num [net]
-  have hEdgeCoeff₀ : ∀ u j : Fin 2, net.p1EdgeCoeff alloc₀ u j = if u = j then 5 else 15 := by
-    intro u j
-    rw [p1EdgeCoeff_apply, hRate₀ u]
-    fin_cases u <;> fin_cases j <;> norm_num [net, alloc₀]
-  have hEdgeCoeff₁_diag : ∀ u : Fin 2, net.p1EdgeCoeff alloc₁ u u = 3 := by
-    intro u
-    rw [p1EdgeCoeff_apply, hRate₁ u]
-    fin_cases u <;> norm_num [net, alloc₁]
-  have hVal₀₀ : net.weightedDelayDeviation alloc₀ y₀ = 31 / 2 := by
-    rw [weightedDelayDeviation_eq_affine_offloading, hConst, Fin.sum_univ_two]
-    simp [hLocCoeff, hEdgeCoeff₀, y₀]
-    norm_num
-  have hVal₀₁ : net.weightedDelayDeviation alloc₀ y₁ = 13 := by
-    rw [weightedDelayDeviation_eq_affine_offloading, hConst, Fin.sum_univ_two]
-    simp [hLocCoeff, hEdgeCoeff₀, y₁]
-    norm_num
-  have hVal₁₁ : net.weightedDelayDeviation alloc₁ y₁ = 11 := by
-    rw [weightedDelayDeviation_eq_affine_offloading, hConst, Fin.sum_univ_two]
-    simp [hLocCoeff, hEdgeCoeff₁_diag, y₁]
-    norm_num
-  have hMinP1₀ : IsMinOn (fun y' ↦ net.weightedDelayDeviation alloc₀ y')
-      (net.p1FeasibleSet alloc₀) y₁ := by
-    rw [isMinOn_iff]
-    intro y' hy'
-    rcases hy' with ⟨hy'Feas, _⟩
-    rw [isOffloadingFeasible_iff] at hy'Feas
-    rw [hVal₀₁, weightedDelayDeviation_eq_affine_offloading, hConst, Fin.sum_univ_two]
-    have hCap0 := hy'Feas.2.1 0
-    have hCap1 := hy'Feas.2.1 1
-    rw [Fin.sum_univ_two] at hCap0 hCap1
-    have hSum0 := hy'Feas.2.2.1 0
-    have hSum1 := hy'Feas.2.2.1 1
-    rw [Fin.sum_univ_two] at hSum0 hSum1
-    have hnn00 := (hy'Feas.2.2.2.2 0 0).1
-    have hnn01 := (hy'Feas.2.2.2.2 0 1).1
-    have hnn10 := (hy'Feas.2.2.2.2 1 0).1
-    have hnn11 := (hy'Feas.2.2.2.2 1 1).1
-    simp only [Fin.sum_univ_two, hLocCoeff, hEdgeCoeff₀, ↓reduceIte, Fin.reduceEq]
-    dsimp only [net] at hCap0 hCap1
-    linarith
-  have hMinP1₁ : IsMinOn (fun y' ↦ net.weightedDelayDeviation alloc₁ y')
-      (net.p1FeasibleSet alloc₁) y₁ := by
-    rw [isMinOn_iff]
-    intro y' hy'
-    rcases hy' with ⟨hy'Feas, hy'Act⟩
-    rw [isOffloadingFeasible_iff] at hy'Feas
-    rw [hVal₁₁, weightedDelayDeviation_eq_affine_offloading, hConst, Fin.sum_univ_two]
-    have hZero01 : y'.edgeFrac 0 1 = 0 := by
-      by_contra hne
-      have hpos : 0 < y'.edgeFrac 0 1 := lt_of_le_of_ne (hy'Feas.2.2.2.2 0 1).1 (Ne.symm hne)
-      have hcpu := hy'Act.2 0 1 hpos
-      norm_num [alloc₁] at hcpu
-    have hZero10 : y'.edgeFrac 1 0 = 0 := by
-      by_contra hne
-      have hpos : 0 < y'.edgeFrac 1 0 := lt_of_le_of_ne (hy'Feas.2.2.2.2 1 0).1 (Ne.symm hne)
-      have hcpu := hy'Act.2 1 0 hpos
-      norm_num [alloc₁] at hcpu
-    have hCap0 := hy'Feas.2.1 0
-    have hCap1 := hy'Feas.2.1 1
-    rw [Fin.sum_univ_two] at hCap0 hCap1
-    have hSum0 := hy'Feas.2.2.1 0
-    have hSum1 := hy'Feas.2.2.1 1
-    rw [Fin.sum_univ_two] at hSum0 hSum1
-    simp only [Fin.sum_univ_two, hLocCoeff, hEdgeCoeff₁_diag, hZero01, hZero10, mul_zero,
-      add_zero, zero_add]
-    dsimp only [net] at hCap0 hCap1
-    linarith
-  have hMinP1 : ∀ m, IsMinOn (fun y' ↦ net.weightedDelayDeviation (alloc m) y')
-      (net.p1FeasibleSet (alloc m)) (y (m + 1)) := by
-    rintro (_ | m)
-    · exact hMinP1₀
-    · exact hMinP1₁
-  have hMinP2₁ : IsMinOn (fun alloc' ↦ net.weightedDelayDeviation alloc' y₁)
-      (net.p2FeasibleSet y₁) alloc₁ := by
-    rw [isMinOn_iff]
-    intro alloc' halloc'
-    rcases halloc' with ⟨hAFeas, hAAct⟩
-    have hUserBound : ∀ u : Fin 2,
-        11 / 2 ≤ net.sliceWeight (net.userSlice u) *
-          (net.totalUserDelay alloc' y₁ u - net.delayThreshold (net.userSlice u)) := by
-      intro u
-      have hRatePos : 0 < net.userDataRate alloc' u := by
-        refine hAAct.1 u ?_
-        rw [Fin.sum_univ_two]; fin_cases u <;> norm_num [y₁]
-      have hCpuPos : 0 < alloc'.cpuFreq u u := by
-        refine hAAct.2 u u ?_
-        fin_cases u <;> norm_num [y₁]
-      have hRateLe : net.userDataRate alloc' u ≤ 1 := by
-        have hSubLe : ∀ n : Fin 2,
-            net.subchannelRate alloc' u n ≤ alloc'.subchannel u n := by
-          intro n
-          rw [subchannelRate_apply]
-          rcases hAFeas.2.1 u n with hx0 | hx1
-          · simp [hx0]
-          · have hPowLe : alloc'.power u n ≤ 1 := by
-              have hC3 := (hAFeas.2.2.1 u).2
-              have hTerm : alloc'.subchannel u n * alloc'.power u n ≤
-                  ∑ n' : Fin 2, alloc'.subchannel u n' * alloc'.power u n' :=
-                Finset.single_le_sum (fun n' _ ↦
-                  mul_nonneg (hAFeas.subchannel_nonneg u n') (hAFeas.power_nonneg u n'))
-                  (Finset.mem_univ n)
-              rw [hx1, one_mul] at hTerm
-              have hMax : net.maxPower u = 1 := rfl
-              linarith
-            have hIntNn : 0 ≤ net.interCellInterference alloc' u n :=
-              interCellInterference_nonneg hNet hAFeas u n
-            have hPowNn : 0 ≤ alloc'.power u n := hAFeas.power_nonneg u n
-            have hDenGe : 1 ≤ net.noisePower + net.interCellInterference alloc' u n := by
-              have hNoise : net.noisePower = 1 := rfl
-              linarith
-            have hFracLe :
-                alloc'.subchannel u n * alloc'.power u n *
-                  net.channelGain u (net.assignedServer u) n /
-                  (net.noisePower + net.interCellInterference alloc' u n) ≤ 1 := by
-              rw [hx1, one_mul, div_le_one (by linarith)]
-              have hGain : net.channelGain u (net.assignedServer u) n = 1 := rfl
-              rw [hGain, mul_one]
-              linarith
-            have hArgPos :
-                0 < 1 + alloc'.subchannel u n * alloc'.power u n *
-                  net.channelGain u (net.assignedServer u) n /
-                  (net.noisePower + net.interCellInterference alloc' u n) := by
-              have hNumNn : 0 ≤ alloc'.subchannel u n * alloc'.power u n *
-                  net.channelGain u (net.assignedServer u) n := by
-                have hGain : net.channelGain u (net.assignedServer u) n = 1 := rfl
-                rw [hx1, hGain]; linarith
-              positivity
-            have hLogLe :
-                Real.logb 2 (1 + alloc'.subchannel u n * alloc'.power u n *
-                  net.channelGain u (net.assignedServer u) n /
-                  (net.noisePower + net.interCellInterference alloc' u n)) ≤ 1 := by
-              calc
-                Real.logb 2 _ ≤ Real.logb 2 2 :=
-                  Real.logb_le_logb_of_le one_lt_two hArgPos (by linarith)
-                _ = 1 := Real.logb_self_eq_one one_lt_two
-            have hBw : net.bandwidth = 1 := rfl
-            rw [hBw, one_mul]
-            exact hLogLe.trans_eq hx1.symm
-        have hC6 := hAFeas.2.2.2.2.1 u
-        rw [hSliceUsers u, Finset.sum_singleton] at hC6
-        have hQuota : net.sliceBwQuota u * ((2 : ℕ) : ℝ) * ((2 : ℕ) : ℝ) = 1 := by norm_num [net]
-        rw [hQuota] at hC6
-        rw [userDataRate_apply]
-        calc
-          ∑ n : Fin 2, net.subchannelRate alloc' u n
-              ≤ ∑ n : Fin 2, alloc'.subchannel u n := Finset.sum_le_sum fun n _ ↦ hSubLe n
-          _ ≤ 1 := hC6
-      have hCpuLe : alloc'.cpuFreq u u ≤ 1 / 2 := by
-        have hC7 := hAFeas.2.2.2.2.2.1 u
-        rw [hSliceUsers u, Finset.sum_singleton, hTotCpu] at hC7
-        have hQuota : net.sliceCpuQuota u * 1 = 1 / 2 := by norm_num [net]
-        rw [hQuota] at hC7
-        have hSingle : alloc'.cpuFreq u u ≤ ∑ j : Fin 2, alloc'.cpuFreq u j :=
-          Finset.single_le_sum (fun j _ ↦ hAFeas.cpuFreq_nonneg u j) (Finset.mem_univ u)
-        exact hSingle.trans hC7
-      have hLoc : net.localDelay y₁ u = 5 := by
-        rw [localDelay_apply]; norm_num [net, y₁]
-      have hComm : 1 / 2 ≤ net.commDelay alloc' y₁ u := by
-        rw [commDelay_apply]
-        have hBits : net.offloadedBits y₁ u = 1 / 2 := by
-          rw [offloadedBits_apply, Fin.sum_univ_two]; fin_cases u <;> norm_num [net, y₁]
-        rw [hBits, le_div_iff₀ hRatePos]
-        linarith
-      have hHo : net.handoffDelaySum y₁ u = 0 := by
-        rw [handoffDelaySum_apply]
-        refine Finset.sum_eq_zero fun j hj ↦ ?_
-        have hju : u ≠ j := Ne.symm (by simpa [net] using hj)
-        simp [y₁, hju]
-      have hComp : 1 ≤ net.offloadCompDelay alloc'.cpuFreq y₁ u := by
-        rw [offloadCompDelay_apply, Finset.sum_eq_single u]
-        · simp only [y₁, net, ↓reduceIte, mul_one]
-          rw [le_div_iff₀ hCpuPos]
-          linarith
-        · intro j _ hju
-          simp [y₁, hju.symm]
-        · intro hu
-          exact (hu (Finset.mem_univ u)).elim
-      have hW : net.sliceWeight (net.userSlice u) = 1 := rfl
-      have hTh : net.delayThreshold (net.userSlice u) = 1 := rfl
-      rw [hW, hTh, one_mul, totalUserDelay_apply, edgeDelay_apply]
-      linarith
-    rw [hVal₁₁, weightedDelayDeviation_eq_sum_users, Fin.sum_univ_two]
-    linarith [hUserBound 0, hUserBound 1]
-  have hMinP2 : ∀ m, IsMinOn (fun alloc' ↦ net.weightedDelayDeviation alloc' (y (m + 1)))
-      (net.p2FeasibleSet (y (m + 1))) (alloc (m + 1)) := by
-    intro m
-    have hm1 : m + 1 ≠ 0 := Nat.succ_ne_zero m
-    simpa only [alloc, y, hm1, ↓reduceIte] using hMinP2₁
-  have hPosEdge : ∀ m, 0 < (y m).edgeFrac 0 0 := by
-    intro m
-    by_cases hm : m = 0
-    · simp only [y, hm, ↓reduceIte]; norm_num [y₀]
-    · simp only [y, hm, ↓reduceIte]; norm_num [y₁]
-  have hDesc1 :
-      net.weightedDelayDeviation (alloc 0) (y 1) < net.weightedDelayDeviation (alloc 0) (y 0) := by
-    simp only [alloc, y, ↓reduceIte, one_ne_zero, hVal₀₁, hVal₀₀]
-    norm_num
-  have hDesc2 :
-      net.weightedDelayDeviation (alloc 1) (y 1) < net.weightedDelayDeviation (alloc 0) (y 1) := by
-    simp only [alloc, y, ↓reduceIte, one_ne_zero, hVal₁₁, hVal₀₁]
-    norm_num
-  exact ⟨net, alloc, y, hNet, hFeas, hFeas', hMinP1, hMinP2, hPosEdge, hDesc1, hDesc2⟩
-
-/-- Concrete 2-cell, 2-subchannel, 2-slice, 2-user witness on a non-degenerate continuum feasible
-box `C` directly instantiating all hypotheses of `p2_mm_step_le`, `p2_mm_antitone`, and
-`p2_mm_tendsto`, with strictly positive edge offloading and strict first-step MM descent. -/
-theorem exists_p2_mm_witness :
-    ∃ (net : MECNetwork 2 2 2 2) (y : OffloadingPlan 2 2)
-      (C : Set ((Fin 2 → Fin 2 → ℝ) × (Fin 2 → Fin 2 → ℝ)))
-      (pf : ℕ → (Fin 2 → Fin 2 → ℝ) × (Fin 2 → Fin 2 → ℝ)),
-      net.IsWellFormed ∧
-      net.IsOffloadingFeasible y ∧
-      (∀ u j, 0 ≤ y.edgeFrac u j) ∧
-      0 < y.edgeFrac 0 0 ∧
-      C.Nontrivial ∧
-      (∀ q ∈ C, ∀ u n, 0 ≤ q.1 u n) ∧
-      (∀ q ∈ C, ∀ u j, 0 ≤ q.2 u j) ∧
-      (∀ q ∈ C, ∀ u, 0 < net.powerUserRate q.1 u) ∧
-      (∀ m, pf m ∈ C) ∧
-      (∀ m u n,
-        0 < net.rateSurrogateArg (pf (m + 1)).1 (net.rateSurrogateAux (pf m).1) u n) ∧
-      (∀ m u,
-        0 < net.totalRateSurrogate (pf (m + 1)).1 (net.rateSurrogateAux (pf m).1) u) ∧
-      (∀ m, IsMinOn
-        (fun q ↦ net.delaySurrogate y (net.p2QuadAux (pf m).1) (net.rateSurrogateAux (pf m).1)
-          q.1 q.2)
-        {q ∈ C | (∀ u n, 0 < net.rateSurrogateArg q.1 (net.rateSurrogateAux (pf m).1) u n) ∧
-          ∀ u, 0 < net.totalRateSurrogate q.1 (net.rateSurrogateAux (pf m).1) u}
-        (pf (m + 1))) ∧
-      net.powerWeightedDelay y (pf 1).1 (pf 1).2 <
-        net.powerWeightedDelay y (pf 0).1 (pf 0).2 := by
-  let net : MECNetwork 2 2 2 2 :=
-    ⟨1, 1, fun u ↦ u, fun u ↦ u, fun _ _ _ ↦ 1, fun _ ↦ 1, fun _ ↦ 1, fun _ ↦ 1,
-      fun _ ↦ 1, fun _ ↦ 2, fun m j ↦ if m = j then 0 else 1, fun _ ↦ 1, fun _ ↦ 1,
-      fun _ ↦ 1, fun _ ↦ 1, fun _ ↦ 1⟩
-  let y : OffloadingPlan 2 2 := ⟨fun _ ↦ 1 / 2, fun u j ↦ if u = j then 1 / 2 else 0⟩
-  let C : Set ((Fin 2 → Fin 2 → ℝ) × (Fin 2 → Fin 2 → ℝ)) :=
-    {q | (∀ u n, 0 ≤ q.1 u n ∧ q.1 u n ≤ if u = n then 1 else 0) ∧
-      (∀ u, 1 / 2 ≤ q.1 u u) ∧ (∀ u j, 1 / 4 ≤ q.2 u j ∧ q.2 u j ≤ 1 / 2)}
-  let pf₀ : (Fin 2 → Fin 2 → ℝ) × (Fin 2 → Fin 2 → ℝ) :=
-    (fun u n ↦ if u = n then 1 / 2 else 0, fun _ _ ↦ 1 / 4)
-  let pf₁ : (Fin 2 → Fin 2 → ℝ) × (Fin 2 → Fin 2 → ℝ) :=
-    (fun u n ↦ if u = n then 1 else 0, fun _ _ ↦ 1 / 2)
-  let pf : ℕ → (Fin 2 → Fin 2 → ℝ) × (Fin 2 → Fin 2 → ℝ) := fun m ↦ if m = 0 then pf₀ else pf₁
-  have hNet : net.IsWellFormed :=
-    isWellFormed_twoCell (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-      (by norm_num)
-  have hSliceUsers : ∀ k : Fin 2, net.sliceUsers k = {k} := fun k ↦ by
-    ext u; simp [net, mem_sliceUsers_iff]
-  have hCellUsers : ∀ j : Fin 2, net.cellUsers j = {j} := fun j ↦ by
-    ext u; simp [net, mem_cellUsers_iff]
-  have hyFeas : net.IsOffloadingFeasible y := by
-    rw [isOffloadingFeasible_iff]
-    refine ⟨fun u ↦ by norm_num [net, y],
-      fun j ↦ by rw [Fin.sum_univ_two]; fin_cases j <;> norm_num [net, y],
-      fun u ↦ by rw [Fin.sum_univ_two]; fin_cases u <;> norm_num [y],
-      fun _ ↦ by norm_num [y],
-      fun u j ↦ by fin_cases u <;> fin_cases j <;> norm_num [y]⟩
-  have hyNn : ∀ u j : Fin 2, 0 ≤ y.edgeFrac u j :=
-    fun u j ↦ (hyFeas.2.2.2.2 u j).1
-  have hyPos : 0 < y.edgeFrac 0 0 := by norm_num [y]
-  have hpf₀ : pf₀ ∈ C := by
-    refine ⟨fun u n ↦ ?_, fun u ↦ by simp [pf₀], fun _ _ ↦ by norm_num [pf₀]⟩
-    fin_cases u <;> fin_cases n <;> norm_num [pf₀]
-  have hpf₁ : pf₁ ∈ C := by
-    refine ⟨fun u n ↦ ?_, fun u ↦ by norm_num [pf₁], fun _ _ ↦ by norm_num [pf₁]⟩
-    fin_cases u <;> fin_cases n <;> norm_num [pf₁]
-  have hC_P : ∀ q ∈ C, ∀ u n : Fin 2, 0 ≤ q.1 u n := fun _ hq u n ↦ (hq.1 u n).1
-  have hC_F : ∀ q ∈ C, ∀ u j : Fin 2, 0 ≤ q.2 u j := fun _ hq u j ↦ by linarith [(hq.2.2 u j).1]
-  have hC_rate : ∀ q ∈ C, ∀ u : Fin 2, 0 < net.powerUserRate q.1 u := fun q hq u ↦
-    powerUserRate_pos_of_subchannelRate_pos hNet (hC_P q hq)
-      (powerSubchannelRate_pos_of_pos hNet (hC_P q hq) (n := u)
-        (by linarith [hq.2.1 u]) (by norm_num [net]))
-  have hpf : ∀ m, pf m ∈ C := by
-    rintro (_ | m)
-    · simpa [pf] using hpf₀
-    · simpa [pf] using hpf₁
-  have hOffDiag : ∀ q ∈ C, ∀ u n : Fin 2, u ≠ n → q.1 u n = 0 := by
-    intro q hq u n hun
-    have hle := (hq.1 u n).2
-    simp only [hun, ↓reduceIte] at hle
-    linarith [(hq.1 u n).1]
-  have hDiagInt : ∀ q ∈ C, ∀ u : Fin 2, net.powerInterference q.1 u u = 0 := by
-    intro q hq u
-    rw [powerInterference_apply]
-    refine Finset.sum_eq_zero fun j hj ↦ ?_
-    have hju : j ≠ u := by simpa [net] using hj
-    rw [hCellUsers j, Finset.sum_singleton, hOffDiag q hq j u hju, zero_mul]
-  have hAuxOff : ∀ p ∈ C, ∀ u n : Fin 2, u ≠ n → net.rateSurrogateAux p.1 u n = 0 := by
-    intro p hp u n hun
-    simp [rateSurrogateAux_apply, Optimization.quadMaxAux_def, hOffDiag p hp u n hun]
-  have hAuxDiag : ∀ p ∈ C, ∀ u : Fin 2, net.rateSurrogateAux p.1 u u = √(p.1 u u) := by
-    intro p hp u
-    rw [rateSurrogateAux_apply, Optimization.quadMaxAux_def, hDiagInt p hp u]
-    simp [net]
-  have hArgOff : ∀ p ∈ C, ∀ q ∈ C, ∀ u n : Fin 2, u ≠ n →
-      net.rateSurrogateArg q.1 (net.rateSurrogateAux p.1) u n = 1 := by
-    intro p hp q _ u n hun
-    rw [rateSurrogateArg_apply, Optimization.quadMaxSurrogate_def, hAuxOff p hp u n hun]
-    simp
-  have hArgDiag : ∀ p ∈ C, ∀ q ∈ C, ∀ u : Fin 2,
-      net.rateSurrogateArg q.1 (net.rateSurrogateAux p.1) u u =
-        1 + 2 * √(p.1 u u) * √(q.1 u u) - p.1 u u := by
-    intro p hp q _ u
-    rw [rateSurrogateArg_apply, Optimization.quadMaxSurrogate_def, hAuxDiag p hp u,
-      hDiagInt q ‹q ∈ C› u]
-    have hsq : √(p.1 u u) ^ 2 = p.1 u u := Real.sq_sqrt (by linarith [hp.2.1 u])
-    dsimp only [net]
-    rw [one_mul, zero_add, mul_one, hsq]
+/-- ALM dual fixed-point complementarity: if `0 < ψ`, `g ≤ 0`, and
+`Optimization.ineqAugLagUpdate ψ μ g = μ`, then the Augmented Lagrangian penalty term
+`Optimization.ineqAugLagTerm ψ μ g` vanishes. -/
+theorem ineqAugLagTerm_eq_zero_of_update_eq {ψ μ g : ℝ} (hψ : 0 < ψ) (hg : g ≤ 0)
+    (hFix : Optimization.ineqAugLagUpdate ψ μ g = μ) :
+    Optimization.ineqAugLagTerm ψ μ g = 0 := by
+  have hμNn : 0 ≤ μ := by
+    rw [← hFix]
+    exact Optimization.ineqAugLagUpdate_nonneg ψ μ g
+  by_cases hInact : μ + ψ * g ≤ 0
+  · have hμ0 : μ = 0 := by
+      rw [← hFix, Optimization.ineqAugLagUpdate_eq_zero_of_add_mul_nonpos hInact]
+    exact Optimization.ineqAugLagTerm_eq_zero_of_add_mul_nonpos hψ hμ0 hInact
+  · have hPos : 0 ≤ μ + ψ * g := le_of_not_ge hInact
+    have hEq : μ + ψ * g = μ := by
+      calc μ + ψ * g = Optimization.ineqAugLagUpdate ψ μ g := by
+            rw [Optimization.ineqAugLagUpdate_def, max_eq_right hPos]
+        _ = μ := hFix
+    have hg0 : g = 0 := by nlinarith
+    rw [Optimization.ineqAugLagTerm_eq_of_add_mul_nonneg hψ (by linarith), hg0]
     ring
-  have hRateOff : ∀ p ∈ C, ∀ q ∈ C, ∀ u n : Fin 2, u ≠ n →
-      net.rateSurrogate q.1 (net.rateSurrogateAux p.1) u n = 0 := by
-    intro p hp q hq u n hun
-    rw [rateSurrogate_eq_bandwidth_mul_logb, hArgOff p hp q hq u n hun, Real.logb_one, mul_zero]
-  have hArgPf1GtOne : ∀ p ∈ C, ∀ u : Fin 2,
-      1 < net.rateSurrogateArg pf₁.1 (net.rateSurrogateAux p.1) u u := by
-    intro p hp u
-    rw [hArgDiag p hp pf₁ hpf₁ u]
-    have hp1 : p.1 u u ≤ 1 := by simpa using (hp.1 u u).2
-    have hq1 : pf₁.1 u u = 1 := by simp [pf₁]
-    have hsp : 0 < √(p.1 u u) := Real.sqrt_pos.mpr (by linarith [hp.2.1 u])
-    have hsq : √(p.1 u u) ^ 2 = p.1 u u := Real.sq_sqrt (by linarith [hp.2.1 u])
-    rw [hq1, Real.sqrt_one, mul_one]
-    nlinarith
-  have hArg : ∀ m u n,
-      0 < net.rateSurrogateArg (pf (m + 1)).1 (net.rateSurrogateAux (pf m).1) u n := by
-    intro m u n
-    have hm1 : m + 1 ≠ 0 := Nat.succ_ne_zero m
-    simp only [pf, hm1, ↓reduceIte]
-    by_cases hun : u = n
-    · subst hun; linarith [hArgPf1GtOne (pf m) (hpf m) u]
-    · rw [hArgOff (pf m) (hpf m) pf₁ hpf₁ u n hun]; norm_num
-  have hTot : ∀ m u,
-      0 < net.totalRateSurrogate (pf (m + 1)).1 (net.rateSurrogateAux (pf m).1) u := by
-    intro m u
-    have hm1 : m + 1 ≠ 0 := Nat.succ_ne_zero m
-    simp only [pf, hm1, ↓reduceIte]
-    rw [totalRateSurrogate_apply, Finset.sum_eq_single u]
-    · rw [rateSurrogate_eq_bandwidth_mul_logb]
-      exact mul_pos hNet.bandwidth_pos (Real.logb_pos one_lt_two (hArgPf1GtOne (pf m) (hpf m) u))
-    · intro n _ hnu; exact hRateOff (pf m) (hpf m) pf₁ hpf₁ u n hnu.symm
-    · intro hu; exact (hu (Finset.mem_univ u)).elim
-  have hMin : ∀ m, IsMinOn
-      (fun q ↦ net.delaySurrogate y (net.p2QuadAux (pf m).1) (net.rateSurrogateAux (pf m).1)
-        q.1 q.2)
-      {q ∈ C | (∀ u n, 0 < net.rateSurrogateArg q.1 (net.rateSurrogateAux (pf m).1) u n) ∧
-        ∀ u, 0 < net.totalRateSurrogate q.1 (net.rateSurrogateAux (pf m).1) u}
-      (pf (m + 1)) := by
-    intro m
-    have hm1 : m + 1 ≠ 0 := Nat.succ_ne_zero m
-    simp only [pf, hm1, ↓reduceIte]
-    rw [isMinOn_iff]
-    rintro q ⟨hqC, hqArg, hqTot⟩
-    rw [delaySurrogate_def, delaySurrogate_def]
-    refine Finset.sum_le_sum fun k _ ↦ Finset.sum_le_sum fun u _ ↦ ?_
-    refine mul_le_mul_of_nonneg_left ?_ (hNet.sliceWeight_pos k).le
-    have hBitsNn : 0 ≤ net.offloadedBits y u := by
-      rw [offloadedBits_apply]
-      exact mul_nonneg (Finset.sum_nonneg fun j _ ↦ hyNn u j) (hNet.taskSize_pos u).le
-    have hTotLe : net.totalRateSurrogate q.1 (net.rateSurrogateAux (pf m).1) u ≤
-        net.totalRateSurrogate pf₁.1 (net.rateSurrogateAux (pf m).1) u := by
-      rw [totalRateSurrogate_apply, totalRateSurrogate_apply,
-        Finset.sum_eq_single u (fun n _ hnu ↦ hRateOff (pf m) (hpf m) q hqC u n hnu.symm)
-          (fun hu ↦ (hu (Finset.mem_univ u)).elim),
-        Finset.sum_eq_single u (fun n _ hnu ↦ hRateOff (pf m) (hpf m) pf₁ hpf₁ u n hnu.symm)
-          (fun hu ↦ (hu (Finset.mem_univ u)).elim),
-        rateSurrogate_eq_bandwidth_mul_logb, rateSurrogate_eq_bandwidth_mul_logb]
-      refine mul_le_mul_of_nonneg_left
-        (Real.logb_le_logb_of_le one_lt_two (hqArg u u) ?_) hNet.bandwidth_pos.le
-      rw [hArgDiag (pf m) (hpf m) q hqC u, hArgDiag (pf m) (hpf m) pf₁ hpf₁ u]
-      have hqLe1 : q.1 u u ≤ pf₁.1 u u := by simpa [pf₁] using (hqC.1 u u).2
-      have hSqrtLe : √(q.1 u u) ≤ √(pf₁.1 u u) := Real.sqrt_le_sqrt hqLe1
-      have hsp : 0 ≤ √((pf m).1 u u) := Real.sqrt_nonneg _
-      nlinarith
-    have hQuadLe :
-        Optimization.quadMinSurrogate 1
-            (net.totalRateSurrogate pf₁.1 (net.rateSurrogateAux (pf m).1) u)
-            (net.p2QuadAux (pf m).1 u) ≤
-          Optimization.quadMinSurrogate 1
-            (net.totalRateSurrogate q.1 (net.rateSurrogateAux (pf m).1) u)
-            (net.p2QuadAux (pf m).1 u) := by
-      have htPos : 0 < net.p2QuadAux (pf m).1 u := p2QuadAux_pos net (hC_rate (pf m) (hpf m) u)
-      rw [Optimization.quadMinSurrogate_def, Optimization.quadMinSurrogate_def]
-      have hsq : net.totalRateSurrogate q.1 (net.rateSurrogateAux (pf m).1) u ^ 2 ≤
-          net.totalRateSurrogate pf₁.1 (net.rateSurrogateAux (pf m).1) u ^ 2 :=
-        sq_le_sq' (by linarith [hqTot u]) hTotLe
-      have hdenPos : 0 < 4 * net.p2QuadAux (pf m).1 u *
-          net.totalRateSurrogate q.1 (net.rateSurrogateAux (pf m).1) u ^ 2 := by
-        have hqt := hqTot u; positivity
-      have hdenLe : 4 * net.p2QuadAux (pf m).1 u *
-          net.totalRateSurrogate q.1 (net.rateSurrogateAux (pf m).1) u ^ 2 ≤
-          4 * net.p2QuadAux (pf m).1 u *
-          net.totalRateSurrogate pf₁.1 (net.rateSurrogateAux (pf m).1) u ^ 2 :=
-        mul_le_mul_of_nonneg_left hsq (by positivity)
-      linarith [one_div_le_one_div_of_le hdenPos hdenLe]
-    have hCompLe : net.offloadCompDelay pf₁.2 y u ≤ net.offloadCompDelay q.2 y u := by
-      rw [offloadCompDelay_apply, offloadCompDelay_apply]
-      refine Finset.sum_le_sum fun j _ ↦ ?_
-      have hNumNn : 0 ≤ y.edgeFrac u j * net.taskSize u * net.cpuPerBit u :=
-        mul_nonneg (mul_nonneg (hyNn u j) (hNet.taskSize_pos u).le) (hNet.cpuPerBit_pos u).le
-      exact div_le_div_of_nonneg_left hNumNn (by linarith [(hqC.2.2 u j).1])
-        (by simpa [pf₁] using (hqC.2.2 u j).2)
-    have hMulQuad := mul_le_mul_of_nonneg_left hQuadLe hBitsNn
-    linarith
-  have hDesc : net.powerWeightedDelay y (pf 1).1 (pf 1).2 <
-      net.powerWeightedDelay y (pf 0).1 (pf 0).2 := by
-    simp only [pf, one_ne_zero, ↓reduceIte]
-    have hRateEq : ∀ q ∈ C, ∀ u : Fin 2,
-        net.powerUserRate q.1 u = Real.logb 2 (1 + q.1 u u) := by
-      intro q hq u
-      rw [powerUserRate_apply, Finset.sum_eq_single u]
-      · rw [powerSubchannelRate_apply, hDiagInt q hq u]; simp [net]
-      · intro n _ hnu
-        rw [powerSubchannelRate_apply, hOffDiag q hq u n hnu.symm]; simp
-      · intro hu; exact (hu (Finset.mem_univ u)).elim
-    have hTermLt : ∀ u : Fin 2,
-        net.sliceWeight u * (net.offloadedBits y u / net.powerUserRate pf₁.1 u +
-          net.handoffDelaySum y u + net.offloadCompDelay pf₁.2 y u - net.delayThreshold u) <
-        net.sliceWeight u * (net.offloadedBits y u / net.powerUserRate pf₀.1 u +
-          net.handoffDelaySum y u + net.offloadCompDelay pf₀.2 y u - net.delayThreshold u) := by
-      intro u
-      rw [hRateEq pf₁ hpf₁ u, hRateEq pf₀ hpf₀ u]
-      have hR0Pos : 0 < Real.logb 2 (1 + pf₀.1 u u) := by
-        apply Real.logb_pos one_lt_two; simp [pf₀]
-      have hRLe : Real.logb 2 (1 + pf₀.1 u u) ≤ Real.logb 2 (1 + pf₁.1 u u) := by
-        apply Real.logb_le_logb_of_le one_lt_two <;> simp [pf₀, pf₁] <;> norm_num
-      have hBitsNn : 0 ≤ net.offloadedBits y u := by
-        rw [offloadedBits_apply]
-        exact mul_nonneg (Finset.sum_nonneg fun j _ ↦ hyNn u j) (hNet.taskSize_pos u).le
-      have hCommLe : net.offloadedBits y u / Real.logb 2 (1 + pf₁.1 u u) ≤
-          net.offloadedBits y u / Real.logb 2 (1 + pf₀.1 u u) :=
-        div_le_div_of_nonneg_left hBitsNn hR0Pos hRLe
-      have hComp0 : net.offloadCompDelay pf₀.2 y u = 2 := by
-        rw [offloadCompDelay_apply, Fin.sum_univ_two]; fin_cases u <;> norm_num [net, y, pf₀]
-      have hComp1 : net.offloadCompDelay pf₁.2 y u = 1 := by
-        rw [offloadCompDelay_apply, Fin.sum_univ_two]; fin_cases u <;> norm_num [net, y, pf₁]
-      rw [hComp0, hComp1]
-      dsimp only [net]
-      linarith
-    rw [powerWeightedDelay_def, powerWeightedDelay_def, Fin.sum_univ_two, Fin.sum_univ_two,
-      hSliceUsers 0, hSliceUsers 1]
-    simp only [Finset.sum_singleton]
-    linarith [hTermLt 0, hTermLt 1]
-  have hCNontriv : C.Nontrivial := ⟨pf₀, hpf₀, pf₁, hpf₁, fun h ↦ by
-    have h0 : pf₀.1 0 0 = pf₁.1 0 0 := congrFun (congrFun (congrArg Prod.fst h) 0) 0
-    norm_num [pf₀, pf₁] at h0⟩
-  exact ⟨net, y, C, pf, hNet, hyFeas, hyNn, hyPos, hCNontriv, hC_P, hC_F, hC_rate,
-    hpf, hArg, hTot, hMin, hDesc⟩
 
-end Witness
+/-- At any continuous-relaxed feasible allocation `alloc` and dual multiplier fixed point
+`net.augLagMultiplierUpdate mult ψ alloc = mult` with `0 < ψ`, all six Augmented Lagrangian
+penalty blocks vanish and `MECNetwork.augLagFun` equals `MECNetwork.delaySurrogate`. -/
+theorem augLagFun_eq_delaySurrogate_of_fixedPoint {net : MECNetwork M N K U}
+    (y : OffloadingPlan M U) (t : Fin U → ℝ) (Z : Fin U → Fin N → ℝ)
+    {mult : AugLagMultipliers M N K U} {ψ : ℝ} (hψ : 0 < ψ)
+    {alloc : RadioComputeAlloc M N U} (hAlloc : net.IsContinuousRelaxedFeasible alloc)
+    (hFix : net.augLagMultiplierUpdate mult ψ alloc = mult) :
+    net.augLagFun y t Z mult ψ alloc = net.delaySurrogate y t Z alloc.power alloc.cpuFreq := by
+  have hc3 : ∀ u, Optimization.ineqAugLagTerm ψ (mult.c3Mult u)
+      (net.c3Residual alloc.power u) = 0 := fun u ↦
+    ineqAugLagTerm_eq_zero_of_update_eq hψ (c3Residual_nonpos_of_feasible hAlloc u)
+      (congrFun (congrArg AugLagMultipliers.c3Mult hFix) u)
+  have hc7 : ∀ k, Optimization.ineqAugLagTerm ψ (mult.c7Mult k)
+      (net.c7Residual alloc.cpuFreq k) = 0 := fun k ↦
+    ineqAugLagTerm_eq_zero_of_update_eq hψ (c7Residual_nonpos_of_feasible hAlloc k)
+      (congrFun (congrArg AugLagMultipliers.c7Mult hFix) k)
+  have hc1 : ∀ j n, Optimization.ineqAugLagTerm ψ (mult.c1Mult j n)
+      (net.c1Residual alloc.subchannel j n) = 0 := fun j n ↦
+    ineqAugLagTerm_eq_zero_of_update_eq hψ (c1Residual_nonpos_of_feasible hAlloc j n)
+      (congrFun (congrFun (congrArg AugLagMultipliers.c1Mult hFix) j) n)
+  have hc6 : ∀ k, Optimization.ineqAugLagTerm ψ (mult.c6Mult k)
+      (net.c6Residual alloc.subchannel k) = 0 := fun k ↦
+    ineqAugLagTerm_eq_zero_of_update_eq hψ (c6Residual_nonpos_of_feasible hAlloc k)
+      (congrFun (congrArg AugLagMultipliers.c6Mult hFix) k)
+  have hc22 : ∀ u n, Optimization.ineqAugLagTerm ψ (mult.c22Mult u n)
+      (c22Residual alloc.subchannel u n) = 0 := fun u n ↦
+    ineqAugLagTerm_eq_zero_of_update_eq hψ (c22Residual_nonpos_of_feasible hAlloc u n)
+      (congrFun (congrFun (congrArg AugLagMultipliers.c22Mult hFix) u) n)
+  have hc31 : ∀ u n, Optimization.ineqAugLagTerm ψ (mult.c31Mult u n)
+      (net.c31Residual alloc.subchannel alloc.power u n) = 0 := fun u n ↦
+    ineqAugLagTerm_eq_zero_of_update_eq hψ (c31Residual_nonpos_of_feasible hAlloc u n)
+      (congrFun (congrFun (congrArg AugLagMultipliers.c31Mult hFix) u) n)
+  rw [augLagFun_def net y t Z mult ψ alloc]
+  simp only [hc3, hc7, hc1, hc6, hc22, hc31, Finset.sum_const_zero, add_zero]
+
+lemma userDataRate_eq_powerUserRate_of_continuousFeasible {net : MECNetwork M N K U}
+    {alloc : RadioComputeAlloc M N U} (hAlloc : net.IsContinuousRelaxedFeasible alloc)
+    (u : Fin U) :
+    net.userDataRate alloc u = net.powerUserRate alloc.power u := by
+  have hDec : net.IsDecoupledRadioComputeFeasible alloc :=
+    (isDecoupledRadioComputeFeasible_iff_continuousRelaxed net alloc).mpr hAlloc
+  have hXP : ∀ u' n', alloc.subchannel u' n' * alloc.power u' n' = alloc.power u' n' :=
+    subchannel_mul_power_eq_of_c31 hDec
+  rw [userDataRate_apply, powerUserRate_apply]
+  refine Finset.sum_congr rfl fun n _ ↦ ?_
+  rw [subchannelRate_apply, powerSubchannelRate_apply, hXP u n]
+  have hInt : net.interCellInterference alloc u n = net.powerInterference alloc.power u n := by
+    rw [interCellInterference_apply, powerInterference_apply]
+    refine Finset.sum_congr rfl fun j _ ↦ Finset.sum_congr rfl fun u' _ ↦ ?_
+    rw [hXP u' n]
+  rw [hInt]
+
+/-- Single-step inner MM + ALM descent over full `RadioComputeAlloc M N U` allocations
+`(X, P, F)`: minimizing `MECNetwork.augLagFun` (repaired Eq. (15)) at fixed `t₀, Z₀` and dual
+fixed point `net.augLagMultiplierUpdate mult₁ ψ₁ alloc₁ = mult₁` over `S` (including `X`, `P`,
+and `F`) yields nonincreasing `MECNetwork.weightedDelayDeviation`. -/
+theorem p2_alm_mm_step_le {net : MECNetwork M N K U} (hNet : net.IsWellFormed)
+    {y : OffloadingPlan M U} (hy : ∀ u : Fin U, ∀ j : Fin M, 0 ≤ y.edgeFrac u j)
+    (S : Set (RadioComputeAlloc M N U))
+    {alloc₀ alloc₁ : RadioComputeAlloc M N U}
+    (halloc₀S : alloc₀ ∈ S) (_halloc₁S : alloc₁ ∈ S)
+    (hFeas₀ : net.IsContinuousRelaxedFeasible alloc₀)
+    (hFeas₁ : net.IsContinuousRelaxedFeasible alloc₁)
+    (hAct₀ : net.IsActiveOffloadingPair alloc₀ y)
+    {mult₁ : AugLagMultipliers M N K U} {ψ₁ : ℝ} (hψ₁ : 0 < ψ₁)
+    (hFix₁ : net.augLagMultiplierUpdate mult₁ ψ₁ alloc₁ = mult₁)
+    (hArg₁ : ∀ u : Fin U, 0 < ∑ j : Fin M, y.edgeFrac u j →
+      ∀ n : Fin N, 0 < net.rateSurrogateArg alloc₁.power (net.rateSurrogateAux alloc₀.power) u n)
+    (hTot₁ : ∀ u : Fin U, 0 < ∑ j : Fin M, y.edgeFrac u j →
+      0 < net.totalRateSurrogate alloc₁.power (net.rateSurrogateAux alloc₀.power) u)
+    (hMin : IsMinOn
+      (fun a ↦ net.augLagFun y (net.p2QuadAuxSafe alloc₀.power)
+        (net.rateSurrogateAux alloc₀.power) mult₁ ψ₁ a)
+      {a ∈ S | (∀ u : Fin U, ∀ j : Fin M, 0 < y.edgeFrac u j → 0 < a.cpuFreq u j) ∧
+        ∀ u : Fin U, 0 < ∑ j : Fin M, y.edgeFrac u j →
+          (∀ n : Fin N,
+            0 < net.rateSurrogateArg a.power (net.rateSurrogateAux alloc₀.power) u n) ∧
+          0 < net.totalRateSurrogate a.power (net.rateSurrogateAux alloc₀.power) u}
+      alloc₁) :
+    net.weightedDelayDeviation alloc₁ y ≤ net.weightedDelayDeviation alloc₀ y := by
+  have hDec₀ : net.IsDecoupledRadioComputeFeasible alloc₀ :=
+    (isDecoupledRadioComputeFeasible_iff_continuousRelaxed net alloc₀).mpr hFeas₀
+  have hDec₁ : net.IsDecoupledRadioComputeFeasible alloc₁ :=
+    (isDecoupledRadioComputeFeasible_iff_continuousRelaxed net alloc₁).mpr hFeas₁
+  have hXP₀ : ∀ u n, alloc₀.subchannel u n * alloc₀.power u n = alloc₀.power u n :=
+    subchannel_mul_power_eq_of_c31 hDec₀
+  have hXP₁ : ∀ u n, alloc₁.subchannel u n * alloc₁.power u n = alloc₁.power u n :=
+    subchannel_mul_power_eq_of_c31 hDec₁
+  have hP₀ : ∀ u n, 0 ≤ alloc₀.power u n := fun u n ↦ (hFeas₀.2.2.2.2.1 u n).1
+  have hP₁ : ∀ u n, 0 ≤ alloc₁.power u n := fun u n ↦ (hFeas₁.2.2.2.2.1 u n).1
+  have hRate₀ : ∀ u, 0 < ∑ j : Fin M, y.edgeFrac u j → 0 < net.powerUserRate alloc₀.power u := by
+    intro u hu
+    rw [← userDataRate_eq_powerUserRate_of_continuousFeasible hFeas₀ u]
+    exact hAct₀.1 u hu
+  have hMem₀ : alloc₀ ∈ {a ∈ S |
+      (∀ u : Fin U, ∀ j : Fin M, 0 < y.edgeFrac u j → 0 < a.cpuFreq u j) ∧
+      ∀ u : Fin U, 0 < ∑ j : Fin M, y.edgeFrac u j →
+        (∀ n : Fin N,
+          0 < net.rateSurrogateArg a.power (net.rateSurrogateAux alloc₀.power) u n) ∧
+        0 < net.totalRateSurrogate a.power (net.rateSurrogateAux alloc₀.power) u} := by
+    refine ⟨halloc₀S, hAct₀.2,
+      fun u hu ↦ ⟨fun n ↦ one_add_rateSurrogateArg_aux_pos hNet hP₀ u n, ?_⟩⟩
+    rw [totalRateSurrogate_rateSurrogateAux hNet hP₀ u]
+    exact hRate₀ u hu
+  have hMult₁ : mult₁.IsNonneg := by
+    rw [← hFix₁]
+    exact augLagMultiplierUpdate_isNonneg net mult₁ ψ₁ alloc₁
+  have hLow : net.powerWeightedDelay y alloc₁.power alloc₁.cpuFreq ≤
+      net.delaySurrogate y (net.p2QuadAuxSafe alloc₀.power) (net.rateSurrogateAux alloc₀.power)
+        alloc₁.power alloc₁.cpuFreq :=
+    powerWeightedDelay_le_delaySurrogate_of_active hNet hy hP₁ alloc₁.cpuFreq
+      (fun u ↦ p2QuadAuxSafe_pos net alloc₀.power u) (net.rateSurrogateAux alloc₀.power)
+      hArg₁ hTot₁
+  have hEq₁ : net.delaySurrogate y (net.p2QuadAuxSafe alloc₀.power)
+        (net.rateSurrogateAux alloc₀.power) alloc₁.power alloc₁.cpuFreq =
+      net.augLagFun y (net.p2QuadAuxSafe alloc₀.power) (net.rateSurrogateAux alloc₀.power)
+        mult₁ ψ₁ alloc₁ :=
+    (augLagFun_eq_delaySurrogate_of_fixedPoint y (net.p2QuadAuxSafe alloc₀.power)
+      (net.rateSurrogateAux alloc₀.power) hψ₁ hFeas₁ hFix₁).symm
+  have hStep : net.augLagFun y (net.p2QuadAuxSafe alloc₀.power)
+        (net.rateSurrogateAux alloc₀.power) mult₁ ψ₁ alloc₁ ≤
+      net.augLagFun y (net.p2QuadAuxSafe alloc₀.power) (net.rateSurrogateAux alloc₀.power)
+        mult₁ ψ₁ alloc₀ :=
+    hMin hMem₀
+  have hUp₀ : net.augLagFun y (net.p2QuadAuxSafe alloc₀.power)
+        (net.rateSurrogateAux alloc₀.power) mult₁ ψ₁ alloc₀ ≤
+      net.delaySurrogate y (net.p2QuadAuxSafe alloc₀.power) (net.rateSurrogateAux alloc₀.power)
+        alloc₀.power alloc₀.cpuFreq :=
+    augLagFun_le_delaySurrogate_of_feasible y (net.p2QuadAuxSafe alloc₀.power)
+      (net.rateSurrogateAux alloc₀.power) hMult₁ hψ₁ hFeas₀
+  have hEq₀ : net.delaySurrogate y (net.p2QuadAuxSafe alloc₀.power)
+        (net.rateSurrogateAux alloc₀.power) alloc₀.power alloc₀.cpuFreq =
+      net.powerWeightedDelay y alloc₀.power alloc₀.cpuFreq :=
+    delaySurrogate_aux_eq_of_active hNet hy hP₀ alloc₀.cpuFreq (net.p2QuadAuxSafe alloc₀.power)
+      hRate₀ (fun u hu ↦ p2QuadAuxSafe_eq_p2QuadAux net alloc₀.power (hRate₀ u hu))
+  have hPowLe : net.powerWeightedDelay y alloc₁.power alloc₁.cpuFreq ≤
+      net.powerWeightedDelay y alloc₀.power alloc₀.cpuFreq :=
+    hLow.trans (hEq₁ ▸ hStep.trans (hUp₀.trans hEq₀.le))
+  rw [weightedDelayDeviation_eq_powerWeightedDelay_add_localDelay net alloc₁ y hXP₁,
+    weightedDelayDeviation_eq_powerWeightedDelay_add_localDelay net alloc₀ y hXP₀]
+  linarith
+
+/-- Sequence antitonicity for the full inner ALM + MM loop over `RadioComputeAlloc M N U`. -/
+theorem p2_alm_mm_antitone {net : MECNetwork M N K U} (hNet : net.IsWellFormed)
+    {y : OffloadingPlan M U} (hy : ∀ u : Fin U, ∀ j : Fin M, 0 ≤ y.edgeFrac u j)
+    (S : Set (RadioComputeAlloc M N U))
+    (alloc : ℕ → RadioComputeAlloc M N U)
+    (hallocS : ∀ m, alloc m ∈ S)
+    (hFeas : ∀ m, net.IsContinuousRelaxedFeasible (alloc m))
+    (hAct : ∀ m, net.IsActiveOffloadingPair (alloc m) y)
+    (mult : ℕ → AugLagMultipliers M N K U) (ψ : ℕ → ℝ)
+    (hψ : ∀ m, 0 < ψ (m + 1))
+    (hFix : ∀ m, net.augLagMultiplierUpdate (mult (m + 1)) (ψ (m + 1)) (alloc (m + 1)) =
+      mult (m + 1))
+    (hArg : ∀ m u, 0 < ∑ j : Fin M, y.edgeFrac u j →
+      ∀ n : Fin N, 0 < net.rateSurrogateArg (alloc (m + 1)).power
+        (net.rateSurrogateAux (alloc m).power) u n)
+    (hTot : ∀ m u, 0 < ∑ j : Fin M, y.edgeFrac u j →
+      0 < net.totalRateSurrogate (alloc (m + 1)).power
+        (net.rateSurrogateAux (alloc m).power) u)
+    (hMin : ∀ m, IsMinOn
+      (fun a ↦ net.augLagFun y (net.p2QuadAuxSafe (alloc m).power)
+        (net.rateSurrogateAux (alloc m).power) (mult (m + 1)) (ψ (m + 1)) a)
+      {a ∈ S | (∀ u : Fin U, ∀ j : Fin M, 0 < y.edgeFrac u j → 0 < a.cpuFreq u j) ∧
+        ∀ u : Fin U, 0 < ∑ j : Fin M, y.edgeFrac u j →
+          (∀ n : Fin N,
+            0 < net.rateSurrogateArg a.power (net.rateSurrogateAux (alloc m).power) u n) ∧
+          0 < net.totalRateSurrogate a.power (net.rateSurrogateAux (alloc m).power) u}
+      (alloc (m + 1))) :
+    Antitone (fun m ↦ net.weightedDelayDeviation (alloc m) y) :=
+  antitone_nat_of_succ_le fun m ↦
+    p2_alm_mm_step_le hNet hy S (hallocS m) (hallocS (m + 1)) (hFeas m) (hFeas (m + 1))
+      (hAct m) (hψ m) (hFix m) (hArg m) (hTot m) (hMin m)
+
+/-- Global convergence of the full inner ALM + MM sequence `m ↦ net.weightedDelayDeviation
+(alloc m) y` over `RadioComputeAlloc M N U` (including `X`, `P`, `F`, and dual fixed points
+`mult m`) to its infimum. -/
+theorem p2_alm_mm_tendsto {net : MECNetwork M N K U} (hNet : net.IsWellFormed)
+    {y : OffloadingPlan M U} (hy : net.IsOffloadingFeasible y)
+    (S : Set (RadioComputeAlloc M N U))
+    (alloc : ℕ → RadioComputeAlloc M N U)
+    (hallocS : ∀ m, alloc m ∈ S)
+    (hFeas : ∀ m, net.IsContinuousRelaxedFeasible (alloc m))
+    (hAct : ∀ m, net.IsActiveOffloadingPair (alloc m) y)
+    (mult : ℕ → AugLagMultipliers M N K U) (ψ : ℕ → ℝ)
+    (hψ : ∀ m, 0 < ψ (m + 1))
+    (hFix : ∀ m, net.augLagMultiplierUpdate (mult (m + 1)) (ψ (m + 1)) (alloc (m + 1)) =
+      mult (m + 1))
+    (hArg : ∀ m u, 0 < ∑ j : Fin M, y.edgeFrac u j →
+      ∀ n : Fin N, 0 < net.rateSurrogateArg (alloc (m + 1)).power
+        (net.rateSurrogateAux (alloc m).power) u n)
+    (hTot : ∀ m u, 0 < ∑ j : Fin M, y.edgeFrac u j →
+      0 < net.totalRateSurrogate (alloc (m + 1)).power
+        (net.rateSurrogateAux (alloc m).power) u)
+    (hMin : ∀ m, IsMinOn
+      (fun a ↦ net.augLagFun y (net.p2QuadAuxSafe (alloc m).power)
+        (net.rateSurrogateAux (alloc m).power) (mult (m + 1)) (ψ (m + 1)) a)
+      {a ∈ S | (∀ u : Fin U, ∀ j : Fin M, 0 < y.edgeFrac u j → 0 < a.cpuFreq u j) ∧
+        ∀ u : Fin U, 0 < ∑ j : Fin M, y.edgeFrac u j →
+          (∀ n : Fin N,
+            0 < net.rateSurrogateArg a.power (net.rateSurrogateAux (alloc m).power) u n) ∧
+          0 < net.totalRateSurrogate a.power (net.rateSurrogateAux (alloc m).power) u}
+      (alloc (m + 1))) :
+    Filter.Tendsto (fun m ↦ net.weightedDelayDeviation (alloc m) y)
+      Filter.atTop (nhds (⨅ m, net.weightedDelayDeviation (alloc m) y)) := by
+  have hAnti := p2_alm_mm_antitone hNet hy.edgeFrac_nonneg S alloc hallocS hFeas hAct
+    mult ψ hψ hFix hArg hTot hMin
+  refine tendsto_atTop_ciInf hAnti ?_
+  refine ⟨- ∑ k : Fin K, ∑ _ ∈ net.sliceUsers k, net.sliceWeight k * net.delayThreshold k, ?_⟩
+  rintro _ ⟨m, rfl⟩
+  have hRadio : net.IsRadioComputeFeasible (alloc m) :=
+    ((isDecoupledRadioComputeFeasible_iff_continuousRelaxed net (alloc m)).mpr (hFeas m)
+      ).toRadioComputeFeasible
+  exact weightedDelayDeviation_ge_of_feasible hNet ⟨hRadio, hy, hAct m⟩
+
+/-- An allocation `alloc₁` is reachable from `alloc₀` at fixed offloading plan `y` via a finite
+sequence of `K_in` inner Majorization-Minimization + Augmented Lagrangian steps (Algorithm 1
+lines 3–8) over `S`. -/
+@[expose]
+def MECNetwork.IsInnerAlmMmChain (net : MECNetwork M N K U)
+    (S : Set (RadioComputeAlloc M N U)) (y : OffloadingPlan M U)
+    (alloc₀ alloc₁ : RadioComputeAlloc M N U) : Prop :=
+  ∃ (K_in : ℕ) (a : Fin (K_in + 1) → RadioComputeAlloc M N U)
+    (mult : Fin K_in → AugLagMultipliers M N K U) (ψ : Fin K_in → ℝ),
+    a 0 = alloc₀ ∧ a (Fin.last K_in) = alloc₁ ∧
+    (∀ r, a r ∈ S) ∧
+    (∀ r, net.IsContinuousRelaxedFeasible (a r)) ∧
+    (∀ r : Fin K_in, ∀ u j, 0 < y.edgeFrac u j → 0 < (a r.succ).cpuFreq u j) ∧
+    (∀ r : Fin K_in, 0 < ψ r) ∧
+    (∀ r : Fin K_in, net.augLagMultiplierUpdate (mult r) (ψ r) (a r.succ) = mult r) ∧
+    (∀ r : Fin K_in, ∀ u, 0 < ∑ j : Fin M, y.edgeFrac u j →
+      ∀ n : Fin N, 0 < net.rateSurrogateArg (a r.succ).power
+        (net.rateSurrogateAux (a r.castSucc).power) u n) ∧
+    (∀ r : Fin K_in, ∀ u, 0 < ∑ j : Fin M, y.edgeFrac u j →
+      0 < net.totalRateSurrogate (a r.succ).power
+        (net.rateSurrogateAux (a r.castSucc).power) u) ∧
+    (∀ r : Fin K_in, IsMinOn
+      (fun q ↦ net.augLagFun y (net.p2QuadAuxSafe (a r.castSucc).power)
+        (net.rateSurrogateAux (a r.castSucc).power) (mult r) (ψ r) q)
+      {q ∈ S | (∀ u : Fin U, ∀ j : Fin M, 0 < y.edgeFrac u j → 0 < q.cpuFreq u j) ∧
+        ∀ u : Fin U, 0 < ∑ j : Fin M, y.edgeFrac u j →
+          (∀ n : Fin N, 0 < net.rateSurrogateArg q.power
+            (net.rateSurrogateAux (a r.castSucc).power) u n) ∧
+          0 < net.totalRateSurrogate q.power
+            (net.rateSurrogateAux (a r.castSucc).power) u}
+      (a r.succ))
+
+/-- Single outer cycle of Algorithm 1 without exact global `P2` minimizers: `y₁` solves convex
+subproblem `P1` over `net.p1FeasibleSet alloc₀`, and `alloc₁` is obtained from `alloc₀` via
+`MECNetwork.IsInnerAlmMmChain`. Both half-steps produce nonincreasing weighted delay deviation. -/
+theorem algorithm1_step_le {net : MECNetwork M N K U} (hNet : net.IsWellFormed)
+    (S : Set (RadioComputeAlloc M N U))
+    {alloc₀ alloc₁ : RadioComputeAlloc M N U} {y₀ y₁ : OffloadingPlan M U}
+    (h₀₀ : (alloc₀, y₀) ∈ net.problemFeasibleSet)
+    (h₀₁ : (alloc₀, y₁) ∈ net.problemFeasibleSet)
+    (hy₁ : IsMinOn (fun y ↦ net.weightedDelayDeviation alloc₀ y)
+      (net.p1FeasibleSet alloc₀) y₁)
+    (hChain : net.IsInnerAlmMmChain S y₁ alloc₀ alloc₁) :
+    net.weightedDelayDeviation alloc₁ y₁ ≤ net.weightedDelayDeviation alloc₀ y₁ ∧
+      net.weightedDelayDeviation alloc₀ y₁ ≤ net.weightedDelayDeviation alloc₀ y₀ := by
+  rw [mem_problemFeasibleSet, isProblemFeasible_iff] at h₀₀ h₀₁
+  rw [isMinOn_iff] at hy₁
+  have hP1 : net.weightedDelayDeviation alloc₀ y₁ ≤ net.weightedDelayDeviation alloc₀ y₀ :=
+    hy₁ y₀ ⟨h₀₀.2.1, h₀₀.2.2⟩
+  rcases hChain with ⟨K_in, a, mult, ψ, ha₀, haLast, haS, haFeas, haCpu, hψ, hFix, hArg, hTot,
+    hMin⟩
+  have hInd : ∀ (r : ℕ) (hr : r ≤ K_in),
+      net.weightedDelayDeviation (a ⟨r, Nat.lt_succ_of_le hr⟩) y₁ ≤
+        net.weightedDelayDeviation alloc₀ y₁ ∧
+      net.IsActiveOffloadingPair (a ⟨r, Nat.lt_succ_of_le hr⟩) y₁ := by
+    intro r
+    induction r with
+    | zero =>
+      intro hr
+      change net.weightedDelayDeviation (a 0) y₁ ≤ net.weightedDelayDeviation alloc₀ y₁ ∧
+        net.IsActiveOffloadingPair (a 0) y₁
+      rw [ha₀]
+      exact ⟨le_rfl, h₀₁.2.2⟩
+    | succ r ih =>
+      intro hr
+      have hr0 : r ≤ K_in := Nat.le_of_succ_le hr
+      obtain ⟨hLePrev, hActPrev⟩ := ih hr0
+      let k : Fin K_in := ⟨r, hr⟩
+      have hkCast : a k.castSucc = a ⟨r, Nat.lt_succ_of_le hr0⟩ := rfl
+      have hkSucc : a k.succ = a ⟨r + 1, Nat.lt_succ_of_le hr⟩ := rfl
+      have hStep := p2_alm_mm_step_le hNet h₀₁.2.1.edgeFrac_nonneg S (haS k.castSucc) (haS k.succ)
+        (haFeas k.castSucc) (haFeas k.succ) (hkCast ▸ hActPrev) (hψ k) (hFix k) (hArg k)
+        (hTot k) (hMin k)
+      have hActSucc : net.IsActiveOffloadingPair (a k.succ) y₁ := by
+        refine ⟨fun u hu ↦ ?_, haCpu k⟩
+        rw [userDataRate_eq_powerUserRate_of_continuousFeasible (haFeas k.succ) u]
+        have hP : ∀ u' n', 0 ≤ (a k.succ).power u' n' := fun u' n' ↦
+          ((haFeas k.succ).2.2.2.2.1 u' n').1
+        exact (hTot k u hu).trans_le
+          (totalRateSurrogate_le hNet hP (net.rateSurrogateAux (a k.castSucc).power) u
+            (hArg k u hu))
+      exact ⟨(hkSucc ▸ hStep).trans (hkCast ▸ hLePrev), hkSucc ▸ hActSucc⟩
+  have hLast := (hInd K_in le_rfl).1
+  have hEqLast : (⟨K_in, Nat.lt_succ_self K_in⟩ : Fin (K_in + 1)) = Fin.last K_in := rfl
+  rw [hEqLast, haLast] at hLast
+  exact ⟨hLast, hP1⟩
+
+/-- Antitonicity of Algorithm 1 under exact `P1` minimization and finite inner MM+ALM steps
+`MECNetwork.IsInnerAlmMmChain` on `P2` (without assuming exact global `P2` minimizers). -/
+theorem algorithm1_antitone {net : MECNetwork M N K U} (hNet : net.IsWellFormed)
+    (S : Set (RadioComputeAlloc M N U))
+    (alloc : ℕ → RadioComputeAlloc M N U) (y : ℕ → OffloadingPlan M U)
+    (hxy : ∀ m, (alloc m, y m) ∈ net.problemFeasibleSet)
+    (hxy' : ∀ m, (alloc m, y (m + 1)) ∈ net.problemFeasibleSet)
+    (hy_min : ∀ m, IsMinOn (fun y' ↦ net.weightedDelayDeviation (alloc m) y')
+      (net.p1FeasibleSet (alloc m)) (y (m + 1)))
+    (hChain : ∀ m, net.IsInnerAlmMmChain S (y (m + 1)) (alloc m) (alloc (m + 1))) :
+    Antitone (fun m ↦ net.weightedDelayDeviation (alloc m) (y m)) := by
+  refine antitone_nat_of_succ_le fun m ↦ ?_
+  have hStep := algorithm1_step_le hNet S (hxy m) (hxy' m) (hy_min m) (hChain m)
+  exact hStep.1.trans hStep.2
+
+/-- Global convergence of Algorithm 1 under exact `P1` minimization and finite inner MM+ALM
+steps `MECNetwork.IsInnerAlmMmChain` on `P2`: `m ↦ net.weightedDelayDeviation (alloc m) (y m)`
+is bounded below and converges to its infimum. -/
+theorem algorithm1_tendsto {net : MECNetwork M N K U} (hNet : net.IsWellFormed)
+    (S : Set (RadioComputeAlloc M N U))
+    (alloc : ℕ → RadioComputeAlloc M N U) (y : ℕ → OffloadingPlan M U)
+    (hxy : ∀ m, (alloc m, y m) ∈ net.problemFeasibleSet)
+    (hxy' : ∀ m, (alloc m, y (m + 1)) ∈ net.problemFeasibleSet)
+    (hy_min : ∀ m, IsMinOn (fun y' ↦ net.weightedDelayDeviation (alloc m) y')
+      (net.p1FeasibleSet (alloc m)) (y (m + 1)))
+    (hChain : ∀ m, net.IsInnerAlmMmChain S (y (m + 1)) (alloc m) (alloc (m + 1))) :
+    Filter.Tendsto (fun m ↦ net.weightedDelayDeviation (alloc m) (y m))
+      Filter.atTop (nhds (⨅ m, net.weightedDelayDeviation (alloc m) (y m))) := by
+  have hAnti := algorithm1_antitone hNet S alloc y hxy hxy' hy_min hChain
+  refine tendsto_atTop_ciInf hAnti ?_
+  refine ⟨- ∑ k : Fin K, ∑ _ ∈ net.sliceUsers k, net.sliceWeight k * net.delayThreshold k, ?_⟩
+  rintro _ ⟨m, rfl⟩
+  have hm := hxy m
+  rw [mem_problemFeasibleSet] at hm
+  exact weightedDelayDeviation_ge_of_feasible hNet hm
+
+end Algorithm1Convergence
 
 end Papers.arxiv_2101_03405

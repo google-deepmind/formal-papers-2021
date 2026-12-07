@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. P. Sowa, J. Fransson, "Solving the
-   Bose-Hubbard model in new ways", arXiv:2106.09324 (v1), https://arxiv.org/abs/2106.09324,
+   Bose-Hubbard model in new ways", arXiv:2106.09324 (v3), https://arxiv.org/abs/2106.09324,
    DOI: https://doi.org/10.22331/q-2022-06-02-728. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -32,7 +32,7 @@ This module formalizes the finite-dimensional subspace $F_N$, the truncated Bose
 number matrices, the single-particle restriction $F_N \cap \mathbb{H}_{\mathrm{SP}}^{\odot 1}$,
 the exact traces, the grand canonical partition function $Z$, its $C^\infty$ smoothness, and the
 5-point discrete Laplacian filter convergence from Subsections 2.1, 2.3, and Section 3 of A. P.
-Sowa and J. Fransson, *Solving the Bose-Hubbard model in new ways* (`arXiv:2106.09324v1`), under
+Sowa and J. Fransson, *Solving the Bose-Hubbard model in new ways* (`arXiv:2106.09324v3`), under
 standard Lean axioms.
 
 ## Source correspondence
@@ -40,7 +40,7 @@ standard Lean axioms.
 Corresponds to Subsection 2.1 (line 152), Subsection 2.3 (`subspace_F_N`, lines 193–201),
 Section 3 preamble (`Section_numerical`, lines 244–251), Subsection 3.1 (lines 254–266), and
 Subsection 3.2 (`Z_grand_canonical`, lines 269–297) of `Bose-Hubbard_NT_Quanta_onecolumn.tex`
-(`arXiv:2106.09324v1`).
+(`arXiv:2106.09324v3`).
 
 ## Formalization Notes
 

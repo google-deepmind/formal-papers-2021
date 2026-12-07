@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 This module formalizes the boundary-continuous extensions, Lemma 4.3, Lemma 4.5, and the
 two-dimensional formulas from Section 4 of M. Mateljević and N. Mutavdžić, *"The Boundary Schwarz
-lemma for harmonic and pluriharmonic mappings and some generalisations"* (`arXiv:2111.02384v1`,
+lemma for harmonic and pluriharmonic mappings and some generalisations"* (`arXiv:2111.02384v5`,
 source `SchNM_MM_Malay.tex`):
 
 1. Boundary-continuous extensions `harmonicExtremalUpperCl` and `hyperbolicExtremalUpperCl` on

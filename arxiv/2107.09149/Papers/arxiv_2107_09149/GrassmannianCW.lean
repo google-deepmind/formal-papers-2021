@@ -47,7 +47,7 @@ discrepancy counterexample, and an explicit unitary finite CW complex structure 
 
 ## Source correspondence
 
-Source file: `main_v3.tex` (`arXiv:2107.09149v3`):
+Source file: `main_v3.tex` (`arXiv:2107.09149v1`):
 - Section 2.1 (pp. 5–6, lines 320–324, `\label{SS:Grassmannian}`): `stdFlagSubspace`,
   `schubertPivot`, `schubertCell`, `schubertCellMap`, `grassmannianCWComplex`.
 

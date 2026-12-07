@@ -36,17 +36,16 @@ under standard Lean axioms.
 
 ## Main declarations
 
-* `Papers.«arxiv-2102.07699».lem_BES` — quantitative domination of $|a_j|$ by $|a_2|$ at scale
+* `Papers.arxiv_2102_07699.lem_BES` — quantitative domination of $|a_j|$ by $|a_2|$ at scale
   $s_* > s \cdot 2^{-6(L+1)}$ from weak positivity, symmetry, harmonicity on $B(1, 2s)$, and
   cutoff tail control in `ℝ≥0∞`.
-* `Papers.«arxiv-2102.07699».lem_BES_of_summable` — real-`tsum` specialization of `lem_BES` under
+* `Papers.arxiv_2102_07699.lem_BES_of_summable` — real-`tsum` specialization of `lem_BES` under
   explicit absolute summability.
 
 ## Source correspondence
 
-Formalizes the quantitative cumulant domination lemma (`\label{lem:BES}`) in Section 3
-(`\label{sec:Var-and-phi}`) of Michelen and Sahasrabudhe,
-*Anti-concentration of random variables from zero-free regions*, `arXiv:2102.07699`
+Formalizes the quantitative cumulant domination lemma (Lemma 9) in Section 3 of Michelen and
+Sahasrabudhe, *Anti-concentration of random variables from zero-free regions*, `arXiv:2102.07699`
 (*Discrete Analysis* 2022:13, `DOI: 10.19086/da.38590`).
 
 ## Formalization notes
@@ -1043,10 +1042,10 @@ private lemma lem_BES_large_eq_zero {s : ℝ} {L : ℕ} {u : ℂ → ℝ}
 
 /-! ### Quantitative Cumulant Domination (`lem_BES`) -/
 
-/-- Quantitative cumulant domination: if $u$ is weakly positive, conjugate-symmetric, and harmonic
-on $B(1, 2s)$ ($s > 0$) and its normalized cumulants satisfy the tail bound
-$\sum_{j > L} |a_j| s^j \leq \sum_{j = 2}^L |a_j| s^j$ for $L > 2$ (with `tsum` guarded in
-`ℝ≥0∞`), then there exists $s_* > s \cdot 2^{-6(L+1)}$ such that
+/-- Lemma 9 (Section 3): quantitative cumulant domination. If $u$ is weakly
+positive, conjugate-symmetric, and harmonic on $B(1, 2s)$ ($s > 0$) and its normalized cumulants
+satisfy the tail bound $\sum_{j > L} |a_j| s^j \leq \sum_{j = 2}^L |a_j| s^j$ for $L > 2$
+(with `tsum` guarded in `ℝ≥0∞`), then there exists $s_* > s \cdot 2^{-6(L+1)}$ such that
 $s_*^{j-2} |a_j| \leq |a_2|$ for all $j \geq 2$. -/
 theorem lem_BES {s : ℝ} {L : ℕ} {u : ℂ → ℝ}
     (hs : 0 < s) (hL : 2 < L)

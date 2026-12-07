@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Erich Cavalcanti, "Feynman Amplitudes in Periodically Compactified Spaces -- Spin 0",
-arXiv:2105.14425 (v1), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
+arXiv:2105.14425 (v2), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -21,7 +21,7 @@ import Papers.arxiv_2105_14425.SymanzikTwoTrees
 Explicit Symanzik polynomials `U` and `V`, loop quadratic matrix `M`, adjugate matrix `A`, loop
 linear vector `B`, and sectorized `(s, t)` / barred representations for the second two-loop 1PI
 propagator diagram (`ball2Graph`) and the three-loop 1PI propagator diagram (`pokeballGraph`) in
-periodically compactified `g φ³` theory (`arXiv:2105.14425v1`, Section 5), proved under standard
+periodically compactified `g φ³` theory (`arXiv:2105.14425v2`, Section 5), proved under standard
 Lean axioms without subset enumeration.
 
 ## Main declarations
@@ -57,7 +57,7 @@ Lean axioms without subset enumeration.
 
 ## Source correspondence
 
-`CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v1`):
+`CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v2`):
 - Section 5 (``):
   - Second two-loop 1PI diagram (``, ``, lines 750–788):
     `ball2Graph`, `symanzikU_ball2Graph`, `symanzikV_ball2Graph`, `loopMatrix_ball2Graph`,

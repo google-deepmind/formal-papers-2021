@@ -21,7 +21,7 @@ public import PaperLib.Topology.Compactness.FeeblyCompact
 
 This module formalizes the foundational notions, preliminary observations, and ultra-Fréchet
 definitions from Alan Dow and Klaas Pieter Hart, *"$\mathsf{PFA}$ and $\omega_1$-free compact
-spaces"*, `arXiv:2104.13698v2` (*Acta Mathematica Hungarica*, 2022):
+spaces"*, `arXiv:2104.13698v3` (*Acta Mathematica Hungarica*, 2022):
 
 1. **Section 1 preliminaries (`main.tex`, lines 121–160)**:
    - Neighborhood-closure characterization of $\omega_1$-sequence convergence in regular spaces
@@ -79,7 +79,7 @@ spaces"*, `arXiv:2104.13698v2` (*Acta Mathematica Hungarica*, 2022):
 
 ## Source correspondence
 
-In `main.tex` (`arXiv:2104.13698v2`):
+In `main.tex` (`arXiv:2104.13698v3`):
 
 - Section 1, *Converging $\omega_1$-sequences* (lines 126–147):
   `tendsto_omegaOne_iff_eventually_mem_closure`,

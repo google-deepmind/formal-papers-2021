@@ -27,7 +27,7 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 # `H²(a, b; ℂ)` Sobolev Spaces and Stepanov Weighted Hardy Inequality
 
 Formalization of `H²` interval predicates and Stepanov's Muckenhoupt-type weighted Hardy
-inequality (`\label{PSBKV26}`, `\eqref{PSBKV28}`) from Section 3 (`\label{PLBKV}`) of Fathi
+inequality (`Lemma 3.1`, `(3.1)`) from Section 3 of Fathi
 Hassine, *Stabilization for Euler-Bernoulli beam equation with a local degenerated Kelvin-Voigt
 damping* (`arXiv:2111.06431v1`, `Beam_KV.tex`), together with
 canonical bridges to `Sobolev.W22Complex` and `TwoWeightHardy.FiniteInterval`.
@@ -41,7 +41,7 @@ canonical bridges to `Sobolev.W22Complex` and `TwoWeightHardy.FiniteInterval`.
   `IsInH2Interval.of_eqOn`).
 * `Papers.«arxiv-2111.06431».stepanov_hardy_necessary`, `stepanov_hardy_sufficient`,
   `stepanov_hardy_sufficient_dual`, `stepanov_two_mul_counterexample`,
-  `stepanov_swapped_limits_counterexample` (`\label{PSBKV26}`, `\eqref{PSBKV28}`): necessity and
+  `stepanov_swapped_limits_counterexample` (`Lemma 3.1`, `(3.1)`): necessity and
   sufficiency (`C ≤ 4 * K`) of the Muckenhoupt condition on `(0, L)`, explicit counterexamples
   against `C ≤ 2 * K` (`ρ₁ x = x ^ (-2 : ℝ)`, `ρ₂ x = 1`, `f s = s ^ (-2 / 5 : ℝ)`) and against
   the swapped integration limits `(0, L - x)` vs `(L - x, L)` (`ρ₁ = 1`, `ρ₂ x = x ^ 2`), together
@@ -51,7 +51,7 @@ canonical bridges to `Sobolev.W22Complex` and `TwoWeightHardy.FiniteInterval`.
 
 ## Formalization notes
 
-* Lemma `\ref{PSBKV26}` (`arXiv:2111.06431v1`, Section 3, `Beam_KV.tex:312`) states `K ≤ C ≤ 2K`
+* Lemma 3.1 (`arXiv:2111.06431v1`, Section 3, `Beam_KV.tex:312`) states `K ≤ C ≤ 2K`
   instead of the sharp Muckenhoupt bound `K ≤ C ≤ 4K` (disproved by
   `stepanov_two_mul_counterexample`) and writes the swapped integration limits
   `(∫_0^{L-x} ρ₁) (∫_{L-x}^L ρ₂⁻¹)` for `Tf(x) = ∫_0^x f(s) ds` instead of
@@ -82,7 +82,7 @@ theorem isInH2Interval_def (a b : ℝ) (f : ℝ → ℂ) :
     IsInH2Interval a b f = (TauCeti.IsInH1Interval a b f ∧ TauCeti.IsInH1Interval a b (deriv f)) :=
   rfl
 
-@[simp, grind =] theorem isInH2Interval_iff :
+@[grind =] theorem isInH2Interval_iff :
     IsInH2Interval a b f ↔ TauCeti.IsInH1Interval a b f ∧ TauCeti.IsInH1Interval a b (deriv f) :=
   Iff.rfl
 
@@ -136,16 +136,8 @@ theorem IsInH2Interval.neg (hf : IsInH2Interval a b f) : IsInH2Interval a b (-f)
 theorem IsInH2Interval.const_smul (hf : IsInH2Interval a b f) (c : ℂ) :
     IsInH2Interval a b (c • f) := by
   refine ⟨hf.1.const_smul c, ?_⟩
-  have hsmul : deriv (c • f) = c • deriv f := by
-    ext x; by_cases hfx : DifferentiableAt ℝ f x
-    · exact deriv_const_smul c hfx
-    · by_cases hc : c = 0
-      · subst hc; simp
-      · have hcf : ¬ DifferentiableAt ℝ (c • f) x := fun h ↦ hfx <| by
-          simpa only [inv_smul_smul₀ hc] using h.const_smul c⁻¹
-        rw [deriv_zero_of_not_differentiableAt hcf, Pi.smul_apply,
-          deriv_zero_of_not_differentiableAt hfx, smul_zero]
-  rw [hsmul]; exact hf.2.const_smul c
+  rw [show deriv (c • f) = c • deriv f from funext fun _ ↦ deriv_const_smul_field c f]
+  exact hf.2.const_smul c
 
 theorem IsInH2Interval.add_of_differentiableAt_endpoints (hab : a < b)
     (hf : IsInH2Interval a b f) (hg : IsInH2Interval a b g)

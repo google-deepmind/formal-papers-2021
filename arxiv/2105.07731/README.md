@@ -1,14 +1,16 @@
-# Connectivity of 1d Random Geometric Graphs (`arXiv:2105.07731v1`)
+# Connectivity of 1d Random Geometric Graphs (`arXiv:2105.07731v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 This directory contains a Lean 4 formalization, proved under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`), of *Connectivity of 1d random geometric graphs* by Alexander P.
-Kartun-Giles, Kostas Koufos, and Nicolas Privault (`arXiv:2105.07731v1`).
+Kartun-Giles, Kostas Koufos, and Nicolas Privault (`arXiv:2105.07731v2`).
 
 ## Formalization Notes
 
 The notes below record four minor statement discrepancies observed while formalizing *Connectivity of 1d
 random geometric graphs* by Alexander P. Kartun-Giles, Kostas Koufos, and Nicolas Privault
-(`arXiv:2105.07731v1`, `1d.tex`), together with the corresponding
+(`arXiv:2105.07731v2`, `1d.tex`), together with the corresponding
 Lean counterexamples on the paper's canonical carriers and the sharp amended statements proved in
 `namespace Papers.arxiv_2105_07731`.
 
@@ -16,7 +18,7 @@ Lean counterexamples on the paper's canonical carriers and the sharp amended sta
 
 ### 1. Boundary Cases $k = 1$ and $k = 2$: Strict Edge Threshold and Intensity Factor $\lambda$
 
-- **Source location**: `arXiv:2105.07731v1`, `1d.tex` lines 231, 553, and 623 (Section 2.2
+- **Source location**: `arXiv:2105.07731v2`, `1d.tex` lines 231, 553, and 623 (Section 2.2
   and the proofs of Theorems 1 and 2).
 - **Note**:
   1. In lines 229 and 305, the edge set of the one-dimensional hard random geometric graph is
@@ -52,7 +54,7 @@ Lean counterexamples on the paper's canonical carriers and the sharp amended sta
 
 ### 2. Lower Bound $k \ge 3$ in Theorem 2 (Eq. (2.7))
 
-- **Source location**: `arXiv:2105.07731v1`, `1d.tex` lines 242–250 (Section 2.2,
+- **Source location**: `arXiv:2105.07731v2`, `1d.tex` lines 242–250 (Section 2.2,
   Theorem 2, Eq. (2.7)).
 - **Note**: Theorem 1 (Eq. (2.6)) assumes $k \ge 3$, whereas Theorem 2
   states "Let $k \ge 2$" for the general coefficient-extraction formula
@@ -85,7 +87,7 @@ Lean counterexamples on the paper's canonical carriers and the sharp amended sta
 
 ### 3. Unit Hypercells and Index Order in the Hypervolume Formula (Eq. (3.8))
 
-- **Source location**: `arXiv:2105.07731v1`, `1d.tex` lines 398–400 (Section 3.2.2,
+- **Source location**: `arXiv:2105.07731v2`, `1d.tex` lines 398–400 (Section 3.2.2,
   Eq. (3.8)).
 - **Note**: Given a lattice path $\Pi_{k-1} \in \mathcal{P}(\mathcal{M}_{k-1})$, Section
   3.2.2 defines $\pi_{u,v}(\Pi_{k-1})$ to be a sequence of $m_u$ integers each at most $m_v$
@@ -121,7 +123,7 @@ Lean counterexamples on the paper's canonical carriers and the sharp amended sta
 
 ### 4. Inner Summation Lower Limit When $0 \in S$ in the Restricted Partition Series (Eq. (3.20))
 
-- **Source location**: `arXiv:2105.07731v1`, `1d.tex` lines 453–458 (Section 3.3,
+- **Source location**: `arXiv:2105.07731v2`, `1d.tex` lines 453–458 (Section 3.3,
   Eq. (3.20)).
 - **Note**: For a finite set of nonnegative integers $S$, Eq. (3.20) writes
   $$\sum_{r=0}^\infty u^r \sum_{n=r}^{r \max(S)} p_S(n, r) q^n = \prod_{k \in S} \frac{1}{1 - u q^k}.$$
@@ -150,14 +152,14 @@ Lean counterexamples on the paper's canonical carriers and the sharp amended sta
 - **Title**: *Connectivity of 1d random geometric graphs*
 - **Author(s)**: Alexander P. Kartun-Giles, Kostas Koufos, Nicolas Privault
 - **Copyright**: Copyright © 2021 Alexander P. Kartun-Giles, Kostas Koufos, Nicolas Privault (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.07731 (`arXiv:2105.07731v1`); arXiv math.CO (2021)
+- **Source**: https://arxiv.org/abs/2105.07731 (`arXiv:2105.07731v2`); arXiv math.CO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-The preprint `arXiv:2105.07731v1` investigates the distribution and probability generating function
+The preprint `arXiv:2105.07731v2` investigates the distribution and probability generating function
 of the number $\sigma_k$ of $k$-hop paths connecting the boundary endpoints $0$ and $1$ in the
 one-dimensional hard random geometric graph $G(V, E)$ on $V = \mathcal{P}_\lambda \cup \{0, 1\}$,
 where $\mathcal{P}_\lambda \subset [0, 1]$ is a homogeneous Poisson point process of intensity
@@ -176,7 +178,7 @@ equals the discrete hypervolume $V(\Pi_{k-1})$ enclosed beneath the path.
 
 All mathematical definitions, intermediate combinatorial and geometric identities, main theorems,
 three-hop Gaussian $q$-binomial corollaries, and the worked $k = 4$ $[4 \times 4 \times 4]$ example
-of `arXiv:2105.07731v1` are formalized inside `namespace Papers.arxiv_2105_07731` under standard
+of `arXiv:2105.07731v2` are formalized inside `namespace Papers.arxiv_2105_07731` under standard
 Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`), with zero imported megatheorems
 and zero unproved or open-conjecture hypotheses:
 
@@ -190,14 +192,14 @@ and zero unproved or open-conjecture hypotheses:
   $k \ge 2$ is outside the paper's scope (left by the authors to future work); Appendix A of the
   preprint consists of illustrative Monte Carlo Mathematica simulation code rather than additional
   theorems.
-- Four minor statement discrepancies in `arXiv:2105.07731v1` ($k = 1, 2$ boundary parameters,
+- Four minor statement discrepancies in `arXiv:2105.07731v2` ($k = 1, 2$ boundary parameters,
   the $k \ge 2$ vs. $k \ge 3$ lower bound in Theorem 2, swapped indices in Eq. (3.8), and the
   inner summation lower limit when $0 \in S$ in Eq. (3.20)) are documented with compiling Lean
   counterexamples and sharp amended statements in `## Formalization Notes`.
 
 ## Section-to-Module Mapping
 
-| Source Section (`1d.tex`, `arXiv:2105.07731v1`) | Lean Module | Key Formalized Results |
+| Source Section (`1d.tex`, `arXiv:2105.07731v2`) | Lean Module | Key Formalized Results |
 |:--- |:--- |:--- |
 | §2.1, §3.2, §3.4, §4.1.3 (Eqs. (2.1)–(2.4), (3.2)–(3.14), (3.23)–(3.30), (4.9)) | `LatticePaths.lean` | `hyperrectLattice`, `stepLatticePaths`, `boxLatticePaths`, `card_boxLatticePaths`, `faceProjection`, `ferrersSeq`, `partMult`, `seqDot`, `cellsUnderPath`, `pathVolume`, `restrictedPartSeq`, `pathVolume_eq_seqDot`, `card_filter_initProjection_faceProjection`, `examplePath4`, `degeneracy_examplePath4` |
 | §3.3, §4.2 (Eqs. (3.15)–(3.22), (4.10)–(4.12)) | `GeneratingSeries.lean` | `coeffExtract`, `partitionCount`, `partsPartitionCount`, `restrictedPartitionCount`, `hasProd_euler_partition_series`, `coeffExtract_bivariate_parts_series`, `coeffExtract_restricted_partition_series`, `qBinom_eq_prod_div_prod`, `qBinom_eq_sum_restrictedPartitionCount`, `coeffExtract_prod_negBinom_field` |

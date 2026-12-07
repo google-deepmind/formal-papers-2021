@@ -8,7 +8,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ajil Jalal, Marius Arvinte, Giannis Daras,
    Eric Price, Alexandros G. Dimakis, Jonathan I. Tamir, "Robust Compressed Sensing MRI with
-   Deep Generative Priors", arXiv:2108.01368 (v1), https://arxiv.org/abs/2108.01368. Original
+   Deep Generative Priors", arXiv:2108.01368 (v2), https://arxiv.org/abs/2108.01368. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ import TauCeti.Probability.Distributions.Gaussian.Affine
 
 This module formalizes optimal `W_∞` coupling attainment on Polish spaces, the jointly measurable
 Gaussian linear posterior kernel, and Lemma B.4 (`\label{lemma: ajil3}`, Appendix B.1,
-`main.tex:974-989`) of Jalal et al. (`arXiv:2108.01368v1`):
+`main.tex:974-989`) of Jalal et al. (`arXiv:2108.01368v2`):
 
 * `exists_isCoupling_ae_dist_le_of_wassersteinEDist_top_le`: whenever `W_∞(R, P) ≤ ε` between
   probability measures on a Polish pseudometric space, there exists a coupling `Γ` of `R` and `P`

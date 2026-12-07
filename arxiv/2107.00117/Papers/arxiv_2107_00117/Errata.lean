@@ -25,11 +25,11 @@ This module formalizes four genuine-carrier counterexamples to compiled statemen
   `erratum_add_horizonCone_ne_closure`.
 - **Erratum 2** (`main.tex` line 447, Section 2):
   `erratum_lem_l1_reversed_ineq`, `erratum_lem_l1_not_equiv`.
-- **Erratum 3** (`main.tex` lines 1202 and 1225, Section 4.2,
-  `\label{p:K-included-in-dual-cone-of-hatK_F}` and `\label{c:K-included-in-minus-polar-cone}`):
+- **Erratum 3** (`main.tex` lines 1202 and 1225, Section 4.2.1,
+  Proposition 36 and Corollary 37):
   `erratum3Cone`, `erratum3Map`, `kEpigraph_erratum3_eq_closedConvexHull`,
   `erratum_prop_K_subset_dualCone_hatKF`, `erratum_cor_K_subset_dualCone_self`.
-- **Erratum 4** (`main.tex` line 1767, Section 4.4.5, `\label{prop:Spec}` part a):
+- **Erratum 4** (`main.tex` line 1767, Section 4.4.5, Proposition 53 part a):
   `erratum_prop_spec_polar_sign`.
 - **Non-vacuity witnesses** (Sections 2–4.2 and Section 5): `nonnegCone2`, `quadMap2`, `sumFun2`,
   `nonvacuity_kEpigraph_eq_closedConvexHull`, `nonvacuity_composite_convexity_tfae`.
@@ -38,8 +38,8 @@ This module formalizes four genuine-carrier counterexamples to compiled statemen
 
 - `arXiv:2107.00117v1`, Section 2 (lines 431 and 443–455).
 - `arXiv:2107.00117v1`, Section 4.2 (lines 1202–1232,
-  `\label{p:K-included-in-dual-cone-of-hatK_F}` and `\label{c:K-included-in-minus-polar-cone}`).
-- `arXiv:2107.00117v1`, Section 4.4.5 (line 1767, `\label{prop:Spec}` part a).
+  Proposition 36 and Corollary 37).
+- `arXiv:2107.00117v1`, Section 4.4.5 (line 1767, Proposition 53 part a).
 - `arXiv:2107.00117v1`, Sections 2–4.2 and Section 5 (joint-satisfiability witnesses).
 
 ## Formalization Notes

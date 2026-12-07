@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Qingqing Wu, Xiaobo Zhou, Robert Schober,
    "IRS-Assisted Wireless Powered NOMA: Do We Really Need Different Phase Shifts in DL and UL?",
-   arXiv:2102.08739 (v1), https://arxiv.org/abs/2102.08739. Original paper copyright (c) 2021
+   arXiv:2102.08739 (v4), https://arxiv.org/abs/2102.08739. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 
 Formalization of Section II (`System Model and Problem Formulation`, equations `(1)`--`(4)`) of
 Qingqing Wu, Xiaobo Zhou, and Robert Schober, *IRS-Assisted Wireless Powered NOMA: Do We Really
-Need Different Phase Shifts in DL and UL?* (arXiv:2102.08739v1), in Lean with standard axioms.
+Need Different Phase Shifts in DL and UL?* (arXiv:2102.08739v4), in Lean with standard axioms.
 
 ## Main declarations
 
@@ -52,7 +52,7 @@ Need Different Phase Shifts in DL and UL?* (arXiv:2102.08739v1), in Lean with st
 ## Source correspondence
 
 Corresponds to Section II (`System Model and Problem Formulation`, lines 258--319) of
-`IRS_WPCN_NOMA2_two_column_arXive.tex` (`arXiv:2102.08739v1`):
+`IRS_WPCN_NOMA2_two_column_arXive.tex` (`arXiv:2102.08739v4`):
 - Section II-A, eq. `(1)` (`\label{eq3}`): `IsUnitPhase`, `reflectMatrix`, `cascadeChannel`,
   `effectiveChannel`, `harvestedEnergy`.
 - Section II-A, eqs. `(2)`--`(3)` (`\label{eq6}`): `userThroughput`, `sumThroughput`,

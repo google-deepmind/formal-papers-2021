@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jonas Berx, Joseph O. Indekeu, "The BLUES
    function method applied to partial differential equations and analytic approximants for
-   interface growth under shear", arXiv:2103.08356 (v1), https://arxiv.org/abs/2103.08356, DOI:
+   interface growth under shear", arXiv:2103.08356 (v4), https://arxiv.org/abs/2103.08356, DOI:
    https://doi.org/10.1103/PhysRevResearch.3.033113. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -24,10 +24,10 @@ import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
 /-!
-# Counterexamples for Compiled Formula Discrepancies in `arXiv:2103.08356v1`
+# Counterexamples for Compiled Formula Discrepancies in `arXiv:2103.08356v4`
 
 Provides concrete, genuine-carrier counterexamples under all standing assumptions of Berx and
-Indekeu (`arXiv:2103.08356v1`) demonstrating the seven algebraic and typographical discrepancies
+Indekeu (`arXiv:2103.08356v4`) demonstrating the seven algebraic and typographical discrepancies
 in compiled equations of `BLUESPDE21JulyResub.tex`:
 
 1. **Nonlinear Black–Scholes first BLUES approximant (`eq:black_scholes_blues_approximants`,

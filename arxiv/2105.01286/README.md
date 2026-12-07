@@ -1,10 +1,12 @@
-# Operator Splitting for Adaptive Radiation Therapy with Nonlinear Health Dynamics (`arXiv:2105.01286v1`)
+# Operator Splitting for Adaptive Radiation Therapy with Nonlinear Health Dynamics (`arXiv:2105.01286v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 A complete Lean 4 formalization of the mathematical models, convexity and relaxation theorems, sequential convex programming (concave–convex procedure) algorithm, soft-constrained model predictive control (MPC) framework, distributed ADMM operator-splitting algorithm, initialization heuristic, and clinical/illustrative benchmark instances from:
 
 > Anqi Fu, Lei Xing, and Stephen Boyd,
 > *"Operator Splitting for Adaptive Radiation Therapy with Nonlinear Health Dynamics"*,
-> [`arXiv:2105.01286v1`](https://arxiv.org/abs/2105.01286) (2021).
+> [`arXiv:2105.01286v2`](https://arxiv.org/abs/2105.01286) (2021).
 
 All declarations live inside `namespace Papers.arxiv_2105_01286` and are verified with zero `sorry`s under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
@@ -23,13 +25,13 @@ All declarations live inside `namespace Papers.arxiv_2105_01286` and are verifie
 
 ## Mathematical Scope & Verification
 
-- **Scope**: Formalizes all mathematical definitions, formulations (Problems (4), (5), (11), (12), (13), (14)), algorithmic iterations (Algorithms 4.1 and 6.1, and Section 5.1 receding-horizon MPC), theoretical propositions and convergence guarantees, and numerical problem instances (Section 4.2 and Section 6.3 Table 1) from `arXiv:2105.01286v1`. Numerical solver timings, empirical trajectory plots, and Python package API usage in Section 7 (``) are outside the mathematical theorem scope.
+- **Scope**: Formalizes all mathematical definitions, formulations (Problems (4), (5), (11), (12), (13), (14)), algorithmic iterations (Algorithms 4.1 and 6.1, and Section 5.1 receding-horizon MPC), theoretical propositions and convergence guarantees, and numerical problem instances (Section 4.2 and Section 6.3 Table 1) from `arXiv:2105.01286v2`. Numerical solver timings, empirical trajectory plots, and Python package API usage in Section 7 (``) are outside the mathematical theorem scope.
 - **Axioms**: Every theorem and lemma is verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero custom or megatheorem axioms (see `## Axioms`).
-- **Formalization notes**: Three minor mathematical discrepancies identified in `arXiv:2105.01286v1`—together with formal counterexamples and adjusted formulations—are documented in `## Formalization Notes`.
+- **Formalization notes**: Three minor mathematical discrepancies identified in `arXiv:2105.01286v2`—together with formal counterexamples and adjusted formulations—are documented in `## Formalization Notes`.
 
 ## Formalization Notes
 
-The notes below record mathematical discrepancies identified in Anqi Fu, Lei Xing, and Stephen Boyd, *"Operator Splitting for Adaptive Radiation Therapy with Nonlinear Health Dynamics"* (`arXiv:2105.01286v1`), along with their formal counterexamples and adjusted formulations in `Papers.arxiv_2105_01286`.
+The notes below record mathematical discrepancies identified in Anqi Fu, Lei Xing, and Stephen Boyd, *"Operator Splitting for Adaptive Radiation Therapy with Nonlinear Health Dynamics"* (`arXiv:2105.01286v2`), along with their formal counterexamples and adjusted formulations in `Papers.arxiv_2105_01286`.
 
 ---
 
@@ -71,8 +73,8 @@ The notes below record mathematical discrepancies identified in Anqi Fu, Lei Xin
 - **Title**: *Operator Splitting for Adaptive Radiation Therapy with Nonlinear Health Dynamics*
 - **Creators / Authors**: Anqi Fu, Lei Xing, Stephen Boyd
 - **Copyright**: Copyright © 2021 Anqi Fu, Lei Xing, Stephen Boyd
-- **Source Identifier & URL**: `arXiv:2105.01286v1` — <https://arxiv.org/abs/2105.01286>
+- **Source Identifier & URL**: `arXiv:2105.01286v2` — <https://arxiv.org/abs/2105.01286>
 - **License**: Creative Commons Attribution 4.0 International (CC BY 4.0) — <https://creativecommons.org/licenses/by/4.0/> (legal code: <https://creativecommons.org/licenses/by/4.0/legalcode>)
 - **Disclaimer of Warranties**: Pursuant to CC BY 4.0 §5 (<https://creativecommons.org/licenses/by/4.0/legalcode#s5>), the source material and this adaptation are provided as-is without warranties of any kind.
-- **Adaptation Notice**: This Lean 4 formalization and accompanying documentation are an AI-generated adaptation derived from `arXiv:2105.01286v1` in which the paper's definitions, theorems, algorithms, and examples were translated into formal Lean 4 specifications and machine-checked proofs.
+- **Adaptation Notice**: This Lean 4 formalization and accompanying documentation are an AI-generated adaptation derived from `arXiv:2105.01286v2` in which the paper's definitions, theorems, algorithms, and examples were translated into formal Lean 4 specifications and machine-checked proofs.
 - **Non-Endorsement**: No endorsement of this adaptation by Anqi Fu, Lei Xing, Stephen Boyd, or any affiliated institution is implied.

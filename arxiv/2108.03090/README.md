@@ -1,12 +1,14 @@
-# Path Classification by Stochastic Linear Recurrent Neural Networks (`arXiv:2108.03090v1`)
+# Path Classification by Stochastic Linear Recurrent Neural Networks (`arXiv:2108.03090v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization (under standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`)
 of Wiebke Bartolomaeus, Youness Boutaib, Sandra Nestler, and Holger Rauhut,
-*Path classification by stochastic linear recurrent neural networks* (`arXiv:2108.03090v1`).
+*Path classification by stochastic linear recurrent neural networks* (`arXiv:2108.03090v2`).
 
 ## Formalization Notes
 
-1. **Section 4.2 (Asymptotic scaling limit as $\alpha \to +\infty$, `arXiv:2108.03090v1`)**:
+1. **Section 4.2 (Asymptotic scaling limit as $\alpha \to +\infty$, `arXiv:2108.03090v2`)**:
    In the limit $\lim_{\alpha \to +\infty} \widehat{R}(H_{\alpha u, \omega, \alpha b})$, if a sample
    point $(x_i, v_i)$ lies directly on the decision hyperplane ($\langle \nu_{x_i, u}, \omega\rangle + b = 0$),
    its expected loss remains $\Phi(0) = 1/2$ for all $\alpha > 0$ rather than converging to $0$.
@@ -19,7 +21,7 @@ of Wiebke Bartolomaeus, Youness Boutaib, Sandra Nestler, and Holger Rauhut,
      strict separation), and verified counterexample
      `Papers.arxiv_2108_03090.counterexample_scale_u_b_boundary`.
 
-2. **Section 4.3 (Theorem 4.2, `arXiv:2108.03090v1`)**:
+2. **Section 4.3 (Theorem 4.2, `arXiv:2108.03090v2`)**:
    * **Normalization of $\omega$**: When the ERM problem is stated over arbitrary nonzero readout
      vectors $\omega \neq 0$ with $|b| \le \Theta$ (without the unit-norm constraint $\|\omega\|_2 = 1$),
      taking $\omega_k = \frac{1}{k+1} e_1 \to 0$ with $u = 0$, $b = 1$, and label $v = 1$ satisfies
@@ -47,7 +49,7 @@ of Wiebke Bartolomaeus, Youness Boutaib, Sandra Nestler, and Holger Rauhut,
 - **Title**: *Path classification by stochastic linear recurrent neural networks*
 - **Author(s)**: Wiebke Bartolomaeus, Youness Boutaib, Sandra Nestler, Holger Rauhut
 - **Copyright**: Copyright © 2021 Wiebke Bartolomaeus, Youness Boutaib, Sandra Nestler, Holger Rauhut (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.03090 (`arXiv:2108.03090v1`); DOI: https://doi.org/10.1186/s13662-022-03686-9; arXiv stat.ML (2021)
+- **Source**: https://arxiv.org/abs/2108.03090 (`arXiv:2108.03090v2`); DOI: https://doi.org/10.1186/s13662-022-03686-9; arXiv stat.ML (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -55,7 +57,7 @@ of Wiebke Bartolomaeus, Youness Boutaib, Sandra Nestler, and Holger Rauhut,
 ## Scope
 
 * **Scope**: Formalizes all mathematical definitions, propositions, theorems, corollaries, and
-  analytical gradient formulas across Sections 2–5 of `arXiv:2108.03090v1`, including the
+  analytical gradient formulas across Sections 2–5 of `arXiv:2108.03090v2`, including the
   stochastic linear RNN SDE solution and uniqueness (`Section 2.1`, `Section 3.1`), terminal
   multivariate Gaussian distribution and closed-form expected 0-1 loss
   (`Proposition 3.4`), Rademacher generalization inequality (`Theorem 3.7`),

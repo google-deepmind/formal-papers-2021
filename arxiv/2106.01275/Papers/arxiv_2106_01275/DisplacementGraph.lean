@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Heather Switzer, Andreas Stathopoulos, Eloy
    Romero, Jesse Laeuchli, Kostas Orginos, "Probing for the Trace Estimation of a Permuted
-   Matrix Inverse Corresponding to a Lattice Displacement", arXiv:2106.01275 (v1),
+   Matrix Inverse Corresponding to a Lattice Displacement", arXiv:2106.01275 (v2),
    https://arxiv.org/abs/2106.01275. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 This module formalizes the displaced lattice neighborhood geometry, stencil greedy coloring
 algorithms, and permuted nearest-neighbor matrix support and diagonal annihilation of Section 3
-(``, ``) of `arXiv:2106.01275v1`:
+(``, ``) of `arXiv:2106.01275v2`:
 
 - **Displaced neighborhoods (``, ``)**: `dispNeighborhood`
   $N^d(x, p, k) = \{y : \|y - (x + p)\|_1 \le k\} \cup \{y : \|y - (x - p)\|_1 \le k\}$ on
@@ -56,7 +56,7 @@ algorithms, and permuted nearest-neighbor matrix support and diagonal annihilati
 
 ## Source correspondence
 
-- `Sections/Probing_w_Displacements.tex` (`arXiv:2106.01275v1`):
+- `Sections/Probing_w_Displacements.tex` (`arXiv:2106.01275v2`):
   `` (lines 12–69), ``, ``,
   `` (lines 71–96).
 - `Algorithms/ColoringAlg.tex`: ``.

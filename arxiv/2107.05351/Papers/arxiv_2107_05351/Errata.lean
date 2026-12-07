@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zahed Shahmoradi, Taewoo Lee,
-   "Optimality-Based Clustering: An Inverse Optimization Approach", arXiv:2107.05351 (v1),
+   "Optimality-Based Clustering: An Inverse Optimization Approach", arXiv:2107.05351 (v3),
    https://arxiv.org/abs/2107.05351, DOI: https://doi.org/10.1016/j.orl.2021.12.012. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -19,7 +19,7 @@ public import Papers.arxiv_2107_05351.MIPBounds
 This module constructs concrete well-posed finite-dimensional counterexamples demonstrating the
 necessity of each repair formalized in `Models`, `SolutionStructure`, `MIPFormulations`, and
 `MIPBounds` relative to the literal compiled statements of Shahmoradi and Lee,
-*Optimality-Based Clustering: An Inverse Optimization Approach* (`arXiv:2107.05351v1`). Every
+*Optimality-Based Clustering: An Inverse Optimization Approach* (`arXiv:2107.05351v3`). Every
 instance satisfies `ClusteringProblem.IsWellPosed` (boundedness, irredundant half-space
 representation with nonempty strict interior and uniquely active facets, and rowwise $L^1$ unit
 normalization).
@@ -54,7 +54,7 @@ All declarations live in `Papers.arxiv_2107_05351.OptimalityClustering`:
 
 ## Source correspondence
 
-Counterexamples correspond to Shahmoradi & Lee (`arXiv:2107.05351v1`):
+Counterexamples correspond to Shahmoradi & Lee (`arXiv:2107.05351v3`):
 - Eq. (4): `eq_StabClust_literal_counterexample`.
 - Corollary 3: `corollary_same_constraints_literal_counterexample`.
 - Eq. (7k): `scLB_constraint_dim_mismatch`.

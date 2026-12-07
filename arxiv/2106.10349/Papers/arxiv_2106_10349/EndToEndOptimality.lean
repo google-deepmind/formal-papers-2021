@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chris Cameron, Jason Hartford, Taylor
-   Lundy, Kevin Leyton-Brown, "The Perils of Learning Before Optimizing", arXiv:2106.10349 (v1),
+   Lundy, Kevin Leyton-Brown, "The Perils of Learning Before Optimizing", arXiv:2106.10349 (v2),
    https://arxiv.org/abs/2106.10349. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ public import Papers.arxiv_2106_10349.Defs
 
 End-to-end optimality theorems and worst-case two-stage versus end-to-end gap corollaries under
 standard Lean axioms for Cameron, Hartford, Lundy, and Leyton-Brown (*The Perils of Learning
-Before Optimizing*, `arXiv:2106.10349v1`).
+Before Optimizing*, `arXiv:2106.10349v2`).
 
 ## Main declarations
 - `thm_e2e_opt_min_cost_flow_general`, `thm_e2e_opt_min_cost_flow`: end-to-end optimality for
@@ -36,11 +36,11 @@ Before Optimizing*, `arXiv:2106.10349v1`).
 
 ## Source correspondence
 Corresponds to `main.tex` (`\ref{thm:e2e-opt}` and Section 3
-Corollary in `arXiv:2106.10349v1`) and `appendix.tex` (proofs of
+Corollary in `arXiv:2106.10349v2`) and `appendix.tex` (proofs of
 `\ref{thm:e2e-opt}` parts (i), (ii), and (iii)).
 
 ## Formalization Notes
-Section 3 Corollary (iii) (`main.tex:219` in `arXiv:2106.10349v1`) writes $\Omega(e/(1-e)) < 0$
+Section 3 Corollary (iii) (`main.tex:219` in `arXiv:2106.10349v2`) writes $\Omega(e/(1-e)) < 0$
 instead of $e / (e - 1) > 1$ (Agrawal et al. 2012, Example 3); `cor_poc_e2e_monotone_submodular`
 proves the exact limit $1 / C \to e / (e - 1)$ (see `README.md#formalization-notes`).
 -/

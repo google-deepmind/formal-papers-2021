@@ -20,7 +20,7 @@ import Mathlib.Topology.Order.IntermediateValue
 # Generalized Relay Placement and Unequal-Power Single-IRS Capacity Scaling
 
 This module formalizes Footnote 2 (`you_WCL.tex:350`) of Zhenyu Kang, Changsheng You, and Rui
-Zhang, *IRS-Aided Wireless Relaying: Optimal Deployment and Capacity Scaling*, `arXiv:2105.08495v1`
+Zhang, *IRS-Aided Wireless Relaying: Optimal Deployment and Capacity Scaling*, `arXiv:2105.08495v2`
 (`you_WCL.tex`) for unequal transmit powers $(P_{\mathrm{S}},
 P_{\mathrm{R}})$ and general intermediate relay placement $x_{\mathrm{R}} \in (0, 2L)$, together
 with rate-balancing placement and single-IRS capacity scaling laws.

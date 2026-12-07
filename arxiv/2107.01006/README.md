@@ -1,13 +1,15 @@
-# G. N. Chebotarev (1954), "On the Problem of Resolvents" (`arXiv:2107.01006v1`)
+# G. N. Chebotarev (1954), "On the Problem of Resolvents" (`arXiv:2107.01006v2`)
 
-Lean 4 formalization of Alexander J. Sutherland's English translation (`arXiv:2107.01006v1`) of
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Alexander J. Sutherland's English translation (`arXiv:2107.01006v2`) of
 G. N. Chebotarev's 1954 paper *On the Problem of Resolvents* (*Uchenye Zapiski Kazanskogo
 Gosudarstvennogo Universiteta*, 1954).
 
 ## Formalization Notes
 
 The notes below record mathematical statement and proof-step discrepancies encountered while
-formalizing Alexander J. Sutherland's English translation (`arXiv:2107.01006v1`,
+formalizing Alexander J. Sutherland's English translation (`arXiv:2107.01006v2`,
 `main.tex`) of G. N. Chebotarev's 1954 paper *On the Problem of
 Resolvents*. As noted in the Translator's Note (`main.tex:228–229`):
 
@@ -15,7 +17,7 @@ Resolvents*. As noted in the Translator's Note (`main.tex:228–229`):
 > the text have not been fixed. The errors in question come from considering intersections in
 > affine spaces instead of in projective spaces."*
 
-Each item below cites the exact passage in `arXiv:2107.01006v1`, describes the mathematical issue
+Each item below cites the exact passage in `arXiv:2107.01006v2`, describes the mathematical issue
 and its projective/separable formulation, and points to a compiling Lean 4 counterexample inside
 `namespace Papers.arxiv_2107_01006`.
 
@@ -23,7 +25,7 @@ and its projective/separable formulation, and points to a compiling Lean 4 count
 
 ### 1. Homogeneous vs. Fixed-Leading-Coefficient Affine Tschirnhaus Coordinates
 
-- **Source location**: `arXiv:2107.01006v1`, `main.tex:229, 238, 252–270, 274`.
+- **Source location**: `arXiv:2107.01006v2`, `main.tex:229, 238, 252–270, 274`.
 - **Source statement**: Equations (2) (`main.tex:238`) and the proof of the unnumbered Proposition
   (`main.tex:267`) write the Tschirnhaus substitution in the affine chart
   $y = t_0 + t_1 x + \dots + t_{n-2} x^{n-2} + x^{n-1}$ with leading coefficient $t_{n-1} = 1$,
@@ -48,7 +50,7 @@ and its projective/separable formulation, and points to a compiling Lean 4 count
 
 ### 2. Separability and Tschirnhaus Admissibility in the Normalized-Form Proposition
 
-- **Source location**: `arXiv:2107.01006v1`, `main.tex:250, 252–270` (Definition of $s$-parameter
+- **Source location**: `arXiv:2107.01006v2`, `main.tex:250, 252–270` (Definition of $s$-parameter
   resolvent and unnumbered Proposition).
 - **Source statement**: The unnumbered Proposition (`main.tex:252–255`) asserts that if the degrees
   of secondary resolvents are unrestricted, any $s$-parameter resolvent
@@ -80,7 +82,7 @@ and its projective/separable formulation, and points to a compiling Lean 4 count
 
 ### 3. Affine vs. Projective Hyperplane and Plane Slices in Lemma 2.1 and Lemma 2.2
 
-- **Source location**: `arXiv:2107.01006v1`, `main.tex:229, 307–315` (Lemma 2.1) and
+- **Source location**: `arXiv:2107.01006v2`, `main.tex:229, 307–315` (Lemma 2.1) and
   `main.tex:317–347` (Lemma 2.2).
 - **Source proof steps**:
   1. In the proof of Lemma 2.1 (`main.tex:312`), two quadratic cones in $3k$-space are intersected
@@ -116,14 +118,14 @@ and its projective/separable formulation, and points to a compiling Lean 4 count
 - **Title**: *G.N. Chebotarev's "On the Problem of Resolvents"* (compiled title: *On the Problem of Resolvents*, English translation of G. N. Chebotarev, 1954)
 - **Author(s)**: Alexander J. Sutherland (English translation; original Russian work by G. N. Chebotarev, 1954)
 - **Copyright**: Copyright © 2021 Alexander J. Sutherland (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.01006 (`arXiv:2107.01006v1`); arXiv math.HO (2021)
+- **Source**: https://arxiv.org/abs/2107.01006 (`arXiv:2107.01006v2`); arXiv math.HO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Formalized version**: `arXiv:2107.01006v1` (the latest arXiv version).
+- **Formalized version**: `arXiv:2107.01006v2` (the latest arXiv version).
 - **Mathematical scope**: Over an arbitrary characteristic-zero ground field $k$ (`[Field k] [CharZero k]`), this directory formalizes:
   1. The general monic degree-$n$ equation $f(x) = x^n + a_1 x^{n-1} + \dots + a_n = 0$ over $k(a_1, \dots, a_n)$ (`GenCoeffField`, `genericPoly`), its full symmetric Galois group $S_n$ (`genericPoly_hasFullSymmetricGaloisGroup`), Tschirnhaus transformations, and the homogeneity of the transformed coefficients $C_1, \dots, C_n$ of degrees $1, \dots, n$ (`isHomogeneous_tschirnhausCoeffForm`).
   2. Recursive $s$-parameter resolvent towers (`HasDirectParamResolvent`, `AdmitsParamResolvent`) and the unnumbered Proposition (`main.tex:252–270`) reducing any $s$-parameter resolvent to the normalized form $y^n + C_{n-s} y^s + \dots + C_{n-1} y + 1 = 0$ when secondary-resolvent degrees are unrestricted (`admitsNormalizedParamResolvent_of_admitsParamResolvent`).
@@ -137,7 +139,7 @@ and its projective/separable formulation, and points to a compiling Lean 4 count
 
 All declarations reside in `namespace Papers.arxiv_2107_01006` across the modules under `Papers/arxiv_2107_01006/`.
 
-| Source item (`main.tex`, `arXiv:2107.01006v1`) | Lean module | Main declarations |
+| Source item (`main.tex`, `arXiv:2107.01006v2`) | Lean module | Main declarations |
 |:--- |:--- |:--- |
 | Setup & Eqs. (1)–(2), homogeneity of $C_1, \dots, C_n$ (lines 230–248) | `Defs.lean` | `GenCoeffField`, `genericPoly`, `tschirnhausPoly`, `affineTschirnhausPoly`, `tschirnhausCoeff`, `tschirnhausCoeffForm`, `eval_tschirnhausCoeffForm`, `isHomogeneous_tschirnhausCoeffForm` |
 | Definition of $s$-parameter resolvent & Eq. (3) normalized form (lines 250–255) | `Defs.lean` | `HasDirectParamResolvent`, `HasNormalizedParamResolvent`, `AdmitsParamResolvent`, `AdmitsNormalizedParamResolvent` |

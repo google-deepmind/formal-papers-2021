@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alexander P. Kartun-Giles, Kostas Koufos,
-   Nicolas Privault, "Connectivity of 1d random geometric graphs", arXiv:2105.07731 (v1),
+   Nicolas Privault, "Connectivity of 1d random geometric graphs", arXiv:2105.07731 (v2),
    https://arxiv.org/abs/2105.07731. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ import Mathlib.Tactic.Module
 This module develops under standard Lean axioms the multidimensional lattice-path combinatorics,
 face and prefix projections, Ferrers partition sequences, enclosed hypervolumes, recursive
 restricted partition sequences, and exact fiber-degeneracy product formulas underlying the
-enumeration of multi-hop paths in one-dimensional random geometric graphs (`arXiv:2105.07731v1`).
+enumeration of multi-hop paths in one-dimensional random geometric graphs (`arXiv:2105.07731v2`).
 
 ## Main declarations (`namespace Papers.arxiv_2105_07731`)
 - `hyperrectLattice`, `stdBasisStep`, `stepLatticePaths`, `boxLatticePaths`,
@@ -39,7 +39,7 @@ enumeration of multi-hop paths in one-dimensional random geometric graphs (`arXi
 - `card_filter_initProjection_faceProjection`, `card_filter_initProjection_faceProjection_succ`,
   `examplePath4`, `degeneracy_examplePath4`.
 
-## Source correspondence (`1d.tex`, `arXiv:2105.07731v1`)
+## Source correspondence (`1d.tex`, `arXiv:2105.07731v2`)
 - Eq. (2.1) (`1d.tex:204-206`), Definition 3.1 (`1d.tex:340-343`), Definition 3.2
   (`1d.tex:344-350`), Eq. (3.4) (`1d.tex:358-361`): `hyperrectLattice`, `stdBasisStep`,
   `stepLatticePaths`, `boxLatticePaths`, `mem_boxLatticePaths_iff_ofList_eq`,

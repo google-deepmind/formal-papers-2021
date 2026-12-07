@@ -44,7 +44,7 @@ characteristic different from `2`, under standard Lean axioms:
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_06797
 
@@ -287,8 +287,9 @@ theorem isAbelian_of_idealCenter_lt_of_codim2 [FiniteDimensional F L]
         obtain ⟨r, rfl⟩ := Submodule.mem_span_singleton.mp hvw
         rcases eq_or_ne r 0 with rfl | hr
         · simp
-        · exact absurd (by simpa [smul_smul, inv_mul_cancel₀ hr] using
-            (idealCenter M).smul_mem r⁻¹ hvZ) hw_not_Z
+        · have hsm := (idealCenter M).smul_mem r⁻¹ hvZ
+          rw [smul_smul, inv_mul_cancel₀ hr, one_smul] at hsm
+          exact absurd hsm hw_not_Z
       have hd := Submodule.finrank_sup_add_finrank_inf_eq (idealCenter M).toSubmodule (F ∙ w)
       rw [hdisj, finrank_bot, add_zero, finrank_span_singleton hw0] at hd
       omega
@@ -407,7 +408,7 @@ theorem beta_eq_of_isNilpotent_of_alpha_codim_two [FiniteDimensional F L]
     barnes_finrank_of_isNilpotent_of_isCoatom hnil hM₀max
   obtain ⟨M, rfl, hM_codim⟩ : ∃ M : Ideal F L, M.toSubalgebra = M₀ ∧
       Module.finrank F ↥M.toSubmodule + 1 = Module.finrank F L :=
-    ⟨barnes_ideal_of_isNilpotent_of_isCoatom hnil hM₀max, rfl, hM₀_codim⟩
+    ⟨barnesIdealOfIsNilpotentOfIsCoatom hnil hM₀max, rfl, hM₀_codim⟩
   obtain ⟨A, hA_ab, hAM, hAidealM, hAdim⟩ :=
     exists_isAbelian_ideal_of_subalgebra_codim_one hchar hA₀ab hA₀M₀ (M := M.toSubalgebra)
       (by rw [Ideal.toSubalgebra_toSubmodule]; omega)

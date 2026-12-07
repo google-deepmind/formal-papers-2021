@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shuo Li, "Zeckendorf expansion, Dirichlet
-   series and infinite series involving the infinite Fibonacci word", arXiv:2106.05672 (v1),
+   series and infinite series involving the infinite Fibonacci word", arXiv:2106.05672 (v2),
    https://arxiv.org/abs/2106.05672. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Tactic.FinCases
 
 This module develops the morphic-word and automatic-sequence bridges for Shuo Li,
 *Zeckendorf expansion, Dirichlet series and infinite series involving the infinite Fibonacci word*
-(`arXiv:2106.05672v1`), in Lean with standard axioms, building directly on the canonical
+(`arXiv:2106.05672v2`), in Lean with standard axioms, building directly on the canonical
 `PaperLib` theories:
 
 * `FreeMonoid.IsInfiniteFixedPoint`, `FreeMonoid.IsProlongableAt`, `FreeMonoid.morphicFixedPoint`
@@ -57,20 +57,20 @@ This module develops the morphic-word and automatic-sequence bridges for Shuo Li
 
 ## Source correspondence
 
-* `arXiv:2106.05672v1`, Section 1 (line 74): finite-alphabet morphic sequences (`IsMorphicSeq`),
+* `arXiv:2106.05672v2`, Section 1 (line 74): finite-alphabet morphic sequences (`IsMorphicSeq`),
   uniformly morphic / automatic sequences (`IsUniformMorphicSeq`), the Thue–Morse sequence
   (`TauCeti.thueMorse`, `isUniformMorphicSeq_thueMorse`), and the infinite Fibonacci word
   (`fibMorphism`, `List.fibonacciWord`, `fibWord`).
-* `arXiv:2106.05672v1`, Section 3 (line 177 and Remark 1, line 247): fixed-point characterization
+* `arXiv:2106.05672v2`, Section 3 (line 177 and Remark 1, line 247): fixed-point characterization
   of `List.fibonacciWord`, the morphic sequence OEIS A270788 (`oeisA270788Morphism`, `oeisA270788`),
   and its coding onto `List.fibonacciWord` (`fibonacciWord_eq_coding_oeisA270788ZeroIdx`).
-* `arXiv:2106.05672v1`, Section 5.1 (line 411): fixed-point characterization of `(r(n))_{n ∈ ℕ⁺}`
+* `arXiv:2106.05672v2`, Section 5.1 (line 411): fixed-point characterization of `(r(n))_{n ∈ ℕ⁺}`
   under `0 ↦ 0, 1`, `1 ↦ -1`, `-1 ↦ 0, 1` (`seqRMorphism`, `seqRZeroIdx`) and its finite-alphabet
   coding from OEIS A270788 (`seqRZeroIdx_eq_coding_oeisA270788ZeroIdx`, `isMorphicSeq_seqRZeroIdx`).
 
 ## Formalization Notes
 
-In `arXiv:2106.05672v1`, Section 1 (line 74) and Section 3 (line 177) write the generating morphism
+In `arXiv:2106.05672v2`, Section 1 (line 74) and Section 3 (line 177) write the generating morphism
 of the infinite Fibonacci word with swapped rules `0 ↦ 0` and `1 ↦ 0, 1`. Under that literal
 substitution (`swappedFibMorphism`), the unique infinite fixed point is the constant `false` (`0`)
 sequence (`isInfiniteFixedPoint_swappedFibMorphism_iff`). All subsequent automata, OEIS

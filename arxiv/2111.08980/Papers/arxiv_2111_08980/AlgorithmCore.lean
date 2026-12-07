@@ -16,7 +16,7 @@ public import Papers.arxiv_2111_08980.SpanEquiv
 # Core Graph-Span Algorithms and Correctness Proofs (`arXiv:2111.08980`)
 
 This module formalizes the core computable algorithms and exact correctness proofs for Section 5
-of Banič and Taranenko, *Span of a Graph: Keeping the Safety Distance* (`arXiv:2111.08980v3`,
+of Banič and Taranenko, *Span of a Graph: Keeping the Safety Distance* (`arXiv:2111.08980v5`,
 DMTCS 25:1, 2023). Complexity instrumentation (`TimeM`) and Turing-machine polynomial-time
 certificates are provided in `Papers.arxiv_2111_08980.Algorithm` and
 `Papers.arxiv_2111_08980.AlgorithmPolyTime`.
@@ -39,7 +39,7 @@ certificates are provided in `Papers.arxiv_2111_08980.Algorithm` and
 
 ## Source correspondence
 
-Corresponds to `dmtcs-final.tex` (`arXiv:2111.08980v3`):
+Corresponds to `dmtcs-final.tex` (`arXiv:2111.08980v5`):
 - Section 5 (`dmtcs-final.tex`, lines 715–791):
   Algorithm 1 (`algCheckWalkD`, lines 719–754), Theorem `thm:algD` (lines 756–764),
   Algorithm 2 (`algSpan`, lines 766–782), and Theorem `thm:algComputeSpan` (lines 784–790).

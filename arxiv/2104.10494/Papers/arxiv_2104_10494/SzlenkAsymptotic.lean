@@ -20,8 +20,8 @@ import Papers.arxiv_2104_10494.SzlenkTrees
 # Sections 2.2–2.3: Szlenk Index, Property `(*)`, and Asymptotic `ℓ_∞^n` / `ℓ_1^n`
 
 Formalizes Sections 2.2 and 2.3 of Yoël Perreau, *On the embeddability of countably branching
-bundle graphs into dual spaces* (`arXiv:2104.10494v1`), under standard Lean axioms together with
-the external Krivine–Rosenthal finite block-basis theorem (`NormedSpace.exists_lp_blockBasis`, via
+bundle graphs into dual spaces* (`arXiv:2104.10494v1`), proved under standard Lean axioms (using
+James and Krivine–Rosenthal finite block nondistortability proved in `PaperLib` via
 `AsymptoticLp.lean` for Theorems 2.5–2.7):
 
 1. **Theorem 2.5** (`inWeakStarAsymptoticStructureExact_ellInfty_of_omega_lt_szlenkIndex`): for

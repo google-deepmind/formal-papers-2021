@@ -1,5 +1,7 @@
 # Reduced Order Model Predictive Control for Parametrized Parabolic Partial Differential Equations (`arXiv:2111.00597`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of the mathematical theory, algorithms, and PDE model formulations from
 Saskia Dietze and Martin A. Grepl, *"Reduced Order Model Predictive Control for Parametrized
 Parabolic Partial Differential Equations"* (`arXiv:2111.00597v2`, updated `2022-10-25`, compiled
@@ -20,14 +22,15 @@ together with its adjusted formulation in the main formalization.
 ### 1. Missing Factor of `2` on the Terminal Observation Weight `σ₂²` in Lemma 2.6 and Proposition 2.7
 
 - **Compiled locations (`arXiv:2111.00597v2`)**:
-  - `rb_mpc_arxiv.tex`, Section 2.2.2, Lemma 2.6, eq. (54) (line 774), and consequently
-    Proposition 2.7, eqs. (55)–(56) (lines 786–805).
-  - Source proof fragment `AuxLem_OptErrAdj_Proof.tex`, eq. (112), lines 37–54.
+  - `rb_mpc_arxiv.tex`, Section 2.2.2, Lemma 2.6, eq. (56) (line 774), and consequently
+    Proposition 2.7, eqs. (57) and (59) (lines 786–805).
+  - Source proof fragment `AuxLem_OptErrAdj_Proof.tex`, eq. (118) (lines 36–39; unnumbered summary
+    inequality at lines 52–55).
 - **Note**:
-  In eq. (54) (`rb_mpc_arxiv.tex`, line 774), the terminal state-error contribution inside
+  In eq. (56) (`rb_mpc_arxiv.tex`, line 774), the terminal state-error contribution inside
   `Δ_N^{p,*,k}(μ)` is stated with coefficient `σ₂² / 2`:
   $$\Delta^{p,\ast,k}_N(\mu) = \left(\frac{2\tau}{\alpha_{\mathrm{LB}}}\sum_{k'=k}^K \|r_p^{k'}\|_{Y'}^2 + \left(\frac{2C_D^4 \sigma_1^2}{\alpha_{\mathrm{LB}}^2} + \frac{\sigma_2^2}{2}\right)\left(\Delta_N^{y,\ast,K}(\mu)\right)^2\right)^{1/2}.$$
-  However, in the proof (`AuxLem_OptErrAdj_Proof.tex`, eq. (112), lines 37–38), Young's
+  However, in the proof (`AuxLem_OptErrAdj_Proof.tex`, eq. (118), lines 37–38), Young's
   inequality on `2 σ₂ (e_y^K, e_p^K)_D` yields `σ₂² |e_y^K|_D² + |e_p^K|_D²`, and absorbing
   `|e_p^K|_D² ≤ m(e_p^K, e_p^K)` cancels only the coefficient `1` on the left-hand side of
   `2 m(e_p^K, e_p^K)` (leaving `m(e_p^1, e_p^1)` unhalved), so the coefficient of `(e_y^K, e_y^K)_D`
@@ -53,8 +56,8 @@ together with its adjusted formulation in the main formalization.
 ### 2. Backward Euler Time-Stepping Does Not Commute with Exponential Time-Scaling in Section 4.2
 
 - **Compiled locations (`arXiv:2111.00597v2`)**:
-  `rb_mpc_arxiv.tex`, Section 4.2, Proposition 4.1 (eq. (77)), cost identity eq. (81), and
-  Proposition 4.2 (eqs. (82)–(83)) (lines 1223–1282).
+  `rb_mpc_arxiv.tex`, Section 4.2, Proposition 4.1 (eq. (83)), cost identity eq. (87), and
+  Proposition 4.2 (eqs. (88)–(89)) (lines 1223–1282).
 - **Note**:
   In continuous time (Section 4.1), substituting `ŷ_e(t) = e^{-δ t} y_e(t)` transforms
   `(d/dt) m(y_e, v) + a(y_e, v) = b(u_e, v)` into `(d/dt) m(ŷ_e, v) + (a + δ m)(ŷ_e, v) = b(û_e, v)`.
@@ -65,7 +68,7 @@ together with its adjusted formulation in the main formalization.
   which differs from standard Backward Euler for `(P)` whenever `δ > 0` and `τ > 0` (since
   `e^{δ τ} ≠ 1 + δ τ`). Consequently, when `(y*, u*)` and `(y_N*, u_N*)` denote solutions of the
   untransformed Backward Euler problems `(P)` and `(P_N)` rather than exponential reconstructions
-  from `(\hat{P})` and `(\hat{P}_N)`, eqs. (77), (81), (82), and (83) fail even when all transformed
+  from `(\hat{P})` and `(\hat{P}_N)`, eqs. (83), (87), (88), and (89) fail even when all transformed
   reduced residuals vanish.
 - **Counterexamples (`Papers/arxiv_2111_00597/Errata.lean`)**:
   On the 2D Gårding-coercive instance (`δ = 1`, `τ = 1`, `K = 1`, `Y_N = ℝ ∙ e₀`, `y₀ = 0 ∈ Y_N`,
@@ -82,7 +85,7 @@ together with its adjusted formulation in the main formalization.
   Defining `(y*, u*)` and `(y_N*, u_N*)` by exponential reconstruction from `(\hat{P})` and
   `(\hat{P}_N)` (satisfying the rescaled Backward Euler scheme `rescaled_stateSolution_iff`) restores
   exact equality `J(y*, u*) = \hat{J}(\hat{y}*, \hat{u}*)` and all error bounds in Proposition 4.1
-  and Proposition 4.2, eqs. (82)–(83) (`DiscreteWeaklyCoercive.lean`:
+  and Proposition 4.2, eqs. (88)–(89) (`DiscreteWeaklyCoercive.lean`:
   `weakCostFunctional_expScale_eq_tvCostFunctional`, `expControlError_le_deltaControl`,
   `reconstructedOptimalValue_sub_le_tvDeltaOptCostConstrained`,
   `abs_reconstructedOptimalValue_sub_le_tvDeltaOptCostUnconstrained`).
@@ -90,7 +93,7 @@ together with its adjusted formulation in the main formalization.
 ### 3. Convective Velocity Sign vs. Boundary Conditions in the Section 5.2 Welding Process
 
 - **Compiled locations (`arXiv:2111.00597v2`)**:
-  `rb_mpc_arxiv.tex`, Section 5.2, eq. (91), eq. (93), and the welding plate sketch (lines 1563–1635).
+  `rb_mpc_arxiv.tex`, Section 5.2, eq. (97), eq. (99), and the welding plate sketch (lines 1563–1635).
 - **Note**:
   In Section 5.2, the domain is `Ω = (0, 5) × (0, 1)` with homogeneous Dirichlet boundary condition on
   `Γ_D = {5} × (0, 1)`, homogeneous Neumann boundary condition on the remaining three sides `Γ_N`
@@ -98,7 +101,7 @@ together with its adjusted formulation in the main formalization.
   `Pe = 3.65 > 0` (`u(5, x₂) = 0`, `w_1 = +Pe`). Integrating `(v ∂_{x₁} v)` along `x₁ ∈ (0, 5)` gives
   `∫_0^5 Pe v ∂_{x₁} v dx₁ = -(Pe / 2) v(0, x₂)² ≤ 0`. Thus `(1/2)(a(u, v; 1) + a(v, u; 1))` can be
   strictly negative on nonzero functions vanishing on `Γ_D`, violating both positive-definiteness of
-  `(·, ·)_Y` and the coercivity lower bound `α_LB = min(μ₁, 1)` (eq. (93)). (Notice that in the
+  `(·, ·)_Y` and the coercivity lower bound `α_LB = min(μ₁, 1)` (line 1576). (Notice that in the
   plate-fixed coordinates of the welding plate domain, a laser moving right at `+Pe` corresponds to
   material flowing left through the frame at `w = [-Pe, 0]^T`, or else homogeneous Dirichlet BCs on
   the inflow boundary `{0} × (0, 1)`.)
@@ -116,19 +119,35 @@ together with its adjusted formulation in the main formalization.
 ### 4. Horizon-Switching Lyapunov Compatibility and Loop Guard in Algorithm 3
 
 - **Compiled locations (`arXiv:2111.00597v2`)**:
-  `rb_mpc_arxiv.tex`, Section 3.3, Algorithm 3 (`AdaptiveRbMpc.lean`).
+  `rb_mpc_arxiv.tex`, Section 3.3, Algorithm 3 (lines 956–958 and 1001–1040; `AdaptiveRbMpc.lean`,
+  `Errata.lean`).
 - **Note**:
   When the prediction horizon $K_i$ selected by Algorithm 3 varies across closed-loop MPC steps $i$,
   telescoping the one-step relaxed dynamic programming inequality from Proposition 3.3 or
   Proposition 3.4 along the closed-loop trajectory requires comparing the finite-horizon optimal
   value $J_{K_{i+1}}^\ast(y_{i+1})$ at step $i+1$ with $J_{K_i}^\ast(y_{i+1})$ at step $i$. In
   `adaptiveRbMpcUC_trajectory_stability` and `adaptiveRbMpcC_trajectory_stability`, this requirement
-  is stated explicitly as the horizon-switching Lyapunov compatibility hypothesis `hcompat`
-  (which holds automatically whenever the horizon is fixed, or when $\sigma_2 = 0$ and the chosen
-  horizon sequence is non-increasing, as proved in `optimalValue_mono_horizon_of_sigma2_zero`).
+  is stated explicitly as the horizon-switching Lyapunov compatibility hypothesis `hcompat`.
   Additionally, `adaptiveWhileLoop_eq` models the literal `while K <= K_max` loop guard written in
   Algorithm 3 (which increments `K` up to `K_max + 1` if no horizon in `{1, ..., K_max}` meets
   the threshold, whereas `adaptiveHorizonOrMax` caps the fallback at `K_max`).
+- **Counterexample (`Papers/arxiv_2111_00597/Errata.lean`)**:
+  `counterexample_adaptiveHorizon_without_hcompat` shows that `hcompat` cannot be removed in general:
+  on the non-degenerate 1D coercive instance `adaptiveErrataOcp` (`τ = 1`, `σ₁ = 2`, `σ₂ = 0`,
+  `λ = 1`, `ω_min = 1 / 25`, `K_max = 2`, `y₀ = 1`, `y_d(3) = 5`), `adaptiveHorizon` selects
+  $K_0 = 1$, $K_1 = 2$, and $K_i = 1$ ($i \ge 2$), all other hypotheses of
+  `adaptiveRbMpcUC_trajectory_stability` hold, yet `hcompat` fails at step $i = 0$
+  ($J_{K_0}^\ast(y_1) < J_{K_1}^\ast(y_1)$) and the trajectory suboptimality inequality
+  $\omega J_\infty \le V_0$ fails strictly (`ENNReal.ofReal V₀ < ENNReal.ofReal ω * infiniteCost`).
+- **Formalized `hcompat`-free specializations (`Papers/arxiv_2111_00597/AdaptiveRbMpc.lean`)**:
+  In the two regimes where horizon switching is compatible automatically, `hcompat` is discharged and
+  omitted:
+  - Constant selected horizon: `adaptiveRbMpcC_trajectory_stability_constHorizon` and
+    `adaptiveRbMpcUC_trajectory_stability_constHorizon`.
+  - Non-increasing selected horizon with $\sigma_2 = 0$:
+    `adaptiveRbMpcC_trajectory_stability_nonincreasing_of_sigma2_zero` and
+    `adaptiveRbMpcUC_trajectory_stability_nonincreasing_of_sigma2_zero` (via
+    `optimalValue_mono_horizon_of_sigma2_zero`).
 
 ## Source & Attribution
 
@@ -159,19 +178,20 @@ together with its adjusted formulation in the main formalization.
   - Sections 1.5, 3, and 5.1.3 (`MpcStability`, `AdaptiveRbMpc`): infinite-horizon cost
     $J_\infty$ valued in `ℝ≥0∞`, Proposition 1.8 suboptimality and global asymptotic stability,
     multi-step relaxed DPP stability, exponential controllability bounds, Propositions 3.3 & 3.4
-    suboptimality degree bounds, and Algorithm 3 adaptive horizon search and trajectory stability.
+    suboptimality degree bounds, and Algorithm 3 adaptive horizon search and trajectory stability
+    (including `hcompat`-free constant-horizon and non-increasing $\sigma_2 = 0$ specializations).
   - Section 4.2 (`TimeVaryingOcp`, `TimeVaryingErrorBounds`, `DiscreteWeaklyCoercive`): time-varying
     coercive problem $(\hat{P})$ and $(\hat{P}_N)$, a posteriori optimal control/state/adjoint/cost
-    error bounds, discrete exponential transformations, eq. (76), exact cost identity eq. (81),
+    error bounds, discrete exponential transformations, eq. (82), exact cost identity eq. (87),
     and reconstructed optimal control and cost error bounds (Proposition 4.1 and Proposition 4.2,
-    eqs. (82)–(83)).
+    eqs. (88)–(89)).
   - Section 5 (`Examples`) & Formalization notes (`Errata`, `## Formalization Notes`): relative error and effectivity
     metrics, 1D reaction–diffusion variational setup and unstable mode criterion ($\mu_1 \ge \pi^2/4$),
     2D welding convection–diffusion variational setup (with repaired inflow sign $w = [-\mathrm{Pe}, 0]^T$
     coercive with constant $\min(\mu_1, 1)$), explicit zero-hypothesis joint witnesses of the
     continuous and weakly coercive Section 4 formulations and all main MPC and adaptive RB-MPC
-    stability theorems, and genuine-carrier counterexamples for three statement discrepancies
-    identified in `arXiv:2111.00597v2`.
+    stability theorems, and genuine-carrier counterexamples for three statement discrepancies and
+    unguarded horizon switching in `arXiv:2111.00597v2`.
 - **Non-theorem empirical content**: MATLAB tables, CPU timings, and finite-element simulation plots
   in Sections 5.1 and 5.2 report floating-point benchmark measurements rather than mathematical
   theorems and are out of scope aside from their underlying variational PDE models and metric
@@ -191,11 +211,11 @@ together with its adjusted formulation in the main formalization.
 | `ErrorBounds.lean` | §2.2.1 | Auxiliary error bounds, Prop. 2.4, zero-initial-error control bound |
 | `CostErrorBounds.lean` | §2.2.2 | `deltaOptState`, repaired `deltaOptAdjoint` ($\sigma_2^2$), DWR bounds (Prop. 2.7), zero-init sharpenings |
 | `MpcStability.lean` | §§1.5, 5.1.3 | `infiniteCost` (`ENNReal`), Prop. 1.8, multi-step DPP, exponential controllability, `feSuboptimalityDegree` |
-| `AdaptiveRbMpc.lean` | §§3.1–3.3, 5.2.1 | `rbSuboptimalityDegreeUC`/`C` (Props. 3.3–3.4), `adaptiveHorizon`, `adaptiveWhileLoop`, trajectory GAS |
+| `AdaptiveRbMpc.lean` | §§3.1–3.3, 5.2.1 | `rbSuboptimalityDegreeUC`/`C` (Props. 3.3–3.4), `adaptiveHorizon`, `adaptiveWhileLoop`, trajectory GAS (`hcompat` & `hcompat`-free specializations) |
 | `ContinuousCoercive.lean` | §§1.1–1.3 | `ContinuousParabolicOcp` on `TauCeti.EvolutionSpace`, continuous KKT iff, coercive uniqueness |
 | `ExponentialTransform.lean` | §§1.3, 4.1 | `expScaleEvolution` via weak Leibniz rule, $(P_e) \leftrightarrow (\hat{P}_e)$ equivalence, general Gårding uniqueness |
 | `TimeVaryingOcp.lean` | §4.2 | `TimeVaryingParabolicOcp` $(\hat{P})/(\hat{P}_N)$ with step weights $\hat{\sigma}_1^k, \hat{\lambda}^k$, well-posedness |
 | `TimeVaryingErrorBounds.lean` | §4.2 | Optimal control, state, repaired adjoint, and DWR cost error bounds for $(\hat{P})/(\hat{P}_N)$ |
-| `DiscreteWeaklyCoercive.lean` | §4.2 | `WeaklyCoerciveParabolicOcp`, `expScaleControl`/`State`, eq. (76), eq. (81), Prop. 4.1, Prop. 4.2 (eqs. (82)–(83)) |
+| `DiscreteWeaklyCoercive.lean` | §4.2 | `WeaklyCoerciveParabolicOcp`, `expScaleControl`/`State`, eq. (82), eq. (87), Prop. 4.1, Prop. 4.2 (eqs. (88)–(89)) |
 | `Examples.lean` | §§5.1–5.2 | Relative/effectivity metrics, 1D reaction–diffusion & repaired 2D welding PDE forms, 6 joint non-vacuity witnesses |
-| `Errata.lean` | §§2.2.2, 4.2, 5.2 | Concrete genuine-carrier counterexamples for all three discrepancies logged in `## Formalization Notes` |
+| `Errata.lean` | §§2.2.2, 3.3, 4.2, 5.2 | Genuine-carrier counterexamples for all three discrepancies and unguarded horizon switching in `## Formalization Notes` |

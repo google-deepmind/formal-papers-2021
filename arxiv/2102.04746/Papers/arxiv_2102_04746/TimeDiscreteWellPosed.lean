@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mats K. Brun, Elyes Ahmed, Jan Martin
    Nordbotten, Nils Christian Stenseth, "Modeling the process of speciation using a multi-scale
-   framework including error estimates", arXiv:2102.04746 (v1),
+   framework including error estimates", arXiv:2102.04746 (v2),
    https://arxiv.org/abs/2102.04746. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ This module formalizes Section 3.3 (linearized and nonlinear step solvability, r
 identity, uniqueness, and multi-step well-posedness) and the Section 3.2 positive-cone erratum
 witness of Mats K. Brun, Elyes Ahmed, Jan Martin Nordbotten, and Nils Christian Stenseth,
 *Modeling the process of speciation using a multi-scale framework including error estimates*
-(`arXiv:2102.04746v1`), under standard Lean axioms. The underlying time grid, Sobolev spaces,
+(`arXiv:2102.04746v2`), under standard Lean axioms. The underlying time grid, Sobolev spaces,
 coefficient packages, energy inner product, dual norm, and `unitCube3D` domain are defined in
 `Papers/arxiv-2102.04746/TimeDiscrete.lean`.
 
@@ -60,7 +60,7 @@ coefficient packages, energy inner product, dual norm, and `unitCube3D` domain a
 
 ## Formalization notes
 
-- In Section 3.2 (line 252 of `arXiv:2102.04746v1`), the text writes
+- In Section 3.2 (line 252 of `arXiv:2102.04746v2`), the text writes
   $X_k := (H_{0,+}^1(\Omega), (\cdot,\cdot)_k)$ while applying Hilbert-space duality, the
   Lax–Milgram theorem, and Riesz representation (`\label{defdualnorm}`, `\label{dualprob}`) on
   $X_k$. Since $H_{0,+}^1(\Omega)$ is a proper convex cone and not a vector space, differences

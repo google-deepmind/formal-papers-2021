@@ -15,13 +15,14 @@ public import Papers.arxiv_2105_03706.Defs
 public import Papers.arxiv_2105_03706.UpperBoundStats
 
 import Mathlib.Analysis.Real.Pi.Bounds
+import Papers.arxiv_2105_03706.GaussianCdf
 
 /-!
 # Shared Coin-Flip, Moment, Gaussian Window, and Fiber Helpers for $B_k[1]$ Splits
 
 Shared combinatorial, algebraic, and Berry–Esseen Gaussian-window lemmas used by the random
 balanced-partition upper bounds in `SmallCardSplit` and `SmallCardSplitMid` for Section 2
-(`\label{thm: normal upper bound}`) of Johnston, Tait, and Timmons (`arXiv:2105.03706v2`).
+(Theorem 1.6) of Johnston, Tait, and Timmons (`arXiv:2105.03706v2`).
 
 ## Main declarations
 

@@ -1,5 +1,7 @@
 # On the Computational Equivalence of co-NP Refutations of a Matrix Being a P-Matrix
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Spencer Gordon and Kevin Shu,
 *"On the computational equivalence of co-NP refutations of a matrix being a P-matrix"*
 (`arXiv:2110.05644`, https://arxiv.org/abs/2110.05644).
@@ -18,7 +20,7 @@ with concrete non-symmetric rational non-vacuity witnesses (`n = 2` and `n = 3`)
 - **Title**: *On the computational equivalence of co-NP refutations of a matrix being a P-matrix*
 - **Author(s)**: Spencer Gordon, Kevin Shu
 - **Copyright**: Copyright © 2021 Spencer Gordon, Kevin Shu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.05644 (`arXiv:2110.05644`); arXiv:2110.05644
+- **Source**: https://arxiv.org/abs/2110.05644 (`arXiv:2110.05644v1`); arXiv:2110.05644
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

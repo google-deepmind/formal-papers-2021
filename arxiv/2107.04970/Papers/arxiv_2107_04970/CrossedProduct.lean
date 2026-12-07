@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. L. Agore, G. Militaru, "Unified products
-   for Jordan algebras. Applications", arXiv:2107.04970v2, https://arxiv.org/abs/2107.04970, DOI:
+   for Jordan algebras. Applications", arXiv:2107.04970v4, https://arxiv.org/abs/2107.04970, DOI:
    https://doi.org/10.1016/j.jpaa.2022.107268. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -18,7 +18,7 @@ public import Papers.arxiv_2107_04970.ExtendingStructures
 
 Formalization of crossed systems, crossed products, functoriality, and complement-based ideal
 reconstruction for commutative Jordan algebras from the first part of Section 3 of A. L. Agore and
-G. Militaru, *Unified products for Jordan algebras. Applications* (`arXiv:2107.04970v2`), proved
+G. Militaru, *Unified products for Jordan algebras. Applications* (`arXiv:2107.04970v4`), proved
 under standard Lean axioms:
 
 1. **Crossed systems and crossed products**: specialization of `(E1)`–`(E8)` to trivial right

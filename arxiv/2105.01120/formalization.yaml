@@ -27,6 +27,7 @@ sources:
     url: "https://arxiv.org/abs/2105.01120"
     source_category: "arxiv"
     arxiv: "2105.01120"
+    arxiv_version: "v1"
     submitted_date: "2021-05-03"
     doi: "10.1007/s00373-023-02637-9"
 

@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2112.11720"
     source_category: "arxiv"
     arxiv: "2112.11720"
+    arxiv_version: "v2"
     submitted_date: "2021-12-22"
     doi: "10.1002/jgt.22968"
     venue: "J. Graph Theory 104.2 (2023) 372-386"

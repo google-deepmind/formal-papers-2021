@@ -72,7 +72,7 @@ In `autosam.tex`:
 
 ## Formalization Notes
 
-In `autosam.tex` (arXiv:2112.04355v1), the pseudocode of
+In `autosam.tex` (arXiv:2112.04355v2), the pseudocode of
  contains three typographical notations relative to  and lines
 786–795:
 1. Line 796 writes `\vect{D}^T(k)(\vect{D}(k)^T \vect{C}_0(k) - \vect{X'}^T(k))` instead of

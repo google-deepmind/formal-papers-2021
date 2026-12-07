@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sergio Albeverio, Alexander K. Motovilov,
-   "Optimal bounds on the speed of subspace evolution", arXiv:2111.05677v1,
+   "Optimal bounds on the speed of subspace evolution", arXiv:2111.05677v2,
    https://arxiv.org/abs/2111.05677, DOI: https://doi.org/10.1088/1751-8121/ac6bcf.
    Copyright © 2021 Sergio Albeverio, Alexander K. Motovilov (retained under CC BY 4.0,
    https://creativecommons.org/licenses/by/4.0/). Provided as-is without warranties
@@ -84,7 +84,7 @@ All declarations live in `namespace Papers.arxiv_2111_05677`.
 
 ## Source correspondence
 
-`main.tex` (`\label{SecPropPath}`, `arXiv:2111.05677v1`):
+`main.tex` (`\label{SecPropPath}`, `arXiv:2111.05677v2`):
 `\label{PDD}`, `\label{PDDp}`, `\label{main}`, `\label{basic}`, `\label{basdense}`,
 `\label{Hmatrix}`, `\label{HM1}`, `\label{HM2}`, `\label{HM3}`, `\label{HM4}`,
 `\label{Sch1p}`, `\label{Sch2p}`, `\label{U1}`, `\label{UU1}`, `\label{Uexp}`,

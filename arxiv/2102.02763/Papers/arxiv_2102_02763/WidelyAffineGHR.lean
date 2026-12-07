@@ -19,7 +19,7 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 /-!
 # Widely Affine Constraints and Generalized HR-Calculus
 
-Formalizes Section II-C and Section III of Flamant, Miron, and Brie (`arXiv:2102.02763v1`):
+Formalizes Section II-C and Section III of Flamant, Miron, and Brie (`arXiv:2102.02763v2`):
 
 - Widely affine quaternion operators `widelyAffineMap A₁ A₂ A₃ A₄ q`, their structured
   quaternion-augmented matrix `quatAugMatOfWidely` (`eq:structuredBandMatrixA`), their

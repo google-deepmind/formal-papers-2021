@@ -50,11 +50,11 @@ boundary conditions (`arXiv:2106.14348`, Sections 1, 2.1, 2.2.1, and 3).
 ## Source correspondence
 
 Corresponds to `revision.tex` (`arXiv:2106.14348`):
-* Section 1, Eq. `\label{b-condition}` (lines 94--98) and Section 4.3 (line 927):
+* Section 1, Eq. (1.1) (lines 94--98) and Section 4.3 (line 927):
   `Papers.arxiv_2106_14348.hardBoundaryAnsatz`,
   `Papers.arxiv_2106_14348.hardBoundaryAnsatz_eq_on_of_eq_zero_on`,
   `Papers.arxiv_2106_14348.hardBoundaryAnsatz_eq_zero_on_of_eq_zero_on`.
-* Section 2 & Section 2.1, Eqs. `\label{VP}`, `\label{dual-problem}` (lines 117--164):
+* Section 2 & Section 2.1, Eqs. (2.1) and (2.5) (lines 117--164):
   `Papers.arxiv_2106_14348.feasibleSet`, `Papers.arxiv_2106_14348.IsVariationalSol`,
   `Papers.arxiv_2106_14348.hilbertAugLag`, `Papers.arxiv_2106_14348.iSup_hilbertAugLag_ereal`,
   `Papers.arxiv_2106_14348.iInf_iSup_hilbertAugLag_ereal`,
@@ -64,15 +64,15 @@ Corresponds to `revision.tex` (`arXiv:2106.14348`):
   `Papers.arxiv_2106_14348.dualObjective_le_iInf_feasibleSet`,
   `Papers.arxiv_2106_14348.IsAugSaddlePoint.saddle_chain_ereal`,
   `Papers.arxiv_2106_14348.IsAugSaddlePoint.le_dualObjective`.
-* Section 2.2.1, Eqs. `\label{Ritz}`, `\label{PDF-PDE}` and saddle-point existence/uniqueness
+* Section 2.2.1, Eqs. (2.7) and (2.8) and saddle-point existence/uniqueness
   citing Ciarlet (lines 244--266):
   `Papers.arxiv_2106_14348.quadFunctional`,
   `Papers.arxiv_2106_14348.existsUnique_isVariationalSol_quadFunctional`,
   `Papers.arxiv_2106_14348.isAugSaddlePoint_quadFunctional_iff_flux`,
   `Papers.arxiv_2106_14348.IsAugSaddlePoint.unique_quadFunctional_of_denseRange`,
   `Papers.arxiv_2106_14348.existsUnique_isAugSaddlePoint_quadFunctional`.
-* Section 3, Algorithm `\label{alg: AL}` (lines 358--373) and dual least-squares objective `J_λ`
-  in Eq. (3.2) and Eq. `\label{PDE lambda}` (lines 393--401, 450--458):
+* Section 3, Algorithm 1 (lines 358--373) and dual least-squares objective `J_λ`
+  in Eq. (3.1) and Eq. (3.3) (lines 393--401, 450--458):
   `Papers.arxiv_2106_14348.almDualUpdate`, `Papers.arxiv_2106_14348.almPenaltySchedule`,
   `Papers.arxiv_2106_14348.IsInexactALMRollout`, `Papers.arxiv_2106_14348.paperDualLS`,
   `Papers.arxiv_2106_14348.repairedDualLS`,
@@ -91,11 +91,11 @@ Corresponds to `revision.tex` (`arXiv:2106.14348`):
   value level, `⨅ v, ⨆ μ, L_β(v, μ) = ⨅ v ∈ V_g, J(v)` holds unconditionally
   (`iInf_iSup_hilbertAugLag_ereal`, both sides being `⊤` when `V_g = ∅`). For finite attainment by
   `(u, λ) ∈ V × W`, `IsMinimaxSol` explicitly excludes `(⨆ μ, L_β(u, μ)) = ⊤` (automatic once
-  `V_g` is nonempty via `isMinimaxSol_iff_of_nonempty`); conversely, when `u` solves `\label{VP}`,
-  every `λ ∈ W` attains the inner supremum in `\label{minmax}` (`isMinimaxSol_of_isVariationalSol`).
-* **Penalty-residual sign in `J_λ` (Section 3, Eq. (3.2), line 400, and Eq. `\label{PDE lambda}`,
+  `V_g` is nonempty via `isMinimaxSol_iff_of_nonempty`); conversely, when `u` solves Eq. (2.1),
+  every `λ ∈ W` attains the inner supremum in Eq. (2.3) (`isMinimaxSol_of_isVariationalSol`).
+* **Penalty-residual sign in `J_λ` (Section 3, Eq. (3.1), line 400, and Eq. (3.3),
   line 452)**: Algorithm 1 (`(\star)`, line 366) and line 393 specify the target
-  `μ_k - β_k (B v_k - g)`, whereas Eq. (3.2) omits parentheses and writes
+  `μ_k - β_k (B v_k - g)`, whereas Eq. (3.1) omits parentheses and writes
   `‖ϕ^ν - ϕ^μ_k - β_k (B ϕ^v_k - g)‖_{L^2(Γ)}^2` (`paperDualLS`), whose unconstrained minimizer is
   `μ_k + β_k (B v_k - g)` (`isMinOn_paperDualLS_univ_iff`) rather than `almDualUpdate`. Restoring
   parentheses gives `repairedDualLS` (`‖ν - (μ_k - β_k (B v_k - g))‖_W^2`), which converges to
@@ -106,7 +106,7 @@ Corresponds to `revision.tex` (`arXiv:2106.14348`):
   uses the active iterate penalty `β_k = α^k β_0` (`almPenaltySchedule`).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -124,11 +124,11 @@ def hardBoundaryAnsatz {X : Type*} (ℓ gBar ψ : X → ℝ) (x : X) : ℝ := �
 
 /-- Definitional expansion of `hardBoundaryAnsatz`. -/
 theorem hardBoundaryAnsatz_def {X : Type*} (ℓ gBar ψ : X → ℝ) :
-    hardBoundaryAnsatz ℓ gBar ψ = fun x ↦ ℓ x * ψ x + gBar x := rfl
+    hardBoundaryAnsatz ℓ gBar ψ = fun x ↦ ℓ x * ψ x + gBar x := by rfl
 
 @[simp, grind =]
 theorem hardBoundaryAnsatz_apply {X : Type*} (ℓ gBar ψ : X → ℝ) (x : X) :
-    hardBoundaryAnsatz ℓ gBar ψ x = ℓ x * ψ x + gBar x := rfl
+    hardBoundaryAnsatz ℓ gBar ψ x = ℓ x * ψ x + gBar x := by rfl
 
 /-- Homogeneous zero-extension evaluation of `hardBoundaryAnsatz`. -/
 @[grind =]
@@ -161,11 +161,11 @@ variable {V W : Type*}
 def feasibleSet (B : V →L[ℝ] W) (g : W) : Set V := {v : V | B v = g}
 
 /-- Definitional expansion of `feasibleSet`. -/
-theorem feasibleSet_def (B : V →L[ℝ] W) (g : W) : feasibleSet B g = {v : V | B v = g} := rfl
+theorem feasibleSet_def (B : V →L[ℝ] W) (g : W) : feasibleSet B g = {v : V | B v = g} := by rfl
 
 @[simp, grind =]
 theorem mem_feasibleSet_iff {B : V →L[ℝ] W} {g : W} {v : V} :
-    v ∈ feasibleSet B g ↔ B v = g := Iff.rfl
+    v ∈ feasibleSet B g ↔ B v = g := by exact Iff.rfl
 
 /-- The affine feasible set `feasibleSet B g` is closed in `V`. -/
 theorem isClosed_feasibleSet (B : V →L[ℝ] W) (g : W) : IsClosed (feasibleSet B g) :=
@@ -190,11 +190,12 @@ def IsVariationalSol (J : V → ℝ) (B : V →L[ℝ] W) (g : W) (u : V) : Prop 
 
 /-- Definitional expansion of `IsVariationalSol`. -/
 theorem isVariationalSol_def (J : V → ℝ) (B : V →L[ℝ] W) (g : W) (u : V) :
-    IsVariationalSol J B g u = (u ∈ feasibleSet B g ∧ IsMinOn J (feasibleSet B g) u) := rfl
+    IsVariationalSol J B g u = (u ∈ feasibleSet B g ∧ IsMinOn J (feasibleSet B g) u) := by rfl
 
 @[simp, grind =]
 theorem isVariationalSol_iff {J : V → ℝ} {B : V →L[ℝ] W} {g : W} {u : V} :
-    IsVariationalSol J B g u ↔ u ∈ feasibleSet B g ∧ IsMinOn J (feasibleSet B g) u := Iff.rfl
+    IsVariationalSol J B g u ↔ u ∈ feasibleSet B g ∧ IsMinOn J (feasibleSet B g) u := by
+  exact Iff.rfl
 
 /-- When `u` solves `IsVariationalSol J B g u`, the constrained extended-real infimum equals
 `(J u : EReal)`. -/
@@ -218,7 +219,7 @@ def hilbertAugLag (J : V → ℝ) (B : V →L[ℝ] W) (g : W) (β : ℝ) (v : V)
 
 /-- Definitional expansion of `hilbertAugLag`. -/
 theorem hilbertAugLag_def (J : V → ℝ) (B : V →L[ℝ] W) (g : W) (β : ℝ) (v : V) (μ : W) :
-    hilbertAugLag J B g β v μ = J v - ⟪μ, B v - g⟫_ℝ + (β / 2) * ‖B v - g‖ ^ 2 := rfl
+    hilbertAugLag J B g β v μ = J v - ⟪μ, B v - g⟫_ℝ + (β / 2) * ‖B v - g‖ ^ 2 := by rfl
 
 @[simp, grind =]
 theorem hilbertAugLag_zero_dual (J : V → ℝ) (B : V →L[ℝ] W) (g : W) (β : ℝ) (v : V) :
@@ -346,7 +347,7 @@ theorem isMinimaxSol_def (J : V → ℝ) (B : V →L[ℝ] W) (g : W) (β : ℝ) 
         (∀ v : V, (⨆ μ : W, (hilbertAugLag J B g β u μ : EReal)) ≤
           ⨆ μ : W, (hilbertAugLag J B g β v μ : EReal)) ∧
         (hilbertAugLag J B g β u lam : EReal) =
-          ⨆ μ : W, (hilbertAugLag J B g β u μ : EReal)) := rfl
+          ⨆ μ : W, (hilbertAugLag J B g β u μ : EReal)) := by rfl
 
 /-- When `feasibleSet B g` is nonempty, `(⨆ μ, L_β(u, μ)) ≠ ⊤` in `IsMinimaxSol` is automatic. -/
 theorem isMinimaxSol_iff_of_nonempty {J : V → ℝ} {B : V →L[ℝ] W} {g : W} {β : ℝ}
@@ -406,14 +407,14 @@ theorem isAugSaddlePoint_def (J : V → ℝ) (B : V →L[ℝ] W) (g : W) (β : �
     IsAugSaddlePoint J B g β u lam =
       ∀ (v : V) (μ : W),
         hilbertAugLag J B g β u μ ≤ hilbertAugLag J B g β u lam ∧
-          hilbertAugLag J B g β u lam ≤ hilbertAugLag J B g β v lam := rfl
+          hilbertAugLag J B g β u lam ≤ hilbertAugLag J B g β v lam := by rfl
 
 @[simp, grind =]
 theorem isAugSaddlePoint_iff {J : V → ℝ} {B : V →L[ℝ] W} {g : W} {β : ℝ} {u : V} {lam : W} :
     IsAugSaddlePoint J B g β u lam ↔
       ∀ (v : V) (μ : W),
         hilbertAugLag J B g β u μ ≤ hilbertAugLag J B g β u lam ∧
-          hilbertAugLag J B g β u lam ≤ hilbertAugLag J B g β v lam := Iff.rfl
+          hilbertAugLag J B g β u lam ≤ hilbertAugLag J B g β v lam := by exact Iff.rfl
 
 /-- Extended-real dual objective `F_β(μ) = ⨅ v : V, L_β(v, μ)` of the augmented Lagrangian. -/
 def dualObjective (J : V → ℝ) (B : V →L[ℝ] W) (g : W) (β : ℝ) (μ : W) : EReal :=
@@ -421,7 +422,7 @@ def dualObjective (J : V → ℝ) (B : V →L[ℝ] W) (g : W) (β : ℝ) (μ : W
 
 /-- Definitional expansion of `dualObjective`. -/
 theorem dualObjective_def (J : V → ℝ) (B : V →L[ℝ] W) (g : W) (β : ℝ) (μ : W) :
-    dualObjective J B g β μ = ⨅ v : V, (hilbertAugLag J B g β v μ : EReal) := rfl
+    dualObjective J B g β μ = ⨅ v : V, (hilbertAugLag J B g β v μ : EReal) := by rfl
 
 /-- **Weak duality**: `dualObjective J B g β μ ≤ ⨅ v ∈ feasibleSet B g, (J v : EReal)`. -/
 theorem dualObjective_le_iInf_feasibleSet (J : V → ℝ) (B : V →L[ℝ] W) (g : W) (β : ℝ) (μ : W) :
@@ -520,11 +521,11 @@ def quadFunctional (a : V →L[ℝ] V →L[ℝ] ℝ) (ℓ : V →L[ℝ] ℝ) (v 
 
 /-- Definitional expansion of `quadFunctional`. -/
 theorem quadFunctional_def (a : V →L[ℝ] V →L[ℝ] ℝ) (ℓ : V →L[ℝ] ℝ) :
-    quadFunctional a ℓ = fun v ↦ (1 / 2) * a v v - ℓ v := rfl
+    quadFunctional a ℓ = fun v ↦ (1 / 2) * a v v - ℓ v := by rfl
 
 @[simp, grind =]
 theorem quadFunctional_apply (a : V →L[ℝ] V →L[ℝ] ℝ) (ℓ : V →L[ℝ] ℝ) (v : V) :
-    quadFunctional a ℓ v = (1 / 2) * a v v - ℓ v := rfl
+    quadFunctional a ℓ v = (1 / 2) * a v v - ℓ v := by rfl
 
 /-- Exact second-order Taylor expansion of `quadFunctional a ℓ` when `a` is symmetric. -/
 theorem quadFunctional_add_of_symm {a : V →L[ℝ] V →L[ℝ] ℝ}
@@ -795,7 +796,7 @@ section PenaltySchedule
 def almPenaltySchedule (β₀ α : ℝ) (k : ℕ) : ℝ := α ^ k * β₀
 
 /-- Definitional expansion of `almPenaltySchedule`. -/
-theorem almPenaltySchedule_def (β₀ α : ℝ) (k : ℕ) : almPenaltySchedule β₀ α k = α ^ k * β₀ := rfl
+theorem almPenaltySchedule_def (β₀ α : ℝ) (k : ℕ) : almPenaltySchedule β₀ α k = α ^ k * β₀ := by rfl
 
 @[simp, grind =]
 theorem almPenaltySchedule_zero (β₀ α : ℝ) : almPenaltySchedule β₀ α 0 = β₀ := by
@@ -866,23 +867,23 @@ def almDualUpdate (B : V →L[ℝ] W) (g : W) (β : ℝ) (μ : W) (v : V) : W :=
 
 /-- Definitional expansion of `almDualUpdate`. -/
 theorem almDualUpdate_def (B : V →L[ℝ] W) (g : W) (β : ℝ) (μ : W) :
-    almDualUpdate B g β μ = fun v ↦ μ - β • (B v - g) := rfl
+    almDualUpdate B g β μ = fun v ↦ μ - β • (B v - g) := by rfl
 
 @[simp, grind =]
 theorem almDualUpdate_apply (B : V →L[ℝ] W) (g : W) (β : ℝ) (μ : W) (v : V) :
-    almDualUpdate B g β μ v = μ - β • (B v - g) := rfl
+    almDualUpdate B g β μ v = μ - β • (B v - g) := by rfl
 
-/-- Literal dual least-squares functional `‖ν - μ - β • (B v - g)‖ ^ 2` from Eq. (3.2). -/
+/-- Literal dual least-squares functional `‖ν - μ - β • (B v - g)‖ ^ 2` from Eq. (3.1). -/
 def paperDualLS (B : V →L[ℝ] W) (g : W) (β : ℝ) (ν μ : W) (v : V) : ℝ :=
   ‖ν - μ - β • (B v - g)‖ ^ 2
 
 /-- Definitional expansion of `paperDualLS`. -/
 theorem paperDualLS_def (B : V →L[ℝ] W) (g : W) (β : ℝ) (ν μ : W) :
-    paperDualLS B g β ν μ = fun v ↦ ‖ν - μ - β • (B v - g)‖ ^ 2 := rfl
+    paperDualLS B g β ν μ = fun v ↦ ‖ν - μ - β • (B v - g)‖ ^ 2 := by rfl
 
 @[simp, grind =]
 theorem paperDualLS_apply (B : V →L[ℝ] W) (g : W) (β : ℝ) (ν μ : W) (v : V) :
-    paperDualLS B g β ν μ v = ‖ν - μ - β • (B v - g)‖ ^ 2 := rfl
+    paperDualLS B g β ν μ v = ‖ν - μ - β • (B v - g)‖ ^ 2 := by rfl
 
 /-- Parenthesized dual least-squares functional `‖ν - almDualUpdate B g β μ v‖ ^ 2`. -/
 def repairedDualLS (B : V →L[ℝ] W) (g : W) (β : ℝ) (ν μ : W) (v : V) : ℝ :=
@@ -890,11 +891,11 @@ def repairedDualLS (B : V →L[ℝ] W) (g : W) (β : ℝ) (ν μ : W) (v : V) : 
 
 /-- Definitional expansion of `repairedDualLS`. -/
 theorem repairedDualLS_def (B : V →L[ℝ] W) (g : W) (β : ℝ) (ν μ : W) :
-    repairedDualLS B g β ν μ = fun v ↦ ‖ν - almDualUpdate B g β μ v‖ ^ 2 := rfl
+    repairedDualLS B g β ν μ = fun v ↦ ‖ν - almDualUpdate B g β μ v‖ ^ 2 := by rfl
 
 @[simp, grind =]
 theorem repairedDualLS_apply (B : V →L[ℝ] W) (g : W) (β : ℝ) (ν μ : W) (v : V) :
-    repairedDualLS B g β ν μ v = ‖ν - almDualUpdate B g β μ v‖ ^ 2 := rfl
+    repairedDualLS B g β ν μ v = ‖ν - almDualUpdate B g β μ v‖ ^ 2 := by rfl
 
 /-- Expanded form `‖ν - μ + β • (B v - g)‖ ^ 2` of `repairedDualLS`. -/
 theorem repairedDualLS_eq_norm_add_sq (B : V →L[ℝ] W) (g : W) (β : ℝ) (ν μ : W) (v : V) :
@@ -962,7 +963,7 @@ theorem isInexactALMRollout_def (J : V → ℝ) (B : V →L[ℝ] W) (g : W)
         μ (k + 1) = almDualUpdate B g (almPenaltySchedule β₀ α k) (μ k) (v k) ∧
           ∃ dL : V →L[ℝ] ℝ,
             HasFDerivAt (fun w ↦ hilbertAugLag J B g (almPenaltySchedule β₀ α k) w (μ (k + 1)))
-              dL (v (k + 1)) ∧ ‖dL‖ ≤ τ k := rfl
+              dL (v (k + 1)) ∧ ‖dL‖ ≤ τ k := by rfl
 
 @[simp, grind =]
 theorem isInexactALMRollout_iff {J : V → ℝ} {B : V →L[ℝ] W} {g : W}
@@ -972,7 +973,7 @@ theorem isInexactALMRollout_iff {J : V → ℝ} {B : V →L[ℝ] W} {g : W}
         μ (k + 1) = almDualUpdate B g (almPenaltySchedule β₀ α k) (μ k) (v k) ∧
           ∃ dL : V →L[ℝ] ℝ,
             HasFDerivAt (fun w ↦ hilbertAugLag J B g (almPenaltySchedule β₀ α k) w (μ (k + 1)))
-              dL (v (k + 1)) ∧ ‖dL‖ ≤ τ k := Iff.rfl
+              dL (v (k + 1)) ∧ ‖dL‖ ≤ τ k := by exact Iff.rfl
 
 end DualUpdateInner
 
@@ -984,10 +985,10 @@ section ScalarBenchmark
 def scalarQuadEnergy (v : ℝ) : ℝ := v ^ 2 / 2
 
 /-- Definitional expansion of `scalarQuadEnergy`. -/
-theorem scalarQuadEnergy_def : scalarQuadEnergy = fun v : ℝ ↦ v ^ 2 / 2 := rfl
+theorem scalarQuadEnergy_def : scalarQuadEnergy = fun v : ℝ ↦ v ^ 2 / 2 := by rfl
 
 @[simp, grind =]
-theorem scalarQuadEnergy_apply (v : ℝ) : scalarQuadEnergy v = v ^ 2 / 2 := rfl
+theorem scalarQuadEnergy_apply (v : ℝ) : scalarQuadEnergy v = v ^ 2 / 2 := by rfl
 
 /-- Explicit polynomial formula for `hilbertAugLag scalarQuadEnergy (.id ℝ ℝ) 1 β w μ`. -/
 theorem hilbertAugLag_scalarQuadEnergy (β w μ : ℝ) :
@@ -1031,16 +1032,16 @@ def repairedScalarIter (β : ℝ) : ℕ → ℝ × ℝ
       ((μ' + β) / (1 + β), μ')
 
 @[simp, grind =]
-theorem repairedScalarIter_zero (β : ℝ) : repairedScalarIter β 0 = (0, 0) := rfl
+theorem repairedScalarIter_zero (β : ℝ) : repairedScalarIter β 0 = (0, 0) := by rfl
 
 @[simp, grind =]
 theorem repairedScalarIter_succ_snd (β : ℝ) (k : ℕ) :
     (repairedScalarIter β (k + 1)).2 =
-      (repairedScalarIter β k).2 - β * ((repairedScalarIter β k).1 - 1) := rfl
+      (repairedScalarIter β k).2 - β * ((repairedScalarIter β k).1 - 1) := by rfl
 
 @[simp, grind =]
 theorem repairedScalarIter_succ_fst (β : ℝ) (k : ℕ) :
-    (repairedScalarIter β (k + 1)).1 = ((repairedScalarIter β (k + 1)).2 + β) / (1 + β) := rfl
+    (repairedScalarIter β (k + 1)).1 = ((repairedScalarIter β (k + 1)).2 + β) / (1 + β) := by rfl
 
 /-- Stepwise optimality of `repairedScalarIter` under `repairedDualLS` and `hilbertAugLag`. -/
 theorem repairedScalarIter_step_optimal {β : ℝ} (hβ : 0 < β) (k : ℕ) :
@@ -1128,16 +1129,16 @@ def paperScalarIter (β : ℝ) : ℕ → ℝ × ℝ
       ((μ' + β) / (1 + β), μ')
 
 @[simp, grind =]
-theorem paperScalarIter_zero (β : ℝ) : paperScalarIter β 0 = (0, 0) := rfl
+theorem paperScalarIter_zero (β : ℝ) : paperScalarIter β 0 = (0, 0) := by rfl
 
 @[simp, grind =]
 theorem paperScalarIter_succ_snd (β : ℝ) (k : ℕ) :
     (paperScalarIter β (k + 1)).2 =
-      (paperScalarIter β k).2 + β * ((paperScalarIter β k).1 - 1) := rfl
+      (paperScalarIter β k).2 + β * ((paperScalarIter β k).1 - 1) := by rfl
 
 @[simp, grind =]
 theorem paperScalarIter_succ_fst (β : ℝ) (k : ℕ) :
-    (paperScalarIter β (k + 1)).1 = ((paperScalarIter β (k + 1)).2 + β) / (1 + β) := rfl
+    (paperScalarIter β (k + 1)).1 = ((paperScalarIter β (k + 1)).2 + β) / (1 + β) := by rfl
 
 /-- Stepwise optimality of `paperScalarIter` under `paperDualLS` and `hilbertAugLag`. -/
 theorem paperScalarIter_step_optimal {β : ℝ} (hβ : 0 < β) (k : ℕ) :

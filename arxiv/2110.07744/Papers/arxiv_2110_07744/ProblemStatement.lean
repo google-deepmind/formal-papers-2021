@@ -3,7 +3,7 @@ module
 Adapted (AI-generated Lean 4 formalization) from:
 Isin M. Balci, Efstathios Bakolas, Bogdan Vlahov, and Evangelos A. Theodorou,
 "Constrained Covariance Steering Based Tube-MPPI",
-arXiv:2110.07744 (v1), https://arxiv.org/abs/2110.07744.
+arXiv:2110.07744 (v2), https://arxiv.org/abs/2110.07744.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -15,14 +15,14 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
-# Problem Statement and Stochastic Linear Dynamics (`arXiv:2110.07744v1`, Section II)
+# Problem Statement and Stochastic Linear Dynamics (`arXiv:2110.07744v2`, Section II)
 
 This module formalizes the discrete-time stochastic linear dynamics, planar 4-state 2-input
 agent model and forward-Euler double-integrator specialization, finite-horizon MPPI trajectory
 objective functional, spherical obstacle geometry, and chance-constrained safe trajectory
 optimization problem from Section II (`problem.tex`) of Isin M. Balci, Efstathios Bakolas,
 Bogdan Vlahov, and Evangelos A. Theodorou, *"Constrained Covariance Steering Based Tube-MPPI"*
-(`arXiv:2110.07744v1`).
+(`arXiv:2110.07744v2`).
 
 ## Main declarations
 
@@ -45,7 +45,7 @@ Bogdan Vlahov, and Evangelos A. Theodorou, *"Constrained Covariance Steering Bas
 
 ## Source correspondence
 
-- `problem.tex` (`arXiv:2110.07744v1`):
+- `problem.tex` (`arXiv:2110.07744v2`):
   - `\eqref{eq:linear-dynamics}`: `stochLinearTrajectory`, `planarPosMatrix`, `planarVelMatrix`,
     `planarPosVec`, `planarVelVec`, and `planarJoinPosVel`.
   - `\eqref{eq:objective-function}`: `mppiTrajectoryCost` and `le_mppiTrajectoryCost_of_posSemidef`.

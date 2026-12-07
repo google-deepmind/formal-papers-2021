@@ -28,18 +28,18 @@ Aly--Winterhof aperiodic correlation bound in `HallSextic.lean` and the general 
 
 ## Main declarations
 
-* `Papers.«arxiv-2107.11840».exists_const_nthLinearComplexity_hallSexticSeq_ge`: asymptotic
+* `Papers.arxiv_2107_11840.exists_const_nthLinearComplexity_hallSexticSeq_ge`: asymptotic
   $(\log N)^2$ lower bound on `nthLinearComplexity (hallSexticSeq T g) N` in the regime
   $2 T^{1/2 + \varepsilon} (\log T)^2 < N \le T$ (Corollary 6).
-* `Papers.«arxiv-2107.11840».exists_prime_hallSexticSeq_rpow_lt`: non-vacuity of the regime
+* `Papers.arxiv_2107_11840.exists_prime_hallSexticSeq_rpow_lt`: non-vacuity of the regime
   $2 T^{1/2 + \varepsilon} (\log T)^2 < N \le T$ across infinitely many primes $T \equiv 1 \pmod 6$
   via `Nat.forall_exists_prime_gt_and_modEq` for every $0 < \varepsilon < 1/2$.
-* `Papers.«arxiv-2107.11840».nthMaxOrderComplexity_hallSexticSeq_gt_logb`,
-  `Papers.«arxiv-2107.11840».nthMaxOrderComplexity_hallSexticSeq_gt_log`,
-  `Papers.«arxiv-2107.11840».exists_const_nthMaxOrderComplexity_hallSexticSeq_gt`: maximum-order
+* `Papers.arxiv_2107_11840.nthMaxOrderComplexity_hallSexticSeq_gt_logb`,
+  `Papers.arxiv_2107_11840.nthMaxOrderComplexity_hallSexticSeq_gt_log`,
+  `Papers.arxiv_2107_11840.exists_const_nthMaxOrderComplexity_hallSexticSeq_gt`: maximum-order
   complexity lower bounds $\log_2 N - 2$ and $\log N - 2$ for `hallSexticSeq T g`.
-* `Papers.«arxiv-2107.11840».exists_const_kErrorLinearComplexity_hallSexticSeq_ge`,
-  `Papers.«arxiv-2107.11840».exists_prime_kErrorLinearComplexity_hallSexticSeq`: repaired $K$-error
+* `Papers.arxiv_2107_11840.exists_const_kErrorLinearComplexity_hallSexticSeq_ge`,
+  `Papers.arxiv_2107_11840.exists_prime_kErrorLinearComplexity_hallSexticSeq`: repaired $K$-error
   linear complexity $(\log N)^2$ lower bound allowing up to $N / (2 \log N)$ bit switches on
   `Finset.range N` in the regime $2 T^{1/2 + \varepsilon} (\log T)^2 < N \le T$, with concrete
   nonzero-switch non-vacuity.

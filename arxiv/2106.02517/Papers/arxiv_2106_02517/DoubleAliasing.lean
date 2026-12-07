@@ -31,9 +31,8 @@ Measurements* (`arXiv:2106.02517`).
 * `Papers.arxiv_2106_02517.measZ_sub_measTPrime_trigPoly_le`,
   `Papers.arxiv_2106_02517.frobNorm_wignerTransform_sub_le_of_trigPoly`,
   `Papers.arxiv_2106_02517.frobNorm_wignerTransform_sub_le_of_compact`: Frobenius norm bounds on
-  the Wigner-transformed total error matrix under trigonometric polynomial masks
-  (`\eqref{eq: initial Etildebound}`) and compactly supported masks
-  (`\eqref{eq: initial Etildeboundcompact}`).
+  the Wigner-transformed total error matrix under trigonometric polynomial masks (Eq. (11)) and
+  compactly supported masks (Eq. (12)).
 * `Papers.arxiv_2106_02517.dftVec_mul_circShift_conj`,
   `Papers.arxiv_2106_02517.dftVec_mul_circShift_conj_neg`: discrete Wigner switchback identity
   relating `F_d (x ∘ S_ω x̄)_ℓ` to `F_d (x̂ ∘ S_{-ℓ} x̂̄)_ω`.
@@ -42,20 +41,18 @@ Measurements* (`arXiv:2106.02517`).
   noisy measurement decomposition corollaries
   `wignerTransform_subsampleMatrix_eq_space_add_error` and
   `wignerTransform_subsampleMatrix_eq_fourier_add_error`: double aliasing identities in space and
-  Fourier domains (`\eqref{eq: doublealiasingspace}`, `\eqref{eq: doublealiasingfourier}`).
+  Fourier domains (Eqs. (14) and (13)).
 
 ## Source correspondence
 
-* `arXiv_main.tex`: Sec 3 (`\eqref{eq: initial Etildebound}`,
-  `\eqref{eq: initial Etildeboundcompact}`, `\eqref{eq: doublealiasingfourier}`,
-  `\eqref{eq: doublealiasingspace}`); Sec 3.2.
+* `arXiv_main.tex`: Sec 3 (Eqs. (11), (12), (13), (14)); Sec 3.2.
 
 ## Formalization notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open scoped BigOperators ComplexConjugate Matrix
 
@@ -66,7 +63,7 @@ namespace Papers.arxiv_2106_02517
 section WignerTransform
 
 /-- Discrete Wigner transform `F_L Mᵀ F_Kᵀ` of a `K × L` complex matrix `M`. -/
-noncomputable def wignerTransform (K L : ℕ)
+@[expose] noncomputable def wignerTransform (K L : ℕ)
     (M : Matrix (centeredRange K) (centeredRange L) ℂ) :
     Matrix (centeredRange L) (centeredRange K) ℂ :=
   fourierMatrix L * Mᵀ * (fourierMatrix K)ᵀ
@@ -261,7 +258,7 @@ theorem frobNorm_wignerTransform_subsampleMatrix_sub_le {d K L : ℕ} (hd : Odd 
       _ ≤ entrySupNorm (Z - T') := entrySupNorm_subsampleMatrix_le hK hL (Z - T')
   · rw [frobNorm_wignerTransform_eq hOK hOL]
 
-/-- Initial Frobenius bound (`\eqref{eq: initial Etildebound}`) on the Wigner-transformed error
+/-- Initial Frobenius bound (Eq. (11)) on the Wigner-transformed error
 `Y - T'` under a trigonometric polynomial mask. -/
 theorem frobNorm_wignerTransform_sub_le_of_trigPoly {k : ℕ} (hk : 2 ≤ k) {f : ℝ → ℂ}
     (hf : ContDiff ℝ k f) (hf_supp : Function.support f ⊆ Set.Icc (-Real.pi) Real.pi)
@@ -281,7 +278,7 @@ theorem frobNorm_wignerTransform_sub_le_of_trigPoly {k : ℕ} (hk : 2 ≤ k) {f 
     Y η hY
   exact hgen.trans (add_le_add (hZT' hd hr hs hrs hs2 hρr) le_rfl)
 
-/-- Initial Frobenius bound (`\eqref{eq: initial Etildeboundcompact}`) on the Wigner-transformed
+/-- Initial Frobenius bound (Eq. (12)) on the Wigner-transformed
 error `Y - T'` under a compactly supported mask. -/
 theorem frobNorm_wignerTransform_sub_le_of_compact {k : ℕ} (hk : 2 ≤ k) {f m_tilde : ℝ → ℂ}
     {a b : ℝ} (hf : ContDiff ℝ k f) (hf_supp : Function.support f ⊆ Set.Icc (-Real.pi) Real.pi)
@@ -825,7 +822,7 @@ private lemma sum_centeredRange_mul_cexp_eq_fourier_sum {d L : ℕ} (hd : Odd d)
                 Complex.exp (-2 * Real.pi * Complex.I * ℓ * (p₁ - r) / d)) := by ring
           _ = _ := by rw [hexp]; ring
 
-/-- Space-domain double aliasing identity (`\eqref{eq: doublealiasingspace}`): for odd `d` with
+/-- Space-domain double aliasing identity (Eq. (14)): for odd `d` with
 `K ∣ d` and `L ∣ d`, the discrete Wigner transform of `(T'_{K,L})` splits into `(d/L) × (d/K)`
 aliased products of DFTs of spatial autocorrelations of `x` and `z`. -/
 theorem wignerTransform_subsampleMatrix_measTPrime_eq_space {d K L : ℕ} (hd : Odd d)
@@ -931,7 +928,7 @@ theorem wignerTransform_subsampleMatrix_measTPrime_eq_space {d K L : ℕ} (hd : 
   rw [hdL_c]
   field_simp [hK_ne, hL_ne, hML_ne, hd_ne]
 
-/-- Fourier-domain double aliasing identity (`\eqref{eq: doublealiasingfourier}`): for odd `d` with
+/-- Fourier-domain double aliasing identity (Eq. (13)): for odd `d` with
 `K ∣ d` and `L ∣ d`, the discrete Wigner transform of `(T'_{K,L})` equals `4π² d` times the
 `(d/L) × (d/K)` aliased sum of DFTs of frequency-domain autocorrelations of `x̂` and `ẑ`. -/
 theorem wignerTransform_subsampleMatrix_measTPrime_eq_fourier {d K L : ℕ} (hd : Odd d)
@@ -999,7 +996,7 @@ theorem wignerTransform_subsampleMatrix_measTPrime_eq_fourier {d K L : ℕ} (hd 
   field_simp [hd_ne]
 
 /-- Decomposition of the Wigner-transformed subsampled measurements `Y_{K,L}` into the space-domain
-double aliasing formula (`\eqref{eq: doublealiasingspace}`) plus the transformed error `E = Y - T'`.
+double aliasing formula (Eq. (14)) plus the transformed error `E = Y - T'`.
 -/
 theorem wignerTransform_subsampleMatrix_eq_space_add_error {d K L : ℕ} (hd : Odd d)
     (hK : K ∣ d) (hL : L ∣ d) (x z : ℤ → ℂ)
@@ -1018,7 +1015,7 @@ theorem wignerTransform_subsampleMatrix_eq_space_add_error {d K L : ℕ} (hd : O
   rw [Matrix.add_apply, wignerTransform_subsampleMatrix_measTPrime_eq_space hd hK hL x z ℓ ω]
 
 /-- Decomposition of the Wigner-transformed subsampled measurements `Y_{K,L}` into the
-Fourier-domain double aliasing formula (`\eqref{eq: doublealiasingfourier}`) plus the transformed
+Fourier-domain double aliasing formula (Eq. (13)) plus the transformed
 error `E = Y - T'`. -/
 theorem wignerTransform_subsampleMatrix_eq_fourier_add_error {d K L : ℕ} (hd : Odd d)
     (hK : K ∣ d) (hL : L ∣ d) (x z : ℤ → ℂ)

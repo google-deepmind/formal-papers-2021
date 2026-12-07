@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "Papers.arxiv_2102_12043"
-  description: "Lean 4 formalization of \"Instance Independence of Single Layer Quantum Approximate Optimization Algorithm on Mixed-Spin Models at Infinite Size\" (arXiv:2102.12043v2)."
+  description: "Lean 4 formalization of \"Instance Independence of Single Layer Quantum Approximate Optimization Algorithm on Mixed-Spin Models at Infinite Size\" (arXiv:2102.12043v3)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -21,10 +21,10 @@ sources:
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2021
-    url: "https://arxiv.org/abs/2102.12043v2"
+    url: "https://arxiv.org/abs/2102.12043v3"
     source_category: "arxiv"
     arxiv: "2102.12043"
-    arxiv_version: "v2"
+    arxiv_version: "v3"
     doi: "10.22331/q-2021-09-15-542"
     language: "en"
     note: "arXiv open-access under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/); Quantum-accepted manuscript (accepted 2021-08-24, published in Quantum 5, 542 (2021))."

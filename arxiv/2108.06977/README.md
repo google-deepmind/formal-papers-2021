@@ -1,5 +1,7 @@
 # On Partial Augmentations of Elements in Integral Group Rings (`arXiv:2108.06977`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Victor Bovdi and Attila Maróti, *On partial augmentations of elements in
 integral group rings* (`arXiv:2108.06977`), verified under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`) with no external axioms or unproven hypotheses.
@@ -16,7 +18,7 @@ None.
 - **Title**: *On partial augmentations of elements in integral group rings*
 - **Author(s)**: Victor Bovdi, Attila Maróti (Victor Bovdi, Attila Maroti)
 - **Copyright**: Copyright © 2022 Victor Bovdi, Attila Maróti (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.06977 (`arXiv:2108.06977`, staged from `main.tex` without an explicit version suffix in `NOTICE`); DOI: https://doi.org/10.1142/s0219498823501724; *Journal of Algebra and Its Applications*
+- **Source**: https://arxiv.org/abs/2108.06977 (`arXiv:2108.06977v1`, staged from `main.tex` without an explicit version suffix in `NOTICE`); DOI: https://doi.org/10.1142/s0219498823501724; *Journal of Algebra and Its Applications*
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. Mathematical statements and proofs have been translated and formalized in Lean 4; no endorsement by or affiliation with the original authors or copyright holders is implied.

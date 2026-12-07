@@ -32,7 +32,7 @@ representation of bounded harmonic functions on the unit ball of `ℝⁿ`, the m
 the origin against `uniformSphereMeasure`, and the boundary convergence of the extremal Poisson
 integral of a closed spherical cap (`SchNM_MM_Malay.tex:694-698` and Section 4) from
 M. Mateljević and N. Mutavdžić, *"The Boundary Schwarz lemma for harmonic and pluriharmonic
-mappings and some generalisations"* (`arXiv:2111.02384v1`).
+mappings and some generalisations"* (`arXiv:2111.02384v5`).
 
 All results are proved under standard Lean axioms without additional axioms.
 

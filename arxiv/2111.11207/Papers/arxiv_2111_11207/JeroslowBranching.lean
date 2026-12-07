@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maria-Florina Balcan, Siddharth Prasad,
    Tuomas Sandholm, Ellen Vitercik, "Improved Sample Complexity Bounds for Branch-and-Cut",
-   arXiv:2111.11207 (v1), https://arxiv.org/abs/2111.11207. Original paper copyright (c) 2021
+   arXiv:2111.11207 (v2), https://arxiv.org/abs/2111.11207. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -30,7 +30,7 @@ import Mathlib.Tactic.Ring
 # Jeroslow's Binary Integer Program and Multivariable Branching
 
 Formalization under standard Lean axioms of Balcan, Prasad, Sandholm, and Vitercik,
-"Improved Sample Complexity Bounds for Branch-and-Cut" (`arXiv:2111.11207v1`), Section 4.1.1
+"Improved Sample Complexity Bounds for Branch-and-Cut" (`arXiv:2111.11207v2`), Section 4.1.1
 (Theorem 4.1):
 
 ## Main declarations
@@ -50,7 +50,7 @@ Formalization under standard Lean axioms of Balcan, Prasad, Sandholm, and Viterc
 
 ## Formalization Notes
 
-- **Section 4.1.1, Theorem 4.1 (`arxiv.tex` lines 205–211, `arXiv:2111.11207v1`)**: The statement of
+- **Section 4.1.1, Theorem 4.1 (`arxiv.tex` lines 205–211, `arXiv:2111.11207v2`)**: The statement of
   Theorem 4.1 asserts that for any $n$, single-variable branch-and-bound builds a tree of size
   $2^{(n - 1) / 2}$ on $\max \{ \sum_{i=1}^n x_i : 2 \sum_{i=1}^n x_i = n,\ x \in \{0, 1\}^n \}$.
   First, the theorem statement omits the parity hypothesis that $n$ is odd (used in its proof: for
@@ -410,7 +410,7 @@ theorem exists_valid_jeroslowSingleVarTree (n : ℕ) :
   exists_valid_jeroslowSingleVarSubtree n n ∅ ∅ (Finset.disjoint_empty_left ∅) (by simp)
 
 /-- Disproof of the literal tree-size formula $2^{(n - 1) / 2}$ in Theorem 4.1 of
-`arXiv:2111.11207v1`: at $n = 1$ every valid single-variable tree has $3 \ne 1$ nodes, and at
+`arXiv:2111.11207v2`: at $n = 1$ every valid single-variable tree has $3 \ne 1$ nodes, and at
 $n = 3$ every valid single-variable tree has $11 \ne 2$ nodes. -/
 theorem jeroslow_theorem41_counterexample :
     (¬ ∀ n : ℕ, ∃ T : SingleVarBBTree n,

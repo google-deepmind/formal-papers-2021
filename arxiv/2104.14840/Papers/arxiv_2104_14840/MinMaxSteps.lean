@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Zhishuai Guo, Yi Xu, Wotao Yin, Rong Jin, and Tianbao Yang, "A Novel Convergence Analysis for
-Algorithms of the Adam Family and Beyond", arXiv:2104.14840 (v4),
+Algorithms of the Adam Family and Beyond", arXiv:2104.14840 (v7),
 https://arxiv.org/abs/2104.14840. Original paper copyright (c) 2022 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Function.Holder
 Formalizes the trajectory definitions, stochastic oracle predicate, closest-maximizer projection,
 and one-step descent and error recursions from Section 5 (Assumption 3, Algorithm 3 PDSM/PDAda,
 Lemmas 3–5) and Appendices F & G (Lemmas 6–8, Lemma 10) of Guo–Xu–Yin–Jin–Yang
-(`arXiv:2104.14840v4`), over `EuclideanSpace ℝ (Fin d)` and `EuclideanSpace ℝ (Fin d')`.
+(`arXiv:2104.14840v7`), over `EuclideanSpace ℝ (Fin d)` and `EuclideanSpace ℝ (Fin d')`.
 Re-exported by `Papers.«arxiv-2104.14840».MinMaxPDAda`.
 
 ## Main declarations
@@ -46,7 +46,7 @@ Re-exported by `Papers.«arxiv-2104.14840».MinMaxPDAda`.
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2104.14840v4`):
+From `main.tex` (`arXiv:2104.14840v7`):
 
 * Section 5, Assumption 3 (`\label{ass:3}`, `lines 633–641`) & Algorithm 3 (`\label{alg:pdadam}`,
   `\label{eqn:sgdama}`, `lines 644–667`): `pdadaSeq`, `pdsmSeq`, `IsFilteredMinMaxOracle`.

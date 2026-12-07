@@ -14,10 +14,13 @@ public import Mathlib.FieldTheory.Separable
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Disc
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.Topology.Basic
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import Papers.arxiv_2101_09043.Discretization
 public import TauCeti.MeasureTheory.Measure.MvPolynomialZeroLocus
 
+import Mathlib.Algebra.MvPolynomial.Nilpotent
 import Mathlib.Algebra.Polynomial.Splits
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
@@ -25,13 +28,13 @@ import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import Papers.arxiv_2101_09043.HypersurfaceCodimension
 
 /-!
 # 2D Block-Tridiagonal Homotopy, Parameter Jacobian, and Discriminant Lemmas
 
-This module formalizes Section 3.2.1 (`\label{sec3:subsubset-tridiagonal-case}`) and Lemmas 3.3,
-3.4, and 3.5 of Xuping Zhang and Haimei Huo, *Homotopy Methods for Eigenvector-Dependent
-Nonlinear Eigenvalue Problems* (`arXiv:2101.09043v1`).
+This module formalizes Section 3.2.1 and Lemmas 3.3, 3.4, and 3.5 of Xuping Zhang and Haimei Huo,
+*Homotopy Methods for Eigenvector-Dependent Nonlinear Eigenvalue Problems* (`arXiv:2101.09043v1`).
 
 ## Main declarations
 
@@ -39,37 +42,40 @@ Nonlinear Eigenvalue Problems* (`arXiv:2101.09043v1`).
   `Papers.«arxiv-2101.09043».randomBlockTridiag2D`: the parameter space `ℝ^(2mn - m)` and the
   random block-diagonal matrix `A(K)` with symmetric tridiagonal blocks `A_1, ..., A_m`.
 * `Papers.«arxiv-2101.09043».homotopy2D`, `Papers.«arxiv-2101.09043».extHomotopy2D`: the 2D homotopy
-  maps `H(φ, λ, t)` and `H̃(φ, λ, t, K)` (`\label{sec3:eqn-homotopy-3diagonal}` and
-  `\label{sec3: mapping-related-to-homotopy-2D}`).
+  maps `H(φ, λ, t)` (Eq. (45)) and `H̃(φ, λ, t, K)` (Eq. (46)).
 * `Papers.«arxiv-2101.09043».paramJacBlock1D`, `Papers.«arxiv-2101.09043».paramJac2D`: the
-  parameter Jacobian `B = ∂(A(K)φ)/∂K` (`\label{sec3:def-B}`) with block-bidiagonal blocks `B_i`
-  and linearity identity `paramJac2D φ *ᵥ K = randomBlockTridiag2D K *ᵥ φ`.
+  parameter Jacobian `B = ∂(A(K)φ)/∂K` (Eq. (48)) with block-bidiagonal blocks `B_i` and linearity
+  identity `paramJac2D φ *ᵥ K = randomBlockTridiag2D K *ᵥ φ`.
 * `Papers.«arxiv-2101.09043».gridEquiv`: the row-major ordering bijection `Γ : Fin m × Fin n ≃
   Fin (m * n)` (`Γ(i, j) = j + i * n`).
-* `Papers.«arxiv-2101.09043».linearIndependent_nonzeroRows_paramJac2D`: Lemma 3.3
-  (`\label{sec3:lemma-row-full-rank-BR1}`), showing the nonzero rows of `B` are linearly
-  independent.
+* `Papers.«arxiv-2101.09043».linearIndependent_nonzeroRows_paramJac2D`: Lemma 3.3, showing the
+  nonzero rows of `B` are linearly independent.
 * `Papers.«arxiv-2101.09043».HasSimpleEigenvalues`,
   `Papers.«arxiv-2101.09043».charpolyDiscriminantPoly2D`,
-  `Papers.«arxiv-2101.09043».volume_multipleEigenvalueSet2D_eq_zero`: Lemma 3.4
-  (`\label{sec3:multiple-root}`), showing `A(K) + D` has simple eigenvalues for Lebesgue-almost
-  every `K`.
-* `Papers.«arxiv-2101.09043».linearIndependent_rows_of_disjoint_colSupport`: Lemma 3.5
-  (`\label{sec3:lemma-union-row-full-rank}`), row full rank of a block-row matrix whose blocks
-  have pairwise disjoint column supports.
+  `Papers.«arxiv-2101.09043».volume_multipleEigenvalueSet2D_eq_zero`,
+  `Papers.«arxiv-2101.09043».dimH_multipleEigenvalueSet2D_le`,
+  `Papers.«arxiv-2101.09043».ringKrullDim_quotient_charpolyDiscriminantPoly2D_add_one_eq`:
+  Lemma 3.4, showing `A(K) + D` has simple eigenvalues outside a closed, nowhere-dense,
+  measure-zero real hypersurface of Hausdorff dimension at most `m * (2 * n - 1) - 1` and algebraic
+  Krull codimension `1`.
+* `Papers.«arxiv-2101.09043».linearIndependent_rows_of_disjoint_colSupport`: Lemma 3.5, row full
+  rank of a block-row matrix whose blocks have pairwise disjoint column supports.
 
 ## Source correspondence
 
 * `nonlinear_eigenvalue_problem.tex`:
-  * `\label{sec3:eqn-homotopy-3diagonal}`–`\label{sec3:def-B}`: `TridiagParam2D`, `tridiagBlock1D`,
-    `randomBlockTridiag2D`, `homotopy2D`, `extHomotopy2D`, `paramJacBlock1D`, `paramJac2D`,
-    `gridEquiv`
-  * `\label{sec3:lemma-row-full-rank-BR1}` (Lemma 3.3): `zeroRowSet`, `nonzeroRowSet`,
+  * Section 3.2.1, Eq. (45)–(48): `TridiagParam2D`, `tridiagBlock1D`, `randomBlockTridiag2D`,
+    `homotopy2D`, `extHomotopy2D`, `paramJacBlock1D`, `paramJac2D`, `gridEquiv`
+  * Lemma 3.3 (`nonlinear_eigenvalue_problem.tex:614-617`): `zeroRowSet`, `nonzeroRowSet`,
     `linearIndependent_nonzeroRows_paramJac2D`
-  * `\label{sec3:multiple-root}` (Lemma 3.4): `HasSimpleEigenvalues`, `charpolyDiscriminantPoly2D`,
-    `multipleEigenvalueSet2D`, `isClosed_multipleEigenvalueSet2D`,
-    `volume_multipleEigenvalueSet2D_eq_zero`
-  * `\label{sec3:lemma-union-row-full-rank}` (Lemma 3.5):
+  * Lemma 3.4 (`nonlinear_eigenvalue_problem.tex:653-656`): `HasSimpleEigenvalues`,
+    `charpolyDiscriminantPoly2D`, `multipleEigenvalueSet2D`, `isClosed_multipleEigenvalueSet2D`,
+    `volume_multipleEigenvalueSet2D_eq_zero`, `dimH_multipleEigenvalueSet2D_le`,
+    `interior_multipleEigenvalueSet2D`, `isNowhereDense_multipleEigenvalueSet2D`,
+    `dense_compl_multipleEigenvalueSet2D`, `not_isUnit_charpolyDiscriminantPoly2D`,
+    `ringKrullDim_quotient_charpolyDiscriminantPoly2D_add_one_le`,
+    `ringKrullDim_quotient_charpolyDiscriminantPoly2D_add_one_eq`
+  * Lemma 3.5 (`nonlinear_eigenvalue_problem.tex:667-674`):
     `linearIndependent_rows_of_disjoint_colSupport`
 
 ## Formalization notes
@@ -77,10 +83,10 @@ Nonlinear Eigenvalue Problems* (`arXiv:2101.09043v1`).
 None.
 -/
 
-@[expose] public section
+public section
 
 open Matrix Polynomial MeasureTheory
-open scoped BigOperators
+open scoped BigOperators ENNReal
 
 namespace Papers.arxiv_2101_09043
 
@@ -92,7 +98,7 @@ abbrev TridiagParam2D (m n : ℕ) :=
 
 /-- Symmetric tridiagonal `n × n` block `A_i` constructed from `2n - 1` parameters
 `(a_{11}, a_{12}, a_{22}, a_{23}, ..., a_{n-1,n}, a_{nn})`. -/
-def tridiagBlock1D {n : ℕ} (k : Fin (2 * n - 1) → ℝ) : Matrix (Fin n) (Fin n) ℝ :=
+@[expose] def tridiagBlock1D {n : ℕ} (k : Fin (2 * n - 1) → ℝ) : Matrix (Fin n) (Fin n) ℝ :=
   Matrix.of fun i j ↦
     if h0 : i.1 = j.1 then k ⟨2 * i.1, by omega⟩
     else if h1 : i.1 + 1 = j.1 then k ⟨2 * i.1 + 1, by omega⟩
@@ -149,7 +155,7 @@ theorem isSymm_tridiagBlock1D {n : ℕ} (k : Fin (2 * n - 1) → ℝ) :
 
 /-- Random block-diagonal matrix `A(K) = diag(A_1, ..., A_m)` with symmetric tridiagonal
 diagonal blocks `A_i = tridiagBlock1D (fun c ↦ K (i, c))`. -/
-def randomBlockTridiag2D {m n : ℕ} (K : TridiagParam2D m n) :
+@[expose] def randomBlockTridiag2D {m n : ℕ} (K : TridiagParam2D m n) :
     Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ :=
   Matrix.of fun p q ↦ if p.1 = q.1 then tridiagBlock1D (fun c ↦ K (p.1, c)) p.2 q.2 else 0
 
@@ -179,7 +185,8 @@ theorem isSymm_randomBlockTridiag2D {m n : ℕ} (K : TridiagParam2D m n) :
 
 /-- Two-dimensional homotopy map `H(φ, λ, t)` connecting the perturbed linear eigenvalue problem
 `(A(K) + D)φ = λφ` at `t = 0` to the nonlinear eigenvalue problem `Dφ + βφ³ = λφ` at `t = 1`. -/
-noncomputable def homotopy2D {m n : ℕ} (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ)
+@[expose] noncomputable def homotopy2D {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ)
     (β h₁ h₂ : ℝ) (K : TridiagParam2D m n) (φ : Fin m × Fin n → ℝ) (lam t : ℝ) :
     (Fin m × Fin n → ℝ) × ℝ :=
   ((1 - t) • (randomBlockTridiag2D K *ᵥ φ) + D *ᵥ φ + (t * β) • vecCube φ - lam • φ,
@@ -209,7 +216,8 @@ theorem homotopy2D_one_eq_zero_iff {m n : ℕ} (D : Matrix (Fin m × Fin n) (Fin
 
 /-- Extended homotopy map `H̃(φ, λ, t, K) = H(φ, λ, t)` treating `K` as an argument for the
 parametric Sard transversality argument. -/
-noncomputable def extHomotopy2D {m n : ℕ} (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ)
+@[expose] noncomputable def extHomotopy2D {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ)
     (β h₁ h₂ : ℝ) (φ : Fin m × Fin n → ℝ) (lam t : ℝ) (K : TridiagParam2D m n) :
     (Fin m × Fin n → ℝ) × ℝ :=
   homotopy2D D β h₁ h₂ K φ lam t
@@ -227,7 +235,7 @@ theorem extHomotopy2D_apply {m n : ℕ} (D : Matrix (Fin m × Fin n) (Fin m × F
 
 /-- Parameter Jacobian block `B_i = ∂(A_i φ_i)/∂K_i ∈ ℝ^{n × (2n - 1)}` for a single row slice
 `φ_i : Fin n → ℝ`. -/
-def paramJacBlock1D {n : ℕ} (φᵢ : Fin n → ℝ) : Matrix (Fin n) (Fin (2 * n - 1)) ℝ :=
+@[expose] def paramJacBlock1D {n : ℕ} (φᵢ : Fin n → ℝ) : Matrix (Fin n) (Fin (2 * n - 1)) ℝ :=
   Matrix.of fun j c ↦
     if c.1 = 2 * j.1 then φᵢ j
     else if h1 : c.1 = 2 * j.1 + 1 then φᵢ ⟨j.1 + 1, by omega⟩
@@ -337,7 +345,7 @@ theorem paramJacBlock1D_mulVec {n : ℕ} (φᵢ : Fin n → ℝ) (k : Fin (2 * n
   simp only [mul_comm (φᵢ _)]
 
 /-- Block-diagonal parameter Jacobian `B = ∂(A(K)φ)/∂K = diag(B_1, ..., B_m)`. -/
-def paramJac2D {m n : ℕ} (φ : Fin m × Fin n → ℝ) :
+@[expose] def paramJac2D {m n : ℕ} (φ : Fin m × Fin n → ℝ) :
     Matrix (Fin m × Fin n) (Fin m × Fin (2 * n - 1)) ℝ :=
   Matrix.of fun p q ↦ if p.1 = q.1 then paramJacBlock1D (fun j ↦ φ (p.1, j)) p.2 q.2 else 0
 
@@ -380,7 +388,7 @@ theorem paramJac2D_mulVec {m n : ℕ} (φ : Fin m × Fin n → ℝ) (K : Tridiag
 
 /-- Row-major ordering equivalence `Γ : Fin m × Fin n ≃ Fin (m * n)` given by
 `Γ(i, j) = j + i * n` (the 0-indexed version of `j + (i - 1) * n`). -/
-def gridEquiv (m n : ℕ) : Fin m × Fin n ≃ Fin (m * n) where
+@[expose] def gridEquiv (m n : ℕ) : Fin m × Fin n ≃ Fin (m * n) where
   toFun p := ⟨p.2.1 + p.1.1 * n, by
     have hp1 : p.1.1 + 1 ≤ m := p.1.2
     have hm1 : (p.1.1 + 1) * n ≤ m * n := Nat.mul_le_mul_right n hp1
@@ -616,44 +624,9 @@ theorem hasSimpleEigenvalues_iff_discr_ne_zero {ι : Type*} [Fintype ι] [Decida
     HasSimpleEigenvalues M ↔ M.charpoly.discr ≠ 0 :=
   separable_iff_discr_ne_zero_of_monic M.charpoly_monic
 
-private lemma ringHom_map_discr_of_monic {R S : Type*} [CommRing R] [CommRing S]
-    (φ : R →+* S) {f : R[X]} (hf : f.Monic) :
-    φ f.discr = (f.map φ).discr := by
-  nontriviality S
-  have hmf : (f.map φ).Monic := hf.map φ
-  have hdeg : (f.map φ).natDegree = f.natDegree := hf.natDegree_map φ
-  rcases Nat.eq_zero_or_pos f.natDegree with hdeg0 | hdegpos
-  · have hf1 : f = 1 := Polynomial.eq_one_of_monic_natDegree_zero hf hdeg0
-    subst hf1
-    rw [← Polynomial.C_1, Polynomial.discr_C, map_one, Polynomial.map_C, map_one,
-      Polynomial.discr_C]
-  · have hdeg_pos : 0 < f.degree := Polynomial.natDegree_pos_iff_degree_pos.mp hdegpos
-    have hdeg_pos' : 0 < (f.map φ).degree := by
-      rw [Polynomial.natDegree_pos_iff_degree_pos.symm, hdeg]
-      exact hdegpos
-    have h1 := congrArg φ (Polynomial.resultant_deriv hdeg_pos)
-    have h2 := Polynomial.resultant_deriv hdeg_pos'
-    rw [hf.leadingCoeff, mul_one, map_mul, map_pow, map_neg, map_one,
-      ← Polynomial.resultant_map_map] at h1
-    rw [hmf.leadingCoeff, mul_one, Polynomial.derivative_map, hdeg] at h2
-    have hsign_eq : (-1 : S) ^ (f.natDegree * (f.natDegree - 1) / 2) * φ f.discr =
-        (-1 : S) ^ (f.natDegree * (f.natDegree - 1) / 2) * (f.map φ).discr := by
-      rw [← h1, ← h2]
-    have hsq : ((-1 : S) ^ (f.natDegree * (f.natDegree - 1) / 2)) *
-        ((-1 : S) ^ (f.natDegree * (f.natDegree - 1) / 2)) = 1 := by
-      rw [← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow]
-    calc φ f.discr = 1 * φ f.discr := (one_mul _).symm
-      _ = ((-1 : S) ^ (f.natDegree * (f.natDegree - 1) / 2)) *
-          (((-1 : S) ^ (f.natDegree * (f.natDegree - 1) / 2)) * φ f.discr) := by
-            rw [← mul_assoc, hsq]
-      _ = ((-1 : S) ^ (f.natDegree * (f.natDegree - 1) / 2)) *
-          (((-1 : S) ^ (f.natDegree * (f.natDegree - 1) / 2)) * (f.map φ).discr) := by
-            rw [hsign_eq]
-      _ = (f.map φ).discr := by rw [← mul_assoc, hsq, one_mul]
-
 /-- Universal block-tridiagonal matrix `A(X)` over the multivariate polynomial ring
 `MvPolynomial (Fin m × Fin (2 * n - 1)) ℝ`. -/
-noncomputable def universalBlockTridiag2D (m n : ℕ) :
+@[expose] noncomputable def universalBlockTridiag2D (m n : ℕ) :
     Matrix (Fin m × Fin n) (Fin m × Fin n) (MvPolynomial (Fin m × Fin (2 * n - 1)) ℝ) :=
   Matrix.of fun p q ↦
     if p.1 = q.1 then
@@ -686,7 +659,7 @@ theorem universalBlockTridiag2D_apply (m n : ℕ) (p q : Fin m × Fin n) :
   rfl
 
 /-- Discriminant polynomial `R(K) = discr(det(x I - (A(K) + D)))` in `MvPolynomial`. -/
-noncomputable def charpolyDiscriminantPoly2D {m n : ℕ}
+@[expose] noncomputable def charpolyDiscriminantPoly2D {m n : ℕ}
     (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
     MvPolynomial (Fin m × Fin (2 * n - 1)) ℝ :=
   (universalBlockTridiag2D m n + D.map MvPolynomial.C).charpoly.discr
@@ -1123,7 +1096,8 @@ theorem exists_gt_one_hasSimpleEigenvalues_smul_add {ι : Type*} [Fintype ι] [D
 
 /-- Exceptional parameter set `U₁ = {K | ¬ HasSimpleEigenvalues (A(K) + D)}` where `A(K) + D`
 has at least one repeated eigenvalue. -/
-def multipleEigenvalueSet2D {m n : ℕ} (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
+@[expose] def multipleEigenvalueSet2D {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
     Set (TridiagParam2D m n) :=
   {K | ¬ HasSimpleEigenvalues (randomBlockTridiag2D K + D)}
 
@@ -1136,23 +1110,94 @@ theorem multipleEigenvalueSet2D_eq_zeroLocus {m n : ℕ}
   simp only [multipleEigenvalueSet2D, Set.mem_ofPred_eq, hasSimpleEigenvalues_iff_discr_ne_zero,
     not_not, eval_charpolyDiscriminantPoly2D]
 
-private lemma continuous_mvPolynomial_eval {ι : Type*} (P : MvPolynomial ι ℝ) :
-    Continuous (fun x : ι → ℝ ↦ MvPolynomial.eval x P) := by
-  induction P using MvPolynomial.induction_on with
-  | C a => simp [continuous_const]
-  | add P Q hP hQ =>
-    simp only [map_add]
-    exact hP.add hQ
-  | mul_X P i hP =>
-    simp only [map_mul, MvPolynomial.eval_X]
-    exact hP.mul (continuous_apply i)
+/-- For `2 ≤ m * n`, the discriminant polynomial `charpolyDiscriminantPoly2D D` is non-unit. -/
+theorem not_isUnit_charpolyDiscriminantPoly2D {m n : ℕ} (hmn : 2 ≤ m * n)
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
+    ¬ IsUnit (charpolyDiscriminantPoly2D D) := by
+  intro hunit
+  obtain ⟨c, _, hC⟩ := MvPolynomial.isUnit_iff_eq_C_of_isReduced.mp hunit
+  have heval : ∀ K : TridiagParam2D m n, (randomBlockTridiag2D K + D).charpoly.discr = c := by
+    intro K
+    rw [← eval_charpolyDiscriminantPoly2D D K, hC, MvPolynomial.eval_C]
+  let d : Fin m × Fin n → ℝ := fun p ↦ ((gridEquiv m n p).1 : ℝ) + 1
+  have hd_inj : Function.Injective d := fun p q h ↦
+    (gridEquiv m n).injective (Fin.ext (by
+      have : ((gridEquiv m n p).1 : ℝ) = ((gridEquiv m n q).1 : ℝ) := by linarith
+      exact_mod_cast this))
+  have hc0 : (Matrix.diagonal d).charpoly.discr ≠ 0 := by
+    rw [← hasSimpleEigenvalues_iff_discr_ne_zero]
+    let e := Fintype.equivFin (Fin m × Fin n)
+    refine separable_charpoly_of_distinct_real_roots (Matrix.diagonal d)
+      (fun k ↦ d (e.symm k)) (hd_inj.comp e.symm.injective) ?_
+    intro k
+    rw [Polynomial.IsRoot, Matrix.eval_charpoly]
+    have hmat : Matrix.scalar (Fin m × Fin n) (d (e.symm k)) -
+        Matrix.diagonal d =
+        Matrix.diagonal fun p ↦ d (e.symm k) - d p := by
+      ext p q; simp [Matrix.scalar_apply, Matrix.diagonal_apply]; split_ifs <;> ring
+    rw [hmat, Matrix.det_diagonal]
+    exact Finset.prod_eq_zero (Finset.mem_univ (e.symm k)) (sub_self _)
+  let M : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ[X] :=
+    Matrix.diagonal (fun p ↦ Polynomial.C (d p)) +
+      D.map (fun a ↦ Polynomial.X * Polynomial.C a)
+  let q : ℝ[X] := M.charpoly.discr
+  have hq_eval : ∀ s : ℝ, q.eval s = (Matrix.diagonal d + s • D).charpoly.discr := by
+    intro s
+    have hmat : M.map (Polynomial.evalRingHom s) = Matrix.diagonal d + s • D := by
+      ext p q'; simp [M, Matrix.diagonal_apply]; split_ifs <;> simp [mul_comm]
+    have hchar : (M.map (Polynomial.evalRingHom s)).charpoly =
+        M.charpoly.map (Polynomial.evalRingHom s) := by
+      simp only [Matrix.charpoly, Matrix.charmatrix_map]
+      exact (RingHom.map_det (Polynomial.mapRingHom (Polynomial.evalRingHom s)) _).symm
+    change (Polynomial.evalRingHom s) q = _
+    rw [ringHom_map_discr_of_monic (Polynomial.evalRingHom s) M.charpoly_monic, ← hchar, hmat]
+  have hcont : Continuous fun s : ℝ ↦ (Matrix.diagonal d + s • D).charpoly.discr := by
+    simpa [hq_eval] using q.continuous
+  let c₀ : ℝ := (Matrix.diagonal d).charpoly.discr
+  have hc0_pos : 0 < |c₀| := abs_pos.mpr hc0
+  have hev_nhds : ∀ᶠ s in nhds (0 : ℝ),
+      |c₀| / 2 < |(Matrix.diagonal d + s • D).charpoly.discr| :=
+    hcont.abs.continuousAt.eventually
+      (eventually_gt_nhds (by simpa [c₀] using half_lt_self hc0_pos))
+  obtain ⟨δ, hδpos, hδ⟩ := Metric.eventually_nhds_iff.mp hev_nhds
+  let t : ℝ := max (2 / δ) (max 2 (2 * (|c| + 1) / |c₀|))
+  have ht2 : 2 ≤ t := le_trans (le_max_left _ _) (le_max_right _ _)
+  have htpos : 0 < t := by linarith
+  have htinvs : dist (t⁻¹) 0 < δ := by
+    rw [Real.dist_eq, sub_zero, abs_of_pos (inv_pos.mpr htpos), inv_lt_comm₀ htpos hδpos]
+    calc δ⁻¹ < 2 / δ := by rw [div_eq_mul_inv]; linarith [inv_pos.mpr hδpos]
+      _ ≤ t := le_max_left _ _
+  have hdisc_tinv : |c₀| / 2 < |(Matrix.diagonal d + t⁻¹ • D).charpoly.discr| := hδ htinvs
+  have hM_eq : randomBlockTridiag2D (diagPerturbParam m n t) + D =
+      t • (Matrix.diagonal d + t⁻¹ • D) := by
+    rw [randomBlockTridiag2D_diagPerturbParam]
+    ext p q'; simp only [d, Matrix.add_apply, Matrix.smul_apply, Matrix.diagonal_apply, smul_eq_mul]
+    split_ifs <;> simp [mul_add, mul_inv_cancel_left₀ htpos.ne']
+  have hcard : 2 ≤ Fintype.card (Fin m × Fin n) := by simpa
+  have hexp : 1 ≤ Fintype.card (Fin m × Fin n) * (Fintype.card (Fin m × Fin n) - 1) := by
+    have : 2 ≤ Fintype.card (Fin m × Fin n) * (Fintype.card (Fin m × Fin n) - 1) :=
+      Nat.mul_le_mul hcard (Nat.le_sub_one_of_lt hcard)
+    omega
+  have htpow : t ≤ t ^ (Fintype.card (Fin m × Fin n) * (Fintype.card (Fin m × Fin n) - 1)) := by
+    simpa using pow_le_pow_right₀ (by linarith : 1 ≤ t) hexp
+  have hc_abs : |c| = t ^ (Fintype.card (Fin m × Fin n) * (Fintype.card (Fin m × Fin n) - 1)) *
+      |(Matrix.diagonal d + t⁻¹ • D).charpoly.discr| := by
+    rw [← heval (diagPerturbParam m n t), hM_eq,
+      discr_charpoly_smul (by omega) (Matrix.diagonal d + t⁻¹ • D) htpos.ne', abs_mul,
+      abs_of_nonneg (pow_nonneg htpos.le _)]
+  have hbound : |c| + 1 ≤ t * (|c₀| / 2) := by
+    have hdiv : 2 * (|c| + 1) / |c₀| ≤ t := le_trans (le_max_right _ _) (le_max_right _ _)
+    calc |c| + 1 = (2 * (|c| + 1) / |c₀|) * (|c₀| / 2) := by field_simp [hc0_pos.ne']
+      _ ≤ t * (|c₀| / 2) := mul_le_mul_of_nonneg_right hdiv (by positivity)
+  nlinarith [mul_lt_mul_of_pos_left hdisc_tinv htpos,
+    mul_le_mul_of_nonneg_right htpow (abs_nonneg (Matrix.diagonal d + t⁻¹ • D).charpoly.discr)]
 
 /-- The exceptional set `multipleEigenvalueSet2D D` is closed in `TridiagParam2D m n`. -/
 theorem isClosed_multipleEigenvalueSet2D {m n : ℕ}
     (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
     IsClosed (multipleEigenvalueSet2D D) := by
   rw [multipleEigenvalueSet2D_eq_zeroLocus]
-  exact isClosed_singleton.preimage (continuous_mvPolynomial_eval (charpolyDiscriminantPoly2D D))
+  exact isClosed_mvPolynomial_zeroLocus (charpolyDiscriminantPoly2D D)
 
 /-- **Lemma 3.4**: The exceptional set `U₁` of parameters `K` for which `A(K) + D` fails to have
 simple eigenvalues has Lebesgue measure zero. -/
@@ -1162,6 +1207,61 @@ theorem volume_multipleEigenvalueSet2D_eq_zero {m n : ℕ}
   rw [multipleEigenvalueSet2D_eq_zeroLocus]
   exact MvPolynomial.volume_setOfPred_eval_eq_zero
     (charpolyDiscriminantPoly2D D) (charpolyDiscriminantPoly2D_ne_zero D)
+
+/-- **Lemma 3.4 (Hausdorff codimension)**: `multipleEigenvalueSet2D D` has Hausdorff dimension at
+most `m * (2 * n - 1) - 1`. -/
+theorem dimH_multipleEigenvalueSet2D_le {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
+    dimH (multipleEigenvalueSet2D D) ≤ ((m * (2 * n - 1) - 1 : ℕ) : ℝ≥0∞) := by
+  rw [multipleEigenvalueSet2D_eq_zeroLocus]
+  simpa using dimH_mvPolynomial_zeroLocus_le (charpolyDiscriminantPoly2D D)
+    (charpolyDiscriminantPoly2D_ne_zero D)
+
+/-- **Lemma 3.4 (dense complement)**: parameters with simple eigenvalues are dense in
+`TridiagParam2D m n`. -/
+theorem dense_compl_multipleEigenvalueSet2D {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
+    Dense (multipleEigenvalueSet2D D)ᶜ := by
+  rw [multipleEigenvalueSet2D_eq_zeroLocus]
+  exact dense_compl_mvPolynomial_zeroLocus (charpolyDiscriminantPoly2D D)
+    (charpolyDiscriminantPoly2D_ne_zero D)
+
+/-- **Lemma 3.4 (empty interior)**: `multipleEigenvalueSet2D D` has empty interior. -/
+theorem interior_multipleEigenvalueSet2D {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
+    interior (multipleEigenvalueSet2D D) = ∅ := by
+  rw [multipleEigenvalueSet2D_eq_zeroLocus]
+  exact interior_mvPolynomial_zeroLocus (charpolyDiscriminantPoly2D D)
+    (charpolyDiscriminantPoly2D_ne_zero D)
+
+/-- **Lemma 3.4 (nowhere dense)**: `multipleEigenvalueSet2D D` is nowhere dense. -/
+theorem isNowhereDense_multipleEigenvalueSet2D {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
+    IsNowhereDense (multipleEigenvalueSet2D D) := by
+  rw [multipleEigenvalueSet2D_eq_zeroLocus]
+  exact isNowhereDense_mvPolynomial_zeroLocus (charpolyDiscriminantPoly2D D)
+    (charpolyDiscriminantPoly2D_ne_zero D)
+
+/-- **Lemma 3.4 (algebraic codimension bound)**: the discriminant hypersurface quotient ring has
+Krull codimension at least `1`. -/
+theorem ringKrullDim_quotient_charpolyDiscriminantPoly2D_add_one_le {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
+    ringKrullDim (MvPolynomial (Fin m × Fin (2 * n - 1)) ℝ ⧸
+        Ideal.span {charpolyDiscriminantPoly2D D}) + 1 ≤
+      ringKrullDim (MvPolynomial (Fin m × Fin (2 * n - 1)) ℝ) :=
+  ringKrullDim_quotient_mvPolynomial_add_one_le (charpolyDiscriminantPoly2D D)
+    (charpolyDiscriminantPoly2D_ne_zero D)
+
+/-- **Lemma 3.4 (exact algebraic codimension 1)**: for `2 ≤ m * n`, the discriminant hypersurface
+quotient `MvPolynomial (Fin m × Fin (2 * n - 1)) ℝ ⧸ Ideal.span {charpolyDiscriminantPoly2D D}`
+has Krull codimension `1`. -/
+theorem ringKrullDim_quotient_charpolyDiscriminantPoly2D_add_one_eq {m n : ℕ}
+    (hmn : 2 ≤ m * n) (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) :
+    ringKrullDim (MvPolynomial (Fin m × Fin (2 * n - 1)) ℝ ⧸
+        Ideal.span {charpolyDiscriminantPoly2D D}) + 1 =
+      ringKrullDim (MvPolynomial (Fin m × Fin (2 * n - 1)) ℝ) :=
+  ringKrullDim_quotient_mvPolynomial_add_one_eq (charpolyDiscriminantPoly2D D)
+    (charpolyDiscriminantPoly2D_ne_zero D) (not_isUnit_charpolyDiscriminantPoly2D hmn D)
 
 /-! ### 4. Union Row Full Rank for Disjoint Column Supports (Lemma 3.5) -/
 

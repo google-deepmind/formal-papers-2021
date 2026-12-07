@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Đ. Khuê Lê-Huu, Karteek Alahari,
    "Regularized Frank-Wolfe for Dense CRFs: Generalizing Mean Field and Beyond",
-   arXiv:2110.14759 (v1), https://arxiv.org/abs/2110.14759. Original paper copyright (c) 2021
+   arXiv:2110.14759 (v2), https://arxiv.org/abs/2110.14759. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -25,7 +25,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 Formalization of Appendix D.3 (PGD, `eq:pgd`), Appendix D.4 (PGM & FISTA, `eq:pgm`), Appendix D.5
 (EMD & Numerically stable EMD, `eq:md`–`eq:emd-stable`), and Appendix D.6 (Nonconvex ADMM,
-`eq:admm-x`–`eq:admm-z`, `lines 1356–1425`) of Lê-Huu and Alahari (`arXiv:2110.14759v1`), bridging
+`eq:admm-x`–`eq:admm-z`, `lines 1356–1425`) of Lê-Huu and Alahari (`arXiv:2110.14759v2`), bridging
 all baseline continuous CRF MAP inference algorithms directly onto canonical `PaperLib` carriers,
 together with a joint non-vacuity witness on a genuine non-convex two-node Potts CRF. All results
 hold under standard Lean axioms.

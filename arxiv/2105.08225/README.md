@@ -1,5 +1,7 @@
 # On $r$-Dynamic Coloring on Lexicographic Product of Star Graphs (`arXiv:2105.08225`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, lemmas, theorems, and remarks of **Gomathi C S, Mohanapriya N, and Vernold Vivin J**, *"On $r$-dynamic coloring on lexicographic product of star graphs"* (`arXiv:2105.08225`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero external axioms or conditional hypotheses.
 
 ## Formalization Notes
@@ -60,7 +62,7 @@ The notes below record minor typographical and boundary discrepancies encountere
 - **Title**: *On $r$-dynamic coloring on lexicographic product of star graphs*
 - **Author(s)**: Gomathi C S, Mohanapriya N, Vernold Vivin J
 - **Copyright**: Copyright © 2021 Gomathi C S, Mohanapriya N, Vernold Vivin J (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.08225 (`arXiv:2105.08225`); arXiv math.CO (2021)
+- **Source**: https://arxiv.org/abs/2105.08225 (`arXiv:2105.08225v1`); arXiv math.CO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

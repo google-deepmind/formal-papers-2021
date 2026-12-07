@@ -26,7 +26,7 @@ satisfying `StrongLogMajorizedBy (xSeq n) (ySeq n)` for all `n ≥ n₀`.
 
 ## Source correspondence
 
-Read against `TProd_Major_Ind_v3.tex` (`arXiv:2109.10880v1`):
+Read against `TProd_Major_Ind_v3.tex` (`arXiv:2109.10880v2`):
 
 * `\label{lma:Lemma 12 Gen Log Hiai}`: `exists_pos_strongLogMajorized_seq`.
 

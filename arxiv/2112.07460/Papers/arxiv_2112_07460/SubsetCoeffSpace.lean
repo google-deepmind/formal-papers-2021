@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ewa M. Bednarczuk, Krzysztof W. Leśniewski,
    Krzysztof E. Rutkowski, "Abadie condition for infinite programming problems under Relaxed
-   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v1,
+   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v5,
    https://arxiv.org/abs/2112.07460. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,10 +18,10 @@ import Mathlib.Analysis.Normed.Lp.lpSpace
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 
 /-!
-# Subset Series Coefficient Spaces `Y(J)` (`arXiv:2112.07460v1`, §2.1)
+# Subset Series Coefficient Spaces `Y(J)` (`arXiv:2112.07460v5`, §2.1)
 
 This module formalizes the subset series coefficient Banach spaces `Y(J)` (`J ⊆ ℕ`) from Section 2.1
-of Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v1`, `\label{proposition:Y_Banach}`,
+of Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v5`, `\label{proposition:Y_Banach}`,
 `\label{def:Y(J)}`, `\label{normY2}`, `\label{coefficient:Hilbert}`):
 
 1. **`SubsetSeriesCoeffSpace v J` (`\label{def:Y(J)}`, L893–905)**:
@@ -56,7 +56,7 @@ of Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v1`, `\label{propositi
 
 ## Source correspondence
 
-Anchored to `atricle_arxiv.tex` (`arXiv:2112.07460v1`):
+Anchored to `atricle_arxiv.tex` (`arXiv:2112.07460v5`):
 - `\label{proposition:Y_Banach}` (L880–891): `singer_seriesCoeffSpace_equiv`.
 - `\label{def:Y(J)}` & `\label{normY2}` (L893–905): `SubsetSeriesCoeffSpace`,
   `SubsetSeriesCoeffSpace.instCompleteSpace`,

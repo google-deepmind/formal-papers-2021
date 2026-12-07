@@ -1,5 +1,7 @@
 # Lean 4 Formalization of `arXiv:2101.00003`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization of Edward Hermann Haeusler, *Yet another argument in favour of NP=CoNP*
 (`arXiv:2101.00003v1`, `Dez14-MainNPcoNP.tex`) in Lean 4 (`v4.36.0`), verified under standard
 Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
@@ -30,42 +32,9 @@ theorems under standard Lean axioms for the key claims in Section 3 whose litera
 not hold. Strictly dependent downstream claims (`Prop:NPneqCoNP` and the main Theorem 1,
 $\mathbf{NP} = \mathbf{CoNP}$) are omitted rather than proved conditionally.
 
-## Refuted Key Results
-
-- **Proposition 2 (`prop:EquivSuperSuper`, `Dez14-MainNPcoNP.tex:437-440`, `arXiv:2101.00003v1`)**:
-  Disproved under standard Lean axioms by
-  `Papers.arxiv_2101_00003.refute_prop_equivSuperSuper_literal` and
-  `Papers.arxiv_2101_00003.refute_prop_equivSuperSuper_literal_notPolyBounded` (for the verbatim
-  Definition 3), `Papers.arxiv_2101_00003.refute_prop_equivSuperSuper_charitable` (for the
-  charitable quantifier reordering of Definition 3), and
-  `Papers.arxiv_2101_00003.refute_prop_equivSuperSuper_notPolyBounded` (even with nonempty
-  size fibers at every `m ≥ 21` under non-polynomial boundedness). Standing-hypothesis
-  non-vacuity is witnessed by
-  `Papers.arxiv_2101_00003.exists_unlimited_closed_normal_linearHeight`, and the sharp
-  repaired equivalence is proved as `Papers.arxiv_2101_00003.prop_equivSuperSuper_repaired`.
-  See `## Formalization Notes`.
-  - Downstream results not formalized (depend on refuted Proposition 2 and Formulations 1–2):
-    **Theorem 1** ($\mathbf{NP} = \mathbf{CoNP}$, `Dez14-MainNPcoNP.tex:451-453`).
-- **Right-hand sides of Formulation 1 (`For:First`, `Dez14-MainNPcoNP.tex:384-386`, `arXiv:2101.00003v1`) and Formulation 2 (`For:NPneqCoNP`, `Dez14-MainNPcoNP.tex:395-396`, `arXiv:2101.00003v1`)**:
-  The right-hand side of Formulation 1 is unconditionally disproved by
-  `Papers.arxiv_2101_00003.not_formulation1_rhs_TAUTOLOGY` (and
-  `Papers.arxiv_2101_00003.not_formulation1_rhs_UNSAT`), and the right-hand side of
-  Formulation 2 is unconditionally disproved under both super-polynomiality notions by
-  `Papers.arxiv_2101_00003.not_formulation2_rhs_eventually_TAUTOLOGY`,
-  `Papers.arxiv_2101_00003.not_formulation2_rhs_notPolyBounded_TAUTOLOGY`, and
-  `Papers.arxiv_2101_00003.not_formulation2_rhs_notPolyBounded_UNSAT` (with non-vacuity
-  witness `Papers.arxiv_2101_00003.proofSystem_TAUTOLOGY_nonvacuous`). Consequently,
-  `Papers.arxiv_2101_00003.formulation1_iff_NP_eq_coNP` and
-  `Papers.arxiv_2101_00003.formulation2_iff_NP_eq_coNP` prove that the literal equivalences
-  stated in Formulations 1 and 2 are each logically equivalent to $\mathbf{NP} = \mathbf{CoNP}$
-  rather than following from the Cook–Reckhow theorem. See `## Formalization Notes`.
-  - Downstream results not formalized (depend on refuted Formulation 2):
-    **Proposition 1** (`Prop:NPneqCoNP`, `Dez14-MainNPcoNP.tex:401-408`) and
-    **Theorem 1** ($\mathbf{NP} = \mathbf{CoNP}$, `Dez14-MainNPcoNP.tex:451-453`).
-
 ## Formalization Notes
 
-1. **Proposition 2 (`prop:EquivSuperSuper`, `Dez14-MainNPcoNP.tex:437-440`) and
+1. **Proposition 2 (`prop:EquivSuperSuper`, `Dez14-MainNPcoNP.tex:437-440`, `arXiv:2101.00003v1`) and
    Definition 3 (`def:Superpoly`, `Dez14-MainNPcoNP.tex:430-433`)**:
    In `Dez14-MainNPcoNP.tex:431`, Definition 3 defines a set $\mathcal{S}$ of natural deduction
    proof-trees to be super-polynomially sized by the membership equivalence
@@ -76,23 +45,28 @@ $\mathbf{NP} = \mathbf{CoNP}$) are omitted rather than proved conditionally.
    set (Definition 1, `Dez14-MainNPcoNP.tex:414-416`) is nonempty, no unlimited set satisfies
    literal Definition 3, whereas our closed, normal, linearly height-bounded balanced binary-tree
    family `exponentialPsiSet` has $F_{\mathcal{S}}(m) \ge 2^m$ for all $m \ge 21$
-   (`refute_prop_equivSuperSuper_literal`, `refute_prop_equivSuperSuper_literal_notPolyBounded`).
+   (`Papers.arxiv_2101_00003.refute_prop_equivSuperSuper_literal`,
+   `Papers.arxiv_2101_00003.refute_prop_equivSuperSuper_literal_notPolyBounded`).
 
    Even when Definition 3 is given the charitable quantifier reordering
    `IsSuperpolyNDSet` ($\forall p > 0,\; \exists n_0,\; \forall n > n_0,\; \forall \Pi \in \mathcal{S},\; |c(\Pi)| = n \implies |\Pi| > n^p$),
-   Proposition 2 still does not hold for arbitrary unlimited sets (`refute_prop_equivSuperSuper_charitable`):
+   Proposition 2 still does not hold for arbitrary unlimited sets
+   (`Papers.arxiv_2101_00003.refute_prop_equivSuperSuper_charitable`):
    the Church-numeral proofs `{churchTree j | j : ℕ}` of the single fixed formula
    $(p_0 \supset p_0) \supset (p_0 \supset p_0)$ form an unlimited set of closed, normal
    $\mathbf{M}_{\supset}$ derivations satisfying `IsSuperpolyNDSet` vacuously, yet every fiber
    above size $13$ is empty so $F_{\mathcal{S}}(m) = 0$ for all $m > 13$. Furthermore, under
    non-polynomial boundedness (`IsNotPolyBounded`), even requiring every fiber `ndFiber S m`
    ($m \ge 21$) to be nonempty still permits counterexamples
-   (`refute_prop_equivSuperSuper_notPolyBounded`). The sharp equivalence holds precisely when
-   charitable Definition 3, eventual fiber nonemptiness, and eventual super-polynomiality are
-   assumed together (`prop_equivSuperSuper_repaired`).
+   (`Papers.arxiv_2101_00003.refute_prop_equivSuperSuper_notPolyBounded`). Standing-hypothesis
+   non-vacuity is witnessed by
+   `Papers.arxiv_2101_00003.exists_unlimited_closed_normal_linearHeight`, and the sharp
+   equivalence holds precisely when charitable Definition 3, eventual fiber nonemptiness, and
+   eventual super-polynomiality are assumed together
+   (`Papers.arxiv_2101_00003.prop_equivSuperSuper_repaired`).
 
-2. **Formulation 1 (`For:First`, `Dez14-MainNPcoNP.tex:384-386`) and Formulation 2
-   (`For:NPneqCoNP`, `Dez14-MainNPcoNP.tex:395-396`)**:
+2. **Formulation 1 (`For:First`, `Dez14-MainNPcoNP.tex:384-386`, `arXiv:2101.00003v1`) and Formulation 2
+   (`For:NPneqCoNP`, `Dez14-MainNPcoNP.tex:395-396`, `arXiv:2101.00003v1`)**:
    By the Cook–Reckhow theorem (Krajíček, Theorem 4.1.2; formalized as
    `NP_eq_coNP_iff_exists_polynomiallyBounded_TAUTOLOGY`), $\mathbf{NP} \neq \mathbf{CoNP}$ is
    equivalent to saying that in every propositional proof system $\mathcal{P}$ and for every

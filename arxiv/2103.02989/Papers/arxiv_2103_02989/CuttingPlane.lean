@@ -25,7 +25,7 @@ This module formalizes the globally nonnegative D- and A-optimality criteria, th
 partial derivatives and first-order concave Taylor envelope of virtual-noise design criteria on
 `Ξ_+` and `Ξ^ε`, Kelley's cutting-plane linear programming algorithm with its stopping guarantees,
 and convergence of the `ε`-restricted optimal values as `ε → 0⁺`, following Pázman, Hainy, and
-Müller (`arXiv:2103.02989v1`, Section 2.4, Section 3, and Appendix A.6):
+Müller (`arXiv:2103.02989v3`, Section 2.4, Section 3, and Appendix A.6):
 
 1. **Global positive optimality criteria (`dRootCriterion` and `invTraceInvCriterion`)**: defines
    the normalized determinant root criterion `dRootCriterion M = (max M.det 0) ^ (card P)⁻¹` and
@@ -95,7 +95,7 @@ Müller (`arXiv:2103.02989v1`, Section 2.4, Section 3, and Appendix A.6):
 
 ## Source correspondence
 
-Corresponds to `phm.tex` (`arXiv:2103.02989v1`):
+Corresponds to `phm.tex` (`arXiv:2103.02989v3`):
 - Section 2.1 (line 164), Section 2.4 (lines 362–366), and Appendix A.6, Example 4
   (lines 1400–1404): `dRootCriterion`, `concaveOn_dRootCriterion`, `matrixGrad_dRootCriterion`,
   `invTraceInvCriterion`, `concaveOn_invTraceInvCriterion`, `matrixGrad_invTraceInvCriterion`,

@@ -33,22 +33,21 @@ proved under standard Lean axioms.
 
 ## Main declarations
 
-* `Papers.«arxiv-2102.07699».lem_poisson_integration_sector` — sector Poisson integral
+* `Papers.arxiv_2102_07699.lem_poisson_integration_sector` — sector Poisson integral
   representation for harmonic functions on $S(0, \delta)$ with logarithmic growth at $0$ and
   $\infty$.
-* `Papers.«arxiv-2102.07699».sectorKernels_nonneg_and_integrable` — non-negativity and
+* `Papers.arxiv_2102_07699.sectorKernels_nonneg_and_integrable` — non-negativity and
   integrability on $(0, \infty)$ of `poissonSectorKernel` and `poissonSectorUpperKernel`.
-* `Papers.«arxiv-2102.07699».cor_poisson_sector` — planar Brownian exit expectation and ray exit
+* `Papers.arxiv_2102_07699.cor_poisson_sector` — planar Brownian exit expectation and ray exit
   densities on $S(0, \delta)$ for $\delta \in (0, \pi]$.
-* `Papers.«arxiv-2102.07699».fact_UHP` — planar Brownian exit expectation and interval exit
+* `Papers.arxiv_2102_07699.fact_UHP` — planar Brownian exit expectation and interval exit
   density on the upper half-plane $\mathbb{H}$.
 
 ## Source correspondence
 
-Formalizes `\label{fact:UHP}`, `\label{cor:poisson-sector}`, and
-`\label{lem:poisson-integration-sector}` (`\label{sec:mellin-appendix}`) of Michelen and
-Sahasrabudhe, *Anti-concentration of random variables from zero-free regions*,
-`arXiv:2102.07699` (*Discrete Analysis* 2022:13, `DOI: 10.19086/da.38590`).
+Formalizes Fact 26, Corollary 27, and Lemma 28 (Appendix A) of Michelen and Sahasrabudhe,
+*Anti-concentration of random variables from zero-free regions*, `arXiv:2102.07699`
+(*Discrete Analysis* 2022:13, `DOI: 10.19086/da.38590`).
 
 ## Formalization notes
 
@@ -532,10 +531,11 @@ private lemma diskHarmonicExt {G : ℂ → ℝ} {M : ℝ}
   · dsimp only [H]; rw [ite_eq_left (by simpa [Metric.mem_ball, dist_zero_right] using hζ₀)]
     exact TauCeti.planarPoissonIntegral_def G 0 1 ζ₀
 
-/-- Sector Poisson integral representation: a function $u$ harmonic on a neighborhood of
-$S(0, \delta)$ ($\delta \in (0, \pi]$) with logarithmic growth at $0$ and $\infty$ is integrable
-against both boundary sector Poisson kernels and equals their boundary integral at every interior
-point $z \in S(0, \delta)$. -/
+/-- Lemma 28 (Appendix A): sector Poisson integral
+representation. A function $u$ harmonic on a neighborhood of $S(0, \delta)$
+($\delta \in (0, \pi]$) with logarithmic growth at $0$ and $\infty$ is integrable against both
+boundary sector Poisson kernels and equals their boundary integral at every interior point
+$z \in S(0, \delta)$. -/
 theorem lem_poisson_integration_sector {δ : ℝ} (hδ0 : 0 < δ) (hδπ : δ ≤ Real.pi)
     {z : ℂ} (hz : z ∈ sector 0 δ) (harg0 : 0 < Complex.arg z) (hargδ : Complex.arg z < δ)
     {u : ℂ → ℝ} (hu : HarmonicOnNhd u (sector 0 δ)) (hgrowth : HasLogGrowthOnSector u 0 δ) :
@@ -1148,11 +1148,12 @@ private lemma cor_poisson_sector_expectation {Ω : Type*} [MeasurableSpace Ω] {
       ((hray_tend (hmemA_lo s hs)).const_mul _).add ((hray_tend (hmemA_up s hs)).const_mul _))
   exact tendsto_nhds_unique (hlhs.congr hstep) hrhs
 
-/-- Brownian exit density on a sector $S(0, \delta)$ ($\delta \in (0, \pi]$): for planar Brownian
-motion started at $z \in \mathrm{int}(S(0, \delta))$, bounded continuous functions on $\mathbb{C}$
-integrate at first exit against `poissonSectorKernel` and `poissonSectorUpperKernel`, and the
-exit probabilities along intervals $[a, b] \subset (0, \infty)$ on the lower and upper rays are
-given by their respective integrals. -/
+/-- Corollary 27 (Appendix A): Brownian exit density on a sector
+$S(0, \delta)$ ($\delta \in (0, \pi]$). For planar Brownian motion started at
+$z \in \mathrm{int}(S(0, \delta))$, bounded continuous functions on $\mathbb{C}$ integrate at
+first exit against `poissonSectorKernel` and `poissonSectorUpperKernel`, and the exit
+probabilities along intervals $[a, b] \subset (0, \infty)$ on the lower and upper rays are given
+by their respective integrals. -/
 theorem cor_poisson_sector {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : Fin 2 → ℝ≥0 → Ω → ℝ} (hW : IsIndepBrownian W P)
     {δ : ℝ} (hδ0 : 0 < δ) (hδπ : δ ≤ Real.pi) {z : ℂ} (hz : z ∈ interior (sector 0 δ)) :
@@ -1238,10 +1239,11 @@ theorem cor_poisson_sector {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
       MeasureTheory.setIntegral_indicator measurableSet_Icc,
       Set.inter_eq_right.mpr fun s (hs : s ∈ Set.Icc a b) ↦ ha.trans_le hs.1]
 
-/-- Brownian exit density on the upper half-plane $\mathbb{H}$: for planar Brownian motion started
-at $z \in \mathbb{H}$, bounded continuous functions of $\mathrm{Re}(B_T)$ integrate against
-`poissonUHPKernel z`, and $\mathbb{P}(\mathrm{Re}(B_T) \in [a, b]) =
-\int_a^b P_{\mathbb{H}, z}(s)\,ds$ for all $a \leq b$. -/
+/-- Fact 26 (Appendix A): Brownian exit density on the upper half-plane
+$\mathbb{H}$. For planar Brownian motion started at $z \in \mathbb{H}$, bounded continuous
+functions of $\mathrm{Re}(B_T)$ integrate against `poissonUHPKernel z`, and
+$\mathbb{P}(\mathrm{Re}(B_T) \in [a, b]) = \int_a^b P_{\mathbb{H}, z}(s)\,ds$ for all $a \leq b$.
+-/
 theorem fact_UHP {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : Fin 2 → ℝ≥0 → Ω → ℝ} (hW : IsIndepBrownian W P) {z : ℂ} (hz : z ∈ upperHalfPlaneSet) :
     let B := planarDisplacedBM z W; let T := firstExitTime B upperHalfPlaneSet
@@ -1317,9 +1319,17 @@ theorem fact_UHP {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   obtain ⟨W', _, _, _, hB'_meas, _, hB'_ae⟩ := exists_clean_planarDisplacedBM hW z
   let X' : Ω → ℝ := fun ω ↦ (exitPt z W' upperHalfPlaneSet ω).re
   have hk_int : Integrable (poissonUHPKernel z) volume := by
-    by_contra hnot; have h1 := hexp_uhp (f := fun _ ↦ 1) continuous_const ⟨1, fun _ ↦ by norm_num⟩
-    simp only [mul_one, integral_const, probReal_univ, smul_eq_mul] at h1
-    rw [MeasureTheory.integral_undef hnot] at h1; linarith
+    obtain ⟨_, hk1_int, hk2_int⟩ := sectorKernels_nonneg_and_integrable Real.pi_pos le_rfl hz_sec
+    have hpos : IntegrableOn (poissonUHPKernel z) (Set.Ioi 0) volume :=
+      hk1_int.congr_fun hk_lo measurableSet_Ioi
+    have hneg : IntegrableOn (poissonUHPKernel z) (Set.Iio 0) volume := by
+      rw [← hneg_img, MeasureTheory.integrableOn_image_iff_integrableOn_deriv_smul_of_antitoneOn
+        measurableSet_Ioi hneg_deriv hneg_anti]
+      simpa using hk2_int.congr_fun hk_up measurableSet_Ioi
+    exact integrableOn_univ.mp <| (hneg.union hpos).congr_set_ae
+      (Filter.eventuallyEqSet_univ.mpr <| mem_ae_iff.mpr <| by
+        rw [show (Set.Iio (0 : ℝ) ∪ Set.Ioi 0)ᶜ = ({0} : Set ℝ) by ext s; simp [le_antisymm_iff]]
+        exact MeasureTheory.measure_singleton 0).symm
   have hmeq : P.real {ω : Ω | (exitPt z W upperHalfPlaneSet ω).re ∈ Set.Icc a b} =
       P.real {ω : Ω | X' ω ∈ Set.Icc a b} :=
     exitPt_probReal_eq (A := Complex.re ⁻¹' Set.Icc a b) (hB'_ae upperHalfPlaneSet)

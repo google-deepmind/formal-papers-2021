@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2101.12520v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record mathematical, convention, and typographical discrepancies observed in the source `eigenphase.tex` of Anna Pandolfi, Kerstin Weinberg, and Michael Ortiz, *"A comparative accuracy and convergence study of eigenerosion and phase-field models of fracture"* (`arXiv:2101.12520v1`), together with the corresponding counterexamples and amended statements in `Papers.arxiv_2101_12520`.

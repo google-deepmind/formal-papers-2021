@@ -23,7 +23,7 @@ Formalizes the continuous space-time parametrized parabolic optimal control prob
 affine parameter decompositions, infinite- and finite-horizon objectives `J_{e,∞}` and `J_e`,
 space-time Lagrangian, coercive (`δ = 0`) state and adjoint PDE uniqueness, and first-order KKT
 necessity and sufficiency on `TauCeti.EvolutionSpace` from Sections 1.1–1.3 of Dietze and Grepl
-(`arXiv:2111.00597`, `2021-10-31`, `rb_mpc_arxiv.tex`), under standard Lean axioms.
+(`arXiv:2111.00597v2`, updated `2022-10-25`, `rb_mpc_arxiv.tex`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -43,9 +43,9 @@ necessity and sufficiency on `TauCeti.EvolutionSpace` from Sections 1.1–1.3 of
 
 ## Source correspondence
 
-- `rb_mpc_arxiv.tex`: Sections 1.1–1.3 (`127–244`,
+- `rb_mpc_arxiv.tex`: Sections 1.1–1.3 (`147–284`,
   `eq:Exact_ellipticity`, `eq:AffineRepr_a`, `eq:PDEConstraint`, `eq:Cost_func_infty`,
-  `eq:ExactOCP`, `eq:Affine_DesiredState`, `eq:ParamLagrangianFunc`, `eq:OCPSystem`).
+  `eq:ExactOCP`, `eq:Affine_DesiredState_infty`, `eq:ParamLagrangianFunc`, `eq:OCPSystem`).
 
 ## Formalization Notes
 
@@ -287,7 +287,7 @@ private lemma nonneg_of_forall_Ioo_quad {vi q : ℝ}
 /-! ### 2. Continuous Parabolic Optimal Control Problem Data and Operators -/
 
 /-- Mathematical data of a continuous space-time parabolic optimal control problem on a Gelfand
-triple `Y ↪ H` with `obs = obsH.comp embed`, Gårding form `a(v, v) + δ ‖embed v‖² ≥ α_e ‖v‖²`
+triple `Y ↪ H` with `obs = obsH.comp embed`, Gårding form `a(v, v) + δ ‖embed v‖² ≥ αe ‖v‖²`
 (`δ ≥ 0`; coercive when `δ = 0`), control functionals `b`, and weights `σ₁, σ₂ ≥ 0`, `λ > 0`. -/
 structure ContinuousParabolicOcp (Y H H_D : Type*) (m : ℕ)
     [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [CompleteSpace Y]
@@ -309,12 +309,12 @@ structure ContinuousParabolicOcp (Y H H_D : Type*) (m : ℕ)
   δ : ℝ
   /-- Nonnegativity of `δ`. -/
   hδ_nonneg : 0 ≤ δ
-  /-- Gårding / coercivity constant `α_e > 0`. -/
-  α_e : ℝ
-  /-- Positivity of `α_e`. -/
-  hα_pos : 0 < α_e
-  /-- Gårding inequality `α_e * ‖v‖² ≤ a v v + δ * ‖embed v‖²` (`eq:Garding_inequality`). -/
-  ha_garding : ∀ v : Y, α_e * ‖v‖ ^ 2 ≤ a v v + δ * ‖embed v‖ ^ 2
+  /-- Gårding / coercivity constant `αe > 0`. -/
+  αe : ℝ
+  /-- Positivity of `αe`. -/
+  hα_pos : 0 < αe
+  /-- Gårding inequality `αe * ‖v‖² ≤ a v v + δ * ‖embed v‖²` (`eq:Garding_inequality`). -/
+  ha_garding : ∀ v : Y, αe * ‖v‖ ^ 2 ≤ a v v + δ * ‖embed v‖ ^ 2
   /-- Control input linear functionals `b_1, ..., b_m ∈ Y'`. -/
   b : Fin m → StrongDual ℝ Y
   /-- Distributed state cost weight `σ₁ ≥ 0`. -/
@@ -351,7 +351,7 @@ theorem contForm_eq_sum_smul {Q_a : ℕ} {Θ_a : Fin Q_a → ℝ}
 
 /-- When `δ = 0`, `S.a` is strictly coercive (`IsCoercive S.a`). -/
 theorem isCoercive_a_of_delta_eq_zero (hδ : S.δ = 0) : IsCoercive S.a := by
-  exact ⟨S.α_e, S.hα_pos, fun v ↦ by simpa [hδ, sq, mul_assoc] using S.ha_garding v⟩
+  exact ⟨S.αe, S.hα_pos, fun v ↦ by simpa [hδ, sq, mul_assoc] using S.ha_garding v⟩
 
 /-- The pivot mass bilinear form `m(w, v) = ⟪S.embed w, S.embed v⟫_ℝ`. -/
 def mass (w v : Y) : ℝ := ⟪S.embed w, S.embed v⟫_ℝ
@@ -775,9 +775,9 @@ private lemma eq_zero_of_integral_a_nonpos_of_delta_eq_zero (hδ : S.δ = 0) {T 
   have hint_norm : IntegrableOn (fun t ↦ ‖value z t‖ ^ 2) (Ioo 0 T) :=
     (MeasureTheory.L2.integrable_inner (𝕜 := ℝ) (value z) (value z)).congr
       (Filter.Eventually.of_forall fun t ↦ real_inner_self_eq_norm_sq _)
-  have hle : S.α_e * ‖value z‖ ^ 2 ≤ ∫ t in Ioo 0 T, S.a (value z t) (value z t) := by
+  have hle : S.αe * ‖value z‖ ^ 2 ≤ ∫ t in Ioo 0 T, S.a (value z t) (value z t) := by
     rw [hnorm_int, ← integral_const_mul]
-    refine integral_mono (hint_norm.const_mul S.α_e) (S.integrableOn_a_value_value z z) fun t ↦ ?_
+    refine integral_mono (hint_norm.const_mul S.αe) (S.integrableOn_a_value_value z z) fun t ↦ ?_
     have hg := S.ha_garding (value z t); rw [hδ, zero_mul, add_zero] at hg; exact hg
   have hv0 : value z = 0 := norm_eq_zero.mp (sq_eq_zero_iff.mp
     (le_antisymm (nonpos_of_mul_nonpos_right (hle.trans hIa) S.hα_pos) (sq_nonneg _)))

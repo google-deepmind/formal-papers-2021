@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Q. H. Liu, "Asynchronous finite differences
-   in most probable distribution with finite numbers of particles", arXiv:2110.04155 (v1),
+   in most probable distribution with finite numbers of particles", arXiv:2110.04155 (v2),
    https://arxiv.org/abs/2110.04155, DOI: https://doi.org/10.1016/j.aop.2022.168884. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes concrete, genuine-carrier counterexamples to three mathematical claims in
 Q. H. Liu, "Asynchronous finite differences in most probable distribution with finite numbers of
-particles" (`arXiv:2110.04155v1`), under standard Lean axioms and all standing hypotheses of the
+particles" (`arXiv:2110.04155v2`), under standard Lean axioms and all standing hypotheses of the
 paper (`1 ≤ g`, integer occupations, real parameters):
 
 1. `erratum_sol_distinct_branches_counterexample` and

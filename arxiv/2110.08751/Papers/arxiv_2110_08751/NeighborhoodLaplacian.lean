@@ -14,7 +14,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Jürgen Jost, Raffaella Mulas, and Dong Zhang,
-"Petals and books: The largest Laplacian spectral gap from 1", arXiv:2110.08751 (v2),
+"Petals and books: The largest Laplacian spectral gap from 1", arXiv:2110.08751 (v5),
 https://arxiv.org/abs/2110.08751 (Journal of Graph Theory, https://doi.org/10.1002/jgt.22999).
 Original paper copyright (c) 2023 Jürgen Jost, Raffaella Mulas, and Dong Zhang, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -33,7 +33,7 @@ This module formalizes exact normalized Laplacian spectral-gap evaluations on pe
 book graphs, normalized Laplacian gap intervals, and the spectral theory and sharp eigenvalue bounds
 for Bauer–Jost neighborhood graph Laplacians `Δ^[ℓ] = I - (I - Δ)^ℓ` in Jürgen Jost, Raffaella
 Mulas, and Dong Zhang, *Petals and books: The largest Laplacian spectral gap from 1*
-(`arXiv:2110.08751v2`):
+(`arXiv:2110.08751v5`):
 
 1. **Exact spectral gap `ε = 1 / 2` for petal and book graphs**: evaluates `normLapGapFromOne` to
    `1 / 2` on `SimpleGraph.friendshipGraph m` (`1 ≤ m`), `bipartiteBookGraph m` (`1 ≤ m`), and
@@ -85,7 +85,7 @@ Mulas, and Dong Zhang, *Petals and books: The largest Laplacian spectral gap fro
 
 ## Source correspondence
 
-Corresponds to `arXiv:2110.08751v2` (`Gap1.tex`):
+Corresponds to `arXiv:2110.08751v5` (`Gap1.tex`):
 - Section 1 (line 86) and Section 2 (lines 117 & 140):
   `normLapGapFromOne_friendshipGraph`, `normLapGapFromOne_bipartiteBookGraph`,
   `IsPetalGraph.normLapGapFromOne_eq_half`, `IsBipartiteBookGraph.normLapGapFromOne_eq_half`.

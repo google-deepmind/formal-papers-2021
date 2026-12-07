@@ -23,7 +23,7 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 
 This module formalizes the hypergeometric reduction and summation identities used in Section 4 of
 Aaron Hendrickson and Claude F. Leibovici,
-*Exact and approximate solutions to the minimum of $1+x+\cdots+x^{2n}$* (`arXiv:2105.00135v1`),
+*Exact and approximate solutions to the minimum of $1+x+\cdots+x^{2n}$* (`arXiv:2105.00135v4`),
 under standard Lean axioms:
 
 1. **${}_3F_2$ to ${}_2F_1$ reduction** (`generalized_3F2_eq_2F1`, `generalized_3F2_one_eq_2F1`,
@@ -66,7 +66,7 @@ under standard Lean axioms:
 
 ## Source correspondence
 
-* `hendrickson_leibovici_manuscript.tex` (`arXiv:2105.00135v1`,
+* `hendrickson_leibovici_manuscript.tex` (`arXiv:2105.00135v4`,
   Section 4 ``):
   * ${}_3F_2(1, \beta, \gamma; 2, \epsilon; z)$ reduction identity: `generalized_3F2_eq_2F1`,
     `generalized_3F2_one_eq_2F1`, `generalized_3F2_one_eq_2F1_of_lt`,

@@ -1,8 +1,10 @@
-# Distributed Stochastic Proximal Algorithm with Random Reshuffling for Non-Smooth Finite-Sum Optimization (`arXiv:2111.03820v1`)
+# Distributed Stochastic Proximal Algorithm with Random Reshuffling for Non-Smooth Finite-Sum Optimization (`arXiv:2111.03820v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-The notes below record minor statement and proof discrepancies encountered when formalizing Xia Jiang, Xianlin Zeng, Jian Sun, Jie Chen, and Lihua Xie, *Distributed stochastic proximal algorithm with random reshuffling for non-smooth finite-sum optimization* (`arXiv:2111.03820v1`, `TNNLS-2021-P-19414.R1.tex`). Every amended statement is paired with a self-contained, machine-checked counterexample on canonical carriers in `Papers/arxiv_2111_03820/Counterexamples.lean` satisfying the paper's standing assumptions.
+The notes below record minor statement and proof discrepancies encountered when formalizing Xia Jiang, Xianlin Zeng, Jian Sun, Jie Chen, and Lihua Xie, *Distributed stochastic proximal algorithm with random reshuffling for non-smooth finite-sum optimization* (`arXiv:2111.03820v2`, `TNNLS-2021-P-19414.R1.tex`). Every amended statement is paired with a self-contained, machine-checked counterexample on canonical carriers in `Papers/arxiv_2111_03820/Counterexamples.lean` satisfying the paper's standing assumptions.
 
 Importantly, the main theorem of the paper (`Theorem \ref{con_theo}`, both consensus convergence and the $\mathcal{O}(1/T + 1/\sqrt{T})$ expected objective suboptimality rate) holds **unconditionally** under literal `Assumption \ref{f_assump}` and `Assumption \ref{net_assum}` for all $m \ge 1$ and $n \ge 1$, as formalized in `con_theo_consensus`, `con_theo_rate`, and `con_theo` (`Papers/arxiv_2111_03820/Convergence.lean`).
 
@@ -61,7 +63,7 @@ Because $\Gamma \Xi \ge 1$ for every $m \ge 2$ and $S_r^\Xi = \sum_{k=1}^\infty 
 - **Title**: *Distributed stochastic proximal algorithm with random reshuffling for non-smooth finite-sum optimization*
 - **Author(s)**: Xia Jiang, Xianlin Zeng, Jian Sun, Jie Chen, Lihua Xie
 - **Copyright**: Copyright © 2021 Xia Jiang, Xianlin Zeng, Jian Sun, Jie Chen, Lihua Xie (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.03820 (`arXiv:2111.03820v1`); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2111.03820 (`arXiv:2111.03820v2`); arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -70,7 +72,7 @@ Because $\Gamma \Xi \ge 1$ for every $m \ge 2$ and $S_r^\Xi = \sum_{k=1}^\infty 
 
 ## Overview and Scope
 
-This directory formalizes the mathematical definitions, algorithm, intermediate lemmas, propositions, main convergence theorem, and concrete logistic-regression example of `arXiv:2111.03820v1` (`TNNLS-2021-P-19414.R1.tex`) in Lean 4 inside `namespace Papers.arxiv_2111_03820`.
+This directory formalizes the mathematical definitions, algorithm, intermediate lemmas, propositions, main convergence theorem, and concrete logistic-regression example of `arXiv:2111.03820v2` (`TNNLS-2021-P-19414.R1.tex`) in Lean 4 inside `namespace Papers.arxiv_2111_03820`.
 
 * **Axioms**: Every declaration is verified under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero external megatheorems.
 * **Canonical carriers**: Decision variables live in `EuclideanSpace ℝ (Fin d)`; proximal operators and $\varepsilon$-subdifferentials use `TauCeti.proximalMap`, `TauCeti.subdifferential`, and `TauCeti.epsSubdifferential`; smoothness, Bregman divergences, logistic loss, and $\ell_1$ regularization use `TauCeti.HasLipschitzGrad`, `bregmanDivergence`, `Real.softplus`, and `EuclideanSpace.l1Norm`; time-varying doubly stochastic communication graphs use `doublyStochastic ℝ (Fin m)`, `Matrix.transitionProd`, `Matrix.timeVaryingTransition`, `Matrix.dobrushinCoeff`, and `Matrix.spanSeminorm`; and independent uniform random reshuffling across epochs is modeled on the infinite product probability space `dpgRRMeasure n = Measure.infinitePi (fun _ ↦ (ProbabilityTheory.uniformPermPMF n).toMeasure)`.

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Guanlin Liu, Lifeng Lai, "Provably
    Efficient Black-Box Action Poisoning Attacks Against Reinforcement Learning",
-   arXiv:2110.04471 (v1), https://arxiv.org/abs/2110.04471. Original paper copyright (c) 2021
+   arXiv:2110.04471 (v2), https://arxiv.org/abs/2110.04471. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -18,7 +18,7 @@ Establishes a two-sided Azuma–Hoeffding tail bound for martingale differences 
 in predictable intervals `[a k, b k]` with predictable width upper bounds `w k` satisfying
 `∑ k < n, w k ^ 2 ≤ V` almost surely, used in the concentration analysis of LCB-H and UCB-H for
 Guanlin Liu and Lifeng Lai, *Provably Efficient Black-Box Action Poisoning Attacks Against
-Reinforcement Learning* (`arXiv:2110.04471v1`).
+Reinforcement Learning* (`arXiv:2110.04471v2`).
 
 ## Main declarations
 

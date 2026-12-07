@@ -20,7 +20,7 @@ import TauCeti.Analysis.Matrix.HoffmanWielandt
 
 This module formalizes Appendix A.1 and Appendix A.2 (`contents/rc_least_squares.tex`) of Linjian
 Ma and Edgar Solomonik, *Fast and Accurate Randomized Algorithms for Low-rank Tensor
-Decompositions* (`arXiv:2104.01101v1`), under standard Lean axioms:
+Decompositions* (`arXiv:2104.01101v2`), under standard Lean axioms:
 
 1. **Low-rank approximation and rank-constrained least squares (`IsBestRankApprox`,
    `IsRankConstrainedLSSol`)**: Eckart–Young truncated-SVD optimality, Frobenius Pythagorean

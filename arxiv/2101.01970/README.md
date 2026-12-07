@@ -1,13 +1,15 @@
-# Moment-Driven Predictive Control of Mean-Field Collective Dynamics (`arXiv:2101.01970v1`)
+# Moment-Driven Predictive Control of Mean-Field Collective Dynamics (`arXiv:2101.01970v2`)
 
-Lean 4 formalization of Giacomo Albi, Michael Herty, Dante Kalise, and Chiara Segala, *"Moment-Driven Predictive Control of Mean-Field Collective Dynamics"* (`arXiv:2101.01970v1`, SIAM J. Control Optim. 2022, DOI: `https://doi.org/10.1137/21m1391559`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) using canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Giacomo Albi, Michael Herty, Dante Kalise, and Chiara Segala, *"Moment-Driven Predictive Control of Mean-Field Collective Dynamics"* (`arXiv:2101.01970v2`, SIAM J. Control Optim. 2022, DOI: `https://doi.org/10.1137/21m1391559`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) using canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers.
 
 ## Source & Attribution
 
 - **Title**: *Moment-Driven Predictive Control of Mean-Field Collective Dynamics*
 - **Author(s)**: Giacomo Albi, Michael Herty, Dante Kalise, Chiara Segala
 - **Copyright**: Copyright © 2022 Giacomo Albi, Michael Herty, Dante Kalise, Chiara Segala (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.01970 (`arXiv:2101.01970v1`); DOI: https://doi.org/10.1137/21m1391559; SIAM Journal on Control and Optimization
+- **Source**: https://arxiv.org/abs/2101.01970 (`arXiv:2101.01970v2`); DOI: https://doi.org/10.1137/21m1391559; SIAM Journal on Control and Optimization
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: This Lean 4 formalization and accompanying documentation are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -44,7 +46,7 @@ All definitions, analytical results, discretization properties, and formalizatio
 
 ## Formalization Notes
 
-Several minor typographic, sign-convention, and lower-bound truncation discrepancies in `arXiv:2101.01970v1` (`AHKS21.tex`) were identified during formalization and repaired across `Papers/arxiv_2101_01970/`, with each analytical discrepancy accompanied by a compiling Lean 4 counterexample theorem and its repaired statement below:
+Several minor typographic, sign-convention, and lower-bound truncation discrepancies in `arXiv:2101.01970v2` (`AHKS21.tex`) were identified during formalization and repaired across `Papers/arxiv_2101_01970/`, with each analytical discrepancy accompanied by a compiling Lean 4 counterexample theorem and its repaired statement below:
 
 - Second-order block Riccati equation sign, `(1,2)` block, and `(2,2)` `N⁻¹ Id` scaling in Remark 2.1, Eq. (2.22) (`AHKS21.tex:217–225`).
 - Factor `2 p̄` vs `p̄` in Lemma 3.1, Eq. (3.12) (`AHKS21.tex:360`).

@@ -1,5 +1,7 @@
 # Attaining the Exponent 5/4 for the Sum-Product Problem in Finite Fields (`arXiv:2103.08252`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Ali Mohammadi and Sophie Stevens, *"Attaining the exponent 5/4 for the sum-product problem in finite fields"* (`arXiv:2103.08252`, DOI [`10.1093/imrn/rnab338`](https://doi.org/10.1093/imrn/rnab338)).
 
 All compiled results are formalized in Lean 4 (`v4.36.0`) under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s, using canonical finite-set, commutative-group, projective-incidence, and sum-product infrastructure from `Mathlib`, `TauCeti`, and `PaperLib`.
@@ -60,7 +62,7 @@ All compiled results are formalized in Lean 4 (`v4.36.0`) under **standard Lean 
 - **Title**: *Attaining the Exponent 5/4 for the Sum-Product Problem in Finite Fields*
 - **Author(s)**: Ali Mohammadi, Sophie Stevens
 - **Copyright**: Copyright © 2021 Ali Mohammadi, Sophie Stevens (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.08252 (`arXiv:2103.08252`); DOI: https://doi.org/10.1093/imrn/rnab338
+- **Source**: https://arxiv.org/abs/2103.08252 (`arXiv:2103.08252v3`); DOI: https://doi.org/10.1093/imrn/rnab338
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

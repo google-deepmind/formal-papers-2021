@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2111.10185`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 **Loxodromes on Twisted Surfaces in Euclidean 3-Space**
 *Mustafa Altın* (`arXiv:2111.10185v1`, submitted November 19, 2021)
 

@@ -25,7 +25,7 @@ import Mathlib.Probability.Distributions.Binomial
 # Interlacing Construction and High-Probability Bound for $r \ge k$
 
 Formalization of Section 3.1 of Dudek–Grytczuk–Ruciński, *Long twins in
-random words* (`arXiv:2112.14197v1`): deterministic interlacing Eq. `(3.1)`,
+random words* (`arXiv:2112.14197v3`): deterministic interlacing Eq. `(3.1)`,
 the binomial law of segment letter counts under `uniformWordMeasure`, and Lemma 3.1 with its
 `o(n^(-k/2))` corollaries.
 
@@ -43,7 +43,7 @@ the binomial law of segment letter counts under `uniformWordMeasure`, and Lemma 
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2112.14197v1`), Section 3.1: Eq. `(3.1)` and Lemma 3.1.
+- `main.tex` (`arXiv:2112.14197v3`), Section 3.1: Eq. `(3.1)` and Lemma 3.1.
 
 ## Formalization Notes
 

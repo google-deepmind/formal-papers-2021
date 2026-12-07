@@ -27,7 +27,7 @@ and the repaired `(1/2, δ, ε)`-accurate sketching, unconstrained least-squares
 rank-constrained Kronecker least-squares guarantees (Lemma A.10, ``;
 Theorem A.11, ``; Theorem 4.2, ``) of Linjian Ma
 and Edgar Solomonik, *Fast and Accurate Randomized Algorithms for Low-rank Tensor Decompositions*
-(`arXiv:2104.01101v1`), under standard Lean axioms:
+(`arXiv:2104.01101v2`), under standard Lean axioms:
 
 1. **Kronecker-chain leverage scores (`colSpaceProjector_kronChainMatrix`,
    `colSpaceLeverageScore_kronChainMatrix`, `leverageSamplingProb_kronChainMatrix`)**:

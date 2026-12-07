@@ -18,7 +18,7 @@ public import Papers.arxiv_2108_11150.VelocityPotential
 # Section 5: Case 3 ($\alpha = A\beta^2, \gamma = G\beta^2, \delta = D\beta^2$) and Fifth-Order KdV
 
 This module formalizes Section 5 (``, including Subsection 5.1 Case 5a with surface
-tension $\tau \ne 0$) of `arXiv:2108.11150v1` (Anna Karczewska and Piotr Rozmej, *Boussinesq's
+tension $\tau \ne 0$) of `arXiv:2108.11150v3` (Anna Karczewska and Piotr Rozmej, *Boussinesq's
 equations for (2+1)-dimensional surface gravity waves in an ideal fluid model*).
 
 ## Main declarations

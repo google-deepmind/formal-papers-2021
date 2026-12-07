@@ -61,7 +61,7 @@ Anchored to `arXiv:2110.11244` (`arXiv:2110.11244`, `v1`):
 None.
 -/
 
-@[expose] public section
+public section
 
 open Optimization Set
 open scoped BigOperators Matrix
@@ -73,14 +73,14 @@ namespace Papers.arxiv_2110_11244
 section SupportRestriction
 
 /-- Predicate asserting that `v : ι → ℝ` vanishes outside the candidate subset `S : Set ι`. -/
-def IsSupportedOn {ι : Type*} (S : Set ι) (v : ι → ℝ) : Prop :=
+@[expose] def IsSupportedOn {ι : Type*} (S : Set ι) (v : ι → ℝ) : Prop :=
   ∀ i, i ∉ S → v i = 0
 
 /-- Definitional unfolding of `IsSupportedOn`. -/
 theorem isSupportedOn_def {ι : Type*} (S : Set ι) (v : ι → ℝ) :
     IsSupportedOn S v = ∀ i, i ∉ S → v i = 0 := rfl
 
-@[simp, grind =] theorem isSupportedOn_iff {ι : Type*} (S : Set ι) (v : ι → ℝ) :
+@[grind =] theorem isSupportedOn_iff {ι : Type*} (S : Set ι) (v : ι → ℝ) :
     IsSupportedOn S v ↔ ∀ i, i ∉ S → v i = 0 := Iff.rfl
 
 /-- The zero vector is supported on every subset `S`. -/
@@ -104,14 +104,14 @@ theorem isSupportedOn_empty_iff {ι : Type*} (v : ι → ℝ) :
 
 /-- Three-phase node-level support predicate: `v : β × ThreePhase → ℝ` vanishes on all three
 phases at every bus `b ∉ B`. -/
-def IsNodeSubsetSupported {β : Type*} (B : Set β) (v : β × ThreePhase → ℝ) : Prop :=
+@[expose] def IsNodeSubsetSupported {β : Type*} (B : Set β) (v : β × ThreePhase → ℝ) : Prop :=
   IsSupportedOn (B ×ˢ (Set.univ : Set ThreePhase)) v
 
 /-- Definitional unfolding of `IsNodeSubsetSupported`. -/
 theorem isNodeSubsetSupported_def {β : Type*} (B : Set β) (v : β × ThreePhase → ℝ) :
     IsNodeSubsetSupported B v = IsSupportedOn (B ×ˢ (Set.univ : Set ThreePhase)) v := rfl
 
-@[simp, grind =] theorem isNodeSubsetSupported_iff {β : Type*} (B : Set β)
+@[grind =] theorem isNodeSubsetSupported_iff {β : Type*} (B : Set β)
     (v : β × ThreePhase → ℝ) :
     IsNodeSubsetSupported B v ↔ ∀ b φ, b ∉ B → v (b, φ) = 0 := by
   simp only [isNodeSubsetSupported_def, isSupportedOn_iff, Set.mem_prod, Set.mem_univ, and_true,
@@ -129,7 +129,7 @@ end SupportRestriction
 section SubsetFormulations
 
 /-- Variable-`Q` TPIA feasibility with infeasibility current sources restricted to `S : Set ι`. -/
-def IsSubsetL2TPIAFeasible {ι : Type*} [Fintype ι] (net : ACNetwork ι) (S : Set ι)
+@[expose] def IsSubsetL2TPIAFeasible {ι : Type*} [Fintype ι] (net : ACNetwork ι) (S : Set ι)
     (ifR ifI vR vI q : ι → ℝ) : Prop :=
   IsL2TPIAFeasible net ifR ifI vR vI q ∧ IsSupportedOn S ifR ∧ IsSupportedOn S ifI
 
@@ -139,14 +139,14 @@ theorem isSubsetL2TPIAFeasible_def {ι : Type*} [Fintype ι] (net : ACNetwork ι
     IsSubsetL2TPIAFeasible net S ifR ifI vR vI q =
       (IsL2TPIAFeasible net ifR ifI vR vI q ∧ IsSupportedOn S ifR ∧ IsSupportedOn S ifI) := rfl
 
-@[simp, grind =] theorem isSubsetL2TPIAFeasible_iff {ι : Type*} [Fintype ι]
+@[grind =] theorem isSubsetL2TPIAFeasible_iff {ι : Type*} [Fintype ι]
     (net : ACNetwork ι) (S : Set ι) (ifR ifI vR vI q : ι → ℝ) :
     IsSubsetL2TPIAFeasible net S ifR ifI vR vI q ↔
       IsL2TPIAFeasible net ifR ifI vR vI q ∧ IsSupportedOn S ifR ∧ IsSupportedOn S ifI :=
   Iff.rfl
 
 /-- PQ-bus TPIA feasibility with infeasibility current sources restricted to `S : Set ι`. -/
-def IsSubsetL2PQTPIAFeasible {ι : Type*} [Fintype ι] (net : ACNetwork ι) (S : Set ι)
+@[expose] def IsSubsetL2PQTPIAFeasible {ι : Type*} [Fintype ι] (net : ACNetwork ι) (S : Set ι)
     (ifR ifI vR vI : ι → ℝ) : Prop :=
   IsSubsetL2TPIAFeasible net S ifR ifI vR vI net.reactivePower
 
@@ -162,7 +162,7 @@ theorem isSubsetL2PQTPIAFeasible_def {ι : Type*} [Fintype ι] (net : ACNetwork 
       IsSubsetL2TPIAFeasible net S ifR ifI vR vI net.reactivePower := Iff.rfl
 
 /-- Split-source $L_1$ TPIA feasibility with sources restricted to `S : Set ι`. -/
-def IsSubsetSplitL1Feasible {ι : Type*} [Fintype ι] (net : ACNetwork ι) (S : Set ι)
+@[expose] def IsSubsetSplitL1Feasible {ι : Type*} [Fintype ι] (net : ACNetwork ι) (S : Set ι)
     (ifRPos ifRNeg ifIPos ifINeg vR vI q : ι → ℝ) : Prop :=
   IsSplitL1Feasible net ifRPos ifRNeg ifIPos ifINeg vR vI q ∧
     IsSupportedOn S ifRPos ∧ IsSupportedOn S ifRNeg ∧
@@ -176,7 +176,7 @@ theorem isSubsetSplitL1Feasible_def {ι : Type*} [Fintype ι] (net : ACNetwork �
         IsSupportedOn S ifRPos ∧ IsSupportedOn S ifRNeg ∧
         IsSupportedOn S ifIPos ∧ IsSupportedOn S ifINeg) := rfl
 
-@[simp, grind =] theorem isSubsetSplitL1Feasible_iff {ι : Type*} [Fintype ι]
+@[grind =] theorem isSubsetSplitL1Feasible_iff {ι : Type*} [Fintype ι]
     (net : ACNetwork ι) (S : Set ι) (ifRPos ifRNeg ifIPos ifINeg vR vI q : ι → ℝ) :
     IsSubsetSplitL1Feasible net S ifRPos ifRNeg ifIPos ifINeg vR vI q ↔
       IsSplitL1Feasible net ifRPos ifRNeg ifIPos ifINeg vR vI q ∧
@@ -184,7 +184,7 @@ theorem isSubsetSplitL1Feasible_def {ι : Type*} [Fintype ι] (net : ACNetwork �
         IsSupportedOn S ifIPos ∧ IsSupportedOn S ifINeg := Iff.rfl
 
 /-- PQ-bus split-source $L_1$ TPIA feasibility with sources restricted to `S : Set ι`. -/
-def IsSubsetSplitL1PQFeasible {ι : Type*} [Fintype ι] (net : ACNetwork ι) (S : Set ι)
+@[expose] def IsSubsetSplitL1PQFeasible {ι : Type*} [Fintype ι] (net : ACNetwork ι) (S : Set ι)
     (ifRPos ifRNeg ifIPos ifINeg vR vI : ι → ℝ) : Prop :=
   IsSubsetSplitL1Feasible net S ifRPos ifRNeg ifIPos ifINeg vR vI net.reactivePower
 
@@ -200,7 +200,7 @@ theorem isSubsetSplitL1PQFeasible_def {ι : Type*} [Fintype ι] (net : ACNetwork
       IsSubsetSplitL1Feasible net S ifRPos ifRNeg ifIPos ifINeg vR vI net.reactivePower := Iff.rfl
 
 /-- Zero-extension of a subset-indexed vector `u : S → ℝ` to `ι → ℝ`. -/
-noncomputable def extendByZero {ι : Type*} (S : Set ι) (u : S → ℝ) : ι → ℝ :=
+@[expose] noncomputable def extendByZero {ι : Type*} (S : Set ι) (u : S → ℝ) : ι → ℝ :=
   fun i ↦ by
     classical
     exact if h : i ∈ S then u ⟨i, h⟩ else 0
@@ -236,7 +236,8 @@ theorem IsSupportedOn.extendByZero_restrict {ι : Type*} {S : Set ι} {v : ι �
 
 /-- Reduced PQ-bus least-squares TPIA `NonlinearProgram` whose infeasibility current variables
 exist solely on the candidate subset `S : Set ι`. -/
-noncomputable def subsetLeastSquaresPQNLP {ι : Type*} [Fintype ι] (net : ACNetwork ι) (S : Set ι) :
+@[expose] noncomputable def subsetLeastSquaresPQNLP {ι : Type*} [Fintype ι] (net : ACNetwork ι)
+    (S : Set ι) :
     NonlinearProgram ((S → ℝ) × (S → ℝ) × (ι → ℝ) × (ι → ℝ)) (ι ⊕ ι) Empty where
   obj x := leastSquaresObj (extendByZero S x.1) (extendByZero S x.2.1)
   eqCon c x := match c with
@@ -246,7 +247,8 @@ noncomputable def subsetLeastSquaresPQNLP {ι : Type*} [Fintype ι] (net : ACNet
 
 /-- Reduced PQ-bus split-source $L_1$ TPIA `NonlinearProgram` whose infeasibility current
 variables exist solely on the candidate subset `S : Set ι`. -/
-noncomputable def subsetSplitL1PQNLP {ι : Type*} [Fintype ι] (net : ACNetwork ι) (S : Set ι) :
+@[expose] noncomputable def subsetSplitL1PQNLP {ι : Type*} [Fintype ι] (net : ACNetwork ι)
+    (S : Set ι) :
     NonlinearProgram ((S → ℝ) × (S → ℝ) × (S → ℝ) × (S → ℝ) × (ι → ℝ) × (ι → ℝ))
       (ι ⊕ ι) (SplitBranch × S) where
   obj x := splitL1Obj (extendByZero S x.1) (extendByZero S x.2.1)
@@ -292,7 +294,7 @@ theorem isSubsetL2PQTPIAFeasible_univ_iff {ι : Type*} [Fintype ι] (net : ACNet
     (ifR ifI vR vI : ι → ℝ) :
     IsSubsetL2PQTPIAFeasible net Set.univ ifR ifI vR vI ↔
       IsL2PQTPIAFeasible net ifR ifI vR vI := by
-  simp [isSubsetL2PQTPIAFeasible_iff, isSubsetL2TPIAFeasible_iff]
+  simp [isSubsetL2TPIAFeasible_iff net, isSupportedOn_univ]
 
 /-- Full-network recovery: `IsSubsetSplitL1PQFeasible net Set.univ` coincides with
 `IsSplitL1PQFeasible net`. -/
@@ -300,7 +302,7 @@ theorem isSubsetSplitL1PQFeasible_univ_iff {ι : Type*} [Fintype ι] (net : ACNe
     (ifRPos ifRNeg ifIPos ifINeg vR vI : ι → ℝ) :
     IsSubsetSplitL1PQFeasible net Set.univ ifRPos ifRNeg ifIPos ifINeg vR vI ↔
       IsSplitL1PQFeasible net ifRPos ifRNeg ifIPos ifINeg vR vI := by
-  simp [isSubsetSplitL1PQFeasible_iff, isSubsetSplitL1Feasible_iff]
+  simp [isSubsetSplitL1Feasible_iff net, isSupportedOn_univ]
 
 /-- Subset monotonicity of `IsSubsetL2PQTPIAFeasible` for `S₁ ⊆ S₂`. -/
 theorem IsSubsetL2PQTPIAFeasible.mono {ι : Type*} [Fintype ι] {net : ACNetwork ι}

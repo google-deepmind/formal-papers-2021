@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Natasa Krejic, Natasa Krklec Jerinkic, Tijana Ostojic, "An inexact restoration-nonsmooth algorithm
 with variable accuracy for stochastic nonsmooth convex optimization problems in machine learning
-and stochastic linear complementarity problems", arXiv:2103.13651 (v3),
+and stochastic linear complementarity problems", arXiv:2103.13651 (v6),
 https://arxiv.org/abs/2103.13651. Original paper copyright (c) 2022 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -22,38 +22,37 @@ import Mathlib.Topology.Order.Basic
 /-!
 # Almost-Sure and Pathwise Convergence of IR-NS
 
-Formalizes Lemma 3.1 (`\label{nova}`), Assumptions A4–A5 (`\label{pp_xinD}`, `\label{pp_domin}`),
-Shapiro's ULLN bridge (`\eqref{tk}`), and Theorems 3.1–3.3 (`\label{th4.1}`, `\label{th4.2novo}`,
-`\label{th4.3}`) from Section 3 of Krejic, Krklec Jerinkic, and Ostojic (`arXiv:2103.13651v3`).
+Formalizes Lemma 3.1, Assumptions A4–A5, Shapiro's ULLN bridge (eq. (3.2)), and Theorems 3.1–3.3
+from Section 3 of Krejic, Krklec Jerinkic, and Ostojic (`arXiv:2103.13651v6`).
 
 ## Main declarations
 
-* `Papers.«arxiv-2103.13651».add_abs_sub_le_sublevelError`,
-  `Papers.«arxiv-2103.13651».abs_sub_fIter_le_sublevelError`,
-  `Papers.«arxiv-2103.13651».sublevelError_nonneg_of_isIRNSTrajectory`,
-  `Papers.«arxiv-2103.13651».isCompact_sublevel_of_convexOn_isBounded`.
-* `Papers.«arxiv-2103.13651».iterates_mem_sublevel_of_unbiased`,
-  `Papers.«arxiv-2103.13651».ae_forall_iterates_mem_sublevel_of_unbiased`,
-  `Papers.«arxiv-2103.13651».ae_iterates_mem_sublevel_of_unbiased_of_prob`,
-  `Papers.«arxiv-2103.13651».ae_iterates_mem_sublevel_of_unbiased_of_F_le` (`Lemma 3.1`).
-* `Papers.«arxiv-2103.13651».ae_tendsto_sublevelError_of_convex_dominated` (`Assumptions A4–A5`).
-* `Papers.«arxiv-2103.13651».objective_descent_with_error`,
-  `Papers.«arxiv-2103.13651».isMinOn_of_cluster_subgrad_tendsto`.
-* `Papers.«arxiv-2103.13651».exists_cluster_point_isMinOn`,
-  `Papers.«arxiv-2103.13651».ae_exists_cluster_point_isMinOn`,
-  `Papers.«arxiv-2103.13651».ae_exists_cluster_point_isMinOn_of_assumptions`,
-  `Papers.«arxiv-2103.13651».ae_exists_cluster_point_isMinOn_cumulative` (`Theorem 3.1`).
-* `Papers.«arxiv-2103.13651».strictlyStrongCluster_isMinOn`,
-  `Papers.«arxiv-2103.13651».ae_strictlyStrongCluster_isMinOn`,
-  `Papers.«arxiv-2103.13651».ae_strictlyStrongCluster_isMinOn_of_assumptions`,
-  `Papers.«arxiv-2103.13651».ae_strictlyStrongCluster_isMinOn_cumulative` (`Theorem 3.2`).
-* `Papers.«arxiv-2103.13651».exists_cluster_point_isMinOn_of_summable`,
-  `Papers.«arxiv-2103.13651».ae_exists_cluster_point_isMinOn_of_summable`,
-  `Papers.«arxiv-2103.13651».ae_exists_cluster_point_isMinOn_of_summable_of_assumptions`
+* `Papers.arxiv_2103_13651.add_abs_sub_le_sublevelError`,
+  `Papers.arxiv_2103_13651.abs_sub_fIter_le_sublevelError`,
+  `Papers.arxiv_2103_13651.sublevelError_nonneg_of_isIRNSTrajectory`,
+  `Papers.arxiv_2103_13651.isCompact_sublevel_of_convexOn_isBounded`.
+* `Papers.arxiv_2103_13651.iterates_mem_sublevel_of_unbiased`,
+  `Papers.arxiv_2103_13651.ae_forall_iterates_mem_sublevel_of_unbiased`,
+  `Papers.arxiv_2103_13651.ae_iterates_mem_sublevel_of_unbiased_of_prob`,
+  `Papers.arxiv_2103_13651.ae_iterates_mem_sublevel_of_unbiased_of_F_le` (`Lemma 3.1`).
+* `Papers.arxiv_2103_13651.ae_tendsto_sublevelError_of_convex_dominated` (`Assumptions A4–A5`).
+* `Papers.arxiv_2103_13651.objective_descent_with_error`,
+  `Papers.arxiv_2103_13651.isMinOn_of_cluster_subgrad_tendsto`.
+* `Papers.arxiv_2103_13651.exists_cluster_point_isMinOn`,
+  `Papers.arxiv_2103_13651.ae_exists_cluster_point_isMinOn`,
+  `Papers.arxiv_2103_13651.ae_exists_cluster_point_isMinOn_of_assumptions`,
+  `Papers.arxiv_2103_13651.ae_exists_cluster_point_isMinOn_cumulative` (`Theorem 3.1`).
+* `Papers.arxiv_2103_13651.strictlyStrongCluster_isMinOn`,
+  `Papers.arxiv_2103_13651.ae_strictlyStrongCluster_isMinOn`,
+  `Papers.arxiv_2103_13651.ae_strictlyStrongCluster_isMinOn_of_assumptions`,
+  `Papers.arxiv_2103_13651.ae_strictlyStrongCluster_isMinOn_cumulative` (`Theorem 3.2`).
+* `Papers.arxiv_2103_13651.exists_cluster_point_isMinOn_of_summable`,
+  `Papers.arxiv_2103_13651.ae_exists_cluster_point_isMinOn_of_summable`,
+  `Papers.arxiv_2103_13651.ae_exists_cluster_point_isMinOn_of_summable_of_assumptions`
   (`Theorem 3.3`).
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Optimization Set Topology
 open scoped InnerProductSpace ProbabilityTheory
@@ -98,7 +97,7 @@ private lemma IsIRNSTrajectory.continuous_fTilde {E : Type*} [NormedAddCommGroup
     (hrun : IsIRNSTrajectory h f run) (k : ℕ) : Continuous (run.fTilde k) :=
   continuousOn_univ.1 ((hrun.convex_fTilde k).continuousOn isOpen_univ)
 
-/-- Pointwise domination by `Papers.«arxiv-2103.13651».sublevelError` whenever `f`, `fIter (k+1)`,
+/-- Pointwise domination by `Papers.arxiv_2103_13651.sublevelError` whenever `f`, `fIter (k+1)`,
 and `fTilde k` are continuous on compact `Dtilde` and `x, y ∈ Dtilde`. -/
 theorem add_abs_sub_le_sublevelError {E : Type*} [TopologicalSpace E] {f : E → ℝ}
     {fIter fTilde : ℕ → E → ℝ} {Dtilde : Set E} (hDtilde : IsCompact Dtilde)
@@ -108,7 +107,7 @@ theorem add_abs_sub_le_sublevelError {E : Type*} [TopologicalSpace E] {f : E →
   rw [sublevelError_apply]
   exact le_csSup (bddAbove_sublevelError_set hDtilde hf hfi hft) ⟨x, hx, y, hy, rfl⟩
 
-/-- `|f x - fIter (k + 1) x| ≤ Papers.«arxiv-2103.13651».sublevelError` for any `x ∈ Dtilde`. -/
+/-- `|f x - fIter (k + 1) x| ≤ Papers.arxiv_2103_13651.sublevelError` for any `x ∈ Dtilde`. -/
 theorem abs_sub_fIter_le_sublevelError {E : Type*} [TopologicalSpace E] {f : E → ℝ}
     {fIter fTilde : ℕ → E → ℝ} {Dtilde : Set E} (hDtilde : IsCompact Dtilde)
     (hf : ContinuousOn f Dtilde) {k : ℕ} (hfi : ContinuousOn (fIter (k + 1)) Dtilde)
@@ -117,7 +116,7 @@ theorem abs_sub_fIter_le_sublevelError {E : Type*} [TopologicalSpace E] {f : E �
   have h1 := add_abs_sub_le_sublevelError hDtilde hf hfi hft hx hx
   linarith [abs_nonneg (f x - fTilde k x)]
 
-/-- Nonnegativity of `Papers.«arxiv-2103.13651».sublevelError` for any valid `IR-NS` trajectory on
+/-- Nonnegativity of `Papers.arxiv_2103_13651.sublevelError` for any valid `IR-NS` trajectory on
 a compact set containing a point `x₀`. -/
 theorem sublevelError_nonneg_of_isIRNSTrajectory {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {h : ℕ → ℝ} {f : E → ℝ} {run : IRNSRun E}
@@ -141,9 +140,9 @@ end SublevelErrorAndCompactness
 
 section Lemma31AndULLN
 
-/-- **Lemma 3.1 (`\label{nova}`)**: under initial sample boundedness `(run ω).fIter 0 ((run ω).x 0)
+/-- **Lemma 3.1**: under initial sample boundedness `(run ω).fIter 0 ((run ω).x 0)
 ≤ C₀`, uniform infeasibility sum bound `∑' j, h ((run ω).N j) ≤ C₁`, and conditional
-unbiasedness `\eqref{unbiased}`, `f ((run ω).x k) ≤ C₀ + 2 * β₀ * C₁` almost surely for all `k`. -/
+unbiasedness eq. (2.6), `f ((run ω).x k) ≤ C₀ + 2 * β₀ * C₁` almost surely for all `k`. -/
 theorem iterates_mem_sublevel_of_unbiased {E Ω : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsFiniteMeasure μ]
     (ℱ : Filtration ℕ mΩ) {h : ℕ → ℝ} {f : E → ℝ} {run : Ω → IRNSRun E}
@@ -198,8 +197,7 @@ theorem iterates_mem_sublevel_of_unbiased {E Ω : Type*} [NormedAddCommGroup E]
   · rw [not_nonempty_iff] at hne
     exact Filter.Eventually.of_forall fun ω ↦ (hne.false ω).elim
 
-/-- Simultaneous almost-sure iterate containment across all `k : ℕ` from Lemma 3.1
-(`\label{nova}`). -/
+/-- Simultaneous almost-sure iterate containment across all `k : ℕ` from Lemma 3.1. -/
 theorem ae_forall_iterates_mem_sublevel_of_unbiased {E Ω : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsFiniteMeasure μ]
     (ℱ : Filtration ℕ mΩ) {h : ℕ → ℝ} {f : E → ℝ} {run : Ω → IRNSRun E}
@@ -244,9 +242,9 @@ private lemma ae_iterates_mem_sublevel_of_prob_bound {E Ξ Ω : Type*} [NormedAd
   exact ae_forall_iterates_mem_sublevel_of_unbiased ℱ hβ0 hrun hinit hsum_le
     hfIter_int hfIter_meas hhN_int hhN_meas hfTilde_int hunbiased
 
-/-- **Lemma 3.1 (`\label{nova}`) with deterministic `C₁`**: derives the uniform summability bound
+/-- **Lemma 3.1 with deterministic `C₁`**: derives the uniform summability bound
 `C₁ = irnsSummabilityBound θ₀ r₀ β₀ C₀ prob.lowerBound (prob.h N₀) (prob.h 0)` directly from
-`Papers.«arxiv-2103.13651».IsIRNSTrajectory`, fixed S0 parameters, and `fIter 0 (x 0) ≤ C₀`. -/
+`Papers.arxiv_2103_13651.IsIRNSTrajectory`, fixed S0 parameters, and `fIter 0 (x 0) ≤ C₀`. -/
 theorem ae_iterates_mem_sublevel_of_unbiased_of_prob {E Ξ Ω : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [MeasurableSpace Ξ] (prob : StochasticOptProblem E Ξ)
     {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsFiniteMeasure μ]
@@ -269,8 +267,8 @@ theorem ae_iterates_mem_sublevel_of_unbiased_of_prob {E Ξ Ω : Type*} [NormedAd
   ae_iterates_mem_sublevel_of_prob_bound prob ℱ hrun hθ0 hr0 hβ0 hC0
     (fun ω ↦ by rw [hN0 ω]) hinit hfIter_int hfIter_meas hhN_int hhN_meas hfTilde_int hunbiased
 
-/-- **Lemma 3.1 (`\label{nova}`) directly from `F(x_0, ξ) ≤ C₀`**: derives initial sample
-boundedness `f_{N_0}(x_0) ≤ C₀` via `Papers.«arxiv-2103.13651».saaObjective_le_of_pos` and
+/-- **Lemma 3.1 directly from `F(x_0, ξ) ≤ C₀`**: derives initial sample
+boundedness `f_{N_0}(x_0) ≤ C₀` via `Papers.arxiv_2103_13651.saaObjective_le_of_pos` and
 concludes `∀ᵐ ω ∂μ, ∀ k, prob.objective ((run ω).x k) ≤ C₀ + 2 * β₀ * C₁`. -/
 theorem ae_iterates_mem_sublevel_of_unbiased_of_F_le {E Ξ Ω : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [MeasurableSpace Ξ] (prob : StochasticOptProblem E Ξ)
@@ -300,7 +298,7 @@ theorem ae_iterates_mem_sublevel_of_unbiased_of_F_le {E Ξ Ω : Type*} [NormedAd
 
 /-- **Assumptions A4–A5 and Convex ULLN Bridge**: along any pairwise independent sequence `X`
 with law `P`, for sample sizes `N (k + 1) ω → ∞` and `Ntilde k ω → ∞` (`≥ 1`), the supremum
-discrepancy `Papers.«arxiv-2103.13651».sublevelError` (`\eqref{tk}`) over compact `Dtilde ⊆ U'`
+discrepancy `Papers.arxiv_2103_13651.sublevelError` (eq. (3.2)) over compact `Dtilde ⊆ U'`
 vanishes almost surely. -/
 theorem ae_tendsto_sublevelError_of_convex_dominated {E Ξ Ω : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -436,8 +434,8 @@ private lemma exists_subseq_tendsto_zero_of_sq_lt {E : Type*} [NormedAddCommGrou
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- Core descent inequality `\eqref{nejednakost_sa_tk}` on compact enlargement `Dtilde`:
-under Assumptions A1–A2 and Step S3 (`\eqref{S31}`), for `η = run.γ * run.m ^ 2`,
+/-- Core descent inequality eq. (3.3) on compact enlargement `Dtilde`:
+under Assumptions A1–A2 and Step S3 (eq. (2.2)), for `η = run.γ * run.m ^ 2`,
 `f (x (k+1)) ≤ f (x k) - η * α_k * ‖gBar_k‖^2 + t_k` whenever `x k, x (k+1) ∈ Dtilde`. -/
 lemma objective_descent_with_error {h : ℕ → ℝ} {f : E → ℝ} {run : IRNSRun E}
     (hrun : IsIRNSTrajectory h f run) {Dtilde : Set E} (hDtilde : IsCompact Dtilde)
@@ -478,7 +476,7 @@ private lemma telescoping_objective_descent {h : ℕ → ℝ} {f : E → ℝ} {r
     have hdesc := objective_descent_with_error hrun hDtilde hx_in (k₀ + m)
     rw [← add_assoc, Finset.sum_range_succ, Finset.sum_range_succ]; linarith
 
-/-- Subdifferential optimality bridge (`\eqref{deodokaza}`–`\eqref{nej_teorema2}`):
+/-- Subdifferential optimality bridge (eqs. (3.5)–(3.6)):
 if `D ⊆ interior Dtilde` (`D` compact, `Dtilde` compact), `run.x (φ k) ∈ D`,
 `run.x (φ k) → xStar`, `run.gBar (φ k) → 0`, and `t_{φ k} → 0`, then `xStar ∈ D` is a
 global minimizer of the convex function `f`. -/
@@ -547,7 +545,7 @@ lemma isMinOn_of_cluster_subgrad_tendsto {h : ℕ → ℝ} {f : E → ℝ} {run 
       (sub_nonneg.2 ht_lt1.le) ht_pos.le (sub_add_cancel 1 t)
   exact (mul_le_mul_iff_of_pos_left ht_pos).1 (by linarith [hball hz_dist, hconv_ineq])
 
-/-- **Theorem 3.1 (`\label{th4.1}`)** (pathwise statement): under Assumptions A1–A5, if `run` is a
+/-- **Theorem 3.1** (pathwise statement): under Assumptions A1–A5, if `run` is a
 valid `IR-NS` trajectory inside compact `D ⊆ interior Dtilde` with `α_k ≥ αBar > 0` and `t_k → 0`,
 then there exists an accumulation point `x* ∈ D` of `run.x` which is a global minimizer of `f`. -/
 theorem exists_cluster_point_isMinOn {h : ℕ → ℝ} {f : E → ℝ} {run : IRNSRun E}
@@ -591,8 +589,8 @@ theorem exists_cluster_point_isMinOn {h : ℕ → ℝ} {f : E → ℝ} {run : IR
       hx_tend (hψ_tend.comp hχ_mono.tendsto_atTop)
       (ht_tend.comp (hψ_mono.comp hχ_mono).tendsto_atTop)⟩
 
-/-- **Theorem 3.1 (`\label{th4.1}`)** (almost-sure version): under the stochastic ULLN conditions
-where `Papers.«arxiv-2103.13651».sublevelError → 0` and `(run ω).x k ∈ D` hold `μ`-almost surely,
+/-- **Theorem 3.1** (almost-sure version): under the stochastic ULLN conditions
+where `Papers.arxiv_2103_13651.sublevelError → 0` and `(run ω).x k ∈ D` hold `μ`-almost surely,
 almost every `ω` has an accumulation point of `(run ω).x` in `X^*`. -/
 theorem ae_exists_cluster_point_isMinOn {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     {h : ℕ → ℝ} {f : E → ℝ} {run : Ω → IRNSRun E}
@@ -608,7 +606,7 @@ theorem ae_exists_cluster_point_isMinOn {Ω : Type*} [MeasurableSpace Ω] {μ : 
   filter_upwards [hrun, hx_in_D, hα_ge, ht_tend] with ω hω hDω hαω htω
   exact exists_cluster_point_isMinOn hω hD_comp hDtilde_comp hD_sub hDω hαBar hαω htω
 
-/-- **Theorem 3.2 (`\label{th4.2novo}`)** (pathwise statement): under Assumptions A1–A5, if `run`
+/-- **Theorem 3.2** (pathwise statement): under Assumptions A1–A5, if `run`
 is a valid `IR-NS` trajectory inside compact `D ⊆ interior Dtilde` with `α_k ≥ αBar > 0` and
 `t_k → 0`, then every strictly strong accumulation point of `run.x` is a global minimizer of `f`. -/
 theorem strictlyStrongCluster_isMinOn {h : ℕ → ℝ} {f : E → ℝ} {run : IRNSRun E}
@@ -622,7 +620,7 @@ theorem strictlyStrongCluster_isMinOn {h : ℕ → ℝ} {f : E → ℝ} {run : I
   have hx_Dt : ∀ k : ℕ, run.x k ∈ Dtilde := fun k ↦ interior_subset (hD_sub (hx_in_D k))
   let η : ℝ := run.γ * run.m ^ 2
   have hη_pos : 0 < η := mul_pos hrun.gamma_pos (sq_pos_of_pos hrun.m_pos)
-  obtain ⟨φ, b, hφ_mono, hb, hx_tend⟩ := hxStar
+  obtain ⟨φ, b, hφ_mono, hb, hx_tend⟩ := (isStrictlyStrongCluster_iff run.x xStar).1 hxStar
   have hcont_f : Continuous f := hrun.continuous_f
   have ht_nonneg := sublevelError_nonneg_of_isIRNSTrajectory hrun hDtilde_comp (hx_Dt 0)
   let ωSeq : ℕ → ℝ := fun i ↦ ∑ j ∈ Finset.range b,
@@ -675,8 +673,8 @@ theorem strictlyStrongCluster_isMinOn {h : ℕ → ℝ} {f : E → ℝ} {run : I
   exact isMinOn_of_cluster_subgrad_tendsto hrun hD_comp hDtilde_comp hD_sub hx_in_D
     (hx_tend.comp hχ_mono.tendsto_atTop) hg_tend (ht_tend.comp (hφ_mono.comp hχ_mono).tendsto_atTop)
 
-/-- **Theorem 3.2 (`\label{th4.2novo}`)** (almost-sure version): under the stochastic ULLN
-assumptions where `Papers.«arxiv-2103.13651».sublevelError → 0` and `(run ω).x k ∈ D` hold
+/-- **Theorem 3.2** (almost-sure version): under the stochastic ULLN
+assumptions where `Papers.arxiv_2103_13651.sublevelError → 0` and `(run ω).x k ∈ D` hold
 `μ`-almost surely, for almost every `ω`, every strictly strong accumulation point of `(run ω).x`
 is a global minimizer. -/
 theorem ae_strictlyStrongCluster_isMinOn {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
@@ -692,7 +690,7 @@ theorem ae_strictlyStrongCluster_isMinOn {Ω : Type*} [MeasurableSpace Ω] {μ :
   filter_upwards [hrun, hx_in_D, hα_ge, ht_tend] with ω hω hDω hαω htω xStar hxStar
   exact strictlyStrongCluster_isMinOn hω hD_comp hDtilde_comp hD_sub hDω hαBar hαω htω hxStar
 
-/-- **Theorem 3.3 (`\label{th4.3}`)** (pathwise statement): if `run` is a valid `IR-NS` trajectory
+/-- **Theorem 3.3** (pathwise statement): if `run` is a valid `IR-NS` trajectory
 inside compact `D ⊆ interior Dtilde`, `∑ α_k = ∞`, and `∑ t_k < ∞`, then there exists an
 accumulation point `x* ∈ D` of `run.x` which is a global minimizer of `f`. -/
 theorem exists_cluster_point_isMinOn_of_summable {h : ℕ → ℝ} {f : E → ℝ} {run : IRNSRun E}
@@ -743,7 +741,7 @@ theorem exists_cluster_point_isMinOn_of_summable {h : ℕ → ℝ} {f : E → �
       hx_tend (hψ_tend.comp hχ_mono.tendsto_atTop)
       (ht_summ.tendsto_atTop_zero.comp (hψ_mono.comp hχ_mono).tendsto_atTop)⟩
 
-/-- **Theorem 3.3 (`\label{th4.3}`)** (almost-sure version): under the stochastic assumptions
+/-- **Theorem 3.3** (almost-sure version): under the stochastic assumptions
 where `∑ α_k = ∞`, `∑ t_k < ∞`, and `(run ω).x k ∈ D` hold `μ`-almost surely, almost every `ω`
 has an accumulation point of `(run ω).x` in `X^*`. -/
 theorem ae_exists_cluster_point_isMinOn_of_summable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
@@ -842,9 +840,9 @@ private lemma exists_enlargement_of_prob_assumptions {Ξ Ω : Type*} [Measurable
   exact ⟨Dtilde, isCompact_sublevel_of_convexOn_isBounded prob.convex_objective (hA4 _),
     hDtilde_comp, hD_sub, hDt_U', hDt_ne, hD_in⟩
 
-/-- **Theorem 3.1 (`\label{th4.1}`, end-to-end from Lemma 3.1 and Assumptions A1–A5)**:
-connects `Papers.«arxiv-2103.13651».StochasticOptProblem`,
-`Papers.«arxiv-2103.13651».IsIRNSTrajectory`, conditional unbiasedness `\eqref{unbiased}`,
+/-- **Theorem 3.1 (end-to-end from Lemma 3.1 and Assumptions A1–A5)**:
+connects `Papers.arxiv_2103_13651.StochasticOptProblem`,
+`Papers.arxiv_2103_13651.IsIRNSTrajectory`, conditional unbiasedness eq. (2.6),
 bounded level sets (`Assumption A4`), and uniform SAA error vanishing on compact enlargements
 inside `U' ⊇ D` to deduce almost-sure subsequence convergence to `X^*`. -/
 theorem ae_exists_cluster_point_isMinOn_of_assumptions {Ξ Ω : Type*} [MeasurableSpace Ξ]
@@ -884,9 +882,9 @@ theorem ae_exists_cluster_point_isMinOn_of_assumptions {Ξ Ω : Type*} [Measurab
   exact ae_exists_cluster_point_isMinOn (ae_of_all μ hrun) hD_comp hDtilde_comp hD_sub hD_in
     hαBar hα_ge (ht_tend_on Dtilde hDtilde_comp hDt_U' hDt_ne)
 
-/-- **Theorem 3.2 (`\label{th4.2novo}`, end-to-end from Lemma 3.1 and Assumptions A1–A5)**:
-connects `Papers.«arxiv-2103.13651».StochasticOptProblem`,
-`Papers.«arxiv-2103.13651».IsIRNSTrajectory`, conditional unbiasedness `\eqref{unbiased}`,
+/-- **Theorem 3.2 (end-to-end from Lemma 3.1 and Assumptions A1–A5)**:
+connects `Papers.arxiv_2103_13651.StochasticOptProblem`,
+`Papers.arxiv_2103_13651.IsIRNSTrajectory`, conditional unbiasedness eq. (2.6),
 bounded level sets (`Assumption A4`), and uniform SAA error vanishing on compact enlargements
 inside `U' ⊇ D` to deduce that almost surely every strictly strong accumulation point is a
 global minimizer. -/
@@ -924,9 +922,9 @@ theorem ae_strictlyStrongCluster_isMinOn_of_assumptions {Ξ Ω : Type*} [Measura
   exact ae_strictlyStrongCluster_isMinOn (ae_of_all μ hrun) hD_comp hDtilde_comp hD_sub hD_in
     hαBar hα_ge (ht_tend_on Dtilde hDtilde_comp hDt_U' hDt_ne)
 
-/-- **Theorem 3.3 (`\label{th4.3}`, end-to-end from Lemma 3.1 and Assumptions A1–A5)**:
-connects `Papers.«arxiv-2103.13651».StochasticOptProblem`,
-`Papers.«arxiv-2103.13651».IsIRNSTrajectory`, conditional unbiasedness `\eqref{unbiased}`,
+/-- **Theorem 3.3 (end-to-end from Lemma 3.1 and Assumptions A1–A5)**:
+connects `Papers.arxiv_2103_13651.StochasticOptProblem`,
+`Papers.arxiv_2103_13651.IsIRNSTrajectory`, conditional unbiasedness eq. (2.6),
 bounded level sets (`Assumption A4`), `∑ α_k = ∞`, and `∑ t_k < ∞` on compact enlargements
 inside `U' ⊇ D` to deduce almost-sure subsequence convergence to `X^*`. -/
 theorem ae_exists_cluster_point_isMinOn_of_summable_of_assumptions {Ξ Ω : Type*}
@@ -1007,11 +1005,11 @@ private lemma ae_tendsto_sublevelError_of_cumulative {Ξ Ω : Type*}
   refine hω.congr fun k ↦ ?_
   simp only [sublevelError_apply, StochasticOptProblem.objective_apply, hfIter_saa, hfTilde_saa]
 
-/-- **Theorem 3.1 (`\label{th4.1}`, closed cumulative-ULLN form)**: under
-`Papers.«arxiv-2103.13651».StochasticOptProblem` with strictly positive `prob.h`, cumulative SAA
+/-- **Theorem 3.1 (closed cumulative-ULLN form)**: under
+`Papers.arxiv_2103_13651.StochasticOptProblem` with strictly positive `prob.h`, cumulative SAA
 samples from a pairwise independent sequence `X`, bounded level sets (`Assumption A4`),
 integrable domination on an open superset `U' ⊇ D` (`Assumption A5`), and sublevel containment
-`x_k ∈ D` a.s., Shapiro's Convex ULLN proves `Papers.«arxiv-2103.13651».sublevelError → 0` a.s.
+`x_k ∈ D` a.s., Shapiro's Convex ULLN proves `Papers.arxiv_2103_13651.sublevelError → 0` a.s.
 with no extra error-vanishing hypothesis. -/
 theorem ae_exists_cluster_point_isMinOn_cumulative {Ξ Ω : Type*}
     [MeasurableSpace Ξ] [MeasurableSpace Ω]
@@ -1044,8 +1042,8 @@ theorem ae_exists_cluster_point_isMinOn_cumulative {Ξ Ω : Type*}
     (isCompact_sublevel_of_convexOn_isBounded prob.convex_objective hA4)
     hDtilde_comp hD_sub hx_in_D hαBar hα_ge ht_tend
 
-/-- **Theorem 3.2 (`\label{th4.2novo}`, closed cumulative-ULLN form)**: under
-`Papers.«arxiv-2103.13651».StochasticOptProblem` with strictly positive `prob.h`, cumulative SAA
+/-- **Theorem 3.2 (closed cumulative-ULLN form)**: under
+`Papers.arxiv_2103_13651.StochasticOptProblem` with strictly positive `prob.h`, cumulative SAA
 samples from a pairwise independent sequence `X`, bounded level sets (`Assumption A4`),
 integrable domination on an open superset `U' ⊇ D` (`Assumption A5`), and sublevel containment
 `x_k ∈ D` a.s., every strictly strong accumulation point is a global minimizer almost surely. -/

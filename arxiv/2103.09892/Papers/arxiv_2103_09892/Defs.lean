@@ -33,7 +33,7 @@ statement of Section 2 (`main.tex:143-155`) of Stephen P. Humphries and Nathan L
      $D D^{-1} = \lambda G + (k - \lambda)$ in $R[G]$.
    - `isDradDifferenceSet_groupAlgElem_partition`: the DRAD partition identity
      $G = H + D + D^{-1}$ in $R[G]$.
-2. **DRAD structure theorem (`\label{thm1}`, `main.tex:108-118`)**:
+2. **DRAD structure theorem (Theorem 1.1, `main.tex:108-118`)**:
    - `drad_structure_params` and `drad_four_le_card_subgroup_of_one_lt_card`: parameter identities
      $u = h$ even, $v = |G| = h^2$, $\lambda = \frac{1}{4} h(h - 2)$, $k = \frac{1}{2} h(h - 1)$,
      with $h \ge 2$ in general and $h \ge 4$ for nontrivial difference sets ($1 < k$), accompanied
@@ -49,7 +49,7 @@ statement of Section 2 (`main.tex:143-155`) of Stephen P. Humphries and Nathan L
    - `drad_four_mul_prime_sq_params`: specialization to $|G| = 4p^2$ ($p$ prime), giving
      $h = u = 2p$, $(v, k, \lambda) = (4p^2, 2p^2 - p, p^2 - p)$, $h \ge 4$, and
      `Finset.IsMenonDifferenceSet D`.
-3. **Iiams' classification theorem (`\label{thmii}`, `main.tex:147-152`)**:
+3. **Iiams' classification theorem (Theorem 2.1, `main.tex:147-152`)**:
    - `iiams_menon_classification`: for every prime $p \ge 5$ and finite group $G$ of order $4p^2$
      containing a Menon difference set, either $p \equiv 1 \pmod 4$ and $G \simeq^* G_{11}(p)$, or
      $G$ is isomorphic to one of $G_4(p, f)$, $G_{13}(p)$, $G_{14}(p, f)$, $G_{15}(p, f)$, or
@@ -76,16 +76,16 @@ statement of Section 2 (`main.tex:143-155`) of Stephen P. Humphries and Nathan L
 - `main.tex` (`arXiv:2103.09892`):
   - `main.tex:88-104`: `groupAlgElem`, `isMulDifferenceSet_groupAlgElem_mul_inv`,
     `isDradDifferenceSet_groupAlgElem_partition`.
-  - `\label{thm1}` (`main.tex:108-118`): `drad_structure_params`,
+  - Theorem 1.1 (`main.tex:108-118`): `drad_structure_params`,
     `drad_four_le_card_subgroup_of_one_lt_card`, `thm1_singleton_counterexample_card_two`,
     `drad_card_inter_rightCoset_eq`, `drad_card_filter_rightCoset_eq`,
     `drad_card_filter_leftCoset_eq`, `drad_closure_involutions_le`, `drad_abelian_isPGroup_two`.
   - `main.tex:127`: `drad_four_mul_prime_sq_params`.
-  - `\label{thmii}` (`main.tex:147-152`): `iiams_menon_classification`.
+  - Theorem 2.1 (`main.tex:147-152`): `iiams_menon_classification`.
 
 ## Formalization notes
 
-- In restating `\label{thm1}`(i) (`main.tex:108-111`) from Hoagland, Humphries, Nicholson, and
+- In restating Theorem 1.1(i) (`main.tex:108-111`) from Hoagland, Humphries, Nicholson, and
   Poulsen (2019), the preliminary definition of a $(v, k, \lambda)$ difference set (`main.tex:91`)
   omits the standard nontriviality condition $1 < k$ (equivalently $\lambda > 0$ or $v > 4$): in
   $G = \mathcal{C}_4$ (`Multiplicative (ZMod 4)`), $H = \{1, z^2\}$ and $D = \{z\}$ satisfy every
@@ -254,7 +254,7 @@ theorem isDradDifferenceSet_groupAlgElem_partition (R : Type*) [Semiring R] {G :
 
 end GroupAlgebra
 
-/-! ### 2. Structure theorem for DRAD difference sets (`\label{thm1}`, `main.tex:108-118`) -/
+/-! ### 2. Structure theorem for DRAD difference sets (Theorem 1.1, `main.tex:108-118`) -/
 
 section DradStructureTheorem
 
@@ -378,13 +378,13 @@ theorem drad_four_mul_prime_sq_params {G : Type*} [Group G] [Fintype G] [Decidab
 
 end DradStructureTheorem
 
-/-! ### 3. Iiams' classification of Menon difference set groups of order $4p^2$ (`\label{thmii}`) -/
+/-! ### 3. Iiams' classification of Menon difference set groups of order $4p^2$ (Theorem 2.1) -/
 
 section IiamsClassification
 
 open PaperLib.Combinatorics.MenonDifferenceSet
 
-/-- **Iiams' Theorem** (`\label{thmii}`, `main.tex:147-152`): let `p ≥ 5` be prime and let `G` be a
+/-- **Iiams' Theorem** (Theorem 2.1, `main.tex:147-152`): let `p ≥ 5` be prime and let `G` be a
 finite group of order `4 * p ^ 2` containing a Menon difference set `D`. Then either:
 - `p % 4 = 1` and `G` is isomorphic to `IiamsG11 p`; or
 - `G` is isomorphic to one of `IiamsG4 p f` (`(f ^ 2 + 1) % (p ^ 2) = 0`),

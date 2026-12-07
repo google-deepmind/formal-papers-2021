@@ -1,5 +1,7 @@
 # The Elephant Random Walk with Gradually Increasing Memory (`arXiv:2110.13497v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Allan Gut and Ulrich Stadtmüller, *The Elephant random walk with gradually increasing memory* (`arXiv:2110.13497v1`, `115.tex`).
 
 ## Formalization Notes

@@ -1,6 +1,0 @@
-✔ [2/5] Built Axioms (2.7s)
-✔ [4/5] Built Axioms:c.o (1.6s)
-✔ [5/5] Built axioms:exe (1.8s)
-duplicate-declarations: checked 6 local modules and 5643 dependency modules; no duplicate declarations.
-axioms: audited 227 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 2 valid PaperLib megatheorem(s).
-axioms-used: ["propext","Classical.choice","Quot.sound","PaperLib.Topology.Cardinal.dow_balogh_exists_proper_twoStep_continuousInj_omegaOne_escaping","ZFClass.dow_exists_ma_continuum_aleph_two_dowCompactum"]

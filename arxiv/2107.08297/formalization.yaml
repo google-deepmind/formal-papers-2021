@@ -26,7 +26,7 @@ sources:
     url: "https://arxiv.org/abs/2107.08297"
     source_category: "arxiv"
     arxiv: "2107.08297"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     language: "en"
     note: "arXiv:2107.08297v1 (2021 arXiv preprint of SpatialGems '19; copyright year 2019 in main.tex), open-access under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)."
 

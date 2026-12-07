@@ -1,5 +1,7 @@
 # On the Edge Dimension and Fractional Edge Dimension of Graphs
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Eunjeong Yi, *"On the edge dimension and fractional edge dimension of graphs"* (`arXiv:2103.07375v1`, 2021). All definitions, observations, lemmas, propositions, theorems, corollaries, and closing separation constructions of the paper are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with no external megatheorem axioms.
 
 ## Source & Attribution

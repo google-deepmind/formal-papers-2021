@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 
 Formalization of the generalized continued fraction continuant recurrences, unreduced fraction
 arithmetic, constant-coefficient negative continued fractions, positive continued fraction
-conversions, and Binet-type characteristic-root closed forms used by Komatsu (`arXiv:2105.08277v1`).
+conversions, and Binet-type characteristic-root closed forms used by Komatsu (`arXiv:2105.08277v2`).
 
 ## Main declarations
 

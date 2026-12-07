@@ -18,8 +18,7 @@ public import Papers.arxiv_2106_02517.Discretization
 /-!
 # Greedy Angular Synchronization and Reconstruction Error Guarantees
 
-Formalization of Section 4, Algorithm
-`\ref{alg: greedy entry selection}`, and Appendix C of
+Formalization of Section 4, Algorithm 3, and Appendix C of
 *Phase Retrieval for $L^2([-\pi,\pi])$ via the Provably Accurate and Noise Robust Numerical
 Inversion of Spectrogram Measurements* (`arXiv:2106.02517`): diagonal amplitude recovery,
 greedy frequency-path selection, phase accumulation `α_n` and `τ_n`, trigonometric polynomial
@@ -29,15 +28,15 @@ reconstruction `f_e`, and `L²([-π, π])` convergence guarantees.
 
 * `Papers.arxiv_2106_02517.estAmp`,
   `Papers.arxiv_2106_02517.estAmp_sub_norm_fourierCoeffPi_sq_le`: amplitude estimator
-  `a_n = √|A_{n,n}|` and squared magnitude error bound (`\eqref{la:mag-error}`).
+  `a_n = √|A_{n,n}|` and squared magnitude error bound (Eq. (38)).
 * `Papers.arxiv_2106_02517.greedyEntrySelection`,
   `Papers.arxiv_2106_02517.greedyEntrySelection_length_le`,
   `Papers.arxiv_2106_02517.greedyEntrySelection_internal_max`: greedy frequency path
-  selection (`Algorithm \ref{alg: greedy entry selection}`).
+  selection (Algorithm 3).
 * `Papers.arxiv_2106_02517.alphaEst`, `Papers.arxiv_2106_02517.tauTrue`,
   `Papers.arxiv_2106_02517.cexp_tauTrue_mul_norm_eq`,
   `Papers.arxiv_2106_02517.trigPolyEstimate`: phase synchronization sums
-  `\eqref{eq: definealpha}`, `\eqref{eq: deftau}`, and reconstructed polynomial `\eqref{eqn: fe}`.
+  Eq. (39), Eq. (40), and reconstructed polynomial Eq. (41).
 * `Papers.arxiv_2106_02517.largeCoeffSet`,
   `Papers.arxiv_2106_02517.norm_fourierCoeffPi_greedy_ge`,
   `Papers.arxiv_2106_02517.norm_cexp_tauTrue_sub_cexp_alphaEst_le`,
@@ -49,9 +48,7 @@ reconstruction `f_e`, and `L²([-π, π])` convergence guarantees.
 
 ## Source correspondence
 
-* `arXiv_main.tex`: Sec 4 (`\eqref{la:mag-error}`,
-  `\eqref{eq: definealpha}`, `\eqref{eq: deftau}`, `\eqref{eqn: fe}`); Algorithm
-  `\ref{alg: greedy entry selection}`; App C.
+* `arXiv_main.tex`: Sec 4 (Eqs. (38), (39), (40), (41)); Algorithm 3; App C.
 
 ## Formalization notes
 
@@ -64,7 +61,7 @@ open scoped BigOperators ComplexConjugate Matrix
 
 namespace Papers.arxiv_2106_02517
 
-/-! ### 1. Diagonal Amplitude Estimates and Magnitude Error (`\eqref{la:mag-error}`) -/
+/-! ### 1. Diagonal Amplitude Estimates and Magnitude Error (Eq. (38)) -/
 
 section AmplitudeError
 
@@ -121,7 +118,7 @@ private lemma abs_estAmp_sq_sub_norm_sq_le {d s γ : ℕ} (hd : Odd d) (hs : Odd
   rw [estAmp_of_mem A hn_d, Real.sq_sqrt (norm_nonneg _)]
   exact habs_diff
 
-/-- Diagonal magnitude error bound `\eqref{la:mag-error}`: when `T_γ(x̂ x̂^*) = A + N` with `1 ≤ γ`
+/-- Diagonal magnitude error bound (Eq. (38)): when `T_γ(x̂ x̂^*) = A + N` with `1 ≤ γ`
 and `n ∈ [s]_c`, `(a_n - |f̂(n)|)² ≤ 3 ‖N‖_∞`. -/
 theorem estAmp_sub_norm_fourierCoeffPi_sq_le {d s γ : ℕ} (hd : Odd d) (hs : Odd s)
     (hsd : s ≤ d) (hγ1 : 1 ≤ γ)
@@ -152,7 +149,7 @@ theorem abs_estAmp_sub_norm_fourierCoeffPi_le {d s γ : ℕ} (hd : Odd d) (hs : 
 
 end AmplitudeError
 
-/-! ### 2. Greedy Entry Selection (`Algorithm \ref{alg: greedy entry selection}`) -/
+/-! ### 2. Greedy Entry Selection (Algorithm 3) -/
 
 section GreedySelection
 
@@ -225,7 +222,7 @@ private lemma greedyLoop_eq_pair (a : ℤ → ℝ) {γ β : ℕ} {n curr : ℤ}
     greedyLoop a γ β n curr = [curr, n] := by rw [greedyLoop]; simp [h]
 
 /-- Greedy entry selection path `{n_ℓ}_{ℓ=0}^b` from `n₀ = argmax_{m ∈ [s]_c} a_m` to `n_b = n`
-(`Algorithm \ref{alg: greedy entry selection}`). -/
+(Algorithm 3). -/
 noncomputable def greedyEntrySelection (a : ℤ → ℝ) (s γ β : ℕ) (n : ℤ) : List ℤ :=
   greedyLoop a γ β n (argmaxOnFinset a (centeredRange s) (centeredRange_nonempty s))
 
@@ -398,7 +395,7 @@ theorem greedyEntrySelection_mem_centeredRange (a : ℤ → ℝ) {s γ β : ℕ}
     (argmaxOnFinset_mem a (centeredRange s) (centeredRange_nonempty s)) hu
 
 /-- Path length bound `seq.length ≤ d / (γ - β) + 2` for `s ≤ d`
-(`Algorithm \ref{alg: greedy entry selection}`). -/
+(Algorithm 3). -/
 theorem greedyEntrySelection_length_le (a : ℤ → ℝ) {d s γ β : ℕ} (hsd : s ≤ d) {n : ℤ}
     (hn : n ∈ centeredRange s) :
     (greedyEntrySelection a s γ β n).length ≤ d / (γ - β) + 2 := by
@@ -447,12 +444,11 @@ theorem greedyEntrySelection_eq_pair_of_not_le (a : ℤ → ℝ) (s γ β : ℕ)
 
 end GreedySelection
 
-/-! ### 3. Phase Estimates (`\eqref{eq: definealpha}`, `\eqref{eq: deftau}`, `\eqref{eqn: fe}`) -/
+/-! ### 3. Phase Estimates (Eq. (39), Eq. (40), Eq. (41)) -/
 
 section PhaseEstimates
 
-/-- Accumulated empirical phase `α_n = ∑_{ℓ=0}^{b-1} arg(A_{n_{ℓ+1}, n_ℓ})`
-(`\eqref{eq: definealpha}`). -/
+/-- Accumulated empirical phase `α_n = ∑_{ℓ=0}^{b-1} arg(A_{n_{ℓ+1}, n_ℓ})` (Eq. (39)). -/
 @[expose] noncomputable def alphaEst {d : ℕ}
     (A : Matrix (centeredRange d) (centeredRange d) ℂ) : List ℤ → ℝ
   | [] => 0
@@ -474,7 +470,7 @@ section PhaseEstimates
         Complex.arg (A ⟨v, h.2⟩ ⟨u, h.1⟩) else 0) + alphaEst A (v :: rest) := rfl
 
 /-- Accumulated true relative phase `τ_n = ∑_{ℓ=0}^{b-1} arg(f̂(n_{ℓ+1}) * star(f̂(n_ℓ)))`
-(`\eqref{eq: deftau}`). -/
+(Eq. (40)). -/
 @[expose] noncomputable def tauTrue (f : ℝ → ℂ) : List ℤ → ℝ
   | [] => 0
   | [_] => 0
@@ -550,7 +546,7 @@ theorem cexp_tauTrue_mul_norm_eq (f : ℝ → ℂ) {seq : List ℤ} {n₀ n : �
             Complex.arg (fourierCoeffPi f n₀))) := by rw [← Complex.exp_add]; congr 2; ring
 
 /-- Reconstructed trigonometric polynomial `f_e(x) = ∑_{n ∈ [s]_c} a_n exp(i α_n) exp(i n x)`
-(`\eqref{eqn: fe}`). -/
+(Eq. (41)). -/
 @[expose] noncomputable def trigPolyEstimate {d : ℕ}
     (A : Matrix (centeredRange d) (centeredRange d) ℂ) (s γ β : ℕ) (x : ℝ) : ℂ :=
   ∑ n ∈ centeredRange s, (estAmp A n : ℂ) *
@@ -583,7 +579,7 @@ end PhaseEstimates
 section ConvergenceTheorems
 
 /-- Set `L_f` of frequencies in `[s]_c` with large Fourier coefficients
-`48 ‖N‖_∞ ≤ |f̂(n)|²` (`\eqref{eq: defLf}`). -/
+`48 ‖N‖_∞ ≤ |f̂(n)|²` (Eq. (42)). -/
 @[expose] noncomputable def largeCoeffSet {d : ℕ} (f : ℝ → ℂ) (s : ℕ)
     (N : Matrix (centeredRange d) (centeredRange d) ℂ) : Finset ℤ :=
   (centeredRange s).filter fun n ↦ 48 * entrySupNorm N ≤ ‖fourierCoeffPi f n‖ ^ 2
@@ -786,8 +782,8 @@ private lemma alphaEst_eq_tauTrue_of_entrySupNorm_eq_zero {d s γ : ℕ} (hd : O
     rw [alphaEst_cons_cons, tauTrue_cons_cons]; simp only [hu_d, hv_d, and_self, ↓reduceDIte]
     rw [← hentry, hIH]
 
-/-- Phase synchronization error bound (`\label{la:phase-error}`, using triangle geometry from
-`\label{fig:Triangle}`): for `n ∈ L_f`,
+/-- Phase synchronization error bound (Lemma 7, using triangle geometry from Figure 5):
+for `n ∈ L_f`,
 `‖exp(i τ_n) - exp(i α_n)‖ ≤ (4π d / γ) (‖N‖_∞ / |f̂(n)|²)`. -/
 theorem norm_cexp_tauTrue_sub_cexp_alphaEst_le {d s γ β : ℕ} (hd : Odd d) (hs : Odd s)
     (hsd : s ≤ d) (hγ1 : 1 ≤ γ) (hγd : γ ≤ d) (hβ : 1 ≤ β) (hβγ : 2 * β ≤ γ)
@@ -964,23 +960,24 @@ theorem intervalL2Sq_fourierProj_sub_trigPolyEstimate_le :
 
 /-- Main angular synchronization convergence theorem:
 `min_θ ‖exp(i θ) f - f_e‖_{L²([-π, π])}² ≤ C s (d / γ)² ‖N‖_∞ + C_f (1 / s)^{2k - 2}`. -/
-theorem intervalL2Sq_sub_trigPolyEstimate_le {k : ℕ} (hk : 2 ≤ k) {f : ℝ → ℂ}
-    (hf : ContDiff ℝ k f)
-    (hper_or_supp : Function.Periodic f (2 * Real.pi) ∨
-      Function.support f ⊆ Set.Icc (-Real.pi) Real.pi) :
-    ∃ C : ℝ, 0 < C ∧ ∃ C_f : ℝ, 0 < C_f ∧ ∀ {d s γ β : ℕ}
-      {A N : Matrix (centeredRange d) (centeredRange d) ℂ},
-      Odd d → Odd s → 2 ≤ s → s ≤ d → 1 ≤ γ → γ ≤ d → 1 ≤ β → 2 * β ≤ γ →
-      hasFourierDecay β f →
-      bandRestrict γ d (Matrix.of fun i j : centeredRange d ↦
-        dftVec d (vecX f d s) i.1 * star (dftVec d (vecX f d s) j.1)) = A + N →
-      ∃ θ ∈ Set.Icc 0 (2 * Real.pi),
-        intervalL2Sq (fun x ↦ Complex.exp (Complex.I * θ) * f x - trigPolyEstimate A s γ β x) ≤
-          C * (s : ℝ) * ((d : ℝ) / (γ : ℝ)) ^ 2 * entrySupNorm N +
-            C_f * ((s : ℝ)⁻¹) ^ (2 * k - 2) := by
+theorem intervalL2Sq_sub_trigPolyEstimate_le :
+    ∃ C : ℝ, 0 < C ∧ ∀ {k : ℕ}, 2 ≤ k → ∀ {f : ℝ → ℂ}, ContDiff ℝ k f →
+      (Function.Periodic f (2 * Real.pi) ∨
+        Function.support f ⊆ Set.Icc (-Real.pi) Real.pi) →
+      ∃ C_f : ℝ, 0 < C_f ∧ ∀ {d s γ β : ℕ}
+        {A N : Matrix (centeredRange d) (centeredRange d) ℂ},
+        Odd d → Odd s → 2 ≤ s → s ≤ d → 1 ≤ γ → γ ≤ d → 1 ≤ β → 2 * β ≤ γ →
+        hasFourierDecay β f →
+        bandRestrict γ d (Matrix.of fun i j : centeredRange d ↦
+          dftVec d (vecX f d s) i.1 * star (dftVec d (vecX f d s) j.1)) = A + N →
+        ∃ θ ∈ Set.Icc 0 (2 * Real.pi),
+          intervalL2Sq (fun x ↦ Complex.exp (Complex.I * θ) * f x - trigPolyEstimate A s γ β x) ≤
+            C * (s : ℝ) * ((d : ℝ) / (γ : ℝ)) ^ 2 * entrySupNorm N +
+              C_f * ((s : ℝ)⁻¹) ^ (2 * k - 2) := by
   obtain ⟨C₀, hC₀_pos, htrunc⟩ := intervalL2Sq_fourierProj_sub_trigPolyEstimate_le
+  refine ⟨2 * C₀, by positivity, fun {k} hk {f} hf hper_or_supp ↦ ?_⟩
   obtain ⟨Cf₀, hCf₀_pos, htail⟩ := intervalL2Sq_sub_fourierProj_le hk hf hper_or_supp
-  refine ⟨2 * C₀, by positivity, 2 * Cf₀, by positivity,
+  refine ⟨2 * Cf₀, by positivity,
     fun {d s γ β A N} hd hs hs2 hsd hγ1 hγd hβ hβγ hf_decay hsetup ↦ ?_⟩
   let n₀ := (greedyEntrySelection (estAmp A) s γ β 0).headD 0
   let θ₀ := Complex.arg (fourierCoeffPi f n₀)
@@ -1006,7 +1003,14 @@ theorem intervalL2Sq_sub_trigPolyEstimate_le {k : ℕ} (hk : 2 ≤ k) {f : ℝ �
         trigPolyEstimate A s γ β x‖ ^ 2) MeasureTheory.volume (-Real.pi) Real.pi :=
     Continuous.intervalIntegrable ((((continuous_const.mul (fourierProj_continuous _ _)).sub
       (trigPolyEstimate_continuous A s γ β)).norm).pow 2) _ _
-  rw [hsplit]; refine (intervalL2Sq_add_le hint1 hint2).trans ?_
+  have hint12 : IntervalIntegrable
+      (fun x : ℝ ↦ ‖Complex.exp (Complex.I * θ) * (f x - fourierProj (centeredRange s) f x) +
+        (Complex.exp (-Complex.I * θ₀) * fourierProj (centeredRange s) f x -
+          trigPolyEstimate A s γ β x)‖ ^ 2) MeasureTheory.volume (-Real.pi) Real.pi :=
+    Continuous.intervalIntegrable (((((continuous_const.mul
+      (hf.continuous.sub (fourierProj_continuous _ _))).add ((continuous_const.mul
+      (fourierProj_continuous _ _)).sub (trigPolyEstimate_continuous A s γ β))).norm).pow 2)) _ _
+  rw [hsplit]; refine (intervalL2Sq_add_le hint1 hint2 hint12).trans ?_
   rw [intervalL2Sq_const_mul, mul_comm Complex.I _, Complex.norm_exp_ofReal_mul_I, one_pow, one_mul]
   linarith [htrunc hd hs hsd hγ1 hγd hβ hβγ hf_decay hsetup, htail hs2]
 

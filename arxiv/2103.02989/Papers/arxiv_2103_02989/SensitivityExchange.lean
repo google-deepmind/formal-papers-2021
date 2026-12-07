@@ -26,7 +26,7 @@ This module formalizes the matrix-gradient calculus of standard optimality crite
 uncorrelated and correlated D- and A-optimality sensitivity functions, the exact rank-one Schur
 complement update of Fisher information matrices, and the Brimkulov–Krug–Savanov–Fedorov (BKSF)
 single-point exchange algorithm on finite design grids, following Pázman, Hainy, and Müller
-(`arXiv:2103.02989v1`, Section 2.2 and Appendices A.3–A.4):
+(`arXiv:2103.02989v3`, Section 2.2 and Appendices A.3–A.4):
 
 1. **Canonical matrix gradient and standard D- and A-criteria**: equips `Matrix P P ℝ` with
    Mathlib's `L∞` operator norm (`open scoped Matrix.Norms.Operator`), defines the trace-paired
@@ -93,7 +93,7 @@ single-point exchange algorithm on finite design grids, following Pázman, Hainy
 
 ## Source correspondence
 
-Corresponds to `phm.tex` (`arXiv:2103.02989v1`):
+Corresponds to `phm.tex` (`arXiv:2103.02989v3`):
 - Section 2.2 (lines 209–217) and Appendix A.3 (`\label{eq:sensitivity_function_general}`,
   `\label{eq:sensitivity_function_D}`, `\label{eq:Brimkulov_function_D}`,
   `\label{eq:sensitivity_function_A}`, lines 948–990 and 1012–1018): `matrixGrad`,

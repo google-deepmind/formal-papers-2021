@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Heather Switzer, Andreas Stathopoulos, Eloy
    Romero, Jesse Laeuchli, Kostas Orginos, "Probing for the Trace Estimation of a Permuted
-   Matrix Inverse Corresponding to a Lattice Displacement", arXiv:2106.01275 (v1),
+   Matrix Inverse Corresponding to a Lattice Displacement", arXiv:2106.01275 (v2),
    https://arxiv.org/abs/2106.01275. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Data.Nat.Log
 # Clearances, Multiple Displacements, and Periodic Lattice Tiling
 
 This module formalizes Subsections 3.3 (``), 3.4
-(``), and 3.5 (``) of `arXiv:2106.01275v1`:
+(``), and 3.5 (``) of `arXiv:2106.01275v2`:
 
 - **Clearances (``)**: `dispNeighborhood_add_subset_of_l1_le`,
   `dispNeighborhood_sub_subset_of_l1_le`, `clearance_axis_displacement`
@@ -51,7 +51,7 @@ This module formalizes Subsections 3.3 (``), 3.4
 
 ## Source correspondence
 
-- `Sections/Probing_w_Displacements.tex` (`arXiv:2106.01275v1`):
+- `Sections/Probing_w_Displacements.tex` (`arXiv:2106.01275v2`):
   ``, `` (lines 266–276),
   `` (lines 278–312), `` (lines 317–341).
 - `Sections/Appendix.tex`: proof of `\cref{thm:Clearance}`

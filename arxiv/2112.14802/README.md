@@ -1,14 +1,16 @@
-# Formalization of Pham & Hoyle (2021), *Reliability-based topology optimization under random-field material model* (`arXiv:2112.14802`)
+# Formalization of Pham & Hoyle (2021), *Reliability-based topology optimization under random-field material model* (`arXiv:2112.14802v1`)
+
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-The notes below record two notational discrepancies in displayed equations of the compiled LaTeX source `rbto.tex` of Trung Pham and Christopher Hoyle, *Reliability-based topology optimization under random-field material model*, `arXiv:2112.14802` (2021), together with the corresponding Lean counterexamples and amended formulations.
+The notes below record two notational discrepancies in displayed equations of the compiled LaTeX source `rbto.tex` of Trung Pham and Christopher Hoyle, *Reliability-based topology optimization under random-field material model*, `arXiv:2112.14802v1` (2021), together with the corresponding Lean counterexamples and amended formulations.
 
 ---
 
 ### 1. Two-Dimensional Separable Exponential Covariance Display (`rbto.tex`, lines 121–126, Eq. (7))
 
-- **Source location**: `rbto.tex`, Section 3.2.1, lines 120–127 (`aligned` rows at lines 122–123; `arXiv:2112.14802`):
+- **Source location**: `rbto.tex`, Section 3.2.1, lines 120–127 (`aligned` rows at lines 122–123; `arXiv:2112.14802v1`):
   ```latex
   K(\mathbf{s},\mathbf{t}) &= exp\left(\frac{-|s_1-t_1|}{l_1}\times\frac{-|s_2-t_2|}{l_2}\right) \\
   &=exp\left(-\frac{|s_1-t_1|}{l_1}\right)exp\left(-\frac{|s_2-t_2|}{l_2}\right)
@@ -21,7 +23,7 @@ The notes below record two notational discrepancies in displayed equations of th
 
 ### 2. Preliminary Performance Measure Approach Display (`rbto.tex`, lines 133–140, Eq. (8))
 
-- **Source location**: `rbto.tex`, Section 3.2.2, lines 133–140 (`arXiv:2112.14802`):
+- **Source location**: `rbto.tex`, Section 3.2.2, lines 133–140 (`arXiv:2112.14802v1`):
   ```latex
   \min_{\boldsymbol{\rho}} && &V( \boldsymbol{\rho} ) = \boldsymbol{\nu}^T \boldsymbol{\rho} \\
   \text{s.t.} && &\text{\bf{K}}(\boldsymbol{\rho},y) \text{\bf{u}}(\boldsymbol{\rho},y) = \text{\bf{f}}, \\
@@ -37,20 +39,20 @@ The notes below record two notational discrepancies in displayed equations of th
 - **Title**: *Reliability-based topology optimization under random-field material model*
 - **Author(s)**: Trung Pham, Christopher Hoyle
 - **Copyright**: Copyright © 2021 Trung Pham, Christopher Hoyle (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.14802 (`arXiv:2112.14802`); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2112.14802 (`arXiv:2112.14802v1`); arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-This directory formalizes the mathematical formulations, random-field and stochastic response surface theory, inverse-reliability optimization framework, qualitative monotonicity properties, and benchmark finite-element domains of Pham and Hoyle (`arXiv:2112.14802`) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero custom or external axioms.
+This directory formalizes the mathematical formulations, random-field and stochastic response surface theory, inverse-reliability optimization framework, qualitative monotonicity properties, and benchmark finite-element domains of Pham and Hoyle (`arXiv:2112.14802v1`) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero custom or external axioms.
 
 ### Covered Analytical Content
 
 1. **Deterministic and Reliability-Based Continuum Topology Optimization (§3.1–§3.2, §5)**:
    - Solid Isotropic Material with Penalization (SIMP) effective modulus $E_i = \rho_i^p E_i^0$, strict penalization of intermediate densities $\rho_i \in (0, 1)$ for $p > 1$, and isotropic 2D plane-stress Voigt stiffness/compliance tensors with rotational invariance and positive-definiteness characterization ($E > 0$, $-1 < \nu < 1$).
-   - Element-level Galerkin Voigt and 2D bilinear $Q_1$ stiffness matrices assembled on `ElasticMesh`, global positive definiteness under density and modulus lower bounds, existence and uniqueness of equilibrium displacements solving $\mathbf{K}(\boldsymbol{\rho}, y)\mathbf{u}(\boldsymbol{\rho}, y) = \mathbf{f}$, and Loewner antitonicity and convexity of structural compliance.
+   - Element-level Galerkin Voigt, coupled vector 2D plane-stress $Q_1$ (two displacement degrees of freedom per node with rigid-body-eliminating beam boundary conditions), and auxiliary scalar 2D bilinear $Q_1$ stiffness matrices assembled on `ElasticMesh`, global positive definiteness under density and modulus lower bounds, existence and uniqueness of equilibrium displacements solving $\mathbf{K}(\boldsymbol{\rho}, y)\mathbf{u}(\boldsymbol{\rho}, y) = \mathbf{f}$, and Loewner antitonicity and convexity of structural compliance.
    - Mesh-independent radial cone density filtering preserving admissible density bounds $[\rho_{\min}, 1]$ and total mesh volume under uniform element volumes and constant filter row sums.
    - Deterministic Topology Optimization (DTO) and Reliability Index Approach (RIA) RBTO formulations with target failure probabilities $P_i^0 = \Phi(-\beta_i)$, proving that optimal RBTO volume is nondecreasing in the target reliability index $\beta$ (§5, item 2) and nonincreasing in the uniform Young's modulus upper bound $b$ for single-load compliance/displacement constraints (§5, item 1).
 
@@ -65,26 +67,27 @@ This directory formalizes the mathematical formulations, random-field and stocha
    - Explicit derivation of all 10 basis polynomials for $n = 2, p = 3$, unique solvability of nonsingular 10-point collocation systems and full-column-rank 17-point least-squares normal equations, an explicit 10-point unisolvent principal lattice, and a collinear sharpness counterexample.
 
 4. **Inverse Reliability Analysis, SORA, and Isoprobabilistic Modulus Mapping (§3.2.2, §3.2.4, §5)**:
-   - General inverse-CDF isoprobabilistic mapping $E(\mathbf{x}) = F^{-1}(\Phi(y(\omega, \mathbf{x})))$ and uniform specialization $E(\mathbf{x}) = a + (b - a)\Phi(y(\omega, \mathbf{x}))$, establishing strict physical bounds $E \in (a, b)$, exact pushforward to $\mathrm{Uniform}(a, b)$, mean $(a + b)/2$, variance $(b - a)^2/12$, and exact failure probability $1/2$ ($\beta = 0$) for active mean-modulus DTO designs (§5, item 1).
+   - General inverse-CDF isoprobabilistic mapping $E(\mathbf{x}) = F^{-1}(\Phi(y(\omega, \mathbf{x})))$ and uniform specialization $E(\mathbf{x}) = a + (b - a)\Phi(y(\omega, \mathbf{x}))$, establishing strict physical bounds $E \in (a, b)$, exact pushforward to $\mathrm{Uniform}(a, b)$, mean $(a + b)/2$, variance $(b - a)^2/12$, exact failure probability $1/2$ ($\beta = 0$) in the spatially uniform specialization, and non-strict failure probability lower bound $\ge 1/2$ (with strict safety probability $\le$ strict failure probability) for general spatially varying symmetric centered random fields (§5, item 1).
    - Performance Measure Approach (PMA) minimization on the $\beta$-sphere $\{\boldsymbol{\psi} \mid \lVert\boldsymbol{\psi}\rVert = \beta\}$, closed-form Most Probable Point $\boldsymbol{\psi}^* = -(\beta / \lVert\nabla g\rVert)\nabla g$ and exact RIA–PMA equivalence for affine limit states under $\mathcal{N}(0, I_n)$, and an explicit smooth quadratic limit state illustrating first-order PMA vs. exact RIA tail divergence at $\beta = 2$ (§2, §5 item 3).
    - Sequential Optimization and Reliability Assessment (SORA) decoupled alternating subproblems and proof that every SORA stationary pair is a global minimizer of the double-loop PMA problem because the design densities $\boldsymbol{\rho}$ are purely deterministic (§3.2.2), with one-step convergence when a sphere point minimizes the modulus elementwise.
 
 5. **Benchmark Domains and Joint Non-Vacuity (§4)**:
    - Exact benchmark parameter families ($\nu = 0.3$, $p = 3$, $r_{\min} = 1.5$, $l_1 = l_2 = 0.6$, $\rho_{\min} = 0.001$, $\beta \in \{2, 2.5, 3\}$, $(a, b) \in \{(1, 1.1), (1, 1.3), (1, 1.5), (1, 1.7)\}$, and mean DTO moduli $\{1.05, 1.15, 1.25, 1.35\}$).
-   - MBB $120 \times 20$ full-mesh and $60 \times 20$ half-symmetry reflection preserving density bounds and volume fraction, and L-shaped $60 \times 60$ mesh with passive $30 \times 30$ void quadrant pinned to $\rho_{\min} = 0.001$ (yielding active element count $2700$ and achievable volume-fraction interval $[1/1000, 3001/4000]$).
-   - Joint non-vacuity theorems instantiating SIMP plane-stress constitutive matrices, 2D exponential covariance matrices, filtered densities, unique FE equilibrium, nonempty DTO and 12-case RBTO feasible sets, void-design infeasibility, and Section 5 monotonicity laws simultaneously on concrete multi-DOF 2D $Q_1$ meshes.
+   - MBB $120 \times 20$ full-mesh (simply supported) and $60 \times 20$ half-symmetry (symmetry + roller) coupled plane-stress $Q_1$ meshes with reflection preserving density bounds and volume fraction, and L-shaped $60 \times 60$ coupled plane-stress $Q_1$ mesh (top-edge clamped) with passive $30 \times 30$ void quadrant pinned to $\rho_{\min} = 0.001$ (yielding active element count $2700$ and achievable volume-fraction interval $[1/1000, 3001/4000]$).
+   - Joint non-vacuity theorems instantiating SIMP plane-stress constitutive matrices, 2D exponential covariance matrices with nontrivial orthogonal Fredholm cosine modes, filtered densities, unique FE equilibrium, nonempty DTO and 12-case RBTO feasible sets, void-design infeasibility, and Section 5 monotonicity laws simultaneously on coupled vector 2D plane-stress $Q_1$ meshes (including `benchSmallQ1Mesh`, `mbbHalfQ1Mesh`, and `lShapeFullQ1Mesh`).
 
 ### Out-of-Scope Empirical Numerical Computations
 
-Section 4 of `arXiv:2112.14802` reports numerical outputs produced in MATLAB using Svanberg's Method of Moving Asymptotes (MMA), the CODES Hybrid Mean Value (HMV) solver, and 50,000-trial Latin hypercube Monte Carlo simulations (Tables 1–6), and references external PDF figure files (`pics/*.pdf`) not included in the arXiv TeX archive. Those iterative solver trajectories and floating-point Monte Carlo tables are external numerical experiments and are not hardcoded as axioms or constants; instead, the exact underlying mathematical models, benchmark geometries, and analytical properties are formalized and proved.
+Section 4 of `arXiv:2112.14802v1` reports numerical outputs produced in MATLAB using Svanberg's Method of Moving Asymptotes (MMA), the CODES Hybrid Mean Value (HMV) solver, and 50,000-trial Latin hypercube Monte Carlo simulations (Tables 1–6), and references external PDF figure files (`pics/*.pdf`) not included in the arXiv TeX archive. Those iterative solver trajectories and floating-point Monte Carlo tables are external numerical experiments and are not hardcoded as axioms or constants; instead, the exact underlying mathematical models, benchmark geometries, and analytical properties are formalized and proved.
 
 ## Section-to-Module Mapping
 
 | Paper Section (`rbto.tex`) | Lean Module | Principal Declarations |
 |:--- |:--- |:--- |
-| Umbrella export | `Papers/arxiv_2112_14802.lean` | Re-exports all submodules under `Papers.arxiv_2112_14802` |
 | §3.1 DTO, SIMP, density filter; §3.2 RBTO (RIA); §5 monotonicity trends | `Papers/arxiv_2112_14802/TopologyOpt.lean` | `simpModulus`, `ElasticMesh`, `planeStressTwoElemMesh`, `q1GridElasticMesh`, `assembledStiffness`, `equilibriumDisp`, `structuralCompliance`, `filteredDensity`, `IsDtoFeasible`, `IsRbtoRiaFeasible`, `optimalRbtoVolume_mono_reliability`, `optimalRbtoVolume_single_antitone_uniform_upper` |
+| §4 Coupled vector 2D plane-stress `Q_1` element assembly, beam BCs & L-shape coercivity | `Papers/arxiv_2112_14802/PlaneStressQ1.lean` | `planeStressQ1StrainMatrix`, `planeStressQ1ElemStiffness`, `FreeGridDof`, `planeStressQ1GlobalElemStiffness`, `IsRigidGridEliminating`, `posDef_sum_planeStressQ1GlobalElemStiffness`, `planeStressQ1GridElasticMesh`, `mbbHalfFixed`, `mbbFullFixed`, `lShapeFixed`, `lShape60_unit_diag_le_four`, `lShape60_disp_sq_le_activeEnergy` |
 | §3.2.1 Karhunen–Loève expansion & 2D exponential covariance; §4 Gaussian independence | `Papers/arxiv_2112_14802/KarhunenLoeve.lean` | `IsFredholmEigenpair`, `IsPointwiseFredholmEigenpair`, `klTruncatedField`, `klCoord`, `integral_klCoord_eq_zero`, `integral_klCoord_mul_klCoord_eq_kronecker`, `integral_integral_sq_sub_klTruncatedField`, `iIndepFun_klGaussianCoords`, `expCov1D`, `expCov2D`, `posSemidef_expCov2D`, `isPointwiseFredholmEigenpair_prod`, `intervalIntegral_expCov1D_mul_cos` |
 | §3.2.3 Stochastic response surface method & Hermite chaos | `Papers/arxiv_2112_14802/HermiteSRS.lean` | `rodriguesHermite`, `multiHermite`, `rodriguesHermite_eq_multiHermite`, `hermiteSrs`, `integral_hermiteSrs`, `integral_sq_hermiteSrs_sub_mean`, `srsBasisN2P3`, `sum_srsBasisN2P3_eq_hermiteSrs`, `srsDesignMatrixN2P3`, `existsUnique_leastSquares_minimizer_seventeen`, `unisolventPtsN2P3`, `collinearPtsN2P3` |
-| §3.2.2 Inverse reliability (PMA) & SORA; §3.2.4 isoprobabilistic Young's modulus; §5 DTO $P_f = 1/2$ & nonlinear tail behavior | `Papers/arxiv_2112_14802/InverseReliability.lean` | `youngsModulusIso`, `uniformYoungsModulus`, `hasLaw_uniformYoungsModulus`, `dto_failureProb_eq_one_half`, `mppSphere`, `pmaTargetVal`, `ria_iff_pma_affine`, `nonlinear_pma_feasible_ria_infeasible`, `IsRbtoPmaFeasible`, `IsSoraStationary`, `isGlobalMin_rbtoPma_of_soraStationary`, `sora_one_step_of_elementwise_min_modulus` |
-| §4 Benchmark parameters, MBB ($120 \times 20$ / $60 \times 20$) & L-shaped ($60 \times 60$) domains, joint non-vacuity | `Papers/arxiv_2112_14802/Benchmarks.lean` | `benchPoissonsRatio`, `benchReliabilityTargets`, `benchUniformBounds`, `benchDtoMeanModuli`, `benchSrsCollocationPts`, `mirrorMbbDensity`, `mbbFull_volumeFraction_mirrorMbbDensity`, `pinLShapeVoid`, `lShape_volumeFraction_pinLShapeVoid_max`, `benchmark_joint_nonvacuity`, `benchmark_unitQ1_numeric_nonvacuity` |
+| §3.2.2 Inverse reliability (PMA) & SORA; §3.2.4 isoprobabilistic Young's modulus; §5 DTO $P_f \ge 1/2$ & nonlinear tail behavior | `Papers/arxiv_2112_14802/InverseReliability.lean` | `youngsModulusIso`, `uniformYoungsModulus`, `hasLaw_uniformYoungsModulus`, `dto_failureProb_eq_one_half`, `dto_nonStrictFailureProb_ge_one_half_of_symm`, `mppSphere`, `pmaTargetVal`, `ria_iff_pma_affine`, `nonlinear_pma_feasible_ria_infeasible`, `IsRbtoPmaFeasible`, `IsSoraStationary`, `isGlobalMin_rbtoPma_of_soraStationary`, `sora_one_step_of_elementwise_min_modulus` |
+| §4 Benchmark parameters, MBB ($120 \times 20$ / $60 \times 20$) & L-shaped ($60 \times 60$) domains, `3 × 3` joint non-vacuity | `Papers/arxiv_2112_14802/Benchmarks.lean` | `benchPoissonsRatio`, `benchReliabilityTargets`, `benchUniformBounds`, `benchDtoMeanModuli`, `benchSrsCollocationPts`, `MbbFullElem`, `MbbHalfElem`, `mbbHalfQ1Mesh`, `mbbFullQ1Mesh`, `lShapeFullQ1Mesh`, `mirrorMbbDensity`, `mbbFull_volumeFraction_mirrorMbbDensity`, `pinLShapeVoid`, `lShape_volumeFraction_pinLShapeVoid_max`, `benchmark_joint_nonvacuity`, `benchmark_unitQ1_numeric_nonvacuity` |
+| §4–§5 Full-scale coupled plane-stress MBB ($60 \times 20$ / $120 \times 20$) & L-shaped ($60 \times 60$) non-vacuity and spatially varying KL DTO bound | `Papers/arxiv_2112_14802/BenchmarkNonVacuity.lean` | `benchmark_mbbHalf_nonvacuity`, `benchmark_lShape_nonvacuity` |

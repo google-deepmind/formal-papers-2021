@@ -3,7 +3,7 @@ module
 Adapted (AI-generated Lean 4 formalization) from:
 Isin M. Balci, Efstathios Bakolas, Bogdan Vlahov, and Evangelos A. Theodorou,
 "Constrained Covariance Steering Based Tube-MPPI",
-arXiv:2110.07744 (v1), https://arxiv.org/abs/2110.07744.
+arXiv:2110.07744 (v2), https://arxiv.org/abs/2110.07744.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -21,7 +21,7 @@ public import TauCeti.Probability.Distributions.Gaussian.Transforms
 This module formalizes the geometric half-space generation procedure, the exact deterministic
 second-order cone reformulation of multivariate Gaussian half-space chance constraints, and the
 probabilistic obstacle-avoidance and horizon-unboundedness properties from Sections V-B, V-C, V-D,
-and VI of Balci, Bakolas, Vlahov, and Theodorou (`arXiv:2110.07744v1`):
+and VI of Balci, Bakolas, Vlahov, and Theodorou (`arXiv:2110.07744v2`):
 
 1. **Supporting hyperplane and safe half-space generation (`EuclideanSpace ℝ ι`)**:
    - Outward unit normal `halfSpaceNormal`, radial obstacle boundary projection
@@ -78,7 +78,7 @@ and VI of Balci, Bakolas, Vlahov, and Theodorou (`arXiv:2110.07744v1`):
 
 ## Source correspondence
 
-- `main-algorithm.tex` (`arXiv:2110.07744v1`):
+- `main-algorithm.tex` (`arXiv:2110.07744v2`):
   - Section V-B (`\label{subsec:halfspacegen}`, `\eqref{eq:halfspace}`, lines 61–94):
     `halfSpaceNormal`, `obstacleBoundaryProj`, `halfSpaceOffset`, `supportingHyperplane`,
     `safeClosedHalfSpace`, `safeOpenHalfSpace`, `halfSpaceConstraintParams`, `norm_halfSpaceNormal`,
@@ -99,7 +99,7 @@ and VI of Balci, Bakolas, Vlahov, and Theodorou (`arXiv:2110.07744v1`):
     `measureReal_safeClosedHalfSpace_le_compl_ball`,
     `measureReal_supportingHyperplane_eq_zero_of_pos_var`,
     `measureReal_safeClosedHalfSpace_le_compl_closedBall_of_pos_var`.
-- `experiments.tex` (`arXiv:2110.07744v1`):
+- `experiments.tex` (`arXiv:2110.07744v2`):
   - Section VI (`\label{sec:Numerical Experiments}`, lines 30, 226, 236–239):
     `stdNormalQuantile_ninety_nine_hundredths_lt_four`, `pos_measureReal_halfSpace_violation`,
     `tendsto_independent_horizon_failure_prob_one`, `measureReal_biUnion_range_eq_of_iIndepSet`,
@@ -107,7 +107,7 @@ and VI of Balci, Bakolas, Vlahov, and Theodorou (`arXiv:2110.07744v1`):
 
 ## Formalization Notes
 
-- In Section V-B (`main-algorithm.tex:71` of `arXiv:2110.07744v1`), the prose writes
+- In Section V-B (`main-algorithm.tex:71` of `arXiv:2110.07744v2`), the prose writes
   $a_{\ell,j}^{\mathrm{T}} p_\ell - b_{\ell,j} \ge 0 \Rightarrow p_\ell \notin \mathcal{O}_j$,
   where `problem.tex:45` defines each obstacle as the closed Euclidean ball
   $\mathcal{O}_j := \{p \in \mathbb{R}^n \mid \|p - s_j\|_2 \le r_j\}$. Because the supporting

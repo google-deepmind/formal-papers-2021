@@ -1,18 +1,20 @@
-# Metric Dimension on Sparse Graphs and Its Applications to Zero Forcing Sets (`arXiv:2111.07845v1`)
+# Metric Dimension on Sparse Graphs and Its Applications to Zero Forcing Sets (`arXiv:2111.07845v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-All entries below apply to the compiled source `main.tex` (`arXiv:2111.07845v1`).
+All entries below apply to the compiled source `main.tex` (`arXiv:2111.07845v2`).
 
 ### 1. One-Vertex Path `P_1` in `L(G) ≤ dim(G)` (``, ``, ``)
 
-- **Source text (`arXiv:2111.07845v1`)**: `main.tex` lines 278 and 369 define `L(G) = 1` whenever `G` is a path `P_n` for some `n ≥ 1`, and Lemma `` (`main.tex` lines 281–283), Lemma `` (`main.tex` lines 285–287), and Theorem `` (`main.tex` lines 138–140, 373) state `dim(G) ≥ L(G)` and `dim(T) = L(T)` for all connected graphs `G` and trees `T`.
+- **Source text (`arXiv:2111.07845v2`)**: `main.tex` lines 278 and 369 define `L(G) = 1` whenever `G` is a path `P_n` for some `n ≥ 1`, and Lemma `` (`main.tex` lines 281–283), Lemma `` (`main.tex` lines 285–287), and Theorem `` (`main.tex` lines 138–140, 373) state `dim(G) ≥ L(G)` and `dim(T) = L(T)` for all connected graphs `G` and trees `T`.
 - **Note**: On the 1-vertex path `P_1` (`pathGraph 1`), every pair of distinct vertices is vacuously resolved by `∅`, so `dim(P_1) = 0 < 1 = L(P_1)` (while `Z(P_1) = 1 = L(P_1)` holds).
 - **Lean witness and resolution**: Proved in `Papers/arxiv_2111_07845/LowerBoundEdge.lean` (`pathGraph_one_counterexample_lowerbound`). The lower bound `lowerBoundL_le_metricDim`, tree identity `isTree_metricDim_eq_lowerBoundL`, and two-sided statement `lowerBoundL_le_metricDim_and_le_add_six_mul_cyclomaticNumber` carry `[Nontrivial V]`. Note that `lowerBoundL_le_zeroForcingNumber`, the upper bound `metricDim_le_lowerBoundL_add_six_mul_cyclomaticNumber`, Corollary `` (`metricDim_le_spanningTree_add_six_mul_cyclomaticNumber`), and Theorem `` (`metricDim_le_zeroForcingNumber_add_six_mul_cyclomaticNumber`) hold without `[Nontrivial V]`.
 
 ### 2. Path Graphs in the Equality Characterization ``
 
-- **Source text (`arXiv:2111.07845v1`)**: Lemma `` (`main.tex` lines 295–297, citing Eroh et al. 2017) states that for every tree `T`, `dim(T) ≤ Z(T)`, with equality if and only if `T` has no interior degree-2 vertices and each major vertex has terminal degree at least `2`.
+- **Source text (`arXiv:2111.07845v2`)**: Lemma `` (`main.tex` lines 295–297, citing Eroh et al. 2017) states that for every tree `T`, `dim(T) ≤ Z(T)`, with equality if and only if `T` has no interior degree-2 vertices and each major vertex has terminal degree at least `2`.
 - **Note**: Under the paper's compiled definition (`main.tex` lines 267–270), an interior degree-2 vertex is any degree-2 vertex not lying on a path between a terminal vertex and its major vertex. A path `P_n` with `n ≥ 3` has no major vertices, so its internal degree-2 vertices are interior degree-2 vertices even though `dim(P_n) = Z(P_n) = 1`; meanwhile `P_1` satisfies `dim(P_1) = 0 < 1 = Z(P_1)` yet vacuously has no interior degree-2 vertices or major vertices.
 - **Lean witness and resolution**: Proved on `P_3` in `Papers/arxiv_2111_07845/TreeZeroForcing.lean` (`pathGraph_three_counterexample_treecomp`). Both the non-path characterization `isTree_metricDim_eq_zeroForcingNumber_iff_of_not_isPathGraph` and the full characterization on nontrivial finite trees `isTree_metricDim_eq_zeroForcingNumber_iff` (disjoining `IsPathGraph T`) are formalized.
 
@@ -26,7 +28,7 @@ All entries below apply to the compiled source `main.tex` (`arXiv:2111.07845v1`)
 - **Title**: *Metric dimension on sparse graphs and its applications to zero forcing sets*
 - **Author(s)**: Nicolas Bousquet, Quentin Deschamps, Aline Parreau, Ignacio M. Pelayo
 - **Copyright**: Copyright © 2021 Nicolas Bousquet, Quentin Deschamps, Aline Parreau, Ignacio M. Pelayo (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.07845 (`arXiv:2111.07845`, version `arXiv:2111.07845v1`, submitted 2021-11-15); arXiv math.CO (2021)
+- **Source**: https://arxiv.org/abs/2111.07845 (`arXiv:2111.07845`, version `arXiv:2111.07845v2`, submitted 2021-11-15); arXiv math.CO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -35,11 +37,11 @@ All entries below apply to the compiled source `main.tex` (`arXiv:2111.07845v1`)
 
 This formalization covers all compiled definitions, lemmas, propositions, theorems, and corollaries in `main.tex` (980 compiled lines up to `\end{document}`; un-`\input`ed `archive.tex` excluded) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero external megatheorem axioms. All paper-specific declarations live inside `namespace Papers.arxiv_2111_07845`, built directly on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers (`SimpleGraph.metricDim`, `SimpleGraph.zeroForcingNumber`, `SimpleGraph.cyclomaticNumber`, `SimpleGraph.IsUnicyclic`, `SimpleGraph.IsCactus`, `SimpleGraph.SpanningTree`). The Eroh–Kang–Yi Cycle-Rank Conjecture (``) is formalized as a `Prop` predicate `SimpleGraph.CycleRankConjecture` in `PaperLib/Combinatorics/SimpleGraph/CycleRankConjecture.lean`, and open questions `` and `` are formalized as `Prop` predicates in `Papers/arxiv_2111_07845/SpanningTreeQuestions.lean`.
 
-Two minor statement discrepancies in `arXiv:2111.07845v1` (`P_1` for the lower bound `L(G) ≤ \dim(G)`, and the omission of path graphs in ``) together with formal proof notes are documented with Lean counterexamples in `## Formalization Notes`.
+Two minor statement discrepancies in `arXiv:2111.07845v2` (`P_1` for the lower bound `L(G) ≤ \dim(G)`, and the omission of path graphs in ``) together with formal proof notes are documented with Lean counterexamples in `## Formalization Notes`.
 
 ## Module & Theorem Correspondence
 
-| Source Reference (`arXiv:2111.07845v1`) | Lean Declaration(s) | Module |
+| Source Reference (`arXiv:2111.07845v2`) | Lean Declaration(s) | Module |
 |:--- |:--- |:--- |
 | Section 2.2, `` | `IsMajorVertex`, `IsTerminalOf`, `terminalDegree`, `sigmaParam`, `exParam`, `IsPathGraph`, `lowerBoundL` | `Papers/arxiv_2111_07845/LowerBoundDefs.lean` |
 | Lemma `` | `lowerBoundL_le_metricDim` (`[Nontrivial V]`), `lowerBoundL_le_zeroForcingNumber`, `pathGraph_one_counterexample_lowerbound` | `Papers/arxiv_2111_07845/LowerBoundEdge.lean` |

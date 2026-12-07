@@ -1,13 +1,15 @@
 # Formalization of `arXiv:2110.02191`
 
-Lean 4 formalization of *"Upper bound on the rate of convergence and truncation bound for non-homogeneous birth and death processes on $\mathbb{Z}$"* (`arXiv:2110.02191v1`, compiled source `srzk_2021_10_15.tex`, dated 2021-10-15).
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of *"Upper bound on the rate of convergence and truncation bound for non-homogeneous birth and death processes on $\mathbb{Z}$"* (`arXiv:2110.02191v4`, compiled source `srzk_2021_10_15.tex`, dated 2021-10-15).
 
 ## Source & Attribution
 
 - **Title**: *Upper bound on the rate of convergence and truncation bound for nonhomogeneous birth and death processes on $\mathbb{Z}$*
 - **Author(s)**: Yacov Satin, Rostislav Razumchik, Alexander Zeifman, Ivan Kovalev
 - **Copyright**: Copyright © 2021 Yacov Satin, Rostislav Razumchik, Alexander Zeifman, Ivan Kovalev (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.02191 (`arXiv:2110.02191v1`); arXiv math.PR (2021)
+- **Source**: https://arxiv.org/abs/2110.02191 (`arXiv:2110.02191v4`); arXiv math.PR (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the [Formalization Notes](#formalization-notes) below are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -46,7 +48,7 @@ All formal definitions, lemmas, theorems, corollaries, numerical examples, and s
 
 ## Formalization Notes
 
-All references below are to the compiled preprint source `srzk_2021_10_15.tex` (`arXiv:2110.02191v1`, dated 2021-10-15). Every discrepancy recorded here is witnessed by a compiling theorem on genuine $\ell^1(\mathbb{Z})$ probability distributions and `BilateralBDP` instances inside `namespace Papers.arxiv_2110_02191`.
+All references below are to the compiled preprint source `srzk_2021_10_15.tex` (`arXiv:2110.02191v4`, dated 2021-10-15). Every discrepancy recorded here is witnessed by a compiling theorem on genuine $\ell^1(\mathbb{Z})$ probability distributions and `BilateralBDP` instances inside `namespace Papers.arxiv_2110_02191`.
 
 ### 1. Sign Error in the Semicirculant Formal Power Series Product (L622)
 

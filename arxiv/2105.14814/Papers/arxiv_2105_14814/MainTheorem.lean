@@ -10,10 +10,11 @@ module
 -/
 
 public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
-public import Papers.arxiv_2105_14814.Preliminaries
+public import PaperLib.NumberTheory.ExponentialEquation.GaussianPowerSum
 
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.LinearCombination
+import Papers.arxiv_2105_14814.Preliminaries
 
 /-!
 # Terai's Conjecture When $b = m^2 - n^2$ Is a Product of Two Primes and $c \equiv 5 \pmod{8}$

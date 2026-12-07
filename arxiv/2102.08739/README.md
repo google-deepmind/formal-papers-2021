@@ -1,10 +1,12 @@
 # IRS-Assisted Wireless Powered NOMA: Do We Really Need Different Phase Shifts in DL and UL?
 
-Lean 4 formalization of Qingqing Wu, Xiaobo Zhou, and Robert Schober, *IRS-Assisted Wireless Powered NOMA: Do We Really Need Different Phase Shifts in DL and UL?* (`arXiv:2102.08739v1`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Qingqing Wu, Xiaobo Zhou, and Robert Schober, *IRS-Assisted Wireless Powered NOMA: Do We Really Need Different Phase Shifts in DL and UL?* (`arXiv:2102.08739v4`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-All references below are to the compiled LaTeX source `IRS_WPCN_NOMA2_two_column_arXive.tex` (`arXiv:2102.08739v1`).
+All references below are to the compiled LaTeX source `IRS_WPCN_NOMA2_two_column_arXive.tex` (`arXiv:2102.08739v4`).
 
 1. **Cascade channel vector conjugation (`Section II-A`, line 287, eq. `(1)`)**:
    - *Source statement*: Equation `(1)` equates $|h_{d,k}^H + \bm{h}_{r,k}^H \mathbf{\Theta}_0 \bm{g}|^2$ with $|h_{d,k}^H + \bm{q}_k^H \bm{v}_0|^2$ where $\mathbf{\Theta}_0 = \mathrm{diag}(\bm{v}_0)$ and $\bm{q}_k = \bm{h}_{r,k}^H \mathrm{diag}(\bm{g})$.
@@ -32,14 +34,14 @@ All references below are to the compiled LaTeX source `IRS_WPCN_NOMA2_two_column
 - **Title**: *IRS-Assisted Wireless Powered NOMA: Do We Really Need Different Phase Shifts in DL and UL?*
 - **Author(s)**: Qingqing Wu, Xiaobo Zhou, Robert Schober
 - **Copyright**: Copyright © 2021 Qingqing Wu, Xiaobo Zhou, Robert Schober (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.08739 (`arXiv:2102.08739v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2102.08739 (`arXiv:2102.08739v4`); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion README.md are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope & Overview
 
-This formalization covers all analytical definitions, optimization formulations, Proposition 1, the joint optimization (SCA/SDR) reformulations, the alternating optimization (AO) subproblems and convergence guarantees, and the analytical monotonicity properties from Sections II, III-A, III-B, III-C, IV-A, and IV-B of `arXiv:2102.08739v1`, using canonical `EuclideanSpace ℂ (Fin N)` and `Matrix` representations under standard Lean axioms. Monte Carlo numerical simulation curves in Sections IV-A and IV-B (`Figs. 3(a)–(c)`) are empirical plots rather than mathematical theorems and are outside the scope of formal proof. See `## Formalization Notes` for four verified minor statement discrepancies in `arXiv:2102.08739v1` together with counterexample witnesses and adjusted formulations.
+This formalization covers all analytical definitions, optimization formulations, Proposition 1, the joint optimization (SCA/SDR) reformulations, the alternating optimization (AO) subproblems and convergence guarantees, and the analytical monotonicity properties from Sections II, III-A, III-B, III-C, IV-A, and IV-B of `arXiv:2102.08739v4`, using canonical `EuclideanSpace ℂ (Fin N)` and `Matrix` representations under standard Lean axioms. Monte Carlo numerical simulation curves in Sections IV-A and IV-B (`Figs. 3(a)–(c)`) are empirical plots rather than mathematical theorems and are outside the scope of formal proof. See `## Formalization Notes` for four verified minor statement discrepancies in `arXiv:2102.08739v4` together with counterexample witnesses and adjusted formulations.
 
 ## Module Structure
 

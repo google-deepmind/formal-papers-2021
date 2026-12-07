@@ -1,5 +1,7 @@
 # Integral Bases and Invariant Vectors for Weil Representations (`arXiv:2106.03247`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Sections 1–5 of Shaul Zemel's *Integral Bases and Invariant Vectors for Weil Representations* inside `namespace Papers.arxiv_2106_03247`, built on canonical finite quadratic module, integral lattice, modular/metaplectic, and Weil representation carriers from `Mathlib`, `TauCeti`, and `PaperLib`.
 
 ## Formalization Notes
@@ -40,7 +42,7 @@ This note documents the three statement/proof discrepancies encountered while fo
 - **Title**: *Integral Bases and Invariant Vectors for Weil Representations*
 - **Author(s)**: Shaul Zemel
 - **Copyright**: Copyright © 2022 Shaul Zemel (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.03247 (`arXiv:2106.03247`); DOI: https://doi.org/10.1007/s40993-022-00413-x; Research in Number Theory
+- **Source**: https://arxiv.org/abs/2106.03247 (`arXiv:2106.03247v1`); DOI: https://doi.org/10.1007/s40993-022-00413-x; Research in Number Theory
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

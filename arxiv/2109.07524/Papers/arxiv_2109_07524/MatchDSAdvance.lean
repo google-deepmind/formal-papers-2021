@@ -61,30 +61,39 @@ structure MatchState (inst : BicliqueInstance nS nT) where
   /-- Exact accumulated balanced-BST node visits + step counter. -/
   visits : ℕ
 
-/-- Initial `MATCH` state constructed from `(inst, z, M)` (`main.tex:749, 758`). -/
-def MatchState.init (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ)
-    (M : Finset (LeftV nS nT × RightV nS nT)) : MatchState inst where
+/-- Initial `MATCH` state constructed from `(inst, z, mate)` using `O(1)` `mate.getL`
+(`main.tex:749, 758`). -/
+def MatchState.initWithMate (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ)
+    (mate : MateTable nS nT) : MatchState inst where
   trees k := (buildCliqueTree inst z k).1
   tree1 := (buildE1Tree inst z).1
   remIdx u := initIdxR inst u
   e1Failed _ := false
   markedR := ∅
   markedB := ∅
-  freeQueue := (allLeftV nS nT).filter fun u => decide (u ∉ matchedLeft M)
+  freeQueue := (allLeftV nS nT).filter fun u => (mate.getL u).isNone
   path := none
   paths := []
   visits := 0
 
 @[simp]
-theorem MatchState.init_visits (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ)
-    (M : Finset (LeftV nS nT × RightV nS nT)) : (MatchState.init inst z M).visits = 0 := by
-  rfl
+theorem MatchState.initWithMate_visits (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ)
+    (mate : MateTable nS nT) : (MatchState.initWithMate inst z mate).visits = 0 := by rfl
 
-/-- Subroutine `AUGMENTING_PATH(v)` (`main.tex:732`): marks `v` (deleting it from `T_1` or all
-`T_k` with `k ∈ I(v)`), and either emits the completed augmenting path (if `v` is free) or extends
-`P` to the matched partner `w ∈ R` of `v` (marking `w`). -/
-def markAndAdvance (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ)
-    (M : Finset (LeftV nS nT × RightV nS nT))
+/-- Initial `MATCH` state constructed from `(inst, z, M)` (`main.tex:749, 758`). -/
+def MatchState.init (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ)
+    (M : Finset (LeftV nS nT × RightV nS nT)) : MatchState inst :=
+  MatchState.initWithMate inst z (MateTable.ofMatching M)
+
+@[simp]
+theorem MatchState.init_visits (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ)
+    (M : Finset (LeftV nS nT × RightV nS nT)) : (MatchState.init inst z M).visits = 0 := by rfl
+
+/-- Subroutine `AUGMENTING_PATH(v)` (`main.tex:732`) using an `O(1)` `MateTable`: marks `v`
+(deleting it from `T_1` or all `T_k` with `k ∈ I(v)`), and either emits the completed augmenting
+path (if `v` is free) or extends `P` to the matched partner `w ∈ R` of `v` (marking `w`). -/
+def markAndAdvanceWithMate (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ)
+    (mate : MateTable nS nT)
     (st : MatchState inst) (u : LeftV nS nT) (revEdges : List (LeftV nS nT × RightV nS nT))
     (v : RightV nS nT) (extraVisits : ℕ) : MatchState inst :=
   let trees' := match v with
@@ -97,7 +106,7 @@ def markAndAdvance (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ)
     | Sum.inl v₀ => (eraseFromCliques inst z v₀ (initIdxB inst v₀) st.trees).2
     | Sum.inr u₀ => AVLTree.eraseVisits (e1Key inst z u₀) st.tree1 + 1
   let markedB' := insert v st.markedB
-  match matchPartner M v with
+  match mate.getR v with
   | none =>
     { st with
       trees := trees'
@@ -114,6 +123,13 @@ def markAndAdvance (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ)
       markedB := markedB'
       path := some (w, (u, v) :: revEdges)
       visits := st.visits + extraVisits + erVisits }
+
+/-- Subroutine `AUGMENTING_PATH(v)` (`main.tex:732`) parameterized by `M : Finset`. -/
+def markAndAdvance (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ)
+    (M : Finset (LeftV nS nT × RightV nS nT))
+    (st : MatchState inst) (u : LeftV nS nT) (revEdges : List (LeftV nS nT × RightV nS nT))
+    (v : RightV nS nT) (extraVisits : ℕ) : MatchState inst :=
+  markAndAdvanceWithMate inst z (MateTable.ofMatching M) st u revEdges v extraVisits
 
 /-- Backtrack the tip `r_τ` off the active DFS path `P` (`main.tex:729, 767, 771`). -/
 def backtrackPath (revEdges : List (LeftV nS nT × RightV nS nT)) :
@@ -160,8 +176,7 @@ theorem matchPotential_eq (inst : BicliqueInstance nS nT) (st : MatchState inst)
         3 * (Finset.univ \ st.markedB).card +
         (∑ u : Fin nS, (st.remIdx u).length) +
         (Finset.univ.filter fun v : Fin nT => st.e1Failed v = false).card +
-        activePathLen st := by
-  rfl
+        activePathLen st := by rfl
 
 /-- Left vertices appearing in the already-emitted augmenting paths `st.paths`. -/
 def usedL {inst : BicliqueInstance nS nT} (st : MatchState inst) : Finset (LeftV nS nT) :=
@@ -172,12 +187,10 @@ def usedR {inst : BicliqueInstance nS nT} (st : MatchState inst) : Finset (Right
   (st.paths.flatten.map Prod.snd).toFinset
 
 theorem usedL_eq {inst : BicliqueInstance nS nT} (st : MatchState inst) :
-    usedL st = (st.paths.flatten.map Prod.fst).toFinset := by
-  rfl
+    usedL st = (st.paths.flatten.map Prod.fst).toFinset := by rfl
 
 theorem usedR_eq {inst : BicliqueInstance nS nT} (st : MatchState inst) :
-    usedR st = (st.paths.flatten.map Prod.snd).toFinset := by
-  rfl
+    usedR st = (st.paths.flatten.map Prod.snd).toFinset := by rfl
 
 /-- Left vertices currently on the active DFS path `st.path`. -/
 def curL {inst : BicliqueInstance nS nT} (st : MatchState inst) : Finset (LeftV nS nT) :=
@@ -224,30 +237,29 @@ theorem matchBudget_eq (inst : BicliqueInstance nS nT) (st : MatchState inst) :
           (∑ u : Fin nS, (st.remIdx u).length) +
           (∑ v ∈ (Finset.univ.filter fun v : Fin nT => Sum.inl v ∉ st.markedB),
             (initIdxB inst v).length) +
-          (Finset.univ.filter fun v : Fin nT => st.e1Failed v = false).card) := by
-  rfl
+          (Finset.univ.filter fun v : Fin nT => st.e1Failed v = false).card) := by rfl
 
-theorem matchBudget_init_le (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ)
-    (M : Finset (LeftV nS nT × RightV nS nT)) :
-    matchBudget inst (MatchState.init inst z M) ≤
+theorem matchBudget_initWithMate_le (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ)
+    (mate : MateTable nS nT) :
+    matchBudget inst (MatchState.initWithMate inst z mate) ≤
       2 * (nS + nT) + matchTreeBound nS nT * (3 * (nS + nT) + inst.coverSize) := by
   rw [matchBudget_eq]
-  have hact : activePathLen (MatchState.init inst z M) = 0 := activePathLen_eq_zero rfl
-  have hfq : (MatchState.init inst z M).freeQueue.length ≤ nS + nT :=
+  have hact : activePathLen (MatchState.initWithMate inst z mate) = 0 := activePathLen_eq_zero rfl
+  have hfq : (MatchState.initWithMate inst z mate).freeQueue.length ≤ nS + nT :=
     (List.length_filter_le _ _).trans (by rw [length_allLeftV])
-  have hcardR : (Finset.univ \ (MatchState.init inst z M).markedR).card = nS + nT := by
-    simp [MatchState.init]
-  have hcardB : (Finset.univ \ (MatchState.init inst z M).markedB).card = nS + nT := by
-    simp [MatchState.init, add_comm]
+  have hcardR : (Finset.univ \ (MatchState.initWithMate inst z mate).markedR).card = nS + nT := by
+    simp [MatchState.initWithMate]
+  have hcardB : (Finset.univ \ (MatchState.initWithMate inst z mate).markedB).card = nS + nT := by
+    simp [MatchState.initWithMate, add_comm]
   have hfiltB :
       (Finset.univ.filter fun v : Fin nT =>
-        Sum.inl v ∉ (MatchState.init inst z M).markedB) = Finset.univ := by
-    ext v; simp [MatchState.init]
+        Sum.inl v ∉ (MatchState.initWithMate inst z mate).markedB) = Finset.univ := by
+    ext v; simp [MatchState.initWithMate]
   have hfiltE1 :
       (Finset.univ.filter fun v : Fin nT =>
-        (MatchState.init inst z M).e1Failed v = false).card = nT := by
-    simp [MatchState.init]
-  have hrem : ∑ u : Fin nS, ((MatchState.init inst z M).remIdx u).length =
+        (MatchState.initWithMate inst z mate).e1Failed v = false).card = nT := by
+    simp [MatchState.initWithMate]
+  have hrem : ∑ u : Fin nS, ((MatchState.initWithMate inst z mate).remIdx u).length =
       ∑ u : Fin nS, (initIdxR inst u).length := rfl
   rw [hact, hcardR, hcardB, hfiltB, hfiltE1, hrem]
   have hidx := sum_initIdx_eq_coverSize inst
@@ -258,6 +270,12 @@ theorem matchBudget_init_le (inst : BicliqueInstance nS nT) (z : RightV nS nT �
     apply Nat.mul_le_mul_left
     omega
   omega
+
+theorem matchBudget_init_le (inst : BicliqueInstance nS nT) (z : RightV nS nT → ℤ)
+    (M : Finset (LeftV nS nT × RightV nS nT)) :
+    matchBudget inst (MatchState.init inst z M) ≤
+      2 * (nS + nT) + matchTreeBound nS nT * (3 * (nS + nT) + inst.coverSize) :=
+  matchBudget_initWithMate_le inst z (MateTable.ofMatching M)
 
 end MatchStateAndOps
 
@@ -378,36 +396,43 @@ structure MatchInv (inst : BicliqueInstance nS nT)
     ∀ v, inst.graph (u, v) = true → y u + z v = inst.cost (u, v) + 1 →
       v ∈ st.markedB
 
-theorem matchInv_init (inst : BicliqueInstance nS nT)
+theorem matchInv_initWithMate (inst : BicliqueInstance nS nT)
     (y : LeftV nS nT → ℤ) (z : RightV nS nT → ℤ)
-    (M : Finset (LeftV nS nT × RightV nS nT)) :
-    MatchInv inst y z M (MatchState.init inst z M) where
+    {M : Finset (LeftV nS nT × RightV nS nT)} {mate : MateTable nS nT}
+    (hmate : IsMateTable M mate) :
+    MatchInv inst y z M (MatchState.initWithMate inst z mate) where
   trees_valid := valid_buildCliqueTree inst z
   trees_spec k := by
-    simp only [MatchState.init, elements_buildCliqueTree, Finset.notMem_empty, not_false_eq_true,
-      Finset.filter_true]
+    simp only [MatchState.initWithMate, elements_buildCliqueTree, Finset.notMem_empty,
+      not_false_eq_true, Finset.filter_true]
   tree1_valid := valid_buildE1Tree inst z
   tree1_spec := by
-    simp only [MatchState.init, elements_buildE1Tree, Finset.notMem_empty, not_false_eq_true,
-      Finset.filter_true]
+    simp only [MatchState.initWithMate, elements_buildE1Tree, Finset.notMem_empty,
+      not_false_eq_true, Finset.filter_true]
   freeQueue_complete u hu _ := by
-    simp only [MatchState.init, List.mem_filter, decide_eq_true_eq]
-    exact ⟨mem_allLeftV u, hu⟩
+    simp only [MatchState.initWithMate, List.mem_filter]
+    exact ⟨mem_allLeftV u, (hmate.isNone_getL_iff u).mpr hu⟩
   freeQueue_free u hu := by
-    simp only [MatchState.init, List.mem_filter, decide_eq_true_eq] at hu
-    exact hu.2
-  matched_mark_symm _ _ _ := by simp [MatchState.init]
-  marked_free_right _ hv := by simp [MatchState.init] at hv
-  paths_valid _ hp := by simp [MatchState.init] at hp
-  paths_nodup_left := by simp [MatchState.init]
-  paths_nodup_right := by simp [MatchState.init]
-  usedL_sub := by simp [usedL, MatchState.init]
-  usedR_sub := by simp [usedR, MatchState.init]
+    simp only [MatchState.initWithMate, List.mem_filter] at hu
+    exact (hmate.isNone_getL_iff u).mp hu.2
+  matched_mark_symm _ _ _ := by simp [MatchState.initWithMate]
+  marked_free_right _ hv := by simp [MatchState.initWithMate] at hv
+  paths_valid _ hp := by simp [MatchState.initWithMate] at hp
+  paths_nodup_left := by simp [MatchState.initWithMate]
+  paths_nodup_right := by simp [MatchState.initWithMate]
+  usedL_sub := by simp [usedL, MatchState.initWithMate]
+  usedR_sub := by simp [usedR, MatchState.initWithMate]
   active_inv := trivial
   remIdx_sub u k hk := mem_initIdxR.mp hk
   remIdx_exhausted u k hu hk := absurd (mem_initIdxR.mpr hu) hk
-  e1Failed_exhausted _ hv := by simp [MatchState.init] at hv
-  dead_closed _ hu := by simp [MatchState.init] at hu
+  e1Failed_exhausted _ hv := by simp [MatchState.initWithMate] at hv
+  dead_closed _ hu := by simp [MatchState.initWithMate] at hu
+
+theorem matchInv_init (inst : BicliqueInstance nS nT)
+    (y : LeftV nS nT → ℤ) (z : RightV nS nT → ℤ)
+    {M : Finset (LeftV nS nT × RightV nS nT)} (hM : IsMatching inst.graph M) :
+    MatchInv inst y z M (MatchState.init inst z M) :=
+  matchInv_initWithMate inst y z (isMateTable_ofMatching hM)
 
 theorem card_trees_le {inst : BicliqueInstance nS nT} {y : LeftV nS nT → ℤ}
     {z : RightV nS nT → ℤ} {M : Finset (LeftV nS nT × RightV nS nT)}
@@ -486,19 +511,20 @@ private theorem isAugmentingPath_of_active {inst : BicliqueInstance nS nT}
     · exact helig
     · exact (hact.rev_edges_eligible e he').2
 
-/-- Unified invariant, potential, and budget preservation theorem for `markAndAdvance`
+/-- Unified invariant, potential, and budget preservation theorem for `markAndAdvanceWithMate`
 (`AUGMENTING_PATH(v)`). -/
-theorem markAndAdvance_spec {inst : BicliqueInstance nS nT}
+theorem markAndAdvanceWithMate_spec {inst : BicliqueInstance nS nT}
     {y : LeftV nS nT → ℤ} {z : RightV nS nT → ℤ}
-    {M : Finset (LeftV nS nT × RightV nS nT)}
+    {M : Finset (LeftV nS nT × RightV nS nT)} {mate : MateTable nS nT}
     (hfeas : IsOneFeasible inst.graph inst.cost y z M)
+    (hmate : IsMateTable M mate)
     {st : MatchState inst} (hinv : MatchInv inst y z M st)
     {u : LeftV nS nT} {revEdges : List (LeftV nS nT × RightV nS nT)}
     (hpath : st.path = some (u, revEdges))
     {v : RightV nS nT} (hv_unmarked : v ∉ st.markedB)
     (hG : inst.graph (u, v) = true) (helig : y u + z v = inst.cost (u, v) + 1)
     {extraVisits : ℕ} (hextra : extraVisits ≤ matchTreeBound nS nT) :
-    let st' := markAndAdvance inst z M st u revEdges v extraVisits
+    let st' := markAndAdvanceWithMate inst z mate st u revEdges v extraVisits
     MatchInv inst y z M st' ∧
       matchPotential inst st' < matchPotential inst st ∧
       st'.visits + matchBudget inst st' ≤ st.visits + matchBudget inst st := by
@@ -631,9 +657,9 @@ theorem markAndAdvance_spec {inst : BicliqueInstance nS nT}
         omega
       rw [hfilt]
       omega
-  cases hmp : matchPartner M v with
+  cases hmp : mate.getR v with
   | none =>
-    have hv_free : v ∉ matchedRight M := matchPartner_none hmp
+    have hv_free : v ∉ matchedRight M := hmate.none_not_mem hmp
     have hst' : st' = { st with
         trees := trees'
         tree1 := tree1'
@@ -641,7 +667,7 @@ theorem markAndAdvance_spec {inst : BicliqueInstance nS nT}
         path := none
         paths := ((u, v) :: revEdges).reverse :: st.paths
         visits := st.visits + extraVisits + erVisits } := by
-      simp [st', markAndAdvance, hmp, trees', tree1', erVisits]
+      simp [st', markAndAdvanceWithMate, hmp, trees', tree1', erVisits]
     have hap : IsEligibleAugmentingPath inst y z M ((u, v) :: revEdges).reverse :=
       isAugmentingPath_of_active hact hv_unmarked hv_free hG helig
     have hnodupL : ((((u, v) :: revEdges).reverse :: st.paths).flatten.map Prod.fst).Nodup := by
@@ -751,7 +777,7 @@ theorem markAndAdvance_spec {inst : BicliqueInstance nS nT}
         rw [← hcardB]; ring
       nlinarith
   | some w =>
-    have hwv : (w, v) ∈ M := matchPartner_some hmp
+    have hwv : (w, v) ∈ M := hmate.some_mem hmp
     have hw_unmarked : w ∉ st.markedR := by
       intro hwm
       exact hv_unmarked ((hinv.matched_mark_symm w v hwv).mp hwm)
@@ -762,7 +788,7 @@ theorem markAndAdvance_spec {inst : BicliqueInstance nS nT}
         markedB := insert v st.markedB
         path := some (w, (u, v) :: revEdges)
         visits := st.visits + extraVisits + erVisits } := by
-      simp [st', markAndAdvance, hmp, trees', tree1', erVisits]
+      simp [st', markAndAdvanceWithMate, hmp, trees', tree1', erVisits]
     have hcardR : (Finset.univ \ insert w st.markedR).card + 1 =
         (Finset.univ \ st.markedR).card := by
       have hwmem : w ∈ Finset.univ \ st.markedR :=
@@ -887,6 +913,24 @@ theorem markAndAdvance_spec {inst : BicliqueInstance nS nT}
           2 * matchTreeBound nS nT * (Finset.univ \ st.markedB).card := by
         rw [← hcardB]; ring
       nlinarith
+
+/-- Compatibility wrapper for `markAndAdvance` using `MateTable.ofMatching M`. -/
+theorem markAndAdvance_spec {inst : BicliqueInstance nS nT}
+    {y : LeftV nS nT → ℤ} {z : RightV nS nT → ℤ}
+    {M : Finset (LeftV nS nT × RightV nS nT)}
+    (hfeas : IsOneFeasible inst.graph inst.cost y z M)
+    {st : MatchState inst} (hinv : MatchInv inst y z M st)
+    {u : LeftV nS nT} {revEdges : List (LeftV nS nT × RightV nS nT)}
+    (hpath : st.path = some (u, revEdges))
+    {v : RightV nS nT} (hv_unmarked : v ∉ st.markedB)
+    (hG : inst.graph (u, v) = true) (helig : y u + z v = inst.cost (u, v) + 1)
+    {extraVisits : ℕ} (hextra : extraVisits ≤ matchTreeBound nS nT) :
+    let st' := markAndAdvance inst z M st u revEdges v extraVisits
+    MatchInv inst y z M st' ∧
+      matchPotential inst st' < matchPotential inst st ∧
+      st'.visits + matchBudget inst st' ≤ st.visits + matchBudget inst st :=
+  markAndAdvanceWithMate_spec hfeas (isMateTable_ofMatching (isOneFeasible_iff.mp hfeas).1)
+    hinv hpath hv_unmarked hG helig hextra
 
 /-- Backtracking helper theorem: popping `u` from `st.path` when all eligible unmatched neighbors
 of `u` are already marked preserves `MatchInv`. -/

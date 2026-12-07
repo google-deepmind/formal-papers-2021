@@ -22,7 +22,8 @@ sources:
     year: 2021
     url: "https://arxiv.org/abs/2101.00608"
     source_category: "arxiv"
-    arxiv: "2101.00608v1"
+    arxiv: "2101.00608"
+    arxiv_version: "v1"
     doi: "10.1016/j.spa.2020.12.006"
 
 related_formalizations:

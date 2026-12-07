@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ari Pakman, Amin Nejatbakhsh, Dar Gilboa,
    Abdullah Makkeh, Luca Mazzucato, Michael Wibral, Elad Schneidman, "Estimating the Unique
-   Information of Continuous Variables", arXiv:2102.00218 (v1),
+   Information of Continuous Variables", arXiv:2102.00218 (v5),
    https://arxiv.org/abs/2102.00218. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -41,7 +41,7 @@ and Proposition 2 from Section 3.1 of Pakman et al., proved under standard Lean 
 
 ## Source correspondence
 
-* `arXiv:2102.00218v1`, `unique_info_camera_ready.tex:538-632`:
+* `arXiv:2102.00218v5`, `unique_info_camera_ready.tex:538-632`:
   * ``, ``–``, ``,
     `` (lines 540–584).
   * Proposition 2 and `` (lines 599–632).

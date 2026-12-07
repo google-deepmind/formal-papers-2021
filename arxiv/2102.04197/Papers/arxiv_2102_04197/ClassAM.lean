@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Michele Caprio, Andrea Aveni, Sayan
-   Mukherjee, "Concerning three classes of non-Diophantine arithmetics", arXiv:2102.04197 (v1),
+   Mukherjee, "Concerning three classes of non-Diophantine arithmetics", arXiv:2102.04197 (v3),
    https://arxiv.org/abs/2102.04197, DOI: https://doi.org/10.2140/involve.2022.15.763. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -22,7 +22,7 @@ import Mathlib.NumberTheory.Real.Irrational
 # Class $\{\mathbf{A}_M\}_{M \ge 1}$ of Non-Diophantine Prearithmetics
 
 Formalization of Section 2 and column 1 of Table 1 of Caprio, Aveni, and Mukherjee,
-*Concerning three classes of Non-Diophantine arithmetics* (`arXiv:2102.04197v1`,
+*Concerning three classes of Non-Diophantine arithmetics* (`arXiv:2102.04197v3`,
 `Template.tex`).
 
 ## Main declarations
@@ -73,7 +73,7 @@ Formalization of Section 2 and column 1 of Table 1 of Caprio, Aveni, and Mukherj
 
 ## Source correspondence
 
-`Template.tex` (`arXiv:2102.04197v1`):
+`Template.tex` (`arXiv:2102.04197v3`):
 - Section 2 (ll. 194–211): `Papers.arxiv_2102_04197.IsClassAMCarrier`,
   `Papers.arxiv_2102_04197.amAdd`, `Papers.arxiv_2102_04197.amMul`,
   `Papers.arxiv_2102_04197.prearithmeticAM`.
@@ -107,14 +107,14 @@ Formalization of Section 2 and column 1 of Table 1 of Caprio, Aveni, and Mukherj
 
 ## Formalization notes
 
-1. **Carrier characterization (``, ll. 233–248 of `arXiv:2102.04197v1`)**: Axioms
+1. **Carrier characterization (``, ll. 233–248 of `arXiv:2102.04197v3`)**: Axioms
    (i)–(iii) alone do not force $A_M = [0, M]$; `Papers.arxiv_2102_04197.rationalUnitIcc`
    satisfies `IsClassAMCarrier 1` while excluding $\sqrt{2}/2$. The proof implicitly uses closure
    under limits of infinite $\oplus$-series, which restores $A_M = [0, M]$ in
    `Papers.arxiv_2102_04197.eq_Icc_of_isClassAMCarrier_of_seriesClosed` (l. 243 also prints
    $mx^j$ in place of $mx^{j+1}$ in the recursive bound).
 2. **Semiring and multiplicative associativity statements (ll. 126, 166, 181, 250 of
-   `arXiv:2102.04197v1`)**:
+   `arXiv:2102.04197v3`)**:
    - Left distributivity of `amMul` over `amAdd` does not hold for any $M \ge 1$ ($a = 1/2$,
      $b = c = M$ gives $M/2 \neq M$), so no `Semiring` structure on `Set.Icc 0 M` realizes
      `amAdd` and `amMul` (`not_leftDistrib_am`, `not_exists_semiring_am`); subdistributivity

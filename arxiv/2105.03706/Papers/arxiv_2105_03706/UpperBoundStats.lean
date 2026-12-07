@@ -13,11 +13,13 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Probability.CDF
+public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.Probability.Independence.Basic
 public import Papers.arxiv_2105_03706.Defs
-public import Papers.arxiv_2105_03706.GaussianCdf
 
 import PaperLib.Probability.CentralLimitTheorem.BerryEsseen.SharpConstant
+import Papers.arxiv_2105_03706.GaussianCdf
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.Probability.IdentDistrib
@@ -1304,7 +1306,7 @@ private lemma sSup_abs_signed_block_sum_le_shevtsova {k n m : ℕ} (hn : 1 ≤ n
     _ ≤ (56 / 100 : ℝ) / √((m : ℝ) * (intVariance A / (n : ℝ) ^ 2)) := hconst
 
 /-- Shevtsova-constant (`0.56`) Berry–Esseen normal approximation for `sumRV`
-(Lemma 2.8): for `1 ≤ k`, `1 ≤ n`, `A ⊆ {1, ..., n}`, and `0 < intVariance A`, writing
+(Lemma 2.6): for `1 ≤ k`, `1 ≤ n`, `A ⊆ {1, ..., n}`, and `0 < intVariance A`, writing
 `δ = intVariance A / n^2`,
 `sSup_x |P{sumRV k A ≤ x} - Φ_{0, k δ n^2}(x)| ≤ (56 / 100) / √(k δ)`. -/
 theorem sSup_abs_sumRV_sub_cdf_gaussianReal_le_shevtsova {k n : ℕ} (hk : 1 ≤ k) (hn : 1 ≤ n)
@@ -1328,7 +1330,7 @@ theorem sSup_abs_sumRV_sub_cdf_gaussianReal_le_shevtsova {k n : ℕ} (hk : 1 ≤
     (Or.inl rfl)
 
 /-- Shevtsova-constant (`0.56`) Berry–Esseen normal approximation for `diffRV`
-(Lemma 2.8): for `2 ≤ k`, `1 ≤ n`, `A ⊆ {1, ..., n}`, and `0 < intVariance A`, writing
+(Lemma 2.6): for `2 ≤ k`, `1 ≤ n`, `A ⊆ {1, ..., n}`, and `0 < intVariance A`, writing
 `δ = intVariance A / n^2`,
 `sSup_x |P{diffRV k A ≤ x} - Φ_{0, k δ n^2}(x)| ≤ 4 * ((56 / 100) / √(⌊k/2⌋₊ δ))`. -/
 theorem sSup_abs_diffRV_sub_cdf_gaussianReal_le_shevtsova {k n : ℕ} (hk : 2 ≤ k) (hn : 1 ≤ n)

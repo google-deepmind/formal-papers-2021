@@ -1,5 +1,7 @@
 # Adaptive Projected SOR Algorithms for Nonnegative Quadratic Programming (`arXiv:2112.05311v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Yuto Miyatake and Tomohiro Sogabe, *"Adaptive projected SOR algorithms for nonnegative quadratic programming"* (`arXiv:2112.05311v2`, submitted 2021-12-09, revised 2024-09-09; source `main.tex`).
 
 ## Formalization Notes

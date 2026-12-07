@@ -23,7 +23,7 @@ import Mathlib.Probability.Distributions.Binomial
 # Block-Slicing Ternary Lower Bound (Theorem 1.1)
 
 Formalization of the Section 2 block-slicing proof of Theorem 1.1 in
-Dudek–Grytczuk–Ruciński, *Long twins in random words* (`arXiv:2112.14197v1`), parameterized over
+Dudek–Grytczuk–Ruciński, *Long twins in random words* (`arXiv:2112.14197v3`), parameterized over
 any block length `s > 0`:
 
 1. **Deterministic block slicing**: consecutive length-`s` block embeddings `ternaryBlockEmb`,
@@ -52,7 +52,7 @@ any block length `s > 0`:
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2112.14197v1`), Section 2
+- `main.tex` (`arXiv:2112.14197v3`), Section 2
   (`Computer assisted bound`, proof of Theorem 1.1 `\label{thm:0.4}`).
 
 ## Formalization Notes

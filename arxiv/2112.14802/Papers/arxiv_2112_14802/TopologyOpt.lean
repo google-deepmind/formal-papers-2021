@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Trung Pham, Christopher Hoyle,
    "Reliability-based topology optimization under random-field material model",
-   arXiv:2112.14802, https://arxiv.org/abs/2112.14802. Original paper copyright (c) 2021 the
+   arXiv:2112.14802v1, https://arxiv.org/abs/2112.14802. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -19,6 +19,8 @@ public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Measure.Real
 public import TauCeti.Probability.Distributions.Gaussian.Cdf
+
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
 # Deterministic and Reliability-Based Continuum Topology Optimization
@@ -44,7 +46,7 @@ monotonicity of optimal volume with respect to reliability target and Young's mo
   RIA formulations and monotonic dependence of optimal volume on reliability and Young's modulus.
 
 ## Source correspondence
-- `rbto.tex` (`arXiv:2112.14802`): DTO formulation, SIMP material
+- `rbto.tex` (`arXiv:2112.14802v1`): DTO formulation, SIMP material
   interpolation, density filter, RBTO RIA formulation, uniform CDF Young's modulus mapping, plane
   stress setting, and optimization monotonicity trends in reliability index and modulus upper bound.
 
@@ -158,14 +160,14 @@ theorem galerkinStiffness_voigtElasticBilinForm {Dof : Type*} [Fintype Dof] [Dec
     Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, Finset.mul_sum]
   rw [Finset.sum_comm]; simp only [Finset.sum_mul, mul_assoc]
 /-- Every Voigt element stiffness matrix `Bᵀ * C * B` is positive semidefinite when `C.PosDef`. -/
-theorem posSemidef_transpose_mul_mul_of_posDef {Dof : Type*} [Finite Dof]
+theorem posSemidef_transpose_mul_mul_of_posDef {Dof : Type*}
     (B : Matrix (Fin 3) Dof ℝ) {C : Matrix (Fin 3) (Fin 3) ℝ} (hC : C.PosDef) :
     (Bᵀ * C * B).PosSemidef := by
   simpa only [Matrix.conjTranspose_eq_transpose_of_trivial] using
     hC.posSemidef.conjTranspose_mul_mul_same B
 /-- Every isotropic plane-stress Voigt element stiffness matrix
 `Bᵀ * planeStressStiffness2D E₀ ν * B` is positive semidefinite for `E₀ > 0` and `-1 < ν < 1`. -/
-theorem posSemidef_transpose_mul_planeStressStiffness2D_mul {Dof : Type*} [Finite Dof]
+theorem posSemidef_transpose_mul_planeStressStiffness2D_mul {Dof : Type*}
     (B : Matrix (Fin 3) Dof ℝ) {E₀ ν : ℝ} (hE : 0 < E₀) (hν_lo : -1 < ν) (hν_hi : ν < 1) :
     (Bᵀ * Elasticity.planeStressStiffness2D E₀ ν * B).PosSemidef :=
   posSemidef_transpose_mul_mul_of_posDef B
@@ -305,6 +307,96 @@ theorem sum_q1CellUnitStiffness_eq_q1Stiffness2D (m : ℕ) (x₀ h : ℝ) :
   exact Finset.sum_congr rfl fun k _ ↦ Finset.sum_congr rfl fun l _ ↦ by
     simp [q1CellUnitStiffness_apply]
 
+private lemma poissonTridiagEigenvalue_two_val (k : Fin 2) :
+    poissonTridiagEigenvalue 2 k = if k = 0 then 1 else 3 := by
+  rw [poissonTridiagEigenvalue_apply]; fin_cases k
+  · rw [show Real.pi * ((0 : ℕ) + 1 : ℝ) / ((2 : ℕ) + 1 : ℝ) = Real.pi / 3 by ring,
+      Real.cos_pi_div_three]; norm_num
+  · rw [show Real.pi * ((1 : ℕ) + 1 : ℝ) / ((2 : ℕ) + 1 : ℝ) = Real.pi - Real.pi / 3 by ring,
+      Real.cos_pi_sub, Real.cos_pi_div_three]; norm_num
+
+private lemma massTridiagEigenvalue_two_val (k : Fin 2) :
+    massTridiagEigenvalue 2 k = if k = 0 then 5 else 3 := by
+  rw [massTridiagEigenvalue_apply]; fin_cases k
+  · rw [show Real.pi * ((0 : ℕ) + 1 : ℝ) / ((2 : ℕ) + 1 : ℝ) = Real.pi / 3 by ring,
+      Real.cos_pi_div_three]; norm_num
+  · rw [show Real.pi * ((1 : ℕ) + 1 : ℝ) / ((2 : ℕ) + 1 : ℝ) = Real.pi - Real.pi / 3 by ring,
+      Real.cos_pi_sub, Real.cos_pi_div_three]; norm_num
+
+/-- Exact spectrum of `q1Stiffness2D 2 1`: `5 / 3` at mode `(0, 0)` and `3` at the other three
+modes. -/
+theorem q1Stiffness2DEigenvalue_two_one (k : Fin 2 × Fin 2) :
+    q1Stiffness2DEigenvalue 2 1 k = if k = (0, 0) then 5 / 3 else 3 := by
+  rw [q1Stiffness2DEigenvalue_eq_of_ne_zero 2 one_ne_zero k,
+    poissonTridiagEigenvalue_two_val, poissonTridiagEigenvalue_two_val,
+    massTridiagEigenvalue_two_val, massTridiagEigenvalue_two_val]
+  rcases k with ⟨k₁, k₂⟩; fin_cases k₁ <;> fin_cases k₂ <;> norm_num
+
+private lemma inv_q1Stiffness2D_two_one_eq :
+    (Matrix.q1Stiffness2D 2 1)⁻¹ =
+      Matrix.dstMatrix2D 2 *
+        Matrix.diagonal (fun k ↦ (Matrix.q1Stiffness2DEigenvalue 2 1 k)⁻¹) *
+        Matrix.dstMatrix2D 2 := by
+  let S := Matrix.dstMatrix2D 2; let K := Matrix.q1Stiffness2D 2 1
+  let d := Matrix.q1Stiffness2DEigenvalue 2 1
+  have hK : K = S * Matrix.diagonal d * S := by
+    calc K = (S * S) * K * (S * S) := by rw [Matrix.dstMatrix2D_mul_self]; simp
+      _ = S * ((S * K * S) * S) := by
+          rw [Matrix.mul_assoc S S K, Matrix.mul_assoc S (S * K) (S * S),
+            ← Matrix.mul_assoc (S * K) S S]
+      _ = S * Matrix.diagonal d * S := by
+          rw [Matrix.dstMatrix2D_mul_q1Stiffness2D_mul_dstMatrix2D 2 1, ← Matrix.mul_assoc]
+  refine Matrix.inv_eq_right_inv ?_
+  have hd : Matrix.diagonal d * Matrix.diagonal (fun k ↦ (d k)⁻¹) = 1 := by
+    rw [Matrix.diagonal_mul_diagonal]; ext i j; by_cases hij : i = j
+    · subst hij; simp only [Matrix.diagonal_apply_eq, Matrix.one_apply_eq]
+      exact mul_inv_cancel₀ (Matrix.q1Stiffness2DEigenvalue_pos 2 one_ne_zero i).ne'
+    · simp [hij]
+  calc K * (S * Matrix.diagonal (fun k ↦ (d k)⁻¹) * S)
+      = S * (Matrix.diagonal d * (Matrix.diagonal (fun k ↦ (d k)⁻¹) * S)) := by
+          rw [hK]; simp only [Matrix.mul_assoc]
+          rw [← Matrix.mul_assoc S S, Matrix.dstMatrix2D_mul_self, Matrix.one_mul]
+    _ = 1 := by
+          rw [← Matrix.mul_assoc (Matrix.diagonal d), hd, Matrix.one_mul,
+            Matrix.dstMatrix2D_mul_self]
+
+private lemma dotProduct_inv_q1Stiffness2D_two_one_spectral (f : Fin 2 × Fin 2 → ℝ) :
+    f ⬝ᵥ ((Matrix.q1Stiffness2D 2 1)⁻¹ *ᵥ f) =
+        ∑ k, (Matrix.q1Stiffness2DEigenvalue 2 1 k)⁻¹ * (Matrix.dstMatrix2D 2 *ᵥ f) k ^ 2 ∧
+      f ⬝ᵥ f = ∑ k, (Matrix.dstMatrix2D 2 *ᵥ f) k ^ 2 := by
+  let S := Matrix.dstMatrix2D 2
+  let Dinv := Matrix.diagonal (fun k ↦ (Matrix.q1Stiffness2DEigenvalue 2 1 k)⁻¹)
+  have hS_symm : Sᵀ = S := Matrix.transpose_dstMatrix2D 2
+  refine ⟨?_, ?_⟩
+  · have hmul : (S * Dinv * S) *ᵥ f = S *ᵥ (Dinv *ᵥ (S *ᵥ f)) := by
+      rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec]
+    rw [inv_q1Stiffness2D_two_one_eq, show S * Dinv * S = Matrix.dstMatrix2D 2 * Dinv * S from rfl,
+      hmul, dotProduct_mulVec, ← Matrix.mulVec_transpose, hS_symm]
+    simp only [Dinv, dotProduct, mulVec_diagonal, sq]
+    exact Finset.sum_congr rfl fun k _ ↦ by ring
+  · have hdot : (S *ᵥ f) ⬝ᵥ (S *ᵥ f) = f ⬝ᵥ f := by
+      rw [dotProduct_mulVec, ← Matrix.mulVec_transpose, hS_symm, Matrix.mulVec_mulVec,
+        Matrix.dstMatrix2D_mul_self, Matrix.one_mulVec]
+    simpa [dotProduct, sq] using hdot.symm
+
+/-- Spectral upper bound `f ⬝ᵥ ((q1Stiffness2D 2 1)⁻¹ *ᵥ f) ≤ (3 / 5) * (f ⬝ᵥ f)` on `Fin 2 ×
+Fin 2`. -/
+theorem dotProduct_inv_q1Stiffness2D_two_one_le (f : Fin 2 × Fin 2 → ℝ) :
+    f ⬝ᵥ ((Matrix.q1Stiffness2D 2 1)⁻¹ *ᵥ f) ≤ (3 / 5) * (f ⬝ᵥ f) := by
+  obtain ⟨hq, hn⟩ := dotProduct_inv_q1Stiffness2D_two_one_spectral f
+  rw [hq, hn, Finset.mul_sum]
+  refine Finset.sum_le_sum fun k _ ↦ mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
+  rw [q1Stiffness2DEigenvalue_two_one]; split_ifs <;> norm_num
+
+/-- Spectral lower bound `(1 / 3) * (f ⬝ᵥ f) ≤ f ⬝ᵥ ((q1Stiffness2D 2 1)⁻¹ *ᵥ f)` on `Fin 2 ×
+Fin 2`. -/
+theorem le_dotProduct_inv_q1Stiffness2D_two_one (f : Fin 2 × Fin 2 → ℝ) :
+    (1 / 3) * (f ⬝ᵥ f) ≤ f ⬝ᵥ ((Matrix.q1Stiffness2D 2 1)⁻¹ *ᵥ f) := by
+  obtain ⟨hq, hn⟩ := dotProduct_inv_q1Stiffness2D_two_one_spectral f
+  rw [hq, hn, Finset.mul_sum]
+  refine Finset.sum_le_sum fun k _ ↦ mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
+  rw [q1Stiffness2DEigenvalue_two_one]; split_ifs <;> norm_num
+
 end SimpMaterial
 
 /-! ### Assembled Finite-Element Stiffness, Equilibrium, Compliance, and Loewner Order -/
@@ -416,15 +508,16 @@ theorem meshVolume_mono (M : ElasticMesh Elem Dof) {ρ₁ ρ₂ : Elem → ℝ}
   Finset.sum_le_sum fun e _ ↦ mul_le_mul_of_nonneg_left (hρ e) (M.elemVol_pos e).le
 /-- Evaluation of `meshVolume` on a constant density field. -/
 @[simp] theorem meshVolume_const (M : ElasticMesh Elem Dof) (c : ℝ) :
-    meshVolume M (fun _ ↦ c) = (∑ e, M.elemVol e) * c := by simp [meshVolume_def, Finset.sum_mul]
+    meshVolume M (fun _ ↦ c) = (∑ e, M.elemVol e) * c := by
+  simp [meshVolume_def M, Finset.sum_mul]
 /-- Additivity of `meshVolume`. -/
 theorem meshVolume_add (M : ElasticMesh Elem Dof) (ρ₁ ρ₂ : Elem → ℝ) :
     meshVolume M (ρ₁ + ρ₂) = meshVolume M ρ₁ + meshVolume M ρ₂ := by
-  simp [meshVolume_def, mul_add, Finset.sum_add_distrib]
+  simp [meshVolume_def M, mul_add, Finset.sum_add_distrib]
 /-- Scalar homogeneity of `meshVolume`. -/
 theorem meshVolume_smul (M : ElasticMesh Elem Dof) (c : ℝ) (ρ : Elem → ℝ) :
     meshVolume M (c • ρ) = c * meshVolume M ρ := by
-  simp only [meshVolume_def, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+  simp only [meshVolume_def M, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
   exact Finset.sum_congr rfl fun e _ ↦ by ring
 /-- Volume fraction `meshVolume M ρ / ∑ e, M.elemVol e` of a design `ρ`. -/
 noncomputable def volumeFraction (M : ElasticMesh Elem Dof) (ρ : Elem → ℝ) : ℝ :=
@@ -513,8 +606,15 @@ theorem assembledStiffness_mono_modulus (M : ElasticMesh Elem Dof) {p : ℝ} (hp
 theorem assembledStiffness_one_convexComb (M : ElasticMesh Elem Dof) (t : ℝ) (ρ₁ ρ₂ E : Elem → ℝ) :
     assembledStiffness M 1 (fun e ↦ (1 - t) * ρ₁ e + t * ρ₂ e) E =
       (1 - t) • assembledStiffness M 1 ρ₁ E + t • assembledStiffness M 1 ρ₂ E := by
-  simp only [assembledStiffness_def, simpModulus_one_right, Finset.smul_sum,
+  simp only [assembledStiffness_def M, simpModulus_one_right, Finset.smul_sum,
     ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun e _ ↦ ?_; rw [smul_smul, smul_smul, ← add_smul]; congr 1; ring
+/-- Affinity of `assembledStiffness` in Young's modulus `E` for arbitrary penalization `p`. -/
+theorem assembledStiffness_modulus_convexComb (M : ElasticMesh Elem Dof) (p t : ℝ)
+    (ρ E₁ E₂ : Elem → ℝ) :
+    assembledStiffness M p ρ (fun e ↦ (1 - t) * E₁ e + t * E₂ e) =
+      (1 - t) • assembledStiffness M p ρ E₁ + t • assembledStiffness M p ρ E₂ := by
+  simp only [assembledStiffness_def M, simpModulus_def, Finset.smul_sum, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun e _ ↦ ?_; rw [smul_smul, smul_smul, ← add_smul]; congr 1; ring
 /-- Nodal equilibrium displacement vector `u(ρ, E) = K(ρ, E)⁻¹ f` for external load `f`. -/
 noncomputable def equilibriumDisp (M : ElasticMesh Elem Dof) (p : ℝ) (ρ E : Elem → ℝ)
@@ -548,12 +648,13 @@ theorem structuralCompliance_eq_quad (M : ElasticMesh Elem Dof) (p : ℝ) (ρ E 
 theorem structuralCompliance_nonneg (M : ElasticMesh Elem Dof) {p : ℝ} {ρ E : Elem → ℝ}
     (hK : (assembledStiffness M p ρ E).PosSemidef) (f : Dof → ℝ) :
     0 ≤ structuralCompliance M p ρ E f := by
-  simpa only [structuralCompliance_eq_quad, star_trivial] using hK.inv.dotProduct_mulVec_nonneg f
+  simpa only [structuralCompliance_eq_quad M, star_trivial] using
+    hK.inv.dotProduct_mulVec_nonneg f
 /-- Strict positivity of compliance for nonzero loads when `assembledStiffness` is PD. -/
 theorem structuralCompliance_pos (M : ElasticMesh Elem Dof) {p : ℝ} {ρ E : Elem → ℝ}
     (hK : (assembledStiffness M p ρ E).PosDef) {f : Dof → ℝ} (hf : f ≠ 0) :
     0 < structuralCompliance M p ρ E f := by
-  simpa only [structuralCompliance_eq_quad, star_trivial] using hK.inv.dotProduct_mulVec_pos hf
+  simpa only [structuralCompliance_eq_quad M, star_trivial] using hK.inv.dotProduct_mulVec_pos hf
 /-- Joint antitonicity of structural compliance in element density `ρ` and Young's modulus `E`. -/
 theorem structuralCompliance_antitone (M : ElasticMesh Elem Dof) {p : ℝ} (hp : 0 ≤ p)
     {ρ₁ ρ₂ E₁ E₂ : Elem → ℝ} (hK₁ : (assembledStiffness M p ρ₁ E₁).PosDef)
@@ -598,7 +699,7 @@ theorem convexOn_structuralCompliance_one (M : ElasticMesh Elem Dof) {ρmin Emin
 theorem equilibriumDisp_single_apply (M : ElasticMesh Elem Dof) (p : ℝ) (ρ E : Elem → ℝ)
     (i₀ : Dof) (c : ℝ) :
     equilibriumDisp M p ρ E (Pi.single i₀ c) i₀ = c * (assembledStiffness M p ρ E)⁻¹ i₀ i₀ := by
-  rw [equilibriumDisp_def, mulVec, dotProduct]
+  rw [equilibriumDisp_def M, mulVec, dotProduct]
   simp only [Pi.single_apply, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
   exact mul_comm _ c
 /-- For a nonzero point load `f = Pi.single i₀ c`, the loaded-DOF displacement equals
@@ -607,7 +708,7 @@ theorem equilibriumDisp_single_eq_inv_mul_compliance (M : ElasticMesh Elem Dof) 
     (ρ E : Elem → ℝ) (i₀ : Dof) {c : ℝ} (hc : c ≠ 0) :
     equilibriumDisp M p ρ E (Pi.single i₀ c) i₀ =
       c⁻¹ * structuralCompliance M p ρ E (Pi.single i₀ c) := by
-  rw [structuralCompliance_def, single_dotProduct, inv_mul_cancel_left₀ hc]
+  rw [structuralCompliance_def M, single_dotProduct, inv_mul_cancel_left₀ hc]
 /-- For a nonnegative single point load `Pi.single i₀ c`, the loaded-DOF equilibrium displacement
 is jointly antitone in element density `ρ` and Young's modulus `E`. -/
 theorem equilibriumDisp_single_antitone (M : ElasticMesh Elem Dof) {p : ℝ} (hp : 0 ≤ p)
@@ -623,6 +724,38 @@ theorem equilibriumDisp_single_antitone (M : ElasticMesh Elem Dof) {p : ℝ} (hp
     exact mul_le_mul_of_nonneg_left
       (structuralCompliance_antitone M hp hK₁ hρ₁ hρ hE₁ hE (Pi.single i₀ c))
       (inv_nonneg.mpr hc_pos.le)
+/-- Convexity of structural compliance in Young's modulus `E` on `{E | ∀ e, Emin ≤ E e}`. -/
+theorem convexOn_structuralCompliance_modulus (M : ElasticMesh Elem Dof) {p ρmin Emin : ℝ}
+    (hp : 0 ≤ p) (hρmin : 0 < ρmin) (hEmin : 0 < Emin) {ρ : Elem → ℝ} (hρ : ∀ e, ρmin ≤ ρ e)
+    (f : Dof → ℝ) :
+    ConvexOn ℝ {E : Elem → ℝ | ∀ e, Emin ≤ E e} (fun E ↦ structuralCompliance M p ρ E f) := by
+  refine ⟨fun E₁ hE₁ E₂ hE₂ a b ha hb hab e ↦ ?_, fun E₁ hE₁ E₂ hE₂ a b ha hb hab ↦ ?_⟩
+  · simpa only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] using by nlinarith [hE₁ e, hE₂ e]
+  · obtain rfl : a = 1 - b := by linarith
+    have hK₁ := assembledStiffness_posDef M hp hρmin hEmin hρ hE₁
+    have hK₂ := assembledStiffness_posDef M hp hρmin hEmin hρ hE₂
+    have haff : assembledStiffness M p ρ ((1 - b) • E₁ + b • E₂) =
+        (1 - b) • assembledStiffness M p ρ E₁ + b • assembledStiffness M p ρ E₂ :=
+      assembledStiffness_modulus_convexComb M p b ρ E₁ E₂
+    simpa only [structuralCompliance_eq_quad, haff, smul_eq_mul] using
+      (convexOn_dotProduct_inv_mulVec f).2 hK₁ hK₂ ha hb hab
+/-- Convexity of single-load equilibrium displacement in Young's modulus `E` on
+`{E | ∀ e, Emin ≤ E e}` for `0 ≤ c`. -/
+theorem convexOn_equilibriumDisp_single_modulus (M : ElasticMesh Elem Dof) {p ρmin Emin : ℝ}
+    (hp : 0 ≤ p) (hρmin : 0 < ρmin) (hEmin : 0 < Emin) {ρ : Elem → ℝ} (hρ : ∀ e, ρmin ≤ ρ e)
+    (dof₀ : Dof) {c : ℝ} (hc : 0 ≤ c) :
+    ConvexOn ℝ {E : Elem → ℝ | ∀ e, Emin ≤ E e}
+      (fun E ↦ equilibriumDisp M p ρ E (Pi.single dof₀ c) dof₀) := by
+  rcases eq_or_lt_of_le hc with rfl | hc_pos
+  · refine ⟨(convexOn_structuralCompliance_modulus M hp hρmin hEmin hρ 0).1,
+      fun E₁ _ E₂ _ a b _ _ _ ↦ ?_⟩
+    simp only [Pi.single_zero, equilibriumDisp_def, Matrix.mulVec_zero, Pi.zero_apply,
+      smul_eq_mul, mul_zero, add_zero, le_refl]
+  · have hconv := (convexOn_structuralCompliance_modulus M hp hρmin hEmin hρ
+      (Pi.single dof₀ c)).smul (inv_nonneg.mpr hc_pos.le)
+    refine ⟨hconv.1, fun E₁ hE₁ E₂ hE₂ a b ha hb hab ↦ ?_⟩
+    simpa only [equilibriumDisp_single_eq_inv_mul_compliance M p ρ _ dof₀ hc_pos.ne',
+      Pi.smul_apply, smul_eq_mul] using hconv.2 hE₁ hE₂ ha hb hab
 
 end MeshVolumeAndCompliance
 
@@ -792,7 +925,7 @@ def IsAdmissibleDensity {Elem : Type*} (ρmin : ℝ) (ρ : Elem → ℝ) : Prop 
 theorem isAdmissibleDensity_def {Elem : Type*} (ρmin : ℝ) (ρ : Elem → ℝ) :
     IsAdmissibleDensity ρmin ρ = ∀ e, ρmin ≤ ρ e ∧ ρ e ≤ 1 := by rfl
 /-- Characterization of `IsAdmissibleDensity`. -/
-@[simp, grind =] theorem isAdmissibleDensity_iff {Elem : Type*} (ρmin : ℝ) (ρ : Elem → ℝ) :
+theorem isAdmissibleDensity_iff {Elem : Type*} (ρmin : ℝ) (ρ : Elem → ℝ) :
     IsAdmissibleDensity ρmin ρ ↔ ∀ e, ρmin ≤ ρ e ∧ ρ e ≤ 1 := Iff.rfl
 /-- Constant fields inside `[ρmin, 1]` are admissible densities. -/
 theorem isAdmissibleDensity_const {Elem : Type*} {ρmin c : ℝ} (hlo : ρmin ≤ c) (hhi : c ≤ 1) :
@@ -833,12 +966,12 @@ theorem isDtoFeasible_def {m : ℕ} (M : ElasticMesh Elem Dof) (p ρmin : ℝ) (
         ∀ i : Fin m, equilibriumDisp M p ρ E f (dofIdx i) ≤ u0 i) :=
   by rfl
 /-- Characterization of `IsDtoFeasible`. -/
-@[simp, grind =] theorem isDtoFeasible_iff {m : ℕ} (M : ElasticMesh Elem Dof) (p ρmin : ℝ)
+theorem isDtoFeasible_iff {m : ℕ} (M : ElasticMesh Elem Dof) (p ρmin : ℝ)
     (E : Elem → ℝ) (f : Dof → ℝ) (dofIdx : Fin m → Dof) (u0 : Fin m → ℝ) (ρ : Elem → ℝ) :
     IsDtoFeasible M p ρmin E f dofIdx u0 ρ ↔
       0 < ρmin ∧ IsAdmissibleDensity ρmin ρ ∧ (assembledStiffness M p ρ E).PosDef ∧
         ∀ i : Fin m, equilibriumDisp M p ρ E f (dofIdx i) ≤ u0 i :=
-  Iff.rfl
+  by rfl
 /-- Convenience characterization of `IsDtoFeasible` under `0 ≤ p`, `0 < ρmin`, and `E ≥ Emin > 0`.
 -/
 theorem isDtoFeasible_iff_of_modulus_lower {m : ℕ} (M : ElasticMesh Elem Dof) {p ρmin Emin : ℝ}
@@ -887,14 +1020,14 @@ theorem isRbtoRiaFeasible_def {Ω : Type*} [MeasurableSpace Ω] {m : ℕ}
         ∀ i : Fin m, P.real {ω | dispLimitState M p (u0 i) (dofIdx i) f ρ (E ω) < 0} ≤ P0 i) :=
   by rfl
 /-- Characterization of `IsRbtoRiaFeasible`. -/
-@[simp, grind =] theorem isRbtoRiaFeasible_iff {Ω : Type*} [MeasurableSpace Ω] {m : ℕ}
+theorem isRbtoRiaFeasible_iff {Ω : Type*} [MeasurableSpace Ω] {m : ℕ}
     (M : ElasticMesh Elem Dof) (P : Measure Ω) (p ρmin : ℝ) (E : Ω → Elem → ℝ)
     (f : Dof → ℝ) (dofIdx : Fin m → Dof) (u0 P0 : Fin m → ℝ) (ρ : Elem → ℝ) :
     IsRbtoRiaFeasible M P p ρmin E f dofIdx u0 P0 ρ ↔
       0 < ρmin ∧ IsAdmissibleDensity ρmin ρ ∧
         (∀ ω, (assembledStiffness M p ρ (E ω)).PosDef) ∧
         ∀ i : Fin m, P.real {ω | dispLimitState M p (u0 i) (dofIdx i) f ρ (E ω) < 0} ≤ P0 i :=
-  Iff.rfl
+  by rfl
 /-- Convenience characterization of `IsRbtoRiaFeasible` under `0 ≤ p`, `0 < ρmin`, and uniform
 strictly positive modulus lower bound `0 < Emin ≤ E ω e`. -/
 theorem isRbtoRiaFeasible_iff_of_modulus_lower {Ω : Type*} [MeasurableSpace Ω] {m : ℕ}
@@ -1126,4 +1259,5 @@ theorem optimalDtoVolume_single_antitone_uniform_mean {M : ElasticMesh Elem Dof}
   optimalDtoVolume_single_antitone_modulus hp hρmin ha
     (fun _ ↦ by linarith) (fun _ ↦ by linarith) hdof hc hne
 end FormulationsAndMonotonicity
+
 end Papers.arxiv_2112_14802

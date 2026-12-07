@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Konstantinos Konstantinidis, Aditya
-   Ramamoorthy, "Aspis: Robust Detection for Distributed Learning", arXiv:2108.02416 (v1),
+   Ramamoorthy, "Aspis: Robust Detection for Distributed Learning", arXiv:2108.02416 (v3),
    https://arxiv.org/abs/2108.02416. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.Tactic.NormNum
 # Aspis Subset-Based Task Assignment and Distributed SGD Formulation
 
 This module formalizes the distributed training setup and subset-based task assignment policy of
-Aspis (`arXiv:2108.02416v1`, Sections 2 and 3):
+Aspis (`arXiv:2108.02416v3`, Sections 2 and 3):
 
 1. **Subset-based task assignment**: Given $K$ workers (`Fin K`) and redundancy $r$, each mini-batch
    is partitioned into $f = \binom{K}{r}$ disjoint files indexed bijectively by the $r$-subsets
@@ -53,7 +53,7 @@ Aspis (`arXiv:2108.02416v1`, Sections 2 and 3):
 
 ## Source correspondence
 
-From `mlsys_2022.tex` (`arXiv:2108.02416v1`):
+From `mlsys_2022.tex` (`arXiv:2108.02416v3`):
 
 - Section 2 (Eq. (1)): `empiricalLoss`, `trueFileGradient`, `vanillaSgdStep`,
   `sum_trueFileGradient_eq`, `vanillaSgdStep_eq_fileGradients`.

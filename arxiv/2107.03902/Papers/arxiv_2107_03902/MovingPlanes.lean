@@ -25,7 +25,7 @@ import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 # Section 2: Symmetry of Solutions via the Method of Moving Planes
 
 This module formalizes Section 2 (*Symmetry of solutions*, lines 198–390) of Yating Niu,
-*Liouville type theorem of integral equation with anisotropic structure* (`arXiv:2107.03902v1`),
+*Liouville type theorem of integral equation with anisotropic structure* (`arXiv:2107.03902v2`),
 under standard Lean axioms:
 
 - Reflection symmetries, positivity, and distance comparisons for the anisotropic Neumann Green's

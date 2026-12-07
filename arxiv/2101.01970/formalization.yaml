@@ -25,7 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2101.01970"
     source_category: "arxiv"
     arxiv: "2101.01970"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     doi: "10.1137/21m1391559"
 
 related_formalizations:

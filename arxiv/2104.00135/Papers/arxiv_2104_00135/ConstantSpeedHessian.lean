@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Amie Albrecht, Phil Howlett, Peter Pudney
    (compiled TeX header order: Phil Howlett, Peter Pudney, Amie Albrecht), "Optimal driving
    strategies for a fleet of trains on level track with prescribed intermediate signal times and
-   safe separation", arXiv:2104.00135v2, https://arxiv.org/abs/2104.00135.
+   safe separation", arXiv:2104.00135v4, https://arxiv.org/abs/2104.00135.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -34,7 +34,7 @@ This module formalizes the single-train tridiagonal Hessian, its exact analytic 
 the interior second partial derivatives of `trainConstSpeedCost`, its quadratic form and leading
 principal minors, strict convexity of the multi-train constant-speed fleet cost on the feasible
 timetable set, and the necessary and sufficient first-order optimality conditions from
-`arXiv:2104.00135v2` under standard Lean axioms:
+`arXiv:2104.00135v4` under standard Lean axioms:
 
 1. **Single-train curvature weights, tridiagonal Hessian, and principal minors**: concrete section
    curvature weights `sectionCurvatureWeight` (`sectionCurvatureWeight_pos`,
@@ -69,10 +69,11 @@ timetable set, and the necessary and sufficient first-order optimality condition
 
 ## Source correspondence
 
-* `tsft_arxiv_20220211.tex` (`arXiv:2104.00135v2`):
-  * ``, `` (lines 434–457): `sectionCurvatureWeight`,
-    `sectionCurvatureWeight_pos`, `sectionCurvatureWeight_pos_davisResistance`,
-    `singleTrainHessian`, `hasDerivAt_trainConstSpeedCost_signal`,
+* `tsft_arxiv_20220616.tex` (`arXiv:2104.00135v4`):
+  * §6, Eqs. (17), (19)–(20), and `P_i` / `det P_{i,r}` displays (lines 434–457):
+    `sectionCurvatureWeight`, `sectionCurvatureWeight_pos`,
+    `sectionCurvatureWeight_pos_davisResistance`, `singleTrainHessian`,
+    `hasDerivAt_trainConstSpeedCost_signal`,
     `hasDerivAt_deriv_trainConstSpeedCost_eq_singleTrainHessian`,
     `dotProduct_mulVec_singleTrainHessian`, `posDef_singleTrainHessian`, `leadingMinor`,
     `det_leadingMinor`, `det_leadingMinor_pos`, `erratum1_minor_counterexample`,
@@ -83,15 +84,16 @@ timetable set, and the necessary and sufficient first-order optimality condition
 
 ## Formalization Notes
 
-* `` (lines 452–456 of `arXiv:2104.00135v2`, `tsft_arxiv_20220211.tex`): the proof
-  writes the `r`-th leading principal minor of the `(n - 1) × (n - 1)` tridiagonal Hessian `P_i` as
-  a sum over `r`-element subsets `S ⊆ {1, …, n}` rather than `S ⊆ {1, …, r + 1}`. For `n = 3` and
-  `r = 1`, the `(1, 1)` entry is `β_1 + β_2` whereas summing over `1`-element subsets of
-  `{1, 2, 3}` gives `β_1 + β_2 + β_3` (`erratum1_minor_counterexample`); the sharp identity over
-  subsets of `Fin (r + 1)` is proved in `det_leadingMinor`.
+* Section 6 (lines 444–456 of `arXiv:2104.00135v4`, `tsft_arxiv_20220616.tex`): the text writes
+  `j = 1, …, n` and `P_i ∈ ℝ^{n × n}` on line 444 (rather than the `n - 1` free interior signal
+  times `j = 1, …, n - 1` and `(n - 1) × (n - 1)` matrix `P_i`), and on line 456 writes the `r`-th
+  leading principal minor of `P_i` as a sum over `r`-element subsets `S ⊆ {1, …, n}` rather than
+  `S ⊆ {1, …, r + 1}`. For `n = 3` and `r = 1`, the `(1, 1)` entry is `β_1 + β_2` whereas summing
+  over `1`-element subsets of `{1, 2, 3}` gives `β_1 + β_2 + β_3` (`erratum1_minor_counterexample`);
+  the sharp identity over subsets of `Fin (r + 1)` is proved in `det_leadingMinor`.
 -/
 
-@[expose] public section
+public section
 
 open scoped BigOperators Matrix
 
@@ -114,7 +116,7 @@ theorem sectionCurvatureWeight_def {n : ℕ} (P : TrackPartition n) (R : TrainRe
     sectionCurvatureWeight P R g j =
       (P.sectionLength j / (g j.succ - g j.castSucc)) *
         deriv R.psi (P.sectionLength j / (g j.succ - g j.castSucc)) /
-        (g j.succ - g j.castSucc) := rfl
+        (g j.succ - g j.castSucc) := by rfl
 
 /-- Strict positivity of `sectionCurvatureWeight P R g j` whenever `g` is strictly increasing and
 `deriv R.psi` is strictly positive at the section speed `W_j`. -/
@@ -125,7 +127,7 @@ theorem sectionCurvatureWeight_pos {n : ℕ} (P : TrackPartition n) (R : TrainRe
   have hdur : 0 < g j.succ - g j.castSucc := sub_pos.mpr (hg Fin.castSucc_lt_succ)
   have hW : 0 < P.sectionLength j / (g j.succ - g j.castSucc) :=
     div_pos (P.sectionLength_pos j) hdur
-  rw [sectionCurvatureWeight_def]
+  rw [sectionCurvatureWeight_def P R]
   exact div_pos (mul_pos hW hpsi) hdur
 
 private lemma hasDerivAt_davisResistance_psi (r₀ r₁ r₂ : ℝ) (hr₀ : 0 ≤ r₀) (hr₁ : 0 ≤ r₁)
@@ -171,7 +173,7 @@ theorem singleTrainHessian_apply {n : ℕ} (β : Fin n → ℝ) (k ℓ : Fin (n 
       if k = ℓ then β ⟨k.val, by omega⟩ + β ⟨k.val + 1, by omega⟩
       else if k.val + 1 = ℓ.val then -β ⟨k.val + 1, by omega⟩
       else if ℓ.val + 1 = k.val then -β ⟨ℓ.val + 1, by omega⟩
-      else 0 := rfl
+      else 0 := by rfl
 
 /-- Exact interior first partial derivative of `trainConstSpeedCost P R` with respect to interior
 signal time `g_{k+1}` (`2 ≤ n`, `StrictMono g`, `k : Fin (n - 1)`):
@@ -642,7 +644,7 @@ def leadingMinor {N : ℕ} (M : Matrix (Fin N) (Fin N) ℝ) (r : ℕ) (hr : r �
 /-- Unfolding lemma for `leadingMinor`. -/
 theorem leadingMinor_apply {N : ℕ} (M : Matrix (Fin N) (Fin N) ℝ) (r : ℕ) (hr : r ≤ N)
     (i j : Fin r) :
-    leadingMinor M r hr i j = M (Fin.castLE hr i) (Fin.castLE hr j) := rfl
+    leadingMinor M r hr i j = M (Fin.castLE hr i) (Fin.castLE hr j) := by rfl
 
 private lemma sum_powersetCard_compl (r : ℕ) (β : Fin (r + 1) → ℝ) :
     (∑ S ∈ (Finset.univ : Finset (Fin (r + 1))).powersetCard r, ∏ j ∈ S, β j) =
@@ -1050,8 +1052,9 @@ theorem hasDerivAt_fleetConstSpeedCost_update {m n : ℕ} (P : TrackPartition n)
           ∑ j : Fin n,
             if j.succ ∈ fleetScheduleIndexSet m n i k then
               (R i).psi (constSpeedSection P (fleetSchedule m n T h) i j) else 0))
-      (h k) :=
-  HasDerivAt.fun_sum fun i _ ↦ hasDerivAt_trainConstSpeedCost_update P (R i) T hn hh i k
+      (h k) := by
+  simp only [fleetConstSpeedCost_def]
+  exact HasDerivAt.fun_sum fun i _ ↦ hasDerivAt_trainConstSpeedCost_update P (R i) T hn hh i k
 
 /-- Vanishing of all coordinate partial derivatives of `fleetConstSpeedCost` at a feasible point
 `h₀ ∈ feasibleParamSet m n T` implies global optimality `IsMinOn` over `feasibleParamSet m n T`. -/

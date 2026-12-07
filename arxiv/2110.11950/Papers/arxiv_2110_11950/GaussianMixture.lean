@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Adel Javanmard and Mohammad Mehrabi, "Adversarial robustness for latent models: Revisiting the
-robust-standard accuracies tradeoff", arXiv:2110.11950 (v1), https://arxiv.org/abs/2110.11950.
+robust-standard accuracies tradeoff", arXiv:2110.11950 (v2), https://arxiv.org/abs/2110.11950.
 Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -27,7 +27,7 @@ import TauCeti.Probability.Distributions.Gaussian.Transforms
 
 This module formalizes Theorem `thm: Gaussian-mix` and its accompanying equal-singular-value
 `Example` from Adel Javanmard and Mohammad Mehrabi, *"Adversarial robustness for latent models:
-Revisiting the robust-standard accuracies tradeoff"* (`arXiv:2110.11950v1`), under standard Lean
+Revisiting the robust-standard accuracies tradeoff"* (`arXiv:2110.11950v2`), under standard Lean
 axioms:
 
 1. **Non-asymptotic boundary risk bounds** (`boundaryRisk_gmmBayes_le_pinv_norm`,

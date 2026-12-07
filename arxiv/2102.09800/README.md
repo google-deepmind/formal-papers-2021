@@ -1,20 +1,22 @@
-# Formalization of *A short characterization of the Octonions* (`arXiv:2102.09800v2`)
+# Formalization of *A short characterization of the Octonions* (`arXiv:2102.09800v4`)
 
-Lean 4 formalization of Erwin Kleinfeld and Yoav Segev, *A short characterization of the Octonions*, Communications in Algebra 49 (2021), 3922–3933 (`arXiv:2102.09800v2`).
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Erwin Kleinfeld and Yoav Segev, *A short characterization of the Octonions*, Communications in Algebra 49 (2021), 3922–3933 (`arXiv:2102.09800v4`).
 
 ## Source & Attribution
 
 - **Title**: *A short characterization of the Octonions*
 - **Author(s)**: Erwin Kleinfeld, Yoav Segev
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2102.09800 (`arXiv:2102.09800v2`); DOI: https://doi.org/10.1080/00927872.2021.1943425; Communications in Algebra
+- **Source**: https://arxiv.org/abs/2102.09800 (`arXiv:2102.09800v4`); DOI: https://doi.org/10.1080/00927872.2021.1943425; Communications in Algebra
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` (`## Formalization Notes`) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Module Map
 
-Every compiled definition, hypothesis, intermediate lemma, proposition, theorem, and counterexample remark in `main.tex` (`arXiv:2102.09800v2`) is formalized in `namespace Papers.arxiv_2102_09800` and exported through [`Papers/arxiv_2102_09800.lean`](Papers/arxiv_2102_09800/):
+Every compiled definition, hypothesis, intermediate lemma, proposition, theorem, and counterexample remark in `main.tex` (`arXiv:2102.09800v4`) is formalized in `namespace Papers.arxiv_2102_09800` and exported through [`Papers/arxiv_2102_09800.lean`](Papers/arxiv_2102_09800/):
 
 - [`Papers/arxiv_2102_09800/Defs.lean`](Papers/arxiv_2102_09800/Defs.lean):
   - Definitions 2.1 (`assoc`, `comm`, `commCenterSet`), Remark 3.4 zero-divisor predicates (`IsNotLeftZeroDivisor`, `IsNotRightZeroDivisor`, `IsNotZeroDivisor`), Section 3 Hypotheses `(A)` and `(B)` (`HypA`, `HypB`), and Hypotheses 1.2 `(H1)`–`(H3)`, `(T1)`–`(T2)` (`HypH1`, `HypH2`, `HypH3`, `HypH3Unital`, `HypT1`, `HypT2`).

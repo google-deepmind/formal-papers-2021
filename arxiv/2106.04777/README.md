@@ -1,5 +1,7 @@
 # A Reversible System Based on Hybrid Toggle Radius-4 Cellular Automata and Its Application as a Block Cipher
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of the mathematical definitions, algorithms, reversibility theorem, and graph-theoretic formal analysis of the Hybrid Cellular Automata (HCA) block cipher (`arXiv:2106.04777`).
 
 All mathematical results in Sections 3–6 are proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`, zero `axiom`, and zero megatheorem axioms. The empirical avalanche and NIST PRNG benchmark tables in Section 7 (`main.tex:630-736`), empirical sampling percentages in Table 1 (`main.tex:215-222`), and informal hardware cycle estimates (`main.tex:399, 749`) are experimental or informal evaluations outside formal proof scope.
@@ -9,7 +11,7 @@ All mathematical results in Sections 3–6 are proved unconditionally under stan
 - **Title**: *A reversible system based on hybrid toggle radius-4 cellular automata and its application as a block cipher*
 - **Author(s)**: Everton R. Lira, Heverton B. de Macêdo, Danielli A. Lima, Leonardo Alt, Gina M. B. Oliveira
 - **Copyright**: Copyright © 2021 Everton R. Lira, Heverton B. de Macêdo, Danielli A. Lima, Leonardo Alt, Gina M. B. Oliveira (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.04777 (`arXiv:2106.04777`); DOI: https://doi.org/10.1007/s11047-023-09941-6
+- **Source**: https://arxiv.org/abs/2106.04777 (`arXiv:2106.04777v1`); DOI: https://doi.org/10.1007/s11047-023-09941-6
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

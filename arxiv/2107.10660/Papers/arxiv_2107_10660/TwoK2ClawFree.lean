@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hany Ibrahim, "Characterisations for split
    graphs and unbalanced split graphs" (source metadata: "Characterizations for split graphs and
-   unbalanced split graphs"), arXiv:2107.10660v1, https://arxiv.org/abs/2107.10660. Original paper
+   unbalanced split graphs"), arXiv:2107.10660v2, https://arxiv.org/abs/2107.10660. Original paper
    copyright (c) 2021 Hany Ibrahim, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (Section 5 of CC BY
    4.0; see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,8 +18,8 @@ public import Papers.arxiv_2107_10660.SplitChar
 /-!
 # ($2K_2$, Claw)-Free Graphs with Independence Number at Least Three
 
-Complete formalization of Section 3 (`\label{Section: 2K2,claw free}`) of Hany Ibrahim's
-`arXiv:2107.10660v1`, including the cited Strong Perfect Graph Theorem characterization, the
+Complete formalization of Section 3 (`splitGraphs.tex:433-582`) of Hany Ibrahim's
+`arXiv:2107.10660v2`, including the cited Strong Perfect Graph Theorem characterization, the
 Brause–Randerath–Schiermeyer–Vumar perfection theorem, and the edge-contraction proof under
 standard Lean axioms that every finite connected ($2K_2$, claw)-free simple graph $G$ with
 $\alpha(G) \ge 3$ is split.
@@ -51,26 +51,24 @@ $\alpha(G) \ge 3$ is split.
 
 ## Source correspondence
 
-- Strong Perfect Graph Theorem (`splitGraphs.tex:437-439`, citing Chudnovsky–Robertson–Seymour–
-  Thomas 2006): `strongPerfectGraph_characterisation`.
-- `\label{Claim5: 2K2,claw-free characterisation}` through
-  `\label{Claim15: 2K2,claw-free characterisation}`:
+- Theorem 10 (Strong Perfect Graph Theorem, `splitGraphs.tex:437-439`, citing
+  Chudnovsky–Robertson–Seymour–Thomas 2006): `strongPerfectGraph_characterisation`.
+- Claims 12.5–12.15 in the proof of Theorem 12 (`splitGraphs.tex:477-558`):
   `claim5_2k2_claw` through `claim15_2k2_claw` (together with elementary $C_6$-freeness
   `isEmpty_cycleGraph_six_of_isEmpty_twoK2` and elementary $C_5$-freeness
-  `isEmpty_cycleGraph_five_of_isEmpty_twoK2_claw_three_le_indepNum` used in Claim 7).
-- `\label{Proposition: Proving 2K2,claw by using split graph edge contraction characterisation}`:
+  `isEmpty_cycleGraph_five_of_isEmpty_twoK2_claw_three_le_indepNum` used in Claim 12.7).
+- Theorem 12 (`splitGraphs.tex:446-448`):
   `isSplit_of_isEmpty_twoK2_claw_three_le_indepNum`,
   `isSplit_of_isEmpty_twoK2_isClawFree_three_le_indepNum`.
-- `\label{Theorem: brause}`:
+- Theorem 11 (`splitGraphs.tex:441-443`):
   `isPerfect_of_isEmpty_twoK2_claw_three_le_indepNum`,
   `isPerfect_of_isEmpty_twoK2_isClawFree_three_le_indepNum`.
 
 ## Formalization notes
 
-None. Claims 7–15 are stated inside the proof of
-`\label{Proposition: Proving 2K2,claw by using split graph edge contraction characterisation}` under
-the standing hypothesis that $G$ is connected (`G.Connected`), and Claim 10 tacitly takes `u` and
-`v` to be distinct outside vertices (`u ≠ v`).
+None. Claims 12.7–12.15 are stated inside the proof of Theorem 12 under the standing hypothesis
+that $G$ is connected (`G.Connected`), and Claim 12.10 tacitly takes `u` and `v` to be distinct
+outside vertices (`u ≠ v`).
 -/
 
 public section

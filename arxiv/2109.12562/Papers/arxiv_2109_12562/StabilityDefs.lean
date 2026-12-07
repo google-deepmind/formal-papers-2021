@@ -191,14 +191,14 @@ def IsUnstablePartition (net : WncsNetwork) (F : Fin net.M → Finset (Fin net.N
 lemma isUnstablePartition_def (net : WncsNetwork) :
     IsUnstablePartition net = fun F ↦
       (∀ m₁ m₂, m₁ ≠ m₂ → Disjoint (F m₁) (F m₂)) ∧
-        Finset.univ.biUnion F = unstablePlants net := by unfold IsUnstablePartition; rfl
+        Finset.univ.biUnion F = unstablePlants net := by rfl
 
 /-- Equivalence characterization for `IsUnstablePartition`. -/
 @[simp, grind =]
 lemma isUnstablePartition_iff (net : WncsNetwork) (F : Fin net.M → Finset (Fin net.N)) :
     IsUnstablePartition net F ↔
       (∀ m₁ m₂, m₁ ≠ m₂ → Disjoint (F m₁) (F m₂)) ∧
-        Finset.univ.biUnion F = unstablePlants net := by unfold IsUnstablePartition; rfl
+        Finset.univ.biUnion F = unstablePlants net := by rw [isUnstablePartition_def net]
 
 /-- Every `WncsNetwork` admits at least one partition of its unstable plants across
 frequencies. -/
@@ -357,7 +357,7 @@ lemma partitionKappa_def (net : WncsNetwork) :
       if h : (Finset.univ.filter fun m ↦ (F m).Nonempty).Nonempty then
         (Finset.univ.filter fun m ↦ (F m).Nonempty).sup' h fun m ↦
           blockRhoMax net (F m) * blockXiBarMax net m (F m)
-      else 0 := by unfold partitionKappa; rfl
+      else 0 := by rfl
 
 /-- Evaluation formula for `partitionKappa`. -/
 @[simp, grind =]
@@ -366,7 +366,7 @@ lemma partitionKappa_apply (net : WncsNetwork) (F : Fin net.M → Finset (Fin ne
       if h : (Finset.univ.filter fun m ↦ (F m).Nonempty).Nonempty then
         (Finset.univ.filter fun m ↦ (F m).Nonempty).sup' h fun m ↦
           blockRhoMax net (F m) * blockXiBarMax net m (F m)
-      else 0 := by unfold partitionKappa; rfl
+      else 0 := by rfl
 
 /-- `partitionKappa net F` is nonnegative. -/
 theorem partitionKappa_nonneg (net : WncsNetwork) (F : Fin net.M → Finset (Fin net.N)) :
@@ -402,8 +402,7 @@ lemma stabilityIndex_def : stabilityIndex = fun net ↦
 /-- Evaluation formula for `stabilityIndex`. -/
 @[simp, grind =]
 lemma stabilityIndex_apply (net : WncsNetwork) : stabilityIndex net =
-    (unstablePartitions net).inf' (unstablePartitions_nonempty net) (partitionKappa net) := by
-  unfold stabilityIndex; rfl
+    (unstablePartitions net).inf' (unstablePartitions_nonempty net) (partitionKappa net) := by rfl
 
 /-- The stabilizability index `stabilityIndex net` is nonnegative. -/
 theorem stabilityIndex_nonneg (net : WncsNetwork) : 0 ≤ stabilityIndex net := by
@@ -429,7 +428,7 @@ theorem stabilityIndex_lt_one_iff (net : WncsNetwork) :
     stabilityIndex net < 1 ↔
       ∃ F, IsUnstablePartition net F ∧
         ∀ m, (F m).Nonempty → blockRhoMax net (F m) * blockXiBarMax net m (F m) < 1 := by
-  rw [stabilityIndex_apply, Finset.inf'_lt_iff]
+  rw [stabilityIndex_apply net, Finset.inf'_lt_iff]
   refine exists_congr fun F ↦ ?_
   rw [mem_unstablePartitions]
   exact and_congr_right fun _ ↦ partitionKappa_lt_iff zero_lt_one

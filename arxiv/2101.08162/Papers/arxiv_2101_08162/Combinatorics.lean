@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: George Clark, Alex Gonye, Steven J Miller,
-   "Lessons from the German Tank Problem", arXiv:2101.08162 (v1),
+   "Lessons from the German Tank Problem", arXiv:2101.08162 (v2),
    https://arxiv.org/abs/2101.08162. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the combinatorial prerequisites and uniform sampling spaces from Section 2
 and Section 3 of Clark, Gonye, and Miller, *Lessons from the German Tank Problem*
-(`arXiv:2101.08162v1`).
+(`arXiv:2101.08162v2`).
 
 ## Main declarations
 

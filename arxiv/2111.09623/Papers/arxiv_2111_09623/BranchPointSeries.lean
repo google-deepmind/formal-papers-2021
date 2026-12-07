@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: R B Paris, "The asymptotic expansion of a
-   Mathieu-exponential series", arXiv:2111.09623 (v1), https://arxiv.org/abs/2111.09623. Original
+   Mathieu-exponential series", arXiv:2111.09623 (v2), https://arxiv.org/abs/2111.09623. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -41,7 +41,7 @@ and on the boundary circle $\|a\| = 1$.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2111.09623v1`):
+* `main.tex` (`arXiv:2111.09623v2`):
   - Section 2.1, lines 209–220 (``): `integral_pow_two_mul_div_one_sub_sq_rpow`,
     `hasSum_branchIntegralMinus_small`, `not_summable_complex_sin_div_sinh_of_one_le_norm`,
     `not_summable_branchIntegralMinus_series_of_one_lt_norm`,

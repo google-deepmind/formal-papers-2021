@@ -13,7 +13,7 @@ module
 public import Papers.arxiv_2103_02356.IHTAlgorithms
 
 /-!
-# RIP Bounds and Local Linear Convergence of IHT (`arXiv:2103.02356v1`)
+# RIP Bounds and Local Linear Convergence of IHT (`arXiv:2103.02356v2`)
 
 Formalizes the Restricted Isometry Property (RIP) on `\mathcal{M}_{k,s}`, the subspace
 spectral-norm bound `‖P_V (I - A^* A) P_V‖ ≤ δ_{r,t}`, local linear convergence of Algorithm 1
@@ -29,7 +29,7 @@ degenerate exact-isometry case `A^* A = I`, and a `3 × 2` boundary witness at
   `local_linear_convergence_iht_of_lt`, `local_linear_convergence_iht_of_adjoint_comp_eq_id`,
   `exists_local_convergence_iht_boundary_witness`.
 
-## Source correspondence (`main.tex`, `arXiv:2103.02356v1`)
+## Source correspondence (`main.tex`, `arXiv:2103.02356v2`)
 
 - RIP & Corollary 2.5 (`\label{cor: local convergence IHT}`, lines 338–372):
   `HasRowSparseLowRankRIP`, `norm_orthogonalProjection_sub_measAdjoint_comp_le_of_rip`,

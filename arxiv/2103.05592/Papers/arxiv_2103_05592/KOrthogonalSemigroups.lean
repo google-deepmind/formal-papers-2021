@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Virgilio P. Sison, Charles R. Repizo,
    "One-Sided $k$-Orthogonal Matrices Over Finite Semi-Local Rings And Their Codes",
-   arXiv:2103.05592 (v1), https://arxiv.org/abs/2103.05592. Original paper copyright (c) 2021
+   arXiv:2103.05592 (v2), https://arxiv.org/abs/2103.05592. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -28,7 +28,7 @@ import Mathlib.Tactic.FinCases
 # One-Sided $k$-Orthogonal Semigroups, Structure Theorems, and Concrete Examples
 
 This module formalizes the propositions, theorems, corollaries, remarks, and concrete examples of
-§2.1 (`main.tex:47-48`) and §3.1 (`main.tex:79-205`) of Sison and Repizo (`arXiv:2103.05592v1`),
+§2.1 (`main.tex:47-48`) and §3.1 (`main.tex:79-205`) of Sison and Repizo (`arXiv:2103.05592v2`),
 verified under standard Lean axioms.
 
 ## Main declarations

@@ -22,7 +22,7 @@ import TauCeti.Analysis.Analytic.Binomial
 
 Prefix multiset accumulation, multinomial and binomial distributions, Pascal-rule erratum
 verification, and the shifted negative binomial distribution for Bart Jacobs, *Urns & Tubes*
-(`arXiv:2110.02155v1`), covering Section 3.1, Section 4.1, and the
+(`arXiv:2110.02155v2`), covering Section 3.1, Section 4.1, and the
 negative binomial distribution of Section 8.
 
 ## Main declarations

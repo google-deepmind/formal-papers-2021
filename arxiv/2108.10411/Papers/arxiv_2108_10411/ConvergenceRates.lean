@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andreas Oslandsbotn, Zeljko Kereta,
    Valeriya Naumova, Yoav Freund, Alexander Cloninger, "StreaMRAK a Streaming Multi-Resolution
-   Adaptive Kernel Algorithm", arXiv:2108.10411 (v1), https://arxiv.org/abs/2108.10411. Original
+   Adaptive Kernel Algorithm", arXiv:2108.10411 (v2), https://arxiv.org/abs/2108.10411. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.LinearAlgebra.Matrix.Gershgorin
 This module formalizes the two-regime spectral convergence rate bounds for the full-KRR Laplacian
 pyramid (LP) estimator of Andreas Oslandsbotn, Željko Kereta, Valeriya Naumova, Yoav Freund, and
 Alexander Cloninger, *"StreaMRAK a Streaming Multi-Resolution Adaptive Kernel Algorithm"*
-(`arXiv:2108.10411v1`), under standard Lean axioms:
+(`arXiv:2108.10411v2`), under standard Lean axioms:
 
 1. **Dyadic Wendland separation-distance rate bounds and optimal resolution levels**: dyadic-level
    constants `wendlandLevelC1`, `wendlandLevelC2`, and `wendlandLevelBound`, exact specialization
@@ -63,7 +63,7 @@ Alexander Cloninger, *"StreaMRAK a Streaming Multi-Resolution Adaptive Kernel Al
 
 ## Source correspondence
 
-`manuscript.tex` and `Appendix.tex` (`arXiv:2108.10411v1`):
+`manuscript.tex` and `Appendix.tex` (`arXiv:2108.10411v2`):
 * Section 5.3, `Theorem 5.2`, `Eq. (5.4)` (`manuscript.tex:594-605`) & `Appendix C.2`
   (`Appendix.tex:214-235`): `wendlandLevelC1`, `wendlandLevelC2`, `wendlandLevelBound`,
   `wendland_bound_level_eq`, `wendland_gaussian_minEigenvalue_level_bound`,
@@ -82,7 +82,7 @@ Alexander Cloninger, *"StreaMRAK a Streaming Multi-Resolution Adaptive Kernel Al
 
 ## Formalization Notes
 
-Two discrepancies in `arXiv:2108.10411v1` Section 5.3 / Appendix C.2 are witnessed here (see
+Two discrepancies in `arXiv:2108.10411v2` Section 5.3 / Appendix C.2 are witnessed here (see
 `README.md#formalization-notes`, item 2):
 1. **Missing factor of $1/2$ in the exponent of Eq. (5.5)**: `Appendix.tex:309` uses the false
    inequality $\mathrm{e}^1 \ge 2^{1 + 1/\ln 2}$ (actually $2^{1 + 1/\ln 2} = 2\mathrm{e} >

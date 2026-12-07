@@ -20,7 +20,7 @@ public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 This module defines the finite-sample double-regularization (DRFit) optimization objective,
 class-constrained entropy weights, collapsed log-sum-exp loss, Algorithm 1 weight update operator,
 one-dimensional population logistic and weighted-logistic objectives, standing contamination and
-symmetry hypotheses, and multivariate Gaussian logistic/DRFit objectives from `arXiv:2112.08102v1`.
+symmetry hypotheses, and multivariate Gaussian logistic/DRFit objectives from `arXiv:2112.08102v2`.
 
 ## Main declarations
 

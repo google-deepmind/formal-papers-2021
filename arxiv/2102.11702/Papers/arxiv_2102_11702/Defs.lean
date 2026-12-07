@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 # Definitions for Lower Bounds on Corner-Free Sets
 
 This module defines the combinatorial and geometric objects used in Ben Green's lower bound for
-corner-free subsets of `[N]^2` (`arXiv:2102.11702v1`):
+corner-free subsets of `[N]^2` (`arXiv:2102.11702v2`):
 
 - **Corners in `ℤ²`**: `IsZCorner` and `IsZCornerFree` formalize corners `(x, y), (x + d, y),
   (x, y + d)` with `d ≠ 0` in `ℤ × ℤ`, together with `isZCorner_def`, `isZCorner_iff`,
@@ -67,7 +67,7 @@ corner-free subsets of `[N]^2` (`arXiv:2102.11702v1`):
 ## Source correspondence
 
 Corresponds to `main.tex`, Abstract and construction of `π` and
-`A_r` (`arXiv:2102.11702v1`).
+`A_r` (`arXiv:2102.11702v2`).
 
 ## Formalization Notes
 

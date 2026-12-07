@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Egor Lappo, Noah A. Rosenberg, "A lattice
    structure for ancestral configurations arising from the relationship between gene trees and
-   species trees", arXiv:2111.10456 (v1), https://arxiv.org/abs/2111.10456, DOI:
+   species trees", arXiv:2111.10456 (v3), https://arxiv.org/abs/2111.10456, DOI:
    https://doi.org/10.1016/j.dam.2023.09.033. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -18,7 +18,7 @@ public import Mathlib.Data.Nat.Factorial.DoubleFactorial
 
 This module formalizes Section 8 of Egor Lappo (Alimpiev) and Noah A.
 Rosenberg, *A lattice structure for ancestral configurations arising from the relationship between
-gene trees and species trees* (`arXiv:2111.10456v1`), under standard Lean axioms:
+gene trees and species trees* (`arXiv:2111.10456v3`), under standard Lean axioms:
 
 1. **Pseudocaterpillars**: $\mathcal{P}_n$, $(n, p)$-pseudocaterpillars,
    $D(\mathcal{P}_n) \simeq D(\mathcal{C}_{n-2}) \widehat{\square} I \simeq P_{n-2} \square
@@ -80,14 +80,14 @@ gene trees and species trees* (`arXiv:2111.10456v1`), under standard Lean axioms
 ## Formalization Notes
 
 1. **Section 8.4 (`\label{subsec:lodg2_ex}`, `main.tex` line
-   638)**: in `arXiv:2111.10456v1`, the root-configuration count for $\mathcal{M}_n$ is printed
+   638)**: in `arXiv:2111.10456v3`, the root-configuration count for $\mathcal{M}_n$ is printed
    with the labeled-history symbol as $h(\mathcal{M}_n) = 3 \cdot 2^n - 2$ instead of
    $c(\mathcal{M}_n) = 3 \cdot 2^n - 2$ (compare Table 6, line 648). As proved in
    `numMatchingAncestralConfigs_modLodgepoleTree`, `numLabeledHistories_modLodgepoleTree`, and
    `numLabeledHistories_modLodgepoleTree_ne_numConfigs`, $c(\mathcal{M}_n) = 3 \cdot 2^n - 2$
    whereas $h(\mathcal{M}_n) = (2n)!! \ne 3 \cdot 2^n - 2$ for every $n \ge 1$.
 2. **Section 8.5, Eq. 10 (`\label{eq:decomp_balances}`, `main.tex`
-   lines 721–723)**: in `arXiv:2111.10456v1`, the recursive decomposition for balanced trees is
+   lines 721–723)**: in `arXiv:2111.10456v3`, the recursive decomposition for balanced trees is
    printed with index $n$ on both sides as $D(\mathcal{B}_n) = D(\mathcal{B}_n) \widehat{\square}
    D(\mathcal{B}_n)$ instead of $D(\mathcal{B}_n) = D(\mathcal{B}_{n-1}) \widehat{\square}
    D(\mathcal{B}_{n-1})$ for $n \ge 2$. As proved in `not_iso_balancedTree_self_hatBox`,

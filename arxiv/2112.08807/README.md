@@ -1,16 +1,18 @@
 # On $d$-Panconnected Tournaments with Large Semidegrees (`arXiv:2112.08807`)
 
-Lean 4 formalization of Samvel Kh. Darbinyan and Gregory Z. Gutin, *"On $d$-panconnected tournaments with large semidegrees"*, `arXiv:2112.08807` (staged 2022-08-01 post-referee revision `arXiv:2112.08807v2`; published in *Discrete Mathematics*, DOI: https://doi.org/10.1016/j.disc.2022.112931).
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Samvel Kh. Darbinyan and Gregory Z. Gutin, *"On $d$-panconnected tournaments with large semidegrees"*, `arXiv:2112.08807` (staged 2022-08-01 post-referee revision `arXiv:2112.08807v1`; published in *Discrete Mathematics*, DOI: https://doi.org/10.1016/j.disc.2022.112931).
 
 ## Scope
 
 - **Axioms**: Every definition, lemma, proposition, theorem, corollary, remark, sharpness witness, and counterexample in `Papers.arxiv_2112_08807` and the companion `PaperLib.Combinatorics.Digraph` modules is proved completely under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with **zero** megatheorem axioms, **zero** conditional/conjecture hypotheses, and **zero** `sorry`s.
 - **Canonical carriers**: Stated directly on universe-polymorphic `Digraph V` carriers (`PaperLib.Combinatorics.Digraph.{Basic,DirectedPathCycle,Tournament,Panconnectivity,TournamentRegularity}`), including `Digraph.IsTournament`, `Digraph.IsRegularTournament`, `Digraph.IsAlmostRegularTournament`, `Digraph.irregularity`, `Digraph.HasDirectedPathOfLength`, `Digraph.HasDirectedCycleOfArc`, `Digraph.IsDStronglyPanconnected`, `Digraph.IsStronglyPanconnected`, `Digraph.IsDArcPancyclic`, and `Digraph.IsArcPancyclic`.
-- **Formalization notes**: Three minor statement discrepancies in `main.tex` (`arXiv:2112.08807v2`) are documented with compiling counterexamples in `## Formalization Notes`.
+- **Formalization notes**: Three minor statement discrepancies in `main.tex` (`arXiv:2112.08807v1`) are documented with compiling counterexamples in `## Formalization Notes`.
 
 ## Formalization Notes
 
-The notes below record three statement discrepancies encountered while formalizing the compiled source `main.tex` (Samvel Kh. Darbinyan and Gregory Z. Gutin, *"On $d$-panconnected tournaments with large semidegrees"*, `arXiv:2112.08807v2`, updated 2022-08-01; DOI `10.1016/j.disc.2022.112931`), together with their repaired Lean 4 formulations and compiling counterexamples on `Digraph` under standard Lean axioms. All three items apply to the staged `arXiv:2112.08807v2` source (`NOTICE` records `arXiv ID: 2112.08807` and `Publication Date: 2022-08-01`).
+The notes below record three statement discrepancies encountered while formalizing the compiled source `main.tex` (Samvel Kh. Darbinyan and Gregory Z. Gutin, *"On $d$-panconnected tournaments with large semidegrees"*, `arXiv:2112.08807v1`, updated 2022-08-01; DOI `10.1016/j.disc.2022.112931`), together with their repaired Lean 4 formulations and compiling counterexamples on `Digraph` under standard Lean axioms. All three items apply to the staged `arXiv:2112.08807v1` source (`NOTICE` records `arXiv ID: 2112.08807` and `Publication Date: 2022-08-01`).
 
 ### 1. Theorem 1.6 (`main.tex` L136–138) and Abstract `(b)` (`main.tex` L58): Exceptional Family `{G - S | G ∈ \cal G}` vs. `\cal G`
 
@@ -47,7 +49,7 @@ The notes below record three statement discrepancies encountered while formalizi
 - **Title**: *On d-panconnected tournaments with large semidegrees*
 - **Author(s)**: Samvel Kh. Darbinyan, Gregory Z. Gutin
 - **Copyright**: Copyright © 2022 Samvel Kh. Darbinyan, Gregory Z. Gutin (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.08807 (`arXiv:2112.08807`, staged 2022-08-01 revision `arXiv:2112.08807v2`); DOI: https://doi.org/10.1016/j.disc.2022.112931; Discrete Mathematics
+- **Source**: https://arxiv.org/abs/2112.08807 (`arXiv:2112.08807`, staged 2022-08-01 revision `arXiv:2112.08807v1`); DOI: https://doi.org/10.1016/j.disc.2022.112931; Discrete Mathematics
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

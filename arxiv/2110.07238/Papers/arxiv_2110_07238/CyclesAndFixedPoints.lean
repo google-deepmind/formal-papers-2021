@@ -22,7 +22,7 @@ import TauCeti.Analysis.Matrix.L2OpNorm
 
 This module formalizes cyclic subsequence convergence, Theorem 1(i)--(ii),
 and Remark 1 from Section 3.2 and Appendix A.2.1 of Mikhaeil, Monfared, and
-Durstewitz (`arXiv:2110.07238v1`) under standard Lean axioms:
+Durstewitz (`arXiv:2110.07238v3`) under standard Lean axioms:
 
 - **Cyclic subsequence convergence (`neurips_2022.tex` lines 1629--1651)**:
   `cyclic_orbit_tendsto_phase` and `cyclic_subsequence_convergence`, proving that every orbit in

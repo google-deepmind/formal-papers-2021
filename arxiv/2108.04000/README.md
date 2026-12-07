@@ -1,5 +1,7 @@
 # Efficient Algorithms for Collecting the Statistics of Large-Scale IP Address Data (`arXiv:2108.04000v3`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, data structures, sorting baselines,
 sparse-matrix IPv4 memory-mapping algorithms (`TLMB` and `SSMB`), multi-computer parallelization
 schemes, correctness theorems, and memory/time complexity bounds from Hui Liu, Yi Cao, Zehan Cai,

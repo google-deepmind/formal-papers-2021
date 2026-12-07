@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Qing Zhou, Songfeng Lu, "Hash function
-   based on controlled alternate quantum walks with memory", arXiv:2105.14788v1,
+   based on controlled alternate quantum walks with memory", arXiv:2105.14788v2,
    https://arxiv.org/abs/2105.14788. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ import TauCeti.Analysis.Matrix.EuclideanLin
 
 This module formalizes Section 2 (`main.tex:146-204`, Equations (1)–(8)) of Qing Zhou and
 Songfeng Lu, *Hash function based on controlled alternate quantum walks with memory*
-(`arXiv:2105.14788v1`).
+(`arXiv:2105.14788v2`).
 
 ## Main definitions
 

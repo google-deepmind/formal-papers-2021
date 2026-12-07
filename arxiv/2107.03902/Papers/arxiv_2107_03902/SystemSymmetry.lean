@@ -23,7 +23,7 @@ import Mathlib.Topology.Compactness.Compact
 
 This module formalizes the moving-plane start lemma, critical moving-plane parameter, and
 critical-plane symmetry lemma of Section 4 (*Integral system*, lines 740–789) of Yating Niu,
-*Liouville type theorem of integral equation with anisotropic structure* (`arXiv:2107.03902v1`),
+*Liouville type theorem of integral equation with anisotropic structure* (`arXiv:2107.03902v2`),
 under standard Lean axioms:
 
 - **Lemma 4.2** (`\label{lem5}`, `lemma_4_2_system_moving_plane_start`): starting the moving planes
@@ -51,7 +51,7 @@ all $\lambda \ge \lambda_0$, $w_\lambda(x) \ge w(x)$ and $z_\lambda(x) \ge z(x)$
 $x \in \Sigma_\lambda$, where $w = \text{anisotropicKelvin } b\, u$ and
 $z = \text{anisotropicKelvin } b\, v$.
 
-*Source correspondence*: Lemma 4.2 (`\label{lem5}`), lines 740–769 of `arXiv:2107.03902v1`. -/
+*Source correspondence*: Lemma 4.2 (`\label{lem5}`), lines 740–769 of `arXiv:2107.03902v2`. -/
 theorem lemma_4_2_system_moving_plane_start [NeZero n] (hn : 3 ≤ n) {b : ℝ} (hb : 0 < b)
     {f g : ℝ → ℝ} (hf : IsAdmissibleNonlinearity n b f) (hg : IsAdmissibleNonlinearity n b g)
     {u v : EuclideanSpace ℝ (Fin n) → ℝ}
@@ -728,7 +728,7 @@ $\lambda_1 = \text{systemMovingPlaneCritParam } w\, z$ is strictly positive, the
 $w(x) = w_{\lambda_1}(x)$ and $z(x) = z_{\lambda_1}(x)$ for all $x \in \Sigma_{\lambda_1}$, where
 $w = \text{anisotropicKelvin } b\, u$ and $z = \text{anisotropicKelvin } b\, v$.
 
-*Source correspondence*: Lemma 4.3 (`\label{lem6}`), lines 772–789 of `arXiv:2107.03902v1`. -/
+*Source correspondence*: Lemma 4.3 (`\label{lem6}`), lines 772–789 of `arXiv:2107.03902v2`. -/
 theorem lemma_4_3_system_critical_symmetry [NeZero n] (hn : 3 ≤ n) {b : ℝ} (hb : 0 < b)
     {f g : ℝ → ℝ} (hf : IsAdmissibleNonlinearity n b f) (hg : IsAdmissibleNonlinearity n b g)
     {u v : EuclideanSpace ℝ (Fin n) → ℝ}

@@ -24,12 +24,12 @@ import Mathlib.GroupTheory.Perm.Fin
 import TauCeti.Algebra.MvPolynomial.Equiv
 
 /-!
-# Alternating Polynomial Factorization and Cauchy–Binet Minors (`arXiv:2108.02528v1`)
+# Alternating Polynomial Factorization and Cauchy–Binet Minors (`arXiv:2108.02528v2`)
 
 This module formalizes Section 2 (symmetric and alternating polynomial preliminaries, Lemma 2 on
 Vandermonde factorization of alternating polynomials, and Theorem 3 on Cauchy–Binet minors together
 with its $k = 1$ and $k = n$ specializations) from Adam W. Marcus, *"A Determinantal Identity for
-the Permanent of a Rank 2 Matrix"* (`arXiv:2108.02528v1`), under standard Lean axioms.
+the Permanent of a Rank 2 Matrix"* (`arXiv:2108.02528v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -52,7 +52,7 @@ the Permanent of a Rank 2 Matrix"* (`arXiv:2108.02528v1`), under standard Lean a
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2108.02528v1`):
+* `main.tex` (`arXiv:2108.02528v2`):
   - Section 2.1 (`main.tex:185–223`): symmetric/alternating preliminaries, $e_k$, $p_k$.
   - Section 2.1, Lemma 2 (``, `main.tex:231–272`): Vandermonde factorization.
   - Section 2.2, Theorem 3 (``, `main.tex:289–307`): Cauchy–Binet and $k = 1, n$.

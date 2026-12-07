@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Photios A. Stavrou, Serkan Sarıtaş, Mikael
-   Skoglund, "Privacy signaling games with binary alphabets", arXiv:2111.05947 (v1),
+   Skoglund, "Privacy signaling games with binary alphabets", arXiv:2111.05947 (v2),
    https://arxiv.org/abs/2111.05947. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2111_05947.PureNash
 /-!
 # Numerical Examples, Non-Vacuity Benchmarks, and Counterexamples
 
-Instantiates the equilibrium theory of Stavrou, Sarıtaş, and Skoglund (`arXiv:2111.05947v1`) on
+Instantiates the equilibrium theory of Stavrou, Sarıtaş, and Skoglund (`arXiv:2111.05947v2`) on
 concrete non-degenerate priors under standard Lean axioms:
 
 - **Section IV benchmark (`sectionPriorEx`)**: $(a, b, c, d) = (0.3, 0.1, 0.2, 0.4)$, satisfying
@@ -58,8 +58,8 @@ concrete non-degenerate priors under standard Lean axioms:
 
 ## Source correspondence
 
-- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v1`), Section IV (lines 369–442, Figures 1–5).
-- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v1`), Section III, Theorems 3.1–3.2 and
+- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v2`), Section IV (lines 369–442, Figures 1–5).
+- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v2`), Section III, Theorems 3.1–3.2 and
   footnote on uniform priors (lines 336–358).
 -/
 

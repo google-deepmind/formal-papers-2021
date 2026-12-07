@@ -9,14 +9,14 @@ module
    authors is implied. See README.md.
 -/
 
-public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Distribution.TestFunction
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Papers.arxiv_2108_04522.Preliminaries
+public import Papers.arxiv_2108_04522.WeightedDeltaRemainder
 
-
+import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Mul
@@ -29,9 +29,10 @@ import TauCeti.Analysis.Calculus.Gradient
 # Gradient Remainder Inequalities on Orthant and Half-Space Domains
 
 This module formalizes the smooth test-function rescalings on the first orthant and the upper
-half-space, the intermediate superquadratic gradient-remainder inequalities for the orthant Hardy
-and Maz'ya inequalities, and the general weighted distributional-divergence remainder inequality in
-Lean with standard axioms for `arXiv:2108.04522v1`.
+half-space and the intermediate superquadratic gradient-remainder inequalities for the orthant Hardy
+and Maz'ya inequalities, and re-exports `weighted_delta_remainder_le` from
+`Papers.arxiv_2108_04522.WeightedDeltaRemainder`, in Lean with standard axioms for
+`arXiv:2108.04522v1`.
 
 ## Main declarations
 
@@ -43,7 +44,8 @@ Lean with standard axioms for `arXiv:2108.04522v1`.
   `Papers.arxiv_2108_04522.mazya_gradient_remainder_le`:
   smooth rescaling `ψ = (x_{n-1}² + xₙ²)^{1/(2p)} φ` on `Ω ⊆ ℝ_+^n` and intermediate weighted
   gradient-remainder inequality.
-* `Papers.arxiv_2108_04522.weighted_delta_remainder_le`:
+* `Papers.arxiv_2108_04522.weighted_delta_remainder_le` (re-exported from
+  `Papers.arxiv_2108_04522.WeightedDeltaRemainder`):
   weighted `|∇δ|^p / δ^p` lower bound for `∫_Ω W ‖∇ψ‖^p` under `-div(W |∇δ|^{p-2} δ^{2-p} ∇δ) ≥ 0`
   in the sense of distributions.
 
@@ -52,7 +54,7 @@ Lean with standard axioms for `arXiv:2108.04522v1`.
 * `main.tex`:
   * Section 3, Equation `(3.10)`: `orthantTestMul`, `orthant_hardy_gradient_remainder_le`.
   * Section 3, proof of Theorem 3.3 / Section 4, proof of Theorem 4.2:
-    `weighted_delta_remainder_le`.
+    `weighted_delta_remainder_le` (in `WeightedDeltaRemainder`).
   * Section 4, Equation `(4.7)`: `halfSpaceTestMul`, `mazya_gradient_remainder_le`.
 
 ## Formalization notes
@@ -1183,234 +1185,6 @@ theorem mazya_gradient_remainder_le {n : ℕ} [NeZero n] (hn : 2 ≤ n) {p : ℝ
     integral_add (hint_t1.const_mul _) (hint_t2.const_mul _),
     integral_const_mul, integral_const_mul] at hmono_int
   dsimp only [ψ, i₂] at hmono_int
-  linarith
-
-/-! ### General Weighted Distributional-Divergence Remainder Inequality -/
-
-private lemma contDiffOn_norm_grad_rpow_sub_two {n : ℕ} {p : ℝ} (hp : 2 ≤ p)
-    {Ω : Opens (EuclideanSpace ℝ (Fin n))} {δ : EuclideanSpace ℝ (Fin n) → ℝ}
-    (hδ_diff : ContDiffOn ℝ 2 δ Ω) :
-    ContinuousOn (fun x ↦ ‖∇ δ x‖ ^ (p - 2) • ∇ δ x) Ω := by
-  have hgrad_cont : ContinuousOn (∇ δ) Ω :=
-    ContinuousOn.comp
-      ((toDual ℝ (EuclideanSpace ℝ (Fin n))).symm.continuous.continuousOn)
-      (hδ_diff.continuousOn_fderiv_of_isOpen Ω.isOpen (by norm_num))
-      (Set.mapsTo_univ _ _)
-  rcases eq_or_lt_of_le hp with rfl | hgt
-  · refine ContinuousOn.congr hgrad_cont fun x _ ↦ ?_
-    simp
-  · have hp2 : 0 < p - 2 := sub_pos.mpr hgt
-    exact ((hgrad_cont.norm.rpow_const fun _ _ ↦ Or.inr hp2.le).smul hgrad_cont)
-
-/-- Weighted `|∇δ|ᵖ / δᵖ` remainder inequality on `Ω` for `2 ≤ p`: if `W ≥ 0` is continuous on `Ω`,
-`δ > 0` is `C²` on `Ω`, and `-div(W |∇δ|^{p-2} δ^{2-p} ∇δ) ≥ 0` in the sense of distributions on
-`Ω`, then `p⁻ᵖ ∫_Ω W (‖∇δ‖ᵖ / δᵖ) |ψ|ᵖ ≤ ∫_Ω W ‖∇ψ‖ᵖ` for every `ψ ∈ 𝓓(Ω, ℝ)`. -/
-theorem weighted_delta_remainder_le {n : ℕ} {p : ℝ} (hp : 2 ≤ p)
-    {Ω : Opens (EuclideanSpace ℝ (Fin n))} {W δ : EuclideanSpace ℝ (Fin n) → ℝ}
-    (hW_cont : ContinuousOn W Ω) (hW_nonneg : ∀ x ∈ Ω, 0 ≤ W x)
-    (hδ_diff : ContDiffOn ℝ 2 δ Ω) (hδ_pos : ∀ x ∈ Ω, 0 < δ x)
-    (hδ_div : HasNonnegNegDistributionalDiv Ω
-      (fun x ↦ (W x * (‖∇ δ x‖ ^ (p - 2) / δ x ^ (p - 2))) • ∇ δ x))
-    (ψ : 𝓓(Ω, ℝ)) :
-    (1 / p ^ p) * ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
-        W x * (‖∇ δ x‖ ^ p / δ x ^ p) * |ψ x| ^ p ≤
-      ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
-        W x * ‖∇ (ψ : EuclideanSpace ℝ (Fin n) → ℝ) x‖ ^ p := by
-  have hp0 : 0 < p := by linarith
-  have hp1 : 1 < p := by linarith
-  let V : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) :=
-    fun x ↦ (W x * (‖∇ δ x‖ ^ (p - 2) / δ x ^ (p - 2))) • ∇ δ x
-  let V' : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) :=
-    fun x ↦ p ^ (1 - p) • V x
-  have hV_cont : ContinuousOn V Ω := by
-    have hsc : ContinuousOn (fun x ↦ W x / δ x ^ (p - 2)) Ω :=
-      hW_cont.div (hδ_diff.continuousOn.rpow_const fun x hx ↦ Or.inl (hδ_pos x hx).ne')
-        fun x hx ↦ (Real.rpow_pos_of_pos (hδ_pos x hx) (p - 2)).ne'
-    have h1 : ContinuousOn (fun x ↦ (W x / δ x ^ (p - 2)) • (‖∇ δ x‖ ^ (p - 2) • ∇ δ x)) Ω :=
-      hsc.smul (contDiffOn_norm_grad_rpow_sub_two hp hδ_diff)
-    refine h1.congr fun x _ ↦ ?_
-    dsimp only [V]
-    rw [smul_smul]
-    congr 1; ring
-  let φ₁ : EuclideanSpace ℝ (Fin n) → ℝ :=
-    fun x ↦ @ite ℝ (x ∈ (Ω : Set (EuclideanSpace ℝ (Fin n))))
-      (Classical.propDecidable _) (δ x ^ (-1 / p) * ψ x) 0
-  have hφ₁_reg : ContDiff ℝ 2 φ₁ ∧ HasCompactSupport φ₁ ∧ tsupport φ₁ ⊆ Ω := by
-    have hδp : ContDiffOn ℝ (2 : ℕ∞) (fun x ↦ δ x ^ (-1 / p)) Ω := fun x hx ↦
-      ((hδ_diff.contDiffAt (Ω.isOpen.mem_nhds hx)).rpow_const_of_ne
-        (hδ_pos x hx).ne').contDiffWithinAt
-    exact testFunction_mul_contDiffOn hδp ψ
-  let f : EuclideanSpace ℝ (Fin n) → ℝ := fun x ↦ |φ₁ x| ^ p
-  have hf_diff : ContDiff ℝ 1 f := (contDiff_abs_rpow hp1).comp (hφ₁_reg.1.of_le (by simp))
-  have hf_supp : HasCompactSupport f :=
-    hφ₁_reg.2.1.mono fun x hx ↦ by
-      rw [Function.mem_support] at hx ⊢
-      intro h0; apply hx; simp [f, h0, Real.zero_rpow hp0.ne']
-  have hf_Ω : tsupport f ⊆ Ω := by
-    have hs : Function.support f ⊆ tsupport φ₁ := fun x hx ↦ by
-      by_contra hnot
-      apply hx
-      simp [f, image_eq_zero_of_notMem_tsupport hnot, Real.zero_rpow hp0.ne']
-    exact (closure_minimal hs (isClosed_tsupport _)).trans hφ₁_reg.2.2
-  have hV_nonneg :=
-    hδ_div.setIntegral_inner_gradient_nonneg_of_contDiff hV_cont hf_diff hf_supp hf_Ω
-      (fun x ↦ by dsimp only [f]; positivity)
-  have hV'_nonneg : 0 ≤ ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))), ⟪V' x, ∇ f x⟫_ℝ := by
-    have heq : ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))), ⟪V' x, ∇ f x⟫_ℝ =
-        p ^ (1 - p) * ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))), ⟪V x, ∇ f x⟫_ℝ := by
-      rw [← integral_const_mul]
-      refine setIntegral_congr_fun Ω.isOpen.measurableSet fun x _ ↦ ?_
-      dsimp only [V']
-      rw [real_inner_smul_left]
-    rw [heq]
-    exact mul_nonneg (Real.rpow_nonneg hp0.le _) hV_nonneg
-  have hpt : ∀ x ∈ (Ω : Set (EuclideanSpace ℝ (Fin n))),
-      (1 / p ^ p) * (W x * (‖∇ δ x‖ ^ p / δ x ^ p) * |ψ x| ^ p) + ⟪V' x, ∇ f x⟫_ℝ ≤
-        W x * ‖∇ (ψ : EuclideanSpace ℝ (Fin n) → ℝ) x‖ ^ p := by
-    intro x hxΩ
-    have hδp_x : 0 < δ x := hδ_pos x hxΩ
-    have hW_x : 0 ≤ W x := hW_nonneg x hxΩ
-    have hδ_at : DifferentiableAt ℝ δ x :=
-      (hδ_diff.contDiffAt (Ω.isOpen.mem_nhds hxΩ)).differentiableAt (by norm_num)
-    have hφ₁_eq : φ₁ =ᶠ[𝓝 x] fun y ↦ δ y ^ (-1 / p) * ψ y := by
-      filter_upwards [Ω.isOpen.mem_nhds hxΩ] with y hy
-      dsimp only [φ₁]
-      split_ifs; rfl
-    have hφ₁_at : DifferentiableAt ℝ φ₁ x :=
-      (hφ₁_reg.1.differentiable (by norm_num) x)
-    have hψ_eq : (ψ : EuclideanSpace ℝ (Fin n) → ℝ) =ᶠ[𝓝 x] fun y ↦ δ y ^ (1 / p) * φ₁ y := by
-      filter_upwards [Ω.isOpen.mem_nhds hxΩ] with y hy
-      have hy_pos : 0 < δ y := hδ_pos y hy
-      have hy_eq : φ₁ y = δ y ^ (-1 / p) * ψ y := by
-        dsimp only [φ₁]
-        split_ifs; rfl
-      rw [hy_eq, ← mul_assoc, ← Real.rpow_add hy_pos, show (1 / p + -1 / p : ℝ) = 0 by ring,
-        Real.rpow_zero, one_mul]
-    let w : EuclideanSpace ℝ (Fin n) → ℝ := fun y ↦ δ y ^ (1 / p)
-    have hw_grad : HasGradientAt w ((1 / p * δ x ^ (1 / p - 1)) • ∇ δ x) x :=
-      ((Real.hasStrictDerivAt_rpow_const_of_ne hδp_x.ne' (1 / p)).hasDerivAt).comp_hasGradientAt
-        hδ_at.hasGradientAt
-    have hψ_grad : ∇ (ψ : EuclideanSpace ℝ (Fin n) → ℝ) x =
-        ((1 / p * δ x ^ (1 / p - 1) * φ₁ x) • ∇ δ x) + w x • ∇ φ₁ x := by
-      have hprod := hasGradientAt_mul hw_grad hφ₁_at.hasGradientAt
-      rw [(hprod.congr_of_eventuallyEq hψ_eq).gradient, add_comm, smul_smul]
-      congr 2; ring
-    let a : EuclideanSpace ℝ (Fin n) := (1 / p * δ x ^ (1 / p - 1) * φ₁ x) • ∇ δ x
-    let b : EuclideanSpace ℝ (Fin n) := w x • ∇ φ₁ x
-    have hlind := lindqvist_norm_add_rpow_ge hp a b
-    have hdrop : ‖a‖ ^ p + p * ‖a‖ ^ (p - 2) * ⟪a, b⟫_ℝ ≤ ‖a + b‖ ^ p := by
-      have hb_nn : 0 ≤ ‖b‖ ^ p / ((2 : ℝ) ^ (p - 1) - 1) := by
-        have h1 : (1 : ℝ) < (2 : ℝ) ^ (p - 1) := by
-          have : (2 : ℝ) ^ (0 : ℝ) < (2 : ℝ) ^ (p - 1) :=
-            Real.rpow_lt_rpow_of_exponent_lt (by norm_num) (by linarith)
-          simpa using this
-        exact div_nonneg (Real.rpow_nonneg (norm_nonneg b) p) (by linarith)
-      linarith
-    have hφ₁_x : φ₁ x = δ x ^ (-1 / p) * ψ x := hφ₁_eq.eq_of_nhds
-    have ha_norm : ‖a‖ = (1 / p) * δ x ^ (-1 : ℝ) * |ψ x| * ‖∇ δ x‖ := by
-      dsimp [a]
-      rw [hφ₁_x, norm_smul, Real.norm_eq_abs, abs_mul, abs_mul, abs_mul,
-        abs_of_nonneg (by positivity), abs_of_nonneg (Real.rpow_nonneg hδp_x.le _),
-        abs_of_nonneg (Real.rpow_nonneg hδp_x.le _)]
-      have hδ_exp : δ x ^ (1 / p - 1) * δ x ^ (-1 / p) = δ x ^ (-1 : ℝ) := by
-        rw [← Real.rpow_add hδp_x]
-        congr 1; ring
-      calc 1 / p * δ x ^ (1 / p - 1) * (δ x ^ (-1 / p) * |ψ x|) * ‖∇ δ x‖
-          = (1 / p) * (δ x ^ (1 / p - 1) * δ x ^ (-1 / p)) * |ψ x| * ‖∇ δ x‖ := by ring
-        _ = (1 / p) * δ x ^ (-1 : ℝ) * |ψ x| * ‖∇ δ x‖ := by rw [hδ_exp]
-    have ha_p : ‖a‖ ^ p = (1 / p ^ p) * ((‖∇ δ x‖ ^ p / δ x ^ p) * |ψ x| ^ p) := by
-      rw [ha_norm, Real.mul_rpow (by positivity) (norm_nonneg _),
-        Real.mul_rpow (by positivity) (abs_nonneg _),
-        Real.mul_rpow (by positivity) (Real.rpow_nonneg hδp_x.le _),
-        ← Real.rpow_mul hδp_x.le, show (-1 : ℝ) * p = -p by ring,
-        Real.rpow_neg hδp_x.le, one_div, Real.inv_rpow hp0.le, div_eq_mul_inv]
-      ring
-    have hcross : W x * (p * ‖a‖ ^ (p - 2) * ⟪a, b⟫_ℝ) = ⟪V' x, ∇ f x⟫_ℝ := by
-      have hf_grad : ∇ f x = absRpowDeriv p (φ₁ x) • ∇ φ₁ x :=
-        gradient_abs_rpow hp1 hφ₁_at
-      rw [hf_grad]
-      dsimp [V', V, a, b]
-      rw [real_inner_smul_left, real_inner_smul_left, real_inner_smul_right,
-        real_inner_smul_left, real_inner_smul_right]
-      rcases eq_or_ne (ψ x) 0 with hψ0 | hψ_ne
-      · have hφ0 : φ₁ x = 0 := by rw [hφ₁_x, hψ0, mul_zero]
-        simp [hφ0, absRpowDeriv_zero]
-      · have hδ_exp : (δ x ^ (-1 : ℝ)) ^ (p - 2) * δ x ^ (1 / p - 1) * w x =
-            δ x ^ (-(p - 2)) * (δ x ^ (-1 / p)) ^ (p - 2) := by
-          dsimp [w]
-          rw [← Real.rpow_mul hδp_x.le, ← Real.rpow_mul hδp_x.le, ← Real.rpow_add hδp_x,
-            ← Real.rpow_add hδp_x, ← Real.rpow_add hδp_x]
-          congr 1; field_simp; ring
-        have hp_rw : p * (1 / p) ^ (p - 2) * (1 / p) = p * p ^ (1 - p) := by
-          rw [one_div, Real.inv_rpow hp0.le, ← Real.rpow_neg hp0.le, ← Real.rpow_neg_one p,
-            mul_assoc, ← Real.rpow_add hp0]
-          congr 2; ring
-        rw [absRpowDeriv_eq_of_two_le hp (φ₁ x), ha_norm,
-          Real.mul_rpow (by positivity) (norm_nonneg _),
-          Real.mul_rpow (by positivity) (abs_nonneg _),
-          Real.mul_rpow (by positivity) (Real.rpow_nonneg hδp_x.le _),
-          hφ₁_x, abs_mul, abs_of_nonneg (Real.rpow_nonneg hδp_x.le _),
-          Real.mul_rpow (Real.rpow_nonneg hδp_x.le _) (abs_nonneg _)]
-        have hpow_rw : δ x ^ (-(p - 2)) = (δ x ^ (p - 2))⁻¹ := Real.rpow_neg hδp_x.le _
-        calc W x * (p * ((1 / p) ^ (p - 2) * (δ x ^ (-1 : ℝ)) ^ (p - 2) * |ψ x| ^ (p - 2) *
-              ‖∇ δ x‖ ^ (p - 2)) * (1 / p * δ x ^ (1 / p - 1) * (δ x ^ (-1 / p) * ψ x) *
-              (w x * ⟪∇ δ x, ∇ φ₁ x⟫_ℝ)))
-            = (p * (1 / p) ^ (p - 2) * (1 / p)) * W x * ‖∇ δ x‖ ^ (p - 2) *
-                ((δ x ^ (-1 : ℝ)) ^ (p - 2) * δ x ^ (1 / p - 1) * w x) *
-                (|ψ x| ^ (p - 2) * (δ x ^ (-1 / p) * ψ x)) * ⟪∇ δ x, ∇ φ₁ x⟫_ℝ := by ring
-          _ = (p * p ^ (1 - p)) * W x * ‖∇ δ x‖ ^ (p - 2) *
-                (δ x ^ (-(p - 2)) * (δ x ^ (-1 / p)) ^ (p - 2)) *
-                (|ψ x| ^ (p - 2) * (δ x ^ (-1 / p) * ψ x)) * ⟪∇ δ x, ∇ φ₁ x⟫_ℝ := by
-              rw [hp_rw, hδ_exp]
-          _ = p ^ (1 - p) * (W x * (‖∇ δ x‖ ^ (p - 2) / δ x ^ (p - 2)) *
-                (p * ((δ x ^ (-1 / p)) ^ (p - 2) * |ψ x| ^ (p - 2)) * (δ x ^ (-1 / p) * ψ x) *
-                  ⟪∇ δ x, ∇ φ₁ x⟫_ℝ)) := by
-              rw [hpow_rw, div_eq_mul_inv]
-              ring
-    have hscal := mul_le_mul_of_nonneg_left hdrop hW_x
-    calc (1 / p ^ p) * (W x * (‖∇ δ x‖ ^ p / δ x ^ p) * |ψ x| ^ p) + ⟪V' x, ∇ f x⟫_ℝ
-        = W x * (‖a‖ ^ p + p * ‖a‖ ^ (p - 2) * ⟪a, b⟫_ℝ) := by
-          rw [mul_add, ← hcross, ha_p]; ring
-      _ ≤ W x * ‖a + b‖ ^ p := hscal
-      _ = W x * ‖∇ (ψ : EuclideanSpace ℝ (Fin n) → ℝ) x‖ ^ p := by rw [← hψ_grad]
-  have hint_lhs1 : IntegrableOn
-      (fun x ↦ W x * (‖∇ δ x‖ ^ p / δ x ^ p) * |ψ x| ^ p) Ω volume := by
-    refine integrableOn_of_continuousOn_support_subset_tsupport ?_ ψ.hasCompactSupport
-      ψ.tsupport_subset (fun x hx ↦ by simp [hx, Real.zero_rpow hp0.ne'])
-    have hgrad_cont : ContinuousOn (∇ δ) Ω :=
-      ContinuousOn.comp
-        ((toDual ℝ (EuclideanSpace ℝ (Fin n))).symm.continuous.continuousOn)
-        (hδ_diff.continuousOn_fderiv_of_isOpen Ω.isOpen (by norm_num))
-        (Set.mapsTo_univ _ _)
-    refine (hW_cont.mul ?_).mul
-      (ψ.contDiff.continuous.abs.rpow_const fun _ ↦ Or.inr hp0.le).continuousOn
-    refine (hgrad_cont.norm.rpow_const fun _ _ ↦ Or.inr hp0.le).div ?_
-      fun x hx ↦ (Real.rpow_pos_of_pos (hδ_pos x hx) p).ne'
-    exact hδ_diff.continuousOn.rpow_const fun x hx ↦ Or.inl (hδ_pos x hx).ne'
-  have hint_lhs2 : IntegrableOn (fun x ↦ ⟪V' x, ∇ f x⟫_ℝ) Ω volume :=
-    integrableOn_inner_gradient_of_continuousOn (hV_cont.const_smul (p ^ (1 - p)))
-      hf_diff hf_supp hf_Ω
-  have hint_rhs : IntegrableOn
-      (fun x ↦ W x * ‖∇ (ψ : EuclideanSpace ℝ (Fin n) → ℝ) x‖ ^ p) Ω volume :=
-    integrableOn_of_continuousOn_tsupport_subset
-      (hW_cont.mul
-        ((ψ.contDiff.of_le (by simp) |>.continuous_gradient one_ne_zero).norm.rpow_const
-          fun _ ↦ Or.inr hp0.le).continuousOn)
-      ((closure_minimal (fun x hx ↦ by
-        by_contra hnot
-        apply hx
-        simp [TauCeti.gradient_of_notMem_tsupport hnot, Real.zero_rpow hp0.ne'])
-        (isClosed_tsupport _)).trans ψ.tsupport_subset)
-      (ψ.hasCompactSupport.gradient.mono fun x hx ↦ by
-        rw [Function.mem_support] at hx ⊢
-        intro h0; apply hx; simp [h0, Real.zero_rpow hp0.ne'])
-  have hmono_int : ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
-      ((1 / p ^ p) * (W x * (‖∇ δ x‖ ^ p / δ x ^ p) * |ψ x| ^ p) + ⟪V' x, ∇ f x⟫_ℝ) ≤
-        ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
-          W x * ‖∇ (ψ : EuclideanSpace ℝ (Fin n) → ℝ) x‖ ^ p :=
-    setIntegral_mono_on ((hint_lhs1.const_mul (1 / p ^ p)).fun_add hint_lhs2) hint_rhs
-      Ω.isOpen.measurableSet hpt
-  rw [integral_add (hint_lhs1.const_mul _) hint_lhs2, integral_const_mul] at hmono_int
   linarith
 
 end Papers.arxiv_2108_04522

@@ -1,20 +1,22 @@
 # Quasirandom Graphs and the Pantograph Equation
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a Lean 4 formalization of the preprint:
 
-> Asaf Shapira and Mykhaylo Tyomkyn, *Quasirandom Graphs and the Pantograph Equation*, `arXiv:2101.08173v1` (2021-01-20).
+> Asaf Shapira and Mykhaylo Tyomkyn, *Quasirandom Graphs and the Pantograph Equation*, `arXiv:2101.08173v2` (2021-01-20).
 
-Every definition, example, proposition, lemma, and theorem of the compiled LaTeX source (`main.tex`, `arXiv:2101.08173v1`) is proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s, zero imported megatheorems, and zero open-conjecture hypotheses.
+Every definition, example, proposition, lemma, and theorem of the compiled LaTeX source (`main.tex`, `arXiv:2101.08173v2`) is proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s, zero imported megatheorems, and zero open-conjecture hypotheses.
 
 ## Source & Attribution
 
 - **Title**: *Quasirandom Graphs and the Pantograph Equation*
 - **Creators / Authors**: Asaf Shapira (School of Mathematics, Tel Aviv University, Israel) and Mykhaylo Tyomkyn (Department of Applied Mathematics, Charles University, Czech Republic)
-- **Source**: `arXiv:2101.08173v1` (2021-01-20), https://arxiv.org/abs/2101.08173
+- **Source**: `arXiv:2101.08173v2` (2021-01-20), https://arxiv.org/abs/2101.08173
 - **Copyright**: Copyright © 2021 Asaf Shapira and Mykhaylo Tyomkyn, retained under the source license.
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/ (full legal code: https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Disclaimer of Warranties**: Pursuant to Section 5 of CC BY 4.0, the licensed material is provided "as-is" and "as-available", without warranties of any kind.
-- **Modifications / Adaptation Notice**: The Lean 4 modules in `Papers/arxiv_2101_08173.lean` and `Papers/arxiv_2101_08173/*.lean`, together with `README.md`, constitute an AI-generated formalization adapted from the `arXiv:2101.08173v1` preprint, translating its definitions, examples, lemmas, and proofs into Lean 4 on `SimpleGraph`, `Polynomial`, `Measure`, and `Graphon` carriers.
+- **Modifications / Adaptation Notice**: The Lean 4 modules in `Papers/arxiv_2101_08173.lean` and `Papers/arxiv_2101_08173/*.lean`, together with `README.md`, constitute an AI-generated formalization adapted from the `arXiv:2101.08173v2` preprint, translating its definitions, examples, lemmas, and proofs into Lean 4 on `SimpleGraph`, `Polynomial`, `Measure`, and `Graphon` carriers.
 - **Non-Endorsement Notice**: No endorsement by, sponsorship by, or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope & Overview
@@ -31,7 +33,7 @@ Answering a question of P. Horn, Shapira and Tyomkyn prove that neither any fini
 
 ## Section-to-Module Mapping
 
-| Paper section (`arXiv:2101.08173v1`) | Source items | Lean module | Key declarations |
+| Paper section (`arXiv:2101.08173v2`) | Source items | Lean module | Key declarations |
 |:--- |:--- |:--- |:--- |
 | Section 1 | Autonomous & pantograph IVPs, Mahler's deformed exponential `` | `Papers/arxiv_2101_08173/FiniteCliques.lean`, `PaperLib/Analysis/ODE/Pantograph/{DeformedExp,PantographIVP}.lean` | `Papers.arxiv_2101_08173.autonomous_ode_unique_solution`, `Papers.arxiv_2101_08173.pantograph_ode_unique_solution`, `Papers.arxiv_2101_08173.realDeformedExp_one_eq_exp` |
 | Section 2 | Asymptotic copy counts, properties `(P1)`–`(P3)`, Theorem 1 (``), forcing families, $\{K_2, C_4\}$ | `Papers/arxiv_2101_08173/Quasirandom.lean`, `Papers/arxiv_2101_08173/Forcing.lean` | `Papers.arxiv_2101_08173.HasAsymptoticLabelledCopyCount`, `Papers.arxiv_2101_08173.chung_graham_wilson_tfae`, `Papers.arxiv_2101_08173.IsPQuasirandomSeq`, `Papers.arxiv_2101_08173.IsForcing`, `Papers.arxiv_2101_08173.isForcing_edgeAndFourCycleFamily` |

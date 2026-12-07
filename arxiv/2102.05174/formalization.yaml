@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2102.05174"
     source_category: "arxiv"
     arxiv: "2102.05174"
+    arxiv_version: "v3"
     doi: "10.22331/q-2022-02-02-640"
     language: "en"
     note: "Formalized from the January 31, 2022 manuscript (Quantum, accepted 2022-01-10, published 2022-02-02, DOI 10.22331/q-2022-02-02-640); arXiv open-access under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)."

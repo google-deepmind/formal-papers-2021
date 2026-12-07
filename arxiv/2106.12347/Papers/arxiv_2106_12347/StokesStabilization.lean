@@ -22,7 +22,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 /-!
 # Hilbert-Space Nitsche–Ghost–Skeleton Stabilization and Equal-Order Spline Well-Posedness
 
-Formalization of the discrete stabilized mixed Stokes system (Eq. `eq:weak_stokes` in
+Formalization of the discrete stabilized mixed Stokes system (Eqs. (45)–(46) in
 `2Dstokes.tex`, `3Dstokes.tex`, and `immersogeometric_formulation.tex` of `arXiv:2106.12347`):
 
 1. **Nitsche, ghost-penalty, and skeleton-penalty bilinear forms**:
@@ -67,7 +67,7 @@ Formalization of the discrete stabilized mixed Stokes system (Eq. `eq:weak_stoke
 
 ## Source correspondence
 
-Corresponds to the discrete weak formulation `\label{eq:weak_stokes}` in
+Corresponds to the discrete weak formulation (Eqs. (45)–(46)) in
 `chapters/2Dstokes.tex`,
 `chapters/3Dstokes.tex`, and
 `chapters/immersogeometric_formulation.tex`.
@@ -78,7 +78,7 @@ See `Papers.arxiv_2106_12347.StabilizedStokes` for the continuum Nitsche pressur
 coupling erratum in `2Dstokes.tex`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -90,7 +90,7 @@ open scoped InnerProductSpace RealInnerProductSpace Topology
 /-! ### 1. Bilinear Stabilization Forms and Nitsche–Ghost Coercivity -/
 
 /-- Continuous bilinear pairing `x, y ↦ ⟪L₁ x, L₂ y⟫_ℝ` induced by `L₁, L₂ : X →L[ℝ] Y`. -/
-def innerPairBilin {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+@[expose] def innerPairBilin {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] (L₁ L₂ : X →L[ℝ] Y) :
     X →L[ℝ] X →L[ℝ] ℝ :=
   (innerSL ℝ (E := Y)).bilinearComp L₁ L₂
@@ -117,7 +117,7 @@ variable {V Q Hs HD : Type*}
 
 /-- Abstract Hilbert-space Nitsche primal bilinear form:
 `a(u, v) = 2 μ ⟨E u, E v⟩ - 2 μ (⟨S_D u, T_D v⟩ + ⟨S_D v, T_D u⟩) + (μ β / h) ⟨T_D u, T_D v⟩`. -/
-def stokesNitschePrimalForm (μ β h : ℝ)
+@[expose] def stokesNitschePrimalForm (μ β h : ℝ)
     (E : V →L[ℝ] Hs) (S_D T_D : V →L[ℝ] HD) : V →L[ℝ] V →L[ℝ] ℝ :=
   (2 * μ) • innerPairBilin E E -
     (2 * μ) • (innerPairBilin S_D T_D + innerPairBilin T_D S_D) +
@@ -154,7 +154,7 @@ theorem stokesNitschePrimalForm_symm (μ β h : ℝ)
 /-- Velocity ghost-penalty stabilization form:
 `s_ghost(u, v) = ∑ F ∈ F_ghost, γ̃ μ h^(2 (k : ℤ) - 1) ⟨J_g F u, J_g F v⟩`, using integer
 exponentiation so that `k = 0` yields the `h⁻¹` scaling. -/
-def stokesGhostPenaltyForm {ιg : Type*} {Hg : ιg → Type*}
+@[expose] def stokesGhostPenaltyForm {ιg : Type*} {Hg : ιg → Type*}
     [∀ i, NormedAddCommGroup (Hg i)] [∀ i, InnerProductSpace ℝ (Hg i)]
     (μ γTilde h : ℝ) (k : ℕ) (Fghost : Finset ιg) (Jg : ∀ i, V →L[ℝ] Hg i) :
     V →L[ℝ] V →L[ℝ] ℝ :=
@@ -206,7 +206,7 @@ theorem stokesGhostPenaltyForm_self_nonneg {ιg : Type*} {Hg : ιg → Type*}
 
 /-- Pressure skeleton-penalty stabilization form:
 `s_skeleton(p, q) = ∑ F ∈ F_skel, γ μ⁻¹ h^(2 k + 1) ⟨J_s F p, J_s F q⟩`. -/
-def stokesSkeletonPenaltyForm {ιs : Type*} {Hsk : ιs → Type*}
+@[expose] def stokesSkeletonPenaltyForm {ιs : Type*} {Hsk : ιs → Type*}
     [∀ i, NormedAddCommGroup (Hsk i)] [∀ i, InnerProductSpace ℝ (Hsk i)]
     (μ γ h : ℝ) (k : ℕ) (Fskel : Finset ιs) (Js : ∀ i, Q →L[ℝ] Hsk i) :
     Q →L[ℝ] Q →L[ℝ] ℝ :=
@@ -382,7 +382,7 @@ theorem isCoercive_stokesNitscheGhostForm
 /-! ### 2. Boffi–Brezzi–Fortin and Coarse-Kernel Well-Posedness -/
 
 /-- Stabilized mixed Nitsche–ghost–skeleton Stokes bilinear form on `WithLp 2 (V × Q)`. -/
-def stokesStabilizedMixedForm (a_h : V →L[ℝ] V →L[ℝ] ℝ)
+@[expose] def stokesStabilizedMixedForm (a_h : V →L[ℝ] V →L[ℝ] ℝ)
     (b_h : Q →L[ℝ] V →L[ℝ] ℝ) (s_skel : Q →L[ℝ] Q →L[ℝ] ℝ) :
     WithLp 2 (V × Q) →L[ℝ] WithLp 2 (V × Q) →L[ℝ] ℝ :=
   perturbedSaddleForm a_h b_h s_skel 1
@@ -624,7 +624,7 @@ section SplineTwoCellWitness
 
 /-- Piecewise quadratic `C¹` spline on `[0, 2 h]` with interior knot `x = h`:
 `s(x) = c₀ + c₁ x + c₂ x² + c₃ max(0, x - h)²`. -/
-def spline2Cell (h : ℝ) (c : EuclideanSpace ℝ (Fin 4)) (x : ℝ) : ℝ :=
+@[expose] def spline2Cell (h : ℝ) (c : EuclideanSpace ℝ (Fin 4)) (x : ℝ) : ℝ :=
   c 0 + c 1 * x + c 2 * x ^ 2 + c 3 * (max 0 (x - h)) ^ 2
 
 /-- Definitional unfolding of `StabilizedStokes.spline2Cell`. -/
@@ -632,7 +632,7 @@ theorem spline2Cell_def (h : ℝ) (c : EuclideanSpace ℝ (Fin 4)) (x : ℝ) :
     spline2Cell h c x = c 0 + c 1 * x + c 2 * x ^ 2 + c 3 * (max 0 (x - h)) ^ 2 := rfl
 
 /-- First derivative `s'(x) = c₁ + 2 c₂ x + 2 c₃ max(0, x - h)` of `spline2Cell`. -/
-def spline2CellDeriv (h : ℝ) (c : EuclideanSpace ℝ (Fin 4)) (x : ℝ) : ℝ :=
+@[expose] def spline2CellDeriv (h : ℝ) (c : EuclideanSpace ℝ (Fin 4)) (x : ℝ) : ℝ :=
   c 1 + 2 * c 2 * x + 2 * c 3 * max 0 (x - h)
 
 /-- Definitional unfolding of `StabilizedStokes.spline2CellDeriv`. -/

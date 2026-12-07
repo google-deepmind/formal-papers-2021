@@ -1,12 +1,14 @@
-# Formalization of `arXiv:2111.02384v1`
+# Formalization of `arXiv:2111.02384v5`
 
-Lean 4 formalization of M. Mateljević and N. Mutavdžić, *"The Boundary Schwarz lemma for harmonic and pluriharmonic mappings and some generalisations"* (`arXiv:2111.02384v1`, source `SchNM_MM_Malay.tex`).
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of M. Mateljević and N. Mutavdžić, *"The Boundary Schwarz lemma for harmonic and pluriharmonic mappings and some generalisations"* (`arXiv:2111.02384v5`, source `SchNM_MM_Malay.tex`).
 
 **Scope and axioms**: All definitions, intermediate lemmas, main theorems, sharpness examples, and formalization note counterexamples from `SchNM_MM_Malay.tex` (lines 1–1276) are formalized inside `namespace Papers.arxiv_2111_02384` and proved **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and no additional axioms. Three compiled statement and formula discrepancies discovered during formalization are witnessed by explicit counterexample theorems and paired with amended forms in `## Formalization Notes`.
 
 ## Formalization Notes
 
-During formalization of M. Mateljević and N. Mutavdžić, *"The Boundary Schwarz lemma for harmonic and pluriharmonic mappings and some generalisations"* (`arXiv:2111.02384v1`, source `SchNM_MM_Malay.tex`), three compiled mathematical discrepancies were identified. Each discrepancy is witnessed in Lean 4 by a public counterexample theorem proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), and each has a sharp amended form used in all downstream proofs.
+During formalization of M. Mateljević and N. Mutavdžić, *"The Boundary Schwarz lemma for harmonic and pluriharmonic mappings and some generalisations"* (`arXiv:2111.02384v5`, source `SchNM_MM_Malay.tex`), three compiled mathematical discrepancies were identified. Each discrepancy is witnessed in Lean 4 by a public counterexample theorem proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), and each has a sharp amended form used in all downstream proofs.
 
 ### Statement and Formula Discrepancies
 
@@ -47,7 +49,7 @@ The following two proof/prose typos do not affect any theorem or lemma statement
 - **Title**: *The Boundary Schwarz lemma for harmonic and pluriharmonic mappings and some generalisations*
 - **Author(s)**: M. Mateljević, N. Mutavdžić
 - **Copyright**: Copyright © 2021 M. Mateljević, N. Mutavdžić (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.02384 (`arXiv:2111.02384v1`); arXiv math.CV (2021)
+- **Source**: https://arxiv.org/abs/2111.02384 (`arXiv:2111.02384v5`); arXiv math.CV (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

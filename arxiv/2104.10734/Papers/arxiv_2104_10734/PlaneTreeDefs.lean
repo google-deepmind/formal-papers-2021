@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Luz Grisales, Antoine Labelle, Rodrigo
-   Posada, Stoyan Dimitrov, "Digraphs with exactly one Eulerian tour", arXiv:2104.10734v1,
+   Posada, Stoyan Dimitrov, "Digraphs with exactly one Eulerian tour", arXiv:2104.10734v3,
    https://arxiv.org/abs/2104.10734. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,11 +16,11 @@ public import PaperLib.Combinatorics.Digraph.InArborescence
 import Mathlib.Data.Fintype.Perm
 
 /-!
-# Labeled Plane Trees, Involution `f`, and Tree-to-Digraph Map `g` (`arXiv:2104.10734v1` §2)
+# Labeled Plane Trees, Involution `f`, and Tree-to-Digraph Map `g` (`arXiv:2104.10734v3` §2)
 
 This module formalizes the enumerative objects, maps, and local cycle structure of Section 2 of
 Grisales, Labelle, Posada, and Dimitrov, *Digraphs with exactly one Eulerian tour*
-(`arXiv:2104.10734v1`):
+(`arXiv:2104.10734v3`):
 
 1. **Plane tree classes `U_n`, `L_n`, and `L'_n`**:
    `UnlabeledPlaneTree n`, `IsLabeledPlaneTree n`, `LabeledPlaneTree n`,

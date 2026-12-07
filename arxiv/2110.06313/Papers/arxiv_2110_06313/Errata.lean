@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Elod P. Csirmaz, Laszlo Csirmaz, "Algebra
-   of Data Reconciliation", arXiv:2110.06313 (v1), https://arxiv.org/abs/2110.06313. Original
+   of Data Reconciliation", arXiv:2110.06313 (v3), https://arxiv.org/abs/2110.06313. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.Data.Set.Finite.Basic
 # Compiling Counterexamples to Source Discrepancies
 
 This module constructs concrete, non-degenerate `NodeStructure` and `Filesystem` counterexamples
-to compiled literal claims in *Algebra of Data Reconciliation* (`arXiv:2110.06313v1`,
+to compiled literal claims in *Algebra of Data Reconciliation* (`arXiv:2110.06313v3`,
 `reconciliation-v2.tex`), all over the standing value types `D := Bool`, `F := Bool`, `E := Bool`
 satisfying `[Nonempty D] [Nonempty E] [Nontrivial F]` (together with
 `claim_add_one_counterexample` in `Papers.arxiv_2110_06313.StructuralTheorem`):

@@ -18,7 +18,7 @@ public import Papers.arxiv_2108_02529.Switching
 This module formalizes direct orbit-matrix switching for `2`-designs, its application to
 Frobenius-group-of-order-`21` and cyclic-subgroup-of-order-`7` orbit matrices of symmetric
 `(64, 28, 12)` Menon designs, and the derived-design and automorphism-order non-isomorphism
-criteria from `arXiv:2108.02529v1` (Section 3.1, Examples 5–6 and Remark 7).
+criteria from `arXiv:2108.02529v2` (Section 3.1, Examples 5–6 and Remark 7).
 
 ## Main declarations
 
@@ -41,7 +41,7 @@ criteria from `arXiv:2108.02529v1` (Section 3.1, Examples 5–6 and Remark 7).
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2108.02529v1`):
+- `main.tex` (`arXiv:2108.02529v2`):
   - Abstract (line 46) and Section 1 (line 94): `IsOrbitSwitchingSet`, `switchOrbitMatrix`,
     `IsOrbitMatrix.isSwitchingSet_biUnion`, `IsOrbitMatrix.switchBlocks_biUnion`.
   - Section ``, Example 5 (lines 183–227) and Example 6 (lines 229–272):

@@ -24,8 +24,8 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 # 3D Basis Pursuit Denoising and Source Discrepancy Counterexamples
 
 Formalizes Section VI-B (`\label{sub:3DLasso}`, eqs. (102)–(114)) of Flamant, Miron, and Brie
-(`arXiv:2102.02763v1`) under standard Lean axioms, together with compiling counterexamples for the
-typographical/algebraic discrepancies in Section VI-B and Appendix A of `arXiv:2102.02763v1`
+(`arXiv:2102.02763v2`) under standard Lean axioms, together with compiling counterexamples for the
+typographical/algebraic discrepancies in Section VI-B and Appendix A of `arXiv:2102.02763v2`
 (see `Papers.«arxiv-2102.02763».BasisPursuitADMM` for the Q-ADMM trajectory and Section V-D
 convergence instantiation):
 

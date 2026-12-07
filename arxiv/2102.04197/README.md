@@ -1,10 +1,12 @@
 # `arxiv-2102.04197`: Concerning Three Classes of Non-Diophantine Arithmetics
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of:
 
 > Michele Caprio, Andrea Aveni, and Sayan Mukherjee,
 > *Concerning three classes of Non-Diophantine arithmetics*,
-> `arXiv:2102.04197v1` (`Template.tex`).
+> `arXiv:2102.04197v3` (`Template.tex`).
 
 All sound definitions, lemmas, propositions, and theorems in the compiled source are formalized
 with zero `sorry`s, alongside formal standard-Lean-axiom disproofs and sharp positive repairs for
@@ -15,20 +17,20 @@ the claims noted in [`## Formalization Notes`](#formalization-notes).
 - **Title**: *Concerning three classes of non-Diophantine arithmetics*
 - **Author(s)**: Michele Caprio, Andrea Aveni, Sayan Mukherjee
 - **Copyright**: Copyright © 2021 Michele Caprio, Andrea Aveni, Sayan Mukherjee (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.04197 (`arXiv:2102.04197v1`); DOI: https://doi.org/10.2140/involve.2022.15.763; Involve 15 (2022) 763-774
+- **Source**: https://arxiv.org/abs/2102.04197 (`arXiv:2102.04197v3`); DOI: https://doi.org/10.2140/involve.2022.15.763; Involve 15 (2022) 763-774
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` (`## Formalization Notes`) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Formalization Notes
 
-Formalization uncovered four mathematical claims in the compiled source (`arXiv:2102.04197v1`,
+Formalization uncovered four mathematical claims in the compiled source (`arXiv:2102.04197v3`,
 `Template.tex`) that fail as stated and admit formal
 standard-Lean-axiom disproofs together with sharp positive repairs (all downstream results in the
 paper remain valid and are formally proved without conditional wrappers):
 
 1. **Carrier characterization (``, Template.tex:233, Section 3 Template.tex:570,
-   Table 1 Template.tex:178, `arXiv:2102.04197v1`)**:
+   Table 1 Template.tex:178, `arXiv:2102.04197v3`)**:
    - The binary closure conditions `(i)–(iii)` alone (`Papers.arxiv_2102_04197.IsClassAMCarrier`
      and `Papers.arxiv_2102_04197.IsClassABoxMCarrier`) are satisfied by $[0, 1] \cap \mathbb{Q}$
      and $[-1, 1] \cap \mathbb{Q}$, which omit $\sqrt{2}/2$: disproved by
@@ -47,7 +49,7 @@ paper remain valid and are formally proved without conditional wrappers):
 
 2. **Semiring and multiplicative associativity claims for $\mathbf{A}_M$ (Abstract
    Template.tex:126, Section 1 Template.tex:166, Table 1 Template.tex:181, Section 2
-   Template.tex:250, `arXiv:2102.04197v1`)**:
+   Template.tex:250, `arXiv:2102.04197v3`)**:
    - **Distributivity**: Left distributivity of $\otimes$ over $\oplus$ fails for every $M \ge 1$
      at $(1/2, M, M)$ ($M/2 \neq M$), so no `Semiring` realizes $(\oplus, \otimes)$: disproved by
      `Papers.arxiv_2102_04197.not_leftDistrib_am` and
@@ -67,7 +69,7 @@ paper remain valid and are formally proved without conditional wrappers):
 
 3. **Semiring claim for $\mathbf{B}_M$ and $\overline{\mathbb{R}}$ (Abstract Template.tex:126,
    Section 1 Template.tex:170, Table 1 Template.tex:181, Section 4 Template.tex:673,
-   Template.tex:721, `arXiv:2102.04197v1`)**:
+   Template.tex:721, `arXiv:2102.04197v3`)**:
    - Distributivity fails at $(0, f(1), f(-1))$ and no `Semiring` structure on `EReal` or `[0, M]`
      can simultaneously extend real arithmetic at $\{0, 1, -1\}$ and satisfy
      $+\infty + (+\infty) = +\infty$ and $(-1) \cdot (+\infty) = -\infty$: disproved by
@@ -83,7 +85,7 @@ paper remain valid and are formally proved without conditional wrappers):
      `Papers.arxiv_2102_04197.bmAdd_bmMul_of_zeroBM_le_of_lt_top`.
 
 4. **Universal heap absorption $M \dotplus a = M$ for all $a \in B_M$ (Section 4
-   Template.tex:725, `arXiv:2102.04197v1`)**:
+   Template.tex:725, `arXiv:2102.04197v3`)**:
    - Under Mathlib's canonical `EReal` addition (`⊤ + ⊥ = ⊥`), evaluating at $a = 0$
      (`Papers.arxiv_2102_04197.botBM`) gives $M \dotplus 0 = 0 \neq M$: disproved by
      `Papers.arxiv_2102_04197.bmAdd_top_bot`,

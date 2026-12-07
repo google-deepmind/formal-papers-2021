@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Fabio Camilli, Adriano Festa, "A system of
    of Hamilton-Jacobi equations characterizing geodesic centroidal tessellations",
-   arXiv:2106.10663 (v1), https://arxiv.org/abs/2106.10663. Original paper copyright (c) 2021
+   arXiv:2106.10663 (v3), https://arxiv.org/abs/2106.10663. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -20,7 +20,7 @@ import Mathlib.Topology.Order.Compact
 /-!
 # Mean Field Games Interpretation and Vanishing Viscosity Limit
 
-Formalization of Section 4 of Camilli–Festa (`arXiv:2106.10663v1`) on
+Formalization of Section 4 of Camilli–Festa (`arXiv:2106.10663v3`) on
 canonical `TauCeti.Probability` multivariate Gaussian and Gaussian-mixture carriers:
 
 * Gaussian mixture model (`\eqref{eq:intro_mix}`) via
@@ -60,7 +60,7 @@ canonical `TauCeti.Probability` multivariate Gaussian and Gaussian-mixture carri
 
 ## Source correspondence
 
-Read against `Camilli_Festa_17_5_22.tex` (`arXiv:2106.10663v1`),
+Read against `Camilli_Festa_17_5_22.tex` (`arXiv:2106.10663v3`),
 Section 4 (`\label{sec:MFG_inter}`, `\eqref{eq:intro_mix}`–`\eqref{eq:intro_mean_limit}`).
 
 ## Formalization notes

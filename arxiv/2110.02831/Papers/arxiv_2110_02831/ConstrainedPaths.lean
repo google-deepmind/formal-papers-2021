@@ -19,7 +19,7 @@ This module re-exports `ConstrainedDefs` and `ConstrainedDyckRecurrences` (cover
 recurrence, the Section 1 Motzkin enumeration theorem for height-constrained Dyck paths, and the
 skew Dyck recurrence) and proves the Motzkin and skew Motzkin first-return generating-series
 recurrences of Section 3 of Jean-Luc Baril and Sergey Kirgizov, *Lattice paths with a first return
-decomposition constrained by the maximal height of a pattern* (`arXiv:2110.02831v1`), together with
+decomposition constrained by the maximal height of a pattern* (`arXiv:2110.02831v2`), together with
 exact ground-occurrence corrections and counterexamples at `r_π = 0, k = 1`.
 
 ## Main declarations
@@ -48,7 +48,7 @@ exact ground-occurrence corrections and counterexamples at `r_π = 0, k = 1`.
 
 ## Source correspondence
 
-- `arXiv:2110.02831v1`:
+- `arXiv:2110.02831v2`:
   - Section 3.1 (Motzkin recurrence, line 463):
     `isAnchoredMobiusRecurrence_motzkinConstrainedFiberSeries`,
     `isAnchoredMobiusRecurrence_motzkinConstrainedFiberSeries_of_one_le`,

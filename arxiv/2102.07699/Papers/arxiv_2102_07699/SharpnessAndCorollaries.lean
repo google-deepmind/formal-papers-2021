@@ -36,35 +36,37 @@ This module assembles the unconditional main theorems of Michelen and Sahasrabud
 
 ## Main declarations
 
-* `Papers.«arxiv-2102.07699».variance_pos_of_pos_endpoints` — strict positivity of variance for
+* `Papers.arxiv_2102_07699.variance_pos_of_pos_endpoints` — strict positivity of variance for
   bounded random variables supported at both endpoints $0$ and $n \geq 1$.
-* `Papers.«arxiv-2102.07699».lem_Var_and_phi` — unconditional lower bound
+* `Papers.arxiv_2102_07699.lem_Var_and_phi` — unconditional lower bound
   $\mathrm{Var}(X) \geq c \gamma^{-2} \varphi_\gamma(1)$.
-* `Papers.«arxiv-2102.07699».zero_free_sector_clt` — unconditional quantitative Berry--Esseen CLT
+* `Papers.arxiv_2102_07699.zero_free_sector_clt` — unconditional quantitative Berry--Esseen CLT
   for random variables with zero-free generating polynomial in $S(\delta)$.
-* `Papers.«arxiv-2102.07699».thm_Os_thm` — Obrechkoff sector root-count bound for non-negative
+* `Papers.arxiv_2102_07699.thm_Os_thm` — Obrechkoff sector root-count bound for non-negative
   coefficient polynomials.
-* `Papers.«arxiv-2102.07699».thm_Var_lower_bound_sharper` — sharper variance lower bound
+* `Papers.arxiv_2102_07699.thm_Var_lower_bound_sharper` — sharper variance lower bound
   $\mathrm{Var}(X) \geq c \max\{\varepsilon, \delta\} \delta^{-1} R^{-2\pi/\delta} n$.
-* `Papers.«arxiv-2102.07699».thm_Var_lower_bound` — main variance lower bound
+* `Papers.arxiv_2102_07699.thm_Var_lower_bound` — main variance lower bound
   $\mathrm{Var}(X) \geq c R^{-2\pi/\delta} n$.
-* `Papers.«arxiv-2102.07699».conj_lin_var` — linear variance bound $\mathrm{Var}(X) \geq
+* `Papers.arxiv_2102_07699.conj_lin_var` — linear variance bound $\mathrm{Var}(X) \geq
   c_{R,\delta} n$ for fixed $\delta > 0$ and $R \geq 1$.
-* `Papers.«arxiv-2102.07699».cor_Gauss_flux` — quantitative Gaussian flux bound
+* `Papers.arxiv_2102_07699.cor_Gauss_flux` — quantitative Gaussian flux bound
   $|\mathbb{P}(X^* \leq t) - \Phi(t)| \leq c \delta^{-1} R^{\pi/\delta} n^{-1/2}$.
-* `Papers.«arxiv-2102.07699».cor_LwO` — Littlewood--Offord point-concentration bound
+* `Papers.arxiv_2102_07699.cor_LwO` — Littlewood--Offord point-concentration bound
   $\mathbb{P}(X = y) \leq c \delta^{-1} R^{\pi/\delta} n^{-1/2}$.
 
 ## Source correspondence
 
-Formalizes `\label{lem:Var-and-phi}`, `\label{thm:Os-thm}`, `\label{thm:Var-lower-bound-sharper}`,
-`\label{thm:Var-lower-bound}`, `\label{conj:lin-var}`, `\label{cor:Gauss-flux}`, and
-`\label{cor:LwO}` of Michelen and Sahasrabudhe, *Anti-concentration of random variables from
-zero-free regions*, `arXiv:2102.07699` (*Discrete Analysis* 2022:13, `DOI: 10.19086/da.38590`).
+Formalizes Lemma 6 (Section 3), Theorems 24 and 25 (Section 7), and Conjecture 1, Theorem 2,
+Corollary 3, and Corollary 4 (Section 1.1) of Michelen and Sahasrabudhe, *Anti-concentration of
+random variables from zero-free regions*, `arXiv:2102.07699` (*Discrete Analysis* 2022:13,
+`DOI: 10.19086/da.38590`).
 
 ## Formalization notes
 
-None.
+See also `README.md` (`## Formalization Notes`): Corollaries 3 and 4 (`michelen2022.tex:235, 254`)
+include the explicit non-degeneracy guard `1 ≤ n` (`cor_Gauss_flux`, `cor_LwO`) to exclude the
+degenerate $n = 0$ case where $\mathrm{Var}(X) = 0$ and $n^{-1/2}$ divides by zero.
 -/
 
 public section
@@ -132,10 +134,10 @@ private lemma isRotationallyDecreasingOn_logPotential {Ω : Type*} [MeasurableSp
     (harmonicOnNhd_logPotential X μ n (fun z hz h0 ↦ hzero z h0 hz))
     (hasLogGrowthOnSector_logPotential hX hsupp (-δ) δ)
 
-/-- Unconditional lower bound relating variance to $\varphi_\gamma(1)$: for $\delta \in (0, \pi)$
-and $\gamma \in (0, \delta / 2^6)$, if $X \in \{0, \ldots, n\}$ has $\mathrm{Var}(X) > 0$ and
-$f_X$ has no zeros in $S(\delta)$, then $\mathrm{Var}(X) \geq c \gamma^{-2} \varphi_\gamma(1)$
-for an absolute constant $c > 0$. -/
+/-- Lemma 6 (Section 3): unconditional lower bound relating variance
+to $\varphi_\gamma(1)$. For $\delta \in (0, \pi)$ and $\gamma \in (0, \delta / 2^6)$, if
+$X \in \{0, \ldots, n\}$ has $\mathrm{Var}(X) > 0$ and $f_X$ has no zeros in $S(\delta)$, then
+$\mathrm{Var}(X) \geq c \gamma^{-2} \varphi_\gamma(1)$ for an absolute constant $c > 0$. -/
 theorem lem_Var_and_phi :
     ∃ c : ℝ, 0 < c ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
@@ -174,10 +176,10 @@ theorem zero_free_sector_clt :
     hclt hX hsupp hδ0 hδπ hvar hzero
       (isRotationallyDecreasingOn_logPotential hX hsupp hzero) t⟩
 
-/-- Obrechkoff's sector theorem for real polynomials $f$ with non-negative coefficients and
-$f(0) \neq 0$: both the distinct-root cardinality and the multiplicity-counted root
-cardinality in $\{|\arg(\zeta)| \leq \alpha\}$ are at most $(2\alpha / \pi) \deg(f)$ for all
-$\alpha \geq 0$. -/
+/-- Theorem 25 (Section 7): Obrechkoff's sector theorem for real
+polynomials $f$ with non-negative coefficients and $f(0) \neq 0$. Both the distinct-root
+cardinality and the multiplicity-counted root cardinality in $\{|\arg(\zeta)| \leq \alpha\}$ are
+at most $(2\alpha / \pi) \deg(f)$ for all $\alpha \geq 0$. -/
 theorem thm_Os_thm {f : ℝ[X]} (hcoeff : ∀ k : ℕ, 0 ≤ f.coeff k) (h0 : f.eval 0 ≠ 0)
     {α : ℝ} (hα : 0 ≤ α) :
     (({ζ : ℂ | Polynomial.eval ζ (f.map (algebraMap ℝ ℂ)) = 0 ∧
@@ -622,11 +624,12 @@ private lemma thm_Var_lower_bound_sharper_case2 {Ω : Type*} [MeasurableSpace Ω
   exact le_of_tendsto ((tendsto_const_nhds.mul (hcont_k.tendsto.comp hτ_seq_tend)).mul
     tendsto_const_nhds) (Filter.Eventually.of_forall hstep_k)
 
-/-- Sharper quantitative variance lower bound: there exists an absolute constant $c > 0$ such
-that for every random variable $X \in \{0, \ldots, n\}$ with $\mathbb{P}(X = 0) > 0$,
-$\mathbb{P}(X = n) > 0$, $\varepsilon \in (0, 1)$, $\delta > 0$, and $R \geq 1 + \varepsilon$, if
-all zeros $\zeta$ of $f_X$ satisfy $|\arg(\zeta)| \geq \delta$ and $R^{-1} \leq \|\zeta\| \leq
-R$, then $\mathrm{Var}(X) \geq c \max\{\varepsilon, \delta\} \delta^{-1} R^{-2\pi/\delta} n$. -/
+/-- Theorem 24 (Section 7): sharper quantitative
+variance lower bound. There exists an absolute constant $c > 0$ such that for every random
+variable $X \in \{0, \ldots, n\}$ with $\mathbb{P}(X = 0) > 0$, $\mathbb{P}(X = n) > 0$,
+$\varepsilon \in (0, 1)$, $\delta > 0$, and $R \geq 1 + \varepsilon$, if all zeros $\zeta$ of
+$f_X$ satisfy $|\arg(\zeta)| \geq \delta$ and $R^{-1} \leq \|\zeta\| \leq R$, then
+$\mathrm{Var}(X) \geq c \max\{\varepsilon, \delta\} \delta^{-1} R^{-2\pi/\delta} n$. -/
 theorem thm_Var_lower_bound_sharper :
     ∃ c : ℝ, 0 < c ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
@@ -691,10 +694,11 @@ theorem thm_Var_lower_bound_sharper :
         hcard hdeg hε0 hε1 hδ0 hδ_small hR_ge hroots)
       simpa only [mul_assoc] using mul_le_mul_of_nonneg_right hc_le hrest_nn
 
-/-- Main variance lower bound: there exists an absolute constant $c > 0$ such that every random
-variable $X \in \{0, \ldots, n\}$ with $\mathbb{P}(X = 0) > 0$, $\mathbb{P}(X = n) > 0$,
-$\delta > 0$, $R \geq 1$, and all roots $\zeta$ of $f_X$ satisfying $|\arg(\zeta)| \geq \delta$
-and $R^{-1} \leq \|\zeta\| \leq R$ obeys $\mathrm{Var}(X) \geq c R^{-2\pi/\delta} n$. -/
+/-- Theorem 2 (Section 1.1): main variance lower bound. There
+exists an absolute constant $c > 0$ such that every random variable $X \in \{0, \ldots, n\}$ with
+$\mathbb{P}(X = 0) > 0$, $\mathbb{P}(X = n) > 0$, $\delta > 0$, $R \geq 1$, and all roots
+$\zeta$ of $f_X$ satisfying $|\arg(\zeta)| \geq \delta$ and $R^{-1} \leq \|\zeta\| \leq R$ obeys
+$\mathrm{Var}(X) \geq c R^{-2\pi/\delta} n$. -/
 theorem thm_Var_lower_bound :
     ∃ c : ℝ, 0 < c ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
@@ -752,10 +756,10 @@ theorem thm_Var_lower_bound :
       _ = c₁ * max ε' δ * δ⁻¹ * ((1 + ε') ^ (-(2 * Real.pi / δ)) *
             R ^ (-(2 * Real.pi / δ))) * (n : ℝ) := by ring
 
-/-- Linear variance lower bound for fixed $\delta > 0$ and $R \geq 1$: there exists
-$c_{R,\delta} > 0$ such that every random variable $X \in \{0, \ldots, n\}$ with
-$\mathbb{P}(X = 0) > 0$, $\mathbb{P}(X = n) > 0$, and all roots $\zeta$ of $f_X$ satisfying
-$|\arg(\zeta)| \geq \delta$ and $R^{-1} \leq \|\zeta\| \leq R$ obeys
+/-- Conjecture 1 (Section 1.1): linear variance lower bound for fixed
+$\delta > 0$ and $R \geq 1$. There exists $c_{R,\delta} > 0$ such that every random variable
+$X \in \{0, \ldots, n\}$ with $\mathbb{P}(X = 0) > 0$, $\mathbb{P}(X = n) > 0$, and all roots
+$\zeta$ of $f_X$ satisfying $|\arg(\zeta)| \geq \delta$ and $R^{-1} \leq \|\zeta\| \leq R$ obeys
 $\mathrm{Var}(X) \geq c_{R,\delta} n$. -/
 theorem conj_lin_var {δ R : ℝ} (hδ : 0 < δ) (hR : 1 ≤ R) :
     ∃ c : ℝ, 0 < c ∧
@@ -771,12 +775,13 @@ theorem conj_lin_var {δ R : ℝ} (hδ : 0 < δ) (hR : 1 ≤ R) :
     mul_pos hc₀_pos (Real.rpow_pos_of_pos (zero_lt_one.trans_le hR) _),
     fun hX hsupp hp0 hpn hroots ↦ hbound hX hsupp hp0 hpn hδ hR hroots⟩
 
-/-- Quantitative Gaussian flux bound: there is an absolute constant $c > 0$ such that for every
-random variable $X \in \{0, \ldots, n\}$ ($n \geq 1$) with $\mathbb{P}(X = 0) > 0$,
-$\mathbb{P}(X = n) > 0$, and all roots $\zeta$ of $f_X$ satisfying $|\arg(\zeta)| \geq \delta$
-and $R^{-1} \leq \|\zeta\| \leq R$, the standardized variable $X^* = (X - \mu)\sigma^{-1}$
-satisfies $\sup_{t \in \mathbb{R}} |\mathbb{P}(X^* \leq t) - \mathbb{P}(Z \leq t)| \leq
-c \delta^{-1} R^{\pi/\delta} n^{-1/2}$. -/
+/-- Corollary 3 (Section 1.1): quantitative Gaussian flux bound. There
+is an absolute constant $c > 0$ such that for every random variable $X \in \{0, \ldots, n\}$
+($n \geq 1$) with $\mathbb{P}(X = 0) > 0$, $\mathbb{P}(X = n) > 0$, and all roots $\zeta$ of
+$f_X$ satisfying $|\arg(\zeta)| \geq \delta$ and $R^{-1} \leq \|\zeta\| \leq R$, the
+standardized variable $X^* = (X - \mu)\sigma^{-1}$ satisfies
+$\sup_{t \in \mathbb{R}} |\mathbb{P}(X^* \leq t) - \mathbb{P}(Z \leq t)| \leq c \delta^{-1}
+R^{\pi/\delta} n^{-1/2}$. -/
 theorem cor_Gauss_flux :
     ∃ c : ℝ, 0 < c ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
@@ -864,11 +869,12 @@ theorem cor_Gauss_flux :
     _ = (2 * c₂ / Real.sqrt c₁) * δ⁻¹ * R ^ (Real.pi / δ) * (n : ℝ) ^ (-(1 / 2 : ℝ)) := by
         rw [div_eq_mul_inv]; ring
 
-/-- Littlewood--Offord point-concentration bound: there exists an absolute constant $c > 0$ such
-that for every random variable $X \in \{0, \ldots, n\}$ ($n \geq 1$) with $\mathbb{P}(X = 0) > 0$,
-$\mathbb{P}(X = n) > 0$, and all roots $\zeta$ of $f_X$ satisfying $|\arg(\zeta)| \geq \delta$
-and $R^{-1} \leq \|\zeta\| \leq R$, we have $\sup_{y \in \mathbb{R}} \mathbb{P}(X = y) \leq
-c \delta^{-1} R^{\pi/\delta} n^{-1/2}$. -/
+/-- Corollary 4 (Section 1.1): Littlewood--Offord point-concentration bound.
+There exists an absolute constant $c > 0$ such that for every random variable
+$X \in \{0, \ldots, n\}$ ($n \geq 1$) with $\mathbb{P}(X = 0) > 0$, $\mathbb{P}(X = n) > 0$, and
+all roots $\zeta$ of $f_X$ satisfying $|\arg(\zeta)| \geq \delta$ and
+$R^{-1} \leq \|\zeta\| \leq R$, we have
+$\sup_{y \in \mathbb{R}} \mathbb{P}(X = y) \leq c \delta^{-1} R^{\pi/\delta} n^{-1/2}$. -/
 theorem cor_LwO :
     ∃ c : ℝ, 0 < c ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]

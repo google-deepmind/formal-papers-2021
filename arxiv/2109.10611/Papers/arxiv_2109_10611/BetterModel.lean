@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mohamad T. Shahab and Daniel E. Miller, "Model Reference Adaptive Control with Linear-like
-Closed-loop Behavior", arXiv:2109.10611 (v1), https://arxiv.org/abs/2109.10611. Original paper
+Closed-loop Behavior", arXiv:2109.10611 (v2), https://arxiv.org/abs/2109.10611. Original paper
 copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -11,20 +11,20 @@ See README.md. -/
 
 public import Papers.arxiv_2109_10611.CrudeModel
 public import Papers.arxiv_2109_10611.GoodModel
-public import Papers.arxiv_2109_10611.SpectralBounds
-import all Papers.arxiv_2109_10611.Setup
+import Papers.arxiv_2109_10611.SpectralBounds
+import Papers.arxiv_2109_10611.Setup
 
 /-!
 # Section III.C & Appendix: The Better Closed-Loop Model (Proposition 3)
 
 This module formalizes Subsection III.C ("A Better Model") and the Appendix proof of Proposition
-3 from Shahab and Miller (`arXiv:2109.10611v1`). Combining the augmented good
+3 from Shahab and Miller (`arXiv:2109.10611v2`). Combining the augmented good
 model with the full augmented crude model, it
 constructs the rank-one perturbation matrix $\tilde{\Delta}(t)$, the deadzone
 residual $\eta_0(t)$, the perturbation $\Delta(t)$, and the composite
-exogenous input $\bar{\eta}(t)$, proving `\label{good_key1}`, and `\label{prede_bound2}`.
+exogenous input $\bar{\eta}(t)$, proving Eq. (30), and Eq. (48).
 
-A uniform $\delta$-independent constant $c_2$ in `\label{xx2}` is established for all
+A uniform $\delta$-independent constant $c_2$ in Eq. (32) is established for all
 $\delta \in (0, \infty]$ via the parallelogram law on compact convex sets $\mathcal{S}$ with
 $0 \notin \mathcal{S}$, showing $\mathrm{diam}(\mathcal{S}) < 2 \|\mathcal{S}\|$.
 
@@ -38,10 +38,10 @@ $0 \notin \mathcal{S}$, showing $\mathrm{diam}(\mathcal{S}) < 2 \|\mathcal{S}\|$
   `Papers.arxiv_2109_10611.exogEnvelope`: Appendix operators and exogenous input envelope
   $\tilde{w}(t)$.
 - `Papers.arxiv_2109_10611.augRegressorVec_add_one_better`: better model identity
-  `\label{good_key1}`.
+  Eq. (30).
 - `Papers.arxiv_2109_10611.norm_tildeDeltaMat_le`,
   `Papers.arxiv_2109_10611.norm_betterDeltaMat_le`,
-  `norm_betterExogVec_le`: bounds `\label{prede_bound2}`, and `\label{xx2}` on
+  `norm_betterExogVec_le`: bounds Eq. (48), and Eq. (32) on
   $\|\tilde{\Delta}(t)\|$, $\|\Delta(t)\|$, and
   $\|\bar{\eta}(t)\|$.
 - `Papers.arxiv_2109_10611.exists_betterModel_bound_of_ctrl_succ`,
@@ -131,7 +131,7 @@ private lemma matOpNorm_smul_le {p q : ℕ} (c : ℝ) (A : Matrix (Fin p) (Fin q
   exact mul_le_mul_of_nonneg_left (norm_matMulVec_le A x) (abs_nonneg c)
 
 /-- Block projection matrix $P = \mathrm{diag}(I_{n+m+d}, \mathbf{0})$ on
-$\mathbb{R}^{n+m+d+n'(d+1)}$ from `\label{Peq1}`. -/
+$\mathbb{R}^{n+m+d+n'(d+1)}$ from Eq. (43). -/
 def projTopBlockMat (n m d n' : ℕ) :
     Matrix (Fin (augDim n m d n')) (Fin (augDim n m d n')) ℝ :=
   Matrix.of fun i j ↦ if i = j ∧ i.1 < n + m + d then 1 else 0
@@ -248,7 +248,7 @@ theorem inner_regressorVecPad_augRegressorVec (n m d n' : ℕ) (y yStar u : ℤ 
 
 /-- The rank-one perturbation matrix $\tilde{\Delta}(t) = \rho(t-1)
 \frac{\overline{\varepsilon}(t)}{\|\phi(t-d)\|^2} \boldsymbol{\mathsf{e}}_{n+m+d+1}
-\overline{\phi}(t-d)^\top P$ from `\label{deltaj_def}`. -/
+\overline{\phi}(t-d)^\top P$ from Eq. (44). -/
 noncomputable def tildeDeltaMat {n m d n' : ℕ} (hn' : 1 ≤ n')
     (S : Set (EuclideanSpace ℝ (Fin (n + m + d)))) (δ : WithTop ℝ)
     (ref : RefModelParams n' d) (y yStar u : ℤ → ℝ)
@@ -279,7 +279,7 @@ private lemma deadzoneSwitch_prev_eq_zero_of_regressorVec_eq_zero {n m d n' : �
 
 /-- Identity $\overline{\varepsilon}(t)\boldsymbol{\mathsf{e}}_{n+m+d+1} =
 \tilde{\Delta}(t)\overline{\phi}(t-d) + \eta_0(t)\boldsymbol{\mathsf{e}}_{n+m+d+1}$
-(`\label{vare_terms1}` shifted to any $t$). -/
+(Eq. (45) shifted to any $t$). -/
 theorem smul_eTop_auxTrackingError_eq {n m d n' : ℕ} (hn' : 1 ≤ n')
     (S : Set (EuclideanSpace ℝ (Fin (n + m + d)))) (δ : WithTop ℝ)
     (ref : RefModelParams n' d) (y yStar u : ℤ → ℝ)
@@ -357,7 +357,7 @@ theorem norm_tildeDeltaMat_le_auxTrackingError {n m d n' : ℕ} (hn' : 1 ≤ n')
     rw [sq]
     field_simp [hφ_norm]
 
-/-- **Bound `\label{prede_bound2}`**: for $t \ge t_0 + d + 1$,
+/-- **Bound Eq. (48)**: for $t \ge t_0 + d + 1$,
 $\|\tilde{\Delta}(t)\| \le \sum_{j=1}^d \|\nu(t - j)\|$. -/
 theorem norm_tildeDeltaMat_le {n m d n' : ℕ} (hd : 1 ≤ d) (hn' : 1 ≤ n')
     {S_αβ S : Set (EuclideanSpace ℝ (Fin (n + m + d)))} (δ : WithTop ℝ)
@@ -502,7 +502,7 @@ private noncomputable def crudeExogStep {n m d n' : ℕ} (hd : 1 ≤ d) (hn' : 1
     filteredDisturbance θ ref w (t + 2) • eTop n m d n' hn'
 
 /-- Better model perturbation matrix $\Delta(t) = \tilde{\Delta}(t+d+2) A_2(t+1) A_2(t)$ from
-`\label{deltabig_def}`. -/
+Eq. (46). -/
 noncomputable def betterDeltaMat {n m d n' : ℕ} (hd : 1 ≤ d) (hn' : 1 ≤ n')
     (S : Set (EuclideanSpace ℝ (Fin (n + m + d)))) (δ : WithTop ℝ)
     (θ : PlantParams n m) (ref : RefModelParams n' d) (y yStar u : ℤ → ℝ)
@@ -512,7 +512,7 @@ noncomputable def betterDeltaMat {n m d n' : ℕ} (hd : 1 ≤ d) (hn' : 1 ≤ n'
     (crudeMatA2 hd θ ref (θHat (t + 2)) (θHat (t + 3)) *
       crudeMatA2 hd θ ref (θHat (t + 1)) (θHat (t + 2)))
 
-/-- Composite better model exogenous input $\bar{\eta}(t)$ from `\label{eta_def1}`. -/
+/-- Composite better model exogenous input $\bar{\eta}(t)$ from Eq. (47). -/
 noncomputable def betterExogVec {n m d n' : ℕ} (hd : 1 ≤ d) (hn' : 1 ≤ n')
     (S : Set (EuclideanSpace ℝ (Fin (n + m + d)))) (δ : WithTop ℝ)
     (θ : PlantParams n m) (ref : RefModelParams n' d) (y yStar u w : ℤ → ℝ)
@@ -785,7 +785,7 @@ theorem exists_abs_deadzoneResid_le {n m d n' : ℕ} (hd : 1 ≤ d) (hn'n : n' �
 
 /-- Reference/disturbance envelope $\tilde{w}(t) = \sum_{j=1}^{\max(3, d+1)}
 (|y^*(t+j)| + |\overline{y}^*(t+d+j)| + |w(t+j)| + |\overline{w}(t+j)|)$ from line 1535. -/
-def exogEnvelope {n m n' d : ℕ} (θ : PlantParams n m) (ref : RefModelParams n' d)
+@[expose] def exogEnvelope {n m n' d : ℕ} (θ : PlantParams n m) (ref : RefModelParams n' d)
     (yStar w : ℤ → ℝ) (t : ℤ) : ℝ :=
   ∑ j ∈ Finset.Icc 1 (max 3 (d + 1)),
     (|yStar (t + j)| + |weightedOutput ref yStar (t + d + j)| +
@@ -793,8 +793,11 @@ def exogEnvelope {n m n' d : ℕ} (θ : PlantParams n m) (ref : RefModelParams n
 
 theorem exogEnvelope_nonneg {n m n' d : ℕ} (θ : PlantParams n m) (ref : RefModelParams n' d)
     (yStar w : ℤ → ℝ) (t : ℤ) :
-    0 ≤ exogEnvelope θ ref yStar w t :=
-  Finset.sum_nonneg fun _ _ ↦ by positivity
+    0 ≤ exogEnvelope θ ref yStar w t := by
+  change 0 ≤ ∑ j ∈ Finset.Icc 1 (max 3 (d + 1)),
+    (|yStar (t + j)| + |weightedOutput ref yStar (t + d + j)| +
+      |w (t + j)| + |filteredDisturbance θ ref w (t + j)|)
+  exact Finset.sum_nonneg fun _ _ ↦ by positivity
 
 private lemma term_le_exogEnvelope {n m n' d : ℕ} (θ : PlantParams n m) (ref : RefModelParams n' d)
     (yStar w : ℤ → ℝ) (t : ℤ) {j : ℕ} (hj : j ∈ Finset.Icc 1 (max 3 (d + 1))) :
@@ -919,7 +922,7 @@ private lemma exists_crudeMat_compact_bound {n m d n' : ℕ} (hd : 1 ≤ d)
     (hC_B7 ⟨_, hp, rfl⟩).trans hc₁_B7,
     (hC_B8 ⟨_, hp, rfl⟩).trans hc₁_B8⟩
 
-/-- **Bound `\label{xx}` on $\Delta(t)$**: for $t \ge t_0$,
+/-- **Bound Eq. (31) on $\Delta(t)$**: for $t \ge t_0$,
 $\|\Delta(t)\| \le c_1^2 \sum_{j=2}^{d+1} \|\nu(t + j)\|$. -/
 theorem norm_betterDeltaMat_le {n m d n' : ℕ} (hd : 1 ≤ d) (hn' : 1 ≤ n')
     {S_αβ S : Set (EuclideanSpace ℝ (Fin (n + m + d)))} (δ : WithTop ℝ)
@@ -984,7 +987,7 @@ theorem norm_betterDeltaMat_le {n m d n' : ℕ} (hd : 1 ≤ d) (hn' : 1 ≤ n')
     _ = c₁ ^ 2 * ∑ j ∈ Finset.Icc 2 (d + 1), ‖estimatorUpdateVec S δ ref y u θHat (t + j)‖ := by
         ring
 
-/-- **Bound `\label{xx2}` on $\bar{\eta}(t)$**: given uniform crude-model, deadzone-residual, and
+/-- **Bound Eq. (32) on $\bar{\eta}(t)$**: given uniform crude-model, deadzone-residual, and
 output-coefficient bounds, $\|\bar{\eta}(t)\| \le c_2 (1 + \sum_{j=2}^{d+1} \|\nu(t + j)\|)
 \tilde{w}(t)$. -/
 theorem norm_betterExogVec_le {n m d n' : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d) (hn' : 1 ≤ n')
@@ -1312,8 +1315,8 @@ theorem norm_betterExogVec_le {n m d n' : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d) (hn
 /-- **Proposition 3 with post-initial control ($t \ge t_0 + 1$)**:
 there exists $c_2 \ge 1$ (independent of $t_0, \theta_0, \theta, r, w, \delta$)
 such that along every trajectory satisfying the plant, reference model, estimator, and
-control law for $s \ge t_0 + 1$, the better model equation `\label{good_key1}`, perturbation
-bound `\label{xx}`, and exogenous bound `\label{xx2}` hold for all $t \ge t_0$. -/
+control law for $s \ge t_0 + 1$, the better model equation Eq. (30), perturbation
+bound Eq. (31), and exogenous bound Eq. (32) hold for all $t \ge t_0$. -/
 theorem exists_betterModel_bound_of_ctrl_succ {n m d n' : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
     (hn' : 1 ≤ n') (hn'n : n' ≤ n) {S_ab : Set (PlantParams n m)}
     (hSab : IsAdmissiblePlantSet S_ab) (ref : RefModelParams n' d)
@@ -1354,7 +1357,10 @@ theorem exists_betterModel_bound_of_ctrl_succ {n m d n' : ℕ} (hn : 1 ≤ n) (h
       continuous_abs.comp (PlantParams.continuous_aCoeff i))
     have hcont : ContinuousOn f S_ab := hf.continuousOn
     obtain ⟨θm, _, hmax⟩ := hSab.1.exists_isMaxOn hSab.2.1 hcont
-    refine ⟨f θm, by positivity, fun θ hθ i hi ↦ ?_⟩
+    refine ⟨f θm, by
+      dsimp [f]
+      linarith [Finset.sum_nonneg (s := Finset.range (d + 1)) fun i _ ↦
+        abs_nonneg (θm.aCoeff i)], fun θ hθ i hi ↦ ?_⟩
     have hmem : i ∈ Finset.range (d + 1) := Finset.mem_range.mpr (by omega)
     have hsingle : |θ.aCoeff i| ≤ ∑ k ∈ Finset.range (d + 1), |θ.aCoeff k| :=
       Finset.single_le_sum (f := fun k ↦ |θ.aCoeff k|) (fun _ _ ↦ abs_nonneg _) hmem

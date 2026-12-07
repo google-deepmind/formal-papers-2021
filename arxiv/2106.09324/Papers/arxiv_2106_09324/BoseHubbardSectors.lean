@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. P. Sowa, J. Fransson, "Solving the
-   Bose-Hubbard model in new ways", arXiv:2106.09324 (v1), https://arxiv.org/abs/2106.09324,
+   Bose-Hubbard model in new ways", arXiv:2106.09324 (v3), https://arxiv.org/abs/2106.09324,
    DOI: https://doi.org/10.22331/q-2022-06-02-728. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -22,12 +22,12 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 Formalizes the bounded $k$-particle sector operator `bhOnKParticle`, the single-particle ($k = 1$)
 Toeplitz conjugation `bhOnKParticle_one_conj`, exact spectrum, $t = 0$ degeneration, approximate
 eigenfunctions, and negative-$t$ interval erratum from Subsection 2.2 of Sowa and Fransson,
-*Solving the Bose-Hubbard model in new ways* (`arXiv:2106.09324v1`), under standard Lean axioms.
+*Solving the Bose-Hubbard model in new ways* (`arXiv:2106.09324v3`), under standard Lean axioms.
 
 ## Source correspondence
 
 Subsection 2.2 (`Block_factorization`, `Toep`, lines 165–190) of
-`Bose-Hubbard_NT_Quanta_onecolumn.tex` (`arXiv:2106.09324v1`). At line 187, $[-\mu - 2t,
+`Bose-Hubbard_NT_Quanta_onecolumn.tex` (`arXiv:2106.09324v3`). At line 187, $[-\mu - 2t,
 -\mu + 2t]$ is empty when $t < 0$ (e.g. $t = -0.1, \mu = 0$ in Figure 1; see
 `toep_printed_Icc_empty_of_neg` and `toep_counterexample_neg_t`); the exact spectrum is
 `Complex.ofReal '' Set.Icc (-μ - 2 * |t|) (-μ + 2 * |t|)`.

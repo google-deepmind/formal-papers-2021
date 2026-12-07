@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2106.11100"
     source_category: "arxiv"
     arxiv: "2106.11100"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-09-08"
     doi: "10.1007/s00013-021-01646-5"
     venue: "Archiv der Mathematik (Rank #192)"

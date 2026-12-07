@@ -1,5 +1,7 @@
 # Exact Reliability Optimization for Series-Parallel Graphs Using Convex Envelopes (`arXiv:2107.13333`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 (`v4.36.0`) of the mathematical framework, definitions, propositions, remarks, and Theorem 1 of Javiera Barrera, Eduardo Moreno, Gonzalo Muñoz, and Pablo Romero, *Exact reliability optimization for series-parallel graphs using convex envelopes* (*Networks* 80:235–248, 2022, `arXiv:2107.13333`), proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
@@ -27,7 +29,7 @@ The notes below record mathematical discrepancies identified in the compiled LaT
 - **Title**: *Exact reliability optimization for series-parallel graphs using convex envelopes*
 - **Author(s)**: Javiera Barrera, Eduardo Moreno, Gonzalo Muñoz, Pablo Romero
 - **Copyright**: Copyright © 2021 Javiera Barrera, Eduardo Moreno, Gonzalo Muñoz, Pablo Romero (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.13333 (`arXiv:2107.13333`); DOI: https://doi.org/10.1002/net.22089; Networks, 80:235-248, 2022 (Rank #150)
+- **Source**: https://arxiv.org/abs/2107.13333 (`arXiv:2107.13333v1`); DOI: https://doi.org/10.1002/net.22089; Networks, 80:235-248, 2022 (Rank #150)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

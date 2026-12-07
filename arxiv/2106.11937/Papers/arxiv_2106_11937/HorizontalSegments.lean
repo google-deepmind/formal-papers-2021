@@ -2,12 +2,13 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jiayin Liu, "On the dimension of Kakeya
-   sets in the first Heisenberg group", arXiv:2106.11937, https://arxiv.org/abs/2106.11937, DOI:
-   https://doi.org/10.1090/proc/15914. Original paper copyright (c) 2022 the author(s), licensed
-   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
-   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
+   sets in the first Heisenberg group", arXiv:2106.11937v2 (2021),
+   https://arxiv.org/abs/2106.11937, DOI: https://doi.org/10.1090/proc/15914. Original paper
+   copyright (c) 2021 Jiayin Liu, licensed under CC BY 4.0
+   (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
+   https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
+   author is implied. See README.md.
 -/
 
 public import Mathlib.Analysis.Calculus.Deriv.Add
@@ -22,7 +23,7 @@ import TauCeti.MeasureTheory.Measure.Hausdorff
 /-!
 # Horizontal Lines, Unit Segments, and Quadruple Parameter Spaces in `ℍ`
 
-This module formalizes Section 2 of `arXiv:2106.11937` (*On the Dimension of Kakeya Sets in the
+This module formalizes Section 2 of `arXiv:2106.11937v2` (*On the Dimension of Kakeya Sets in the
 First Heisenberg Group*, by Jiayin Liu) on horizontal lines, left-translated horizontal unit
 segments, sub-Riemannian horizontality, and quadruple parameter spaces:
 
@@ -58,15 +59,15 @@ segments, sub-Riemannian horizontality, and quadruple parameter spaces:
 
 ## Source correspondence
 
-- `Jiayinkakeya.tex` (`arXiv:2106.11937`):
-  - Section 2, equation `\eqref{pa3}` and Lemma 2.1:
-    - Part (1) (`\eqref{pa2}`, `\eqref{pa21}`): `leftMul_horizLineCurve`,
+- `Jiayinkakeya.tex` (`arXiv:2106.11937v2`):
+  - Section 2, Eq. (2.3) and Lemma 2.1:
+    - Part (1) (Eq. (2.4), Eq. (2.5)): `leftMul_horizLineCurve`,
       `leftMul_horizUnitSeg`, `exists_leftMul_horizUnitSeg_eq`.
-    - Part (2) (`\eqref{pa31}`): `paramLine`, `paramSeg`, `diam_paramSeg`,
+    - Part (2) (Eq. (2.6)): `paramLine`, `paramSeg`, `diam_paramSeg`,
       `eVariationOn_paramLineCurve`, `hausdorffMeasure_one_paramSeg`.
     - Part (3): `xProj_paramSeg`, `one_half_lt_diam_xProj_paramSeg`.
   - Section 2, Remark 2.2: `hasDerivAt_paramLineCurve`.
-  - Section 2, equations `\eqref{pa6}` and `\eqref{pa7}`: `segParams`, `segParamsSlice`,
+  - Section 2, Eq. (2.7) and Eq. (2.8): `segParams`, `segParamsSlice`,
     `mem_segParamsSlice_iff`.
 
 ## Formalization Notes

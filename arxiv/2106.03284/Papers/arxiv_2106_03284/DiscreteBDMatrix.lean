@@ -16,7 +16,7 @@ public import Papers.arxiv_2106_03284.MarkovChain
 
 Formalization under standard Lean axioms of the tri-diagonal random-walk / discrete-time
 birth-and-death operators of Section 2 (`Markov chain`) of Ryu Sasaki, *Exactly solvable discrete
-time birth and death processes*, `arXiv:2106.03284v2` (`main.tex`,
+time birth and death processes*, `arXiv:2106.03284v1` (`main.tex`,
 lines 217–272), on both finite lattices `Fin (N + 1)` (`{0, 1, ..., N}`) and the semi-infinite
 lattice `ℕ` (`ℤ_{≥ 0}`):
 

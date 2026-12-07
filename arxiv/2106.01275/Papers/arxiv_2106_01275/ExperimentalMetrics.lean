@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Heather Switzer, Andreas Stathopoulos, Eloy
    Romero, Jesse Laeuchli, Kostas Orginos, "Probing for the Trace Estimation of a Permuted
-   Matrix Inverse Corresponding to a Lattice Displacement", arXiv:2106.01275 (v1),
+   Matrix Inverse Corresponding to a Lattice Displacement", arXiv:2106.01275 (v2),
    https://arxiv.org/abs/2106.01275. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 # Spin-Color Dilution, Variance Speedups, Clearance Shells, and Normalized Relative Error
 
 This module formalizes the experimental methodology and variance/error metrics of Section 4
-(``) of `arXiv:2106.01275v1`:
+(``) of `arXiv:2106.01275v2`:
 
 - **Spin-color dilution (``, Section 4.2)**: Kronecker product
   `spinColorProbingMatrix color = probingMatrix color ⊗ₖ (1 : Matrix (Fin 12) (Fin 12) R)`,
@@ -63,7 +63,7 @@ This module formalizes the experimental methodology and variance/error metrics o
 
 ## Source correspondence
 
-- `Sections/Experiments.tex` (`arXiv:2106.01275v1`):
+- `Sections/Experiments.tex` (`arXiv:2106.01275v2`):
   Section 4.1–4.2 (spin-color dilution, lines 39–40), `` (lines 47–50),
   `` (lines 78–83), `` (lines 120–128).
 - `Tables/ClearanceTable.tex`: `` (lines 1–22).

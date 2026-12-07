@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Willem H. Haemers, "Hoffman's ratio bound",
-   arXiv:2102.05529 (v1), https://arxiv.org/abs/2102.05529. Public domain dedication under CC0 1.0
+   arXiv:2102.05529 (v2), https://arxiv.org/abs/2102.05529. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -21,7 +21,7 @@ import Mathlib.Combinatorics.SimpleGraph.Clique
 # Interlacing Eigenvalues, Haemers's Bound, and Regular Induced Subgraphs
 
 Formalizes the adjacency-matrix portion of Section 4 (*Interlacing eigenvalues*) of Willem H.
-Haemers, *"Hoffman's ratio bound"* (`arXiv:2102.05529v1`, submitted `2021-02-10`,
+Haemers, *"Hoffman's ratio bound"* (`arXiv:2102.05529v2`, submitted `2021-02-10`,
 `main.tex` lines 151–226) under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`):
 1. Two-block quotient interlacing and equitability (`twoPartQuotient_*`, `twoBlockQuotient*`).

@@ -1,5 +1,7 @@
 # Cooperation Method of Connected and Automated Vehicles at Unsignalized Intersections (`arXiv:2109.14175v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization of the mathematical models, combinatorial
 optimization problems, graph-based scheduling theory, continuous-time vehicle dynamics, and
 distributed feedback controllers in *Cooperation Method of Connected and Automated Vehicles at

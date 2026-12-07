@@ -25,33 +25,33 @@ constant-coefficient witnesses.
 
 ## Main declarations
 
-* `Papers.«arxiv-2101.03250».HasSigmaBounds`, `HasSigmaTimeDerivBound`: uniform two-sided positive
+* `Papers.arxiv_2101_03250.HasSigmaBounds`, `HasSigmaTimeDerivBound`: uniform two-sided positive
   ellipticity bounds `0 < v < σ i t x < V` and uniform normalized time-derivative bound
   `|∂₁ (σ i) (t, x)| / (σ i t x)² ≤ K`.
-* `Papers.«arxiv-2101.03250».RegimeSDEAssump1`, `RegimeSDEAssump2`: standing coefficient hypotheses
+* `Papers.arxiv_2101_03250.RegimeSDEAssump1`, `RegimeSDEAssump2`: standing coefficient hypotheses
   for well-posedness of regime-switching SDEs and Wong--Zakai / Lamperti approximations.
-* `Papers.«arxiv-2101.03250».RegimeSDEAssump1.sigma_mul_partial2_locLip`,
+* `Papers.arxiv_2101_03250.RegimeSDEAssump1.sigma_mul_partial2_locLip`,
   `RegimeSDEAssump1.sigma_mul_partial2_linearGrowth`,
   `RegimeSDEAssump1.mu_sub_half_sigma_partial2_c00`,
   `RegimeSDEAssump1.mu_sub_half_sigma_partial2_locLip`,
   `RegimeSDEAssump1.mu_sub_half_sigma_partial2_linearGrowth`: Stratonovich drift regularity and
   growth consequences.
-* `Papers.«arxiv-2101.03250».regimeSDEAssump1_const`, `regimeSDEAssump2_const`: constant-coefficient
+* `Papers.arxiv_2101_03250.regimeSDEAssump1_const`, `regimeSDEAssump2_const`: constant-coefficient
   witnesses.
 
 ## Source correspondence
 
 * `On_Wong_Zakai_approximations_for_MMSDE.tex`:
-  * Section 2 (`\label{ass:existenceSDEs}`, lines 409--424): `RegimeSDEAssump1`.
-  * Section 3.1 (`\label{ass:wongzakai}`, lines 435--445): `HasSigmaBounds`,
+  * Section 2 (Assumption 1, lines 409--424): `RegimeSDEAssump1`.
+  * Section 3.1 (Assumption 2, lines 435--445): `HasSigmaBounds`,
     `HasSigmaTimeDerivBound`, `RegimeSDEAssump2`.
-  * Section 4 (`\label{theo:Xlambda}`, lines 617--636): `sigma_mul_partial2_*` and
+  * Section 4 (Proposition 4.1, lines 617--636): `sigma_mul_partial2_*` and
     `mu_sub_half_sigma_partial2_*`.
-  * Section 6 (`\label{sec:applications}`, line 990) and Appendix Lemma 6.1
-    (`\label{lem:hhinvLipschitz}`, lines 1010--1209): constant witnesses and quotient bounds.
+  * Section 6 (line 990) and Appendix Lemma 7.1 (lines 1010--1209): constant witnesses and
+    quotient bounds.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2101_03250
 
@@ -61,10 +61,10 @@ section Bounds
 
 /-- Uniform two-sided positive bounds `0 < v < σ i t x < V` across all regimes `i`, times
 `0 ≤ t`, and states `x`. -/
-def HasSigmaBounds {E : Type*} (σ : E → ℝ → ℝ → ℝ) (v V : ℝ) : Prop :=
+@[expose] def HasSigmaBounds {E : Type*} (σ : E → ℝ → ℝ → ℝ) (v V : ℝ) : Prop :=
   0 < v ∧ v < V ∧ ∀ i, ∀ t : ℝ, 0 ≤ t → ∀ x : ℝ, v < σ i t x ∧ σ i t x < V
 
-@[simp, grind =]
+@[grind =]
 theorem hasSigmaBounds_iff {E : Type*} (σ : E → ℝ → ℝ → ℝ) (v V : ℝ) :
     HasSigmaBounds σ v V ↔
       0 < v ∧ v < V ∧ ∀ i, ∀ t : ℝ, 0 ≤ t → ∀ x : ℝ, v < σ i t x ∧ σ i t x < V := Iff.rfl
@@ -127,10 +127,10 @@ theorem HasSigmaBounds.v_sq_le_abs_sigma_sq {E : Type*} {σ : E → ℝ → ℝ 
 
 /-- Uniform bound `|∂₁^+ (σ i) (t, x)| / (σ i t x)² ≤ K` with `K > 0` across all regimes, times
 `0 ≤ t`, and states `x`. -/
-def HasSigmaTimeDerivBound {E : Type*} (σ : E → ℝ → ℝ → ℝ) (K : ℝ) : Prop :=
+@[expose] def HasSigmaTimeDerivBound {E : Type*} (σ : E → ℝ → ℝ → ℝ) (K : ℝ) : Prop :=
   0 < K ∧ ∀ i, ∀ t : ℝ, 0 ≤ t → ∀ x : ℝ, |partial1Within (σ i) t x| / (σ i t x) ^ 2 ≤ K
 
-@[simp, grind =]
+@[grind =]
 theorem hasSigmaTimeDerivBound_iff {E : Type*} (σ : E → ℝ → ℝ → ℝ) (K : ℝ) :
     HasSigmaTimeDerivBound σ K ↔
       0 < K ∧ ∀ i, ∀ t : ℝ, 0 ≤ t → ∀ x : ℝ, |partial1Within (σ i) t x| / (σ i t x) ^ 2 ≤ K :=
@@ -176,7 +176,7 @@ structure RegimeSDEAssump1 {E : Type*} (μ σ : E → ℝ → ℝ → ℝ) : Pro
   /-- Half-plane local Lipschitz continuity of `∂₂ (σ i)`. -/
   partial2_sigma_locLip : ∀ i, IsLocallyLipschitzHalfPlane (partial2 (σ i))
 
-@[simp, grind =]
+@[grind =]
 theorem regimeSDEAssump1_iff {E : Type*} (μ σ : E → ℝ → ℝ → ℝ) :
     RegimeSDEAssump1 μ σ ↔
       (∀ i, IsC00HalfPlane (μ i)) ∧ (∀ i, HasLinearGrowth (μ i)) ∧
@@ -197,7 +197,7 @@ structure RegimeSDEAssump2 {E : Type*} (σ : E → ℝ → ℝ → ℝ) : Prop w
   /-- Existence of a uniform bound `|∂₁^+ (σ i) (t, x)| / (σ i t x)² ≤ K` on `t ≥ 0`. -/
   exists_timeDeriv_bound : ∃ K, HasSigmaTimeDerivBound σ K
 
-@[simp, grind =]
+@[grind =]
 theorem regimeSDEAssump2_iff {E : Type*} (σ : E → ℝ → ℝ → ℝ) :
     RegimeSDEAssump2 σ ↔
       (∃ v V, HasSigmaBounds σ v V) ∧ (∃ K, HasSigmaTimeDerivBound σ K) :=

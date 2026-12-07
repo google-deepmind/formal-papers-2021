@@ -62,14 +62,14 @@ standard Lean axioms on canonical fractional Sobolev and negative-order dual spa
 ## Source correspondence
 
 * `MAIN.tex` (`arXiv:2110.11063v1`):
-  * Section 1 (`\label{sec:intro}`): exterior `Ω_e = ℝⁿ \ closure Ω` and closed neighborhood
+  * Section 1: exterior `Ω_e = ℝⁿ \ closure Ω` and closed neighborhood
     `N(A, r) = {x : dist(x, A) ≤ r}` (`exterior`, `closedNeighborhood`).
-  * Section 2.1: Lemma 2.1 (`\label{ucpfraclap}`: `ucp_fracLaplacian`, `ucp_realFracSobolev`)
+  * Section 2.1: Lemma 2.1 (`ucp_fracLaplacian`, `ucp_realFracSobolev`)
     and Lemma 2.2 (`poincare_fracLaplacian`, `poincare_fracLaplacian_sq`,
     `poincare_fracLaplacian_norm_sq`).
   * Section 2.2: `B_0(H^s, H^{-s})` (`B0Submodule`), Definitions 2.3--2.4 (`HasPropagationBound`,
-    `HasFinitePropagation`, `propagation`, `IsQuasilocal`), and Lemma 2.5 (`\label{quasiprops}`:
-    `hasFinitePropagation_of_isLocalOp`, `isQuasilocal_of_hasFinitePropagation`,
+    `HasFinitePropagation`, `propagation`, `IsQuasilocal`), and Lemma 2.5
+    (`hasFinitePropagation_of_isLocalOp`, `isQuasilocal_of_hasFinitePropagation`,
     `isQuasilocal_l2OpToHsNegCLM`, `isQuasilocal_opAdjoint`, `opAdjoint_mem_B0Submodule`).
 
 ## Formalization notes

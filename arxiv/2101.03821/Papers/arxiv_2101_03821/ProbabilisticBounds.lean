@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Vasilii Novitskii, Alexander Gasnikov,
    "Improved Exploiting Higher Order Smoothness in Derivative-free Optimization and Continuous
-   Bandit", arXiv:2101.03821, https://arxiv.org/abs/2101.03821. Original paper copyright (c)
+   Bandit", arXiv:2101.03821v2, https://arxiv.org/abs/2101.03821. Original paper copyright (c)
    2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -17,16 +17,16 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Probability.Independence.Basic
 
 /-!
-# Probabilistic Bias and Second-Moment Bounds (`arXiv:2101.03821`)
+# Probabilistic Bias and Second-Moment Bounds (`arXiv:2101.03821v2`)
 
 Lifts the deterministic spherical and kernel bounds of
 `Papers.arxiv_2101_03821.GradientEstimator` to expectations over the joint algorithmic
 randomness `(r_k, e_k, x_{k-1}, ξ_k, ξ'_k)` under `AdversarialNoiseAssumptions`:
 - Bounded-iterate integrability helpers on compact domains `Q`;
 - `expected_bias_inner_bound`: `|𝔼[⟪∇ f(x_{k-1}) - g̃_k, x_{k-1} - x^*⟫]| ≤
-  κ_β * L * √n * τ_k^(β - 1) * 𝔼[‖x_{k-1} - x^*‖]` (eqs. (19)–(24));
+  κ_β * L * √n * τ_k^(β - 1) * 𝔼[‖x_{k-1} - x^*‖]` (eqs. (13)–(21));
 - `expected_gradientEstimator_norm_sq_le`: `𝔼[‖g̃_k‖^2] ≤
-  (3 / 2) * c^* * κ * n * G^2 + κ * n^2 * σ^2 / τ_k^2` (eqs. (25)–(30)).
+  c^* * κ * n * G^2 + (3 / 2) * κ * n^2 * σ^2 / τ_k^2` (eqs. (23)–(31)).
 -/
 
 open scoped ENNReal InnerProductSpace NNReal Pointwise
@@ -162,7 +162,7 @@ private lemma shift_mem_cthickening {Q : Set E} {τk τmax : ℝ} (hτk : 0 < τ
   · rw [dist_eq_norm, sub_sub_cancel_left, norm_neg]
     exact hnorm.trans hτ_le
 
-/-- Expected bias inner-product bound (`eqs. (19)–(24)`):
+/-- Expected bias inner-product bound (`eqs. (11)–(21)`):
 under `AdversarialNoiseAssumptions` on a compact set `Q`, at step `k ≥ 1` with `0 < τ k ≤ τmax`,
 `|𝔼[⟪∇ f(x_{k-1}) - g̃_k, x_{k-1} - x^*⟫]| ≤ κ_β * L * √n * (τ k)^(β - 1) * 𝔼[‖x_{k-1} - x^*‖]`. -/
 theorem expected_bias_inner_bound {P : Measure Ω} [IsProbabilityMeasure P]
@@ -543,7 +543,7 @@ private lemma aestronglyMeasurable_gradientEstimator_norm_sq {P : Measure Ω}
     exact ((aestronglyMeasurable_const.mul (h1.sub h2)).mul hK_meas).smul he_meas
   exact hvec.norm.pow 2
 
-/-- Expected squared norm bound for the gradient estimator (`eqs. (25)–(30)`):
+/-- Expected squared norm bound for the gradient estimator (`eqs. (22)–(31)`):
 under `AdversarialNoiseAssumptions` on a compact set `Q`, if `f` is `G`-Lipschitz on
 `Metric.cthickening τmax Q` (`0 ≤ G`) and `0 < τ k ≤ τmax` (`1 ≤ k`), then
 `𝔼[‖g̃_k‖^2] ≤ c^* * κ * n * G^2 + (3 / 2) * κ * n^2 * σ^2 / (τ k)^2`. -/

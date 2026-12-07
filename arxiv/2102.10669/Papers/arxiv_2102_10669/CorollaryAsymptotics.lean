@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Colin Gallagher, Rebecca Killick, Robert
    Lund, Xueheng Shi, "Autocovariance Estimation in the Presence of Changepoints",
-   arXiv:2102.10669v1, https://arxiv.org/abs/2102.10669. Original paper copyright (c) 2021 the
+   arXiv:2102.10669v2, https://arxiv.org/abs/2102.10669. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,7 +23,7 @@ import TauCeti.Probability.Distributions.Gaussian.Affine
 # Repaired Asymptotic Normality for Yule–Walker Difference Estimators (Corollary 1)
 
 This module formalizes the repaired version of Corollary 1 (``) from Section 4
-of Gallagher–Killick–Lund–Shi (`arXiv:2102.10669v1`), proving that for a causal $\mathrm{AR}(p)$
+of Gallagher–Killick–Lund–Shi (`arXiv:2102.10669v2`), proving that for a causal $\mathrm{AR}(p)$
 process with innovation variance $\sigma^2 > 0$ contaminated by mean-shift changepoints satisfying
 Assumption A.1 ($|\mu_{k+1} - \mu_k| \le B$) and repaired Assumption A.2 ($m(N)/\sqrt{N} \to 0$),
 the Yule–Walker difference estimator satisfies
@@ -55,7 +55,7 @@ $\mathbb{Z} \to \mathrm{Bool}$. All results hold under standard Lean axioms.
 
 ## Source correspondence
 
-Corresponds to `arxiv_temp.tex` (`arXiv:2102.10669v1`, Section 4):
+Corresponds to `arxiv_temp.tex` (`arXiv:2102.10669v2`, Section 4):
 - Lines 325–343 (`` and proof): `repairedCor1D`, `repairedCor1D_mulVec_sub_eq`,
   `repairedCorollary1Cov`, `repairedCorollary1`.
 

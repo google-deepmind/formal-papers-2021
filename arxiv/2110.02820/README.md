@@ -1,5 +1,7 @@
 # Randomized Nyström Preconditioning (`arXiv:2110.02820`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of all 19 compiled mathematical claims (4 theorems, 6 propositions, 5 lemmas,
 and 4 corollaries) in *"Randomized Nyström Preconditioning"* by Zachary Frangella, Joel A. Tropp,
 and Madeleine Udell, proved under **standard Lean axioms** (`propext`, `Classical.choice`,
@@ -11,7 +13,7 @@ and Madeleine Udell, proved under **standard Lean axioms** (`propext`, `Classica
 - **Author(s)**: Zachary Frangella, Joel A. Tropp, Madeleine Udell
 - **Copyright**: Copyright © 2021 Zachary Frangella, Joel A. Tropp, Madeleine Udell (retained under
   CC BY 4.0; published version DOI `10.1137/21m1466244`, 2023).
-- **Source**: https://arxiv.org/abs/2110.02820 (`arXiv:2110.02820`, DOI:
+- **Source**: https://arxiv.org/abs/2110.02820 (`arXiv:2110.02820v2`, DOI:
   https://doi.org/10.1137/21m1466244); arXiv math.NA
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
   (https://creativecommons.org/licenses/by/4.0/, legal code:

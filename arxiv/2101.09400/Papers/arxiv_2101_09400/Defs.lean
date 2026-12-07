@@ -33,7 +33,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 Core definitions and foundational well-posedness results for the damped nonlinear pendulum
 $$\ddot{x} + 2\alpha \dot{x} + x(1 + f(x)) = 0$$
 from Section 1 and Section 2 of Jaime Arango, *Oscillation time and damping coefficients in a
-nonlinear pendulum* (`arXiv:2101.09400v1`).
+nonlinear pendulum* (`arXiv:2101.09400v2`).
 
 ## Main declarations
 

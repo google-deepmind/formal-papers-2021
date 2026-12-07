@@ -1,5 +1,7 @@
 # Performance Evaluation of Cooperative NOMA-based Improved Hybrid SWIPT Protocol
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record five mathematical discrepancies identified in the compiled LaTeX source of Ahmed Al Amin and Soo Young Shin, *Performance Evaluation of Cooperative NOMA-based Improved Hybrid SWIPT Protocol* (`arXiv:2106.10799v1`, submitted `2021-06-20`, `main.tex`, compiled portion lines 362–1080 ending at `\end{document}`, together with Figures 1–9). Every discrepancy below is verified by explicit Lean 4 theorems on canonical Rayleigh fading carriers and admissible system parameters, and is paired with amended formulas and exact characterizations.

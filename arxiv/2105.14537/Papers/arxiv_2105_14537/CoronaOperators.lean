@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -19,18 +19,18 @@ import Mathlib.Tactic
 /-!
 # Corona Open Edges and Creation, Annihilation, and Number Operators
 
-Formalization of Section 7.1 (``--``, `fib.tex:2892–2960`) of Shai
-Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v1`), proved under standard Lean
+Formalization of Section 7.1 ((7.4)--(7.8), `fib.tex:2892–2960`) of Shai
+Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v2`), proved under standard Lean
 axioms.
 
 ## Main declarations & source correspondence
 
-- `fib.tex:2892–2905` (``): `IdealSet.coronaAnnihilationOp`, `IdealSet.coronaDOp`.
-- `fib.tex:2914–2933` (``): `IdealSet.openEdges`, `IdealSet.mem_openEdges`,
+- `fib.tex:2892–2905` ((7.4)): `IdealSet.coronaAnnihilationOp`, `IdealSet.coronaDOp`.
+- `fib.tex:2914–2933` ((7.5)): `IdealSet.openEdges`, `IdealSet.mem_openEdges`,
   `IdealSet.comp_insertMediant`, `IdealSet.mem_openEdges_compVec_iff`, `IdealSet.hOne`,
   `IdealSet.card_openEdges_add_hOne`, `IdealSet.hOne_le_card_Phi`.
-- `fib.tex:2934–2942` (``): `IdealSet.coronaCreationOp`, `IdealSet.coronaDStarOp`.
-- `fib.tex:2943–2960` (``--``): `IdealSet.coronaNumberOp`,
+- `fib.tex:2934–2942` ((7.6)): `IdealSet.coronaCreationOp`, `IdealSet.coronaDStarOp`.
+- `fib.tex:2943–2960` ((7.7)--(7.8)): `IdealSet.coronaNumberOp`,
   `IdealSet.coronaNOp`, `IdealSet.eigenvalueE`, `IdealSet.eigenvalueE_eq`,
   `IdealSet.eigenvalueE_bounds`, `IdealSet.coronaNumberOp_coeff_self`, `IdealSet.CommutesOffDiag`,
   `IdealSet.coronaNOp_eq_diag_iff_commutesOffDiag` (see
@@ -39,8 +39,8 @@ axioms.
 
 ## Formalization Notes
 
-- **Off-diagonal failure of $N[c] = e_c \cdot [c]$ at $m \ge 7$ in ``
-  (`arXiv:2105.14537v1`, `fib.tex:2943–2960`)**: Adding a mediant $w_i = c_i + c_{i+1}$ and
+- **Off-diagonal failure of $N[c] = e_c \cdot [c]$ at $m \ge 7$ in (7.8)
+  (`arXiv:2105.14537v2`, `fib.tex:2943–2960`)**: Adding a mediant $w_i = c_i + c_{i+1}$ and
   removing $v \in c^{\max}$ ($v \ne w_i.\mathrm{mother}$) commute on $\mathcal{C}$, but on coronas
   requires $c \cup \{w_i\} \in \mathcal{K}$ iff $c \setminus \{v\} \in \mathcal{K}$ whenever
   $(c \cup \{w_i\}) \setminus \{v\} \in \mathcal{K}_m$. While the $[c]$-coefficient of $N[c]$ is
@@ -56,11 +56,11 @@ namespace Papers.arxiv_2105_14537
 
 namespace IdealSet
 
-/-! ### Part 1: Corona Annihilation Operator $d$ (``) -/
+/-! ### Part 1: Corona Annihilation Operator $d$ ((7.4)) -/
 
 /-- Degree-graded corona annihilation operator $d : \mathbb{Z}\mathcal{K}_m \to
 \mathbb{Z}\mathcal{K}_{m-1}$, sending $[c] \mapsto \sum_{v \in \mathrm{cl}(c)} [c \setminus \{v\}]$
-(``). -/
+((7.4)). -/
 @[expose] noncomputable def coronaAnnihilationOp (m : ℕ) :
     FreeAbelianGroup (CoronaDeg m) →+ FreeAbelianGroup (CoronaDeg (m - 1)) :=
   FreeAbelianGroup.lift fun c ↦
@@ -76,7 +76,7 @@ namespace IdealSet
   FreeAbelianGroup.lift_apply_of _ c
 
 /-- Ungraded corona annihilation operator $d : \mathbb{Z}\mathcal{K} \to \mathbb{Z}\mathcal{K}$,
-sending $[c] \mapsto \sum_{v \in \mathrm{cl}(c)} [c \setminus \{v\}]$ (``). -/
+sending $[c] \mapsto \sum_{v \in \mathrm{cl}(c)} [c \setminus \{v\}]$ ((7.4)). -/
 @[expose] noncomputable def coronaDOp :
     FreeAbelianGroup Corona →+ FreeAbelianGroup Corona :=
   FreeAbelianGroup.lift fun c ↦
@@ -90,10 +90,10 @@ sending $[c] \mapsto \sum_{v \in \mathrm{cl}(c)} [c \setminus \{v\}]$ (``). -/
           closedMax_isCorona v.2⟩ :=
   FreeAbelianGroup.lift_apply_of _ c
 
-/-! ### Part 2: Open Edges $\mathrm{op}(c)$ and Deficiency $h^1(c)$ (``) -/
+/-! ### Part 2: Open Edges $\mathrm{op}(c)$ and Deficiency $h^1(c)$ ((7.5)) -/
 
 /-- Computable finset of open boundary-edge indices $\mathrm{op}(c) = \{i \in \mathrm{Fin}\,c.m
-\mid c \cup \{c_i + c_{i+1}\} \in \mathcal{K}_{m+1}\}$ (``). -/
+\mid c \cup \{c_i + c_{i+1}\} \in \mathcal{K}_{m+1}\}$ ((7.5)). -/
 @[expose] def openEdges (c : IdealSet) : Finset (Fin c.m) :=
   Finset.univ.filter fun i ↦ isCoronaBoolAux (c.card + 2) (c.insertMediant i)
 
@@ -113,7 +113,7 @@ theorem card_openEdges_empty : empty.openEdges.card = 1 := by
   rw [openEdges_empty, Finset.card_univ, Fintype.card_fin, m_empty]
 
 /-- Mediant insertion on an operad composition $c \circ f$ at edge $(r, j)$ inserts the mediant
-inside the $r$-th slot $f(r)$ (``, ``). -/
+inside the $r$-th slot $f(r)$ (Proposition 1, (6.2)). -/
 theorem comp_insertMediant (c : IdealSet) (f : Fin c.m → IdealSet) (r : Fin c.m)
     (j : Fin (f r).m) :
     (c.comp f).insertMediant (c.compEdgeEquiv f ⟨r, j⟩) =
@@ -529,7 +529,7 @@ private lemma not_isCorona_comp_interior_neg (b : IdealSet) (ν : Fin b.m → �
   fun hcor ↦ not_isStarSet_intIdeal_insertMediant_neg hn j hj0 hjm b _ r (Function.update_self ..)
     (isCorona_isStarSet hcor)
 
-/-- Inductive characterization of open edges on $c = b \circ \nu$ (``,
+/-- Inductive characterization of open edges on $c = b \circ \nu$ ((7.5),
 `fib.tex:2925–2933`): on the $r$-th boundary edge of $b = \Phi c$, the fin-tip edge is always open,
 the opposite extreme edge is open when $\nu_r = 0$ or $r \in \mathrm{op}(b)$, and all interior fin
 edges ($0 < j < |\nu_r| + 1$) are never open. -/
@@ -580,7 +580,7 @@ theorem mem_openEdges_compVec_iff {b : IdealSet} (hb : b.IsCorona) (ν : Fin b.m
         exact not_isCorona_comp_interior_pos b ν r hn j (by omega) (by omega)
 
 /-- Exact count of open edges on $b \circ \nu$: each slot contributes $2$ open edges except slots
-with $\nu_r \ne 0$ and $r \notin \mathrm{op}(b)$, which contribute $1$ (``). -/
+with $\nu_r \ne 0$ and $r \notin \mathrm{op}(b)$, which contribute $1$ ((7.5)). -/
 theorem card_openEdges_compVec {b : IdealSet} (hb : b.IsCorona) (ν : Fin b.m → ℤ) :
     (b.compVec ν).openEdges.card +
       (Finset.univ.filter fun r : Fin b.m ↦ ν r ≠ 0 ∧ r ∉ b.openEdges).card = 2 * b.m := by
@@ -642,7 +642,7 @@ theorem one_le_card_openEdges {c : IdealSet} (hc : c.IsCorona) : 1 ≤ c.openEdg
     have hm1 := (phiIdeal hb).one_le_m
     rw [← eq_compVec_lambda hb hne] at hcount; omega
 
-/-- Deficiency invariant $h^1(c) = 2 + 2 \#\Phi c - \#\mathrm{op}(c)$ (``). -/
+/-- Deficiency invariant $h^1(c) = 2 + 2 \#\Phi c - \#\mathrm{op}(c)$ ((7.5)). -/
 @[expose] noncomputable def hOne (c : IdealSet) : ℕ := 2 + 2 * c.Phi.card - c.openEdges.card
 
 lemma hOne_def (c : IdealSet) : c.hOne = 2 + 2 * c.Phi.card - c.openEdges.card := rfl
@@ -651,7 +651,7 @@ lemma hOne_def (c : IdealSet) : c.hOne = 2 + 2 * c.Phi.card - c.openEdges.card :
   rw [hOne_def, Phi_empty, Finset.card_empty, card_openEdges_empty]
 
 /-- Formula for $h^1(b \circ \nu)$ as the number of non-zero slots on non-open edges of $b$
-(``). -/
+((7.5)). -/
 theorem hOne_compVec_eq {b : IdealSet} (hb : b.IsCorona) (ν : Fin b.m → ℤ) :
     (b.compVec ν).hOne =
       (Finset.univ.filter fun r : Fin b.m ↦ ν r ≠ 0 ∧ r ∉ b.openEdges).card := by
@@ -659,7 +659,7 @@ theorem hOne_compVec_eq {b : IdealSet} (hb : b.IsCorona) (ν : Fin b.m → ℤ) 
   have hbm : 2 * b.m = 2 + 2 * (b.compVec ν).Phi.card := by rw [Phi_compVec, b.m_def]; omega
   rw [hOne_def, ← hbm]; omega
 
-/-- Open-edge count identity (``):
+/-- Open-edge count identity ((7.5)):
 $\#\mathrm{op}(c) + h^1(c) = 2 + 2 \#\Phi c$ for every corona $c$. -/
 theorem card_openEdges_add_hOne {c : IdealSet} (hc : c.IsCorona) :
     c.openEdges.card + c.hOne = 2 + 2 * c.Phi.card := by
@@ -672,7 +672,7 @@ theorem card_openEdges_add_hOne {c : IdealSet} (hc : c.IsCorona) :
     have heq := eq_compVec_lambda hb hne
     rwa [← hOne_compVec_eq hb_cor (lambda hb), ← heq, hbm] at hcount
 
-/-- Upper bound $h^1(c) \le \#\Phi c$ for nonempty coronas (``). -/
+/-- Upper bound $h^1(c) \le \#\Phi c$ for nonempty coronas ((7.5)). -/
 theorem hOne_le_card_Phi {c : IdealSet} (hc : c.IsCorona) (hcn : c.carrier.Nonempty) :
     c.hOne ≤ c.Phi.card := by
   obtain ⟨hb, hb_cor⟩ := (isCorona_iff_phiIdeal c).mp hc
@@ -687,7 +687,7 @@ theorem hOne_le_card_Phi {c : IdealSet} (hc : c.IsCorona) (hcn : c.carrier.Nonem
 
 /-- Degree-graded corona creation operator $d^\star : \mathbb{Z}\mathcal{K}_m \to
 \mathbb{Z}\mathcal{K}_{m+1}$, sending $[c] \mapsto \sum_{i \in \mathrm{op}(c)}
-[c \cup \{c_i + c_{i+1}\}]$ (``). -/
+[c \cup \{c_i + c_{i+1}\}]$ ((7.6)). -/
 @[expose] noncomputable def coronaCreationOp (m : ℕ) :
     FreeAbelianGroup (CoronaDeg m) →+ FreeAbelianGroup (CoronaDeg (m + 1)) :=
   FreeAbelianGroup.lift fun c ↦
@@ -703,7 +703,7 @@ theorem hOne_le_card_Phi {c : IdealSet} (hc : c.IsCorona) (hcn : c.carrier.Nonem
   FreeAbelianGroup.lift_apply_of _ c
 
 /-- Ungraded corona creation operator $d^\star : \mathbb{Z}\mathcal{K} \to \mathbb{Z}\mathcal{K}$
-(``). -/
+((7.6)). -/
 @[expose] noncomputable def coronaDStarOp :
     FreeAbelianGroup Corona →+ FreeAbelianGroup Corona :=
   FreeAbelianGroup.lift fun c ↦
@@ -717,7 +717,7 @@ theorem hOne_le_card_Phi {c : IdealSet} (hc : c.IsCorona) (hcn : c.carrier.Nonem
   FreeAbelianGroup.lift_apply_of _ c
 
 /-- Degree-graded corona number operator $N = d \circ d^\star - d^\star \circ d :
-\mathbb{Z}\mathcal{K}_m \to \mathbb{Z}\mathcal{K}_m$ (``). -/
+\mathbb{Z}\mathcal{K}_m \to \mathbb{Z}\mathcal{K}_m$ ((7.7)). -/
 @[expose] noncomputable def coronaNumberOp :
     (m : ℕ) → FreeAbelianGroup (CoronaDeg m) →+ FreeAbelianGroup (CoronaDeg m)
   | 0 => 0
@@ -730,13 +730,13 @@ theorem hOne_le_card_Phi {c : IdealSet} (hc : c.IsCorona) (hcn : c.carrier.Nonem
       ((coronaCreationOp m).comp (coronaAnnihilationOp (m + 1)))
 
 /-- Ungraded corona number operator $N = d \circ d^\star - d^\star \circ d :
-\mathbb{Z}\mathcal{K} \to \mathbb{Z}\mathcal{K}$ (``). -/
+\mathbb{Z}\mathcal{K} \to \mathbb{Z}\mathcal{K}$ ((7.7)). -/
 @[expose] noncomputable def coronaNOp :
     FreeAbelianGroup Corona →+ FreeAbelianGroup Corona :=
   coronaDOp.comp coronaDStarOp - coronaDStarOp.comp coronaDOp
 
 /-- Diagonal coefficient $e_c = \#\mathrm{op}(c) - \#\mathrm{cl}(c)$ of the corona number operator
-(``). -/
+((7.8)). -/
 @[expose] def eigenvalueE (c : IdealSet) : ℤ :=
   (c.openEdges.card : ℤ) - (c.closedMax.card : ℤ)
 
@@ -746,13 +746,13 @@ lemma eigenvalueE_def (c : IdealSet) :
 @[simp] theorem eigenvalueE_empty : eigenvalueE empty = 1 := by
   rw [eigenvalueE_def, card_openEdges_empty, closedMax_empty, Finset.card_empty]; rfl
 
-/-- Expansion $e_c = 1 + \#\Phi c + h^\circ(c) - h^1(c)$ for every corona $c$ (``). -/
+/-- Expansion $e_c = 1 + \#\Phi c + h^\circ(c) - h^1(c)$ for every corona $c$ ((7.8)). -/
 theorem eigenvalueE_eq {c : IdealSet} (hc : c.IsCorona) :
     eigenvalueE c = 1 + (c.Phi.card : ℤ) + (c.hZero : ℤ) - (c.hOne : ℤ) := by
   have h0 := card_closedMax_add_hZero c; have h1 := card_openEdges_add_hOne hc
   rw [eigenvalueE_def]; omega
 
-/-- Bounds $1 \le e_c \le 1 + 2 \#\Phi c$ for every corona $c$ (``). -/
+/-- Bounds $1 \le e_c \le 1 + 2 \#\Phi c$ for every corona $c$ ((7.8)). -/
 theorem eigenvalueE_bounds {c : IdealSet} (hc : c.IsCorona) :
     1 ≤ eigenvalueE c ∧ eigenvalueE c ≤ 1 + 2 * (c.Phi.card : ℤ) := by
   rcases Finset.eq_empty_or_nonempty c.carrier with h0 | hne
@@ -761,7 +761,7 @@ theorem eigenvalueE_bounds {c : IdealSet} (hc : c.IsCorona) :
     rw [eigenvalueE_eq hc]; omega
 
 /-- When $h^\circ(c) = h^1(c)$ on a nonempty corona, $e_c = 1 + \#\Phi c = \#c^{\max}$
-(``). -/
+((7.8)). -/
 theorem eigenvalueE_of_hZero_eq_hOne {c : IdealSet} (hc : c.IsCorona) (hcn : c.carrier.Nonempty)
     (heq : c.hZero = c.hOne) :
     eigenvalueE c = 1 + (c.Phi.card : ℤ) ∧ eigenvalueE c = (c.maxSet.card : ℤ) := by
@@ -1186,7 +1186,7 @@ private lemma evalCoeff_offDiagTerm_eq_zero {d : IdealSet} {i : Fin d.m} {v : Po
   · simp
 
 /-- The diagonal $[c]$-coefficient of $N[c]$ is always $e_c = \#\mathrm{op}(c) - \#\mathrm{cl}(c)$
-(``). -/
+((7.8)). -/
 theorem coronaNOp_coeff_self (c : Corona) :
     FreeAbelianGroup.toFinsupp (coronaNOp (FreeAbelianGroup.of c)) c = eigenvalueE c.1 := by
   rw [← evalCoeff_apply]
@@ -1203,7 +1203,7 @@ theorem coronaNOp_coeff_self (c : Corona) :
     rw [map_zsmul, evalCoeff_offDiagTerm_eq_zero fun hv hmo ↦ swapCoronaSet_ne_self hv hmo,
       smul_zero]
 
-/-- Graded diagonal coefficient identity (``): the $[c]$-coefficient of
+/-- Graded diagonal coefficient identity ((7.8)): the $[c]$-coefficient of
 `coronaNumberOp m [c]` is $e_c$. -/
 theorem coronaNumberOp_coeff_self (m : ℕ) (c : CoronaDeg m) :
     FreeAbelianGroup.toFinsupp (coronaNumberOp m (FreeAbelianGroup.of c)) c =
@@ -1212,7 +1212,7 @@ theorem coronaNumberOp_coeff_self (m : ℕ) (c : CoronaDeg m) :
   simpa [coronaDegIncl] using coronaNOp_coeff_self c.1
 
 /-- Exact off-diagonal coefficient of a swapped corona $c' = (c \cup \{w_i\}) \setminus \{v\}$ in
-$N[c]$ (``--``). -/
+$N[c]$ ((7.7)--(7.8)). -/
 theorem coronaNOp_coeff_swap (c : Corona) (hc : c.1.carrier.Nonempty) (i : Fin c.1.m)
     (v : PosRatPair) (hv : v ∈ c.1.maxSet) (hne : v ≠ (c.1.isFareyEdge_vertex i).mediant.mother)
     (c' : Corona) (hc' : c'.1 = swapCoronaSet c.1 i v hv hne) :
@@ -1248,7 +1248,7 @@ removing an unrelated maximal point $v$ yields a corona, $i \in \mathrm{op}(c) \
     (hne : v ≠ (d.isFareyEdge_vertex i).mediant.mother),
     (swapCoronaSet d i v hv hne).IsCorona → (i ∈ d.openEdges ↔ v ∈ d.closedMax)
 
-/-- Necessary and sufficient criterion for $N[c] = e_c \cdot [c]$ (``). -/
+/-- Necessary and sufficient criterion for $N[c] = e_c \cdot [c]$ ((7.8)). -/
 theorem coronaNOp_eq_diag_iff_commutesOffDiag (c : Corona) :
     coronaNOp (FreeAbelianGroup.of c) = eigenvalueE c.1 • FreeAbelianGroup.of c ↔
       CommutesOffDiag c.1 := by
@@ -1278,7 +1278,7 @@ theorem coronaNOp_eq_diag_iff_commutesOffDiag (c : Corona) :
         · rw [offDiagTerm, dite_eq_left h1, dite_eq_right h2]; exact smul_zero _
       · rw [offDiagTerm, dite_eq_right h1]; exact smul_zero _
 
-/-- Graded diagonalization under `CommutesOffDiag` (``). -/
+/-- Graded diagonalization under `CommutesOffDiag` ((7.8)). -/
 theorem coronaNumberOp_eq_diag_of_commute (m : ℕ) (c : CoronaDeg m)
     (hcomm : CommutesOffDiag c.1.1) :
     coronaNumberOp m (FreeAbelianGroup.of c) = eigenvalueE c.1.1 • FreeAbelianGroup.of c :=

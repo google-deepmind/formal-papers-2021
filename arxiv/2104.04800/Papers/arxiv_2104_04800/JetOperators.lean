@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: C. Muriel, M. C. Nucci, "Generalized
    symmetries, first integrals, and exact solutions of chains of differential equations",
-   arXiv:2104.04800 (v1), https://arxiv.org/abs/2104.04800, DOI:
+   arXiv:2104.04800 (v2), https://arxiv.org/abs/2104.04800, DOI:
    https://doi.org/10.46298/ocnmp.7360. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -27,7 +27,7 @@ import Mathlib.Tactic.Ring
 
 Formalizes Section 1 and the core jet-prolongation definitions of Section 2 of C. Muriel and
 M. C. Nucci, *Generalized symmetries, first integrals, and exact solutions of chains of differential
-equations* (`arXiv:2104.04800v1`):
+equations* (`arXiv:2104.04800v2`):
 
 1. **Jet space and trajectory prolongation**: infinite-order jet coordinates
    `JetPoint := ℝ × (ℕ → ℝ)` with independent variable `jetT`, dependent jet coordinates `jetU k`,
@@ -62,7 +62,7 @@ equations* (`arXiv:2104.04800v1`):
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2104.04800v1`):
+- `main.tex` (`arXiv:2104.04800v2`):
   - Section 1, Eq. (1)–(3): `diffOp`, `totalDeriv`, `iterDiffOp`.
   - Section 1–2, Eq. (5) and Eq. (7): `chainPoly`.
   - Section 1–2, Eq. (4) and Eq. (10): `evolProlong`, `lambdaCoeff`,
@@ -260,7 +260,7 @@ theorem partialU_const_mul (k : ℕ) (c : ℝ) {F : JetPoint → ℝ} {p : JetPo
   deriv_const_mul_field c
 
 /-- Total derivative operator `D_t F = ∂_t F + ∑_{k=0}^r u_{k+1} ∂_{u_k} F` truncated at jet
-order `r` (Eq. (2) of `arXiv:2104.04800v1`). -/
+order `r` (Eq. (2) of `arXiv:2104.04800v2`). -/
 @[expose, nolint defsWithUnderscore]
 noncomputable def totalDeriv (r : ℕ) (F : JetPoint → ℝ) (p : JetPoint) : ℝ :=
   partialT F p + ∑ k ∈ range (r + 1), p.2 (k + 1) * partialU k F p

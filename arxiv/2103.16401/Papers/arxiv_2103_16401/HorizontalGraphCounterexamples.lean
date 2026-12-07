@@ -22,7 +22,7 @@ import TauCeti.Geometry.Euclidean.Volume.Measure
 This module constructs the Cantor-octal horizontal parabolic $C^1$ / Lipschitz graph
 counterexamples under standard Lean axioms for Remark 3.2(2) (`main.tex:256–258`) and
 Proposition 4.11 (`main.tex:576–580`) when $3 \le m \le n$ in Pertti Mattila,
-*Parabolic rectifiability, tangent planes and tangent measures* (`arXiv:2103.16401v2`), documented
+*Parabolic rectifiability, tangent planes and tangent measures* (`arXiv:2103.16401v4`), documented
 in `README.md#formalization-notes`:
 
 * `ParabolicSpace.exists_quadratic_bound_volume_image_pos`,

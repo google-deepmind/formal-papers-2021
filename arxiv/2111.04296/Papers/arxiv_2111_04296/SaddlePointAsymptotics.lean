@@ -47,9 +47,8 @@ saddle-point asymptotic representation (Lemma 2.5) of Yaskov (*Electron. Commun.
 
 ## Source correspondence
 
-* `main.tex`: Lemma 2.5 (``, ``, lines
-  163–169, where line 163 refers by `\ref{th:3}` to Theorem 2.4 (``)) and
-  Supplementary Material proof (``, lines 367–419).
+* `main.tex`: Lemma 2.5 (equation (4), lines 163–169, where line 163 writes "Theorem 2.3" in
+  place of Theorem 2.4) and Supplementary Material proof (equation (14), lines 367–419).
 
 ## Formalization Notes
 

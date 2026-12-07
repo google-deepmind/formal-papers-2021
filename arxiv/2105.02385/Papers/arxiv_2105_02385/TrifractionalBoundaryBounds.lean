@@ -17,37 +17,35 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 /-!
-# Trifractional Brownian Motion: Boundary Increment Bounds and Case-1 Repair (Lemma 3.1(c)-(d))
+# Trifractional Brownian Motion: Boundary Increment Bounds and Sharpening (Lemma 3.1(c)-(d))
 
-Formalization of Lemma 3.1(c) (`\eqref{eq_upper_Bound_1d>}`), Lemma 3.1(d)
-(`\eqref{eq_upper_Bound_1d2}` under the sharp hypothesis `H * K ≤ 1 / 2` and the repaired bound
-for `1 / 2 ≤ H * K`), and the explicit counterexample at
+Formalization of Lemma 3.1(c) (Eq. (3.4)), Lemma 3.1(d) (Eq. (3.5) under the sharp hypothesis
+`H * K ≤ 1 / 2` and the sharpened bound for `1 / 2 ≤ H * K`), and the explicit counterexample at
 `H = 15 / 16, K = 4 / 5, m = 0, n = 12, k = 2` for Han (`arXiv:2105.02385`).
 
 ## Main declarations
 
 * `Papers.arxiv_2105_02385.lemma_upper_bound_1c`:
-  Lemma 3.1(c) (`\eqref{eq_upper_Bound_1d>}`).
+  Lemma 3.1(c) (Eq. (3.4)).
 * `Papers.arxiv_2105_02385.lemma_upper_bound_1d_of_le_half`,
   `Papers.arxiv_2105_02385.lemma_upper_bound_1d_of_half_le`:
-  Lemma 3.1(d) (`\eqref{eq_upper_Bound_1d2}`) for `H * K ≤ 1 / 2` and the Case-1 repair for
-  `1 / 2 ≤ H * K`.
+  Lemma 3.1(d) (Eq. (3.5)) for `H * K ≤ 1 / 2` and the sharpened bound for `1 / 2 ≤ H * K`.
 * `Papers.arxiv_2105_02385.lemma_upper_bound_1d_counterexample`,
   `Papers.arxiv_2105_02385.lemma_upper_bound_1d_counterexample_exists`:
-  refutation of unguarded `\eqref{eq_upper_Bound_1d2}` when `H * K > 1 / 2` plus non-vacuity
-  witness on the canonical continuous trifractional Brownian motion realization.
+  refutation of unguarded Eq. (3.5) when `H * K > 1 / 2` plus non-vacuity witness on the
+  canonical continuous trifractional Brownian motion realization.
 
 ## Source correspondence
 
 * `TriGladysehv_210504.tex` (`arXiv:2105.02385`):
-  * ``: `Papers.arxiv_2105_02385.lemma_upper_bound_1c`.
-  * ``: `Papers.arxiv_2105_02385.lemma_upper_bound_1d_of_le_half`,
+  * Lemma 3.1(c), Eq. (3.4): `Papers.arxiv_2105_02385.lemma_upper_bound_1c`.
+  * Lemma 3.1(d), Eq. (3.5): `Papers.arxiv_2105_02385.lemma_upper_bound_1d_of_le_half`,
     `Papers.arxiv_2105_02385.lemma_upper_bound_1d_of_half_le`.
 
 ## Formalization Notes
 
-* Case 1 repair (`TriGladysehv_210504.tex`, Lemma 3.1(d), `\eqref{eq_upper_Bound_1d2}`): the source
-  inequality `φ^{(m,n)}_{1,k} ≤ 2 H K (k - 1)^{2 H K - 1} 2^{-2 H K n}` holds for `H * K ≤ 1 / 2`
+* Lemma 3.1(d) (`TriGladysehv_210504.tex:431-433`, Eq. (3.5)): the source inequality
+  `φ^{(m,n)}_{1,k} ≤ 2 H K (k - 1)^{2 H K - 1} 2^{-2 H K n}` holds for `H * K ≤ 1 / 2`
   (`lemma_upper_bound_1d_of_le_half`), but fails when `H * K > 1 / 2`, where `t ↦ t^{2 H K - 1}`
   is increasing rather than decreasing; the universal bound replaces `(k - 1)^{2 H K - 1}` by
   `k^{2 H K - 1}` (`lemma_upper_bound_1d_of_half_le`). Counterexample at
@@ -125,13 +123,14 @@ private lemma hasDerivAt_trifbmCov_right {H K a : ℝ} (ha : 0 < a) {t : ℝ} (h
 
 private lemma incrCov_one_left_mvt {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H K : ℝ} (hH : 0 < H) (hK0 : 0 < K) {Z : ℝ≥0 → Ω → ℝ}
-    (hZ : IsTrifractionalBrownianMotion H K Z P) {m n k : ℕ} (hk : 1 < k) :
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t) {m n k : ℕ} (hk : 1 < k) :
     ∃ τ ∈ Ioo (((k - 1 : ℕ) : ℝ) / 2 ^ n) ((k : ℝ) / 2 ^ n),
       incrCov Z P m n 1 k =
         (2 * H * K * τ ^ (2 * H * K - 1) *
           (1 - (1 + ((2 : ℝ) ^ (-(m : ℝ)) / τ) ^ (2 * H)) ^ (K - 1))) *
             (2 : ℝ) ^ (-(n : ℝ)) := by
-  rw [incrCov_trifbm_one_left hH hK0 hZ m n k]
+  rw [incrCov_trifbm_one_left hH hK0 hZ_gp hZ_mean hZ_cov m n k]
   set a : ℝ := (2 : ℝ) ^ (-(m : ℝ))
   set b' : ℝ := ((k - 1 : ℕ) : ℝ) / 2 ^ n
   set b : ℝ := (k : ℝ) / 2 ^ n
@@ -165,16 +164,18 @@ private lemma incrCov_one_left_mvt {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : 
   rw [hdiff] at hmul
   exact hmul.symm
 
-/-- **Lemma 3.1(c)** (`\eqref{eq_upper_Bound_1d>}`): for `0 < H`, `0 < K < 1`, and `1 < k`,
+/-- **Lemma 3.1(c)** (Eq. (3.4)): for `0 < H`, `0 < K < 1`, and `1 < k`,
 `0 ≤ φ^{(m,n)}_{1,k} ≤ L₃ (k - 1)^{2 H K - 1 - 2 H} 2^{-2 H m + (2 H - 2 H K) n}`. -/
 theorem lemma_upper_bound_1c {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H K : ℝ} (hH0 : 0 < H) (hK0 : 0 < K) (hK1 : K < 1) {Z : ℝ≥0 → Ω → ℝ}
-    (hZ : IsTrifractionalBrownianMotion H K Z P) (m n : ℕ) {k : ℕ} (hk : 1 < k) :
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
+    (m n : ℕ) {k : ℕ} (hk : 1 < k) :
     0 ≤ incrCov Z P m n 1 k ∧
       incrCov Z P m n 1 k ≤
         trifbmBoundConst₃ H K * ((k - 1 : ℕ) : ℝ) ^ (2 * H * K - 1 - 2 * H) *
           (2 : ℝ) ^ (-2 * H * (m : ℝ) + (2 * H - 2 * H * K) * (n : ℝ)) := by
-  obtain ⟨τ, hτ, heq⟩ := incrCov_one_left_mvt hH0 hK0 hZ hk
+  obtain ⟨τ, hτ, heq⟩ := incrCov_one_left_mvt hH0 hK0 hZ_gp hZ_mean hZ_cov hk
   set b' : ℝ := ((k - 1 : ℕ) : ℝ) / 2 ^ n
   have hb'_pos : 0 < b' := by
     have : (0 : ℝ) < ((k - 1 : ℕ) : ℝ) := by exact_mod_cast Nat.sub_pos_of_lt hk
@@ -246,16 +247,18 @@ theorem lemma_upper_bound_1c {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measur
             (2 : ℝ) ^ (-2 * H * (m : ℝ) - (n : ℝ))) := by ring
     _ = _ := by rw [h2_end]
 
-/-- **Lemma 3.1(d) under `H * K ≤ 1 / 2`** (exact `\eqref{eq_upper_Bound_1d2}`):
+/-- **Lemma 3.1(d) under `H * K ≤ 1 / 2`** (exact Eq. (3.5)):
 `φ^{(m,n)}_{1,k} ≤ 2 H K (k - 1)^{2 H K - 1} 2^{-2 H K n}`. -/
 theorem lemma_upper_bound_1d_of_le_half {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H K : ℝ} (hH0 : 0 < H) (hK0 : 0 < K) (_hK1 : K < 1) (hHK : H * K ≤ 1 / 2)
-    {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P)
+    {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
     (m n : ℕ) {k : ℕ} (hk : 1 < k) :
     incrCov Z P m n 1 k ≤
       2 * H * K * ((k - 1 : ℕ) : ℝ) ^ (2 * H * K - 1) *
         (2 : ℝ) ^ (-(2 * H * K * (n : ℝ))) := by
-  obtain ⟨τ, hτ, heq⟩ := incrCov_one_left_mvt hH0 hK0 hZ hk
+  obtain ⟨τ, hτ, heq⟩ := incrCov_one_left_mvt hH0 hK0 hZ_gp hZ_mean hZ_cov hk
   set b' : ℝ := ((k - 1 : ℕ) : ℝ) / 2 ^ n
   have hb'_pos : 0 < b' := by
     have : (0 : ℝ) < ((k - 1 : ℕ) : ℝ) := by exact_mod_cast Nat.sub_pos_of_lt hk
@@ -285,15 +288,17 @@ theorem lemma_upper_bound_1d_of_le_half {Ω : Type*} {mΩ : MeasurableSpace Ω} 
           ((2 : ℝ) ^ (-(n : ℝ) * (2 * H * K - 1)) * (2 : ℝ) ^ (-(n : ℝ))) := by ring
     _ = _ := by rw [h2_end]
 
-/-- **Lemma 3.1(d) under `1 / 2 ≤ H * K`** (Case-1 repair of `\eqref{eq_upper_Bound_1d2}`):
+/-- **Lemma 3.1(d) under `1 / 2 ≤ H * K`** (sharpened form of Eq. (3.5)):
 `φ^{(m,n)}_{1,k} ≤ 2 H K k^{2 H K - 1} 2^{-2 H K n}`. -/
 theorem lemma_upper_bound_1d_of_half_le {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {H K : ℝ} (hH0 : 0 < H) (hK0 : 0 < K) (_hK1 : K < 1) (hHK : 1 / 2 ≤ H * K)
-    {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion H K Z P)
+    {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov H K s t)
     (m n : ℕ) {k : ℕ} (hk : 1 < k) :
     incrCov Z P m n 1 k ≤
       2 * H * K * (k : ℝ) ^ (2 * H * K - 1) * (2 : ℝ) ^ (-(2 * H * K * (n : ℝ))) := by
-  obtain ⟨τ, hτ, heq⟩ := incrCov_one_left_mvt hH0 hK0 hZ hk
+  obtain ⟨τ, hτ, heq⟩ := incrCov_one_left_mvt hH0 hK0 hZ_gp hZ_mean hZ_cov hk
   set b' : ℝ := ((k - 1 : ℕ) : ℝ) / 2 ^ n
   set b : ℝ := (k : ℝ) / 2 ^ n
   have hb'_pos : 0 < b' := by
@@ -344,16 +349,18 @@ private lemma one_add_rpow_le_of_le_one {K u : ℝ} (hK0 : 0 ≤ K) (hK1 : K ≤
       ((eq_div_iff hu_pos.ne').mp hslope).symm
     nlinarith [hu_pos]
 
-/-- **Case-1 counterexample to unguarded `\eqref{eq_upper_Bound_1d2}`**: for any trifractional
-Brownian motion `Z` with `H = 15 / 16` and `K = 4 / 5` (`H * K = 3 / 4 > 1 / 2`), at `m = 0`,
-`n = 12`, `k = 2`, the claimed bound `2 H K (k - 1)^{2 H K - 1} 2^{-2 H K n}` is strictly smaller
-than `φ^{(0, 12)}_{1, 2}`. -/
+/-- **Counterexample to unguarded Eq. (3.5)**: for any centered Gaussian process `Z` with
+covariance `trifbmCov (15 / 16) (4 / 5)` (`H * K = 3 / 4 > 1 / 2`), at `m = 0`, `n = 12`, `k = 2`,
+the claimed bound `2 H K (k - 1)^{2 H K - 1} 2^{-2 H K n}` is strictly smaller than
+`φ^{(0, 12)}_{1, 2}`. -/
 theorem lemma_upper_bound_1d_counterexample {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
-    {Z : ℝ≥0 → Ω → ℝ} (hZ : IsTrifractionalBrownianMotion (15 / 16) (4 / 5) Z P) :
+    {Z : ℝ≥0 → Ω → ℝ}
+    (hZ_gp : IsGaussianProcess Z P) (hZ_mean : ∀ t : ℝ≥0, ∫ ω, Z t ω ∂P = 0)
+    (hZ_cov : ∀ s t : ℝ≥0, cov[Z s, Z t; P] = trifbmCov (15 / 16) (4 / 5) s t) :
     2 * (15 / 16 : ℝ) * (4 / 5) * ((2 - 1 : ℕ) : ℝ) ^ (2 * (15 / 16 : ℝ) * (4 / 5) - 1) *
         (2 : ℝ) ^ (-(2 * (15 / 16 : ℝ) * (4 / 5) * (12 : ℝ))) <
       incrCov Z P 0 12 1 2 := by
-  rw [incrCov_trifbm_one_left (by norm_num) (by norm_num) hZ 0 12 2]
+  rw [incrCov_trifbm_one_left (by norm_num) (by norm_num) hZ_gp hZ_mean hZ_cov 0 12 2]
   simp only [trifbmCov_apply, pow_zero, div_one, NNReal.coe_one, Real.one_rpow,
     show (2 - 1 : ℕ) = 1 by rfl, Nat.cast_one, Nat.cast_ofNat, NNReal.coe_div, NNReal.coe_pow,
     NNReal.coe_ofNat]
@@ -408,9 +415,8 @@ theorem lemma_upper_bound_1d_counterexample {Ω : Type*} {mΩ : MeasurableSpace 
   rw [hsub1]
   nlinarith [hsqrt, h2_18_pos, hdiff2_le]
 
-/-- Joint non-vacuity existence witness for the Case-1 counterexample to
-`\eqref{eq_upper_Bound_1d2}` on the canonical continuous trifractional Brownian motion
-realization. -/
+/-- Joint non-vacuity existence witness for the counterexample to Eq. (3.5) on the canonical
+continuous trifractional Brownian motion realization. -/
 theorem lemma_upper_bound_1d_counterexample_exists :
     ∃ (P : Measure (ℝ≥0 → ℝ)) (_ : IsProbabilityMeasure P) (Z : ℝ≥0 → (ℝ≥0 → ℝ) → ℝ),
       IsTrifractionalBrownianMotion (15 / 16) (4 / 5) Z P ∧
@@ -419,7 +425,8 @@ theorem lemma_upper_bound_1d_counterexample_exists :
         incrCov Z P 0 12 1 2 := by
   obtain ⟨P, hP, Z, hZ, _, _, _⟩ := exists_continuous_isTrifractionalBrownianMotion
     (H := 15 / 16) (K := 4 / 5) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  exact ⟨P, hP, Z, hZ, lemma_upper_bound_1d_counterexample hZ⟩
+  exact ⟨P, hP, Z, hZ,
+    lemma_upper_bound_1d_counterexample hZ.isGaussianProcess hZ.integral_eval hZ.covariance_eval⟩
 
 end Lemma31Boundary
 

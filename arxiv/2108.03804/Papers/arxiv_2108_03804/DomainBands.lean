@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gourab Ghatak, "Binomial Line Processes:
-   Distance Distributions", arXiv:2108.03804 (v1), https://arxiv.org/abs/2108.03804. Original
+   Distance Distributions", arXiv:2108.03804 (v2), https://arxiv.org/abs/2108.03804. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
-# Clipped and Unclipped Domain-Band Areas (`arXiv:2108.03804v1`)
+# Clipped and Unclipped Domain-Band Areas (`arXiv:2108.03804v2`)
 
 Exact Lebesgue area formulas for unclipped Poisson line process (PLP) domain bands and clipped
 binomial line process (BLP) domain bands in $\mathcal{D}_R = [0, \pi) \times [-R, R]$, together
@@ -51,7 +51,7 @@ piecewise display of the BLP domain-band area under standard Lean axioms.
 
 ## Formalization notes
 
-In `arXiv:2108.03804v1`, the printed piecewise display for $\mathcal{A}_D(x_t, t)$ (L307–325)
+In `arXiv:2108.03804v2`, the printed piecewise display for $\mathcal{A}_D(x_t, t)$ (L307–325)
 checks $|x_t|$ in its case guards while writing un-absoluted $x_t$ inside $\sqrt{1 -
 ((R \mp t)/x_t)^2}$ and $\arccos((R \mp t)/x_t)$, and omits the full-cylinder saturation regime
 $t - |x_t| > R$ (where $\mathcal{B}((x_t, 0), t)$ contains $\mathcal{B}((0, 0), R)$ and the band
@@ -594,7 +594,7 @@ theorem volume_real_blpDomainBand_of_nonneg {R x_t t : ℝ} (hR : 0 < R) (hx : 0
 
 /-! ### 3. Counterexamples to the un-repaired printed display -/
 
-/-- Literal transcription of the three-branch display printed in `arXiv:2108.03804v1` (L307–325),
+/-- Literal transcription of the three-branch display printed in `arXiv:2108.03804v2` (L307–325),
 using $|x_t|$ in the guards and un-absoluted $x_t$ in the branch bodies without a saturation
 branch for $t - |x_t| > R$. -/
 def printedBlpDomainAreaRaw (R x_t t : ℝ) : ℝ :=

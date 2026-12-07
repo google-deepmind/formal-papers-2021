@@ -51,9 +51,9 @@ Benjamin Van Roy), proved under standard Lean axioms.
 ## Source correspondence
 
 In `neurips_arxiv.tex` (`arXiv:2110.13973v1`):
-- Section 2.3 (``, lines 206–218): normalization bounds,
+- Section 2.3 (`Eq. (3)`, lines 206–218): normalization bounds,
   Radon–Nikodym derivative of `baJointUpdate`, and source-marginal preservation.
-- Section 2.3 (``, lines 220–227) & Appendix C (lines 492–528): exact
+- Section 2.3 (`Lemma 2`, lines 220–227) & Appendix C (lines 492–528): exact
   Kullback–Leibler identities and both Blahut–Arimoto variational inequalities.
 - Section 2.3 (line 229 & line 182): measure-theoretic Blahut–Arimoto monotonicity and
   correspondence with finite-alphabet `InformationTheory.blahutArimotoIter`.

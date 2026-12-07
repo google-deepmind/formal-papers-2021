@@ -1,17 +1,19 @@
 # Identifying Symmetries and Predicting Cluster Synchronization in Complex Networks
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Identifying symmetries and predicting cluster synchronization in complex
-networks* (`arXiv:2102.06957v1`).
+networks* (`arXiv:2102.06957v2`).
 
 ## Formalization Notes
 
 The notes below record mathematical discrepancies identified between the compiled source preprint
-(`Paper_Cluster.tex`, `arXiv:2102.06957v1`; DOI: `10.1016/j.chaos.2021.111703`) and our Lean 4
+(`Paper_Cluster.tex`, `arXiv:2102.06957v2`; DOI: `10.1016/j.chaos.2021.111703`) and our Lean 4
 formalization.
 
 ### 1. Converse of Eigenvector-Centrality Orbit Constancy (`Paper_Cluster.tex`, line 151)
 
-- **Source location**: `Paper_Cluster.tex` (`arXiv:2102.06957v1`), line 151 (in the
+- **Source location**: `Paper_Cluster.tex` (`arXiv:2102.06957v2`), line 151 (in the
   paragraph following Eq. `(1)`, ``).
 - **Source statement**: After proving that every graph automorphism permutation matrix $\mathcal{P}$
   fixes the Perron–Frobenius eigenvector centrality $\mathbf{X}$ ($\mathcal{P}\mathbf{X} =
@@ -70,7 +72,7 @@ formalization.
 
 ### 2. Terminology Note: Positive-Semidefinite Networks (`Paper_Cluster.tex`, lines 109 and 188)
 
-- **Source location**: `Paper_Cluster.tex` (`arXiv:2102.06957v1`), lines 109 and 188
+- **Source location**: `Paper_Cluster.tex` (`arXiv:2102.06957v2`), lines 109 and 188
   (*"undirected, connected, and positive semidefinite graph"* / *"undirected positive
   semi-definite networks"*).
 - **Clarification**: In network-science terminology, *"positive semidefinite graph"* refers to
@@ -85,7 +87,7 @@ formalization.
 - **Title**: *Identifying symmetries and predicting cluster synchronization in complex networks*
 - **Author(s)**: Pitambar Khanra, Subrata Ghosh, Karin Alfaro-Bittner, Prosenjit Kundu, Stefano Boccaletti, Chittaranjan Hens, Pinaki Pal
 - **Copyright**: Copyright © 2021 Pitambar Khanra, Subrata Ghosh, Karin Alfaro-Bittner, Prosenjit Kundu, Stefano Boccaletti, Chittaranjan Hens, Pinaki Pal (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.06957 (`arXiv:2102.06957v1`); DOI: https://doi.org/10.1016/j.chaos.2021.111703; arXiv nlin.AO (2021)
+- **Source**: https://arxiv.org/abs/2102.06957 (`arXiv:2102.06957v2`); DOI: https://doi.org/10.1016/j.chaos.2021.111703; arXiv nlin.AO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sidak Pal Singh, Gregor Bachmann, Thomas
    Hofmann, "Analytic Insights into Structure and Rank of Neural Network Hessian Maps",
-   arXiv:2106.16225 (v1), https://arxiv.org/abs/2106.16225. Original paper copyright (c) 2021
+   arXiv:2106.16225 (v2), https://arxiv.org/abs/2106.16225. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -27,7 +27,7 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 This module formalizes the setup, row-wise and column-wise vectorization, matrix-derivative
 calculus, deep linear and nonlinear feedforward architectures, and backpropagation equations from
 Section 2, Appendix S1, and Appendix S2.5 of S. P. Singh, G. Bachmann, and T. Hofmann,
-*Analytic Insights into Structure and Rank of Neural Network Hessian Maps* (`arXiv:2106.16225v1`)
+*Analytic Insights into Structure and Rank of Neural Network Hessian Maps* (`arXiv:2106.16225v2`)
 under standard Lean axioms.
 
 ## Main declarations
@@ -64,7 +64,7 @@ under standard Lean axioms.
 ## Source correspondence
 
 Corresponds to `main.tex` and
-`supplementary.tex` (`arXiv:2106.16225v1`):
+`supplementary.tex` (`arXiv:2106.16225v2`):
 * Section 2 (`main.tex:122-155`) & Appendix S2.5 (`\label{supp:matrix-derivative}`,
   `supplementary.tex:317-358`, Eqs. `\label{eq:vects}`, `\label{eq:axb-kro}`,
   `\label{eq:matrix-derivative}`, Theorem 19 `supplementary.tex:346-352`): `vecCol`, `vecRow`,

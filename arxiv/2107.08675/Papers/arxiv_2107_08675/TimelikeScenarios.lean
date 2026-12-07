@@ -3,7 +3,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Sahil Gopalkrishna Naik, Edwin Peter Lobo,
    Samrat Sen, Ramkrishna Patra, Mir Alimuddin, Tamal Guha, Some Sankar Bhattacharya, Manik
    Banik, "Composition of multipartite quantum systems: perspective from time-like paradigm",
-   arXiv:2107.08675 (v1), https://arxiv.org/abs/2107.08675. Original paper copyright (c) 2021
+   arXiv:2107.08675 (v2), https://arxiv.org/abs/2107.08675. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 # Time-Like Paradigm: Scenario-I, Scenario-II, and Non-Unique ICP Entropy
 
 Supplemental section *Time-like paradigm: two different scenarios* (`Manuscript.tex` lines
-634–655 and 682–689) of Naik *et al.* (`arXiv:2107.08675v1`), formalized under standard Lean
+634–655 and 682–689) of Naik *et al.* (`arXiv:2107.08675v2`), formalized under standard Lean
 axioms:
 
 1. **Scenario-I (H-FW), Definition 1, and NHP**: conditional probability polytope
@@ -73,7 +73,7 @@ axioms:
 
 ## Source correspondence
 
-- `Manuscript.tex` (`arXiv:2107.08675v1`):
+- `Manuscript.tex` (`arXiv:2107.08675v2`):
   - Scenario-I (H-FW), Definition 1, and No-Hypersignaling Principle (lines 634–649,
     Fig. 2 `` left).
   - Scenario-II (W-ANTV) and relation to $\mathcal{P}_D^{[k]}$ (lines 652–655, Fig. 2
@@ -83,7 +83,7 @@ axioms:
 
 ## Formalization Notes
 
-- In `Manuscript.tex` lines 682–689 (`arXiv:2107.08675v1`), the mixed state
+- In `Manuscript.tex` lines 682–689 (`arXiv:2107.08675v2`), the mixed state
   $\rho_{AB} = \frac{1}{2}\ket{00}\bra{00} + \frac{1}{2}\ket{++}\bra{++} =
   \frac{3}{4}\ket{\psi_1}\bra{\psi_1} + \frac{1}{4}\ket{\psi_2}\bra{\psi_2}$ is used to argue
   for non-unique distinguishable Shannon entropy decompositions when local systems are quantum

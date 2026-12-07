@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Jixiang Zhang and Yinfei Xu, "Age of Information in Relay-Assisted Status Updating Systems",
-arXiv:2107.01833 (v1), https://arxiv.org/abs/2107.01833. Original paper copyright (c) 2021 Jixiang
+arXiv:2107.01833 (v2), https://arxiv.org/abs/2107.01833. Original paper copyright (c) 2021 Jixiang
 Zhang and Yinfei Xu, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -18,7 +18,7 @@ public import Papers.arxiv_2107_01833.NonRelay
 This module formalizes the steady-state Age of Information (AoI) expectations, second moments, and
 variances of the two bufferless relay-assisted status updating systems ($\Delta_{NB}^P$ with
 preemption and $\Delta_{NB}^{NP}$ without preemption) from Section V (Corollary 1, Equations
-(24)–(25), and Equations (27)–(28)) and Appendix F (Equations (92)–(94)) of `arXiv:2107.01833v1`,
+(24)–(25), and Equations (27)–(28)) and Appendix F (Equations (92)–(94)) of `arXiv:2107.01833v2`,
 together with universal strict mean inequalities across $(0, 1)^4$ and benchmark evaluations from
 Section VI under standard Lean axioms.
 
@@ -85,7 +85,7 @@ $$\mathbb{E}[\Delta_{NB}^P] < \mathbb{E}[\Delta_{NB}^{NP}] < \mathbb{E}[\Delta].
 
 ## Formalization Notes
 
-* Corollary 1, Equations (24)–(25) and Section V, Equation (28) of `arXiv:2107.01833v1` write
+* Corollary 1, Equations (24)–(25) and Section V, Equation (28) of `arXiv:2107.01833v2` write
   individual terms with denominators $(1 - p P_1) P_3 - p (1 - P_1) P_2 =
   \delta - (1 - p P_1)(1 - P_3)$ without noting that these individual fractions have removable
   singularities on the resonant locus $\delta = (1 - p P_1)(1 - P_3) \subset (0, 1)^4$. Canceling

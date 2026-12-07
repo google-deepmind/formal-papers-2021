@@ -26,7 +26,7 @@ import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 This module formalizes the torus inner/outer decomposition around the first vertex, the star
 marginal outer-slice Lebesgue integral bound on $(\mathbb{T}^d)^k$, Fubini splitting helpers for
 Pareto weight integrals, and the large-weight torus wraparound tail estimate
-`lintegral_outer_large_le` for `arXiv:2106.01875v2` (*Cliques in geometric inhomogeneous random
+`lintegral_outer_large_le` for `arXiv:2106.01875v3` (*Cliques in geometric inhomogeneous random
 graphs*, R. Michielan, C. Stegehuis).
 
 ## Main declarations
@@ -41,7 +41,7 @@ graphs*, R. Michielan, C. Stegehuis).
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2106.01875v2`):
+`main.tex` (`arXiv:2106.01875v3`):
 - Section 4.4 (torus wraparound decomposition and large-weight tail in the geometric regime
   $k < 2 / (3 - \tau)$): `girgTorusInnerSet`, `girgTorusOuterSet`,
   `lintegral_torus_outer_slice_le`, `lintegral_outer_large_le`.

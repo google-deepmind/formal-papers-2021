@@ -1,5 +1,7 @@
 # Sharp bounds of the $A_\alpha$-spectral radii of mixed trees
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Yen-Jen Cheng, Louis Kao, and Chih-Wen Weng,
 *Sharp bounds of the $A_\alpha$-spectral radii of mixed trees* (`arXiv:2112.01721v1`).
 

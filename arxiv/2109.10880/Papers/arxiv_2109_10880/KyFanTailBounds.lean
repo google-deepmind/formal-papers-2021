@@ -28,7 +28,7 @@ import TauCeti.Analysis.Normed.Algebra.MatrixExponential
 # Ky Fan `k`-Norm Tail Bounds for Polynomials of Random Tensor Sums
 
 Formalizes §4.1 (`\label{thm:Ky Fan norm prob bound for fun of tensors sum}`, lines 1726–1779) of
-`arXiv:2109.10880v1`:
+`arXiv:2109.10880v2`:
 
 1. **Deterministic Hirschman + Young Ky Fan polynomial bound**:
    `tKyFanNorm_tCfc_poly_tExp_sum_le` combines `multivariate_tUINorm_exp_sum_tLog_add_le`,

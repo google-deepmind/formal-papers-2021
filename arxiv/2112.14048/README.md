@@ -1,5 +1,7 @@
 # Monads for Measurable Queries in Probabilistic Databases (`arXiv:2112.14048`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Swaraj Dash and Sam Staton, *Monads for Measurable Queries in Probabilistic Databases* (`arXiv:2112.14048`, MFPS 2021, DOI `10.4204/EPTCS.351.3`). All definitions, lemmas, propositions, theorems, and probabilistic database constructions in the compiled paper (`main.tex`) are formalized unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero custom axioms.
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 (`v4.36.0`) formalization of Swaraj Dash and Sam Staton, *Monads for Meas
 - **Title**: *Monads for Measurable Queries in Probabilistic Databases*
 - **Author(s)**: Swaraj Dash, Sam Staton
 - **Copyright**: Copyright © 2021 Swaraj Dash, Sam Staton (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.14048 (`arXiv:2112.14048`); DOI: https://doi.org/10.4204/EPTCS.351.3
+- **Source**: https://arxiv.org/abs/2112.14048 (`arXiv:2112.14048v1`); DOI: https://doi.org/10.4204/EPTCS.351.3
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

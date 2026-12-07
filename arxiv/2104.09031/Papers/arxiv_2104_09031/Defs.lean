@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted from: Meysam Mahjoob, Seyed Sajjad Fazeli, Soodabeh Milanlouei, and Leyla Sadat
    Tavassoli, "A Modified Adaptive Genetic Algorithm for Multi-product Multi-period Inventory
-   Routing Problem", arXiv:2104.09031 (v1), https://arxiv.org/abs/2104.09031.
+   Routing Problem", arXiv:2104.09031 (v2), https://arxiv.org/abs/2104.09031.
    Copyright (c) 2021 the authors, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/,
    https://creativecommons.org/licenses/by/4.0/legalcode), provided without warranties
@@ -15,13 +15,13 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
-# Multi-Product Multi-Period Inventory Routing Problem Definitions (`arXiv:2104.09031v1`)
+# Multi-Product Multi-Period Inventory Routing Problem Definitions (`arXiv:2104.09031v2`)
 
 Core domain carriers, objective components, mixed-integer and linear-programming constraint
 predicates, genetic-algorithm schedule and rate representations, benchmark parameters, and the
 concrete four-customer two-product four-period two-vehicle distribution network for the
 Multi-product Multi-period Inventory Routing Problem (MMIRP) of Mahjoob, Fazeli, Milanlouei, and
-Tavassoli (`arXiv:2104.09031v1`).
+Tavassoli (`arXiv:2104.09031v2`).
 
 Nodes of the extended distribution network $\bar{I} = I \cup \{w_0\}$ are represented canonically
 by `Option I`, where `none` denotes the supplier $w_0$ and `some i` denotes customer $i \in I$.
@@ -54,7 +54,7 @@ by `Option I`, where `none` denotes the supplier $w_0$ and `some i` denotes cust
 
 ## Source correspondence
 
-Corresponds to `Manuscript.tex` (`arXiv:2104.09031v1`):
+Corresponds to `Manuscript.tex` (`arXiv:2104.09031v2`):
 
 - Section 2.1–2.2 (``): `Option I` network representation of $\bar{I} = I \cup
   \{w_0\}`, `euclideanTravelCost`, `MMIRPInstance`, `MMIRPInstance.IsWellPosed`, `MMIRPSolution`.
@@ -75,7 +75,7 @@ Corresponds to `Manuscript.tex` (`arXiv:2104.09031v1`):
 
 ## Formalization Notes
 
-Statement discrepancies and formalization notes for `arXiv:2104.09031v1` Section 2.3
+Statement discrepancies and formalization notes for `arXiv:2104.09031v2` Section 2.3
 (``):
 
 1. **Per-vehicle out-degree versus fleet-wide single-visit routing (``)**:

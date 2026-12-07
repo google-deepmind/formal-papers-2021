@@ -50,7 +50,7 @@ $f_\infty(X, T) = |X \cap T|$ (Section 3.2, Corollary 2) under standard Lean axi
 
 ## Source correspondence
 
-Corresponds to `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.tex`):
+Corresponds to `arXiv:2101.06130v2` (`Group-testing-revision-submission-second.tex`):
 - Section 3.2 (`\label{sec:3.2}`), Corollary 2 (`\label{Main_binary_corollaries}` parts 1–3,
   `\eqref{q_n}`) — `qNormAdditive`, `qNormTrunc_eq_qNormAdditive`,
   `gammaStarMin_additiveTestFun_subsetsOfCard`, `gammaStarMin_additiveTestFun_subsetsLeCard`,

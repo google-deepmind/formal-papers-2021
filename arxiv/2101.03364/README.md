@@ -1,5 +1,7 @@
 # On the Seidel Spectrum of Threshold Graphs (`arXiv:2101.03364v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization of Santanu Mandal and Ranjit Mehatari,
 *On the Seidel spectrum of threshold graphs* (`arXiv:2101.03364v1`). All paper-specific
 declarations live strictly inside `namespace Papers.arxiv_2101_03364` and are proved under

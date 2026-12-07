@@ -31,7 +31,7 @@ Richardson energy contraction and optimal minimax damping, true Preconditioned C
 locality and `1 / d`-Hölder exponent optimality, and the end-to-end anisotropic model-problem
 convergence theorem and concrete `2`-dimensional witness from Sections 3 and 4 (`method.tex` and
 `experiments.tex`) of M. Griebel, M. A. Schweitzer, and L. Troska, *"A dimension-oblivious domain
-decomposition method based on space-filling curves"*, SISC 2023 (`arXiv:2110.11211v2`) under
+decomposition method based on space-filling curves"*, SISC 2023 (`arXiv:2110.11211v3`) under
 standard Lean axioms:
 
 1. **Symmetrized preconditioned operator and damped Richardson convergence**:

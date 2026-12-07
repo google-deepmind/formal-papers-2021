@@ -72,8 +72,8 @@ def zeroBlockSet (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) : Finset (Fin D
   @Finset.filter _ (fun k ↦ D.blockWeightNorm x₀ k = 0) (Classical.decPred _) Finset.univ
 theorem zeroBlockSet_def (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) :
     zeroBlockSet D x₀ =
-      @Finset.filter _ (fun k ↦ D.blockWeightNorm x₀ k = 0) (Classical.decPred _) Finset.univ := by
-  rfl
+      @Finset.filter _ (fun k ↦ D.blockWeightNorm x₀ k = 0) (Classical.decPred _) Finset.univ :=
+  by rfl
 @[simp, grind =]
 theorem mem_zeroBlockSet_iff {D : RealJordanDecomp A} {x₀ : Fin d → ℝ} {k : Fin D.numBlocks} :
     k ∈ zeroBlockSet D x₀ ↔ D.blockWeightNorm x₀ k = 0 := by simp [zeroBlockSet]
@@ -88,9 +88,11 @@ theorem mem_posBlockSet_iff {D : RealJordanDecomp A} {x₀ : Fin d → ℝ} {k :
     k ∈ posBlockSet D x₀ ↔ D.blockWeightNorm x₀ k ≠ 0 := by simp [posBlockSet]
 
 theorem disjoint_zeroBlockSet_posBlockSet (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) :
-    Disjoint (zeroBlockSet D x₀) (posBlockSet D x₀) := Finset.disjoint_sdiff
+    Disjoint (zeroBlockSet D x₀) (posBlockSet D x₀) := by
+  rw [posBlockSet_def D x₀]; exact Finset.disjoint_sdiff
 theorem zeroBlockSet_union_posBlockSet (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) :
-    zeroBlockSet D x₀ ∪ posBlockSet D x₀ = Finset.univ := by ext k; simp [posBlockSet]
+    zeroBlockSet D x₀ ∪ posBlockSet D x₀ = Finset.univ := by
+  ext k; simp [posBlockSet_def D x₀]
 
 /-- Total dimension $d_0$ of all Jordan blocks belonging to `zeroBlockSet D x₀`. -/
 def zeroDimCount (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) : ℕ :=
@@ -112,7 +114,7 @@ theorem zeroProjMatrix_def (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) :
 theorem zeroProjMatrix_apply (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) (r c : Fin d) :
     zeroProjMatrix D x₀ r c =
       if r = c then (if D.blockOfDim r ∈ zeroBlockSet D x₀ then 1 else 0) else 0 := by
-  simp [zeroProjMatrix, diagonal_apply]
+  simp [zeroProjMatrix_def D x₀, diagonal_apply]
 
 /-- Complementary diagonal projector matrix $I_+ = I - I_0$ onto active coordinates. -/
 def posProjMatrix (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) : Matrix (Fin d) (Fin d) ℝ :=
@@ -135,27 +137,28 @@ theorem posProjMatrix_eq_diagonal (D : RealJordanDecomp A) (x₀ : Fin d → ℝ
 theorem posProjMatrix_apply (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) (r c : Fin d) :
     posProjMatrix D x₀ r c =
       if r = c then (if D.blockOfDim r ∈ posBlockSet D x₀ then 1 else 0) else 0 := by
-  rw [posProjMatrix_eq_diagonal, diagonal_apply]
+  rw [posProjMatrix_eq_diagonal D x₀, diagonal_apply]
 
 @[simp] theorem zeroProjMatrix_mul_self (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) :
     zeroProjMatrix D x₀ * zeroProjMatrix D x₀ = zeroProjMatrix D x₀ := by
-  rw [zeroProjMatrix_def, diagonal_mul_diagonal]; congr 1; ext r; split_ifs <;> simp
+  rw [zeroProjMatrix_def D x₀, diagonal_mul_diagonal]; congr 1; ext r; split_ifs <;> simp
 @[simp] theorem posProjMatrix_mul_self (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) :
     posProjMatrix D x₀ * posProjMatrix D x₀ = posProjMatrix D x₀ := by
-  rw [posProjMatrix_eq_diagonal, diagonal_mul_diagonal]; congr 1; ext r; split_ifs <;> simp
+  rw [posProjMatrix_eq_diagonal D x₀, diagonal_mul_diagonal]; congr 1; ext r; split_ifs <;> simp
 @[simp] theorem zeroProjMatrix_mul_posProjMatrix (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) :
     zeroProjMatrix D x₀ * posProjMatrix D x₀ = 0 := by
-  rw [posProjMatrix_def, mul_sub, Matrix.mul_one, zeroProjMatrix_mul_self, sub_self]
+  rw [posProjMatrix_def D x₀, mul_sub, Matrix.mul_one, zeroProjMatrix_mul_self D x₀, sub_self]
 @[simp] theorem posProjMatrix_mul_zeroProjMatrix (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) :
     posProjMatrix D x₀ * zeroProjMatrix D x₀ = 0 := by
-  rw [posProjMatrix_def, sub_mul, Matrix.one_mul, zeroProjMatrix_mul_self, sub_self]
+  rw [posProjMatrix_def D x₀, sub_mul, Matrix.one_mul, zeroProjMatrix_mul_self D x₀, sub_self]
 @[simp] theorem zeroProjMatrix_add_posProjMatrix (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) :
-    zeroProjMatrix D x₀ + posProjMatrix D x₀ = 1 := by rw [posProjMatrix_def, add_sub_cancel]
+    zeroProjMatrix D x₀ + posProjMatrix D x₀ = 1 := by rw [posProjMatrix_def D x₀, add_sub_cancel]
 @[simp] theorem zeroProjMatrix_transpose (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) :
-    (zeroProjMatrix D x₀)ᵀ = zeroProjMatrix D x₀ := by rw [zeroProjMatrix_def, diagonal_transpose]
+    (zeroProjMatrix D x₀)ᵀ = zeroProjMatrix D x₀ := by
+  rw [zeroProjMatrix_def D x₀, diagonal_transpose]
 @[simp] theorem posProjMatrix_transpose (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) :
     (posProjMatrix D x₀)ᵀ = posProjMatrix D x₀ := by
-  rw [posProjMatrix_eq_diagonal, diagonal_transpose]
+  rw [posProjMatrix_eq_diagonal D x₀, diagonal_transpose]
 
 /-- `zeroProjMatrix` commutes with the real Jordan matrix: $I_0 J = J I_0$. -/
 theorem zeroProjMatrix_mul_jordanMatrix (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) :
@@ -165,8 +168,8 @@ theorem zeroProjMatrix_mul_jordanMatrix (D : RealJordanDecomp A) (x₀ : Fin d �
 /-- `posProjMatrix` commutes with the real Jordan matrix: $I_+ J = J I_+$. -/
 theorem posProjMatrix_mul_jordanMatrix (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) :
     posProjMatrix D x₀ * D.jordanMatrix = D.jordanMatrix * posProjMatrix D x₀ := by
-  rw [posProjMatrix_def, sub_mul, mul_sub, Matrix.one_mul, Matrix.mul_one,
-    zeroProjMatrix_mul_jordanMatrix]
+  rw [posProjMatrix_def D x₀, sub_mul, mul_sub, Matrix.one_mul, Matrix.mul_one,
+    zeroProjMatrix_mul_jordanMatrix D x₀]
 
 /-- Basis matrix $Q_0 = Q I_0$ keeping columns in `zeroBlockSet D x₀`. -/
 def zeroBasisMatrix (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) : Matrix (Fin d) (Fin d) ℝ :=
@@ -183,8 +186,8 @@ theorem posBasisMatrix_def (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) :
 /-- Additive decomposition $Q_0 + Q_+ = Q$. -/
 theorem zeroBasisMatrix_add_posBasisMatrix (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) :
     zeroBasisMatrix D x₀ + posBasisMatrix D x₀ = D.Q := by
-  rw [zeroBasisMatrix_def, posBasisMatrix_def, ← mul_add, zeroProjMatrix_add_posProjMatrix,
-    Matrix.mul_one]
+  rw [zeroBasisMatrix_def D x₀, posBasisMatrix_def D x₀, ← mul_add,
+    zeroProjMatrix_add_posProjMatrix D x₀, Matrix.mul_one]
 
 /-- Jordan block projection $J_0 = I_0 J I_0$ onto `zeroBlockSet D x₀`. -/
 def zeroJordanMatrix (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) : Matrix (Fin d) (Fin d) ℝ :=
@@ -200,16 +203,16 @@ theorem posJordanMatrix_def (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) :
 
 theorem zeroJordanMatrix_eq_mul (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) :
     zeroJordanMatrix D x₀ = D.jordanMatrix * zeroProjMatrix D x₀ := by
-  rw [zeroJordanMatrix_def, zeroProjMatrix_mul_jordanMatrix, Matrix.mul_assoc,
-    zeroProjMatrix_mul_self]
+  rw [zeroJordanMatrix_def D x₀, zeroProjMatrix_mul_jordanMatrix D x₀, Matrix.mul_assoc,
+    zeroProjMatrix_mul_self D x₀]
 theorem posJordanMatrix_eq_mul (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) :
     posJordanMatrix D x₀ = D.jordanMatrix * posProjMatrix D x₀ := by
-  rw [posJordanMatrix_def, posProjMatrix_mul_jordanMatrix, Matrix.mul_assoc,
-    posProjMatrix_mul_self]
+  rw [posJordanMatrix_def D x₀, posProjMatrix_mul_jordanMatrix D x₀, Matrix.mul_assoc,
+    posProjMatrix_mul_self D x₀]
 theorem zeroJordanMatrix_add_posJordanMatrix (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) :
     zeroJordanMatrix D x₀ + posJordanMatrix D x₀ = D.jordanMatrix := by
-  rw [zeroJordanMatrix_eq_mul, posJordanMatrix_eq_mul, ← mul_add,
-    zeroProjMatrix_add_posProjMatrix, Matrix.mul_one]
+  rw [zeroJordanMatrix_eq_mul D x₀, posJordanMatrix_eq_mul D x₀, ← mul_add,
+    zeroProjMatrix_add_posProjMatrix D x₀, Matrix.mul_one]
 
 /-- The active $A$-invariant subspace $L_+ = \bigsqcup_{k \in S_+} L_k$. -/
 def activeSubspace (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) : Submodule ℝ (Fin d → ℝ) :=
@@ -1172,7 +1175,9 @@ $T > 0$. -/
 theorem exists_odeTrajectory_example1Atilde_example1X0a_ne {T : ℝ} (hT : 0 < T) :
     ∃ t ∈ Set.Ioo 0 T,
       odeTrajectory example1Atilde example1X0a t ≠ odeTrajectory example1A example1X0a t := by
-  obtain ⟨t, ht, hne⟩ := isIdentifiableAt_example1X0a hT example1Atilde example1Atilde_ne_example1A
+  obtain ⟨t, ht, hne⟩ :=
+    isIdentifiableAt_iff.mp (isIdentifiableAt_example1X0a hT) example1Atilde
+      example1Atilde_ne_example1A
   exact ⟨t, ht, hne.symm⟩
 
 /-- Concrete counterexample on the 3D example showing that `[example1A]_{example1X0b}` strictly

@@ -19,7 +19,7 @@ import Papers.arxiv_2107_07935.Variational
 
 Formalization of the parallel-sum operator and matrix inequalities generated from the quadratic
 generator `F(C) = C† A C + (1 - C†) B (1 - C)` in Frank Hansen, *"A note on the parallel sum"*
-(`arXiv:2107.07935`, revised November 16, 2021 / `arXiv:2107.07935v2`, Section 3, lines 263–343):
+(`arXiv:2107.07935`, revised November 16, 2021 / `arXiv:2107.07935v3`, Section 3, lines 263–343):
 
 1. **Scalar-multiple and stationary generator identities (`main.tex:265-289`)**:
    `parallelSum A B ≤ l ^ 2 • A + (1 - l) ^ 2 • B` for arbitrary real scalars `l` (specializing

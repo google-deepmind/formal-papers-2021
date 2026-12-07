@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2105.00453`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Amélie Lambert, *A tight compact quadratically constrained convex relaxation
 of the Optimal Power Flow problem* (`arXiv:2105.00453v1`), placed strictly inside namespace
 `Papers.arxiv_2105_00453` and proved under **standard Lean axioms** (`propext`,
@@ -54,7 +56,7 @@ attainment in Corollary 1.
   `Matrix.symmTraceInner (-oneBusOPF.quadMat (Sum.inl (Sum.inl 0))) oneBusSlaterX < 0`,
   `Matrix.symmTraceInner (oneBusOPF.quadMat (Sum.inr (Sum.inl 0))) oneBusSlaterX < 0`, and
   `-oneBusOPF.lambdaMinNeg (Sum.inr (Sum.inl 0)) * oneBusSlaterX.trace < 0`, while confirming that
-  both amended inequalities `compactIneqOne ≤ 0` and `compactIneqTwo ≤ 0` hold at `(0, y₁, diag X₁)`.
+  both convexified inequalities `compactIneqOne ≤ 0` and `compactIneqTwo ≤ 0` hold at `(0, y₁, diag X₁)`.
 - **Formalization**: Using `⟨A_r, X⟩ + a_rᵀ y = b_r`, the shifted constraint expressions at `(0, y, diag X)`
   simplify directly to `-⟨A_r - λ_r I, X⟩` and `-⟨-A_r - λ'_r I, X⟩`
   (`compactIneqOne_zero_diag_eq` and `compactIneqTwo_zero_diag_eq` in `DualityWeak.lean`), both of
@@ -94,7 +96,8 @@ attainment in Corollary 1.
   existence of such a dual optimum, `OPFProblem.exists_isSDPDualOptimal_of_hasSDPPrimalSlater` and
   `OPFProblem.corollary1_of_hasSDPPrimalSlater` (in `Papers/arxiv_2105_00453/Corollary1.lean`)
   assume the standard strict Primal Slater condition `OPFProblem.HasSDPPrimalSlater` in addition to
-  `∀ i, 0 ≤ C_{i,i}`.
+  `∀ i, 0 ≤ C_{i,i}` (and `[Nonempty (Bus Ng Nd)]`, i.e., `n ≥ 1`, stated at `L193, L214`, where
+  `(P)` and the McCormick box bounds are defined).
 
 ## Source & Attribution
 

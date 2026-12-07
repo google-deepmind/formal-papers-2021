@@ -19,7 +19,7 @@ public import Papers.arxiv_2105_10544.SpectralGalerkin
 # Flow-Driven Spectral Chaos Scheme, Mode Transfer, and SDOF Benchmark Dynamics
 
 Formalizes Section 5.4, Section 6 (including Sections 6.1--6.3), and Appendix A (Table A.4) of
-Esquivel, Prakash, and Lin (`arXiv:2105.10544v1`): Gram--Schmidt orthogonalization of flow-driven
+Esquivel, Prakash, and Lin (`arXiv:2105.10544v2`): Gram--Schmidt orthogonalization of flow-driven
 candidate bases and evolving $p$-discretized subspaces $\mathscr{Z}_i^{[P]}$ in
 $L^2(\Xi, \mu; \mathbb{R})$, mean-square random-mode transfer across reset times $t_i$ with normal
 equations, orthogonal-projection optimality, unconditional mean preservation, exact zero-loss state

@@ -6,7 +6,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ziyang Yuan, Hui Zhang, Hongxia Wang,
-   "Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence", arXiv:2101.04807 (v1),
+   "Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence", arXiv:2101.04807 (v2),
    https://arxiv.org/abs/2101.04807, DOI: https://doi.org/10.1002/mma.7990. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
@@ -23,7 +23,7 @@ public import Papers.arxiv_2101_04807.Algorithm
 
 Defines and establishes the basic theory of the two matrix/vector constants appearing in the
 Schöpfer–Lorenz global Bregman error bound (Section 4.1 of Ziyang Yuan, Hui Zhang, and Hongxia
-Wang, *Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence*, `arXiv:2101.04807v1`,
+Wang, *Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence*, `arXiv:2101.04807v2`,
 `docsiamart.tex`):
 
 1. `Papers.arxiv_2101_04807.submatrixSmallestNonzeroSingularValue`
@@ -62,7 +62,7 @@ Wang, *Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence*, `arXiv:
 
 ## Source correspondence
 
-Anchored to `docsiamart.tex` (`arXiv:2101.04807v1`, Table 1 line
+Anchored to `docsiamart.tex` (`arXiv:2101.04807v2`, Table 1 line
 216 and Lemma `` lines 442–447).
 
 ## Formalization notes

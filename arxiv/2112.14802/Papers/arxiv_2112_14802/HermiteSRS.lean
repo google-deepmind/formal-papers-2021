@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Trung Pham, Christopher Hoyle,
    "Reliability-based topology optimization under random-field material model",
-   arXiv:2112.14802, https://arxiv.org/abs/2112.14802. Original paper copyright (c) 2021 the
+   arXiv:2112.14802v1, https://arxiv.org/abs/2112.14802. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -32,7 +32,7 @@ import TauCeti.Analysis.SpecialFunctions.Hermite.Orthogonality
 # Stochastic Response Surface Method and Multivariate Hermite Polynomials
 
 Formalization of Section 3.2.3 (Stochastic Response Surface Method) of Pham and Hoyle (2021),
-*Reliability-based topology optimization under random-field material model* (`arXiv:2112.14802`),
+*Reliability-based topology optimization under random-field material model* (`arXiv:2112.14802v1`),
 on canonical multivariate Hermite polynomial, Gaussian `L²(γⁿ)`, and total-degree multi-index
 carriers.
 
@@ -61,12 +61,11 @@ carriers.
 
 ## Source correspondence
 
-Corresponds to `rbto.tex`, Section 3.2.3 (`\label{srs}`,
-lines 175–204):
-* `\label{e:hermite}`: `rodriguesHermite`, `multiHermite`, `rodriguesHermite_eq_multiHermite`.
-* `\label{e:srs}`: `hermiteSrs`, `nonincreasingTupleEquivDeg`, `integral_hermiteSrs`,
+Corresponds to `rbto.tex`, Section 3.2.3 (lines 175–204):
+* Eq. (12): `rodriguesHermite`, `multiHermite`, `rodriguesHermite_eq_multiHermite`.
+* Eq. (13): `hermiteSrs`, `nonincreasingTupleEquivDeg`, `integral_hermiteSrs`,
   `integral_sq_hermiteSrs_sub_mean`, `tendsto_hermiteSrs_Lp`.
-* `\label{e:n2p3}`: `srsBasisN2P3`, `equivTotalDegN2P3`, `sum_srsBasisN2P3_eq_hermiteSrs`,
+* Eq. (14): `srsBasisN2P3`, `equivTotalDegN2P3`, `sum_srsBasisN2P3_eq_hermiteSrs`,
   `integral_sum_srsBasisN2P3`, `integral_sq_sum_srsBasisN2P3_sub_mean`.
 * Collocation equations and 17-point least-squares regression: `srsDesignMatrixN2P3`,
   `existsUnique_collocation_of_isUnit_det`, `existsUnique_leastSquares_normalEq`,
@@ -77,7 +76,7 @@ lines 175–204):
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2112_14802
 
@@ -94,7 +93,7 @@ noncomputable def coordPartialDeriv {n : ℕ} (i : Fin n) (F : (Fin n → ℝ) �
 
 /-- Definitional formula for `coordPartialDeriv`. -/
 theorem coordPartialDeriv_def {n : ℕ} (i : Fin n) (F : (Fin n → ℝ) → ℝ) (α : Fin n → ℝ) :
-    coordPartialDeriv i F α = deriv (fun t : ℝ ↦ F (Function.update α i t)) (α i) := rfl
+    coordPartialDeriv i F α = deriv (fun t : ℝ ↦ F (Function.update α i t)) (α i) := by rfl
 
 /-- Iterated coordinate partial derivative of `F : (Fin n → ℝ) → ℝ` along an index list `idx`,
 applying `coordPartialDeriv` from the head of `idx` after differentiating along its tail. -/
@@ -105,13 +104,13 @@ noncomputable def iterCoordPartialDeriv {n : ℕ} :
 
 /-- Base case for `iterCoordPartialDeriv` on the empty index list. -/
 @[simp, grind =] theorem iterCoordPartialDeriv_nil {n : ℕ} (F : (Fin n → ℝ) → ℝ)
-    (α : Fin n → ℝ) : iterCoordPartialDeriv [] F α = F α := rfl
+    (α : Fin n → ℝ) : iterCoordPartialDeriv [] F α = F α := by rfl
 
 /-- Recursive step for `iterCoordPartialDeriv` along a nonempty index list. -/
 @[simp, grind =] theorem iterCoordPartialDeriv_cons {n : ℕ} (i : Fin n) (rest : List (Fin n))
     (F : (Fin n → ℝ) → ℝ) (α : Fin n → ℝ) :
     iterCoordPartialDeriv (i :: rest) F α =
-      coordPartialDeriv i (iterCoordPartialDeriv rest F) α := rfl
+      coordPartialDeriv i (iterCoordPartialDeriv rest F) α := by rfl
 
 /-- Standard multivariate Gaussian bell kernel `exp (-(∑ j, α j ^ 2) / 2)` on `ℝⁿ`. -/
 noncomputable def stdGaussianKernel {n : ℕ} (α : Fin n → ℝ) : ℝ :=
@@ -119,7 +118,7 @@ noncomputable def stdGaussianKernel {n : ℕ} (α : Fin n → ℝ) : ℝ :=
 
 /-- Definitional formula for `stdGaussianKernel`. -/
 theorem stdGaussianKernel_def {n : ℕ} (α : Fin n → ℝ) :
-    stdGaussianKernel α = Real.exp (-(∑ j : Fin n, α j ^ 2) / 2) := rfl
+    stdGaussianKernel α = Real.exp (-(∑ j : Fin n, α j ^ 2) / 2) := by rfl
 
 /-- `stdGaussianKernel` is strictly positive everywhere. -/
 theorem stdGaussianKernel_pos {n : ℕ} (α : Fin n → ℝ) : 0 < stdGaussianKernel α := Real.exp_pos _
@@ -146,7 +145,7 @@ noncomputable def rodriguesHermite {n : ℕ} (idx : List (Fin n)) (α : Fin n �
 theorem rodriguesHermite_def {n : ℕ} (idx : List (Fin n)) (α : Fin n → ℝ) :
     rodriguesHermite idx α =
       (-1 : ℝ) ^ idx.length * Real.exp ((∑ j : Fin n, α j ^ 2) / 2) *
-        iterCoordPartialDeriv idx stdGaussianKernel α := rfl
+        iterCoordPartialDeriv idx stdGaussianKernel α := by rfl
 
 /-- Order-zero Rodrigues Hermite polynomial equals `1`. -/
 @[simp, grind =]
@@ -163,11 +162,11 @@ noncomputable def idxMultiplicity {n : ℕ} : List (Fin n) → (Fin n →₀ ℕ
 
 /-- Multiplicity multi-index of the empty index list is `0`. -/
 @[simp, grind =] theorem idxMultiplicity_nil {n : ℕ} :
-    idxMultiplicity ([] : List (Fin n)) = 0 := rfl
+    idxMultiplicity ([] : List (Fin n)) = 0 := by rfl
 
 /-- Multiplicity multi-index step on `i :: rest`. -/
 @[simp, grind =] theorem idxMultiplicity_cons {n : ℕ} (i : Fin n) (rest : List (Fin n)) :
-    idxMultiplicity (i :: rest) = Finsupp.single i 1 + idxMultiplicity rest := rfl
+    idxMultiplicity (i :: rest) = Finsupp.single i 1 + idxMultiplicity rest := by rfl
 
 /-- The value of `idxMultiplicity idx` at coordinate `j` is `idx.count j`. -/
 @[simp, grind =] theorem idxMultiplicity_apply {n : ℕ} (idx : List (Fin n)) (j : Fin n) :
@@ -201,7 +200,7 @@ noncomputable def multiHermite {n : ℕ} (k : Fin n →₀ ℕ) (α : Fin n → 
 
 /-- Definitional formula for `multiHermite`. -/
 theorem multiHermite_def {n : ℕ} (k : Fin n →₀ ℕ) (α : Fin n → ℝ) :
-    multiHermite k α = ∏ j : Fin n, aeval (α j) (hermite (k j)) := rfl
+    multiHermite k α = ∏ j : Fin n, aeval (α j) (hermite (k j)) := by rfl
 
 /-- Degree-zero multi-index Hermite polynomial is identically `1`. -/
 @[simp, grind =] theorem multiHermite_zero {n : ℕ} (α : Fin n → ℝ) :
@@ -292,7 +291,7 @@ def nonincreasingIdx {n : ℕ} (k : Fin n →₀ ℕ) : List (Fin n) :=
 
 /-- Definitional formula for `nonincreasingIdx`. -/
 theorem nonincreasingIdx_def {n : ℕ} (k : Fin n →₀ ℕ) :
-    nonincreasingIdx k = (List.finRange n).reverse.flatMap fun i ↦ List.replicate (k i) i := rfl
+    nonincreasingIdx k = (List.finRange n).reverse.flatMap fun i ↦ List.replicate (k i) i := by rfl
 
 /-- `nonincreasingIdx k` is sorted in nonincreasing order (`· ≥ ·`). -/
 theorem pairwise_nonincreasingIdx {n : ℕ} (k : Fin n →₀ ℕ) :
@@ -360,7 +359,7 @@ noncomputable def hermiteSrs {n : ℕ} (p : ℕ) (coeff : (Fin n →₀ ℕ) →
 /-- Definitional formula for `hermiteSrs`. -/
 theorem hermiteSrs_def {n : ℕ} (p : ℕ) (coeff : (Fin n →₀ ℕ) → ℝ) (α : Fin n → ℝ) :
     hermiteSrs p coeff α =
-      ∑ k ∈ Finsupp.totalDegFinset (Fin n) p, coeff k * multiHermite k α := rfl
+      ∑ k ∈ Finsupp.totalDegFinset (Fin n) p, coeff k * multiHermite k α := by rfl
 
 /-- Number of basis terms in the `n`-variate total-degree `p` Hermite SRS expansion. -/
 theorem card_totalDegFinset_srs (n p : ℕ) :
@@ -373,22 +372,19 @@ theorem card_totalDegFinset_two_three : (Finsupp.totalDegFinset (Fin 2) 3).card 
 
 /-- Standard `n`-dimensional normal product probability measure `γⁿ = (N(0, 1))ⁿ` on
 `Fin n → ℝ`. -/
-noncomputable def stdNormalPi (n : ℕ) : Measure (Fin n → ℝ) :=
+noncomputable abbrev stdNormalPi (n : ℕ) : Measure (Fin n → ℝ) :=
   Measure.pi fun _ : Fin n ↦ (gaussianReal 0 1 : Measure ℝ)
 
 /-- Definitional formula for `stdNormalPi`. -/
 theorem stdNormalPi_def (n : ℕ) :
-    stdNormalPi n = Measure.pi fun _ : Fin n ↦ (gaussianReal 0 1 : Measure ℝ) := rfl
-
-/-- `stdNormalPi n` is a probability measure. -/
-instance (n : ℕ) : IsProbabilityMeasure (stdNormalPi n) := by rw [stdNormalPi_def]; infer_instance
+    stdNormalPi n = Measure.pi fun _ : Fin n ↦ (gaussianReal 0 1 : Measure ℝ) := by rfl
 
 /-- Factorial normalization constant `∏ j, (k j)!` of a multi-index `k : Fin n →₀ ℕ`. -/
 def hermiteFactorialProd {n : ℕ} (k : Fin n →₀ ℕ) : ℝ := ∏ j : Fin n, ((k j).factorial : ℝ)
 
 /-- Definitional formula for `hermiteFactorialProd`. -/
 theorem hermiteFactorialProd_def {n : ℕ} (k : Fin n →₀ ℕ) :
-    hermiteFactorialProd k = ∏ j : Fin n, ((k j).factorial : ℝ) := rfl
+    hermiteFactorialProd k = ∏ j : Fin n, ((k j).factorial : ℝ) := by rfl
 
 /-- `hermiteFactorialProd k` is strictly positive for every multi-index `k`. -/
 theorem hermiteFactorialProd_pos {n : ℕ} (k : Fin n →₀ ℕ) : 0 < hermiteFactorialProd k :=
@@ -521,7 +517,7 @@ noncomputable def srsChaosCoeff {n : ℕ} (z : Lp ℝ 2 (stdNormalPi n)) (k : Fi
 /-- Definitional formula for `srsChaosCoeff`. -/
 theorem srsChaosCoeff_def {n : ℕ} (z : Lp ℝ 2 (stdNormalPi n)) (k : Fin n →₀ ℕ) :
     srsChaosCoeff z k =
-      (∫ α, multiHermite k α * z α ∂(stdNormalPi n)) / hermiteFactorialProd k := rfl
+      (∫ α, multiHermite k α * z α ∂(stdNormalPi n)) / hermiteFactorialProd k := by rfl
 
 /-- Direct specialization of `TauCeti.hasSum_gaussianHermitePi_expansion` to `ℝ` and
 `stdNormalPi n`. -/
@@ -663,32 +659,32 @@ theorem srsBasisN2P3_def (α : Fin 2 → ℝ) (r : Fin 10) :
       | ⟨0, _⟩ => 1 | ⟨1, _⟩ => α 0 | ⟨2, _⟩ => α 1 | ⟨3, _⟩ => α 0 ^ 2 - 1
       | ⟨4, _⟩ => α 1 ^ 2 - 1 | ⟨5, _⟩ => α 0 * α 1 | ⟨6, _⟩ => α 0 ^ 3 - 3 * α 0
       | ⟨7, _⟩ => α 1 ^ 3 - 3 * α 1 | ⟨8, _⟩ => α 0 * α 1 ^ 2 - α 0
-      | ⟨9, _⟩ => α 0 ^ 2 * α 1 - α 1 := rfl
+      | ⟨9, _⟩ => α 0 ^ 2 * α 1 - α 1 := by rfl
 
 /-- Evaluation of `srsBasisN2P3` at index `0`. -/
-@[simp, grind =] theorem srsBasisN2P3_0 (α : Fin 2 → ℝ) : srsBasisN2P3 α 0 = 1 := rfl
+@[simp, grind =] theorem srsBasisN2P3_0 (α : Fin 2 → ℝ) : srsBasisN2P3 α 0 = 1 := by rfl
 /-- Evaluation of `srsBasisN2P3` at index `1`. -/
-@[simp, grind =] theorem srsBasisN2P3_1 (α : Fin 2 → ℝ) : srsBasisN2P3 α 1 = α 0 := rfl
+@[simp, grind =] theorem srsBasisN2P3_1 (α : Fin 2 → ℝ) : srsBasisN2P3 α 1 = α 0 := by rfl
 /-- Evaluation of `srsBasisN2P3` at index `2`. -/
-@[simp, grind =] theorem srsBasisN2P3_2 (α : Fin 2 → ℝ) : srsBasisN2P3 α 2 = α 1 := rfl
+@[simp, grind =] theorem srsBasisN2P3_2 (α : Fin 2 → ℝ) : srsBasisN2P3 α 2 = α 1 := by rfl
 /-- Evaluation of `srsBasisN2P3` at index `3`. -/
-@[simp, grind =] theorem srsBasisN2P3_3 (α : Fin 2 → ℝ) : srsBasisN2P3 α 3 = α 0 ^ 2 - 1 := rfl
+@[simp, grind =] theorem srsBasisN2P3_3 (α : Fin 2 → ℝ) : srsBasisN2P3 α 3 = α 0 ^ 2 - 1 := by rfl
 /-- Evaluation of `srsBasisN2P3` at index `4`. -/
-@[simp, grind =] theorem srsBasisN2P3_4 (α : Fin 2 → ℝ) : srsBasisN2P3 α 4 = α 1 ^ 2 - 1 := rfl
+@[simp, grind =] theorem srsBasisN2P3_4 (α : Fin 2 → ℝ) : srsBasisN2P3 α 4 = α 1 ^ 2 - 1 := by rfl
 /-- Evaluation of `srsBasisN2P3` at index `5`. -/
-@[simp, grind =] theorem srsBasisN2P3_5 (α : Fin 2 → ℝ) : srsBasisN2P3 α 5 = α 0 * α 1 := rfl
+@[simp, grind =] theorem srsBasisN2P3_5 (α : Fin 2 → ℝ) : srsBasisN2P3 α 5 = α 0 * α 1 := by rfl
 /-- Evaluation of `srsBasisN2P3` at index `6`. -/
 @[simp, grind =] theorem srsBasisN2P3_6 (α : Fin 2 → ℝ) :
-    srsBasisN2P3 α 6 = α 0 ^ 3 - 3 * α 0 := rfl
+    srsBasisN2P3 α 6 = α 0 ^ 3 - 3 * α 0 := by rfl
 /-- Evaluation of `srsBasisN2P3` at index `7`. -/
 @[simp, grind =] theorem srsBasisN2P3_7 (α : Fin 2 → ℝ) :
-    srsBasisN2P3 α 7 = α 1 ^ 3 - 3 * α 1 := rfl
+    srsBasisN2P3 α 7 = α 1 ^ 3 - 3 * α 1 := by rfl
 /-- Evaluation of `srsBasisN2P3` at index `8`. -/
 @[simp, grind =] theorem srsBasisN2P3_8 (α : Fin 2 → ℝ) :
-    srsBasisN2P3 α 8 = α 0 * α 1 ^ 2 - α 0 := rfl
+    srsBasisN2P3 α 8 = α 0 * α 1 ^ 2 - α 0 := by rfl
 /-- Evaluation of `srsBasisN2P3` at index `9`. -/
 @[simp, grind =] theorem srsBasisN2P3_9 (α : Fin 2 → ℝ) :
-    srsBasisN2P3 α 9 = α 0 ^ 2 * α 1 - α 1 := rfl
+    srsBasisN2P3 α 9 = α 0 ^ 2 * α 1 - α 1 := by rfl
 
 /-- Multi-index in `Fin 2 →₀ ℕ` with exponents `(a, b)`. -/
 noncomputable def fin2MultiIndex (a b : ℕ) : Fin 2 →₀ ℕ := Finsupp.single 0 a + Finsupp.single 1 b
@@ -762,8 +758,8 @@ noncomputable def coeffOfN2P3 (a : Fin 10 → ℝ) (k : Fin 2 →₀ ℕ) : ℝ 
 /-- Definitional formula for `coeffOfN2P3`. -/
 theorem coeffOfN2P3_def (a : Fin 10 → ℝ) (k : Fin 2 →₀ ℕ) :
     coeffOfN2P3 a k =
-      if hk : k ∈ Finsupp.totalDegFinset (Fin 2) 3 then a (equivTotalDegN2P3.symm ⟨k, hk⟩) else 0 :=
-  rfl
+      if hk : k ∈ Finsupp.totalDegFinset (Fin 2) 3 then
+        a (equivTotalDegN2P3.symm ⟨k, hk⟩) else 0 := by rfl
 
 /-- Evaluation of `coeffOfN2P3 a` at `(equivTotalDegN2P3 r).1` recovers `a r`. -/
 @[simp, grind =]
@@ -850,11 +846,11 @@ def srsDesignMatrixN2P3 {m : ℕ} (pts : Fin m → Fin 2 → ℝ) : Matrix (Fin 
 
 /-- Definitional formula for `srsDesignMatrixN2P3`. -/
 theorem srsDesignMatrixN2P3_def {m : ℕ} (pts : Fin m → Fin 2 → ℝ) :
-    srsDesignMatrixN2P3 pts = Matrix.of fun q r ↦ srsBasisN2P3 (pts q) r := rfl
+    srsDesignMatrixN2P3 pts = Matrix.of fun q r ↦ srsBasisN2P3 (pts q) r := by rfl
 
 /-- Entrywise evaluation of `srsDesignMatrixN2P3`. -/
 @[simp, grind =] theorem srsDesignMatrixN2P3_apply {m : ℕ} (pts : Fin m → Fin 2 → ℝ)
-    (q : Fin m) (r : Fin 10) : srsDesignMatrixN2P3 pts q r = srsBasisN2P3 (pts q) r := rfl
+    (q : Fin m) (r : Fin 10) : srsDesignMatrixN2P3 pts q r = srsBasisN2P3 (pts q) r := by rfl
 
 /-- Applying `srsDesignMatrixN2P3 pts` to a coefficient vector `a` evaluates the `n = 2, p = 3`
 SRS expansion at each collocation point `pts q`. -/
@@ -979,7 +975,7 @@ theorem unisolventPtsN2P3_def :
       match q with
       | ⟨0, _⟩ => ![0, 0] | ⟨1, _⟩ => ![1, 0] | ⟨2, _⟩ => ![2, 0] | ⟨3, _⟩ => ![3, 0]
       | ⟨4, _⟩ => ![0, 1] | ⟨5, _⟩ => ![1, 1] | ⟨6, _⟩ => ![2, 1] | ⟨7, _⟩ => ![0, 2]
-      | ⟨8, _⟩ => ![1, 2] | ⟨9, _⟩ => ![0, 3] := rfl
+      | ⟨8, _⟩ => ![1, 2] | ⟨9, _⟩ => ![0, 3] := by rfl
 
 /-- The 10 points of `unisolventPtsN2P3` are pairwise distinct. -/
 theorem unisolventPtsN2P3_injective : Function.Injective unisolventPtsN2P3 := by
@@ -1052,7 +1048,7 @@ theorem existsUnique_collocation_unisolventPtsN2P3 (z : Fin 10 → ℝ) :
 def collinearPtsN2P3 (q : Fin 10) : Fin 2 → ℝ := ![((q : ℕ) : ℝ), 0]
 
 /-- Definitional formula for `collinearPtsN2P3`. -/
-theorem collinearPtsN2P3_def (q : Fin 10) : collinearPtsN2P3 q = ![((q : ℕ) : ℝ), 0] := rfl
+theorem collinearPtsN2P3_def (q : Fin 10) : collinearPtsN2P3 q = ![((q : ℕ) : ℝ), 0] := by rfl
 
 /-- All ten points of `collinearPtsN2P3` are pairwise distinct. -/
 theorem collinearPtsN2P3_injective : Function.Injective collinearPtsN2P3 := by

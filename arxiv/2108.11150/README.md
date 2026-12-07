@@ -1,8 +1,10 @@
 # Boussinesq's Equations for (2+1)-Dimensional Surface Gravity Waves in an Ideal Fluid Model
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
-All entries below apply to the compiled source text of `arXiv:2108.11150v1` (`main.tex`). Each discrepancy is separated on smooth real functions inside `Papers.arxiv_2108_11150` and repaired by an exact asymptotic derivation under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+All entries below apply to the compiled source text of `arXiv:2108.11150v3` (`main.tex`). Each discrepancy is separated on smooth real functions inside `Papers.arxiv_2108_11150` and repaired by an exact asymptotic derivation under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ### Summary of Statement Discrepancies
 
@@ -62,14 +64,14 @@ All entries below apply to the compiled source text of `arXiv:2108.11150v1` (`ma
 - **Title**: *Boussinesq's equations for (2+1)-dimensional gravity-surface waves in an ideal fluid model*
 - **Author(s)**: Anna Karczewska, Piotr Rozmej
 - **Copyright**: Copyright © 2021 Anna Karczewska, Piotr Rozmej (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.11150 (`arXiv:2108.11150v1`); DOI: https://doi.org/10.1007/s11071-022-07385-8; Nonlinear Dynamics Vol. 108 4069-4080 (2022) (Rank #176)
+- **Source**: https://arxiv.org/abs/2108.11150 (`arXiv:2108.11150v3`); DOI: https://doi.org/10.1007/s11071-022-07385-8; Nonlinear Dynamics Vol. 108 4069-4080 (2022) (Rank #176)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Source version**: Formalized from `main.tex` (`arXiv:2108.11150v1`).
+- **Source version**: Formalized from `main.tex` (`arXiv:2108.11150v3`).
 - **Scope**: Formalizes all compiled mathematical models, perturbative velocity-potential expansions, asymptotic `(2+1)`-dimensional Boussinesq derivations, `(1+1)`-dimensional KdV-type and Gardner reductions, single auxiliary-potential wave equations, Appendix A surface-tension asymptotics, and Appendix B linearized wave-equation hierarchy in Sections 2–6 and Appendices A–B. In Sections 4–6, prose comparisons asserting exact equivalence with single `(1+1)`-dimensional PDEs in earlier papers (`KRcnsns`, `BS2013`, `MS90`) are captured at the level of the compiled `(1+1)`-dimensional Boussinesq systems derived directly in the source text (``–``, ``–``, ``–``), alongside the Section 3 generalized KdV derivation (``).
 - **Carriers**: Smooth multivariable scalar fields (`IsSmooth1`–`IsSmooth4`) bridged to `TauCeti.PDE.partialDeriv` and `EuclideanSpace ℝ (Fin d)` via `PaperLib.Analysis.PDE.Biharmonic`, with right-neighborhood `Filter` asymptotics (`Asymptotics.IsBigO` along `𝓝[>] (0 : ℝ)`).
 
@@ -90,4 +92,4 @@ All entries below apply to the compiled source text of `arXiv:2108.11150v1` (`ma
 
 ## Notes
 
-Printed sign, scaling-factor, and typographical discrepancies identified during formalization of `arXiv:2108.11150v1`—each backed by a verified smooth counterexample and repaired derivation—are detailed in [Formalization Notes](#formalization-notes).
+Printed sign, scaling-factor, and typographical discrepancies identified during formalization of `arXiv:2108.11150v3`—each backed by a verified smooth counterexample and repaired derivation—are detailed in [Formalization Notes](#formalization-notes).

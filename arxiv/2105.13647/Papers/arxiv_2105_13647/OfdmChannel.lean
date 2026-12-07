@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sung Hyuck Hong, Jaeyong Park, Sung-Jin
    Kim, Junil Choi, "Hybrid Beamforming for Intelligent Reflecting Surface Aided Millimeter Wave
-   MIMO Systems", arXiv:2105.13647 (v1), https://arxiv.org/abs/2105.13647, DOI:
+   MIMO Systems", arXiv:2105.13647 (v5), https://arxiv.org/abs/2105.13647, DOI:
    https://doi.org/10.1109/TWC.2022.3157880. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -19,7 +19,7 @@ import TauCeti.Analysis.InnerProductSpace.SingularValues
 
 This module defines the IRS-adjusted MIMO-OFDM subcarrier total channels `H_tot⋆[k]` and proves
 the common asymptotic Gram matrix limits (Section IV.B–C, Eq. (42)) and invariance of ideal
-active-path capacity across subcarriers for `arXiv:2105.13647v1`.
+active-path capacity across subcarriers for `arXiv:2105.13647v5`.
 
 ## Main declarations
 

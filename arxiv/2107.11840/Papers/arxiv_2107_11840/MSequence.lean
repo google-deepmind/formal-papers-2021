@@ -38,22 +38,22 @@ $C_1(\mathcal{S}, N), C_2(\mathcal{S}, N) \le 2^{\ell / 2} (\ell \log 2 + 1) + 1
 
 ## Main declarations
 
-* `Papers.«arxiv-2107.11840».mSequence`: binary $m$-sequence
+* `Papers.arxiv_2107_11840.mSequence`: binary $m$-sequence
   $s_n = \mathrm{Tr}_{\mathbb{F}_{2^\ell}/\mathbb{F}_2}(\alpha^n)$.
-* `Papers.«arxiv-2107.11840».exists_primitive_unit_galoisField`: existence of a primitive element
+* `Papers.arxiv_2107_11840.exists_primitive_unit_galoisField`: existence of a primitive element
   of order $2^\ell - 1$ in `(GaloisField 2 ℓ)ˣ`.
-* `Papers.«arxiv-2107.11840».mSequence_periodic`,
-  `Papers.«arxiv-2107.11840».nthLinearComplexity_mSequence_le`,
-  `Papers.«arxiv-2107.11840».mSequence_shift_add`,
-  `Papers.«arxiv-2107.11840».exists_hasPeriodicFullPeak_mSequence`: periodicity, linear complexity,
+* `Papers.arxiv_2107_11840.mSequence_periodic`,
+  `Papers.arxiv_2107_11840.nthLinearComplexity_mSequence_le`,
+  `Papers.arxiv_2107_11840.mSequence_shift_add`,
+  `Papers.arxiv_2107_11840.exists_hasPeriodicFullPeak_mSequence`: periodicity, linear complexity,
   shift-and-add property, and Table 1 periodic full-peak existence (`k ≤ 3`).
-* `Papers.«arxiv-2107.11840».aperiodicCorrelation_mSequence_one_le`,
-  `Papers.«arxiv-2107.11840».aperiodicCorrelation_mSequence_two_le`: incomplete first- and
+* `Papers.arxiv_2107_11840.aperiodicCorrelation_mSequence_one_le`,
+  `Papers.arxiv_2107_11840.aperiodicCorrelation_mSequence_two_le`: incomplete first- and
   second-order aperiodic correlation bounds.
 
 ## Source correspondence
 
-* `main.tex`: Section 2 Table 1 (`\label{tab:periodic}`) for
+* `main.tex`: Section 2, Table 1 for
   $m$-sequences of period $2^\ell - 1$ and linear complexity $\ell$
   (`exists_hasPeriodicFullPeak_mSequence`).
 -/

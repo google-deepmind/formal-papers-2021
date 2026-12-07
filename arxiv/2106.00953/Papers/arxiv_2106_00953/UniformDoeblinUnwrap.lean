@@ -61,12 +61,13 @@ def liftStepKernelDensity2D (v : VelocityField 2) (σ dt τ : ℝ) (x y : Fin 2 
 theorem liftStepKernelDensity2D_def (v : VelocityField 2) (σ dt τ : ℝ) (x y : Fin 2 → ℝ) :
     liftStepKernelDensity2D v σ dt τ x y =
       gaussianPDFReal 0 (σ ^ 2 * dt).toNNReal (y 0 - liftStepDet2D v dt τ x 0) *
-        gaussianPDFReal 0 (σ ^ 2 * dt).toNNReal (y 1 - liftStepDet2D v dt τ x 1) := by
-  rfl
+        gaussianPDFReal 0 (σ ^ 2 * dt).toNNReal (y 1 - liftStepDet2D v dt τ x 1) :=
+  by rfl
 
 @[simp] theorem liftStepKernelDensity2D_nonneg (v : VelocityField 2) (σ dt τ : ℝ)
-    (x y : Fin 2 → ℝ) : 0 ≤ liftStepKernelDensity2D v σ dt τ x y :=
-  mul_nonneg (gaussianPDFReal_nonneg _ _ _) (gaussianPDFReal_nonneg _ _ _)
+    (x y : Fin 2 → ℝ) : 0 ≤ liftStepKernelDensity2D v σ dt τ x y := by
+  rw [liftStepKernelDensity2D_def v]
+  exact mul_nonneg (gaussianPDFReal_nonneg _ _ _) (gaussianPDFReal_nonneg _ _ _)
 
 @[fun_prop] theorem measurable_liftStepKernelDensity2D (v : VelocityField 2) (σ dt τ : ℝ) :
     Measurable (fun q : (Fin 2 → ℝ) × (Fin 2 → ℝ) ↦

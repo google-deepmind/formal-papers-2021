@@ -1,12 +1,14 @@
-# Age of Information in Relay-Assisted Status Updating Systems (`arXiv:2107.01833v1`)
+# Age of Information in Relay-Assisted Status Updating Systems (`arXiv:2107.01833v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-The following notes record statement and derivation discrepancies identified in the compiled preprint Jixiang Zhang and Yinfei Xu, *Age of Information in Relay-Assisted Status Updating Systems*, `arXiv:2107.01833v1` (`IEEE_TCOM.tex`), together with compiling counterexamples on genuine Markov state-space carriers in $(0, 1)^4$ and the corresponding amended statements.
+The following notes record statement and derivation discrepancies identified in the compiled preprint Jixiang Zhang and Yinfei Xu, *Age of Information in Relay-Assisted Status Updating Systems*, `arXiv:2107.01833v2` (`IEEE_TCOM.tex`), together with compiling counterexamples on genuine Markov state-space carriers in $(0, 1)^4$ and the corresponding amended statements.
 
 ### 1. Resonant Parameter Locus $\delta = (1 - p P_1)(1 - P_3)$ in Closed-Form Expressions
 
-- **Compiled source location (`arXiv:2107.01833v1`)**:
+- **Compiled source location (`arXiv:2107.01833v2`)**:
   - Section III-A, Theorem 2, Equation (3) (`IEEE_TCOM.tex`, lines 866–869) and Appendix A, Equations (47)–(48) (lines 1887–1912);
   - Section III-A, Theorem 3, Equation (5) (lines 890–896) and Appendix B, Equations (49)–(53) (lines 1932–2018);
   - Section III-B, Theorem 5, Equations (7)–(10) (lines 1083–1100) and Appendix C, Equations (60)–(62) (lines 2090–2109);
@@ -22,14 +24,14 @@ The following notes record statement and derivation discrepancies identified in 
 
 ### 2. Exponent Parenthesization in Theorem 5, Equation (8) (and Equation (12))
 
-- **Compiled source location (`arXiv:2107.01833v1`)**: Section III-B, Theorem 5, Equation (8) (`IEEE_TCOM.tex`, lines 1088–1090), repeated in the first line of Equation (12) (line 1120).
+- **Compiled source location (`arXiv:2107.01833v2`)**: Section III-B, Theorem 5, Equation (8) (`IEEE_TCOM.tex`, lines 1088–1090), repeated in the first line of Equation (12) (line 1120).
 - **Note**: Equation (8) prints $\frac{(1 - p P_1)(1 - P_3)^{m-1}}{\delta}$ inside $\pi_{(n,m)}$ for $n > m \ge 1$, applying the exponent $m - 1$ only to $(1 - P_3)$ rather than to the full ratio $\frac{(1 - p P_1)(1 - P_3)}{\delta}$ (omitting both $(1 - p P_1)^{m-2}$ in the numerator and $\delta^{m-2}$ in the denominator), whereas Appendix C, Equation (62) (`IEEE_TCOM.tex`, line 2108) derives $\left(\frac{(1 - p P_1)(1 - P_3)}{\delta}\right)^{m-1}$ (which is also the summand evaluated in the second line of Equation (12) and Theorem 6, Equation (11)).
 - **Lean counterexamples**: `Papers.arxiv_2107_01833.piNBNPEq8Literal_ne_piNBNP_benchmark` and `Papers.arxiv_2107_01833.piNBNPEq8Literal_not_stationary_benchmark` (`NoBufferNoPreempt/Stationary.lean`), together with `Papers.arxiv_2107_01833.sum_piNBNPEq8Literal_Ico_ne_sum_piNBNP_Ico_benchmark` (`NoBufferNoPreempt/Distribution.lean`), verify at $(p, P_1, P_2, P_3) = (2/5, 1/4, 1/3, 1/3)$ and $(n, m) = (4, 3)$ that the literal Equation (8) expression differs from the unique stationary distribution and does not satisfy the stationary balance Equation (6).
 - **Formalized statement**: `Papers.arxiv_2107_01833.piNBNP_pos_right` proves the Appendix C, Equation (62) closed form with $\left(\frac{(1 - p P_1)(1 - P_3)}{\delta}\right)^{m-1}$ for all $1 \le m < n$ when $\delta \ne (1 - p P_1)(1 - P_3)$.
 
 ### 3. Domain Header Above Theorem 8, Equation (17) and Subscript in Appendix D, Equation (82)
 
-- **Compiled source location (`arXiv:2107.01833v1`)**: Section IV, Theorem 8, line 1309 above Equation (17) (`IEEE_TCOM.tex`, lines 1309–1314), and Appendix D, Equation (82) (`IEEE_TCOM.tex`, line 2306).
+- **Compiled source location (`arXiv:2107.01833v2`)**: Section IV, Theorem 8, line 1309 above Equation (17) (`IEEE_TCOM.tex`, lines 1309–1314), and Appendix D, Equation (82) (`IEEE_TCOM.tex`, line 2306).
 - **Note**:
   1. Line 1309 writes "For $n > m \ge 0$" above Equation (17) for $\pi_{(n,m,0)}$, whereas $m = 0$ is already specified separately by Equation (16) and Equation (17) holds on $n > m \ge 1$ (matching Appendix D, line 2172 following Equation (69)).
   2. In Appendix D, Equation (82) (line 2306), the intermediate difference expansion for $\pi_{(n,m,1)} - \pi_{(n-1,m-1,1)}\delta(1 - P_3)$ prints $+\pi_{(n,m,1)}\eta(1 - P_3)$ instead of $+\pi_{(n-1,m-1,1)}\eta(1 - P_3)$ from line 2305, before stating the intended recurrence $\pi_{(n,m,1)} = \pi_{(n-1,m-1,1)}(\delta + \eta)(1 - P_3) + t_{n-m}\eta^2 P_3(1 - P_3)[\delta(1 - P_3)]^{m-2}$ in Equation (83) (line 2310).
@@ -38,7 +40,7 @@ The following notes record statement and derivation discrepancies identified in 
 
 ### 4. Parameter Dependence in Section VI Simulation Orderings (Equations (31) and (32))
 
-- **Compiled source location (`arXiv:2107.01833v1`)**: Section VI, Equations (31) and (32) (`IEEE_TCOM.tex`, lines 1559–1564 and 1582–1587).
+- **Compiled source location (`arXiv:2107.01833v2`)**: Section VI, Equations (31) and (32) (`IEEE_TCOM.tex`, lines 1559–1564 and 1582–1587).
 - **Note**: Summarizing Figures 3 and 4, Section VI displays the strict four-way chains $\mathbb{E}[\Delta_{NB}^P] < \mathbb{E}[\Delta_B^P] < \mathbb{E}[\Delta_{NB}^{NP}] < \mathbb{E}[\Delta]$ (Equation (31)) and $\mathrm{Var}[\Delta_{NB}^P] < \mathrm{Var}[\Delta_B^P] < \mathrm{Var}[\Delta_{NB}^{NP}] < \mathrm{Var}[\Delta]$ (Equation (32)) without restricting $(p, P_1, P_2, P_3)$ to the plotted simulation parameter regime. While $\mathbb{E}[\Delta_{NB}^P] < \mathbb{E}[\Delta_B^P] < \mathbb{E}[\Delta]$ and $\mathbb{E}[\Delta_{NB}^P] < \mathbb{E}[\Delta_{NB}^{NP}] < \mathbb{E}[\Delta]$ hold for all $(p, P_1, P_2, P_3) \in (0, 1)^4$, the ordering between $\Delta_B^P$ and $\Delta_{NB}^{NP}$ in mean and the ordering between $\Delta_{NB}^P$ and $\Delta_B^P$ in variance depend on the channel parameters even when $0 < P_1 < P_3 < P_2 < 1$.
 - **Lean counterexamples**: In `Moments/Buffered.lean`, `Papers.arxiv_2107_01833.integral_aoiDistributionNBNP_lt_BP_counterexample` proves $\mathbb{E}[\Delta_{NB}^{NP}] < \mathbb{E}[\Delta_B^P]$ at $(p, P_1, P_2, P_3) = (1/2, 1/30, 1/2, 1/15)$, and `Papers.arxiv_2107_01833.variance_aoiDistributionBP_lt_NBP_counterexample` proves $\mathrm{Var}[\Delta_B^P] < \mathrm{Var}[\Delta_{NB}^P]$ at $(p, P_1, P_2, P_3) = (1/5, 1/20, 9/20, 2/5)$ (both satisfying $0 < P_1 < P_3 < P_2 < 1$).
 - **Amended statements**: `Moments/Bufferless.lean` and `Moments/Buffered.lean` prove the universal strict mean inequalities `integral_aoiDistributionNBP_lt_BP`, `integral_aoiDistributionNBP_lt_NBNP`, `integral_aoiDistributionBP_lt_nonRelay`, and `integral_aoiDistributionNBNP_lt_nonRelay` across all $(p, P_1, P_2, P_3) \in (0, 1)^4$, together with the complete four-way strict chains `integral_aoiDistribution_chain_benchmark` (Equation (31)) and `variance_aoiDistribution_chain_benchmark` (Equation (32)) at the Section VI benchmark $(p, P_1, P_2, P_3) = (2/5, 1/4, 1/3, 1/3)$.
@@ -48,14 +50,14 @@ The following notes record statement and derivation discrepancies identified in 
 - **Title**: *Age of Information in Relay-Assisted Status Updating Systems*
 - **Author(s)**: Jixiang Zhang, Yinfei Xu
 - **Copyright**: Copyright © 2021 Jixiang Zhang, Yinfei Xu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.01833 (`arXiv:2107.01833v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2107.01833 (`arXiv:2107.01833v2`); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope & Overview
 
-This directory formalizes the mathematical definitions, discrete-time Markov chain models, stationary distributions, marginal Age of Information (AoI) distributions, expectations, second moments, variances, and analytical comparisons of Jixiang Zhang and Yinfei Xu, *Age of Information in Relay-Assisted Status Updating Systems* (`arXiv:2107.01833v1`), in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no external `megatheorem` axioms or conditional conjecture hypotheses.
+This directory formalizes the mathematical definitions, discrete-time Markov chain models, stationary distributions, marginal Age of Information (AoI) distributions, expectations, second moments, variances, and analytical comparisons of Jixiang Zhang and Yinfei Xu, *Age of Information in Relay-Assisted Status Updating Systems* (`arXiv:2107.01833v2`), in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no external `megatheorem` axioms or conditional conjecture hypotheses.
 
 All stochastic processes are formalized on canonical countable Markov state-space carriers (`State1D`, `State2D`, `State3D`) using `ProbabilityTheory.innovationKernel`, `ProbabilityTheory.Kernel.Invariant`, `TauCeti.Probability.markovChainLaw`, `PMF`, Mathlib Bochner integration (`∫`), and `ProbabilityTheory.variance`:
 

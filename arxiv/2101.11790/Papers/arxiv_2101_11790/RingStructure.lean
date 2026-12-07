@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Labib Haddad, "A propos des nombres de
-   Conway: Lettre \`a un ami", arXiv:2101.11790 (v1), https://arxiv.org/abs/2101.11790. Original
+   Conway: Lettre \`a un ami", arXiv:2101.11790 (v2), https://arxiv.org/abs/2101.11790. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ This module defines Conway's recursive multiplication on `SurrealNumber.{u}` and
 ordered commutative ring axioms (`CommRing`, `IsStrictOrderedRing`) together with Conway's general
 name-invariance theorem for multiplication (`mulName_isNameOf`), laying the foundation for
 Section 6 (*La multiplication*) of Labib Haddad's *A propos des nombres de Conway : Lettre à un ami*
-(`arXiv:2101.11790v1`).
+(`arXiv:2101.11790v2`).
 
 ## Main declarations
 

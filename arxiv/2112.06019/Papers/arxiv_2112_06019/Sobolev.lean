@@ -164,7 +164,7 @@ theorem c_elliptic_implies_cancelling {E V W : Type*}
     IsCancellingSymbol A :=
   hA.isCancellingSymbol hE
 
-/-- **Theorem 11 (`\label{sobolev_ineq_trace_style}`, two-step trace-style Sobolev inequality)**:
+/-- **Theorem 11 (two-step trace-style Sobolev inequality)**:
 let $\Omega \subset \mathbb{R}^d$ be an open bounded Lipschitz domain with unit outer normal
 $\nu = \mathrm{outerNormal}(\Omega)$ and let $\mathbb{A}$ be $\mathbb{C}$-elliptic. Then there
 exists $C_1 > 0$ (with $C_2 \coloneqq C_1 \max(1, \|\mathbb{A}\|) > 0$; see `README.md`
@@ -308,7 +308,7 @@ theorem sobolev_ineq_trace_style {d : ℕ} {V W : Type*}
       _ = _ := (mul_assoc _ _ _).symm
   exact ⟨hmem_pstar, hstep1, hstep2⟩
 
-/-- **Theorem 11 outer bound (`\label{sobolev_ineq_trace_style}`, Section 1 eq. (220))**:
+/-- **Theorem 11 outer bound (Section 1, unnumbered Sobolev trace display)**:
 single-constant formulation $\|u\|_{L^{d/(d-1)}(\Omega)} \le C (|\mathbb{A} u|(\Omega) +
 \|\mathrm{tr}(u)\|_{L^1(\partial\Omega)})$ with $C > 0$. -/
 theorem sobolev_ineq_trace_style_norm {d : ℕ} {V W : Type*}

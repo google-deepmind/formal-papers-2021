@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roberto Beneduci, Emmanuel Frion,
-   Jean-Pierre Gazeau, "Quantum Description of Angles in the Plane", arXiv:2111.11501 (v1),
+   Jean-Pierre Gazeau, "Quantum Description of Angles in the Plane", arXiv:2111.11501 (v2),
    https://arxiv.org/abs/2111.11501, DOI: https://doi.org/10.14311/AP.2022.62.0008. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the normalized circle measure `dν(φ) = dφ / π` on `[0, 2π)`, trigonometric
 orthogonality identities, and `L²`/`L∞` embeddings used in Section 3.2 of Beneduci, Frion, and
-Gazeau, *Quantum Description of Angles in the Plane* (`arXiv:2111.11501v1`), under standard Lean
+Gazeau, *Quantum Description of Angles in the Plane* (`arXiv:2111.11501v2`), under standard Lean
 axioms.
 
 ## Main declarations
@@ -42,7 +42,7 @@ axioms.
 
 ## Source correspondence
 
-`QuantumAnglesPlane.tex` (`arXiv:2111.11501v1`), Section 3.2:
+`QuantumAnglesPlane.tex` (`arXiv:2111.11501v2`), Section 3.2:
 normalized integration `∫₀^{2π} (·) dφ / π` and Fourier orthogonality on `S¹`.
 
 ## Formalization Notes

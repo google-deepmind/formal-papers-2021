@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2102.11795`: Unified Schrödinger Evolution of Superoscillations and Supershifts
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of the mathematical definitions, propositions, theorems, corollaries, examples, and remarks in Yakir Aharonov, Jussi Behrndt, Fabrizio Colombo, and Peter Schlosser, *"A unified approach to Schrödinger evolution of superoscillations and supershifts"* (`arXiv:2102.11795`). Three localized statement discrepancies in the source text (concerning 1D slice local integrability of $A_1$ in Assumption 3.1 (iv), the positivity horizon of $a(t) = \beta(t)/(4\alpha(t))$ for the harmonic oscillator in Section 5 (III), and the standing exponential growth bound on $\varphi_\kappa$ in Theorem 5.1) are documented with machine-checked counterexamples and minimal repairs in [Formalization Notes](#formalization-notes).
 
 ## Formalization Notes

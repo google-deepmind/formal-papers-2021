@@ -10,11 +10,13 @@ module
    authors is implied. See README.md.
 -/
 
+public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import Papers.arxiv_2110_00126.Network
 
+import PaperLib.AlgebraicGeometry.Variety.ComplexZeroSet
 import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
@@ -29,6 +31,7 @@ Julien M. Hendrickx, *Path-Based Conditions for Local Network Identifiability --
 ## Main declarations
 
 - **Genericity & identifiability**: `Papers.arxiv_2110_00126.AlmostAllOn`,
+  `Papers.arxiv_2110_00126.almostAllOn_of_mvPolynomial_ne_zero`,
   `Papers.arxiv_2110_00126.AlmostAllOn.exists`, `Papers.arxiv_2110_00126.AlmostAllOn.and`,
   `Papers.arxiv_2110_00126.AlmostAllOn.mono`,
   `Papers.arxiv_2110_00126.AlmostAllOn.not_forall_not`,
@@ -52,10 +55,8 @@ Julien M. Hendrickx, *Path-Based Conditions for Local Network Identifiability --
 
 ## Source correspondence
 
-- `2-local-identif.tex`: Definition 1 (`\label{def:global_identif}`,
-  Eq. `(2)` `\label{eq:def_identif_edge}`): `IsEdgeIdentifiableAt`, `IsIdentifiableAt`.
-  Definition 2 (`\label{def:local_identif}`, Eq. `(3)` `\label{eq:def_local_identif_edge}`):
-  `IsEdgeLocallyIdentifiableAt`, `IsLocallyIdentifiableAt`,
+- `2-local-identif.tex`: Definition 1 (Eq. `(2)`): `IsEdgeIdentifiableAt`, `IsIdentifiableAt`.
+  Definition 2 (Eq. `(3)`): `IsEdgeLocallyIdentifiableAt`, `IsLocallyIdentifiableAt`,
   `IsIdentifiableAt.isLocallyIdentifiableAt`. Genericity: `AlmostAllOn`, `IsGenericProperty`,
   `IsGenericallyIdentifiable`, `IsGenericallyLocallyIdentifiable`,
   `IsGenericallyIdentifiable.isGenericallyLocallyIdentifiable`.
@@ -65,7 +66,7 @@ Julien M. Hendrickx, *Path-Based Conditions for Local Network Identifiability --
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2110_00126
 
@@ -106,7 +107,7 @@ private lemma interior_eq_empty_of_volume_eq_zero {S : Set (ι → ℂ)}
 
 /-- Predicate `P` holds for almost all `x : ι → ℂ` if its failure set has Lebesgue measure zero
 and empty interior. -/
-def AlmostAllOn (P : (ι → ℂ) → Prop) : Prop :=
+@[expose] def AlmostAllOn (P : (ι → ℂ) → Prop) : Prop :=
   (MeasureTheory.volume : MeasureTheory.Measure (ι → ℂ)) {x | ¬ P x} = 0 ∧
     interior {x | ¬ P x} = ∅
 
@@ -149,6 +150,15 @@ theorem AlmostAllOn.mono {P Q : (ι → ℂ) → Prop} (hP : AlmostAllOn P) (hPQ
   exact ⟨measure_mono_null hsub hP.1,
     Set.eq_empty_of_subset_empty ((interior_mono hsub).trans_eq hP.2)⟩
 
+/-- Any property holding outside the zero locus of a nonzero complex multivariate polynomial
+holds for almost all `x : ι → ℂ`. -/
+theorem almostAllOn_of_mvPolynomial_ne_zero {P : (ι → ℂ) → Prop}
+    (Q : MvPolynomial ι ℂ) (hQ : Q ≠ 0)
+    (himp : ∀ x : ι → ℂ, MvPolynomial.eval x Q ≠ 0 → P x) :
+    AlmostAllOn P := by
+  refine (almostAllOn_of_volume_eq_zero ?_).mono himp
+  simpa using MvPolynomial.volume_setOf_eval_complex_eq_zero hQ
+
 /-- If `AlmostAllOn P`, it cannot be that `P` fails for all parameter vectors. -/
 theorem AlmostAllOn.not_forall_not {P : (ι → ℂ) → Prop} (h : AlmostAllOn P) : ¬ ∀ x, ¬ P x :=
   fun hnot ↦ let ⟨x, hx⟩ := h.exists; hnot x hx
@@ -159,7 +169,7 @@ theorem AlmostAllOn.not_forall_not {P : (ι → ℂ) → Prop} (h : AlmostAllOn 
   fun h ↦ let ⟨_, hx⟩ := h.exists; hx
 
 /-- A property `P` on `ι → ℂ` is generic if it holds either for almost all `x` or for no `x`. -/
-def IsGenericProperty (P : (ι → ℂ) → Prop) : Prop := AlmostAllOn P ∨ ∀ x, ¬ P x
+@[expose] def IsGenericProperty (P : (ι → ℂ) → Prop) : Prop := AlmostAllOn P ∨ ∀ x, ¬ P x
 
 lemma isGenericProperty_def (P : (ι → ℂ) → Prop) :
     IsGenericProperty P ↔ AlmostAllOn P ∨ ∀ x, ¬ P x := Iff.rfl
@@ -193,7 +203,7 @@ lemma isEdgeIdentifiableAt_def (N : NetworkTopology V B C) (G : Matrix V V ℂ)
       IsWellPosed G ∧ IsSupportedOn N.totalDigraph G ∧
         ∀ Gtilde, IsWellPosed Gtilde → HasSameKnownAndZero N G Gtilde →
           closedLoopMatrix N Gtilde = closedLoopMatrix N G →
-            Gtilde α.1.2 α.1.1 = G α.1.2 α.1.1 := Iff.rfl
+            Gtilde α.1.2 α.1.1 = G α.1.2 α.1.1 := by rfl
 
 /-- Network matrix `G` is globally identifiable at `G` if `G` is a well-posed network matrix
 uniquely determined among well-posed matrices with same zero/known entries by `C T(G) B`. -/
@@ -206,7 +216,7 @@ lemma isIdentifiableAt_def (N : NetworkTopology V B C) (G : Matrix V V ℂ) :
     IsIdentifiableAt N G ↔
       IsWellPosed G ∧ IsSupportedOn N.totalDigraph G ∧
         ∀ Gtilde, IsWellPosed Gtilde → HasSameKnownAndZero N G Gtilde →
-          closedLoopMatrix N Gtilde = closedLoopMatrix N G → Gtilde = G := Iff.rfl
+          closedLoopMatrix N Gtilde = closedLoopMatrix N G → Gtilde = G := by rfl
 
 /-- `IsIdentifiableAt N G` implies `IsWellPosed G`. -/
 theorem IsIdentifiableAt.isWellPosed {N : NetworkTopology V B C} {G : Matrix V V ℂ}
@@ -273,7 +283,11 @@ theorem isGenericallyIdentifiable_iff (N : NetworkTopology V B C)
     [Fintype (UnknownEdge N)] (g0 : KnownEdge N → ℂ) :
     IsGenericallyIdentifiable N g0 ↔
       AlmostAllOn fun (x : UnknownEdge N → ℂ) ↦ IsIdentifiableAt N (N.networkMatrix g0 x) := by
-  dsimp only [IsGenericallyIdentifiable]; congr!
+  dsimp only [IsGenericallyIdentifiable]
+  exact iff_of_eq (congrArg
+    (fun inst ↦ @AlmostAllOn (UnknownEdge N) inst
+      fun x ↦ IsIdentifiableAt N (N.networkMatrix g0 x))
+    (Subsingleton.elim _ _))
 
 theorem isGenericallyIdentifiable_iff_forall_edge (N : NetworkTopology V B C)
     [Fintype (UnknownEdge N)] [Nonempty (UnknownEdge N)] (g0 : KnownEdge N → ℂ) :
@@ -384,7 +398,7 @@ lemma isEdgeLocallyIdentifiableAt_def (N : NetworkTopology V B C) (G : Matrix V 
       IsWellPosed G ∧ IsSupportedOn N.totalDigraph G ∧
         ∃ ε > 0, ∀ Gtilde, IsWellPosed Gtilde → HasSameKnownAndZero N G Gtilde →
           ‖Gtilde - G‖ < ε → closedLoopMatrix N Gtilde = closedLoopMatrix N G →
-            Gtilde α.1.2 α.1.1 = G α.1.2 α.1.1 := Iff.rfl
+            Gtilde α.1.2 α.1.1 = G α.1.2 α.1.1 := by rfl
 
 /-- Equivalence placing `IsWellPosed Gtilde` in the conclusion of `IsEdgeLocallyIdentifiableAt`. -/
 theorem isEdgeLocallyIdentifiableAt_iff_wellPosed_conclusion (N : NetworkTopology V B C)
@@ -472,8 +486,7 @@ lemma isLocallyIdentifiableAt_def (N : NetworkTopology V B C) (G : Matrix V V �
     IsLocallyIdentifiableAt N G ↔
       IsWellPosed G ∧ IsSupportedOn N.totalDigraph G ∧
         ∃ ε > 0, ∀ Gtilde, IsWellPosed Gtilde → HasSameKnownAndZero N G Gtilde →
-          ‖Gtilde - G‖ < ε → closedLoopMatrix N Gtilde = closedLoopMatrix N G → Gtilde = G :=
-  Iff.rfl
+          ‖Gtilde - G‖ < ε → closedLoopMatrix N Gtilde = closedLoopMatrix N G → Gtilde = G := by rfl
 
 /-- `IsLocallyIdentifiableAt N G` implies `IsWellPosed G`. -/
 theorem IsLocallyIdentifiableAt.isWellPosed {N : NetworkTopology V B C} {G : Matrix V V ℂ}
@@ -576,7 +589,11 @@ theorem isGenericallyLocallyIdentifiable_iff (N : NetworkTopology V B C)
     IsGenericallyLocallyIdentifiable N g0 ↔
       AlmostAllOn fun (x : UnknownEdge N → ℂ) ↦
         IsLocallyIdentifiableAt N (N.networkMatrix g0 x) := by
-  dsimp only [IsGenericallyLocallyIdentifiable]; congr!
+  dsimp only [IsGenericallyLocallyIdentifiable]
+  exact iff_of_eq (congrArg
+    (fun inst ↦ @AlmostAllOn (UnknownEdge N) inst
+      fun x ↦ IsLocallyIdentifiableAt N (N.networkMatrix g0 x))
+    (Subsingleton.elim _ _))
 
 theorem isGenericallyLocallyIdentifiable_iff_forall_edge (N : NetworkTopology V B C)
     [Fintype (UnknownEdge N)] [Nonempty (UnknownEdge N)] (g0 : KnownEdge N → ℂ) :

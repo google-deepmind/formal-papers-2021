@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Amine Allouah, Achraf Bahamou, and Omar Besbes, "Optimal Pricing with a Single Point",
-arXiv:2103.05611 (v1), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
+arXiv:2103.05611 (v2), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
 statements and proofs translated and formalized in Lean 4; no endorsement by the original authors
@@ -20,41 +20,44 @@ import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 # Optimal Deterministic Pricing Mechanisms: Monotone Hazard Rate Case ($\alpha = 1$)
 
 This module formalizes the monotone hazard rate ($\alpha = 1$) deterministic pricing solution
-from Section 4 (`thm:deterministic_perf_close`) and Appendix C (`thm:deterministic_perf_pb` for
+from Section 4 (`thm:deterministic_perf_close`) and Appendix D (`thm:deterministic_perf_pb` for
 $\alpha = 1$ and its closed-form optimization) of Amine Allouah, Achraf Bahamou, and Omar Besbes,
-*Optimal Pricing with a Single Point* (`arXiv:2103.05611v1`), building on
-`Papers.«arxiv-2103.05611».DeterministicRegular`.
+*Optimal Pricing with a Single Point* (`arXiv:2103.05611v2`), building on
+`Papers.arxiv_2103_05611.DeterministicRegular`.
 
 ## Main definitions
 
-* `Papers.«arxiv-2103.05611».muOneQ`, `Papers.«arxiv-2103.05611».muQ`,
-  `Papers.«arxiv-2103.05611».muQInv`, `Papers.«arxiv-2103.05611».betaQ`,
-  `Papers.«arxiv-2103.05611».rhoQ`: MHR reserve transforms $\mu_{1,q}(p)$, $\mu_q(p) =
+* `Papers.arxiv_2103_05611.muOneQ`, `Papers.arxiv_2103_05611.muQ`,
+  `Papers.arxiv_2103_05611.muQInv`, `Papers.arxiv_2103_05611.betaQ`,
+  `Papers.arxiv_2103_05611.rhoQ`: MHR reserve transforms $\mu_{1,q}(p)$, $\mu_q(p) =
   1/\mu_{1,q}(p)$, $\mu_q^{-1}(x)$, $\beta_q(x)$, and intermediate-regime ratio $\rho(q)$.
-* `Papers.«arxiv-2103.05611».mhrRatio1`, `Papers.«arxiv-2103.05611».mhrRatio2`: MHR left- and
+* `Papers.arxiv_2103_05611.mhrRatio1`, `Papers.arxiv_2103_05611.mhrRatio2`: MHR left- and
   right-regime deterministic worst-case ratios $R_1(p), R_2(p)$.
-* `Papers.«arxiv-2103.05611».qHat`: unique root $\hat{q} \in (0, 1)$ of
+* `Papers.arxiv_2103_05611.qHat`: unique root $\hat{q} \in (0, 1)$ of
   $W(1 / (-\log q)) W(e / q) = 1$, satisfying $0.52 < \hat{q} < 0.53$.
-* `Papers.«arxiv-2103.05611».optDetPriceMhr`, `Papers.«arxiv-2103.05611».optDetRatioMhr`: optimal
+* `Papers.arxiv_2103_05611.optDetPriceMhr`, `Papers.arxiv_2103_05611.optDetRatioMhr`: optimal
   deterministic posted price $p^*_d(w, q)$ and maximin ratio for MHR distributions ($\alpha = 1$).
 
 ## Main results
 
-* `Papers.«arxiv-2103.05611».detRatioPb_one_eq`,
-  `Papers.«arxiv-2103.05611».maximinRatio_detMechSet_mhr_eq_sSup`: MHR inner infimum reduction
+* `Papers.arxiv_2103_05611.detRatioPb_one_eq`,
+  `Papers.arxiv_2103_05611.maximinRatio_detMechSet_mhr_eq_sSup`: MHR inner infimum reduction
   (`thm:deterministic_perf_pb`, $\alpha = 1$).
-* `Papers.«arxiv-2103.05611».existsUnique_lambertW_prod_eq_one`,
-  `Papers.«arxiv-2103.05611».qHat_bounds`: existence, uniqueness, and numerical enclosure
+* `Papers.arxiv_2103_05611.existsUnique_lambertW_prod_eq_one`,
+  `Papers.arxiv_2103_05611.qHat_bounds`: existence, uniqueness, and numerical enclosure
   $\hat{q} \in (0.52, 0.53)$ of the threshold conversion rate.
-* `Papers.«arxiv-2103.05611».maximinRatio_detMechSet_mhr`,
-  `Papers.«arxiv-2103.05611».worstCaseRatio_optDetPriceMhr`: closed-form maximin ratio and
+* `Papers.arxiv_2103_05611.maximinRatio_detMechSet_mhr`,
+  `Papers.arxiv_2103_05611.worstCaseRatio_optDetPriceMhr`: closed-form maximin ratio and
   attainment for MHR distributions (`thm:deterministic_perf_close`, $\alpha = 1$).
 
 ## Formalization notes
 
-* In `thm:deterministic_perf_pb` (l. 1768--1771), the $\alpha = 1$ branch states the formula for
-  $\mu_{1,q}(p) = 1/\mu_q(p)$ under the symbol $\mu_q(p)$; `muQ` uses the repaired reciprocal
-  $(2 + \eta(1 - p) + \sqrt{(\eta(1 - p))^2 + 4\eta(1 - p)}) / 2$ from l. 2111.
+* In `v1` (commented-out block at `Main_MS_paper_R1.tex:2930-2932`), the $\alpha = 1$ branch
+  printed the formula for $\mu_{1,q}(p) = 1/\mu_q(p)$ under the symbol $\mu_q(p)$;
+  `arXiv:2103.05611v2` (`Main_MS_paper_R1.tex:2907-2920, 3366-3375`) uses $\mu_{\alpha,q}(p)$ and
+  $1/\mu_{1,q}(p)$, matching `muOneQ` and `muQ` here.
+* `existsUnique_lambertW_prod_eq_one` quantifies over `Set.Ioo 0 1` rather than `[0, 1]`
+  (`Main_MS_paper_R1.tex:1692, 2966`) to exclude the undefined endpoints $q \in \{0, 1\}$.
 -/
 
 public section
@@ -67,7 +70,8 @@ namespace Papers.arxiv_2103_05611
 
 /-! ### MHR ($\alpha = 1$) inner infimum specialization (`thm:deterministic_perf_pb`) -/
 
-/-- Lower-regime critical reserve $\mu_{1,q}(p) = \mu_{\alpha=1,q}(p)$ (l. 1770 and l. 2109). -/
+/-- Lower-regime critical reserve $\mu_{1,q}(p) = \mu_{\alpha=1,q}(p)$
+(`Main_MS_paper_R1.tex:2918, 3366`). -/
 def muOneQ (q p : ℝ) : ℝ :=
   let η := -Real.log q
   1 - (Real.sqrt ((η * (1 - p)) ^ 2 + 4 * η * (1 - p)) - η * (1 - p)) / 2
@@ -79,7 +83,8 @@ theorem muOneQ_def (q p : ℝ) :
   rfl
 
 /-- Repaired MHR multiplier $\mu_q(p) = 1 / \mu_{1,q}(p) =
-(2 + \eta(1 - p) + \sqrt{(\eta(1 - p))^2 + 4\eta(1 - p)}) / 2$ (l. 2111). -/
+(2 + \eta(1 - p) + \sqrt{(\eta(1 - p))^2 + 4\eta(1 - p)}) / 2$
+(`Main_MS_paper_R1.tex:3374--3378`). -/
 def muQ (q p : ℝ) : ℝ :=
   let η := -Real.log q
   (2 + η * (1 - p) + Real.sqrt ((η * (1 - p)) ^ 2 + 4 * η * (1 - p))) / 2
@@ -451,7 +456,8 @@ private lemma mhrRatio1Tilde_monoOn {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) :
     mul_nonneg (by linarith [hx.1]) (Real.exp_pos x).le
   linarith [mul_nonneg h1 h2]
 
-/-- Antitonicity of $p \mapsto R_1(p, q)$ on $[1/(1 - \log q), 1]$ (l. 1917). -/
+/-- Antitonicity of $p \mapsto R_1(p, q)$ on $[1/(1 - \log q), 1]$
+(`Main_MS_paper_R1.tex:3383--3387`). -/
 theorem mhrRatio1_antitoneOn {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) :
     AntitoneOn (fun p ↦ mhrRatio1 p q) (Set.Icc (1 / (1 - Real.log q)) 1) := by
   intro p₁ hp₁ p₂ hp₂ hp₁₂; dsimp only
@@ -459,8 +465,8 @@ theorem mhrRatio1_antitoneOn {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) :
   exact (mhrRatio1Tilde_monoOn hq0 hq1) (muQ_mem_Icc hq0 hq1 hp₂) (muQ_mem_Icc hq0 hq1 hp₁)
     ((muQ_strictAntiOn hq0 hq1).antitoneOn hp₁.2 hp₂.2 hp₁₂)
 
-/-- Crossing of $R_1(p, q)$ with $p$: $R_1(p, q) \le p \iff \beta_q(e / q) \le p$ (l. 1924--1929).
--/
+/-- Crossing of $R_1(p, q)$ with $p$: $R_1(p, q) \le p \iff \beta_q(e / q) \le p$
+(`Main_MS_paper_R1.tex:3425--3431`). -/
 theorem mhrRatio1_le_self_iff {p q : ℝ} (hq0 : 0 < q) (hq1 : q < 1)
     (hp : p ∈ Set.Icc (1 / (1 - Real.log q)) 1) :
     mhrRatio1 p q ≤ p ↔ betaQ q (Real.exp 1 / q) ≤ p := by
@@ -538,7 +544,7 @@ private lemma lambertW_inv_neg_log_le_one {q : ℝ} (hq0 : 0 < q)
     _ ≤ Real.exp 1 * (-Real.log q) := mul_le_mul_of_nonneg_left hη_ge (Real.exp_pos 1).le
 
 /-- Comparison $R_1(p, q) \le R_2(p, q)$ on $[1/(1 - \log q), 1]$ for $q \le e^{-e^{-1}}$
-(l. 1931--1939). -/
+(`Main_MS_paper_R1.tex:3420--3424`). -/
 theorem mhrRatio1_le_mhrRatio2_iff {p q : ℝ} (hq0 : 0 < q) (hqe : q ≤ Real.exp (-Real.exp (-1)))
     (hp : p ∈ Set.Icc (1 / (1 - Real.log q)) 1) :
     mhrRatio1 p q ≤ mhrRatio2 p q ↔ betaQ q (1 / (-Real.log q)) ≤ p := by
@@ -578,7 +584,7 @@ theorem mhrRatio1_le_mhrRatio2_iff {p q : ℝ} (hq0 : 0 < q) (hqe : q ≤ Real.e
     exact this.not_ge hbp
 
 /-- For $q \ge e^{-e^{-1}}$, $R_2(p, q) \le R_1(p, q)$ everywhere on $[1/(1 - \log q), 1]$
-(l. 1939). -/
+(`Main_MS_paper_R1.tex:3102--3109`). -/
 theorem mhrRatio2_le_mhrRatio1_of_ge {p q : ℝ} (hqe : Real.exp (-Real.exp (-1)) ≤ q)
     (hq1 : q < 1) (hp : p ∈ Set.Icc (1 / (1 - Real.log q)) 1) :
     mhrRatio2 p q ≤ mhrRatio1 p q := by
@@ -602,7 +608,8 @@ theorem mhrRatio2_le_mhrRatio1_of_ge {p q : ℝ} (hqe : Real.exp (-Real.exp (-1)
     _ ≤ muQ q p * Real.exp (-(1 / muQ q p)) :=
       mul_le_mul hμq_ge hexp_ge (Real.exp_pos _).le (by linarith)
 
-/-- Monotonicity of $p \mapsto R_2(p, q)$ on $[0, 1]$ for $q \ge e^{-1}$ (l. 1946). -/
+/-- Monotonicity of $p \mapsto R_2(p, q)$ on $[0, 1]$ for $q \ge e^{-1}$
+(`Main_MS_paper_R1.tex:3106--3109`). -/
 theorem mhrRatio2_monotoneOn_of_ge {q : ℝ} (hqe : Real.exp (-1) ≤ q) (hq1 : q < 1) :
     MonotoneOn (fun p ↦ mhrRatio2 p q) (Set.Icc 0 1) := by
   have hq0 : 0 < q := (Real.exp_pos (-1)).trans_le hqe
@@ -751,10 +758,11 @@ private lemma lambertW_prod_iff_lambertAuxF {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1
     constructor <;> intro h <;> linarith
   exact ⟨hu, hle, hge⟩
 
-/-- Unique existence in $[0, 1]$ of the MHR threshold conversion rate $\hat{q}$ solving
-$W(1 / (-\log q)) W(e / q) = 1$ (`thm:deterministic_perf_close`). -/
+/-- Unique existence in `(0, 1)` of the MHR threshold conversion rate $\hat{q}$ solving
+$W(1 / (-\log q)) W(e / q) = 1$ (`thm:deterministic_perf_close`; the endpoints `0, 1` are excluded
+where `1 / (-log q)` and `e / q` are undefined). -/
 theorem existsUnique_lambertW_prod_eq_one :
-    ∃! q : ℝ, q ∈ Set.Icc 0 1 ∧
+    ∃! q : ℝ, q ∈ Set.Ioo 0 1 ∧
       Real.lambertW (1 / (-Real.log q)) * Real.lambertW (Real.exp 1 / q) = 1 := by
   obtain ⟨uStar, ⟨huStar_pos, hFuStar⟩, huStar_uniq⟩ := existsUnique_lambertAuxF_zero
   let qStar : ℝ := Real.exp (-Real.exp (-uStar) / uStar)
@@ -773,11 +781,9 @@ theorem existsUnique_lambertW_prod_eq_one :
       Real.lambertW (1 / (-Real.log qStar)) * Real.lambertW (Real.exp 1 / qStar) = 1 := by
     rw [hW_qStar] at hleStar hgeStar ⊢
     exact le_antisymm (hleStar.2 hFuStar.le) (hgeStar.2 hFuStar.ge)
-  refine ⟨qStar, ⟨⟨hqStar_pos.le, hqStar_lt1.le⟩, hprodStar⟩, fun q ⟨hqIcc, hprod⟩ ↦ ?_⟩
-  rcases eq_or_lt_of_le hqIcc.1 with rfl | hq0
-  · simp at hprod
-  rcases eq_or_lt_of_le hqIcc.2 with rfl | hq1
-  · simp at hprod
+  refine ⟨qStar, ⟨⟨hqStar_pos, hqStar_lt1⟩, hprodStar⟩, fun q ⟨hqIoo, hprod⟩ ↦ ?_⟩
+  have hq0 : 0 < q := hqIoo.1
+  have hq1 : q < 1 := hqIoo.2
   obtain ⟨hu_pos, hle, hge⟩ := lambertW_prod_iff_lambertAuxF hq0 hq1
   have hFu : lambertAuxF (Real.lambertW (1 / (-Real.log q))) = 0 :=
     le_antisymm (hle.1 hprod.le) (hge.1 hprod.ge)
@@ -809,14 +815,8 @@ theorem lambertW_prod_qHat :
     Real.lambertW (1 / (-Real.log qHat)) * Real.lambertW (Real.exp 1 / qHat) = 1 :=
   (Classical.choose_spec existsUnique_lambertW_prod_eq_one.exists).2
 
-theorem qHat_mem_Ioo : qHat ∈ Set.Ioo 0 1 := by
-  have hspec := Classical.choose_spec existsUnique_lambertW_prod_eq_one.exists
-  have hqIcc : qHat ∈ Set.Icc 0 1 := hspec.1
-  have hprod : Real.lambertW (1 / (-Real.log qHat)) * Real.lambertW (Real.exp 1 / qHat) = 1 :=
-    hspec.2
-  refine ⟨lt_of_le_of_ne hqIcc.1 fun h0 ↦ ?_, lt_of_le_of_ne hqIcc.2 fun h1 ↦ ?_⟩
-  · simp [← h0] at hprod
-  · simp [h1] at hprod
+theorem qHat_mem_Ioo : qHat ∈ Set.Ioo 0 1 :=
+  (Classical.choose_spec existsUnique_lambertW_prod_eq_one.exists).1
 
 private lemma lambertW_inv_neg_log_strictMonoOn :
     StrictMonoOn (fun q : ℝ ↦ Real.lambertW (1 / (-Real.log q))) (Set.Ioo 0 1) := by

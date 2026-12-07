@@ -21,7 +21,7 @@ import Mathlib.Order.ConditionallyCompleteLattice.Finset
 # Drift Counteraction Optimal Control and Continuous NLP Formulations
 
 Formalizes Section 2 and the optimization problem definitions of Section 3 of Tang, Li, Zidek,
-and Kolmanovsky (`arXiv:2112.11611v2`):
+and Kolmanovsky (`arXiv:2112.11611v1`):
 
 1. **Discrete-time dynamics and state constraint sets** (Eqs. (1)–(2), ):
    `stateTrajectory` and `stateConstraintSet`.

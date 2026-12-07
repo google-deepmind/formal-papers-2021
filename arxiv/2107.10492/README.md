@@ -1,13 +1,15 @@
-# Bandit Quickest Changepoint Detection (`arXiv:2107.10492v1`)
+# Bandit Quickest Changepoint Detection (`arXiv:2107.10492v3`)
 
-Formalization of the mathematical definitions, lemmas, theorems, and linear Gaussian sensing instantiations from *Bandit Quickest Changepoint Detection* (`arXiv:2107.10492v1`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization of the mathematical definitions, lemmas, theorems, and linear Gaussian sensing instantiations from *Bandit Quickest Changepoint Detection* (`arXiv:2107.10492v3`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
 
 - **Title**: *Bandit Quickest Changepoint Detection*
 - **Author(s)**: Aditya Gopalan, Venkatesh Saligrama, Braghadeesh Lakshminarayanan
 - **Copyright**: Copyright © 2021 Aditya Gopalan, Venkatesh Saligrama, Braghadeesh Lakshminarayanan (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.10492 (`arXiv:2107.10492v1`); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2107.10492 (`arXiv:2107.10492v3`); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the [Formalization Notes](#formalization-notes) section are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -16,7 +18,7 @@ Formalization of the mathematical definitions, lemmas, theorems, and linear Gaus
 
 - Every declaration lives inside `namespace Papers.arxiv_2107_10492` with zero `sorry`s, zero paper-specific axioms, and zero unproved hypotheses.
 - Empirical numerical simulation experiments and plots (Section 6, Appendices C–D, Figures 2–18) are non-theorem experimental evaluations and are outside formal theorem scope; the conceptual spatial location-subset probing model depicted in Figure 1 is formalized in `Papers/arxiv_2107_10492/GaussianSensing.lean`.
-- Two mathematical discrepancies identified in `arXiv:2107.10492v1` (the threshold of Lemma 2 near $x = 1/10$, and the incomplete-support exploration condition in Theorem 3) together with an Assumption 3 domain clarification are documented with compiling Lean counterexamples and sharp repairs in [Formalization Notes](#formalization-notes).
+- Two mathematical discrepancies identified in `arXiv:2107.10492v3` (the threshold of Lemma 2 near $x = 1/10$, and the incomplete-support exploration condition in Theorem 3) together with an Assumption 3 domain clarification are documented with compiling Lean counterexamples and sharp repairs in [Formalization Notes](#formalization-notes).
 
 ## Module Map
 
@@ -36,13 +38,13 @@ Formalization of the mathematical definitions, lemmas, theorems, and linear Gaus
 
 ## Formalization Notes
 
-This section records two mathematical discrepancies identified in the compiled preprint Aditya Gopalan, Venkatesh Saligrama, and Braghadeesh Lakshminarayanan, *Bandit Quickest Changepoint Detection* (`arXiv:2107.10492v1`, `bqcd_arxiv.tex`)—together with formal counterexamples and sharp repairs—as well as one domain clarification for Assumption 3, all verified in Lean 4 under standard Lean axioms.
+This section records two mathematical discrepancies identified in the compiled preprint Aditya Gopalan, Venkatesh Saligrama, and Braghadeesh Lakshminarayanan, *Bandit Quickest Changepoint Detection* (`arXiv:2107.10492v3`, `bqcd_arxiv.tex`)—together with formal counterexamples and sharp repairs—as well as one domain clarification for Assumption 3, all verified in Lean 4 under standard Lean axioms.
 
 ---
 
 ### 1. Threshold of Lemma 2 Near $x = 1/10$ (Appendix A, `bqcd_arxiv.tex:995–999`)
 
-#### Compiled statement in `arXiv:2107.10492v1`
+#### Compiled statement in `arXiv:2107.10492v3`
 In the proof of the anytime detection delay lower bound, Lemma 2 (Appendix A, `bqcd_arxiv.tex:995–999`) states:
 
 > For $0 < x < \frac{1}{10}$, we have $\frac{1}{2} \log \frac{1}{2x} - \log 2 \geq \frac{1}{20} \log \frac{1}{x}$.
@@ -70,7 +72,7 @@ Because $2^{-10/3} < \frac{1}{10}$ (since $2^{10} = 1024 > 1000 = 10^3$), the st
 
 ### 2. Incomplete Exploration Support in Theorem 3 (`bqcd_arxiv.tex:628`, `1107`)
 
-#### Compiled statement in `arXiv:2107.10492v1`
+#### Compiled statement in `arXiv:2107.10492v3`
 Theorem 3 Part 2 (`bqcd_arxiv.tex:622–628`) asserts the $O(\log \beta)$ expected detection delay upper bound under Assumptions 1–4 assuming only
 $$
 \pi(a^*_{\theta^*}) > 0,

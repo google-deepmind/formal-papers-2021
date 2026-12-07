@@ -2,7 +2,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Roudy El Haddad,
-"Explicit Formula for the n-th Derivative of a Quotient", arXiv:2104.07024 (v1),
+"Explicit Formula for the n-th Derivative of a Quotient", arXiv:2104.07024 (v4),
 https://arxiv.org/abs/2104.07024 (DOI: 10.30538/psrp-oma2022.0117).
 Original paper copyright (c) 2021 Roudy El Haddad, licensed under Creative Commons
 Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/),
@@ -22,7 +22,7 @@ import Papers.arxiv_2104_07024.ReciprocalQuotient
 # Partition Identities Derived from the Explicit Reciprocal Rule
 
 This module formalizes Section 4.1 of Roudy El Haddad, *Explicit Formula for the $n$-th Derivative
-of a Quotient* (`arXiv:2104.07024v1`), deriving classical and binomial-weighted partition
+of a Quotient* (`arXiv:2104.07024v4`), deriving classical and binomial-weighted partition
 identities inside `namespace Papers.arxiv_2104_07024` by applying the explicit reciprocal rule
 (`iteratedDeriv_one_div_eq_partition_sum` / `iteratedDeriv_inv_eq_partition_sum`) to $v(x) = e^x$
 at $x = 0$, $v(x) = x^m$ at $x = 1$, and $v(x) = x^{-m}$ at $x = 1$:
@@ -65,7 +65,7 @@ All public declarations live in `namespace Papers.arxiv_2104_07024`:
 
 ## Source correspondence
 
-Source file: `DerivativeOfAQuotient.tex` (`arXiv:2104.07024v1`):
+Source file: `DerivativeOfAQuotient.tex` (`arXiv:2104.07024v4`):
 
 - Section 4.1, Proposition 4.1 and Remark (lines 382–424):
   `Papers.arxiv_2104_07024.sum_partCountMultinomial_neg_one_pow_mul_inv_factorial_pow`,

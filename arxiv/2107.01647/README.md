@@ -1,5 +1,7 @@
 # Symmetry Analysis for the $(2+1)$ Generalized Quantum Zakharov–Kuznetsov Equation
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Andronikos Paliathanasis and P. G. L. Leach, *"Symmetry analysis for
 the $2+1$ generalized quantum Zakharov-Kuznetsov equation"* (`arXiv:2107.01647v1`), establishing
 every Lie point symmetry classification, Lie algebra structure and non-isomorphism theorem,

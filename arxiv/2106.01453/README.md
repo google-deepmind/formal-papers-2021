@@ -1,5 +1,7 @@
 # Semialgebraic Representation of Monotone Deep Equilibrium Models and Applications to Certification
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Reference source: Tong Chen, Jean-Bernard Lasserre, Victor Magron, and Edouard Pauwels, *Semialgebraic Representation of Monotone Deep Equilibrium Models and Applications to Certification*, `arXiv:2106.01453v1` (`monDEQ.tex`). Compiling counterexamples on genuine `MonDEQ` networks are formalized in [`Papers/arxiv_2106_01453/Errata.lean`](Papers/arxiv_2106_01453/Errata.lean) inside `namespace Papers.arxiv_2106_01453.MonDEQ.Errata`.

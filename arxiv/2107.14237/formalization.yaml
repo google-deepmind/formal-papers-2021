@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2107.14237"
     source_category: "arxiv"
     arxiv: "2107.14237"
+    arxiv_version: "v1"
     submitted_date: "2021-07-29"
     doi: "10.12693/APhysPolA.140.445"
     venue: "Acta Physica Polonica A, (2021) Vol. 140, No. 5, pp. 445-449"

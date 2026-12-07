@@ -60,7 +60,7 @@ Corresponds to `SICON_UEC_complex_eigenvalues.tex`
 (`arXiv:2112.14301`, Section 3):
 * Similarity reduction to real Jordan form:
   `Papers.arxiv_2112_14301.uniformlyEnsembleControllable_iff_of_realJordanSimilarity`.
-* `\label{thm: UEC.general.complex.module.self.adjoint}` and proof constructions ($P$, $\psi$,
+* Theorem 3.8 and proof constructions ($P$, $\psi$,
   $\mathcal{B}$, $\mathcal{C}$, equivalence classes $[(\beta, s)]_{\mathcal{C}}$):
   `Papers.arxiv_2112_14301.complexifyEnsembleState`,
   `Papers.arxiv_2112_14301.flattenComplexState`,
@@ -75,7 +75,7 @@ Corresponds to `SICON_UEC_complex_eigenvalues.tex`
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2112_14301
 
@@ -90,7 +90,7 @@ variable {K : Type*} [TopologicalSpace K] {r l : ℕ}
 /-- Pointwise unitary complexification $f \mapsto P^{-1} f_{\mathbb{C}}$ mapping
 $C(K, \mathbb{R}^{r + 2l})$ $\mathbb{R}$-linearly into $C(K, \mathbb{C}^{r + 2l})$, where
 $P = \mathrm{diag}(I_r, I_l \otimes T)$ diagonalizes real Jordan blocks. -/
-noncomputable def complexifyEnsembleState :
+@[expose] noncomputable def complexifyEnsembleState :
     C(K, Fin (r + 2 * l) → ℝ) →ₗ[ℝ] C(K, Fin (r + 2 * l) → ℂ) where
   toFun f :=
     { toFun := fun β ↦ (Matrix.realJordanUnitaryGL r l)⁻¹.1 *ᵥ (fun s ↦ (f β s : ℂ))
@@ -118,7 +118,7 @@ lemma complexifyEnsembleState_apply (f : C(K, Fin (r + 2 * l) → ℝ)) (β : K)
 
 /-- Flattening $\mathbb{R}$-linear map $\psi : C(K, \mathbb{C}^{r + 2l}) \to
 C(K \times \mathrm{Fin}(r + 2l), \mathbb{C})$ given by $(\psi g)(\beta, s) = g(\beta)_s$. -/
-def flattenComplexState :
+@[expose] def flattenComplexState :
     C(K, Fin (r + 2 * l) → ℂ) →ₗ[ℝ] C(K × Fin (r + 2 * l), ℂ) where
   toFun g :=
     { toFun := fun p ↦ g p.1 p.2
@@ -149,7 +149,7 @@ lemma flattenComplexState_apply (g : C(K, Fin (r + 2 * l) → ℂ))
 
 /-- Continuous complex eigenvalue function $\xi(\beta, s)$ on $K \times \mathrm{Fin}(r + 2l)$
 assigning the $s$-th complex diagonal eigenvalue of $P^{-1} A(\beta) P$. -/
-noncomputable def eigenvalueGen (lam : Fin r → C(K, ℝ)) (α ω : Fin l → C(K, ℝ)) :
+@[expose] noncomputable def eigenvalueGen (lam : Fin r → C(K, ℝ)) (α ω : Fin l → C(K, ℝ)) :
     C(K × Fin (r + 2 * l), ℂ) where
   toFun p := Matrix.realJordanEigenvalues (fun i ↦ lam i p.1) (fun j ↦ α j p.1)
     (fun j ↦ ω j p.1) p.2
@@ -198,8 +198,8 @@ lemma eigenvalueGen_apply (lam : Fin r → C(K, ℝ)) (α ω : Fin l → C(K, �
 
 /-- The non-unital real subalgebra $\mathcal{B} = \mathrm{alg}_{\mathbb{R}}\{\xi, \bar{\xi}\}
 \subset C(K \times \mathrm{Fin}(r + 2l), \mathbb{C})$. -/
-noncomputable def selfAdjointSpectralSubalgebra (lam : Fin r → C(K, ℝ)) (α ω : Fin l → C(K, ℝ)) :
-    NonUnitalSubalgebra ℝ C(K × Fin (r + 2 * l), ℂ) :=
+@[expose] noncomputable def selfAdjointSpectralSubalgebra (lam : Fin r → C(K, ℝ))
+    (α ω : Fin l → C(K, ℝ)) : NonUnitalSubalgebra ℝ C(K × Fin (r + 2 * l), ℂ) :=
   NonUnitalAlgebra.adjoin ℝ {eigenvalueGen lam α ω, star (eigenvalueGen lam α ω)}
 
 /-- Definitional expansion of `selfAdjointSpectralSubalgebra`. -/

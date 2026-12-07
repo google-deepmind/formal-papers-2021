@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: C. Yalçın Kaya, "Observer Path Planning for
-   Maximum Information", arXiv:2103.02059v1, https://arxiv.org/abs/2103.02059, DOI:
+   Maximum Information", arXiv:2103.02059v2, https://arxiv.org/abs/2103.02059, DOI:
    https://doi.org/10.1080/02331934.2021.2011868. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -24,7 +24,7 @@ import Mathlib.Topology.Compactness.Compact
 Local Pontryagin Maximum Principle for fixed-initial-state $C^0$-local minimizers of smooth
 terminal-cost optimal control problems, together with the smooth radial cutoff `radialCutoff` and
 regularized inverse-$r^4$ kernel `regInvR4` away from the origin for C. Yalçın Kaya,
-*Observer Path Planning for Maximum Information* (`arXiv:2103.02059v1`).
+*Observer Path Planning for Maximum Information* (`arXiv:2103.02059v2`).
 
 ## Main declarations
 

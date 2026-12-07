@@ -22,7 +22,7 @@ import TauCeti.NumberTheory.Height.Arakelov.IntMatrix
 /-!
 # Mixed Siegel's Lemma
 
-Formalization of Section 2.1, Lemma 1 (`\label{lemLS}`, lines 437–493) of Stéphane Fischler,
+Formalization of Section 2.1, Lemma 1 (lines 437–493) of Stéphane Fischler,
 *Linear independence of odd zeta values using Siegel's lemma* (`arXiv:2109.10136v3`,
 `siegel_arxiv_v3.tex`). All results in this module are proved under standard Lean axioms.
 
@@ -46,21 +46,20 @@ The proof follows Fischler (`siegel_arxiv_v3.tex`, lines 464–493):
 3. Consider the axis-aligned symmetric compact convex box $\mathcal{C}' \subset F$ with
    half-widths $X / (G_m \sqrt{D})$ along the first $M - M_0$ basis directions and $X / \sqrt{D}$
    along the remaining directions. Every $x \in \mathcal{C}'$ satisfies both the Euclidean norm
-   bound and all inhomogeneous inequalities, and $\operatorname{vol}(\mathcal{C}') =
+   bound and all inhomogeneous inequalities, and $\mathrm{vol}(\mathcal{C}') =
    (2 X / \sqrt{D})^D / \prod_{m > M_0} G_m \ge 2^D \det \Lambda$, so Minkowski's convex body
    theorem produces the desired nonzero integer vector $x \in \mathcal{C}' \cap \Lambda$.
 
 ## Main declarations
 
-- `Papers.arxiv_2109_10136.siegel_lemma_mixed`: Lemma 1 (`\label{lemLS}`) with the Euclidean bound
+- `Papers.arxiv_2109_10136.siegel_lemma_mixed`: Lemma 1 with the Euclidean bound
   $\sqrt{\sum_i x_i^2} \le X$.
 - `Papers.arxiv_2109_10136.siegel_lemma_mixed_abs`: coordinatewise corollary $|x_i| \le X$
   (`siegel_arxiv_v3.tex`, lines 457–460).
 
 ## Source correspondence
 
-- `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Section 2.1, Lemma 1 `\label{lemLS}`,
-  `\label{eqlemLS1}`, `\label{eqlemLS2}`, `\label{eqlemLS3}`, lines 437–493).
+- `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Section 2.1, Lemma 1, lines 437–493).
 
 ## Formalization notes
 
@@ -712,7 +711,7 @@ private lemma exists_nonzero_intLattice_mem_euclidean {N M M₀ : ℕ}
 
 /-! ## Mixed Siegel's Lemma -/
 
-/-- **Lemma 1 (`\label{lemLS}`, `siegel_arxiv_v3.tex`, lines 437–452)**: Mixed Siegel's lemma
+/-- **Lemma 1 (`siegel_arxiv_v3.tex`, lines 437–452)**: Mixed Siegel's lemma
 combining homogeneous linear equations and inhomogeneous linear inequalities with a Euclidean norm
 bound.
 

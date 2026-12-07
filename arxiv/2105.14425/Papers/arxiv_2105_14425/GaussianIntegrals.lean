@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Erich Cavalcanti, "Feynman Amplitudes in Periodically Compactified Spaces -- Spin 0",
-arXiv:2105.14425 (v1), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
+arXiv:2105.14425 (v2), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -29,7 +29,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 One-dimensional complex Gaussian Fourier integral and `n × D`-dimensional Gaussian integration
 against a real positive-definite quadratic form, used to integrate out internal and shifted vertex
-momenta in the non-compact sector of compactified Feynman amplitudes (`arXiv:2105.14425v1`).
+momenta in the non-compact sector of compactified Feynman amplitudes (`arXiv:2105.14425v2`).
 
 ## Main declarations
 
@@ -40,7 +40,7 @@ momenta in the non-compact sector of compactified Feynman amplitudes (`arXiv:210
 
 ## Source correspondence
 
-* `CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v1`):
+* `CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v2`):
   - Section 2 (``), Eqs. (127)–(133) and (233)–(238):
     `integral_cexp_neg_mul_sq_add_I_mul`, `integral_cexp_neg_half_quadraticForm`.
 

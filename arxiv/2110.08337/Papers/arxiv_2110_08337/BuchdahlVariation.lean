@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pedro F. da Silva Júnior, "On the
-   Integrability of Pfaffian Forms on ${\mathbb R}^{n}$", arXiv:2110.08337 (v1),
+   Integrability of Pfaffian Forms on ${\mathbb R}^{n}$", arXiv:2110.08337 (v3),
    https://arxiv.org/abs/2110.08337. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -52,14 +52,14 @@ reachability around any point `x₀ ∈ U` where `F_k(x₀) ≠ 0` and Clairaut'
 
 ## Source correspondence
 
-* `arXiv:2110.08337v1`, proof of Theorem 4 (`main.tex:382-421`,
+* `arXiv:2110.08337v3`, proof of Theorem 4 (`main.tex:382-421`,
   Equations (31)–(35)): `buchdahl_first_variation_at`,
   `buchdahl_first_variation_of_linear_perturbation`.
-* `arXiv:2110.08337v1`, proof of Theorem 4 (`main.tex:433-451`, Equation (39)):
+* `arXiv:2110.08337v3`, proof of Theorem 4 (`main.tex:433-451`, Equation (39)):
   `buchdahlIntegratingFactor`, `deriv_buchdahlIntegratingFactor`.
-* `arXiv:2110.08337v1`, proof of Theorem 4 (`main.tex:455-497`, Equation (45)):
+* `arXiv:2110.08337v3`, proof of Theorem 4 (`main.tex:455-497`, Equation (45)):
   `buchdahl_variation_formula`.
-* `arXiv:2110.08337v1`, proof of Theorem 4 (`main.tex:499-507`, Equation (46)):
+* `arXiv:2110.08337v3`, proof of Theorem 4 (`main.tex:499-507`, Equation (46)):
   `exists_ball_pfaffReachable_of_clairautTerm_ne_zero`.
 -/
 

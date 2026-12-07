@@ -1,5 +1,7 @@
 # Condition (C) for Acyclic Collective Preferences in Guilbaud Voting Systems (`arXiv:2106.07646v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Source: Labib Haddad, *"Comments on Sen's restricted preferences and rational choice"*, `arXiv:2106.07646v1` (`main.tex`).

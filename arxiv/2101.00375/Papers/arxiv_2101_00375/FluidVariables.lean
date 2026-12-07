@@ -19,7 +19,7 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 Pointwise tensorial, vector-calculus, Bakry–Émery curvature, and spectral definitions and
 identities for three-dimensional incompressible viscous flows from Section 2 of Jiawei Li and
 Zhongmin Qian, *"The vortex dynamics in incompressible viscous turbulent flows"*
-(`arXiv:2101.00375v1`).
+(`arXiv:2101.00375v2`).
 ## Main declarations
 * `velGradMatrix`, `strainMatrix`, `vorticitySkewMatrix`, `matVec3`,
   `strainNormSq`, `vortexStretching`, `strainGradNormSq`, `vecFieldGradNormSq`,

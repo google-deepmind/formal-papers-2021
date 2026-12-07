@@ -12,6 +12,7 @@ module
 -/
 
 public import Papers.arxiv_2103_02995.Applications
+public import Papers.arxiv_2103_02995.Basic
 
 import PaperLib.GroupTheory.Torsion.OneRelator.TorsionCoherence
 import PaperLib.GroupTheory.Semigroup.ImmEUnitary
@@ -20,7 +21,7 @@ import TauCeti.GroupTheory.PresentedGroup
 /-!
 # Section 7 (Part 2) & Section 8: Positive Presentations, Coherence, and Power Relators
 
-Formalizes the remainder of Section 7 (`\label{sec:applications}`, L2981–3175) and the
+Formalizes the remainder of Section 7 (L2981–3175) and the
 concluding power-relator observations of Section 8 (L3192–3194) of Gray and Ruškuc, *On groups
 of units of special and one-relator inverse monoids* (`arXiv:2103.02995v2`):
 
@@ -28,15 +29,17 @@ of units of special and one-relator inverse monoids* (`arXiv:2103.02995v2`):
   `CommutatorOneRelatorMonoid` whose group of units is trivial and whose right-unit submonoid is
   `Multiplicative (ℕ × ℕ)`, yet admits no free-product decomposition with any `FreeMonoid γ` or
   `FreeInverseMonoid γ`.
-- **Subsection 7.3 (`\label{thm_FP}`, `\label{thm:anti-Mak}`, L3011–3116)**: general Tietze
+- **Subsection 7.3 (Theorem 7.5, Example 7.6, L3011–3116)**: general Tietze
   positive-relator doubling `posDoubledRelSet` / `constructionMonoidMEquivPosDoubled` and
   Grunewald's explicit $10$-generator, $19$-relator strictly positive $E$-unitary presentation
   `GrunewaldPosInverseMonoid` with non-finitely-presented group of units
   (`exists_finite_positive_specialInverseMonoid_units_not_fp`).
-- **Subsection 7.4 (`\label{thm_coho}`, `\label{thm:coher2}`, Theorem 7.9 L3172–3175)**:
+- **Subsection 7.4 (Theorems 7.7–7.9, L3134–3175)**:
   equivalence between Baumslag's one-relator coherence conjecture and finite presentability of units
-  of $E$-unitary one-relator special inverse monoids, plus unconditional finite presentability for
-  proper powers $r^m = 1$ ($m > 1$).
+  of $E$-unitary one-relator special inverse monoids (`oneRelatorCoherenceConjecture_of_units_fp`,
+  `isCoherent_of_oneRelator_specialInverseMonoid_units_fp`,
+  `oneRelatorCoherenceConjecture_iff_eUnitary_units_fp`), plus unconditional finite presentability
+  for proper powers $r^m = 1$ ($m > 1$).
 - **Section 8 (L3192–3194)**: coincidence of minimal invertible pieces of $r^k = 1$ and $r = 1$
   ($k \ge 1$) for one-relator special monoids via Adjan's overlap closure, and invertibility of
   minimal pieces of $\mathrm{Inv}\langle A \mid r^k = 1 \rangle$ in

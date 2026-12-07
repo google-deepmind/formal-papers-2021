@@ -1,15 +1,17 @@
-# On Doubly Resolving Sets in Graphs (`arXiv:2106.03080v1`)
+# On Doubly Resolving Sets in Graphs (`arXiv:2106.03080v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 This directory contains a complete, `sorry`-free Lean 4 formalization of Mohsen Jannesari's paper
 *On doubly resolving sets in graphs* (listed in arXiv metadata as *On minimal doubly resolving sets
-in graphs*, `arXiv:2106.03080v1`, 2021-06-06), verified unconditionally under standard Lean axioms.
+in graphs*, `arXiv:2106.03080v2`, 2021-06-06), verified unconditionally under standard Lean axioms.
 
 ## Source & Attribution
 
 - **Title**: *On minimal doubly resolving sets in graphs* (manuscript title: *On doubly resolving sets in graphs*)
 - **Author(s)**: Mohsen Jannesari (Department of Science, Shahreza Campus, University of Isfahan)
 - **Copyright**: Copyright © 2021 Mohsen Jannesari (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.03080 (`arXiv:2106.03080`, formalized version `arXiv:2106.03080v1`, submitted 2021-06-06; `main.tex`); arXiv math.CO (2021)
+- **Source**: https://arxiv.org/abs/2106.03080 (`arXiv:2106.03080`, formalized version `arXiv:2106.03080v2`, submitted 2021-06-06; `main.tex`); arXiv math.CO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -22,7 +24,7 @@ A subset $W \subseteq V(G)$ is a *doubly resolving set* for $G$ if every pair of
 is doubly resolved by some pair in $W$, a minimum-cardinality doubly resolving set is a *doubly
 basis*, and its cardinality $\psi(G)$ is the *doubly resolving number* of $G$.
 
-Every definition, lemma, proposition, theorem, and corollary in `arXiv:2106.03080v1` is formalized
+Every definition, lemma, proposition, theorem, and corollary in `arXiv:2106.03080v2` is formalized
 unconditionally under standard Lean axioms on canonical `Mathlib` and `PaperLib` `SimpleGraph`
 carriers (`SimpleGraph.DoublyResolves`, `SimpleGraph.IsDoublyResolvingSet`,
 `SimpleGraph.doublyMetricDim`, `SimpleGraph.IsDoublyResolvingBasis`, `SimpleGraph.leaves`,

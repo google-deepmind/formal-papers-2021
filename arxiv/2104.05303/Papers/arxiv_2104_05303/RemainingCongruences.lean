@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Rinchin Drema, Nipen Saikia, "Arithmetic
-   Properties For $(r,s)$-Regular Partition Functions With Distinct Parts", arXiv:2104.05303 (v1),
+   Properties For $(r,s)$-Regular Partition Functions With Distinct Parts", arXiv:2104.05303 (v2),
    https://arxiv.org/abs/2104.05303. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ Formalization in Lean with standard axioms of the generating-function $2$-dissec
 families of parity congruences, and non-vacuity / generalized pentagonal witnesses for the
 $(2, 7)$-, $(4, 5)$-, and $(4, 9)$-regular partition functions into distinct parts, for Rinchin
 Drema and Nipen Saikia, *"Arithmetic Properties For $(r,s)$-Regular Partition Functions With
-Distinct Parts"* (`arXiv:2104.05303v1`).
+Distinct Parts"* (`arXiv:2104.05303v2`).
 
 ## Main declarations
 
@@ -37,7 +37,7 @@ Distinct Parts"* (`arXiv:2104.05303v1`).
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2104.05303v1`, Sections 1, 4–6):
+Source file: `main.tex` (`arXiv:2104.05303v2`, Sections 1, 4–6):
 
 * Section 1 (`\ref{thm5}`, `\eqref{f1}`–`\eqref{f2a}`) and Section 4
   (`\eqref{s20}`–`\eqref{jk1}`): `regDistinctSeries_two_seven_mod_two`,
@@ -62,7 +62,7 @@ Source file: `main.tex` (`arXiv:2104.05303v1`, Sections 1, 4–6):
 
 ## Formalization Notes
 
-In `arXiv:2104.05303v1`, Theorem 1.7 (`\eqref{i5}`) refers to "pentagonal number", which denotes
+In `arXiv:2104.05303v2`, Theorem 1.7 (`\eqref{i5}`) refers to "pentagonal number", which denotes
 a generalized pentagonal number $k(3k - 1)/2$ ($k \in \mathbb{Z}$) as witnessed at $n = 2$ by
 `thm9_generalized_pentagonal_witness` (see `Papers/arxiv_2104_05303/Defs.lean`).
 -/

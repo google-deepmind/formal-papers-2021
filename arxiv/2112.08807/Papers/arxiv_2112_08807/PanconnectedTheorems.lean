@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Samvel Kh. Darbinyan, Gregory Z. Gutin, "On
-   d-panconnected tournaments with large semidegrees", arXiv:2112.08807 (v2),
+   d-panconnected tournaments with large semidegrees", arXiv:2112.08807 (v1),
    https://arxiv.org/abs/2112.08807, DOI: https://doi.org/10.1016/j.disc.2022.112931. Original
    paper copyright (c) 2022 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -17,7 +17,7 @@ public import Papers.arxiv_2112_08807.SmallOrders
 # Panconnectivity and Arc-Pancyclicity Theorems for Semidegree-Bounded Tournaments
 
 This module completes Section 1 (`main.tex`, L86–161) of Darbinyan
-and Gutin (`arXiv:2112.08807v2`) under standard Lean axioms, assembling the path-extension engine
+and Gutin (`arXiv:2112.08807v1`) under standard Lean axioms, assembling the path-extension engine
 (`MainProof.lean`), the preliminary `3`-path dichotomy (`Preliminaries.lean`), and the small-order
 and exceptional-family analyses (`SmallOrders.lean`, `FamilyG.lean`) to prove every main theorem,
 remark, corollary, and classical consequence stated in Section 1:

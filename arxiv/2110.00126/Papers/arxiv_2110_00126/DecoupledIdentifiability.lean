@@ -10,7 +10,6 @@ module
    authors is implied. See README.md.
 -/
 
-public import PaperLib.AlgebraicGeometry.Variety.ComplexZeroSet
 public import Papers.arxiv_2110_00126.Identifiability
 public import Papers.arxiv_2110_00126.Network
 public import Papers.arxiv_2110_00126.RankCharacterization
@@ -44,23 +43,23 @@ Local Network Identifiability -- Full Version* (`arXiv:2110.00126v1`, 2021-09-30
   `Papers.arxiv_2110_00126.decoupledIdentifiabilityMatrix`,
   `Papers.arxiv_2110_00126.decoupledIdentifiabilityMatrix_apply`,
   `Papers.arxiv_2110_00126.isDecoupledIdentifiableAt_iff_rank_eq_card`,
+  `Papers.arxiv_2110_00126.exists_poly_ne_zero_decoupled_fullRank_of_exists`,
   `Papers.arxiv_2110_00126.decoupled_identif_rank_dichotomy`,
-  `Papers.arxiv_2110_00126.isGenericallyDecoupledIdentifiable_iff_almostAllOn_fullRank`.
+  `Papers.arxiv_2110_00126.decoupled_identif_rank_poly_dichotomy`,
+  `Papers.arxiv_2110_00126.isGenericallyDecoupledIdentifiable_iff_almostAllOn_fullRank`,
+  `Papers.arxiv_2110_00126.isGenericallyDecoupledIdentifiable_iff_exists_poly_ne_zero_fullRank`.
 - **Necessity & decoupled-network equivalence (`Propositions III.2 and III.3`)**:
   `Papers.arxiv_2110_00126.IsGenericallyLocallyIdentifiable.isGenericallyDecoupledIdentifiable`,
   `isGenericallyDecoupledIdentifiable_iff_decoupledNetwork_genericallyIdentifiable`.
 - **Example III.1 (`Figure 2`)**:
   `Papers.arxiv_2110_00126.fig2ExampleNetwork`,
-  `Papers.arxiv_2110_00126.fig2ExampleNetwork_isGenericallyDecoupledIdentifiable`.
+  `Papers.arxiv_2110_00126.fig2ExampleNetwork_isGenericallyDecoupledIdentifiable`,
+  `Papers.arxiv_2110_00126.fig2ExampleNetwork_not_isGenericallyDecoupledIdentifiable_of_zero`.
 
 ## Source correspondence
 
-- `3-decoup-identif.tex`: Definition 3
-  (`\label{def:decoupled_network}`), Definition 4 (`\label{def:decoupled_identif}`, Eq. `(7)`
-  `\label{eq:CTDeltaT'B_bili}`), Proposition III.1 (`\label{prop:rank_hat_K_bilidentif}`),
-  Proposition III.2 (`\label{prop:bili_necessary}`), Proposition III.3
-  (`\label{prop:equivalence_bili_decoupled}`), and Example III.1
-  (`\label{fig:dummy_example_decoupled_T}`).
+- `3-decoup-identif.tex`: Definition 3, Definition 4 (Eq. `(7)`), Proposition III.1,
+  Proposition III.2, Proposition III.3, and Example III.1 (Figure 2).
 
 ## Implementation notes
 
@@ -84,7 +83,7 @@ variable {V B C : Type*}
 in the right (measured) copy and `Sum.inr v` represents node `v'` in the left (excited) copy.
 All edges inside each copy are known (`N.totalDigraph`), while cross-edges `Sum.inr u → Sum.inl v`
 for `(u, v) ∈ E^Δ` carry the unknown transfer functions `G^Δ`. -/
-def decoupledNetwork (N : NetworkTopology V B C) : NetworkTopology (V ⊕ V) B C where
+@[expose] def decoupledNetwork (N : NetworkTopology V B C) : NetworkTopology (V ⊕ V) B C where
   excNode := ⟨fun b ↦ Sum.inr (N.excNode b), fun _ _ h ↦ N.excNode.injective (Sum.inr.inj h)⟩
   measNode := ⟨fun c ↦ Sum.inl (N.measNode c), fun _ _ h ↦ N.measNode.injective (Sum.inl.inj h)⟩
   knownEdges := ⟨fun u v ↦ match u, v with
@@ -100,14 +99,10 @@ def decoupledNetwork (N : NetworkTopology V B C) : NetworkTopology (V ⊕ V) B C
     cases u <;> cases v <;> simp
 
 @[simp] theorem decoupledNetwork_excNode (N : NetworkTopology V B C) (b : B) :
-    (decoupledNetwork N).excNode b = Sum.inr (N.excNode b) := by
-  unfold decoupledNetwork
-  rfl
+    (decoupledNetwork N).excNode b = Sum.inr (N.excNode b) := rfl
 
 @[simp] theorem decoupledNetwork_measNode (N : NetworkTopology V B C) (c : C) :
-    (decoupledNetwork N).measNode c = Sum.inl (N.measNode c) := by
-  unfold decoupledNetwork
-  rfl
+    (decoupledNetwork N).measNode c = Sum.inl (N.measNode c) := rfl
 
 /-- Canonical equivalence between unknown edges of `decoupledNetwork N` and `UnknownEdge N`. -/
 def decoupledUnknownEquiv (N : NetworkTopology V B C) :
@@ -273,7 +268,7 @@ lemma isDecoupledIdentifiableAt_def (N : NetworkTopology V B C) (G G' : Matrix V
         IsSupportedOn N.totalDigraph G ∧ IsSupportedOn N.totalDigraph G' ∧
         ∀ Δ : Matrix V V ℂ, IsSupportedOn N.unknownEdges Δ →
           measurementMatrix N * transferMatrix G * Δ * transferMatrix G' *
-            excitationMatrix N = 0 → Δ = 0 := Iff.rfl
+            excitationMatrix N = 0 → Δ = 0 := by rfl
 
 /-- Generic decoupled identifiability of topology `N` at known edge weights `g0`:
 `IsDecoupledIdentifiableAt N (G(x)) (G(x'))` holds for almost all `(x, x')`. -/
@@ -285,7 +280,7 @@ def IsGenericallyDecoupledIdentifiable (N : NetworkTopology V B C)
       (N.networkMatrix g0 (p ∘ Sum.inr))
 
 /-- Decoupled identifiability Jacobian `K̂(G, G') = (Bᵀ T(G')ᵀ ⊗ C T(G)) I_{G^Δ}`. -/
-noncomputable def decoupledIdentifiabilityMatrix (N : NetworkTopology V B C)
+@[expose] noncomputable def decoupledIdentifiabilityMatrix (N : NetworkTopology V B C)
     (G G' : Matrix V V ℂ) : Matrix (B × C) (UnknownEdge N) ℂ :=
   (((excitationMatrix N)ᵀ * (transferMatrix G')ᵀ) ⊗ₖ
     (measurementMatrix N * transferMatrix G)) * unknownEdgeSelector N
@@ -294,14 +289,12 @@ lemma decoupledIdentifiabilityMatrix_def (N : NetworkTopology V B C)
     (G G' : Matrix V V ℂ) :
     decoupledIdentifiabilityMatrix N G G' =
       (((excitationMatrix N)ᵀ * (transferMatrix G')ᵀ) ⊗ₖ
-        (measurementMatrix N * transferMatrix G)) * unknownEdgeSelector N := by
-  unfold decoupledIdentifiabilityMatrix
-  rfl
+        (measurementMatrix N * transferMatrix G)) * unknownEdgeSelector N := rfl
 
 @[simp] theorem decoupledIdentifiabilityMatrix_self (N : NetworkTopology V B C)
     (G : Matrix V V ℂ) :
     decoupledIdentifiabilityMatrix N G G = identifiabilityMatrix N G := by
-  rw [decoupledIdentifiabilityMatrix_def, identifiabilityMatrix_def]
+  rw [decoupledIdentifiabilityMatrix_def N, identifiabilityMatrix_def N]
 
 /-- Action of `K̂(G, G')` on an unknown-edge vector `δ : UnknownEdge N → ℂ`. -/
 theorem decoupledIdentifiabilityMatrix_mulVec (N : NetworkTopology V B C)
@@ -309,7 +302,7 @@ theorem decoupledIdentifiabilityMatrix_mulVec (N : NetworkTopology V B C)
     decoupledIdentifiabilityMatrix N G G' *ᵥ δ =
       Matrix.vec (measurementMatrix N * transferMatrix G *
         unknownMatrix N δ * transferMatrix G' * excitationMatrix N) := by
-  rw [decoupledIdentifiabilityMatrix_def, ← Matrix.mulVec_mulVec, unknownEdgeSelector_mulVec,
+  rw [decoupledIdentifiabilityMatrix_def N, ← Matrix.mulVec_mulVec, unknownEdgeSelector_mulVec,
     Matrix.kronecker_mulVec_vec, Matrix.transpose_mul, Matrix.transpose_transpose,
     Matrix.transpose_transpose]
   simp only [Matrix.mul_assoc]
@@ -418,7 +411,7 @@ theorem isDecoupledIdentifiableAt_iff_rank_eq_card (N : NetworkTopology V B C)
       IsWellPosed G ∧ IsWellPosed G' ∧
         IsSupportedOn N.totalDigraph G ∧ IsSupportedOn N.totalDigraph G' ∧
         (decoupledIdentifiabilityMatrix N G G').rank = Fintype.card (UnknownEdge N) := by
-  simp only [isDecoupledIdentifiableAt_def, decoupledIdentifiabilityMatrix_rank_eq_card_iff]
+  simp only [isDecoupledIdentifiableAt_def N, decoupledIdentifiabilityMatrix_rank_eq_card_iff N]
 
 omit [Fintype V] in
 private noncomputable def resolventPairPoly (N : NetworkTopology V B C)
@@ -505,7 +498,74 @@ private lemma eval_decoupledNumPolyMatrix (N : NetworkTopology V B C) (g0 : Know
     Matrix.inv_def, Ring.inverse_eq_inv', eval_detPairPoly, eval_adjPairPoly_entry, smul_eq_mul]
   field_simp [hd1, hd2]
 
-/-- **Proposition 3.1 (`\label{prop:rank_hat_K_bilidentif}`)**:
+/-- Polynomial (Zariski-open) refinement of **Proposition 3.1 (Case (i))**: if `K̂(G(x₀), G(x₀'))`
+has full column rank `|E^Δ|` at some well-posed pair `(x₀, x₀')`, then there exists a nonzero
+complex multivariate polynomial `Q` whose nonvanishing locus guarantees well-posedness, full column
+rank of `K̂(G(x), G(x'))`, and decoupled identifiability. -/
+theorem exists_poly_ne_zero_decoupled_fullRank_of_exists [Finite B] [Finite C]
+    (N : NetworkTopology V B C) [Fintype (UnknownEdge N)] (g0 : KnownEdge N → ℂ)
+    (hex : ∃ p₀ : (UnknownEdge N ⊕ UnknownEdge N) → ℂ,
+      IsWellPosed (N.networkMatrix g0 (p₀ ∘ Sum.inl)) ∧
+      IsWellPosed (N.networkMatrix g0 (p₀ ∘ Sum.inr)) ∧
+      (decoupledIdentifiabilityMatrix N (N.networkMatrix g0 (p₀ ∘ Sum.inl))
+        (N.networkMatrix g0 (p₀ ∘ Sum.inr))).rank = Fintype.card (UnknownEdge N)) :
+    ∃ Q : MvPolynomial (UnknownEdge N ⊕ UnknownEdge N) ℂ, Q ≠ 0 ∧
+      ∀ p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ, MvPolynomial.eval p Q ≠ 0 →
+        IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inl)) ∧
+        IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inr)) ∧
+        (decoupledIdentifiabilityMatrix N (N.networkMatrix g0 (p ∘ Sum.inl))
+          (N.networkMatrix g0 (p ∘ Sum.inr))).rank = Fintype.card (UnknownEdge N) ∧
+        IsDecoupledIdentifiableAt N (N.networkMatrix g0 (p ∘ Sum.inl))
+          (N.networkMatrix g0 (p ∘ Sum.inr)) := by
+  classical
+  obtain ⟨p₀, hwp1, hwp2, hrk₀⟩ := hex
+  have hd1 : MvPolynomial.eval p₀ (detPairPoly N g0 Sum.inl) ≠ 0 := by
+    rw [eval_detPairPoly]; exact (isWellPosed_iff _).1 hwp1
+  have hd2 : MvPolynomial.eval p₀ (detPairPoly N g0 Sum.inr) ≠ 0 := by
+    rw [eval_detPairPoly]; exact (isWellPosed_iff _).1 hwp2
+  have hd1_ne : detPairPoly N g0 Sum.inl ≠ 0 := fun h0 ↦ hd1 (by simp [h0])
+  have hd2_ne : detPairPoly N g0 Sum.inr ≠ 0 := fun h0 ↦ hd2 (by simp [h0])
+  have hrk_num₀ : ((decoupledNumPolyMatrix N g0).map (MvPolynomial.eval p₀)).rank =
+      Fintype.card (UnknownEdge N) := by
+    rw [eval_decoupledNumPolyMatrix N g0 p₀ hd1 hd2,
+      Matrix.rank_smul_of_mem_nonZeroDivisors _
+        ((IsUnit.mk0 _ (mul_ne_zero hd1 hd2)).mem_nonZeroDivisors)]
+    exact hrk₀
+  obtain ⟨r, c, hminor₀⟩ := Matrix.le_rank_iff_exists_det_submatrix_ne_zero.mp hrk_num₀.ge
+  let m : MvPolynomial (UnknownEdge N ⊕ UnknownEdge N) ℂ :=
+    ((decoupledNumPolyMatrix N g0).submatrix r c).det
+  have hm₀ : MvPolynomial.eval p₀ m ≠ 0 := by
+    rw [RingHom.map_det, RingHom.mapMatrix_apply, ← Matrix.submatrix_map]
+    exact hminor₀
+  have hm_ne : m ≠ 0 := fun h0 ↦ hm₀ (by simp [h0])
+  refine ⟨detPairPoly N g0 Sum.inl * detPairPoly N g0 Sum.inr * m,
+    mul_ne_zero (mul_ne_zero hd1_ne hd2_ne) hm_ne, fun p hQp ↦ ?_⟩
+  rw [map_mul, map_mul] at hQp
+  have h12 := left_ne_zero_of_mul hQp
+  have h1 : MvPolynomial.eval p (detPairPoly N g0 Sum.inl) ≠ 0 := left_ne_zero_of_mul h12
+  have h2 : MvPolynomial.eval p (detPairPoly N g0 Sum.inr) ≠ 0 := right_ne_zero_of_mul h12
+  have hm : MvPolynomial.eval p m ≠ 0 := right_ne_zero_of_mul hQp
+  have hwp1p : IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inl)) := by
+    rw [isWellPosed_iff, ← eval_detPairPoly]; exact h1
+  have hwp2p : IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inr)) := by
+    rw [isWellPosed_iff, ← eval_detPairPoly]; exact h2
+  have hminorp :
+      (((decoupledNumPolyMatrix N g0).map (MvPolynomial.eval p)).submatrix r c).det ≠ 0 := by
+    rw [Matrix.submatrix_map, ← RingHom.mapMatrix_apply, ← RingHom.map_det]
+    exact hm
+  have hrk_nump : Fintype.card (UnknownEdge N) ≤
+      ((decoupledNumPolyMatrix N g0).map (MvPolynomial.eval p)).rank :=
+    Matrix.le_rank_iff_exists_det_submatrix_ne_zero.mpr ⟨r, c, hminorp⟩
+  rw [eval_decoupledNumPolyMatrix N g0 p h1 h2,
+    Matrix.rank_smul_of_mem_nonZeroDivisors _
+      ((IsUnit.mk0 _ (mul_ne_zero h1 h2)).mem_nonZeroDivisors)] at hrk_nump
+  have hrkp : (decoupledIdentifiabilityMatrix N (N.networkMatrix g0 (p ∘ Sum.inl))
+      (N.networkMatrix g0 (p ∘ Sum.inr))).rank = Fintype.card (UnknownEdge N) :=
+    le_antisymm (decoupledIdentifiabilityMatrix_rank_le_card N _ _) hrk_nump
+  exact ⟨hwp1p, hwp2p, hrkp, (isDecoupledIdentifiableAt_iff_rank_eq_card N _ _).2
+    ⟨hwp1p, hwp2p, networkMatrix_isSupportedOn N g0 _, networkMatrix_isSupportedOn N g0 _, hrkp⟩⟩
+
+/-- **Proposition 3.1**:
 For any network topology `N` and known weights `g0`, either:
 - `(i)` `K̂(G(x), G(x'))` has full column rank `|E^Δ|` for almost all `(x, x')` and `N` is
   generically decoupled-identifiable, or
@@ -533,65 +593,19 @@ theorem decoupled_identif_rank_dichotomy [Finite B] [Finite C]
       IsWellPosed (N.networkMatrix g0 (p₀ ∘ Sum.inr)) ∧
       (decoupledIdentifiabilityMatrix N (N.networkMatrix g0 (p₀ ∘ Sum.inl))
         (N.networkMatrix g0 (p₀ ∘ Sum.inr))).rank = Fintype.card (UnknownEdge N)
-  · obtain ⟨p₀, hwp1, hwp2, hrk₀⟩ := hex
-    have hd1 : MvPolynomial.eval p₀ (detPairPoly N g0 Sum.inl) ≠ 0 := by
-      rw [eval_detPairPoly]; exact (isWellPosed_iff _).1 hwp1
-    have hd2 : MvPolynomial.eval p₀ (detPairPoly N g0 Sum.inr) ≠ 0 := by
-      rw [eval_detPairPoly]; exact (isWellPosed_iff _).1 hwp2
-    have hd1_ne : detPairPoly N g0 Sum.inl ≠ 0 := fun h0 ↦ hd1 (by simp [h0])
-    have hd2_ne : detPairPoly N g0 Sum.inr ≠ 0 := fun h0 ↦ hd2 (by simp [h0])
-    have hrk_num₀ : ((decoupledNumPolyMatrix N g0).map (MvPolynomial.eval p₀)).rank =
-        Fintype.card (UnknownEdge N) := by
-      rw [eval_decoupledNumPolyMatrix N g0 p₀ hd1 hd2,
-        Matrix.rank_smul_of_mem_nonZeroDivisors _
-          ((IsUnit.mk0 _ (mul_ne_zero hd1 hd2)).mem_nonZeroDivisors)]
-      exact hrk₀
-    obtain ⟨r, c, hminor₀⟩ := Matrix.le_rank_iff_exists_det_submatrix_ne_zero.mp hrk_num₀.ge
-    let m : MvPolynomial (UnknownEdge N ⊕ UnknownEdge N) ℂ :=
-      ((decoupledNumPolyMatrix N g0).submatrix r c).det
-    have hm₀ : MvPolynomial.eval p₀ m ≠ 0 := by
-      rw [RingHom.map_det, RingHom.mapMatrix_apply, ← Matrix.submatrix_map]
-      exact hminor₀
-    have hm_ne : m ≠ 0 := fun h0 ↦ hm₀ (by simp [h0])
-    have haa_d1 : AlmostAllOn fun p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ ↦
-        MvPolynomial.eval p (detPairPoly N g0 Sum.inl) ≠ 0 :=
-      almostAllOn_of_volume_eq_zero (by
-        simpa using MvPolynomial.volume_setOf_eval_complex_eq_zero hd1_ne)
-    have haa_d2 : AlmostAllOn fun p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ ↦
-        MvPolynomial.eval p (detPairPoly N g0 Sum.inr) ≠ 0 :=
-      almostAllOn_of_volume_eq_zero (by
-        simpa using MvPolynomial.volume_setOf_eval_complex_eq_zero hd2_ne)
-    have haa_m : AlmostAllOn fun p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ ↦
-        MvPolynomial.eval p m ≠ 0 :=
-      almostAllOn_of_volume_eq_zero (by
-        simpa using MvPolynomial.volume_setOf_eval_complex_eq_zero hm_ne)
+  · obtain ⟨Q, hQ_ne, hQ⟩ := exists_poly_ne_zero_decoupled_fullRank_of_exists N g0 hex
     have haa_full : AlmostAllOn fun p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ ↦
         IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inl)) ∧
         IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inr)) ∧
         (decoupledIdentifiabilityMatrix N (N.networkMatrix g0 (p ∘ Sum.inl))
-          (N.networkMatrix g0 (p ∘ Sum.inr))).rank = Fintype.card (UnknownEdge N) := by
-      refine ((haa_d1.and haa_d2).and haa_m).mono fun p ⟨⟨h1, h2⟩, hm⟩ ↦ ?_
-      have hwp1p : IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inl)) := by
-        rw [isWellPosed_iff, ← eval_detPairPoly]; exact h1
-      have hwp2p : IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inr)) := by
-        rw [isWellPosed_iff, ← eval_detPairPoly]; exact h2
-      have hminorp :
-          (((decoupledNumPolyMatrix N g0).map (MvPolynomial.eval p)).submatrix r c).det ≠ 0 := by
-        rw [Matrix.submatrix_map, ← RingHom.mapMatrix_apply, ← RingHom.map_det]
-        exact hm
-      have hrk_nump : Fintype.card (UnknownEdge N) ≤
-          ((decoupledNumPolyMatrix N g0).map (MvPolynomial.eval p)).rank :=
-        Matrix.le_rank_iff_exists_det_submatrix_ne_zero.mpr ⟨r, c, hminorp⟩
-      rw [eval_decoupledNumPolyMatrix N g0 p h1 h2,
-        Matrix.rank_smul_of_mem_nonZeroDivisors _
-          ((IsUnit.mk0 _ (mul_ne_zero h1 h2)).mem_nonZeroDivisors)] at hrk_nump
-      exact ⟨hwp1p, hwp2p, le_antisymm (decoupledIdentifiabilityMatrix_rank_le_card N _ _) hrk_nump⟩
+          (N.networkMatrix g0 (p ∘ Sum.inr))).rank = Fintype.card (UnknownEdge N) :=
+      almostAllOn_of_mvPolynomial_ne_zero Q hQ_ne fun p hp ↦
+        ⟨(hQ p hp).1, (hQ p hp).2.1, (hQ p hp).2.2.1⟩
     have hgen_dec : IsGenericallyDecoupledIdentifiable N g0 := by
       rw [IsGenericallyDecoupledIdentifiable]
-      convert haa_full.mono fun p ⟨h1, h2, hrk⟩ ↦
-        (isDecoupledIdentifiableAt_iff_rank_eq_card N _ _).2
-          ⟨h1, h2, networkMatrix_isSupportedOn N g0 _, networkMatrix_isSupportedOn N g0 _, hrk⟩
+      convert almostAllOn_of_mvPolynomial_ne_zero Q hQ_ne fun p hp ↦ (hQ p hp).2.2.2
     refine Or.inl ⟨⟨haa_full, hgen_dec⟩, fun ⟨hlt, _⟩ ↦ ?_⟩
+    obtain ⟨p₀, hwp1, hwp2, hrk₀⟩ := hex
     exact (hlt p₀ hwp1 hwp2).ne hrk₀
   · push Not at hex
     have hlt : ∀ p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ,
@@ -609,6 +623,58 @@ theorem decoupled_identif_rank_dichotomy [Finite B] [Finite C]
     refine Or.inr ⟨⟨hlt, hnot⟩, fun ⟨haa, _⟩ ↦ ?_⟩
     obtain ⟨p₀, h1, h2, hrk₀⟩ := haa.exists
     exact hex p₀ h1 h2 hrk₀
+
+/-- Polynomial (Zariski-open) dichotomy form of **Proposition 3.1**:
+For any network topology `N` and known weights `g0`, either:
+- `(i)` there exists a nonzero polynomial `Q` whose nonvanishing guarantees well-posedness, full
+  column rank `|E^Δ|` of `K̂(G(x), G(x'))`, and decoupled identifiability, or
+- `(ii)` `K̂(G(x), G(x'))` has rank `< |E^Δ|` at all well-posed `(G(x), G(x'))` and `N` is
+  decoupled-identifiable at no `(G(x), G(x'))`. -/
+theorem decoupled_identif_rank_poly_dichotomy [Finite B] [Finite C]
+    (N : NetworkTopology V B C) [Fintype (UnknownEdge N)] (g0 : KnownEdge N → ℂ) :
+    Xor
+      (∃ Q : MvPolynomial (UnknownEdge N ⊕ UnknownEdge N) ℂ, Q ≠ 0 ∧
+        ∀ p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ, MvPolynomial.eval p Q ≠ 0 →
+          IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inl)) ∧
+          IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inr)) ∧
+          (decoupledIdentifiabilityMatrix N (N.networkMatrix g0 (p ∘ Sum.inl))
+            (N.networkMatrix g0 (p ∘ Sum.inr))).rank = Fintype.card (UnknownEdge N) ∧
+          IsDecoupledIdentifiableAt N (N.networkMatrix g0 (p ∘ Sum.inl))
+            (N.networkMatrix g0 (p ∘ Sum.inr)))
+      ((∀ p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ,
+          IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inl)) →
+          IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inr)) →
+          (decoupledIdentifiabilityMatrix N (N.networkMatrix g0 (p ∘ Sum.inl))
+            (N.networkMatrix g0 (p ∘ Sum.inr))).rank < Fintype.card (UnknownEdge N)) ∧
+        ∀ p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ,
+          ¬ IsDecoupledIdentifiableAt N (N.networkMatrix g0 (p ∘ Sum.inl))
+            (N.networkMatrix g0 (p ∘ Sum.inr))) := by
+  by_cases hex : ∃ p₀ : (UnknownEdge N ⊕ UnknownEdge N) → ℂ,
+      IsWellPosed (N.networkMatrix g0 (p₀ ∘ Sum.inl)) ∧
+      IsWellPosed (N.networkMatrix g0 (p₀ ∘ Sum.inr)) ∧
+      (decoupledIdentifiabilityMatrix N (N.networkMatrix g0 (p₀ ∘ Sum.inl))
+        (N.networkMatrix g0 (p₀ ∘ Sum.inr))).rank = Fintype.card (UnknownEdge N)
+  · refine Or.inl ⟨exists_poly_ne_zero_decoupled_fullRank_of_exists N g0 hex,
+      fun ⟨hlt, _⟩ ↦ ?_⟩
+    obtain ⟨p₀, hwp1, hwp2, hrk₀⟩ := hex
+    exact (hlt p₀ hwp1 hwp2).ne hrk₀
+  · push Not at hex
+    have hlt : ∀ p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ,
+        IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inl)) →
+        IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inr)) →
+        (decoupledIdentifiabilityMatrix N (N.networkMatrix g0 (p ∘ Sum.inl))
+          (N.networkMatrix g0 (p ∘ Sum.inr))).rank < Fintype.card (UnknownEdge N) :=
+      fun p h1 h2 ↦ lt_of_le_of_ne (decoupledIdentifiabilityMatrix_rank_le_card N _ _) (hex p h1 h2)
+    have hnot : ∀ p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ,
+        ¬ IsDecoupledIdentifiableAt N (N.networkMatrix g0 (p ∘ Sum.inl))
+          (N.networkMatrix g0 (p ∘ Sum.inr)) := by
+      intro p hdec
+      rw [isDecoupledIdentifiableAt_iff_rank_eq_card] at hdec
+      exact (hlt p hdec.1 hdec.2.1).ne hdec.2.2.2.2
+    refine Or.inr ⟨⟨hlt, hnot⟩, fun ⟨Q, hQ, himp⟩ ↦ ?_⟩
+    classical
+    obtain ⟨p₀, hp₀⟩ := (almostAllOn_of_mvPolynomial_ne_zero Q hQ fun _ h ↦ h).exists
+    exact hex p₀ (himp p₀ hp₀).1 (himp p₀ hp₀).2.1 (himp p₀ hp₀).2.2.1
 
 /-- Footnote equivalence to Proposition 3.1: `N` is generically decoupled-identifiable at `g0` iff
 `K̂(G(x), G(x'))` has full column rank `|E^Δ|` for almost all `(x, x')`. -/
@@ -636,6 +702,38 @@ theorem isGenericallyDecoupledIdentifiable_iff_almostAllOn_fullRank [Finite B] [
       ⟨hp.1, hp.2.1, networkMatrix_isSupportedOn N g0 _,
         networkMatrix_isSupportedOn N g0 _, hp.2.2⟩) (by convert hnot p)
 
+/-- Polynomial witness equivalence for **Proposition 3.1**: `N` is generically
+decoupled-identifiable at `g0` iff there exists a nonzero polynomial `Q` whose nonvanishing
+guarantees well-posedness and full column rank `|E^Δ|` of `K̂(G(x), G(x'))`. -/
+theorem isGenericallyDecoupledIdentifiable_iff_exists_poly_ne_zero_fullRank [Finite B] [Finite C]
+    (N : NetworkTopology V B C) [Fintype (UnknownEdge N)]
+    (g0 : KnownEdge N → ℂ) :
+    IsGenericallyDecoupledIdentifiable N g0 ↔
+      ∃ Q : MvPolynomial (UnknownEdge N ⊕ UnknownEdge N) ℂ, Q ≠ 0 ∧
+        ∀ p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ, MvPolynomial.eval p Q ≠ 0 →
+          IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inl)) ∧
+          IsWellPosed (N.networkMatrix g0 (p ∘ Sum.inr)) ∧
+          (decoupledIdentifiabilityMatrix N (N.networkMatrix g0 (p ∘ Sum.inl))
+            (N.networkMatrix g0 (p ∘ Sum.inr))).rank = Fintype.card (UnknownEdge N) := by
+  classical
+  refine Or.elim (decoupled_identif_rank_poly_dichotomy N g0)
+    (fun ⟨⟨Q, hQ, himp⟩, _⟩ ↦ ⟨fun _ ↦ ⟨Q, hQ, fun p hp ↦
+      ⟨(himp p hp).1, (himp p hp).2.1, (himp p hp).2.2.1⟩⟩, fun _ ↦ ?_⟩)
+    (fun ⟨⟨_, hnot⟩, _⟩ ↦ ⟨fun hdec ↦ ?_, fun ⟨Q, hQ, himp⟩ ↦ ?_⟩)
+  · rw [IsGenericallyDecoupledIdentifiable]
+    convert almostAllOn_of_mvPolynomial_ne_zero Q hQ fun p hp ↦ (himp p hp).2.2.2
+  · rw [IsGenericallyDecoupledIdentifiable] at hdec
+    have huniv : {p : (UnknownEdge N ⊕ UnknownEdge N) → ℂ |
+        ¬ IsDecoupledIdentifiableAt N (N.networkMatrix g0 (p ∘ Sum.inl))
+          (N.networkMatrix g0 (p ∘ Sum.inr))} = Set.univ := Set.eq_univ_of_forall hnot
+    have hemp := hdec.2
+    rw [huniv, interior_univ] at hemp
+    exact False.elim (Set.univ_nonempty.ne_empty hemp)
+  · obtain ⟨p, hp⟩ := (almostAllOn_of_mvPolynomial_ne_zero Q hQ fun _ h ↦ h).exists
+    exact absurd ((isDecoupledIdentifiableAt_iff_rank_eq_card N _ _).2
+      ⟨(himp p hp).1, (himp p hp).2.1, networkMatrix_isSupportedOn N g0 _,
+        networkMatrix_isSupportedOn N g0 _, (himp p hp).2.2⟩) (hnot p)
+
 end DecoupledIdentifiability
 
 /-! ### 3. Propositions 3.2 and 3.3 -/
@@ -644,7 +742,7 @@ section Propositions32And33
 
 variable {V B C : Type*} [Fintype V] [DecidableEq V]
 
-/-- **Proposition 3.2 (`\label{prop:bili_necessary}`)**:
+/-- **Proposition 3.2**:
 If a network is generically locally identifiable, then it is generically decoupled-identifiable. -/
 theorem IsGenericallyLocallyIdentifiable.isGenericallyDecoupledIdentifiable
     [Finite B] [Finite C] {N : NetworkTopology V B C} {g0 : KnownEdge N → ℂ}
@@ -784,7 +882,7 @@ theorem isDecoupledIdentifiableAt_iff_decoupledNetwork_identifiable
   · intro h; simp [h, almostAllOn_true]
   · intro haa; obtain ⟨_, h⟩ := haa.exists; exact h
 
-/-- **Proposition 3.3 (`\label{prop:equivalence_bili_decoupled}`)**:
+/-- **Proposition 3.3**:
 A network `N` at known edge weights `g0` is generically decoupled-identifiable if and only if
 its decoupled network `decoupledNetwork N` is generically identifiable for almost all `(x, x')`. -/
 theorem isGenericallyDecoupledIdentifiable_iff_decoupledNetwork_genericallyIdentifiable
@@ -993,6 +1091,109 @@ theorem fig2ExampleNetwork_isGenericallyDecoupledIdentifiable
     have hcard : Fintype.card (UnknownEdge fig2ExampleNetwork) = 2 := by
       rw [Fintype.card_congr fig2UnknownEquiv, Fintype.card_fin]
     omega
+
+/-- **Sharpness of `g0 (1 → 2) ≠ 0` in Example 3.1**: When the known transfer function
+`g0 (1 → 2)` vanishes (violating the nonzero-entry topology convention `1-intro.tex:14`),
+`fig2ExampleNetwork` is not generically decoupled-identifiable. -/
+theorem fig2ExampleNetwork_not_isGenericallyDecoupledIdentifiable_of_zero
+    (g0 : KnownEdge fig2ExampleNetwork → ℂ)
+    (hg0 : ∀ h : fig2ExampleNetwork.knownEdges.Adj 1 2, g0 ⟨(1, 2), h⟩ = 0) :
+    ¬ IsGenericallyDecoupledIdentifiable fig2ExampleNetwork g0 := by
+  classical
+  intro hgen
+  obtain ⟨p, hp⟩ := hgen.exists
+  have hGsq : ∀ x : UnknownEdge fig2ExampleNetwork → ℂ,
+      fig2ExampleNetwork.networkMatrix g0 x * fig2ExampleNetwork.networkMatrix g0 x = 0 := by
+    intro x
+    set G := fig2ExampleNetwork.networkMatrix g0 x
+    have hcol1 : ∀ i : Fin 3, G i 1 = 0 := fun i ↦ by
+      fin_cases i
+      · exact networkMatrix_apply_of_not_totalAdj g0 x (by
+          intro h; rcases (fig2ExampleNetwork.totalDigraph_adj 1 0).mp h with hk | hu <;>
+            [rcases (fig2_known_iff 1 0).1 hk with ⟨_, h1⟩;
+             rcases (fig2_unknown_iff 1 0).1 hu with ⟨h1, _⟩ | ⟨h1, _⟩] <;> cases h1)
+      · exact networkMatrix_apply_of_not_totalAdj g0 x (by
+          intro h; rcases (fig2ExampleNetwork.totalDigraph_adj 1 1).mp h with hk | hu <;>
+            [rcases (fig2_known_iff 1 1).1 hk with ⟨_, h1⟩;
+             rcases (fig2_unknown_iff 1 1).1 hu with ⟨h1, _⟩ | ⟨h1, _⟩] <;> cases h1)
+      · have hk : fig2ExampleNetwork.knownEdges.Adj 1 2 := (fig2_known_iff 1 2).2 ⟨rfl, rfl⟩
+        dsimp only [G]
+        erw [networkMatrix_apply_of_knownAdj g0 x hk]
+        exact hg0 hk
+    have hrow02 : ∀ (i : Fin 3) (j : Fin 3), i = 0 ∨ i = 2 → G i j = 0 := fun i j hi ↦ by
+      rcases hi with rfl | rfl
+      · exact networkMatrix_apply_of_not_totalAdj g0 x (by
+          intro h; rcases (fig2ExampleNetwork.totalDigraph_adj j 0).mp h with hk | hu <;>
+            [rcases (fig2_known_iff j 0).1 hk with ⟨_, h1⟩;
+             rcases (fig2_unknown_iff j 0).1 hu with ⟨_, h1⟩ | ⟨_, h1⟩] <;> cases h1)
+      · fin_cases j
+        · exact networkMatrix_apply_of_not_totalAdj g0 x (by
+            intro h; rcases (fig2ExampleNetwork.totalDigraph_adj 0 2).mp h with hk | hu <;>
+              [rcases (fig2_known_iff 0 2).1 hk with ⟨h1, _⟩;
+               rcases (fig2_unknown_iff 0 2).1 hu with ⟨_, h1⟩ | ⟨_, h1⟩] <;> cases h1)
+        · exact hcol1 2
+        · exact networkMatrix_apply_of_not_totalAdj g0 x (by
+            intro h; rcases (fig2ExampleNetwork.totalDigraph_adj 2 2).mp h with hk | hu <;>
+              [rcases (fig2_known_iff 2 2).1 hk with ⟨h1, _⟩;
+               rcases (fig2_unknown_iff 2 2).1 hu with ⟨_, h1⟩ | ⟨_, h1⟩] <;> cases h1)
+    ext i j
+    simp only [Matrix.mul_apply, Fin.sum_univ_three, Matrix.zero_apply]
+    rw [hrow02 0 j (Or.inl rfl), hcol1 i, hrow02 2 j (Or.inr rfl)]
+    simp
+  have hT : ∀ x : UnknownEdge fig2ExampleNetwork → ℂ,
+      transferMatrix (fig2ExampleNetwork.networkMatrix g0 x) =
+        1 + fig2ExampleNetwork.networkMatrix g0 x := by
+    intro x
+    set G := fig2ExampleNetwork.networkMatrix g0 x
+    have hmul : (1 - G) * (1 + G) = 1 := by
+      rw [mul_add, mul_one, sub_mul, one_mul, hGsq x, sub_zero, sub_add_cancel]
+    rw [transferMatrix_def]
+    exact Matrix.inv_eq_right_inv hmul
+  let Δ : Matrix (Fin 3) (Fin 3) ℂ := unknownMatrix fig2ExampleNetwork (Pi.single fig2Edge21 1)
+  have hΔ_supp : IsSupportedOn fig2ExampleNetwork.unknownEdges Δ :=
+    unknownMatrix_isSupportedOn fig2ExampleNetwork _
+  have hprod0 : measurementMatrix fig2ExampleNetwork *
+      transferMatrix (fig2ExampleNetwork.networkMatrix g0 (p ∘ Sum.inl)) * Δ *
+      transferMatrix (fig2ExampleNetwork.networkMatrix g0 (p ∘ Sum.inr)) *
+      excitationMatrix fig2ExampleNetwork = 0 := by
+    ext c b
+    have hvec := decoupledIdentifiabilityMatrix_mulVec fig2ExampleNetwork
+      (fig2ExampleNetwork.networkMatrix g0 (p ∘ Sum.inl))
+      (fig2ExampleNetwork.networkMatrix g0 (p ∘ Sum.inr))
+      (Pi.single fig2Edge21 1)
+    have hcol : ∀ b' : Fin 2, ∀ c' : Fin 1,
+        decoupledIdentifiabilityMatrix fig2ExampleNetwork
+          (fig2ExampleNetwork.networkMatrix g0 (p ∘ Sum.inl))
+          (fig2ExampleNetwork.networkMatrix g0 (p ∘ Sum.inr)) (b', c') fig2Edge21 = 0 := by
+      intro b' c'
+      rw [decoupledIdentifiabilityMatrix_apply, hT (p ∘ Sum.inr)]
+      have hexc_le : fig2ExampleNetwork.excNode b' = 0 ∨ fig2ExampleNetwork.excNode b' = 1 := by
+        fin_cases b' <;> [left; right] <;> unfold fig2ExampleNetwork <;> rfl
+      have hG20 : fig2ExampleNetwork.networkMatrix g0 (p ∘ Sum.inr) 2 0 = 0 :=
+        networkMatrix_apply_of_not_totalAdj g0 (p ∘ Sum.inr) (by
+          intro h; rcases (fig2ExampleNetwork.totalDigraph_adj 0 2).mp h with hk | hu <;>
+            [rcases (fig2_known_iff 0 2).1 hk with ⟨h1, _⟩;
+             rcases (fig2_unknown_iff 0 2).1 hu with ⟨_, h1⟩ | ⟨_, h1⟩] <;> cases h1)
+      have hG21 : fig2ExampleNetwork.networkMatrix g0 (p ∘ Sum.inr) 2 1 = 0 := by
+        have hk : fig2ExampleNetwork.knownEdges.Adj 1 2 := (fig2_known_iff 1 2).2 ⟨rfl, rfl⟩
+        rw [networkMatrix_apply_of_knownAdj g0 (p ∘ Sum.inr) hk]
+        exact hg0 hk
+      rcases hexc_le with h0 | h1
+      · simp [fig2Edge21, h0, hG20]
+      · simp [fig2Edge21, h1, hG21]
+    have hmulVec0 : decoupledIdentifiabilityMatrix fig2ExampleNetwork
+        (fig2ExampleNetwork.networkMatrix g0 (p ∘ Sum.inl))
+        (fig2ExampleNetwork.networkMatrix g0 (p ∘ Sum.inr)) *ᵥ
+        (Pi.single fig2Edge21 1) = 0 := by
+      ext ⟨b', c'⟩
+      simp [Matrix.mulVec_single, hcol b' c']
+    rw [hmulVec0] at hvec
+    exact (congrFun hvec.symm (b, c)).trans (by simp)
+  have hΔ0 := hp.2.2.2.2 Δ hΔ_supp hprod0
+  have h10 : (1 : ℂ) = 0 := by
+    have := (unknownMatrix_eq_zero_iff fig2ExampleNetwork (Pi.single fig2Edge21 1)).mp hΔ0
+    simpa using congrFun this fig2Edge21
+  exact one_ne_zero h10
 
 end Example31
 

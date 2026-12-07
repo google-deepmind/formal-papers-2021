@@ -22,8 +22,8 @@ Formalization of the real-arithmetic Cauchy–Hadamard decompositions, `4(p + q)
 HSS-accelerated inexact matrix-vector products, real Loewner HSS closure, and `Odd&Even (Real)`
 joint non-vacuity witness from Palitta and Lefteriu (*An efficient, memory-saving approach for
 the Loewner framework*, `arXiv:2103.07146v1`, `main.tex`,
-lines 451–476, Table ``, lines 642–643, Remark 3 Footnote 3, and Remark 7
-(``)) over standard Lean axioms, strictly inside
+lines 451–476, Table 2, lines 642–643, Remark 3 Footnote 3, and Remark 7
+(line 665)) over standard Lean axioms, strictly inside
 `namespace Papers.arxiv_2103_07146`:
 
 1. **Real Cauchy–Hadamard decompositions and `4(p + q)` rank bounds**: diagonal-Cauchy sum
@@ -627,7 +627,7 @@ theorem isHSSBlockRankLe_realLoewnerHSSGen {K ι : Type*} [Field K] [Fintype ι]
     Matrix.IsHSSBlockRankLe grp (2 * (p + q) * α) (2 * (p + q) * β)
       (realLoewnerHSSGen G M_r Lam_r V_r R_r L_dir W_r).toMatrix :=
   (realLoewnerHSSGen G M_r Lam_r V_r R_r L_dir W_r).isHSSBlockRankLe_toMatrix
-/-- **Inverse HSS preservation for the real HSS Loewner approximation** (``,
+/-- **Inverse HSS preservation for the real HSS Loewner approximation** (Subsection 3.3,
 Remark 7; cf. Remark 3 Footnote 3): if `(realLoewnerHSSGen G M_r Lam_r V_r R_r L_dir W_r).toMatrix`
 is invertible, its inverse admits a `(2 * (p + q) * α, 2 * (p + q) * β)`-HSS generator `G_inv`.
 -/
@@ -723,6 +723,169 @@ theorem oddEven_real_fin_four_witness :
      rank_cauchyDiffMatrix_oddEvenRealSq_eq hpos hinj⟩,
     ⟨fun s ↦ loewnerTransfer_realConj 2 _ _ V W s,
      fun s ↦ map_ofReal_loewnerTransfer_realConjRe hL_mat hS_mat hV hW s⟩⟩
+
+/-- Non-singular `m = 2` (`N = 4`, `Fin (2 * 2)`) `Odd&Even (Real)` witness with degree-`4`
+rational transfer function `H(s) = [∑ a : Fin 4, (s + (a.1 + 1))⁻¹]`, jointly verifying
+invertibility of both `L_mat` and `S_mat` (`S_mat - 0 • L_mat`), invertibility of their real-basis
+transforms `realConjRe 2 L_mat` and `realConjRe 2 S_mat`, non-zero transfer evaluation
+`loewnerTransfer L_mat S_mat V W 0 ≠ 0`, and non-degenerate transfer-function invariance over `ℂ`
+and `ℝ`. -/
+theorem oddEven_real_fin_four_nonsingular_witness :
+    let ω : Fin (2 * 2) → ℝ := fun i ↦ (i.1 : ℝ) + 1
+    let poles : Fin 4 → ℂ := fun a ↦ -((a.1 : ℂ) + 1)
+    let H : ℂ → Matrix (Fin 1) (Fin 1) ℂ :=
+      fun s ↦ Matrix.of fun _ _ ↦ ∑ a : Fin 4, (s - poles a)⁻¹
+    let mu := oddEvenLeftFreq ω; let lam := oddEvenRightFreq ω
+    let R : Matrix (Fin 1) (Fin (2 * 2)) ℂ := Matrix.of fun _ _ ↦ 1
+    let L : Matrix (Fin (2 * 2)) (Fin 1) ℂ := Matrix.of fun _ _ ↦ 1
+    let V := leftTangentialVal H mu L; let W := rightTangentialVal H lam R
+    let L_mat := loewnerMatrix mu lam V R L W; let S_mat := shiftedLoewnerMatrix mu lam V R L W
+    IsUnit L_mat ∧ IsUnit S_mat ∧
+      IsUnit (realConjRe 2 L_mat) ∧ IsUnit (realConjRe 2 S_mat) ∧
+      loewnerTransfer L_mat S_mat V W 0 ≠ 0 ∧
+      loewnerTransfer (realConj 2 L_mat) (realConj 2 S_mat) (realLeft 2 V) (realRight 2 W) 0 =
+        loewnerTransfer L_mat S_mat V W 0 ∧
+      (loewnerTransfer (realConjRe 2 L_mat) (realConjRe 2 S_mat)
+        (realLeftRe 2 V) (realRightRe 2 W) 0).map Complex.ofReal =
+          loewnerTransfer L_mat S_mat V W 0 := by
+  dsimp only
+  let ω : Fin (2 * 2) → ℝ := fun i ↦ (i.1 : ℝ) + 1
+  let poles : Fin 4 → ℂ := fun a ↦ -((a.1 : ℂ) + 1)
+  let H : ℂ → Matrix (Fin 1) (Fin 1) ℂ :=
+    fun s ↦ Matrix.of fun _ _ ↦ ∑ a : Fin 4, (s - poles a)⁻¹
+  let mu := oddEvenLeftFreq ω; let lam := oddEvenRightFreq ω
+  let R : Matrix (Fin 1) (Fin (2 * 2)) ℂ := Matrix.of fun _ _ ↦ 1
+  let L : Matrix (Fin (2 * 2)) (Fin 1) ℂ := Matrix.of fun _ _ ↦ 1
+  let V := leftTangentialVal H mu L; let W := rightTangentialVal H lam R
+  let L_mat := loewnerMatrix mu lam V R L W; let S_mat := shiftedLoewnerMatrix mu lam V R L W
+  have hpos : ∀ i : Fin (2 * 2), 0 < ω i := fun i ↦ by dsimp [ω]; positivity
+  have hinj : Function.Injective ω := fun i j hij ↦ by
+    dsimp [ω] at hij; exact Fin.ext (Nat.cast_injective (R := ℝ) (by linarith))
+  have hpoles_inj : Function.Injective poles := fun a b hab ↦ by
+    dsimp [poles] at hab
+    have : (a.1 : ℂ) = (b.1 : ℂ) := by linear_combination -hab
+    exact Fin.ext (Nat.cast_injective this)
+  have hmu_poles : ∀ h a, mu h ≠ poles a := fun h a heq ↦ by
+    have hre := congr_arg Complex.re heq
+    rw [show (mu h).re = 0 from re_oddEvenLeftFreq ω h] at hre
+    have hp : (poles a).re = -((a.1 : ℝ) + 1) := by simp [poles]
+    linarith [show (0 : ℝ) ≤ a.1 by positivity]
+  have hlam_poles : ∀ k a, lam k ≠ poles a := fun k a heq ↦ by
+    have hre := congr_arg Complex.re heq
+    rw [show (lam k).re = 0 from re_oddEvenRightFreq ω k] at hre
+    have hp : (poles a).re = -((a.1 : ℝ) + 1) := by simp [poles]
+    linarith [show (0 : ℝ) ≤ a.1 by positivity]
+  have hdisj : ∀ h k, mu h ≠ lam k := oddEvenLeftFreq_ne_oddEvenRightFreq hpos hinj
+  let U : Matrix (Fin 4) (Fin 4) ℂ := cauchyDiffMatrix mu poles
+  let Vc : Matrix (Fin 4) (Fin 4) ℂ := cauchyDiffMatrix lam poles
+  let D : Matrix (Fin 4) (Fin 4) ℂ := Matrix.diagonal fun a ↦ -poles a
+  have hU : IsUnit U := (isUnit_cauchyDiffMatrix_iff hmu_poles).mpr
+    ⟨injective_oddEvenLeftFreq hpos hinj, hpoles_inj⟩
+  have hVc : IsUnit Vc := (isUnit_cauchyDiffMatrix_iff hlam_poles).mpr
+    ⟨injective_oddEvenRightFreq hpos hinj, hpoles_inj⟩
+  have hVcT : IsUnit Vcᵀ := by
+    rwa [Matrix.isUnit_iff_isUnit_det, Matrix.det_transpose, ← Matrix.isUnit_iff_isUnit_det]
+  have hD_diag : ∀ a : Fin 4, -poles a ≠ 0 := fun a ↦ by
+    dsimp [poles]; norm_cast; omega
+  have hD : IsUnit D := by
+    rw [Matrix.isUnit_iff_isUnit_det, Matrix.det_diagonal, isUnit_iff_ne_zero,
+      Finset.prod_ne_zero_iff]
+    exact fun a _ ↦ hD_diag a
+  have hL_eq : L_mat = -(U * Vcᵀ) := by
+    ext h k
+    have hVR : (V * R) h k = H (mu h) 0 0 := by
+      simp [V, R, L, Matrix.mul_apply, leftTangentialVal_apply, Matrix.vecMul, dotProduct]
+    have hLW : (L * W) h k = H (lam k) 0 0 := by
+      simp [L, W, R, Matrix.mul_apply, rightTangentialVal_apply, Matrix.mulVec, dotProduct]
+    change loewnerMatrix mu lam V R L W h k = _
+    rw [loewnerMatrix_apply, hVR, hLW]
+    simp only [H, Matrix.of_apply, ← Finset.sum_sub_distrib, Finset.sum_div,
+      Matrix.neg_apply, Matrix.mul_apply, Matrix.transpose_apply, U, Vc, cauchyDiffMatrix_apply,
+      ← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun a _ ↦ ?_
+    have h1 := sub_ne_zero.mpr (hdisj h k)
+    have h2 := sub_ne_zero.mpr (hmu_poles h a)
+    have h3 := sub_ne_zero.mpr (hlam_poles k a)
+    field_simp
+    ring
+  have hS_eq : S_mat = U * D * Vcᵀ := by
+    ext h k
+    have hVR : (V * R) h k = H (mu h) 0 0 := by
+      simp [V, R, L, Matrix.mul_apply, leftTangentialVal_apply, Matrix.vecMul, dotProduct]
+    have hLW : (L * W) h k = H (lam k) 0 0 := by
+      simp [L, W, R, Matrix.mul_apply, rightTangentialVal_apply, Matrix.mulVec, dotProduct]
+    change shiftedLoewnerMatrix mu lam V R L W h k = _
+    rw [shiftedLoewnerMatrix_apply, hVR, hLW]
+    rw [Matrix.mul_apply]
+    simp only [H, Matrix.of_apply, Finset.mul_sum, ← Finset.sum_sub_distrib, Finset.sum_div,
+      Matrix.mul_diagonal, Matrix.transpose_apply, U, Vc, D, cauchyDiffMatrix_apply]
+    refine Finset.sum_congr rfl fun a _ ↦ ?_
+    have h1 := sub_ne_zero.mpr (hdisj h k)
+    have h2 := sub_ne_zero.mpr (hmu_poles h a)
+    have h3 := sub_ne_zero.mpr (hlam_poles k a)
+    field_simp
+    ring
+  have hL_unit : IsUnit L_mat := hL_eq ▸ (hU.mul hVcT).neg
+  have hS_unit : IsUnit S_mat := hS_eq ▸ (hU.mul hD).mul hVcT
+  have hH : ∀ s : ℂ, H (star s) = (H s).map star := fun s ↦ by
+    ext i j
+    simp only [H, Matrix.of_apply, Matrix.map_apply, star_sum, star_inv₀, star_sub]
+    refine Finset.sum_congr rfl fun a _ ↦ ?_
+    have hp : star (poles a) = poles a := by simp [poles]
+    rw [hp]
+  have hmu := oddEvenLeftFreq_pairPerm ω; have hlam := oddEvenRightFreq_pairPerm ω
+  have hR : ∀ j k, R j (pairPerm 2 k) = star (R j k) := fun _ _ ↦ by simp [R]
+  have hL : ∀ h i, L (pairPerm 2 h) i = star (L h i) := fun _ _ ↦ by simp [L]
+  have hV := leftTangentialVal_pairPerm hH hmu hL
+  have hW := rightTangentialVal_pairPerm hH hlam hR
+  have hL_mat := loewnerMatrix_pairPerm_apply hmu hlam hV hR hL hW
+  have hS_mat := shiftedLoewnerMatrix_pairPerm_apply hmu hlam hV hR hL hW
+  have hL_re_unit : IsUnit (realConjRe 2 L_mat) := (isUnit_realConjRe_iff hL_mat).mpr hL_unit
+  have hS_re_unit : IsUnit (realConjRe 2 S_mat) := (isUnit_realConjRe_iff hS_mat).mpr hS_unit
+  have htr_ne : loewnerTransfer L_mat S_mat V W 0 ≠ 0 := by
+    let u : Fin 4 → ℂ := fun _ ↦ 1
+    have hVcol : V.col 0 = U *ᵥ u := by
+      ext h
+      simp [V, leftTangentialVal_apply, H, Matrix.vecMul, L, Matrix.mulVec, dotProduct, u, U]
+    have hWrow : W.row 0 = Vc *ᵥ u := by
+      ext k
+      simp [W, rightTangentialVal_apply, H, R, Matrix.mulVec, dotProduct, u, Vc]
+    have hD_inv : D⁻¹ = Matrix.diagonal fun a ↦ (-poles a)⁻¹ := by
+      refine Matrix.inv_eq_left_inv ?_
+      rw [Matrix.diagonal_mul_diagonal]
+      ext i j
+      by_cases hij : i = j
+      · subst hij
+        simp only [inv_neg, mul_neg, neg_mul, neg_neg, Matrix.diagonal_apply_eq,
+          Matrix.one_apply_eq]
+        exact inv_mul_cancel₀ (neg_ne_zero.mp (hD_diag i))
+      · simp [Matrix.diagonal_apply_ne _ hij, Matrix.one_apply_ne hij]
+    have hVcT_det : IsUnit Vcᵀ.det := (Matrix.isUnit_iff_isUnit_det Vcᵀ).mp hVcT
+    have hD_det : IsUnit D.det := (Matrix.isUnit_iff_isUnit_det D).mp hD
+    have hS_det : IsUnit S_mat.det := (Matrix.isUnit_iff_isUnit_det S_mat).mp hS_unit
+    have hsol : S_mat *ᵥ (Vcᵀ⁻¹ *ᵥ (D⁻¹ *ᵥ u)) = V.col 0 := by
+      rw [hS_eq, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec,
+        Matrix.mul_assoc (U * D) Vcᵀ Vcᵀ⁻¹, Matrix.mul_nonsing_inv Vcᵀ hVcT_det, Matrix.mul_one,
+        Matrix.mul_assoc U D D⁻¹, Matrix.mul_nonsing_inv D hD_det, Matrix.mul_one]
+      exact hVcol.symm
+    have hSinv_V : S_mat⁻¹ *ᵥ V.col 0 = Vcᵀ⁻¹ *ᵥ (D⁻¹ *ᵥ u) := by
+      have := congr_arg (S_mat⁻¹ *ᵥ ·) hsol
+      rw [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul S_mat hS_det, Matrix.one_mulVec] at this
+      exact this.symm
+    have h00 : loewnerTransfer L_mat S_mat V W 0 0 0 = ∑ a : Fin 4, (-poles a)⁻¹ := by
+      rw [loewnerTransfer_apply, zero_smul, sub_zero, Matrix.mul_assoc]
+      change W.row 0 ⬝ᵥ (S_mat⁻¹ *ᵥ V.col 0) = _
+      rw [hSinv_V, hWrow, ← Matrix.vecMul_transpose Vc u, Matrix.dotProduct_mulVec,
+        Matrix.vecMul_vecMul, Matrix.mul_nonsing_inv Vcᵀ hVcT_det, Matrix.vecMul_one, hD_inv]
+      simp [dotProduct, Matrix.mulVec_diagonal, u]
+    have hsum : (∑ a : Fin 4, (-poles a)⁻¹) ≠ 0 := by
+      simp only [poles, neg_neg, Fin.sum_univ_four, Fin.val_zero, Fin.val_one]
+      norm_num
+    intro hzero
+    exact hsum (h00.symm.trans (congr_fun (congr_fun hzero 0) 0))
+  exact ⟨hL_unit, hS_unit, hL_re_unit, hS_re_unit, htr_ne,
+    loewnerTransfer_realConj 2 L_mat S_mat V W 0,
+    map_ofReal_loewnerTransfer_realConjRe hL_mat hS_mat hV hW 0⟩
 
 end Witness
 

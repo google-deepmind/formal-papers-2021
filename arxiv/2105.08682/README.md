@@ -1,5 +1,7 @@
 # A note on the unbiased estimation of mutual information (`arXiv:2105.08682v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Jake Witter and Conor Houghton, *A note on the unbiased estimation of
 mutual information* (`arXiv:2105.08682v1`), proved under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`).
@@ -21,8 +23,9 @@ mutual information* (`arXiv:2105.08682v1`), proved under standard Lean axioms (`
    - **Counterexample (`Papers/arxiv_2105_08682/Examples.lean`)**: For $n = 6$ distinct points in
      $\mathbb{R}$ with $n_x = 2$ binary labels (`Bool`, $n_{\mathrm{true}} = n_{\mathrm{false}} = 3$)
      and $h = 2$, `biasEstimate` equals $2/5$, whereas `printedEq9BiasEstimate` equals
-     $2/5 + \log_2(3/2) \ne 2/5$, leaving a nonzero bias of $-\log_2(3/2)$ under uniform label
-     permutations.
+     $2/5 + \log_2(3/2) \ne 2/5$ (`errata_printedEq9BiasEstimate_ne`), leaving a nonzero bias of
+     $-\log_2(3/2)$ under uniform label permutations (`errata_perm_avg_printedEq9_sub_eq`,
+     `errata_perm_avg_printedEq9_sub_ne_zero`).
    - **Resolution in formalization**: `biasEstimate` uses the factor $\log_2(n_x r / h)$ from
      Eqs. (4) and (7), restoring exact unbiasedness in `perm_avg_unbiasedMIEstimate_eq_zero` and
      `integral_unbiasedMIEstimate_eq_zero`.
@@ -38,16 +41,21 @@ mutual information* (`arXiv:2105.08682v1`), proved under standard Lean axioms (`
 3. **Tie-free hypothesis for exact unbiasedness (`WitterHoughtonNote2021.tex`, lines 161–174)**:
    - The null-law and unbiasedness theorems `perm_prob_sameLabelBallCount_eq_marginalNullProb`,
      `perm_avg_rawMIEstimate_eq_biasEstimate`, `perm_avg_unbiasedMIEstimate_eq_zero`, and
-     `integral_unbiasedMIEstimate_eq_zero` explicitly assume the tie-free condition
-     `IsTieFreeAt y h` (or `∀ᵐ ω ∂P, IsTieFreeAt (Y ω) h` in the measure-theoretic setting),
-     corresponding to the intended continuous-$Y$ regime where each $h$-nearest-neighbor ball has
-     a unique boundary point.
-   - When equidistant boundary ties occur, the fractional boundary tie-breaking rule
-     (`WitterHoughtonNote2021.tex`, lines 161–174) can produce non-integer values of $h_y(i)$ and
-     strictly breaks exact unbiasedness with respect to the integer hypergeometric bias $I_b$:
-     for example, with $n = 3$, $h = 2$, $y = \texttt{![0, 1, 1]}$, and
-     $x = \texttt{![true, true, false]}$, the uniform permutation average of $I_e$ is
-     $\frac{2}{9}\log_2(3/2) - \frac{1}{9} > 0$.
+     `integral_unbiasedMIEstimate_eq_zero` explicitly assume the exact integer-ball condition
+     `IsTieFreeAt y h` (`∀ i, strictInnerCount y h i + boundaryCount y h i = h`, equivalently
+     `|(nnBall y h i)| = h`, so no boundary-straddling draws $b + c > h$ occur), or
+     `∀ᵐ ω ∂P, IsTieFreeAt (Y ω) h` in the measure-theoretic setting, corresponding to the
+     intended continuous-$Y$ regime (and also allowing ties where all $b$ boundary points fit
+     inside the $h$-ball, illustrated by `multiBoundaryExact_isTieFreeAt`). Integrability of
+     `unbiasedMIEstimate (X ω) (Y ω) h` is proved internally from the finite range of the
+     indicator-valued estimator rather than assumed.
+   - When boundary-straddling equidistant ties ($b + c > h$) occur, the fractional boundary
+     tie-breaking rule (`WitterHoughtonNote2021.tex`, lines 161–174) can produce non-integer
+     values of $h_y(i)$ and strictly breaks exact unbiasedness with respect to the integer
+     hypergeometric bias $I_b$: for example, with $n = 3$, $h = 2$, $y = \texttt{![0, 1, 1]}$,
+     and $x = \texttt{![true, true, false]}$, the uniform permutation average of $I_e$ is
+     $\frac{2}{9}\log_2(3/2) - \frac{1}{9} > 0$
+     (`tieUnbiasedFailure_perm_avg_unbiasedMIEstimate_pos`).
 
 ## Source & Attribution
 
@@ -69,7 +77,7 @@ lies in a pseudometric or metric space, and $1 \le h \le n$ is the smoothing par
   - `kthRadius`, `strictInnerCount`, `boundaryCount`, and `ballWeight`: the $h$-nearest-neighbor
     ball around each seed point $y_i$, assigning weight $1$ to the $c < h$ strictly closer points
     and fractional weight $(h - c) / b$ to the $b$ equidistant boundary points (`WitterHoughtonNote2021.tex`,
-    lines 161–174), reducing to integer cardinality in the tie-free case (`IsTieFreeAt`).
+    lines 161–174), reducing to integer cardinality in the boundary-tie-free case (`IsTieFreeAt`).
   - `sameLabelBallCount`: the same-label neighbor count $h_y(i)$ (`WitterHoughtonNote2021.tex`,
     Eq. (2)).
   - `rawMIEstimate`: the Kozachenko–Leonenko discrete-metric estimator
@@ -98,7 +106,11 @@ lies in a pseudometric or metric space, and $1 \le h \le n$ is the smoothing par
   - Concrete 20-point realization of Figure 1 (`fig:dots`, `region.eps`) on
     `EuclideanSpace ℝ (Fin 2)` with $n = 20$, $n_x = 2$, $h = 7$, and $h_y(\blacktriangle) = 4$.
   - Fractional boundary-tie weight example ($c = 2, b = 2, h = 3$, boundary weight $1/2$).
-  - Counterexample to the literal Eq. (9) formula (`printedEq9BiasEstimate`, see `## Formalization Notes`).
+  - Multi-boundary exactness example (`multiBoundaryExact_isTieFreeAt`, $b = 2$ with $c + b = h = 3$).
+  - Counterexample to the literal Eq. (9) formula (`errata_printedEq9BiasEstimate_ne`, see
+    `## Formalization Notes`).
+  - Counterexample to exact permutation unbiasedness under fractional boundary tie-breaking
+    (`tieUnbiasedFailure_perm_avg_unbiasedMIEstimate_pos`, see `## Formalization Notes`).
 
 ## Scope
 

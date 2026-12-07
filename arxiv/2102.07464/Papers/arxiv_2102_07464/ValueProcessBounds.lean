@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Paul Dommel and Alois Pichler, "Foundations of Multistage Stochastic Programming",
-arXiv:2102.07464 (v1), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
+arXiv:2102.07464 (v2), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -17,7 +17,7 @@ This module formalizes the stage-gluing integrability condition, the upper bound
 (Figure 2), the first identity of Theorem 4.9 (Eq. (4.11)),
 and uniform lower bounds and Bochner integrability for the general value processes
 $\boldsymbol{v}_t^U$ and $\boldsymbol{V}_t^U$ of Paul Dommel and Alois Pichler,
-*Foundations of Multistage Stochastic Programming* (`arXiv:2102.07464v1`, Sections 4.2–4.3).
+*Foundations of Multistage Stochastic Programming* (`arXiv:2102.07464v2`, Sections 4.2–4.3).
 
 ## Main declarations
 
@@ -36,7 +36,7 @@ $\boldsymbol{v}_t^U$ and $\boldsymbol{V}_t^U$ of Paul Dommel and Alois Pichler,
 
 ## Source correspondence
 
-Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v1`,
+Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v2`,
 Sections 4.2–4.3):
 
 - Figure 2: `valueProcessLittle_ae_le_condExp`.

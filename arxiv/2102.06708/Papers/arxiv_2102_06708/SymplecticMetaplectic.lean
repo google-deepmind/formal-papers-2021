@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: K. R. Parthasarathy,
 "A pedagogical note on the computation of relative entropy of two n-mode gaussian states",
-arXiv:2102.06708 (v1), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
+arXiv:2102.06708 (v2), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -26,7 +26,7 @@ import TauCeti.LinearAlgebra.SymplecticGroup
 
 This module formalizes Section 3 (*Williamson's theorem applied to $n$-mode gaussian covariance
 matrix*) of K. R. Parthasarathy, *"A pedagogical note on the computation of relative entropy of two
-$n$-mode gaussian states"*, `arXiv:2102.06708v1`.
+$n$-mode gaussian states"*, `arXiv:2102.06708v2`.
 
 ## Main declarations
 
@@ -36,7 +36,7 @@ $n$-mode gaussian states"*, `arXiv:2102.06708v1`.
   `Papers.«arxiv-2102.06708».exists_williamsonNormalForm`,
   `Papers.«arxiv-2102.06708».williamsonNormalForm_unique`:
   Williamson normal form $C = L^T \mathrm{diag}(\nu, \nu) L$ with decreasing symplectic eigenvalues
-  $\nu_1 \ge \dots \ge \nu_n \ge 1/2$ and uniqueness (Eq. 3.1 `\label{WNF}`).
+  $\nu_1 \ge \dots \ge \nu_n \ge 1/2$ and uniqueness (Eq. 3.1).
 * `Papers.«arxiv-2102.06708».symplecticAction_fromBlocks`,
   `Papers.«arxiv-2102.06708».symplecticForm_symplecticAction`,
   `Papers.«arxiv-2102.06708».exists_symplectic_eq_3_3_printed_ne`:
@@ -60,7 +60,7 @@ $n$-mode gaussian states"*, `arXiv:2102.06708v1`.
 
 ## Source correspondence
 
-* Section 3, Eq. (3.1) (`\label{WNF}`), lines 187–203: `exists_williamsonNormalForm`,
+* Section 3, Eq. (3.1), lines 187–203: `exists_williamsonNormalForm`,
   `williamsonNormalForm_unique`.
 * Section 3, Theorem 1, Eq. (3.2)–(3.4), lines 205–230: `symplecticAction_fromBlocks`,
   `lowerShearUnitary`, `diagScaleUnitary`, `fourierUnitary`, `upperShearUnitary`,
@@ -68,10 +68,10 @@ $n$-mode gaussian states"*, `arXiv:2102.06708v1`.
 
 ## Formalization notes
 
-* Section 3, Theorem 1, line 217, Eq. (3.3) of `arXiv:2102.06708v1`: $A_{12}\mathbf{y}$ is
+* Section 3, Theorem 1, line 217, Eq. (3.3) of `arXiv:2102.06708v2`: $A_{12}\mathbf{y}$ is
   misprinted as $A_{22}\mathbf{y}$ in the real part of $L \circ \mathbf{u}$, witnessed by
   `exists_symplectic_eq_3_3_printed_ne` and repaired by `symplecticAction_fromBlocks`. See
-  `Papers/arxiv-2102.06708/README.md` (`## Formalization Notes`).
+  `README.md` (`## Formalization Notes`).
 -/
 
 public section
@@ -132,7 +132,7 @@ theorem symplecticForm_symplecticAction {L : Matrix (Fin n ⊕ Fin n) (Fin n ⊕
 \end{pmatrix}$ and $\mathbf{u} = \mathbf{x} + i\mathbf{y}$,
 $L \circ \mathbf{u} = (A_{11}\mathbf{x} + A_{12}\mathbf{y}) +
 i(A_{21}\mathbf{x} + A_{22}\mathbf{y})$ (correcting the misprinted $A_{22}\mathbf{y}$ in the real
-part on line 217 of `arXiv:2102.06708v1`). -/
+part on line 217 of `arXiv:2102.06708v2`). -/
 theorem symplecticAction_fromBlocks (A₁₁ A₁₂ A₂₁ A₂₂ : Matrix (Fin n) (Fin n) ℝ)
     (x y : Fin n → ℝ) :
     symplecticAction (Matrix.fromBlocks A₁₁ A₁₂ A₂₁ A₂₂) (ofRealPhase (Sum.elim x y)) =
@@ -411,8 +411,8 @@ private theorem revPermBlock_conj_williamsonDiag (d : Fin n → ℝ) :
     Matrix.fromBlocks_multiply, Matrix.fromBlocks_multiply]
   simp [hdiag]
 
-/-- **Williamson Normal Form for $n$-Mode Gaussian Covariance Matrices** (Section 3, Eq. 3.1
-`\label{WNF}`): for every quantum Gaussian covariance matrix $C$, there exist decreasing symplectic
+/-- **Williamson Normal Form for $n$-Mode Gaussian Covariance Matrices** (Section 3,
+Eq. 3.1): for every quantum Gaussian covariance matrix $C$, there exist decreasing symplectic
 eigenvalues $\nu_1 \ge \nu_2 \ge \dots \ge \nu_n \ge 1/2$ and a symplectic matrix
 $L \in \mathrm{Sp}(2n, \mathbb{R})$ such that
 $C = L^T \begin{pmatrix} \mathrm{diag}(\nu) & 0 \\ 0 & \mathrm{diag}(\nu) \end{pmatrix} L$. -/

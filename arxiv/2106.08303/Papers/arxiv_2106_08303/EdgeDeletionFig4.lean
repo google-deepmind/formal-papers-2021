@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jesse Geneson, Eunjeong Yi, "The distance-k
-   dimension of graphs", arXiv:2106.08303v1, https://arxiv.org/abs/2106.08303. Original paper
+   dimension of graphs", arXiv:2106.08303v2, https://arxiv.org/abs/2106.08303. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Tactic.FinCases
 
 Formalization of Figure 4, Theorem 6.10 (`main.tex`, lines 858--860),
 and Theorem 6.5(b) in Section 6 of Jesse
-Geneson and Eunjeong Yi, *"The distance-$k$ dimension of graphs"* (`arXiv:2106.08303v1`,
+Geneson and Eunjeong Yi, *"The distance-$k$ dimension of graphs"* (`arXiv:2106.08303v2`,
 `main.tex`, lines 759--764 and 855--925):
 
 * **Figure 4 graph (`fig4Graph`)**: exact distance formulas before and after deleting `e = s(u, v)`,

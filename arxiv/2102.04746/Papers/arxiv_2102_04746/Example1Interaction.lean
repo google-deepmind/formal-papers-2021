@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mats K. Brun, Elyes Ahmed, Jan Martin
    Nordbotten, Nils Christian Stenseth, "Modeling the process of speciation using a multi-scale
-   framework including error estimates", arXiv:2102.04746 (v1),
+   framework including error estimates", arXiv:2102.04746 (v2),
    https://arxiv.org/abs/2102.04746. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ interaction operator satisfying Assumption 3.2 (`NonlinearAssum`) on $\Omega = (
 resulting single-step well-posedness and residual-error identity, and the positive initial density
 witness for Benchmark Example 1 (Section 7.2) of Mats K. Brun, Elyes Ahmed, Jan Martin Nordbotten,
 and Nils Christian Stenseth, *Modeling the process of speciation using a multi-scale framework
-including error estimates* (`arXiv:2102.04746v1`), under standard Lean axioms. The exact eq. (2.3)
+including error estimates* (`arXiv:2102.04746v2`), under standard Lean axioms. The exact eq. (2.3)
 operator and its Assumption 3.2 refutation are formalized in
 `Papers/arxiv-2102.04746/Example1Refutation.lean`.
 

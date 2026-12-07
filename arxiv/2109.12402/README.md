@@ -1,7 +1,9 @@
 # Phase Mixing for Solutions to 1D Transport Equation in a Confining Potential
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Sanchit Chaturvedi and Jonathan Luk, *Phase mixing for solutions to 1D
-transport equation in a confining potential* (`arXiv:2109.12402v1`,
+transport equation in a confining potential* (`arXiv:2109.12402v2`,
 `Glassey.VP.210924.tex`), proved under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
 
@@ -9,7 +11,7 @@ transport equation in a confining potential* (`arXiv:2109.12402v1`,
 
 Notes on statement conventions, signs, and intermediate proof identities in Sanchit Chaturvedi and
 Jonathan Luk, *Phase mixing for solutions to 1D transport equation in a confining potential*
-(`arXiv:2109.12402v1`, `Glassey.VP.210924.tex`).
+(`arXiv:2109.12402v2`, `Glassey.VP.210924.tex`).
 
 1. **Spatial Supremum Domain in Theorem 1.1 (`Glassey.VP.210924.tex`, lines 238, 241, and 532)**
    - *Source statement*: Theorem 1.1 states
@@ -134,7 +136,7 @@ Jonathan Luk, *Phase mixing for solutions to 1D transport equation in a confinin
 - **Title**: *Phase mixing for solutions to 1D transport equation in a confining potential*
 - **Author(s)**: Sanchit Chaturvedi, Jonathan Luk
 - **Copyright**: Copyright © 2022 Sanchit Chaturvedi, Jonathan Luk (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.12402 (`arXiv:2109.12402v1`); DOI: https://doi.org/10.3934/krm.2022002; Kinetic and Related Models
+- **Source**: https://arxiv.org/abs/2109.12402 (`arXiv:2109.12402v2`); DOI: https://doi.org/10.3934/krm.2022002; Kinetic and Related Models
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -143,7 +145,7 @@ Jonathan Luk, *Phase mixing for solutions to 1D transport equation in a confinin
 
 This formalization covers all definitions, action-angle coordinate constructions, commuting vector
 field identities, intermediate lemmas, propositions, and the main quantitative phase-mixing theorem
-from `arXiv:2109.12402v1` (`Glassey.VP.210924.tex`), proved under standard Lean axioms:
+from `arXiv:2109.12402v2` (`Glassey.VP.210924.tex`), proved under standard Lean axioms:
 
 - **Confining Potential, Linear Transport, and Vlasov--Poisson System (Sections 1–2)**:
   For $\varepsilon > 0$, $\Phi_\varepsilon(x) = \frac{x^2}{2} + \frac{\varepsilon x^4}{2}$,

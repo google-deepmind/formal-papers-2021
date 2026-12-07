@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sophie Leuchtner, Carlos M. Nicolas, Andrew
-   Suk, "A note on visible islands", arXiv:2109.00022 (v1), https://arxiv.org/abs/2109.00022.
+   Suk, "A note on visible islands", arXiv:2109.00022 (v3), https://arxiv.org/abs/2109.00022.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Linarith
 This module completes the formalization of Theorem 2 (``), the negative solution to
 Problem 1 (``) for $k \ge 13$ and $\ell \ge 4$, and the Section 3 neighborhood-island
 conjecture reduction from Sophie Leuchtner, Carlos M. Nicolás, and Andrew Suk, *A note on visible
-islands* (`arXiv:2109.00022v1`), proved under standard Lean axioms.
+islands* (`arXiv:2109.00022v3`), proved under standard Lean axioms.
 
 Applying `tripletBlowup` (`Papers.arxiv_2109_00022.TripletBlowup`) to any Horton set $H_n$ yields
 a planar point set $\hat{H}_n$ of size $3 \cdot 2^n$ with no $4$ collinear points. By the pigeonhole

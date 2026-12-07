@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tiandong Wang, Panpan Zhang, "Directed
    Hybrid Random Networks Mixing Preferential Attachment with Uniform Attachment Mechanisms",
-   arXiv:2101.04611 (v1), https://arxiv.org/abs/2101.04611. Public domain dedication under CC0
+   arXiv:2101.04611 (v2), https://arxiv.org/abs/2101.04611. Public domain dedication under CC0
    1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -71,11 +71,11 @@ under standard Lean axioms.
 
 * Section 3.3 (Theorem 3), Equations (8) and (9), the negative binomial generating function, the
   pure-PA correspondence remark (lines 513–526), and Table 1 (line 917) in `HRN-arxiv.tex`
-  (`arXiv:2101.04611v1`).
+  (`arXiv:2101.04611v2`).
 
 ## Source discrepancies
 
-* In `HRN-arxiv.tex` (`arXiv:2101.04611v1`), Section 3.3, Equation (9) (lines 502–509) writes the
+* In `HRN-arxiv.tex` (`arXiv:2101.04611v2`), Section 3.3, Equation (9) (lines 502–509) writes the
   Scenario 1 probability $\alpha$ on the
   $\mathrm{NB}(\tilde{\delta}_{\mathrm{out}}, e^{-T_{\mathrm{out}}})$ term and the Scenario 3
   probability $\gamma$ on the $1 + \mathrm{NB}(1 + \tilde{\delta}_{\mathrm{out}},

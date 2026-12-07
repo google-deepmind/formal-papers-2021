@@ -24,7 +24,7 @@ import Mathlib.Data.Nat.Log
 
 This module formalizes Proposition 2.1 (`\label{smear}`, `shraibman2021.tex` lines 467–498) of
 Nati Linial and Adi Shraibman, *"Larger Corner-Free Sets from Better NOF Exactly-$N$ Protocols"*
-(`arXiv:2102.00421v1`), using standard Lean axioms only.
+(`arXiv:2102.00421v2`), using standard Lean axioms only.
 
 Given a $c$-bit deterministic three-player NOF protocol that decides integer addition $x + y = z$
 (or active-triangle Exactly-$N$, $x + y + z = N$) whenever $(x, y)$ belongs to a dense subset

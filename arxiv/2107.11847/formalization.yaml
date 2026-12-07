@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2107.11847"
     source_category: "arxiv"
     arxiv: "2107.11847"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     submitted_date: "2021-07-25"
     updated_date: "2022-01-25"
     doi: "10.4230/LIPIcs.ITCS.2022.117"

@@ -1,5 +1,7 @@
 # Formalization of *Mean-field models of dynamics on networks via moment closure: an automated procedure* (`arXiv:2111.07643`)
 
+> This formalization is of v6 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All citations below refer to the compiled LaTeX source
@@ -263,7 +265,7 @@ in `namespace Papers.arxiv_2111_07643`.
 - **Title**: *Mean-field models of dynamics on networks via moment closure: an automated procedure*
 - **Author(s)**: Bert Wuyts, Jan Sieber
 - **Copyright**: Copyright © 2021 Bert Wuyts, Jan Sieber (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.07643 (`arXiv:2111.07643`; note that `SOURCE_LICENSE.txt` stages `arXiv:2111.07643` without an explicit `vN` suffix and records the initial `2021-11-15` submission date, while `article2col.tex` contains the revised `2022` e-print matching DOI https://doi.org/10.1103/PhysRevE.106.054312, *Physical Review E* **106**, 054312 (2022))
+- **Source**: https://arxiv.org/abs/2111.07643 (`arXiv:2111.07643v6`; note that `SOURCE_LICENSE.txt` stages `arXiv:2111.07643` without an explicit `vN` suffix and records the initial `2021-11-15` submission date, while `article2col.tex` contains the revised `2022` e-print matching DOI https://doi.org/10.1103/PhysRevE.106.054312, *Physical Review E* **106**, 054312 (2022))
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

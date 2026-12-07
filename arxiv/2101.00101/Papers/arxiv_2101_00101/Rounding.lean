@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Leonid A. Levin, "Climbing LP Algorithms",
-   arXiv:2101.00101 (v1), https://arxiv.org/abs/2101.00101, DOI:
+   arXiv:2101.00101 (v2), https://arxiv.org/abs/2101.00101, DOI:
    https://doi.org/10.1145/3406325.3457137. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -27,7 +27,7 @@ import TauCeti.LinearAlgebra.Matrix.AbsoluteValue
 This module establishes the precision-$O(L)$ matrix-rounding stability, rational feasibility
 equivalence, unconditional multiplier positivity, and complete algorithmic termination of
 Leonid A. Levin's Dual Matrix Algorithm (DMA) for strict linear inequality systems
-$A x > \mathbf{0}$ (`arXiv:2101.00101v1`):
+$A x > \mathbf{0}$ (`arXiv:2101.00101v2`):
 
 1. **Precision-$O(L)$ rounding of `D B` (`norm_simplexVertex_pos`,
    `log_norm_simplexVertex_lt_iff`, `log_abs_scaledDualDet_roundDB_error_le`,
@@ -656,7 +656,7 @@ theorem log_norm_simplexVertex_lt_iff {m n : ℕ} {B : Matrix (Fin n) (Fin m) �
   Real.log_lt_iff_lt_exp (norm_simplexVertex_pos hd)
 
 /-- Logarithmic-vertex formulation of `log_abs_scaledDualDet_roundDB_error_le` matching the
-hypothesis $\max_k \ln \|v_k\|_2 < 4 L$ (`arXiv:2101.00101v1`, Section 3). -/
+hypothesis $\max_k \ln \|v_k\|_2 < 4 L$ (`arXiv:2101.00101v2`, Section 3). -/
 theorem log_abs_scaledDualDet_roundDB_error_le_of_log_lt {m n l : ℕ} (hn : 3 ≤ n)
     (hnl : n < 2 ^ l) (A : Matrix (Fin m) (Fin n) ℤ)
     (hA : ∀ r c, |(A r c : ℝ)| < (2 : ℝ) ^ l) {B B_tilde : Matrix (Fin n) (Fin m) ℝ}

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammad Sababheh, Shiva Sheybani, Hamid
-   Reza Moradi, "Matrix Fej\'{e}r and Levin-Ste\v{c}kin Inequalities", arXiv:2102.07335v1,
+   Reza Moradi, "Matrix Fej\'{e}r and Levin-Ste\v{c}kin Inequalities", arXiv:2102.07335v2,
    https://arxiv.org/abs/2102.07335. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import TauCeti.Analysis.Matrix.FunctionalCalculus
 /-!
 # Matrix Fejér Inequalities via Logarithmically Convex Functions
 
-This module formalizes Section 3 of Sababheh–Sheybani–Moradi (`arXiv:2102.07335v1`), establishing
+This module formalizes Section 3 of Sababheh–Sheybani–Moradi (`arXiv:2102.07335v2`), establishing
 matrix Fejér weak submajorization and eigenvalue partial-product inequalities for logarithmically
 convex functions:
 
@@ -39,7 +39,7 @@ convex functions:
    (`integral_sub_one_div_convex_combo_eq_log`), Fréchet subgradient inequality for `cfc Real.log`
    (`re_inner_cfc_log_le_add_subgradient`), and the Loewner-order integral operator Jensen
    inequality (`matrixIntervalIntegral_p_smul_cfc_log_le`).
-3. **Theorem 3.1 (``) and Corollary 3.1**: weak submajorization
+3. **Theorem 3.1 and Corollary 3.1**: weak submajorization
    $\lambda\left(\log f\left(\frac{A + B}{2}\right)\right) \prec_w
    \lambda\left(\log \int_0^1 p(t) f((1 - t)A + tB) \, dt\right)$
    (`matrix_fejer_logConvex_weakMajorization`), spectral identity
@@ -64,9 +64,9 @@ convex functions:
 
 ## Source correspondence
 
-Read against `main.tex` (`arXiv:2102.07335v1`):
+Read against `main.tex` (`arXiv:2102.07335v2`):
 
-* Section 3, Theorem 3.1 (``), lines 139–161:
+* Section 3, Theorem 3.1, lines 139–161:
   `fejer_normalized_midpoint_rayleigh_le`, `logConvex_fejer_rayleigh_le_integral_log`,
   `integral_p_mul_log_le_log_integral`, `logConvex_integral_log_le_log_integral`,
   `logConvex_fejer_rayleigh_le_log_integral`, `posDef_cfc_of_spectrum_subset`,
@@ -78,7 +78,7 @@ Read against `main.tex` (`arXiv:2102.07335v1`):
 
 ## Formalization Notes
 
-None in the statements of Theorem 3.1 (``) or Corollary 3.1 (both hold
+None in the statements of Theorem 3.1 or Corollary 3.1 (both hold
 unconditionally as stated; in the proof display on line 158, the transition from the scalar
 log-integral to the eigenvalues of $\log \int_0^1 p(t) f((1 - t)A + tB) \, dt$ is supplied via
 Theorem 2.1 applied to the convex composition $\log \circ f$ combined with the integral operator
@@ -772,7 +772,7 @@ theorem matrixIntervalIntegral_p_smul_cfc_log_le {n 𝕜 : Type*} [RCLike 𝕜] 
         Matrix.dotProduct_mulVec]
     exact RCLike.conj_eq_iff_im.mp hself
 
-/-- **Theorem 3.1** (``, Section 3, lines 139–161):
+/-- **Theorem 3.1** (Section 3, lines 139–161):
 Let $f : J \to (0, \infty)$ be continuous and logarithmically convex on a convex set
 $J \subseteq \mathbb{R}$, and let $p : [0, 1] \to [0, \infty)$ be continuous, symmetric about
 $t = \frac{1}{2}$, and normalized so that $\int_0^1 p(t) \, dt = 1$. If

@@ -6,7 +6,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ziyang Yuan, Hui Zhang, Hongxia Wang,
-   "Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence", arXiv:2101.04807 (v1),
+   "Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence", arXiv:2101.04807 (v2),
    https://arxiv.org/abs/2101.04807, DOI: https://doi.org/10.1002/mma.7990. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
@@ -23,7 +23,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 Formalization of the noiseless Section 4.2 convergence analysis (``, `\eqref{a1}`,
 `\eqref{A2}`, and the `\gamma_k` Remark) of Ziyang Yuan, Hui Zhang, and Hongxia Wang,
-*Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence* (`arXiv:2101.04807v1`,
+*Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence* (`arXiv:2101.04807v2`,
 `docsiamart.tex`) under standard Lean axioms.
 
 ## Main declarations
@@ -74,7 +74,7 @@ Formalization of the noiseless Section 4.2 convergence analysis (``, `\eqref{a1}
 
 ## Source correspondence
 
-Anchored to `docsiamart.tex` (`arXiv:2101.04807v1`):
+Anchored to `docsiamart.tex` (`arXiv:2101.04807v2`):
 - Section 3.1 (`lines 399–400`): `\beta_k = 1` randomized Kaczmarz reduction
   (`sskmSubsetProb_one`, `distExpect_sskmTransitionDist_one`) and `\beta_k = m` Motzkin reduction
   (`sskmSubsetProb_self`, `sskmSamplingDist_self`, `sskmTransitionDist_self`).

@@ -484,7 +484,7 @@ theorem continuous_quasiRegularRep_apply
 
 end QuasiRegularRepDef
 
-/-! ### 2. Plancherel Intertwining Formulas (`\label{1}`, Eq. (4)) -/
+/-! ### 2. Plancherel Intertwining Formulas (Eq. (3.5)) -/
 
 section DualShear
 

@@ -52,20 +52,22 @@ Pramod K. Varshney) under standard Lean axioms.
 
 ## Source correspondence
 
-* Section 2.1 (``–``): Part 1.
-* Appendix A (``): Part 2.
-* Section 3.1 (``–``, Proposition 2): Part 3.
-* Sections 3.2 & 3.3 (``, ``): Part 4.
-* Section 3.4 & Appendix C (``, ``–``): Part 5.
+* Section 2.1 (Eqs. 2.1–2.8): Part 1.
+* Appendix A (likelihood ratio and pseudo-measurement recursions): Part 2.
+* Section 3.1 (Eqs. 3.17–3.21, Proposition 2): Part 3.
+* Sections 3.2 & 3.3 (Eqs. 3.22, 3.27): Part 4.
+* Section 3.4 & Appendix C (Proposition 3, Eqs. 3.41–3.42): Part 5.
 * Section 3.5 (Track initialization LP and track termination): Part 6.
 * Intended-Domain Non-Vacuity Witnesses: Part 7.
 
 ## Formalization notes
 
-None.
+* `unassociatedTrackProb_sum_eq_one` localizes the unassociated-measurement hypothesis at scan `n`
+  and measurement `r_n` to tuples with `r n = r_n.succ`, keeping it compatible with
+  `HasUnitTargetSum` when `T ≥ 1`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_01379
 open scoped BigOperators Matrix
@@ -79,13 +81,15 @@ abbrev MeasTuple (N : ℕ) (R : Fin N → ℕ) : Type := ∀ n : Fin N, Fin (R n
 abbrev HypothesisMap (T N : ℕ) (S R : Fin N → ℕ) : Type :=
   Fin (T + 1) → ModelTuple N S → MeasTuple N R → ℝ
 /-- Negative log-likelihood cost $c(\tau, \mathbf{s}, \mathbf{r}) = -\ln L$. -/
-noncomputable def logLikelihoodCost {T N : ℕ} {S R : Fin N → ℕ} (L : HypothesisMap T N S R)
+@[expose] noncomputable def logLikelihoodCost {T N : ℕ} {S R : Fin N → ℕ}
+    (L : HypothesisMap T N S R)
     (τ : Fin (T + 1)) (s : ModelTuple N S) (r : MeasTuple N R) : ℝ := -Real.log (L τ s r)
 theorem logLikelihoodCost_def {T N : ℕ} {S R : Fin N → ℕ} (L : HypothesisMap T N S R)
     (τ : Fin (T + 1)) (s : ModelTuple N S) (r : MeasTuple N R) :
     logLikelihoodCost L τ s r = -Real.log (L τ s r) := rfl
 /-- Inverse map $L(\tau, \mathbf{s}, \mathbf{r}) = \exp(-c(\tau, \mathbf{s}, \mathbf{r}))$. -/
-noncomputable def likelihoodFromCost {T N : ℕ} {S R : Fin N → ℕ} (c : HypothesisMap T N S R)
+@[expose] noncomputable def likelihoodFromCost {T N : ℕ} {S R : Fin N → ℕ}
+    (c : HypothesisMap T N S R)
     (τ : Fin (T + 1)) (s : ModelTuple N S) (r : MeasTuple N R) : ℝ := Real.exp (-c τ s r)
 theorem likelihoodFromCost_def {T N : ℕ} {S R : Fin N → ℕ} (c : HypothesisMap T N S R)
     (τ : Fin (T + 1)) (s : ModelTuple N S) (r : MeasTuple N R) :
@@ -105,14 +109,14 @@ theorem likelihoodFromCost_pos {T N : ℕ} {S R : Fin N → ℕ} (c : Hypothesis
     logLikelihoodCost (likelihoodFromCost c) τ s r = c τ s r := by
   simp [logLikelihoodCost, likelihoodFromCost]
 /-- Multiplicative global hypothesis likelihood objective. -/
-noncomputable def mhtProductLikelihood {T N : ℕ} {S R : Fin N → ℕ}
+@[expose] noncomputable def mhtProductLikelihood {T N : ℕ} {S R : Fin N → ℕ}
     (L ρ : HypothesisMap T N S R) : ℝ :=
   ∏ τ : Fin (T + 1), ∏ s : ModelTuple N S, ∏ r : MeasTuple N R, (L τ s r) ^ (ρ τ s r)
 @[simp] theorem mhtProductLikelihood_def {T N : ℕ} {S R : Fin N → ℕ}
     (L ρ : HypothesisMap T N S R) : mhtProductLikelihood L ρ =
       ∏ τ : Fin (T + 1), ∏ s : ModelTuple N S, ∏ r : MeasTuple N R, (L τ s r) ^ (ρ τ s r) := rfl
 /-- Additive linear cost objective $\sum_{\tau, \mathbf{s}, \mathbf{r}} c \cdot \rho$. -/
-def mhtLinearCost {T N : ℕ} {S R : Fin N → ℕ} (c ρ : HypothesisMap T N S R) : ℝ :=
+@[expose] def mhtLinearCost {T N : ℕ} {S R : Fin N → ℕ} (c ρ : HypothesisMap T N S R) : ℝ :=
   ∑ τ : Fin (T + 1), ∑ s : ModelTuple N S, ∑ r : MeasTuple N R, c τ s r * ρ τ s r
 @[simp] theorem mhtLinearCost_def {T N : ℕ} {S R : Fin N → ℕ} (c ρ : HypothesisMap T N S R) :
     mhtLinearCost c ρ =
@@ -171,7 +175,8 @@ def IsIPOptimal {T N : ℕ} {S R : Fin N → ℕ} (c ρ : HypothesisMap T N S R)
 
 /-! #### Reduction to Single-Model Multi-Dimensional Assignment (MDA) when $S_n = 1$ -/
 /-- Single-model multidimensional assignment (MDA) linear cost objective. -/
-def mdaLinearCost {T N : ℕ} {R : Fin N → ℕ} (c ρ : Fin (T + 1) → MeasTuple N R → ℝ) : ℝ :=
+@[expose] def mdaLinearCost {T N : ℕ} {R : Fin N → ℕ}
+    (c ρ : Fin (T + 1) → MeasTuple N R → ℝ) : ℝ :=
   ∑ τ : Fin (T + 1), ∑ r : MeasTuple N R, c τ r * ρ τ r
 @[simp] theorem mdaLinearCost_def {T N : ℕ} {R : Fin N → ℕ}
     (c ρ : Fin (T + 1) → MeasTuple N R → ℝ) :
@@ -189,12 +194,13 @@ def IsMDAFeasible {T N : ℕ} {R : Fin N → ℕ} (ρ : Fin (T + 1) → MeasTupl
         ∑ r ∈ Finset.univ.filter (fun r : MeasTuple N R => r n = r_n.succ), ρ τ r = 1) ∧
       (∀ τ r, ρ τ r = 0 ∨ ρ τ r = 1) := Iff.rfl
 /-- The unique model tuple when $S_n = 1$ at every scan $n \in \{1, \dots, N\}$. -/
-def uniqueModelTuple (N : ℕ) : ModelTuple N (fun _ => 1) := fun _ => 0
+@[expose] def uniqueModelTuple (N : ℕ) : ModelTuple N (fun _ => 1) := fun _ => 0
 /-- Restrict a multi-model assignment with $S_n = 1$ to a single-model MDA assignment. -/
-def toMDAAssignment {T N : ℕ} {R : Fin N → ℕ} (ρ : HypothesisMap T N (fun _ => 1) R) :
+@[expose] def toMDAAssignment {T N : ℕ} {R : Fin N → ℕ} (ρ : HypothesisMap T N (fun _ => 1) R) :
     Fin (T + 1) → MeasTuple N R → ℝ := fun τ r => ρ τ (uniqueModelTuple N) r
 /-- Lift a single-model MDA assignment to a multi-model assignment with $S_n = 1$. -/
-def ofMDAAssignment {T N : ℕ} {R : Fin N → ℕ} (ρ_mda : Fin (T + 1) → MeasTuple N R → ℝ) :
+@[expose] def ofMDAAssignment {T N : ℕ} {R : Fin N → ℕ}
+    (ρ_mda : Fin (T + 1) → MeasTuple N R → ℝ) :
     HypothesisMap T N (fun _ => 1) R := fun τ _ r => ρ_mda τ r
 @[simp] theorem toMDAAssignment_ofMDAAssignment {T N : ℕ} {R : Fin N → ℕ}
     (ρ_mda : Fin (T + 1) → MeasTuple N R → ℝ) :
@@ -233,13 +239,14 @@ theorem isIPFeasible_iff_isMDAFeasible_of_singleModel {T N : ℕ} {R : Fin N →
 /-! ### Part 2: Appendix A — Likelihood Function and $n$-Step Pseudo-Measurement Equations -/
 /-- Mahalanobis squared distance $(\tilde{\mathbf{z}} - \hat{\mathbf{z}})' \mathbf{S}^{-1}
 (\tilde{\mathbf{z}} - \hat{\mathbf{z}})$ on $\mathbb{R}^m$. -/
-def mahalanobisSq {m : ℕ} (z_tilde z_hat : Fin m → ℝ) (S_inv : Matrix (Fin m) (Fin m) ℝ) : ℝ :=
+@[expose] def mahalanobisSq {m : ℕ} (z_tilde z_hat : Fin m → ℝ)
+    (S_inv : Matrix (Fin m) (Fin m) ℝ) : ℝ :=
   dotProduct (z_tilde - z_hat) (S_inv.mulVec (z_tilde - z_hat))
 @[simp] theorem mahalanobisSq_def {m : ℕ} (z_tilde z_hat : Fin m → ℝ)
     (S_inv : Matrix (Fin m) (Fin m) ℝ) : mahalanobisSq z_tilde z_hat S_inv =
       dotProduct (z_tilde - z_hat) (S_inv.mulVec (z_tilde - z_hat)) := rfl
 /-- Multivariate Gaussian innovation density $\mathcal{N}(\tilde{z}; \hat{z}, S)$. -/
-noncomputable def gaussianInnovationDensity (m : ℕ) (z_tilde z_hat : Fin m → ℝ)
+@[expose] noncomputable def gaussianInnovationDensity (m : ℕ) (z_tilde z_hat : Fin m → ℝ)
     (detS : ℝ) (S_inv : Matrix (Fin m) (Fin m) ℝ) : ℝ :=
   ((2 * Real.pi) ^ ((m : ℝ) / 2) * Real.sqrt detS)⁻¹ *
     Real.exp (-(1 / 2 : ℝ) * mahalanobisSq z_tilde z_hat S_inv)
@@ -271,8 +278,8 @@ theorem neg_log_gaussianInnovationDensity (m : ℕ) (z_tilde z_hat : Fin m → �
   rw [Real.log_mul hinv.ne' (Real.exp_pos _).ne', Real.log_inv,
     Real.log_mul hpow.ne' hsqrt.ne', Real.log_rpow h2pi, Real.log_sqrt hdet.le, Real.log_exp]
   ring
-/-- Clutter-and-birth likelihood ratio formula from Appendix A (``). -/
-noncomputable def appenALikelihood (N : ℕ)
+/-- Clutter-and-birth likelihood ratio formula from Appendix A. -/
+@[expose] noncomputable def appenALikelihood (N : ℕ)
     (P_phi p_t Δ δ v : Fin N → ℝ) (P_d lam_f p_f lam_v p_v : ℝ) : ℝ :=
   ∏ n : Fin N, (P_phi n) ^ (Δ n) * (((P_d * p_t n) / (lam_f * p_f)) ^ (δ n) *
     ((lam_v * p_v) / (lam_f * p_f)) ^ (v n)) ^ (1 - Δ n)
@@ -342,7 +349,8 @@ theorem appenALikelihood_uniform_surveillance_volume (N : ℕ)
 
 /-! #### Appendix A $n$-Step Ahead Pseudo-Measurement Prediction & Innovation Covariance -/
 /-- Recursive $n$-step state transition matrix product $\Phi_n = F_n F_{n-1} \cdots F_1$. -/
-def nStepTransition {d : ℕ} (F : ℕ → Matrix (Fin d) (Fin d) ℝ) : ℕ → Matrix (Fin d) (Fin d) ℝ
+@[expose] def nStepTransition {d : ℕ} (F : ℕ → Matrix (Fin d) (Fin d) ℝ) :
+    ℕ → Matrix (Fin d) (Fin d) ℝ
   | 0 => 1
   | n + 1 => F (n + 1) * nStepTransition F n
 @[simp] theorem nStepTransition_zero {d : ℕ} (F : ℕ → Matrix (Fin d) (Fin d) ℝ) :
@@ -350,7 +358,7 @@ def nStepTransition {d : ℕ} (F : ℕ → Matrix (Fin d) (Fin d) ℝ) : ℕ →
 @[simp] theorem nStepTransition_succ {d : ℕ} (F : ℕ → Matrix (Fin d) (Fin d) ℝ) (n : ℕ) :
     nStepTransition F (n + 1) = F (n + 1) * nStepTransition F n := rfl
 /-- Suffix transition matrix product $\Phi(j, n) = \prod_{i=j+1}^n F_i$. -/
-def suffixTransitionProd {d : ℕ} (F : ℕ → Matrix (Fin d) (Fin d) ℝ) (j : ℕ) :
+@[expose] def suffixTransitionProd {d : ℕ} (F : ℕ → Matrix (Fin d) (Fin d) ℝ) (j : ℕ) :
     ℕ → Matrix (Fin d) (Fin d) ℝ
   | 0 => 1
   | n + 1 => if j < n + 1 then F (n + 1) * suffixTransitionProd F j n else 1
@@ -372,7 +380,8 @@ theorem suffixTransitionProd_of_lt {d : ℕ} (F : ℕ → Matrix (Fin d) (Fin d)
     suffixTransitionProd F j (n + 1) = F (n + 1) * suffixTransitionProd F j n := by
   simp [suffixTransitionProd, h]
 /-- Recursive $n$-step ahead predicted state mean $\hat{\mathbf{x}}_{k+n|k}$. -/
-def nStepPredState {d : ℕ} (F : ℕ → Matrix (Fin d) (Fin d) ℝ) (x₀ : Fin d → ℝ) : ℕ → (Fin d → ℝ)
+@[expose] def nStepPredState {d : ℕ} (F : ℕ → Matrix (Fin d) (Fin d) ℝ) (x₀ : Fin d → ℝ) :
+    ℕ → (Fin d → ℝ)
   | 0 => x₀
   | n + 1 => (F (n + 1)).mulVec (nStepPredState F x₀ n)
 @[simp] theorem nStepPredState_zero {d : ℕ} (F : ℕ → Matrix (Fin d) (Fin d) ℝ) (x₀ : Fin d → ℝ) :
@@ -381,7 +390,7 @@ def nStepPredState {d : ℕ} (F : ℕ → Matrix (Fin d) (Fin d) ℝ) (x₀ : Fi
     (x₀ : Fin d → ℝ) (n : ℕ) :
     nStepPredState F x₀ (n + 1) = (F (n + 1)).mulVec (nStepPredState F x₀ n) := rfl
 /-- Recursive $n$-step ahead predicted state covariance $\mathbf{P}_{k+n|k}$. -/
-def nStepPredCov {d : ℕ} (F Q : ℕ → Matrix (Fin d) (Fin d) ℝ)
+@[expose] def nStepPredCov {d : ℕ} (F Q : ℕ → Matrix (Fin d) (Fin d) ℝ)
     (P₀ : Matrix (Fin d) (Fin d) ℝ) : ℕ → Matrix (Fin d) (Fin d) ℝ
   | 0 => P₀
   | n + 1 => F (n + 1) * nStepPredCov F Q P₀ n * (F (n + 1)).transpose + Q (n + 1)
@@ -391,7 +400,7 @@ def nStepPredCov {d : ℕ} (F Q : ℕ → Matrix (Fin d) (Fin d) ℝ)
     (P₀ : Matrix (Fin d) (Fin d) ℝ) (n : ℕ) : nStepPredCov F Q P₀ (n + 1) =
       F (n + 1) * nStepPredCov F Q P₀ n * (F (n + 1)).transpose + Q (n + 1) := rfl
 /-- $n$-step ahead pseudo-measurement prediction $\hat{\mathbf{z}}_n$. -/
-def pseudoMeasPred {m d : ℕ} (H : ℕ → Matrix (Fin m) (Fin d) ℝ)
+@[expose] def pseudoMeasPred {m d : ℕ} (H : ℕ → Matrix (Fin m) (Fin d) ℝ)
     (F : ℕ → Matrix (Fin d) (Fin d) ℝ) (x₀ : Fin d → ℝ) (n : ℕ) : Fin m → ℝ :=
   (H n).mulVec (nStepPredState F x₀ n)
 @[simp] theorem pseudoMeasPred_def {m d : ℕ} (H : ℕ → Matrix (Fin m) (Fin d) ℝ)
@@ -399,7 +408,7 @@ def pseudoMeasPred {m d : ℕ} (H : ℕ → Matrix (Fin m) (Fin d) ℝ)
     pseudoMeasPred H F x₀ n = (H n).mulVec (nStepPredState F x₀ n) := rfl
 /-- $n$-step ahead pseudo-measurement innovation covariance
 $\mathbf{S}_n = \mathbf{H}_n \mathbf{P}_{k+n|k} \mathbf{H}_n' + \mathbf{R}_n$. -/
-def pseudoInnovCov {m d : ℕ} (H : ℕ → Matrix (Fin m) (Fin d) ℝ)
+@[expose] def pseudoInnovCov {m d : ℕ} (H : ℕ → Matrix (Fin m) (Fin d) ℝ)
     (F Q : ℕ → Matrix (Fin d) (Fin d) ℝ) (R : ℕ → Matrix (Fin m) (Fin m) ℝ)
     (P₀ : Matrix (Fin d) (Fin d) ℝ) (n : ℕ) : Matrix (Fin m) (Fin m) ℝ :=
   H n * nStepPredCov F Q P₀ n * (H n).transpose + R n
@@ -667,7 +676,7 @@ theorem proposition_2_expected_log_posterior_ge {T N : ℕ} {S R : Fin N → ℕ
 
 /-! ### Part 4: Sections 3.2 & 3.3 — Marginal Target-Measurement & Target-Model Probabilities -/
 /-- Marginal target-measurement association probability at scan $n$. -/
-def scanMeasAssocProb {T N : ℕ} {S R : Fin N → ℕ} (ρ : HypothesisMap T N S R)
+@[expose] def scanMeasAssocProb {T N : ℕ} {S R : Fin N → ℕ} (ρ : HypothesisMap T N S R)
     (n : Fin N) (τ : Fin (T + 1)) (r_n : Fin (R n + 1)) : ℝ :=
   ∑ s : ModelTuple N S, ∑ r ∈ Finset.univ.filter (fun r : MeasTuple N R => r n = r_n), ρ τ s r
 @[simp] theorem scanMeasAssocProb_def {T N : ℕ} {S R : Fin N → ℕ} (ρ : HypothesisMap T N S R)
@@ -675,13 +684,13 @@ def scanMeasAssocProb {T N : ℕ} {S R : Fin N → ℕ} (ρ : HypothesisMap T N 
       ∑ s : ModelTuple N S,
         ∑ r ∈ Finset.univ.filter (fun r : MeasTuple N R => r n = r_n), ρ τ s r := rfl
 /-- First-scan marginal target-measurement association probability $P_{\tau, r_1}^h$. -/
-def measAssocProb {T N : ℕ} {S R : Fin (N + 1) → ℕ} (ρ : HypothesisMap T (N + 1) S R)
+@[expose] def measAssocProb {T N : ℕ} {S R : Fin (N + 1) → ℕ} (ρ : HypothesisMap T (N + 1) S R)
     (τ : Fin (T + 1)) (r₁ : Fin (R 0 + 1)) : ℝ := scanMeasAssocProb ρ 0 τ r₁
 @[simp] theorem measAssocProb_def {T N : ℕ} {S R : Fin (N + 1) → ℕ}
     (ρ : HypothesisMap T (N + 1) S R) (τ : Fin (T + 1)) (r₁ : Fin (R 0 + 1)) :
     measAssocProb ρ τ r₁ = scanMeasAssocProb ρ 0 τ r₁ := rfl
 /-- Marginal target-model probability at scan $n$. -/
-def scanModelProb {T N : ℕ} {S R : Fin N → ℕ} (ρ : HypothesisMap T N S R)
+@[expose] def scanModelProb {T N : ℕ} {S R : Fin N → ℕ} (ρ : HypothesisMap T N S R)
     (n : Fin N) (τ : Fin (T + 1)) (s_n : Fin (S n)) : ℝ :=
   ∑ s ∈ Finset.univ.filter (fun s : ModelTuple N S => s n = s_n), ∑ r : MeasTuple N R, ρ τ s r
 @[simp] theorem scanModelProb_def {T N : ℕ} {S R : Fin N → ℕ} (ρ : HypothesisMap T N S R)
@@ -689,7 +698,7 @@ def scanModelProb {T N : ℕ} {S R : Fin N → ℕ} (ρ : HypothesisMap T N S R)
       ∑ s ∈ Finset.univ.filter (fun s : ModelTuple N S => s n = s_n),
         ∑ r : MeasTuple N R, ρ τ s r := rfl
 /-- First-scan marginal target-model probability $P_{\tau, s_1}^f$. -/
-def modelAssocProb {T N : ℕ} {S R : Fin (N + 1) → ℕ} (ρ : HypothesisMap T (N + 1) S R)
+@[expose] def modelAssocProb {T N : ℕ} {S R : Fin (N + 1) → ℕ} (ρ : HypothesisMap T (N + 1) S R)
     (τ : Fin (T + 1)) (s₁ : Fin (S 0)) : ℝ := scanModelProb ρ 0 τ s₁
 @[simp] theorem modelAssocProb_def {T N : ℕ} {S R : Fin (N + 1) → ℕ}
     (ρ : HypothesisMap T (N + 1) S R) (τ : Fin (T + 1)) (s₁ : Fin (S 0)) :
@@ -772,7 +781,7 @@ theorem sum_measAssocProb_and_modelAssocProb_confirmed {T N : ℕ} {S R : Fin (N
 
 /-! ### Part 5: Section 3.4 & Appendix C — Proposition 3 (0-1 IP and LP Equivalence) -/
 /-- Target-wise cost inner product $\mathbf{C}_\tau' \boldsymbol{\rho}_\tau$. -/
-def targetLinearCost {T N : ℕ} {S R : Fin N → ℕ}
+@[expose] def targetLinearCost {T N : ℕ} {S R : Fin N → ℕ}
     (c ρ : HypothesisMap T N S R) (τ : Fin (T + 1)) : ℝ :=
   ∑ s : ModelTuple N S, ∑ r : MeasTuple N R, c τ s r * ρ τ s r
 @[simp] theorem targetLinearCost_def {T N : ℕ} {S R : Fin N → ℕ}
@@ -784,7 +793,7 @@ theorem mhtLinearCost_eq_dummy_add_sum_confirmed {T N : ℕ} {S R : Fin N → �
     mhtLinearCost c ρ = targetLinearCost c ρ 0 + ∑ τ : Fin T, targetLinearCost c ρ τ.succ := by
   unfold mhtLinearCost targetLinearCost; exact Fin.sum_univ_succ _
 /-- Steady-state zero dummy-track cost condition $\mathbf{C}_0 = \mathbf{0}$. -/
-def HasZeroDummyCost {T N : ℕ} {S R : Fin N → ℕ} (c : HypothesisMap T N S R) : Prop :=
+@[expose] def HasZeroDummyCost {T N : ℕ} {S R : Fin N → ℕ} (c : HypothesisMap T N S R) : Prop :=
   ∀ s r, c 0 s r = 0
 @[simp] theorem hasZeroDummyCost_iff {T N : ℕ} {S R : Fin N → ℕ} (c : HypothesisMap T N S R) :
     HasZeroDummyCost c ↔ ∀ s r, c 0 s r = 0 := Iff.rfl
@@ -995,7 +1004,8 @@ def IsTrackInitLPFeasible {N : ℕ} {R : Fin N → ℕ} (P_init : MeasTuple N R 
         ∑ r ∈ Finset.univ.filter (fun r : MeasTuple N R => r n = r_n.succ), P_init r = 1) ∧
       (∀ r : MeasTuple N R, 0 ≤ P_init r ∧ P_init r ≤ 1) := Iff.rfl
 /-- Track initialization linear cost objective $\sum_{\mathbf{r}} C_{\mathbf{r}} P_{\mathbf{r}}$. -/
-def trackInitLinearCost {N : ℕ} {R : Fin N → ℕ} (c_init P_init : MeasTuple N R → ℝ) : ℝ :=
+@[expose] def trackInitLinearCost {N : ℕ} {R : Fin N → ℕ} (c_init P_init : MeasTuple N R → ℝ) :
+    ℝ :=
   ∑ r : MeasTuple N R, c_init r * P_init r
 @[simp] theorem trackInitLinearCost_def {N : ℕ} {R : Fin N → ℕ}
     (c_init P_init : MeasTuple N R → ℝ) :
@@ -1003,12 +1013,12 @@ def trackInitLinearCost {N : ℕ} {R : Fin N → ℕ} (c_init P_init : MeasTuple
 /-- Total new-born track probability $P_{\mathbf{r}}$ assigned to $\tau = 0$. -/
 def unassociatedTrackProb {T N : ℕ} {S R : Fin N → ℕ}
     (ρ : HypothesisMap T N S R) (r : MeasTuple N R) : ℝ := ∑ s : ModelTuple N S, ρ 0 s r
-/-- When all measurements are unassociated with confirmed targets, every real measurement has
-new-born track association probability $P_{0, r_n}^h = 1$ and `unassociatedTrackProb ρ` satisfies
-the track initialization LP measurement constraint. -/
+/-- When real measurement `r_n` at scan `n` is unassociated with all confirmed targets, its
+new-born track association probability is $P_{0, r_n}^h = 1$ and `unassociatedTrackProb ρ` satisfies
+the track initialization LP measurement constraint at `(n, r_n)`. -/
 theorem unassociatedTrackProb_sum_eq_one {T N : ℕ} {S R : Fin N → ℕ}
-    {ρ : HypothesisMap T N S R} (hmeas : HasUnitMeasSum ρ)
-    (hunassoc : ∀ (τ : Fin T) s r, ρ τ.succ s r = 0) (n : Fin N) (r_n : Fin (R n)) :
+    {ρ : HypothesisMap T N S R} (hmeas : HasUnitMeasSum ρ) (n : Fin N) (r_n : Fin (R n))
+    (hunassoc : ∀ (τ : Fin T) s r, r n = r_n.succ → ρ τ.succ s r = 0) :
     scanMeasAssocProb ρ n 0 r_n.succ = 1 ∧
       ∑ r ∈ Finset.univ.filter (fun r : MeasTuple N R => r n = r_n.succ),
         unassociatedTrackProb ρ r = 1 := by
@@ -1016,7 +1026,7 @@ theorem unassociatedTrackProb_sum_eq_one {T N : ℕ} {S R : Fin N → ℕ}
   have hzero : (∑ τ : Fin T, ∑ s : ModelTuple N S,
       ∑ r ∈ Finset.univ.filter (fun r : MeasTuple N R => r n = r_n.succ),
         ρ τ.succ s r) = 0 := Finset.sum_eq_zero fun τ _ => Finset.sum_eq_zero fun s _ =>
-      Finset.sum_eq_zero fun r _ => hunassoc τ s r
+      Finset.sum_eq_zero fun r hr => hunassoc τ s r (Finset.mem_filter.mp hr).2
   rw [hzero, add_zero] at hm; refine ⟨hm, ?_⟩
   unfold unassociatedTrackProb; rw [Finset.sum_comm]; exact hm
 /-- Predicate stating that confirmed target $\tau \ge 1$ loses its measurement at scan $n$
@@ -1054,23 +1064,26 @@ abbrev witnessS : Fin 1 → ℕ := fun _ => 2
 /-- Real measurement count schedule for the 1-scan two-measurement benchmark witness: $R_1 = 2$. -/
 abbrev witnessR : Fin 1 → ℕ := fun _ => 2
 /-- Confirmed target 1's optimal model tuple (model 0 = CV). -/
-def witnessModelTarget1 : ModelTuple 1 witnessS := fun _ => 0
+@[expose] def witnessModelTarget1 : ModelTuple 1 witnessS := fun _ => 0
 /-- Confirmed target 2's optimal model tuple (model 1 = CT). -/
-def witnessModelTarget2 : ModelTuple 1 witnessS := fun _ => 1
+@[expose] def witnessModelTarget2 : ModelTuple 1 witnessS := fun _ => 1
 /-- Confirmed target 1's optimal measurement tuple (real measurement 1). -/
-def witnessMeasTarget1 : MeasTuple 1 witnessR := fun _ => 1
+@[expose] def witnessMeasTarget1 : MeasTuple 1 witnessR := fun _ => 1
 /-- Confirmed target 2's optimal measurement tuple (real measurement 2). -/
-def witnessMeasTarget2 : MeasTuple 1 witnessR := fun _ => 2
+@[expose] def witnessMeasTarget2 : MeasTuple 1 witnessR := fun _ => 2
 /-- Chosen optimal model tuple $\mathbf{s}^*(\tau)$ for confirmed target $\tau \in \{1, 2\}$. -/
-def witnessSStar : Fin 2 → ModelTuple 1 witnessS := ![witnessModelTarget1, witnessModelTarget2]
+@[expose] def witnessSStar : Fin 2 → ModelTuple 1 witnessS :=
+  ![witnessModelTarget1, witnessModelTarget2]
 /-- Chosen optimal measurement tuple $\mathbf{r}^*(\tau)$ for target $\tau \in \{1, 2\}$. -/
-def witnessRStar : Fin 2 → MeasTuple 1 witnessR := ![witnessMeasTarget1, witnessMeasTarget2]
+@[expose] def witnessRStar : Fin 2 → MeasTuple 1 witnessR :=
+  ![witnessMeasTarget1, witnessMeasTarget2]
 /-- Explicit 0-1 IP solution $\rho^*$ for the $T = 2, S_1 = 2, R_1 = 2$ scenario. -/
-def witnessBinaryIP (τ : Fin 3) (s : ModelTuple 1 witnessS) (r : MeasTuple 1 witnessR) : ℝ :=
+@[expose] def witnessBinaryIP (τ : Fin 3) (s : ModelTuple 1 witnessS) (r : MeasTuple 1 witnessR) :
+    ℝ :=
   if τ = 1 ∧ s 0 = 0 ∧ r 0 = 1 then 1 else if τ = 2 ∧ s 0 = 1 ∧ r 0 = 2 then 1 else 0
 /-- Explicit negative-log-likelihood cost matrix $c(\tau, \mathbf{s}, \mathbf{r})$ for the
 $T = 2, S_1 = 2, R_1 = 2$ benchmark scenario. -/
-def witnessCost (τ : Fin 3) (s : ModelTuple 1 witnessS) (r : MeasTuple 1 witnessR) : ℝ :=
+@[expose] def witnessCost (τ : Fin 3) (s : ModelTuple 1 witnessS) (r : MeasTuple 1 witnessR) : ℝ :=
   if τ = 0 then 0 else if τ = 1 then (if s 0 = 0 ∧ r 0 = 1 then 1 else 4)
   else (if s 0 = 1 ∧ r 0 = 2 then 2 else 5)
 private def funFin1Equiv (k : ℕ) : (Fin 1 → Fin k) ≃ Fin k :=
@@ -1176,4 +1189,66 @@ theorem witnessFractionalLP_isLPFeasible_and_strictly_fractional :
       unfold modelAssocProb scanModelProb; rw [Finset.sum_filter]
     rw [h1]; simp_rw [sum_fun_fin1, Fin.sum_univ_two, Fin.sum_univ_three]
     fin_cases τ <;> fin_cases s₁ <;> norm_num [witnessFractionalLP]
+
+/-- Explicit IP-feasible assignment on $T = 2, S_1 = 2, R_1 = 2$ where both confirmed targets
+miss detection ($r_1 = 0$) and both real measurements $r_1 \in \{1, 2\}$ are unassociated with
+confirmed targets (assigned to $\tau = 0$). -/
+def witnessUnassocDummyIP (τ : Fin 3) (s : ModelTuple 1 witnessS) (r : MeasTuple 1 witnessR) : ℝ :=
+  if τ = 1 ∧ s 0 = 0 ∧ r 0 = 0 then 1
+  else if τ = 2 ∧ s 0 = 1 ∧ r 0 = 0 then 1
+  else if τ = 0 ∧ s 0 = 0 ∧ (r 0 = 1 ∨ r 0 = 2) then 1
+  else 0
+
+/-- `witnessUnassocDummyIP` is IP-feasible with $T = 2 \ge 1$, satisfies the localized unassociated
+measurement hypothesis for every real measurement, and induces a valid track-initialization LP
+distribution `unassociatedTrackProb witnessUnassocDummyIP`. -/
+theorem witnessUnassocDummyIP_isIPFeasible_and_trackInit :
+    IsIPFeasible witnessUnassocDummyIP ∧
+      (∀ (n : Fin 1) (r_n : Fin (witnessR n)) (τ : Fin 2) s r,
+        r n = r_n.succ → witnessUnassocDummyIP τ.succ s r = 0) ∧
+      IsTrackInitLPFeasible (unassociatedTrackProb witnessUnassocDummyIP) ∧
+      (∀ τ : Fin 2, LosesMeasurementAtScan witnessUnassocDummyIP 0 τ) := by
+  have hunit : HasUnitTargetSum witnessUnassocDummyIP := by
+    intro τ; change ∑ s : Fin 1 → Fin 2, ∑ r : Fin 1 → Fin 3,
+      witnessUnassocDummyIP τ.succ s r = 1
+    simp_rw [sum_fun_fin1, Fin.sum_univ_two, Fin.sum_univ_three]
+    fin_cases τ <;> norm_num [witnessUnassocDummyIP]
+  have hmeas : HasUnitMeasSum witnessUnassocDummyIP := by
+    intro n r_n
+    have h1 : (∑ τ : Fin 3, ∑ s : ModelTuple 1 witnessS,
+          ∑ r ∈ Finset.univ.filter (fun r : MeasTuple 1 witnessR => r n = r_n.succ),
+            witnessUnassocDummyIP τ s r) =
+        ∑ τ : Fin 3, ∑ s : Fin 1 → Fin 2, ∑ r : Fin 1 → Fin 3,
+          if r n = r_n.succ then witnessUnassocDummyIP τ s r else 0 := by
+      simp_rw [Finset.sum_filter]
+    rw [h1]; simp_rw [sum_fun_fin1, Fin.sum_univ_three, Fin.sum_univ_two]
+    fin_cases n; fin_cases r_n <;> norm_num [witnessUnassocDummyIP]
+  have hbin : IsBinaryAssignment witnessUnassocDummyIP := by
+    intro τ s r; unfold witnessUnassocDummyIP
+    split_ifs <;> [exact Or.inr rfl; exact Or.inr rfl; exact Or.inr rfl; exact Or.inl rfl]
+  have hunassoc : ∀ (n : Fin 1) (r_n : Fin (witnessR n)) (τ : Fin 2) s r,
+      r n = r_n.succ → witnessUnassocDummyIP τ.succ s r = 0 := by
+    intro n r_n τ s r hr
+    fin_cases n
+    change r 0 = r_n.succ at hr
+    have hr0 : r 0 ≠ 0 := by rw [hr]; exact Fin.succ_ne_zero r_n
+    fin_cases τ <;> simp [witnessUnassocDummyIP, hr0]
+  have hinit : IsTrackInitLPFeasible (unassociatedTrackProb witnessUnassocDummyIP) := by
+    refine ⟨fun n r_n => (unassociatedTrackProb_sum_eq_one hmeas n r_n (hunassoc n r_n)).2, ?_⟩
+    intro r
+    have hsum : unassociatedTrackProb witnessUnassocDummyIP r =
+        ∑ s : Fin 2, witnessUnassocDummyIP 0 (fun _ => s) r := by
+      unfold unassociatedTrackProb; exact sum_fun_fin1 _
+    rw [hsum, Fin.sum_univ_two]
+    have h012 : ∀ x : Fin 3, x = 0 ∨ x = 1 ∨ x = 2 := by decide
+    rcases h012 (r 0) with h0 | h0 | h0 <;> simp [witnessUnassocDummyIP, h0]
+  refine ⟨⟨hunit, hmeas, hbin⟩, hunassoc, hinit, fun τ => ?_⟩
+  have h1 : LosesMeasurementAtScan witnessUnassocDummyIP 0 τ ↔
+      ∑ s : Fin 1 → Fin 2, ∑ r : Fin 1 → Fin 3,
+        (if r 0 = 0 then witnessUnassocDummyIP τ.succ s r else 0) = 1 := by
+    unfold LosesMeasurementAtScan scanMeasAssocProb
+    simp_rw [Finset.sum_filter]
+  rw [h1]; simp_rw [sum_fun_fin1, Fin.sum_univ_two, Fin.sum_univ_three]
+  fin_cases τ <;> norm_num [witnessUnassocDummyIP]
+
 end Papers.arxiv_2105_01379

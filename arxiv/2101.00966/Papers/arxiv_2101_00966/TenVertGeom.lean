@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph Klobusicky, "Markov models of
-   coarsening in two-dimensional foams with edge rupture", arXiv:2101.00966 (v1),
+   coarsening in two-dimensional foams with edge rupture", arXiv:2101.00966 (v2),
    https://arxiv.org/abs/2101.00966, DOI: https://doi.org/10.1007/s00332-021-09696-3. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -18,7 +18,7 @@ public import Papers.arxiv_2101_00966.SimpleFoam
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
 /-!
-# Integer Planar Ray-Angle and Segment-Disjointness Helpers (`arXiv:2101.00966v1`)
+# Integer Planar Ray-Angle and Segment-Disjointness Helpers (`arXiv:2101.00966v2`)
 
 Provides exact integer ray-angle ordering (`angleLess`), open-segment separation (`segSep`),
 point-off-open-segment (`ptNotOnSeg`), and the bent upper-right boundary polygonal arc

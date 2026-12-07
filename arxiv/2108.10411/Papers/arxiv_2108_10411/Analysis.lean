@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andreas Oslandsbotn, Zeljko Kereta,
    Valeriya Naumova, Yoav Freund, Alexander Cloninger, "StreaMRAK a Streaming Multi-Resolution
-   Adaptive Kernel Algorithm", arXiv:2108.10411 (v1), https://arxiv.org/abs/2108.10411. Original
+   Adaptive Kernel Algorithm", arXiv:2108.10411 (v2), https://arxiv.org/abs/2108.10411. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ This module formalizes Section 4 (end-to-end StreaMRAK multi-resolution predicto
 Algorithm A.2) and Section 5.1 (coupon-collector expected-trial analysis of Damped Cover Tree
 node and level filling, Problem 1, Assumption 1, and Equations (5.1)–(5.2)) of Andreas
 Oslandsbotn, Željko Kereta, Valeriya Naumova, Yoav Freund, and Alexander Cloninger, *StreaMRAK a
-Streaming Multi-Resolution Adaptive Kernel Algorithm* (`arXiv:2108.10411v1`), under standard Lean
+Streaming Multi-Resolution Adaptive Kernel Algorithm* (`arXiv:2108.10411v2`), under standard Lean
 axioms:
 
 1. **End-to-end `StreaMRAKPyramid` assembly**: `StreaMRAKPyramid D` couples a well-formed Damped
@@ -74,7 +74,7 @@ axioms:
 
 ## Source correspondence
 
-`arXiv:2108.10411` (`manuscript.tex` and `Appendix.tex`, `arXiv:2108.10411v1`):
+`arXiv:2108.10411` (`manuscript.tex` and `Appendix.tex`, `arXiv:2108.10411v2`):
 - Section 4 (`\label{section:TheStreaMRAKalgo}`, `manuscript.tex:407-443`) & `Appendix A`,
   Algorithm A.2 (`\label{alg:PseudoCode_StreaMRAK}`, `Appendix.tex:47-67`): `StreaMRAKPyramid`,
   `StreaMRAKPyramid.predict`, `StreaMRAKPyramid.levelResidual`, `StreaMRAKPyramid.levelCorrection`,

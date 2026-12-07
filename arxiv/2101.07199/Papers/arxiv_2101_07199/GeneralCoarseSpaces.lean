@@ -40,7 +40,7 @@ This module formalizes Theorem 5, Remark 6, and Section 3 Comment 1 of Igor Prot
 
 ## Source correspondence
 
-- `main.tex` (arXiv:2101.07199v1):
+- `main.tex` (arXiv:2101.07199v3):
   - Section 2, Theorem 5 (lines 392–418): 2-selectors descend from `(X, ℰ)` to `X_ℬ`.
   - Section 2, Remark 6 (lines 422–444): `(ℤ × ℤ, d_∞)` has no coarse 2-selector.
   - Section 3, Comment 1 (lines 457–473): countable discrete union of inscribed regular polygons in

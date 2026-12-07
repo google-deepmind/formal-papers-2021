@@ -20,7 +20,7 @@ import Mathlib.Tactic.NormNum
 
 Formalizes the remainder of Section 3.2 (Theorem 3.16, Lemma 3.17, Lemma 3.18, Remark 3.19,
 Proposition 3.20, and Remark 3.21) of Lahcen Oussi, *$(p, q)$-analogues of the generalized Touchard
-polynomials and Stirling numbers* (`arXiv:2106.12935v1`, `main.tex`),
+polynomials and Stirling numbers* (`arXiv:2106.12935v2`, `main.tex`),
 under standard Lean axioms.
 
 ## Main declarations

@@ -1,15 +1,17 @@
 # On Optimal Relay Placement in Directional Networks
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of:
 
 - **Authors**: Mine Gokce Dogan, Yahya H. Ezzeldin, Christina Fragouli
 - **Title**: *On optimal relay placement in directional networks*
-- **Source**: `arXiv:2102.01174v1` (https://arxiv.org/abs/2102.01174)
+- **Source**: `arXiv:2102.01174v2` (https://arxiv.org/abs/2102.01174)
 
 ## Overview & Scope
 
 This formalization proves every mathematical definition, linear-programming equivalence, lemma,
-theorem, corollary, and analytical remark in `arXiv:2102.01174v1` completely under standard Lean
+theorem, corollary, and analytical remark in `arXiv:2102.01174v2` completely under standard Lean
 axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and no additional axioms
 or external megatheorems.
 
@@ -71,7 +73,7 @@ All declarations live in `namespace Papers.arxiv_2102_01174`.
 - **Title**: *On optimal relay placement in directional networks*
 - **Author(s)**: Mine Gokce Dogan, Yahya H. Ezzeldin, Christina Fragouli
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2102.01174 (`arXiv:2102.01174v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2102.01174 (`arXiv:2102.01174v2`); arXiv cs.IT (2021)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion README.md are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -80,14 +82,14 @@ All declarations live in `namespace Papers.arxiv_2102_01174`.
 
 This section records minor mathematical discrepancies and standing-hypothesis clarifications
 identified in the compiled source of Mine Gokce Dogan, Yahya H. Ezzeldin, and Christina Fragouli,
-*On optimal relay placement in directional networks* (`arXiv:2102.01174v1`, `template_isit21.tex`),
+*On optimal relay placement in directional networks* (`arXiv:2102.01174v2`, `template_isit21.tex`),
 together with formal counterexamples and sharp repairs proved under standard Lean axioms. All main
 results of the paper (Lemmas 1–3, Theorem 1, Corollary 1, and Remarks 2–3) are unaffected and
 proved in full.
 
 ### 1. Remark 1: One-bit capacity approximation bound under $\gamma / d_{j,i}^a > 1$
 
-- **Location**: Section II, Remark 1 (`template_isit21.tex:289-297`, `arXiv:2102.01174v1`).
+- **Location**: Section II, Remark 1 (`template_isit21.tex:289-297`, `arXiv:2102.01174v2`).
 - **Source claim**: From $\gamma / d_{j,i}^a > 1 \implies \log_2(1 + \gamma / d_{j,i}^a) \le
   \log_2(\gamma / d_{j,i}^a) + 1$, the remark concludes that using the approximate link capacity
   $\log_2(\gamma / d_{j,i}^a)$ in LP P1 can reduce the approximate network capacity by at most a
@@ -115,7 +117,7 @@ proved in full.
 ### 2. Appendix A, Eqs. (29) and (39): Strict vs. weak inequality between $F_{3,1}$ and $F_{2,0}$
 
 - **Location**: Appendix A, Steps 2 and 3, Eqs. (29) and (39) (`template_isit21.tex:862-864` and
-  `template_isit21.tex:969-973`, `arXiv:2102.01174v1`).
+  `template_isit21.tex:969-973`, `arXiv:2102.01174v2`).
 - **Source claim**: For a projected asymmetric network with $\beta_1 < \beta_2$, Eq. (29) asserts
   $F_{3,1} < F_{2,0}$ in the Step-1 optimal solution (deduced from $F_{2,0} = \lambda \ell_{2,0}$,
   $F_{3,1} \le \lambda \ell_{3,1}$, and $\ell_{2,0} > \ell_{3,1}$); symmetrically, Eq. (39) asserts
@@ -135,7 +137,7 @@ proved in full.
 
 ### 3. Lemma 2 and LP P3 = LP P4: Standing SNR threshold $\gamma / d^a > 3^a$ and interior $\beta \in (0, 1/2)$
 
-- **Location**: Section IV.A, Lemma 2 and LP P4 (`template_isit21.tex:442-492`, `arXiv:2102.01174v1`)
+- **Location**: Section IV.A, Lemma 2 and LP P4 (`template_isit21.tex:442-492`, `arXiv:2102.01174v2`)
   and Appendix B.3.
 - **Clarification**: Both `Papers.arxiv_2102_01174.lemma2_properties` and
   `Papers.arxiv_2102_01174.approxCapP3_symm_eq_approxCapP4` (`SymmetricProperties.lean`) require

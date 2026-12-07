@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2108.00943"
     source_category: "arxiv"
     arxiv: "2108.00943"
+    arxiv_version: "v2"
     submitted_date: "2021-08-02"
     updated_date: "2022-06-13"
     venue: "Journal of Integer Sequences, Vol. 25 (2022), Article 22.5.1"

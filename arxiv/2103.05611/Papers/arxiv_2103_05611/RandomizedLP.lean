@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Amine Allouah, Achraf Bahamou, and Omar Besbes, "Optimal Pricing with a Single Point",
-arXiv:2103.05611 (v1), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
+arXiv:2103.05611 (v2), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
 statements and proofs translated and formalized in Lean 4; no endorsement by the original authors
@@ -14,37 +14,37 @@ public import Papers.arxiv_2103_05611.UpperBoundLP
 
 This module formalizes the factor-revealing lower-bound linear programs (`eq:small-LP`,
 `eq:small-LP-2`) and their Part (i) soundness and mechanism-attainment theorems (`thm:LB_LP` (i),
-`thm:LB_LP_robust` (i)) from Sections 5.1, 6, and Appendix D (`apx:LP_q`) of Amine Allouah,
-Achraf Bahamou, and Omar Besbes, *Optimal Pricing with a Single Point* (`arXiv:2103.05611v1`).
+`thm:LB_LP_robust` (i)) from Sections 5.1, 6, and Appendices E–F (`apx:LP_q`) of Amine Allouah,
+Achraf Bahamou, and Omar Besbes, *Optimal Pricing with a Single Point* (`arXiv:2103.05611v2`).
 Constructive $O(1/\sqrt{N})$ convergence (Part (ii)) is proved in `RandomizedLPConvergence.lean`.
 
 ## Main definitions and results
 
-* `Papers.«arxiv-2103.05611».lpLowerLeftRhs`, `Papers.«arxiv-2103.05611».lpLowerRightRhs`,
-  `Papers.«arxiv-2103.05611».lpLowerTailRhs`, `Papers.«arxiv-2103.05611».lpLowerVal`,
-  `Papers.«arxiv-2103.05611».lpLowerValTail`: constraint rows and optimal values of the lower-bound
+* `Papers.arxiv_2103_05611.lpLowerLeftRhs`, `Papers.arxiv_2103_05611.lpLowerRightRhs`,
+  `Papers.arxiv_2103_05611.lpLowerTailRhs`, `Papers.arxiv_2103_05611.lpLowerVal`,
+  `Papers.arxiv_2103_05611.lpLowerValTail`: constraint rows and optimal values of the lower-bound
   LPs (with and without the tail constraint).
-* `Papers.«arxiv-2103.05611».lpLowerVal_sub_trunc_le_maximinRatio_Icc`,
-  `Papers.«arxiv-2103.05611».lpLowerVal_sub_trunc_le_maximinRatio_singleton`: repaired soundness
+* `Papers.arxiv_2103_05611.lpLowerVal_sub_trunc_le_maximinRatio_Icc`,
+  `Papers.arxiv_2103_05611.lpLowerVal_sub_trunc_le_maximinRatio_singleton`: repaired soundness
   bounds accounting for $0 < a_0 \le \underline{r}_\alpha(w, q_l)$, $a_{2N+1} \le
   \overline{r}_\alpha(w, q_h)$ when $w < \overline{r}_\alpha(w, q_h)$, $p_{2N} \ge 0$, and the
   truncation penalty when $a_{2N+1} < \overline{r}_\alpha(w, q_h)$.
-* `Papers.«arxiv-2103.05611».exists_discreteMech_lpLowerValTail_le_worstCaseRatio_Icc`,
-  `Papers.«arxiv-2103.05611».exists_discreteMech_lpLowerValTail_le_worstCaseRatio_singleton`,
-  `Papers.«arxiv-2103.05611».lpLowerValTail_le_maximinRatio_Icc`,
-  `Papers.«arxiv-2103.05611».lpLowerValTail_le_maximinRatio_singleton`: attaining feasible discrete
+* `Papers.arxiv_2103_05611.exists_discreteMech_lpLowerValTail_le_worstCaseRatio_Icc`,
+  `Papers.arxiv_2103_05611.exists_discreteMech_lpLowerValTail_le_worstCaseRatio_singleton`,
+  `Papers.arxiv_2103_05611.lpLowerValTail_le_maximinRatio_Icc`,
+  `Papers.arxiv_2103_05611.lpLowerValTail_le_maximinRatio_singleton`: attaining feasible discrete
   mechanisms in $\mathcal{P}_{\mathbb{A}}$ and zero-penalty lower bounds restoring `lpLowerTailRhs`.
 
 ## Formalization notes
 
-* In `eq:small-LP` (l. 963), `eq:small-LP-2` (l. 1161), `thm:LB_LP` (i) (l. 969--972), and
-  `thm:LB_LP_robust` (i) (l. 1168--1171): (a) $p_{2N} \ge 0$ is missing from $p_i \ge 0$ ($i < 2N$);
-  (b) $a_0 \le \underline{r}_\alpha(w, q_l)$ is required so $[\underline{r}_\alpha(w, q_l), a_0)$
-  is covered; (c) when $w < \overline{r}_\alpha(w, q_h)$, grids above $w$ must satisfy
-  $a_{2N+1} \le \overline{r}_\alpha(w, q_h)$; (d) `0..2N` vs `0..2N+1` indexing is unified onto
-  `0..2N+1` as in `apx:LP_q` (l. 2491) and `thm:LB_LP_robust` (ii) (l. 1172); and (e) without the
-  truncation penalty $1/(q_h(1+(q_h^{-1}-1)(a_{2N+1}/w)))$ or `lpLowerTailRhs`,
-  $\underline{\mathcal{L}}$ can exceed the maximin ratio.
+* In `eq:small-LP` (`Main_MS_paper_R1.tex:1811--1814`), `thm:LB_LP` (i) (`l. 1818--1824`),
+  `eq:small-LP-2` (`l. 2055--2060`), and `thm:LB_LP_robust` (i) (`l. 2064--2070`), `v2` includes
+  $p_{2N} \ge 0$, while Part (i) still omits: (a) $a_0 \le \underline{r}_\alpha(w, q_l)$ so
+  $[\underline{r}_\alpha(w, q_l), a_0)$ is covered; (b) $a_{2N+1} \le \overline{r}_\alpha(w, q_h)$
+  when $w < \overline{r}_\alpha(w, q_h)$; (c) unified `0..2N+1` grid indexing (as in
+  `thm:LB_LP_robust` (ii) at `l. 2071` and Appendix F at `l. 4292`); and (d) the tail constraint
+  (`lpLowerTailRhs`) or right-tail truncation penalty $1/(q_h(1+(q_h^{-1}-1)(a_{2N+1}/w)))$,
+  without which $\underline{\mathcal{L}}$ can exceed the maximin ratio (`Errata.lean`).
 -/
 
 public section

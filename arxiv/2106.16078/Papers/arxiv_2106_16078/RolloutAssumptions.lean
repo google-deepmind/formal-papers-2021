@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yu Xing, Benjamin Gravell, Xingkang He,
    Karl Henrik Johansson, Tyler Summers, "Identification of Linear Systems with Multiplicative
-   Noise from Multiple Trajectory Data", arXiv:2106.16078 (v1),
+   Noise from Multiple Trajectory Data", arXiv:2106.16078 (v3),
    https://arxiv.org/abs/2106.16078. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ This module formalizes the standing multi-rollout statistical and boundedness hy
 Section 3.2.2 (`\label{asmp1}`, Assumption 1) and Section 3.3 (`\label{asmp:bounded_system}`,
 Assumption 2, and Proposition 5 deviation bounds) of Yu Xing, Benjamin Gravell, Xingkang He,
 Karl Henrik Johansson, and Tyler Summers, *Identification of Linear Systems with Multiplicative
-Noise from Multiple Trajectory Data* (`arXiv:2106.16078v1`), together with independence,
+Noise from Multiple Trajectory Data* (`arXiv:2106.16078v3`), together with independence,
 identical-distribution, and moment-expectation bridges used across Theorem 1 (`thm:consistency`),
 Theorem 2 (`thm:hatAB_bounded`), and Theorem 3 (`thm:hatSigmaAB_bounded`), under standard Lean
 axioms.

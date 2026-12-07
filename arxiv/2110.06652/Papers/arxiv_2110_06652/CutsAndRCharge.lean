@@ -22,8 +22,8 @@ import Mathlib.Tactic.Ring
 /-!
 # Cuts, Weak Cuts, Strong Cuts, and R-Charges on Quivers
 
-Formalization of Section 2.3 (``, ``, ``,
-``) and Appendix A.3 (``, ``) of Pierre
+Formalization of Section 2.3 (Figure 3, Figure 4, Figure 5,
+Figure 6) and Appendix A.3 (Lemma A.5, Lemma A.6) of Pierre
 Descombes and Boris Pioline, *On the existence of scaling multi-centered black holes*
 (`arXiv:2110.06652v3`).
 
@@ -31,12 +31,12 @@ Descombes and Boris Pioline, *On the existence of scaling multi-centered black h
 
 * `cycleCharge`, `IsRCharge`, `cutCharge`, `IsCut`, `IsWeakCut`, `IsStrongCut`, `IsMaximalWeakCut`:
   charges, R-charges, cut charges $R_I$, and cut classes (Section 2.3).
-* `cycleCharge_eq_cutCharge_of_ge`, `exists_isCut_tfae`: Lemma A.5 (``).
-* `PentagramVertex`, `HexagramVertex`: pentagram (``) and hexagram
-  (``) obstructions with explicit maximal weak cuts.
+* `cycleCharge_eq_cutCharge_of_ge`, `exists_isCut_tfae`: Lemma A.5 (Appendix A.3).
+* `PentagramVertex`, `HexagramVertex`: pentagram (Figure 4) and hexagram
+  (Figure 5) obstructions with explicit maximal weak cuts.
 * `IsHamiltonianCycle`, `IsHamiltonianOrdering`, `backwardArrows`,
   `isCut_iff_exists_hamiltonianOrdering`, `isStrongCut_backwardArrows`,
-  `not_exists_isRCharge_of_two_hamiltonianCycles`: Lemma A.6 (``) and remarks.
+  `not_exists_isRCharge_of_two_hamiltonianCycles`: Lemma A.6 (Appendix A.3) and remarks.
 
 ## Formalization notes
 
@@ -231,7 +231,7 @@ theorem exists_simpleCycle_mem_of_isMaximalWeakCut {I : Finset (Total V)}
 
 end ChargesAndCuts
 
-/-! ### 2. Path Currents and Lemma A.5 (``) -/
+/-! ### 2. Path Currents and Lemma A.5 (Appendix A.3) -/
 
 section PathCurrents
 
@@ -340,7 +340,7 @@ section LemmaA5
 
 variable {V : Type u} [Quiver.{v} V] [Finite V] [∀ a b : V, Finite (a ⟶ b)]
 
-/-- **Stronger domination step of Lemma A.5 (``)**: if $I$ is a maximal weak cut
+/-- **Stronger domination step of Lemma A.5 (Appendix A.3)**: if $I$ is a maximal weak cut
 and an arrow charge $R : Q_1 \to \mathbb{R}$ dominates $R_I$ on all simple cycles
 ($R \circ \partial_2(w) \ge R_I \circ \partial_2(w)$) and agrees with $R_I$ whenever
 $R_I \circ \partial_2(w) = 2$, then $R \circ \partial_2 = R_I \circ \partial_2$ on all simple
@@ -391,7 +391,7 @@ theorem cycleCharge_eq_cutCharge_of_ge {I : Finset (Total V)} (hmax : IsMaximalW
   · have hcut2 : cycleCharge (cutCharge I) w = 2 := by rw [cycleCharge_cutCharge, h1]; simp
     rw [hcut2, heq2 w hcut2]
 
-/-- **Lemma A.5 (``, `(ii) ⇒ (iii)`)**: If a finite quiver admits an R-charge,
+/-- **Lemma A.5 (Appendix A.3, `(ii) ⇒ (iii)`)**: If a finite quiver admits an R-charge,
 then every maximal weak cut is a cut. -/
 theorem isCut_of_isMaximalWeakCut_of_exists_isRCharge
     (hR : ∃ R : Total V → ℝ, IsRCharge R) {I : Finset (Total V)} (hmax : IsMaximalWeakCut I) :
@@ -402,7 +402,7 @@ theorem isCut_of_isMaximalWeakCut_of_exists_isRCharge
     (fun u _ ↦ hR u) w
   linarith [hR w]
 
-/-- **Lemma A.5 (``)**: For any finite quiver $Q$, the following are equivalent:
+/-- **Lemma A.5 (Appendix A.3)**: For any finite quiver $Q$, the following are equivalent:
 1. $Q$ admits a cut.
 2. $Q$ admits an R-charge.
 3. Every maximal weak cut of $Q$ is a cut. -/
@@ -415,12 +415,12 @@ theorem exists_isCut_tfae :
   tfae_have 3 → 1 := fun h ↦ let ⟨I, hmax⟩ := exists_isMaximalWeakCut (V := V); ⟨I, h I hmax⟩
   tfae_finish
 
-/-- Equivalence of admitting a cut and admitting an R-charge (``). -/
+/-- Equivalence of admitting a cut and admitting an R-charge (Lemma A.5). -/
 theorem exists_isCut_iff_exists_isRCharge :
     (∃ I : Finset (Total V), IsCut I) ↔ (∃ R : Total V → ℝ, IsRCharge R) :=
   exists_isCut_tfae.out 1 2
 
-/-- Equivalence of admitting a cut and every maximal weak cut being a cut (``). -/
+/-- Equivalence of admitting a cut and every maximal weak cut being a cut (Lemma A.5). -/
 theorem exists_isCut_iff_forall_isMaximalWeakCut_isCut :
     (∃ I : Finset (Total V), IsCut I) ↔
       (∀ I : Finset (Total V), IsMaximalWeakCut I → IsCut I) :=
@@ -428,7 +428,7 @@ theorem exists_isCut_iff_forall_isMaximalWeakCut_isCut :
 
 end LemmaA5
 
-/-! ### 3. The Pentagram (``) and Hexagram (``) Quivers -/
+/-! ### 3. The Pentagram (Figure 4) and Hexagram (Figure 5) Quivers -/
 
 section PentagramAndHexagram
 
@@ -487,7 +487,7 @@ private theorem isWeakCut_pair_same_right {V : Type u} [Quiver.{v} V] [Decidable
 
 /-! #### 3.1. The Pentagram Quiver -/
 
-/-- Vertex type of the pentagram quiver (``), indexed by `Fin 5` in cyclic order
+/-- Vertex type of the pentagram quiver (Figure 4), indexed by `Fin 5` in cyclic order
 along the outer pentagon. -/
 structure PentagramVertex where
   /-- Cyclic vertex index in `Fin 5`. -/
@@ -498,7 +498,7 @@ structure PentagramVertex where
 scoped instance instFintypePentagramVertex : Fintype PentagramVertex :=
   Fintype.ofEquiv (Fin 5) ⟨PentagramVertex.mk, PentagramVertex.val, fun _ ↦ rfl, fun _ ↦ rfl⟩
 
-/-- Arrows of the pentagram quiver (``): five outer pentagon arrows `i ⟶ i + 1`
+/-- Arrows of the pentagram quiver (Figure 4): five outer pentagon arrows `i ⟶ i + 1`
 and five inner star arrows `i ⟶ i + 2` in `Fin 5`. -/
 scoped instance instQuiverPentagramVertex : Quiver.{0} PentagramVertex where
   Hom u v := PLift (v.val = u.val + 1 ∨ v.val = u.val + 2)
@@ -558,7 +558,7 @@ private theorem isSimpleCycle_three {V : Type u} [Quiver.{v} V] [DecidableEq V]
     List.mem_singleton, Finset.mem_insert, Finset.mem_singleton]; tauto
 
 /-- The 4-cycle $C_i : i \to i+1 \to i+3 \to i+4 \to i$ of the pentagram quiver
-(``). -/
+(Section 2.3, Figure 4). -/
 def pentagramFourCycle (i : Fin 5) : SimpleCycle PentagramVertex where
   arrows := {pentagramOuterArrow i, pentagramInnerArrow (i + 1),
     pentagramOuterArrow (i + 3), pentagramOuterArrow (i + 4)}
@@ -601,7 +601,7 @@ def pentagramInnerCycle : SimpleCycle PentagramVertex where
     exact isSimpleCycle_five (pentagramInnerHom 0) (pentagramInnerHom 2) (pentagramInnerHom 4)
       (pentagramInnerHom 1) (pentagramInnerHom 3) (by decide)
 
-/-- **Cycle relation of Figure 3 (``)**: the sum of the five circularly permuted
+/-- **Cycle relation of Figure 4**: the sum of the five circularly permuted
 4-cycles equals three times the outer 5-cycle plus the inner 5-cycle. -/
 theorem pentagram_cycle_relation (R : Total PentagramVertex → ℝ) :
     (∑ i : Fin 5, cycleCharge R (pentagramFourCycle i)) =
@@ -611,22 +611,22 @@ theorem pentagram_cycle_relation (R : Total PentagramVertex → ℝ) :
   repeat rw [Finset.sum_insert (by decide)]
   simp only [Finset.sum_singleton, Fin.reduceAdd, Fin.isValue]; ring
 
-/-- The pentagram quiver admits no R-charge (``). -/
+/-- The pentagram quiver admits no R-charge (Section 2.3, Figure 4). -/
 theorem not_exists_isRCharge_pentagram : ¬ ∃ R : Total PentagramVertex → ℝ, IsRCharge R := by
   rintro ⟨R, hR⟩; have hrel := pentagram_cycle_relation R; rw [isRCharge_iff] at hR
   simp only [hR, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hrel
   norm_num at hrel
 
-/-- The pentagram quiver admits no cut (``). -/
+/-- The pentagram quiver admits no cut (Section 2.3, Figure 4). -/
 theorem not_exists_isCut_pentagram : ¬ ∃ I : Finset (Total PentagramVertex), IsCut I := by
   rw [exists_isCut_iff_exists_isRCharge]; exact not_exists_isRCharge_pentagram
 
 /-- An explicit 2-arrow maximal weak cut `{4 ⟶ 0, 3 ⟶ 0}` on the pentagram quiver, matching the
-left red dashed diagram in Figure 3 (``). -/
+left red dashed diagram in Figure 4. -/
 def pentagramMaximalWeakCut : Finset (Total PentagramVertex) :=
   {pentagramOuterArrow 4, pentagramInnerArrow 3}
 
-/-- `pentagramMaximalWeakCut` is a maximal weak cut of the pentagram quiver (``). -/
+/-- `pentagramMaximalWeakCut` is a maximal weak cut of the pentagram quiver (Figure 4). -/
 theorem isMaximalWeakCut_pentagramMaximalWeakCut : IsMaximalWeakCut pentagramMaximalWeakCut := by
   refine ⟨isWeakCut_pair_same_right (by decide), fun J hJ hsub ↦ ?_⟩
   refine Finset.Subset.antisymm (fun a haJ ↦ ?_) hsub; by_contra haI
@@ -645,7 +645,7 @@ theorem isMaximalWeakCut_pentagramMaximalWeakCut : IsMaximalWeakCut pentagramMax
 
 /-! #### 3.2. The Hexagram Quiver -/
 
-/-- Vertex type of the hexagram quiver (``), indexed by `Fin 6` in cyclic order
+/-- Vertex type of the hexagram quiver (Figure 5), indexed by `Fin 6` in cyclic order
 along the outer hexagon. -/
 structure HexagramVertex where
   /-- Cyclic vertex index in `Fin 6`. -/
@@ -656,7 +656,7 @@ structure HexagramVertex where
 scoped instance instFintypeHexagramVertex : Fintype HexagramVertex :=
   Fintype.ofEquiv (Fin 6) ⟨HexagramVertex.mk, HexagramVertex.val, fun _ ↦ rfl, fun _ ↦ rfl⟩
 
-/-- Arrows of the hexagram quiver (``): six outer hexagon arrows `i ⟶ i + 1` and
+/-- Arrows of the hexagram quiver (Figure 5): six outer hexagon arrows `i ⟶ i + 1` and
 three inner reversed-triangle arrows `2 ⟶ 0`, `0 ⟶ 4`, `4 ⟶ 2`. -/
 scoped instance instQuiverHexagramVertex : Quiver.{0} HexagramVertex where
   Hom u v :=
@@ -711,21 +711,21 @@ private theorem hexagram_arrow_eq {u v : Fin 6}
   exacts [Or.inl rfl, Or.inr (Or.inl rfl), Or.inr (Or.inr (Or.inl rfl)),
     Or.inr (Or.inr (Or.inr rfl))]
 
-/-- The 3-cycle $0 \to 1 \to 2 \to 0$ of the hexagram quiver (``). -/
+/-- The 3-cycle $0 \to 1 \to 2 \to 0$ of the hexagram quiver (Figure 5). -/
 def hexagramTri0 : SimpleCycle HexagramVertex where
   arrows := {hexagramOuterArrow 0, hexagramOuterArrow 1, hexagramChord20Arrow}
   isSimpleCycle := by
     exact isSimpleCycle_three (hexagramOuterHom 0) (hexagramOuterHom 1) hexagramChord20Hom
       (by decide)
 
-/-- The 3-cycle $2 \to 3 \to 4 \to 2$ of the hexagram quiver (``). -/
+/-- The 3-cycle $2 \to 3 \to 4 \to 2$ of the hexagram quiver (Figure 5). -/
 def hexagramTri1 : SimpleCycle HexagramVertex where
   arrows := {hexagramOuterArrow 2, hexagramOuterArrow 3, hexagramChord42Arrow}
   isSimpleCycle := by
     exact isSimpleCycle_three (hexagramOuterHom 2) (hexagramOuterHom 3) hexagramChord42Hom
       (by decide)
 
-/-- The 3-cycle $4 \to 5 \to 0 \to 4$ of the hexagram quiver (``). -/
+/-- The 3-cycle $4 \to 5 \to 0 \to 4$ of the hexagram quiver (Figure 5). -/
 def hexagramTri2 : SimpleCycle HexagramVertex where
   arrows := {hexagramOuterArrow 4, hexagramOuterArrow 5, hexagramChord04Arrow}
   isSimpleCycle := by
@@ -757,7 +757,7 @@ def hexagramInnerCycle : SimpleCycle HexagramVertex where
   isSimpleCycle := by
     exact isSimpleCycle_three hexagramChord04Hom hexagramChord42Hom hexagramChord20Hom (by decide)
 
-/-- **Cycle relation of Figure 4 (``)**: the sum of the three peripheral 3-cycles
+/-- **Cycle relation of Figure 5**: the sum of the three peripheral 3-cycles
 equals the outer 6-cycle plus the inner 3-cycle. -/
 theorem hexagram_cycle_relation (R : Total HexagramVertex → ℝ) :
     cycleCharge R hexagramTri0 + cycleCharge R hexagramTri1 + cycleCharge R hexagramTri2 =
@@ -767,21 +767,21 @@ theorem hexagram_cycle_relation (R : Total HexagramVertex → ℝ) :
   repeat rw [Finset.sum_insert (by decide)]
   simp only [Finset.sum_singleton]; ring
 
-/-- The hexagram quiver admits no R-charge (``). -/
+/-- The hexagram quiver admits no R-charge (Section 2.3, Figure 5). -/
 theorem not_exists_isRCharge_hexagram : ¬ ∃ R : Total HexagramVertex → ℝ, IsRCharge R := by
   rintro ⟨R, hR⟩; have hrel := hexagram_cycle_relation R
   rw [isRCharge_iff] at hR; simp only [hR] at hrel; norm_num at hrel
 
-/-- The hexagram quiver admits no cut (``). -/
+/-- The hexagram quiver admits no cut (Section 2.3, Figure 5). -/
 theorem not_exists_isCut_hexagram : ¬ ∃ I : Finset (Total HexagramVertex), IsCut I := by
   rw [exists_isCut_iff_exists_isRCharge]; exact not_exists_isRCharge_hexagram
 
 /-- An explicit 2-arrow maximal weak cut `{5 ⟶ 0, 2 ⟶ 0}` on the hexagram quiver, matching the
-rightmost red dashed diagram in Figure 4 (``). -/
+rightmost red dashed diagram in Figure 5. -/
 def hexagramMaximalWeakCut : Finset (Total HexagramVertex) :=
   {hexagramOuterArrow 5, hexagramChord20Arrow}
 
-/-- `hexagramMaximalWeakCut` is a maximal weak cut of the hexagram quiver (``). -/
+/-- `hexagramMaximalWeakCut` is a maximal weak cut of the hexagram quiver (Figure 5). -/
 theorem isMaximalWeakCut_hexagramMaximalWeakCut : IsMaximalWeakCut hexagramMaximalWeakCut := by
   refine ⟨isWeakCut_pair_same_right (by decide), fun J hJ hsub ↦ ?_⟩
   refine Finset.Subset.antisymm (fun a haJ ↦ ?_) hsub; by_contra haI
@@ -801,7 +801,7 @@ theorem isMaximalWeakCut_hexagramMaximalWeakCut : IsMaximalWeakCut hexagramMaxim
 
 end PentagramAndHexagram
 
-/-! ### 4. Hamiltonian Cycles and Lemma A.6 (``) -/
+/-! ### 4. Hamiltonian Cycles and Lemma A.6 (Appendix A.3) -/
 
 section HamiltonianCuts
 
@@ -870,7 +870,7 @@ theorem mem_backwardArrows [Fintype V] [∀ a b : V, Fintype (a ⟶ b)]
   classical
   simp [backwardArrows]
 
-/-- On a loopless quiver, `backwardArrows idx` is always a strong cut (`` remark,
+/-- On a loopless quiver, `backwardArrows idx` is always a strong cut (Appendix A.3 remark,
 line 1871): no cycle can strictly increase `idx` at every step. -/
 theorem isStrongCut_backwardArrows [Fintype V] [∀ a b : V, Fintype (a ⟶ b)]
     (hloop : ∀ i : V, IsEmpty (i ⟶ i)) {n : ℕ} (idx : V ≃ Fin n) :
@@ -1277,7 +1277,7 @@ private theorem sum_arcAlongCycle_eq_nsmul_cycleCurrent [∀ a b : V, Finite (a 
     exact hconst (idx e.left).val (idx e.left).isLt
   · simp only [he, ↓reduceIte, mul_zero]; exact hsupp e he
 
-/-- **Lemma A.6 (``, forward direction)**: on a finite loopless quiver with a
+/-- **Lemma A.6 (Appendix A.3, forward direction)**: on a finite loopless quiver with a
 Hamiltonian cycle `w₀`, every cut `I` has the form `backwardArrows idx` for a cyclic
 parameterization `idx` of `w₀`. -/
 theorem exists_hamiltonianOrdering_of_isCut [∀ a b : V, Fintype (a ⟶ b)]
@@ -1323,7 +1323,7 @@ theorem exists_hamiltonianOrdering_of_isCut [∀ a b : V, Fintype (a ⟶ b)]
     · exact he_I
     · exact (ha₀_not_arc (harc_inter e he_arc he_I ▸ he_arc)).elim
 
-/-- **Lemma A.6 (``, converse direction)**: on a finite loopless quiver admitting an
+/-- **Lemma A.6 (Appendix A.3, converse direction)**: on a finite loopless quiver admitting an
 R-charge, for every cyclic parameterization `idx` of a Hamiltonian cycle `w₀`, the set
 `backwardArrows idx` is a cut. -/
 theorem isCut_backwardArrows_of_exists_isRCharge [∀ a b : V, Fintype (a ⟶ b)]
@@ -1418,7 +1418,7 @@ theorem isCut_backwardArrows_of_exists_isRCharge [∀ a b : V, Fintype (a ⟶ b)
     2 * (w.arrows.card : ℝ) by rw [Finset.sum_congr rfl fun a _ ↦ hw_chg a.1 a.2]; simp [mul_comm],
     hw₀_cut] at hpairI; linarith
 
-/-- **Lemma A.6 (``)**: On a finite loopless quiver admitting an R-charge and a
+/-- **Lemma A.6 (Appendix A.3)**: On a finite loopless quiver admitting an R-charge and a
 Hamiltonian cycle $w_0$, $I \subseteq Q_1$ is a cut iff $I = \mathrm{backwardArrows}(\mathrm{idx})$
 for some cyclic parameterization `idx : V ≃ Fin (Fintype.card V)` of $w_0$. -/
 theorem isCut_iff_exists_hamiltonianOrdering [∀ a b : V, Fintype (a ⟶ b)]

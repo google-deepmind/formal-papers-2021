@@ -1,9 +1,11 @@
-# A Globally Convergent Distributed Jacobi Scheme for Block-Structured Nonconvex Constrained Optimization Problems (`arXiv:2112.09027v2`)
+# A Globally Convergent Distributed Jacobi Scheme for Block-Structured Nonconvex Constrained Optimization Problems (`arXiv:2112.09027v1`)
+
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
 See `## Formalization Notes` for detailed derivations of the four minor statement
-discrepancies in `arXiv:2112.09027v2` and their repairs, verified by the following theorems in
+discrepancies in `arXiv:2112.09027v1` and their repairs, verified by the following theorems in
 `Papers/arxiv-2112.09027/ErrataWitnesses.lean`:
 
 - `Papers.arxiv_2112_09027.exists_counterexample_off_by_one_phi1_at_K_eq_one`
@@ -16,7 +18,7 @@ discrepancies in `arXiv:2112.09027v2` and their repairs, verified by the followi
 - **Title**: *A Globally Convergent Distributed Jacobi Scheme for Block-Structured Nonconvex Constrained Optimization Problems*
 - **Author(s)**: Anirudh Subramanyam, Youngdae Kim, Michel Schanen, François Pacaud, Mihai Anitescu
 - **Copyright**: Copyright © 2021 Anirudh Subramanyam, Youngdae Kim, Michel Schanen, François Pacaud, Mihai Anitescu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.09027 (`arXiv:2112.09027`, `arXiv:2112.09027v2`); arXiv math.OC
+- **Source**: https://arxiv.org/abs/2112.09027 (`arXiv:2112.09027`, `arXiv:2112.09027v1`); arXiv math.OC
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -25,7 +27,7 @@ discrepancies in `arXiv:2112.09027v2` and their repairs, verified by the followi
 
 ### Overview
 
-During the Lean 4 formalization of `arXiv:2112.09027v2`, four minor statement discrepancies were
+During the Lean 4 formalization of `arXiv:2112.09027v1`, four minor statement discrepancies were
 identified in the compiled LaTeX source (`algorithm.tex`, `global_convergence.tex`, and
 `local_convergence.tex`). None of the four affects the paper's main mathematical conclusions: each
 arises from an index boundary, an implicit initialization convention, a sign transcription typo, or
@@ -41,7 +43,7 @@ statement proved in the main formalization modules.
 
 ### 1. Off-by-One Lyapunov Index $\Phi^1 - \Phi^K$ vs. $\Phi^0 - \Phi^K$ at $K = 1$
 
-- **Source locations (`arXiv:2112.09027v2`)**:
+- **Source locations (`arXiv:2112.09027v1`)**:
   - Lemma 4 (`global_convergence.tex:150`)
   - Proposition 2 (`global_convergence.tex:204`)
   - Theorem 1 (`algorithm.tex:65`, dual residual bound at `algorithm.tex:75`)
@@ -58,7 +60,7 @@ statement proved in the main formalization modules.
 
 ### 2. Initial Lyapunov Energy Bound in the $O(\varepsilon^{-4}) \to O(\varepsilon)$ Complexity Claim
 
-- **Source location (`arXiv:2112.09027v2`)**:
+- **Source location (`arXiv:2112.09027v1`)**:
   - Theorem 1 (`algorithm.tex:77`)
 - **Formalization note**:
   Under the $\varepsilon$-dependent parameter schedule $\theta = \varepsilon^{-2}$, $\rho = 64 \varepsilon^{-2}$, $\tau_x = 256(T - 1)\varepsilon^{-2}$, $\tau_z = 2\varepsilon^{-2}$ (`algorithm.tex:79`), the initial Lyapunov value $\Phi^0 = \sum_t f_t(x_t^0) + \frac{\theta}{2}\|z^0\|^2 + (\lambda^0)^\top(A x^0 + z^0 - b) + \frac{\rho}{2}\|A x^0 + z^0 - b\|^2 + \frac{\tau_z}{4}\|\Delta z^0\|^2$ depends on $\varepsilon$. If $(x^0, z^0, \lambda^0)$ is allowed to vary arbitrarily with $\varepsilon$ (or if $A x^0 + z^0 \ne b$ so that $\frac{\rho}{2}\|A x^0 + z^0 - b\|^2 = \Theta(\varepsilon^{-2})$), $\Phi^0 - \hat\Phi$ can grow as $\Omega(\varepsilon^{-2})$, preventing $O(\varepsilon)$ stationarity in $O(\varepsilon^{-4})$ steps. In particular, on a disconnected compact constraint set $X_0 = \{0, 1\}$, initializing at an isolated infeasible point $x_0^0 = 1$ with $z^0 = -1$ and $\lambda^0 = \theta$ yields a stationary Algorithm 1 fixed point with constant primal residual $\pi(x^k) = 1$ for all $k \ge 0$ because $\Phi^0 = \frac{1}{2}\varepsilon^{-2}$. Making explicit either an $\varepsilon$-uniform bound $\Phi^0 \le M_0$ (achieved, for instance, by setting the auxiliary slack to $z^0 = b - A x^0$ when $b - A x^0 = O(\varepsilon)$, or by any primal-feasible initialization $A x^0 = b$, $z^0 = 0$, $\|\lambda^0\| \le M_\lambda$) yields the stated $O(\varepsilon^{-4}) \to O(\varepsilon)$ rate.
@@ -72,7 +74,7 @@ statement proved in the main formalization modules.
 
 ### 3. Sign of the $\rho A_t^\top \Delta z^k$ Term in Equation (15b) and Lemma 6
 
-- **Source locations (`arXiv:2112.09027v2`)**:
+- **Source locations (`arXiv:2112.09027v1`)**:
   - Equation (15b) (`algorithm.tex:153`)
   - Lemma 6 (`local_convergence.tex:51`)
 - **Note**:
@@ -93,7 +95,7 @@ statement proved in the main formalization modules.
 
 ### 4. Dependence of $\varepsilon_5$ on $(\rho, \tau_x, \tau_z)$ in Lemma 9
 
-- **Source location (`arXiv:2112.09027v2`)**:
+- **Source location (`arXiv:2112.09027v1`)**:
   - Lemma 9 (`local_convergence.tex:163`)
 - **Note**:
   Lemma 9 writes "There exist $\rho_3, \varepsilon_5 > 0$ such that for all $\rho > \rho_3$ and $k \ge 1$ where $(D x^{k-1}, z^{k-1}, \lambda^{k-1}) \in B_{\varepsilon_5}((D x^*, z^*, \lambda^*))$, we have $(x^k, z^k, \mu^k, \lambda^k) \in B_{\min\{\varepsilon_2, \varepsilon_3\}}((x^*, z^*, \mu^*, \lambda^*))$." As noted at the start of the proof (`local_convergence.tex:171`), the subproblem solution map $G$ is constructed "for fixed choices of $\rho, \theta, \tau_x, \tau_z$ in Algorithm 1": because the augmented Lagrangian penalty $\rho(A_t x_t^k + A_{\ne t} x_{\ne t}^{k-1} + z^{k-1} - b)$ scales initial slack/coupling perturbations by $\rho$, a fixed nonzero perturbation $z^0 - z^* = (\delta, 0)$ of size $<\varepsilon_5$ produces a subproblem multiplier shift $\|\mu^1 - \mu^*\| \ge (\rho - \theta)\delta \to \infty$ as $\rho \to \infty$. Reversing the quantifier order so that $\varepsilon_5 > 0$ is chosen after fixing $\rho > \rho_3$ and $\tau_x, \tau_z > 0$ matches the proof of Lemma 9 and suffices for Proposition 3 (`local_convergence.tex:264`) and Theorem 2 (`algorithm.tex:158`), where $\varepsilon' > 0$ is chosen for fixed $\rho > \bar{\rho}$, $\tau_x > 0$, and $\tau_z > 0$.
@@ -107,7 +109,7 @@ statement proved in the main formalization modules.
 
 ### 5. Explicit Hypotheses in Proposition 3 ($\lambda^0 = -\theta z^0$) and Theorem 2 ($C_0$ Energy Bound)
 
-- **Source locations (`arXiv:2112.09027v2`)**:
+- **Source locations (`arXiv:2112.09027v1`)**:
   - Proposition 3 (`local_convergence.tex:264-270`)
   - Theorem 2 (`algorithm.tex:158-174`)
 - **Formalization notes**:
@@ -119,7 +121,7 @@ statement proved in the main formalization modules.
 - **Title**: *A Globally Convergent Distributed Jacobi Scheme for Block-Structured Nonconvex Constrained Optimization Problems*
 - **Author(s)**: Anirudh Subramanyam, Youngdae Kim, Michel Schanen, François Pacaud, Mihai Anitescu
 - **Copyright**: Copyright © 2021 Anirudh Subramanyam, Youngdae Kim, Michel Schanen, François Pacaud, Mihai Anitescu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.09027 (`arXiv:2112.09027`, `arXiv:2112.09027v2`); arXiv math.OC
+- **Source**: https://arxiv.org/abs/2112.09027 (`arXiv:2112.09027`, `arXiv:2112.09027v1`); arXiv math.OC
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -128,7 +130,7 @@ statement proved in the main formalization modules.
 
 ## Mathematical Overview
 
-This directory formalizes `arXiv:2112.09027v2` in Lean 4 inside `namespace Papers.arxiv_2112_09027`.
+This directory formalizes `arXiv:2112.09027v1` in Lean 4 inside `namespace Papers.arxiv_2112_09027`.
 The paper develops and analyzes a distributed proximal Jacobi augmented Lagrangian algorithm for
 linearly coupled block-structured nonconvex optimization problems
 $$\min_{x_1, \dots, x_T}\; \sum_{t=1}^T f_t(x_t) \quad \text{subject to} \quad x_t \in X_t \;\; (t \in [T]), \quad \sum_{t=1}^T A_t x_t = b,$$
@@ -203,7 +205,7 @@ in parallel.
 
 ## Source-to-Lean Correspondence
 
-| Source Item (`arXiv:2112.09027v2`) | Location | Lean Declaration(s) in `Papers.arxiv_2112_09027` | Notes |
+| Source Item (`arXiv:2112.09027v1`) | Location | Lean Declaration(s) in `Papers.arxiv_2112_09027` | Notes |
 |:--- |:--- |:--- |:--- |
 | Block problem (1), feasibility, coupling operators $A, A_{\ne t}, D$ | `introduction.tex:8`, `introduction.tex:122` | `BlockProblem`, `BlockProblem.IsFeasible`, `BlockProblem.couplingMap`, `BlockProblem.couplingMapExcept`, `BlockProblem.blockDiagMap` | Euclidean block spaces `BlockVec n`, `DualVec m` |
 | Quadratic penalty problem (2) | `introduction.tex:49` | `BlockEqProblem.basePenalizedObj`, `BlockEqProblem.HasPenalizedLICQ`, `BlockProblem.penalized_stationarity_complexity_inv_sq` | Slack penalty $\sum_t f_t(x_t) + \frac{\theta}{2}\|z\|^2$ |

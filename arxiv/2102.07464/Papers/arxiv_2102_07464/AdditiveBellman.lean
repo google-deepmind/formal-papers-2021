@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Paul Dommel and Alois Pichler, "Foundations of Multistage Stochastic Programming",
-arXiv:2102.07464 (v1), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
+arXiv:2102.07464 (v2), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -18,7 +18,7 @@ import Mathlib.Probability.Kernel.MeasurableIntegral
 # Lag-$\ell$ Additive Objectives and Finite-Horizon MDP Backward Induction
 
 This module formalizes Sections 5.1–5.2 of Paul Dommel and Alois Pichler,
-*Foundations of Multistage Stochastic Programming* (`arXiv:2102.07464v1`), covering lag-$\ell$
+*Foundations of Multistage Stochastic Programming* (`arXiv:2102.07464v2`), covering lag-$\ell$
 additive multistage objectives (Eq. (5.1)), discounted residual value functions
 (Eq. (5.2)), the additive Bellman recursion (Eq. (5.3)), and
 finite-horizon Markov decision process (MDP) backward induction (Eqs. (5.4)–(5.5) /
@@ -40,7 +40,7 @@ Eq. (5.4), Eq. (5.5), Remark 5.1).
 
 ## Source correspondence
 
-Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v1`,
+Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v2`,
 Sections 5.1–5.2):
 
 - Section 5.1 (Section 5, Eq. (5.1), Eq. (5.2),

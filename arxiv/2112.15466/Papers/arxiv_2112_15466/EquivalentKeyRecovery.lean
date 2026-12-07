@@ -28,7 +28,7 @@ This module formalizes Section 4.3 ("Finding an equivalent $(S', G')$", lines 32
 `\label{equation4}` and Algorithm 2 `\label{algorithm2}`) together with the Section 4.4
 normal-basis circulant substitution for Algorithm 2 (line 353) of Wenshuo Guo and Fang-Wei Fu,
 *Polynomial-Time Key Recovery Attack on the Lau-Tan Cryptosystem Based on Gabidulin Codes*
-(`arXiv:2112.15466v1`), under standard Lean axioms.
+(`arXiv:2112.15466v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -61,7 +61,7 @@ normal-basis circulant substitution for Algorithm 2 (line 353) of Wenshuo Guo an
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2112.15466v1`):
+* `main.tex` (`arXiv:2112.15466v2`):
   - Section 4.3, line 324: computing a generating vector from an arbitrary generator/parity-check
     matrix via $(M X) H^T = 0$.
   - Section 4.3, lines 325–346, Algorithm 2 (`\label{algorithm2}`, Equation (6)

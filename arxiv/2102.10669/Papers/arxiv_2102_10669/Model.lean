@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Colin Gallagher, Rebecca Killick, Robert
    Lund, Xueheng Shi, "Autocovariance Estimation in the Presence of Changepoints",
-   arXiv:2102.10669v1, https://arxiv.org/abs/2102.10669. Original paper copyright (c) 2021 the
+   arXiv:2102.10669v2, https://arxiv.org/abs/2102.10669. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ import Mathlib.Order.CompleteLattice.Finset
 This module defines the multiple mean-shift changepoint time series model, first-order difference
 operators, empirical sample autocovariance and autocorrelation estimators of the differenced series,
 and the Yule–Walker difference matrix and estimators from Sections 2–3 of Gallagher–Killick–Lund–Shi
-(`arXiv:2102.10669v1`).
+(`arXiv:2102.10669v2`).
 
 ## Main declarations
 
@@ -43,7 +43,7 @@ and the Yule–Walker difference matrix and estimators from Sections 2–3 of Ga
 
 ## Source correspondence
 
-Corresponds to `arxiv_temp.tex` (`arXiv:2102.10669v1`):
+Corresponds to `arxiv_temp.tex` (`arXiv:2102.10669v2`):
 - `` (Section 2): `segmentIndex`, `piecewiseMean`, `meanShiftProcess`.
 - `` (Section 2): `chakarAR1Estimator`.
 - ``, ``, `` (Section 3): `diffSeries`,

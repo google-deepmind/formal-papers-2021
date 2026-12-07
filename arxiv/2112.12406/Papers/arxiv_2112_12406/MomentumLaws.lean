@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amrita Ghosh, Barbara Niethammer, Juan J.
    L. Velazquez, "Revisiting Shikhmurzaev's approach to the contact line problem",
-   arXiv:2112.12406 (v1), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
+   arXiv:2112.12406 (v4), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -18,7 +18,7 @@ public import Papers.arxiv_2112_12406.ConservationLaws
 Strong bulk, gas-phase, interfacial, capillary, and contact-line momentum conservation equations,
 spatial tensor integration by parts across three-phase smooth domains and interfaces, and curved-
 surface capillary non-vacuity and divergence-condition sharpness witnesses for Shikhmurzaev's
-contact-line model (`arXiv:2112.12406v1`), proved under standard Lean axioms on
+contact-line model (`arXiv:2112.12406v4`), proved under standard Lean axioms on
 `TauCeti.PDE.IsCompactSmoothDomain` and `TangentialCalculus.IsCompactOrientedC2Surface`.
 
 ## Main declarations
@@ -43,7 +43,7 @@ contact-line model (`arXiv:2112.12406v1`), proved under standard Lean axioms on
 
 ## Source correspondence
 
-* `new.tex`, Section 2.2.2 (`\label{NS}`, lines 362–400).
+* `Revision_new.tex`, Section 2.2.2 (`(2.21)`, lines 370–408).
 
 ## Formalization Notes
 
@@ -855,7 +855,8 @@ theorem exists_nonvacuous_curvedCapillaryBalance :
     ∃ (Γ dΓ : Set (Fin 3 → ℝ)) (nField nBdry : (Fin 3 → ℝ) → (Fin 3 → ℝ))
       (Ss : (Fin 3 → ℝ) → Matrix (Fin 3) (Fin 3) ℝ) (SL Sξ : Matrix (Fin 3) (Fin 3) ℝ)
       (_ : IsCompactOrientedC2Surface Γ dΓ nField nBdry),
-      0 < euclideanSurfaceMeasure Γ ∧ (∀ x ∈ Γ, IsInPlaneTensor (nField x) (Ss x)) ∧
+      0 < euclideanSurfaceMeasure Γ ∧
+        (∀ x ∈ Γ, meanCurvature nField x ≠ 0 ∧ Ss x ≠ 0 ∧ IsInPlaneTensor (nField x) (Ss x)) ∧
         ∀ x ∈ Γ, liquidInterfaceMomentumResidual nField 0 (fun _ ↦ 0) (fun _ ↦ 0)
           (fun _ ↦ 0) Ss 0 1 0 0 SL Sξ x = 0 := by
   let a : Fin 2 → ℝ := ![-1 / 2, -1 / 2]; let b : Fin 2 → ℝ := ![1 / 2, 1 / 2]
@@ -881,7 +882,15 @@ theorem exists_nonvacuous_curvedCapillaryBalance :
       funext sphereUnitNormal_def]
     exact ((hdot.sqrt hpos.ne').inv (Real.sqrt_pos.mpr hpos).ne').smul differentiableAt_id
   refine ⟨Γ, _, sphereUnitNormal, _, Ss, SL, 0, hS, hS.euclideanSurfaceMeasure_pos,
-    fun x hx ↦ (isInPlaneTensor_tangentProj (hS.isUnitNormal_on_surface x hx)).neg, fun x hx ↦ ?_⟩
+    fun x hx ↦ ⟨?_, ?_, (isInPlaneTensor_tangentProj (hS.isUnitNormal_on_surface x hx)).neg⟩,
+    fun x hx ↦ ?_⟩
+  · rw [meanCurvature_sphereUnitNormal_of_isUnitNormal (hu x hx)]; norm_num
+  · intro hzero
+    have htr := congrArg Matrix.trace hzero
+    rw [show Ss x = -tangentProj (sphereUnitNormal x) from rfl, Matrix.trace_neg,
+      TangentialCalculus.trace_tangentProj_eq_two (hS.isUnitNormal_on_surface x hx),
+      Matrix.trace_zero] at htr
+    norm_num at htr
   rw [liquidInterfaceMomentumResidual_capillary_iff (fun _ ↦ rfl),
     show Ss = fun y ↦ -tangentProj (sphereUnitNormal y) from rfl, tensorSurfaceDiv_neg,
     TangentialCalculus.tensorSurfaceDiv_tangentProj
@@ -895,13 +904,15 @@ theorem exists_nonvacuous_curvedCapillaryBalance :
 theorem exists_ne_bulkMomentumResidual_of_not_div_eq_zero :
     ∃ (ρ : ℝ) (dtv : Fin 3 → ℝ) (v : (Fin 3 → ℝ) → (Fin 3 → ℝ))
       (S : (Fin 3 → ℝ) → Matrix (Fin 3) (Fin 3) ℝ) (x : Fin 3 → ℝ),
-      bulkMomentumResidual ρ dtv v S x ≠
-        ρ • (dtv + convectiveDerivVec v x) - ambientDivTensor S x := by
-  refine ⟨1, 0, fun y ↦ y, fun _ ↦ 0, ![1, 0, 0], ?_⟩
-  intro hbad
-  have h0 := congrFun hbad 0
+      DifferentiableAt ℝ v x ∧ DifferentiableAt ℝ S x ∧ ambientDivVec v x ≠ 0 ∧
+        bulkMomentumResidual ρ dtv v S x ≠
+          ρ • (dtv + convectiveDerivVec v x) - ambientDivTensor S x := by
   have hid_div : ambientDivVec (fun y : Fin 3 → ℝ ↦ y) ![1, 0, 0] = 3 := by
     rw [ambientDivVec_def, ambientJacobian_id]; simp [Matrix.trace]
+  refine ⟨1, 0, fun y ↦ y, fun _ ↦ 0, ![1, 0, 0], differentiableAt_id,
+    differentiableAt_const _, by rw [hid_div]; norm_num, ?_⟩
+  intro hbad
+  have h0 := congrFun hbad 0
   have hLHS : bulkMomentumResidual 1 0 (fun y ↦ y) (fun _ ↦ 0) ![1, 0, 0] 0 = 4 := by
     have hid : DifferentiableAt ℝ (fun y : Fin 3 → ℝ ↦ y) ![1, 0, 0] := differentiableAt_id
     have hvv := differentiableAt_vecMulVec hid hid

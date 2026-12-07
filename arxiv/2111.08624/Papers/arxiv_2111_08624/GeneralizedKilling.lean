@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Antonios Mitsopoulos, Michael Tsamparlis,
-   "Integrable time-dependent central potentials", arXiv:2111.08624 (v1),
+   "Integrable time-dependent central potentials", arXiv:2111.08624 (v2),
    https://arxiv.org/abs/2111.08624, DOI: https://doi.org/10.1016/j.physleta.2021.127825.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -22,7 +22,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 # Generalized Killing Equations and Inverse Noether Correspondence
 
 Formalization of the Appendix (`con.mot.subsec.killing.2`) and inverse Noether correspondence
-(`NP.2`, `NP.4`) of `arXiv:2111.08624v1`:
+(`NP.2`, `NP.4`) of `arXiv:2111.08624v2`:
 
 1. Generalized Noether condition (`app.1`) and its exact equivalence with the generalized Killing
    equations (`con.mot.eq.kil3`, `con.mot.eq.kil4`) via acceleration-independence

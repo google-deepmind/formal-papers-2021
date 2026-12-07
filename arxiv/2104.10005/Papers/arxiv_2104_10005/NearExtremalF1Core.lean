@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Vojtech Dvorak, Ohad Klein, "Probability
-   Mass of Rademacher Sums Beyond One Standard Deviation", arXiv:2104.10005v2,
+   Mass of Rademacher Sums Beyond One Standard Deviation", arXiv:2104.10005v4,
    https://arxiv.org/abs/2104.10005, DOI: https://doi.org/10.1137/21m1428212. Original paper
    copyright (c) 2022 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -20,7 +20,7 @@ import Mathlib.Tactic
 # Near-Extremal `7 / 64` Analysis: Proposition 6.1 and Family `F₁` Core
 
 This module formalizes the DP-independent core arguments of Section 6 and Section 6.1 of
-`arXiv:2104.10005v2` under standard Lean axioms:
+`arXiv:2104.10005v4` under standard Lean axioms:
 
 - **Central binomial and stopped-walk reflection helpers**: `choose_two_mul_div_four_pow_le`,
   `choose_half_div_two_pow_le`, and `half_stoppedSuccessProb_le_cubeProb_abs_ge`.

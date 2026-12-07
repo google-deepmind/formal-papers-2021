@@ -1,5 +1,7 @@
 # Multi-cell NOMA: Coherent Reconfigurable Intelligent Surfaces Model With Stochastic Geometry (`arXiv:2103.02450v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a Lean 4 formalization of `arXiv:2103.02450v1` (*Multi-cell NOMA: Coherent
 Reconfigurable Intelligent Surfaces Model With Stochastic Geometry* by Chao Zhang, Wenqiang Yi,
 Yuanwei Liu, and Qiang Wang) proved under standard Lean axioms (`propext`, `Classical.choice`,
@@ -9,7 +11,7 @@ the canonical `PaperLib.Probability.Distributions.Rayleigh` probability measure,
 analytic continuation of ${}_2F_1$, together with a Case-1 repair and counterexample for the
 duplicate-$s$ typo in Lemma 2 (``, Eq. (21)) and a Case-2 divergence/pole
 refutation for Corollary 2 (``, Eq. (25)) at $\alpha_t = 2$ (see
-`## Refuted Key Results` and `## Formalization Notes` below).
+`## Formalization Notes` below).
 
 ---
 
@@ -37,40 +39,6 @@ refutation for Corollary 2 (``, Eq. (25)) at $\alpha_t = 2$ (see
 - **Non-Endorsement Notice**: Nothing in this formalization constitutes or implies permission to
   assert or imply that the original authors or licensor endorse, sponsor, or are affiliated with
   this adapted work.
-
----
-
-## Refuted Key Results
-
-- **Corollary 2 (``, Eq. (25), `double.tex:291–297`, `arXiv:2103.02450v1`)** —
-  disproved under standard Lean axioms by
-  `Papers.arxiv_2103_02450.corollary2_alpha_two_not_tendsto_closed_form`
-  (`PerformanceEvaluation.lean`),
-  `Papers.arxiv_2103_02450.not_exists_tendsto_xiBig1_alpha_two` (`PerformanceEvaluation.lean`),
-  and `Papers.arxiv_2103_02450.not_ae_exteriorPowerLawShotNoise_alpha_two_lt_top`
-  (`InterferenceLaplace.lean`), with standing-hypothesis non-vacuity witness
-  `Papers.arxiv_2103_02450.exists_hppp_model_witness` (`PerformanceEvaluation.lean`) and
-  supporting divergence/limit theorems
-  `Papers.arxiv_2103_02450.lintegral_pgfl_alpha_two_eq_top`,
-  `Papers.arxiv_2103_02450.tendsto_gaussHypergeometricPfaff_alpha_two`,
-  `Papers.arxiv_2103_02450.exteriorShotNoise_laplace_alpha_two_eq_zero`,
-  `Papers.arxiv_2103_02450.ae_exteriorPowerLawShotNoise_alpha_two_eq_top`,
-  `Papers.arxiv_2103_02450.tendsto_xiBig1_alpha_two_atTop`, and
-  `Papers.arxiv_2103_02450.tendsto_coverageProbTypical_alpha_two_zero`.
-  Corollary 2 substitutes $\alpha_t = 2$ into Theorem 2's coverage formula to obtain
-  $P_{\mathrm{cov}, t} = \sum_{k=1}^a (-1)^{k+1} \binom{a}{k} \frac{\pi \lambda_b}{\Xi_1 + \Xi_2}$.
-  While the radial integral evaluation $\int_0^\infty x e^{-\Xi_2 x^2} e^{-\Xi_1 x^2}\,dx =
-  \frac{1}{2(\Xi_1 + \Xi_2)}$ holds for any finite coefficients with $\Xi_1 + \Xi_2 > 0$
-  (`Papers.arxiv_2103_02450.typicalCoverageIntegralI1_two`,
-  `Papers.arxiv_2103_02450.coverageProbTypicalFromCoeff_alpha_two`), in the paper's 2-D HPPP
-  model $\alpha_t = 2$ causes the exterior power-law shot noise to diverge to $+\infty$ almost
-  surely, the interference Laplace transform to vanish identically, and the hypergeometric
-  parameter $c = 1 - 2/\alpha_t$ in $\Xi_1$ to hit the pole $c = 0$ so that $\Xi_1(\alpha_t)$ has
-  no finite real limit and $P_{\mathrm{cov}, t}(\alpha_t) \to 0$ as $\alpha_t \to 2^+$, refuting
-  convergence to any positive finite-coefficient closed form $\pi \lambda_b / (\Xi_1 + \Xi_2)$.
-  No subsequent results depend on refuted Corollary 2 (``): Corollary 3 evaluates
-  $\alpha_t = 4$, Theorem 3 analyzes the connected user, and Section V evaluates
-  $\alpha_c = \alpha_t = 4$, all of which are formalized in full.
 
 ---
 
@@ -125,7 +93,8 @@ formalization.
 
 - **Source location**: `double.tex:291–297` (Section IV-B, Corollary 2, ``,
   Eq. (25)), in version `arXiv:2103.02450v1`.
-- **Printed statement**: Corollary 2 states that when $\alpha_t = 2$,
+- **Printed statement**: Corollary 2 substitutes $\alpha_t = 2$ into Theorem 2's coverage formula to
+  obtain
   $$P_{\mathrm{cov}, t} = \sum_{k=1}^a (-1)^{k+1} \binom{a}{k} \frac{\pi \lambda_b}{\Xi_1 + \Xi_2},$$
   citing Prudnikov–Brychkov–Marichev Eq. [2.3.3.1] for the radial integral $I_1$.
 - **Note**: Substituting $\alpha_t = 2$ into Theorem 2's coefficient $\Xi_1$ (`double.tex` lines
@@ -133,8 +102,14 @@ formalization.
   $c = 1 - 2/2 = 0$, a pole of the Gauss hypergeometric function whenever $N > 0$ and $u > 0$.
   Geometrically, in a 2-D homogeneous Poisson point process on $\mathbb{R}^2$, the exterior
   power-law shot noise with path-loss exponent $\alpha = 2$ diverges almost surely to $+\infty$
-  because $\int_{r_0}^\infty \bigl(1 - (1 + \tilde{s} y^{-2})^{-N}\bigr) y\,dy = +\infty$.
-- **Formalized refutation and valid radial integral**:
+  because $\int_{r_0}^\infty \bigl(1 - (1 + \tilde{s} y^{-2})^{-N}\bigr) y\,dy = +\infty$, causing the
+  interference Laplace transform to vanish identically, $\Xi_1(\alpha_t)$ to have no finite real
+  limit, and $P_{\mathrm{cov}, t}(\alpha_t) \to 0$ as $\alpha_t \to 2^+$, so the literal statement
+  does not converge to any positive finite-coefficient closed form $\pi \lambda_b / (\Xi_1 + \Xi_2)$.
+  No subsequent results depend on Corollary 2 (``): Corollary 3 evaluates $\alpha_t = 4$, Theorem 3
+  analyzes the connected user, and Section V evaluates $\alpha_c = \alpha_t = 4$, all of which are
+  formalized in full.
+- **Formalized counterexample, non-vacuity witness, and valid radial integral**:
   - `Papers.arxiv_2103_02450.lintegral_pgfl_alpha_two_eq_top` and
     `Papers.arxiv_2103_02450.tendsto_gaussHypergeometricPfaff_alpha_two` (`PgflHypergeometric.lean`)
     prove divergence of the $\alpha = 2$ PGFL radial integral and pole divergence of
@@ -151,10 +126,15 @@ formalization.
     `Papers.arxiv_2103_02450.corollary2_alpha_two_not_tendsto_closed_form`
     (`PerformanceEvaluation.lean`) prove $\Xi_1(\alpha_t) \to +\infty$ (no finite real limit) and
     `coverageProbTypical` $\to 0$ as $\alpha_t \to 2^+$ for all valid positive parameter tuples,
-    refuting convergence to any positive finite-coefficient Corollary 2 closed form.
-  - The valid radial integral evaluation for finite coefficients $\Xi_1 + \Xi_2 > 0$ is proved in
+    negating convergence to any positive finite-coefficient Corollary 2 closed form, with
+    standing-hypothesis non-vacuity witness `Papers.arxiv_2103_02450.exists_hppp_model_witness`
+    (`PerformanceEvaluation.lean`).
+  - While the radial integral evaluation
+    $\int_0^\infty x e^{-\Xi_2 x^2} e^{-\Xi_1 x^2}\,dx = \frac{1}{2(\Xi_1 + \Xi_2)}$ holds for any
+    finite coefficients with $\Xi_1 + \Xi_2 > 0$, as proved in
     `Papers.arxiv_2103_02450.typicalCoverageIntegralI1_two` and
-    `Papers.arxiv_2103_02450.coverageProbTypicalFromCoeff_alpha_two`.
+    `Papers.arxiv_2103_02450.coverageProbTypicalFromCoeff_alpha_two`, the 2-D HPPP model at
+    $\alpha_t = 2$ does not produce finite $\Xi_1$.
 
 ### 3. Paper-Stated Approximations and Numerical/Simulation Figures
 
@@ -303,7 +283,7 @@ The formalization is organized across five modules re-exported by `Papers/arxiv_
 | Lemma 1 (``, Eq. (20)) & Appendix B (Eqs. (B.1)–(B.3)) | Section IV-A, lines 240–250; Appendix B, lines 399–409 | `exteriorPowerLawShotNoise`, `IsPoissonRandomMeasure.lintegral_expNeg_exteriorPowerLawShotNoise`, `xi1`, `xi2`, `interferenceLaplaceI2`, `interferenceLaplaceI3`, `interferenceLaplaceTypical`, `interferenceLaplaceTypical_eq_pgfl`, `interferenceLaplaceTypical_eq_hppp_laplace` | `InterferenceLaplace` | Verified | Derived globally from marked 2-D HPPP PGFL without unit-disk restrictions | Standard Lean axioms |
 | Lemma 2 (``, Eq. (21)) | Section IV-A, lines 255–263 | `xi3`, `xi3Paper`, `interferenceLaplaceConnected`, `interferenceLaplaceConnected_eq_pgfl`, `interferenceLaplaceConnected_eq_hppp_laplace`, `lemma2_literal_double_s_ne_pgfl` | `InterferenceLaplace` | Verified (repaired) | Case-1 repair of duplicate-$s$ typo in $\xi_3$ with counterexample (`## Formalization Notes`) | Standard Lean axioms |
 | Theorem 2 (``, Eqs. (18), (22)–(24)) & Section V upper bound | Section IV, lines 231, 269–289; Section V, line 356 | `etaTypical`, `alzerGammaCdfApprox`, `one_sub_fadingPowerGammaCdf_le_one_sub_alzerGammaCdfApprox`, `xiBig1`, `xiBig2`, `typicalCoverageIntegralI1`, `coverageProbTypical`, `coverageProbTypical_eq_expected_conditional`, `coverageProbTypical_true_le_alzer`, `coverageProbTypical_exact_at_one` | `PerformanceEvaluation` | Verified | End-to-end probabilistic Alzer upper bound via `PaperLib.Analysis.SpecialFunctions.AlzerGammaInequality` | Standard Lean axioms |
-| Corollary 2 (``, Eq. (25)) | Section IV-B, lines 291–297 | `typicalCoverageIntegralI1_two`, `coverageProbTypicalFromCoeff_alpha_two`, `lintegral_pgfl_alpha_two_eq_top`, `tendsto_gaussHypergeometricPfaff_alpha_two`, `exteriorShotNoise_laplace_alpha_two_eq_zero`, `ae_exteriorPowerLawShotNoise_alpha_two_eq_top`, `not_ae_exteriorPowerLawShotNoise_alpha_two_lt_top`, `tendsto_xiBig1_alpha_two_atTop`, `not_exists_tendsto_xiBig1_alpha_two`, `tendsto_coverageProbTypical_alpha_two_zero`, `corollary2_alpha_two_not_tendsto_closed_form` | `PgflHypergeometric`, `InterferenceLaplace`, `PerformanceEvaluation` | Refuted (Case 2) | Valid finite-coefficient radial integral proved; $\alpha_t = 2$ hits $c = 0$ pole and almost-sure 2-D shot-noise divergence (`## Refuted Key Results`) | Standard Lean axioms |
+| Corollary 2 (``, Eq. (25)) | Section IV-B, lines 291–297 | `typicalCoverageIntegralI1_two`, `coverageProbTypicalFromCoeff_alpha_two`, `lintegral_pgfl_alpha_two_eq_top`, `tendsto_gaussHypergeometricPfaff_alpha_two`, `exteriorShotNoise_laplace_alpha_two_eq_zero`, `ae_exteriorPowerLawShotNoise_alpha_two_eq_top`, `not_ae_exteriorPowerLawShotNoise_alpha_two_lt_top`, `tendsto_xiBig1_alpha_two_atTop`, `not_exists_tendsto_xiBig1_alpha_two`, `tendsto_coverageProbTypical_alpha_two_zero`, `corollary2_alpha_two_not_tendsto_closed_form` | `PgflHypergeometric`, `InterferenceLaplace`, `PerformanceEvaluation` | Refuted (Case 2) | Valid finite-coefficient radial integral proved; $\alpha_t = 2$ hits $c = 0$ pole and almost-sure 2-D shot-noise divergence (`## Formalization Notes`) | Standard Lean axioms |
 | Corollary 3 (``, Eq. (26)) | Section IV-B, lines 299–305 | `typicalCoverageIntegralI1_four`, `coverageProbTypical_alpha_four` | `PerformanceEvaluation` | Verified | Closed-form evaluation for $\alpha_t = 4$ in terms of `TauCeti.Real.erfc` | Standard Lean axioms |
 | Theorem 3 (``, Eqs. (19), (27)) | Section IV, lines 232, 307–318 | `etaConnected`, `xiBig3`, `xiBig4`, `coverageProbConnected`, `coverageProbConnected_eq_noise_mul_laplace`, `coverageProbConnected_eq_hppp_prob` | `PerformanceEvaluation` | Verified | End-to-end probabilistic derivation from `sinrConnected`, `expMeasure 1`, and marked 2-D HPPP | Standard Lean axioms |
 | Section V benchmark & joint model non-vacuity | Section V, line 324 | `sectionV_benchmark_joint_hypotheses`, `large_threshold_regime_joint_hypotheses`, `exists_hppp_model_witness` | `PerformanceEvaluation` | Verified | Joint consistency of benchmark and $u \ge 1$ regimes plus genuine probability-space witness | Standard Lean axioms |

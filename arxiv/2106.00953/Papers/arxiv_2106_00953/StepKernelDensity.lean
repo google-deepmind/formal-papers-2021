@@ -90,13 +90,14 @@ def stepKernelDensity2D (v : VelocityField 2) (σ dt : ℝ) (τ : UnitAddCircle)
 theorem stepKernelDensity2D_def (v : VelocityField 2) (σ dt : ℝ) (τ : UnitAddCircle) :
     stepKernelDensity2D v σ dt τ = fun x y ↦
       periodicGaussian1D (σ ^ 2 * dt) (y 0 - torusStepDet2D v dt τ x 0) *
-        periodicGaussian1D (σ ^ 2 * dt) (y 1 - torusStepDet2D v dt τ x 1) := by
-  rfl
+        periodicGaussian1D (σ ^ 2 * dt) (y 1 - torusStepDet2D v dt τ x 1) :=
+  by rfl
 
 /-- Nonnegativity of `stepKernelDensity2D`. -/
 @[simp] theorem stepKernelDensity2D_nonneg (v : VelocityField 2) (σ dt : ℝ) (τ : UnitAddCircle)
-    (x y : UnitAddTorus (Fin 2)) : 0 ≤ stepKernelDensity2D v σ dt τ x y :=
-  mul_nonneg (periodicGaussian1D_nonneg _ _) (periodicGaussian1D_nonneg _ _)
+    (x y : UnitAddTorus (Fin 2)) : 0 ≤ stepKernelDensity2D v σ dt τ x y := by
+  rw [stepKernelDensity2D_def v]
+  exact mul_nonneg (periodicGaussian1D_nonneg _ _) (periodicGaussian1D_nonneg _ _)
 
 /-- Explicit uniform positive lower bound on `stepKernelDensity2D` when `σ ≠ 0` and `0 < dt`. -/
 theorem stepKernelDensity2D_ge (v : VelocityField 2) {σ dt : ℝ} (hσ : σ ≠ 0) (hdt : 0 < dt)
@@ -367,8 +368,7 @@ def multiStepKernelDensity2D (v : VelocityField 2) (σ dt : ℝ) (τ : UnitAddCi
 
 /-- Unfolding of `multiStepKernelDensity2D` at step `1`. -/
 @[simp] theorem multiStepKernelDensity2D_one (v : VelocityField 2) (σ dt : ℝ) (τ : UnitAddCircle) :
-    multiStepKernelDensity2D v σ dt τ 1 = stepKernelDensity2D v σ dt τ := by
-  rfl
+    multiStepKernelDensity2D v σ dt τ 1 = stepKernelDensity2D v σ dt τ := by rfl
 
 /-- Chapman–Kolmogorov recursion of `multiStepKernelDensity2D` for `k + 2` steps. -/
 theorem multiStepKernelDensity2D_succ_succ (v : VelocityField 2) (σ dt : ℝ) (τ : UnitAddCircle)
@@ -376,8 +376,8 @@ theorem multiStepKernelDensity2D_succ_succ (v : VelocityField 2) (σ dt : ℝ) (
     multiStepKernelDensity2D v σ dt τ (k + 2) x z =
       ∫ y : UnitAddTorus (Fin 2),
         multiStepKernelDensity2D v σ dt τ (k + 1) x y *
-          stepKernelDensity2D v σ dt (τ + (((k + 1 : ℕ) : ℝ) * dt : UnitAddCircle)) y z := by
-  rfl
+          stepKernelDensity2D v σ dt (τ + (((k + 1 : ℕ) : ℝ) * dt : UnitAddCircle)) y z :=
+  by rfl
 
 /-- Nonnegativity of `multiStepKernelDensity2D`. -/
 @[simp] theorem multiStepKernelDensity2D_nonneg (v : VelocityField 2) (σ dt : ℝ)
@@ -624,8 +624,7 @@ def periodKernelDensity2D (v : VelocityField 2) (σ : ℝ) (N : ℕ) (τ : UnitA
 
 /-- Definitional unfolding of `periodKernelDensity2D`. -/
 theorem periodKernelDensity2D_def (v : VelocityField 2) (σ : ℝ) (N : ℕ) (τ : UnitAddCircle) :
-    periodKernelDensity2D v σ N τ = multiStepKernelDensity2D v σ (1 / (N : ℝ)) τ N := by
-  rfl
+    periodKernelDensity2D v σ N τ = multiStepKernelDensity2D v σ (1 / (N : ℝ)) τ N := by rfl
 
 /-- Nonnegativity of `periodKernelDensity2D`. -/
 @[simp] theorem periodKernelDensity2D_nonneg (v : VelocityField 2) (σ : ℝ) (N : ℕ)

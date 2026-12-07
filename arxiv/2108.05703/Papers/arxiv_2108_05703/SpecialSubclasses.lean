@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mukund Madhav Mishra and Rachna Aggarwal, "Group of isometries of the Hilbert ball equipped with
-the Caratheodory metric", arXiv:2108.05703 (v1), https://arxiv.org/abs/2108.05703. Original paper
+the Caratheodory metric", arXiv:2108.05703 (v2), https://arxiv.org/abs/2108.05703. Original paper
 copyright (c) 2021 Mukund Madhav Mishra and Rachna Aggarwal, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/, legalcode:
 https://creativecommons.org/licenses/by/4.0/legalcode), provided without warranties (Section 5).
@@ -21,7 +21,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 This module formalizes the reducing-subspace decompositions and spectral characterizations of
 special subclasses of the Pontryagin isometry group `G` (`kreinIsometryGroup H`) from Section 3
 (lines 179–340) of Mukund Madhav Mishra and Rachna Aggarwal, *"Group of isometries of Hilbert ball
-equipped with the Carathéodory metric"*, `arXiv:2108.05703v1`.
+equipped with the Carathéodory metric"*, `arXiv:2108.05703v2`.
 
 ## Main declarations
 
@@ -39,7 +39,7 @@ equipped with the Carathéodory metric"*, `arXiv:2108.05703v1`.
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2108.05703v1`, Section 3, lines 179–340):
+From `main.tex` (`arXiv:2108.05703v2`, Section 3, lines 179–340):
 * Proposition 3.3 (lines 179–207): `kreinSpanSubspace`,
   `isReducing_kreinSpanSubspace_kreinCanonical_iff`.
 * Proposition 3.5 (lines 237–263): `kreinSubspaceLift`,
@@ -49,7 +49,7 @@ From `main.tex` (`arXiv:2108.05703v1`, Section 3, lines 179–340):
 
 ## Formalization Notes
 
-In `arXiv:2108.05703v1`, Proposition 3.5 (lines 237–263), the hypothesis assumes only that the
+In `arXiv:2108.05703v2`, Proposition 3.5 (lines 237–263), the hypothesis assumes only that the
 closed subspace `K ⊆ H` containing `ξ` is invariant under `U`, and concludes that `T` decomposes
 `H ⊕ ℂ` into `K ⊕ ℂ` and `(K ⊕ ℂ)⊥` via `T(y, 0) = (U(y), 0) ∈ (K ⊕ ℂ)⊥` for `y ∈ K⊥`. In
 infinite dimensions, a closed `U`-invariant subspace of a unitary operator `U` need not reduce `U`:
@@ -226,7 +226,7 @@ theorem coe_kreinOrthLinearIsometryEquiv (K : Submodule ℂ H) (y : Kᗮ) :
     (kreinOrthLinearIsometryEquiv K y : WithLp 2 (H × ℂ)) = WithLp.toLp 2 ((y : H), 0) := by
   rfl
 
-/-- **Proposition 3.5 (`arXiv:2108.05703v1`, repaired)**: if `K` is a subspace of `H` containing
+/-- **Proposition 3.5 (`arXiv:2108.05703v2`, repaired)**: if `K` is a subspace of `H` containing
 `ξ` that reduces `U` (invariant under both `U` and `U*`), then `T = kreinCanonical θ U ξ` leaves
 both `kreinSubspaceLift K` and `(kreinSubspaceLift K)ᗮ` invariant and acts on
 `(kreinSubspaceLift K)ᗮ` as `e^{iθ} U|_{Kᗮ}`. -/
@@ -433,7 +433,7 @@ theorem isClosed_kreinSpanSubspace (ξ : H) :
   have := finiteDimensional_kreinSpanSubspace ξ
   Submodule.isClosed_of_finiteDimensional _
 
-/-- **Proposition 3.3 (`arXiv:2108.05703v1`)**: for `ξ ≠ 0`, `kreinCanonical θ U ξ` decomposes
+/-- **Proposition 3.3 (`arXiv:2108.05703v2`)**: for `ξ ≠ 0`, `kreinCanonical θ U ξ` decomposes
 `H ⊕ ℂ` into `⟨ξ⟩ ⊕ ℂ` and `(⟨ξ⟩ ⊕ ℂ)⊥` (with orthogonal action `e^{iθ} U|_{⟨ξ⟩⊥}`) if and only if
 `U ξ = r • ξ` for a unimodular scalar `r` (`‖r‖ = 1`). -/
 theorem isReducing_kreinSpanSubspace_kreinCanonical_iff [CompleteSpace H]
@@ -544,7 +544,7 @@ private def bilateralShiftUnitary :
       rw [hadj]
       ext x n; simp⟩
 
-/-- **Counterexample to `arXiv:2108.05703v1`, Proposition 3.5**: on `H = lp (fun _ : ℤ ↦ ℂ) 2`
+/-- **Counterexample to `arXiv:2108.05703v2`, Proposition 3.5**: on `H = lp (fun _ : ℤ ↦ ℂ) 2`
 equipped with the bilateral shift `U`, the Hardy subspace `K = {x | ∀ n < 0, x n = 0}` is a closed
 `U`-invariant subspace containing `ξ = e₀ ≠ 0`, yet `kreinOp (kreinCanonical 0 U ξ)` does not
 leave `(kreinSubspaceLift K)ᗮ` invariant (`T(e_{-1}, 0) = (e₀, 0) ∉ (K ⊕ ℂ)⊥`). -/

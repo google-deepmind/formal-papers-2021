@@ -23,7 +23,7 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
 This module formalizes Sections 6, 2, and 1 (and the homeomorphism/simple-connectivity remark
 after Proposition 4.1) of Bálint Farkas, Béla Nagy, and Szilárd Gy. Révész, *A homeomorphism
-theorem for sums of translates* (`arXiv:2112.11029v1`) under standard Lean axioms.
+theorem for sums of translates* (`arXiv:2112.11029v3`) under standard Lean axioms.
 
 ## Main declarations
 

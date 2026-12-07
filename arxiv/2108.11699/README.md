@@ -1,14 +1,16 @@
-# P$\rho$Log: A System for Rule-Based Programming (`arXiv:2108.11699v1`)
+# P$\rho$Log: A System for Rule-Based Programming (`arXiv:2108.11699v2`)
 
-Lean 4 formalization of Besik Dundua, *"P$\rho$Log: a system for rule-based programming"* (`arXiv:2108.11699v1`, DOI: `10.35011/risc.21-16`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Besik Dundua, *"P$\rho$Log: a system for rule-based programming"* (`arXiv:2108.11699v2`, DOI: `10.35011/risc.21-16`).
 
 ## Formalization Notes
 
-The notes below record two minor illustrative example discrepancies in Besik Dundua, *"P$\rho$Log: a system for rule-based programming"* (`arXiv:2108.11699v1`), together with their machine-checked Lean 4 counterexamples and repaired characterizations.
+The notes below record two minor illustrative example discrepancies in Besik Dundua, *"P$\rho$Log: a system for rule-based programming"* (`arXiv:2108.11699v2`), together with their machine-checked Lean 4 counterexamples and repaired characterizations.
 
 ### 1. Context-Function Matching Example in Section 2 (`main.tex`, p. 2, l. 102)
 
-- **Source location (`arXiv:2108.11699v1`)**: Section 2 (*"The P$\rho$Log language"*), page 2, line 102:
+- **Source location (`arXiv:2108.11699v2`)**: Section 2 (*"The P$\rho$Log language"*), page 2, line 102:
   > *"Similarly, the term `c_X(f_Y(a))` matches the term `f(a,g(a))` with the matchers `{c_X` $\mapsto$ `f(hole,g(a)), f_Y` $\mapsto$ `f}` and `{c_X` $\mapsto$ `f(a,g(hole)), f_Y` $\mapsto$ `g}`."*
 - **Note**:
   Under the definition of context application in Section 2 (p. 2, l. 96: replacing `hole` in `C` with the argument term `t`), applying a substitution $\sigma$ to the term $\mathtt{c\_X(f\_Y(a))}$ replaces the single `hole` of $\sigma(\mathtt{c\_X})$ by the compound term $\sigma(\mathtt{f\_Y})(\mathtt{a})$ rather than by the constant $\mathtt{a}$:
@@ -22,7 +24,7 @@ The notes below record two minor illustrative example discrepancies in Besik Dun
 
 ### 2. Approximation Degree in Example 3 Query 3 (`main.tex`, p. 6, ll. 235–240)
 
-- **Source location (`arXiv:2108.11699v1`)**: Section 4 (*"Examples"*), Example 3 (*"Using proximity"*), page 6, lines 235–240:
+- **Source location (`arXiv:2108.11699v2`)**: Section 4 (*"Examples"*), Example 3 (*"Using proximity"*), page 6, lines 235–240:
   > *"Due to nontransitivity of proximity relations and the fact that matching finds the first proximal pair (from the left), the order of sequence elements affects the answer. For instance, if we put `a` at the end, we get*
   > ```
   > ?(merge_all_proximals:: (b,d,b,c,a) ==> s_Ans, 0.5, Degree, Result).
@@ -47,10 +49,10 @@ The notes below record two minor illustrative example discrepancies in Besik Dun
 - **Title**: P$\rho$Log: a system for rule-based programming
 - **Author**: Besik Dundua (Kutaisi International University; Ilia Vekua Institute of Applied Mathematics, Ivane Javakhishvili Tbilisi State University)
 - **Copyright**: Copyright © 2021 Besik Dundua, retained under the Creative Commons Attribution 4.0 International license.
-- **Source**: https://arxiv.org/abs/2108.11699 (`arXiv:2108.11699v1`, published in *RISC Report Series* 21-16, 2021-08-26, DOI: https://doi.org/10.35011/risc.21-16)
+- **Source**: https://arxiv.org/abs/2108.11699 (`arXiv:2108.11699v2`, published in *RISC Report Series* 21-16, 2021-08-26, DOI: https://doi.org/10.35011/risc.21-16)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`, https://creativecommons.org/licenses/by/4.0/; full legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: The original work is provided on an "as-is" and "as-available" basis without warranties or representations of any kind, as set forth in Section 5 of the `CC BY 4.0` legal code (https://creativecommons.org/licenses/by/4.0/legalcode).
-- **Modifications / Adaptation Notice**: The Lean 4 modules under `Papers/arxiv_2108_11699/` (`Papers/arxiv_2108_11699.lean`, `Papers/arxiv_2108_11699/Language.lean`, `Papers/arxiv_2108_11699/Proximity.lean`, `Papers/arxiv_2108_11699/Strategies.lean`) together with `Papers/arxiv_2108_11699/README.md` constitute an AI-generated formalization adapted from `arXiv:2108.11699v1` by translating its mathematical definitions, operational semantics, rewriting strategies, and examples into machine-checked Lean 4 declarations and proofs. No endorsement by or affiliation with the original author or copyright holder is implied.
+- **Modifications / Adaptation Notice**: The Lean 4 modules under `Papers/arxiv_2108_11699/` (`Papers/arxiv_2108_11699.lean`, `Papers/arxiv_2108_11699/Language.lean`, `Papers/arxiv_2108_11699/Proximity.lean`, `Papers/arxiv_2108_11699/Strategies.lean`) together with `Papers/arxiv_2108_11699/README.md` constitute an AI-generated formalization adapted from `arXiv:2108.11699v2` by translating its mathematical definitions, operational semantics, rewriting strategies, and examples into machine-checked Lean 4 declarations and proofs. No endorsement by or affiliation with the original author or copyright holder is implied.
 
 ## Mathematical Scope & Verification
 
@@ -65,7 +67,7 @@ All definitions, theorems, and concrete example evaluations are proved under sta
 
 ## Section-to-Module Mapping
 
-| Source section (`arXiv:2108.11699v1`) | Lean 4 module | Key declarations (in `Papers.arxiv_2108_11699.RhoLog`) |
+| Source section (`arXiv:2108.11699v2`) | Lean 4 module | Key declarations (in `Papers.arxiv_2108_11699.RhoLog`) |
 |:--- |:--- |:--- |
 | Section 1: *Brief overview* (pp. 1–2) | `Papers/arxiv_2108_11699.lean` | Architectural overview and exports |
 | Section 2: *The P$\rho$Log language* (p. 2) | `Papers/arxiv_2108_11699/Language.lean` | `FHead`, `Term`, `SeqItem`, `RawSeq`, `RawSeqEquiv`, `rawSeqEquiv_iff_flatten_eq`, `Term.holeCount`, `Term.IsHoleFree`, `Term.IsContext`, `IsHoleFreeSeq`, `Term.applyCtx`, `Term.holeCount_applyCtx`, `Subst`, `Subst.applyTerm`, `Subst.applySeq`, `Subst.applyTerm_applyCtx`, `Subst.holeCount_applyTerm`, `Term.IsGround`, `IsGroundSeq`, `IsSeqMatcher`, `IsTermMatcher`, `isSeqMatcher_patSeqMatch_targetSeqMatch_iff`, `applyCtx_symApp_eq_targetCtxMatch_iff`, `applyCtx_symConst_eq_targetCtxMatch_iff`, `ConstrainedVar`, `IsWellConstrained`, `RhoAtom`, `RhoLiteral`, `RhoClause` |

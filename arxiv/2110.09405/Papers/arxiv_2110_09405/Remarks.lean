@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Viswanathan Ramachandran, Gabriele Liga,
    Astrid Barreiro, Alex Alvarado, "Capacity Region Bounds for the K user Dispersive Nonlinear
-   Optical WDM Channel with Peak Power Constraints", arXiv:2110.09405 (v1),
+   Optical WDM Channel with Peak Power Constraints", arXiv:2110.09405 (v3),
    https://arxiv.org/abs/2110.09405. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 # Paper Remarks, TIN Baseline, Non-Energy Conservation, and PSK Interferers
 
 Formalization of the structural remarks and analytical baseline comparisons of Ramachandran, Liga,
-Barreiro, and Alvarado (`arXiv:2110.09405v1`), in Lean with standard axioms
+Barreiro, and Alvarado (`arXiv:2110.09405v3`), in Lean with standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`):
 
 - **Remark 3** (Section II-B, scalar collapse for $K = 1$): `interfererSet_numUsers_one`,
@@ -45,7 +45,7 @@ Barreiro, and Alvarado (`arXiv:2110.09405v1`), in Lean with standard axioms
 
 ## Source correspondence
 
-From `arxiv.tex` (`arXiv:2110.09405v1`):
+From `arxiv.tex` (`arXiv:2110.09405v3`):
 - Sec. II-A / Sec. IV non-energy-preserving property and Fig. 6/8 curves:
   `normSq_wdmSignalOutput_ge`, `normSq_wdmSignalOutput_gt`,
   `naiveLinearUpperBound_le_upperBoundRate`, `zeroInterfererLowerBound_le_lowerBoundRate`.

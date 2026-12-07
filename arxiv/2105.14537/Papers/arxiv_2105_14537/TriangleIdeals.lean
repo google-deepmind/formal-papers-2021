@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -16,8 +16,8 @@ import Mathlib.Tactic
 /-!
 # Triangle Ideals ($\lideal$-Sets) and Farey Boundary Paths
 
-Formalization of Section 4 (``, ``--``) of Shai Haran,
-*Meditations on the Farey Fractal* (`arXiv:2105.14537v1`).
+Formalization of Section 4 (Definition 4.2, (4.3)--(4.9)) of Shai Haran,
+*Meditations on the Farey Fractal* (`arXiv:2105.14537v2`).
 
 ## Main declarations
 
@@ -38,17 +38,17 @@ Formalization of Section 4 (``, ``--``) of Shai Haran,
 
 ## Source correspondence
 
-- ``: `Papers.arxiv_2105_14537.IdealSet`,
+- Definition 4.2: `Papers.arxiv_2105_14537.IdealSet`,
   `Papers.arxiv_2105_14537.IdealSet.closed_mother`.
-- ``: `Papers.arxiv_2105_14537.IdealSet.instDistribLattice`,
+- Equation (4.3): `Papers.arxiv_2105_14537.IdealSet.instDistribLattice`,
   `Papers.arxiv_2105_14537.IdealSet.instOrderBot`.
-- ``: `Papers.arxiv_2105_14537.IdealSet.m`.
-- ``--``: `Papers.arxiv_2105_14537.IdealSet.rootPathIdeal`,
+- Equation (4.4): `Papers.arxiv_2105_14537.IdealSet.m`.
+- Equations (4.5)--(4.6): `Papers.arxiv_2105_14537.IdealSet.rootPathIdeal`,
   `Papers.arxiv_2105_14537.IdealSet.rootPathIdeal_inter`,
   `Papers.arxiv_2105_14537.IdealSet.rootPathIdeal_le_iff`.
-- ``: `Papers.arxiv_2105_14537.IdealSet.maxSet`,
+- Equation (4.7): `Papers.arxiv_2105_14537.IdealSet.maxSet`,
   `Papers.arxiv_2105_14537.IdealSet.eq_biUnion_maxSet`.
-- ``--``: `Papers.arxiv_2105_14537.IdealSet.sortedList`,
+- Equations (4.8)--(4.9): `Papers.arxiv_2105_14537.IdealSet.sortedList`,
   `Papers.arxiv_2105_14537.IdealSet.vertex`,
   `Papers.arxiv_2105_14537.IdealSet.isFareyEdge_vertex`,
   `Papers.arxiv_2105_14537.IdealSet.boundaryEdges`,
@@ -59,13 +59,13 @@ Formalization of Section 4 (``, ``--``) of Shai Haran,
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_14537
 
 /-! ### Part 1: $\lideal$-Sets (`IdealSet`), Lattice Operations, and Maximal Leaves -/
 
-/-- A $\lideal$-set $c \in \mathcal{C}$ (``): a finite subset of
+/-- A $\lideal$-set $c \in \mathcal{C}$ (Definition 4.2): a finite subset of
 $\underline{\mathbb{Q}}^+$ downward closed under the Stern--Brocot tree partial order
 $\unlhd$. -/
 @[ext]
@@ -76,7 +76,7 @@ structure IdealSet where
   closed_tree : ∀ {u v : PosRatPair}, v ∈ carrier → u.TreeLE v → u ∈ carrier
   deriving DecidableEq
 
-/-- A polygonal Farey path from $\underline{0}$ to $\underline{\infty}$ (``):
+/-- A polygonal Farey path from $\underline{0}$ to $\underline{\infty}$ ((4.9)):
 a nonempty chain $[v_0, v_1, \dots, v_m]$ in $\mathcal{G}_0$ with $v_0 = \underline{0}$,
 $v_m = \underline{\infty}$, and every consecutive pair an oriented Farey edge. -/
 @[ext]
@@ -102,24 +102,24 @@ instance instSetLike : SetLike IdealSet PosRatPair where
 @[simp, grind =] lemma mem_carrier {c : IdealSet} {v : PosRatPair} :
     v ∈ c.carrier ↔ v ∈ c := Iff.rfl
 
-/-- Downward closure under the mother map (``): $v \in c \implies M(v) \in c$. -/
+/-- Downward closure under the mother map (Definition 4.2): $v \in c \implies M(v) \in c$. -/
 theorem closed_mother (c : IdealSet) {v : PosRatPair} (hv : v ∈ c) : v.mother ∈ c :=
   c.closed_tree hv v.mother_treeLE
 
 /-- Cardinality $\#c$ of a $\lideal$-set $c$. -/
-def card (c : IdealSet) : ℕ := c.carrier.card
+@[expose] def card (c : IdealSet) : ℕ := c.carrier.card
 
 lemma card_def (c : IdealSet) : c.card = c.carrier.card := rfl
 
-/-- Boundary degree $m = 1 + \#c \ge 1$ (``), so $c \in \mathcal{C}_m$. -/
-def m (c : IdealSet) : ℕ := c.carrier.card + 1
+/-- Boundary degree $m = 1 + \#c \ge 1$ ((4.4)), so $c \in \mathcal{C}_m$. -/
+@[expose] def m (c : IdealSet) : ℕ := c.carrier.card + 1
 
 lemma m_def (c : IdealSet) : c.m = c.carrier.card + 1 := rfl
 
 lemma one_le_m (c : IdealSet) : 1 ≤ c.m := Nat.succ_pos _
 
 /-- Empty $\lideal$-set $\emptyset \in \mathcal{C}_1$. -/
-def empty : IdealSet where
+@[expose] def empty : IdealSet where
   carrier := ∅
   closed_tree h _ := absurd h (Finset.notMem_empty _)
 
@@ -147,7 +147,7 @@ lemma one_mem_of_nonempty {c : IdealSet} (hc : c.carrier.Nonempty) : PosRatPair.
   exact c.closed_tree hv (PosRatPair.one_treeLE v)
 
 /-- Root $\lideal$-set $\{\underline{1}\} \in \mathcal{C}_2$. -/
-def root : IdealSet where
+@[expose] def root : IdealSet where
   carrier := {PosRatPair.one}
   closed_tree {u v} hv huv := by
     rw [Finset.mem_singleton] at hv ⊢
@@ -160,7 +160,7 @@ def root : IdealSet where
 @[simp, grind =] lemma card_root : root.card = 1 := rfl
 @[simp, grind =] lemma m_root : root.m = 2 := rfl
 
-/-- Lattice intersection $c \cap c'$ of two $\lideal$-sets (``). -/
+/-- Lattice intersection $c \cap c'$ of two $\lideal$-sets ((4.3)). -/
 instance instInter : Inter IdealSet where
   inter c₁ c₂ :=
     { carrier := c₁.carrier ∩ c₂.carrier
@@ -168,7 +168,7 @@ instance instInter : Inter IdealSet where
         Finset.mem_inter.mpr ⟨c₁.closed_tree (Finset.mem_inter.mp hv).1 huv,
           c₂.closed_tree (Finset.mem_inter.mp hv).2 huv⟩ }
 
-/-- Lattice union $c \cup c'$ of two $\lideal$-sets (``). -/
+/-- Lattice union $c \cup c'$ of two $\lideal$-sets ((4.3)). -/
 instance instUnion : Union IdealSet where
   union c₁ c₂ :=
     { carrier := c₁.carrier ∪ c₂.carrier
@@ -196,7 +196,7 @@ instance instPartialOrder : PartialOrder IdealSet where
   le_trans _ _ _ := Finset.Subset.trans
   le_antisymm _ _ h₁ h₂ := IdealSet.ext (Finset.Subset.antisymm h₁ h₂)
 
-/-- Distributive lattice structure on $\mathcal{C}$ (``). -/
+/-- Distributive lattice structure on $\mathcal{C}$ ((4.3)). -/
 instance instDistribLattice : DistribLattice IdealSet where
   inf := (· ∩ ·)
   inf_le_left _ _ := Finset.inter_subset_left
@@ -221,8 +221,8 @@ instance instOrderBot : OrderBot IdealSet where
 lemma le_iff_subset {c₁ c₂ : IdealSet} : c₁ ≤ c₂ ↔ c₁.carrier ⊆ c₂.carrier := Iff.rfl
 
 /-- Principal root-path ideal $c_v = \{u \in \underline{\mathbb{Q}}^+ \mid u \unlhd v\} \in
-\mathcal{C}$ (``). -/
-noncomputable def rootPathIdeal (v : PosRatPair) : IdealSet where
+\mathcal{C}$ ((4.5)). -/
+@[expose] noncomputable def rootPathIdeal (v : PosRatPair) : IdealSet where
   carrier := v.rootPath
   closed_tree {u w} hw huw := by
     rw [PosRatPair.mem_rootPath_iff] at hw ⊢
@@ -234,7 +234,7 @@ noncomputable def rootPathIdeal (v : PosRatPair) : IdealSet where
 @[simp, grind =] lemma carrier_rootPathIdeal (v : PosRatPair) :
     (rootPathIdeal v).carrier = v.rootPath := rfl
 
-/-- Intersection of principal root-path ideals (``):
+/-- Intersection of principal root-path ideals ((4.6)):
 $c_{v_1} \cap c_{v_2} = c_{v_1 \Lambda v_2}$. -/
 theorem rootPathIdeal_inter (v₁ v₂ : PosRatPair) :
     rootPathIdeal v₁ ∩ rootPathIdeal v₂ = rootPathIdeal (v₁.treeInf v₂) := by
@@ -250,8 +250,8 @@ theorem rootPathIdeal_le_iff {v₁ v₂ : PosRatPair} :
     fun h _ hu ↦ mem_rootPathIdeal.mpr (PosRatPair.treeLE_trans (mem_rootPathIdeal.mp hu) h)⟩
 
 /-- $\lideal$-maximal elements (leaves) $c^{\max} = \{v \in c \mid v + v_+ \notin c \land
-v + v_- \notin c\}$ (``). -/
-noncomputable def maxSet (c : IdealSet) : Finset PosRatPair :=
+v + v_- \notin c\}$ ((4.7)). -/
+@[expose] noncomputable def maxSet (c : IdealSet) : Finset PosRatPair :=
   c.carrier.filter fun v ↦ v.upperChild ∉ c.carrier ∧ v.lowerChild ∉ c.carrier
 
 lemma maxSet_def (c : IdealSet) :
@@ -303,7 +303,7 @@ private lemma upperChild_treeLE_self (v : PosRatPair) : v.TreeLE v.upperChild :=
 private lemma lowerChild_treeLE_self (v : PosRatPair) : v.TreeLE v.lowerChild :=
   (PosRatPair.treeLE_def _ _).mpr ⟨1, PosRatPair.mother_lowerChild v⟩
 
-/-- Equivalence between `maxSet` and $\unlhd$-maximal elements of $c$ (``). -/
+/-- Equivalence between `maxSet` and $\unlhd$-maximal elements of $c$ ((4.7)). -/
 theorem mem_maxSet_iff_treeLE_maximal {c : IdealSet} {v : PosRatPair} :
     v ∈ c.maxSet ↔ v ∈ c ∧ ∀ w ∈ c, v.TreeLE w → w = v := by
   rw [mem_maxSet]
@@ -335,7 +335,7 @@ lemma maxSet_nonempty {c : IdealSet} (hc : c.carrier.Nonempty) : c.maxSet.Nonemp
       omega
     exact absurd (hmax v.lowerChild hl) hlt.not_ge
 
-/-- Decomposition of a $\lideal$-set by its maximal leaves (``):
+/-- Decomposition of a $\lideal$-set by its maximal leaves ((4.7)):
 $c = \bigcup_{v \in c^{\max}} c_v$. -/
 theorem eq_biUnion_maxSet (c : IdealSet) :
     c.carrier = c.maxSet.biUnion PosRatPair.rootPath := by
@@ -374,6 +374,7 @@ theorem eq_biUnion_maxSet (c : IdealSet) :
     exact c.closed_tree (maxSet_subset c hv) (PosRatPair.mem_rootPath_iff.mp hu)
 
 /-- Removing a maximal element $v \in c^{\max}$ yields a $\lideal$-set $c \setminus \{v\}$. -/
+@[expose]
 noncomputable def eraseMax (c : IdealSet) {v : PosRatPair} (hv : v ∈ c.maxSet) : IdealSet where
   carrier := c.carrier.erase v
   closed_tree {u w} hw huw := by
@@ -397,7 +398,7 @@ noncomputable def eraseMax (c : IdealSet) {v : PosRatPair} (hv : v ∈ c.maxSet)
 
 /-- Adding a new element $w \notin c$ whose mother already belongs to $c$ (or $w = \underline{1}$)
 yields a $\lideal$-set $c \cup \{w\}$. -/
-def insertMotherClosed (c : IdealSet) {w : PosRatPair}
+@[expose] def insertMotherClosed (c : IdealSet) {w : PosRatPair}
     (hm : w = PosRatPair.one ∨ w.mother ∈ c) : IdealSet where
   carrier := insert w c.carrier
   closed_tree {u v} hv huv := by
@@ -426,8 +427,8 @@ def insertMotherClosed (c : IdealSet) {w : PosRatPair}
 
 /-! ### Part 2: Boundary Vertices, Farey Paths, and Bijection with $\mathcal{C}$ -/
 
-/-- Strictly increasing sorted list $c_1 < \dots < c_{m-1}$ of elements of $c$ (``). -/
-def sortedList (c : IdealSet) : List PosRatPair := c.carrier.sort
+/-- Strictly increasing sorted list $c_1 < \dots < c_{m-1}$ of elements of $c$ ((4.8)). -/
+@[expose] def sortedList (c : IdealSet) : List PosRatPair := c.carrier.sort
 
 lemma sortedList_def (c : IdealSet) : c.sortedList = c.carrier.sort := rfl
 
@@ -442,8 +443,8 @@ lemma sortedLT_sortedList (c : IdealSet) : c.sortedList.SortedLT := Finset.sorte
 lemma nodup_sortedList (c : IdealSet) : c.sortedList.Nodup := (sortedLT_sortedList c).nodup
 
 /-- Full vertex list $[\underline{0}, c_1, \dots, c_{m-1}, \underline{\infty}]$ in `FareyVertex`
-(``). -/
-def vertexList (c : IdealSet) : List FareyVertex :=
+((4.9)). -/
+@[expose] def vertexList (c : IdealSet) : List FareyVertex :=
   FareyVertex.zero :: (c.sortedList.map PosRatPair.toVertex ++ [FareyVertex.infty])
 
 lemma vertexList_def (c : IdealSet) :
@@ -476,8 +477,8 @@ lemma sortedLT_vertexList (c : IdealSet) : c.vertexList.SortedLT := by
     exact FareyVertex.zero_lt_infty
 
 /-- Indexed boundary vertex $c_i \in \mathcal{G}_0$ for $i \in \mathrm{Fin}(m + 1)$
-(``--``). -/
-def vertex (c : IdealSet) (i : Fin (c.m + 1)) : FareyVertex :=
+((4.8)--(4.9)). -/
+@[expose] def vertex (c : IdealSet) (i : Fin (c.m + 1)) : FareyVertex :=
   c.vertexList[i.1]'(by rw [length_vertexList]; exact i.2)
 
 lemma vertex_def (c : IdealSet) (i : Fin (c.m + 1)) :
@@ -770,7 +771,7 @@ lemma isChain_isFareyEdge_vertexList (c : IdealSet) :
   exact aux c.card c le_rfl
 
 /-- Every consecutive boundary pair `(c_i, c_{i+1})` of a $\lideal$-set $c \in \mathcal{C}_m$
-forms an oriented Farey edge (``). -/
+forms an oriented Farey edge ((4.9)). -/
 theorem isFareyEdge_vertex (c : IdealSet) (i : Fin c.m) :
     IsFareyEdge (c.vertex i.castSucc) (c.vertex i.succ) := by
   have hchain := isChain_isFareyEdge_vertexList c
@@ -779,8 +780,8 @@ theorem isFareyEdge_vertex (c : IdealSet) (i : Fin c.m) :
   exact hchain i.1 hi
 
 /-- Oriented boundary Farey edge `[c_i, c_{i+1}]` for $i \in \mathrm{Fin}(c.m)$
-(``). -/
-def boundaryEdge (c : IdealSet) (i : Fin c.m) : FareyEdge :=
+((4.9)). -/
+@[expose] def boundaryEdge (c : IdealSet) (i : Fin c.m) : FareyEdge :=
   ⟨(c.vertex i.castSucc, c.vertex i.succ), c.isFareyEdge_vertex i⟩
 
 lemma boundaryEdge_def (c : IdealSet) (i : Fin c.m) :
@@ -793,8 +794,8 @@ lemma boundaryEdge_def (c : IdealSet) (i : Fin c.m) :
     (c.boundaryEdge i).1.2 = c.vertex i.succ := rfl
 
 /-- Ordered list $\partial c = \{[c_{i-1}, c_i]\}_{i=1}^m$ of boundary Farey edges
-(``). -/
-def boundaryEdges (c : IdealSet) : List FareyEdge :=
+((4.9)). -/
+@[expose] def boundaryEdges (c : IdealSet) : List FareyEdge :=
   (List.finRange c.m).map c.boundaryEdge
 
 lemma boundaryEdges_def (c : IdealSet) :
@@ -803,8 +804,8 @@ lemma boundaryEdges_def (c : IdealSet) :
 @[simp, grind =] lemma length_boundaryEdges (c : IdealSet) : c.boundaryEdges.length = c.m := by
   simp [boundaryEdges_def]
 
-/-- Boundary Farey path `FareyPath` associated to an `IdealSet` (``). -/
-def toFareyPath (c : IdealSet) : FareyPath where
+/-- Boundary Farey path `FareyPath` associated to an `IdealSet` ((4.9)). -/
+@[expose] def toFareyPath (c : IdealSet) : FareyPath where
   vertices := c.vertexList
   head_eq_zero := rfl
   last_eq_infty := by
@@ -1094,7 +1095,7 @@ namespace Papers.arxiv_2105_14537
 
 namespace FareyPath
 
-/-- Convert a Farey path to an `IdealSet` (``). -/
+/-- Convert a Farey path to an `IdealSet` ((4.9)). -/
 noncomputable def toIdealSet (p : FareyPath) : IdealSet :=
   (toIdealSetAux p.vertices.length p le_rfl).1
 
@@ -1105,8 +1106,8 @@ end FareyPath
 
 /-- Bijection $\mathcal{C} \simeq \{\text{Farey paths } \underline{0} \to \underline{\infty}\}$
 between $\lideal$-sets and polygonal paths in $\mathcal{G}$ from $\underline{0}$ to
-$\underline{\infty}$ (``). -/
-noncomputable def idealSetEquivFareyPath : IdealSet ≃ FareyPath where
+$\underline{\infty}$ ((4.9)). -/
+@[expose] noncomputable def idealSetEquivFareyPath : IdealSet ≃ FareyPath where
   toFun := IdealSet.toFareyPath
   invFun := FareyPath.toIdealSet
   left_inv c := by

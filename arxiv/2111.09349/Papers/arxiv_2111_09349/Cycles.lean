@@ -18,7 +18,7 @@ public import Papers.arxiv_2111_09349.PathsEnCis
 Polynomial profiles, total position counts, recurrences, and generating functions for `Cis`, `Col`,
 and `Snort` played on cycle graphs `C_n`, following Section 4.1 and Section 4.2 of *The Polynomial
 Profile of Distance Games on Paths and Cycles* (Svenja Huntemann and Lexi A. Nash,
-`arXiv:2111.09349v2`), under standard Lean axioms. Includes formal disproofs and sharp repairs for
+`arXiv:2111.09349v1`), under standard Lean axioms. Includes formal disproofs and sharp repairs for
 the `Cis` cycle recurrence and generating function numerator, as well as a check distinguishing the
 `Col` cycle proposition statement from the proof-line typo.
 -/

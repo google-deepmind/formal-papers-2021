@@ -19,10 +19,10 @@ import Mathlib.Topology.Algebra.Support
 import Papers.arxiv_2111_10741.FrequencySeries
 
 /-!
-# Dilation Operators in Besov Spaces over Local Fields (`Theorem 3.1` and `Theorem 1`)
+# Dilation Operators in Besov Spaces over Local Fields (`Theorem 3.1` and `Theorem 1.1`)
 
 This module formalizes Section 3 (`Theorem 3.1`, `main.tex` lines 555--674) and
-Introduction `Theorem 1` (`main.tex` lines 262--274) of Ashraf and Jahan (`arXiv:2111.10741`),
+Introduction `Theorem 1.1` (`main.tex` lines 262--274) of Ashraf and Jahan (`arXiv:2111.10741`),
 establishing the boundedness and growth rate of the dilation operator $(T_k f)(x) =
 f(\mathfrak{p}^{-k} x)$ on non-homogeneous Besov spaces $B_{rt}^s(K)$ over a nonarchimedean
 local field $K$ for all $0 < r, t \le \infty$, $s > \sigma_r = \max(\frac{1}{r} - 1, 0)$, and
@@ -45,18 +45,18 @@ $k \ge 1$, proved under standard Lean axioms.
   $B_{rt}^s(K)$ (`Theorem 3.1`).
 * `Papers.arxiv_2111_10741.dilationOperator_besovNorm_ofLocallyIntegrable`: specialization to
   regular distributions $u = \Lambda_f$ with $(T_k f)(x) = f(\mathfrak{p}^{-k} x)$
-  (`Theorem 1`).
+  (`Theorem 1.1`).
 
 ## Source correspondence
 
 * `main.tex` (`arXiv:2111.10741`):
   - `Section 3` (lines 577--583): `fourierDist_dilateDist`.
-  - `Section 3` (`\label{eqn4}`, lines 586--608): `lpProjFn_dilateDist`,
+  - `Section 3` (`Eq. (3.2)`, lines 586--608): `lpProjFn_dilateDist`,
     `lpProjFn_dilateDist_high`, `eLpNorm_lpProjFn_dilateDist_high`.
-  - `Section 3` (`\label{eqn7}`,
+  - `Section 3` (`Eq. (3.5)`--`Eq. (3.9)`,
     lines 610--667): `lpProjFn_dilateDist_low_ae_eq_fourierMultiplierFn`,
     `eLpNorm_lpProjFn_dilateDist_zero_le`, `eLpNorm_lpProjFn_dilateDist_succ_le`.
-  - `Section 3` (`Theorem 3.1`, lines 559--565) and `Section 1` (`Theorem 1`,
+  - `Section 3` (`Theorem 3.1`, lines 559--565) and `Section 1` (`Theorem 1.1`,
     lines 268--274): `dilationOperator_besovENorm_bound`, `dilationOperator_besovNorm_bound`,
     `dilationOperator_besovNorm_ofLocallyIntegrable`.
 
@@ -215,32 +215,19 @@ private lemma invFourierTest_dilateFn_canonicalDyadic_neg (fc : FundamentalChar 
   dsimp only
   rw [dilateFn_canonicalDyadic_neg, show (-x) * (-ξ) = x * ξ by ring]
 
-private lemma lpProjDist_zero_invFourierTestElem_eq_zero (fc : FundamentalChar K)
+private lemma lpProjDist_zero_fourierTestElem_eq_zero (fc : FundamentalChar K)
     (u : DistributionSpace K) {φ : TestSpace K}
     (hdisj : Disjoint (tsupport φ.1) (TauCeti.valuationBall K 0)) :
-    lpProjDist fc 0 u (invFourierTestElem fc φ) = 0 := by
-  rw [lpProjDist_apply]
+    lpProjDist fc 0 u (fourierTestElem fc φ) = 0 := by
+  rw [lpProjDist_apply, invFourierTestElem_fourierTestElem]
   have hzero_test : mulLocallyConstantTest
-      (TauCeti.mem_localSchwartz_iff.mp (canonicalDyadic_mem_testSpace K 0)).1
-      (invFourierTestElem fc (invFourierTestElem fc φ)) = 0 := by
+      (TauCeti.mem_localSchwartz_iff.mp (canonicalDyadic_mem_testSpace K 0)).1 φ = 0 := by
     ext ξ
-    rw [mulLocallyConstantTest_apply, coe_invFourierTestElem, coe_invFourierTestElem,
-      Submodule.coe_zero, Pi.zero_apply, canonicalDyadic_zero]
+    rw [mulLocallyConstantTest_apply, Submodule.coe_zero, Pi.zero_apply, canonicalDyadic_zero]
     by_cases hξ : ξ ∈ TauCeti.valuationBall K 0
-    · have hneg_mem : -ξ ∈ TauCeti.valuationBall K 0 := TauCeti.neg_mem_valuationBall hξ
-      have hφ_zero : φ.1 (-ξ) = 0 := image_eq_zero_of_notMem_tsupport
-        (Set.disjoint_right.mp hdisj hneg_mem)
-      have hinv_eq : invFourierTest fc (invFourierTest fc φ.1) ξ = φ.1 (-ξ) := by
-        have h1 := congrFun (fourierTest_invFourierTest fc φ.2) (-ξ)
-        rw [fourierTest_def] at h1
-        rw [invFourierTest_def]
-        convert h1 using 1
-        refine integral_congr_ae (Filter.Eventually.of_forall fun η ↦ ?_)
-        dsimp only
-        have hch : fc.χ (ξ * η) = star (fc.χ ((-ξ) * η)) := by
-          rw [← fc.isSmoothUnitary.apply_neg]; congr 1; ring
-        rw [hch]
-      rw [hinv_eq, hφ_zero, mul_zero]
+    · have hφ_zero : φ.1 ξ = 0 := image_eq_zero_of_notMem_tsupport
+        (Set.disjoint_right.mp hdisj hξ)
+      rw [hφ_zero, mul_zero]
     · rw [Set.indicator_of_notMem hξ, zero_mul]
   have hfourier_zero : fourierTestElem fc 0 = 0 := by
     ext ξ
@@ -254,7 +241,7 @@ private lemma bandLimitedLr_lpProjDist_zero (fc : FundamentalChar K) {r : ℝ≥
     BandLimitedLr fc (TauCeti.valuationBall K 0) r (lpProjDist fc 0 u) :=
   ⟨lpProjFn fc 0 u, locallyIntegrable_lpProjFn fc 0 u,
     (lpProjFn_represents_lpProjDist fc 0 u).symm, hh_lt,
-    fun _ hdisj ↦ lpProjDist_zero_invFourierTestElem_eq_zero fc u hdisj⟩
+    fun _ hdisj ↦ lpProjDist_zero_fourierTestElem_eq_zero fc u hdisj⟩
 
 /-! ### Distributional Fourier Scaling and Littlewood--Paley Scaling -/
 
@@ -390,7 +377,7 @@ theorem tsupport_dilateFn_canonicalDyadic_subset_zero {ϖ : Kˣ}
   exact hmul.trans (zpow_le_one_of_nonpos₀ hq_ge1 (by omega))
 
 omit [MeasurableSpace K] [BorelSpace K] in
-/-- Absorption identity (`\label{eqn7}`, `main.tex` line 612): for $0 \le j \le k$,
+/-- Absorption identity (`Eq. (3.5)`, `main.tex` line 612): for $0 \le j \le k$,
 $\phi_j(\mathfrak{p}^{-k} \xi) \phi_0(\xi) = \phi_j(\mathfrak{p}^{-k} \xi)$. -/
 theorem dilateFn_canonicalDyadic_mul_zero {ϖ : Kˣ}
     (hϖ : TauCeti.normalizedValuation K ϖ = .ofAdd 1) {j k : ℕ} (hjk : j ≤ k) :
@@ -405,8 +392,8 @@ theorem dilateFn_canonicalDyadic_mul_zero {ϖ : Kˣ}
         fun h ↦ hξ (tsupport_dilateFn_canonicalDyadic_subset_zero hϖ hjk h)
     rw [hzero, zero_mul]
 
-/-- Low-frequency Fourier multiplier representation (`Section 3`, `\label{eqn7}` and
-`\label{eqn11}`, `main.tex` lines 610--614 and 637--642): for $0 \le j \le k$, $u \in S'(K)$, and
+/-- Low-frequency Fourier multiplier representation (`Section 3`, `Eq. (3.5)` and
+`Eq. (3.9)`, `main.tex` lines 610--614 and 637--642): for $0 \le j \le k$, $u \in S'(K)$, and
 every truncation level $N_0 \in \mathbb{N}$,
 $$\Delta_j(T_k u) = T_k\big(T_{m_{j,k}, N_0}(\Delta_0 u)\big) \quad \text{a.e. on } K,$$
 where $m_{j,k}(\xi) = \phi_j(\mathfrak{p}^{-k} \xi)$ is
@@ -435,7 +422,7 @@ theorem lpProjFn_dilateDist_low_ae_eq_fourierMultiplierFn (fc : FundamentalChar 
     (locallyIntegrable_lpProjFn fc 0 u)
     (fun φ hdisj ↦ by
       rw [lpProjFn_represents_lpProjDist]
-      exact lpProjDist_zero_invFourierTestElem_eq_zero fc u hdisj)
+      exact lpProjDist_zero_fourierTestElem_eq_zero fc u hdisj)
     hfm_loc
   have hrep_g : ofLocallyIntegrable g hg_loc =
       invFourierDist fc
@@ -636,7 +623,7 @@ theorem lpProjFn_dilateDist_low_ae_eq_fourierMultiplierFn (fc : FundamentalChar 
   rw [map_mulLeft_localAddHaar]
   exact Measure.ae_smul_measure hae_g _
 
-/-! ### Low-Frequency $L^r(K)$ Estimates (`\label{no1}` and `\label{eqn14}`) -/
+/-! ### Low-Frequency $L^r(K)$ Estimates (`Eq. (3.7)` and `Eq. (3.11)`) -/
 
 private lemma eLpNorm_lpProjFn_zero_le_besovENorm (fc : FundamentalChar K) (s : ℝ)
     {r t : ℝ≥0∞} (ht : 0 < t) (u : DistributionSpace K) :
@@ -718,7 +705,7 @@ private lemma memSobolevH2_ofLocallyIntegrable_testSpace (fc : FundamentalChar K
 
 /-- Low-frequency $j = 0$ $L^r(K)$ estimate (`Section 3`, `main.tex`
 lines 616--635): for $0 < r, t \le \infty$, $\sigma > \frac{1}{\min(r, 1)} - \frac{1}{2}$ with
-$\sigma \ge 0$ and $\sigma - \frac{1}{2} \le s$, and $N_0, c_0$ from `Theorem 2.9` on
+$\sigma \ge 0$ and $\sigma - \frac{1}{2} \le s$, and $N_0, c_0$ from `Theorem 2.1` on
 $\Omega = \mathfrak{P}^0$,
 $$q^{-k/r} \|\Delta_0(T_k u)\|_{L^r(K)} \le c_0 q^{k(s - 1/r)} \|u\|_{B_{rt}^s(K)}$$
 for all $k \in \mathbb{N}_0$ and $u \in B_{rt}^s(K)$. -/
@@ -1026,9 +1013,9 @@ private lemma eLpNorm_count_shift_high_le {t : ℝ≥0∞} (ht : 0 < t) (k : ℕ
           rw [Finset.sum_image hinj]
       _ ≤ ∑' l : ℕ, a l ^ t.toReal := sum_le_tsum _
 
-/-! ### Main Theorems (`Theorem 3.1`, and `Theorem 1`) -/
+/-! ### Main Theorems (`Theorem 3.1`, and `Theorem 1.1`) -/
 
-/-- **Theorem 3.1 (`\label{thm2}`, `main.tex` lines 559--565, extended-real Besov norm)**:
+/-- **Theorem 3.1 (`main.tex` lines 559--565, extended-real Besov norm)**:
 for every $0 < r, t \le \infty$, $s > \sigma_r = \max(\frac{1}{r} - 1, 0)$, and uniformizer
 $\mathfrak{p}$ of $K$, there exists $c > 0$ (independent of $k$ and $u$) such that for all
 $k \in \mathbb{N}$ with $k \ge 1$ and all $u \in S'(K)$,
@@ -1257,7 +1244,7 @@ theorem dilationOperator_besovENorm_bound (fc : FundamentalChar K) {s : ℝ} {r 
           congr 2
           ring
 
-/-- **Theorem 3.1 (`\label{thm2}`, `main.tex` lines 559--565, real-valued Besov norm)**:
+/-- **Theorem 3.1 (`main.tex` lines 559--565, real-valued Besov norm)**:
 for every $0 < r, t \le \infty$, $s > \sigma_r = \max(\frac{1}{r} - 1, 0)$, and uniformizer
 $\mathfrak{p}$ of $K$, there exists $c > 0$ (independent of $k$ and $u$) such that for all
 $k \in \mathbb{N}$ with $k \ge 1$ and all $u \in B_{rt}^s(K)$,
@@ -1345,7 +1332,7 @@ theorem ofLocallyIntegrable_dilateFn {ϖ : Kˣ}
   rw [integral_mul_left_localAddHaar_dil u (fun y ↦ f y * (dilateTest ϖ k φ).1 y),
     hu_inv, localAbs_zpow_uniformizer hϖ k]
 
-/-- **Introduction `Theorem 1` (`main.tex` lines 268--274)**: for every $0 < r, t \le \infty$,
+/-- **Introduction `Theorem 1.1` (`main.tex` lines 268--274)**: for every $0 < r, t \le \infty$,
 $s > \sigma_r = \max(\frac{1}{r} - 1, 0)$, and uniformizer $\mathfrak{p}$ of $K$, there exists
 $c > 0$ such that for all $k \in \mathbb{N}$ with $k \ge 1$ and every locally integrable function
 $f \in B_{rt}^s(K)$, $(T_k f)(x) = f(\mathfrak{p}^{-k} x)$ satisfies

@@ -1,5 +1,7 @@
 # Maximum Principle Preserving Finite Difference Scheme for 1-D Nonlocal-to-Local Diffusion Problems
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Amanda Gute and Xingjie Helen Li, *Maximum Principle Preserving Finite Difference Scheme for 1-D Nonlocal-to-Local Diffusion Problems*.
 
 ## Formalization Notes
@@ -64,7 +66,7 @@ All notes below refer strictly to the compiled text of `main.tex` from Amanda Gu
 - **Title**: *Maximum Principle Preserving Finite Difference Scheme for 1-D Nonlocal-to-Local Diffusion Problems*
 - **Author(s)**: Amanda Gute, Xingjie Helen Li
 - **Copyright**: Copyright © 2021 Amanda Gute, Xingjie Helen Li (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.00601 (`arXiv:2105.00601`, 2021-05-02 snapshot; compiled source in `main.tex`); arXiv math.NA (2021)
+- **Source**: https://arxiv.org/abs/2105.00601 (`arXiv:2105.00601v1`, 2021-05-02 snapshot; compiled source in `main.tex`); arXiv math.NA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules (`Papers/arxiv_2105_00601.lean`, `Papers/arxiv_2105_00601/*.lean`) and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

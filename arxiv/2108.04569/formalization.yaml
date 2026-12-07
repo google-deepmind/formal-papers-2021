@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2108.04569"
     source_category: "arxiv"
     arxiv: "2108.04569"
+    arxiv_version: "v1"
     submitted_date: "2021-08-10"
     venue: "Balkan J. Geom, Appl 27(1), 2022, 50=62"
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hussein A. Ammar, Raviraj Adve, Shahram
    Shahbazpanahi, Gary Boudreau, "Optimizing RRH Placement Under a Noise-Limited Point-to-Point
-   Wireless Backhaul", arXiv:2102.02970 (v1), https://arxiv.org/abs/2102.02970. Original paper
+   Wireless Backhaul", arXiv:2102.02970 (v2), https://arxiv.org/abs/2102.02970. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2102_02970.BackhaulOutage
 # RRH Placement Optimization Under Backhaul Constraints
 
 Formalizes Section IV (``, eqs. 15–27) of Ammar et al.
-(`arXiv:2102.02970v1`), covering both the direct Lagrangian optimization scheme (`Section IV.A`)
+(`arXiv:2102.02970v2`), covering both the direct Lagrangian optimization scheme (`Section IV.A`)
 and the equivalent backhaul distance-threshold scheme (`Section IV.B`), together with a
 non-degenerate intended-domain witness verifying joint satisfiability of all network and
 constraint hypotheses.
@@ -49,7 +49,7 @@ constraint hypotheses.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2102.02970v1`):
+* `main.tex` (`arXiv:2102.02970v2`):
   - Section IV.A (eqs. 15–24, line 439): `j2Factor`, `j3Factor`, `j1Factor`, `j1Factor_eq`,
     `directLagrangian`, `directLagrangian_hasDerivAt_lambda`, `lambdaUpdate`,
     `hypergeometric0F1_one_eq_besselI`, `a1Weight`, `a2Coeff`, `a3Coeff`, `a4Coeff`,

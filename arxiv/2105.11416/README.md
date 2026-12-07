@@ -1,5 +1,7 @@
 # Remunerating Space-Time, Load-Shifting Flexibility from Data Centers in Electricity Markets (`arXiv:2105.11416v3`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The items below record discrepancies, omitted boundary assumptions, or missing terms observed when checking the compiled manuscript `marketsVL_v8.tex` (`arXiv:2105.11416v3`) verbatim in Lean 4. Every counterexample listed compiles on genuine paper carriers under all standing nonnegativity and feasibility assumptions of the paper.

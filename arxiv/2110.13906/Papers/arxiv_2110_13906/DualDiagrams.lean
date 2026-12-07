@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: John Irving, Amarpreet Rattan,
    "$k$-Factorizations of the full cycle and generalized Mahonian statistics on $k$-forests",
-   arXiv:2110.13906 (v1), https://arxiv.org/abs/2110.13906, DOI:
+   arXiv:2110.13906 (v2), https://arxiv.org/abs/2110.13906, DOI:
    https://doi.org/10.1016/j.aam.2023.102566. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Linarith
 /-!
 # Planar Dual Diagrams, Region Points on `H_n`, and the Hasse Forest
 
-This module formalizes Section 2.2 of Irving and Rattan (`arXiv:2110.13906v1`):
+This module formalizes Section 2.2 of Irving and Rattan (`arXiv:2110.13906v2`):
 
 1. Dual diagrams `DualDiagram n` (`\mathcal{D}_n`) on `H_n ≅ Fin (n + 1)` rooted at `Fin.last n`
    with counterclockwise-decreasing edge labels (`(1')–(3')`), their reflection equivalence
@@ -47,7 +47,7 @@ All results are proved under standard Lean axioms.
 
 ## Source correspondence
 
-* `kparking.tex` (`arXiv:2110.13906v1`), Section 2.2: dual diagrams `\mathcal{D}_n`, skeletal
+* `kparking.tex` (`arXiv:2110.13906v2`), Section 2.2: dual diagrams `\mathcal{D}_n`, skeletal
   tree identification with
   `\mathcal{E}_n`, `\mathsc{dual} : \mathcal{A}_n \to \mathcal{D}_n`, and Hasse-diagram
   characterization `\mathsc{cay}(\mathsc{dual}(A))`.

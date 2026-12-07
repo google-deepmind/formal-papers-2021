@@ -60,7 +60,7 @@ factor $\log_2(n_x r / h)$ from Eqs. (4) and (7); `printedEq9BiasEstimate` recor
 printed expression for counterexample verification in `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_08682
 
@@ -95,18 +95,36 @@ noncomputable def strictInnerCount (y : Fin n → 𝒴) (h : ℕ) (i : Fin n) : 
   classical
   exact (Finset.univ.filter fun j : Fin n ↦ dist (y i) (y j) < kthRadius y h i).card
 
+theorem strictInnerCount_def (y : Fin n → 𝒴) (h : ℕ) (i : Fin n)
+    [DecidablePred fun j : Fin n ↦ dist (y i) (y j) < kthRadius y h i] :
+    strictInnerCount y h i =
+      (Finset.univ.filter fun j : Fin n ↦ dist (y i) (y j) < kthRadius y h i).card := by
+  classical
+  unfold strictInnerCount
+  congr!
+
 /-- Number $b$ of sample indices at distance exactly `kthRadius y h i` from $y_i$. -/
 noncomputable def boundaryCount (y : Fin n → 𝒴) (h : ℕ) (i : Fin n) : ℕ := by
   classical
   exact (Finset.univ.filter fun j : Fin n ↦ dist (y i) (y j) = kthRadius y h i).card
 
-/-- Predicate stating that for every seed point $y_i$, the $h$-th nearest-neighbor distance has a
-unique boundary point ($b = 1$), so no fractional tie-breaking is needed. -/
+theorem boundaryCount_def (y : Fin n → 𝒴) (h : ℕ) (i : Fin n)
+    [DecidablePred fun j : Fin n ↦ dist (y i) (y j) = kthRadius y h i] :
+    boundaryCount y h i =
+      (Finset.univ.filter fun j : Fin n ↦ dist (y i) (y j) = kthRadius y h i).card := by
+  classical
+  unfold boundaryCount
+  congr!
+
+/-- Predicate stating that for every seed point $y_i$, the $h$-nearest-neighbor ball has no
+boundary-straddling ties ($c + b = h$, equivalently `|(nnBall y h i)| = h`), so all boundary
+points receive weight `1` and no fractional tie-breaking occurs (`WitterHoughtonNote2021.tex`,
+lines 161–174). -/
 def IsTieFreeAt (y : Fin n → 𝒴) (h : ℕ) : Prop :=
-  ∀ i : Fin n, boundaryCount y h i = 1
+  ∀ i : Fin n, strictInnerCount y h i + boundaryCount y h i = h
 
 theorem isTieFreeAt_iff (y : Fin n → 𝒴) (h : ℕ) :
-    IsTieFreeAt y h ↔ ∀ i : Fin n, boundaryCount y h i = 1 :=
+    IsTieFreeAt y h ↔ ∀ i : Fin n, strictInnerCount y h i + boundaryCount y h i = h :=
   Iff.rfl
 
 /-- Closed $h$-nearest-neighbor ball `{j | dist (y i) (y j) ≤ kthRadius y h i}` around seed $i$. -/
@@ -243,13 +261,23 @@ theorem self_mem_nnBall (y : Fin n → 𝒴) {h : ℕ} (hh1 : 1 ≤ h) (hhn : h 
   rw [mem_nnBall, dist_self]
   exact kthRadius_nonneg y hh1 hhn i
 
-theorem card_nnBall_of_isTieFreeAt (y : Fin n → 𝒴) {h : ℕ}
-    (hh1 : 1 ≤ h) (hhn : h ≤ n) (htie : IsTieFreeAt y h) (i : Fin n) :
-    (nnBall y h i).card = h := by
+theorem isTieFreeAt_of_boundaryCount_eq_one (y : Fin n → 𝒴) {h : ℕ}
+    (hh1 : 1 ≤ h) (hhn : h ≤ n) (hb : ∀ i : Fin n, boundaryCount y h i = 1) :
+    IsTieFreeAt y h := by
+  intro i
   have ⟨hlt, hle⟩ := strictInnerCount_lt_and_le_add_boundaryCount y hh1 hhn i
-  have hb : boundaryCount y h i = 1 := htie i
-  have hsum := strictInner_add_boundary_eq_card_nnBall y h i
+  have hbi := hb i
   omega
+
+theorem isTieFreeAt_iff_card_nnBall (y : Fin n → 𝒴) (h : ℕ) :
+    IsTieFreeAt y h ↔ ∀ i : Fin n, (nnBall y h i).card = h := by
+  simp only [isTieFreeAt_iff, strictInner_add_boundary_eq_card_nnBall]
+
+theorem card_nnBall_of_isTieFreeAt (y : Fin n → 𝒴) {h : ℕ}
+    (_hh1 : 1 ≤ h) (_hhn : h ≤ n) (htie : IsTieFreeAt y h) (i : Fin n) :
+    (nnBall y h i).card = h := by
+  rw [← strictInner_add_boundary_eq_card_nnBall y h i]
+  exact htie i
 
 /-- The fractional $h$-nearest-neighbor ball weight $w_h(y, i, j)$ of point $j$ around seed $i$:
 `1` if strictly closer than `kthRadius y h i`, `(h - c) / b` on the boundary shell, and `0`
@@ -265,7 +293,9 @@ theorem ballWeight_def (y : Fin n → 𝒴) (h : ℕ) (i j : Fin n) :
       if dist (y i) (y j) < kthRadius y h i then 1
       else if dist (y i) (y j) = kthRadius y h i then
         ((h : ℝ) - (strictInnerCount y h i : ℝ)) / (boundaryCount y h i : ℝ)
-      else 0 := rfl
+      else 0 := by
+  unfold ballWeight
+  rfl
 
 theorem ballWeight_nonneg (y : Fin n → 𝒴) {h : ℕ}
     (hh1 : 1 ≤ h) (hhn : h ≤ n) (i j : Fin n) :
@@ -361,13 +391,15 @@ theorem sum_ballWeight (y : Fin n → 𝒴) {h : ℕ}
 theorem ballWeight_eq_indicator_of_isTieFreeAt (y : Fin n → 𝒴) {h : ℕ}
     (hh1 : 1 ≤ h) (hhn : h ≤ n) (htie : IsTieFreeAt y h) (i j : Fin n) :
     ballWeight y h i j = if j ∈ nnBall y h i then 1 else 0 := by
-  have ⟨hlt, hle⟩ := strictInnerCount_lt_and_le_add_boundaryCount y hh1 hhn i
-  have hb : boundaryCount y h i = 1 := htie i
-  have hc : strictInnerCount y h i = h - 1 := by omega
+  have hsum : strictInnerCount y h i + boundaryCount y h i = h := htie i
+  have hb_pos : (0 : ℝ) < (boundaryCount y h i : ℝ) :=
+    Nat.cast_pos.mpr (boundaryCount_pos y hh1 hhn i)
   have hweight : ((h : ℝ) - (strictInnerCount y h i : ℝ)) / (boundaryCount y h i : ℝ) = 1 := by
-    rw [hb, hc]
-    have hh1' : (1 : ℝ) ≤ (h : ℝ) := Nat.one_le_cast.mpr hh1
-    simp [Nat.cast_sub hh1]
+    have hsub : (h : ℝ) - (strictInnerCount y h i : ℝ) = (boundaryCount y h i : ℝ) := by
+      have hcast : (strictInnerCount y h i : ℝ) + (boundaryCount y h i : ℝ) = (h : ℝ) := by
+        exact_mod_cast hsum
+      linarith
+    rw [hsub, div_self hb_pos.ne']
   rw [ballWeight_def, hweight]
   simp only [mem_nnBall]
   by_cases hlt_d : dist (y i) (y j) < kthRadius y h i
@@ -394,7 +426,9 @@ noncomputable def sameLabelBallCount (x : Fin n → 𝒳) (y : Fin n → 𝒴) (
 
 theorem sameLabelBallCount_def (x : Fin n → 𝒳) (y : Fin n → 𝒴) (h : ℕ) (i : Fin n) :
     sameLabelBallCount x y h i =
-      ∑ j ∈ Finset.univ.filter fun j : Fin n ↦ x j = x i, ballWeight y h i j := rfl
+      ∑ j ∈ Finset.univ.filter fun j : Fin n ↦ x j = x i, ballWeight y h i j := by
+  unfold sameLabelBallCount
+  rfl
 
 theorem sameLabelBallCount_pos (x : Fin n → 𝒳) (y : Fin n → 𝒴) {h : ℕ}
     (hh1 : 1 ≤ h) (hhn : h ≤ n) (i : Fin n) :
@@ -429,8 +463,11 @@ theorem sameLabelBallCount_eq_card_of_isTieFreeAt (x : Fin n → 𝒳) (y : Fin 
 
 /-- Number $n_c$ of sample indices carrying label $c \in \mathcal{X}$ (`WitterHoughtonNote2021.tex`,
 Eq. (6)). -/
-def labelCount (x : Fin n → 𝒳) (c : 𝒳) : ℕ :=
+@[expose] def labelCount (x : Fin n → 𝒳) (c : 𝒳) : ℕ :=
   (Finset.univ.filter fun i : Fin n ↦ x i = c).card
+
+theorem labelCount_def (x : Fin n → 𝒳) (c : 𝒳) :
+    labelCount x c = (Finset.univ.filter fun i : Fin n ↦ x i = c).card := rfl
 
 theorem labelCount_comp_perm (x : Fin n → 𝒳) (σ : Equiv.Perm (Fin n)) (c : 𝒳) :
     labelCount (x ∘ σ) c = labelCount x c := by
@@ -462,7 +499,8 @@ noncomputable def rawMIEstimate (x : Fin n → 𝒳) (y : Fin n → 𝒴) (h : �
 theorem rawMIEstimate_def (x : Fin n → 𝒳) (y : Fin n → 𝒴) (h : ℕ) :
     rawMIEstimate x y h =
       (1 / (n : ℝ)) *
-        ∑ i : Fin n, Real.logb 2 ((Fintype.card 𝒳 : ℝ) * sameLabelBallCount x y h i / (h : ℝ)) :=
+        ∑ i : Fin n, Real.logb 2 ((Fintype.card 𝒳 : ℝ) * sameLabelBallCount x y h i / (h : ℝ)) := by
+  unfold rawMIEstimate
   rfl
 
 theorem sum_labelCount (x : Fin n → 𝒳) : ∑ c : 𝒳, labelCount x c = n := by
@@ -536,7 +574,9 @@ noncomputable def marginalNullProb (x : Fin n → 𝒳) (h r : ℕ) : ℝ :=
 
 theorem marginalNullProb_def (x : Fin n → 𝒳) (h r : ℕ) :
     marginalNullProb x h r =
-      ∑ c : 𝒳, ((labelCount x c : ℝ) / (n : ℝ)) * condNullProb n (labelCount x c) h r := rfl
+      ∑ c : 𝒳, ((labelCount x c : ℝ) / (n : ℝ)) * condNullProb n (labelCount x c) h r := by
+  unfold marginalNullProb
+  rfl
 
 theorem sum_marginalNullProb
     {x : Fin n → 𝒳} {h : ℕ} (hn1 : 1 ≤ n) (hh1 : 1 ≤ h) (hhn : h ≤ n) :
@@ -577,7 +617,9 @@ noncomputable def biasEstimate (x : Fin n → 𝒳) (h : ℕ) : ℝ :=
 theorem biasEstimate_def (x : Fin n → 𝒳) (h : ℕ) :
     biasEstimate x h =
       ∑ r ∈ Finset.Icc 1 h,
-        marginalNullProb x h r * Real.logb 2 ((Fintype.card 𝒳 : ℝ) * (r : ℝ) / (h : ℝ)) := rfl
+        marginalNullProb x h r * Real.logb 2 ((Fintype.card 𝒳 : ℝ) * (r : ℝ) / (h : ℝ)) := by
+  unfold biasEstimate
+  rfl
 
 theorem biasEstimate_comp_perm (x : Fin n → 𝒳) (σ : Equiv.Perm (Fin n)) (h : ℕ) :
     biasEstimate (x ∘ σ) h = biasEstimate x h := by
@@ -589,7 +631,9 @@ noncomputable def unbiasedMIEstimate (x : Fin n → 𝒳) (y : Fin n → 𝒴) (
   rawMIEstimate x y h - biasEstimate x h
 
 theorem unbiasedMIEstimate_def (x : Fin n → 𝒳) (y : Fin n → 𝒴) (h : ℕ) :
-    unbiasedMIEstimate x y h = rawMIEstimate x y h - biasEstimate x h := rfl
+    unbiasedMIEstimate x y h = rawMIEstimate x y h - biasEstimate x h := by
+  unfold unbiasedMIEstimate
+  rfl
 
 /-- The literal expanded expression printed in `WitterHoughtonNote2021.tex`, Eq. (9) (line 154),
 which replaces $n_x$ by $n_c$ inside the base-2 logarithm. Recorded for counterexample
@@ -598,6 +642,14 @@ noncomputable def printedEq9BiasEstimate (x : Fin n → 𝒳) (h : ℕ) : ℝ :=
   ∑ r ∈ Finset.Icc 1 h, ∑ c : 𝒳,
     ((labelCount x c : ℝ) / (n : ℝ)) * condNullProb n (labelCount x c) h r *
       Real.logb 2 ((labelCount x c : ℝ) * (r : ℝ) / (h : ℝ))
+
+theorem printedEq9BiasEstimate_def (x : Fin n → 𝒳) (h : ℕ) :
+    printedEq9BiasEstimate x h =
+      ∑ r ∈ Finset.Icc 1 h, ∑ c : 𝒳,
+        ((labelCount x c : ℝ) / (n : ℝ)) * condNullProb n (labelCount x c) h r *
+          Real.logb 2 ((labelCount x c : ℝ) * (r : ℝ) / (h : ℝ)) := by
+  unfold printedEq9BiasEstimate
+  rfl
 
 end Estimator
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: K. V. Chelpanov, "Alternative proof of
-   upper bound of spanning trees in a graph", arXiv:2103.00310 (v1),
+   upper bound of spanning trees in a graph", arXiv:2103.00310 (v3),
    https://arxiv.org/abs/2103.00310. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Papers.arxiv_2103_00310.GraphJoin
 # Spanning-Tree Spectral Formula and Degree Bound for Cartesian Products
 
 This module formalizes Section 5.2 ("Cartesian product of graphs") of K. V. Chelpanov,
-*Alternative proof of upper bound of spanning trees in a graph* (`arXiv:2103.00310v1`).
+*Alternative proof of upper bound of spanning trees in a graph* (`arXiv:2103.00310v3`).
 Given finite simple graphs `G : SimpleGraph V` and `H : SimpleGraph W`, their Cartesian product
 `G × H` is modeled canonically by `G □ H` (`SimpleGraph.boxProd`) on `V × W`. All results in
 this module hold unconditionally under standard Lean axioms.

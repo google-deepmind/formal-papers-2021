@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Richárd Grünwald, Zsolt Páles, "Local and
-   global comparison of generalized Bajraktarević means", arXiv:2112.11871 (v1),
+   global comparison of generalized Bajraktarević means", arXiv:2112.11871 (v2),
    https://arxiv.org/abs/2112.11871. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 This module formalizes the local comparison theory of generalized Bajraktarević means from
 Richárd Grünwald and Zsolt Páles, *"Local and global comparison of generalized Bajraktarević
-means"* (`arXiv:2112.11871v1`, Section 2), under standard Lean axioms:
+means"* (`arXiv:2112.11871v2`, Section 2), under standard Lean axioms:
 
 1. **First- and second-order local comparison characterization**:
    `thm1NC_necessary_weights` (equality of normalized weights
@@ -64,7 +64,7 @@ means"* (`arXiv:2112.11871v1`, Section 2), under standard Lean axioms:
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2112.11871v1`, Section 2):
+* `main.tex` (`arXiv:2112.11871v2`, Section 2):
   * `\Thm{1NC}`: `thm1NC_necessary_weights`, `thm1NC_necessary_monotone`, `thm1NC_sufficient`,
     `thm1NC`.
   * `\Cor{LCp}`: `corLCp_necessary_params`, `corLCp_necessary_monotone`, `corLCp_sufficient`,
@@ -74,7 +74,7 @@ means"* (`arXiv:2112.11871v1`, Section 2), under standard Lean axioms:
 
 ## Formalization Notes
 
-* In `main.tex` (`arXiv:2112.11871v1`, Section 2, Corollary 2 /
+* In `main.tex` (`arXiv:2112.11871v2`, Section 2, Corollary 2 /
   `\Cor{LCpp}`), the necessity clause contains the typographical misprint
   "If $A_{f,p}$ is locally smaller than $A_{f,p}$" (comparing `A_{f,p}` with itself rather than
   with `A_{g,q}`), while the proof uses `\Cor{LCp}` applied to `(A_{f,p}, A_{g,q})`.

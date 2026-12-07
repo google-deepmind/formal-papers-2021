@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 # Asymptotic Existence Thresholds for Binary Exact Group Testing
 
 This module formalizes the exact-recovery asymptotic threshold expansions of Section 5.3
-(`\label{sec:bin_exact}`) of `arXiv:2101.06130v1` for binary (disjunctive) group testing on
+(`\label{sec:bin_exact}`) of `arXiv:2101.06130v2` for binary (disjunctive) group testing on
 $\mathcal{P}_n^d$ and $\mathcal{P}_n^{\le d}$ under standard Lean axioms.
 
 ## Main declarations
@@ -51,7 +51,7 @@ $\mathcal{P}_n^d$ and $\mathcal{P}_n^{\le d}$ under standard Lean axioms.
 
 ## Source correspondence
 
-Corresponds to `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.tex`),
+Corresponds to `arXiv:2101.06130v2` (`Group-testing-revision-submission-second.tex`),
 Section 5.3 (`\label{sec:bin_exact}`, `\eqref{eq:Nas01}`, `\eqref{eq:Nas05}`).
 -/
 

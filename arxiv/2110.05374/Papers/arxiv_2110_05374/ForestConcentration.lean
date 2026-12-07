@@ -47,7 +47,7 @@ tree-dependent (`G.IsTree`) random variables on Standard Borel spaces, along wit
 
 ## Source correspondence & errata
 
-Corresponds to `main1.tex` (`arXiv:2110.05374v1`):
+Corresponds to `main1.tex` (`arXiv:2110.05374v2`):
 - Section 2.1, Theorem `\label{tree}` (lines 325--355) and proof (lines 1091--1100):
   `mgf_le_of_isTree`, `tree_bounded_differences_inequality`.
 - Section 2.1, Theorem `\label{forest}` / Eq. `\label{forest-ie}` (lines 364--386) and proof

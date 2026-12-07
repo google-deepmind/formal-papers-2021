@@ -22,7 +22,7 @@ import Mathlib.Data.Nat.Choose.Sum
 
 This module formalizes (under standard Lean axioms) the foundational definitions, graph
 isomorphisms, order formula, and vertex-degree formulas for the $k$-dprime divisor function graph
-$G_{D(n)}$ (denoted $\Gamma_k$), following compiled `CLSUResearch.tex` (`arXiv:2111.02183v1`)
+$G_{D(n)}$ (denoted $\Gamma_k$), following compiled `CLSUResearch.tex` (`arXiv:2111.02183v2`)
 Section 2.
 
 ## Main declarations
@@ -48,7 +48,7 @@ Section 2.
 
 ## Source correspondence
 
-Corresponds to compiled `CLSUResearch.tex` (`arXiv:2111.02183v1`), Section 2 (lines 192–278):
+Corresponds to compiled `CLSUResearch.tex` (`arXiv:2111.02183v2`), Section 2 (lines 192–278):
 - Definition (lines 196–199): `divisorFunctionGraph`, `IsKDPrime`,
   `isKDPrime_iff_exists_fin_primes`, `isKDPrime_iff_exists_finset_primes`.
 - Example (``, lines 201–221) and Remarks (lines 234–236, 271–273):

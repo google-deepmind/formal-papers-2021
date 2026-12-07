@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Wiebke Bartolomaeus, Youness Boutaib,
    Sandra Nestler, Holger Rauhut, "Path classification by stochastic linear recurrent neural
-   networks", arXiv:2108.03090 (v1), https://arxiv.org/abs/2108.03090, DOI:
+   networks", arXiv:2108.03090 (v2), https://arxiv.org/abs/2108.03090, DOI:
    https://doi.org/10.1186/s13662-022-03686-9. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -22,7 +22,7 @@ Formalization of whitened-coordinate distance change-of-variables `margin_change
 using canonical `CFC.sqrt`, `Matrix.PosDef.invSqrt`, and `ShallowNetwork.hyperplaneDistance`,
 together with margin-based empirical risk bounds (`margin_empiricalRisk_bound`,
 `margin_empiricalRisk_bound_inf_sup`) from Section 4.1 of Bartolomaeus, Boutaib, Nestler, and
-Rauhut, *Path classification by stochastic linear recurrent neural networks* (`arXiv:2108.03090v1`).
+Rauhut, *Path classification by stochastic linear recurrent neural networks* (`arXiv:2108.03090v2`).
 
 ## Main declarations
 
@@ -34,7 +34,7 @@ Rauhut, *Path classification by stochastic linear recurrent neural networks* (`a
 
 * `arXiv:2108.03090`
   `Path-classification-by-stochastic-linear-recurrent-neural-networks.tex`
-  (`arXiv:2108.03090v1`), Section 4.1.
+  (`arXiv:2108.03090v2`), Section 4.1.
 
 ## Formalization notes
 

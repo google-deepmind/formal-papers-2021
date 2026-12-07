@@ -28,7 +28,7 @@ import Mathlib.Topology.Order.IntermediateValue
 This module builds on `Papers.arxiv_2105_00135.PolynomialConvexity` to formalize the Section 2
 preliminaries, the Section 3 minimizer existence, uniqueness, explicit formula, and asymptotic
 limits, and the Section 4 limiting envelope in Aaron Hendrickson and Claude F. Leibovici,
-*Exact and approximate solutions to the minimum of $1+x+\cdots+x^{2n}$* (`arXiv:2105.00135v1`):
+*Exact and approximate solutions to the minimum of $1+x+\cdots+x^{2n}$* (`arXiv:2105.00135v4`):
 
 1. **Section 2 special-function recalls**:
    * `gamma_eq_integral` and `complex_gamma_eq_integral`: Euler's integral representation
@@ -94,7 +94,7 @@ limits, and the Section 4 limiting envelope in Aaron Hendrickson and Claude F. L
 
 ## Source correspondence
 
-* `hendrickson_leibovici_manuscript.tex` (`arXiv:2105.00135v1`):
+* `hendrickson_leibovici_manuscript.tex` (`arXiv:2105.00135v4`):
   * Section 2, Definition 1 (``): `gamma_eq_integral`,
     `complex_gamma_eq_integral`.
   * Section 2, Definition 2 (``): `fallingFactorial_eq_gamma_div`,

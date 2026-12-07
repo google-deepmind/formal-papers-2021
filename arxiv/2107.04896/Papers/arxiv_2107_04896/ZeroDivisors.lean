@@ -1,7 +1,7 @@
 module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Xingde Dai and Wei Huang, "Euclidean Algebras", arXiv:2107.04896v1 (v1, 2021-07-10),
+Xingde Dai and Wei Huang, "Euclidean Algebras", arXiv:2107.04896v2 (v1, 2021-07-10),
 https://arxiv.org/abs/2107.04896. Original paper copyright (c) 2021 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -18,7 +18,7 @@ import TauCeti.MeasureTheory.Measure.MvPolynomialZeroLocus
 # Zero Divisors and the Unit Group of Euclidean Algebras
 
 This module formalizes Section 4 of Xingde Dai and Wei Huang, *Euclidean Algebras*
-(`arXiv:2107.04896v1`, 2021-07-10): vanishing Lebesgue measure of real polynomial zero sets, the
+(`arXiv:2107.04896v2`, 2021-07-10): vanishing Lebesgue measure of real polynomial zero sets, the
 zero-divisor set `EuclideanAlgebra.zeroDivisorSet`, the open topological abelian unit group
 `EuclideanAlgebra.UnitGroup`, the structural properties of zero divisors and units, and the
 explicit `n = 4` zero-divisor decomposition.
@@ -51,7 +51,7 @@ explicit `n = 4` zero-divisor decomposition.
 
 ## Source correspondence
 
-All references are to `main.tex` (`arXiv:2107.04896v1`, Section 4):
+All references are to `main.tex` (`arXiv:2107.04896v2`, Section 4):
 - Lemma `\label{lm:zero}`: `volume_mvPolynomial_zeroSet_eq_zero`,
   `volume_mvPolynomial_zeroSet_euclideanSpace_eq_zero`,
   `volume_mvPolynomial_zeroSet_euclideanAlgebra_eq_zero`.

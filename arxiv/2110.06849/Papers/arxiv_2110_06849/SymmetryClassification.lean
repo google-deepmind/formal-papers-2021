@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yadollah AryaNejad, Nishteman Zandi, "2D
-   viscoelastic equation from the perspective of Lie groups", arXiv:2110.06849 (v1),
+   viscoelastic equation from the perspective of Lie groups", arXiv:2110.06849 (v2),
    https://arxiv.org/abs/2110.06849. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -24,7 +24,7 @@ Formalization in Lean 4 under standard Lean axioms of the complete point-symmetr
 parameter uniqueness, homogeneous reduction (`f = 0`, Corollary `\label{cor2}`), and `(a, b)`
 non-degeneracy sharpness for `viscoelasticPde a b` from Section 2 of Yadollah AryaNejad and
 Nishteman Zandi, *2D viscoelastic equation from the perspective of Lie groups*
-(`arXiv:2110.06849v1`, `ViscoelasticEQ.tex`, lines 169–218):
+(`arXiv:2110.06849v2`, `ViscoelasticEQ.tex`, lines 169–218):
 
 1. **Degenerate scaling generators (`a = 0` or `b = 0`)**: defines `genScale0` (`b = 0` scaling)
    and `genWaveScale` (`a = 0` scaling), proving symmetry at the degenerate boundary and refuting
@@ -56,7 +56,7 @@ Nishteman Zandi, *2D viscoelastic equation from the perspective of Lie groups*
 
 ## Source correspondence
 
-`ViscoelasticEQ.tex` (`arXiv:2110.06849v1`, staged snapshot `2021-10-13`), lines 169–218:
+`ViscoelasticEQ.tex` (`arXiv:2110.06849v2`, staged snapshot `2021-10-13`), lines 169–218:
 - Section 2 Theorem (repaired classification and `φ¹`, `φ²` forms):
   `phi0_normal_form_of_ne_zero`, `isPdePointSymmetryOn_viscoelasticPde_of_a_ne_zero`,
   `isPdePointSymmetryOn_viscoelasticPde_iff`, `viscoelasticPde_symmetry_params_unique`.

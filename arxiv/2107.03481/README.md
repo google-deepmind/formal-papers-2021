@@ -1,16 +1,18 @@
 # Decomposition of Flow Data via Gradient-Based Transport Optimization
 
-Lean 4 formalization of *Decomposition of flow data via gradient-based transport optimization* by Felix Black, Philipp Schulze, and Benjamin Unger (`arXiv:2107.03481v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of *Decomposition of flow data via gradient-based transport optimization* by Felix Black, Philipp Schulze, and Benjamin Unger (`arXiv:2107.03481v2`).
 
 ## Formalization Notes
 
-The notes below record three mathematical statement discrepancies identified while formalizing the compiled TeX source `BlaSU21c.tex` of Felix Black, Philipp Schulze, and Benjamin Unger, *"Decomposition of flow data via gradient-based transport optimization"* (`arXiv:2107.03481v1`). Each note gives the compiled source location, the mathematical discrepancy under the paper's standing assumptions, a compiling counterexample on canonical function spaces, and the amended statement proved in Lean.
+The notes below record three mathematical statement discrepancies identified while formalizing the compiled TeX source `BlaSU21c.tex` of Felix Black, Philipp Schulze, and Benjamin Unger, *"Decomposition of flow data via gradient-based transport optimization"* (`arXiv:2107.03481v2`). Each note gives the compiled source location, the mathematical discrepancy under the paper's standing assumptions, a compiling counterexample on canonical function spaces, and the amended statement proved in Lean.
 
 ---
 
 ### 1. Local Operator-Norm Boundedness in Theorem 3.1 and Corollary 1
 
-- **Compiled location**: Section 3, Theorem 3.1 (`BlaSU21c.tex` lines 256–260, proof at lines 262–321) and Corollary 1 (`BlaSU21c.tex` lines 363–366, proof at lines 368–370) in `arXiv:2107.03481v1`.
+- **Compiled location**: Section 3, Theorem 3.1 (`BlaSU21c.tex` lines 256–260, proof at lines 262–321) and Corollary 1 (`BlaSU21c.tex` lines 363–366, proof at lines 368–370) in `arXiv:2107.03481v2`.
 - **Note**: In Section 2 (`BlaSU21c.tex` lines 180–197), $X$ is a Hilbert space, $Y$ is a reflexive Banach space with compact embedding $Y \hookrightarrow X$, and Assumption 2.1 requires each $T_i(q) \in \mathcal{L}(X)$ ($q \in \mathbb{R}$) to leave $Y$ invariant and to satisfy strong continuity $\lim_{s \to q} \|T_i(s)\varphi - T_i(q)\varphi\|_X = 0$ only for $\varphi \in Y$ (via the embedding $Y \hookrightarrow X$), rather than on all of $X$. In the proof of Theorem 3.1 (`BlaSU21c.tex` lines 296–306), the triangle-inequality split
   $$\|T_i(p_i^{k_n}(t))\varphi_i^{k_n} - T_i(p_i^\star(t))\varphi_i^\star\|_X \le \|T_i(p_i^{k_n}(t))\varphi_i^{k_n} - T_i(p_i^\star(t))\varphi_i^{k_n}\|_X + \|T_i(p_i^\star(t))\varphi_i^{k_n} - T_i(p_i^\star(t))\varphi_i^\star\|_X$$
   invokes Assumption 2.1 on the first summand along the varying sequence $\varphi_i^{k_n}$ (which converges strongly in $X$, not in $Y$), and lines 311–314 then pass to the $L^2(0, T)$ pairing via [Zei90a, Prop. 21.23(j)] without an $L^2(0, T)$-dominating bound on $\|T_i(p_i^{k_n}(t))\varphi_i^{k_n}\|_X$. Pivoting instead via $T_i(p_i^{k_n}(t))\varphi_i^\star$ requires local boundedness of $\|T_i(q)\|_{\mathcal{L}(X)}$ on compact parameter intervals; because $Y$ has a non-closed (non-Baire) image inside infinite-dimensional $X$ when $Y \hookrightarrow X$ is compact, strong continuity of $q \mapsto T_i(q)\iota(\varphi)$ for $\varphi \in Y$ does not imply local boundedness of $\|T_i(q)\|_{\mathcal{L}(X)}$ via Banach–Steinhaus (compare the uniform operator-norm bound noted at `BlaSU21c.tex` lines 223 and 549–555). Note that Theorem 3.3 (`BlaSU21c.tex` lines 372–415) is unaffected because strong convergence in $Y$ allows applying Banach–Steinhaus directly to the operators $T_i(q) \circ \iota \in \mathcal{L}(Y, X)$.
@@ -21,7 +23,7 @@ The notes below record three mathematical statement discrepancies identified whi
 
 ### 2. Missing Coefficient Factor $\alpha_j$ in the Spatial Path-Derivative Approximation $\widehat{\xi}_i$
 
-- **Compiled location**: Section 4, unnumbered display equation in `subequations` at `BlaSU21c.tex` line 681 in `arXiv:2107.03481v1`.
+- **Compiled location**: Section 4, unnumbered display equation in `subequations` at `BlaSU21c.tex` line 681 in `arXiv:2107.03481v2`.
 - **Note**: Line 681 defines the spatially discretized path inner-product quantity as
   $$\widehat{\xi}_i(\alpha, p, \varphi) \vcentcolon= \alpha_i \bigg(\sum_{j=1}^r \widehat{\varphi}_j^\top N_{i,j}(p_i, p_j) - \widehat{z}^\top G_i(p_i)\bigg)\widehat{\varphi}_i,$$
   omitting the scalar coefficient $\alpha_j$ inside the sum over $j = 1, \ldots, r$ (contrast $\widehat{v}_i$ at line 680 and $\widehat{\mu}_i$ at lines 682–684, both of which include $\alpha_j$, as well as the continuous definition $\xi_i(\alpha, p, \varphi) = \langle \sum_{j=1}^r \alpha_j T_j(p_j)\varphi_j - z, \alpha_i \frac{\partial}{\partial p_i} T_i(p_i)\varphi_i \rangle_X$ at `BlaSU21c.tex` line 588).
@@ -32,7 +34,7 @@ The notes below record three mathematical statement discrepancies identified whi
 
 ### 3. Grid-Size Condition $n \ge 4$ for Shifted Periodic Hat Inner Products in Example 3 and Appendix A Lemma 2
 
-- **Compiled location**: Section 4, Example 3 (`BlaSU21c.tex` lines 698–719) and Appendix A, Lemma 2 (`BlaSU21c.tex` lines 1141–1163, proof at lines 1165–1211) in `arXiv:2107.03481v1`.
+- **Compiled location**: Section 4, Example 3 (`BlaSU21c.tex` lines 698–719) and Appendix A, Lemma 2 (`BlaSU21c.tex` lines 1141–1163, proof at lines 1165–1211) in `arXiv:2107.03481v2`.
 - **Note**: Appendix A (`BlaSU21c.tex` line 1083) and Example 3 (`BlaSU21c.tex` line 700) introduce the equidistant periodic $P_1$ grid of step size $h = 1/n$ on $\Omega = (0, 1)$ for $n \in \mathbb{N}$ without a lower bound on $n$. Lemma 2 and Example 3 express $\langle \psi_k, T_i(p_i)\psi_\ell \rangle_{L^2(0,1)}$ and $\langle \psi_k, \frac{\partial}{\partial p_i} T_i(p_i)\psi_\ell \rangle_{L^2(0,1)}$ as 5-branch case splits over $\ell \equiv k, k + 1, k - 1, k - 2 \pmod{n}$ (and $0$ otherwise), and line 1166 states that the inner products vanish for $\ell \notin \{k - 2, k - 1, k, k + 1\}$. For $n \le 3$, the four residue classes $k - 2, k - 1, k, k + 1 \pmod{n}$ are not pairwise distinct, and periodic wrap-around on $(0, 1)$ superimposes distinct overlap intervals.
 - **Counterexample in Lean**: For $n = 3$ (where three distinct periodic hat functions $\psi_0, \psi_1, \psi_2 \in H^1_{\mathrm{per}}(0, 1)$ are well-defined), $k = 1$, $\ell = 2$ in $\mathbb{Z}/3\mathbb{Z}$ (so $\ell \equiv k + 1 \equiv k - 2 \pmod{3}$), and $p = 1/6 \in [0, 1/3)$, `inner_hatMode_n3_eq` and `lemma2MassFormula_n3_eq` in `Papers/arxiv_2107_03481/HatInnerProducts.lean` prove that the true $L^2(0, 1)$ inner product is $1/72$ whereas the 5-branch formula gives $1/144$, establishing inequality in `erratum3_lemma2_counterexample_n3`.
 - **Repair in Lean**: Under the sharp condition `4 ≤ n` (ensuring $k - 2, k - 1, k, k + 1$ are distinct in `ZMod n` and non-adjacent shifted hat supports on $(0, 1)$ are disjoint), Example 3 and Appendix A Lemma 2 are proved in `HatInnerProducts.lean` as `lemma2_hat_shift_inner`, `lemma2_hat_shift_deriv_inner`, `example3_hat_shift_inner`, `spatialDataMassMatrix_hatMode_eq`, and `spatialDataDerivMatrix_hatMode_eq`.
@@ -42,15 +44,15 @@ The notes below record three mathematical statement discrepancies identified whi
 - **Title**: *Decomposition of flow data via gradient-based transport optimization*
 - **Author(s)**: Felix Black, Philipp Schulze, Benjamin Unger
 - **Copyright**: Copyright © 2021 Felix Black, Philipp Schulze, Benjamin Unger (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.03481 (`arXiv:2107.03481v1`); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2107.03481 (`arXiv:2107.03481v2`); arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Mathematical coverage**: Formalizes Sections 2–4, the analytical constructions of Section 5 (the clustered approximation ansatz and the Cole–Hopf analytical solution to the one-dimensional viscous Burgers' PDE), and Appendix A of `arXiv:2107.03481v1` (`BlaSU21c.tex`), including Assumptions 2.1, 2.2, 3.4, and 3.6, Theorem 3.1, Example 1, Corollary 1, Theorem 3.3, Theorem 3.5, Remarks 1 and 2, Examples 2 and 3, and Appendix A Lemmas 1 and 2, together with joint intended-domain satisfiability on `H¹_per(0, 2π) ↪ L²(0, 2π)`.
-- **Statement adjustments**: Three statement discrepancies in `arXiv:2107.03481v1` require explicit repairs—local uniform operator-norm boundedness (`LocallyOpNormBounded`) in Theorem 3.1 and Corollary 1, the coefficient factor `α_j` in the spatially discretized path inner product `ξ̂_i` in Section 4, and the support-separation grid bound `4 ≤ n` in Example 3 and Appendix A Lemma 2. Each is paired with a compiling counterexample on canonical spaces; see `## Formalization Notes`.
+- **Mathematical coverage**: Formalizes Sections 2–4, the analytical constructions of Section 5 (the clustered approximation ansatz and the Cole–Hopf analytical solution to the one-dimensional viscous Burgers' PDE), and Appendix A of `arXiv:2107.03481v2` (`BlaSU21c.tex`), including Assumptions 2.1, 2.2, 3.4, and 3.6, Theorem 3.1, Example 1, Corollary 1, Theorem 3.3, Theorem 3.5, Remarks 1 and 2, Examples 2 and 3, and Appendix A Lemmas 1 and 2, together with joint intended-domain satisfiability on `H¹_per(0, 2π) ↪ L²(0, 2π)`.
+- **Statement adjustments**: Three statement discrepancies in `arXiv:2107.03481v2` require explicit repairs—local uniform operator-norm boundedness (`LocallyOpNormBounded`) in Theorem 3.1 and Corollary 1, the coefficient factor `α_j` in the spatially discretized path inner product `ξ̂_i` in Section 4, and the support-separation grid bound `4 ≤ n` in Example 3 and Appendix A Lemma 2. Each is paired with a compiling counterexample on canonical spaces; see `## Formalization Notes`.
 - **Numerical experiments boundary**: Numerical optimization runs, runtime tables, and plotted trajectories/snapshots in Section 5 (for viscous Burgers', nonlinear Schrödinger, and FitzHugh–Nagumo benchmark datasets) are empirical illustrations outside theorem scope.
 
 ## Module Map

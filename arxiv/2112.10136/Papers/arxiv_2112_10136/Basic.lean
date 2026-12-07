@@ -19,11 +19,11 @@ import Mathlib.Analysis.Fourier.Convolution
 import TauCeti.Analysis.Convolution.Young
 
 /-!
-# Sampled Gabor Phase Retrieval: Preliminaries (`arXiv:2112.10136v1`)
+# Sampled Gabor Phase Retrieval: Preliminaries (`arXiv:2112.10136v4`)
 
 Formalization of Section 1 and Section 2 of:
 - Matthias Wellershoff, *Injectivity of sampled Gabor phase retrieval in spaces with general
-  integrability conditions*, J. Math. Anal. Appl. 530 (2024), 127692, `arXiv:2112.10136v1`
+  integrability conditions*, J. Math. Anal. Appl. 530 (2024), 127692, `arXiv:2112.10136v4`
   (source distributed under CC BY 4.0).
 
 ## Main declarations
@@ -279,7 +279,7 @@ theorem norm_gabor_fractionalFourier (θ : ℝ) (f : TemperedDistribution ℝ �
       ‖Gabor.gaborDist f (Gabor.planarRotation θ (x, ω)).1 (Gabor.planarRotation θ (x, ω)).2‖ :=
   Gabor.norm_gaborDist_fractionalFourierDist θ f x ω
 
-/-- Quantitative witness for `arXiv:2112.10136v1` (`lem:frftandgabor`, line 394): for the shifted
+/-- Quantitative witness for `arXiv:2112.10136v4` (`lem:frftandgabor`, line 394): for the shifted
 Gaussian `f(t) = ϕ(t - 1)`, `θ = π / 2`, and `(x, ω) = (0, 1)`, the exact rotated point
 `R_{π/2}(0, 1) = (-1, 0)` yields `‖𝒢(𝓕_{π/2} f)(0, 1)‖ = exp(-2π)`, whereas evaluating at
 `R_{-π/2}(0, 1) = (1, 0)` yields `‖𝒢f(1, 0)‖ = 1 ≠ exp(-2π)`. -/
@@ -807,7 +807,7 @@ theorem normSq_gabor_mem_paleyWienerLp_one {p : ℝ≥0∞} (hp : 1 ≤ p) {B : 
   · exact normSq_gabor_mem_paleyWienerLp_of_two_le hp2.le le_rfl hB ω hf
 
 /-- Counterexample for the Young-exponent condition `1 + q⁻¹ = 2 * p⁻¹` in `lem:acha_masterlockI`
-(`arXiv:2112.10136v1`, lines 459–462) when `p > 2`: for every `p > 2` there exists no `q ∈ [1, ∞]`
+(`arXiv:2112.10136v4`, lines 459–462) when `p > 2`: for every `p > 2` there exists no `q ∈ [1, ∞]`
 satisfying `1 + q⁻¹ = p⁻¹ + p⁻¹`, and for `B = 1`, `p = ⊤`, `ω = 0`, there is a nonzero
 `f ∈ PW_1^⊤` whose squared Gabor magnitude slice lies in `PW_2^⊤` despite no such `q` existing. -/
 theorem counterexample_wellershoff_lemma_2_4 :

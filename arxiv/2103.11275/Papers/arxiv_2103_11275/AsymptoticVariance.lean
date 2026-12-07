@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yao-Hung Hubert Tsai, Martin Q. Ma, Muqiao
    Yang, Han Zhao, Louis-Philippe Morency, Ruslan Salakhutdinov, "Self-supervised Representation
-   Learning with Relative Predictive Coding", arXiv:2103.11275 (v1),
+   Learning with Relative Predictive Coding", arXiv:2103.11275 (v3),
    https://arxiv.org/abs/2103.11275. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -32,7 +32,7 @@ M-estimator variance expansion matching Proposition 2 (``,
 `ℝ × ℝ` verifying all standing regularity hypotheses jointly, and an end-to-end three-layer
 sigmoid `NeuralNetwork.ANN` consistency corollary (``,
 ``) for *Self-supervised Representation Learning with Relative Predictive
-Coding* (`arXiv:2103.11275v1`).
+Coding* (`arXiv:2103.11275v3`).
 
 ## Main declarations
 
@@ -61,7 +61,7 @@ Coding* (`arXiv:2103.11275v1`).
   `sections/proofs/proof_prop1.tex` (``, ``,
   ``), `sections/proofs/proof_prop2_asymp.tex` (``,
   ``, ``, ``), and
-  `sections/proofs/proof_prop2.tex` in `arXiv:2103.11275v1`.
+  `sections/proofs/proof_prop2.tex` in `arXiv:2103.11275v3`.
 
 ## Formalization Notes
 

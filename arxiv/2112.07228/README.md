@@ -1,5 +1,7 @@
 # Online Matching with High Probability (`arXiv:2112.07228`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of **Online Matching with High Probability** by Milena Mihail and
 Thorben Tröbst (`arXiv:2112.07228`), covering all 3 main theorems, all 9 lemmas, Algorithms 1–5,
 and the Figure 1 non-concentration example completely under **standard Lean axioms** (`propext`,
@@ -10,7 +12,7 @@ and the Figure 1 non-concentration example completely under **standard Lean axio
 - **Title**: *Online Matching with High Probability*
 - **Author(s)**: Milena Mihail, Thorben Tröbst
 - **Copyright**: Copyright © 2021 Milena Mihail, Thorben Tröbst (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.07228 (`arXiv:2112.07228`)
+- **Source**: https://arxiv.org/abs/2112.07228 (`arXiv:2112.07228v1`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

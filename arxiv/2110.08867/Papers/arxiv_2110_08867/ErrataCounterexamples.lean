@@ -14,11 +14,11 @@ public import PaperLib.SetTheory.Descriptive.BernsteinPartition
 public import Papers.arxiv_2110_08867.SorgenfreyPlaneDim
 
 /-!
-# Source Discrepancy Counterexamples for `arXiv:2110.08867v1`
+# Source Discrepancy Counterexamples for `arXiv:2110.08867v2`
 
 This module formalizes compiling counterexamples and monotonicity witnesses addressing the
 discrepancies recorded in `README.md#formalization-notes` for
-`main.tex` (`arXiv:2110.08867v1`):
+`main.tex` (`arXiv:2110.08867v2`):
 
 1. **Complementing $n + 1$ arbitrary disjoint Bernstein sets (`main.tex:181–183`)**:
    for $n = 1$, there exist $n + 1 = 2$ pairwise disjoint Bernstein sets
@@ -38,7 +38,7 @@ discrepancies recorded in `README.md#formalization-notes` for
 
 ## Source correspondence
 
-- Paper: `main.tex` (`arXiv:2110.08867v1`, lines 181–183 and 200).
+- Paper: `main.tex` (`arXiv:2110.08867v2`, lines 181–183 and 200).
 - `main.tex:181–183`: `exists_two_disjoint_bernstein_sets_compl_not_bernstein`.
 - `main.tex:200`: `not_sorgenfreyBoxRadiusSet_antitone`.
 

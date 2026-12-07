@@ -37,10 +37,10 @@ Formalizes the first- and second-order microscopic control trajectories, the mea
 ($N \to \infty$) Riccati ODE system and its closed-form hyperbolic solution, and the open-loop,
 inexact open-loop, and closed-loop variance envelopes of Giacomo Albi, Michael Herty, Dante
 Kalise, and Chiara Segala, *Moment-Driven Predictive Control of Mean-Field Collective Dynamics*
-(`arXiv:2101.01970v1`), under standard Lean axioms.
+(`arXiv:2101.01970v2`), under standard Lean axioms.
 
 ## Source correspondence
-* `arXiv:2101.01970v1` (`AHKS21.tex`):
+* `arXiv:2101.01970v2` (`AHKS21.tex`):
   * Remark 2.2 (`\eqref{order2}`) and Section 2.2 (`\eqref{FBA}`, `\eqref{FFA}`, `\eqref{FFA_0}`):
     `IsMicroClosedLoopSol`, `IsMicroOpenLoopSol`, `IsMicroInexactOpenLoopSol`,
     `IsSecondOrderMicroSol`, `exists_isMicroClosedLoopSol`, `exists_isMicroOpenLoopSol`,

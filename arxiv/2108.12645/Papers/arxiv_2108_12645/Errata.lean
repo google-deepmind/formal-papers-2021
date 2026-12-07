@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tobias Ekholm, Piotr Kucharski, Pietro
-   Longhi, "Knot homologies and generalized quiver partition functions", arXiv:2108.12645 (v1),
+   Longhi, "Knot homologies and generalized quiver partition functions", arXiv:2108.12645 (v2),
    https://arxiv.org/abs/2108.12645. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,10 +25,10 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# Source Statement Discrepancies and Counterexamples (`arXiv:2108.12645v1`)
+# Source Statement Discrepancies and Counterexamples (`arXiv:2108.12645v2`)
 
 Machine-checked rational and formal power series witnesses for the eleven statement discrepancies in
-`arXiv:2108.12645v1` (`main.tex`), proved under all standing hypotheses (`IsQGeneric`,
+`arXiv:2108.12645v2` (`main.tex`), proved under all standing hypotheses (`IsQGeneric`,
 `IsQTGeneric`, `IsSymmetric`, `IsPrimitiveRoot`) and standard Lean axioms alongside their repaired
 identities.
 
@@ -44,7 +44,7 @@ identities.
 ## Source correspondence and errata
 
 Cross-checks Sections 3.1.1, 3.1.3, 3.6.2, 3.6.3, 3.7, 4.1.2, 4.2, 4.3.2, 5.1.1, 5.3, 5.3.2, and
-6.1 of `arXiv:2108.12645v1` (`main.tex`).
+6.1 of `arXiv:2108.12645v2` (`main.tex`).
 -/
 
 public section

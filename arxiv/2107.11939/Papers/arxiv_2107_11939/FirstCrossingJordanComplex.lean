@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Keqin Liu, "Relaxed Indexability and Index
-   Policy for Partially Observable Restless Bandits", arXiv:2107.11939 (v1),
+   Policy for Partially Observable Restless Bandits", arXiv:2107.11939 (v4),
    https://arxiv.org/abs/2107.11939, DOI: https://doi.org/10.1287/mnsc.2022.02831. Original
    paper copyright (c) 2025 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -51,7 +51,7 @@ non-vacuity tying together Theorems 2–4 and Lemmas 1 and 4 on a concrete primi
    $\beta = 1/3$.
 
 ## Source correspondence
-- `Liu22ArXiv_v2.tex` (`arXiv:2107.11939v1`), Section 4.3
+- `Liu22ArXiv_v2.tex` (`arXiv:2107.11939v4`), Section 4.3
   (Theorem `thm: firstCross`, Case 2.1–2.5 and Case 3.1–3.8) and Appendix `proof:thmFC`.
 
 ## Formalization Notes

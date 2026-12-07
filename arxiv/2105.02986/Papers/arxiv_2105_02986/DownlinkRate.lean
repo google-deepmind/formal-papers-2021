@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bayan Al-Nahhas, Mohanad Obeed, Anas
    Chaaban, Md. Jahangir Hossain, "RIS-Aided Cell-Free Massive MIMO: Performance Analysis and
-   Competitiveness", arXiv:2105.02986 (v1), https://arxiv.org/abs/2105.02986. Original paper
+   Competitiveness", arXiv:2105.02986 (v2), https://arxiv.org/abs/2105.02986. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import TauCeti.Probability.Distributions.Gaussian.ProperComplex.MixedMoments
 This module assembles the Section II cascaded RIS channel model, the Section III uplink MMSE
 channel estimation protocol, the Section IV conjugate-beamforming signal decomposition and Shannon
 mutual-information lower bound, and the Appendix A fourth-moment evaluations into end-to-end
-closed-form downlink rate theorems for `arXiv:2105.02986v1` under standard Lean axioms.
+closed-form downlink rate theorems for `arXiv:2105.02986v2` under standard Lean axioms.
 
 ## Main declarations
 

@@ -26,7 +26,7 @@ sources:
     url: "https://arxiv.org/abs/2104.09717"
     source_category: "arxiv"
     arxiv: "2104.09717"
-    arxiv_version: "v2"
+    arxiv_version: "v3"
     doi: "10.46298/lmcs-18(1:8)2022"
     language: "en"
     note: "arXiv open-access under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/); LMCS 18(1:8), Jan. 12, 2022."

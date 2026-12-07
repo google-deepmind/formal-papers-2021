@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -17,8 +17,8 @@ import Mathlib.Tactic
 /-!
 # First-Quadrant Farey Triangulation
 
-Formalization of the first-quadrant triangulation (``) of Section 2 of Shai Haran,
-*Meditations on the Farey Fractal* (`arXiv:2105.14537v1`).
+Formalization of the first-quadrant triangulation ((2.8)) of Section 2 of Shai Haran,
+*Meditations on the Farey Fractal* (`arXiv:2105.14537v2`).
 
 ## Main declarations
 
@@ -32,7 +32,7 @@ Formalization of the first-quadrant triangulation (``) of Section 2 of Shai Hara
 
 ## Source correspondence
 
-- ``: `Papers.arxiv_2105_14537.firstQuadrant_sdiff_rays_eq_iUnion`,
+- Equation (2.8): `Papers.arxiv_2105_14537.firstQuadrant_sdiff_rays_eq_iUnion`,
   `Papers.arxiv_2105_14537.disjoint_interior_baseTriangle_triangle`,
   `Papers.arxiv_2105_14537.pairwise_disjoint_interior_triangle`.
 
@@ -41,7 +41,7 @@ Formalization of the first-quadrant triangulation (``) of Section 2 of Shai Hara
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_14537
 

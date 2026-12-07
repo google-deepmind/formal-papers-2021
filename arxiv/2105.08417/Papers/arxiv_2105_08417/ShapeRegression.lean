@@ -97,7 +97,7 @@ built on `ContDiffCompactMap` (`PaperLib.Analysis.ContDiffSpace`) and
 
 ## Source correspondence
 
-Anchored to `main.tex` (Section 6, `arXiv:2105.08417v1`):
+Anchored to `main.tex` (Section 6, `arXiv:2105.08417v2`):
 - Eq. (6.1) (lines 1300–1307): `Papers.arxiv_2105_08417.scrpObj`,
   `Papers.arxiv_2105_08417.scrpConstraint`.
 - Proposition 6.1 (lines 1312–1327; interpreting the domain of $\psi_i$ as

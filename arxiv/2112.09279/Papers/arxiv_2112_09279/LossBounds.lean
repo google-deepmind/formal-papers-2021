@@ -22,7 +22,7 @@ import TauCeti.Analysis.Normed.Lp.PiLp
 # Perturbation Balls, Dual-Norm Maximization, Monotone Loss Bounds, and aRUB
 
 Formalizes Section 4 (`sec:ARUB`) and the `L_p`–`L_q` dual-norm and monotone loss reductions of
-`arXiv:2112.09279v1` under standard Lean axioms:
+`arXiv:2112.09279v2` under standard Lean axioms:
 
 1. **`L_p` perturbation balls, dual-norm linear maximization, and FGSM**:
    `lpNorm`, `lpBall`, exact `L_p`–`L_q` conjugate maximization `sSup_dotProduct_lpBall`
@@ -54,7 +54,7 @@ Formalizes Section 4 (`sec:ARUB`) and the `L_p`–`L_q` dual-norm and monotone l
 
 ## Source correspondence
 
-Corresponds to `robustness.tex` (`arXiv:2112.09279v1`), Section 4
+Corresponds to `robustness.tex` (`arXiv:2112.09279v2`), Section 4
 (`sec:ARUB`, lines 222–261, Eqs. `simple-approx-problem`, `class-adversary`, `trans-invariant`,
 `ubloss1`–`ubloss3`, `eq:approx-upper-bound`, `method1`) and Eq. `robust_trick` (line 445).
 

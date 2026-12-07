@@ -36,10 +36,8 @@ under standard Lean axioms (`arXiv:2109.10136v3`, Sections 4.1, 4.3, 4.5 truncat
 
 ## Source correspondence
 
-- `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Sections 4.1, 4.3, 4.5, and
-  4.7, `\label{eqdefqp}`, `\label{eqdevsnp}`, `\label{eqdefqpk}`, `\label{eq33nv}`,
-  `\label{eqdeflikn}`, `\label{eqFL}`, `\label{eqdefl43}`, `\label{lemcoeffs}`, `\label{eq792}`,
-  `\label{eq793}`, `\label{eqformeslinlemz}`, `\label{eq33polylogsnv}`).
+- `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Sections 4.1, 4.3 (Lemma 5), 4.5, and 4.7,
+  lines 1187–1235, 1295–1350, 1462, and 1807).
 
 ## Formalization notes
 

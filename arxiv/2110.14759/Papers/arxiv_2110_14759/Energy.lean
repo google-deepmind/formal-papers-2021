@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Đ. Khuê Lê-Huu, Karteek Alahari,
    "Regularized Frank-Wolfe for Dense CRFs: Generalizing Mean Field and Beyond",
-   arXiv:2110.14759 (v1), https://arxiv.org/abs/2110.14759. Original paper copyright (c) 2021
+   arXiv:2110.14759 (v2), https://arxiv.org/abs/2110.14759. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,7 +23,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 # MRF/CRF Discrete and Continuous Energies, Product Simplex, and Vanilla FW Zero-Gradient
 
 Formalization of the MRF/CRF inference setup, continuous relaxation, energy regularity, and
-piecewise-constancy of vanilla Frank-Wolfe updates from Lê-Huu and Alahari (`arXiv:2110.14759v1`,
+piecewise-constancy of vanilla Frank-Wolfe updates from Lê-Huu and Alahari (`arXiv:2110.14759v2`,
 Sections 2.1, 2.2, 2.3, 3.1, 3.2, and Appendix C.1). All results hold under standard Lean axioms.
 
 ## Main declarations
@@ -45,15 +45,15 @@ Sections 2.1, 2.2, 2.3, 3.1, 3.2, and Appendix C.1). All results hold under stan
 
 ## Source correspondence
 
-- `arXiv:2110.14759v1`, Section 2.1 (`sec:inference-in-CRFs`, `eq:mrf-distribution`,
+- `arXiv:2110.14759v2`, Section 2.1 (`sec:inference-in-CRFs`, `eq:mrf-distribution`,
   `eq:mrf-energy`, `eq:map-S`): discrete Gibbs distribution, energy, and MAP problem.
-- `arXiv:2110.14759v1`, Sections 2.2–2.3 (`sec:continuous-relaxation`,
+- `arXiv:2110.14759v2`, Sections 2.2–2.3 (`sec:continuous-relaxation`,
   `sec:frank-wolfe-for-map-inference`, `eq:energy-xi`, `eq:set-X`, `eq:energy-x`,
   `eq:vanilla-Frank-Wolfe`): continuous relaxation on the product simplex and vanilla Frank-Wolfe.
-- `arXiv:2110.14759v1`, Sections 3.1–3.2 (`sec:smoothing-perspective`,
+- `arXiv:2110.14759v2`, Sections 3.1–3.2 (`sec:smoothing-perspective`,
   `sec:regularized-energy-perspective`, `eq:direction-regularized`, `eq:composite`):
   constant-regularizer invariance on the discrete simplex and quadratic energy regularity.
-- `arXiv:2110.14759v1`, Appendix C.1 (`sec:non-diff-vanilla-FW`, `eq:argmin`): piecewise-constancy
+- `arXiv:2110.14759v2`, Appendix C.1 (`sec:non-diff-vanilla-FW`, `eq:argmin`): piecewise-constancy
   and tie-boundary discontinuity of the simplex linear minimization oracle.
 -/
 

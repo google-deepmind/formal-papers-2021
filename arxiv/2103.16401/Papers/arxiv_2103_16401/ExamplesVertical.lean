@@ -22,7 +22,7 @@ import TauCeti.Geometry.MeasureTheory.Rectifiable.TangentCone
 
 This module formalizes Example 8.4 (`\label{ex3}`, lines 1112–1150) of Section 8
 (`\label{example}`) in Pertti Mattila's *Parabolic rectifiability, tangent planes and tangent
-measures* (`arXiv:2103.16401v2`):
+measures* (`arXiv:2103.16401v4`):
 
 * `ParabolicSpace.ex3Set` and
   `ParabolicSpace.hausdorffMeasure_two_eq_volume_image_t_of_subset_ex3Set` (equation `\eqref{F}`,

@@ -19,7 +19,7 @@ public import Papers.arxiv_2112_10169.SumOfTranslates
 Definition and invariance properties of the upper semicontinuous envelope $J^*$ of an arbitrary
 $n$-field function $J : [0, 1] \to \underline{\mathbb{R}}$, proving that $J^*$ is an upper
 semicontinuous $n$-field function with identical interval maxima, regularity set, and difference
-map $\Phi$ on $\overline{S}_n$ (`arXiv:2112.10169v2`, Section 2, lines 455–466).
+map $\Phi$ on $\overline{S}_n$ (`arXiv:2112.10169v3`, Section 2, lines 455–466).
 
 ## Main declarations
 
@@ -38,7 +38,7 @@ map $\Phi$ on $\overline{S}_n$ (`arXiv:2112.10169v2`, Section 2, lines 455–466
 
 ## Source correspondence
 
-Corresponds to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v2`),
+Corresponds to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v3`),
 Section 2 (lines 455–466, reducing arbitrary $n$-field functions to upper semicontinuous
 $n$-field functions).
 

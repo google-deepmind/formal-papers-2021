@@ -1,5 +1,7 @@
 # A New Look at the Hardy–Littlewood–Pólya Inequality of Majorization
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Constantin P. Niculescu, *"A new look at the Hardy-Littlewood-Pólya inequality of majorization"*, *Journal of Mathematical Analysis and Applications* **501** (2021), Issue 2, 125211 (`arXiv:2104.11605v1`).
 
 ## Source & Attribution

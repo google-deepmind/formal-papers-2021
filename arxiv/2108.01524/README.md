@@ -1,14 +1,16 @@
 # Generalising Kapranov's Theorem for Tropical Geometry over Hyperfields (`arXiv:2108.01524`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of James Maxwell, *"Generalising Kapranov's theorem for tropical geometry over
-hyperfields"*, `arXiv:2108.01524` (`arXiv:2108.01524v2`, published in *Journal of Algebra* 637
+hyperfields"*, `arXiv:2108.01524` (`arXiv:2108.01524v3`, published in *Journal of Algebra* 637
 (2024), DOI: https://doi.org/10.1016/j.jalgebra.2023.09.018).
 
 ## Formalization Notes
 
 Source: James Maxwell, *Generalising Kapranov's theorem for tropical geometry over hyperfields*,
 `arXiv:2108.01524` (`main.tex`, April 2022 manuscript corresponding to
-`arXiv:2108.01524v2`; published in *Journal of Algebra* 637 (2024),
+`arXiv:2108.01524v3`; published in *Journal of Algebra* 637 (2024),
 DOI: https://doi.org/10.1016/j.jalgebra.2023.09.018).
 
 ### 1. Omitted Surjectivity Hypothesis in Generalised Kapranov's Theorem (Theorem 1.1, lines 145–148; Theorem 3.4, lines 566–569)
@@ -66,7 +68,7 @@ Both sharp forms of the theorem are proved in `Papers/arxiv_2108_01524/Kapranov.
 - **Title**: *Generalising Kapranov's theorem for tropical geometry over hyperfields*
 - **Author(s)**: James Maxwell
 - **Copyright**: Copyright © 2024 James Maxwell (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.01524 (`arXiv:2108.01524`, manuscript version `arXiv:2108.01524v2`); DOI: https://doi.org/10.1016/j.jalgebra.2023.09.018; *Journal of Algebra* 637 (2024)
+- **Source**: https://arxiv.org/abs/2108.01524 (`arXiv:2108.01524`, manuscript version `arXiv:2108.01524v3`); DOI: https://doi.org/10.1016/j.jalgebra.2023.09.018; *Journal of Algebra* 637 (2024)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and documentation are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

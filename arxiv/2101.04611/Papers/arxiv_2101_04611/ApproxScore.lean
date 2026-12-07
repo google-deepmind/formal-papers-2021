@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tiandong Wang, Panpan Zhang, "Directed
    Hybrid Random Networks Mixing Preferential Attachment with Uniform Attachment Mechanisms",
-   arXiv:2101.04611 (v1), https://arxiv.org/abs/2101.04611. Public domain dedication under CC0
+   arXiv:2101.04611 (v2), https://arxiv.org/abs/2101.04611. Public domain dedication under CC0
    1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -31,7 +31,7 @@ import Mathlib.Tactic.Ring
 # Section 4.1 Approximate Score Equations, Stationary Limits, and Asymptotic Validity
 
 This module formalizes the degree-tail approximate score equations from Section 4.1
-(Equations (13) and (14), lines 697–735) of Wang and Zhang (`arXiv:2101.04611v1`) under standard
+(Equations (13) and (14), lines 697–735) of Wang and Zhang (`arXiv:2101.04611v2`) under standard
 Lean axioms.
 
 ## Main declarations
@@ -85,11 +85,11 @@ Lean axioms.
 ## Source correspondence
 
 * Section 4.1 (score decomposition, Equations (13) and (14), and the $p$-score discussion,
-  lines 663–735) in `HRN-arxiv.tex` (`arXiv:2101.04611v1`).
+  lines 663–735) in `HRN-arxiv.tex` (`arXiv:2101.04611v2`).
 
 ## Source discrepancies
 
-* In `HRN-arxiv.tex` (`arXiv:2101.04611v1`), Section 4.1, lines
+* In `HRN-arxiv.tex` (`arXiv:2101.04611v2`), Section 4.1, lines
   699–722, the factor $1/p$ from the score decomposition on lines 671–675 is omitted when passing
   to the approximate score equations Equation (13) (line 709) and Equation (14) (line 719). As a
   consequence:

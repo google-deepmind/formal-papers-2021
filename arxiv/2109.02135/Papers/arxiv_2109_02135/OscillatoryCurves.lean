@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhituo Wang, "On the sector counting
-   lemma", arXiv:2109.02135 (v1), https://arxiv.org/abs/2109.02135, DOI:
+   lemma", arXiv:2109.02135 (v3), https://arxiv.org/abs/2109.02135, DOI:
    https://doi.org/10.1007/s11005-021-01463-5. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -28,7 +28,7 @@ compactly supported `C^∞` and piecewise-polynomial `C^3` unit bumps (`smoothUn
 `hermiteUnitBump`), and super-exponentially damped oscillatory series (`symEta`, `asymEta`) used
 to build smooth quasi-symmetric and `C^2` quasi-asymmetric strictly convex Fermi curves in
 Section 3 and Section 4.1 of Zhituo Wang, *"On the sector counting lemma"*
-(`arXiv:2109.02135v1`), under standard Lean axioms.
+(`arXiv:2109.02135v3`), under standard Lean axioms.
 
 ## Main declarations
 

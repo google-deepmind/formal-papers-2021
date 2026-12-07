@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Edileno de Almeida Santos, Sergio
    Rodrigues, "Positive characteristic Darboux-Jouanolou integrability of differential forms",
-   arXiv:2102.00520, https://arxiv.org/abs/2102.00520, DOI:
+   arXiv:2102.00520v1, https://arxiv.org/abs/2102.00520v1, DOI:
    https://doi.org/10.1016/j.jpaa.2022.107195. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -17,19 +17,21 @@ import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 
 /-!
-# Formal Refutations of Positive-Characteristic Claims in `arXiv:2102.00520`
+# Formal Refutations of Positive-Characteristic Claims in `arXiv:2102.00520v1`
 
 Standard-Lean-axiom refutations (and standing-hypothesis non-vacuity) over `ZMod 2` inside
-`namespace Papers.«arxiv-2102.00520»`:
+`namespace Papers.arxiv_2102_00520`:
 
-* `Papers.«arxiv-2102.00520».standing_hypotheses_nonempty`
-* `Papers.«arxiv-2102.00520».proposition_log_disproof` (`\label{P:Log}`, `main.tex:496-502`)
-* `Papers.«arxiv-2102.00520».proposition_factor1_disproof` (`\label{P:Factor1}`, `main.tex:795`)
-* `Papers.«arxiv-2102.00520».theorem_main_disproof` (`\label{T:Main}`, `main.tex:158, 639`)
-* `Papers.«arxiv-2102.00520».corollary_field_disproof` (`\label{Cor: Field}`, `main.tex:693`)
-* `Papers.«arxiv-2102.00520».corollary_log_disproof` (`\label{Corol P:log}`, `main.tex:515`)
-* `Papers.«arxiv-2102.00520».theorem_main4_disproof` (`\label{T:Main4}`, `main.tex:844`)
-* `Papers.«arxiv-2102.00520».theorem_main2_disproof` (`\label{T:Main2}`, `main.tex:181, 903`)
+* `Papers.arxiv_2102_00520.standing_hypotheses_nonempty`
+* `Papers.arxiv_2102_00520.proposition_log_disproof` (Proposition 4.2, `main.tex:496-502`)
+* `Papers.arxiv_2102_00520.proposition_factor1_disproof` (Proposition 6.2, `main.tex:795-811`)
+* `Papers.arxiv_2102_00520.theorem_main_disproof` (Theorem 5.3 / Theorem A,
+  `main.tex:158-161, 639-678`)
+* `Papers.arxiv_2102_00520.corollary_field_disproof` (Corollary 5.4, `main.tex:693-699`)
+* `Papers.arxiv_2102_00520.corollary_log_disproof` (Corollary 4.3, `main.tex:515-528`)
+* `Papers.arxiv_2102_00520.theorem_main4_disproof` (Theorem 6.4, `main.tex:844-862`)
+* `Papers.arxiv_2102_00520.theorem_main2_disproof` (Theorem 6.6 / Theorem B,
+  `main.tex:181-183, 903-940`)
 -/
 
 public section
@@ -261,8 +263,8 @@ private lemma P2_no_first_integral :
 
 end VectorField2D
 
-/-- Formal refutation of `P:Log` (`main.tex:496-502`) over `ZMod 2` (`n = 3`, `r = 1`, `d = 5`,
-`m = 3`). -/
+/-- Formal refutation of Proposition 4.2 (`main.tex:496-502`) over `ZMod 2`
+(`n = 3`, `r = 1`, `d = 5`, `m = 3`). -/
 theorem proposition_log_disproof :
     ∃ (p n r d m : ℕ) (_ : Fact p.Prime) (_ : CharP (ZMod 2) p)
       (ω : ↥(⋀[MvPolynomial (Fin n) (ZMod 2)]^r Ω[MvPolynomial (Fin n) (ZMod 2)⁄ZMod 2]))
@@ -687,8 +689,8 @@ private lemma factor1_sum_eq_zero
     rw [hdlog, map_zero]
   rw [hsum_term, hzero_ι, mul_zero]
 
-/-- Formal refutation of `P:Factor1` (`main.tex:795-811`) over `ZMod 2` (`n = 4`, `r = 2`,
-`d = 8`, `m = 3`). -/
+/-- Formal refutation of Proposition 6.2 (`main.tex:795-811`) over `ZMod 2`
+(`n = 4`, `r = 2`, `d = 8`, `m = 3`). -/
 theorem proposition_factor1_disproof :
     ∃ (p n r d m : ℕ) (_ : Fact p.Prime) (_ : CharP (ZMod 2) p)
       (ω : ↥(⋀[MvPolynomial (Fin n) (ZMod 2)]^r Ω[MvPolynomial (Fin n) (ZMod 2)⁄ZMod 2]))
@@ -777,8 +779,8 @@ private lemma masks6_setup :
   obtain ⟨hD_eq, hD_ne⟩ := D_toMvPolynomial_zero (n := 2) (P i) (hP_deriv i)
   exact ⟨pderiv_toMvPolynomial_ne (by decide : (1 : Fin 2) ≠ 0) (P i), hD_eq, hD_ne⟩
 
-/-- Formal refutation of `T:Main` / Theorem A (`main.tex:158, 639`) over `ZMod 2` (`n = 2`,
-`r = 1`, `d = 16`). -/
+/-- Formal refutation of Theorem 5.3 / Theorem A (`main.tex:158-161, 639-678`) over `ZMod 2`
+(`n = 2`, `r = 1`, `d = 16`). -/
 theorem theorem_main_disproof :
     ∃ (p n r d : ℕ) (_ : Fact p.Prime) (_ : CharP (ZMod 2) p)
       (ω : ↥(⋀[MvPolynomial (Fin n) (ZMod 2)]^r Ω[MvPolynomial (Fin n) (ZMod 2)⁄ZMod 2]))
@@ -847,7 +849,7 @@ theorem theorem_main_disproof :
       mul_comm c1, mul_comm c0]
     exact hrel
 
-/-- Formal refutation of `Cor: Field` (`main.tex:693`) over `ZMod 2` (`n = 2`, `d = 16`). -/
+/-- Formal refutation of Corollary 5.4 (`main.tex:693-699`) over `ZMod 2` (`n = 2`, `d = 16`). -/
 theorem corollary_field_disproof :
     ∃ (p n d : ℕ) (_ : Fact p.Prime) (_ : CharP (ZMod 2) p)
       (P : Fin n → MvPolynomial (Fin n) (ZMod 2))
@@ -918,7 +920,7 @@ private lemma form3_25_setup :
   · exact Finset.dvd_prod_of_mem F25 (Finset.mem_univ i)
   · exact dvd_mul_of_dvd_left (Finset.dvd_prod_of_mem F25 (Finset.mem_univ i)) _
 
-/-- Formal refutation of `Corol P:log` (`main.tex:515`) over `ZMod 2` (`n = 3`, `r = 1`). -/
+/-- Formal refutation of Corollary 4.3 (`main.tex:515-528`) over `ZMod 2` (`n = 3`, `r = 1`). -/
 theorem corollary_log_disproof :
     ∃ (p n r d : ℕ) (_ : Fact p.Prime) (_ : CharP (ZMod 2) p)
       (ω : ↥(⋀[MvPolynomial (Fin n) (ZMod 2)]^r Ω[MvPolynomial (Fin n) (ZMod 2)⁄ZMod 2]))
@@ -945,8 +947,8 @@ theorem corollary_log_disproof :
   exact hne0
     (form3_closed_wedge_eq_zero B25 hB0 hBp1 hBp2 (deRhamDiff_ι_of_isLogarithmicOneForm hη) hw)
 
-/-- Formal refutation of both sentences of `T:Main4` (`main.tex:844`) over `ZMod 2` (`n = 3`,
-`r = 1`). -/
+/-- Formal refutation of both sentences of Theorem 6.4 (`main.tex:844-862`) over `ZMod 2`
+(`n = 3`, `r = 1`). -/
 theorem theorem_main4_disproof :
     ∃ (p n r d : ℕ) (_ : Fact p.Prime) (_ : CharP (ZMod 2) p)
       (ω : ↥(⋀[MvPolynomial (Fin n) (ZMod 2)]^r Ω[MvPolynomial (Fin n) (ZMod 2)⁄ZMod 2]))
@@ -985,8 +987,8 @@ theorem theorem_main4_disproof :
     exact hdf0
       (form3_closed_wedge_eq_zero B25 hB0 hBp1 hBp2 (KaehlerDifferential.deRhamDiff_ι_D _) hw)
 
-/-- Formal refutation of `T:Main2` / Theorem B (`main.tex:181, 903`) over `ZMod 2` (`n = 3`,
-`r = 1`). -/
+/-- Formal refutation of Theorem 6.6 / Theorem B (`main.tex:181-183, 903-940`) over `ZMod 2`
+(`n = 3`, `r = 1`). -/
 theorem theorem_main2_disproof :
     ∃ (p n r d : ℕ) (_ : Fact p.Prime) (_ : CharP (ZMod 2) p)
       (ω : ↥(⋀[MvPolynomial (Fin n) (ZMod 2)]^r Ω[MvPolynomial (Fin n) (ZMod 2)⁄ZMod 2]))

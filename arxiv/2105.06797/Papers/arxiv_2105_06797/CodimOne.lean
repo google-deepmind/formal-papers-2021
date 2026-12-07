@@ -77,7 +77,7 @@ Lean axioms:
   required (`beta_eq_of_alpha_codim_one`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_06797
 
@@ -459,11 +459,11 @@ instance instBracket : Bracket (CharTwoCounterexample F) (CharTwoCounterexample 
 @[simp, grind =] theorem bracket_x₃ (u v : CharTwoCounterexample F) : ⁅u, v⁆.x₃ = u.x₁ * v.x₁ := rfl
 
 /-- First standard basis vector `e₁ = (1, 0, 0)`. -/
-def e₁ : CharTwoCounterexample F := ⟨1, 0, 0⟩
+@[expose] def e₁ : CharTwoCounterexample F := ⟨1, 0, 0⟩
 /-- Second standard basis vector `e₂ = (0, 1, 0)`. -/
-def e₂ : CharTwoCounterexample F := ⟨0, 1, 0⟩
+@[expose] def e₂ : CharTwoCounterexample F := ⟨0, 1, 0⟩
 /-- Third standard basis vector `e₃ = (0, 0, 1)`. -/
-def e₃ : CharTwoCounterexample F := ⟨0, 0, 1⟩
+@[expose] def e₃ : CharTwoCounterexample F := ⟨0, 0, 1⟩
 
 @[simp, grind =] theorem e₁_x₁ : (e₁ : CharTwoCounterexample F).x₁ = 1 := rfl
 @[simp, grind =] theorem e₁_x₂ : (e₁ : CharTwoCounterexample F).x₂ = 0 := rfl
@@ -1062,7 +1062,7 @@ theorem splitsOverDerived_of_isCoatom_of_isAbelian_of_not_ideal (hsolv : IsSolva
             RightLeibnizAlgebra.bracketSubmodule_le_iff]
           exact fun x hx y _ ↦
             (Submodule.mem_bot F).mpr ((mem_centerIdeal_iff.mp (hder_le_Z hx)).1 y)⟩
-        exact absurd ⟨barnes_ideal_of_isNilpotent_of_isCoatom hnil hmax, rfl⟩ hnot
+        exact absurd ⟨barnesIdealOfIsNilpotentOfIsCoatom hnil hmax, rfl⟩ hnot
     have hJ_eq_frat : J = frattiniIdeal F L :=
       le_antisymm (hinf_eq_J ▸ center_inf_derived_le_frattiniIdeal) hfrat_le_J
     exact ⟨hJ_eq_frat, hJ_eq_frat.symm.trans hinf_eq_J.symm, hchief⟩

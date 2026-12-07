@@ -25,15 +25,17 @@ structure (`MatchDSBase`, `MatchDSAdvance`) and proves **Lemma `lem:match-correc
 
 ## Main definitions
 
-* `matchStep`, `runMatchFuel`, `findMaximalAPsState`, `findMaximalAPs`, `findMaximalAPsVisits`.
+* `matchStepWithMate`, `runMatchFuelWithMate`, `findMaximalAPsWithMate`,
+  `findMaximalAPsVisitsWithMate`, and compatibility wrappers `findMaximalAPs`,
+  `findMaximalAPsVisits`.
 
 ## Main results
 
-* `findMaximalAPs_correct` (Lemma `lem:match-correctness`, `main.tex:777-779`): computes a valid,
-  pairwise vertex-disjoint, maximal family of eligible `M`-augmenting paths.
-* `findMaximalAPs_time_bound` (Lemma `lem:match-time`, `main.tex:786-788`): total `AVLTree` node
-  visits and steps (including `MATCH` construction) are at most
-  `6 * (inst.coverSize + (nS + nT)) * (2 * Nat.log 2 (nS + nT + 1) + 2)`.
+* `findMaximalAPsWithMate_correct` (Lemma `lem:match-correctness`, `main.tex:777-779`): computes a
+  valid, pairwise vertex-disjoint, maximal family of eligible `M`-augmenting paths.
+* `findMaximalAPsWithMate_time_bound` (Lemma `lem:match-time`, `main.tex:786-788`): total `AVLTree`
+  node visits and steps with `O(1)` `MateTable` lookups are at most
+  `5 * (inst.coverSize + (nS + nT)) * (2 * Nat.log 2 (nS + nT + 1) + 2)`.
 -/
 
 public section
@@ -47,9 +49,10 @@ section FindMaximalAPs
 
 variable {nS nT : ℕ}
 
-/-- One atomic step of `FIND_MAXIMAL_APS` (`main.tex:758-773`); returns `none` when finished. -/
-def matchStep (inst : BicliqueInstance nS nT) (y : LeftV nS nT → ℤ) (z : RightV nS nT → ℤ)
-    (M : Finset (LeftV nS nT × RightV nS nT)) (st : MatchState inst) :
+/-- One atomic step of `FIND_MAXIMAL_APS` (`main.tex:758-773`) using an `O(1)` `MateTable`; returns
+`none` when finished. -/
+def matchStepWithMate (inst : BicliqueInstance nS nT) (y : LeftV nS nT → ℤ)
+    (z : RightV nS nT → ℤ) (mate : MateTable nS nT) (st : MatchState inst) :
     Option (MatchState inst) :=
   match st.path with
   | none =>
@@ -69,7 +72,7 @@ def matchStep (inst : BicliqueInstance nS nT) (y : LeftV nS nT → ℤ) (z : Rig
     | Sum.inl u₀ =>
       let vE2 : RightV nS nT := Sum.inr u₀
       if vE2 ∉ st.markedB ∧ y (Sum.inl u₀) + z vE2 = (inst.wE2 u₀ : ℤ) + 1 then
-        some (markAndAdvance inst z M st (Sum.inl u₀) revEdges vE2 1)
+        some (markAndAdvanceWithMate inst z mate st (Sum.inl u₀) revEdges vE2 1)
       else
         match st.remIdx u₀ with
         | [] =>
@@ -82,7 +85,7 @@ def matchStep (inst : BicliqueInstance nS nT) (y : LeftV nS nT → ℤ) (z : Rig
           | some m =>
             if hm : m - 1 < nT then
               let v₀ : Fin nT := ⟨m - 1, hm⟩
-              some (markAndAdvance inst z M st (Sum.inl u₀) revEdges (Sum.inl v₀) vis)
+              some (markAndAdvanceWithMate inst z mate st (Sum.inl u₀) revEdges (Sum.inl v₀) vis)
             else
               some { st with
                 remIdx := Function.update st.remIdx u₀ ks
@@ -94,7 +97,7 @@ def matchStep (inst : BicliqueInstance nS nT) (y : LeftV nS nT → ℤ) (z : Rig
     | Sum.inr v₀ =>
       let vE3 : RightV nS nT := Sum.inl v₀
       if vE3 ∉ st.markedB ∧ y (Sum.inr v₀) + z vE3 = (inst.wE3 v₀ : ℤ) + 1 then
-        some (markAndAdvance inst z M st (Sum.inr v₀) revEdges vE3 1)
+        some (markAndAdvanceWithMate inst z mate st (Sum.inr v₀) revEdges vE3 1)
       else if st.e1Failed v₀ then
         some { st with
           path := backtrackPath revEdges
@@ -105,7 +108,7 @@ def matchStep (inst : BicliqueInstance nS nT) (y : LeftV nS nT → ℤ) (z : Rig
         | some m =>
           if hm : m - 1 < nS then
             let u₀ : Fin nS := ⟨m - 1, hm⟩
-            some (markAndAdvance inst z M st (Sum.inr v₀) revEdges (Sum.inr u₀) vis)
+            some (markAndAdvanceWithMate inst z mate st (Sum.inr v₀) revEdges (Sum.inr u₀) vis)
           else
             some { st with
               e1Failed := Function.update st.e1Failed v₀ true
@@ -117,40 +120,69 @@ def matchStep (inst : BicliqueInstance nS nT) (y : LeftV nS nT → ℤ) (z : Rig
             path := backtrackPath revEdges
             visits := st.visits + vis }
 
-/-- Run `matchStep` for up to `fuel` iterations, stopping early when `matchStep = none`. -/
-def runMatchFuel (inst : BicliqueInstance nS nT) (y : LeftV nS nT → ℤ) (z : RightV nS nT → ℤ)
-    (M : Finset (LeftV nS nT × RightV nS nT)) : ℕ → MatchState inst → MatchState inst
+/-- One atomic step of `FIND_MAXIMAL_APS` (`main.tex:758-773`) parameterized by `M : Finset`. -/
+def matchStep (inst : BicliqueInstance nS nT) (y : LeftV nS nT → ℤ) (z : RightV nS nT → ℤ)
+    (M : Finset (LeftV nS nT × RightV nS nT)) (st : MatchState inst) :
+    Option (MatchState inst) :=
+  matchStepWithMate inst y z (MateTable.ofMatching M) st
+
+/-- Run `matchStepWithMate` for up to `fuel` iterations, stopping early on `none`. -/
+def runMatchFuelWithMate (inst : BicliqueInstance nS nT) (y : LeftV nS nT → ℤ)
+    (z : RightV nS nT → ℤ) (mate : MateTable nS nT) :
+    ℕ → MatchState inst → MatchState inst
   | 0, st => st
   | fuel + 1, st =>
-    match matchStep inst y z M st with
+    match matchStepWithMate inst y z mate st with
     | none => st
-    | some st' => runMatchFuel inst y z M fuel st'
+    | some st' => runMatchFuelWithMate inst y z mate fuel st'
+
+/-- Run `matchStep` for up to `fuel` iterations, stopping early when `matchStep = none`. -/
+def runMatchFuel (inst : BicliqueInstance nS nT) (y : LeftV nS nT → ℤ) (z : RightV nS nT → ℤ)
+    (M : Finset (LeftV nS nT × RightV nS nT)) : ℕ → MatchState inst → MatchState inst :=
+  runMatchFuelWithMate inst y z (MateTable.ofMatching M)
+
+/-- Complete `FIND_MAXIMAL_APS` (`main.tex:758-773`) using an `O(1)` `MateTable`. -/
+def findMaximalAPsStateWithMate (inst : BicliqueInstance nS nT) (y : LeftV nS nT → ℤ)
+    (z : RightV nS nT → ℤ) (mate : MateTable nS nT) : MatchState inst :=
+  let st₀ := MatchState.initWithMate inst z mate
+  runMatchFuelWithMate inst y z mate (matchPotential inst st₀) st₀
 
 /-- Complete `FIND_MAXIMAL_APS` algorithm (`main.tex:758-773`) returning the final state (including
 the maximal augmenting path family `𝒜` and exact `AVLTree` visit count). -/
 def findMaximalAPsState (inst : BicliqueInstance nS nT) (y : LeftV nS nT → ℤ)
     (z : RightV nS nT → ℤ) (M : Finset (LeftV nS nT × RightV nS nT)) : MatchState inst :=
-  let st₀ := MatchState.init inst z M
-  runMatchFuel inst y z M (matchPotential inst st₀) st₀
+  findMaximalAPsStateWithMate inst y z (MateTable.ofMatching M)
+
+/-- Maximal family `𝒜` of disjoint eligible augmenting paths computed via `MateTable`. -/
+def findMaximalAPsWithMate (inst : BicliqueInstance nS nT) (y : LeftV nS nT → ℤ)
+    (z : RightV nS nT → ℤ) (mate : MateTable nS nT) :
+    List (List (LeftV nS nT × RightV nS nT)) :=
+  (findMaximalAPsStateWithMate inst y z mate).paths
 
 /-- Maximal family `𝒜` of disjoint eligible augmenting paths computed by `FIND_MAXIMAL_APS`. -/
 def findMaximalAPs (inst : BicliqueInstance nS nT) (y : LeftV nS nT → ℤ)
     (z : RightV nS nT → ℤ) (M : Finset (LeftV nS nT × RightV nS nT)) :
     List (List (LeftV nS nT × RightV nS nT)) :=
-  (findMaximalAPsState inst y z M).paths
+  findMaximalAPsWithMate inst y z (MateTable.ofMatching M)
+
+/-- Exact total `AVLTree` visits + step count of `FIND_MAXIMAL_APS` using `MateTable`. -/
+def findMaximalAPsVisitsWithMate (inst : BicliqueInstance nS nT) (y : LeftV nS nT → ℤ)
+    (z : RightV nS nT → ℤ) (mate : MateTable nS nT) : ℕ :=
+  matchBuildVisits inst z + (findMaximalAPsStateWithMate inst y z mate).visits
 
 /-- Exact total `AVLTree` visits + step count of `FIND_MAXIMAL_APS` (including `MATCH` build). -/
 def findMaximalAPsVisits (inst : BicliqueInstance nS nT) (y : LeftV nS nT → ℤ)
     (z : RightV nS nT → ℤ) (M : Finset (LeftV nS nT × RightV nS nT)) : ℕ :=
-  matchBuildVisits inst z + (findMaximalAPsState inst y z M).visits
+  findMaximalAPsVisitsWithMate inst y z (MateTable.ofMatching M)
 
-/-- Main single-step preservation theorem for `matchStep`. -/
-private theorem matchStep_spec {inst : BicliqueInstance nS nT}
+/-- Main single-step preservation theorem for `matchStepWithMate`. -/
+private theorem matchStepWithMate_spec {inst : BicliqueInstance nS nT}
     {y : LeftV nS nT → ℤ} {z : RightV nS nT → ℤ}
-    {M : Finset (LeftV nS nT × RightV nS nT)}
+    {M : Finset (LeftV nS nT × RightV nS nT)} {mate : MateTable nS nT}
     (hfeas : IsOneFeasible inst.graph inst.cost y z M)
+    (hmate : IsMateTable M mate)
     {st st' : MatchState inst} (hinv : MatchInv inst y z M st)
-    (hstep : matchStep inst y z M st = some st') :
+    (hstep : matchStepWithMate inst y z mate st = some st') :
     MatchInv inst y z M st' ∧
       matchPotential inst st' < matchPotential inst st ∧
       st'.visits + matchBudget inst st' ≤ st.visits + matchBudget inst st := by
@@ -159,9 +191,9 @@ private theorem matchStep_spec {inst : BicliqueInstance nS nT}
   cases hpath : st.path with
   | none =>
     cases hfq : st.freeQueue with
-    | nil => simp [matchStep, hpath, hfq] at hstep
+    | nil => simp [matchStepWithMate, hpath, hfq] at hstep
     | cons r rs =>
-      simp only [matchStep, hpath, hfq] at hstep
+      simp only [matchStepWithMate, hpath, hfq] at hstep
       split_ifs at hstep with hr
       · cases hstep
         set st1 : MatchState inst :=
@@ -292,10 +324,10 @@ private theorem matchStep_spec {inst : BicliqueInstance nS nT}
     rcases ur with ⟨u, revEdges⟩
     cases u with
     | inl u₀ =>
-      simp only [matchStep, hpath] at hstep
+      simp only [matchStepWithMate, hpath] at hstep
       split_ifs at hstep with hE2
       · cases hstep
-        exact markAndAdvance_spec hfeas hinv hpath hE2.1 (by simp)
+        exact markAndAdvanceWithMate_spec hfeas hmate hinv hpath hE2.1 (by simp)
           (by rw [BicliqueInstance.cost_inl_inr]; exact hE2.2) hH_pos
       · cases hrem : st.remIdx u₀ with
         | nil =>
@@ -386,7 +418,7 @@ private theorem matchStep_spec {inst : BicliqueInstance nS nT}
                 rw [BicliqueInstance.cost_eq_natCost]
                 exact_mod_cast inst.natCost_inl_inl_le (List.get_mem _ _) hu₀_P hv₀_Q
               omega
-            exact markAndAdvance_spec hfeas hinv hpath hv₀_unm hG helig hvis
+            exact markAndAdvanceWithMate_spec hfeas hmate hinv hpath hv₀_unm hG helig hvis
           | none =>
             simp only [hres, Option.some.injEq] at hstep
             subst hstep
@@ -466,10 +498,10 @@ private theorem matchStep_spec {inst : BicliqueInstance nS nT}
                 rw [← hsum_rem]; ring
               nlinarith
     | inr v₀ =>
-      simp only [matchStep, hpath] at hstep
+      simp only [matchStepWithMate, hpath] at hstep
       split_ifs at hstep with hE3 hfail
       · cases hstep
-        exact markAndAdvance_spec hfeas hinv hpath hE3.1 (by simp)
+        exact markAndAdvanceWithMate_spec hfeas hmate hinv hpath hE3.1 (by simp)
           (by rw [BicliqueInstance.cost_inr_inl]; exact hE3.2) hH_pos
       · cases hstep
         have hu_closed : ∀ v, inst.graph (Sum.inr v₀, v) = true →
@@ -522,7 +554,8 @@ private theorem matchStep_spec {inst : BicliqueInstance nS nT}
               inst.cost (Sum.inr v₀, Sum.inr u₀) + 1 := by
             rw [BicliqueInstance.cost_inr_inr]
             omega
-          exact markAndAdvance_spec hfeas hinv hpath hu₀_unm (inst.graph_inr_inr v₀ u₀) helig hvis
+          exact markAndAdvanceWithMate_spec hfeas hmate hinv hpath hu₀_unm
+            (inst.graph_inr_inr v₀ u₀) helig hvis
         | none =>
           simp only [hres, Option.some.injEq] at hstep
           subst hstep
@@ -594,55 +627,56 @@ private theorem matchStep_spec {inst : BicliqueInstance nS nT}
               rw [← hcard_e1]; ring
             nlinarith
 
-private theorem runMatchFuel_spec {inst : BicliqueInstance nS nT}
+private theorem runMatchFuelWithMate_spec {inst : BicliqueInstance nS nT}
     {y : LeftV nS nT → ℤ} {z : RightV nS nT → ℤ}
-    {M : Finset (LeftV nS nT × RightV nS nT)}
-    (hfeas : IsOneFeasible inst.graph inst.cost y z M) :
+    {M : Finset (LeftV nS nT × RightV nS nT)} {mate : MateTable nS nT}
+    (hfeas : IsOneFeasible inst.graph inst.cost y z M) (hmate : IsMateTable M mate) :
     ∀ (fuel : ℕ) (st : MatchState inst),
       MatchInv inst y z M st →
       matchPotential inst st ≤ fuel →
-      let stF := runMatchFuel inst y z M fuel st
+      let stF := runMatchFuelWithMate inst y z mate fuel st
       MatchInv inst y z M stF ∧
-        matchStep inst y z M stF = none ∧
+        matchStepWithMate inst y z mate stF = none ∧
         stF.visits + matchBudget inst stF ≤ st.visits + matchBudget inst st := by
   intro fuel
   induction fuel with
   | zero =>
     intro st hinv hpot
-    cases hstep : matchStep inst y z M st with
+    cases hstep : matchStepWithMate inst y z mate st with
     | none => exact ⟨hinv, hstep, le_rfl⟩
     | some st' =>
-      have ⟨_, hlt, _⟩ := matchStep_spec hfeas hinv hstep
+      have ⟨_, hlt, _⟩ := matchStepWithMate_spec hfeas hmate hinv hstep
       omega
   | succ fuel ih =>
     intro st hinv hpot
-    dsimp only [runMatchFuel]
-    cases hstep : matchStep inst y z M st with
+    dsimp only [runMatchFuelWithMate]
+    cases hstep : matchStepWithMate inst y z mate st with
     | none => exact ⟨hinv, hstep, le_rfl⟩
     | some st' =>
-      have ⟨hinv', hlt, hbud⟩ := matchStep_spec hfeas hinv hstep
+      have ⟨hinv', hlt, hbud⟩ := matchStepWithMate_spec hfeas hmate hinv hstep
       have ⟨hinvF, hdoneF, hbudF⟩ := ih st' hinv' (by omega)
       exact ⟨hinvF, hdoneF, hbudF.trans hbud⟩
 
-/-- **Lemma `lem:match-correctness` (`main.tex:777-779`)**: `FIND_MAXIMAL_APS` computes a valid,
-pairwise vertex-disjoint, maximal family of eligible `M`-augmenting paths. -/
-theorem findMaximalAPs_correct {inst : BicliqueInstance nS nT}
+/-- **Lemma `lem:match-correctness` (`main.tex:777-779`)**: `FIND_MAXIMAL_APS` using an `O(1)`
+`MateTable` computes a valid, pairwise vertex-disjoint, maximal family of eligible `M`-augmenting
+paths. -/
+theorem findMaximalAPsWithMate_correct {inst : BicliqueInstance nS nT}
     {y : LeftV nS nT → ℤ} {z : RightV nS nT → ℤ}
-    {M : Finset (LeftV nS nT × RightV nS nT)}
-    (hfeas : IsOneFeasible inst.graph inst.cost y z M) :
-    IsMaximalDisjointEligibleAPs inst y z M (findMaximalAPs inst y z M) := by
-  let st₀ := MatchState.init inst z M
-  have ⟨hinvF, hdone, _⟩ := runMatchFuel_spec hfeas (matchPotential inst st₀) st₀
-    (matchInv_init inst y z M) le_rfl
+    {M : Finset (LeftV nS nT × RightV nS nT)} {mate : MateTable nS nT}
+    (hfeas : IsOneFeasible inst.graph inst.cost y z M) (hmate : IsMateTable M mate) :
+    IsMaximalDisjointEligibleAPs inst y z M (findMaximalAPsWithMate inst y z mate) := by
+  let st₀ := MatchState.initWithMate inst z mate
+  have ⟨hinvF, hdone, _⟩ := runMatchFuelWithMate_spec hfeas hmate (matchPotential inst st₀) st₀
+    (matchInv_initWithMate inst y z hmate) le_rfl
   change IsMaximalDisjointEligibleAPs inst y z M
-    (runMatchFuel inst y z M (matchPotential inst st₀) st₀).paths
-  set stF := runMatchFuel inst y z M (matchPotential inst st₀) st₀
+    (runMatchFuelWithMate inst y z mate (matchPotential inst st₀) st₀).paths
+  set stF := runMatchFuelWithMate inst y z mate (matchPotential inst st₀) st₀
   have hpath_none : stF.path = none := by
     cases hp : stF.path with
     | none => rfl
     | some ur =>
       rcases ur with ⟨u | v, revEdges⟩
-      · simp only [matchStep, hp] at hdone
+      · simp only [matchStepWithMate, hp] at hdone
         split_ifs at hdone
         cases hrem : stF.remIdx u with
         | nil => simp [hrem] at hdone
@@ -653,7 +687,7 @@ theorem findMaximalAPs_correct {inst : BicliqueInstance nS nT}
           | some m =>
             simp only [hres] at hdone
             split_ifs at hdone
-      · simp only [matchStep, hp] at hdone
+      · simp only [matchStepWithMate, hp] at hdone
         split_ifs at hdone
         cases hres : (avlFindByKey (y (Sum.inr v)) stF.tree1).1 with
         | none => simp [hres] at hdone
@@ -664,7 +698,7 @@ theorem findMaximalAPs_correct {inst : BicliqueInstance nS nT}
     cases hfq : stF.freeQueue with
     | nil => rfl
     | cons r rs =>
-      simp only [matchStep, hpath_none, hfq] at hdone
+      simp only [matchStepWithMate, hpath_none, hfq] at hdone
       split_ifs at hdone
   have hall_free_marked : ∀ u : LeftV nS nT, u ∉ matchedLeft M → u ∈ stF.markedR := by
     intro u hu
@@ -727,25 +761,34 @@ theorem findMaximalAPs_correct {inst : BicliqueInstance nS nT}
   have heLast_mem : eLast ∈ p := List.mem_of_getLast? heLast
   exact hdisjR eLast heLast_mem heLast_used
 
-/-- **Lemma `lem:match-time` (`main.tex:786-788`)**: total balanced-BST node visits and steps of
-`FIND_MAXIMAL_APS` (including `MATCH` construction) are at most
-`6 * (inst.coverSize + (nS + nT)) * (2 * Nat.log 2 (nS + nT + 1) + 2)`. -/
-theorem findMaximalAPs_time_bound {inst : BicliqueInstance nS nT}
+/-- Standalone `M : Finset` convenience wrapper for `findMaximalAPsWithMate_correct` (builds
+`MateTable.ofMatching M`; `gtScaling` executes `findMaximalAPsWithMate` directly). -/
+theorem findMaximalAPs_correct {inst : BicliqueInstance nS nT}
     {y : LeftV nS nT → ℤ} {z : RightV nS nT → ℤ}
     {M : Finset (LeftV nS nT × RightV nS nT)}
     (hfeas : IsOneFeasible inst.graph inst.cost y z M) :
-    findMaximalAPsVisits inst y z M ≤
-      6 * (inst.coverSize + (nS + nT)) * (2 * Nat.log 2 (nS + nT + 1) + 2) := by
-  let st₀ := MatchState.init inst z M
-  have ⟨_, _, hbud⟩ := runMatchFuel_spec hfeas (matchPotential inst st₀) st₀
-    (matchInv_init inst y z M) le_rfl
+    IsMaximalDisjointEligibleAPs inst y z M (findMaximalAPs inst y z M) :=
+  findMaximalAPsWithMate_correct hfeas (isMateTable_ofMatching (isOneFeasible_iff.mp hfeas).1)
+
+/-- **Lemma `lem:match-time` (`main.tex:786-788`)** for `findMaximalAPsVisitsWithMate`: total
+balanced-BST visits and steps (with `O(1)` `MateTable` lookups) are at most
+`5 * (inst.coverSize + (nS + nT)) * (2 * Nat.log 2 (nS + nT + 1) + 2)`. -/
+theorem findMaximalAPsWithMate_time_bound {inst : BicliqueInstance nS nT}
+    {y : LeftV nS nT → ℤ} {z : RightV nS nT → ℤ}
+    {M : Finset (LeftV nS nT × RightV nS nT)} {mate : MateTable nS nT}
+    (hfeas : IsOneFeasible inst.graph inst.cost y z M) (hmate : IsMateTable M mate) :
+    findMaximalAPsVisitsWithMate inst y z mate ≤
+      5 * (inst.coverSize + (nS + nT)) * (2 * Nat.log 2 (nS + nT + 1) + 2) := by
+  let st₀ := MatchState.initWithMate inst z mate
+  have ⟨_, _, hbud⟩ := runMatchFuelWithMate_spec hfeas hmate (matchPotential inst st₀) st₀
+    (matchInv_initWithMate inst y z hmate) le_rfl
   have hbuild := (matchDS_build_space_and_time inst z).2
-  have hrun_le : (findMaximalAPsState inst y z M).visits ≤ matchBudget inst st₀ := by
-    have h0 : st₀.visits = 0 := MatchState.init_visits inst z M
-    change (runMatchFuel inst y z M (matchPotential inst st₀) st₀).visits ≤ _
+  have hrun_le : (findMaximalAPsStateWithMate inst y z mate).visits ≤ matchBudget inst st₀ := by
+    have h0 : st₀.visits = 0 := MatchState.initWithMate_visits inst z mate
+    change (runMatchFuelWithMate inst y z mate (matchPotential inst st₀) st₀).visits ≤ _
     omega
-  have hbud₀ := matchBudget_init_le inst z M
-  unfold findMaximalAPsVisits
+  have hbud₀ := matchBudget_initWithMate_le inst z mate
+  unfold findMaximalAPsVisitsWithMate
   have hH_le : matchTreeBound nS nT ≤ 2 * Nat.log 2 (nS + nT + 1) + 2 := by
     rw [matchTreeBound_eq]; omega
   have h1 : matchTreeBound nS nT * (3 * (nS + nT) + inst.coverSize) ≤
@@ -758,6 +801,20 @@ theorem findMaximalAPs_time_bound {inst : BicliqueInstance nS nT}
       _ ≤ (inst.coverSize + (nS + nT)) * (2 * Nat.log 2 (nS + nT + 1) + 2) :=
         Nat.mul_le_mul_left _ h2'
   nlinarith
+
+/-- Standalone `M : Finset` convenience wrapper for `findMaximalAPsWithMate_time_bound`. -/
+theorem findMaximalAPs_time_bound {inst : BicliqueInstance nS nT}
+    {y : LeftV nS nT → ℤ} {z : RightV nS nT → ℤ}
+    {M : Finset (LeftV nS nT × RightV nS nT)}
+    (hfeas : IsOneFeasible inst.graph inst.cost y z M) :
+    findMaximalAPsVisits inst y z M ≤
+      6 * (inst.coverSize + (nS + nT)) * (2 * Nat.log 2 (nS + nT + 1) + 2) := by
+  have h := findMaximalAPsWithMate_time_bound hfeas
+    (isMateTable_ofMatching (isOneFeasible_iff.mp hfeas).1)
+  have hle : 5 * (inst.coverSize + (nS + nT)) * (2 * Nat.log 2 (nS + nT + 1) + 2) ≤
+      6 * (inst.coverSize + (nS + nT)) * (2 * Nat.log 2 (nS + nT + 1) + 2) :=
+    Nat.mul_le_mul_right _ (by omega)
+  exact h.trans hle
 
 end FindMaximalAPs
 

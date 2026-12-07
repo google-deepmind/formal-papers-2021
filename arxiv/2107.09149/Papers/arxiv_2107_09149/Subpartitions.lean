@@ -55,7 +55,7 @@ recursions for intervals in Young's lattice, under standard Lean axioms.
 
 ## Source correspondence
 
-Source file: `main_v3.tex` (`arXiv:2107.09149v3`):
+Source file: `main_v3.tex` (`arXiv:2107.09149v1`):
 - Section 3, skew example (p. 5, lines 347–359): `skewExample_le`, `skewExample_card_sdiff`.
 - Section 3, `\label{L:sum}` and `\label{example-sum}` (pp. 5–6, lines 364–416):
   `leftArrowDiagram`, `rightArrowDiagram`, `disjoint_Icc_leftArrow_rightArrow`,
@@ -75,7 +75,7 @@ Source file: `main_v3.tex` (`arXiv:2107.09149v3`):
 
 ## Formalization notes
 
-- In `main_v3.tex` (`arXiv:2107.09149v3`, Section 3,
+- In `main_v3.tex` (`arXiv:2107.09149v1`, Section 3,
   `\label{example-sum}`, p. 6, line 386), for $\mu = (3, 2, 2, 1)$, $\lambda = (5, 5, 4, 2, 2)$,
   and $r = 3$, the third part of $\lambda$ is $\lambda_3 = 4$, so the definition
   $\overrightarrow{\mu}_i = \max(\mu_i, \lambda_r)$ for $1 \le i \le r$ yields

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Subhroshekhar Ghosh, Meixia Lin, Dongfang
    Sun, "Signal Analysis via the Stochastic Geometry of Spectrogram Level Sets",
-   arXiv:2105.02471 (v1), https://arxiv.org/abs/2105.02471, DOI:
+   arXiv:2105.02471 (v2), https://arxiv.org/abs/2105.02471, DOI:
    https://doi.org/10.1109/TSP.2022.3153596. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties under
    Section 4(b) of CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/legalcode).
@@ -20,7 +20,7 @@ public import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Schwartz
 # Short-Time Fourier Transform, Bargmann Identity, and Hermite Modes
 
 This module formalizes Section 2.1 (``) and Proposition 6
-(``) of Ghosh, Lin, and Sun (`arXiv:2105.02471v1`):
+(``) of Ghosh, Lin, and Sun (`arXiv:2105.02471v2`):
 
 1. **STFT and Spectrogram (`stftFun`, `stft`, `spectrogramFun`, `spectrogram`)**:
    the short-time Fourier transform $V_\phi f(u, v) = \langle f, M_v T_u \phi \rangle$ and

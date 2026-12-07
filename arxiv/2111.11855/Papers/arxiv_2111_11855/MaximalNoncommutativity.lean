@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pourya Habib Zadeh, Suvrit Sra,
    "Introducing discrepancy values of matrices with application to bounding norms of
-   commutators", arXiv:2111.11855v1, https://arxiv.org/abs/2111.11855v1, DOI:
+   commutators", arXiv:2111.11855v3, https://arxiv.org/abs/2111.11855v3, DOI:
    https://doi.org/10.1016/j.laa.2022.06.026. Original paper copyright (c) 2022 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -25,7 +25,7 @@ import TauCeti.Topology.Algebra.UnitaryGroup
 
 First half of Section 5.2 (`application.tex`, lines 307--461) of
 *Introducing discrepancy values of matrices with application to bounding norms of commutators*
-by Pourya Habib Zadeh and Suvrit Sra (`arXiv:2111.11855v1`):
+by Pourya Habib Zadeh and Suvrit Sra (`arXiv:2111.11855v3`):
 
 * Fan's dominance theorem (`application.tex`, lines 310--312) for unitarily invariant seminorms
   and norms: `forall_unitarilyInvariantSeminorm_le_iff_isWeaklyMajorizedBy` and

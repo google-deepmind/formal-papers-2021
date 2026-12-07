@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Rinchin Drema, Nipen Saikia, "Arithmetic
-   Properties For $(r,s)$-Regular Partition Functions With Distinct Parts", arXiv:2104.05303 (v1),
+   Properties For $(r,s)$-Regular Partition Functions With Distinct Parts", arXiv:2104.05303 (v2),
    https://arxiv.org/abs/2104.05303. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ Formalization in Lean with standard axioms of the Cui–Gu prime-power dissectio
 product $f_1 = (X; X)_\infty$ for every prime $p \ge 5$, together with the associated modular
 non-congruence of non-central exponents, for Rinchin Drema and Nipen Saikia, *"Arithmetic
 Properties For $(r,s)$-Regular Partition Functions With Distinct Parts"*
-(`arXiv:2104.05303v1`).
+(`arXiv:2104.05303v2`).
 
 ## Main declarations
 
@@ -32,7 +32,7 @@ Properties For $(r,s)$-Regular Partition Functions With Distinct Parts"*
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2104.05303v1`, Section 2):
+Source file: `main.tex` (`arXiv:2104.05303v2`, Section 2):
 
 * Section 2, Lemma 2.1 (`\eqref{u10}`, lines 233–249): `pStar`, `pStar_def`,
   `pStar_of_mod_six_eq_one`, `pStar_of_mod_six_eq_five`, `prime_mod_six_eq_one_or_five`,

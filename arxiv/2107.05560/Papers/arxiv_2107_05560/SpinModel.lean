@@ -34,7 +34,7 @@ import TauCeti.LinearAlgebra.Matrix.Adjugate.FinTwo
 
 This module formalizes the spin-1/2 models and exact algebraic decompositions for geometric
 pumping and dephasing at a topological phase transition under standard Lean axioms, following
-Song, Smith, Luo, and Wang (`arXiv:2107.05560v1`).
+Song, Smith, Luo, and Wang (`arXiv:2107.05560v3`).
 
 ## Main declarations
 

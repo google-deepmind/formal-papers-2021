@@ -20,7 +20,7 @@ $\mathcal{S}'(h\mathbb{Z}^n; \mathbb{C} \otimes \mathcal{C}\ell_{n,n})$ on the d
 space $\mathcal{S}(h\mathbb{Z}^n; \mathbb{C} \otimes \mathcal{C}\ell_{n,n})$, the Ruzhansky--Turunen
 Exercise 3.1.7 duality isomorphism $\Phi \mapsto \langle \Phi, \Psi \rangle_h$, and the canonical
 $\ell_2 \hookrightarrow \mathcal{S}'$ embedding from Section 2.2 of Nelson Faustino,
-*On fractional semidiscrete Dirac operators of Lévy-Leblond type* (`arXiv:2105.00355v1`), under
+*On fractional semidiscrete Dirac operators of Lévy-Leblond type* (`arXiv:2105.00355v2`), under
 standard Lean axioms.
 
 ## Main declarations

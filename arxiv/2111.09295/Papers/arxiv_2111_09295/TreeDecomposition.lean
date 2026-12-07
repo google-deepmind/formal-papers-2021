@@ -22,7 +22,7 @@ import Mathlib.Data.Fin.Tuple.Basic
 Formalization of the product-tree hierarchical decomposition theorem and the trailing-empty
 coordinate layer notation `NotRef{NBBBB}` (`X(s)`, `C_x`, `\mathcal{C}(s)`) from Section 5
 (`SecRef{EX}`) of Douglas Lenseth and Boris Goldfarb, *"Merging discrete Morse vector fields: a case
-of stubborn geometric parallelization"* (`arXiv:2111.09295v1`, lines 935–976), under standard Lean
+of stubborn geometric parallelization"* (`arXiv:2111.09295v2`, lines 935–976), under standard Lean
 axioms. Also re-exports `NerveDecompositions` and `JetCoverings`.
 
 ## Main declarations

@@ -19,7 +19,7 @@ import TauCeti.Geometry.MeasureTheory.Rectifiable.MeasurableTangent
 
 This module formalizes the rectifiable/purely-unrectifiable decompositions (`main.tex` lines
 324–329) and the boundary remarks of Section 4 (`main.tex` lines 574–576) in Pertti Mattila's
-*Parabolic rectifiability, tangent planes and tangent measures* (`arXiv:2103.16401v2`):
+*Parabolic rectifiability, tangent planes and tangent measures* (`arXiv:2103.16401v4`):
 
 1. **Monotonicity, countable unions, and pure-unrectifiability characterizations**:
    * `ParabolicSpace.IsParabolicLipRectifiableWith.mono`, `.iUnion`, `.union`,

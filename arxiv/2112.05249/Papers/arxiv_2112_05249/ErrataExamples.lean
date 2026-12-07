@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gennaro Auricchio, Luca Ferrarini, Stefano
    Gualandi, Greta Lanzarotto, Ludovico Pernazza, "A SAT Encoding to Compute Aperiodic Tiling
-   Rhythmic Canons", arXiv:2112.05249 (v2), https://arxiv.org/abs/2112.05249. Original paper
+   Rhythmic Canons", arXiv:2112.05249 (v1), https://arxiv.org/abs/2112.05249. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ public import Papers.arxiv_2112_05249.SATEncoding
 
 This module establishes the direct equivalence and constructive bijection between the SAT
 encoding (`SATEncoding.lean`) and the ILP formulation (`ILPModel.lean`) of Section 3 of
-`arXiv:2112.05249v2`, verifies joint non-vacuity on the Vuza canon in `ZMod 72`, and provides
+`arXiv:2112.05249v1`, verifies joint non-vacuity on the Vuza canon in `ZMod 72`, and provides
 verified concrete counterexamples for the minor statement discrepancies documented under
 `## Formalization Notes` in `Papers/arxiv_2112_05249/README.md`.
 

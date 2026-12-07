@@ -1,5 +1,7 @@
 # Formalization of `arxiv-2101.08168`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free Lean 4 formalization under standard Lean axioms of:
 
 > Stefan Kindermann, *Optimal-order convergence of Nesterov acceleration for linear ill-posed
@@ -34,9 +36,9 @@ records neutral `k ≥ 1` indexing-domain notes that are not treated as differen
   - even after clearing $P_2(1)$, the relation $P_2(1) r_2(3/4) = (1 - 3/4) P_2(1/2)$ reads
     $0 = -3/16 \neq 0$.
 - **Lean counterexample**: `Papers.arxiv_2101_08168.counterexample_genOrthogonalPoly_converse`
-  (`Papers/arxiv-2101.08168/OrthogonalSchedules.lean`).
+  (`Papers/arxiv_2101_08168/OrthogonalSchedules.lean`).
 - **Formalized statement**: `Papers.arxiv_2101_08168.exists_nesterovAlpha_of_genOrthogonalPoly`
-  (`Papers/arxiv-2101.08168/OrthogonalSchedules.lean`), which includes the non-vanishing condition
+  (`Papers/arxiv_2101_08168/OrthogonalSchedules.lean`), which includes the non-vanishing condition
   `∀ n, (genOrthogonalPoly c d n).eval 1 ≠ 0` (alongside `∀ n, c n ≠ 0` and `∀ k, 1 ≤ k → d k ≠ 0`)
   and constructs $\alpha_k$ satisfying Eq. (11) and Eq. (9).
 
@@ -61,14 +63,14 @@ records neutral `k ≥ 1` indexing-domain notes that are not treated as differen
   $r_3^{\mathrm{src}}(1) = -1/15$, whereas the normalized Gegenbauer residual is
   $C_6^{(1)}(0) / C_6^{(1)}(1) = -1/7 \neq -1/15$.
 - **Lean counterexample**: `Papers.arxiv_2101_08168.counterexample_brakhage_source_formula`
-  (`Papers/arxiv-2101.08168/BrakhageNuMethod.lean`), using
+  (`Papers/arxiv_2101_08168/BrakhageNuMethod.lean`), using
   `Papers.arxiv_2101_08168.brakhageMuStepSource` and
   `Papers.arxiv_2101_08168.brakhageOmegaStepSource`.
 - **Amended theorems**: `Papers.arxiv_2101_08168.brakhageMu` and
   `Papers.arxiv_2101_08168.brakhageOmega` indexed by target step $n \ge 2$ with numerator factor
   $(2n - 3)$, together with `Papers.arxiv_2101_08168.semiiterativePoly_brakhage_comp_one_sub_X_sq`
   and `Papers.arxiv_2101_08168.eval_brakhagePoly_eq_gegenbauer`
-  (`Papers/arxiv-2101.08168/BrakhageNuMethod.lean`) for all $k \in \mathbb{N}$ and $\nu > 0$.
+  (`Papers/arxiv_2101_08168/BrakhageNuMethod.lean`) for all $k \in \mathbb{N}$ and $\nu > 0$.
 
 ---
 
@@ -91,7 +93,7 @@ records neutral `k ≥ 1` indexing-domain notes that are not treated as differen
   refuting $O(\delta^{1/2})$. (In addition, line 634 writes $\|x_k^\delta - x_k^\delta\|$ for
   $\|x_k^\delta - x_k\|$, and line 638 omits the factor $\sqrt{2}$ in the stability term $k \delta$.)
 - **Lean counterexample**: `Papers.arxiv_2101_08168.counterexample_apriori_rate_one_sided`
-  (`Papers/arxiv-2101.08168/NumericalExamples.lean`).
+  (`Papers/arxiv_2101_08168/NumericalExamples.lean`).
 - **Amended theorems**: `Papers.arxiv_2101_08168.apriori_rate_optimal` and
   `Papers.arxiv_2101_08168.apriori_rate_suboptimal` (`ConvergenceAndRates.lean`), stated with
   two-sided order bounds $c_1 \delta^{-p} \le k(\delta) \le c_2 \delta^{-p}$ ($0 < c_1, c_2$) and
@@ -136,9 +138,9 @@ records neutral `k ≥ 1` indexing-domain notes that are not treated as differen
     $\|A^* A\| \le 1$.
 - **Lean counterexamples**:
   - `Papers.arxiv_2101_08168.counterexample_discrepancy_item_one_stopor`
-    (`Papers/arxiv-2101.08168/NumericalExamples.lean`).
+    (`Papers/arxiv_2101_08168/NumericalExamples.lean`).
   - `Papers.arxiv_2101_08168.not_discrepancy_lower_at_stop`
-    (`Papers/arxiv-2101.08168/NumericalExamples.lean`).
+    (`Papers/arxiv_2101_08168/NumericalExamples.lean`).
 - **Amended theorems**:
   - `Papers.arxiv_2101_08168.discrepancy_rate_optimal` proves
     `k(δ) ≤ Ck δ ^ (-(1 / (2 * μ + 1)))` and the optimal error rate under `‖A† ∘L A‖ ≤ 1`, and
@@ -219,13 +221,13 @@ Figures 1–3 and Tables 1–2 in `mainnest.tex` are empirical benchmark plots a
 | Module | Summary |
 |:--- |:--- |
 | `Papers/arxiv-2101.08168.lean` | Umbrella `module` re-exporting all seven paper modules. |
-| `Papers/arxiv-2101.08168/ResidualPolynomials.lean` | Momentum schedule `nesterovAlpha`, residual & filter polynomials, Gegenbauer/Legendre/Chebyshev representations (Theorem 1), $\beta \to -1^+$ continuity (Remark 1), and Markov-inequality scalar estimates. |
-| `Papers/arxiv-2101.08168/OrthogonalSchedules.lean` | General three-term orthogonal polynomial schedules with constructive Favard functional (Theorem 2), converse counterexample (`c = d = 1`) and sharp repaired converse, and FISTA and physicists' Hermite schedules. |
-| `Papers/arxiv-2101.08168/BrakhageNuMethod.lean` | Two-step semiiterative residual/filter polynomials and Hilbert-space CFC identities, Brakhage $\nu$-method coefficients and Gegenbauer representation, pointwise contractivity and weighted decay, and the source coefficient indexing counterexample. |
-| `Papers/arxiv-2101.08168/NesterovIteration.lean` | General `[RCLike 𝕜]` Hilbert-space Nesterov iteration (no finite-dimensional restriction), minimum-norm solutions, operator residual/filter identities, Remark 1 continuity, Proposition 1 data-error stability bounds, Theorem 3 strong convergence without source conditions, and an infinite-dimensional non-closed-range $\ell^2(\mathbb{N}, \mathbb{C})$ witness. |
-| `Papers/arxiv-2101.08168/ConvergenceAndRates.lean` | Proposition 2 weighted Gegenbauer decay (`1 ≤ k` + $k = 0$ sharpness), Landweber weighted decay, scalar and operator semi-saturation bounds, Theorem 4 optimal/suboptimal a priori rates under two-sided stopping order, and ceiling schedule witness. |
-| `Papers/arxiv-2101.08168/DiscrepancyPrinciple.lean` | Discrepancy principle stopping rule (`Nat.find`) and finite termination, spectral interpolation `[Ne17, (4.3)]`, exact-data little-$o$ estimate `[Ne17, (4.4)]`, stopping lower bound at `k(δ) - 1`, Theorem 5 optimal/suboptimal rates (under `‖A† ∘L A‖ ≤ 1`), and Remark 2 parameter thresholds. |
-| `Papers/arxiv-2101.08168/NumericalExamples.lean` | Oracle stopping `IsOracleStop`, infinite-dimensional $\ell^2(\mathbb{N}, \mathbb{R})$ exact-noise counterexamples for Theorem 4 (`counterexample_apriori_rate_one_sided`) and Theorem 5 (`not_discrepancy_lower_at_stop` and `counterexample_discrepancy_item_one_stopor`), Section 4 Example 1 (`diagEx1Op` on `EuclideanSpace ℝ (Fin 1000)`), `[Ne17]` Examples 5.1–5.3 regime and abstract-operator rate checks, and a joint non-closed-range $\ell^2(\mathbb{N}, \mathbb{R})$ witness for Theorems 3–5. |
+| `Papers/arxiv_2101_08168/ResidualPolynomials.lean` | Momentum schedule `nesterovAlpha`, residual & filter polynomials, Gegenbauer/Legendre/Chebyshev representations (Theorem 1), $\beta \to -1^+$ continuity (Remark 1), and Markov-inequality scalar estimates. |
+| `Papers/arxiv_2101_08168/OrthogonalSchedules.lean` | General three-term orthogonal polynomial schedules with constructive Favard functional (Theorem 2), converse counterexample (`c = d = 1`) and sharp repaired converse, and FISTA and physicists' Hermite schedules. |
+| `Papers/arxiv_2101_08168/BrakhageNuMethod.lean` | Two-step semiiterative residual/filter polynomials and Hilbert-space CFC identities, Brakhage $\nu$-method coefficients and Gegenbauer representation, pointwise contractivity and weighted decay, and the source coefficient indexing counterexample. |
+| `Papers/arxiv_2101_08168/NesterovIteration.lean` | General `[RCLike 𝕜]` Hilbert-space Nesterov iteration (no finite-dimensional restriction), minimum-norm solutions, operator residual/filter identities, Remark 1 continuity, Proposition 1 data-error stability bounds, Theorem 3 strong convergence without source conditions, and an infinite-dimensional non-closed-range $\ell^2(\mathbb{N}, \mathbb{C})$ witness. |
+| `Papers/arxiv_2101_08168/ConvergenceAndRates.lean` | Proposition 2 weighted Gegenbauer decay (`1 ≤ k` + $k = 0$ sharpness), Landweber weighted decay, scalar and operator semi-saturation bounds, Theorem 4 optimal/suboptimal a priori rates under two-sided stopping order, and ceiling schedule witness. |
+| `Papers/arxiv_2101_08168/DiscrepancyPrinciple.lean` | Discrepancy principle stopping rule (`Nat.find`) and finite termination, spectral interpolation `[Ne17, (4.3)]`, exact-data little-$o$ estimate `[Ne17, (4.4)]`, stopping lower bound at `k(δ) - 1`, Theorem 5 optimal/suboptimal rates (under `‖A† ∘L A‖ ≤ 1`), and Remark 2 parameter thresholds. |
+| `Papers/arxiv_2101_08168/NumericalExamples.lean` | Oracle stopping `IsOracleStop`, infinite-dimensional $\ell^2(\mathbb{N}, \mathbb{R})$ exact-noise counterexamples for Theorem 4 (`counterexample_apriori_rate_one_sided`) and Theorem 5 (`not_discrepancy_lower_at_stop` and `counterexample_discrepancy_item_one_stopor`), Section 4 Example 1 (`diagEx1Op` on `EuclideanSpace ℝ (Fin 1000)`), `[Ne17]` Examples 5.1–5.3 regime and abstract-operator rate checks, and a joint non-closed-range $\ell^2(\mathbb{N}, \mathbb{R})$ witness for Theorems 3–5. |
 | `## Formalization Notes` | Documentation of statement and indexing discrepancies in `arXiv:2101.08168v1` with machine-checked counterexamples and amended statements, plus boundary/domain notes. |
 
 ## Source Correspondence

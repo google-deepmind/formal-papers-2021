@@ -18,7 +18,7 @@ import Mathlib.Data.Nat.Pairing
 # Phase Retrievable Fusion Frames and Lifting Local Frames
 
 Formalization of the first half of Section 2 (lines 239–284) of
-`main.tex` (`arXiv:2107.09606v1`) under standard Lean axioms: weight
+`main.tex` (`arXiv:2107.09606v2`) under standard Lean axioms: weight
 independence of fusion-frame retrieval, orthonormal-basis characterization of subspace phase
 retrieval, the 4-subspace `ℝ³` counterexample and general impossibility, and lifting local
 norm-retrievable frames (together with an infinite-index counterexample showing uniform local
@@ -47,7 +47,7 @@ frame bounds are required when `I` is infinite).
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2107.09606v1`, lines 239–284):
+From `main.tex` (`arXiv:2107.09606v2`, lines 239–284):
 - Remark 2.4, Theorem 2.5 (``), 4-subspace `ℝ³` example (lines 258–264), Remark (line
   265), and Theorem 2.6 (``).
 

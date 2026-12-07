@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Danylo Malyuta, Yue Yu, Purnanand Elango, and Behçet Açıkmeşe, "Advances in Trajectory Optimization
-for Space Vehicle Control", arXiv:2108.02335v1, https://arxiv.org/abs/2108.02335v1.
+for Space Vehicle Control", arXiv:2108.02335v2, https://arxiv.org/abs/2108.02335v2.
 Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -15,11 +15,11 @@ import PaperLib.Analysis.OrthogonalPolynomials.ChebyshevDeriv
 import Mathlib.Analysis.Calculus.Deriv.Prod
 
 /-!
-# Formalized Statement Discrepancies and Repaired Theorems (`arXiv:2108.02335v1`)
+# Formalized Statement Discrepancies and Repaired Theorems (`arXiv:2108.02335v2`)
 
 Counterexamples on canonical carriers satisfying the standing assumptions of Malyuta, Yu, Elango,
 and Açıkmeşe, *Advances in Trajectory Optimization for Space Vehicle Control*
-(`arXiv:2108.02335v1`),
+(`arXiv:2108.02335v2`),
 together with the corresponding amended theorems. All declarations live inside
 `namespace Papers.arxiv_2108_02335`.
 
@@ -39,7 +39,7 @@ together with the corresponding amended theorems. All declarations live inside
 
 ## Formalization notes
 
-Four statement discrepancies in `arXiv:2108.02335v1` (see also `README.md`):
+Four statement discrepancies in `arXiv:2108.02335v2` (see also `README.md`):
 
 1. **ZOH IVP sign discrepancy (Section 2.2.2)**: writing `F_{2:}^+ (F_1 x_1 + G U)` instead of
    `F_{2:}^+ (G U - F_1 x_1)` flips the unforced response sign; on `N = 1` step (`h = 1`,
@@ -58,7 +58,7 @@ Four statement discrepancies in `arXiv:2108.02335v1` (see also `README.md`):
    `t_f ≥ 0`) since `r̂(t_f) · r̂'(t_f) = 0 ≠ R² = ‖r̂(t_f)‖²`.
 -/
 
-@[expose] public section
+public section
 
 open MeasureTheory
 open scoped Matrix Kronecker RealInnerProductSpace

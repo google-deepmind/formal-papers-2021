@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andreas Oslandsbotn, Zeljko Kereta,
    Valeriya Naumova, Yoav Freund, Alexander Cloninger, "StreaMRAK a Streaming Multi-Resolution
-   Adaptive Kernel Algorithm", arXiv:2108.10411 (v1), https://arxiv.org/abs/2108.10411. Original
+   Adaptive Kernel Algorithm", arXiv:2108.10411 (v2), https://arxiv.org/abs/2108.10411. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 This module formalizes the local ball-covering number `κ(A, x, r)` and the point and range
 doubling dimensions `ddim(A, r)` and `ddim(A, I)` introduced in Andreas Oslandsbotn, Zeljko Kereta,
 Valeriya Naumova, Yoav Freund, and Alexander Cloninger, *"StreaMRAK a Streaming Multi-Resolution
-Adaptive Kernel Algorithm"* (`arXiv:2108.10411v1`), together with the Euclidean volume-packing
+Adaptive Kernel Algorithm"* (`arXiv:2108.10411v2`), together with the Euclidean volume-packing
 bound and cardinality bounds for separated sets in balls, all under standard Lean axioms.
 
 ## Main declarations
@@ -59,7 +59,7 @@ bound and cardinality bounds for separated sets in balls, all under standard Lea
 
 ## Source correspondence
 
-Corresponds to `arXiv:2108.10411v1`:
+Corresponds to `arXiv:2108.10411v2`:
 - `manuscript.tex`, Section 1.1: `IsBallCover`,
   `exists_isBallCover_euclidean`, `coveringNumber`, `coveringNumber_def`,
   `coveringNumber_le_card_of_isBallCover`, `exists_isBallCover_card_eq_coveringNumber`,
@@ -81,7 +81,7 @@ Corresponds to `arXiv:2108.10411v1`:
 
 ## Formalization Notes
 
-One statement discrepancy in `Appendix.tex` (`arXiv:2108.10411v1`, Lemma C.1, lines 157–164) is
+One statement discrepancy in `Appendix.tex` (`arXiv:2108.10411v2`, Lemma C.1, lines 157–164) is
 documented and witnessed here (see
 `README.md#formalization-notes`, item 4): Lemma C.1's proof invokes Lemma C.5 at
 $\delta = r / 2$, which establishes the ambient-dimension upper bound $|S| \le 5^D$

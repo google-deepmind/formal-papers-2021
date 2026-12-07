@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arkadiusz Bochniak, Leszek Hadasz,
    Piotr Korcyl, Błażej Ruba, "Dynamics of a lattice 2-group gauge theory model",
-   arXiv:2105.05671 (v1), https://arxiv.org/abs/2105.05671, DOI: 10.1007/JHEP09(2021)068.
+   arXiv:2105.05671 (v2), https://arxiv.org/abs/2105.05671, DOI: 10.1007/JHEP09(2021)068.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Papers.arxiv_2105_05671.LocalMoves
 
 This module formalizes the second half of Section 2.3 (`\label{reduction}`, `main.tex:251-315`)
 together with the symmetry-induced expectation vanishing statements from Section 2.2
-(`main.tex:166`, `217`) of `arXiv:2105.05671v1`:
+(`main.tex:166`, `217`) of `arXiv:2105.05671v2`:
 weighted state sums $Z_O(J_1, J_2)$ and vanishing of $\langle p_\mu(x) \rangle$ and
 $\langle p_{\mu\nu}(x) \rangle$, topological-sector invariance of
 $W_{O_2}(J_2; m) = W_{O_2, Q}(J_2)$, exact site-gauge orbit cardinalities

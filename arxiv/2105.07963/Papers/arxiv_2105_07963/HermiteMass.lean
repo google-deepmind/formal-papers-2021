@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Stephan Mohr, Yuji Nakatsukasa, Carolina
    Urzúa-Torres, "Full operator preconditioning and the accuracy of solving linear systems",
-   arXiv:2105.07963v2, https://arxiv.org/abs/2105.07963v2, DOI:
+   arXiv:2105.07963v1, https://arxiv.org/abs/2105.07963v1, DOI:
    https://doi.org/10.1093/imanum/drad104. Original paper copyright (c) 2024 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:

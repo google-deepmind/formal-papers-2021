@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lorenzo Miretti, Emil Björnson, David
    Gesbert, "Team MMSE Precoding with Applications to Cell-free Massive MIMO", arXiv:2104.15027
-   (v1), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
+   (v2), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -23,7 +23,7 @@ import TauCeti.Analysis.Matrix.PosSemidef.Basic
 Appendix A-G matrix identities (`ms.tex:681-696`), left-ordered product identities
 (`ms.tex:313-353`), flattened precoder/channel bridges, positive-definite and spectral bounds for
 regularized Gram and local MMSE matrices, and deterministic block-matrix engines for Appendix A-D
-(`ms.tex:616-625`, `ms.tex:274-277`) and Appendix A-E (`ms.tex:626-648`) of `arXiv:2104.15027v1`.
+(`ms.tex:616-625`, `ms.tex:274-277`) and Appendix A-E (`ms.tex:626-648`) of `arXiv:2104.15027v2`.
 
 Main declarations: `woodbury_matrix_identity`, `inverse_product_identity`, `push_through_identity`,
 `prefixLeftProd_split`, `prefixLeftProd_one_sub_add_sum`, `flattenPrecoder`, `fullChannelMatrix`,
@@ -46,7 +46,7 @@ namespace Papers.arxiv_2104_15027
 
 section AppendixAlgebra
 
-/-- **Woodbury matrix identity** (`ms.tex:683-686`, `\label{lem:woodbury}`).
+/-- **Woodbury matrix identity** (Lemma 7, `ms.tex:683-686`).
 Note: `ms.tex:684` writes "`C` invertible" instead of "`D` invertible" since `C ∈ ℂ^{m × n}`. -/
 theorem woodbury_matrix_identity {n m : Type*} [Fintype n] [Fintype m] [DecidableEq n]
     [DecidableEq m] {A : Matrix n n ℂ} (B : Matrix n m ℂ) (C : Matrix m n ℂ)
@@ -87,7 +87,7 @@ theorem woodbury_matrix_identity {n m : Type*} [Fintype n] [Fintype m] [Decidabl
     rw [h0, zero_mul] at hd; exact zero_ne_one hd
   exact ⟨hM, Matrix.inv_eq_right_inv hmul⟩
 
-/-- **Inverse of product** (`ms.tex:688-691`, `\label{lem:inverse_product}`). -/
+/-- **Inverse of product** (Lemma 8, `ms.tex:688-691`). -/
 theorem inverse_product_identity {n : Type*} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}
     (hAB : IsUnit (A * B)) : IsUnit A ∧ IsUnit B ∧ (A * B)⁻¹ = B⁻¹ * A⁻¹ := by
   have hdet : IsUnit (A.det * B.det) := by
@@ -97,7 +97,7 @@ theorem inverse_product_identity {n : Type*} [Fintype n] [DecidableEq n] {A B : 
   let _ := hA.invertible; let _ := hB.invertible
   exact ⟨hA, hB, Matrix.mul_inv_rev A B⟩
 
-/-- **Push-through identity** (`ms.tex:693-696`, `\label{lem:push_through}`). -/
+/-- **Push-through identity** (Lemma 9, `ms.tex:693-696`). -/
 theorem push_through_identity {n m : Type*} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
     {A : Matrix n m ℂ} {B : Matrix m n ℂ} (hAB : IsUnit ((1 : Matrix n n ℂ) + A * B)) :
     IsUnit ((1 : Matrix m m ℂ) + B * A) ∧

@@ -1,5 +1,7 @@
 # Glauber Dynamics Cutoff for the Ising Model on Complete Multipartite Graphs
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Heejune Kim, *"Cutoff phenomenon of the Glauber dynamics for the Ising model on complete multipartite graphs in the high temperature regime"* (`arXiv:2102.05279`), formalized inside `namespace Papers.arxiv_2102_05279` and exported via `Papers/arxiv_2102_05279.lean`.
 
 Every declaration in this formalization is proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with no extra axioms and no imported megatheorems. All compiled definitions, lemmas, propositions, and theorems of `main.tex`—including Theorem 1.1 (cutoff at $\frac{1}{2(1 - \beta / \beta_{\mathrm{cr}})} n \ln n$ with linear $O(n)$ window for $0 \le \beta < \beta_{\mathrm{cr}}$), the single-block ($m = 1$) equivalence with the lazy random walk on the $n$-dimensional hypercube, and Theorem 1.2 (exponential slow mixing for $\beta > \beta_{\mathrm{cr}}$)—are formalized and verified in full. Statement-level repairs for intermediate results (Proposition 2.8, Proposition 3.2, Lemma 4.4, and Lemma 5.2)—including verified $K_{2,2}$ counterexamples for Proposition 2.8 and Lemma 4.4—are documented below under [Formalization Notes](#formalization-notes).
@@ -9,7 +11,7 @@ Every declaration in this formalization is proved under **standard Lean axioms**
 - **Title**: *Cutoff phenomenon of the Glauber dynamics for the Ising model on complete multipartite graphs in the high temperature regime*
 - **Author(s)**: Heejune Kim
 - **Copyright**: Copyright © 2021 Heejune Kim (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.05279 (`arXiv:2102.05279v1`); Markov Processes and Related Fields, v.28, Issue 1, 113-148 (2022)
+- **Source**: https://arxiv.org/abs/2102.05279 (`arXiv:2102.05279v2`); Markov Processes and Related Fields, v.28, Issue 1, 113-148 (2022)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -40,9 +42,9 @@ Every declaration in this formalization is proved under **standard Lean axioms**
 
 ## Formalization Notes
 
-Four intermediate results in `main.tex` (`arXiv:2102.05279v1`) require minor local adjustments as stated—two omitted structural hypotheses (Proposition 2.8 and Lemma 4.4, each accompanied by a verified counterexample on $K_{2, 2}$ at $\beta = 1 < \beta_{\mathrm{cr}} = 2$ under standard Lean axioms and complete sharp repairs) and two typographical or edge-case clarifications (Proposition 3.2 and Lemma 5.2). All four items concern intermediate statements and do not affect the validity of the main high-temperature cutoff theorem (Theorem 1.1) or the low-temperature slow-mixing theorem (Theorem 1.2):
+Four intermediate results in `main.tex` (`arXiv:2102.05279v2`) require minor local adjustments as stated—two omitted structural hypotheses (Proposition 2.8 and Lemma 4.4, each accompanied by a verified counterexample on $K_{2, 2}$ at $\beta = 1 < \beta_{\mathrm{cr}} = 2$ under standard Lean axioms and complete sharp repairs) and two typographical or edge-case clarifications (Proposition 3.2 and Lemma 5.2). All four items concern intermediate statements and do not affect the validity of the main high-temperature cutoff theorem (Theorem 1.1) or the low-temperature slow-mixing theorem (Theorem 1.2):
 
-1. **Proposition 2.8, first inequality (`main.tex:449-472`, `arXiv:2102.05279v1`)**:
+1. **Proposition 2.8, first inequality (`main.tex:449-472`, `arXiv:2102.05279v2`)**:
    - **Statement in source**: For a Section 2 monotone coupling $(\sigma_t, \sigma'_t)_{t \ge 0}$ starting at arbitrary configurations $(\sigma, \sigma')$ with magnetizations $(\mathbf{s}, \mathbf{s}')$, the first inequality states
      $$\mathbb{E}_{\sigma, \sigma'} \|\mathbf{a} \circ \mathbf{S}_t - \mathbf{a} \circ \mathbf{S}'_t\|_1 \le g^t \|\mathbf{a} \circ \mathbf{s} - \mathbf{a} \circ \mathbf{s}'\|_1.$$
    - **Discrepancy**: In Section 2, the monotone coupling matches each vertex $u \in V$ to the same vertex $u$ in the second copy (`monotoneCouplingMatrix`). When $\sigma$ and $\sigma'$ are not blockwise comparable (`¬ IsBlockComparable sizes σ σ'`), they can have equal block magnetizations ($\mathbf{s} = \mathbf{s}'$, making the right-hand side $0$) while having opposite spins at a shared vertex $u$. Updating that vertex to $+1$ in both chains shifts the magnetization in only one chain and produces a strictly positive weighted discrepancy with positive probability at $t = 1$.
@@ -53,11 +55,11 @@ Four intermediate results in `main.tex` (`arXiv:2102.05279v1`) require minor loc
      - The second inequality of Proposition 2.8 (for expected magnetizations $\mathbb{E}_{\mathbf{s}}[\mathbf{a} \circ \mathbf{S}_t] - \mathbb{E}_{\mathbf{s}'}[\mathbf{a} \circ \mathbf{S}'_t]$) holds unconditionally and is proved in `Papers.arxiv_2102_05279.sum_abs_perronLeftVec_mul_vecExpect_pow_magMatrix_sub_le`.
      - Under the Section 4 modified monotone coupling (`modMonotoneMatrix`), which matches $+1$ spins within each block first via a modified matching (`IsModifiedMatching`), the first inequality holds unconditionally for all $(\sigma, \sigma')$ (`Papers.arxiv_2102_05279.vecExpect_pow_modMonotoneMatrix_weightedMagDiffY_le` in `Papers/arxiv_2102_05279/ModifiedCoupling.lean:666`), fulfilling the remark at `main.tex:594-596` used in Lemma 4.2.
 
-2. **Proposition 3.2 (`main.tex:502-513`, `arXiv:2102.05279v1`)**:
+2. **Proposition 3.2 (`main.tex:502-513`, `arXiv:2102.05279v2`)**:
    - **Statement in source**: For $\beta < \beta_{\mathrm{cr}}$, an arbitrary starting magnetization $\mathbf{s}$, and $t \ge 0$, the displayed statement at `main.tex:504` writes an equality $\sum_{i=1}^m \mathbb{V}\mathrm{ar}_{\mathbf{s}}(S_t^{(i)}) = C/n$ with $C > 0$, whereas the proof (`main.tex:511`) proves the upper bound $\sum_{i=1}^m \mathbb{V}\mathrm{ar}_{\mathbf{s}}(S_t^{(i)}) \le 4 m a_1^2 / (a_m^2 \upsilon n)$ (at $t = 0$ the variance is $0$).
    - **Repair**: `Papers.arxiv_2102_05279.sum_vecVar_pow_magMatrix_le` and `Papers.arxiv_2102_05279.sum_vecVar_pow_glauberMatrix_blockMag_le` (`Papers/arxiv_2102_05279/Variance.lean`) formalize the intended inequality $\le 4 m a_{\max}^2 / (a_{\min}^2 \upsilon n)$.
 
-3. **Lemma 4.4 (`main.tex:738-754`, `arXiv:2102.05279v1`)**:
+3. **Lemma 4.4 (`main.tex:738-754`, `arXiv:2102.05279v2`)**:
    - **Statement in source**: Fixing an arbitrary reference configuration $\tilde{\sigma} \in \Omega$ defining the $2m$-coordinate projection $\mathbf{U}_t = (U_1(\sigma_t), V_1(\sigma_t), \dots, U_m(\sigma_t), V_m(\sigma_t))$, Lemma 4.4 states for any starting configuration $\sigma \in \Omega$ that
      $$\|\mathbb{P}_\sigma(\sigma_t \in \cdot) - \mu\|_{\mathrm{TV}} = \|\mathbb{P}_{\mathbf{u}}(\mathbf{U}_t \in \cdot) - \nu\|_{\mathrm{TV}},$$
      asserting in the proof (`main.tex:747`) that $\mathbb{P}_\sigma(\sigma_t \in \cdot \mid \mathbf{U}_t = \mathbf{u}')$ is uniform over every fiber $\Omega(\mathbf{u}')$.
@@ -68,6 +70,6 @@ Four intermediate results in `main.tex` (`arXiv:2102.05279v1`) require minor loc
      - Adding the sub-block constancy hypothesis `IsSubBlockConst sizes ref σ` restores the exact total-variation equality in `Papers.arxiv_2102_05279.tvDistVec_pow_glauberMatrix_eq_twoMCoord` (`Papers/arxiv_2102_05279/CoordChain.lean:891`).
      - In the proof of Theorem 5.1 (`main.tex:860-874`, `884`), the reference configuration $\tilde{\sigma}$ is chosen equal to the starting configuration $\sigma$, for which `IsSubBlockConst sizes σ σ` holds automatically (`Papers.arxiv_2102_05279.tvDistVec_pow_glauberMatrix_eq_twoMCoord_self`, `Papers/arxiv_2102_05279/CoordChain.lean:905`), so all downstream upper-bound and cutoff proofs go through verbatim.
 
-4. **Lemma 5.2 (`Papers/arxiv_2102_05279/LowerBoundDrift.lean`, `arXiv:2102.05279v1`)**:
+4. **Lemma 5.2 (`Papers/arxiv_2102_05279/LowerBoundDrift.lean`, `arXiv:2102.05279v2`)**:
    - **Statement in source**: The distinguishing-statistic total-variation lower bound states that if $|\mathbb{E}_{\nu_1}[f] - \mathbb{E}_{\nu_2}[f]| \ge r \sigma$ with $\sigma^2 = \max(\mathbb{V}\mathrm{ar}_{\nu_1}(f), \mathbb{V}\mathrm{ar}_{\nu_2}(f))$, then $\|\nu_1 - \nu_2\|_{\mathrm{TV}} \ge 1 - 4 / (4 + r^2)$, without explicitly excluding degenerate cases such as $r \le 0$ or constant $f$ with $\nu_1 = \nu_2$ (where the hypothesis holds vacuously for every $r > 0$ while $\|\nu_1 - \nu_2\|_{\mathrm{TV}} = 0$).
    - **Repair**: The Lean formalization in `Papers/arxiv_2102_05279/LowerBoundDrift.lean` adds the explicit positivity guard $0 < r$ and non-degeneracy hypothesis (`vecExpect ν₁ f ≠ vecExpect ν₂ f` or `0 < max (vecVar ν₁ f) (vecVar ν₂ f)`), which are automatically satisfied in the Section 5.2 lower-bound proof (`LowerBound.lean`).

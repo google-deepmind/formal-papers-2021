@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 John T. Griesmer, "Separating topological recurrence from measurable recurrence: exposition and
-extension of Kriz's example", arXiv:2108.01642 (v2), https://arxiv.org/abs/2108.01642.
+extension of Kriz's example", arXiv:2108.01642 (v4), https://arxiv.org/abs/2108.01642.
 Original paper copyright (c) 2021 John T. Griesmer, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -20,7 +20,7 @@ public import Papers.arxiv_2108_01642.IntDensity
 
 Foundational recurrence notions from Sections 1, 2.1, 3.1, and 8.1 of John T. Griesmer,
 *Separating topological recurrence from measurable recurrence: exposition and extension of Kriz's
-example* (`arXiv:2108.01642v2`), formalized under standard Lean axioms:
+example* (`arXiv:2108.01642v4`), formalized under standard Lean axioms:
 
 1. **Finite abelian group recurrence**: `IsFinDensityRecurrent`, `IsFinNonrecurrent`, and
    general-group `IsChromaticRecurrentK`, with Cayley-graph chromatic number characterizations.
@@ -57,7 +57,7 @@ example* (`arXiv:2108.01642v2`), formalized under standard Lean axioms:
 ## Source correspondence
 
 Corresponds to John T. Griesmer, *Separating topological recurrence from measurable recurrence:
-exposition and extension of Kriz's example*, `arXiv:2108.01642v2`:
+exposition and extension of Kriz's example*, `arXiv:2108.01642v4`:
 
 - Section 1 (Kriz's theorem): `IsDensityRecurrent`, `IsChromaticRecurrent`,
   `IsDensityRecurrent.isChromaticRecurrent`.

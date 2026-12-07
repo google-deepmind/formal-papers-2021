@@ -23,7 +23,7 @@ import Papers.arxiv_2112_10169.Intertwining
 Comparison of restricted and unrestricted Bojanov–Chebyshev constants on finite disjoint unions
 $E = \bigcup_{\ell=0}^{k-1} [a_\ell, b_\ell]$ for upper semicontinuous weights $w \ge 0$,
 corresponding to Section 6.2 of
-`arXiv:2112.10169v2`.
+`arXiv:2112.10169v3`.
 
 ## Main declarations
 
@@ -52,7 +52,7 @@ corresponding to Section 6.2 of
 
 ## Source correspondence
 
-Anchored to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v2`),
+Anchored to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v3`),
 Section 6.2 (`\label{sec:Widom}`,
 `\eqref{ineqbetweenChebyshevs}`, lines 1433–1498):
 - `Papers.arxiv_2112_10169.unionIntervalSet`, `Papers.arxiv_2112_10169.unionIntervalConst`,
@@ -64,7 +64,7 @@ Section 6.2 (`\label{sec:Widom}`,
 
 ## Formalization Notes
 
-- In `arXiv:2112.10169v2`, Section 6.2, Theorem 6.2 (`\label{thm:TwotypeChebyshev}`, line 1452),
+- In `arXiv:2112.10169v3`, Section 6.2, Theorem 6.2 (`\label{thm:TwotypeChebyshev}`, line 1452),
   the comparison factor is written as
   `C(k, r) := 2^max{r_{i_1} + ... + r_{i_{k-1}} : 1 ≤ i_1 < ... < i_{k-1} ≤ n}`
   for arbitrary $k, n \in \mathbb{N} = \{1, 2, \dots\}$. When $k - 1 > n$, the index set of

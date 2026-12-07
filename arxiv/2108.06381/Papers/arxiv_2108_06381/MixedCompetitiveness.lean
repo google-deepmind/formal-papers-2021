@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gerdus Benade, Nam Ho-Nguyen, J. N. Hooker,
-   "Political districting without geography", arXiv:2108.06381 (v1),
+   "Political districting without geography", arXiv:2108.06381 (v2),
    https://arxiv.org/abs/2108.06381. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Tactic.Ring
 # Reconciling Proportionality and Competitiveness via Mixed Margins
 
 This module formalizes Section 6 ("Designing an Objective Function") and Figure 1
-(`fig:districtingORP`) of Benadè, Ho-Nguyen, and Hooker (`arXiv:2108.06381v1`), proving that
+(`fig:districtingORP`) of Benadè, Ho-Nguyen, and Hooker (`arXiv:2108.06381v2`), proving that
 allowing $k \le \min\{m, n - m\}$ majority-A districts and $k$ majority-B districts to have an
 arbitrarily small competitiveness margin $\epsilon > 0$ while the remaining $n - 2k$ districts
 have margin $\delta'$ leaves the electorate-wide vote share $\beta$ and proportionality ratio
@@ -43,7 +43,7 @@ $\rho = \frac{1 - \Delta / \delta'}{1 - \Delta}$ completely unchanged.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2108.06381v1`): Figure `fig:districtingORP`
+- `main.tex` (`arXiv:2108.06381v2`): Figure `fig:districtingORP`
   (lines 903–1049), mixed-margin calculation (lines 1051–1060), and Proposition 8 / Equation
   `eq:010a` (lines 1065–1073).
 

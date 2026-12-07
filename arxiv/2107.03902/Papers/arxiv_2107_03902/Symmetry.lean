@@ -22,7 +22,7 @@ import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 
 This module completes the formalization of Section 2 (*Symmetry of solutions*, lines 198–390) of
 Yating Niu, *Liouville type theorem of integral equation with anisotropic structure*
-(`arXiv:2107.03902v1`), building on `Papers/arxiv-2107.03902/MovingPlanes.lean` under standard Lean
+(`arXiv:2107.03902v2`), building on `Papers/arxiv-2107.03902/MovingPlanes.lean` under standard Lean
 axioms:
 
 - Measure-preserving reflection properties of `reflectCoord1` across the moving hyperplane
@@ -232,7 +232,7 @@ $$v(x) - v(x^\lambda) = \int_{\Sigma_\lambda} (K_b(x,y) - K_b(x^\lambda, y)) y_n
   \left[g(v(y)|y|^{n+b-2}) v(y)^{\tilde{\tau}} -
     g(v(y^\lambda)|y^\lambda|^{n+b-2}) v(y^\lambda)^{\tilde{\tau}}\right] dy.$$
 
-*Source correspondence*: Lemma 2.1 (`\label{lem1}`), lines 244–264 of `arXiv:2107.03902v1`. -/
+*Source correspondence*: Lemma 2.1 (`\label{lem1}`), lines 244–264 of `arXiv:2107.03902v2`. -/
 theorem lemma_2_1_reflection_identity [NeZero n] (hn : 3 ≤ n) (b lam : ℝ) (g : ℝ → ℝ)
     (v : EuclideanSpace ℝ (Fin n) → ℝ) (hv : SatisfiesKelvinIntegralEq b g v)
     {x : EuclideanSpace ℝ (Fin n)} (hx : x ∈ upperHalfSpace n) :
@@ -269,7 +269,7 @@ $$g(v(y)|y|^{n+b-2}) v(y)^{\tilde{\tau}} -
   g(v_\lambda(y)|y^\lambda|^{n+b-2}) v_\lambda(y)^{\tilde{\tau}}
   \le g(v(y)|y|^{n+b-2}) (v(y)^{\tilde{\tau}} - v_\lambda(y)^{\tilde{\tau}}).$$
 
-*Source correspondence*: Equation (2.5) (`\eqref{s4}`), lines 273–284 of `arXiv:2107.03902v1`. -/
+*Source correspondence*: Equation (2.5) (`\eqref{s4}`), lines 273–284 of `arXiv:2107.03902v2`. -/
 theorem kelvinSourceTerm_sub_le_on_movingViolationSet [NeZero n] (hn : 3 ≤ n)
     {b lam : ℝ} (hb : 0 < b) (hlam : 0 < lam) {g : ℝ → ℝ} (hg : AntitoneOn g (Ioi 0))
     {v : EuclideanSpace ℝ (Fin n) → ℝ} {y : EuclideanSpace ℝ (Fin n)}
@@ -311,7 +311,7 @@ standing nonlinearity assumptions of Theorem 1.1 (`IsAdmissibleNonlinearity n b 
 $$g(v(y)|y|^{n+b-2}) v(y)^{\tilde{\tau}} \le
   g(v_\lambda(y)|y^\lambda|^{n+b-2}) v_\lambda(y)^{\tilde{\tau}}.$$
 
-*Source correspondence*: Equation (2.6) (`\eqref{s5}`), lines 285–292 of `arXiv:2107.03902v1`. -/
+*Source correspondence*: Equation (2.6) (`\eqref{s5}`), lines 285–292 of `arXiv:2107.03902v2`. -/
 theorem kelvinSourceTerm_le_on_compl_movingViolationSet [NeZero n] (hn : 3 ≤ n)
     {b lam : ℝ} (hb : 0 < b) (hlam : 0 < lam) {f : ℝ → ℝ}
     (hf : IsAdmissibleNonlinearity n b f) {v : EuclideanSpace ℝ (Fin n) → ℝ}
@@ -583,7 +583,7 @@ v(x) - v_\lambda(x)
 \end{aligned}$$
 
 *Source correspondence*: Proof of Lemma 2.2 (`\label{lem2}`), lines 297–302 of
-`arXiv:2107.03902v1`. -/
+`arXiv:2107.03902v2`. -/
 theorem sub_reflectedFun_le_setIntegral_movingViolationSet [NeZero n] (hn : 3 ≤ n)
     {b lam : ℝ} (hb : 0 < b) (hlam : 0 < lam) {f : ℝ → ℝ}
     (hf : IsAdmissibleNonlinearity n b f) {v : EuclideanSpace ℝ (Fin n) → ℝ}
@@ -978,7 +978,7 @@ $$\|v - v_\lambda\|_{L^{2n}(\Sigma_\lambda^-)} \le
   \|v - v_\lambda\|_{L^{2n}(\Sigma_\lambda^-)}.$$
 
 *Source correspondence*: Proof of Lemma 2.2 (`\label{lem2}`), lines 316–325, and equation (2.8)
-(`\eqref{s6}`), line 342 of `arXiv:2107.03902v1`. -/
+(`\eqref{s6}`), line 342 of `arXiv:2107.03902v2`. -/
 theorem exists_movingPlane_hls_contraction [NeZero n] (hn : 3 ≤ n) {b : ℝ} (hb : 0 < b) :
     ∃ C_MP > 0, ∀ {lam M_g : ℝ} (_hlam : 0 < lam) (_hMg_nn : 0 ≤ M_g) {f : ℝ → ℝ}
       (_hf : IsAdmissibleNonlinearity n b f) {v : EuclideanSpace ℝ (Fin n) → ℝ}

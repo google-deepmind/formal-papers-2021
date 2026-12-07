@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2103.00624"
-  description: "Lean 4 formalization of \"The Phantom Alignment Strength Conjecture: Practical use of graph matching alignment strength to indicate a meaningful graph match\" (arXiv:2103.00624v1)."
+  description: "Lean 4 formalization of \"The Phantom Alignment Strength Conjecture: Practical use of graph matching alignment strength to indicate a meaningful graph match\" (arXiv:2103.00624v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -29,7 +29,7 @@ sources:
     url: "https://arxiv.org/abs/2103.00624"
     source_category: "arxiv"
     arxiv: "2103.00624"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-02-28"
     updated_date: "2021-08-23"
     doi: "10.1007/s41109-021-00398-z"

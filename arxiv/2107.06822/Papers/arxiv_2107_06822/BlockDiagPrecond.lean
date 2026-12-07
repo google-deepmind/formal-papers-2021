@@ -24,7 +24,7 @@ and `spectrum ℝ`, constructs the block-diagonal augmented-system preconditione
 $P_{AS,(k_c, k_r)}$ and its variants from Section 3.1 (`Eq. 3.1`–`Eq. 3.3`), and formalizes
 Theorem 3.1 (`spectral_analysis_saddleBlockPrecond`) together with the Appendix A
 Rayleigh-quotient spectral analysis of Jacek Gondzio, Spyridon Pougkakiotis, and John W. Pearson,
-*"General-purpose preconditioning for regularized interior point methods"* (`arXiv:2107.06822v1`),
+*"General-purpose preconditioning for regularized interior point methods"* (`arXiv:2107.06822v2`),
 under standard Lean axioms.
 
 ## Main declarations

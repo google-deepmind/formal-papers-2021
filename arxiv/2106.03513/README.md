@@ -1,5 +1,7 @@
 # Dilation of stochastic matrices by coarse graining
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record five mathematical statement discrepancies identified while formalizing Heinz-Jürgen Schmidt, *"Dilation of stochastic matrices by coarse graining"* (`arXiv:2106.03513v1`, compiled source `DSM_6.tex`, lines 1–1298). Each entry cites the exact compiled source location, states the mathematical discrepancy, exhibits a machine-checked Lean 4 counterexample on canonical mathematical objects, and gives the sharp amended statement proved in the formalization.

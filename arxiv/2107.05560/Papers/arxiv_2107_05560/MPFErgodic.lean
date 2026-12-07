@@ -24,7 +24,7 @@ import TauCeti.RepresentationTheory.SU2.Weyl.Basic
 # Measure-Preserving Formalism, Ergodicity, and Haar Measure on `SU(2)`
 
 This module formalizes the abstract ergodic theory and compact-group Haar measure foundations of
-the measure-preserving formalism (MPF) for quantum unitary evolution (`arXiv:2107.05560v1`,
+the measure-preserving formalism (MPF) for quantum unitary evolution (`arXiv:2107.05560v3`,
 Section 2 and Appendix B) under standard Lean axioms.
 
 ## Main declarations

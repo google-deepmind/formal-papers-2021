@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2104.04800"
     source_category: "arxiv"
     arxiv: "2104.04800"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-04-10"
     updated_date: "2021-06-12"
     doi: "10.46298/ocnmp.7360"

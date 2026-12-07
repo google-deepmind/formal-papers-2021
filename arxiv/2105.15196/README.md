@@ -1,7 +1,9 @@
 # A Novel Second-Order Nonstandard Finite Difference Method for Solving One-Dimensional Autonomous Dynamical Systems
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 * **Author**: Manh Tuan Hoang
-* **Source**: `arXiv:2105.15196v2` (*Communications in Nonlinear Science and Numerical Simulation*, DOI: `10.1016/j.cnsns.2022.106654`)
+* **Source**: `arXiv:2105.15196v3` (*Communications in Nonlinear Science and Numerical Simulation*, DOI: `10.1016/j.cnsns.2022.106654`)
 * **Umbrella module**: `Papers.arxiv_2105_15196` (`Papers/arxiv-2105.15196.lean`)
 
 ## Source & Attribution
@@ -9,14 +11,14 @@
 - **Title**: *A novel second-order nonstandard finite difference method for solving one-dimensional autonomous dynamical systems*
 - **Author(s)**: Manh Tuan Hoang
 - **Copyright**: Copyright © 2021 Manh Tuan Hoang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.15196 (`arXiv:2105.15196v2`); DOI: https://doi.org/10.1016/j.cnsns.2022.106654
+- **Source**: https://arxiv.org/abs/2105.15196 (`arXiv:2105.15196v3`); DOI: https://doi.org/10.1016/j.cnsns.2022.106654
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` (`## Formalization Notes`) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope and Foundations
 
-This directory formalizes Sections 2, 3, and 4 of `arXiv:2105.15196v2` in Lean 4 using standard
+This directory formalizes Sections 2, 3, and 4 of `arXiv:2105.15196v3` in Lean 4 using standard
 Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero custom axioms or external
 megatheorems. Discrete stability notions reuse canonical `Dynamics.IsDiscreteLyapunovStable` and
 `Dynamics.IsDiscreteLocallyAsymptoticallyStable` from
@@ -33,7 +35,7 @@ megatheorems. Discrete stability notions reuse canonical `Dynamics.IsDiscreteLya
   elementary stability, first- vs. second-order local truncation error, and exactness of `sNSFD3`)
   are proved analytically.
 * **Statement and formula notes**: Several sign, coefficient, outer-factor, and step-ratio
-  discrepancies in displayed formulas of `arXiv:2105.15196v2` are documented under
+  discrepancies in displayed formulas of `arXiv:2105.15196v3` are documented under
   `## Formalization Notes` below alongside compiling counterexamples and sharp repaired statements.
   In particular, evaluating Proposition 1's exponential denominator formula
   `(1 - exp(-h λ(y))) / λ(y)` with `λ(y) = -f'(y) + 2β f^-(y)` repairs the printed denominator
@@ -80,13 +82,13 @@ megatheorems. Discrete stability notions reuse canonical `Dynamics.IsDiscreteLya
 
 ## Formalization Notes
 
-The following compiled-source statement and formula discrepancies in `arXiv:2105.15196v2`
+The following compiled-source statement and formula discrepancies in `arXiv:2105.15196v3`
 (`TuanHM_ver2.tex`) were identified during formalization; each is
 accompanied by a compiling standard-Lean-axioms counterexample and a sharp repaired theorem:
 
 ### 1. Subsection 3.1 — Intermediate Step in the Proof of Theorem 1
 
-* **Source location**: `TuanHM_ver2.tex:258–266` (`arXiv:2105.15196v2`, Step 2 of the proof of
+* **Source location**: `TuanHM_ver2.tex:258–266` (`arXiv:2105.15196v3`, Step 2 of the proof of
   Theorem 1).
 * **Note**: For $f(0) > 0$, Step 2 sets $g(y) = f(y) - f(0)$ and applies Step 1 (which invokes
   Lemma 2) to $g$. Lemma 2 requires finitely many zeros on $[0, \infty)$, whereas
@@ -104,7 +106,7 @@ accompanied by a compiling standard-Lean-axioms counterexample and a sharp repai
   `TuanHM_ver2.tex:356–388` (Lemma 4, Eq. (10)),
   `TuanHM_ver2.tex:431–442` (Theorem 2, `(H1)` and `(H2)`), and
   `TuanHM_ver2.tex:445–465` (Proposition 1, Eq. (15);
-  `arXiv:2105.15196v2`).
+  `arXiv:2105.15196v3`).
 * **Discrepancy**:
   1. Condition `(H1)` (`TuanHM_ver2.tex:435`, and line 340) writes $\varphi(h, y) \ge 0$ for all
      $(h, y) \in \mathbb{R}^+ \times \mathbb{R}^+$. Allowing $\varphi(h, y) = 0$ at $h > 0$ and a
@@ -142,7 +144,7 @@ accompanied by a compiling standard-Lean-axioms counterexample and a sharp repai
 ### 3. Subsection 4.1 — Denominator Exponent Signs in Table 1 and Line 539
 
 * **Source location**: `TuanHM_ver2.tex:497`, `500`, `502` (Table 1) and `TuanHM_ver2.tex:539`
-  (`arXiv:2105.15196v2`).
+  (`arXiv:2105.15196v3`).
 * **Discrepancy**: For $f(y) = 2y - y^2$, Proposition 1 (Eq. (15)) gives
   $\varphi(h, y) = \frac{1 - e^{-h\lambda(y)}}{\lambda(y)}$ with
   $\lambda(y) = -f'(y) + 2\beta f^-(y)$:
@@ -173,7 +175,7 @@ accompanied by a compiling standard-Lean-axioms counterexample and a sharp repai
 
 * **Source location**: `TuanHM_ver2.tex:581–598` (Eqs. (19)–(20)),
   `TuanHM_ver2.tex:608`, `618` (Eq. (21)), and `TuanHM_ver2.tex:622–631` (Proposition 2,
-  Eq. (24); `arXiv:2105.15196v2`).
+  Eq. (24); `arXiv:2105.15196v3`).
 * **Discrepancy**:
   1. Solving line 585 ($\frac{y_{n+1} - y_n}{\varphi} = y_n + \frac{1}{2}y_n^3 - \frac{3}{2}y_n^2 y_{n+1}$)
      for $y_{n+1}$ gives $\frac{(2 + 2\varphi)y_n + \varphi y_n^3}{2 + 3\varphi y_n^2}$, whereas
@@ -200,7 +202,7 @@ accompanied by a compiling standard-Lean-axioms counterexample and a sharp repai
 ### 5. Subsections 4.3 and 4.4 — Second-Order Denominators for the Modified Monod and Sine Equations
 
 * **Source location**: `TuanHM_ver2.tex:643–652` (Subsection 4.3) and `TuanHM_ver2.tex:672–678`
-  (Subsection 4.4; `arXiv:2105.15196v2`).
+  (Subsection 4.4; `arXiv:2105.15196v3`).
 * **Discrepancy**:
   1. For the modified Monod discretization Eq. (26) ($\lambda > 1$, $\beta = 1$,
      $f^-(y) = -\frac{(\lambda + 1)y}{1 + y}$),
@@ -220,7 +222,7 @@ accompanied by a compiling standard-Lean-axioms counterexample and a sharp repai
 
 ### 6. Subsection 4.5 — Outer Vector-Field Factors in Theorem 3 and Coupled Step-Scale Threshold in Eq. (35)
 
-* **Source location**: `TuanHM_ver2.tex:721–735` (Theorem 3, Eq. (34), and Eq. (35); `arXiv:2105.15196v2`).
+* **Source location**: `TuanHM_ver2.tex:721–735` (Theorem 3, Eq. (34), and Eq. (35); `arXiv:2105.15196v3`).
 * **Discrepancy**:
   1. Expanding Eq. (33) in powers of $h$ around $h = 0$ gives the quadratic coefficient
      $\frac{1}{2} f(x, y)[\frac{\partial^2\varphi_1}{\partial h^2}(x, y, 0) - 2\beta_1 f_-(x, y)]$

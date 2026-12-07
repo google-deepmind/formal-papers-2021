@@ -11,9 +11,9 @@ module
 -/
 
 public import Papers.arxiv_2104_10494.Defs
-public import PaperLib.Analysis.BanachLocalTheory.SzlenkRenorming
 public import Mathlib.Data.List.TFAE
 
+import PaperLib.Analysis.BanachLocalTheory.SzlenkRenorming
 import Papers.arxiv_2104_10494.SubspaceApprox
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.InnerProductSpace.l2Space
@@ -30,8 +30,9 @@ graphs into dual spaces* (`arXiv:2104.10494v1`).
 
 ## Main declarations
 
-- Section 3.1 Remark: `weakStarAucModulusAt_eq_iInf_ge_one`, `weakStarAmucModulusAt_eq_iInf_ge_one`.
-- Lemmas 3.1, 3.2 & Remark: `eventually_norm_add_gt_of_isWeakStarAUC`,
+- Section 3.1 Remark 3: `weakStarAucModulusAt_eq_iInf_ge_one`,
+  `weakStarAmucModulusAt_eq_iInf_ge_one`.
+- Lemmas 3.1, 3.2 & Remark 4: `eventually_norm_add_gt_of_isWeakStarAUC`,
   `limsup_norm_add_gt_of_isWeakStarAUC`, `eventually_max_norm_gt_of_isWeakStarAMUC`,
   `limsup_max_norm_gt_of_isWeakStarAMUC`, `isWeakStarAUC_of_sequential_separable`,
   `isWeakStarAMUC_of_sequential_separable`.
@@ -44,11 +45,15 @@ graphs into dual spaces* (`arXiv:2104.10494v1`).
 ## Source correspondence
 
 * `cbbg_in_dual_spaces.tex` (Section 3.1, `L452–565`):
-  - Remark (`L461–465`), Lemmas 3.1–3.2 & Remark (`L469–485`), Lemma 3.3 (`L490–494`),
+  - Remark 3 (`L461–465`), Lemmas 3.1–3.2 & Remark 4 (`L469–485`), Lemma 3.3 (`L490–494`),
     Theorem 3.4 (`L498–512`), Lemmas 3.5–3.6 (`L521–564`).
 
 ## Formalization notes
 
+* Remark 3 (`L461–465`): `weakStarAucModulusAt_eq_iInf_ge_one` and
+  `weakStarAmucModulusAt_eq_iInf_ge_one` include `¬ FiniteDimensional ℝ X` so that every
+  `Y ∈ weakStarCofSubspaces ℝ X` has a nonempty unit sphere, avoiding Mathlib's `sInf ∅ = 0`
+  totalization convention.
 * Theorem 3.4(3) (`L508`): the source states `δ̄^*_X(t) ≥ c t^p` for all `t > 0`, whereas the
   linear upper bound `δ̄^*_X(t) ≤ t` and a Hilbert-space orthogonality argument rule out any
   unbounded `t > 0` power lower bound even on `ℓ₂(ℕ, ℝ)`
@@ -619,16 +624,16 @@ theorem isWeakStarAMUC_of_sequential_separable
 
 end SequentialCharacterization
 
-section SzlenkRenormingAndErrata1
+section SzlenkRenormingAndCounterexample
 
-/-- **Lemma 3.3** (`\label{UKK}`, `L490–494`): `StrongDual ℝ X` is `AUC^*` if and only if it
+/-- **Lemma 3.3** (`L490–494`): `StrongDual ℝ X` is `AUC^*` if and only if it
 satisfies `UKK^*`. -/
 theorem isWeakStarAUC_iff_isUKKStar
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
     IsWeakStarAUC ℝ X ↔ IsUKKStar ℝ X :=
   NormedSpace.isWeakStarAUC_iff_isUKKStar
 
-/-- **Theorem 3.4** (`\label{renorming}`, `L498–512`, repaired power-type condition on `(0, 1]`):
+/-- **Theorem 3.4** (`L498–512`, repaired power-type condition on `(0, 1]`):
 for a real Banach space `X`, `Sz(X) ≤ ω`, existence of an equivalent `AUC^*` dual norm, and
 existence of an equivalent `p`-`AUC^*` dual norm (`p ≥ 1`, `t ∈ (0, 1]`) are equivalent. -/
 theorem szlenkIndex_le_omega_tfae
@@ -914,7 +919,7 @@ theorem not_exists_unbounded_pWeakStarAUC_equiv_lp_two :
       rwa [mul_div_cancel₀ _ hc.ne'] at this
     linarith
 
-end SzlenkRenormingAndErrata1
+end SzlenkRenormingAndCounterexample
 
 section SymmetricUKKStar
 

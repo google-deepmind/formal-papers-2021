@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Aditya Gopalan, Venkatesh Saligrama,
-   Braghadeesh Lakshminarayanan, "Bandit Quickest Changepoint Detection", arXiv:2107.10492 (v1),
+   Braghadeesh Lakshminarayanan, "Bandit Quickest Changepoint Detection", arXiv:2107.10492 (v3),
    https://arxiv.org/abs/2107.10492. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ This module formalizes deterministic list-ordered tie-breaking `argmaxList`, the
 $\epsilon$-Greedy Change Detector ($\epsilon$-GCD, Algorithm 1), its
 exploration and exploitation CUSUM queue processes (`exploreQueue`, `exploitQueue`), and the
 full-data MLE variant of Gopalan, Saligrama, and
-Lakshminarayanan, *Bandit Quickest Changepoint Detection* (`arXiv:2107.10492v1`).
+Lakshminarayanan, *Bandit Quickest Changepoint Detection* (`arXiv:2107.10492v3`).
 
 ## Main declarations
 

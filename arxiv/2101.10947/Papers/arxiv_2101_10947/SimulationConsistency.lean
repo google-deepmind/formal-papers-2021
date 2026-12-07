@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hampus Engsner, "Least Squares Monte Carlo
-   applied to Dynamic Monetary Utility Functions", arXiv:2101.10947 (v1),
+   applied to Dynamic Monetary Utility Functions", arXiv:2101.10947 (v2),
    https://arxiv.org/abs/2101.10947. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,21 +19,24 @@ import Mathlib.Probability.Independence.Integration
 import Mathlib.Probability.StrongLaw
 
 /-!
-# Simulation Stability and Sample LSM Convergence (`arXiv:2101.10947v1`, Section 3.1)
+# Simulation Stability and Sample LSM Convergence (`arXiv:2101.10947v2`, Section 3.1)
 
 This module formalizes the Monte Carlo simulation consistency results of Section 3.1 of
 Hampus Engsner, *Least Squares Monte Carlo applied to Dynamic Monetary Utility Functions*
-(`arXiv:2101.10947v1`):
+(`arXiv:2101.10947v2`):
 
 1. **Sample Gram and cross-moment convergence in probability**:
    `tendstoInMeasure_sampleGram_of_iIndep` and `tendstoInMeasure_sampleCrossVec_of_condMom`
-   (deriving cross-vector convergence from `\eqref{eq:independence_condition}` via SLLN,
+   (deriving cross-vector convergence from Eq. (18) via SLLN,
    Cauchy–Schwarz, and conditional Markov bounds).
 2. **Single-step sample projection stability**:
    `tendstoInMeasure_sampleProjection_and_beta` and `tendstoInMeasure_sampleProjection_of_iIndep`
-   (`\label{lem:simulation_stability_property}`).
+   (Lemma 2).
 3. **Multi-period sample LSM convergence in probability**:
-   `tendstoInMeasure_condL2Norm_idealLsmValue_sub_lsmValue` (`\label{thm:simulation_convergence}`).
+   `tendstoInMeasure_condL2Norm_idealLsmValue_sub_lsmValue` and
+   `tendstoInMeasure_condL2Norm_idealLsmValue_sub_lsmValue_byStep`
+   (Theorem 1; see `ConstInitConsistency.lean` for the constant-$S_0$
+   companion `tendstoInMeasure_condL2Norm_idealLsmValue_const_init`).
 
 ## Main declarations
 
@@ -41,19 +44,23 @@ Hampus Engsner, *Least Squares Monte Carlo applied to Dynamic Monetary Utility F
 * `Papers.arxiv_2101_10947.tendstoInMeasure_sampleCrossVec_of_condMom`
 * `Papers.arxiv_2101_10947.tendstoInMeasure_sampleProjection_and_beta`
 * `Papers.arxiv_2101_10947.tendstoInMeasure_sampleProjection_of_iIndep`
+* `Papers.arxiv_2101_10947.tendstoInMeasure_condL2Norm_idealLsmValue_sub_lsmValue_byStep`
 * `Papers.arxiv_2101_10947.tendstoInMeasure_condL2Norm_idealLsmValue_sub_lsmValue`
 
 ## Source correspondence
 
-Source file: `HampusEngsner_20210412.tex` (`arXiv:2101.10947v1`):
+Source file: `HampusEngsner_20210412.tex` (`arXiv:2101.10947v2`):
 
-* `\label{lem:simulation_stability_property}` (`\eqref{eq:independence_condition}`):
+* Lemma 2 (Eq. (18)):
   `tendstoInMeasure_sampleGram_of_iIndep`, `tendstoInMeasure_sampleCrossVec_of_condMom`,
   `tendstoInMeasure_sampleProjection_and_beta`, `tendstoInMeasure_sampleProjection_of_iIndep`.
-* `\label{thm:simulation_convergence}`: `tendstoInMeasure_condL2Norm_idealLsmValue_sub_lsmValue`.
+* Theorem 1:
+  `tendstoInMeasure_condL2Norm_idealLsmValue_sub_lsmValue_byStep`,
+  `tendstoInMeasure_condL2Norm_idealLsmValue_sub_lsmValue` (with constant-$S_0$ companion
+  `tendstoInMeasure_condL2Norm_idealLsmValue_const_init` in `ConstInitConsistency.lean`).
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory ProbabilityTheory Set
 open scoped ENNReal Matrix Topology
@@ -389,15 +396,15 @@ private lemma abs_mean_mul_le_sqrt_mul_sqrt {M : ℕ} (hM : 0 < M) (a b : Fin M 
 
 end PrivateSimHelpers
 
-/-! ### Lemma 2 (`\label{lem:simulation_stability_property}`) and
-Theorem 1 (`\label{thm:simulation_convergence}`) -/
+/-! ### Lemma 2 and
+Theorem 1 -/
 
 section SimulationConvergence
 
 variable {Ω : Type*} {m0 : MeasurableSpace Ω}
 
 /-- **Weak Law of Large Numbers for sample Gram matrix entries
-(`\label{lem:simulation_stability_property}`, part 1)**: if sample paths
+(Lemma 2, part 1)**: if sample paths
 `(S^{(i)})_{i \in \mathbb{N}}` are i.i.d. with marginal law `P.map St` and basis functions are in
 `L^2(P)`, then the sample Gram matrix entries converge in probability to
 `idealGramMatrix P Φt St N`. -/
@@ -699,9 +706,9 @@ private lemma tendstoInMeasure_sampleCrossVec_err_zero {P : Measure Ω} [IsProba
     rw [Fin.sum_univ_eq_sum_range (fun i ↦ (basisVec Φt N (S_seq i ω) j) ^ 2)] at hcs
     exact hcs
 
-/-- **Sample cross-moment convergence (`\label{lem:simulation_stability_property}`, cross-vector
+/-- **Sample cross-moment convergence (Lemma 2, cross-vector
 step)**: under i.i.d. simulated trajectories `(S^{(i)})_{i \in \mathbb{N}}`, conditional
-second-moment invariance `\eqref{eq:independence_condition}`, and
+second-moment invariance Eq. (18), and
 `‖Z_t - Z_{M,t}‖_2 →^P 0`, the normalized sample cross-moment vector
 `M⁻¹ (Φ^{(M)}_{t,N})ᵀ Z_t^{(M)}` converges in probability to `idealCrossVec P Φt St N Zt`. -/
 theorem tendstoInMeasure_sampleCrossVec_of_condMom {P : Measure Ω} [IsProbabilityMeasure P]
@@ -773,7 +780,7 @@ theorem tendstoInMeasure_sampleCrossVec_of_condMom {P : Measure Ω} [IsProbabili
     ext _; exact add_zero _
   rwa [hlim_eq] at hsum_conv
 
-/-- **Lemma 2 (`\label{lem:simulation_stability_property}`)**: if the normalized sample Gram
+/-- **Lemma 2**: if the normalized sample Gram
 matrix converges in probability to the positive-definite population Gram matrix
 `idealGramMatrix P Φt St N` and the normalized sample cross-moment vector converges in
 probability to `idealCrossVec P Φt St N Zt`, then `sampleOlsBeta →^P idealBeta` and
@@ -1082,9 +1089,9 @@ theorem tendstoInMeasure_sampleProjection_and_beta {P : Measure Ω} [IsProbabili
         exact mem_iUnion.mpr ⟨j, hj⟩
     _ ≤ ∑ j : Fin (N + 1), P (E_set j) := measure_iUnion_fintype_le P E_set
 
-/-- **Lemma 2 (`\label{lem:simulation_stability_property}`, complete form)**: under i.i.d.
+/-- **Lemma 2 (complete form)**: under i.i.d.
 simulated state draws `(S_t^{(i)})_{i \in \mathbb{N}}`, Markov representation `Z_t = z_t(S_t)`,
-and conditional second-moment invariance `\eqref{eq:independence_condition}`,
+and conditional second-moment invariance Eq. (18),
 `‖Z_t - Z_{M,t}‖_2 →^P 0` implies `sampleOlsBeta →^P idealBeta` and
 `‖idealProjection - sampleProjection‖_2 →^P 0` as `M → ∞`. -/
 theorem tendstoInMeasure_sampleProjection_of_iIndep {P : Measure Ω} [IsProbabilityMeasure P]
@@ -1158,7 +1165,189 @@ section SimulationConvergenceTotal
 
 variable {Ω : Type*} {m0 : MeasurableSpace Ω}
 
-/-- **Theorem 1 (`\label{thm:simulation_convergence}`)**: if `(φ_t)_{t=0}^{T-1}` are
+/-- **Theorem 1 (per-step basis-count form)**: sample LSM convergence in probability for general
+$L^2$-continuous valuation operators `φ t` with a step-dependent basis count `N_step t`. -/
+theorem tendstoInMeasure_condL2Norm_idealLsmValue_sub_lsmValue_byStep {P : Measure Ω}
+    [IsProbabilityMeasure P]
+    {T d : ℕ} {H : Fin (T + 1) → MeasurableSpace Ω}
+    (Φ : Fin T → ℕ → (Fin d → ℝ) → ℝ) (S : Fin (T + 1) → Ω → Fin d → ℝ)
+    (S_seq : ℕ → Ω → Fin (T + 1) → Fin d → ℝ)
+    (evalSample : (M : ℕ) → Fin T → Ω → Fin M → (Ω → ℝ) → ℝ)
+    (φ : Fin T → (Ω → ℝ) → (Ω → ℝ)) (L : Fin T → Ω → ℝ) (N_step : Fin T → ℕ)
+    (hindep_seq : iIndepFun S_seq P)
+    (hident_seq : ∀ (i : ℕ) (t : Fin (T + 1)), IdentDistrib (fun ω ↦ S_seq i ω t) (S t) P P)
+    (mH0 : MeasurableSpace Ω) (hmH0 : mH0 ≤ m0)
+    (mFuture : Fin T → MeasurableSpace Ω) (hmFut : ∀ t : Fin T, mFuture t ≤ mH0)
+    (hbasis_meas : ∀ (t : Fin T) (j : Fin (N_step t + 1)),
+      Measurable (fun s : Fin d → ℝ ↦ basisVec (Φ t) (N_step t) s j))
+    (hbasis_L2 : ∀ (t : Fin T) (j : Fin (N_step t + 1)),
+      InCondL2 P (H t.castSucc) (fun ω ↦ basisVec (Φ t) (N_step t) (S t.castSucc ω) j))
+    (hgram_pos : ∀ t : Fin T, (idealGramMatrix P (Φ t) (S t.castSucc) (N_step t)).PosDef)
+    (hL : ∀ t : Fin T, InCondL2 P (H t.succ) (L t))
+    (hφ_L2 : ∀ (t : Fin T) {Z : Ω → ℝ}, InCondL2 P (H t.succ) Z → InCondL2 P (H t.castSucc) (φ t Z))
+    (hφ_cont : ∀ t : Fin T, IsL2Continuous P (H t.succ) mH0 (φ t))
+    (hmarkov_ideal : ∀ t : Fin T, ∃ zt : (Fin d → ℝ) → ℝ,
+      Measurable zt ∧
+        φ t (L t + idealLsmValueByStep P Φ S φ L N_step t.succ) = fun ω ↦ zt (S t.castSucc ω))
+    (hsample_meas : ∀ (M : ℕ) (t : Fin T) (j : Fin (N_step t + 1)),
+      StronglyMeasurable[mH0]
+        (fun ω ↦ sampleOlsBeta (Φ t) (N_step t) M (fun i : Fin M ↦ S_seq i ω t.castSucc)
+          (fun i : Fin M ↦ evalSample M t ω i
+            (φ t (L t + lsmValueByStep Φ S (fun s ω' i' ↦ S_seq i' ω' s.castSucc)
+              (evalSample M) φ L N_step t.succ))) j))
+    (hsample_prod_L2 : ∀ (M : ℕ) (t : Fin T) (j : Fin (N_step t + 1)),
+      InCondL2 P (H t.castSucc)
+        (fun ω ↦ sampleOlsBeta (Φ t) (N_step t) M (fun i : Fin M ↦ S_seq i ω t.castSucc)
+          (fun i : Fin M ↦ evalSample M t ω i
+            (φ t (L t + lsmValueByStep Φ S (fun s ω' i' ↦ S_seq i' ω' s.castSucc)
+              (evalSample M) φ L N_step t.succ))) j *
+          basisVec (Φ t) (N_step t) (S t.castSucc ω) j))
+    (hcond_mom_step : ∀ (M : ℕ) (t : Fin T) (zt : (Fin d → ℝ) → ℝ),
+      (φ t (L t + idealLsmValueByStep P Φ S φ L N_step t.succ) =
+        fun ω ↦ zt (S t.castSucc ω)) →
+      ∀ i : Fin M,
+        MemLp (fun ω ↦ evalSample M t ω i
+          (φ t (L t + lsmValueByStep Φ S (fun s ω' k ↦ S_seq k ω' s.castSucc)
+            (evalSample M) φ L N_step t.succ)) - zt (S_seq i ω t.castSucc)) 2 P ∧
+        P[fun ω' ↦ (evalSample M t ω' i
+          (φ t (L t + lsmValueByStep Φ S (fun s ω'' k ↦ S_seq k ω'' s.castSucc)
+            (evalSample M) φ L N_step t.succ)) - zt (S_seq i ω' t.castSucc)) ^ 2 | mFuture t] =ᵐ[P]
+          P[fun ω' ↦ (φ t (L t + lsmValueByStep Φ S (fun s ω'' k ↦ S_seq k ω'' s.castSucc)
+            (evalSample M) φ L N_step t.succ) ω' -
+            φ t (L t + idealLsmValueByStep P Φ S φ L N_step t.succ) ω') ^ 2 | mFuture t])
+    (hZM_fut : ∀ (M : ℕ) (t : Fin T),
+      P[fun ω' ↦ (φ t (L t + lsmValueByStep Φ S (fun s ω'' k ↦ S_seq k ω'' s.castSucc)
+          (evalSample M) φ L N_step t.succ) ω' -
+          φ t (L t + idealLsmValueByStep P Φ S φ L N_step t.succ) ω') ^ 2 | mH0] =ᵐ[P]
+        P[fun ω' ↦ (φ t (L t + lsmValueByStep Φ S (fun s ω'' k ↦ S_seq k ω'' s.castSucc)
+          (evalSample M) φ L N_step t.succ) ω' -
+          φ t (L t + idealLsmValueByStep P Φ S φ L N_step t.succ) ω') ^ 2 | mFuture t]) :
+    ∀ t : Fin (T + 1),
+      TendstoInMeasure P
+        (fun M : ℕ ↦ condL2Norm P mH0
+          (idealLsmValueByStep P Φ S φ L N_step t -
+            lsmValueByStep Φ S (fun s ω i ↦ S_seq i ω s.castSucc) (evalSample M) φ L N_step t))
+        atTop 0 := by
+  let D_sample : (M : ℕ) → Fin T → Ω → Fin M → Fin d → ℝ :=
+    fun M s ω i ↦ S_seq i ω s.castSucc
+  have hV_ideal_L2 :
+      ∀ t : Fin (T + 1), InCondL2 P (H t) (idealLsmValueByStep P Φ S φ L N_step t) := by
+    intro t
+    induction t using Fin.reverseInduction with
+    | last =>
+      rw [idealLsmValueByStep_terminal]
+      exact inCondL2_zero P (H (Fin.last T))
+    | cast t _ =>
+      rw [idealLsmValueByStep_step]
+      have hsum_eq : idealProjection P (Φ t) (S t.castSucc) (N_step t)
+          (φ t (L t + idealLsmValueByStep P Φ S φ L N_step t.succ)) =
+          fun ω ↦ ∑ j : Fin (N_step t + 1),
+            idealBeta P (Φ t) (S t.castSucc) (N_step t)
+              (φ t (L t + idealLsmValueByStep P Φ S φ L N_step t.succ)) j *
+              basisVec (Φ t) (N_step t) (S t.castSucc ω) j := by
+        ext ω; simp [idealProjection_apply]
+      rw [hsum_eq]
+      exact inCondL2_finset_sum' Finset.univ fun j _ ↦
+        ⟨(hbasis_L2 t j).1.const_mul _, (hbasis_L2 t j).2.const_mul _⟩
+  have hV_lsm_L2 : ∀ (M : ℕ) (t : Fin (T + 1)),
+      InCondL2 P (H t) (lsmValueByStep Φ S (D_sample M) (evalSample M) φ L N_step t) := by
+    intro M t
+    induction t using Fin.reverseInduction with
+    | last =>
+      rw [lsmValueByStep_terminal]
+      exact inCondL2_zero P (H (Fin.last T))
+    | cast t _ =>
+      have hstep : lsmValueByStep Φ S (D_sample M) (evalSample M) φ L N_step t.castSucc =
+          fun ω ↦ ∑ j : Fin (N_step t + 1),
+            sampleOlsBeta (Φ t) (N_step t) M (D_sample M t ω)
+              (fun i : Fin M ↦ evalSample M t ω i
+                (φ t (L t + lsmValueByStep Φ S (D_sample M) (evalSample M) φ L N_step t.succ))) j *
+              basisVec (Φ t) (N_step t) (S t.castSucc ω) j := by
+        ext ω; rw [lsmValueByStep_step]; simp [sampleProjection_apply]
+      rw [hstep]
+      exact inCondL2_finset_sum' Finset.univ fun j _ ↦ hsample_prod_L2 M t j
+  intro t
+  induction t using Fin.reverseInduction with
+  | last =>
+    rw [tendstoInMeasure_iff_dist]
+    intro ε hε
+    simp [idealLsmValueByStep_terminal, lsmValueByStep_terminal, hε.not_ge]
+  | cast t ih =>
+    let Zt : Ω → ℝ := φ t (L t + idealLsmValueByStep P Φ S φ L N_step t.succ)
+    let ZM : ℕ → Ω → ℝ := fun M ↦
+      φ t (L t + lsmValueByStep Φ S (D_sample M) (evalSample M) φ L N_step t.succ)
+    have hZt_L2 : InCondL2 P (H t.castSucc) Zt := hφ_L2 t ((hL t).add (hV_ideal_L2 t.succ))
+    have harg_diff : ∀ M : ℕ,
+        (L t + idealLsmValueByStep P Φ S φ L N_step t.succ) -
+          (L t + lsmValueByStep Φ S (D_sample M) (evalSample M) φ L N_step t.succ) =
+        idealLsmValueByStep P Φ S φ L N_step t.succ -
+          lsmValueByStep Φ S (D_sample M) (evalSample M) φ L N_step t.succ := by
+      intro M; ext ω; simp
+    have harg_tend : TendstoInMeasure P
+        (fun M : ℕ ↦ condL2Norm P mH0
+          ((L t + idealLsmValueByStep P Φ S φ L N_step t.succ) -
+            (L t + lsmValueByStep Φ S (D_sample M) (evalSample M) φ L N_step t.succ))) atTop 0 := by
+      simpa only [harg_diff] using ih
+    have hZ_tend : TendstoInMeasure P (fun M : ℕ ↦ condL2Norm P mH0 (Zt - ZM M)) atTop 0 :=
+      hφ_cont t _ _ ((hL t).add (hV_ideal_L2 t.succ))
+        (fun M ↦ (hL t).add (hV_lsm_L2 M t.succ)) harg_tend
+    obtain ⟨zt, hzt_meas, hzt_eq⟩ := hmarkov_ideal t
+    have hZt_fun : Zt = fun ω ↦ zt (S t.castSucc ω) := hzt_eq
+    have hindep_t : iIndepFun (fun i ω ↦ S_seq i ω t.castSucc) P :=
+      hindep_seq.comp (fun _ X ↦ X t.castSucc) (fun _ ↦ measurable_pi_apply t.castSucc)
+    have hident_t : ∀ i : ℕ,
+        @IdentDistrib Ω Ω (Fin d → ℝ) m0 m0 inferInstance
+          (fun ω ↦ S_seq i ω t.castSucc) (S t.castSucc) P P :=
+      fun i ↦ hident_seq i t.castSucc
+    have hterm_t : ∀ (M : ℕ) (j : Fin (N_step t + 1)),
+        MemLp (fun ω ↦ (idealBeta P (Φ t) (S t.castSucc) (N_step t)
+          (fun ω' ↦ zt (S t.castSucc ω')) j -
+          sampleOlsBeta (Φ t) (N_step t) M (D_sample M t ω)
+            (fun i : Fin M ↦ evalSample M t ω i (ZM M)) j) *
+          basisVec (Φ t) (N_step t) (S t.castSucc ω) j) 2 P := by
+      intro M j
+      have hdiff_eq : (fun ω ↦ (idealBeta P (Φ t) (S t.castSucc) (N_step t)
+          (fun ω' ↦ zt (S t.castSucc ω')) j -
+          sampleOlsBeta (Φ t) (N_step t) M (D_sample M t ω)
+            (fun i : Fin M ↦ evalSample M t ω i (ZM M)) j) *
+          basisVec (Φ t) (N_step t) (S t.castSucc ω) j) =
+          (fun ω ↦ idealBeta P (Φ t) (S t.castSucc) (N_step t) (fun ω' ↦ zt (S t.castSucc ω')) j *
+            basisVec (Φ t) (N_step t) (S t.castSucc ω) j) -
+          (fun ω ↦ sampleOlsBeta (Φ t) (N_step t) M (D_sample M t ω)
+            (fun i : Fin M ↦ evalSample M t ω i (ZM M)) j *
+            basisVec (Φ t) (N_step t) (S t.castSucc ω) j) := by
+        ext ω; simp only [Pi.sub_apply]; ring
+      rw [hdiff_eq]
+      exact ((hbasis_L2 t j).2.const_mul _).sub (hsample_prod_L2 M t j).2
+    have hstab_t := (tendstoInMeasure_sampleProjection_of_iIndep (Φ t) (S t.castSucc) (N_step t)
+      zt hzt_meas ZM (fun i ω ↦ S_seq i ω t.castSucc)
+      (fun M ω i ↦ evalSample M t ω i (ZM M)) hindep_t hident_t
+      (hbasis_meas t) (fun j ↦ (hbasis_L2 t j).2) (hZt_fun ▸ hZt_L2.2) hmH0 (hmFut t)
+      (hgram_pos t) (fun M j ↦ hsample_meas M t j) hterm_t
+      (fun M i ↦ by
+        have hstep_i := hcond_mom_step M t zt hzt_eq i
+        rw [hzt_eq] at hstep_i
+        exact hstep_i)
+      (fun M ↦ by
+        have hfut := hZM_fut M t
+        rw [hzt_eq] at hfut
+        exact hfut)
+      (hZt_fun ▸ hZ_tend)).2
+    have hstep_eq : ∀ (M : ℕ) (ω : Ω),
+        idealLsmValueByStep P Φ S φ L N_step t.castSucc ω -
+          lsmValueByStep Φ S (D_sample M) (evalSample M) φ L N_step t.castSucc ω =
+        idealProjection P (Φ t) (S t.castSucc) (N_step t) (fun ω' ↦ zt (S t.castSucc ω')) ω -
+          sampleProjection (Φ t) (S t.castSucc) (N_step t) M (D_sample M t ω)
+            (fun i : Fin M ↦ evalSample M t ω i (ZM M)) ω := by
+      intro M ω
+      rw [idealLsmValueByStep_step, lsmValueByStep_step]
+      change idealProjection P (Φ t) (S t.castSucc) (N_step t) Zt ω - _ = _
+      rw [hZt_fun]
+    convert hstab_t using 2
+    ext ω
+    exact congrArg (condL2Norm P mH0 · ω) (funext (hstep_eq _))
+
+/-- **Theorem 1**: if `(φ_t)_{t=0}^{T-1}` are
 $L^2$-continuous and law invariant under the i.i.d. simulated state trajectories
 `(S^{(i)})_{i \in \mathbb{N}}`, then `‖\widehat{V}_{N,t}(L) - \widehat{V}^{(M)}_{N,t}(L)‖_2 → 0`
 in probability as `M → ∞`. -/
@@ -1220,124 +1409,11 @@ theorem tendstoInMeasure_condL2Norm_idealLsmValue_sub_lsmValue {P : Measure Ω}
         (fun M : ℕ ↦ condL2Norm P mH0
           (idealLsmValue P Φ S φ L N t -
             lsmValue Φ S (fun s ω i ↦ S_seq i ω s.castSucc) (evalSample M) φ L N t))
-        atTop 0 := by
-  let D_sample : (M : ℕ) → Fin T → Ω → Fin M → Fin d → ℝ :=
-    fun M s ω i ↦ S_seq i ω s.castSucc
-  have hV_ideal_L2 : ∀ t : Fin (T + 1), InCondL2 P (H t) (idealLsmValue P Φ S φ L N t) := by
-    intro t
-    induction t using Fin.reverseInduction with
-    | last =>
-      rw [idealLsmValue_terminal]
-      exact inCondL2_zero P (H (Fin.last T))
-    | cast t _ =>
-      rw [idealLsmValue_step]
-      have hsum_eq : idealProjection P (Φ t) (S t.castSucc) N
-          (φ t (L t + idealLsmValue P Φ S φ L N t.succ)) =
-          fun ω ↦ ∑ j : Fin (N + 1),
-            idealBeta P (Φ t) (S t.castSucc) N
-              (φ t (L t + idealLsmValue P Φ S φ L N t.succ)) j *
-              basisVec (Φ t) N (S t.castSucc ω) j := by
-        ext ω; simp [idealProjection_apply]
-      rw [hsum_eq]
-      exact inCondL2_finset_sum' Finset.univ fun j _ ↦
-        ⟨(hbasis_L2 t j).1.const_mul _, (hbasis_L2 t j).2.const_mul _⟩
-  have hV_lsm_L2 : ∀ (M : ℕ) (t : Fin (T + 1)),
-      InCondL2 P (H t) (lsmValue Φ S (D_sample M) (evalSample M) φ L N t) := by
-    intro M t
-    induction t using Fin.reverseInduction with
-    | last =>
-      rw [lsmValue_terminal]
-      exact inCondL2_zero P (H (Fin.last T))
-    | cast t _ =>
-      have hstep : lsmValue Φ S (D_sample M) (evalSample M) φ L N t.castSucc =
-          fun ω ↦ ∑ j : Fin (N + 1),
-            sampleOlsBeta (Φ t) N M (D_sample M t ω)
-              (fun i : Fin M ↦ evalSample M t ω i
-                (φ t (L t + lsmValue Φ S (D_sample M) (evalSample M) φ L N t.succ))) j *
-              basisVec (Φ t) N (S t.castSucc ω) j := by
-        ext ω
-        simp [lsmValue_step, sampleProjection_apply]
-      rw [hstep]
-      exact inCondL2_finset_sum' Finset.univ fun j _ ↦ hsample_prod_L2 M t j
-  intro t
-  induction t using Fin.reverseInduction with
-  | last =>
-    rw [tendstoInMeasure_iff_dist]
-    intro ε hε
-    simp [idealLsmValue_terminal, lsmValue_terminal, hε.not_ge]
-  | cast t ih =>
-    let Zt : Ω → ℝ := φ t (L t + idealLsmValue P Φ S φ L N t.succ)
-    let ZM : ℕ → Ω → ℝ := fun M ↦
-      φ t (L t + lsmValue Φ S (D_sample M) (evalSample M) φ L N t.succ)
-    have hZt_L2 : InCondL2 P (H t.castSucc) Zt := hφ_L2 t ((hL t).add (hV_ideal_L2 t.succ))
-    have hZM_L2 : ∀ M : ℕ, InCondL2 P (H t.castSucc) (ZM M) :=
-      fun M ↦ hφ_L2 t ((hL t).add (hV_lsm_L2 M t.succ))
-    have harg_diff : ∀ M : ℕ,
-        (L t + idealLsmValue P Φ S φ L N t.succ) -
-          (L t + lsmValue Φ S (D_sample M) (evalSample M) φ L N t.succ) =
-        idealLsmValue P Φ S φ L N t.succ -
-          lsmValue Φ S (D_sample M) (evalSample M) φ L N t.succ := by
-      intro M; ext ω; simp
-    have harg_tend : TendstoInMeasure P
-        (fun M : ℕ ↦ condL2Norm P mH0
-          ((L t + idealLsmValue P Φ S φ L N t.succ) -
-            (L t + lsmValue Φ S (D_sample M) (evalSample M) φ L N t.succ))) atTop 0 := by
-      simpa only [harg_diff] using ih
-    have hZ_tend : TendstoInMeasure P (fun M : ℕ ↦ condL2Norm P mH0 (Zt - ZM M)) atTop 0 :=
-      hφ_cont t _ _ ((hL t).add (hV_ideal_L2 t.succ))
-        (fun M ↦ (hL t).add (hV_lsm_L2 M t.succ)) harg_tend
-    obtain ⟨zt, hzt_meas, hzt_eq⟩ := hmarkov_ideal t
-    have hZt_fun : Zt = fun ω ↦ zt (S t.castSucc ω) := hzt_eq
-    have hindep_t : iIndepFun (fun i ω ↦ S_seq i ω t.castSucc) P :=
-      hindep_seq.comp (fun _ X ↦ X t.castSucc) (fun _ ↦ measurable_pi_apply t.castSucc)
-    have hident_t : ∀ i : ℕ,
-        @IdentDistrib Ω Ω (Fin d → ℝ) m0 m0 inferInstance
-          (fun ω ↦ S_seq i ω t.castSucc) (S t.castSucc) P P :=
-      fun i ↦ hident_seq i t.castSucc
-    have hterm_t : ∀ (M : ℕ) (j : Fin (N + 1)),
-        MemLp (fun ω ↦ (idealBeta P (Φ t) (S t.castSucc) N (fun ω' ↦ zt (S t.castSucc ω')) j -
-          sampleOlsBeta (Φ t) N M (D_sample M t ω)
-            (fun i : Fin M ↦ evalSample M t ω i (ZM M)) j) *
-          basisVec (Φ t) N (S t.castSucc ω) j) 2 P := by
-      intro M j
-      have hdiff_eq : (fun ω ↦ (idealBeta P (Φ t) (S t.castSucc) N
-          (fun ω' ↦ zt (S t.castSucc ω')) j -
-          sampleOlsBeta (Φ t) N M (D_sample M t ω)
-            (fun i : Fin M ↦ evalSample M t ω i (ZM M)) j) *
-          basisVec (Φ t) N (S t.castSucc ω) j) =
-          (fun ω ↦ idealBeta P (Φ t) (S t.castSucc) N (fun ω' ↦ zt (S t.castSucc ω')) j *
-            basisVec (Φ t) N (S t.castSucc ω) j) -
-          (fun ω ↦ sampleOlsBeta (Φ t) N M (D_sample M t ω)
-            (fun i : Fin M ↦ evalSample M t ω i (ZM M)) j *
-            basisVec (Φ t) N (S t.castSucc ω) j) := by
-        ext ω; simp only [Pi.sub_apply]; ring
-      rw [hdiff_eq]
-      exact ((hbasis_L2 t j).2.const_mul _).sub (hsample_prod_L2 M t j).2
-    have hstab_t := (tendstoInMeasure_sampleProjection_of_iIndep (Φ t) (S t.castSucc) N
-      zt hzt_meas ZM (fun i ω ↦ S_seq i ω t.castSucc)
-      (fun M ω i ↦ evalSample M t ω i (ZM M)) hindep_t hident_t
-      (hbasis_meas t) (fun j ↦ (hbasis_L2 t j).2) (hZt_fun ▸ hZt_L2.2) hmH0 (hmFut t)
-      (hgram_pos t) (fun M j ↦ hsample_meas M t j) hterm_t
-      (fun M i ↦ by
-        have hstep_i := hcond_mom_step M t zt hzt_eq i
-        rw [hzt_eq] at hstep_i
-        exact hstep_i)
-      (fun M ↦ by
-        have hfut := hZM_fut M t
-        rw [hzt_eq] at hfut
-        exact hfut)
-      (hZt_fun ▸ hZ_tend)).2
-    have hstep_eq : ∀ (M : ℕ) (ω : Ω),
-        idealLsmValue P Φ S φ L N t.castSucc ω -
-          lsmValue Φ S (D_sample M) (evalSample M) φ L N t.castSucc ω =
-        idealProjection P (Φ t) (S t.castSucc) N (fun ω' ↦ zt (S t.castSucc ω')) ω -
-          sampleProjection (Φ t) (S t.castSucc) N M (D_sample M t ω)
-            (fun i : Fin M ↦ evalSample M t ω i (ZM M)) ω := by
-      intro M ω
-      simp [idealLsmValue_step, lsmValue_step, Zt, ZM, hZt_fun, D_sample]
-    convert hstab_t using 2
-    ext ω
-    exact congrArg (condL2Norm P mH0 · ω) (funext (hstep_eq _))
+        atTop 0 :=
+  tendstoInMeasure_condL2Norm_idealLsmValue_sub_lsmValue_byStep
+    Φ S S_seq evalSample φ L (fun _ ↦ N) hindep_seq hident_seq mH0 hmH0 mFuture hmFut
+    hbasis_meas hbasis_L2 hgram_pos hL hφ_L2 hφ_cont hmarkov_ideal hsample_meas
+    hsample_prod_L2 hcond_mom_step hZM_fut
 
 end SimulationConvergenceTotal
 

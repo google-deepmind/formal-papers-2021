@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2111.08471v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of all definitions, lemmas, theorems, and examples from Jin Zhang, Lu Liu, Haibo Ji, and Xinghu Wang, *Optimal Output Consensus of Heterogeneous Linear Multi-Agent Systems Over Weight-Unbalanced Directed Networks*. All theoretical results (Lemmas 1–6, Theorems 1–2, and all problem-equivalence and auxiliary lemmas) hold cleanly under the paper's standing Assumptions 1–3 (and detectability for Theorem 2); Section V numerical examples have five concrete arithmetic/structural discrepancies documented in `## Formalization Notes` and proved in [Examples.lean](Papers/arxiv_2111_08471/Examples.lean).
 
 ## Formalization Notes

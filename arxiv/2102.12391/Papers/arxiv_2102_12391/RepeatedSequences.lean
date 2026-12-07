@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roudy El Haddad, "Repeated Sums and
-   Binomial Coefficients", arXiv:2102.12391 (v1), https://arxiv.org/abs/2102.12391, DOI:
+   Binomial Coefficients", arXiv:2102.12391 (v2), https://arxiv.org/abs/2102.12391, DOI:
    https://doi.org/10.30538/psrp-odam2021.0057. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -16,7 +16,7 @@ public import Papers.arxiv_2102_12391.BinomialSums
 # Binomial Coefficients as Repeated Sums and Repeated Sequences
 
 This module formalizes Section 3 of Roudy El Haddad, *Repeated Sums and Binomial Coefficients*
-(`arXiv:2102.12391v1`), establishing the characterization of binomial coefficients as repeated
+(`arXiv:2102.12391v2`), establishing the characterization of binomial coefficients as repeated
 sums of ones, the binomial expansion of iterated backward differences, existence and uniqueness
 of repeated sequences, explicit binomial formulas for repeated sequences and unity repeated
 sequences, and closed-form repeated sums of repeated sequences under standard Lean axioms.

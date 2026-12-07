@@ -17,7 +17,7 @@ This module constructs explicit Lean counterexamples on $\mathrm{Fin}\,2 \to \ma
 $\mathbb{N} \to (\mathbb{N} \to \mathrm{Bool})$, and $\mathbb{N} \to \mathfrak{C}$ showing that
 the finite-factor disjunction $\aleph_0 < \tau \lor \forall a \in C,\, \mathrm{Finite}\,(F\,a)$
 (respectively $\forall a,\, \mathrm{Finite}\,(F\,a)$) in Lemma 2.2 and Corollary 2.3 of
-`arXiv:2109.07214v1` cannot be omitted when $\tau = \aleph_0$ and factor spaces are infinite.
+`arXiv:2109.07214v2` cannot be omitted when $\tau = \aleph_0$ and factor spaces are infinite.
 
 ## Main declarations
 
@@ -27,12 +27,12 @@ the finite-factor disjunction $\aleph_0 < \tau \lor \forall a \in C,\, \mathrm{F
 
 ## Source correspondence
 
-- Specification file: `main.tex` (`arXiv:2109.07214v1`), Section 2
+- Specification file: `main.tex` (`arXiv:2109.07214v2`), Section 2
   (Lemma 2.2 and Corollary 2.3).
 
 ## Formalization Notes
 
-- In `arXiv:2109.07214v1`, Lemma 2.2 and Corollary 2.3 omit the finite-factor hypothesis when
+- In `arXiv:2109.07214v2`, Lemma 2.2 and Corollary 2.3 omit the finite-factor hypothesis when
   $\tau = \aleph_0$; see `README.md#formalization-notes`.
 -/
 

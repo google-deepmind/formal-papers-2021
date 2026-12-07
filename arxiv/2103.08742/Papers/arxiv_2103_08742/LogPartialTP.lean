@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Carter, Charles Johnson, "The
-   Complexity of Checking Partial Total Positivity", arXiv:2103.08742 (v1),
+   Complexity of Checking Partial Total Positivity", arXiv:2103.08742 (v2),
    https://arxiv.org/abs/2103.08742. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -31,7 +31,7 @@ import Papers.arxiv_2103_08742.ConventionalTP
 
 Formalizes the polynomial-time Turing-machine (`Computability.InP`) claims of Section 4 of Daniel
 Carter and Charles Johnson, *The Complexity of Checking Partial Total Positivity*
-(`arXiv:2103.08742v1`, lines 28, 37, and 120–128) under standard Lean axioms (`propext`,
+(`arXiv:2103.08742v2`, lines 28, 37, and 120–128) under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`):
 
 - `logPartialHereditary_inP`, `logPartialProperty_inP`: Section 4's recursive splitting algorithm
@@ -1216,7 +1216,7 @@ theorem mem_logPartialTPLanguage_iff (c : ℕ) (M : PartialRatMatrixInstance) :
     M ∈ logPartialTPLanguage c ↔
       numUnspecified M.mat ≤ c * Nat.log 2 (max M.numRows M.numCols) ∧ IsPartialTP M.mat := by rfl
 
-/-- **Section 4 General Hereditary Polynomial-Time Theorem** (`arXiv:2103.08742v1`, Section 4,
+/-- **Section 4 General Hereditary Polynomial-Time Theorem** (`arXiv:2103.08742v2`, Section 4,
 lines 126–128): For any hereditary matrix property `Q` decidable in polynomial time on conventional
 matrices (`decQ`), checking `IsPartialHereditaryProperty Q` on partial matrices with at most
 $c \lfloor \log_2 \max(m, n) \rfloor$ unspecified entries belongs to `InP`. -/
@@ -1338,7 +1338,7 @@ theorem logPartialHereditary_inP
       ((hR.and hC).not.or (hleaf.comp hdecQ_poly)).of_eq fun _ ↦ rfl
     exact hok.and ((hbound.forall_lt hleafPred).of_eq fun _ ↦ rfl)
 
-/-- **Section 4 Square-Submatrix Hereditary Polynomial-Time Theorem** (`arXiv:2103.08742v1`,
+/-- **Section 4 Square-Submatrix Hereditary Polynomial-Time Theorem** (`arXiv:2103.08742v2`,
 Section 4, lines 126–128): For any hereditary matrix property `Q` on rectangular rational
 matrices decidable in polynomial time on conventional matrices (`decQ`), checking
 `IsPartialProperty (fun ⦃k⦄ B ↦ Q B) M.mat` on partial matrices with at most
@@ -1375,7 +1375,7 @@ theorem logPartialProperty_inP
   rw [heq]
   exact logPartialHereditary_inP Q hQ decQ hdecQ_poly hdecQ_spec c
 
-/-- **Section 4 Main Polynomial-Time Algorithm Theorem** (`arXiv:2103.08742v1`, lines 28 and
+/-- **Section 4 Main Polynomial-Time Algorithm Theorem** (`arXiv:2103.08742v2`, lines 28 and
 120–126): For any fixed $c : \mathbb{N}$, checking partial total positivity on partial rational
 matrices with at most $c \lfloor \log_2 \max(m, n) \rfloor$ unspecified entries belongs to
 `InP encodePartialRatMatrix`. -/
@@ -1392,7 +1392,7 @@ theorem logPartialTPLanguage_inP (c : ℕ) :
     computableInPolyTime_allContigPosDecider (fun M hspec ↦ ?_) c
   exact allContigPosDecider_iff_isTotallyPositive M hspec
 
-/-- **Section 4 Promise-Decider Form** (`arXiv:2103.08742v1`, lines 28 and 120–126): For any fixed
+/-- **Section 4 Promise-Decider Form** (`arXiv:2103.08742v2`, lines 28 and 120–126): For any fixed
 $c : \mathbb{N}$, there exists a polynomial-time computable decider `d` that correctly decides
 `IsPartialTP M.mat` for every partial rational matrix `M` satisfying
 `numUnspecified M.mat ≤ c * Nat.log 2 (max M.numRows M.numCols)`. -/

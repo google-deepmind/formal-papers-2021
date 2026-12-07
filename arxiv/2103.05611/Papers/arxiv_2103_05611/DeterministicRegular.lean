@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Amine Allouah, Achraf Bahamou, and Omar Besbes, "Optimal Pricing with a Single Point",
-arXiv:2103.05611 (v1), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
+arXiv:2103.05611 (v2), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
 statements and proofs translated and formalized in Lean 4; no endorsement by the original authors
@@ -15,44 +15,47 @@ import Mathlib.Analysis.Calculus.MeanValue
 # Deterministic Inner Infimum Reduction and Regular Case ($\alpha = 0$)
 
 This module formalizes the general inner infimum reduction (`thm:deterministic_perf_pb`) and the
-regular ($\alpha = 0$) deterministic pricing solution (`ratio_regular_properties` and
-`thm:deterministic_perf_close` for $\alpha = 0$) from Section 4 and Appendix C of Amine Allouah,
-Achraf Bahamou, and Omar Besbes, *Optimal Pricing with a Single Point* (`arXiv:2103.05611v1`).
+regular ($\alpha = 0$) deterministic pricing solution (`ratio_alpha_properties`, `r3_properties`,
+and `thm:deterministic_perf_close` for $\alpha = 0$) from Section 4 and Appendix D of Amine
+Allouah, Achraf Bahamou, and Omar Besbes, *Optimal Pricing with a Single Point*
+(`arXiv:2103.05611v2`).
 
 ## Main definitions
 
-* `Papers.«arxiv-2103.05611».muAlpha`, `Papers.«arxiv-2103.05611».detPbRightConst`,
-  `Papers.«arxiv-2103.05611».detRatioPb`: closed-form inner worst-case deterministic ratio
+* `Papers.arxiv_2103_05611.muAlpha`, `Papers.arxiv_2103_05611.detPbRightConst`,
+  `Papers.arxiv_2103_05611.detRatioPb`: closed-form inner worst-case deterministic ratio
   (`thm:deterministic_perf_pb`).
-* `Papers.«arxiv-2103.05611».regRatio1`, `Papers.«arxiv-2103.05611».regRatio2`,
-  `Papers.«arxiv-2103.05611».regRatio3`: regime ratios $R_1, R_2, R_3$ for regular ($\alpha = 0$)
+* `Papers.arxiv_2103_05611.regRatio1`, `Papers.arxiv_2103_05611.regRatio2`,
+  `Papers.arxiv_2103_05611.regRatio3`: regime ratios $R_1, R_2, R_3$ for regular ($\alpha = 0$)
   distributions.
-* `Papers.«arxiv-2103.05611».optDetPriceRegular`,
-  `Papers.«arxiv-2103.05611».optDetRatioRegular`: optimal deterministic posted price and maximin
+* `Papers.arxiv_2103_05611.optDetPriceRegular`,
+  `Papers.arxiv_2103_05611.optDetRatioRegular`: optimal deterministic posted price and maximin
   competitive ratio for regular distributions ($\alpha = 0$).
 
 ## Main results
 
-* `Papers.«arxiv-2103.05611».maximinRatio_detMechSet_eq_sSup_detRatioPb`,
-  `Papers.«arxiv-2103.05611».maximinRatio_detMechSet_regular_eq_sSup`: inner infimum reduction
+* `Papers.arxiv_2103_05611.maximinRatio_detMechSet_eq_sSup_detRatioPb`,
+  `Papers.arxiv_2103_05611.maximinRatio_detMechSet_regular_eq_sSup`: inner infimum reduction
   (`thm:deterministic_perf_pb`, general and $\alpha = 0$).
-* `Papers.«arxiv-2103.05611».ratio_regular_properties`: repaired inequalities and monotonicity of
-  $R_1, R_2, R_3$ (`ratio_regular_properties`).
-* `Papers.«arxiv-2103.05611».maximinRatio_detMechSet_regular`,
-  `Papers.«arxiv-2103.05611».worstCaseRatio_optDetPriceRegular`: closed-form maximin ratio and
+* `Papers.arxiv_2103_05611.ratio_regular_properties`: inequalities and monotonicity of
+  $R_1, R_2, R_3$ corresponding to `ratio_alpha_properties`/`r3_properties` at $\alpha = 0$ (and
+  repairing the `v1` `ratio_regular_properties` crossing conditions).
+* `Papers.arxiv_2103_05611.maximinRatio_detMechSet_regular`,
+  `Papers.arxiv_2103_05611.worstCaseRatio_optDetPriceRegular`: closed-form maximin ratio and
   attainment for regular distributions (`thm:deterministic_perf_close`, $\alpha = 0$).
 
 ## Formalization notes
 
-* In `thm:deterministic_perf_pb` (l. 1755), $\alpha^{\alpha/(\alpha - 1)}$ at $\alpha = 1$ is
-  understood by its continuous $\alpha \to 1^-$ limit $e$, and at $p = 1$ the continuous left-hand
-  limit $q$ replaces $\overline{H}_\alpha(1 \mid (1, 1), (1, q)) = 1$; both boundary conventions
-  are encoded in `detPbRightConst` and `detRatioPb`.
-* In `ratio_regular_properties` item 2 (l. 1818), $\forall p \in [q, 1], R_3 \le R_2$ holds iff
-  $q \ge (3 - \sqrt{5})/2$ rather than $q \ge 1/2$.
-* In `ratio_regular_properties` item 5 (l. 1824), the condition at $p \le 1 - (1 - 2q)^2/(1 - q)$
-  is reversed (`q = 0.36, p = 0.5`); the sharp crossing is $R_1 \le R_2 \iff p \ge 2\sqrt{q}/(1 +
-  \sqrt{q})$, which holds at the cutoff $p_{\mathrm{cut}}$ iff $q \ge 1/4$.
+* In `thm:deterministic_perf_pb` (`Main_MS_paper_R1.tex:2907--2920`) and `eq:main_deterministic_red`
+  (`l. 1665`), $\alpha^{\alpha/(\alpha - 1)}$ at $\alpha = 1$ is understood by its continuous
+  $\alpha \to 1^-$ limit $e$, and at $p = 1$ the continuous left-hand limit $q$ replaces
+  $\overline{H}_\alpha(1 \mid (1, 1), (1, q)) = 1$; both boundary conventions are encoded in
+  `detPbRightConst` and `detRatioPb`.
+* `v2` (`l. 2950--2967`) replaced the `v1` lemma `ratio_regular_properties` with
+  `ratio_alpha_properties` and `r3_properties` (giving the sharp crossing $\hat{q}_0 = 1/4$);
+  `ratio_regular_properties` retains the explicit $\alpha = 0$ formulation with sharp conditions
+  ($q \ge (3 - \sqrt{5})/2$ for $\forall p \in [q, 1], R_3 \le R_2$, and
+  $R_1 \le R_2 \iff p \ge 2\sqrt{q}/(1 + \sqrt{q})$).
 -/
 
 public section
@@ -106,7 +109,7 @@ theorem detRatioPb_def (α q p : ℝ) :
         (min (detPbRightConst α q * condSurvivalH α p 0 1 1 q) 1) := by
   rfl
 
-private lemma one_add_one_sub_mul_gammaAlphaInv {α q : ℝ} (hα1 : α ≤ 1) (_hq0 : 0 < q) :
+theorem one_add_one_sub_mul_gammaAlphaInv {α q : ℝ} (hα1 : α ≤ 1) (_hq0 : 0 < q) :
     1 + (1 - α) * gammaAlphaInv α q = q ^ (α - 1) := by
   by_cases hα : α < 1
   · rw [gammaAlphaInv_of_lt_one hα]
@@ -185,7 +188,7 @@ private lemma detPbRightConst_nonneg {α q : ℝ} (hα0 : 0 ≤ α) (hα1 : α �
   · exact mul_nonneg (Real.rpow_nonneg hα0 _) (gammaAlphaInv_nonneg hα1 hq0 hq1.le)
   · exact mul_nonneg (Real.exp_pos 1).le (neg_nonneg.2 (Real.log_nonpos hq0.le hq1.le))
 
-private lemma detPbRightConst_pos {α q : ℝ} (hα0 : 0 ≤ α) (hα1 : α ≤ 1)
+theorem detPbRightConst_pos {α q : ℝ} (hα0 : 0 ≤ α) (hα1 : α ≤ 1)
     (hq0 : 0 < q) (hq1 : q < 1) :
     0 < detPbRightConst α q := by
   rw [detPbRightConst_def]
@@ -244,7 +247,7 @@ private lemma hasDerivAt_inv_mul_gammaAlpha {α q p x : ℝ} (hα1 : α ≤ 1)
           (q ^ (α - 1) * (1 - x) ^ 2 + α * η * (1 - p) * (1 - x) - η * (1 - p)) := by
             rw [hqpow]
 
-private lemma muAlpha_bounds {α q p : ℝ} (hα0 : 0 ≤ α) (hα1 : α ≤ 1) (hq0 : 0 < q) (hq1 : q < 1)
+theorem muAlpha_bounds {α q p : ℝ} (hα0 : 0 ≤ α) (hα1 : α ≤ 1) (hq0 : 0 < q) (hq1 : q < 1)
     (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
     let η := gammaAlphaInv α q
     let qpow := q ^ (α - 1)
@@ -1105,7 +1108,7 @@ theorem regRatio3_le_regRatio2_iff {p q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) (hp0 
   constructor <;> intro h <;> nlinarith
 
 /-- Repaired item 2 of `ratio_regular_properties`: $R_3(p, q) \le R_2(p, q)$ holds for all
-$p \in [q, 1]$ iff $q \ge (3 - \sqrt{5})/2$ (strictly sharper than $q \ge 1/2$ in l. 1818). -/
+$p \in [q, 1]$ iff $q \ge (3 - \sqrt{5})/2$ (strictly sharper than $q \ge 1/2$ in `v1`). -/
 theorem forall_regRatio3_le_regRatio2_iff {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) :
     (∀ p ∈ Set.Icc q 1, regRatio3 p q ≤ regRatio2 p q) ↔ (3 - Real.sqrt 5) / 2 ≤ q := by
   have h1q : 0 < 1 - q := sub_pos.2 hq1

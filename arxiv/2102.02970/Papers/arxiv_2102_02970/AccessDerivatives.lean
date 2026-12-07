@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hussein A. Ammar, Raviraj Adve, Shahram
    Shahbazpanahi, Gary Boudreau, "Optimizing RRH Placement Under a Noise-Limited Point-to-Point
-   Wireless Backhaul", arXiv:2102.02970 (v1), https://arxiv.org/abs/2102.02970. Original paper
+   Wireless Backhaul", arXiv:2102.02970 (v2), https://arxiv.org/abs/2102.02970. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 Formalizes the spatial derivatives of backhaul distance and access spectral efficiency, uniform
 gradient and rate bounds, continuity and measurability properties, and Lebesgue-measure Leibniz
 differentiation under the integral sign for `cellAvgAccessRate` (`Section IV.A`, eqs. 12, 17–19)
-of Ammar et al. (`arXiv:2102.02970v1`), together with a concrete hotspot traffic witness.
+of Ammar et al. (`arXiv:2102.02970v2`), together with a concrete hotspot traffic witness.
 -/
 
 public section

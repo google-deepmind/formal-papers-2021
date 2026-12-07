@@ -1,8 +1,0 @@
-Build completed successfully (9900 jobs).
-duplicate-declarations: checked 28 local modules and 6637 dependency modules; no duplicate declarations.
-axioms: audited 5115 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).
-axioms-used: ["propext","Classical.choice","Quot.sound"]
-[«arxiv-2105-14537»/Papers_arxiv_2105_14537:default] Axiom audit: 8041 declarations checked; axioms used: [Quot.sound, Classical.choice, propext]
--- Linting passed for «arxiv-2105-14537»/Papers_arxiv_2105_14537:default.
-OK   /work/paper/formalization.yaml
-eligible for public

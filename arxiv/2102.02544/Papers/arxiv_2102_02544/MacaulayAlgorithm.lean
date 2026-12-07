@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Magali Bardet, Rocco Mora, Jean-Pierre
    Tillich, "Decoding Reed-Solomon codes by solving a bilinear system with a Gr\"obner basis
-   approach", arXiv:2102.02544 (v1), https://arxiv.org/abs/2102.02544. Original paper copyright
+   approach", arXiv:2102.02544 (v3), https://arxiv.org/abs/2102.02544. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ public import Papers.arxiv_2102_02544.MacaulayMatrix
 This module formalizes Lazard's Macaulay row-echelon Gröbner basis theorem
 (`exists_echelonPolys_isGroebnerBasis`), the constructive $D$-Gröbner basis iteration
 (`dGroebnerBasis`, `dGroebnerSpan`) corresponding to Algorithm 1 of Bardet, Mora, and Tillich
-(`arXiv:2102.02544v1`), its invariance under span-preserving changes of generators, and
+(`arXiv:2102.02544v3`), its invariance under span-preserving changes of generators, and
 coefficient-wise ideal membership and ground-field Euclidean division for univariate polynomials
 over multivariate polynomial rings.
 
@@ -57,7 +57,7 @@ over multivariate polynomial rings.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2102.02544v1`):
+- `main.tex` (`arXiv:2102.02544v3`):
   - Section 2, Macaulay row-echelon Gröbner basis and Algorithm 1 (`\label{algo:simpleGrobner}`,
     $D$-Gröbner basis and $\mathcal{I}_D = \langle \mathcal{S} \rangle_{\mathbb{F}_q}$):
     `Papers.«arxiv-2102.02544».exists_echelonPolys_isGroebnerBasis`,

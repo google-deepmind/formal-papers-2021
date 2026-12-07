@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamad T. Shahab, Daniel E. Miller, "Model
-   Reference Adaptive Control with Linear-like Closed-loop Behavior", arXiv:2109.10611 (v1),
+   Reference Adaptive Control with Linear-like Closed-loop Behavior", arXiv:2109.10611 (v2),
    https://arxiv.org/abs/2109.10611. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -12,35 +12,33 @@ module
 
 public import Papers.arxiv_2109_10611.EstimatorControl
 public import Papers.arxiv_2109_10611.SpectralBounds
-import all Papers.arxiv_2109_10611.EstimatorControl
-import all Papers.arxiv_2109_10611.Gluing
-import all Papers.arxiv_2109_10611.GoodModel
-import all Papers.arxiv_2109_10611.Perturbation
-import all Papers.arxiv_2109_10611.Setup
-import all Papers.arxiv_2109_10611.SpectralBounds
+import Papers.arxiv_2109_10611.Gluing
+import Papers.arxiv_2109_10611.GoodModel
+import Papers.arxiv_2109_10611.Perturbation
+import Papers.arxiv_2109_10611.Setup
 
 /-!
 # Section IV: Main Result — Linear-Like Closed-Loop Behavior and $\ell_2$ Tracking Bound
 
-This module completes Section IV of Shahab and Miller (`arXiv:2109.10611v1`) by proving the
-noise-free ($w = 0$) square-summable tracking error bound `\label{errBD2}` (Theorem 1, Part 2
+This module completes Section IV of Shahab and Miller (`arXiv:2109.10611v2`) by proving the
+noise-free ($w = 0$) square-summable tracking error bound Eq. (35) (Theorem 1, Part 2
 and Remark 4), its asymptotic tracking corollary $\varepsilon(t_0 + d + k) \to 0$, and the full
 combined Theorem 1 statement.
 
 ## Main declarations
 
 - `Papers.arxiv_2109_10611.theorem1_noise_free_l2_tracking_bound`: noise-free ($w = 0$)
-  square-summable tracking error bound `\label{errBD2}` and Remark 4:
+  square-summable tracking error bound Eq. (35) and Remark 4:
   $\sum_{k = 0}^{\infty} \varepsilon(t_0 + d + k)^2 \le c (\|x_0\|^2 + \|r\|_\infty^2)$.
 - `Papers.arxiv_2109_10611.theorem1_noise_free_asymptotic_tracking`: asymptotic tracking
   $\lim_{k \to \infty} \varepsilon(t_0 + d + k) = 0$ in the noise-free case.
 - `Papers.arxiv_2109_10611.theorem1_mrac_linear_like_bound`: combined Theorem 1
-  pairing the exponential decay plus exogenous convolution bound `\label{th_bd1}` with the
-  noise-free $\ell_2$ tracking error bound `\label{errBD2}` under a single uniform constant $c > 0$.
+  pairing the exponential decay plus exogenous convolution bound Eq. (34) with the
+  noise-free $\ell_2$ tracking error bound Eq. (35) under a single uniform constant $c > 0$.
 
 ## Source correspondence
 
-- Section IV, Theorem 1 (`\label{thm1}`, lines 1400–1431,
+- Section IV, Theorem 1 (lines 1400–1431,
   1850–1891): `Papers.arxiv_2109_10611.theorem1_noise_free_l2_tracking_bound`,
   `Papers.arxiv_2109_10611.theorem1_noise_free_asymptotic_tracking`,
   `Papers.arxiv_2109_10611.theorem1_mrac_linear_like_bound`.
@@ -48,9 +46,12 @@ combined Theorem 1 statement.
 
 ## Formalization notes
 
-None (causal zero pre-initial reference signals $r(s) = 0$ for $s < t_0$ and $y^*(s) = 0$ for
-$s < t_0 + d$ are implicit in the paper's causal initialization convention for `\label{thm1}` and
-`\label{errBD2}`, and are made explicit here).
+- `theorem1_noise_free_l2_tracking_bound`, `theorem1_noise_free_asymptotic_tracking`, and
+  `theorem1_mrac_linear_like_bound` make explicit the paper's implicit order bounds ($1 \le n$,
+  $1 \le d$, $1 \le n'$, $n' \le n$, where $n' \le n$ is stated in Section II) and causal
+  pre-initial reference initialization ($r(s) = 0$ for $s < t_0$, and $y^*(s) = 0$ for
+  $s < t_0 + d$ in Eq. (35)), while providing a uniform constant $c > 0$ across all
+  valid deadzone thresholds $\delta \in (0, \infty]$.
 -/
 
 public section
@@ -505,7 +506,7 @@ theorem theorem1_noise_free_l2_tracking_bound {n m d n' : ℕ} (hn : 1 ≤ n) (h
   exact ⟨summable_of_sum_range_le (fun _ ↦ sq_nonneg _) hpart,
     Real.tsum_le_of_sum_range_le (fun _ ↦ sq_nonneg _) hpart⟩
 
-/-- **Noise-free asymptotic tracking** (`\label{errBD2}`, Section IV): under the standing
+/-- **Noise-free asymptotic tracking** (Eq. (35), Section IV): under the standing
 assumptions of Theorem 1 with $w = 0$ and causal reference state ($r(s) = 0$ for $s < t_0$,
 $y^*(s) = 0$ for $s < t_0 + d$), the tracking error converges to zero:
 $\lim_{k \to \infty} \varepsilon(t_0 + d + k) = 0$. -/

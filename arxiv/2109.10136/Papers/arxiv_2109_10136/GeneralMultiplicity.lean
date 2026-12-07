@@ -19,9 +19,9 @@ import Mathlib.Analysis.Convex.Topology
 # General Nilsson-Class Multiplicity Estimate
 
 This module formalizes the multi-point differential-Galois multiplicity estimate of Section 2.3
-(`arXiv:2109.10136v3`, `\label{thzerofct}`) together with the analytic bridge from small open
-disks centered at finite points `σ₀ ∈ ℂ` to punctured angular sectors. All declarations in this
-module are proved under standard Lean axioms (`[propext, Classical.choice, Quot.sound]`).
+(`arXiv:2109.10136v3`, Theorem 3) together with the analytic bridge from small open disks centered
+at finite points `σ₀ ∈ ℂ` to punctured angular sectors. All declarations in this module are proved
+under standard Lean axioms (`[propext, Classical.choice, Quot.sound]`).
 
 1. **Nonsingular-disk to sectorial-Nilsson bridge**:
    Proves that whenever a family of analytic functions or remainder forms `remFn S (Y j)` of
@@ -56,7 +56,7 @@ module are proved under standard Lean axioms (`[propext, Classical.choice, Quot.
 ## Source correspondence
 
 - `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`):
-  - Section 2.3 (`\label{subsecshidenonce}`, Theorem 3 `\label{thzerofct}`, lines 577–596):
+  - Section 2.3 (Theorem 3, lines 569–596):
     remainder functions $R(Y)(z) = \sum_{i=0}^{N-1} S_i(z) y_i(z)$, Nilsson-class and open-disk
     linear independence hypotheses at $\sigma \in \Sigma$, and the multiplicity bound
     $\sum_{\sigma \in \Sigma} \sum_{j \in J_\sigma} \mathrm{ord}_\sigma(R(Y_j)) \le

@@ -1,5 +1,7 @@
 # A Remark on Mathieu's Series (`arXiv:2109.13919v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of M. Affouf, *A Remark on Mathieu's Series* (`arXiv:2109.13919v1`, 2021-09-22), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes

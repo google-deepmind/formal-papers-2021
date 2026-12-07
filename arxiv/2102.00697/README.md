@@ -1,7 +1,9 @@
 # Zero-Error Sum Modulo Two with a Common Observation
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Milad Sefidgaran and Aslan Tchamkerten,
-*"Zero-Error Sum Modulo Two with a Common Observation"* (`arXiv:2102.00697v1`).
+*"Zero-Error Sum Modulo Two with a Common Observation"* (`arXiv:2102.00697v2`).
 
 ## Overview
 
@@ -22,7 +24,7 @@ tightness analyses in three canonical regimes.
 
 ## Formalization Notes
 
-1. **Typographical `2 g` for `2 w` in `\eqref{eq:LDefinition}` (`main.tex:321,323`, `arXiv:2102.00697v1`)**:
+1. **Typographical `2 g` for `2 w` in `\eqref{eq:LDefinition}` (`main.tex:321,323`, `arXiv:2102.00697v2`)**:
    In Theorem 2 (``), lines 321 and 323 of `main.tex` print
    $$2 g\, h_b\!\left(\frac{u_2}{w}\right) + 2(d' - w)\, h_b\!\left(\frac{u_3}{d' - w}\right)$$
    and
@@ -38,7 +40,7 @@ tightness analyses in three canonical regimes.
    `Papers.arxiv_2102_00697.generalMainResult_tight_constX`,
    `Papers.arxiv_2102_00697.generalMainResult_tight_identical`) hold.
 
-2. **Comparison of Theorem 1 and Proposition 1 near $p = 0, 1$ (`main.tex:126` and Figure 2 ``, `arXiv:2102.00697v1`)**:
+2. **Comparison of Theorem 1 and Proposition 1 near $p = 0, 1$ (`main.tex:126` and Figure 2 ``, `arXiv:2102.00697v2`)**:
    Line 126 of `main.tex` states that for `\eqref{eq:probDist}`, Theorem 1 improves upon both the
    cut-set bound and Proposition 1 (``) for all non-trivial values of
    $p \in (0, 1)$, and Figure 2 (`exampleExtremeCase.pdf`, `main.tex:61–68`) plots Proposition 1
@@ -94,7 +96,7 @@ tightness analyses in three canonical regimes.
 - **Title**: *Zero-Error Sum Modulo Two with a Common Observation*
 - **Author(s)**: Milad Sefidgaran, Aslan Tchamkerten
 - **Copyright**: Copyright © 2021 Milad Sefidgaran, Aslan Tchamkerten (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.00697 (`arXiv:2102.00697v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2102.00697 (`arXiv:2102.00697v2`); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` file are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

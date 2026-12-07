@@ -21,7 +21,7 @@ discrepancies
 and repaired form, and `Algorithm:partition` of Section VII (`sec: signaling`, lines 1537-1573)
 and Appendix E (`app:Partition`, lines 2090-2149) of Chen, Li, Zhang, Zhang, and Zhou, *On the
 Capacity of MISO Optical Intensity Channels With Per-Antenna Intensity Constraints*
-(`arXiv:2111.11637v3`). See `SignalingExamples.lean` for the deterministic total-average special
+(`arXiv:2111.11637v2`). See `SignalingExamples.lean` for the deterministic total-average special
 case and Examples 1-3, and `README.md#formalization-notes` for all Case-1 source discrepancies.
 -/
 

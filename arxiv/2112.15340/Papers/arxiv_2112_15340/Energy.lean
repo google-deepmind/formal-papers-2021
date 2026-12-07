@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Paolo Piersanti, Kristen White, Bogdan Dragnea, Roger Temam, "Modelling Virus Contact Mechanics
-under Atomic Force Imaging Conditions", arXiv:2112.15340 (v1), https://arxiv.org/abs/2112.15340v1.
+under Atomic Force Imaging Conditions", arXiv:2112.15340 (v4), https://arxiv.org/abs/2112.15340v4.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -69,7 +69,7 @@ positive-definiteness and strict convexity of the total elastic energy matrix.
 
 ## Source correspondence
 
-Formalizes Section 4 of `arXiv:2112.15340v1` (`ApplAnMs.tex`, lines 69--191):
+Formalizes Section 4 of `arXiv:2112.15340v4` (`ApplAnMs.tex`, lines 69--191):
 * Stretching energy $J_s(U)$ and matrix form $\frac{k}{2} U^T \Sigma^T \Sigma U$:
   `Papers.arxiv_2112_15340.stretchingEnergy`, `Papers.arxiv_2112_15340.stretchingMatrix`,
   `Papers.arxiv_2112_15340.stretchingEnergy_eq_matrix_form`.
@@ -641,7 +641,7 @@ theorem eigenvalues_bendingGram_nonneg {n : ℕ} (poly : Polygon PlanarVec n)
 /-! ### Sign discrepancy witness: subdiagonal blocks in the printed $\Theta$ -/
 
 /-- The literal $(n - 1) \times (2n - 2)$ matrix $\Theta_{\mathrm{lit}}$ printed in Section 4 of
-`arXiv:2112.15340v1` (`ApplAnMs.tex`, lines 168--176), which carries positive subdiagonal blocks
+`arXiv:2112.15340v4` (`ApplAnMs.tex`, lines 168--176), which carries positive subdiagonal blocks
 $+\overrightarrow{P_i P_{i+1}}^T$ instead of $-\overrightarrow{P_i P_{i+1}}^T$. -/
 @[expose, nolint defsWithUnderscore]
 def printedBendingMatrix {n : ℕ} (poly : Polygon PlanarVec n) :

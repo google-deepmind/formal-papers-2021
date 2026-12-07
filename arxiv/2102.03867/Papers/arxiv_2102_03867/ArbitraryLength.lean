@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jeffrey B. Remmel and
    Sittipong Thamrongpairoj, "Positional Marked Patterns in Permutations",
-   arXiv:2102.03867 (v1), https://arxiv.org/abs/2102.03867 (DOI: 10.46298/dmtcs.7171).
+   arXiv:2102.03867 (v4), https://arxiv.org/abs/2102.03867 (DOI: 10.46298/dmtcs.7171).
    Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -21,7 +21,7 @@ Direct-sum prepending patterns (`1\underline{2} ⊕ τ`, `\underline{2}1 ⊕ τ`
 statistic intertwining on Babson–West fibers `S_n^Q ≃ S_{λ(Q)}`, arbitrary-length single-pattern
 and multi-pattern `pmp`-Wilf equivalences (alongside length-3, length-4, and `{3, ..., k}`
 rearrangement formulations), and the realization of quadrant marked mesh patterns `MMP(a, b, c, d)`
-via collections of positional marked patterns (`arXiv:2102.03867v1`).
+via collections of positional marked patterns (`arXiv:2102.03867v4`).
 
 ## Main declarations
 
@@ -52,7 +52,7 @@ via collections of positional marked patterns (`arXiv:2102.03867v1`).
 
 ## Source correspondence
 
-Corresponds to `arXiv:2102.03867v1` (`pmp.tex`):
+Corresponds to `arXiv:2102.03867v4` (`pmp.tex`):
 - Section 1 & Section 5 (`\label{lengthn}`):
   `MarkedPattern.isPmpWilfEquivalent_prepend12At2_prepend21At1`,
   `MarkedPattern.isPmpWilfEquivalent_prepend12At2_prepend21At2`,

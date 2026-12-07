@@ -1,5 +1,7 @@
 # A deep neural network approach on solving the linear transport model under diffusive scaling (`arXiv:2102.12408v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 (`v4.36.0`, proven under standard Lean axioms `propext`, `Classical.choice`, `Quot.sound`) of the paper **A deep neural network approach on solving the linear transport model under diffusive scaling** by Liu Liu, Tieyong Zeng, and Zecheng Zhang.
 
 ## Formalization Notes

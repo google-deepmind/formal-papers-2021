@@ -26,7 +26,7 @@ Formalizes the odd unicyclic graph predicate, the decomposition into rooted cycl
 `T_u` along the unique cycle, the classification of cycle branches into trivial branches, rooted
 paths, and rooted trees, the branch terminal degree `ℓ_u`, and the incident pendant-path edge
 deletion and cycle-resolution lemmas from Section 4.2 of Bousquet, Deschamps, Parreau, and Pelayo,
-*Metric dimension on sparse graphs and its applications to zero forcing sets* (`arXiv:2111.07845v1`,
+*Metric dimension on sparse graphs and its applications to zero forcing sets* (`arXiv:2111.07845v2`,
 `main.tex`).
 
 ## Main declarations

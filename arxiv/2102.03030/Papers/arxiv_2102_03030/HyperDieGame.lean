@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Rudolf Frühwirth, Roman Malina, and Winfried Mitaroff, "A new discrete distribution arising from a
-generalised random game and its asymptotic properties", arXiv:2102.03030 (v1),
+generalised random game and its asymptotic properties", arXiv:2102.03030 (v2),
 https://arxiv.org/abs/2102.03030, DOI: 10.9734/AJPAS/2021/v11i330267. Original paper copyright (c)
 2021 R. Frühwirth, R. Malina and W. Mitaroff, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/, also carrying article notice CC BY 2.0
@@ -64,7 +64,7 @@ The probability mass function of the gain is
 
 ## Source correspondence
 
-From `arXiv:2102.03030v1` (`FMM_AJPS_Final.tex`):
+From `arXiv:2102.03030v2` (`FMM_AJPS_Final.tex`):
 * Section 1 (``), Eq. ``: `mlynarPMFReal_six_values`,
   `sum_mul_mlynarPMFReal_six`, `integral_id_mlynarRealMeasure_six`,
   `abs_sum_mul_mlynarPMFReal_six_sub_lt`, `integral_canonical_hyperDieStopTime_six`,

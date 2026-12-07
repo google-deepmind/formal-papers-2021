@@ -1,10 +1,12 @@
 # Timely Transmissions Using Optimized Variable Length Coding
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record two mathematical statement discrepancies identified in Section III of
 Ahmed Arafa and Richard D. Wesel, *"Timely Transmissions Using Optimized Variable Length Coding"*
-(`arXiv:2102.07756v1`, file `AoI_harq_sdo_arXiv.tex`), together with their Lean 4 refutations,
+(`arXiv:2102.07756v1`, file `AoI_harq_sdo_arXiv.tex`), together with their Lean 4 counterexamples,
 discrepancy proofs, and amended statements in `Papers/arxiv-2102.07756/SDO.lean` and
 `Papers/arxiv-2102.07756/SDOCounterexamples.lean`.
 
@@ -60,7 +62,10 @@ $\lambda_1 = \frac{m_2(N^{(1)})}{2 m_1(N^{(1)})}$:
 
 - **Concrete HARQ counterexamples satisfying all standing assumptions
   (`Papers/arxiv-2102.07756/SDOCounterexamples.lean`)**:
-  For $k = 1$, $N_{\max} = 4$, and $\beta = 1$, the fixed-$m = 2$ integer-feasible schedules
+  Both conclusions of Lemma 1 (non-emptiness of $\{\lambda : p(\lambda) = \mathbb{E}[\tau_\lambda]\}$
+  and $\rho_0^* = p(\lambda^*) + \lambda^*$) are negated under standard Lean axioms (`propext`,
+  `Classical.choice`, `Quot.sound`) on strictly increasing HARQ schedules satisfying all standing
+  hypotheses. For $k = 1$, $N_{\max} = 4$, and $\beta = 1$, the fixed-$m = 2$ integer-feasible schedules
   (`isIntFeasibleSchedule_one_four_iff`, `sdoCounterexampleSchedules`) are $N^{(1)} = (2, 4)$ and
   $N^{(2)} = (3, 4)$, and the complete variable-$m$ catalog `allIntSchedules 1 4`
   (`isIntFeasibleSchedule_one_four_varM_iff`) adds $N^{(0)} = (4)$ and $N^{(3)} = (2, 3, 4)$.
@@ -73,29 +78,36 @@ $\lambda_1 = \frac{m_2(N^{(1)})}{2 m_1(N^{(1)})}$:
     $\lambda \in \mathbb{R}$ admitting a fixed-point minimizer of problem (13) is
     $\lambda^* = \frac{115}{47}$ (selecting $N^{(2)}$), at which
     $p(\lambda^*) + \lambda^* = \frac{3359}{470} > 7 = \rho_0^*$
-    (`harqAuxValueOn_sdoCounterexample_unique_fixed_point_suboptimal`,
-    `harqAuxValueOn_varM_sdoCounterexample_unique_fixed_point_suboptimal`).
+    (`Papers.arxiv_2102_07756.harqAuxValueOn_sdoCounterexample_unique_fixed_point_suboptimal`,
+    `Papers.arxiv_2102_07756.harqAuxValueOn_varM_sdoCounterexample_unique_fixed_point_suboptimal`).
   - **Empty fixed-point set ($p_3 = 38/59 \in (1/2, 1)$)**: Here $\frac{m_2 - m_1}{m_2} = \frac{25}{556} <
     \lambda_1 - \lambda_2 = \frac{13}{278} < \frac{25}{531} = \frac{m_2 - m_1}{m_1}$, so no
     $\lambda \in \mathbb{R}$ admits a fixed-point minimizer of problem (13) either for fixed
-    $m = 2$ (`harqAuxValueOn_sdoCounterexample_no_fixed_point`) or across all variable-$m$ schedules
-    in `allIntSchedules 1 4` (`harqAuxValueOn_varM_sdoCounterexample_no_fixed_point`).
-  - **Standing-hypothesis non-vacuity**: `sdoCounterexample_standing_hypotheses_nonvacuous` proves
-    jointly that $0 < k$, $k < N_{\max}$, $\beta \ge 0$, $P(x) \in [0, 1]$ everywhere, $P$ is
+    $m = 2$ (`Papers.arxiv_2102_07756.harqAuxValueOn_sdoCounterexample_no_fixed_point`) or across all
+    variable-$m$ schedules in `allIntSchedules 1 4`
+    (`Papers.arxiv_2102_07756.harqAuxValueOn_varM_sdoCounterexample_no_fixed_point`).
+  - **Standing-hypothesis non-vacuity**: `Papers.arxiv_2102_07756.sdoCounterexample_standing_hypotheses_nonvacuous`
+    proves jointly that $0 < k$, $k < N_{\max}$, $\beta \ge 0$, $P(x) \in [0, 1]$ everywhere, $P$ is
     monotone on $\mathbb{R}$ and strictly increasing on $[0, 4]$, `allRealIntSchedules 1 4` is
     non-empty, and every schedule has positive mean service time for both $p_3 = 13/20$ and
     $p_3 = 38/59$.
 - **Amended statements (`Papers/arxiv-2102.07756/SDO.lean`)**:
-  - `optZeroWaitAoIOn_le_auxValueOn_add`: Every fixed point $p(\lambda) = m_1(s)$ of problem (13)
-    yields an upper bound $\rho_0^* \le p(\lambda) + \lambda$.
-  - `optZeroWaitAoIOn_eq_auxValueOn_add_of_common_minimizer`: When a $\rho_0$-minimizer $s^*$ also
-    minimizes the auxiliary objective (13) at $\lambda^* = \frac{m_2(s^*)}{2 m_1(s^*)}$,
-    $p(\lambda^*) = m_1(s^*)$ and $\rho_0^* = p(\lambda^*) + \lambda^*$.
-  - `dinkelbachZeroWaitValueOn_eq_zero_iff`: Under the exact Dinkelbach auxiliary value function
-    $\min_{s \in S} ((m_1(s))^2 + \frac{1}{2}m_2(s) - \eta\,m_1(s))$ (bridged to
-    `Optimization.dinkelbachVal` via `dinkelbachZeroWaitValueOn_eq_dinkelbachVal`), the root
+  - `Papers.arxiv_2102_07756.optZeroWaitAoIOn_le_auxValueOn_add`: Every fixed point $p(\lambda) = m_1(s)$
+    of problem (13) yields an upper bound $\rho_0^* \le p(\lambda) + \lambda$.
+  - `Papers.arxiv_2102_07756.optZeroWaitAoIOn_eq_auxValueOn_add_of_common_minimizer`: When a
+    $\rho_0$-minimizer $s^*$ also minimizes the auxiliary objective (13) at
+    $\lambda^* = \frac{m_2(s^*)}{2 m_1(s^*)}$, $p(\lambda^*) = m_1(s^*)$ and
+    $\rho_0^* = p(\lambda^*) + \lambda^*$.
+  - `Papers.arxiv_2102_07756.dinkelbachZeroWaitValueOn_eq_zero_iff`: Under the exact Dinkelbach
+    auxiliary value function $\min_{s \in S} ((m_1(s))^2 + \frac{1}{2}m_2(s) - \eta\,m_1(s))$ (bridged
+    to `Optimization.dinkelbachVal` via `dinkelbachZeroWaitValueOn_eq_dinkelbachVal`), the root
     condition $p_{\mathrm{Dink}}(\eta) = 0$ holds if and only if $\eta = \rho_0^*$ unconditionally
     for every non-empty finite schedule set with positive mean service times.
+- **Downstream results not formalized (depend on Section III, Lemma 1)**: the unamended global
+  optimality equality $\rho_0^* = p(\lambda^*) + \lambda^*$ via eq. (13)
+  (`AoI_harq_sdo_arXiv.tex:193-217`, eq. (14)) and the concluding algorithmic summary in Section III
+  (`AoI_harq_sdo_arXiv.tex:312`) asserting that solving eq. (13) via Lemma 1 unconditionally
+  recovers $\rho_0^* = p(\lambda^*) + \lambda^*$.
 
 ---
 
@@ -136,16 +148,16 @@ $(N_f + f\beta)^2(N_f + f\beta - 1) > 0$ for every feasible schedule ($N_f + f\b
   term; `harqAuxObjective_deriv_succ_castSucc_eq_zero_iff_quad` and `sdoStepQuad_eq_zero_iff` prove
   that $\frac{\partial}{\partial N_f}((1 - \lambda)\mathbb{E}[\tau] + \frac{1}{2}\mathbb{E}[\tau^2]) = 0$
   holds if and only if $N_{f+1}$ is given by `sdoNextBlocklengthStepPlus` or
-  `sdoNextBlocklengthStepMinus`; and `sdoNextBlocklengthStep_eq_of_isMinOn` proves this necessary
-  condition for interior `IsMinOn` minimizers.
+  `sdoNextBlocklengthStepMinus`; and `Papers.arxiv_2102_07756.sdoNextBlocklengthStep_eq_of_isMinOn`
+  proves this necessary condition for interior `IsMinOn` minimizers.
 - **Discrepancy of the printed eq. (26) expression**:
-  `sdoCoeffStepPrinted` formalizes the printed formula with $\frac{(N_f + f\beta)^2}{2}$,
-  `sdoCoeffStepPrinted_sub_sdoCoeffStep` proves that the difference equals
-  $(N_f + f\beta)^2(N_f + f\beta - 1)$, and
-  `harqAuxObjective_deriv_succ_castSucc_ne_zero_of_printed_quad` (with `not_isMinOn_of_printed_step_quad`)
-  proves that for every stage with $N_f + f\beta > 1$ and $P_{\mathrm{ACK}}^{\prime(N_f)} \ne 0$, any
-  $N_{f+1}$ satisfying the quadratic equation with `sdoCoeffStepPrinted` yields a strictly non-zero
-  partial derivative and cannot be a local minimizer.
+  `Papers.arxiv_2102_07756.sdoCoeffStepPrinted` formalizes the printed formula with
+  $\frac{(N_f + f\beta)^2}{2}$, `Papers.arxiv_2102_07756.sdoCoeffStepPrinted_sub_sdoCoeffStep` proves
+  that the difference equals $(N_f + f\beta)^2(N_f + f\beta - 1)$, and
+  `Papers.arxiv_2102_07756.harqAuxObjective_deriv_succ_castSucc_ne_zero_of_printed_quad` (with
+  `not_isMinOn_of_printed_step_quad`) proves that for every stage with $N_f + f\beta > 1$ and
+  $P_{\mathrm{ACK}}^{\prime(N_f)} \ne 0$, any $N_{f+1}$ satisfying the quadratic equation with
+  `sdoCoeffStepPrinted` yields a strictly non-zero partial derivative and cannot be a local minimizer.
 
 ## Source & Attribution
 
@@ -163,15 +175,7 @@ This directory contains a Lean 4 formalization of `arXiv:2102.07756v1` proved un
 
 The paper analyzes a status-updating communication system over a memoryless noisy channel employing variable-length hybrid automatic repeat request (HARQ) with incremental redundancy (IR) and per-attempt decoding/feedback processing delay $\beta \ge 0$, deriving sequential differential optimization (SDO) stationarity equations for the cumulative blocklengths $\{N_f\}_{f=1}^m$ together with Dinkelbach threshold waiting-policy optimization and baseline comparisons against infinite incremental redundancy (IIR) and fixed redundancy (FR) schemes.
 
-**Important scope note on Section III**: Two discrepancies were found in Section III of `arXiv:2102.07756v1`: (1) Section III, Lemma 1 (`AoI_harq_sdo_arXiv.tex:193-217`) does not hold as stated even under all standing assumptions (refuted in Lean 4 for both fixed $m = 2$ and variable $m$, with sharp upper bounds, common-minimizer sufficiency, and exact Dinkelbach equivalence proved instead; see [`## Refuted Key Results`](#refuted-key-results) and `## Formalization Notes`); and (2) Section III, Eq. (26) (`AoI_harq_sdo_arXiv.tex:279`) contains a factor-exponent typo $(N_f + f\beta)^2 / 2$ in place of $(N_f + f\beta) / 2$ (both proved discrepant and repaired in `Papers.arxiv_2102_07756.SDO`). All sound analytical definitions, probability decompositions, sawtooth/stationary epoch formulas, derivative and root characterizations, unconditional Dinkelbach waiting-policy existence/uniqueness/positivity/optimality, and baseline dominance results across Sections II–V are proved in Lean 4. Numerical curves and visually inspected parameter behaviors in Section V (Figures 3–6: `p_lmda_tau_lmda_beta10.eps`, `rho_N1_beta_10-15-20.eps`, `IR_N1_beta10.eps`, `aoi_IIR_FR_HARQ_beta.eps`) are empirical numerical plots rather than formal theorems, while all underlying analytical models (eq. (32), fixed-$N_1$/fixed-$m$ partition minimization, IIR, FR without/with replacement, zero-wait optimality, and strict dominance) are formalized.
-
-## Refuted Key Results
-
-* **Section III, Lemma 1 (`AoI_harq_sdo_arXiv.tex:193-217`, `arXiv:2102.07756v1`) — fixed-$m = 2$ and variable-$m$ refutations**: Both conclusions of Lemma 1 (non-emptiness of $\{\lambda : p(\lambda) = \mathbb{E}[\tau_\lambda]\}$ and $\rho_0^* = p(\lambda^*) + \lambda^*$) are refuted under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) on strictly increasing HARQ schedules satisfying all standing hypotheses ($k = 1$, $N_{\max} = 4$, $\beta = 1$) in `Papers.arxiv_2102_07756.harqAuxValueOn_sdoCounterexample_unique_fixed_point_suboptimal` ($m = 2$, $p_3 = 13/20$, unique fixed point strictly suboptimal), `Papers.arxiv_2102_07756.harqAuxValueOn_sdoCounterexample_no_fixed_point` ($m = 2$, $p_3 = 38/59$, empty fixed-point set), `Papers.arxiv_2102_07756.harqAuxValueOn_varM_sdoCounterexample_unique_fixed_point_suboptimal` (all variable-$m$ integer-feasible schedules `allIntSchedules 1 4`, $p_3 = 13/20$), and `Papers.arxiv_2102_07756.harqAuxValueOn_varM_sdoCounterexample_no_fixed_point` (`allIntSchedules 1 4`, $p_3 = 38/59$). See `## Formalization Notes` (Section 1).
-
-All standing hypotheses for these instances are jointly witnessed by `Papers.arxiv_2102_07756.sdoCounterexample_standing_hypotheses_nonvacuous`, and the amended statements (`Papers.arxiv_2102_07756.optZeroWaitAoIOn_le_auxValueOn_add`, `Papers.arxiv_2102_07756.optZeroWaitAoIOn_eq_auxValueOn_add_of_common_minimizer`, and the unconditional Dinkelbach equivalence `Papers.arxiv_2102_07756.dinkelbachZeroWaitValueOn_eq_zero_iff`) are proved in `Papers/arxiv-2102.07756/SDO.lean`. **Downstream results not formalized (depend on refuted Section III, Lemma 1)**: the unamended global optimality equality $\rho_0^* = p(\lambda^*) + \lambda^*$ via eq. (13) (`AoI_harq_sdo_arXiv.tex:193-217`, eq. (14)) and the concluding algorithmic summary in Section III (`AoI_harq_sdo_arXiv.tex:312`) asserting that solving eq. (13) via Lemma 1 unconditionally recovers $\rho_0^* = p(\lambda^*) + \lambda^*$.
-
-*(Note: Section III, Eq. (26) at `AoI_harq_sdo_arXiv.tex:279` is a repairable typographical discrepancy in the printed formula for $c(N_f, N_{f-1}, \lambda)$; the printed formula's failure to annihilate $\partial/\partial N_f$ and the repaired SDO root characterizations are proved in `Papers.arxiv_2102_07756.sdoCoeffStepPrinted`, `Papers.arxiv_2102_07756.sdoCoeffStepPrinted_sub_sdoCoeffStep`, `Papers.arxiv_2102_07756.harqAuxObjective_deriv_succ_castSucc_ne_zero_of_printed_quad`, and `Papers.arxiv_2102_07756.sdoNextBlocklengthStep_eq_of_isMinOn`, and logged in `## Formalization Notes` Section 2.)*
+**Important scope note on Section III**: Two discrepancies were found in Section III of `arXiv:2102.07756v1`: (1) Section III, Lemma 1 (`AoI_harq_sdo_arXiv.tex:193-217`) does not hold as stated even under all standing assumptions (refuted in Lean 4 for both fixed $m = 2$ and variable $m$, with sharp upper bounds, common-minimizer sufficiency, and exact Dinkelbach equivalence proved instead; see [`## Formalization Notes`](#formalization-notes)); and (2) Section III, Eq. (26) (`AoI_harq_sdo_arXiv.tex:279`) contains a factor-exponent typo $(N_f + f\beta)^2 / 2$ in place of $(N_f + f\beta) / 2$ (both proved discrepant and repaired in `Papers.arxiv_2102_07756.SDO`). All sound analytical definitions, probability decompositions, sawtooth/stationary epoch formulas, derivative and root characterizations, unconditional Dinkelbach waiting-policy existence/uniqueness/positivity/optimality, and baseline dominance results across Sections II–V are proved in Lean 4. Numerical curves and visually inspected parameter behaviors in Section V (Figures 3–6: `p_lmda_tau_lmda_beta10.eps`, `rho_N1_beta_10-15-20.eps`, `IR_N1_beta10.eps`, `aoi_IIR_FR_HARQ_beta.eps`) are empirical numerical plots rather than formal theorems, while all underlying analytical models (eq. (32), fixed-$N_1$/fixed-$m$ partition minimization, IIR, FR without/with replacement, zero-wait optimality, and strict dominance) are formalized.
 
 ## Section-to-Module Mapping
 

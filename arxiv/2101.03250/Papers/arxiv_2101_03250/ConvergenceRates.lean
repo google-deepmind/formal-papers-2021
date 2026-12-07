@@ -11,42 +11,45 @@ README.md. -/
 
 public import PaperLib.Probability.LevyProcess.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import Mathlib.Probability.BorelCantelli
-public import Papers.arxiv_2101_03250.LambertAppendix
 public import Papers.arxiv_2101_03250.LampertiSDE
 public import Papers.arxiv_2101_03250.PathwiseConstruction
 public import Papers.arxiv_2101_03250.PoissonTail
 public import Papers.arxiv_2101_03250.WongZakaiApprox
 
+import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.Probability.BorelCantelli
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
+import Papers.arxiv_2101_03250.LambertAppendix
+import TauCeti.Probability.BrownianMotion.ExponentialMartingale
+import TauCeti.Probability.Martingale.MaximalInequality.Basic
 
 /-!
 # Strong Convergence Rates for Regime-Switching Wong--Zakai Approximations
 
-Pathwise Grönwall stability of the Lamperti flow (`Lemma 4.4`, `\label{th:inbetween1}`),
-geometric jump-epoch error propagation (`Theorem 4.5`, `\label{th:WakoLamp1}`), super-exponential
-jump-tail truncation via Lambert $W$ (`Theorem 4.6`, `\label{th:Wakolnlog1}`), inverse Lamperti
-Lipschitz transfer (`Proposition 5.1`, `\label{prop:aux7}` and `Remark 5.2`), the main strong
-convergence rate and almost-sure convergence theorem (`Theorem 1.1`, `\label{th:mainmainresult}`),
-and the Section 6 Markov-modulated Brownian motion / telegraph process specialization
-(`Section 6`, `\label{sec:applications}`) of `arXiv:2101.03250v1`.
+Pathwise Grönwall stability of the Lamperti flow (`Lemma 4.4`), geometric jump-epoch error
+propagation (`Theorem 4.5`), super-exponential jump-tail truncation via Lambert $W$
+(`Theorem 4.6`), inverse Lamperti Lipschitz transfer (`Proposition 5.1` and `Remark 5.2`),
+the main strong convergence rate and almost-sure convergence theorem (`Theorem 1.1`), the
+non-degenerate joint-hypothesis witness `exists_wongZakai_mmsde_sol_witness`, and the Section 6
+Markov-modulated Brownian motion / telegraph process specialization (`Section 6`) of
+`arXiv:2101.03250v2`.
 -/
 
-@[expose] public section
+public section
 
-open Asymptotics Filter MeasureTheory ProbabilityTheory Set Topology
+open Asymptotics Filter MeasureTheory ProbabilityTheory Set Topology TauCeti TauCeti.Probability
 open scoped Asymptotics NNReal ENNReal Topology
 
 namespace Papers.arxiv_2101_03250
 
-/-! ### 1. Section 4.2, Lemma 4.4 (`\label{th:inbetween1}`): Inter-Jump Grönwall Stability -/
+/-! ### 1. Section 4.2, Lemma 4.4: Inter-Jump Grönwall Stability -/
 
 section Lemma44
 
 /-- Inter-jump Grönwall constant `K₁(M̄, T) = max (2 * M̄ * T) 1 * exp (M̄ * T)`
-(`\label{th:inbetween1}`, line 764). At `T = 1`, this equals `max (2 * M̄) 1 * exp M̄`. -/
+(Lemma 4.4, line 764). At `T = 1`, this equals `max (2 * M̄) 1 * exp M̄`. -/
 noncomputable def lampertiInbetweenConst (M_bar T : ℝ) : ℝ :=
   max (2 * M_bar * T) 1 * Real.exp (M_bar * T)
 
@@ -96,7 +99,7 @@ private lemma lampertiFlowY_hdRight {E : Type*} {μ σ : E → ℝ → ℝ → �
   · simpa [H, arg, Real.coe_toNNReal u hu.1] using
       lampertiFlowY_eq_add_integral h₁ h₂ x₀ hW i b r u.toNNReal
 
-/-- **Section 4.2, Lemma 4.4 (`\label{th:inbetween1}`, `\label{eq:Gronwallzeta1}`)**:
+/-- **Section 4.2, Lemma 4.4 (Eq. (4.8))**:
 for any horizon `T ≥ 0` and uniform second-entry Lipschitz bound `M_bar ≥ 0` on `lampertiDrift`,
 `|Y_{i,a,r}(F^λ)(t) - Y_{i,b,r}(B)(t)| ≤ lampertiInbetweenConst M_bar T * (‖F^λ - B‖_∞ + |a - b|)`
 for all `r + t ≤ T`. -/
@@ -177,7 +180,7 @@ theorem lampertiFlowY_diff_le {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
         |φ u| + 2 * D := (abs_add_le _ _).trans (add_le_add_right hdiff_FB _)
     exact hlip_step.trans ((mul_le_mul_of_nonneg_left habs hM_pos.le).trans_eq (by ring))
 
-/-- **Section 4.2, Lemma 4.4 (`\label{th:inbetween1}`)** specialized to `T = 1`. -/
+/-- **Section 4.2, Lemma 4.4** specialized to `T = 1`. -/
 theorem lampertiFlowY_diff_le_one {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ) (x₀ : ℝ) {M_bar : ℝ}
     (hLip : ∀ i : E, IsSecondEntryLipschitzWith (lampertiDrift μ σ x₀ i) M_bar)
@@ -190,14 +193,14 @@ theorem lampertiFlowY_diff_le_one {E : Type*} {μ σ : E → ℝ → ℝ → ℝ
 
 end Lemma44
 
-/-! ### 2. Section 4.2, Theorem 4.5 (`\label{th:WakoLamp1}`): Geometric Jump-Epoch Error Bound -/
+/-! ### 2. Section 4.2, Theorem 4.5: Geometric Jump-Epoch Error Bound -/
 section Theorem45
 
-/-- Geometric jump-amplification ratio `K₃ = ρ = K₁ * V / v` (`\label{th:WakoLamp1}`, line 806). -/
+/-- Geometric jump-amplification ratio `K₃ = ρ = K₁ * V / v` (Theorem 4.5, line 806). -/
 noncomputable def lampertiGeomRatio (K₁ v V : ℝ) : ℝ := K₁ * V / v
 
 /-- Geometric jump-amplification prefactor `K₂ = K₃ * (2 + K₁) / (K₃ - 1)`
-(`\label{th:WakoLamp1}`, line 806). -/
+(Theorem 4.5, line 806). -/
 noncomputable def lampertiGeomPrefactor (K₁ v V : ℝ) : ℝ :=
   lampertiGeomRatio K₁ v V * (2 + K₁) / (lampertiGeomRatio K₁ v V - 1)
 
@@ -225,7 +228,7 @@ private lemma geom_sum_le_lampertiGeomPrefactor {K₁ v V : ℝ} (hK₁ : 1 ≤ 
   exact (mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hnum_le (sub_pos.mpr hK₃_gt).le)
     (by linarith)).trans_eq (by dsimp only [lampertiGeomPrefactor]; ring)
 
-/-- **Section 4.2, Theorem 4.5 (`\label{th:WakoLamp1}`, `\label{eq:WakolbingerLamp1}`)**:
+/-- **Section 4.2, Theorem 4.5 (Eq. (4.9))**:
 on `[0, T]`, when `jumpCount J T = u`,
 `‖S^λ - S‖_∞ ≤ K₂ * K₃^u * ‖F^λ - B‖_∞` where `K₁ = lampertiInbetweenConst M_bar T`,
 `K₃ = lampertiGeomRatio K₁ v V`, and `K₂ = lampertiGeomPrefactor K₁ v V`. -/
@@ -344,7 +347,7 @@ theorem lampertiJumpSol_diff_le_of_jumpCount_eq {E : Type*} {μ σ : E → ℝ �
     rw [lampertiJumpSol_eq_on_Ici_last h₁ h₂ x₀ hJ hF T hlast.1,
       lampertiJumpSol_eq_on_Ici_last h₁ h₂ x₀ hJ hB T hlast.1]; exact hflow_step _ _ _ hlast.1 ht
 
-/-- **Section 4.2, Theorem 4.5 (`\label{th:WakoLamp1}`)** specialized to `T = 1`. -/
+/-- **Section 4.2, Theorem 4.5** specialized to `T = 1`. -/
 theorem lampertiJumpSol_diff_le_of_jumpCount_eq_one {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) {v V : ℝ} (hσ : HasSigmaBounds σ v V)
     (h₂ : RegimeSDEAssump2 σ) (x₀ : ℝ) {M_bar : ℝ} (hM : 0 ≤ M_bar)
@@ -359,7 +362,7 @@ theorem lampertiJumpSol_diff_le_of_jumpCount_eq_one {E : Type*} {μ σ : E → �
 
 end Theorem45
 
-/-! ### 3. Section 4.2, Theorem 4.6 (`\label{th:Wakolnlog1}`): Strong Rate for `S^λ - S` -/
+/-! ### 3. Section 4.2, Theorem 4.6: Strong Rate for `S^λ - S` -/
 section Theorem46
 
 /-- Under `[Finite E]` and `RegimeSDEAssump3 μ σ x₀`, there exists a uniform non-negative
@@ -377,7 +380,7 @@ theorem RegimeSDEAssump3.exists_uniform_bound {E : Type*} [Finite E]
       (hM i₀).pos.le.trans (Finset.le_sup' M (Finset.mem_univ i₀)),
       fun i ↦ (hM i).mono (Finset.le_sup' M (Finset.mem_univ i))⟩
 
-/-- **Section 4.2, Theorem 4.6 (`\label{th:Wakolnlog1}`)**: uniform-Lipschitz version on any
+/-- **Section 4.2, Theorem 4.6**: uniform-Lipschitz version on any
 horizon `T : ℝ≥0` (not requiring `[Finite E]`; the rate bound holds for any `δ : ℝ → ℝ` without
 requiring `δ(λ) → 0`). -/
 theorem lampertiJumpSol_strong_rate_of_unifLip {Ω E : Type*} [MeasurableSpace Ω]
@@ -459,7 +462,7 @@ theorem lampertiJumpSol_strong_rate_of_unifLip {Ω E : Type*} [MeasurableSpace �
     Real.norm_of_nonneg (add_nonneg measureReal_nonneg measureReal_nonneg)]
   exact (measureReal_mono hsub).trans (measureReal_union_le _ _)
 
-/-- **Section 4.2, Theorem 4.6 (`\label{th:Wakolnlog1}`)** for finite state space `E` under
+/-- **Section 4.2, Theorem 4.6** for finite state space `E` under
 `RegimeSDEAssump3 μ σ x₀` (holds for any `δ : ℝ → ℝ` without requiring `δ(λ) → 0`). -/
 theorem lampertiJumpSol_strong_rate {Ω E : Type*} [MeasurableSpace Ω] [Finite E]
     {P : Measure Ω} [IsProbabilityMeasure P] {μ σ : E → ℝ → ℝ → ℝ} (x₀ : ℝ)
@@ -482,10 +485,10 @@ theorem lampertiJumpSol_strong_rate {Ω E : Type*} [MeasurableSpace Ω] [Finite 
 
 end Theorem46
 
-/-! ### 4. Section 5, Proposition 5.1 (`\label{prop:aux7}`) and Remark 5.2 -/
+/-! ### 4. Section 5, Proposition 5.1 and Remark 5.2 -/
 section Proposition51
 
-/-- **Section 5, Proposition 5.1 (`\label{prop:aux7}`, `\label{eq:auxVLip4}`) and Remark 5.2**:
+/-- **Section 5, Proposition 5.1 (Eq. (5.1)) and Remark 5.2**:
 for any horizon `T : ℝ≥0`, `‖h^{-1}_{J}(·, S^λ) - h^{-1}_{J}(·, S)‖_∞ ≤ V ‖S^λ - S‖_∞`. -/
 theorem supNormOn_wongZakai_sub_le {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) {v V : ℝ} (hσ : HasSigmaBounds σ v V) (x₀ : ℝ)
@@ -499,7 +502,7 @@ theorem supNormOn_wongZakai_sub_le {E : Type*} {μ σ : E → ℝ → ℝ → �
       (continuous_const.prodMk continuous_id) fun _ ↦ ⟨t.coe_nonneg, trivial⟩) x₀ _ _).trans
     (mul_le_mul_of_nonneg_left (abs_le_supNormOn hBdd ht) hσ.V_pos.le)
 
-/-- Càdlàg specialization of Proposition 5.1 (`\label{prop:aux7}`), automatically discharging
+/-- Càdlàg specialization of Proposition 5.1, automatically discharging
 boundedness of `|S^λ - S|` on `[0, T]`. -/
 theorem supNormOn_wongZakai_sub_le_of_isCadlag {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) {v V : ℝ} (hσ : HasSigmaBounds σ v V) (x₀ : ℝ)
@@ -511,10 +514,10 @@ theorem supNormOn_wongZakai_sub_le_of_isCadlag {E : Type*} {μ σ : E → ℝ �
 
 end Proposition51
 
-/-! ### 5. Section 1, Theorem 1.1 (`\label{th:mainmainresult}`) & Section 6 MMBM Corollary -/
+/-! ### 5. Section 1, Theorem 1.1 & Section 6 MMBM Corollary -/
 section Theorem11AndSection6
 
-/-- **Section 1, Theorem 1.1(ii) (`\label{th:mainmainresult}`, `\label{eq:rateRSSDEmain1}`)**:
+/-- **Section 1, Theorem 1.1(ii) (Eq. (1.5))**:
 uniform-Lipschitz version on any horizon `T : ℝ≥0`. -/
 theorem wongZakai_mmsde_convergence_rate_of_unifLip {Ω E : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] {μ σ : E → ℝ → ℝ → ℝ}
@@ -552,7 +555,7 @@ theorem wongZakai_mmsde_convergence_rate_of_unifLip {Ω E : Type*} [MeasurableSp
     _ ≤ supNormOn T (fun t ↦ _ - _) := hω
     _ ≤ V * supNormOn T (fun t ↦ _ - _) := hprop
 
-/-- **Section 1, Theorem 1.1(ii) (`\label{th:mainmainresult}`, `\label{eq:rateRSSDEmain1}`)**:
+/-- **Section 1, Theorem 1.1(ii) (Eq. (1.5))**:
 strong convergence rate `P(sup_{t ∈ [0, T]} |X^λ_t - X_t| ≥ γ δ(λ) λ^ε) = o(λ^{-q})` for finite
 state space `E` under `RegimeSDEAssump1`--`RegimeSDEAssump4`. -/
 theorem wongZakai_mmsde_convergence_rate {Ω E : Type*} [MeasurableSpace Ω] [Finite E]
@@ -600,36 +603,44 @@ theorem wongZakai_mmsde_pathwise_tendsto {E : Type*} [Finite E] {μ σ : E → �
   have hsol := lampertiJumpSol_diff_le_of_jumpCount_eq h₁ hσ h₂ x₀ hM hLip hJ (hF lam) hB T rfl
   exact hprop.trans ((mul_le_mul_of_nonneg_left hsol hσ.V_pos.le).trans_eq (by ring))
 
-/-- **Section 1, Theorem 1.1(i) (Borel--Cantelli almost-sure sequential convergence)**:
-along any diverging sequence `λ_n → ∞` with `Summable (fun n ↦ (lamSeq n) ^ (-2 : ℝ))`, if
-`δ(λ) λ^{ε₀} → 0` for some `ε₀ > 0`, then `sup_{t ∈ [0, T]} |X^{λ_n}_t - X_t| → 0` almost surely. -/
-theorem wongZakai_mmsde_ae_tendsto_seq {Ω E : Type*} [MeasurableSpace Ω] [Finite E]
-    {P : Measure Ω} [IsProbabilityMeasure P] {μ σ : E → ℝ → ℝ → ℝ} (x₀ : ℝ)
+private lemma wongZakai_mmsde_pathwise_tendsto_seq {E : Type*} [Finite E]
+    {μ σ : E → ℝ → ℝ → ℝ} (x₀ : ℝ)
     (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ) (h₃ : RegimeSDEAssump3 μ σ x₀)
-    {J : ℝ≥0 → Ω → E} (hJ : ∀ ω, IsCadlagJumpPath (fun s ↦ J s ω))
-    {F : ℝ → ℝ≥0 → Ω → ℝ} (hF : ∀ lam ω, Continuous (fun s ↦ F lam s ω))
-    {B : ℝ≥0 → Ω → ℝ} (hB : ∀ ω, Continuous (fun s ↦ B s ω))
-    (T : ℝ≥0) (hN4 : RegimeSDEAssump4 P (fun ω ↦ jumpCount (fun t ↦ J t ω) T))
-    {δ : ℝ → ℝ}
-    {ε₀ : ℝ} (hε₀ : 0 < ε₀) (hδε₀ : Tendsto (fun lam ↦ δ lam * lam ^ ε₀) atTop (𝓝 0))
+    {J : ℝ≥0 → E} (hJ : IsCadlagJumpPath J)
+    {F : ℝ → ℝ≥0 → ℝ} (hF : ∀ lam, Continuous (F lam))
+    {B : ℝ≥0 → ℝ} (hB : Continuous B) (T : ℝ≥0) {lamSeq : ℕ → ℝ}
+    (hFB : Tendsto (fun n ↦ supNormOn T (fun t ↦ F (lamSeq n) t - B t)) atTop (𝓝 0)) :
+    Tendsto (fun n ↦ supNormOn T (fun t ↦
+      lampertiHInv σ x₀ (J t) (t : ℝ) (lampertiJumpSol μ σ x₀ J (F (lamSeq n)) T t) -
+      lampertiHInv σ x₀ (J t) (t : ℝ) (lampertiJumpSol μ σ x₀ J B T t))) atTop (𝓝 0) := by
+  obtain ⟨v, V, hσ⟩ := h₂.exists_bounds
+  obtain ⟨M_bar, hM, hLip⟩ := h₃.exists_uniform_bound
+  let C : ℝ := V * (lampertiGeomPrefactor (lampertiInbetweenConst M_bar T) v V *
+    lampertiGeomRatio (lampertiInbetweenConst M_bar T) v V ^ jumpCount J T)
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
+    (by simpa only [mul_zero] using hFB.const_mul C)
+    (Eventually.of_forall fun _ ↦ supNormOn_nonneg T _) (Eventually.of_forall fun n ↦ ?_)
+  have hprop := supNormOn_wongZakai_sub_le_of_isCadlag h₁ hσ x₀ J
+    (isCadlag_lampertiJumpSol h₁ h₂ x₀ hJ (hF (lamSeq n)) T)
+    (isCadlag_lampertiJumpSol h₁ h₂ x₀ hJ hB T) T
+  have hsol := lampertiJumpSol_diff_le_of_jumpCount_eq h₁ hσ h₂ x₀ hM hLip hJ
+    (hF (lamSeq n)) hB T rfl
+  exact hprop.trans ((mul_le_mul_of_nonneg_left hsol hσ.V_pos.le).trans_eq (by ring))
+
+private lemma ae_tendsto_driver_seq_of_rate {Ω : Type*} [MeasurableSpace Ω]
+    {P : Measure Ω} [IsProbabilityMeasure P]
+    {F : ℝ → ℝ≥0 → Ω → ℝ} {B : ℝ≥0 → Ω → ℝ} (T : ℝ≥0)
+    {δ : ℝ → ℝ} (hδ : Tendsto δ atTop (𝓝 0))
     (hF_rate : ∀ q : ℝ, 0 < q → ∃ α > 0,
       (fun lam : ℝ ↦ P.real {ω | α * δ lam ≤ supNormOn T (fun t ↦ F lam t ω - B t ω)}) =o[atTop]
         (fun lam : ℝ ↦ lam ^ (-q)))
     {lamSeq : ℕ → ℝ} (hlam_top : Tendsto lamSeq atTop atTop)
     (hsumm : Summable (fun n ↦ (lamSeq n) ^ (-2 : ℝ))) :
-    ∀ᵐ ω ∂P, Tendsto (fun n ↦ supNormOn T (fun t ↦
-      lampertiHInv σ x₀ (J t ω) (t : ℝ)
-        (lampertiJumpSol μ σ x₀ (fun s ↦ J s ω) (fun s ↦ F (lamSeq n) s ω) T t) -
-      lampertiHInv σ x₀ (J t ω) (t : ℝ)
-        (lampertiJumpSol μ σ x₀ (fun s ↦ J s ω) (fun s ↦ B s ω) T t))) atTop (𝓝 0) := by
-  obtain ⟨γ, _, hrate⟩ :=
-    wongZakai_mmsde_convergence_rate x₀ h₁ h₂ h₃ hJ hF hB T hN4 hF_rate 2 two_pos
-  let E_set : ℕ → Set Ω := fun n ↦ {ω | γ * δ (lamSeq n) * (lamSeq n) ^ ε₀ ≤ supNormOn T (fun t ↦
-    lampertiHInv σ x₀ (J t ω) (t : ℝ)
-      (lampertiJumpSol μ σ x₀ (fun s ↦ J s ω) (fun s ↦ F (lamSeq n) s ω) T t) -
-    lampertiHInv σ x₀ (J t ω) (t : ℝ)
-      (lampertiJumpSol μ σ x₀ (fun s ↦ J s ω) (fun s ↦ B s ω) T t))}
-  obtain ⟨C, hC⟩ := (((hrate ε₀ hε₀).isBigO).comp_tendsto hlam_top).bound
+    ∀ᵐ ω ∂P, Tendsto (fun n ↦ supNormOn T (fun t ↦ F (lamSeq n) t ω - B t ω)) atTop (𝓝 0) := by
+  obtain ⟨α, _, hrate⟩ := hF_rate 2 two_pos
+  let E_set : ℕ → Set Ω :=
+    fun n ↦ {ω | α * δ (lamSeq n) ≤ supNormOn T (fun t ↦ F (lamSeq n) t ω - B t ω)}
+  obtain ⟨C, hC⟩ := ((hrate.isBigO).comp_tendsto hlam_top).bound
   have hev_le : ∀ᶠ n in atTop, P.real (E_set n) ≤ max C 0 * (lamSeq n) ^ (-2 : ℝ) := by
     filter_upwards [hC, hlam_top.eventually_ge_atTop (0 : ℝ)] with n hn hnn
     dsimp only [Function.comp_apply] at hn
@@ -647,18 +658,42 @@ theorem wongZakai_mmsde_ae_tendsto_seq {Ω E : Type*} [MeasurableSpace Ω] [Fini
       exact tsum_congr fun n ↦ (ENNReal.ofReal_toReal (measure_ne_top P (E_set n))).symm]
     exact ENNReal.ofReal_ne_top
   filter_upwards [ae_eventually_notMem htsum_ne_top] with ω hω
-  have hlim_rhs : Tendsto (fun n ↦ γ * δ (lamSeq n) * (lamSeq n) ^ ε₀) atTop (𝓝 0) := by
-    have h1 := (hδε₀.comp hlam_top).const_mul γ; rw [mul_zero] at h1
-    exact h1.congr fun n ↦ by dsimp only [Function.comp_apply]; ring
+  have hlim_rhs : Tendsto (fun n ↦ α * δ (lamSeq n)) atTop (𝓝 0) := by
+    simpa only [mul_zero, Function.comp_apply] using (hδ.comp hlam_top).const_mul α
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim_rhs
     (Eventually.of_forall fun _ ↦ supNormOn_nonneg T _) ?_
   filter_upwards [hω] with n hn
   dsimp only [E_set, mem_ofPred_eq] at hn; exact (not_le.mp hn).le
 
-/-- **Section 1, Theorem 1.1(ii) (`\label{th:mainmainresult}`, `\label{eq:rateRSSDEmain1}`,
-solution-coupled)**: for any strong solution `X` of the regime-switching SDE (1.1) driven by
-`(B, J)` and any family `X_lam` of Wong--Zakai approximations solving (1.2) driven by
-continuous bounded-variation processes `F^λ`,
+/-- **Section 1, Theorem 1.1(i) (Borel--Cantelli almost-sure sequential convergence)**:
+along any diverging sequence `λ_n → ∞` with `Summable (fun n ↦ (lamSeq n) ^ (-2 : ℝ))`, if
+`δ(λ) → 0`, then `sup_{t ∈ [0, T]} |X^{λ_n}_t - X_t| → 0` almost surely (covering arbitrary
+rates such as `δ(λ) = 1 / log λ`). -/
+theorem wongZakai_mmsde_ae_tendsto_seq {Ω E : Type*} [MeasurableSpace Ω] [Finite E]
+    {P : Measure Ω} [IsProbabilityMeasure P] {μ σ : E → ℝ → ℝ → ℝ} (x₀ : ℝ)
+    (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ) (h₃ : RegimeSDEAssump3 μ σ x₀)
+    {J : ℝ≥0 → Ω → E} (hJ : ∀ ω, IsCadlagJumpPath (fun s ↦ J s ω))
+    {F : ℝ → ℝ≥0 → Ω → ℝ} (hF : ∀ lam ω, Continuous (fun s ↦ F lam s ω))
+    {B : ℝ≥0 → Ω → ℝ} (hB : ∀ ω, Continuous (fun s ↦ B s ω))
+    (T : ℝ≥0)
+    {δ : ℝ → ℝ} (hδ : Tendsto δ atTop (𝓝 0))
+    (hF_rate : ∀ q : ℝ, 0 < q → ∃ α > 0,
+      (fun lam : ℝ ↦ P.real {ω | α * δ lam ≤ supNormOn T (fun t ↦ F lam t ω - B t ω)}) =o[atTop]
+        (fun lam : ℝ ↦ lam ^ (-q)))
+    {lamSeq : ℕ → ℝ} (hlam_top : Tendsto lamSeq atTop atTop)
+    (hsumm : Summable (fun n ↦ (lamSeq n) ^ (-2 : ℝ))) :
+    ∀ᵐ ω ∂P, Tendsto (fun n ↦ supNormOn T (fun t ↦
+      lampertiHInv σ x₀ (J t ω) (t : ℝ)
+        (lampertiJumpSol μ σ x₀ (fun s ↦ J s ω) (fun s ↦ F (lamSeq n) s ω) T t) -
+      lampertiHInv σ x₀ (J t ω) (t : ℝ)
+        (lampertiJumpSol μ σ x₀ (fun s ↦ J s ω) (fun s ↦ B s ω) T t))) atTop (𝓝 0) :=
+  (ae_tendsto_driver_seq_of_rate T hδ hF_rate hlam_top hsumm).mono fun ω hFB ↦
+    wongZakai_mmsde_pathwise_tendsto_seq x₀ h₁ h₂ h₃ (hJ ω)
+      (fun lam ↦ hF lam ω) (hB ω) T hFB
+
+/-- **Section 1, Theorem 1.1(ii) (Eq. (1.5), solution-coupled)**: for any strong solution `X` of
+the regime-switching SDE (1.1) driven by `(B, J)` and any family `X_lam` of Wong--Zakai
+approximations solving (1.2) driven by continuous bounded-variation processes `F^λ`,
 `P(sup_{t ∈ [0, T]} |X^λ_t - X_t| ≥ γ δ(λ) λ^ε) = o(λ^{-q})` as `λ → ∞`. -/
 theorem wongZakai_mmsde_sol_convergence_rate {Ω E : Type*} {mΩ : MeasurableSpace Ω}
     [Finite E] [Nonempty E] [MeasurableSpace E] [MeasurableSingletonClass E]
@@ -779,7 +814,7 @@ theorem wongZakai_mmsde_sol_convergence_rate {Ω E : Type*} {mΩ : MeasurableSpa
             (lampertiJumpSol μ σ x₀ (fun s ↦ J s ω) (fun s ↦ B_cont s ω) T t))} := by
           rw [hN_bad_zero, add_zero]
 
-/-- **Section 1, Theorem 1.1(i) (`\label{th:mainmainresult}`, continuous limit)**: for any
+/-- **Section 1, Theorem 1.1(i) (continuous limit)**: for any
 strong solution `X` of the regime-switching SDE (1.1) driven by `(B, J)` and any family `X_lam`
 of Wong--Zakai approximations solving (1.2) driven by continuous bounded-variation processes `F^λ`,
 if `sup_{t ∈ [0, T]} |F^λ_t - B_t| → 0` almost surely as `λ → ∞`, then
@@ -814,10 +849,10 @@ theorem wongZakai_mmsde_sol_ae_tendsto {Ω E : Type*} {mΩ : MeasurableSpace Ω}
   refine Set.image_congr fun t ht ↦ ?_
   rw [hXlam_eq t ht.2, wongZakaiApproxX_apply, hXrep t ht.2]
 
-/-- **Section 1, Theorem 1.1(i) (`\label{th:mainmainresult}`, Borel--Cantelli sequential limit)**:
+/-- **Section 1, Theorem 1.1(i) (Borel--Cantelli sequential limit)**:
 along any diverging sequence `λ_n → ∞` with `Summable (fun n ↦ (lamSeq n) ^ (-2 : ℝ))`, if
-`δ(λ) λ^{ε₀} → 0` for some `ε₀ > 0`, then `sup_{t ∈ [0, T]} |X^{λ_n}_t - X_t| → 0` almost
-surely. -/
+`δ(λ) → 0`, then `sup_{t ∈ [0, T]} |X^{λ_n}_t - X_t| → 0` almost surely (covering arbitrary
+rates such as `δ(λ) = 1 / log λ`). -/
 theorem wongZakai_mmsde_sol_ae_tendsto_seq {Ω E : Type*} {mΩ : MeasurableSpace Ω}
     [Finite E] [Nonempty E] [MeasurableSpace E] [MeasurableSingletonClass E]
     {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω} [IsProbabilityMeasure P]
@@ -833,47 +868,27 @@ theorem wongZakai_mmsde_sol_ae_tendsto_seq {Ω E : Type*} {mΩ : MeasurableSpace
       BoundedVariationOn (fun v : ℝ ↦ F lam v.toNNReal ω) (Icc (0 : ℝ) (T : ℝ)))
     (hX_lam : ∀ lam ω,
       IsWongZakaiSDESol μ σ x₀ (fun s ↦ J s ω) (fun s ↦ F lam s ω) T (fun s ↦ X_lam lam s ω))
-    (hN4 : RegimeSDEAssump4 P (fun ω ↦ jumpCount (fun t ↦ J t ω) T))
-    {δ : ℝ → ℝ}
-    {ε₀ : ℝ} (hε₀ : 0 < ε₀) (hδε₀ : Tendsto (fun lam ↦ δ lam * lam ^ ε₀) atTop (𝓝 0))
+    {δ : ℝ → ℝ} (hδ : Tendsto δ atTop (𝓝 0))
     (hF_rate : ∀ q : ℝ, 0 < q → ∃ α > 0,
       (fun lam : ℝ ↦ P.real {ω | α * δ lam ≤ supNormOn T (fun t ↦ F lam t ω - B t ω)}) =o[atTop]
         (fun lam : ℝ ↦ lam ^ (-q)))
     {lamSeq : ℕ → ℝ} (hlam_top : Tendsto lamSeq atTop atTop)
     (hsumm : Summable (fun n ↦ (lamSeq n) ^ (-2 : ℝ))) :
     ∀ᵐ ω ∂P, Tendsto (fun n ↦ supNormOn T (fun t ↦ X_lam (lamSeq n) t ω - X t ω)) atTop (𝓝 0) := by
-  obtain ⟨γ, _, hrate⟩ :=
-    wongZakai_mmsde_sol_convergence_rate x₀ h₁ h₂ h₃ hX hJ_ad hJ hF_cont T hF_bv hX_lam
-      hN4 hF_rate 2 two_pos
-  let E_set : ℕ → Set Ω := fun n ↦
-    {ω | γ * δ (lamSeq n) * (lamSeq n) ^ ε₀ ≤ supNormOn T (fun t ↦ X_lam (lamSeq n) t ω - X t ω)}
-  obtain ⟨C, hC⟩ := (((hrate ε₀ hε₀).isBigO).comp_tendsto hlam_top).bound
-  have hev_le : ∀ᶠ n in atTop, P.real (E_set n) ≤ max C 0 * (lamSeq n) ^ (-2 : ℝ) := by
-    filter_upwards [hC, hlam_top.eventually_ge_atTop (0 : ℝ)] with n hn hnn
-    dsimp only [Function.comp_apply] at hn
-    rw [Real.norm_of_nonneg measureReal_nonneg,
-      Real.norm_of_nonneg (Real.rpow_nonneg hnn (-2 : ℝ))] at hn
-    exact hn.trans (mul_le_mul_of_nonneg_right (le_max_left C 0) (Real.rpow_nonneg hnn (-2 : ℝ)))
-  obtain ⟨N, hN⟩ := eventually_atTop.mp hev_le
-  have hsumm_real : Summable (fun n ↦ P.real (E_set n)) :=
-    (summable_nat_add_iff N).mp (Summable.of_nonneg_of_le (fun _ ↦ measureReal_nonneg)
-      (fun m ↦ hN (m + N) (Nat.le_add_left N m))
-      ((hsumm.comp_injective (add_left_injective N)).mul_left (max C 0)))
-  have htsum_ne_top : (∑' n, P (E_set n)) ≠ ⊤ := by
-    rw [show (∑' n, P (E_set n)) = ENNReal.ofReal (∑' n, P.real (E_set n)) by
-      rw [ENNReal.ofReal_tsum_of_nonneg (fun _ ↦ measureReal_nonneg) hsumm_real]
-      exact tsum_congr fun n ↦ (ENNReal.ofReal_toReal (measure_ne_top P (E_set n))).symm]
-    exact ENNReal.ofReal_ne_top
-  filter_upwards [ae_eventually_notMem htsum_ne_top] with ω hω
-  have hlim_rhs : Tendsto (fun n ↦ γ * δ (lamSeq n) * (lamSeq n) ^ ε₀) atTop (𝓝 0) := by
-    have h1 := (hδε₀.comp hlam_top).const_mul γ; rw [mul_zero] at h1
-    exact h1.congr fun n ↦ by dsimp only [Function.comp_apply]; ring
-  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim_rhs
-    (Eventually.of_forall fun _ ↦ supNormOn_nonneg T _) ?_
-  filter_upwards [hω] with n hn
-  dsimp only [E_set, mem_ofPred_eq] at hn; exact (not_le.mp hn).le
+  have hae_rep := ae_eq_lampertiHInv_lampertiJumpSol h₁ h₂ x₀ hX hJ_ad (.of_forall hJ) T
+  have hF_conv := ae_tendsto_driver_seq_of_rate T hδ hF_rate hlam_top hsumm
+  filter_upwards [hX.1.ae_continuous_W, hae_rep, hF_conv] with ω hcB hXrep hFB
+  have hlim := wongZakai_mmsde_pathwise_tendsto_seq x₀ h₁ h₂ h₃ (hJ ω)
+    (fun lam ↦ hF_cont lam ω) hcB T hFB
+  refine hlim.congr fun n ↦ ?_
+  have hXlam_eq := wongZakaiApproxX_unique_bv h₁ h₂ x₀ (hJ ω) (hF_cont (lamSeq n) ω) T
+    (hF_bv (lamSeq n) ω) (hX_lam (lamSeq n) ω)
+  simp only [supNormOn_def]
+  congr 1
+  refine Set.image_congr fun t ht ↦ ?_
+  rw [hXlam_eq t ht.2, wongZakaiApproxX_apply, hXrep t ht.2]
 
-/-! ### 5. Section 6 (`\label{sec:applications}`): Telegraph Process and MMBM -/
+/-! ### 6. Section 6: Telegraph Process and MMBM -/
 
 /-- Gorostiza--Griego strong approximation rate `δ₁(λ) = λ^{-1/4} (log λ)^{5/2}`
 (`Section 6`, line 988). -/
@@ -1025,7 +1040,7 @@ theorem boundedVariationOn_canonicalTelegraphProcess (lam : ℝ) (ω : Measure (
     (mul_nonneg (le_max_right l 0) (NNReal.coe_nonneg t))
     (mul_le_mul_of_nonneg_left (NNReal.coe_le_coe.mpr hst) (le_max_right l 0))
 
-/-- **Section 6 (`\label{sec:applications}`, lines 982–1000)**: for a Markov-modulated Brownian
+/-- **Section 6 (lines 982–1000)**: for a Markov-modulated Brownian
 motion (or general regime-switching SDE with constant state-dependent drift `μ₀ i` and
 uniformly elliptic volatility `0 < v < σ₀ i < V`) driven by `(B, J)`, and its Wong--Zakai
 approximation `X^λ` driven by the telegraph process `F^λ_t = √λ ∫_0^t (-1)^{M^λ_s} ds`
@@ -1065,7 +1080,7 @@ theorem mmbm_telegraph_sol_convergence_rate {Ω E : Type*} {mΩ : MeasurableSpac
     (fun lam ω ↦ boundedVariationOn_telegraphProcess M hM_mono lam ω T)
     hX_lam hN4 hF_rate
 
-/-- **Section 6 (`\label{sec:applications}`, lines 997–999)**: almost-sure uniform convergence
+/-- **Section 6 (lines 997–999)**: almost-sure uniform convergence
 `sup_{t ∈ [0, T]} |X^λ_t - X_t| → 0` as `λ → ∞` for the telegraph-process Wong--Zakai
 approximation `X^λ` of a Markov-modulated Brownian motion `X`. -/
 theorem mmbm_telegraph_sol_ae_tendsto {Ω E : Type*} {mΩ : MeasurableSpace Ω}
@@ -1094,6 +1109,385 @@ theorem mmbm_telegraph_sol_ae_tendsto {Ω E : Type*} {mΩ : MeasurableSpace Ω}
     T
     (fun lam ω ↦ boundedVariationOn_telegraphProcess M hM_mono lam ω T)
     hX_lam hF_conv
+
+private lemma measureReal_sup_increment_gt_le_exp
+    {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω}
+    [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredPreBrownianReal ℱ W P) (hW_cont : ∀ ω, Continuous (fun t ↦ W t ω))
+    (s h : ℝ≥0) (hh : 0 < h) {r : ℝ} (hr : 0 < r) :
+    P.real {ω | ∃ t ≤ h, r < |W (s + t) ω - W s ω|} ≤
+      2 * Real.exp (- (r ^ 2 / (2 * (h : ℝ)))) := by
+  let W_sh : ℝ≥0 → Ω → ℝ := fun t ω ↦ W (s + t) ω - W s ω
+  have hW_sh := hW.shift s
+  have hW_sh_cont : ∀ ω, Continuous (fun t ↦ W_sh t ω) := fun ω ↦
+    ((hW_cont ω).comp (continuous_const.add continuous_id)).sub continuous_const
+  let θ : ℝ := r / (h : ℝ)
+  have hh_r : (0 : ℝ) < (h : ℝ) := NNReal.coe_pos.mpr hh
+  let ε : ℝ≥0 := ⟨Real.exp (r ^ 2 / (2 * (h : ℝ))), (Real.exp_pos _).le⟩
+  have hε_pos : 0 < (ε : ℝ) := Real.exp_pos _
+  have hone_side (η : ℝ) :
+      P.real {ω | ∃ t ≤ h, (ε : ℝ) < exponentialMartingale η W_sh t ω} ≤
+        Real.exp (- (r ^ 2 / (2 * (h : ℝ)))) := by
+    have hsub := (hW_sh.martingale_exponentialMartingale η).submartingale
+    have hcont : ∀ᵐ ω ∂P, ∀ t < h,
+        ContinuousWithinAt (fun u ↦ exponentialMartingale η W_sh u ω) (Ioi t) t :=
+      .of_forall fun ω t _ ↦ by
+        have hfun : (fun u : ℝ≥0 ↦ exponentialMartingale η W_sh u ω) =
+            fun u ↦ Real.exp (η * W_sh u ω - η ^ 2 * (u : ℝ) / 2) :=
+          funext fun u ↦ exponentialMartingale_def η W_sh u ω
+        rw [hfun]
+        exact (Real.continuous_exp.comp ((continuous_const.mul (hW_sh_cont ω)).sub
+          ((continuous_const.mul NNReal.continuous_coe).div_const _)))
+            |>.continuousAt.continuousWithinAt
+    have hdoob := hsub.mul_measure_exists_le_lt_le
+      (fun t ω ↦ (exponentialMartingale_pos η W_sh t ω).le) hcont ε
+    rw [hW_sh.toIsPreBrownianReal.integral_exponentialMartingale η h, ENNReal.ofReal_one,
+      mul_comm] at hdoob
+    have hε_ne0 : (ε : ℝ≥0∞) ≠ 0 := ENNReal.coe_ne_zero.mpr (NNReal.coe_ne_zero.mp hε_pos.ne')
+    have hle : P {ω | ∃ t ≤ h, (ε : ℝ) < exponentialMartingale η W_sh t ω} ≤
+        ENNReal.ofReal (Real.exp (- (r ^ 2 / (2 * (h : ℝ))))) := by
+      have hdiv := (ENNReal.le_div_iff_mul_le (Or.inl hε_ne0) (Or.inl ENNReal.coe_ne_top)).mpr hdoob
+      refine hdiv.trans_eq ?_
+      rw [one_div, ← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_inv_of_pos hε_pos, Real.exp_neg]
+      rfl
+    exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hle).trans_eq
+      (ENNReal.toReal_ofReal (Real.exp_pos _).le)
+  have hsub_side (sgn : ℝ) (hsgn : sgn = 1 ∨ sgn = -1) :
+      {ω | ∃ t ≤ h, r < sgn * W_sh t ω} ⊆
+        {ω | ∃ t ≤ h, (ε : ℝ) < exponentialMartingale (sgn * θ) W_sh t ω} := by
+    rintro ω ⟨t, ht, hrt⟩
+    refine ⟨t, ht, ?_⟩
+    rw [exponentialMartingale_def]; refine Real.exp_lt_exp.mpr ?_
+    have ht_r : (t : ℝ) ≤ (h : ℝ) := NNReal.coe_le_coe.mpr ht
+    have hs2 : sgn ^ 2 = 1 := by rcases hsgn with rfl | rfl <;> norm_num
+    have hquad : θ * r - θ ^ 2 * (h : ℝ) / 2 = r ^ 2 / (2 * (h : ℝ)) := by
+      dsimp only [θ]; field_simp; ring
+    have hmul : (sgn * θ) * W_sh t ω - (sgn * θ) ^ 2 * (t : ℝ) / 2 =
+        θ * (sgn * W_sh t ω) - θ ^ 2 * (t : ℝ) / 2 := by
+      rw [mul_pow, hs2, one_mul]; ring
+    rw [hmul]; nlinarith [sq_nonneg θ, div_pos hr hh_r]
+  have hsub_abs : {ω | ∃ t ≤ h, r < |W_sh t ω|} ⊆
+      {ω | ∃ t ≤ h, r < (1 : ℝ) * W_sh t ω} ∪ {ω | ∃ t ≤ h, r < (-1 : ℝ) * W_sh t ω} := by
+    rintro ω ⟨t, ht, hrt⟩
+    rcases lt_abs.mp hrt with hp | hn
+    · exact Or.inl ⟨t, ht, by simpa using hp⟩
+    · exact Or.inr ⟨t, ht, by simpa using hn⟩
+  calc P.real {ω | ∃ t ≤ h, r < |W_sh t ω|}
+      ≤ P.real {ω | ∃ t ≤ h, r < (1 : ℝ) * W_sh t ω} +
+          P.real {ω | ∃ t ≤ h, r < (-1 : ℝ) * W_sh t ω} :=
+        (measureReal_mono hsub_abs).trans (measureReal_union_le _ _)
+    _ ≤ Real.exp (- (r ^ 2 / (2 * (h : ℝ)))) + Real.exp (- (r ^ 2 / (2 * (h : ℝ)))) :=
+        add_le_add ((measureReal_mono (hsub_side 1 (Or.inl rfl))).trans (hone_side _))
+          ((measureReal_mono (hsub_side (-1) (Or.inr rfl))).trans (hone_side _))
+    _ = 2 * Real.exp (- (r ^ 2 / (2 * (h : ℝ)))) := by ring
+
+private lemma isLittleO_linear_mul_exp_sqrt {c q : ℝ} (hc : 0 < c) :
+    (fun lam : ℝ ↦ 2 * (lam + 1) * Real.exp (-c * lam ^ (1 / 2 : ℝ))) =o[atTop]
+      (fun lam : ℝ ↦ lam ^ (-q)) := by
+  rw [Asymptotics.isLittleO_iff_tendsto']
+  · have h_tend : Tendsto (fun lam : ℝ ↦
+        (2 * (lam + 1) * lam ^ q) * Real.exp (-c * lam ^ (1 / 2 : ℝ))) atTop (𝓝 0) := by
+      let m : ℕ := Nat.ceil (2 * (max q 0) + 2)
+      have hm_exp : 2 * (max q 0) + 2 ≤ (m : ℝ) := Nat.le_ceil _
+      have hu : Tendsto (fun lam : ℝ ↦
+          4 / c ^ m * ((c * lam ^ (1 / 2 : ℝ)) ^ m * Real.exp (-(c * lam ^ (1 / 2 : ℝ)))))
+          atTop (𝓝 0) := by
+        simpa using (tendsto_const_nhds (x := 4 / c ^ m)).mul
+          (((Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero m).comp
+            (tendsto_id.const_mul_atTop hc)).comp (tendsto_rpow_atTop (by norm_num)))
+      refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hu
+        (eventually_ge_atTop (1 : ℝ) |>.mono fun lam hlam ↦ by
+          have hlam_pos : 0 < lam := zero_lt_one.trans_le hlam; positivity)
+        (eventually_ge_atTop (1 : ℝ) |>.mono fun lam hlam ↦ ?_)
+      have hlam_pos : 0 < lam := zero_lt_one.trans_le hlam
+      have hlamq : lam ^ q ≤ lam ^ (max q 0) :=
+        Real.rpow_le_rpow_of_exponent_le hlam (le_max_left q 0)
+      have hm_le : lam ^ (1 + max q 0) ≤ (lam ^ (1 / 2 : ℝ)) ^ m := by
+        rw [← Real.rpow_natCast (lam ^ (1 / 2 : ℝ)) m, ← Real.rpow_mul hlam_pos.le]
+        exact Real.rpow_le_rpow_of_exponent_le hlam (by linarith)
+      have hlin : 2 * (lam + 1) * lam ^ q ≤ 4 * lam ^ (1 + max q 0) := by
+        rw [Real.rpow_add hlam_pos, Real.rpow_one]
+        nlinarith [Real.rpow_nonneg hlam_pos.le (max q 0)]
+      have hmul : (c * lam ^ (1 / 2 : ℝ)) ^ m = c ^ m * (lam ^ (1 / 2 : ℝ)) ^ m := by ring
+      have hc_ne : c ^ m ≠ 0 := (pow_pos hc m).ne'
+      calc (2 * (lam + 1) * lam ^ q) * Real.exp (-c * lam ^ (1 / 2 : ℝ))
+          ≤ (4 * (lam ^ (1 / 2 : ℝ)) ^ m) * Real.exp (-c * lam ^ (1 / 2 : ℝ)) :=
+            mul_le_mul_of_nonneg_right
+              (hlin.trans (mul_le_mul_of_nonneg_left hm_le (by norm_num))) (Real.exp_pos _).le
+        _ = 4 / c ^ m * ((c * lam ^ (1 / 2 : ℝ)) ^ m * Real.exp (-(c * lam ^ (1 / 2 : ℝ)))) := by
+            rw [hmul, neg_mul]; field_simp [hc_ne]
+    refine h_tend.congr' ((eventually_gt_atTop (0 : ℝ)).mono fun lam hlam ↦ ?_)
+    dsimp only; rw [Real.rpow_neg hlam.le, div_inv_eq_mul]; ring
+  · exact (eventually_gt_atTop (0 : ℝ)).mono fun lam hlam hz ↦
+      absurd hz (Real.rpow_pos_of_pos hlam (-q)).ne'
+
+/-- Non-degenerate joint-hypothesis witness for Theorem 1.1 (`wongZakai_mmsde_sol_convergence_rate`
+and `wongZakai_mmsde_sol_ae_tendsto_seq`): exhibits a filtered probability space `(Ω, ℱ, P)`, a
+continuous filtered pre-Brownian motion `W`, a 2-state càdlàg jump process `J : ℝ≥0 → Ω → Bool`
+jumping on `[0, 1]` (`jumpCount (fun t ↦ J t ω) 1 = 1`), non-constant regime-dependent drift `μ`
+(`±1`) and diffusion `σ` (`1` or `2`) satisfying `RegimeSDEAssump1`--`4`, an
+`IsRegimeSwitchingSDESol` solution `X` starting at `x₀ = 1`, smooth bounded-variation
+approximations `F^λ` converging to `W` at rate `δ(λ) = λ^{-1/4}`, and `IsWongZakaiSDESol`
+approximations `X^λ` (`wongZakaiApproxX`) satisfying both the `o(λ^{-q})` strong convergence rate
+and sequential almost-sure convergence along `lamSeq n = n + 1`. -/
+theorem exists_wongZakai_mmsde_sol_witness :
+    ∃ (Ω : Type) (mΩ : MeasurableSpace Ω) (P : @Measure Ω mΩ) (_ : @IsProbabilityMeasure Ω mΩ P)
+      (ℱ : Filtration ℝ≥0 mΩ) (W X : ℝ≥0 → Ω → ℝ) (J : ℝ≥0 → Ω → Bool)
+      (μ σ : Bool → ℝ → ℝ → ℝ) (F X_lam : ℝ → ℝ≥0 → Ω → ℝ) (δ : ℝ → ℝ),
+      RegimeSDEAssump1 μ σ ∧ RegimeSDEAssump2 σ ∧ RegimeSDEAssump3 μ σ 1 ∧
+      RegimeSDEAssump4 P (fun ω ↦ jumpCount (fun t ↦ J t ω) 1) ∧
+      IsFilteredPreBrownianReal ℱ W P ∧ (∀ ω, Continuous (fun t ↦ W t ω)) ∧
+      Adapted ℱ J ∧ (∀ ω, IsCadlagJumpPath (fun s ↦ J s ω)) ∧
+      (∀ ω, J 0 ω ≠ J 1 ω) ∧ (∀ ω, jumpCount (fun t ↦ J t ω) 1 = 1) ∧
+      IsRegimeSwitchingSDESol ℱ W P μ σ 1 X J ∧
+      (∀ lam ω, Continuous (fun s ↦ F lam s ω)) ∧
+      (∀ lam ω, BoundedVariationOn (fun v : ℝ ↦ F lam v.toNNReal ω) (Icc (0 : ℝ) (1 : ℝ))) ∧
+      (∀ lam ω, IsWongZakaiSDESol μ σ 1 (fun s ↦ J s ω) (fun s ↦ F lam s ω) 1
+        (fun s ↦ X_lam lam s ω)) ∧
+      Tendsto δ atTop (𝓝 0) ∧
+      (∀ q : ℝ, 0 < q → ∃ α > 0,
+        (fun lam : ℝ ↦ P.real {ω | α * δ lam ≤ supNormOn 1 (fun t ↦ F lam t ω - W t ω)}) =o[atTop]
+          (fun lam : ℝ ↦ lam ^ (-q))) ∧
+      (∀ q : ℝ, 0 < q → ∃ γ > 0, ∀ ε : ℝ, 0 < ε →
+        (fun lam : ℝ ↦ P.real {ω | γ * δ lam * lam ^ ε ≤
+          supNormOn 1 (fun t ↦ X_lam lam t ω - X t ω)}) =o[atTop] (fun lam : ℝ ↦ lam ^ (-q))) ∧
+      (∀ᵐ ω ∂P, Tendsto (fun n : ℕ ↦
+        supNormOn 1 (fun t ↦ X_lam ((n : ℝ) + 1) t ω - X t ω)) atTop (𝓝 0)) := by
+  classical
+  obtain ⟨Ω, mΩ, P, hP, ℱ, W, hW, _, hW_cont, _, _⟩ :=
+    exists_locallyBrownianIntegrable_localItoIntegral_self
+  let _ : MeasurableSpace Ω := mΩ
+  have _ : IsProbabilityMeasure P := hP
+  let μ₀ : Bool → ℝ := fun b ↦ if b then 1 else -1
+  let σ₀ : Bool → ℝ := fun b ↦ if b then 2 else 1
+  let μ : Bool → ℝ → ℝ → ℝ := fun b _ _ ↦ μ₀ b
+  let σ : Bool → ℝ → ℝ → ℝ := fun b _ _ ↦ σ₀ b
+  let J : ℝ≥0 → Ω → Bool := fun s _ ↦ if s < (1 / 2 : ℝ≥0) then false else true
+  have h₁ : RegimeSDEAssump1 μ σ := regimeSDEAssump1_const μ₀ σ₀
+  have h₂ : RegimeSDEAssump2 σ :=
+    regimeSDEAssump2_const (σ₀ := σ₀) (v := 1 / 2) (V := 3) (by norm_num) (by norm_num)
+      fun b ↦ by cases b <;> simp [σ₀] <;> norm_num
+  have h₃ : RegimeSDEAssump3 μ σ 1 :=
+    regimeSDEAssump3_const μ₀ (v := 1 / 2) (V := 3) (by norm_num) (by norm_num)
+      (fun b ↦ by cases b <;> simp [σ₀] <;> norm_num) 1
+  have hJ_ad : Adapted ℱ J := fun _ ↦ measurable_const
+  have hJ_path : ∀ ω, IsCadlagJumpPath (fun s ↦ J s ω) :=
+    fun _ ↦ isCadlagJumpPath_singleJump (1 / 2 : ℝ≥0) false true
+  have hJ_ne : ∀ ω, J 0 ω ≠ J 1 ω := fun _ ↦ by simp [J]
+  have hJ_cnt : ∀ ω, jumpCount (fun t ↦ J t ω) 1 = 1 := fun _ ↦
+    jumpCount_singleJump (τ := (1 / 2 : ℝ≥0)) (T := 1) (by norm_num) (by norm_num)
+      Bool.false_ne_true
+  have hN4 : RegimeSDEAssump4 P (fun ω ↦ jumpCount (fun t ↦ J t ω) 1) := by
+    refine ⟨1, zero_lt_one, Asymptotics.IsLittleO.of_bound fun c hc ↦
+      (eventually_ge_atTop 1).mono fun n hn ↦ ?_⟩
+    have hempty : {ω | n < jumpCount (fun t ↦ J t ω) 1} = ∅ := by
+      ext ω; simp [hJ_cnt ω, not_lt.mpr hn]
+    rw [hempty, measureReal_empty, norm_zero]; positivity
+  let D : ℝ≥0 → ℝ := fun t ↦ if t ≤ (1 / 2 : ℝ≥0) then -(t : ℝ) else (t : ℝ) - 1
+  have hD_cont : Continuous D :=
+    continuous_if (fun x hx ↦ by
+      change x ∈ frontier (Iic (1 / 2 : ℝ≥0)) at hx
+      rw [frontier_Iic] at hx; have hx' : x = 1 / 2 := by simpa using hx
+      subst hx'; norm_num)
+      (continuous_neg.comp continuous_subtype_val).continuousOn
+      (NNReal.continuous_coe.sub continuous_const).continuousOn
+  let H : ℝ≥0 → Ω → ℝ := fun s ω ↦ σ (predictableJumpLeftLimit J s ω) (s : ℝ) 0
+  have hH_pred : IsStronglyPredictable ℱ H :=
+    isStronglyPredictable_predictableJumpLeftLimit_comp
+      (fun i ↦ (h₁.sigma_c11 i).isC00HalfPlane) hJ_ad
+      (Measurable.stronglyMeasurable measurable_const)
+  have h1_bi : BrownianIntegrable ℱ P 1 :=
+    (brownianIntegrable_const_iff (P := P)).mpr ⟨stronglyMeasurable_const, memLp_const 1⟩
+  have hH_loc : LocallyBrownianIntegrable ℱ P H := by
+    have hbd : ∀ s ω, ‖H s ω‖ ≤ 3 := fun s ω ↦ by
+      simp only [H, σ, σ₀, Real.norm_eq_abs]; cases predictableJumpLeftLimit J s ω <;> norm_num
+    simpa only [Pi.one_apply, one_mul] using
+      (h1_bi.mul_of_bound hH_pred 3 hbd).locallyBrownianIntegrable
+  let X : ℝ≥0 → Ω → ℝ := fun t ω ↦ 1 + D t + hW.localItoIntegral H t ω
+  have hX_pred : IsStronglyPredictable ℱ X :=
+    (StronglyAdapted.isStronglyPredictable_of_continuous (ℱ := ℱ)
+      (fun _ ↦ stronglyMeasurable_const) fun _ ↦ continuous_const.add hD_cont).add
+      (hW.isStronglyPredictable_localItoIntegral H)
+  have hX_cont : ∀ᵐ ω ∂P, Continuous (fun t ↦ X t ω) :=
+    (hW.ae_continuous_localItoIntegral (Eventually.of_forall hW_cont) hH_loc).mono
+      fun _ hω ↦ (continuous_const.add hD_cont).add hω
+  have hpred_J : ∀ s ω, μ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω) =
+      if s ≤ (1 / 2 : ℝ≥0) then (-1 : ℝ) else 1 := fun s ω ↦ by
+    rw [predictableJumpLeftLimit_eq_jumpLeftLimit (hJ_path ω) s]
+    by_cases hs0 : s = 0
+    · subst hs0; simp [jumpLeftLimit_zero, J, μ, μ₀]
+    · by_cases hs12 : s ≤ (1 / 2 : ℝ≥0)
+      · have hlim : jumpLeftLimit (fun u ↦ J u ω) s = false :=
+          jumpLeftLimit_eq_of_const_on_Ioo (pos_iff_ne_zero.mpr hs0) fun u hu ↦ by
+            simp only [J, hu.2.trans_le hs12, ↓reduceIte]
+        simp only [μ, μ₀, hs12, hlim, Bool.false_eq_true, ↓reduceIte]
+      · have hlim : jumpLeftLimit (fun u ↦ J u ω) s = true :=
+          jumpLeftLimit_eq_of_const_on_Ioo (lt_of_not_ge hs12) fun u hu ↦ by
+            simp only [J, not_lt.mpr hu.1.le, ↓reduceIte]
+        simp only [μ, μ₀, hs12, hlim, ↓reduceIte]
+  have hint_Ioc : ∀ a b : ℝ≥0,
+      IntegrableOn (fun s : ℝ≥0 ↦ if s ≤ (1 / 2 : ℝ≥0) then (-1 : ℝ) else 1) (Ioc a b) nnvolume :=
+    fun a b ↦ (integrableOn_const (C := (1 : ℝ)) (hs := by simp)).mono'
+      ((Measurable.ite measurableSet_Iic measurable_const measurable_const).aestronglyMeasurable)
+      (.of_forall fun _ ↦ by split_ifs <;> norm_num)
+  have hD_int : ∀ t ω, (∫ s in Ioc 0 t,
+      μ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω) ∂nnvolume) = D t := fun t ω ↦ by
+    have hrew : (fun s : ℝ≥0 ↦ μ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω)) =
+        fun s ↦ if s ≤ (1 / 2 : ℝ≥0) then (-1 : ℝ) else 1 := funext (fun s ↦ hpred_J s ω)
+    rw [hrew]
+    by_cases ht : t ≤ (1 / 2 : ℝ≥0)
+    · rw [setIntegral_congr_fun measurableSet_Ioc (g := fun _ ↦ (-1 : ℝ))
+          (fun s hs ↦ by simp only [hs.2.trans ht, ↓reduceIte]),
+        setIntegral_const, Measure.real_def, nnvolume_Ioc, tsub_zero,
+        ENNReal.coe_toReal, smul_eq_mul]
+      simp only [D, ht, ↓reduceIte]; ring
+    · have ht_gt : (1 / 2 : ℝ≥0) < t := lt_of_not_ge ht
+      have hI1 : (∫ s in Ioc (0 : ℝ≥0) (1 / 2 : ℝ≥0),
+          if s ≤ (1 / 2 : ℝ≥0) then (-1 : ℝ) else 1 ∂nnvolume) = -(1 / 2 : ℝ) := by
+        rw [setIntegral_congr_fun measurableSet_Ioc (g := fun _ ↦ (-1 : ℝ))
+          (fun s hs ↦ by simp only [hs.2, ↓reduceIte]), setIntegral_const, Measure.real_def,
+          nnvolume_Ioc, tsub_zero, ENNReal.coe_toReal, smul_eq_mul]; norm_num
+      have hI2 : (∫ s in Ioc (1 / 2 : ℝ≥0) t,
+          if s ≤ (1 / 2 : ℝ≥0) then (-1 : ℝ) else 1 ∂nnvolume) = (t : ℝ) - 1 / 2 := by
+        rw [setIntegral_congr_fun measurableSet_Ioc (g := fun _ ↦ (1 : ℝ))
+          (fun s hs ↦ by simp only [not_le.mpr hs.1, ↓reduceIte]), setIntegral_const,
+          Measure.real_def, nnvolume_Ioc, ENNReal.coe_toReal, NNReal.coe_sub ht_gt.le,
+          smul_eq_mul]; norm_num
+      rw [← Ioc_union_Ioc_eq_Ioc zero_le ht_gt.le, setIntegral_union
+        (Set.disjoint_left.mpr fun s (h1 : s ∈ Ioc _ _) (h2 : s ∈ Ioc _ _) ↦
+          not_lt_of_ge h1.2 h2.1) measurableSet_Ioc (hint_Ioc _ _) (hint_Ioc _ _), hI1, hI2]
+      simp only [D, ht, ↓reduceIte]; ring
+  have hμ_pred : IsStronglyPredictable ℱ
+      (fun s ω ↦ μ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω)) :=
+    isStronglyPredictable_predictableJumpLeftLimit_comp
+      (fun i ↦ h₁.mu_c00 i) hJ_ad hX_pred
+  have hμ_int : ∀ᵐ ω ∂P, ∀ T : ℝ≥0, IntegrableOn
+      (fun s ↦ μ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω)) (Ioc 0 T) nnvolume :=
+    .of_forall fun ω T ↦ by
+      rw [show (fun s ↦ μ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω)) =
+        fun s ↦ if s ≤ (1 / 2 : ℝ≥0) then (-1 : ℝ) else 1 from funext fun s ↦ hpred_J s ω]
+      exact hint_Ioc 0 T
+  have heq_indist : X ≡ᵐ[P] fun t ω ↦
+      X 0 ω + (∫ s in Ioc 0 t, μ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω) ∂nnvolume) +
+        hW.localItoIntegral (fun s ω' ↦ σ (predictableJumpLeftLimit J s ω') (s : ℝ) (X s ω'))
+          t ω := by
+    filter_upwards [hW.localItoIntegral_zero_time_ae_eq (Eventually.of_forall hW_cont) hH_loc]
+      with ω hp0 t
+    have hσ_def : (fun s ω' ↦ σ (predictableJumpLeftLimit J s ω') (s : ℝ) (X s ω')) = H := rfl
+    rw [hD_int, hσ_def]; simp [X, D, hp0]
+  have hX0_ae : ∀ᵐ ω ∂P, X 0 ω = 1 :=
+    (hW.localItoIntegral_zero_time_ae_eq (Eventually.of_forall hW_cont) hH_loc).mono
+      fun ω hp0 ↦ by simp [X, D, hp0]
+  have hX_sol : IsRegimeSwitchingSDESol ℱ W P μ σ 1 X J :=
+    ⟨⟨hW, Eventually.of_forall hW_cont, hX_pred, hX_cont, hμ_pred, hμ_int, hH_loc, heq_indist⟩,
+      hX0_ae⟩
+  let mOf : ℝ → ℕ := fun lam ↦ Nat.ceil (max lam 1)
+  let F : ℝ → ℝ≥0 → Ω → ℝ := fun lam t ω ↦ smoothGridApprox (fun s ↦ W s ω) (mOf lam) t
+  let X_lam : ℝ → ℝ≥0 → Ω → ℝ := fun lam t ω ↦
+    wongZakaiApproxX μ σ 1 (fun s ↦ J s ω) (fun s ↦ F lam s ω) 1 t
+  have hF_cont : ∀ lam ω, Continuous (fun s ↦ F lam s ω) :=
+    fun lam ω ↦ continuous_smoothGridApprox (fun s ↦ W s ω) (mOf lam)
+  have hF_bv : ∀ lam ω,
+      BoundedVariationOn (fun v : ℝ ↦ F lam v.toNNReal ω) (Icc (0 : ℝ) (1 : ℝ)) := fun lam ω ↦
+    (continuousOn_and_bv_of_hasDerivWithinAt_Ici le_rfl zero_le_one
+      (fun r hr ↦ by
+        have hd := hasDerivWithinAt_smoothGridApprox (fun s ↦ W s ω) (mOf lam) r.toNNReal
+        rwa [Real.coe_toNNReal r hr.1] at hd)
+      ((continuous_smoothGridApproxDeriv (fun s ↦ W s ω) (mOf lam)).comp
+        continuous_real_toNNReal).continuousOn).2
+  have hX_lam_sol : ∀ lam ω,
+      IsWongZakaiSDESol μ σ 1 (fun s ↦ J s ω) (fun s ↦ F lam s ω) 1 (fun s ↦ X_lam lam s ω) :=
+    fun lam ω ↦ wongZakaiApproxX_isWongZakaiSDESol_of_hasDerivWithinAt h₁ h₂ 1 (hJ_path ω)
+      (hF_cont lam ω) (continuous_smoothGridApproxDeriv (fun s ↦ W s ω) (mOf lam))
+      (fun t ↦ hasDerivWithinAt_smoothGridApprox (fun s ↦ W s ω) (mOf lam) t) 1
+  let δ : ℝ → ℝ := fun lam ↦ lam ^ (-(1 / 4 : ℝ))
+  have hδ : Tendsto δ atTop (𝓝 0) := by
+    simpa [δ] using tendsto_rpow_neg_atTop (by norm_num : (0 : ℝ) < 1 / 4)
+  have hF_rate : ∀ q : ℝ, 0 < q → ∃ α > 0,
+      (fun lam : ℝ ↦ P.real {ω | α * δ lam ≤ supNormOn 1 (fun t ↦ F lam t ω - W t ω)}) =o[atTop]
+        (fun lam : ℝ ↦ lam ^ (-q)) := by
+    intro q _
+    refine ⟨1, zero_lt_one, Asymptotics.IsBigO.trans_isLittleO
+      (Asymptotics.IsBigO.of_bound 1 ?_)
+      (isLittleO_linear_mul_exp_sqrt (c := (1 / 32 : ℝ)) (by norm_num))⟩
+    filter_upwards [eventually_ge_atTop (1 : ℝ)] with lam hlam
+    have hlam_pos : 0 < lam := zero_lt_one.trans_le hlam
+    let m := mOf lam
+    have hm_pos : 0 < m := Nat.ceil_pos.mpr (lt_of_lt_of_le zero_lt_one (le_max_right _ _))
+    have hm_ge : lam ≤ (m : ℝ) := (le_max_left lam 1).trans (Nat.le_ceil _)
+    have hm_le : (m : ℝ) ≤ lam + 1 := by
+      dsimp only [m, mOf]; rw [max_eq_left hlam]; exact (Nat.ceil_lt_add_one hlam_pos.le).le
+    let r : ℝ := δ lam / 3
+    have hr_pos : 0 < r := div_pos (Real.rpow_pos_of_pos hlam_pos _) (by norm_num)
+    let S : Fin m → Set Ω := fun k ↦ {ω | ∃ t ≤ (1 : ℝ≥0) / (m : ℝ≥0),
+      r < |W (((k : ℝ≥0) / (m : ℝ≥0)) + t) ω - W ((k : ℝ≥0) / (m : ℝ≥0)) ω|}
+    have hinc_union :
+        {ω | 1 * δ lam ≤ supNormOn 1 (fun t ↦ F lam t ω - W t ω)} ⊆
+          {ω | W 0 ω ≠ 0} ∪ ⋃ k : Fin m, S k := by
+      intro ω hω
+      by_cases hW0 : W 0 ω = 0
+      · right; by_contra hno
+        simp only [S, Set.mem_iUnion, Set.mem_ofPred_eq, not_exists, not_and, not_lt] at hno
+        have hsup : supNormOn 1 (fun t ↦ F lam t ω - W t ω) ≤ 2 * r :=
+          supNormOn_le fun t ht ↦ abs_smoothGridApprox_sub_le (fun s ↦ W s ω) hm_pos hW0
+            (fun k hk s hs ↦ hno ⟨k, hk⟩ s hs) ht
+        have h1 : 1 * δ lam ≤ 2 * r := hω.trans hsup
+        dsimp only [r] at h1; linarith [Real.rpow_pos_of_pos hlam_pos (-(1 / 4 : ℝ))]
+      · exact Or.inl hW0
+    have hW0_null : P.real {ω | W 0 ω ≠ 0} = 0 := by
+      rw [Measure.real_def, ae_iff.mp hW.eval_zero_ae_eq_zero]; simp
+    have hinv_m : (0 : ℝ≥0) < (1 : ℝ≥0) / (m : ℝ≥0) := by positivity
+    have hbound_k (k : Fin m) :
+        P.real (S k) ≤ 2 * Real.exp (- ((1 / 32 : ℝ) * lam ^ (1 / 2 : ℝ))) := by
+      refine (measureReal_sup_increment_gt_le_exp hW hW_cont ((k : ℝ≥0) / (m : ℝ≥0))
+        ((1 : ℝ≥0) / (m : ℝ≥0)) hinv_m hr_pos).trans ?_
+      refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (by norm_num)
+      rw [NNReal.coe_div, NNReal.coe_one, NNReal.coe_natCast]
+      have hr_sq : r ^ 2 = (1 / 9 : ℝ) * lam ^ (-(1 / 2 : ℝ)) := by
+        dsimp only [r, δ]
+        rw [div_pow, ← Real.rpow_natCast (lam ^ (-(1 / 4 : ℝ))) 2,
+          ← Real.rpow_mul hlam_pos.le]; ring_nf
+      have hcancel : lam ^ (-(1 / 2 : ℝ)) * lam = lam ^ (1 / 2 : ℝ) := by
+        conv_lhs => rhs; rw [← Real.rpow_one lam]
+        rw [← Real.rpow_add hlam_pos]; ring_nf
+      have hexp : (1 / 32 : ℝ) * lam ^ (1 / 2 : ℝ) ≤ r ^ 2 / (2 * (1 / (m : ℝ))) := by
+        rw [hr_sq]
+        calc (1 / 32 : ℝ) * lam ^ (1 / 2 : ℝ)
+            ≤ (1 / 18 : ℝ) * lam ^ (1 / 2 : ℝ) := by
+              nlinarith [Real.rpow_nonneg hlam_pos.le (1 / 2 : ℝ)]
+          _ = (1 / 9 : ℝ) * lam ^ (-(1 / 2 : ℝ)) / (2 * (1 / lam)) := by
+              rw [← hcancel]; field_simp; ring
+          _ ≤ (1 / 9 : ℝ) * lam ^ (-(1 / 2 : ℝ)) / (2 * (1 / (m : ℝ))) := by gcongr
+      linarith
+    have hfin_sum : P.real (⋃ k : Fin m, S k) ≤ ∑ k : Fin m, P.real (S k) := by
+      simp only [Measure.real_def]
+      rw [← ENNReal.toReal_sum (fun _ _ ↦ measure_ne_top P _)]
+      refine ENNReal.toReal_mono (ENNReal.sum_ne_top.mpr fun _ _ ↦ measure_ne_top P _) ?_
+      simpa only [tsum_fintype] using measure_iUnion_le S
+    have hm_bound : P.real {ω | 1 * δ lam ≤ supNormOn 1 (fun t ↦ F lam t ω - W t ω)} ≤
+        2 * (lam + 1) * Real.exp (- (1 / 32 : ℝ) * lam ^ (1 / 2 : ℝ)) :=
+      calc P.real {ω | 1 * δ lam ≤ supNormOn 1 (fun t ↦ F lam t ω - W t ω)}
+          ≤ P.real {ω | W 0 ω ≠ 0} + P.real (⋃ k : Fin m, S k) :=
+            (measureReal_mono hinc_union).trans (measureReal_union_le _ _)
+        _ ≤ 0 + ∑ _k : Fin m, (2 * Real.exp (- ((1 / 32 : ℝ) * lam ^ (1 / 2 : ℝ)))) :=
+            add_le_add (le_of_eq hW0_null) (hfin_sum.trans (Finset.sum_le_sum fun k _ ↦ hbound_k k))
+        _ ≤ (lam + 1) * (2 * Real.exp (- ((1 / 32 : ℝ) * lam ^ (1 / 2 : ℝ)))) := by
+            rw [zero_add, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+            exact mul_le_mul_of_nonneg_right hm_le (by positivity)
+        _ = 2 * (lam + 1) * Real.exp (- (1 / 32 : ℝ) * lam ^ (1 / 2 : ℝ)) := by ring_nf
+    rw [Real.norm_of_nonneg measureReal_nonneg, Real.norm_of_nonneg (by positivity)]
+    simpa only [one_mul] using hm_bound
+  have hrate := wongZakai_mmsde_sol_convergence_rate 1 h₁ h₂ h₃ hX_sol hJ_ad hJ_path
+    hF_cont 1 hF_bv hX_lam_sol hN4 hF_rate
+  have hseq := wongZakai_mmsde_sol_ae_tendsto_seq 1 h₁ h₂ h₃ hX_sol hJ_ad hJ_path
+    hF_cont 1 hF_bv hX_lam_sol hδ hF_rate (lamSeq := fun n : ℕ ↦ (n : ℝ) + 1)
+    (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds)
+    (((Real.summable_nat_rpow_inv.mpr (by norm_num : (1 : ℝ) < 2)).comp_injective
+      Nat.succ_injective).congr fun n ↦ by
+        simp [Real.rpow_neg (by positivity : (0 : ℝ) ≤ (n : ℝ) + 1)])
+  exact ⟨Ω, mΩ, P, hP, ℱ, W, X, J, μ, σ, F, X_lam, δ,
+    h₁, h₂, h₃, hN4, hW, hW_cont, hJ_ad, hJ_path, hJ_ne, hJ_cnt, hX_sol,
+    hF_cont, hF_bv, hX_lam_sol, hδ, hF_rate, hrate, hseq⟩
 
 end Theorem11AndSection6
 end Papers.arxiv_2101_03250

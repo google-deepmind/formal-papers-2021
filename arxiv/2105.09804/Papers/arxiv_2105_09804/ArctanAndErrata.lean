@@ -24,7 +24,7 @@ import TauCeti.Probability.Distributions.Cauchy.Basic
 Formalization of Corollary 4.1 (``), its Lebesgue null-measurable extension,
 a joint non-vacuity witness, and six counterexamples witnessing intermediate proof-step and remark
 discrepancies in Kazuki Okamura, *"Non-existence of measurable solutions of certain functional
-equations via probabilistic approaches"* (`arXiv:2105.09804v2`). All proofs use standard Lean
+equations via probabilistic approaches"* (`arXiv:2105.09804v1`). All proofs use standard Lean
 axioms.
 
 ## Main declarations
@@ -42,7 +42,7 @@ axioms.
 
 ## Source correspondence
 
-- `compare-fe-submit-v2.tex` (`arXiv:2105.09804v2`): Section 4 (``,
+- `compare-fe-submit-v2.tex` (`arXiv:2105.09804v1`): Section 4 (``,
   lines 278–334) and intermediate proof steps/remarks (lines 121–123, 165–167, 236, 241–244,
   294–296, 306, 317).
 -/

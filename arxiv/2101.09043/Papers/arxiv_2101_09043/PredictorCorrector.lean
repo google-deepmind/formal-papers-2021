@@ -27,10 +27,9 @@ This module formalizes Section 4 of Xuping Zhang and Haimei Huo, *Homotopy Metho
 Eigenvector-Dependent Nonlinear Eigenvalue Problems* (`arXiv:2101.09043v1`), under standard Lean
 axioms:
 
-* Algorithm 1 (`\label{algo1:predictor-corrector-homotopy-method}`): Euler predictor step with
-  `t = 1` landing truncation (`effectiveStepSize`, `predictorStep`), hyperplane normal selection
-  (`correctorNormal`), and nonsingularity of the tangent-bordered Newton corrector Jacobian
-  (`bijective_correctorAugmentedLinearMap_of_surjective`,
+* Algorithm 1: Euler predictor step with `t = 1` landing truncation (`effectiveStepSize`,
+  `predictorStep`), hyperplane normal selection (`correctorNormal`), and nonsingularity of the
+  tangent-bordered Newton corrector Jacobian (`bijective_correctorAugmentedLinearMap_of_surjective`,
   `bijective_correctorAugmentedLinearMap_at_one`).
 * Section 4.2 numerical benchmark discretizations on `[-2, 2]` (`n = 999`) in 1D and `[0, 1]^2`
   (`m = n = 29`) in 2D (`benchmark1D_isIrreducibleStieltjes`,
@@ -52,7 +51,7 @@ axioms:
 ## Source correspondence
 
 * `nonlinear_eigenvalue_problem.tex`:
-  * `\label{algo1:predictor-corrector-homotopy-method}` (Algorithm 1): `PredictorCorrectorState`,
+  * Algorithm 1 (`nonlinear_eigenvalue_problem.tex:1417-1472`): `PredictorCorrectorState`,
     `IsTangentVector`, `effectiveStepSize`, `predictorStep`, `correctorNormal`,
     `correctorAugmentedLinearMap`, `bijective_correctorAugmentedLinearMap_of_surjective`,
     `bijective_correctorAugmentedLinearMap_at_one`
@@ -64,7 +63,7 @@ axioms:
 None.
 -/
 
-@[expose] public section
+public section
 
 open Function
 
@@ -72,9 +71,9 @@ namespace Papers.arxiv_2101_09043
 
 /-! ### 1. Algorithm 1: Predictor-Corrector Path-Following Step -/
 
-/-- State of the predictor-corrector path-following algorithm
-(`\label{algo1:predictor-corrector-homotopy-method}`): current iterate `(x, t)`, oriented tangent
-vector `(xdot, tdot)`, step size `ds`, minimum step size `dsMin`, and orientation sign `ori`. -/
+/-- State of the predictor-corrector path-following algorithm (Algorithm 1): current iterate
+`(x, t)`, oriented tangent vector `(xdot, tdot)`, step size `ds`, minimum step size `dsMin`, and
+orientation sign `ori`. -/
 structure PredictorCorrectorState (E : Type*) where
   /-- Current state component `x_k = (\varphi_k, \lambda_k)`. -/
   x : E
@@ -103,15 +102,26 @@ theorem isTangentVector_iff {E : Type*} [AddCommGroup E] [Module ℝ E]
 
 /-- Effective Euler predictor step size in Algorithm 1: truncated to `(1 - t) / tdot` whenever
 the raw predictor `t + ds * tdot` overshoots `1` with `tdot > 0`. -/
-noncomputable def effectiveStepSize {E : Type*} (st : PredictorCorrectorState E) : ℝ :=
+@[expose] noncomputable def effectiveStepSize {E : Type*} (st : PredictorCorrectorState E) : ℝ :=
   if 1 < st.t + st.ds * st.tdot ∧ 0 < st.tdot then (1 - st.t) / st.tdot else st.ds
 
+theorem effectiveStepSize_def {E : Type*} (st : PredictorCorrectorState E) :
+    effectiveStepSize st =
+      if 1 < st.t + st.ds * st.tdot ∧ 0 < st.tdot then (1 - st.t) / st.tdot else st.ds :=
+  rfl
+
 /-- Euler predictor step
-`(\bar{x}_{k+1}, \bar{t}_{k+1}) = (x_k, t_k) + ds_{eff} (\dot{x}_k, \dot{t}_k)` from Algorithm 1
-(`\label{algo1:predictor-corrector-homotopy-method}`). -/
-noncomputable def predictorStep {E : Type*} [AddCommGroup E] [Module ℝ E]
+`(\bar{x}_{k+1}, \bar{t}_{k+1}) = (x_k, t_k) + ds_{eff} (\dot{x}_k, \dot{t}_k)` from Algorithm 1.
+-/
+@[expose] noncomputable def predictorStep {E : Type*} [AddCommGroup E] [Module ℝ E]
     (st : PredictorCorrectorState E) : E × ℝ :=
   (st.x + effectiveStepSize st • st.xdot, st.t + effectiveStepSize st * st.tdot)
+
+theorem predictorStep_def {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (st : PredictorCorrectorState E) :
+    predictorStep st =
+      (st.x + effectiveStepSize st • st.xdot, st.t + effectiveStepSize st * st.tdot) :=
+  rfl
 
 theorem predictorStep_snd_eq_one_of_gt_one {E : Type*} [AddCommGroup E] [Module ℝ E]
     (st : PredictorCorrectorState E) (hgt : 1 < st.t + st.ds * st.tdot) (htdot : 0 < st.tdot) :
@@ -123,14 +133,19 @@ theorem predictorStep_snd_eq_one_of_gt_one {E : Type*} [AddCommGroup E] [Module 
 
 /-- Hyperplane normal `(v, \tau)` in the Newton corrector step: `(0, 1)` when `\bar{t}_{k+1} = 1`
 and `(\dot{x}_k, \dot{t}_k)` otherwise. -/
-noncomputable def correctorNormal {E : Type*} [Zero E]
+@[expose] noncomputable def correctorNormal {E : Type*} [Zero E]
     (st : PredictorCorrectorState E) (tPred : ℝ) : E × ℝ :=
   if tPred = 1 then (0, 1) else (st.xdot, st.tdot)
+
+theorem correctorNormal_def {E : Type*} [Zero E]
+    (st : PredictorCorrectorState E) (tPred : ℝ) :
+    correctorNormal st tPred = if tPred = 1 then (0, 1) else (st.xdot, st.tdot) :=
+  rfl
 
 /-- Linearized Newton corrector operator
 `(dx, dt) \mapsto (DH(dx, dt), \langle v, dx\rangle + \tau dt)` for the tangent-bordered system
 in Algorithm 1. -/
-noncomputable def correctorAugmentedLinearMap {E : Type*}
+@[expose] noncomputable def correctorAugmentedLinearMap {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (DH : (E × ℝ) →ₗ[ℝ] E) (v : E) (τ : ℝ) : (E × ℝ) →ₗ[ℝ] (E × ℝ) where
   toFun p := (DH p, inner ℝ v p.1 + τ * p.2)
@@ -142,6 +157,13 @@ noncomputable def correctorAugmentedLinearMap {E : Type*}
     ext
     · simp [map_smul]
     · simp [inner_smul_right]; ring
+
+@[simp, grind =]
+theorem correctorAugmentedLinearMap_apply {E : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (DH : (E × ℝ) →ₗ[ℝ] E) (v : E) (τ : ℝ) (p : E × ℝ) :
+    correctorAugmentedLinearMap DH v τ p = (DH p, inner ℝ v p.1 + τ * p.2) :=
+  rfl
 
 /-- **Algorithm 1 corrector nonsingularity**: along a regular homotopy curve (`DH` surjective),
 bordering `DH` by any nonzero tangent vector `(v, \tau) \in \ker DH` yields a bijective linear

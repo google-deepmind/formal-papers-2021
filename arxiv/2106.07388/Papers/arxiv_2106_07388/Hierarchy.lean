@@ -6,7 +6,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maciej Błaszak, "Nonhomogeneous Dispersive
-   Water Waves and Painlev\'{e} equations", arXiv:2106.07388 (v1),
+   Water Waves and Painlev\'{e} equations", arXiv:2106.07388 (v2),
    https://arxiv.org/abs/2106.07388, DOI: https://doi.org/10.46298/ocnmp.7602. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
@@ -29,7 +29,7 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 # Dispersive Water Wave Tri-Hamiltonian Hierarchy and Master Symmetries
 
 Formalization of the Dispersive Water Wave (DWW) soliton hierarchy in Antonowicz–Fordy
-representation (`arXiv:2106.07388v1`, equations `(2.0)`, `(2.2)`, and surrounding definitions):
+representation (`arXiv:2106.07388v2`, equations `(2.0)`, `(2.2)`, and surrounding definitions):
 
 - The DWW partial differential equation `(2.0)` and its linear spectral problem
   $(\partial_x^2 + u + v \lambda)\psi = \lambda^2 \psi$.
@@ -61,7 +61,7 @@ representation (`arXiv:2106.07388v1`, equations `(2.0)`, `(2.2)`, and surroundin
 ## Source correspondence
 
 - `main.tex`, and surrounding
-  hierarchy equations (lines 107–255 of `arXiv:2106.07388v1`).
+  hierarchy equations (lines 107–255 of `arXiv:2106.07388v2`).
 
 ## Formalization Notes
 

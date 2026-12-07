@@ -1,14 +1,16 @@
 # Generalized Symmetries, First Integrals, and Exact Solutions of Chains of Differential Equations
 
-Lean 4 formalization of C. Muriel and M. C. Nucci, *Generalized symmetries, first integrals, and exact solutions of chains of differential equations*, `arXiv:2104.04800v1` (published in *Open Communications in Nonlinear Mathematical Physics*, Volume 1, June 15, 2021, `ocnmp:7360`, DOI `10.46298/ocnmp.7360`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of C. Muriel and M. C. Nucci, *Generalized symmetries, first integrals, and exact solutions of chains of differential equations*, `arXiv:2104.04800v2` (published in *Open Communications in Nonlinear Mathematical Physics*, Volume 1, June 15, 2021, `ocnmp:7360`, DOI `10.46298/ocnmp.7360`).
 
 ## Canonical Carriers
 
-Formalizes `arXiv:2104.04800v1` (`main.tex`) using jet coordinates and trajectory prolongations (`JetPoint`, `jetOf`), `Mathlib` higher derivatives (`iteratedDeriv`) and matrix determinants (`Matrix.det`), and the scalar Riccati solution predicate `ODE.IsRiccatiSolOn` from `PaperLib.Analysis.ODE.Riccati`, along with `TauCeti.Analysis.Calculus.ContDiffZPow`.
+Formalizes `arXiv:2104.04800v2` (`main.tex`) using jet coordinates and trajectory prolongations (`JetPoint`, `jetOf`), `Mathlib` higher derivatives (`iteratedDeriv`) and matrix determinants (`Matrix.det`), and the scalar Riccati solution predicate `ODE.IsRiccatiSolOn` from `PaperLib.Analysis.ODE.Riccati`, along with `TauCeti.Analysis.Calculus.ContDiffZPow`.
 
 ## Formalization Notes
 
-Six minor typographical/algebraic discrepancies in the compiled LaTeX source (`main.tex`, `arXiv:2104.04800v1`) are resolved with compiling counterexamples on genuine jet/solution carriers and proved repaired statements in [Errata.lean](Papers/arxiv_2104_04800/Errata.lean):
+Six minor typographical/algebraic discrepancies in the compiled LaTeX source (`main.tex`, `arXiv:2104.04800v2`) are resolved with compiling counterexamples on genuine jet/solution carriers and proved repaired statements in [Errata.lean](Papers/arxiv_2104_04800/Errata.lean):
 
 1. **Section 4, Cramer's rule, `C_1` scaling, and Eq. (41) polynomial notation (`main.tex:505, 528, 541`, following Eq. (36) and Eq. (39) in Theorem 3)**: Cramer's rule on $\mathcal{N}_{n-1}$ yields $S_{n-1}(t)\,P_{n-1} = \sigma_n\,P_0$ with $\sigma_n = (-1)^{(n-2)(n-1)/2}$ (so $\sigma_3 = \sigma_4 = -1$), whereas `main.tex:505` prints $P_{n-1}|_\Delta = P_0 / S_{n-1}$ without $\sigma_n$, and `main.tex:528` writes $C_1 := \sigma_n (n-1)!\, c_{(n;1)}$ without the $m$-th power needed when $m \neq 1$. In addition, Eq. (41) (`main.tex:541`) has a minor typographical exponent slip printing $C_2 t^{n-1}$ instead of $C_2 t^{n-2}$ (and writes $C_i \in \mathbb{R}$ for $1 \leq r \leq n$), which is repaired as $T_{n-1}(t) = t^{n-1} + \sum_{r=2}^{n} C_r t^{n-r}$ in `genPolyT`. Repaired and verified in `erratum6_section4_cramer_sign_counterexample`, `erratum6_section4_cramer_sign_repaired`, `genPolyT`, `theorem3_solution_representation`, `theorem3_solution_representation_genPolyT`, and `theorem3_solution_representation_int`.
 2. **Section 5.2, Table 2 (rows $n = 3$ and $n = 4$, `main.tex:684, 688`)**: Integrating $T_2$ and $T_3$ gives $6\int T_2 = 2 t^3 + 3 C_2 t^2 + 6 C_3 t$ (so $n = 3$ has $2 t^3$ instead of $t^3$) and $12\int T_3 = 3 t^4 + 4 C_2 t^3 + 6 C_3 t^2 + 12 C_4 t$ with numerator $12\,T_3(t)$ (instead of $4! = 24$ and $t^4$). Repaired in `erratum1_table2_riccati_n3_counterexample`, `erratum1_table2_riccati_n3_repaired`, `erratum1_table2_riccati_n4_counterexample`, `erratum1_table2_riccati_n4_repaired`, and `table2_riccati_general_solutions`.
@@ -43,7 +45,7 @@ In addition, implicit domain and non-degeneracy hypotheses from `main.tex:303-77
 - **Authors / Creators**: C. Muriel, M. C. Nucci
 - **Copyright Notice**: `© The author(s). Distributed under a Creative Commons Attribution 4.0 International License` (Copyright © 2021 C. Muriel, M. C. Nucci).
 - **Source Links**:
-  - arXiv: https://arxiv.org/abs/2104.04800 (`arXiv:2104.04800v1`)
+  - arXiv: https://arxiv.org/abs/2104.04800 (`arXiv:2104.04800v2`)
   - Journal / DOI: *Open Communications in Nonlinear Mathematical Physics*, Volume 1 (June 15, 2021), `ocnmp:7360`, https://doi.org/10.46298/ocnmp.7360
 - **License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`), summary at https://creativecommons.org/licenses/by/4.0/, full legal code at https://creativecommons.org/licenses/by/4.0/legalcode.
 - **Disclaimer of Warranties**: The source work and this adaptation are provided as-is without warranties or representations of any kind (see Section 5 of the CC BY 4.0 Legal Code at https://creativecommons.org/licenses/by/4.0/legalcode).

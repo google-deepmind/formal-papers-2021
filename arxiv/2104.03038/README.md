@@ -1,5 +1,7 @@
 # Simplicial and Combinatorial Versions of Higher Symmetric Topological Complexity
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Amit Kumar Paul and Debasis Sen, *"Simplicial and combinatorial versions of higher symmetric topological complexity"* (`arXiv:2104.03038v1`).
 
 ## Source & Attribution

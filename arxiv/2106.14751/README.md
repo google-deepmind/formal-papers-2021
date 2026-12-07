@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2106.14751`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 **Title:** *A New Approach to Bell and poly-Bell Numbers and Polynomials*
 **Authors:** Dae San Kim, Dmitry V. Dolgy, Hye-Kyung Kim, Hyunseok Lee, and Taekyun Kim (2021)
 **Source:** [https://arxiv.org/abs/2106.14751v1](https://arxiv.org/abs/2106.14751v1) (`arXiv:2106.14751v1`)

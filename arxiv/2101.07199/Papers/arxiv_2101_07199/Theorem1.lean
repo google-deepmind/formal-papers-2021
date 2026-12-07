@@ -33,7 +33,7 @@ All proofs use standard Lean axioms only.
 
 ## Source correspondence
 
-- `main.tex` (arXiv:2101.07199v1):
+- `main.tex` (arXiv:2101.07199v3):
   - Theorem 1 (`main.tex:199-340`), Corollary 2 (`main.tex:348-355`).
 -/
 

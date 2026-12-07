@@ -19,7 +19,7 @@ import Mathlib.MeasureTheory.Measure.Regular
 
 This module formalizes the tangent-measure and approximate-tangent-plane equivalences of Section 4
 (`\label{APPtan}`, lines 545–595) of Pertti Mattila's *Parabolic rectifiability, tangent planes and
-tangent measures* (`arXiv:2103.16401v2`):
+tangent measures* (`arXiv:2103.16401v4`):
 
 1. **Equivalence of `(2) ↔ (3) ↔ (4) ↔ (5)` in Theorem 1.1 (`\label{main}`, lines 547–563)**:
    for any $\mathcal{H}^m$-null-measurable set $E \subseteq \mathbb{P}^n$ with
@@ -32,7 +32,7 @@ tangent measures* (`arXiv:2103.16401v2`):
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2103.16401v2`, Section 4 `\label{APPtan}`):
+* `main.tex` (`arXiv:2103.16401v4`, Section 4 `\label{APPtan}`):
   * Proof of `(2) ↔ (3) ↔ (4) ↔ (5)` in Theorem 1.1 (lines 547–563):
     `ParabolicSpace.isLGRectifiable_iff_ae_hasParabolicApproxTangentPlaneAt`,
     `ParabolicSpace.isLGRectifiable_iff_ae_isFlatMeasure_ray`,

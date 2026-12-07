@@ -29,7 +29,7 @@ import Mathlib.MeasureTheory.Measure.WithDensity
 
 This module formalizes the three continuous-tail examples from Section 3 of
 Thierry Huillet and Martin Möhle, *Asymptotic genealogies for a class of generalized Wright–Fisher
-models* (`arXiv:2106.10939v1`):
+models* (`arXiv:2106.10939v2`):
 
 1. **Example 1 (`\label{pareto}`, Pareto distribution)**: canonical `paretoMeasure 1 α` model,
    exact power moments $\mathbb{E}[X^p] = \alpha / (\alpha - p)$ ($p < \alpha$), $\ell^*(x) =
@@ -63,7 +63,7 @@ All declarations below belong to namespace `Papers.arxiv_2106_10939`:
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2106.10939v1`), Section 3 (`\label{examples}`,
+* `main.tex` (`arXiv:2106.10939v2`), Section 3 (`\label{examples}`,
   Example 1 lines 551–594, Example 2 lines 598–626, Example 6 lines 719–724).
 
 ## Formalization notes

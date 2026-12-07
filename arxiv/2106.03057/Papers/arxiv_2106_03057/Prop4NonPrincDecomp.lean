@@ -30,8 +30,8 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 This module formalizes the outer factorization, multiplicative/Euler-product coefficient bounds,
 and hyperbola-plus-character decomposition (`nonPrincipalErrSum_le_outer`,
 `nonPrincipalInnerSum_norm_le`) for the non-principal off-diagonal exponential-sum remainder in
-Proposition 3.4 (``) of Peng Gao's paper *Sharp lower bounds for moments of
-$\zeta'(\rho)$* (`arXiv:2106.03057`, `BoundsDerZetafcn.tex`, Section 3.2), under standard Lean
+Proposition 3.4 of Peng Gao's paper *Sharp lower bounds for moments of
+$\zeta'(\rho)$* (`arXiv:2106.03057v1`, `BoundsDerZetafcn.tex`, Subsection 3.7), under standard Lean
 axioms.
 -/
 

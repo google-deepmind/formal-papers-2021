@@ -24,7 +24,7 @@ dimensional and dimensionless variables, the exact mean-curvature surface-tensio
 explicit second-derivative form, dimensionless coordinate and field scaling equivalences, concrete
 counterexamples documenting sign and anisotropy misprints in the printed surface-tension formulas,
 and right-neighborhood asymptotic Taylor remainder bounds across all parameter regimes of
-`arXiv:2108.11150v1` (Anna Karczewska and Piotr Rozmej, *Boussinesq's equations for
+`arXiv:2108.11150v3` (Anna Karczewska and Piotr Rozmej, *Boussinesq's equations for
 (2+1)-dimensional surface gravity waves in an ideal fluid model*).
 
 ## Main declarations

@@ -18,7 +18,7 @@ import TauCeti.Geometry.Euclidean.Volume.Measure
 
 This module formalizes Example 8.5 (`\label{ex2}`, lines 1154–1169) of Section 8
 (`\label{example}`) in Pertti Mattila's *Parabolic rectifiability, tangent planes and tangent
-measures* (`arXiv:2103.16401v2`):
+measures* (`arXiv:2103.16401v4`):
 
 * `ParabolicSpace.exists_compact_horizontallyParabolicRectifiable_lipschitzGraph_uncountable_t`:
   for $1 \le m \le n$, there exists a compact horizontally parabolic $m$-rectifiable horizontal

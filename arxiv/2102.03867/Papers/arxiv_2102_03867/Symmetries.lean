@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jeffrey B. Remmel and
    Sittipong Thamrongpairoj, "Positional Marked Patterns in Permutations",
-   arXiv:2102.03867 (v1), https://arxiv.org/abs/2102.03867 (DOI: 10.46298/dmtcs.7171).
+   arXiv:2102.03867 (v4), https://arxiv.org/abs/2102.03867 (DOI: 10.46298/dmtcs.7171).
    Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -20,7 +20,7 @@ Dihedral symmetries (`MarkedPattern.reverse`, `complement`, `revComplement`, `in
 `Perm (Fin n)` transport lemmas (`permRotate90` and `pmpCount` invariance), compatible
 `MulAction (DihedralGroup 4)` actions on `MarkedPattern` and `Equiv.Perm (Fin n)` (scoped inside
 `Papers.«arxiv-2102.03867»`), Lemma 7 (`MarkedPattern.isPmpWilfEquivalent_of_mem_orbit`), and the
-length-3 and length-4 orbit reductions for positional marked patterns (`arXiv:2102.03867v1`).
+length-3 and length-4 orbit reductions for positional marked patterns (`arXiv:2102.03867v4`).
 
 ## Main declarations
 
@@ -42,7 +42,7 @@ length-3 and length-4 orbit reductions for positional marked patterns (`arXiv:21
 
 Corresponds to Section 2 (diagram symmetry and Lemma 7 `\label{sym}`), Section 3.2
 (`1\underline{3}2` and `13\underline{2}`), Section 4.2 (`\underline{2}134` and
-`12\underline{4}3`), and Section 3 (`\label{4replen3}`) of `arXiv:2102.03867v1`
+`12\underline{4}3`), and Section 3 (`\label{4replen3}`) of `arXiv:2102.03867v4`
 (`pmp.tex`).
 
 ## Formalization notes

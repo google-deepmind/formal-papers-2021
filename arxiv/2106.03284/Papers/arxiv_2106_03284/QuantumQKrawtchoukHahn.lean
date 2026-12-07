@@ -19,7 +19,7 @@ import PaperLib.Analysis.QCalculus.QGauss
 
 Formalization under standard Lean axioms of quantum `q`-Krawtchouk (`0 < q < 1`, `(q ^ N)⁻¹ < p`)
 and `q`-Hahn (`0 < q < 1`, `0 < a, b < 1`) from Ryu Sasaki, *Exactly solvable discrete time birth
-and death processes*, `arXiv:2106.03284v2`. Pole-free `qHahnDNorm` removes the `0 / 0` singularity
+and death processes*, `arXiv:2106.03284v1`. Pole-free `qHahnDNorm` removes the `0 / 0` singularity
 at `n = 0, a * b = q` and agrees with the standard formula when `a * b ≠ q` (`qHahnDNorm_sq_eq`).
 -/
 

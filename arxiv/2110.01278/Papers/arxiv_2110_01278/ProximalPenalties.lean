@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marie Roald, Carla Schenker, Vince D.
    Calhoun, Tülay Adalı, Rasmus Bro, Jeremy E. Cohen, Evrim Acar, "An AO-ADMM approach to
-   constraining PARAFAC2 on all modes", arXiv:2110.01278 (v1), https://arxiv.org/abs/2110.01278,
+   constraining PARAFAC2 on all modes", arXiv:2110.01278 (v3), https://arxiv.org/abs/2110.01278,
    DOI: https://doi.org/10.1137/21M1450033. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -53,13 +53,13 @@ regularization, discrete total variation, unimodality, and non-negative unimodal
 
 ## Source correspondence
 
-`arXiv:2110.01278v1` (`main.tex`):
+`arXiv:2110.01278v3` (`main.tex`):
 * ``, `` (lines 422–444): `nonnegCone` through
   `exists_nonunique_moreauYosidaResolvent_unimodalSet`.
 
 ## Formalization Notes
 
-In `arXiv:2110.01278v1`, Table 2 (``, `main.tex:435`), the unit-step proximal
+In `arXiv:2110.01278v3`, Table 2 (``, `main.tex:435`), the unit-step proximal
 operator of the graph Laplacian penalty `xᵀ L x` under Equation (17) (``,
 `main.tex:224`) is printed as `(L + 0.5 I)⁻¹ x`, omitting the numerator factor `0.5` from
 `2 L y + (y - x) = 0`. It is repaired here to

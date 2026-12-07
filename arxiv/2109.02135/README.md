@@ -1,13 +1,15 @@
-# On the Sector Counting Lemma (`arXiv:2109.02135v1`)
+# On the Sector Counting Lemma (`arXiv:2109.02135v3`)
 
-Lean 4 formalization of Zhituo Wang, *"On the sector counting lemma"* (`arXiv:2109.02135v1`,
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Zhituo Wang, *"On the sector counting lemma"* (`arXiv:2109.02135v3`,
 *Letters in Mathematical Physics* 111, 128, 2021), proved under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
 This document records statement discrepancies identified while formalizing Zhituo Wang, *"On the
-sector counting lemma"* (`LMPrevised1.tex`, `arXiv:2109.02135v1`,
+sector counting lemma"* (`LMPrevised1.tex`, `arXiv:2109.02135v3`,
 *Letters in Mathematical Physics* 111, 128, 2021). Every counterexample and disproof theorem cited
 below compiles under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in
 `namespace Papers.arxiv_2109_02135` and is paired with a public standing-hypothesis non-vacuity
@@ -65,7 +67,7 @@ theorem.
 
 ---
 
-### 2. Refuted Key Results
+### 2. Counterexamples to Compiled Statements
 
 ### 2.1 Lemma 3.1 (`LMPrevised1.tex:372`, lines 372–382)
 
@@ -92,6 +94,9 @@ theorem.
   - Standing-hypothesis non-vacuity:
     `Papers.arxiv_2109_02135.oscillatorySymmetric_standing_hypotheses` and
     `Papers.arxiv_2109_02135.oscillatoryAsymmetric_standing_hypotheses`.
+  - Downstream results not formalized: Remark 3.2's narrative concave analogue
+    (`LMPrevised1.tex:390`), while Lemma 4.2, Lemma 4.3, and Theorem 4.1 are independently
+    negated below.
 
 ### 2.2 Lemma 4.2 (`LMPrevised1.tex:439`, lines 439–487)
 
@@ -119,6 +124,8 @@ theorem.
   - Standing-hypothesis non-vacuity:
     `Papers.arxiv_2109_02135.oscillatorySymmetric_standing_hypotheses` and
     `Papers.arxiv_2109_02135.oscillatoryAsymmetric_standing_hypotheses`.
+  - Downstream results not formalized: none (its downstream consequences Lemma 4.3, Proposition 4.1,
+    and Theorem 4.1 are also directly negated below).
 
 ### 2.3 Lemma 4.3 (`LMPrevised1.tex:490`, lines 490–503)
 
@@ -143,6 +150,8 @@ theorem.
     `Papers.arxiv_2109_02135.not_main3`.
   - Standing-hypothesis non-vacuity:
     `Papers.arxiv_2109_02135.oscillatorySymmetric_standing_hypotheses`.
+  - Downstream results not formalized: none (Proposition 4.1 and Theorem 4.1 are directly negated
+    below).
 
 ### 2.4 Proposition 4.1 (`LMPrevised1.tex:524`, lines 524–533)
 
@@ -171,6 +180,9 @@ theorem.
   - `Papers.arxiv_2109_02135.not_pro2a`.
   - Standing-hypothesis non-vacuity:
     `Papers.arxiv_2109_02135.circleFermiCurve_standing_hypotheses`.
+  - Downstream results not formalized: none (Theorem 4.1 is directly negated below, while the
+    single-box $n = 4$ case of Example 4.1 is proved in
+    `Papers.arxiv_2109_02135.example4_1_box_bound`).
 
 ### 2.5 Theorem 4.1 (`LMPrevised1.tex:544`, lines 544–556)
 
@@ -193,6 +205,7 @@ theorem.
   - `Papers.arxiv_2109_02135.not_pro2`.
   - Standing-hypothesis non-vacuity:
     `Papers.arxiv_2109_02135.tripodFermiCurve_standing_hypotheses`.
+  - Downstream results not formalized: none.
 
 ### 2.6 Theorem 4.2 (`LMPrevised1.tex:565`, lines 565–576) and Example 4.2 (`LMPrevised1.tex:577`, lines 577–583)
 
@@ -225,13 +238,14 @@ theorem.
     `Papers.arxiv_2109_02135.not_example4_2`.
   - Standing-hypothesis non-vacuity:
     `Papers.arxiv_2109_02135.twoScale_standing_hypotheses`.
+  - Downstream results not formalized: none.
 
 ## Source & Attribution
 
 - **Title**: *On the sector counting lemma*
 - **Author(s)**: Zhituo Wang
 - **Copyright**: Copyright © 2021 Zhituo Wang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.02135 (`arXiv:2109.02135v1`); DOI: https://doi.org/10.1007/s11005-021-01463-5; Letters in Mathematical Physics
+- **Source**: https://arxiv.org/abs/2109.02135 (`arXiv:2109.02135v3`); DOI: https://doi.org/10.1007/s11005-021-01463-5; Letters in Mathematical Physics
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -267,59 +281,13 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`).
     as stated via counterexample and paired with sharp `ε`-scaled Euclidean box preimage packing
     theorems (`encard_preimage_inter_weaklySeparated_le`,
     `ncard_preimage_inter_weaklySeparated_le`); see `## Formalization Notes`.
-- **Refuted key results**:
+- **Counterexamples to compiled statements**:
   - Seven compiled claims in Sections 3 and 4 (Lemma 3.1, Lemma 4.2, Lemma 4.3, Proposition 4.1,
     Theorem 4.1, Theorem 4.2, and Example 4.2) do not hold under all standing and local hypotheses
-    of `LMPrevised1.tex` (`arXiv:2109.02135v1`). Each is formally refuted under standard Lean axioms
-    alongside a public standing-hypothesis non-vacuity theorem; see `## Refuted Key Results` below
-    and `## Formalization Notes`. Section 5 (`LMPrevised1.tex:584-592`) is narrative perspective
-    prose with no separate mathematical theorem statements.
-
-## Refuted Key Results
-
-- **Lemma 3.1 (LMPrevised1.tex:372, arXiv:2109.02135v1)**:
-  Refuted by `Papers.arxiv_2109_02135.not_main1`,
-  `Papers.arxiv_2109_02135.not_main1_quasiSymmetric`, and
-  `Papers.arxiv_2109_02135.not_main1_quasiAsymmetric` (standing-hypothesis non-vacuity:
-  `Papers.arxiv_2109_02135.oscillatorySymmetric_standing_hypotheses`,
-  `Papers.arxiv_2109_02135.oscillatoryAsymmetric_standing_hypotheses`); documented in `## Formalization Notes`.
-  Downstream results not formalized (depend on refuted Lemma 3.1): Remark 3.2's narrative concave
-  analogue (LMPrevised1.tex:390), while Lemma 4.2, Lemma 4.3, and Theorem 4.1 are independently
-  refuted below.
-- **Lemma 4.2 (LMPrevised1.tex:439, arXiv:2109.02135v1)**:
-  Refuted by `Papers.arxiv_2109_02135.not_sec2b`,
-  `Papers.arxiv_2109_02135.not_sec2b_quasiSymmetric`, and
-  `Papers.arxiv_2109_02135.not_sec2b_quasiAsymmetric` (standing-hypothesis non-vacuity:
-  `Papers.arxiv_2109_02135.oscillatorySymmetric_standing_hypotheses`,
-  `Papers.arxiv_2109_02135.oscillatoryAsymmetric_standing_hypotheses`); documented in `## Formalization Notes`.
-  Downstream results not formalized (depend on refuted Lemma 4.2): none (its downstream
-  consequences Lemma 4.3, Proposition 4.1, and Theorem 4.1 are also directly refuted).
-- **Lemma 4.3 (LMPrevised1.tex:490, arXiv:2109.02135v1)**:
-  Refuted by `Papers.arxiv_2109_02135.not_main3` and
-  `Papers.arxiv_2109_02135.not_main3_separatedProdSet` (standing-hypothesis non-vacuity:
-  `Papers.arxiv_2109_02135.oscillatorySymmetric_standing_hypotheses`); documented in `## Formalization Notes`.
-  Downstream results not formalized (depend on refuted Lemma 4.3): none (Proposition 4.1 and
-  Theorem 4.1 are directly refuted).
-- **Proposition 4.1 (LMPrevised1.tex:524, arXiv:2109.02135v1)**:
-  Refuted by `Papers.arxiv_2109_02135.not_pro2a` (standing-hypothesis non-vacuity:
-  `Papers.arxiv_2109_02135.circleFermiCurve_standing_hypotheses`); documented in `## Formalization Notes`.
-  Downstream results not formalized (depend on refuted Proposition 4.1): none (Theorem 4.1 is
-  directly refuted, while the single-box $n = 4$ case of Example 4.1 is proved in
-  `Papers.arxiv_2109_02135.example4_1_box_bound`).
-- **Theorem 4.1 (LMPrevised1.tex:544, arXiv:2109.02135v1)**:
-  Refuted by `Papers.arxiv_2109_02135.not_pro2` (standing-hypothesis non-vacuity:
-  `Papers.arxiv_2109_02135.tripodFermiCurve_standing_hypotheses`); documented in `## Formalization Notes`.
-  Downstream results not formalized (depend on refuted Theorem 4.1): none.
-- **Theorem 4.2 (LMPrevised1.tex:565, arXiv:2109.02135v1)**:
-  Refuted by `Papers.arxiv_2109_02135.not_pro3` and
-  `Papers.arxiv_2109_02135.not_pro3_collarShell` (standing-hypothesis non-vacuity:
-  `Papers.arxiv_2109_02135.twoScale_standing_hypotheses`); documented in `## Formalization Notes`.
-  Downstream results not formalized (depend on refuted Theorem 4.2): none (Example 4.2 is also
-  directly refuted below).
-- **Example 4.2 (LMPrevised1.tex:577, arXiv:2109.02135v1)**:
-  Refuted by `Papers.arxiv_2109_02135.not_example4_2` (standing-hypothesis non-vacuity:
-  `Papers.arxiv_2109_02135.twoScale_standing_hypotheses`); documented in `## Formalization Notes`.
-  Downstream results not formalized (depend on refuted Example 4.2): none.
+    of `LMPrevised1.tex` (`arXiv:2109.02135v3`). Each is formally negated under standard Lean axioms
+    alongside a public standing-hypothesis non-vacuity theorem; see `## Formalization Notes`.
+    Section 5 (`LMPrevised1.tex:584-592`) is narrative perspective prose with no separate
+    mathematical theorem statements.
 
 ## Module Structure
 

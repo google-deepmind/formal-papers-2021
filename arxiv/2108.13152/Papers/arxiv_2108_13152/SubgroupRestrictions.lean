@@ -23,7 +23,7 @@ import Mathlib.Tactic.Group
 
 This module formalizes the structural subgroup-restriction results from Reemon Spector,
 *"On the Smallest Non-trivial Action of $\mathrm{SAut}(F_n)$ for Small $n$"*
-(`arXiv:2108.13152v1`, `main.tex`, lines 155–209), together with
+(`arXiv:2108.13152v2`, `main.tex`, lines 155–209), together with
 reusable permutation-reduction and mod-$2$ factorization lemmas, all proved unconditionally under
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pierre Baudot, "On Information Links",
-   arXiv:2103.02002 (v1), https://arxiv.org/abs/2103.02002, DOI:
+   arXiv:2103.02002 (v3), https://arxiv.org/abs/2103.02002, DOI:
    https://doi.org/10.1007/978-3-030-80209-7_68. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -18,7 +18,7 @@ Formalization of the 10-element full-simplex minimizer finset, repaired uniquene
 chiral 4-Brunnian parity laws under subtuple (and single-pair) independence, explicit 16-state
 atomic probability tables, the 64 marginal equations from Figure 2 and the proof of Theorem 3.2,
 and the complete 16-conjunct `(H, I, G, J)` profile from Section 3 (Theorem 3.2, Figure 2, and
-line 184) of Pierre Baudot, *On Information Links* (`arXiv:2103.02002v1`), proved under standard
+line 184) of Pierre Baudot, *On Information Links* (`arXiv:2103.02002v3`), proved under standard
 Lean axioms.
 
 ## Main declarations

@@ -26,7 +26,7 @@ import Papers.arxiv_2109_14043.Section3Basic
 
 This module formalizes the second half of Section 3 ("Locally nilpotent submodules") of
 John A. Beachy and Mauricio Medina-Bárcenas, *"The nilpotency of the prime radical of a Goldie
-module"* (`arXiv:2109.14043v1`), proved under standard Lean axioms:
+module"* (`arXiv:2109.14043v2`), proved under standard Lean axioms:
 
 1. **Prime radical, Noetherian case, and `ZMod (p ^ n)` (Corollaries 3.13–3.14, Example 3.15)**:
    `isFullyInvariant_primeRadical`, `isSemiprimeSubmodule_primeRadical`,

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tianxiong Wang, Mihai-Alin Badiu, Gaojie
    Chen, Justin P. Coon, "Performance Analysis of IOS-Assisted NOMA System with Channel
-   Correlation and Phase Errors", arXiv:2112.11512 (v1), https://arxiv.org/abs/2112.11512.
+   Correlation and Phase Errors", arXiv:2112.11512 (v2), https://arxiv.org/abs/2112.11512.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import TauCeti.Probability.Distributions.Exponential.Basic
 # Asymptotic Rate Equivalence $R_t \sim R_t^*$ under Uniform Phase Errors ($\epsilon_t = 0$)
 
 Formalization under standard Lean axioms of the Remark 6 / Appendix F erratum counterexample for
-Wang, Badiu, Chen, and Coon (`arXiv:2112.11512v1`): even when phase errors are uniformly
+Wang, Badiu, Chen, and Coon (`arXiv:2112.11512v2`): even when phase errors are uniformly
 distributed over $[-\pi, \pi)$ ($\epsilon_t = 0$, `uniformSinglePhaseMeasure`), where the
 Appendix F relative-variance condition $\mathrm{Var}[H_t]/\mathbb{E}[H_t]^2 \to 0$ fails and the
 additive Jensen gap $R_t^* - R_t$ remains bounded away from $0$, the asymptotic ratio equivalence

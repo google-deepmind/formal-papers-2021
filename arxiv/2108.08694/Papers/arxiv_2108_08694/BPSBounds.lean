@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Emir Syahreza Fadhilla, Bobby Eka Gunara,
    Ardian Nata Atmaja, "BPS Skyrmions of Generalized Skyrme Model In Higher Dimensions",
-   arXiv:2108.08694 (v1), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
+   arXiv:2108.08694 (v3), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -49,7 +49,7 @@ import Mathlib.Topology.Order.ProjIcc
 /-!
 # BPS Energy Bounds, Sum-of-Squares Decomposition, and Self-Duality
 
-Formalization of Section 3.1 (eq. (238)–(301)) of `arXiv:2108.08694v1` (Fadhilla–Gunara–Atmaja)
+Formalization of Section 3.1 (eq. (238)–(301)) of `arXiv:2108.08694v3` (Fadhilla–Gunara–Atmaja)
 under standard Lean axioms:
 
 * **First submodel BPS bound** (eq. (238)–(246)): pointwise square completion on the strain tensor
@@ -1033,7 +1033,7 @@ theorem secondSubmodel_selfDual_dim_two (lam : Fin 2 → ℝ) {σ : ℝ} (hσ : 
           _ = σ * (σ * lam 1 + lam 0) := by ring
       rw [hmul, add_comm (σ * lam 1) (lam 0), h01, mul_zero]
 
-/-- **Hedgehog self-duality rigidity theorem** (footnote 3 of `arXiv:2108.08694v1`):
+/-- **Hedgehog self-duality rigidity theorem** (footnote 3 of `arXiv:2108.08694v3`):
 for `2 ≤ k` (`d = 2 * k ≥ 4`), if `sinDivR ≠ 0` and all entries of
 `hedgehogStrainEigenvaluesEven k w xiDeriv sinDivR` are equal, then `∀ i : Fin k, w i ^ 2 = 1`,
 `|∏ i : Fin k, (w i : ℝ)| = 1`, and `xiDeriv ^ 2 = sinDivR ^ 2`. -/

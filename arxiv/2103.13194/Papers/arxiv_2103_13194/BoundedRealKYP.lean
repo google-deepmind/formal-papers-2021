@@ -29,7 +29,7 @@ This module proves the general multi-input multi-output (MIMO) Bounded Real Lemm
 (`exists_isBoundedRealLureSolution`) for minimal, Hurwitz-stable, bounded-real LTI systems
 `(A, B, C, D)` from Section 3 (*Contractivity preserving model reduction*) of Tobias Breiten and
 Benjamin Unger, *Passivity preserving model reduction via spectral factorization*
-(`arXiv:2103.13194v1`), proved under standard Lean axioms (`propext`, `Classical.choice`,
+(`arXiv:2103.13194v3`), proved under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`).
 -/
 

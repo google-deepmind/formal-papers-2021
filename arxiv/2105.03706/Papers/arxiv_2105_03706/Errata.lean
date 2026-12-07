@@ -21,7 +21,7 @@ import Papers.arxiv_2105_03706.BoseChowla
 This module formalizes concrete, family-level, and asymptotic counterexamples documenting two
 statement discrepancies in `arXiv:2105.03706v2`:
 
-1. **Overlapping positive and negative terms in `\eqref{eq: unique differences}`**:
+1. **Overlapping positive and negative terms in (2.1)**:
    For an additive $B_k[1]$ set $A \subset \mathbb{Z}$, pairs of tuples
    $(a, b) \in A^{\lceil k/2 \rceil} \times A^{\lfloor k/2 \rfloor}$ with
    $\sum a_i - \sum b_j = c$ need not be unique up to rearranging when positive and negative
@@ -30,14 +30,14 @@ statement discrepancies in `arXiv:2105.03706v2`:
    We exhibit concrete non-degenerate witnesses (`{1, 2, 4}` for $k = 2$, even up to unordered
    multisets in `Sym ℤ 2`; and `{1, 2, 5}` for $k = 3$ at $c = 1$) as well as arbitrarily large
    prime-power Bose–Chowla $B_k[1]$ sets for every $k \ge 2$.
-2. **Asymptotic variable in the variance lower bound (`\label{variance upper bound}`)**:
+2. **Asymptotic variable in the variance lower bound (Theorem 2.3)**:
    In `main.tex` (lines 178–187), the `o(1)` error term must be taken as $|A| \to \infty$ rather
    than as $n \to \infty$ for fixed $A \subseteq \{1, \dots, n\}$; taking $n \to \infty$ alone is
    refuted on non-degenerate (`0 < intVariance A`) $B_2[1]$ sets via `A = {1, 2}` for all `n ≥ 2`.
 
 ## Main declarations
 
-All declarations below live in `Papers.«arxiv-2105.03706»`:
+All declarations below live in `Papers.arxiv_2105_03706`:
 
 * `sidonDiffCounterexampleEven`, `sidonDiffCounterexampleEven_def`,
   `counterexample_diff_fiber_even`: concrete $B_2[1]$ witness `{1, 2, 4} ⊆ {1, ..., 4}`
@@ -54,21 +54,19 @@ All declarations below live in `Papers.«arxiv-2105.03706»`:
 
 ## Source correspondence
 
-* Section 2 (`\label{sec upper bound}`), `\label{eq: unique differences}` (`main.tex`, lines
-  155–159, 192, 312–314): `sidonDiffCounterexampleEven`, `counterexample_diff_fiber_even`,
-  `sidonDiffCounterexampleOdd`, `counterexample_diff_fiber_odd`,
+* Section 2, (2.1) (`main.tex`, lines 155–159, 192, 312–314): `sidonDiffCounterexampleEven`,
+  `counterexample_diff_fiber_even`, `sidonDiffCounterexampleOdd`, `counterexample_diff_fiber_odd`,
   `exists_large_isAddSidonOfOrder_diff_fiber_gt`.
-* Section 2 (`\label{sec upper bound}`), `\label{variance upper bound}` (`main.tex`, lines
-  178–199): `not_eventually_atTop_n_variance_bound_one`.
+* Section 2, Theorem 2.3 (`main.tex`, lines 178–199): `not_eventually_atTop_n_variance_bound_one`.
 
 ## Formalization notes
 
-* `\label{eq: unique differences}` (`main.tex:157`) and the derived fiber/probability bounds
-  (`main.tex:192, 314`) hold only for pairs of tuples with disjoint values
+* Equation (2.1) (`main.tex:157`) and the derived fiber/probability bounds (`main.tex:192, 314`)
+  hold only for pairs of tuples with disjoint values
   (`card_disjoint_diff_fiber_le_of_isAddSidonOfOrder`), not unconditionally when positive and
   negative terms overlap.
-* `\label{variance upper bound}` (`main.tex:178-187`) requires the `o(1)` error term to tend to
-  `0` as `|A| → ∞`, rather than as `n → ∞` for fixed non-degenerate `A ⊆ [n]`.
+* Theorem 2.3 (`main.tex:178-187`) requires the `o(1)` error term to tend to `0` as `|A| → ∞`,
+  rather than as `n → ∞` for fixed non-degenerate `A ⊆ [n]`.
 -/
 
 public section

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Amine Allouah, Achraf Bahamou, and Omar Besbes, "Optimal Pricing with a Single Point",
-arXiv:2103.05611 (v1), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
+arXiv:2103.05611 (v2), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
 statements and proofs translated and formalized in Lean 4; no endorsement by the original authors
@@ -14,38 +14,36 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 /-!
 # Upper-Bound Factor-Revealing Linear Program
 
-This module formalizes Appendix F (`apx:upb_params`) of Amine Allouah, Achraf Bahamou, and Omar
-Besbes, *Optimal Pricing with a Single Point* (`arXiv:2103.05611v1`), defining the upper-bound
-factor-revealing linear program $\overline{\mathcal{L}_U}_{\alpha, q_l, q_h, \mathbb{A}}$ and
-proving that it upper-bounds the maximin competitive ratio over
-$\mathcal{F}_\alpha(w, [q_l, q_h])$.
+This module formalizes Appendix F.3 (`apx:upb_params`, `Main_MS_paper_R1.tex:4815--4866`) of
+Amine Allouah, Achraf Bahamou, and Omar Besbes, *Optimal Pricing with a Single Point*
+(`arXiv:2103.05611v2`), defining the upper-bound factor-revealing linear program
+$\overline{\mathcal{L}_U}_{\alpha, q_l, q_h, \mathbb{A}}$ and proving that it upper-bounds the
+maximin competitive ratio over $\mathcal{F}_\alpha(w, [q_l, q_h])$.
 
 ## Main definitions
 
-* `Papers.«arxiv-2103.05611».rUpperRevBound`: uniform revenue ceiling
+* `Papers.arxiv_2103_05611.rUpperRevBound`: uniform revenue ceiling
   $\sup_{0 \le u \le \overline{r}_\alpha(w, q_h)} u \, \overline{H}_\alpha(u \mid (0, 1),
   (w, q_h))$ across $\alpha \in [0, 1]$ (including the $\alpha = 0$ limit $w / (q_h^{-1} - 1)$).
-* `Papers.«arxiv-2103.05611».lpUpperLeftRhs`, `Papers.«arxiv-2103.05611».lpUpperRightRhs`,
-  `Papers.«arxiv-2103.05611».lpUpperTailRhs`: repaired constraint rows of the upper-bound LP.
-* `Papers.«arxiv-2103.05611».lpUpperVal`, `Papers.«arxiv-2103.05611».lpUpperLeftVal`: optimal
+* `Papers.arxiv_2103_05611.lpUpperLeftRhs`, `Papers.arxiv_2103_05611.lpUpperRightRhs`,
+  `Papers.arxiv_2103_05611.lpUpperTailRhs`: constraint rows of the upper-bound LP.
+* `Papers.arxiv_2103_05611.lpUpperVal`, `Papers.arxiv_2103_05611.lpUpperLeftVal`: optimal
   values of the full and left-only upper-bound linear programs.
 
 ## Main results
 
-* `Papers.«arxiv-2103.05611».maximinRatio_alphaRegularDistSet_Icc_le_lpUpperVal`: repaired
-  upper-bound LP inequality $\mathcal{R}(\mathcal{P}, \mathcal{F}_\alpha(w, [q_l, q_h])) \le
+* `Papers.arxiv_2103_05611.maximinRatio_alphaRegularDistSet_Icc_le_lpUpperVal`: upper-bound LP
+  inequality $\mathcal{R}(\mathcal{P}, \mathcal{F}_\alpha(w, [q_l, q_h])) \le
   \overline{\mathcal{L}_U}_{\alpha, q_l, q_h, \mathbb{A}}$ (`apx:upb_params`).
-* `Papers.«arxiv-2103.05611».maximinRatio_alphaRegularDistSet_Icc_le_lpUpperLeftVal`:
+* `Papers.arxiv_2103_05611.maximinRatio_alphaRegularDistSet_Icc_le_lpUpperLeftVal`:
   unconditional left-grid upper bound covering the regime $\overline{r}_\alpha(w, q_h) \le w$.
 
 ## Formalization notes
 
-* In `apx:upb_params` (l. 3186), the lower integration limit $\underline{r}_\alpha(w, q_l)$ is
-  repaired to $0$ per `thm:LB_1D_uncertainty_1`, so $p_0 = \Psi([0, a_1])$ captures all mass on
-  $[0, a_1]$.
-* In `apx:upb_params` (l. 3231--3234), the closing bracket typo at l. 3232 is fixed to include
-  the tail term inside the bracket, the upper-index range covers $i = N+1 \dots 2N$, and the
-  simplex constraints cover all $j = 0 \dots 2N+1$.
+* `v2` (`Main_MS_paper_R1.tex:4815--4862`) resolves the `v1` issues in `apx:upb_params` (lower
+  limit $a_0 = 0$, upper range $i = N+1 \dots 2N$, simplex indices $j = 1 \dots 2N+1$, and
+  parenthesis placement on the tail term). Here `lpUpperVal` covers the full upper-bound LP and
+  `lpUpperLeftVal` handles the $\overline{r}_\alpha(w, q_h) \le w$ regime cleanly.
 -/
 
 public section
@@ -247,9 +245,9 @@ theorem lpUpperRightRhs_def {N : ℕ} (α w qh : ℝ) (a p : Fin (2 * N + 2) →
           else 0 := by
   rfl
 
-/-- Tail constraint RHS ($i = 2N + 1$) of the upper-bound LP (`apx:upb_params`), repairing the
-bracket placement at l. 3232 and unifying finite/infinite $\overline{r}_\alpha(w, q_h)$ via
-`rUpperRevBound`. -/
+/-- Tail constraint RHS ($i = 2N + 1$) of the upper-bound LP (`apx:upb_params`), matching
+`Main_MS_paper_R1.tex:4857` (fixing `v1` `l. 3232`) and unifying finite/infinite
+$\overline{r}_\alpha(w, q_h)$ via `rUpperRevBound`. -/
 def lpUpperTailRhs {N : ℕ} (α w qh : ℝ) (a p : Fin (2 * N + 2) → ℝ) : ℝ :=
   let il : Fin (2 * N + 2) := Fin.last (2 * N + 1)
   (1 / (a il * condSurvivalH α (a il) 0 1 w qh)) *

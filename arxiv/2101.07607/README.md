@@ -1,5 +1,7 @@
 # Asymptotic Behavior of the Number of Distinct Values in a Sample from the Geometric Stick-Breaking Process (`arXiv:2101.07607v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Pierpaolo De Blasi, Ramsés H. Mena, and Igor Prünster, *Asymptotic behavior of the number of distinct values in a sample from the geometric stick-breaking process* (`arXiv:2101.07607v1`), verified completely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution

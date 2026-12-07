@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jeffrey B. Remmel and
    Sittipong Thamrongpairoj, "Positional Marked Patterns in Permutations",
-   arXiv:2102.03867 (v1), https://arxiv.org/abs/2102.03867 (DOI: 10.46298/dmtcs.7171).
+   arXiv:2102.03867 (v4), https://arxiv.org/abs/2102.03867 (DOI: 10.46298/dmtcs.7171).
    Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -18,7 +18,7 @@ public import Papers.arxiv_2102_03867.Symmetries
 Formalization of the 16 dihedral orbit representatives of `S_4^*` (Section 4, Figure 7
 `\label{allrep4}`) and the disproof of the Section 5 line 1608 variant (`134\underline{2}` vs
 `\underline{2}413`) from Jeffrey B. Remmel and Sittipong Thamrongpairoj, *Positional Marked Patterns
-in Permutations*, `arXiv:2102.03867v1` (`pmp.tex`).
+in Permutations*, `arXiv:2102.03867v4` (`pmp.tex`).
 
 ## Main declarations
 
@@ -37,7 +37,7 @@ in Permutations*, `arXiv:2102.03867v1` (`pmp.tex`).
 ## Source correspondence
 
 Corresponds to Section 4 (`\label{yoyo}`, lines 1056–1083) and Section 5 closing remark
-(lines 1608–1619) of `arXiv:2102.03867v1` (`pmp.tex`):
+(lines 1608–1619) of `arXiv:2102.03867v4` (`pmp.tex`):
 - Section 4, Figure 7 (`\label{allrep4}`): `MarkedPattern.len4OrbitReps`,
   `MarkedPattern.card_len4OrbitReps`, `MarkedPattern.card_ofSize_four`,
   `MarkedPattern.pairwiseDisjoint_orbit_len4OrbitReps`,

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Michel Fliess, Cédric Join, Alberto
    d'Onofrio, "Feedback control of social distancing for COVID-19 via elementary formulae",
-   arXiv:2110.01712 (v1), https://arxiv.org/abs/2110.01712, DOI:
+   arXiv:2110.01712 (v2), https://arxiv.org/abs/2110.01712, DOI:
    https://doi.org/10.1016/j.ifacol.2022.09.134. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,7 +23,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 # SIR and SEIR Epidemic Models, Differential Flatness, and Identifiability
 
 This module formalizes Section 2 (``) of Fliess, Join, and d'Onofrio
-(`arXiv:2110.01712v1`):
+(`arXiv:2110.01712v2`):
 
 1. **Classical SIR and SEIR ODE systems and population conservation**:
    - `IsSIRSolution` and `IsTimeVaryingSIRSolution` (`\eqref{SIR}`, `\eqref{1}`), and
@@ -53,7 +53,7 @@ This module formalizes Section 2 (``) of Fliess, Join, and d'Onofrio
 
 ## Source correspondence
 
-- `CovidMATHMOD22_arXiv.tex` (`arXiv:2110.01712v1`,
+- `CovidMATHMOD22_arXiv.tex` (`arXiv:2110.01712v2`,
   Section ``):
   - `\eqref{SIR}`, `\eqref{1}`: `IsSIRSolution`, `sir_sum_const`.
   - `\eqref{a}`, `\eqref{b}`, `\eqref{c}`: `sirFlatI`, `sirFlatS`, `sirFlatBeta`,

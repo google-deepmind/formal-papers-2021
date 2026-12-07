@@ -1,10 +1,12 @@
 # Mathematical Modeling of Tumor–Immune System Interactions: The Effect of Rituximab on Breast Cancer Immune Response
 
-Lean 4 formalization of the analytical mathematical model, *in vitro* and homeostatic parameter derivations, Hill functional response theory, and zero-tumor equilibrium stability analysis of Bitsouni and Tsilidis (`arXiv:2110.01545v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of the analytical mathematical model, *in vitro* and homeostatic parameter derivations, Hill functional response theory, and zero-tumor equilibrium stability analysis of Bitsouni and Tsilidis (`arXiv:2110.01545v2`).
 
 ## Formalization Notes
 
-Source inspected: Vasiliki Bitsouni and Vasilis Tsilidis, *Mathematical modeling of tumor–immune system interactions: the effect of rituximab on breast cancer immune response*, `arXiv:2110.01545v1` (`BT_2021.tex`, DOI: https://doi.org/10.1016/J.JTBI.2021.111001).
+Source inspected: Vasiliki Bitsouni and Vasilis Tsilidis, *Mathematical modeling of tumor–immune system interactions: the effect of rituximab on breast cancer immune response*, `arXiv:2110.01545v2` (`BT_2021.tex`, DOI: https://doi.org/10.1016/J.JTBI.2021.111001).
 
 During formalization of the compiled LaTeX source (`BT_2021.tex`), five typographical discrepancies in display or inline algebraic expressions were identified relative to the paper's governing ODE system (Eqs. (2.1a)–(2.1h)) and experimental definitions. In each case, `Papers.arxiv_2110_01545.PrintedFormulas` formalizes both the printed expression (with a compiling counterexample on the paper's own homeostatic or *in vitro* assay parameters) and the repaired relation consistent with the paper's differential equations and numerical values.
 
@@ -41,7 +43,7 @@ During formalization of the compiled LaTeX source (`BT_2021.tex`), five typograp
 - **Title**: *Mathematical modeling of tumor-immune system interactions: the effect of rituximab on breast cancer immune response*
 - **Author(s)**: Vasiliki Bitsouni, Vasilis Tsilidis
 - **Copyright**: Copyright © 2021 Vasiliki Bitsouni, Vasilis Tsilidis (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.01545 (`arXiv:2110.01545`, `arXiv:2110.01545v1`); DOI: https://doi.org/10.1016/J.JTBI.2021.111001
+- **Source**: https://arxiv.org/abs/2110.01545 (`arXiv:2110.01545`, `arXiv:2110.01545v2`); DOI: https://doi.org/10.1016/J.JTBI.2021.111001
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -50,7 +52,7 @@ During formalization of the compiled LaTeX source (`BT_2021.tex`), five typograp
 
 All Lean declarations reside in `namespace Papers.arxiv_2110_01545` and are proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with no external megatheorems and no unproved conjecture or preprint hypotheses.
 
-The formalization covers all analytical mathematical content of `arXiv:2110.01545v1` (`BT_2021.tex`):
+The formalization covers all analytical mathematical content of `arXiv:2110.01545v2` (`BT_2021.tex`):
 - Section 2: the coupled 8-compartment nonlinear ODE system `(T, N, C, H, R, B, B_T, X)` with rituximab dosing (`tumorImmuneField`), the autonomous 7-compartment zero-rituximab subsystem (`noRituximabField`) and isometric embedding `embedSevenToEight`, lymphocyte differentiation flux cancellations, forward invariance of the nonnegative orthants `ODE.nonnegOrthant (Fin 8)` and `ODE.nonnegOrthant (Fin 7)`, strict positive-time positivity of `(N, C, H, R, B)`, and invariance of the `T = 0` and `T > 0` regimes.
 - Section 3 & Appendices A, B, D: logistic and Gompertzian tumor growth initial value problems, closed-form solutions, carrying-capacity limits, and uniqueness; spherical cell volume (`15.15 μm`) and AJCC T1–T3 primary tumor stage cell-count bounds (Table 6); *in vitro* natural death, Treg–NK apoptosis, and NK–tumor lysis initial value problems; biological homeostasis states `E_0` and `E_1`, half-life decay rate bounds, steady-state parameter characterizations, and closed-form rituximab dosing and clearance pharmacokinetics.
 - Section 4 & Appendix C: ratio-dependent Hill functional response scale invariance, half-saturation, high-ratio saturation, the `N = T` monotonicity crossover in the Hill exponent `δ` (reconciling Table 7 with Figures 8, 10, and 15), hyperbolic (`0 < δ ≤ 1`, strictly concave) versus sigmoid (`δ > 1`, strictly convex then strictly concave across `hillInflectionPoint`) curvature instantiated on MDA-MB-453 and MDA-MB-231/luc; existence, strict immune positivity, and uniqueness of the analytical zero-tumor equilibrium `zeroTumorEq`; the full two-sided open-ball Fréchet derivative `hasFDerivAt_noRituximabField_zeroTumorEq` for arbitrary positive Hill exponents `δ, l, δ_N > 0`; the factored degree-7 characteristic polynomial, eigenvalues, eigenvectors, Hurwitz criterion `zeroTumorA11 P < 0`, and invariance under `(delta, sN, l, sC)`; Poincaré–Lyapunov nonlinear local exponential stability across the Table 5 parameter family (`table2ParametersOf`, `table2Baseline`, `table2MDA231`, `table2MDA453`); and linearized Lyapunov instability together with nonlinear positive-tumor escape in the Figure 7 immune-surveillance breakdown regime (`table2Breakdown`).

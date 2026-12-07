@@ -19,7 +19,7 @@ This module formalizes Section 1 (combinatorial classes, statistics, fiber gener
 coefficientwise / product-topology convergence) and Section 2 (the anchored nonlinear recurrence,
 its Möbius linearization, quadratic limit equation, and closed-form formal square-root solution) of
 Jean-Luc Baril and Sergey Kirgizov, *Lattice paths with a first return decomposition constrained by
-the maximal height of a pattern* (`arXiv:2110.02831v1`).
+the maximal height of a pattern* (`arXiv:2110.02831v2`).
 
 Given an integer anchor `r : ℕ`, parameters `p, q`, and a sequence `(A_k)_{k ≥ 0}` satisfying
 $$A_k = p \, A_{k-1} \Bigl(q + \sum_{i=0}^k A_i\Bigr) \qquad (k \ge r + 1),$$
@@ -66,7 +66,7 @@ $2 d S = -(c - b) - \sqrt{(c - b)^2 + 4 d a}$.
 
 ## Source correspondence
 
-- `arXiv:2110.02831v1`:
+- `arXiv:2110.02831v2`:
   - Section 1 (combinatorial classes $\mathcal{A}$, statistics $s : \mathcal{A} \to \mathbb{N}$,
     generating series $A(x)$ and $A_k(x)$, partial sums $B_k(x)$): `partialSeriesSum`,
     `classSeries`, `statFiberSeries`,

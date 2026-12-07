@@ -6,7 +6,7 @@ public import Papers.arxiv_2109_09372.Basic
 # Geodesic Transversal Number of Triangular Carbon Nanosheets
 
 This module formalizes Proposition 2.1 from Paul Manuel, Boštjan Brešar,
-and Sandi Klavžar, *The geodesic transversal problem on some networks*, `arXiv:2109.09372v1`
+and Sandi Klavžar, *The geodesic transversal problem on some networks*, `arXiv:2109.09372v2`
 (`https://arxiv.org/abs/2109.09372`, `CC0 1.0`
 `https://creativecommons.org/publicdomain/zero/1.0/`).
 
@@ -81,7 +81,7 @@ Corresponds to `geodesic_transversal_problem_on_networks.tex`
 
 ## Formalization notes
 
-* Proposition 2.1 (Section 2, line 127 of `arXiv:2109.09372v1`): the proposition states
+* Proposition 2.1 (Section 2, line 127 of `arXiv:2109.09372v2`): the proposition states
   $\mathrm{gt}(G) = 3$ for every $r$-layer triangular carbon nanosheet without explicitly requiring
   `2 ≤ r`. For `r = 1` (a single `6`-cycle with three alternating pendant leaves), the two
   degree-`3` support vertices `{⟨(0, 1, 0), _⟩, ⟨(0, 0, 1), _⟩}` of two of the three pendant

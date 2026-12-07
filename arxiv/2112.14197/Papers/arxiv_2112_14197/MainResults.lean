@@ -22,10 +22,10 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.MeasureTheory.Measure.Real
 
 /-!
-# Main Theorems and Non-Vacuity Witnesses (`arXiv:2112.14197v1`)
+# Main Theorems and Non-Vacuity Witnesses (`arXiv:2112.14197v3`)
 
 Collects the top-level main results of Dudek–Grytczuk–Ruciński, *Long twins in random words*
-(`arXiv:2112.14197v1`), combining the Table 3 (`TernaryCount`) certification `ρ₁₄ > 0.4119` with the
+(`arXiv:2112.14197v3`), combining the Table 3 (`TernaryCount`) certification `ρ₁₄ > 0.4119` with the
 block-slicing bound (`TernaryBound`) and iterated boosting chain (`BoostingChain`), together with
 standing-hypothesis non-vacuity witnesses:
 
@@ -46,7 +46,7 @@ standing-hypothesis non-vacuity witnesses:
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2112.14197v1`), Section 1 (`Our results`,
+- `main.tex` (`arXiv:2112.14197v3`), Section 1 (`Our results`,
   `Multiple twins`), Section 2, Section 3.3, Section 5.
 -/
 

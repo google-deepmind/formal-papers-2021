@@ -18,7 +18,7 @@ import Mathlib.Probability.Independence.InfinitePi
 /-!
 # Proposition 1: Global Linear Minimum-Variance Optimality of the RCMKF
 
-Formalizes Section 2.2, Proposition 1 (``, equations `RCKF_1`–`RCKF_8`) of
+Formalizes Section 2.2, Proposition 1 (equations `RCKF_1`–`RCKF_8`) of
 *Randomized Multiple Model Multiple Hypothesis Tracking* (`arXiv:2105.01379v1`) under standard
 Lean axioms (`propext`, `Classical.choice`, `Quot.sound`): deterministic moment/covariance
 recursions, stochastic filter trajectory `rcmkfFilterSeq`, unbiasedness, exact error covariance
@@ -924,13 +924,17 @@ theorem exists_nondegenerate_proposition1_witness :
   let Rk : ℕ → Fin 2 → Matrix (Fin 2) (Fin 2) ℝ := fun _ _ ↦ 1
   let φInit : Fin 4 → Fin 2 → ℝ := fun c ↦ μ₀ + rad4 c
   let φN : Fin 4 → Fin 2 → Fin 2 → ℝ := fun c _ ↦ rad4 c
-  let ν : (idx : RCMKFShockIdx) → Measure (RCMKFShockSpace (Fin 2) (Fin 2) (Fin 2) (Fin 2) idx)
-    | .init => unif4.map φInit | .modeF _ => unif2 | .noiseF _ => unif4.map φN
-    | .modeH _ => unif2 | .noiseH _ => unif4.map φN
+  let ν : (idx : RCMKFShockIdx) → Measure (RCMKFShockSpace (Fin 2) (Fin 2) (Fin 2) (Fin 2) idx) :=
+    RCMKFShockIdx.casesIdx
+      (motive := fun i ↦ Measure (RCMKFShockSpace (Fin 2) (Fin 2) (Fin 2) (Fin 2) i))
+      (unif4.map φInit) (fun _ ↦ unif2) (fun _ ↦ unif4.map φN) (fun _ ↦ unif2)
+      (fun _ ↦ unif4.map φN)
   have hU4 := isProb_unif4; have hU2 := isProb_unif2
   have hProbν : ∀ idx, IsProbabilityMeasure (ν idx) := fun idx ↦ by
-    cases idx <;> first | exact (Measure.isProbabilityMeasure_map_iff
-      Measurable.of_discrete.aemeasurable).mpr hU4 | exact hU2
+    cases idx using RCMKFShockIdx.casesIdx <;>
+      first
+      | exact (Measure.isProbabilityMeasure_map_iff Measurable.of_discrete.aemeasurable).mpr hU4
+      | exact hU2
   let Ω := ∀ idx : RCMKFShockIdx, RCMKFShockSpace (Fin 2) (Fin 2) (Fin 2) (Fin 2) idx
   let P : Measure Ω := Measure.infinitePi ν
   let x₀ : Ω → Fin 2 → ℝ := fun ω ↦ ω .init; let σF : ℕ → Ω → Fin 2 := fun k ω ↦ ω (.modeF k)
@@ -938,7 +942,7 @@ theorem exists_nondegenerate_proposition1_witness :
   let σH : ℕ → Ω → Fin 2 := fun k ω ↦ ω (.modeH k)
   let wMode : ℕ → Ω → Fin 2 → Fin 2 → ℝ := fun k ω ↦ ω (.noiseH k)
   have hfam : rcmkfShockFamily x₀ σF vMode σH wMode = fun idx (ω : Ω) ↦ ω idx := by
-    ext idx ω; cases idx <;> rfl
+    ext idx ω; cases idx using RCMKFShockIdx.casesIdx <;> rfl
   have hProb2 : ∀ {f : Ω → Fin 2}, MeasurePreserving f P unif2 → ∀ s, P.real {ω | f ω = s} =
       1 / 2 := fun {f} hmp s ↦ by
     rw [show {ω | f ω = s} = f ⁻¹' {s} from rfl, Measure.real_def,

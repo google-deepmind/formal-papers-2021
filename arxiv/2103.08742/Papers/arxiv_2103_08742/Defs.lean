@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Carter, Charles Johnson, "The
-   Complexity of Checking Partial Total Positivity", arXiv:2103.08742 (v1),
+   Complexity of Checking Partial Total Positivity", arXiv:2103.08742 (v2),
    https://arxiv.org/abs/2103.08742. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 # Section 1: Background on Total Positivity, Initial Minors, and Partial Matrices
 
 Formalizes Section 1 (Background) of Daniel Carter and Charles Johnson,
-*The Complexity of Checking Partial Total Positivity* (`arXiv:2103.08742v1`):
+*The Complexity of Checking Partial Total Positivity* (`arXiv:2103.08742v2`):
 
 1. **Minors, total positivity (TP), and total nonnegativity (TN)**:
    - `minor A r c`: the determinant of the $k \times k$ submatrix of

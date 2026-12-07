@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 John T. Griesmer, "Separating topological recurrence from measurable recurrence: exposition and
-extension of Kriz's example", arXiv:2108.01642 (v2), https://arxiv.org/abs/2108.01642.
+extension of Kriz's example", arXiv:2108.01642 (v4), https://arxiv.org/abs/2108.01642.
 Original paper copyright (c) 2021 John T. Griesmer, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -39,12 +39,12 @@ and symmetrization to nonnegative integers via `Int.natAbs`, formalized under st
 ## Source correspondence
 
 John T. Griesmer, *Separating topological recurrence from measurable recurrence: exposition and
-extension of Kriz's example*, `arXiv:2108.01642v2`: Section 3.1, and Section 6,
+extension of Kriz's example*, `arXiv:2108.01642v4`: Section 3.1, and Section 6,
 `\label{lem:QuotientNonrecurrence}`.
 
 ## Formalization Notes
 
-In `arXiv:2108.01642v2`, Section 3.1, proof of `\label{lem:WitnessesExist}`
+In `arXiv:2108.01642v4`, Section 3.1, proof of `\label{lem:WitnessesExist}`
 (`KrizInDiff_revised_denseness.tex`, lines 349--353), the statement allows arbitrary finite
 $S \subseteq \mathbb{Z}$, while the proof defines $B = (A - t) \cap [m - 2k]$; when $S$ contains
 negative integers (e.g. $S = \{-1\}$ with $0 \in A - t$), $0 + (-1) = -1 \notin [m]$. Intersecting

@@ -68,7 +68,7 @@ formalized in Lean under standard Lean axioms.
 
 ## Source correspondence
 
-From `arxiv.tex` (`arXiv:2104.02596v1`), Sections 1.2 and 4.1:
+From `arxiv.tex` (`arXiv:2104.02596v5`), Sections 1.2 and 4.1:
 
 * Section 1.2, equations (1)–(3): `aggregateObj`, `aggregateGrad`, `agentAvg`, `consensusProj`.
 * Section 1.2, Assumption 1 and equation (4): `IsSmoothStrongConvexFamily`,

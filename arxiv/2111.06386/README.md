@@ -1,5 +1,7 @@
 # Keyless Authentication for AWGN Channels (`arXiv:2111.06386`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Eric Graves, Allison Beemer, Jörg Kliewer, Oliver Kosut, and Paul Yu,
 *"Keyless Authentication for AWGN Channels"* (`main.tex`,
 `arXiv:2111.06386`).
@@ -24,15 +26,15 @@ contain informal commentary and open problems without formal claims.
 - **Title**: *Keyless Authentication for AWGN Channels*
 - **Author(s)**: Eric Graves, Allison Beemer, Jörg Kliewer, Oliver Kosut, Paul Yu
 - **Copyright**: Copyright © 2023 Eric Graves, Allison Beemer, Jörg Kliewer, Oliver Kosut, Paul Yu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.06386 (`arXiv:2111.06386`); DOI: https://doi.org/10.1109/tit.2022.3205886; IEEE Transactions on Information Theory
+- **Source**: https://arxiv.org/abs/2111.06386 (`arXiv:2111.06386v1`); DOI: https://doi.org/10.1109/tit.2022.3205886; IEEE Transactions on Information Theory
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Module Map
 
-All declarations lie in `namespace Papers.arxiv_2111_06386` and are re-exported from
-[`Papers/arxiv_2111_06386.lean`](Papers/arxiv_2111_06386/):
+All declarations lie in `namespace Papers.arxiv_2111_06386` across the modules in
+[`Papers/arxiv_2111_06386/`](Papers/arxiv_2111_06386/):
 
 | Module | Source Coverage | Key Declarations |
 | :--- | :--- | :--- |
@@ -74,6 +76,15 @@ Every item below has a concrete counterexample verified under standard Lean axio
 `Classical.choice`, `Quot.sound`) in
 [`Papers/arxiv_2111_06386/ErrataCounterexamples.lean`](Papers/arxiv_2111_06386/ErrataCounterexamples.lean), together with
 the exact repaired definitions and theorems used to complete the formalization.
+
+In addition, [`Defs.lean`](Papers/arxiv_2111_06386/Defs.lean) includes standard Lean/Mathlib
+measure-theoretic domain guards: adversary policies `Z` in `targetedFalseAuthProb` and
+`falseAuthProb` are restricted to Borel-measurable maps (`Measurable Z`), and
+`IsAchievableAuthRate` (`def:cap`) requires finite nonempty discrete message alphabets
+(`Fintype`, `Nonempty`, `MeasurableSingletonClass`), eventual coordinatewise second-moment
+integrability (`Integrable`), and upper-boundedness of `codePower` (`Filter.IsBoundedUnder`) so
+Bochner integrals and `ℝ`-valued `Filter.limsup` match their textbook meanings without
+totalization artifacts.
 
 ---
 

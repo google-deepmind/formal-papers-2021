@@ -1,5 +1,7 @@
 # Hamiltonicity of Graphs Perturbed by a Random Geometric Graph (`arXiv:2102.02321`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free Lean 4 (`v4.36.0`) formalization of Alberto Espuny Díaz, *Hamiltonicity of graphs perturbed by a random geometric graph*, proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
@@ -11,7 +13,7 @@ None. (See `## Formalization Notes`.)
 - **Title**: *Hamiltonicity of graphs perturbed by a random geometric graph*
 - **Author**: Alberto Espuny Díaz
 - **Copyright**: Copyright © 2021–2022 Alberto Espuny Díaz (retained under the license below)
-- **Source**: [https://arxiv.org/abs/2102.02321](https://arxiv.org/abs/2102.02321) (`arXiv:2102.02321`, *Journal of Graph Theory* manuscript dated 2022-10-07; published DOI: [https://doi.org/10.1002/jgt.22901](https://doi.org/10.1002/jgt.22901))
+- **Source**: [https://arxiv.org/abs/2102.02321](https://arxiv.org/abs/2102.02321) (`arXiv:2102.02321v2`, *Journal of Graph Theory* manuscript dated 2022-10-07; published DOI: [https://doi.org/10.1002/jgt.22901](https://doi.org/10.1002/jgt.22901))
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`), [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/) (legal code: [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Disclaimer of Warranties**: The original work is licensed without warranties as set out in Section 5 of CC BY 4.0 ([https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)).
 - **Modifications / Adaptation Notice**: The Lean 4 modules under `Papers/arxiv_2102_02321/` and `Papers/arxiv_2102_02321.lean`, together with this `README.md`, are an AI-generated formalization adapted from the source manuscript by translating its mathematical definitions, theorem statements, and proofs into Lean 4. No endorsement by or affiliation with the original author or copyright holder is implied.

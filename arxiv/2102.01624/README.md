@@ -1,5 +1,7 @@
 # D2D-Aided Multi-Antenna Multicasting under Generalized CSIT (`arXiv:2102.01624v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Placido Mursia, Italo Atzeni, Mari Kobayashi, and David Gesbert, *"D2D-Aided Multi-Antenna Multicasting under Generalized CSIT"* (`arXiv:2102.01624v1`), covering Sections I–V, Appendix A, and the two-sector spatial domain from Section VI-C (Fig. 5(a)) strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no `sorry`, no external megatheorems, and no open-conjecture axioms.
 
 ## Formalization Notes

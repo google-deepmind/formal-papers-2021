@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Virgilio P. Sison, Charles R. Repizo,
    "One-Sided $k$-Orthogonal Matrices Over Finite Semi-Local Rings And Their Codes",
-   arXiv:2103.05592 (v1), https://arxiv.org/abs/2103.05592. Original paper copyright (c) 2021
+   arXiv:2103.05592 (v2), https://arxiv.org/abs/2103.05592. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -40,7 +40,7 @@ $\mathbb{Z}_6$ ($k \in \{0, 1, 3, 4\}$), matching Tables 2, 3, 4, and 5 of Sison
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2103.05592v1`), §3.2, Tables 2–5
+* `main.tex` (`arXiv:2103.05592v2`), §3.2, Tables 2–5
   (`main.tex:261-327`).
 
 ## Formalization Notes

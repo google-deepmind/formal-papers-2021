@@ -73,17 +73,17 @@ Irregularly-Sampled Time Series* (J. Lee, E. De Brouwer, B. Hamzi, H. Owhadi,
 - Appendix 5.1, Definition 5.1 (`submitted2.tex`, Section 5.1): `IsReproducingKernelOf`,
   `rkhsScalarKernel`, `rkhsKernelSection`, `rkhs_span_dense`, `rkhs_reproducing`,
   `isReproducingKernelOf_rkhsScalarKernel`.
-- Appendix 5.1, Proposition 5.1 (`\label{prop1}`, `submitted2.tex`, Section 5.1):
+- Appendix 5.1, Proposition 5.1 (`submitted2.tex`, Section 5.1):
   - Clause (i): `reproducingKernel_unique`, `IsReproducingKernelOf.eq_rkhsScalarKernel`.
   - Clause (ii): `IsReproducingKernelOf.symm`, `rkhsScalarKernel_symm`.
   - Clause (iii): `IsReproducingKernelOf.quadForm_nonneg`, `IsReproducingKernelOf.posSemidef`,
     `rkhsScalarKernel_quadForm_eq_norm_sq`, `rkhsScalarKernel_quadForm_nonneg`,
     `posSemidef_rkhsScalarKernel`.
   - Clause (iv): `IsReproducingKernelOf.inner_sections`, `inner_rkhsKernelSection`.
-- Appendix 5.1, Theorem 5.1 (`\label{thm1}`, `submitted2.tex`, Section 5.1):
+- Appendix 5.1, Theorem 5.1 (`submitted2.tex`, Section 5.1):
   `mooreAronszajn_exists_rkhs`, `boundedEvalCLM`, `rkhsOfBoundedEval`,
   `rkhsOfReproducingKernel`, `riesz_exists_reproducingKernel_of_eval_bounded`.
-- Appendix 5.1, Theorem 5.2 (`\label{thm4}`, `submitted2.tex`, Section 5.1):
+- Appendix 5.1, Theorem 5.2 (`submitted2.tex`, Section 5.1):
   `exists_featureMap_of_posSemidef`, `posSemidef_iff_exists_featureMap`.
 -/
 

@@ -19,7 +19,7 @@ public import Papers.arxiv_2112_01091.BulkHamiltonian
 This module formalizes Hamilton's equations of motion, the macroscopic hydrodynamic PDE,
 stationary elliptic profiles, and attractor profiles from Section 2 and Section 4 of Angèle
 Bouley and Claudio Landim, *Thermodynamics of nonequilibrium driven
-diffusive systems in weak contact with boundary reservoirs* (`arXiv:2112.01091v1`):
+diffusive systems in weak contact with boundary reservoirs* (`arXiv:2112.01091v2`):
 
 1. **Hamilton's equations and hydrodynamic PDE** (`SolvesHamiltonEqs`, `SolvesHydrodynamicEq`):
    the classical system $\partial_t u = \delta \mathcal{H} / \delta F$,

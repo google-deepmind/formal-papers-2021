@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Emir Syahreza Fadhilla, Bobby Eka Gunara,
    Ardian Nata Atmaja, "BPS Skyrmions of Generalized Skyrme Model In Higher Dimensions",
-   arXiv:2108.08694 (v1), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
+   arXiv:2108.08694 (v3), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -35,7 +35,7 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 # Tensor Calculus Bridge: Cofactor Equivariance, Voss–Weyl Divergence, and Local Projection
 
 Analytic and algebraic bridge for deriving the radial Euler–Lagrange equations of Appendices B.1
-and B.2 of `arXiv:2108.08694v1` directly from the full Cartesian covariant PDE:
+and B.2 of `arXiv:2108.08694v3` directly from the full Cartesian covariant PDE:
 
 - **Cofactor orthogonal equivariance (`CofactorOrthogonal`)**: `skyrmeCofactorH_conj_orthogonal`
   proves `skyrmeCofactorH n d (Q * A * Qᵀ) = Q * skyrmeCofactorH n d A * Qᵀ` whenever `1 ≤ n`

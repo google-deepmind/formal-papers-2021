@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2112.15438` — *HS-integral and Eisenstein integral mixed Cayley graphs over abelian groups*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 - **Standing `(0 : Γ) ∉ S` convention**: Theorem 2.8 (`isHSIntegral_symm_addCayley_iff_mem_subgroupBooleanAlgebra`), Lemma 4.5 (`isHSIntegral_addCayley_iff_sdiff_and_skewPart`), Theorem 4.6 (`isHSIntegral_addCayley_iff_mem_algebras`), Lemma 5.7 (`isEisensteinIntegral_addCayley_iff_two_mul_same_parity`), Lemma 5.8 (`isEisensteinIntegral_addCayley_iff_symmCharSum_and_skew_int`), and Theorem 5.9 (`isEisensteinIntegral_addCayley_iff_isHSIntegral`) all hold unconditionally on `Digraph.addCayley Γ S` without requiring `(0 : Γ) ∉ S`.
@@ -11,7 +13,7 @@
 - **Title**: *HS-integral and Eisenstein integral mixed Cayley graphs over abelian groups*
 - **Author(s)**: Monu Kadyan, Bikash Bhattacharjya
 - **Copyright**: Copyright © 2022 Monu Kadyan, Bikash Bhattacharjya (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.15438 (`arXiv:2112.15438`); DOI: https://doi.org/10.1016/j.laa.2022.03.008; *Linear Algebra and its Applications*
+- **Source**: https://arxiv.org/abs/2112.15438 (`arXiv:2112.15438v1`); DOI: https://doi.org/10.1016/j.laa.2022.03.008; *Linear Algebra and its Applications*
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

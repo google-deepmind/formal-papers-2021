@@ -34,37 +34,33 @@ axioms.
   4-neighbor topology of zero-valued grid nodes.
 * `Papers.«arxiv-2101.09043».IsStencilOp`, `Papers.«arxiv-2101.09043».homotopyOp2D`,
   `Papers.«arxiv-2101.09043».stencil_zero_propagation`: 5-point stencil operators
-  `M = (1 - t) A(K) + D - λ I` and Remark 3.10 (`\label{sec3:remark-0relation-in-one-stencil}`).
+  `M = (1 - t) A(K) + D - λ I` and Remark 3.10.
 * `Papers.«arxiv-2101.09043».zeroRowsOfSet`, `Papers.«arxiv-2101.09043».colSupportOfRows`,
   `Papers.«arxiv-2101.09043».rowsExceptFirstCol`, `Papers.«arxiv-2101.09043».rowsExceptLastCol`,
   `Papers.«arxiv-2101.09043».linearIndependent_rows_O1`,
-  `Papers.«arxiv-2101.09043».linearIndependent_rows_Om`: Lemma 3.11
-  (`\label{sec3:lemma-row-full-rank-O1-Om}`).
+  `Papers.«arxiv-2101.09043».linearIndependent_rows_Om`: Lemma 3.11.
 * `Papers.«arxiv-2101.09043».IsCol0ZeroInterval`, `Papers.«arxiv-2101.09043».flagBottomCorner`,
   `Papers.«arxiv-2101.09043».flagTopCorner`, `Papers.«arxiv-2101.09043».flagInteriorEven`,
   `Papers.«arxiv-2101.09043».flagInteriorOdd`, `Papers.«arxiv-2101.09043».flagTip`: Definition 3.13
-  and Lemma 3.12(i) (`\label{sec3:lemma-span-of-zero-valued-nodes}`).
+  and Lemma 3.12(i).
 
 ## Source correspondence
 
 * `nonlinear_eigenvalue_problem.tex`:
   * Definitions 3.6–3.9: `IsZeroNode`, `GridAdj`, `ZeroConnected`, `IsZeroConnectedSet`,
     `IsZeroConnectedComponent`
-  * `\label{sec3:remark-0relation-in-one-stencil}` (Remark 3.10): `IsStencilOp`, `homotopyOp2D`,
-    `stencil_zero_propagation`
-  * `\label{sec3:lemma-row-full-rank-O1-Om}` (Lemma 3.11): `zeroRowsOfSet`, `colSupportOfRows`,
-    `gridCol`, `rowsExceptFirstCol`, `rowsExceptLastCol`, `linearIndependent_rows_O1`,
-    `linearIndependent_rows_Om`
-  * `\label{sec3:lemma-span-of-zero-valued-nodes}` (Lemma 3.12(i)) and Definition 3.13:
-    `IsCol0ZeroInterval`, `col0_zero_interval_lt_n`, `flagBottomCorner`, `flagTopCorner`,
-    `flagInteriorEven`, `flagInteriorOdd`, `flagTip`
+  * Remark 3.10: `IsStencilOp`, `homotopyOp2D`, `stencil_zero_propagation`
+  * Lemma 3.11: `zeroRowsOfSet`, `colSupportOfRows`, `gridCol`, `rowsExceptFirstCol`,
+    `rowsExceptLastCol`, `linearIndependent_rows_O1`, `linearIndependent_rows_Om`
+  * Lemma 3.12(i) and Definition 3.13: `IsCol0ZeroInterval`, `col0_zero_interval_lt_n`,
+    `flagBottomCorner`, `flagTopCorner`, `flagInteriorEven`, `flagInteriorOdd`, `flagTip`
 
 ## Formalization notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open Matrix Set
 open scoped BigOperators
@@ -75,14 +71,14 @@ namespace Papers.arxiv_2101_09043
 
 /-- **Definition 3.6**: A grid point `p : Fin m × Fin n` is a *zero-valued node* of `φ` if
 `φ p = 0`. -/
-def IsZeroNode {m n : ℕ} (φ : Fin m × Fin n → ℝ) (p : Fin m × Fin n) : Prop := φ p = 0
+@[expose] def IsZeroNode {m n : ℕ} (φ : Fin m × Fin n → ℝ) (p : Fin m × Fin n) : Prop := φ p = 0
 
 theorem isZeroNode_iff {m n : ℕ} (φ : Fin m × Fin n → ℝ) (p : Fin m × Fin n) :
     IsZeroNode φ p ↔ φ p = 0 := Iff.rfl
 
 /-- Two grid nodes `p, q : Fin m × Fin n` are 4-neighbor adjacent on the 5-point stencil if their
 Manhattan distance `|p.1 - q.1| + |p.2 - q.2|` equals `1`. -/
-def GridAdj {m n : ℕ} (p q : Fin m × Fin n) : Prop :=
+@[expose] def GridAdj {m n : ℕ} (p q : Fin m × Fin n) : Prop :=
   Int.natAbs ((p.1.1 : ℤ) - q.1.1) + Int.natAbs ((p.2.1 : ℤ) - q.2.1) = 1
 
 theorem gridAdj_iff {m n : ℕ} (p q : Fin m × Fin n) :
@@ -113,7 +109,7 @@ theorem gridAdj_iff_cases {m n : ℕ} (p q : Fin m × Fin n) :
 /-- **Definition 3.7**: Two zero-valued nodes `p` and `q` are *zero-valued connected* if there is
 a sequence of zero-valued nodes from `p` to `q` whose consecutive steps have Manhattan distance
 `1`. -/
-def ZeroConnected {m n : ℕ} (φ : Fin m × Fin n → ℝ) (p q : Fin m × Fin n) : Prop :=
+@[expose] def ZeroConnected {m n : ℕ} (φ : Fin m × Fin n → ℝ) (p q : Fin m × Fin n) : Prop :=
   IsZeroNode φ p ∧
     Relation.ReflTransGen (fun u v ↦ IsZeroNode φ u ∧ IsZeroNode φ v ∧ GridAdj u v) p q
 
@@ -145,12 +141,14 @@ theorem zeroConnected_right {m n : ℕ} {φ : Fin m × Fin n → ℝ} {p q : Fin
 
 /-- **Definition 3.8**: A set `S` of grid points is a *zero-valued connected set* if every point
 of `S` is zero-valued and any two points of `S` are zero-valued connected. -/
-def IsZeroConnectedSet {m n : ℕ} (φ : Fin m × Fin n → ℝ) (S : Set (Fin m × Fin n)) : Prop :=
+@[expose] def IsZeroConnectedSet {m n : ℕ} (φ : Fin m × Fin n → ℝ)
+    (S : Set (Fin m × Fin n)) : Prop :=
   (∀ p ∈ S, IsZeroNode φ p) ∧ ∀ p ∈ S, ∀ q ∈ S, ZeroConnected φ p q
 
 /-- **Definition 3.9**: A set `S` of grid points is a *zero-valued connected component* if `S` is
 a zero-valued connected set and is maximal among zero-valued connected sets. -/
-def IsZeroConnectedComponent {m n : ℕ} (φ : Fin m × Fin n → ℝ) (S : Set (Fin m × Fin n)) : Prop :=
+@[expose] def IsZeroConnectedComponent {m n : ℕ} (φ : Fin m × Fin n → ℝ)
+    (S : Set (Fin m × Fin n)) : Prop :=
   IsZeroConnectedSet φ S ∧ ∀ T, IsZeroConnectedSet φ T → S ⊆ T → T = S
 
 /-- A nonempty zero-valued connected set `S` whose external 4-neighbors all have nonzero values
@@ -335,7 +333,8 @@ theorem IsStencilOp.three_neighbors {m n : ℕ}
 
 /-- Active 5-point stencil operator `M = (1 - t) A(K) + D - λ I` governing the zero rows of the
 2D homotopy Jacobian. -/
-noncomputable def homotopyOp2D {m n : ℕ} (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ)
+@[expose] noncomputable def homotopyOp2D {m n : ℕ}
+    (D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ)
     (K : TridiagParam2D m n) (lam t : ℝ) : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ :=
   (1 - t) • randomBlockTridiag2D K + D - lam • (1 : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ)
 
@@ -558,7 +557,7 @@ theorem stencil_zero_propagation {m n : ℕ} {h₁ h₂ : ℝ} (hh₁ : h₁ ≠
 
 /-- Row index set `R_G = {p ∈ G | B(p, :) = 0}` of nodes in `G` whose row in `paramJac2D φ`
 vanishes identically. -/
-def zeroRowsOfSet {m n : ℕ} (φ : Fin m × Fin n → ℝ) (G : Set (Fin m × Fin n)) :
+@[expose] def zeroRowsOfSet {m n : ℕ} (φ : Fin m × Fin n → ℝ) (G : Set (Fin m × Fin n)) :
     Set (Fin m × Fin n) :=
   {p ∈ G | p ∈ zeroRowSet (paramJac2D φ)}
 
@@ -574,7 +573,7 @@ theorem mem_zeroRowsOfSet_iff {m n : ℕ} (φ : Fin m × Fin n → ℝ) (G : Set
   rw [hnot, mem_nonzeroRowSet_paramJac2D_iff]; push Not; tauto
 
 /-- Active column support `C_R = {q | ∃ p ∈ R, M p q ≠ 0}` of a row subset `R` of `M`. -/
-def colSupportOfRows {α β : Type*} (M : Matrix α β ℝ) (R : Set α) : Set β :=
+@[expose] def colSupportOfRows {α β : Type*} (M : Matrix α β ℝ) (R : Set α) : Set β :=
   {q | ∃ p ∈ R, M p q ≠ 0}
 
 theorem mem_colSupportOfRows_iff {α β : Type*} (M : Matrix α β ℝ) (R : Set α) (q : β) :
@@ -582,7 +581,7 @@ theorem mem_colSupportOfRows_iff {α β : Type*} (M : Matrix α β ℝ) (R : Set
   Iff.rfl
 
 /-- The `i`-th vertical column `g_i = {(i, j) | 0 ≤ j < n}` of the `m × n` grid. -/
-def gridCol (m n : ℕ) (i : Fin m) : Set (Fin m × Fin n) := {p | p.1 = i}
+@[expose] def gridCol (m n : ℕ) (i : Fin m) : Set (Fin m × Fin n) := {p | p.1 = i}
 
 @[simp]
 theorem mem_gridCol_iff {m n : ℕ} (i : Fin m) (p : Fin m × Fin n) :
@@ -590,7 +589,7 @@ theorem mem_gridCol_iff {m n : ℕ} (i : Fin m) (p : Fin m × Fin n) :
   Iff.rfl
 
 /-- Row index set `O_1 = G_a \ g_1` of all grid nodes outside the first column (`0 < i`). -/
-def rowsExceptFirstCol (m n : ℕ) : Set (Fin m × Fin n) := {p | 0 < p.1.1}
+@[expose] def rowsExceptFirstCol (m n : ℕ) : Set (Fin m × Fin n) := {p | 0 < p.1.1}
 
 @[simp]
 theorem mem_rowsExceptFirstCol_iff {m n : ℕ} (p : Fin m × Fin n) :
@@ -598,7 +597,7 @@ theorem mem_rowsExceptFirstCol_iff {m n : ℕ} (p : Fin m × Fin n) :
   Iff.rfl
 
 /-- Row index set `O_m = G_a \ g_m` of all grid nodes outside the last column (`i + 1 < m`). -/
-def rowsExceptLastCol (m n : ℕ) : Set (Fin m × Fin n) := {p | p.1.1 + 1 < m}
+@[expose] def rowsExceptLastCol (m n : ℕ) : Set (Fin m × Fin n) := {p | p.1.1 + 1 < m}
 
 @[simp]
 theorem mem_rowsExceptLastCol_iff {m n : ℕ} (p : Fin m × Fin n) :
@@ -735,7 +734,8 @@ theorem linearIndependent_rows_subset_Om {m n : ℕ} {h₁ : ℝ} (hh₁ : h₁ 
 
 /-- Maximal contiguous zero-valued component `γ = {(0, j) | t₀ ≤ j < t₀ + s}` in column `0`
 (`g₁`). -/
-def IsCol0ZeroInterval {m n : ℕ} (hm : 0 < m) (φ : Fin m × Fin n → ℝ) (t₀ s : ℕ) : Prop :=
+@[expose] def IsCol0ZeroInterval {m n : ℕ} (hm : 0 < m) (φ : Fin m × Fin n → ℝ)
+    (t₀ s : ℕ) : Prop :=
   t₀ + s ≤ n ∧
     (∀ (j : ℕ) (hj : j < n), t₀ ≤ j → j < t₀ + s → φ (⟨0, hm⟩, ⟨j, hj⟩) = 0) ∧
     (∀ (_ht : 0 < t₀) (h : t₀ - 1 < n), φ (⟨0, hm⟩, ⟨t₀ - 1, h⟩) ≠ 0) ∧
@@ -788,7 +788,7 @@ theorem col0_zero_interval_lt_n {m n : ℕ} (hm : 0 < m) {h₁ h₂ : ℝ} (hh�
 
 /-- **Definition 3.13 (bottom corner)**: Flag `F_γ = {(i, j) | i < s ∧ j < s - i}` for a zero
 component `γ` starting at `(0, 0)`. -/
-def flagBottomCorner {m n : ℕ} (s : ℕ) : Set (Fin m × Fin n) :=
+@[expose] def flagBottomCorner {m n : ℕ} (s : ℕ) : Set (Fin m × Fin n) :=
   {p | p.1.1 < s ∧ p.2.1 < s - p.1.1}
 
 @[simp]
@@ -798,7 +798,7 @@ theorem mem_flagBottomCorner_iff {m n : ℕ} (s : ℕ) (p : Fin m × Fin n) :
 
 /-- **Definition 3.13 (top corner)**: Flag `F_γ = {(i, j) | i < s ∧ n - s + i ≤ j}` for a zero
 component `γ` ending at `(0, n - 1)`. -/
-def flagTopCorner {m : ℕ} (n s : ℕ) : Set (Fin m × Fin n) :=
+@[expose] def flagTopCorner {m : ℕ} (n s : ℕ) : Set (Fin m × Fin n) :=
   {p | p.1.1 < s ∧ n - s + p.1.1 ≤ p.2.1}
 
 @[simp]
@@ -808,7 +808,7 @@ theorem mem_flagTopCorner_iff {m : ℕ} (n s : ℕ) (p : Fin m × Fin n) :
 
 /-- **Definition 3.13 (interior even)**: Flag `F_γ = {(i, j) | i < s / 2 ∧ t₀ + i ≤ j < t₀ + s - i}`
 for an interior zero component `γ` of even length `s`. -/
-def flagInteriorEven {m n : ℕ} (t₀ s : ℕ) : Set (Fin m × Fin n) :=
+@[expose] def flagInteriorEven {m n : ℕ} (t₀ s : ℕ) : Set (Fin m × Fin n) :=
   {p | p.1.1 < s / 2 ∧ t₀ + p.1.1 ≤ p.2.1 ∧ p.2.1 < t₀ + s - p.1.1}
 
 @[simp]
@@ -820,7 +820,7 @@ theorem mem_flagInteriorEven_iff {m n : ℕ} (t₀ s : ℕ) (p : Fin m × Fin n)
 /-- **Definition 3.13 (interior odd)**: Flag
 `F_γ = {(i, j) | i < (s + 1) / 2 ∧ t₀ + i ≤ j < t₀ + s - i}` for an interior zero component `γ`
 of odd length `s`. -/
-def flagInteriorOdd {m n : ℕ} (t₀ s : ℕ) : Set (Fin m × Fin n) :=
+@[expose] def flagInteriorOdd {m n : ℕ} (t₀ s : ℕ) : Set (Fin m × Fin n) :=
   {p | p.1.1 < (s + 1) / 2 ∧ t₀ + p.1.1 ≤ p.2.1 ∧ p.2.1 < t₀ + s - p.1.1}
 
 @[simp]
@@ -830,7 +830,7 @@ theorem mem_flagInteriorOdd_iff {m n : ℕ} (t₀ s : ℕ) (p : Fin m × Fin n) 
   Iff.rfl
 
 /-- Unique tip node `((s - 1) / 2, t₀ + (s - 1) / 2)` of an odd interior flag. -/
-def flagTip {m n : ℕ} (t₀ s : ℕ) (hm : (s - 1) / 2 < m) (hn : t₀ + (s - 1) / 2 < n) :
+@[expose] def flagTip {m n : ℕ} (t₀ s : ℕ) (hm : (s - 1) / 2 < m) (hn : t₀ + (s - 1) / 2 < n) :
     Fin m × Fin n :=
   (⟨(s - 1) / 2, hm⟩, ⟨t₀ + (s - 1) / 2, hn⟩)
 

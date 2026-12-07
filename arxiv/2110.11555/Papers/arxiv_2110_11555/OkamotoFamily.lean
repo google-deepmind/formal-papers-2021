@@ -21,7 +21,7 @@ import Mathlib.Topology.UniformSpace.UniformConvergence
 # De Rham's Functional Equation, Takagi's Function, and Okamoto's Self-Affine Family
 
 This module formalizes Section 1 of Dalaklis, Kawamura, Mathis, and Paizanis
-(`arXiv:2110.11555v1`), establishing:
+(`arXiv:2110.11555v2`), establishing:
 
 1. **De Rham's functional equation and Takagi's function**: `IsDeRhamSolution` for Lebesgue's
    singular function $L_a$, the sawtooth distance `takagiDist`, Takagi's function `takagiFun`,
@@ -40,7 +40,7 @@ This module formalizes Section 1 of Dalaklis, Kawamura, Mathis, and Paizanis
 
 ## Source correspondence
 
-* `Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v1`):
+* `Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v2`):
   * `` — `IsDeRhamSolution`
   * `` — `takagiDist`, `takagiFun`, `hata_yamaguti_takagi_formula`
   * `` — `okamotoKernel`, `okamotoApprox`, `okamotoFun`,

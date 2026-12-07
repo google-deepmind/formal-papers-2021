@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Seunghyun Kim, Liam Madden, Emiliano
    Dall'Anese, "Online Stochastic Gradient Methods Under Sub-Weibull Noise and the
-   Polyak-{\L}ojasiewicz Condition", arXiv:2108.03285 (v1), https://arxiv.org/abs/2108.03285,
+   Polyak-{\L}ojasiewicz Condition", arXiv:2108.03285 (v2), https://arxiv.org/abs/2108.03285,
    DOI: https://doi.org/10.1109/CDC51059.2022.9993166. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -18,32 +18,44 @@ public import Papers.arxiv_2108_03285.OnlineOGD
 
 Formalization of Section 4 ("Stochastic Proximal-Gradient Method") of Kim, Madden, and Dall'Anese,
 *Online Stochastic Gradient Methods Under Sub-Weibull Noise and the Polyak-Łojasiewicz Condition*
-(`arXiv:2108.03285v1`).
+(`arXiv:2108.03285v2`).
 
 ## Main declarations
 
 * `Papers.arxiv_2108_03285.IsStochasticOPGM`: stochastic online proximal-gradient iteration
-  `x_{t+1} = prox_{(1/L) g_t}(x_t - (1 / L) • (∇ f_t(x_t) + e_t))` (`\label{eq:opgm}`),
-  together with exact proximal target containment `y^* ∈ D`.
+  `x_{t+1} = prox_{(1/L) g_t}(x_t - (1 / L) • (∇ f_t(x_t) + e_t))` (Eq. (20)).
 * `Papers.arxiv_2108_03285.inexactProxPLQuantity`: perturbed proximal curvature functional
-  `\tilde{\mathcal{A}}_{g_t}(x_t, 1/L)` (`\label{eq:tildeA}`).
+  `\tilde{\mathcal{A}}_{g_t}(x_t, 1/L)` (Eq. (24)).
 * `Papers.arxiv_2108_03285.opgm_expected_regret_le` and
-  `Papers.arxiv_2108_03285.opgm_high_prob_regret_le`: Theorem 4.1 (`\label{thm:regretOPGM}`,
-  `\label{eq:expected_regretOPGM}`, `\label{eq:high_regretOPGM}`), establishing linear convergence
-  of expected and high-probability regret up to a noise-and-variability floor.
+  `Papers.arxiv_2108_03285.opgm_high_prob_regret_le`: Theorem 4.1 (Eqs. (21), (22)),
+  establishing linear convergence of expected and high-probability regret up to a
+  noise-and-variability floor.
+* `Papers.arxiv_2108_03285.opgm_expected_regret_le_of_dom_subset` and
+  `Papers.arxiv_2108_03285.opgm_high_prob_regret_le_of_dom_subset`: specializations when
+  `dom(g_t) ⊆ D`, where exact proximal-step distance holds automatically.
 * `Papers.arxiv_2108_03285.isProximalPLOn_l1_leastSquares`: intended-domain witness verifying
   that `\ell_1`-regularized least squares `f(x) + |x|` satisfies `IsProximalPLOn` on a bounded
   convex domain (Section 4).
 
 ## Source correspondence
 
-* Iteration (`\label{eq:opgm}`, `\label{eq:opgm2}`): `IsStochasticOPGM`.
-* Inexact proximal curvature quantity (`\label{eq:tildeA}`): `inexactProxPLQuantity`.
-* Theorem 4.1 (`\label{thm:regretOPGM}`, `\label{eq:expected_regretOPGM}`,
-  `\label{eq:high_regretOPGM}`): `opgm_expected_regret_le`, `opgm_high_prob_regret_le`,
-  `opgm_high_prob_regret_le_of_theta_le`.
+* Iteration (Eqs. (20), (23)): `IsStochasticOPGM`.
+* Inexact proximal curvature quantity (Eq. (24)): `inexactProxPLQuantity`.
+* Theorem 4.1 (Eqs. (21), (22)): `opgm_expected_regret_le`, `opgm_high_prob_regret_le`,
+  `opgm_high_prob_regret_le_of_theta_le`, `opgm_expected_regret_le_of_dom_subset`,
+  `opgm_high_prob_regret_le_of_dom_subset`.
 * Section 4 `\ell_1`-regularized least squares example: `isProperConvexLsc_abs_ereal`,
   `isProximalPLOn_l1_leastSquares`.
+
+## Formalization Notes
+
+* `opgm_expected_regret_le`, `opgm_high_prob_regret_le`, and `opgm_high_prob_regret_le_of_theta_le`
+  include the sharp exact proximal-step distance bound
+  `‖prox_{(1/L) g_t}(x_t - (1/L) • ∇ f_t(x_t)) - x_t‖ ≤ D_diam` to close the symmetric
+  perturbation step in `opgm_perturbation_le` (`paper_CDC.tex`, lines 768–778); this holds
+  automatically whenever `dom(g_t) ⊆ D` (`_of_dom_subset`).
+* `opgm_high_prob_regret_le` inherits `0 < δ ≤ 2 * exp (-(θ / 2))` from Lemma 2.4, while
+  `opgm_high_prob_regret_le_of_theta_le` covers all `δ ∈ (0, 1)` when `θ ≤ 2 * log 2`.
 -/
 
 public section
@@ -56,17 +68,14 @@ namespace Papers.arxiv_2108_03285
 
 section Definitions
 
-/-- **Stochastic online proximal-gradient method (OPGM)** (`\label{eq:opgm}`): iterates `x t ω ∈ D`
+/-- **Stochastic online proximal-gradient method (OPGM)** (Eq. (20)): iterates `x t ω ∈ D`
 remain in the effective domain of `g t` and update via
-`x (t + 1) ω = TauCeti.proximalMap (g t) (1 / L) (x t ω - (1 / L) • (grad t (x t ω) + e t ω))`,
-with exact proximal target also lying in `D`. -/
+`x (t + 1) ω = TauCeti.proximalMap (g t) (1 / L) (x t ω - (1 / L) • (grad t (x t ω) + e t ω))`. -/
 def IsStochasticOPGM {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     {Ω : Type*} (D : Set H) (L : ℝ) (g : ℕ → H → EReal)
     (grad : ℕ → H → H) (x e : ℕ → Ω → H) : Prop :=
   (∀ t ω, x t ω ∈ D) ∧
   (∀ t ω, g t (x t ω) ≠ ⊤) ∧
-  (∀ t ω, TauCeti.proximalMap (g t) (Real.toNNReal (1 / L))
-    (x t ω - (1 / L) • grad t (x t ω)) ∈ D) ∧
   (∀ t ω, x (t + 1) ω =
     TauCeti.proximalMap (g t) (Real.toNNReal (1 / L))
       (x t ω - (1 / L) • (grad t (x t ω) + e t ω)))
@@ -78,8 +87,6 @@ theorem isStochasticOPGM_def {H : Type*} [NormedAddCommGroup H] [InnerProductSpa
     IsStochasticOPGM D L g grad x e =
       ((∀ t ω, x t ω ∈ D) ∧
       (∀ t ω, g t (x t ω) ≠ ⊤) ∧
-      (∀ t ω, TauCeti.proximalMap (g t) (Real.toNNReal (1 / L))
-        (x t ω - (1 / L) • grad t (x t ω)) ∈ D) ∧
       (∀ t ω, x (t + 1) ω =
         TauCeti.proximalMap (g t) (Real.toNNReal (1 / L))
           (x t ω - (1 / L) • (grad t (x t ω) + e t ω)))) := by rfl
@@ -92,13 +99,11 @@ theorem isStochasticOPGM_iff {H : Type*} [NormedAddCommGroup H] [InnerProductSpa
     IsStochasticOPGM D L g grad x e ↔
       (∀ t ω, x t ω ∈ D) ∧
       (∀ t ω, g t (x t ω) ≠ ⊤) ∧
-      (∀ t ω, TauCeti.proximalMap (g t) (Real.toNNReal (1 / L))
-        (x t ω - (1 / L) • grad t (x t ω)) ∈ D) ∧
       (∀ t ω, x (t + 1) ω =
         TauCeti.proximalMap (g t) (Real.toNNReal (1 / L))
           (x t ω - (1 / L) • (grad t (x t ω) + e t ω))) := by rfl
 
-/-- Perturbed proximal curvature quantity `\tilde{\mathcal{A}}_g(x, 1/L)` (`\label{eq:tildeA}`),
+/-- Perturbed proximal curvature quantity `\tilde{\mathcal{A}}_g(x, 1/L)` (Eq. (24)),
 obtained by replacing the exact gradient `grad x` with the noisy estimate `v = grad x + e`. -/
 def inexactProxPLQuantity {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     (g : H → EReal) (v x : H) (L : ℝ) : ℝ :=
@@ -145,9 +150,8 @@ private lemma opgm_integral_finset_sum {Ω ι : Type*} [MeasurableSpace Ω] {μP
       (opgm_integrable_finset_sum s fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)),
       ih fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)]
 
-/-- **Theorem 4.1(1) — Expected regret bound for stochastic OPGM** (`\label{thm:regretOPGM}`,
-`\label{eq:expected_regretOPGM}`): on a bounded convex domain `D` of diameter `≤ D_diam`, for
-`ζ = 1 - μ / L ≥ 0`,
+/-- **Theorem 4.1(1) — Expected regret bound for stochastic OPGM** (Eq. (21)):
+on a bounded convex domain `D` of diameter `≤ D_diam`, for `ζ = 1 - μ / L ≥ 0`,
 `∫ ω, ((f t (x t ω) + (g t (x t ω)).toReal) - FStar t) ∂μP ≤
   ζ ^ t * ∫ ω, ((f 0 (x 0 ω) + (g 0 (x 0 ω)).toReal) - FStar 0) ∂μP +
     ∑ τ ∈ Finset.Icc 1 t, ζ ^ (t - τ) *
@@ -165,6 +169,8 @@ theorem opgm_expected_regret_le {H : Type*} [NormedAddCommGroup H] [InnerProduct
     (hbdd : ∀ t, BddAbove (pointwiseVariation (fun k z ↦ f k z + (g k z).toReal) t '' D))
     (hζ : 0 ≤ 1 - μ / L)
     (hopgm : IsStochasticOPGM D L g grad x e)
+    (hyStar : ∀ t ω, ‖TauCeti.proximalMap (g t) (Real.toNNReal (1 / L))
+      (x t ω - (1 / L) • grad t (x t ω)) - x t ω‖ ≤ D_diam)
     (he : HasSubWeibullGradNoise e μP θ K)
     (hr0 : Integrable (fun ω ↦ (f 0 (x 0 ω) + (g 0 (x 0 ω)).toReal) - FStar 0) μP)
     (hmeas : ∀ t, AEStronglyMeasurable (fun ω ↦ f t (x t ω) + (g t (x t ω)).toReal) μP)
@@ -187,7 +193,7 @@ theorem opgm_expected_regret_le {H : Type*} [NormedAddCommGroup H] [InnerProduct
   have hpoint : ∀ ω, F t (x t ω) - FStar t ≤ R ω := fun ω ↦
     opgm_regret_unravel_le hf hconv hg hpl hdiam hbdd hζ
       (fun k ↦ hopgm.1 k ω) (fun k ↦ hopgm.2.1 k ω)
-      (fun k ↦ hγ_eq ▸ hopgm.2.2.1 k ω) (fun k ↦ hγ_eq ▸ hopgm.2.2.2 k ω) t
+      (fun k ↦ hγ_eq ▸ hyStar k ω) (fun k ↦ hγ_eq ▸ hopgm.2.2 k ω) t
   have hterm_int : ∀ τ ∈ Finset.Icc 1 t, Integrable
       (fun ω ↦ ζ ^ (t - τ) * (2 * D_diam * ‖e (τ - 1) ω‖ + totalVariation F D FStar τ)) μP :=
     fun τ _ ↦
@@ -219,10 +225,8 @@ theorem opgm_expected_regret_le {H : Type*} [NormedAddCommGroup H] [InnerProduct
       integral_const_mul, integral_const, probReal_univ, one_smul]
   exact hint_le.trans_eq hR_eval
 
-/-- **Theorem 4.1(2) — High-probability regret bound for stochastic OPGM**
-(`\label{thm:regretOPGM}`,
-`\label{eq:high_regretOPGM}`): for `0 < K''` and `0 < δ ≤ 2 * exp (-(θ / 2))`, with probability
-at least `1 - δ`,
+/-- **Theorem 4.1(2) — High-probability regret bound for stochastic OPGM** (Eq. (22)):
+for `0 < K''` and `0 < δ ≤ 2 * exp (-(θ / 2))`, with probability at least `1 - δ`,
 `(f t (x t ω) + (g t (x t ω)).toReal) - FStar t ≤
   Real.log (2 * δ⁻¹) ^ θ * (2 * Real.exp 1 / θ) ^ θ * K''`. -/
 theorem opgm_high_prob_regret_le {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -237,6 +241,8 @@ theorem opgm_high_prob_regret_le {H : Type*} [NormedAddCommGroup H] [InnerProduc
     (hbdd : ∀ t, BddAbove (pointwiseVariation (fun k z ↦ f k z + (g k z).toReal) t '' D))
     (hζ : 0 ≤ 1 - μ / L)
     (hopgm : IsStochasticOPGM D L g grad x e)
+    (hyStar : ∀ t ω, ‖TauCeti.proximalMap (g t) (Real.toNNReal (1 / L))
+      (x t ω - (1 / L) • grad t (x t ω)) - x t ω‖ ≤ D_diam)
     (he : HasSubWeibullGradNoise e μP θ K)
     (hr0 : ∀ ω, (f 0 (x 0 ω) + (g 0 (x 0 ω)).toReal) - FStar 0 ≤ r0Bound)
     (t : ℕ)
@@ -294,7 +300,7 @@ theorem opgm_high_prob_regret_le {H : Type*} [NormedAddCommGroup H] [InnerProduc
   refine hprob.trans (measureReal_mono (ofPred_subset_ofPred.mpr fun ω hle ↦ ?_))
   have hr_unravel := opgm_regret_unravel_le hf hconv hg hpl hdiam hbdd hζ
     (fun k ↦ hopgm.1 k ω) (fun k ↦ hopgm.2.1 k ω)
-    (fun k ↦ hγ_eq ▸ hopgm.2.2.1 k ω) (fun k ↦ hγ_eq ▸ hopgm.2.2.2 k ω) t
+    (fun k ↦ hγ_eq ▸ hyStar k ω) (fun k ↦ hγ_eq ▸ hopgm.2.2 k ω) t
   have hr_le_U : F t (x t ω) - FStar t ≤ U ω := by
     have hsplit : κ + ∑ τ ∈ Finset.Icc 1 t, (ζ ^ (t - τ) * (2 * D_diam)) * ‖e (τ - 1) ω‖ =
         ζ ^ t * r0Bound +
@@ -329,6 +335,8 @@ theorem opgm_high_prob_regret_le_of_theta_le {H : Type*} [NormedAddCommGroup H]
     (hbdd : ∀ t, BddAbove (pointwiseVariation (fun k z ↦ f k z + (g k z).toReal) t '' D))
     (hζ : 0 ≤ 1 - μ / L)
     (hopgm : IsStochasticOPGM D L g grad x e)
+    (hyStar : ∀ t ω, ‖TauCeti.proximalMap (g t) (Real.toNNReal (1 / L))
+      (x t ω - (1 / L) • grad t (x t ω)) - x t ω‖ ≤ D_diam)
     (he : HasSubWeibullGradNoise e μP θ K)
     (hθ : θ ≤ 2 * Real.log 2)
     (hr0 : ∀ ω, (f 0 (x 0 ω) + (g 0 (x 0 ω)).toReal) - FStar 0 ≤ r0Bound)
@@ -344,12 +352,87 @@ theorem opgm_high_prob_regret_le_of_theta_le {H : Type*} [NormedAddCommGroup H]
           ∑ τ ∈ Finset.Icc 1 t, (1 - μ / L) ^ (t - τ) *
             (2 * D_diam * K (τ - 1) +
               totalVariation (fun k z ↦ f k z + (g k z).toReal) D FStar τ))} := by
-  refine opgm_high_prob_regret_le hf hconv hg hpl hdiam hbdd hζ hopgm he hr0 t hK'' hδ0 ?_
+  refine opgm_high_prob_regret_le hf hconv hg hpl hdiam hbdd hζ hopgm hyStar he hr0 t hK'' hδ0 ?_
   have hexp : (2 : ℝ)⁻¹ ≤ Real.exp (-(θ / 2)) := by
     have hlog : -Real.log 2 ≤ -(θ / 2) := by linarith
     calc (2 : ℝ)⁻¹ = Real.exp (-Real.log 2) := by rw [Real.exp_neg, Real.exp_log two_pos]
       _ ≤ Real.exp (-(θ / 2)) := Real.exp_le_exp.mpr hlog
   linarith
+
+private lemma opgm_hyStar_of_dom_subset {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] {Ω : Type*} {D : Set H} {D_diam L : ℝ}
+    {g : ℕ → H → EReal} {grad : ℕ → H → H} {x : ℕ → Ω → H}
+    (hL : 0 < L) (hg : ∀ t, IsProperConvexLsc (g t))
+    (hdiam : ∀ y ∈ D, ∀ z ∈ D, ‖y - z‖ ≤ D_diam)
+    (hdom : ∀ t z, g t z ≠ ⊤ → z ∈ D) (hx : ∀ t ω, x t ω ∈ D) (t : ℕ) (ω : Ω) :
+    ‖TauCeti.proximalMap (g t) (Real.toNNReal (1 / L))
+      (x t ω - (1 / L) • grad t (x t ω)) - x t ω‖ ≤ D_diam := by
+  have hγ : 0 < Real.toNNReal (1 / L) := Real.toNNReal_pos.mpr (one_div_pos.mpr hL)
+  have hg_t := (isProperConvexLsc_iff (g t)).mp (hg t)
+  have hne : g t (TauCeti.proximalMap (g t) (Real.toNNReal (1 / L))
+      (x t ω - (1 / L) • grad t (x t ω))) ≠ ⊤ :=
+    TauCeti.apply_proximalMap_ne_top hg_t.1 hg_t.2.1 hg_t.2.2 hγ _
+  exact hdiam _ (hdom t _ hne) (x t ω) (hx t ω)
+
+/-- **Theorem 4.1(1) under `dom(g_t) ⊆ D`**: when every `g t` is extended by `⊤` outside `D`
+(as for regularizers defined on `D` in `paper_CDC.tex`), the exact proximal point automatically
+lies in `D` so no separate proximal-step distance bound is needed. -/
+theorem opgm_expected_regret_le_of_dom_subset {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] {Ω : Type*} [MeasurableSpace Ω]
+    {μP : Measure Ω} [IsProbabilityMeasure μP] {D : Set H} {D_diam L μ θ : ℝ}
+    {f : ℕ → H → ℝ} {g : ℕ → H → EReal} {grad : ℕ → H → H} {FStar : ℕ → ℝ}
+    {x e : ℕ → Ω → H} {K : ℕ → ℝ}
+    (hf : ∀ t, HasSmoothGradOn D L (f t) (grad t)) (hconv : Convex ℝ D)
+    (hg : ∀ t, IsProperConvexLsc (g t))
+    (hdom : ∀ t z, g t z ≠ ⊤ → z ∈ D)
+    (hpl : ∀ t, IsProximalPLOn D μ (FStar t) (f t) (g t) (grad t) (1 / L))
+    (hdiam : ∀ y ∈ D, ∀ z ∈ D, ‖y - z‖ ≤ D_diam)
+    (hbdd : ∀ t, BddAbove (pointwiseVariation (fun k z ↦ f k z + (g k z).toReal) t '' D))
+    (hζ : 0 ≤ 1 - μ / L)
+    (hopgm : IsStochasticOPGM D L g grad x e)
+    (he : HasSubWeibullGradNoise e μP θ K)
+    (hr0 : Integrable (fun ω ↦ (f 0 (x 0 ω) + (g 0 (x 0 ω)).toReal) - FStar 0) μP)
+    (hmeas : ∀ t, AEStronglyMeasurable (fun ω ↦ f t (x t ω) + (g t (x t ω)).toReal) μP)
+    (t : ℕ) :
+    ∫ ω, ((f t (x t ω) + (g t (x t ω)).toReal) - FStar t) ∂μP ≤
+      (1 - μ / L) ^ t * ∫ ω, ((f 0 (x 0 ω) + (g 0 (x 0 ω)).toReal) - FStar 0) ∂μP +
+        ∑ τ ∈ Finset.Icc 1 t, (1 - μ / L) ^ (t - τ) *
+          (2 * D_diam * ∫ ω, ‖e (τ - 1) ω‖ ∂μP +
+            totalVariation (fun k z ↦ f k z + (g k z).toReal) D FStar τ) :=
+  opgm_expected_regret_le hf hconv hg hpl hdiam hbdd hζ hopgm
+    (opgm_hyStar_of_dom_subset (hf 0).pos hg hdiam hdom hopgm.1) he hr0 hmeas t
+
+/-- **Theorem 4.1(2) under `dom(g_t) ⊆ D`**: high-probability regret bound when every `g t` is
+extended by `⊤` outside `D`. -/
+theorem opgm_high_prob_regret_le_of_dom_subset {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] {Ω : Type*} [MeasurableSpace Ω]
+    {μP : Measure Ω} [IsProbabilityMeasure μP] {D : Set H} {D_diam L μ θ r0Bound : ℝ}
+    {f : ℕ → H → ℝ} {g : ℕ → H → EReal} {grad : ℕ → H → H} {FStar : ℕ → ℝ}
+    {x e : ℕ → Ω → H} {K : ℕ → ℝ}
+    (hf : ∀ t, HasSmoothGradOn D L (f t) (grad t)) (hconv : Convex ℝ D)
+    (hg : ∀ t, IsProperConvexLsc (g t))
+    (hdom : ∀ t z, g t z ≠ ⊤ → z ∈ D)
+    (hpl : ∀ t, IsProximalPLOn D μ (FStar t) (f t) (g t) (grad t) (1 / L))
+    (hdiam : ∀ y ∈ D, ∀ z ∈ D, ‖y - z‖ ≤ D_diam)
+    (hbdd : ∀ t, BddAbove (pointwiseVariation (fun k z ↦ f k z + (g k z).toReal) t '' D))
+    (hζ : 0 ≤ 1 - μ / L)
+    (hopgm : IsStochasticOPGM D L g grad x e)
+    (he : HasSubWeibullGradNoise e μP θ K)
+    (hr0 : ∀ ω, (f 0 (x 0 ω) + (g 0 (x 0 ω)).toReal) - FStar 0 ≤ r0Bound)
+    (t : ℕ)
+    (hK'' : 0 < (1 - μ / L) ^ t * r0Bound +
+      ∑ τ ∈ Finset.Icc 1 t, (1 - μ / L) ^ (t - τ) *
+        (2 * D_diam * K (τ - 1) +
+          totalVariation (fun k z ↦ f k z + (g k z).toReal) D FStar τ))
+    {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 2 * Real.exp (-(θ / 2))) :
+    1 - δ ≤ μP.real {ω | (f t (x t ω) + (g t (x t ω)).toReal) - FStar t ≤
+      Real.log (2 * δ⁻¹) ^ θ * (2 * Real.exp 1 / θ) ^ θ *
+        ((1 - μ / L) ^ t * r0Bound +
+          ∑ τ ∈ Finset.Icc 1 t, (1 - μ / L) ^ (t - τ) *
+            (2 * D_diam * K (τ - 1) +
+              totalVariation (fun k z ↦ f k z + (g k z).toReal) D FStar τ))} :=
+  opgm_high_prob_regret_le hf hconv hg hpl hdiam hbdd hζ hopgm
+    (opgm_hyStar_of_dom_subset (hf 0).pos hg hdiam hdom hopgm.1) he hr0 t hK'' hδ0 hδ
 
 end ConvergenceTheorems
 

@@ -12,54 +12,57 @@ module
 
 public import Papers.arxiv_2104_01513.Defs
 
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.FDeriv.Bilinear
-import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Papers.arxiv_2104_01513.SpatialIdentities
+import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
+import TauCeti.Analysis.PDE.ClassicalSolution
+import TauCeti.Analysis.PDE.WeakLaplacian
+import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 
 /-!
-# Temporal Evolution of `‖u(t)‖₂²` and the Energy Identity (`\label{lem-ei}`)
+# Temporal Evolution of `‖u(t)‖₂²` and the Energy Identity (Lemma 1)
 
 This module establishes the temporal differential identities for regular solutions
-`u : ℝ → ℝ² → ℝ³` of the constant mean curvature `H₀` surface heat flow on a bounded open
+`u : ℝ → ℝ² → ℝ³` of the constant mean curvature `H₀` surface heat flow on an open
 domain `Ω ⊆ ℝ²`:
 
-1. **`L²` norm evolution (`\eqref{monotonicity}`)**:
+1. **`L²` norm evolution (Section 2, (2.5))**:
    `(d/dt) ‖u(t)‖₂² = -2 N(u(t))` on `(0, T)`.
-2. **Differential energy dissipation (`\label{lem-ei}`)**:
+2. **Differential energy dissipation (Section 2, Lemma 1)**:
    `(d/dt) E(u(t)) = -‖u_t(t)‖₂²` on `(0, T)`.
-3. **Integrated energy identity (Lemma 2.1, `\label{lem-ei}`, `\eqref{ei}`)**:
+3. **Integrated energy identity (Lemma 1, Section 2, (2.3))**:
    `∫_{t₁}^{t₂} ∫_Ω ‖u_t(s, x)‖² dx ds + E(u(t₂)) = E(u(t₁))` for all `0 ≤ t₁ ≤ t₂ < T`,
    together with monotonicity `E(u(t₂)) ≤ E(u(t₁))`.
 
 ## Main declarations
 
-* `Papers.«arxiv-2104.01513».hasDerivAt_l2NormSq`: `(d/dt) ‖u(t)‖₂² = -2 N(u(t))`
-  (`\eqref{monotonicity}`).
-* `Papers.«arxiv-2104.01513».hasDerivAt_potentialEnergy`: `(d/dt) E(u(t)) = -‖u_t(t)‖₂²`.
-* `Papers.«arxiv-2104.01513».energy_identity`: Lemma 2.1 (`\label{lem-ei}`, `\eqref{ei}`).
-* `Papers.«arxiv-2104.01513».potentialEnergy_antitone`: monotonicity `E(u(t₂)) ≤ E(u(t₁))`.
+* `Papers.arxiv_2104_01513.hasDerivAt_l2NormSq`: `(d/dt) ‖u(t)‖₂² = -2 N(u(t))` ((2.5)).
+* `Papers.arxiv_2104_01513.hasDerivAt_potentialEnergy`: `(d/dt) E(u(t)) = -‖u_t(t)‖₂²`.
+* `Papers.arxiv_2104_01513.energy_identity`: Lemma 1 ((2.3)).
+* `Papers.arxiv_2104_01513.potentialEnergy_antitone`: monotonicity `E(u(t₂)) ≤ E(u(t₁))`.
 
 ## Source correspondence
 
-* Section 2, Lemma 2.1 (`\label{lem-ei}`, `\label{ei}`): `hasDerivAt_potentialEnergy`,
+* Section 2, Lemma 1 ((2.3)): `hasDerivAt_potentialEnergy`,
   `energy_identity`, `potentialEnergy_antitone`.
-* Section 2, Theorem 2.1 Step I (`\label{monotonicity}`): `hasDerivAt_l2NormSq`.
+* Section 2, Theorem 1 Step I ((2.5)): `hasDerivAt_l2NormSq`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
 namespace Papers.arxiv_2104_01513
 
 open Bornology Filter InnerProductSpace Laplacian MeasureTheory Metric Set TopologicalSpace
-open scoped ENNReal Gradient InnerProductSpace Topology
+open scoped Distributions ENNReal Gradient InnerProductSpace Topology
 
-private def basisX2 : EuclideanSpace ℝ (Fin 2) := EuclideanSpace.single 0 1
+attribute [local instance] TauCeti.W1p0.instNormedAddCommGroup TauCeti.W1p0.instInnerProductSpace
 
-private def basisY2 : EuclideanSpace ℝ (Fin 2) := EuclideanSpace.single 1 1
+private abbrev E2 := EuclideanSpace ℝ (Fin 2)
+
+private def basisX2 : E2 := EuclideanSpace.single 0 1
+
+private def basisY2 : E2 := EuclideanSpace.single 1 1
 
 private lemma norm_basisX2 : ‖basisX2‖ = 1 := by
   simp [basisX2, PiLp.norm_single]
@@ -67,455 +70,641 @@ private lemma norm_basisX2 : ‖basisX2‖ = 1 := by
 private lemma norm_basisY2 : ‖basisY2‖ = 1 := by
   simp [basisY2, PiLp.norm_single]
 
-private lemma hasDerivAt_partialX
-    {u ut : ℝ → EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)}
-    {t : ℝ} {x : EuclideanSpace ℝ (Fin 2)}
-    (hfd : HasDerivAt (fun s ↦ fderiv ℝ (u s) x) (fderiv ℝ (ut t) x) t) :
-    HasDerivAt (fun s ↦ partialX (u s) x) (partialX (ut t) x) t :=
-  (ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisX2).hasFDerivAt.comp_hasDerivAt
-    t hfd
-
-private lemma hasDerivAt_partialY
-    {u ut : ℝ → EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)}
-    {t : ℝ} {x : EuclideanSpace ℝ (Fin 2)}
-    (hfd : HasDerivAt (fun s ↦ fderiv ℝ (u s) x) (fderiv ℝ (ut t) x) t) :
-    HasDerivAt (fun s ↦ partialY (u s) x) (partialY (ut t) x) t :=
-  (ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisY2).hasFDerivAt.comp_hasDerivAt
-    t hfd
-
-private lemma exists_compact_subinterval_bound
+/-- From the PDE `u_t = Δu - 2 H₀ (u_x ∧ u_y)` and continuous extensions of `u_t` and `Du` to
+`closure Ω`, each coordinate Laplacian `Δ(uᵢ)` lies in `L²(Ω)`. -/
+theorem memLp_laplacian_coord_of_pde
     {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
     (hOmega_bdd : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin 2))))
-    {T : ℝ} {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T) :
-    ∃ (a b : ℝ), 0 < a ∧ a < t₀ ∧ t₀ < b ∧ b < T ∧
-      Icc a b ⊆ Ioo 0 T ∧
-      IsCompact (Icc a b ×ˢ closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))) ∧
-      IsFiniteMeasure (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) := by
-  obtain ⟨a, ha0, hat₀⟩ := exists_between ht₀.1
-  obtain ⟨b, ht₀b, hbT⟩ := exists_between ht₀.2
-  exact ⟨a, b, ha0, hat₀, ht₀b, hbT,
-    fun s hs ↦ ⟨ha0.trans_le hs.1, hs.2.trans_lt hbT⟩,
-    isCompact_Icc.prod hOmega_bdd.isCompact_closure,
-    isFiniteMeasure_restrict.2 hOmega_bdd.measure_lt_top.ne⟩
-
-private lemma hasDerivAt_integral_norm_sq
-    {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
-    (hOmega_bdd : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin 2))))
-    {T : ℝ} {u ut : ℝ → EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)}
-    (hu_deriv : ∀ t ∈ Ioo 0 T, ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-      HasDerivAt (fun s ↦ u s x) (ut t x) t)
-    (hu_joint : ContinuousOn (fun p : ℝ × EuclideanSpace ℝ (Fin 2) ↦ u p.1 p.2)
-      (Ioo 0 T ×ˢ closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))))
-    (hut_joint : ContinuousOn (fun p : ℝ × EuclideanSpace ℝ (Fin 2) ↦ ut p.1 p.2)
-      (Ioo 0 T ×ˢ closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))))
-    {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T) :
-    HasDerivAt (fun t ↦ ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖u t x‖ ^ 2)
-      (2 * ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ⟪u t₀ x, ut t₀ x⟫_ℝ) t₀ := by
-  let μ := volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))
-  have hOm := Omega.isOpen.measurableSet
-  obtain ⟨a, b, _, hat₀, ht₀b, _, hIcc_sub, hcomp, _⟩ :=
-    exists_compact_subinterval_bound hOmega_bdd ht₀
-  obtain ⟨Su, hSu⟩ := hcomp.exists_bound_of_continuousOn
-    (hu_joint.mono (Set.prod_mono hIcc_sub subset_rfl))
-  obtain ⟨Sut, hSut⟩ := hcomp.exists_bound_of_continuousOn
-    (hut_joint.mono (Set.prod_mono hIcc_sub subset_rfl))
-  let Mu : ℝ := max Su 0
-  let Mut : ℝ := max Sut 0
-  let C : ℝ := 2 * Mu * Mut
-  have hF_meas : ∀ᶠ t in 𝓝 t₀, AEStronglyMeasurable (fun x ↦ ‖u t x‖ ^ 2) μ := by
-    filter_upwards [Ioo_mem_nhds hat₀ ht₀b] with t ht
-    have hc : ContinuousOn (fun x ↦ ‖u t x‖ ^ 2) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      ((hu_joint.comp (continuousOn_const.prodMk continuousOn_id)
-        fun x hx ↦ ⟨hIcc_sub ⟨ht.1.le, ht.2.le⟩, subset_closure hx⟩).norm).pow 2
-    exact hc.aestronglyMeasurable hOm
-  have hF_int : Integrable (fun x ↦ ‖u t₀ x‖ ^ 2) μ := by
-    have hc : ContinuousOn (fun x ↦ ‖u t₀ x‖ ^ 2) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      ((hu_joint.comp (continuousOn_const.prodMk continuousOn_id)
-        fun x _ ↦ ⟨ht₀, subset_closure ‹_›⟩).norm).pow 2
-    refine Integrable.of_bound (hc.aestronglyMeasurable hOm) (Mu ^ 2) ?_
-    filter_upwards [ae_restrict_mem hOm] with x hx
-    rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
-    have hn : ‖u t₀ x‖ ≤ Mu :=
-      (hSu (t₀, x) ⟨⟨hat₀.le, ht₀b.le⟩, subset_closure hx⟩).trans (le_max_left _ _)
-    exact pow_le_pow_left₀ (norm_nonneg _) hn 2
-  have hF'_meas : AEStronglyMeasurable (fun x ↦ 2 * ⟪u t₀ x, ut t₀ x⟫_ℝ) μ := by
-    have hcu : ContinuousOn (fun x ↦ u t₀ x) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      hu_joint.comp (continuousOn_const.prodMk continuousOn_id) fun x hx ↦ ⟨ht₀, subset_closure hx⟩
-    have hcut : ContinuousOn (fun x ↦ ut t₀ x) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      hut_joint.comp (continuousOn_const.prodMk continuousOn_id)
-        fun x hx ↦ ⟨ht₀, subset_closure hx⟩
-    exact (continuousOn_const.mul (hcu.inner hcut)).aestronglyMeasurable hOm
-  have h_bound : ∀ᵐ x ∂μ, ∀ t ∈ Ioo a b, ‖2 * ⟪u t x, ut t x⟫_ℝ‖ ≤ C := by
-    filter_upwards [ae_restrict_mem hOm] with x hx t ht
-    rw [Real.norm_eq_abs, abs_mul, abs_of_pos two_pos]
-    have h1 : ‖u t x‖ ≤ Mu :=
-      (hSu (t, x) ⟨⟨ht.1.le, ht.2.le⟩, subset_closure hx⟩).trans (le_max_left _ _)
-    have h2 : ‖ut t x‖ ≤ Mut :=
-      (hSut (t, x) ⟨⟨ht.1.le, ht.2.le⟩, subset_closure hx⟩).trans (le_max_left _ _)
-    calc 2 * |⟪u t x, ut t x⟫_ℝ| ≤ 2 * (‖u t x‖ * ‖ut t x‖) :=
-          mul_le_mul_of_nonneg_left (abs_real_inner_le_norm _ _) zero_le_two
-      _ ≤ 2 * (Mu * Mut) :=
-          mul_le_mul_of_nonneg_left
-            (mul_le_mul h1 h2 (norm_nonneg _) (le_max_right _ _)) zero_le_two
-      _ = C := by ring
-  have h_diff : ∀ᵐ x ∂μ, ∀ t ∈ Ioo a b,
-      HasDerivAt (fun s ↦ ‖u s x‖ ^ 2) (2 * ⟪u t x, ut t x⟫_ℝ) t := by
-    filter_upwards [ae_restrict_mem hOm] with x hx t ht
-    have hd := (hu_deriv t (hIcc_sub ⟨ht.1.le, ht.2.le⟩) x hx).norm_sq
-    exact hd.congr_deriv (by rw [real_inner_comm])
-  have hd_int := (hasDerivAt_integral_of_dominated_loc_of_deriv_le
-    (Ioo_mem_nhds hat₀ ht₀b) hF_meas hF_int hF'_meas h_bound (integrable_const C) h_diff).2
-  rwa [integral_const_mul] at hd_int
-
-private lemma hasDerivAt_integral_dirichlet
-    {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
-    (hOmega_bdd : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin 2))))
-    {T : ℝ} {u ut : ℝ → EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)}
-    {du dut : ℝ → EuclideanSpace ℝ (Fin 2) →
+    {H₀ : ℝ} {u ut : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)}
+    {du : EuclideanSpace ℝ (Fin 2) →
       (EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 3))}
-    (hdu_eq : ∀ t ∈ Ioo 0 T, EqOn (fderiv ℝ (u t)) (du t) (Omega : Set (EuclideanSpace ℝ (Fin 2))))
-    (hdut_eq : ∀ t ∈ Ioo 0 T,
-      EqOn (fderiv ℝ (ut t)) (dut t) (Omega : Set (EuclideanSpace ℝ (Fin 2))))
-    (hu_fd_deriv : ∀ t ∈ Ioo 0 T, ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-      HasDerivAt (fun s ↦ fderiv ℝ (u s) x) (fderiv ℝ (ut t) x) t)
-    (hdu_joint : ContinuousOn (fun p : ℝ × EuclideanSpace ℝ (Fin 2) ↦ du p.1 p.2)
-      (Ioo 0 T ×ˢ closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))))
-    (hdut_joint : ContinuousOn (fun p : ℝ × EuclideanSpace ℝ (Fin 2) ↦ dut p.1 p.2)
-      (Ioo 0 T ×ˢ closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))))
-    {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T) :
-    HasDerivAt
-      (fun t ↦ ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-        (‖partialX (u t) x‖ ^ 2 + ‖partialY (u t) x‖ ^ 2))
-      (2 * ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-        (⟪partialX (u t₀) x, partialX (ut t₀) x⟫_ℝ +
-          ⟪partialY (u t₀) x, partialY (ut t₀) x⟫_ℝ)) t₀ := by
+    (hu_cd : ContDiffOn ℝ 2 u (Omega : Set (EuclideanSpace ℝ (Fin 2))))
+    (hdu_cl : ContinuousOn du (closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))))
+    (hdu_eq : EqOn (fderiv ℝ u) du (Omega : Set (EuclideanSpace ℝ (Fin 2))))
+    (hut_cl : ContinuousOn ut (closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))))
+    (hpde : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
+      ut x = Δ u x - (2 * H₀) • vec3Cross (partialX u x) (partialY u x))
+    (i : Fin 3) :
+    MemLp (Δ (fun y ↦ u y i)) 2
+      (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) := by
   let μ := volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))
-  have hOm := Omega.isOpen.measurableSet
-  obtain ⟨a, b, _, hat₀, ht₀b, _, hIcc_sub, hcomp, _⟩ :=
-    exists_compact_subinterval_bound hOmega_bdd ht₀
-  obtain ⟨Sdu, hSdu⟩ := hcomp.exists_bound_of_continuousOn
-    (hdu_joint.mono (Set.prod_mono hIcc_sub subset_rfl))
-  obtain ⟨Sdut, hSdut⟩ := hcomp.exists_bound_of_continuousOn
-    (hdut_joint.mono (Set.prod_mono hIcc_sub subset_rfl))
-  let Mdu : ℝ := max Sdu 0
-  let Mdut : ℝ := max Sdut 0
-  let C : ℝ := 4 * Mdu * Mdut
-  have hpx_bnd : ∀ t ∈ Icc a b, ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-      ‖partialX (u t) x‖ ≤ Mdu ∧ ‖partialY (u t) x‖ ≤ Mdu := by
-    intro t ht x hx
-    have h1 : ‖du t x‖ ≤ Mdu :=
-      (hSdu (t, x) ⟨ht, subset_closure hx⟩).trans (le_max_left _ _)
-    refine ⟨?_, ?_⟩
-    · calc ‖partialX (u t) x‖ = ‖du t x basisX2‖ := by
-            simp [partialX_def, basisX2, hdu_eq t (hIcc_sub ht) hx]
-        _ ≤ ‖du t x‖ * ‖basisX2‖ := ContinuousLinearMap.le_opNorm _ _
-        _ ≤ Mdu * 1 := mul_le_mul h1 norm_basisX2.le (norm_nonneg _) (le_max_right _ _)
-        _ = Mdu := mul_one _
-    · calc ‖partialY (u t) x‖ = ‖du t x basisY2‖ := by
-            simp [partialY_def, basisY2, hdu_eq t (hIcc_sub ht) hx]
-        _ ≤ ‖du t x‖ * ‖basisY2‖ := ContinuousLinearMap.le_opNorm _ _
-        _ ≤ Mdu * 1 := mul_le_mul h1 norm_basisY2.le (norm_nonneg _) (le_max_right _ _)
-        _ = Mdu := mul_one _
-  have hpxt_bnd : ∀ t ∈ Icc a b, ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-      ‖partialX (ut t) x‖ ≤ Mdut ∧ ‖partialY (ut t) x‖ ≤ Mdut := by
-    intro t ht x hx
-    have h1 : ‖dut t x‖ ≤ Mdut :=
-      (hSdut (t, x) ⟨ht, subset_closure hx⟩).trans (le_max_left _ _)
-    refine ⟨?_, ?_⟩
-    · calc ‖partialX (ut t) x‖ = ‖dut t x basisX2‖ := by
-            simp [partialX_def, basisX2, hdut_eq t (hIcc_sub ht) hx]
-        _ ≤ ‖dut t x‖ * ‖basisX2‖ := ContinuousLinearMap.le_opNorm _ _
-        _ ≤ Mdut * 1 := mul_le_mul h1 norm_basisX2.le (norm_nonneg _) (le_max_right _ _)
-        _ = Mdut := mul_one _
-    · calc ‖partialY (ut t) x‖ = ‖dut t x basisY2‖ := by
-            simp [partialY_def, basisY2, hdut_eq t (hIcc_sub ht) hx]
-        _ ≤ ‖dut t x‖ * ‖basisY2‖ := ContinuousLinearMap.le_opNorm _ _
-        _ ≤ Mdut * 1 := mul_le_mul h1 norm_basisY2.le (norm_nonneg _) (le_max_right _ _)
-        _ = Mdut := mul_one _
-  have hcont_slice (t : ℝ) (ht : t ∈ Ioo 0 T) :
-      ContinuousOn (fun x ↦ ‖partialX (u t) x‖ ^ 2 + ‖partialY (u t) x‖ ^ 2)
-        (Omega : Set (EuclideanSpace ℝ (Fin 2))) := by
-    have hcdu : ContinuousOn (du t) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      hdu_joint.comp (continuousOn_const.prodMk continuousOn_id) fun x hx ↦ ⟨ht, subset_closure hx⟩
-    have hcX : ContinuousOn (partialX (u t)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisX2).continuous.comp_continuousOn
-        hcdu).congr fun x hx ↦ by simp [partialX_def, basisX2, hdu_eq t ht hx]
-    have hcY : ContinuousOn (partialY (u t)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisY2).continuous.comp_continuousOn
-        hcdu).congr fun x hx ↦ by simp [partialY_def, basisY2, hdu_eq t ht hx]
-    exact (hcX.norm.pow 2).add (hcY.norm.pow 2)
-  have hF_meas : ∀ᶠ t in 𝓝 t₀,
-      AEStronglyMeasurable (fun x ↦ ‖partialX (u t) x‖ ^ 2 + ‖partialY (u t) x‖ ^ 2) μ := by
-    filter_upwards [Ioo_mem_nhds hat₀ ht₀b] with t ht
-    exact (hcont_slice t (hIcc_sub ⟨ht.1.le, ht.2.le⟩)).aestronglyMeasurable hOm
-  have hF_int : Integrable
-      (fun x ↦ ‖partialX (u t₀) x‖ ^ 2 + ‖partialY (u t₀) x‖ ^ 2) μ := by
-    refine Integrable.of_bound ((hcont_slice t₀ ht₀).aestronglyMeasurable hOm)
-      (Mdu ^ 2 + Mdu ^ 2) ?_
-    filter_upwards [ae_restrict_mem hOm] with x hx
-    rw [Real.norm_eq_abs, abs_of_nonneg (add_nonneg (sq_nonneg _) (sq_nonneg _))]
-    obtain ⟨h1, h2⟩ := hpx_bnd t₀ ⟨hat₀.le, ht₀b.le⟩ x hx
-    exact add_le_add (pow_le_pow_left₀ (norm_nonneg _) h1 2)
-      (pow_le_pow_left₀ (norm_nonneg _) h2 2)
-  have hF'_meas : AEStronglyMeasurable
-      (fun x ↦ 2 * (⟪partialX (u t₀) x, partialX (ut t₀) x⟫_ℝ +
-        ⟪partialY (u t₀) x, partialY (ut t₀) x⟫_ℝ)) μ := by
-    have hcdu : ContinuousOn (du t₀) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      hdu_joint.comp (continuousOn_const.prodMk continuousOn_id)
-        fun x hx ↦ ⟨ht₀, subset_closure hx⟩
-    have hcdut : ContinuousOn (dut t₀) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      hdut_joint.comp (continuousOn_const.prodMk continuousOn_id)
-        fun x hx ↦ ⟨ht₀, subset_closure hx⟩
-    have hcX : ContinuousOn (partialX (u t₀)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisX2).continuous.comp_continuousOn
-        hcdu).congr fun x hx ↦ by simp [partialX_def, basisX2, hdu_eq t₀ ht₀ hx]
-    have hcY : ContinuousOn (partialY (u t₀)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisY2).continuous.comp_continuousOn
-        hcdu).congr fun x hx ↦ by simp [partialY_def, basisY2, hdu_eq t₀ ht₀ hx]
-    have hcXt : ContinuousOn (partialX (ut t₀)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisX2).continuous.comp_continuousOn
-        hcdut).congr fun x hx ↦ by simp [partialX_def, basisX2, hdut_eq t₀ ht₀ hx]
-    have hcYt : ContinuousOn (partialY (ut t₀)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisY2).continuous.comp_continuousOn
-        hcdut).congr fun x hx ↦ by simp [partialY_def, basisY2, hdut_eq t₀ ht₀ hx]
-    exact (continuousOn_const.mul ((hcX.inner hcXt).add (hcY.inner hcYt))).aestronglyMeasurable hOm
-  have h_bound : ∀ᵐ x ∂μ, ∀ t ∈ Ioo a b,
-      ‖2 * (⟪partialX (u t) x, partialX (ut t) x⟫_ℝ +
-        ⟪partialY (u t) x, partialY (ut t) x⟫_ℝ)‖ ≤ C := by
-    filter_upwards [ae_restrict_mem hOm] with x hx t ht
-    rw [Real.norm_eq_abs, abs_mul, abs_of_pos two_pos]
-    obtain ⟨hx1, hy1⟩ := hpx_bnd t ⟨ht.1.le, ht.2.le⟩ x hx
-    obtain ⟨hx2, hy2⟩ := hpxt_bnd t ⟨ht.1.le, ht.2.le⟩ x hx
-    have h1 : |⟪partialX (u t) x, partialX (ut t) x⟫_ℝ| ≤ Mdu * Mdut :=
-      (abs_real_inner_le_norm _ _).trans
-        (mul_le_mul hx1 hx2 (norm_nonneg _) (le_max_right _ _))
-    have h2 : |⟪partialY (u t) x, partialY (ut t) x⟫_ℝ| ≤ Mdu * Mdut :=
-      (abs_real_inner_le_norm _ _).trans
-        (mul_le_mul hy1 hy2 (norm_nonneg _) (le_max_right _ _))
-    have habs : |⟪partialX (u t) x, partialX (ut t) x⟫_ℝ +
-        ⟪partialY (u t) x, partialY (ut t) x⟫_ℝ| ≤ 2 * (Mdu * Mdut) :=
-      (abs_add_le _ _).trans (by linarith)
-    calc 2 * |⟪partialX (u t) x, partialX (ut t) x⟫_ℝ +
-          ⟪partialY (u t) x, partialY (ut t) x⟫_ℝ|
-        ≤ 2 * (2 * (Mdu * Mdut)) := mul_le_mul_of_nonneg_left habs zero_le_two
-      _ = C := by ring
-  have h_diff : ∀ᵐ x ∂μ, ∀ t ∈ Ioo a b,
-      HasDerivAt (fun s ↦ ‖partialX (u s) x‖ ^ 2 + ‖partialY (u s) x‖ ^ 2)
-        (2 * (⟪partialX (u t) x, partialX (ut t) x⟫_ℝ +
-          ⟪partialY (u t) x, partialY (ut t) x⟫_ℝ)) t := by
-    filter_upwards [ae_restrict_mem hOm] with x hx t ht
-    have hfd := hu_fd_deriv t (hIcc_sub ⟨ht.1.le, ht.2.le⟩) x hx
-    have hd1 := (hasDerivAt_partialX hfd).norm_sq
-    have hd2 := (hasDerivAt_partialY hfd).norm_sq
-    convert hd1.add hd2 using 1
-    rw [real_inner_comm (partialX (ut t) x), real_inner_comm (partialY (ut t) x)]
-    ring
-  have hd_int := (hasDerivAt_integral_of_dominated_loc_of_deriv_le
-    (Ioo_mem_nhds hat₀ ht₀b) hF_meas hF_int hF'_meas h_bound (integrable_const C) h_diff).2
-  rwa [integral_const_mul] at hd_int
+  have hO := Omega.isOpen
+  have hOm := hO.measurableSet
+  have : IsFiniteMeasure μ := isFiniteMeasure_restrict.2 hOmega_bdd.measure_lt_top.ne
+  have hwi : ContDiffOn ℝ 2 (fun y ↦ u y i) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
+    (EuclideanSpace.proj i : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ).contDiff.comp_contDiffOn hu_cd
+  have hmeas : AEStronglyMeasurable (Δ (fun y ↦ u y i)) μ :=
+    (hwi.continuousOn_laplacian hO).aestronglyMeasurable hOm
+  obtain ⟨Sut, hSut⟩ := hOmega_bdd.isCompact_closure.exists_bound_of_continuousOn hut_cl
+  obtain ⟨Sdu, hSdu⟩ := hOmega_bdd.isCompact_closure.exists_bound_of_continuousOn hdu_cl
+  let Mut := max Sut 0
+  let Mdu := max Sdu 0
+  refine MemLp.of_bound hmeas (Mut + |2 * H₀| * (Mdu * Mdu)) ?_
+  filter_upwards [ae_restrict_mem hOm] with x hx
+  have hx_cd : ContDiffAt ℝ 2 u x := (hu_cd x hx).contDiffAt (hO.mem_nhds hx)
+  have hlap_eq : Δ (fun y ↦ u y i) x = Δ u x i := (laplacian_apply hx_cd i).symm
+  have hΔ_eq : Δ u x = ut x + (2 * H₀) • vec3Cross (partialX u x) (partialY u x) := by
+    have hp := hpde x hx
+    ext j
+    have := congrArg (fun v : EuclideanSpace ℝ (Fin 3) ↦ v j) hp
+    simp only [PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply] at this ⊢
+    linarith
+  have hut_le : ‖ut x‖ ≤ Mut := (hSut x (subset_closure hx)).trans (le_max_left _ _)
+  have hpx_le : ‖partialX u x‖ ≤ Mdu := by
+    calc ‖partialX u x‖ = ‖du x basisX2‖ := by simp [partialX_def, basisX2, hdu_eq hx]
+      _ ≤ ‖du x‖ * ‖basisX2‖ := ContinuousLinearMap.le_opNorm _ _
+      _ ≤ Mdu * 1 := mul_le_mul ((hSdu x (subset_closure hx)).trans (le_max_left _ _))
+          norm_basisX2.le (norm_nonneg _) (le_max_right _ _)
+      _ = Mdu := mul_one _
+  have hpy_le : ‖partialY u x‖ ≤ Mdu := by
+    calc ‖partialY u x‖ = ‖du x basisY2‖ := by simp [partialY_def, basisY2, hdu_eq hx]
+      _ ≤ ‖du x‖ * ‖basisY2‖ := ContinuousLinearMap.le_opNorm _ _
+      _ ≤ Mdu * 1 := mul_le_mul ((hSdu x (subset_closure hx)).trans (le_max_left _ _))
+          norm_basisY2.le (norm_nonneg _) (le_max_right _ _)
+      _ = Mdu := mul_one _
+  have hcross_le : ‖(2 * H₀) • vec3Cross (partialX u x) (partialY u x)‖ ≤
+      |2 * H₀| * (Mdu * Mdu) := by
+    rw [norm_smul, Real.norm_eq_abs]
+    exact mul_le_mul_of_nonneg_left
+      ((norm_vec3Cross_le _ _).trans
+        (mul_le_mul hpx_le hpy_le (norm_nonneg _) (le_max_right _ _)))
+      (abs_nonneg _)
+  rw [hlap_eq, Real.norm_eq_abs]
+  calc |Δ u x i| ≤ ‖Δ u x‖ := PiLp.norm_apply_le (Δ u x) i
+    _ = ‖ut x + (2 * H₀) • vec3Cross (partialX u x) (partialY u x)‖ := by rw [hΔ_eq]
+    _ ≤ ‖ut x‖ + ‖(2 * H₀) • vec3Cross (partialX u x) (partialY u x)‖ := norm_add_le _ _
+    _ ≤ Mut + |2 * H₀| * (Mdu * Mdu) := add_le_add hut_le hcross_le
 
-private lemma hasDerivAt_integral_tripleVolume
-    {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
-    (hOmega_bdd : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin 2))))
-    {T : ℝ} {u ut : ℝ → EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)}
-    {du dut : ℝ → EuclideanSpace ℝ (Fin 2) →
-      (EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 3))}
-    (hdu_eq : ∀ t ∈ Ioo 0 T, EqOn (fderiv ℝ (u t)) (du t) (Omega : Set (EuclideanSpace ℝ (Fin 2))))
-    (hdut_eq : ∀ t ∈ Ioo 0 T,
-      EqOn (fderiv ℝ (ut t)) (dut t) (Omega : Set (EuclideanSpace ℝ (Fin 2))))
-    (hu_deriv : ∀ t ∈ Ioo 0 T, ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-      HasDerivAt (fun s ↦ u s x) (ut t x) t)
-    (hu_fd_deriv : ∀ t ∈ Ioo 0 T, ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-      HasDerivAt (fun s ↦ fderiv ℝ (u s) x) (fderiv ℝ (ut t) x) t)
-    (hu_joint : ContinuousOn (fun p : ℝ × EuclideanSpace ℝ (Fin 2) ↦ u p.1 p.2)
-      (Ioo 0 T ×ˢ closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))))
-    (hut_joint : ContinuousOn (fun p : ℝ × EuclideanSpace ℝ (Fin 2) ↦ ut p.1 p.2)
-      (Ioo 0 T ×ˢ closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))))
-    (hdu_joint : ContinuousOn (fun p : ℝ × EuclideanSpace ℝ (Fin 2) ↦ du p.1 p.2)
-      (Ioo 0 T ×ˢ closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))))
-    (hdut_joint : ContinuousOn (fun p : ℝ × EuclideanSpace ℝ (Fin 2) ↦ dut p.1 p.2)
-      (Ioo 0 T ×ˢ closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))))
-    {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T) :
-    HasDerivAt
-      (fun t ↦ ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-        ⟪u t x, vec3Cross (partialX (u t) x) (partialY (u t) x)⟫_ℝ)
-      (∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-        (⟪ut t₀ x, vec3Cross (partialX (u t₀) x) (partialY (u t₀) x)⟫_ℝ +
-          ⟪u t₀ x, vec3Cross (partialX (ut t₀) x) (partialY (u t₀) x)⟫_ℝ +
-          ⟪u t₀ x, vec3Cross (partialX (u t₀) x) (partialY (ut t₀) x)⟫_ℝ)) t₀ := by
-  let μ := volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))
-  have hOm := Omega.isOpen.measurableSet
-  obtain ⟨a, b, _, hat₀, ht₀b, _, hIcc_sub, hcomp, _⟩ :=
-    exists_compact_subinterval_bound hOmega_bdd ht₀
-  obtain ⟨Su, hSu⟩ := hcomp.exists_bound_of_continuousOn
-    (hu_joint.mono (Set.prod_mono hIcc_sub subset_rfl))
-  obtain ⟨Sut, hSut⟩ := hcomp.exists_bound_of_continuousOn
-    (hut_joint.mono (Set.prod_mono hIcc_sub subset_rfl))
-  obtain ⟨Sdu, hSdu⟩ := hcomp.exists_bound_of_continuousOn
-    (hdu_joint.mono (Set.prod_mono hIcc_sub subset_rfl))
-  obtain ⟨Sdut, hSdut⟩ := hcomp.exists_bound_of_continuousOn
-    (hdut_joint.mono (Set.prod_mono hIcc_sub subset_rfl))
-  let Mu : ℝ := max Su 0
-  let Mut : ℝ := max Sut 0
-  let Mdu : ℝ := max Sdu 0
-  let Mdut : ℝ := max Sdut 0
-  let C : ℝ := Mut * (Mdu * Mdu) + Mu * (Mdut * Mdu) + Mu * (Mdu * Mdut)
-  have hpx_bnd : ∀ t ∈ Icc a b, ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-      ‖partialX (u t) x‖ ≤ Mdu ∧ ‖partialY (u t) x‖ ≤ Mdu := by
-    intro t ht x hx
-    have h1 : ‖du t x‖ ≤ Mdu :=
-      (hSdu (t, x) ⟨ht, subset_closure hx⟩).trans (le_max_left _ _)
-    refine ⟨?_, ?_⟩
-    · calc ‖partialX (u t) x‖ = ‖du t x basisX2‖ := by
-            simp [partialX_def, basisX2, hdu_eq t (hIcc_sub ht) hx]
-        _ ≤ ‖du t x‖ * ‖basisX2‖ := ContinuousLinearMap.le_opNorm _ _
-        _ ≤ Mdu * 1 := mul_le_mul h1 norm_basisX2.le (norm_nonneg _) (le_max_right _ _)
-        _ = Mdu := mul_one _
-    · calc ‖partialY (u t) x‖ = ‖du t x basisY2‖ := by
-            simp [partialY_def, basisY2, hdu_eq t (hIcc_sub ht) hx]
-        _ ≤ ‖du t x‖ * ‖basisY2‖ := ContinuousLinearMap.le_opNorm _ _
-        _ ≤ Mdu * 1 := mul_le_mul h1 norm_basisY2.le (norm_nonneg _) (le_max_right _ _)
-        _ = Mdu := mul_one _
-  have hpxt_bnd : ∀ t ∈ Icc a b, ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-      ‖partialX (ut t) x‖ ≤ Mdut ∧ ‖partialY (ut t) x‖ ≤ Mdut := by
-    intro t ht x hx
-    have h1 : ‖dut t x‖ ≤ Mdut :=
-      (hSdut (t, x) ⟨ht, subset_closure hx⟩).trans (le_max_left _ _)
-    refine ⟨?_, ?_⟩
-    · calc ‖partialX (ut t) x‖ = ‖dut t x basisX2‖ := by
-            simp [partialX_def, basisX2, hdut_eq t (hIcc_sub ht) hx]
-        _ ≤ ‖dut t x‖ * ‖basisX2‖ := ContinuousLinearMap.le_opNorm _ _
-        _ ≤ Mdut * 1 := mul_le_mul h1 norm_basisX2.le (norm_nonneg _) (le_max_right _ _)
-        _ = Mdut := mul_one _
-    · calc ‖partialY (ut t) x‖ = ‖dut t x basisY2‖ := by
-            simp [partialY_def, basisY2, hdut_eq t (hIcc_sub ht) hx]
-        _ ≤ ‖dut t x‖ * ‖basisY2‖ := ContinuousLinearMap.le_opNorm _ _
-        _ ≤ Mdut * 1 := mul_le_mul h1 norm_basisY2.le (norm_nonneg _) (le_max_right _ _)
-        _ = Mdut := mul_one _
-  have hcont_F (t : ℝ) (ht : t ∈ Ioo 0 T) :
-      ContinuousOn (fun x ↦ ⟪u t x, vec3Cross (partialX (u t) x) (partialY (u t) x)⟫_ℝ)
-        (Omega : Set (EuclideanSpace ℝ (Fin 2))) := by
-    have hcu : ContinuousOn (u t) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      hu_joint.comp (continuousOn_const.prodMk continuousOn_id) fun x hx ↦ ⟨ht, subset_closure hx⟩
-    have hcdu : ContinuousOn (du t) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      hdu_joint.comp (continuousOn_const.prodMk continuousOn_id) fun x hx ↦ ⟨ht, subset_closure hx⟩
-    have hcX : ContinuousOn (partialX (u t)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisX2).continuous.comp_continuousOn
-        hcdu).congr fun x hx ↦ by simp [partialX_def, basisX2, hdu_eq t ht hx]
-    have hcY : ContinuousOn (partialY (u t)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisY2).continuous.comp_continuousOn
-        hcdu).congr fun x hx ↦ by simp [partialY_def, basisY2, hdu_eq t ht hx]
-    exact hcu.inner (vec3CrossBilinL.continuous₂.comp_continuousOn (hcX.prodMk hcY))
-  have hF_meas : ∀ᶠ t in 𝓝 t₀,
-      AEStronglyMeasurable
-        (fun x ↦ ⟪u t x, vec3Cross (partialX (u t) x) (partialY (u t) x)⟫_ℝ) μ := by
-    filter_upwards [Ioo_mem_nhds hat₀ ht₀b] with t ht
-    exact (hcont_F t (hIcc_sub ⟨ht.1.le, ht.2.le⟩)).aestronglyMeasurable hOm
-  have hF_int : Integrable
-      (fun x ↦ ⟪u t₀ x, vec3Cross (partialX (u t₀) x) (partialY (u t₀) x)⟫_ℝ) μ := by
-    refine Integrable.of_bound ((hcont_F t₀ ht₀).aestronglyMeasurable hOm) (Mu * (Mdu * Mdu)) ?_
-    filter_upwards [ae_restrict_mem hOm] with x hx
-    rw [Real.norm_eq_abs]
-    have hu_le : ‖u t₀ x‖ ≤ Mu :=
-      (hSu (t₀, x) ⟨⟨hat₀.le, ht₀b.le⟩, subset_closure hx⟩).trans (le_max_left _ _)
-    obtain ⟨hx1, hy1⟩ := hpx_bnd t₀ ⟨hat₀.le, ht₀b.le⟩ x hx
-    calc |⟪u t₀ x, vec3Cross (partialX (u t₀) x) (partialY (u t₀) x)⟫_ℝ|
-        ≤ ‖u t₀ x‖ * ‖vec3Cross (partialX (u t₀) x) (partialY (u t₀) x)‖ :=
-          abs_real_inner_le_norm _ _
-      _ ≤ ‖u t₀ x‖ * (‖partialX (u t₀) x‖ * ‖partialY (u t₀) x‖) :=
-          mul_le_mul_of_nonneg_left (norm_vec3Cross_le _ _) (norm_nonneg _)
-      _ ≤ Mu * (Mdu * Mdu) :=
-          mul_le_mul hu_le (mul_le_mul hx1 hy1 (norm_nonneg _) (le_max_right _ _))
-            (mul_nonneg (norm_nonneg _) (norm_nonneg _)) (le_max_right _ _)
-  have hF'_meas : AEStronglyMeasurable
-      (fun x ↦ ⟪ut t₀ x, vec3Cross (partialX (u t₀) x) (partialY (u t₀) x)⟫_ℝ +
-        ⟪u t₀ x, vec3Cross (partialX (ut t₀) x) (partialY (u t₀) x)⟫_ℝ +
-        ⟪u t₀ x, vec3Cross (partialX (u t₀) x) (partialY (ut t₀) x)⟫_ℝ) μ := by
-    have hcu : ContinuousOn (u t₀) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      hu_joint.comp (continuousOn_const.prodMk continuousOn_id)
-        fun x hx ↦ ⟨ht₀, subset_closure hx⟩
-    have hcut : ContinuousOn (ut t₀) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      hut_joint.comp (continuousOn_const.prodMk continuousOn_id)
-        fun x hx ↦ ⟨ht₀, subset_closure hx⟩
-    have hcdu : ContinuousOn (du t₀) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      hdu_joint.comp (continuousOn_const.prodMk continuousOn_id)
-        fun x hx ↦ ⟨ht₀, subset_closure hx⟩
-    have hcdut : ContinuousOn (dut t₀) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      hdut_joint.comp (continuousOn_const.prodMk continuousOn_id)
-        fun x hx ↦ ⟨ht₀, subset_closure hx⟩
-    have hcX : ContinuousOn (partialX (u t₀)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisX2).continuous.comp_continuousOn
-        hcdu).congr fun x hx ↦ by simp [partialX_def, basisX2, hdu_eq t₀ ht₀ hx]
-    have hcY : ContinuousOn (partialY (u t₀)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisY2).continuous.comp_continuousOn
-        hcdu).congr fun x hx ↦ by simp [partialY_def, basisY2, hdu_eq t₀ ht₀ hx]
-    have hcXt : ContinuousOn (partialX (ut t₀)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisX2).continuous.comp_continuousOn
-        hcdut).congr fun x hx ↦ by simp [partialX_def, basisX2, hdut_eq t₀ ht₀ hx]
-    have hcYt : ContinuousOn (partialY (ut t₀)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-      ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisY2).continuous.comp_continuousOn
-        hcdut).congr fun x hx ↦ by simp [partialY_def, basisY2, hdut_eq t₀ ht₀ hx]
-    have ht1 := hcut.inner (𝕜 := ℝ)
-      (vec3CrossBilinL.continuous₂.comp_continuousOn (hcX.prodMk hcY))
-    have ht2 := hcu.inner (𝕜 := ℝ)
-      (vec3CrossBilinL.continuous₂.comp_continuousOn (hcXt.prodMk hcY))
-    have ht3 := hcu.inner (𝕜 := ℝ)
-      (vec3CrossBilinL.continuous₂.comp_continuousOn (hcX.prodMk hcYt))
-    exact ((ht1.add ht2).add ht3).aestronglyMeasurable hOm
-  have h_bound : ∀ᵐ x ∂μ, ∀ t ∈ Ioo a b,
-      ‖⟪ut t x, vec3Cross (partialX (u t) x) (partialY (u t) x)⟫_ℝ +
-        ⟪u t x, vec3Cross (partialX (ut t) x) (partialY (u t) x)⟫_ℝ +
-        ⟪u t x, vec3Cross (partialX (u t) x) (partialY (ut t) x)⟫_ℝ‖ ≤ C := by
-    filter_upwards [ae_restrict_mem hOm] with x hx t ht
-    rw [Real.norm_eq_abs]
-    have hu_le : ‖u t x‖ ≤ Mu :=
-      (hSu (t, x) ⟨⟨ht.1.le, ht.2.le⟩, subset_closure hx⟩).trans (le_max_left _ _)
-    have hut_le : ‖ut t x‖ ≤ Mut :=
-      (hSut (t, x) ⟨⟨ht.1.le, ht.2.le⟩, subset_closure hx⟩).trans (le_max_left _ _)
-    obtain ⟨hx1, hy1⟩ := hpx_bnd t ⟨ht.1.le, ht.2.le⟩ x hx
-    obtain ⟨hx2, hy2⟩ := hpxt_bnd t ⟨ht.1.le, ht.2.le⟩ x hx
-    have h1 : |⟪ut t x, vec3Cross (partialX (u t) x) (partialY (u t) x)⟫_ℝ| ≤
-        Mut * (Mdu * Mdu) :=
-      (abs_real_inner_le_norm _ _).trans ((mul_le_mul_of_nonneg_left (norm_vec3Cross_le _ _)
-        (norm_nonneg _)).trans (mul_le_mul hut_le (mul_le_mul hx1 hy1 (norm_nonneg _)
-        (le_max_right _ _)) (mul_nonneg (norm_nonneg _) (norm_nonneg _)) (le_max_right _ _)))
-    have h2 : |⟪u t x, vec3Cross (partialX (ut t) x) (partialY (u t) x)⟫_ℝ| ≤
-        Mu * (Mdut * Mdu) :=
-      (abs_real_inner_le_norm _ _).trans ((mul_le_mul_of_nonneg_left (norm_vec3Cross_le _ _)
-        (norm_nonneg _)).trans (mul_le_mul hu_le (mul_le_mul hx2 hy1 (norm_nonneg _)
-        (le_max_right _ _)) (mul_nonneg (norm_nonneg _) (norm_nonneg _)) (le_max_right _ _)))
-    have h3 : |⟪u t x, vec3Cross (partialX (u t) x) (partialY (ut t) x)⟫_ℝ| ≤
-        Mu * (Mdu * Mdut) :=
-      (abs_real_inner_le_norm _ _).trans ((mul_le_mul_of_nonneg_left (norm_vec3Cross_le _ _)
-        (norm_nonneg _)).trans (mul_le_mul hu_le (mul_le_mul hx1 hy2 (norm_nonneg _)
-        (le_max_right _ _)) (mul_nonneg (norm_nonneg _) (norm_nonneg _)) (le_max_right _ _)))
-    exact (abs_add_le _ _).trans (add_le_add ((abs_add_le _ _).trans (add_le_add h1 h2)) h3)
-  have h_diff : ∀ᵐ x ∂μ, ∀ t ∈ Ioo a b,
-      HasDerivAt (fun s ↦ ⟪u s x, vec3Cross (partialX (u s) x) (partialY (u s) x)⟫_ℝ)
-        (⟪ut t x, vec3Cross (partialX (u t) x) (partialY (u t) x)⟫_ℝ +
-          ⟪u t x, vec3Cross (partialX (ut t) x) (partialY (u t) x)⟫_ℝ +
-          ⟪u t x, vec3Cross (partialX (u t) x) (partialY (ut t) x)⟫_ℝ) t := by
-    filter_upwards [ae_restrict_mem hOm] with x hx t ht
-    have hmem := hIcc_sub ⟨ht.1.le, ht.2.le⟩
-    have hdu_t := hu_deriv t hmem x hx
-    have hfd_t := hu_fd_deriv t hmem x hx
-    have hcr := (vec3CrossBilinL.hasFDerivAt_of_bilinear
-      (hasDerivAt_partialX hfd_t) (hasDerivAt_partialY hfd_t)).hasDerivAt
-    have htot := hdu_t.inner (𝕜 := ℝ) hcr
-    refine htot.congr_deriv ?_
-    simp only [add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.precompR_apply,
-      ContinuousLinearMap.precompL_apply, ContinuousLinearMap.compL_apply,
-      ContinuousLinearMap.toSpanSingleton_apply, vec3CrossBilinL_apply, one_smul]
-    rw [inner_add_right]
-    ring
-  exact (hasDerivAt_integral_of_dominated_loc_of_deriv_le
-    (Ioo_mem_nhds hat₀ ht₀b) hF_meas hF_int hF'_meas h_bound (integrable_const C) h_diff).2
+private lemma value_utSob_ae_eq_ut
+    {Omega : Opens E2} {uSob : ℝ → H10Vec3 Omega} {utSob : H10Vec3 Omega}
+    {u : ℝ → E2 → EuclideanSpace ℝ (Fin 3)} {ut : E2 → EuclideanSpace ℝ (Fin 3)} {t : ℝ}
+    (hu_deriv : HasDerivAt uSob utSob t)
+    (hu_ae : ∀ᶠ s in 𝓝 t, ∀ i : Fin 3,
+      (TauCeti.W1p.value (uSob s i : TauCeti.W1p volume Omega 2) : E2 → ℝ) =ᵐ[volume.restrict Omega]
+        fun x ↦ u s x i)
+    (hut_pt : ∀ x ∈ (Omega : Set E2), HasDerivAt (fun s ↦ u s x) (ut x) t) :
+    ∀ i : Fin 3,
+      (TauCeti.W1p.value (utSob i : TauCeti.W1p volume Omega 2) : E2 → ℝ) =ᵐ[volume.restrict Omega]
+        fun x ↦ ut x i := by
+  intro i
+  let μ := volume.restrict (Omega : Set E2)
+  let L : H10Vec3 Omega →L[ℝ] Lp ℝ 2 μ :=
+    TauCeti.W1p.valueL.comp
+      ((TauCeti.w1p0Submodule volume Omega 2).toSubmodule.subtypeL.comp
+        (PiLp.proj (p := 2) (fun _ : Fin 3 ↦ TauCeti.W1p0 volume Omega 2) i))
+  have hL (v : H10Vec3 Omega) :
+      L v = TauCeti.W1p.value (v i : TauCeti.W1p volume Omega 2) :=
+    TauCeti.W1p.valueL_apply _
+  have hderiv : HasDerivAt (fun s ↦ L (uSob s)) (L utSob) t :=
+    L.hasFDerivAt.comp_hasDerivAt t hu_deriv
+  have hslope : Tendsto (fun s ↦ (s - t)⁻¹ • (L (uSob s) - L (uSob t)))
+      (𝓝[≠] t) (𝓝 (L utSob)) := hderiv.tendsto_slope
+  let s_n : ℕ → ℝ := fun n ↦ t + ((n + 1 : ℕ) : ℝ)⁻¹
+  have hs_ne (n : ℕ) : s_n n ≠ t := by
+    dsimp only [s_n]
+    have hpos : (0 : ℝ) < ((n + 1 : ℕ) : ℝ)⁻¹ := by positivity
+    linarith
+  have hs_nhds : Tendsto s_n atTop (𝓝 t) := by
+    have hinv : Tendsto (fun n : ℕ ↦ ((n + 1 : ℕ) : ℝ)⁻¹) atTop (𝓝 0) :=
+      tendsto_inv_atTop_zero.comp (tendsto_natCast_atTop_atTop.comp (tendsto_add_atTop_nat 1))
+    simpa [s_n] using tendsto_const_nhds.add hinv
+  have hs_tend : Tendsto s_n atTop (𝓝[≠] t) :=
+    tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within s_n hs_nhds
+      (Filter.Eventually.of_forall hs_ne)
+  have hlim_lp : Tendsto (fun n ↦ (s_n n - t)⁻¹ • (L (uSob (s_n n)) - L (uSob t)))
+      atTop (𝓝 (L utSob)) := hslope.comp hs_tend
+  have hlim_meas : TendstoInMeasure μ
+      (fun n x ↦ ((s_n n - t)⁻¹ • (L (uSob (s_n n)) - L (uSob t)) : Lp ℝ 2 μ) x)
+      atTop (L utSob : Lp ℝ 2 μ) :=
+    tendstoInMeasure_of_tendsto_Lp hlim_lp
+  obtain ⟨φ, hφ_mono, hφ_ae⟩ := hlim_meas.exists_seq_tendsto_ae
+  have hsφ_nhds : Tendsto (fun k ↦ s_n (φ k)) atTop (𝓝 t) := hs_nhds.comp hφ_mono.tendsto_atTop
+  have hev_ae : ∀ᶠ k in atTop, ∀ i',
+      (TauCeti.W1p.value (uSob (s_n (φ k)) i' : TauCeti.W1p volume Omega 2) : E2 → ℝ) =ᵐ[μ]
+        fun x ↦ u (s_n (φ k)) x i' := hsφ_nhds hu_ae
+  obtain ⟨N, hN⟩ := eventually_atTop.1 hev_ae
+  have hu_ae_t := hu_ae.self_of_nhds i
+  have hae_k : ∀ᵐ x ∂μ, ∀ k : ℕ,
+      ((s_n (φ (k + N)) - t)⁻¹ •
+        (L (uSob (s_n (φ (k + N)))) - L (uSob t)) : Lp ℝ 2 μ) x =
+        (s_n (φ (k + N)) - t)⁻¹ * (u (s_n (φ (k + N))) x i - u t x i) := by
+    rw [ae_all_iff]
+    intro k
+    filter_upwards [hN (k + N) (Nat.le_add_left N k) i, hu_ae_t,
+      Lp.coeFn_smul (s_n (φ (k + N)) - t)⁻¹ (L (uSob (s_n (φ (k + N)))) - L (uSob t)),
+      Lp.coeFn_sub (L (uSob (s_n (φ (k + N))))) (L (uSob t))] with x hx_k hx_t hx_smul hx_sub
+    have ha : ((s_n (φ (k + N)) - t)⁻¹ •
+        (L (uSob (s_n (φ (k + N)))) - L (uSob t)) : Lp ℝ 2 μ) x =
+        (s_n (φ (k + N)) - t)⁻¹ *
+          ((L (uSob (s_n (φ (k + N)))) : Lp ℝ 2 μ) x - (L (uSob t) : Lp ℝ 2 μ) x) :=
+      hx_smul.trans (congrArg ((s_n (φ (k + N)) - t)⁻¹ * ·) hx_sub)
+    have hxk' : (L (uSob (s_n (φ (k + N)))) : Lp ℝ 2 μ) x = u (s_n (φ (k + N))) x i :=
+      (congrArg (fun f : Lp ℝ 2 μ ↦ f x) (hL _)).trans hx_k
+    have hxt' : (L (uSob t) : Lp ℝ 2 μ) x = u t x i :=
+      (congrArg (fun f : Lp ℝ 2 μ ↦ f x) (hL _)).trans hx_t
+    exact ha.trans (congrArg ((s_n (φ (k + N)) - t)⁻¹ * ·) (congrArg₂ (· - ·) hxk' hxt'))
+  filter_upwards [hφ_ae, hae_k, ae_restrict_mem Omega.isOpen.measurableSet]
+    with x hlim_x hval_x hxΩ
+  have hpt_i : HasDerivAt (fun s ↦ u s x i) (ut x i) t :=
+    (EuclideanSpace.proj i : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ).hasFDerivAt.comp_hasDerivAt
+      t (hut_pt x hxΩ)
+  have hlim_rhs : Tendsto (fun k ↦
+      (s_n (φ (k + N)) - t)⁻¹ * (u (s_n (φ (k + N))) x i - u t x i))
+      atTop (𝓝 (ut x i)) := by
+    have h0 := (hpt_i.tendsto_slope.comp (hs_tend.comp hφ_mono.tendsto_atTop)).comp
+      (tendsto_add_atTop_nat N)
+    simpa only [Function.comp_def, slope_def_field, div_eq_inv_mul] using h0
+  have hlim_lhs : Tendsto (fun k ↦
+      (s_n (φ (k + N)) - t)⁻¹ * (u (s_n (φ (k + N))) x i - u t x i))
+      atTop (𝓝 ((TauCeti.W1p.value (utSob i : TauCeti.W1p volume Omega 2) : E2 → ℝ) x)) := by
+    have hlim' := (hlim_x.comp (tendsto_add_atTop_nat N)).congr fun k ↦ hval_x k
+    rwa [congrArg (fun f : Lp ℝ 2 μ ↦ f x) (hL utSob)] at hlim'
+  exact tendsto_nhds_unique hlim_lhs hlim_rhs
 
-/-- Differential identity (`\eqref{monotonicity}`) for a regular solution to the `H₀`-surface
+private lemma continuous_test_mul {Omega : Opens E2} (φ : 𝓓(Omega, ℝ)) {F : E2 → ℝ}
+    (hF : ContinuousOn F (Omega : Set E2)) :
+    Continuous (fun x : E2 ↦ (φ : E2 → ℝ) x * F x) := by
+  rw [continuous_iff_continuousAt]
+  intro x
+  by_cases hx : x ∈ (Omega : Set E2)
+  · exact φ.continuous.continuousAt.mul ((hF x hx).continuousAt (Omega.isOpen.mem_nhds hx))
+  · have hx_not : x ∉ tsupport (φ : E2 → ℝ) := fun h ↦ hx (φ.tsupport_subset h)
+    have hloc : (fun y : E2 ↦ (φ : E2 → ℝ) y * F y) =ᶠ[𝓝 x] fun _ ↦ 0 :=
+      (notMem_tsupport_iff_eventuallyEq.mp hx_not).mono fun y hy ↦ by simp [hy]
+    exact (continuousAt_const (y := (0 : ℝ))).congr hloc.symm
+
+private lemma integrable_test_mul {Omega : Opens E2} (φ : 𝓓(Omega, ℝ)) {F : E2 → ℝ}
+    (hF : ContinuousOn F (Omega : Set E2)) :
+    Integrable (fun x : E2 ↦ (φ : E2 → ℝ) x * F x) volume :=
+  (continuous_test_mul φ hF).integrable_of_hasCompactSupport φ.hasCompactSupport.mul_right
+
+private lemma cross_coord_eq (i₀ : Fin 3) (φ : ℝ)
+    {v0 v1 v2 ux0 ux1 ux2 uy0 uy1 uy2 a0 a1 a2 b0 b1 b2 : ℝ}
+    (hv0 : v0 = if (0 : Fin 3) = i₀ then φ else 0)
+    (hv1 : v1 = if (1 : Fin 3) = i₀ then φ else 0)
+    (hv2 : v2 = if (2 : Fin 3) = i₀ then φ else 0)
+    (hx0 : ux0 = a0) (hx1 : ux1 = a1) (hx2 : ux2 = a2)
+    (hy0 : uy0 = b0) (hy1 : uy1 = b1) (hy2 : uy2 = b2) :
+    v0 * (ux1 * uy2 - uy1 * ux2) + v1 * (ux2 * uy0 - uy2 * ux0) +
+        v2 * (ux0 * uy1 - uy0 * ux1) =
+      φ * ((WithLp.toLp 2 (crossProduct ![a0, a1, a2] ![b0, b1, b2]) :
+        EuclideanSpace ℝ (Fin 3)) i₀) := by
+  subst hv0 hv1 hv2 hx0 hx1 hx2 hy0 hy1 hy2
+  have h01 : ((0 : Fin 3) = (1 : Fin 3)) = False := by decide
+  have h02 : ((0 : Fin 3) = (2 : Fin 3)) = False := by decide
+  have h10 : ((1 : Fin 3) = (0 : Fin 3)) = False := by decide
+  have h12 : ((1 : Fin 3) = (2 : Fin 3)) = False := by decide
+  have h20 : ((2 : Fin 3) = (0 : Fin 3)) = False := by decide
+  have h21 : ((2 : Fin 3) = (1 : Fin 3)) = False := by decide
+  rcases i₀ with ⟨_ | _ | _ | k, hk⟩
+  · have hi0 : (⟨0, hk⟩ : Fin 3) = 0 := rfl
+    rw [hi0]
+    simp only [h10, h20, ↓reduceIte, cross_apply, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+    ring
+  · have hi1 : (⟨1, hk⟩ : Fin 3) = 1 := rfl
+    rw [hi1]
+    simp only [h01, h21, ↓reduceIte, cross_apply, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+    ring
+  · have hi2 : (⟨2, hk⟩ : Fin 3) = 2 := rfl
+    rw [hi2]
+    simp only [h02, h12, ↓reduceIte, cross_apply, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+    ring
+  · omega
+
+private lemma weak_pde_identity_pd_ae
+    {Omega : Opens E2} {uSob : H10Vec3 Omega} {u : E2 → EuclideanSpace ℝ (Fin 3)}
+    (hu_cd : ContDiffOn ℝ 2 u (Omega : Set E2))
+    (hu_ae : ∀ i : Fin 3,
+      (TauCeti.W1p.value (uSob i : TauCeti.W1p volume Omega 2) : E2 → ℝ) =ᵐ[volume.restrict Omega]
+        fun x ↦ u x i)
+    (j : Fin 2) (i : Fin 3) :
+    (TauCeti.PDE.w1pPartialDerivL j (uSob i : TauCeti.W1p volume Omega 2) : E2 → ℝ) =ᵐ[
+        volume.restrict Omega]
+      fun x ↦ fderiv ℝ (fun y ↦ u y i) x (EuclideanSpace.single j 1) := by
+  have hO := Omega.isOpen
+  have hdiff : ∀ x ∈ (Omega : Set E2), DifferentiableAt ℝ u x :=
+    fun x hx ↦ (hu_cd.differentiableOn two_ne_zero x hx).differentiableAt (hO.mem_nhds hx)
+  have hgrad_ae :
+      (TauCeti.W1p.gradient (uSob i : TauCeti.W1p volume Omega 2) : E2 → E2) =ᵐ[
+          volume.restrict Omega]
+        ∇ (fun y ↦ u y i) := by
+    have hwi : ContDiffOn ℝ 1 (fun y ↦ u y i) (Omega : Set E2) :=
+      ((EuclideanSpace.proj i : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ).contDiff.comp_contDiffOn
+        hu_cd).of_le one_le_two
+    have hf : ContinuousOn (fderiv ℝ (fun y ↦ u y i)) (Omega : Set E2) :=
+      hwi.continuousOn_fderiv_of_isOpen hO le_rfl
+    have hdi : ∀ y ∈ (Omega : Set E2), DifferentiableAt ℝ (fun z ↦ u z i) y :=
+      fun y hy ↦ (EuclideanSpace.proj i : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ).differentiableAt.comp
+        y (hdiff y hy)
+    have heq := ((TauCeti.W1p.hasWeakFDerivOn (uSob i : TauCeti.W1p volume Omega 2)).congr_ae
+      (hu_ae i)).ae_eq_fderiv (hf.locallyIntegrableOn hO.measurableSet) hdi
+    filter_upwards [heq] with y hy
+    exact (toDual ℝ E2).injective (by rw [toDual_gradient]; exact hy)
+  filter_upwards [TauCeti.PDE.w1pPartialDerivL_apply_ae j
+    (uSob i : TauCeti.W1p volume Omega 2), hgrad_ae] with x hx1 hx2
+  rw [hx1, hx2, ← toDual_apply_apply, toDual_gradient]
+
+private lemma weak_pde_identity_test_grad
+    {Omega : Opens E2} {uSob : H10Vec3 Omega} {u : E2 → EuclideanSpace ℝ (Fin 3)}
+    (hu_cd : ContDiffOn ℝ 2 u (Omega : Set E2))
+    (hu_ae : ∀ i : Fin 3,
+      (TauCeti.W1p.value (uSob i : TauCeti.W1p volume Omega 2) : E2 → ℝ) =ᵐ[volume.restrict Omega]
+        fun x ↦ u x i)
+    (i₀ : Fin 3) (φ : 𝓓(Omega, ℝ)) :
+    ∑ i : Fin 3, ⟪TauCeti.W1p.gradient (uSob i : TauCeti.W1p volume Omega 2),
+      TauCeti.W1p.gradient (((PiLp.single 2 i₀ (ofTestW1p0 Omega φ) : H10Vec3 Omega) i :
+          TauCeti.W1p0 volume Omega 2) : TauCeti.W1p volume Omega 2)⟫_ℝ =
+      -(∫ x : E2, (φ : E2 → ℝ) x * Δ (fun y ↦ u y i₀) x) := by
+  let v : H10Vec3 Omega := PiLp.single 2 i₀ (ofTestW1p0 Omega φ)
+  change ∑ i : Fin 3, ⟪TauCeti.W1p.gradient (uSob i : TauCeti.W1p volume Omega 2),
+      TauCeti.W1p.gradient (v i : TauCeti.W1p volume Omega 2)⟫_ℝ = _
+  rw [Finset.sum_eq_single i₀]
+  · have hv_at : v i₀ = ofTestW1p0 Omega φ := by simp only [v, PiLp.single_apply, ↓reduceIte]
+    rw [hv_at, coe_ofTestW1p0 Omega φ]
+    have he1 :
+        ⟪TauCeti.W1p.gradient (uSob i₀ : TauCeti.W1p volume Omega 2),
+          TauCeti.W1p.gradient (TauCeti.W1p.ofTestFunctionₗ volume Omega 2 φ)⟫_ℝ =
+          TauCeti.PDE.energyFormH1 (fun _ ↦ 1) 0 0
+            (uSob i₀ : TauCeti.W1p volume Omega 2)
+            (TauCeti.W1p.ofTestFunctionₗ volume Omega 2 φ) := by
+      rw [TauCeti.PDE.energyFormH1_one_zero_zero_apply]
+      dsimp only
+      rw [L2.inner_def]
+      refine integral_congr_ae (Filter.Eventually.of_forall fun x ↦ ?_)
+      dsimp only
+      rw [EuclideanSpace.inner_eq_star_dotProduct, star_trivial, dotProduct_comm]
+    have he2 :=
+      TauCeti.PDE.energyFormH1_one_zero_zero_ofTestFunctionₗ_eq_neg_integral_laplacian_smul
+        (hu_ae i₀) φ
+    have hwi : ContDiffOn ℝ 2 (fun y ↦ u y i₀) (Omega : Set E2) :=
+      (EuclideanSpace.proj i₀ : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ).contDiff.comp_contDiffOn hu_cd
+    have he3 := hwi.integral_laplacian_smul_eq_integral_smul_laplacian (μ := volume) φ
+    simp only [smul_eq_mul] at he2 he3
+    rw [he1, he2, he3]
+  · intro i _ hi
+    have hv0 : v i = 0 := by simp only [v, PiLp.single_apply, hi, ↓reduceIte]
+    rw [hv0]
+    change ⟪TauCeti.W1p.gradient (uSob i : TauCeti.W1p volume Omega 2),
+      TauCeti.W1p.gradient (0 : TauCeti.W1p volume Omega 2)⟫_ℝ = 0
+    rw [← TauCeti.W1p.gradientL_apply (0 : TauCeti.W1p volume Omega 2),
+      map_zero, inner_zero_right]
+  · intro h; exact absurd (Finset.mem_univ i₀) h
+
+private lemma weak_pde_identity_test_ut
+    {Omega : Opens E2} {utSob : H10Vec3 Omega} {ut : E2 → EuclideanSpace ℝ (Fin 3)}
+    (hut_ae : ∀ i : Fin 3,
+      (TauCeti.W1p.value (utSob i : TauCeti.W1p volume Omega 2) : E2 → ℝ) =ᵐ[volume.restrict Omega]
+        fun x ↦ ut x i)
+    (i₀ : Fin 3) (φ : 𝓓(Omega, ℝ)) :
+    ∑ i : Fin 3, ⟪TauCeti.W1p.value (utSob i : TauCeti.W1p volume Omega 2),
+      TauCeti.W1p.value (((PiLp.single 2 i₀ (ofTestW1p0 Omega φ) : H10Vec3 Omega) i :
+          TauCeti.W1p0 volume Omega 2) : TauCeti.W1p volume Omega 2)⟫_ℝ =
+      ∫ x : E2, (φ : E2 → ℝ) x * ut x i₀ := by
+  let v : H10Vec3 Omega := PiLp.single 2 i₀ (ofTestW1p0 Omega φ)
+  change ∑ i : Fin 3, ⟪TauCeti.W1p.value (utSob i : TauCeti.W1p volume Omega 2),
+      TauCeti.W1p.value (v i : TauCeti.W1p volume Omega 2)⟫_ℝ = _
+  rw [Finset.sum_eq_single i₀]
+  · have hv_at : v i₀ = ofTestW1p0 Omega φ := by simp only [v, PiLp.single_apply, ↓reduceIte]
+    rw [hv_at, coe_ofTestW1p0 Omega φ, L2.inner_def]
+    have hset :
+        ∫ x in (Omega : Set E2),
+          ⟪TauCeti.W1p.value (utSob i₀ : TauCeti.W1p volume Omega 2) x,
+            TauCeti.W1p.value (TauCeti.W1p.ofTestFunctionₗ volume Omega 2 φ) x⟫_ℝ =
+          ∫ x in (Omega : Set E2), (φ : E2 → ℝ) x * ut x i₀ := by
+      refine integral_congr_ae ?_
+      filter_upwards [hut_ae i₀,
+          TauCeti.W1p.value_ofTestFunctionₗ_ae (mu := volume) (p := 2) φ]
+        with x hx1 hx2
+      rw [hx2, hx1, RCLike.inner_apply, conj_trivial, mul_comm]
+    rw [hset]
+    refine setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx ↦ ?_
+    have hx_not : x ∉ tsupport (φ : E2 → ℝ) := fun h ↦ hx (φ.tsupport_subset h)
+    have hφ0 : (φ : E2 → ℝ) x = 0 := image_eq_zero_of_notMem_tsupport hx_not
+    simp [hφ0]
+  · intro i _ hi
+    have hv0 : v i = 0 := by simp only [v, PiLp.single_apply, hi, ↓reduceIte]
+    rw [hv0]
+    change ⟪TauCeti.W1p.value (utSob i : TauCeti.W1p volume Omega 2),
+      TauCeti.W1p.value (0 : TauCeti.W1p volume Omega 2)⟫_ℝ = 0
+    rw [← TauCeti.W1p.valueL_apply (0 : TauCeti.W1p volume Omega 2), map_zero, inner_zero_right]
+  · intro h; exact absurd (Finset.mem_univ i₀) h
+
+private lemma weak_pde_identity_test_hv_ae
+    {Omega : Opens E2} (i₀ : Fin 3) (φ : 𝓓(Omega, ℝ)) (i : Fin 3) :
+    (TauCeti.W1p.value (((PiLp.single 2 i₀ (ofTestW1p0 Omega φ) : H10Vec3 Omega) i :
+        TauCeti.W1p0 volume Omega 2) : TauCeti.W1p volume Omega 2) : E2 → ℝ) =ᵐ[
+        volume.restrict Omega]
+      fun x ↦ if i = i₀ then (φ : E2 → ℝ) x else 0 := by
+  let v : H10Vec3 Omega := PiLp.single 2 i₀ (ofTestW1p0 Omega φ)
+  change (TauCeti.W1p.value (v i : TauCeti.W1p volume Omega 2) : E2 → ℝ) =ᵐ[
+      volume.restrict Omega] _
+  by_cases hi : i = i₀
+  · subst hi
+    have hv_at : v i = ofTestW1p0 Omega φ := by simp only [v, PiLp.single_apply, ↓reduceIte]
+    rw [hv_at, coe_ofTestW1p0 Omega φ]
+    filter_upwards [TauCeti.W1p.value_ofTestFunctionₗ_ae (mu := volume) (p := 2) φ] with x hx
+    simp only [↓reduceIte]
+    exact hx
+  · have hv0 : v i = 0 := by simp only [v, PiLp.single_apply, hi, ↓reduceIte]
+    rw [hv0]
+    have hval0 : TauCeti.W1p.value ((0 : TauCeti.W1p0 volume Omega 2) :
+        TauCeti.W1p volume Omega 2) = 0 := by
+      change TauCeti.W1p.value (0 : TauCeti.W1p volume Omega 2) = 0
+      rw [← TauCeti.W1p.valueL_apply (0 : TauCeti.W1p volume Omega 2), map_zero]
+    rw [hval0]
+    filter_upwards [Lp.coeFn_zero ℝ 2 (volume.restrict (Omega : Set E2))] with x hx
+    simp only [hi, ↓reduceIte]
+    exact hx
+
+private lemma weak_pde_identity_test_wente
+    {Omega : Opens E2} {uSob : H10Vec3 Omega} {u : E2 → EuclideanSpace ℝ (Fin 3)}
+    (hu_cd : ContDiffOn ℝ 2 u (Omega : Set E2))
+    (hu_ae : ∀ i : Fin 3,
+      (TauCeti.W1p.value (uSob i : TauCeti.W1p volume Omega 2) : E2 → ℝ) =ᵐ[volume.restrict Omega]
+        fun x ↦ u x i)
+    (i₀ : Fin 3) (φ : 𝓓(Omega, ℝ)) :
+    wenteTripleBilin Omega (PiLp.single 2 i₀ (ofTestW1p0 Omega φ) : H10Vec3 Omega) uSob uSob =
+      ∫ x : E2, (φ : E2 → ℝ) x * vec3Cross (partialX u x) (partialY u x) i₀ := by
+  have hO := Omega.isOpen
+  have hdiff : ∀ x ∈ (Omega : Set E2), DifferentiableAt ℝ u x :=
+    fun x hx ↦ (hu_cd.differentiableOn two_ne_zero x hx).differentiableAt (hO.mem_nhds hx)
+  have hv_ae := weak_pde_identity_test_hv_ae (Omega := Omega) i₀ φ
+  have hbound : ∃ Mφ : ℝ, ∀ x ∈ tsupport (φ : E2 → ℝ),
+      ‖(φ : E2 → ℝ) x‖ ≤ Mφ :=
+    φ.hasCompactSupport.isCompact.exists_bound_of_continuousOn φ.continuous.continuousOn
+  obtain ⟨Mφ, hMφ⟩ := hbound
+  have hv_bd (i : Fin 3) : ∃ M : ℝ, ∀ᵐ x ∂volume.restrict Omega,
+      |TauCeti.W1p.value (((PiLp.single 2 i₀ (ofTestW1p0 Omega φ) : H10Vec3 Omega) i :
+          TauCeti.W1p0 volume Omega 2) : TauCeti.W1p volume Omega 2) x| ≤ M := by
+    refine ⟨max Mφ 0, ?_⟩
+    filter_upwards [hv_ae i] with x hx
+    rw [hx]
+    split_ifs
+    · by_cases hts : x ∈ tsupport (φ : E2 → ℝ)
+      · exact (hMφ x hts).trans (le_max_left _ _)
+      · rw [image_eq_zero_of_notMem_tsupport hts, abs_zero]
+        exact le_max_right _ _
+    · rw [abs_zero]
+      exact le_max_right _ _
+  rw [wenteTripleBilin_eq_setIntegral_of_bounded_left_diag hv_bd]
+  let v : H10Vec3 Omega := PiLp.single 2 i₀ (ofTestW1p0 Omega φ)
+  have hset :
+      ∫ x in (Omega : Set E2),
+        (TauCeti.W1p.value (v 0 : TauCeti.W1p volume Omega 2) x *
+          (TauCeti.PDE.w1pPartialDerivL 0 (uSob 1 : TauCeti.W1p volume Omega 2) x *
+            TauCeti.PDE.w1pPartialDerivL 1 (uSob 2 : TauCeti.W1p volume Omega 2) x -
+          TauCeti.PDE.w1pPartialDerivL 1 (uSob 1 : TauCeti.W1p volume Omega 2) x *
+            TauCeti.PDE.w1pPartialDerivL 0 (uSob 2 : TauCeti.W1p volume Omega 2) x) +
+        TauCeti.W1p.value (v 1 : TauCeti.W1p volume Omega 2) x *
+          (TauCeti.PDE.w1pPartialDerivL 0 (uSob 2 : TauCeti.W1p volume Omega 2) x *
+            TauCeti.PDE.w1pPartialDerivL 1 (uSob 0 : TauCeti.W1p volume Omega 2) x -
+          TauCeti.PDE.w1pPartialDerivL 1 (uSob 2 : TauCeti.W1p volume Omega 2) x *
+            TauCeti.PDE.w1pPartialDerivL 0 (uSob 0 : TauCeti.W1p volume Omega 2) x) +
+        TauCeti.W1p.value (v 2 : TauCeti.W1p volume Omega 2) x *
+          (TauCeti.PDE.w1pPartialDerivL 0 (uSob 0 : TauCeti.W1p volume Omega 2) x *
+            TauCeti.PDE.w1pPartialDerivL 1 (uSob 1 : TauCeti.W1p volume Omega 2) x -
+          TauCeti.PDE.w1pPartialDerivL 1 (uSob 0 : TauCeti.W1p volume Omega 2) x *
+            TauCeti.PDE.w1pPartialDerivL 0 (uSob 1 : TauCeti.W1p volume Omega 2) x)) =
+      ∫ x in (Omega : Set E2), (φ : E2 → ℝ) x * vec3Cross (partialX u x) (partialY u x) i₀ := by
+    refine integral_congr_ae ?_
+    have hpd_ae (j : Fin 2) (i : Fin 3) := weak_pde_identity_pd_ae hu_cd hu_ae j i
+    filter_upwards [ae_all_iff.2 hv_ae, ae_all_iff.2 (hpd_ae 0), ae_all_iff.2 (hpd_ae 1),
+      ae_restrict_mem hO.measurableSet] with x hvx hpx hpy hxΩ
+    have hd := hdiff x hxΩ
+    have h1 := cross_coord_eq i₀ ((φ : E2 → ℝ) x)
+      (hvx 0) (hvx 1) (hvx 2)
+      ((hpx 0).trans (partialX_apply hd 0).symm)
+      ((hpx 1).trans (partialX_apply hd 1).symm)
+      ((hpx 2).trans (partialX_apply hd 2).symm)
+      ((hpy 0).trans (partialY_apply hd 0).symm)
+      ((hpy 1).trans (partialY_apply hd 1).symm)
+      ((hpy 2).trans (partialY_apply hd 2).symm)
+    refine h1.trans (congrArg (fun z : EuclideanSpace ℝ (Fin 3) ↦ (φ : E2 → ℝ) x * z i₀) ?_)
+    refine PiLp.ext fun k ↦ ?_
+    fin_cases k <;>
+      simp [vec3Cross_apply, cross_apply, Matrix.head_cons, Matrix.tail_cons,
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two]
+  rw [hset]
+  refine setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx ↦ ?_
+  have hx_not : x ∉ tsupport (φ : E2 → ℝ) := fun h ↦ hx (φ.tsupport_subset h)
+  simp [image_eq_zero_of_notMem_tsupport hx_not]
+
+private lemma weak_pde_identity_test
+    {Omega : Opens E2} {H₀ : ℝ}
+    {uSob utSob : H10Vec3 Omega}
+    {u ut : E2 → EuclideanSpace ℝ (Fin 3)}
+    (hu_cd : ContDiffOn ℝ 2 u (Omega : Set E2))
+    (hu_ae : ∀ i : Fin 3,
+      (TauCeti.W1p.value (uSob i : TauCeti.W1p volume Omega 2) : E2 → ℝ) =ᵐ[volume.restrict Omega]
+        fun x ↦ u x i)
+    (hut_ae : ∀ i : Fin 3,
+      (TauCeti.W1p.value (utSob i : TauCeti.W1p volume Omega 2) : E2 → ℝ) =ᵐ[volume.restrict Omega]
+        fun x ↦ ut x i)
+    (hpde : ∀ x ∈ (Omega : Set E2),
+      ut x = Δ u x - (2 * H₀) • vec3Cross (partialX u x) (partialY u x))
+    (i₀ : Fin 3) (φ : 𝓓(Omega, ℝ)) :
+    ∑ i : Fin 3, ⟪TauCeti.W1p.gradient (uSob i : TauCeti.W1p volume Omega 2),
+      TauCeti.W1p.gradient (((PiLp.single 2 i₀ (ofTestW1p0 Omega φ) : H10Vec3 Omega) i :
+          TauCeti.W1p0 volume Omega 2) : TauCeti.W1p volume Omega 2)⟫_ℝ +
+      2 * H₀ * wenteTripleBilin Omega
+        (PiLp.single 2 i₀ (ofTestW1p0 Omega φ) : H10Vec3 Omega) uSob uSob =
+    -(∑ i : Fin 3, ⟪TauCeti.W1p.value (utSob i : TauCeti.W1p volume Omega 2),
+      TauCeti.W1p.value (((PiLp.single 2 i₀ (ofTestW1p0 Omega φ) : H10Vec3 Omega) i :
+          TauCeti.W1p0 volume Omega 2) : TauCeti.W1p volume Omega 2)⟫_ℝ) := by
+  have hO := Omega.isOpen
+  have hcont_px : ContinuousOn (partialX u) (Omega : Set E2) :=
+    ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisX2).continuous.comp_continuousOn
+      (hu_cd.continuousOn_fderiv_of_isOpen hO (by decide))).congr fun x _ ↦ by
+      simp [partialX_def, basisX2]
+  have hcont_py : ContinuousOn (partialY u) (Omega : Set E2) :=
+    ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisY2).continuous.comp_continuousOn
+      (hu_cd.continuousOn_fderiv_of_isOpen hO (by decide))).congr fun x _ ↦ by
+      simp [partialY_def, basisY2]
+  have hcont_cross : ContinuousOn (fun x ↦ vec3Cross (partialX u x) (partialY u x) i₀)
+      (Omega : Set E2) :=
+    ((EuclideanSpace.proj i₀ : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ).continuous.comp_continuousOn
+      (vec3CrossBilinL.continuous₂.comp_continuousOn (hcont_px.prodMk hcont_py))).congr
+      fun _ _ ↦ by simp [vec3CrossBilinL_apply]
+  have hwi2 : ContDiffOn ℝ 2 (fun y ↦ u y i₀) (Omega : Set E2) :=
+    (EuclideanSpace.proj i₀ : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ).contDiff.comp_contDiffOn hu_cd
+  have hcont_lap : ContinuousOn (Δ (fun y ↦ u y i₀)) (Omega : Set E2) :=
+    hwi2.continuousOn_laplacian hO
+  have hint1 := integrable_test_mul φ hcont_lap
+  have hint2 := integrable_test_mul φ hcont_cross
+  rw [weak_pde_identity_test_grad hu_cd hu_ae i₀ φ,
+    weak_pde_identity_test_wente hu_cd hu_ae i₀ φ,
+    weak_pde_identity_test_ut hut_ae i₀ φ]
+  have hsub :
+      ∫ x : E2, (φ : E2 → ℝ) x * ut x i₀ =
+        ∫ x : E2,
+          ((φ : E2 → ℝ) x * Δ (fun y ↦ u y i₀) x -
+            2 * H₀ * ((φ : E2 → ℝ) x * vec3Cross (partialX u x) (partialY u x) i₀)) := by
+    refine integral_congr_ae (Filter.Eventually.of_forall fun x ↦ ?_)
+    by_cases hx : x ∈ (Omega : Set E2)
+    · have hx_cd : ContDiffAt ℝ 2 u x := (hu_cd x hx).contDiffAt (hO.mem_nhds hx)
+      have hlap := laplacian_apply hx_cd i₀
+      have hp := congrArg (fun z : EuclideanSpace ℝ (Fin 3) ↦ z i₀) (hpde x hx)
+      simp only [PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul] at hp
+      dsimp only
+      rw [hp, hlap]
+      ring
+    · have hx_not : x ∉ tsupport (φ : E2 → ℝ) := fun h ↦ hx (φ.tsupport_subset h)
+      simp [image_eq_zero_of_notMem_tsupport hx_not]
+  rw [hsub, integral_sub hint1 (hint2.const_mul (2 * H₀)), integral_const_mul]
+  ring
+
+private lemma weak_pde_identity_coord
+    {Omega : Opens E2} {H₀ : ℝ}
+    {uSob utSob : H10Vec3 Omega}
+    {u ut : E2 → EuclideanSpace ℝ (Fin 3)}
+    (hu_cd : ContDiffOn ℝ 2 u (Omega : Set E2))
+    (hu_ae : ∀ i : Fin 3,
+      (TauCeti.W1p.value (uSob i : TauCeti.W1p volume Omega 2) : E2 → ℝ) =ᵐ[volume.restrict Omega]
+        fun x ↦ u x i)
+    (hut_ae : ∀ i : Fin 3,
+      (TauCeti.W1p.value (utSob i : TauCeti.W1p volume Omega 2) : E2 → ℝ) =ᵐ[volume.restrict Omega]
+        fun x ↦ ut x i)
+    (hpde : ∀ x ∈ (Omega : Set E2),
+      ut x = Δ u x - (2 * H₀) • vec3Cross (partialX u x) (partialY u x))
+    (i₀ : Fin 3) (w : TauCeti.W1p0 volume Omega 2) :
+    ∑ i : Fin 3, ⟪TauCeti.W1p.gradient (uSob i : TauCeti.W1p volume Omega 2),
+      TauCeti.W1p.gradient (((PiLp.single 2 i₀ w : H10Vec3 Omega) i :
+          TauCeti.W1p0 volume Omega 2) : TauCeti.W1p volume Omega 2)⟫_ℝ +
+      2 * H₀ * wenteTripleBilin Omega (PiLp.single 2 i₀ w : H10Vec3 Omega) uSob uSob =
+    -(∑ i : Fin 3, ⟪TauCeti.W1p.value (utSob i : TauCeti.W1p volume Omega 2),
+      TauCeti.W1p.value (((PiLp.single 2 i₀ w : H10Vec3 Omega) i :
+          TauCeti.W1p0 volume Omega 2) : TauCeti.W1p volume Omega 2)⟫_ℝ) := by
+  let g₁ : TauCeti.W1p0 volume Omega 2 → ℝ := fun w ↦
+    ∑ i : Fin 3, ⟪TauCeti.W1p.gradient (uSob i : TauCeti.W1p volume Omega 2),
+      TauCeti.W1p.gradient (((PiLp.single 2 i₀ w : H10Vec3 Omega) i :
+          TauCeti.W1p0 volume Omega 2) : TauCeti.W1p volume Omega 2)⟫_ℝ +
+      2 * H₀ * wenteTripleBilin Omega (PiLp.single 2 i₀ w : H10Vec3 Omega) uSob uSob
+  let g₂ : TauCeti.W1p0 volume Omega 2 → ℝ := fun w ↦
+    -(∑ i : Fin 3, ⟪TauCeti.W1p.value (utSob i : TauCeti.W1p volume Omega 2),
+      TauCeti.W1p.value (((PiLp.single 2 i₀ w : H10Vec3 Omega) i :
+          TauCeti.W1p0 volume Omega 2) : TauCeti.W1p volume Omega 2)⟫_ℝ)
+  have hsingle_cont : Continuous (fun w : TauCeti.W1p0 volume Omega 2 ↦
+      (PiLp.single 2 i₀ w : H10Vec3 Omega)) := by
+    refine Metric.continuous_iff.2 fun w ε hε ↦ ⟨ε, hε, fun w' hw' ↦ ?_⟩
+    rw [dist_eq_norm] at hw' ⊢
+    have hsub : (PiLp.single 2 i₀ w' : H10Vec3 Omega) - PiLp.single 2 i₀ w =
+        PiLp.single 2 i₀ (w' - w) := by
+      refine PiLp.ext fun j ↦ ?_
+      by_cases hj : j = i₀ <;> simp [hj]
+    rw [hsub, PiLp.norm_single]
+    exact hw'
+  have hg1_cont : Continuous g₁ := by
+    have hterm (i : Fin 3) : Continuous (fun w : TauCeti.W1p0 volume Omega 2 ↦
+        ⟪TauCeti.W1p.gradient (uSob i : TauCeti.W1p volume Omega 2),
+          TauCeti.W1p.gradient (((PiLp.single 2 i₀ w : H10Vec3 Omega) i :
+              TauCeti.W1p0 volume Omega 2) : TauCeti.W1p volume Omega 2)⟫_ℝ) :=
+      ((innerSL ℝ (TauCeti.W1p.gradient (uSob i : TauCeti.W1p volume Omega 2))).continuous.comp
+        (TauCeti.W1p.gradientL.continuous.comp
+          ((TauCeti.w1p0Submodule volume Omega 2).toSubmodule.subtypeL.continuous.comp
+            ((PiLp.continuous_apply (p := 2)
+              (β := fun _ : Fin 3 ↦ TauCeti.W1p0 volume Omega 2) i).comp hsingle_cont)))).congr
+        fun w ↦ by simp [TauCeti.W1p.gradientL_apply]
+    have hsum : Continuous (fun w : TauCeti.W1p0 volume Omega 2 ↦
+        ∑ i : Fin 3, ⟪TauCeti.W1p.gradient (uSob i : TauCeti.W1p volume Omega 2),
+          TauCeti.W1p.gradient (((PiLp.single 2 i₀ w : H10Vec3 Omega) i :
+              TauCeti.W1p0 volume Omega 2) : TauCeti.W1p volume Omega 2)⟫_ℝ) := by
+      simp_rw [Fin.sum_univ_three]
+      exact ((hterm 0).add (hterm 1)).add (hterm 2)
+    have hw_lin : Continuous (fun v : H10Vec3 Omega ↦
+        wenteTripleBilin Omega v uSob uSob) :=
+      (LinearMap.mkContinuous
+        { toFun := fun v ↦ wenteTripleBilin Omega v uSob uSob
+          map_add' := fun a b ↦ wenteTripleBilin_add_left Omega a b uSob uSob
+          map_smul' := fun c a ↦
+            (wenteTripleBilin_smul_left Omega c a uSob uSob).trans
+              (by rw [RingHom.id_apply, smul_eq_mul]) }
+        (3 * ‖uSob‖ * ‖uSob‖) fun v ↦ by
+          dsimp only [LinearMap.coe_mk, AddHom.coe_mk, Real.norm_eq_abs]
+          exact (wenteTripleBilin_norm_le Omega v uSob uSob).trans_eq (by ring)).continuous
+    exact hsum.add (continuous_const.mul (hw_lin.comp hsingle_cont))
+  have hg2_cont : Continuous g₂ := by
+    have hterm (i : Fin 3) : Continuous (fun w : TauCeti.W1p0 volume Omega 2 ↦
+        ⟪TauCeti.W1p.value (utSob i : TauCeti.W1p volume Omega 2),
+          TauCeti.W1p.value (((PiLp.single 2 i₀ w : H10Vec3 Omega) i :
+              TauCeti.W1p0 volume Omega 2) : TauCeti.W1p volume Omega 2)⟫_ℝ) :=
+      ((innerSL ℝ (TauCeti.W1p.value (utSob i : TauCeti.W1p volume Omega 2))).continuous.comp
+        (TauCeti.W1p.valueL.continuous.comp
+          ((TauCeti.w1p0Submodule volume Omega 2).toSubmodule.subtypeL.continuous.comp
+            ((PiLp.continuous_apply (p := 2)
+              (β := fun _ : Fin 3 ↦ TauCeti.W1p0 volume Omega 2) i).comp hsingle_cont)))).congr
+        fun w ↦ by simp [TauCeti.W1p.valueL_apply]
+    have hsum : Continuous (fun w : TauCeti.W1p0 volume Omega 2 ↦
+        ∑ i : Fin 3, ⟪TauCeti.W1p.value (utSob i : TauCeti.W1p volume Omega 2),
+          TauCeti.W1p.value (((PiLp.single 2 i₀ w : H10Vec3 Omega) i :
+              TauCeti.W1p0 volume Omega 2) : TauCeti.W1p volume Omega 2)⟫_ℝ) := by
+      simp_rw [Fin.sum_univ_three]
+      exact ((hterm 0).add (hterm 1)).add (hterm 2)
+    exact hsum.neg
+  exact congrFun ((denseRange_ofTestW1p0 Omega).equalizer hg1_cont hg2_cont
+    (funext fun φ ↦ weak_pde_identity_test hu_cd hu_ae hut_ae hpde i₀ φ)) w
+
+private lemma weak_pde_identity
+    {Omega : Opens E2} {H₀ : ℝ}
+    {uSob utSob : H10Vec3 Omega}
+    {u ut : E2 → EuclideanSpace ℝ (Fin 3)}
+    (hu_cd : ContDiffOn ℝ 2 u (Omega : Set E2))
+    (hu_ae : ∀ i : Fin 3,
+      (TauCeti.W1p.value (uSob i : TauCeti.W1p volume Omega 2) : E2 → ℝ) =ᵐ[volume.restrict Omega]
+        fun x ↦ u x i)
+    (hut_ae : ∀ i : Fin 3,
+      (TauCeti.W1p.value (utSob i : TauCeti.W1p volume Omega 2) : E2 → ℝ) =ᵐ[volume.restrict Omega]
+        fun x ↦ ut x i)
+    (hpde : ∀ x ∈ (Omega : Set E2),
+      ut x = Δ u x - (2 * H₀) • vec3Cross (partialX u x) (partialY u x)) :
+    ∀ v : H10Vec3 Omega,
+      ∑ i : Fin 3, ⟪TauCeti.W1p.gradient (uSob i : TauCeti.W1p volume Omega 2),
+        TauCeti.W1p.gradient (v i : TauCeti.W1p volume Omega 2)⟫_ℝ +
+        2 * H₀ * wenteTripleBilin Omega v uSob uSob =
+      -(∑ i : Fin 3, ⟪TauCeti.W1p.value (utSob i : TauCeti.W1p volume Omega 2),
+        TauCeti.W1p.value (v i : TauCeti.W1p volume Omega 2)⟫_ℝ) := by
+  intro v
+  have hcoord := fun i₀ w ↦ weak_pde_identity_coord hu_cd hu_ae hut_ae hpde i₀ w
+  have hv_decomp : v =
+      (PiLp.single 2 0 (v 0) : H10Vec3 Omega) +
+        (PiLp.single 2 1 (v 1) : H10Vec3 Omega) +
+        (PiLp.single 2 2 (v 2) : H10Vec3 Omega) := by
+    refine PiLp.ext fun i ↦ ?_
+    fin_cases i <;> simp
+  have h0 := hcoord 0 (v 0)
+  have h1 := hcoord 1 (v 1)
+  have h2 := hcoord 2 (v 2)
+  have hgrad_add (a b : H10Vec3 Omega) (i : Fin 3) :
+      TauCeti.W1p.gradient ((a + b) i : TauCeti.W1p volume Omega 2) =
+        TauCeti.W1p.gradient (a i : TauCeti.W1p volume Omega 2) +
+          TauCeti.W1p.gradient (b i : TauCeti.W1p volume Omega 2) := by
+    rw [← TauCeti.W1p.gradientL_apply, ← TauCeti.W1p.gradientL_apply,
+      ← TauCeti.W1p.gradientL_apply, ← map_add]
+    rfl
+  have hval_add (a b : H10Vec3 Omega) (i : Fin 3) :
+      TauCeti.W1p.value ((a + b) i : TauCeti.W1p volume Omega 2) =
+        TauCeti.W1p.value (a i : TauCeti.W1p volume Omega 2) +
+          TauCeti.W1p.value (b i : TauCeti.W1p volume Omega 2) := by
+    rw [← TauCeti.W1p.valueL_apply, ← TauCeti.W1p.valueL_apply,
+      ← TauCeti.W1p.valueL_apply, ← map_add]
+    rfl
+  rw [hv_decomp]
+  simp only [hgrad_add, hval_add, inner_add_right, Finset.sum_add_distrib,
+    wenteTripleBilin_add_left]
+  have hcomb :
+      ∀ s0 s1 s2 w0 w1 w2 v0 v1 v2 : ℝ,
+        s0 + 2 * H₀ * w0 = -v0 → s1 + 2 * H₀ * w1 = -v1 → s2 + 2 * H₀ * w2 = -v2 →
+        s0 + s1 + s2 + 2 * H₀ * (w0 + w1 + w2) = -(v0 + v1 + v2) := by
+    intros
+    linarith
+  exact hcomb _ _ _ _ _ _ _ _ _ h0 h1 h2
+
+/-- Differential identity (Section 2, (2.5)) for a regular solution to the `H₀`-surface
 heat flow: `(d/dt) ‖u(t)‖₂² = -2 N(u(t))` for every `t ∈ (0, T)`. -/
 theorem hasDerivAt_l2NormSq
     {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
-    (hOmega_bdd : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin 2))))
     {H₀ : ℝ} {u₀ : H10Vec3 Omega} {T : ℝ}
     {u : ℝ → EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)}
     (hflow : IsRegularHSurfaceFlow H₀ Omega u₀ T u) :
@@ -527,502 +716,283 @@ theorem hasDerivAt_l2NormSq
           EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict Omega] fun x ↦ u t x i) ∧
       ∀ t ∈ Ioo 0 T,
         HasDerivAt (fun s ↦ l2NormSq (uSob s)) (-2 * nehariFunctional H₀ (uSob t)) t := by
-  obtain ⟨hT, uSob, ut, du, dut, hu₀, huSob_cont, _, hu_ae, hreg,
-    hu_joint, hdu_joint, hut_joint, hdut_joint, _⟩ := hflow
+  obtain ⟨hT, uSob, utSob, ut, hu₀, huSob_cont, hu_ae, hreg⟩ := hflow
   refine ⟨uSob, hu₀, huSob_cont, hu_ae, fun t ht ↦ ?_⟩
-  have hOm := Omega.isOpen.measurableSet
-  obtain ⟨hu_cd, _, _, _, _, hu_h2, _, _, _, _, _, hpde⟩ := hreg t ht
-  have hd_int := hasDerivAt_integral_norm_sq hOmega_bdd
-    (fun s hs x hx ↦ (hreg s hs).2.2.2.2.2.2.2.2.2.2.2 x hx |>.1)
-    hu_joint hut_joint ht
-  have hcongr : (fun s ↦ ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖u s x‖ ^ 2) =ᶠ[𝓝 t]
-      fun s ↦ l2NormSq (uSob s) := by
-    filter_upwards [Ioo_mem_nhds ht.1 ht.2] with s hs
-    exact (l2NormSq_eq_setIntegral_of_ae_eq (hu_ae s (Ioo_subset_Ico_self hs))).symm
-  have hd_l2 := hd_int.congr_of_eventuallyEq hcongr.symm
-  have hgreen := integral_inner_laplacian_self hu_cd (hu_ae t (Ioo_subset_Ico_self ht)) hu_h2
-  have hvol := tripleVolumeIntegral_eq_setIntegral_of_contDiffOn
-    (hu_cd.of_le one_le_two) (hu_ae t (Ioo_subset_Ico_self ht))
-  have hint_eq :
-      2 * ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ⟪u t x, ut t x⟫_ℝ =
+  let μ := volume.restrict (Omega : Set E2)
+  let L_val (i : Fin 3) : H10Vec3 Omega →L[ℝ] Lp ℝ 2 μ :=
+    TauCeti.W1p.valueL.comp
+      ((TauCeti.w1p0Submodule volume Omega 2).toSubmodule.subtypeL.comp
+        (PiLp.proj (p := 2) (fun _ : Fin 3 ↦ TauCeti.W1p0 volume Omega 2) i))
+  obtain ⟨huSob_deriv, hu_cd, hpt⟩ := hreg t ht
+  have hut_ae : ∀ i : Fin 3,
+      (TauCeti.W1p.value (utSob t i : TauCeti.W1p volume Omega 2) : E2 → ℝ) =ᵐ[μ]
+        fun x ↦ ut t x i :=
+    value_utSob_ae_eq_ut huSob_deriv
+      (Filter.Eventually.mono (Ioo_mem_nhds ht.1 ht.2) fun s hs ↦ hu_ae s (Ioo_subset_Ico_self hs))
+      fun x hx ↦ (hpt x hx).1
+  have hweak := weak_pde_identity hu_cd (hu_ae t (Ioo_subset_Ico_self ht)) hut_ae
+    (fun x hx ↦ (hpt x hx).2) (uSob t)
+  have hterm (i : Fin 3) :
+      HasDerivAt (fun s ↦ ‖TauCeti.W1p.value (uSob s i : TauCeti.W1p volume Omega 2)‖ ^ 2)
+        (2 * ⟪TauCeti.W1p.value (utSob t i : TauCeti.W1p volume Omega 2),
+          TauCeti.W1p.value (uSob t i : TauCeti.W1p volume Omega 2)⟫_ℝ) t := by
+    have hL (v : H10Vec3 Omega) :
+        L_val i v = TauCeti.W1p.value (v i : TauCeti.W1p volume Omega 2) :=
+      TauCeti.W1p.valueL_apply _
+    have hd : HasDerivAt (fun s ↦ TauCeti.W1p.value (uSob s i : TauCeti.W1p volume Omega 2))
+        (TauCeti.W1p.value (utSob t i : TauCeti.W1p volume Omega 2)) t := by
+      simpa only [Function.comp_def, hL] using (L_val i).hasFDerivAt.comp_hasDerivAt t huSob_deriv
+    simpa only [real_inner_comm (TauCeti.W1p.value (utSob t i : TauCeti.W1p volume Omega 2))]
+      using hd.norm_sq
+  have hsum := HasDerivAt.fun_sum fun i (_ : i ∈ (Finset.univ : Finset (Fin 3))) ↦ hterm i
+  have hderiv_eq :
+      (∑ i : Fin 3, 2 * ⟪TauCeti.W1p.value (utSob t i : TauCeti.W1p volume Omega 2),
+        TauCeti.W1p.value (uSob t i : TauCeti.W1p volume Omega 2)⟫_ℝ) =
         -2 * nehariFunctional H₀ (uSob t) := by
-    have hpt : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-        ⟪u t x, ut t x⟫_ℝ =
-          ⟪u t x, Δ (u t) x⟫_ℝ -
-            (2 * H₀) * ⟪u t x, vec3Cross (partialX (u t) x) (partialY (u t) x)⟫_ℝ := by
-      intro x hx
-      rw [(hpde x hx).2.2, inner_sub_right, inner_smul_right]
-    rw [integral_congr_ae ((ae_restrict_iff' hOm).2 (ae_of_all _ hpt))]
-    have h1 : Integrable (fun x ↦ ⟪u t x, Δ (u t) x⟫_ℝ)
-        (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) := by
-      have hi (i : Fin 3) : Integrable (fun x ↦ u t x i * Δ (u t) x i)
-          (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) := by
-        have hm1 : MemLp (fun x ↦ u t x i) 2
-            (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) :=
-          (Lp.memLp (TauCeti.W1p.value
-            (uSob t i : TauCeti.W1p volume Omega 2))).ae_eq (hu_ae t (Ioo_subset_Ico_self ht) i)
-        have hm2 : MemLp (fun x ↦ Δ (u t) x i) 2
-            (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) := by
-          refine (memLp_laplacian_coord_of_memLp_iteratedFDeriv hu_cd hu_h2 i).ae_eq ?_
-          filter_upwards [ae_restrict_mem hOm] with x hxΩ
-          exact (laplacian_apply ((hu_cd x hxΩ).contDiffAt (Omega.isOpen.mem_nhds hxΩ)) i).symm
-        exact hm1.integrable_mul hm2
-      simp_rw [EuclideanSpace.inner_eq_star_dotProduct, star_trivial, dotProduct,
-        Fin.sum_univ_three]
-      exact ((hi 0).add ((hi 1).add (hi 2))).congr
-        (Filter.Eventually.of_forall fun x ↦ by simp [Pi.add_apply]; ring)
-    have h2 : Integrable (fun x ↦
-        (2 * H₀) * ⟪u t x, vec3Cross (partialX (u t) x) (partialY (u t) x)⟫_ℝ)
-        (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) := by
-      have : IsFiniteMeasure (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) :=
-        isFiniteMeasure_restrict.2 hOmega_bdd.measure_lt_top.ne
-      obtain ⟨a, ha0, hat⟩ := exists_between ht.1
-      obtain ⟨b, htb, hbT⟩ := exists_between ht.2
-      have hcomp : IsCompact (Icc a b ×ˢ closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))) :=
-        isCompact_Icc.prod hOmega_bdd.isCompact_closure
-      obtain ⟨Su, hSu⟩ := hcomp.exists_bound_of_continuousOn
-        (hu_joint.mono (Set.prod_mono (fun s hs ↦ ⟨ha0.trans_le hs.1, hs.2.trans_lt hbT⟩)
-          subset_rfl))
-      obtain ⟨Sdu, hSdu⟩ := hcomp.exists_bound_of_continuousOn
-        (hdu_joint.mono (Set.prod_mono (fun s hs ↦ ⟨ha0.trans_le hs.1, hs.2.trans_lt hbT⟩)
-          subset_rfl))
-      have hm : AEStronglyMeasurable (fun x ↦
-          (2 * H₀) * ⟪u t x, vec3Cross (partialX (u t) x) (partialY (u t) x)⟫_ℝ)
-          (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) := by
-        have hcu : ContinuousOn (u t) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-          hu_joint.comp (continuousOn_const.prodMk continuousOn_id)
-            fun x hx ↦ ⟨ht, subset_closure hx⟩
-        have hcdu : ContinuousOn (du t) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-          hdu_joint.comp (continuousOn_const.prodMk continuousOn_id)
-            fun x hx ↦ ⟨ht, subset_closure hx⟩
-        have hcX : ContinuousOn (partialX (u t)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-          ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisX2).continuous
-            |>.comp_continuousOn hcdu).congr fun x hx ↦ by
-            simp [partialX_def, basisX2, (hreg t ht).2.2.2.2.1 hx]
-        have hcY : ContinuousOn (partialY (u t)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-          ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisY2).continuous
-            |>.comp_continuousOn hcdu).congr fun x hx ↦ by
-            simp [partialY_def, basisY2, (hreg t ht).2.2.2.2.1 hx]
-        exact (continuousOn_const.mul
-          (hcu.inner (vec3CrossBilinL.continuous₂.comp_continuousOn
-            (hcX.prodMk hcY)))).aestronglyMeasurable hOm
-      refine Integrable.of_bound hm (|2 * H₀| * (max Su 0 * (max Sdu 0 * max Sdu 0))) ?_
-      filter_upwards [ae_restrict_mem hOm] with x hx
-      rw [Real.norm_eq_abs, abs_mul]
-      have hu_le : ‖u t x‖ ≤ max Su 0 :=
-        (hSu (t, x) ⟨⟨hat.le, htb.le⟩, subset_closure hx⟩).trans (le_max_left _ _)
-      have hdu_le : ‖du t x‖ ≤ max Sdu 0 :=
-        (hSdu (t, x) ⟨⟨hat.le, htb.le⟩, subset_closure hx⟩).trans (le_max_left _ _)
-      have hpx_le : ‖partialX (u t) x‖ ≤ max Sdu 0 := by
-        calc ‖partialX (u t) x‖ = ‖du t x basisX2‖ := by
-              simp [partialX_def, basisX2, (hreg t ht).2.2.2.2.1 hx]
-          _ ≤ ‖du t x‖ * ‖basisX2‖ := ContinuousLinearMap.le_opNorm _ _
-          _ ≤ max Sdu 0 * 1 := mul_le_mul hdu_le norm_basisX2.le (norm_nonneg _) (le_max_right _ _)
-          _ = max Sdu 0 := mul_one _
-      have hpy_le : ‖partialY (u t) x‖ ≤ max Sdu 0 := by
-        calc ‖partialY (u t) x‖ = ‖du t x basisY2‖ := by
-              simp [partialY_def, basisY2, (hreg t ht).2.2.2.2.1 hx]
-          _ ≤ ‖du t x‖ * ‖basisY2‖ := ContinuousLinearMap.le_opNorm _ _
-          _ ≤ max Sdu 0 * 1 := mul_le_mul hdu_le norm_basisY2.le (norm_nonneg _) (le_max_right _ _)
-          _ = max Sdu 0 := mul_one _
-      exact mul_le_mul_of_nonneg_left
-        ((abs_real_inner_le_norm _ _).trans ((mul_le_mul_of_nonneg_left (norm_vec3Cross_le _ _)
-          (norm_nonneg _)).trans (mul_le_mul hu_le (mul_le_mul hpx_le hpy_le (norm_nonneg _)
-          (le_max_right _ _)) (mul_nonneg (norm_nonneg _) (norm_nonneg _)) (le_max_right _ _))))
-        (abs_nonneg _)
-    rw [integral_sub h1 h2, integral_const_mul, hgreen, ← hvol, nehariFunctional_def]
-    ring
-  rwa [hint_eq] at hd_l2
+    rw [← Finset.mul_sum]
+    have hgrad_sq :
+        ∑ i : Fin 3, ⟪TauCeti.W1p.gradient (uSob t i : TauCeti.W1p volume Omega 2),
+          TauCeti.W1p.gradient (uSob t i : TauCeti.W1p volume Omega 2)⟫_ℝ =
+          dirichletNormSq (uSob t) := by
+      rw [dirichletNormSq_def]
+      exact Finset.sum_congr rfl fun i _ ↦ real_inner_self_eq_norm_sq _
+    rw [hgrad_sq, ← tripleVolumeIntegral_def, ← nehariFunctional_def] at hweak
+    have hcomb : ∀ a b : ℝ, b = -a → 2 * a = -2 * b := fun a b h ↦ by linarith
+    exact hcomb _ _ hweak
+  rw [hderiv_eq] at hsum
+  exact hsum.congr_of_eventuallyEq (Filter.Eventually.of_forall fun s ↦ l2NormSq_def (uSob s))
 
-/-- Differential energy dissipation identity on `(0, T)` (`\label{lem-ei}`):
-`(d/dt) E(u(t)) = -∫_Ω ‖u_t(t, x)‖² dx` for every `t ∈ (0, T)`. -/
+/-- Differential energy dissipation identity on `(0, T)` (Section 2, Lemma 1):
+`(d/dt) E(u(t)) = -‖u_t(t)‖₂² = -∫_Ω ‖u_t(t, x)‖² dx` for every `t ∈ (0, T)`. -/
 theorem hasDerivAt_potentialEnergy
     {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
-    (hOmega_bdd : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin 2))))
     {H₀ : ℝ} {u₀ : H10Vec3 Omega} {T : ℝ}
     {u : ℝ → EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)}
     (hflow : IsRegularHSurfaceFlow H₀ Omega u₀ T u) :
-    ∃ (uSob : ℝ → H10Vec3 Omega)
+    ∃ (uSob utSob : ℝ → H10Vec3 Omega)
       (ut : ℝ → EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)),
       uSob 0 = u₀ ∧
       ContinuousOn uSob (Ico 0 T) ∧
-      ContinuousWithinAt (fun t ↦ tripleVolumeIntegral (uSob t)) (Ici 0) 0 ∧
       (∀ t ∈ Ico 0 T, ∀ i : Fin 3,
         (TauCeti.W1p.value (uSob t i : TauCeti.W1p volume Omega 2) :
           EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict Omega] fun x ↦ u t x i) ∧
-      (∀ t ∈ Ioo 0 T, ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-        HasDerivAt (fun s ↦ u s x) (ut t x) t) ∧
-      (∀ t ∈ Ioo 0 T,
-        ContinuousOn (ut t) (closure (Omega : Set (EuclideanSpace ℝ (Fin 2))))) ∧
-      (∀ t ∈ Ioo 0 T,
-        ContinuousOn (fderiv ℝ (ut t)) (Omega : Set (EuclideanSpace ℝ (Fin 2)))) ∧
-      ContinuousOn (fun p : ℝ × EuclideanSpace ℝ (Fin 2) ↦ u p.1 p.2)
-        (Ioo 0 T ×ˢ closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))) ∧
-      ContinuousOn (fun p : ℝ × EuclideanSpace ℝ (Fin 2) ↦ ut p.1 p.2)
-        (Ioo 0 T ×ˢ closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))) ∧
-      (∀ t ∈ Ico 0 T,
-        IntegrableOn (fun s ↦ ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2)
-          (Ioc 0 t)) ∧
       ∀ t ∈ Ioo 0 T,
-        HasDerivAt (fun s ↦ potentialEnergy H₀ (uSob s))
-          (-(∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut t x‖ ^ 2)) t := by
-  obtain ⟨hT, uSob, ut, du, dut, hu₀, huSob_cont, hvol_cont0, hu_ae, hreg,
-    hu_joint, hdu_joint, hut_joint, hdut_joint, hut_int⟩ := hflow
-  refine ⟨uSob, ut, hu₀, huSob_cont, hvol_cont0, hu_ae,
-    (fun t ht x hx ↦ (hreg t ht).2.2.2.2.2.2.2.2.2.2.2 x hx |>.1),
-    (fun t ht ↦ (hreg t ht).2.2.2.2.2.2.2.1),
-    (fun t ht ↦ (hreg t ht).2.2.2.2.2.2.1.continuousOn_fderiv_of_isOpen Omega.isOpen le_rfl),
-    hu_joint, hut_joint, hut_int, fun t ht ↦ ?_⟩
-  have hOm := Omega.isOpen.measurableSet
-  obtain ⟨hu_cd, hu_cl, _, hdu_cl, hdu_eq, hu_h2,
-    hut_cd, hut_cl, hut_zero, hdut_cl, hdut_eq, hpde⟩ := hreg t ht
-  have hd_dir0 := hasDerivAt_integral_dirichlet hOmega_bdd
-    (fun s hs ↦ (hreg s hs).2.2.2.2.1) (fun s hs ↦ (hreg s hs).2.2.2.2.2.2.2.2.2.2.1)
-    (fun s hs x hx ↦ (hreg s hs).2.2.2.2.2.2.2.2.2.2.2 x hx |>.2.1)
-    hdu_joint hdut_joint ht
-  have hcongr_dir :
-      (fun s ↦ ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-        (‖partialX (u s) x‖ ^ 2 + ‖partialY (u s) x‖ ^ 2)) =ᶠ[𝓝 t]
-      fun s ↦ dirichletNormSq (uSob s) := by
-    filter_upwards [Ioo_mem_nhds ht.1 ht.2] with s hs
-    exact (dirichletNormSq_eq_setIntegral_of_contDiffOn ((hreg s hs).1.of_le one_le_two)
-      (hu_ae s (Ioo_subset_Ico_self hs))).symm
-  have hd_dir := hd_dir0.congr_of_eventuallyEq hcongr_dir.symm
-  have hd_vol0 := hasDerivAt_integral_tripleVolume hOmega_bdd
-    (fun s hs ↦ (hreg s hs).2.2.2.2.1) (fun s hs ↦ (hreg s hs).2.2.2.2.2.2.2.2.2.2.1)
-    (fun s hs x hx ↦ (hreg s hs).2.2.2.2.2.2.2.2.2.2.2 x hx |>.1)
-    (fun s hs x hx ↦ (hreg s hs).2.2.2.2.2.2.2.2.2.2.2 x hx |>.2.1)
-    hu_joint hut_joint hdu_joint hdut_joint ht
-  have hcongr_vol :
-      (fun s ↦ ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-        ⟪u s x, vec3Cross (partialX (u s) x) (partialY (u s) x)⟫_ℝ) =ᶠ[𝓝 t]
-      fun s ↦ tripleVolumeIntegral (uSob s) := by
-    filter_upwards [Ioo_mem_nhds ht.1 ht.2] with s hs
-    exact (tripleVolumeIntegral_eq_setIntegral_of_contDiffOn ((hreg s hs).1.of_le one_le_two)
-      (hu_ae s (Ioo_subset_Ico_self hs))).symm
-  have hd_vol := hd_vol0.congr_of_eventuallyEq hcongr_vol.symm
-  have hgreen_ut := integral_inner_laplacian_test hOmega_bdd hu_cd
-    (hu_ae t (Ioo_subset_Ico_self ht)) hu_h2 hut_cd hut_cl hut_zero hdut_cl hdut_eq
-  have hibp_ut := integral_tripleVolume_ibp hOmega_bdd hu_cd hu_cl hdu_cl hdu_eq
-    hut_cd hut_cl hut_zero hdut_cl hdut_eq
-  have hvol_deriv_eq :
-      ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-        (⟪ut t x, vec3Cross (partialX (u t) x) (partialY (u t) x)⟫_ℝ +
-          ⟪u t x, vec3Cross (partialX (ut t) x) (partialY (u t) x)⟫_ℝ +
-          ⟪u t x, vec3Cross (partialX (u t) x) (partialY (ut t) x)⟫_ℝ) =
-      3 * ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-        ⟪ut t x, vec3Cross (partialX (u t) x) (partialY (u t) x)⟫_ℝ := by
-    have : IsFiniteMeasure (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) :=
-      isFiniteMeasure_restrict.2 hOmega_bdd.measure_lt_top.ne
-    obtain ⟨Su, hSu⟩ := hOmega_bdd.isCompact_closure.exists_bound_of_continuousOn hu_cl
-    obtain ⟨Sut, hSut⟩ := hOmega_bdd.isCompact_closure.exists_bound_of_continuousOn hut_cl
-    obtain ⟨Sdu, hSdu⟩ := hOmega_bdd.isCompact_closure.exists_bound_of_continuousOn hdu_cl
-    obtain ⟨Sdut, hSdut⟩ := hOmega_bdd.isCompact_closure.exists_bound_of_continuousOn hdut_cl
-    let Mu := max Su 0; let Mut := max Sut 0; let Mdu := max Sdu 0; let Mdut := max Sdut 0
-    have hint_a : Integrable (fun x ↦
-        ⟪ut t x, vec3Cross (partialX (u t) x) (partialY (u t) x)⟫_ℝ)
-        (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) := by
-      have hm : AEStronglyMeasurable (fun x ↦
-          ⟪ut t x, vec3Cross (partialX (u t) x) (partialY (u t) x)⟫_ℝ)
-          (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) := by
-        have hcX : ContinuousOn (partialX (u t)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-          ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisX2).continuous
-            |>.comp_continuousOn (hdu_cl.mono subset_closure)).congr fun x hx ↦ by
-            simp [partialX_def, basisX2, hdu_eq hx]
-        have hcY : ContinuousOn (partialY (u t)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-          ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisY2).continuous
-            |>.comp_continuousOn (hdu_cl.mono subset_closure)).congr fun x hx ↦ by
-            simp [partialY_def, basisY2, hdu_eq hx]
-        exact ((hut_cl.mono subset_closure).inner
-          (vec3CrossBilinL.continuous₂.comp_continuousOn (hcX.prodMk hcY))).aestronglyMeasurable hOm
-      refine Integrable.of_bound hm (Mut * (Mdu * Mdu)) ?_
-      filter_upwards [ae_restrict_mem hOm] with x hx
-      rw [Real.norm_eq_abs]
-      have h1 : ‖ut t x‖ ≤ Mut := (hSut x (subset_closure hx)).trans (le_max_left _ _)
-      have h2 : ‖partialX (u t) x‖ ≤ Mdu := by
-        calc ‖partialX (u t) x‖ = ‖du t x basisX2‖ := by
-              simp [partialX_def, basisX2, hdu_eq hx]
-          _ ≤ ‖du t x‖ * ‖basisX2‖ := ContinuousLinearMap.le_opNorm _ _
-          _ ≤ Mdu * 1 := mul_le_mul ((hSdu x (subset_closure hx)).trans (le_max_left _ _))
-              norm_basisX2.le (norm_nonneg _) (le_max_right _ _)
-          _ = Mdu := mul_one _
-      have h3 : ‖partialY (u t) x‖ ≤ Mdu := by
-        calc ‖partialY (u t) x‖ = ‖du t x basisY2‖ := by
-              simp [partialY_def, basisY2, hdu_eq hx]
-          _ ≤ ‖du t x‖ * ‖basisY2‖ := ContinuousLinearMap.le_opNorm _ _
-          _ ≤ Mdu * 1 := mul_le_mul ((hSdu x (subset_closure hx)).trans (le_max_left _ _))
-              norm_basisY2.le (norm_nonneg _) (le_max_right _ _)
-          _ = Mdu := mul_one _
-      exact (abs_real_inner_le_norm _ _).trans ((mul_le_mul_of_nonneg_left (norm_vec3Cross_le _ _)
-        (norm_nonneg _)).trans (mul_le_mul h1 (mul_le_mul h2 h3 (norm_nonneg _)
-        (le_max_right _ _)) (mul_nonneg (norm_nonneg _) (norm_nonneg _)) (le_max_right _ _)))
-    have hint_b : Integrable (fun x ↦
-        ⟪u t x, vec3Cross (partialX (ut t) x) (partialY (u t) x)⟫_ℝ +
-          ⟪u t x, vec3Cross (partialX (u t) x) (partialY (ut t) x)⟫_ℝ)
-        (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) := by
-      have hm : AEStronglyMeasurable (fun x ↦
-          ⟪u t x, vec3Cross (partialX (ut t) x) (partialY (u t) x)⟫_ℝ +
-            ⟪u t x, vec3Cross (partialX (u t) x) (partialY (ut t) x)⟫_ℝ)
-          (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) := by
-        have hcX : ContinuousOn (partialX (u t)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-          ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisX2).continuous
-            |>.comp_continuousOn (hdu_cl.mono subset_closure)).congr fun x hx ↦ by
-            simp [partialX_def, basisX2, hdu_eq hx]
-        have hcY : ContinuousOn (partialY (u t)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-          ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisY2).continuous
-            |>.comp_continuousOn (hdu_cl.mono subset_closure)).congr fun x hx ↦ by
-            simp [partialY_def, basisY2, hdu_eq hx]
-        have hcXt : ContinuousOn (partialX (ut t)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-          ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisX2).continuous
-            |>.comp_continuousOn (hdut_cl.mono subset_closure)).congr fun x hx ↦ by
-            simp [partialX_def, basisX2, hdut_eq hx]
-        have hcYt : ContinuousOn (partialY (ut t)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-          ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisY2).continuous
-            |>.comp_continuousOn (hdut_cl.mono subset_closure)).congr fun x hx ↦ by
-            simp [partialY_def, basisY2, hdut_eq hx]
-        have ht2 := (hu_cl.mono subset_closure).inner (𝕜 := ℝ)
-          (vec3CrossBilinL.continuous₂.comp_continuousOn (hcXt.prodMk hcY))
-        have ht3 := (hu_cl.mono subset_closure).inner (𝕜 := ℝ)
-          (vec3CrossBilinL.continuous₂.comp_continuousOn (hcX.prodMk hcYt))
-        exact (ht2.add ht3).aestronglyMeasurable hOm
-      refine Integrable.of_bound hm (Mu * (Mdut * Mdu) + Mu * (Mdu * Mdut)) ?_
-      filter_upwards [ae_restrict_mem hOm] with x hx
-      rw [Real.norm_eq_abs]
-      have h1 : ‖u t x‖ ≤ Mu := (hSu x (subset_closure hx)).trans (le_max_left _ _)
-      have h2 : ‖partialX (u t) x‖ ≤ Mdu := by
-        calc ‖partialX (u t) x‖ = ‖du t x basisX2‖ := by
-              simp [partialX_def, basisX2, hdu_eq hx]
-          _ ≤ ‖du t x‖ * ‖basisX2‖ := ContinuousLinearMap.le_opNorm _ _
-          _ ≤ Mdu * 1 := mul_le_mul ((hSdu x (subset_closure hx)).trans (le_max_left _ _))
-              norm_basisX2.le (norm_nonneg _) (le_max_right _ _)
-          _ = Mdu := mul_one _
-      have h3 : ‖partialY (u t) x‖ ≤ Mdu := by
-        calc ‖partialY (u t) x‖ = ‖du t x basisY2‖ := by
-              simp [partialY_def, basisY2, hdu_eq hx]
-          _ ≤ ‖du t x‖ * ‖basisY2‖ := ContinuousLinearMap.le_opNorm _ _
-          _ ≤ Mdu * 1 := mul_le_mul ((hSdu x (subset_closure hx)).trans (le_max_left _ _))
-              norm_basisY2.le (norm_nonneg _) (le_max_right _ _)
-          _ = Mdu := mul_one _
-      have h2t : ‖partialX (ut t) x‖ ≤ Mdut := by
-        calc ‖partialX (ut t) x‖ = ‖dut t x basisX2‖ := by
-              simp [partialX_def, basisX2, hdut_eq hx]
-          _ ≤ ‖dut t x‖ * ‖basisX2‖ := ContinuousLinearMap.le_opNorm _ _
-          _ ≤ Mdut * 1 := mul_le_mul ((hSdut x (subset_closure hx)).trans (le_max_left _ _))
-              norm_basisX2.le (norm_nonneg _) (le_max_right _ _)
-          _ = Mdut := mul_one _
-      have h3t : ‖partialY (ut t) x‖ ≤ Mdut := by
-        calc ‖partialY (ut t) x‖ = ‖dut t x basisY2‖ := by
-              simp [partialY_def, basisY2, hdut_eq hx]
-          _ ≤ ‖dut t x‖ * ‖basisY2‖ := ContinuousLinearMap.le_opNorm _ _
-          _ ≤ Mdut * 1 := mul_le_mul ((hSdut x (subset_closure hx)).trans (le_max_left _ _))
-              norm_basisY2.le (norm_nonneg _) (le_max_right _ _)
-          _ = Mdut := mul_one _
-      have hb1 : |⟪u t x, vec3Cross (partialX (ut t) x) (partialY (u t) x)⟫_ℝ| ≤
-          Mu * (Mdut * Mdu) :=
-        (abs_real_inner_le_norm _ _).trans ((mul_le_mul_of_nonneg_left (norm_vec3Cross_le _ _)
-          (norm_nonneg _)).trans (mul_le_mul h1 (mul_le_mul h2t h3 (norm_nonneg _)
-          (le_max_right _ _)) (mul_nonneg (norm_nonneg _) (norm_nonneg _)) (le_max_right _ _)))
-      have hb2 : |⟪u t x, vec3Cross (partialX (u t) x) (partialY (ut t) x)⟫_ℝ| ≤
-          Mu * (Mdu * Mdut) :=
-        (abs_real_inner_le_norm _ _).trans ((mul_le_mul_of_nonneg_left (norm_vec3Cross_le _ _)
-          (norm_nonneg _)).trans (mul_le_mul h1 (mul_le_mul h2 h3t (norm_nonneg _)
-          (le_max_right _ _)) (mul_nonneg (norm_nonneg _) (norm_nonneg _)) (le_max_right _ _)))
-      exact (abs_add_le _ _).trans (add_le_add hb1 hb2)
-    have hassoc :
-        (fun x ↦ ⟪ut t x, vec3Cross (partialX (u t) x) (partialY (u t) x)⟫_ℝ +
-          ⟪u t x, vec3Cross (partialX (ut t) x) (partialY (u t) x)⟫_ℝ +
-          ⟪u t x, vec3Cross (partialX (u t) x) (partialY (ut t) x)⟫_ℝ) =
-        fun x ↦ ⟪ut t x, vec3Cross (partialX (u t) x) (partialY (u t) x)⟫_ℝ +
-          (⟪u t x, vec3Cross (partialX (ut t) x) (partialY (u t) x)⟫_ℝ +
-            ⟪u t x, vec3Cross (partialX (u t) x) (partialY (ut t) x)⟫_ℝ) := by
-      ext x; ring
-    rw [hassoc, integral_add hint_a hint_b, hibp_ut]
-    ring
-  have hpde_ut :
-      ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut t x‖ ^ 2 =
-        ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-          (⟪ut t x, Δ (u t) x⟫_ℝ -
-            (2 * H₀) * ⟪ut t x, vec3Cross (partialX (u t) x) (partialY (u t) x)⟫_ℝ) := by
-    refine integral_congr_ae ?_
-    filter_upwards [ae_restrict_mem hOm] with x hx
-    rw [← real_inner_self_eq_norm_sq, (hpde x hx).2.2, inner_sub_right, inner_smul_right]
-  have hd_tot := (hd_dir.const_mul (1 / 2 : ℝ)).add (hd_vol.const_mul (2 * H₀ / 3 : ℝ))
-  refine (hd_tot.congr_of_eventuallyEq (Filter.Eventually.of_forall fun s ↦ ?_)).congr_deriv ?_
-  · simp only [potentialEnergy_def, Pi.add_apply]
-  · rw [hvol_deriv_eq]
-    have h1 : (1 / 2 : ℝ) *
-        (2 * ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-          (⟪partialX (u t) x, partialX (ut t) x⟫_ℝ +
-            ⟪partialY (u t) x, partialY (ut t) x⟫_ℝ)) =
-        -(∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ⟪ut t x, Δ (u t) x⟫_ℝ) := by
-      linarith [hgreen_ut]
-    have h2 : (2 * H₀ / 3 : ℝ) *
-        (3 * ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-          ⟪ut t x, vec3Cross (partialX (u t) x) (partialY (u t) x)⟫_ℝ) =
-        (2 * H₀) * ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-          ⟪ut t x, vec3Cross (partialX (u t) x) (partialY (u t) x)⟫_ℝ := by ring
-    have : IsFiniteMeasure (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) :=
-      isFiniteMeasure_restrict.2 hOmega_bdd.measure_lt_top.ne
-    obtain ⟨Sut, hSut⟩ := hOmega_bdd.isCompact_closure.exists_bound_of_continuousOn hut_cl
-    obtain ⟨Sdu, hSdu⟩ := hOmega_bdd.isCompact_closure.exists_bound_of_continuousOn hdu_cl
-    have hint_lap : Integrable (fun x ↦ ⟪ut t x, Δ (u t) x⟫_ℝ)
-        (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) := by
-      have hi (i : Fin 3) : Integrable (fun x ↦ ut t x i * Δ (u t) x i)
-          (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) := by
-        have hm1 : MemLp (fun x ↦ ut t x i) 2
-            (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) := by
-          have hm : AEStronglyMeasurable (fun x ↦ ut t x i)
-              (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) :=
-            ((EuclideanSpace.proj i : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ).continuous.comp_continuousOn
-              hut_cd.continuousOn).aestronglyMeasurable hOm
-          refine MemLp.of_bound hm (max Sut 0) ?_
-          filter_upwards [ae_restrict_mem hOm] with x hx
-          rw [Real.norm_eq_abs]
-          exact (PiLp.norm_apply_le (ut t x) i).trans
-            ((hSut x (subset_closure hx)).trans (le_max_left _ _))
-        have hm2 : MemLp (fun x ↦ Δ (u t) x i) 2
-            (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) := by
-          refine (memLp_laplacian_coord_of_memLp_iteratedFDeriv hu_cd hu_h2 i).ae_eq ?_
-          filter_upwards [ae_restrict_mem hOm] with x hxΩ
-          exact (laplacian_apply ((hu_cd x hxΩ).contDiffAt (Omega.isOpen.mem_nhds hxΩ)) i).symm
-        exact hm1.integrable_mul hm2
-      simp_rw [EuclideanSpace.inner_eq_star_dotProduct, star_trivial, dotProduct,
-        Fin.sum_univ_three]
-      exact ((hi 0).add ((hi 1).add (hi 2))).congr
-        (Filter.Eventually.of_forall fun x ↦ by simp [Pi.add_apply]; ring)
-    have hint_tr : Integrable (fun x ↦
-        (2 * H₀) * ⟪ut t x, vec3Cross (partialX (u t) x) (partialY (u t) x)⟫_ℝ)
-        (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) := by
-      have hm : AEStronglyMeasurable (fun x ↦
-          (2 * H₀) * ⟪ut t x, vec3Cross (partialX (u t) x) (partialY (u t) x)⟫_ℝ)
-          (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 2)))) := by
-        have hcX : ContinuousOn (partialX (u t)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-          ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisX2).continuous
-            |>.comp_continuousOn (hdu_cl.mono subset_closure)).congr fun x hx ↦ by
-            simp [partialX_def, basisX2, hdu_eq hx]
-        have hcY : ContinuousOn (partialY (u t)) (Omega : Set (EuclideanSpace ℝ (Fin 2))) :=
-          ((ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3)) basisY2).continuous
-            |>.comp_continuousOn (hdu_cl.mono subset_closure)).congr fun x hx ↦ by
-            simp [partialY_def, basisY2, hdu_eq hx]
-        exact (continuousOn_const.mul ((hut_cl.mono subset_closure).inner
-          (vec3CrossBilinL.continuous₂.comp_continuousOn
-            (hcX.prodMk hcY)))).aestronglyMeasurable hOm
-      refine Integrable.of_bound hm
-        (|2 * H₀| * (max Sut 0 * (max Sdu 0 * max Sdu 0))) ?_
-      filter_upwards [ae_restrict_mem hOm] with x hx
-      rw [Real.norm_eq_abs, abs_mul]
-      have h1' : ‖ut t x‖ ≤ max Sut 0 := (hSut x (subset_closure hx)).trans (le_max_left _ _)
-      have h2' : ‖partialX (u t) x‖ ≤ max Sdu 0 := by
-        calc ‖partialX (u t) x‖ = ‖du t x basisX2‖ := by
-              simp [partialX_def, basisX2, hdu_eq hx]
-          _ ≤ ‖du t x‖ * ‖basisX2‖ := ContinuousLinearMap.le_opNorm _ _
-          _ ≤ max Sdu 0 * 1 := mul_le_mul ((hSdu x (subset_closure hx)).trans (le_max_left _ _))
-              norm_basisX2.le (norm_nonneg _) (le_max_right _ _)
-          _ = max Sdu 0 := mul_one _
-      have h3' : ‖partialY (u t) x‖ ≤ max Sdu 0 := by
-        calc ‖partialY (u t) x‖ = ‖du t x basisY2‖ := by
-              simp [partialY_def, basisY2, hdu_eq hx]
-          _ ≤ ‖du t x‖ * ‖basisY2‖ := ContinuousLinearMap.le_opNorm _ _
-          _ ≤ max Sdu 0 * 1 := mul_le_mul ((hSdu x (subset_closure hx)).trans (le_max_left _ _))
-              norm_basisY2.le (norm_nonneg _) (le_max_right _ _)
-          _ = max Sdu 0 := mul_one _
-      exact mul_le_mul_of_nonneg_left
-        ((abs_real_inner_le_norm _ _).trans ((mul_le_mul_of_nonneg_left (norm_vec3Cross_le _ _)
-          (norm_nonneg _)).trans (mul_le_mul h1' (mul_le_mul h2' h3' (norm_nonneg _)
-          (le_max_right _ _)) (mul_nonneg (norm_nonneg _) (norm_nonneg _)) (le_max_right _ _))))
-        (abs_nonneg _)
-    rw [hpde_ut, integral_sub hint_lap hint_tr, integral_const_mul]
-    linarith [h1, h2]
+        HasDerivAt uSob (utSob t) t ∧
+        (∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))), HasDerivAt (fun s ↦ u s x) (ut t x) t) ∧
+        (∀ i : Fin 3,
+          (TauCeti.W1p.value (utSob t i : TauCeti.W1p volume Omega 2) :
+            EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict Omega] fun x ↦ ut t x i) ∧
+        l2NormSq (utSob t) =
+          ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut t x‖ ^ 2 ∧
+        HasDerivAt (fun s ↦ potentialEnergy H₀ (uSob s)) (-l2NormSq (utSob t)) t := by
+  obtain ⟨hT, uSob, utSob, ut, hu₀, huSob_cont, hu_ae, hreg⟩ := hflow
+  refine ⟨uSob, utSob, ut, hu₀, huSob_cont, hu_ae, fun t ht ↦ ?_⟩
+  let μ := volume.restrict (Omega : Set E2)
+  let L_grad (i : Fin 3) : H10Vec3 Omega →L[ℝ] Lp E2 2 μ :=
+    TauCeti.W1p.gradientL.comp
+      ((TauCeti.w1p0Submodule volume Omega 2).toSubmodule.subtypeL.comp
+        (PiLp.proj (p := 2) (fun _ : Fin 3 ↦ TauCeti.W1p0 volume Omega 2) i))
+  obtain ⟨huSob_deriv, hu_cd, hpt⟩ := hreg t ht
+  have hut_ae : ∀ i : Fin 3,
+      (TauCeti.W1p.value (utSob t i : TauCeti.W1p volume Omega 2) : E2 → ℝ) =ᵐ[μ]
+        fun x ↦ ut t x i :=
+    value_utSob_ae_eq_ut huSob_deriv
+      (Filter.Eventually.mono (Ioo_mem_nhds ht.1 ht.2) fun s hs ↦ hu_ae s (Ioo_subset_Ico_self hs))
+      fun x hx ↦ (hpt x hx).1
+  have hl2_eq : l2NormSq (utSob t) = ∫ x in (Omega : Set E2), ‖ut t x‖ ^ 2 :=
+    l2NormSq_eq_setIntegral_of_ae_eq hut_ae
+  have hweak := weak_pde_identity hu_cd (hu_ae t (Ioo_subset_Ico_self ht)) hut_ae
+    (fun x hx ↦ (hpt x hx).2) (utSob t)
+  have hterm (i : Fin 3) :
+      HasDerivAt (fun s ↦ ‖TauCeti.W1p.gradient (uSob s i : TauCeti.W1p volume Omega 2)‖ ^ 2)
+        (2 * ⟪TauCeti.W1p.gradient (uSob t i : TauCeti.W1p volume Omega 2),
+          TauCeti.W1p.gradient (utSob t i : TauCeti.W1p volume Omega 2)⟫_ℝ) t := by
+    have hL (v : H10Vec3 Omega) :
+        L_grad i v = TauCeti.W1p.gradient (v i : TauCeti.W1p volume Omega 2) :=
+      TauCeti.W1p.gradientL_apply _
+    have hd : HasDerivAt (fun s ↦ TauCeti.W1p.gradient (uSob s i : TauCeti.W1p volume Omega 2))
+        (TauCeti.W1p.gradient (utSob t i : TauCeti.W1p volume Omega 2)) t := by
+      simpa only [Function.comp_def, hL] using
+        (L_grad i).hasFDerivAt.comp_hasDerivAt t huSob_deriv
+    exact hd.norm_sq
+  have hdir_deriv :
+      HasDerivAt (fun s ↦ dirichletNormSq (uSob s))
+        (2 * ∑ i : Fin 3, ⟪TauCeti.W1p.gradient (uSob t i : TauCeti.W1p volume Omega 2),
+          TauCeti.W1p.gradient (utSob t i : TauCeti.W1p volume Omega 2)⟫_ℝ) t := by
+    have hsum := HasDerivAt.fun_sum fun i (_ : i ∈ (Finset.univ : Finset (Fin 3))) ↦ hterm i
+    rw [← Finset.mul_sum] at hsum
+    exact hsum.congr_of_eventuallyEq (Filter.Eventually.of_forall fun s ↦ dirichletNormSq_def _)
+  have hvol_deriv :
+      HasDerivAt (fun s ↦ tripleVolumeIntegral (uSob s))
+        (3 * wenteTripleBilin Omega (utSob t) (uSob t) (uSob t)) t :=
+    (hasDerivAt_wenteTripleBilin_diag huSob_deriv).congr_of_eventuallyEq
+      (Filter.Eventually.of_forall fun s ↦ tripleVolumeIntegral_def _)
+  have hE_deriv := (hdir_deriv.const_mul (1 / 2 : ℝ)).add (hvol_deriv.const_mul (2 * H₀ / 3 : ℝ))
+  have hderiv_val :
+      (1 / 2 : ℝ) * (2 * ∑ i : Fin 3, ⟪TauCeti.W1p.gradient
+        (uSob t i : TauCeti.W1p volume Omega 2),
+        TauCeti.W1p.gradient (utSob t i : TauCeti.W1p volume Omega 2)⟫_ℝ) +
+        (2 * H₀ / 3 : ℝ) * (3 * wenteTripleBilin Omega (utSob t) (uSob t) (uSob t)) =
+        -l2NormSq (utSob t) := by
+    have hl2_inner :
+        ∑ i : Fin 3, ⟪TauCeti.W1p.value (utSob t i : TauCeti.W1p volume Omega 2),
+          TauCeti.W1p.value (utSob t i : TauCeti.W1p volume Omega 2)⟫_ℝ =
+          l2NormSq (utSob t) := by
+      rw [l2NormSq_def]
+      exact Finset.sum_congr rfl fun i _ ↦ real_inner_self_eq_norm_sq _
+    rw [hl2_inner] at hweak
+    have hcomb : ∀ a b c : ℝ, a + 2 * H₀ * b = -c →
+        (1 / 2 : ℝ) * (2 * a) + (2 * H₀ / 3 : ℝ) * (3 * b) = -c := fun a b c h ↦ by linarith
+    exact hcomb _ _ _ hweak
+  rw [hderiv_val] at hE_deriv
+  refine ⟨huSob_deriv, fun x hx ↦ (hpt x hx).1, hut_ae, hl2_eq, ?_⟩
+  exact hE_deriv.congr_of_eventuallyEq (Filter.Eventually.of_forall fun s ↦ potentialEnergy_def _ _)
 
-/-- **Lemma 2.1 (`\label{lem-ei}`, `\eqref{ei}`)**: for any regular solution
-`u : Ω × [0, T) → ℝ³` (`0 < T ≤ ∞`) to problem (`\label{1.2}`) with `H ≡ H₀` and `χ = 0`,
+private lemma integrableOn_and_integral_of_hasDerivAt_neg_nonneg
+    {f g : ℝ → ℝ} {t : ℝ} (ht : 0 ≤ t)
+    (hf_cont : ContinuousOn f (Icc 0 t))
+    (hf_deriv : ∀ s ∈ Ioo 0 t, HasDerivAt f (-g s) s)
+    (hg_nonneg : ∀ s ∈ Ioo 0 t, 0 ≤ g s) :
+    IntegrableOn g (Ioc 0 t) ∧ (∫ s in (0 : ℝ)..t, g s) = f 0 - f t := by
+  have hf_neg_cont : ContinuousOn (fun s ↦ -f s) (Icc 0 t) := hf_cont.neg
+  have hf_neg_deriv : ∀ s ∈ Ioo 0 t, 0 ≤ deriv (fun x ↦ -f x) s := by
+    intro s hs
+    have hd : HasDerivAt (fun x ↦ -f x) (g s) s :=
+      (hf_deriv s hs).fun_neg.congr_deriv (neg_neg (g s))
+    rw [hd.deriv]
+    exact hg_nonneg s hs
+  have hint_deriv : IntervalIntegrable (deriv (fun x ↦ -f x)) volume 0 t := by
+    refine intervalIntegral.intervalIntegrable_deriv_of_nonneg
+      (g := fun x ↦ -f x) (g' := deriv (fun x ↦ -f x)) ?_ ?_ ?_
+    · simpa [uIcc_of_le ht] using hf_neg_cont
+    · intro s hs
+      rw [min_eq_left ht, max_eq_right ht] at hs
+      exact (hf_deriv s hs).fun_neg.differentiableAt.hasDerivAt
+    · intro s hs
+      rw [min_eq_left ht, max_eq_right ht] at hs
+      exact hf_neg_deriv s hs
+  have hderiv_ae : deriv (fun x ↦ -f x) =ᵐ[volume.restrict (uIoc 0 t)] g := by
+    rw [Filter.EventuallyEq, MeasureTheory.ae_restrict_iff' measurableSet_uIoc, uIoc_of_le ht]
+    have hae_ne : ∀ᵐ s ∂volume, s ≠ t := compl_mem_ae_iff.2 (measure_singleton t)
+    filter_upwards [hae_ne] with s hne hs
+    have hs_oo : s ∈ Ioo 0 t := ⟨hs.1, lt_of_le_of_ne hs.2 hne⟩
+    have hd : HasDerivAt (fun x ↦ -f x) (g s) s :=
+      (hf_deriv s hs_oo).fun_neg.congr_deriv (neg_neg (g s))
+    exact hd.deriv
+  have hint_g : IntervalIntegrable g volume 0 t := hint_deriv.congr_ae hderiv_ae
+  have hint_on : IntegrableOn g (Ioc 0 t) :=
+    (intervalIntegrable_iff_integrableOn_Ioc_of_le ht).1 hint_g
+  have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le ht hf_cont hf_deriv hint_g.neg
+  rw [intervalIntegral.integral_neg] at hftc
+  exact ⟨hint_on, by linarith⟩
+
+/-- **Lemma 1 (Section 2, (2.3))**: for any regular solution
+`u : Ω × [0, T) → ℝ³` (`0 < T ≤ ∞`) to problem (1.2) with `H ≡ H₀` and `χ = 0`,
 `∫_{t₁}^{t₂} ∫_Ω ‖u_t(s, x)‖² dx ds + E(u(t₂)) = E(u(t₁))` for all `0 ≤ t₁ ≤ t₂ < T`. -/
 theorem energy_identity
     {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
-    (hOmega_bdd : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin 2))))
     {H₀ : ℝ} {u₀ : H10Vec3 Omega} {T : ℝ}
     {u : ℝ → EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)}
     (hflow : IsRegularHSurfaceFlow H₀ Omega u₀ T u) :
-    ∃ (uSob : ℝ → H10Vec3 Omega)
+    ∃ (uSob utSob : ℝ → H10Vec3 Omega)
       (ut : ℝ → EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)),
       uSob 0 = u₀ ∧
       ContinuousOn uSob (Ico 0 T) ∧
       (∀ t ∈ Ico 0 T, ∀ i : Fin 3,
         (TauCeti.W1p.value (uSob t i : TauCeti.W1p volume Omega 2) :
           EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict Omega] fun x ↦ u t x i) ∧
-      (∀ t ∈ Ioo 0 T, ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))),
-        HasDerivAt (fun s ↦ u s x) (ut t x) t) ∧
       (∀ t ∈ Ioo 0 T,
-        ContinuousOn (ut t) (closure (Omega : Set (EuclideanSpace ℝ (Fin 2))))) ∧
-      ContinuousOn (fun p : ℝ × EuclideanSpace ℝ (Fin 2) ↦ u p.1 p.2)
-        (Ioo 0 T ×ˢ closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))) ∧
-      ContinuousOn (fun p : ℝ × EuclideanSpace ℝ (Fin 2) ↦ ut p.1 p.2)
-        (Ioo 0 T ×ˢ closure (Omega : Set (EuclideanSpace ℝ (Fin 2)))) ∧
+        HasDerivAt uSob (utSob t) t ∧
+        (∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin 2))), HasDerivAt (fun s ↦ u s x) (ut t x) t) ∧
+        (∀ i : Fin 3,
+          (TauCeti.W1p.value (utSob t i : TauCeti.W1p volume Omega 2) :
+            EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict Omega] fun x ↦ ut t x i) ∧
+        l2NormSq (utSob t) =
+          ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut t x‖ ^ 2) ∧
+      (∀ t ∈ Ico 0 T, IntegrableOn (fun s ↦ l2NormSq (utSob s)) (Ioc 0 t)) ∧
       (∀ t ∈ Ico 0 T,
         IntegrableOn (fun s ↦ ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2)
           (Ioc 0 t)) ∧
       ∀ {t₁ t₂ : ℝ}, 0 ≤ t₁ → t₁ ≤ t₂ → t₂ < T →
         (∫ s in t₁..t₂, ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2) +
           potentialEnergy H₀ (uSob t₂) = potentialEnergy H₀ (uSob t₁) := by
-  obtain ⟨uSob, ut, hu₀, huSob_cont, hvol_cont0, hu_ae, hu_deriv, hut_cl, _,
-    hu_joint, hut_joint, hut_int, hE_deriv⟩ := hasDerivAt_potentialEnergy hOmega_bdd hflow
+  obtain ⟨uSob, utSob, ut, hu₀, huSob_cont, hu_ae, hreg⟩ := hasDerivAt_potentialEnergy hflow
   have hE_cont : ContinuousOn (fun s ↦ potentialEnergy H₀ (uSob s)) (Ico 0 T) := by
-    intro s hs
-    rcases eq_or_lt_of_le hs.1 with rfl | hs_pos
-    · have hdir_cont : Continuous (fun v : H10Vec3 Omega ↦ dirichletNormSq v) := by
-        rw [funext dirichletNormSq_def]
-        have hcomp (i : Fin 3) : Continuous (fun v : H10Vec3 Omega ↦
-            ‖TauCeti.W1p.gradient (v i : TauCeti.W1p volume Omega 2)‖ ^ 2) := by
-          have hg : Continuous (fun v : H10Vec3 Omega ↦
-              TauCeti.W1p.gradientL (v i : TauCeti.W1p volume Omega 2)) :=
-            TauCeti.W1p.gradientL.continuous.comp
-              ((TauCeti.w1p0Submodule volume Omega 2).toSubmodule.subtypeL.continuous.comp
-                (PiLp.continuous_apply (p := 2)
-                  (β := fun _ : Fin 3 ↦ TauCeti.W1p0 volume Omega 2) i))
-          exact ((continuous_norm.comp hg).pow 2).congr fun v ↦ by
-            simp [TauCeti.W1p.gradientL_apply]
-        simp_rw [Fin.sum_univ_three]
-        exact ((hcomp 0).add ((hcomp 1).add (hcomp 2))).congr fun v ↦ by simp [Pi.add_apply]; ring
-      have h1 : ContinuousWithinAt (fun r ↦ (1 / 2 : ℝ) * dirichletNormSq (uSob r)) (Ico 0 T) 0 :=
-        continuousWithinAt_const.mul (hdir_cont.continuousAt.tendsto.comp (huSob_cont 0 hs))
-      have h2 : ContinuousWithinAt (fun r ↦ (2 * H₀ / 3 : ℝ) * tripleVolumeIntegral (uSob r))
-          (Ico 0 T) 0 :=
-        continuousWithinAt_const.mul (hvol_cont0.mono Ico_subset_Ici_self)
-      exact h1.add h2
-    · exact ((hE_deriv s ⟨hs_pos, hs.2⟩).continuousAt.continuousWithinAt)
-  refine ⟨uSob, ut, hu₀, huSob_cont, hu_ae, hu_deriv, hut_cl, hu_joint, hut_joint, hut_int, ?_⟩
-  intro t₁ t₂ ht₁ ht₁₂ ht₂
-  rcases eq_or_lt_of_le ht₁₂ with rfl | ht₁₂_lt
-  · simp
-  let D : ℝ → ℝ := fun s ↦ ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2
-  have hD_int : IntervalIntegrable D volume t₁ t₂ := by
-    have hsub : Ioc t₁ t₂ ⊆ Ioc 0 t₂ := Ioc_subset_Ioc_left ht₁
-    exact (intervalIntegrable_iff_integrableOn_Ioc_of_le ht₁₂_lt.le).2
-      ((hut_int t₂ ⟨ht₁.trans ht₁₂_lt.le, ht₂⟩).mono_set hsub)
-  have hE_Icc : ContinuousOn (fun s ↦ potentialEnergy H₀ (uSob s)) (Icc t₁ t₂) :=
-    hE_cont.mono fun s hs ↦ ⟨ht₁.trans hs.1, hs.2.trans_lt ht₂⟩
-  have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le ht₁₂_lt.le hE_Icc
-    (fun (s : ℝ) (hs : s ∈ Ioo t₁ t₂) ↦
-      hE_deriv s ⟨lt_of_le_of_lt ht₁ (Set.mem_Ioo.1 hs).1, lt_trans (Set.mem_Ioo.1 hs).2 ht₂⟩)
-    hD_int.neg
-  rw [intervalIntegral.integral_neg] at hftc
-  linarith
+    have hdir_cont : Continuous (fun v : H10Vec3 Omega ↦ dirichletNormSq v) := by
+      rw [funext dirichletNormSq_def]
+      have hcomp (i : Fin 3) : Continuous (fun v : H10Vec3 Omega ↦
+          ‖TauCeti.W1p.gradient (v i : TauCeti.W1p volume Omega 2)‖ ^ 2) := by
+        have hg : Continuous (fun v : H10Vec3 Omega ↦
+            TauCeti.W1p.gradientL (v i : TauCeti.W1p volume Omega 2)) :=
+          TauCeti.W1p.gradientL.continuous.comp
+            ((TauCeti.w1p0Submodule volume Omega 2).toSubmodule.subtypeL.continuous.comp
+              (PiLp.continuous_apply (p := 2)
+                (β := fun _ : Fin 3 ↦ TauCeti.W1p0 volume Omega 2) i))
+        exact ((continuous_norm.comp hg).pow 2).congr fun v ↦ by simp [TauCeti.W1p.gradientL_apply]
+      simp_rw [Fin.sum_univ_three]
+      exact ((hcomp 0).add ((hcomp 1).add (hcomp 2))).congr fun v ↦ by simp [Pi.add_apply]; ring
+    have hE_cont_all : Continuous (fun v : H10Vec3 Omega ↦ potentialEnergy H₀ v) := by
+      rw [funext (potentialEnergy_def H₀)]
+      exact (continuous_const.mul hdir_cont).add
+        (continuous_const.mul continuous_tripleVolumeIntegral)
+    exact hE_cont_all.comp_continuousOn huSob_cont
+  have hutSob_int : ∀ t ∈ Ico 0 T, IntegrableOn (fun s ↦ l2NormSq (utSob s)) (Ioc 0 t) := by
+    intro t ht
+    exact (integrableOn_and_integral_of_hasDerivAt_neg_nonneg ht.1
+      (hE_cont.mono (Icc_subset_Ico_right ht.2))
+      (fun s hs ↦ (hreg s ⟨hs.1, hs.2.trans ht.2⟩).2.2.2.2)
+      (fun s _ ↦ l2NormSq_nonneg _)).1
+  have hut_int : ∀ t ∈ Ico 0 T,
+      IntegrableOn (fun s ↦ ∫ x in (Omega : Set E2), ‖ut s x‖ ^ 2) (Ioc 0 t) := by
+    intro t ht
+    refine Integrable.congr (hutSob_int t ht) ?_
+    rw [Filter.EventuallyEq, MeasureTheory.ae_restrict_iff' measurableSet_Ioc]
+    have hae_ne : ∀ᵐ s ∂volume, s ≠ t := compl_mem_ae_iff.2 (measure_singleton t)
+    filter_upwards [hae_ne] with s hne hs
+    have hs_oo : s ∈ Ioo 0 T := ⟨hs.1, (lt_of_le_of_ne hs.2 hne).trans ht.2⟩
+    exact (hreg s hs_oo).2.2.2.1
+  refine ⟨uSob, utSob, ut, hu₀, huSob_cont, hu_ae, fun t ht ↦ ?_, hutSob_int, hut_int, ?_⟩
+  · have hr := hreg t ht
+    exact ⟨hr.1, hr.2.1, hr.2.2.1, hr.2.2.2.1⟩
+  · intro t₁ t₂ ht₁ ht₁₂ ht₂
+    rcases eq_or_lt_of_le ht₁₂ with rfl | ht₁₂_lt
+    · simp
+    let D : ℝ → ℝ := fun s ↦ ∫ x in (Omega : Set E2), ‖ut s x‖ ^ 2
+    have hD_int : IntervalIntegrable D volume t₁ t₂ := by
+      have hsub : Ioc t₁ t₂ ⊆ Ioc 0 t₂ := Ioc_subset_Ioc_left ht₁
+      exact (intervalIntegrable_iff_integrableOn_Ioc_of_le ht₁₂_lt.le).2
+        ((hut_int t₂ ⟨ht₁.trans ht₁₂_lt.le, ht₂⟩).mono_set hsub)
+    have hE_Icc : ContinuousOn (fun s ↦ potentialEnergy H₀ (uSob s)) (Icc t₁ t₂) :=
+      hE_cont.mono fun s hs ↦ ⟨ht₁.trans hs.1, hs.2.trans_lt ht₂⟩
+    have hE_deriv_oo : ∀ s ∈ Ioo t₁ t₂,
+        HasDerivAt (fun r ↦ potentialEnergy H₀ (uSob r)) (-D s) s := by
+      intro s hs
+      have hs_oo : s ∈ Ioo 0 T := ⟨lt_of_le_of_lt ht₁ hs.1, lt_trans hs.2 ht₂⟩
+      have hr := hreg s hs_oo
+      simpa only [D, ← hr.2.2.2.1] using hr.2.2.2.2
+    have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le ht₁₂_lt.le hE_Icc
+      hE_deriv_oo hD_int.neg
+    rw [intervalIntegral.integral_neg] at hftc
+    linarith
 
-/-- Monotonicity of potential energy along regular solutions (`\label{lem-ei}`):
+/-- Monotonicity of potential energy along regular solutions (Section 2, Lemma 1):
 `E(u(t₂)) ≤ E(u(t₁))` for all `0 ≤ t₁ ≤ t₂ < T`. -/
 theorem potentialEnergy_antitone
     {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
-    (hOmega_bdd : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin 2))))
     {H₀ : ℝ} {u₀ : H10Vec3 Omega} {T : ℝ}
     {u : ℝ → EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)}
     (hflow : IsRegularHSurfaceFlow H₀ Omega u₀ T u) :
     ∃ uSob : ℝ → H10Vec3 Omega,
       uSob 0 = u₀ ∧
+      ContinuousOn uSob (Ico 0 T) ∧
+      (∀ t ∈ Ico 0 T, ∀ i : Fin 3,
+        (TauCeti.W1p.value (uSob t i : TauCeti.W1p volume Omega 2) :
+          EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict Omega] fun x ↦ u t x i) ∧
       ∀ {t₁ t₂ : ℝ}, 0 ≤ t₁ → t₁ ≤ t₂ → t₂ < T →
         potentialEnergy H₀ (uSob t₂) ≤ potentialEnergy H₀ (uSob t₁) := by
-  obtain ⟨uSob, ut, hu₀, _, _, _, _, _, _, _, hei⟩ := energy_identity hOmega_bdd hflow
-  refine ⟨uSob, hu₀, fun {t₁ t₂} ht₁ ht₁₂ ht₂ ↦ ?_⟩
-  have hnn : 0 ≤ ∫ s in t₁..t₂, ∫ x in (Omega : Set (EuclideanSpace ℝ (Fin 2))), ‖ut s x‖ ^ 2 :=
+  obtain ⟨uSob, _, ut, hu₀, huSob_cont, hu_ae, _, _, _, hei⟩ := energy_identity hflow
+  refine ⟨uSob, hu₀, huSob_cont, hu_ae, fun {t₁ t₂} ht₁ ht₁₂ ht₂ ↦ ?_⟩
+  have hnn : 0 ≤ ∫ s in t₁..t₂, ∫ x in (Omega : Set E2), ‖ut s x‖ ^ 2 :=
     intervalIntegral.integral_nonneg ht₁₂ fun s _ ↦ integral_nonneg fun _ ↦ sq_nonneg _
   linarith [hei ht₁ ht₁₂ ht₂]
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ziyu Chen, Hau-Tieng Wu, "Disentangling
    modes with crossover instantaneous frequencies by synchrosqueezed chirplet transforms, from
-   theory to application", arXiv:2112.01857 (v1), https://arxiv.org/abs/2112.01857, DOI:
+   theory to application", arXiv:2112.01857 (v2), https://arxiv.org/abs/2112.01857, DOI:
    https://doi.org/10.1016/j.acha.2022.08.004. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -48,7 +48,7 @@ multi-component signals (`K ≥ 2`) in the coupled limit `√Δ = ε⁻¹` under
 
 ## Source correspondence
 
-* `arxiv.tex` (`arXiv:2112.01857v1`), Section 3.1
+* `arxiv.tex` (`arXiv:2112.01857v2`), Section 3.1
   (`arxiv.tex:568-603`) and Appendix A.2 (`arxiv.tex:1271-1275`, `1411-1462`).
 -/
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jose Guadalupe Romero, Bowen Yi, "Immersion
    and invariance orbital stabilization of underactuated mechanical systems with collocated
-   pre-feedback", arXiv:2109.06724 (v1), https://arxiv.org/abs/2109.06724. Original paper
+   pre-feedback", arXiv:2109.06724 (v2), https://arxiv.org/abs/2109.06724. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Analytical Decay and Comparison ODE Engines
 
 This module establishes the analytical exponential decay and differential comparison results used in
-the proof of Proposition 2 of Romero and Yi (`arXiv:2109.06724v1`):
+the proof of Proposition 2 of Romero and Yi (`arXiv:2109.06724v2`):
 
 1. **Exponential convergence of the off-manifold linear oscillator** (`\eqref{fsys}`): strict
    quadratic Lyapunov decay for `ż₁ = z₂`, `ż₂ = -γ₁ z₁ - γ₂ z₂` (`γ₁, γ₂ > 0`).
@@ -42,7 +42,7 @@ the proof of Proposition 2 of Romero and Yi (`arXiv:2109.06724v1`):
 ## Source correspondence
 
 - Section 3, proof of Proposition 2, equations `\eqref{fsys}`,
-  `\eqref{dot_Hx}`, and `\eqref{dot_r}` of `arXiv:2109.06724v1`.
+  `\eqref{dot_Hx}`, and `\eqref{dot_r}` of `arXiv:2109.06724v2`.
 
 ## Formalization Notes
 

@@ -13,7 +13,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Enhui Shi and Hui Xu,
-"A dynamical argument for a Ramsey property", arXiv:2104.02358 (v1),
+"A dynamical argument for a Ramsey property", arXiv:2104.02358 (v3),
 https://arxiv.org/abs/2104.02358. Original paper copyright (c) 2021 Enhui Shi and Hui Xu,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -29,7 +29,7 @@ import Mathlib.Topology.Algebra.Polynomial
 # Super-Polynomial Sequences and Exponential Growth Comparison
 
 This module develops the asymptotic growth definitions and lemmas of Enhui Shi and Hui Xu,
-*A dynamical argument for a Ramsey property* (`arXiv:2104.02358v1`):
+*A dynamical argument for a Ramsey property* (`arXiv:2104.02358v3`):
 
 1. **Super-polynomial sequences (`IsSuperPolynomial`)**: definition, polynomial and monomial
    characterizations, positive-exponent `liminf` equivalence, and benchmark witnesses (`2 ^ n`
@@ -58,7 +58,7 @@ This module develops the asymptotic growth definitions and lemmas of Enhui Shi a
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2104.02358v1`):
+Source file: `main.tex` (`arXiv:2104.02358v3`):
 - Section 1 (line 141): `IsSuperPolynomial`.
 - Section 3 (lines 235–245, `\label{eq of q}` and quadratic-exponential growth):
   `liminf_abs_div_pow_eq_top_of_isSuperPolynomial_log_floor`,

@@ -17,7 +17,7 @@ public import Papers.arxiv_2108_10260.Preliminaries
 
 Formal definitions of the proportional-integral projected gradient method (PIPG) and the comparison
 first-order methods reviewed in *Proportional-Integral Projected Gradient Method for Conic
-Optimization* (`arXiv:2108.10260v1`), together with the equality-constrained proportional-integral
+Optimization* (`arXiv:2108.10260v2`), together with the equality-constrained proportional-integral
 reduction, the zero-matrix projected-gradient specialization, and the exact constant-step
 equivalence between PIPG and PDHGc.
 

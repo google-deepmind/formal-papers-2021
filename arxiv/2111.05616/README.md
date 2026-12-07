@@ -1,5 +1,7 @@
 # On Non-Hermitian Positive (Semi)Definite Linear Algebraic Systems Arising from Dissipative Hamiltonian DAEs (`arXiv:2111.05616v3`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, decompositions, structural theorems,
 application examples, and iterative Krylov solver theory in:
 
@@ -32,7 +34,6 @@ Example 3.4—are verified via concrete Lean counterexamples and sharp theorems 
 
 ## Module Overview
 
-- Root umbrella: [`Papers/arxiv_2111_05616.lean`](Papers/arxiv_2111_05616/)
 - [`Defs.lean`](Papers/arxiv_2111_05616/Defs.lean): Section 1 Hermitian/skew-Hermitian splitting $A = H + S$
   (equation (1.1)), accretivity bridges, invertibility of matrices with $H > 0$, Bendixson's
   eigenvalue rectangle, Section 2 `DHDAESystem` (equations (2.1)–(2.4)),
@@ -40,9 +41,13 @@ Example 3.4—are verified via concrete Lean counterexamples and sharp theorems 
   and the $\tau \to 0$ limit $H \to E$, $S \to 0$.
 - [`StaircaseDAE.lean`](Papers/arxiv_2111_05616/StaircaseDAE.lean): Section 2 five-block unitary staircase decomposition
   (Lemma 1, equations (2.5)–(2.6)).
-- [`StaircaseIndex.lean`](Papers/arxiv_2111_05616/StaircaseIndex.lean): Unitary block-dimension invariance
-  (`dims_unique`), pencil regularity equivalence with $n_5 = 0$ and forward IVP uniqueness, and
-  the differentiation index trichotomy (`0`, `1`, `2`).
+- [`StaircaseRegularity.lean`](Papers/arxiv_2111_05616/StaircaseRegularity.lean): Unitary block-dimension invariance
+  (`dims_unique`) and pencil regularity equivalence with $n_5 = 0$ and forward IVP uniqueness.
+- [`StaircaseIndex.lean`](Papers/arxiv_2111_05616/StaircaseIndex.lean): Differentiation index
+  `DHDAESystem.diffIndex : WithTop ℕ` defined via the Weierstrass canonical form largest Jordan
+  block at $\infty$ (`⊤` when irregular), equivalence with the Drazin index of
+  $(\lambda E - (J - R))^{-1} E$, proof of the `[AchAM21, Cor. 1]` staircase index trichotomy
+  (`0`, `1`, `2`), and concrete `Fin` witnesses.
 - [`Examples.lean`](Papers/arxiv_2111_05616/Examples.lean): Section 3 Case 1 ($E > 0$, index `0`), Example 3.1
   (equations (3.1)–(3.2), Section 6.1 multi-body system, and trajectory equivalence),
   and Example 3.2 (equation (3.3), poroelasticity).
@@ -143,7 +148,7 @@ Positive (Semi)Definite Linear Algebraic Systems Arising from Dissipative Hamilt
 
 ### 2. Sign of $J_{22} - R_{22}$ in Example 3.4 (Stabilized Unsteady Stokes)
 
-- **Compiled source location**: `glms.tex`, Section 3, Example 3.4 (around line 391; equation (3.5)).
+- **Compiled source location**: `glms.tex`, Section 3, Example 3.4 (lines 375–389; equation (3.5), line 387).
 - **Source statement**: Equation (3.5) defines the dHDAE coefficient matrices
   $$E = \begin{bmatrix} M & 0 \\ 0 & 0 \end{bmatrix}, \qquad
     J = \begin{bmatrix} A_S & B \\ -B^* & 0 \end{bmatrix}, \qquad

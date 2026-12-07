@@ -1,18 +1,20 @@
 # A New Design of Cache-aided Multiuser Private Information Retrieval with Uncoded Prefetching
 
-Lean 4 formalization of `arXiv:2102.01643v1` (*A New Design of Cache-aided Multiuser Private Information Retrieval with Uncoded Prefetching*). Every definition, construction, example, theorem, corollary, and information-theoretic converse bound in the paper is formalized inside `namespace Papers.arxiv_2102_01643` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero custom axioms or external megatheorems.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of `arXiv:2102.01643v2` (*A New Design of Cache-aided Multiuser Private Information Retrieval with Uncoded Prefetching*). Every definition, construction, example, theorem, corollary, and information-theoretic converse bound in the paper is formalized inside `namespace Papers.arxiv_2102_01643` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero custom axioms or external megatheorems.
 
 ## Formalization Notes
 
-Source: Xiang Zhang, Kai Wan, Hua Sun, Mingyue Ji, and Giuseppe Caire, *A New Design of Cache-aided Multiuser Private Information Retrieval with Uncoded Prefetching*, `arXiv:2102.01643v1` (`Uncoded_MuPIR_ISIT_arXIV_v1.tex`).
+Source: Xiang Zhang, Kai Wan, Hua Sun, Mingyue Ji, and Giuseppe Caire, *A New Design of Cache-aided Multiuser Private Information Retrieval with Uncoded Prefetching*, `arXiv:2102.01643v2` (`Uncoded_MuPIR_ISIT_arXIV_v1.tex`).
 
-All main statements in `arXiv:2102.01643v1` — Theorem 1 (``), Corollary 1 (``), Corollary 2 (``), Corollary 3 (``), Example 1 (``), and Example 2 (``) — hold as stated. Below we record two minor typographical discrepancies in intermediate display formulas observed during formalization.
+All main statements in `arXiv:2102.01643v2` — Theorem 1 (``), Corollary 1 (``), Corollary 2 (``), Corollary 3 (``), Example 1 (``), and Example 2 (``) — hold as stated. Below we record two minor typographical discrepancies in intermediate display formulas observed during formalization.
 
 ---
 
 ### 1. Example 2 Displayed Decoding Formula (`Uncoded_MuPIR_ISIT_arXIV_v1.tex`, lines 359–375)
 
-- **Location**: Section IV, Example 2 (``), Eq. (10), lines 359–374 (`arXiv:2102.01643v1`).
+- **Location**: Section IV, Example 2 (``), Eq. (10), lines 359–374 (`arXiv:2102.01643v2`).
 - **Source formula**: For $\bm{\theta} = (1, 2, 2)$, user $1$ decodes $[A_1; A_4]$ via
   $$
   \begin{bmatrix} A_1 \\ A_4 \end{bmatrix}
@@ -30,7 +32,7 @@ All main statements in `arXiv:2102.01643v1` — Theorem 1 (``), Corollary 1 (``)
 
 ### 2. Appendix A Intermediate Secant Line (`Uncoded_MuPIR_ISIT_arXIV_v1.tex`, lines 551–585)
 
-- **Location**: Appendix A (``), Eq. (19), lines 558–561 (`arXiv:2102.01643v1`).
+- **Location**: Appendix A (``), Eq. (19), lines 558–561 (`arXiv:2102.01643v2`).
 - **Source formula**: Appendix A defines $\widehat{R}_t^{\mathrm{PD}}(M)$ as the line passing through $(M_t^{\mathrm{PD}}, R^{\mathrm{PD}}(M_t^{\mathrm{PD}}))$ and $(M_{t+1}^{\mathrm{PD}}, R^{\mathrm{PD}}(M_{t+1}^{\mathrm{PD}}))$ and writes in Eq. (19)
   $$
   \widehat{R}_t^{\mathrm{PD}}(M) = \frac{1 + N^{-1}}{t + 1}\left(2 K_{\mathrm{u}} - t + 1 - \frac{K_{\mathrm{u}}(K_{\mathrm{u}} + 1)}{t K} M\right).
@@ -45,15 +47,15 @@ All main statements in `arXiv:2102.01643v1` — Theorem 1 (``), Corollary 1 (``)
 - **Title**: *A New Design of Cache-aided Multiuser Private Information Retrieval with Uncoded Prefetching*
 - **Author(s)**: Xiang Zhang, Kai Wan, Hua Sun, Mingyue Ji, Giuseppe Caire
 - **Copyright**: Copyright © 2021 Xiang Zhang, Kai Wan, Hua Sun, Mingyue Ji, Giuseppe Caire (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.01643 (`arXiv:2102.01643v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2102.01643 (`arXiv:2102.01643v2`); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope & Discrepancies
 
-- **Formalized version**: `arXiv:2102.01643v1` (`Uncoded_MuPIR_ISIT_arXIV_v1.tex`).
-- **Discrepancies**: Two minor display-equation discrepancies in `arXiv:2102.01643v1` (in the displayed decoding formula Eq. (10) of Section IV, Example 2, and in the intermediate secant formula Eq. (19) in Appendix A) are documented with machine-checked counterexamples and amended formulations in `## Formalization Notes`. All main statements (Theorem 1, Corollaries 1–3, and Examples 1–2) hold without modification.
+- **Formalized version**: `arXiv:2102.01643v2` (`Uncoded_MuPIR_ISIT_arXIV_v1.tex`).
+- **Discrepancies**: Two minor display-equation discrepancies in `arXiv:2102.01643v2` (in the displayed decoding formula Eq. (10) of Section IV, Example 2, and in the intermediate secant formula Eq. (19) in Appendix A) are documented with machine-checked counterexamples and amended formulations in `## Formalization Notes`. All main statements (Theorem 1, Corollaries 1–3, and Examples 1–2) hold without modification.
 
 ## Module Structure & Source Correspondence
 

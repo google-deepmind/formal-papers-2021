@@ -13,8 +13,6 @@ module
 
 public import Papers.arxiv_2110_09291.SystemModel
 public import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Basic
-public import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Moments
-public import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Modulus
 public import PaperLib.Probability.Distributions.Rayleigh
 
 import Mathlib.Analysis.Convex.Jensen
@@ -28,12 +26,14 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Modulus
+import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Moments
 
 /-!
 # Ergodic Achievable Rate Analysis for Delay-Adjustable RIS-OFDM (Lemma 2)
 
-Formalization of Section V-B **Lemma 2** (`bare_jrnl_comsoc.tex` lines 272–288, equations
-`(273)`–`(288)`) of *Reconfigurable Intelligent Surface-Enhanced OFDM Communications via Delay
+Formalization of Section V-B **Lemma 2** (`bare_jrnl_comsoc.tex` lines 272–289, equations
+`(25)`–`(28)`) of *Reconfigurable Intelligent Surface-Enhanced OFDM Communications via Delay
 Adjustable Metasurface* (`arXiv:2110.09291v1`).
 
 ## Main declarations
@@ -42,37 +42,37 @@ Adjustable Metasurface* (`arXiv:2110.09291v1`).
   exact Rayleigh distribution `ProbabilityTheory.rayleighMeasure (ρ / √2)` for the modulus `|h|`
   of a centered proper complex Gaussian channel `h ~ 𝒞𝒩(0, ρ²)`.
 - `integral_id_rayleighMeasure_div_sqrt_two`, `integral_sq_rayleighMeasure_div_sqrt_two`,
-  `variance_id_rayleighMeasure_div_sqrt_two`: exact mean `(√π / 2) * ρ`, second moment `ρ²`, and
-  variance `((4 - π) / 4) * ρ²` of `|h|` (`(284)`).
+  `variance_id_rayleighMeasure_div_sqrt_two`, `integral_of_hasLaw_rayleigh`,
+  `variance_of_hasLaw_rayleigh`: exact mean `(√π / 2) * ρ`, second moment `ρ²`, and variance
+  `((4 - π) / 4) * ρ²` of `|h|` (`(27)`).
 - `equalPowerAlloc`, `powerFeasible_equalPowerAlloc`, `instFlatRate`,
   `achievableRate_equalPowerAlloc_of_flatCFR`, `equalPowerAlloc_isMaxOn_flatCFR`: equal power
-  allocation `p_n = P / N`, closed-form instantaneous flat-channel rate `(286)`, and global
-  optimality of equal power allocation when all subcarriers share equal CFR gain `(278)`.
-- `IndependentRayleighMagnitudes`, `coherentAmplitudeSum`, `integral_coherentAmplitudeSum`,
-  `variance_coherentAmplitudeSum`, `integral_sq_coherentAmplitudeSum`: exact finite-`M` mean,
-  variance, and second moment of the coherently superimposed amplitude sum
-  `d_M = ∑_{k=1}^K ∑_{m=1}^M |h_{k,m}|` (`(284)`, `(287)`).
+  allocation `p_n = P / N`, closed-form instantaneous flat-channel rate `(28)`, and global
+  optimality of equal power allocation when all subcarriers share equal CFR gain `(26)`.
+- `IndependentRayleighMagnitudes`, `independentRayleighMagnitudes_pi`, `coherentAmplitudeSum`,
+  `integral_coherentAmplitudeSum`, `variance_coherentAmplitudeSum`,
+  `integral_sq_coherentAmplitudeSum`: exact finite-`M` mean, variance, and second moment of the
+  coherently superimposed amplitude sum `d_M = ∑_{k=1}^K ∑_{m=1}^M |h_{k,m}|` (`(27)`–`(28)`).
 - `lemma2ClosedFormRate`, `integral_instFlatRate_lt_lemma2ClosedFormRate`,
-  `tendsto_integral_instFlatRate_sub_lemma2ClosedFormRate`: closed-form rate formula `(273)`,
+  `tendsto_integral_instFlatRate_sub_lemma2ClosedFormRate`: closed-form rate formula `(25)`,
   strict finite-`M` Jensen upper bound (`𝔼[R_M] < R_Lemma2(M)` for every finite `M ≥ 1`), and
-  asymptotic `M → ∞` convergence `𝔼[R_M] - R_Lemma2(M) → 0` (`(286)`–`(288)`).
+  asymptotic `M → ∞` convergence `𝔼[R_M] - R_Lemma2(M) → 0` (`(28)`).
 
 ## Source correspondence
 
-- `bare_jrnl_comsoc.tex` Section V-B: lines 272–288, Lemma 2 and equations
-  `(273)`–`(288)`.
+- `bare_jrnl_comsoc.tex` Section V-B: lines 272–289, Lemma 2 and equations `(25)`–`(28)`.
 
 ## Formalization Notes
 
-- Equation `(273)` in `bare_jrnl_comsoc.tex` writes `𝔼(R) = ...` as an equality in the limit
-  `M → ∞` after replacing `𝔼[log₂(1 + c d_M²)]` by `log₂(1 + c 𝔼[d_M²])` in `(286)`. By strict
+- Equation `(25)` in `bare_jrnl_comsoc.tex` writes `𝔼(R) = ...` as an equality in the limit
+  `M → ∞` after replacing `𝔼[log₂(1 + c d_M²)]` by `log₂(1 + c 𝔼[d_M²])` in `(28)`. By strict
   concavity of `log₂(1 + ·)`, for every finite `M ≥ 1` (`K ≥ 1`, `P > 0`, `ρ_k > 0`) the strict
   Jensen inequality `𝔼[R_M] < R_Lemma2(M)` holds (`integral_instFlatRate_lt_lemma2ClosedFormRate`),
   while the discrepancy vanishes as `M → ∞`
   (`tendsto_integral_instFlatRate_sub_lemma2ClosedFormRate`).
 -/
 
-@[expose] public section
+public section
 
 open MeasureTheory ProbabilityTheory Filter
 open scoped BigOperators ENNReal Topology ComplexOrder
@@ -116,7 +116,7 @@ theorem hasLaw_norm_eval_properComplexGaussianMeasure {ι Ω : Type*} [Fintype �
     (map_norm_eval_properComplexGaussianMeasure C hC i hρ hii)).fun_comp hZ
 
 /-- Mean of `rayleighMeasure (ρ / √2)` (`0 < ρ`): `(√π / 2) * ρ`
-(`bare_jrnl_comsoc.tex` `(284)`). -/
+(`bare_jrnl_comsoc.tex` eq. `(27)`). -/
 theorem integral_id_rayleighMeasure_div_sqrt_two {ρ : ℝ} (hρ : 0 < ρ) :
     ∫ x, x ∂ProbabilityTheory.rayleighMeasure (ρ / Real.sqrt 2) =
       (Real.sqrt Real.pi / 2) * ρ := by
@@ -134,7 +134,7 @@ theorem integral_sq_rayleighMeasure_div_sqrt_two {ρ : ℝ} (hρ : 0 < ρ) :
   ring
 
 /-- Variance of `rayleighMeasure (ρ / √2)` (`0 < ρ`): `((4 - π) / 4) * ρ ^ 2`
-(`bare_jrnl_comsoc.tex` `(284)`). -/
+(`bare_jrnl_comsoc.tex` eq. `(27)`). -/
 theorem variance_id_rayleighMeasure_div_sqrt_two {ρ : ℝ} (hρ : 0 < ρ) :
     ProbabilityTheory.variance id (ProbabilityTheory.rayleighMeasure (ρ / Real.sqrt 2)) =
       ((4 - Real.pi) / 4) * ρ ^ 2 := by
@@ -176,12 +176,12 @@ noncomputable def equalPowerAlloc (N : ℕ) (P : ℝ) : Fin N → ℝ :=
   fun _ ↦ P / (N : ℝ)
 
 theorem equalPowerAlloc_def (N : ℕ) (P : ℝ) :
-    equalPowerAlloc N P = fun _ : Fin N ↦ P / (N : ℝ) :=
+    equalPowerAlloc N P = fun _ : Fin N ↦ P / (N : ℝ) := by
   rfl
 
 @[simp, grind =]
 theorem equalPowerAlloc_apply (N : ℕ) (P : ℝ) (n : Fin N) :
-    equalPowerAlloc N P n = P / (N : ℝ) :=
+    equalPowerAlloc N P n = P / (N : ℝ) := by
   rfl
 
 /-- Equal power allocation satisfies `PowerFeasible P` whenever `N ≥ 1` and `P ≥ 0`. -/
@@ -195,13 +195,13 @@ theorem powerFeasible_equalPowerAlloc {N : ℕ} (hN : 1 ≤ N) {P : ℝ} (hP : 0
 
 /-- Instantaneous achievable OFDM rate `(N / (N + N_CP)) * log₂(1 + d² P / (N Γ σ²))` for a
 frequency-flat channel of common CFR magnitude `d` under equal power allocation
-(`bare_jrnl_comsoc.tex` eq. `(286)`). -/
+(`bare_jrnl_comsoc.tex` eq. `(28)`). -/
 noncomputable def instFlatRate (N Ncp : ℕ) (P Γ σSq d : ℝ) : ℝ :=
   ((N : ℝ) / (N + Ncp : ℝ)) * Real.logb 2 (1 + d ^ 2 * P / ((N : ℝ) * Γ * σSq))
 
 theorem instFlatRate_def (N Ncp : ℕ) (P Γ σSq d : ℝ) :
     instFlatRate N Ncp P Γ σSq d =
-      ((N : ℝ) / (N + Ncp : ℝ)) * Real.logb 2 (1 + d ^ 2 * P / ((N : ℝ) * Γ * σSq)) :=
+      ((N : ℝ) / (N + Ncp : ℝ)) * Real.logb 2 (1 + d ^ 2 * P / ((N : ℝ) * Γ * σSq)) := by
   rfl
 
 /-- `instFlatRate` is nonnegative whenever `P ≥ 0`, `Γ > 0`, and `σSq > 0`. -/
@@ -213,7 +213,7 @@ theorem instFlatRate_nonneg (N Ncp : ℕ) {P Γ σSq : ℝ} (hP : 0 ≤ P) (hΓ 
   linarith
 
 /-- When all subcarriers have equal channel gain `‖subcarrierCFR ... n‖ = d`, equal power
-allocation achieves `instFlatRate N Ncp P Γ σSq d` (`bare_jrnl_comsoc.tex` `(278)`, `(286)`). -/
+allocation achieves `instFlatRate N Ncp P Γ σSq d` (`bare_jrnl_comsoc.tex` eqs. `(26)`, `(28)`). -/
 theorem achievableRate_equalPowerAlloc_of_flatCFR {K M N : ℕ} (Ncp : ℕ)
     {Γ σSq : ℝ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ) (P : ℝ)
@@ -315,22 +315,51 @@ section CoherentAmplitudeSumMoments
 
 /-- Predicate asserting that the channel magnitudes `X ω k m` are mutually independent Rayleigh
 random variables with scale `ρ k / √2` (`h_{k,m} ~ 𝒞𝒩(0, ρ_k²)`). -/
-def IndependentRayleighMagnitudes {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
+@[expose] def IndependentRayleighMagnitudes {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     {K M : ℕ} (ρ : Fin K → ℝ) (X : Ω → Fin K → Fin M → ℝ) : Prop :=
   (∀ k : Fin K, ∀ m : Fin M,
     ProbabilityTheory.HasLaw (fun ω ↦ X ω k m)
       (ProbabilityTheory.rayleighMeasure (ρ k / Real.sqrt 2)) P) ∧
   ProbabilityTheory.iIndepFun (fun (km : Fin K × Fin M) ω ↦ X ω km.1 km.2) P
 
+@[grind =]
+theorem independentRayleighMagnitudes_iff {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
+    {K M : ℕ} (ρ : Fin K → ℝ) (X : Ω → Fin K → Fin M → ℝ) :
+    IndependentRayleighMagnitudes P ρ X ↔
+      (∀ k : Fin K, ∀ m : Fin M,
+        ProbabilityTheory.HasLaw (fun ω ↦ X ω k m)
+          (ProbabilityTheory.rayleighMeasure (ρ k / Real.sqrt 2)) P) ∧
+      ProbabilityTheory.iIndepFun (fun (km : Fin K × Fin M) ω ↦ X ω km.1 km.2) P :=
+  Iff.rfl
+
+/-- Canonical product-space witness for `IndependentRayleighMagnitudes` on
+`((Fin K × Fin M) → ℝ)` under `Measure.pi`, showing that the Lemma 2 hypotheses (together with
+`IsProbabilityMeasure`) are jointly inhabited for arbitrary `K, M : ℕ` and positive scales
+`ρ k > 0`. -/
+theorem independentRayleighMagnitudes_pi {K M : ℕ} {ρ : Fin K → ℝ}
+    (hρ : ∀ k : Fin K, 0 < ρ k) :
+    IndependentRayleighMagnitudes
+      (Measure.pi fun km : Fin K × Fin M ↦
+        ProbabilityTheory.rayleighMeasure (ρ km.1 / Real.sqrt 2))
+      ρ (fun ω k m ↦ ω (k, m)) := by
+  let μ : (Fin K × Fin M) → Measure ℝ :=
+    fun km ↦ ProbabilityTheory.rayleighMeasure (ρ km.1 / Real.sqrt 2)
+  have : ∀ km : Fin K × Fin M, IsProbabilityMeasure (μ km) := fun km ↦
+    ProbabilityTheory.isProbabilityMeasure_rayleighMeasure
+      (div_pos (hρ km.1) (Real.sqrt_pos.2 two_pos))
+  refine ⟨fun k m ↦ ⟨(measurable_pi_apply (k, m)).aemeasurable, ?_⟩, ?_⟩
+  · exact (MeasureTheory.measurePreserving_eval μ (k, m)).map_eq
+  · exact ProbabilityTheory.iIndepFun_pi (X := fun _ x ↦ x) fun _ ↦ aemeasurable_id
+
 /-- Coherently superimposed channel amplitude sum `d_M = ∑_{k=1}^K ∑_{m=1}^M |h_{k,m}|`
-(`bare_jrnl_comsoc.tex` eq. `(278)`). -/
+(`bare_jrnl_comsoc.tex` eq. `(26)`). -/
 def coherentAmplitudeSum {Ω : Type*} {K : ℕ} (M : ℕ) (X : Ω → Fin K → Fin M → ℝ)
     (ω : Ω) : ℝ :=
   ∑ k : Fin K, ∑ m : Fin M, X ω k m
 
 theorem coherentAmplitudeSum_def {Ω : Type*} {K : ℕ} (M : ℕ) (X : Ω → Fin K → Fin M → ℝ)
     (ω : Ω) :
-    coherentAmplitudeSum M X ω = ∑ k : Fin K, ∑ m : Fin M, X ω k m :=
+    coherentAmplitudeSum M X ω = ∑ k : Fin K, ∑ m : Fin M, X ω k m := by
   rfl
 
 private lemma memLp_finset_sum_aux {Ω ι : Type*} [MeasurableSpace Ω] {P : Measure Ω}
@@ -383,7 +412,7 @@ theorem memLp_coherentAmplitudeSum {Ω : Type*} [MeasurableSpace Ω] {P : Measur
     memLp_two_of_hasLaw_rayleigh (hX.1 k m)
 
 /-- Exact finite-`M` expectation `𝔼[d_M] = (√π / 2) M ∑_{k=1}^K ρ_k`
-(`bare_jrnl_comsoc.tex` eq. `(284)`). -/
+(`bare_jrnl_comsoc.tex` eq. `(27)`). -/
 theorem integral_coherentAmplitudeSum {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {K : ℕ} (M : ℕ) {ρ : Fin K → ℝ}
     (hρ : ∀ k : Fin K, 0 < ρ k) {X : Ω → Fin K → Fin M → ℝ}
@@ -415,7 +444,7 @@ theorem integral_coherentAmplitudeSum {Ω : Type*} [MeasurableSpace Ω] {P : Mea
   ring
 
 /-- Exact finite-`M` variance `Var(d_M) = ((4 - π) / 4) M ∑_{k=1}^K ρ_k²`
-(`bare_jrnl_comsoc.tex` eq. `(284)`). -/
+(`bare_jrnl_comsoc.tex` eq. `(27)`). -/
 theorem variance_coherentAmplitudeSum {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {K : ℕ} (M : ℕ) {ρ : Fin K → ℝ}
     (hρ : ∀ k : Fin K, 0 < ρ k) {X : Ω → Fin K → Fin M → ℝ}
@@ -439,7 +468,7 @@ theorem variance_coherentAmplitudeSum {Ω : Type*} [MeasurableSpace Ω] {P : Mea
 
 /-- Exact finite-`M` second moment
 `𝔼[d_M²] = (π M² (∑_{k=1}^K ρ_k)² + (4 - π) M ∑_{k=1}^K ρ_k²) / 4`
-(`bare_jrnl_comsoc.tex` eq. `(287)`). -/
+(`bare_jrnl_comsoc.tex` eq. `(28)`). -/
 theorem integral_sq_coherentAmplitudeSum {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {K : ℕ} (M : ℕ) {ρ : Fin K → ℝ}
     (hρ : ∀ k : Fin K, 0 < ρ k) {X : Ω → Fin K → Fin M → ℝ}
@@ -477,7 +506,7 @@ end CoherentAmplitudeSumMoments
 
 section Lemma2FormulaAndAsymptotics
 
-/-- Closed-form ergodic rate expression `(273)` in **Lemma 2** of `bare_jrnl_comsoc.tex`:
+/-- Closed-form ergodic rate expression `(25)` in **Lemma 2** of `bare_jrnl_comsoc.tex`:
 `(N / (N + N_CP)) * log₂(1 + ((π M² (∑ ρ_k)² + (4 - π) M ∑ ρ_k²) P) / (4 N Γ σ²))`. -/
 noncomputable def lemma2ClosedFormRate {K : ℕ} (N Ncp M : ℕ) (P Γ σSq : ℝ)
     (ρ : Fin K → ℝ) : ℝ :=
@@ -493,11 +522,11 @@ theorem lemma2ClosedFormRate_def {K : ℕ} (N Ncp M : ℕ) (P Γ σSq : ℝ) (ρ
         Real.logb 2
           (1 + ((Real.pi * (M : ℝ) ^ 2 * (∑ k : Fin K, ρ k) ^ 2 +
             (4 - Real.pi) * (M : ℝ) * ∑ k : Fin K, ρ k ^ 2) * P) /
-            (4 * (N : ℝ) * Γ * σSq)) :=
+            (4 * (N : ℝ) * Γ * σSq)) := by
   rfl
 
 /-- Substitution of `𝔼[d_M²]` into `instFlatRate N Ncp P Γ σSq (√𝔼[d_M²])` yields
-`lemma2ClosedFormRate N Ncp M P Γ σSq ρ` (`bare_jrnl_comsoc.tex` eqs. `(286)`–`(287)`). -/
+`lemma2ClosedFormRate N Ncp M P Γ σSq ρ` (`bare_jrnl_comsoc.tex` eq. `(28)`). -/
 theorem instFlatRate_sqrt_integral_sq_eq_lemma2ClosedFormRate {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] {K : ℕ} (N Ncp M : ℕ) (Ptx Γ σSq : ℝ)
     {ρ : Fin K → ℝ} (hρ : ∀ k : Fin K, 0 < ρ k) {X : Ω → Fin K → Fin M → ℝ}
@@ -934,8 +963,8 @@ private lemma log_bound_two_factors {c m μ v : ℝ} (hc : 0 < c) (hm : 1 ≤ m)
     _ = Real.log (1 + c * (μ ^ 2 + v)) + Real.log (1 + m ^ 2) :=
           Real.log_mul (by positivity) (by positivity)
 
-/-- **Asymptotic `M → ∞` convergence in Lemma 2** (`bare_jrnl_comsoc.tex` eqs. `(273)`,
-`(286)`–`(288)`): as the number of elements `M` per RIS grows without bound, the difference
+/-- **Asymptotic `M → ∞` convergence in Lemma 2** (`bare_jrnl_comsoc.tex` eqs. `(25)`, `(28)`,
+lines 273, 286–288): as the number of elements `M` per RIS grows without bound, the difference
 between the true ergodic achievable rate `𝔼[instFlatRate N Ncp Ptx Γ σSq d_M]` and the
 closed-form formula `lemma2ClosedFormRate N Ncp M Ptx Γ σSq ρ` converges to `0`. -/
 theorem tendsto_integral_instFlatRate_sub_lemma2ClosedFormRate

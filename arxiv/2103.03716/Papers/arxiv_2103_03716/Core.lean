@@ -32,7 +32,7 @@ Aspuru-Guzik, *Golem: An algorithm for robust experiment and process optimizatio
 
 ## Main declarations
 
-All declarations reside inside `namespace Papers.«arxiv-2103.03716»`:
+All declarations reside inside `namespace Papers.arxiv_2103_03716`:
 
 - **Deterministic and probabilistic robust objectives (`Background`, `Methods`, `SI S.1`)**:
   - `le_worstCaseObjective`, `worstCaseObjective_mono_set`, `le_worstCaseObjectiveWithScale`,
@@ -70,15 +70,14 @@ All declarations reside inside `namespace Papers.«arxiv-2103.03716»`:
 
 ## Source correspondence
 
-- `background.tex:8–43` (`\label{eq:robust_prob}`): `le_worstCaseObjective`,
+- `background.tex:8–43` (Eq. (3)): `le_worstCaseObjective`,
   `le_worstCaseObjectiveWithScale`, `probabilisticObjective_le_worstCaseObjective`,
   `probabilisticObjective_le_worstCaseObjectiveWithScale`, `probabilisticObjective_dirac_zero`.
-- `methods.tex:15–36` (`\label{eq:robust_opt_problem}`): `probabilisticObjective_dirac_zero`,
+- `methods.tex:15–36` (Eq. (4)): `probabilisticObjective_dirac_zero`,
   regression-tree surrogate tessellation.
 - `results.tex:62`: `cdfDiff_dirac`, `prod_cdfDiff_dirac_subset`,
   `RegressionTree.golemExpectation_eq_sum_filter_dirac`.
-- `supplementary.tex:11–110, 192–200` (`\label{section:golem_derivation}`, `\label{eq:integral}`,
-  `\label{eq:tiles}`, `\label{eq:cdf}`, `\label{eq:golem}`, `\label{eq:full_golem}`):
+- `supplementary.tex:11–110, 192–200` (Section S.1, Eqs. (6), (14), (18)–(20)):
   `probabilisticObjective_eq_integral_shift`, `probabilisticObjective_eq_integral_density_sub`,
   `probabilisticObjective_withDensity_eq_integral_sub`,
   `RegressionTree.integral_eval_eq_sum_tiles`,

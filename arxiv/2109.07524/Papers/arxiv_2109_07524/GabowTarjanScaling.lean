@@ -161,39 +161,51 @@ private theorem eq_of_mem_of_nodup_map {α β : Type*} {f : α → β} {l : List
     · exact absurd (hxy.symm ▸ List.mem_map.mpr ⟨x, hx', rfl⟩) hnd.1
     · exact ih hnd.2 hx' hy'
 
-/-- Step 1 of Gabow–Tarjan `match` (`main.tex:648, 693`): call `findMaximalAPs`, augment `M`
-along all edges `N = paths.flatten.toFinset`, and decrease `z(v)` by `1` for every right vertex
-`v ∈ matchedRight N`. -/
+/-- Step 1 of Gabow–Tarjan `match` (`main.tex:648, 693`) using an `O(1)` `MateTable`: call
+`findMaximalAPsWithMate`, augment `M` along `N = paths.flatten.toFinset`, update `mate` in
+`O(|N|) ≤ O(n)` single-entry writes, and decrease `z(v)` by `1` for `v ∈ matchedRight N`. -/
+def gtAugmentStepWithMate (inst : BicliqueInstance nS nT)
+    (y : LeftV nS nT → ℤ) (z : RightV nS nT → ℤ)
+    (M : Finset (LeftV nS nT × RightV nS nT)) (mate : MateTable nS nT) :
+    Finset (LeftV nS nT × RightV nS nT) × MateTable nS nT × (RightV nS nT → ℤ) × ℕ :=
+  let paths := findMaximalAPsWithMate inst y z mate
+  let es := paths.flatten
+  let N := es.toFinset
+  let M' := augment M N
+  let mate' := mate.updateEdges es
+  let z' := fun v => if v ∈ matchedRight N then z v - 1 else z v
+  (M', mate', z', findMaximalAPsVisitsWithMate inst y z mate + es.length)
+
+/-- Step 1 of Gabow–Tarjan `match` (`main.tex:648, 693`) parameterized by `M : Finset`. -/
 def gtAugmentStep (inst : BicliqueInstance nS nT)
     (y : LeftV nS nT → ℤ) (z : RightV nS nT → ℤ)
     (M : Finset (LeftV nS nT × RightV nS nT)) :
     Finset (LeftV nS nT × RightV nS nT) × (RightV nS nT → ℤ) × ℕ :=
-  let paths := findMaximalAPs inst y z M
-  let N := paths.flatten.toFinset
-  let M' := augment M N
-  let z' := fun v => if v ∈ matchedRight N then z v - 1 else z v
-  (M', z', findMaximalAPsVisits inst y z M)
+  let r := gtAugmentStepWithMate inst y z M (MateTable.ofMatching M)
+  (r.1, r.2.2.1, r.2.2.2)
 
-/-- Complete correctness, progress, dual-preservation, and maximality specification of
-`gtAugmentStep` (`main.tex:648, 693`). -/
-theorem gtAugmentStep_spec {inst : BicliqueInstance nS nT}
+/-- Complete correctness, `MateTable` preservation, progress, dual-preservation, and maximality
+specification of `gtAugmentStepWithMate` (`main.tex:648, 693`). -/
+theorem gtAugmentStepWithMate_spec {inst : BicliqueInstance nS nT}
     {y : LeftV nS nT → ℤ} {z : RightV nS nT → ℤ}
-    {M : Finset (LeftV nS nT × RightV nS nT)}
-    (hfeas : IsOneFeasible inst.graph inst.cost y z M) :
-    let res := gtAugmentStep inst y z M
-    IsOneFeasible inst.graph inst.cost y res.2.1 res.1 ∧
+    {M : Finset (LeftV nS nT × RightV nS nT)} {mate : MateTable nS nT}
+    (hfeas : IsOneFeasible inst.graph inst.cost y z M) (hmate : IsMateTable M mate) :
+    let res := gtAugmentStepWithMate inst y z M mate
+    IsOneFeasible inst.graph inst.cost y res.2.2.1 res.1 ∧
+      IsMateTable res.1 res.2.1 ∧
       M.card ≤ res.1.card ∧
       ((∃ p, IsEligibleAugmentingPath inst y z M p) → M.card < res.1.card) ∧
       (∀ u, u ∉ matchedLeft res.1 → u ∉ matchedLeft M) ∧
-      (∀ v, v ∉ matchedRight res.1 → v ∉ matchedRight M ∧ res.2.1 v = z v) ∧
-      (¬ ∃ p, IsEligibleAugmentingPath inst y res.2.1 res.1 p) ∧
-      res.2.2 ≤ 6 * (inst.coverSize + (nS + nT)) * (2 * Nat.log 2 (nS + nT + 1) + 2) := by
+      (∀ v, v ∉ matchedRight res.1 → v ∉ matchedRight M ∧ res.2.2.1 v = z v) ∧
+      (¬ ∃ p, IsEligibleAugmentingPath inst y res.2.2.1 res.1 p) ∧
+      res.2.2.2 ≤ 6 * (inst.coverSize + (nS + nT)) * (2 * Nat.log 2 (nS + nT + 1) + 2) := by
   intro res
-  set paths := findMaximalAPs inst y z M
-  set N := paths.flatten.toFinset
+  set paths := findMaximalAPsWithMate inst y z mate
+  set es := paths.flatten
+  set N := es.toFinset
   set M' := augment M N
   set z' : RightV nS nT → ℤ := fun v => if v ∈ matchedRight N then z v - 1 else z v
-  have hmax := isMaximalDisjointEligibleAPs_iff.mp (findMaximalAPs_correct hfeas)
+  have hmax := isMaximalDisjointEligibleAPs_iff.mp (findMaximalAPsWithMate_correct hfeas hmate)
   have hM := (isOneFeasible_iff.mp hfeas).1
   have hfeas_e := (isOneFeasible_iff.mp hfeas).2.1
   have hfeas_m := (isOneFeasible_iff.mp hfeas).2.2
@@ -260,7 +272,7 @@ theorem gtAugmentStep_spec {inst : BicliqueInstance nS nT}
     rintro ⟨p, hp⟩
     have hpaths_ne : paths ≠ [] := by
       intro hnil
-      have hnil' : findMaximalAPs inst y z M = [] := hnil
+      have hnil' : findMaximalAPsWithMate inst y z mate = [] := hnil
       rcases hmax.2.2.2 p hp with ⟨u, _, hu⟩ | ⟨v, _, hv⟩
       · simp [hnil'] at hu
       · simp [hnil'] at hv
@@ -369,7 +381,48 @@ theorem gtAugmentStep_spec {inst : BicliqueInstance nS nT}
     · obtain ⟨e, he, rfl⟩ := List.mem_map.mp hv_p
       obtain ⟨e', he', heq⟩ := List.mem_map.mp hv_flat
       exact hp_notR e he (mem_matchedRight.mpr ⟨e'.1, heq ▸ List.mem_toFinset.mpr he'⟩)
-  exact ⟨hfeas', hcard_le, hcard_lt, hfreeL, hfreeR, hno_ap, findMaximalAPs_time_bound hfeas⟩
+  have hmate' : IsMateTable M' (mate.updateEdges es) :=
+    isMateTable_updateEdges hmate hmax.2.1 hmax.2.2.1 hcompat
+  have hes_len : es.length ≤ nS + nT := by
+    have hcard : (es.map Prod.fst).toFinset.card = es.length := by
+      have hnd := hmax.2.1.dedup
+      have := List.card_toFinset (es.map Prod.fst)
+      rw [hnd, List.length_map] at this
+      exact this
+    have huniv : (es.map Prod.fst).toFinset.card ≤ Fintype.card (LeftV nS nT) :=
+      Finset.card_le_univ _
+    rw [card_leftV] at huniv
+    omega
+  have hvis_bound : findMaximalAPsVisitsWithMate inst y z mate + es.length ≤
+      6 * (inst.coverSize + (nS + nT)) * (2 * Nat.log 2 (nS + nT + 1) + 2) := by
+    have hv := findMaximalAPsWithMate_time_bound hfeas hmate
+    have h2 : 2 ≤ 2 * Nat.log 2 (nS + nT + 1) + 2 := by omega
+    have hes_le : es.length ≤
+        (inst.coverSize + (nS + nT)) * (2 * Nat.log 2 (nS + nT + 1) + 2) := by
+      calc es.length ≤ nS + nT := hes_len
+        _ ≤ inst.coverSize + (nS + nT) := by omega
+        _ ≤ (inst.coverSize + (nS + nT)) * (2 * Nat.log 2 (nS + nT + 1) + 2) :=
+          Nat.le_mul_of_pos_right _ (by omega)
+    nlinarith
+  exact ⟨hfeas', hmate', hcard_le, hcard_lt, hfreeL, hfreeR, hno_ap, hvis_bound⟩
+
+/-- Complete correctness, progress, dual-preservation, and maximality specification of
+`gtAugmentStep` (`main.tex:648, 693`). -/
+theorem gtAugmentStep_spec {inst : BicliqueInstance nS nT}
+    {y : LeftV nS nT → ℤ} {z : RightV nS nT → ℤ}
+    {M : Finset (LeftV nS nT × RightV nS nT)}
+    (hfeas : IsOneFeasible inst.graph inst.cost y z M) :
+    let res := gtAugmentStep inst y z M
+    IsOneFeasible inst.graph inst.cost y res.2.1 res.1 ∧
+      M.card ≤ res.1.card ∧
+      ((∃ p, IsEligibleAugmentingPath inst y z M p) → M.card < res.1.card) ∧
+      (∀ u, u ∉ matchedLeft res.1 → u ∉ matchedLeft M) ∧
+      (∀ v, v ∉ matchedRight res.1 → v ∉ matchedRight M ∧ res.2.1 v = z v) ∧
+      (¬ ∃ p, IsEligibleAugmentingPath inst y res.2.1 res.1 p) ∧
+      res.2.2 ≤ 6 * (inst.coverSize + (nS + nT)) * (2 * Nat.log 2 (nS + nT + 1) + 2) := by
+  have h := gtAugmentStepWithMate_spec hfeas
+    (isMateTable_ofMatching (isOneFeasible_iff.mp hfeas).1)
+  exact ⟨h.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
 
 end Step1Augment
 
@@ -381,6 +434,8 @@ variable {nS nT : ℕ}
 structure GTMatchState (nS nT : ℕ) where
   /-- Current 1-feasible matching `M`. -/
   M : Finset (LeftV nS nT × RightV nS nT)
+  /-- Two-sided `O(1)` mate table synchronized with `M`. -/
+  mate : MateTable nS nT
   /-- Current left dual `y`. -/
   y : LeftV nS nT → ℤ
   /-- Current right dual `z`. -/
@@ -395,14 +450,15 @@ augmentation; no-op once `M` is already perfect). -/
 def gtMatchStep (inst : BicliqueInstance nS nT) (st : GTMatchState nS nT) : GTMatchState nS nT :=
   if st.M.card = nS + nT then st
   else
-    let hs := gtHungarianSearch inst st.y st.z st.M
-    let hsV := gtHungarianSearchVisits inst st.y st.z st.M
-    let aug := gtAugmentStep inst hs.1 hs.2.1 st.M
+    let hs := gtHungarianSearchWithMate inst st.y st.z st.mate
+    let hsV := gtHungarianSearchVisitsWithMate inst st.y st.z st.mate
+    let aug := gtAugmentStepWithMate inst hs.1 hs.2.1 st.M st.mate
     { M := aug.1
+      mate := aug.2.1
       y := hs.1
-      z := aug.2.1
+      z := aug.2.2.1
       Δtot := st.Δtot + hs.2.2
-      visits := st.visits + hsV + aug.2.2 }
+      visits := st.visits + hsV + aug.2.2.2 }
 
 /-- Execute `gtMatchStep` for `fuel` phases. -/
 def runGTMatchFuel (inst : BicliqueInstance nS nT) :
@@ -411,16 +467,18 @@ def runGTMatchFuel (inst : BicliqueInstance nS nT) :
   | fuel + 1, st => runGTMatchFuel inst fuel (gtMatchStep inst st)
 
 /-- Single-scale Gabow–Tarjan `match` procedure (`main.tex:642-655`): runs an initial
-`gtAugmentStep` from `M = ∅` followed by `4 * Nat.sqrt (nS + nT) + 4` phases of `gtMatchStep`. -/
+`gtAugmentStepWithMate` from `(∅, MateTable.empty)` followed by `4 * Nat.sqrt (nS + nT) + 4`
+phases of `gtMatchStep`. -/
 def gtMatch (inst : BicliqueInstance nS nT)
     (yInit : LeftV nS nT → ℤ) (zInit : RightV nS nT → ℤ) : GTMatchState nS nT :=
-  let aug0 := gtAugmentStep inst yInit zInit ∅
+  let aug0 := gtAugmentStepWithMate inst yInit zInit ∅ (MateTable.empty nS nT)
   let st0 : GTMatchState nS nT :=
     { M := aug0.1
+      mate := aug0.2.1
       y := yInit
-      z := aug0.2.1
+      z := aug0.2.2.1
       Δtot := 0
-      visits := aug0.2.2 }
+      visits := aug0.2.2.2 }
   runGTMatchFuel inst (4 * Nat.sqrt (nS + nT) + 4) st0
 
 /-- Exact per-phase visit bound combining `findMaximalAPs` (`lem:match-time`) and
@@ -432,14 +490,14 @@ def gtPhaseVisitBound (inst : BicliqueInstance nS nT) : ℕ :=
 theorem gtPhaseVisitBound_eq (inst : BicliqueInstance nS nT) :
     gtPhaseVisitBound inst =
       (17 * inst.coverSize + 31 * (nS + nT) + 3) *
-        (2 * Nat.log 2 (inst.coverSize + nS + nT + 3) + 2) := by
-  rfl
+        (2 * Nat.log 2 (inst.coverSize + nS + nT + 3) + 2) := by rfl
 
 /-- Inductive invariant maintained across every phase of `gtMatch`. -/
 private structure GTMatchInv (inst : BicliqueInstance nS nT)
     (yInit : LeftV nS nT → ℤ) (zInit : RightV nS nT → ℤ)
     (st : GTMatchState nS nT) : Prop where
   oneFeas : IsOneFeasible inst.graph inst.cost st.y st.z st.M
+  mate_inv : IsMateTable st.M st.mate
   delta_nonneg : 0 ≤ st.Δtot
   free_left : ∀ u, u ∉ matchedLeft st.M → st.y u = yInit u + st.Δtot
   free_right : ∀ v, v ∉ matchedRight st.M → st.z v = zInit v
@@ -540,39 +598,42 @@ private theorem gtMatchStep_spec {inst : BicliqueInstance nS nT}
     have hcard_le : st.M.card ≤ nS + nT := by
       have := hM.card_le_card_left; rwa [card_leftV] at this
     have hnotPerf : st.M.card < nS + nT := by omega
-    have hhs := gtHungarianSearch_spec hinv.oneFeas hnotPerf
-    set hs := gtHungarianSearch inst st.y st.z st.M
-    have haug := gtAugmentStep_spec hhs.1
-    set aug := gtAugmentStep inst hs.1 hs.2.1 st.M
+    have hhs := gtHungarianSearchWithMate_spec hinv.oneFeas hinv.mate_inv hnotPerf
+    set hs := gtHungarianSearchWithMate inst st.y st.z st.mate
+    have haug := gtAugmentStepWithMate_spec hhs.1 hinv.mate_inv
+    set aug := gtAugmentStepWithMate inst hs.1 hs.2.1 st.M st.mate
     have hst' : st' = {
         M := aug.1
+        mate := aug.2.1
         y := hs.1
-        z := aug.2.1
+        z := aug.2.2.1
         Δtot := st.Δtot + hs.2.2
-        visits := st.visits + gtHungarianSearchVisits inst st.y st.z st.M + aug.2.2 } := by
+        visits := st.visits + gtHungarianSearchVisitsWithMate inst st.y st.z st.mate +
+          aug.2.2.2 } := by
       simp [st', gtMatchStep, hperf, hs, aug]
     have hinv' : GTMatchInv inst yInit zInit st' := by
       rw [hst']
       refine
         { oneFeas := haug.1
+          mate_inv := haug.2.1
           delta_nonneg := by dsimp only; have := hinv.delta_nonneg; have := hhs.2.1; omega
           free_left := fun u hu => by
             dsimp only at hu ⊢
-            have huM := haug.2.2.2.1 u hu
+            have huM := haug.2.2.2.2.1 u hu
             rw [hhs.2.2.1 u huM, hinv.free_left u huM]
             ring
           free_right := fun v hv => by
             dsimp only at hv ⊢
-            have ⟨hvM, hzEq⟩ := haug.2.2.2.2.1 v hv
+            have ⟨hvM, hzEq⟩ := haug.2.2.2.2.2.1 v hv
             rw [hzEq, hhs.2.2.2.1 v hvM, hinv.free_right v hvM]
-          no_ap := haug.2.2.2.2.2.1 }
+          no_ap := haug.2.2.2.2.2.2.1 }
     have hΔ1 : 1 ≤ hs.2.2 := hhs.2.2.2.2.2.1 hinv.no_ap
-    have hcard_inc : st.M.card < aug.1.card := haug.2.2.1 hhs.2.2.2.2.1
+    have hcard_inc : st.M.card < aug.1.card := haug.2.2.2.1 hhs.2.2.2.2.1
     have hlog_le : Nat.log 2 (nS + nT + 1) ≤ Nat.log 2 (inst.coverSize + nS + nT + 3) :=
       Nat.log_mono_right (by omega)
-    have haug_v : aug.2.2 ≤
+    have haug_v : aug.2.2.2 ≤
         6 * (inst.coverSize + (nS + nT)) * (2 * Nat.log 2 (inst.coverSize + nS + nT + 3) + 2) :=
-      haug.2.2.2.2.2.2.trans (Nat.mul_le_mul_left _ (by omega))
+      haug.2.2.2.2.2.2.2.trans (Nat.mul_le_mul_left _ (by omega))
     have hhs_v := hhs.2.2.2.2.2.2
     have hv_le : st'.visits ≤ st.visits + gtPhaseVisitBound inst := by
       rw [hst', gtPhaseVisitBound_eq]
@@ -649,16 +710,17 @@ theorem gtMatch_spec {inst : BicliqueInstance nS nT}
     rw [isOneFeasible_iff]
     refine ⟨⟨by simp, by simp, by simp⟩, fun u v hG => ?_, by simp⟩
     have := hZeroFeas u v hG; omega
-  have haug0 := gtAugmentStep_spec hfeas_empty
-  set aug0 := gtAugmentStep inst yInit zInit ∅
+  have haug0 := gtAugmentStepWithMate_spec hfeas_empty (isMateTable_empty nS nT)
+  set aug0 := gtAugmentStepWithMate inst yInit zInit ∅ (MateTable.empty nS nT)
   set st0 : GTMatchState nS nT :=
-    { M := aug0.1, y := yInit, z := aug0.2.1, Δtot := 0, visits := aug0.2.2 }
+    { M := aug0.1, mate := aug0.2.1, y := yInit, z := aug0.2.2.1, Δtot := 0, visits := aug0.2.2.2 }
   have hinv0 : GTMatchInv inst yInit zInit st0 :=
     { oneFeas := haug0.1
+      mate_inv := haug0.2.1
       delta_nonneg := le_rfl
       free_left := fun u _ => by simp [st0]
-      free_right := fun v hv => (haug0.2.2.2.2.1 v hv).2
-      no_ap := haug0.2.2.2.2.2.1 }
+      free_right := fun v hv => (haug0.2.2.2.2.2.1 v hv).2
+      no_ap := haug0.2.2.2.2.2.2.1 }
   set k₀ := 2 * Nat.sqrt (nS + nT) + 2
   have hfuel_eq : 4 * Nat.sqrt (nS + nT) + 4 = k₀ + k₀ := by omega
   set stMid := runGTMatchFuel inst k₀ st0
@@ -720,7 +782,7 @@ theorem gtMatch_spec {inst : BicliqueInstance nS nT}
     Nat.log_mono_right (by omega)
   have hv0_le : st0.visits ≤ gtPhaseVisitBound inst := by
     have h1 : st0.visits ≤ 6 * (inst.coverSize + (nS + nT)) * (2 * Nat.log 2 (nS + nT + 1) + 2) :=
-      haug0.2.2.2.2.2.2
+      haug0.2.2.2.2.2.2.2
     have h2 : 6 * (inst.coverSize + (nS + nT)) * (2 * Nat.log 2 (nS + nT + 1) + 2) ≤
         6 * (inst.coverSize + (nS + nT)) * (2 * Nat.log 2 (inst.coverSize + nS + nT + 3) + 2) :=
       Nat.mul_le_mul_left _ (by omega)

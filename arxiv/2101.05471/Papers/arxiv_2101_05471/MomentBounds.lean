@@ -19,10 +19,10 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Tactic
 
 /-!
-# Moment, Jensen, and Descent Telescope Bounds for Practical Adam (`arXiv:2101.05471v1`)
+# Moment, Jensen, and Descent Telescope Bounds for Practical Adam (`arXiv:2101.05471v2`)
 
 This module establishes the foundational stochastic and conditional-expectation bounds used in
-Section 2 and Appendices A–E of Chen, Shen, Zou, and Liu (`arXiv:2101.05471v1`) under standard
+Section 2 and Appendices A–E of Chen, Shen, Zou, and Liu (`arXiv:2101.05471v2`) under standard
 Lean axioms:
 
 1. Jensen's inequalities for `log` (`X ≥ 1`) and `sqrt` (`X ≥ 0`), plus weighted Cauchy–Schwarz

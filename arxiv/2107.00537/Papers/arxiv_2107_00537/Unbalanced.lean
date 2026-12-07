@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Christophe Renaudin, Matthieu Martin,
-   "About evaluation metrics for contextual uplift modeling", arXiv:2107.00537 (v1),
+   "About evaluation metrics for contextual uplift modeling", arXiv:2107.00537 (v3),
    https://arxiv.org/abs/2107.00537v1. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Papers.arxiv_2107_00537.LebesgueEquiv
 This module formalizes, under standard Lean axioms, the measure-theoretic $y$-axis and $x$-axis
 re-balancing identities for evaluating contextual uplift models on unbalanced and observational
 datasets from Christophe Renaudin and Matthieu Martin, *About evaluation metrics for contextual
-uplift modeling* (`arXiv:2107.00537v1`, Sections 6.1–6.3 and Appendix B; discrete logged-bandit
+uplift modeling* (`arXiv:2107.00537v3`, Sections 6.1–6.3 and Appendix B; discrete logged-bandit
 estimators and iso-uplift tie interpolation from Sections 6.4–6.5 are formalized in
 `Papers.arxiv_2107_00537.UnbalancedDiscrete`).
 

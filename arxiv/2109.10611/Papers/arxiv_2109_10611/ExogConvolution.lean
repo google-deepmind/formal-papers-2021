@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mohamad T. Shahab and Daniel E. Miller, "Model Reference Adaptive Control with Linear-like
-Closed-loop Behavior", arXiv:2109.10611 (v1), https://arxiv.org/abs/2109.10611. Original paper
+Closed-loop Behavior", arXiv:2109.10611 (v2), https://arxiv.org/abs/2109.10611. Original paper
 copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -11,11 +11,9 @@ See README.md. -/
 
 public import Papers.arxiv_2109_10611.BetterModel
 public import Papers.arxiv_2109_10611.SpectralBounds
-import all Papers.arxiv_2109_10611.BetterModel
-import all Papers.arxiv_2109_10611.GoodModel
-import all Papers.arxiv_2109_10611.Perturbation
-import all Papers.arxiv_2109_10611.Setup
-import all Papers.arxiv_2109_10611.SpectralBounds
+import Papers.arxiv_2109_10611.GoodModel
+import Papers.arxiv_2109_10611.Perturbation
+import Papers.arxiv_2109_10611.Setup
 
 /-!
 # Section IV: Exponential Convolution Calculus and Causal Exogenous Bounds
@@ -24,12 +22,12 @@ This module formalizes the discounted exogenous input convolution sum `exogConvS
 geometric convolution bounds, and uniform exponential convolution bounds for the causal reference
 model output $y^*$, weighted reference output $\overline{y}^*$, filtered disturbance
 $\overline{w}$, and composite exogenous envelope $\tilde{w}$ used in the proof of Theorem 1 of
-Shahab and Miller (`arXiv:2109.10611v1`).
+Shahab and Miller (`arXiv:2109.10611v2`).
 
 ## Main declarations
 
 - `Papers.arxiv_2109_10611.exogConvSum`: discounted exogenous input convolution sum
-  $\sum_{j=t_0}^t \lambda^{t-j}(|r(j)| + |w(j)|)$ appearing in `\label{th_bd1}`.
+  $\sum_{j=t_0}^t \lambda^{t-j}(|r(j)| + |w(j)|)$ appearing in Eq. (34).
 - `Papers.arxiv_2109_10611.sum_exp_mul_exogConvSum_le`: geometric convolution bound
   $\sum_{s=k_a}^{t-1} \lambda^{t-1-s} \mathrm{exogConvSum}(r, w, t_0, s + D, \sigma) \le
   \frac{1}{\lambda - \sigma} \mathrm{exogConvSum}(r, w, t_0, t + D, \lambda)$ for
@@ -61,7 +59,7 @@ namespace Papers.arxiv_2109_10611
 
 /-- Discounted exogenous input convolution sum
 $\sum_{j=t_0}^t \lambda^{t - j} (|r(j)| + |w(j)|)$ appearing in Theorem 1. -/
-noncomputable def exogConvSum (r w : ℤ → ℝ) (t₀ t : ℤ) (lam : ℝ) : ℝ :=
+@[expose] noncomputable def exogConvSum (r w : ℤ → ℝ) (t₀ t : ℤ) (lam : ℝ) : ℝ :=
   ∑ j ∈ Finset.Icc t₀ t, lam ^ (t - j).toNat * (|r j| + |w j|)
 
 theorem exogConvSum_nonneg (r w : ℤ → ℝ) (t₀ t : ℤ) {lam : ℝ} (hlam : 0 ≤ lam) :
@@ -347,7 +345,13 @@ private lemma abs_weightedOutput_yStar_le_conv {n' d : ℕ}
       refine Finset.sum_eq_zero fun j _ ↦ ?_
       rw [hyStar (s - (j.1 + 1)) (by omega), mul_zero]
     rw [hw0, abs_zero]
-    exact mul_nonneg (by positivity)
+    exact mul_nonneg
+      (mul_nonneg
+        (by
+          dsimp [H]
+          linarith [Finset.sum_nonneg (s := Finset.range (n' - d + 1)) fun i _ ↦
+            abs_nonneg (ref.hCoeff i)])
+        (by positivity))
       (Finset.sum_nonneg fun _ _ ↦ mul_nonneg (pow_nonneg hσ0.le _) (abs_nonneg _))
   · push Not at hs
     rw [(satisfiesRefModel_iff ref yStar r s).mp (href s hs)]
@@ -406,7 +410,9 @@ private lemma abs_weightedOutput_yStar_le_conv {n' d : ℕ}
             ((1 / σ) ^ max n' d * ∑ j ∈ Finset.Icc t₀ s, σ ^ (s - j).toNat * |r j|) :=
           h1.trans (h2.trans_eq hsum_pull)
       _ ≤ H * ((1 / σ) ^ max n' d * ∑ j ∈ Finset.Icc t₀ s, σ ^ (s - j).toNat * |r j|) :=
-          mul_le_mul_of_nonneg_right hH_le (by positivity)
+          mul_le_mul_of_nonneg_right hH_le
+            (mul_nonneg (by positivity)
+              (Finset.sum_nonneg fun _ _ ↦ mul_nonneg (pow_nonneg hσ0.le _) (abs_nonneg _)))
       _ = (H * (1 / σ) ^ max n' d) * ∑ j ∈ Finset.Icc t₀ s, σ ^ (s - j).toNat * |r j| := by ring
 
 private lemma abs_yStar_le_conv {n' d : ℕ} (hn' : 1 ≤ n')
@@ -637,7 +643,9 @@ private lemma abs_filteredDisturbance_le_conv {n m n' d : ℕ} (θ : PlantParams
           ((1 / σ) ^ d * ∑ j ∈ Finset.Icc t₀ (s + d), σ ^ (s + d - j).toNat * |w j|) :=
         h1.trans (h2.trans_eq (Finset.sum_mul _ _ _).symm)
     _ ≤ F * ((1 / σ) ^ d * ∑ j ∈ Finset.Icc t₀ (s + d), σ ^ (s + d - j).toNat * |w j|) :=
-        mul_le_mul_of_nonneg_right hF_le (by positivity)
+        mul_le_mul_of_nonneg_right hF_le
+          (mul_nonneg (by positivity)
+            (Finset.sum_nonneg fun _ _ ↦ mul_nonneg (pow_nonneg hσ0.le _) (abs_nonneg _)))
     _ = (F * (1 / σ) ^ d) * ∑ j ∈ Finset.Icc t₀ (s + d), σ ^ (s + d - j).toNat * |w j| := by ring
 
 /-- **Uniform Causal Exogenous Convolution Bounds**: for every $\sigma_y \in

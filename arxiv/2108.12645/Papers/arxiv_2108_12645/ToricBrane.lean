@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tobias Ekholm, Piotr Kucharski, Pietro
-   Longhi, "Knot homologies and generalized quiver partition functions", arXiv:2108.12645 (v1),
+   Longhi, "Knot homologies and generalized quiver partition functions", arXiv:2108.12645 (v2),
    https://arxiv.org/abs/2108.12645. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -49,7 +49,7 @@ under standard Lean axioms.
 Formalizes Section 4.3 (`eq:toric-brane-property`), including Section 4.3.1
 (`eq:X-variables-symmetrized`, `eq:Z-commutator`, `eq:Pr-sum`, `eq:Pr-power`) and Section 4.3.2
 (`eq:Z-recursion`, `eq:Z-toric-brane`, `eq:quantum-A-poly-simple`, and the multiplicity filtration
-$Z^{(n)}$) of `arXiv:2108.12645v1`.
+$Z^{(n)}$) of `arXiv:2108.12645v2`.
 
 ## Formalization Notes
 

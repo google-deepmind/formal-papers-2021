@@ -1,5 +1,7 @@
 # Superidentities for the Algebras $UT_2$ and $UT_3$ on a Finite Field (`arXiv:2105.03359v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The following four localized statement discrepancies appear in the compiled LaTeX source (`artigoversaofinalarkiv.tex`) of Ronald Ismael Quispe Urure and Tatiana Aparecida Gouveia, *Superidentities for the algebras $UT_2$ and $UT_3$ on a finite field* (`arXiv:2105.03359v1`). Each item is accompanied by a compiling counterexample on canonical carriers and a sharp amended theorem in `Papers.arxiv_2105_03359`.

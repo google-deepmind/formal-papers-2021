@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lech Pasicki, "My last fixed point
-   theorem", arXiv:2107.01022 (v1), https://arxiv.org/abs/2107.01022. Public domain dedication
+   theorem", arXiv:2107.01022 (v3), https://arxiv.org/abs/2107.01022. Public domain dedication
    under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without
    warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -14,9 +14,9 @@ public import PaperLib.Topology.MetricSpace.FeltMetric
 import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!
-# My Last Fixed Point Theorem (`arXiv:2107.01022v1`)
+# My Last Fixed Point Theorem (`arXiv:2107.01022v3`)
 
-Formalization of Lech Pasicki, *"My last fixed point theorem"* (`arXiv:2107.01022v1`).
+Formalization of Lech Pasicki, *"My last fixed point theorem"* (`arXiv:2107.01022v3`).
 Building on the felt metric space foundation in `PaperLib.Topology.MetricSpace.FeltMetric`
 (Pasicki, *Topology Appl.* 282 (2020), Definition 6.1), this module establishes the equivalence of
 Pasicki's two weak contractive conditions `(2)` and `(3)`, nonexpansiveness at positive felt
@@ -313,7 +313,7 @@ section MainTheorem
 
 variable {X : Type*} [FeltMetricSpace X] [ZeroCompleteSpace X]
 
-/-- **Pasicki's Fixed-Point Theorem** (`arXiv:2107.01022v1`, Theorem 2): if `(X, p)` is a
+/-- **Pasicki's Fixed-Point Theorem** (`arXiv:2107.01022v3`, Theorem 2): if `(X, p)` is a
 $0$-complete felt metric space, `f : X → X` satisfies `PasickiCond2 f` or `PasickiCond3 f`, and
 `lim_{n → ∞} p (f^[n + 1] x₀) (f^[n] x₀) = 0`, then there exists `x : X` such that
 `lim_{n → ∞} p (f^[n] x₀) x = p x x = 0` and `f x = x`. -/
@@ -423,7 +423,7 @@ private lemma feltDist_iterate_step_le_pow {f : X → X} {c : ℝ} (hc0 : 0 ≤ 
       _ ≤ c * (c ^ k * feltDist (f x₀) x₀) := mul_le_mul_of_nonneg_left ih hc0
       _ = c ^ (k + 1) * feltDist (f x₀) x₀ := by ring
 
-/-- **Banach Fixed-Point Theorem on $0$-complete felt metric spaces** (`arXiv:2107.01022v1`,
+/-- **Banach Fixed-Point Theorem on $0$-complete felt metric spaces** (`arXiv:2107.01022v3`,
 concluding remark): if `(X, p)` is $0$-complete and `p(fy, fx) ≤ c p(y, x)` with `0 ≤ c < 1`,
 then for every `x₀ : X` there exists `x : X` with `lim_{n → ∞} p(f^[n] x₀, x) = p(x, x) = 0` and
 `f x = x`. -/

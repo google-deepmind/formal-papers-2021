@@ -1,5 +1,7 @@
 # Semi-biproducts of monoids (`arXiv:2109.06278`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 1. **Factor-system cocycle identity (`Remark 1`, item 1, equation ``,
@@ -59,7 +61,7 @@ of `` — are noted in the respective module headers.)*
 - **Title**: *Semi-biproducts of monoids*
 - **Author(s)**: Nelson Martins-Ferreira
 - **Copyright**: Copyright © 2021 Nelson Martins-Ferreira (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.06278 (`arXiv:2109.06278`); arXiv math.CT (2021-09-13)
+- **Source**: https://arxiv.org/abs/2109.06278 (`arXiv:2109.06278v1`); arXiv math.CT (2021-09-13)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
   (https://creativecommons.org/licenses/by/4.0/, legal code:
   https://creativecommons.org/licenses/by/4.0/legalcode)

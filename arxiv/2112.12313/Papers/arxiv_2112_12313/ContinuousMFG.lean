@@ -32,33 +32,29 @@ Lean 4 formalization (under standard Lean axioms) of the continuous Mean Field G
 systems (single-population Fokker–Planck equation and spatial four-compartment MFG-SIRC system),
 mass conservation laws, objective functional, weak PDE residuals, and two-dimensional spacetime
 integration by parts from Petrakova and Krivorotko, *Mean field game for modeling of COVID-19
-spread* (`ArticleMFG_COVID.tex`, Sections 2.2–2.3,
-`\eqref{eq_5}`–`\eqref{eq_20}`).
+spread* (`ArticleMFG_COVID.tex`, Sections 2.2–2.3, Eqs. (5)–(20)).
 
 ## Main declarations
 
-- **Single-population 1D Fokker–Planck PDE (`\eqref{eq_5}`–`\eqref{eq_7}`)**:
+- **Single-population 1D Fokker–Planck PDE (Eqs. (5)–(7))**:
   - `fokkerPlanckResidual`, `IsFokkerPlanckSolution`.
   - `IsFokkerPlanckSolution.hasDerivAt_totalMass`, `IsFokkerPlanckSolution.totalMass_eq_initial`
     (conservation of total spatial mass under smooth regularity and zero boundary control flux).
-- **Spatial four-compartment MFG-SIRC PDE (`\eqref{eq_8}`–`\eqref{eq_10}`,
-  `\eqref{eq_19}`, `\eqref{eq_20}`)**:
+- **Spatial four-compartment MFG-SIRC PDE (Eqs. (8)–(10), (19)–(20))**:
   - `mfgSIRCPDEResidual`, `SatisfiesNeumannBC`, `SatisfiesZeroBoundaryControl`,
     `IsMFGSIRCPDESolution`.
   - `mfgSIRCPDEResidual_S`, `mfgSIRCPDEResidual_I`, `mfgSIRCPDEResidual_R`, `mfgSIRCPDEResidual_C`.
   - `sum_mfgSIRCPDEResidual_eq_fokkerPlanckResidual`,
-    `IsMFGSIRCPDESolution.to_isFokkerPlanckSolution` (summing `\eqref{eq_8}` under common
-    diffusion and drift yields `\eqref{eq_5}` for total population density).
+    `IsMFGSIRCPDESolution.to_isFokkerPlanckSolution` (summing Eq. (8) under common
+    diffusion and drift yields Eq. (5) for total population density).
   - `integral_sum_sircCompartment` (spatial mass balance identity),
     `IsMFGSIRCPDESolution.hasDerivAt_totalMass`, `IsMFGSIRCPDESolution.totalMass_eq_initial`
     (conservation of total population mass across all four compartments).
-- **Objective functional, weak residuals, and 2D integration by parts (`\eqref{eq_11}`,
-  , `\eqref{eq_15}`–`\eqref{eq_20}`)**:
+- **Objective functional, weak residuals, and 2D integration by parts (Eqs. (11), (15)–(20))**:
   - `mfgCostFunctional`, `weakResidual`.
   - `weakResidual_S`, `weakResidual_I`, `weakResidual_R`, `weakResidual_C`.
   - `weakResidual_eq_zero_of_isMFGSIRCPDESolution` (2D spacetime integration by parts deriving
-    `\eqref{eq_15}`–`\eqref{eq_18}` from `\eqref{eq_8}`–`\eqref{eq_10}` under `\eqref{eq_19}`
-    and `\eqref{eq_20}`).
+    Eqs. (15)–(18) from Eqs. (8)–(10) under Eqs. (19) and (20)).
 - **Parametric-integral variation infrastructure**:
   - `contDiff_slice_right`, `contDiff_slice_left`, `continuous_deriv_of_contDiff_one`,
     `continuous_deriv_right_of_contDiff_one`, `continuous_deriv_left_of_contDiff_one`,
@@ -69,15 +65,14 @@ spread* (`ArticleMFG_COVID.tex`, Sections 2.2–2.3,
 
 ## Source correspondence
 
-- Section 2.2 (`\eqref{eq_5}`–`\eqref{eq_11}`) and Section 2.3
-  (`\eqref{eq_15}`–`\eqref{eq_20}`).
+- Section 2.2 (Eqs. (5)–(11)) and Section 2.3 (Eqs. (15)–(20)).
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2112_12313
 
@@ -331,7 +326,7 @@ noncomputable def fokkerPlanckResidual (σ : ℝ) (m α : ℝ → ℝ → ℝ) (
 theorem fokkerPlanckResidual_def (σ : ℝ) (m α : ℝ → ℝ → ℝ) (t x : ℝ) :
     fokkerPlanckResidual σ m α t x =
       deriv (fun s ↦ m s x) t - σ ^ 2 / 2 * deriv (deriv (fun y ↦ m t y)) x +
-        deriv (fun y ↦ m t y * α t y) x := rfl
+        deriv (fun y ↦ m t y * α t y) x := by rfl
 
 @[simp, grind =]
 theorem fokkerPlanckResidual_zero_density (σ : ℝ) (α : ℝ → ℝ → ℝ) (t x : ℝ) :
@@ -355,7 +350,7 @@ theorem isFokkerPlanckSolution_def (T σ : ℝ) (m₀ : ℝ → ℝ) (m α : ℝ
     IsFokkerPlanckSolution T σ m₀ m α =
       ((∀ t ∈ Set.Icc 0 T, ∀ x ∈ Set.Icc 0 1, fokkerPlanckResidual σ m α t x = 0) ∧
        (∀ x ∈ Set.Icc 0 1, m 0 x = m₀ x) ∧
-       (∀ t ∈ Set.Icc 0 T, deriv (fun y ↦ m t y) 0 = 0 ∧ deriv (fun y ↦ m t y) 1 = 0)) := rfl
+       (∀ t ∈ Set.Icc 0 T, deriv (fun y ↦ m t y) 0 = 0 ∧ deriv (fun y ↦ m t y) 1 = 0)) := by rfl
 
 @[simp, grind =]
 theorem isFokkerPlanckSolution_iff {T σ : ℝ} {m₀ : ℝ → ℝ} {m α : ℝ → ℝ → ℝ} :
@@ -441,7 +436,7 @@ theorem mfgSIRCPDEResidual_def (β μ ε γ δ : ℝ) (σ : SIRCCompartment → 
     mfgSIRCPDEResidual β μ ε γ δ σ m α i t x =
       deriv (fun s ↦ m i s x) t + deriv (fun y ↦ m i t y * α i t y) x -
         sircReaction β μ ε γ δ (fun j ↦ m j t x) i -
-        (σ i) ^ 2 / 2 * deriv (deriv (fun y ↦ m i t y)) x := rfl
+        (σ i) ^ 2 / 2 * deriv (deriv (fun y ↦ m i t y)) x := by rfl
 
 /-- Explicit susceptible-compartment (`S`) MFG-SIRC PDE residual. -/
 theorem mfgSIRCPDEResidual_S (β μ ε γ δ : ℝ) (σ : SIRCCompartment → ℝ)
@@ -487,24 +482,24 @@ theorem mfgSIRCPDEResidual_C (β μ ε γ δ : ℝ) (σ : SIRCCompartment → �
 SIRC compartments on `[0, T]`. -/
 def SatisfiesNeumannBC (v : SIRCCompartment → ℝ → ℝ → ℝ) (T : ℝ) : Prop :=
   ∀ i : SIRCCompartment, ∀ t ∈ Set.Icc 0 T,
-    deriv (fun y ↦ v i t y) 0 = 0 ∧ deriv (fun y ↦ v i t y) 1 = 0
+    HasDerivAt (fun y ↦ v i t y) 0 0 ∧ HasDerivAt (fun y ↦ v i t y) 0 1
 
 theorem satisfiesNeumannBC_def (v : SIRCCompartment → ℝ → ℝ → ℝ) (T : ℝ) :
     SatisfiesNeumannBC v T =
       (∀ i : SIRCCompartment, ∀ t ∈ Set.Icc 0 T,
-        deriv (fun y ↦ v i t y) 0 = 0 ∧ deriv (fun y ↦ v i t y) 1 = 0) := rfl
+        HasDerivAt (fun y ↦ v i t y) 0 0 ∧ HasDerivAt (fun y ↦ v i t y) 0 1) := by rfl
 
 @[simp, grind =]
 theorem satisfiesNeumannBC_iff {v : SIRCCompartment → ℝ → ℝ → ℝ} {T : ℝ} :
     SatisfiesNeumannBC v T ↔
       ∀ i : SIRCCompartment, ∀ t ∈ Set.Icc 0 T,
-        deriv (fun y ↦ v i t y) 0 = 0 ∧ deriv (fun y ↦ v i t y) 1 = 0 := Iff.rfl
+        HasDerivAt (fun y ↦ v i t y) 0 0 ∧ HasDerivAt (fun y ↦ v i t y) 0 1 := Iff.rfl
 
 /-- The identically zero field satisfies homogeneous Neumann boundary conditions on `[0, T]`. -/
 theorem satisfiesNeumannBC_zero (T : ℝ) :
     SatisfiesNeumannBC (0 : SIRCCompartment → ℝ → ℝ → ℝ) T := by
   intro _ _ _
-  simp
+  exact ⟨hasDerivAt_const 0 0, hasDerivAt_const 1 0⟩
 
 /-- Scalar multiples of homogeneous-Neumann test fields continue to satisfy
 `SatisfiesNeumannBC`. -/
@@ -513,7 +508,12 @@ theorem SatisfiesNeumannBC.smul {v : SIRCCompartment → ℝ → ℝ → ℝ} {T
     SatisfiesNeumannBC (c • v) T := by
   intro i t ht
   obtain ⟨h0, h1⟩ := hv i t ht
-  simp only [Pi.smul_apply, smul_eq_mul, deriv_const_mul_field, h0, h1, mul_zero, and_self]
+  have hs0 : HasDerivAt (fun y ↦ (c • v) i t y) (c * 0) 0 := by
+    simpa only [Pi.smul_apply, smul_eq_mul] using h0.const_mul c
+  have hs1 : HasDerivAt (fun y ↦ (c • v) i t y) (c * 0) 1 := by
+    simpa only [Pi.smul_apply, smul_eq_mul] using h1.const_mul c
+  rw [mul_zero] at hs0 hs1
+  exact ⟨hs0, hs1⟩
 
 /-- Homogeneous Dirichlet boundary conditions `α_i(t, 0) = α_i(t, 1) = 0` on the compartment
 controls across `[0, T]`. -/
@@ -522,7 +522,7 @@ def SatisfiesZeroBoundaryControl (α : SIRCCompartment → ℝ → ℝ → ℝ) 
 
 theorem satisfiesZeroBoundaryControl_def (α : SIRCCompartment → ℝ → ℝ → ℝ) (T : ℝ) :
     SatisfiesZeroBoundaryControl α T =
-      (∀ i : SIRCCompartment, ∀ t ∈ Set.Icc 0 T, α i t 0 = 0 ∧ α i t 1 = 0) := rfl
+      (∀ i : SIRCCompartment, ∀ t ∈ Set.Icc 0 T, α i t 0 = 0 ∧ α i t 1 = 0) := by rfl
 
 @[simp, grind =]
 theorem satisfiesZeroBoundaryControl_iff {α : SIRCCompartment → ℝ → ℝ → ℝ} {T : ℝ} :
@@ -551,7 +551,7 @@ theorem isMFGSIRCPDESolution_def (T β μ ε γ δ : ℝ) (σ : SIRCCompartment 
       ((∀ i : SIRCCompartment, ∀ t ∈ Set.Icc 0 T, ∀ x ∈ Set.Icc 0 1,
         mfgSIRCPDEResidual β μ ε γ δ σ m α i t x = 0) ∧
        (∀ i : SIRCCompartment, ∀ x ∈ Set.Icc 0 1, m i 0 x = m₀ i x) ∧
-       SatisfiesNeumannBC m T) := rfl
+       SatisfiesNeumannBC m T) := by rfl
 
 @[simp, grind =]
 theorem isMFGSIRCPDESolution_iff {T β μ ε γ δ : ℝ} {σ : SIRCCompartment → ℝ}
@@ -635,8 +635,8 @@ theorem IsMFGSIRCPDESolution.to_isFokkerPlanckSolution {T β μ ε γ δ σ₀ :
       (hasDerivAt_sum_sirc fun i ↦
         hasDerivAt_of_contDiff_one ((contDiff_slice_right (hm_reg i) t).of_le one_le_two) x).deriv
     rw [hd 0, hd 1]
-    exact ⟨Finset.sum_eq_zero fun i _ ↦ (hm.2.2 i t ht).1,
-      Finset.sum_eq_zero fun i _ ↦ (hm.2.2 i t ht).2⟩
+    exact ⟨Finset.sum_eq_zero fun i _ ↦ (hm.2.2 i t ht).1.deriv,
+      Finset.sum_eq_zero fun i _ ↦ (hm.2.2 i t ht).2.deriv⟩
 
 /-- Spatial mass balance identity: for integrable compartment densities on `[0, 1]`, the integral
 of the total population density equals the sum of the four compartment masses. -/
@@ -663,7 +663,7 @@ theorem IsMFGSIRCPDESolution.hasDerivAt_totalMass {T β μ ε γ δ t : ℝ}
   have hm_tot_reg : ContDiff ℝ 2
       (Function.uncurry fun s x ↦ ∑ i : SIRCCompartment, m i s x) := by
     have h : (Function.uncurry fun s x ↦ ∑ i : SIRCCompartment, m i s x) =
-        fun p : ℝ × ℝ ↦ ∑ i : SIRCCompartment, Function.uncurry (m i) p := rfl
+        fun p : ℝ × ℝ ↦ ∑ i : SIRCCompartment, Function.uncurry (m i) p := by rfl
     rw [h]
     exact ContDiff.sum fun i _ ↦ hm_reg i
   have hd := hasDerivAt_integral_of_contDiff_one (hm_tot_reg.of_le one_le_two) 0 1 t
@@ -716,7 +716,7 @@ theorem IsMFGSIRCPDESolution.hasDerivAt_totalMass {T β μ ε γ δ t : ℝ}
         (fun x _ ↦ hasDerivAt_of_contDiff_one hflux_reg x) hint2]
     obtain ⟨hm0, hm1⟩ := hm.2.2 i t ht
     obtain ⟨hα0, hα1⟩ := hα_bc i t ht
-    simp [hm0, hm1, hα0, hα1]
+    simp [hm0.deriv, hm1.deriv, hα0, hα1]
   have hzero : (∫ x in (0 : ℝ)..1, deriv (fun s ↦ ∑ i : SIRCCompartment, m i s x) t) = 0 := by
     have hcongr : (∫ x in (0 : ℝ)..1, deriv (fun s ↦ ∑ i : SIRCCompartment, m i s x) t) =
         ∫ x in (0 : ℝ)..1, ∑ i : SIRCCompartment,
@@ -774,7 +774,7 @@ theorem mfgCostFunctional_def (T : ℝ) (c₁ c₂ : SIRCCompartment → ℝ)
       (∫ t in (0 : ℝ)..T, ∫ x in (0 : ℝ)..1,
         ∑ i : SIRCCompartment,
           (strategyCostField i (α i t x) t x * m i t x + statePayment c₁ c₂ i t x (m i t x))) +
-        ∫ x in (0 : ℝ)..1, (m .I T x) ^ 2 / 2 := rfl
+        ∫ x in (0 : ℝ)..1, (m .I T x) ^ 2 / 2 := by rfl
 
 /-- Weak PDE residual `L_i(m, α, v)` for compartment `i`, obtained by testing the `i`-th
 MFG-SIRC equation against a smooth multiplier `v_i` and integrating by parts in time and space. -/
@@ -797,7 +797,7 @@ theorem weakResidual_def (T β μ ε γ δ : ℝ) (σ : SIRCCompartment → ℝ)
             α i t x * deriv (fun y ↦ v i t y) x) * m i t x) +
         (∫ t in (0 : ℝ)..T, ∫ x in (0 : ℝ)..1,
           (-sircReaction β μ ε γ δ (fun j ↦ m j t x) i) * v i t x) +
-        ∫ x in (0 : ℝ)..1, (v i T x * m i T x - v i 0 x * m₀ i x) := rfl
+        ∫ x in (0 : ℝ)..1, (v i T x * m i T x - v i 0 x * m₀ i x) := by rfl
 
 @[simp, grind =]
 theorem weakResidual_zero_test (T β μ ε γ δ : ℝ) (σ : SIRCCompartment → ℝ)
@@ -1056,8 +1056,8 @@ theorem weakResidual_eq_zero_of_isMFGSIRCPDESolution {T β μ ε γ δ : ℝ}
       ((continuous_deriv_of_contDiff_one hm_x).intervalIntegrable 0 1)
     obtain ⟨hm0, hm1⟩ := hm.2.2 i t ht
     obtain ⟨hv0, hv1⟩ := hv_bc i t ht
-    rw [hm0, hm1] at step1
-    rw [hv0, hv1] at step2
+    rw [hm0.deriv, hm1.deriv] at step1
+    rw [hv0.deriv, hv1.deriv] at step2
     have hcore : (∫ x in (0 : ℝ)..1, v i t x * deriv (deriv (fun y ↦ m i t y)) x) =
         ∫ x in (0 : ℝ)..1, deriv (deriv (fun y ↦ v i t y)) x * m i t x := by
       linarith

@@ -32,18 +32,18 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 /-!
 # DUM Aggregation Predicates, Functionals & Matrix Identities (`arXiv:2103.17029` §4, App. A)
 
-Formalization of Definition 4.1 (`\eqref{Z-0-3}`), `\eqref{Z-0-5}`, `\eqref{Z-50-2}`–`\eqref{Z-52}`,
-unitary skew-deviation identities (`\eqref{AA-7}`), Frobenius Euclidean bridges, and right-hand
+Formalization of Definition 4.1 (`Eq. (4.2)`), `Eq. (4.3)`, `Eq. (4.8)`–`Eq. (4.11)`,
+unitary skew-deviation identities (`Eq. (A.6)`), Frobenius Euclidean bridges, and right-hand
 derivative / norm inequalities shared across the homogeneous and heterogeneous DUM estimates in
 Ha–Kim–Park (*Existence and emergent dynamics of quadratically separable states to the Lohe tensor
 model*, `arXiv:2103.17029`, Sections 4.1–4.2 and Appendices A–B).
 
 ## Main declarations
 
-- **Predicates & functionals (`Def 4.1`, `\eqref{Z-0-5}`, `\eqref{Z-50-2}`–`\eqref{Z-52}`)**:
+- **Predicates & functionals (`Def 4.1`, `Eq. (4.3)`, `Eq. (4.8)`–`Eq. (4.11)`)**:
   `ExhibitsCompleteAggregation`, `TendsToPhaseLockedState`, `dmRel`, `dmSkewMat`, `dmInner`,
   `dmDiam`, `dmSkew`, `dmTotalAgg`, `dmDiff`, `dmSkewDiff`, `dmRelAgg`, `dmFreqDiam`.
-- **Algebraic identities & bounds (`\eqref{AA-7}`, `\eqref{Z-50-6}`)**:
+- **Algebraic identities & bounds (`Eq. (A.6)`, `Eq. (4.10)`)**:
   `norm_dmSkewMat_eq_norm_sub`, `norm_sq_dmSkewMat_eq`, `dmSkewMat_conjTranspose`,
   `dmSkewMat_add_conjTranspose`, `trace_dmSkewMat`, `norm_dmSkewMat_le_two_sqrt_card`,
   `dmDiam_le_two_sqrt_card`, `dmSkew_le_two_card`, `dmSkewDiff_le_sqrt_card_mul_dmDiff`.
@@ -54,8 +54,8 @@ model*, `arXiv:2103.17029`, Sections 4.1–4.2 and Appendices A–B).
 
 ## Source correspondence
 
-- `Def 4.1` (`ll. 694–709`), `\eqref{Z-0-5}` (`ll. 714–737`), `\eqref{Z-50-2}`–`\eqref{Z-52}`
-  (`ll. 831–863`), `\eqref{AA-7}` (`l. 1355`): definitions and identities in this module.
+- `Def 4.1` (`ll. 694–709`), `Eq. (4.3)` (`ll. 714–737`), `Eq. (4.8)`–`Eq. (4.11)`
+  (`ll. 831–863`), `Eq. (A.6)` (`l. 1355`): definitions and identities in this module.
 -/
 
 public section
@@ -102,7 +102,7 @@ theorem tendsToPhaseLockedState_iff [Fintype n] [Fintype m]
       (∃ Uinf : Matrix n n ℂ, Tendsto (fun t ↦ U t i * (U t j)ᴴ) atTop (nhds Uinf)) ∧
       (∃ Vinf : Matrix m m ℂ, Tendsto (fun t ↦ V t i * (V t j)ᴴ) atTop (nhds Vinf)) := Iff.rfl
 
-/-- Relative unitary product `X_{i j} = U_i U_jᴴ` (`\eqref{Z-0-5}`). -/
+/-- Relative unitary product `X_{i j} = U_i U_jᴴ` (`Eq. (4.3)`). -/
 @[expose] def dmRel [Fintype n] (U : Fin N → Matrix n n ℂ) (i j : Fin N) : Matrix n n ℂ :=
   U i * (U j)ᴴ
 
@@ -110,7 +110,7 @@ theorem tendsToPhaseLockedState_iff [Fintype n] [Fintype m]
 theorem dmRel_def [Fintype n] (U : Fin N → Matrix n n ℂ) (i j : Fin N) :
     dmRel U i j = U i * (U j)ᴴ := rfl
 
-/-- Skew-deviation matrix `S_{i j} = 1 - U_i U_jᴴ` (`\eqref{Z-0-5}`). -/
+/-- Skew-deviation matrix `S_{i j} = 1 - U_i U_jᴴ` (`Eq. (4.3)`). -/
 @[expose] def dmSkewMat [Fintype n] [DecidableEq n] (U : Fin N → Matrix n n ℂ) (i j : Fin N) :
     Matrix n n ℂ :=
   1 - U i * (U j)ᴴ
@@ -119,7 +119,7 @@ theorem dmRel_def [Fintype n] (U : Fin N → Matrix n n ℂ) (i j : Fin N) :
 theorem dmSkewMat_def [Fintype n] [DecidableEq n] (U : Fin N → Matrix n n ℂ) (i j : Fin N) :
     dmSkewMat U i j = 1 - U i * (U j)ᴴ := rfl
 
-/-- Pairwise Frobenius inner product `d_{i j} = ⟪U_i, U_j⟫_ℂ` (`\eqref{Z-0-5}`). -/
+/-- Pairwise Frobenius inner product `d_{i j} = ⟪U_i, U_j⟫_ℂ` (`Eq. (4.3)`). -/
 @[expose] noncomputable def dmInner [Fintype n] (U : Fin N → Matrix n n ℂ) (i j : Fin N) : ℂ :=
   ⟪U i, U j⟫_ℂ
 
@@ -127,7 +127,7 @@ theorem dmSkewMat_def [Fintype n] [DecidableEq n] (U : Fin N → Matrix n n ℂ)
 theorem dmInner_def [Fintype n] (U : Fin N → Matrix n n ℂ) (i j : Fin N) :
     dmInner U i j = ⟪U i, U j⟫_ℂ := rfl
 
-/-- Frobenius diameter `D(U) = max_{i, j} ‖U_i - U_j‖_F` (`\eqref{Z-0-5}`). -/
+/-- Frobenius diameter `D(U) = max_{i, j} ‖U_i - U_j‖_F` (`Eq. (4.3)`). -/
 @[expose] noncomputable def dmDiam [NeZero N] [Fintype n] (U : Fin N → Matrix n n ℂ) : ℝ :=
   Finset.univ.sup' Finset.univ_nonempty fun p : Fin N × Fin N ↦ ‖U p.1 - U p.2‖
 
@@ -136,7 +136,7 @@ theorem dmDiam_def [NeZero N] [Fintype n] (U : Fin N → Matrix n n ℂ) :
     dmDiam U = Finset.univ.sup' Finset.univ_nonempty fun p : Fin N × Fin N ↦ ‖U p.1 - U p.2‖ :=
   rfl
 
-/-- Inner-product defect diameter `S(U) = max_{i, j} ‖|n| - ⟪U_i, U_j⟫_ℂ‖` (`\eqref{Z-0-5}`). -/
+/-- Inner-product defect diameter `S(U) = max_{i, j} ‖|n| - ⟪U_i, U_j⟫_ℂ‖` (`Eq. (4.3)`). -/
 @[expose] noncomputable def dmSkew [NeZero N] [Fintype n] (U : Fin N → Matrix n n ℂ) : ℝ :=
   Finset.univ.sup' Finset.univ_nonempty fun p : Fin N × Fin N ↦
     ‖(Fintype.card n : ℂ) - ⟪U p.1, U p.2⟫_ℂ‖
@@ -157,7 +157,7 @@ theorem dmTotalAgg_def [NeZero N] [Fintype n] [Fintype m]
     dmTotalAgg U V = dmDiam U + dmDiam V + dmSkew U + dmSkew V := rfl
 
 /-- Two-solution relative diameter `d(U, Ũ) = max_{i, j} ‖U_i U_jᴴ - Ũ_i Ũ_jᴴ‖_F`
-(`\eqref{Z-50-2}`). -/
+(`Eq. (4.8)`). -/
 @[expose] noncomputable def dmDiff [NeZero N] [Fintype n]
     (U Utilde : Fin N → Matrix n n ℂ) : ℝ :=
   Finset.univ.sup' Finset.univ_nonempty fun p : Fin N × Fin N ↦
@@ -169,7 +169,7 @@ theorem dmDiff_def [NeZero N] [Fintype n] (U Utilde : Fin N → Matrix n n ℂ) 
       ‖U p.1 * (U p.2)ᴴ - Utilde p.1 * (Utilde p.2)ᴴ‖ := rfl
 
 /-- Two-solution inner-product difference `S(U, Ũ) = max_{i, j} ‖⟪U_i, U_j⟫_ℂ - ⟪Ũ_i, Ũ_j⟫_ℂ‖`
-(`\eqref{Z-50-6}`). -/
+(`Eq. (4.10)`). -/
 @[expose] noncomputable def dmSkewDiff [NeZero N] [Fintype n]
     (U Utilde : Fin N → Matrix n n ℂ) : ℝ :=
   Finset.univ.sup' Finset.univ_nonempty fun p : Fin N × Fin N ↦
@@ -181,7 +181,7 @@ theorem dmSkewDiff_def [NeZero N] [Fintype n] (U Utilde : Fin N → Matrix n n �
       ‖⟪U p.1, U p.2⟫_ℂ - ⟪Utilde p.1, Utilde p.2⟫_ℂ‖ := rfl
 
 /-- Combined two-solution aggregation functional
-`F = d(U, Ũ) + d(V, Ṽ) + S(U, Ũ) + S(V, Ṽ)` (`\eqref{Z-52}`). -/
+`F = d(U, Ũ) + d(V, Ṽ) + S(U, Ũ) + S(V, Ṽ)` (`Eq. (4.11)`). -/
 @[expose] noncomputable def dmRelAgg [NeZero N] [Fintype n] [Fintype m]
     (U Utilde : Fin N → Matrix n n ℂ) (V Vtilde : Fin N → Matrix m m ℂ) : ℝ :=
   dmDiff U Utilde + dmDiff V Vtilde + dmSkewDiff U Utilde + dmSkewDiff V Vtilde
@@ -192,7 +192,9 @@ theorem dmRelAgg_def [NeZero N] [Fintype n] [Fintype m]
     dmRelAgg U Utilde V Vtilde =
       dmDiff U Utilde + dmDiff V Vtilde + dmSkewDiff U Utilde + dmSkewDiff V Vtilde := rfl
 
-/-- Natural-frequency Frobenius diameter `D_F(H) = max_{i, j} ‖H_i - H_j‖_F`. -/
+/-- Natural-frequency Frobenius diameter `D_F(H) = max_{i, j} ‖H_i - H_j‖_F`, interpreting the
+undefined `‖·‖_∞` notation in `main.tex:873, 1705` as the Frobenius norm from `main.tex:137` so that
+the Frobenius Cauchy–Schwarz bound `|I_{52}| ≤ D_F(H) d(U, Ũ)` (`main.tex:1709`) holds. -/
 @[expose] noncomputable def dmFreqDiam [NeZero N] [Fintype n] (H : Fin N → Matrix n n ℂ) : ℝ :=
   Finset.univ.sup' Finset.univ_nonempty fun p : Fin N × Fin N ↦ ‖H p.1 - H p.2‖
 
@@ -203,7 +205,7 @@ theorem dmFreqDiam_def [NeZero N] [Fintype n] (H : Fin N → Matrix n n ℂ) :
 
 end Definitions
 
-/-! ### 2. Unitary Skew-Deviation Identities (`\eqref{AA-7}`) and Norm Bounds -/
+/-! ### 2. Unitary Skew-Deviation Identities (`Eq. (A.6)`) and Norm Bounds -/
 
 section UnitaryIdentities
 
@@ -234,7 +236,7 @@ theorem norm_dmSkewMat_eq_norm_sub {U : Fin N → Matrix n n ℂ}
       unitary_conjTranspose_mul (hU j), Matrix.mul_one]
   rw [← Matrix.frobenius_norm_mul_unitary (dmSkewMat U i j) ⟨U j, hU j⟩, h1, norm_sub_rev]
 
-/-- `‖S_{i j}‖_F ^ 2 = 2 * Re (|n| - ⟪U_i, U_j⟫_ℂ)` (`\eqref{Z-0-5}`). -/
+/-- `‖S_{i j}‖_F ^ 2 = 2 * Re (|n| - ⟪U_i, U_j⟫_ℂ)` (`Eq. (4.3)`). -/
 theorem norm_sq_dmSkewMat_eq {U : Fin N → Matrix n n ℂ}
     (hU : ∀ j, U j ∈ Matrix.unitaryGroup n ℂ) (i j : Fin N) :
     ‖dmSkewMat U i j‖ ^ 2 = 2 * ((Fintype.card n : ℂ) - ⟪U i, U j⟫_ℂ).re := by
@@ -264,13 +266,13 @@ theorem norm_sq_dmSkewMat_eq {U : Fin N → Matrix n n ℂ}
     hi, hj, hsym] at hre ⊢
   linarith
 
-/-- `S_{i j}ᴴ = S_{j i}` (`\eqref{AA-7}`). -/
+/-- `S_{i j}ᴴ = S_{j i}` (`Eq. (A.6)`). -/
 theorem dmSkewMat_conjTranspose (U : Fin N → Matrix n n ℂ) (i j : Fin N) :
     (dmSkewMat U i j)ᴴ = dmSkewMat U j i := by
   simp only [dmSkewMat_def, Matrix.conjTranspose_sub, Matrix.conjTranspose_one,
     Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose]
 
-/-- `S_{i j} + S_{j i} = S_{i j} * S_{j i}` (`\eqref{AA-7}`). -/
+/-- `S_{i j} + S_{j i} = S_{i j} * S_{j i}` (`Eq. (A.6)`). -/
 theorem dmSkewMat_add_conjTranspose {U : Fin N → Matrix n n ℂ}
     (hU : ∀ j, U j ∈ Matrix.unitaryGroup n ℂ) (i j : Fin N) :
     dmSkewMat U i j + dmSkewMat U j i = dmSkewMat U i j * dmSkewMat U j i := by

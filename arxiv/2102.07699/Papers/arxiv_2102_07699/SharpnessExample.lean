@@ -19,9 +19,9 @@ public import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.MeasureTheory.Integral.Pi
 
 /-!
-# Section 1.2 Scaled Bernoulli Sharpness Family and Joint Non-Vacuity
+# Section 1.3 Scaled Bernoulli Sharpness Family and Joint Non-Vacuity
 
-This module formalizes the scaled Bernoulli sharpness family from Section 1.2 of Michelen and
+This module formalizes the scaled Bernoulli sharpness family from Section 1.3 of Michelen and
 Sahasrabudhe (`arXiv:2102.07699`, *Discrete Analysis* 2022:13) and proves joint non-vacuity of the
 main theorems on the intended domain under standard Lean axioms:
 
@@ -30,35 +30,35 @@ $$X = k \sum_{j=1}^m X_j, \qquad X_j \stackrel{\text{i.i.d.}}{\sim} \mathrm{Bern
 
 ## Main declarations
 
-* `Papers.«arxiv-2102.07699».bernoulliBoolMeasure`,
-  `Papers.«arxiv-2102.07699».bernoulliBoolMeasure_def`,
-  `Papers.«arxiv-2102.07699».sharpnessMeasure`,
-  `Papers.«arxiv-2102.07699».sharpnessMeasure_def`,
-  `Papers.«arxiv-2102.07699».sharpnessCoord`,
-  `Papers.«arxiv-2102.07699».sharpnessCoord_def`,
-  `Papers.«arxiv-2102.07699».sharpnessRV`,
-  `Papers.«arxiv-2102.07699».sharpnessRV_def`, and
-  `Papers.«arxiv-2102.07699».sharpnessRV_le` — the scaled Bernoulli sharpness random variable on
+* `Papers.arxiv_2102_07699.bernoulliBoolMeasure`,
+  `Papers.arxiv_2102_07699.bernoulliBoolMeasure_def`,
+  `Papers.arxiv_2102_07699.sharpnessMeasure`,
+  `Papers.arxiv_2102_07699.sharpnessMeasure_def`,
+  `Papers.arxiv_2102_07699.sharpnessCoord`,
+  `Papers.arxiv_2102_07699.sharpnessCoord_def`,
+  `Papers.arxiv_2102_07699.sharpnessRV`,
+  `Papers.arxiv_2102_07699.sharpnessRV_def`, and
+  `Papers.arxiv_2102_07699.sharpnessRV_le` — the scaled Bernoulli sharpness random variable on
   the product probability space `Fin m → Bool`.
-* `Papers.«arxiv-2102.07699».sharpness_prob_zero`,
-  `Papers.«arxiv-2102.07699».sharpness_prob_top`, and
-  `Papers.«arxiv-2102.07699».sharpness_pgf_eq_pow` — endpoint probabilities and exact PGF
+* `Papers.arxiv_2102_07699.sharpness_prob_zero`,
+  `Papers.arxiv_2102_07699.sharpness_prob_top`, and
+  `Papers.arxiv_2102_07699.sharpness_pgf_eq_pow` — endpoint probabilities and exact PGF
   factorization $f_X(z) = (p z^k + 1 - p)^m$.
-* `Papers.«arxiv-2102.07699».sharpness_roots_mem` — exact modulus $\|\zeta\| = R$ and angular
+* `Papers.arxiv_2102_07699.sharpness_roots_mem` — exact modulus $\|\zeta\| = R$ and angular
   bound $|\arg(\zeta)| \geq \pi / k$ for all complex roots of $f_X$.
-* `Papers.«arxiv-2102.07699».sharpness_variance_bounds` — exact variance and two-sided
+* `Papers.arxiv_2102_07699.sharpness_variance_bounds` — exact variance and two-sided
   $\Theta(\delta^{-1} R^{-\pi/\delta} n)$ bounds.
-* `Papers.«arxiv-2102.07699».sharpness_max_prob_bounds` — two-sided
+* `Papers.arxiv_2102_07699.sharpness_max_prob_bounds` — two-sided
   $\Theta(\delta^{-1/2} R^{\pi/(2\delta)} n^{-1/2})$ bounds on $\max_y \mathbb{P}(X = y)$
   when $(n / k) R^{-k} \geq 1$.
-* `Papers.«arxiv-2102.07699».sharpness_satisfies_main_theorems` — joint non-vacuity witness for
+* `Papers.arxiv_2102_07699.sharpness_satisfies_main_theorems` — joint non-vacuity witness for
   `thm_Var_lower_bound`, `cor_Gauss_flux`, and `cor_LwO`.
 
 ## Source correspondence
 
-Formalizes the sharpness construction and displays in Section 1.2 (`\label{subsec:discuss}`) of
-Michelen and Sahasrabudhe, *Anti-concentration of random variables from zero-free regions*,
-`arXiv:2102.07699` (*Discrete Analysis* 2022:13, `DOI: 10.19086/da.38590`).
+Formalizes the sharpness construction and displays in Section 1.3 of Michelen and Sahasrabudhe,
+*Anti-concentration of random variables from zero-free regions*, `arXiv:2102.07699`
+(*Discrete Analysis* 2022:13, `DOI: 10.19086/da.38590`).
 
 ## Formalization notes
 
@@ -1013,7 +1013,7 @@ private lemma sharpness_max_prob_upper_mode {m : ℕ} (hm : 1 ≤ m) {p Rk : ℝ
     linarith
 
 /-- Two-sided $\Theta(\delta^{-1/2} R^{\pi/(2\delta)} n^{-1/2})$ bounds for the maximum point
-probability $\max_y \mathbb{P}(X = y)$ of the Section 1.2 scaled Bernoulli sharpness family
+probability $\max_y \mathbb{P}(X = y)$ of the Section 1.3 scaled Bernoulli sharpness family
 $X = k \sum_{j=1}^m X_j$ whenever $(n / k) R^{-k} \geq 1$ (i.e. $R^k \leq m$). -/
 theorem sharpness_max_prob_bounds {k m : ℕ} (hk : 3 ≤ k) {R : ℝ} (hR1 : 1 ≤ R)
     (hmR : R ^ k ≤ (m : ℝ)) :

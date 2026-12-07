@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2101.00966"
     source_category: "arxiv"
     arxiv: "2101.00966"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2020-12-30"
     updated_date: "2021-03-20"
     doi: "10.1007/s00332-021-09696-3"

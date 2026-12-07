@@ -1,7 +1,9 @@
 # `arxiv-2105.00355`: On fractional semidiscrete Dirac operators of Lévy-Leblond type
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization of Nelson Faustino, *On fractional semidiscrete Dirac operators of
-Lévy-Leblond type* (`arXiv:2105.00355v1`, DOI `10.1002/mana.202100234`), proved entirely under
+Lévy-Leblond type* (`arXiv:2105.00355v2`, DOI `10.1002/mana.202100234`), proved entirely under
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero external megatheorems
 and zero `sorry`s.
 
@@ -10,7 +12,7 @@ and zero `sorry`s.
 - **Title**: *On fractional semidiscrete Dirac operators of Lévy-Leblond type*
 - **Author(s)**: Nelson Faustino
 - **Copyright**: Copyright © 2021 Nelson Faustino (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.00355 (`arXiv:2105.00355v1`); DOI: https://doi.org/10.1002/mana.202100234; *Mathematische Nachrichten* (Wiley)
+- **Source**: https://arxiv.org/abs/2105.00355 (`arXiv:2105.00355v2`); DOI: https://doi.org/10.1002/mana.202100234; *Mathematische Nachrichten* (Wiley)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -22,7 +24,7 @@ and zero `sorry`s.
   Fourier/Clifford/semigroup constructions, and the structural content of Figures 1–3 are
   formalized on canonical `Mathlib`/`TauCeti`/`PaperLib` carriers (`CliffordAlgebra`, `Lp`,
   `EuclideanSpace`, `AddSubgroup`, `ContinuousLinearMap`, `Complex.besselI`, `Lattice.heatKernel`).
-- **Discrepancies & repairs**: Six local mathematical discrepancies in `arXiv:2105.00355v1` are
+- **Discrepancies & repairs**: Six local mathematical discrepancies in `arXiv:2105.00355v2` are
   documented in [Formalization Notes](#formalization-notes), each accompanied by a formal counterexample and a sharp
   repaired theorem proved under standard Lean axioms. In particular, Theorems 4.1 and 4.2 hold
   unconditionally for every spatial dimension $n \ge 2$ (`semigroupCauchySolver_of_two_le`,
@@ -34,8 +36,7 @@ and zero `sorry`s.
 
 ## Module Architecture
 
-Umbrella entry point: `Papers/arxiv_2105_00355.lean` (re-exporting all 17 modules in
-`namespace Papers.arxiv_2105_00355`).
+All 17 modules live under `Papers/arxiv_2105_00355/` in `namespace Papers.arxiv_2105_00355`.
 
 | Module | Paper Section | Key Contents |
 | --- | --- | --- |
@@ -77,14 +78,14 @@ Umbrella entry point: `Papers/arxiv_2105_00355.lean` (re-exporting all 17 module
 ## Formalization Notes
 
 This document records factual mathematical discrepancies identified in the compiled source
-`LevyLeblond_Preprint.tex` (`arXiv:2105.00355v1`, Nelson Faustino,
+`LevyLeblond_Preprint.tex` (`arXiv:2105.00355v2`, Nelson Faustino,
 *On fractional semidiscrete Dirac operators of Lévy-Leblond type*), together with formal
 counterexamples and repaired theorems proved under standard Lean axioms in
 `namespace Papers.arxiv_2105_00355`.
 
 ### 1. Clifford Hilbert norm formula (Section 2.1, `LevyLeblond_Preprint.tex:326-327`)
 
-- **Compiled claim**: In Section 2.1 (`LevyLeblond_Preprint.tex:326-327`, `arXiv:2105.00355v1`),
+- **Compiled claim**: In Section 2.1 (`LevyLeblond_Preprint.tex:326-327`, `arXiv:2105.00355v2`),
   the paper states that $\mathbf{a}^\dagger \mathbf{a} = \mathbf{a}\mathbf{a}^\dagger$ is a
   non-negative real number for every $\mathbf{a} \in \mathbb{C} \otimes \mathcal{C}\ell_{n+1,n+1}$
   and sets $\|\mathbf{a}\| := \sqrt{\mathbf{a}^\dagger \mathbf{a}}$.
@@ -104,7 +105,7 @@ counterexamples and repaired theorems proved under standard Lean axioms in
   1. Line 392 writes the duality identity as $\langle \Psi \star_h \Phi, g \rangle_h =
      \langle \Psi, \widetilde{\Phi} \star_h g \rangle_h$ under eq. `discreteConvolution`
      ($(\Psi \star_h \Phi)(x) = \sum_{y \in h\mathbb{Z}^n} h^n \Phi(y)\Psi(x - y)$).
-  2. Lines 396–403 write $\mathcal{F}_h[\Psi \star_h \Phi](\xi) =
+  2. Lines 396–403 write $\mathcal{F}_h[\Psi \star_h \Phi]{}(\xi) =
      (\mathcal{F}_h \Psi)(\xi)\,(\mathcal{F}_h \Phi)(\xi)$ on $Q_h$ (and write
      $\langle \cdot, \cdot \rangle_h$ in place of $\langle \cdot, \cdot \rangle_{Q_h}$ at line
      401).
@@ -122,7 +123,7 @@ counterexamples and repaired theorems proved under standard Lean axioms in
      = \langle \Psi, g \star_h \widetilde{\Phi} \rangle_h$
      (`Papers.arxiv_2105_00355.lpInner_discreteConv_left`).
   2. With the normalization $h^n / (2\pi)^{n/2}$ of eq. `discreteFh`, the exact identity is
-     $\mathcal{F}_h[\Psi \star_h \Phi](\xi) = (2\pi)^{n/2}(\mathcal{F}_h \Phi)(\xi)\,
+     $\mathcal{F}_h[\Psi \star_h \Phi]{}(\xi) = (2\pi)^{n/2}(\mathcal{F}_h \Phi)(\xi)\,
      (\mathcal{F}_h \Psi)(\xi)$ (`Papers.arxiv_2105_00355.discreteFourier_discreteConv`); for
      scalar-valued kernels in $\mathbb{C} \cdot 1$, the factors commute
      (`Papers.arxiv_2105_00355.discreteFourier_discreteConv_of_mem_range_algebraMap`).
@@ -166,7 +167,7 @@ counterexamples and repaired theorems proved under standard Lean axioms in
 ### 4. Half-range integral in the modified Bessel representation (Section 4.1, `LevyLeblond_Preprint.tex:707`)
 
 - **Compiled claim**: Equation `ModifiedBessel` (`LevyLeblond_Preprint.tex:707`,
-  `arXiv:2105.00355v1`) writes $I_k(z) = \frac{1}{\pi}\int_0^\pi e^{z\cos\omega}
+  `arXiv:2105.00355v2`) writes $I_k(z) = \frac{1}{\pi}\int_0^\pi e^{z\cos\omega}
   e^{-ik\omega}\,d\omega$, replacing $\cos(k\omega)$ with $e^{-ik\omega}$ on the half-interval
   $[0, \pi]$.
 - **Counterexample**: `Papers.arxiv_2105_00355.modifiedBessel_eq_counterexample`
@@ -213,7 +214,7 @@ counterexamples and repaired theorems proved under standard Lean axioms in
 
 ### 6. Schwartz preservation of the inverse fractional Laplacian $(-\Delta_h)^{-\sigma}$ (Section 5.1, `LevyLeblond_Preprint.tex:994`)
 
-- **Compiled claim**: Section 5.1 (`LevyLeblond_Preprint.tex:994`, `arXiv:2105.00355v1`) asserts
+- **Compiled claim**: Section 5.1 (`LevyLeblond_Preprint.tex:994`, `arXiv:2105.00355v2`) asserts
   that $(-\Delta_h)^{-\sigma}$ maps $\mathcal{S}(h\mathbb{Z}^n; \mathbb{C}\otimes
   \mathcal{C}\ell_{n,n})$ into itself for every $0 < \sigma < 1/2$.
 - **Counterexample**: `Papers.arxiv_2105_00355.fractionalLaplacian_neg_not_rapidDecay_counterexample`

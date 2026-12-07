@@ -1,24 +1,26 @@
 # Identification of Linear Systems with Multiplicative Noise from Multiple Trajectory Data
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization of:
 
 > **Yu Xing, Benjamin Gravell, Xingkang He, Karl Henrik Johansson, and Tyler Summers**,
 > *Identification of Linear Systems with Multiplicative Noise from Multiple Trajectory Data*,
-> [arXiv:2106.16078v1](https://arxiv.org/abs/2106.16078) (`eess.SY` / `cs.SY` / `math.OC`, June 2021; `arxiv.tex`).
+> [arXiv:2106.16078v3](https://arxiv.org/abs/2106.16078) (`eess.SY` / `cs.SY` / `math.OC`, June 2021; `arxiv.tex`).
 
 ## Source & Attribution
 
 - **Title:** Identification of Linear Systems with Multiplicative Noise from Multiple Trajectory Data
 - **Authors:** Yu Xing, Benjamin Gravell, Xingkang He, Karl Henrik Johansson, Tyler Summers
 - **Copyright:** © 2021 the author(s)
-- **Source:** [https://arxiv.org/abs/2106.16078](https://arxiv.org/abs/2106.16078) (`arXiv:2106.16078v1`)
+- **Source:** [https://arxiv.org/abs/2106.16078](https://arxiv.org/abs/2106.16078) (`arXiv:2106.16078v3`)
 - **License:** Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), full legal code at [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Warranty Disclaimer (CC BY 4.0 § 5):** Provided on an "as-is" and "as-available" basis without representations or warranties of any kind, express or implied.
-- **Adaptation Notice:** This formalization is an AI-generated Lean 4 adaptation of the mathematical definitions, lemmas, propositions, theorems, corollaries, examples, and proofs in `arXiv:2106.16078v1`. No endorsement by the original authors is implied.
+- **Adaptation Notice:** This formalization is an AI-generated Lean 4 adaptation of the mathematical definitions, lemmas, propositions, theorems, corollaries, examples, and proofs in `arXiv:2106.16078v3`. No endorsement by the original authors is implied.
 
 ## Formalization Notes
 
-Every compiled numbered definition, assumption, lemma, proposition, theorem, corollary, algorithm, and example in `arxiv.tex` is formalized in `namespace Papers.arxiv_2106_16078` using canonical `Mathlib` and `PaperLib` carriers under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). During complete proof verification, three verbatim sub-claims in `arXiv:2106.16078v1` were formally refuted via explicit zero-`sorry` counterexamples alongside proved repairs, and five additional source adjustments and minor corrections were incorporated to ensure complete soundness of all downstream results:
+Every compiled numbered definition, assumption, lemma, proposition, theorem, corollary, algorithm, and example in `arxiv.tex` is formalized in `namespace Papers.arxiv_2106_16078` using canonical `Mathlib` and `PaperLib` carriers under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). During complete proof verification, three verbatim sub-claims in `arXiv:2106.16078v3` were formally refuted via explicit zero-`sorry` counterexamples alongside proved repairs, and five additional source adjustments and minor corrections were incorporated to ensure complete soundness of all downstream results:
 
 1. **Proposition 1 (`thm:identifiability`, `arxiv.tex:382, 434`) — minor dimensional notation typo**:
    In Remark 1 and the preamble to Proposition 2, `arxiv.tex` writes $\tilde{\Sigma}_B' = P_2 \Sigma_B' Q_2$ instead of the dimensionally consistent $\tilde{\Sigma}_B' = P_1 \Sigma_B' Q_2$ defined in Section 3.1. The formalization uses the consistent definition $P_1 \Sigma_B' Q_2$ throughout [`MomentDynamics.lean`](Papers/arxiv_2106_16078/MomentDynamics.lean) and [`CovarianceIdentifiability.lean`](Papers/arxiv_2106_16078/CovarianceIdentifiability.lean).

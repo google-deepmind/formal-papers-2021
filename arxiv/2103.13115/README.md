@@ -1,5 +1,7 @@
 # A Relaxed-Inertial Forward-Backward-Forward Algorithm for Stochastic Generalized Nash Equilibrium Seeking
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Shisheng Cui, Barbara Franci, Sergio Grammatico, Uday V. Shanbhag, and Mathias Staudigl**, *"A relaxed-inertial forward-backward-forward algorithm for Stochastic Generalized Nash equilibrium seeking"*, `arXiv:2103.13115v1` (`Fast-main_v8.tex`).
 
 ## Formalization Notes

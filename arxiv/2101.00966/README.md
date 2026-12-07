@@ -1,4 +1,6 @@
-# Formalization of `arXiv:2101.00966v1`
+# Formalization of `arXiv:2101.00966v2`
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Formalization in Lean 4 (`v4.36.0`) of Joseph Klobusicky, *"Markov models of coarsening in two-dimensional foams with edge rupture"*.
 
@@ -7,7 +9,7 @@ Formalization in Lean 4 (`v4.36.0`) of Joseph Klobusicky, *"Markov models of coa
 - **Title**: *Markov models of coarsening in two-dimensional foams with edge rupture*
 - **Author(s)**: Joseph Klobusicky
 - **Copyright**: Copyright © 2020 Joseph Klobusicky (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.00966 (`arXiv:2101.00966v1`); DOI: https://doi.org/10.1007/s00332-021-09696-3; arXiv cond-mat.stat-mech (2020)
+- **Source**: https://arxiv.org/abs/2101.00966 (`arXiv:2101.00966v2`); DOI: https://doi.org/10.1007/s00332-021-09696-3; arXiv cond-mat.stat-mech (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and accompanying [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -17,7 +19,7 @@ Formalization in Lean 4 (`v4.36.0`) of Joseph Klobusicky, *"Markov models of coa
 All Lean 4 theorems in [`Papers/arxiv_2101_00966.lean`](Papers/arxiv_2101_00966/) and the 17 leaf modules under `Papers/arxiv_2101_00966/` compile with zero `sorry`s strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero extra axioms.
 
 - **Formalized mathematical content**: Definitions 1–7, Lemmas 1–3, Theorem 1 (combinatorial and topological realizability closure under edge rupture), the network Markov chain and its pathwise conservation laws (§2.3), the mean-field Markov chain on `ℓ₁(ℕ)` (§3), the càdlàg scaled densities (Eq. (18)), kinetic equations, moment sums, Smoluchowski second-moment blowup solution, and foam second-moment formula (§4), the normalized density and gelation fraction definitions (§5), and Appendix A's bridge/isthmus lemmas, 13-configuration / 12-reaction enumeration, and isthmus-neighbor left-loop transformation.
-- **Statement discrepancies & repairs**: Six printed discrepancies in `manuscript.tex` (`arXiv:2101.00966v1`) are formally refuted under standard Lean axioms in [`ErrataCounterexamples.lean`](Papers/arxiv_2101_00966/ErrataCounterexamples.lean) and repaired cleanly in [`CombinatorialFoam.lean`](Papers/arxiv_2101_00966/CombinatorialFoam.lean), [`EdgeRuptureReactions.lean`](Papers/arxiv_2101_00966/EdgeRuptureReactions.lean), and [`KineticEquations.lean`](Papers/arxiv_2101_00966/KineticEquations.lean); see [Formalization Notes](#formalization-notes).
+- **Statement discrepancies & repairs**: Six printed discrepancies in `manuscript.tex` (`arXiv:2101.00966v2`) are formally refuted under standard Lean axioms in [`ErrataCounterexamples.lean`](Papers/arxiv_2101_00966/ErrataCounterexamples.lean) and repaired cleanly in [`CombinatorialFoam.lean`](Papers/arxiv_2101_00966/CombinatorialFoam.lean), [`EdgeRuptureReactions.lean`](Papers/arxiv_2101_00966/EdgeRuptureReactions.lean), and [`KineticEquations.lean`](Papers/arxiv_2101_00966/KineticEquations.lean); see [Formalization Notes](#formalization-notes).
 - **Numerical experiments & heuristics**: Section 5's Monte Carlo and Python `voronoi` numerical simulations (Figures 7–11) are empirical simulations outside theorem-proving scope, while all mathematical observables defined in §5 (`scaledDensity`, `normalizedDensity`, `gelFractionMeanField`, `gelFractionFoam`) and their bounds are formalized. Formal proofs of topological realizability in `EdgeRupture*` perform the geometric surgery directly on `Mathlib`, `TauCeti`, and `PaperLib` planar-map and polygonal-path carriers without assuming external Tutte or Kuratowski axioms, and Section 4's heuristic hydrodynamic limit (`N → ∞`) and conjectured finite-time blowup of $m_2(t)$ remain unproved conjectures in the paper itself and are treated faithfully as such.
 
 ## Module Map
@@ -53,7 +55,7 @@ lake exe axioms --module Papers.arxiv_2101_00966
 
 ## Formalization Notes
 
-The notes below record source statement discrepancies identified while formalizing Joseph Klobusicky, *"Markov models of coarsening in two-dimensional foams with edge rupture"* (`arXiv:2101.00966v1`, `manuscript.tex`). Each item below is refuted under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) on genuine canonical carriers in [`ErrataCounterexamples.lean`](Papers/arxiv_2101_00966/ErrataCounterexamples.lean) and repaired in the main modules.
+The notes below record source statement discrepancies identified while formalizing Joseph Klobusicky, *"Markov models of coarsening in two-dimensional foams with edge rupture"* (`arXiv:2101.00966v2`, `manuscript.tex`). Each item below is refuted under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) on genuine canonical carriers in [`ErrataCounterexamples.lean`](Papers/arxiv_2101_00966/ErrataCounterexamples.lean) and repaired in the main modules.
 
 ### Formally Refuted and Repaired Statement Discrepancies
 

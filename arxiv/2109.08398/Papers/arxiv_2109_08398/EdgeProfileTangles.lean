@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Reinhard Diestel, Christian Elbracht, Joshua Erde, and Maximilian Teegen,
-"Duality and tangles of set separations", arXiv:2109.08398 (arXiv:2109.08398v1),
+"Duality and tangles of set separations", arXiv:2109.08398 (arXiv:2109.08398v2),
 https://arxiv.org/abs/2109.08398. Original paper copyright (c) 2021 the author(s),
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -18,11 +18,11 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# Edge-to-Vertex and Vertex-to-Edge Regular Profile Transfers (`arXiv:2109.08398v1`, Section 4.3)
+# Edge-to-Vertex and Vertex-to-Edge Regular Profile Transfers (`arXiv:2109.08398v2`, Section 4.3)
 
 Formalizes the regular-profile counterparts of `prop:edges_to_vtx` and `prop:vtx_to_edges` in
 Section 4.3 (`sec:generalisations`) of Diestel, Elbracht, Erde, and Teegen (*Duality and tangles
-of set separations*, `arXiv:2109.08398v1`) under standard Lean axioms.
+of set separations*, `arXiv:2109.08398v2`) under standard Lean axioms.
 
 ## Main declarations
 
@@ -41,7 +41,7 @@ of set separations*, `arXiv:2109.08398v1`) under standard Lean axioms.
 
 ## Source correspondence
 
-- `DualityASS.tex` (`arXiv:2109.08398v1`, Section 4.3):
+- `DualityASS.tex` (`arXiv:2109.08398v2`, Section 4.3):
   - ``: `isRegularProfile_edgeTangleLeft`,
     `isRegularProfile_edgeTangleRight`, `sharpness_edges_to_vtx_profiles_isolated_fails`.
   - ``: `isRegularProfile_leftTangleEdge`,

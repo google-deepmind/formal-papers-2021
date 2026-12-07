@@ -26,11 +26,11 @@ import Mathlib.Tactic.Ring
 # Zero-Row Full Rank and Bordered Surjectivity for 2D Stencil Operators
 
 This module establishes the general five-point stencil row-full-rank theorem on the zero-row index
-set `R⁰ = zeroRowSet (paramJac2D φ)`, the bordered linear-map surjectivity helpers used in Theorem
-3.15 (`\label{sec3:thm-0-is-regular-value}`) and Section 3.2.2, and the spectral construction of
-singular zero-row parameter witnesses outside the positive orthant for Xuping Zhang and Haimei Huo,
-*Homotopy Methods for Eigenvector-Dependent Nonlinear Eigenvalue Problems* (`arXiv:2101.09043v1`),
-under standard Lean axioms.
+set `R⁰ = zeroRowSet (paramJac2D φ)`, the bordered linear-map surjectivity helpers used in
+Theorem 3.15 and Section 3.2.2, and the spectral construction of singular zero-row parameter
+witnesses outside the positive orthant for Xuping Zhang and Haimei Huo, *Homotopy Methods for
+Eigenvector-Dependent Nonlinear Eigenvalue Problems* (`arXiv:2101.09043v1`), under standard Lean
+axioms.
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ under standard Lean axioms.
 ## Source correspondence
 
 * `nonlinear_eigenvalue_problem.tex`:
-  * `\label{sec3:thm-0-is-regular-value}` (Theorem 3.15 proof, Step 1 row full rank of
+  * Theorem 3.15 proof (`nonlinear_eigenvalue_problem.tex:1199-1277`, Step 1 row full rank of
     `M(R⁰, :)`, Step 2 bordered Jacobian surjectivity, and positive-orthant counterexample):
     `IsStencilOp.linearIndependent_zeroRows`, `surjective_dotProduct_rows_of_linearIndependent`,
     `surjective_bordered_zeroRows`, `exists_cex_col0_dependent_tridiagParam2D`
@@ -60,7 +60,7 @@ the Lemma 3.12(v) and Theorem 3.15 / Section 3.2.2 formalization notes
 (`exists_cex_col0_dependent_tridiagParam2D`).
 -/
 
-@[expose] public section
+public section
 
 open Function Matrix Module Set
 open scoped BigOperators

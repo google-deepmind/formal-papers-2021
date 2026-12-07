@@ -23,7 +23,7 @@ import Mathlib.Data.List.ChainOfFn
 # Directed Bonds, Circuits, and Periodic Orbits
 
 Core combinatorial objects from Section 2 of Engelthaler, Hellerman, and Hudgins
-(`arXiv:2107.13051v1`) built on `Digraph` and `Digraph.twoArcCirculant`:
+(`arXiv:2107.13051v2`) built on `Digraph` and `Digraph.twoArcCirculant`:
 
 - `Bond`: directed edges `(origin, term)` of a digraph `D`, bridged to `D.arcSet`, with `Bond.arc`
   on `ZMod n`.
@@ -46,7 +46,7 @@ All proofs hold under standard Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2107.13051` (`arXiv:2107.13051v1`, Section 2, lines 141–293, Figure
+- `arXiv:2107.13051` (`arXiv:2107.13051v2`, Section 2, lines 141–293, Figure
   `\label{fig:graph1}`): directed bonds, arcs, circuits, periodic orbits, primitivity, walk sums,
   and vertex passing.
 

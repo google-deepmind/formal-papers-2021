@@ -6,7 +6,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhenan Fan, Huang Fang, Michael P.
-   Friedlander, "Cardinality-constrained structured data-fitting problems", arXiv:2107.11373v1
+   Friedlander, "Cardinality-constrained structured data-fitting problems", arXiv:2107.11373v2
    (2021-07-23), https://arxiv.org/abs/2107.11373. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -21,7 +21,7 @@ public import Papers.arxiv_2107_11373.Defs
 # Strong Duality Derivations and Perspective Scalar Bounds
 
 Appendix A and Appendix C of Fan, Fang, and
-Friedlander (`arXiv:2107.11373v1`): Fenchel–Rockafellar strong duality, conjugate-gauge polar
+Friedlander (`arXiv:2107.11373v2`): Fenchel–Rockafellar strong duality, conjugate-gauge polar
 duality, strong duality and attainment for `(P₁)`–`(D₁)`, `(P₂)`–`(D₂)`, and `(P₃)`–`(D₃)`,
 repaired `(P₁)`/`(D₁)` equivalence via `w = β⁻¹ • y`, and bisection brackets on `β^*`.
 
@@ -42,7 +42,7 @@ repaired `(P₁)`/`(D₁)` equivalence via `w = β⁻¹ • y`, and bisection br
   `betaStar_mem_Icc_of_primalOpt₁_brackets`, `betaStar_mem_Icc_inv_supportFun_of_brackets`,
   `not_dual3_equiv_dual1_at_betaStar`.
 
-## Formalization Notes (`arXiv:2107.11373v1`)
+## Formalization Notes (`arXiv:2107.11373v2`)
 * Theorem 16 (`main.tex:889`) omits `-` before `\inf_y` (`not_fenchel_inf_eq_pos_inf_on_real`).
 * `main.tex:910` writes `\delta_{\tau A}` for `\delta_{\tau\mathrm{conv}(A)}`
   (`sublevel_atomicGauge_ne_smul_atoms_fin_one`); `main.tex:926, 928` writes `\min_{\beta > 0}`

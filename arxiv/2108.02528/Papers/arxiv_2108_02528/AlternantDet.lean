@@ -21,11 +21,11 @@ import Mathlib.Logic.Equiv.Sum
 import TauCeti.Algebra.MvPolynomial.Equiv
 
 /-!
-# Determinant of $Q_{\vec{x}}^k$ via Alternating Polynomials (`arXiv:2108.02528v1`)
+# Determinant of $Q_{\vec{x}}^k$ via Alternating Polynomials (`arXiv:2108.02528v2`)
 
 This module proves Lemma 5 of Section 3 (``) and verifies the explicit $3 \times 3$
 matrix examples ($k = 0, 1, 3$) in Adam W. Marcus, *"A Determinantal Identity for the Permanent of
-a Rank 2 Matrix"* (`arXiv:2108.02528v1`), under standard Lean axioms. Following the paper's exact
+a Rank 2 Matrix"* (`arXiv:2108.02528v2`), under standard Lean axioms. Following the paper's exact
 argument, $\det Q_{\vec{X}}^k$ is factored over $\mathbb{Z}$ as $\Delta(\vec{X}) \cdot t_k(\vec{X})$
 via Vandermonde divisibility of alternating polynomials, $t_k$ is shown to be homogeneous of degree
 $n - k$ with individual variable degrees at most $1$ and hence a constant multiple of
@@ -50,7 +50,7 @@ universal polynomial identity is transferred to arbitrary commutative rings.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2108.02528v1`):
+* `main.tex` (`arXiv:2108.02528v2`):
   - Section 3 (`main.tex:358–380`): explicit $3 \times 3$ examples $Q_{\vec{x}}^0$, $Q_{\vec{x}}^1$,
     and $Q_{\vec{x}}^3$.
   - Section 3, Lemma 5 (``, `main.tex:382–421`): $\det Q_{\vec{x}}^k =

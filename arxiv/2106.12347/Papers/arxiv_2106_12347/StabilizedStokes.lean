@@ -73,7 +73,7 @@ while `≈ 1.3 m/s` refers to the mean velocity over the wider segmented stenoti
   (`stokesNitscheCont_consistent`).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -91,7 +91,7 @@ section StrongStokes
 variable {d : ℕ}
 
 /-- Viscous fluid stress tensor `2 μ ∇^s u(x)` on `EuclideanSpace ℝ (Fin d)`. -/
-def stokesViscousStress (μ : ℝ)
+@[expose] def stokesViscousStress (μ : ℝ)
     (u : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
     (x : EuclideanSpace ℝ (Fin d)) : Matrix (Fin d) (Fin d) ℝ :=
   (2 * μ) • symmGrad u x
@@ -124,7 +124,7 @@ theorem trace_stokesViscousStress (μ : ℝ)
   rw [stokesViscousStress_def, trace_smul, smul_eq_mul, trace_symmGrad]
 
 /-- Fluid Cauchy stress tensor `σ_f(u, p)(x) = 2 μ ∇^s u(x) - p(x) I`. -/
-def stokesCauchyStress (μ : ℝ)
+@[expose] def stokesCauchyStress (μ : ℝ)
     (u : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
     (p : EuclideanSpace ℝ (Fin d) → ℝ)
     (x : EuclideanSpace ℝ (Fin d)) : Matrix (Fin d) (Fin d) ℝ :=
@@ -213,7 +213,7 @@ theorem divMatrix_stokesViscousStress_of_spatialDiv_eq_zero (μ : ℝ)
     _ = μ • Δ u x := by rw [h2]
 
 /-- Immersed Dirichlet wall `Γ_D = ∂ Ω \ ∂ 𝒜` of a physical domain `Ω` embedded in `𝒜`. -/
-def immersedDirichletWall (Ω 𝒜 : Set (EuclideanSpace ℝ (Fin d))) :
+@[expose] def immersedDirichletWall (Ω 𝒜 : Set (EuclideanSpace ℝ (Fin d))) :
     Set (EuclideanSpace ℝ (Fin d)) :=
   frontier Ω \ frontier 𝒜
 
@@ -229,7 +229,7 @@ theorem mem_immersedDirichletWall_iff {Ω 𝒜 : Set (EuclideanSpace ℝ (Fin d)
 
 /-- Strong Stokes boundary-value formulation on an open domain `Ω ⊆ ℝ^d` with wall Dirichlet
 boundary `ΓD`, zero-traction outflow boundary `Γ0`, and inflow pressure boundary `ΓpBar`. -/
-def IsStrongCarotidStokesOn (μ pBar : ℝ)
+@[expose] def IsStrongCarotidStokesOn (μ pBar : ℝ)
     (Ω ΓD Γ0 ΓpBar : Set (EuclideanSpace ℝ (Fin d)))
     (u : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
     (p : EuclideanSpace ℝ (Fin d) → ℝ) : Prop :=
@@ -272,7 +272,7 @@ theorem isStrongCarotidStokesOn_iff (μ pBar : ℝ)
             (-pBar) • outerNormal volume ⊤ Ω y) := Iff.rfl
 
 /-- Outward volumetric flow rate `∫_{∂*Ω ∩ Γ} ⟨u, ν_Ω⟩ dℋ^{d-1}` across a boundary subset `Γ`. -/
-def stokesBoundaryFlux (Ω Γ : Set (EuclideanSpace ℝ (Fin d)))
+@[expose] def stokesBoundaryFlux (Ω Γ : Set (EuclideanSpace ℝ (Fin d)))
     (u : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)) : ℝ :=
   ∫ y in reducedBoundary volume ⊤ Ω ∩ Γ,
     ⟪u y, outerNormal volume ⊤ Ω y⟫_ℝ ∂μHE[d - 1]
@@ -412,7 +412,7 @@ section ContinuumNitsche
 variable {d : ℕ}
 
 /-- Continuum Nitsche primal bilinear form on `Ω` with Dirichlet wall `ΓD`. -/
-def stokesNitscheContA (μ β h : ℝ) (Ω ΓD : Set (EuclideanSpace ℝ (Fin d)))
+@[expose] def stokesNitscheContA (μ β h : ℝ) (Ω ΓD : Set (EuclideanSpace ℝ (Fin d)))
     (u v : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)) : ℝ :=
   2 * μ * (∫ x in Ω, ⟪symmGrad u x, symmGrad v x⟫_ℝ) -
     2 * μ * ((∫ y in reducedBoundary volume ⊤ Ω ∩ ΓD,
@@ -447,7 +447,7 @@ theorem stokesNitscheContA_symm (μ β h : ℝ) (Ω ΓD : Set (EuclideanSpace �
 
 /-- Unaugmented volume pressure–velocity coupling form `b(p, v) = -∫_Ω p (div v)` (without the
 Nitsche boundary traction term on `Γ_D`). -/
-def stokesPaperContB (Ω : Set (EuclideanSpace ℝ (Fin d)))
+@[expose] def stokesPaperContB (Ω : Set (EuclideanSpace ℝ (Fin d)))
     (p : EuclideanSpace ℝ (Fin d) → ℝ)
     (v : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)) : ℝ :=
   -(∫ x in Ω, p x * spatialDiv v x)
@@ -460,7 +460,7 @@ theorem stokesPaperContB_def (Ω : Set (EuclideanSpace ℝ (Fin d)))
 
 /-- Nitsche-consistent pressure–velocity coupling form
 `b_Nitsche(p, v) = -∫_Ω p (div v) + ∫_{Γ_D} p ⟨v, ν_Ω⟩ dℋ^{d-1}`. -/
-def stokesNitscheContB (Ω ΓD : Set (EuclideanSpace ℝ (Fin d)))
+@[expose] def stokesNitscheContB (Ω ΓD : Set (EuclideanSpace ℝ (Fin d)))
     (p : EuclideanSpace ℝ (Fin d) → ℝ)
     (v : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)) : ℝ :=
   -(∫ x in Ω, p x * spatialDiv v x) +
@@ -477,7 +477,7 @@ theorem stokesNitscheContB_def (Ω ΓD : Set (EuclideanSpace ℝ (Fin d)))
           p y * ⟪v y, outerNormal volume ⊤ Ω y⟫_ℝ ∂μHE[d - 1] := rfl
 
 /-- Continuum inflow pressure forcing functional `l(v) = -pBar ∫_{Γ_{\bar{p}}} ⟨v, ν_Ω⟩`. -/
-def stokesContL (pBar : ℝ) (Ω ΓpBar : Set (EuclideanSpace ℝ (Fin d)))
+@[expose] def stokesContL (pBar : ℝ) (Ω ΓpBar : Set (EuclideanSpace ℝ (Fin d)))
     (v : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)) : ℝ :=
   -pBar * ∫ y in reducedBoundary volume ⊤ Ω ∩ ΓpBar,
     ⟪v y, outerNormal volume ⊤ Ω y⟫_ℝ ∂μHE[d - 1]
@@ -789,7 +789,7 @@ theorem stokesNitscheCont_consistent (μ β h pBar : ℝ)
     rw [hdiv_zero, htr_zero, neg_zero, add_zero]
 
 /-- Unit square `(0, 1)²` in `EuclideanSpace ℝ (Fin 2)` modeled as `interior (euclideanBox 0 1)`. -/
-def stokesUnitSquare : Set (EuclideanSpace ℝ (Fin 2)) :=
+@[expose] def stokesUnitSquare : Set (EuclideanSpace ℝ (Fin 2)) :=
   interior (euclideanBox (0 : EuclideanSpace ℝ (Fin 2)) !₂[1, 1])
 
 /-- Definitional unfolding of `StabilizedStokes.stokesUnitSquare`. -/
@@ -1112,7 +1112,7 @@ private lemma hasDerivAt_term (a : ℝ) (n : ℕ) (x : ℝ) :
 
 /-- 2D Plane Poiseuille velocity field `(Δp / (2 μ L) y (H - y), 0)`
 in channel `[0, L] × [0, H]`. -/
-def poiseuille2DVelocity (μ dp L H : ℝ) (x : EuclideanSpace ℝ (Fin 2)) :
+@[expose] def poiseuille2DVelocity (μ dp L H : ℝ) (x : EuclideanSpace ℝ (Fin 2)) :
     EuclideanSpace ℝ (Fin 2) :=
   (dp / (2 * μ * L) * x 1 * (H - x 1)) • EuclideanSpace.single 0 1
 
@@ -1136,7 +1136,7 @@ theorem poiseuille2DVelocity_wall (μ dp L H : ℝ) {x : EuclideanSpace ℝ (Fin
   · ext i; simp [hH]
 
 /-- 2D Plane Poiseuille linear pressure drop `p(x, y) = Δp (1 - x / L)`. -/
-def poiseuille2DPressure (dp L : ℝ) (x : EuclideanSpace ℝ (Fin 2)) : ℝ :=
+@[expose] def poiseuille2DPressure (dp L : ℝ) (x : EuclideanSpace ℝ (Fin 2)) : ℝ :=
   dp * (1 - x 0 / L)
 
 /-- Definitional unfolding of `StabilizedStokes.poiseuille2DPressure`. -/
@@ -1238,7 +1238,7 @@ theorem poiseuille2D_flux {μ dp L H : ℝ} (hμ : 0 < μ) (hL : 0 < L) (x₀ : 
   dsimp [F]; field_simp [hμ.ne', hL.ne']; ring
 
 /-- 3D cylindrical Hagen–Poiseuille velocity field `(Δp / (4 μ L) (R² - x² - y²)) e₂`. -/
-def hagenPoiseuille3DVelocity (μ dp L R : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
+@[expose] def hagenPoiseuille3DVelocity (μ dp L R : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
     EuclideanSpace ℝ (Fin 3) :=
   (dp / (4 * μ * L) * (R ^ 2 - (x 0 ^ 2 + x 1 ^ 2))) • EuclideanSpace.single 2 1
 
@@ -1262,7 +1262,7 @@ theorem hagenPoiseuille3DVelocity_wall (μ dp L R : ℝ) {x : EuclideanSpace ℝ
   ext i; simp [hx]
 
 /-- 3D cylindrical Hagen–Poiseuille linear pressure drop `p(x, y, z) = Δp (1 - z / L)`. -/
-def hagenPoiseuille3DPressure (dp L : ℝ) (x : EuclideanSpace ℝ (Fin 3)) : ℝ :=
+@[expose] def hagenPoiseuille3DPressure (dp L : ℝ) (x : EuclideanSpace ℝ (Fin 3)) : ℝ :=
   dp * (1 - x 2 / L)
 
 /-- Definitional unfolding of `StabilizedStokes.hagenPoiseuille3DPressure`. -/

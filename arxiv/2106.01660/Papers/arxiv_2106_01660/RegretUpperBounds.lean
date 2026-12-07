@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tor Lattimore, Botao Hao, "Bandit Phase
-   Retrieval", arXiv:2106.01660 (v1), https://arxiv.org/abs/2106.01660. Original paper copyright
+   Retrieval", arXiv:2106.01660 (v2), https://arxiv.org/abs/2106.01660. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ This module constructs the complete two-stage bandit phase retrieval policy `war
 combining the causal adaptive warm-start phase (`WarmStartExecution`) with the rotated
 explore-then-commit phase (`ExploreThenCommit`), and proves the minimax cumulative regret upper
 bound (`thm_main`, ``) and minimax simple regret upper bound (`thm_simple_upper`,
-``) of *Bandit Phase Retrieval* (`arXiv:2106.01660v1`, Section 6, lines
+``) of *Bandit Phase Retrieval* (`arXiv:2106.01660v2`, Section 6, lines
 609–638) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Main declarations

@@ -1,5 +1,7 @@
 # Distributionally Robust Bootstrap Optimization (`arXiv:2112.13932v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical framework, sound lemmas, tractable convex reformulation,
 numerical analysis, and formal refutations of the finite-sample concentration bounds from:
 
@@ -22,37 +24,6 @@ local hypotheses satisfied; Corollary 1 and the unlabeled expected-value Theorem
 Theorem 1's radius are omitted as downstream results depending on the refuted Theorem 1 (while their
 valid abstract concentration-conditional forms are proved unconditionally).
 
-## Refuted Key Results
-
-1. **Theorem 4 (Convex $\alpha$-subexponential concentration, `Arxiv_LSE_DistRobust.tex:636-641`, `arXiv:2112.13932v1`)** — Disproved by
-   `Papers.arxiv_2112_13932.refute_convexconc` (`TailRefutations.lean`); see `## Formalization Notes`.
-2. **Theorem 5 (`Arxiv_LSE_DistRobust.tex:661-667`, `arXiv:2112.13932v1`)** — Disproved by
-   `Papers.arxiv_2112_13932.refute_thm_wassconc1` (`TailRefutations.lean`); see `## Formalization Notes`.
-3. **Theorem 6, equation (24) (`Arxiv_LSE_DistRobust.tex:706-710`, `arXiv:2112.13932v1`)** — Disproved by
-   `Papers.arxiv_2112_13932.refute_thm_wassconc2_sq` (`TailRefutations.lean`); see `## Formalization Notes`.
-4. **Theorem 6, equation (25) (`Arxiv_LSE_DistRobust.tex:711-715`, `arXiv:2112.13932v1`)** — Disproved by
-   `Papers.arxiv_2112_13932.refute_thm_wassconc2_linear` (`TailRefutations.lean`); see
-   `## Formalization Notes`.
-5. **Proposition 1 (`Arxiv_LSE_DistRobust.tex:743-749`, `arXiv:2112.13932v1`)** — Disproved by
-   `Papers.arxiv_2112_13932.refute_prop_conc1` (`TailRefutations.lean`); see `## Formalization Notes`.
-6. **Theorem 1 — printed second and third unnumbered displays (`Arxiv_LSE_DistRobust.tex:281-297`, `arXiv:2112.13932v1`)** — Disproved by
-   `Papers.arxiv_2112_13932.refute_thm_mainconcbound_printed` (`Refutations.lean`, fixed $p = 1,
-   \alpha = 4$, $\delta < 3c_1, \delta < 3c_3$); see `## Formalization Notes`.
-7. **Theorem 1 — repaired radius formula (`Arxiv_LSE_DistRobust.tex:281-297`, `arXiv:2112.13932v1`)** — Disproved by
-   `Papers.arxiv_2112_13932.refute_thm_mainconcbound_repaired` (`Refutations.lean`, fixed $p = 1$,
-   unit Rademacher noise $\alpha = 4, \sigma = 1, K = 2$, $\delta < 3c_1, \delta < 3c_3$); see
-   `## Formalization Notes`.
-
-Downstream results not formalized (depend on refuted Theorem 1): Corollary 1
-(`Arxiv_LSE_DistRobust.tex:531-536`, `arXiv:2112.13932v1`) and unlabeled Theorem 2
-(`Arxiv_LSE_DistRobust.tex:538-546`, `arXiv:2112.13932v1`) when instantiated with Theorem 1's
-radius (refuted by `Papers.arxiv_2112_13932.refute_thm_mainconcbound_printed` and
-`Papers.arxiv_2112_13932.refute_thm_mainconcbound_repaired`). Their general
-concentration-conditional reductions — holding for any Wasserstein radius satisfying
-$P(d_q(\Phi(F), \Phi_k^*(\hat{F}_n)) \ge \epsilon) \le \delta$ — are proved unconditionally in
-`Papers.arxiv_2112_13932.outOfSample_safety_guarantee_of_concentration` and
-`Papers.arxiv_2112_13932.expected_value_safety_guarantee_of_concentration`.
-
 ## Formalization Notes
 
 * **Paper**: Tyler Summers, Maryam Kamgarpour, *Distributionally Robust Bootstrap Optimization*,
@@ -67,7 +38,7 @@ satisfied, and paired with joint standing-hypothesis non-vacuity witnesses
 
 ### Refuted Concentration Claims
 
-1. **Theorem 4 (Convex $\alpha$-subexponential concentration, `Arxiv_LSE_DistRobust.tex:636-641`, citing Proposition 1.2 of Sambale 2020)**
+1. **Theorem 4 (Convex $\alpha$-subexponential concentration, `Arxiv_LSE_DistRobust.tex:636-641`, `arXiv:2112.13932v1`, citing Proposition 1.2 of Sambale 2020)**
    - **Lean 4 counterexample and formalization**: `Papers.arxiv_2112_13932.refute_convexconc` (`TailRefutations.lean`).
    - **Reason**: For $\alpha > 2$, a convex $L$-Lipschitz function of i.i.d. $\alpha$-subexponential
      random variables does not satisfy a single-exponent tail $2 \exp(-c t^\alpha /
@@ -77,7 +48,7 @@ satisfied, and paired with joint standing-hypothesis non-vacuity witnesses
      $2 \exp(-c' n^2)$ for large $n$ for every constant $c > 0$. (Valid $\alpha$-subexponential
      concentration has a Gaussian $t^2$ regime for moderate $t$, not $t^\alpha$ for $\alpha > 2$.)
 
-2. **Proposition 1 (`Arxiv_LSE_DistRobust.tex:743-749`)**
+2. **Proposition 1 (`Arxiv_LSE_DistRobust.tex:743-749`, `arXiv:2112.13932v1`)**
    - **Lean 4 counterexample and formalization**: `Papers.arxiv_2112_13932.refute_prop_conc1` (`TailRefutations.lean`).
    - **Reason**: Inherits the $\alpha > 2$ convex concentration failure at $p = 1$,
      $X_n = \mathbf{1}_n$ ($n \ge 9$), $t = 1/2$, and i.i.d. Rademacher residuals ($\alpha = 4$):
@@ -85,14 +56,14 @@ satisfied, and paired with joint standing-hypothesis non-vacuity witnesses
      \sqrt{2/n} + 1/2$, while $\bar{L} \le \sqrt{2/n}$ makes the claimed upper bound
      $2 \exp(-c' n^2) < 2^{-n}$ for large $n$.
 
-3. **Theorem 6, equation (24) (`Arxiv_LSE_DistRobust.tex:706-710`)**
+3. **Theorem 6, equation (24) (`Arxiv_LSE_DistRobust.tex:706-710`, `arXiv:2112.13932v1`)**
    - **Lean 4 counterexample and formalization**: `Papers.arxiv_2112_13932.refute_thm_wassconc2_sq` (`TailRefutations.lean`).
    - **Reason**: With $n = 1$ and symmetric discrete Weibull-4 residuals (`symWeibullFourMeasure`,
      $\alpha = 4$), $d_2(F, F_1)^2 \ge |\omega_0|^2$, so $P(d_2(F, F_1)^2 \ge m) \ge \exp(-m^2)$,
      which exceeds $c_3 \exp(-c_4 m^4)$ for large $m$ for all $c_3, c_4 > 0$. (For $t > 1$, the
      correct large-deviation exponent in $d_2(F, F_n)^2 \ge t$ is $t^{\alpha/2}$, not $t^\alpha$.)
 
-4. **Theorem 6, equation (25) (`Arxiv_LSE_DistRobust.tex:711-715`)**
+4. **Theorem 6, equation (25) (`Arxiv_LSE_DistRobust.tex:711-715`, `arXiv:2112.13932v1`)**
    - **Lean 4 counterexample and formalization**: `Papers.arxiv_2112_13932.refute_thm_wassconc2_linear` (`TailRefutations.lean`).
    - **Reason**: Passing from equation (24) ($d_2(F, F_n)^2 \ge t^2$ with exponent $n (t^2)^2 = n t^4$
      or $n t^2$ when $t \le 1$) to equation (25) ($d_2(F, F_n) \ge t$) prints $t$ in place of
@@ -100,7 +71,7 @@ satisfied, and paired with joint standing-hypothesis non-vacuity witnesses
      $n = 2k^2$ and $t = 1/k \le 1$, central binomial deviations yield
      $P(d_2(F, F_n) \ge 1/k) \gtrsim (2k^2+1)^{-1} e^{-4} > c_3 \exp(-2 c_4 k)$ for large $k$.
 
-5. **Theorem 5 (`Arxiv_LSE_DistRobust.tex:661-667`)**
+5. **Theorem 5 (`Arxiv_LSE_DistRobust.tex:661-667`, `arXiv:2112.13932v1`)**
    - **Lean 4 counterexample and formalization**: `Papers.arxiv_2112_13932.refute_thm_wassconc1` (`TailRefutations.lean`).
    - **Reason**: Theorem 5 states a joint probability bound in terms of $k$ alone, whereas
      $\Phi(\hat{F}_n)$ and $\Phi_k^*(\hat{F}_n)$ depend on the random data $\varepsilon_n$ (whose
@@ -110,7 +81,7 @@ satisfied, and paired with joint standing-hypothesis non-vacuity witnesses
      large $k$ for all $c_1, c_2 > 0$. (Conditioned on observed data $y_n$, unconditional exponential
      concentration holds as $k \to \infty$, proved in `bootstrap_empirical_exp_tail`.)
 
-6. **Theorem 1 — printed radius formulas (`Arxiv_LSE_DistRobust.tex:281-297`)**
+6. **Theorem 1 — printed second and third unnumbered displays (`Arxiv_LSE_DistRobust.tex:281-297`, `arXiv:2112.13932v1`)**
    - **Lean 4 counterexample and formalization**: `Papers.arxiv_2112_13932.refute_thm_mainconcbound_printed` (`Refutations.lean`).
    - **Reason**: Both the printed second and third unnumbered displays (lines 289 and 290–293,
      `bootstrapRadius2Printed`, `bootstrapRadius3Printed`) and the underlying triangle-inequality
@@ -122,7 +93,7 @@ satisfied, and paired with joint standing-hypothesis non-vacuity witnesses
      realization occurs with probability $2^{-10} > \delta$ and yields
      $d_1(\Phi(F), \Phi_1^*(\hat{F}_{10})) \ge S$.
 
-7. **Theorem 1 — repaired radius formulas (`Arxiv_LSE_DistRobust.tex:281-297`)**
+7. **Theorem 1 — repaired radius formulas (`Arxiv_LSE_DistRobust.tex:281-297`, `arXiv:2112.13932v1`)**
    - **Lean 4 counterexample and formalization**: `Papers.arxiv_2112_13932.refute_thm_mainconcbound_repaired` (`Refutations.lean`).
    - **Reason**: Even after repairing the typos in Theorem 1's second and third unnumbered displays
      (lines 289 and 290–293, yielding `bootstrapRadius1 + bootstrapRadius2 + bootstrapRadius3`),
@@ -139,13 +110,12 @@ satisfied, and paired with joint standing-hypothesis non-vacuity witnesses
      $\epsilon_1 + \epsilon_2 + \epsilon_3 = O(w^{-3})$ and causes violation probability $> \delta$.
 
 **Downstream results not formalized (depend on refuted Theorem 1)**:
-- Corollary 1 (`Arxiv_LSE_DistRobust.tex:531-536`) when instantiated with Theorem 1's radius.
-- Unlabeled Theorem 2 (`Arxiv_LSE_DistRobust.tex:538-546`) when instantiated with Theorem 1's
-  radius.
-- The abstract concentration-conditional reductions valid for any radius satisfying
+- Corollary 1 (`Arxiv_LSE_DistRobust.tex:531-536`, `arXiv:2112.13932v1`) when instantiated with Theorem 1's radius (refuted by `Papers.arxiv_2112_13932.refute_thm_mainconcbound_printed` and `Papers.arxiv_2112_13932.refute_thm_mainconcbound_repaired`).
+- Unlabeled Theorem 2 (`Arxiv_LSE_DistRobust.tex:538-546`, `arXiv:2112.13932v1`) when instantiated with Theorem 1's radius.
+- The abstract concentration-conditional reductions valid for any Wasserstein radius satisfying
   $P(d_q(\Phi(F), \Phi_k^*(\hat{F}_n)) \ge \epsilon) \le \delta$ are proved unconditionally in
-  `outOfSample_safety_guarantee_of_concentration` and
-  `expected_value_safety_guarantee_of_concentration` (`SafetyAndReformulation.lean`).
+  `Papers.arxiv_2112_13932.outOfSample_safety_guarantee_of_concentration` and
+  `Papers.arxiv_2112_13932.expected_value_safety_guarantee_of_concentration` (`SafetyAndReformulation.lean`).
 
 ### Repaired Discrepancies (with Counterexamples)
 

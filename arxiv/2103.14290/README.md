@@ -1,18 +1,20 @@
-# A Graph-based Conflict-free Cooperation Method for Intelligent Electric Vehicles at Unsignalized Intersections (`arXiv:2103.14290v1`)
+# A Graph-based Conflict-free Cooperation Method for Intelligent Electric Vehicles at Unsignalized Intersections (`arXiv:2103.14290v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *A Graph-based Conflict-free Cooperation Method for Intelligent Electric Vehicles at Unsignalized Intersections*
 - **Author(s)**: Chaoyi Chen, Qing Xu, Mengchi Cai, Jiawei Wang, Biao Xu, Xiangbin Wu, Jianqiang Wang, Keqiang Li, Chunyu Qi
 - **Copyright**: Copyright © 2021 Chaoyi Chen, Qing Xu, Mengchi Cai, Jiawei Wang, Biao Xu, Xiangbin Wu, Jianqiang Wang, Keqiang Li, Chunyu Qi (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.14290 (`arXiv:2103.14290v1`); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2103.14290 (`arXiv:2103.14290v3`); arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` file are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview and Formalization Scope
 
-This directory formalizes the mathematical definitions, algorithms, lemmas, theorems, benchmark evaluations, asymptotic complexity bounds, and closed-loop vehicle platoon dynamics of Chaoyi Chen et al., *"A Graph-based Conflict-free Cooperation Method for Intelligent Electric Vehicles at Unsignalized Intersections"* (`arXiv:2103.14290v1`, `root.tex`). All declarations are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero additional axioms.
+This directory formalizes the mathematical definitions, algorithms, lemmas, theorems, benchmark evaluations, asymptotic complexity bounds, and closed-loop vehicle platoon dynamics of Chaoyi Chen et al., *"A Graph-based Conflict-free Cooperation Method for Intelligent Electric Vehicles at Unsignalized Intersections"* (`arXiv:2103.14290v3`, `root.tex`). All declarations are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero additional axioms.
 
 - **Included in formal scope**: all mathematical constructions and results across Sections II, III.A, III.B, III.C, and IV.B:
   - Euclidean geometry of the three-lane four-arm intersection in `EuclideanSpace ℝ (Fin 2)`, bijectivity of outgoing lanes (absence of converging conflicts), `16` crossing lane pairs meeting at `16` pairwise distinct crossing conflict points (`ncard_crossingPointSet`), right-turn non-crossing, and the `2`-vehicle simultaneous limit among the `8` left-turn/straight lanes;
@@ -34,7 +36,7 @@ This directory formalizes the mathematical definitions, algorithms, lemmas, theo
 
 ## Section-to-Declaration Mapping
 
-| Source Location (`arXiv:2103.14290v1`, `root.tex`) | Lean Declaration(s) |
+| Source Location (`arXiv:2103.14290v3`, `root.tex`) | Lean Declaration(s) |
 | :--- | :--- |
 | Section II (``, lines 121–152) | `IntersectionLane`, `card_intersectionLane`, `exitLane_bijective`, `laneTrajectory`, `LanesCross`, `card_edgeFinset_laneCrossingGraph`, `crossingPointSet`, `existsUnique_mem_inter_range_laneTrajectory_of_lanesCross`, `ncard_crossingPointSet`, `crossingSet`, `laneDivergingSet` |
 | Section II, Example 1 (``, lines 153–172) | `exampleOneScenario`, `crossingSet_exampleOneScenario`, `laneDivergingSet_exampleOneScenario` |
@@ -52,14 +54,14 @@ This directory formalizes the mathematical definitions, algorithms, lemmas, theo
 
 ## Formalization Notes
 
-All references below are to the compiled LaTeX source `root.tex` (`arXiv:2103.14290v1`). In each case, a compiling counterexample under standard Lean axioms and the corresponding sharp repaired formulation (together with all downstream results) are formally proved in this package.
+All references below are to the compiled LaTeX source `root.tex` (`arXiv:2103.14290v3`). In each case, a compiling counterexample under standard Lean axioms and the corresponding sharp repaired formulation (together with all downstream results) are formally proved in this package.
 
 1. **Strict versus weak inequality in Definition 4 (``, `root.tex:288`, `arXiv:2103.14290v1`)**:
    - The source writes $|\mathcal{M}| > |\mathcal{M}'|$ for every other matching $\mathcal{M}'$, which is unsatisfiable whenever two distinct matchings achieve the maximum cardinality (already occurring in Example 1, where both $\{(1,4),(2,6),(3,5)\}$ and $\{(1,4),(3,6),(2,5)\}$ attain size `3` on lines 291 and 293).
    - **Formalized counterexample**: `Papers.arxiv_2103_14290.not_exists_strict_gt_matching_exampleOneScenario` (with `exampleOneMaxMatchingOne`, `exampleOneMaxMatchingTwo`, and `exampleOneMaxMatchingOne_ne_exampleOneMaxMatchingTwo` in [`MaxMatchingMethod.lean`](Papers/arxiv_2103_14290/MaxMatchingMethod.lean)).
    - **Sharp formulation**: `SimpleGraph.MaxMatching.IsMaxMatching` uses the standard weak inequality `M'.edgeSet.ncard ≤ M.edgeSet.ncard`, under which every finite graph admits a maximum matching (`SimpleGraph.MaxMatching.exists_isMaxMatching`).
 
-2. **Simultaneous two-lane order inversion in Theorem 1 (``, `root.tex:295–302`, `arXiv:2103.14290v1`)**:
+2. **Simultaneous two-lane order inversion in Theorem 1 (``, `root.tex:295–302`, `arXiv:2103.14290v3`)**:
    - The proof assumes $m$ and $j$ occupy the same lane with $m < j$ and verifies that $(i,m)$ and $(j,n)$ are individually conflict-free, without addressing the case where $n$ and $i$ simultaneously share a lane with $n < i$. Under simultaneous two-lane inversion, both $(i,m) \to (j,n)$ and $(j,n) \to (i,m)$ violate same-lane precedence.
    - **Formalized counterexample**: `Papers.arxiv_2103_14290.twoLaneInversionScenario` and `Papers.arxiv_2103_14290.theorem_one_simultaneous_lane_counterexample` ([`MaxMatchingMethod.lean`](Papers/arxiv_2103_14290/MaxMatchingMethod.lean)) prove that in a `4`-vehicle scenario with maximum matching `{(2, 3), (0, 1)}`, `(2, 3) → (0, 1)`, `(2, 1) → (3, 0)`, and `(3, 0) → (2, 1)` all fail `IsFeasibleOrderedPairSeq`.
    - **Sharp repaired theorems**: `Papers.arxiv_2103_14290.isFeasibleOrderedPairSeq_swap_of_not_same_lane_ahead` proves `(i, m) → (j, n)` is feasible whenever `S.lane m = S.lane j`, `m < j`, and `¬ (S.lane n = S.lane i ∧ n < i)`; `Papers.arxiv_2103_14290.exists_feasibleOrderedPairSeq_of_disjoint_adj` proves unconditionally that at least one of the six ordered rearrangements of two vertex-disjoint coexisting edges is feasible (reversing to `(n, m) → (i, j)` resolves simultaneous two-lane inversion, as verified in `isFeasibleOrderedPairSeq_twoLaneInversionScenario_rev`); and `exists_isConflictFeasibleTree_of_isMaxMatching` together with `mmSpanningTree` establish all downstream spanning-tree realization and global optimality results unconditionally.
@@ -69,5 +71,5 @@ All references below are to the compiled LaTeX source `root.tex` (`arXiv:2103.14
    - **Formalized counterexample**: `Papers.arxiv_2103_14290.rightTurnTriangleScenario` and `Papers.arxiv_2103_14290.min_evacuationDepth_lt_sub_matchingNumber_rightTurn` ([`MaxMatchingMethod.lean`](Papers/arxiv_2103_14290/MaxMatchingMethod.lean)) show `coexistGraph = ⊤`, `matchingNumber = 1` (`3 - ν = 2`), and minimum evacuation depth `1 < 2`.
    - **Sharp repaired theorems**: `Papers.arxiv_2103_14290.evacuationDepth_mmSpanningTree_of_no_rightTurn` proves exact equality `N - matchingNumber (coexistGraph S)` when no right-turn vehicles are present; `Papers.arxiv_2103_14290.card_sub_matchingNumber_le_evacuationDepth_of_layer_card_le_two` proves the exact `N - ν(G)` lower bound among all width-`≤ 2` conflict-feasible trees (even with right-turn vehicles); and `evacuationDepth_mmSpanningTree` with `evacuationDepth_mmSpanningTree_le` prove that `mmSpanningTree S` achieves the exact unrestricted global minimum `(coexistGraph S).cliqueCoverNumber.toNat` on every scenario.
 
-4. **Inline prose trace of Example 1 (Section III.A, `root.tex:243`, `arXiv:2103.14290v1`)**:
+4. **Inline prose trace of Example 1 (Section III.A, `root.tex:243`, `arXiv:2103.14290v3`)**:
    - In the narrative step-by-step trace of Example 1, line 243 prints parent `2` for vehicle `5` (whereas `P_5 = {0, 1, 4}` as noted on line 258, so Algorithm 2 selects parent `1` at depth `1` giving `d_5 = 2`) and prints subscript `5` in place of `6` in the final sentence (`\mathcal{D}_6 = \{5\}`, `P_6 = {1, 4, 5}`, `d_div = 2`, `D_swap = {1, 3}`, selecting parent `4` at depth `3` to give `d_6 = 4`, matching Fig. 4b and `d_all = 4`). Exact kernel evaluations are proved in `divergingSet_exampleOneScenario` ([`Defs.lean`](Papers/arxiv_2103_14290/Defs.lean)) and `optDfstParent_exampleOneScenario`, `optDfstDepth_exampleOneScenario`, and `evacuationDepth_optDfstTree_exampleOneScenario` ([`OptDfst.lean`](Papers/arxiv_2103_14290/OptDfst.lean)).

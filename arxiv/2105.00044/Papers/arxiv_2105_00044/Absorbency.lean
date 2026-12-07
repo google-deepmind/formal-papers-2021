@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hortensia Galeana-Sánchez, Miguel
-   Tecpa-Galván, "On $(k,l,H)$-kernels by walks and the H-class digraph", arXiv:2105.00044 (v1),
+   Tecpa-Galván, "On $(k,l,H)$-kernels by walks and the H-class digraph", arXiv:2105.00044 (v2),
    https://arxiv.org/abs/2105.00044. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Papers.arxiv_2105_00044.FirstResults
 This module formalizes the second half of Section 3 (Proposition 3.9, the sharpness and necessity
 examples of Figures 1 and 2, Lemma 3.10, and Proposition 3.11) of Hortensia Galeana-Sánchez and
 Miguel Tecpa-Galván, *On $(k,l,H)$-kernels by walks and the $H$-class digraph*
-(`arXiv:2105.00044v1`):
+(`arXiv:2105.00044v2`):
 
 1. **Proposition 3.9 (`\label{c1.p2}`)**: `isLAbsorbentByHWalks_succ_of_isPathKernel` — if $D$ has
    no isolated vertices, $\mathscr{F}$ is a walk-preservative $H$-class partition of $A(D)$, and
@@ -50,7 +50,7 @@ Miguel Tecpa-Galván, *On $(k,l,H)$-kernels by walks and the $H$-class digraph*
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2105.00044v1`, Section 3, lines 272–359):
+- `main.tex` (`arXiv:2105.00044v2`, Section 3, lines 272–359):
   - `\label{c1.p2}` (Proposition 3.9): `isLAbsorbentByHWalks_succ_of_isPathKernel`
   - Figure 1 tightness witness (lines 302–308): `proposition3_9_tightness_witness`
   - Figure 2 walk-preservative necessity witness (lines 310–316):

@@ -27,7 +27,7 @@ import Mathlib.Topology.Algebra.Order.Floor
 # Global Well-Posedness of the Mean-Field Equation in $L^\infty$ (Theorem 4.1)
 
 This module completes Theorem 4.1 (``) of Benedetto–Caglioti–Rossi
-(`arXiv:2110.08099v1`, `main.tex:1041-1088`), proving uniqueness of bounded-density weak solutions
+(`arXiv:2110.08099v2`, `main.tex:1041-1088`), proving uniqueness of bounded-density weak solutions
 $f \in C_w([0, T]; L^\infty(\mathbb{R}^d \times \mathbb{R}^d))$ to the topological Cucker–Smale
 PDE, combining existence (`MeanFieldExistence`) and uniqueness into
 `exists_unique_weakTopCuckerSmaleSol`, and providing a concrete joint non-vacuity witness in every

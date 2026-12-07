@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2111.01891"
     source_category: "arxiv"
     arxiv: "2111.01891"
-    arxiv_version: "v7"
+    arxiv_version: "v1"
     submitted_date: "2021-11-02"
     doi: "10.1007/s40598-022-00216-z"
     venue: "Arnold Math. J. 9 (2023) 359-379"

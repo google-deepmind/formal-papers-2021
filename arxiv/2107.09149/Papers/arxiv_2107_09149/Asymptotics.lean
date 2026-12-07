@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Asymptotics of Partition Intervals, Proof of Theorem 2.3, and Schubert Homology Corollaries
 
-This module completes Section 4 and Section 2 of Azam and Richmond (`arXiv:2107.09149v3`), proving
+This module completes Section 4 and Section 2 of Azam and Richmond (`arXiv:2107.09149v1`), proving
 the asymptotic growth of $C_{k, n}^m$ and $C_{k, n}$, Proposition 4.7 ($\widetilde{B}(k, m) =
 B(k, m)$), Equation (4.4), Theorem 2.3 ($A_{k, n} \sim G_k \cdot n^k$), Remark 2.6
 ($A_{\le k, n} \sim G_k \cdot n^k$), and the asymptotic geometric and homological corollaries for
@@ -59,7 +59,7 @@ axioms.
 
 ## Source correspondence
 
-Source file: `main_v3.tex` (`arXiv:2107.09149v3`):
+Source file: `main_v3.tex` (`arXiv:2107.09149v1`):
 - Section 2 (pp. 3–5, lines 270–310, 330–337, `\label{T:main2}`, `\label{Rem:At_most_k}`,
   `\label{SS:Grassmannian}`): `isEquivalent_avgIntervalCard`,
   `isEquivalent_avgIntervalCard_three`, `isEquivalent_avgIntervalCardLe`,
@@ -70,7 +70,7 @@ Source file: `main_v3.tex` (`arXiv:2107.09149v3`):
 
 ## Formalization notes
 
-- On line 664 of `arXiv:2107.09149v3`, the asymptotic formula
+- On line 664 of `arXiv:2107.09149v1`, the asymptotic formula
   $C_{k, n}^m \sim \frac{B(k, m) n^{2k - 1}}{(2k - 1)!}$ is written without repeating Proposition
   4.3(2)'s hypothesis $k \ge 2$ (or $m = 0$). For $k = 1$ and $m \ge 1$, every $(m + 1)$-st root
   of unity is a pole of equal order $2$ (`poleOrderAt_singleVarRatFunc_one_root_of_unity`); at

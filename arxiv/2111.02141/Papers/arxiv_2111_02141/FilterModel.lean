@@ -58,12 +58,12 @@ Infinite Sets of Random Vectors" (`arXiv:2111.02141v1`), under standard Lean axi
 - `interpolation_filter_signal_process_rev.tex`:
   - Section 1.2.1: `lp_norm_sq_eq_integral`, `HasZeroMean`, `crossMomentBilin`,
     `norm_crossMoment_le`, `crossCovariance`, `crossCovariance_eq_crossMoment`.
-  - Section 1.2.4 (`\label{stat}`, Definition 1 `\label{def1}`, eqs. `(\ref{ff1})`–`(\ref{int2})`):
+  - Section 1.2.4 (Definition 1, Eqs. (7)–(8)):
     `interpolationFilter`, `SatisfiesInterpolationCond`, `crossMoment_interpolationFilter_eq_iff`.
-  - Section 1.3 (Remark 1 `\label{rem2}`): `stackedSignalsLp`,
+  - Section 1.3 (Remark 1): `stackedSignalsLp`,
     `norm_sq_sub_stackedSignalsLp_eq_iff`, `recognizerFilter`,
     `exists_recognizer_on_injective_samples`, `not_continuous_recognizer_of_ne`.
-  - Section 1.3 (Remark 2 `\label{rem3}`): `paramLpNormSq`, `paramLpNormSqSubtype`,
+  - Section 1.3 (Remark 2): `paramLpNormSq`, `paramLpNormSqSubtype`,
     `paramLpNormSq_eq_double_integral`, `ennreal_setLIntegral_prod_norm_sq`,
     `setIntegral_prod_norm_sq`.
 

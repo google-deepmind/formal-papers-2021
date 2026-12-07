@@ -56,7 +56,7 @@ non-vacuity for the three structural regimes in Section 3 of Ceballos and Towers
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_06797
 

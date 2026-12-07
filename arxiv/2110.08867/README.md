@@ -1,13 +1,15 @@
-# The Covering Dimension of the Sorgenfrey Plane (`arXiv:2110.08867v1`)
+# The Covering Dimension of the Sorgenfrey Plane (`arXiv:2110.08867v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Ol'ga Sipacheva, *The Covering Dimension of the Sorgenfrey Plane*
-(`arXiv:2110.08867v1`).
+(`arXiv:2110.08867v2`).
 
 ## Formalization Notes
 
 Discrepancies and typographical notes observed in `main.tex`
 (Ol'ga Sipacheva, *The Covering Dimension of the Sorgenfrey Plane*,
-[`arXiv:2110.08867v1`](https://arxiv.org/abs/2110.08867)) are documented below together with exact
+[`arXiv:2110.08867v2`](https://arxiv.org/abs/2110.08867)) are documented below together with exact
 source locations, mathematical explanations, compiling Lean 4 counterexamples, and the repairs
 used in the formalization.
 
@@ -15,7 +17,7 @@ used in the formalization.
 
 ### 1. Complementing $n + 1$ Arbitrary Disjoint Bernstein Sets (Proof of Theorem, lines 181–183)
 
-1. **Source location**: `arXiv:2110.08867v1`, `main.tex`,
+1. **Source location**: `arXiv:2110.08867v2`, `main.tex`,
    Proof of Theorem, lines 181–183.
 2. **Explanation**:
    At lines 181–183, the proof states:
@@ -49,7 +51,7 @@ used in the formalization.
 
 ### 2. Reversed Monotonicity Display for $B_i(k)$ (Proof of Theorem, line 200)
 
-1. **Source location**: `arXiv:2110.08867v1`, `main.tex`,
+1. **Source location**: `arXiv:2110.08867v2`, `main.tex`,
    Proof of Theorem, line 200 (cf. lines 219 and 225).
 2. **Explanation**:
    Line 199 defines $B_i(k) = \{x \in B_i : [x, x + \frac{1}{k}) \times [-x, -x + \frac{1}{k}) \subset V_i\}$,
@@ -77,7 +79,7 @@ used in the formalization.
 
 ### 3. Formalization Note: Interval Endpoint Subscript Slip (Proof of Theorem, line 220)
 
-1. **Source location**: `arXiv:2110.08867v1`, `main.tex`,
+1. **Source location**: `arXiv:2110.08867v2`, `main.tex`,
    Proof of Theorem, line 220.
 2. **Explanation**:
    Line 220 writes:
@@ -94,7 +96,7 @@ used in the formalization.
 - **Title**: *The Covering Dimension of the Sorgenfrey Plane*
 - **Author(s)**: Ol'ga Sipacheva
 - **Copyright**: Copyright © 2021 Ol'ga Sipacheva (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.08867 (`arXiv:2110.08867v1`; `main.tex`, arXiv `math.GN`, 2021-10-17; no journal DOI supplied)
+- **Source**: https://arxiv.org/abs/2110.08867 (`arXiv:2110.08867v2`; `main.tex`, arXiv `math.GN`, 2021-10-17; no journal DOI supplied)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0),
   canonical URL `https://creativecommons.org/licenses/by/4.0/`, legal code
   `https://creativecommons.org/licenses/by/4.0/legalcode`
@@ -114,7 +116,7 @@ used in the formalization.
   and Kuratowski's second-category theorem for Bernstein sets), the main theorem proving
   $\dim(S \times S) = \infty$ for the Sorgenfrey plane $S \times S$, and the closing remark
   proving $\dim(N) = \infty$ for the Niemytzki (Moore) tangent-disk plane $N$ in
-  `arXiv:2110.08867v1` (`main.tex`). Historical background on
+  `arXiv:2110.08867v2` (`main.tex`). Historical background on
   strong zero-dimensionality of arbitrary powers $S^\kappa$ (Morita / Terasawa 1972; Wage 1978,
   mentioned in the introduction at lines 138–140 without proof and not used in the proof of the
   main theorem) is not formalized; the single-factor consequence $\dim_0(S) = 0$ is proved directly.
@@ -126,7 +128,7 @@ used in the formalization.
   `Descriptive.exists_continuum_pairwiseDisjoint_isBernsteinSet`, and
   `Descriptive.IsBernsteinSet.not_isMeagre_inter_isOpen`) live in
   `PaperLib/Topology/Dimension/` and `PaperLib/SetTheory/Descriptive/`.
-- **Source discrepancies**: Three minor discrepancies in `arXiv:2110.08867v1` (complementing
+- **Source discrepancies**: Three minor discrepancies in `arXiv:2110.08867v2` (complementing
   $n + 1$ arbitrary disjoint Bernstein sets when $n \ge 1$, the reversed monotonicity display
   $B_i(k) \subset B_i(m)$ for $m \le k$ at line 200, and the typographical slip $(a_j, b_i)$ at
   line 220) are documented with compiling counterexamples and repairs in `## Formalization Notes`.
@@ -144,7 +146,7 @@ used in the formalization.
 
 ## Source Correspondence
 
-All line numbers refer to `main.tex` (`arXiv:2110.08867v1`).
+All line numbers refer to `main.tex` (`arXiv:2110.08867v2`).
 
 | Source Item | Lean Declaration(s) | Module | Notes |
 |:--- |:--- |:--- |:--- |

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Trung Pham, Christopher Hoyle,
    "Reliability-based topology optimization under random-field material model",
-   arXiv:2112.14802, https://arxiv.org/abs/2112.14802. Original paper copyright (c) 2021 the
+   arXiv:2112.14802v1, https://arxiv.org/abs/2112.14802. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -15,14 +15,14 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.MeasureTheory.Measure.Real
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 public import Mathlib.Probability.HasLaw
-public import Papers.arxiv_2112_14802.HermiteSRS
-public import Papers.arxiv_2112_14802.KarhunenLoeve
 public import Papers.arxiv_2112_14802.TopologyOpt
 public import TauCeti.Probability.Distributions.Gaussian.Cdf
 public import TauCeti.Probability.Distributions.Uniform.Basic
 public import TauCeti.Probability.Quantile
 
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import Papers.arxiv_2112_14802.HermiteSRS
+import Papers.arxiv_2112_14802.KarhunenLoeve
 import TauCeti.Probability.Distributions.Gaussian.Affine
 import TauCeti.Probability.Distributions.Gaussian.Quantile
 import TauCeti.Probability.Distributions.Gaussian.Transforms
@@ -34,7 +34,7 @@ import TauCeti.Probability.Distributions.Uniform.Quantile
 Formalization of Section 3.2.2 (Inverse reliability and SORA), the isoprobabilistic Young's
 modulus transform in Section 3.2.4, and Section 5 reliability/DTO comparisons from Pham and Hoyle
 (2021), *Reliability-based topology optimization under random-field material model*
-(`arXiv:2112.14802`), under standard Lean axioms.
+(`arXiv:2112.14802v1`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ modulus transform in Section 3.2.4, and Section 5 reliability/DTO comparisons fr
   the $\beta$-sphere, exact RIA–PMA equivalence for affine limit states, and quadratic
   limit-state divergence between PMA and exact RIA.
 - `IsRbtoPmaFeasible`, `IsLiteralRelia2Feasible`, `literal_relia2_infeasible_of_pma_ria_feasible`:
-  repaired double-loop PMA formulation vs. literal almost-sure reading of eq. `(\ref{e:relia2})`.
+  repaired double-loop PMA formulation vs. literal almost-sure reading of Eq. (8).
 - `IsSoraDtoStepFeasible`, `IsSoraStationary`, `IsSoraSequence`,
   `isGlobalMin_rbtoPma_of_soraStationary`, `sora_one_step_of_elementwise_min_modulus`,
   `isSoraStationary_planeStressTwoElemMesh`: SORA alternating scheme, fixed-point equivalence
@@ -58,21 +58,21 @@ modulus transform in Section 3.2.4, and Section 5 reliability/DTO comparisons fr
 ## Source correspondence
 
 - `rbto.tex`, lines 132–150,
-  lines 150–175, lines 205–223, and line 412 (DTO failure probability `0.5` / `\beta = 0`).
+  lines 150–175, lines 205–223, and line 412 (DTO failure probability `0.5` / `β = 0`).
 
 ## Formalization Notes
 
 - `rbto.tex` lines 133–140: the PMA problem states the limit-state constraint
   literally as $u_i^0 - u_i(\boldsymbol{\rho}, y) \ge 0$ with the random field $y$ unquantified,
   before lines 142–149 specify that $y$ is evaluated at the inverse-reliability MPP solving
-  `\ref{e:relia3}`. Interpreting `(\ref{e:relia2})` literally as almost-sure nonnegativity forces
+  Eq. (9). Interpreting Eq. (8) literally as almost-sure nonnegativity forces
   probability-one feasibility (empty feasible set for unbounded Gaussian fields and worst-case
   $E \equiv a$ feasibility for bounded uniform fields), whereas at finite reliability $\beta > 0$
   admissible designs satisfying both RIA and the repaired PMA formulation fail with probability
   $\Phi(-\beta) > 0$.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2112_14802
 
@@ -86,27 +86,23 @@ section IsoprobabilisticModulus
 /-- General isoprobabilistic Young's modulus transformation `F⁻¹(Φ(z))` mapping a standard normal
 value `z` through the standard normal CDF and a target inverse CDF `invCdf`. -/
 noncomputable def youngsModulusIso (invCdf : ℝ → ℝ) (z : ℝ) : ℝ := invCdf (cdf (gaussianReal 0 1) z)
-
 /-- Definitional expansion of `youngsModulusIso`. -/
 theorem youngsModulusIso_def (invCdf : ℝ → ℝ) (z : ℝ) :
-    youngsModulusIso invCdf z = invCdf (cdf (gaussianReal 0 1) z) := rfl
-
+    youngsModulusIso invCdf z = invCdf (cdf (gaussianReal 0 1) z) := by rfl
 /-- Evaluation formula for `youngsModulusIso`. -/
 @[simp, grind =] theorem youngsModulusIso_apply (invCdf : ℝ → ℝ) (z : ℝ) :
-    youngsModulusIso invCdf z = invCdf (cdf (gaussianReal 0 1) z) := rfl
-
+    youngsModulusIso invCdf z = invCdf (cdf (gaussianReal 0 1) z) := by rfl
 /-- Exact probability pushforward of `youngsModulusIso ν.quantile` under `gaussianReal 0 1`:
 for any probability measure `ν` on `ℝ`, `ν.quantile (Φ(Z))` has law `ν`. -/
 theorem map_youngsModulusIso_gaussianReal (ν : Measure ℝ) [IsProbabilityMeasure ν] :
     (gaussianReal 0 1).map (youngsModulusIso ν.quantile) = ν := by
   let _ : NullSingletonClass (gaussianReal 0 1) :=
     ProbabilityTheory.nullSingletonClass_gaussianReal (μ := 0) one_ne_zero
-  have hcomp : youngsModulusIso ν.quantile = ν.quantile ∘ cdf (gaussianReal 0 1) := rfl
+  have hcomp : youngsModulusIso ν.quantile = ν.quantile ∘ cdf (gaussianReal 0 1) := by rfl
   have hmeas_cdf : Measurable (cdf (gaussianReal 0 1)) := (cdf (gaussianReal 0 1)).mono.measurable
   rw [hcomp, ← Measure.map_map (Measure.measurable_quantile ν) hmeas_cdf,
     Measure.cdf_map_eq_volume_restrict, ← MeasureTheory.restrict_Ioo_eq_restrict_Icc,
     Measure.map_quantile_volume_Ioo]
-
 /-- If `Y` has standard normal law `gaussianReal 0 1` under `P`, then
 `youngsModulusIso ν.quantile ∘ Y` has exact law `ν` under `P`. -/
 theorem hasLaw_youngsModulusIso {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {Y : Ω → ℝ}
@@ -118,31 +114,25 @@ theorem hasLaw_youngsModulusIso {Ω : Type*} [MeasurableSpace Ω] {P : Measure �
   change Measure.map (youngsModulusIso ν.quantile ∘ Y) P = ν
   rw [← AEMeasurable.map_map_of_aemeasurable hmeas.aemeasurable hY.aemeasurable,
     hY.map_eq, map_youngsModulusIso_gaussianReal]
-
 /-- Uniform-distribution isoprobabilistic Young's modulus map `a + (b - a) * Φ(z)`. -/
 noncomputable def uniformYoungsModulus (a b z : ℝ) : ℝ := a + (b - a) * cdf (gaussianReal 0 1) z
-
 /-- Definitional expansion of `uniformYoungsModulus`. -/
 theorem uniformYoungsModulus_def (a b z : ℝ) :
-    uniformYoungsModulus a b z = a + (b - a) * cdf (gaussianReal 0 1) z := rfl
-
+    uniformYoungsModulus a b z = a + (b - a) * cdf (gaussianReal 0 1) z := by rfl
 /-- Evaluation formula for `uniformYoungsModulus`. -/
 @[simp, grind =] theorem uniformYoungsModulus_apply (a b z : ℝ) :
-    uniformYoungsModulus a b z = a + (b - a) * cdf (gaussianReal 0 1) z := rfl
-
+    uniformYoungsModulus a b z = a + (b - a) * cdf (gaussianReal 0 1) z := by rfl
 /-- Measurability of `uniformYoungsModulus a b`. -/
 @[fun_prop] theorem measurable_uniformYoungsModulus (a b : ℝ) :
     Measurable (uniformYoungsModulus a b) :=
   ((cdf (gaussianReal 0 1)).mono.measurable.const_mul _).const_add _
-
 /-- Continuity of `uniformYoungsModulus a b`. -/
 @[fun_prop] theorem continuous_uniformYoungsModulus (a b : ℝ) :
     Continuous (uniformYoungsModulus a b) := by
   have hcdf : Continuous (cdf (gaussianReal 0 1)) := continuous_iff_continuousAt.mpr fun x ↦
     (TauCeti.Probability.hasDerivAt_cdf_gaussianReal 0 one_ne_zero x).continuousAt
-  have hfun : uniformYoungsModulus a b = fun z ↦ a + (b - a) * cdf (gaussianReal 0 1) z := rfl
+  have hfun : uniformYoungsModulus a b = fun z ↦ a + (b - a) * cdf (gaussianReal 0 1) z := by rfl
   rw [hfun]; exact continuous_const.add (continuous_const.mul hcdf)
-
 /-- For `a < b`, `uniformYoungsModulus a b` agrees with `youngsModulusIso` applied to the quantile
 function of `TauCeti.Probability.uniformMeasure a b`. -/
 theorem uniformYoungsModulus_eq_youngsModulusIso {a b : ℝ} (hab : a < b) (z : ℝ) :
@@ -153,7 +143,6 @@ theorem uniformYoungsModulus_eq_youngsModulusIso {a b : ℝ} (hab : a < b) (z : 
       TauCeti.Probability.cdf_gaussianReal_lt_one 0 one_ne_zero z⟩
   rw [youngsModulusIso_apply, TauCeti.Probability.quantile_uniformMeasure hab hmem,
     uniformYoungsModulus_apply]
-
 /-- Strict bounds `a < uniformYoungsModulus a b z < b` whenever `a < b`. -/
 theorem uniformYoungsModulus_mem_Ioo {a b : ℝ} (hab : a < b) (z : ℝ) :
     uniformYoungsModulus a b z ∈ Set.Ioo a b := by
@@ -161,11 +150,9 @@ theorem uniformYoungsModulus_mem_Ioo {a b : ℝ} (hab : a < b) (z : ℝ) :
   have hlt := TauCeti.Probability.cdf_gaussianReal_lt_one 0 one_ne_zero z
   have hba : 0 < b - a := sub_pos.mpr hab
   rw [uniformYoungsModulus_apply]; exact ⟨by nlinarith, by nlinarith⟩
-
 /-- Strict positivity of `uniformYoungsModulus a b z` whenever `0 ≤ a < b`. -/
 theorem uniformYoungsModulus_pos {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) (z : ℝ) :
     0 < uniformYoungsModulus a b z := ha.trans_lt (uniformYoungsModulus_mem_Ioo hab z).1
-
 /-- Strict monotonicity of `uniformYoungsModulus a b` when `a < b`. -/
 theorem strictMono_uniformYoungsModulus {a b : ℝ} (hab : a < b) :
     StrictMono (uniformYoungsModulus a b) := by
@@ -174,18 +161,15 @@ theorem strictMono_uniformYoungsModulus {a b : ℝ} (hab : a < b) :
   have hba : 0 < b - a := sub_pos.mpr hab
   have hcdf := TauCeti.Probability.strictMono_cdf_gaussianReal 0 one_ne_zero hxy
   nlinarith
-
 /-- Symmetry value of `uniformYoungsModulus` at `z = 0`: `(a + b) / 2`. -/
 theorem uniformYoungsModulus_zero (a b : ℝ) :
     uniformYoungsModulus a b 0 = (a + b) / 2 := by
   rw [uniformYoungsModulus_apply, TauCeti.Probability.cdf_gaussianReal_self 0 one_ne_zero]; ring
-
 /-- Reflection symmetry `uniformYoungsModulus a b (-z) = a + b - uniformYoungsModulus a b z`. -/
 theorem uniformYoungsModulus_neg (a b z : ℝ) :
     uniformYoungsModulus a b (-z) = a + b - uniformYoungsModulus a b z := by
   rw [uniformYoungsModulus_apply, uniformYoungsModulus_apply,
     TauCeti.Probability.cdf_gaussianReal_zero_one_neg z]; ring
-
 /-- Exact pushforward law `(gaussianReal 0 1).map (uniformYoungsModulus a b) = uniformMeasure a b`
 whenever `a < b`. -/
 theorem map_uniformYoungsModulus_gaussianReal {a b : ℝ} (hab : a < b) :
@@ -197,7 +181,6 @@ theorem map_uniformYoungsModulus_gaussianReal {a b : ℝ} (hab : a < b) :
       youngsModulusIso (TauCeti.Probability.uniformMeasure a b).quantile :=
     funext fun z ↦ uniformYoungsModulus_eq_youngsModulusIso hab z
   rw [hfun, map_youngsModulusIso_gaussianReal]
-
 /-- For `a < b` and standard normal `Y`, `uniformYoungsModulus a b ∘ Y` has exact law
 `TauCeti.Probability.uniformMeasure a b`. -/
 theorem hasLaw_uniformYoungsModulus {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {Y : Ω → ℝ}
@@ -209,7 +192,6 @@ theorem hasLaw_uniformYoungsModulus {Ω : Type*} [MeasurableSpace Ω] {P : Measu
       fun ω ↦ youngsModulusIso (TauCeti.Probability.uniformMeasure a b).quantile (Y ω) :=
     funext fun ω ↦ uniformYoungsModulus_eq_youngsModulusIso hab (Y ω)
   rw [hfun]; exact hasLaw_youngsModulusIso hY (TauCeti.Probability.uniformMeasure a b)
-
 /-- Exact expectation `(a + b) / 2` of `uniformYoungsModulus a b (Y ω)` for `a < b` and
 standard normal `Y`. -/
 theorem integral_uniformYoungsModulus {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {Y : Ω → ℝ}
@@ -217,7 +199,6 @@ theorem integral_uniformYoungsModulus {Ω : Type*} [MeasurableSpace Ω] {P : Mea
     ∫ ω, uniformYoungsModulus a b (Y ω) ∂P = (a + b) / 2 := by
   rw [(hasLaw_uniformYoungsModulus hab hY).integral_eq,
     TauCeti.Probability.integral_id_uniformMeasure hab]
-
 /-- Exact variance `(b - a) ^ 2 / 12` of `uniformYoungsModulus a b (Y ω)` for `a < b` and
 standard normal `Y`. -/
 theorem variance_uniformYoungsModulus {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {Y : Ω → ℝ}
@@ -236,7 +217,7 @@ variable {Elem Dof : Type*} [Fintype Elem] [Fintype Dof] [DecidableEq Dof]
 theorem assembledStiffness_const_modulus (M : ElasticMesh Elem Dof) (p : ℝ) (ρ : Elem → ℝ)
     (E₀ : ℝ) :
     assembledStiffness M p ρ (fun _ ↦ E₀) = E₀ • assembledStiffness M p ρ (fun _ ↦ 1) := by
-  simp only [assembledStiffness_def, simpModulus_def, mul_one, Finset.smul_sum, smul_smul]
+  simp only [assembledStiffness_def M, simpModulus_def, mul_one, Finset.smul_sum, smul_smul]
   refine Finset.sum_congr rfl fun e _ ↦ ?_
   rw [mul_comm (ρ e ^ p) E₀]
 
@@ -343,23 +324,18 @@ section InverseReliabilitySphere
 /-- The $\beta$-hypersphere `{ψ : EuclideanSpace ℝ (Fin n) | ‖ψ‖ = β}` in standard normal
 coordinates. -/
 def mppSphere (n : ℕ) (β : ℝ) : Set (EuclideanSpace ℝ (Fin n)) := {ψ | ‖ψ‖ = β}
-
 /-- Definitional expansion of `mppSphere`. -/
 theorem mppSphere_def (n : ℕ) (β : ℝ) :
-    mppSphere n β = {ψ : EuclideanSpace ℝ (Fin n) | ‖ψ‖ = β} := rfl
-
+    mppSphere n β = {ψ : EuclideanSpace ℝ (Fin n) | ‖ψ‖ = β} := by rfl
 /-- Membership characterization for `mppSphere`. -/
 @[simp, grind =] theorem mem_mppSphere_iff {n : ℕ} (β : ℝ)
     (ψ : EuclideanSpace ℝ (Fin n)) : ψ ∈ mppSphere n β ↔ ‖ψ‖ = β := Iff.rfl
-
 /-- `mppSphere n β` coincides with the metric sphere `Metric.sphere 0 β`. -/
 theorem mppSphere_eq_metric_sphere (n : ℕ) (β : ℝ) :
     mppSphere n β = Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) β := by ext ψ; simp [mppSphere_def]
-
 /-- Compactness of `mppSphere n β` in finite-dimensional Euclidean space. -/
 theorem isCompact_mppSphere (n : ℕ) (β : ℝ) : IsCompact (mppSphere n β) := by
   rw [mppSphere_eq_metric_sphere]; exact isCompact_sphere 0 β
-
 private lemma norm_toLp_single {n : ℕ} (i : Fin n) (c : ℝ) :
     ‖(WithLp.toLp 2 (Pi.single i c) : EuclideanSpace ℝ (Fin n))‖ = |c| := by
   have hsq : ‖(WithLp.toLp 2 (Pi.single i c) : EuclideanSpace ℝ (Fin n))‖ ^ 2 = |c| ^ 2 := by
@@ -368,7 +344,6 @@ private lemma norm_toLp_single {n : ℕ} (i : Fin n) (c : ℝ) :
     · intro j _ hji; simp [hji]
     · intro hi; exact absurd (Finset.mem_univ i) hi
   exact (sq_eq_sq₀ (norm_nonneg _) (abs_nonneg c)).mp (by rw [hsq, sq_abs])
-
 /-- Nonemptiness of `mppSphere n β` for `1 ≤ n` holds iff `0 ≤ β`. -/
 theorem nonempty_mppSphere_iff {n : ℕ} (hn : 1 ≤ n) (β : ℝ) :
     (mppSphere n β).Nonempty ↔ 0 ≤ β := by
@@ -376,15 +351,12 @@ theorem nonempty_mppSphere_iff {n : ℕ} (hn : 1 ≤ n) (β : ℝ) :
   · rintro ⟨ψ, hψ⟩; rw [mem_mppSphere_iff] at hψ; exact hψ ▸ norm_nonneg ψ
   · intro hβ; refine ⟨WithLp.toLp 2 (Pi.single ⟨0, hn⟩ β), ?_⟩
     rw [mem_mppSphere_iff, norm_toLp_single, abs_of_nonneg hβ]
-
 /-- Performance Measure Approach (PMA) target value `inf {g ψ | ‖ψ‖ = β}` on `mppSphere n β`. -/
 noncomputable def pmaTargetVal {n : ℕ} (g : EuclideanSpace ℝ (Fin n) → ℝ) (β : ℝ) : ℝ :=
   sInf (g '' mppSphere n β)
-
 /-- Definitional expansion of `pmaTargetVal`. -/
 theorem pmaTargetVal_def {n : ℕ} (g : EuclideanSpace ℝ (Fin n) → ℝ) (β : ℝ) :
-    pmaTargetVal g β = sInf (g '' mppSphere n β) := rfl
-
+    pmaTargetVal g β = sInf (g '' mppSphere n β) := by rfl
 /-- Existence of a most probable point (MPP) attaining the minimum performance value on
 `mppSphere n β` for every continuous limit-state function `g` (`1 ≤ n`, `0 ≤ β`). -/
 theorem exists_isLeast_mppSphere {n : ℕ} (hn : 1 ≤ n) {β : ℝ} (hβ : 0 ≤ β)
@@ -393,11 +365,9 @@ theorem exists_isLeast_mppSphere {n : ℕ} (hn : 1 ≤ n) {β : ℝ} (hβ : 0 �
   obtain ⟨ψ, hψ, hmin⟩ := (isCompact_mppSphere n β).exists_isMinOn
     ((nonempty_mppSphere_iff hn β).mpr hβ) hg.continuousOn
   exact ⟨ψ, hψ, ⟨⟨ψ, hψ, rfl⟩, fun _ ⟨φ, hφ, h⟩ ↦ h ▸ hmin hφ⟩⟩
-
 /-- When `IsLeast (g '' mppSphere n β) val`, `pmaTargetVal g β = val`. -/
 theorem pmaTargetVal_eq_of_isLeast {n : ℕ} {g : EuclideanSpace ℝ (Fin n) → ℝ} {β val : ℝ}
     (hleast : IsLeast (g '' mppSphere n β) val) : pmaTargetVal g β = val := hleast.csInf_eq
-
 /-- For continuous `g` (`1 ≤ n`, `0 ≤ β`), `0 ≤ pmaTargetVal g β` iff `0 ≤ g ψ` everywhere on
 `mppSphere n β`. -/
 theorem nonneg_pmaTargetVal_iff {n : ℕ} (hn : 1 ≤ n) {β : ℝ} (hβ : 0 ≤ β)
@@ -406,29 +376,24 @@ theorem nonneg_pmaTargetVal_iff {n : ℕ} (hn : 1 ≤ n) {β : ℝ} (hβ : 0 ≤
   obtain ⟨ψ, hψ, hleast⟩ := exists_isLeast_mppSphere hn hβ hg
   rw [pmaTargetVal_eq_of_isLeast hleast]
   exact ⟨fun h φ hφ ↦ h.trans (hleast.2 ⟨φ, hφ, rfl⟩), fun h ↦ h ψ hψ⟩
-
 /-- Closed-form most probable point (MPP) `-(β / ‖v‖) • v` for an affine limit-state function
 `ψ ↦ c + ⟪v, ψ⟫` (`v ≠ 0`). -/
 noncomputable def affineMpp {n : ℕ} (v : EuclideanSpace ℝ (Fin n)) (β : ℝ) :
     EuclideanSpace ℝ (Fin n) := -(β / ‖v‖) • v
-
 /-- Definitional expansion of `affineMpp`. -/
 theorem affineMpp_def {n : ℕ} (v : EuclideanSpace ℝ (Fin n)) (β : ℝ) :
-    affineMpp v β = -(β / ‖v‖) • v := rfl
-
+    affineMpp v β = -(β / ‖v‖) • v := by rfl
 /-- For `v ≠ 0` and `0 ≤ β`, `affineMpp v β` lies on `mppSphere n β`. -/
 theorem affineMpp_mem_mppSphere {n : ℕ} {v : EuclideanSpace ℝ (Fin n)} (hv : v ≠ 0)
     {β : ℝ} (hβ : 0 ≤ β) : affineMpp v β ∈ mppSphere n β := by
   have hv_pos : 0 < ‖v‖ := norm_pos_iff.mpr hv
   rw [mem_mppSphere_iff, affineMpp_def, norm_smul, Real.norm_eq_abs, abs_neg,
     abs_of_nonneg (div_nonneg hβ hv_pos.le), div_mul_cancel₀ β hv_pos.ne']
-
 /-- Value of `c + ⟪v, ψ⟫` at `affineMpp v β` (`v ≠ 0`) equals `c - β * ‖v‖`. -/
 theorem affine_eval_affineMpp {n : ℕ} (c : ℝ) {v : EuclideanSpace ℝ (Fin n)} (hv : v ≠ 0)
     (β : ℝ) : c + ⟪v, affineMpp v β⟫ = c - β * ‖v‖ := by
   have hv_ne : ‖v‖ ≠ 0 := norm_ne_zero_iff.mpr hv
   rw [affineMpp_def, inner_smul_right, real_inner_self_eq_norm_sq]; field_simp [hv_ne]; ring
-
 /-- Global optimality of `affineMpp v β` on `mppSphere n β` for `c + ⟪v, ψ⟫` (`v ≠ 0`,
 `0 ≤ β`). -/
 theorem isLeast_affine_mppSphere {n : ℕ} {c β : ℝ} (hβ : 0 ≤ β)
@@ -439,7 +404,6 @@ theorem isLeast_affine_mppSphere {n : ℕ} {c β : ℝ} (hβ : 0 ≤ β)
   have hcs : |⟪v, ψ⟫| ≤ ‖v‖ * ‖ψ‖ := abs_real_inner_le_norm v ψ
   rw [hψ] at hcs; have hlo : -(β * ‖v‖) ≤ ⟪v, ψ⟫ := by linarith [(abs_le.mp hcs).1]
   linarith
-
 /-- Uniqueness of the MPP on `mppSphere n β` for a non-constant affine limit state (`v ≠ 0`). -/
 theorem eq_affineMpp_of_mem_mppSphere_of_eq {n : ℕ} {c β : ℝ}
     {v ψ : EuclideanSpace ℝ (Fin n)} (hv : v ≠ 0) (hψ : ψ ∈ mppSphere n β)
@@ -454,7 +418,6 @@ theorem eq_affineMpp_of_mem_mppSphere_of_eq {n : ℕ} {c β : ℝ}
       mul_pow, sq_abs]
     field_simp [hv_ne]; ring
   exact sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp hsq))
-
 /-- Exact PMA target value `c - β * ‖v‖` for any affine limit-state function (`1 ≤ n`,
 `0 ≤ β`). -/
 theorem pmaTargetVal_affine {n : ℕ} (hn : 1 ≤ n) {β : ℝ} (hβ : 0 ≤ β) (c : ℝ)
@@ -468,7 +431,6 @@ theorem pmaTargetVal_affine {n : ℕ} (hn : 1 ≤ n) {β : ℝ} (hβ : 0 ≤ β)
       exact ⟨fun ⟨_, _, hy⟩ ↦ hy.symm, fun hy ↦ ⟨ψ₀, hψ₀, hy.symm⟩⟩
     rw [pmaTargetVal_def, himg, csInf_singleton, norm_zero, mul_zero, sub_zero]
   · exact pmaTargetVal_eq_of_isLeast (isLeast_affine_mppSphere hβ hv)
-
 /-- `ChanceConstrained.gaussianReliabilityIndex (targetFailureProb β) = β`. -/
 @[simp] theorem gaussianReliabilityIndex_targetFailureProb (β : ℝ) :
     ChanceConstrained.gaussianReliabilityIndex (targetFailureProb β) = β := by
@@ -513,7 +475,7 @@ noncomputable def quadLimitState (ψ : EuclideanSpace ℝ (Fin 2)) : ℝ := 4 - 
 
 /-- Definitional expansion of `quadLimitState`. -/
 theorem quadLimitState_def (ψ : EuclideanSpace ℝ (Fin 2)) :
-    quadLimitState ψ = 4 - ‖ψ‖ ^ 2 := rfl
+    quadLimitState ψ = 4 - ‖ψ‖ ^ 2 := by rfl
 
 /-- Coordinate representation `4 - ((ψ 0) ^ 2 + (ψ 1) ^ 2)` of `quadLimitState`. -/
 theorem quadLimitState_eq_coords (ψ : EuclideanSpace ℝ (Fin 2)) :
@@ -522,7 +484,7 @@ theorem quadLimitState_eq_coords (ψ : EuclideanSpace ℝ (Fin 2)) :
 
 /-- Continuity of `quadLimitState`. -/
 @[fun_prop] theorem continuous_quadLimitState : Continuous quadLimitState := by
-  have hfun : quadLimitState = fun ψ ↦ 4 - ‖ψ‖ ^ 2 := rfl
+  have hfun : quadLimitState = fun ψ ↦ 4 - ‖ψ‖ ^ 2 := by rfl
   rw [hfun]; exact continuous_const.sub (continuous_norm.pow 2)
 
 /-- `quadLimitState` vanishes identically on the radius-`2` sphere, so `pmaTargetVal = 0`. -/
@@ -600,7 +562,7 @@ theorem nonlinear_pma_feasible_ria_infeasible :
 
 end InverseReliabilitySphere
 
-/-! ### Repaired Double-Loop PMA vs. Literal Almost-Sure Eq. `(\ref{e:relia2})` -/
+/-! ### Repaired Double-Loop PMA vs. Literal Almost-Sure Eq. (8) -/
 
 section PmaAndLiteralRelia2Erratum
 
@@ -626,17 +588,17 @@ theorem isRbtoPmaFeasible_def {m n : ℕ} (M : ElasticMesh Elem Dof) (p ρmin : 
       (0 < ρmin ∧ IsAdmissibleDensity ρmin ρ ∧
         (∀ i : Fin m, ∀ ψ ∈ mppSphere n (β i), (assembledStiffness M p ρ (E_param ψ)).PosDef) ∧
         ∀ i : Fin m, 0 ≤ pmaTargetVal
-          (fun ψ ↦ dispLimitState M p (u0 i) (dofIdx i) f ρ (E_param ψ)) (β i)) := rfl
+          (fun ψ ↦ dispLimitState M p (u0 i) (dofIdx i) f ρ (E_param ψ)) (β i)) := by rfl
 
 /-- Characterization of `IsRbtoPmaFeasible`. -/
-@[simp, grind =] theorem isRbtoPmaFeasible_iff {m n : ℕ} (M : ElasticMesh Elem Dof) (p ρmin : ℝ)
+theorem isRbtoPmaFeasible_iff {m n : ℕ} (M : ElasticMesh Elem Dof) (p ρmin : ℝ)
     (E_param : EuclideanSpace ℝ (Fin n) → Elem → ℝ) (f : Dof → ℝ)
     (dofIdx : Fin m → Dof) (u0 β : Fin m → ℝ) (ρ : Elem → ℝ) :
     IsRbtoPmaFeasible M p ρmin E_param f dofIdx u0 β ρ ↔
       0 < ρmin ∧ IsAdmissibleDensity ρmin ρ ∧
         (∀ i : Fin m, ∀ ψ ∈ mppSphere n (β i), (assembledStiffness M p ρ (E_param ψ)).PosDef) ∧
         ∀ i : Fin m, 0 ≤ pmaTargetVal
-          (fun ψ ↦ dispLimitState M p (u0 i) (dofIdx i) f ρ (E_param ψ)) (β i) := Iff.rfl
+          (fun ψ ↦ dispLimitState M p (u0 i) (dofIdx i) f ρ (E_param ψ)) (β i) := by rfl
 
 /-- Optimal mesh volume of the double-loop PMA RBTO problem. -/
 noncomputable def optimalRbtoPmaVolume {m n : ℕ} (M : ElasticMesh Elem Dof) (p ρmin : ℝ)
@@ -649,7 +611,7 @@ theorem optimalRbtoPmaVolume_def {m n : ℕ} (M : ElasticMesh Elem Dof) (p ρmin
     (E_param : EuclideanSpace ℝ (Fin n) → Elem → ℝ) (f : Dof → ℝ)
     (dofIdx : Fin m → Dof) (u0 β : Fin m → ℝ) :
     optimalRbtoPmaVolume M p ρmin E_param f dofIdx u0 β =
-      sInf (meshVolume M '' {ρ | IsRbtoPmaFeasible M p ρmin E_param f dofIdx u0 β ρ}) := rfl
+      sInf (meshVolume M '' {ρ | IsRbtoPmaFeasible M p ρmin E_param f dofIdx u0 β ρ}) := by rfl
 
 /-- Lower boundedness of the double-loop PMA feasible volume set. -/
 theorem bddBelow_rbtoPmaVolume {m n : ℕ} (M : ElasticMesh Elem Dof) (p ρmin : ℝ)
@@ -727,6 +689,62 @@ theorem continuous_dispLimitState_param {X : Type*} [TopologicalSpace X]
   exact continuous_const.sub
     ((continuous_apply dof).comp (continuous_equilibriumDisp M hp hρmin hEmin hρ hE_lo hE_cont f))
 
+/-- For any spatially varying symmetric random field `y` (`Measure.map (fun ω e ↦ -y ω e) P =
+Measure.map y P`), a tight mean-modulus DTO design (`u(ρ, (a + b) / 2) = u0`) has non-strict
+failure probability `P(g ≤ 0) ≥ 1 / 2` and strict safety probability `≤` strict failure
+probability. -/
+theorem dto_nonStrictFailureProb_ge_one_half_of_symm {Ω : Type*} [MeasurableSpace Ω]
+    {P : Measure Ω} [IsProbabilityMeasure P] (M : ElasticMesh Elem Dof) {p ρmin a b u0 c : ℝ}
+    (hp : 0 ≤ p) (hρmin : 0 < ρmin) (ha : 0 < a) (hab : a < b) (hc : 0 ≤ c)
+    {ρ : Elem → ℝ} (hρ : ∀ e, ρmin ≤ ρ e) (y : Ω → Elem → ℝ) (hy_meas : Measurable y)
+    (hy_symm : Measure.map (fun ω e ↦ -y ω e) P = Measure.map y P) (dof₀ : Dof)
+    (htight : equilibriumDisp M p ρ (fun _ ↦ (a + b) / 2) (Pi.single dof₀ c) dof₀ = u0) :
+    let E : Ω → Elem → ℝ := fun ω e ↦ uniformYoungsModulus a b (y ω e)
+    P.real {ω | 0 < dispLimitState M p u0 dof₀ (Pi.single dof₀ c) ρ (E ω)} ≤
+        P.real {ω | dispLimitState M p u0 dof₀ (Pi.single dof₀ c) ρ (E ω) < 0} ∧
+      1 / 2 ≤ P.real {ω | dispLimitState M p u0 dof₀ (Pi.single dof₀ c) ρ (E ω) ≤ 0} := by
+  intro E
+  let g : (Elem → ℝ) → ℝ := fun z ↦
+    dispLimitState M p u0 dof₀ (Pi.single dof₀ c) ρ (fun e ↦ uniformYoungsModulus a b (z e))
+  have hg_cont : Continuous g := continuous_dispLimitState_param M hp hρmin ha u0 dof₀
+    (Pi.single dof₀ c) hρ (fun z e ↦ (uniformYoungsModulus_mem_Ioo hab (z e)).1.le)
+    (fun e ↦ (continuous_uniformYoungsModulus a b).comp (continuous_apply e))
+  have hconv := convexOn_equilibriumDisp_single_modulus M hp hρmin ha hρ dof₀ hc
+  have hneg_imp : ∀ z : Elem → ℝ, 0 < g z → g (-z) < 0 := fun z hz ↦ by
+    have hmid : (1 / 2 : ℝ) • (fun e ↦ uniformYoungsModulus a b (z e)) +
+        (1 / 2 : ℝ) • (fun e ↦ uniformYoungsModulus a b ((-z) e)) = fun _ ↦ (a + b) / 2 := by
+      ext e
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.neg_apply,
+        uniformYoungsModulus_neg a b (z e)]
+      ring
+    have hle := hconv.2 (fun e ↦ (uniformYoungsModulus_mem_Ioo hab (z e)).1.le)
+      (fun e ↦ (uniformYoungsModulus_mem_Ioo hab ((-z) e)).1.le)
+      (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)
+    dsimp only at hle
+    rw [hmid, smul_eq_mul, smul_eq_mul, htight] at hle
+    simp only [g, dispLimitState_def] at hz ⊢; linarith
+  have hsafe_le : P.real {ω | 0 < g (y ω)} ≤ P.real {ω | g (y ω) < 0} := by
+    have hsub : P.real {ω | 0 < g (y ω)} ≤ P.real {ω | g (-y ω) < 0} :=
+      measureReal_mono fun ω hω ↦ hneg_imp (y ω) hω
+    have hmap1 : (Measure.map (fun ω e ↦ -y ω e) P).real {z | g z < 0} =
+        P.real {ω | g (-y ω) < 0} := by
+      change (Measure.map (Neg.neg ∘ y) P).real (g ⁻¹' Iio 0) =
+        P.real ((Neg.neg ∘ y) ⁻¹' (g ⁻¹' Iio 0))
+      exact map_measureReal_apply (measurable_neg.comp hy_meas)
+        (hg_cont.measurable measurableSet_Iio)
+    have hmap2 : (Measure.map y P).real {z | g z < 0} = P.real {ω | g (y ω) < 0} := by
+      change (Measure.map y P).real (g ⁻¹' Iio 0) = P.real (y ⁻¹' (g ⁻¹' Iio 0))
+      exact map_measureReal_apply hy_meas (hg_cont.measurable measurableSet_Iio)
+    rw [← hmap1, hy_symm, hmap2] at hsub; exact hsub
+  have hcompl : P.real {ω | g (y ω) ≤ 0} = 1 - P.real {ω | 0 < g (y ω)} := by
+    have hset : {ω | g (y ω) ≤ 0} = ({ω | 0 < g (y ω)})ᶜ := by ext ω; simp [not_lt]
+    have hm : MeasurableSet {ω | 0 < g (y ω)} :=
+      measurableSet_lt measurable_const (hg_cont.measurable.comp hy_meas)
+    rw [hset, probReal_compl_eq_one_sub hm]
+  have hle_le : P.real {ω | g (y ω) < 0} ≤ P.real {ω | g (y ω) ≤ 0} :=
+    measureReal_mono fun ω h ↦ by simp only [Set.mem_ofPred_eq] at h ⊢; exact le_of_lt h
+  exact ⟨hsafe_le, by linarith⟩
+
 /-- Equivalence of `IsRbtoPmaFeasible` with sphere-wise nonnegativity of every limit state under
 continuity and positivity (`1 ≤ n`, `0 ≤ β i`). -/
 theorem isRbtoPmaFeasible_iff_forall_sphere {m n : ℕ} (hn : 1 ≤ n)
@@ -769,16 +787,16 @@ theorem isLiteralRelia2Feasible_def {Ω : Type*} [MeasurableSpace Ω] {m : ℕ}
     IsLiteralRelia2Feasible M P p ρmin E f dofIdx u0 ρ =
       (0 < ρmin ∧ IsAdmissibleDensity ρmin ρ ∧
         (∀ᵐ ω ∂P, (assembledStiffness M p ρ (E ω)).PosDef) ∧
-        ∀ i : Fin m, ∀ᵐ ω ∂P, 0 ≤ dispLimitState M p (u0 i) (dofIdx i) f ρ (E ω)) := rfl
+        ∀ i : Fin m, ∀ᵐ ω ∂P, 0 ≤ dispLimitState M p (u0 i) (dofIdx i) f ρ (E ω)) := by rfl
 
 /-- Characterization of `IsLiteralRelia2Feasible`. -/
-@[simp, grind =] theorem isLiteralRelia2Feasible_iff {Ω : Type*} [MeasurableSpace Ω] {m : ℕ}
+theorem isLiteralRelia2Feasible_iff {Ω : Type*} [MeasurableSpace Ω] {m : ℕ}
     (M : ElasticMesh Elem Dof) (P : Measure Ω) (p ρmin : ℝ) (E : Ω → Elem → ℝ)
     (f : Dof → ℝ) (dofIdx : Fin m → Dof) (u0 : Fin m → ℝ) (ρ : Elem → ℝ) :
     IsLiteralRelia2Feasible M P p ρmin E f dofIdx u0 ρ ↔
       0 < ρmin ∧ IsAdmissibleDensity ρmin ρ ∧
         (∀ᵐ ω ∂P, (assembledStiffness M p ρ (E ω)).PosDef) ∧
-        ∀ i : Fin m, ∀ᵐ ω ∂P, 0 ≤ dispLimitState M p (u0 i) (dofIdx i) f ρ (E ω) := Iff.rfl
+        ∀ i : Fin m, ∀ᵐ ω ∂P, 0 ≤ dispLimitState M p (u0 i) (dofIdx i) f ρ (E ω) := by rfl
 
 /-- Any design satisfying `IsLiteralRelia2Feasible` has zero failure probability (`P_f = 0`). -/
 theorem failureProb_eq_zero_of_isLiteralRelia2Feasible {Ω : Type*} [MeasurableSpace Ω] {m : ℕ}
@@ -840,7 +858,7 @@ noncomputable def twoModeUniformKlField {Elem : Type*} (a b : ℝ)
 noncomputable def unitDiag2 : EuclideanSpace ℝ (Fin 2) := WithLp.toLp 2 ![√(1 / 2), √(1 / 2)]
 
 /-- Definitional expansion of `unitDiag2`. -/
-theorem unitDiag2_def : unitDiag2 = WithLp.toLp 2 ![√(1 / 2), √(1 / 2)] := rfl
+theorem unitDiag2_def : unitDiag2 = WithLp.toLp 2 ![√(1 / 2), √(1 / 2)] := by rfl
 
 /-- Unit Euclidean norm `‖unitDiag2‖ = 1`. -/
 theorem norm_unitDiag2 : ‖unitDiag2‖ = 1 := by
@@ -1087,17 +1105,17 @@ theorem isSoraDtoStepFeasible_def {m n : ℕ} (M : ElasticMesh Elem Dof) (p ρmi
     IsSoraDtoStepFeasible M p ρmin E_param f dofIdx u0 ψ_prev ρ =
       (0 < ρmin ∧ IsAdmissibleDensity ρmin ρ ∧
         (∀ i : Fin m, (assembledStiffness M p ρ (E_param (ψ_prev i))).PosDef) ∧
-        ∀ i : Fin m, 0 ≤ dispLimitState M p (u0 i) (dofIdx i) f ρ (E_param (ψ_prev i))) := rfl
+        ∀ i : Fin m, 0 ≤ dispLimitState M p (u0 i) (dofIdx i) f ρ (E_param (ψ_prev i))) := by rfl
 
 /-- Characterization of `IsSoraDtoStepFeasible`. -/
-@[simp, grind =] theorem isSoraDtoStepFeasible_iff {m n : ℕ} (M : ElasticMesh Elem Dof)
+theorem isSoraDtoStepFeasible_iff {m n : ℕ} (M : ElasticMesh Elem Dof)
     (p ρmin : ℝ) (E_param : EuclideanSpace ℝ (Fin n) → Elem → ℝ) (f : Dof → ℝ)
     (dofIdx : Fin m → Dof) (u0 : Fin m → ℝ) (ψ_prev : Fin m → EuclideanSpace ℝ (Fin n))
     (ρ : Elem → ℝ) :
     IsSoraDtoStepFeasible M p ρmin E_param f dofIdx u0 ψ_prev ρ ↔
       0 < ρmin ∧ IsAdmissibleDensity ρmin ρ ∧
         (∀ i : Fin m, (assembledStiffness M p ρ (E_param (ψ_prev i))).PosDef) ∧
-        ∀ i : Fin m, 0 ≤ dispLimitState M p (u0 i) (dofIdx i) f ρ (E_param (ψ_prev i)) := Iff.rfl
+        ∀ i : Fin m, 0 ≤ dispLimitState M p (u0 i) (dofIdx i) f ρ (E_param (ψ_prev i)) := by rfl
 
 /-- For `m = 1`, `IsSoraDtoStepFeasible` coincides with `IsDtoFeasible` at `E_param (ψ_prev 0)`. -/
 theorem isSoraDtoStepFeasible_fin_one_iff_isDtoFeasible {n : ℕ} (M : ElasticMesh Elem Dof)
@@ -1106,7 +1124,7 @@ theorem isSoraDtoStepFeasible_fin_one_iff_isDtoFeasible {n : ℕ} (M : ElasticMe
     (ρ : Elem → ℝ) :
     IsSoraDtoStepFeasible M p ρmin E_param f dofIdx u0 ψ_prev ρ ↔
       IsDtoFeasible M p ρmin (E_param (ψ_prev 0)) f dofIdx u0 ρ := by
-  simp only [isSoraDtoStepFeasible_iff, isDtoFeasible_iff, Fin.forall_fin_one,
+  simp only [isSoraDtoStepFeasible_iff M, isDtoFeasible_iff M, Fin.forall_fin_one,
     dispLimitState_nonneg_iff]
 
 /-- Converged / stationary pair `(ρ_star, ψ_star)` of the SORA alternating scheme:
@@ -1135,10 +1153,10 @@ theorem isSoraStationary_def {m n : ℕ} (M : ElasticMesh Elem Dof) (p ρmin : �
         ∀ i : Fin m, ψ_star i ∈ mppSphere n (β i) ∧
           IsLeast ((fun ψ ↦ dispLimitState M p (u0 i) (dofIdx i) f ρ_star (E_param ψ)) ''
               mppSphere n (β i))
-            (dispLimitState M p (u0 i) (dofIdx i) f ρ_star (E_param (ψ_star i)))) := rfl
+            (dispLimitState M p (u0 i) (dofIdx i) f ρ_star (E_param (ψ_star i)))) := by rfl
 
 /-- Characterization of `IsSoraStationary`. -/
-@[simp, grind =] theorem isSoraStationary_iff {m n : ℕ} (M : ElasticMesh Elem Dof) (p ρmin : ℝ)
+theorem isSoraStationary_iff {m n : ℕ} (M : ElasticMesh Elem Dof) (p ρmin : ℝ)
     (E_param : EuclideanSpace ℝ (Fin n) → Elem → ℝ) (f : Dof → ℝ) (dofIdx : Fin m → Dof)
     (u0 β : Fin m → ℝ) (ρ_star : Elem → ℝ) (ψ_star : Fin m → EuclideanSpace ℝ (Fin n)) :
     IsSoraStationary M p ρmin E_param f dofIdx u0 β ρ_star ψ_star ↔
@@ -1148,7 +1166,7 @@ theorem isSoraStationary_def {m n : ℕ} (M : ElasticMesh Elem Dof) (p ρmin : �
         ∀ i : Fin m, ψ_star i ∈ mppSphere n (β i) ∧
           IsLeast ((fun ψ ↦ dispLimitState M p (u0 i) (dofIdx i) f ρ_star (E_param ψ)) ''
               mppSphere n (β i))
-            (dispLimitState M p (u0 i) (dofIdx i) f ρ_star (E_param (ψ_star i))) := Iff.rfl
+            (dispLimitState M p (u0 i) (dofIdx i) f ρ_star (E_param (ψ_star i))) := by rfl
 
 /-- Full alternating SORA iterate sequence `(ρSeq k, ψSeq k)`: each iteration solves the DTO
 subproblem at `ψSeq k` to produce `ρSeq k`, then solves the inverse reliability subproblem on
@@ -1470,5 +1488,4 @@ theorem isSoraStationary_planeStressTwoElemMesh :
 end SoraPmaEquivalence
 
 end SoraFramework
-
 end Papers.arxiv_2112_14802

@@ -22,7 +22,7 @@ import Mathlib.Topology.Order.IntermediateValue
 
 This module extracts the shared power-series Lagrange inversion machinery from Section 4 of
 Aaron Hendrickson and Claude F. Leibovici,
-*Exact and approximate solutions to the minimum of $1+x+\cdots+x^{2n}$* (`arXiv:2105.00135v1`):
+*Exact and approximate solutions to the minimum of $1+x+\cdots+x^{2n}$* (`arXiv:2105.00135v4`):
 
 1. **Rising factorial identities** (`ascPochhammer_eval_eq_prod_range`,
    `ascPochhammer_vandermonde`): product expansion and Chu–Vandermonde convolution for

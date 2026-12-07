@@ -10,12 +10,14 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2111_06431.BeamRegularity
-public import TauCeti.Analysis.Semigroups.Generation.LumerPhillips
+public import Papers.arxiv_2111_06431.BeamOperator
 public import TauCeti.Analysis.Semigroups.Generator.ComplexLinear
-public import TauCeti.Analysis.Semigroups.Generator.Uniqueness
-public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.RestrictScalars
+public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Basic
 
+import Papers.arxiv_2111_06431.BeamRegularity
+import TauCeti.Analysis.Semigroups.Generation.LumerPhillips
+import TauCeti.Analysis.Semigroups.Generator.Uniqueness
+import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.RestrictScalars
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.InnerProductSpace.Dual

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hideaki Iiduka, "Minimization of Stochastic
    First-order Oracle Complexity of Adaptive Methods for Nonconvex Optimization",
-   arXiv:2112.07163 (v1), https://arxiv.org/abs/2112.07163. Original paper copyright (c) 2021
+   arXiv:2112.07163 (v2), https://arxiv.org/abs/2112.07163. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -19,7 +19,7 @@ import Mathlib.MeasureTheory.Function.L1Space.Integrable
 # Descent Identities, Auxiliary Sums, and Moment Bounds
 
 Formalization of Appendix Lemma A.1, Lemma A.2, Section 3 identity (3.1), and Appendix Lemma A.3
-for the unified stochastic adaptive optimizer (Algorithm 1) in `arXiv:2112.07163v1`.
+for the unified stochastic adaptive optimizer (Algorithm 1) in `arXiv:2112.07163v2`.
 
 ## Main declarations
 

@@ -22,7 +22,7 @@ import Papers.arxiv_2111_07845.ZeroForcingCycles
 Formalizes Cases 4 and 5 and the main inequality $\dim(G) \le Z(G)$ on every finite odd unicyclic
 graph `G` (``), together with a concrete non-degenerate 5-vertex odd unicyclic
 witness, from Section 4.2 of Bousquet, Deschamps, Parreau, and Pelayo, *Metric dimension on sparse
-graphs and its applications to zero forcing sets* (`arXiv:2111.07845v1`,
+graphs and its applications to zero forcing sets* (`arXiv:2111.07845v2`,
 `main.tex`).
 
 ## Main declarations

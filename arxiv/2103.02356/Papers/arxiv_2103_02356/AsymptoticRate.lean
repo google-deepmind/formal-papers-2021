@@ -14,7 +14,7 @@ public import Papers.arxiv_2103_02356.LocalConvergence
 public import Papers.arxiv_2103_02356.TangentLinearization
 
 /-!
-# Asymptotic Convergence Rates for IHT and Riemannian IHT (`arXiv:2103.02356v1`)
+# Asymptotic Convergence Rates for IHT and Riemannian IHT (`arXiv:2103.02356v2`)
 
 Formalizes the tangent-space restricted operator norm `δ`, its RIP upper bound `δ ≤ δ_{2k,s}`,
 the asymptotic convergence rate `\limsup_{ℓ → ∞} ‖X_{ℓ+1} - X^*‖_F / ‖X_ℓ - X^*‖_F ≤ δ` for
@@ -26,7 +26,7 @@ intended-domain benchmark witness (`k = 1 < s = 2`).
 - `tangentSubspaceOpNorm`, `norm_proj_sub_measAdjoint_comp_proj_le`, `delta_tangentSubspace_le_rip`.
 - `asymptotic_rate_iht`, `asymptotic_rate_riemIht`, `exists_asymptotic_rate_benchmark_fin_3_2`.
 
-## Source correspondence (`main.tex`, `arXiv:2103.02356v1`)
+## Source correspondence (`main.tex`, `arXiv:2103.02356v2`)
 
 - Proposition 2.6 (`\label{prop: asymptotic rate iht}`, lines 377–398):
   `tangentSubspaceOpNorm`, `delta_tangentSubspace_le_rip`, `asymptotic_rate_iht`.

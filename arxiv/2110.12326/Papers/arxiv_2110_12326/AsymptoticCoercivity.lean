@@ -2,12 +2,12 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xu Xu, Chao Zheng, "Prescribing discrete
-   Gaussian curvature on polyhedral surfaces", arXiv:2110.12326,
-   https://arxiv.org/abs/2110.12326. Original paper copyright (c) 2021 the author(s), licensed
-   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
-   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
-   statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
+   Gaussian curvature on polyhedral surfaces", arXiv:2110.12326v1,
+   https://arxiv.org/abs/2110.12326v1. Original paper copyright (c) 2021 Xu Xu, Chao Zheng,
+   licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
+   warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
+   mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
+   original authors is implied. See README.md.
 -/
 
 public import Papers.arxiv_2110_12326.AlphaCurvature
@@ -22,7 +22,7 @@ This module formalizes Section 4 (Convention 4.3, Kouřimská Lemmas 4.4–4.5, 
 asymptotic energy coercivity along unbounded sequences in $\mathcal{A}, \mathcal{B}, \mathcal{C}$)
 and Section 1 Remark 2 (uniqueness of prescribed combinatorial $\alpha$-curvature when
 $\alpha \overline{R} \le 0$) of Xu Xu and Chao Zheng, *Prescribing discrete Gaussian curvature on
-polyhedral surfaces* (`arXiv:2110.12326`).
+polyhedral surfaces* (`arXiv:2110.12326v1`).
 
 ## Main declarations
 
@@ -57,18 +57,18 @@ polyhedral surfaces* (`arXiv:2110.12326`).
   `Papers.arxiv_2110_12326.isMarkedIsometric_scale_of_alphaCurvature_eq_of_nonpos`,
   `Papers.arxiv_2110_12326.isMarkedIsometric_of_alphaCurvature_eq_of_nonpos_of_exists_neg`,
   `Papers.arxiv_2110_12326.glsw_alphaCurvature_uniqueness`
-- Section 4 Convention 4.3 (`\label{convention}`, lines 787–799):
+- Section 4 Convention 4.3 (lines 787–799):
   `Papers.arxiv_2110_12326.SatisfiesKourimskaConvention`,
   `Papers.arxiv_2110_12326.satisfiesKourimskaConvention_def`,
   `Papers.arxiv_2110_12326.satisfiesKourimskaConvention_iff`,
   `Papers.arxiv_2110_12326.satisfiesKourimskaConvention_fin2_witness`,
   `Papers.arxiv_2110_12326.not_satisfiesKourimskaConvention_fin2_witness`,
   `Papers.arxiv_2110_12326.subsequence_satisfiesKourimskaConvention_of_not_isBounded`
-- Section 4 Lemma 4.4 (`\label{triangle sequence converge lemma}`, lines 801–803):
+- Section 4 Lemma 4.4 (lines 801–803):
   `Papers.arxiv_2110_12326.kourimska_triangle_two_convergent`
-- Section 4 Lemma 4.5 (`\label{E decomposition lemma}`, lines 805–810):
+- Section 4 Lemma 4.5 (lines 805–810):
   `Papers.arxiv_2110_12326.kourimska_energy_decomposition`
-- Section 4 Theorem 4.2 (`\label{main theorem 2}`, lines 769–778 and proof lines 814–928):
+- Section 4 Theorem 4.2 (lines 769–778 and proof lines 814–928):
   `Papers.arxiv_2110_12326.tendsto_energy_atTop_of_convention_constraintSetA`,
   `Papers.arxiv_2110_12326.tendsto_energy_atTop_of_convention_constraintSetB`,
   `Papers.arxiv_2110_12326.tendsto_energy_atTop_of_convention_constraintSetC`,

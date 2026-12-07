@@ -46,16 +46,16 @@ Optimization with Unknown Evaluation Costs* (`arXiv:2111.06537v1`), under standa
 
 ## Source correspondence
 
-* Section 4.1 (``): `bellmanQ`, `bellmanQ_nonneg`,
+* Section 4.1: `bellmanQ`, `bellmanQ_nonneg`,
   `le_bellmanQ_of_nonneg`, `bellmanQ_eq_zero_of_budget_exhausted`.
-* Section 4.2 (``), Section 4.3 (``), and Section 5
-  (``): `mcScenarioTreeQ`, `ScenarioSubtreePlan`, `oneShotScenarioTreeObj`,
+* Section 4.2, Section 4.3, and Section 5:
+  `mcScenarioTreeQ`, `ScenarioSubtreePlan`, `oneShotScenarioTreeObj`,
   `sup_oneShotScenarioTreeObj_eq_mcScenarioTreeQ`,
   `jointSup_oneShotScenarioTreeObj_eq_sup_mcScenarioTreeQ`,
   `isMax_mcScenarioTreeQ_of_isMax_oneShotScenarioTreeObj`, `mcPathQ`,
   `mcScenarioTreeQ_replicate_one_eq_mcPathQ`, `remainingBudgetOfCosts`, `scheduledFantasyBudget`.
-* Section 5.1 (``) and Supplement Section 4
-  (``): `benchmarkCost`, `benchmarkCost_pi_not_cheapest_counterexample`,
+* Section 5.1 and Supplement Section 4:
+  `benchmarkCost`, `benchmarkCost_pi_not_cheapest_counterexample`,
   `benchmarkCost_self_le_of_cos_mul_eq_neg_one`, `benchmarkCostShifted`,
   `benchmarkCostShifted_self_pi_le`, `dropwaveObjective`, `alpine1Objective`, `ackleyObjective`,
   `shekel5Objective`, `robotPushDistance`, `robotPushCost`.
@@ -67,7 +67,7 @@ discrepancy (`benchmarkCost_pi_not_cheapest_counterexample` and repaired stateme
 `benchmarkCost_self_le_of_cos_mul_eq_neg_one`, `benchmarkCostShifted_self_pi_le`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2111_06537
 
@@ -97,7 +97,7 @@ noncomputable def bellmanQ {S X Ω : Type*} [MeasurableSpace Ω]
 @[simp, grind =]
 theorem bellmanQ_zero {S X Ω : Type*} [MeasurableSpace Ω]
     (kernel : S → X → Measure Ω) (update : S → X → Ω → S) (q1 : S → X → ℝ) (s : S) (x : X) :
-    bellmanQ kernel update q1 0 s x = q1 s x := rfl
+    bellmanQ kernel update q1 0 s x = q1 s x := by rfl
 
 /-- Bellman recursion step for `bellmanQ` at look-ahead index $n + 1$. -/
 theorem bellmanQ_succ {S X Ω : Type*} [MeasurableSpace Ω]
@@ -105,7 +105,7 @@ theorem bellmanQ_succ {S X Ω : Type*} [MeasurableSpace Ω]
     (n : ℕ) (s : S) (x : X) :
     bellmanQ kernel update q1 (n + 1) s x =
       q1 s x + ∫ ω : Ω, (⨆ x' : X, bellmanQ kernel update q1 n (update s x ω) x')
-        ∂(kernel s x) := rfl
+        ∂(kernel s x) := by rfl
 
 /-- Uniform upper bound `bellmanQ kernel update q1 n s x ≤ (n + 1) * M` whenever `0 ≤ M`,
 `q1 s x ≤ M` everywhere, and every transition kernel is a probability measure. -/
@@ -121,14 +121,15 @@ theorem bellmanQ_le_mul {S X Ω : Type*} [MeasurableSpace Ω] [Nonempty X]
         fun ω ↦ ciSup_le fun x' ↦ bellmanQ_le_mul kernel update q1 hM hq1_le n (update s x ω) x'
       have hint_le : (∫ ω : Ω, (⨆ x' : X, bellmanQ kernel update q1 n (update s x ω) x')
           ∂(kernel s x)) ≤ ((n : ℝ) + 1) * M := by
-        by_cases hint : Integrable
-            (fun ω : Ω ↦ ⨆ x' : X, bellmanQ kernel update q1 n (update s x ω) x') (kernel s x)
+        rcases eq_or_ne
+            (∫ ω : Ω, (⨆ x' : X, bellmanQ kernel update q1 n (update s x ω) x') ∂(kernel s x)) 0
+          with hzero | hne
+        · rw [hzero]; positivity
         · calc
             (∫ ω : Ω, (⨆ x' : X, bellmanQ kernel update q1 n (update s x ω) x') ∂(kernel s x))
               ≤ ∫ _ : Ω, (((n : ℝ) + 1) * M) ∂(kernel s x) :=
-                integral_mono hint (integrable_const _) hsup_le
+                integral_mono (Integrable.of_integral_ne_zero hne) (integrable_const _) hsup_le
             _ = ((n : ℝ) + 1) * M := by simp
-        · rw [integral_undef hint]; positivity
       have h1 := hq1_le s x
       push_cast; linarith
 
@@ -235,19 +236,19 @@ noncomputable def mcScenarioTreeQ {S X : Type*}
 @[simp, grind =]
 theorem mcScenarioTreeQ_nil {S X : Type*}
     (q1 : S → X → ℝ) (step : S → X → ℕ → S) (s : S) (x : X) :
-    mcScenarioTreeQ q1 step [] s x = q1 s x := rfl
+    mcScenarioTreeQ q1 step [] s x = q1 s x := by rfl
 
 /-- Recursive unfolding of `mcScenarioTreeQ` for branching schedule `m :: ms`. -/
 theorem mcScenarioTreeQ_cons {S X : Type*}
     (q1 : S → X → ℝ) (step : S → X → ℕ → S) (m : ℕ) (ms : List ℕ) (s : S) (x : X) :
     mcScenarioTreeQ q1 step (m :: ms) s x =
       q1 s x + (m : ℝ)⁻¹ * ∑ j : Fin m,
-        ⨆ x' : X, mcScenarioTreeQ q1 step ms (step s x j) x' := rfl
+        ⨆ x' : X, mcScenarioTreeQ q1 step ms (step s x j) x' := by rfl
 
 /-- Type of scenario-subtree decision variables $(x_2^{j_1}, \dots, x_N^{j_1 \dots j_{N-1}})$
 associated with a branching schedule `ms : List ℕ` in the one-shot multi-step scenario tree
 formulation. -/
-@[reducible] def ScenarioSubtreePlan (X : Type u) : List ℕ → Type u
+@[expose, reducible] def ScenarioSubtreePlan (X : Type u) : List ℕ → Type u
   | [] => PUnit.{u + 1}
   | m :: ms => Fin m → X × ScenarioSubtreePlan X ms
 
@@ -276,7 +277,7 @@ noncomputable def oneShotScenarioTreeObj {S X : Type*}
 @[simp, grind =]
 theorem oneShotScenarioTreeObj_nil {S X : Type*}
     (q1 : S → X → ℝ) (step : S → X → ℕ → S) (s : S) (x : X) (plan : ScenarioSubtreePlan X []) :
-    oneShotScenarioTreeObj q1 step [] s x plan = q1 s x := rfl
+    oneShotScenarioTreeObj q1 step [] s x plan = q1 s x := by rfl
 
 /-- Recursive step of `oneShotScenarioTreeObj` for branching schedule `m :: ms`. -/
 theorem oneShotScenarioTreeObj_cons {S X : Type*}
@@ -284,7 +285,7 @@ theorem oneShotScenarioTreeObj_cons {S X : Type*}
     (s : S) (x : X) (plan : ScenarioSubtreePlan X (m :: ms)) :
     oneShotScenarioTreeObj q1 step (m :: ms) s x plan =
       q1 s x + (m : ℝ)⁻¹ * ∑ j : Fin m,
-        oneShotScenarioTreeObj q1 step ms (step s x j) (plan j).1 (plan j).2 := rfl
+        oneShotScenarioTreeObj q1 step ms (step s x j) (plan j).1 (plan j).2 := by rfl
 
 /-- Uniform upper bound on `oneShotScenarioTreeObj` whenever `0 ≤ M` and `q1 s x ≤ M` everywhere. -/
 private lemma oneShotScenarioTreeObj_le_mul {S X : Type*}
@@ -480,28 +481,27 @@ noncomputable def mcPathQ {S X : Type*}
 @[simp, grind =]
 theorem mcPathQ_zero {S X : Type*}
     (q1 : S → X → ℝ) (step : S → X → ℕ → S) (s : S) (x : X) :
-    mcPathQ q1 step 0 s x = q1 s x := rfl
+    mcPathQ q1 step 0 s x = q1 s x := by rfl
 
 /-- Recursive step of `mcPathQ` at look-ahead depth $k + 1$. -/
 theorem mcPathQ_succ {S X : Type*}
     (q1 : S → X → ℝ) (step : S → X → ℕ → S) (k : ℕ) (s : S) (x : X) :
     mcPathQ q1 step (k + 1) s x =
-      q1 s x + ⨆ x' : X, mcPathQ q1 step k (step s x 0) x' := rfl
+      q1 s x + ⨆ x' : X, mcPathQ q1 step k (step s x 0) x' := by rfl
 
 /-- When all $k$ branching counts are equal to $1$ (`List.replicate k 1`), the scenario-tree
 acquisition function `mcScenarioTreeQ` coincides with the multi-step path acquisition function
 `mcPathQ`. -/
 theorem mcScenarioTreeQ_replicate_one_eq_mcPathQ {S X : Type*}
-    (q1 : S → X → ℝ) (step : S → X → ℕ → S) :
-    (k : ℕ) → (s : S) → (x : X) →
-      mcScenarioTreeQ q1 step (List.replicate k 1) s x = mcPathQ q1 step k s x
-  | 0, s, x => rfl
-  | k + 1, s, x => by
+    (q1 : S → X → ℝ) (step : S → X → ℕ → S) (k : ℕ) (s : S) (x : X) :
+    mcScenarioTreeQ q1 step (List.replicate k 1) s x = mcPathQ q1 step k s x := by
+  induction k generalizing s x with
+  | zero => rfl
+  | succ k ih =>
       simp only [List.replicate_succ, mcScenarioTreeQ_cons, Nat.cast_one, inv_one, one_mul,
         Fin.sum_univ_one, Fin.coe_ofNat_eq_mod, Nat.zero_mod, mcPathQ_succ]
       congr 1
-      refine iSup_congr fun x' ↦ ?_
-      exact mcScenarioTreeQ_replicate_one_eq_mcPathQ q1 step k (step s x 0) x'
+      exact iSup_congr fun x' ↦ ih (step s x 0) x'
 
 end MultiStepScenarioTrees
 
@@ -515,7 +515,7 @@ def remainingBudgetOfCosts (B : ℝ) (obsCosts : List ℝ) : ℝ :=
 
 /-- Unfolding lemma for `remainingBudgetOfCosts`. -/
 lemma remainingBudgetOfCosts_def (B : ℝ) (obsCosts : List ℝ) :
-    remainingBudgetOfCosts B obsCosts = B - obsCosts.sum := rfl
+    remainingBudgetOfCosts B obsCosts = B - obsCosts.sum := by rfl
 
 /-- Before any evaluations (`obsCosts = []`), the remaining budget equals the initial budget $B$. -/
 @[simp, grind =]
@@ -538,7 +538,7 @@ def scheduledFantasyBudget (remBudget : ℝ) (fantasyCosts : List ℝ) : ℝ :=
 
 /-- Unfolding lemma for `scheduledFantasyBudget`. -/
 lemma scheduledFantasyBudget_def (remBudget : ℝ) (fantasyCosts : List ℝ) :
-    scheduledFantasyBudget remBudget fantasyCosts = min fantasyCosts.sum remBudget := rfl
+    scheduledFantasyBudget remBudget fantasyCosts = min fantasyCosts.sum remBudget := by rfl
 
 /-- The scheduled fantasy budget never exceeds the true remaining budget $B_n$. -/
 theorem scheduledFantasyBudget_le_remBudget (remBudget : ℝ) (fantasyCosts : List ℝ) :
@@ -604,7 +604,7 @@ noncomputable def benchmarkCost {d : ℕ} (α β γ : ℝ) (xStar x : Fin d → 
 /-- Unfolding lemma for `benchmarkCost`. -/
 lemma benchmarkCost_def {d : ℕ} (α β γ : ℝ) (xStar x : Fin d → ℝ) :
     benchmarkCost α β γ xStar x =
-      Real.exp ((α / d) * ∑ i : Fin d, Real.cos (β * (x i - xStar i + γ))) := rfl
+      Real.exp ((α / d) * ∑ i : Fin d, Real.cos (β * (x i - xStar i + γ))) := by rfl
 
 /-- Strict positivity of the benchmark cost function $c(x) > 0$ for all parameters and inputs. -/
 theorem benchmarkCost_pos {d : ℕ} (α β γ : ℝ) (xStar x : Fin d → ℝ) :
@@ -736,7 +736,7 @@ noncomputable def dropwaveObjective (x : Fin 2 → ℝ) : ℝ :=
 /-- Unfolding lemma for `dropwaveObjective`. -/
 lemma dropwaveObjective_def (x : Fin 2 → ℝ) :
     dropwaveObjective x =
-      (1 + 12 * Real.sqrt (x 0 ^ 2 + x 1 ^ 2)) / ((1 / 2 : ℝ) * (x 0 ^ 2 + x 1 ^ 2) + 2) := rfl
+      (1 + 12 * Real.sqrt (x 0 ^ 2 + x 1 ^ 2)) / ((1 / 2 : ℝ) * (x 0 ^ 2 + x 1 ^ 2) + 2) := by rfl
 
 /-- Evaluation of `dropwaveObjective` at the origin $x = 0$. -/
 @[simp, grind =]
@@ -757,7 +757,7 @@ noncomputable def alpine1Objective {d : ℕ} (x : Fin d → ℝ) : ℝ :=
 
 /-- Unfolding lemma for `alpine1Objective`. -/
 lemma alpine1Objective_def {d : ℕ} (x : Fin d → ℝ) :
-    alpine1Objective x = ∑ i : Fin d, |x i * Real.sin (x i) + (1 / 10 : ℝ) * x i| := rfl
+    alpine1Objective x = ∑ i : Fin d, |x i * Real.sin (x i) + (1 / 10 : ℝ) * x i| := by rfl
 
 /-- Evaluation of `alpine1Objective` at the origin $x = 0$. -/
 @[simp, grind =]
@@ -781,7 +781,8 @@ noncomputable def ackleyObjective {d : ℕ} (x : Fin d → ℝ) : ℝ :=
 lemma ackleyObjective_def {d : ℕ} (x : Fin d → ℝ) :
     ackleyObjective x =
       20 * Real.exp (-(1 / 5 : ℝ) * Real.sqrt ((d : ℝ)⁻¹ * ∑ i : Fin d, x i ^ 2)) +
-        Real.exp ((d : ℝ)⁻¹ * ∑ i : Fin d, Real.cos (2 * Real.pi * x i)) - 20 - Real.exp 1 := rfl
+        Real.exp ((d : ℝ)⁻¹ * ∑ i : Fin d, Real.cos (2 * Real.pi * x i)) - 20 -
+          Real.exp 1 := by rfl
 
 /-- Evaluation of `ackleyObjective` at the origin $x = 0$ for $d > 0$: equals $0$. -/
 theorem ackleyObjective_zero {d : ℕ} (hd : 0 < d) :
@@ -844,7 +845,7 @@ noncomputable def shekel5Objective (x : Fin 4 → ℝ) : ℝ :=
 /-- Unfolding lemma for `shekel5Objective`. -/
 lemma shekel5Objective_def (x : Fin 4 → ℝ) :
     shekel5Objective x =
-      ∑ j : Fin 5, ((∑ i : Fin 4, (x i - shekel5Center i j) ^ 2) + shekel5Weight j)⁻¹ := rfl
+      ∑ j : Fin 5, ((∑ i : Fin 4, (x i - shekel5Center i j) ^ 2) + shekel5Weight j)⁻¹ := by rfl
 
 /-- Strict positivity of `shekel5Objective` everywhere on $\mathbb{R}^4$. -/
 theorem shekel5Objective_pos (x : Fin 4 → ℝ) :
@@ -872,7 +873,7 @@ noncomputable def robotPushDistance (wTarget wPush : Fin 2 → ℝ) : ℝ :=
 /-- Unfolding lemma for `robotPushDistance`. -/
 lemma robotPushDistance_def (wTarget wPush : Fin 2 → ℝ) :
     robotPushDistance wTarget wPush =
-      Real.sqrt ((wTarget 0 - wPush 0) ^ 2 + (wTarget 1 - wPush 1) ^ 2) := rfl
+      Real.sqrt ((wTarget 0 - wPush 0) ^ 2 + (wTarget 1 - wPush 1) ^ 2) := by rfl
 
 /-- Nonnegativity of `robotPushDistance`. -/
 theorem robotPushDistance_nonneg (wTarget wPush : Fin 2 → ℝ) :
@@ -892,7 +893,7 @@ noncomputable def robotPushCost (ε : ℝ) (wPush : Fin 2 → ℝ) : ℝ :=
 
 /-- Unfolding lemma for `robotPushCost`. -/
 lemma robotPushCost_def (ε : ℝ) (wPush : Fin 2 → ℝ) :
-    robotPushCost ε wPush = Real.sqrt (wPush 0 ^ 2 + wPush 1 ^ 2) + ε := rfl
+    robotPushCost ε wPush = Real.sqrt (wPush 0 ^ 2 + wPush 1 ^ 2) + ε := by rfl
 
 /-- The robot pushing evaluation cost is bounded below by the baseline energy constant
 $\varepsilon$. -/

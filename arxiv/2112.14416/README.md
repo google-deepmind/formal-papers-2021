@@ -1,5 +1,7 @@
 # Irreducibility of Enumerable Betting-Strategies (`arXiv:2112.14416`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of George Barmpalias and Lu Liu, *"Irreducibility of enumerable
 betting-strategies"* (`arXiv:2112.14416`, `2021-12-29`). All formalized results in
 `namespace Papers.arxiv_2112_14416` are verified with zero `sorry`s under standard Lean axioms
@@ -12,14 +14,14 @@ reductions of Sections 2–4 are proved unconditionally. Two literal statements 
 (`claim4_4_literal_false` and `claim4_7_literal_false`) and are formally proved with sharp repairs
 (`exists_nonRandom_not_succeedsOn_stabilized` and `claim4_7_repaired`). Neither omission affects
 **Theorem 1.5**, which is proved unconditionally. See
-[Refuted Key Results](#refuted-key-results) and [Formalization Notes](#formalization-notes).
+[Formalization Notes](#formalization-notes).
 
 ## Source & Attribution
 
 - **Title**: *Irreducibility of enumerable betting-strategies*
 - **Author(s)**: George Barmpalias, Lu Liu
 - **Copyright**: Copyright © 2021 George Barmpalias, Lu Liu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.14416 (`arXiv:2112.14416v1`); arXiv math.PR (2021)
+- **Source**: https://arxiv.org/abs/2112.14416 (`arXiv:2112.14416v2`); arXiv math.PR (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -56,19 +58,6 @@ reductions of Sections 2–4 are proved unconditionally. Two literal statements 
   conjecture (Eq. (3)) concerning general computable $\mathcal{M}$-gales, which is not claimed as a
   theorem and is not axiomatized.
 
-## Refuted Key Results
-
-- **Claim 4.4** (`generalizebetting3combine.tex:122–131`, `arXiv:2112.14416`):
-  refuted as literally stated (without a computable level bound per strategy) in
-  `Papers.arxiv_2112_14416.claim4_4_literal_false` (with standing-hypothesis non-vacuity witness
-  `Papers.arxiv_2112_14416.claim4_4_standing_nonvacuous`) in `SubclassesCounters.lean` under
-  standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
-- **Downstream results:** None depend on the literal unstabilized form — **Theorem 1.5**
-  (`sidedcombine-main2.tex:419–423`) is proved unconditionally via index-stabilized computable
-  approximations in `Papers.arxiv_2112_14416.exists_nonRandom_not_succeedsOn_kastergale_or_muchgale`,
-  and the index-stabilized version of Claim 4.4 is proved in
-  `Papers.arxiv_2112_14416.exists_nonRandom_not_succeedsOn_stabilized`.
-
 ## Formalization Notes
 
 Three formalization notes clarify Section 4 of the compiled LaTeX source (`arXiv:2112.14416`), each
@@ -95,7 +84,9 @@ verified inside `namespace Papers.arxiv_2112_14416` under standard Lean axioms (
    - **Sharp repair**: `Papers.arxiv_2112_14416.exists_nonRandom_not_succeedsOn_stabilized`
      (`Subclasses.lean`) adds a computable level bound `lvlOf : ℕ → ℕ` requiring every finite prefix
      of strategy `m` to remain inside `𝓜 (lvlOf m)`.
-   - **Theorem 1.5 (`sidedcombine-main2.tex:419–423`)**: proved unconditionally via
+   - **Downstream results & Theorem 1.5 (`sidedcombine-main2.tex:419–423`)**: no downstream results
+     depend on the literal unstabilized form; **Theorem 1.5** is proved unconditionally via
+     index-stabilized computable approximations in
      `Papers.arxiv_2112_14416.exists_nonRandom_not_succeedsOn_kastergale_or_muchgale`
      (`Subclasses.lean`), since `kasterStageRat` stabilizes inside `kastergaleApproxClass` and
      `liStageRat (l + 1) i` stabilizes inside `muchgaleApproxClass l`.

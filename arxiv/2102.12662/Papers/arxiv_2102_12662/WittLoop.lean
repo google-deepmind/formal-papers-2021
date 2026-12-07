@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sandro Mattarei, "A sandwich in thin Lie
-   algebras", arXiv:2102.12662 (v1), https://arxiv.org/abs/2102.12662 (Proc. Edinb. Math. Soc.,
+   algebras", arXiv:2102.12662 (v2), https://arxiv.org/abs/2102.12662 (Proc. Edinb. Math. Soc.,
    II. Ser. 65 (2022), 136-145). Original paper copyright (c) 2021 Sandro Mattarei, licensed under
    CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -26,7 +26,7 @@ For every prime $p \ge 3$, we prove that $L(W_1(p), p - 1)$ is an infinite-dimen
 algebra with second diamond $L_p$, and for $p \ge 5$ it admits the explicit sandwich element
 $y_p = t \otimes X^{p-1} \partial_X \in L_1$ spanning $C_{L_1}(L_2)$, illustrating the loop
 algebra realizations of Sandro Mattarei, *A sandwich in thin Lie algebras*
-(`arXiv:2102.12662v1` / `arXiv:2102.12662`, `Sandwiches.tex`).
+(`arXiv:2102.12662v2` / `arXiv:2102.12662`, `Sandwiches.tex`).
 Concrete instantiations at $p = 7$ and $p = 5$ establish joint intended-domain satisfiability of
 the main sandwich theorems, the characteristic-$5$ borderline remark, and a non-homogeneous ideal
 witness in $L(W_1(7), 6)$ containing no term of the lower central series.

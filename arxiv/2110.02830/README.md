@@ -1,5 +1,7 @@
 # Parameterized Algorithms for the Steiner Arborescence Problem on a Hypercube
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of *Parameterized Algorithms for the Steiner Arborescence Problem
 on a Hypercube* (`arXiv:2110.02830v1`) in `namespace Papers.arxiv_2110_02830`, exported via
 `Papers/arxiv_2110_02830.lean`.

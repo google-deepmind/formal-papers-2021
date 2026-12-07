@@ -1,14 +1,16 @@
 # Fast and Accurate Randomized Algorithms for Low-Rank Tensor Decompositions
 
-Lean 4 formalization of Linjian Ma and Edgar Solomonik, *"Fast and Accurate Randomized Algorithms for Low-rank Tensor Decompositions"* (`arXiv:2104.01101v1`, submitted April 2, 2021), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Linjian Ma and Edgar Solomonik, *"Fast and Accurate Randomized Algorithms for Low-rank Tensor Decompositions"* (`arXiv:2104.01101v2`, submitted April 2, 2021), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-This note documents a mathematical discrepancy in the sample-complexity statements for Kronecker leverage-score sampling in Linjian Ma and Edgar Solomonik, *"Fast and Accurate Randomized Algorithms for Low-rank Tensor Decompositions"* (`arXiv:2104.01101v1`), together with the formal counterexamples (`Papers/arxiv_2104_01101/Errata.lean`) and adjusted formulations (`Papers/arxiv_2104_01101/LeverageSamplingLS.lean`).
+This note documents a mathematical discrepancy in the sample-complexity statements for Kronecker leverage-score sampling in Linjian Ma and Edgar Solomonik, *"Fast and Accurate Randomized Algorithms for Low-rank Tensor Decompositions"* (`arXiv:2104.01101v2`), together with the formal counterexamples (`Papers/arxiv_2104_01101/Errata.lean`) and adjusted formulations (`Papers/arxiv_2104_01101/LeverageSamplingLS.lean`).
 
 ### 1. Omitted Logarithmic Coupon-Collector Factor in Leverage-Score Sampling Bounds
 
-- **Compiled locations in `arXiv:2104.01101v1`**:
+- **Compiled locations in `arXiv:2104.01101v2`**:
   - **Lemma A.10** (`contents/leverage.tex:36-39`, ``): states that $m = \mathcal{O}(R^{N-1} / (\varepsilon^2 \delta))$ leverage-score row samples suffice for $\mathbf{S} \in \mathbb{R}^{m \times s^{N-1}}$ to be a $(1/2, \delta, \varepsilon)$-accurate sketching matrix for $\mathbf{P} = \mathbf{A}^{(1)} \otimes \cdots \otimes \mathbf{A}^{(N-1)} \in \mathbb{R}^{s^{N-1} \times R^{N-1}}$ (with $s > R$).
   - **Theorem A.11** (`contents/leverage.tex:50-64`, ``, eq. ``): states that $m = \mathcal{O}(R^{N-1} / (\varepsilon \delta))$ leverage-score row samples suffice for sketched unconstrained linear least squares with probability at least $1 - \delta$.
   - **Theorem 4.2** (`contents/ls.tex:29-41`, ``): states that $m = \mathcal{O}(R^{N-1} / (\varepsilon^2 \delta))$ leverage-score row samples suffice for sketched rank-$R$ constrained linear least squares with probability at least $1 - \delta$.
@@ -35,14 +37,14 @@ This note documents a mathematical discrepancy in the sample-complexity statemen
 - **Title**: *Fast and Accurate Randomized Algorithms for Low-rank Tensor Decompositions*
 - **Author(s)**: Linjian Ma, Edgar Solomonik
 - **Copyright**: Copyright © 2021 Linjian Ma, Edgar Solomonik (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.01101 (`arXiv:2104.01101v1`); arXiv math.NA (2021)
+- **Source**: https://arxiv.org/abs/2104.01101 (`arXiv:2104.01101v2`); arXiv math.NA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope & Foundations
 
-- **Mathematical scope**: All compiled definitions, algorithms, lemmas, theorems, structural identities, and analytical examples in `arXiv:2104.01101v1` (Sections 2–6 and Appendices A–B) are formalized, including:
+- **Mathematical scope**: All compiled definitions, algorithms, lemmas, theorems, structural identities, and analytical examples in `arXiv:2104.01101v2` (Sections 2–6 and Appendices A–B) are formalized, including:
   - Tucker decomposition, HOOI subproblem equivalence, CP decomposition, CP-via-Tucker exactness, and randomized ALS algorithms (`Tucker-ALS`, `CP-ALS`, `Init-RRF`, `Sketch-Tucker-ALS`, `RSVD-LRLS`, `CP-Sketch-Tucker`).
   - Kronecker-product leverage-score factorization, importance sampling, matrix/tensor coherence, and `(γ, δ, ε)`-accurate sketching matrices.
   - Unconstrained, rank-constrained, and general linearly constrained sketched least squares via `(1/2, δ, ε)`-accurate sketching matrices, `TensorSketch`, and leverage-score sampling.
@@ -65,7 +67,7 @@ This note documents a mathematical discrepancy in the sample-complexity statemen
 
 ## Source Correspondence
 
-| Source Item (`arXiv:2104.01101v1`) | Lean 4 Declaration(s) (`Papers.arxiv_2104_01101.*`) |
+| Source Item (`arXiv:2104.01101v2`) | Lean 4 Declaration(s) (`Papers.arxiv_2104_01101.*`) |
 | --- | --- |
 | Algorithm 1 (``) | `hooiSweepStep`, `tuckerALS` (`Defs.lean`) |
 | Algorithm 2 (``) | `cpALSUpdate`, `cpALS` (`Defs.lean`) |

@@ -6,7 +6,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhenan Fan, Huang Fang, Michael P.
-   Friedlander, "Cardinality-constrained structured data-fitting problems", arXiv:2107.11373v1
+   Friedlander, "Cardinality-constrained structured data-fitting problems", arXiv:2107.11373v2
    (2021-07-23), https://arxiv.org/abs/2107.11373. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -83,7 +83,7 @@ recovery optimality for cardinality-constrained structured data-fitting problems
 
 ## Source correspondence
 
-Read against `main.tex` (`arXiv:2107.11373v1`):
+Read against `main.tex` (`arXiv:2107.11373v2`):
 * `\label{eq:main_prob}`, `\label{alg:primal_recover}`:
   `Papers.arxiv_2107_11373.IsMainFeasible`, `Papers.arxiv_2107_11373.IsAlgStoppingAt`.
 * `\label{prob:primal1}`, `\label{prob:primal3}`:

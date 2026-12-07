@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sandro Mattarei, "A sandwich in thin Lie
-   algebras", arXiv:2102.12662 (v1), https://arxiv.org/abs/2102.12662 (Proc. Edinb. Math. Soc.,
+   algebras", arXiv:2102.12662 (v2), https://arxiv.org/abs/2102.12662 (Proc. Edinb. Math. Soc.,
    II. Ser. 65 (2022), 136-145). Original paper copyright (c) 2021 Sandro Mattarei, licensed under
    CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -45,7 +45,7 @@ maximal class are not thin (`¬ IsThinLieAlgebra`).
 ## Source correspondence
 
 - Sections 1 and 2 (`Sandwiches.tex`,
-  `arXiv:2102.12662v1`, lines 129–131 and 190–197): infinite-dimensional graded Lie algebras of
+  `arXiv:2102.12662v2`, lines 129–131 and 190–197): infinite-dimensional graded Lie algebras of
   maximal class, exclusion from thin Lie algebras, and the sandwich property of a generator $y$ of
   $C_{L_1}(L_2)$.
 -/

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Wenshuo Guo, Fang-Wei Fu, "Two Public-Key
-   Cryptosystems Based on Expanded Gabidulin Codes", arXiv:2107.01610 (v1),
+   Cryptosystems Based on Expanded Gabidulin Codes", arXiv:2107.01610 (v3),
    https://arxiv.org/abs/2107.01610. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import TauCeti.InformationTheory.Coding.GeneratorParityCheck
 # Rank Metric Codes, Singleton-Type Bound, MRD Codes, and Gabidulin Codes
 
 This module formalizes Section 2 of Wenshuo Guo and Fang-Wei Fu,
-*"Two Public Key Cryptosystems Based on Expanded Gabidulin Codes"* (`arXiv:2107.01610v1`):
+*"Two Public Key Cryptosystems Based on Expanded Gabidulin Codes"* (`arXiv:2107.01610v3`):
 
 1. **Rank metric codes (Section 2.2)**:
    - `rankSupport F x`: the $F$-linear subspace of $E$ spanned by the components of
@@ -45,14 +45,14 @@ This module formalizes Section 2 of Wenshuo Guo and Fang-Wei Fu,
      `frobeniusAuto`: componentwise Frobenius powers $\alpha^{[i]} = \alpha^{q^i}$,
      $\bm{v}^{[i]}$, and $\mathcal{C}^{[i]} = \{\bm{c}^{[i]} : \bm{c} \in \mathcal{C}\}$
      (`main.tex` line 160).
-   - **Definition 1 (`\label{definition1}`, `main.tex` line 162)**:
+   - **Definition 5 (`main.tex` line 162)**:
      `gabidulinGenMatrix` and `gabidulinCode F k g` ($\mathrm{Gab}_{n, k}(\bm{g})$).
-   - **Theorem 2 (`\label{mrd}`, `main.tex` line 175)**:
+   - **Theorem 6 (`main.tex` line 175)**:
      `linearIndependent_row_gabidulinGenMatrix`, `finrank_gabidulinCode`,
      `card_sub_add_one_le_rankWeight_of_mem_gabidulinCode`, `minRankDist_gabidulinCode`,
      `isMRD_gabidulinCode`, `isMDS_gabidulinCode`, and `gabidulin_unique_rank_decoding` (unique
      decoding of rank errors up to $\lfloor (n - k) / 2 \rfloor$, `main.tex` line 179).
-   - **Theorem 3 (`main.tex` line 181)**:
+   - **Theorem 7 (`main.tex` line 181)**:
      `rankWeight_eq_of_mem_euclideanDual_gabidulinCode_sub_one` and
      `euclideanDual_gabidulinCode_eq` proving that the Euclidean dual of
      $\mathrm{Gab}_{n, k}(\bm{g})$ is $\mathrm{Gab}_{n, n - k}(\bm{h}^{q^{-(n - k - 1)}})$ for a
@@ -77,19 +77,19 @@ This module formalizes Section 2 of Wenshuo Guo and Fang-Wei Fu,
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2107.01610v1`), Section 2:
+* `main.tex` (`arXiv:2107.01610v3`), Section 2:
   * Section 2.2 (lines 130–157): Definitions of `rankSupport`, `rankWeight`, `rankDist`,
     `minRankDist`, Proposition 1 (`singleton_rank_bound`), and Remark 1 (`IsMRD`, `IsMRD.isMDS`).
-  * Section 2.3 (lines 159–184): Definition 1 (`\label{definition1}`, `gabidulinGenMatrix`,
-    `gabidulinCode`), Theorem 2 (`\label{mrd}`, `isMRD_gabidulinCode`, `minRankDist_gabidulinCode`,
-    `gabidulin_unique_rank_decoding`), and Theorem 3 (`euclideanDual_gabidulinCode_eq`).
+  * Section 2.3 (lines 159–184): Definition 5 (`gabidulinGenMatrix`,
+    `gabidulinCode`), Theorem 6 (`isMRD_gabidulinCode`, `minRankDist_gabidulinCode`,
+    `gabidulin_unique_rank_decoding`), and Theorem 7 (`euclideanDual_gabidulinCode_eq`).
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -105,7 +105,7 @@ variable (F : Type*) {E ι : Type*} [Field F] [Field E] [Algebra F E]
 
 /-- The **rank support** $\mathrm{Supp}(\bm{x})$ of a vector $\bm{x} \in E^\iota$ over a base field
 $F$, defined as the $F$-linear subspace of $E$ spanned by the components of $\bm{x}$. -/
-def rankSupport (x : ι → E) : Submodule F E :=
+@[expose] def rankSupport (x : ι → E) : Submodule F E :=
   Submodule.span F (Set.range x)
 
 /-- Definitional unfolding of `rankSupport`. -/
@@ -165,7 +165,7 @@ instance instFiniteRankSupport [Finite ι] (x : ι → E) :
 
 /-- The **rank weight** $w_R(\bm{x})$ of a vector $\bm{x} \in E^\iota$ over $F$, defined as the
 dimension of $\mathrm{Supp}(\bm{x})$ over $F$. -/
-def rankWeight (x : ι → E) : ℕ :=
+@[expose] def rankWeight (x : ι → E) : ℕ :=
   Module.finrank F (rankSupport F x)
 
 /-- Definitional unfolding of `rankWeight`. -/
@@ -265,7 +265,7 @@ theorem card_le_finrank_of_rankWeight_eq_card [Fintype ι] [FiniteDimensional F 
 
 /-- The **rank distance** $d_R(\bm{x}, \bm{y}) = w_R(\bm{x} - \bm{y})$ between two vectors
 $\bm{x}, \bm{y} \in E^\iota$. -/
-def rankDist (x y : ι → E) : ℕ :=
+@[expose] def rankDist (x y : ι → E) : ℕ :=
   rankWeight F (x - y)
 
 /-- Definitional unfolding of `rankDist`. -/
@@ -308,7 +308,7 @@ theorem rankDist_le_hammingDist [Fintype ι] [DecidableEq E] (x y : ι → E) :
 /-- The **minimum rank distance** $d_R(\mathcal{C})$ of a linear code
 $\mathcal{C} \subseteq E^\iota$, defined as the minimum rank weight of nonzero codewords in
 $\mathcal{C}$ (and $0$ when $\mathcal{C} = \bot$). -/
-def minRankDist (C : LinearCode E ι) : ℕ :=
+@[expose] def minRankDist (C : LinearCode E ι) : ℕ :=
   sInf {d : ℕ | ∃ c ∈ C, c ≠ 0 ∧ rankWeight F c = d}
 
 /-- Definitional unfolding of `minRankDist`. -/
@@ -490,7 +490,7 @@ end RankMetric
 section FrobeniusAndGabidulin
 
 /-- The $i$-th $q$-Frobenius power $\alpha^{[i]} = \alpha^{q^i}$ (`main.tex` line 160). -/
-def frobeniusPow (q : ℕ) (i : ℕ) {R : Type*} [Semiring R] (x : R) : R :=
+@[expose] def frobeniusPow (q : ℕ) (i : ℕ) {R : Type*} [Semiring R] (x : R) : R :=
   x ^ (q ^ i)
 
 /-- Definitional unfolding of `frobeniusPow`. -/
@@ -511,7 +511,7 @@ theorem frobeniusPow_frobeniusPow (q i j : ℕ) {R : Type*} [Semiring R] (x : R)
 
 /-- Componentwise $i$-th $q$-Frobenius power $\bm{v}^{[i]}$ of a vector $\bm{v} \in R^\iota$
 (`main.tex` line 160). -/
-def vecFrobeniusPow (q : ℕ) (i : ℕ) {R ι : Type*} [Semiring R] (v : ι → R) : ι → R :=
+@[expose] def vecFrobeniusPow (q : ℕ) (i : ℕ) {R ι : Type*} [Semiring R] (v : ι → R) : ι → R :=
   fun j ↦ frobeniusPow q i (v j)
 
 /-- Pointwise evaluation of `vecFrobeniusPow`. -/
@@ -531,7 +531,7 @@ theorem vecFrobeniusPow_vecFrobeniusPow (q i j : ℕ) {R ι : Type*} [Semiring R
   ext l; exact frobeniusPow_frobeniusPow q i j (v l)
 
 /-- Entrywise $i$-th $q$-Frobenius power $M^{[i]}$ of a matrix $M$. -/
-def matFrobeniusPow (q : ℕ) (i : ℕ) {R ρ ι : Type*} [Semiring R] (M : Matrix ρ ι R) :
+@[expose] def matFrobeniusPow (q : ℕ) (i : ℕ) {R ρ ι : Type*} [Semiring R] (M : Matrix ρ ι R) :
     Matrix ρ ι R :=
   Matrix.of fun r c ↦ frobeniusPow q i (M r c)
 
@@ -573,7 +573,7 @@ theorem frobeniusAuto_apply [FiniteDimensional F E] (i : ℕ) (x : E) :
 a linear code $\mathcal{C} \subseteq E^\iota$ (`main.tex` line 160), defined as the $E$-span of
 $\{\bm{c}^{[i]} : \bm{c} \in \mathcal{C}\}$ (which coincides set-theoretically with
 $\{\bm{c}^{[i]} : \bm{c} \in \mathcal{C}\}$ whenever $E / F$ is finite-dimensional). -/
-def codeFrobeniusPow (i : ℕ) (C : LinearCode E ι) : LinearCode E ι :=
+@[expose] def codeFrobeniusPow (i : ℕ) (C : LinearCode E ι) : LinearCode E ι :=
   Submodule.span E (vecFrobeniusPow (Fintype.card F) i '' (C : Set (ι → E)))
 
 omit [Field F] [Algebra F E] in
@@ -712,10 +712,10 @@ theorem finrank_codeFrobeniusPow [FiniteDimensional F E] [Finite ι] (i : ℕ)
   let b' := Module.Basis.mk hli hspan
   rw [Module.finrank_eq_card_basis b', Fintype.card_fin]
 
-/-- **Definition 1 (`\label{definition1}`, `main.tex` line 162)**:
+/-- **Definition 5 (`main.tex` line 162)**:
 The $k \times n$ generator matrix
 $G = (g_j^{[i]})_{0 \le i < k, 0 \le j < n}$ of an $[n, k]$ Gabidulin code over $E$. -/
-def gabidulinGenMatrix (q : ℕ) {n : ℕ} (k : ℕ) (g : Fin n → E) :
+@[expose] def gabidulinGenMatrix (q : ℕ) {n : ℕ} (k : ℕ) (g : Fin n → E) :
     Matrix (Fin k) (Fin n) E :=
   Matrix.of fun (i : Fin k) (j : Fin n) ↦ frobeniusPow q (i : ℕ) (g j)
 
@@ -730,11 +730,11 @@ theorem gabidulinGenMatrix_apply (q : ℕ) {n : ℕ} (k : ℕ) (g : Fin n → E)
 theorem row_gabidulinGenMatrix (q : ℕ) {n : ℕ} (k : ℕ) (g : Fin n → E) (i : Fin k) :
     (gabidulinGenMatrix q k g).row i = vecFrobeniusPow q (i : ℕ) g := rfl
 
-/-- **Definition 1 (`\label{definition1}`, `main.tex` line 162)**:
+/-- **Definition 5 (`main.tex` line 162)**:
 The $[n, k]$ **Gabidulin code** $\mathrm{Gab}_{n, k}(\bm{g}) \subseteq E^{\mathrm{Fin}\ n}$
 generated by $\bm{g} \in E^{\mathrm{Fin}\ n}$ over a finite base field $F$ of cardinality
 $q = |F|$. -/
-def gabidulinCode {n : ℕ} (k : ℕ) (g : Fin n → E) : LinearCode E (Fin n) :=
+@[expose] def gabidulinCode {n : ℕ} (k : ℕ) (g : Fin n → E) : LinearCode E (Fin n) :=
   (gabidulinGenMatrix (Fintype.card F) k g).generatedBy
 
 omit [Field F] [Algebra F E] in
@@ -927,7 +927,7 @@ theorem card_sub_add_one_le_rankWeight_of_mem_gabidulinCode {n k : ℕ}
     exact hne (Matrix.zero_vecMul _)
   exact card_sub_add_one_le_rankWeight_vecMul_gabidulinGenMatrix F hg hkn ha
 
-/-- **Theorem 2 (`\label{mrd}`, `main.tex` line 175)**:
+/-- **Theorem 6 (`main.tex` line 175)**:
 The minimum rank distance of an $[n, k]$ Gabidulin code $\mathrm{Gab}_{n, k}(\bm{g})$
 (with $1 \le k \le n$ and $w_R(\bm{g}) = n$) attains the Singleton-type bound:
 $d_R(\mathrm{Gab}_{n, k}(\bm{g})) = n - k + 1$. -/
@@ -940,7 +940,7 @@ theorem minRankDist_gabidulinCode {n k : ℕ} {g : Fin n → E}
   · rw [le_minRankDist_iff F hne]
     exact fun c hc hne_c ↦ card_sub_add_one_le_rankWeight_of_mem_gabidulinCode F hg hkn hc hne_c
 
-/-- **Theorem 2 (`\label{mrd}`, `main.tex` line 175)**:
+/-- **Theorem 6 (`main.tex` line 175)**:
 Every $[n, k]$ Gabidulin code $\mathrm{Gab}_{n, k}(\bm{g})$ (with $1 \le k \le n$ and
 $w_R(\bm{g}) = n$) is a Maximum Rank Distance (`IsMRD`) code. -/
 theorem isMRD_gabidulinCode {n k : ℕ} {g : Fin n → E}
@@ -949,7 +949,7 @@ theorem isMRD_gabidulinCode {n k : ℕ} {g : Fin n → E}
   rw [isMRD_iff_minRankDist_eq F (gabidulinCode_ne_bot F hg hk hkn),
     minRankDist_gabidulinCode F hg hk hkn, finrank_gabidulinCode F hg hkn, Fintype.card_fin]
 
-/-- By Remark 1 and Theorem 2, every $[n, k]$ Gabidulin code (with $1 \le k \le n$ and
+/-- By Remark 1 and Theorem 6, every $[n, k]$ Gabidulin code (with $1 \le k \le n$ and
 $w_R(\bm{g}) = n$) is Maximum Distance Separable (`TauCeti.IsMDS`) in the Hamming metric, with
 $d_H(\mathrm{Gab}_{n, k}(\bm{g})) = n - k + 1$. -/
 theorem isMDS_gabidulinCode [DecidableEq E] {n k : ℕ} {g : Fin n → E}
@@ -1017,7 +1017,7 @@ theorem gabidulin_unique_syndrome_decoding {n k : ℕ} {ρ : Type*}
   exact (gabidulin_unique_rank_decoding F hg hkn hmem
     (gabidulinCode F k g).zero_mem he₁ he₂ heq).1
 
-/-! ### 5. Theorem 3 (`main.tex` line 181: The dual of a Gabidulin code is a Gabidulin code) -/
+/-! ### 5. Theorem 7 (`main.tex` line 181: The dual of a Gabidulin code is a Gabidulin code) -/
 
 /-- Every nonzero vector $\bm{h} \in \mathrm{Gab}_{n, n - 1}(\bm{g})^\perp$ (with $1 \le n$ and
 $w_R(\bm{g}) = n$) has full rank weight $w_R(\bm{h}) = n$. -/
@@ -1216,7 +1216,7 @@ theorem euclideanDual_gabidulinCode_eq_of_mem_dual_sub_one [FiniteDimensional F 
     rw [finrank_gabidulinCode F hd_rk (by omega)]
     omega
 
-/-- **Theorem 3 (`main.tex` line 181)**:
+/-- **Theorem 7 (`main.tex` line 181)**:
 The Euclidean dual of an $[n, k]$ Gabidulin code $\mathrm{Gab}_{n, k}(\bm{g})$ (with
 $1 \le k < n$ and $w_R(\bm{g}) = n$) is also a Gabidulin code: there exists
 $\bm{h} \in \mathrm{Gab}_{n, n - 1}(\bm{g})^\perp$ with $w_R(\bm{h}) = n$ such that

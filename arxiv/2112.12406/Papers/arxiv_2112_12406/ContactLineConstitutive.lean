@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amrita Ghosh, Barbara Niethammer, Juan J.
    L. Velazquez, "Revisiting Shikhmurzaev's approach to the contact line problem",
-   arXiv:2112.12406 (v1), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
+   arXiv:2112.12406 (v4), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ mass transfer `(2.66)`–`(2.69)`, capillary Young–Laplace `(2.71)`, Marangoni
 tangential velocity `(2.73)`, generalized Navier slip `(2.75)`, solid interfacial velocity
 `(2.94e)`, linear barotropic equation of state `(2.74)`, and contact-line mass `(2.77)`, Young's
 law `(2.78)`, entropy reduction `(2.79)`, chemical-potential jump `(2.80)`, and missing condition
-`(2.81)` (`arXiv:2112.12406v1`, Section 2.3.3), together with errata counterexamples and joint
+`(2.81)` (`arXiv:2112.12406v4`, Section 2.3.3), together with errata counterexamples and joint
 non-vacuity witnesses, proved under standard Lean axioms.
 
 ## Main declarations
@@ -62,18 +62,18 @@ non-vacuity witnesses, proved under standard Lean axioms.
 
 ## Source correspondence
 
-* `new.tex`: Section 2.3.3
-  (`\label{gas_pressure}`–`\label{missing_cond}`, lines 683–854) and Section 2.4 (`\label{8}`,
-  lines 976, 987–988).
+* `Revision_new.tex`: Section 2.3.3
+  (`(2.63)`–`(2.81)`, lines 691–862) and Section 2.4 (`(2.93g)`, `(2.95a)`–`(2.95c)`,
+  lines 984, 995–996).
 
 ## Formalization Notes
 
-* `(2.65)` (`\label{2.}`, line 707): writes `-∇_τ p^s_i - p^s_i κ_Σ n_i` for `div_Σ (-p^s_i P_i)`,
+* `(2.65)` (line 714): writes `-∇_τ p^s_i - p^s_i κ_Σ n_i` for `div_Σ (-p^s_i P_i)`,
   opposite to `+p^s_i κ_Σ n_i` from `div_Σ P_i = -κ_Σ n_i` (as used in `(2.71)`).
-* `(2.72)` (`\label{40}`, line 758): asserts `(b^L / T)[(D v^L) n_i]_τ - ∇_τ p^s_i = 0` for
+* `(2.72)` (line 765): asserts `(b^L / T)[(D v^L) n_i]_τ - ∇_τ p^s_i = 0` for
   `i = 1, 2`; on `Σ₂` (`i = 2`), solid shear traction `-[S^S n_2]_τ` remains (yielding `(2.75)`).
-* `(2.74)` (`\label{45}`, line 771): writes `p^s_i = γ_i (ρ^s_{i,0} - ρ^s_i)`, opposite in sign to
-  `p^s_i = γ_i (ρ^s_i - ρ^s_{i,0})` in `(2.93g)`, `(2.94f)`, and `σ_{1e} > 0` (line 1037).
+* `(2.74)` (line 778): writes `p^s_i = γ_i (ρ^s_{i,0} - ρ^s_i)`, opposite in sign to
+  `p^s_i = γ_i (ρ^s_i - ρ^s_{i,0})` in `(2.93g)`, `(2.94f)`, and `σ_{1e} > 0` (line 1045).
 -/
 
 public section
@@ -202,7 +202,7 @@ theorem tensorSurfaceDiv_idealSurfaceStress {nField : (Fin 3 → ℝ) → (Fin 3
     tensorSurfaceDiv_tangentProj hn_unit hn_diff, hneg_ps, hP_grad, smul_smul]
   simp only [Pi.neg_apply, neg_mul_neg, add_comm]
 
-/-- Exact source text of `(2.65)` (`\label{2.}`, line 707): `-∇_τ p^s_i - p^s_i κ_Σ n_i`. -/
+/-- Exact source text of `(2.65)` (line 714): `-∇_τ p^s_i - p^s_i κ_Σ n_i`. -/
 def idealSurfaceStressDivSource (nField : (Fin 3 → ℝ) → (Fin 3 → ℝ)) (ps : (Fin 3 → ℝ) → ℝ)
     (x : Fin 3 → ℝ) : Fin 3 → ℝ :=
   -scalarTangentialGrad (nField x) ps x - (ps x * meanCurvature nField x) • nField x
@@ -266,14 +266,14 @@ theorem exists_curved_idealSurfaceStressDiv_ne_source :
 /-! #### 1b. Relaxation Mass Transfer (`(2.66)`–`(2.69)`) -/
 
 /-- Linearized surface chemical potential `μ^s_i = μ^s_{ie} + m_i (ρ^s_i - ρ^s_{ie})` (`(2.67)`,
-line 721). -/
+line 728). -/
 def linearizedSurfaceChemPotential (μse m ρse ρs : ℝ) : ℝ := μse + m * (ρs - ρse)
 theorem linearizedSurfaceChemPotential_def (μse m ρse ρs : ℝ) :
     linearizedSurfaceChemPotential μse m ρse ρs = μse + m * (ρs - ρse) := by rfl
 @[simp, grind =] theorem linearizedSurfaceChemPotential_apply (μse m ρse ρs : ℝ) :
     linearizedSurfaceChemPotential μse m ρse ρs = μse + m * (ρs - ρse) := by rfl
 
-/-- Interfacial density relaxation time `τ_i = (k_i T m_i)⁻¹` (line 730). -/
+/-- Interfacial density relaxation time `τ_i = (k_i T m_i)⁻¹` (line 736). -/
 def interfacialRelaxationTime (k T m : ℝ) : ℝ := (k * T * m)⁻¹
 theorem interfacialRelaxationTime_def (k T m : ℝ) :
     interfacialRelaxationTime k T m = (k * T * m)⁻¹ := by rfl
@@ -281,7 +281,7 @@ theorem interfacialRelaxationTime_def (k T m : ℝ) :
     interfacialRelaxationTime k T m = (k * T * m)⁻¹ := by rfl
 
 /-- Linear relaxation interfacial normal mass-transfer law
-`ρ^L (v^L_n - v^s_{i,n}) = (ρ^s_i - ρ^s_{ie}) / τ_i` (`(2.68)`, line 726). -/
+`ρ^L (v^L_n - v^s_{i,n}) = (ρ^s_i - ρ^s_{ie}) / τ_i` (`(2.68)`, line 733). -/
 def IsRelaxationMassTransfer (ρL vLn vsn ρs ρse τ : ℝ) : Prop := ρL * (vLn - vsn) = (ρs - ρse) / τ
 theorem isRelaxationMassTransfer_def (ρL vLn vsn ρs ρse τ : ℝ) :
     IsRelaxationMassTransfer ρL vLn vsn ρs ρse τ ↔ ρL * (vLn - vsn) = (ρs - ρse) / τ := Iff.rfl
@@ -303,7 +303,7 @@ theorem isRelaxationMassTransfer_of_onsager {ρL vLn vsn k T μs μse μL pL m �
   ring
 
 /-- Substituting `(2.68)` into `surfaceMassResidual = 0` yields the surface density relaxation
-equation `(2.69)` (`\label{42}`, line 736). -/
+equation `(2.69)` (line 743). -/
 theorem surfaceMassResidual_relaxation_iff {nField vτ : (Fin 3 → ℝ) → (Fin 3 → ℝ)}
     {ρs : (Fin 3 → ℝ) → ℝ} {dtSigmaρs vsn ρL vLn ρse τ : ℝ} {x : Fin 3 → ℝ}
     (hrel : IsRelaxationMassTransfer ρL vLn vsn (ρs x) ρse τ) :
@@ -317,7 +317,7 @@ theorem surfaceMassResidual_relaxation_iff {nField vτ : (Fin 3 → ℝ) → (Fi
 (`(2.70)`–`(2.75)`) -/
 
 /-- Capillary interfacial momentum balance `div_Σ S^s_i + (S^L - S^ξ) n_i = 0` (`(2.70)`, line
-745) for ideal surface stress `S^s_i = -p^s_i (I - n_i ⊗ n_i)`. -/
+752) for ideal surface stress `S^s_i = -p^s_i (I - n_i ⊗ n_i)`. -/
 def IsCapillaryMomentumBalance (nField : (Fin 3 → ℝ) → (Fin 3 → ℝ)) (ps : (Fin 3 → ℝ) → ℝ)
     (SL Sξ : Matrix (Fin 3) (Fin 3) ℝ) (x : Fin 3 → ℝ) : Prop :=
   tensorSurfaceDiv (nField x) (fun y ↦ idealSurfaceStress (nField y) (ps y)) x +
@@ -360,7 +360,7 @@ private lemma tangentialComp_capillary_diff_cl {nField : (Fin 3 → ℝ) → (Fi
   ext i; have hi := congrFun hproj i; simp only [Pi.add_apply, Pi.neg_apply, Pi.zero_apply] at hi ⊢
   linarith
 
-/-- **Normal Capillary Balance / Young–Laplace (`(2.71)`, line 753)**:
+/-- **Normal Capillary Balance / Young–Laplace (`(2.71)`, line 760)**:
 `(p^ξ - p^L) + (b^L / T) (n_i ⬝ᵥ (Dv^L n_i)) + p^s_i κ_Σ = 0`. -/
 theorem normal_capillaryMomentum_eq {nField : (Fin 3 → ℝ) → (Fin 3 → ℝ)}
     {ps : (Fin 3 → ℝ) → ℝ} {vL : (Fin 3 → ℝ) → (Fin 3 → ℝ)} {pL pξ bL T : ℝ}
@@ -399,7 +399,7 @@ theorem tangential_capillaryMomentum_eq {nField : (Fin 3 → ℝ) → (Fin 3 →
       tangentialComp_smul_normal_cl hn_unit, zero_add, smul_mulVec, tangentialComp_smul_cl]
   rw [← hSL_τ, sub_right_comm, htr, sub_self]
 
-/-- **Marangoni Condition on `Σ₁` (`(2.72)`, line 758)**: for inviscid gas stress
+/-- **Marangoni Condition on `Σ₁` (`(2.72)`, line 765)**: for inviscid gas stress
 `S^G = -p^G I`, `(b^L / T) [(Dv^L) n_1]_τ - ∇_τ p^s_1 = 0`. -/
 theorem liquidGas_marangoni_eq {nField : (Fin 3 → ℝ) → (Fin 3 → ℝ)} {ps1 : (Fin 3 → ℝ) → ℝ}
     {vL : (Fin 3 → ℝ) → (Fin 3 → ℝ)} {pL pG bL T : ℝ} {SL : Matrix (Fin 3) (Fin 3) ℝ}
@@ -412,7 +412,7 @@ theorem liquidGas_marangoni_eq {nField : (Fin 3 → ℝ) → (Fin 3 → ℝ)} {p
   have h := tangential_capillaryMomentum_eq hn_unit hn_diff hps hcap hSL
   rwa [smul_mulVec, one_mulVec, tangentialComp_smul_normal_cl hn_unit, sub_zero] at h
 
-/-- **Liquid–Gas Tangential Velocity Equation (`(2.73)`, line 765)**: eliminating
+/-- **Liquid–Gas Tangential Velocity Equation (`(2.73)`, line 772)**: eliminating
 `v^G_τ` between `(2.59)` and `(2.60)` using `S^G = -p^G I` and `(2.70)` yields
 `T (1 + 4 α_1 β_1) ∇_τ p^s_1 + 4 β_1 (v^s_{1,τ} - v^L_τ) = 0`. -/
 theorem liquidGas_tangentialVelocity_eq {nField : (Fin 3 → ℝ) → (Fin 3 → ℝ)}
@@ -458,7 +458,7 @@ theorem liquidGas_tangentialVelocity_eq {nField : (Fin 3 → ℝ) → (Fin 3 →
         2 * (β1 * tangentialComp vG (nField x) i - β1 * tangentialComp vL (nField x) i) := by ring
     _ = 0 := by rw [hvG]; ring
 
-/-- **Generalized Navier Slip on `Σ₂` (`(2.75)`, line 778)**: eliminating `S^S n_2`
+/-- **Generalized Navier Slip on `Σ₂` (`(2.75)`, line 785)**: eliminating `S^S n_2`
 between `(2.59)` and `(2.70)` yields
 `(b^L / T) [(Dv^L) n_2]_τ - (1/2) ∇_τ p^s_2 = (β_2 / T) (v^L - v^S)_τ`. -/
 theorem generalized_navier_slip_liquidSolid {nField : (Fin 3 → ℝ) → (Fin 3 → ℝ)}
@@ -486,7 +486,7 @@ theorem generalized_navier_slip_liquidSolid {nField : (Fin 3 → ℝ) → (Fin 3
   rw [isOnsagerTangentialSlipLaw_iff, hsum] at hslip
   rw [← hslip]; ext i; simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; ring
 
-/-- **Liquid–Solid Interfacial Tangential Velocity (`(2.60)` + `(2.70)` → `(2.94e)`, line 987)**:
+/-- **Liquid–Solid Interfacial Tangential Velocity (`(2.60)` + `(2.70)` → `(2.94e)`, line 995)**:
 `v^s_{2,τ} = (1/2) (v^L + v^S)_τ - α_2 T ∇_τ p^s_2` (which gives `(2.94e)` under `α_2 T → α_2`). -/
 theorem liquidSolid_surfaceTangentialVel_eq {nField : (Fin 3 → ℝ) → (Fin 3 → ℝ)}
     {ps2 : (Fin 3 → ℝ) → ℝ} {SL SS : Matrix (Fin 3) (Fin 3) ℝ} {α2 T : ℝ}
@@ -500,7 +500,7 @@ theorem liquidSolid_surfaceTangentialVel_eq {nField : (Fin 3 → ℝ) → (Fin 3
   have hdiff := tangentialComp_capillary_diff_cl hn_unit hn_diff hps hcap
   rwa [isOnsagerSurfaceTangentialVelLaw_iff, onsagerSurfaceTangentialVel_def, hdiff] at hvel
 
-/-- **Counterexample to `(2.72)` on `Σ₂` (`\label{40}`, line 758)**: whenever `β₂ > 0` and
+/-- **Counterexample to `(2.72)` on `Σ₂` (line 765)**: whenever `β₂ > 0` and
 `(v^L - v^S)_τ ≠ 0`, a shear flow satisfying `(2.59)` and `(2.70)` satisfies `(2.75)` and violates
 `(2.72)` on `Σ₂`. -/
 theorem exists_liquidSolid_marangoni_counterexample :
@@ -569,7 +569,7 @@ theorem barotropicSurfacePressure_def (γ ρs0 ρs : ℝ) :
 @[simp, grind =] theorem barotropicSurfacePressure_apply (γ ρs0 ρs : ℝ) :
     barotropicSurfacePressure γ ρs0 ρs = γ * (ρs - ρs0) := by rfl
 
-/-- Exact source text of `(2.74)` (`\label{45}`, line 771): `p^s_i = γ_i (ρ^s_{i,0} - ρ^s_i)`. -/
+/-- Exact source text of `(2.74)` (line 778): `p^s_i = γ_i (ρ^s_{i,0} - ρ^s_i)`. -/
 def barotropicSurfacePressureSource (γ ρs0 ρs : ℝ) : ℝ := γ * (ρs0 - ρs)
 theorem barotropicSurfacePressureSource_def (γ ρs0 ρs : ℝ) :
     barotropicSurfacePressureSource γ ρs0 ρs = γ * (ρs0 - ρs) := by rfl
@@ -580,8 +580,8 @@ theorem barotropicSurfacePressure_eq_neg_source (γ ρs0 ρs : ℝ) :
     barotropicSurfacePressure γ ρs0 ρs = -barotropicSurfacePressureSource γ ρs0 ρs := by
   rw [barotropicSurfacePressure_def, barotropicSurfacePressureSource_def]; ring
 
-/-- **Counterexample to `(2.74)` (`\label{45}`, line 771)**: when `γ > 0` and `ρ^s_{ie} < ρ^s_{i,0}`
-(required for positive equilibrium surface tension `σ_{ie} = -p^s_i(ρ^s_{ie}) > 0` on line 1037),
+/-- **Counterexample to `(2.74)` (line 778)**: when `γ > 0` and `ρ^s_{ie} < ρ^s_{i,0}`
+(required for positive equilibrium surface tension `σ_{ie} = -p^s_i(ρ^s_{ie}) > 0` on line 1045),
 `barotropicSurfacePressureSource > 0` gives negative equilibrium surface tension `< 0`. -/
 theorem exists_barotropicSurfacePressureSource_sign_erratum :
     ∃ γ ρs0 ρse : ℝ, 0 < γ ∧ ρse < ρs0 ∧
@@ -603,7 +603,7 @@ theorem contactLineMassResidual_gasSolid_zero_iff {ρs : Fin 3 → ℝ} {vτ : F
   rw [contactLineMassResidual_def, Fin.sum_univ_three, hρ3, zero_mul, add_zero]
 
 /-- Capillary contact-line force balance `∑_{i=1}^3 S^s_i ν_i = 0` for `S^s_i = idealSurfaceStress`
-(line 805). -/
+(line 813). -/
 def IsCapillaryContactLineBalance (n : Fin 3 → Fin 3 → ℝ) (ps : Fin 3 → ℝ)
     (ν : Fin 3 → Fin 3 → ℝ) : Prop :=
   ∑ i : Fin 3, idealSurfaceStress (n i) (ps i) *ᵥ ν i = 0
@@ -623,7 +623,7 @@ theorem isYoungsLaw_def (ps0 ps1 ps2 θ1 : ℝ) :
     IsYoungsLaw ps0 ps1 ps2 θ1 ↔ ps0 * Real.cos θ1 = ps2 - ps1 := Iff.rfl
 
 /-- Projecting `IsCapillaryContactLineBalance` onto the liquid-solid conormal `ν 1` (`ν_2`) gives
-`-p^s_1 cos θ_1 - p^s_2 - p^s_3 cos θ_2 = 0` (line 809). -/
+`-p^s_1 cos θ_1 - p^s_2 - p^s_3 cos θ_2 = 0` (line 817). -/
 theorem capillaryContactLineBalance_proj_solid {n ν : Fin 3 → Fin 3 → ℝ} {ps : Fin 3 → ℝ}
     {θ1 θ2 : ℝ} (hbal : IsCapillaryContactLineBalance n ps ν)
     (htang : ∀ i, IsTangentialVec (n i) (ν i)) (hν1 : dotProduct (ν 1) (ν 1) = 1)
@@ -645,7 +645,7 @@ theorem youngs_law_of_capillaryContactLine {n ν : Fin 3 → Fin 3 → ℝ} {ps 
   have h := capillaryContactLineBalance_proj_solid hbal htang hν1 hθ1 hθ2
   rw [Real.cos_pi] at h; rw [isYoungsLaw_iff]; linarith
 
-/-- Reduced contact-line entropy balance `(2.79)` (`\label{entropy_cont}`, line 828). -/
+/-- Reduced contact-line entropy balance `(2.79)` (line 835). -/
 def contactLineEntropyReducedResidual (ρs μs : Fin 3 → ℝ) (vs vτ : Fin 3 → Fin 3 → ℝ)
     (vc : Fin 3 → ℝ) (ν : Fin 3 → Fin 3 → ℝ) (T : ℝ) : ℝ :=
   ∑ i : Fin 3, (T⁻¹ * ρs i * dotProduct (vτ i - vc) (ν i)) *
@@ -718,7 +718,7 @@ theorem contactLineEntropy_eq_reducedResidual_of_totalEnergy {ρs ss us es μs p
       (fun i ↦ hSs i ▸ isInPlaneTensor_idealSurfaceStress (hunit i) (ps i)) hvτ hes).mp htot)
     hJss heuler hSs htang
 
-/-- Contact-line chemical-potential jump condition `(2.80)` (`\label{chem_jump}`, line 834). -/
+/-- Contact-line chemical-potential jump condition `(2.80)` (line 841). -/
 def IsContactLineChemPotentialJump (ρs μs : Fin 3 → ℝ) (vτ : Fin 3 → Fin 3 → ℝ) (vc : Fin 3 → ℝ)
     (ν : Fin 3 → Fin 3 → ℝ) : Prop :=
   ρs 0 * μs 0 * dotProduct (vτ 0 - vc) (ν 0) + ρs 1 * μs 1 * dotProduct (vτ 1 - vc) (ν 1) = 0
@@ -757,7 +757,7 @@ theorem contactLine_chemJump_of_entropy_neglect_kinetic {ρs μs : Fin 3 → ℝ
     add_zero] at hmul
   exact hmul
 
-/-- **Contact-Line Missing Condition (`(2.81)`, line 851)**:
+/-- **Contact-Line Missing Condition (`(2.81)`, line 858)**:
 `(m_1 / m_2)(ρ^s_1 - ρ^s_{1e}) - (ρ^s_2 - ρ^s_{2e}) = 0`. -/
 def IsContactLineMissingCondition (m1 m2 ρs1 ρs1e ρs2 ρs2e : ℝ) : Prop :=
   (m1 / m2) * (ρs1 - ρs1e) - (ρs2 - ρs2e) = 0

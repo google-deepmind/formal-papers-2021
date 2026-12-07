@@ -1,9 +1,11 @@
-# Formalization of `arXiv:2103.15291v1` — *Recurrence relations of poly-Cauchy numbers by the $r$-Stirling transform*
+# Formalization of `arXiv:2103.15291v2` — *Recurrence relations of poly-Cauchy numbers by the $r$-Stirling transform*
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
 This file documents mathematical statement discrepancies encountered while formalizing Takao Komatsu,
-*Recurrence relations of poly-Cauchy numbers by the $r$-Stirling transform* (`arXiv:2103.15291v1`,
+*Recurrence relations of poly-Cauchy numbers by the $r$-Stirling transform* (`arXiv:2103.15291v2`,
 `main.tex`). Every item below affects compiled text prior to
 `\end{document}`, is verified by a compiling Lean 4 counterexample satisfying all standing and local
 assumptions of the paper (in `namespace Papers.arxiv_2103_15291`), and is paired with the proved
@@ -14,7 +16,7 @@ amended theorem.
 ### 1. Exponent of $q$ in Theorem 5 (``, Section 5, line 543)
 
 - **Source location**: `main.tex`, Section 5, Theorem 5
-  (``, lines 540–545), in `arXiv:2103.15291v1`.
+  (``, lines 540–545), in `arXiv:2103.15291v2`.
 - **Note**: For integers $n, r, k$ with $n \ge r \ge 1$ and $q \in \mathbb{R}$, line 543
   prints
   $$\sum_{j=r}^n \genfrac{\{}{\}}{0pt}{}{n}{j}_r c_j^{(k)}(q) = \sum_{\ell=1}^r (-1)^{r-\ell}\genfrac{[}{]}{0pt}{}{r}{\ell}\sum_{i=0}^{n-r+\ell}\binom{n-r+\ell}{i}\frac{q^{n-i}}{(i+1)^k},$$
@@ -38,7 +40,7 @@ amended theorem.
 ### 2. Summation Range, Sign, and Monomial Exponent in Theorem 6 (``, Section 5, line 585)
 
 - **Source location**: `main.tex`, Section 5, Theorem 6
-  (``, lines 582–588), in `arXiv:2103.15291v1`.
+  (``, lines 582–588), in `arXiv:2103.15291v2`.
 - **Note**: For integers $n, r, k$ with $n \ge r \ge 1$ and $q \in \mathbb{R}$, line 585
   prints
   $$\sum_{j=r}^n \genfrac{\{}{\}}{0pt}{}{n}{j}_r \widehat{c}_j^{(k)}(q) = \sum_{\ell=0}^{r-1} (-1)^{r-\ell}\genfrac{[}{]}{0pt}{}{r}{\ell}\sum_{i=0}^{n-r+\ell}\binom{n-r+\ell}{i}\frac{(-q)^{n-r-\ell} q^{-i}}{(i+1)^k}.$$
@@ -64,7 +66,7 @@ amended theorem.
 ### 3. Parity Factor in Corollary 1 (``, Section 6, line 627) and Unit-Cube Integral Displays (lines 602–620)
 
 - **Source location**: `main.tex`, Section 6, lines 602–620 and
-  Corollary 1 (``, lines 623–630), in `arXiv:2103.15291v1`.
+  Corollary 1 (``, lines 623–630), in `arXiv:2103.15291v2`.
 - **Note**:
   1. In Corollary 1, the second identity (line 627) prints
      $\sum_{j=r}^n \genfrac{\{}{\}}{0pt}{}{n}{j}_r \widehat{c}_j^{(k)} = \widehat{c}_{r, n-r+1}^{(k)}$.
@@ -105,7 +107,7 @@ amended theorem.
 ### 4. Cycle-Index Generating Series (Section 6, lines 639, 643) and Corollary 2 (``, lines 659–660)
 
 - **Source location**: `main.tex`, Section 6, lines 638–644 and
-  Corollary 2 (``, lines 652–663), in `arXiv:2103.15291v1`.
+  Corollary 2 (``, lines 652–663), in `arXiv:2103.15291v2`.
 - **Note**:
   1. Line 639 prints $\sum_{i=0}^\infty \Omega_i(t)\frac{x^i}{i!} = \exp\!\left(\sum_{k=1}^\infty t_k \frac{x^k}{k!}\right)$
      (and line 643 prints $(t_2/2)^{a_1}$ for $(t_2/2)^{a_2}$), whereas the explicit partition sum
@@ -139,7 +141,7 @@ amended theorem.
 ### 5. Upper Summation Limit in Theorem 8 (``, Section 7, line 712)
 
 - **Source location**: `main.tex`, Section 7, Theorem 8
-  (``, lines 709–715 and line 734), in `arXiv:2103.15291v1`.
+  (``, lines 709–715 and line 734), in `arXiv:2103.15291v2`.
 - **Note**: For $n \ge k + 2$, line 712 prints
   $$\sum_{l=0}^k \genfrac{\{}{\}}{0pt}{}{n+1}{n-l+1}_{n-k} \widehat{c}_{n-l}^{(-k)} = 0,$$
   with upper limit $k$ rather than $k + 1$. Both the first line of the proof (line 733:
@@ -187,7 +189,7 @@ amended theorem.
 - **Title**: *Recurrence relations of poly-Cauchy numbers by the $r$-Stirling transform*
 - **Author(s)**: Takao Komatsu (Department of Mathematical Sciences, School of Science, Zhejiang Sci-Tech University)
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (`SOURCE_LICENSE.txt`).
-- **Source**: https://arxiv.org/abs/2103.15291 (`arXiv:2103.15291v1`, submitted 2021-03-28; arXiv math.NT (2021);main.tex`)
+- **Source**: https://arxiv.org/abs/2103.15291 (`arXiv:2103.15291v2`, submitted 2021-03-28; arXiv math.NT (2021);main.tex`)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: The Lean 4 modules under `Papers/arxiv_2103_15291/`, `Papers/arxiv_2103_15291.lean`, and `README.md` constitute an AI-generated mathematical formalization adapted from `arXiv:2103.15291v1`, including formal proofs and repairs of typographical discrepancies documented in [Formalization Notes](#formalization-notes). No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -197,7 +199,7 @@ amended theorem.
 ## Scope
 
 - **Root umbrella**: `Papers/arxiv_2103_15291.lean` (`Papers.arxiv_2103_15291`)
-- **Formalized scope**: All Sections 1–7 of `arXiv:2103.15291v1` — including Broder's $r$-Stirling numbers of both kinds (recursive, combinatorial, generating-function, orthogonality, linear-inversion, and monotone-tuple product characterizations), poly-Cauchy numbers and polynomials of both kinds (with formal exponential generating power series), shifted poly-Cauchy numbers (with $k$-fold unit-cube Lebesgue integral representations for both $n \ge 1$ and $n = 0$), Wang–Jia cycle-index Bell polynomials (bridged to `PaperLib`'s `Combinatorics.completeBellPoly`) and generalized harmonic sum identities, Lemma 1, Theorems 1–8, Corollaries 1–2, and all worked special-case remarks and notices. All paper-specific declarations reside in `namespace Papers.arxiv_2103_15291`.
+- **Formalized scope**: All Sections 1–7 of `arXiv:2103.15291v2` — including Broder's $r$-Stirling numbers of both kinds (recursive, combinatorial, generating-function, orthogonality, linear-inversion, and monotone-tuple product characterizations), poly-Cauchy numbers and polynomials of both kinds (with formal exponential generating power series), shifted poly-Cauchy numbers (with $k$-fold unit-cube Lebesgue integral representations for both $n \ge 1$ and $n = 0$), Wang–Jia cycle-index Bell polynomials (bridged to `PaperLib`'s `Combinatorics.completeBellPoly`) and generalized harmonic sum identities, Lemma 1, Theorems 1–8, Corollaries 1–2, and all worked special-case remarks and notices. All paper-specific declarations reside in `namespace Papers.arxiv_2103_15291`.
 - **Statement discrepancies**: Six compiled-source typographical/index discrepancies (in Theorems 5, 6, and 8, Corollaries 1 and 2, and background/remark display lines) are documented with compiling Lean counterexamples and proved sharp amended theorems in [Formalization Notes](#formalization-notes).
 
 ---

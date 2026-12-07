@@ -35,10 +35,10 @@ Bounded Estimation Error* (arXiv:2106.06906v1).
 - `Papers.arxiv_2106_06906.steadyStateYoungLMI`,
   `Papers.arxiv_2106_06906.steadyStateYoungLMI_iff_youngLMI`,
   `Papers.arxiv_2106_06906.steadyStateYoungLMI_scale_delta`: 3×3 Young-relation LMI
-  `\label{eqn:delta}`, equivalence with `youngLMI`, and $\delta$-scaling symmetry.
+  (Eq. (42c)), equivalence with `youngLMI`, and $\delta$-scaling symmetry.
 - `Papers.arxiv_2106_06906.projectedSteadyStateLMI`,
   `Papers.arxiv_2106_06906.projectedSteadyStateLMI_not_sound`: literal projected LMI
-  `\label{eqn:thm2}` and counterexample showing feasibility fails to bound
+  (Eq. (42b)) and counterexample showing feasibility fails to bound
   $\mathrm{tr}(M_x P_\infty M_x^\top) \le \gamma_d$.
 - `Papers.arxiv_2106_06906.fullStateSteadyStateLMI`,
   `Papers.arxiv_2106_06906.fullStateSteadyStateLMI_iff_of_posDef`,
@@ -58,9 +58,9 @@ Bounded Estimation Error* (arXiv:2106.06906v1).
 
 ## Source correspondence
 
-- `\label{eqn:delta}`: `steadyStateYoungLMI`, `steadyStateYoungLMI_iff_youngLMI`,
+- Eq. (42c) (Theorem 2): `steadyStateYoungLMI`, `steadyStateYoungLMI_iff_youngLMI`,
   `steadyStateYoungLMI_scale_delta`.
-- `\label{thm:2}`, `\label{eqn:thm2}`: `projectedSteadyStateLMI`,
+- Theorem 2 and Eq. (42b): `projectedSteadyStateLMI`,
   `projectedSteadyStateLMI_not_sound`, `fullStateSteadyStateLMI`,
   `fullStateSteadyStateLMI_iff_of_posDef`, `fullStateSteadyStateLMI_contractive`,
   `fullStateSteadyStateLMI_feasible_trace_le`, `fullStateSteadyStateLMI_pruned_of_nonneg`,
@@ -73,12 +73,12 @@ Bounded Estimation Error* (arXiv:2106.06906v1).
 
 ## Formalization Notes
 
-- In `\label{eqn:thm2}` (`arXiv:2106.06906v1`), projecting the `(1,1)`, `(1,2)`, and `(1,3)` blocks
+- In Eq. (42b) (`arXiv:2106.06906v1`), projecting the `(1,1)`, `(1,2)`, and `(1,3)` blocks
   on the left by `M_x` before solving the Riccati inequality annihilates the colored-noise block,
   allowing `tr(M_x P_∞ M_xᵀ) > \gamma_d` (`projectedSteadyStateLMI_not_sound`);
   `fullStateSteadyStateLMI` restores soundness (`fullStateSteadyStateLMI_feasible_trace_le`).
 - In line 507 of `double.tex`, `I_{N_x} - M_x K_∞ C_m` is dimensionally mismatched when
-  `N_x ≠ n_x`; `\label{eqn:thm2}` uses `M_x A_m (I_{N_x} - K_∞ C_m)`.
+  `N_x ≠ n_x`; Eq. (42b) uses `M_x A_m (I_{N_x} - K_∞ C_m)`.
 - In Remark 4 (line 541) and Algorithm 1 (line 555), `(S^*_m)⁻¹` is singular when `s_{m,i} = 0`;
   regularized weights `(S^*_m + ε I)⁻¹` (`ε > 0`) and `diagPseudoInv s` handle zero entries.
 -/
@@ -148,7 +148,7 @@ private lemma nilpotentShift_steadyStateARE_one :
 
 section YoungCouplingLMI
 
-/-- Three-by-three Young-relation coupling LMI `\label{eqn:delta}` enforcing
+/-- Three-by-three Young-relation coupling LMI (Eq. (42c)) enforcing
 `δ (P^d_∞)² + δ⁻¹ Z² ≤ 2 I_{N_x}` via `[[2 I, P^d_∞, Z], [P^d_∞, δ⁻¹ I, 0], [Z, 0, δ I]]`. -/
 noncomputable def steadyStateYoungLMI {nx : Type*} [DecidableEq nx]
     (δ : ℝ) (Pd Z : Matrix nx nx ℝ) : Matrix (nx ⊕ (nx ⊕ nx)) (nx ⊕ (nx ⊕ nx)) ℝ :=
@@ -210,7 +210,7 @@ end YoungCouplingLMI
 
 section ProjectedCounterexample
 
-/-- Literal 3×3 block LMI from `\label{eqn:thm2}` of Das and Bhattacharya (arXiv:2106.06906v1),
+/-- Literal 3×3 block LMI from Eq. (42b) of Das and Bhattacharya (arXiv:2106.06906v1),
 projecting the Lyapunov blocks on the left by `M_x = stateMask nx nw m`. -/
 noncomputable def projectedSteadyStateLMI (nx nw m : ℕ) {ny : Type*}
     [Fintype ny] [DecidableEq ny]
@@ -272,7 +272,7 @@ lemma projectedSteadyStateLMI_def (nx nw m : ℕ) {ny : Type*}
         (Matrix.fromBlocks Z 0 0 (precisionDiag s)) i j := by
   rw [projectedSteadyStateLMI_def]
 
-/-- Genuine-carrier counterexample to `\label{eqn:thm2}`: on a detectable, stabilizable
+/-- Genuine-carrier counterexample to Eq. (42b): on a detectable, stabilizable
 augmented colored-noise system (`nx = 1, nw = 1, m = 1`) with `A_m = [[0, 1], [0, 0]]`,
 `B_m = [[0], [1]]`, `Q_m = I_1`, `C_m = 0`, `s = 1`, `K_∞ = 0`, `P^d_∞ = diag(1/2, 0)`,
 `Z = diag(1, 2)`, `δ = 2`, and `γ_d = 1/2`, both `projectedSteadyStateLMI` and
@@ -703,44 +703,54 @@ theorem noncontractive_steadyState_witness :
     norm_num at hnonneg
   exact ⟨hPinf_le, htr, hnot_contr⟩
 
-/-- Remark 5 precision-scaling conservativeness gap: if scaling the optimal noise covariance
-`R^*_m = noiseCovOfPrecision s` by `ξ > 1` still satisfies `tr(M_x P_∞(ξ R^*_m) M_xᵀ) ≤ γ_d`, then
-the scaled precision vector `ξ⁻¹ • s` induces `noiseCovOfPrecision (ξ⁻¹ • s) = ξ • R^*_m`,
-preserves the steady-state error bound `≤ γ_d`, and strictly reduces total sensor precision
-`tr(diag(ξ⁻¹ • s)) < tr(diag(s))` whenever at least one sensor has positive precision. -/
+/-- Remark 5 precision-scaling conservativeness gap: on a detectable, stabilizable system with
+`Q_m ⪰ 0` and strictly positive precisions `s > 0` (`Nonempty ny`), if scaling the noise
+covariance `R^*_m = noiseCovOfPrecision s` by `ξ > 1` still satisfies
+`tr(M_x P_∞(ξ R^*_m) M_xᵀ) ≤ γ_d`, then the scaled precision vector `ξ⁻¹ • s` induces
+`noiseCovOfPrecision (ξ⁻¹ • s) = ξ • R^*_m`, solves the stabilizing filter ARE, preserves the
+steady-state error bound `≤ γ_d`, and strictly reduces total sensor precision
+`tr(diag(ξ⁻¹ • s)) < tr(diag(s))`. -/
 theorem conservative_scaling_gap (nx nw m : ℕ) {ny : Type*}
-    [Fintype ny] [DecidableEq ny]
+    [Fintype ny] [DecidableEq ny] [Nonempty ny]
     (Am : Matrix (Fin nx ⊕ (Fin m × Fin nw)) (Fin nx ⊕ (Fin m × Fin nw)) ℝ)
     (Bm : Matrix (Fin nx ⊕ (Fin m × Fin nw)) (Fin m × Fin nw) ℝ)
     (Cm : Matrix ny (Fin nx ⊕ (Fin m × Fin nw)) ℝ)
-    (Qm : Matrix (Fin m × Fin nw) (Fin m × Fin nw) ℝ)
-    {s : ny → ℝ} (hs : ∀ i, 0 ≤ s i) (hne : ∃ i, 0 < s i)
+    {Qm : Matrix (Fin m × Fin nw) (Fin m × Fin nw) ℝ}
+    (hQm : Qm.PosSemidef)
+    (hdet : Matrix.IsDetectable Am Cm)
+    (hstab : Matrix.IsStabilizable Am (Bm * matrixSqrt Qm))
+    {s : ny → ℝ} (hs : ∀ i, 0 < s i)
     {ξ γd : ℝ} (hξ : 1 < ξ)
     (hfeas : (steadyStateCov nx nw m
       (steadyStateFilterARE Am Bm Cm Qm (ξ • noiseCovOfPrecision s))).trace ≤ γd) :
     noiseCovOfPrecision (ξ⁻¹ • s) = ξ • noiseCovOfPrecision s ∧
+      IsStabilizingFilterARE Am Bm Cm Qm (noiseCovOfPrecision (ξ⁻¹ • s))
+        (steadyStateFilterARE Am Bm Cm Qm (noiseCovOfPrecision (ξ⁻¹ • s))) ∧
       (steadyStateCov nx nw m
         (steadyStateFilterARE Am Bm Cm Qm (noiseCovOfPrecision (ξ⁻¹ • s)))).trace ≤ γd ∧
       (precisionDiag (ξ⁻¹ • s)).trace < (precisionDiag s).trace := by
   have hξ_pos : 0 < ξ := zero_lt_one.trans hξ
-  have hs' : ∀ i, 0 ≤ (ξ⁻¹ • s) i := fun i ↦
-    mul_nonneg (inv_nonneg.mpr hξ_pos.le) (hs i)
+  have hs' : ∀ i, 0 < (ξ⁻¹ • s) i := fun i ↦
+    mul_pos (inv_pos.mpr hξ_pos) (hs i)
   have hcov : noiseCovOfPrecision (ξ⁻¹ • s) = ξ • noiseCovOfPrecision s := by
     ext i j
     simp only [noiseCovOfPrecision_apply, Pi.smul_apply, smul_eq_mul, Matrix.smul_apply]
     split_ifs with hij
     · rw [mul_inv, inv_inv]
     · simp
-  refine ⟨hcov, by rwa [hcov], ?_⟩
-  rw [trace_precisionDiag_eq_l1 hs', trace_precisionDiag_eq_l1 hs]
-  simp only [abs_of_nonneg (hs' _), abs_of_nonneg (hs _)]
-  refine Finset.sum_lt_sum (fun i _ ↦ ?_) ?_
+  have hare : IsStabilizingFilterARE Am Bm Cm Qm (noiseCovOfPrecision (ξ⁻¹ • s))
+      (steadyStateFilterARE Am Bm Cm Qm (noiseCovOfPrecision (ξ⁻¹ • s))) :=
+    steadyStateFilterARE_spec hQm (posDef_noiseCovOfPrecision hs') hdet hstab
+  refine ⟨hcov, hare, by rwa [hcov], ?_⟩
+  rw [trace_precisionDiag_eq_l1 (fun i ↦ (hs' i).le),
+    trace_precisionDiag_eq_l1 (fun i ↦ (hs i).le)]
+  simp only [abs_of_pos (hs' _), abs_of_pos (hs _)]
+  obtain ⟨i₀⟩ := ‹Nonempty ny›
+  refine Finset.sum_lt_sum (fun i _ ↦ ?_) ⟨i₀, Finset.mem_univ i₀, ?_⟩
   · simp only [Pi.smul_apply, smul_eq_mul]
-    exact mul_le_of_le_one_left (hs i) (inv_le_one_of_one_le₀ hξ.le)
-  · obtain ⟨i₀, hi₀⟩ := hne
-    refine ⟨i₀, Finset.mem_univ i₀, ?_⟩
-    simp only [Pi.smul_apply, smul_eq_mul]
-    exact mul_lt_of_lt_one_left hi₀ (inv_lt_one_of_one_lt₀ hξ)
+    exact mul_le_of_le_one_left (hs i).le (inv_le_one_of_one_le₀ hξ.le)
+  · simp only [Pi.smul_apply, smul_eq_mul]
+    exact mul_lt_of_lt_one_left (hs i₀) (inv_lt_one_of_one_lt₀ hξ)
 
 /-- Default initial lower scaling factor `ξ_min = 0` in Algorithm 1. -/
 def defaultScalingMin : ℝ := 0

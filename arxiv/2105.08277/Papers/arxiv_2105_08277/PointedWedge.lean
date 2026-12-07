@@ -20,7 +20,7 @@ import TauCeti.Combinatorics.Graph.Delete
 
 Formalization of unreduced branched and multidimensional continued fractions together with
 pointed-wedge, bond-bundle prepending, and `m`-fold radial multigraph amalgamations on canonical
-`Graph` carriers for Section 4 of Komatsu (`arXiv:2105.08277v1`), proved under standard Lean
+`Graph` carriers for Section 4 of Komatsu (`arXiv:2105.08277v2`), proved under standard Lean
 axioms.
 
 ## Main declarations

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Stewart N. Ethier, "Bertrand's analysis of
-   baccarat", arXiv:2107.00198 (v1), https://arxiv.org/abs/2107.00198. Original paper copyright
+   baccarat", arXiv:2107.00198 (v6), https://arxiv.org/abs/2107.00198. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 # Banker Best-Response Matrices $\bm{D}_0, \bm{D}_1$ and Badoureau's Four Rules
 
 This module formalizes the explicit entrywise analysis in Section 2 of Stewart N. Ethier,
-*Bertrand's analysis of baccarat* (`arXiv:2107.00198v1`), together with Badoureau's explicit
+*Bertrand's analysis of baccarat* (`arXiv:2107.00198v6`), together with Badoureau's explicit
 formulation of $\bm{D}_0$ from Section 3:
 
 - **Explicit best-response matrices**: `Papers.arxiv_2107_00198.explicitD0` and

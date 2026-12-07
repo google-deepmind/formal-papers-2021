@@ -19,7 +19,7 @@ import Mathlib.Algebra.Order.Star.Real
 
 This module formalizes the Coupled-ALS normal equations, global least-squares optimality
 conditions, sweep monotonicity, EM majorization descent, and implicit sparse MTTKRP identities
-for multiresolution tensor completion (`arXiv:2106.07135v1`).
+for multiresolution tensor completion (`arXiv:2106.07135v2`).
 
 ## Main declarations
 
@@ -67,7 +67,7 @@ for multiresolution tensor completion (`arXiv:2106.07135v1`).
 
 ## Source correspondence
 
-Corresponds to the compiled LaTeX source of `arXiv:2106.07135v1`:
+Corresponds to the compiled LaTeX source of `arXiv:2106.07135v2`:
 * `multigrid.tex` §5.1.1 Eqs. (22)–(23): `cpLoss`, `cpLoss_eq_sq_frobenius_unfold1`,
   `cpLoss_sub_of_normalEq_U`, `isGlobalMin_cpLoss_U_iff`.
 * `multigrid.tex` §5.1.2 & §5.2.1–§5.2.2 Eqs. (24)–(27) (``):

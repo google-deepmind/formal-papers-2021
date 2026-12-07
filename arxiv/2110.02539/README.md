@@ -1,6 +1,8 @@
 # Formalization of `arxiv-2110.02539`: *On a different weighted zero-sum constant*
 
-Standard Lean axioms Lean 4 (`v4.36.0`, `module` system) formalization of Santanu Mondal, Krishnendu Paul, and Shameek Paul, *On a different weighted zero-sum constant* (`main.tex`, `arXiv:2110.02539v2`, published in *Discrete Mathematics*, DOI [`10.1016/j.disc.2023.113350`](https://doi.org/10.1016/j.disc.2023.113350)).
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Standard Lean axioms Lean 4 (`v4.36.0`, `module` system) formalization of Santanu Mondal, Krishnendu Paul, and Shameek Paul, *On a different weighted zero-sum constant* (`main.tex`, `arXiv:2110.02539v4`, published in *Discrete Mathematics*, DOI [`10.1016/j.disc.2023.113350`](https://doi.org/10.1016/j.disc.2023.113350)).
 
 ## Formalization Notes
 
@@ -31,7 +33,7 @@ Throughout the paper, Section 1 specifies finite groups/modules, positive moduli
 - **Title**: *On a different weighted zero-sum constant*
 - **Author(s)**: Santanu Mondal, Krishnendu Paul, Shameek Paul
 - **Copyright**: Copyright © 2021 Santanu Mondal, Krishnendu Paul, Shameek Paul (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.02539 (`arXiv:2110.02539v2`, submitted 2021-10-06, updated 2023-02-05)
+- **Source**: https://arxiv.org/abs/2110.02539 (`arXiv:2110.02539v4`, submitted 2021-10-06, updated 2023-02-05)
 - **Published Version**: *Discrete Mathematics*, DOI [`10.1016/j.disc.2023.113350`](https://doi.org/10.1016/j.disc.2023.113350)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).

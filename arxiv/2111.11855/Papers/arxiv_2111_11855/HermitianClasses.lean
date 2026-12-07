@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pourya Habib Zadeh, Suvrit Sra,
    "Introducing discrepancy values of matrices with application to bounding norms of
-   commutators", arXiv:2111.11855v1, https://arxiv.org/abs/2111.11855v1, DOI:
+   commutators", arXiv:2111.11855v3, https://arxiv.org/abs/2111.11855v3, DOI:
    https://doi.org/10.1016/j.laa.2022.06.026. Original paper copyright (c) 2022 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -21,7 +21,7 @@ import TauCeti.Analysis.Matrix.EuclideanLin
 Section 4.3 structural characterizations of matrices satisfying
 $\boldsymbol{\delta}(A) = \boldsymbol{\sigma}(A)$ (`properties.tex`, lines 189--234) of
 *Introducing discrepancy values of matrices with application to bounding norms of commutators*
-(`arXiv:2111.11855v1`): zero-diagonal SVDs, orthogonal nilpotent rank-one
+(`arXiv:2111.11855v3`): zero-diagonal SVDs, orthogonal nilpotent rank-one
 expansions, traceless unitary products, antidiagonal matrices, and complex
 and real Hamiltonian matrices.
 

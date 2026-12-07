@@ -12,7 +12,7 @@ public import PaperLib.Optimization.FirstOrder.DouglasRachford
 Formalization of Section 2 (lines 94–120) of
 `main.tex` (R. Díaz Millán, O. P. Ferreira, and J. Ugon,
 *"Approximate Douglas-Rachford algorithm for two-sets convex feasibility problems"*,
-`arXiv:2105.13005v1`, dedicated under CC0 1.0) on finite-dimensional Euclidean space
+`arXiv:2105.13005v2`, dedicated under CC0 1.0) on finite-dimensional Euclidean space
 `EuclideanSpace ℝ (Fin n)`, reusing `Optimization.convexProj`, `Optimization.convexReflect`, and
 `Optimization.douglasRachfordOp`:
 
@@ -50,7 +50,7 @@ Formalization of Section 2 (lines 94–120) of
 ## Source correspondence
 
 Read against Section 2 (lines 94–120) of
-`main.tex` (`arXiv:2105.13005v1`):
+`main.tex` (`arXiv:2105.13005v2`):
 
 - Eq. (2) (lines 96–99): `Papers.arxiv_2105_13005.eq_convexProj_iff_isMinOn`,
   `Papers.arxiv_2105_13005.convexReflect_eq`.

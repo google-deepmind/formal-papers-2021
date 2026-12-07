@@ -1,15 +1,17 @@
 # Optimization of the Variational Quantum Eigensolver for Quantum Chemistry Applications
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of the mathematical definitions, lemmas, theorems, algebraic
 identities, and constructive $\mathbb{Z}_2$-symmetry qubit-tapering algorithm of de Keijzer,
-Colussi, Škorić, and Kokkelmans (`arXiv:2102.01781v2`).
+Colussi, Škorić, and Kokkelmans (`arXiv:2102.01781v3`).
 
 ## Source & Attribution
 
 - **Title**: *Optimization of the Variational Quantum Eigensolver for Quantum Chemistry Applications*
 - **Author(s)**: R. J. P. T. de Keijzer, V. E. Colussi, B. Škorić, S. J. J. M. F. Kokkelmans
 - **Copyright**: Copyright © 2021 R. J. P. T. de Keijzer, V. E. Colussi, B. Škorić, S. J. J. M. F. Kokkelmans (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.01781v2 (`arXiv:2102.01781v2`); DOI: https://doi.org/10.1116/5.0076435
+- **Source**: https://arxiv.org/abs/2102.01781v3 (`arXiv:2102.01781v3`); DOI: https://doi.org/10.1116/5.0076435
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -17,7 +19,7 @@ Colussi, Škorić, and Kokkelmans (`arXiv:2102.01781v2`).
 ## Scope & Overview
 
 All formal mathematical definitions and claims from Sections 2, 3, and 4 of `main.tex`
-(`arXiv:2102.01781v2`) are proved unconditionally under standard Lean axioms (`propext`,
+(`arXiv:2102.01781v3`) are proved unconditionally under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`) inside `namespace Papers.arxiv_2102_01781`, building on `Mathlib`
 and `CslibFrontier` (`Cslib.Quantum.{pauliX,pauliY,pauliZ,pauliXPow,pauliZPow,pauliString}`,
 `Cslib.BitString`).
@@ -85,12 +87,12 @@ expository or empirical simulation sections without formal mathematical theorems
 
 ## Formalization Notes
 
-During formalization of `arXiv:2102.01781v2` (`main.tex`), five formula-level discrepancies in the
+During formalization of `arXiv:2102.01781v3` (`main.tex`), five formula-level discrepancies in the
 source preprint were identified, witnessed with compiling counterexamples under standard Lean
 axioms, and paired with sharp repairs:
 
 1. **Ordering of single-qubit Hadamards in Eq. (33) and $U = U_1 \cdots U_r W$ (`main.tex:464-478`,
-   `arXiv:2102.01781v2`)**:
+   `arXiv:2102.01781v3`)**:
    After constructing $\{A_r, B_r, V_r\}$ satisfying $\Pi$ via Theorem 5, the preprint defines
    $U_i = V_i H_i$ (Eq. (32)) with $V_i = (\sigma^{\rho(i)}_{q(i)} + \tau_i)/\sqrt{2}$ and
    $H_i = (\sigma^z_{q(i)} + \sigma^x_{q(i)})/\sqrt{2}$ when $\rho(i) = Z$ ($H_i = I$ when
@@ -128,7 +130,7 @@ axioms, and paired with sharp repairs:
    ($\forall i,\, \rho(i) = X$), $\tilde{U}$ coincides with $U_1 \cdots U_r W$ verbatim
    (`Papers.arxiv_2102_01781.literalU_conj_sigmaX_of_all_X`).
 
-2. **Aside $E G^T = 0$ (`main.tex:359`, `arXiv:2102.01781v2`)**:
+2. **Aside $E G^T = 0$ (`main.tex:359`, `arXiv:2102.01781v3`)**:
    With rows of $G$ given by $(a_x^i \mid a_z^i)$ and rows of $E$ by $(a_z^i \mid a_x^i)$, the
    $(i, j)$-entry of $E G^T$ over $\mathbb{F}_2$ is the symplectic inner product $a^i \times a^j$,
    which vanishes iff the Pauli terms of $H$ pairwise commute. For the 1-qubit Hamiltonian
@@ -139,7 +141,7 @@ axioms, and paired with sharp repairs:
    (`Papers.arxiv_2102_01781.mem_ker_parityCheckMatrixE_iff`).
 
 3. **Phase-free quotient in the maximal abelian subgroup algorithm (`main.tex:276, 363-369`,
-   `arXiv:2102.01781v2`)**:
+   `arXiv:2102.01781v3`)**:
    Inside the 4-phase Pauli group $P_m$, every non-abelian subgroup $G \le P_m$ contains $-I$ in
    its center (`Papers.arxiv_2102_01781.phased_center_contains_negOne`), so initializing
    $A := Z(G)$ directly in phased $P_m$ would violate the Definition 4 condition $-I \notin S$.
@@ -151,14 +153,14 @@ axioms, and paired with sharp repairs:
    words generating a genuine symmetry group $S \le P_m$ with $-I \notin S$ and $r \le m$
    (`Papers.arxiv_2102_01781.exists_maximal_symmetryGroup_of_hamiltonian`).
 
-4. **Frobenius expansion normalization (Eq. (12), `main.tex:224-231`, `arXiv:2102.01781v2`)**:
+4. **Frobenius expansion normalization (Eq. (12), `main.tex:224-231`, `arXiv:2102.01781v3`)**:
    Because $\operatorname{tr}(P_w^\dagger P_w) = 2^m$, the Pauli decomposition carries the
    normalization factor $2^{-m}$ (`Papers.arxiv_2102_01781.pauli_frobenius_expansion`,
    `Papers.arxiv_2102_01781.pauli_frobenius_expansion_hermitian`); omitting $2^{-m}$ yields
    $2 I \neq I$ for $m = 1, H = I$ (`Papers.arxiv_2102_01781.frobenius_unnormalized_false`).
 
 5. **Factor $-i$ in single-qubit rotations $X_\phi, Z_\phi$ (Eq. (14), `main.tex:240-245`,
-   `arXiv:2102.01781v2`)**:
+   `arXiv:2102.01781v3`)**:
    The printed formulas $X_\phi = \cos(\phi/2) I + \sin(\phi/2) X$ and
    $Z_\phi = \cos(\phi/2) I + \sin(\phi/2) Z$ omit the imaginary factor $-i$ present in $Y_\phi$,
    and fail to be unitary at $\phi = \pi/2$

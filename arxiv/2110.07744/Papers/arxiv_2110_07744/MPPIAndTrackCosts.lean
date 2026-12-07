@@ -3,7 +3,7 @@ module
 Adapted (AI-generated Lean 4 formalization) from:
 Isin M. Balci, Efstathios Bakolas, Bogdan Vlahov, and Evangelos A. Theodorou,
 "Constrained Covariance Steering Based Tube-MPPI",
-arXiv:2110.07744 (v1), https://arxiv.org/abs/2110.07744.
+arXiv:2110.07744 (v2), https://arxiv.org/abs/2110.07744.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -14,14 +14,14 @@ See README.md. -/
 public import Papers.arxiv_2110_07744.ProblemStatement
 
 /-!
-# MPPI Control Update Law and Experimental Running Costs (`arXiv:2110.07744v1`, Sections III & VI)
+# MPPI Control Update Law and Experimental Running Costs (`arXiv:2110.07744v2`, Sections III & VI)
 
 This module formalizes the Model Predictive Path Integral (MPPI) importance-weighted control
 update law, baseline-shifted Boltzmann weights, time-shift warm-start operator, and experimental
 obstacle-avoidance and circular-track running cost functionals from Sections III (`mppi.tex`) and
 VI (`experiments.tex`) of Isin M. Balci, Efstathios Bakolas, Bogdan Vlahov, and
 Evangelos A. Theodorou, *"Constrained Covariance Steering Based Tube-MPPI"*
-(`arXiv:2110.07744v1`).
+(`arXiv:2110.07744v2`).
 
 ## Main declarations
 

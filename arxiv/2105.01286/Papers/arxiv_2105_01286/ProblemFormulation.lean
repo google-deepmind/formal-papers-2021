@@ -21,7 +21,7 @@ import Mathlib.Tactic.Linarith
 
 This module formalizes Problem (4) from Section 2 (``) and Problem (5) and
 Proposition 1 from Section 3 (``) of Fu, Xing, and Boyd
-(arXiv:2105.01286v1), together with an erratum counterexample under non-strict hinge penalties
+(arXiv:2105.01286v2), together with an erratum counterexample under non-strict hinge penalties
 and an intended-domain non-vacuity witness with strictly positive beam intensities and doses.
 
 ## Main declarations

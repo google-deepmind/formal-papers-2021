@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Luca Cocconi, Guillaume Salbreux, Gunnar
    Pruessner, "Scaling of Entropy Production under Coarse Graining in Active Disordered Media",
-   arXiv:2109.05288 (v1), https://arxiv.org/abs/2109.05288, DOI:
+   arXiv:2109.05288 (v2), https://arxiv.org/abs/2109.05288, DOI:
    https://doi.org/10.1103/PhysRevE.105.L042601. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -29,7 +29,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 Formalizes the first part of Appendix C.3 (`main.tex:1524-1532, 1592-1598`) of Cocconi, Salbreux,
 and Pruessner, *"Scaling of Entropy Production under Coarse Graining in Active Disordered Media"*,
-`arXiv:2109.05288v1` (2021), DOI `10.1103/PhysRevE.105.L042601`:
+`arXiv:2109.05288v2` (2021), DOI `10.1103/PhysRevE.105.L042601`:
 
 * `torquatoBallOverlap_eq_zero_of_two_mul_le`, `torquatoBallOverlap_nonneg`,
   `torquatoBallOverlap_le_one`, `torquatoBallOverlap_zero`, `torquatoBallOverlap_neg`,

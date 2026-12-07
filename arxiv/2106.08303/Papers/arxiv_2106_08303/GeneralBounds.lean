@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jesse Geneson, Eunjeong Yi, "The distance-k
-   dimension of graphs", arXiv:2106.08303v1, https://arxiv.org/abs/2106.08303. Original paper
+   dimension of graphs", arXiv:2106.08303v2, https://arxiv.org/abs/2106.08303. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Tactic.FinCases
 # General Bounds for the Distance-$k$ Dimension of Graphs
 
 Formalization of Sections 1 and 2 of Jesse Geneson and Eunjeong Yi, *The distance-$k$ dimension
-of graphs* (`arXiv:2106.08303v1`), on `SimpleGraph` and `PaperLib`'s distance-$k$ metric and
+of graphs* (`arXiv:2106.08303v2`), on `SimpleGraph` and `PaperLib`'s distance-$k$ metric and
 rectangular grid APIs:
 
 * **Section 1** (`main.tex`, lines 131–148): `distKResolvingPair`, `distKCode`, `distToSet`, and
@@ -40,7 +40,7 @@ rectangular grid APIs:
 
 ## Formalization Notes
 
-In Remark 2.8 (`main.tex`, lines 230–232, `arXiv:2106.08303v1`), the ternary construction of order
+In Remark 2.8 (`main.tex`, lines 230–232, `arXiv:2106.08303v2`), the ternary construction of order
 $k + 3^k$ satisfies $\dim_2(G) = k$ for $k = 1$ and all $k \ge 3$; for $k = 2$, removing both
 $(0, 1)$ and $(1, 0)$ breaks the $2$-paths between $(a_0, b_1)$ and $(a_1, b_0)$, causing $b_0$ and
 $c_{(0, 2)}$ to share the distance-$2$ code $(1, 3)$. For $k = 2$, the extremal order

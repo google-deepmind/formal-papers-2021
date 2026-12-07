@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph W. Iverson, Emily J. King, Dustin G.
-   Mixon, "A note on tight projective 2-designs", arXiv:2101.11756 (v1),
+   Mixon, "A note on tight projective 2-designs", arXiv:2101.11756 (v2),
    https://arxiv.org/abs/2101.11756. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Tactic
 # Projective $2$-Designs and Tight Design Characterizations over Finite Fields
 
 Formalization of Section 3.1 of Iverson–King–Mixon, *A note on tight projective $2$-designs*
-(`arXiv:2101.11756v1`), under standard Lean axioms.
+(`arXiv:2101.11756v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -50,7 +50,7 @@ Formalization of Section 3.1 of Iverson–King–Mixon, *A note on tight project
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2101.11756v1`, Section 3.1 `L462-L895`):
+- `main.tex` (`arXiv:2101.11756v2`, Section 3.1 `L462-L895`):
   - `L464-L476`: symmetric tensor subspace $(\mathbb{F}_{q^2}^d)^{\otimes 2}_{\mathrm{sym}}$ and
     projection $\Pi_d^{(2)}$ (`ffSymTensorSubspace`, `ffSymProjMatrix`).
   - Lemma 14 (`L479-L515`):

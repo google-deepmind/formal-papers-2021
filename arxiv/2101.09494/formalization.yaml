@@ -23,7 +23,8 @@ sources:
     year: 2021
     url: "https://arxiv.org/abs/2101.09494v1"
     source_category: "arxiv"
-    arxiv: "2101.09494v1"
+    arxiv: "2101.09494"
+    arxiv_version: "v1"
     language: "en"
     note: "arXiv open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)."
 

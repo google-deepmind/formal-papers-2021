@@ -33,7 +33,7 @@ Spectral theory of symmetric and Hermitian third-order T-product tensors on
    homomorphisms, conjugate symmetry, real inverse DFT, unitary/orthogonal F-diagonal
    factorizations, and TPD/TPSD eigenvalue characterizations.
 
-## Source correspondence & errata (`arXiv:2109.10880v1`)
+## Source correspondence & errata (`arXiv:2109.10880v2`)
 * `\label{eq:trace def}`, `\label{lma:T product trace properties}`: `sliceTrace`, `spectralTrace`.
   Note `\label{eq:trace def}` sums frontal slices (`k = 0` Fourier block), whereas
   `\label{eq:trace is eigen sum}` sums all `p * m` T-eigenvalues (`spectralTrace C =

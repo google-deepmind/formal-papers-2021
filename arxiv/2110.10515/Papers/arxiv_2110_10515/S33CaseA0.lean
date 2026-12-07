@@ -22,7 +22,7 @@ import Mathlib.Tactic.Linarith
 # Section 6 Case `a = 0, k ≤ 3` Elimination (`arXiv:2110.10515`, Section 6)
 
 Formalizes Case 2 (`a = 0, k ≤ 3`) of Lemma `\ref{cm5}` (`cm5_a0_k_le3_absurd`) for
-Ghosh–Győri–Paulos–Xiao (`arXiv:2110.10515v1`) under standard Lean axioms, ruling out any
+Ghosh–Győri–Paulos–Xiao (`arXiv:2110.10515v3`) under standard Lean axioms, ruling out any
 `(doubleStar 3 3)`-free topologically planar graph of order `n ≥ 9` with all degrees in `{4, 5}`
 and at most three vertices of degree `4`.
 

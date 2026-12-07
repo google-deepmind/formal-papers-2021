@@ -1,5 +1,7 @@
 # Loxodromes on Twisted Surfaces in Lorentz-Minkowski 3-Space (`arXiv:2111.11147`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Ahmet Kazan and Mustafa Altın, *"Loxodromes on Twisted Surfaces in Lorentz-Minkowski 3-Space"* (`arXiv:2111.11147`, submitted 2021-11-22, initial version `v1`).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of Ahmet Kazan and Mustafa Altın, *"Loxodromes on Twisted 
 - **Title**: *Loxodromes on Twisted Surfaces in Lorentz-Minkowski 3-Space*
 - **Author(s)**: Ahmet Kazan, Mustafa Altın
 - **Copyright**: Copyright © 2021 Ahmet Kazan, Mustafa Altın (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.11147 (`arXiv:2111.11147`, `v1`, 2021-11-22); arXiv math.DG
+- **Source**: https://arxiv.org/abs/2111.11147 (`arXiv:2111.11147v1`, `v1`, 2021-11-22); arXiv math.DG
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

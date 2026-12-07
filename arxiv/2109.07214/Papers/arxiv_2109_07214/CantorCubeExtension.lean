@@ -51,7 +51,7 @@ of `arXiv:2109.07214`:
 
 ## Source correspondence
 
-- Specification file: `main.tex` (`arXiv:2109.07214v1`), Section 1
+- Specification file: `main.tex` (`arXiv:2109.07214v2`), Section 1
   (Theorem 1.2 `` and Corollary 1.3, lines 176–185) and Section 4 (Theorem 4.1 and its
   proof, lines 389–462).
 

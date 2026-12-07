@@ -1,8 +1,10 @@
 # Formalization of arXiv:2105.13678
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of the mathematical definitions, hash-family constructions,
 algorithm, and information-theoretic and composable security proofs in *An efficient hybrid hash
-based privacy amplification algorithm for quantum key distribution* (`arXiv:2105.13678v1`), proved
+based privacy amplification algorithm for quantum key distribution* (`arXiv:2105.13678v2`), proved
 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) using `Mathlib`, `Cslib`,
 and `CslibFrontier`.
 
@@ -11,7 +13,7 @@ and `CslibFrontier`.
 - **Title**: *An efficient hybrid hash based privacy amplification algorithm for quantum key distribution*
 - **Author(s)**: Yan Bingze, Li Qiong, Mao Haokun, Chen Nan
 - **Copyright**: Copyright © 2021 Yan Bingze, Li Qiong, Mao Haokun, Chen Nan (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.13678v1 (`arXiv:2105.13678v1`)
+- **Source**: https://arxiv.org/abs/2105.13678v2 (`arXiv:2105.13678v2`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -20,7 +22,7 @@ and `CslibFrontier`.
 
 This formalization covers all mathematical definitions, hash-family universality proofs, Algorithm 1
 (MMH-MH), information-theoretic security bounds, composition-security bounds, and the Section 4
-block-count parameter inequality (`k ≤ 1 / r`) from compiled `main.tex` (`arXiv:2105.13678v1`).
+block-count parameter inequality (`k ≤ 1 / r`) from compiled `main.tex` (`arXiv:2105.13678v2`).
 The empirical CPU throughput benchmarks and QKD finite-size simulation tables/plots in Section 4
 (Tables 2, 3, and 6; Figures 1–4) and the informal asymptotic operation comparisons in Table 1 are
 experimental/engineering evaluations rather than mathematical theorems and are outside the scope of
@@ -71,7 +73,7 @@ probability, entropy, mutual information, statistical distance, and universal-ha
 
 ## Formalization Notes
 
-The following statement clarifications and verified discrepancies were identified in `arXiv:2105.13678v1`
+The following statement clarifications and verified discrepancies were identified in `arXiv:2105.13678v2`
 (`main.tex`) during formalization; each discrepancy is accompanied by a
 compiling Lean witness and sharp corrected theorem under standard Lean axioms.
 

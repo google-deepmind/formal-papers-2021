@@ -28,8 +28,11 @@ carriers illustrating the three mathematical discrepancies documented in
    reactions to share an internal stoichiometric column `Ξ_1^Y = Ξ_2^Y`, causing
    `∑_ℓ (c_ℓ^+ + c_ℓ^-)` to exceed `c.length`.
 3. **Mesoscopic rate constant scaling (`main.tex` line 299 vs lines 452 & 483)**: omitting
-   `N_A^{n_{±ℓ} - 1}` in `k_{±ℓ} = \tilde{k}_{±ℓ} V^{n_{±ℓ} - 1}` alters the large-volume limit of
-   `r_{±ℓ} / V` by `N_A^{n_{±ℓ} - 1}` whenever `N_A ≠ 1` and `n_{±ℓ} ≠ 1`.
+   `N_A^{n_{±ℓ} - 1}` in the volume-to-mesoscopic conversion (written
+   `k_{±ℓ} = \tilde{k}_{±ℓ} V^{n_{±ℓ} - 1}` at line 299, whereas Lemma 3.2 lines 433–441, 452,
+   483 and Remark 3.7 lines 652–660 denote the `V`-independent rate constant by `k_{±ℓ}` and divide
+   by `(V N_A)^{n_{±ℓ} - 1}`) alters the large-volume limit of `r_{±ℓ} / V` by `N_A^{n_{±ℓ} - 1}`
+   whenever `N_A ≠ 1` and `n_{±ℓ} ≠ 1`.
 
 ## Main declarations
 
@@ -48,7 +51,7 @@ carriers illustrating the three mathematical discrepancies documented in
 See `README.md#formalization-notes` for full mathematical discussion and repaired statements.
 -/
 
-@[expose] public section
+public section
 
 open Asymptotics Filter
 open scoped BigOperators Matrix Topology
@@ -126,26 +129,39 @@ private lemma degNoStep20 (ℓ : Fin 2) :
   fin_cases ℓ <;> exact ⟨by decide, by decide⟩
 
 /-- **Counterexample for Theorem 3.6 (Section 3 Main Theorem, `main.tex` lines 597–633, 687–796)**:
-there exists a single-input/output chemical reaction network satisfying internal signed-column
-uniqueness (`HasDistinctSignedInternalColumns`) with positive mass-action kinetics and
+there exists a single-input/output chemical reaction network on a nonempty, nontrivial finite state
+space `S` satisfying internal signed-column uniqueness (`HasDistinctSignedInternalColumns`) with
+strictly positive mass-action rate constants, nonnegative concentrations/counts, and
 `O(V⁻¹)`-convergent external/internal particle counts such that:
-1. For every finite volume `V > 0`, the CME generator `Q(V)` on `S` is an irreducible Markov
-   generator (satisfying Hypothesis 2.1(i));
+1. For every finite volume `V > 0`, both the unscaled CME generator `cmeGenerator` and the
+   scaled CME generator `scaledCMEGenerator` at `(nx V, ny V)` on `S` are irreducible Markov
+   generators (satisfying Hypothesis 2.1(i));
 2. Yet as `V → ∞`, the macroscopic rate matrix `Q̂` has `Q̂.cycleFluxDenominator = 0`, so the
    quotient formula in Eq. (3.12) divides by zero unless `D(Q̂) ≠ 0` is assumed explicitly. -/
 theorem exists_irreducible_cme_with_vanishing_macro_denominator :
     ∃ (crn : ChemicalReactionNetwork 2 3 2) (kin : MassActionKinetics crn)
       (S : Finset (Fin 3 → ℕ)) (nx : ℝ → Fin 2 → ℕ) (ny : ℝ → S → Fin 3 → ℝ)
       (α : Fin 2 → ℝ) (β : S → Fin 3 → ℝ),
+      S.Nonempty ∧
+      Nontrivial S ∧
+      (∀ ℓ, 0 < kin.kPos ℓ ∧ 0 < kin.kNeg ℓ) ∧
+      (∀ i, 0 ≤ α i) ∧
+      (∀ u j, 0 ≤ β u j) ∧
+      (∀ V u j, 0 < V → 0 ≤ ny V u j) ∧
       crn.IsSingleInputOutput ∧
       crn.HasDistinctSignedInternalColumns ∧
       (∀ i, (fun V ↦ (nx V i : ℝ) / (V * kin.avogadro) - α i) =O[atTop] (fun V : ℝ ↦ V⁻¹)) ∧
       (∀ u j, (fun V ↦ ny V u j / (V * kin.avogadro) - β u j) =O[atTop] (fun V : ℝ ↦ V⁻¹)) ∧
-      (∀ {V : ℝ}, 0 < V → (kin.cmeGenerator S (fun i ↦ (nx V i : ℝ)) V).IsIrreducibleGenerator) ∧
+      (∀ {V : ℝ}, 0 < V →
+        (kin.cmeGenerator S (fun i ↦ (nx V i : ℝ)) V).IsIrreducibleGenerator) ∧
+      (∀ {V : ℝ}, 0 < V →
+        (kin.scaledCMEGenerator S (fun i ↦ (nx V i : ℝ)) (ny V) V).IsIrreducibleGenerator) ∧
       (kin.macroGenerator S α β).cycleFluxDenominator = 0 := by
   refine ⟨degenerateMacroCRN, degenerateMacroKinetics, catalyticThreeCycleStates,
     fun _ _ ↦ 1, fun V u j ↦ V * (u.1 j : ℝ), 0, fun u j ↦ (u.1 j : ℝ),
-    ?_, ?_, ?_, ?_, ?_, ?_⟩
+    ⟨degState0.1, degState0.2⟩, ⟨⟨degState0, degState1, by decide⟩⟩,
+    fun _ ↦ ⟨zero_lt_one, zero_lt_one⟩, fun _ ↦ le_rfl, fun _ _ ↦ Nat.cast_nonneg _,
+    fun _ u j hV ↦ mul_nonneg hV.le (Nat.cast_nonneg _), ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [isSingleInputOutput_iff]
     refine ⟨fun i ℓ hℓ ↦ ?_, fun i ℓ hℓ ↦ ?_⟩ <;>
       fin_cases i <;> fin_cases ℓ <;> simp_all [degenerateMacroCRN]
@@ -225,6 +241,110 @@ theorem exists_irreducible_cme_with_vanishing_macro_denominator :
       Relation.ReflTransGen.single ⟨by decide, h21⟩
     refine ⟨hM, fun u v ↦ ?_⟩
     simp only [Nat.cast_one]
+    rcases degState_trichotomy u with rfl | rfl | rfl <;>
+      rcases degState_trichotomy v with rfl | rfl | rfl
+    · exact Relation.ReflTransGen.refl
+    · exact r01
+    · exact r01.trans r12
+    · exact r10
+    · exact Relation.ReflTransGen.refl
+    · exact r12
+    · exact r21.trans r10
+    · exact r21
+    · exact Relation.ReflTransGen.refl
+  · intro V hV
+    have hfx : ∀ ℓ : Fin 2,
+        0 ≤ fallingProd (fun _ ↦ (1 : ℝ)) (fun i ↦ degenerateMacroCRN.reactantX i ℓ) :=
+      fun ℓ ↦ by simpa using fallingProd_natCast_nonneg (fun _ ↦ 1) _
+    have hbx : ∀ ℓ : Fin 2,
+        0 ≤ fallingProd (fun _ ↦ (1 : ℝ)) (fun i ↦ degenerateMacroCRN.productX i ℓ) :=
+      fun ℓ ↦ by simpa using fallingProd_natCast_nonneg (fun _ ↦ 1) _
+    have hfy : ∀ (u : catalyticThreeCycleStates) (ℓ : Fin 2),
+        0 ≤ fallingProd (fun j ↦ V * (u.1 j : ℝ)) (fun j ↦ degenerateMacroCRN.reactantY j ℓ) :=
+      fun u ℓ ↦ by
+        rw [fallingProd_def]
+        refine Finset.prod_nonneg fun j _ ↦ Finset.prod_nonneg fun a ha ↦ ?_
+        have ha0 : a = 0 := by
+          have hm : degenerateMacroCRN.reactantY j ℓ ≤ 1 := by
+            fin_cases j <;> fin_cases ℓ <;> decide
+          have ha' := Finset.mem_range.mp ha
+          omega
+        subst ha0
+        simp only [CharP.cast_eq_zero, sub_zero]
+        exact mul_nonneg hV.le (Nat.cast_nonneg _)
+    have hby : ∀ (u : catalyticThreeCycleStates) (ℓ : Fin 2),
+        0 ≤ fallingProd (fun j ↦ V * (u.1 j : ℝ)) (fun j ↦ degenerateMacroCRN.productY j ℓ) :=
+      fun u ℓ ↦ by
+        rw [fallingProd_def]
+        refine Finset.prod_nonneg fun j _ ↦ Finset.prod_nonneg fun a ha ↦ ?_
+        have ha0 : a = 0 := by
+          have hm : degenerateMacroCRN.productY j ℓ ≤ 1 := by
+            fin_cases j <;> fin_cases ℓ <;> decide
+          have ha' := Finset.mem_range.mp ha
+          omega
+        subst ha0
+        simp only [CharP.cast_eq_zero, sub_zero]
+        exact mul_nonneg hV.le (Nat.cast_nonneg _)
+    have hM := degenerateMacroKinetics.isMarkovGenerator_scaledCMEGenerator_of_fallingProd_nonneg
+      catalyticThreeCycleStates hfx hbx hfy hby hV
+    have huniq : degenerateMacroCRN.HasDistinctSignedInternalColumns := by
+      rw [hasDistinctSignedInternalColumns_iff]
+      refine ⟨by decide, fun ℓ₁ ℓ₂ h ↦ ?_, by decide⟩
+      fin_cases ℓ₁ <;> fin_cases ℓ₂ <;> first | rfl | exact absurd h (by decide)
+    have h01 : 0 < degenerateMacroKinetics.scaledCMEGenerator catalyticThreeCycleStates
+        (fun _ ↦ (1 : ℝ)) (fun u j ↦ V * (u.1 j : ℝ)) V degState0 degState1 := by
+      rw [degenerateMacroKinetics.scaledCMEGenerator_apply_add_colY huniq _ _ _ _ degStep01]
+      simp only [MassActionKinetics.forwardRate_def, MassActionKinetics.mesoscopicRatePos_def,
+        degenerateMacroKinetics, degenerateMacroCRN, degState0,
+        fallingProd_def, Fin.prod_univ_two, Fin.prod_univ_three, Matrix.of_apply,
+        ↓reduceIte, one_ne_zero]
+      norm_num
+      exact mul_pos (inv_pos.mpr (zpow_pos hV _)) hV
+    have h10 : 0 < degenerateMacroKinetics.scaledCMEGenerator catalyticThreeCycleStates
+        (fun _ ↦ (1 : ℝ)) (fun u j ↦ V * (u.1 j : ℝ)) V degState1 degState0 := by
+      rw [degenerateMacroKinetics.scaledCMEGenerator_apply_sub_colY huniq _ _ _ _ degStep10]
+      simp only [MassActionKinetics.backwardRate_def, MassActionKinetics.mesoscopicRateNeg_def,
+        degenerateMacroKinetics, degenerateMacroCRN, degState1,
+        fallingProd_def, Fin.prod_univ_two, Fin.prod_univ_three, Matrix.of_apply,
+        ↓reduceIte, zero_ne_one]
+      norm_num
+      exact mul_pos (inv_pos.mpr (zpow_pos hV _)) hV
+    have h12 : 0 < degenerateMacroKinetics.scaledCMEGenerator catalyticThreeCycleStates
+        (fun _ ↦ (1 : ℝ)) (fun u j ↦ V * (u.1 j : ℝ)) V degState1 degState2 := by
+      rw [degenerateMacroKinetics.scaledCMEGenerator_apply_add_colY huniq _ _ _ _ degStep12]
+      simp only [MassActionKinetics.forwardRate_def, MassActionKinetics.mesoscopicRatePos_def,
+        degenerateMacroKinetics, degenerateMacroCRN, degState1,
+        fallingProd_def, Fin.prod_univ_two, Fin.prod_univ_three, Matrix.of_apply,
+        ↓reduceIte, zero_ne_one, one_ne_zero]
+      norm_num
+      exact mul_pos (inv_pos.mpr (zpow_pos hV _)) hV
+    have h21 : 0 < degenerateMacroKinetics.scaledCMEGenerator catalyticThreeCycleStates
+        (fun _ ↦ (1 : ℝ)) (fun u j ↦ V * (u.1 j : ℝ)) V degState2 degState1 := by
+      rw [degenerateMacroKinetics.scaledCMEGenerator_apply_sub_colY huniq _ _ _ _ degStep21]
+      simp only [MassActionKinetics.backwardRate_def, MassActionKinetics.mesoscopicRateNeg_def,
+        degenerateMacroKinetics, degenerateMacroCRN, degState2,
+        fallingProd_def, Fin.prod_univ_two, Fin.prod_univ_three, Matrix.of_apply,
+        ↓reduceIte, zero_ne_one]
+      norm_num
+      exact mul_pos (inv_pos.mpr (zpow_pos hV _)) hV
+    have r01 : Relation.ReflTransGen (fun a b ↦ a ≠ b ∧
+        0 < degenerateMacroKinetics.scaledCMEGenerator catalyticThreeCycleStates
+          (fun _ ↦ (1 : ℝ)) (fun u j ↦ V * (u.1 j : ℝ)) V a b) degState0 degState1 :=
+      Relation.ReflTransGen.single ⟨by decide, h01⟩
+    have r10 : Relation.ReflTransGen (fun a b ↦ a ≠ b ∧
+        0 < degenerateMacroKinetics.scaledCMEGenerator catalyticThreeCycleStates
+          (fun _ ↦ (1 : ℝ)) (fun u j ↦ V * (u.1 j : ℝ)) V a b) degState1 degState0 :=
+      Relation.ReflTransGen.single ⟨by decide, h10⟩
+    have r12 : Relation.ReflTransGen (fun a b ↦ a ≠ b ∧
+        0 < degenerateMacroKinetics.scaledCMEGenerator catalyticThreeCycleStates
+          (fun _ ↦ (1 : ℝ)) (fun u j ↦ V * (u.1 j : ℝ)) V a b) degState1 degState2 :=
+      Relation.ReflTransGen.single ⟨by decide, h12⟩
+    have r21 : Relation.ReflTransGen (fun a b ↦ a ≠ b ∧
+        0 < degenerateMacroKinetics.scaledCMEGenerator catalyticThreeCycleStates
+          (fun _ ↦ (1 : ℝ)) (fun u j ↦ V * (u.1 j : ℝ)) V a b) degState2 degState1 :=
+      Relation.ReflTransGen.single ⟨by decide, h21⟩
+    simp only [Nat.cast_one]
+    refine ⟨hM, fun u v ↦ ?_⟩
     rcases degState_trichotomy u with rfl | rfl | rfl <;>
       rcases degState_trichotomy v with rfl | rfl | rfl
     · exact Relation.ReflTransGen.refl
@@ -336,12 +456,14 @@ theorem exists_distinctStoichColumns_counterexample_remarkc :
   · rw [isSingleInputOutput_iff]
     refine ⟨fun i ℓ hℓ ↦ ?_, fun i ℓ _ ↦ ?_⟩ <;>
       fin_cases i <;> fin_cases ℓ <;> simp_all [crn]
-  · intro ℓ₁ ℓ₂ hcol
+  · rw [hasDistinctStoichColumns_iff]
+    intro ℓ₁ ℓ₂ hcol
     fin_cases ℓ₁ <;> fin_cases ℓ₂ <;>
       first | rfl | exact absurd (congrFun hcol (Sum.inl 0)) (by simp [crn])
   · exact ⟨Cycle.nodup_coe_iff.mpr (by decide),
       (Cycle.nontrivial_coe_nodup_iff (by decide)).mpr (by simp)⟩
-  · intro e he
+  · rw [isReactionGraphCycle_def]
+    intro e he
     have hmem : e ∈ [(s₀, s₁), (s₁, s₀)] := by
       simpa [c, Cycle.coe_toMultiset, Cycle.edgeCycle_cons] using he
     rcases List.mem_cons.mp hmem with rfl | hrest
@@ -356,12 +478,14 @@ theorem exists_distinctStoichColumns_counterexample_remarkc :
 /-! ### 3. Avogadro factor in the mesoscopic rate constant (`main.tex` line 299) -/
 
 /-- **Counterexample for the literal mesoscopic rate constant formula (`main.tex` line 299)**:
-for the bimolecular reaction `2 Y₁ ⇌ Y₂` with `k̃₊ = 1`, `N_A = 2`, and concentration `β = (1, 0)`,
-the literal formula `k₊ = k̃₊ V^{n₊ - 1}` (`mesoscopicRateLiteralPos`, omitting `N_A^{n₊ - 1}`)
-yields `lim_{V → ∞} r₊(V N_A β; V) / V = 4`, whereas `macroForwardRate` (`k̃₊ N_A β₁²`) equals
-`2 ≠ 4`. -/
+for the bimolecular reaction `2 Y₁ ⇌ Y₂` with `k₊ = 1`, `N_A = 2`, and concentration `β = (1, 0)`,
+the literal volume-only formula `k₊ / V^{n₊ - 1}` (`mesoscopicRateLiteralPos`, omitting
+`N_A^{n₊ - 1}`) yields `lim_{V → ∞} r₊(V N_A β; V) / V = 4`, whereas `macroForwardRate`
+(`k₊ N_A β₁²`) equals `2 ≠ 4`. -/
 theorem exists_mesoscopicRateLiteral_limit_discrepancy :
     ∃ (crn : ChemicalReactionNetwork 0 2 1) (kin : MassActionKinetics crn) (β : Fin 2 → ℝ),
+      0 < kin.kPos 0 ∧
+      (∀ j, 0 ≤ β j) ∧
       Tendsto (fun V ↦ kin.mesoscopicRateLiteralPos 0 V *
           fallingProd (fun j ↦ V * kin.avogadro * β j) (fun j ↦ crn.reactantY j 0) / V)
         atTop (𝓝 4) ∧
@@ -374,7 +498,7 @@ theorem exists_mesoscopicRateLiteral_limit_discrepancy :
     { kPos := fun _ ↦ 1, kNeg := fun _ ↦ 1, avogadro := 2
       hkPos := fun _ ↦ zero_le_one, hkNeg := fun _ ↦ zero_le_one, havogadro := two_pos }
   let β : Fin 2 → ℝ := fun j ↦ if j = 0 then 1 else 0
-  refine ⟨crn, kin, β, ?_, ?_⟩
+  refine ⟨crn, kin, β, zero_lt_one, fun j ↦ by dsimp [β]; split_ifs <;> norm_num, ?_, ?_⟩
   · have hlim : Tendsto (fun V : ℝ ↦ (4 : ℝ) - 2 / V) atTop (𝓝 4) := by
       simpa using (tendsto_const_nhds (x := (4 : ℝ))).sub
         ((tendsto_const_nhds (x := (2 : ℝ))).div_atTop tendsto_id)

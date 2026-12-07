@@ -19,7 +19,7 @@ public import Papers.arxiv_2104_01500.SingularIntegral
 
 This module formalizes Section 1.2 (Theorem 2, Remarks 2 and 3), Section 4.2 (proof of Theorem 2),
 and Section 4.1 (Remark 8 on $\mathbf{D}^{2m}$ and $\pm i \mathbf{D}^{2m+1}$) of Nelson Faustino,
-*On Fundamental Solutions of Higher-Order Space-Fractional Dirac equations* (`arXiv:2104.01500v1`):
+*On Fundamental Solutions of Higher-Order Space-Fractional Dirac equations* (`arXiv:2104.01500v2`):
 
 * `spaceFracDiracKernel_eq_pv_foxWright11`, `spaceFracDiracKernel_eq_pv_tsum`: **Theorem 2,
   Statement 1** (Section 1.2) giving the principal-value singular integral representation of

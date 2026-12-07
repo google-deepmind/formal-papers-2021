@@ -12,29 +12,34 @@ module
 
 public import PaperLib.Combinatorics.WordRepresentable.Comparability
 public import PaperLib.Order.Dimension.LexSum
-public import Papers.arxiv_2109_03458.Algorithm
 public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 
 import Mathlib.Tactic.FinCases
+import Papers.arxiv_2109_03458.Algorithm
 
 /-!
-# Upper Bounds and Worked Example for Bipartite Representation Numbers
+# Upper Bounds, Isolated-Vertex Equality, and Worked Example for Bipartite Graphs
 
-Formalization of Example 1 (Figures `\ref{figG}` and `\ref{figG'}`) and Section 3.3 (Corollaries 1,
-2, and 3, together with crown-graph tightness) of `main.tex`
-(`arXiv:2109.03458v1`).
+Formalization of Section 3 Remark 3 (isolated-vertex deletion and equality), Example 1 (Figures 1
+and 2), and Section 3.3 (Corollaries 1, 2, and 3, together with crown-graph tightness) of
+`main.tex` (`arXiv:2109.03458v1`).
 
 ## Main declarations
 
-- **Worked example (`Example 1`, Figures `\ref{figG}` and `\ref{figG'}`)**: `exampleOneGraph`,
+- **Worked example (`Example 1`, Figures 1 and 2)**: `exampleOneGraph`,
   `exampleOneRelabeledGraph`, `exampleOneEquiv`, `exampleOneGraph_isBipartiteWith`,
   `exampleOneIso`, `exampleOneRelabeledPerm₁`, `exampleOneRelabeledPerm₂`,
   `exampleOneRelabeledPerm₃`, `exampleOneRelabeledPerms`, `exampleOneRelabeledWord`,
   `exampleOnePerm₁`, `exampleOnePerm₂`, `exampleOnePerm₃`, `exampleOnePerms`, `exampleOneWord`,
   `exampleOneRelabeledWord_represents`, `exampleOneWord_represents`,
   `exampleOneGraph_isPermKRepresentable_three`, `exampleOneGraph_permRepNum_le_three`.
-- **General bipartite upper bounds (`Corollary 1`, ``, and crown-graph sharpness)**:
+- **Isolated-vertex deletion and equality (`Remark 3`)**: `induce_compl_isPermKRepresentable`,
+  `isPermKRepresentable_iff_induce_compl_isolated`, `isPermRepresentable_iff_induce_compl_isolated`,
+  `permRepNum_induce_compl_le`, `permRepNum_le_max_induce_compl_isolated`,
+  `permRepNum_eq_permRepNum_induce_compl_isolated`,
+  `permRepNum_eq_permRepNum_induce_compl_isolated_of_ne_top`.
+- **General bipartite upper bounds (`Corollary 1` and crown-graph sharpness)**:
   `bipartite_isPermKRepresentable_max`, `bipartite_isPermRepresentable`,
   `bipartite_permRepNum_le_max`, `bipartite_repNum_le_max`, `bipartite_permRepNum_le`,
   `bipartite_permRepNum_le_min_of_card_le`, `bipartite_repNum_le`,
@@ -49,11 +54,16 @@ Formalization of Example 1 (Figures `\ref{figG}` and `\ref{figG'}`) and Section 
 ## Source correspondence
 
 `main.tex` (`arXiv:2109.03458v1`):
-- Section 3.1, Example 1 (Figures `\ref{figG}` and `\ref{figG'}`): `exampleOneGraph`,
+- Section 3, Remark 3 (isolated-vertex deletion and equality): `induce_compl_isPermKRepresentable`,
+  `isPermKRepresentable_iff_induce_compl_isolated`, `isPermRepresentable_iff_induce_compl_isolated`,
+  `permRepNum_induce_compl_le`, `permRepNum_le_max_induce_compl_isolated`,
+  `permRepNum_eq_permRepNum_induce_compl_isolated`,
+  `permRepNum_eq_permRepNum_induce_compl_isolated_of_ne_top`.
+- Section 3.1, Example 1 (Figures 1 and 2): `exampleOneGraph`,
   `exampleOneRelabeledGraph`, `exampleOneEquiv`, `exampleOneIso`, `exampleOneRelabeledWord`,
   `exampleOneWord`, `exampleOneRelabeledWord_represents`, `exampleOneWord_represents`,
   `exampleOneGraph_isPermKRepresentable_three`, `exampleOneGraph_permRepNum_le_three`.
-- Section 3.3, Corollary 1 (``) and crown-graph tightness:
+- Section 3.3, Corollary 1 and crown-graph tightness:
   `bipartite_isPermKRepresentable_max`, `bipartite_isPermRepresentable`,
   `bipartite_permRepNum_le_max`, `bipartite_repNum_le_max`, `bipartite_permRepNum_le`,
   `bipartite_permRepNum_le_min_of_card_le`, `bipartite_repNum_le`,
@@ -66,7 +76,7 @@ Formalization of Example 1 (Figures `\ref{figG}` and `\ref{figG'}`) and Section 
 
 ## Formalization Notes
 
-1. In Section 3.3 (``, `arXiv:2109.03458v1`), the bounds $\mathcal{R}^p(G) \le m$ and
+1. In Section 3.3 (`arXiv:2109.03458v1`), the bounds $\mathcal{R}^p(G) \le m$ and
    $\dim(P) \le m$ require $m = |V_1| \ge 2$ (for $K_{1, n}$ with $n \ge 2$, $|V_1| = 1$ while
    $\mathcal{R}^p(K_{1, n}) = \dim(P) = 2$), so the unconditional upper bound is $\max(|V_1|, 2)$.
 2. In Section 3.3 (`arXiv:2109.03458v1`), the universal-vertex upper bound
@@ -447,6 +457,154 @@ private lemma nonIsolatedPart_card_le (S : Finset V) (G : SimpleGraph V) :
   simpa using Finset.card_le_card hsub
 
 end IsolatedReduction
+
+/-! ### 2b. Isolated-Vertex Deletion and Representation-Number Equality (Remark 3) -/
+
+section IsolatedVertexEquality
+
+/-- Deleting any vertex subset `s` preserves permutation `k`-representability (Remark 3 deletion
+direction). -/
+theorem induce_compl_isPermKRepresentable {V : Type*} {G : SimpleGraph V} (s : Set V)
+    {k : ℕ} (hrep : G.IsPermKRepresentable k) :
+    (G.induce sᶜ).IsPermKRepresentable k := by
+  classical
+  obtain ⟨hk, ws, hws, hwr⟩ := hrep
+  let restrictList : List V → List {v : V // v ∉ s} :=
+    List.filterMap fun v ↦ if hv : v ∉ s then some ⟨v, hv⟩ else none
+  let ws' : Fin k → List {v : V // v ∉ s} := fun i ↦ restrictList (ws i)
+  have hmap_restrict : ∀ l : List V,
+      (restrictList l).map Subtype.val = l.filter (fun v ↦ decide (v ∉ s)) := by
+    intro l
+    induction l with
+    | nil => rfl
+    | cons x xs ih =>
+      by_cases hx : x ∉ s
+      · simpa [restrictList, hx] using ih
+      · simpa [restrictList, hx] using ih
+  have hmem_restrict : ∀ {l : List V} {x : {v : V // v ∉ s}},
+      x ∈ restrictList l ↔ x.1 ∈ l := by
+    intro l ⟨v, hv⟩
+    simp only [restrictList, List.mem_filterMap]
+    constructor
+    · rintro ⟨w, hw, hsome⟩
+      by_cases hws' : w ∉ s
+      · have hsome' : (some ⟨w, hws'⟩ : Option {v : V // v ∉ s}) = some ⟨v, hv⟩ := by
+          simpa [hws'] using hsome
+        cases hsome'
+        exact hw
+      · have hsome' : (none : Option {v : V // v ∉ s}) = some ⟨v, hv⟩ := by
+          simp [hws'] at hsome
+        cases hsome'
+    · intro hv_mem
+      exact ⟨v, hv_mem, by simp [hv]⟩
+  have hnodup_restrict : ∀ {l : List V}, l.Nodup → (restrictList l).Nodup := by
+    intro l hl
+    refine List.Nodup.of_map Subtype.val ?_
+    rw [hmap_restrict]
+    exact hl.filter _
+  refine ⟨hk, ws', fun i ↦ List.isPermWord_iff.mpr ⟨hnodup_restrict (hws i).1, fun x ↦ ?_⟩, ?_⟩
+  · exact hmem_restrict.mpr ((hws i).2 x.1)
+  · refine (SimpleGraph.wordRepresents_iff _).mpr ⟨fun x ↦ ?_, fun a b hab ↦ ?_⟩
+    · have hk0 : 0 < k := by omega
+      exact List.mem_flatten.mpr ⟨ws' ⟨0, hk0⟩, List.mem_ofFn.mpr ⟨⟨0, hk0⟩, rfl⟩,
+        hmem_restrict.mpr ((hws ⟨0, hk0⟩).2 x.1)⟩
+    · have hab_val : a.1 ≠ b.1 := fun h ↦ hab (Subtype.ext h)
+      have ha_ns : a.1 ∉ s := a.2
+      have hb_ns : b.1 ∉ s := b.2
+      have hflat_map : (List.ofFn ws').flatten.map Subtype.val =
+          (List.ofFn ws).flatten.filter (fun v ↦ decide (v ∉ s)) := by
+        rw [List.map_flatten, List.map_ofFn, List.filter_flatten, List.map_ofFn]
+        exact congrArg List.flatten (congrArg List.ofFn (funext fun i ↦ hmap_restrict (ws i)))
+      let p : V → Bool := fun x ↦ decide (x = a.1 ∨ x = b.1)
+      have hfilt_eq :
+          ((List.ofFn ws').flatten.map Subtype.val).filter p =
+            (List.ofFn ws).flatten.filter p := by
+        rw [hflat_map, List.filter_filter]
+        congr 1
+        funext x
+        by_cases hxa : x = a.1
+        · subst hxa; simp [p, ha_ns]
+        · by_cases hxb : x = b.1
+          · subst hxb; simp [p, hb_ns]
+          · simp [p, hxa, hxb]
+      have halt_iff : (List.ofFn ws').flatten.AlternatesIn a b ↔
+          (List.ofFn ws).flatten.AlternatesIn a.1 b.1 := by
+        rw [← List.alternatesIn_map_iff_of_injective Subtype.val_injective,
+          List.alternatesIn_iff_filter, List.alternatesIn_iff_filter]
+        change (2 ≤ (((List.ofFn ws').flatten.map Subtype.val).filter p).length ∧
+            (((List.ofFn ws').flatten.map Subtype.val).filter p).IsChain (· ≠ ·)) ↔
+          (2 ≤ ((List.ofFn ws).flatten.filter p).length ∧
+            ((List.ofFn ws).flatten.filter p).IsChain (· ≠ ·))
+        rw [hfilt_eq]
+      exact (((SimpleGraph.wordRepresents_iff G).mp hwr).2 a.1 b.1 hab_val).trans halt_iff.symm
+
+/-- For every `k ≥ 2`, adding or deleting finitely many isolated vertices preserves permutation
+`k`-representability. -/
+theorem isPermKRepresentable_iff_induce_compl_isolated {V : Type*} {G : SimpleGraph V}
+    {s : Set V} [Finite s] {k : ℕ} (hk : 2 ≤ k) (hiso : ∀ v ∈ s, G.IsIsolated v) :
+    G.IsPermKRepresentable k ↔ (G.induce sᶜ).IsPermKRepresentable k :=
+  ⟨induce_compl_isPermKRepresentable s, isPermKRepresentable_of_induce_compl_isolated hk hiso⟩
+
+/-- A graph with finitely many isolated vertices `s` is permutationally representable if and only
+if the induced subgraph on `sᶜ` is permutationally representable. -/
+theorem isPermRepresentable_iff_induce_compl_isolated {V : Type*} {G : SimpleGraph V}
+    {s : Set V} [Finite s] (hiso : ∀ v ∈ s, G.IsIsolated v) :
+    G.IsPermRepresentable ↔ (G.induce sᶜ).IsPermRepresentable := by
+  constructor
+  · rintro ⟨k, hk⟩
+    exact ⟨k, induce_compl_isPermKRepresentable s hk⟩
+  · rintro ⟨k, hk⟩
+    exact ⟨max k 2, isPermKRepresentable_of_induce_compl_isolated (le_max_right k 2) hiso
+      (hk.mono (le_max_left k 2))⟩
+
+/-- Deleting any vertex subset `s` does not increase the permutation representation number. -/
+theorem permRepNum_induce_compl_le {V : Type*} {G : SimpleGraph V} (s : Set V)
+    (hrep : G.IsPermRepresentable) :
+    (G.induce sᶜ).permRepNum ≤ G.permRepNum := by
+  have hH_rep : (G.induce sᶜ).IsPermRepresentable :=
+    let ⟨k, hk⟩ := hrep; ⟨k, induce_compl_isPermKRepresentable s hk⟩
+  exact hH_rep.permRepNum_le_iff.mpr
+    (induce_compl_isPermKRepresentable s hrep.exists_isPermKRepresentable_permRepNum)
+
+/-- Adding finitely many isolated vertices increases the permutation representation number to at
+most `max (G.induce sᶜ).permRepNum 2`. -/
+theorem permRepNum_le_max_induce_compl_isolated {V : Type*} {G : SimpleGraph V}
+    {s : Set V} [Finite s] (hiso : ∀ v ∈ s, G.IsIsolated v)
+    (hrep : (G.induce sᶜ).IsPermRepresentable) :
+    G.permRepNum ≤ max (G.induce sᶜ).permRepNum 2 := by
+  have hG_rep : G.IsPermRepresentable :=
+    (isPermRepresentable_iff_induce_compl_isolated hiso).mpr hrep
+  exact hG_rep.permRepNum_le_iff.mpr
+    (isPermKRepresentable_of_induce_compl_isolated (le_max_right _ 2) hiso
+      (hrep.exists_isPermKRepresentable_permRepNum.mono (le_max_left _ 2)))
+
+/-- Adding or deleting finitely many isolated vertices preserves the permutation representation
+number whenever the non-isolated induced subgraph has permutation representation number at least `2`
+(Remark 3 equality). -/
+theorem permRepNum_eq_permRepNum_induce_compl_isolated {V : Type*} {G : SimpleGraph V}
+    {s : Set V} [Finite s] (hiso : ∀ v ∈ s, G.IsIsolated v)
+    (hrep : (G.induce sᶜ).IsPermRepresentable) (h2 : 2 ≤ (G.induce sᶜ).permRepNum) :
+    G.permRepNum = (G.induce sᶜ).permRepNum := by
+  have hG_rep : G.IsPermRepresentable :=
+    (isPermRepresentable_iff_induce_compl_isolated hiso).mpr hrep
+  have hle1 : G.permRepNum ≤ (G.induce sᶜ).permRepNum := by
+    simpa [max_eq_left h2] using permRepNum_le_max_induce_compl_isolated hiso hrep
+  exact le_antisymm hle1 (permRepNum_induce_compl_le s hG_rep)
+
+/-- For any finite graph `G` with isolated vertex set `s`, if the induced subgraph `G.induce sᶜ` is
+permutationally representable and not complete, then `G.permRepNum = (G.induce sᶜ).permRepNum`. -/
+theorem permRepNum_eq_permRepNum_induce_compl_isolated_of_ne_top {V : Type*} [Finite V]
+    {G : SimpleGraph V} {s : Set V} (hiso : ∀ v ∈ s, G.IsIsolated v)
+    (hrep : (G.induce sᶜ).IsPermRepresentable) (hne : G.induce sᶜ ≠ ⊤) :
+    G.permRepNum = (G.induce sᶜ).permRepNum := by
+  have h1 : 1 ≤ (G.induce sᶜ).permRepNum := hrep.one_le_permRepNum
+  have hne1 : (G.induce sᶜ).permRepNum ≠ 1 := fun h ↦ by
+    have hrep1 : (G.induce sᶜ).IsPermKRepresentable 1 :=
+      h ▸ hrep.exists_isPermKRepresentable_permRepNum
+    exact hne ((SimpleGraph.isPermKRepresentable_one_iff_eq_top _).mp hrep1)
+  exact permRepNum_eq_permRepNum_induce_compl_isolated hiso hrep (by omega)
+
+end IsolatedVertexEquality
 
 /-! ### 3. General Bipartite Upper Bounds and Crown-Graph Sharpness -/
 

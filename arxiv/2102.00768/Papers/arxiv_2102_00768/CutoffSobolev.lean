@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Ali Hamza, Hatem Zaag, "The Blow-Up
-   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v1,
+   Rate for a Non-Scaling Invariant Semilinear Heat Equation", arXiv:2102.00768v2,
    https://arxiv.org/abs/2102.00768, DOI: https://doi.org/10.1007/s00205-022-01760-w. Public
    domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
@@ -27,7 +27,7 @@ import TauCeti.Analysis.Sobolev.LipschitzDomain.SobolevEmbedding
 # Smooth Radial Cutoff, Sobolev Ball Embeddings, Gaussian Covering, and Cazenave–Lions Bridge
 
 Establishes the spatial analytical estimates in similarity variables for the non-scaling-invariant
-semilinear heat equation from Hamza–Zaag (`arXiv:2102.00768v1`):
+semilinear heat equation from Hamza–Zaag (`arXiv:2102.00768v2`):
 
 - Smooth radial cutoff `radialCutoff` supported inside the open ball of radius $2R$ with uniform
   global bounds on its value, gradient, and Laplacian;
@@ -58,7 +58,7 @@ Formalizes the cutoff and Sobolev/interpolation infrastructure of Section 2 (`\l
 `\eqref{16dec5bis}`, `\eqref{equ:psiy}`, `\eqref{equ:tmp2key11}`, `\label{lem24}`,
 `\eqref{s390f}`–`\eqref{00s39}`) and Section 3.1 (`\label{lemmain}`,
 `\eqref{claim0010}`–`\eqref{claim0010bis1}`) in `main.tex`
-(`arXiv:2102.00768v1`).
+(`arXiv:2102.00768v2`).
 
 ## Formalization notes
 

@@ -49,7 +49,7 @@ Edge Computing (MEC) Systems*, `arXiv:2101.03405v1`).
 - **Constraints and feasibility predicates**: `MECNetwork.IsOffloadingFeasible`,
   `MECNetwork.IsRawOffloadingFeasible`, `MECNetwork.IsOffloadingFeasible.toRaw`,
   `MECNetwork.IsRadioComputeFeasible`, `MECNetwork.IsActiveOffloadingPair`,
-  `MECNetwork.IsProblemFeasible`, together with `_def` and `@[simp, grind =]` `_iff` lemmas.
+  `MECNetwork.IsProblemFeasible`, together with `_def` and `_iff` lemmas.
 - **Nonnegativity, global lower bound, and witnesses**: `interCellInterference_nonneg`,
   `subchannelRate_nonneg`, `userDataRate_nonneg`, `offloadedBits_nonneg`, `commDelay_nonneg`,
   `localDelay_nonneg`, `handoffDelaySum_nonneg`, `offloadCompDelay_nonneg`, `edgeDelay_nonneg`,
@@ -58,7 +58,7 @@ Edge Computing (MEC) Systems*, `arXiv:2101.03405v1`).
 
 ## Source correspondence
 
-Formalizes Section II (Eqs. (4)–(5)) and Section III (Eq. (7),
+Formalizes Section II (Eqs. (1)–(6)) and Section III (Eq. (7),
 constraints `C_1`–`C_9`) of `minor_revision_paper.tex`
 (`arXiv:2101.03405v1`).
 
@@ -72,7 +72,7 @@ local delay (`exists_rawOffloadingFeasible_neg_localFrac`); `MECNetwork.IsOffloa
 enforces `y_{u,j} ∈ [0, 1]` for both `j = 0` and `j ∈ M`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2101_03405
 
@@ -120,6 +120,7 @@ section NetworkModel
 variable {M N K U : ℕ}
 
 /-- Physical positivity and nonnegativity conditions on the parameters of `net`. -/
+@[expose]
 def MECNetwork.IsWellFormed (net : MECNetwork M N K U) : Prop :=
   0 < net.bandwidth ∧ 0 < net.noisePower ∧ (∀ u j n, 0 ≤ net.channelGain u j n) ∧
   (∀ u, 0 < net.taskSize u) ∧ (∀ u, 0 < net.cpuPerBit u) ∧ (∀ u, 0 < net.localCpuFreq u) ∧
@@ -137,7 +138,7 @@ lemma isWellFormed_def (net : MECNetwork M N K U) :
       (∀ k, 0 ≤ net.sliceBwQuota k) ∧ (∀ k, 0 ≤ net.sliceCpuQuota k) ∧
       (∀ k, 0 < net.sliceWeight k)) := rfl
 
-@[simp, grind =]
+@[grind =]
 lemma isWellFormed_iff (net : MECNetwork M N K U) :
     net.IsWellFormed ↔ 0 < net.bandwidth ∧ 0 < net.noisePower ∧
       (∀ u j n, 0 ≤ net.channelGain u j n) ∧ (∀ u, 0 < net.taskSize u) ∧
@@ -145,7 +146,7 @@ lemma isWellFormed_iff (net : MECNetwork M N K U) :
       (∀ u, 0 ≤ net.localCpuCap u) ∧ (∀ j, 0 < net.serverCpuCap j) ∧
       (∀ m j, 0 ≤ net.handoffDelay m j) ∧ (∀ u, 0 ≤ net.maxPower u) ∧
       (∀ k, 0 ≤ net.sliceBwQuota k) ∧ (∀ k, 0 ≤ net.sliceCpuQuota k) ∧
-      (∀ k, 0 < net.sliceWeight k) := Iff.rfl
+      (∀ k, 0 < net.sliceWeight k) := by rfl
 
 namespace MECNetwork.IsWellFormed
 
@@ -186,6 +187,7 @@ lemma sliceWeight_pos (h : net.IsWellFormed) (k : Fin K) :
 end MECNetwork.IsWellFormed
 
 /-- Set of users associated with MEC server `j`, denoted `\hat{\mathcal{U}}_j`. -/
+@[expose]
 def MECNetwork.cellUsers (net : MECNetwork M N K U) (j : Fin M) : Finset (Fin U) :=
   Finset.univ.filter fun u ↦ net.assignedServer u = j
 
@@ -195,9 +197,10 @@ lemma cellUsers_def (net : MECNetwork M N K U) (j : Fin M) :
 
 @[simp, grind =]
 lemma mem_cellUsers_iff (net : MECNetwork M N K U) (j : Fin M) (u : Fin U) :
-    u ∈ net.cellUsers j ↔ net.assignedServer u = j := by simp [MECNetwork.cellUsers]
+    u ∈ net.cellUsers j ↔ net.assignedServer u = j := by rw [cellUsers_def net j]; simp
 
 /-- Set of users belonging to network slice `k`, denoted `\mathcal{U}_k`. -/
+@[expose]
 def MECNetwork.sliceUsers (net : MECNetwork M N K U) (k : Fin K) : Finset (Fin U) :=
   Finset.univ.filter fun u ↦ net.userSlice u = k
 
@@ -207,7 +210,7 @@ lemma sliceUsers_def (net : MECNetwork M N K U) (k : Fin K) :
 
 @[simp, grind =]
 lemma mem_sliceUsers_iff (net : MECNetwork M N K U) (k : Fin K) (u : Fin U) :
-    u ∈ net.sliceUsers k ↔ net.userSlice u = k := by simp [MECNetwork.sliceUsers]
+    u ∈ net.sliceUsers k ↔ net.userSlice u = k := by rw [sliceUsers_def net k]; simp
 
 /-- Partitioning a user sum across cells `net.cellUsers j` recovers the total user sum. -/
 theorem sum_cellUsers_eq_sum {α : Type*} [AddCommMonoid α]
@@ -226,6 +229,7 @@ theorem sum_sliceUsers_eq_sum {α : Type*} [AddCommMonoid α]
       (g := net.userSlice) (fun _ _ ↦ Finset.mem_univ _) f)
 
 /-- Total edge computation capacity `S^E = \sum_{j \in \mathcal{M}} F_j^E`. -/
+@[expose]
 def MECNetwork.totalEdgeCpu (net : MECNetwork M N K U) : ℝ := ∑ j : Fin M, net.serverCpuCap j
 
 /-- Definitional unfolding of `MECNetwork.totalEdgeCpu`. -/
@@ -267,6 +271,7 @@ variable {M N K U : ℕ}
 
 /-- Inter-cell interference `I_{u,n}` experienced by user `u` at its assigned server `m_u` on
 subchannel `n` from users associated with other cells `j \ne m_u`. -/
+@[expose]
 def MECNetwork.interCellInterference (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (u : Fin U) (n : Fin N) : ℝ :=
   ∑ j ∈ Finset.univ.erase (net.assignedServer u), ∑ u' ∈ net.cellUsers j,
@@ -312,6 +317,7 @@ theorem interCellInterference_eq_sum_filter (net : MECNetwork M N K U)
   exact ⟨fun h ↦ ⟨h ▸ hjNe, h⟩, fun h ↦ h.2⟩
 
 /-- Achievable uplink data rate `r_{u,n}` (in bps) of user `u` on subchannel `n`. -/
+@[expose]
 noncomputable def MECNetwork.subchannelRate (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (u : Fin U) (n : Fin N) : ℝ :=
   net.bandwidth * Real.logb 2
@@ -333,6 +339,7 @@ lemma subchannelRate_apply (net : MECNetwork M N K U)
 
 /-- Total uplink data rate `R_u(\mathbf{X}, \mathbf{P}) = \sum_{n \in \mathcal{N}} r_{u,n}`
 of user `u`. -/
+@[expose]
 noncomputable def MECNetwork.userDataRate (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (u : Fin U) : ℝ :=
   ∑ n : Fin N, net.subchannelRate alloc u n
@@ -346,6 +353,7 @@ lemma userDataRate_apply (net : MECNetwork M N K U) (alloc : RadioComputeAlloc M
     net.userDataRate alloc u = ∑ n : Fin N, net.subchannelRate alloc u n := rfl
 
 /-- Total offloaded task volume `\sum_{j \in \mathcal{M}} y_{u,j} L_u` of user `u`. -/
+@[expose]
 def MECNetwork.offloadedBits (net : MECNetwork M N K U) (y : OffloadingPlan M U) (u : Fin U) : ℝ :=
   (∑ j : Fin M, y.edgeFrac u j) * net.taskSize u
 
@@ -359,6 +367,7 @@ lemma offloadedBits_apply (net : MECNetwork M N K U) (y : OffloadingPlan M U) (u
 
 /-- Uplink communication delay `T_{u, m_u}^{\mathrm{comm}}(\mathbf{X}, \mathbf{P}, \mathbf{Y})`
 for transmitting user `u`'s offloaded task bits to its assigned server `m_u`. -/
+@[expose]
 noncomputable def MECNetwork.commDelay (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (y : OffloadingPlan M U) (u : Fin U) : ℝ :=
   net.offloadedBits y u / net.userDataRate alloc u
@@ -374,6 +383,7 @@ lemma commDelay_apply (net : MECNetwork M N K U)
     net.commDelay alloc y u = net.offloadedBits y u / net.userDataRate alloc u := rfl
 
 /-- Local computation delay `T_u^L(\mathbf{Y}) = y_{u,0} L_u C_u / f_u^L` of user `u`. -/
+@[expose]
 noncomputable def MECNetwork.localDelay (net : MECNetwork M N K U)
     (y : OffloadingPlan M U) (u : Fin U) : ℝ :=
   y.localFrac u * net.taskSize u * net.cpuPerBit u / net.localCpuFreq u
@@ -391,6 +401,7 @@ lemma localDelay_apply (net : MECNetwork M N K U) (y : OffloadingPlan M U) (u : 
 /-- Backhaul hand-off delay
 `\sum_{j \in \mathcal{M} \setminus \{m_u\}} y_{u,j} T_{m_u,j}^{\mathrm{ho}}`
 incurred when forwarding user `u`'s task fragments to non-home edge servers. -/
+@[expose]
 def MECNetwork.handoffDelaySum (net : MECNetwork M N K U)
     (y : OffloadingPlan M U) (u : Fin U) : ℝ :=
   ∑ j ∈ Finset.univ.erase (net.assignedServer u),
@@ -408,6 +419,7 @@ lemma handoffDelaySum_apply (net : MECNetwork M N K U) (y : OffloadingPlan M U) 
 
 /-- Edge computation delay `T_u^{\mathrm{comp}}(\mathbf{F}, \mathbf{Y})` of user `u`, modeled as
 the sum `\sum_{j \in \mathcal{M}} y_{u,j} L_u C_u / f_{u,j}` across all MEC servers. -/
+@[expose]
 noncomputable def MECNetwork.offloadCompDelay (net : MECNetwork M N K U)
     (cpuFreq : Fin U → Fin M → ℝ) (y : OffloadingPlan M U) (u : Fin U) : ℝ :=
   ∑ j : Fin M, y.edgeFrac u j * net.taskSize u * net.cpuPerBit u / cpuFreq u j
@@ -433,11 +445,12 @@ theorem singleServerCompDelay_le_offloadCompDelay (net : MECNetwork M N K U)
       0 ≤ y.edgeFrac u j' * net.taskSize u * net.cpuPerBit u / cpuFreq u j') :
     y.edgeFrac u j * net.taskSize u * net.cpuPerBit u / cpuFreq u j ≤
       net.offloadCompDelay cpuFreq y u := by
-  rw [offloadCompDelay_apply]
+  rw [offloadCompDelay_apply net cpuFreq y u]
   exact Finset.single_le_sum (fun j' _ ↦ hNonneg j') (Finset.mem_univ j)
 
 /-- Total edge delay `T_u^E(\mathbf{X}, \mathbf{P}, \mathbf{F}, \mathbf{Y})` combining uplink
 transmission, inter-server hand-off, and edge computation delays. -/
+@[expose]
 noncomputable def MECNetwork.edgeDelay (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (y : OffloadingPlan M U) (u : Fin U) : ℝ :=
   net.commDelay alloc y u + net.handoffDelaySum y u + net.offloadCompDelay alloc.cpuFreq y u
@@ -455,6 +468,7 @@ lemma edgeDelay_apply (net : MECNetwork M N K U)
       net.offloadCompDelay alloc.cpuFreq y u := rfl
 
 /-- Total end-to-end delay `T_u(\mathbf{X}, \mathbf{P}, \mathbf{F}, \mathbf{Y})` of user `u`. -/
+@[expose]
 noncomputable def MECNetwork.totalUserDelay (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (y : OffloadingPlan M U) (u : Fin U) : ℝ :=
   net.localDelay y u + net.edgeDelay alloc y u
@@ -471,6 +485,7 @@ lemma totalUserDelay_apply (net : MECNetwork M N K U)
 
 /-- Global objective function: slice-weighted sum of delay deviations
 `\sum_{k \in \mathcal{K}} \sum_{u \in \mathcal{U}_k} \lambda_k (T_u - \bar{T}_k)`. -/
+@[expose]
 noncomputable def MECNetwork.weightedDelayDeviation (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (y : OffloadingPlan M U) : ℝ :=
   ∑ k : Fin K, ∑ u ∈ net.sliceUsers k,
@@ -493,6 +508,7 @@ variable {M N K U : ℕ}
 /-- Feasibility of partial offloading plan `y` under local CPU capacity (`C_4`), edge server CPU
 capacities (`C_5`), unit-sum partitioning (`C_8`), and complete `[0, 1]` bounds (`C_9` including
 `y_{u,0} \in [0, 1]`). -/
+@[expose]
 def MECNetwork.IsOffloadingFeasible (net : MECNetwork M N K U) (y : OffloadingPlan M U) : Prop :=
   (∀ u, y.localFrac u * net.taskSize u * net.cpuPerBit u ≤ net.localCpuCap u) ∧
   (∀ j, ∑ u, y.edgeFrac u j * net.taskSize u * net.cpuPerBit u ≤ net.serverCpuCap j) ∧
@@ -507,14 +523,14 @@ lemma isOffloadingFeasible_def (net : MECNetwork M N K U) (y : OffloadingPlan M 
       (∀ u, y.localFrac u + ∑ j, y.edgeFrac u j = 1) ∧
       (∀ u, y.localFrac u ∈ Set.Icc (0 : ℝ) 1) ∧ (∀ u j, y.edgeFrac u j ∈ Set.Icc (0 : ℝ) 1)) := rfl
 
-@[simp, grind =]
+@[grind =]
 lemma isOffloadingFeasible_iff (net : MECNetwork M N K U) (y : OffloadingPlan M U) :
     net.IsOffloadingFeasible y ↔
       (∀ u, y.localFrac u * net.taskSize u * net.cpuPerBit u ≤ net.localCpuCap u) ∧
       (∀ j, ∑ u, y.edgeFrac u j * net.taskSize u * net.cpuPerBit u ≤ net.serverCpuCap j) ∧
       (∀ u, y.localFrac u + ∑ j, y.edgeFrac u j = 1) ∧
       (∀ u, y.localFrac u ∈ Set.Icc (0 : ℝ) 1) ∧ (∀ u j, y.edgeFrac u j ∈ Set.Icc (0 : ℝ) 1) :=
-  Iff.rfl
+  by rfl
 
 namespace MECNetwork.IsOffloadingFeasible
 
@@ -530,6 +546,7 @@ lemma edgeFrac_nonneg {net : MECNetwork M N K U} {y : OffloadingPlan M U}
 end MECNetwork.IsOffloadingFeasible
 
 /-- Literal offloading constraints `C_4, C_5, C_8, C_9` without `y_{u,0} \in [0, 1]`. -/
+@[expose]
 def MECNetwork.IsRawOffloadingFeasible (net : MECNetwork M N K U)
     (y : OffloadingPlan M U) : Prop :=
   (∀ u, y.localFrac u * net.taskSize u * net.cpuPerBit u ≤ net.localCpuCap u) ∧
@@ -544,13 +561,13 @@ lemma isRawOffloadingFeasible_def (net : MECNetwork M N K U) (y : OffloadingPlan
       (∀ u, y.localFrac u + ∑ j, y.edgeFrac u j = 1) ∧
       (∀ u j, y.edgeFrac u j ∈ Set.Icc (0 : ℝ) 1)) := rfl
 
-@[simp, grind =]
+@[grind =]
 lemma isRawOffloadingFeasible_iff (net : MECNetwork M N K U) (y : OffloadingPlan M U) :
     net.IsRawOffloadingFeasible y ↔
       (∀ u, y.localFrac u * net.taskSize u * net.cpuPerBit u ≤ net.localCpuCap u) ∧
       (∀ j, ∑ u, y.edgeFrac u j * net.taskSize u * net.cpuPerBit u ≤ net.serverCpuCap j) ∧
       (∀ u, y.localFrac u + ∑ j, y.edgeFrac u j = 1) ∧
-      (∀ u j, y.edgeFrac u j ∈ Set.Icc (0 : ℝ) 1) := Iff.rfl
+      (∀ u j, y.edgeFrac u j ∈ Set.Icc (0 : ℝ) 1) := by rfl
 
 /-- Complete offloading feasibility implies literal `C_4, C_5, C_8, C_9`. -/
 theorem MECNetwork.IsOffloadingFeasible.toRaw {net : MECNetwork M N K U} {y : OffloadingPlan M U}
@@ -563,13 +580,14 @@ theorem isOffloadingFeasible_iff_raw_and_localFrac (net : MECNetwork M N K U)
     (y : OffloadingPlan M U) :
     net.IsOffloadingFeasible y ↔
       net.IsRawOffloadingFeasible y ∧ ∀ u : Fin U, y.localFrac u ∈ Set.Icc (0 : ℝ) 1 := by
-  simp only [isOffloadingFeasible_iff, isRawOffloadingFeasible_iff]
+  simp only [isOffloadingFeasible_iff net y, isRawOffloadingFeasible_iff net y]
   tauto
 
 /-- Feasibility of radio and edge computation allocation `alloc` under per-cell subchannel
 exclusivity (`C_1`), binary subchannel selection (`C_2`), uplink power budget (`C_3`) with
 entrywise power nonnegativity, slice spectrum quota (`C_6`), slice edge CPU quota (`C_7`), and
 edge CPU frequency nonnegativity. -/
+@[expose]
 def MECNetwork.IsRadioComputeFeasible (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) : Prop :=
   (∀ j n, ∑ u ∈ net.cellUsers j, alloc.subchannel u n ≤ 1) ∧
@@ -595,7 +613,7 @@ lemma isRadioComputeFeasible_def (net : MECNetwork M N K U) (alloc : RadioComput
       (∀ k, ∑ u ∈ net.sliceUsers k, ∑ j, alloc.cpuFreq u j ≤
         net.sliceCpuQuota k * net.totalEdgeCpu) ∧ (∀ u j, 0 ≤ alloc.cpuFreq u j)) := rfl
 
-@[simp, grind =]
+@[grind =]
 lemma isRadioComputeFeasible_iff (net : MECNetwork M N K U) (alloc : RadioComputeAlloc M N U) :
     net.IsRadioComputeFeasible alloc ↔
       (∀ j n, ∑ u ∈ net.cellUsers j, alloc.subchannel u n ≤ 1) ∧
@@ -606,7 +624,7 @@ lemma isRadioComputeFeasible_iff (net : MECNetwork M N K U) (alloc : RadioComput
       (∀ k, ∑ u ∈ net.sliceUsers k, ∑ n, alloc.subchannel u n ≤
         net.sliceBwQuota k * (M : ℝ) * (N : ℝ)) ∧
       (∀ k, ∑ u ∈ net.sliceUsers k, ∑ j, alloc.cpuFreq u j ≤
-        net.sliceCpuQuota k * net.totalEdgeCpu) ∧ (∀ u j, 0 ≤ alloc.cpuFreq u j) := Iff.rfl
+        net.sliceCpuQuota k * net.totalEdgeCpu) ∧ (∀ u j, 0 ≤ alloc.cpuFreq u j) := by rfl
 
 namespace MECNetwork.IsRadioComputeFeasible
 
@@ -645,6 +663,7 @@ end MECNetwork.IsRadioComputeFeasible
 
 /-- Positivity condition ensuring every user with positive total offloading fraction receives
 positive uplink rate and every active user-server offloading link has positive CPU frequency. -/
+@[expose]
 def MECNetwork.IsActiveOffloadingPair (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (y : OffloadingPlan M U) : Prop :=
   (∀ u : Fin U, 0 < ∑ j : Fin M, y.edgeFrac u j → 0 < net.userDataRate alloc u) ∧
@@ -657,16 +676,17 @@ lemma isActiveOffloadingPair_def (net : MECNetwork M N K U)
       ((∀ u : Fin U, 0 < ∑ j : Fin M, y.edgeFrac u j → 0 < net.userDataRate alloc u) ∧
       (∀ u : Fin U, ∀ j : Fin M, 0 < y.edgeFrac u j → 0 < alloc.cpuFreq u j)) := rfl
 
-@[simp, grind =]
+@[grind =]
 lemma isActiveOffloadingPair_iff (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (y : OffloadingPlan M U) :
     net.IsActiveOffloadingPair alloc y ↔
       (∀ u : Fin U, 0 < ∑ j : Fin M, y.edgeFrac u j → 0 < net.userDataRate alloc u) ∧
-      (∀ u : Fin U, ∀ j : Fin M, 0 < y.edgeFrac u j → 0 < alloc.cpuFreq u j) := Iff.rfl
+      (∀ u : Fin U, ∀ j : Fin M, 0 < y.edgeFrac u j → 0 < alloc.cpuFreq u j) := by rfl
 
 /-- Joint feasibility of `(alloc, y)` for the global problem (`C_1`–`C_9` with complete `[0, 1]`
 bounds, entrywise nonnegativity of powers and CPU frequencies, and active offloading rate/CPU
 positivity `MECNetwork.IsActiveOffloadingPair`). -/
+@[expose]
 def MECNetwork.IsProblemFeasible (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (y : OffloadingPlan M U) : Prop :=
   net.IsRadioComputeFeasible alloc ∧ net.IsOffloadingFeasible y ∧
@@ -679,12 +699,12 @@ lemma isProblemFeasible_def (net : MECNetwork M N K U)
       (net.IsRadioComputeFeasible alloc ∧ net.IsOffloadingFeasible y ∧
         net.IsActiveOffloadingPair alloc y) := rfl
 
-@[simp, grind =]
+@[grind =]
 lemma isProblemFeasible_iff (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (y : OffloadingPlan M U) :
     net.IsProblemFeasible alloc y ↔
       net.IsRadioComputeFeasible alloc ∧ net.IsOffloadingFeasible y ∧
-        net.IsActiveOffloadingPair alloc y := Iff.rfl
+        net.IsActiveOffloadingPair alloc y := by rfl
 
 end Feasibility
 
@@ -811,7 +831,7 @@ theorem weightedDelayDeviation_eq_sum_users (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (y : OffloadingPlan M U) :
     net.weightedDelayDeviation alloc y = ∑ u : Fin U, net.sliceWeight (net.userSlice u) *
       (net.totalUserDelay alloc y u - net.delayThreshold (net.userSlice u)) := by
-  rw [weightedDelayDeviation_def, ← sum_sliceUsers_eq_sum net]
+  rw [weightedDelayDeviation_def net alloc y, ← sum_sliceUsers_eq_sum net]
   refine Finset.sum_congr rfl fun k _ ↦ Finset.sum_congr rfl fun u hu ↦ ?_
   rw [(mem_sliceUsers_iff net k u).mp hu]
 

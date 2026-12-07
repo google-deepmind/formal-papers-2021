@@ -32,27 +32,24 @@ standard Lean axioms.
 
 ## Main declarations
 
-* `Papers.«arxiv-2102.07699».fact_int_formula` — Mellin transform of $\log\|1 - e^{i\theta} t\|$.
-* `Papers.«arxiv-2102.07699».abs_logKernelAngle_le_of_le_half`,
-  `Papers.«arxiv-2102.07699».abs_logKernelAngle_le_of_two_le`, and
-  `Papers.«arxiv-2102.07699».obs_L_stuff` — inversion symmetry and decay of $L_{\theta,\tau}(t)$.
-* `Papers.«arxiv-2102.07699».logKernelRoot_eq_logKernelAngle` and
-  `Papers.«arxiv-2102.07699».lem_whole_log_int` — polar reduction and $(0, \infty)$ limit.
-* `Papers.«arxiv-2102.07699».lem_L_form` — root-sum decomposition of $H_{M,\tau,u_X}(s)$.
-* `Papers.«arxiv-2102.07699».lem_int_0_to_1` — small-$s$ limit $\tau^2 / 2$ over $(0, 1)$.
-* `Papers.«arxiv-2102.07699».lem_mainLogBound`,
-  `Papers.«arxiv-2102.07699».lem_mainLogBound_explicit`, and
-  `Papers.«arxiv-2102.07699».lem_mainLogBound2` — truncated Mellin lower bounds for individual
+* `Papers.arxiv_2102_07699.fact_int_formula` — Mellin transform of $\log\|1 - e^{i\theta} t\|$.
+* `Papers.arxiv_2102_07699.abs_logKernelAngle_le_of_le_half`,
+  `Papers.arxiv_2102_07699.abs_logKernelAngle_le_of_two_le`, and
+  `Papers.arxiv_2102_07699.obs_L_stuff` — inversion symmetry and decay of $L_{\theta,\tau}(t)$.
+* `Papers.arxiv_2102_07699.logKernelRoot_eq_logKernelAngle` and
+  `Papers.arxiv_2102_07699.lem_whole_log_int` — polar reduction and $(0, \infty)$ limit.
+* `Papers.arxiv_2102_07699.lem_L_form` — root-sum decomposition of $H_{M,\tau,u_X}(s)$.
+* `Papers.arxiv_2102_07699.lem_int_0_to_1` — small-$s$ limit $\tau^2 / 2$ over $(0, 1)$.
+* `Papers.arxiv_2102_07699.lem_mainLogBound`,
+  `Papers.arxiv_2102_07699.lem_mainLogBound_explicit`, and
+  `Papers.arxiv_2102_07699.lem_mainLogBound2` — truncated Mellin lower bounds for individual
   zeros outside $|\arg(\zeta)| \le \tau$.
 
 ## Source correspondence
 
-Formalizes Section 5 (`\label{sec:mellin-comp}`: `\label{lem:whole-log-int}`,
-`\label{lem:L-form}`, `\label{fact:int-formula}`) and Section 6 (`\label{sec:truncation}`:
-`\label{lem:mainLogBound}`, `\label{lem:mainLogBound2}`, `\label{obs:L-stuff}`,
-`\label{lem:int-0-to-1}`) of Michelen and Sahasrabudhe, *Anti-concentration of random variables
-from zero-free regions*, `arXiv:2102.07699` (*Discrete Analysis* 2022:13,
-`DOI: 10.19086/da.38590`).
+Formalizes Section 5 (Lemmas 15 & 16, Fact 17) and Section 6 (Lemmas 18 & 19, Observation 20,
+Lemma 21) of Michelen and Sahasrabudhe, *Anti-concentration of random variables from zero-free
+regions*, `arXiv:2102.07699` (*Discrete Analysis* 2022:13, `DOI: 10.19086/da.38590`).
 -/
 
 public section
@@ -64,8 +61,9 @@ namespace Papers.arxiv_2102_07699
 
 /-! ### Periodic Mellin Formula and Uniform Decay of $L_{\theta,\tau}$ -/
 
-/-- Closed-form Mellin transform of $\log\|1 - e^{i\theta} t\|$ on $(0, \infty)$ for $\theta \in
-\mathbb{R}$ and $s \in (0, 1)$ in terms of the $2\pi$-periodic cosine $\phi_s(\theta)$. -/
+/-- Fact 17 (Section 5): closed-form Mellin transform of
+$\log\|1 - e^{i\theta} t\|$ on $(0, \infty)$ for $\theta \in \mathbb{R}$ and $s \in (0, 1)$ in
+terms of the $2\pi$-periodic cosine $\phi_s(\theta)$. -/
 theorem fact_int_formula (θ : ℝ) {s : ℝ} (hs0 : 0 < s) (hs1 : s < 1) :
     (∫ t in Set.Ioi (0 : ℝ),
       Real.log ‖(1 : ℂ) - Complex.exp (Complex.I * (θ : ℂ)) * (t : ℂ)‖ * t ^ (-(s + 1))) =
@@ -114,8 +112,9 @@ theorem abs_logKernelAngle_le_of_two_le (θ τ : ℝ) {t : ℝ} (ht2 : 2 ≤ t) 
   exact abs_logKernelAngle_le_of_le_half θ τ (inv_nonneg.mpr ht0.le)
     (by rw [one_div, inv_le_inv₀ ht0 two_pos]; exact ht2)
 
-/-- Inversion symmetry $L_{\theta,\tau}(t) = L_{\theta,\tau}(1/t)$ for $t > 0$ together with
-$O(1/t)$ decay as $t \to \infty$ and $O(t)$ decay as $t \to 0^+$. -/
+/-- Observation 20 (Section 6): inversion symmetry
+$L_{\theta,\tau}(t) = L_{\theta,\tau}(1/t)$ for $t > 0$ together with $O(1/t)$ decay as
+$t \to \infty$ and $O(t)$ decay as $t \to 0^+$. -/
 theorem obs_L_stuff (θ τ : ℝ) :
     (∀ t : ℝ, 0 < t → logKernelAngle θ τ t = logKernelAngle θ τ (1 / t)) ∧
     Asymptotics.IsBigO Filter.atTop (logKernelAngle θ τ) (fun t : ℝ ↦ 1 / t) ∧
@@ -272,9 +271,10 @@ private lemma tendsto_mellin_logKernelAngle_nhdsGT_zero (θ : ℝ) {τ : ℝ}
         rw [logKernelAngle_abs]
   rw [heq, mellin_logKernelAngle_eq hτ0 hτπ hθ_lo hθ_hi hs.1 hs.2]
 
-/-- Integrability on $(0, \infty)$ for $s \in (0, 1)$ and small-$s$ limit
-$\lim_{s \to 0^+} \int_0^\infty L_{\zeta,\tau}(t) t^{-(s+1)}\,dt = \tau^2$ for every
-$\tau \in (0, \pi)$ and $\zeta \in \mathbb{C} \setminus \{0\}$ with $|\arg(\zeta)| > \tau$. -/
+/-- Lemma 15 (Section 5): integrability on $(0, \infty)$ for
+$s \in (0, 1)$ and small-$s$ limit $\lim_{s \to 0^+} \int_0^\infty L_{\zeta,\tau}(t)
+t^{-(s+1)}\,dt = \tau^2$ for every $\tau \in (0, \pi)$ and $\zeta \in \mathbb{C} \setminus \{0\}$
+with $|\arg(\zeta)| > \tau$. -/
 theorem lem_whole_log_int {τ : ℝ} (hτ0 : 0 < τ) (hτπ : τ < Real.pi)
     {ζ : ℂ} (hζ : ζ ≠ 0) (harg : τ < |Complex.arg ζ|) :
     (∀ {s : ℝ}, 0 < s → s < 1 →
@@ -441,8 +441,9 @@ private lemma multiset_kernel_sum_eq (m : Multiset ℂ) (τ t r c : ℝ)
       have hs := ih fun b hb ↦ hterm b (Multiset.mem_cons_of_mem hb)
       simp only [Multiset.map_cons, Multiset.sum_cons]; linear_combination hs + (1 / 2) * ha
 
-/-- Root-sum representation of the truncated Mellin transform $H_{M,\tau,u_X}(s)$ for a bounded
-natural-number-valued random variable $X$ supported almost everywhere on $\{0, \ldots, n\}$:
+/-- Lemma 16 (Section 5): root-sum representation of the truncated Mellin
+transform $H_{M,\tau,u_X}(s)$ for a bounded natural-number-valued random variable $X$ supported
+almost everywhere on $\{0, \ldots, n\}$:
 $$H_{M,\tau,u_X}(s) = \frac{1}{2} \sum_{\zeta} \int_{1/M}^M L_{\zeta,\tau}(t) t^{-(s+1)}\,dt,$$
 where the sum ranges with multiplicity over the complex roots of $f_X$. -/
 theorem lem_L_form {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
@@ -702,7 +703,8 @@ private lemma tendsto_diff_half_integrals (θ τ : ℝ) :
         show 1 + s ≠ 0 by linarith [hs.1], show -s - 1 ≠ 0 by linarith [hs.1]]; ring
   exact (norm_add_le _ _).trans (add_le_add hmid_le htail_le)
 
-/-- Small-$s$ limit on the unit interval: for $\tau \in (0, \pi)$ and $\tau < |\theta| \le \pi$,
+/-- Lemma 21 (Section 6): small-$s$ limit on the unit interval. For
+$\tau \in (0, \pi)$ and $\tau < |\theta| \le \pi$,
 $\lim_{s \to 0^+} \int_0^1 L_{\theta,\tau}(t) t^{-(s+1)}\,dt = \tau^2 / 2$. -/
 theorem lem_int_0_to_1 {θ τ : ℝ} (hτ0 : 0 < τ) (hτπ : τ < Real.pi)
     (hθ_lo : τ < |θ|) (hθ_hi : |θ| ≤ Real.pi) :
@@ -917,8 +919,9 @@ private lemma mainLogBound_core {ε M τ K : ℝ} {ζ : ℂ}
               (fun x hx ↦ hnn_lam x ⟨hx.1.le, hx.2.le.trans hlam_gt_c.le⟩) hsub_cases (hK hθ4))
             (Real.rpow_nonneg hρ_pos.le _)
 
-/-- Truncated Mellin lower bound for a root $\zeta \ne 0$ with $M^{-1} \le \|\zeta\| \le M$ and
-$|\arg(\zeta)| > \tau$: non-negativity for small $s > 0$, and quantitative lower bound
+/-- Lemma 18 (Section 6): truncated Mellin lower bound for a root
+$\zeta \ne 0$ with $M^{-1} \le \|\zeta\| \le M$ and $|\arg(\zeta)| > \tau$: non-negativity for
+small $s > 0$, and quantitative lower bound
 $\|\zeta\|^{-s} 2^{-10} \varepsilon \tau^2 (1 + f(\tau))$ when $|\arg(\zeta)| \ge \pi/4$. -/
 theorem lem_mainLogBound :
     ∃ f : ℝ → ℝ, Tendsto f (𝓝[>] 0) (𝓝 0) ∧ ∀ {ε M τ : ℝ} {ζ : ℂ},
@@ -968,8 +971,9 @@ theorem lem_mainLogBound_explicit {ε M τ : ℝ} (hε0 : 0 < ε) (hε_half : ε
         (by rw [abs_abs]; exact abs_arg_le_pi ζ) hs' (half_pos hε0) (by linarith) hnn
       linarith).2 harg
 
-/-- Truncated Mellin lower bound when $(\alpha M)^{-1} \le \|\zeta\| \le \alpha M$ with
-$\alpha \in (0, 1)$ and $|\arg(\zeta)| > \tau$. -/
+/-- Lemma 19 (Section 6): truncated Mellin lower bound when
+$(\alpha M)^{-1} \le \|\zeta\| \le \alpha M$ with $\alpha \in (0, 1)$ and
+$|\arg(\zeta)| > \tau$. -/
 theorem lem_mainLogBound2 :
     ∃ C : ℝ, 0 < C ∧ ∀ {α τ M : ℝ} {ζ : ℂ},
       0 < α → α < 1 → 0 < τ → τ < Real.pi → 0 < M →

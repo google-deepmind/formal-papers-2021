@@ -23,7 +23,7 @@ This module formalizes the geometric grid decomposition and Figure 2 nerve invar
 from Section 4 (`\SecRef{Distributed ProcessLowerStars algorithm on a 2D digital image}{PA}`,
 `stubbornly.tex`, lines 805–834, and Figure 2, `grid.png`) of
 Douglas Lenseth and Boris Goldfarb, *"Merging discrete Morse vector fields: a case of stubborn
-geometric parallelization"*, `arXiv:2111.09295v1`, under standard Lean axioms. Algorithm 2 and its
+geometric parallelization"*, `arXiv:2111.09295v2`, under standard Lean axioms. Algorithm 2 and its
 exactness proofs are formalized in `Papers.arxiv-2111.09295.DistributedGridAlgo` and its
 errata counterexamples in `Papers.arxiv-2111.09295.DistributedGridErrata`.
 

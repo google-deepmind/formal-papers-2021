@@ -29,7 +29,7 @@ import Mathlib.Tactic.FinCases
 # Canonical Action-Degree Carriers and Mod-$2$ Upper Bounds for $\mathrm{SAut}(F_n)$
 
 Shared definitions and foundational bridges for Reemon Spector, *"On the Smallest Non-trivial
-Action of $\mathrm{SAut}(F_n)$ for Small $n$"* (`arXiv:2108.13152v1`,
+Action of $\mathrm{SAut}(F_n)$ for Small $n$"* (`arXiv:2108.13152v2`,
 `main.tex`), proved under standard Lean axioms:
 
 - **Nontrivial group actions**: `HasNontrivialAction G X`, `NontrivialActionCard n m`, and

@@ -23,7 +23,7 @@ Formalizes Section 1 tree, Ramsey, asymptotic structure, nondistortability, and 
 finite tree property results from Yoël Perreau, *On the embeddability of countably branching
 bundle graphs into dual spaces* (`arXiv:2104.10494v1`):
 
-1. **Compatible linear orderings** (Remark 1.1): weight-monotone subtree enumerations
+1. **Compatible linear orderings** (Remark 1): weight-monotone subtree enumerations
    (`compatibleLinearOrder_of_weight_mono`), sum-plus-length weight
    (`strictAncestor_length_add_sum`), and maximum-coordinate weight on strictly increasing tuples
    (`strictAncestor_listMax_of_strictMono`).
@@ -50,7 +50,7 @@ bundle graphs into dual spaces* (`arXiv:2104.10494v1`):
 ## Source correspondence
 
 * `cbbg_in_dual_spaces.tex`:
-  - Section 1.1 (`L128–136`): Remark 1.1 (`compatibleLinearOrder_of_weight_mono`,
+  - Section 1.1 (`L128–136`): Remark 1 (`compatibleLinearOrder_of_weight_mono`,
     `strictAncestor_length_add_sum`, `strictAncestor_listMax_of_strictMono`).
   - Section 1.3 (`L178–219`): Lemma 1.1 (`inWeakStarAsymptoticStructure_iff_exists_tree`,
     `inWeakAsymptoticStructure_iff_exists_tree`).
@@ -77,7 +77,7 @@ universe u
 
 open NormedSpace
 
-/-! ### 1. Remark 1.1: Compatible Linear Orderings -/
+/-! ### 1. Remark 1: Compatible Linear Orderings -/
 
 section Remark11
 
@@ -872,7 +872,7 @@ private theorem ellOne_nondistortability (m : ℕ) (hm : 1 ≤ m) (C : ℝ) (hC 
 
 /-- **Theorem 1.3 (Krivine/Rosenthal, finite nondistortability of `ℓ_p`, `1 ≤ p < ∞`)**: wired to
 `NormedSpace.exists_ellOne_blockBasis` for `p = 1` and `NormedSpace.exists_lp_blockBasis` for
-`1 < p < ∞`. -/
+`1 < p < ∞` (both proved under standard Lean axioms in `PaperLib`). -/
 theorem krivine_rosenthal_lp_nondistortability (p : ℝ≥0∞) [Fact (1 ≤ p)] (hp : p ≠ ⊤)
     (m : ℕ) (hm : 1 ≤ m) (C : ℝ) (hC : 1 ≤ C) (ε : ℝ) (hε : 0 < ε) :
     ∃ n : ℕ, 1 ≤ n ∧

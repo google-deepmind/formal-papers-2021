@@ -34,23 +34,23 @@ proved under standard Lean axioms.
   `Papers.arxiv_2110_06652.inv_attractorCurrent_le_sum_erase`,
   `Papers.arxiv_2110_06652.inv_attractorCurrent_lt_sum_erase`,
   `Papers.arxiv_2110_06652.cutSign`: polygon triangle and attractor inequalities
-  (``, ``, ``) and cut-sign weights (``).
+  (Eqs. (2.7), (2.8), (2.10)) and cut-sign weights (Section 2.4).
 * `Papers.arxiv_2110_06652.two_mul_card_le_of_isScalingSolution`,
   `Papers.arxiv_2110_06652.weakCut_card_le_compl_of_isScalingSolution`,
   `Papers.arxiv_2110_06652.two_mul_card_le_of_isAttractorSolution`,
   `Papers.arxiv_2110_06652.weakCut_card_le_compl_of_isAttractorSolution`,
   `Papers.arxiv_2110_06652.weakCut_card_lt_compl_of_isAttractorSolution`: weak-cut bounds
-  (`|I| ≤ |Q₁ - I|`, Proposition 2.2 part 1, ``, ``) and strict
+  (`|I| ≤ |Q₁ - I|`, Proposition 2.3 part 1, Eqs. (2.14), (2.15)) and strict
   non-saturation for attractor solutions (Section 1, line 244).
 * `Papers.arxiv_2110_06652.isCut_of_isScalingSolution_of_two_mul_card_eq`,
   `Papers.arxiv_2110_06652.eq_of_isScalingSolution_of_card_eq_compl`,
   `Papers.arxiv_2110_06652.collinear_of_isScalingSolution_of_card_eq_compl`,
   `Papers.arxiv_2110_06652.exists_pos_perturbed_attractor_two_mul_card_le`: saturating cuts,
-  uniqueness, collinearity on biconnected quivers (Proposition 2.2 parts 2–3), and perturbed
+  uniqueness, collinearity on biconnected quivers (Proposition 2.3 parts 2–3), and perturbed
   attractor stability (Section 2.4 remarks).
 * `Papers.arxiv_2110_06652.nonneg_sum_signedArrowCount_of_hamiltonianOrdering`,
   `Papers.arxiv_2110_06652.nonneg_sum_dsz_of_hamiltonianOrdering`: Hamiltonian R-charge Coulomb
-  inequalities (Proposition 2.3, ``).
+  inequalities (Proposition 2.4, line 1138).
 * `Papers.arxiv_2110_06652.not_exists_isScalingSolution_of_card_eq_two`,
   `Papers.arxiv_2110_06652.not_exists_isAttractorSolution_of_card_eq_two`,
   `Papers.arxiv_2110_06652.Cyclic3`,
@@ -61,9 +61,8 @@ proved under standard Lean axioms.
 
 ## Source correspondence
 
-* Section 1 (lines 198–205, 236–252, ``), Section 2.4 (``,
-  ``, ``, ``, ``, ``,
-  ``, Proposition 2.2 ``, Proposition 2.3 ``).
+* Section 1 (lines 198–205, 236–252, Eq. (1.5)), Section 2.4 (Eqs. (2.7),
+  (2.8), (2.10), (2.13), (2.14), (2.15), Proposition 2.3, Proposition 2.4).
 
 ## Formalization notes
 
@@ -80,7 +79,7 @@ open scoped BigOperators
 universe u v
 
 /-! ### 1. Polygon Triangle Inequalities & Cut-Sign Inequalities
-(``, ``, ``, ``) -/
+(Section 2.4, Eqs. (2.7), (2.8), (2.10), (2.13)) -/
 
 private theorem path_displacement_sum {V : Type u} [Quiver.{v} V] (r : V → Space3) {x y : V}
     (p : Path x y) :
@@ -405,7 +404,7 @@ theorem sum_cutSign_div_attractorCurrent_pos {r : V → Space3} (hr : IsSeparate
 end CycleInequalities
 
 /-! ### 2. Weak-Cut Inequalities, Saturating Cuts, Collinearity, and Perturbed Stability
-(Proposition 2.2, ``, ``, ``) -/
+(Proposition 2.3, Eqs. (2.14)–(2.15)) -/
 
 private theorem exists_total_of_nontrivial_connected {V : Type u} [Quiver.{v} V] [Nontrivial V]
     (hconn : IsWeaklyConnected V) : Nonempty (Total V) := by
@@ -824,7 +823,7 @@ theorem exists_pos_perturbed_attractor_two_mul_card_le :
 end WeakCutAndSaturation
 
 /-! ### 3. Hamiltonian R-Charge Coulomb Inequalities, 2-Center Obstruction, and 3-Center Quivers
-(Proposition 2.3 ``, Section 1 lines 198–205) -/
+(Proposition 2.4, Section 1 lines 198–205) -/
 
 section HamiltonianCoulomb
 
@@ -1267,7 +1266,7 @@ theorem collinear_cyclic3CollinearPos :
       (isBiconnectedQuiver_cyclic3 (by decide) (by decide) (by decide))
       isScalingSolution_cyclic3CollinearPos (isWeakCut_cyclic3OutCut 2 1 1 0) hsat⟩
 
-/-- Joint non-vacuity witness for Proposition 2.3 (``,
+/-- Joint non-vacuity witness for Proposition 2.4 (`refscaling.tex`, line 1138,
 `nonneg_sum_dsz_of_hamiltonianOrdering`): the 3-center cyclic skew-symmetric DSZ matrix `κ` on
 `Fin 3` (`κ 0 1 = κ 1 2 = κ 2 0 = 1`) simultaneously satisfies skew-symmetry, admits an R-charge
 and a scaling solution, and has a Hamiltonian cycle with cyclic ordering `idx`. -/

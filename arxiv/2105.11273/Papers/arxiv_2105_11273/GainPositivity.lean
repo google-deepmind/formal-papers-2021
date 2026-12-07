@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bingli Jiao, Mingxi Yin, Yuli Yang,
-   "Application of Opportunistic Bit to Multilevel Codes", arXiv:2105.11273 (v1),
+   "Application of Opportunistic Bit to Multilevel Codes", arXiv:2105.11273 (v2),
    https://arxiv.org/abs/2105.11273. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import TauCeti.InformationTheory.KullbackLeibler.ChainRule
 This module establishes the exact Kullback–Leibler / mutual-information identity for the 2D
 mutual-information gain $D_T(\gamma) = 2 I_o(\gamma) - I_{LQ}(\gamma)$ (Equation `(2-7)`,
 Section II-B line 280, Figure 6) of Bingli Jiao, Mingxi Yin, and Yuli Yang,
-*"Application of Opportunistic Bit to Multilevel Codes"* (`arXiv:2105.11273v1`):
+*"Application of Opportunistic Bit to Multilevel Codes"* (`arXiv:2105.11273v2`):
 
 * Exact mutual-information identity: $I(\rho_\gamma) = (\ln 2)\, D_T(\gamma)$ for the normalized
   2D QPSK output law $\rho_\gamma = \frac{1}{2}(Q_{1,\gamma} \otimes Q_0) +

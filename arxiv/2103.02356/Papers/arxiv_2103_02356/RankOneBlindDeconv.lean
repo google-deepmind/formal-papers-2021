@@ -21,7 +21,7 @@ public import TauCeti.Analysis.Matrix.Frobenius
 Formalizes the factored tangent-space projection of rank-one measurements (Section 3.2) and
 circular-convolution blind deconvolution (Section 4.2) of Eisenmann, Krahmer, Pfeffer, and
 Uschmajew, *"Riemannian thresholding methods for row-sparse and low-rank matrix recovery"*
-(`arXiv:2103.02356v1`).
+(`arXiv:2103.02356v2`).
 
 ## Main declarations
 

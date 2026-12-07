@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xuefeng Liu, Mitsuhiro T. Nakao, Shin'ichi
    Oishi, "Computer-assisted proof for the stationary solution existence of the Navier-Stokes
-   equation over 3D domains", arXiv:2101.03727, https://arxiv.org/abs/2101.03727, DOI:
+   equation over 3D domains", arXiv:2101.03727v2, https://arxiv.org/abs/2101.03727v2, DOI:
    https://doi.org/10.1016/j.cnsns.2021.106223. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -20,7 +20,7 @@ public import PaperLib.NumericalAnalysis.FiniteElement.StiffnessMatrix.Basic
 This module formalizes the abstract spectral and operator-norm foundations of Section 3.2 and
 Section 3.3 of Xuefeng Liu, Mitsuhiro T. Nakao, and Shin'ichi Oishi, *Computer-assisted proof for
 the stationary solution existence of the Navier--Stokes equation over 3D domains*
-(`arXiv:2101.03727`) in Lean under standard Lean axioms:
+(`arXiv:2101.03727v2`) in Lean under standard Lean axioms:
 
 1. **Liu's Guaranteed Eigenvalue Lower Bound**: for symmetric bilinear forms `(a, b)` that are
    strictly positive definite on `V ⊔ Vh` (allowing non-conforming finite element subspaces
@@ -77,18 +77,18 @@ the stationary solution existence of the Navier--Stokes equation over 3D domains
 
 ## Source correspondence
 
-Anchored to `manuscript.tex` (`arXiv:2101.03727`):
-* `\label{sec:sub-problem-b}`, `\label{thm:liu-eig-bound}` (Section 3.2, lines 501–534)
+Anchored to `manuscript.tex` (`arXiv:2101.03727v2`):
+* Section 3.2, Theorem 7 (Liu 2015, lines 501–534)
   and Crouzeix–Raviart (lines 571–575): `liuEigenvalueLowerBound`, `liuEigenvalueLowerBound_pos`,
   `liuEigenvalueLowerBound_le_self`, `liuEigenvalueLowerBound_anti_const`,
   `liu_eigenvalue_lower_bound_of_sq`, `liu_eigenvalue_lower_bound`,
   `liu_eigenvalue_lower_bound_crouzeix_raviart`, `exists_nonconforming_liu_eigenvalue_witness_fin3`.
-* `\label{sec:sub-problem-c}` (Section 3.3, lines 604–631, 668–677):
+* Section 3.3 (Sub-problem c, lines 604–631, 668–677):
   `apply_eq_zero_of_mem_orthogonal_of_range_adjoint_le`,
   `subspace_opNorm_eq_of_hasOrthogonalProjection`, `subspace_opNorm_eq_of_range_adjoint_le`,
   `subspace_opNorm_eq_of_finiteDimensional`, `range_opNorm_eq_of_range_adjoint_le`,
   `subspace_rayleigh_sSup_eq_of_range_adjoint_le`, `exists_subspace_opNorm_lt_without_adjoint_cond`.
-* `\label{eq:tau-by-eigenpro-matrix}` (Section 3.3, lines 683–690): `basisGramMatrix`,
+* Section 3.3 (generalized eigenvalue characterization, lines 683–690): `basisGramMatrix`,
   `posDef_basisGramMatrix`, `norm_basisRepr_sq_eq_quadForm`, `norm_map_sq_eq_quadForm`,
   `isGreatest_genEigenvalue_opNorm_sq`, `opNorm_eq_sqrt_sSup_genEigenvalue`,
   `exists_nonorthonormal_genEigenvalue_witness_fin2`.
@@ -98,7 +98,7 @@ Anchored to `manuscript.tex` (`arXiv:2101.03727`):
 None.
 -/
 
-@[expose] public section
+public section
 
 open scoped RealInnerProductSpace
 open LinearMap (BilinForm)
@@ -116,11 +116,13 @@ noncomputable def liuEigenvalueLowerBound (lamH C : ℝ) : ℝ :=
 
 /-- Definitional unfolding of `liuEigenvalueLowerBound`. -/
 theorem liuEigenvalueLowerBound_def (lamH C : ℝ) :
-    liuEigenvalueLowerBound lamH C = lamH / (1 + C ^ 2 * lamH) := rfl
+    liuEigenvalueLowerBound lamH C = lamH / (1 + C ^ 2 * lamH) := by
+  unfold liuEigenvalueLowerBound; rfl
 
 @[grind =]
 theorem liuEigenvalueLowerBound_apply (lamH C : ℝ) :
-    liuEigenvalueLowerBound lamH C = lamH / (1 + C ^ 2 * lamH) := rfl
+    liuEigenvalueLowerBound lamH C = lamH / (1 + C ^ 2 * lamH) := by
+  unfold liuEigenvalueLowerBound; rfl
 
 @[simp, grind =]
 theorem liuEigenvalueLowerBound_zero_left (C : ℝ) : liuEigenvalueLowerBound 0 C = 0 := by
@@ -793,11 +795,13 @@ noncomputable def basisGramMatrix (b : Module.Basis (Fin m) ℝ U) : Matrix (Fin
 
 /-- Definitional unfolding of `basisGramMatrix`. -/
 theorem basisGramMatrix_def (b : Module.Basis (Fin m) ℝ U) :
-    basisGramMatrix b = Matrix.of fun i j ↦ ⟪b i, b j⟫ := rfl
+    basisGramMatrix b = Matrix.of fun i j ↦ ⟪b i, b j⟫ := by
+  unfold basisGramMatrix; rfl
 
 @[simp, grind =]
 theorem basisGramMatrix_apply (b : Module.Basis (Fin m) ℝ U) (i j : Fin m) :
-    basisGramMatrix b i j = ⟪b i, b j⟫ := rfl
+    basisGramMatrix b i j = ⟪b i, b j⟫ := by
+  unfold basisGramMatrix; rfl
 
 /-- Agreement between `basisGramMatrix b` and `Matrix.gramMass LinearMap.id b`. -/
 theorem basisGramMatrix_eq_gramMass (b : Module.Basis (Fin m) ℝ U) :

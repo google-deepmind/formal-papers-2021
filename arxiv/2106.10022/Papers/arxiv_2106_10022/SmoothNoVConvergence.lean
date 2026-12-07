@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Luofeng Liao, Li Shen, Jia Duan, Mladen
    Kolar, Dacheng Tao, "Local AdaGrad-Type Algorithm for Stochastic Convex-Concave
-   Optimization", arXiv:2106.10022 (v1), https://arxiv.org/abs/2106.10022. Original paper
+   Optimization", arXiv:2106.10022 (v2), https://arxiv.org/abs/2106.10022. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -33,7 +33,7 @@ import Mathlib.Tactic.Ring
 This module proves the cumulative-gradient-norm-free smooth expected duality-gap bounds (Theorem 5
 and Remark `\label{thm:smooth_noV}`) for `LocalAdaSEG` from Luofeng Liao, Li Shen, Jia Duan,
 Mladen Kolar, and Dacheng Tao, *"Local AdaGrad-Type Algorithm for Stochastic Convex-Concave
-Optimization"* (`arXiv:2106.10022v1`), under standard Lean axioms:
+Optimization"* (`arXiv:2106.10022v2`), under standard Lean axioms:
 
 1. **General bounded-domain rate (`theorem_smooth_noV`)**: expected duality gap rate with
    `α = T^ε / √M` for every `ε > 0`, `L ≥ 0`, and horizon `(4 M)^(1/(2ε)) ≤ T`.
@@ -48,7 +48,7 @@ Optimization"* (`arXiv:2106.10022v1`), under standard Lean axioms:
 
 ## Source correspondence
 
-Anchored to `sn-article.tex` (`arXiv:2106.10022v1`):
+Anchored to `sn-article.tex` (`arXiv:2106.10022v2`):
 
 - Section 3.3, Remark 1 and Appendix C.3, Remark.
 

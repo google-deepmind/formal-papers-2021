@@ -1,5 +1,7 @@
 # On the Algebraic Structures of the Space of Interval-Valued Intuitionistic Fuzzy Numbers (`arXiv:2112.03026v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 A complete, `sorry`-free Lean 4 (`v4.36.0`) formalization of Xinxing Wu, Chaoyue Tan, Gül Deniz Çaylı, and Peide Liu, *"On the algebraic structures of the space of interval-valued intuitionistic fuzzy numbers"* (`arXiv:2112.03026v1`), proved in Lean with standard foundational axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution

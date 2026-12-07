@@ -32,7 +32,7 @@ import Papers.arxiv_2109_00144.CoordinateInversion
 This module formalizes the elliptic-coordinate geometry, Laplacian pullback, and separated
 harmonic modes of Section 4 (`Solution in elliptic coordinates`) and the Section 5 coordinate
 correspondence of Manfred Marvin Marchione and Enzo Orsingher, *Hitting distribution of a
-correlated planar Brownian motion in a disk* (`arXiv:2109.00144v1`), under standard Lean axioms.
+correlated planar Brownian motion in a disk* (`arXiv:2109.00144v3`), under standard Lean axioms.
 
 Given an ellipse $E = \{(w, z) \in \mathbb{R}^2 : w^2 / a^2 + z^2 / b^2 < 1\}$ with semi-axes
 $0 < b < a$ and inner Ghizzetti annulus radius $q = \sqrt{(a - b) / (a + b)}$, the elliptic
@@ -77,7 +77,7 @@ conditions.
 
 Corresponds to Section 4 (`Solution in elliptic coordinates`) and Section 5
 (``) of `MarchioneOrsingherManuscript.tex`
-(`arXiv:2109.00144v1`):
+(`arXiv:2109.00144v3`):
 * Elliptic coordinates and boundary $\hat{\eta} = -\log q$ (``,
   line 259): `ellipticHatEta`, `ellipticW`, `ellipticZ`, `ellipticVec`,
   `ellipticVec_hatEta_mem_boundary`, `ellipticVec_zero_eq_focal`, `ellipticVec_mem_ellipse`.

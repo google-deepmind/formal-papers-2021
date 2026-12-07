@@ -1,5 +1,7 @@
 # Anick Type Automorphisms and New Irreducible Representations of Leavitt Path Algebras (`arXiv:2103.00698`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization of Shigeru Kuroda and Tran Giang Nam,
 *Anick type automorphisms and new irreducible representations of Leavitt path algebras*
 (`arXiv:2103.00698`, *Journal of Noncommutative Geometry*, DOI `10.4171/jncg/489`).

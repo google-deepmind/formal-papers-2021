@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Behzad Chitsaz, Ahmad Khonsari, Masoumeh
    Moradian, Aresh Dadlani, Mohammad Sadegh Talebi, "Scaling Power Management in Cloud Data
-   Centers: A Multi-Level Continuous-Time MDP Approach", arXiv:2108.01292 (v1),
+   Centers: A Multi-Level Continuous-Time MDP Approach", arXiv:2108.01292 (v2),
    https://arxiv.org/abs/2108.01292, DOI: https://doi.org/10.1109/TSC.2024.3354202. Original
    paper copyright (c) 2023 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -56,7 +56,7 @@ asymptotic per-iteration value-iteration complexity for the exact cloud data cen
 ## Source correspondence
 
 Formalizes Section 3 and the Section 4 complexity motivation of `ArXiv_TSC_submission.tex`
-(`arXiv:2108.01292v1`): action spaces (`177-180`, `383-388`), transition rates and rewards
+(`arXiv:2108.01292v2`): action spaces (`177-180`, `383-388`), transition rates and rewards
 (`184-269`, `\eqref{eq11}`, `\eqref{eq1}`, `\eqref{eq4}`), Puterman Ch. 11 uniformization (`271`),
 Lemma 1 (`274-286`, ``), and the $O(C^5)$ moderate-$Q$ bound (`364`).
 

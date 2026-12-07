@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Syo Kamata, Tatsuhiro Misumi, Naohisa
    Sueishi, Mithat Ünsal, "Exact-WKB analysis for SUSY and quantum deformed potentials: Quantum
-   mechanics with Grassmann fields and Wess-Zumino terms", arXiv:2111.05922 (v1),
+   mechanics with Grassmann fields and Wess-Zumino terms", arXiv:2111.05922 (v4),
    https://arxiv.org/abs/2111.05922, DOI: https://doi.org/10.1103/PhysRevD.107.045019. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -21,7 +21,7 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.LinearCombination
 
 /-!
-# All-Orders Bohr–Sommerfeld Inversion and Triple-Well Alignment (arXiv:2111.05922v1)
+# All-Orders Bohr–Sommerfeld Inversion and Triple-Well Alignment (arXiv:2111.05922v4)
 
 Formalization of the perturbative Bohr–Sommerfeld inversion and level alignment in Section V.C of
 Kamata–Misumi–Sueishi–Ünsal under standard Lean axioms (`propext`, `Classical.choice`,
@@ -41,7 +41,7 @@ Kamata–Misumi–Sueishi–Ünsal under standard Lean axioms (`propext`, `Class
 
 ## Source correspondence
 
-* `SUSYexactWKB.tex` (`arXiv:2111.05922v1`, §V.C):
+* `SUSYexactWKB.tex` (`arXiv:2111.05922v4`, §V.C):
   - Eqs. (92)–(96): `dwEOfKPoly`, `dwEOfKPoly_eval`, `dwPertEnergy`.
   - Eqs. (97)–(101): `twEinOfKPoly`, `twEinOfKPoly_eval`, `twInnerPertEnergy`.
   - Eqs. (102)–(106): `twEoutOfKPoly`, `twEoutOfKPoly_eval`, `twOuterPertEnergy`.

@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Nathan Gaby, Fumin Zhang, and Xiaojing Ye,
 "Lyapunov-Net: A Deep Neural Network Architecture for Lyapunov Function Approximation",
-arXiv:2109.13359 (v1), https://arxiv.org/abs/2109.13359. Original paper copyright (c) 2021
+arXiv:2109.13359 (v2), https://arxiv.org/abs/2109.13359. Original paper copyright (c) 2021
 Nathan Gaby, Fumin Zhang, and Xiaojing Ye, licensed under Creative Commons Attribution 4.0
 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -27,7 +27,7 @@ This module provides two unconditional disproofs under standard Lean axioms show
 sign-definite parameter restriction `signDefiniteParamSet c₀ δ ⊆ boundedParamSet c₀.paramCount`
 is strictly necessary for the certification claims in Section III-C of Gaby, Zhang, and Ye,
 *"Lyapunov-Net: A Deep Neural Network Architecture for Lyapunov Function Approximation"*
-(`arXiv:2109.13359v1`):
+(`arXiv:2109.13359v2`):
 
 1. **Failure of uniform orbital-derivative Lipschitzness on `Θ = [-1, 1]^m`**
    (`not_exists_uniform_lipschitz_orbitalDeriv_on_boundedParamSet`): for any `d ≥ 2`,

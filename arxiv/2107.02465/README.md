@@ -1,12 +1,14 @@
 # Convergence Rate of Peng's Law of Large Numbers Under Sublinear Expectations
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a complete, `sorry`-free Lean 4 formalization of Mingshang Hu, Xiaojuan Li, and Xinpeng Li, *"A note on the convergence rate of Peng's law of large numbers under sublinear expectations"* (`arXiv:2107.02465v1`, 2021-07-06) inside `namespace Papers.arxiv_2107_02465`, proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
 ### Remark 3.1, Second Display — Statement Discrepancy & Repair
 
-- **Source location**: `main.tex`, Section 3, Remark 3.1, lines 675–686 (`arXiv:2107.02465v1`, 2021-07-06).
+- **Source location**: `main.tex`, Section 3, Remark 3.1, lines 675–684 (`arXiv:2107.02465v1`, 2021-07-06).
 
 #### Summary of the Discrepancy
 
@@ -14,7 +16,7 @@ Under the standing assumptions of Corollary 3.1 — namely, `{X_i}_{i=1}^∞` is
 
 1. **First display (credal expectation bound, line 681)**:
    $$E_P\left[\left|d_{[\underline{\mu}, \overline{\mu}]}\left(\frac{S_n}{n}\right)\right|^2\right] \le \frac{1}{n^2} E_P\left[\left|\tilde{S}_n - \tilde{S}_n^P\right|^2\right] \le \frac{\overline{\sigma}^2}{n} \qquad \text{for every } P \in \mathcal{P}.$$
-   This credal inequality holds as stated and is proved in `Papers.arxiv_2107_02465.remark_r1_credal_bound` (`Papers/arxiv-2107.02465/UpperVarianceRate.lean`).
+   This credal inequality holds as stated and is proved in `Papers.arxiv_2107_02465.remark_r1_credal_bound` (`Papers/arxiv_2107_02465/UpperVarianceRate.lean`).
 
 2. **Second display (sublinear expectation bound, line 683)**:
    $$\hat{\mathbb{E}}\left[d_{[\underline{\mu}, \overline{\mu}]}^2\left(\frac{S_n}{n}\right)\right] \le \frac{\overline{\sigma}^2}{n}.$$
@@ -22,7 +24,7 @@ Under the standing assumptions of Corollary 3.1 — namely, `{X_i}_{i=1}^∞` is
 
 #### Formal Counterexample
 
-In `Papers/arxiv-2107.02465/Counterexample.lean`, theorem `Papers.arxiv_2107_02465.exists_counterexample_remark_r1` constructs a complete sublinear expectation space `(Ω, ℋ, 𝔼̂)` on `Ω = (ℕ → Bool) ⊕ ℕ` defined by
+In `Papers/arxiv_2107_02465/Counterexample.lean`, theorem `Papers.arxiv_2107_02465.exists_counterexample_remark_r1` constructs a complete sublinear expectation space `(Ω, ℋ, 𝔼̂)` on `Ω = (ℕ → Bool) ⊕ ℕ` defined by
 
 $$\hat{\mathbb{E}}[Y] = \int_{\{0, 1\}^{\mathbb{N}}} Y(\mathrm{inl}\,\omega)\, d\mathbb{P}_{\mathrm{fair}}(\omega) + \limsup_{m \to \infty} \frac{\max(Y(\mathrm{inr}\,m), 0)}{(m + 1)^2}$$
 
@@ -37,11 +39,16 @@ $$\hat{\mathbb{E}}\left[d_{[0, 0]}^2\left(\frac{S_n}{n}\right)\right] = \frac{1}
 
 #### Amended Statement
 
-In `Papers/arxiv-2107.02465/UpperVarianceRate.lean`, theorem `Papers.arxiv_2107_02465.remark_r1_sublinear_bound_of_ui` proves that if in addition `{X_i}` satisfies Peng's quadratic uniform integrability condition
+In `Papers/arxiv_2107_02465/UpperVarianceRate.lean`, theorem `Papers.arxiv_2107_02465.remark_r1_sublinear_bound_of_ui` proves that if in addition `{X_i}` satisfies Peng's quadratic uniform integrability condition
 
 $$\lim_{\lambda \to +\infty} \hat{\mathbb{E}}\left[(|X_i|^2 - \lambda)^+\right] = 0 \qquad \text{for every } i,$$
 
 then `d_{[μ̲, μ̄]}^2(S_n / n) ∈ ℋ` and `𝔼̂[d_{[μ̲, μ̄]}^2(S_n / n)] ≤ σ̄^2 / n` for all `n ≥ 1`.
+
+### Explicit Completion and Domain Hypotheses
+
+- **Norm-dominated saturation in `IsComplete` (`Papers/arxiv_2107_02465/Preliminaries.lean`)**: Because `‖X‖ = 𝔼̂[|X|]` is a seminorm on `Ω → ℝ` (nonzero polar-null functions may satisfy `𝔼̂[|Z|] = 0`), `IsComplete` explicitly conjoins sequential Cauchy completeness with closure under norm-dominated limits (`∀ ε > 0, ∃ U ∈ ℋ, Z ∈ ℋ, |U - Y| ≤ Z ∧ 𝔼̂[Z] < ε`). Both the Knightian witness (`isComplete_knightianSpace`) and the Remark 3.1 counterexample (`isComplete_counterExpectSpace`) satisfy both conditions.
+- **Explicit sample-size and moment-membership guards**: Theorem 3.1, Corollary 3.1, and Remark 3.1 explicitly require `1 ≤ n` (preventing division by zero in `S_n / n`); Theorem 3.1 explicitly records `∀ i, |X_i|^{1+α} ∈ ℋ` (and `BddAbove` for `C_α < ∞`), while Corollary 3.1 and Remark 3.1 explicitly record `∀ i, |X_i|^2 ∈ ℋ` (recording membership of the second moment for all coordinates in `ℋ`).
 
 ## Source & Attribution
 
@@ -51,7 +58,7 @@ then `d_{[μ̲, μ̄]}^2(S_n / n) ∈ ℋ` and `𝔼̂[d_{[μ̲, μ̄]}^2(S_n / 
 - **Source**: https://arxiv.org/abs/2107.02465 (`arXiv:2107.02465`); arXiv math.PR (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
-- **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
+- **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope & Summary of Results
 
@@ -85,4 +92,3 @@ All formalizable compiled definitions, equations, propositions, theorems, coroll
 | `KnightianSpace.lean` | Section 2 (concrete model) | `stepExpect`, `dpExpect`, `knightianSpace`, `isSublinearExpectationSpace_knightianSpace`, `isComplete_knightianSpace`, `knightianExpect_fin_eq_dpExpect` |
 | `KnightianWitness.lean` | Theorem 3.1, Corollary 3.1, Remark 3.1 | `exists_sublinearExpectation_witness` |
 | `Counterexample.lean` | Remark 3.1 (second display) | `exists_counterexample_remark_r1` |
-| `../arxiv-2107.02465.lean` | Root module export | Re-exports all nine submodules above |

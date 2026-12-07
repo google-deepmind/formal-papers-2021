@@ -1,13 +1,15 @@
 # Hybrid Beamforming for Intelligent Reflecting Surface Aided Millimeter Wave MIMO Systems
 
-Lean 4 formalization of **arXiv:2105.13647v1**: Sung Hyuck Hong, Jaeyong Park, Sung-Jin Kim, and Junil Choi, *"Hybrid Beamforming for Intelligent Reflecting Surface Aided Millimeter Wave MIMO Systems"* (`arXiv:2105.13647v1`, DOI: `10.1109/TWC.2022.3157880`).
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of **arXiv:2105.13647v5**: Sung Hyuck Hong, Jaeyong Park, Sung-Jin Kim, and Junil Choi, *"Hybrid Beamforming for Intelligent Reflecting Surface Aided Millimeter Wave MIMO Systems"* (`arXiv:2105.13647v5`, DOI: `10.1109/TWC.2022.3157880`).
 
 ## Source & Attribution
 
 - **Title**: *Hybrid Beamforming for Intelligent Reflecting Surface Aided Millimeter Wave MIMO Systems*
 - **Author(s)**: Sung Hyuck Hong, Jaeyong Park, Sung-Jin Kim, Junil Choi
 - **Copyright**: Copyright © 2021 Sung Hyuck Hong, Jaeyong Park, Sung-Jin Kim, Junil Choi (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.13647 (`arXiv:2105.13647v1`); DOI: https://doi.org/10.1109/TWC.2022.3157880; arXiv eess.SP (2021)
+- **Source**: https://arxiv.org/abs/2105.13647 (`arXiv:2105.13647v5`); DOI: https://doi.org/10.1109/TWC.2022.3157880; arXiv eess.SP (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -16,7 +18,7 @@ Lean 4 formalization of **arXiv:2105.13647v1**: Sung Hyuck Hong, Jaeyong Park, S
 
 - **Namespace**: `Papers.arxiv_2105_13647`
 - **Formalization notes**: None (`## Formalization Notes`).
-- **Scope**: Formalizes all mathematical models, definitions, lemmas, propositions, algorithms, asymptotic optimality theorems, complexity bounds, and non-vacuity guarantees across Sections II–V and Appendix A of `arXiv:2105.13647v1` (narrowband MIMO in Sections II–III, broadband MIMO-OFDM in Section IV, Algorithm 1 & Algorithm 2 with Table I asymptotic complexity in Section V, and Lemma 1's proof in Appendix A). Section VI (*Simulation Results*, Figs. 2–8) consists of Monte Carlo numerical performance plots over 10,000 random channel realizations rather than mathematical theorems; the Figure 1 system architecture (`IRS_diagram.eps`) and Figure 5 asymptotic orthogonality mechanism are captured mathematically in Sections II–III.
+- **Scope**: Formalizes all mathematical models, definitions, lemmas, propositions, algorithms, asymptotic optimality theorems, complexity bounds, and non-vacuity guarantees across Sections II–V and Appendix A of `arXiv:2105.13647v5` (narrowband MIMO in Sections II–III, broadband MIMO-OFDM in Section IV, Algorithm 1 & Algorithm 2 with Table I asymptotic complexity in Section V, and Lemma 1's proof in Appendix A). Section VI (*Simulation Results*, Figs. 2–8) consists of Monte Carlo numerical performance plots over 10,000 random channel realizations rather than mathematical theorems; the Figure 1 system architecture (`IRS_diagram.eps`) and Figure 5 asymptotic orthogonality mechanism are captured mathematically in Sections II–III.
 
 ## Module Overview
 

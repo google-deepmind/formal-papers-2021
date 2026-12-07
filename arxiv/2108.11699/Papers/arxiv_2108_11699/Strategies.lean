@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Besik Dundua,
-   "PρLog: a system for rule-based programming", arXiv:2108.11699 (v1),
+   "PρLog: a system for rule-based programming", arXiv:2108.11699 (v2),
    https://arxiv.org/abs/2108.11699 (DOI: https://doi.org/10.35011/risc.21-16).
    Original paper copyright (c) 2021 Besik Dundua, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5
@@ -17,7 +17,7 @@ public import PaperLib.Logic.ProofTheory.Rewriting
 
 This module formalizes the predefined sequence-transformation strategy combinators with
 depth-first backtracking semantics and the bubble-sort case study (`swap` and `bubble_sort`) of
-Besik Dundua, *"PρLog: a system for rule-based programming"* (`arXiv:2108.11699v1`):
+Besik Dundua, *"PρLog: a system for rule-based programming"* (`arXiv:2108.11699v2`):
 
 1. **Backtracking sequence strategies and predefined combinators** (`SeqStrategy`,
    `SeqStrategy.Rel`, `SeqStrategy.Fails`, `stratId`, `stratProxRel`, `stratSeq`, `stratCompose`,
@@ -51,11 +51,11 @@ All declarations live in `namespace Papers.arxiv_2108_11699.RhoLog`:
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2108.11699v1`, `\section{Inference and
+- `main.tex` (`arXiv:2108.11699v2`, `\section{Inference and
   strategies}`, pp. 3–4, ll. 119–141): `SeqStrategy`, `SeqStrategy.Rel`, `SeqStrategy.Fails`,
   `stratId`, `stratProxRel`, `IsProximityRel.stratProxRel_one_iff`, `stratSeq`, `stratCompose`,
   `stratChoice`, `stratFirstAll`, `stratFirstOne`, `stratNfDet`, `stratNfOfStep`, `stratMap`.
-- `main.tex` (`arXiv:2108.11699v1`, `\section{Examples}`, Example 1
+- `main.tex` (`arXiv:2108.11699v2`, `\section{Examples}`, Example 1
   *"Sorting"*, p. 4, ll. 148–173): `SwapStep`, `isNormalForm_swapStep_iff_isChain`,
   `isNormalForm_swapStep_iff_pairwise`, `inversionCount`, `SwapStep.inversionCount_eq`,
   `isTerminating_swapStep`, `hasNormalForm_swapStep_mergeSort`, `hasNormalForm_swapStep_iff`,

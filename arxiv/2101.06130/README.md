@@ -1,5 +1,7 @@
 # Random and Quasi-Random Designs in Group Testing (`arXiv:2101.06130`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Statement discrepancies identified while formalizing the compiled manuscript `Group-testing-revision-submission-second.tex` (`arXiv:2101.06130`, revised 2022-02-16, Jack Noonan and Anatoly Zhigljavsky, *Random and quasi-random designs in group testing*), together with compiling genuine-carrier counterexamples and sharp mathematical repairs in [Errata.lean](Papers/arxiv_2101_06130/Errata.lean), [GroupTestingBounds.lean](Papers/arxiv_2101_06130/GroupTestingBounds.lean), [GroupTestingAdditive.lean](Papers/arxiv_2101_06130/GroupTestingAdditive.lean), [GroupTestingBinary.lean](Papers/arxiv_2101_06130/GroupTestingBinary.lean), [AsymptoticAdditive.lean](Papers/arxiv_2101_06130/AsymptoticAdditive.lean), and [AsymptoticBinaryExact.lean](Papers/arxiv_2101_06130/AsymptoticBinaryExact.lean).
@@ -42,7 +44,7 @@ Statement discrepancies identified while formalizing the compiled manuscript `Gr
 - **Title**: *Random and quasi-random designs in group testing*
 - **Author(s)**: Jack Noonan, Anatoly Zhigljavsky
 - **Copyright**: Copyright © 2021 Jack Noonan, Anatoly Zhigljavsky (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.06130 (`arXiv:2101.06130`); arXiv math.ST (2021)
+- **Source**: https://arxiv.org/abs/2101.06130 (`arXiv:2101.06130v2`); arXiv math.ST (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

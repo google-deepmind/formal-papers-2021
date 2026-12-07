@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Allen G. Hart, Kevin R. Olding, A. M. G.
    Cox, Olga Isupova, J. H. P. Dawes, "Using Echo State Networks to Approximate Value Functions
-   for Control", arXiv:2102.06258 (v1), https://arxiv.org/abs/2102.06258. Original paper
+   for Control", arXiv:2102.06258 (v2), https://arxiv.org/abs/2102.06258. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 # Core Definitions for Echo State Networks and Filters
 
 This module formalizes the foundational definitions of Sections 2 and 3 of
-*Using Echo State Networks to Approximate Value Functions for Control* (`arXiv:2102.06258v1`):
+*Using Echo State Networks to Approximate Value Functions for Control* (`arXiv:2102.06258v2`):
 causal time-invariant (CTI) filters and functionals, the CTI filter–functional bijection,
 reservoir systems, Echo State Networks (ESNs) with componentwise ReLU activation, the Echo
 State Property (ESP) under both the causal (`x_k = F(x_{k-1}, z_k)`) and delayed
@@ -347,8 +347,8 @@ noncomputable def ESNParams.update {n d : ℕ} (p : ESNParams n d)
 
 /-- Definitional equation for `ESNParams.update`. -/
 theorem ESNParams.update_def {n d : ℕ} (p : ESNParams n d) :
-    p.update = fun x z ↦ reluVec (WithLp.toLp 2 (p.A *ᵥ x.ofLp + p.C *ᵥ z.ofLp) + p.zeta) := by
-  rfl
+    p.update = fun x z ↦
+      reluVec (WithLp.toLp 2 (p.A *ᵥ x.ofLp + p.C *ᵥ z.ofLp) + p.zeta) := by rfl
 
 @[simp]
 lemma ESNParams.update_apply {n d : ℕ} (p : ESNParams n d)

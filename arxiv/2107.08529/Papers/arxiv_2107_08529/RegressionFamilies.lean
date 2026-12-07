@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Min Tsao, "Regression model selection via log-likelihood ratio and constrained minimum criterion",
-arXiv:2107.08529 (v1), https://arxiv.org/abs/2107.08529. Original paper copyright (c) 2021 the
+arXiv:2107.08529 (v2), https://arxiv.org/abs/2107.08529. Original paper copyright (c) 2021 the
 author, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
 statements and proofs translated and formalized in Lean 4; no endorsement by the original author
@@ -84,7 +84,7 @@ constrained minimum criterion:
 ## Source correspondence
 
 From Min Tsao, "Regression model selection via log-likelihood ratio and constrained minimum
-criterion", `arXiv:2107.08529v1` (`main.tex`, Section 3):
+criterion", `arXiv:2107.08529v2` (`main.tex`, Section 3):
 
 - Section 3.1 (Eq. (16), Gaussian linear model $y = X\beta + \varepsilon$):
   `gaussianLinearLogLik`, `gaussianLinearLogLik_sub_eq`,

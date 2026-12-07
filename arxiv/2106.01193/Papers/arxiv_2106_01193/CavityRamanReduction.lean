@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohit Lal Bera, Sergi Julià-Farré, Maciej
    Lewenstein, Manabendra Nath Bera, "Quantum Heat Engines with Carnot Efficiency at Maximum
-   Power", arXiv:2106.01193 (v1), https://arxiv.org/abs/2106.01193, DOI:
+   Power", arXiv:2106.01193 (v3), https://arxiv.org/abs/2106.01193, DOI:
    https://doi.org/10.1103/PhysRevResearch.4.013157. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -27,7 +27,7 @@ import TauCeti.Analysis.Normed.Algebra.MatrixExponential
 
 This module formalizes the cavity quantum-electrodynamics realization of intensity-dependent
 couplings and the three-level $\Lambda$-system reduction to an effective two-level Raman
-interaction for `arXiv:2106.01193v1` under standard Lean axioms.
+interaction for `arXiv:2106.01193v3` under standard Lean axioms.
 
 ## Main declarations
 
@@ -44,7 +44,7 @@ interaction for `arXiv:2106.01193v1` under standard Lean axioms.
 
 ## Source correspondence
 
-`QuantSup_PowerEff_PRR_V22.tex` (`arXiv:2106.01193v1`):
+`QuantSup_PowerEff_PRR_V22.tex` (`arXiv:2106.01193v3`):
 - Appendix D: harmonic oscillator quadratures, rotating-wave projection, odd-mode parity selection
   rule, Jaynes–Cummings intensity-dependent interaction, and greedy Monte Carlo cost convergence.
 - Appendix E & Section IV (line 278): rotating-frame interaction picture under $\omega_1 = \omega_2

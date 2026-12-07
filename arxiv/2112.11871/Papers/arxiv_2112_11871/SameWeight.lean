@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Richárd Grünwald, Zsolt Páles, "Local and
-   global comparison of generalized Bajraktarević means", arXiv:2112.11871 (v1),
+   global comparison of generalized Bajraktarević means", arXiv:2112.11871 (v2),
    https://arxiv.org/abs/2112.11871. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -31,7 +31,7 @@ import Mathlib.Analysis.Convex.Deriv
 
 This module formalizes the same-weight characterization (`p = q`) of global and local comparison
 for `n`-variable generalized Bajraktarević means (`2 ≤ n`) from Richárd Grünwald and Zsolt Páles,
-*"Local and global comparison of generalized Bajraktarević means"* (`arXiv:2112.11871v1`,
+*"Local and global comparison of generalized Bajraktarević means"* (`arXiv:2112.11871v2`,
 Section 3, Theorem 3), under standard Lean axioms:
 
 1. **Same-weight `List.TFAE` equivalence (`thm3_tfae`)** linking global comparison, local
@@ -61,13 +61,13 @@ Section 3, Theorem 3), under standard Lean axioms:
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2112.11871v1`, Section 3):
+* `main.tex` (`arXiv:2112.11871v2`, Section 3):
   * `\Thm{3}`: `thm3_tfae`, `thm3_unconditional`, `thm3_*`,
     `thm3_n_eq_one_counterexample`.
 
 ## Formalization Notes
 
-* **Omitted `2 ≤ n` arity hypothesis in `\Thm{3}` (`arXiv:2112.11871v1`, Section 3)**:
+* **Omitted `2 ≤ n` arity hypothesis in `\Thm{3}` (`arXiv:2112.11871v2`, Section 3)**:
   When `n = 1`, every generalized Bajraktarević mean collapses to the projection
   `A_{f,p}(x₁) = x₁` (`Real.bajraktarevicMean_finOne`), so global and local comparison hold
   unconditionally, whereas necessity of monotonicity of `|g' / f'|` fails

@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2108.02335"
-  description: "Lean 4 formalization of \"Advances in Trajectory Optimization for Space Vehicle Control\" (arXiv:2108.02335v1)."
+  description: "Lean 4 formalization of \"Advances in Trajectory Optimization for Space Vehicle Control\" (arXiv:2108.02335v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -16,18 +16,19 @@ sources:
       - "Yue Yu"
       - "Purnanand Elango"
       - "Behçet Açıkmeşe"
-    id: "https://arxiv.org/abs/2108.02335v1"
+    id: "https://arxiv.org/abs/2108.02335v2"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2021
-    url: "https://arxiv.org/abs/2108.02335v1"
+    url: "https://arxiv.org/abs/2108.02335v2"
     source_category: "arxiv"
-    arxiv: "2108.02335v1"
+    arxiv: "2108.02335"
+    arxiv_version: "v2"
     submitted_date: "2021-08-04"
-    updated_date: "2021-08-04"
+    updated_date: "2021-08-23"
 
 classification:
   arxiv:
@@ -50,9 +51,9 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 

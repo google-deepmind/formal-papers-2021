@@ -29,7 +29,7 @@ import TauCeti.Algebra.GroupAction.OrbitRelQuotient
 
 Formalization of Section 2.2 (`2-2_Turaev.tex`) and Theorem `\ref{Atom_ThAtomProperSpan}` of
 Section 4.1 (`4-1_spanAdequate.tex`, lines 14–26 and 211–223) from Okamura–Sakai
-(`arXiv:2101.05999v1`), under standard Lean axioms.
+(`arXiv:2101.05999v2`), under standard Lean axioms.
 
 ## Mathematical model
 

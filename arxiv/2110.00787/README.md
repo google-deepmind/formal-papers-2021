@@ -1,5 +1,7 @@
 # `arXiv:2110.00787`: On Upper and Lower Fast Khintchine Spectra of Continued Fractions
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization of Lulu Fang, Lei Shang, and Min Wu, *On upper and lower fast
 Knintchine spectra of continued fractions* (`arXiv:2110.00787v1`, `2021-10-02`), compiled and
 verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero

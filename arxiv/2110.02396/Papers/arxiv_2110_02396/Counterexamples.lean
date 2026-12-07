@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nathaniel Tucker, Mahnoosh Alizadeh, "An
-   Online Scheduling Algorithm for a Community Energy Storage System", arXiv:2110.02396 (v1),
+   Online Scheduling Algorithm for a Community Energy Storage System", arXiv:2110.02396 (v3),
    https://arxiv.org/abs/2110.02396. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -32,7 +32,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Community Energy Storage Scheduling: Counterexamples for Source Discrepancies 2–4
 
-Formal counterexamples demonstrating Errata 2, 3, and 4 in `arXiv:2110.02396v1` ("An Online
+Formal counterexamples demonstrating Errata 2, 3, and 4 in `arXiv:2110.02396v3` ("An Online
 Scheduling Algorithm for a Community Energy Storage System" by Nathaniel Tucker and Mahnoosh
 Alizadeh), constructed strictly on the paper's domain carriers (`BatteryParams`, `PriceBounds`,
 `ScheduleOption`, `StorageRequest`, `runCES`, `runCESGuarded`, `offlineOpt`, `IsCausal`,
@@ -53,7 +53,7 @@ failure of dual feasibility and Theorem 1's competitive ratio under cancellation
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2110.02396v1`):
+Corresponds to `main.tex` (`arXiv:2110.02396v3`):
 
 - Section 3.1, Theorem 1, and Appendix Lemmas 1–5.
 

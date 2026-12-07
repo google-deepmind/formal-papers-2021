@@ -21,7 +21,7 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 
 Foundational definitions and structural API for distance games on finite simple graphs,
 following Section 2 of *The Polynomial Profile of Distance Games on Paths and Cycles*
-(Svenja Huntemann and Lexi A. Nash, `arXiv:2111.09349v2`), under standard Lean axioms.
+(Svenja Huntemann and Lexi A. Nash, `arXiv:2111.09349v1`), under standard Lean axioms.
 -/
 
 public section

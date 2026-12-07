@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Laurence Boxer, "Remarks on Fixed Point
-   Assertions in Digital Topology, 5", arXiv:2111.07813 (v1), https://arxiv.org/abs/2111.07813.
+   Assertions in Digital Topology, 5", arXiv:2111.07813 (v3), https://arxiv.org/abs/2111.07813.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Topology.Order.Basic
 # Contraction Assertions in Digital Metric Spaces
 
 Formalization of Section 3 of Laurence Boxer, *Remarks on Fixed Point Assertions in Digital
-Topology, 5* (`arXiv:2111.07813v1`), covering Kannan, generalized Kannan, Zamfirescu, and Rhoades
+Topology, 5* (`arXiv:2111.07813v3`), covering Kannan, generalized Kannan, Zamfirescu, and Rhoades
 digital contractions, Boxer's analyses of the flawed proof steps and broken example in Jyoti and
 Rani (2018), and complete fixed point proofs via canonical `PaperLib` contraction results.
 
@@ -207,7 +207,7 @@ theorem kannan_fixed_point {X : Type*} [MetricSpace X] [CompleteSpace X] [Nonemp
   exact hK.existsUnique_fixedPt
 
 /-- Specialization of the Kannan Contraction Principle to any nonempty subset `X ⊆ ℤ^n` with the
-usual Euclidean metric (Figure 2 of `arXiv:2111.07813v1`). -/
+usual Euclidean metric (Figure 2 of `arXiv:2111.07813v3`). -/
 theorem kannan_fixed_point_lattice {n : ℕ} (X : Set (Fin n → ℤ)) [Nonempty X]
     {T : X → X}
     (hT : @IsKannanDigitalContraction X (@Subtype.metricSpace _ _ (euclideanLatticeMetric n)) T) :
@@ -215,7 +215,7 @@ theorem kannan_fixed_point_lattice {n : ℕ} (X : Set (Fin n → ℤ)) [Nonempty
   @kannan_fixed_point X (@Subtype.metricSpace _ _ (euclideanLatticeMetric n))
     (lpLattice_completeSpace 2 X) ‹Nonempty X› T hT
 
-/-- Specialization of Figure 2 (`arXiv:2111.07813v1`) to any `SimpleGraph.DigitalImage n` equipped
+/-- Specialization of Figure 2 (`arXiv:2111.07813v3`) to any `SimpleGraph.DigitalImage n` equipped
 with the usual Euclidean metric. -/
 theorem kannan_fixed_point_digitalImage {n : ℕ} (I : SimpleGraph.DigitalImage n)
     {T : I.carrier → I.carrier}
@@ -266,7 +266,7 @@ theorem jrExampleMap_two_fixed_points :
 
 /-! ### Section 3.3: Generalization of Kannan contraction -/
 
-/-- Generalized Kannan contraction condition (Figure 4 of `arXiv:2111.07813v1`): there exist `u ≥ 0`
+/-- Generalized Kannan contraction condition (Figure 4 of `arXiv:2111.07813v3`): there exist `u ≥ 0`
 and a function `Υ : [0, u] → [0, u/2]` right-continuous on `[0, u]` such that `Υ(a) < a / 2` for
 `a ∈ (0, u]` and `d(T x₁, T x₂) ≤ Υ(d(x₁, T x₁) + d(x₂, T x₂))` for all `x₁, x₂ ∈ X`. -/
 def IsGenKannanContraction {X : Type*} [MetricSpace X] (T : X → X) : Prop :=
@@ -384,7 +384,7 @@ theorem genKannan_eq2_not_imply_Y_single :
   · dsimp only [a, Υ]
     norm_num
 
-/-- Generalized Kannan Contraction Principle (Figure 4 of `arXiv:2111.07813v1`): if `(X, d)` is a
+/-- Generalized Kannan Contraction Principle (Figure 4 of `arXiv:2111.07813v3`): if `(X, d)` is a
 nonempty complete metric space and `T : X → X` satisfies `IsGenKannanContraction T`, then `T` has a
 unique fixed point `c ∈ X` and `T^[n] x → c` for every `x ∈ X`. -/
 theorem genKannan_fixed_point {X : Type*} [MetricSpace X] [CompleteSpace X] [Nonempty X]
@@ -563,7 +563,7 @@ theorem genKannan_fixed_point {X : Type*} [MetricSpace X] [CompleteSpace X] [Non
   rwa [huniq cx hcx_fix] at hcx_lim
 
 /-- Specialization of the Generalized Kannan Contraction Principle to any nonempty subset `X ⊆ ℤ^n`
-with the usual Euclidean metric (Figure 4 of `arXiv:2111.07813v1`). -/
+with the usual Euclidean metric (Figure 4 of `arXiv:2111.07813v3`). -/
 theorem genKannan_fixed_point_lattice {n : ℕ} (X : Set (Fin n → ℤ)) [Nonempty X]
     {T : X → X}
     (hT : @IsGenKannanContraction X (@Subtype.metricSpace _ _ (euclideanLatticeMetric n)) T) :
@@ -575,7 +575,7 @@ theorem genKannan_fixed_point_lattice {n : ℕ} (X : Set (Fin n → ℤ)) [Nonem
   @genKannan_fixed_point X (@Subtype.metricSpace _ _ (euclideanLatticeMetric n))
     (lpLattice_completeSpace 2 X) ‹Nonempty X› T hT
 
-/-- Specialization of Figure 4 (`arXiv:2111.07813v1`) to any `SimpleGraph.DigitalImage n` equipped
+/-- Specialization of Figure 4 (`arXiv:2111.07813v3`) to any `SimpleGraph.DigitalImage n` equipped
 with the usual Euclidean metric. -/
 theorem genKannan_fixed_point_digitalImage {n : ℕ} (I : SimpleGraph.DigitalImage n)
     {T : I.carrier → I.carrier}
@@ -591,7 +591,7 @@ theorem genKannan_fixed_point_digitalImage {n : ℕ} (I : SimpleGraph.DigitalIma
 /-! ### Section 3.4: Zamfirescu and Rhoades digital contractions (Sections 3.4–3.5) -/
 
 /-- The maximum expression `M(x, y)` in the definition of a Rhoades digital contraction
-(Figure 7 of `arXiv:2111.07813v1`). -/
+(Figure 7 of `arXiv:2111.07813v3`). -/
 @[expose]
 noncomputable def rhoadesMax {X : Type*} [MetricSpace X] (T : X → X) (x y : X) : ℝ :=
   max (dist x y)
@@ -625,7 +625,7 @@ theorem IsRhoadesContraction.exists_isCiricQuasiContractionWith {X : Type*} [Met
   exact (hcontr x y).trans (mul_le_mul_of_nonneg_left hle hlam0.le)
 
 /-- The maximum expression `M(x, y)` in the definition of a Zamfirescu digital contraction
-(Figure 5 of `arXiv:2111.07813v1`, Definition 3.2 of Mishra et al.). -/
+(Figure 5 of `arXiv:2111.07813v3`, Definition 3.2 of Mishra et al.). -/
 @[expose]
 noncomputable def zamfirescuMax {X : Type*} [MetricSpace X] (T : X → X) (x y : X) : ℝ :=
   max (dist x y)
@@ -697,7 +697,7 @@ theorem zamfirescu_case3_bound {X : Type*} [MetricSpace X] (T : X → X) (x : �
       lam * (dist (x n) (x (n + 2)) / 2) := by
   rw [← hx n, ← hx (n + 1), dist_self, zero_add]
 
-/-- Rhoades Contraction Principle (Figure 8 of `arXiv:2111.07813v1`): every Rhoades digital
+/-- Rhoades Contraction Principle (Figure 8 of `arXiv:2111.07813v3`): every Rhoades digital
 contraction on a nonempty complete metric space has a unique fixed point. -/
 theorem rhoades_fixed_point {X : Type*} [MetricSpace X] [CompleteSpace X] [Nonempty X]
     {T : X → X} (hT : IsRhoadesContraction T) :
@@ -706,7 +706,7 @@ theorem rhoades_fixed_point {X : Type*} [MetricSpace X] [CompleteSpace X] [Nonem
   exact hC.existsUnique_fixedPt (Metric.isOrbitallyComplete_of_completeSpace T)
 
 /-- Specialization of the Rhoades Contraction Principle to any nonempty subset `X ⊆ ℤ^n` with
-the usual Euclidean metric (Figure 8 of `arXiv:2111.07813v1`). -/
+the usual Euclidean metric (Figure 8 of `arXiv:2111.07813v3`). -/
 theorem rhoades_fixed_point_lattice {n : ℕ} (X : Set (Fin n → ℤ)) [Nonempty X]
     {T : X → X}
     (hT : @IsRhoadesContraction X (@Subtype.metricSpace _ _ (euclideanLatticeMetric n)) T) :
@@ -714,7 +714,7 @@ theorem rhoades_fixed_point_lattice {n : ℕ} (X : Set (Fin n → ℤ)) [Nonempt
   @rhoades_fixed_point X (@Subtype.metricSpace _ _ (euclideanLatticeMetric n))
     (lpLattice_completeSpace 2 X) ‹Nonempty X› T hT
 
-/-- Specialization of Figure 8 (`arXiv:2111.07813v1`) to any `SimpleGraph.DigitalImage n` equipped
+/-- Specialization of Figure 8 (`arXiv:2111.07813v3`) to any `SimpleGraph.DigitalImage n` equipped
 with the usual Euclidean metric. -/
 theorem rhoades_fixed_point_digitalImage {n : ℕ} (I : SimpleGraph.DigitalImage n)
     {T : I.carrier → I.carrier}
@@ -723,7 +723,7 @@ theorem rhoades_fixed_point_digitalImage {n : ℕ} (I : SimpleGraph.DigitalImage
     ∃! c : I.carrier, T c = c :=
   rhoades_fixed_point_lattice I.carrier hT
 
-/-- Zamfirescu Contraction Principle (Figure 6 of `arXiv:2111.07813v1`): every Zamfirescu digital
+/-- Zamfirescu Contraction Principle (Figure 6 of `arXiv:2111.07813v3`): every Zamfirescu digital
 contraction on a nonempty complete metric space has a unique fixed point. -/
 theorem zamfirescu_fixed_point {X : Type*} [MetricSpace X] [CompleteSpace X] [Nonempty X]
     {T : X → X} (hT : IsZamfirescuContraction T) :
@@ -731,7 +731,7 @@ theorem zamfirescu_fixed_point {X : Type*} [MetricSpace X] [CompleteSpace X] [No
   rhoades_fixed_point hT.isRhoadesContraction
 
 /-- Specialization of the Zamfirescu Contraction Principle to any nonempty subset `X ⊆ ℤ^n` with
-the usual Euclidean metric (Figure 6 of `arXiv:2111.07813v1`). -/
+the usual Euclidean metric (Figure 6 of `arXiv:2111.07813v3`). -/
 theorem zamfirescu_fixed_point_lattice {n : ℕ} (X : Set (Fin n → ℤ)) [Nonempty X]
     {T : X → X}
     (hT : @IsZamfirescuContraction X (@Subtype.metricSpace _ _ (euclideanLatticeMetric n)) T) :
@@ -739,7 +739,7 @@ theorem zamfirescu_fixed_point_lattice {n : ℕ} (X : Set (Fin n → ℤ)) [None
   @zamfirescu_fixed_point X (@Subtype.metricSpace _ _ (euclideanLatticeMetric n))
     (lpLattice_completeSpace 2 X) ‹Nonempty X› T hT
 
-/-- Specialization of Figure 6 (`arXiv:2111.07813v1`) to any `SimpleGraph.DigitalImage n` equipped
+/-- Specialization of Figure 6 (`arXiv:2111.07813v3`) to any `SimpleGraph.DigitalImage n` equipped
 with the usual Euclidean metric. -/
 theorem zamfirescu_fixed_point_digitalImage {n : ℕ} (I : SimpleGraph.DigitalImage n)
     {T : I.carrier → I.carrier}
@@ -767,7 +767,7 @@ theorem rhoades_case1_of_all_eq {X : Type*} [MetricSpace X] (T : X → X) (x : �
       _ ≤ lam * (lam ^ m * dist (x 1) (x 0)) := mul_le_mul_of_nonneg_left hm hlam
       _ = lam ^ (m + 1) * dist (x 1) (x 0) := by ring
 
-/-- Verification of Boxer's Case 2 deduction (Equation `(3)` of `arXiv:2111.07813v1`): if
+/-- Verification of Boxer's Case 2 deduction (Equation `(3)` of `arXiv:2111.07813v3`): if
 `d(xₙ, xₙ₊₁) ≤ λ d(xₙ, xₙ₊₁)` with `λ ∈ (0, 1)`, then `xₙ = xₙ₊₁`. -/
 theorem rhoades_case2_fixed_point {X : Type*} [MetricSpace X] (x : ℕ → X)
     (lam : ℝ) (hlam : 0 < lam ∧ lam < 1) (n : ℕ)

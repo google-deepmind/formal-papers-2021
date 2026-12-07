@@ -1,11 +1,13 @@
-# Scalable Subspace Methods for Derivative-Free Nonlinear Least-Squares Optimization (`arXiv:2102.12016v2`)
+# Scalable Subspace Methods for Derivative-Free Nonlinear Least-Squares Optimization (`arXiv:2102.12016v1`)
+
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *Scalable Subspace Methods for Derivative-Free Nonlinear Least-Squares Optimization*
 - **Author(s)**: Coralia Cartis, Lindon Roberts
 - **Copyright**: Copyright © 2022 Coralia Cartis, Lindon Roberts (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.12016 (`arXiv:2102.12016v2`); DOI: https://doi.org/10.1007/s10107-022-01836-1; Mathematical Programming
+- **Source**: https://arxiv.org/abs/2102.12016 (`arXiv:2102.12016v1`); DOI: https://doi.org/10.1007/s10107-022-01836-1; Mathematical Programming
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -59,7 +61,7 @@ Several minor statement discrepancies encountered during formalization of the li
 
 ## Formalization Notes
 
-The following mathematical statement discrepancies and precision clarifications were identified while formalizing Coralia Cartis and Lindon Roberts, *"Scalable Subspace Methods for Derivative-Free Nonlinear Least-Squares Optimization"* (`arXiv:2102.12016v2`, `dfbgn.tex`). Each item below is paired with both a formal repair in the main proof chain and, where a literal source reading admits a counterexample, a verified witness on standard Euclidean/product-measure carriers.
+The following mathematical statement discrepancies and precision clarifications were identified while formalizing Coralia Cartis and Lindon Roberts, *"Scalable Subspace Methods for Derivative-Free Nonlinear Least-Squares Optimization"* (`arXiv:2102.12016v1`, `dfbgn.tex`). Each item below is paired with both a formal repair in the main proof chain and, where a literal source reading admits a counterexample, a verified witness on standard Euclidean/product-measure carriers.
 
 ### 1. Criticality Flag Update in Algorithm 1 (``, `dfbgn.tex:339`)
 

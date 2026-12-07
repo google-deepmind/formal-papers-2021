@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph W. Iverson, Emily J. King, Dustin G.
-   Mixon, "A note on tight projective 2-designs", arXiv:2101.11756 (v1),
+   Mixon, "A note on tight projective 2-designs", arXiv:2101.11756 (v2),
    https://arxiv.org/abs/2101.11756. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.Tactic
 # Quaternionic Projective $2$-Designs and Equi-isoclinic Tight Fusion Frames
 
 Formalization of the second half of Section 4 (`L1073-L1183`) of Iverson–King–Mixon,
-*A note on tight projective $2$-designs* (`arXiv:2101.11756v1`), under standard Lean axioms.
+*A note on tight projective $2$-designs* (`arXiv:2101.11756v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -53,7 +53,7 @@ Formalization of the second half of Section 4 (`L1073-L1183`) of Iverson–King�
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2101.11756v1`, Section 4 `L1073-L1183`):
+- `main.tex` (`arXiv:2101.11756v2`, Section 4 `L1073-L1183`):
   - Lemma 23 (`L1073-L1094`): Hermitian $\perp$ anti-Hermitian lemma
     (`lem_quat_hermitian_ortho_antiHermitian`) and dimension count.
   - `L1095-L1121`: $S(x)$ and orthogonal basis

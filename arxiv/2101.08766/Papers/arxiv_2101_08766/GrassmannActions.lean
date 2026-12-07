@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bastien Marguet, Elisabeth Agoritsas,
    Léonie Canet, Vivien Lecomte, "Supersymmetries in non-equilibrium Langevin dynamics",
-   arXiv:2101.08766 (v1), https://arxiv.org/abs/2101.08766, DOI:
+   arXiv:2101.08766 (v4), https://arxiv.org/abs/2101.08766, DOI:
    https://doi.org/10.1103/PhysRevE.104.044120. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -24,7 +24,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 Formalization of the MSRJD and Onsager–Machlup Grassmann path-integral actions, Stratonovich
 functional Jacobian determinants, and BRST / extended Parisi–Sourlas ($\mathrm{PS}_1$,
 $\mathrm{PS}_2$, $\mathrm{PS}_{\mathrm{OM}}$) supersymmetry invariances for overdamped
-non-equilibrium Langevin dynamics (`arXiv:2101.08766v1`).
+non-equilibrium Langevin dynamics (`arXiv:2101.08766v4`).
 
 ## Main declarations
 

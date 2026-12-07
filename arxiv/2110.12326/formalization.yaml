@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2110.12326"
-  description: "Lean 4 formalization of \"Prescribing discrete Gaussian curvature on polyhedral surfaces\" (arXiv:2110.12326)."
+  description: "Lean 4 formalization of \"Prescribing discrete Gaussian curvature on polyhedral surfaces\" (arXiv:2110.12326v1)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2110.12326"
     source_category: "arxiv"
     arxiv: "2110.12326"
+    arxiv_version: "v1"
     submitted_date: "2021-10-23"
     venue: "Calc. Var. Partial Differential Equations 61 (2022), no. 3, Paper No. 80, 17 pp"
 

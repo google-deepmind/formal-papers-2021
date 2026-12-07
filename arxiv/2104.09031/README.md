@@ -1,11 +1,13 @@
-# Formalization of *A Modified Adaptive Genetic Algorithm for Multi-product Multi-period Inventory Routing Problem* (`arXiv:2104.09031v1`)
+# Formalization of *A Modified Adaptive Genetic Algorithm for Multi-product Multi-period Inventory Routing Problem* (`arXiv:2104.09031v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
 This document records three mathematical formulation discrepancies identified while formalizing
 Meysam Mahjoob, Seyed Sajjad Fazeli, Soodabeh Milanlouei, and Leyla Sadat Tavassoli, *A Modified
 Adaptive Genetic Algorithm for Multi-product Multi-period Inventory Routing Problem*
-(`arXiv:2104.09031v1`, `Manuscript.tex`). Each item cites the exact
+(`arXiv:2104.09031v2`, `Manuscript.tex`). Each item cites the exact
 compiled LaTeX location, exhibits a compiling Lean 4 counterexample satisfying all standing
 assumptions of the paper, and points to the amended theorem proved in `Papers/arxiv_2104_09031/`.
 
@@ -13,7 +15,7 @@ assumptions of the paper, and points to the amended theorem proved in `Papers/ar
 
 ### 1. Domain Quantifier $\forall i \in \bar{I}$ and Zero-Delivery Customer Subtours in Constraints (5)–(6)
 
-- **Compiled source location (`arXiv:2104.09031v1`)**: `Manuscript.tex`, Section 2.2–2.3, line 231
+- **Compiled source location (`arXiv:2104.09031v2`)**: `Manuscript.tex`, Section 2.2–2.3, line 231
   ($\bar{I} = I \cup \{w_0\}$), line 261 (``), lines 262–263 (``), and
   line 268 (*"The sub-tour in any feasible solution is eliminated by constraint (\ref{Cons5})."*).
 - **Note**:
@@ -70,7 +72,7 @@ assumptions of the paper, and points to the amended theorem proved in `Papers/ar
 
 ### 2. Per-Vehicle Out-Degree Bound vs. Non-Split Customer Visits in Constraint (2)
 
-- **Compiled source location (`arXiv:2104.09031v1`)**: `Manuscript.tex`, Section 2.3, line 258
+- **Compiled source location (`arXiv:2104.09031v2`)**: `Manuscript.tex`, Section 2.3, line 258
   (``) and line 268 (*"Constraints (\ref{Cons2}) ensure that each customer is visited
   at most once in every period."*), together with Section 3.1.2, line 310 (*"Split delivery should
   be avoided."*).
@@ -100,7 +102,7 @@ assumptions of the paper, and points to the amended theorem proved in `Papers/ar
 
 ### 3. Threshold Sign and Mutation-Rate Update Variable in Algorithm 2 (`AGO`)
 
-- **Compiled source location (`arXiv:2104.09031v1`)**: `Manuscript.tex`, Section 3.1.6,
+- **Compiled source location (`arXiv:2104.09031v2`)**: `Manuscript.tex`, Section 3.1.6,
   Algorithm 2 (``), lines 362–368 (adapting Mak, Wong, and Wang, 2000).
 - **Note**: Algorithm 2 writes
   - `if` $\bar{F}_{pr}^k / \bar{F}_{of}^k - 1 \ge 0.1$:
@@ -139,11 +141,11 @@ assumptions of the paper, and points to the amended theorem proved in `Papers/ar
 
 - **Title**: *A Modified Adaptive Genetic Algorithm for Multi-product Multi-period Inventory Routing Problem*
 - **Authors**: Meysam Mahjoob, Seyed Sajjad Fazeli, Soodabeh Milanlouei, and Leyla Sadat Tavassoli
-- **Source**: https://arxiv.org/abs/2104.09031 (`arXiv:2104.09031v1`, submitted 2021-04-18)
+- **Source**: https://arxiv.org/abs/2104.09031 (`arXiv:2104.09031v2`, submitted 2021-04-18)
 - **Copyright**: Copyright © 2021 Meysam Mahjoob, Seyed Sajjad Fazeli, Soodabeh Milanlouei, and Leyla Sadat Tavassoli, retained under the license below.
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`) — https://creativecommons.org/licenses/by/4.0/ (full legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Pursuant to Section 5 (*Disclaimer of Warranties and Limitation of Liability*) of `CC BY 4.0`, the original work is licensed "as-is" and "as-available", without warranties or conditions of any kind.
-- **Modifications & Adaptation**: These Lean 4 modules (`Papers/arxiv_2104_09031.lean` and `Papers/arxiv_2104_09031/*.lean`) together with `README.md` constitute an AI-generated mathematical formalization adapted from the `arXiv:2104.09031v1` LaTeX manuscript (`Manuscript.tex`).
+- **Modifications & Adaptation**: These Lean 4 modules (`Papers/arxiv_2104_09031.lean` and `Papers/arxiv_2104_09031/*.lean`) together with `README.md` constitute an AI-generated mathematical formalization adapted from the `arXiv:2104.09031v2` LaTeX manuscript (`Manuscript.tex`).
 - **Non-Endorsement**: Nothing in this formalization or documentation implies endorsement, approval, or sponsorship by the original authors or licensors.
 
 ---
@@ -191,7 +193,7 @@ conjecture hypotheses.
 
 ## Section-to-Module Mapping
 
-| Manuscript Section (`arXiv:2104.09031v1`) | Lean 4 Module | Key Contents (`namespace Papers.arxiv_2104_09031`) |
+| Manuscript Section (`arXiv:2104.09031v2`) | Lean 4 Module | Key Contents (`namespace Papers.arxiv_2104_09031`) |
 |:--- |:--- |:--- |
 | Sections 2.1–2.3, 3.1.1–3.1.2, 3.1.6, Table 1 | `Papers.arxiv_2104_09031.Defs` | `MMIRPInstance`, `MMIRPSolution`, `mmirpObjective`, MILP/LP constraint predicates, `Chromosome`, `AGORates`, `BenchmarkConfig`, 4-customer benchmark `explanatoryExampleInst` |
 | Section 2.3 (``, ``–``) | `Papers.arxiv_2104_09031.ModelFormulation` | Global commodity conservation, fleet capacity bounds, Gavish–Graves positive-delivery subtour connectivity, zero-delivery subtour pruning, non-split visit uniqueness, LP lower-bound transfer |

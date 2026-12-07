@@ -22,13 +22,13 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import TauCeti.Analysis.Matrix.Exponential.Block
 import TauCeti.Analysis.Matrix.Normed
 import TauCeti.Analysis.Normed.Algebra.Exponential
-import «Papers».arxiv_2112_02678.LyapunovFloquet
+import Papers.arxiv_2112_02678.LyapunovFloquet
 import TauCeti.Analysis.ODE.Caratheodory
 
 /-!
 # CR3BP Defective Monodromy Logarithm and Fundamental Modal Solutions
 
-Formalization of the CR3BP defective Jordan monodromy logarithm and Case-1 (stable) / Case-2
+Formalization of the CR3BP defective Jordan monodromy logarithm and Case 1 (stable) / Case 2
 (unstable) fundamental modal decompositions from Section 2.3 and Section 5 of Burnett and Schaub
 (`arXiv:2112.02678v1`):
 - Defective `2 × 2` Jordan-block monodromy logarithms and matrix exponentials.
@@ -40,63 +40,65 @@ Formalization of the CR3BP defective Jordan monodromy logarithm and Case-1 (stab
 - Concrete `6 × 6` witnesses with non-constant periodic `P(τ)` and compiling counterexamples to two
   source discrepancies.
 
-See `Papers.arxiv-2112.02678.CR3BPVariational` for the CR3BP equations of motion, Jacobi integral,
+See `Papers.arxiv_2112_02678.CR3BPVariational` for the CR3BP equations of motion, Jacobi integral,
 variational Jacobian, symplectic invariance, and `+1` algebraic multiplicity `≥ 2`.
 
 ## Main declarations
 
 - **Defective Jordan-block logarithm & drift mode**:
-  `Papers.«arxiv-2112.02678».exp_jordan2_block`,
-  `Papers.«arxiv-2112.02678».exp_monodromy_jordan`,
-  `Papers.«arxiv-2112.02678».exp_smul_drift_of_normalized`,
-  `Papers.«arxiv-2112.02678».counterexample_cr3bp_drift_scaling`.
+  `Papers.arxiv_2112_02678.exp_jordan2_block`,
+  `Papers.arxiv_2112_02678.exp_monodromy_jordan`,
+  `Papers.arxiv_2112_02678.exp_smul_drift_of_normalized`,
+  `Papers.arxiv_2112_02678.exp_smul_drift_ne_unscaled`,
+  `Papers.arxiv_2112_02678.counterexample_cr3bp_drift_scaling`.
 - **Stable-orbit CR3BP modal decomposition (Case 1)**:
-  `Papers.«arxiv-2112.02678».cr3bpStableEta`,
-  `Papers.«arxiv-2112.02678».cr3bpStableMode`,
-  `Papers.«arxiv-2112.02678».cr3bpStableMode_def`,
-  `Papers.«arxiv-2112.02678».cr3bpStableVbar`,
-  `Papers.«arxiv-2112.02678».cr3bpStableVbar_apply`,
-  `Papers.«arxiv-2112.02678».complex_eigenvector_iff_real_pair`,
-  `Papers.«arxiv-2112.02678».hasDerivAt_cr3bpStableEta`,
-  `Papers.«arxiv-2112.02678».hasDerivAt_cr3bpStableEta_scaled`,
-  `Papers.«arxiv-2112.02678».hasDerivAt_cr3bpStableMode`,
-  `Papers.«arxiv-2112.02678».hasDerivAt_cr3bpStable_modal_sum`,
-  `Papers.«arxiv-2112.02678».cr3bpStableEta_zero_eq_Vbar`,
-  `Papers.«arxiv-2112.02678».cr3bpStable_initial_condition_iff`,
-  `Papers.«arxiv-2112.02678».exists_bound_cr3bpStable_of_no_drift`.
+  `Papers.arxiv_2112_02678.cr3bpStableEta`,
+  `Papers.arxiv_2112_02678.cr3bpStableMode`,
+  `Papers.arxiv_2112_02678.cr3bpStableMode_def`,
+  `Papers.arxiv_2112_02678.cr3bpStableVbar`,
+  `Papers.arxiv_2112_02678.cr3bpStableVbar_apply`,
+  `Papers.arxiv_2112_02678.complex_eigenvector_iff_real_pair`,
+  `Papers.arxiv_2112_02678.hasDerivAt_cr3bpStableEta`,
+  `Papers.arxiv_2112_02678.hasDerivAt_cr3bpStableEta_scaled`,
+  `Papers.arxiv_2112_02678.hasDerivAt_cr3bpStableMode`,
+  `Papers.arxiv_2112_02678.hasDerivAt_cr3bpStable_modal_sum`,
+  `Papers.arxiv_2112_02678.cr3bpStableEta_zero_eq_Vbar`,
+  `Papers.arxiv_2112_02678.cr3bpStable_initial_condition_iff`,
+  `Papers.arxiv_2112_02678.exists_bound_cr3bpStable_of_no_drift`.
 - **Unstable-orbit CR3BP modal decomposition (Case 2)**:
-  `Papers.«arxiv-2112.02678».cr3bpUnstableEta`,
-  `Papers.«arxiv-2112.02678».cr3bpUnstableMode`,
-  `Papers.«arxiv-2112.02678».cr3bpUnstableMode_def`,
-  `Papers.«arxiv-2112.02678».cr3bpUnstableVbar`,
-  `Papers.«arxiv-2112.02678».cr3bpUnstableVbar_apply`,
-  `Papers.«arxiv-2112.02678».counterexample_cr3bp_eta6_typo`,
-  `Papers.«arxiv-2112.02678».hasDerivAt_cr3bpUnstableEta`,
-  `Papers.«arxiv-2112.02678».hasDerivAt_cr3bpUnstableMode`,
-  `Papers.«arxiv-2112.02678».hasDerivAt_cr3bpUnstable_modal_sum`,
-  `Papers.«arxiv-2112.02678».cr3bpUnstableEta_zero_eq_Vbar`,
-  `Papers.«arxiv-2112.02678».cr3bpUnstable_initial_condition_iff`,
-  `Papers.«arxiv-2112.02678».tendsto_norm_cr3bpUnstable_atTop`,
-  `Papers.«arxiv-2112.02678».exists_bound_cr3bpUnstable_nonneg`.
+  `Papers.arxiv_2112_02678.cr3bpUnstableEta`,
+  `Papers.arxiv_2112_02678.cr3bpUnstableMode`,
+  `Papers.arxiv_2112_02678.cr3bpUnstableMode_def`,
+  `Papers.arxiv_2112_02678.cr3bpUnstableVbar`,
+  `Papers.arxiv_2112_02678.cr3bpUnstableVbar_apply`,
+  `Papers.arxiv_2112_02678.not_hasDerivAt_cr3bp_eta6_typo`,
+  `Papers.arxiv_2112_02678.counterexample_cr3bp_eta6_typo`,
+  `Papers.arxiv_2112_02678.hasDerivAt_cr3bpUnstableEta`,
+  `Papers.arxiv_2112_02678.hasDerivAt_cr3bpUnstableMode`,
+  `Papers.arxiv_2112_02678.hasDerivAt_cr3bpUnstable_modal_sum`,
+  `Papers.arxiv_2112_02678.cr3bpUnstableEta_zero_eq_Vbar`,
+  `Papers.arxiv_2112_02678.cr3bpUnstable_initial_condition_iff`,
+  `Papers.arxiv_2112_02678.tendsto_norm_cr3bpUnstable_atTop`,
+  `Papers.arxiv_2112_02678.exists_bound_cr3bpUnstable_nonneg`.
 - **Concrete witnesses**:
-  `Papers.«arxiv-2112.02678».cr3bpStable_fin6_witness`,
-  `Papers.«arxiv-2112.02678».cr3bpUnstable_fin6_witness`.
+  `Papers.arxiv_2112_02678.cr3bpStable_fin6_witness`,
+  `Papers.arxiv_2112_02678.cr3bpUnstable_fin6_witness`.
 
 ## Source correspondence
 
 Read against `Burnett_JGCD_arXiv_winter2021.tex`
 (`arXiv:2112.02678v1`):
-- Section 2.3, `\label{GE3bp1}`, `\label{MonoJord1}`, `\label{MonoJord2}`, `\label{CR3BP_dxsol1}`:
+- Section 2.3, Eqs. (35)–(38):
   `exp_jordan2_block`, `exp_monodromy_jordan`, `exp_smul_drift_of_normalized`,
-  `counterexample_cr3bp_drift_scaling`.
-- Section 2.3, `\label{Eig_ex1}`, `\label{PsiEx1p1}`, `\label{eta1T6ex1}`, `\label{cfromx0_ex1}`,
-  `\label{Vbar_ex1}`: `cr3bpStableEta`, `cr3bpStableMode`, `cr3bpStableVbar`,
+  `exp_smul_drift_ne_unscaled`, `counterexample_cr3bp_drift_scaling`.
+- Section 2.3, Eqs. (39)–(43): `cr3bpStableEta`, `cr3bpStableMode`, `cr3bpStableVbar`,
   `complex_eigenvector_iff_real_pair`, `hasDerivAt_cr3bpStableEta`, `hasDerivAt_cr3bpStableMode`,
   `hasDerivAt_cr3bpStable_modal_sum`, `cr3bpStableEta_zero_eq_Vbar`,
   `cr3bpStable_initial_condition_iff`, `exists_bound_cr3bpStable_of_no_drift`.
-- Section 2.3, `\label{PsiEx2p1}`, `\label{eta1T6ex2}`, `\label{Vbar_ex2}` (and Section 5):
+- Section 2.3, Eqs. (44)–(46) (and Section 5):
   `cr3bpUnstableEta`, `cr3bpUnstableMode`, `cr3bpUnstableVbar`,
-  `counterexample_cr3bp_eta6_typo`, `hasDerivAt_cr3bpUnstableEta`, `hasDerivAt_cr3bpUnstableMode`,
+  `not_hasDerivAt_cr3bp_eta6_typo`, `counterexample_cr3bp_eta6_typo`,
+  `hasDerivAt_cr3bpUnstableEta`, `hasDerivAt_cr3bpUnstableMode`,
   `hasDerivAt_cr3bpUnstable_modal_sum`, `cr3bpUnstableEta_zero_eq_Vbar`,
   `cr3bpUnstable_initial_condition_iff`, `tendsto_norm_cr3bpUnstable_atTop`,
   `exists_bound_cr3bpUnstable_nonneg`.
@@ -107,13 +109,14 @@ Two minor statement discrepancies in `arXiv:2112.02678v1` are documented in `REA
 (`## Formalization Notes`) and captured with formal counterexamples and amended theorems:
 1. Between Eq. (37) and Eq. (38): `Λ = (1/T) V_m L_m V_m⁻¹` with `(M - I) v₂ = v₁` yields drift
    `exp(τ Λ) v₂ = (τ / T) v₁ + v₂`, whereas Eq. (38) writes `v₁ τ + v₂` (which requires
-   `(M - I) v₂ = T v₁`, i.e., `Λ v₂ = v₁`); formalized in `counterexample_cr3bp_drift_scaling`
-   and `exp_monodromy_jordan`.
+   `(M - I) v₂ = T v₁`, i.e., `Λ v₂ = v₁`); formalized in `exp_smul_drift_ne_unscaled`,
+   `counterexample_cr3bp_drift_scaling`, and `exp_monodromy_jordan`.
 2. In Eq. (45f): `\bm{\eta}_6(\tau) = \bm{v}_5 e^{\lambda_6 \tau}` repeats `v₅` instead of `v₆`
-   (`counterexample_cr3bp_eta6_typo`); amended in `cr3bpUnstableEta`.
+   (`not_hasDerivAt_cr3bp_eta6_typo`, `counterexample_cr3bp_eta6_typo`); amended in
+   `cr3bpUnstableEta`.
 -/
 
-@[expose] public section
+public section
 
 open scoped Matrix Matrix.Norms.Operator Topology
 open Filter
@@ -154,8 +157,8 @@ private lemma exp_smul_of_sq_eq_zero {n : Type*} [Fintype n] [DecidableEq n]
     rw [hpow k hk2, smul_zero]]
   simp [Finset.sum_range_succ]
 
-/-- **Upper-left `2 × 2` Jordan block exponential identity (Eqs. `\label{MonoJord1}`--
-`\label{MonoJord2}`)**: if `L_m` has upper-left `2 × 2` nilpotent block `[[0, 1], [0, 0]]` in the
+/-- **Upper-left `2 × 2` Jordan block exponential identity (Eqs. (36)–(37))**:
+if `L_m` has upper-left `2 × 2` nilpotent block `[[0, 1], [0, 0]]` in the
 basis of `e₀, e₁` and `M_m` preserves the complementary subspace `i ≥ 2`, then
 `exp (fromBlocks N M_m)` equals `fromBlocks ([[1, 1], [0, 1]]) (exp M_m)` and at time ratio
 `s = τ / T` has `exp ((τ / T) • L_m)` acting by `v₀ ↦ v₀` and `v₁ ↦ (τ / T) • v₀ + v₁`. -/
@@ -174,8 +177,7 @@ theorem exp_jordan2_block {k : ℕ} (M_m : Matrix (Fin k) (Fin k) ℝ) (s : ℝ)
     ext i j; fin_cases i <;> fin_cases j <;> simp [N₂, J₂]
   rw [Matrix.fromBlocks_smul, smul_zero, smul_zero, Matrix.exp_fromBlocks_diagonal, hexp2]
 
-/-- **Defective monodromy Jordan logarithm and exponential propagation (Eqs. `\label{GE3bp1}`,
-`\label{MonoJord1}`, `\label{MonoJord2}`, `\label{CR3BP_dxsol1}`)**:
+/-- **Defective monodromy Jordan logarithm and exponential propagation (Eqs. (35)–(38))**:
 Let `V_m : Matrix (Fin 6) (Fin 6) ℝ` be invertible with first two columns `v₁, v₂`, let `L_m`
 be a `6 × 6` block-diagonal matrix whose upper-left `2 × 2` block is `[[0, 1], [0, 0]]`, and
 let `J_m = NormedSpace.exp L_m`, `M = V_m * J_m * V_m⁻¹`, and `Λ = T⁻¹ • (V_m * L_m * V_m⁻¹)`
@@ -320,7 +322,7 @@ theorem exp_monodromy_jordan {T : ℝ} (hT : T ≠ 0)
       add_sub_cancel_right]
   exact ⟨hTΛ, hM_v₁, hM_v₂, hΛv₁, hΛv₂, hexp_s_v₁, hexp_s_v₂⟩
 
-/-- **Normalized drift-mode exponential propagation (`Eq. \label{CR3BP_dxsol1}`)**:
+/-- **Normalized drift-mode exponential propagation (Eq. (38))**:
 when the generalized eigenvector `v₂` is normalized so that `Λ *ᵥ v₁ = 0` and `Λ *ᵥ v₂ = v₁`
 (equivalently `(M - 1) *ᵥ v₂ = T • v₁`), `exp (τ • Λ) *ᵥ v₂ = τ • v₁ + v₂`. -/
 theorem exp_smul_drift_of_normalized {n : Type*} [Fintype n] [DecidableEq n]
@@ -349,10 +351,46 @@ theorem exp_smul_drift_of_normalized {n : Type*} [Fintype n] [DecidableEq n]
       (by simp [y, NormedSpace.exp_zero, Matrix.one_mulVec])
   exact congrFun h_eq τ
 
-/-- **Counterexample #1 (Eqs. `\label{MonoJord2}` vs `\label{CR3BP_dxsol1}`)**:
+/-- **Universal drift-scaling failure theorem (Eqs. (37) vs (38))**:
+whenever `Λ *ᵥ v₁ = 0`, `Λ *ᵥ v₂ = T⁻¹ • v₁` with `T ∉ {0, 1}` and `v₁ ≠ 0`,
+`τ ↦ τ • v₁ + v₂` fails the LTI ODE `z' = Λ *ᵥ z` everywhere and
+`exp (τ • Λ) *ᵥ v₂ ≠ τ • v₁ + v₂` for every `τ ≠ 0`. -/
+theorem exp_smul_drift_ne_unscaled {n : Type*} [Fintype n] [DecidableEq n]
+    {Λ : Matrix n n ℝ} {v₁ v₂ : n → ℝ} {T : ℝ} (hT0 : T ≠ 0) (hT1 : T ≠ 1)
+    (hv₁ : Λ *ᵥ v₁ = 0) (hv₂ : Λ *ᵥ v₂ = T⁻¹ • v₁) (hv₁_ne : v₁ ≠ 0) :
+    (∀ τ : ℝ, ¬ HasDerivAt (fun s : ℝ ↦ s • v₁ + v₂) (Λ *ᵥ (τ • v₁ + v₂)) τ) ∧
+      (∀ τ : ℝ, τ ≠ 0 → NormedSpace.exp (τ • Λ) *ᵥ v₂ ≠ τ • v₁ + v₂) := by
+  refine ⟨fun τ hderiv ↦ ?_, fun τ hτ heq ↦ ?_⟩
+  · have huniq := (hasDerivAt_linearDrift v₁ v₂ τ).unique hderiv
+    rw [Matrix.mulVec_add, Matrix.mulVec_smul, hv₁, hv₂, smul_zero, zero_add] at huniq
+    have hzero : (1 - T⁻¹) • v₁ = 0 := by
+      rw [sub_smul, one_smul]
+      exact sub_eq_zero.mpr huniq
+    rcases smul_eq_zero.mp hzero with hc | hv
+    · exact hT1 (inv_eq_one.mp (sub_eq_zero.mp hc).symm)
+    · exact hv₁_ne hv
+  · have hv₁' : (T • Λ) *ᵥ v₁ = 0 := by rw [Matrix.smul_mulVec, hv₁, smul_zero]
+    have hv₂' : (T • Λ) *ᵥ v₂ = v₁ := by
+      rw [Matrix.smul_mulVec, hv₂, smul_smul, mul_inv_cancel₀ hT0, one_smul]
+    have hexp := exp_smul_drift_of_normalized hv₁' hv₂' (τ / T)
+    rw [smul_smul, div_mul_cancel₀ τ hT0] at hexp
+    rw [hexp] at heq
+    have hsmul : (τ / T) • v₁ = τ • v₁ := add_right_cancel heq
+    have hzero : (τ / T - τ) • v₁ = 0 := by rw [sub_smul, hsmul, sub_self]
+    rcases smul_eq_zero.mp hzero with hc | hv
+    · have hfac : τ * (1 - T) = 0 := by
+        have h1 : τ / T - τ = τ * (1 - T) / T := by field_simp [hT0]
+        rw [h1, div_eq_zero_iff] at hc
+        exact hc.resolve_right hT0
+      rcases mul_eq_zero.mp hfac with hτ0 | hT1'
+      · exact hτ hτ0
+      · exact hT1 (sub_eq_zero.mp hT1').symm
+    · exact hv₁_ne hv
+
+/-- **Counterexample #1 (Eqs. (37) vs (38))**:
 When `M = V_m J_m V_m⁻¹` has `(M - I) v₂ = v₁` and `Λ = T⁻¹ L` (`exp (T Λ) = M`) for `T = 2`
 (indeed for any `T ≠ 0, T ≠ 1`), the unscaled curve `η₂(τ) = τ • v₁ + v₂` written in
-`\label{CR3BP_dxsol1}` fails `η₂'(τ) = Λ *ᵥ η₂(τ)` and differs from `exp (1 • Λ) *ᵥ v₂` at
+Eq. (38) fails `η₂'(τ) = Λ *ᵥ η₂(τ)` and differs from `exp (1 • Λ) *ᵥ v₂` at
 `τ = 1`. -/
 theorem counterexample_cr3bp_drift_scaling :
     let T : ℝ := 2
@@ -436,7 +474,7 @@ theorem complex_eigenvector_iff_real_pair {n : Type*} [Fintype n]
     simp [Complex.I_sq]
 
 /-- The six LTI fundamental modes `η₁(τ), ..., η₆(τ)` for Case 1 (stable CR3BP orbit: two trivial
-modes + four center modes, Eq. `\label{eta1T6ex1}`). -/
+modes + four center modes, Eq. (41)). -/
 noncomputable def cr3bpStableEta
     (v₁ v₂ vR₁ vI₁ vR₂ vI₂ : Fin 6 → ℝ) (ω₁ ω₂ : ℝ) (i : Fin 6) (τ : ℝ) : Fin 6 → ℝ :=
   match i with
@@ -447,8 +485,20 @@ noncomputable def cr3bpStableEta
   | 4 => (2 : ℝ) • (Real.cos (ω₂ * τ) • vR₂ - Real.sin (ω₂ * τ) • vI₂)
   | 5 => (-2 : ℝ) • (Real.sin (ω₂ * τ) • vR₂ + Real.cos (ω₂ * τ) • vI₂)
 
+/-- Unfolded formula for `cr3bpStableEta`. -/
+theorem cr3bpStableEta_def
+    (v₁ v₂ vR₁ vI₁ vR₂ vI₂ : Fin 6 → ℝ) (ω₁ ω₂ : ℝ) (i : Fin 6) (τ : ℝ) :
+    cr3bpStableEta v₁ v₂ vR₁ vI₁ vR₂ vI₂ ω₁ ω₂ i τ =
+      match i with
+      | 0 => v₁
+      | 1 => τ • v₁ + v₂
+      | 2 => (2 : ℝ) • (Real.cos (ω₁ * τ) • vR₁ - Real.sin (ω₁ * τ) • vI₁)
+      | 3 => (-2 : ℝ) • (Real.sin (ω₁ * τ) • vR₁ + Real.cos (ω₁ * τ) • vI₁)
+      | 4 => (2 : ℝ) • (Real.cos (ω₂ * τ) • vR₂ - Real.sin (ω₂ * τ) • vI₂)
+      | 5 => (-2 : ℝ) • (Real.sin (ω₂ * τ) • vR₂ + Real.cos (ω₂ * τ) • vI₂) := by rfl
+
 /-- The six rotating-frame fundamental modes `ψ_i(τ) = P(τ) *ᵥ η_i(τ)` for Case 1
-(Eq. `\label{PsiEx1p1}`). -/
+(Eq. (40)). -/
 noncomputable def cr3bpStableMode
     (P : ℝ → Matrix (Fin 6) (Fin 6) ℝ)
     (v₁ v₂ vR₁ vI₁ vR₂ vI₂ : Fin 6 → ℝ) (ω₁ ω₂ : ℝ) (i : Fin 6) (τ : ℝ) : Fin 6 → ℝ :=
@@ -459,9 +509,9 @@ noncomputable def cr3bpStableMode
     (P : ℝ → Matrix (Fin 6) (Fin 6) ℝ)
     (v₁ v₂ vR₁ vI₁ vR₂ vI₂ : Fin 6 → ℝ) (ω₁ ω₂ : ℝ) (i : Fin 6) (τ : ℝ) :
     cr3bpStableMode P v₁ v₂ vR₁ vI₁ vR₂ vI₂ ω₁ ω₂ i τ =
-      P τ *ᵥ cr3bpStableEta v₁ v₂ vR₁ vI₁ vR₂ vI₂ ω₁ ω₂ i τ := rfl
+      P τ *ᵥ cr3bpStableEta v₁ v₂ vR₁ vI₁ vR₂ vI₂ ω₁ ω₂ i τ := by rfl
 
-/-- The real initial modal matrix `[Vbar]` for Case 1 (`\label{Vbar_ex1}`):
+/-- The real initial modal matrix `[Vbar]` for Case 1 (Eq. (43)):
 columns `[v₁, v₂, 2 vR₁, -2 vI₁, 2 vR₂, -2 vI₂]`. -/
 def cr3bpStableVbar (v₁ v₂ vR₁ vI₁ vR₂ vI₂ : Fin 6 → ℝ) : Matrix (Fin 6) (Fin 6) ℝ :=
   Matrix.of fun r c ↦
@@ -479,7 +529,7 @@ def cr3bpStableVbar (v₁ v₂ vR₁ vI₁ vR₂ vI₂ : Fin 6 → ℝ) : Matrix
     cr3bpStableVbar v₁ v₂ vR₁ vI₁ vR₂ vI₂ r c =
       match c with
       | 0 => v₁ r | 1 => v₂ r | 2 => 2 * vR₁ r
-      | 3 => -2 * vI₁ r | 4 => 2 * vR₂ r | 5 => -2 * vI₂ r := rfl
+      | 3 => -2 * vI₁ r | 4 => 2 * vR₂ r | 5 => -2 * vI₂ r := by rfl
 
 private lemma hasDerivAt_mul_const_left (ω τ : ℝ) : HasDerivAt (fun s : ℝ ↦ ω * s) ω τ := by
   have h : HasDerivAt (fun s : ℝ ↦ ω * s) (ω * 1) τ := (hasDerivAt_id τ).const_mul ω
@@ -513,7 +563,7 @@ private lemma hasDerivAt_centerSin {n : Type*} [Fintype n]
   rw [Matrix.mulVec_smul, Matrix.mulVec_add, Matrix.mulVec_smul, Matrix.mulVec_smul, hR, hI]
   ext j; simp only [Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul]; ring
 
-/-- **Every Case-1 LTI mode `cr3bpStableEta` solves `z' = Λ *ᵥ z`** (with normalized drift
+/-- **Every Case 1 LTI mode `cr3bpStableEta` solves `z' = Λ *ᵥ z`** (with normalized drift
 `Λ v₂ = v₁`). -/
 theorem hasDerivAt_cr3bpStableEta
     {Λ : Matrix (Fin 6) (Fin 6) ℝ} {v₁ v₂ vR₁ vI₁ vR₂ vI₂ : Fin 6 → ℝ} {ω₁ ω₂ : ℝ}
@@ -537,9 +587,10 @@ theorem hasDerivAt_cr3bpStableEta
 `τ ↦ (τ / T) • v₁ + v₂` solves `z' = Λ *ᵥ z`, while modes `0, 2, 3, 4, 5` match
 `cr3bpStableEta`. -/
 theorem hasDerivAt_cr3bpStableEta_scaled
-    {Λ : Matrix (Fin 6) (Fin 6) ℝ} {v₁ v₂ : Fin 6 → ℝ} {T : ℝ}
+    {Λ : Matrix (Fin 6) (Fin 6) ℝ} {v₁ v₂ : Fin 6 → ℝ} {T : ℝ} (hT : T ≠ 0)
     (hv₁ : Λ *ᵥ v₁ = 0) (hv₂ : Λ *ᵥ v₂ = T⁻¹ • v₁) (τ : ℝ) :
     HasDerivAt (fun s ↦ (s / T) • v₁ + v₂) (Λ *ᵥ ((τ / T) • v₁ + v₂)) τ := by
+  have : T ≠ 0 := hT
   have hd : HasDerivAt (fun s ↦ (s / T) • v₁ + v₂) (T⁻¹ • v₁) τ := by
     have hs : HasDerivAt (fun s : ℝ ↦ s / T) T⁻¹ τ := by
       have hdiv : HasDerivAt (fun s : ℝ ↦ s / T) (1 / T) τ := (hasDerivAt_id τ).div_const T
@@ -549,15 +600,15 @@ theorem hasDerivAt_cr3bpStableEta_scaled
   rw [Matrix.mulVec_add, Matrix.mulVec_smul, hv₁, hv₂, smul_zero, zero_add]
 
 /-- At `τ = 0`, the columns of `cr3bpStableEta` coincide with the columns of `cr3bpStableVbar`
-(`\label{Vbar_ex1}`). -/
+(Eq. (43)). -/
 @[simp] theorem cr3bpStableEta_zero_eq_Vbar
     (v₁ v₂ vR₁ vI₁ vR₂ vI₂ : Fin 6 → ℝ) (ω₁ ω₂ : ℝ) (i : Fin 6) :
     cr3bpStableEta v₁ v₂ vR₁ vI₁ vR₂ vI₂ ω₁ ω₂ i 0 =
       (cr3bpStableVbar v₁ v₂ vR₁ vI₁ vR₂ vI₂).col i := by
   fin_cases i <;> ext j <;> simp [cr3bpStableEta, cr3bpStableVbar]
 
-/-- **Case-1 LTV fundamental modal ODE (`Eqs. \label{CR3BP_dxsol1}`, `\label{PsiEx1p1}`)**:
-under `P'(τ) = A(τ) P(τ) - P(τ) Λ` with invertible `P(τ)`, each Case-1 modal solution
+/-- **Case 1 LTV fundamental modal ODE (Eqs. (38), (40))**:
+under `P'(τ) = A(τ) P(τ) - P(τ) Λ` with invertible `P(τ)`, each Case 1 modal solution
 `ψ_i(τ) = P(τ) η_i(τ)` solves the linearized CR3BP LTV ODE `ψ_i'(τ) = A(τ) ψ_i(τ)`. -/
 theorem hasDerivAt_cr3bpStableMode
     {A P : ℝ → Matrix (Fin 6) (Fin 6) ℝ} {Λ : Matrix (Fin 6) (Fin 6) ℝ} {τ : ℝ}
@@ -571,8 +622,8 @@ theorem hasDerivAt_cr3bpStableMode
   have heta := hasDerivAt_cr3bpStableEta hv₁ hv₂ hR₁ hI₁ hR₂ hI₂ i τ
   exact (hasDerivAt_lf_transform_iff hP_unit hP heta.differentiableAt).mpr heta
 
-/-- **Case-1 LTV modal superposition ODE (`Eq. \label{CR3BP_dxsol1}`)**: any linear combination
-`δx(τ) = ∑ i, c i • ψ_i(τ)` of Case-1 CR3BP modes solves `δx'(τ) = A(τ) δx(τ)`. -/
+/-- **Case 1 LTV modal superposition ODE (Eq. (38))**: any linear combination
+`δx(τ) = ∑ i, c i • ψ_i(τ)` of Case 1 CR3BP modes solves `δx'(τ) = A(τ) δx(τ)`. -/
 theorem hasDerivAt_cr3bpStable_modal_sum
     {A P : ℝ → Matrix (Fin 6) (Fin 6) ℝ} {Λ : Matrix (Fin 6) (Fin 6) ℝ} {τ : ℝ}
     (hP : HasDerivAt P (A τ * P τ - P τ * Λ) τ) (hP_unit : IsUnit (P τ))
@@ -588,7 +639,7 @@ theorem hasDerivAt_cr3bpStable_modal_sum
   rw [Matrix.mulVec_sum]
   exact Finset.sum_congr rfl fun i _ ↦ (Matrix.mulVec_smul _ _ _).symm
 
-/-- **Case-1 modal constants inversion formula (`Eq. \label{cfromx0_ex1}`)**:
+/-- **Case 1 modal constants inversion formula (Eq. (42))**:
 when `P 0 = 1` and `IsUnit Vbar`, `∑ i, c i • ψ_i(0) = δx₀ ↔ c = Vbar⁻¹ *ᵥ δx₀`. -/
 theorem cr3bpStable_initial_condition_iff
     {P : ℝ → Matrix (Fin 6) (Fin 6) ℝ} (hP0 : P 0 = 1)
@@ -651,8 +702,8 @@ private lemma norm_centerSin_le (vR vI : Fin 6 → ℝ) (ω τ : ℝ) :
   nlinarith [Real.abs_cos_le_one (ω * τ), Real.abs_sin_le_one (ω * τ),
     norm_nonneg vR, norm_nonneg vI]
 
-/-- **Boundedness under the Case-1 no-drift condition**: if `P` is continuous and `T`-periodic
-with `T ≠ 0`, and the drift constant vanishes (`c 1 = 0`), then the Case-1 modal superposition
+/-- **Boundedness under the Case 1 no-drift condition**: if `P` is continuous and `T`-periodic
+with `T ≠ 0`, and the drift constant vanishes (`c 1 = 0`), then the Case 1 modal superposition
 `τ ↦ ∑ i, c i • cr3bpStableMode P ... i τ` is uniformly bounded over all `τ ∈ ℝ`. -/
 theorem exists_bound_cr3bpStable_of_no_drift
     {P : ℝ → Matrix (Fin 6) (Fin 6) ℝ} (hPcont : Continuous P) {T : ℝ} (hT : T ≠ 0)
@@ -695,8 +746,8 @@ end StableModes
 section UnstableModes
 
 /-- The repaired six LTI fundamental modes `η₁(τ), ..., η₆(τ)` for Case 2 (unstable CR3BP orbit:
-two trivial + two center + stable + unstable mode, repairing the `\bm{v}_5 e^{\lambda_6 \tau}`
-index typo in Eq. `\label{eta1T6ex2}`). -/
+two trivial + two center + stable + unstable mode, repairing the `v₅ e^{λ₆ τ}`
+index typo in Eq. (45f)). -/
 noncomputable def cr3bpUnstableEta
     (v₁ v₂ vR₁ vI₁ v₅ v₆ : Fin 6 → ℝ) (ω₁ lam₅ lam₆ : ℝ) (i : Fin 6) (τ : ℝ) : Fin 6 → ℝ :=
   match i with
@@ -707,8 +758,20 @@ noncomputable def cr3bpUnstableEta
   | 4 => Real.exp (lam₅ * τ) • v₅
   | 5 => Real.exp (lam₆ * τ) • v₆
 
+/-- Unfolded formula for `cr3bpUnstableEta`. -/
+theorem cr3bpUnstableEta_def
+    (v₁ v₂ vR₁ vI₁ v₅ v₆ : Fin 6 → ℝ) (ω₁ lam₅ lam₆ : ℝ) (i : Fin 6) (τ : ℝ) :
+    cr3bpUnstableEta v₁ v₂ vR₁ vI₁ v₅ v₆ ω₁ lam₅ lam₆ i τ =
+      match i with
+      | 0 => v₁
+      | 1 => τ • v₁ + v₂
+      | 2 => (2 : ℝ) • (Real.cos (ω₁ * τ) • vR₁ - Real.sin (ω₁ * τ) • vI₁)
+      | 3 => (-2 : ℝ) • (Real.sin (ω₁ * τ) • vR₁ + Real.cos (ω₁ * τ) • vI₁)
+      | 4 => Real.exp (lam₅ * τ) • v₅
+      | 5 => Real.exp (lam₆ * τ) • v₆ := by rfl
+
 /-- The six rotating-frame fundamental modes `ψ_i(τ) = P(τ) *ᵥ η_i(τ)` for Case 2
-(Eq. `\label{PsiEx2p1}`). -/
+(Eq. (44)). -/
 noncomputable def cr3bpUnstableMode
     (P : ℝ → Matrix (Fin 6) (Fin 6) ℝ)
     (v₁ v₂ vR₁ vI₁ v₅ v₆ : Fin 6 → ℝ) (ω₁ lam₅ lam₆ : ℝ) (i : Fin 6) (τ : ℝ) : Fin 6 → ℝ :=
@@ -719,9 +782,9 @@ noncomputable def cr3bpUnstableMode
     (P : ℝ → Matrix (Fin 6) (Fin 6) ℝ)
     (v₁ v₂ vR₁ vI₁ v₅ v₆ : Fin 6 → ℝ) (ω₁ lam₅ lam₆ : ℝ) (i : Fin 6) (τ : ℝ) :
     cr3bpUnstableMode P v₁ v₂ vR₁ vI₁ v₅ v₆ ω₁ lam₅ lam₆ i τ =
-      P τ *ᵥ cr3bpUnstableEta v₁ v₂ vR₁ vI₁ v₅ v₆ ω₁ lam₅ lam₆ i τ := rfl
+      P τ *ᵥ cr3bpUnstableEta v₁ v₂ vR₁ vI₁ v₅ v₆ ω₁ lam₅ lam₆ i τ := by rfl
 
-/-- The real initial modal matrix `[Vbar]` for Case 2 (`\label{Vbar_ex2}`):
+/-- The real initial modal matrix `[Vbar]` for Case 2 (Eq. (46)):
 columns `[v₁, v₂, 2 vR₁, -2 vI₁, v₅, v₆]`. -/
 def cr3bpUnstableVbar (v₁ v₂ vR₁ vI₁ v₅ v₆ : Fin 6 → ℝ) : Matrix (Fin 6) (Fin 6) ℝ :=
   Matrix.of fun r c ↦
@@ -739,7 +802,7 @@ def cr3bpUnstableVbar (v₁ v₂ vR₁ vI₁ v₅ v₆ : Fin 6 → ℝ) : Matrix
     cr3bpUnstableVbar v₁ v₂ vR₁ vI₁ v₅ v₆ r c =
       match c with
       | 0 => v₁ r | 1 => v₂ r | 2 => 2 * vR₁ r
-      | 3 => -2 * vI₁ r | 4 => v₅ r | 5 => v₆ r := rfl
+      | 3 => -2 * vI₁ r | 4 => v₅ r | 5 => v₆ r := by rfl
 
 private lemma hasDerivAt_exp_smul_vec {n : Type*} [Fintype n]
     {Λ : Matrix n n ℝ} {v : n → ℝ} {lam : ℝ} (hv : Λ *ᵥ v = lam • v) (τ : ℝ) :
@@ -749,8 +812,27 @@ private lemma hasDerivAt_exp_smul_vec {n : Type*} [Fintype n]
   refine (hexp.smul_const v).congr_deriv ?_
   rw [Matrix.mulVec_smul, hv, smul_smul, mul_comm]
 
-/-- **Counterexample #2 (Eq. `\label{eta1T6ex2}`, line 508)**:
-On a concrete `6 × 6` Case-2 LTI matrix `Λ` with `λ₅ = -1`, `λ₆ = 1`, `v₅ = e₄`, `v₆ = e₅`,
+/-- **Universal failure theorem for the Eq. (45f) vector index typo**:
+whenever `Λ *ᵥ v₅ = lam₅ • v₅` with `lam₅ ≠ lam₆` and `v₅ ≠ 0`, the source curve
+`τ ↦ Real.exp (lam₆ * τ) • v₅` fails the LTI ODE `η'(τ) = Λ *ᵥ η(τ)` at every `τ : ℝ`. -/
+theorem not_hasDerivAt_cr3bp_eta6_typo {n : Type*} [Fintype n]
+    {Λ : Matrix n n ℝ} {v₅ : n → ℝ} {lam₅ lam₆ : ℝ}
+    (hv₅ : Λ *ᵥ v₅ = lam₅ • v₅) (hlam : lam₅ ≠ lam₆) (hv₅_ne : v₅ ≠ 0) (τ : ℝ) :
+    ¬ HasDerivAt (fun s : ℝ ↦ Real.exp (lam₆ * s) • v₅)
+      (Λ *ᵥ (Real.exp (lam₆ * τ) • v₅)) τ := by
+  intro hderiv
+  have hexp : HasDerivAt (fun s : ℝ ↦ Real.exp (lam₆ * s)) (Real.exp (lam₆ * τ) * lam₆) τ :=
+    (Real.hasDerivAt_exp (lam₆ * τ)).comp τ (hasDerivAt_mul_const_left lam₆ τ)
+  have huniq := (hexp.smul_const v₅).unique hderiv
+  rw [Matrix.mulVec_smul, hv₅, smul_smul] at huniq
+  have hzero : (Real.exp (lam₆ * τ) * (lam₆ - lam₅)) • v₅ = 0 := by
+    rw [mul_sub, sub_smul, huniq, sub_self]
+  rcases smul_eq_zero.mp hzero with hc | hv
+  · exact hlam.symm (sub_eq_zero.mp ((mul_eq_zero.mp hc).resolve_left (Real.exp_pos _).ne'))
+  · exact hv₅_ne hv
+
+/-- **Counterexample #2 (Eq. (45f), line 508)**:
+On a concrete `6 × 6` Case 2 LTI matrix `Λ` with `λ₅ = -1`, `λ₆ = 1`, `v₅ = e₄`, `v₆ = e₅`,
 the literal source formula `τ ↦ Real.exp (λ₆ * τ) • v₅` fails BOTH `HasDerivAt η₆ (Λ *ᵥ η₆ τ) τ`
 (at every `τ`) and `η₆ 0 = v₆` (breaking `[η₁(0), ..., η₆(0)] = Vbar`). -/
 theorem counterexample_cr3bp_eta6_typo :
@@ -786,7 +868,7 @@ theorem counterexample_cr3bp_eta6_typo :
   · have h4 := congrFun h0 4
     simp [η₆SourceTypo, v₅, v₆] at h4
 
-/-- **Every repaired Case-2 LTI mode `cr3bpUnstableEta` solves `z' = Λ *ᵥ z`**. -/
+/-- **Every repaired Case 2 LTI mode `cr3bpUnstableEta` solves `z' = Λ *ᵥ z`**. -/
 theorem hasDerivAt_cr3bpUnstableEta
     {Λ : Matrix (Fin 6) (Fin 6) ℝ} {v₁ v₂ vR₁ vI₁ v₅ v₆ : Fin 6 → ℝ} {ω₁ lam₅ lam₆ : ℝ}
     (hv₁ : Λ *ᵥ v₁ = 0) (hv₂ : Λ *ᵥ v₂ = v₁)
@@ -806,15 +888,15 @@ theorem hasDerivAt_cr3bpUnstableEta
   · exact hasDerivAt_exp_smul_vec hv₆ τ
 
 /-- At `τ = 0`, the columns of the repaired `cr3bpUnstableEta` coincide with `cr3bpUnstableVbar`
-(`\label{Vbar_ex2}`). -/
+(Eq. (46)). -/
 @[simp] theorem cr3bpUnstableEta_zero_eq_Vbar
     (v₁ v₂ vR₁ vI₁ v₅ v₆ : Fin 6 → ℝ) (ω₁ lam₅ lam₆ : ℝ) (i : Fin 6) :
     cr3bpUnstableEta v₁ v₂ vR₁ vI₁ v₅ v₆ ω₁ lam₅ lam₆ i 0 =
       (cr3bpUnstableVbar v₁ v₂ vR₁ vI₁ v₅ v₆).col i := by
   fin_cases i <;> ext j <;> simp [cr3bpUnstableEta, cr3bpUnstableVbar]
 
-/-- **Case-2 LTV fundamental modal ODE (`Eqs. \label{CR3BP_dxsol2}`, `\label{PsiEx2p1}`)**:
-under `P'(τ) = A(τ) P(τ) - P(τ) Λ` with invertible `P(τ)`, each Case-2 modal solution
+/-- **Case 2 LTV fundamental modal ODE (Eqs. (38), (44))**:
+under `P'(τ) = A(τ) P(τ) - P(τ) Λ` with invertible `P(τ)`, each Case 2 modal solution
 `ψ_i(τ) = P(τ) η_i(τ)` solves the linearized CR3BP LTV ODE `ψ_i'(τ) = A(τ) ψ_i(τ)`. -/
 theorem hasDerivAt_cr3bpUnstableMode
     {A P : ℝ → Matrix (Fin 6) (Fin 6) ℝ} {Λ : Matrix (Fin 6) (Fin 6) ℝ} {τ : ℝ}
@@ -828,8 +910,8 @@ theorem hasDerivAt_cr3bpUnstableMode
   have heta := hasDerivAt_cr3bpUnstableEta hv₁ hv₂ hR₁ hI₁ hv₅ hv₆ i τ
   exact (hasDerivAt_lf_transform_iff hP_unit hP heta.differentiableAt).mpr heta
 
-/-- **Case-2 LTV modal superposition ODE (`Eq. \label{CR3BP_dxsol2}`)**: any linear combination
-`δx(τ) = ∑ i, c i • ψ_i(τ)` of Case-2 CR3BP modes solves `δx'(τ) = A(τ) δx(τ)`. -/
+/-- **Case 2 LTV modal superposition ODE (Eq. (44a))**: any linear combination
+`δx(τ) = ∑ i, c i • ψ_i(τ)` of Case 2 CR3BP modes solves `δx'(τ) = A(τ) δx(τ)`. -/
 theorem hasDerivAt_cr3bpUnstable_modal_sum
     {A P : ℝ → Matrix (Fin 6) (Fin 6) ℝ} {Λ : Matrix (Fin 6) (Fin 6) ℝ} {τ : ℝ}
     (hP : HasDerivAt P (A τ * P τ - P τ * Λ) τ) (hP_unit : IsUnit (P τ))
@@ -846,7 +928,7 @@ theorem hasDerivAt_cr3bpUnstable_modal_sum
   rw [Matrix.mulVec_sum]
   exact Finset.sum_congr rfl fun i _ ↦ (Matrix.mulVec_smul _ _ _).symm
 
-/-- **Case-2 modal constants inversion formula**:
+/-- **Case 2 modal constants inversion formula**:
 when `P 0 = 1` and `IsUnit Vbar`, `∑ i, c i • ψ_i(0) = δx₀ ↔ c = Vbar⁻¹ *ᵥ δx₀`. -/
 theorem cr3bpUnstable_initial_condition_iff
     {P : ℝ → Matrix (Fin 6) (Fin 6) ℝ} (hP0 : P 0 = 1)
@@ -1038,6 +1120,25 @@ def cr3bpWitnessJ : Matrix (Fin 6) (Fin 6) ℝ :=
     else if i.1 = 1 ∧ j.1 = 0 then 1
     else 0
 
+/-- Unfolded formula for `cr3bpWitnessRot`. -/
+theorem cr3bpWitnessRot_def (τ : ℝ) :
+    cr3bpWitnessRot τ =
+      Matrix.of fun i j ↦
+        if i.1 = 0 ∧ j.1 = 0 then Real.cos τ
+        else if i.1 = 0 ∧ j.1 = 1 then -Real.sin τ
+        else if i.1 = 1 ∧ j.1 = 0 then Real.sin τ
+        else if i.1 = 1 ∧ j.1 = 1 then Real.cos τ
+        else if i = j then 1
+        else 0 := by rfl
+
+/-- Unfolded formula for `cr3bpWitnessJ`. -/
+theorem cr3bpWitnessJ_def :
+    cr3bpWitnessJ =
+      Matrix.of fun i j ↦
+        if i.1 = 0 ∧ j.1 = 1 then -1
+        else if i.1 = 1 ∧ j.1 = 0 then 1
+        else 0 := by rfl
+
 private lemma cr3bpWitnessRot_periodic :
     Function.Periodic cr3bpWitnessRot (2 * Real.pi) := fun τ ↦ by
   ext i j
@@ -1092,7 +1193,7 @@ private lemma hasDerivAt_cr3bpWitnessRot (τ : ℝ) :
     | exact (hasDerivAt_const τ (0 : ℝ)).congr_deriv (by ring)
     | exact hasDerivAt_const τ (1 : ℝ)
 
-/-- `6 × 6` Case-1 LTI modal generator with frequencies `ω₁ = 1`, `ω₂ = 2`. -/
+/-- `6 × 6` Case 1 LTI modal generator with frequencies `ω₁ = 1`, `ω₂ = 2`. -/
 def cr3bpWitnessStableLambda : Matrix (Fin 6) (Fin 6) ℝ :=
   Matrix.of fun i j ↦
     if i = 0 ∧ j = 1 then 1
@@ -1102,7 +1203,7 @@ def cr3bpWitnessStableLambda : Matrix (Fin 6) (Fin 6) ℝ :=
     else if i = 5 ∧ j = 4 then -2
     else 0
 
-/-- `6 × 6` Case-2 LTI modal generator with `ω₁ = 1`, `λ₅ = -1`, `λ₆ = 1`. -/
+/-- `6 × 6` Case 2 LTI modal generator with `ω₁ = 1`, `λ₅ = -1`, `λ₆ = 1`. -/
 def cr3bpWitnessUnstableLambda : Matrix (Fin 6) (Fin 6) ℝ :=
   Matrix.of fun i j ↦
     if i = 0 ∧ j = 1 then 1
@@ -1112,15 +1213,49 @@ def cr3bpWitnessUnstableLambda : Matrix (Fin 6) (Fin 6) ℝ :=
     else if i = 5 ∧ j = 5 then 1
     else 0
 
-/-- `6 × 6` `2π`-periodic LTV state matrix `(J P + P Λ_stable) P⁻¹` for the Case-1 witness. -/
+/-- `6 × 6` `2π`-periodic LTV state matrix `(J P + P Λ_stable) P⁻¹` for the Case 1 witness. -/
 noncomputable def cr3bpWitnessStableA (s : ℝ) : Matrix (Fin 6) (Fin 6) ℝ :=
   (cr3bpWitnessJ * cr3bpWitnessRot s + cr3bpWitnessRot s * cr3bpWitnessStableLambda) *
     cr3bpWitnessRot (-s)
 
-/-- `6 × 6` `2π`-periodic LTV state matrix `(J P + P Λ_unstable) P⁻¹` for the Case-2 witness. -/
+/-- `6 × 6` `2π`-periodic LTV state matrix `(J P + P Λ_unstable) P⁻¹` for the Case 2 witness. -/
 noncomputable def cr3bpWitnessUnstableA (s : ℝ) : Matrix (Fin 6) (Fin 6) ℝ :=
   (cr3bpWitnessJ * cr3bpWitnessRot s + cr3bpWitnessRot s * cr3bpWitnessUnstableLambda) *
     cr3bpWitnessRot (-s)
+
+/-- Unfolded formula for `cr3bpWitnessStableLambda`. -/
+theorem cr3bpWitnessStableLambda_def :
+    cr3bpWitnessStableLambda =
+      Matrix.of fun i j ↦
+        if i = 0 ∧ j = 1 then 1
+        else if i = 2 ∧ j = 3 then 1
+        else if i = 3 ∧ j = 2 then -1
+        else if i = 4 ∧ j = 5 then 2
+        else if i = 5 ∧ j = 4 then -2
+        else 0 := by rfl
+
+/-- Unfolded formula for `cr3bpWitnessUnstableLambda`. -/
+theorem cr3bpWitnessUnstableLambda_def :
+    cr3bpWitnessUnstableLambda =
+      Matrix.of fun i j ↦
+        if i = 0 ∧ j = 1 then 1
+        else if i = 2 ∧ j = 3 then 1
+        else if i = 3 ∧ j = 2 then -1
+        else if i = 4 ∧ j = 4 then -1
+        else if i = 5 ∧ j = 5 then 1
+        else 0 := by rfl
+
+/-- Unfolded formula for `cr3bpWitnessStableA`. -/
+theorem cr3bpWitnessStableA_def (s : ℝ) :
+    cr3bpWitnessStableA s =
+      (cr3bpWitnessJ * cr3bpWitnessRot s + cr3bpWitnessRot s * cr3bpWitnessStableLambda) *
+        cr3bpWitnessRot (-s) := by rfl
+
+/-- Unfolded formula for `cr3bpWitnessUnstableA`. -/
+theorem cr3bpWitnessUnstableA_def (s : ℝ) :
+    cr3bpWitnessUnstableA s =
+      (cr3bpWitnessJ * cr3bpWitnessRot s + cr3bpWitnessRot s * cr3bpWitnessUnstableLambda) *
+        cr3bpWitnessRot (-s) := by rfl
 
 private lemma hasDerivAt_cr3bpWitnessRot_stable (τ : ℝ) :
     HasDerivAt cr3bpWitnessRot
@@ -1196,7 +1331,7 @@ private lemma cr3bpWitness_unstable_bounded :
     (Pi.single 3 1) (Pi.single 4 1) (Pi.single 5 1) 1 (-1) 1 (by norm_num)
     (c := ![1, 0, 1, 0, 1, 0]) (by simp) (by simp)
 
-/-- Concrete `6 × 6` Case-1 (stable) witness with a non-constant `2π`-periodic LF factor
+/-- Concrete `6 × 6` Case 1 (stable) witness with a non-constant `2π`-periodic LF factor
 `P(τ)` (`P (π / 2) ≠ 1`), realizing two trivial modes plus four center modes with frequencies
 `ω₁ = 1`, `ω₂ = 2`, verifying `HasDerivAt` for every `η_i`, the LTV modal superposition ODE,
 invertibility of `cr3bpStableVbar`, and uniform boundedness when `c 1 = 0`. -/
@@ -1245,7 +1380,7 @@ theorem cr3bpStable_fin6_witness :
       (isUnit_cr3bpWitnessRot τ) hv₁ hv₂ hR₁ hI₁ hR₂ hI₂ (![1, 0, 1, 0, 1, 0] : Fin 6 → ℝ),
     cr3bpWitness_stable_bounded⟩
 
-/-- Concrete `6 × 6` Case-2 (unstable) witness with a non-constant `2π`-periodic LF factor
+/-- Concrete `6 × 6` Case 2 (unstable) witness with a non-constant `2π`-periodic LF factor
 `P(τ)` (`P (π / 2) ≠ 1`), realizing two trivial modes, two center modes (`ω₁ = 1`), one stable
 mode (`λ₅ = -1`), and one unstable mode (`λ₆ = 1`), witnessing `HasDerivAt` for every `η_i`, the
 LTV modal superposition ODE, `atTop` blow-up when `c 5 = 1 ≠ 0`, and uniform boundedness on

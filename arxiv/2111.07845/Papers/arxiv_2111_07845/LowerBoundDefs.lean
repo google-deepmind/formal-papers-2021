@@ -47,10 +47,10 @@ and pendant degree-2 path characterizations.
 ## Source correspondence
 
 * Subsection "Resolving sets and zero forcing sets on trees" (`main.tex` lines 263–279 of
-  `arXiv:2111.07845v1`): definitions of terminal vertex, major vertex, terminal vertex of a major
+  `arXiv:2111.07845v2`): definitions of terminal vertex, major vertex, terminal vertex of a major
   vertex, terminal degree, exterior/interior major and degree-2 vertices, `σ(G)`, `ex(G)`, and
   `L(G)`.
-* Definition `` (`main.tex` lines 368–370 of `arXiv:2111.07845v1`): recall of
+* Definition `` (`main.tex` lines 368–370 of `arXiv:2111.07845v2`): recall of
   `L(G)` on general graphs (`1` on path graphs `P_n` with `n ≥ 1`, and `σ(G) - ex(G)` otherwise).
 
 ## Formalization Notes

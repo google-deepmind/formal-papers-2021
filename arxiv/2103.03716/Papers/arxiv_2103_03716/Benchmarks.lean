@@ -18,9 +18,10 @@ public import Papers.arxiv_2103_03716.Core
 public import Papers.arxiv_2103_03716.Defs
 public import Papers.arxiv_2103_03716.Discrete
 public import Papers.arxiv_2103_03716.Ensemble
-public import Papers.arxiv_2103_03716.SurfacesAndBounds
 public import TauCeti.Probability.Distributions.TruncatedNormal.Basic
 public import TauCeti.Probability.Distributions.Uniform.Basic
+
+import Papers.arxiv_2103_03716.SurfacesAndBounds
 
 /-!
 # Multi-Objective Robustness, Ensemble LCB, and Optimum Shift (`arXiv:2103.03716v2`)
@@ -33,7 +34,7 @@ process optimization* (`arXiv:2103.03716v2`).
 
 ## Main declarations
 
-All declarations reside inside `namespace Papers.«arxiv-2103.03716»`:
+All declarations reside inside `namespace Papers.arxiv_2103_03716`:
 
 - **Multi-objective robustness and scalarization (`Section III.B`, `SI S.1.D`)**:
   - `outputStd`: standard deviation $\sigma[f(\widetilde{\bm{x}})] = \mathrm{Var}[f]^{1/2}$ (with
@@ -50,8 +51,16 @@ All declarations reside inside `namespace Papers.«arxiv-2103.03716»`:
     `witnessEnsemble2D_lcb` at $z = 1.96$, and false-satisfaction witness
     `exists_expectation_gt_threshold_lcb_le` demonstrating why optimizing $\mathbb{E}[\mathrm{Area}]
     > \tau$ alone admits false-positive candidates rejected by the $95\%$ LCB constraint.
-  - `hplcHierarchicalScore`: two-objective hierarchical merit for minimizing output variability
-    $\sigma[f]$ subject to a primary threshold $\mathbb{E}[f] > \tau$ (or LCB threshold).
+  - `IsHierarchicalTwoObjective`: abstract hierarchical two-objective scalarization specification
+    formalizing the exact two-objective hierarchy stated in `applications.tex:53–59` (primary
+    constraint $\mu > \tau$, secondary minimization of $\sigma$ on the feasible region) without
+    inventing a closed-form formula for the externally cited *Chimera* scalarizer
+    (`Hase:2018_chimera`), whose formula is absent from the compiled `.source/` LaTeX; together
+    with `IsHierarchicalTwoObjective.lcb_feasible_dominates` and
+    `IsHierarchicalTwoObjective.feasible_min_std`.
+  - `hplcHierarchicalScore` and `hplcHierarchicalScore_isHierarchical`: explicit piecewise-linear
+    witness satisfying `IsHierarchicalTwoObjective` for minimizing output variability $\sigma[f]$
+    subject to a primary threshold $\mathbb{E}[f] > \tau$ (or LCB threshold).
   - `isProbabilityMeasure_truncatedNormal_Ici_zero` and `truncatedNormal_Ici_zero_Iio_zero`:
     normalization and physical nonnegativity of zero-truncated normal input noise.
 - **Non-robust vs. robust optimum shift witnesses (`Fig. 2`, `Surfaces`)**:
@@ -62,13 +71,15 @@ All declarations reside inside `namespace Papers.«arxiv-2103.03716»`:
 
 ## Source correspondence
 
-- `methods.tex:36–43` (`\label{fig:toy_example}`): `outputStd`, `meanStdWeightedObj`,
+- `methods.tex:36–43` (Figure 2): `outputStd`, `meanStdWeightedObj`,
   `exists_robust_optimum_shift`, `exists_robust_optimum_shift_meanStd`.
 - `applications.tex:47–59`: `ensembleLCB`, `ensembleLCB_le_golemExpectation`,
   `ensembleLCB_gt_threshold_implies_expectation_gt`, `exists_expectation_gt_threshold_lcb_le`,
-  `hplcHierarchicalScore`, `witnessEnsemble2D_lcb`,
+  `IsHierarchicalTwoObjective`, `IsHierarchicalTwoObjective.lcb_feasible_dominates`,
+  `IsHierarchicalTwoObjective.feasible_min_std`, `hplcHierarchicalScore`,
+  `hplcHierarchicalScore_isHierarchical`, `witnessEnsemble2D_lcb`,
   `isProbabilityMeasure_truncatedNormal_Ici_zero`, `truncatedNormal_Ici_zero_Iio_zero`.
-- `supplementary.tex:177–188` (`\label{section:si_multiobj}`): `outputStd`, `meanStdWeightedObj`.
+- `supplementary.tex:177–188` (SI Section S.1.D): `outputStd`, `meanStdWeightedObj`.
 -/
 
 public section
@@ -138,7 +149,8 @@ theorem outputStd_categoricalTree_pi {D C : ℕ} (T : CategoricalTree D C)
 
 /-- Weighted-sum multi-objective robust merit
 $g_{w_1, w_2}(\bm{x}) = w_1 \mathbb{E}_\mu[f] + w_2 \sigma_\mu[f]$. -/
-@[expose] noncomputable def meanStdWeightedObj (w₁ w₂ : ℝ) (f : E → ℝ) (μ : Measure E) : ℝ :=
+@[expose] noncomputable def meanStdWeightedObj (w₁ w₂ : ℝ) (f : E → ℝ)
+    (μ : Measure E) : ℝ :=
   w₁ * (∫ x, f x ∂μ) + w₂ * outputStd f μ
 
 lemma meanStdWeightedObj_def (w₁ w₂ : ℝ) (f : E → ℝ) (μ : Measure E) :
@@ -147,9 +159,10 @@ lemma meanStdWeightedObj_def (w₁ w₂ : ℝ) (f : E → ℝ) (μ : Measure E) 
 /-- Pareto dominance compatibility for nonnegative weights: if point $x_1$ has both no greater
 expectation and no greater standard deviation than $x_2$, then it achieves no greater weighted-sum
 scalarized merit for all $w_1, w_2 \ge 0$. -/
-theorem meanStdWeightedObj_le_of_dominates {w₁ w₂ : ℝ} (hw₁ : 0 ≤ w₁) (hw₂ : 0 ≤ w₂)
-    {f : E → ℝ} {μ₁ μ₂ : Measure E}
-    (hmean : ∫ x, f x ∂μ₁ ≤ ∫ x, f x ∂μ₂) (hstd : outputStd f μ₁ ≤ outputStd f μ₂) :
+theorem meanStdWeightedObj_le_of_dominates {w₁ w₂ : ℝ} (hw₁ : 0 ≤ w₁)
+    (hw₂ : 0 ≤ w₂) {f : E → ℝ} {μ₁ μ₂ : Measure E}
+    (hmean : ∫ x, f x ∂μ₁ ≤ ∫ x, f x ∂μ₂)
+    (hstd : outputStd f μ₁ ≤ outputStd f μ₂) :
     meanStdWeightedObj w₁ w₂ f μ₁ ≤ meanStdWeightedObj w₁ w₂ f μ₂ := by
   rw [meanStdWeightedObj_def, meanStdWeightedObj_def]
   gcongr
@@ -206,21 +219,20 @@ theorem witnessEnsemble2D_lcb :
   norm_num
 
 /-- **False-satisfaction witness under epistemic uncertainty (`applications.tex:59`)**: there
-exists a concrete tree ensemble $E$ and threshold $\tau = 1000$ such that
-$\mathbb{E}[E(\widetilde{\bm{x}})] > 1000$ (so the naive mean constraint appears satisfied), yet
-the $95\%$ lower confidence bound satisfies $\mathrm{LCB}_{1.96}(E, \nu) \le 1000$ because the
-across-tree epistemic spread exceeds the margin above $\tau$. -/
+exists a concrete 1D tree ensemble $E$ under `TauCeti.Probability.uniformMeasure 0 1` noise and
+threshold $\tau = 1000$ such that $\mathbb{E}[E(\widetilde{\bm{x}})] > 1000$ (so the naive mean
+constraint appears satisfied), yet the $95\%$ lower confidence bound satisfies
+$\mathrm{LCB}_{1.96}(E, \nu) \le 1000$ because the across-tree epistemic spread exceeds the
+margin above $\tau$. -/
 theorem exists_expectation_gt_threshold_lcb_le :
-    ∃ (D : ℕ) (E : TreeEnsemble D) (ν : Fin D → Measure ℝ),
-      (∀ d, IsProbabilityMeasure (ν d)) ∧
+    ∃ (E : TreeEnsemble 1),
+      let ν : Fin 1 → Measure ℝ := fun _ ↦ TauCeti.Probability.uniformMeasure 0 1
       (1000 : ℝ) < E.golemExpectation ν ∧
       ensembleLCB (196 / 100) E ν ≤ 1000 := by
   let E : TreeEnsemble 1 :=
     { size := 2
       trees := ![.leaf 900, .leaf 1102] }
   let ν : Fin 1 → Measure ℝ := fun _ ↦ TauCeti.Probability.uniformMeasure 0 1
-  have hprob : ∀ d, IsProbabilityMeasure (ν d) :=
-    fun _ ↦ TauCeti.Probability.isProbabilityMeasure_uniformMeasure_zero_one
   have hleaf : ∀ c : ℝ, (RegressionTree.leaf c : RegressionTree 1).golemExpectation ν = c := by
     intro c
     rw [RegressionTree.golemExpectation_eq_golemExpectationIn,
@@ -236,18 +248,84 @@ theorem exists_expectation_gt_threshold_lcb_le :
     simp only [E, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, hleaf]
     norm_num
-  refine ⟨1, E, ν, hprob, ?_, ?_⟩
+  refine ⟨E, ?_, ?_⟩
   · rw [hexp]; norm_num
   · rw [ensembleLCB_def, hexp, hvar]
     have hsqrt : Real.sqrt (10201 : ℝ) = 101 := by
       rw [show (10201 : ℝ) = 101 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
     rw [hsqrt]; norm_num
 
-/-- Two-objective hierarchical merit for the noisy HPLC protocol optimization
-(`applications.tex:47–59`): given primary expectation lower bound $\tau = 1000$ and variance
-upper bound $M > 0$ (measuring $\sigma[f]$), points satisfying the primary goal strictly dominate
-points violating it (receiving penalty $M + (\tau - \mu)$), while feasible points are ranked by
-their output standard deviation $\sigma$. -/
+/-- Abstract hierarchical two-objective scalarization specification modeling the Chimera
+two-objective hierarchy stated in `applications.tex:53–59`:
+1. Any feasible point ($\mu_1 > \tau$) with output standard deviation $0 \le \sigma_1 \le M$
+   strictly outperforms every infeasible point ($\mu_2 \le \tau$, $\sigma_2 \ge 0$), up to
+   strictness at the boundary $(\sigma_1, \mu_2, \sigma_2) = (M, \tau, 0)$.
+2. Among feasible points ($\mu_1, \mu_2 > \tau$ with $\sigma_1, \sigma_2 \ge 0$), minimizing
+   the scalarization $S(\mu, \sigma)$ is equivalent to minimizing the secondary variability
+   objective $\sigma$.
+
+Because Chimera's explicit closed-form formula (`Hase:2018_chimera`) is external and absent from
+the compiled `.source/` LaTeX, this specification captures the exact two-objective hierarchy
+stated in `applications.tex:53–59` without inventing a formula for Chimera. -/
+structure IsHierarchicalTwoObjective (S : ℝ → ℝ → ℝ) (τ M : ℝ) : Prop where
+  /-- Feasible candidates ($\mu_1 > \tau$, $0 \le \sigma_1 \le M$) strictly dominate infeasible
+  candidates ($\mu_2 \le \tau$, $\sigma_2 \ge 0$), modulo strictness on the boundary. -/
+  feasible_lt_infeasible :
+    ∀ {μ₁ μ₂ σ₁ σ₂ : ℝ}, τ < μ₁ → μ₂ ≤ τ → 0 ≤ σ₁ →
+      σ₁ ≤ M → 0 ≤ σ₂ → (σ₁ < M ∨ μ₂ < τ ∨ 0 < σ₂) →
+      S μ₁ σ₁ < S μ₂ σ₂
+  /-- On the feasible region ($\mu_1, \mu_2 > \tau$ with $\sigma_1, \sigma_2 \ge 0$), the
+  scalarization order agrees with the secondary variability objective $\sigma$. -/
+  feasible_le_iff :
+    ∀ {μ₁ μ₂ σ₁ σ₂ : ℝ}, τ < μ₁ → τ < μ₂ → 0 ≤ σ₁ →
+      0 ≤ σ₂ → (S μ₁ σ₁ ≤ S μ₂ σ₂ ↔ σ₁ ≤ σ₂)
+
+/-- For any scalarizer `S` satisfying `IsHierarchicalTwoObjective S τ M` (representing any
+compliant hierarchical scalarizer such as Chimera in `applications.tex:53–59`) and any
+continuous tree ensembles `E₁, E₂` under input coordinate laws `ν₁, ν₂` with $z \ge 0$,
+every LCB-feasible candidate ($\mathrm{LCB}_z(E_1, \nu_1) > \tau$ with $\sigma_1 \le M$) strictly
+improves on every LCB-infeasible candidate ($\mathrm{LCB}_z(E_2, \nu_2) \le \tau$), and
+automatically satisfies the primary expectation threshold
+$\mathbb{E}[E_1(\widetilde{\bm{x}})] > \tau$. -/
+theorem IsHierarchicalTwoObjective.lcb_feasible_dominates
+    {S : ℝ → ℝ → ℝ} {τ M : ℝ} (hS : IsHierarchicalTwoObjective S τ M)
+    {D₁ D₂ : ℕ} {z : ℝ} (hz : 0 ≤ z)
+    {E₁ : TreeEnsemble D₁} {E₂ : TreeEnsemble D₂}
+    {ν₁ : Fin D₁ → Measure ℝ} {ν₂ : Fin D₂ → Measure ℝ}
+    (hfeas : τ < ensembleLCB z E₁ ν₁) (hinfeas : ensembleLCB z E₂ ν₂ ≤ τ)
+    (hσ₁ : outputStd E₁.eval (Measure.pi ν₁) ≤ M)
+    (hstrict : outputStd E₁.eval (Measure.pi ν₁) < M ∨
+      ensembleLCB z E₂ ν₂ < τ ∨ 0 < outputStd E₂.eval (Measure.pi ν₂)) :
+    S (ensembleLCB z E₁ ν₁) (outputStd E₁.eval (Measure.pi ν₁)) <
+        S (ensembleLCB z E₂ ν₂) (outputStd E₂.eval (Measure.pi ν₂)) ∧
+      τ < E₁.golemExpectation ν₁ :=
+  ⟨hS.feasible_lt_infeasible hfeas hinfeas (outputStd_nonneg _ _) hσ₁
+      (outputStd_nonneg _ _) hstrict,
+    ensembleLCB_gt_threshold_implies_expectation_gt hz hfeas⟩
+
+/-- For any scalarizer `S` satisfying `IsHierarchicalTwoObjective S τ M`
+(`applications.tex:53–59`), among LCB-feasible candidates ($\mathrm{LCB}_z(E, \nu) > \tau$),
+minimizing `S (ensembleLCB z E ν) (outputStd E.eval (Measure.pi ν))` is equivalent to minimizing
+the output standard deviation `outputStd E.eval (Measure.pi ν)`. -/
+theorem IsHierarchicalTwoObjective.feasible_min_std
+    {S : ℝ → ℝ → ℝ} {τ M : ℝ} (hS : IsHierarchicalTwoObjective S τ M)
+    {D₁ D₂ : ℕ} {z : ℝ}
+    {E₁ : TreeEnsemble D₁} {E₂ : TreeEnsemble D₂}
+    {ν₁ : Fin D₁ → Measure ℝ} {ν₂ : Fin D₂ → Measure ℝ}
+    (hfeas₁ : τ < ensembleLCB z E₁ ν₁) (hfeas₂ : τ < ensembleLCB z E₂ ν₂) :
+    S (ensembleLCB z E₁ ν₁) (outputStd E₁.eval (Measure.pi ν₁)) ≤
+        S (ensembleLCB z E₂ ν₂) (outputStd E₂.eval (Measure.pi ν₂)) ↔
+      outputStd E₁.eval (Measure.pi ν₁) ≤ outputStd E₂.eval (Measure.pi ν₂) :=
+  hS.feasible_le_iff hfeas₁ hfeas₂ (outputStd_nonneg _ _) (outputStd_nonneg _ _)
+
+/-- Explicit piecewise-linear witness satisfying the hierarchical two-objective specification
+`IsHierarchicalTwoObjective` for noisy HPLC protocol optimization (`applications.tex:53–59`).
+Because the source paper's *Chimera* scalarizing function (`Hase:2018_chimera`) is cited
+externally and its closed-form formula is absent from the compiled `.source/` LaTeX,
+`IsHierarchicalTwoObjective` captures the exact two-objective hierarchy stated in
+`applications.tex:53–59` abstractly, while `hplcHierarchicalScore τ M μ σ` gives a concrete
+piecewise-linear witness: points satisfying the primary goal $\mu > \tau$ are scored by $\sigma$,
+whereas points violating it ($\mu \le \tau$) receive penalty $M + (\tau - \mu) + \sigma$. -/
 @[expose] noncomputable def hplcHierarchicalScore (τ M μ σ : ℝ) : ℝ :=
   if τ < μ then σ else M + (τ - μ) + σ
 
@@ -266,6 +344,17 @@ theorem hplcHierarchicalScore_feasible_lt_infeasible {τ M μ₁ μ₂ σ₁ σ�
     ite_eq_left_iff.mpr (fun h ↦ absurd hfeas h),
     ite_eq_right_iff.mpr (fun h ↦ absurd h (not_lt.mpr hinfeas))]
   rcases hstrict with h | h | h <;> linarith
+
+/-- The explicit piecewise-linear score `hplcHierarchicalScore τ M` is a witness satisfying the
+abstract hierarchical two-objective specification `IsHierarchicalTwoObjective`. -/
+theorem hplcHierarchicalScore_isHierarchical (τ M : ℝ) :
+    IsHierarchicalTwoObjective (hplcHierarchicalScore τ M) τ M where
+  feasible_lt_infeasible hfeas hinfeas _ hσ₁ hσ₂ hstrict :=
+    hplcHierarchicalScore_feasible_lt_infeasible hfeas hinfeas hσ₁ hσ₂ hstrict
+  feasible_le_iff hfeas₁ hfeas₂ _ _ := by
+    rw [hplcHierarchicalScore_def, hplcHierarchicalScore_def,
+      ite_eq_left_iff.mpr (fun h ↦ absurd hfeas₁ h),
+      ite_eq_left_iff.mpr (fun h ↦ absurd hfeas₂ h)]
 
 /-- Truncated normal noise truncated to $[0, \infty)$ is a genuine probability measure whenever
 the variance $v \ne 0$. -/
@@ -323,7 +412,8 @@ theorem exists_robust_optimum_shift :
         (TauCeti.Probability.uniformMeasure (-1) 1).map (a + ·) =
           TauCeti.Probability.uniformMeasure (a - 1) (a + 1) := by
       intro a
-      rw [← TauCeti.Probability.map_uniformMeasure_affine (a := (-1 : ℝ)) (b := 1) (by norm_num),
+      rw [← TauCeti.Probability.map_uniformMeasure_affine (a := (-1 : ℝ)) (b := 1)
+            (by norm_num),
         Measure.map_map (f := fun x : ℝ ↦ -1 + (1 - -1) * x) (g := fun t : ℝ ↦ a + t)
           (by fun_prop) (by fun_prop)]
       have hcomp :
@@ -372,7 +462,8 @@ nonnegative weights $w_1 > 0$ and $w_2 \ge 0$, the 1D regression tree `T` above 
 zero-noise merit at $x_1 = 0$, whereas under uniform noise $\mathrm{Uniform}(-1, 1)$ both the
 expectation and the output standard deviation are strictly smaller at the broad minimum $x_2 = 5$
 ($\sigma(5) = 0 < \sigma(0)$), so `meanStdWeightedObj w₁ w₂` strictly favors $x_2 = 5$. -/
-theorem exists_robust_optimum_shift_meanStd {w₁ w₂ : ℝ} (hw₁ : 0 < w₁) (hw₂ : 0 ≤ w₂) :
+theorem exists_robust_optimum_shift_meanStd {w₁ w₂ : ℝ} (hw₁ : 0 < w₁)
+    (hw₂ : 0 ≤ w₂) :
     ∃ (T : RegressionTree 1) (x₁ x₂ : Fin 1 → ℝ),
       meanStdWeightedObj w₁ w₂ (fun δ ↦ T.eval (x₁ + δ)) (Measure.dirac 0) <
         meanStdWeightedObj w₁ w₂ (fun δ ↦ T.eval (x₂ + δ)) (Measure.dirac 0) ∧
@@ -407,7 +498,8 @@ theorem exists_robust_optimum_shift_meanStd {w₁ w₂ : ℝ} (hw₁ : 0 < w₁)
       norm_num
     rw [he1, he2]; nlinarith
   have hae_x2 : ∀ᵐ δ ∂(Measure.pi η), T.eval (x₂ + δ) = 1 := by
-    have hcoord : ∀ᵐ t ∂TauCeti.Probability.uniformMeasure (-1 : ℝ) 1, t ∈ Ioc (-1 : ℝ) 1 :=
+    have hcoord :
+        ∀ᵐ t ∂TauCeti.Probability.uniformMeasure (-1 : ℝ) 1, t ∈ Ioc (-1 : ℝ) 1 :=
       TauCeti.Probability.ae_mem_Ioc_uniformMeasure
     have hnull : (Measure.pi η) {δ : Fin 1 → ℝ | ¬ (δ 0 ∈ Ioc (-1 : ℝ) 1)} = 0 := by
       have hset : {δ : Fin 1 → ℝ | ¬ (δ 0 ∈ Ioc (-1 : ℝ) 1)} =

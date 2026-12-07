@@ -21,7 +21,7 @@ import Papers.arxiv_2105_00355.SemigroupHeat
 
 Formalization of Sections 5.2 ("Function spaces"), 5.3 ("Towards Helmholtz–Leray type
 decompositions"), and Figure 3 of Nelson Faustino, *On fractional semidiscrete Dirac operators of
-Lévy-Leblond type* (`arXiv:2105.00355v1`), under standard Lean axioms:
+Lévy-Leblond type* (`arXiv:2105.00355v2`), under standard Lean axioms:
 
 * Canonical weighted lattice spaces `LpLattice` ($\ell_q(h\mathbb{Z}^n; E)$) and Brillouin zone
   spaces `LpBrillouin` ($L_p(Q_h; E)$).

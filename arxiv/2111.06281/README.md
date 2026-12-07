@@ -1,6 +1,8 @@
 # Nonconvex Flexible Sparsity Regularization: Theory and Monotone Numerical Schemes
 
-Lean 4 formalization of the mathematical theory and convergence results in **Sections 2–6** of Daria Ghilli, Dirk A. Lorenz, and Elena Resmerita, *"Nonconvex flexible sparsity regularization: theory and monotone numerical schemes"* (`arXiv:2111.06281v2`, submitted `2021-11-11`, compiled source `Arxiv2.tex`).
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of the mathematical theory and convergence results in **Sections 2–6** of Daria Ghilli, Dirk A. Lorenz, and Elena Resmerita, *"Nonconvex flexible sparsity regularization: theory and monotone numerical schemes"* (`arXiv:2111.06281v1`, submitted `2021-11-11`, compiled source `Arxiv2.tex`).
 
 ## Scope
 
@@ -15,7 +17,7 @@ Lean 4 formalization of the mathematical theory and convergence results in **Sec
 
 ## Formalization Notes
 
-All items below concern the active compiled text of Daria Ghilli, Dirk A. Lorenz, and Elena Resmerita, *"Nonconvex flexible sparsity regularization: theory and monotone numerical schemes"*, `arXiv:2111.06281v2` (`Arxiv2.tex`, submitted `2021-11-11`), strictly before `\end{document}` and excluding commented-out draft passages.
+All items below concern the active compiled text of Daria Ghilli, Dirk A. Lorenz, and Elena Resmerita, *"Nonconvex flexible sparsity regularization: theory and monotone numerical schemes"*, `arXiv:2111.06281v1` (`Arxiv2.tex`, submitted `2021-11-11`), strictly before `\end{document}` and excluding commented-out draft passages.
 
 1. **Proposition 2.1 (`Arxiv2.tex` line 278 — Kadec–Klee property under `(A1)` alone)**:
    - **Note**: The proposition assumes only `(A1)` (nondecreasing, continuous, $\phi_k(0) = 0$, $\lim_{t\to\infty}\phi_k(t) = \infty$), whereas the conclusion $\phi(u^n - u) \to 0$ does not follow when the family $(\phi_k)$ lacks a uniform subadditivity or doubling bound as $k \to \infty$.
@@ -61,7 +63,7 @@ All items below concern the active compiled text of Daria Ghilli, Dirk A. Lorenz
 
 - **Title**: *Nonconvex flexible sparsity regularization: theory and monotone numerical schemes*
 - **Authors / Creators**: Daria Ghilli (LUISS Università di Roma), Dirk A. Lorenz (TU Braunschweig), and Elena Resmerita (University of Klagenfurt)
-- **Source & Version**: [`arXiv:2111.06281`](https://arxiv.org/abs/2111.06281) (`arXiv:2111.06281v2`, arXiv `math.OC`, submitted `2021-11-11`, compiled source `Arxiv2.tex`)
+- **Source & Version**: [`arXiv:2111.06281`](https://arxiv.org/abs/2111.06281) (`arXiv:2111.06281v1`, arXiv `math.OC`, submitted `2021-11-11`, compiled source `Arxiv2.tex`)
 - **Copyright**: Copyright © 2021 Daria Ghilli, Dirk A. Lorenz, and Elena Resmerita (retained under the source license).
 - **License**: Creative Commons Attribution 4.0 International (**CC BY 4.0**) — canonical license summary at <https://creativecommons.org/licenses/by/4.0/> and full legal code at <https://creativecommons.org/licenses/by/4.0/legalcode>.
 - **Disclaimer of Warranties**: Provided without warranties of any kind in accordance with Section 5 of CC BY 4.0.
@@ -70,7 +72,7 @@ All items below concern the active compiled text of Daria Ghilli, Dirk A. Lorenz
 
 ## Module Correspondence
 
-| Source Reference (`Arxiv2.tex`, `arXiv:2111.06281v2`) | Lean Module | Key Declarations |
+| Source Reference (`Arxiv2.tex`, `arXiv:2111.06281v1`) | Lean Module | Key Declarations |
 |:--- |:--- |:--- |
 | Sec. 2 (Props. 2.1, 2.4, 2.5, 2.6, Lem. 2.2, Cor. 2.3, Rems. 1, 2) | [FlexibleRegularization.lean](Papers/arxiv_2111_06281/FlexibleRegularization.lean) | `IsFlexPenaltyA1`–`A3`, `TendstoWeakStarL1`, `kadec_klee_of_concave`, `flexPenalty_sublevel_l1_bound`, `finite_support_of_isTikhonovMin`, `exists_isTikhonovMin`, `exists_subseq_tendsto`, `rpow_hilbert_regularization_witness` |
 | Sec. 3 (Props. 3.1, 3.3, Defs. 3.2, 3.4, Thm. 3.5) | [ConcaveDuality.lean](Papers/arxiv_2111_06281/ConcaveDuality.lean) | `IsConcaveIncreasing`, `majSet`, `iInf_majSet_eq`, `concaveConj`, `concaveConj_concaveConj_eq`, `superdiff`, `fenchel_ineq`, `fenchel_eq_iff_mem_superdiff`, `concaveConj_rpow_pos`, `sqrt_eq_iInf_Ioi` |

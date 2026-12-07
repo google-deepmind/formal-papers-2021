@@ -17,7 +17,7 @@ public import Cslib.Algorithms.Lean.TimeM
 # Time-Instrumented Graph-Span Algorithms (`arXiv:2111.08980`)
 
 This module instruments the algorithms of Section 5 of Banič and Taranenko, *Span of a Graph:
-Keeping the Safety Distance* (`arXiv:2111.08980v3`, DMTCS 25:1, 2023) in the `TimeM ℕ` cost monad
+Keeping the Safety Distance* (`arXiv:2111.08980v5`, DMTCS 25:1, 2023) in the `TimeM ℕ` cost monad
 (`Cslib.Algorithms.Lean.TimeM`), proving that the instrumented `Finset` algorithms return the
 exact same values as `existsSafeWalkAtGivenDistance` and `computeSpan` while executing within
 explicit `O(n^4)` (`≤ 11 * n^4`) and `O(n^5)` (`≤ 16 * n^5`) operation bounds.
@@ -37,7 +37,7 @@ explicit `O(n^4)` (`≤ 11 * n^4`) and `O(n^5)` (`≤ 16 * n^5`) operation bound
 
 ## Source correspondence
 
-Corresponds to `dmtcs-final.tex` (`arXiv:2111.08980v3`):
+Corresponds to `dmtcs-final.tex` (`arXiv:2111.08980v5`):
 - Section 5 (`dmtcs-final.tex`, lines 715–791): complexity proofs for Theorem `thm:algD`
   (lines 756–764) and Theorem `thm:algComputeSpan` (lines 784–790).
 

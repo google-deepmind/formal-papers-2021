@@ -21,7 +21,7 @@ import TauCeti.FieldTheory.Finite.Frobenius
 
 This module formalizes Section 2 ("Preliminaries") of Wenshuo Guo and Fang-Wei Fu,
 *Polynomial-Time Key Recovery Attack on the Lau-Tan Cryptosystem Based on Gabidulin Codes*
-(`arXiv:2112.15466v1`), under standard Lean axioms.
+(`arXiv:2112.15466v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -56,7 +56,7 @@ This module formalizes Section 2 ("Preliminaries") of Wenshuo Guo and Fang-Wei F
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2112.15466v1`, Section 2 `\label{section2}`):
+* `main.tex` (`arXiv:2112.15466v2`, Section 2 `\label{section2}`):
   - Section 2.1 (lines 130–134): basis vectors and normal basis vectors.
   - Definition 1 (lines 137–147) and line 149: Moore matrices and Frobenius powers.
   - Proposition 1 (`\label{proposition5}`, lines 152–165): properties (1)–(4) of Moore matrices.

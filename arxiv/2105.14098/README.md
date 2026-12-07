@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2105.14098v2`
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 **Paper**: Ashkan Javaherian and Ben Cox, *Ray-based inversion accounting for scattering for biomedical ultrasound computed tomography*, *Inverse Problems* 37 (2021), 115003 (`arXiv:2105.14098v2`).  
 **Source**: `RayToWave_v3.tex`  
 **Umbrella Module**: `Papers.arxiv_2105_14098` (`Papers/arxiv_2105_14098.lean`)

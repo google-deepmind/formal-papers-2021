@@ -28,7 +28,7 @@ import Mathlib.Tactic.IntervalCases
 
 This module formalizes the explicit background identities from Sections 2.1--2.2 and the sharp
 rank-$1$ and rank-$2$ action theorems (Propositions 3.1 and 3.2) of Reemon Spector, *"On the
-Smallest Non-trivial Action of $\mathrm{SAut}(F_n)$ for Small $n$"* (`arXiv:2108.13152v1`,
+Smallest Non-trivial Action of $\mathrm{SAut}(F_n)$ for Small $n$"* (`arXiv:2108.13152v2`,
 `main.tex`, lines 46--144), proved under standard Lean axioms:
 
 - **Section 2.1 (``, `main.tex:47-85`)**: explicit generator formula

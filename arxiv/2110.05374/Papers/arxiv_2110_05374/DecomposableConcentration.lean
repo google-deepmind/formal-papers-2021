@@ -32,7 +32,7 @@ Formalizes concentration for forest-decomposable `c`-Lipschitz observables, inte
 sums, Janson's inequality
 (`\label{Janson inequality}` / `\label{eq:janson}`), the `K_3 ⊔ 6 K_1` example, and vertex
 arboricity bounds in *When Janson meets McDiarmid: Bounded difference
-inequalities under graph-dependence* (`arXiv:2110.05374v1`, Rui-Ray Zhang;
+inequalities under graph-dependence* (`arXiv:2110.05374v2`, Rui-Ray Zhang;
 `main1.tex`), proved under standard Lean axioms.
 
 ## Main declarations
@@ -55,7 +55,7 @@ inequalities under graph-dependence* (`arXiv:2110.05374v1`, Rui-Ray Zhang;
 
 ## Source correspondence & errata
 
-Corresponds to `main1.tex` (`arXiv:2110.05374v1`):
+Corresponds to `main1.tex` (`arXiv:2110.05374v2`):
 - Section 1, Theorem `\label{Janson inequality}` / Eq. `\label{eq:janson}` (lines 283--295):
   `janson_concentration_inequality`.
 - Section 2.2, Theorem `\label{decom}` / Eq. `\label{T}` (lines 452--469, proof lines 1111--1154):

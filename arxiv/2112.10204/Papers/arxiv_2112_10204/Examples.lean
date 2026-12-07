@@ -73,18 +73,31 @@ Remark 2.5 (`rmk5`) from Section 2 of `arXiv:2112.10204`:
 
 ## Formalization Notes
 
-- In Example 2.10 (lines 824–825), the paper states that $T$ satisfies
-  $(E_k' 3)$ with $h = \frac{4}{9}$ on $X = \{-4, -1, 0, 1, 2, 18\}$ for $E[-1, 0, 1, 2; 18] =
-  \{-4\}$. At $x = -4 \in E$ and $y = -1 \notin E$, $d(T(-4), T(-1)) = d(-4, 0) = 4$ while
-  $d(T(-4), -1) + d(T(-1), -4) = d(-4, -1) + d(0, -4) = 3 + 4 = 7$, so $(E_k' 3)$ fails for every
-  $h < \frac{4}{7}$ and in particular for all $h \in [0, \frac{1}{2})$
+- In Example 2.7 (lines 570–600), the source assumes the pointwise inequality
+  $2 d(x, z) < d(y, z)$ for all $x \in E, y \in X \setminus E$. On infinite metric spaces this
+  pointwise bound does not guarantee $(E_k 3)$ because the ratio $d(x, z) / d(y, z)$ can tend to
+  $1/2$ (`example7_pointwise_not_suff_ek3` on $\{-1, 1\} \cup (3, \infty)$). Accordingly,
+  `example7_satisfiesEk123` uses the sharp uniform bound
+  $\exists h \in (0, 1/2), \forall x \in E, \forall y \notin E, d(x, z) \le h \, d(y, z)$.
+- In Example 2.8 (lines 605–635), lines 611–612 print $x$ instead of $z$ in the off-ellipse
+  condition for $z$, and the refutation of $(E_k 3)$ requires $E_1$ and $E_2 \setminus E_1$ to be
+  nonempty (if $E_2 \subseteq E_1$, `piecewisePairMap` reduces to `example7Map` and can satisfy
+  $(E_k 3)$, see `example8_degenerate_satisfiesEk3`). Thus `example8_fixes_both_not_ek3` takes
+  explicit witnesses $x_0 \in E_1$ and $y_0 \in E_2 \setminus E_1$.
+- In Example 2.10 (lines 824–825), the paper states that $T$ satisfies $(E_k' 3)$ with
+  $h = \frac{4}{9}$ on $X = \{-4, -1, 0, 1, 2, 18\}$ for $E[-1, 0, 1, 2; 18] = \{-4\}$. At
+  $x = -4 \in E$ and $y = -1 \notin E$, $d(T(-4), T(-1)) = d(-4, 0) = 4$ while
+  $d(T(-4), -1) + d(T(-1), -4) = d(-4, -1) + d(0, -4) = 3 + 4 = 7$, so $(E_k' 3)$ fails for
+  every $h < \frac{4}{7}$ and in particular for all $h \in [0, \frac{1}{2})$
   (`not_satisfiesEkPrime3_exmp4`). Nonetheless, $\mathrm{Fix}(T) = \{-4\}$, so
   $E[-1, 0, 1, 2; 18]$ remains the unique nonempty fixed $4$-ellipse of $T$
   (`example10Map_ekPrime12_unique_nonempty`).
 - Minor display typos in Examples 2.2, 2.3, 2.12, and 2.13 (`(y - 1)^2` instead of `(y - 4)^2`
   for $x_3 = (0, 4)$, `+` instead of `,` in $\max$, `-2.-1` instead of `-2, -1`, and
-  `E[-1, 0, 1; 27]` vs. `E[-2, 0, 2; 27]`, which both equal $\{-9, 9\}$) are faithfully
-  formalized.
+  `E[-1, 0, 1; 27]` vs. `E[-2, 0, 2; 27]`, which both equal $\{-9, 9\}$, see
+  `example13AltEllipse_eq`) are faithfully formalized; in `example13Map`, the branch
+  `1 / (x + 1)` outside $\{-9, 9\}$ uses Lean's totalized division at $x = -1$ and is never
+  evaluated in `example13Map_fixes_not_ekTriplePrime2`.
 -/
 
 public section
@@ -271,6 +284,82 @@ theorem example7_satisfiesEk123 {X : Type*} [MetricSpace X] {k : ℕ}
   rw [hTx, hTy, dist_self, zero_add, dist_comm z y]
   exact hbound x hx y hy
 
+/-- Subspace $\{-1, 1\} \cup (3, \infty) \subset \mathbb{R}$ showing that the pointwise
+condition $2 d(x, z) < d(y, z)$ in Example 2.7 does not suffice for $(E_k 3)$. -/
+abbrev Exmp7CounterSet : Set ℝ := {-1, 1} ∪ Set.Ioi 3
+
+/-- Foci $(-1, 1)$ in `Exmp7CounterSet`. -/
+noncomputable def exmp7CounterFoci : Fin 2 → Exmp7CounterSet :=
+  ![⟨-1, by simp [Exmp7CounterSet]⟩, ⟨1, by simp [Exmp7CounterSet]⟩]
+
+/-- Witness point $z = -1$ in `Exmp7CounterSet`. -/
+noncomputable def exmp7CounterZ : Exmp7CounterSet :=
+  ⟨-1, by simp [Exmp7CounterSet]⟩
+
+/-- Counterexample for Example 2.7: on `Exmp7CounterSet` with $E[-1, 1; 2] = \{-1, 1\}$ and
+$z = -1$, the pointwise inequality $2 d(x, z) < d(y, z)$ holds for all $x \in E$ and
+$y \in X \setminus E$, yet `example7Map` fails $(E_k 3)$ (no uniform $h < 1/2$ exists). -/
+theorem example7_pointwise_not_suff_ek3 :
+    (∀ x ∈ kEllipse exmp7CounterFoci 2, ∀ y ∉ kEllipse exmp7CounterFoci 2,
+      2 * dist x exmp7CounterZ < dist y exmp7CounterZ) ∧
+      ¬ SatisfiesEk3 (example7Map (kEllipse exmp7CounterFoci 2) exmp7CounterZ)
+        exmp7CounterFoci 2 := by
+  have hE :
+      kEllipse exmp7CounterFoci 2 =
+        {⟨-1, by simp [Exmp7CounterSet]⟩, ⟨1, by simp [Exmp7CounterSet]⟩} := by
+    ext ⟨x, hxX⟩
+    rw [exmp7CounterFoci, kEllipse_two_iff]
+    simp only [Subtype.dist_eq, Real.dist_eq, Set.mem_insert_iff, Set.mem_singleton_iff,
+      Subtype.mk.injEq]
+    simp only [Exmp7CounterSet, Set.mem_union, Set.mem_insert_iff, Set.mem_singleton_iff,
+      Set.mem_Ioi] at hxX
+    rcases hxX with (hx | hx) | hx3
+    · subst hx; norm_num
+    · subst hx; norm_num
+    · rw [abs_of_nonneg (by linarith), abs_of_nonneg (by linarith)]
+      refine ⟨fun h ↦ by linarith, ?_⟩
+      rintro (rfl | rfl) <;> linarith
+  refine ⟨?_, ?_⟩
+  · rw [hE]
+    rintro x (rfl | rfl) ⟨y, hyX⟩ hy
+    · simp only [Subtype.dist_eq, Real.dist_eq, sub_self, abs_zero, mul_zero, exmp7CounterZ]
+      exact abs_pos.mpr fun hEq ↦ hy (by left; exact Subtype.ext (by linarith))
+    · simp only [Exmp7CounterSet, Set.mem_union, Set.mem_insert_iff, Set.mem_singleton_iff,
+        Set.mem_Ioi] at hyX
+      rcases hyX with (hy' | hy') | hy3
+      · exfalso; apply hy; left; exact Subtype.ext hy'
+      · exfalso; apply hy; right; exact Subtype.ext hy'
+      · simp only [Subtype.dist_eq, Real.dist_eq, exmp7CounterZ]
+        rw [abs_of_nonneg (by norm_num), abs_of_nonneg (by linarith)]
+        linarith
+  · rw [satisfiesEk3_iff, hE]
+    rintro ⟨h, ⟨hh0, hhhalf⟩, hbound⟩
+    have hyval : 3 < 1 + 1 / h := by
+      have : (2 : ℝ) < 1 / h := (lt_div_iff₀ hh0).mpr (by linarith)
+      linarith
+    let x₁ : Exmp7CounterSet := ⟨1, by simp [Exmp7CounterSet]⟩
+    let y₀ : Exmp7CounterSet := ⟨1 + 1 / h, Or.inr hyval⟩
+    have hy₀ : y₀ ∉ ({⟨-1, by simp [Exmp7CounterSet]⟩, x₁} : Set Exmp7CounterSet) := by
+      rintro (h1 | h1) <;>
+        have hval := congrArg Subtype.val h1 <;> dsimp [y₀, x₁] at hval <;> linarith
+    have hle := hbound x₁ (by simp [x₁]) y₀ hy₀
+    have hTx₁ : example7Map ({⟨-1, by simp [Exmp7CounterSet]⟩, x₁}) exmp7CounterZ x₁ = x₁ := by
+      unfold example7Map
+      split_ifs with hm
+      · rfl
+      · exact (hm (by simp [x₁])).elim
+    have hTy₀ :
+        example7Map ({⟨-1, by simp [Exmp7CounterSet]⟩, x₁}) exmp7CounterZ y₀ =
+          exmp7CounterZ := by
+      unfold example7Map
+      split_ifs
+      rfl
+    rw [hTx₁, hTy₀, dist_self, zero_add] at hle
+    simp only [Subtype.dist_eq, Real.dist_eq, x₁, y₀, exmp7CounterZ] at hle
+    rw [abs_of_nonneg (by norm_num), abs_of_neg (by linarith)] at hle
+    have hmul : h * (1 / h) = 1 := mul_one_div_cancel (ne_of_gt hh0)
+    nlinarith
+
 /-- Example 2.8 & Remark 2.5: `piecewisePairMap` on $E_1 \cup E_2$ satisfies
 $(E_k 1)$, $(E_k 2)$, $(E_k' 1)$, $(E_k' 2)$, $(E_k'' 2)$ for both $E_1$ and $E_2$, fixes both,
 and fails $(E_k 3)$ and $(E_k' 3)$ when $E_2 \setminus E_1$ is nonempty and $E_1$ is nonempty. -/
@@ -282,6 +371,9 @@ theorem example8_fixes_both_not_ek3 {X : Type*} [MetricSpace X] {k : ℕ}
     SatisfiesEk1 T foci₁ r₁ ∧ SatisfiesEk2 T foci₁ r₁ ∧
     SatisfiesEkPrime1 T foci₁ r₁ ∧ SatisfiesEkPrime2 T foci₁ r₁ ∧
     SatisfiesEkDoublePrime2 T foci₁ r₁ ∧
+    SatisfiesEk1 T foci₂ r₂ ∧ SatisfiesEk2 T foci₂ r₂ ∧
+    SatisfiesEkPrime1 T foci₂ r₂ ∧ SatisfiesEkPrime2 T foci₂ r₂ ∧
+    SatisfiesEkDoublePrime2 T foci₂ r₂ ∧
     IsFixedKEllipse T foci₁ r₁ ∧ IsFixedKEllipse T foci₂ r₂ ∧
     ¬ SatisfiesEk3 T foci₁ r₁ ∧ ¬ SatisfiesEkPrime3 T foci₁ r₁ := by
   intro T
@@ -293,7 +385,10 @@ theorem example8_fixes_both_not_ek3 {X : Type*} [MetricSpace X] {k : ℕ}
     exact fun x hx ↦ piecewisePairMap_of_mem (Or.inr hx)
   obtain ⟨h1, h2⟩ := ek1_ek2_of_isFixedKEllipse hfix₁
   obtain ⟨hp1, hp2⟩ := ekPrime1_ekPrime2_of_isFixedKEllipse hfix₁
-  refine ⟨h1, h2, hp1, hp2, ekDoublePrime2_of_isFixedKEllipse hfix₁, hfix₁, hfix₂, ?_, ?_⟩
+  obtain ⟨h1', h2'⟩ := ek1_ek2_of_isFixedKEllipse hfix₂
+  obtain ⟨hp1', hp2'⟩ := ekPrime1_ekPrime2_of_isFixedKEllipse hfix₂
+  refine ⟨h1, h2, hp1, hp2, ekDoublePrime2_of_isFixedKEllipse hfix₁,
+    h1', h2', hp1', hp2', ekDoublePrime2_of_isFixedKEllipse hfix₂, hfix₁, hfix₂, ?_, ?_⟩
   · rw [satisfiesEk3_iff]
     rintro ⟨h, _, hbound⟩
     have hle := hbound x₀ hx₀ y₀ hy₀.2
@@ -306,6 +401,29 @@ theorem example8_fixes_both_not_ek3 {X : Type*} [MetricSpace X] {k : ℕ}
     rw [hfix₁.apply_eq hx₀, hfix₂.apply_eq hy₀.1, dist_comm y₀ x₀] at hle
     have hpos : 0 < dist x₀ y₀ := dist_pos.mpr fun heq ↦ hy₀.2 (heq ▸ hx₀)
     nlinarith
+
+/-- Sharpness of `hy₀` in Example 2.8: when $E_2 \subseteq E_1$, `piecewisePairMap` coincides
+with `example7Map E₁ z` and therefore still satisfies $(E_k 3)$ under `hsep`. -/
+theorem example8_degenerate_satisfiesEk3 {X : Type*} [MetricSpace X] {k : ℕ}
+    (foci₁ foci₂ : Fin k → X) (r₁ r₂ : ℝ) (z : X)
+    (hsub : kEllipse foci₂ r₂ ⊆ kEllipse foci₁ r₁)
+    (hsep : ∃ h ∈ Set.Ioo (0 : ℝ) (1 / 2),
+      ∀ x ∈ kEllipse foci₁ r₁, ∀ y ∉ kEllipse foci₁ r₁, dist x z ≤ h * dist y z) :
+    SatisfiesEk3 (piecewisePairMap (kEllipse foci₁ r₁) (kEllipse foci₂ r₂) z) foci₁ r₁ := by
+  have heq : piecewisePairMap (kEllipse foci₁ r₁) (kEllipse foci₂ r₂) z =
+      example7Map (kEllipse foci₁ r₁) z := by
+    ext x
+    classical
+    unfold example7Map
+    by_cases hx : x ∈ kEllipse foci₁ r₁
+    · rw [piecewisePairMap_of_mem (Or.inl hx), ite_eq_left_iff.mpr (fun hnot ↦ (hnot hx).elim)]
+    · have hxnot : x ∉ kEllipse foci₁ r₁ ∪ kEllipse foci₂ r₂ := by
+        rintro (h1 | h2)
+        · exact hx h1
+        · exact hx (hsub h2)
+      rw [piecewisePairMap_of_not_mem hxnot, ite_eq_right_iff.mpr (fun hmem ↦ (hx hmem).elim)]
+  rw [heq]
+  exact (example7_satisfiesEk123 foci₁ r₁ z hsep).2.2.1
 
 /-- Helper evaluating the $3$-ellipse $E[-1, 0, 1; 9] = \{-3, 3\}$ on $\mathbb{R}$. -/
 theorem example9Ellipse_eq :
@@ -600,6 +718,23 @@ theorem example13Ellipse_eq :
   rw [kEllipse_three_iff]
   simp only [Real.dist_eq, sub_neg_eq_add, sub_zero, Set.mem_insert_iff, Set.mem_singleton_iff]
   rw [abs_three_foci_cases (by norm_num : (0 : ℝ) ≤ 2)]
+  constructor
+  · rintro (⟨_, h⟩ | ⟨_, _, h⟩ | ⟨_, _, h⟩ | ⟨_, h⟩)
+    · left; linarith
+    · linarith
+    · linarith
+    · right; linarith
+  · rintro (rfl | rfl)
+    · left; constructor <;> norm_num
+    · right; right; right; constructor <;> norm_num
+
+/-- Example 2.13 (prose variant): $E[-1, 0, 1; 27] = \{-9, 9\}$ on $\mathbb{R}$. -/
+theorem example13AltEllipse_eq :
+    kEllipse (![(-1 : ℝ), 0, 1]) 27 = {-9, 9} := by
+  ext x
+  rw [kEllipse_three_iff]
+  simp only [Real.dist_eq, sub_neg_eq_add, sub_zero, Set.mem_insert_iff, Set.mem_singleton_iff]
+  rw [abs_three_foci_cases (by norm_num : (0 : ℝ) ≤ 1)]
   constructor
   · rintro (⟨_, h⟩ | ⟨_, _, h⟩ | ⟨_, _, h⟩ | ⟨_, h⟩)
     · left; linarith

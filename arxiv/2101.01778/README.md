@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2101.01778`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Sung Chan Choi, *"Spatial Parrondo games and an interacting particle system"* (`arXiv:2101.01778`, `arXiv math.PR (2021)`), from `main.tex`.
 
 ## Formalization Notes
@@ -23,7 +25,7 @@ Reference: Sung Chan Choi, *"Spatial Parrondo games and an interacting particle 
 - **Title**: *Spatial Parrondo games and an interacting particle system*
 - **Author(s)**: Sung Chan Choi
 - **Copyright**: Copyright © 2021 Sung Chan Choi (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.01778 (`arXiv:2101.01778`); arXiv math.PR (2021)
+- **Source**: https://arxiv.org/abs/2101.01778 (`arXiv:2101.01778v1`); arXiv math.PR (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2101.01436"
-  description: "Lean 4 formalization of \"Isoperiodic dynamics in rank 1 affine invariant orbifolds\" (arXiv:2101.01436)."
+  description: "Lean 4 formalization of \"Isoperiodic dynamics in rank 1 affine invariant orbifolds\" (arXiv:2101.01436v1)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -20,10 +20,13 @@ sources:
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2021
-    url: "https://arxiv.org/abs/2101.01436"
+    url: "https://arxiv.org/abs/2101.01436v1"
     source_category: "arxiv"
     arxiv: "2101.01436"
+    arxiv_version: "v1"
     submitted_date: "2021-01-05"
+    doi: "10.1093/imrn/rnab153"
+    venue: "International Mathematics Research Notices"
 
 classification:
   arxiv:

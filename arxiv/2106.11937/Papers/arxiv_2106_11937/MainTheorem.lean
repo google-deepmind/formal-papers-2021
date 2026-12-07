@@ -2,12 +2,13 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jiayin Liu, "On the dimension of Kakeya
-   sets in the first Heisenberg group", arXiv:2106.11937, https://arxiv.org/abs/2106.11937, DOI:
-   https://doi.org/10.1090/proc/15914. Original paper copyright (c) 2022 the author(s), licensed
-   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
-   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
+   sets in the first Heisenberg group", arXiv:2106.11937v2 (2021),
+   https://arxiv.org/abs/2106.11937, DOI: https://doi.org/10.1090/proc/15914. Original paper
+   copyright (c) 2021 Jiayin Liu, licensed under CC BY 4.0
+   (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
+   https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
+   author is implied. See README.md.
 -/
 
 public import PaperLib.MeasureTheory.Geometric.EilenbergCoarea
@@ -23,19 +24,19 @@ import TauCeti.MeasureTheory.Measure.Hausdorff
 # Duality Principle, Cone Rotation, and Main Theorem 1.2
 
 This module completes Section 2 (`Theorem 2.3`, `Theorem 2.4`) and Section 3 (`Step 2`, `Step 3`,
-and `Theorem 1.2`) of `arXiv:2106.11937` (*On the Dimension of Kakeya Sets in the First Heisenberg
+and `Theorem 1.2`) of `arXiv:2106.11937v2` (*On the Dimension of Kakeya Sets in the First Heisenberg
 Group*, by Jiayin Liu):
 
 1. **Paper-level Preliminaries (`Theorem 2.3` and `Theorem 2.4`)**: provides faithful paper-level
    theorems `thm_2_3_marstrand_restricted_projection` and `thm_2_4_eilenberg_harrold_coarea`.
-2. **Step 2 — Duality Principle (`\eqref{lc}`, `\eqref{tr}`, `\eqref{phi}`, `\eqref{phi2}`)**:
+2. **Step 2 — Duality Principle (Eq. (3.13), Eq. (3.14), Eq. (3.15), Eq. (3.16))**:
    defines the vertical slice subset `dualSliceSet B c` (`E_c`), its left translate
    `translatedDualSliceSet B c` (`E_c^1`) inside the `{yot}`-plane, the `1`-Lipschitz vertical
    projection `vertAxisProj` (`φ : (0, y, t) ↦ (0, 0, t)` on `{x = 0}`), the cone-parabola vector
    `coneParabolaVec c = (-c, -c² / 2, 1)`, the cone `cone1 = {x² = -2 y z}`, and the unit spherical
    arc `coneUnitArc c`, identifying `φ(E_c^1)` with the scaled orthogonal projection of `B` along
    `coneParabolaVec c`.
-3. **Step 3 — Cone Rotation, Vertical Snowflaking, and Conclusion (`\eqref{ac}`, `Theorem 1.2`)**:
+3. **Step 3 — Cone Rotation, Vertical Snowflaking, and Conclusion (Eq. (3.17), `Theorem 1.2`)**:
    constructs the orthogonal linear isometry `coneRot : ℝ³ ≃ₗᵢ[ℝ] ℝ³` mapping `cone1` onto
    `cone2 = {x² + y² = z²}` and `coneUnitArc c` to `kovConeCurve (coneAngle c)` where
    `coneAngle c = π / 2 + 2 arctan(c / √2)`, proves Lebesgue null-set pullback along `coneAngle`,
@@ -68,17 +69,17 @@ Group*, by Jiayin Liu):
 
 ## Source correspondence
 
-- `Jiayinkakeya.tex` (`arXiv:2106.11937`):
+- `Jiayinkakeya.tex` (`arXiv:2106.11937v2`):
   - Theorem 1.2: `three_le_dimH_of_isKakeyaSet`, `thm_1_2_kakeya_dimH`,
     `three_le_dimH_of_isKakeyaSetN_one`, `thm_1_2_kakeya_dimH_crHeisenbergOne`.
   - Section 2, Theorem 2.3: `thm_2_3_marstrand_restricted_projection`.
-  - Section 2, Theorem 2.4 (`\eqref{co}`): `thm_2_4_eilenberg_harrold_coarea`.
-  - Section 3, Step 2 (`\eqref{lc}`, `\eqref{tr}`, `\eqref{phi}`, `\eqref{phi2}`):
+  - Section 2, Theorem 2.4 (Eq. (2.9)): `thm_2_4_eilenberg_harrold_coarea`.
+  - Section 3, Step 2 (Eq. (3.13), Eq. (3.14), Eq. (3.15), Eq. (3.16)):
     `dualSliceSet`, `dualSliceSet_eq_biUnion_inter`, `dualSliceSet_subset_slice`,
     `translatedDualSliceSet`, `translatedDualSliceSet_eq`, `vertAxisProj`,
     `vertAxisProj_translatedDualSliceSet_eq`, `dimH_inner_coneParabolaVec_eq_lineOrthoProj`,
     `coneParabolaVec`, `cone1`, `coneUnitArc`.
-  - Section 3, Step 3 (`\eqref{ac}`, `\eqref{d2}`, conclusion):
+  - Section 3, Step 3 (Eq. (3.17), Eq. (3.18), conclusion):
     `cone2`, `coneRot`, `coneAngle`, `coneRot_maps_cone1_to_cone2`,
     `coneRot_coneUnitArc_eq_kovConeCurve`, `coneRot_lineOrthoProj_coneParabolaVec`,
     `ae_coneAngle_Icc`, `dimH_vertAxis_image`, `two_mul_dimH_lineOrthoProj_le_dimH_slice`,
@@ -123,7 +124,7 @@ theorem thm_2_4_eilenberg_harrold_coarea {X : Type*} [MetricSpace X] [Measurable
 
 end PreliminariesTheorems
 
-/-! ### 2. Step 2: Duality Principle (`\eqref{lc}`, `\eqref{tr}`, `\eqref{phi}`, `\eqref{phi2}`) -/
+/-! ### 2. Step 2: Duality Principle (Eq. (3.13), Eq. (3.14), Eq. (3.15), Eq. (3.16)) -/
 
 section Step2Duality
 
@@ -137,7 +138,7 @@ private lemma isometry_leftMul_heis (q : TauCeti.HeisenbergGroup.WithKoranyiMetr
     mul_inv_rev, mul_assoc, inv_mul_cancel_left]
 
 /-- The dual vertical slice subset `E_c = {(c, b c + a, -a c / 2 + d) | (a, b, d) ∈ B}`
-(`\eqref{lc}`). -/
+(Eq. (3.13)). -/
 noncomputable def dualSliceSet (B : Set (EuclideanSpace ℝ (Fin 3))) (c : ℝ) :
     Set TauCeti.HeisenbergGroup.WithKoranyiMetric :=
   (fun p : EuclideanSpace ℝ (Fin 3) ↦ paramLineCurve (p 0) (p 1) (p 2) c) '' B
@@ -148,7 +149,7 @@ theorem dualSliceSet_def (B : Set (EuclideanSpace ℝ (Fin 3))) (c : ℝ) :
       (fun p : EuclideanSpace ℝ (Fin 3) ↦ paramLineCurve (p 0) (p 1) (p 2) c) '' B := by rfl
 
 /-- Set-theoretic representation `E_c = ⋃_{(a, b, d) ∈ B} (l_{(a, b, d)} ∩ {x = c})`
-(`\eqref{lc}`). -/
+(Eq. (3.13)). -/
 theorem dualSliceSet_eq_biUnion_inter (B : Set (EuclideanSpace ℝ (Fin 3))) (c : ℝ) :
     dualSliceSet B c =
       ⋃ p ∈ B,
@@ -171,7 +172,7 @@ theorem dualSliceSet_subset_slice {E : Set TauCeti.HeisenbergGroup.WithKoranyiMe
   rw [paramSeg_def]
   exact ⟨c, hq_slice.2, by simp⟩
 
-/-- Left translation `E_c^1 = T_{(-c, 0, 0)}(E_c)` into the `{yot}`-plane (`\eqref{tr}`). -/
+/-- Left translation `E_c^1 = T_{(-c, 0, 0)}(E_c)` into the `{yot}`-plane (Eq. (3.14)). -/
 noncomputable def translatedDualSliceSet (B : Set (EuclideanSpace ℝ (Fin 3))) (c : ℝ) :
     Set TauCeti.HeisenbergGroup.WithKoranyiMetric :=
   (fun w ↦ ofCoords (-c) 0 0 * w) '' dualSliceSet B c
@@ -186,7 +187,7 @@ theorem dimH_translatedDualSliceSet (B : Set (EuclideanSpace ℝ (Fin 3))) (c : 
     dimH (translatedDualSliceSet B c) = dimH (dualSliceSet B c) := by
   rw [translatedDualSliceSet_def, (isometry_leftMul_heis (ofCoords (-c) 0 0)).dimH_image]
 
-/-- Explicit coordinate formula `\eqref{tr}`:
+/-- Explicit coordinate formula Eq. (3.14):
 `E_c^1 = {(0, b c + a, -a c - b c² / 2 + d) | (a, b, d) ∈ B}`. -/
 theorem translatedDualSliceSet_eq (B : Set (EuclideanSpace ℝ (Fin 3))) (c : ℝ) :
     translatedDualSliceSet B c =
@@ -226,7 +227,7 @@ theorem coordY_vertAxis (t : ℝ) : coordY (vertAxis t) = 0 := by
 theorem coordT_vertAxis (t : ℝ) : coordT (vertAxis t) = t := by
   simp [vertAxis_def]
 
-/-- Vertical projection `φ : (x, y, t) ↦ (0, 0, t)` onto the `t`-axis (`\eqref{phi}`). -/
+/-- Vertical projection `φ : (x, y, t) ↦ (0, 0, t)` onto the `t`-axis (Eq. (3.15)). -/
 noncomputable def vertAxisProj (w : TauCeti.HeisenbergGroup.WithKoranyiMetric) :
     TauCeti.HeisenbergGroup.WithKoranyiMetric :=
   vertAxis (coordT w)
@@ -302,7 +303,7 @@ theorem coneParabolaVec_ne_zero (c : ℝ) : coneParabolaVec c ≠ 0 := by
   rw [h, norm_zero] at hnorm
   linarith [sq_nonneg c]
 
-/-- Duality identity `\eqref{phi2}`: `φ(E_c^1)` equals the `t`-axis embedding of
+/-- Duality identity Eq. (3.16): `φ(E_c^1)` equals the `t`-axis embedding of
 `{⟨(-c, -c² / 2, 1), p⟩ | p ∈ B}`. -/
 theorem vertAxisProj_translatedDualSliceSet_eq (B : Set (EuclideanSpace ℝ (Fin 3))) (c : ℝ) :
     vertAxisProj '' translatedDualSliceSet B c =
@@ -312,7 +313,7 @@ theorem vertAxisProj_translatedDualSliceSet_eq (B : Set (EuclideanSpace ℝ (Fin
   funext p
   simp [Function.comp_apply, vertAxisProj_def, inner_coneParabolaVec]
 
-/-- Scaling equivalence in `\eqref{phi2}`: the scalar inner-product image
+/-- Scaling equivalence in Eq. (3.16): the scalar inner-product image
 `{⟨(-c, -c² / 2, 1), p⟩ | p ∈ B} ⊆ ℝ` and the vector orthogonal projection
 `lineOrthoProj (coneParabolaVec c) '' B ⊆ ℝ³` are related by a bi-Lipschitz similarity of factor
 `1 + c² / 2`, hence have identical Euclidean Hausdorff dimension. -/
@@ -599,7 +600,7 @@ theorem coneRot_coneUnitArc_eq_kovConeCurve (c : ℝ) :
     rw [hsq2]
     ring
 
-/-- Equivariance of line orthogonal projections (`\eqref{ac}`):
+/-- Equivariance of line orthogonal projections (Eq. (3.17)):
 `ℛ(ρ_{(-c, -c² / 2, 1)}(p)) = ρ_{γ(θ(c))}(ℛ(p))` for every `p ∈ ℝ³`. -/
 theorem coneRot_lineOrthoProj_coneParabolaVec (c : ℝ) (p : EuclideanSpace ℝ (Fin 3)) :
     coneRot (MeasureTheory.lineOrthoProj (coneParabolaVec c) p) =
@@ -614,7 +615,7 @@ theorem coneRot_lineOrthoProj_coneParabolaVec (c : ℝ) (p : EuclideanSpace ℝ 
     MeasureTheory.lineOrthoProj_smul hpos, coneRot_coneUnitArc_eq_kovConeCurve]
 
 /-- Equality of Euclidean Hausdorff dimensions of projections along `coneParabolaVec c` and
-`kovConeCurve (coneAngle c)` (`\eqref{d2}`, first equality). -/
+`kovConeCurve (coneAngle c)` (Eq. (3.18), first equality). -/
 theorem dimH_lineOrthoProj_coneParabolaVec_eq (B : Set (EuclideanSpace ℝ (Fin 3))) (c : ℝ) :
     dimH (MeasureTheory.lineOrthoProj (coneParabolaVec c) '' B) =
       dimH (MeasureTheory.lineOrthoProj (MeasureTheory.kovConeCurve (coneAngle c)) ''

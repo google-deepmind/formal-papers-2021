@@ -23,7 +23,7 @@ import Mathlib.Probability.Distributions.Binomial
 
 Formalization of Section 3.2 (Propositions 3.2 `\label{M2p}` and 3.3 `\label{p2M}`), Fact 3.5,
 and Appendix B of Dudek–Grytczuk–Ruciński,
-*Long twins in random words* (`arXiv:2112.14197v1`), under standard Lean axioms.
+*Long twins in random words* (`arXiv:2112.14197v3`), under standard Lean axioms.
 -/
 
 public section

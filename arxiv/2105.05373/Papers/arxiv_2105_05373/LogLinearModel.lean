@@ -100,7 +100,7 @@ Corresponds to `main.tex` (`arXiv:2105.05373v1`):
 See `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_05373
 
@@ -118,19 +118,19 @@ noncomputable def logLinearConstraint {K : ℕ} (Pstar : CaptureHistory K → �
 /-- Definitional unfolding of `logLinearConstraint`. -/
 lemma logLinearConstraint_def {K : ℕ} (Pstar : CaptureHistory K → ℝ) :
     logLinearConstraint Pstar =
-      ∑ b : CaptureHistory K, interactionSign K b * Real.log (Pstar b) := rfl
+      ∑ b : CaptureHistory K, interactionSign K b * Real.log (Pstar b) := by rfl
 
 /-- Membership in the full-data log-linear model ${\cal M}^F_{\Phi_I}$: `Pstar` is a full-data
 distribution with strictly positive probability in every cell ($P^*(b) > 0$ for all $b$) and
 vanishing $K$-way log-linear interaction `logLinearConstraint Pstar = 0`. -/
-def InLogLinearModel {K : ℕ} (Pstar : CaptureHistory K → ℝ) : Prop :=
+@[expose] def InLogLinearModel {K : ℕ} (Pstar : CaptureHistory K → ℝ) : Prop :=
   IsFullDist Pstar ∧ (∀ b : CaptureHistory K, 0 < Pstar b) ∧ logLinearConstraint Pstar = 0
 
 /-- Definitional unfolding of `InLogLinearModel`. -/
 lemma inLogLinearModel_def {K : ℕ} (Pstar : CaptureHistory K → ℝ) :
     InLogLinearModel Pstar =
       (IsFullDist Pstar ∧ (∀ b : CaptureHistory K, 0 < Pstar b) ∧
-        logLinearConstraint Pstar = 0) := rfl
+        logLinearConstraint Pstar = 0) := by rfl
 
 /-- The log-linear exponent $S_I(P) = (-1)^{K+1} \sum_{b \neq 0} f_I(b) \log P(b)$ appearing in
 $\Psi_I(P) = (1 + \exp(S_I(P)))^{-1}$. -/
@@ -140,7 +140,7 @@ noncomputable def logLinearExponent {K : ℕ} (P : ObservedHistory K → ℝ) : 
 /-- Definitional unfolding of `logLinearExponent`. -/
 lemma logLinearExponent_def {K : ℕ} (P : ObservedHistory K → ℝ) :
     logLinearExponent P =
-      (-1 : ℝ) ^ (K + 1) * ∑ b : ObservedHistory K, interactionSign K b.1 * Real.log (P b) := rfl
+      (-1 : ℝ) ^ (K + 1) * ∑ b : ObservedHistory K, interactionSign K b.1 * Real.log (P b) := by rfl
 
 /-- The log-linear capture–recapture target parameter (eq. ``):
 $\Psi_I(P) = \frac{1}{1 + \exp((-1)^{K+1} \sum_{b \neq 0} f_I(b) \log P(b))}$. -/
@@ -149,7 +149,7 @@ noncomputable def psiLogLinear {K : ℕ} (P : ObservedHistory K → ℝ) : ℝ :
 
 /-- Definitional unfolding of `psiLogLinear`. -/
 lemma psiLogLinear_def {K : ℕ} (P : ObservedHistory K → ℝ) :
-    psiLogLinear P = 1 / (1 + Real.exp (logLinearExponent P)) := rfl
+    psiLogLinear P = 1 / (1 + Real.exp (logLinearExponent P)) := by rfl
 
 /-- For every observed distribution $P$, $\Psi_I(P)$ lies strictly in $(0, 1)$. -/
 theorem psiLogLinear_mem_Ioo {K : ℕ} (P : ObservedHistory K → ℝ) :
@@ -275,7 +275,7 @@ noncomputable def eifLogLinear {K : ℕ} (P : ObservedHistory K → ℝ) (B : Ob
 lemma eifLogLinear_def {K : ℕ} (P : ObservedHistory K → ℝ) (B : ObservedHistory K) :
     eifLogLinear P B =
       (-1 : ℝ) ^ K * psiLogLinear P * (1 - psiLogLinear P) *
-        (interactionSign K B.1 / P B + interactionSign K (zeroHistory K)) := rfl
+        (interactionSign K B.1 / P B + interactionSign K (zeroHistory K)) := by rfl
 
 /-- Continuity of $Q \mapsto D^*_{\Phi_I}(Q)(B)$ at any strictly positive distribution $P_0$. -/
 theorem continuousAt_eifLogLinear {K : ℕ} {P₀ : ObservedHistory K → ℝ}
@@ -436,7 +436,7 @@ noncomputable def tmleNormConst {K : ℕ} (P : ObservedHistory K → ℝ) (ε : 
 
 /-- Definitional unfolding of `tmleNormConst`. -/
 lemma tmleNormConst_def {K : ℕ} (P : ObservedHistory K → ℝ) (ε : ℝ) :
-    tmleNormConst P ε = (∑ b : ObservedHistory K, (1 + ε * eifLogLinear P b) * P b)⁻¹ := rfl
+    tmleNormConst P ε = (∑ b : ObservedHistory K, (1 + ε * eifLogLinear P b) * P b)⁻¹ := by rfl
 
 /-- Because $E_P[D^*_{\Phi_I}(P)] = 0$, the TMLE normalizing constant $C(P, \varepsilon)$ equals
 $1$ identically for every $\varepsilon \in \mathbb{R}$ when $P$ is a strictly positive observed
@@ -460,7 +460,7 @@ noncomputable def tmleSubmodel {K : ℕ} (P : ObservedHistory K → ℝ) (ε : �
 
 /-- Definitional unfolding of `tmleSubmodel`. -/
 lemma tmleSubmodel_def {K : ℕ} (P : ObservedHistory K → ℝ) (ε : ℝ) (b : ObservedHistory K) :
-    tmleSubmodel P ε b = tmleNormConst P ε * (1 + ε * eifLogLinear P b) * P b := rfl
+    tmleSubmodel P ε b = tmleNormConst P ε * (1 + ε * eifLogLinear P b) * P b := by rfl
 
 /-- At $\varepsilon = 0$, `tmleSubmodel P 0` passes through `P`. -/
 theorem tmleSubmodel_zero {K : ℕ} (hK : 0 < K) {P : ObservedHistory K → ℝ}
@@ -480,7 +480,7 @@ noncomputable def tmleCellLower {K : ℕ} (P : ObservedHistory K → ℝ)
 /-- Definitional unfolding of `tmleCellLower`. -/
 lemma tmleCellLower_def {K : ℕ} (P : ObservedHistory K → ℝ) (b : ObservedHistory K) :
     tmleCellLower P b =
-      min (-(eifLogLinear P b)⁻¹) ((1 - P b) / (P b * eifLogLinear P b)) := rfl
+      min (-(eifLogLinear P b)⁻¹) ((1 - P b) / (P b * eifLogLinear P b)) := by rfl
 
 /-- Cellwise upper bound on the TMLE fluctuation parameter $\varepsilon$ for cell $b$
 (Algorithm 2, step 2.1, line 484):
@@ -492,7 +492,7 @@ noncomputable def tmleCellUpper {K : ℕ} (P : ObservedHistory K → ℝ)
 /-- Definitional unfolding of `tmleCellUpper`. -/
 lemma tmleCellUpper_def {K : ℕ} (P : ObservedHistory K → ℝ) (b : ObservedHistory K) :
     tmleCellUpper P b =
-      max (-(eifLogLinear P b)⁻¹) ((1 - P b) / (P b * eifLogLinear P b)) := rfl
+      max (-(eifLogLinear P b)⁻¹) ((1 - P b) / (P b * eifLogLinear P b)) := by rfl
 
 /-- Exact Algorithm 2 interval characterization (lines 482–484): when $K \ge 1$, `P` is a
 strictly positive observed distribution, and $D^*_{\Phi_I}(P)(b) \neq 0$, the updated probability

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Heng Yang, Luca Carlone, "Certifiably
    Optimal Outlier-Robust Geometric Perception: Semidefinite Relaxations and Scalable Global
-   Optimization", arXiv:2109.03349 (v1), https://arxiv.org/abs/2109.03349. Original paper
+   Optimization", arXiv:2109.03349 (v2), https://arxiv.org/abs/2109.03349. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Tactic
 This module formalizes the six outlier-robust geometric perception problems, their basic closed
 semialgebraic domains, polynomial expressibility, truncated least squares (TLS) polynomial
 optimization models, and Archimedeanness properties from Heng Yang and Luca Carlone
-(`arXiv:2109.03349v1`), verified under standard Lean axioms:
+(`arXiv:2109.03349v2`), verified under standard Lean axioms:
 1. Semialgebraic building blocks (`\label{sec:app-proof-polynomial-express}`,
    `\eqref{eq:2Drotationparam}`, `\eqref{eq:3Drotationunit}`–`\eqref{eq:3Drotationrighthand}`):
    `SO(2)` parametrization, `SO(3)` 9-variable column vectorization with 15-constraint quadratic

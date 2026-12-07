@@ -21,7 +21,7 @@ public import Papers.arxiv_2101_09400.Variational
 
 This module defines and evaluates the explicit conservative (`α = 0`) trajectory and variational
 profiles used in Lemma 3.1 (`lemm: heavy-lifting`, `main.tex` lines 257–308) of Jaime Arango,
-*Oscillation time and damping coefficients in a nonlinear pendulum* (`arXiv:2101.09400v1`):
+*Oscillation time and damping coefficients in a nonlinear pendulum* (`arXiv:2101.09400v2`):
 
 1. **Conservative variational profiles (`X₁, V₁, V₂, V₃`)**: `varLeadingX`, `varLeadingV`,
    `varSecondV` (`main.tex` lines 269, 287–294), and the omitted third-order velocity-perturbation

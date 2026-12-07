@@ -1,5 +1,7 @@
 # Random Matrices and Quantum Hamilton-Jacobi Method (`arXiv:2107.06494v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of K. Haritha and K. V. S. Shiv Chaitanya, *"Random Matrices and Quantum Hamilton-Jacobi Method"* (`arXiv:2107.06494v1`, 2021).
 
 ## Formalization Notes
@@ -44,7 +46,7 @@ Statement discrepancies and formal refutations observed while formalizing K. Har
 
 ### 2. Refuted Key Claims (Standard-Lean-Axioms Disproofs)
 
-1. **Corollary 1 imaginary-parameter substitution (Section 3)**:
+1. **Corollary 1 imaginary-parameter substitution (Section 3, Eqs. (24)–(26))**:
    Setting $\beta = -2i$ and $\partial H = i\mathcal{W}$ in Eqs. (24)–(26) yields a complex potential $-\frac{i}{2}(\mathcal{W}^2 - \mathcal{W}')$ and energy factor $i E / 2$ rather than the real Schrödinger equation Eq. (2) with $V = -\frac{1}{2}(\mathcal{W}^2 - \mathcal{W}')$.
    - Disproof: `Papers.arxiv_2107_06494.literal_corollary1_refuted`.
    - Repaired imaginary-time Wick rotation ($t = i\tau$, real $\beta = 2$): `Papers.arxiv_2107_06494.wickRotation_fokkerPlanck_to_schrodinger`, `Papers.arxiv_2107_06494.wickRotation_fokkerPlanck_to_timeDepSchrodinger_oneD`.
@@ -58,11 +60,13 @@ Statement discrepancies and formal refutations observed while formalizing K. Har
 4. **Theorem 8 quantum action formula (Eqs. (36)–(38))**:
    The expression Eq. (36) has a free index $k$ over $i \neq j$ (so $j = k$ hits the singular term $\ln |x_k - x_k|$ whenever $n \ge 2$), and when symmetrized (`+i \sum_{i \neq j} \ln |x_i - x_j|`) its partial derivative $-2i$ differs in sign and multiplicity from Eq. (37) (`+i`) (`Papers.arxiv_2107_06494.theorem8_action_gradient_refuted`); moreover, an expression independent of the single spatial coordinate $x$ cannot solve the 1D harmonic-oscillator QHJ Riccati equation Eq. (4) (`Papers.arxiv_2107_06494.theorem8_1d_action_refuted`). The repaired $n$-variable Dyson log-gas action whose critical points coincide with stationary Kirchhoff equilibrium is formalized in `Papers.arxiv_2107_06494.dysonLogGasAction_critical_iff_kirchhoff`.
 
-5. **Theorem 9 $\beta = -i$ random-matrix identification (Eq. (39))**:
+5. **Theorem 9 $\beta = -i$ random-matrix identification (Eqs. (11), (39))**:
    Setting $\beta = -i$ in Eq. (11) yields $\prod_{i < j} |x_i - x_j|^{-1}$ rather than a regular Vandermonde factor (`Papers.arxiv_2107_06494.theorem9_literalTrH_beta_neg_i_refuted`), and a pure-phase wave function $\psi = C e^{i H}$ with real $H \in C^2$ and $\Delta H \neq 0$ forces a non-real Schrödinger potential $\mathrm{Im}(V_{\mathrm{Sch}}) = \frac{1}{2}\Delta H \neq 0$ (`Papers.arxiv_2107_06494.theorem9_phase_schrodinger_complex_potential`, `Papers.arxiv_2107_06494.theorem9_harmonic_purePhase_nonreal_potential`). For $\beta = 2$, the real Vandermonde–Gaussian wave function $\Psi$ is an exact $N$-body harmonic-oscillator eigenstate with energy $N^2 / 2$ (`Papers.arxiv_2107_06494.dyson_beta2_vandermonde_harmonic_eigenfunction`).
 
 6. **Theorem 10 additive density formula (Eq. (40))**:
    For $n \ge 1$ and $c \neq 0$, the GUE Vandermonde density never equals any additive single-particle sum $\sum_{i=0}^n \|\psi(x_i)\|^2$ (Eq. (40), refuted in `Papers.arxiv_2107_06494.theorem10_sum_formula_refuted`). The exact identification of the $\beta = 2$ GUE eigenvalue density with the squared Hermite Slater determinant is proved in `Papers.arxiv_2107_06494.gueDensity_eq_slaterDet_hermite` (for the separate Section 6 typographical slips in Eqs. (44)–(45), see item 8 in Section 1 above).
+
+All downstream results in `arXiv:2107.06494v1` (Theorems 7–10) are directly evaluated in Lean 4 under standard Lean axioms, with explicit counterexample theorems alongside repaired counterparts where such counterparts exist (zero compiled claims omitted).
 
 ## Source & Attribution
 
@@ -78,26 +82,7 @@ Statement discrepancies and formal refutations observed while formalizing K. Har
 
 All declarations across `PaperLib.Analysis.OrthogonalPolynomials.StieltjesElectrostatic` and `Papers.arxiv_2107_06494.*` are proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s, zero `megatheorem` axioms, and zero open-conjecture hypotheses.
 
-This formalization establishes the sound mathematical results of `arXiv:2107.06494v1` (QHJ/Cole–Hopf equivalences, exact contour action quantization, Stieltjes' Jacobi and Hermite electrostatic equilibrium theorems, Fokker–Planck stationary Gibbs measures and weighted-$L^2$ symmetry equivalence, Choodnovsky–Choodnovsky Burgers pole dynamics, SUSY operator factorization, and exact Hermite/Laguerre/Jacobi illustrations), proves amended formulations for local sign/normalization discrepancies (documented in `## Formalization Notes`), and provides formal standard-Lean-axioms refutation theorems for compiled claims that do not hold as stated in `arXiv:2107.06494v1` (listed in `## Refuted Key Results` below).
-
-## Refuted Key Results
-
-The following compiled claims in `arXiv:2107.06494v1` are refuted under standard Lean axioms in `namespace Papers.arxiv_2107_06494`, alongside true mathematical counterparts where applicable (see `## Formalization Notes` for full mathematical explanations):
-
-- **Corollary 1** (Section 3, Eqs. (24)–(26)):
-  Refuted by `Papers.arxiv_2107_06494.literal_corollary1_refuted` (substituting $\beta = -2i$ and $\partial H = i\mathcal{W}$ produces an imaginary potential $-\frac{i}{2}(\mathcal{W}^2 - \mathcal{W}')$ and energy factor $i E / 2$ rather than the real Schrödinger equation Eq. (2)). Repaired imaginary-time Wick rotation ($t = i\tau$, real $\beta = 2$) is proved in `Papers.arxiv_2107_06494.wickRotation_fokkerPlanck_to_schrodinger` and `Papers.arxiv_2107_06494.wickRotation_fokkerPlanck_to_timeDepSchrodinger_oneD`.
-- **Theorem 4** (Section 4, Eq. (30)):
-  Refuted by `Papers.arxiv_2107_06494.theorem4_superpotential_poly_refuted` (the sextic anharmonic superpotential $\mathcal{W}(x) = x^3$ has an $L^2$-normalizable ground state $\psi_0(x) = e^{-x^4/4}$, proved in `Papers.arxiv_2107_06494.sexticAnharmonic_groundState_schrodinger`, yet admits zero polynomial solutions of degree $\ge 1$ for any energy $E$) and `Papers.arxiv_2107_06494.literal_dif11_harmonic_refuted` (literal $+2iQ f'$ sign fails on the 1D harmonic oscillator for $E > 1$). The sign-repaired algebraic factorization is proved in `Papers.arxiv_2107_06494.qhj_polynomial_ode_repaired`.
-- **Theorem 7** (Section 4, Eqs. (34)–(35)):
-  Refuted by `Papers.arxiv_2107_06494.theorem7_kirchhoff_poly_refuted` (for $\mathcal{W}(x) = x^3$ and $n = 2$, $x = (-2^{-1/4}, 2^{-1/4})$ solves the stationary Kirchhoff equations, yet its nodal polynomial $X^2 - 2^{-1/2}$ solves no second-order ODE $-f'' + 2y^3 f' + C_0 f = 0$ on $\mathbb{R}$).
-- **Theorem 8** (Section 5, Eqs. (36)–(38)):
-  Refuted by `Papers.arxiv_2107_06494.theorem8_action_gradient_refuted` (the literal index set $i \neq j$ in Eq. (36) hits the singular term $\ln |x_k - x_k|$ whenever $n \ge 2$, and the partial derivative of its symmetrized form disagrees with Eq. (37) by sign and factor $2$, giving $-2i \neq i$ at $n = 2$) and `Papers.arxiv_2107_06494.theorem8_1d_action_refuted` (a quantity independent of the single coordinate $x$ cannot solve the 1D harmonic-oscillator QHJ Riccati equation Eq. (4)). The corrected $n$-variable log-gas critical-point equivalence is proved in `Papers.arxiv_2107_06494.dysonLogGasAction_critical_iff_kirchhoff`.
-- **Theorem 9** (Section 5, Eqs. (11), (39)):
-  Refuted by `Papers.arxiv_2107_06494.theorem9_literalTrH_beta_neg_i_refuted` (setting $\beta = -i$ in Eq. (11) inverts the Vandermonde product into $\prod |x_i - x_j|^{-1}$) and `Papers.arxiv_2107_06494.theorem9_phase_schrodinger_complex_potential` / `Papers.arxiv_2107_06494.theorem9_harmonic_purePhase_nonreal_potential` ($\psi = C e^{iH}$ for real $H \in C^2$ forces $\mathrm{Im}(V_{\mathrm{Sch}}) = \frac{1}{2}\Delta H$). The true $\beta = 2$ Calogero–Dyson Vandermonde–Gaussian harmonic eigenfunction theorem is proved in `Papers.arxiv_2107_06494.dyson_beta2_vandermonde_harmonic_eigenfunction`.
-- **Theorem 10** (Section 5, Eq. (40)):
-  Refuted by `Papers.arxiv_2107_06494.theorem10_sum_formula_refuted` (for $n \ge 1$ and $c \neq 0$, the GUE Vandermonde density never equals any sum $\sum_i \|\psi(x_i)\|^2$). The true GUE Hermite Slater-determinant density identity is proved in `Papers.arxiv_2107_06494.gueDensity_eq_slaterDet_hermite` (the separate typographical slips in Eqs. (44)–(45) are documented under Section 1 of `## Formalization Notes`).
-
-All downstream results in `arXiv:2107.06494v1` (Theorems 7–10) are directly evaluated in Lean 4 under standard Lean axioms, with explicit counterexample theorems alongside repaired counterparts where such counterparts exist (zero compiled claims omitted).
+This formalization establishes the sound mathematical results of `arXiv:2107.06494v1` (QHJ/Cole–Hopf equivalences, exact contour action quantization, Stieltjes' Jacobi and Hermite electrostatic equilibrium theorems, Fokker–Planck stationary Gibbs measures and weighted-$L^2$ symmetry equivalence, Choodnovsky–Choodnovsky Burgers pole dynamics, SUSY operator factorization, and exact Hermite/Laguerre/Jacobi illustrations), proves amended formulations for local sign/normalization discrepancies (documented in `## Formalization Notes`), and provides formal standard-Lean-axioms refutation theorems for compiled claims that do not hold as stated in `arXiv:2107.06494v1` (listed in `## Formalization Notes` above).
 
 ## Module Map
 

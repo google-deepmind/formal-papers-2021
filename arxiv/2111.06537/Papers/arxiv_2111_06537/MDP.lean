@@ -45,16 +45,18 @@ Unknown Evaluation Costs* (`arXiv:2111.06537v1`), under standard Lean axioms.
   `Papers.arxiv_2111_06537.sum_range_ite_stepReward`, and
   `Papers.arxiv_2111_06537.tsum_ite_stepReward`: finite, truncated, and infinite-series
   telescoping identities for $u(\mathcal{D}_{N_B}) - u(\mathcal{D}_0)$.
-- `Papers.arxiv_2111_06537.Policy` and `Papers.arxiv_2111_06537.BOInstance`: policies
-  $\pi = \{\pi_k\}$, Bayesian optimization problem instances $(p, f, c, B, \mathcal{D}_0)$,
-  trajectories `BOInstance.trajectory`, and trajectory stopping times `BOInstance.trajStoppingTime`.
+- `Papers.arxiv_2111_06537.Policy`, `Papers.arxiv_2111_06537.IsMeasurablePolicy`,
+  `Papers.arxiv_2111_06537.MeasurablePolicy`, and `Papers.arxiv_2111_06537.BOInstance`: policies
+  $\pi = \{\pi_k\}$, Borel-measurable policies, Bayesian optimization problem instances
+  $(p, f, c, B, \mathcal{D}_0)$, trajectories `BOInstance.trajectory`, and trajectory stopping
+  times `BOInstance.trajStoppingTime`.
 
 ## Source correspondence
 
-- Section 3 (``) and Section 3.1: `Observation`, `datasetUtility`,
-  `datasetCost`, `remainingBudget`, `Policy`, `BOInstance`, `BOInstance.trajectory`,
-  `BOInstance.trajStoppingTime`.
-- Section 3.3 (``): `stepReward`,
+- Section 3 and Section 3.1: `Observation`, `datasetUtility`,
+  `datasetCost`, `remainingBudget`, `Policy`, `IsMeasurablePolicy`, `MeasurablePolicy`,
+  `BOInstance`, `BOInstance.trajectory`, `BOInstance.trajStoppingTime`.
+- Section 3.3: `stepReward`,
   `stepReward_append_singleton_eq_max_sub`, `le_stoppingTime_iff_datasetCost_le`,
   `sum_range_ite_stepReward`, `tsum_ite_stepReward`.
 
@@ -221,7 +223,8 @@ theorem datasetUtility_le_iff {X : Type*} {D : List (Observation X)} (hD : D ≠
 theorem datasetUtility_le_append_singleton {X : Type*}
     {D : List (Observation X)} (hD : D ≠ []) (o : Observation X) :
     datasetUtility D ≤ datasetUtility (D ++ [o]) := by
-  rw [datasetUtility_append_singleton_of_ne_nil hD]; exact le_max_left _ _
+  rw [datasetUtility_append_singleton_of_ne_nil hD o]
+  exact le_max_left (datasetUtility D) o.objective
 
 /-- Cumulative evaluation cost $s(\mathcal{D}) = \sum_{(x, y, z) \in \mathcal{D}} z$. -/
 def datasetCost {X : Type*} (D : List (Observation X)) : ℝ := (D.map Observation.cost).sum
@@ -234,7 +237,9 @@ theorem datasetCost_def {X : Type*} (D : List (Observation X)) :
     datasetCost ([] : List (Observation X)) = 0 := by rfl
 /-- The cumulative cost of a singleton dataset is the observation's cost. -/
 theorem datasetCost_singleton {X : Type*} (o : Observation X) :
-    datasetCost [o] = o.cost := by simp [datasetCost]
+    datasetCost [o] = o.cost := by
+  change ([o].map Observation.cost).sum = o.cost
+  simp
 /-- Consing an observation adds its evaluation cost to the dataset cost. -/
 @[simp, grind =] theorem datasetCost_cons {X : Type*} (o : Observation X)
     (D : List (Observation X)) : datasetCost (o :: D) = o.cost + datasetCost D := by
@@ -325,13 +330,14 @@ theorem stepReward_append_singleton_eq_max_sub {X : Type*}
     {D : List (Observation X)} (hD : D ≠ []) (o : Observation X) :
     stepReward D (D ++ [o]) = max (o.objective - datasetUtility D) 0 := by
   unfold stepReward
-  rw [datasetUtility_append_singleton_of_ne_nil hD, max_comm, ← max_sub_sub_right, sub_self]
+  rw [datasetUtility_append_singleton_of_ne_nil hD o, max_comm (datasetUtility D) o.objective,
+    ← max_sub_sub_right, sub_self]
 
 /-- Appending an observation to a nonempty dataset yields a nonnegative one-step reward. -/
 theorem stepReward_append_singleton_nonneg {X : Type*}
     {D : List (Observation X)} (hD : D ≠ []) (o : Observation X) :
     0 ≤ stepReward D (D ++ [o]) := by
-  rw [stepReward_append_singleton_eq_max_sub hD]; exact le_max_right _ _
+  rw [stepReward_append_singleton_eq_max_sub hD o]; exact le_max_right _ _
 
 /-! ### Random Stopping Time $N_B$ and Telescoping Decomposition -/
 
@@ -404,9 +410,7 @@ theorem stoppingTime_le_floor_of_step_cost_ge {X : Type*} {B : ℝ}
     (hmin : ∀ k, c_min ≤ (obs k).cost) :
     stoppingTime B D ≤ Nat.floor ((B - datasetCost (D 0)) / c_min) := by
   unfold stoppingTime
-  by_cases hne : (budgetFeasibleSteps B D).Nonempty
-  · exact csSup_le hne (fun _ hk ↦ le_floor_of_mem_budgetFeasibleSteps hc hstep hmin hk)
-  · rw [Set.not_nonempty_iff_eq_empty.mp hne, csSup_empty]; exact Nat.zero_le _
+  exact csSup_le' fun _ hk ↦ le_floor_of_mem_budgetFeasibleSteps hc hstep hmin hk
 
 /-- When $s(\mathcal{D}_0) \le B$ and `budgetFeasibleSteps B D` is bounded above, $N_B$ is
 budget-feasible. -/
@@ -610,5 +614,352 @@ theorem BOInstance.datasetCost_trajectory_mono {X Ω : Type*} [MeasurableSpace �
     (P : BOInstance X Ω) (π : Policy X) (ω : Ω) :
     Monotone (fun n ↦ datasetCost (P.trajectory π ω n)) :=
   (P.datasetCost_trajectory_strictMono π ω).monotone
+
+/-! ### Measurable Policies and Trajectory Measurability -/
+
+/-- Canonical measurable space on `Observation X` induced by the coordinate projection
+`(o.point, o.objective, o.cost) : X × ℝ × ℝ`. -/
+@[instance_reducible]
+def observationMeasurableSpace (X : Type*) [MeasurableSpace X] :
+    MeasurableSpace (Observation X) :=
+  MeasurableSpace.comap (fun o : Observation X ↦ (o.point, o.objective, o.cost)) inferInstance
+
+/-- Canonical measurable space on `List α` induced by the length-indexed sequence representation
+`l ↦ ⟨l.length, l.get⟩ : List α → Σ n : ℕ, Fin n → α`. -/
+@[instance_reducible]
+def listMeasurableSpace (α : Type*) [MeasurableSpace α] : MeasurableSpace (List α) :=
+  MeasurableSpace.comap (fun l : List α ↦ (⟨l.length, l.get⟩ : Σ n : ℕ, Fin n → α))
+    inferInstance
+
+/-- A policy $\pi = \{\pi_n\}_{n \in \mathbb{N}}$ is measurable if each step map
+$\pi_n : \mathrm{List}(\mathrm{Observation}\,X) \to X$ is measurable with respect to the
+canonical measurable space on observation histories. -/
+def IsMeasurablePolicy {X : Type*} [MeasurableSpace X] (π : Policy X) : Prop :=
+  ∀ n : ℕ, @Measurable (List (Observation X)) X
+    (@listMeasurableSpace (Observation X) (observationMeasurableSpace X))
+    inferInstance (π n)
+
+/-- Subtype of measurable Bayesian optimization sampling policies. -/
+abbrev MeasurablePolicy (X : Type*) [MeasurableSpace X] : Type _ :=
+  {π : Policy X // IsMeasurablePolicy π}
+
+/-- Every constant policy is measurable. -/
+theorem isMeasurablePolicy_const {X : Type*} [MeasurableSpace X] (x : X) :
+    IsMeasurablePolicy (fun _ _ ↦ x) := fun _ ↦ measurable_const
+
+/-- Every time-only policy `fun n _ ↦ f n` is measurable. -/
+theorem isMeasurablePolicy_timeDependent {X : Type*} [MeasurableSpace X] (f : ℕ → X) :
+    IsMeasurablePolicy (fun n _ ↦ f n) := fun _ ↦ measurable_const
+
+/-- Every policy on a subsingleton domain `X` is measurable. -/
+theorem isMeasurablePolicy_of_subsingleton {X : Type*} [MeasurableSpace X] [Subsingleton X]
+    (π : Policy X) : IsMeasurablePolicy π := by
+  intro n
+  have hconst : π n = fun _ ↦ π n [] := funext fun _ ↦ Subsingleton.elim _ _
+  rw [hconst]
+  exact measurable_const
+
+instance instNonemptyMeasurablePolicy {X : Type*} [MeasurableSpace X] [Nonempty X] :
+    Nonempty (MeasurablePolicy X) :=
+  ⟨⟨fun _ _ ↦ Classical.arbitrary X, isMeasurablePolicy_const _⟩⟩
+
+private lemma measurable_sigma_iff {ι : Type*} {β : ι → Type*} {γ : Type*}
+    [(i : ι) → MeasurableSpace (β i)] [MeasurableSpace γ] (f : (Σ i, β i) → γ) :
+    Measurable f ↔ ∀ i : ι, Measurable (fun v : β i ↦ f ⟨i, v⟩) := by
+  constructor
+  · intro hf i s hs
+    exact MeasurableSpace.measurableSet_iInf.mp (hf hs) i
+  · intro hf s hs
+    rw [MeasurableSpace.measurableSet_iInf]
+    intro i
+    exact hf i hs
+
+private lemma measurable_sigma_mk {ι : Type*} {β : ι → Type*}
+    [(i : ι) → MeasurableSpace (β i)] (i : ι) :
+    Measurable (Sigma.mk i : β i → Σ j, β j) :=
+  fun _ hs ↦ MeasurableSpace.measurableSet_iInf.mp hs i
+
+private lemma measurable_observation_mk {X Ω : Type*} [MeasurableSpace X] [MeasurableSpace Ω]
+    {x : Ω → X} {y z : Ω → ℝ} (hx : Measurable x) (hy : Measurable y) (hz : Measurable z)
+    (hpos : ∀ ω, 0 < z ω) :
+    @Measurable Ω (Observation X) _ (observationMeasurableSpace X)
+      (fun ω ↦ ⟨x ω, y ω, z ω, hpos ω⟩) := by
+  let _ : MeasurableSpace (Observation X) := observationMeasurableSpace X
+  rw [measurable_comap_iff]
+  exact hx.prodMk (hy.prodMk hz)
+
+private lemma measurable_observation_objective {X : Type*} [MeasurableSpace X] :
+    @Measurable (Observation X) ℝ (observationMeasurableSpace X) _ Observation.objective := by
+  let _ : MeasurableSpace (Observation X) := observationMeasurableSpace X
+  have hcoord : Measurable (fun o : Observation X ↦ (o.point, o.objective, o.cost)) :=
+    measurable_comap_iff.mp measurable_id
+  exact measurable_fst.comp (measurable_snd.comp hcoord)
+
+private lemma measurable_observation_cost {X : Type*} [MeasurableSpace X] :
+    @Measurable (Observation X) ℝ (observationMeasurableSpace X) _ Observation.cost := by
+  let _ : MeasurableSpace (Observation X) := observationMeasurableSpace X
+  have hcoord : Measurable (fun o : Observation X ↦ (o.point, o.objective, o.cost)) :=
+    measurable_comap_iff.mp measurable_id
+  exact measurable_snd.comp (measurable_snd.comp hcoord)
+
+private lemma measurable_listMax_ofFn {α : Type*} [MeasurableSpace α]
+    (g : α → ℝ) (hg : Measurable g) :
+    ∀ n : ℕ, Measurable (fun v : Fin n → α ↦ listMax (List.ofFn fun i ↦ g (v i)))
+  | 0 => by simp
+  | 1 => by
+      simp only [List.ofFn_succ, Fin.isValue, List.ofFn_zero, listMax_singleton]
+      exact hg.comp (measurable_pi_apply 0)
+  | n + 2 => by
+      have ih := measurable_listMax_ofFn g hg (n + 1)
+      have hsucc : (fun v : Fin (n + 2) → α ↦ listMax (List.ofFn fun i ↦ g (v i))) =
+          fun v ↦ max (g (v 0)) (listMax (List.ofFn fun i : Fin (n + 1) ↦ g (v i.succ))) := by
+        ext v
+        simp only [List.ofFn_succ, listMax_cons_cons]
+      rw [hsucc]
+      exact (hg.comp (measurable_pi_apply 0)).max
+        (ih.comp (Measurable.of_eval fun i ↦ measurable_pi_apply i.succ))
+
+/-- `datasetUtility` is measurable with respect to the canonical measurable space on
+observation histories. -/
+theorem measurable_datasetUtility {X : Type*} [MeasurableSpace X] :
+    @Measurable (List (Observation X)) ℝ
+      (@listMeasurableSpace (Observation X) (observationMeasurableSpace X)) _
+      datasetUtility := by
+  let _ : MeasurableSpace (Observation X) := observationMeasurableSpace X
+  let _ : MeasurableSpace (List (Observation X)) := listMeasurableSpace (Observation X)
+  let F : (Σ n : ℕ, Fin n → Observation X) → ℝ :=
+    fun p ↦ listMax (List.ofFn fun i ↦ (p.2 i).objective)
+  have hF : Measurable F := by
+    rw [measurable_sigma_iff]
+    intro n
+    exact measurable_listMax_ofFn Observation.objective measurable_observation_objective n
+  have hcomp : (datasetUtility : List (Observation X) → ℝ) =
+      F ∘ (fun l : List (Observation X) ↦
+        (⟨l.length, l.get⟩ : Σ n : ℕ, Fin n → Observation X)) := by
+    ext l
+    dsimp [F, datasetUtility]
+    congr 1
+    conv_lhs => rw [← List.ofFn_get l]
+    rw [List.map_ofFn]
+    rfl
+  rw [hcomp]
+  exact hF.comp (measurable_comap_iff.mp measurable_id)
+
+/-- `datasetCost` is measurable with respect to the canonical measurable space on
+observation histories. -/
+theorem measurable_datasetCost {X : Type*} [MeasurableSpace X] :
+    @Measurable (List (Observation X)) ℝ
+      (@listMeasurableSpace (Observation X) (observationMeasurableSpace X)) _
+      datasetCost := by
+  let _ : MeasurableSpace (Observation X) := observationMeasurableSpace X
+  let _ : MeasurableSpace (List (Observation X)) := listMeasurableSpace (Observation X)
+  let F : (Σ n : ℕ, Fin n → Observation X) → ℝ :=
+    fun p ↦ ∑ i : Fin p.1, (p.2 i).cost
+  have hF : Measurable F := by
+    rw [measurable_sigma_iff]
+    intro n
+    exact Finset.measurable_sum Finset.univ fun i _ ↦
+      measurable_observation_cost.comp (measurable_pi_apply i)
+  have hcomp : (datasetCost : List (Observation X) → ℝ) =
+      F ∘ (fun l : List (Observation X) ↦
+        (⟨l.length, l.get⟩ : Σ n : ℕ, Fin n → Observation X)) := by
+    ext l
+    dsimp [F, datasetCost]
+    conv_lhs => rw [← List.ofFn_get l]
+    rw [List.map_ofFn, List.sum_ofFn]
+    rfl
+  rw [hcomp]
+  exact hF.comp (measurable_comap_iff.mp measurable_id)
+
+private lemma BOInstance.trajectory_length {X Ω : Type*} [MeasurableSpace Ω]
+    (P : BOInstance X Ω) (π : Policy X) (ω : Ω) (n : ℕ) :
+    (P.trajectory π ω n).length = P.initData.length + n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      rw [BOInstance.trajectory_succ, List.length_append, List.length_singleton, ih]
+      omega
+
+private lemma measurable_list_of_const_length {Ω α : Type*} [MeasurableSpace Ω]
+    [MeasurableSpace α] {D : Ω → List α} {m : ℕ} (hlen : ∀ ω, (D ω).length = m)
+    (hget : ∀ i : Fin m, Measurable (fun ω ↦ (D ω).get (i.cast (hlen ω).symm))) :
+    @Measurable Ω (List α) _ (listMeasurableSpace α) D := by
+  let _ : MeasurableSpace (List α) := listMeasurableSpace α
+  rw [measurable_comap_iff]
+  change Measurable (fun ω ↦ (⟨(D ω).length, (D ω).get⟩ : Σ k : ℕ, Fin k → α))
+  have heq : (fun ω ↦ (⟨(D ω).length, (D ω).get⟩ : Σ k : ℕ, Fin k → α)) =
+      fun ω ↦ (⟨m, fun i : Fin m ↦ (D ω).get (i.cast (hlen ω).symm)⟩ : Σ k : ℕ, Fin k → α) := by
+    ext ω
+    · exact hlen ω
+    · refine Function.hfunext (congrArg Fin (hlen ω)) fun i j hij ↦ ?_
+      have hi : i = j.cast (hlen ω).symm :=
+        Fin.ext (by simpa using (Fin.heq_ext_iff (hlen ω)).mp hij)
+      rw [hi]
+  rw [heq]
+  exact (measurable_sigma_mk m).comp (Measurable.of_eval hget)
+
+/-- Under joint measurability of `P.obj` and `P.cost`, every measurable policy induces a
+measurable trajectory state $\omega \mapsto \mathcal{D}_n(\pi, \omega)$ at every step $n$. -/
+theorem BOInstance.measurable_trajectory {X Ω : Type*} [MeasurableSpace X] [MeasurableSpace Ω]
+    {P : BOInstance X Ω} (hobj : Measurable (Function.uncurry P.obj))
+    (hcost : Measurable (Function.uncurry P.cost)) {π : Policy X} (hπ : IsMeasurablePolicy π) :
+    ∀ n : ℕ, @Measurable Ω (List (Observation X)) _
+      (@listMeasurableSpace (Observation X) (observationMeasurableSpace X))
+      (fun ω ↦ P.trajectory π ω n) := by
+  let _ : MeasurableSpace (Observation X) := observationMeasurableSpace X
+  let _ : MeasurableSpace (List (Observation X)) := listMeasurableSpace (Observation X)
+  have haux : ∀ n : ℕ,
+      (∀ i : Fin (P.initData.length + n),
+        Measurable (fun ω ↦ (P.trajectory π ω n).get
+          (i.cast (P.trajectory_length π ω n).symm))) ∧
+      Measurable (fun ω ↦ P.trajectory π ω n) := by
+    intro n
+    induction n with
+    | zero =>
+      refine ⟨fun i ↦ ?_, measurable_const⟩
+      have hconst : (fun ω ↦ (P.trajectory π ω 0).get (i.cast (P.trajectory_length π ω 0).symm)) =
+          fun _ ↦ P.initData.get (i.cast rfl) := by
+        funext ω; rfl
+      rw [hconst]
+      exact measurable_const
+    | succ n ih =>
+      obtain ⟨ihget, ihmeas⟩ := ih
+      have hact : Measurable (fun ω ↦ π n (P.trajectory π ω n)) := (hπ n).comp ihmeas
+      have hobs : Measurable (fun ω ↦ P.obsAt ω (π n (P.trajectory π ω n))) := by
+        refine measurable_observation_mk hact ?_ ?_ (fun ω ↦ P.cost_pos ω _)
+        · exact hobj.comp (measurable_id.prodMk hact)
+        · exact hcost.comp (measurable_id.prodMk hact)
+      have hget_succ : ∀ i : Fin (P.initData.length + (n + 1)),
+          Measurable (fun ω ↦ (P.trajectory π ω (n + 1)).get
+            (i.cast (P.trajectory_length π ω (n + 1)).symm)) := by
+        intro i
+        by_cases hi : i.1 < P.initData.length + n
+        · have heq : (fun ω ↦ (P.trajectory π ω (n + 1)).get
+              (i.cast (P.trajectory_length π ω (n + 1)).symm)) =
+              fun ω ↦ (P.trajectory π ω n).get
+                ((⟨i.1, hi⟩ : Fin (P.initData.length + n)).cast
+                  (P.trajectory_length π ω n).symm) := by
+            funext ω
+            simp only [BOInstance.trajectory_succ, List.get_eq_getElem, Fin.val_cast]
+            have hlt : i.1 < (P.trajectory π ω n).length := by
+              rw [P.trajectory_length]; exact hi
+            exact List.getElem_append_left hlt
+          rw [heq]
+          exact ihget ⟨i.1, hi⟩
+        · have hi_eq : i.1 = P.initData.length + n := by omega
+          have heq : (fun ω ↦ (P.trajectory π ω (n + 1)).get
+              (i.cast (P.trajectory_length π ω (n + 1)).symm)) =
+              fun ω ↦ P.obsAt ω (π n (P.trajectory π ω n)) := by
+            funext ω
+            simp only [BOInstance.trajectory_succ, List.get_eq_getElem, Fin.val_cast]
+            have hlen_le : (P.trajectory π ω n).length ≤ i.1 := by
+              rw [P.trajectory_length]; omega
+            rw [List.getElem_append_right hlen_le]
+            have hsub : i.1 - (P.trajectory π ω n).length = 0 := by
+              rw [P.trajectory_length]; omega
+            simp [hsub]
+          rw [heq]
+          exact hobs
+      exact ⟨hget_succ, measurable_list_of_const_length (P.trajectory_length π · (n + 1)) hget_succ⟩
+  intro n
+  exact (haux n).2
+
+/-- Under joint measurability of `P.obj` and `P.cost` and a per-realization positive cost lower
+bound $c_{\min}(\omega) > 0$, every measurable policy induces a measurable stopping time
+$\omega \mapsto N_B(\pi, \omega)$. -/
+theorem BOInstance.measurable_trajStoppingTime {X Ω : Type*} [MeasurableSpace X]
+    [MeasurableSpace Ω] {P : BOInstance X Ω} (hobj : Measurable (Function.uncurry P.obj))
+    (hcost : Measurable (Function.uncurry P.cost)) {c_min : Ω → ℝ} (hc : ∀ ω, 0 < c_min ω)
+    (hmin : ∀ ω x, c_min ω ≤ P.cost ω x) {π : Policy X} (hπ : IsMeasurablePolicy π) :
+    Measurable (P.trajStoppingTime π) := by
+  let _ : MeasurableSpace (Observation X) := observationMeasurableSpace X
+  let _ : MeasurableSpace (List (Observation X)) := listMeasurableSpace (Observation X)
+  have hcost_meas : ∀ k : ℕ, Measurable (fun ω ↦ datasetCost (P.trajectory π ω k)) :=
+    fun k ↦ measurable_datasetCost.comp (P.measurable_trajectory hobj hcost hπ k)
+  have hsingleton : ∀ k : ℕ, MeasurableSet (P.trajStoppingTime π ⁻¹' {k}) := by
+    intro k
+    by_cases hB : datasetCost P.initData ≤ P.budget
+    · have hpre : P.trajStoppingTime π ⁻¹' {k} =
+          {ω | datasetCost (P.trajectory π ω k) ≤ P.budget} ∩
+            {ω | P.budget < datasetCost (P.trajectory π ω (k + 1))} := by
+        ext ω
+        simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_inter_iff, Set.mem_ofPred_eq]
+        have hbdd : BddAbove (budgetFeasibleSteps P.budget (P.trajectory π ω)) :=
+          bddAbove_budgetFeasibleSteps_of_step_cost_ge (hc ω)
+            (fun n ↦ P.trajectory_succ π ω n)
+            (fun n ↦ by rw [BOInstance.obsAt_cost]; exact hmin ω _)
+        have hmono := P.datasetCost_trajectory_mono π ω
+        constructor
+        · rintro rfl
+          have h1 : datasetCost (P.trajectory π ω (P.trajStoppingTime π ω)) ≤ P.budget :=
+            datasetCost_stoppingTime_le (by rw [BOInstance.trajectory_zero]; exact hB) hbdd
+          have h2 : P.budget < datasetCost (P.trajectory π ω (P.trajStoppingTime π ω + 1)) :=
+            lt_datasetCost_stoppingTime_succ hbdd
+          exact ⟨h1, h2⟩
+        · rintro ⟨hk1, hk2⟩
+          have hle1 : k ≤ P.trajStoppingTime π ω := le_csSup hbdd hk1
+          have hnot : ¬(k + 1 ≤ P.trajStoppingTime π ω) := by
+            intro hge
+            have h1 : datasetCost (P.trajectory π ω (P.trajStoppingTime π ω)) ≤ P.budget :=
+              datasetCost_stoppingTime_le (by rw [BOInstance.trajectory_zero]; exact hB) hbdd
+            linarith [hmono hge]
+          omega
+      rw [hpre]
+      exact (measurableSet_le (hcost_meas k) measurable_const).inter
+        (measurableSet_lt measurable_const (hcost_meas (k + 1)))
+    · have hstop0 : ∀ ω, P.trajStoppingTime π ω = 0 := by
+        intro ω
+        rw [BOInstance.trajStoppingTime_def, stoppingTime_def]
+        have hempty : budgetFeasibleSteps P.budget (P.trajectory π ω) = ∅ := by
+          ext n
+          simp only [mem_budgetFeasibleSteps_iff, Set.mem_empty_iff_false, iff_false]
+          intro hn
+          exact hB (le_trans (by simpa using P.datasetCost_trajectory_mono π ω (Nat.zero_le n)) hn)
+        simp [hempty]
+      have hpre : P.trajStoppingTime π ⁻¹' {k} = if k = 0 then Set.univ else ∅ := by
+        ext ω; simp [hstop0 ω, eq_comm]
+      rw [hpre]
+      split_ifs <;> simp
+  intro s _
+  have hpre : P.trajStoppingTime π ⁻¹' s = ⋃ k ∈ s, P.trajStoppingTime π ⁻¹' {k} := by
+    ext ω; simp
+  rw [hpre]
+  exact MeasurableSet.biUnion (Set.to_countable s) fun k _ ↦ hsingleton k
+
+private lemma measurable_nat_indexed {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
+    {g : ℕ → Ω → α} (hg : ∀ n, Measurable (g n)) {k : Ω → ℕ} (hk : Measurable k) :
+    Measurable (fun ω ↦ g (k ω) ω) := by
+  intro s hs
+  have hpre : (fun ω ↦ g (k ω) ω) ⁻¹' s = ⋃ n : ℕ, (k ⁻¹' {n}) ∩ ((g n) ⁻¹' s) := by
+    ext ω
+    simp only [Set.mem_preimage, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_singleton_iff]
+    constructor
+    · intro h; exact ⟨k ω, rfl, h⟩
+    · rintro ⟨n, hn, hgn⟩; rwa [hn]
+  rw [hpre]
+  exact MeasurableSet.iUnion fun n ↦ (hk (measurableSet_singleton n)).inter (hg n hs)
+
+/-- Under joint measurability of `P.obj` and `P.cost` and a per-realization positive cost lower
+bound $c_{\min}(\omega) > 0$, every measurable policy induces measurable truncated and terminal
+utility gains. -/
+theorem BOInstance.measurable_utilityGain_of_measurablePolicy {X Ω : Type*} [MeasurableSpace X]
+    [MeasurableSpace Ω] {P : BOInstance X Ω} (hobj : Measurable (Function.uncurry P.obj))
+    (hcost : Measurable (Function.uncurry P.cost)) {c_min : Ω → ℝ} (hc : ∀ ω, 0 < c_min ω)
+    (hmin : ∀ ω x, c_min ω ≤ P.cost ω x) {π : Policy X} (hπ : IsMeasurablePolicy π) :
+    (∀ N : ℕ, Measurable (fun ω ↦
+        datasetUtility (P.trajectory π ω (min N (P.trajStoppingTime π ω))) -
+          datasetUtility P.initData)) ∧
+      Measurable (fun ω ↦
+        datasetUtility (P.trajectory π ω (P.trajStoppingTime π ω)) -
+          datasetUtility P.initData) := by
+  let _ : MeasurableSpace (Observation X) := observationMeasurableSpace X
+  let _ : MeasurableSpace (List (Observation X)) := listMeasurableSpace (Observation X)
+  have hutil : ∀ k : ℕ, Measurable (fun ω ↦ datasetUtility (P.trajectory π ω k)) :=
+    fun k ↦ measurable_datasetUtility.comp (P.measurable_trajectory hobj hcost hπ k)
+  have hstop : Measurable (P.trajStoppingTime π) :=
+    P.measurable_trajStoppingTime hobj hcost hc hmin hπ
+  refine ⟨fun N ↦ ?_, ?_⟩
+  · exact (measurable_nat_indexed hutil (measurable_const.min hstop)).sub measurable_const
+  · exact (measurable_nat_indexed hutil hstop).sub measurable_const
 
 end Papers.arxiv_2111_06537

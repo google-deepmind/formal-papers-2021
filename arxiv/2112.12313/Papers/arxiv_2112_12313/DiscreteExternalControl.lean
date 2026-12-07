@@ -20,7 +20,7 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 /-!
 # Discrete External Corrective Control, Iterative Optimality Step, and Regional Benchmarks
 
-Lean 4 formalization (under standard Lean axioms) of Section 4.3 (`\eqref{eq_59}`–`\eqref{eq_62}`,
+Lean 4 formalization (under standard Lean axioms) of Section 4.3 (Eqs. (61)–(64),
 lines 726–753), the iterative forward-backward optimal-control step (`Section 4.2` steps 1–7,
 lines 715–724 & `Section 4.3` line 752), and concrete Novosibirsk regional benchmarks
 (`Section 4.4`–`Section 4.5`) from Petrakova and Krivorotko, *Mean field game for modeling of
@@ -28,12 +28,12 @@ COVID-19 spread* (`ArticleMFG_COVID.tex`).
 
 ## Main declarations
 
-- **Discrete external corrective control (`\eqref{eq_59}`)**:
+- **Discrete external corrective control (Eq. (61))**:
   `discTotalControlWithExternal`, `discTotalControlWithExternal_correctiveControl_of_nonpos`,
   `discTotalControlWithExternal_correctiveControl_of_pos`,
   `SatisfiesDiscZeroBoundaryControl.discTotalControlWithExternal_correctiveControl`,
   `SatisfiesDiscCFL.discTotalControlWithExternal_correctiveControl`.
-- **Discrete external objective, Lagrangian, and optimality (`\eqref{eq_60}`–`\eqref{eq_62}`)**:
+- **Discrete external objective, Lagrangian, and optimality (Eqs. (62)–(64))**:
   `discExternalMfgCostFunctional`, `discExternalMfgLagrangian`,
   `SatisfiesDiscExternalControlOptimality`, `discExternalOptimality_correctiveControl_of_neg`,
   `discExternalOptimality_correctiveControl_of_pos`.
@@ -46,26 +46,26 @@ COVID-19 spread* (`ArticleMFG_COVID.tex`).
 ## Source correspondence
 
 - `ArticleMFG_COVID.tex`, Section 4.2 (steps 1–7), Section 4.3
-  (`\eqref{eq_59}`–`\eqref{eq_62}`), and Sections 4.4–4.5 (Cases (1)–(3)).
+  (Eqs. (61)–(64)), and Sections 4.4–4.5 (Cases (1)–(3)).
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open scoped ContDiff
 
 namespace Papers.arxiv_2112_12313
 
-/-! ### 1. Discrete Total Control with External Influence (`\eqref{eq_59}`) -/
+/-! ### 1. Discrete Total Control with External Influence (Eq. (61)) -/
 
 section DiscreteExternal
 
 /-- Total discrete interface control
 $\alpha_{k,r}^{i,h} = \hat{\alpha}_{k,r}^{i,h} + \rho^i(\hat{\alpha}_{k,r}^{i,h}, t_k, x_r)$
-from `\eqref{eq_59}`. -/
+from Eq. (61). -/
 noncomputable def discTotalControlWithExternal {M N : ℕ}
     (ρ : SIRCCompartment → ℝ → ℝ → ℝ → ℝ)
     (αHat : SIRCCompartment → Fin (M + 1) → Fin (N + 1) → ℝ)
@@ -77,7 +77,7 @@ theorem discTotalControlWithExternal_def {M N : ℕ}
     (αHat : SIRCCompartment → Fin (M + 1) → Fin (N + 1) → ℝ)
     (T : ℝ) (i : SIRCCompartment) (k : Fin (M + 1)) (r : Fin (N + 1)) :
     discTotalControlWithExternal ρ αHat T i k r =
-      αHat i k r + ρ i (αHat i k r) (timeNode T M k.1) (spaceInterface N r.1) := rfl
+      αHat i k r + ρ i (αHat i k r) (timeNode T M k.1) (spaceInterface N r.1) := by rfl
 
 @[simp, grind =]
 theorem discTotalControlWithExternal_zero_external {M N : ℕ}
@@ -113,12 +113,14 @@ theorem SatisfiesDiscZeroBoundaryControl.discTotalControlWithExternal_corrective
     (hbc : SatisfiesDiscZeroBoundaryControl αHat) (c₃ : SIRCCompartment → ℝ) (T : ℝ) :
     SatisfiesDiscZeroBoundaryControl
       (discTotalControlWithExternal (correctiveControl c₃) αHat T) := by
+  rw [satisfiesDiscZeroBoundaryControl_iff]
+  have hbc' := satisfiesDiscZeroBoundaryControl_iff.mp hbc
   intro i k
   refine ⟨?_, ?_⟩
   · rw [discTotalControlWithExternal_correctiveControl_of_nonpos c₃ αHat T i k 0
-      (le_of_eq (hbc i k).1), (hbc i k).1]
+      (le_of_eq (hbc' i k).1), (hbc' i k).1]
   · rw [discTotalControlWithExternal_correctiveControl_of_nonpos c₃ αHat T i k (Fin.last N)
-      (le_of_eq (hbc i k).2), (hbc i k).2]
+      (le_of_eq (hbc' i k).2), (hbc' i k).2]
 
 /-- Discrete Courant–Friedrichs–Lewy stability `SatisfiesDiscCFL` is preserved under
 `discTotalControlWithExternal (correctiveControl c₃)` whenever `0 < T` and `c₃ i ∈ [0, 2]`. -/
@@ -128,7 +130,9 @@ theorem SatisfiesDiscCFL.discTotalControlWithExternal_correctiveControl {T : ℝ
     (hcfl : SatisfiesDiscCFL T M N σ αHat) (hT : 0 < T) (c₃ : SIRCCompartment → ℝ)
     (hc₃ : ∀ i : SIRCCompartment, c₃ i ∈ Set.Icc (0 : ℝ) 2) :
     SatisfiesDiscCFL T M N σ (discTotalControlWithExternal (correctiveControl c₃) αHat T) := by
-  refine ⟨hcfl.1, fun i k r ↦ ?_⟩
+  rw [satisfiesDiscCFL_iff]
+  have hcfl' := satisfiesDiscCFL_iff.mp hcfl
+  refine ⟨hcfl'.1, fun i k r ↦ ?_⟩
   have hτ : 0 ≤ timeStep T M := by
     rw [timeStep_def]; exact div_nonneg hT.le (Nat.cast_nonneg M)
   have habs_le :
@@ -142,13 +146,13 @@ theorem SatisfiesDiscCFL.discTotalControlWithExternal_correctiveControl {T : ℝ
       exact mul_le_of_le_one_left hpos.le hc1
     · push Not at hpos
       rw [discTotalControlWithExternal_correctiveControl_of_nonpos c₃ αHat T i k.succ r hpos]
-  exact (mul_le_mul_of_nonneg_left habs_le hτ).trans (hcfl.2 i k r)
+  exact (mul_le_mul_of_nonneg_left habs_le hτ).trans (hcfl'.2 i k r)
 
-/-! ### 2. Discrete External Objective, Lagrangian, and Optimality (`\eqref{eq_60}`–`\eqref{eq_62}`)
+/-! ### 2. Discrete External Objective, Lagrangian, and Optimality (Eqs. (62)–(64))
 -/
 
 /-- Discrete Mean Field Game cost functional `J^h(m^h, \hat{\alpha}^h)` under external influence
-(`\eqref{eq_60}`–`\eqref{eq_61}`), evaluating the strategy cost on the individual policy
+(Eqs. (62)–(63)), evaluating the strategy cost on the individual policy
 `\hat{\alpha}^h` while the density `m^h` evolves under the total controlled drift. -/
 noncomputable def discExternalMfgCostFunctional (T : ℝ) {M N : ℕ} (c₁ c₂ : SIRCCompartment → ℝ)
     (m : SIRCCompartment → Fin (M + 1) → Fin N → ℝ)
@@ -158,7 +162,7 @@ noncomputable def discExternalMfgCostFunctional (T : ℝ) {M N : ℕ} (c₁ c₂
 theorem discExternalMfgCostFunctional_def (T : ℝ) {M N : ℕ} (c₁ c₂ : SIRCCompartment → ℝ)
     (m : SIRCCompartment → Fin (M + 1) → Fin N → ℝ)
     (αHat : SIRCCompartment → Fin (M + 1) → Fin (N + 1) → ℝ) :
-    discExternalMfgCostFunctional T c₁ c₂ m αHat = discMfgCostFunctional T c₁ c₂ m αHat := rfl
+    discExternalMfgCostFunctional T c₁ c₂ m αHat = discMfgCostFunctional T c₁ c₂ m αHat := by rfl
 
 @[simp, grind =]
 theorem discExternalMfgCostFunctional_apply (T : ℝ) {M N : ℕ} (c₁ c₂ : SIRCCompartment → ℝ)
@@ -169,10 +173,11 @@ theorem discExternalMfgCostFunctional_apply (T : ℝ) {M N : ℕ} (c₁ c₂ : S
         (discRunningCost T αHat i k j * m i k.castSucc j +
           statePayment c₁ c₂ i (timeNode T M k.1) (cellCenter N (j : ℤ))
             (m i k.castSucc j)) * timeStep T M * spaceStep N) +
-        ∑ j : Fin N, spaceStep N * ((m .I (Fin.last M) j) ^ 2 / 2) := rfl
+        ∑ j : Fin N, spaceStep N * ((m .I (Fin.last M) j) ^ 2 / 2) := by
+  rw [discExternalMfgCostFunctional_def, discMfgCostFunctional_def]
 
 /-- Discrete Mean Field Game saddle-point Lagrangian under external corrective control `\rho`
-(`\eqref{eq_62}`): the individual cost depends on `\hat{\alpha}^h`, while the weak FPK constraint
+(Eq. (64)): the individual cost depends on `\hat{\alpha}^h`, while the weak FPK constraint
 uses `\alpha^h = \hat{\alpha}^h + \rho(\hat{\alpha}^h)`. -/
 noncomputable def discExternalMfgLagrangian (T β μ ε γ δ : ℝ) {M N : ℕ} [NeZero N]
     (σ c₁ c₂ : SIRCCompartment → ℝ) (ρ : SIRCCompartment → ℝ → ℝ → ℝ → ℝ)
@@ -191,7 +196,7 @@ theorem discExternalMfgLagrangian_def (T β μ ε γ δ : ℝ) {M N : ℕ} [NeZe
     discExternalMfgLagrangian T β μ ε γ δ σ c₁ c₂ ρ m αHat v =
       discExternalMfgCostFunctional T c₁ c₂ m αHat -
         ∑ i : SIRCCompartment,
-          discWeakResidual T β μ ε γ δ σ m (discTotalControlWithExternal ρ αHat T) v i := rfl
+          discWeakResidual T β μ ε γ δ σ m (discTotalControlWithExternal ρ αHat T) v i := by rfl
 
 @[simp, grind =]
 theorem discExternalMfgLagrangian_zero_external (T β μ ε γ δ : ℝ) {M N : ℕ} [NeZero N]
@@ -207,8 +212,7 @@ theorem discExternalMfgLagrangian_zero_external (T β μ ε γ δ : ℝ) {M N : 
   rw [discExternalMfgLagrangian_def, discExternalMfgCostFunctional_def, htot,
     discMfgLagrangian_def]
 
-/-- First-order discrete external control optimality condition (`\eqref{eq_29}`, `\eqref{eq_58}`,
-`\eqref{eq_62}`):
+/-- First-order discrete external control optimality condition (Eqs. (29), (60), (64)):
 $\partial_{\hat{\alpha}} F_i(\hat{\alpha}_{k+1, r}^i) +
   (1 + \partial_{\hat{\alpha}} \rho_i(\hat{\alpha}_{k+1, r}^i, t_{k+1}, x_r))
   (v_{k+1, r + 1/2}^i - v_{k+1, r - 1/2}^i) / h = 0$ at interior interfaces `1 ≤ r < N`. -/
@@ -217,6 +221,8 @@ def SatisfiesDiscExternalControlOptimality (T : ℝ) {M N : ℕ}
     (αHat : SIRCCompartment → Fin (M + 1) → Fin (N + 1) → ℝ)
     (v : SIRCCompartment → Fin (M + 1) → Fin N → ℝ) : Prop :=
   ∀ (i : SIRCCompartment) (k : Fin M) (r : Fin (N + 1)) (hr0 : 1 ≤ r.1) (hrN : r.1 < N),
+    DifferentiableAt ℝ (fun a ↦ ρ i a (timeNode T M k.succ.1) (spaceInterface N r.1))
+      (αHat i k.succ r) ∧
     strategyCostDeriv (αHat i k.succ r) +
       (1 + deriv (fun a ↦ ρ i a (timeNode T M k.succ.1) (spaceInterface N r.1))
         (αHat i k.succ r)) *
@@ -230,12 +236,14 @@ theorem satisfiesDiscExternalControlOptimality_def (T : ℝ) {M N : ℕ}
     (v : SIRCCompartment → Fin (M + 1) → Fin N → ℝ) :
     SatisfiesDiscExternalControlOptimality T ρ αHat v =
       (∀ (i : SIRCCompartment) (k : Fin M) (r : Fin (N + 1)) (hr0 : 1 ≤ r.1) (hrN : r.1 < N),
+        DifferentiableAt ℝ (fun a ↦ ρ i a (timeNode T M k.succ.1) (spaceInterface N r.1))
+          (αHat i k.succ r) ∧
         strategyCostDeriv (αHat i k.succ r) +
           (1 + deriv (fun a ↦ ρ i a (timeNode T M k.succ.1) (spaceInterface N r.1))
             (αHat i k.succ r)) *
           ((v i k.succ ⟨r.1, hrN⟩ -
             v i k.succ ⟨r.1 - 1, Nat.lt_trans (Nat.sub_lt hr0 Nat.one_pos) hrN⟩) /
-            spaceStep N) = 0) := rfl
+            spaceStep N) = 0) := by rfl
 
 @[simp, grind =]
 theorem satisfiesDiscExternalControlOptimality_iff (T : ℝ) {M N : ℕ}
@@ -244,6 +252,8 @@ theorem satisfiesDiscExternalControlOptimality_iff (T : ℝ) {M N : ℕ}
     {v : SIRCCompartment → Fin (M + 1) → Fin N → ℝ} :
     SatisfiesDiscExternalControlOptimality T ρ αHat v ↔
       ∀ (i : SIRCCompartment) (k : Fin M) (r : Fin (N + 1)) (hr0 : 1 ≤ r.1) (hrN : r.1 < N),
+        DifferentiableAt ℝ (fun a ↦ ρ i a (timeNode T M k.succ.1) (spaceInterface N r.1))
+          (αHat i k.succ r) ∧
         strategyCostDeriv (αHat i k.succ r) +
           (1 + deriv (fun a ↦ ρ i a (timeNode T M k.succ.1) (spaceInterface N r.1))
             (αHat i k.succ r)) *
@@ -268,7 +278,7 @@ theorem discExternalOptimality_correctiveControl_of_neg (T : ℝ) {M N : ℕ}
     (i : SIRCCompartment) (k : Fin M) (r : Fin (N + 1)) (hr0 : 1 ≤ r.1) (hrN : r.1 < N)
     (hneg : αHat i k.succ r < 0) :
     αHat i k.succ r = discOptimalControl v i k.succ r := by
-  have heq := hopt i k r hr0 hrN
+  have heq := (hopt i k r hr0 hrN).2
   rw [(hasDerivAt_correctiveControl_of_neg c₃ i _ _ hneg).deriv] at heq
   have hval : strategyCostDeriv (αHat i k.succ r) =
       -(v i k.succ ⟨r.1, hrN⟩ -
@@ -292,7 +302,7 @@ theorem discExternalOptimality_correctiveControl_of_pos (T : ℝ) {M N : ℕ}
         ((v i k.succ ⟨r.1, hrN⟩ -
           v i k.succ ⟨r.1 - 1, Nat.lt_trans (Nat.sub_lt hr0 Nat.one_pos) hrN⟩) /
           spaceStep N)) := by
-  have heq := hopt i k r hr0 hrN
+  have heq := (hopt i k r hr0 hrN).2
   rw [(hasDerivAt_correctiveControl_of_pos c₃ i _ _ hpos).deriv] at heq
   have hval : strategyCostDeriv (αHat i k.succ r) =
       -(1 - c₃ i) *
@@ -330,7 +340,7 @@ theorem discMfgIteratePolicy_def
       if k = 0 then 0
       else discOptimalControl
         (solveDiscHJBScaled T β μ ε γ δ σ c₁ c₂
-          (solveDiscFPKSIRC T β μ ε γ δ σ m₀ α) α) i k r := rfl
+          (solveDiscFPKSIRC T β μ ε γ δ σ m₀ α) α) i k r := by rfl
 
 /-- Fixed-point characterization of `discMfgIteratePolicy`: under `0 < T` and the diffusion
 Courant–Friedrichs–Lewy condition `h^2 ≤ 4 τ σ_i^2`, a policy `α` satisfying `α i 0 r = 0` is a
@@ -354,12 +364,15 @@ theorem discMfgIteratePolicy_fixed_iff [NeZero M] (hT : 0 < T)
     let v := solveDiscHJBScaled T β μ ε γ δ σ c₁ c₂ m α
     refine ⟨m, v, isDiscFPKSIRCSolution_solveDiscFPKSIRC hT β μ ε γ δ hcfl_diff m₀ α,
       isDiscHJBScaledSolution_solveDiscHJBScaled β μ ε γ δ c₁ c₂ m α hT hcfl_diff, ?_, ?_⟩
-    · intro i k r hr0 hrN
+    · rw [satisfiesDiscControlOptimality_iff]
+      intro i k r hr0 hrN
       have hα := congrFun (congrFun (congrFun hfix i) k.succ) r
       rw [discMfgIteratePolicy_def, ite_eq_right (Fin.succ_ne_zero k)] at hα
       rw [← hα]
-      exact satisfiesDiscControlOptimality_discOptimalControl v i k r hr0 hrN
-    · intro i k
+      exact satisfiesDiscControlOptimality_iff.mp
+        (satisfiesDiscControlOptimality_discOptimalControl v) i k r hr0 hrN
+    · rw [satisfiesDiscZeroBoundaryControl_iff]
+      intro i k
       rcases k with ⟨_ | q, hk⟩
       · have hk0 : (⟨0, hk⟩ : Fin (M + 1)) = 0 := rfl
         rw [hk0]; exact ⟨hinit i 0, hinit i (Fin.last N)⟩
@@ -385,7 +398,7 @@ theorem discMfgIteratePolicy_fixed_iff [NeZero M] (hT : 0 < T)
       have hs_eq : (⟨q + 1, hk⟩ : Fin (M + 1)) = s.succ := rfl
       rw [hs_eq, ite_eq_right (Fin.succ_ne_zero s)]
       exact ((existsUnique_discControlOptimality_and_zeroBoundary v).2.2 α hopt
-        (fun l j ↦ hbc l j.succ) i s r).symm
+        (fun l j ↦ satisfiesDiscZeroBoundaryControl_iff.mp hbc l j.succ) i s r).symm
 
 end IterativeStep
 
@@ -401,7 +414,7 @@ noncomputable def novosibirskTestMultiplier (i : SIRCCompartment) (t x : ℝ) : 
 
 theorem novosibirskTestMultiplier_def (i : SIRCCompartment) (t x : ℝ) :
     novosibirskTestMultiplier i t x =
-      (novosibirskHorizonT - t) * novosibirskInitDensityPeriod1 i x := rfl
+      (novosibirskHorizonT - t) * novosibirskInitDensityPeriod1 i x := by rfl
 
 /-- Joint Novosibirsk benchmark verification: `novosibirskTestMultiplier` is smooth (`C^∞`) on
 `ℝ × ℝ`, vanishes identically at `t = novosibirskHorizonT`, satisfies homogeneous Neumann boundary
@@ -421,17 +434,30 @@ theorem novosibirskTestMultiplier_benchmark :
         (optimalControl novosibirskTestMultiplier))
       novosibirskHorizonT := by
   have hneumann : SatisfiesNeumannBC novosibirskTestMultiplier novosibirskHorizonT := by
+    rw [satisfiesNeumannBC_iff]
     intro i t _
     have hbench := novosibirskInitDensityPeriod1_benchmark i
-    simp only [novosibirskTestMultiplier_def, deriv_const_mul_field, hbench.2.2.1,
-      hbench.2.2.2.1, mul_zero, and_self]
+    have hd0 : HasDerivAt (novosibirskInitDensityPeriod1 i) 0 0 :=
+      (hbench.1.differentiable (by simp) 0).hasDerivAt.congr_deriv hbench.2.2.1
+    have hd1 : HasDerivAt (novosibirskInitDensityPeriod1 i) 0 1 :=
+      (hbench.1.differentiable (by simp) 1).hasDerivAt.congr_deriv hbench.2.2.2.1
+    refine ⟨?_, ?_⟩
+    · simpa only [novosibirskTestMultiplier_def, mul_zero] using
+        hd0.const_mul (novosibirskHorizonT - t)
+    · simpa only [novosibirskTestMultiplier_def, mul_zero] using
+        hd1.const_mul (novosibirskHorizonT - t)
+  have hv_diff : ∀ i : SIRCCompartment, ∀ t ∈ Set.Icc 0 novosibirskHorizonT,
+      ∀ x ∈ Set.Icc 0 1, DifferentiableAt ℝ (fun y ↦ novosibirskTestMultiplier i t y) x := by
+    intro i t _ x _
+    exact (((novosibirskInitDensityPeriod1_benchmark i).1.differentiable (by simp) x).const_mul
+      (novosibirskHorizonT - t))
   have hzeroBC := satisfiesZeroBoundaryControl_optimalControl hneumann
   refine ⟨?_, ?_, hneumann,
-    satisfiesControlOptimality_optimalControl novosibirskTestMultiplier novosibirskHorizonT,
+    satisfiesControlOptimality_optimalControl novosibirskTestMultiplier novosibirskHorizonT hv_diff,
     hzeroBC, hzeroBC.totalControlWithExternal_correctiveControl novosibirskC3⟩
   · intro i
     have h : Function.uncurry (novosibirskTestMultiplier i) =
-        fun p : ℝ × ℝ ↦ (novosibirskHorizonT - p.1) * novosibirskInitDensityPeriod1 i p.2 := rfl
+        fun p : ℝ × ℝ ↦ (novosibirskHorizonT - p.1) * novosibirskInitDensityPeriod1 i p.2 := by rfl
     rw [h]
     exact (contDiff_const.sub contDiff_fst).mul
       ((novosibirskInitDensityPeriod1_benchmark i).1.comp contDiff_snd)
@@ -468,14 +494,17 @@ theorem novosibirskDiscExternal_benchmark :
   have hT : 0 < novosibirskHorizonT := by rw [novosibirskHorizonT_def]; norm_num
   have hc3 : ∀ i : SIRCCompartment, novosibirskC3 i ∈ Set.Icc (0 : ℝ) 2 := fun i ↦ by
     rw [novosibirskC3_apply]; exact ⟨by norm_num, by norm_num⟩
-  refine ⟨fun i ↦ contDiff_initDensity _ _ _,
-    fun i ↦ initDensity_nonneg (hprop_nn i) hσc hxc,
-    fun i ↦ ⟨deriv_initDensity_zero _ _ _, deriv_initDensity_one _ _ _⟩, ?_,
+  have hcase3 : ∀ i : SIRCCompartment, novosibirskInitDensityCase3 i =
+      initDensity (novosibirskInitPropPeriod3 i) ((5 : ℝ) / 10) ((2 : ℝ) / 10) :=
+    fun i ↦ funext (novosibirskInitDensityCase3_def i)
+  refine ⟨fun i ↦ by rw [hcase3]; exact contDiff_initDensity _ _ _,
+    fun i ↦ by rw [hcase3]; exact initDensity_nonneg (hprop_nn i) hσc hxc,
+    fun i ↦ by rw [hcase3]; exact ⟨deriv_initDensity_zero _ _ _, deriv_initDensity_one _ _ _⟩, ?_,
     fun αHat hcfl hbc ↦ ⟨hcfl.discTotalControlWithExternal_correctiveControl hT novosibirskC3 hc3,
       hbc.discTotalControlWithExternal_correctiveControl novosibirskC3 novosibirskHorizonT⟩⟩
   have hint : ∀ i : SIRCCompartment,
       ∫ x in (0 : ℝ)..1, novosibirskInitDensityCase3 i x = novosibirskInitPropPeriod3 i :=
-    fun i ↦ integral_initDensity _ hσc hxc
+    fun i ↦ by rw [hcase3]; exact integral_initDensity _ hσc hxc
   simp only [hint, sum_novosibirskInitPropPeriod3]
 
 end RegionalBenchmarks

@@ -48,7 +48,7 @@ with Cauchy data `u(x, 1) = ε f(x)` and `u_t(x, 1) = ε g(x)`.
 
 ## Source correspondence
 
-* `arXiv:2102.01137v1`:
+* `arXiv:2102.01137v2`:
   - ``: Cauchy problem formalized by `Papers.arxiv_2102_01137.IsEnergySolution`
   - ``: `Papers.arxiv_2102_01137.glasseyExp`
   - ``: `Papers.arxiv_2102_01137.tricomiExp`

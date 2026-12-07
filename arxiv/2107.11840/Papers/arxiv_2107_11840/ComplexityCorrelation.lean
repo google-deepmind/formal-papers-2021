@@ -43,23 +43,22 @@ binary Sequences* (`arXiv:2107.11840v1`), proved under standard Lean axioms:
 
 ## Main declarations
 
-* `Papers.«arxiv-2107.11840».exists_hasPeriodicFullPeak_of_sum_choose_ge`,
-  `Papers.«arxiv-2107.11840».exists_hasAperiodicHalfPeak_of_choose_ge`.
-* `Papers.«arxiv-2107.11840».nthLinearComplexity_gt_div_log_two_of_even_not_hasAperiodicHalfPeak`
-* `Papers.«arxiv-2107.11840».nthLinearComplexity_gt_of_even_not_hasAperiodicHalfPeak`
-* `Papers.«arxiv-2107.11840».exists_const_nthLinearComplexity_gt_of_even_not_hasAperiodicHalfPeak`
-* `Papers.«arxiv-2107.11840».nthLinearComplexity_gt_of_odd_not_hasAperiodicHalfPeak`
-* `Papers.«arxiv-2107.11840».hasAperiodicHalfPeak_two_of_nthMaxOrderComplexity_le_logb`,
-  `Papers.«arxiv-2107.11840».hasAperiodicHalfPeak_two_of_nthMaxOrderComplexity_le_log`,
-  `Papers.«arxiv-2107.11840».nthMaxOrderComplexity_gt_logb_sub_two_of_not_hasAperiodicHalfPeak`,
-  `Papers.«arxiv-2107.11840».nthMaxOrderComplexity_gt_log_sub_two_of_not_hasAperiodicHalfPeak`,
-  `Papers.«arxiv-2107.11840».complexityCorrelation_witness`.
+* `Papers.arxiv_2107_11840.exists_hasPeriodicFullPeak_of_sum_choose_ge`,
+  `Papers.arxiv_2107_11840.exists_hasAperiodicHalfPeak_of_choose_ge`.
+* `Papers.arxiv_2107_11840.nthLinearComplexity_gt_div_log_two_of_even_not_hasAperiodicHalfPeak`
+* `Papers.arxiv_2107_11840.nthLinearComplexity_gt_of_even_not_hasAperiodicHalfPeak`
+* `Papers.arxiv_2107_11840.exists_const_nthLinearComplexity_gt_of_even_not_hasAperiodicHalfPeak`
+* `Papers.arxiv_2107_11840.nthLinearComplexity_gt_of_odd_not_hasAperiodicHalfPeak`
+* `Papers.arxiv_2107_11840.hasAperiodicHalfPeak_two_of_nthMaxOrderComplexity_le_logb`,
+  `Papers.arxiv_2107_11840.hasAperiodicHalfPeak_two_of_nthMaxOrderComplexity_le_log`,
+  `Papers.arxiv_2107_11840.nthMaxOrderComplexity_gt_logb_sub_two_of_not_hasAperiodicHalfPeak`,
+  `Papers.arxiv_2107_11840.nthMaxOrderComplexity_gt_log_sub_two_of_not_hasAperiodicHalfPeak`,
+  `Papers.arxiv_2107_11840.complexityCorrelation_witness`.
 
 ## Source correspondence
 
 * `main.tex`:
-  - Section 2 (`\label{thm:periodic}`, `\label{cor:aperiodic}`, `\label{cor:result}`,
-    `\label{Thm:maximum}`): `exists_hasPeriodicFullPeak_of_sum_choose_ge`,
+  - Section 2 (Theorems 2, 3, and 5; Corollary 4): `exists_hasPeriodicFullPeak_of_sum_choose_ge`,
     `exists_hasAperiodicHalfPeak_of_choose_ge`,
     `nthLinearComplexity_gt_div_log_two_of_even_not_hasAperiodicHalfPeak`,
     `nthLinearComplexity_gt_of_even_not_hasAperiodicHalfPeak`,
@@ -72,13 +71,13 @@ binary Sequences* (`arXiv:2107.11840v1`), proved under standard Lean axioms:
 
 ## Formalization notes
 
-* In `arXiv:2107.11840v1`, Theorem 2 (`\label{thm:periodic}`) omits `2 ≤ T` and `2 ≤ t` (needed at
+* In `arXiv:2107.11840v1`, Theorem 2 omits `2 ≤ T` and `2 ≤ t` (needed at
   $T = 1$ or $t = 1$ for the all-zero sequence).
-* In `arXiv:2107.11840v1`, Corollary 4 (`\label{cor:result}`) writes strict $k < K$ and integer
+* In `arXiv:2107.11840v1`, Corollary 4 writes strict $k < K$ and integer
   division $K / 2$, failing at $K = 2$ and giving slope $1 < 3 / 2$ at odd $K = 3$; we formalize
   both the inclusive even-$K$ bound (`Even K`, `k ≤ K`) and the repaired odd-$K$ bound (`3 ≤ K`,
   `Odd K`, `k < K`) with `K - 1`.
-* In `arXiv:2107.11840v1`, Theorem 5 (`\label{Thm:maximum}`) writes $\log N - 2$ for the base-2
+* In `arXiv:2107.11840v1`, Theorem 5 writes $\log N - 2$ for the base-2
   logarithm; we provide both `Real.logb 2 N - 2` and `Real.log N - 2` forms.
 -/
 

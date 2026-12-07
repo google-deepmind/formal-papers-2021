@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Erich Cavalcanti, "Feynman Amplitudes in Periodically Compactified Spaces -- Spin 0",
-arXiv:2105.14425 (v1), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
+arXiv:2105.14425 (v2), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -22,7 +22,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 Proper-time Mellin-type integrals on `(0, ∞)` evaluating to `Real.Gamma` (zero-mode sector)
 and `Real.besselK` (nonzero-mode sector) in the sectorized near-dimensional-reduction and near-bulk
-parametric representations (`arXiv:2105.14425v1`).
+parametric representations (`arXiv:2105.14425v2`).
 
 ## Main declarations
 
@@ -36,7 +36,7 @@ parametric representations (`arXiv:2105.14425v1`).
 
 ## Source correspondence
 
-* `CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v1`):
+* `CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v2`):
   - Section 3 (``), ``, lines 486–500.
   - Section 4 (``), ``, lines 638–655.
 

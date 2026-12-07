@@ -1,5 +1,7 @@
 # Solver-free optimal control for Linear Dynamical Switched System by means of Geometric Algebra
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Anna Derevianko and Petr Vašík, *"Solver-free optimal control for Linear
 Dynamical Switched System by means of Geometric Algebra"*, `arXiv:2103.13803v1` (`arXiv:2103.13803`,
 English).

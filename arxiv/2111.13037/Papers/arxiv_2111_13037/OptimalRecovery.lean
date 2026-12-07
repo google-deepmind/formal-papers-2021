@@ -33,9 +33,13 @@ H. Owhadi, `arXiv:2111.13037v2`, `submitted2.tex`) under standard Lean axioms.
 * `dualQuadInner`, `dualQuadNormSq`, `dualQuadNormSq_eq_sSup`, `dualOptimalRecoveryGram`,
   `dualOptimalRecoverySol`, `dualOptimalRecoverySol_apply`,
   `dualQuadNormSq_eq_add_optimalRecovery`, `dualQuadNormSq_optimalRecoverySol`,
+  `dualOptimalRecoveryFixedDataRisk`, `dualOptimalRecoveryFixedDataRisk_vStar_le`,
+  `dualOptimalRecoveryFixedDataRisk_vStar_lt_of_ne`, `dualOptimalRecoveryGamePayoff`,
+  `dualOptimalRecoveryGamePayoff_optimalRecoverySol_le`,
   `exists_banach_Q_optimalRecovery_witness`: Banach-space quadratic norm via
   $Q : \mathcal{B}^* \simeq \mathcal{B}$, dual variational norm identity, explicit optimal
-  recovery solution, and joint non-vacuity witness on `EuclideanSpace ℝ (Fin 2)`.
+  recovery solution, exact `sSup` minimax optimality and uniqueness directly in the $Q$-norm,
+  and joint non-vacuity witness on `EuclideanSpace ℝ (Fin 2)`.
 * `optimalRecoveryGram`, `optimalRecoverySol`, `minimax_reflect_optimalRecoverySol`,
   `optimalRecoveryFixedDataRisk`, `optimalRecoveryFixedDataRisk_vStar_le`,
   `optimalRecoveryFixedDataRisk_vStar_lt_of_ne`, `optimalRecoveryGamePayoff`,
@@ -48,13 +52,13 @@ H. Owhadi, `arXiv:2111.13037v2`, `submitted2.tex`) under standard Lean axioms.
 
 ## Source correspondence
 
-* Appendix 5.2 (`\eqref{game}`, `\eqref{eqdkjdhkjhffORgameban}`, `submitted2.tex`):
-  `optimalRecoveryFixedDataRisk*`, `exists_relError_gt_one_of_ne_optimalRecoverySol`,
-  `optimalRecoveryGamePayoff*`.
-* Appendix 5.2 (`\eqref{sol_rep}`, `submitted2.tex`): `dualQuadInner*`, `dualQuadNormSq*`,
+* Appendix 5.2 (Eqs. (13)--(14), `submitted2.tex`): `dualOptimalRecoveryFixedDataRisk*`,
+  `dualOptimalRecoveryGamePayoff*`, `optimalRecoveryFixedDataRisk*`,
+  `exists_relError_gt_one_of_ne_optimalRecoverySol`, `optimalRecoveryGamePayoff*`.
+* Appendix 5.2 (Eq. (15), `submitted2.tex`): `dualQuadInner*`, `dualQuadNormSq*`,
   `dualOptimalRecoveryGram*`, `dualOptimalRecoverySol*`, `exists_banach_Q_optimalRecovery_witness`.
-* Appendix 5.2 (`\eqref{eqkjelkjefffhb}`, `\eqref{error_estimate}`, `submitted2.tex`):
-  `sampleGramMatrix`, `sampleCrossVec`, `rkhsOptimalRecovery*`, `norm_rkhsOptimalRecovery_sq`,
+* Appendix 5.2 (Eqs. (16) and (18), `submitted2.tex`): `sampleGramMatrix`, `sampleCrossVec`,
+  `rkhsOptimalRecovery*`, `norm_rkhsOptimalRecovery_sq`,
   `sqrt_quadForm_le_norm_of_rkhs_interpolates`, `krigingCondVar*`, `krigingCondStd*`,
   `abs_eval_sub_rkhsOptimalRecovery_le_norm*`.
 -/
@@ -330,6 +334,289 @@ theorem dualQuadNormSq_optimalRecoverySol {Q : StrongDual ℝ B ≃ₗ[ℝ] B}
       simp only [dualQuadInner_Q_right hSymm, vStar, dualOptimalRecoverySol_apply hSymm hΘ y,
         dotProduct]
       exact Finset.sum_congr rfl fun _ _ ↦ mul_comm _ _
+
+private lemma dualQuadInner_sub_optimalRecoverySol_eq_zero {Q : StrongDual ℝ B ≃ₗ[ℝ] B}
+    (hSymm : ∀ φ ψ : StrongDual ℝ B, φ (Q ψ) = ψ (Q φ)) {φ : Fin N → StrongDual ℝ B}
+    (hΘ : (dualOptimalRecoveryGram Q φ).PosDef) {y : Fin N → ℝ} {u : B}
+    (hu : ∀ i : Fin N, φ i u = y i) :
+    dualQuadInner Q (u - dualOptimalRecoverySol Q φ y) (dualOptimalRecoverySol Q φ y) = 0 := by
+  conv_lhs => rhs; rw [dualOptimalRecoverySol_eq_sum_mulVec hSymm φ y]
+  simp only [dualQuadInner_apply, map_sum, map_smul, smul_eq_mul]
+  exact Finset.sum_eq_zero fun j _ ↦ by
+    rw [← dualQuadInner_apply, dualQuadInner_Q_right hSymm, map_sub, hu j,
+      dualOptimalRecoverySol_apply hSymm hΘ y j, sub_self, mul_zero]
+
+/-- Minimax reflection bound in the Banach-space $Q$-norm for
+$v^* = \sum_{i,j} y_i \Theta^{-1}_{ij} Q \phi_j$ against any candidate $v \in B$ via
+$u' = 2 v^* - u$. -/
+theorem dualOptimalRecoverySol_minimax_reflect {Q : StrongDual ℝ B ≃ₗ[ℝ] B}
+    (hSymm : ∀ φ ψ : StrongDual ℝ B, φ (Q ψ) = ψ (Q φ))
+    (hPos : ∀ φ : StrongDual ℝ B, φ ≠ 0 → 0 < φ (Q φ)) {φ : Fin N → StrongDual ℝ B}
+    (hΘ : (dualOptimalRecoveryGram Q φ).PosDef) {y : Fin N → ℝ} {u : B}
+    (hu : ∀ i : Fin N, φ i u = y i) (v : B) :
+    let vStar := dualOptimalRecoverySol Q φ y
+    let uReflect := (2 : ℝ) • vStar - u
+    (∀ i : Fin N, φ i uReflect = y i) ∧
+      dualQuadNormSq Q uReflect = dualQuadNormSq Q u ∧
+      dualQuadNormSq Q (u - vStar) + dualQuadNormSq Q (vStar - v) ≤
+        max (dualQuadNormSq Q (u - v)) (dualQuadNormSq Q (uReflect - v)) ∧
+      dualQuadNormSq Q (u - vStar) / dualQuadNormSq Q u ≤
+        max (dualQuadNormSq Q (u - v) / dualQuadNormSq Q u)
+          (dualQuadNormSq Q (uReflect - v) / dualQuadNormSq Q uReflect) := by
+  intro vStar uReflect
+  have huR (i : Fin N) : φ i uReflect = y i := by
+    simp only [uReflect, vStar, map_sub, map_smul, smul_eq_mul,
+      dualOptimalRecoverySol_apply hSymm hΘ y i, hu i]
+    ring
+  have horth : dualQuadInner Q vStar (u - vStar) = 0 := by
+    rw [dualQuadInner_comm hSymm]
+    exact dualQuadInner_sub_optimalRecoverySol_eq_zero hSymm hΘ hu
+  have hnormR : dualQuadNormSq Q uReflect = dualQuadNormSq Q u := by
+    have hr1 : uReflect = vStar + (-(u - vStar)) := by simp only [uReflect, two_smul]; abel
+    have hr2 : u = vStar + (u - vStar) := (add_sub_cancel _ _).symm
+    rw [hr1, dualQuadNormSq_add hSymm]
+    conv_rhs => rw [hr2, dualQuadNormSq_add hSymm]
+    simp only [dualQuadInner_apply, dualQuadNormSq_def, map_neg, neg_apply, neg_neg] at horth ⊢
+    rw [horth]
+    ring
+  have hpara :
+      2 * (dualQuadNormSq Q (u - vStar) + dualQuadNormSq Q (vStar - v)) =
+        dualQuadNormSq Q (u - v) + dualQuadNormSq Q (uReflect - v) := by
+    have e1 : dualQuadNormSq Q (u - v) =
+        dualQuadNormSq Q (vStar - v) + 2 * dualQuadInner Q (vStar - v) (u - vStar) +
+          dualQuadNormSq Q (u - vStar) := by
+      rw [show u - v = (vStar - v) + (u - vStar) by abel, dualQuadNormSq_add hSymm]
+    have e2 : dualQuadNormSq Q (uReflect - v) =
+        dualQuadNormSq Q (vStar - v) + 2 * dualQuadInner Q (vStar - v) (-(u - vStar)) +
+          dualQuadNormSq Q (-(u - vStar)) := by
+      rw [show uReflect - v = (vStar - v) + (-(u - vStar)) by
+        simp only [uReflect, two_smul]; abel, dualQuadNormSq_add hSymm]
+    have hneg1 : dualQuadInner Q (vStar - v) (-(u - vStar)) =
+        -dualQuadInner Q (vStar - v) (u - vStar) := by
+      simp only [dualQuadInner_apply, map_neg]
+    have hneg2 : dualQuadNormSq Q (-(u - vStar)) = dualQuadNormSq Q (u - vStar) := by
+      simp only [dualQuadNormSq_def, dualQuadInner_apply, map_neg, neg_apply, neg_neg]
+    linarith
+  have hmax : dualQuadNormSq Q (u - vStar) + dualQuadNormSq Q (vStar - v) ≤
+      max (dualQuadNormSq Q (u - v)) (dualQuadNormSq Q (uReflect - v)) := by
+    linarith [le_max_left (dualQuadNormSq Q (u - v)) (dualQuadNormSq Q (uReflect - v)),
+      le_max_right (dualQuadNormSq Q (u - v)) (dualQuadNormSq Q (uReflect - v))]
+  refine ⟨huR, hnormR, hmax, ?_⟩
+  rw [hnormR]
+  have hle : dualQuadNormSq Q (u - vStar) ≤
+      max (dualQuadNormSq Q (u - v)) (dualQuadNormSq Q (uReflect - v)) := by
+    linarith [dualQuadNormSq_nonneg hPos (vStar - v)]
+  have hunn : 0 ≤ dualQuadNormSq Q u := dualQuadNormSq_nonneg hPos u
+  rcases max_cases (dualQuadNormSq Q (u - v)) (dualQuadNormSq Q (uReflect - v)) with
+    ⟨hEq, _⟩ | ⟨hEq, _⟩
+  · rw [hEq] at hle
+    exact le_trans (div_le_div_of_nonneg_right hle hunn) (le_max_left _ _)
+  · rw [hEq] at hle
+    exact le_trans (div_le_div_of_nonneg_right hle hunn) (le_max_right _ _)
+
+/-- Worst-case squared relative error in the Banach-space $Q$-norm of $v \in B$ over nonzero
+$u \in B$ matching $\phi_i(u) = y_i$. -/
+def dualOptimalRecoveryFixedDataRisk (Q : StrongDual ℝ B ≃ₗ[ℝ] B) (φ : Fin N → StrongDual ℝ B)
+    (y : Fin N → ℝ) (v : B) : ℝ :=
+  sSup ({(0 : ℝ)} ∪
+    {r : ℝ | ∃ u : B, (∀ i, φ i u = y i) ∧ u ≠ 0 ∧
+      r = dualQuadNormSq Q (u - v) / dualQuadNormSq Q u})
+
+/-- Unfolding equation for `dualOptimalRecoveryFixedDataRisk`. -/
+lemma dualOptimalRecoveryFixedDataRisk_def (Q : StrongDual ℝ B ≃ₗ[ℝ] B)
+    (φ : Fin N → StrongDual ℝ B) (y : Fin N → ℝ) (v : B) :
+    dualOptimalRecoveryFixedDataRisk Q φ y v =
+      sSup ({(0 : ℝ)} ∪
+        {r : ℝ | ∃ u : B, (∀ i, φ i u = y i) ∧ u ≠ 0 ∧
+          r = dualQuadNormSq Q (u - v) / dualQuadNormSq Q u}) := by rfl
+
+/-- In the Banach-space $Q$-norm, the worst-case squared relative error of $v^*$ is at most $1$.
+-/
+theorem dualOptimalRecoveryFixedDataRisk_vStar_le_one {Q : StrongDual ℝ B ≃ₗ[ℝ] B}
+    (hSymm : ∀ φ ψ : StrongDual ℝ B, φ (Q ψ) = ψ (Q φ))
+    (hPos : ∀ φ : StrongDual ℝ B, φ ≠ 0 → 0 < φ (Q φ)) {φ : Fin N → StrongDual ℝ B}
+    (hΘ : (dualOptimalRecoveryGram Q φ).PosDef) (y : Fin N → ℝ) :
+    dualOptimalRecoveryFixedDataRisk Q φ y (dualOptimalRecoverySol Q φ y) ≤ 1 := by
+  rw [dualOptimalRecoveryFixedDataRisk_def]
+  refine csSup_le ⟨0, Or.inl rfl⟩ ?_
+  rintro r (rfl | ⟨u, hu, hu0, rfl⟩)
+  · norm_num
+  · have hu_pos : 0 < dualQuadNormSq Q u :=
+      lt_of_le_of_ne (dualQuadNormSq_nonneg hPos u)
+        (Ne.symm (mt (dualQuadNormSq_eq_zero_iff hPos u).mp hu0))
+    rw [div_le_one hu_pos]
+    linarith [dualQuadNormSq_eq_add_optimalRecovery hSymm hΘ hu,
+      dualQuadNormSq_nonneg hPos (dualOptimalRecoverySol Q φ y)]
+
+/-- Exact `sSup` minimax optimality of $v^* = \sum_{i,j} y_i \Theta^{-1}_{ij} Q \phi_j$ in the
+Banach-space $Q$-norm for the fixed-data relative-error game. -/
+theorem dualOptimalRecoveryFixedDataRisk_vStar_le {Q : StrongDual ℝ B ≃ₗ[ℝ] B}
+    (hSymm : ∀ φ ψ : StrongDual ℝ B, φ (Q ψ) = ψ (Q φ))
+    (hPos : ∀ φ : StrongDual ℝ B, φ ≠ 0 → 0 < φ (Q φ)) {φ : Fin N → StrongDual ℝ B}
+    (hΘ : (dualOptimalRecoveryGram Q φ).PosDef) (y : Fin N → ℝ) (v : B)
+    (hbdd : BddAbove ({(0 : ℝ)} ∪
+      {r : ℝ | ∃ u : B, (∀ i, φ i u = y i) ∧ u ≠ 0 ∧
+        r = dualQuadNormSq Q (u - v) / dualQuadNormSq Q u})) :
+    dualOptimalRecoveryFixedDataRisk Q φ y (dualOptimalRecoverySol Q φ y) ≤
+      dualOptimalRecoveryFixedDataRisk Q φ y v := by
+  rw [dualOptimalRecoveryFixedDataRisk_def, dualOptimalRecoveryFixedDataRisk_def]
+  refine csSup_le ⟨0, Or.inl rfl⟩ ?_
+  rintro r (rfl | ⟨u, hu, hu0, rfl⟩)
+  · exact le_csSup hbdd (Or.inl rfl)
+  · rcases dualOptimalRecoverySol_minimax_reflect hSymm hPos hΘ hu v with
+      ⟨huR, hnormR, _, hdiv⟩
+    set uR := (2 : ℝ) • dualOptimalRecoverySol Q φ y - u
+    have huR0 : uR ≠ 0 := fun h0 ↦ by
+      have hu_pos : 0 < dualQuadNormSq Q u :=
+        lt_of_le_of_ne (dualQuadNormSq_nonneg hPos u)
+          (Ne.symm (mt (dualQuadNormSq_eq_zero_iff hPos u).mp hu0))
+      rw [h0, dualQuadNormSq_def, dualQuadInner_apply, map_zero] at hnormR
+      linarith
+    exact le_trans hdiv (max_le (le_csSup hbdd (Or.inr ⟨u, hu, hu0, rfl⟩))
+      (le_csSup hbdd (Or.inr ⟨uR, huR, huR0, rfl⟩)))
+
+/-- Every interpolating $v \neq v^*$ incurs squared $Q$-norm relative error strictly exceeding $1$.
+-/
+theorem exists_dualRelError_gt_one_of_ne_dualOptimalRecoverySol {Q : StrongDual ℝ B ≃ₗ[ℝ] B}
+    (hSymm : ∀ φ ψ : StrongDual ℝ B, φ (Q ψ) = ψ (Q φ))
+    (hPos : ∀ φ : StrongDual ℝ B, φ ≠ 0 → 0 < φ (Q φ)) {φ : Fin N → StrongDual ℝ B}
+    (hΘ : (dualOptimalRecoveryGram Q φ).PosDef) {y : Fin N → ℝ} {v : B}
+    (hv : ∀ i : Fin N, φ i v = y i) (hne : v ≠ dualOptimalRecoverySol Q φ y) :
+    ∃ u : B, (∀ i : Fin N, φ i u = y i) ∧ u ≠ 0 ∧
+      1 < dualQuadNormSq Q (u - v) / dualQuadNormSq Q u := by
+  set vStar := dualOptimalRecoverySol Q φ y
+  set w := v - vStar
+  have hw0 : w ≠ 0 := sub_ne_zero.mpr hne
+  have hw_pos : 0 < dualQuadNormSq Q w :=
+    lt_of_le_of_ne (dualQuadNormSq_nonneg hPos w)
+      (Ne.symm (mt (dualQuadNormSq_eq_zero_iff hPos w).mp hw0))
+  have hw_meas (i : Fin N) : φ i w = 0 := by
+    simp only [w, map_sub, hv i, vStar]
+    rw [dualOptimalRecoverySol_apply hSymm hΘ y i, sub_self]
+  have hw_orth : dualQuadInner Q vStar w = 0 := by
+    rw [dualQuadInner_comm hSymm]
+    exact dualQuadInner_sub_optimalRecoverySol_eq_zero hSymm hΘ hv
+  set t : ℝ := dualQuadNormSq Q vStar / dualQuadNormSq Q w + 1
+  have ht_pos : 0 < t := by positivity [dualQuadNormSq_nonneg hPos vStar]
+  set u := vStar + (-t) • w
+  have hu_meas (i : Fin N) : φ i u = y i := by
+    simp only [u, map_add, map_smul, smul_eq_mul, hw_meas i, mul_zero, add_zero]
+    exact dualOptimalRecoverySol_apply hSymm hΘ y i
+  have hu_norm_sq : dualQuadNormSq Q u = dualQuadNormSq Q vStar + t ^ 2 * dualQuadNormSq Q w := by
+    rw [show u = vStar + (-t) • w from rfl, dualQuadNormSq_add hSymm]
+    simp only [dualQuadInner_apply, dualQuadNormSq_def, map_smul, smul_apply, smul_eq_mul]
+      at hw_orth ⊢
+    rw [hw_orth]
+    ring
+  have hu_pos : 0 < dualQuadNormSq Q u := by
+    rw [hu_norm_sq]
+    linarith [mul_pos (sq_pos_of_pos ht_pos) hw_pos, dualQuadNormSq_nonneg hPos vStar]
+  have hu0 : u ≠ 0 := fun h0 ↦ by
+    rw [h0, dualQuadNormSq_def, dualQuadInner_apply, map_zero] at hu_pos
+    exact lt_irrefl _ hu_pos
+  have huv_norm_sq : dualQuadNormSq Q (u - v) = (t + 1) ^ 2 * dualQuadNormSq Q w := by
+    have huv : u - v = (-(t + 1)) • w := by
+      simp only [u, w, neg_smul, add_smul, one_smul]; abel
+    simp only [huv, dualQuadNormSq_def, dualQuadInner_apply, map_smul, smul_apply, smul_eq_mul]
+    ring
+  have hgt : dualQuadNormSq Q u < dualQuadNormSq Q (u - v) := by
+    rw [hu_norm_sq, huv_norm_sq]
+    have htw_eq : t * dualQuadNormSq Q w = dualQuadNormSq Q vStar + dualQuadNormSq Q w := by
+      simp only [t, add_mul, div_mul_cancel₀ _ (ne_of_gt hw_pos), one_mul]
+    nlinarith [dualQuadNormSq_nonneg hPos vStar]
+  exact ⟨u, hu_meas, hu0, (one_lt_div hu_pos).2 hgt⟩
+
+/-- Strict minimax uniqueness of $v^*$ among interpolating candidates in the Banach-space
+$Q$-norm fixed-data game. -/
+theorem dualOptimalRecoveryFixedDataRisk_vStar_lt_of_ne {Q : StrongDual ℝ B ≃ₗ[ℝ] B}
+    (hSymm : ∀ φ ψ : StrongDual ℝ B, φ (Q ψ) = ψ (Q φ))
+    (hPos : ∀ φ : StrongDual ℝ B, φ ≠ 0 → 0 < φ (Q φ)) {φ : Fin N → StrongDual ℝ B}
+    (hΘ : (dualOptimalRecoveryGram Q φ).PosDef) {y : Fin N → ℝ} {v : B}
+    (hv : ∀ i : Fin N, φ i v = y i) (hne : v ≠ dualOptimalRecoverySol Q φ y)
+    (hbdd : BddAbove ({(0 : ℝ)} ∪
+      {r : ℝ | ∃ u : B, (∀ i, φ i u = y i) ∧ u ≠ 0 ∧
+        r = dualQuadNormSq Q (u - v) / dualQuadNormSq Q u})) :
+    dualOptimalRecoveryFixedDataRisk Q φ y (dualOptimalRecoverySol Q φ y) <
+      dualOptimalRecoveryFixedDataRisk Q φ y v := by
+  rcases exists_dualRelError_gt_one_of_ne_dualOptimalRecoverySol hSymm hPos hΘ hv hne with
+    ⟨u, hu, hu0, hgt⟩
+  exact lt_of_le_of_lt (dualOptimalRecoveryFixedDataRisk_vStar_le_one hSymm hPos hΘ y)
+    (lt_of_lt_of_le hgt (le_csSup hbdd (Or.inr ⟨u, hu, hu0, rfl⟩)))
+
+/-- Worst-case relative-error payoff $\sup_{u \neq 0} \|u - R(\Phi u)\|_Q / \|u\|_Q$ in the
+Banach-space $Q$-norm of a recovery strategy $R : \mathbb{R}^N \to B$. -/
+def dualOptimalRecoveryGamePayoff (Q : StrongDual ℝ B ≃ₗ[ℝ] B) (φ : Fin N → StrongDual ℝ B)
+    (R : (Fin N → ℝ) → B) : ℝ :=
+  sSup ({(0 : ℝ)} ∪
+    {r : ℝ | ∃ u : B, u ≠ 0 ∧
+      r = Real.sqrt (dualQuadNormSq Q (u - R (fun i ↦ φ i u))) /
+        Real.sqrt (dualQuadNormSq Q u)})
+
+/-- Unfolding equation for `dualOptimalRecoveryGamePayoff`. -/
+lemma dualOptimalRecoveryGamePayoff_def (Q : StrongDual ℝ B ≃ₗ[ℝ] B)
+    (φ : Fin N → StrongDual ℝ B) (R : (Fin N → ℝ) → B) :
+    dualOptimalRecoveryGamePayoff Q φ R =
+      sSup ({(0 : ℝ)} ∪
+        {r : ℝ | ∃ u : B, u ≠ 0 ∧
+          r = Real.sqrt (dualQuadNormSq Q (u - R (fun i ↦ φ i u))) /
+            Real.sqrt (dualQuadNormSq Q u)}) := by rfl
+
+/-- Exact `sSup` minimax optimality of `dualOptimalRecoverySol Q φ` in the Banach-space
+$Q$-norm for the two-player recovery game. -/
+theorem dualOptimalRecoveryGamePayoff_optimalRecoverySol_le {Q : StrongDual ℝ B ≃ₗ[ℝ] B}
+    (hSymm : ∀ φ ψ : StrongDual ℝ B, φ (Q ψ) = ψ (Q φ))
+    (hPos : ∀ φ : StrongDual ℝ B, φ ≠ 0 → 0 < φ (Q φ)) {φ : Fin N → StrongDual ℝ B}
+    (hΘ : (dualOptimalRecoveryGram Q φ).PosDef) (R : (Fin N → ℝ) → B)
+    (hbdd : BddAbove ({(0 : ℝ)} ∪
+      {r : ℝ | ∃ u : B, u ≠ 0 ∧
+        r = Real.sqrt (dualQuadNormSq Q (u - R (fun i ↦ φ i u))) /
+          Real.sqrt (dualQuadNormSq Q u)})) :
+    dualOptimalRecoveryGamePayoff Q φ (dualOptimalRecoverySol Q φ) ≤
+      dualOptimalRecoveryGamePayoff Q φ R := by
+  rw [dualOptimalRecoveryGamePayoff_def, dualOptimalRecoveryGamePayoff_def]
+  refine csSup_le ⟨0, Or.inl rfl⟩ ?_
+  rintro r (rfl | ⟨u, hu0, rfl⟩)
+  · exact le_csSup hbdd (Or.inl rfl)
+  · set y : Fin N → ℝ := fun i ↦ φ i u
+    rcases dualOptimalRecoverySol_minimax_reflect hSymm hPos hΘ (fun _ ↦ rfl) (R y) with
+      ⟨huR, hnormR, _, hdiv⟩
+    set uR := (2 : ℝ) • dualOptimalRecoverySol Q φ y - u
+    have huR0 : uR ≠ 0 := fun h0 ↦ by
+      have hu_pos : 0 < dualQuadNormSq Q u :=
+        lt_of_le_of_ne (dualQuadNormSq_nonneg hPos u)
+          (Ne.symm (mt (dualQuadNormSq_eq_zero_iff hPos u).mp hu0))
+      rw [h0, dualQuadNormSq_def, dualQuadInner_apply, map_zero] at hnormR
+      linarith
+    have hmax_nonneg :
+        Real.sqrt (dualQuadNormSq Q (u - dualOptimalRecoverySol Q φ y)) /
+            Real.sqrt (dualQuadNormSq Q u) ≤
+          max
+            (Real.sqrt (dualQuadNormSq Q (u - R y)) / Real.sqrt (dualQuadNormSq Q u))
+            (Real.sqrt (dualQuadNormSq Q (uR - R y)) / Real.sqrt (dualQuadNormSq Q uR)) := by
+      have hsq :
+          (Real.sqrt (dualQuadNormSq Q (u - dualOptimalRecoverySol Q φ y)) /
+              Real.sqrt (dualQuadNormSq Q u)) ^ 2 ≤
+            max
+              ((Real.sqrt (dualQuadNormSq Q (u - R y)) / Real.sqrt (dualQuadNormSq Q u)) ^ 2)
+              ((Real.sqrt (dualQuadNormSq Q (uR - R y)) /
+                Real.sqrt (dualQuadNormSq Q uR)) ^ 2) := by
+        simpa [div_pow, Real.sq_sqrt (dualQuadNormSq_nonneg hPos _)] using hdiv
+      have hnn0 : 0 ≤ Real.sqrt (dualQuadNormSq Q (u - dualOptimalRecoverySol Q φ y)) /
+          Real.sqrt (dualQuadNormSq Q u) := by positivity
+      rcases max_cases
+        ((Real.sqrt (dualQuadNormSq Q (u - R y)) / Real.sqrt (dualQuadNormSq Q u)) ^ 2)
+        ((Real.sqrt (dualQuadNormSq Q (uR - R y)) / Real.sqrt (dualQuadNormSq Q uR)) ^ 2) with
+          ⟨hEq, _⟩ | ⟨hEq, _⟩
+      · rw [hEq] at hsq
+        have hnn1 : 0 ≤ Real.sqrt (dualQuadNormSq Q (u - R y)) /
+            Real.sqrt (dualQuadNormSq Q u) := by positivity
+        exact le_trans (by nlinarith) (le_max_left _ _)
+      · rw [hEq] at hsq
+        have hnn2 : 0 ≤ Real.sqrt (dualQuadNormSq Q (uR - R y)) /
+            Real.sqrt (dualQuadNormSq Q uR) := by positivity
+        exact le_trans (by nlinarith) (le_max_right _ _)
+    exact le_trans hmax_nonneg (max_le (le_csSup hbdd (Or.inr ⟨u, hu0, rfl⟩))
+      (le_csSup hbdd (Or.inr ⟨uR, huR0, by rw [funext huR]⟩)))
 
 /-- Joint non-vacuity witness on `EuclideanSpace ℝ (Fin 2)` with a non-identity symmetric
 positive-definite operator $Q$ scaling coordinates by $2$ and $3$. -/

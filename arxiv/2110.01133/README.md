@@ -1,6 +1,8 @@
-# Lifetime Maximization for UAV-Enabled Cognitive-NOMA IoT Networks (`arXiv:2110.01133v1`)
+# Lifetime Maximization for UAV-Enabled Cognitive-NOMA IoT Networks (`arXiv:2110.01133v2`)
 
-Lean 4 formalization of the mathematical definitions, problem equivalences, closed-form optimal power allocations, convex duality, transitive tournament decoding-order unification, and successive convex approximation (SCA) analysis in *Lifetime Maximization for UAV-Enabled Cognitive-NOMA IoT Networks: Joint Location, Power, and Decoding Order Optimization* (`arXiv:2110.01133v1`, `IEEEtran.tex`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of the mathematical definitions, problem equivalences, closed-form optimal power allocations, convex duality, transitive tournament decoding-order unification, and successive convex approximation (SCA) analysis in *Lifetime Maximization for UAV-Enabled Cognitive-NOMA IoT Networks: Joint Location, Power, and Decoding Order Optimization* (`arXiv:2110.01133v2`, `IEEEtran.tex`).
 
 All declarations live strictly in `namespace Papers.arxiv_2110_01133` and are verified without `sorry` under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`). Five statement discrepancies identified in the source preprint—one outage-bound refutation under the stated complex-Gaussian MMSE model and four local statement typos—are formally documented with machine-checked counterexamples and sharp repaired theorems in [Formalization Notes](#formalization-notes). Section V empirical simulation plots and the finite-precision numerical termination loops of Algorithms 1–3 (ellipsoid updates and CVX interior-point solver calls) are not formalized as executable software; all mathematical properties of the underlying optimization problems, closed-form solutions, Slater duality, subgradients, exhaustive-search global optimality, penalty equivalence, and SCA surrogates are proved in full.
 
@@ -9,7 +11,7 @@ All declarations live strictly in `namespace Papers.arxiv_2110_01133` and are ve
 - **Title**: *Lifetime Maximization for UAV-Enabled Cognitive-NOMA IoT Networks: Joint Location, Power, and Decoding Order Optimization*
 - **Author(s)**: Na Tang, Hongying Tang, Tho Le-Ngoc, Baoqing Li, Xiaobing Yuan
 - **Copyright**: Copyright © 2021 Na Tang, Hongying Tang, Tho Le-Ngoc, Baoqing Li, Xiaobing Yuan (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.01133 (`arXiv:2110.01133v1`); arXiv cs.IT / math.IT (2021)
+- **Source**: https://arxiv.org/abs/2110.01133 (`arXiv:2110.01133v2`); arXiv cs.IT / math.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and accompanying documentation are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -65,13 +67,13 @@ lake exe axioms --module Papers.arxiv_2110_01133.SuboptimalSCA
 
 ## Formalization Notes
 
-The notes below document five statement discrepancies identified during the formalization of Na Tang, Hongying Tang, Tho Le-Ngoc, Baoqing Li, and Xiaobing Yuan, *Lifetime Maximization for UAV-Enabled Cognitive-NOMA IoT Networks: Joint Location, Power, and Decoding Order Optimization* (`arXiv:2110.01133v1`, `IEEEtran.tex`). Items 2–5 are local statement typos that are directly repairable without altering the underlying optimization model; Item 1 refutes the outage sufficiency claim of Eq. (9) under the paper's complex-Gaussian MMSE channel model (both conditionally and unconditionally) and provides both (a) exact validation of Eq. (9) under an additive exponential power-gain error model and (b) a tightened sufficient bound under the original complex-Gaussian MMSE model. Once the corresponding statements are stated sharply, the main deterministic optimization and algorithmic results remain valid. Each item below is accompanied by a machine-checked counterexample and a repaired theorem proved under standard Lean axioms.
+The notes below document five statement discrepancies identified during the formalization of Na Tang, Hongying Tang, Tho Le-Ngoc, Baoqing Li, and Xiaobing Yuan, *Lifetime Maximization for UAV-Enabled Cognitive-NOMA IoT Networks: Joint Location, Power, and Decoding Order Optimization* (`arXiv:2110.01133v2`, `IEEEtran.tex`). Items 2–5 are local statement typos that are directly repairable without altering the underlying optimization model; Item 1 refutes the outage sufficiency claim of Eq. (9) under the paper's complex-Gaussian MMSE channel model (both conditionally and unconditionally) and provides both (a) exact validation of Eq. (9) under an additive exponential power-gain error model and (b) a tightened sufficient bound under the original complex-Gaussian MMSE model. Once the corresponding statements are stated sharply, the main deterministic optimization and algorithmic results remain valid. Each item below is accompanied by a machine-checked counterexample and a repaired theorem proved under standard Lean axioms.
 
 ---
 
 ### 1. Outage Bound Under Complex-Gaussian Amplitude vs. Additive Exponential Power-Gain Uncertainty
 
-- **Source location**: Eq. (7) and Eq. (9), Section II-A (`IEEEtran.tex:342–350, 407–413, 428`, `arXiv:2110.01133v1`).
+- **Source location**: Eq. (7) and Eq. (9), Section II-A (`IEEEtran.tex:342–350, 407–413, 428`, `arXiv:2110.01133v2`).
 - **Discrepancy**: At `IEEEtran.tex:344–349`, the channel coefficient is decomposed additively as $c_{\mathrm{p},k} = \breve{c}_{\mathrm{p},k} + \Delta c_{\mathrm{p},k}$ with uncorrelated circularly symmetric complex Gaussian components $\breve{c}_{\mathrm{p},k} \sim \mathcal{CN}(0, 1 - \sigma_e^2)$ and $\Delta c_{\mathrm{p},k} \sim \mathcal{CN}(0, \sigma_e^2)$, and line 349 states the three valid marginal exponential PDFs of the channel power gains $z_k = \lvert c_{\mathrm{p},k}\rvert^2$, $\tilde{z}_{\mathrm{p},k} = \lvert\breve{c}_{\mathrm{p},k}\rvert^2$, and $\Delta z_{\mathrm{p},k} = \lvert\Delta c_{\mathrm{p},k}\rvert^2$ (also shifting variance notation from $\sigma_e^2$ at line 346 to $\varepsilon_p^2$ at lines 349, 412, and 428). However, the sufficient instantaneous power bound in Eq. (9) (`IEEEtran.tex:407–413`, which also writes $z_{\pi(m)}$ for the estimate in the denominator of Eq. (9) and line 428) implicitly drops the cross-term $2\operatorname{Re}(\breve{c}_{\mathrm{p},k}\,\overline{\Delta c_{\mathrm{p},k}})$ from $\lvert \breve{c}_{\mathrm{p},k} + \Delta c_{\mathrm{p},k}\rvert^2 = \lvert\breve{c}_{\mathrm{p},k}\rvert^2 + \lvert\Delta c_{\mathrm{p},k}\rvert^2 + 2\operatorname{Re}(\breve{c}_{\mathrm{p},k}\,\overline{\Delta c_{\mathrm{p},k}})$. Under the stated complex-Gaussian amplitude decomposition $c = \hat{c} + \Delta c$, the cross-term $2\operatorname{Re}(\hat{c}\,\overline{\Delta c})$ causes $\lvert c\rvert^2 - \lvert\hat{c}\rvert^2$ to follow a non-central quadratic form rather than an exponential law, so the allowable-power formula `allowablePower` in Eq. (9) fails to enforce the outage constraint Eq. (7) ($\Pr\{p\lvert c\rvert^2 \ge I_{\mathrm{th}}\} \le \varrho$) both conditionally and unconditionally.
 - **Lean counterexamples**:
   - Conditional: [`Papers.arxiv_2110_01133.outage_complex_gaussian_counterexample`](Papers/arxiv_2110_01133/Outage.lean) constructs $\hat{c} = 10$, $\varepsilon_p^2 = 1/100$, $\varrho = 1/1000$, $I_{\mathrm{th}} = 1$, $P_{\max} = 1$, and $\Delta c \sim \mathcal{CN}(0, \varepsilon_p^2)$ (modeled as a product of two real $\mathcal{N}(0, 1/200)$ coordinates) and proves $\varrho < \Pr\{I_{\mathrm{th}} \le p\lvert \hat{c} + \Delta c\rvert^2\}$ for $p = \mathrm{allowablePower}(P_{\max}, I_{\mathrm{th}}, \varepsilon_p^2, \varrho, \lvert\hat{c}\rvert^2) > 0$.
@@ -84,7 +86,7 @@ The notes below document five statement discrepancies identified during the form
 
 ### 2. Boundedness Direction in Lemma 2
 
-- **Source location**: Lemma 2 (`IEEEtran.tex:523–529`, `arXiv:2110.01133v1`).
+- **Source location**: Lemma 2 (`IEEEtran.tex:523–529`, `arXiv:2110.01133v2`).
 - **Discrepancy**: The literal statement of Lemma 2 asserts that for the dual function $f(\lambda, \mu, v) = \min_{\zeta, \mathbf{q}} \mathcal{L}(\zeta, \mathbf{q}, \lambda, \mu, v)$ to be bounded *from above* ($f(\lambda, \mu, v) < +\infty$), it must hold that $\sum_{m=1}^K \lambda_m E_{\pi(m)} = 1$, and its proof states that $f(\lambda, \mu, v) \to +\infty$ when $\sum_{m=1}^K \lambda_m E_{\pi(m)} \ne 1$. In fact, because the minimization over $(\zeta, \mathbf{q})$ satisfies $f(\lambda, \mu, v) \le \mathcal{L}(0, \mathbf{0}, \lambda, \mu, v) < +\infty$, the upper bound $f < +\infty$ holds unconditionally; when $\sum_{m=1}^K \lambda_m E_{\pi(m)} \ne 1$, letting $\zeta \to +\infty$ (if $\sum \lambda_m E_{\pi(m)} > 1$) or $\zeta \to -\infty$ (if $\sum \lambda_m E_{\pi(m)} < 1$) sends $\mathcal{L} \to -\infty$, making $f = -\infty$ (unbounded *from below*).
 - **Lean counterexamples**:
   - [`Papers.arxiv_2110_01133.dualVal_ereal_lt_top`](Papers/arxiv_2110_01133/OptimalPowerAndDuality.lean) proves `dualValEReal < ⊤` unconditionally.
@@ -95,7 +97,7 @@ The notes below document five statement discrepancies identified during the form
 
 ### 3. Quadratic Exponent Typo in the Penalty Surrogate $\bar{\phi}$ (Eq. (35))
 
-- **Source location**: Eq. (35) (`IEEEtran.tex:815–817`, `arXiv:2110.01133v1`).
+- **Source location**: Eq. (35) (`IEEEtran.tex:815–817`, `arXiv:2110.01133v2`).
 - **Discrepancy**: Line 816 defines the SCA upper bound $\bar{\phi}$ for $\phi(\alpha) = \sum_{k,j} (\alpha_{k,j} - \alpha_{k,j}^2)$ as
   $$\bar{\phi}_{\mathrm{lit}}(\alpha; \bar{\alpha}) = \sum_{k,j} \bigl(\alpha_{k,j}^2 + \bar{\alpha}_{k,j}^2 - 2\bar{\alpha}_{k,j}\alpha_{k,j}\bigr) = \sum_{k,j} (\alpha_{k,j} - \bar{\alpha}_{k,j})^2,$$
   writing $\alpha_{k,j}^2$ instead of $\alpha_{k,j}$ in the first term. Because $\bar{\phi}_{\mathrm{lit}}(\bar{\alpha}; \bar{\alpha}) = 0$, it fails to majorize $\phi(\bar{\alpha})$ whenever $\bar{\alpha}$ has any entry in $(0, 1)$.
@@ -106,7 +108,7 @@ The notes below document five statement discrepancies identified during the form
 
 ### 4. Feasible Set Inclusion and Bound Direction for Problem (37)
 
-- **Source location**: Problem (34) and Problem (37) (`IEEEtran.tex:842–844`, `arXiv:2110.01133v1`).
+- **Source location**: Problem (34) and Problem (37) (`IEEEtran.tex:842–844`, `arXiv:2110.01133v2`).
 - **Discrepancy**: Lines 842–844 claim that the feasible set of the convexified SCA Problem (37) is a subset of the feasible set of the penalized Problem (34) and therefore yields a *lower bound* on the optimal value of Problem (34). In fact, Problem (37) retains the exact same constraint set (`IsFeasiblePenalty`) as Problem (34) and replaces the non-convex penalty terms in the objective by convex global upper bounds $\bar{\phi}$ and $\bar{\varphi}$. Consequently, both problems have the identical feasible set and the optimal value of Problem (37) is an *upper bound* on the optimal value of Problem (34), guaranteeing monotone descent along SCA iterates rather than a lower bound.
 - **Lean counterexample**: [`Papers.arxiv_2110_01133.sca_problem37_literal_lower_bound_counterexample`](Papers/arxiv_2110_01133/SuboptimalSCA.lean) exhibits a strictly feasible two-device instance (`Fin 2`) with $\rho_1 = \rho_2 = 1$ and feasible expansion point $(\bar{q}, \bar{\alpha})$ where the infimum of Problem (37) is strictly greater than the infimum of Problem (34).
 - **Sharp repair**: [`sca_problem37_upper_bound_and_descent`](Papers/arxiv_2110_01133/SuboptimalSCA.lean) proves pointwise majorization, equality at $(\bar{q}, \bar{\alpha})$, the infimum upper-bound inequality $\inf(\text{Problem 34}) \le \inf(\text{Problem 37})$, and monotone objective descent at any surrogate minimizer.
@@ -115,7 +117,7 @@ The notes below document five statement discrepancies identified during the form
 
 ### 5. Parameter Inversion and Index Shift in Remark 3
 
-- **Source location**: Remark 3, Eq. (38) (`IEEEtran.tex:873–883`, `arXiv:2110.01133v1`).
+- **Source location**: Remark 3, Eq. (38) (`IEEEtran.tex:873–883`, `arXiv:2110.01133v2`).
 - **Discrepancy**: Line 880 states the necessary feasibility condition for the initial point $(\mathbf{q}^0, \bm{\alpha}^0)$ in Algorithm 3 as
   $$\frac{\rho_0 (2^{r^*} - 1) 2^{r^*(K - f^0(k))}}{\sigma^2} \bigl(H^2 + \lVert \mathbf{q}^0 - \mathbf{w}_{f^0(k)}\rVert^2\bigr) \le \tilde{P}_{f^0(k)}.$$
   Comparing against the closed-form power coefficient $c_{f(k)} = \frac{(2^{r^*} - 1)\sigma^2}{\rho_0} 2^{(K - f(k))r^*}$ and the peak-power constraint $c_{f(k)}(H^2 + \lVert \mathbf{q} - \mathbf{w}_k\rVert^2) \le \tilde{P}_k$, line 880 both inverts $\sigma^2/\rho_0$ to $\rho_0/\sigma^2$ and shifts the device arguments from $(\mathbf{w}_k, \tilde{P}_k)$ to $(\mathbf{w}_{f^0(k)}, \tilde{P}_{f^0(k)})$.

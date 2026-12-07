@@ -17,9 +17,9 @@ public import Papers.arxiv_2111_00597.TimeVaryingErrorBounds
 # Discrete Weakly Coercive Parabolic Optimal Control via Exponential Time-Scaling
 
 Formalizes Section 4.2 (`Reduced Basis Approximation and A Posteriori Error Estimation`,
-`rb_mpc_arxiv.tex`, lines 1105–1181) of Saskia Dietze and Martin A. Grepl, *"Reduced Order Model
-Predictive Control for Parametrized Parabolic Partial Differential Equations"* (`arXiv:2111.00597`,
-`2021-10-31`), under standard Lean axioms:
+`rb_mpc_arxiv.tex`, lines 1207–1282) of Saskia Dietze and Martin A. Grepl, *"Reduced Order Model
+Predictive Control for Parametrized Parabolic Partial Differential Equations"*
+(`arXiv:2111.00597v2`, updated `2022-10-25`), under standard Lean axioms:
 
 - `WeaklyCoerciveParabolicOcp`: discrete parabolic optimal control data whose spatial bilinear
   form satisfies a Gårding inequality `αLB * ‖v‖² ≤ a(v, v) + δ * ⟪embed v, embed v⟫_ℝ` with
@@ -27,24 +27,24 @@ Predictive Control for Parametrized Parabolic Partial Differential Equations"* (
 - Discrete temporal exponential transformations `expScaleControl`, `expScaleState`, and continuous
   linear equivalence `expScaleControlEquiv` preserving nonemptiness, closedness, convexity, full
   space `Set.univ`, and box constraints, together with the horizon control-norm bound
-  `controlNorm_expScaleControl_le` (eq. (40), line 1118).
+  `controlNorm_expScaleControl_le` (eq. (82), line 1219).
 - Weakly coercive cost functional `weakCostFunctional`, coercive shifted problems `toParabolicOcp`
-  and `toTimeVaryingParabolicOcp` (verifying eq. (39), lines 1113–1114), exact cost identity
-  `weakCostFunctional_expScale_eq_tvCostFunctional` (eq. (44), line 1149), and the rescaled
+  and `toTimeVaryingParabolicOcp` (verifying eq. (81), lines 1214–1216), exact cost identity
+  `weakCostFunctional_expScale_eq_tvCostFunctional` (eq. (87), line 1250), and the rescaled
   Backward Euler equation satisfied by exponentially reconstructed trajectories.
 - Reconstructed truth and reduced optimal triples and optimal values (`reconstructedOptimalTriple`,
   `reconstructedReducedOptimalTriple`, `reconstructedOptimalValue`,
   `reconstructedReducedOptimalValue`), the optimal control error bound
-  `expControlError_le_deltaControl` (`prop:ExpOptControlErrBound`, eq. (41), line 1124), and the
+  `expControlError_le_deltaControl` (`prop:ExpOptControlErrBound`, eq. (83), line 1225), and the
   exponential-factor-free cost functional error bounds
   `reconstructedOptimalValue_sub_le_tvDeltaOptCostConstrained` and
-  `abs_reconstructedOptimalValue_sub_le_tvDeltaOptCostUnconstrained` (eqs. (45)–(46),
-  lines 1153–1180).
+  `abs_reconstructedOptimalValue_sub_le_tvDeltaOptCostUnconstrained` (eqs. (88)–(89),
+  lines 1257–1281).
 
 ## Source correspondence
 
-- `rb_mpc_arxiv.tex`: Section 4.2 (`1105–1181`, eqs. (39)–(46),
-  `prop:ExpOptControlErrBound`, cost functional error bound proposition).
+- `rb_mpc_arxiv.tex`: Section 4.2 (`1207–1282`, eqs. (81)–(89),
+  `prop:ExpOptControlErrBound`, cost functional error bound Proposition 4.2).
 
 ## Formalization Notes
 
@@ -73,12 +73,12 @@ structure WeaklyCoerciveParabolicOcp (Y H H_D : Type*) (m : ℕ)
   embed : Y →L[ℝ] H
   /-- Subdomain observation restriction `ι_D : Y →L[ℝ] H_D`. -/
   obs : Y →L[ℝ] H_D
-  /-- Observation-to-`Y` embedding constant `C_D ≥ 0`. -/
-  C_D : ℝ
-  /-- Nonnegativity of `C_D`. -/
-  hC_D_nonneg : 0 ≤ C_D
-  /-- Subdomain-to-`Y` norm bound `‖obs v‖ ≤ C_D * ‖v‖`. -/
-  hobs_le_C_D : ∀ v : Y, ‖obs v‖ ≤ C_D * ‖v‖
+  /-- Observation-to-`Y` embedding constant `cD ≥ 0`. -/
+  cD : ℝ
+  /-- Nonnegativity of `cD`. -/
+  hC_D_nonneg : 0 ≤ cD
+  /-- Subdomain-to-`Y` norm bound `‖obs v‖ ≤ cD * ‖v‖`. -/
+  hobs_le_C_D : ∀ v : Y, ‖obs v‖ ≤ cD * ‖v‖
   /-- Subdomain-to-`H` norm domination `‖obs v‖ ≤ ‖embed v‖`. -/
   hobs_le_embed : ∀ v : Y, ‖obs v‖ ≤ ‖embed v‖
   /-- Continuous spatial bilinear form `a : Y →L[ℝ] Y →L[ℝ] ℝ`. -/
@@ -121,7 +121,7 @@ section ExpScale
 variable {Y : Type*} {m K : ℕ}
 
 /-- Discrete exponential control scaling `(expScaleControl r τ u)^k = exp(r (k + 1) τ) • u^k` at
-time `t^{k+1} = (k.val + 1) τ` (`rb_mpc_arxiv.tex`, lines 1117, 1147). -/
+time `t^{k+1} = (k.val + 1) τ` (`rb_mpc_arxiv.tex`, lines 1218, 1249). -/
 def expScaleControl (r τ : ℝ) (u : Fin K → EuclideanSpace ℝ (Fin m)) (k : Fin K) :
     EuclideanSpace ℝ (Fin m) :=
   Real.exp (r * ((k.val : ℝ) + 1) * τ) • u k
@@ -134,7 +134,7 @@ theorem expScaleControl_apply (r τ : ℝ) (u : Fin K → EuclideanSpace ℝ (Fi
     expScaleControl r τ u k = Real.exp (r * ((k.val : ℝ) + 1) * τ) • u k := by rfl
 
 /-- Discrete exponential state scaling `(expScaleState r τ y)^i = exp(r i τ) • y^i` for
-`i : Fin (K + 1)` (`rb_mpc_arxiv.tex`, line 1147). -/
+`i : Fin (K + 1)` (`rb_mpc_arxiv.tex`, line 1249). -/
 def expScaleState [SMul ℝ Y] (r τ : ℝ) (y : Fin (K + 1) → Y) (i : Fin (K + 1)) : Y :=
   Real.exp (r * (i.val : ℝ) * τ) • y i
 
@@ -278,8 +278,8 @@ theorem image_expScaleControl_admissibleSet (r τ : ℝ)
 private lemma step_le_horizon {K : ℕ} (k : Fin K) : (k.val : ℝ) + 1 ≤ (K : ℝ) := by
   exact_mod_cast Nat.succ_le_of_lt k.isLt
 
-/-- Discrete control energy norm bound under exponential scaling (Section 4.2, eq. (40),
-line 1118): for `0 ≤ δ` and `0 ≤ τ`,
+/-- Discrete control energy norm bound under exponential scaling (Section 4.2, eq. (82),
+line 1219): for `0 ≤ δ` and `0 ≤ τ`,
 `‖expScaleControl δ τ u_hat‖_U ≤ exp(δ K τ) * ‖u_hat‖_U`. -/
 theorem controlNorm_expScaleControl_le {δ τ : ℝ} (hδ : 0 ≤ δ) (hτ : 0 ≤ τ)
     (u_hat : Fin K → EuclideanSpace ℝ (Fin m)) :
@@ -314,7 +314,7 @@ variable [NormedAddCommGroup H_D] [InnerProductSpace ℝ H_D]
 variable (W : WeaklyCoerciveParabolicOcp Y H H_D m)
 
 /-- Weakly coercive finite-horizon discrete cost functional `J(y, u; μ)` (`eq:FE_cost_functional`,
-Section 4.2 line 1149). -/
+Section 4.2 line 1250). -/
 def weakCostFunctional (hK : 0 < K)
     (y_d : Fin K → Y) (u_d : Fin K → EuclideanSpace ℝ (Fin m))
     (y : Fin (K + 1) → Y) (u : Fin K → EuclideanSpace ℝ (Fin m)) : ℝ :=
@@ -361,7 +361,7 @@ theorem shiftedForm_apply (w v : Y) :
 
 /-- Coercive base `ParabolicOcp` associated with `W` on horizon `K`, storing the extremal cost
 bounds `\hat{σ}_{1,\max} = exp(2 δ K τ) σ₁`, `\hat{σ}_2(T) = exp(2 δ K τ) σ₂`, and
-`\hat{λ}_{\min} = λ` (Section 4.2, eq. (39), lines 1113–1114). -/
+`\hat{λ}_{\min} = λ` (Section 4.2, eq. (81), lines 1214–1216). -/
 def toParabolicOcp (K : ℕ) : ParabolicOcp Y H H_D m where
   embed := W.embed
   obs := W.obs
@@ -370,7 +370,7 @@ def toParabolicOcp (K : ℕ) : ParabolicOcp Y H H_D m where
   hαLB_pos := W.hαLB_pos
   ha_coercive := fun v ↦ by simpa only [shiftedForm_apply] using W.ha_garding v
   hobs_le_embed := W.hobs_le_embed
-  C_D := W.C_D
+  cD := W.cD
   hC_D_nonneg := W.hC_D_nonneg
   hobs_le_C_D := W.hobs_le_C_D
   b := W.b
@@ -408,10 +408,10 @@ theorem toParabolicOcp_lam (K : ℕ) : (W.toParabolicOcp K).lam = W.lam := by rf
 
 /-- Time-varying coercive discrete optimal control problem `(\hat{P})` associated with `W` on
 horizon `K`, with step weights `\hat{σ}_1^k = exp(2 δ (k + 1) τ) σ₁` and
-`\hat{λ}^k = exp(2 δ (k + 1) τ) λ` satisfying eq. (39) (lines 1113–1114). -/
+`\hat{λ}^k = exp(2 δ (k + 1) τ) λ` satisfying eq. (81) (lines 1214–1216). -/
 def toTimeVaryingParabolicOcp (K : ℕ) : TimeVaryingParabolicOcp Y H H_D m K where
   base := W.toParabolicOcp K
-  σ₁_step := fun k ↦ Real.exp (2 * W.δ * ((k.val : ℝ) + 1) * W.τ) * W.σ₁
+  σ₁Step := fun k ↦ Real.exp (2 * W.δ * ((k.val : ℝ) + 1) * W.τ) * W.σ₁
   hσ₁_step_nonneg := fun _ ↦ mul_nonneg (Real.exp_pos _).le W.hσ₁_nonneg
   hσ₁_step_le := fun k ↦ by
     dsimp only [toParabolicOcp]
@@ -419,7 +419,7 @@ def toTimeVaryingParabolicOcp (K : ℕ) : TimeVaryingParabolicOcp Y H H_D m K wh
     have hδ := W.hδ_nonneg; have hτ := W.hτ_pos.le
     exact mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left (step_le_horizon k) (by positivity)) hτ
-  lam_step := fun k ↦ Real.exp (2 * W.δ * ((k.val : ℝ) + 1) * W.τ) * W.lam
+  lamStep := fun k ↦ Real.exp (2 * W.δ * ((k.val : ℝ) + 1) * W.τ) * W.lam
   hlam_step_ge := fun k ↦ by
     dsimp only [toParabolicOcp]
     have hδ := W.hδ_nonneg; have hτ := W.hτ_pos.le
@@ -433,12 +433,12 @@ theorem toTimeVaryingParabolicOcp_base (K : ℕ) :
 
 @[simp, grind =]
 theorem toTimeVaryingParabolicOcp_σ₁_step (K : ℕ) (k : Fin K) :
-    (W.toTimeVaryingParabolicOcp K).σ₁_step k =
+    (W.toTimeVaryingParabolicOcp K).σ₁Step k =
       Real.exp (2 * W.δ * ((k.val : ℝ) + 1) * W.τ) * W.σ₁ := by rfl
 
 @[simp, grind =]
 theorem toTimeVaryingParabolicOcp_lam_step (K : ℕ) (k : Fin K) :
-    (W.toTimeVaryingParabolicOcp K).lam_step k =
+    (W.toTimeVaryingParabolicOcp K).lamStep k =
       Real.exp (2 * W.δ * ((k.val : ℝ) + 1) * W.τ) * W.lam := by rfl
 
 /-- Exponentially transformed desired state trajectory
@@ -467,7 +467,7 @@ private lemma exp_sq_eq_exp_two (δ t : ℝ) :
     Real.exp (δ * t) * Real.exp (δ * t) = Real.exp (2 * δ * t) := by
   rw [← Real.exp_add]; congr 1; ring
 
-/-- **Exact discrete cost identity** (Section 4.2, eq. (44), line 1149): for
+/-- **Exact discrete cost identity** (Section 4.2, eq. (87), line 1250): for
 `y = expScaleState W.δ W.τ y_hat`, `u = expScaleControl W.δ W.τ u_hat`,
 `y_d_hat = fun k ↦ exp(-δ (k + 1) τ) • y_d k`, and `u_d_hat = expScaleControl (-W.δ) W.τ u_d`,
 `J(y, u) = \hat{J}(y_hat, u_hat)`. -/
@@ -495,7 +495,7 @@ theorem weakCostFunctional_expScale_eq_tvCostFunctional (hK : 0 < K)
       W.obs (Real.exp (W.δ * (((k.val : ℝ) + 1) * W.τ)) • (y_hat k.succ - y_d_hat k))⟫_ℝ = _
     rw [map_smul, real_inner_smul_left, real_inner_smul_right, ← mul_assoc,
       exp_sq_eq_exp_two, show 2 * W.δ * (((k.val : ℝ) + 1) * W.τ) =
-        2 * W.δ * ((k.val : ℝ) + 1) * W.τ by ring]; rfl
+        2 * W.δ * ((k.val : ℝ) + 1) * W.τ by ring, ParabolicOcp.obsInner_def]; rfl
   have hlast_idx : (((ParabolicOcp.lastStep hK).val : ℝ) + 1) = (K : ℝ) := by
     rw [ParabolicOcp.lastStep_val]; exact_mod_cast Nat.sub_add_cancel hK
   have hobs_last : ⟪W.obs (expScaleState W.δ W.τ y_hat (Fin.last K) -
@@ -513,7 +513,8 @@ theorem weakCostFunctional_expScale_eq_tvCostFunctional (hK : 0 < K)
       exp_pos_mul_neg_smul W.δ ((K : ℝ) * W.τ) (y_hat (Fin.last K))
         (y_d (ParabolicOcp.lastStep hK)), ← hyd, map_smul, real_inner_smul_left,
       real_inner_smul_right, ← mul_assoc, exp_sq_eq_exp_two,
-      show 2 * W.δ * ((K : ℝ) * W.τ) = 2 * W.δ * (K : ℝ) * W.τ by ring]; rfl
+      show 2 * W.δ * ((K : ℝ) * W.τ) = 2 * W.δ * (K : ℝ) * W.τ by ring,
+      ParabolicOcp.obsInner_def]; rfl
   have hctrl_sum : ∑ k : Fin K, ‖expScaleControl W.δ W.τ u_hat k - u_d k‖ ^ 2 =
       ∑ k : Fin K, Real.exp (2 * W.δ * ((k.val : ℝ) + 1) * W.τ) *
         ‖u_hat k - u_d_hat k‖ ^ 2 := by
@@ -668,7 +669,7 @@ theorem transformedReducedOptimalTriple_def (Y_N : Submodule ℝ Y) [CompleteSpa
 
 /-- Reconstructed truth optimal triple `(y*, p*, u*)` obtained by inverse exponential scaling
 `y*^i = e^{δ i τ} ŷ*^i`, `p*^k = e^{-δ (k + 1) τ} p̂*^k`, `u*^k = e^{δ (k + 1) τ} û*^k`
-(Section 4.2, line 1147). -/
+(Section 4.2, line 1249). -/
 def reconstructedOptimalTriple (hK : 0 < K) {U_ad : Set (Fin K → EuclideanSpace ℝ (Fin m))}
     (hne : U_ad.Nonempty) (hclosed : IsClosed U_ad) (hconv : Convex ℝ U_ad)
     (y₀ : Y) (y_d : Fin K → Y) (u_d : Fin K → EuclideanSpace ℝ (Fin m)) :
@@ -756,7 +757,7 @@ theorem reconstructedReducedOptimalControl_mem (Y_N : Submodule ℝ Y) [Complete
   rw [transformedReducedOptimalTriple_def, ← heq, expScaleControl_cancel_neg]
   exact hu
 
-/-- Reconstructed truth optimal cost value `J* = J(y*, u*; μ)` (Section 4.2, line 1154). -/
+/-- Reconstructed truth optimal cost value `J* = J(y*, u*; μ)` (Section 4.2, line 1256). -/
 def reconstructedOptimalValue (hK : 0 < K) {U_ad : Set (Fin K → EuclideanSpace ℝ (Fin m))}
     (hne : U_ad.Nonempty) (hclosed : IsClosed U_ad) (hconv : Convex ℝ U_ad)
     (y₀ : Y) (y_d : Fin K → Y) (u_d : Fin K → EuclideanSpace ℝ (Fin m)) : ℝ :=
@@ -770,7 +771,7 @@ theorem reconstructedOptimalValue_def (hK : 0 < K) {U_ad : Set (Fin K → Euclid
       let t := W.reconstructedOptimalTriple hK hne hclosed hconv y₀ y_d u_d
       W.weakCostFunctional hK y_d u_d t.1 t.2.2 := by rfl
 
-/-- Reconstructed reduced optimal cost value `J_N* = J(y_N*, u_N*; μ)` (Section 4.2, line 1154). -/
+/-- Reconstructed reduced optimal cost value `J_N* = J(y_N*, u_N*; μ)` (Section 4.2, line 1256). -/
 def reconstructedReducedOptimalValue (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
     (hm : IsCoercive ((W.toTimeVaryingParabolicOcp K).base.massBilin.bilinearComp
       Y_N.subtypeL Y_N.subtypeL))
@@ -790,7 +791,7 @@ theorem reconstructedReducedOptimalValue_def (Y_N : Submodule ℝ Y) [CompleteSp
       let t_N := W.reconstructedReducedOptimalTriple Y_N hm hK hne hclosed hconv y₀ y_d u_d
       W.weakCostFunctional hK y_d u_d t_N.1 t_N.2.2 := by rfl
 
-/-- Exact equality `J(y*, u*) = \hat{J}(ŷ*, û*)` (eq. (44), line 1149). -/
+/-- Exact equality `J(y*, u*) = \hat{J}(ŷ*, û*)` (eq. (87), line 1250). -/
 theorem reconstructedOptimalValue_eq_tvOptimalValue (hK : 0 < K)
     {U_ad : Set (Fin K → EuclideanSpace ℝ (Fin m))}
     (hne : U_ad.Nonempty) (hclosed : IsClosed U_ad) (hconv : Convex ℝ U_ad)
@@ -805,7 +806,7 @@ theorem reconstructedOptimalValue_eq_tvOptimalValue (hK : 0 < K)
     TimeVaryingParabolicOcp.tvOptimalValue_def, ← transformedOptimalTriple_def,
     W.weakCostFunctional_expScale_eq_tvCostFunctional, ← transformedDesiredState_def]
 
-/-- Exact equality `J(y_N*, u_N*) = \hat{J}(ŷ_N*, û_N*)` (Section 4.2, line 1151). -/
+/-- Exact equality `J(y_N*, u_N*) = \hat{J}(ŷ_N*, û_N*)` (Section 4.2, line 1253). -/
 theorem reconstructedReducedOptimalValue_eq_reducedTvOptimalValue
     (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
     (hm : IsCoercive ((W.toTimeVaryingParabolicOcp K).base.massBilin.bilinearComp
@@ -824,7 +825,7 @@ theorem reconstructedReducedOptimalValue_eq_reducedTvOptimalValue
     W.weakCostFunctional_expScale_eq_tvCostFunctional, ← transformedDesiredState_def]
 
 /-- **Optimal control error bound for weakly coercive problems** (`prop:ExpOptControlErrBound`,
-Section 4.2, eq. (41), line 1124): proves both inequalities in
+Section 4.2, eq. (83), line 1225): proves both inequalities in
 `‖u* - u_N*‖_U ≤ e^{δ K τ} ‖û* - û_N*‖_U ≤ e^{δ K τ} \hat{Δ}_N^{u,*}(μ)`. -/
 theorem expControlError_le_deltaControl (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
     (hm : IsCoercive ((W.toTimeVaryingParabolicOcp K).base.massBilin.bilinearComp
@@ -865,8 +866,8 @@ theorem expControlError_le_deltaControl (Y_N : Submodule ℝ Y) [CompleteSpace Y
       toTimeVaryingParabolicOcp_base, toParabolicOcp_τ] using
       (W.toTimeVaryingParabolicOcp K).tvControlError_le_deltaControl hK ht hu_N
 
-/-- **Constrained cost functional error bound for weakly coercive problems** (Section 4.2, eq. (45),
-lines 1153–1166): `J* - J_N* ≤ \hat{Δ}_N^{J,*,c}(y₀; μ)` with no exponential prefactor. -/
+/-- **Constrained cost functional error bound for weakly coercive problems** (Section 4.2, eq. (88),
+lines 1257–1268): `J* - J_N* ≤ \hat{Δ}_N^{J,*,c}(y₀; μ)` with no exponential prefactor. -/
 theorem reconstructedOptimalValue_sub_le_tvDeltaOptCostConstrained
     (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]
     (hm : IsCoercive ((W.toTimeVaryingParabolicOcp K).base.massBilin.bilinearComp
@@ -890,7 +891,7 @@ theorem reconstructedOptimalValue_sub_le_tvDeltaOptCostConstrained
       y₀ (W.transformedDesiredState y_d) (expScaleControl (-W.δ) W.τ u_d)
 
 /-- **Unconstrained cost functional error bound for weakly coercive problems** (Section 4.2,
-eq. (46), lines 1168–1180): when `U_ad = Set.univ`, `|J* - J_N*| ≤ \hat{Δ}_N^{J,*,uc}(y₀; μ)` with
+eq. (89), lines 1270–1281): when `U_ad = Set.univ`, `|J* - J_N*| ≤ \hat{Δ}_N^{J,*,uc}(y₀; μ)` with
 no exponential prefactor. -/
 theorem abs_reconstructedOptimalValue_sub_le_tvDeltaOptCostUnconstrained
     (Y_N : Submodule ℝ Y) [CompleteSpace Y_N]

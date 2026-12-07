@@ -1,5 +1,7 @@
 # Explicit Constructions of Finite Groups as Monodromy Groups (`arXiv:2103.10407`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Explicit Constructions of Finite Groups as Monodromy Groups* (`arXiv:2103.10407`, 2021-03-18) by Ra-Zakee Muhammad, Javier Santiago, and Eyob Tsegaye.
 
 All definitions, lemmas, theorems, counterexamples, and amended statements are formalized inside `namespace Papers.arxiv_2103_10407` strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Two statements in the source manuscript require side conditions (`triangleFuchsian` fails for non-cyclic finite spherical and Euclidean triangle groups, and `mainResultTriangle` (ii)–(iii) fail at degrees `n = 3, 4` for non-cyclic subgroups such as `S_3` and `S_4`); both are formally refuted and repaired with sharp hypotheses, leaving both constructive proofs of Greenberg's theorem (`greenberg_via_freeGroup` and `greenberg_via_triangleGroup`) intact. See `## Formalization Notes` for full details.
@@ -48,7 +50,7 @@ Two compiled statements in `arXiv:2103.10407` omit standard hyperbolicity/cyclic
 - **Title**: *Explicit Constructions of Finite Groups as Monodromy Groups*
 - **Author(s)**: Ra-Zakee Muhammad, Javier Santiago, Eyob Tsegaye
 - **Copyright**: Copyright © 2021 Ra-Zakee Muhammad, Javier Santiago, Eyob Tsegaye (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.10407 (`arXiv:2103.10407`); arXiv math.GR (2021)
+- **Source**: https://arxiv.org/abs/2103.10407 (`arXiv:2103.10407v1`); arXiv math.GR (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

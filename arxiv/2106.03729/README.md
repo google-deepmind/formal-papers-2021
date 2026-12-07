@@ -1,5 +1,7 @@
 # Connectedness of Graphs Arising from the Dual Steenrod Algebra
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Author**: Donald M. Larson
 - **Publication**: *Journal of Homotopy and Related Structures* **17** (2022), 119–132, DOI `10.1007/s40062-022-00300-3`
 - **arXiv**: `arXiv:2106.03729` (staged from the licensed arXiv LaTeX source `main.tex`)

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Erich Cavalcanti, "Feynman Amplitudes in Periodically Compactified Spaces -- Spin 0",
-arXiv:2105.14425 (v1), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
+arXiv:2105.14425 (v2), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -25,7 +25,7 @@ Explicit Symanzik polynomials `U` and `V`, loop quadratic matrix `M`, adjugate m
 linear vector `B`, sectorized `(s, t)` / barred representations, multi-loop positive-orthant
 integrability, unconditional sectorized amplitude specializations, and concrete joint non-vacuity
 theorems for the first two-loop 1PI propagator diagram (`ball1Graph`, `n = 3, L = 2, m = 4`) and
-`fishGraph` in periodically compactified `g φ³` theory (`arXiv:2105.14425v1`, Section 5), proved
+`fishGraph` in periodically compactified `g φ³` theory (`arXiv:2105.14425v2`, Section 5), proved
 under standard Lean axioms.
 
 ## Main declarations
@@ -63,7 +63,7 @@ under standard Lean axioms.
 
 ## Source correspondence
 
-`CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v1`),
+`CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v2`),
 Section 5 (``, lines 709–749):
 - First two-loop 1PI diagram (``, ``, Eqs. 720–747): `ball1Graph`,
   its `u`-coordinate and `(s, t)`-sectorized / barred identities, positive-orthant integrability,

@@ -246,7 +246,7 @@ theorem memWienerCont_def (f : ℝ → ℂ) : MemWienerCont f = Gabor.MemWienerA
 @[simp, grind =]
 theorem memWienerCont_iff {f : ℝ → ℂ} : MemWienerCont f ↔ Gabor.MemWienerAmalgamCont f := Iff.rfl
 
-/-- Hypothesis of Theorem 1 (`hrt.tex:236`): `f ∈ W₀(ℝ)` or `f ∈ 𝒮(ℝ)`. -/
+/-- Hypothesis of Theorem 2 (`hrt.tex:236`): `f ∈ W₀(ℝ)` or `f ∈ 𝒮(ℝ)`. -/
 def MemWienerOrSchwartz (f : ℝ → ℂ) : Prop := MemWienerCont f ∨ ∃ φ : 𝓢(ℝ, ℂ), f = φ
 theorem memWienerOrSchwartz_def (f : ℝ → ℂ) :
     MemWienerOrSchwartz f = (MemWienerCont f ∨ ∃ φ : 𝓢(ℝ, ℂ), f = φ) := by rfl

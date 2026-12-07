@@ -18,7 +18,7 @@ public import Papers.arxiv_2106_01875.Defs
 
 This module formalizes the phase-transition degree-exponent threshold $\tau_k = 3 - 2 / k$ and the
 complete solution of the localized clique scaling-exponent maximization problem $\max f(\alpha,
-\beta)$ over $\alpha_i \ge 0$ and $\beta_i^{(h)} \le 0$ for `arXiv:2106.01875v2` (*Cliques in
+\beta)$ over $\alpha_i \ge 0$ and $\beta_i^{(h)} \le 0$ for `arXiv:2106.01875v3` (*Cliques in
 geometric inhomogeneous random graphs*, R. Michielan, C. Stegehuis).
 
 ## Main declarations
@@ -34,7 +34,7 @@ geometric inhomogeneous random graphs*, R. Michielan, C. Stegehuis).
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2106.01875v2`):
+`main.tex` (`arXiv:2106.01875v3`):
 - Phase-transition threshold $\tau_k = 3 - 2 / k$ and triangle threshold $7 / 3$ (lines 98, 285,
   335): `girgThresholdTau`, `girgThresholdTau_three`, `girgThresholdTau_mem_Ioo`,
   `strictMonoOn_girgThresholdTau`, `girgNonGeom_iff_lt_girgThresholdTau`,

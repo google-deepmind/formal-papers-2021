@@ -10,7 +10,8 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2106_03057.Defs
+public import PaperLib.NumberTheory.ZetaDerivativeMoments.Defs
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 import PaperLib.NumberTheory.ExplicitPrimeAbundancy.ZetaBounds
 import PaperLib.NumberTheory.RiemannZeta.ZetaDerivativeMoments.MilinovichNgPillar
@@ -26,8 +27,8 @@ import Mathlib.MeasureTheory.Integral.Prod
 This module formalizes the stationary-phase Mellin integral evaluation (Lemma 3.8, `lem_stph`)
 and two counterexamples (`not_lem_stph_pos_phase` and `not_lem_stph_small_kappa`, under standard
 Lean axioms only) documenting the phase-sign and abscissa discrepancies in the source statement from
-Peng Gao's paper *Sharp lower bounds for moments of $\zeta'(\rho)$* (`arXiv:2106.03057`,
-`BoundsDerZetafcn.tex`, Section 3.2).
+Peng Gao's paper *Sharp lower bounds for moments of $\zeta'(\rho)$* (`arXiv:2106.03057v1`,
+`BoundsDerZetafcn.tex`, Subsection 3.7).
 
 ## Main declarations
 
@@ -47,7 +48,7 @@ open PaperLib
 open RiemannZeta.DerivativeMoments
 /-! ## Section 1: Stationary-Phase Lemma -/
 
-/-- Stationary-phase Mellin integral evaluation for `1 / 2 ≤ κ₀ ≤ κ ≤ 2` (``). -/
+/-- Stationary-phase Mellin integral evaluation for `1 / 2 ≤ κ₀ ≤ κ ≤ 2` (Lemma 3.8). -/
 theorem lem_stph {κ₀ : ℝ} (hκ₀ : 1 / 2 ≤ κ₀) :
     ∃ C > 0, ∀ {r κ T : ℝ},
       0 < r → κ₀ ≤ κ → κ ≤ 2 → 2 ≤ T →

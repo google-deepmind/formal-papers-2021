@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Zhishuai Guo, Yi Xu, Wotao Yin, Rong Jin, and Tianbao Yang, "A Novel Convergence Analysis for
-Algorithms of the Adam Family and Beyond", arXiv:2104.14840 (v4),
+Algorithms of the Adam Family and Beyond", arXiv:2104.14840 (v7),
 https://arxiv.org/abs/2104.14840. Original paper copyright (c) 2022 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -17,7 +17,7 @@ import Mathlib.MeasureTheory.Function.L2Space
 # Min-Max Formulation of AUC Maximization
 
 This module formalizes Appendix J (`sec:app_auc_formulation`) of Zhishuai Guo, Yi Xu, Wotao Yin,
-Rong Jin, and Tianbao Yang (`arXiv:2104.14840v4`), proving the equivalence between population
+Rong Jin, and Tianbao Yang (`arXiv:2104.14840v7`), proving the equivalence between population
 squared-surrogate AUC minimization (`prob:auc_square`) and its stochastic min-max saddle-point
 reformulation (`auc_min-max-1`) over `(Ω, P)` with feature projection `feat : Ω → A`, binary
 label `lbl : Ω → ℝ` (`lbl ω = 1 ∨ lbl ω = -1` a.e.), prior `p = P.real {ω | lbl ω = 1} ∈ (0, 1)`,
@@ -58,7 +58,7 @@ and scoring family `h : W → A → ℝ` with finite second moments (`MemLp (fun
 
 ## Source correspondence
 
-Anchored to `main.tex` (`arXiv:2104.14840v4`), Appendix J
+Anchored to `main.tex` (`arXiv:2104.14840v7`), Appendix J
 (`\label{sec:app_auc_formulation}`, lines 2474–2505):
 
 - Equation (1) (line 2479): `populationAuc`, `populationAuc_mem_Icc`,

@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2111.06281"
-  description: "Lean 4 formalization of \"Nonconvex flexible sparsity regularization: theory and monotone numerical schemes\" (arXiv:2111.06281v2)."
+  description: "Lean 4 formalization of \"Nonconvex flexible sparsity regularization: theory and monotone numerical schemes\" (arXiv:2111.06281v1)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -25,7 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2111.06281"
     source_category: "arxiv"
     arxiv: "2111.06281"
-    arxiv_version: "v2"
+    arxiv_version: "v1"
     submitted_date: "2021-11-11"
 
 classification:

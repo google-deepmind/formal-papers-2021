@@ -1,5 +1,7 @@
 # Information Theoretic Results for Stationary Time Series and the Gaussian-Generalized von Mises Time Series (`arXiv:2101.08529v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization of Riccardo Gatto (2021), *Information theoretic results for stationary time series and the Gaussian-generalized von Mises time series* (`arXiv:2101.08529v1`).
 
 All results are formally proved with zero `sorry`s strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Six local discrepancies in the compiled preprint are documented with compiling counterexample theorems and repaired proofs in [Formalization Notes](#formalization-notes); all downstream theorems are proved in full.

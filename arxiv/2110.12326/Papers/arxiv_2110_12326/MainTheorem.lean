@@ -2,12 +2,12 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xu Xu, Chao Zheng, "Prescribing discrete
-   Gaussian curvature on polyhedral surfaces", arXiv:2110.12326,
-   https://arxiv.org/abs/2110.12326. Original paper copyright (c) 2021 the author(s), licensed
-   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
-   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
-   statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
+   Gaussian curvature on polyhedral surfaces", arXiv:2110.12326v1,
+   https://arxiv.org/abs/2110.12326v1. Original paper copyright (c) 2021 Xu Xu, Chao Zheng,
+   licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
+   warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
+   mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
+   original authors is implied. See README.md.
 -/
 
 public import Papers.arxiv_2110_12326.ConstraintVariational
@@ -17,7 +17,7 @@ public import Papers.arxiv_2110_12326.AsymptoticCoercivity
 # Prescribing Combinatorial α-Curvature on Polyhedral Surfaces (Main Theorem)
 
 This module completes the formalization of Xu Xu and Chao Zheng, *Prescribing discrete Gaussian
-curvature on polyhedral surfaces* (`arXiv:2110.12326`), assembling the variational constraint
+curvature on polyhedral surfaces* (`arXiv:2110.12326v1`), assembling the variational constraint
 reduction (`Papers.arxiv_2110_12326.ConstraintVariational`) and Kouřimská asymptotic energy
 coercivity and uniqueness theory (`Papers.arxiv_2110_12326.AsymptoticCoercivity`) to establish
 all four regimes of the discrete Kazdan–Warner prescribed combinatorial $\alpha$-curvature theorem:
@@ -84,17 +84,16 @@ all four regimes of the discrete Kazdan–Warner prescribed combinatorial $\alph
 
 - Specification file: `main.tex`
 - Section 1:
-  - Theorem 1.4 (`\label{Euclidean discrete uniformization}`):
+  - Theorem 1.4:
     `Papers.arxiv_2110_12326.exists_glswMetricAt_vertexCurvature`,
     `Papers.arxiv_2110_12326.eq_add_const_of_glswMetricAt_vertexCurvature_eq`,
     `Papers.arxiv_2110_12326.exists_alphaCurvature_zero_alpha`
-  - Question 1.6 (`\label{discrete Kazdan-Warner question}`) and Kazdan–Warner conditions
-    `(a)`–`(c)` (`\label{discrete KW condition}`):
+  - Question 1.6 and Kazdan–Warner conditions `(a)`–`(c)`:
     `Papers.arxiv_2110_12326.tetra_main_theorem_case1_witness`,
     `Papers.arxiv_2110_12326.genusTwo_main_theorem_case2_witness`,
     `Papers.arxiv_2110_12326.torus_main_theorem_case3_witness`,
     `Papers.arxiv_2110_12326.tetra_main_theorem_case4_witness`
-  - Theorem 1.7 (`\label{main theorem 1}`, lines 269–278):
+  - Theorem 1.7 (lines 269–278):
     `Papers.arxiv_2110_12326.exists_alphaCurvature_of_pennerCover`,
     `Papers.arxiv_2110_12326.existsUnique_alphaCurvature_pos_eulerChar`,
     `Papers.arxiv_2110_12326.isMarkedIsometric_of_alphaCurvature_pos_eulerChar`,
@@ -110,9 +109,7 @@ all four regimes of the discrete Kazdan–Warner prescribed combinatorial $\alph
     `Papers.arxiv_2110_12326.existsUnique_alphaCurvature_pos_eulerChar`,
     `Papers.arxiv_2110_12326.existsUnique_alphaCurvature_neg_eulerChar_of_pos`
 - Section 2:
-  - Theorem 2.3 (`\label{D(d) parameterized by Rv}`), Theorem 2.5
-    (`\label{thm global energy function}`), Remark 5 (`\label{relation of W and F_T}`), and
-    eq. (14) (`\label{property of E globally}`):
+  - Theorem 2.3, Theorem 2.5, Remark 5, and eq. (14):
     `Papers.arxiv_2110_12326.glswMetricAt`, `Papers.arxiv_2110_12326.glswEnergy`,
     `Papers.arxiv_2110_12326.glswMetricAt_zero`,
     `Papers.arxiv_2110_12326.isDiscreteConformal_glswMetricAt`,
@@ -127,8 +124,7 @@ all four regimes of the discrete Kazdan–Warner prescribed combinatorial $\alph
     `Papers.arxiv_2110_12326.hasFDerivAt_glswEnergy`,
     `Papers.arxiv_2110_12326.glswEnergy_add_const`
 - Sections 3–4:
-  - Theorem 3.3 (`\label{inequality constraints theorem}`), Theorem 4.1
-    (`\label{calculus theorem}`), and Theorem 4.2 (`\label{main theorem 2}`):
+  - Theorem 3.3, Theorem 4.1, and Theorem 4.2:
     `Papers.arxiv_2110_12326.exists_subseq_glswEnergy_tendsto_atTop`,
     `Papers.arxiv_2110_12326.exists_isMinOn_glswEnergy_constraintSetA`,
     `Papers.arxiv_2110_12326.exists_isMinOn_glswEnergy_constraintSetB`,

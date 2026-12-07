@@ -1,7 +1,9 @@
-# The Giant Component After Percolation of Product Graphs (`arXiv:2103.07325v2`)
+# The Giant Component After Percolation of Product Graphs (`arXiv:2103.07325v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of **Lyuben Lichev**, *The giant component after percolation of product graphs*
-(`arXiv:2103.07325v2`), proved under standard Lean axioms (`propext`, `Classical.choice`,
+(`arXiv:2103.07325v3`), proved under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`) in `namespace Papers.arxiv_2103_07325`.
 
 ## Source & Attribution
@@ -9,7 +11,7 @@ Lean 4 formalization of **Lyuben Lichev**, *The giant component after percolatio
 - **Title**: *The giant component after percolation of product graphs*
 - **Author(s)**: Lyuben Lichev
 - **Copyright**: Copyright © 2021 Lyuben Lichev (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.07325 (`arXiv:2103.07325v2`); DOI: https://doi.org/10.1002/jgt.22758; Journal of Graph Theory
+- **Source**: https://arxiv.org/abs/2103.07325 (`arXiv:2103.07325v3`); DOI: https://doi.org/10.1002/jgt.22758; Journal of Graph Theory
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` (`## Formalization Notes`) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -17,7 +19,7 @@ Lean 4 formalization of **Lyuben Lichev**, *The giant component after percolatio
 ## Scope & Foundations
 
 Every definition, equation, observation, lemma, claim, corollary, and theorem in Sections 1–4 of
-`arXiv:2103.07325v2` is formalized and proved in `Papers/arxiv_2103_07325/` under standard Lean
+`arXiv:2103.07325v3` is formalized and proved in `Papers/arxiv_2103_07325/` under standard Lean
 axioms (`propext`, `Classical.choice`, `Quot.sound`), built on `SimpleGraph.piBoxProd`,
 `SimpleGraph.edgeIsoperimetricConst`, `SimpleGraph.largestComponentOrder`, `SimpleGraph.bondMeasure`,
 `SimpleGraph.bondOpenGraph`, and `SimpleGraph.bondCluster`. Section 5 of the paper discusses
@@ -31,7 +33,7 @@ Kemperman–Dwass bound; Corollary 2.4 and all downstream results hold verbatim 
 
 ## Formalization Notes
 
-- **Lemma 2.3 (`main.tex:205–214`, `arXiv:2103.07325v2`) — Exponent Shift `k - 1` in the Subcritical BGW Progeny Tail Bound**:
+- **Lemma 2.3 (`main.tex:205–214`, `arXiv:2103.07325v3`) — Exponent Shift `k - 1` in the Subcritical BGW Progeny Tail Bound**:
   For a subcritical Bienaymé–Galton–Watson tree $T$ with offspring random variable $X \sim \nu$
   satisfying $\mathbb{E}[X] < 1$ and $\mathbb{E}[s^X] < +\infty$ for some $s > 1$, with Cramér rate
   $h_\nu = \sup_{\theta > 0} (\theta - \log \mathbb{E}[\exp(\theta X)])$, the preliminary citation
@@ -55,7 +57,7 @@ Kemperman–Dwass bound; Corollary 2.4 and all downstream results hold verbatim 
     (`gwTreeMeasure_real_le_gwTotalProgeny_binomial_asymptotic`,
     `exists_nat_gwTreeMeasure_real_le_gwTotalProgeny_binomial_le_exp_div_two`, and
     `tendsto_bondMeasure_largestComponentOrder_subcritical`).
-- **Equation (2) and Corollary 2.4 (`main.tex:228–241`, `arXiv:2103.07325v2`) — Subcritical Binomial Rate Function**:
+- **Equation (2) and Corollary 2.4 (`main.tex:228–241`, `arXiv:2103.07325v3`) — Subcritical Binomial Rate Function**:
   Equation (2) defines $\phi(\varepsilon) = \sup_{\theta > 0}(\theta + 1 - \varepsilon - (1-\varepsilon)\exp(\theta))$
   (`Papers.arxiv_2103_07325.binSubcritRate`), which evaluates explicitly to
   $\phi(\varepsilon) = -\varepsilon - \log(1 - \varepsilon) > 0$ for $\varepsilon \in (0, 1)$

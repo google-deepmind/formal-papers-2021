@@ -1,5 +1,7 @@
 # Fundamental Theorem of Projective Geometry over Semirings (`arXiv:2108.01918`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Ayush Kumar Tewari, *Fundamental Theorem of Projective Geometry over
 Semirings* (`arXiv:2108.01918`, submitted 2021-08-04).
 
@@ -213,7 +215,7 @@ counterexample and an adjusted formulation proved under standard Lean axioms in 
 - **Title**: *Fundamental Theorem of Projective Geometry over Semirings*
 - **Author(s)**: Ayush Kumar Tewari
 - **Copyright**: Copyright © 2021 Ayush Kumar Tewari (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.01918 (`arXiv:2108.01918`); arXiv math.AG (2021)
+- **Source**: https://arxiv.org/abs/2108.01918 (`arXiv:2108.01918v1`); arXiv math.AG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

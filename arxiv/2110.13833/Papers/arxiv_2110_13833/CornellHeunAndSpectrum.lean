@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Omar Mustafa, "Confined Klein-Gordon
    oscillator from a (2+1)-dimensional G\"{u}rses to a G\"{u}rses or a pseudo-G\"{u}rses
-   space-time backgrounds: Invariance and isospectrality", arXiv:2110.13833 (v1),
+   space-time backgrounds: Invariance and isospectrality", arXiv:2110.13833 (v2),
    https://arxiv.org/abs/2110.13833, DOI: https://doi.org/10.1140/epjc/s10052-022-10085-7.
    Public domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
@@ -52,7 +52,7 @@ import Mathlib.Tactic.Ring
 # Cornell Biconfluent Heun Solution, Quantization, and Spectral Insufficiency
 
 Formalizes Section 2 (Eqs. 17–21, lines 215–247) of
-`Gurses-PDM.tex` (`arXiv:2110.13833v1`) under standard Lean axioms:
+`Gurses-PDM.tex` (`arXiv:2110.13833v2`) under standard Lean axioms:
 
 * Real-axis reality, smoothness, and ODE transfer for `SpecialFunctions.biconfluentHeun`.
 * Cornell biconfluent Heun radial solution `cornellHeunRadial` (Eq. 17),

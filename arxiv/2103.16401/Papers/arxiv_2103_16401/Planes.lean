@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pertti Mattila, "Parabolic rectifiability,
-   tangent planes and tangent measures", arXiv:2103.16401 (v2), https://arxiv.org/abs/2103.16401.
+   tangent planes and tangent measures", arXiv:2103.16401 (v4), https://arxiv.org/abs/2103.16401.
    Original paper copyright (c) 2021 Pertti Mattila, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -48,7 +48,7 @@ planes in $\mathbb{P}^n = \mathbb{R}^n \times \mathbb{R}$:
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2103.16401v2`, Section 2 `\label{Preli}`,
+* `main.tex` (`arXiv:2103.16401v4`, Section 2 `\label{Preli}`,
   lines 207–241):
   * Lines 207–215: `ParabolicSpace.IsHorizontalPlane`, `ParabolicSpace.IsVerticalPlane`,
     `ParabolicSpace.IsHomogeneousPlane`,

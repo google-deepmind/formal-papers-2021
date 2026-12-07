@@ -1,5 +1,7 @@
 # Pattern-Division Multiplexing for Multi-User Continuous-Aperture MIMO (`arXiv:2111.08630`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 During the Lean 4 formalization of `arXiv:2111.08630` (`CAP-MIMO-doublecluomn.tex`, 2023 IEEE JSAC accepted version, updated 2023-06-30), three localized statement discrepancies in the compiled source text were identified and repaired, each verified with a compiling counterexample on genuine CAP-MIMO carriers in `Papers/arxiv_2111_08630/Counterexamples.lean`:
@@ -21,7 +23,7 @@ During the Lean 4 formalization of `arXiv:2111.08630` (`CAP-MIMO-doublecluomn.te
 - **Title**: *Pattern-Division Multiplexing for Multi-User Continuous-Aperture MIMO*
 - **Author(s)**: Zijian Zhang, Linglong Dai
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2111.08630 (`arXiv:2111.08630`, 2023 IEEE JSAC accepted version, updated 2023-06-30); DOI: https://doi.org/10.1109/JSAC.2023.3288244; Z. Zhang and L. Dai, "Pattern-division multiplexing for multi-user continuous-aperture MIMO," *IEEE Journal on Selected Areas in Communications*, vol. 41, no. 8, Aug. 2023.
+- **Source**: https://arxiv.org/abs/2111.08630 (`arXiv:2111.08630v3`, 2023 IEEE JSAC accepted version, updated 2023-06-30); DOI: https://doi.org/10.1109/JSAC.2023.3288244; Z. Zhang and L. Dai, "Pattern-division multiplexing for multi-user continuous-aperture MIMO," *IEEE Journal on Selected Areas in Communications*, vol. 41, no. 8, Aug. 2023.
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source manuscript. No endorsement by or affiliation with the original authors or copyright holders is implied.

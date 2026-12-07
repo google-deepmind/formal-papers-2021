@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 Formalization of the explicit `(2, 2, 2)` determinant and unique coefficient formula (lines
 318–329), the degeneration diagram in Figure 1 (``, lines 335–360, including the
 Remark at line 355 and the `(1, 3) → (1, 1)` erratum at $\nu = 1/2$), and concrete realizability
-witnesses for all five Lamé types of `arXiv:2104.11131v1`.
+witnesses for all five Lamé types of `arXiv:2104.11131v2`.
 
 ## Main declarations
 
@@ -53,7 +53,7 @@ witnesses for all five Lamé types of `arXiv:2104.11131v1`.
 
 ## Source correspondence
 
-- `Power_law_revision.tex` (`arXiv:2104.11131v1`):
+- `Power_law_revision.tex` (`arXiv:2104.11131v2`):
   ``, ``, lines 312–360.
 
 ## Formalization Notes

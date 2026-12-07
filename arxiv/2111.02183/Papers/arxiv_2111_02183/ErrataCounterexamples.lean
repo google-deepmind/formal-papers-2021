@@ -17,7 +17,7 @@ public import Papers.arxiv_2111_02183.LayerSums
 
 This module formalizes (under standard Lean axioms) explicit machine-checked counterexamples (`≠`)
 on genuine $k$-dprime divisor function graphs ($n = 1, 2, 30, 210, 2310$ for $k = 0, 1, 3, 4, 5$)
-refuting every unamended erroneous formula in compiled `CLSUResearch.tex` (`arXiv:2111.02183v1`).
+refuting every unamended erroneous formula in compiled `CLSUResearch.tex` (`arXiv:2111.02183v2`).
 
 ## Main declarations
 
@@ -47,7 +47,7 @@ refuting every unamended erroneous formula in compiled `CLSUResearch.tex` (`arXi
 ## Source correspondence
 
 Documents and refutes all compiled-source discrepancies in `CLSUResearch.tex`
-(`arXiv:2111.02183v1`):
+(`arXiv:2111.02183v2`):
 - Diameter Corollary (lines 365–367): `diam_divisorFunctionGraph_one_ne_two`,
   `diam_divisorFunctionGraph_two_ne_two`.
 - $\Gamma_3$ indices theorem (lines 642, 646, 723, 732):

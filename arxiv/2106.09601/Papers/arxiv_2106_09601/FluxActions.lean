@@ -29,9 +29,9 @@ import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Musical
 /-!
 # Coordinate Cotangent Ricci Contraction and NS-NS Action Components (§4.3 & §5.1)
 
-This module formalizes Section 4.3 (`\label{RIC}`, cotangent Riemann and Ricci contraction) and
+This module formalizes Section 4.3 (cotangent Riemann and Ricci contraction) and
 the core definitions, orthonormal-basis inner-product expansions, and regularity/compact-support
-lemmas for the NS-NS gravitational action (Section 5.1 Eq. (5.1) `\label{S-NSN}`) of
+lemmas for the NS-NS gravitational action (Section 5.1 Eq. (5.1)) of
 `arXiv:2106.09601v1` (E. Boffo and P. Schupp) under standard Lean axioms. The global pointwise
 divergence identity and Riemannian integral follow in `Papers.arxiv_2106_09601.NSNSAction`.
 
@@ -51,7 +51,7 @@ divergence identity and Riemannian integral follow in `Papers.arxiv_2106_09601.N
 ## Source correspondence
 
 - `gradedPA_non-geom-fluxes2.tex` (`arXiv:2106.09601v1`):
-  Section 4.3 (`\label{RIC}`, lines 647–655) and Section 5.1 (`\label{S-NSN}`, lines 657–666).
+  Section 4.3 (lines 647–655) and Section 5.1 (Eq. (5.1), lines 657–666).
 
 ## Formalization Notes
 

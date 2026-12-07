@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Seunghyun Kim, Liam Madden, Emiliano
    Dall'Anese, "Online Stochastic Gradient Methods Under Sub-Weibull Noise and the
-   Polyak-{\L}ojasiewicz Condition", arXiv:2108.03285 (v1), https://arxiv.org/abs/2108.03285,
+   Polyak-{\L}ojasiewicz Condition", arXiv:2108.03285 (v2), https://arxiv.org/abs/2108.03285,
    DOI: https://doi.org/10.1109/CDC51059.2022.9993166. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,51 +23,48 @@ import Mathlib.Order.LiminfLimsup
 
 Formalization of Section 3 ("Online Stochastic Gradient Descent") of Kim, Madden, and Dall'Anese,
 *Online Stochastic Gradient Methods Under Sub-Weibull Noise and the Polyak-Łojasiewicz Condition*
-(`arXiv:2108.03285v1`).
+(`arXiv:2108.03285v2`).
 
 ## Main declarations
 
-* `Papers.arxiv_2108_03285.HasSubWeibullGradNoise`: Assumption 4 (`\label{as:sub-weibull}`),
+* `Papers.arxiv_2108_03285.HasSubWeibullGradNoise`: Assumption 4,
   requiring `‖e_t‖ ~ subW(θ, K_t)` for all `t ∈ ℕ`.
 * `Papers.arxiv_2108_03285.IsStochasticOGD`: inexact online gradient descent iteration
-  `x_{t+1} = x_t - (1 / L) • (∇ f_t(x_t) + e_t)` (`\label{eq:iogd}`).
+  `x_{t+1} = x_t - (1 / L) • (∇ f_t(x_t) + e_t)` (Eq. (10)).
 * `Papers.arxiv_2108_03285.ogd_expected_regret_le` and
-  `Papers.arxiv_2108_03285.ogd_high_prob_regret_le`: Theorem 3.1 (`\label{thm:regret}`,
-  `\label{eq:expected_regret}`, `\label{eq:high_regret}`), bounding expected regret and
-  high-probability regret under sub-Weibull gradient noise.
+  `Papers.arxiv_2108_03285.ogd_high_prob_regret_le`: Theorem 3.1 (Eqs. (11), (12)),
+  bounding expected regret and high-probability regret under sub-Weibull gradient noise.
 * `Papers.arxiv_2108_03285.ogd_expected_regret_envelope_le`,
   `Papers.arxiv_2108_03285.ogd_limsup_expected_regret_le`, and
   `Papers.arxiv_2108_03285.ogd_ae_limsup_regret_le`: repaired asymptotic convergence bounds
-  (Corollary 3.2, `\label{cor:asymp_regret}`).
+  (Corollary 3.2, Eq. (13)).
 * `Papers.arxiv_2108_03285.ogd_static_high_prob_regret_le` and
   `Papers.arxiv_2108_03285.ogd_expected_regret_pointwise_variation_le`: Remarks 1 and 2
-  (`\label{rem:static}`, `\label{rem:tighterBound}`).
+  (Eqs. (14), (15)).
 * `Papers.arxiv_2108_03285.erratum_lemma4_counterexample` and
   `Papers.arxiv_2108_03285.erratum_corollary1_counterexample`: explicit counterexamples
   documenting the two source edge-case issues in Section 2.2 / Section 3.1.
 
 ## Source correspondence
 
-* Assumption 4 (`\label{as:sub-weibull}`): `HasSubWeibullGradNoise`.
-* Iteration (`\label{eq:iogd}`): `IsStochasticOGD`.
-* Theorem 3.1 (`\label{thm:regret}`, `\label{eq:expected_regret}`, `\label{eq:high_regret}`):
-  `ogd_expected_regret_le`, `ogd_high_prob_regret_le`, `ogd_high_prob_regret_le_of_theta_le`.
-* Corollary 3.2 (`\label{cor:asymp_regret}`): `ogd_limsup_expected_regret_le` and
-  `ogd_ae_limsup_regret_le`.
-* Remark 1 (`\label{rem:static}`, `\label{eq:high_regret2}`): `ogd_static_high_prob_regret_le`.
-* Remark 2 (`\label{rem:tighterBound}`, `\label{eq:expected_regret2}`):
-  `ogd_expected_regret_pointwise_variation_le`.
-* Section 3.2 (`\label{sec:errormodel}`): `ogd_multiplicative_error_subWeibull`.
+* Assumption 4: `HasSubWeibullGradNoise`.
+* Iteration (Eq. (10)): `IsStochasticOGD`.
+* Theorem 3.1 (Eqs. (11), (12)): `ogd_expected_regret_le`, `ogd_high_prob_regret_le`,
+  `ogd_high_prob_regret_le_of_theta_le`.
+* Corollary 3.2 (Eq. (13)): `ogd_limsup_expected_regret_le` and `ogd_ae_limsup_regret_le`.
+* Remark 1 (Eq. (14)): `ogd_static_high_prob_regret_le`.
+* Remark 2 (Eq. (15)): `ogd_expected_regret_pointwise_variation_le`.
+* Section 3.2: `ogd_multiplicative_error_subWeibull`.
 
 ## Formalization Notes
 
-* **Lemma 2.4 (`\label{lem:high-probability-bound}`)**: requires `δ ≤ 2 * exp (-(θ / 2))` so that
+* **Lemma 2.4 (Eq. (8))**: requires `δ ≤ 2 * exp (-(θ / 2))` so that
   the optimized moment exponent `p = (2 / θ) * log (2 * δ⁻¹)` satisfies `p ≥ 1`; see
   `erratum_lemma4_counterexample` for `X ≡ 1`, `θ = 10`, `δ = 1/2`. Inheriting this restriction
   at exponent `2 * θ`, `ogd_high_prob_regret_le` (Theorem 3.1(2)) and
   `ogd_static_high_prob_regret_le` (Remark 1) require `δ ≤ 2 * exp (-θ)` (with
   `ogd_high_prob_regret_le_of_theta_le` covering all `δ ∈ (0, 1)` when `θ ≤ log 2`).
-* **Corollary 3.2 (`\label{cor:asymp_regret}`)**: states
+* **Corollary 3.2 (Eq. (13))**: states
   `limsup_{t → ∞} r_t ≤ 1 / (2 * μ) * \bar{e} + L / μ * \bar{ψ}` almost surely using only the
   second-moment supremum `\bar{e} = sup_t 𝔼[‖e_t‖^2]`. For a static quadratic `f_t(x) = x^2 / 2`
   with fair Bernoulli noise `e_t ∈ {0, 1}`, `\bar{e} = 1/2` gives RHS `1/4` while
@@ -86,7 +83,7 @@ namespace Papers.arxiv_2108_03285
 
 section Definitions
 
-/-- **Assumption 4** (`\label{as:sub-weibull}`): the norm of the gradient error `‖e t ω‖` follows
+/-- **Assumption 4**: the norm of the gradient error `‖e t ω‖` follows
 a sub-Weibull distribution `subW(θ, K t)` at every time step `t ∈ ℕ`. -/
 def HasSubWeibullGradNoise {H : Type*} [NormedAddCommGroup H]
     {Ω : Type*} [MeasurableSpace Ω]
@@ -115,7 +112,7 @@ theorem HasSubWeibullGradNoise.integral_norm_sq_le {H : Type*} [NormedAddCommGro
     ∫ ω, ‖e t ω‖ ^ 2 ∂μP ≤ 4 ^ θ * K t ^ 2 :=
   (he t).integral_sq_le
 
-/-- **Inexact online gradient descent** (`\label{eq:iogd}`): iterates `x t ω ∈ D` evolve via
+/-- **Inexact online gradient descent** (Eq. (10)): iterates `x t ω ∈ D` evolve via
 `x (t + 1) ω = x t ω - (1 / L) • (grad t (x t ω) + e t ω)`. -/
 def IsStochasticOGD {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     {Ω : Type*} (D : Set H) (L : ℝ) (grad : ℕ → H → H) (x e : ℕ → Ω → H) : Prop :=
@@ -172,8 +169,8 @@ private lemma integral_finset_sum' {Ω ι : Type*} [MeasurableSpace Ω] {μP : M
       (integrable_finset_sum' s fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)),
       ih fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)]
 
-/-- **Theorem 3.1(1) — Expected regret bound for stochastic OGD** (`\label{thm:regret}`,
-`\label{eq:expected_regret}`): for `ζ = 1 - μ / L ≥ 0`,
+/-- **Theorem 3.1(1) — Expected regret bound for stochastic OGD** (Eq. (11)):
+for `ζ = 1 - μ / L ≥ 0`,
 `∫ ω, (f t (x t ω) - fStar t) ∂μP ≤ ζ ^ t * ∫ ω, (f 0 (x 0 ω) - fStar 0) ∂μP +
   ∑ τ ∈ Finset.Icc 1 t, ζ ^ (t - τ) * (1 / (2 * L) * ∫ ω, ‖e (τ - 1) ω‖ ^ 2 ∂μP +
     totalVariation f D fStar τ)`. -/
@@ -230,9 +227,8 @@ theorem ogd_expected_regret_le {H : Type*} [NormedAddCommGroup H] [InnerProductS
       integral_const_mul, integral_const, probReal_univ, one_smul]
   exact hint_le.trans_eq hR_eval
 
-/-- **Theorem 3.1(2) — High-probability regret bound for stochastic OGD** (`\label{thm:regret}`,
-`\label{eq:high_regret}`): for `0 < K'` and `0 < δ ≤ 2 * exp (-θ)`, with probability at least
-`1 - δ`,
+/-- **Theorem 3.1(2) — High-probability regret bound for stochastic OGD** (Eq. (12)):
+for `0 < K'` and `0 < δ ≤ 2 * exp (-θ)`, with probability at least `1 - δ`,
 `f t (x t ω) - fStar t ≤ Real.log (2 * δ⁻¹) ^ (2 * θ) * (Real.exp 1 / θ) ^ (2 * θ) * K'`. -/
 theorem ogd_high_prob_regret_le {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     {Ω : Type*} [MeasurableSpace Ω] {μP : Measure Ω} [IsProbabilityMeasure μP]
@@ -408,7 +404,7 @@ theorem ogd_expected_regret_envelope_le {H : Type*} [NormedAddCommGroup H]
     field_simp [hL.ne', hμ.ne']
   linarith
 
-/-- **Corollary 3.2 (repaired in expectation)** (`\label{cor:asymp_regret}`): as `t → ∞`,
+/-- **Corollary 3.2 (repaired in expectation)** (Eq. (13)): as `t → ∞`,
 `Filter.limsup (fun t ↦ ∫ ω, (f t (x t ω) - fStar t) ∂μP) atTop ≤
   1 / (2 * μ) * eBar + L / μ * ψBar`. -/
 theorem ogd_limsup_expected_regret_le {H : Type*} [NormedAddCommGroup H]
@@ -507,8 +503,8 @@ theorem ogd_ae_limsup_regret_le {H : Type*} [NormedAddCommGroup H] [InnerProduct
   exact (limsup_le_limsup (Eventually.of_forall hle_env) hbdd_below hlim.isBoundedUnder_le).trans_eq
     hlim.limsup_eq
 
-/-- **Remark 1 — High-probability regret bound for static optimization** (`\label{rem:static}`,
-`\label{eq:high_regret2}`): when `f t = f 0` and `fStar t = fStar 0` for all `t`, the temporal
+/-- **Remark 1 — High-probability regret bound for static optimization** (Eq. (14)):
+when `f t = f 0` and `fStar t = fStar 0` for all `t`, the temporal
 variability terms `ψ_τ` vanish identically. -/
 theorem ogd_static_high_prob_regret_le {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] {Ω : Type*} [MeasurableSpace Ω] {μP : Measure Ω}
@@ -541,9 +537,8 @@ theorem ogd_static_high_prob_regret_le {H : Type*} [NormedAddCommGroup H]
     (by simpa [hψ0] using hK') hδ0 hδ
   simpa [hstatic_f t, hstatic_fStar t, hψ0] using hprob
 
-/-- **Remark 2 — Alternative expected regret bound via pointwise temporal variation**
-(`\label{rem:tighterBound}`, `\label{eq:expected_regret2}`): replaces `ψ_τ` by
-`∫ ω, pointwiseTotalVariation f fStar τ (x τ ω) ∂μP`. -/
+/-- **Remark 2 — Alternative expected regret bound via pointwise temporal variation** (Eq. (15)):
+replaces `ψ_τ` by `∫ ω, pointwiseTotalVariation f fStar τ (x τ ω) ∂μP`. -/
 theorem ogd_expected_regret_pointwise_variation_le {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] {Ω : Type*} [MeasurableSpace Ω] {μP : Measure Ω}
     {D : Set H} {L μ θ : ℝ} {f : ℕ → H → ℝ} {grad : ℕ → H → H}
@@ -604,7 +599,7 @@ end AsymptoticAndRemarks
 
 section ErrorModelsAndErrata
 
-/-- **Section 3.2 multiplicative gradient error model** (`\label{sec:errormodel}`): if
+/-- **Section 3.2 multiplicative gradient error model**: if
 `e t ω = ξ t ω • grad t (x t ω)` where `|ξ t ·| ~ subW(θ, K t)` and `‖grad t (x t ω)‖ ≤ G`
 (`G ≥ 0`), then `‖e t ·‖ ~ subW(θ, G * K t)`. -/
 theorem ogd_multiplicative_error_subWeibull {H : Type*} [NormedAddCommGroup H]
@@ -627,7 +622,7 @@ theorem ogd_multiplicative_error_subWeibull {H : Type*} [NormedAddCommGroup H]
     exact mul_le_mul_of_nonneg_right (hgrad t ω) (abs_nonneg _)
   exact hdom.trans (hmul.eLpNorm_le hp)
 
-/-- **Erratum 1 counterexample (Lemma 2.4, `\label{lem:high-probability-bound}`)**:
+/-- **Counterexample for Lemma 2.4 (Eq. (8))**:
 for deterministic `X ≡ 1`, `θ = 10`, `K = 1`, `δ = 1/2`, `X ~ subW(10, 1)` holds on a probability
 space and `0 < δ < 1`, yet `1 * log(2 * δ⁻¹) ^ 10 * (2 * exp 1 / 10) ^ 10 < 1 = |X|`, so the
 high-probability event has measure `0 < 1 - δ`. -/
@@ -669,7 +664,7 @@ theorem erratum_lemma4_counterexample :
     rw [hempty, measureReal_empty]
     norm_num
 
-/-- **Erratum 2 counterexample (Corollary 3.2, `\label{cor:asymp_regret}`)**:
+/-- **Counterexample for Corollary 3.2 (Eq. (13))**:
 on `Bool` with fair probability measure `(1/2) • dirac true + (1/2) • dirac false`, for the static
 quadratic `f_t(x) = x ^ 2 / 2` on `ℝ` (`L = 1`, `μ = 1`, `x_0 = 0`, `e_t(true) = 1`,
 `e_t(false) = 0`), all hypotheses of Theorem 3.1 hold with `sup_t ∫ ω, ‖e_t ω‖ ^ 2 ∂μP = 1/2` and

@@ -1,5 +1,7 @@
 # Soliton Resolution for the Harry Dym Equation with Weighted Sobolev Initial Data (`arXiv:2103.10053v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the well-posed mathematical definitions, PDE transformations, conservation
 laws, Lax pair and gauge identities, scattering unimodularity relations, stationary-phase and
 conjugation properties, surviving propositions (`Proposition 4.1(1, 2, 3, 5)` and
@@ -16,7 +18,7 @@ this directory formalizes all sound definitions, upstream identities, and surviv
 from `HDE.tex:871`), provides public `0`-`sorry` disproof theorems and joint non-vacuity witnesses
 for each refuted claim under standard Lean axioms, and omits downstream asymptotic propositions
 and `Theorem 1` whose proofs in `HDE.tex` depend strictly on those refuted claims (see
-[Refuted Key Results](#refuted-key-results) and `## Formalization Notes`).
+`## Formalization Notes`).
 
 ## Formalization Notes
 
@@ -266,62 +268,3 @@ therefore omitted rather than wrapped in vacuous or false-premise conditionals:
 | `Papers/arxiv_2103_10053/DbarDecomposition.lean` | Surviving pointwise and uniform exponential-decay estimates of `Proposition 6.1` (`HDE.tex:1035–1044`) across $\Sigma_1, \dots, \Sigma_8$ using the consistent $\Omega_4$ exponent $\exp(-2 i t \theta)$ from `HDE.tex:871`, plus literal Eq. (5.10) discrepancy diagnostic and Eq. (6.6) exponent comparison | `prop6_1_outer_abs_re_sub`, `prop6_1_exponent_on_sigmaContour`, `prop6_1_pointwise_decay`, `prop6_1_sigma7_exp_decay`, `prop6_1_uniform_exp_decay`, `jumpJ2Sigma7_literal_unbounded`, `prop6_1_exponent_note_sigma7` |
 | `Papers/arxiv_2103_10053/DbarWitness.lean` | Joint non-vacuity witness for `Proposition 6.1` (`reflectionExample`, $\lambda_0 = 1$, $t = 1$, $\varepsilon = 1/2$, $M = 1$) satisfying all decay hypotheses and contour non-emptiness | `nonvacuity_prop6_1_repaired` |
 | `Papers/arxiv_2103_10053/OuterModelRHP.lean` | Trace-formula Blaschke subproduct splitting (7.3), discrete residue matrices $K_n$ and $-\sigma_2 \overline{K_n}\sigma_2$ in `RHP 8`, and Liouville uniqueness away from the critical locus $\|\kappa_1\| = 2\mathrm{Im}\lambda_1$ | `traceBlaschkeSubproduct`, `traceBlaschkeSubproduct_mul_sdiff`, `residueMatrixK`, `conjResidueMatrixK_eq_of`, `IsSinglePoleRHP8Solution`, `rhp8_singlePole_unique` |
-
-## Refuted Key Results
-
-Detailed mathematical derivations for every item below (and for the local repairs of $V_0$ in
-equation (2.3), `HDE.tex:161`, and $J^{(2)}$ / Eq. (6.6) in `HDE.tex:918, 1039–1040`, proved in
-`Papers.arxiv_2103_10053.laxV0Repaired_gauge_identity`,
-`Papers.arxiv_2103_10053.refute_laxV0Literal_gauge_identity`,
-`Papers.arxiv_2103_10053.prop6_1_uniform_exp_decay`, and
-`Papers.arxiv_2103_10053.jumpJ2Sigma7_literal_unbounded`) are given in `## Formalization Notes`.
-
-- **`Assumption 1` (`HDE.tex:311–317`, `arXiv:2103.10053v1`)**: Disproved in
-  `Papers.arxiv_2103_10053.refute_assumption1_scattering`,
-  `Papers.arxiv_2103_10053.refute_wki_upperHalfPlane_boundState`,
-  `Papers.arxiv_2103_10053.refute_jost_wronskian_zero_upperHalfPlane`, and
-  `Papers.arxiv_2103_10053.not_memWeightedH11_of_det_scatteringMatrix_eq_one` (with cusp-profile
-  companion `Papers.arxiv_2103_10053.not_memWeightedH11_cuspSolitonProfile` and joint standing
-  non-vacuity theorem `Papers.arxiv_2103_10053.nonvacuity_standing_initial_conditions`; see
-  `## Formalization Notes`). Under the standing hypotheses $q_0 \in H^{1,1}(\mathbb{R})$,
-  $q_0(x) \ge -1$, and moment conditions (1.5), integration by parts on
-  $\psi_{xx} = -\lambda^2 (1 + q_0(x))\psi$ gives
-  $\int_{\mathbb{R}} \|\psi'\|^2 = \lambda^2 \int_{\mathbb{R}} (1 + q_0)\|\psi\|^2$, forcing
-  $\lambda^2 \in (0, +\infty)$ ($\mathrm{Im}\,\lambda = 0$, $\lambda \ne 0$) and excluding upper
-  half-plane bound states and Jost zeros $\Lambda \subseteq \mathbb{C}_+$; moreover
-  $\det s(\lambda) = |a(\lambda)|^2 - |b(\lambda)|^2 = 1$ on $\mathbb{R}$ implies
-  $\|a(\lambda)\| \ge 1$ everywhere on $\mathbb{R}$, so $a \notin H^{1,1}(\mathbb{R})$ even when
-  $N = 0$. Downstream results not formalized (depend on refuted `Assumption 1`):
-  `Proposition 5.1` (`HDE.tex:805–859`), `Proposition 7.2` (`HDE.tex:1183–1197`), `Proposition 7.3`
-  (`HDE.tex:1273–1279`), `Proposition 7.4` (`HDE.tex:1285–1303`), `Proposition 10.1`
-  (`HDE.tex:1611–1616`), `Proposition 10.2` (`HDE.tex:1655–1663`), and `Theorem 1`
-  (`HDE.tex:1694–1726`).
-- **`Proposition 4.1` (items 4 and 6; `HDE.tex:574–600`, `arXiv:2103.10053v1`)**:
-  Disproved in `Papers.arxiv_2103_10053.refute_prop4_1_item4_integrability` and
-  `Papers.arxiv_2103_10053.refute_prop4_1_item6_ray_asymptotic` (with joint non-vacuity theorem
-  `Papers.arxiv_2103_10053.nonvacuity_prop4_1_hypotheses`, while surviving items 1, 2, 3, and 5
-  are formalized in `ConjugationDefs.lean`, `ConjugationProp4Analytic.lean`,
-  `ConjugationProp4Jump.lean`, and `ConjugationProp4Asymp.lean` (re-exported and jointly witnessed
-  in `ConjugationProp4.lean` via `Papers.arxiv_2103_10053.nonvacuity_prop4_1_positive_items`; see
-  `## Formalization Notes`).
-  Under the standing Section 4 conditions ($\lambda_0 > 0$, $r(0) = 0$, $\|r(s)\| < 1$, $\nu > 0$),
-  $\eta(0) = -\nu < 0$, so $\eta(s) / s^2$ in (4.9) is not integrable on $[-\lambda_0, \lambda_0]$;
-  moreover $\eta(\pm\lambda_0) = 0$ by (4.6), leaving the oscillatory factor
-  $(\rho / (2\lambda_0 + \rho))^{i\nu}$ in $T(\lambda_0 + \rho)$ uncancelled in (4.11) as
-  $\rho \to 0^+$. Downstream results not formalized (depend on refuted
-  `Proposition 4.1(4, 6)`):
-  `Proposition 5.1` (`HDE.tex:805–859`), `Proposition 7.2` (`HDE.tex:1183–1197`), `Proposition 7.4`
-  (`HDE.tex:1285–1303`), `Proposition 10.1` (`HDE.tex:1611–1616`), `Proposition 10.2`
-  (`HDE.tex:1655–1663`), and `Theorem 1` (`HDE.tex:1694–1726`).
-- **`Proposition 7.1` (`HDE.tex:1117–1119`, `arXiv:2103.10053v1`)**: Disproved in
-  `Papers.arxiv_2103_10053.refute_prop7_1_rhp8_existence` (with non-vacuity theorem
-  `Papers.arxiv_2103_10053.nonvacuity_prop7_1_hypotheses`, complemented by uniqueness away from
-  the critical locus in `Papers.arxiv_2103_10053.rhp8_singlePole_unique`; see
-  `## Formalization Notes`). In `RHP 8` (`HDE.tex:1101–1116`),
-  $-\sigma_2 \overline{K_1}\sigma_2 = \begin{pmatrix} 0 & \overline{\kappa_1} \\ 0 & 0 \end{pmatrix}$
-  carries a positive sign; for $N = 1$ with $\lambda_1 \in \mathbb{C}_+$ and
-  $\|\kappa_1\| = 2\,\mathrm{Im}\,\lambda_1 > 0$, Liouville's theorem reduces `RHP 8` to an
-  inconsistent linear system with no solution. Downstream results not formalized (depend on refuted
-  `Proposition 7.1`): `Proposition 7.2` (`HDE.tex:1183–1197`), `Proposition 7.3`
-  (`HDE.tex:1273–1279`), `Proposition 7.4` (`HDE.tex:1285–1303`), and `Theorem 1`
-  (`HDE.tex:1694–1726`).

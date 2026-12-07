@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yun Kuen Cheung, Stefanos Leonardos,
    Georgios Piliouras, "Learning in Markets: Greed Leads to Chaos but Following the Price is
-   Right", arXiv:2103.08529 (v1), https://arxiv.org/abs/2103.08529. Original paper copyright (c)
+   Right", arXiv:2103.08529 (v2), https://arxiv.org/abs/2103.08529. Original paper copyright (c)
    2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ import Mathlib.Topology.Order.Compact
 
 First-order equilibrium characterizations, Shmyrev convex duality, market equilibrium existence
 and price uniqueness, and the approximate-Nash reduction for large quasi-linear Fisher markets
-from `arXiv:2103.08529v1`, proved under standard Lean axioms.
+from `arXiv:2103.08529v2`, proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -61,7 +61,7 @@ from `arXiv:2103.08529v1`, proved under standard Lean axioms.
 
 ## Formalization notes
 
-- In `arXiv:2103.08529v1`, `model.tex:91-97` (`pr:me-to-ane`) excludes $1 - \delta < \beta_k < 1$
+- In `arXiv:2103.08529v2`, `model.tex:91-97` (`pr:me-to-ane`) excludes $1 - \delta < \beta_k < 1$
   with strict upper inequality, leaving $\beta_k = 1$ permitted; when $\beta_k = 1$, firm $k$
   attains zero market-equilibrium utility yet can earn strictly positive Tullock utility
   (`exists_counterexample_me_to_ane_beta_eq_one`). Excluding $\beta_k = 1$ repairs the statement

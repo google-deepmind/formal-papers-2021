@@ -24,7 +24,7 @@ import Mathlib.Topology.Order.IntermediateValue
 This module constructs the unique interior critical points `critPt` between consecutive zero
 nodes, establishes the alternating sign and strict extremality properties of Videnskii–Chebyshev
 combinations, and defines the continuous moving-node map `domainNodes` on `videnskiiDomain`
-(`arXiv:2112.11029v1`, Section 9, `sec:app`, `thm:vid`) unconditionally under standard Lean axioms.
+(`arXiv:2112.11029v3`, Section 9, `sec:app`, `thm:vid`) unconditionally under standard Lean axioms.
 
 ## Main declarations
 

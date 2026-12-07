@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2110.02546"
     source_category: "arxiv"
     arxiv: "2110.02546"
+    arxiv_version: "v1"
     submitted_date: "2021-10-06"
     venue: "arXiv math.SP (2021)"
     note: "Second author surname is 'Fatma Ylmaz' in arXiv metadata and 'Fatma Yılmaz' in makale.tex; no arXiv vN revision suffix is recorded in staged provenance."

@@ -1,4 +1,6 @@
-# Formalization of `arXiv:2106.03284v2`: *Exactly solvable discrete time birth and death processes*
+# Formalization of `arXiv:2106.03284v1`: *Exactly solvable discrete time birth and death processes*
+
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of
 Ryu Sasaki, *Exactly solvable discrete time birth and death processes*, covering every section,
@@ -11,7 +13,7 @@ and concrete numerical witness in `main.tex` (lines 1–1799).
 - **Title**: *Exactly solvable discrete time birth and death processes*
 - **Author(s)**: Ryu Sasaki
 - **Copyright**: Copyright © 2022 Ryu Sasaki (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.03284 (`arXiv:2106.03284v2`); DOI: https://doi.org/10.1063/5.0079228; Journal of Mathematical Physics 63 (2022), 063301
+- **Source**: https://arxiv.org/abs/2106.03284 (`arXiv:2106.03284v1`); DOI: https://doi.org/10.1063/5.0079228; Journal of Mathematical Physics 63 (2022), 063301
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -93,14 +95,14 @@ and concrete numerical witness in `main.tex` (lines 1–1799).
 ## Formalization Notes
 
 The following mathematical adjustments relative to the compiled LaTeX source
-`main.tex` (`arXiv:2106.03284v2`, Ryu Sasaki, *Exactly solvable
+`main.tex` (`arXiv:2106.03284v1`, Ryu Sasaki, *Exactly solvable
 discrete time birth and death processes*, J. Math. Phys. 63 (2022), 063301) were verified under
 the paper's standing hypotheses, together with Lean 4 counterexamples and sharp repaired theorems
 proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ### 1. Missing `ℓ²(ℕ)` Hypothesis in Semi-Infinite Initial-Distribution Expansions
 
-* **Affected locations in `arXiv:2106.03284v2`** (`main.tex`):
+* **Affected locations in `arXiv:2106.03284v1`** (`main.tex`):
   * Section 3, Theorem 3.2 (Eq. (3.31), lines 548–575) and Theorem 3.3 (lines 578–604),
   * Section 5, Theorem 5.1 (Eq. (5.11), lines 1123–1147), Theorem 5.2 (lines 1152–1172),
     and Theorem 5.4 (Eq. (5.22), lines 1211–1243),
@@ -144,7 +146,7 @@ proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ### 2. Sign Reversal under Parameter Involutions in Sections 5.3 and 5.4
 
-* **Affected locations in `arXiv:2106.03284v2`** (`main.tex`):
+* **Affected locations in `arXiv:2106.03284v1`** (`main.tex`):
   * Section 5.3 (dual big $q$-Jacobi, Eq. (5.42), lines 1354–1360),
   * Section 5.4 (dual big $q$-Laguerre, lines 1428–1429).
 * **Stated claim**: Both passages state without qualification that the parameter involution

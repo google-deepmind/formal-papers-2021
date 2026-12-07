@@ -1,13 +1,15 @@
-# Telescopers for Differential Forms with One Parameter (`arXiv:2101.06576v1`)
+# Telescopers for Differential Forms with One Parameter (`arXiv:2101.06576v2`)
 
-Lean 4 (`v4.36.0`) formalization of *Telescopers for differential forms with one parameter* by Shaoshi Chen, Ruyong Feng, Ziming Li, Michael F. Singer, and Stephen Watt (`arXiv:2101.06576v1`, January 2021). All compiled definitions, lemmas, propositions, theorems, corollaries, examples, problem reductions, and algorithms in `main.tex` are proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s, zero megatheorem axioms, and zero conjecture axioms, including statement repairs backed by compiling counterexamples for Corollary 18 (`main.tex:524-542`) and the graded Leibniz sign (`main.tex:249`) documented in `## Formalization Notes`.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 (`v4.36.0`) formalization of *Telescopers for differential forms with one parameter* by Shaoshi Chen, Ruyong Feng, Ziming Li, Michael F. Singer, and Stephen Watt (`arXiv:2101.06576v2`, January 2021). All compiled definitions, lemmas, propositions, theorems, corollaries, examples, problem reductions, and algorithms in `main.tex` are proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s, zero megatheorem axioms, and zero conjecture axioms, including statement repairs backed by compiling counterexamples for Corollary 18 (`main.tex:524-542`) and the graded Leibniz sign (`main.tex:249`) documented in `## Formalization Notes`.
 
 ## Source & Attribution
 
 - **Title**: *Telescopers for differential forms with one parameter*
 - **Author(s)**: Shaoshi Chen, Ruyong Feng, Ziming Li, Michael F. Singer, Stephen Watt
 - **Copyright**: Copyright © 2021 Shaoshi Chen, Ruyong Feng, Ziming Li, Michael F. Singer, Stephen Watt (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.06576v1 (`arXiv:2101.06576v1`, January 2021)
+- **Source**: https://arxiv.org/abs/2101.06576v2 (`arXiv:2101.06576v2`, January 2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -42,12 +44,12 @@ All declarations live inside `namespace Papers.arxiv_2101_06576` and are exporte
 
 ## Formalization Notes
 
-1. **Corollary 18 (`arXiv:2101.06576v1`, `main.tex:524-542`)**:
+1. **Corollary 18 (`arXiv:2101.06576v2`, `main.tex:524-542`)**:
    In the literal statement of Corollary 18, `P ∈ K⟨∂_t⟩ \ {0}` is asserted to be `(x, t)`-separable if and only if every solution of `P(y) = 0` in `𝒰` has the form `∑_{i=1}^s g_i h_i` with `g_i ∈ C_t` and `h_i ∈ C_x ∩ {f ∈ 𝒰 | P(f) = 0}`. For a general `(x, t)`-separable operator `P`, however, the basis elements `h_i ∈ C_x` supplied by Lemma 17 lie in the solution space of a nonzero right multiple `L ∈ k(t)⟨∂_t⟩` of `P`, not necessarily in `ker(P)` itself.
    - **Counterexample (under all standing hypotheses and standard Lean axioms)**: For `n = 2` and `P = ∂_t^2 - (2 x₂ / (x₁ + 2 x₂ t)) ∂_t` (`Papers.arxiv_2101_06576.corSolutionsCounterexampleOp`), `P` is monic and `(x, t)`-separable because `(∂_t + 2 x₂ / (x₁ + 2 x₂ t)) P = ∂_t^3 ∈ k(t)⟨∂_t⟩ \ {0}`, yet every element of `C_x ∩ ker(P)` satisfies `∂_t(h) = 0`, so the solution `y = x₁ t + x₂ t^2 ∈ ker(P)` (which is semisplit, with `∂_t(y) ≠ 0`) cannot be written as `∑ g_i h_i` with `g_i ∈ C_t` and `h_i ∈ C_x ∩ ker(P)`. This is formally proved in `Papers.arxiv_2101_06576.cor_solutions_literal_counterexample` (`SolutionSpace.lean`) over every differential extension `U` of `K = k(t, x₁, x₂)` (in particular over the linearly differentially closed extension `TaylorTower k 2`).
    - **Sharp repair**: Replacing `h_i ∈ C_x ∩ ker(P)` by `h_i ∈ C_x` — i.e., requiring every solution of `P(y) = 0` in `𝒰` to be semisplit — yields a true equivalence proved in `Papers.arxiv_2101_06576.cor_solutions` (`Separability.lean`), which matches how the paper subsequently applies Corollary 18 in Proposition 28 (`main.tex:683-684`), Example 30 (`main.tex:737`), and Lemma 31 (`main.tex:753`).
 
-2. **Graded Leibniz rule sign (`arXiv:2101.06576v1`, `main.tex:249`)**:
+2. **Graded Leibniz rule sign (`arXiv:2101.06576v2`, `main.tex:249`)**:
    At `main.tex:249`, the recursive formula for the exterior derivative on `⋀(M)` is printed as `d(ω₁ ∧ ω₂) = dω₁ ∧ ω₂ + (-1)^{i-1} ω₁ ∧ dω₂` for `ω₁ ∈ ⋀^i(M)`, whereas the standard exterior derivative defined by `d(∑ f_j m_j) = ∑ dx_r ∧ ∂_{x_r}(f_j) m_j` satisfies the sign `(-1)^i`.
    - **Counterexample (under all standing hypotheses and standard Lean axioms)**: For `n = 2`, `ω₁ = dx₁ ∈ ⋀^1(M)`, and `ω₂ = x₂ ∈ ⋀^0(M)`, `d(ω₁ ∧ ω₂) = -(dx₁ ∧ dx₂)` whereas `dω₁ ∧ ω₂ + (-1)^{1-1} ω₁ ∧ dω₂ = +(dx₁ ∧ dx₂) ≠ -(dx₁ ∧ dx₂)`. This is proved in `Papers.arxiv_2101_06576.extDeriv_graded_leibniz_sign_counterexample` (`Poincare.lean`), and the exact graded Leibniz rule with sign `(-1)^p` is proved in `Papers.arxiv_2101_06576.partialExtDeriv_mul` (`DiffForms.lean`).
 

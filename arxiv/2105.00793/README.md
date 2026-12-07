@@ -1,11 +1,13 @@
-# Formalization of *Tubal Matrices* (`arXiv:2105.00793v2`)
+# Formalization of *Tubal Matrices* (`arXiv:2105.00793v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *Tubal Matrices*
 - **Author(s)**: Liqun Qi, Ziyan Luo
 - **Copyright**: Copyright © 2021 Liqun Qi, Ziyan Luo (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.00793v2 (`arXiv:2105.00793v2`, submitted 2021-05-03, updated 2021-06-14); arXiv math.NA (2021)
+- **Source**: https://arxiv.org/abs/2105.00793v3 (`arXiv:2105.00793v3`, submitted 2021-05-03, updated 2021-06-14); arXiv math.NA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -14,10 +16,10 @@
 
 ## Scope and Canonical Carriers
 
-This directory provides a complete Lean 4 formalization of Liqun Qi and Ziyan Luo, *"Tubal Matrices"* (`arXiv:2105.00793v2`, compiled source `main.tex`, lines 1–1006), placed inside `namespace Papers.arxiv_2105_00793` and exported by `Papers/arxiv_2105_00793.lean`.
+This directory provides a complete Lean 4 formalization of Liqun Qi and Ziyan Luo, *"Tubal Matrices"* (`arXiv:2105.00793v3`, compiled source `main.tex`, lines 1–1006), placed inside `namespace Papers.arxiv_2105_00793` and exported by `Papers/arxiv_2105_00793.lean`.
 
 - **Canonical Carriers**: Upstream linear algebra, block-diagonal, discrete Fourier transform, unitary/orthogonal group, singular value, and Eckart–Young results are imported directly from `Mathlib`, `TauCeti`, and `PaperLib` (`Matrix.dftMatrix`, `Matrix.unitaryGroup`, `Matrix.orthogonalGroup`, `Matrix.blockDiagonal`, `LinearMap.singularValues`, `Matrix.toEuclideanLin`, and `Matrix.sum_sq_singularValues_le_frobenius_norm_sub_sq_of_rank_le`).
-- **Formalization Notes**: Three compiled statements—Proposition 2.2, Proposition 2.6, and Theorem 3.6—require slightly sharper hypotheses than stated in `arXiv:2105.00793v2`. For each item, the formalization provides both an explicit compiling counterexample under the unamended hypotheses and the sharp repaired theorem (detailed under `## Formalization Notes` below).
+- **Formalization Notes**: Three compiled statements—Proposition 2.2, Proposition 2.6, and Theorem 3.6—require slightly sharper hypotheses than stated in `arXiv:2105.00793v3`. For each item, the formalization provides both an explicit compiling counterexample under the unamended hypotheses and the sharp repaired theorem (detailed under `## Formalization Notes` below).
 
 ---
 
@@ -65,19 +67,19 @@ Indices in the paper (`1, ..., p`, `1, ..., m`, `1, ..., n`) are formalized usin
 
 ## Formalization Notes
 
-During formalization of `arXiv:2105.00793v2` (`main.tex`), three compiled statements required sharper hypotheses than literally stated; each is accompanied by a compiling standard-Lean-axioms counterexample and a sharp repaired theorem in `Papers.arxiv_2105_00793`.
+During formalization of `arXiv:2105.00793v3` (`main.tex`), three compiled statements required sharper hypotheses than literally stated; each is accompanied by a compiling standard-Lean-axioms counterexample and a sharp repaired theorem in `Papers.arxiv_2105_00793`.
 
-1. **Proposition 2.2 (`main.tex:258-270`, `arXiv:2105.00793v2`) — Right Multiplication by Complex Invertible Matrices**:
+1. **Proposition 2.2 (`main.tex:258-270`, `arXiv:2105.00793v3`) — Right Multiplication by Complex Invertible Matrices**:
    - *Source statement*: Asserts that $LP$ is real-preserving whenever $L$ is real-preserving and $P \in \mathbb{C}^{p \times p}$ is any invertible matrix. The proof writes $\mathbf{a} \odot_{LP} \mathbf{b} = P^{-1}((P\mathbf{a}) \odot_L (P\mathbf{b})) \in \mathbb{R}^p$, which requires $P\mathbf{a}, P\mathbf{b} \in \mathbb{R}^p$ and $P^{-1}(\mathbb{R}^p) \subseteq \mathbb{R}^p$.
    - *Counterexample*: Taking $p = 2$, $L = I_2$ (real-preserving), and $P = i I_2$ (invertible in $\mathbb{C}^{2 \times 2}$), we have $LP = i I_2$, which is not real-preserving since $(1,1)^\top \odot_{i I_2} (1,0)^\top = (i, 0)^\top \notin \mathbb{R}^2$. Formalized in `Papers.arxiv_2105_00793.not_isRealPreserving_I_smul_one_fin_two` and `Papers.arxiv_2105_00793.exists_isRealPreserving_and_isUnit_not_isRealPreserving_mul` (`TubalScalars.lean`).
    - *Sharp repair*: Restricting $P$ to a real invertible matrix $P \in \mathrm{GL}_p(\mathbb{R})$ yields `IsRealPreserving (L * P.map Complex.ofReal)`. Formalized in `Papers.arxiv_2105_00793.IsRealPreserving.mul_real_isUnit` (`TubalScalars.lean`).
 
-2. **Proposition 2.6 (`main.tex:369-384`, `arXiv:2105.00793v2`) — Right Multiplication of Doubly Real-Preserving Matrices**:
+2. **Proposition 2.6 (`main.tex:369-384`, `arXiv:2105.00793v3`) — Right Multiplication of Doubly Real-Preserving Matrices**:
    - *Source statement*: Asserts that $LP$ is doubly real-preserving whenever $L$ is doubly real-preserving and $P \in \mathbb{C}^{p \times p}$ is any invertible matrix, citing Proposition 2.2.
    - *Counterexample*: For $p = 2$, $L = I_2$ (doubly real-preserving), and $P = i I_2$ (invertible in $\mathbb{C}^{2 \times 2}$), $LP = i I_2$ fails to be real-preserving and hence fails to be doubly real-preserving. Formalized in `Papers.arxiv_2105_00793.exists_isDoublyRealPreserving_and_isUnit_not_isDoublyRealPreserving_mul` (`TubalScalars.lean`).
    - *Sharp repair*: For any real invertible matrix $P \in \mathrm{GL}_p(\mathbb{R})$, $LP$ is doubly real-preserving. Formalized in `Papers.arxiv_2105_00793.IsDoublyRealPreserving.mul_real_isUnit` (`TubalScalars.lean`).
 
-3. **Theorem 3.6 (`main.tex:780-806`, `arXiv:2105.00793v2`) — Second Eckart–Young-Like Theorem Under B-Singular Value Ties**:
+3. **Theorem 3.6 (`main.tex:780-806`, `arXiv:2105.00793v3`) — Second Eckart–Young-Like Theorem Under B-Singular Value Ties**:
    - *Source statement*: Orders the slice singular values $\mathbf{d}_{ii}(k)$ non-increasingly via an arbitrary bijection $\eta$, truncates to $\mathbf{d}_{ii}^{(j)}(k) = \mathbf{d}_{ii}(k)$ for $\eta(i, k) \le j$ (1-indexed) and $0$ otherwise, sets $\mathbf{s}_{ii}^{(j)} = \phi_L^{-1}(\mathbf{d}_{ii}^{(j)})$, and asserts that $\mathcal{A}_j = \mathcal{U} *_L \mathcal{S}_j *_L \mathcal{V}^\top \in \mathbb{K}_p^{m \times n}$ has B-rank at most $j$ and attains the minimum error $\|\mathcal{A} - \mathcal{A}_j\|_F^2 = \nu_j^2$ among real tubal matrices of B-rank at most $j$.
    - *Counterexample*: When a tie $\mu_j = \mu_{j+1}$ (1-indexed; $\mu_{j-1} = \mu_j$ in 0-indexed notation) causes the cutoff to keep index $k$ while zeroing its conjugate partner $\tau(k)$ under `conjInvol`, the truncated vector $\mathbf{d}_{ii}^{(j)}$ breaks conjugate symmetry, so $L^H \mathbf{d}_{ii}^{(j)} \notin \mathbb{R}^p$. Specifically, for $p = 3$, $m = n = 1$, $L = \frac{1}{\sqrt{3}} F_3$, $\mathcal{A} = [[(2/\sqrt{3}, -1/\sqrt{3}, -1/\sqrt{3})^\top]]$ (with $\phi_L(\mathbf{a}_{11}) = (0, 1, 1)^\top$ and B-singular values $(1, 1, 0)$), and cutoff $j = 1$, taking $\eta(0, 1) = 0, \eta(0, 2) = 1, \eta(0, 0) = 2$ gives $\mathcal{A}_1 = \frac{1}{2}\mathcal{A}$ with $\mathrm{Rank}_b(\mathcal{A}_1) = 2 > 1$ and $\|\mathcal{A} - \mathcal{A}_1\|_F^2 = \frac{1}{2} \neq 1 = \nu_1^2$; moreover, every real $\mathcal{B} \in \mathbb{K}_3^{1 \times 1}$ with $\mathrm{Rank}_b(\mathcal{B}) \le 1$ satisfies $\|\mathcal{A} - \mathcal{B}\|_F^2 \ge 2 = \nu_1^2 + 1$. Formalized in `Papers.arxiv_2105_00793.exists_bRank_tie_counterexample` (`EckartYoungSecond.lean`).
    - *Sharp repairs*:

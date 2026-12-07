@@ -18,7 +18,7 @@ public import Papers.arxiv_2106_00902.SublinearSpace
 # Symmetric Truncation Operator and Truncated Means on Canonical Space
 
 This module formalizes the symmetric truncation operator `(-n ∨ x) ∧ n` and the truncated upper
-and lower means `overline{μ}_n` and `underline{μ}_n` used in Section 3 (`\label{th31}`,
+and lower means `overline{μ}_n` and `underline{μ}_n` used in Section 3 (Theorem 3.1,
 equations `(3.1)` and `(3.2)`) of Li and Zong (`arXiv:2106.00902`), together with marginal
 invariance under `canonicalIIDLawSet 𝓟₀` and convex-compact realization of intermediate means.
 
@@ -45,7 +45,7 @@ invariance under `canonicalIIDLawSet 𝓟₀` and convex-compact realization of 
 
 Reference: `main.tex` (Section 3, lines 235–249 and 446–505).
 
-* `\label{th31}` (eq. `(3.1)` `\label{llnv}` and eq. `(3.2)` `\label{llnp}`): `truncRV`,
+* Theorem 3.1 (eq. `(3.1)` and eq. `(3.2)`): `truncRV`,
   `upperTruncMean`, `lowerTruncMean`, `lowerTruncMean_le_upperTruncMean`,
   `exists_mem_canonicalIIDLawSet_integral_truncRV_eq`.
 

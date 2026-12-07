@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nabiullah Khan, Saddam Husain, "Bell based
-   Apostol type polynomials and its properties", arXiv:2109.10550,
+   Apostol type polynomials and its properties", arXiv:2109.10550v1,
    https://arxiv.org/abs/2109.10550. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -56,36 +56,39 @@ properties* (`arXiv:2109.10550`) under standard Lean axioms.
 
 Source file: `main.tex` (Sections 2.1 and 3):
 
-- Section 2.1, Theorem 2.1 (`\eqref{3.3}`): `bellApostolPoly_eq_sum_luLuoApostol_touchard`.
-- Section 2.1, Theorem 2.2 (`\eqref{3.4}`): `bellApostolPoly_eq_sum_luLuoApostolNum_bivariateBell`.
-- Section 2.1, Theorem 2.3 (`\eqref{3.5}`): `bellApostolPoly_eq_sum_bellApostol_pow`.
-- Section 2.1, Theorem 2.4 (`\eqref{3.6}`):
+- Section 2.1, Theorem 2.1 (Eq. (2.3)): `bellApostolPoly_eq_sum_luLuoApostol_touchard`.
+- Section 2.1, Theorem 2.2 (Eq. (2.4)): `bellApostolPoly_eq_sum_luLuoApostolNum_bivariateBell`.
+- Section 2.1, Theorem 2.3 (Eq. (2.5)): `bellApostolPoly_eq_sum_bellApostol_pow`.
+- Section 2.1, Theorem 2.4 (Eq. (2.6)):
   `bellApostolPoly_add_left_eq_sum_luLuoApostol_bivariateBell`.
-- Section 3, Theorem 3.1 (`\eqref{4.1}`): `bellApostolPoly_add_order_add`.
-- Section 3, Remark 3.1 (`\eqref{4.2}`): `bellApostolPoly_add_one_left`.
-- Section 3, Theorem 3.2 (`\eqref{4.4}`): `bellApostolPoly_succ_add_one_sub`.
-- Section 3, Theorem 3.3 (`\eqref{4.5}`): `bivariateBellPoly_eq_bellApostolPoly_order_one`.
-- Section 3, Theorem 3.4 (`\eqref{4.7}`):
+- Section 3, Theorem 3.1 (Eq. (3.1)): `bellApostolPoly_add_order_add`.
+- Section 3, Remark 3.1 (Eq. (3.2)): `bellApostolPoly_add_one_left`.
+- Section 3, Theorem 3.2 (Eq. (3.3)): `bellApostolPoly_succ_add_one_sub`.
+- Section 3, Theorem 3.3 (Eq. (3.4)): `bivariateBellPoly_eq_bellApostolPoly_order_one`.
+- Section 3, Theorem 3.4 (Eq. (3.5)):
   `bellApostolPoly_eq_sum_descPochhammer_stirlingSecond`,
   `bellApostolPoly_eq_sum_tsum_descPochhammer_stirlingSecond`.
 
 ## Formalization Notes
 
-- In Theorem 2.1 (`\eqref{3.3}`), the displayed formula prints a subscript $\mathfrak{B}$ on the
+- In Theorem 2.1 (Eq. (2.3)), the displayed formula prints a subscript $\mathfrak{B}$ on the
   single-variable factor ${_{\mathfrak{B}}\mathcal{F}_k^{(\alpha)}}(x_1; \lambda; \eta, \delta)$,
   whereas the proof correctly uses the Lu--Luo generalized Apostol-type polynomial
   $\mathcal{F}_k^{(\alpha)}(x_1; \lambda; \eta, \delta)$.
-- In Theorem 3.3 (`\eqref{4.5}`), the statement omits the domain conditions
+- In Theorem 3.3 (Eq. (3.4)), the statement omits the domain conditions
   $\delta \in \mathbb{N}_0$ and $\lambda \neq -1 \lor \delta > 0$ required for the series at
   $\alpha = 1$ to have no pole at $t = 0$.
-- In Theorem 3.4 (`\eqref{4.7}`), the right-hand side prints the index $n$ instead of $n - j$ on the
+- In Theorem 3.4 (Eq. (3.5)), the right-hand side prints the index $n$ instead of $n - j$ on the
   single-variable factor ${_{\mathfrak{B}}\mathcal{F}_{n-j}^{(\alpha)}}(x_2; \lambda; \eta, \delta)
   = {_{\mathfrak{B}}\mathcal{F}_{n-j}^{(\alpha)}}(0, x_2; \lambda; \eta, \delta)$.
 - Throughout Sections 2.1 and 3, the statements write $n \in \mathbb{N}$ while the identities hold
   for all $n \in \mathbb{N}_0$.
+- In Remark 2.1, $\eta = \delta = \lambda = 1$ yields the Bell-based Genocchi polynomials
+  `bellApostolEulerPoly`, whereas Bell-based Euler polynomials correspond to $\eta = \lambda = 1,
+  \delta = 0$; Theorem 3.3 specializations for both parameter choices are provided.
 -/
 
-@[expose] public section
+public section
 
 open Finset
 
@@ -345,11 +348,12 @@ theorem bivariateBellPoly_eq_bellApostolPoly_order_one
             bellApostolPoly (n + delta) 1 x₁ x₂ lam eta delta) := by
               field_simp [hnd0]
 
-/-- Specialization of `bivariateBellPoly_eq_bellApostolPoly_order_one` to Bell-based Euler
-polynomials ($\lambda = \eta = \delta = 1$):
+/-- Specialization of `bivariateBellPoly_eq_bellApostolPoly_order_one` at Remark 2.1's literal
+parameters $\lambda = \eta = \delta = 1$ (Bell-based Genocchi polynomials, labeled Bell-based
+Euler polynomials in Remark 2.1):
 $\mathfrak{B}_n(x_1, x_2) =
-\frac{1}{2(n + 1)}\bigl({}_{\mathfrak{B}}\mathcal{E}_{n+1}^{(1)}(x_1 + 1, x_2) +
-{}_{\mathfrak{B}}\mathcal{E}_{n+1}^{(1)}(x_1, x_2)\bigr)$. -/
+\frac{1}{2(n + 1)}\bigl({}_{\mathfrak{B}}\mathcal{F}_{n+1}^{(1)}(x_1 + 1, x_2; 1; 1, 1) +
+{}_{\mathfrak{B}}\mathcal{F}_{n+1}^{(1)}(x_1, x_2; 1; 1, 1)\bigr)$. -/
 theorem bivariateBellPoly_eq_bellApostolEulerPoly_order_one (n : ℕ) (x₁ x₂ : ℂ) :
     bivariateBellPoly n x₁ x₂ =
       (bellApostolEulerPoly (n + 1) 1 (x₁ + 1) x₂ +
@@ -362,6 +366,22 @@ theorem bivariateBellPoly_eq_bellApostolEulerPoly_order_one (n : ℕ) (x₁ x₂
   rw [h]
   simp only [one_mul, Complex.cpow_one, Nat.factorial_succ, Nat.cast_mul, Nat.cast_succ]
   field_simp [hn0, hn1]
+
+/-- Specialization of `bivariateBellPoly_eq_bellApostolPoly_order_one` to the true Bell-based
+Euler parameters ($\lambda = \eta = 1, \delta = 0$):
+$\mathfrak{B}_n(x_1, x_2) =
+\frac{1}{2}\bigl({}_{\mathfrak{B}}\mathcal{F}_n^{(1)}(x_1 + 1, x_2; 1; 1, 0) +
+{}_{\mathfrak{B}}\mathcal{F}_n^{(1)}(x_1, x_2; 1; 1, 0)\bigr)$. -/
+theorem bivariateBellPoly_eq_bellApostolPoly_eulerParams_order_one (n : ℕ) (x₁ x₂ : ℂ) :
+    bivariateBellPoly n x₁ x₂ =
+      (bellApostolPoly n 1 (x₁ + 1) x₂ 1 1 0 +
+        bellApostolPoly n 1 x₁ x₂ 1 1 0) / 2 := by
+  have h := bivariateBellPoly_eq_bellApostolPoly_order_one
+    n x₁ x₂ (lam := 1) (eta := 1) (delta := 0) (Or.inl (by norm_num))
+  have hn0 : (n.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero n)
+  rw [h]
+  simp only [add_zero, one_mul, Complex.cpow_one]
+  field_simp [hn0]
 
 /-- Finite-sum expansion of the Bell-based Apostol-type polynomials in falling factorials and
 Stirling numbers of the second kind:

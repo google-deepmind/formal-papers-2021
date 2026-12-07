@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: F. Baccelli, B. Liu, L. Decreusefond, R.
-   Song, "A User Centric Blockage Model for Wireless Networks", arXiv:2111.10815 (v1),
+   Song, "A User Centric Blockage Model for Wireless Networks", arXiv:2111.10815 (v2),
    https://arxiv.org/abs/2111.10815. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 Defines the equal-area concentric circle radii, annular sector boxes, binary cascade obstacle tree,
 Rayleigh-fading and compound-Poisson box Laplace transforms, functional recursion operators,
 finite-stage backward recurrences, and SIR coverage functional from Sections II–III of
-Baccelli–Liu–Decreusefond–Song (`arXiv:2111.10815v1`).
+Baccelli–Liu–Decreusefond–Song (`arXiv:2111.10815v2`).
 
 ## Main declarations
 

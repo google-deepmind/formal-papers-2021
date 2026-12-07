@@ -22,7 +22,7 @@ import TauCeti.Topology.Instances.Matrix
 /-!
 # Inverse Matrix Mapping and Entry-Wise Convex Functions (Sections 4.4.3–4.4.4)
 
-This module formalizes the remaining two examples of Section 4.4 (`\label{sec:Ex}`, lines
+This module formalizes the remaining two examples of Section 4.4 (lines
 1667–1748) of `arXiv:2107.00117v1` under standard Lean axioms:
 
 1. **Inverse matrix mapping** (Section 4.4.3, lines 1667–1714):
@@ -51,7 +51,7 @@ This module formalizes the remaining two examples of Section 4.4 (`\label{sec:Ex
 
 ## Source correspondence
 
-- `arXiv:2107.00117v1`, Section 4.4.3 (`\label{eq:Inv}`, lines 1667–1714).
+- `arXiv:2107.00117v1`, Section 4.4.3 (Eq. (16), lines 1667–1714).
 - `arXiv:2107.00117v1`, Section 4.4.4 (lines 1718–1747).
 
 ## Formalization Notes
@@ -142,7 +142,7 @@ private lemma dotProduct_self_pos_of_ne_zero {n : ℕ} {v : Fin n → ℝ} (hv :
       (Finset.mem_univ i)
 
 /-- The inverse matrix mapping `F(X) = X⁻¹` on positive-definite symmetric matrices `pdCone n`,
-extended by `⊤` outside `pdCone n` (`\label{eq:Inv}`, line 1672). -/
+extended by `⊤` outside `pdCone n` (Eq. (16), line 1672). -/
 def invSymMap (n : ℕ) : SymMatrix n → WithTop (SymMatrix n) :=
   extendFromDom (pdCone n) fun X ↦
     ⟨((X : SymMatrix n) : Matrix (Fin n) (Fin n) ℝ)⁻¹,

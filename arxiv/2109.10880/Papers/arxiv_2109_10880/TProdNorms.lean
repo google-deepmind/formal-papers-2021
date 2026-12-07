@@ -42,7 +42,7 @@ Functional calculus API for third-order T-product tensors over `ℝ` and `ℂ`:
    mapping (`tEigVec_tExp`, `tEigVec_tCfc_eq_decSort_comp`, `tEigVec_tCfc_of_monotone`), and
    `tDet_tAbs_prod_tCpow` (`det |∏ C_i^{1 + i t}| = ∏ det C_i`).
 
-## Source correspondence (`arXiv:2109.10880v1`)
+## Source correspondence (`arXiv:2109.10880v2`)
 * `\label{eq:113}`: `tDet_tAbs_prod_tCpow`.
 * `\label{eq:109}`, `\label{eq:111-2}`: `tExp`, `tCfc`, `tLog`, `tRpow`,
   `tAbs`, `tCpow`, `tCpowReal`, `isUnitary_tCpow_mul_I`, `tCpow_ofReal`.

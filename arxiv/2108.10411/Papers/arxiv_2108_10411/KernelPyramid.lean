@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andreas Oslandsbotn, Zeljko Kereta,
    Valeriya Naumova, Yoav Freund, Alexander Cloninger, "StreaMRAK a Streaming Multi-Resolution
-   Adaptive Kernel Algorithm", arXiv:2108.10411 (v1), https://arxiv.org/abs/2108.10411. Original
+   Adaptive Kernel Algorithm", arXiv:2108.10411 (v2), https://arxiv.org/abs/2108.10411. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 This module formalizes the kernel-method, Nyström/FALKON subspace regression, streaming rank-$t$
 update, recursive Laplacian pyramid, and streaming convergence-criterion foundations of
-Oslandsbotn, Kereta, Naumova, Freund, and Cloninger (`arXiv:2108.10411v1`) under standard Lean
+Oslandsbotn, Kereta, Naumova, Freund, and Cloninger (`arXiv:2108.10411v2`) under standard Lean
 axioms:
 
 1. **Multi-scale dyadic Gaussian level kernels**: `gaussianLevelKernel` at base scale $r_0$ and
@@ -81,7 +81,7 @@ axioms:
 
 ## Source correspondence
 
-`manuscript.tex` and `Appendix.tex` (`arXiv:2108.10411v1`):
+`manuscript.tex` and `Appendix.tex` (`arXiv:2108.10411v2`):
 * Section 2, `Remark 2.1` (`manuscript.tex:234-240`) & Section 3 (`manuscript.tex:255`):
   `gaussianLevelKernel` and its positivity/regularity properties.
 * Section 2 (`manuscript.tex:141-149`) & `Appendix B.2` (`Appendix.tex:122-137`):

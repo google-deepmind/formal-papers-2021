@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hoon Hong, Jing Yang, "Subresultant of
-   several univariate polynomials", arXiv:2112.15370 (v1), https://arxiv.org/abs/2112.15370.
+   several univariate polynomials", arXiv:2112.15370 (v4), https://arxiv.org/abs/2112.15370.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 This module provides the generic split-polynomial lift over `MvPolynomial (Fin d₀) K` used to
 prove the Sylvester-, Barnett-, and Bézout-type coefficient formulas for multi-polynomial
 subresultants without assuming distinct roots of $F_0$, from Hoon Hong and Jing Yang,
-*Subresultant of several univariate polynomials* (`arXiv:2112.15370v1`), under standard Lean
+*Subresultant of several univariate polynomials* (`arXiv:2112.15370v4`), under standard Lean
 axioms:
 
 - **Generic split lift**: `genericBasePoly` replacing $F_0$ by $a_{0, d_0} \prod_c (X - \alpha_c)$
@@ -37,7 +37,7 @@ axioms:
 
 ## Source correspondence
 
-- Specification file: `paper.tex` (`arXiv:2112.15370v1`)
+- Specification file: `paper.tex` (`arXiv:2112.15370v4`)
 - : generic root-lifting and Vandermonde-regularity cancellation
   infrastructure underlying the Sylvester, Barnett, and Bézout coefficient formulas.
 

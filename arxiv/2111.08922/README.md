@@ -1,8 +1,10 @@
-# Traversing the Local Polytopes of ReLU Neural Networks (`arXiv:2111.08922v1`)
+# Traversing the Local Polytopes of ReLU Neural Networks (`arXiv:2111.08922v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-The notes below record three minor discrepancies identified while formalizing compiled `main.tex` (`arXiv:2111.08922v1`) in Lean 4, together with compiling counterexamples and amended formulations.
+The notes below record three minor discrepancies identified while formalizing compiled `main.tex` (`arXiv:2111.08922v2`) in Lean 4, together with compiling counterexamples and amended formulations.
 
 ### 1. Prefix Recomputation in Algorithm 3 (``, `main.tex:417`)
 
@@ -34,14 +36,14 @@ The notes below record three minor discrepancies identified while formalizing co
 - **Title**: *Traversing the Local Polytopes of ReLU Neural Networks: A Unified Approach for Network Verification*
 - **Author(s)**: Shaojie Xu, Joel Vaughan, Jie Chen, Aijun Zhang, Agus Sudjianto
 - **Copyright**: Copyright © 2021 Shaojie Xu, Joel Vaughan, Jie Chen, Aijun Zhang, Agus Sudjianto (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.08922 (`arXiv:2111.08922v1`); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2111.08922 (`arXiv:2111.08922v2`); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Formalized mathematical scope**: Covers all mathematical definitions, algorithms, lemmas, propositions, and theorems in Sections 2–5 and the Appendix of `arXiv:2111.08922v1`. Section 6 (*Case Studies*) reports empirical Python/SciPy benchmarks on ACAS Xu and MNIST and is outside the scope of formal proof.
+- **Formalized mathematical scope**: Covers all mathematical definitions, algorithms, lemmas, propositions, and theorems in Sections 2–5 and the Appendix of `arXiv:2111.08922v2`. Section 6 (*Case Studies*) reports empirical Python/SciPy benchmarks on ACAS Xu and MNIST and is outside the scope of formal proof.
 - **Statement notes**: Three minor statement/algorithm discrepancies in the preprint (prefix propagation in Algorithm 3, the threshold sign for $\hat{y}_0 = 1$ in the binary counterfactual constraint, and boundary-touching polytopes in local monotonicity verification) are documented with compiling Lean counterexamples and amended formulations in `## Formalization Notes`.
 
 ## Modules

@@ -25,7 +25,7 @@ summability of $\exp(-t e^{i\theta}(-\Delta_h)^\alpha)\Phi_0$, sharp right-sided
 Riemann–Liouville regularity `IsRiemannLiouvilleRegularAt`, Theorem 4.1 (`SemigroupCauchySolver`),
 unconditional $n \ge 2$ corollary, Remark 4.1, and the $n = 1, \alpha = 4/5$ non-integrability
 counterexample (`Erratum 5`) from Section 4.2 of Nelson Faustino, *On fractional semidiscrete
-Dirac operators of Lévy-Leblond type* (`arXiv:2105.00355v1`), under standard Lean axioms.
+Dirac operators of Lévy-Leblond type* (`arXiv:2105.00355v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -62,7 +62,7 @@ Dirac operators of Lévy-Leblond type* (`arXiv:2105.00355v1`), under standard Le
 
 ## Formalization Notes
 
-* Section 4.2, Theorem 4.1 (`LevyLeblond_Preprint.tex:759`, `arXiv:2105.00355v1`): for $n = 1$,
+* Section 4.2, Theorem 4.1 (`LevyLeblond_Preprint.tex:759`, `arXiv:2105.00355v2`): for $n = 1$,
   non-integer $1/\alpha$ with $(\lceil 1/\alpha \rceil \alpha - 1) \ge 1/2$ (such as
   $\alpha = 4/5$), and nonzero-mean initial datum $\Phi_0 = \delta_0 \in \mathcal{S}(h\mathbb{Z})$,
   the right-sided Riemann–Liouville tail integral $\int_t^\infty g_{k-1/\alpha}(s-t)\Phi(0,s)\,ds$
@@ -1001,7 +1001,7 @@ theorem isRapidDecayLattice_deltaZero_one (h : ℝ) :
   · subst hx; simp
   · simp [Pi.single_eq_of_ne hx]
 
-/-- **Erratum 5** counterexample (`LevyLeblond_Preprint.tex:759`, `arXiv:2105.00355v1`):
+/-- **Erratum 5** counterexample (`LevyLeblond_Preprint.tex:759`, `arXiv:2105.00355v2`):
 for $n = 1$, any $h > 0$, $\alpha = 4/5$, $\theta = 0$, $t \ge 0$, and the Schwartz point mass
 $\Phi_0 = \delta_0 \otimes 1 \in \mathcal{S}(h\mathbb{Z}; \mathbb{C}\otimes\mathcal{C}\ell_{1,1})$,
 all hypotheses of Theorem 4.1 hold, yet the right-sided Riemann–Liouville tail integral integrand

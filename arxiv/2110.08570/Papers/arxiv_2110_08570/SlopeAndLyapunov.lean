@@ -18,7 +18,7 @@ public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 /-! # Slope Estimator Moment Generating Function, Consistency, and Lyapunov Condition
 
 This module formalizes Lemmas 4 and 5 of Ocran, Minkah, and Doku-Amponsah, *A Reduced-bias
-weighted least squares estimation of the Extreme Value Index* (`arXiv:2110.08570v1`), together
+weighted least squares estimation of the Extreme Value Index* (`arXiv:2110.08570v2`), together
 with the sharp repair of Lemma 4(ii) and the uniform weight bounds supporting Lyapunov's central
 limit condition under standard Lean axioms.
 

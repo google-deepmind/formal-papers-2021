@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jose Guadalupe Romero, Bowen Yi, "Immersion
    and invariance orbital stabilization of underactuated mechanical systems with collocated
-   pre-feedback", arXiv:2109.06724 (v1), https://arxiv.org/abs/2109.06724. Original paper
+   pre-feedback", arXiv:2109.06724 (v2), https://arxiv.org/abs/2109.06724. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ public import Papers.arxiv_2109_06724.TargetPotentialWell
 # Proposition 2: Closed-Loop Boundedness, Well Trapping, and Orbital Stabilization
 
 This module completes the formalization of Section 3 and **Proposition 2** of Romero and Yi
-(`arXiv:2109.06724v1`) on top of `ImmersionDesign`:
+(`arXiv:2109.06724v2`) on top of `ImmersionDesign`:
 
 - Finite-interval (`[0, T]`) and global (`[0, ∞)`) closed-loop energy and velocity bounds via the
   Bernoulli differential comparison inequality (`\eqref{dot_r}`).
@@ -53,7 +53,7 @@ This module completes the formalization of Section 3 and **Proposition 2** of Ro
 ## Source correspondence
 
 - Section 3, Proposition 2 (`\label{pro2}`, lines 548–868), and equations
-  `\eqref{fsys}`, `\eqref{dotH}`, `\eqref{dot_Hx}`, `\eqref{dot_r}` of `arXiv:2109.06724v1`.
+  `\eqref{fsys}`, `\eqref{dotH}`, `\eqref{dot_Hx}`, `\eqref{dot_r}` of `arXiv:2109.06724v2`.
 
 ## Formalization Notes
 

@@ -11,55 +11,47 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2111_05616.StaircaseDAE
+public import PaperLib.LinearAlgebra.Matrix.Drazin
+public import PaperLib.LinearAlgebra.Matrix.KroneckerCanonicalForm
+public import Papers.arxiv_2111_05616.StaircaseRegularity
 
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
 
 /-!
-# Unitary Dimension Invariance, Regularity, IVP Uniqueness, and Differentiation Index
+# Differentiation Index (`0`, `1`, `2`, `⊤`) via Weierstrass Canonical Form and Drazin Index
 
-Formalization under standard Lean axioms of unitary block-dimension invariance, matrix-pencil
-regularity, initial-value problem trajectory uniqueness, and differentiation index classification
-(`0`, `1`, `2`) for constant-coefficient linear dissipative Hamiltonian differential-algebraic
-systems from Candan Güdücü, Jörg Liesen, Volker Mehrmann, and Daniel B. Szyld, *On Non-Hermitian
-Positive (Semi)Definite Linear Algebraic Systems Arising from Dissipative Hamiltonian DAEs*
-(`arXiv:2111.05616v1`):
+Formalization under standard Lean axioms of the differentiation index classification (`0`, `1`,
+`2`, or `⊤` when irregular) for constant-coefficient linear dissipative Hamiltonian
+differential-algebraic systems from Candan Güdücü, Jörg Liesen, Volker Mehrmann, and Daniel B.
+Szyld, *On Non-Hermitian Positive (Semi)Definite Linear Algebraic Systems Arising from Dissipative
+Hamiltonian DAEs* (`arXiv:2111.05616v3`):
 
-1. **Unitary invariance of block dimensions**: uniqueness of `(n₁, n₂, n₃, n₄, n₅)` across all
-   staircase decompositions (`StaircaseForm.dims_unique`) via intrinsic subspace dimensions
-   (`finrank_ker_E`, `finrank_range_E`, `finrank_ker_E_inf_comap_range_E`, `finrank_commonKer`).
-2. **Pencil regularity and IVP trajectory uniqueness**: equivalence of pencil regularity with
-   `n₅ = 0` and trivial common kernel (`isRegular_iff_n₅_eq_zero`, `isRegular_iff_ker_eq_bot`),
-   invertibility of $\lambda E - (J - R)$ for $\mathrm{Re}\,\lambda > 0$ and of the implicit
-   midpoint matrix for $\tau > 0$ (`isUnit_pencil_of_isRegular`,
-   `isUnit_midpointMatrix_of_isRegular`), and equivalence of `IsRegular` (`n₅ = 0`) with forward
-   initial-value problem solution uniqueness (`ivp_unique_on_Ici_of_isRegular`,
-   `exists_distinct_homogeneous_ivp_of_not_isRegular`, `isRegular_iff_ivp_unique_on_Ici`,
-   `isRegular_iff_homogeneous_ivp_unique_on_Ici`).
-3. **Differentiation index trichotomy (`0`, `1`, `2`) and witnesses**: `DHDAESystem.diffIndex`,
-   `diffIndex_le_two`, `diffIndex_trichotomy`, `posDef_E_iff_isRegular_and_diffIndex_eq_zero`,
-   `not_isUnit_E_iff_diffIndex_eq_one_or_two`, `diffIndex_eq_two_iff_exists_ker_drift_mem_range`,
-   `diffIndex_eq_one_iff_ker_drift_disjoint_range`, and concrete `Fin` witnesses.
+1. **Weierstrass-form differentiation index**: `DHDAESystem.diffIndex : WithTop ℕ` defined as the
+   size of the largest Jordan block associated with the eigenvalue `∞` in the Weierstrass canonical
+   form of `(E, J - R)` (and `⊤` when irregular), proved equal to `⊤` iff `¬ sys.IsRegular`
+   (`diffIndex_eq_top_iff_not_isRegular`, `diffIndex_ne_top_iff_isRegular`) and equal to the
+   Drazin index of `(sys.pencil lam)⁻¹ * sys.E` (`diffIndex_eq_drazinIndex`).
+2. **Staircase index theorem (`[AchAM21, Cor. 1]`)**: non-circular derivation of the staircase index
+   formula `StaircaseForm.diffIndex_eq` (`if 0 < st.n₁ then 2 else if 0 < st.n₃ then 1 else 0`)
+   for every regular dHDAE system, together with `diffIndex_le_two`, `diffIndex_trichotomy`,
+   `posDef_E_iff_isRegular_and_diffIndex_eq_zero`, `posDef_E_iff_diffIndex_eq_zero`,
+   `not_isUnit_E_iff_diffIndex_eq_one_or_two`, coordinate-free index-`1` and index-`2` criteria,
+   and concrete `Fin` witnesses (`indexZeroWitness`, `indexOneWitness`, `indexTwoWitness`,
+   `irregularWitness`).
 
 ## Source correspondence
 
-- `GudLMS21_arxiv.tex`:
-  - Section `\label{sec:dHDAE}`, lines 258--259: equivalence of unique solvability of the initial
-    value problem `\eqref{eqn:dHDAE-final}` (versus arbitrary fifth-block coordinate $\tilde{x}_5$)
-    with $n_5 = 0$ and regularity of $\lambda E - (J - R)$.
-  - Section `\label{sec:dHDAE}`, lines 260--272: differentiation index trichotomy (`0`, `1`, `2`),
-    positive definite index-zero characterization $E > 0$, and singular-flow index `1`/`2`
-    dichotomy.
+- `glms.tex`:
+  - Section 2, lines 242--250: differentiation index (size of the largest Jordan block associated
+    with the eigenvalue $\infty$) trichotomy (`0`, `1`, `2`), positive definite index-zero
+    characterization $E > 0$, and singular-flow index `1`/`2` dichotomy.
 -/
 
 public section
 
 open Matrix
-open scoped Matrix InnerProductSpace MatrixOrder ComplexOrder
+open scoped Matrix InnerProductSpace MatrixOrder ComplexOrder Polynomial
 
 namespace Papers.arxiv_2111_05616
 
@@ -76,680 +68,1002 @@ private lemma isUnit_iff_forall_mulVec_eq_zero [DecidableEq ι] {M : Matrix ι �
   obtain ⟨v, hv_ne, hv0⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hdet
   exact hv_ne (h v hv0)
 
-private lemma star_dotProduct_mulVec (M : Matrix ι ι 𝕜) (v : ι → 𝕜) :
-    star (star v ⬝ᵥ M *ᵥ v) = star v ⬝ᵥ Mᴴ *ᵥ v := by
-  simp only [dotProduct, Matrix.mulVec, conjTranspose_apply, Pi.star_apply, star_sum, star_mul',
-    star_star, Finset.mul_sum]
-  rw [Finset.sum_comm]
-  exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦ by ring
-
-private lemma re_dotProduct_skew_eq_zero {S : Matrix ι ι 𝕜} (hS : S = -Sᴴ) (v : ι → 𝕜) :
-    RCLike.re (star v ⬝ᵥ S *ᵥ v) = 0 := by
-  have hSh : Sᴴ = -S := by conv_lhs => rw [hS]; rw [conjTranspose_neg, conjTranspose_conjTranspose]
-  have hre := congr_arg RCLike.re (show star (star v ⬝ᵥ S *ᵥ v) = -(star v ⬝ᵥ S *ᵥ v) by
-    rw [star_dotProduct_mulVec, hSh, neg_mulVec, dotProduct_neg])
-  rw [RCLike.star_def, RCLike.conj_re, map_neg] at hre; linarith
-
 end Helpers
 
-/-! ### 1. Unitary invariance of staircase block dimensions -/
+/-! ### 3. Differentiation index (`0`, `1`, `2`, `⊤`) classification -/
 
-namespace StaircaseForm
-variable {I 𝕜 : Type*} [Fintype I] [DecidableEq I] [RCLike 𝕜]
-variable {sys : DHDAESystem I 𝕜} (st : sys.StaircaseForm)
+section RCLikeEmbedding
 
-private lemma isUnit_mulVec_eq_zero_iff {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {M : Matrix ι ι 𝕜} (hu : IsUnit M) (v : ι → 𝕜) : M *ᵥ v = 0 ↔ v = 0 :=
-  ⟨isUnit_iff_forall_mulVec_eq_zero.mp hu v, fun h ↦ by simp [h]⟩
+/-- Canonical `ℝ`-algebra embedding `𝕜 →+* ℂ` for `[RCLike 𝕜]`. -/
+def rcLikeToComplex (𝕜 : Type*) [RCLike 𝕜] : 𝕜 →+* ℂ where
+  toFun x := (RCLike.re x : ℂ) + (RCLike.im x : ℂ) * Complex.I
+  map_one' := by simp
+  map_zero' := by simp
+  map_add' x y := by simp [map_add]; ring
+  map_mul' x y := by
+    simp only [RCLike.mul_re, RCLike.mul_im, Complex.ofReal_sub, Complex.ofReal_mul,
+      Complex.ofReal_add]
+    ring_nf
+    simp [Complex.I_sq]
+    ring
 
-private lemma mulVec_V_eq_zero_iff (w : StaircaseIdx st.n₁ st.n₂ st.n₃ st.n₄ st.n₅ → 𝕜) :
-    st.V *ᵥ w = 0 ↔ w = 0 :=
-  ⟨fun h ↦ by simpa [mulVec_mulVec, st.conjTranspose_mul_V] using congr_arg (st.Vᴴ *ᵥ ·) h,
-    fun h ↦ by simp [h]⟩
+/-- Definitional formula for `DHDAESystem.rcLikeToComplex`. -/
+theorem rcLikeToComplex_apply (𝕜 : Type*) [RCLike 𝕜] (x : 𝕜) :
+    rcLikeToComplex 𝕜 x = (RCLike.re x : ℂ) + (RCLike.im x : ℂ) * Complex.I := by rfl
 
-private lemma flowMatrix_mulVec_eq_zero_iff
-    (w : StaircaseIdx st.n₁ st.n₂ st.n₃ st.n₄ st.n₅ → 𝕜) :
-    st.flowMatrix *ᵥ w = 0 ↔ staircaseProj₁ w = 0 ∧ staircaseProj₂ w = 0 := by
-  conv_lhs => rw [← staircaseVec_proj w, st.flowMatrix_def, staircaseFlow_mulVec_staircaseVec]
-  rw [staircaseVec_eq_zero_iff]
-  have hblk : (st.E₁₁ *ᵥ staircaseProj₁ w + st.E₁₂ *ᵥ staircaseProj₂ w = 0 ∧
-      st.E₂₁ *ᵥ staircaseProj₁ w + st.E₂₂ *ᵥ staircaseProj₂ w = 0) ↔
-      Matrix.fromBlocks st.E₁₁ st.E₁₂ st.E₂₁ st.E₂₂ *ᵥ
-        Sum.elim (staircaseProj₁ w) (staircaseProj₂ w) = 0 := by
-    rw [fromBlocks_mulVec]
-    refine ⟨fun ⟨h1, h2⟩ ↦ by ext (i | j) <;> simp [h1, h2],
-      fun h ↦ ⟨funext fun i ↦ congr_fun h (Sum.inl i), funext fun j ↦ congr_fun h (Sum.inr j)⟩⟩
-  simp only [and_true, hblk, isUnit_mulVec_eq_zero_iff st.posDef_E₁₂.isUnit]
-  refine ⟨fun h ↦ ⟨funext fun i ↦ congr_fun h (Sum.inl i),
-    funext fun j ↦ congr_fun h (Sum.inr j)⟩, ?_⟩
-  rintro ⟨h1, h2⟩; ext (i | j) <;> simp [h1, h2]
-
-private lemma exists_flowMatrix_mulVec_iff
-    (u : StaircaseIdx st.n₁ st.n₂ st.n₃ st.n₄ st.n₅ → 𝕜) :
-    (∃ w, st.flowMatrix *ᵥ w = u) ↔
-      staircaseProj₃ u = 0 ∧ staircaseProj₄ u = 0 ∧ staircaseProj₅ u = 0 := by
-  constructor
-  · rintro ⟨w, rfl⟩
-    rw [← staircaseVec_proj w, st.flowMatrix_def, staircaseFlow_mulVec_staircaseVec]; simp
-  · rintro ⟨h3, h4, h5⟩
-    let M := Matrix.fromBlocks st.E₁₁ st.E₁₂ st.E₂₁ st.E₂₂
-    have hM : M * M⁻¹ = 1 :=
-      Matrix.mul_nonsing_inv M ((Matrix.isUnit_iff_isUnit_det M).mp st.posDef_E₁₂.isUnit)
-    let y := M⁻¹ *ᵥ Sum.elim (staircaseProj₁ u) (staircaseProj₂ u)
-    have hy : M *ᵥ Sum.elim (y ∘ Sum.inl) (y ∘ Sum.inr) =
-        Sum.elim (staircaseProj₁ u) (staircaseProj₂ u) := by
-      have hsum : Sum.elim (y ∘ Sum.inl) (y ∘ Sum.inr) = y := by ext (i | j) <;> rfl
-      rw [hsum]; dsimp only [y]; rw [mulVec_mulVec, hM, one_mulVec]
-    refine ⟨staircaseVec (y ∘ Sum.inl) (y ∘ Sum.inr) 0 0 0, ?_⟩
-    rw [st.flowMatrix_def, staircaseFlow_mulVec_staircaseVec]
-    have hy1 : st.E₁₁ *ᵥ (y ∘ Sum.inl) + st.E₁₂ *ᵥ (y ∘ Sum.inr) = staircaseProj₁ u := by
-      ext i; simpa [M, fromBlocks_mulVec] using congr_fun hy (Sum.inl i)
-    have hy2 : st.E₂₁ *ᵥ (y ∘ Sum.inl) + st.E₂₂ *ᵥ (y ∘ Sum.inr) = staircaseProj₂ u := by
-      ext j; simpa [M, fromBlocks_mulVec] using congr_fun hy (Sum.inr j)
-    rw [hy1, hy2, ← h3, ← h4, ← h5, staircaseVec_proj]
-
-private lemma ker_E_iff (x : I → 𝕜) :
-    sys.E *ᵥ x = 0 ↔ staircaseProj₁ (st.Vᴴ *ᵥ x) = 0 ∧ staircaseProj₂ (st.Vᴴ *ᵥ x) = 0 := by
-  rw [st.eq_V_mul_flowMatrix_mul_conjTranspose, ← mulVec_mulVec, ← mulVec_mulVec,
-    st.mulVec_V_eq_zero_iff, st.flowMatrix_mulVec_eq_zero_iff]
-
-private lemma ker_E_and_drift_mem_range_iff (x : I → 𝕜) :
-    (sys.E *ᵥ x = 0 ∧ ∃ y, (sys.J - sys.R) *ᵥ x = sys.E *ᵥ y) ↔
-      staircaseProj₁ (st.Vᴴ *ᵥ x) = 0 ∧ staircaseProj₂ (st.Vᴴ *ᵥ x) = 0 ∧
-        staircaseProj₃ (st.Vᴴ *ᵥ x) = 0 := by
-  let w := st.Vᴴ *ᵥ x
-  have hrange : (∃ y, (sys.J - sys.R) *ᵥ x = sys.E *ᵥ y) ↔
-      ∃ z, st.flowMatrix *ᵥ z = st.driftMatrix *ᵥ w := by
-    constructor
-    · rintro ⟨y, hy⟩
-      refine ⟨st.Vᴴ *ᵥ y, ?_⟩
-      have hv := congr_arg (st.Vᴴ *ᵥ ·) hy.symm
-      simpa [w, st.eq_V_mul_flowMatrix_mul_conjTranspose,
-        st.eq_V_mul_driftMatrix_mul_conjTranspose, mulVec_mulVec, ← Matrix.mul_assoc,
-        st.conjTranspose_mul_V] using hv
-    · rintro ⟨z, hz⟩
-      refine ⟨st.V *ᵥ z, ?_⟩
-      have hv := congr_arg (st.V *ᵥ ·) hz.symm
-      simpa [w, st.eq_V_mul_flowMatrix_mul_conjTranspose,
-        st.eq_V_mul_driftMatrix_mul_conjTranspose, mulVec_mulVec, st.V_mul_conjTranspose,
-        ← Matrix.mul_assoc, Matrix.mul_assoc, st.conjTranspose_mul_V] using hv
-  rw [st.ker_E_iff, hrange, st.exists_flowMatrix_mulVec_iff]
-  refine ⟨fun ⟨⟨h1, h2⟩, h3, _, _⟩ ↦ ⟨h1, h2, ?_⟩, fun ⟨h1, h2, h3⟩ ↦ ⟨⟨h1, h2⟩, ?_⟩⟩
-  · have hw : w = staircaseVec 0 0 (staircaseProj₃ w) (staircaseProj₄ w) (staircaseProj₅ w) := by
-      conv_lhs => rw [← staircaseVec_proj w, h1, h2]
-    rw [hw, st.driftMatrix_def, staircaseDrift_mulVec_staircaseVec] at h3
-    simpa [isUnit_mulVec_eq_zero_iff st.isUnit_J₃₃_sub_R₃₃] using h3
-  · have hw : w = staircaseVec 0 0 0 (staircaseProj₄ w) (staircaseProj₅ w) := by
-      conv_lhs => rw [← staircaseVec_proj w, h1, h2, h3]
-    rw [hw, st.driftMatrix_def, staircaseDrift_mulVec_staircaseVec]; simp
-
-private lemma commonKer_iff (x : I → 𝕜) :
-    (sys.E *ᵥ x = 0 ∧ sys.J *ᵥ x = 0 ∧ sys.R *ᵥ x = 0) ↔
-      staircaseProj₁ (st.Vᴴ *ᵥ x) = 0 ∧ staircaseProj₂ (st.Vᴴ *ᵥ x) = 0 ∧
-        staircaseProj₃ (st.Vᴴ *ᵥ x) = 0 ∧ staircaseProj₄ (st.Vᴴ *ᵥ x) = 0 := by
-  let w := st.Vᴴ *ᵥ x
-  constructor
-  · rintro ⟨hE, hJ, hR⟩
-    obtain ⟨h1, h2⟩ := (st.ker_E_iff x).mp hE
-    have hD0 : st.driftMatrix *ᵥ w = 0 := by
-      have hv : st.Vᴴ *ᵥ ((sys.J - sys.R) *ᵥ x) = 0 := by simp [sub_mulVec, hJ, hR]
-      simpa [w, st.eq_V_mul_driftMatrix_mul_conjTranspose, mulVec_mulVec, ← Matrix.mul_assoc,
-        st.conjTranspose_mul_V] using hv
-    have hw : w = staircaseVec 0 0 (staircaseProj₃ w) (staircaseProj₄ w) (staircaseProj₅ w) := by
-      conv_lhs => rw [← staircaseVec_proj w, h1, h2]
-    rw [hw, st.driftMatrix_def, staircaseDrift_mulVec_staircaseVec, staircaseVec_eq_zero_iff] at hD0
-    have h3 : staircaseProj₃ w = 0 :=
-      (isUnit_mulVec_eq_zero_iff st.isUnit_J₃₃_sub_R₃₃ _).mp (by simpa using hD0.2.2.1)
-    rw [h3] at hD0
-    exact ⟨h1, h2, h3, st.mulVec_J₁₄_eq_zero_iff _ |>.mp (by simpa using hD0.1)⟩
-  · rintro ⟨h1, h2, h3, h4⟩
-    have hx : x = st.V *ᵥ staircaseVec 0 0 0 0 (staircaseProj₅ w) := by
-      calc x = st.V *ᵥ w := by simp [w, mulVec_mulVec, st.V_mul_conjTranspose]
-        _ = st.V *ᵥ staircaseVec 0 0 0 0 (staircaseProj₅ w) := by
-            conv_lhs => enter [2]; rw [← staircaseVec_proj w, h1, h2, h3, h4]
-    rw [hx]
-    refine ⟨?_, ?_, ?_⟩
-    · rw [st.eq_V_mul_flowMatrix_mul_conjTranspose, mulVec_mulVec, Matrix.mul_assoc _ st.Vᴴ st.V,
-        st.conjTranspose_mul_V, Matrix.mul_one, ← mulVec_mulVec, st.flowMatrix_def]; simp
-    · rw [st.eq_V_mul_skewMatrix_mul_conjTranspose, mulVec_mulVec, Matrix.mul_assoc _ st.Vᴴ st.V,
-        st.conjTranspose_mul_V, Matrix.mul_one, ← mulVec_mulVec, st.skewMatrix_def]; simp
-    · rw [st.eq_V_mul_dissipMatrix_mul_conjTranspose, mulVec_mulVec, Matrix.mul_assoc _ st.Vᴴ st.V,
-        st.conjTranspose_mul_V, Matrix.mul_one, ← mulVec_mulVec, st.dissipMatrix_def]; simp
-
-/-- Adding an arbitrary fifth-block component `V *ᵥ [0; 0; 0; 0; y₅]` and derivative
-`V *ᵥ [0; 0; 0; 0; y₅']` leaves the DAE `E x' = (J - R) x + f` unchanged. -/
-theorem dae_invariant_add_block₅ (x x' f : I → 𝕜) (y₅ y₅' : Fin st.n₅ → 𝕜) :
-    sys.E *ᵥ (x' + st.V *ᵥ staircaseVec 0 0 0 0 y₅') =
-        (sys.J - sys.R) *ᵥ (x + st.V *ᵥ staircaseVec 0 0 0 0 y₅) + f ↔
-      sys.E *ᵥ x' = (sys.J - sys.R) *ᵥ x + f := by
-  have hE0 : sys.E *ᵥ (st.V *ᵥ staircaseVec 0 0 0 0 y₅') = 0 :=
-    ((st.commonKer_iff _).mpr (by simp [mulVec_mulVec, st.conjTranspose_mul_V])).1
-  obtain ⟨-, hJ0, hR0⟩ :=
-    (st.commonKer_iff (st.V *ᵥ staircaseVec 0 0 0 0 y₅)).mpr
-      (by simp [mulVec_mulVec, st.conjTranspose_mul_V])
-  have hJR0 : (sys.J - sys.R) *ᵥ (st.V *ᵥ staircaseVec 0 0 0 0 y₅) = 0 := by
-    rw [sub_mulVec, hJ0, hR0, sub_self]
-  rw [mulVec_add, mulVec_add, hE0, hJR0, add_zero, add_zero]
-
-private lemma finrank_eq_of_retract {α : Type*} [AddCommGroup α] [Module 𝕜 α]
-    (W : Submodule 𝕜 (EuclideanSpace 𝕜 I))
-    (f : α → (StaircaseIdx st.n₁ st.n₂ st.n₃ st.n₄ st.n₅ → 𝕜))
-    (hf_add : ∀ a b, f (a + b) = f a + f b) (hf_smul : ∀ (c : 𝕜) a, f (c • a) = c • f a)
-    (hf_mem : ∀ a, WithLp.toLp 2 (st.V *ᵥ f a) ∈ W)
-    (g : (StaircaseIdx st.n₁ st.n₂ st.n₃ st.n₄ st.n₅ → 𝕜) → α) (hg_left : ∀ a, g (f a) = a)
-    (hg_right : ∀ x : W, f (g (st.Vᴴ *ᵥ x.1.ofLp)) = st.Vᴴ *ᵥ x.1.ofLp) :
-    Module.finrank 𝕜 W = Module.finrank 𝕜 α :=
-  (LinearEquiv.symm
-    { toFun := fun a ↦ ⟨WithLp.toLp 2 (st.V *ᵥ f a), hf_mem a⟩
-      map_add' := fun a b ↦ Subtype.ext (WithLp.ofLp_injective 2 (by
-        change st.V *ᵥ f (a + b) = st.V *ᵥ f a + st.V *ᵥ f b; rw [hf_add, mulVec_add]))
-      map_smul' := fun c a ↦ Subtype.ext (WithLp.ofLp_injective 2 (by
-        change st.V *ᵥ f (c • a) = c • (st.V *ᵥ f a); rw [hf_smul, mulVec_smul]))
-      invFun := fun x ↦ g (st.Vᴴ *ᵥ x.1.ofLp)
-      left_inv := fun a ↦ by simpa [mulVec_mulVec, st.conjTranspose_mul_V] using hg_left a
-      right_inv := fun x ↦ Subtype.ext (WithLp.ofLp_injective 2 (by
-        calc st.V *ᵥ f (g (st.Vᴴ *ᵥ x.1.ofLp))
-            = st.V *ᵥ (st.Vᴴ *ᵥ x.1.ofLp) := by rw [hg_right x]
-          _ = x.1.ofLp := by simp [mulVec_mulVec, st.V_mul_conjTranspose])) }).finrank_eq
-
-/-- Nullity of `sys.E` equals `n₃ + n₄ + n₅`. -/
-theorem finrank_ker_E :
-    Module.finrank 𝕜 (LinearMap.ker sys.E.toEuclideanLin) = st.n₃ + st.n₄ + st.n₅ := by
-  have h := st.finrank_eq_of_retract (α := (Fin st.n₃ → 𝕜) × (Fin st.n₄ → 𝕜) × (Fin st.n₅ → 𝕜))
-    (LinearMap.ker sys.E.toEuclideanLin)
-    (fun p ↦ staircaseVec 0 0 p.1 p.2.1 p.2.2)
-    (fun p q ↦ by ext (((a | b) | c) | (d | f)) <;> simp [staircaseVec_def])
-    (fun c p ↦ by ext (((a | b) | c) | (d | f)) <;> simp [staircaseVec_def])
-    (fun p ↦ WithLp.ofLp_injective 2
-      ((st.ker_E_iff _).mpr (by simp [mulVec_mulVec, st.conjTranspose_mul_V])))
-    (fun w ↦ (staircaseProj₃ w, staircaseProj₄ w, staircaseProj₅ w))
-    (fun p ↦ by simp)
-    (fun ⟨x, hx⟩ ↦ by
-      obtain ⟨h1, h2⟩ := (st.ker_E_iff x.ofLp).mp (congr_arg WithLp.ofLp hx)
-      conv_rhs => rw [← staircaseVec_proj (st.Vᴴ *ᵥ x.ofLp), h1, h2])
-  simpa [Module.finrank_prod, Module.finrank_fin_fun, add_assoc] using h
-
-/-- Rank of `sys.E` equals `n₁ + n₂`. -/
-theorem finrank_range_E :
-    Module.finrank 𝕜 (LinearMap.range sys.E.toEuclideanLin) = st.n₁ + st.n₂ := by
-  have hrn := LinearMap.finrank_range_add_finrank_ker sys.E.toEuclideanLin
-  rw [st.finrank_ker_E, finrank_euclideanSpace, ← st.card_eq] at hrn
-  omega
-
-/-- Dimension of `{x ∈ ker E | (J - R) x ∈ range E}` equals `n₄ + n₅`. -/
-theorem finrank_ker_E_inf_comap_range_E :
-    Module.finrank 𝕜 ↥(LinearMap.ker sys.E.toEuclideanLin ⊓
-      (LinearMap.range sys.E.toEuclideanLin).comap (sys.J - sys.R).toEuclideanLin) =
-      st.n₄ + st.n₅ := by
-  have h := st.finrank_eq_of_retract (α := (Fin st.n₄ → 𝕜) × (Fin st.n₅ → 𝕜))
-    (LinearMap.ker sys.E.toEuclideanLin ⊓
-      (LinearMap.range sys.E.toEuclideanLin).comap (sys.J - sys.R).toEuclideanLin)
-    (fun p ↦ staircaseVec 0 0 0 p.1 p.2)
-    (fun p q ↦ by ext (((a | b) | c) | (d | f)) <;> simp [staircaseVec_def])
-    (fun c p ↦ by ext (((a | b) | c) | (d | f)) <;> simp [staircaseVec_def])
-    (fun p ↦ by
-      obtain ⟨hE, y, hy⟩ :=
-        (st.ker_E_and_drift_mem_range_iff (st.V *ᵥ staircaseVec 0 0 0 p.1 p.2)).mpr
-          (by simp [mulVec_mulVec, st.conjTranspose_mul_V])
-      exact ⟨WithLp.ofLp_injective 2 hE, WithLp.toLp 2 y, WithLp.ofLp_injective 2 hy.symm⟩)
-    (fun w ↦ (staircaseProj₄ w, staircaseProj₅ w))
-    (fun p ↦ by simp)
-    (fun ⟨x, hE, y, hy⟩ ↦ by
-      obtain ⟨h1, h2, h3⟩ := (st.ker_E_and_drift_mem_range_iff x.ofLp).mp
-        ⟨congr_arg WithLp.ofLp hE, y.ofLp, congr_arg WithLp.ofLp hy.symm⟩
-      conv_rhs => rw [← staircaseVec_proj (st.Vᴴ *ᵥ x.ofLp), h1, h2, h3])
-  simpa [Module.finrank_prod, Module.finrank_fin_fun] using h
-
-/-- Dimension of the common nullspace `ker E ⊓ ker J ⊓ ker R` equals `n₅`. -/
-theorem finrank_commonKer :
-    Module.finrank 𝕜 ↥(LinearMap.ker sys.E.toEuclideanLin ⊓
-      LinearMap.ker sys.J.toEuclideanLin ⊓ LinearMap.ker sys.R.toEuclideanLin) = st.n₅ := by
-  have h := st.finrank_eq_of_retract (α := Fin st.n₅ → 𝕜)
-    (LinearMap.ker sys.E.toEuclideanLin ⊓
-      LinearMap.ker sys.J.toEuclideanLin ⊓ LinearMap.ker sys.R.toEuclideanLin)
-    (fun p ↦ staircaseVec 0 0 0 0 p)
-    (fun p q ↦ by ext (((a | b) | c) | (d | f)) <;> simp [staircaseVec_def])
-    (fun c p ↦ by ext (((a | b) | c) | (d | f)) <;> simp [staircaseVec_def])
-    (fun p ↦ by
-      obtain ⟨hE, hJ, hR⟩ := (st.commonKer_iff (st.V *ᵥ staircaseVec 0 0 0 0 p)).mpr
-        (by simp [mulVec_mulVec, st.conjTranspose_mul_V])
-      exact ⟨⟨WithLp.ofLp_injective 2 hE, WithLp.ofLp_injective 2 hJ⟩,
-        WithLp.ofLp_injective 2 hR⟩)
-    staircaseProj₅
-    (fun p ↦ by simp)
-    (fun ⟨x, ⟨hE, hJ⟩, hR⟩ ↦ by
-      obtain ⟨h1, h2, h3, h4⟩ := (st.commonKer_iff x.ofLp).mp
-        ⟨congr_arg WithLp.ofLp hE, congr_arg WithLp.ofLp hJ, congr_arg WithLp.ofLp hR⟩
-      conv_rhs => rw [← staircaseVec_proj (st.Vᴴ *ᵥ x.ofLp), h1, h2, h3, h4])
-  simpa [Module.finrank_fin_fun] using h
-
-/-- Unitary invariance of all five staircase block dimensions `(n₁, n₂, n₃, n₄, n₅)`. -/
-theorem dims_unique (st₁ st₂ : sys.StaircaseForm) :
-    st₁.n₁ = st₂.n₁ ∧ st₁.n₂ = st₂.n₂ ∧ st₁.n₃ = st₂.n₃ ∧
-      st₁.n₄ = st₂.n₄ ∧ st₁.n₅ = st₂.n₅ := by
-  have hker := st₁.finrank_ker_E.symm.trans st₂.finrank_ker_E
-  have hran := st₁.finrank_range_E.symm.trans st₂.finrank_range_E
-  have hcom := st₁.finrank_ker_E_inf_comap_range_E.symm.trans st₂.finrank_ker_E_inf_comap_range_E
-  have hck := st₁.finrank_commonKer.symm.trans st₂.finrank_commonKer
-  have h14₁ := st₁.eq_n₁_n₄
-  have h14₂ := st₂.eq_n₁_n₄
-  omega
-
-end StaircaseForm
-
-/-! ### 2. Pencil regularity and forward initial-value problem trajectory uniqueness -/
-
-section RegularityAndIVP
-variable {I 𝕜 : Type*} [Fintype I] [DecidableEq I] [RCLike 𝕜]
-
-private lemma pencil_mulVec_eq_zero_iff_of_re_pos (sys : DHDAESystem I 𝕜) {lam : 𝕜}
-    (hlam : 0 < RCLike.re lam) (x : I → 𝕜) :
-    sys.pencil lam *ᵥ x = 0 ↔ sys.E *ᵥ x = 0 ∧ sys.J *ᵥ x = 0 ∧ sys.R *ᵥ x = 0 := by
-  refine ⟨fun hx ↦ ?_,
-    fun ⟨hE, hJ, hR⟩ ↦ by simp [pencil_def, sub_mulVec, smul_mulVec, hE, hJ, hR]⟩
-  have hqE_eq : (RCLike.re (star x ⬝ᵥ sys.E *ᵥ x) : 𝕜) = star x ⬝ᵥ sys.E *ᵥ x :=
-    RCLike.conj_eq_iff_re.mp (by
-      rw [← RCLike.star_def, star_dotProduct_mulVec, sys.isHermitian_E.eq])
-  have hqR_eq : (RCLike.re (star x ⬝ᵥ sys.R *ᵥ x) : 𝕜) = star x ⬝ᵥ sys.R *ᵥ x :=
-    RCLike.conj_eq_iff_re.mp (by
-      rw [← RCLike.star_def, star_dotProduct_mulVec, sys.isHermitian_R.eq])
-  have hre0 : RCLike.re (star x ⬝ᵥ sys.pencil lam *ᵥ x) = 0 := by
-    rw [hx, dotProduct_zero, map_zero]
-  rw [pencil_def, sub_mulVec, sub_mulVec, smul_mulVec, dotProduct_sub, dotProduct_sub,
-    dotProduct_smul, smul_eq_mul, map_sub, map_sub,
-    re_dotProduct_skew_eq_zero sys.skew_J x] at hre0
-  have hlam_qE : RCLike.re (lam * (star x ⬝ᵥ sys.E *ᵥ x)) =
-      RCLike.re lam * RCLike.re (star x ⬝ᵥ sys.E *ᵥ x) := by
-    conv_lhs => rw [← hqE_eq]
-    rw [mul_comm, ← RCLike.real_smul_eq_coe_mul, RCLike.smul_re, mul_comm]
-  rw [hlam_qE] at hre0
-  have hE_nn : 0 ≤ RCLike.re (star x ⬝ᵥ sys.E *ᵥ x) := sys.posSemidef_E.re_dotProduct_nonneg x
-  have hR_nn : 0 ≤ RCLike.re (star x ⬝ᵥ sys.R *ᵥ x) := sys.posSemidef_R.re_dotProduct_nonneg x
-  have hreE0 : RCLike.re (star x ⬝ᵥ sys.E *ᵥ x) = 0 := by nlinarith
-  have hreR0 : RCLike.re (star x ⬝ᵥ sys.R *ᵥ x) = 0 := by nlinarith
-  have hEx : sys.E *ᵥ x = 0 := sys.posSemidef_E.dotProduct_mulVec_zero_iff.mp
-    (by rw [← hqE_eq, hreE0, RCLike.ofReal_zero])
-  have hRx : sys.R *ᵥ x = 0 := sys.posSemidef_R.dotProduct_mulVec_zero_iff.mp
-    (by rw [← hqR_eq, hreR0, RCLike.ofReal_zero])
-  have hJx : sys.J *ᵥ x = 0 := by
-    rw [pencil_def, sub_mulVec, sub_mulVec, smul_mulVec, hEx, hRx, smul_zero, sub_zero,
-      zero_sub, neg_eq_zero] at hx
-    exact hx
-  exact ⟨hEx, hJx, hRx⟩
-
-/-- The pencil `λ E - (J - R)` is regular iff `ker E ∩ ker J ∩ ker R = {0}`. -/
-theorem isRegular_iff_ker_eq_bot (sys : DHDAESystem I 𝕜) :
-    sys.IsRegular ↔ ∀ x : I → 𝕜, sys.E *ᵥ x = 0 → sys.J *ᵥ x = 0 → sys.R *ᵥ x = 0 → x = 0 := by
-  rw [isRegular_iff]
-  constructor
-  · rintro ⟨lam, hlam⟩ x hE hJ hR
-    apply isUnit_iff_forall_mulVec_eq_zero.mp hlam x
-    simp [pencil_def, sub_mulVec, smul_mulVec, hE, hJ, hR]
-  · intro hker
-    refine ⟨1, isUnit_iff_forall_mulVec_eq_zero.mpr fun x hx ↦ ?_⟩
-    obtain ⟨hE, hJ, hR⟩ := (sys.pencil_mulVec_eq_zero_iff_of_re_pos (by simp) x).mp hx
-    exact hker x hE hJ hR
-
-/-- For any regular dHDAE system and any `lam` with `Re lam > 0`, `sys.pencil lam` is
-nonsingular. -/
-theorem isUnit_pencil_of_isRegular {sys : DHDAESystem I 𝕜} (hreg : sys.IsRegular) {lam : 𝕜}
-    (hlam : 0 < RCLike.re lam) : IsUnit (sys.pencil lam) := by
-  refine isUnit_iff_forall_mulVec_eq_zero.mpr fun x hx ↦ ?_
-  obtain ⟨hE, hJ, hR⟩ := (sys.pencil_mulVec_eq_zero_iff_of_re_pos hlam x).mp hx
-  exact (sys.isRegular_iff_ker_eq_bot.mp hreg) x hE hJ hR
-
-/-- For any regular dHDAE system and positive time step `τ > 0`, the implicit midpoint system
-matrix `sys.midpointMatrix τ` is nonsingular. -/
-theorem isUnit_midpointMatrix_of_isRegular {sys : DHDAESystem I 𝕜} (hreg : sys.IsRegular)
-    {τ : ℝ} (hτ : 0 < τ) : IsUnit (sys.midpointMatrix τ) := by
-  rw [sys.midpointMatrix_eq_smul_pencil hτ.ne']
-  let u : 𝕜ˣ := Units.mk0 (((τ / 2 : ℝ) : 𝕜)) (RCLike.ofReal_ne_zero.mpr (by positivity))
-  rw [show (((τ / 2 : ℝ) : 𝕜)) • sys.pencil (((2 / τ : ℝ) : 𝕜)) =
-      u • sys.pencil (((2 / τ : ℝ) : 𝕜)) from (Units.smul_def u _).symm]
-  exact (sys.isUnit_pencil_of_isRegular hreg (by rw [RCLike.ofReal_re]; positivity)).smul u
-
-/-- In any staircase form `st`, pencil regularity holds iff `st.n₅ = 0`. -/
-theorem StaircaseForm.isRegular_iff_n₅_eq_zero {sys : DHDAESystem I 𝕜} (st : sys.StaircaseForm) :
-    sys.IsRegular ↔ st.n₅ = 0 := by
-  rw [← st.finrank_commonKer, Submodule.finrank_eq_zero, Submodule.eq_bot_iff,
-    sys.isRegular_iff_ker_eq_bot]
-  constructor
-  · intro h x ⟨⟨hE, hJ⟩, hR⟩
-    apply WithLp.ofLp_injective 2
-    exact h x.ofLp (congr_arg WithLp.ofLp hE) (congr_arg WithLp.ofLp hJ) (congr_arg WithLp.ofLp hR)
-  · intro h x hE hJ hR
-    have hx : WithLp.toLp 2 x = 0 :=
-      h (WithLp.toLp 2 x) ⟨⟨WithLp.ofLp_injective 2 hE, WithLp.ofLp_injective 2 hJ⟩,
-        WithLp.ofLp_injective 2 hR⟩
-    exact congr_arg WithLp.ofLp hx
-
-private lemma hasDerivWithinAt_energy_homogeneous (sys : DHDAESystem I 𝕜)
-    {z : ℝ → EuclideanSpace 𝕜 I} {z' : EuclideanSpace 𝕜 I} {s : Set ℝ} {t : ℝ}
-    (hz : HasDerivWithinAt z z' s t)
-    (heq : sys.E.toEuclideanLin z' = (sys.J - sys.R).toEuclideanLin (z t)) :
-    HasDerivWithinAt (fun r ↦ sys.energy (z r))
-      (-RCLike.re ⟪z t, sys.R.toEuclideanLin (z t)⟫_𝕜) s t := by
-  let L : EuclideanSpace 𝕜 I →L[ℝ] EuclideanSpace 𝕜 I :=
-    (1 / 2 : ℝ) • LinearMap.toContinuousLinearMap (sys.E.toEuclideanLin.restrictScalars ℝ)
-  have hLz : HasDerivWithinAt (fun r ↦ L (z r)) (L z') s t :=
-    (ContinuousLinearMap.hasFDerivAt L).comp_hasDerivWithinAt t hz
-  have hinner : HasDerivWithinAt (fun r ↦ ⟪z r, L (z r)⟫_ℝ) (⟪z t, L z'⟫_ℝ + ⟪z', L (z t)⟫_ℝ)
-      s t := HasDerivWithinAt.inner ℝ hz hLz
-  have hsymm : RCLike.re ⟪z', sys.E.toEuclideanLin (z t)⟫_𝕜 =
-      RCLike.re ⟪z t, sys.E.toEuclideanLin z'⟫_𝕜 := by
-    rw [← RCLike.conj_re, inner_conj_symm, ← LinearMap.adjoint_inner_right,
-      ← toEuclideanLin_conjTranspose_eq_adjoint, sys.isHermitian_E.eq]
-  have hJ0 : RCLike.re ⟪z t, sys.J.toEuclideanLin (z t)⟫_𝕜 = 0 := by
-    have h1 : RCLike.re ⟪z t, sys.J.toEuclideanLin (z t)⟫_𝕜 =
-        -RCLike.re ⟪z t, sys.J.toEuclideanLin (z t)⟫_𝕜 := by
-      conv_lhs => rw [sys.skew_J]
-      rw [map_neg, LinearMap.neg_apply, inner_neg_right, map_neg,
-        toEuclideanLin_conjTranspose_eq_adjoint, LinearMap.adjoint_inner_right,
-        ← RCLike.conj_re, inner_conj_symm]
-    linarith
-  have hval : (1 / 2 : ℝ) * RCLike.re ⟪z t, sys.E.toEuclideanLin z'⟫_𝕜 +
-      (1 / 2 : ℝ) * RCLike.re ⟪z', sys.E.toEuclideanLin (z t)⟫_𝕜 =
-      -RCLike.re ⟪z t, sys.R.toEuclideanLin (z t)⟫_𝕜 := by
-    rw [hsymm, heq, map_sub, LinearMap.sub_apply, inner_sub_right, map_sub, hJ0]; ring
-  have hre_inner : ∀ u v : EuclideanSpace 𝕜 I, ⟪u, v⟫_ℝ = RCLike.re ⟪u, v⟫_𝕜 := fun u v ↦ by
-    simp [PiLp.inner_apply, real_inner_eq_re_inner]
-  have hfun : (fun r ↦ ⟪z r, L (z r)⟫_ℝ) = (fun r ↦ sys.energy (z r)) := by
-    ext r; rw [energy_def]
-    change ⟪z r, (1 / 2 : ℝ) • sys.E.toEuclideanLin (z r)⟫_ℝ = _
-    rw [real_inner_smul_right, hre_inner]
-  have hderiv_eq : ⟪z t, L z'⟫_ℝ + ⟪z', L (z t)⟫_ℝ =
-      -RCLike.re ⟪z t, sys.R.toEuclideanLin (z t)⟫_𝕜 := by
-    change ⟪z t, (1 / 2 : ℝ) • sys.E.toEuclideanLin z'⟫_ℝ +
-        ⟪z', (1 / 2 : ℝ) • sys.E.toEuclideanLin (z t)⟫_ℝ = _
-    rw [real_inner_smul_right, real_inner_smul_right, hre_inner, hre_inner, hval]
-  rwa [hfun, hderiv_eq] at hinner
-
-private lemma re_inner_toEuclideanLin_eq_re_dotProduct (M : Matrix I I 𝕜)
-    (v : EuclideanSpace 𝕜 I) :
-    RCLike.re ⟪v, M.toEuclideanLin v⟫_𝕜 = RCLike.re (star v.ofLp ⬝ᵥ M *ᵥ v.ofLp) := by
-  congr 1
-  simp only [PiLp.inner_apply, toEuclideanLin, toLpLin_apply, RCLike.inner_apply,
-    ← RCLike.star_def, dotProduct, Pi.star_apply]
-  exact Finset.sum_congr rfl fun _ _ ↦ mul_comm _ _
-
-/-- **Forward IVP trajectory uniqueness under regularity** (`GudLMS21_arxiv.tex`, lines 258--259):
-if `sys.IsRegular` (`n₅ = 0`), any two differentiable trajectories `x₁, x₂` on `Set.Ici t₀`
-satisfying `E xᵢ'(t) = (J - R) xᵢ(t) + f(t)` with `x₁ t₀ = x₂ t₀` coincide for all `t ≥ t₀`. -/
-theorem ivp_unique_on_Ici_of_isRegular {sys : DHDAESystem I 𝕜} (hreg : sys.IsRegular)
-    {t₀ : ℝ} {x₁ x₂ x₁' x₂' f : ℝ → EuclideanSpace 𝕜 I}
-    (hx₁ : ∀ t ∈ Set.Ici t₀, HasDerivWithinAt x₁ (x₁' t) (Set.Ici t₀) t)
-    (hx₂ : ∀ t ∈ Set.Ici t₀, HasDerivWithinAt x₂ (x₂' t) (Set.Ici t₀) t)
-    (heq₁ : ∀ t ∈ Set.Ici t₀,
-      sys.E.toEuclideanLin (x₁' t) = (sys.J - sys.R).toEuclideanLin (x₁ t) + f t)
-    (heq₂ : ∀ t ∈ Set.Ici t₀,
-      sys.E.toEuclideanLin (x₂' t) = (sys.J - sys.R).toEuclideanLin (x₂ t) + f t)
-    (hinit : x₁ t₀ = x₂ t₀) :
-    ∀ t ∈ Set.Ici t₀, x₁ t = x₂ t := by
-  let z : ℝ → EuclideanSpace 𝕜 I := fun t ↦ x₁ t - x₂ t
-  let z' : ℝ → EuclideanSpace 𝕜 I := fun t ↦ x₁' t - x₂' t
-  have hz : ∀ t ∈ Set.Ici t₀, HasDerivWithinAt z (z' t) (Set.Ici t₀) t :=
-    fun t ht ↦ (hx₁ t ht).sub (hx₂ t ht)
-  have hz_dae : ∀ t ∈ Set.Ici t₀,
-      sys.E.toEuclideanLin (z' t) = (sys.J - sys.R).toEuclideanLin (z t) := fun t ht ↦ by
-    change sys.E.toEuclideanLin (x₁' t - x₂' t) = (sys.J - sys.R).toEuclideanLin (x₁ t - x₂ t)
-    rw [map_sub, map_sub, heq₁ t ht, heq₂ t ht, add_sub_add_right_eq_sub]
-  have hEd : ∀ t ∈ Set.Ici t₀,
-      HasDerivWithinAt (fun r ↦ sys.energy (z r))
-        (-RCLike.re ⟪z t, sys.R.toEuclideanLin (z t)⟫_𝕜) (Set.Ici t₀) t :=
-    fun t ht ↦ sys.hasDerivWithinAt_energy_homogeneous (hz t ht) (hz_dae t ht)
-  have hanti : AntitoneOn (fun r ↦ sys.energy (z r)) (Set.Ici t₀) := by
-    refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici t₀)
-      (f' := fun t ↦ -RCLike.re ⟪z t, sys.R.toEuclideanLin (z t)⟫_𝕜)
-      (fun t ht ↦ (hEd t ht).continuousWithinAt) (fun t ht ↦ ?_) (fun t _ ↦ ?_)
-    · rw [interior_Ici] at ht ⊢
-      exact (hEd t (Set.Ioi_subset_Ici_self ht)).mono Set.Ioi_subset_Ici_self
-    · rw [re_inner_toEuclideanLin_eq_re_dotProduct]
-      linarith [sys.posSemidef_R.re_dotProduct_nonneg (z t).ofLp]
-  have hz0 : z t₀ = 0 := sub_eq_zero.mpr hinit
-  have hEz_zero : ∀ t ∈ Set.Ici t₀, sys.E.toEuclideanLin (z t) = 0 := fun t ht ↦ by
-    have hle : sys.energy (z t) ≤ 0 := by
-      have h1 := hanti (Set.mem_Ici.mpr le_rfl) ht ht
-      simpa [hz0, energy_def] using h1
-    have henergy0 : sys.energy (z t) = 0 := le_antisymm hle (sys.energy_nonneg (z t))
-    rw [energy_def, re_inner_toEuclideanLin_eq_re_dotProduct] at henergy0
-    have hre0 : RCLike.re (star (z t).ofLp ⬝ᵥ sys.E *ᵥ (z t).ofLp) = 0 := by linarith
-    have hqE_eq : (RCLike.re (star (z t).ofLp ⬝ᵥ sys.E *ᵥ (z t).ofLp) : 𝕜) =
-        star (z t).ofLp ⬝ᵥ sys.E *ᵥ (z t).ofLp :=
-      RCLike.conj_eq_iff_re.mp (by
-        rw [← RCLike.star_def, star_dotProduct_mulVec, sys.isHermitian_E.eq])
-    have hEx0 : sys.E *ᵥ (z t).ofLp = 0 :=
-      sys.posSemidef_E.dotProduct_mulVec_zero_iff.mp
-        (by rw [← hqE_eq, hre0, RCLike.ofReal_zero])
-    exact WithLp.ofLp_injective 2 hEx0
-  let LE : EuclideanSpace 𝕜 I →L[ℝ] EuclideanSpace 𝕜 I :=
-    LinearMap.toContinuousLinearMap (sys.E.toEuclideanLin.restrictScalars ℝ)
-  have hEz'_zero : ∀ t ∈ Set.Ici t₀, sys.E.toEuclideanLin (z' t) = 0 := fun t ht ↦ by
-    have hd₁ : HasDerivWithinAt (fun r ↦ LE (z r)) (LE (z' t)) (Set.Ici t₀) t :=
-      (ContinuousLinearMap.hasFDerivAt LE).comp_hasDerivWithinAt t (hz t ht)
-    have hd₂ : HasDerivWithinAt (fun r ↦ LE (z r)) 0 (Set.Ici t₀) t :=
-      (hasDerivWithinAt_const t (Set.Ici t₀) (0 : EuclideanSpace 𝕜 I)).congr
-        (fun r hr ↦ hEz_zero r hr) (hEz_zero t ht)
-    exact (uniqueDiffOn_Ici t₀ t ht).eq_deriv _ hd₁ hd₂
-  intro t ht
-  have hJR0 : (sys.J - sys.R) *ᵥ (z t).ofLp = 0 :=
-    congr_arg WithLp.ofLp ((hz_dae t ht).symm.trans (hEz'_zero t ht))
-  have hE0 : sys.E *ᵥ (z t).ofLp = 0 := congr_arg WithLp.ofLp (hEz_zero t ht)
-  have hp1 : sys.pencil 1 *ᵥ (z t).ofLp = 0 := by
-    rw [pencil_def, one_smul, sub_mulVec, hE0, hJR0, sub_self]
-  have hu1 : IsUnit (sys.pencil 1) := sys.isUnit_pencil_of_isRegular hreg (by simp)
-  have hz_eq0 : z t = 0 :=
-    WithLp.ofLp_injective 2 (isUnit_iff_forall_mulVec_eq_zero.mp hu1 (z t).ofLp hp1)
-  exact sub_eq_zero.mp hz_eq0
-
-/-- Global `HasDerivAt` corollary of `ivp_unique_on_Ici_of_isRegular`: any two differentiable
-trajectories `x₁, x₂ : ℝ → EuclideanSpace 𝕜 I` solving `E xᵢ' = (J - R) xᵢ + f` with
-`x₁ t₀ = x₂ t₀` coincide for all `t ≥ t₀`. -/
-theorem ivp_unique_of_isRegular {sys : DHDAESystem I 𝕜} (hreg : sys.IsRegular)
-    {t₀ : ℝ} {x₁ x₂ x₁' x₂' f : ℝ → EuclideanSpace 𝕜 I}
-    (hx₁ : ∀ t, HasDerivAt x₁ (x₁' t) t) (hx₂ : ∀ t, HasDerivAt x₂ (x₂' t) t)
-    (heq₁ : ∀ t, sys.E.toEuclideanLin (x₁' t) = (sys.J - sys.R).toEuclideanLin (x₁ t) + f t)
-    (heq₂ : ∀ t, sys.E.toEuclideanLin (x₂' t) = (sys.J - sys.R).toEuclideanLin (x₂ t) + f t)
-    (hinit : x₁ t₀ = x₂ t₀) :
-    ∀ t ∈ Set.Ici t₀, x₁ t = x₂ t :=
-  sys.ivp_unique_on_Ici_of_isRegular hreg (fun t _ ↦ (hx₁ t).hasDerivWithinAt)
-    (fun t _ ↦ (hx₂ t).hasDerivWithinAt) (fun t _ ↦ heq₁ t) (fun t _ ↦ heq₂ t) hinit
-
-/-- Arbitrary fifth-block trajectory gauge freedom (`GudLMS21_arxiv.tex`, line 258): for any
-staircase form `st` and differentiable fifth-block trajectory `y₅ : ℝ → Fin st.n₅ → 𝕜`,
-adding `t ↦ V *ᵥ [0; 0; 0; 0; y₅(t)]` to any solution `x` yields another differentiable solution
-of the same DAE `E x'(t) = (J - R) x(t) + f(t)`. -/
-theorem StaircaseForm.dae_hasDerivAt_add_block₅ {sys : DHDAESystem I 𝕜} (st : sys.StaircaseForm)
-    {x x' f : ℝ → EuclideanSpace 𝕜 I} {y₅ y₅' : ℝ → Fin st.n₅ → 𝕜} {t : ℝ}
-    (hx : HasDerivAt x (x' t) t) (hy₅ : ∀ i, HasDerivAt (fun s ↦ y₅ s i) (y₅' t i) t) :
-    let δ : ℝ → EuclideanSpace 𝕜 I :=
-      fun s ↦ WithLp.toLp 2 (st.V *ᵥ staircaseVec 0 0 0 0 (y₅ s))
-    let δ' : EuclideanSpace 𝕜 I := WithLp.toLp 2 (st.V *ᵥ staircaseVec 0 0 0 0 (y₅' t))
-    HasDerivAt (fun s ↦ x s + δ s) (x' t + δ') t ∧
-      (sys.E.toEuclideanLin (x' t + δ') =
-          (sys.J - sys.R).toEuclideanLin (x t + δ t) + f t ↔
-        sys.E.toEuclideanLin (x' t) = (sys.J - sys.R).toEuclideanLin (x t) + f t) := by
-  let emb : (Fin st.n₅ → 𝕜) →ₗ[ℝ] EuclideanSpace 𝕜 I :=
-    { toFun := fun v ↦ WithLp.toLp 2 (st.V *ᵥ staircaseVec 0 0 0 0 v)
-      map_add' := fun u v ↦ WithLp.ofLp_injective 2 (by
-        have hvec : staircaseVec (0 : Fin st.n₁ → 𝕜) (0 : Fin st.n₂ → 𝕜) (0 : Fin st.n₃ → 𝕜)
-            (0 : Fin st.n₄ → 𝕜) (u + v) =
-            staircaseVec 0 0 0 0 u + staircaseVec 0 0 0 0 v := by
-          ext (((a | b) | c) | (d | e)) <;> simp [staircaseVec_def]
-        change st.V *ᵥ staircaseVec 0 0 0 0 (u + v) =
-          st.V *ᵥ staircaseVec 0 0 0 0 u + st.V *ᵥ staircaseVec 0 0 0 0 v
-        rw [hvec, mulVec_add])
-      map_smul' := fun c v ↦ WithLp.ofLp_injective 2 (by
-        have hvec : staircaseVec (0 : Fin st.n₁ → 𝕜) (0 : Fin st.n₂ → 𝕜) (0 : Fin st.n₃ → 𝕜)
-            (0 : Fin st.n₄ → 𝕜) (c • v) =
-            (c : 𝕜) • staircaseVec 0 0 0 0 v := by
-          ext (((a | b) | c') | (d | e)) <;>
-            simp [staircaseVec_def, RCLike.real_smul_eq_coe_mul]
-        change st.V *ᵥ staircaseVec 0 0 0 0 (c • v) = (c : ℝ) • (st.V *ᵥ staircaseVec 0 0 0 0 v)
-        rw [hvec, mulVec_smul, RCLike.real_smul_eq_coe_smul (K := 𝕜)]) }
-  let embC : (Fin st.n₅ → 𝕜) →L[ℝ] EuclideanSpace 𝕜 I := emb.toContinuousLinearMap
-  have hsum_deriv : ∀ S : Finset (Fin st.n₅),
-      HasDerivAt (fun s ↦ ∑ i ∈ S, embC (Pi.single i (y₅ s i)))
-        (∑ i ∈ S, embC (Pi.single i (y₅' t i))) t := by
-    intro S
-    induction S using Finset.induction_on with
-    | empty =>
-      simp only [Finset.sum_empty]
-      exact hasDerivAt_const t (0 : EuclideanSpace 𝕜 I)
-    | insert j S hj ih =>
-      let ej : 𝕜 →L[ℝ] (Fin st.n₅ → 𝕜) :=
-        (LinearMap.single ℝ (fun _ : Fin st.n₅ ↦ 𝕜) j).toContinuousLinearMap
-      have hj_d : HasDerivAt (fun s ↦ embC (Pi.single j (y₅ s j)))
-          (embC (Pi.single j (y₅' t j))) t :=
-        (ContinuousLinearMap.hasFDerivAt (embC.comp ej)).comp_hasDerivAt t (hy₅ j)
-      have hfn : (fun s ↦ ∑ i ∈ insert j S, embC (Pi.single i (y₅ s i))) =
-          fun s ↦ embC (Pi.single j (y₅ s j)) + ∑ i ∈ S, embC (Pi.single i (y₅ s i)) :=
-        funext fun s ↦ Finset.sum_insert hj
-      have hval_ins : (∑ i ∈ insert j S, embC (Pi.single i (y₅' t i))) =
-          embC (Pi.single j (y₅' t j)) + ∑ i ∈ S, embC (Pi.single i (y₅' t i)) :=
-        Finset.sum_insert hj
-      rw [hfn, hval_ins]
-      exact hj_d.add ih
-  have hδ : HasDerivAt (fun s ↦ embC (y₅ s)) (embC (y₅' t)) t := by
-    have hfun : (fun s ↦ embC (y₅ s)) =
-        fun s ↦ ∑ i : Fin st.n₅, embC (Pi.single i (y₅ s i)) :=
-      funext fun s ↦ by rw [← map_sum, Finset.univ_sum_single]
-    have hval : embC (y₅' t) = ∑ i : Fin st.n₅, embC (Pi.single i (y₅' t i)) := by
-      rw [← map_sum, Finset.univ_sum_single]
-    rw [hfun, hval]
-    exact hsum_deriv Finset.univ
-  refine ⟨hx.add hδ, ?_⟩
-  constructor <;> intro h <;> apply WithLp.ofLp_injective 2
-  · exact (st.dae_invariant_add_block₅ (x t).ofLp (x' t).ofLp (f t).ofLp (y₅ t) (y₅' t)).mp
-      (congr_arg WithLp.ofLp h)
-  · exact (st.dae_invariant_add_block₅ (x t).ofLp (x' t).ofLp (f t).ofLp (y₅ t) (y₅' t)).mpr
-      (congr_arg WithLp.ofLp h)
-
-/-- When `¬ sys.IsRegular` (`n₅ > 0`), the homogeneous initial value problem `E x' = (J - R) x`,
-`x(t₀) = 0` admits a nonzero globally differentiable solution on `ℝ` vanishing at `t₀` and
-nonzero for every `t ≠ t₀` (`GudLMS21_arxiv.tex`, line 258). -/
-theorem exists_distinct_homogeneous_ivp_of_not_isRegular {sys : DHDAESystem I 𝕜}
-    (hnot : ¬ sys.IsRegular) (t₀ : ℝ) :
-    ∃ x x' : ℝ → EuclideanSpace 𝕜 I,
-      (∀ t, HasDerivAt x (x' t) t) ∧
-      (∀ t, sys.E.toEuclideanLin (x' t) = (sys.J - sys.R).toEuclideanLin (x t)) ∧
-      x t₀ = 0 ∧ ∀ t ≠ t₀, x t ≠ 0 := by
-  let st := Classical.choice sys.exists_staircaseForm
-  have hn₅_ne : st.n₅ ≠ 0 := fun h0 ↦ hnot (st.isRegular_iff_n₅_eq_zero.mpr h0)
-  have hn₅_pos : 0 < st.n₅ := Nat.pos_of_ne_zero hn₅_ne
-  let i₀ : Fin st.n₅ := ⟨0, hn₅_pos⟩
-  let y₅ : ℝ → Fin st.n₅ → 𝕜 := fun s i ↦ if i = i₀ then ((s - t₀ : ℝ) : 𝕜) else 0
-  let y₅' : ℝ → Fin st.n₅ → 𝕜 := fun _ i ↦ if i = i₀ then 1 else 0
-  have hy₅ : ∀ t i, HasDerivAt (fun s ↦ y₅ s i) (y₅' t i) t := fun t i ↦ by
-    by_cases hi : i = i₀
-    · subst hi
-      simp only [y₅, y₅', ↓reduceIte]
-      have hsub : HasDerivAt (fun s : ℝ ↦ s - t₀) 1 t := (hasDerivAt_id t).sub_const t₀
-      have hcast : HasDerivAt (fun r : ℝ ↦ (r : 𝕜)) 1 (t - t₀) := by
-        simpa using (RCLike.ofRealCLM (K := 𝕜)).hasDerivAt (x := t - t₀)
-      have hd := hcast.scomp t hsub
-      rw [one_smul] at hd
-      exact hd
-    · simp only [y₅, y₅', hi, ↓reduceIte]
-      exact hasDerivAt_const t (0 : 𝕜)
-  let x : ℝ → EuclideanSpace 𝕜 I :=
-    fun s ↦ WithLp.toLp 2 (st.V *ᵥ staircaseVec 0 0 0 0 (y₅ s))
-  let x' : ℝ → EuclideanSpace 𝕜 I :=
-    fun t ↦ WithLp.toLp 2 (st.V *ᵥ staircaseVec 0 0 0 0 (y₅' t))
-  refine ⟨x, x', fun t ↦ ?_, fun t ↦ ?_, ?_, fun t ht hxt ↦ ?_⟩
-  · obtain ⟨hd, -⟩ := st.dae_hasDerivAt_add_block₅ (x := fun _ ↦ 0) (x' := fun _ ↦ 0)
-      (f := fun _ ↦ 0) (hasDerivAt_const t 0) (hy₅ t)
-    simpa [x, x'] using hd
-  · obtain ⟨-, hiff⟩ := st.dae_hasDerivAt_add_block₅ (x := fun _ ↦ 0) (x' := fun _ ↦ 0)
-      (f := fun _ ↦ 0) (hasDerivAt_const t 0) (hy₅ t)
-    simpa [x, x'] using hiff.mpr (by simp)
-  · apply WithLp.ofLp_injective 2
-    have hy0 : y₅ t₀ = 0 := by ext i; simp [y₅]
-    change st.V *ᵥ staircaseVec 0 0 0 0 (y₅ t₀) = 0
-    rw [hy0, staircaseVec_zero, mulVec_zero]
-  · have hmul0 : st.V *ᵥ staircaseVec 0 0 0 0 (y₅ t) = 0 := congr_arg WithLp.ofLp hxt
-    have hvec0 : staircaseVec (0 : Fin st.n₁ → 𝕜) (0 : Fin st.n₂ → 𝕜) (0 : Fin st.n₃ → 𝕜)
-        (0 : Fin st.n₄ → 𝕜) (y₅ t) = 0 := by
-      simpa [mulVec_mulVec, st.conjTranspose_mul_V] using congr_arg (st.Vᴴ *ᵥ ·) hmul0
-    have hy_t0 : y₅ t = 0 := (staircaseVec_eq_zero_iff.mp hvec0).2.2.2.2
-    have hval0 : y₅ t i₀ = 0 := congr_fun hy_t0 i₀
-    simp only [y₅, ↓reduceIte, RCLike.ofReal_eq_zero, sub_eq_zero] at hval0
-    exact ht hval0
-
-/-- **Exact characterization of regularity by forward IVP solution uniqueness**
-(`GudLMS21_arxiv.tex`, lines 258--259): `sys.IsRegular` holds iff for every `t₀ : ℝ` and source
-`f`, any two differentiable trajectories on `Set.Ici t₀` solving `E x' = (J - R) x + f` with
-matching initial state `x₁ t₀ = x₂ t₀` agree on `Set.Ici t₀`. -/
-theorem isRegular_iff_ivp_unique_on_Ici (sys : DHDAESystem I 𝕜) :
-    sys.IsRegular ↔
-      ∀ (t₀ : ℝ) (x₁ x₂ x₁' x₂' f : ℝ → EuclideanSpace 𝕜 I),
-        (∀ t ∈ Set.Ici t₀, HasDerivWithinAt x₁ (x₁' t) (Set.Ici t₀) t) →
-        (∀ t ∈ Set.Ici t₀, HasDerivWithinAt x₂ (x₂' t) (Set.Ici t₀) t) →
-        (∀ t ∈ Set.Ici t₀,
-          sys.E.toEuclideanLin (x₁' t) = (sys.J - sys.R).toEuclideanLin (x₁ t) + f t) →
-        (∀ t ∈ Set.Ici t₀,
-          sys.E.toEuclideanLin (x₂' t) = (sys.J - sys.R).toEuclideanLin (x₂ t) + f t) →
-        x₁ t₀ = x₂ t₀ →
-        ∀ t ∈ Set.Ici t₀, x₁ t = x₂ t := by
-  refine ⟨fun hreg t₀ x₁ x₂ x₁' x₂' f hx₁ hx₂ heq₁ heq₂ hinit ↦
-    sys.ivp_unique_on_Ici_of_isRegular hreg hx₁ hx₂ heq₁ heq₂ hinit, fun huniq ↦ ?_⟩
-  by_contra hnot
-  obtain ⟨x, x', hx, heq, hx0, hne⟩ := sys.exists_distinct_homogeneous_ivp_of_not_isRegular hnot 0
-  have h1 : x 1 = 0 := huniq 0 x (fun _ ↦ 0) x' (fun _ ↦ 0) (fun _ ↦ 0)
-    (fun t _ ↦ (hx t).hasDerivWithinAt) (fun t _ ↦ hasDerivWithinAt_const t (Set.Ici 0) 0)
-    (fun t _ ↦ by simpa using heq t) (fun _ _ ↦ by simp) hx0 1 (by norm_num)
-  exact hne 1 one_ne_zero h1
-
-/-- Homogeneous IVP uniqueness characterization of `sys.IsRegular` (`GudLMS21_arxiv.tex`,
-lines 258--259): `sys.IsRegular` holds iff the homogeneous IVP `E x' = (J - R) x`, `x(0) = 0` has
-only the zero trajectory on `[0, ∞)`. -/
-theorem isRegular_iff_homogeneous_ivp_unique_on_Ici (sys : DHDAESystem I 𝕜) :
-    sys.IsRegular ↔
-      ∀ (x x' : ℝ → EuclideanSpace 𝕜 I),
-        (∀ t, HasDerivAt x (x' t) t) →
-        (∀ t, sys.E.toEuclideanLin (x' t) = (sys.J - sys.R).toEuclideanLin (x t)) →
-        x 0 = 0 →
-        ∀ t ∈ Set.Ici (0 : ℝ), x t = 0 := by
-  refine ⟨fun hreg x x' hx heq hx0 ↦
-    sys.ivp_unique_of_isRegular (f := fun _ ↦ 0) hreg hx (fun t ↦ hasDerivAt_const t 0)
-      (fun t ↦ by simpa using heq t) (fun _ ↦ by simp) hx0, fun huniq ↦ ?_⟩
-  by_contra hnot
-  obtain ⟨x, x', hx, heq, hx0, hne⟩ := sys.exists_distinct_homogeneous_ivp_of_not_isRegular hnot 0
-  exact hne 1 one_ne_zero (huniq x x' hx heq hx0 1 (by norm_num))
-
-end RegularityAndIVP
-
-/-! ### 3. Differentiation index (`0`, `1`, `2`) classification -/
+end RCLikeEmbedding
 
 section DifferentiationIndex
 variable {I 𝕜 : Type*} [Fintype I] [DecidableEq I] [RCLike 𝕜]
 
-/-- Differentiation index (`0`, `1`, or `2`) of `sys` defined from its unitary staircase block
-dimensions. -/
-noncomputable def diffIndex (sys : DHDAESystem I 𝕜) : ℕ :=
-  let st := Classical.choice sys.exists_staircaseForm
-  if 0 < st.n₁ then 2 else if 0 < st.n₃ then 1 else 0
+private lemma isUnit_blockDiag2_iff {n₁ n₂ n : ℕ} {K : Type*} [Field K]
+    (hn : n₁ + n₂ = n) (A : Matrix (Fin n₁) (Fin n₁) K) (B : Matrix (Fin n₂) (Fin n₂) K) :
+    IsUnit (blockDiag2 hn hn A B) ↔ IsUnit A ∧ IsUnit B := by
+  refine ⟨fun h ↦ ?_, fun ⟨hA, hB⟩ ↦ isUnit_blockDiag2 hn hA hB⟩
+  rw [blockDiag2_def] at h
+  have hdet : IsUnit (Matrix.fromBlocks A (0 : Matrix (Fin n₁) (Fin n₂) K)
+      (0 : Matrix (Fin n₂) (Fin n₁) K) B).det := by
+    rwa [Matrix.isUnit_iff_isUnit_det, Matrix.det_reindex_self] at h
+  rw [Matrix.det_fromBlocks_zero₂₁, IsUnit.mul_iff] at hdet
+  exact ⟨(Matrix.isUnit_iff_isUnit_det A).mpr hdet.1,
+    (Matrix.isUnit_iff_isUnit_det B).mpr hdet.2⟩
+
+private lemma blockDiag2_inv_of_units {n₁ n₂ n : ℕ} {K : Type*} [Field K]
+    (hn : n₁ + n₂ = n) (uA : (Matrix (Fin n₁) (Fin n₁) K)ˣ)
+    (uB : (Matrix (Fin n₂) (Fin n₂) K)ˣ) :
+    (blockDiag2 hn hn (uA : Matrix (Fin n₁) (Fin n₁) K)
+      (uB : Matrix (Fin n₂) (Fin n₂) K))⁻¹ =
+      blockDiag2 hn hn (↑uA⁻¹ : Matrix (Fin n₁) (Fin n₁) K)
+        (↑uB⁻¹ : Matrix (Fin n₂) (Fin n₂) K) := by
+  refine Matrix.inv_eq_left_inv ?_
+  rw [blockDiag2_mul, ← Units.val_mul, ← Units.val_mul, inv_mul_cancel, inv_mul_cancel]
+  exact blockDiag2_one hn
+
+private lemma upperJordanBlock_zero_pow_eq_zero' {K : Type*} [Semiring K]
+    (r k : ℕ) (hk : r ≤ k) :
+    (upperJordanBlock r (0 : K)) ^ k = 0 := by
+  ext a b
+  rw [upperJordanBlock_pow_apply]
+  simp only [Matrix.zero_apply]
+  split_ifs with hab
+  · have hpos : 0 < k - ((b : ℕ) - a) := by omega
+    rw [zero_pow hpos.ne', mul_zero]
+  · rfl
+
+private lemma jordanNormalMatrix_zero_pow_eq_zero_of_le {p n : ℕ} {K : Type*} [Semiring K]
+    (r : Fin p → ℕ) (hsum : ∑ i, r i = n) (k : ℕ) (hk : ∀ i, r i ≤ k) :
+    (jordanNormalMatrix r (fun _ ↦ (0 : K)) hsum) ^ k = 0 := by
+  rw [jordanNormalMatrix_def, ← sigmaBlockDiag_pow, ← sigmaBlockDiag_zero r hsum]
+  congr 1; funext i
+  exact upperJordanBlock_zero_pow_eq_zero' (r i) k (hk i)
+
+private lemma jordanNormalMatrix_zero_pow_ne_zero {p n : ℕ} {K : Type*} [Field K]
+    (r : Fin p → ℕ) (hsum : ∑ i, r i = n) (i₀ : Fin p) (hi₀ : 0 < r i₀) :
+    (jordanNormalMatrix r (fun _ ↦ (0 : K)) hsum) ^ (r i₀ - 1) ≠ 0 := by
+  intro hzero
+  let a : Fin (r i₀) := ⟨0, hi₀⟩
+  let b : Fin (r i₀) := ⟨r i₀ - 1, Nat.sub_lt hi₀ Nat.one_pos⟩
+  have h0 := congr_fun (congr_fun hzero (Fin.cast hsum (finSigmaFinEquiv ⟨i₀, a⟩)))
+    (Fin.cast hsum (finSigmaFinEquiv ⟨i₀, b⟩))
+  rw [jordanNormalMatrix_def, ← sigmaBlockDiag_pow, sigmaBlockDiag_apply_same,
+    upperJordanBlock_pow_apply] at h0
+  have hab : (a : ℕ) ≤ b := Nat.zero_le _
+  have hsub : (b : ℕ) - a = r i₀ - 1 := by simp [a, b]
+  simp only [hab, ↓reduceIte, hsub, Nat.sub_self, pow_zero, mul_one, Nat.choose_self,
+    Nat.cast_one, Matrix.zero_apply] at h0
+  exact one_ne_zero h0
+
+private theorem drazinIndex_of_weierstrassCanonicalForm {n : ℕ} {K : Type*} [Field K]
+    {E A : Matrix (Fin n) (Fin n) K}
+    {nf nσ pf pσ : ℕ} {rf : Fin pf → ℕ} {μf : Fin pf → K} {rσ : Fin pσ → ℕ}
+    {hsum_f : ∑ i, rf i = nf} {hsum_σ : ∑ i, rσ i = nσ} {hdim : nf + nσ = n}
+    {P Q : Matrix (Fin n) (Fin n) K}
+    (hrσ : ∀ i, 0 < rσ i) (hP : IsUnit P) (hQ : IsUnit Q)
+    (hE : P * E * Q = blockDiag2 hdim hdim (1 : Matrix (Fin nf) (Fin nf) K)
+      (jordanNormalMatrix rσ (fun _ ↦ 0) hsum_σ))
+    (hA : P * A * Q = blockDiag2 hdim hdim (jordanNormalMatrix rf μf hsum_f)
+      (1 : Matrix (Fin nσ) (Fin nσ) K))
+    {lam : K} (hL : IsUnit (lam • E - A)) :
+    drazinIndex ((lam • E - A)⁻¹ * E) = Finset.univ.sup rσ := by
+  rcases hP with ⟨uP, rfl⟩
+  rcases hQ with ⟨uQ, rfl⟩
+  rcases hL with ⟨uL, huL⟩
+  have hL_inv : (lam • E - A)⁻¹ = (↑uL⁻¹ : Matrix (Fin n) (Fin n) K) := by
+    rw [← huL]
+    exact Matrix.inv_eq_left_inv uL.inv_mul
+  rw [hL_inv]
+  let Jf := jordanNormalMatrix rf μf hsum_f
+  let Jσ := jordanNormalMatrix rσ (fun _ ↦ (0 : K)) hsum_σ
+  let B₁ : Matrix (Fin nf) (Fin nf) K := lam • 1 - Jf
+  let B₂ : Matrix (Fin nσ) (Fin nσ) K := lam • Jσ - 1
+  have hPLQ : (uP : Matrix (Fin n) (Fin n) K) * (uL : Matrix (Fin n) (Fin n) K) *
+      (uQ : Matrix (Fin n) (Fin n) K) = blockDiag2 hdim hdim B₁ B₂ := by
+    calc (uP : Matrix (Fin n) (Fin n) K) * (uL : Matrix (Fin n) (Fin n) K) *
+          (uQ : Matrix (Fin n) (Fin n) K)
+        = (uP : Matrix (Fin n) (Fin n) K) * (lam • E - A) *
+            (uQ : Matrix (Fin n) (Fin n) K) := by rw [← huL]
+      _ = lam • ((uP : Matrix (Fin n) (Fin n) K) * E * (uQ : Matrix (Fin n) (Fin n) K)) -
+            (uP : Matrix (Fin n) (Fin n) K) * A * (uQ : Matrix (Fin n) (Fin n) K) := by
+          simp [Matrix.mul_sub, Matrix.sub_mul]
+      _ = blockDiag2 hdim hdim B₁ B₂ := by
+          rw [hE, hA, Matrix.blockDiag2_smul, Matrix.blockDiag2_sub]
+  have hB12 : IsUnit B₁ ∧ IsUnit B₂ := by
+    rw [← isUnit_blockDiag2_iff hdim, ← hPLQ]
+    exact (uP.isUnit.mul uL.isUnit).mul uQ.isUnit
+  rcases hB12.1 with ⟨uB₁, huB₁⟩
+  rcases hB12.2 with ⟨uB₂, huB₂⟩
+  have hM_conj : (↑uL⁻¹ : Matrix (Fin n) (Fin n) K) * E =
+      (uQ : Matrix (Fin n) (Fin n) K) *
+        blockDiag2 hdim hdim (↑uB₁⁻¹ : Matrix (Fin nf) (Fin nf) K)
+          ((↑uB₂⁻¹ : Matrix (Fin nσ) (Fin nσ) K) * Jσ) *
+        (↑uQ⁻¹ : Matrix (Fin n) (Fin n) K) := by
+    have hinv : (↑uQ⁻¹ : Matrix (Fin n) (Fin n) K) * (↑uL⁻¹ : Matrix (Fin n) (Fin n) K) *
+        (↑uP⁻¹ : Matrix (Fin n) (Fin n) K) =
+        blockDiag2 hdim hdim (↑uB₁⁻¹ : Matrix (Fin nf) (Fin nf) K)
+          (↑uB₂⁻¹ : Matrix (Fin nσ) (Fin nσ) K) := by
+      calc (↑uQ⁻¹ : Matrix (Fin n) (Fin n) K) * (↑uL⁻¹ : Matrix (Fin n) (Fin n) K) *
+            (↑uP⁻¹ : Matrix (Fin n) (Fin n) K)
+          = (blockDiag2 hdim hdim (uB₁ : Matrix (Fin nf) (Fin nf) K)
+              (uB₂ : Matrix (Fin nσ) (Fin nσ) K))⁻¹ := by
+            refine (Matrix.inv_eq_left_inv ?_).symm
+            rw [huB₁, huB₂, ← hPLQ]
+            simp only [← Units.val_mul]
+            norm_cast
+            simp [mul_assoc]
+        _ = blockDiag2 hdim hdim (↑uB₁⁻¹ : Matrix (Fin nf) (Fin nf) K)
+              (↑uB₂⁻¹ : Matrix (Fin nσ) (Fin nσ) K) := blockDiag2_inv_of_units hdim uB₁ uB₂
+    calc (↑uL⁻¹ : Matrix (Fin n) (Fin n) K) * E
+        = (uQ : Matrix (Fin n) (Fin n) K) *
+            ((↑uQ⁻¹ : Matrix (Fin n) (Fin n) K) * (↑uL⁻¹ : Matrix (Fin n) (Fin n) K) *
+              (↑uP⁻¹ : Matrix (Fin n) (Fin n) K) *
+              ((uP : Matrix (Fin n) (Fin n) K) * E * (uQ : Matrix (Fin n) (Fin n) K))) *
+            (↑uQ⁻¹ : Matrix (Fin n) (Fin n) K) := by
+          have hq : (uQ : Matrix (Fin n) (Fin n) K) * (↑uQ⁻¹ : Matrix (Fin n) (Fin n) K) = 1 :=
+            uQ.val_inv
+          have hp : (↑uP⁻¹ : Matrix (Fin n) (Fin n) K) * (uP : Matrix (Fin n) (Fin n) K) = 1 :=
+            uP.inv_val
+          calc (↑uL⁻¹ : Matrix (Fin n) (Fin n) K) * E
+              = 1 * (↑uL⁻¹ : Matrix (Fin n) (Fin n) K) * (1 * (E * 1)) := by simp
+            _ = ((uQ : Matrix (Fin n) (Fin n) K) * (↑uQ⁻¹ : Matrix (Fin n) (Fin n) K)) *
+                  (↑uL⁻¹ : Matrix (Fin n) (Fin n) K) *
+                  (((↑uP⁻¹ : Matrix (Fin n) (Fin n) K) * (uP : Matrix (Fin n) (Fin n) K)) *
+                    (E * ((uQ : Matrix (Fin n) (Fin n) K) *
+                      (↑uQ⁻¹ : Matrix (Fin n) (Fin n) K)))) := by rw [hq, hp]
+            _ = _ := by simp only [Matrix.mul_assoc]
+      _ = _ := by
+          rw [hinv, hE, blockDiag2_mul, Matrix.mul_one]
+  let k := Finset.univ.sup rσ
+  have hcomm : Commute (↑uB₂⁻¹ : Matrix (Fin nσ) (Fin nσ) K) Jσ := by
+    have hc : Commute (uB₂ : Matrix (Fin nσ) (Fin nσ) K) Jσ := by
+      rw [huB₂]
+      refine Commute.sub_left ?_ (Commute.one_left Jσ)
+      exact (Commute.refl Jσ).smul_left lam
+    exact hc.units_inv_left
+  let N : Matrix (Fin nσ) (Fin nσ) K := (↑uB₂⁻¹ : Matrix (Fin nσ) (Fin nσ) K) * Jσ
+  by_cases hpσ : pσ = 0
+  · subst hpσ
+    have hk0 : k = 0 := by simp [k]
+    have hnσ0 : nσ = 0 := by simp [← hsum_σ]
+    rw [show Finset.univ.sup rσ = 0 from hk0, drazinIndex_eq_zero_iff_isUnit_of_field, hM_conj]
+    refine (uQ.isUnit.mul (isUnit_blockDiag2 hdim uB₁⁻¹.isUnit ?_)).mul uQ⁻¹.isUnit
+    subst hnσ0
+    exact isUnit_of_subsingleton _
+  · have hne : Nonempty (Fin pσ) := ⟨⟨0, Nat.pos_of_ne_zero hpσ⟩⟩
+    obtain ⟨i₀, _, hi₀⟩ := Finset.exists_mem_eq_sup Finset.univ Finset.univ_nonempty rσ
+    have hk_pos : 1 ≤ k := by change 1 ≤ Finset.univ.sup rσ; rw [hi₀]; exact hrσ i₀
+    have hN_pow : N ^ k = 0 := by
+      rw [show N ^ k = (↑uB₂⁻¹ : Matrix (Fin nσ) (Fin nσ) K) ^ k * Jσ ^ k from hcomm.mul_pow k]
+      rw [jordanNormalMatrix_zero_pow_eq_zero_of_le rσ hsum_σ k
+        (fun i ↦ Finset.le_sup (Finset.mem_univ i)), Matrix.mul_zero]
+    have hN_pred : N ^ (k - 1) ≠ 0 := by
+      rw [show N ^ (k - 1) = (↑uB₂⁻¹ : Matrix (Fin nσ) (Fin nσ) K) ^ (k - 1) * Jσ ^ (k - 1)
+        from hcomm.mul_pow (k - 1)]
+      intro h0
+      have hJ0 : Jσ ^ (k - 1) = 0 := by
+        calc Jσ ^ (k - 1)
+            = ((↑(uB₂ ^ (k - 1) * (uB₂ ^ (k - 1))⁻¹) : Matrix (Fin nσ) (Fin nσ) K)) *
+                Jσ ^ (k - 1) := by
+              rw [mul_inv_cancel, Units.val_one, Matrix.one_mul]
+          _ = (uB₂ : Matrix (Fin nσ) (Fin nσ) K) ^ (k - 1) *
+                ((↑uB₂⁻¹ : Matrix (Fin nσ) (Fin nσ) K) ^ (k - 1) * Jσ ^ (k - 1)) := by
+              rw [Units.val_mul, Units.val_pow_eq_pow_val, ← inv_pow, Units.val_pow_eq_pow_val,
+                Matrix.mul_assoc]
+          _ = 0 := by rw [h0, Matrix.mul_zero]
+      change Jσ ^ (Finset.univ.sup rσ - 1) = 0 at hJ0
+      rw [hi₀] at hJ0
+      exact jordanNormalMatrix_zero_pow_ne_zero rσ hsum_σ i₀ (hrσ i₀) hJ0
+    have hM_core : (↑uL⁻¹ : Matrix (Fin n) (Fin n) K) * E =
+        (uQ : Matrix (Fin n) (Fin n) K) *
+          (fromBlocks (↑uB₁⁻¹ : Matrix (Fin nf) (Fin nf) K) 0 0 N).reindex
+            (finSumFinEquiv.trans (finCongr hdim)) (finSumFinEquiv.trans (finCongr hdim)) *
+          (↑uQ⁻¹ : Matrix (Fin n) (Fin n) K) := by
+      simpa only [blockDiag2_def] using hM_conj
+    exact drazinIndex_of_coreNilpotent (finSumFinEquiv.trans (finCongr hdim)) uQ uB₁⁻¹ hk_pos
+      hN_pow hN_pred hM_core
+
+private lemma drazinIndex_map_injective {n : Type*} [Fintype n] [DecidableEq n]
+    {K L : Type*} [Field K] [Field L] (φ : K →+* L) (A : Matrix n n K) :
+    drazinIndex (A.map φ) = drazinIndex A := by
+  let Φ := RingHom.mapMatrix (m := n) φ
+  by_cases hu : IsUnit A
+  · rw [(drazinIndex_eq_zero_iff_isUnit_of_field A).mpr hu,
+      (drazinIndex_eq_zero_iff_isUnit_of_field (A.map φ)).mpr (hu.map Φ)]
+  · obtain ⟨r, s, e, U, C, N, hk_pos, hN_pow, hN_pred, hA, -⟩ :=
+      exists_coreNilpotent_decomposition_of_not_isUnit hu
+    let U' : (Matrix n n L)ˣ := Units.map Φ.toMonoidHom U
+    let C' : (Matrix (Fin r) (Fin r) L)ˣ := Units.map (RingHom.mapMatrix φ).toMonoidHom C
+    have hN'_pow : (N.map φ) ^ drazinIndex A = 0 := by
+      change (RingHom.mapMatrix φ N) ^ drazinIndex A = 0
+      rw [← map_pow, hN_pow, map_zero]
+    have hN'_pred : (N.map φ) ^ (drazinIndex A - 1) ≠ 0 := by
+      change (RingHom.mapMatrix φ N) ^ (drazinIndex A - 1) ≠ 0
+      rw [← map_pow]
+      intro h0
+      apply hN_pred
+      ext i j
+      have hij := congr_fun (congr_fun h0 i) j
+      simpa using φ.injective (by simpa using hij)
+    have hA' : A.map φ = (U' : Matrix n n L) *
+        (fromBlocks (C' : Matrix (Fin r) (Fin r) L) 0 0 (N.map φ)).reindex e e *
+        (↑U'⁻¹ : Matrix n n L) := by
+      have hC' : (C' : Matrix (Fin r) (Fin r) L) = (C : Matrix (Fin r) (Fin r) K).map φ := rfl
+      have hU' : (U' : Matrix n n L) = Φ U := rfl
+      have hU'inv : (↑U'⁻¹ : Matrix n n L) = Φ ↑U⁻¹ := rfl
+      have hfb : (fromBlocks (C' : Matrix (Fin r) (Fin r) L) (0 : Matrix (Fin r) (Fin s) L)
+          (0 : Matrix (Fin s) (Fin r) L) (N.map φ)).reindex e e =
+          Φ ((fromBlocks C.val 0 0 N).reindex e e) := by
+        ext i j
+        simp only [reindex_apply, submatrix_apply, Φ, RingHom.mapMatrix_apply, map_apply, hC']
+        rcases e.symm i with i₁ | i₂ <;> rcases e.symm j with j₁ | j₂ <;> simp
+      rw [hU', hU'inv, hfb, ← map_mul, ← map_mul, ← hA]; rfl
+    exact drazinIndex_of_coreNilpotent e U' C' hk_pos hN'_pow hN'_pred hA'
+
+private def unitaryConjEquiv {m n : Type*} [Fintype m] [DecidableEq m]
+    [Fintype n] [DecidableEq n] {K : Type*} [RCLike K]
+    (V : Matrix m n K) (h1 : Vᴴ * V = 1) (h2 : V * Vᴴ = 1) :
+    Matrix n n K ≃+* Matrix m m K where
+  toFun A := V * A * Vᴴ
+  invFun B := Vᴴ * B * V
+  left_inv A := by
+    calc Vᴴ * (V * A * Vᴴ) * V
+        = (Vᴴ * V) * A * (Vᴴ * V) := by simp only [Matrix.mul_assoc]
+      _ = A := by rw [h1, Matrix.one_mul, Matrix.mul_one]
+  right_inv B := by
+    calc V * (Vᴴ * B * V) * Vᴴ
+        = (V * Vᴴ) * B * (V * Vᴴ) := by simp only [Matrix.mul_assoc]
+      _ = B := by rw [h2, Matrix.one_mul, Matrix.mul_one]
+  map_mul' A B := by
+    calc V * (A * B) * Vᴴ
+        = V * (A * (1 * B)) * Vᴴ := by rw [Matrix.one_mul]
+      _ = V * (A * ((Vᴴ * V) * B)) * Vᴴ := by rw [h1]
+      _ = (V * A * Vᴴ) * (V * B * Vᴴ) := by simp only [Matrix.mul_assoc]
+  map_add' A B := by rw [Matrix.mul_add, Matrix.add_mul]
+
+private def ofLinearFun {n : Type*} [DecidableEq n] {K : Type*} [CommRing K]
+    (f : (n → K) →ₗ[K] (n → K)) : Matrix n n K :=
+  Matrix.of fun i j ↦ f (Pi.single j 1) i
+
+private lemma ofLinearFun_mulVec {n : Type*} [Fintype n] [DecidableEq n] {K : Type*} [CommRing K]
+    (f : (n → K) →ₗ[K] (n → K)) (v : n → K) :
+    ofLinearFun f *ᵥ v = f v := by
+  ext i
+  calc (ofLinearFun f *ᵥ v) i
+      = ∑ j : n, f (Pi.single j 1) i * v j := rfl
+    _ = ∑ j : n, (v j • f (Pi.single j 1)) i :=
+        Finset.sum_congr rfl fun j _ ↦ by simp [mul_comm]
+    _ = (∑ j : n, f (v j • Pi.single j 1)) i := by
+        rw [Finset.sum_apply]
+        exact Finset.sum_congr rfl fun j _ ↦ (congr_fun (map_smul f (v j) _) i).symm
+    _ = f (∑ j : n, v j • Pi.single j (1 : K)) i := by rw [← map_sum]
+    _ = f v i := by rw [← pi_eq_sum_univ' v]
+
+private lemma eq_of_mulVec_eq {n : Type*} [Fintype n] {K : Type*} [CommRing K]
+    {A B : Matrix n n K} (h : ∀ v : n → K, A *ᵥ v = B *ᵥ v) : A = B := by
+  classical
+  ext i j
+  have hij := congr_fun (h (Pi.single j 1)) i
+  simpa [Matrix.mulVec_single] using hij
+
+private lemma isRegularSquarePencil_of_isUnit_pencil (sys : DHDAESystem I 𝕜)
+    {lam : 𝕜} (hlam : IsUnit (sys.pencil lam)) :
+    let e := (Fintype.equivFin I).symm
+    let φ := rcLikeToComplex 𝕜
+    IsRegularSquarePencil ((sys.E.submatrix e e).map φ)
+      (((sys.J - sys.R).submatrix e e).map φ) := by
+  dsimp only
+  rw [Matrix.isRegularSquarePencil_iff]
+  intro hzero
+  let e := (Fintype.equivFin I).symm
+  let φ := rcLikeToComplex 𝕜
+  let Eℂ := (sys.E.submatrix e e).map φ
+  let Aℂ := ((sys.J - sys.R).submatrix e e).map φ
+  let ev : ℂ[X] →+* ℂ := Polynomial.evalRingHom (φ lam)
+  have hdet0 : ((Polynomial.X : ℂ[X]) • Eℂ.map Polynomial.C - Aℂ.map Polynomial.C).det = 0 :=
+    hzero
+  have heval : (ev.mapMatrix
+      ((Polynomial.X : ℂ[X]) • Eℂ.map Polynomial.C - Aℂ.map Polynomial.C)).det = 0 := by
+    rw [← RingHom.map_det ev _, hdet0, map_zero]
+  have hmat : ev.mapMatrix
+      ((Polynomial.X : ℂ[X]) • Eℂ.map Polynomial.C - Aℂ.map Polynomial.C) =
+      ((sys.pencil lam).submatrix e e).map φ := by
+    ext i j
+    simp only [ev, Eℂ, Aℂ, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.sub_apply,
+      Matrix.smul_apply, smul_eq_mul, Polynomial.coe_evalRingHom, Polynomial.eval_sub,
+      Polynomial.eval_mul, Polynomial.eval_X, Polynomial.eval_C, Matrix.submatrix_apply,
+      DHDAESystem.pencil_apply, map_sub, map_mul]
+  rw [hmat] at heval
+  have hu : IsUnit (((sys.pencil lam).submatrix e e).map φ) := by
+    have hsub : IsUnit ((sys.pencil lam).submatrix e e) := by
+      rw [Matrix.isUnit_iff_isUnit_det] at hlam ⊢
+      simpa using hlam
+    exact hsub.map (RingHom.mapMatrix φ)
+  exact ((Matrix.isUnit_iff_isUnit_det _).mp hu).ne_zero heval
+
+private lemma isRegularSquarePencil_iff_isRegular (sys : DHDAESystem I 𝕜) :
+    let e := (Fintype.equivFin I).symm
+    let φ := rcLikeToComplex 𝕜
+    IsRegularSquarePencil ((sys.E.submatrix e e).map φ)
+      (((sys.J - sys.R).submatrix e e).map φ) ↔ sys.IsRegular := by
+  intro e φ
+  refine ⟨fun hregℂ ↦ ?_, fun hreg ↦ ?_⟩
+  · rw [sys.isRegular_iff_ker_eq_bot]
+    intro x hE hJ hR
+    let Eℂ := (sys.E.submatrix e e).map φ
+    let Aℂ := ((sys.J - sys.R).submatrix e e).map φ
+    let y : Fin (Fintype.card I) → ℂ[X] := fun i ↦ Polynomial.C (φ (x (e i)))
+    have hy : ((Polynomial.X : ℂ[X]) • Eℂ.map Polynomial.C - Aℂ.map Polynomial.C) *ᵥ y = 0 := by
+      rw [sub_mulVec, smul_mulVec]
+      have hEy : (Eℂ.map Polynomial.C) *ᵥ y = 0 := by
+        funext i
+        have hxi := congr_arg (fun z ↦ Polynomial.C (φ z)) (congr_fun hE (e i))
+        simp only [Matrix.mulVec, dotProduct] at hxi
+        rw [← e.sum_comp] at hxi
+        simpa [Matrix.mulVec, dotProduct, Eℂ, y, map_sum, map_mul] using hxi
+      have hAy : (Aℂ.map Polynomial.C) *ᵥ y = 0 := by
+        funext i
+        have hJR : (sys.J - sys.R) *ᵥ x = 0 := by rw [sub_mulVec, hJ, hR, sub_self]
+        have hxi := congr_arg (fun z ↦ Polynomial.C (φ z)) (congr_fun hJR (e i))
+        simp only [Matrix.mulVec, dotProduct] at hxi
+        rw [← e.sum_comp] at hxi
+        simpa [Matrix.mulVec, dotProduct, Aℂ, y, map_sum, map_mul] using hxi
+      rw [hEy, hAy, smul_zero, sub_self]
+    have hy0 :=
+      Matrix.eq_zero_of_mulVec_eq_zero ((Matrix.isRegularSquarePencil_iff _ _).mp hregℂ) hy
+    ext k
+    have hyk := congr_fun hy0 (e.symm k)
+    simp only [y, Pi.zero_apply, Equiv.apply_symm_apply, map_eq_zero] at hyk
+    exact hyk
+  · obtain ⟨lam, hlam⟩ := sys.isRegular_iff.mp hreg
+    exact isRegularSquarePencil_of_isUnit_pencil sys hlam
+
+private structure WeierstrassFormWitness {n : ℕ} (E A : Matrix (Fin n) (Fin n) ℂ) where
+  nf : ℕ
+  nσ : ℕ
+  pf : ℕ
+  pσ : ℕ
+  rf : Fin pf → ℕ
+  μf : Fin pf → ℂ
+  rσ : Fin pσ → ℕ
+  hsum_f : ∑ i, rf i = nf
+  hsum_σ : ∑ i, rσ i = nσ
+  hdim : nf + nσ = n
+  P : Matrix (Fin n) (Fin n) ℂ
+  Q : Matrix (Fin n) (Fin n) ℂ
+  hrf : ∀ i, 0 < rf i
+  hrσ : ∀ i, 0 < rσ i
+  hP : IsUnit P
+  hQ : IsUnit Q
+  hE : P * E * Q = blockDiag2 hdim hdim (1 : Matrix (Fin nf) (Fin nf) ℂ)
+    (jordanNormalMatrix rσ (fun _ ↦ 0) hsum_σ)
+  hA : P * A * Q = blockDiag2 hdim hdim (jordanNormalMatrix rf μf hsum_f)
+    (1 : Matrix (Fin nσ) (Fin nσ) ℂ)
+
+private lemma exists_weierstrassFormWitness {n : ℕ} (E A : Matrix (Fin n) (Fin n) ℂ)
+    (hreg : IsRegularSquarePencil E A) : Nonempty (WeierstrassFormWitness E A) := by
+  obtain ⟨nf, nσ, pf, pσ, rf, μf, rσ, hsum_f, hsum_σ, hdim, P, Q, hrf, hrσ, hP, hQ, hE, hA⟩ :=
+    Matrix.exists_weierstrassCanonicalForm E A hreg
+  exact ⟨⟨nf, nσ, pf, pσ, rf, μf, rσ, hsum_f, hsum_σ, hdim, P, Q, hrf, hrσ, hP, hQ, hE, hA⟩⟩
+
+/-- Size of the largest Jordan block associated with the eigenvalue `∞` in a Weierstrass
+canonical form of a regular complex square pencil `(E, A)`. -/
+noncomputable def weierstrassInfIndex {n : ℕ} (E A : Matrix (Fin n) (Fin n) ℂ)
+    (hreg : IsRegularSquarePencil E A) : ℕ :=
+  Finset.univ.sup (Classical.choice (exists_weierstrassFormWitness E A hreg)).rσ
+
+/-- **Differentiation index** of `sys : DHDAESystem I 𝕜` (`glms.tex`, lines 242--248): for a
+regular pencil `λ E - (J - R)`, the size of the largest Jordan block associated with the eigenvalue
+`∞` in its Weierstrass canonical form (embedded into `ℂ` and reindexed to `Fin (Fintype.card I)`);
+for an irregular pencil (`n₅ > 0`), `⊤`. -/
+noncomputable def diffIndex (sys : DHDAESystem I 𝕜) : WithTop ℕ := by
+  classical
+  let e := (Fintype.equivFin I).symm
+  let φ := rcLikeToComplex 𝕜
+  let Eℂ := (sys.E.submatrix e e).map φ
+  let Aℂ := ((sys.J - sys.R).submatrix e e).map φ
+  exact if hreg : IsRegularSquarePencil Eℂ Aℂ then
+    ((weierstrassInfIndex Eℂ Aℂ hreg : ℕ) : WithTop ℕ) else ⊤
 
 /-- Definitional formula for `DHDAESystem.diffIndex`. -/
 theorem diffIndex_def (sys : DHDAESystem I 𝕜) :
     sys.diffIndex =
-      let st := Classical.choice sys.exists_staircaseForm
-      if 0 < st.n₁ then 2 else if 0 < st.n₃ then 1 else 0 := by rfl
+      let e := (Fintype.equivFin I).symm
+      let φ := rcLikeToComplex 𝕜
+      let Eℂ := (sys.E.submatrix e e).map φ
+      let Aℂ := ((sys.J - sys.R).submatrix e e).map φ
+      @dite (WithTop ℕ) (IsRegularSquarePencil Eℂ Aℂ) (Classical.propDecidable _)
+        (fun hreg ↦ ((weierstrassInfIndex Eℂ Aℂ hreg : ℕ) : WithTop ℕ)) (fun _ ↦ ⊤) := by
+  rfl
+
+/-- `sys.diffIndex = ⊤` iff `¬ sys.IsRegular`. -/
+theorem diffIndex_eq_top_iff_not_isRegular (sys : DHDAESystem I 𝕜) :
+    sys.diffIndex = ⊤ ↔ ¬ sys.IsRegular := by
+  classical
+  let e := (Fintype.equivFin I).symm
+  let φ := rcLikeToComplex 𝕜
+  let Eℂ := (sys.E.submatrix e e).map φ
+  let Aℂ := ((sys.J - sys.R).submatrix e e).map φ
+  have hiff : IsRegularSquarePencil Eℂ Aℂ ↔ sys.IsRegular :=
+    sys.isRegularSquarePencil_iff_isRegular
+  change (if hreg : IsRegularSquarePencil Eℂ Aℂ then
+    ((weierstrassInfIndex Eℂ Aℂ hreg : ℕ) : WithTop ℕ) else ⊤) = ⊤ ↔ ¬ sys.IsRegular
+  rw [← hiff]
+  split_ifs with hreg <;> simp [hreg]
+
+/-- `sys.diffIndex ≠ ⊤` iff `sys.IsRegular`. -/
+theorem diffIndex_ne_top_iff_isRegular (sys : DHDAESystem I 𝕜) :
+    sys.diffIndex ≠ ⊤ ↔ sys.IsRegular := by
+  rw [ne_eq, sys.diffIndex_eq_top_iff_not_isRegular, not_not]
+
+private lemma drazinIndex_pencil_inv_mul_complex (sys : DHDAESystem I 𝕜) {lam : 𝕜}
+    (hlam : IsUnit (sys.pencil lam)) :
+    let e := (Fintype.equivFin I).symm
+    let φ := rcLikeToComplex 𝕜
+    let Eℂ := (sys.E.submatrix e e).map φ
+    let Aℂ := ((sys.J - sys.R).submatrix e e).map φ
+    drazinIndex ((φ lam • Eℂ - Aℂ)⁻¹ * Eℂ) = drazinIndex ((sys.pencil lam)⁻¹ * sys.E) := by
+  intro e φ Eℂ Aℂ
+  let Ψ : Matrix I I 𝕜 →+* Matrix (Fin (Fintype.card I)) (Fin (Fintype.card I)) ℂ :=
+    (RingHom.mapMatrix φ).comp (Matrix.reindexRingEquiv 𝕜 e.symm).toRingHom
+  have hΨ_apply : ∀ M : Matrix I I 𝕜, Ψ M = (M.submatrix e e).map φ := fun M ↦ by
+    ext i j; simp [Ψ]
+  have hmat1 : φ lam • Eℂ - Aℂ = Ψ (sys.pencil lam) := by
+    rw [hΨ_apply]
+    ext i j; simp [Eℂ, Aℂ, DHDAESystem.pencil_def, map_sub, map_mul]
+  rcases hlam with ⟨uL, huL⟩
+  have hL_inv : (sys.pencil lam)⁻¹ = ↑uL⁻¹ := by
+    rw [← huL]; exact Matrix.inv_eq_left_inv uL.inv_mul
+  have hinv1 : (φ lam • Eℂ - Aℂ)⁻¹ = Ψ ↑uL⁻¹ := by
+    rw [hmat1, ← huL]
+    refine Matrix.inv_eq_left_inv ?_
+    change Ψ ↑uL⁻¹ * Ψ ↑uL = 1
+    rw [← map_mul, ← Units.val_mul, inv_mul_cancel, Units.val_one, map_one]
+  have hEℂ : Eℂ = Ψ sys.E := (hΨ_apply sys.E).symm
+  rw [hinv1, hEℂ, ← map_mul, ← hL_inv, hΨ_apply, drazinIndex_map_injective,
+    drazinIndex_submatrix_equiv]
+
+/-- **Drazin-index characterization**: for any `lam : 𝕜` with `IsUnit (sys.pencil lam)`,
+`sys.diffIndex` equals the Drazin index of `(sys.pencil lam)⁻¹ * sys.E`. -/
+theorem diffIndex_eq_drazinIndex (sys : DHDAESystem I 𝕜)
+    {lam : 𝕜} (hlam : IsUnit (sys.pencil lam)) :
+    sys.diffIndex = (drazinIndex ((sys.pencil lam)⁻¹ * sys.E) : ℕ) := by
+  classical
+  let e := (Fintype.equivFin I).symm
+  let φ := rcLikeToComplex 𝕜
+  let Eℂ := (sys.E.submatrix e e).map φ
+  let Aℂ := ((sys.J - sys.R).submatrix e e).map φ
+  have hreg : IsRegularSquarePencil Eℂ Aℂ :=
+    isRegularSquarePencil_of_isUnit_pencil sys hlam
+  have hdiff : sys.diffIndex = ((weierstrassInfIndex Eℂ Aℂ hreg : ℕ) : WithTop ℕ) := by
+    change (if h : IsRegularSquarePencil Eℂ Aℂ then
+      ((weierstrassInfIndex Eℂ Aℂ h : ℕ) : WithTop ℕ) else ⊤) = _
+    split_ifs; rfl
+  rw [hdiff]
+  congr 1
+  have hlamℂ : IsUnit (φ lam • Eℂ - Aℂ) := by
+    have hmat : φ lam • Eℂ - Aℂ = ((sys.pencil lam).submatrix e e).map φ := by
+      ext i j; simp [Eℂ, Aℂ, DHDAESystem.pencil_def, map_sub, map_mul]
+    rw [hmat]
+    have hsub : IsUnit ((sys.pencil lam).submatrix e e) := by
+      rw [Matrix.isUnit_iff_isUnit_det] at hlam ⊢
+      simpa using hlam
+    exact hsub.map (RingHom.mapMatrix φ)
+  have hweier : weierstrassInfIndex Eℂ Aℂ hreg =
+      drazinIndex ((φ lam • Eℂ - Aℂ)⁻¹ * Eℂ) := by
+    let w := Classical.choice (exists_weierstrassFormWitness Eℂ Aℂ hreg)
+    exact (drazinIndex_of_weierstrassCanonicalForm w.hrσ w.hP w.hQ w.hE w.hA hlamℂ).symm
+  rw [hweier, drazinIndex_pencil_inv_mul_complex sys hlam]
+
+/-- **Invariance of the largest Jordan block at `∞`**: for any Weierstrass canonical form of the
+complexified reindexed pencil `(Eℂ, Aℂ)` of a regular system `sys`, `sys.diffIndex` equals
+`Finset.univ.sup rσ`. -/
+theorem diffIndex_eq_sup_of_weierstrassCanonicalForm (sys : DHDAESystem I 𝕜) (hreg : sys.IsRegular)
+    {nf nσ pf pσ : ℕ} {rf : Fin pf → ℕ} {μf : Fin pf → ℂ} {rσ : Fin pσ → ℕ}
+    {hsum_f : ∑ i, rf i = nf} {hsum_σ : ∑ i, rσ i = nσ}
+    {hdim : nf + nσ = Fintype.card I}
+    {P Q : Matrix (Fin (Fintype.card I)) (Fin (Fintype.card I)) ℂ}
+    (hrσ : ∀ i, 0 < rσ i) (hP : IsUnit P) (hQ : IsUnit Q)
+    (hE : P * ((sys.E.submatrix (Fintype.equivFin I).symm (Fintype.equivFin I).symm).map
+        (rcLikeToComplex 𝕜)) * Q =
+      blockDiag2 hdim hdim (1 : Matrix (Fin nf) (Fin nf) ℂ)
+        (jordanNormalMatrix rσ (fun _ ↦ 0) hsum_σ))
+    (hA : P * (((sys.J - sys.R).submatrix (Fintype.equivFin I).symm
+        (Fintype.equivFin I).symm).map (rcLikeToComplex 𝕜)) * Q =
+      blockDiag2 hdim hdim (jordanNormalMatrix rf μf hsum_f)
+        (1 : Matrix (Fin nσ) (Fin nσ) ℂ)) :
+    sys.diffIndex = (Finset.univ.sup rσ : ℕ) := by
+  have h1 : IsUnit (sys.pencil (1 : 𝕜)) := sys.isUnit_pencil_of_isRegular hreg (by simp)
+  rw [sys.diffIndex_eq_drazinIndex h1]
+  congr 1
+  let e := (Fintype.equivFin I).symm
+  let φ := rcLikeToComplex 𝕜
+  let Eℂ := (sys.E.submatrix e e).map φ
+  let Aℂ := ((sys.J - sys.R).submatrix e e).map φ
+  have h1ℂ : IsUnit (φ 1 • Eℂ - Aℂ) := by
+    have hmat : φ 1 • Eℂ - Aℂ = ((sys.pencil 1).submatrix e e).map φ := by
+      ext i j; simp [Eℂ, Aℂ, DHDAESystem.pencil_def, map_sub]
+    rw [hmat]
+    have hsub : IsUnit ((sys.pencil (1 : 𝕜)).submatrix e e) := by
+      rw [Matrix.isUnit_iff_isUnit_det] at h1 ⊢
+      simpa using h1
+    exact hsub.map (RingHom.mapMatrix φ)
+  have hweier := drazinIndex_of_weierstrassCanonicalForm hrσ hP hQ hE hA h1ℂ
+  rw [← hweier, drazinIndex_pencil_inv_mul_complex sys h1]
+
+private theorem drazinIndex_staircase (sys : DHDAESystem I 𝕜)
+    (st : sys.StaircaseForm) (hn₅ : st.n₅ = 0) :
+    drazinIndex ((sys.pencil 1)⁻¹ * sys.E) =
+      if 0 < st.n₁ then 2 else if 0 < st.n₃ then 1 else 0 := by
+  have hreg : sys.IsRegular := st.isRegular_iff_n₅_eq_zero.mpr hn₅
+  obtain ⟨uL, huL⟩ := sys.isUnit_pencil_of_isRegular hreg (by simp : (0 : ℝ) < RCLike.re (1 : 𝕜))
+  let N₀ := StaircaseIdx st.n₁ st.n₂ st.n₃ st.n₄ st.n₅
+  let P : Matrix N₀ N₀ 𝕜 := st.flowMatrix - st.driftMatrix
+  let M : Matrix N₀ N₀ 𝕜 := P⁻¹ * st.flowMatrix
+  let U : Matrix I I 𝕜 := uL
+  let Uinv : Matrix I I 𝕜 := ↑uL⁻¹
+  have hP_eq : P = st.Vᴴ * sys.pencil 1 * st.V := by
+    rw [DHDAESystem.pencil_def, one_smul, Matrix.mul_sub, Matrix.sub_mul,
+      st.conj_E, st.conj_drift, ← st.flowMatrix_def, ← st.driftMatrix_def]
+  have hP_inv_eq : st.Vᴴ * Uinv * st.V * P = 1 ∧ P * (st.Vᴴ * Uinv * st.V) = 1 := by
+    rw [hP_eq, ← huL]
+    constructor
+    · calc st.Vᴴ * Uinv * st.V * (st.Vᴴ * U * st.V)
+          = st.Vᴴ * Uinv * (st.V * st.Vᴴ) * U * st.V := by simp only [Matrix.mul_assoc]
+        _ = st.Vᴴ * (Uinv * U) * st.V := by
+            rw [st.V_mul_conjTranspose, Matrix.mul_one]; simp only [Matrix.mul_assoc]
+        _ = 1 := by
+            rw [show Uinv * U = 1 from uL.inv_mul, Matrix.mul_one, st.conjTranspose_mul_V]
+    · calc st.Vᴴ * U * st.V * (st.Vᴴ * Uinv * st.V)
+          = st.Vᴴ * U * (st.V * st.Vᴴ) * Uinv * st.V := by simp only [Matrix.mul_assoc]
+        _ = st.Vᴴ * (U * Uinv) * st.V := by
+            rw [st.V_mul_conjTranspose, Matrix.mul_one]; simp only [Matrix.mul_assoc]
+        _ = 1 := by
+            rw [show U * Uinv = 1 from uL.val_inv, Matrix.mul_one, st.conjTranspose_mul_V]
+  let uP : (Matrix N₀ N₀ 𝕜)ˣ := ⟨P, st.Vᴴ * Uinv * st.V, hP_inv_eq.2, hP_inv_eq.1⟩
+  have hP_inv : P⁻¹ = st.Vᴴ * Uinv * st.V := Matrix.inv_eq_left_inv hP_inv_eq.1
+  have hL_inv : (sys.pencil 1)⁻¹ = Uinv := by
+    rw [← huL]; exact Matrix.inv_eq_left_inv uL.inv_mul
+  have hconj_M : (unitaryConjEquiv st.V st.conjTranspose_mul_V st.V_mul_conjTranspose) M =
+      (sys.pencil 1)⁻¹ * sys.E := by
+    change st.V * (P⁻¹ * st.flowMatrix) * st.Vᴴ = (sys.pencil 1)⁻¹ * sys.E
+    rw [hP_inv, hL_inv, st.flowMatrix_def, ← st.conj_E]
+    calc st.V * (st.Vᴴ * Uinv * st.V * (st.Vᴴ * sys.E * st.V)) * st.Vᴴ
+        = (st.V * st.Vᴴ) * Uinv * (st.V * st.Vᴴ) * sys.E * (st.V * st.Vᴴ) := by
+          simp only [Matrix.mul_assoc]
+      _ = Uinv * sys.E := by
+          rw [st.V_mul_conjTranspose, Matrix.one_mul, Matrix.mul_one, Matrix.mul_one]
+  rw [← hconj_M, RingEquiv.drazinIndex_apply]
+  have hflow_ker : ∀ w : N₀ → 𝕜,
+      st.flowMatrix *ᵥ w = 0 → staircaseProj₁ w = 0 ∧ staircaseProj₂ w = 0 := fun w hw ↦ by
+    rw [← staircaseVec_proj w, st.flowMatrix_def, staircaseFlow_mulVec_staircaseVec,
+      staircaseVec_eq_zero_iff] at hw
+    have hsum : Matrix.fromBlocks st.E₁₁ st.E₁₂ st.E₂₁ st.E₂₂ *ᵥ
+        Sum.elim (staircaseProj₁ w) (staircaseProj₂ w) = 0 := by
+      rw [fromBlocks_mulVec]; ext (i | j) <;> simp [hw.1, hw.2.1]
+    have hz := isUnit_iff_forall_mulVec_eq_zero.mp st.posDef_E₁₂.isUnit _ hsum
+    exact ⟨funext fun i ↦ congr_fun hz (Sum.inl i), funext fun j ↦ congr_fun hz (Sum.inr j)⟩
+  have hPM_mul : P * M = st.flowMatrix := by
+    dsimp only [M]
+    rw [← Matrix.mul_assoc, hP_inv, hP_inv_eq.2, Matrix.one_mul]
+  have hPM_vec : ∀ v : N₀ → 𝕜, P *ᵥ (M *ᵥ v) = st.flowMatrix *ᵥ v := fun v ↦ by
+    rw [mulVec_mulVec, hPM_mul]
+  have h_zero5 : ∀ x₅ : Fin st.n₅ → 𝕜, x₅ = 0 := fun x₅ ↦
+    funext fun i ↦ False.elim (by have := i.isLt; omega)
+  have hP_mulVec_sv : ∀ x₁ x₂ x₃ x₄ x₅,
+      P *ᵥ staircaseVec x₁ x₂ x₃ x₄ x₅ =
+        staircaseVec
+          ((st.E₁₁ *ᵥ x₁ + st.E₁₂ *ᵥ x₂) -
+            ((st.J₁₁ - st.R₁₁) *ᵥ x₁ + (st.J₁₂ - st.R₁₂) *ᵥ x₂ +
+              (st.J₁₃ - st.R₁₃) *ᵥ x₃ + st.J₁₄ *ᵥ x₄))
+          ((st.E₂₁ *ᵥ x₁ + st.E₂₂ *ᵥ x₂) -
+            ((st.J₂₁ - st.R₂₁) *ᵥ x₁ + (st.J₂₂ - st.R₂₂) *ᵥ x₂ +
+              (st.J₂₃ - st.R₂₃) *ᵥ x₃))
+          (-((st.J₃₁ - st.R₃₁) *ᵥ x₁ + (st.J₃₂ - st.R₃₂) *ᵥ x₂ + (st.J₃₃ - st.R₃₃) *ᵥ x₃))
+          (-(st.J₄₁ *ᵥ x₁)) 0 := fun x₁ x₂ x₃ x₄ x₅ ↦ by
+    dsimp only [P]
+    rw [sub_mulVec, st.flowMatrix_def, st.driftMatrix_def,
+      staircaseFlow_mulVec_staircaseVec, staircaseDrift_mulVec_staircaseVec]
+    ext (((i₁ | i₂) | i₃) | (i₄ | i₅)) <;> simp [staircaseVec_def]
+  have hM_proj1 : ∀ v : N₀ → 𝕜, staircaseProj₁ (M *ᵥ v) = 0 := fun v ↦ by
+    have h := congr_arg staircaseProj₄ (hPM_vec v)
+    have hL : staircaseProj₄ (P *ᵥ (M *ᵥ v)) = -(st.J₄₁ *ᵥ staircaseProj₁ (M *ᵥ v)) := by
+      conv_lhs => rw [← staircaseVec_proj (M *ᵥ v), hP_mulVec_sv]
+      simp
+    have hR : staircaseProj₄ (st.flowMatrix *ᵥ v) = 0 := by
+      conv_lhs => rw [← staircaseVec_proj v, st.flowMatrix_def, staircaseFlow_mulVec_staircaseVec]
+      simp
+    rw [hL, hR, neg_eq_zero, st.mulVec_J₄₁_eq_zero_iff] at h
+    exact h
+  have hM_proj5 : ∀ v : N₀ → 𝕜, staircaseProj₅ (M *ᵥ v) = 0 := fun v ↦ h_zero5 _
+  let K₃₂ : Matrix (Fin st.n₃) (Fin st.n₂) 𝕜 :=
+    -((st.J₃₃ - st.R₃₃)⁻¹ * (st.J₃₂ - st.R₃₂))
+  have hM_proj3 : ∀ v : N₀ → 𝕜,
+      staircaseProj₃ (M *ᵥ v) = K₃₂ *ᵥ staircaseProj₂ (M *ᵥ v) := fun v ↦ by
+    have h := congr_arg staircaseProj₃ (hPM_vec v)
+    have hL : staircaseProj₃ (P *ᵥ (M *ᵥ v)) =
+        -((st.J₃₂ - st.R₃₂) *ᵥ staircaseProj₂ (M *ᵥ v) +
+          (st.J₃₃ - st.R₃₃) *ᵥ staircaseProj₃ (M *ᵥ v)) := by
+      conv_lhs => rw [← staircaseVec_proj (M *ᵥ v), hP_mulVec_sv]
+      simp [hM_proj1 v]
+    have hR : staircaseProj₃ (st.flowMatrix *ᵥ v) = 0 := by
+      conv_lhs => rw [← staircaseVec_proj v, st.flowMatrix_def, staircaseFlow_mulVec_staircaseVec]
+      simp
+    rw [hL, hR, neg_eq_zero, add_eq_zero_iff_eq_neg] at h
+    rcases st.isUnit_J₃₃_sub_R₃₃ with ⟨u33, hu33⟩
+    have hinv33 : (st.J₃₃ - st.R₃₃)⁻¹ = ↑u33⁻¹ := by
+      rw [← hu33]; exact Matrix.inv_eq_left_inv u33.inv_mul
+    have hm := congr_arg ((st.J₃₃ - st.R₃₃)⁻¹ *ᵥ ·) h
+    rw [mulVec_neg, mulVec_mulVec, mulVec_mulVec, hinv33, ← hu33, ← Units.val_mul,
+      inv_mul_cancel, Units.val_one, one_mulVec] at hm
+    have hm' := congr_arg (-·) hm
+    simpa [K₃₂, neg_mulVec, ← hinv33] using hm'.symm
+  have hM_ig : ∀ x₁ x₂ x₃ x₄ x₅,
+      M *ᵥ staircaseVec x₁ x₂ x₃ x₄ x₅ = M *ᵥ staircaseVec x₁ x₂ 0 0 0 := by
+    intro x₁ x₂ x₃ x₄ x₅
+    have h1 : P *ᵥ (M *ᵥ staircaseVec x₁ x₂ x₃ x₄ x₅) =
+        P *ᵥ (M *ᵥ staircaseVec x₁ x₂ 0 0 0) := by
+      rw [hPM_vec, hPM_vec, st.flowMatrix_def, staircaseFlow_mulVec_staircaseVec,
+        staircaseFlow_mulVec_staircaseVec]
+    let uPinv : Matrix N₀ N₀ 𝕜 := ↑uP⁻¹
+    have h2 := congr_arg (uPinv *ᵥ ·) h1
+    rw [mulVec_mulVec (M *ᵥ staircaseVec x₁ x₂ x₃ x₄ x₅) uPinv P,
+      mulVec_mulVec (M *ᵥ staircaseVec x₁ x₂ 0 0 0) uPinv P,
+      show uPinv * P = 1 from uP.inv_val, one_mulVec, one_mulVec] at h2
+    exact h2
+  have sv_add : ∀ (a₁ b₁ : Fin st.n₁ → 𝕜) (a₂ b₂ : Fin st.n₂ → 𝕜) (a₃ b₃ : Fin st.n₃ → 𝕜)
+      (a₄ b₄ : Fin st.n₄ → 𝕜) (a₅ b₅ : Fin st.n₅ → 𝕜),
+      staircaseVec a₁ a₂ a₃ a₄ a₅ + staircaseVec b₁ b₂ b₃ b₄ b₅ =
+        staircaseVec (a₁ + b₁) (a₂ + b₂) (a₃ + b₃) (a₄ + b₄) (a₅ + b₅) := by
+    intros; ext (((i | i) | i) | (i | i)) <;> simp [staircaseVec_def]
+  have sv_smul : ∀ (c : 𝕜) (a₁ : Fin st.n₁ → 𝕜) (a₂ : Fin st.n₂ → 𝕜) (a₃ : Fin st.n₃ → 𝕜)
+      (a₄ : Fin st.n₄ → 𝕜) (a₅ : Fin st.n₅ → 𝕜),
+      c • staircaseVec a₁ a₂ a₃ a₄ a₅ =
+        staircaseVec (c • a₁) (c • a₂) (c • a₃) (c • a₄) (c • a₅) := by
+    intros; ext (((i | i) | i) | (i | i)) <;> simp [staircaseVec_def]
+  have staircaseProj₁_add : ∀ u v : N₀ → 𝕜,
+      staircaseProj₁ (u + v) = staircaseProj₁ u + staircaseProj₁ v := fun u v ↦ by
+    conv_lhs => rw [← staircaseVec_proj u, ← staircaseVec_proj v, sv_add]
+    exact staircaseProj₁_vec _ _ _ _ _
+  have staircaseProj₁_smul : ∀ (c : 𝕜) (u : N₀ → 𝕜),
+      staircaseProj₁ (c • u) = c • staircaseProj₁ u := fun c u ↦ by
+    conv_lhs => rw [← staircaseVec_proj u, sv_smul]
+    exact staircaseProj₁_vec _ _ _ _ _
+  have staircaseProj₂_add : ∀ u v : N₀ → 𝕜,
+      staircaseProj₂ (u + v) = staircaseProj₂ u + staircaseProj₂ v := fun u v ↦ by
+    conv_lhs => rw [← staircaseVec_proj u, ← staircaseVec_proj v, sv_add]
+    exact staircaseProj₂_vec _ _ _ _ _
+  have staircaseProj₂_smul : ∀ (c : 𝕜) (u : N₀ → 𝕜),
+      staircaseProj₂ (c • u) = c • staircaseProj₂ u := fun c u ↦ by
+    conv_lhs => rw [← staircaseVec_proj u, sv_smul]
+    exact staircaseProj₂_vec _ _ _ _ _
+  let proj₁LM : (N₀ → 𝕜) →ₗ[𝕜] (Fin st.n₁ → 𝕜) :=
+    { toFun := staircaseProj₁
+      map_add' := staircaseProj₁_add
+      map_smul' := staircaseProj₁_smul }
+  let proj₂LM : (N₀ → 𝕜) →ₗ[𝕜] (Fin st.n₂ → 𝕜) :=
+    { toFun := staircaseProj₂
+      map_add' := fun u v ↦ by
+        conv_lhs => rw [← staircaseVec_proj u, ← staircaseVec_proj v, sv_add]
+        exact staircaseProj₂_vec _ _ _ _ _
+      map_smul' := fun c u ↦ by
+        conv_lhs => rw [← staircaseVec_proj u, sv_smul]
+        exact staircaseProj₂_vec _ _ _ _ _ }
+  let proj₄LM : (N₀ → 𝕜) →ₗ[𝕜] (Fin st.n₄ → 𝕜) :=
+    { toFun := staircaseProj₄
+      map_add' := fun u v ↦ by
+        conv_lhs => rw [← staircaseVec_proj u, ← staircaseVec_proj v, sv_add]
+        exact staircaseProj₄_vec _ _ _ _ _
+      map_smul' := fun c u ↦ by
+        conv_lhs => rw [← staircaseVec_proj u, sv_smul]
+        exact staircaseProj₄_vec _ _ _ _ _ }
+  let sv₁LM : (Fin st.n₁ → 𝕜) →ₗ[𝕜] (N₀ → 𝕜) :=
+    { toFun := fun x₁ ↦ staircaseVec x₁ 0 0 0 0
+      map_add' := fun x y ↦ by rw [sv_add]; simp
+      map_smul' := fun c x ↦ by rw [sv_smul]; simp }
+  let sv₂LM : (Fin st.n₂ → 𝕜) →ₗ[𝕜] (N₀ → 𝕜) :=
+    { toFun := fun x₂ ↦ staircaseVec 0 x₂ 0 0 0
+      map_add' := fun x y ↦ by rw [sv_add]; simp
+      map_smul' := fun c x ↦ by rw [sv_smul]; simp }
+  let L_B₁ : (Fin st.n₁ → 𝕜) →ₗ[𝕜] (Fin st.n₂ → 𝕜) :=
+    proj₂LM.comp (M.mulVecLin.comp sv₁LM)
+  let L_B₂ : (Fin st.n₂ → 𝕜) →ₗ[𝕜] (Fin st.n₂ → 𝕜) :=
+    proj₂LM.comp (M.mulVecLin.comp sv₂LM)
+  let L_C₂ : (Fin st.n₂ → 𝕜) →ₗ[𝕜] (Fin st.n₄ → 𝕜) :=
+    proj₄LM.comp (M.mulVecLin.comp sv₂LM)
+  let B₂ : Matrix (Fin st.n₂) (Fin st.n₂) 𝕜 := ofLinearFun L_B₂
+  have hB₂_unit : IsUnit B₂ := by
+    rw [Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero]
+    intro hdet
+    obtain ⟨x₂, hx₂_ne, hx₂⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hdet
+    rw [ofLinearFun_mulVec] at hx₂
+    let w := M *ᵥ staircaseVec 0 x₂ 0 0 0
+    have hw1 : staircaseProj₁ w = 0 := hM_proj1 _
+    have hw2 : staircaseProj₂ w = 0 := hx₂
+    have hw3 : staircaseProj₃ w = 0 := by rw [hM_proj3, hw2, mulVec_zero]
+    have h2 := congr_arg staircaseProj₂ (hPM_vec (staircaseVec 0 x₂ 0 0 0))
+    have hL : staircaseProj₂ (P *ᵥ w) = 0 := by
+      conv_lhs => rw [← staircaseVec_proj w, hP_mulVec_sv]
+      simp [hw1, hw2, hw3]
+    have hR : staircaseProj₂ (st.flowMatrix *ᵥ staircaseVec 0 x₂ 0 0 0) = st.E₂₂ *ᵥ x₂ := by
+      rw [st.flowMatrix_def, staircaseFlow_mulVec_staircaseVec]; simp
+    rw [hL, hR] at h2
+    exact hx₂_ne (Matrix.eq_zero_of_mulVec_eq_zero
+      ((Matrix.isUnit_iff_isUnit_det _).mp st.posDef_E₂₂.isUnit).ne_zero h2.symm)
+  rcases hB₂_unit with ⟨uB₂, huB₂⟩
+  let B₂inv : Matrix (Fin st.n₂) (Fin st.n₂) 𝕜 := ↑uB₂⁻¹
+  have hB₂_mul_inv : ∀ x₂, B₂ *ᵥ (B₂inv *ᵥ x₂) = x₂ := fun x₂ ↦ by
+    rw [mulVec_mulVec, ← huB₂, ← Units.val_mul, mul_inv_cancel, Units.val_one, one_mulVec]
+  have hB₂_inv_mul : ∀ x₂, B₂inv *ᵥ (B₂ *ᵥ x₂) = x₂ := fun x₂ ↦ by
+    rw [mulVec_mulVec, ← huB₂, ← Units.val_mul, inv_mul_cancel, Units.val_one, one_mulVec]
+  have hM_proj2 : ∀ v : N₀ → 𝕜,
+      staircaseProj₂ (M *ᵥ v) = L_B₁ (staircaseProj₁ v) + B₂ *ᵥ staircaseProj₂ v := fun v ↦ by
+    have hsv : staircaseVec (staircaseProj₁ v) (staircaseProj₂ v) 0 0 0 =
+        sv₁LM (staircaseProj₁ v) + sv₂LM (staircaseProj₂ v) := by
+      change staircaseVec _ _ 0 0 0 = staircaseVec _ 0 0 0 0 + staircaseVec 0 _ 0 0 0
+      rw [sv_add]; simp
+    calc staircaseProj₂ (M *ᵥ v)
+        = staircaseProj₂ (M *ᵥ staircaseVec (staircaseProj₁ v) (staircaseProj₂ v) 0 0 0) := by
+          conv_lhs => rw [← staircaseVec_proj v, hM_ig]
+      _ = proj₂LM (M *ᵥ sv₁LM (staircaseProj₁ v) + M *ᵥ sv₂LM (staircaseProj₂ v)) := by
+          rw [hsv, mulVec_add]; rfl
+      _ = L_B₁ (staircaseProj₁ v) + B₂ *ᵥ staircaseProj₂ v := by
+          rw [proj₂LM.map_add, ofLinearFun_mulVec]; rfl
+  have hM_of_proj1_zero : ∀ {y : N₀ → 𝕜}, staircaseProj₁ y = 0 →
+      M *ᵥ y = staircaseVec 0 (B₂ *ᵥ staircaseProj₂ y)
+        (K₃₂ *ᵥ (B₂ *ᵥ staircaseProj₂ y)) (L_C₂ (staircaseProj₂ y)) 0 := by
+    intro y hy1
+    have h1 : M *ᵥ y = M *ᵥ staircaseVec 0 (staircaseProj₂ y) 0 0 0 := by
+      conv_lhs => rw [← staircaseVec_proj y, hy1, hM_ig]
+    have h2 : staircaseProj₂ (M *ᵥ y) = B₂ *ᵥ staircaseProj₂ y := by
+      rw [hM_proj2 y, hy1, map_zero, zero_add]
+    have h4 : staircaseProj₄ (M *ᵥ y) = L_C₂ (staircaseProj₂ y) := by
+      rw [h1]; rfl
+    conv_lhs =>
+      rw [← staircaseVec_proj (M *ᵥ y), hM_proj1 y, h2, hM_proj3 y, h2, h4, hM_proj5 y]
+  by_cases hn1 : 0 < st.n₁
+  · simp only [hn1, ↓reduceIte]
+    let X_LM : (N₀ → 𝕜) →ₗ[𝕜] (N₀ → 𝕜) :=
+      { toFun := fun v ↦
+          let z₂ := B₂inv *ᵥ (B₂inv *ᵥ L_B₁ (staircaseProj₁ v) + staircaseProj₂ v)
+          staircaseVec 0 z₂ (K₃₂ *ᵥ z₂) (L_C₂ (B₂inv *ᵥ z₂)) 0
+        map_add' := fun u v ↦ by
+          dsimp only
+          have hz : B₂inv *ᵥ (B₂inv *ᵥ L_B₁ (staircaseProj₁ (u + v)) + staircaseProj₂ (u + v)) =
+              (B₂inv *ᵥ (B₂inv *ᵥ L_B₁ (staircaseProj₁ u) + staircaseProj₂ u)) +
+              (B₂inv *ᵥ (B₂inv *ᵥ L_B₁ (staircaseProj₁ v) + staircaseProj₂ v)) := by
+            simp only [staircaseProj₁_add, staircaseProj₂_add, map_add, mulVec_add]
+            abel
+          rw [hz]
+          simp only [mulVec_add, map_add, sv_add, add_zero]
+        map_smul' := fun c u ↦ by
+          dsimp only
+          have hz : B₂inv *ᵥ (B₂inv *ᵥ L_B₁ (staircaseProj₁ (c • u)) + staircaseProj₂ (c • u)) =
+              c • (B₂inv *ᵥ (B₂inv *ᵥ L_B₁ (staircaseProj₁ u) + staircaseProj₂ u)) := by
+            rw [staircaseProj₁_smul, staircaseProj₂_smul, map_smul, mulVec_smul, ← smul_add,
+              mulVec_smul]
+          rw [hz]
+          simp only [mulVec_smul, map_smul]
+          change _ = c • staircaseVec _ _ _ _ _
+          simp only [sv_smul, smul_zero] }
+    let X := ofLinearFun X_LM
+    have hX_mul : ∀ v, X *ᵥ v = X_LM v := fun v ↦ ofLinearFun_mulVec X_LM v
+    have hMX_comm : M * X = X * M := by
+      refine eq_of_mulVec_eq fun v ↦ ?_
+      rw [← mulVec_mulVec v M X, ← mulVec_mulVec v X M, hX_mul, hX_mul]
+      have hX1 : staircaseProj₁ (X_LM v) = 0 := by simp [X_LM]
+      have hX2 : staircaseProj₂ (X_LM v) =
+          B₂inv *ᵥ (B₂inv *ᵥ L_B₁ (staircaseProj₁ v) + staircaseProj₂ v) := by simp [X_LM]
+      rw [hM_of_proj1_zero hX1, hX2, hB₂_mul_inv]
+      have hM2 : staircaseProj₂ (M *ᵥ v) = L_B₁ (staircaseProj₁ v) + B₂ *ᵥ staircaseProj₂ v :=
+        hM_proj2 v
+      have hz' : B₂inv *ᵥ (B₂inv *ᵥ L_B₁ (staircaseProj₁ (M *ᵥ v)) + staircaseProj₂ (M *ᵥ v)) =
+          B₂inv *ᵥ L_B₁ (staircaseProj₁ v) + staircaseProj₂ v := by
+        rw [hM_proj1 v, map_zero, mulVec_zero, zero_add, hM2, mulVec_add, hB₂_inv_mul]
+      simp only [X_LM, LinearMap.coe_mk, AddHom.coe_mk, hz']
+    have hXMX : X * M * X = X := by
+      refine eq_of_mulVec_eq fun v ↦ ?_
+      rw [Matrix.mul_assoc X M X, ← mulVec_mulVec v X (M * X), ← mulVec_mulVec v M X]
+      simp only [hX_mul]
+      have hX1 : staircaseProj₁ (X_LM v) = 0 := by simp [X_LM]
+      have hX2 : staircaseProj₂ (X_LM v) =
+          B₂inv *ᵥ (B₂inv *ᵥ L_B₁ (staircaseProj₁ v) + staircaseProj₂ v) := by simp [X_LM]
+      rw [hM_of_proj1_zero hX1, hX2, hB₂_mul_inv]
+      dsimp only [X_LM]
+      simp [map_zero, mulVec_zero]
+    have hM3X : M ^ (2 + 1) * X = M ^ 2 := by
+      refine eq_of_mulVec_eq fun v ↦ ?_
+      have hlhs : (M ^ (2 + 1) * X) *ᵥ v = M *ᵥ (M *ᵥ (M *ᵥ (X *ᵥ v))) := by
+        rw [show M ^ (2 + 1) * X = M * (M * (M * X)) by
+          simp only [pow_succ, pow_zero, one_mul, Matrix.mul_assoc]]
+        rw [← mulVec_mulVec v M (M * (M * X)), ← mulVec_mulVec v M (M * X),
+          ← mulVec_mulVec v M X]
+      have hrhs : (M ^ 2) *ᵥ v = M *ᵥ (M *ᵥ v) := by
+        rw [sq, ← mulVec_mulVec v M M]
+      rw [hlhs, hrhs, hX_mul]
+      have hX1 : staircaseProj₁ (X_LM v) = 0 := by simp [X_LM]
+      have hX2 : staircaseProj₂ (X_LM v) =
+          B₂inv *ᵥ (B₂inv *ᵥ L_B₁ (staircaseProj₁ v) + staircaseProj₂ v) := by simp [X_LM]
+      have hstep1 : M *ᵥ X_LM v =
+          staircaseVec 0 (B₂inv *ᵥ L_B₁ (staircaseProj₁ v) + staircaseProj₂ v)
+            (K₃₂ *ᵥ (B₂inv *ᵥ L_B₁ (staircaseProj₁ v) + staircaseProj₂ v))
+            (L_C₂ (B₂inv *ᵥ (B₂inv *ᵥ L_B₁ (staircaseProj₁ v) + staircaseProj₂ v))) 0 := by
+        rw [hM_of_proj1_zero hX1, hX2, hB₂_mul_inv]
+      have hstep2 : M *ᵥ (M *ᵥ X_LM v) =
+          staircaseVec 0 (L_B₁ (staircaseProj₁ v) + B₂ *ᵥ staircaseProj₂ v)
+            (K₃₂ *ᵥ (L_B₁ (staircaseProj₁ v) + B₂ *ᵥ staircaseProj₂ v))
+            (L_C₂ (B₂inv *ᵥ L_B₁ (staircaseProj₁ v) + staircaseProj₂ v)) 0 := by
+        rw [hstep1, hM_of_proj1_zero (by simp)]
+        simp [mulVec_add, hB₂_mul_inv]
+      have hstep3 : M *ᵥ (M *ᵥ (M *ᵥ X_LM v)) =
+          staircaseVec 0 (B₂ *ᵥ (L_B₁ (staircaseProj₁ v) + B₂ *ᵥ staircaseProj₂ v))
+            (K₃₂ *ᵥ (B₂ *ᵥ (L_B₁ (staircaseProj₁ v) + B₂ *ᵥ staircaseProj₂ v)))
+            (L_C₂ (L_B₁ (staircaseProj₁ v) + B₂ *ᵥ staircaseProj₂ v)) 0 := by
+        rw [hstep2, hM_of_proj1_zero (by simp)]
+        simp
+      rw [hstep3, hM_of_proj1_zero (hM_proj1 v), hM_proj2 v]
+    have hD : IsDrazinInverseOf M X 2 :=
+      isDrazinInverseOf_iff_pow_succ_mul.mpr ⟨hMX_comm, hXMX, hM3X⟩
+    have hle : drazinIndex M ≤ 2 := hD.drazinIndex_le
+    have hgt : 1 < drazinIndex M := by
+      by_contra hle1
+      have hle1' : drazinIndex M ≤ 1 := by omega
+      have hD1 : IsDrazinInverseOf M (drazinInverse M) 1 :=
+        (isDrazinInvertible_of_field M).isDrazinInverseOf_iff_drazinIndex_le.mpr hle1'
+      let i₀ : Fin st.n₁ := ⟨0, hn1⟩
+      let v : N₀ → 𝕜 := staircaseVec (Pi.single i₀ (1 : 𝕜)) 0 0 0 0
+      let u := M *ᵥ (drazinInverse M *ᵥ v)
+      have hMu : M *ᵥ u = M *ᵥ v := by
+        dsimp only [u]
+        rw [mulVec_mulVec v M (drazinInverse M), mulVec_mulVec v M (M * drazinInverse M),
+          show M * (M * drazinInverse M) = M ^ (1 + 1) * drazinInverse M by
+            simp only [pow_succ, pow_zero, one_mul, Matrix.mul_assoc],
+          hD1.pow_succ_mul_eq_pow le_rfl, pow_one]
+      have hEu : st.flowMatrix *ᵥ (v - u) = 0 := by
+        rw [mulVec_sub, ← hPM_vec v, ← hPM_vec u, hMu, sub_self]
+      have hv_proj1 : staircaseProj₁ (v - u) = 0 := (hflow_ker (v - u) hEu).1
+      have hu_proj1 : staircaseProj₁ u = 0 := hM_proj1 _
+      have hsingle : (Pi.single i₀ (1 : 𝕜) : Fin st.n₁ → 𝕜) = 0 := by
+        have hv1 : staircaseProj₁ v = Pi.single i₀ (1 : 𝕜) := by simp [v]
+        have hsub : staircaseProj₁ v - staircaseProj₁ u = 0 := by
+          change proj₁LM v - proj₁LM u = 0
+          rw [← map_sub]; exact hv_proj1
+        rw [hv1, hu_proj1, sub_zero] at hsub
+        exact hsub
+      exact (one_ne_zero : (1 : 𝕜) ≠ 0) (by simpa using congr_fun hsingle i₀)
+    omega
+  · simp only [hn1, ↓reduceIte]
+    have hn1_0 : st.n₁ = 0 := by omega
+    have hn4_0 : st.n₄ = 0 := st.eq_n₁_n₄.symm.trans hn1_0
+    have h_zero1 : ∀ x₁ : Fin st.n₁ → 𝕜, x₁ = 0 := fun x₁ ↦
+      funext fun i ↦ False.elim (by have := i.isLt; omega)
+    have h_zero4 : ∀ x₄ : Fin st.n₄ → 𝕜, x₄ = 0 := fun x₄ ↦
+      funext fun i ↦ False.elim (by have := i.isLt; omega)
+    by_cases hn3 : 0 < st.n₃
+    · simp only [hn3, ↓reduceIte]
+      let X_LM : (N₀ → 𝕜) →ₗ[𝕜] (N₀ → 𝕜) :=
+        { toFun := fun v ↦
+            staircaseVec 0 (B₂inv *ᵥ staircaseProj₂ v) (K₃₂ *ᵥ (B₂inv *ᵥ staircaseProj₂ v)) 0 0
+          map_add' := fun u v ↦ by
+            have h2 : staircaseProj₂ (u + v) = staircaseProj₂ u + staircaseProj₂ v :=
+              proj₂LM.map_add u v
+            rw [h2, mulVec_add, mulVec_add, sv_add]; simp
+          map_smul' := fun c u ↦ by
+            have h2 : staircaseProj₂ (c • u) = c • staircaseProj₂ u :=
+              proj₂LM.map_smul c u
+            rw [h2, mulVec_smul, mulVec_smul, sv_smul]; simp }
+      have hX_LM : ∀ w, X_LM w =
+          staircaseVec 0 (B₂inv *ᵥ staircaseProj₂ w) (K₃₂ *ᵥ (B₂inv *ᵥ staircaseProj₂ w)) 0 0 :=
+        fun _ ↦ rfl
+      let X := ofLinearFun X_LM
+      have hX_mul : ∀ v, X *ᵥ v = X_LM v := fun v ↦ ofLinearFun_mulVec X_LM v
+      have hMX_comm : M * X = X * M := by
+        refine eq_of_mulVec_eq fun v ↦ ?_
+        rw [← mulVec_mulVec v M X, ← mulVec_mulVec v X M, hX_mul, hX_mul]
+        have hX1 : staircaseProj₁ (X_LM v) = 0 := h_zero1 _
+        rw [hM_of_proj1_zero hX1, hX_LM v]
+        simp only [staircaseProj₂_vec, hB₂_mul_inv]
+        have hM2 : staircaseProj₂ (M *ᵥ v) = B₂ *ᵥ staircaseProj₂ v := by
+          rw [hM_proj2 v, h_zero1 (staircaseProj₁ v), map_zero, zero_add]
+        rw [hX_LM (M *ᵥ v), hM2, hB₂_inv_mul, h_zero4 (L_C₂ (B₂inv *ᵥ staircaseProj₂ v))]
+      have hXMX : X * M * X = X := by
+        refine eq_of_mulVec_eq fun v ↦ ?_
+        rw [Matrix.mul_assoc X M X, ← mulVec_mulVec v X (M * X), ← mulVec_mulVec v M X]
+        simp only [hX_mul]
+        have hX1 : staircaseProj₁ (X_LM v) = 0 := h_zero1 _
+        rw [hM_of_proj1_zero hX1, hX_LM v, hX_LM _]
+        simp only [staircaseProj₂_vec, hB₂_mul_inv]
+      have hM2X : M ^ (1 + 1) * X = M ^ 1 := by
+        refine eq_of_mulVec_eq fun v ↦ ?_
+        rw [pow_one, show M ^ (1 + 1) * X = M * (M * X) by
+          simp only [pow_succ, pow_zero, one_mul, Matrix.mul_assoc]]
+        rw [← mulVec_mulVec v M (M * X), ← mulVec_mulVec v M X, hX_mul]
+        have hX1 : staircaseProj₁ (X_LM v) = 0 := h_zero1 _
+        rw [hM_of_proj1_zero hX1, hX_LM v]
+        simp only [staircaseProj₂_vec, hB₂_mul_inv]
+        rw [hM_of_proj1_zero (h_zero1 _), hM_of_proj1_zero (h_zero1 (staircaseProj₁ v))]
+        simp only [staircaseProj₂_vec]
+      have hD : IsDrazinInverseOf M X 1 :=
+        isDrazinInverseOf_iff_pow_succ_mul.mpr ⟨hMX_comm, hXMX, hM2X⟩
+      have hle : drazinIndex M ≤ 1 := hD.drazinIndex_le
+      have hnu : ¬ IsUnit M := by
+        intro huM
+        let i₀ : Fin st.n₃ := ⟨0, hn3⟩
+        let v : N₀ → 𝕜 := staircaseVec 0 0 (Pi.single i₀ (1 : 𝕜)) 0 0
+        have hv0 : st.flowMatrix *ᵥ v = 0 := by
+          rw [st.flowMatrix_def, staircaseFlow_mulVec_staircaseVec]; simp
+        have hvM : M *ᵥ v = 0 := by
+          have hPv : P *ᵥ (M *ᵥ v) = 0 := by rw [hPM_vec v]; exact hv0
+          calc M *ᵥ v = ((↑(uP⁻¹ * uP) : Matrix N₀ N₀ 𝕜)) *ᵥ (M *ᵥ v) := by
+                rw [inv_mul_cancel, Units.val_one, Matrix.one_mulVec]
+            _ = (↑uP⁻¹ : Matrix N₀ N₀ 𝕜) *ᵥ (P *ᵥ (M *ᵥ v)) := by
+                rw [Units.val_mul, ← mulVec_mulVec]
+            _ = 0 := by rw [hPv, mulVec_zero]
+        have hvz := Matrix.eq_zero_of_mulVec_eq_zero
+          ((Matrix.isUnit_iff_isUnit_det M).mp huM).ne_zero hvM
+        have hsing : (Pi.single i₀ (1 : 𝕜) : Fin st.n₃ → 𝕜) = 0 :=
+          (staircaseVec_eq_zero_iff.mp hvz).2.2.1
+        exact (one_ne_zero : (1 : 𝕜) ≠ 0) (by simpa using congr_fun hsing i₀)
+      have hge := (one_le_drazinIndex_iff_not_isUnit M).mpr hnu
+      omega
+    · simp only [hn3, ↓reduceIte]
+      have hn3_0 : st.n₃ = 0 := by omega
+      have h_zero3 : ∀ x₃ : Fin st.n₃ → 𝕜, x₃ = 0 := fun x₃ ↦
+        funext fun i ↦ False.elim (by have := i.isLt; omega)
+      have huE : IsUnit st.flowMatrix := by
+        rw [Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero]
+        intro hdet
+        obtain ⟨v, hv_ne, hv0⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hdet
+        obtain ⟨hv1, hv2⟩ := hflow_ker v hv0
+        apply hv_ne
+        calc v = staircaseVec (staircaseProj₁ v) (staircaseProj₂ v) (staircaseProj₃ v)
+              (staircaseProj₄ v) (staircaseProj₅ v) := (staircaseVec_proj v).symm
+          _ = 0 := by
+            rw [hv1, hv2, h_zero3 (staircaseProj₃ v), h_zero4 (staircaseProj₄ v),
+              h_zero5 (staircaseProj₅ v), staircaseVec_zero]
+      have huM : IsUnit M := by
+        dsimp only [M]
+        rw [hP_inv]
+        exact uP⁻¹.isUnit.mul huE
+      exact (drazinIndex_eq_zero_iff_isUnit_of_field M).mpr huM
 
 namespace StaircaseForm
 variable {sys : DHDAESystem I 𝕜} (st : sys.StaircaseForm)
 
-/-- `sys.diffIndex` agrees with the staircase formula for every `st : sys.StaircaseForm`. -/
-theorem diffIndex_eq :
+/-- **`[AchAM21, Cor. 1]` (`glms.tex`, lines 242--248)**: for any regular dHDAE system
+(`sys.IsRegular`, equivalently `st.n₅ = 0`), `sys.diffIndex` agrees with the staircase formula
+`if 0 < st.n₁ then 2 else if 0 < st.n₃ then 1 else 0` for every `st : sys.StaircaseForm`. -/
+theorem diffIndex_eq (hreg : sys.IsRegular) :
     sys.diffIndex = if 0 < st.n₁ then 2 else if 0 < st.n₃ then 1 else 0 := by
-  let st₀ := Classical.choice sys.exists_staircaseForm
-  obtain ⟨h1, -, h3, -, -⟩ := st₀.dims_unique st
-  rw [diffIndex_def]; dsimp only; rw [h1, h3]
+  have hn₅ : st.n₅ = 0 := st.isRegular_iff_n₅_eq_zero.mp hreg
+  have h1 : IsUnit (sys.pencil (1 : 𝕜)) := sys.isUnit_pencil_of_isRegular hreg (by simp)
+  rw [sys.diffIndex_eq_drazinIndex h1, sys.drazinIndex_staircase st hn₅]
+  split_ifs <;> rfl
 
-/-- `sys.diffIndex = 0` iff `st.n₁ = 0 ∧ st.n₄ = 0 ∧ st.n₃ = 0`. -/
-theorem diffIndex_eq_zero_iff :
+/-- For a regular dHDAE system, `sys.diffIndex = 0` iff `st.n₁ = 0 ∧ st.n₄ = 0 ∧ st.n₃ = 0`. -/
+theorem diffIndex_eq_zero_iff (hreg : sys.IsRegular) :
     sys.diffIndex = 0 ↔ st.n₁ = 0 ∧ st.n₄ = 0 ∧ st.n₃ = 0 := by
   have h14 := st.eq_n₁_n₄
-  by_cases h1 : 0 < st.n₁ <;> by_cases h3 : 0 < st.n₃ <;> simp [st.diffIndex_eq, h1, h3] <;> omega
+  by_cases h1 : 0 < st.n₁ <;> by_cases h3 : 0 < st.n₃ <;>
+    simp [st.diffIndex_eq hreg, h1, h3] <;> omega
 
 /-- For a regular dHDAE system, `sys.diffIndex = 0` iff `st.n₂ = Fintype.card I`. -/
 theorem diffIndex_eq_zero_iff_n₂_eq_card (hreg : sys.IsRegular) :
@@ -757,30 +1071,37 @@ theorem diffIndex_eq_zero_iff_n₂_eq_card (hreg : sys.IsRegular) :
   have hn₅ : st.n₅ = 0 := st.isRegular_iff_n₅_eq_zero.mp hreg
   have hcard := st.card_eq
   have h14 := st.eq_n₁_n₄
-  rw [st.diffIndex_eq_zero_iff]; omega
+  rw [st.diffIndex_eq_zero_iff hreg]; omega
 
-/-- `sys.diffIndex = 1` iff `st.n₁ = 0 ∧ st.n₄ = 0 ∧ 0 < st.n₃`. -/
-theorem diffIndex_eq_one_iff :
+/-- For a regular dHDAE system, `sys.diffIndex = 1` iff `st.n₁ = 0 ∧ st.n₄ = 0 ∧ 0 < st.n₃`. -/
+theorem diffIndex_eq_one_iff (hreg : sys.IsRegular) :
     sys.diffIndex = 1 ↔ st.n₁ = 0 ∧ st.n₄ = 0 ∧ 0 < st.n₃ := by
   have h14 := st.eq_n₁_n₄
-  by_cases h1 : 0 < st.n₁ <;> by_cases h3 : 0 < st.n₃ <;> simp [st.diffIndex_eq, h1, h3] <;> omega
+  by_cases h1 : 0 < st.n₁ <;> by_cases h3 : 0 < st.n₃ <;>
+    simp [st.diffIndex_eq hreg, h1, h3] <;> omega
 
-/-- `sys.diffIndex = 2` iff `0 < st.n₁ ∧ st.n₁ = st.n₄`. -/
-theorem diffIndex_eq_two_iff :
+/-- For a regular dHDAE system, `sys.diffIndex = 2` iff `0 < st.n₁ ∧ st.n₁ = st.n₄`. -/
+theorem diffIndex_eq_two_iff (hreg : sys.IsRegular) :
     sys.diffIndex = 2 ↔ 0 < st.n₁ ∧ st.n₁ = st.n₄ := by
   have h14 := st.eq_n₁_n₄
-  by_cases h1 : 0 < st.n₁ <;> by_cases h3 : 0 < st.n₃ <;> simp [st.diffIndex_eq, h1, h3] <;> omega
+  by_cases h1 : 0 < st.n₁ <;> by_cases h3 : 0 < st.n₃ <;>
+    simp [st.diffIndex_eq hreg, h1, h3] <;> omega
 
 end StaircaseForm
 
-/-- The differentiation index of any linear dHDAE system is at most `2`. -/
-theorem diffIndex_le_two (sys : DHDAESystem I 𝕜) : sys.diffIndex ≤ 2 := by
-  rw [diffIndex_def]; dsimp only; split_ifs <;> omega
+/-- The differentiation index of any regular linear dHDAE system is at most `2`. -/
+theorem diffIndex_le_two {sys : DHDAESystem I 𝕜} (hreg : sys.IsRegular) : sys.diffIndex ≤ 2 := by
+  let st := Classical.choice sys.exists_staircaseForm
+  rw [st.diffIndex_eq hreg]
+  split_ifs <;> norm_num
 
-/-- Exhaustive index trichotomy `sys.diffIndex = 0 ∨ sys.diffIndex = 1 ∨ sys.diffIndex = 2`. -/
-theorem diffIndex_trichotomy (sys : DHDAESystem I 𝕜) :
+/-- Exhaustive index trichotomy `sys.diffIndex = 0 ∨ sys.diffIndex = 1 ∨ sys.diffIndex = 2` for any
+regular dHDAE system (`glms.tex`, lines 244--250). -/
+theorem diffIndex_trichotomy {sys : DHDAESystem I 𝕜} (hreg : sys.IsRegular) :
     sys.diffIndex = 0 ∨ sys.diffIndex = 1 ∨ sys.diffIndex = 2 := by
-  have h := sys.diffIndex_le_two; omega
+  let st := Classical.choice sys.exists_staircaseForm
+  rw [st.diffIndex_eq hreg]
+  split_ifs <;> simp
 
 /-- Positive definiteness `sys.E.PosDef` holds iff `sys` is regular and has differentiation
 index `0`. -/
@@ -794,10 +1115,26 @@ theorem posDef_E_iff_isRegular_and_diffIndex_eq_zero (sys : DHDAESystem I 𝕜) 
     have hx0 : WithLp.toLp 2 (x - y) = 0 := h (WithLp.toLp 2 (x - y))
       (WithLp.ofLp_injective 2 (by change sys.E *ᵥ (x - y) = 0; rw [mulVec_sub, hxy, sub_self]))
     exact congr_arg WithLp.ofLp hx0
-  rw [hpd_ker, ← Submodule.finrank_eq_zero, st.finrank_ker_E, st.isRegular_iff_n₅_eq_zero,
-    st.diffIndex_eq_zero_iff]
+  rw [hpd_ker, ← Submodule.finrank_eq_zero, st.finrank_ker_E, st.isRegular_iff_n₅_eq_zero]
   have h14 := st.eq_n₁_n₄
-  omega
+  constructor
+  · intro hsum
+    have hn5 : st.n₅ = 0 := by omega
+    have hreg : sys.IsRegular := st.isRegular_iff_n₅_eq_zero.mpr hn5
+    refine ⟨hn5, (st.diffIndex_eq_zero_iff hreg).mpr ⟨by omega, by omega, by omega⟩⟩
+  · rintro ⟨hn5, h0⟩
+    have hreg : sys.IsRegular := st.isRegular_iff_n₅_eq_zero.mpr hn5
+    obtain ⟨hn1, hn4, hn3⟩ := (st.diffIndex_eq_zero_iff hreg).mp h0
+    omega
+
+/-- Positive definiteness `sys.E.PosDef` holds iff `sys.diffIndex = 0`. -/
+theorem posDef_E_iff_diffIndex_eq_zero (sys : DHDAESystem I 𝕜) :
+    sys.E.PosDef ↔ sys.diffIndex = 0 := by
+  rw [sys.posDef_E_iff_isRegular_and_diffIndex_eq_zero]
+  refine ⟨fun ⟨_, h⟩ ↦ h, fun h ↦ ⟨?_, h⟩⟩
+  by_contra hnot
+  rw [sys.diffIndex_eq_top_iff_not_isRegular.mpr hnot] at h
+  exact absurd h (by decide)
 
 /-- For a regular dHDAE system, `sys.E` is singular iff `sys.diffIndex` is `1` or `2`. -/
 theorem not_isUnit_E_iff_diffIndex_eq_one_or_two {sys : DHDAESystem I 𝕜} (hreg : sys.IsRegular) :
@@ -807,8 +1144,10 @@ theorem not_isUnit_E_iff_diffIndex_eq_one_or_two {sys : DHDAESystem I 𝕜} (hre
       sub_eq_zero.mp (isUnit_iff_forall_mulVec_eq_zero.mp hu (x - y)
         (by rw [mulVec_sub, hxy, sub_self])), PosDef.isUnit⟩
   rw [hpd_iff, sys.posDef_E_iff_isRegular_and_diffIndex_eq_zero, and_iff_right hreg]
-  have htri := sys.diffIndex_trichotomy
-  omega
+  rcases sys.diffIndex_trichotomy hreg with h0 | h1 | h2
+  · simp [h0]
+  · simp [h1]
+  · simp [h2]
 
 /-- Coordinate-free index-two criterion for regular dHDAE systems: `sys.diffIndex = 2` iff there
 exists a nonzero vector `x ∈ ker E` with `(J - R) x ∈ range E`. -/
@@ -822,7 +1161,7 @@ theorem diffIndex_eq_two_iff_exists_ker_drift_mem_range {sys : DHDAESystem I �
     (LinearMap.range sys.E.toEuclideanLin).comap (sys.J - sys.R).toEuclideanLin
   have hfin : Module.finrank 𝕜 ↥W = st.n₁ := by
     rw [st.finrank_ker_E_inf_comap_range_E, hn₅, add_zero, st.eq_n₁_n₄]
-  rw [st.diffIndex_eq_two_iff, and_iff_left st.eq_n₁_n₄, ← hfin,
+  rw [st.diffIndex_eq_two_iff hreg, and_iff_left st.eq_n₁_n₄, ← hfin,
     Nat.pos_iff_ne_zero, Ne, Submodule.finrank_eq_zero, Submodule.eq_bot_iff]
   push Not
   constructor
@@ -848,7 +1187,8 @@ theorem diffIndex_eq_one_iff_ker_drift_disjoint_range {sys : DHDAESystem I 𝕜}
     refine ⟨h12.mpr (Or.inl h1), fun x hE ⟨y, hy⟩ ↦ ?_⟩
     by_contra hx
     have heq2 : sys.diffIndex = 2 := h2.mpr ⟨x, hx, hE, y, hy⟩
-    omega
+    rw [h1] at heq2
+    exact absurd heq2 (by decide)
   · rintro ⟨hnu, hdisj⟩
     rcases h12.mp hnu with h1 | heq2
     · exact h1
@@ -940,6 +1280,11 @@ theorem not_isRegular_irregularWitness : ¬ (irregularWitness 𝕜).IsRegular :=
   intro h
   exact one_ne_zero (congr_fun (h (fun _ ↦ 1) (by simp [irregularWitness])
     (by simp [irregularWitness]) (by simp [irregularWitness])) 0)
+
+/-- `irregularWitness 𝕜` has differentiation index `⊤` (irregular pencil). -/
+theorem diffIndex_irregularWitness : (irregularWitness 𝕜).diffIndex = ⊤ :=
+  (diffIndex_eq_top_iff_not_isRegular (irregularWitness 𝕜)).mpr
+    (not_isRegular_irregularWitness 𝕜)
 
 end Witnesses
 

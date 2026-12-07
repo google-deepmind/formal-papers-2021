@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Zhishuai Guo, Yi Xu, Wotao Yin, Rong Jin, and Tianbao Yang, "A Novel Convergence Analysis for
-Algorithms of the Adam Family and Beyond", arXiv:2104.14840 (v4),
+Algorithms of the Adam Family and Beyond", arXiv:2104.14840 (v7),
 https://arxiv.org/abs/2104.14840. Original paper copyright (c) 2022 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -20,7 +20,7 @@ import Mathlib.Probability.ProbabilityMassFunction.Integrals
 
 Formalizes Section 4, Theorem 1 (`\label{thm:2}`, Appendix C, via
 `Papers.«arxiv-2104.14840».AdamConvergenceConst`) and Theorem 2 (`\label{thm:SHB_decrease}`,
-Appendix D) of Guo–Xu–Yin–Jin–Yang (`arXiv:2104.14840v4`), establishing non-asymptotic convergence
+Appendix D) of Guo–Xu–Yin–Jin–Yang (`arXiv:2104.14840v7`), establishing non-asymptotic convergence
 rates for both the average expected squared gradient norm and the average SEMA
 gradient-estimation error of Algorithm 1 (ASA) over `EuclideanSpace ℝ (Fin d)` under constant and
 $O(1/\sqrt{t+1})$ decreasing schedules, together with a counterexample demonstrating the necessity
@@ -49,7 +49,7 @@ axioms.
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2104.14840v4`):
+From `main.tex` (`arXiv:2104.14840v7`):
 
 * Section 4, Theorem 1 (`\label{thm:2}`, `lines 573–579`) and Appendix C (`lines 891–938`):
   re-exported from `Papers.«arxiv-2104.14840».AdamConvergenceConst`.

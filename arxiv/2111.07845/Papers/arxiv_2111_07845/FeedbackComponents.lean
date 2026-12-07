@@ -19,7 +19,7 @@ import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 
 Formalizes the connected components `H` of `G \ M`, their boundary edge bound `1 ≤ |∂H| ≤ 2`,
 the partition into Types A, B, and C, and the balanced midpoints `ρ_H` (`midpointSetP`) from
-Section 3.1 of Bousquet, Deschamps, Parreau, and Pelayo (`arXiv:2111.07845v1`,
+Section 3.1 of Bousquet, Deschamps, Parreau, and Pelayo (`arXiv:2111.07845v2`,
 `main.tex`), under standard Lean axioms.
 
 ## Source correspondence

@@ -23,7 +23,7 @@ import Mathlib.Order.Monotone.Basic
 This module formalizes stuttering equivalence on infinite traces, functoriality and stuttering
 invariance of next-free Linear Temporal Logic (`LTL\X`), and indexed finite-conjunction
 quantifier-movement lemmas used in cutoff proofs for symmetric distributed algorithms
-(`arXiv:2112.08826v1`). All results are proved under standard Lean axioms.
+(`arXiv:2112.08826v4`). All results are proved under standard Lean axioms.
 
 ## Main declarations
 

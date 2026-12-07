@@ -39,7 +39,7 @@ collision counts for truncated, additive, and binary group testing observation f
 
 ## Source correspondence
 
-Corresponds to `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.tex`):
+Corresponds to `arXiv:2101.06130v2` (`Group-testing-revision-submission-second.tex`):
 - Section 2.6 (`\label{sec:2.6}`), `\label{def_R}`, `\label{ae:param_g}`, Lemma 3 (`\label{th:R}`,
   `\label{eq:RR}`) — `interProfileSet`, `interProfileCount`, `IsBalancedDesignSet`,
   `profileCoeffR`, `interProfileCount_subsetsOfCard`, `isBalancedDesignSet_subsetsOfCard`,
@@ -54,7 +54,7 @@ Corresponds to `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.t
 
 ## Formalization notes
 
-- In `arXiv:2101.06130v1`, Section 3.1 (line 1092), following Theorem 3 (`\label{th:k_ij}`), the
+- In `arXiv:2101.06130v2`, Section 3.1 (line 1092), following Theorem 3 (`\label{th:k_ij}`), the
   prose states that under the convention of Lemma 3 (`\label{th:R}`), $K(\mathcal{X}, n, d, d, d)
   = 0$ for all $d = 0, \ldots, n$. Evaluating `\eqref{eq:k_ij-2}` and `\eqref{eq:RR}` at
   $l = m = p = d \le n$ yields $\binom{n}{s}$ (`renyiCoeffTrunc_diag`), which is positive whenever

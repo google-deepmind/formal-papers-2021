@@ -1,10 +1,12 @@
-# Integrability of Pfaffian Forms on $\mathbb{R}^n$ (`arXiv:2110.08337v1`)
+# Integrability of Pfaffian Forms on $\mathbb{R}^n$ (`arXiv:2110.08337v3`)
 
-Lean 4 (`v4.36.0`, module system) formalization of Pedro F. da Silva Júnior, *"On the Integrability of Pfaffian Forms on ${\mathbb R}^{n}$"* (`arXiv:2110.08337v1`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 (`v4.36.0`, module system) formalization of Pedro F. da Silva Júnior, *"On the Integrability of Pfaffian Forms on ${\mathbb R}^{n}$"* (`arXiv:2110.08337v3`).
 
 ## Formalization Notes
 
-The notes below record a discrepancy between the paper's parenthetical definition of "non-singular" and the stronger pointwise non-singularity hypothesis required by Theorems 1–5 in `arXiv:2110.08337v1` (*"On the Integrability of Pfaffian Forms on ${\mathbb R}^{n}$"*, Pedro F. da Silva Júnior).
+The notes below record a discrepancy between the paper's parenthetical definition of "non-singular" and the stronger pointwise non-singularity hypothesis required by Theorems 1–5 in `arXiv:2110.08337v3` (*"On the Integrability of Pfaffian Forms on ${\mathbb R}^{n}$"*, Pedro F. da Silva Júnior).
 
 ### 1. Pointwise Non-Singularity vs. Not Identically Null (`main.tex:78`)
 
@@ -49,14 +51,14 @@ Throughout this formalization, both predicates (`IsNonsingularOn` and `IsNotIden
 - **Title**: *On the Integrability of Pfaffian Forms on ${\mathbb R}^{n}$*
 - **Author(s)**: Pedro F. da Silva Júnior
 - **Copyright**: Copyright © 2021 Pedro F. da Silva Júnior (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.08337 (`arXiv:2110.08337v1`); arXiv math-ph (2021)
+- **Source**: https://arxiv.org/abs/2110.08337 (`arXiv:2110.08337v3`); arXiv math-ph (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Coverage**: All mathematical definitions, lemmas, and theorems in Sections 1–3 of `arXiv:2110.08337v1` (Definitions 1.1–1.4, 2.1, 3.1; Lemmas 1–2; Theorems 1–5; Equations (1)–(52)) are formalized faithfully inside `namespace Papers.arxiv_2110_08337`. Section 4 (`Applications and concluding remarks`, `main.tex:568-591`) contains informal commentary on Classical Thermodynamics and Analytical Mechanics with no numbered theorems.
+- **Coverage**: All mathematical definitions, lemmas, and theorems in Sections 1–3 of `arXiv:2110.08337v3` (Definitions 1.1–1.4, 2.1, 3.1; Lemmas 1–2; Theorems 1–5; Equations (1)–(52)) are formalized faithfully inside `namespace Papers.arxiv_2110_08337`. Section 4 (`Applications and concluding remarks`, `main.tex:568-591`) contains informal commentary on Classical Thermodynamics and Analytical Mechanics with no numbered theorems.
 - **Standing non-singularity clarification**: As documented in `## Formalization Notes`, `main.tex:78` parenthetically glosses "non-singular in $B$" as "not identically null on all $B$" (`IsNotIdenticallyNullOn`), whereas Theorems 1–5 require pointwise non-vanishing (`IsNonsingularOn`, used in the proofs at `main.tex:143, 506, 536`). Theorems 1–5 are proved under `IsNonsingularOn`, accompanied by compiling counterexamples refuting the weakened `IsNotIdenticallyNullOn` formulation of Theorems 1–4.
 
 ## Canonical Shared Carriers
@@ -71,7 +73,7 @@ The formalization operates directly on shared `Mathlib` and `TauCeti` types:
 
 ## Module Map & Source Correspondence
 
-| Module | Source items (`arXiv:2110.08337v1`) | Principal Lean declarations |
+| Module | Source items (`arXiv:2110.08337v3`) | Principal Lean declarations |
 |:--- |:--- |:--- |
 | [`Papers/arxiv_2110_08337.lean`](Papers/arxiv_2110_08337/) | Umbrella export | Re-exports all seven modules |
 | [`Defs.lean`](Papers/arxiv_2110_08337/Defs.lean) | Defs 1.1, 1.2, 2.1, 3.1; Lemma 1 formula | `IsPfaffianFormOn`, `IsNonsingularOn`, `IsNotIdenticallyNullOn`, `IsIntegratingFactorOn`, `IsIntegrableOn`, `IsLocallyIntegrableOn`, `clairautTerm`, `surroundingLine`, `IsGloballyIntegrableAEOn` |

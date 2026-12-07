@@ -26,7 +26,7 @@ import Mathlib.Topology.Sequences
 
 This module formalizes §1.5 (hyperplanes and half-spaces) and §2.5 ("A self-contained proof of
 Gordan's Theorem", ``) of Daniele Mundici's *"De Finetti for mathematics
-undergraduates"* (`arXiv:2107.00250v1`) under standard Lean axioms.
+undergraduates"* (`arXiv:2107.00250v2`) under standard Lean axioms.
 
 ## Main declarations
 
@@ -52,7 +52,7 @@ undergraduates"* (`arXiv:2107.00250v1`) under standard Lean axioms.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2107.00250v1`):
+- `main.tex` (`arXiv:2107.00250v2`):
   - `main.tex` L1728–1742: `Hyperplane`, `ClosedHalfSpacePos`, `ClosedHalfSpaceNeg`.
   - ``: `gordan_theorem`, `gordan_alternative`, `gordan_not_both`,
     `not_gordanPrimal_iff_gordanDual`.
@@ -65,7 +65,7 @@ undergraduates"* (`arXiv:2107.00250v1`) under standard Lean axioms.
 
 ## Formalization Notes
 
-- `main.tex` L3372 (`` (iv), `arXiv:2107.00250v1`): the concluding sentence
+- `main.tex` L3372 (`` (iv), `arXiv:2107.00250v2`): the concluding sentence
   states that the hyperplane `K` *"strongly separates `e` from `K`"*, where `K` is the hyperplane
   itself rather than the closed convex set `Y` (`e ∈ ℝⁿ \ Y`). Since every point of `K` has
   distance `0` from `K`, `K` cannot strongly separate `e` from `K`

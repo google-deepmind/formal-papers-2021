@@ -1,9 +1,11 @@
-# Category Theory with Examples in Probability Theory (`arXiv:2111.13837v1`)
+# Category Theory with Examples in Probability Theory (`arXiv:2111.13837v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
 All line references below refer to the compiled chapter
-`Capitulos/03Categorias.tex` in `arXiv:2111.13837v1`.
+`Capitulos/03Categorias.tex` in `arXiv:2111.13837v2`.
 
 1. **Order of composition in the deterministic stochastic function example**
    (`Capitulos/03Categorias.tex`, lines 262–304; displayed conclusion at line 302).
@@ -65,7 +67,7 @@ All line references below refer to the compiled chapter
 - **Title**: *Category theory with examples in probability theory*
 - **Author(s)**: Gabriel Granda (William Gabriel Granda Betancourt), Miguel Flores (Miguel Alfonso Flores Sánchez)
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2111.13837 (`arXiv:2111.13837v1`); arXiv math.CT (2021)
+- **Source**: https://arxiv.org/abs/2111.13837 (`arXiv:2111.13837v2`); arXiv math.CT (2021)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -74,7 +76,7 @@ All line references below refer to the compiled chapter
 
 This formalization covers all compiled mathematical definitions, propositions, lemmas, examples,
 observations, and diagram identities in `Capitulos/03Categorias.tex`
-(the sole mathematical chapter shipped in the `arXiv:2111.13837v1` LaTeX archive; the master file
+(the sole mathematical chapter shipped in the `arXiv:2111.13837v2` LaTeX archive; the master file
 `0Tesis.tex` also lists `\include{Capitulos/01Introduccion}` and `\include{Capitulos/02Probabilidad}`,
 neither of which is included in the arXiv source bundle).
 

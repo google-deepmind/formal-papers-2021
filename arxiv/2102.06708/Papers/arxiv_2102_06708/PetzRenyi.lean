@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: K. R. Parthasarathy,
 "A pedagogical note on the computation of relative entropy of two n-mode gaussian states",
-arXiv:2102.06708 (v1), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
+arXiv:2102.06708 (v2), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -26,7 +26,7 @@ import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 This module formalizes the Hilbert-space operator realization of Section 6 (*Petz-Rényi relative
 entropy $S_\alpha(\rho \parallel \sigma)$, $0 < \alpha < 1$ of two gaussian states*) of
 K. R. Parthasarathy, *"A pedagogical note on the computation of relative entropy of two $n$-mode
-gaussian states"*, `arXiv:2102.06708v1`, on `BosonFockSpace n` and arbitrary complex Hilbert
+gaussian states"*, `arXiv:2102.06708v2`, on `BosonFockSpace n` and arbitrary complex Hilbert
 spaces.
 
 ## Main declarations
@@ -83,7 +83,7 @@ All declarations below reside in `namespace Papers.«arxiv-2102.06708»`.
 
 ## Formalization notes
 
-* **Equation (6.1) (line 505)**: In `arXiv:2102.06708v1`, Equation (6.1) is printed as
+* **Equation (6.1) (line 505)**: In `arXiv:2102.06708v2`, Equation (6.1) is printed as
   $S_\alpha(\rho \parallel \sigma) = -\frac{1}{\alpha - 1}\log\mathrm{Tr}\,\rho^\alpha
   \sigma^{1-\alpha}$ with a stray leading minus sign. For $0 < \alpha < 1$, one has
   $-\frac{1}{\alpha - 1} = \frac{1}{1-\alpha} > 0$ while
@@ -95,7 +95,7 @@ All declarations below reside in `namespace Papers.«arxiv-2102.06708»`.
   \frac{1}{\alpha - 1}\log\mathrm{Tr}(\rho^\alpha \sigma^{1-\alpha}) \ge 0$, which is used in
   `opPetzRenyiRelativeEntropy`.
 * **Equations (6.18)–(6.20), (6.27), and (6.37)**: See
-  `Papers/arxiv-2102.06708/PetzRenyiLimit.lean` and `Papers/arxiv-2102.06708/README.md`
+  `Papers/arxiv_2102_06708/PetzRenyiLimit.lean` and `README.md`
   (`## Formalization Notes`).
 -/
 

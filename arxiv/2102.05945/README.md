@@ -1,5 +1,7 @@
 # A Formal Proof of Modal Completeness for Provability Logic
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Marco Maggesi and Cosimo Perini Brogi, *A formal proof of modal completeness for provability logic* (`arXiv:2102.05945`, DOI `10.4230/LIPIcs.ITP.2021.26`).
 
 ## Formalization Notes
@@ -15,7 +17,7 @@ All mathematical definitions, lemmas, and theorems in `glpaper.tex` (`arXiv:2102
 - **Title**: A formal proof of modal completeness for provability logic
 - **Authors**: Marco Maggesi, Cosimo Perini Brogi
 - **Copyright**: Copyright © 2021 Marco Maggesi and Cosimo Perini Brogi (retained under CC BY 4.0)
-- **Source**: [https://arxiv.org/abs/2102.05945](https://arxiv.org/abs/2102.05945) (`arXiv:2102.05945`, DOI `10.4230/LIPIcs.ITP.2021.26`, published in ITP 2021)
+- **Source**: [https://arxiv.org/abs/2102.05945](https://arxiv.org/abs/2102.05945) (`arXiv:2102.05945v1`, DOI `10.4230/LIPIcs.ITP.2021.26`, published in ITP 2021)
 - **Source Paper License**: CC BY 4.0 ([https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/); full legal text at [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Disclaimer of Warranties**: The source work and this adapted work are provided as-is and without warranties of any kind, to the extent permitted under Section 5 of CC BY 4.0.
 - **Modifications / Adaptation Notice**: These Lean 4 modules (`Papers/arxiv_2102_05945.lean` and `Papers/arxiv_2102_05945/*.lean`), and `README.md` are an AI-generated Lean 4 formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

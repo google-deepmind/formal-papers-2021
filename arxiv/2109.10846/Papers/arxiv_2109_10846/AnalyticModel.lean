@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shailesh Trivedi,
    "Bounded point evaluation for operators with the wandering subspace property",
-   arXiv:2109.10846 (v1), https://arxiv.org/abs/2109.10846.
+   arXiv:2109.10846 (v2), https://arxiv.org/abs/2109.10846.
    Original paper copyright (c) 2021 Shailesh Trivedi, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -26,7 +26,7 @@ Formalization under standard Lean axioms of the analytic model Hilbert space $\m
 the unitary equivalence $U : H \to \mathscr{H}$, Remark 3.1, Proposition 3.2, Theorem 3.3, and
 the operator reproducing kernel Hilbert space (ORKHS) identification from Section 3 of
 Shailesh Trivedi, *Bounded point evaluation for operators with the wandering subspace property*
-(`arXiv:2109.10846v1`).
+(`arXiv:2109.10846v2`).
 
 ## Main declarations
 
@@ -45,15 +45,15 @@ Shailesh Trivedi, *Bounded point evaluation for operators with the wandering sub
 
 ## Source correspondence
 
-* Section 3 setup, eqs. (3.1)–(3.2) (`arXiv:2109.10846v1`,
+* Section 3 setup, eqs. (3.1)–(3.2) (`arXiv:2109.10846v2`,
   `main.tex`, lines 705–713): `injective_evalOpKerPoly`, `KerPolyOnBpe`, `BpeModelSpace`,
   `bpeModelUnitary`, `IsModelBpe`, `modelBpe`, `modelBpeEval`.
-* Remark 3.1 (`arXiv:2109.10846v1`, `main.tex`, lines 715–717):
+* Remark 3.1 (`arXiv:2109.10846v2`, `main.tex`, lines 715–717):
   `IsLeftInvertible.interior_bpe_nonempty`.
-* Proposition 3.2 (`arXiv:2109.10846v1`, `main.tex`, lines 719–738):
+* Proposition 3.2 (`arXiv:2109.10846v2`, `main.tex`, lines 719–738):
   `bpeModelUnitary_coe_ker`, `range_bpeModelUnitary_ker`, `modelBpe_eq_bpe`,
   `modelBpeEval_bpeModelUnitary`.
-* Theorem 3.3 (`arXiv:2109.10846v1`, `main.tex`, lines 740–758) and ORKHS
+* Theorem 3.3 (`arXiv:2109.10846v2`, `main.tex`, lines 740–758) and ORKHS
   identification (lines 760–764): `modelShift`, `modelShift_bpeModelUnitary`,
   `injective_modelBpeEval_iff_bpeRangeSubmodule_eq_top`,
   `injective_modelFunction_iff_iSup_range_adjoint_modelBpeEval_eq_top`, `modelFunction`,

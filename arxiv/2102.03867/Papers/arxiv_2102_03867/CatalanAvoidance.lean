@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jeffrey B. Remmel and
    Sittipong Thamrongpairoj, "Positional Marked Patterns in Permutations",
-   arXiv:2102.03867v1, https://arxiv.org/abs/2102.03867 (DOI: 10.46298/dmtcs.7171).
+   arXiv:2102.03867v4, https://arxiv.org/abs/2102.03867 (DOI: 10.46298/dmtcs.7171).
    Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -22,7 +22,7 @@ import Mathlib.Order.Interval.Finset.Fin
 Self-contained proof of Knuth's maximum-element decomposition, dihedral pattern-avoidance
 equivalences, and the Simion–Schmidt bijection between `132`-avoiding and `123`-avoiding
 permutations, yielding `|S_n(τ)| = C_n` for every length-3 pattern `τ` (used for the constant term
-of `P_{n, τ}(x)` in Subsection 3.2 of `arXiv:2102.03867v1`, `pmp.tex` line 574).
+of `P_{n, τ}(x)` in Subsection 3.2 of `arXiv:2102.03867v4`, `pmp.tex` line 574).
 
 ## Main declarations
 

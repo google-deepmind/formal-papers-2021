@@ -1,7 +1,8 @@
 module
 
-public import Papers.arxiv_2108_06627.CompactInterpolation
+public import Papers.arxiv_2108_06627.CompactMethod
 
+import Papers.arxiv_2108_06627.CompactInterpolation
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import TauCeti.Analysis.Sobolev.W1p.Interval.Trace
@@ -9,7 +10,7 @@ import TauCeti.Analysis.Sobolev.W1p.Interval.Trace
 /-!
 # Third-Order Convergence of the Compact Variable-Coefficient Finite Element Method
 
-Formalization of Theorem 2 (`\label{femnew}`, lines 275–303) of Baiying Dong and Zhilin Li,
+Formalization of Theorem 2 (Section 4, lines 275–303) of Baiying Dong and Zhilin Li,
 *A simple third order compact finite element method for 1D BVP* (`arXiv:2108.06627v1`,
 https://arxiv.org/abs/2108.06627):
 
@@ -26,10 +27,10 @@ https://arxiv.org/abs/2108.06627):
 ## Source correspondence
 
 * `Third_order_1D_FEM_v1.tex` (`arXiv:2108.06627v1`), Section 4
-  (`\label{femnew}`, lines 275–303).
+  (Theorem 2, lines 275–303).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -355,9 +356,7 @@ private lemma nodalP1Interp_sub_modified_value_ae {N : ℕ} {xl xr β₀ : ℝ} 
       W1p volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2) =
       ∑ i : Fin N, z_rep (mesh i.succ.castSucc) •
         W1p.value (hatBasisH10 hlr hmesh i : W1p volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2) := by
-    rw [← W1p.valueL_apply]
-    change W1p.valueL (∑ j : Fin N, z_rep (mesh j.succ.castSucc) • hatBasisH10 hlr hmesh j).1 = _
-    rw [Submodule.coe_sum, map_sum]
+    rw [← W1p.valueL_apply, nodalP1InterpH10_def, Submodule.coe_sum, map_sum]
     exact Finset.sum_congr rfl fun i _ ↦ by rw [Submodule.coe_smul, map_smul, W1p.valueL_apply]
   have hv2 : W1p.value ((∑ i : Fin N, z_rep (mesh i.succ.castSucc) •
       modifiedBasisH10 hlr hβ₀ hβ_ge hβ_cd hB hq_cont hQ hmesh i :
@@ -1040,10 +1039,7 @@ private lemma norm_gradient_nodalP1Interp_sub_modified_le {xl xr β₀ : ℝ} {�
         W1p volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2) =
         ∑ i : Fin N, z_rep (mesh i.succ.castSucc) •
           W1p.gradient (hatBasisH10 hlr hmesh i : W1p volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2) := by
-      rw [← W1p.gradientL_apply]
-      change W1p.gradientL
-        (∑ j : Fin N, z_rep (mesh j.succ.castSucc) • hatBasisH10 hlr hmesh j).1 = _
-      rw [Submodule.coe_sum, map_sum]
+      rw [← W1p.gradientL_apply, nodalP1InterpH10_def, Submodule.coe_sum, map_sum]
       exact Finset.sum_congr rfl fun i _ ↦ by rw [Submodule.coe_smul, map_smul, W1p.gradientL_apply]
     have hg2 : W1p.gradient (w_star : W1p volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2) =
         ∑ i : Fin N, z_rep (mesh i.succ.castSucc) •
@@ -1333,24 +1329,25 @@ theorem compact_fem_third_order_convergence {xl xr β₀ : ℝ} {β q f : ℝ �
     (hF : W1p.value F =ᵐ[volume.restrict (Ioo xl xr)] f)
     (u : Wkp volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2 3)
     (hu : IsSturmLiouvilleWeakSol xl xr β q f (Wkp.firstOrder 2 u)) :
-    let hf_lp : MemLp f 2 (volume.restrict (Ioo xl xr)) := (Lp.memLp (W1p.value F)).ae_eq hF
     ∃ C_H1 > 0, ∃ C_e > 0, ∃ C_L2 > 0,
       ∀ {N : ℕ} {mesh : Fin (N + 2) → ℝ}
         (hmesh : Order.IsStrictIntervalSubdivision mesh xl xr),
         ‖Wkp.firstOrder 2 u -
-            (compactFemSol hlr hβ₀ hβ_ge hβ_cd hB hq_cont hQ hq0 F hf_lp hmesh :
+            (compactFemSol hlr hβ₀ hβ_ge hβ_cd hB hq_cont hQ hq0 F
+              ((Lp.memLp (W1p.value F)).ae_eq hF) hmesh :
               W1p volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2)‖ ≤
           C_H1 * subdivisionMeshSize mesh ^ 2 ∧
         sturmLiouvilleEnergyNorm xl xr β q
           (Wkp.firstOrder 2 u -
-            (compactFemSol hlr hβ₀ hβ_ge hβ_cd hB hq_cont hQ hq0 F hf_lp hmesh :
+            (compactFemSol hlr hβ₀ hβ_ge hβ_cd hB hq_cont hQ hq0 F
+              ((Lp.memLp (W1p.value F)).ae_eq hF) hmesh :
               W1p volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2)) ≤
           C_e * subdivisionMeshSize mesh ^ 2 ∧
         ‖Wkp.value 3 u -
-            W1p.value (compactFemSol hlr hβ₀ hβ_ge hβ_cd hB hq_cont hQ hq0 F hf_lp hmesh :
+            W1p.value (compactFemSol hlr hβ₀ hβ_ge hβ_cd hB hq_cont hQ hq0 F
+              ((Lp.memLp (W1p.value F)).ae_eq hF) hmesh :
               W1p volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2)‖ ≤
           C_L2 * subdivisionMeshSize mesh ^ 3 := by
-  dsimp only
   have hf_lp : MemLp f 2 (volume.restrict (Ioo xl xr)) := (Lp.memLp (W1p.value F)).ae_eq hF
   have hβ_inf := memLp_top_of_contDiffOn_of_exists_wkp_two hlr hβ_cd hB
   have hq_inf := memLp_top_of_continuousOn_of_exists_w1p hlr hq_cont hQ

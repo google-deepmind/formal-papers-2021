@@ -1,12 +1,14 @@
-# Confined Position-Dependent Mass Harmonic Oscillators via Point Canonical Transformation (`arXiv:2105.02707v1`)
+# Confined Position-Dependent Mass Harmonic Oscillators via Point Canonical Transformation (`arXiv:2105.02707v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of *Comment on `Exact solution of the position-dependent effective mass and angular frequency Schrödinger equation: harmonic oscillator model with quantized confinement parameter'* by C. Quesne.
 
 ## Formalization Notes
 
-Source: C. Quesne, *Comment on `Exact solution of the position-dependent effective mass and angular frequency Schrödinger equation: harmonic oscillator model with quantized confinement parameter'*, `arXiv:2105.02707` (`arXiv:2105.02707v1`), `main.tex` (*J. Phys. A: Math. Theor.* 54 (2021) 368001).
+Source: C. Quesne, *Comment on `Exact solution of the position-dependent effective mass and angular frequency Schrödinger equation: harmonic oscillator model with quantized confinement parameter'*, `arXiv:2105.02707` (`arXiv:2105.02707v2`), `main.tex` (*J. Phys. A: Math. Theor.* 54 (2021) 368001).
 
-Three minor statement discrepancies appear in the compiled source text of `arXiv:2105.02707v1`. Each is formally witnessed on genuine carriers under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) and accompanied by its sharp amended formulation.
+Three minor statement discrepancies appear in the compiled source text of `arXiv:2105.02707v2`. Each is formally witnessed on genuine carriers under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) and accompanied by its sharp amended formulation.
 
 ### 1. Rosen–Morse II parameter condition (``, `main.tex:132`): `|B| < A^2` vs. `B < A^2`
 
@@ -36,14 +38,14 @@ Three minor statement discrepancies appear in the compiled source text of `arXiv
 - **Title**: *Comment on `Exact solution of the position-dependent effective mass and angular frequency Schr\"odinger equation: harmonic oscillator model with quantized confinement parameter'*
 - **Author(s)**: C. Quesne
 - **Copyright**: Copyright © 2021 C. Quesne (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.02707 (`arXiv:2105.02707v1`); J. Phys. A: Math. Theor. 54 (2021) 368001 (6pp)
+- **Source**: https://arxiv.org/abs/2105.02707 (`arXiv:2105.02707v2`); J. Phys. A: Math. Theor. 54 (2021) 368001 (6pp)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-Every definition, identity, bound-state wavefunction, energy formula, Schrödinger eigenvalue equation, and normalization result in `arXiv:2105.02707v1` is formalized inside `namespace Papers.arxiv_2105_02707` and verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero external megatheorems or unproved conjecture hypotheses. Three minor statement discrepancies in the compiled source text (`B < A^2` vs. `|B| < A^2`, the Gegenbauer argument `u` vs. `tanh u` at `B = 0`, and the `L²(-a, a)` normalizability vs. boundary-vanishing threshold `n < A - 1`) are documented with verified counterexamples and adjusted formulations in `## Formalization Notes`.
+Every definition, identity, bound-state wavefunction, energy formula, Schrödinger eigenvalue equation, and normalization result in `arXiv:2105.02707v2` is formalized inside `namespace Papers.arxiv_2105_02707` and verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero external megatheorems or unproved conjecture hypotheses. Three minor statement discrepancies in the compiled source text (`B < A^2` vs. `|B| < A^2`, the Gegenbauer argument `u` vs. `tanh u` at `B = 0`, and the `L²(-a, a)` normalizability vs. boundary-vanishing threshold `n < A - 1`) are documented with verified counterexamples and adjusted formulations in `## Formalization Notes`.
 
 ## Shared Mathematical Carriers
 

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pertti Mattila, "Parabolic rectifiability,
-   tangent planes and tangent measures", arXiv:2103.16401 (v2), https://arxiv.org/abs/2103.16401.
+   tangent planes and tangent measures", arXiv:2103.16401 (v4), https://arxiv.org/abs/2103.16401.
    Original paper copyright (c) 2021 Pertti Mattila, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -55,7 +55,7 @@ the density-one restriction and Radon–Nikodym invariance properties of tangent
 
 ## Source correspondence
 
-* Section 4, Definition 4.3 (lines 454–462 of `arXiv:2103.16401v2`): `ParabolicSpace.TendstoVague`,
+* Section 4, Definition 4.3 (lines 454–462 of `arXiv:2103.16401v4`): `ParabolicSpace.TendstoVague`,
   `ParabolicSpace.tangentMeasures`, `ParabolicSpace.HasUniqueTangentMeasure`.
 * Section 4, Lemma 4.5 (`\label{tanlemma}`, lines 476–486):
   `ParabolicSpace.tangentMeasures_restrict_eq`,

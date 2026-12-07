@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Helmut Prodinger, "Weighted unary-binary
-   trees, Hex-trees, marked ordered trees, and related structures", arXiv:2106.14782 (v1),
+   trees, Hex-trees, marked ordered trees, and related structures", arXiv:2106.14782 (v2),
    https://arxiv.org/abs/2106.14782. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ $\frac{1}{z}\sum_{h \ge 1} q_h(z)$ (`main.tex:888`), exact Taylor-coefficient id
 `markedTotalHeight (N + 1) - markedTreeCount (N + 1)` at $z = 0$, and the sectorial Euler–Maclaurin
 limit for $\tau \sum_{k \ge 1} \frac{1}{e^{k\tau} - 1} + \log(1 - e^{-\tau})$ (`main.tex:899`) from
 Section 5 (*The height*, lines 885–905) of Helmut Prodinger, *"Weighted unary-binary trees,
-Hex-trees, marked ordered trees, and related structures"* (`arXiv:2106.14782v1`), under standard
+Hex-trees, marked ordered trees, and related structures"* (`arXiv:2106.14782v2`), under standard
 Lean axioms.
 
 ## Main declarations

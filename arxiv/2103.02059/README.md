@@ -1,14 +1,16 @@
-# Observer Path Planning for Maximum Information (`arXiv:2103.02059v1`)
+# Observer Path Planning for Maximum Information (`arXiv:2103.02059v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Formalization in Lean 4 of the optimal control formulations, Pontryagin Maximum Principle,
 analytical optimality conditions, polar coordinate formulation, and numerical discretization
 convergence results from C. Yalçın Kaya, *Observer Path Planning for Maximum Information*
-(`arXiv:2103.02059v1`, *Optimization*, 2021).
+(`arXiv:2103.02059v2`, *Optimization*, 2021).
 
 ## Formalization Notes
 
 1. **Section 4 (`bot6.tex`, lines 605–606, polar coordinate ODE for `β`)**:
-   In the Section 4 paragraph *Formulation in polar coordinates* of `arXiv:2103.02059v1`
+   In the Section 4 paragraph *Formulation in polar coordinates* of `arXiv:2103.02059v2`
    (`bot6.tex`, lines 605–606), the polar bearing-angle differential equation is written as
    $$\dot{\beta}(t) = \frac{v}{r(t)}\sin(\beta(t) - \theta(t))\,.$$
    Under the stated definitions $r(t) = (x(t)^2 + y(t)^2)^{1/2}$, $\tan\beta(t) = y(t)/x(t)$ (with
@@ -35,7 +37,7 @@ convergence results from C. Yalçın Kaya, *Observer Path Planning for Maximum I
 - **Title**: *Observer Path Planning for Maximum Information*
 - **Author(s)**: C. Yalçın Kaya
 - **Copyright**: Copyright © 2021 C. Yalçın Kaya (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.02059 (`arXiv:2103.02059v1`, source file `bot6.tex`,
+- **Source**: https://arxiv.org/abs/2103.02059 (`arXiv:2103.02059v2`, source file `bot6.tex`,
   dated 2021-03-02); DOI: https://doi.org/10.1080/02331934.2021.2011868; *Optimization*, 2021
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
   (https://creativecommons.org/licenses/by/4.0/, legal code:

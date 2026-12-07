@@ -1,11 +1,13 @@
-# On $(k, l, H)$-Kernels by Walks and the $H$-Class Digraph (`arXiv:2105.00044v1`)
+# On $(k, l, H)$-Kernels by Walks and the $H$-Class Digraph (`arXiv:2105.00044v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *On $(k,l,H)$-kernels by walks and the H-class digraph*
 - **Author(s)**: Hortensia Galeana-Sánchez, Miguel Tecpa-Galván
 - **Copyright**: Copyright © 2021 Hortensia Galeana-Sánchez, Miguel Tecpa-Galván (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.00044 (`arXiv:2105.00044v1`); `main.tex`; arXiv math.CO (2021)
+- **Source**: https://arxiv.org/abs/2105.00044 (`arXiv:2105.00044v2`); `main.tex`; arXiv math.CO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -17,7 +19,7 @@
 This formalization covers all definitions, intermediate lemmas, propositions, theorems, corollaries,
 parameter-matched finite witnesses illustrating Figures 1–2 (whose external graphics `Imagen1` and
 `Imagen2` are omitted from the arXiv source archive), and sharp counterexamples across Sections 1–5
-of `arXiv:2105.00044v1` under standard Lean axioms. All statements are formulated on canonical
+of `arXiv:2105.00044v2` under standard Lean axioms. All statements are formulated on canonical
 digraph, walk, path-kernel, $(k, l)$-kernel, unilateral, and strongly connected carriers from
 `PaperLib.Combinatorics.Digraph.PathKernel` and `PaperLib.Combinatorics.Digraph.Unilateral`.
 Following the standing convention of Section 2 ("For terminology and notation not defined here, we
@@ -74,11 +76,11 @@ counterexamples and repaired theorems.
 
 All items below refer to the compiled LaTeX source `main.tex` of
 Hortensia Galeana-Sánchez and Miguel Tecpa-Galván, *On $(k,l,H)$-kernels by walks and the
-$H$-class digraph*, `arXiv:2105.00044v1`.
+$H$-class digraph*, `arXiv:2105.00044v2`.
 
 ### 1. Lemma 3.1(b) (Section 3, lines 165, 170)
 
-- **Source statement (`arXiv:2105.00044v1`)**: Lemma 3.1(b) states that if $x \in V(D)$ is
+- **Source statement (`arXiv:2105.00044v2`)**: Lemma 3.1(b) states that if $x \in V(D)$ is
   obstruction-free in $(D, \rho)$ and $d(x) \neq 0$, then there exists a unique class
   $F \in \mathscr{F}$ such that $x \in V(D\langle F \rangle)$.
 - **Discrepancy**: When $x$ is a source ($d^-(x) = 0$ and $d^+(x) \geq 2$) or a sink
@@ -99,7 +101,7 @@ $H$-class digraph*, `arXiv:2105.00044v1`.
 
 ### 2. Proposition 4.4 (Section 4, lines 473–476; proof line 488)
 
-- **Source statement (`arXiv:2105.00044v1`)**: Proposition 4.4 (lines 473–476) omits the hypothesis
+- **Source statement (`arXiv:2105.00044v2`)**: Proposition 4.4 (lines 473–476) omits the hypothesis
   that $\mathscr{F}$ is walk-preservative, whereas its proof on line 488 invokes Lemma 3.5(a)
   (which assumes every $F \in \mathscr{F}$ is strongly connected,
   not merely $F \in \mathcal{S}$) together with Proposition 3.9 (line 274), which

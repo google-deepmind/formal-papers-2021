@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2103.15993v3`
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Aleksandr Y. Aravkin, Robert Baraldi, and Dominique Orban,
 *A Proximal Quasi-Newton Trust-Region Method for Nonsmooth Regularized Optimization*
 (`arXiv:2103.15993v3`, DOI `10.1137/21m1409536`).

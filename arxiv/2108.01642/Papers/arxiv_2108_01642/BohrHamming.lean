@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 John T. Griesmer, "Separating topological recurrence from measurable recurrence: exposition and
-extension of Kriz's example", arXiv:2108.01642 (v2), https://arxiv.org/abs/2108.01642.
+extension of Kriz's example", arXiv:2108.01642 (v4), https://arxiv.org/abs/2108.01642.
 Original paper copyright (c) 2021 John T. Griesmer, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -26,7 +26,7 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 This module formalizes Section 4 and the Section 5 proofs of
 Lemma `\label{lem:TildeHproperties}` Parts (ii)–(iii) of John T. Griesmer,
 *Separating topological recurrence from measurable recurrence: exposition and extension of Kriz's
-example* (`arXiv:2108.01642v2`), under standard Lean axioms:
+example* (`arXiv:2108.01642v4`), under standard Lean axioms:
 
 1. **Dyadic $2$-torsion subgroup $G_d = \{0, 1/2\}^d \subseteq \mathbb{T}^d$**:
    `zmodTwoToTorus`, `dyadicTorusSubgroup`, `zmodTwoEquivDyadicTorus`, `allHalves`, and
@@ -70,7 +70,7 @@ example* (`arXiv:2108.01642v2`), under standard Lean axioms:
 ## Source correspondence
 
 Corresponds to John T. Griesmer, *Separating topological recurrence from measurable recurrence:
-exposition and extension of Kriz's example*, `arXiv:2108.01642v2`:
+exposition and extension of Kriz's example*, `arXiv:2108.01642v4`:
 
 - `\label{sec:BH}` (L527): `zmodTwoToTorus`, `dyadicTorusSubgroup`, `zmodTwoEquivDyadicTorus`,
   `allHalves`, `dyadicHammingBall`.
@@ -90,7 +90,7 @@ exposition and extension of Kriz's example*, `arXiv:2108.01642v2`:
 ## Formalization Notes
 
 In the proof of Lemma `\label{lem:LiftNonrecurrence2}` (`KrizInDiff_revised_denseness.tex`,
-L594–595 of `arXiv:2108.01642v2`), Lemma `\label{lem:LiftNonrecurrence1}` is invoked for an
+L594–595 of `arXiv:2108.01642v4`), Lemma `\label{lem:LiftNonrecurrence1}` is invoked for an
 arbitrary $\bm\alpha \in \mathbb{T}^d$, whereas Lemma `\label{lem:LiftNonrecurrence1}` requires
 $\mathbb{Z}\bm\alpha$ to be dense in $\mathbb{T}^d$ (which fails, e.g., for $\bm\alpha = 0$ in
 $d \ge 1$). Lemma `\label{lem:LiftNonrecurrence2}` itself holds unconditionally (and uniformly)

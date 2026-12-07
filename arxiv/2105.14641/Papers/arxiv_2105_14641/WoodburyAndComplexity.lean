@@ -32,9 +32,15 @@ axioms.
   rank-1 Woodbury inverse and pencil decomposition (Section III.D, lines 589–594), including the
   restored `-P\mathbf{Z}_e(\boldsymbol{\theta})/(1 + P\mathbf{z}_e\mathbf{z}_e^\dagger)` term
   and a counterexample to the literal line-593 formula without that term.
+- `MulCounted`, `countedWoodburyPencil`, `countedBeamformerUpdate`, `countedQuadCoeffs`,
+  `countedCoordUpdateParams`, `countedPhaseSweep`, `countedBcamStep`: multiplication-counted
+  operational model of Algorithm 1's linear-algebraic and coordinate-wise arithmetic kernels
+  (including explicit `\mathbf{z}_e`/`\mathbf{Z}_e` formation for the repaired Woodbury pencil),
+  with exact functional correctness proofs (`*_val`) and extracted multiplication counts
+  (`*_mulCount`).
 - `wUpdateMulCount`, `phaseUpdateMulCount`, `phaseSweepMulCount`, `bcamIterMulCount`,
   `wUpdateMulCount_isBigO`, `phaseUpdateMulCount_isBigO`, `phaseSweepMulCount_isBigO`,
-  `bcamIterMulCount_isBigO`: complex multiplication counts and
+  `bcamIterMulCount_isBigO`: extracted complex multiplication counts and
   `\mathcal{O}(N^3 + N N_{\mathrm{ris}} + N_{\mathrm{ris}}^2)` per-iteration complexity bounds.
 - `exists_nonVacuityWitness`, `exists_hasUniquePhaseCoordMax_witness`: concrete non-degenerate
   MISO-RIS witnesses (`N = 2`, `N_{\mathrm{ris}} = 2`, `P = 1`).
@@ -54,6 +60,9 @@ axioms.
   multiplying the rank-1 Woodbury correction in line 589 against `\mathbf{I}`. Both the exact
   repaired identity (`rayleighPencilMatrix_eq_woodbury`) and a concrete counterexample to the
   unrepaired formula (`exists_woodbury_pencil_omitted_term_counterexample`) are proved below.
+  Accordingly, `countedWoodburyPencil` and `wUpdateMulCount` explicitly include the
+  `\mathbf{z}_e(\boldsymbol{\theta})` and `\mathbf{Z}_e(\boldsymbol{\theta})` formation costs
+  required by the repaired Woodbury identity (remaining in `\mathcal{O}(N^3 + N N_{\mathrm{ris}})`).
 -/
 
 public section
@@ -269,40 +278,783 @@ theorem exists_woodbury_pencil_omitted_term_counterexample :
     Matrix.one_apply_eq, Matrix.smul_apply, hze00, smul_eq_mul, mul_one, Complex.ofReal_one] at h00
   norm_num at h00
 
+/-- A computation returning a value of type `α` paired with the exact count of scalar
+arithmetic multiplications executed (`.1`, i.e., `mulCount`, and `.2`, i.e., computed value). -/
+abbrev MulCounted (α : Type*) := ℕ × α
+
+private def MulCounted.pure {α : Type*} (a : α) : MulCounted α := (0, a)
+
+private def MulCounted.bind {α β : Type*} (x : MulCounted α) (f : α → MulCounted β) :
+    MulCounted β :=
+  let y := f x.2
+  (x.1 + y.1, y.2)
+
+private def countedMul (x y : ℂ) : MulCounted ℂ := (1, x * y)
+
+private def countedRealMul (x y : ℝ) : MulCounted ℝ := (1, x * y)
+
+private noncomputable def countedInv (x : ℂ) : MulCounted ℂ := (1, x⁻¹)
+
+private noncomputable def countedNormSq (x : ℂ) : MulCounted ℝ := (1, ‖x‖ ^ 2)
+
+private def countedDiagMulVecAux {m : ℕ} (d v : Fin m → ℂ) :
+    (k : ℕ) → k ≤ m → MulCounted (Fin m → ℂ)
+  | 0, _ => MulCounted.pure (fun _ ↦ 0)
+  | k + 1, hk =>
+    MulCounted.bind (countedDiagMulVecAux d v k (Nat.le_of_succ_le hk)) fun acc ↦
+      MulCounted.bind (countedMul (d ⟨k, hk⟩) (v ⟨k, hk⟩)) fun prod ↦
+        MulCounted.pure (Function.update acc ⟨k, hk⟩ prod)
+
+private def countedDiagMulVec {m : ℕ} (d v : Fin m → ℂ) : MulCounted (Fin m → ℂ) :=
+  countedDiagMulVecAux d v m le_rfl
+
+private lemma countedDiagMulVecAux_mulCount {m : ℕ} (d v : Fin m → ℂ) :
+    ∀ (k : ℕ) (hk : k ≤ m), (countedDiagMulVecAux d v k hk).1 = k
+  | 0, _ => rfl
+  | k + 1, hk => by
+    simp [countedDiagMulVecAux, MulCounted.bind, MulCounted.pure, countedMul,
+      countedDiagMulVecAux_mulCount d v k (Nat.le_of_succ_le hk)]
+
+private lemma countedDiagMulVecAux_val {m : ℕ} (d v : Fin m → ℂ) :
+    ∀ (k : ℕ) (hk : k ≤ m) (i : Fin m),
+      (countedDiagMulVecAux d v k hk).2 i = if i.1 < k then d i * v i else 0
+  | 0, _, i => by simp [countedDiagMulVecAux, MulCounted.pure]
+  | k + 1, hk, i => by
+    simp only [countedDiagMulVecAux, MulCounted.bind, MulCounted.pure, countedMul]
+    by_cases hi : i = ⟨k, hk⟩
+    · subst hi
+      simp
+    · have hne : i.1 ≠ k := fun h ↦ hi (Fin.ext h)
+      rw [Function.update_of_ne hi,
+        countedDiagMulVecAux_val d v k (Nat.le_of_succ_le hk) i]
+      have hlt : i.1 < k + 1 ↔ i.1 < k := by omega
+      simp [hlt]
+
+private lemma countedDiagMulVec_mulCount {m : ℕ} (d v : Fin m → ℂ) :
+    (countedDiagMulVec d v).1 = m :=
+  countedDiagMulVecAux_mulCount d v m le_rfl
+
+private lemma countedDiagMulVec_val {m : ℕ} (d v : Fin m → ℂ) :
+    (countedDiagMulVec d v).2 = Matrix.diagonal d *ᵥ v := by
+  ext i
+  rw [countedDiagMulVec, countedDiagMulVecAux_val d v m le_rfl i]
+  simp [i.isLt, Matrix.mulVec_diagonal]
+
+private def countedDotAux {m : ℕ} (u v : Fin m → ℂ) :
+    (k : ℕ) → k ≤ m → MulCounted ℂ
+  | 0, _ => MulCounted.pure 0
+  | k + 1, hk =>
+    MulCounted.bind (countedDotAux u v k (Nat.le_of_succ_le hk)) fun acc ↦
+      MulCounted.bind (countedMul (u ⟨k, hk⟩) (v ⟨k, hk⟩)) fun prod ↦
+        MulCounted.pure (acc + prod)
+
+private def countedDot {m : ℕ} (u v : Fin m → ℂ) : MulCounted ℂ :=
+  countedDotAux u v m le_rfl
+
+private lemma countedDotAux_mulCount {m : ℕ} (u v : Fin m → ℂ) :
+    ∀ (k : ℕ) (hk : k ≤ m), (countedDotAux u v k hk).1 = k
+  | 0, _ => rfl
+  | k + 1, hk => by
+    simp [countedDotAux, MulCounted.bind, MulCounted.pure, countedMul,
+      countedDotAux_mulCount u v k (Nat.le_of_succ_le hk)]
+
+private lemma countedDotAux_val {m : ℕ} (u v : Fin m → ℂ) :
+    ∀ (k : ℕ) (hk : k ≤ m),
+      (countedDotAux u v k hk).2 =
+        ∑ i : Fin m, if i.1 < k then u i * v i else 0
+  | 0, _ => by simp [countedDotAux, MulCounted.pure]
+  | k + 1, hk => by
+    simp only [countedDotAux, MulCounted.bind, MulCounted.pure, countedMul]
+    rw [countedDotAux_val u v k (Nat.le_of_succ_le hk)]
+    rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ (⟨k, hk⟩ : Fin m))]
+    have hk_term : (if (⟨k, hk⟩ : Fin m).1 < k then u ⟨k, hk⟩ * v ⟨k, hk⟩ else 0) = 0 := by
+      simp
+    rw [hk_term, zero_add, add_comm _ (u ⟨k, hk⟩ * v ⟨k, hk⟩)]
+    rw [← Finset.add_sum_erase Finset.univ (fun i : Fin m ↦ if i.1 < k + 1 then u i * v i else 0)
+      (Finset.mem_univ (⟨k, hk⟩ : Fin m))]
+    simp only [lt_add_one, ↓reduceIte]
+    congr 1
+    refine Finset.sum_congr rfl fun i hi ↦ ?_
+    have hne : i.1 ≠ k := fun h ↦ Finset.ne_of_mem_erase hi (Fin.ext h)
+    have hlt : i.1 < k + 1 ↔ i.1 < k := by omega
+    simp [hlt]
+
+private lemma countedDot_mulCount {m : ℕ} (u v : Fin m → ℂ) :
+    (countedDot u v).1 = m :=
+  countedDotAux_mulCount u v m le_rfl
+
+private lemma countedDot_val {m : ℕ} (u v : Fin m → ℂ) :
+    (countedDot u v).2 = u ⬝ᵥ v := by
+  rw [countedDot, countedDotAux_val u v m le_rfl]
+  simp [dotProduct]
+
+private def countedVecMulMatAux {m n : ℕ} (v : Fin m → ℂ) (M : Matrix (Fin m) (Fin n) ℂ) :
+    (k : ℕ) → k ≤ n → MulCounted (Fin n → ℂ)
+  | 0, _ => MulCounted.pure (fun _ ↦ 0)
+  | k + 1, hk =>
+    MulCounted.bind (countedVecMulMatAux v M k (Nat.le_of_succ_le hk)) fun acc ↦
+      MulCounted.bind (countedDot v (fun i ↦ M i ⟨k, hk⟩)) fun entry ↦
+        MulCounted.pure (Function.update acc ⟨k, hk⟩ entry)
+
+private def countedVecMulMat {m n : ℕ} (v : Fin m → ℂ) (M : Matrix (Fin m) (Fin n) ℂ) :
+    MulCounted (Fin n → ℂ) :=
+  countedVecMulMatAux v M n le_rfl
+
+private lemma countedVecMulMatAux_mulCount {m n : ℕ} (v : Fin m → ℂ)
+    (M : Matrix (Fin m) (Fin n) ℂ) :
+    ∀ (k : ℕ) (hk : k ≤ n), (countedVecMulMatAux v M k hk).1 = k * m
+  | 0, _ => by simp [countedVecMulMatAux, MulCounted.pure]
+  | k + 1, hk => by
+    simp only [countedVecMulMatAux, MulCounted.bind, MulCounted.pure, countedDot_mulCount,
+      countedVecMulMatAux_mulCount v M k (Nat.le_of_succ_le hk)]
+    ring
+
+private lemma countedVecMulMatAux_val {m n : ℕ} (v : Fin m → ℂ)
+    (M : Matrix (Fin m) (Fin n) ℂ) :
+    ∀ (k : ℕ) (hk : k ≤ n) (j : Fin n),
+      (countedVecMulMatAux v M k hk).2 j =
+        if j.1 < k then v ⬝ᵥ (fun i ↦ M i j) else 0
+  | 0, _, j => by simp [countedVecMulMatAux, MulCounted.pure]
+  | k + 1, hk, j => by
+    simp only [countedVecMulMatAux, MulCounted.bind, MulCounted.pure, countedDot_val]
+    by_cases hj : j = ⟨k, hk⟩
+    · subst hj
+      simp
+    · have hne : j.1 ≠ k := fun h ↦ hj (Fin.ext h)
+      rw [Function.update_of_ne hj,
+        countedVecMulMatAux_val v M k (Nat.le_of_succ_le hk) j]
+      have hlt : j.1 < k + 1 ↔ j.1 < k := by omega
+      simp [hlt]
+
+private lemma countedVecMulMat_mulCount {m n : ℕ} (v : Fin m → ℂ) (M : Matrix (Fin m) (Fin n) ℂ) :
+    (countedVecMulMat v M).1 = m * n := by
+  rw [countedVecMulMat, countedVecMulMatAux_mulCount v M n le_rfl, mul_comm]
+
+private lemma countedVecMulMat_val {m n : ℕ} (v : Fin m → ℂ) (M : Matrix (Fin m) (Fin n) ℂ) :
+    (countedVecMulMat v M).2 = v ᵥ* M := by
+  ext j
+  rw [countedVecMulMat, countedVecMulMatAux_val v M n le_rfl j]
+  simp [j.isLt]
+  rfl
+
+private def countedMatMulVecAux {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℂ) (v : Fin n → ℂ) :
+    (k : ℕ) → k ≤ m → MulCounted (Fin m → ℂ)
+  | 0, _ => MulCounted.pure (fun _ ↦ 0)
+  | k + 1, hk =>
+    MulCounted.bind (countedMatMulVecAux M v k (Nat.le_of_succ_le hk)) fun acc ↦
+      MulCounted.bind (countedDot (fun j ↦ M ⟨k, hk⟩ j) v) fun entry ↦
+        MulCounted.pure (Function.update acc ⟨k, hk⟩ entry)
+
+private def countedMatMulVec {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℂ) (v : Fin n → ℂ) :
+    MulCounted (Fin m → ℂ) :=
+  countedMatMulVecAux M v m le_rfl
+
+private lemma countedMatMulVecAux_mulCount {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℂ)
+    (v : Fin n → ℂ) :
+    ∀ (k : ℕ) (hk : k ≤ m), (countedMatMulVecAux M v k hk).1 = k * n
+  | 0, _ => by simp [countedMatMulVecAux, MulCounted.pure]
+  | k + 1, hk => by
+    simp only [countedMatMulVecAux, MulCounted.bind, MulCounted.pure, countedDot_mulCount,
+      countedMatMulVecAux_mulCount M v k (Nat.le_of_succ_le hk)]
+    ring
+
+private lemma countedMatMulVecAux_val {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℂ) (v : Fin n → ℂ) :
+    ∀ (k : ℕ) (hk : k ≤ m) (i : Fin m),
+      (countedMatMulVecAux M v k hk).2 i =
+        if i.1 < k then (fun j ↦ M i j) ⬝ᵥ v else 0
+  | 0, _, i => by simp [countedMatMulVecAux, MulCounted.pure]
+  | k + 1, hk, i => by
+    simp only [countedMatMulVecAux, MulCounted.bind, MulCounted.pure, countedDot_val]
+    by_cases hi : i = ⟨k, hk⟩
+    · subst hi
+      simp
+    · have hne : i.1 ≠ k := fun h ↦ hi (Fin.ext h)
+      rw [Function.update_of_ne hi,
+        countedMatMulVecAux_val M v k (Nat.le_of_succ_le hk) i]
+      have hlt : i.1 < k + 1 ↔ i.1 < k := by omega
+      simp [hlt]
+
+private lemma countedMatMulVec_mulCount {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℂ) (v : Fin n → ℂ) :
+    (countedMatMulVec M v).1 = m * n :=
+  countedMatMulVecAux_mulCount M v m le_rfl
+
+private lemma countedMatMulVec_val {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℂ) (v : Fin n → ℂ) :
+    (countedMatMulVec M v).2 = M *ᵥ v := by
+  ext i
+  rw [countedMatMulVec, countedMatMulVecAux_val M v m le_rfl i]
+  simp [i.isLt]
+  rfl
+
+private def countedScaleVecAux {m : ℕ} (c : ℂ) (v : Fin m → ℂ) :
+    (k : ℕ) → k ≤ m → MulCounted (Fin m → ℂ)
+  | 0, _ => MulCounted.pure (fun _ ↦ 0)
+  | k + 1, hk =>
+    MulCounted.bind (countedScaleVecAux c v k (Nat.le_of_succ_le hk)) fun acc ↦
+      MulCounted.bind (countedMul c (v ⟨k, hk⟩)) fun scaled ↦
+        MulCounted.pure (Function.update acc ⟨k, hk⟩ scaled)
+
+private def countedScaleVec {m : ℕ} (c : ℂ) (v : Fin m → ℂ) : MulCounted (Fin m → ℂ) :=
+  countedScaleVecAux c v m le_rfl
+
+private lemma countedScaleVecAux_mulCount {m : ℕ} (c : ℂ) (v : Fin m → ℂ) :
+    ∀ (k : ℕ) (hk : k ≤ m), (countedScaleVecAux c v k hk).1 = k
+  | 0, _ => rfl
+  | k + 1, hk => by
+    simp [countedScaleVecAux, MulCounted.bind, MulCounted.pure, countedMul,
+      countedScaleVecAux_mulCount c v k (Nat.le_of_succ_le hk)]
+
+private lemma countedScaleVecAux_val {m : ℕ} (c : ℂ) (v : Fin m → ℂ) :
+    ∀ (k : ℕ) (hk : k ≤ m) (i : Fin m),
+      (countedScaleVecAux c v k hk).2 i = if i.1 < k then c * v i else 0
+  | 0, _, i => by simp [countedScaleVecAux, MulCounted.pure]
+  | k + 1, hk, i => by
+    simp only [countedScaleVecAux, MulCounted.bind, MulCounted.pure, countedMul]
+    by_cases hi : i = ⟨k, hk⟩
+    · subst hi
+      simp
+    · have hne : i.1 ≠ k := fun h ↦ hi (Fin.ext h)
+      rw [Function.update_of_ne hi,
+        countedScaleVecAux_val c v k (Nat.le_of_succ_le hk) i]
+      have hlt : i.1 < k + 1 ↔ i.1 < k := by omega
+      simp [hlt]
+
+private lemma countedScaleVec_mulCount {m : ℕ} (c : ℂ) (v : Fin m → ℂ) :
+    (countedScaleVec c v).1 = m :=
+  countedScaleVecAux_mulCount c v m le_rfl
+
+private lemma countedScaleVec_val {m : ℕ} (c : ℂ) (v : Fin m → ℂ) :
+    (countedScaleVec c v).2 = c • v := by
+  ext i
+  rw [countedScaleVec, countedScaleVecAux_val c v m le_rfl i]
+  simp [i.isLt]
+
+private def countedOuterProductAux {n : ℕ} (u v : Fin n → ℂ) :
+    (k : ℕ) → k ≤ n → MulCounted (Matrix (Fin n) (Fin n) ℂ)
+  | 0, _ => MulCounted.pure 0
+  | k + 1, hk =>
+    MulCounted.bind (countedOuterProductAux u v k (Nat.le_of_succ_le hk)) fun acc ↦
+      MulCounted.bind (countedScaleVec (u ⟨k, hk⟩) v) fun row ↦
+        MulCounted.pure (Matrix.of fun r c ↦ if r = ⟨k, hk⟩ then row c else acc r c)
+
+private def countedOuterProduct {n : ℕ} (u v : Fin n → ℂ) :
+    MulCounted (Matrix (Fin n) (Fin n) ℂ) :=
+  countedOuterProductAux u v n le_rfl
+
+private lemma countedOuterProductAux_mulCount {n : ℕ} (u v : Fin n → ℂ) :
+    ∀ (k : ℕ) (hk : k ≤ n), (countedOuterProductAux u v k hk).1 = k * n
+  | 0, _ => by simp [countedOuterProductAux, MulCounted.pure]
+  | k + 1, hk => by
+    simp only [countedOuterProductAux, MulCounted.bind, MulCounted.pure, countedScaleVec_mulCount,
+      countedOuterProductAux_mulCount u v k (Nat.le_of_succ_le hk)]
+    ring
+
+private lemma countedOuterProductAux_val {n : ℕ} (u v : Fin n → ℂ) :
+    ∀ (k : ℕ) (hk : k ≤ n) (r c : Fin n),
+      (countedOuterProductAux u v k hk).2 r c = if r.1 < k then u r * v c else 0
+  | 0, _, r, c => by simp [countedOuterProductAux, MulCounted.pure]
+  | k + 1, hk, r, c => by
+    simp only [countedOuterProductAux, MulCounted.bind, MulCounted.pure, countedScaleVec_val,
+      Matrix.of_apply, Pi.smul_apply, smul_eq_mul]
+    by_cases hr : r = ⟨k, hk⟩
+    · subst hr
+      simp
+    · have hne : r.1 ≠ k := fun h ↦ hr (Fin.ext h)
+      have hlt : r.1 < k + 1 ↔ r.1 < k := by omega
+      simp [hr, countedOuterProductAux_val u v k (Nat.le_of_succ_le hk) r c, hlt]
+
+private lemma countedOuterProduct_mulCount {n : ℕ} (u v : Fin n → ℂ) :
+    (countedOuterProduct u v).1 = n ^ 2 := by
+  rw [countedOuterProduct, countedOuterProductAux_mulCount u v n le_rfl, sq]
+
+private lemma countedOuterProduct_val {n : ℕ} (u v : Fin n → ℂ) :
+    (countedOuterProduct u v).2 = Matrix.vecMulVec u v := by
+  ext r c
+  rw [countedOuterProduct, countedOuterProductAux_val u v n le_rfl r c]
+  simp [r.isLt]
+  rfl
+
+private def countedScaleMatAux {n : ℕ} (c : ℂ) (M : Matrix (Fin n) (Fin n) ℂ) :
+    (k : ℕ) → k ≤ n → MulCounted (Matrix (Fin n) (Fin n) ℂ)
+  | 0, _ => MulCounted.pure 0
+  | k + 1, hk =>
+    MulCounted.bind (countedScaleMatAux c M k (Nat.le_of_succ_le hk)) fun acc ↦
+      MulCounted.bind (countedScaleVec c (fun j ↦ M ⟨k, hk⟩ j)) fun row ↦
+        MulCounted.pure (Matrix.of fun r col ↦ if r = ⟨k, hk⟩ then row col else acc r col)
+
+private def countedScaleMat {n : ℕ} (c : ℂ) (M : Matrix (Fin n) (Fin n) ℂ) :
+    MulCounted (Matrix (Fin n) (Fin n) ℂ) :=
+  countedScaleMatAux c M n le_rfl
+
+private lemma countedScaleMatAux_mulCount {n : ℕ} (c : ℂ) (M : Matrix (Fin n) (Fin n) ℂ) :
+    ∀ (k : ℕ) (hk : k ≤ n), (countedScaleMatAux c M k hk).1 = k * n
+  | 0, _ => by simp [countedScaleMatAux, MulCounted.pure]
+  | k + 1, hk => by
+    simp only [countedScaleMatAux, MulCounted.bind, MulCounted.pure, countedScaleVec_mulCount,
+      countedScaleMatAux_mulCount c M k (Nat.le_of_succ_le hk)]
+    ring
+
+private lemma countedScaleMatAux_val {n : ℕ} (c : ℂ) (M : Matrix (Fin n) (Fin n) ℂ) :
+    ∀ (k : ℕ) (hk : k ≤ n) (r col : Fin n),
+      (countedScaleMatAux c M k hk).2 r col = if r.1 < k then c * M r col else 0
+  | 0, _, r, col => by simp [countedScaleMatAux, MulCounted.pure]
+  | k + 1, hk, r, col => by
+    simp only [countedScaleMatAux, MulCounted.bind, MulCounted.pure, countedScaleVec_val,
+      Matrix.of_apply, Pi.smul_apply, smul_eq_mul]
+    by_cases hr : r = ⟨k, hk⟩
+    · subst hr
+      simp
+    · have hne : r.1 ≠ k := fun h ↦ hr (Fin.ext h)
+      have hlt : r.1 < k + 1 ↔ r.1 < k := by omega
+      simp [hr, countedScaleMatAux_val c M k (Nat.le_of_succ_le hk) r col, hlt]
+
+private lemma countedScaleMat_mulCount {n : ℕ} (c : ℂ) (M : Matrix (Fin n) (Fin n) ℂ) :
+    (countedScaleMat c M).1 = n ^ 2 := by
+  rw [countedScaleMat, countedScaleMatAux_mulCount c M n le_rfl, sq]
+
+private lemma countedScaleMat_val {n : ℕ} (c : ℂ) (M : Matrix (Fin n) (Fin n) ℂ) :
+    (countedScaleMat c M).2 = c • M := by
+  ext r col
+  rw [countedScaleMat, countedScaleMatAux_val c M n le_rfl r col]
+  simp [r.isLt]
+
+private def countedSumEraseMulAux {N_ris : ℕ} (u v : Fin N_ris → ℂ) (l : Fin N_ris) :
+    (k : ℕ) → k ≤ N_ris → MulCounted ℂ
+  | 0, _ => MulCounted.pure 0
+  | k + 1, hk =>
+    MulCounted.bind (countedSumEraseMulAux u v l k (Nat.le_of_succ_le hk)) fun acc ↦
+      if (⟨k, hk⟩ : Fin N_ris) = l then
+        MulCounted.pure acc
+      else
+        MulCounted.bind (countedMul (u ⟨k, hk⟩) (v ⟨k, hk⟩)) fun prod ↦
+          MulCounted.pure (acc + prod)
+
+private def countedSumEraseMul {N_ris : ℕ} (u v : Fin N_ris → ℂ) (l : Fin N_ris) : MulCounted ℂ :=
+  countedSumEraseMulAux u v l N_ris le_rfl
+
+private lemma countedSumEraseMulAux_mulCount {N_ris : ℕ} (u v : Fin N_ris → ℂ) (l : Fin N_ris) :
+    ∀ (k : ℕ) (hk : k ≤ N_ris),
+      (countedSumEraseMulAux u v l k hk).1 = if l.1 < k then k - 1 else k
+  | 0, _ => by simp [countedSumEraseMulAux, MulCounted.pure]
+  | k + 1, hk => by
+    simp only [countedSumEraseMulAux, MulCounted.bind, MulCounted.pure]
+    by_cases hkl : (⟨k, hk⟩ : Fin N_ris) = l
+    · have hl : l.1 = k := (congrArg Fin.val hkl).symm
+      have h1 : ¬ l.1 < k := by omega
+      have h2 : l.1 < k + 1 := by omega
+      simp [hkl, countedSumEraseMulAux_mulCount u v l k (Nat.le_of_succ_le hk), h1, h2]
+    · have hne : l.1 ≠ k := fun h ↦ hkl (Fin.ext h.symm)
+      have hlt : l.1 < k + 1 ↔ l.1 < k := by omega
+      simp only [hkl, ↓reduceIte, countedMul,
+        countedSumEraseMulAux_mulCount u v l k (Nat.le_of_succ_le hk), hlt]
+      by_cases h : l.1 < k <;> simp [h]; omega
+
+private lemma countedSumEraseMulAux_val {N_ris : ℕ} (u v : Fin N_ris → ℂ) (l : Fin N_ris) :
+    ∀ (k : ℕ) (hk : k ≤ N_ris),
+      (countedSumEraseMulAux u v l k hk).2 =
+        ∑ m ∈ Finset.univ.erase l, if m.1 < k then u m * v m else 0
+  | 0, _ => by simp [countedSumEraseMulAux, MulCounted.pure]
+  | k + 1, hk => by
+    simp only [countedSumEraseMulAux, MulCounted.bind, MulCounted.pure, countedMul]
+    by_cases hkl : (⟨k, hk⟩ : Fin N_ris) = l
+    · have hl : l.1 = k := (congrArg Fin.val hkl).symm
+      simp only [hkl, ↓reduceIte, countedSumEraseMulAux_val u v l k (Nat.le_of_succ_le hk)]
+      refine Finset.sum_congr rfl fun m hm ↦ ?_
+      have hne : m.1 ≠ k := fun h ↦ Finset.ne_of_mem_erase hm (Fin.ext (h.trans hl.symm))
+      have hlt : m.1 < k + 1 ↔ m.1 < k := by omega
+      simp [hlt]
+    · simp only [hkl, ↓reduceIte, countedSumEraseMulAux_val u v l k (Nat.le_of_succ_le hk)]
+      have hm_mem : (⟨k, hk⟩ : Fin N_ris) ∈ Finset.univ.erase l :=
+        Finset.mem_erase.mpr ⟨hkl, Finset.mem_univ _⟩
+      rw [← Finset.add_sum_erase (Finset.univ.erase l) _ hm_mem]
+      have hk0 : (if (⟨k, hk⟩ : Fin N_ris).1 < k then u ⟨k, hk⟩ * v ⟨k, hk⟩ else 0) = 0 := by
+        simp
+      rw [hk0, zero_add, add_comm _ (u ⟨k, hk⟩ * v ⟨k, hk⟩)]
+      rw [← Finset.add_sum_erase (Finset.univ.erase l)
+        (fun m : Fin N_ris ↦ if m.1 < k + 1 then u m * v m else 0) hm_mem]
+      simp only [lt_add_one, ↓reduceIte]
+      congr 1
+      refine Finset.sum_congr rfl fun m hm ↦ ?_
+      have hne : m.1 ≠ k := fun h ↦ (Finset.mem_erase.mp hm).1 (Fin.ext h)
+      have hlt : m.1 < k + 1 ↔ m.1 < k := by omega
+      simp [hlt]
+
+private lemma countedSumEraseMul_mulCount {N_ris : ℕ} (u v : Fin N_ris → ℂ) (l : Fin N_ris) :
+    (countedSumEraseMul u v l).1 = N_ris - 1 := by
+  rw [countedSumEraseMul, countedSumEraseMulAux_mulCount u v l N_ris le_rfl]
+  simp [l.isLt]
+
+private lemma countedSumEraseMul_val {N_ris : ℕ} (u v : Fin N_ris → ℂ) (l : Fin N_ris) :
+    (countedSumEraseMul u v l).2 = ∑ m ∈ Finset.univ.erase l, u m * v m := by
+  rw [countedSumEraseMul, countedSumEraseMulAux_val u v l N_ris le_rfl]
+  refine Finset.sum_congr rfl fun m _ ↦ ?_
+  simp [m.isLt]
+
+/-- Counted computation of an effective channel vector
+`\mathbf{z}(\boldsymbol{\theta}) = \hat{\mathbf{h}}_{i} \mathrm{diag}(\boldsymbol{\theta})
+\mathbf{H}_{ai} + \hat{\mathbf{h}}_d`. -/
+def countedEffectiveChannel (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_i_hat : Fin N_ris → ℂ) (h_d_hat : Fin N → ℂ) (θ : Fin N_ris → ℂ) :
+    MulCounted (Fin N → ℂ) :=
+  MulCounted.bind (countedDiagMulVec θ h_i_hat) fun weighted ↦
+    MulCounted.bind (countedVecMulMat weighted H_ai) fun prod ↦
+      MulCounted.pure (prod + h_d_hat)
+
+theorem countedEffectiveChannelBob_val (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_ib_hat : Fin N_ris → ℂ) (h_ab_hat : Fin N → ℂ) (θ : Fin N_ris → ℂ) :
+    (countedEffectiveChannel H_ai h_ib_hat h_ab_hat θ).2 =
+      effectiveChannelBob H_ai h_ib_hat h_ab_hat θ := by
+  simp only [countedEffectiveChannel, MulCounted.bind, MulCounted.pure,
+    countedDiagMulVec_val, countedVecMulMat_val, effectiveChannelBob_def]
+
+theorem countedEffectiveChannelEve_val (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_ie_hat : Fin N_ris → ℂ) (h_ae_hat : Fin N → ℂ) (θ : Fin N_ris → ℂ) :
+    (countedEffectiveChannel H_ai h_ie_hat h_ae_hat θ).2 =
+      effectiveChannelEve H_ai h_ie_hat h_ae_hat θ := by
+  rw [effectiveChannelEve_def, ← effectiveChannelBob_def]
+  exact countedEffectiveChannelBob_val H_ai h_ie_hat h_ae_hat θ
+
+theorem countedEffectiveChannel_mulCount (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_i_hat : Fin N_ris → ℂ) (h_d_hat : Fin N → ℂ) (θ : Fin N_ris → ℂ) :
+    (countedEffectiveChannel H_ai h_i_hat h_d_hat θ).1 = N_ris + N_ris * N := by
+  simp [countedEffectiveChannel, MulCounted.bind, MulCounted.pure,
+    countedDiagMulVec_mulCount, countedVecMulMat_mulCount]
+
+/-- Counted computation of the repaired rank-1 Woodbury generalized Rayleigh pencil
+`(P\mathbf{Z}_e(\boldsymbol{\theta}) + \mathbf{I})^{-1}
+(P\mathbf{Z}_b(\boldsymbol{\theta}) + \mathbf{I})` (Section III.D, lines 589–608), explicitly
+including the `\mathbf{z}_e(\boldsymbol{\theta})` and `\mathbf{Z}_e(\boldsymbol{\theta})`
+formation steps required by `rayleighPencilMatrix_eq_woodbury`. -/
+noncomputable def countedWoodburyPencil (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
+    (P : ℝ) (θ : Fin N_ris → ℂ) : MulCounted (Matrix (Fin N) (Fin N) ℂ) :=
+  MulCounted.bind (countedEffectiveChannel H_ai h_ib_hat h_ab_hat θ) fun z_b ↦
+  MulCounted.bind (countedEffectiveChannel H_ai h_ie_hat h_ae_hat θ) fun z_e ↦
+  MulCounted.bind (countedOuterProduct (star z_b) z_b) fun Z_b ↦
+  MulCounted.bind (countedOuterProduct (star z_e) z_e) fun Z_e ↦
+  MulCounted.bind (countedDot z_e (star z_e)) fun s_ee ↦
+  MulCounted.bind (countedDot z_e (star z_b)) fun s_eb ↦
+  MulCounted.bind (countedOuterProduct (star z_e) z_b) fun Z_eb ↦
+  MulCounted.bind (countedScaleMat (P : ℂ) Z_b) fun PZ_b ↦
+  MulCounted.bind (countedScaleMat (P : ℂ) Z_e) fun PZ_e ↦
+  MulCounted.bind (countedMul (P : ℂ) (P : ℂ)) fun P_sq ↦
+  MulCounted.bind (countedMul P_sq s_eb) fun coeff_eb ↦
+  MulCounted.bind (countedScaleMat coeff_eb Z_eb) fun P2Z_eb ↦
+  MulCounted.bind (countedMul (P : ℂ) s_ee) fun P_see ↦
+  MulCounted.bind (countedInv (1 + P_see)) fun inv_d ↦
+  MulCounted.bind (countedScaleMat inv_d (PZ_e + P2Z_eb)) fun corr ↦
+  MulCounted.pure (1 + PZ_b - corr)
+
+theorem countedWoodburyPencil_val (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
+    {P : ℝ} (hP : 0 ≤ P) (θ : Fin N_ris → ℂ) :
+    (countedWoodburyPencil H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat P θ).2 =
+      rayleighPencilMatrix H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat P θ := by
+  rw [rayleighPencilMatrix_eq_woodbury H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat hP θ]
+  dsimp only [countedWoodburyPencil, MulCounted.bind, MulCounted.pure, countedMul, countedInv]
+  rw [countedEffectiveChannelBob_val H_ai h_ib_hat h_ab_hat θ,
+    countedEffectiveChannelEve_val H_ai h_ie_hat h_ae_hat θ]
+  simp only [countedOuterProduct_val, countedDot_val, countedScaleMat_val]
+  have hZb : Matrix.vecMulVec (star (effectiveChannelBob H_ai h_ib_hat h_ab_hat θ))
+      (effectiveChannelBob H_ai h_ib_hat h_ab_hat θ) =
+      channelGramBob H_ai h_ib_hat h_ab_hat θ := by
+    rw [channelGramBob_def, effectiveRow_conjTranspose_mul_self]
+  have hZe : Matrix.vecMulVec (star (effectiveChannelEve H_ai h_ie_hat h_ae_hat θ))
+      (effectiveChannelEve H_ai h_ie_hat h_ae_hat θ) =
+      channelGramEve H_ai h_ie_hat h_ae_hat θ := by
+    rw [channelGramEve_def, effectiveRow_conjTranspose_mul_self]
+  have hZeb : Matrix.vecMulVec (star (effectiveChannelEve H_ai h_ie_hat h_ae_hat θ))
+      (effectiveChannelBob H_ai h_ib_hat h_ab_hat θ) =
+      (effectiveRow (effectiveChannelEve H_ai h_ie_hat h_ae_hat θ))ᴴ *
+        effectiveRow (effectiveChannelBob H_ai h_ib_hat h_ab_hat θ) := by
+    ext i j
+    simp [Matrix.vecMulVec_apply, Matrix.mul_apply, Matrix.conjTranspose_apply, effectiveRow_apply]
+  have hsee : effectiveChannelEve H_ai h_ie_hat h_ae_hat θ ⬝ᵥ
+      star (effectiveChannelEve H_ai h_ie_hat h_ae_hat θ) =
+      (effectiveRow (effectiveChannelEve H_ai h_ie_hat h_ae_hat θ) *
+        (effectiveRow (effectiveChannelEve H_ai h_ie_hat h_ae_hat θ))ᴴ) 0 0 := by
+    simp [dotProduct, Matrix.mul_apply, Matrix.conjTranspose_apply, effectiveRow_apply]
+  have hseb : effectiveChannelEve H_ai h_ie_hat h_ae_hat θ ⬝ᵥ
+      star (effectiveChannelBob H_ai h_ib_hat h_ab_hat θ) =
+      (effectiveRow (effectiveChannelEve H_ai h_ie_hat h_ae_hat θ) *
+        (effectiveRow (effectiveChannelBob H_ai h_ib_hat h_ab_hat θ))ᴴ) 0 0 := by
+    simp [dotProduct, Matrix.mul_apply, Matrix.conjTranspose_apply, effectiveRow_apply]
+  rw [hZb, hZe, hZeb, hsee, hseb, ← sq]
+
+theorem countedWoodburyPencil_mulCount (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
+    (P : ℝ) (θ : Fin N_ris → ℂ) :
+    (countedWoodburyPencil H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat P θ).1 =
+      2 * (N_ris + N_ris * N) + 7 * N ^ 2 + 2 * N + 4 := by
+  simp only [countedWoodburyPencil, MulCounted.bind, MulCounted.pure, countedMul, countedInv,
+    countedEffectiveChannel_mulCount, countedOuterProduct_mulCount, countedDot_mulCount,
+    countedScaleMat_mulCount]
+  ring
+
 /-- Complex multiplication count per beamforming update `\mathbf{w}_n`
-(Section III.D, lines 580–608): `N N_{\mathrm{ris}}` for `P\mathbf{z}_b`, `N^2 / 2` for
-`P\mathbf{Z}_b`, `2N + N^2` for the rank-1 Woodbury pencil product, and `N^3` for
-`\mathbf{u}_{\max}`. -/
+(Section III.D, lines 580–608), extracted from `countedBeamformerUpdate` and explicitly
+including `\mathbf{z}_e`/`\mathbf{Z}_e` formation for the repaired Woodbury pencil plus `N^3`
+for the dominant eigendecomposition and `N` for `\sqrt{P}\mathbf{u}_{\max}`. -/
 def wUpdateMulCount (N N_ris : ℕ) : ℕ :=
-  N * N_ris + N ^ 2 / 2 + (2 * N + N ^ 2) + N ^ 3
+  2 * (N_ris + N_ris * N) + 7 * N ^ 2 + 3 * N + 4 + N ^ 3
 
 theorem wUpdateMulCount_def (N N_ris : ℕ) :
-    wUpdateMulCount N N_ris = N * N_ris + N ^ 2 / 2 + (2 * N + N ^ 2) + N ^ 3 := by
+    wUpdateMulCount N N_ris =
+      2 * (N_ris + N_ris * N) + 7 * N ^ 2 + 3 * N + 4 + N ^ 3 := by
   unfold wUpdateMulCount; rfl
 
+/-- Counted beamforming update `\mathbf{w}_n = \sqrt{P}\mathbf{u}_{\max}` combining the exact
+repaired Woodbury pencil `countedWoodburyPencil` (whose value equals `rayleighPencilMatrix` by
+`countedWoodburyPencil_val`), an `N^3`-cost dominant-eigenvector subroutine returning
+`optimalUnitBeamformer` (verified to be a dominant unit eigenvector of `rayleighPencilMatrix` by
+`optimalUnitBeamformer_isEigenvector` and `eigenvalue_le_maxGeneralizedEigenvalue`), and
+`\sqrt{P}` scaling. -/
+noncomputable def countedBeamformerUpdate [NeZero N] (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
+    (P : ℝ) (hP : 0 < P) (θ : Fin N_ris → ℂ) : MulCounted (EuclideanSpace ℂ (Fin N)) :=
+  MulCounted.bind (countedWoodburyPencil H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat P θ) fun _ ↦
+  let eig : MulCounted (EuclideanSpace ℂ (Fin N)) :=
+    (N ^ 3, optimalUnitBeamformer H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat P hP θ)
+  MulCounted.bind eig fun u_max ↦
+  MulCounted.bind (countedScaleVec (Real.sqrt P : ℂ) u_max.ofLp) fun w_raw ↦
+  MulCounted.pure (WithLp.toLp 2 w_raw)
+
+theorem countedBeamformerUpdate_val [NeZero N] (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
+    (P : ℝ) (hP : 0 < P) (θ : Fin N_ris → ℂ) :
+    (countedBeamformerUpdate H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat P hP θ).2 =
+      optimalBeamformer H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat P hP θ := by
+  simp only [countedBeamformerUpdate, MulCounted.bind, MulCounted.pure, countedScaleVec_val,
+    optimalBeamformer_def]
+  ext i
+  simp
+
+theorem countedBeamformerUpdate_mulCount [NeZero N] (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
+    (P : ℝ) (hP : 0 < P) (θ : Fin N_ris → ℂ) :
+    (countedBeamformerUpdate H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat P hP θ).1 =
+      wUpdateMulCount N N_ris := by
+  simp only [countedBeamformerUpdate, MulCounted.bind, MulCounted.pure,
+    countedWoodburyPencil_mulCount, countedScaleVec_mulCount, wUpdateMulCount_def]
+  ring
+
+/-- Quadratic-form coefficients `(a_b, b_b, c_b, a_e, b_e, c_e)` from Section III.B. -/
+abbrev QuadFormCoeffs (N_ris : ℕ) :=
+  (Fin N_ris → ℂ) × (Fin N_ris → ℂ) × ℝ × (Fin N_ris → ℂ) × (Fin N_ris → ℂ) × ℝ
+
+/-- Counted computation of the Hermitian quadratic-form coefficients
+`(\mathbf{a}_b, \mathbf{b}_b, c_b, \mathbf{a}_e, \mathbf{b}_e, c_e)` for fixed `\mathbf{w}`
+(Section III.B, Eqs. (10) & (12)). -/
+noncomputable def countedQuadCoeffs (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
+    (w : EuclideanSpace ℂ (Fin N)) : MulCounted (QuadFormCoeffs N_ris) :=
+  MulCounted.bind (countedMatMulVec (H_ai.map star) (star w.ofLp)) fun Hw ↦
+  MulCounted.bind (countedDiagMulVec (star h_ib_hat) Hw) fun a_b ↦
+  MulCounted.bind (countedDiagMulVec (star h_ie_hat) Hw) fun a_e ↦
+  MulCounted.bind (countedDot h_ab_hat w.ofLp) fun hw_b ↦
+  MulCounted.bind (countedDot h_ae_hat w.ofLp) fun hw_e ↦
+  MulCounted.bind (countedScaleVec hw_b a_b) fun b_b ↦
+  MulCounted.bind (countedScaleVec hw_e a_e) fun b_e ↦
+  MulCounted.bind (countedNormSq hw_b) fun c_b ↦
+  MulCounted.bind (countedNormSq hw_e) fun c_e ↦
+  MulCounted.pure (a_b, b_b, c_b, a_e, b_e, c_e)
+
+theorem countedQuadCoeffs_val (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
+    (w : EuclideanSpace ℂ (Fin N)) :
+    (countedQuadCoeffs H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat w).2 =
+      (quadCoeffVecBob H_ai h_ib_hat w,
+       linearCoeffVecBob H_ai h_ib_hat h_ab_hat w,
+       constCoeffBob h_ab_hat w,
+       quadCoeffVecEve H_ai h_ie_hat w,
+       linearCoeffVecEve H_ai h_ie_hat h_ae_hat w,
+       constCoeffEve h_ae_hat w) := by
+  simp only [countedQuadCoeffs, MulCounted.bind, MulCounted.pure, countedNormSq,
+    countedMatMulVec_val, countedDiagMulVec_val, countedDot_val, countedScaleVec_val,
+    quadCoeffVecBob_def, linearCoeffVecBob_def, constCoeffBob_def,
+    quadCoeffVecEve_def, linearCoeffVecEve_def, constCoeffEve_def]
+
+theorem countedQuadCoeffs_mulCount (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
+    (w : EuclideanSpace ℂ (Fin N)) :
+    (countedQuadCoeffs H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat w).1 =
+      N_ris * N + 4 * N_ris + 2 * N + 2 := by
+  simp only [countedQuadCoeffs, MulCounted.bind, MulCounted.pure, countedNormSq,
+    countedMatMulVec_mulCount, countedDiagMulVec_mulCount, countedDot_mulCount,
+    countedScaleVec_mulCount]
+  ring
+
 /-- Complex multiplication count to update one phase shift `\theta_l` via
-`\alpha_{bl}, \beta_{bl}, \alpha_{el}, \beta_{el}` once `\mathbf{a}_b, \mathbf{a}_e` are formed
-(Section III.D, lines 609–611): `O(N_{\mathrm{ris}})` multiplications. -/
+`\alpha_{bl}, \beta_{bl}, \alpha_{el}, \beta_{el}` once
+`\mathbf{a}_b, \mathbf{b}_b, c_b, \mathbf{a}_e, \mathbf{b}_e, c_e` are formed
+(Section III.D, lines 609–611), extracted from `countedCoordUpdateParams`. -/
 def phaseUpdateMulCount (N_ris : ℕ) : ℕ :=
-  4 * N_ris
+  4 * N_ris + 6
 
 theorem phaseUpdateMulCount_def (N_ris : ℕ) :
-    phaseUpdateMulCount N_ris = 4 * N_ris := by
+    phaseUpdateMulCount N_ris = 4 * N_ris + 6 := by
   unfold phaseUpdateMulCount; rfl
 
+/-- Counted computation of the single-coordinate parameters
+`(\alpha_{bl}, \beta_{bl}, \alpha_{el}, \beta_{el})` for RIS element `l`
+(Section III.B, following Eq. (14)). -/
+noncomputable def countedCoordUpdateParams (coeffs : QuadFormCoeffs N_ris)
+    (θ : Fin N_ris → ℂ) (l : Fin N_ris) : MulCounted (ℂ × ℝ × ℂ × ℝ) :=
+  let (a_b, b_b, c_b, a_e, b_e, c_e) := coeffs
+  MulCounted.bind (countedSumEraseMul (star a_b) θ l) fun sumA_b ↦
+  MulCounted.bind (countedSumEraseMul (star b_b) θ l) fun sumB_b ↦
+  MulCounted.bind (countedSumEraseMul (star a_e) θ l) fun sumA_e ↦
+  MulCounted.bind (countedSumEraseMul (star b_e) θ l) fun sumB_e ↦
+  MulCounted.bind (countedMul (a_b l) sumA_b) fun p_b ↦
+  MulCounted.bind (countedMul 2 (p_b + b_b l)) fun alpha_b ↦
+  MulCounted.bind (countedNormSq (a_b l)) fun na_b ↦
+  MulCounted.bind (countedNormSq sumA_b) fun ns_b ↦
+  MulCounted.bind (countedRealMul 2 sumB_b.re) fun tb_b ↦
+  MulCounted.bind (countedMul (a_e l) sumA_e) fun p_e ↦
+  MulCounted.bind (countedMul 2 (p_e + b_e l)) fun alpha_e ↦
+  MulCounted.bind (countedNormSq (a_e l)) fun na_e ↦
+  MulCounted.bind (countedNormSq sumA_e) fun ns_e ↦
+  MulCounted.bind (countedRealMul 2 sumB_e.re) fun tb_e ↦
+  let beta_b := na_b + ns_b + tb_b + c_b + 1
+  let beta_e := na_e + ns_e + tb_e + c_e + 1
+  MulCounted.pure (alpha_b, beta_b, alpha_e, beta_e)
+
+theorem countedCoordUpdateParams_val (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
+    (w : EuclideanSpace ℂ (Fin N)) (θ : Fin N_ris → ℂ) (l : Fin N_ris) :
+    (countedCoordUpdateParams
+        (countedQuadCoeffs H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat w).2 θ l).2 =
+      (coordComplexCoeffBob H_ai h_ib_hat h_ab_hat w θ l,
+       coordRealConstBob H_ai h_ib_hat h_ab_hat w θ l,
+       coordComplexCoeffEve H_ai h_ie_hat h_ae_hat w θ l,
+       coordRealConstEve H_ai h_ie_hat h_ae_hat w θ l) := by
+  rw [countedQuadCoeffs_val]
+  simp only [countedCoordUpdateParams, MulCounted.bind, MulCounted.pure, countedMul,
+    countedRealMul, countedNormSq, countedSumEraseMul_val,
+    coordComplexCoeffBob_def, coordRealConstBob_def,
+    coordComplexCoeffEve_def, coordRealConstEve_def]
+  rfl
+
+theorem countedCoordUpdateParams_mulCount (coeffs : QuadFormCoeffs N_ris)
+    (θ : Fin N_ris → ℂ) (l : Fin N_ris) :
+    (countedCoordUpdateParams coeffs θ l).1 = phaseUpdateMulCount N_ris := by
+  have hpos : 1 ≤ N_ris := Nat.succ_le_of_lt l.pos
+  simp only [countedCoordUpdateParams, MulCounted.bind, MulCounted.pure, countedMul,
+    countedRealMul, countedNormSq, countedSumEraseMul_mulCount, phaseUpdateMulCount_def]
+  omega
+
+private noncomputable def optimalPhaseFromParams (α_b : ℂ) (β_b : ℝ) (α_e : ℂ) (β_e : ℝ) : ℂ :=
+  Complex.exp
+    (Complex.I * ↑(optimalTrigAngle ‖α_b‖ β_b (Complex.arg α_b) ‖α_e‖ β_e (Complex.arg α_e)))
+
+private lemma optimalPhaseFromParams_eq (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
+    (w : EuclideanSpace ℂ (Fin N)) (θ : Fin N_ris → ℂ) (l : Fin N_ris) :
+    optimalPhaseFromParams
+      (coordComplexCoeffBob H_ai h_ib_hat h_ab_hat w θ l)
+      (coordRealConstBob H_ai h_ib_hat h_ab_hat w θ l)
+      (coordComplexCoeffEve H_ai h_ie_hat h_ae_hat w θ l)
+      (coordRealConstEve H_ai h_ie_hat h_ae_hat w θ l) =
+      optimalPhaseShift H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat w θ l := by
+  rw [optimalPhaseShift_def, optimalPhaseAngle_def]
+  rfl
+
+private noncomputable def countedPhaseSweepAux (coeffs : QuadFormCoeffs N_ris)
+    (θ : Fin N_ris → ℂ) : (k : ℕ) → k ≤ N_ris → MulCounted (Fin N_ris → ℂ)
+  | 0, _ => MulCounted.pure θ
+  | k + 1, hk =>
+    MulCounted.bind (countedPhaseSweepAux coeffs θ k (Nat.le_of_succ_le hk)) fun θ' ↦
+    let l : Fin N_ris := ⟨k, hk⟩
+    MulCounted.bind (countedCoordUpdateParams coeffs θ' l) fun params ↦
+    let θ_l := optimalPhaseFromParams params.1 params.2.1 params.2.2.1 params.2.2.2
+    MulCounted.pure (Function.update θ' l θ_l)
+
+private lemma countedPhaseSweepAux_mulCount (coeffs : QuadFormCoeffs N_ris) (θ : Fin N_ris → ℂ) :
+    ∀ (k : ℕ) (hk : k ≤ N_ris),
+      (countedPhaseSweepAux coeffs θ k hk).1 = k * phaseUpdateMulCount N_ris
+  | 0, _ => by simp [countedPhaseSweepAux, MulCounted.pure]
+  | k + 1, hk => by
+    simp only [countedPhaseSweepAux, MulCounted.bind, MulCounted.pure,
+      countedCoordUpdateParams_mulCount,
+      countedPhaseSweepAux_mulCount coeffs θ k (Nat.le_of_succ_le hk)]
+    ring
+
+private lemma countedPhaseSweepAux_val (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
+    (w : EuclideanSpace ℂ (Fin N)) (θ : Fin N_ris → ℂ) :
+    ∀ (k : ℕ) (hk : k ≤ N_ris),
+      (countedPhaseSweepAux
+          (countedQuadCoeffs H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat w).2 θ k hk).2 =
+        phaseSweepAux H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat w θ k hk
+  | 0, _ => by simp [countedPhaseSweepAux, MulCounted.pure]
+  | k + 1, hk => by
+    have ih := countedPhaseSweepAux_val H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat w θ k
+      (Nat.le_of_succ_le hk)
+    rw [phaseSweepAux_succ]
+    simp only [countedPhaseSweepAux, MulCounted.bind, MulCounted.pure]
+    rw [ih]
+    have hparams := countedCoordUpdateParams_val H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat w
+      (phaseSweepAux H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat w θ k (Nat.le_of_succ_le hk))
+      ⟨k, hk⟩
+    rw [hparams]
+    dsimp only
+    rw [optimalPhaseFromParams_eq]
+
+/-- Counted full RIS phase-shift sweep across all `N_{\mathrm{ris}}` elements
+(Algorithm 1, lines 4–7 & Section III.D, lines 609–613). -/
+noncomputable def countedPhaseSweep (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
+    (w : EuclideanSpace ℂ (Fin N)) (θ : Fin N_ris → ℂ) : MulCounted (Fin N_ris → ℂ) :=
+  MulCounted.bind (countedQuadCoeffs H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat w) fun coeffs ↦
+    countedPhaseSweepAux coeffs θ N_ris le_rfl
+
+theorem countedPhaseSweep_val (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
+    (w : EuclideanSpace ℂ (Fin N)) (θ : Fin N_ris → ℂ) :
+    (countedPhaseSweep H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat w θ).2 =
+      phaseSweep H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat w θ := by
+  rw [countedPhaseSweep, MulCounted.bind, phaseSweep_def]
+  exact countedPhaseSweepAux_val H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat w θ N_ris le_rfl
+
 /-- Complex multiplication count per full RIS phase-shift sweep across `N_{\mathrm{ris}}`
-elements (Section III.D, lines 609–613): `2 N N_{\mathrm{ris}}` to compute `\mathbf{a}_b,
-\mathbf{a}_e` and `N_{\mathrm{ris}} \cdot \mathrm{phaseUpdateMulCount}(N_{\mathrm{ris}})` across
-`l \in \mathcal{L}`. -/
+elements (Section III.D, lines 609–613), extracted directly from `countedPhaseSweep`. -/
 def phaseSweepMulCount (N N_ris : ℕ) : ℕ :=
-  2 * N * N_ris + N_ris * phaseUpdateMulCount N_ris
+  (N_ris * N + 4 * N_ris + 2 * N + 2) + N_ris * phaseUpdateMulCount N_ris
 
 theorem phaseSweepMulCount_def (N N_ris : ℕ) :
-    phaseSweepMulCount N N_ris = 2 * N * N_ris + N_ris * phaseUpdateMulCount N_ris := by
+    phaseSweepMulCount N N_ris =
+      (N_ris * N + 4 * N_ris + 2 * N + 2) + N_ris * phaseUpdateMulCount N_ris := by
   unfold phaseSweepMulCount; rfl
 
+theorem countedPhaseSweep_mulCount (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
+    (w : EuclideanSpace ℂ (Fin N)) (θ : Fin N_ris → ℂ) :
+    (countedPhaseSweep H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat w θ).1 =
+      phaseSweepMulCount N N_ris := by
+  simp only [countedPhaseSweep, MulCounted.bind, countedQuadCoeffs_mulCount,
+    countedPhaseSweepAux_mulCount, phaseSweepMulCount_def]
+
+/-- Counted outer iteration of Algorithm 1 (`countedBeamformerUpdate` followed by
+`countedPhaseSweep`). -/
+noncomputable def countedBcamStep [NeZero N] (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
+    (P : ℝ) (hP : 0 < P) (state : EuclideanSpace ℂ (Fin N) × (Fin N_ris → ℂ)) :
+    MulCounted (EuclideanSpace ℂ (Fin N) × (Fin N_ris → ℂ)) :=
+  MulCounted.bind (countedBeamformerUpdate H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat P hP state.2)
+    fun w' ↦
+  MulCounted.bind (countedPhaseSweep H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat w' state.2)
+    fun θ' ↦
+  MulCounted.pure (w', θ')
+
+theorem countedBcamStep_val [NeZero N] (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
+    (P : ℝ) (hP : 0 < P) (state : EuclideanSpace ℂ (Fin N) × (Fin N_ris → ℂ)) :
+    (countedBcamStep H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat P hP state).2 =
+      bcamStep H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat P hP state := by
+  simp only [countedBcamStep, MulCounted.bind, MulCounted.pure, bcamStep_def,
+    countedBeamformerUpdate_val, countedPhaseSweep_val]
+
 /-- Total complex multiplication count per iteration of Algorithm 1
-(Section III.D, lines 614–616). -/
+(Section III.D, lines 614–616), extracted directly from `countedBcamStep`. -/
 def bcamIterMulCount (N N_ris : ℕ) : ℕ :=
   wUpdateMulCount N N_ris + phaseSweepMulCount N N_ris
 
@@ -310,19 +1062,28 @@ theorem bcamIterMulCount_def (N N_ris : ℕ) :
     bcamIterMulCount N N_ris = wUpdateMulCount N N_ris + phaseSweepMulCount N N_ris := by
   unfold bcamIterMulCount; rfl
 
-/-- Per-`w`-update complexity `\mathcal{O}(N^3 + N N_{\mathrm{ris}})` (Section III.D, line 608). -/
+theorem countedBcamStep_mulCount [NeZero N] (H_ai : Matrix (Fin N_ris) (Fin N) ℂ)
+    (h_ib_hat h_ie_hat : Fin N_ris → ℂ) (h_ab_hat h_ae_hat : Fin N → ℂ)
+    (P : ℝ) (hP : 0 < P) (state : EuclideanSpace ℂ (Fin N) × (Fin N_ris → ℂ)) :
+    (countedBcamStep H_ai h_ib_hat h_ie_hat h_ab_hat h_ae_hat P hP state).1 =
+      bcamIterMulCount N N_ris := by
+  simp only [countedBcamStep, MulCounted.bind, MulCounted.pure, countedBeamformerUpdate_mulCount,
+    countedPhaseSweep_mulCount, bcamIterMulCount_def, add_zero]
+
+/-- Per-`w`-update complexity `\mathcal{O}(N^3 + N N_{\mathrm{ris}})` (Section III.D, line 608),
+including the `\mathbf{z}_e`/`\mathbf{Z}_e` formation terms of the repaired Woodbury pencil. -/
 theorem wUpdateMulCount_isBigO :
     (fun p : ℕ × ℕ ↦ (wUpdateMulCount p.1 p.2 : ℝ)) =O[Filter.atTop]
       (fun p : ℕ × ℕ ↦ (p.1 : ℝ) ^ 3 + (p.1 : ℝ) * (p.2 : ℝ)) := by
   rw [Asymptotics.isBigO_iff]
-  refine ⟨5, Filter.eventually_atTop.mpr ⟨(1, 1), fun p hp ↦ ?_⟩⟩
+  refine ⟨16, Filter.eventually_atTop.mpr ⟨(1, 1), fun p hp ↦ ?_⟩⟩
   have hN1 : (1 : ℝ) ≤ (p.1 : ℝ) := by exact_mod_cast hp.1
   have hR1 : (1 : ℝ) ≤ (p.2 : ℝ) := by exact_mod_cast hp.2
-  have hhalf : ((p.1 ^ 2 / 2 : ℕ) : ℝ) ≤ (p.1 : ℝ) ^ 2 := by
-    have hnat : p.1 ^ 2 / 2 ≤ p.1 ^ 2 := Nat.div_le_self _ _
-    exact_mod_cast hnat
-  have hN_le_N3 : (p.1 : ℝ) ≤ (p.1 : ℝ) ^ 3 := by nlinarith
+  have hN_le_N2 : (p.1 : ℝ) ≤ (p.1 : ℝ) ^ 2 := by nlinarith
   have hN2_le_N3 : (p.1 : ℝ) ^ 2 ≤ (p.1 : ℝ) ^ 3 := by nlinarith
+  have hN_le_N3 : (p.1 : ℝ) ≤ (p.1 : ℝ) ^ 3 := hN_le_N2.trans hN2_le_N3
+  have hR_le_NR : (p.2 : ℝ) ≤ (p.1 : ℝ) * (p.2 : ℝ) := by nlinarith
+  have h1_le_N3 : (1 : ℝ) ≤ (p.1 : ℝ) ^ 3 := hN1.trans hN_le_N3
   have hNR_nn : 0 ≤ (p.1 : ℝ) * (p.2 : ℝ) := by positivity
   have hN3_nn : 0 ≤ (p.1 : ℝ) ^ 3 := by positivity
   rw [wUpdateMulCount_def, Real.norm_of_nonneg (Nat.cast_nonneg _),
@@ -336,7 +1097,8 @@ theorem phaseUpdateMulCount_isBigO :
     (fun N_ris : ℕ ↦ (phaseUpdateMulCount N_ris : ℝ)) =O[Filter.atTop]
       (fun N_ris : ℕ ↦ (N_ris : ℝ)) := by
   rw [Asymptotics.isBigO_iff]
-  refine ⟨4, Filter.eventually_atTop.mpr ⟨0, fun N_ris _ ↦ ?_⟩⟩
+  refine ⟨10, Filter.eventually_atTop.mpr ⟨1, fun N_ris hN ↦ ?_⟩⟩
+  have h1 : (1 : ℝ) ≤ (N_ris : ℝ) := by exact_mod_cast hN
   rw [phaseUpdateMulCount_def, Real.norm_of_nonneg (Nat.cast_nonneg _),
     Real.norm_of_nonneg (Nat.cast_nonneg _)]
   push_cast
@@ -348,7 +1110,12 @@ theorem phaseSweepMulCount_isBigO :
     (fun p : ℕ × ℕ ↦ (phaseSweepMulCount p.1 p.2 : ℝ)) =O[Filter.atTop]
       (fun p : ℕ × ℕ ↦ (p.1 : ℝ) * (p.2 : ℝ) + (p.2 : ℝ) ^ 2) := by
   rw [Asymptotics.isBigO_iff]
-  refine ⟨4, Filter.eventually_atTop.mpr ⟨(0, 0), fun p _ ↦ ?_⟩⟩
+  refine ⟨15, Filter.eventually_atTop.mpr ⟨(1, 1), fun p hp ↦ ?_⟩⟩
+  have hN1 : (1 : ℝ) ≤ (p.1 : ℝ) := by exact_mod_cast hp.1
+  have hR1 : (1 : ℝ) ≤ (p.2 : ℝ) := by exact_mod_cast hp.2
+  have hN_le_NR : (p.1 : ℝ) ≤ (p.1 : ℝ) * (p.2 : ℝ) := by nlinarith
+  have hR_le_R2 : (p.2 : ℝ) ≤ (p.2 : ℝ) ^ 2 := by nlinarith
+  have h1_le_R2 : (1 : ℝ) ≤ (p.2 : ℝ) ^ 2 := hR1.trans hR_le_R2
   have hNR_nn : 0 ≤ (p.1 : ℝ) * (p.2 : ℝ) := by positivity
   have hR2_nn : 0 ≤ (p.2 : ℝ) ^ 2 := by positivity
   rw [phaseSweepMulCount_def, phaseUpdateMulCount_def, Real.norm_of_nonneg (Nat.cast_nonneg _),
@@ -363,14 +1130,15 @@ theorem bcamIterMulCount_isBigO :
     (fun p : ℕ × ℕ ↦ (bcamIterMulCount p.1 p.2 : ℝ)) =O[Filter.atTop]
       (fun p : ℕ × ℕ ↦ (p.1 : ℝ) ^ 3 + (p.1 : ℝ) * (p.2 : ℝ) + (p.2 : ℝ) ^ 2) := by
   rw [Asymptotics.isBigO_iff]
-  refine ⟨5, Filter.eventually_atTop.mpr ⟨(1, 1), fun p hp ↦ ?_⟩⟩
+  refine ⟨20, Filter.eventually_atTop.mpr ⟨(1, 1), fun p hp ↦ ?_⟩⟩
   have hN1 : (1 : ℝ) ≤ (p.1 : ℝ) := by exact_mod_cast hp.1
   have hR1 : (1 : ℝ) ≤ (p.2 : ℝ) := by exact_mod_cast hp.2
-  have hhalf : ((p.1 ^ 2 / 2 : ℕ) : ℝ) ≤ (p.1 : ℝ) ^ 2 := by
-    have hnat : p.1 ^ 2 / 2 ≤ p.1 ^ 2 := Nat.div_le_self _ _
-    exact_mod_cast hnat
-  have hN_le_N3 : (p.1 : ℝ) ≤ (p.1 : ℝ) ^ 3 := by nlinarith
+  have hN_le_N2 : (p.1 : ℝ) ≤ (p.1 : ℝ) ^ 2 := by nlinarith
   have hN2_le_N3 : (p.1 : ℝ) ^ 2 ≤ (p.1 : ℝ) ^ 3 := by nlinarith
+  have hN_le_N3 : (p.1 : ℝ) ≤ (p.1 : ℝ) ^ 3 := hN_le_N2.trans hN2_le_N3
+  have hR_le_NR : (p.2 : ℝ) ≤ (p.1 : ℝ) * (p.2 : ℝ) := by nlinarith
+  have h1_le_N3 : (1 : ℝ) ≤ (p.1 : ℝ) ^ 3 := hN1.trans hN_le_N3
+  have hR_le_R2 : (p.2 : ℝ) ≤ (p.2 : ℝ) ^ 2 := by nlinarith
   have hNR_nn : 0 ≤ (p.1 : ℝ) * (p.2 : ℝ) := by positivity
   have hN3_nn : 0 ≤ (p.1 : ℝ) ^ 3 := by positivity
   have hR2_nn : 0 ≤ (p.2 : ℝ) ^ 2 := by positivity

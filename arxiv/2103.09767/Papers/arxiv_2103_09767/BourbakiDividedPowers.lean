@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arkadiusz Jadczyk, "On the bundle of
-   Clifford algebras over the space of quadratic forms", arXiv:2103.09767 (v1),
+   Clifford algebras over the space of quadratic forms", arXiv:2103.09767 (v4),
    https://arxiv.org/abs/2103.09767, DOI: https://doi.org/10.1007/s00006-022-01251-x. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -19,7 +19,7 @@ public import TauCeti.LinearAlgebra.End.Exp
 
 Continuing `Papers.«arxiv-2103.09767».TensorBourbaki`, this module formalizes the remainder of
 Section 1 of Arkadiusz Jadczyk, *On the bundle of Clifford algebras over the space of quadratic
-forms* (`arXiv:2103.09767v1`, `main.tex`, lines 329–450), under
+forms* (`arXiv:2103.09767v4`, `main.tex`, lines 329–450), under
 standard Lean axioms:
 
 1. **Pairing-permutation expansion of `bourbakiMap F (tprod R M p x)`** (`\label{prop:ln}`,

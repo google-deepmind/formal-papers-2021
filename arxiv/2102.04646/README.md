@@ -1,20 +1,22 @@
 # Stability Implies Robust Convergence of a Class of Preconditioned Parallel-in-Time Iterative Algorithms
 
-Lean 4 formalization of **Shu-Lin Wu, Tao Zhou, and Zhi Zhou**, *Stability Implies Robust Convergence of a Class of Preconditioned Parallel-in-time Iterative Algorithms* (`arXiv:2102.04646v1`, `2021-02-08`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of **Shu-Lin Wu, Tao Zhou, and Zhi Zhou**, *Stability Implies Robust Convergence of a Class of Preconditioned Parallel-in-time Iterative Algorithms* (`arXiv:2102.04646v2`, `2021-02-08`).
 
 ## Formalization Notes
 
-All compiled-source discrepancies identified during formalization — together with exact `manuscript.tex` locations in `arXiv:2102.04646v1`, constructive Lean counterexamples on canonical carriers, and sharp amended theorems — are documented in `## Formalization Notes`.
+All compiled-source discrepancies identified during formalization — together with exact `manuscript.tex` locations in `arXiv:2102.04646v2`, constructive Lean counterexamples on canonical carriers, and sharp amended theorems — are documented in `## Formalization Notes`.
 
-# Source Statement Discrepancies (`arXiv:2102.04646v1`)
+# Source Statement Discrepancies (`arXiv:2102.04646v2`)
 
-Factual formalization notes for **Shu-Lin Wu, Tao Zhou, and Zhi Zhou**, *Stability Implies Robust Convergence of a Class of Preconditioned Parallel-in-time Iterative Algorithms*, `arXiv:2102.04646v1` (`2021-02-08`, compiled `manuscript.tex`). Each item cites the compiled `.tex` location, explains the mathematical discrepancy, points to a compiling Lean counterexample satisfying the paper's standing assumptions, and points to the amended theorem.
+Factual formalization notes for **Shu-Lin Wu, Tao Zhou, and Zhi Zhou**, *Stability Implies Robust Convergence of a Class of Preconditioned Parallel-in-time Iterative Algorithms*, `arXiv:2102.04646v2` (`2021-02-08`, compiled `manuscript.tex`). Each item cites the compiled `.tex` location, explains the mathematical discrepancy, points to a compiling Lean counterexample satisfying the paper's standing assumptions, and points to the amended theorem.
 
 ---
 
 ### 1. Acoustic-Wave Spectrum Inclusion $\sigma(A) \subseteq \mathrm{i}\mathbb{R}$ vs. $\mathrm{i}\mathbb{R}^+$
 
-- **Compiled source location (`arXiv:2102.04646v1`)**: `manuscript.tex`, Section 1, second bullet, lines 118–123 (``).
+- **Compiled source location (`arXiv:2102.04646v2`)**: `manuscript.tex`, Section 1, second bullet, lines 118–123 (``).
 - **Note**: After reducing $u_{tt} - \Delta u = f$ to the first-order block system with $A = \begin{bmatrix} 0 & -I_x \\ -\Delta_h & 0 \end{bmatrix}$, line 123 states $\sigma(A) \subseteq \mathrm{i}\mathbb{R}^+$. Because $\lambda \in \sigma(A) \iff -\lambda^2 \in \sigma(-\Delta_h)$, every positive eigenvalue $\mu > 0$ of $-\Delta_h$ contributes the conjugate pair $\pm \mathrm{i}\sqrt{\mu} \in \sigma(A)$, so $-\mathrm{i}\sqrt{\mu}$ has negative imaginary part. The spectrum is purely imaginary ($\sigma(A) \subseteq \mathrm{i}\mathbb{R}$), which still satisfies the standing right-half-plane condition $\sigma(A) \subseteq \mathbb{C}^+ = \{z : \mathrm{Re}(z) \ge 0\}$.
 - **Lean counterexample**: `Papers.arxiv_2102_04646.acousticWaveBlock_neg_imag_eigenvalue_witness` in `Papers/arxiv_2102_04646/AdvectionDiffusion.lean` (`L = 1` on `Fin 1`, showing `-Complex.I ∈ spectrum ℂ (acousticWaveMatrix 1)` with `(-Complex.I).im = -1`).
 - **Formalized statement**: `Papers.arxiv_2102_04646.acousticWaveMatrix_isRightHalfPlaneSpectrum` and `Papers.arxiv_2102_04646.acousticWaveMatrix_diagonalization` in `Papers/arxiv_2102_04646/AdvectionDiffusion.lean` (`∀ λ ∈ spectrum ℂ A, λ.re = 0` and `IsRightHalfPlaneSpectrum A`).
@@ -23,7 +25,7 @@ Factual formalization notes for **Shu-Lin Wu, Tao Zhou, and Zhi Zhou**, *Stabili
 
 ### 2. Eigenvector Coordinate Transform $I_t \otimes P^{-1}$ vs. $I_t \otimes P$ and Parameter Range $0 \le \alpha < 1$ in Theorem 2.1
 
-- **Compiled source location (`arXiv:2102.04646v1`)**: `manuscript.tex`, Section 1 (``, lines 213–217) and Section 2, Assumption 1 & Theorem 2.1 (``, ``, ``, lines 268–299).
+- **Compiled source location (`arXiv:2102.04646v2`)**: `manuscript.tex`, Section 1 (``, lines 213–217) and Section 2, Assumption 1 & Theorem 2.1 (``, ``, ``, lines 268–299).
 - **Note**:
   1. Assumption 1 writes $A = P D_A P^{-1}$, so $\mathcal{R}(\Delta t A) = P \mathcal{R}(\Delta t D_A) P^{-1}$. Decoupling the error equation $\mathcal{P}_\alpha\,\mathrm{err}^{k+1} = (\mathcal{P}_\alpha - \mathcal{K})\,\mathrm{err}^k$ into scalar eigenvalue modes requires multiplying on the left by $I_t \otimes P^{-1}$ (since $(I_t \otimes P^{-1})(C(\alpha) \otimes P \mathcal{R}(\Delta t D_A) P^{-1})(I_t \otimes P) = C(\alpha) \otimes \mathcal{R}(\Delta t D_A)$). Writing $\zeta^k = (I_t \otimes P)\,\mathrm{err}^k$ conjugates instead by $P^2$ whenever $P$ is non-involutory ($P \ne P^{-1}$), coupling distinct modes and allowing $\|(I_t \otimes P)\,\mathrm{err}^{k+1}\|_\infty / \|(I_t \otimes P)\,\mathrm{err}^k\|_\infty$ to exceed $\alpha / (1 - \alpha)$ even for $k \ge 1$ and $\alpha \in (0, 1/2)$. (In the periodic advection–diffusion numerical test of Section 2, $A$ is circulant and $P$ may be chosen unitary, where $\|I_t \otimes P\| = \|I_t \otimes P^{-1}\|$; for general non-normal $A = P D_A P^{-1}$ the inverse $P^{-1}$ is essential.)
   2. Display `` does not state $0 \le \alpha < 1$ explicitly (while line 286 specializes to $\alpha \in (0, 1/2)$ for linear convergence); for $\alpha > 1$, $\alpha / (1 - \alpha) < 0$ whereas norms are non-negative.
@@ -37,7 +39,7 @@ Factual formalization notes for **Shu-Lin Wu, Tao Zhou, and Zhi Zhou**, *Stabili
 
 ### 3. Sign in the Intermediate Head-Tail Right-Hand-Side Displays (Sections 2 & 3)
 
-- **Compiled source location (`arXiv:2102.04646v1`)**: `manuscript.tex`, Section 2, unnumbered display at lines 324–332, and Section 3, unnumbered display at lines 603–615.
+- **Compiled source location (`arXiv:2102.04646v2`)**: `manuscript.tex`, Section 2, unnumbered display at lines 324–332, and Section 3, unnumbered display at lines 603–615.
 - **Note**:
   - In Section 2, $P_\alpha(z)\xi^{k+1} = (P_\alpha(z) - K(z))\xi^k$ with $P_\alpha(z) = I_t + \mathcal{R}(z) C(\alpha)$ and $K(z) = I_t + \mathcal{R}(z) C_t$ rearranges to $(I_t + \mathcal{R}(z) C_t)\xi^{k+1} = \alpha\,[\mathcal{R}(z)(\xi^k_{N_t} - \xi^{k+1}_{N_t}), 0, \dots, 0]^\top$. Lines 326–330 write $\xi^{k+1}_{N_t} - \xi^k_{N_t}$ (opposite sign), whereas the next coupled boundary condition `` ($\xi^{k+1}_0 = \alpha(\xi^{k+1}_{N_t} - \xi^k_{N_t})$ together with $\xi^{k+1}_1 + \mathcal{R}(z)\xi^{k+1}_0 = 0$) uses the consistent sign $-\alpha\mathcal{R}(z)(\xi^{k+1}_{N_t} - \xi^k_{N_t})$.
   - Analogously in Section 3, line 615 writes $P_\alpha(z) - K(z) = C_1 + z C_2$ (actually $C_1 + z C_2 = K(z)$, while $P_\alpha(z) - K(z)$ contains only the $\alpha$-weighted upper-right wrap-around entries) and lines 605–612 write $\xi^{k+1}_{N_t - j + \ell} - \xi^k_{N_t - j + \ell}$ with $+ \alpha$ instead of $-\alpha$, whereas the coupled difference system `` immediately below restores the consistent sign.
@@ -48,7 +50,7 @@ Factual formalization notes for **Shu-Lin Wu, Tao Zhou, and Zhi Zhou**, *Stabili
 
 ### 4. Omitted $\Delta t$ Factor in the Multistep Preconditioner Display ``
 
-- **Compiled source location (`arXiv:2102.04646v1`)**: `manuscript.tex`, Section 3, ``, lines 537–539.
+- **Compiled source location (`arXiv:2102.04646v2`)**: `manuscript.tex`, Section 3, ``, lines 537–539.
 - **Note**: While the all-at-once matrix `` is $\mathcal{K} = B_1 \otimes I_x + \Delta t B_2 \otimes A$ and the proof of Theorem 3.1 defines the scalar preconditioner block as $P_\alpha(z) = C_1(\alpha) + z C_2(\alpha)$ with $z = \Delta t \lambda$ (line 587), display `` writes $\mathcal{P}_\alpha = C_1(\alpha) \otimes I_x + C_2(\alpha) \otimes A$, omitting $\Delta t$ before $C_2(\alpha) \otimes A$. Without $\Delta t$, $\mathcal{P}_0 \ne \mathcal{K}$ whenever $\Delta t \ne 1$ and $B_2 \otimes A \ne 0$, so the error does not contract at rate $O(\alpha)$ as $\alpha \to 0^+$.
 - **Lean counterexample**: `Papers.arxiv_2102_04646.erratum_multistepPrecond_missing_dt` in `Papers/arxiv_2102_04646/MultistepErrata.lean` (BDF1 with $\Delta t = 2$, $A = 1$, $M = 2$, showing $\mathcal{P}_{\mathrm{literal}, 0} \ne \mathcal{K}$ and giving a counterexample to the $\frac{c\alpha}{1 - c\alpha}$ contraction bound for every $c \ge 1$ at $\alpha = 1/(4c)$).
 - **Amended definition**: `Papers.arxiv_2102_04646.multistepPrecond` in `Papers/arxiv_2102_04646/Defs.lean` ($\mathcal{P}_\alpha = C_1(\alpha) \otimes I_x + \Delta t\,C_2(\alpha) \otimes A$).
@@ -57,7 +59,7 @@ Factual formalization notes for **Shu-Lin Wu, Tao Zhou, and Zhi Zhou**, *Stabili
 
 ### 5. Hypotheses and Coordinate Norm in Theorem 3.1 (``)
 
-- **Compiled source location (`arXiv:2102.04646v1`)**: `manuscript.tex`, Section 1 (``, lines 225–228) and Section 3, Assumption 2, Theorem 3.1, and Remark 3.1 (``, ``, ``, lines 490–501, 562–572, 657–661).
+- **Compiled source location (`arXiv:2102.04646v2`)**: `manuscript.tex`, Section 1 (``, lines 225–228) and Section 3, Assumption 2, Theorem 3.1, and Remark 3.1 (``, ``, ``, lines 490–501, 562–572, 657–661).
 - **Note**: Theorem 3.1 involves three distinct statement issues:
   1. **Eigenvector coordinate transform $I_t \otimes P^{-1}$ vs. $I_t \otimes P$**: As in Theorem 2.1, $A = P D_A P^{-1}$ requires $(I_t \otimes P^{-1})\,\mathrm{err}^k$ rather than $(I_t \otimes P)\,\mathrm{err}^k$. Even on $A$-stable BDF1 with $\Delta t = 1$ and $k \ge 1$, for every $c \ge 1$ there is an upper-triangular $4 \times 4$ eigenvector matrix $P$ for $A = P\,\mathrm{diag}(0, 1, 2, 3)\,P^{-1}$ and $\alpha = 1/(4(c+1)) \in (0, 1/(2c))$ where $\|(I_t \otimes P)\,\mathrm{err}^1\|_\infty = 6\alpha$ (canceling the off-diagonal amplification at step 1) while $\|(I_t \otimes P)\,\mathrm{err}^2\|_\infty > \frac{c\alpha}{1 - c\alpha}\|(I_t \otimes P)\,\mathrm{err}^1\|_\infty$.
   2. **Nonzero leading coefficient $a_0 + \Delta t \lambda b_0 \ne 0$**: Assumption 2 normalizes $a_0 = 1$ and imposes the Dahlquist root condition on $p(s; z) = \sum_{j=0}^r (a_j + z b_j)s^{r-j}$ for $z = \Delta t \lambda$, without requiring the leading coefficient $a_0 + z b_0$ of $p(\cdot; z)$ to be nonzero. When $a_0 + \Delta t \lambda b_0 = 0$, $\deg p(\cdot; z) < r$: $p(s; z)$ can still satisfy the root condition trivially and $P_\alpha(z)$ can be invertible for every $\alpha \ne 0$, yet the diagonal of $K(z) = C_1 + z C_2$ vanishes and the preconditioned error remains stationary ($\mathrm{err}^k = u_0$ for all $k \ge 0$). For instance, the normalized, consistent, zero-stable 2-step method $a = (1, -1, 0)$, $b = (-1, 2, 0)$ with $A = 1 \in \mathbb{C}^{1 \times 1}$ ($\sigma(A) = \{1\} \subset \mathbb{C}^+$) and $\Delta t = 1$ has $p(s; 1) = s$ (single simple root $0$), invertible $\mathcal{P}_\alpha$ for all $\alpha \ne 0$, and $\mathrm{err}^k = (0, 0, 1)^\top$ for every $k \ge 0$.
@@ -72,18 +74,18 @@ Factual formalization notes for **Shu-Lin Wu, Tao Zhou, and Zhi Zhou**, *Stabili
 
 ### 6. Caption Typo in Figure 2.1 ("second SDIRK method" vs. First Tableau)
 
-- **Compiled source location (`arXiv:2102.04646v1`)**: `manuscript.tex`, Section 2, line 449 and Figure 2.1 caption (``, line 455).
+- **Compiled source location (`arXiv:2102.04646v2`)**: `manuscript.tex`, Section 2, line 449 and Figure 2.1 caption (``, line 455).
 - **Note**: Display `` lists the conditionally stable 2nd-order tableau ($\gamma = 0.2$) first (on the left) and the unconditionally stable 3rd-order tableau ($\gamma = \frac{3 + \sqrt{3}}{6}$) second (on the right), whereas lines 449 and 455 refer to "the SDIRK method with $\gamma = 0.2$, i.e., the second method in (2.11)". This is purely a prose ordering slip; all mathematical properties of both tableaus match their parameter values $\gamma = 1/5$ (`sdirk2CondTableau`) and $\gamma = (3 + \sqrt{3})/6$ (`sdirk3UncondTableau`) in `Papers/arxiv_2102_04646/AdvectionDiffusion.lean`.
 
 ## Source & Attribution
 
 - **Title**: *Stability Implies Robust Convergence of a Class of Preconditioned Parallel-in-time Iterative Algorithms*
 - **Authors / Creators**: Shu-Lin Wu (Northeast Normal University), Tao Zhou (AMSS, Chinese Academy of Sciences), and Zhi Zhou (The Hong Kong Polytechnic University)
-- **Source**: [https://arxiv.org/abs/2102.04646](https://arxiv.org/abs/2102.04646) (`arXiv:2102.04646v1`, dated `2021-02-08`)
+- **Source**: [https://arxiv.org/abs/2102.04646](https://arxiv.org/abs/2102.04646) (`arXiv:2102.04646v2`, dated `2021-02-08`)
 - **Copyright / Public-Domain Dedication**: Dedicated to the public domain by the authors under **CC0 1.0 Universal (CC0 1.0) Public Domain Dedication** (no separate copyright notice is supplied in the compiled `.tex` manuscript).
 - **Source License**: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) — full legal code at [https://creativecommons.org/publicdomain/zero/1.0/legalcode](https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Consistent with Section 4(c) of CC0 1.0 Universal, the source work is provided "as-is", without warranties or conditions of any kind, express or implied.
-- **Adaptation / Modification Notice**: The Lean 4 modules under `Papers/arxiv_2102_04646/`, `Papers/arxiv_2102_04646.lean`, and `README.md` are an AI-generated formalization adapted from `arXiv:2102.04646v1`, including explicit formal hypotheses, Schur–Cohn / Bernstein algebraic stability certificates for the finite-difference test problems, and documented statement repairs where noted in `## Formalization Notes`.
+- **Adaptation / Modification Notice**: The Lean 4 modules under `Papers/arxiv_2102_04646/`, `Papers/arxiv_2102_04646.lean`, and `README.md` are an AI-generated formalization adapted from `arXiv:2102.04646v2`, including explicit formal hypotheses, Schur–Cohn / Bernstein algebraic stability certificates for the finite-difference test problems, and documented statement repairs where noted in `## Formalization Notes`.
 - **Non-Endorsement Notice**: Neither the original authors nor their institutions endorse this Lean 4 adaptation or its documentation.
 
 ## Mathematical Scope

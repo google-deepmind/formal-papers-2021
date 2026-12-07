@@ -24,7 +24,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 
 This module proves planar Wirtinger integration by parts on compactly supported smooth functions
 and deduces formal `P₂`-pseudo-Hermiticity (equivalently `P₂T`-Hermiticity) of `hamiltonianOp a F`
-on compactly supported `SmoothPlane` test functions (Section 3.1 of `arXiv:2111.01617v1`).
+on compactly supported `SmoothPlane` test functions (Section 3.1 of `arXiv:2111.01617v3`).
 
 ## Main declarations
 

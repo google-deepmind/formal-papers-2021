@@ -1,5 +1,7 @@
 # `arxiv-2107.11875` — Stochastic Differential Equations in a Scale of Hilbert Spaces 2. Global Solutions
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Georgy Chargaziya and Alexei Daletskii, *"Stochastic differential equations in a scale of Hilbert spaces 2. Global solutions"* (`arXiv:2107.11875v2`, TeX source revised October 24, 2021), verified entirely under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero custom axioms.
 
 ## Source & Attribution

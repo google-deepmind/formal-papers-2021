@@ -34,24 +34,24 @@ system and its gauged form together with `SU(2)` membership of solutions.
 ## Main declarations
 
 * `Papers.arxiv_2108_10158.mat2`: constructor for `2 × 2` matrices without nested array literals.
-* `Papers.arxiv_2108_10158.E`, `J`, `R`, `E_delta`: fundamental matrices from equations
-  `\eqref{notation E-J}` and Section 2.
+* `Papers.arxiv_2108_10158.E`, `J`, `R`, `E_delta`: fundamental matrices from Eq. (7)
+  (`main.tex:423–429`) and Section 2 (`main.tex:515`, `577`).
 * `Papers.arxiv_2108_10158.E_mul_J`, `J_mul_E`: noncommutative intertwining relations
-  `E(x, n) * J = J * E(-x, n)` and `J * E(x, n) = E(-x, n) * J` (`\eqref{commutationrelation}`).
+  `E(x, n) * J = J * E(-x, n)` and `J * E(x, n) = E(-x, n) * J` (Eq. (8)).
 * `Papers.arxiv_2108_10158.sum_E_delta_mul_E_delta_neg`: discrete Fourier orthogonality on
   `{0, ..., N - 1}`.
 * `Papers.arxiv_2108_10158.aknsMatrix`, `aknsGaugeMatrix`, `gaugeMatrix`: AKNS–ZS coefficient
-  matrices `L(x, n)` and `L^G(x, n)` (`\eqref{LG}`) and diagonal gauge `G(x, n)`.
+  matrices `L(x, n)` and `L^G(x, n)` (Eq. (4)) and diagonal gauge `G(x, n)`.
 * `Papers.arxiv_2108_10158.isAknsGaugeSolution_iff`: equivalence between the AKNS–ZS initial
-  value problem and its gauged form (`\eqref{G-initial}`).
+  value problem and its gauged form (Eq. (5)).
 * `Papers.arxiv_2108_10158.aknsSolution_mem_specialUnitaryGroup`: solutions with initial value `1`
   remain in `Matrix.specialUnitaryGroup (Fin 2) ℂ`.
 
 ## Source correspondence
 
-* Section 1 (`\ref{polytopes}` context): continuous periodic AKNS–ZS system `Φ_x = L(x, n) Φ`.
-* Section 2 (``, ``, ``, ``,
-  ``): gauge transformation and matrix identities.
+* Section 1 (`Eq. (1)` context): continuous periodic AKNS–ZS system `Φ_x = L(x, n) Φ`.
+* Section 2 (`Eq. (4)`, `Eq. (5)`, `Eq. (6)`, `Eq. (7)`, `Eq. (8)`): gauge transformation and
+  matrix identities.
 -/
 
 public section
@@ -398,7 +398,7 @@ theorem sum_E_delta_mul_E_delta_neg {N : ℕ} (hN : 0 < N) (l l' : Fin N) :
 noncomputable def aknsMatrix (u : ℝ → ℂ) (x : ℝ) (n : ℤ) : Matrix (Fin 2) (Fin 2) ℂ :=
   mat2 (↑Real.pi * Complex.I * ↑n) (u x) (-star (u x)) (-(↑Real.pi * Complex.I * ↑n))
 
-/-- Gauged AKNS–ZS coefficient matrix `L^G(x, n)` from `\eqref{LG}`. -/
+/-- Gauged AKNS–ZS coefficient matrix `L^G(x, n)` from `Eq. (4)`. -/
 noncomputable def aknsGaugeMatrix (u : ℝ → ℂ) (x : ℝ) (n : ℤ) : Matrix (Fin 2) (Fin 2) ℂ :=
   mat2 0 (Complex.exp (-(2 * ↑Real.pi * Complex.I * ↑n * ↑x)) * u x)
        (-Complex.exp (2 * ↑Real.pi * Complex.I * ↑n * ↑x) * star (u x)) 0
@@ -505,7 +505,7 @@ theorem hasDerivAt_gaugeMatrix_entry (x : ℝ) (n : ℤ) (i j : Fin 2) :
   · convert h2 using 1
     push_cast; ring
 
-/-- Gauge transformation law `G_x G⁻¹ + G L G⁻¹ = L^G` (`\eqref{LG}`). -/
+/-- Gauge transformation law `G_x G⁻¹ + G L G⁻¹ = L^G` (`Eq. (4)`). -/
 theorem gauge_transform_aknsMatrix (u : ℝ → ℂ) (x : ℝ) (n : ℤ) :
     mat2 (-(↑Real.pi * Complex.I * ↑n)) 0 0 (↑Real.pi * Complex.I * ↑n) +
       gaugeMatrix x n * aknsMatrix u x n * E x (n : ℝ) = aknsGaugeMatrix u x n := by
@@ -570,7 +570,7 @@ theorem aknsGaugeMatrix_ofReal (u : ℝ → ℝ) (x : ℝ) (n : ℤ) :
       congr 1; push_cast; ring
     rw [hexp]; ring
 
-/-- Predicate that `Φ` solves the periodic AKNS–ZS initial value problem (`\eqref{G-initial}`). -/
+/-- Predicate that `Φ` solves the periodic AKNS–ZS initial value problem (`Eq. (5)` context). -/
 def IsAknsSolution (u : ℝ → ℂ) (n : ℤ) (Φ : ℝ → Matrix (Fin 2) (Fin 2) ℂ) : Prop :=
   Φ 0 = 1 ∧ ∀ (x : ℝ) (i j : Fin 2),
     HasDerivAt (fun t ↦ Φ t i j) ((aknsMatrix u x n * Φ x) i j) x

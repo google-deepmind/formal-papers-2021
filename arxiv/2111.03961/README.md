@@ -1,5 +1,7 @@
 # `arxiv-2111.03961`: *The Complex Plank Problem, Revisited*
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization of Oscar Ortega-Moreno, *The complex plank problem, revisited*
 ([arXiv:2111.03961](https://arxiv.org/abs/2111.03961); *Discrete & Computational Geometry*, 2022;
 DOI `10.1007/s00454-022-00423-7`) from `main.tex`.

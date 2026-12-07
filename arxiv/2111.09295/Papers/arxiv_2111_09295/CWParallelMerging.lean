@@ -21,7 +21,7 @@ import Mathlib.Tactic.NormNum
 
 This module formalizes the regular CW complex versions of Sections 2 and 3 of Douglas Lenseth and
 Boris Goldfarb, *"Merging discrete Morse vector fields: a case of stubborn geometric
-parallelization"*, `arXiv:2111.09295v1`, on canonical Hausdorff regular CW complexes using
+parallelization"*, `arXiv:2111.09295v2`, on canonical Hausdorff regular CW complexes using
 standard Lean axioms.
 
 ## Main declarations

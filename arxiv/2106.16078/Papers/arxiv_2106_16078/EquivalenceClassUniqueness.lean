@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yu Xing, Benjamin Gravell, Xingkang He,
    Karl Henrik Johansson, Tyler Summers, "Identification of Linear Systems with Multiplicative
-   Noise from Multiple Trajectory Data", arXiv:2106.16078 (v1),
+   Noise from Multiple Trajectory Data", arXiv:2106.16078 (v3),
    https://arxiv.org/abs/2106.16078. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Algebra.Order.Star.Real
 This module formalizes Examples 1–2 and Proposition 2 (`prop:unique_of_equiv_class`) from
 Section 3.1 of Yu Xing, Benjamin Gravell, Xingkang He, Karl Henrik Johansson, and Tyler Summers,
 *Identification of Linear Systems with Multiplicative Noise from Multiple Trajectory Data*,
-arXiv:2106.16078v1, under standard Lean axioms.
+arXiv:2106.16078v3, under standard Lean axioms.
 
 ## Main declarations
 
@@ -60,7 +60,7 @@ arXiv:2106.16078v1, under standard Lean axioms.
 ## Formalization Notes
 
 In Proposition 2(ii) (`\label{prop:unique_of_equiv_class}`, p. 5, lines 440–444 of
-`arXiv:2106.16078v1`), the paper states that whenever $S^*(\tilde{\Sigma}_A')$ has infinitely many
+`arXiv:2106.16078v3`), the paper states that whenever $S^*(\tilde{\Sigma}_A')$ has infinitely many
 elements and $\gamma_{ij, kl} \ne \delta_{ij, kl}$ for all $i < j$ and $k < l$, the intersection
 $S^*(\tilde{\Sigma}_A') \cap T_A$ has a unique element (and similarly for
 $S^*(\tilde{\Sigma}_B') \cap T_B$). Because $S^*(\tilde{\Sigma}_A')$ imposes the

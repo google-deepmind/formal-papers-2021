@@ -31,6 +31,7 @@ sources:
     url: "https://arxiv.org/abs/2105.06230"
     source_category: "arxiv"
     arxiv: "2105.06230"
+    arxiv_version: "v1"
     doi: "10.1007/s11128-021-03203-z"
     language: "en"
     note: "arXiv open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)."

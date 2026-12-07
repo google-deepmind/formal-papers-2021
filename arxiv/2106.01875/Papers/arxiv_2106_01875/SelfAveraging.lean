@@ -18,7 +18,7 @@ import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 /-!
 # Cliques in GIRGs: Self-Averaging & Concentration (`arxiv-2106.01875`)
 
-This module formalizes Sections 3.3 and 3.4 of `arXiv:2106.01875v2` (*Cliques in geometric
+This module formalizes Sections 3.3 and 3.4 of `arXiv:2106.01875v3` (*Cliques in geometric
 inhomogeneous random graphs*, R. Michielan, C. Stegehuis): overlapping-tuple variance decay for
 $W^{\mathrm{NG}}(\varepsilon)$ and $W^{\mathrm{G}}(\varepsilon)$, self-averaging and Chebyshev
 relative concentration for $N(\mathcal{K}_k, M_\varepsilon^{(\alpha^*, \beta^*)})$, and the
@@ -35,7 +35,7 @@ probabilistic localized $k$-clique lower bounds.
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2106.01875v2`):
+`main.tex` (`arXiv:2106.01875v3`):
 - ``: `girgLocalizedCliqueCount_opt_integral_pos`,
   `lemma_selfaveraging`, `girgLocalizedCliqueCount_rel_conc`,
   `variance_girgWNGCliqueCount_div_tendsto`, `variance_girgWGCliqueCount_div_tendsto`.

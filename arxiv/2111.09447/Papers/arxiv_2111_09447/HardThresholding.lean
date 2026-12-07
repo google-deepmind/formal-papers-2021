@@ -50,13 +50,13 @@ failure of the `L²`-domination condition, formalized under standard Lean axioms
 
 ## Source correspondence
 
-- `arXiv:2111.09447v1` (`paper_revised_toarxiv.tex`): Section 3
+- `arXiv:2111.09447v3` (`paper_revised_toarxiv.tex`): Section 3
   (`\label{rem:cb_noiseless_ht}`, `\eqref{eq:cb_noiseless_ht}`), Section 4.3
   (`\label{rem:cb_ivar_ht}`, `\eqref{eq:h_dominate}`), and Appendix D.
 
 ## Formalization Notes
 
-- In `arXiv:2111.09447v1` Appendix D (`\label{app:cb_noiseless_ht}`, lines 2150–2188), line 2152
+- In `arXiv:2111.09447v3` Appendix D (`\label{app:cb_noiseless_ht}`, lines 2150–2188), line 2152
   writes `y / √α` while omitting `1 / √α` on the `ω_i²` term, and lines 2173–2187 equate
   `E[ω_i (y_i + √α ω_i) 1{|y_i + √α ω_i| > t}]` to the formula for
   `(1 / √α) E[ω_i (y_i + √α ω_i) 1{...}]` (omitting the outer `1 / √α` factor from the LHS and

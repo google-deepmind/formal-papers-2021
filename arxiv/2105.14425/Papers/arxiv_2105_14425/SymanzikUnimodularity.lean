@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Erich Cavalcanti, "Feynman Amplitudes in Periodically Compactified Spaces -- Spin 0",
-arXiv:2105.14425 (v1), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
+arXiv:2105.14425 (v2), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -17,7 +17,7 @@ public import Papers.arxiv_2105_14425.Defs
 # Vertex-Shift Invariance, Total Unimodularity, and Positivity of Feynman Matrices
 
 Algebraic and combinatorial foundations for the reduced Laplacian and loop-eliminated Todorov
-matrix (`arXiv:2105.14425v1`, Section 2):
+matrix (`arXiv:2105.14425v2`, Section 2):
 
 1. **Vertex-shift invariance and Laplacian quadratic form**: factoring out the reference vertex
    `Fin.last n` using incidence column-sum zero (`shiftedVertex`, `sum_incidenceMatrix_smul`,
@@ -49,7 +49,7 @@ matrix (`arXiv:2105.14425v1`, Section 2):
 
 ## Source correspondence
 
-`CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v1`):
+`CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v2`):
 - Section 2 (``): vertex shift (`Eqs. 150-162`), reduced Laplacian quadratic
   form (`Eqs. 235, 241`), integer mode elimination (`Eqs. 310-316`, `existsUnique_treeModes`).
 

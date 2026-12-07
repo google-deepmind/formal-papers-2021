@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted from Noam Benson-Tilsen, Samuel Brock, Brandon Faunce, Monish Kumar, Noah Dokko Stein,
    and Joshua Zelinsky, "Total Difference Chromatic Numbers of Regular Infinite Graphs" ("Total
-   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v1 (arXiv:2107.11706),
+   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v3 (arXiv:2107.11706),
    https://arxiv.org/abs/2107.11706 (DOI: 10.2140/involve.2023.16.765).
    Copyright © 2021 the authors. Licensed under Creative Commons Attribution 4.0 International
    (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ and
@@ -24,7 +24,7 @@ import Mathlib.Tactic.FinCases
 
 This module develops graph cloning $\mathrm{cl}(G) := G \mathbin{\square} K_2$ and its total
 difference chromatic number bounds from Section 4 ("Cloning and hypercubes") of
-`arXiv:2107.11706v1` under standard Lean axioms (exact small hypercubes $Q_0, \dots, Q_5$ live in
+`arXiv:2107.11706v3` under standard Lean axioms (exact small hypercubes $Q_0, \dots, Q_5$ live in
 `Papers.arxiv_2107_11706.SmallHypercubes` and `HypercubeFive`, complete/Petersen/random-graph
 clones live in `CloneFamilies`, and general Cartesian products live in `CartesianProducts` and
 `ProductQuestions`):
@@ -43,7 +43,7 @@ clones live in `CloneFamilies`, and general Cartesian products live in `Cartesia
 
 ## Source correspondence
 
-Corresponds to Section 4 ("Cloning and hypercubes", lines 1138–1177) of `arXiv:2107.11706v1`
+Corresponds to Section 4 ("Cloning and hypercubes", lines 1138–1177) of `arXiv:2107.11706v3`
 (`main.tex`):
 - Lines 1139–1149: `cloneGraph`, `embedLeftCloneGraph`, `hypercubeGraphSuccIsoClone`.
 - Lemma 14 (`\label{cloning lemma}`, lines 1154–1165): `cloneLabeling`,

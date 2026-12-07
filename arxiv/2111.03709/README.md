@@ -1,8 +1,10 @@
 # Formalization of `arXiv:2111.03709`
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Title:** *Positivity-Preserving Lax–Wendroff Discontinuous Galerkin Schemes for Quadrature-Based Moment-Closure Approximations of Kinetic Models*
 - **Authors:** Erica R. Johnson, James A. Rossmanith, Christine Vaughan
-- **Reference:** [arXiv:2111.03709v1](https://arxiv.org/abs/2111.03709) (2021) · DOI: [`10.1007/s10915-023-02117-5`](https://doi.org/10.1007/s10915-023-02117-5) (*Journal of Scientific Computing*, 2023)
+- **Reference:** [arXiv:2111.03709v2](https://arxiv.org/abs/2111.03709) (2021) · DOI: [`10.1007/s10915-023-02117-5`](https://doi.org/10.1007/s10915-023-02117-5) (*Journal of Scientific Computing*, 2023)
 - **Root Module:** [`Papers/arxiv_2111_03709.lean`](Papers/arxiv_2111_03709/) (namespace `Papers.arxiv_2111_03709`)
 
 ## Overview

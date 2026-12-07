@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Labib Haddad, "A propos des nombres de
-   Conway: Lettre \`a un ami", arXiv:2101.11790 (v1), https://arxiv.org/abs/2101.11790. Original
+   Conway: Lettre \`a un ami", arXiv:2101.11790 (v2), https://arxiv.org/abs/2101.11790. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Mathlib.SetTheory.Ordinal.Arithmetic
 # Ordinal-Indexed Raw Cut Trees for Conway Numbers
 
 This module builds the well-founded raw cut trees `SurrealRaw.{u}` underlying Sections 2 and 3 of
-Labib Haddad's *A propos des nombres de Conway : Lettre à un ami* (`arXiv:2101.11790v1`),
+Labib Haddad's *A propos des nombres de Conway : Lettre à un ami* (`arXiv:2101.11790v2`),
 together with hereditary cut equivalence `EquivCut`, Dedekind validity `IsValid`, maximal
 generation representatives `topRaw`, and recursive negation `negRaw`.
 

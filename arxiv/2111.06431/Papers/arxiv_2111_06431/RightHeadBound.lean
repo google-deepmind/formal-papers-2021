@@ -10,27 +10,32 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2111_06431.InterfacePointBounds
+public import Papers.arxiv_2111_06431.BeamOperator
+
+import Papers.arxiv_2111_06431.BeamRegularity
+import Papers.arxiv_2111_06431.BeamWeightedHardy
+import Papers.arxiv_2111_06431.ContradictionEstimates
+import Papers.arxiv_2111_06431.InterfaceEstimates
+import Papers.arxiv_2111_06431.InterfacePointBounds
 
 /-!
 # Right-Interval Head `u''` Bounds on `(0, ξ)`
 
-Formalization of the double integration-by-parts estimate on `(0, ξ)` (`\eqref{PSBKV66}`–
-`\eqref{PSBKV71}`, `\eqref{PSBKV74}`) in Section 4 (`\label{PSBKV}`) of Fathi Hassine,
+Formalization of the double integration-by-parts estimate on `(0, ξ)` (`(4.78)`–`(4.82)`) in
+Section 4 of Fathi Hassine,
 *Stabilization for Euler-Bernoulli beam equation with a local degenerated Kelvin-Voigt damping*
 (`arXiv:2111.06431v1`, `Beam_KV.tex`).
 
 ## Main declarations
 
-* `Papers.«arxiv-2111.06431».right_u_secondDeriv_head_sq_le` (`\eqref{PSBKV66}`–`\eqref{PSBKV71}`):
+* `Papers.«arxiv-2111.06431».right_u_secondDeriv_head_sq_le` (`(4.78)`–`(4.82)`):
   `L²(0, ξ)` bound on `u''` via twice-integrated pairing with `ū`.
-* `Papers.«arxiv-2111.06431».highFreq_head_u_bound` (`\eqref{PSBKV67}`, `\eqref{PSBKV71}`–
-  `\eqref{PSBKV75}`): high-frequency `lam ^ γ` combination of `right_u_secondDeriv_head_sq_le`.
+* `Papers.«arxiv-2111.06431».highFreq_head_u_bound` (`(4.82)`–`(4.83)`):
+  high-frequency `lam ^ γ` combination of `right_u_secondDeriv_head_sq_le`.
 
 ## Source correspondence
 
-* `Beam_KV.tex` (`arXiv:2111.06431v1`, Section 4 `\label{PSBKV}`,
-  `\eqref{PSBKV66}`–`\eqref{PSBKV71}`, `\eqref{PSBKV74}`).
+* `Beam_KV.tex` (`arXiv:2111.06431v1`, Section 4, `(4.78)`–`(4.83)`).
 
 ## Formalization notes
 

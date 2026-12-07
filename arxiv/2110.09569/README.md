@@ -1,4 +1,6 @@
-# Formalization of `arXiv:2110.09569v2`
+# Formalization of `arXiv:2110.09569v3`
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Formalization in Lean 4 (`v4.36.0`, `module` system, `sorry`-free, using Lean with standard
 axioms `[propext, Classical.choice, Quot.sound]`) of the mathematical models, mixed-integer linear
@@ -7,14 +9,14 @@ from:
 
 > Theodore P. Papalexopoulos, Christian Tjandraatmadja, Ross Anderson, Juan Pablo Vielma, and
 > David Belanger, *Constrained Discrete Black-Box Optimization using Mixed-Integer Programming*,
-> `arXiv:2110.09569v2`, ICML 2022 (PMLR 162).
+> `arXiv:2110.09569v3`, ICML 2022 (PMLR 162).
 
 ---
 
 ## Formalization Notes
 
 Two statement discrepancies were identified in the compiled source
-`ms.tex` (`arXiv:2110.09569v2`, Theodore P. Papalexopoulos,
+`ms.tex` (`arXiv:2110.09569v3`, Theodore P. Papalexopoulos,
 Christian Tjandraatmadja, Ross Anderson, Juan Pablo Vielma, and David Belanger, *Constrained
 Discrete Black-Box Optimization using Mixed-Integer Programming*). Both items are documented below
 with their exact compiled source location, mathematical explanation, compiling Lean
@@ -25,7 +27,7 @@ counterexample, and repaired/sharp statement.
 ### Note 1 — Appendix G.2 (Eqs. (6)–(7))
 
 1. **Exact source location**: `ms.tex`, Appendix G.2, Eqs. (1)–(7), lines 795–805
-   (`arXiv:2110.09569v2`). Note that Appendix G.2 resets the LaTeX equation counter via
+   (`arXiv:2110.09569v3`). Note that Appendix G.2 resets the LaTeX equation counter via
    `\setcounter{equation}{0}`, so Appendix G.2's Eqs. (1)–(5) collide in numbering with
    main-body Eqs. (1)–(5).
 2. **Mathematical explanation**: Constraint (1) (line 797) fixes the null indicators
@@ -66,7 +68,7 @@ counterexample, and repaired/sharp statement.
 
 ### Note 2 — Appendix A (Negative Big-$M$ Bounds)
 
-1. **Exact source location**: `ms.tex`, Appendix A, lines 478–481 (`arXiv:2110.09569v2`).
+1. **Exact source location**: `ms.tex`, Appendix A, lines 478–481 (`arXiv:2110.09569v3`).
 2. **Mathematical explanation**: After presenting the asymmetric ReLU constraints
    (4')–(5'),
    \[
@@ -108,7 +110,7 @@ counterexample, and repaired/sharp statement.
 - **Authors**: Theodore P. Papalexopoulos, Christian Tjandraatmadja, Ross Anderson, Juan Pablo
   Vielma, and David Belanger
 - **Copyright**: `Copyright 2022 by the author(s).` (retained under CC BY 4.0)
-- **Source**: <https://arxiv.org/abs/2110.09569> (`arXiv:2110.09569v2`, `ms.tex`;
+- **Source**: <https://arxiv.org/abs/2110.09569> (`arXiv:2110.09569v3`, `ms.tex`;
   ICML 2022, PMLR 162)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) —
   <https://creativecommons.org/licenses/by/4.0/> (legal code:
@@ -118,7 +120,7 @@ counterexample, and repaired/sharp statement.
   <https://creativecommons.org/licenses/by/4.0/legalcode>).
 - **Modifications / Adaptation Notice**: These Lean 4 modules (`Papers/arxiv_2110_09569.lean` and
   `Papers/arxiv_2110_09569/*.lean`), and `README.md` are an AI-generated mathematical
-  formalization adapted from the source preprint `arXiv:2110.09569v2`, released under Apache-2.0.
+  formalization adapted from the source preprint `arXiv:2110.09569v3`, released under Apache-2.0.
   Statements and proofs have been translated into Lean 4, with explicit formalization notes and
   repaired boundary ranges documented in `## Formalization Notes`. No endorsement by or affiliation
   with the original authors or copyright holders is implied.
@@ -128,7 +130,7 @@ counterexample, and repaired/sharp statement.
 ## Mathematical Scope
 
 This formalization covers all mathematical definitions, formulations, and theoretical claims in
-the compiled source `ms.tex` (`arXiv:2110.09569v2`):
+the compiled source `ms.tex` (`arXiv:2110.09569v3`):
 
 - **Included**:
   - Discrete black-box problem setting, sequential MBO histories, acquisition optimization,
@@ -181,6 +183,6 @@ the compiled source `ms.tex` (`arXiv:2110.09569v2`):
   `lake exe runLinter --no-build`,
   `lake exe axioms --module Papers.arxiv_2110_09569`, `lake exe module-system`).
 - All theorems use standard Lean axioms (`[propext, Classical.choice, Quot.sound]`).
-- Two formalization notes regarding `ms.tex:802–803` and `ms.tex:478–481` (`arXiv:2110.09569v2`)
+- Two formalization notes regarding `ms.tex:802–803` and `ms.tex:478–481` (`arXiv:2110.09569v3`)
   are recorded with compiling Lean counterexamples and amended formulations in
   `## Formalization Notes`.

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: R B Paris, "The asymptotic expansion of a
-   Mathieu-exponential series", arXiv:2111.09623 (v1), https://arxiv.org/abs/2111.09623. Original
+   Mathieu-exponential series", arXiv:2111.09623 (v2), https://arxiv.org/abs/2111.09623. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -40,7 +40,7 @@ $B_k(\lambda) = \int_0^\infty \tau^{2k} \frac{\sin \lambda\tau}{\sinh \pi\tau}\,
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2111.09623v1`), Section 2.1 (lines 226–240):
+* `main.tex` (`arXiv:2111.09623v2`), Section 2.1 (lines 226–240):
   definition, Hurwitz-zeta, polygamma, and $\tanh$-derivative representations of $B_k(\lambda)$
   and closed forms for $k = 0, 1, 2, 3, 4$.
 

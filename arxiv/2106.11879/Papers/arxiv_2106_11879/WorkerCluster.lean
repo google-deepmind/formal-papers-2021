@@ -17,7 +17,7 @@ public import Papers.arxiv_2106_11879.SimulationModel
 
 Correctness proofs, zero-extra-query invariant, schedule execution bridge to `NonconvexModel`,
 and a 2-worker trace witness for the efficient worker implementation of Picky SGD
-(`\cref{S:efficient}` / `\cref{alg:sgd-with-delays-worker}`) in `arXiv:2106.11879v1`, modeling each
+(`\cref{S:efficient}` / `\cref{alg:sgd-with-delays-worker}`) in `arXiv:2106.11879v2`, modeling each
 worker's server query, threshold test, conditional gradient send, and local update as an atomic
 server turn (`ClusterStep`).
 

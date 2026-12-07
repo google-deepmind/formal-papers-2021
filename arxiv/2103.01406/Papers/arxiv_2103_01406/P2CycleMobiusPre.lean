@@ -42,7 +42,7 @@ $P_2 \mathbin{\square} C_n$ and $M_{2n}$, formalized in Lean with standard Lean 
 
 ## Formalization notes
 
-- At $n = 3$ (`arXiv:2103.01406v1`, `\label{thm-P2Cn}`, line 381), the prism graph
+- At $n = 3$ (`arXiv:2103.01406v2`, `\label{thm-P2Cn}`, line 381), the prism graph
   $P_2 \mathbin{\square} C_3$ satisfies $\gamma_s(P_2 \mathbin{\square} C_3) = 2$ (witnessed by
   $S = \{(0, 0), (1, 0)\}$) rather than $\lceil (3 \cdot 3 + 1) / 4 \rceil = 3$: in $C_3$, the two
   empty copies share a common neighbour in $S$, so the edge-deletion step of the unlabelled
@@ -50,7 +50,7 @@ $P_2 \mathbin{\square} C_n$ and $M_{2n}$, formalized in Lean with standard Lean 
   (`secureDominationNumber_pathGraph_two_boxProd_cycleGraph_three`), the sharp formula for $n \ge 4$
   (`secureDominationNumber_pathGraph_two_boxProd_cycleGraph`), and the combined piecewise formula
   for $n \ge 3$ (`secureDominationNumber_pathGraph_two_boxProd_cycleGraph_of_three_le`).
-- In the concluding remark of Section 5 (`arXiv:2103.01406v1`, line 389), Winter's four-term
+- In the concluding remark of Section 5 (`arXiv:2103.01406v2`, line 389), Winter's four-term
   expression is printed with ceiling brackets rather than floor brackets; the floor version
   $\lfloor (n+7)/8 \rfloor + \lfloor (n+4)/8 \rfloor + \lfloor (n+2)/4 \rfloor +
   \lfloor (n+1)/4 \rfloor$ coincides with the formula of `\label{thm-P2Cn}`

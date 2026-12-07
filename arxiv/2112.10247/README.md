@@ -1,5 +1,7 @@
 # Towards a Singular Value Decomposition and spectral theory for all rings
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Ran Gutin, *"Towards a Singular Value Decomposition and spectral theory for all rings"* (`arXiv:2112.10247v1`, `svds_via_monoids.tex`).
 
 ## Source & Attribution

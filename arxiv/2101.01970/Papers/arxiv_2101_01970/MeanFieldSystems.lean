@@ -24,7 +24,7 @@ import TauCeti.MeasureTheory.OptimalTransport.ContinuityEquation.TestFunction
 
 Formalizes the mean-field continuity PDEs, marginal reductions, and empirical particle realizations
 from Section 3 and Section 5.2 of Giacomo Albi, Michael Herty, Dante Kalise, and Chiara Segala,
-*Moment-Driven Predictive Control of Mean-Field Collective Dynamics* (`arXiv:2101.01970v1`), under
+*Moment-Driven Predictive Control of Mean-Field Collective Dynamics* (`arXiv:2101.01970v2`), under
 standard Lean axioms:
 
 1. **Mean-field vector fields**: `meanFieldCtrlTerm`, `meanFieldOpenLoopJointVF`,
@@ -40,7 +40,7 @@ standard Lean axioms:
    `exists_isKineticMeanFieldSol_empirical_constKernel`.
 
 ## Source correspondence
-* `arXiv:2101.01970v1` (`AHKS21.tex`):
+* `arXiv:2101.01970v2` (`AHKS21.tex`):
   * Section 3.1 (`\eqref{eq:jointmean-field}`, `\eqref{eq:mean-field_nonlinear}`,
     `\eqref{eq:mean-field_Linear}`, lines 309–327): `meanFieldOpenLoopJointVF`,
     `IsMeanFieldOpenLoopSol`, `IsMeanFieldOpenLoopSol.fst_weak_eq`,

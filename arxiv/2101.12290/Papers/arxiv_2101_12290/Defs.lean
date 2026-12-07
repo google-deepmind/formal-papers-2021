@@ -46,7 +46,7 @@ hyperplanes (yet possessing simple hyperplanes).
   `Papers.arxiv_2101_12290.isPaving_iff_forall_isFlat_codim_two`,
   `Papers.arxiv_2101_12290.isPaving_minor`:
   Definition 3 (uniform and paving matroids, codimension-`2` flat characterization) and
-  Proposition 1 (`\label{prop:paving_closed}`, minor closure of paving matroids).
+  Proposition 1 (minor closure of paving matroids).
 - `Papers.arxiv_2101_12290.hansenPoints`,
   `Papers.arxiv_2101_12290.hansenMatroid`,
   `Papers.arxiv_2101_12290.hansenMatroid_rank`,
@@ -55,13 +55,13 @@ hyperplanes (yet possessing simple hyperplanes).
   `Papers.arxiv_2101_12290.not_isPaving_hansenMatroid`,
   `Papers.arxiv_2101_12290.hansenMatroid_no_indepHyperplane`,
   `Papers.arxiv_2101_12290.hansenMatroid_exists_simpleHyperplane`:
-  Hansen's $6$-point configuration (Figure 1, `\label{fig:hansen}`, two skew $3$-point lines in
+  Hansen's $6$-point configuration (Figure 1, two skew $3$-point lines in
   $\mathbb{R}^3$) as an orientable, simple, non-paving matroid of rank `4` with zero independent
   hyperplanes and at least one simple hyperplane.
 
 ## Source correspondence
 
-In `Independent_hyperplanes_in_oriented_paving_matroids.tex` (Section 1, `\label{sec:intro}`):
+In `Independent_hyperplanes_in_oriented_paving_matroids.tex` (Section 1):
 
 - Section 1 Definition 1 (pseudoline arrangements and simple points): `IsPseudolineArrangement`,
   `isPseudolineArrangement_iff_not_isPencil`, `IsSimplePoint`, `isSimplePoint_iff_ordinaryVertices`,
@@ -71,15 +71,15 @@ In `Independent_hyperplanes_in_oriented_paving_matroids.tex` (Section 1, `\label
   `isIndepHyperplane_iff_ncard_eq_rank_sub_one`.
 - Section 1 Definition 3 (uniform and paving matroids): `unifOn_isBase_iff_ncard`,
   `isPaving_iff_circuit_ncard_eq_rank_or_add_one`, `isPaving_iff_forall_isFlat_codim_two`.
-- Section 1 Figure 1 (`\label{fig:hansen}`) and Hansen's remark: `hansenPoints`, `hansenMatroid`,
+- Section 1 Figure 1 and Hansen's remark: `hansenPoints`, `hansenMatroid`,
   `hansenMatroid_rank`, `hansenMatroid_isOrientable`, `hansenMatroid_simple`,
   `not_isPaving_hansenMatroid`, `hansenMatroid_no_indepHyperplane`,
   `hansenMatroid_exists_simpleHyperplane`.
-- Section 1 Proposition 1 (`\label{prop:paving_closed}`): `isPaving_minor`.
+- Section 1 Proposition 1: `isPaving_minor`.
 
 ## Formalization notes
 
-None in Section 1 definitions or Proposition 1 (`\label{prop:paving_closed}`). (Section 1
+None in Section 1 definitions or Proposition 1. (Section 1
 Theorem 1 and Section 2 are covered in `MainTheorem.lean`, `Application.lean`, and `UnitCube.lean`.)
 -/
 
@@ -393,7 +393,7 @@ theorem isPaving_iff_forall_isFlat_codim_two {α : Type*} {M : Matroid α} [M.Fi
       ncard_le_ncard hCK_sub (M.set_finite F (M.closure_subset_ground _))
     omega
 
-/-- **Proposition 1 (`\label{prop:paving_closed}`)**: The class of finite-rank paving matroids is
+/-- **Proposition 1**: The class of finite-rank paving matroids is
 closed under taking minors (`Matroid.IsPaving.minor`). -/
 theorem isPaving_minor {α : Type*} {M N : Matroid α} [RankFinite M] (hP : M.IsPaving)
     (hNM : N ≤m M) : N.IsPaving :=

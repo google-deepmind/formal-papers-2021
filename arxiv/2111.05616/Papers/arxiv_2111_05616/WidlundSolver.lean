@@ -19,10 +19,10 @@ import TauCeti.Analysis.Matrix.Eigenvalues.OperatorNorm
 /-!
 # Widlund's Oblique-Projection Krylov Solver, Lanczos Reduction, and Real Chebyshev Bounds
 
-Formalizes Section 5.1 (lines 741--769) and the Widlund rows of Table 5.1 (lines 899 and 904) of
+Formalizes Section 5.1 (lines 722--749) and the Widlund rows of Table 1 (lines 879 and 884) of
 Candan Güdücü, Jörg Liesen, Volker Mehrmann, and Daniel B. Szyld, *On Non-Hermitian Positive
 (Semi)Definite Linear Algebraic Systems Arising from Dissipative Hamiltonian DAEs*
-(`arXiv:2111.05616v1`):
+(`arXiv:2111.05616v3`):
 
 1. **General `[RCLike 𝕜]` Petrov--Galerkin Widlund iterate and Lanczos tridiagonal formula**:
    `widlundIterate`, Krylov membership $x_k^W \in \mathcal{K}_k(K, \hat{b})$, residual
@@ -38,7 +38,7 @@ Candan Güdücü, Jörg Liesen, Volker Mehrmann, and Daniel B. Szyld, *On Non-He
    even and odd $H$-energy minimization over $(I - K)\mathcal{K}_{2k}(K, \hat{b})$ and its odd
    translate, complexified spectral-bound equivalence $\sigma(K) \subseteq i[-\lambda, \lambda]
    \iff \|H^{-1/2} S H^{-1/2}\|_2 \le \lambda$, and the even and odd Chebyshev error bounds
-   `\eqref{eqn:CGW-bound}`.
+   (5.3).
 3. **Real non-vacuity witness and complex `Fin 3` counterexample**:
    `exists_real_widlund_witness_fin_two` and `exists_complex_widlund_counterexample_fin_three`.
 
@@ -61,26 +61,25 @@ Candan Güdücü, Jörg Liesen, Volker Mehrmann, and Daniel B. Szyld, *On Non-He
 
 ## Source correspondence
 
-- `GudLMS21_arxiv.tex`:
-  - Section 5.1, lines 741--756 (oblique projection characterization and Lanczos tridiagonal
+- `glms.tex`:
+  - Section 5.1, lines 722--737 (oblique projection characterization and Lanczos tridiagonal
     system $(I_k + T_{k,k}) y_k = \|\hat{b}\|_H e_1$).
-  - Section 5.1, lines 758--768 (even/odd $H$-energy optimality and Chebyshev convergence bound
-    `\label{eqn:CGW-bound}`).
-  - Table `\label{tabsum}`, lines 899 and 904 (Widlund mathematical characterization and
-    minimization property).
+  - Section 5.1, lines 739--749 (even/odd $H$-energy optimality and Chebyshev convergence bound
+    (5.3)).
+  - Table 1, lines 879 and 884 (Widlund mathematical characterization and minimization property).
 
 ## Formalization Notes
 
-Section 5 works in $\mathbb{C}^{n,n}$ (`H = H^* > 0`, `S = -S^*`), whereas lines 758--768 and
-Table 5.1 line 904 state Widlund's even/odd $H$-energy minimization property and the Chebyshev
-bound `\eqref{eqn:CGW-bound}` (originally proved for real matrices in `[Wid78]`, `[HagLukYou80]`,
+Section 5 works in $\mathbb{C}^{n,n}$ (`H = H^* > 0`, `S = -S^*`), whereas lines 739--749 and
+Table 1 line 884 state Widlund's even/odd $H$-energy minimization property and the Chebyshev
+bound (5.3) (originally proved for real matrices in `[Wid78]`, `[HagLukYou80]`,
 `[Eise83]`, and `[SzyWid93, Thm. 4.2]`) without restricting to real data
 $H, S \in \mathbb{R}^{n,n}$ and $b \in \mathbb{R}^n$. Over $\mathbb{C}$, skew-Hermitian matrices
 can have nonzero pure-imaginary diagonal entries in the Lanczos tridiagonal matrix $T_{k,k}$,
 coupling the even and odd Krylov components; `exists_complex_widlund_counterexample_fin_three`
 exhibits a diagonal $3 \times 3$ complex system with $H = I_3$, $S = -S^*$, and
 $\sigma(K) \subseteq i[-10, 10]$ for which both the minimization formula and
-`\eqref{eqn:CGW-bound}` fail at $2k = 2$. Both statements hold in full generality over
+(5.3) fail at $2k = 2$. Both statements hold in full generality over
 $\mathbb{R}$, as proved in Section 2 below.
 -/
 

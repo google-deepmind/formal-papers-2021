@@ -10,16 +10,18 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2111_06431.ContradictionEstimates
+public import Papers.arxiv_2111_06431.BeamOperator
 
+import Papers.arxiv_2111_06431.BeamRegularity
+import Papers.arxiv_2111_06431.ContradictionEstimates
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-!
 # Left-Interval Multiplier, Interface Point Selection, and Right-Interval `u''` Bounds
 
-Formalization of the multiplier identity (`\eqref{PSBKV13}`), simultaneous interior interface
-selection (`\eqref{PSBKV29}`–`\eqref{PSBKV39}`, `\eqref{PSBKV73}`), and right-interval `u''`
-estimates (`\eqref{PSBKV64}`, `\eqref{PSBKV66}`–`\eqref{PSBKV71}`) in Section 4 (`\label{PSBKV}`)
+Formalization of the multiplier identity (`(4.17)`), simultaneous interior interface
+selection (`(4.27)`–`(4.37)`, `(4.39)`), and right-interval `u''`
+estimates (`(4.77)`, `(4.78)`–`(4.82)`) in Section 4
 of Fathi Hassine, *Stabilization for Euler-Bernoulli beam equation with a local degenerated
 Kelvin-Voigt damping* (`arXiv:2111.06431v1`, `Beam_KV.tex`).
 
@@ -27,12 +29,12 @@ Kelvin-Voigt damping* (`arXiv:2111.06431v1`, `Beam_KV.tex`).
 
 * `Papers.«arxiv-2111.06431».DampingAssumption.exists_rpow_lower_bound`: coercive global lower
   bound `c_a * x ^ α ≤ a x` on `(0, 1)`.
-* `Papers.«arxiv-2111.06431».left_energy_le_interface_terms` (`\eqref{PSBKV13}`): multiplier bound
+* `Papers.«arxiv-2111.06431».left_energy_le_interface_terms` (`(4.17)`): multiplier bound
   on `(-1, 0)` controlling `3 ‖u''‖_{L²(-1,0)}² + ‖v‖_{L²(-1,0)}²` via `x = 0` traces.
-* `Papers.«arxiv-2111.06431».exists_interface_point_bound` (`\eqref{PSBKV73}`): simultaneous
+* `Papers.«arxiv-2111.06431».exists_interface_point_bound` (`(4.39)`): simultaneous
   selection of `ξ ∈ [r / 2, r]` controlling `‖v ξ‖`, `‖v' ξ‖`, `‖M ξ‖`, and `‖M' ξ‖`.
-* `Papers.«arxiv-2111.06431».right_u_secondDeriv_tail_sq_le` (`\eqref{PSBKV64}`) and
-  `Papers.«arxiv-2111.06431».right_u_secondDeriv_head_sq_le` (`\eqref{PSBKV66}`–`\eqref{PSBKV71}`):
+* `Papers.«arxiv-2111.06431».right_u_secondDeriv_tail_sq_le` (`(4.77)`) and
+  `Papers.«arxiv-2111.06431».right_u_secondDeriv_head_sq_le` (`(4.78)`–`(4.82)`):
   `L²` bounds on `u''` over `(ξ, 1)` and `(0, ξ)`.
 -/
 
@@ -391,7 +393,7 @@ private lemma re_integral_shift_deriv_mul_self_star {c d : ℝ} (hcd : c ≤ d)
 
 end SubintervalHelpers
 
-/-! ### Section 3: Left-interval multiplier identity (`\eqref{PSBKV13}`) -/
+/-! ### Section 3: Left-interval multiplier identity (`(4.17)`) -/
 
 section LeftMultiplier
 
@@ -1146,7 +1148,7 @@ theorem left_energy_le_interface_terms {a : ℝ → ℝ} :
 
 end LeftMultiplier
 
-/-! ### Section 4: Right-interval tail `u''` bound (`\eqref{PSBKV64}`) -/
+/-! ### Section 4: Right-interval tail `u''` bound (`(4.77)`) -/
 
 section RightTailBound
 

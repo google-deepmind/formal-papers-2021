@@ -1,5 +1,7 @@
 # Variation of Stratifications From Toric GIT (`arXiv:2102.02686`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`) of Chi-yu Cheng, *Variation of Stratifications From Toric GIT* (`arXiv:2102.02686v1`,
 2021), covering Sections 1–7.2 in 28 submodules (`Papers/arxiv_2102_02686/*.lean`) and the root

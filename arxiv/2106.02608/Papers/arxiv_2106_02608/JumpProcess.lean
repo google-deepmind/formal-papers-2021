@@ -23,6 +23,7 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.SpecialFunctions.Exponential
+import Mathlib.Data.Fintype.Powerset
 import TauCeti.Analysis.Matrix.Normed
 
 /-!
@@ -768,6 +769,153 @@ theorem cicMomentResidual_hasDerivAt {A : Matrix V V ℝ}
   rw [cicMomentResidualDrift_def]
   exact (hasDerivAt_pi.mpr (nodeProb_hasDerivAt hA S t)).prodMk
     (hasDerivAt_pi.mpr (residualMoment_hasDerivAt hA S t))
+
+/-- Exact cardinality of the residual index subtype: `|ResidualSubset V| = 2^n - n - 1`. -/
+theorem card_residualSubset :
+    Fintype.card (ResidualSubset V) = 2 ^ Fintype.card V - Fintype.card V - 1 := by
+  classical
+  have hpart : (Finset.univ : Finset (Finset V)).card =
+      ((Finset.univ : Finset (Finset V)).filter fun I ↦ 2 ≤ I.card).card +
+      ((Finset.univ : Finset (Finset V)).filter fun I ↦ I.card = 1).card +
+      ((Finset.univ : Finset (Finset V)).filter fun I ↦ I.card = 0).card := by
+    have h01 : Disjoint
+        ((Finset.univ : Finset (Finset V)).filter fun I ↦ I.card = 1)
+        ((Finset.univ : Finset (Finset V)).filter fun I ↦ I.card = 0) := by
+      rw [Finset.disjoint_filter]; intro I _ h1 h0; omega
+    have h2_01 : Disjoint
+        ((Finset.univ : Finset (Finset V)).filter fun I ↦ 2 ≤ I.card)
+        (((Finset.univ : Finset (Finset V)).filter fun I ↦ I.card = 1) ∪
+         ((Finset.univ : Finset (Finset V)).filter fun I ↦ I.card = 0)) := by
+      rw [Finset.disjoint_union_right]
+      exact ⟨Finset.disjoint_filter.mpr fun I _ h2 h1 ↦ by omega,
+        Finset.disjoint_filter.mpr fun I _ h2 h0 ↦ by omega⟩
+    have hunion :
+        ((Finset.univ : Finset (Finset V)).filter fun I ↦ 2 ≤ I.card) ∪
+        (((Finset.univ : Finset (Finset V)).filter fun I ↦ I.card = 1) ∪
+         ((Finset.univ : Finset (Finset V)).filter fun I ↦ I.card = 0)) =
+          Finset.univ := by
+      ext I; simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and,
+        iff_true]; omega
+    calc (Finset.univ : Finset (Finset V)).card
+        = (((Finset.univ : Finset (Finset V)).filter fun I ↦ 2 ≤ I.card) ∪
+          (((Finset.univ : Finset (Finset V)).filter fun I ↦ I.card = 1) ∪
+           ((Finset.univ : Finset (Finset V)).filter fun I ↦ I.card = 0))).card := by rw [hunion]
+      _ = ((Finset.univ : Finset (Finset V)).filter fun I ↦ 2 ≤ I.card).card +
+          ((Finset.univ : Finset (Finset V)).filter fun I ↦ I.card = 1).card +
+          ((Finset.univ : Finset (Finset V)).filter fun I ↦ I.card = 0).card := by
+          rw [Finset.card_union_of_disjoint h2_01, Finset.card_union_of_disjoint h01, add_assoc]
+  have h0 : ((Finset.univ : Finset (Finset V)).filter fun I ↦ I.card = 0).card = 1 := by
+    rw [show ((Finset.univ : Finset (Finset V)).filter fun I ↦ I.card = 0) = {∅} by
+      ext I; simp]
+    exact Finset.card_singleton ∅
+  have h1 : ((Finset.univ : Finset (Finset V)).filter fun I ↦ I.card = 1).card =
+      Fintype.card V := by
+    rw [show ((Finset.univ : Finset (Finset V)).filter fun I ↦ I.card = 1) =
+        Finset.univ.image (fun i : V ↦ ({i} : Finset V)) by
+      ext I
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image,
+        Finset.card_eq_one, eq_comm]]
+    rw [Finset.card_image_of_injective _ Finset.singleton_injective, Finset.card_univ]
+  have hpow : (Finset.univ : Finset (Finset V)).card = 2 ^ Fintype.card V := by
+    rw [Finset.card_univ, Fintype.card_finset]
+  rw [hpow, h0, h1] at hpart
+  rw [Fintype.card_subtype]
+  omega
+
+/-- Exact `(2^n - n - 1)`-dimensional residual correlation vector `(e_I(t))_{|I| ≥ 2}`. -/
+noncomputable def residualMomentReduced (A : Matrix V V ℝ) (S : Finset V) (t : ℝ) :
+    ResidualSubset V → ℝ :=
+  fun I ↦ residualMoment A S t I.1
+
+lemma residualMomentReduced_def (A : Matrix V V ℝ) (S : Finset V) (t : ℝ) :
+    residualMomentReduced A S t = fun I ↦ residualMoment A S t I.1 := by
+  unfold residualMomentReduced; rfl
+
+@[simp]
+lemma residualMomentReduced_apply (A : Matrix V V ℝ) (S : Finset V) (t : ℝ)
+    (I : ResidualSubset V) :
+    residualMomentReduced A S t I = residualMoment A S t I.1 := by
+  unfold residualMomentReduced; rfl
+
+/-- Initial condition `(x(0), e(0)) = (χ_S, 0)` on `(V → ℝ) × (ResidualSubset V → ℝ)`. -/
+theorem cicMomentResidualReduced_zero (A : Matrix V V ℝ) (S : Finset V) :
+    (nodeProb A S 0, residualMomentReduced A S 0) = (sourceIndicator S, 0) :=
+  Prod.ext (funext (nodeProb_zero A S)) (funext fun I ↦ residualMoment_zero A S I.1)
+
+/-- Exact `(2^n - n - 1)`-dimensional reduced CIC state-residual ODE `z'(t) = f̄(z(t))`
+(`thm:z_ode`, `eq:z_ode`) on `(V → ℝ) × (ResidualSubset V → ℝ)`. -/
+theorem cicMomentResidualReduced_hasDerivAt {A : Matrix V V ℝ}
+    (hA : IsTransmissionMatrix A) (S : Finset V) (t : ℝ) :
+    HasDerivAt (fun s ↦ (nodeProb A S s, residualMomentReduced A S s))
+      (cicMomentResidualReducedDrift A (nodeProb A S t, residualMomentReduced A S t)) t := by
+  have hext :
+      ∀ J : Finset V, 2 ≤ J.card →
+        residualExtend (residualMomentReduced A S t) J = residualMoment A S t J := by
+    intro J hJ
+    rw [residualExtend_of_two_le _ hJ]
+    rfl
+  have hcongr := cicMomentResidualDrift_congr_of_card_ge_two hA (nodeProb A S t) hext
+  have hfull := cicMomentResidual_hasDerivAt hA S t
+  have h1 : HasDerivAt (fun s ↦ nodeProb A S s)
+      (cicMomentResidualReducedDrift A (nodeProb A S t, residualMomentReduced A S t)).1 t := by
+    rw [cicMomentResidualReducedDrift_def, hcongr]
+    exact (ContinuousLinearMap.fst ℝ (V → ℝ) (Finset V → ℝ)).hasFDerivAt.comp_hasDerivAt t hfull
+  have h2 : HasDerivAt (fun s ↦ residualMomentReduced A S s)
+      (cicMomentResidualReducedDrift A (nodeProb A S t, residualMomentReduced A S t)).2 t := by
+    rw [cicMomentResidualReducedDrift_def, hcongr]
+    refine hasDerivAt_pi.mpr fun I ↦ ?_
+    exact (hasDerivAt_pi.mp
+      ((ContinuousLinearMap.snd ℝ (V → ℝ) (Finset V → ℝ)).hasFDerivAt.comp_hasDerivAt t hfull)) I.1
+  exact h1.prodMk h2
+
+omit [Fintype V] in
+private lemma continuous_reconstructedMoment (J : Finset V) :
+    Continuous (fun z : (V → ℝ) × (Finset V → ℝ) ↦ reconstructedMoment z.1 z.2 J) := by
+  simp_rw [reconstructedMoment_def]
+  split_ifs <;> fun_prop
+
+/-- Continuity of the combined CIC state-residual drift `cicMomentResidualDrift A`. -/
+lemma continuous_cicMomentResidualDrift (A : Matrix V V ℝ) :
+    Continuous (cicMomentResidualDrift A) := by
+  classical
+  refine (continuous_pi fun i ↦ ?_).prodMk (continuous_pi fun I ↦ ?_)
+  · simp_rw [cicMomentResidualDrift_fst, meanFieldDrift_def, Matrix.mulVec, dotProduct]
+    fun_prop
+  · simp_rw [cicMomentResidualDrift_snd, exactResidualDrift_def]
+    refine (continuous_finsetSum _ fun i _ ↦ ?_).sub
+      (continuous_finsetSum _ fun i _ ↦ ?_)
+    · refine Continuous.add ?_ ?_
+      · exact continuous_finsetSum _ fun j _ ↦ continuous_const.mul
+          ((continuous_reconstructedMoment _).sub (continuous_reconstructedMoment _))
+      · exact continuous_finsetSum _ fun j _ ↦ continuous_const.mul
+          ((continuous_reconstructedMoment _).sub (continuous_reconstructedMoment _))
+    · exact (continuous_finsetProd _ fun k _ ↦ (continuous_apply k).comp continuous_fst).mul
+        (continuous_finsetSum _ fun j _ ↦ continuous_const.mul
+          ((((continuous_apply j).comp continuous_fst).sub
+            (((continuous_apply i).comp continuous_fst).mul
+              ((continuous_apply j).comp continuous_fst))).sub
+            ((continuous_apply {i, j}).comp continuous_snd)))
+
+/-- Continuity of the `(2^n - n - 1)`-dimensional reduced CIC drift
+`cicMomentResidualReducedDrift A`. -/
+lemma continuous_cicMomentResidualReducedDrift (A : Matrix V V ℝ) :
+    Continuous (cicMomentResidualReducedDrift A) := by
+  have hext_cont : Continuous (residualExtend (V := V)) := by
+    refine continuous_pi fun I ↦ ?_
+    simp_rw [residualExtend_def]
+    split_ifs with hI
+    · exact continuous_apply (⟨I, hI⟩ : ResidualSubset V)
+    · exact continuous_const
+  have hcomp : Continuous (fun z : (V → ℝ) × (ResidualSubset V → ℝ) ↦
+      cicMomentResidualDrift A (z.1, residualExtend z.2)) :=
+    (continuous_cicMomentResidualDrift A).comp
+      (continuous_fst.prodMk (hext_cont.comp continuous_snd))
+  rw [show cicMomentResidualReducedDrift A = fun z ↦
+      ((cicMomentResidualDrift A (z.1, residualExtend z.2)).1,
+       fun I ↦ (cicMomentResidualDrift A (z.1, residualExtend z.2)).2 I.1) from
+    funext (cicMomentResidualReducedDrift_def A)]
+  refine (continuous_fst.comp hcomp).prodMk (continuous_pi fun I ↦ ?_)
+  exact (continuous_apply I.1).comp (continuous_snd.comp hcomp)
 
 /-- Counterexample refuting the literal printed equation `eq:F` in `thm:z_ode`: on `V = Fin 2`
 with single directed edge `0 → 1` of rate `1` (`A 1 0 = 1`), seed set `S = {0}`, and

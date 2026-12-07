@@ -1,16 +1,18 @@
 # Bounded point evaluation for operators with the wandering subspace property
 
-Lean 4 formalization of Shailesh Trivedi, *Bounded point evaluation for operators with the wandering subspace property* (`arXiv:2109.10846v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Shailesh Trivedi, *Bounded point evaluation for operators with the wandering subspace property* (`arXiv:2109.10846v2`).
 
 ## Formalization Notes
 
-### Statement Discrepancies & Formalization Notes (`arXiv:2109.10846v1`)
+### Statement Discrepancies & Formalization Notes (`arXiv:2109.10846v2`)
 
-Reference: Shailesh Trivedi, *Bounded point evaluation for operators with the wandering subspace property*, `arXiv:2109.10846v1` (`main.tex`).
+Reference: Shailesh Trivedi, *Bounded point evaluation for operators with the wandering subspace property*, `arXiv:2109.10846v2` (`main.tex`).
 
 ### 1. Theorem 2.4(iii) (`main.tex:526`): Bessel Bound in Infinite Multiplicity
 
-- **Compiled statement (`arXiv:2109.10846v1`, `main.tex:521–528`)**: For an operator $T \in \mathcal{B}(\mathcal{H})$ on a complex separable Hilbert space $\mathcal{H}$ with the wandering subspace property and an orthonormal basis $\{x_n : 1 \le n \le \dim \ker T^*\}$ of $\ker T^*$, condition `(iii)` asserts that $w \in \mathrm{bpe}(T)$ is equivalent to the existence of a family $\{y_n : 1 \le n \le \dim \ker T^*\} \subseteq \ker(T^* - \overline{w})$ satisfying $\langle x_i, y_j \rangle = \delta_{ij}$ for all $i, j$.
+- **Compiled statement (`arXiv:2109.10846v2`, `main.tex:521–528`)**: For an operator $T \in \mathcal{B}(\mathcal{H})$ on a complex separable Hilbert space $\mathcal{H}$ with the wandering subspace property and an orthonormal basis $\{x_n : 1 \le n \le \dim \ker T^*\}$ of $\ker T^*$, condition `(iii)` asserts that $w \in \mathrm{bpe}(T)$ is equivalent to the existence of a family $\{y_n : 1 \le n \le \dim \ker T^*\} \subseteq \ker(T^* - \overline{w})$ satisfying $\langle x_i, y_j \rangle = \delta_{ij}$ for all $i, j$.
 - **Discrepancy when $\dim \ker T^* = \infty$**: When $\dim \ker T^* < \infty$, any biorthogonal family $\{y_j\}_{j \in \iota} \subseteq \ker(T^* - \overline{w} I)$ automatically defines a bounded linear right inverse $x_j \mapsto y_j$ to $P_w|_{\ker T^*}$. When $\dim \ker T^* = \infty$, biorthogonality $\langle x_i, y_j \rangle = \delta_{ij}$ alone does not ensure boundedness unless $\{y_j\}_{j \in \iota}$ also satisfies a Bessel bound $\sum_{j \in \iota} |\langle h, y_j \rangle|^2 \le C \|h\|^2$ for all $h \in \mathcal{H}$ (corresponding in `main.tex:552–555` to the matrix $(a_{kj})$ representing a bounded inverse $(P_w|_{\ker T^*})^{-1}$).
 - **Counterexample (`Papers/arxiv_2109_10846/ProjectionCharacterization.lean`)**: On the separable Hilbert space $\mathcal{H} = \ell^2(\mathbb{N} \times \mathbb{N})$, let $T = \mathrm{infMultCounterexampleOp}$ act on the standard orthonormal basis $\{e_{k,m}\}_{k,m \in \mathbb{N}}$ by
   $$T e_{k,0} = \frac{1}{k+1} e_{k,1}, \qquad T e_{k,m} = 2 e_{k,m+1} \quad (m \ge 1).$$
@@ -21,7 +23,7 @@ Reference: Shailesh Trivedi, *Bounded point evaluation for operators with the wa
 
 ### 2. Theorem 3.4(iii) (`main.tex:773`): Local Bessel Bound in Infinite Multiplicity
 
-- **Compiled statement (`arXiv:2109.10846v1`, `main.tex:768–775`)**: Assuming $\mathrm{bpe}(T)$ has nonempty interior, condition `(iii)` asserts that $w \in \mathrm{abpe}(T)$ is equivalent to the existence of an open neighborhood $\mathcal{O}$ of $w$ and conjugate-analytic maps $\psi_j : \mathcal{O} \to \mathscr{H}$ ($1 \le j \le \dim \ker T^*$) with $\psi_j(\lambda) \in \ker(\mathscr{M}_z^* - \overline{\lambda} I)$ and $\langle \psi_j(\lambda), x_i \rangle = \delta_{ij}$.
+- **Compiled statement (`arXiv:2109.10846v2`, `main.tex:768–775`)**: Assuming $\mathrm{bpe}(T)$ has nonempty interior, condition `(iii)` asserts that $w \in \mathrm{abpe}(T)$ is equivalent to the existence of an open neighborhood $\mathcal{O}$ of $w$ and conjugate-analytic maps $\psi_j : \mathcal{O} \to \mathscr{H}$ ($1 \le j \le \dim \ker T^*$) with $\psi_j(\lambda) \in \ker(\mathscr{M}_z^* - \overline{\lambda} I)$ and $\langle \psi_j(\lambda), x_i \rangle = \delta_{ij}$.
 - **Discrepancy & Counterexample (`Papers/arxiv_2109_10846/AnalyticBpe.lean`)**: When $\dim \ker T^* = \infty$, pointwise conjugate analyticity for each $j$ does not imply uniform local boundedness across $j \in \iota$. On $\ell^2(\mathbb{N} \times \mathbb{N})$, let $S = \mathrm{abpeCounterexampleOp}$ act by $S e_{k,m} = \frac{1}{2} e_{k,m+1}$ for $m < k$ and $S e_{k,m} = 2 e_{k,m+1}$ for $m \ge k$. Because $S$ is left-invertible and has the wandering subspace property, $\mathrm{int}\,\mathrm{bpe}(S)$ is nonempty; `Papers.arxiv_2109_10846.exists_conjAnalytic_biorthogonal_and_notMem_abpe_abpeCounterexampleOp` proves under standard Lean axioms that on $\mathcal{O} = \mathbb{D}(0, 2) \ni 1$ there exist conjugate-analytic maps $\psi_j : \mathcal{O} \to \mathscr{H}$ in $\ker(\mathscr{M}_z^* - \overline{\lambda} I)$ biorthogonal to $\{U e_{i,0}\}_{i \in \mathbb{N}}$, while $1 \notin \mathrm{abpe}(S)$.
 - **Sharp Formalized Statements (`Papers/arxiv_2109_10846/AnalyticBpe.lean`)**:
   - `Papers.arxiv_2109_10846.mem_abpe_iff_exists_conjAnalytic_biorthogonal`: includes local Bessel boundedness on compact subsets of $\mathcal{O}$ for arbitrary Hilbert bases.
@@ -29,12 +31,12 @@ Reference: Shailesh Trivedi, *Bounded point evaluation for operators with the wa
 
 ### 3. Shimorin's Reproducing-Kernel Formula (`main.tex:795`): Left Projection onto $\ker T^*$
 
-- **Compiled display (`arXiv:2109.10846v1`, `main.tex:795`)**: Writes $\kappa(z, w) = \mathscr{E}_z \mathscr{E}_w^* = (I - z T'^*)^{-1} (I - \overline{w} T')^{-1}$ for $z, w \in \mathbb{D}(0, r(T')^{-1})$.
+- **Compiled display (`arXiv:2109.10846v2`, `main.tex:795`)**: Writes $\kappa(z, w) = \mathscr{E}_z \mathscr{E}_w^* = (I - z T'^*)^{-1} (I - \overline{w} T')^{-1}$ for $z, w \in \mathbb{D}(0, r(T')^{-1})$.
 - **Discrepancy & Formalization (`Papers/arxiv_2109_10846/AnalyticBpe.lean`)**: While $(I - \overline{w} T')^{-1}$ maps $\ker T^*$ into $\mathcal{H}$, `Papers.arxiv_2109_10846.IsLeftInvertible.ringInverse_one_sub_smul_cauchyDual_notMem_ker` proves that at $z = 0$, $(I - 0 \cdot T'^*)^{-1} (I - \overline{w} T')^{-1} x \notin \ker T^*$ for every nonzero $w \in \mathbb{D}(0, r(T')^{-1})$ and nonzero $x \in \ker T^*$. As an operator in $\mathcal{B}(\ker T^*)$, $\kappa(z, w) = P_{\ker T^*} (I - z T'^*)^{-1} (I - \overline{w} T')^{-1}|_{\ker T^*}$ (`Papers.arxiv_2109_10846.IsLeftInvertible.modelKernel_eq_orthogonalProjectionOnto_comp_ringInverse`), or equivalently $\langle \kappa(z, w) x, u \rangle = \langle (I - z T'^*)^{-1} (I - \overline{w} T')^{-1} x, u \rangle$ for $x, u \in \ker T^*$ (`Papers.arxiv_2109_10846.IsLeftInvertible.inner_modelKernel_eq_of_isAnalyticOperator`).
 
 ### 4. Example 3.7 Product Formula (`main.tex:862–866`): Threshold $m_n \ge 2$ ($n \ge 4$)
 
-- **Compiled display (`arXiv:2109.10846v1`, `main.tex:862–866`)**: States $\lambda'_1 \cdots \lambda'_{2^n} = 2^{2^{n-1}} / 8$ for $n \ge 1$ and $\lambda'_1 \cdots \lambda'_n = 2^{2^{m_n - 1} + \alpha_{k_n}} / 8$ for all $n \ge 1$.
+- **Compiled display (`arXiv:2109.10846v2`, `main.tex:862–866`)**: States $\lambda'_1 \cdots \lambda'_{2^n} = 2^{2^{n-1}} / 8$ for $n \ge 1$ and $\lambda'_1 \cdots \lambda'_n = 2^{2^{m_n - 1} + \alpha_{k_n}} / 8$ for all $n \ge 1$.
 - **Discrepancy & Formalization (`Papers/arxiv_2109_10846/WeightedShiftExamples.lean`)**: Because the first block of $2$'s in $\{\lambda'_k\}$ begins at $k = 5$ ($n = 2$), at $m = 1$ ($n = 2$) one has $\lambda'_1 \lambda'_2 = \frac{1}{2} \cdot 1 = \frac{1}{2} \ne \frac{2^{2^0}}{8} = \frac{1}{4}$ (`Papers.arxiv_2109_10846.prod_ex37DualWeight_two_pow_one_ne`). The identity holds for all $m_n \ge 2$, i.e., $n \ge 4$ (`Papers.arxiv_2109_10846.prod_ex37DualWeight_two_pow`, `Papers.arxiv_2109_10846.prod_ex37DualWeight_eq`), leaving the asymptotic bound $\limsup_{n \to \infty} \|T'^n(e_0 - e_1)\|^{1/n} \le 2^{2/3}$ and all conclusions of Example 3.7 unchanged.
 
 ### 5. Additional Formalization Adjustments
@@ -49,14 +51,14 @@ Reference: Shailesh Trivedi, *Bounded point evaluation for operators with the wa
 - **Title**: *Bounded point evaluation for operators with the wandering subspace property*
 - **Author(s)**: Shailesh Trivedi
 - **Copyright**: Copyright © 2021 Shailesh Trivedi (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.10846 (`arXiv:2109.10846v1`); arXiv math.FA (2021)
+- **Source**: https://arxiv.org/abs/2109.10846 (`arXiv:2109.10846v2`); arXiv math.FA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and this `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Scope
 
-All definitions, propositions, theorems, corollaries, remarks, and examples from the compiled LaTeX source (`main.tex`, `arXiv:2109.10846v1`) are formalized **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) inside `namespace Papers.arxiv_2109_10846` without requiring separability of the underlying complex Hilbert space $\mathcal{H}$ where separability is not used. Minor statement refinements (such as the Bessel bound in infinite multiplicity for Theorems 2.4(iii) and 3.4(iii), the left projection $P_{\ker T^*}$ in Shimorin's operator-valued reproducing-kernel formula, the $n \ge 4$ threshold in Example 3.7 eq. `(3.3)`, `[Nontrivial ...]` guards in Proposition 2.2(i) and Corollary 2.8, and the vertex-set range in Example 3.8) are accompanied by explicit counterexample theorems where applicable and documented in `## Formalization Notes`.
+All definitions, propositions, theorems, corollaries, remarks, and examples from the compiled LaTeX source (`main.tex`, `arXiv:2109.10846v2`) are formalized **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) inside `namespace Papers.arxiv_2109_10846` without requiring separability of the underlying complex Hilbert space $\mathcal{H}$ where separability is not used. Minor statement refinements (such as the Bessel bound in infinite multiplicity for Theorems 2.4(iii) and 3.4(iii), the left projection $P_{\ker T^*}$ in Shimorin's operator-valued reproducing-kernel formula, the $n \ge 4$ threshold in Example 3.7 eq. `(3.3)`, `[Nontrivial ...]` guards in Proposition 2.2(i) and Corollary 2.8, and the vertex-set range in Example 3.8) are accompanied by explicit counterexample theorems where applicable and documented in `## Formalization Notes`.
 
 - **Section 1 & Local Spectral Preliminaries**: circular operators, analytic operators ($\bigcap_{n \in \mathbb{N}} T^n(\mathcal{H}) = \{0\}$), local spectral radius $r_T(x)$, local resolvent $\rho_T(x)$, local spectrum $\sigma_T(x)$, Theorem 2.9 ($0 \in \sigma_T(x)$ for nonzero $x$ when $T$ is analytic), left-invertible operators, Cauchy dual $T' = T(T^* T)^{-1}$, and Shimorin biorthogonality.
 - **Section 2 (`bpe(T)`)**: cyclic subspaces, the wandering subspace property ($\ker T^*$ cyclic for $T$), Definition 2.1 ($\mathrm{bpe}(T)$ and continuous evaluation operators $E_w : \mathcal{H} \to \ker T^*$), Proposition 2.2(i)–(v), Proposition 2.3 (circular symmetry), Theorem 2.4 (projection invertibility and biorthogonal characterization, with Bessel-bound refinement for infinite multiplicity and an explicit counterexample on $\ell^2(\mathbb{N} \times \mathbb{N})$), Theorem 2.5, Corollary 2.6, Proposition 2.7(i)–(v), Corollary 2.8, and Proposition 2.10.

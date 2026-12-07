@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xinyu Wang, "First-Order Modal
-   $\xi$-Calculus: On the Aspects of Application and Bisimulation", arXiv:2110.07689 (v1),
+   $\xi$-Calculus: On the Aspects of Application and Bisimulation", arXiv:2110.07689 (v4),
    https://arxiv.org/abs/2110.07689. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Data.Fintype.Pi
 This module formalizes the converse of bisimulation invariance (the Hennessy–Milner theorem)
 for image-finite genealogical Kripke models, together with the infinite-branching counterexample
 showing that image-finiteness cannot be dropped, from Section 4 of Xinyu Wang, *First-Order Modal
-$\xi$-Calculus: On the Aspects of Application and Bisimulation* (`arXiv:2110.07689v1`):
+$\xi$-Calculus: On the Aspects of Application and Bisimulation* (`arXiv:2110.07689v4`):
 
 - **Modal equivalence (`ModalEquiv`, `ExpandedModalEquiv`)**: equivalence of pointed genealogical
   Kripke models with respect to all $\mathrm{FOMC}$-sentences, and with respect to restricted

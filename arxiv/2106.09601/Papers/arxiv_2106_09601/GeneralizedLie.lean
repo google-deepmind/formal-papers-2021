@@ -36,7 +36,7 @@ standard Lean axioms:
 ## Source correspondence
 
 - `gradedPA_non-geom-fluxes2.tex` (`arXiv:2106.09601v1`):
-  Section 4.1 `\label{lie-like}`, `\label{CONNECT}` (lines 436–546).
+  Section 4.1 (Definitions 4.1–4.3, Proposition 4.4, Eqs. (4.1)–(4.10), lines 436–546).
 -/
 
 public section
@@ -501,7 +501,8 @@ theorem dRho1_dRho0_apply (anchor : Γ →ₗ[C^∞⟮I, M; ℝ⟯] Cₛ^∞⟮I
     dRho1 anchor genLie (dRho0 anchor f) U V =
       anchorDeriv anchor U (anchorDeriv anchor V f) -
         anchorDeriv anchor V (anchorDeriv anchor U f) -
-        anchorDeriv anchor (genLie.bracket U V) f := by simp
+        anchorDeriv anchor (genLie.bracket U V) f := by
+  rw [dRho1_apply anchor genLie]; rfl
 
 /-- Sharp characterization of `d_ρ² = 0` on `Ω⁰(E)`: `dRho1 ∘ dRho0 = 0` holds for all
 `f ∈ C^∞(M)` iff `anchorDeriv anchor` intertwines `genLie.bracket` with the derivation
@@ -608,7 +609,7 @@ theorem GeneralizedLieBracket.anchorDeriv_bracket_of_jacobi
     (sub_eq_zero.mp hdiff).symm
   rw [h0, Derivation.commutator_apply]
 
-/-- **Definition 4.2** (`\label{d-defn}`, line 487): on a faithful `C^∞(M)`-module, global Jacobi
+/-- **Definition 4.2** (line 487): on a faithful `C^∞(M)`-module, global Jacobi
 on `genLie` implies `d_ρ¹ ∘ d_ρ⁰ = 0` unconditionally. -/
 theorem dRho1_dRho0_eq_zero_of_jacobi
     (anchor : Γ →ₗ[C^∞⟮I, M; ℝ⟯] Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -620,7 +621,7 @@ theorem dRho1_dRho0_eq_zero_of_jacobi
   (dRho1_dRho0_eq_zero_iff anchor genLie).mpr
     (genLie.anchorDeriv_bracket_of_jacobi anchor h_faith h_jac) f
 
-/-- **Definition 4.2** (`\label{d-defn}`, line 487): on a faithful `C^∞(M)`-module, global Jacobi
+/-- **Definition 4.2** (line 487): on a faithful `C^∞(M)`-module, global Jacobi
 on `genLie` implies `d_ρ² ∘ d_ρ¹ = 0` unconditionally. -/
 theorem dRho2_dRho1_eq_zero_of_jacobi
     (anchor : Γ →ₗ[C^∞⟮I, M; ℝ⟯] Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -640,7 +641,7 @@ theorem soldering_bracket_eq
     (genLie : GeneralizedLieBracket anchor) (ς_α : Γ →ₗ[C^∞⟮I, M; ℝ⟯] C^∞⟮I, M; ℝ⟯) (U V : Γ) :
     ς_α (genLie.bracket U V) =
       anchorDeriv anchor U (ς_α V) - anchorDeriv anchor V (ς_α U) -
-        dRho1 anchor genLie ς_α U V := by rw [dRho1_apply]; abel
+        dRho1 anchor genLie ς_α U V := by rw [dRho1_apply anchor genLie]; abel
 
 /-- When `dRho1 anchor genLie ς_α = 0`, `ς_α(⟦U, V⟧) = ρ(U)(ς_α V) - ρ(V)(ς_α U)`. -/
 theorem soldering_bracket_of_dRho1_eq_zero
@@ -668,12 +669,14 @@ variable [SMulCommClass ℝ C^∞⟮I, M; ℝ⟯ Γ]
 theorem generalizedTorsion_skew (conn : AnchoredConnection anchor)
     (genLie : GeneralizedLieBracket anchor) (U V : Γ) :
     generalizedTorsion conn genLie U V = -generalizedTorsion conn genLie V U := by
-  rw [generalizedTorsion_apply, generalizedTorsion_apply, genLie.skew U V]; abel
+  rw [generalizedTorsion_apply conn genLie, generalizedTorsion_apply conn genLie,
+    genLie.skew U V]; abel
 
 /-- Vanishing diagonal `T(U, U) = 0` of `generalizedTorsion`. -/
 theorem generalizedTorsion_self (conn : AnchoredConnection anchor)
     (genLie : GeneralizedLieBracket anchor) (U : Γ) :
-    generalizedTorsion conn genLie U U = 0 := by simp [generalizedTorsion_apply]
+    generalizedTorsion conn genLie U U = 0 := by
+  rw [generalizedTorsion_apply conn genLie, genLie.self_eq_zero, sub_self, sub_zero]
 
 /-- Right `C^∞(M)`-tensoriality `T(U, f • V) = f • T(U, V)` of `generalizedTorsion`. -/
 theorem generalizedTorsion_smul_right (conn : AnchoredConnection anchor)
@@ -757,7 +760,8 @@ theorem extractedConnPairing_smul_dir (pca : PreCourantAlgebroid I M Γ)
     (genLie : GeneralizedLieBracket pca.anchor) (f : C^∞⟮I, M; ℝ⟯) (W U V : Γ) :
     extractedConnPairing pca genLie (f • W) U V =
       f * extractedConnPairing pca genLie W U V := by
-  rw [extractedConnPairing_def, extractedConnPairing_def, map_smul, smul_eq_mul]
+  rw [extractedConnPairing_def pca genLie, extractedConnPairing_def pca genLie,
+    map_smul, smul_eq_mul]
 
 /-- Tensoriality (`C^∞(M)`-linearity) of `extractedConnPairing` in the test slot `V`. -/
 theorem extractedConnPairing_smul_right (pca : PreCourantAlgebroid I M Γ)
@@ -815,7 +819,7 @@ theorem AnchoredConnection.isMetricCompatible_of_eq_extractedConnPairing
     conn.IsMetricCompatible pca.pairing := by
   rw [AnchoredConnection.isMetricCompatible_iff]; intro W U V
   rw [hconn W U V, pca.pairing_symm U (conn.covDeriv W V), hconn W V U,
-    extractedConnPairing_metric_compat]
+    extractedConnPairing_metric_compat pca genLie]
 
 /-- Total skew-symmetry diagonal identity `⟨T(U, V), V⟩ = 0` for any `AnchoredConnection`
 representing `extractedConnPairing`. -/
@@ -825,8 +829,8 @@ theorem AnchoredConnection.pairing_generalizedTorsion_self_eq_zero
     (hconn : ∀ W U V : Γ, pca.pairing (conn.covDeriv W U) V =
       extractedConnPairing pca genLie W U V) (U V : Γ) :
     pca.pairing (generalizedTorsion conn genLie U V) V = 0 := by
-  rw [generalizedTorsion_apply, pca.pairing.map_sub, pca.pairing.map_sub, LinearMap.sub_apply,
-    LinearMap.sub_apply, hconn U V V, hconn V U V, extractedConnPairing_def,
+  rw [generalizedTorsion_apply conn genLie, pca.pairing.map_sub, pca.pairing.map_sub,
+    LinearMap.sub_apply, LinearMap.sub_apply, hconn U V V, hconn V U V, extractedConnPairing_def,
     extractedConnPairing_def, genLie.self_eq_zero, sub_zero, pca.pairing.map_sub,
     LinearMap.sub_apply, ← pca.pairing_bracket_self U V, ← pca.pairing_adjoint_self U V]; abel
 
@@ -945,9 +949,9 @@ theorem extractedConnPairing_eq_torsion_add_covDeriv (pca : PreCourantAlgebroid 
     extractedConnPairing pca genLie W U V =
       pca.pairing (generalizedTorsion conn₀ genLie U V) W +
         pca.pairing (conn₀.covDeriv W U) V := by
-  rw [extractedConnPairing_def, pca.pairing.map_sub, LinearMap.sub_apply, hdorf U V W,
-    generalizedTorsion_apply, pca.pairing.map_sub, pca.pairing.map_sub, LinearMap.sub_apply,
-    LinearMap.sub_apply, pca.pairing.map_sub, LinearMap.sub_apply]; abel
+  rw [extractedConnPairing_def pca genLie, pca.pairing.map_sub, LinearMap.sub_apply, hdorf U V W,
+    generalizedTorsion_apply conn₀ genLie, pca.pairing.map_sub, pca.pairing.map_sub,
+    LinearMap.sub_apply, LinearMap.sub_apply, pca.pairing.map_sub, LinearMap.sub_apply]; abel
 
 /-- Global coordinate-free Dorfman formula: if `conn₀` represents `extractedConnPairing` and has
 vanishing torsion `generalizedTorsion conn₀ genLie`, then
@@ -960,9 +964,9 @@ theorem dorfman_pairing_eq_covDeriv_of_torsion_zero (pca : PreCourantAlgebroid I
     pca.pairing (pca.bracket U V) W =
       pca.pairing (conn₀.covDeriv U V - conn₀.covDeriv V U) W +
         pca.pairing (conn₀.covDeriv W U) V := by
-  have ht := htors U V; rw [generalizedTorsion_apply, sub_eq_zero] at ht
+  have ht := htors U V; rw [generalizedTorsion_apply conn₀ genLie, sub_eq_zero] at ht
   have hr := hrel W U V
-  rw [extractedConnPairing_def, ← ht, pca.pairing.map_sub, LinearMap.sub_apply] at hr
+  rw [extractedConnPairing_def pca genLie, ← ht, pca.pairing.map_sub, LinearMap.sub_apply] at hr
   rw [hr]; abel
 
 end ExtractedConnectionLift

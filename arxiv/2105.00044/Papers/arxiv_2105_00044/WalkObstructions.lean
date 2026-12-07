@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hortensia Galeana-Sánchez, Miguel
-   Tecpa-Galván, "On $(k,l,H)$-kernels by walks and the H-class digraph", arXiv:2105.00044 (v1),
+   Tecpa-Galván, "On $(k,l,H)$-kernels by walks and the H-class digraph", arXiv:2105.00044 (v2),
    https://arxiv.org/abs/2105.00044. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2105_00044.Defs
 
 This module establishes the walk-level and $H$-class digraph tools needed across Sections 3–5 of
 Hortensia Galeana-Sánchez and Miguel Tecpa-Galván, *On $(k,l,H)$-kernels by walks and the
-$H$-class digraph* (`arXiv:2105.00044v1`):
+$H$-class digraph* (`arXiv:2105.00044v2`):
 
 1. **Walk concatenation (`Quiver.Path.comp`) and vertex indexing**:
    `walkVertex_comp_left`, `walkVertex_comp_right`, and `hLength_comp_eq_or_eq_succ`
@@ -48,7 +48,7 @@ $H$-class digraph* (`arXiv:2105.00044v1`):
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2105.00044v1`, Section 3):
+- `main.tex` (`arXiv:2105.00044v2`, Section 3):
   - `\label{obs1}` (Lemma 3.1(a)): `inClassSet_adj_outClassSet`
   - `\label{obs1}` (Lemma 3.1(b), repaired + counterexample):
     `IsObstructionFree.existsUnique_mem_arcSpanVerts`, `lemma3_1b_counterexample`

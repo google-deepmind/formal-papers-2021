@@ -1,5 +1,7 @@
 # Integer Matrix Factorisations, Superalgebras and the Quadratic Form Obstruction
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Integer matrix factorisations, superalgebras and the quadratic form obstruction* (`arXiv:2103.04149`) by Nicholas J. Higham, Matthew C. Lettington, and Karl Michael Schmidt.
 
 ## Formalization Notes
@@ -35,7 +37,7 @@ The mathematical theory and main results of Nicholas J. Higham, Matthew C. Letti
 - **Title**: *Integer matrix factorisations, superalgebras and the quadratic form obstruction*
 - **Author(s)**: Nicholas J. Higham, Matthew C. Lettington, Karl Michael Schmidt
 - **Copyright**: Copyright © 2021 Nicholas J. Higham, Matthew C. Lettington, Karl Michael Schmidt (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.04149 (`arXiv:2103.04149`); DOI: https://doi.org/10.1016/j.laa.2021.03.028; Linear Algebra and its Applications
+- **Source**: https://arxiv.org/abs/2103.04149 (`arXiv:2103.04149v1`); DOI: https://doi.org/10.1016/j.laa.2021.03.028; Linear Algebra and its Applications
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

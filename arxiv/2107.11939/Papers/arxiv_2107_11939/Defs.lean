@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Keqin Liu, "Relaxed Indexability and Index
-   Policy for Partially Observable Restless Bandits", arXiv:2107.11939 (v1),
+   Policy for Partially Observable Restless Bandits", arXiv:2107.11939 (v4),
    https://arxiv.org/abs/2107.11939, DOI: https://doi.org/10.1287/mnsc.2022.02831. Original
    paper copyright (c) 2025 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -49,7 +49,7 @@ first-crossing time $L(\omega_1, \omega)$.
   $L(\omega_1, \omega) \in \mathbb{N}_\infty$.
 
 ## Source correspondence
-- `Liu22ArXiv_v2.tex` (`arXiv:2107.11939v1`), Section 2.1–2.3
+- `Liu22ArXiv_v2.tex` (`arXiv:2107.11939v4`), Section 2.1–2.3
   (eqs. `eq: state dist update`–`def:WI`, Definition 1) and Section 3.1 (`def:firstCrossingT`).
 
 ## Formalization Notes

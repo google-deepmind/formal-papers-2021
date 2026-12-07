@@ -29,7 +29,7 @@ import TauCeti.Probability.Moments.Tilted
 
 This module formalizes Section 7 (`\label{sec1}`, *Microscopic dynamics*) of Angèle Bouley and
 Claudio Landim, *Thermodynamics of nonequilibrium driven diffusive systems in weak contact with
-boundary reservoirs* (`arXiv:2112.01091v1`), proved under standard Lean axioms:
+boundary reservoirs* (`arXiv:2112.01091v2`), proved under standard Lean axioms:
 
 1. **Discretized lattice domain, boundary, and state space** (`scaledLattice`,
    `discretizedDomain`, `discretizedBoundary`, `microStateSpace`).

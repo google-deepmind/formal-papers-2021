@@ -17,7 +17,7 @@ public import Papers.arxiv_2110_02155.FirstFullDefs
 
 Markov models with output (MMOs) and probability normalization theorems for the first-full
 distributions in the multinomial, hypergeometric, and Pólya modes of Bart Jacobs, *Urns & Tubes*
-(`arXiv:2110.02155v1`), covering Section 6.
+(`arXiv:2110.02155v2`), covering Section 6.
 
 ## Main declarations
 

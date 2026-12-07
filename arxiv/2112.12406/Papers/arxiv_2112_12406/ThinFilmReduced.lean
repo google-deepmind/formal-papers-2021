@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amrita Ghosh, Barbara Niethammer, Juan J.
    L. Velazquez, "Revisiting Shikhmurzaev's approach to the contact line problem",
-   arXiv:2112.12406 (v1), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
+   arXiv:2112.12406 (v4), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -96,12 +96,12 @@ $x = \Lambda_i(t)$, we derive:
 
 ## Source correspondence
 
-* Section 3.1.1, equations `(3.1)`--`(3.4)` (`\label{20}`--`\label{44.4}`):
+* Section 3.1.1, equations `(3.1)`--`(3.4)`:
   `IsReducedBulkLubrication`, `IsReducedFreeSurfaceBC`, `IsReducedSolidSurfaceBC`,
   `IsReducedTripleJunctionBC`, `IsReducedLubricationFlow`.
-* Section 3.1.2, equations `(3.16)`--`(3.17)`:
+* Section 3.1.2, equations `(3.15)`--`(3.16)`:
   `thinFilmB1`, `thinFilmC1`, `thinFilmC2`, `IsSmallSlipThinFilmPDE`, `IsSmallSlipContactBC`.
-* Section 3.1.2, equations `(3.18)`--`(3.21)` and contact-point speed formula:
+* Section 3.1.2, equations `(3.17)`--`(3.20)` and contact-point speed formula:
   `pressure_eq_neg_dx2`, `poiseuilleMarangoniVel`,
   `eq_poiseuilleMarangoniVel`, `integral_poiseuilleMarangoniVel`, `depthIntegrated_conservation`,
   `tripleJunction_jet_mass_balance_iff`, `contactPoint_deriv_eq_of_jet`, `contactPoint_deriv_eq`,

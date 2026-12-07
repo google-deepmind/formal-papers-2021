@@ -17,7 +17,7 @@ public import Papers.arxiv_2103_16401.VerticalGraphCounterexamples
 This module re-exports `HorizontalGraphCounterexamples` and `VerticalGraphCounterexamples`, and
 formalizes counterexamples and standing-hypothesis non-vacuity witnesses under standard Lean axioms
 for the remaining three statement discrepancies in Pertti Mattila, *Parabolic rectifiability,
-tangent planes and tangent measures* (`arXiv:2103.16401v2`), documented in
+tangent planes and tangent measures* (`arXiv:2103.16401v4`), documented in
 `README.md#formalization-notes`:
 
 1. **Section 4 AD-$m$-regular approximate tangent cone remark (`main.tex:408`)**:

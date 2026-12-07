@@ -30,7 +30,7 @@ import TauCeti.Analysis.Calculus.Gradient
 Formalizes the strict convexity of `legendreCost`, the converse to Theorem 2, and the full
 equivalence between the stochastic Hamiltonian system `\eqref{eq:Ham_sys}` and the Legendre-Fenchel
 stochastic optimal control problem `\eqref{eq:sys_two_net_linear}`-`\eqref{eq:cost-two-net}`
-(`L289-290`, `L311`) from `arXiv:2111.02636v1` under standard Lean axioms.
+(`L289-290`, `L311`) from `arXiv:2111.02636v2` under standard Lean axioms.
 
 Also provides the monotonicity-free envelope origin bound `norm_hamOpA_zero_le_of_fib` and
 Carathéodory predictability helper `brownianIntegrable_hamOpA_coord` used in non-monotone

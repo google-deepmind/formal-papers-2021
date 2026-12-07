@@ -57,7 +57,7 @@ All declarations live in `namespace Papers.arxiv_2102_01949`:
   its application in Lemma A.2) is proved in `norm_sum_exp_pow_div_prime_le_sqrt`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2102_01949
 
@@ -167,7 +167,9 @@ private lemma sum_norm_sq_exp_pow_range {c θ : ℤ} {l : ℕ} (hl : l.Prime)
       rw [← ZMod.intCast_zmod_eq_zero_iff_dvd, Int.cast_mul, Int.cast_sub, Int.cast_pow,
         Int.cast_pow, mul_eq_zero, or_iff_right (isUnit_zmod_intCast_of_coprime hc).ne_zero,
         sub_eq_zero]
-      exact ⟨fun hpow ↦ pow_injOn_Iio_orderOf (mem_range.mp hk₁) (mem_range.mp hk₂) hpow,
+      exact ⟨fun hpow ↦ pow_injOn_Iio_orderOf
+          (by simpa [t, multOrder_def] using mem_range.mp hk₁)
+          (by simpa [t, multOrder_def] using mem_range.mp hk₂) hpow,
         fun h ↦ h ▸ rfl⟩
     have hinner : ∀ k₁ ∈ Finset.range t,
         ∑ k₂ ∈ Finset.range t, (if (l : ℤ) ∣ c * (θ ^ k₁ - θ ^ k₂) then (l : ℂ) else 0) =
@@ -197,7 +199,9 @@ theorem norm_sum_exp_pow_div_prime_le_sqrt {a θ : ℤ} {l : ℕ} (hl : l.Prime)
     have hval : ((a * θ ^ j₁ : ℤ) : ZMod l) = ((a * θ ^ j₂ : ℤ) : ZMod l) := by
       have h1 := congrArg (fun n : ℕ ↦ (n : ZMod l)) h; simpa [bMap] using h1
     rw [Int.cast_mul, Int.cast_mul, Int.cast_pow, Int.cast_pow] at hval
-    exact pow_injOn_Iio_orderOf (mem_range.mp hj₁) (mem_range.mp hj₂)
+    exact pow_injOn_Iio_orderOf
+      (by simpa [t, multOrder_def] using mem_range.mp hj₁)
+      (by simpa [t, multOrder_def] using mem_range.mp hj₂)
       (mul_left_cancel₀ (isUnit_zmod_intCast_of_coprime hcop_a).ne_zero hval)
   have hshift : ∀ j ∈ Finset.range t, F (bMap j) = ‖S‖ ^ 2 := fun j _ ↦ by
     dsimp [F]; congr 2
@@ -257,7 +261,7 @@ def expForm {m : ℕ} (c : Fin m → ℤ) (g : ℕ) (k : Fin m → ℕ) : ℤ :=
 
 /-- Unfolding lemma for `expForm`. -/
 theorem expForm_def {m : ℕ} (c : Fin m → ℤ) (g : ℕ) (k : Fin m → ℕ) :
-    expForm c g k = ∑ i : Fin m, c i * (g : ℤ) ^ (k i) := rfl
+    expForm c g k = ∑ i : Fin m, c i * (g : ℤ) ^ (k i) := by rfl
 
 /-- Number of solutions $T_m(K, \ell)$ to the congruence $F(\mathbf{k}) \equiv 0 \pmod{\ell}$
 with $\mathbf{k} \in \{0, \dots, K\}^m$. -/
@@ -268,7 +272,7 @@ def congExpCount {m : ℕ} (c : Fin m → ℤ) (g K l : ℕ) : ℕ :=
 theorem congExpCount_def {m : ℕ} (c : Fin m → ℤ) (g K l : ℕ) :
     congExpCount c g K l =
       ((Fintype.piFinset fun _ : Fin m ↦ Finset.Icc 0 K).filter
-        fun k ↦ (l : ℤ) ∣ expForm c g k).card := rfl
+        fun k ↦ (l : ℤ) ∣ expForm c g k).card := by rfl
 
 /-- Period bound for the congruence solution count (`T_m(t - 1, l) ≤ t^m / l + l^((m-2)/2) * t`,
 used in the proof of Lemma A.2): for `m ≥ 3`, prime `l` with

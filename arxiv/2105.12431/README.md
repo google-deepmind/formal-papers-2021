@@ -1,5 +1,7 @@
 # Dynamic Games of Social Distancing during an Epidemic: Analysis of Asymmetric Solutions (`arXiv:2105.12431v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the continuum-player epidemic social distancing dynamic game studied by Ioannis Kordonis, Athanasios-Rafail Lagos, and George P. Papavassilopoulos (`arXiv:2105.12431v1`, `dynamicGame_.tex`).
 
 ## Formalization Notes

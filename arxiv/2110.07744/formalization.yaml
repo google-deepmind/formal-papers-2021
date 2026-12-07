@@ -26,9 +26,9 @@ sources:
     url: "https://arxiv.org/abs/2110.07744"
     source_category: "arxiv"
     arxiv: "2110.07744"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-10-14"
-    updated_date: "2021-10-14"
+    updated_date: "2022-04-19"
 
 classification:
   arxiv:

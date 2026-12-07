@@ -1,5 +1,7 @@
 # Smaller Gershgorin Disks for Multiple Eigenvalues for Complex Matrices (`arXiv:2109.09000`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Imre Bárány and József Solymosi, *Smaller Gershgorin disks for multiple
 eigenvalues for complex matrices* (`arXiv:2109.09000`).
 
@@ -121,7 +123,7 @@ amended theorem proved under standard Lean axioms (`propext`, `Classical.choice`
 - **Author(s)**: Imre Bárány, József Solymosi (Alfréd Rényi Institute of Mathematics, Budapest;
   University of British Columbia, Vancouver and Óbuda University, Budapest)
 - **Copyright**: Copyright © 2021 Imre Bárány, József Solymosi (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.09000 (`arXiv:2109.09000`); arXiv math.RA (2021), initial
+- **Source**: https://arxiv.org/abs/2109.09000 (`arXiv:2109.09000v2`); arXiv math.RA (2021), initial
   preprint posted 2021-09-18 (`Gersh2022Oct.tex`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
   (https://creativecommons.org/licenses/by/4.0/, legal code:

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Edward Kim, Stanley Bak, Parasara Sridhar
    Duggirala, "Automatic Dynamic Parallelotope Bundles for Reachability Analysis of Nonlinear
-   Systems", arXiv:2105.11796 (v1), https://arxiv.org/abs/2105.11796. Original paper copyright
+   Systems", arXiv:2105.11796 (v2), https://arxiv.org/abs/2105.11796. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ public import PaperLib.Geometry.Convex.Zonotope
 
 This module formalizes the foundational definitions and representation theorems from Section 3
 (`prelims.tex`) of Kim, Bak, and Duggirala, *Automatic Dynamic Parallelotope Bundles for
-Reachability Analysis of Nonlinear Systems* (`arXiv:2105.11796v1`):
+Reachability Analysis of Nonlinear Systems* (`arXiv:2105.11796v2`):
 
 - **Discrete-time nonlinear dynamical systems** (`trajectory`, `reachableSet`, Eqs. (1)–(2)).
 - **Generator representation of a parallelotope** (`GenParallelotope`, Eq. (3)) and its exact

@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2108.11699"
-  description: "Lean 4 formalization of \"P$\\rho$Log: a system for rule-based programming\" (arXiv:2108.11699v1)."
+  description: "Lean 4 formalization of \"P$\\rho$Log: a system for rule-based programming\" (arXiv:2108.11699v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -23,9 +23,9 @@ sources:
     url: "https://arxiv.org/abs/2108.11699"
     source_category: "arxiv"
     arxiv: "2108.11699"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-08-26"
-    updated_date: "2021-08-26"
+    updated_date: "2021-09-03"
     doi: "10.35011/risc.21-16"
 
 classification:

@@ -1,5 +1,7 @@
 # A Kinetic Theory Approach to Model Crowd Dynamics with Disease Contagion
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical models, analytical properties, mean-field kinetic
 derivation, and numerical discretizations in Daewa Kim and Annalisa Quaini, *A kinetic theory
 approach to model crowd dynamics with disease contagion* (`arXiv:2103.15151v2`).

@@ -65,7 +65,7 @@ import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 # Shared Definitions and Coherent Galois Representations for `arXiv:2111.02562`
 
 This file provides the canonical shared definitions for Nuno Arala's paper
-*"On the density of a set of primes associated to an elliptic curve"* (`arXiv:2111.02562v1`,
+*"On the density of a set of primes associated to an elliptic curve"* (`arXiv:2111.02562v3`,
 *Journal of Number Theory*, 2023):
 
 1. **Models, conductors, and prime sets**: `minimalModel`, `minimalIntegralModel`,

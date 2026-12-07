@@ -19,13 +19,13 @@ import TauCeti.LinearAlgebra.Matrix.PosSemidef
 /-!
 # Schur Complement Positivity, Unstabilized Stokes Staircase, and Linearized Navier--Stokes
 
-Section 4 (Example 4.3 and Corollary 4.4) and Section 6.3 (linearized Navier--Stokes system
+Section 4 (Example 4.1 and Corollary 1) and Section 6.3 (linearized Navier--Stokes system
 without stabilization), together with a concrete `Fin 4` three-block singular staircase witness,
 for Candan Güdücü, Jörg Liesen, Volker Mehrmann, and Daniel B. Szyld, *On Non-Hermitian Positive
 (Semi)Definite Linear Algebraic Systems Arising from Dissipative Hamiltonian DAEs*
-(`arXiv:2111.05616v1`), proved under standard Lean axioms:
+(`arXiv:2111.05616v3`), proved under standard Lean axioms:
 
-1. **Example 4.3**:
+1. **Example 4.1**:
    - `stokesStaircaseDHDAE`, `stokesStaircaseDHDAE_E`, `stokesStaircaseDHDAE_J`,
      `stokesStaircaseDHDAE_R`: linear dHDAE system on `(I₁ ⊕ I₂) ⊕ I₁` with mass matrix
      $M = \begin{bmatrix} M_{11} & M_{12} \\ M_{21} & M_{22} \end{bmatrix} > 0$, dissipation
@@ -40,7 +40,7 @@ for Candan Güdücü, Jörg Liesen, Volker Mehrmann, and Daniel B. Szyld, *On No
      $\mathcal{S}_1 = \frac{\tau^2}{4}[\Sigma\; 0] H_{11}^{-1} \begin{bmatrix} \Sigma \\ 0
      \end{bmatrix}$, explicit block Gaussian elimination, and realization as a three-block
      `SplitStaircaseForm` ($r = 3$, $n_1 \ge n_2 > 0 = n_3$).
-2. **Corollary 4.4**:
+2. **Corollary 1**:
    - `posSemidef_hermPart_schurComplement₂₂`, `posSemidef_hermPart_schurComplement₁₁`,
      `posSemidef_hermPart_schurComplement_reindex`: every Schur complement (in either orientation
      and over any block partition) of a matrix with positive semidefinite Hermitian part again has
@@ -48,7 +48,7 @@ for Candan Güdücü, Jörg Liesen, Volker Mehrmann, and Daniel B. Szyld, *On No
    - `posDef_hermPart_schurComplement_blocks`,
      `skew_schurComplement₂₂_of_skew`, `skew_schurComplement₁₁_of_skew`, and
      `posSemidef_hermPart_schurComplement_of_staircase`.
-3. **Section 6.3 (`\label{num:Navier}`, `\eqref{eqn:lin_nav}`)**:
+3. **Section 6.3 (equation (6.1))**:
    - `navierStokesMatrix`, `navierStokesMatrix_def`, `navierStokesSchur`,
      `navierStokesSchur_def`, `posSemidef_hermPart_navierStokesMatrix`,
      `posDef_hermPart_navierStokesSchur`, `navierStokesMatrix_eq_ldu`,
@@ -65,11 +65,10 @@ for Candan Güdücü, Jörg Liesen, Volker Mehrmann, and Daniel B. Szyld, *On No
 
 ## Source correspondence
 
-- `GudLMS21_arxiv.tex`:
-  - Section `\label{sec:lin-sys}`: Example `\label{ex:Stokes}` (lines 666--688) and Corollary
-    `\label{cor:corschur}` (lines 691--697).
-  - Section `\label{num:Navier}`: linearized Navier--Stokes system without stabilization
-    `\eqref{eqn:lin_nav}` (lines 1023--1035).
+- `glms.tex`:
+  - Section 4: Example 4.1 (lines 648--669) and Corollary 1 (lines 675--678).
+  - Section 6.3: linearized Navier--Stokes system without stabilization, equation (6.1)
+    (lines 1093--1108).
 
 ## Formalization Notes
 
@@ -132,7 +131,7 @@ private lemma hermPart_fromBlocks {I₁ I₂ 𝕜 : Type*} [RCLike 𝕜]
 
 end PrivateHelpers
 
-/-! ### 1. Example 4.3: Unstabilized Stokes Staircase Form and Midpoint Schur Complement -/
+/-! ### 1. Example 4.1: Unstabilized Stokes Staircase Form and Midpoint Schur Complement -/
 
 section Example43StokesH11
 
@@ -172,7 +171,7 @@ section Example43Stokes
 
 variable {I₁ I₂ 𝕜 : Type*} [Fintype I₁] [DecidableEq I₁] [Fintype I₂] [DecidableEq I₂] [RCLike 𝕜]
 
-/-- **Example 4.3**: linear dHDAE system of the unstabilized Stokes
+/-- **Example 4.1**: linear dHDAE system of the unstabilized Stokes
 staircase discretization on `(I₁ ⊕ I₂) ⊕ I₁` with mass matrix `fromBlocks M₁₁ M₁₂ M₂₁ M₂₂ > 0`,
 dissipation `-A ≥ 0`, and Hermitian coupling block `Sigma_mat`. -/
 def stokesStaircaseDHDAE
@@ -280,7 +279,7 @@ theorem stokesStaircase_midpointSkewPart_fromBlocks
   · ext i (j | k) <;> simp
 
 /-- Explicit Schur complement $\mathcal{S}_1 = \frac{\tau^2}{4}[\Sigma\; 0] H_{11}(\tau)^{-1}
-\begin{bmatrix} \Sigma \\ 0 \end{bmatrix}$ from Example 4.3. -/
+\begin{bmatrix} \Sigma \\ 0 \end{bmatrix}$ from Example 4.1. -/
 noncomputable def stokesSchurComplement
     (M₁₁ : Matrix I₁ I₁ 𝕜) (M₁₂ : Matrix I₁ I₂ 𝕜)
     (M₂₁ : Matrix I₂ I₁ 𝕜) (M₂₂ : Matrix I₂ I₂ 𝕜)
@@ -451,7 +450,7 @@ section Example43Split
 
 variable {I₁ I₂ 𝕜 : Type*} [Fintype I₁] [DecidableEq I₁] [Fintype I₂] [DecidableEq I₂] [RCLike 𝕜]
 
-/-- Realization of `stokesStaircaseDHDAE` (Example 4.3) as a three-block
+/-- Realization of `stokesStaircaseDHDAE` (Example 4.1) as a three-block
 `SplitStaircaseForm` ($r = 3$, $n_1 = |I_1| + |I_2| \ge n_2 = |I_1| > 0 = n_3$) with $U = I$ when
 `Nonempty I₁`, `IsUnit Sigma_mat`, and `0 < τ`. -/
 noncomputable def stokesSplitStaircaseForm [Nonempty I₁]
@@ -751,14 +750,14 @@ theorem stokesSplitStaircaseForm_schurComplement_one [Nonempty I₁]
     rw [hS₀]
     exact Matrix.inv_reindex e₀.symm e₀.symm H₀
   have hS₁₁ :
-      sigmaBlock st.S_blk ⟨0 + 1, by omega⟩ ⟨0 + 1, by omega⟩ = 0 := by
+      sigmaBlock st.sBlk ⟨0 + 1, by omega⟩ ⟨0 + 1, by omega⟩ = 0 := by
     rw [SplitStaircaseForm.S_blk_def]
     ext a b
     simp only [sigmaBlock_apply, reindex_apply, submatrix_apply, hU, conjTranspose_one,
       Matrix.one_mul, Matrix.mul_one, Equiv.symm_symm, Matrix.zero_apply]
     rw [he₁' _ a, he₁' _ b, hS_entry]
     simp
-  have hS₁₀ : sigmaBlock st.S_blk ⟨0 + 1, by omega⟩ ⟨0, by omega⟩ =
+  have hS₁₀ : sigmaBlock st.sBlk ⟨0 + 1, by omega⟩ ⟨0, by omega⟩ =
       (((τ / 2 : ℝ) : 𝕜) • fromCols Sigma_mat 0).reindex e₁'.symm e₀.symm := by
     rw [SplitStaircaseForm.S_blk_def]
     ext a b
@@ -766,7 +765,7 @@ theorem stokesSplitStaircaseForm_schurComplement_one [Nonempty I₁]
       Matrix.one_mul, Matrix.mul_one, Equiv.symm_symm]
     rw [he₁' _ a, he₀ _ b, hS_entry]
     rfl
-  have hS₀₁ : sigmaBlock st.S_blk ⟨0, by omega⟩ ⟨0 + 1, by omega⟩ =
+  have hS₀₁ : sigmaBlock st.sBlk ⟨0, by omega⟩ ⟨0 + 1, by omega⟩ =
       (-(((τ / 2 : ℝ) : 𝕜) • fromRows Sigma_mat 0)).reindex e₀.symm e₁'.symm := by
     rw [SplitStaircaseForm.S_blk_def]
     ext a b
@@ -800,13 +799,13 @@ theorem stokesSplitStaircaseForm_schurComplement_one [Nonempty I₁]
 
 end Example43Split
 
-/-! ### 2. Corollary 4.4: Schur Complements Preserve Positive Semidefinite Hermitian Part -/
+/-! ### 2. Corollary 1: Schur Complements Preserve Positive Semidefinite Hermitian Part -/
 
 section Corollary44SchurPosSemidef
 
 variable {I₁ I₂ 𝕜 : Type*} [RCLike 𝕜]
 
-/-- **Corollary 4.4 (`\label{cor:corschur}`, bottom-right orientation)**: if `fromBlocks A₁₁ A₁₂
+/-- **Corollary 1 (bottom-right orientation)**: if `fromBlocks A₁₁ A₁₂
 A₂₁ A₂₂` has positive semidefinite Hermitian part and `A₁₁` is nonsingular, then `hermPart
 (A₂₂ - A₂₁ * A₁₁⁻¹ * A₁₂)` is positive semidefinite. -/
 theorem posSemidef_hermPart_schurComplement₂₂ [Fintype I₁] [DecidableEq I₁] [Finite I₂]
@@ -838,7 +837,7 @@ theorem posSemidef_hermPart_schurComplement₂₂ [Fintype I₁] [DecidableEq I�
   rw [← hdot]
   exact Matrix.isAccretive_iff_dotProduct.mp hAcc z
 
-/-- **Corollary 4.4 (`\label{cor:corschur}`, top-left orientation)**: if `fromBlocks A₁₁ A₁₂ A₂₁
+/-- **Corollary 1 (top-left orientation)**: if `fromBlocks A₁₁ A₁₂ A₂₁
 A₂₂` has positive semidefinite Hermitian part and `A₂₂` is nonsingular, then `hermPart
 (A₁₁ - A₁₂ * A₂₂⁻¹ * A₂₁)` is positive semidefinite. -/
 theorem posSemidef_hermPart_schurComplement₁₁ [Finite I₁] [Fintype I₂] [DecidableEq I₂]
@@ -870,7 +869,7 @@ theorem posSemidef_hermPart_schurComplement₁₁ [Finite I₁] [Fintype I₂] [
   rw [← hdot]
   exact Matrix.isAccretive_iff_dotProduct.mp hAcc z
 
-/-- **Corollary 4.4 (`\label{cor:corschur}`, arbitrary principal block partition)**: for any
+/-- **Corollary 1 (arbitrary principal block partition)**: for any
 matrix `M` with `(hermPart M).PosSemidef` and any partition `e : I₁ ⊕ I₂ ≃ I`, both Schur
 complements of `M.reindex e.symm e.symm` have positive semidefinite Hermitian part. -/
 theorem posSemidef_hermPart_schurComplement_reindex {I : Type*}
@@ -959,7 +958,7 @@ theorem posDef_hermPart_schurComplement_blocks
     exact Matrix.isStrictlyAccretive_iff_dotProduct.mp hSA z hz
 
 /-- Skew-Hermiticity of the bottom-right Schur complement of a skew-Hermitian block matrix
-(remark preceding Corollary 4.4, line 691). -/
+(`glms.tex`, remark preceding Corollary 1, line 672). -/
 theorem skew_schurComplement₂₂_of_skew [Fintype I₁] [DecidableEq I₁]
     {A₁₁ : Matrix I₁ I₁ 𝕜} {A₁₂ : Matrix I₁ I₂ 𝕜}
     {A₂₁ : Matrix I₂ I₁ 𝕜} {A₂₂ : Matrix I₂ I₂ 𝕜}
@@ -982,7 +981,7 @@ theorem skew_schurComplement₂₂_of_skew [Fintype I₁] [DecidableEq I₁]
   abel
 
 /-- Skew-Hermiticity of the top-left Schur complement of a skew-Hermitian block matrix
-(remark preceding Corollary 4.4, line 691). -/
+(`glms.tex`, remark preceding Corollary 1, line 672). -/
 theorem skew_schurComplement₁₁_of_skew [Fintype I₂] [DecidableEq I₂]
     {A₁₁ : Matrix I₁ I₁ 𝕜} {A₁₂ : Matrix I₁ I₂ 𝕜}
     {A₂₁ : Matrix I₂ I₁ 𝕜} {A₂₂ : Matrix I₂ I₂ 𝕜}
@@ -1004,7 +1003,7 @@ theorem skew_schurComplement₁₁_of_skew [Fintype I₂] [DecidableEq I₂]
   simp only [Matrix.neg_mul, Matrix.mul_neg, neg_neg, Matrix.mul_assoc, neg_sub]
   abel
 
-/-- Connection to Lemma 4.2: every successive Schur complement `st.schurComplement k hk` has
+/-- Connection to Lemma 3: every successive Schur complement `st.schurComplement k hk` has
 positive semidefinite Hermitian part. -/
 theorem posSemidef_hermPart_schurComplement_of_staircase {n : ℕ} {H S : Matrix (Fin n) (Fin n) 𝕜}
     (st : SplitStaircaseForm H S) (k : ℕ) (hk : k + 1 < st.r) :
@@ -1020,7 +1019,7 @@ section Section63NavierStokes
 variable {I_v I_p 𝕜 : Type*} [RCLike 𝕜]
 
 /-- Coefficient matrix $T = \begin{bmatrix} A & B \\ -B^* & 0 \end{bmatrix}$ of the linearized
-Navier--Stokes system without stabilization (`\label{num:Navier}`, `\eqref{eqn:lin_nav}`). -/
+Navier--Stokes system without stabilization (Section 6.3, equation (6.1)). -/
 def navierStokesMatrix (A : Matrix I_v I_v 𝕜) (B : Matrix I_v I_p 𝕜) :
     Matrix (I_v ⊕ I_p) (I_v ⊕ I_p) 𝕜 :=
   fromBlocks A B (-Bᴴ) 0
@@ -1108,7 +1107,7 @@ theorem navierStokesMatrix_eq_ldu [Fintype I_v] [DecidableEq I_v]
       ← Matrix.mul_assoc Bᴴ A⁻¹ B, ← navierStokesSchur_def, neg_add_cancel]
 
 /-- Invertibility of the saddle-point matrix `T = fromBlocks A B (-Bᴴ) 0` when `(hermPart
-A).PosDef` and `B` has full column rank (`\eqref{eqn:lin_nav}`). -/
+A).PosDef` and `B` has full column rank (equation (6.1)). -/
 theorem isUnit_navierStokesMatrix [Fintype I_v] [DecidableEq I_v]
     [Fintype I_p] [DecidableEq I_p]
     {A : Matrix I_v I_v 𝕜} (hA : (hermPart A).PosDef)
@@ -1122,7 +1121,7 @@ theorem isUnit_navierStokesMatrix [Fintype I_v] [DecidableEq I_v]
   · rw [isUnit_fromBlocks_zero₂₁]; exact ⟨hAu, hSu⟩
   · rw [isUnit_fromBlocks_zero₂₁]; exact ⟨isUnit_one, isUnit_one⟩
 
-/-- Exact two-stage Schur complement solve equivalence for `\eqref{eqn:lin_nav}`: solving
+/-- Exact two-stage Schur complement solve equivalence for equation (6.1): solving
 $T \begin{bmatrix} v \\ p \end{bmatrix} = \begin{bmatrix} f \\ 0 \end{bmatrix}$ is equivalent to
 solving $\mathcal{S}_1 p = B^* A^{-1} f$ followed by $A v = f - B p$. -/
 theorem navierStokes_schur_solve_iff [Fintype I_v] [DecidableEq I_v] [Fintype I_p]
@@ -1161,7 +1160,7 @@ theorem navierStokes_schur_solve_iff [Fintype I_v] [DecidableEq I_v] [Fintype I_
       rw [navierStokesSchur_def, mulVec_mulVec, mulVec_mulVec]
     rw [neg_mulVec, hv_sol, mulVec_sub, mulVec_sub, hmul, hp, sub_self, neg_zero]
 
-/-- Unique solvability of the linearized Navier--Stokes system `\eqref{eqn:lin_nav}` via Schur
+/-- Unique solvability of the linearized Navier--Stokes system (6.1) via Schur
 complement reduction. -/
 theorem existsUnique_navierStokes_solve [Fintype I_v] [Fintype I_p]
     {A : Matrix I_v I_v 𝕜} (hA : (hermPart A).PosDef)
@@ -1390,7 +1389,7 @@ private lemma witnessSt_schur₁ :
   norm_num [witnessS]
 
 private lemma witnessSt_last_zero :
-    sigmaBlock witnessSt.S_blk ⟨witnessSt.r - 1, by rw [witnessSt_r]; omega⟩
+    sigmaBlock witnessSt.sBlk ⟨witnessSt.r - 1, by rw [witnessSt_r]; omega⟩
       ⟨witnessSt.r - 1, by rw [witnessSt_r]; omega⟩ = 0 := by
   ext a b
   have ha : a = (finCongr witnessSt_dim2).symm 0 :=

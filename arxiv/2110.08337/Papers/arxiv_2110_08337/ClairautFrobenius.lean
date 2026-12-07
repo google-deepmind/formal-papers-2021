@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pedro F. da Silva Júnior, "On the
-   Integrability of Pfaffian Forms on ${\mathbb R}^{n}$", arXiv:2110.08337 (v1),
+   Integrability of Pfaffian Forms on ${\mathbb R}^{n}$", arXiv:2110.08337 (v3),
    https://arxiv.org/abs/2110.08337. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import TauCeti.Analysis.ODE.Frobenius
 /-!
 # Clairaut's Integrability Condition and Local Sufficiency on `ℝⁿ`
 
-This module formalizes Section 2.2 of `arXiv:2110.08337v1` on Clairaut's three-index integrability
+This module formalizes Section 2.2 of `arXiv:2110.08337v3` on Clairaut's three-index integrability
 quantity `ℜ_{ijk}` for Pfaffian `1`-forms on open subsets of `EuclideanSpace ℝ (Fin n)`, under
 standard Lean axioms:
 
@@ -60,14 +60,14 @@ standard Lean axioms:
 
 ## Source correspondence
 
-* `arXiv:2110.08337v1`, Lemma 1 (`main.tex:215-267`, Eqs. 13–17):
+* `arXiv:2110.08337v3`, Lemma 1 (`main.tex:215-267`, Eqs. 13–17):
   `IsIntegratingFactorOn.partialDeriv_pfaffianComponent_sub`,
   `clairautTerm_eq_zero_of_isIntegrableOn`, `clairautTerm_eq_zero_of_isLocallyIntegrableOn`.
-* `arXiv:2110.08337v1`, Lemma 2 (`main.tex:270-315`, Eqs. 18–23):
+* `arXiv:2110.08337v3`, Lemma 2 (`main.tex:270-315`, Eqs. 18–23):
   `pullbackPfaffianForm`, `pfaffianComponent_pullbackPfaffianForm`,
   `clairautTerm_pullbackPfaffianForm`, `clairautTerm_pullbackPfaffianForm_eq_zero`,
   `forall_clairautTerm_pullback_eq_zero_iff`.
-* `arXiv:2110.08337v1`, Theorem 3 (`main.tex:317-373`, Eqs. 24–30):
+* `arXiv:2110.08337v3`, Theorem 3 (`main.tex:317-373`, Eqs. 24–30):
   `clairautTerm_straightened_quotient_deriv_eq_zero`, `exists_frobenius_plaque_chart`,
   `locallyIntegrableOn_of_clairautTerm_eq_zero`, `locallyIntegrableOn_iff_clairautTerm_eq_zero`.
 

@@ -27,7 +27,7 @@ import Mathlib.Tactic.Ring
 # Affine Power-Law Models and Self-Similar Static Elastic Balls
 
 Formalization of the "Affine models" subsection (``, Proposition 1
-``, eqs. `(2.15)`–`(2.17)`) of `arXiv:2104.11131v1`, including the exact derivation
+``, eqs. `(2.15)`–`(2.17)`) of `arXiv:2104.11131v2`, including the exact derivation
 from `(1.3a)`, repaired Proposition 1, and counterexamples to source discrepancies in `(2.15)`,
 `(2.16)`,
 and `(2.17)`. The affine polytropic family `(2.18)` and the unnumbered `C(θ)` display after
@@ -54,7 +54,7 @@ and `(2.17)`. The affine polytropic family `(2.18)` and the unnumbered `C(θ)` d
 
 ## Source correspondence
 
-- `Power_law_revision.tex` (`arXiv:2104.11131v1`):
+- `Power_law_revision.tex` (`arXiv:2104.11131v2`):
   ``, ``, ``, ``,
   ``.
 
@@ -192,7 +192,7 @@ theorem isAffineConstitutive_iff {aHat bHat : ℝ → ℝ → ℝ} {G K c α : �
               δ ^ (1 + 2 / α) = 0 := by exact Iff.rfl
 
 /-- Verbatim printed equation `(2.15)` (``, line 421) of
-`arXiv:2104.11131v1` (for $\alpha \notin \{0, -3\}$, with a minus sign before $\widehat{b}$
+`arXiv:2104.11131v2` (for $\alpha \notin \{0, -3\}$, with a minus sign before $\widehat{b}$
 and $G$ omitted ($G = 1$)). -/
 def PaperAffineCondition (aHat bHat : ℝ → ℝ → ℝ) (K c α : ℝ) : Prop :=
   α ≠ 0 ∧ α ≠ -3 ∧
@@ -335,7 +335,7 @@ theorem powerBlockAffineCoeff_def (e : PowerLawExponents) (κ : ℝ)
                 e.β j i * (1 / (3 / (3 + α_exp))) ^ (1 + e.β j i))) := by rfl
 
 /-- Exact $\delta$-scaling of `powerAHat` for a single active block (`powerAHat 1 y` already
-contains $y^{\theta_q}$, unlike lines 444–445 of `arXiv:2104.11131v1`). -/
+contains $y^{\theta_q}$, unlike lines 444–445 of `arXiv:2104.11131v2`). -/
 theorem powerAHat_scale_single_block {e : PowerLawExponents} {q : Fin e.m}
     (hq : HasUniqueActiveBlock e q) (κ : ℝ) (α : (j : Fin e.m) → Fin (e.n j) → ℝ)
     {δ y : ℝ} (hδ : 0 < δ) (hy : 0 < y) :
@@ -721,7 +721,7 @@ theorem affineCoeff_def (G K θ Cval : ℝ) :
       (3 / (4 * Real.pi * G * K ^ 2)) ^ (1 / (1 - θ)) *
         ((1 - 3 * θ) / (3 - 3 * θ)) ^ (1 / (1 - θ)) * Cval ^ (1 / (1 - θ)) := by rfl
 
-/-- Printed constant $C(\theta)$ from Proposition 1 (line 432 of `arXiv:2104.11131v1`). -/
+/-- Printed constant $C(\theta)$ from Proposition 1 (line 432 of `arXiv:2104.11131v2`). -/
 noncomputable def paperAffineC (aHat bHat : ℝ → ℝ → ℝ) (θ : ℝ) : ℝ :=
   (2 / (θ - 1)) * ((1 - θ) / (1 - 3 * θ) * bHat 1 ((3 - 3 * θ) / (1 - 3 * θ)) -
     aHat 1 ((3 - 3 * θ) / (1 - 3 * θ)))
@@ -731,7 +731,7 @@ theorem paperAffineC_def (aHat bHat : ℝ → ℝ → ℝ) (θ : ℝ) :
       (2 / (θ - 1)) * ((1 - θ) / (1 - 3 * θ) * bHat 1 ((3 - 3 * θ) / (1 - 3 * θ)) -
         aHat 1 ((3 - 3 * θ) / (1 - 3 * θ))) := by rfl
 
-/-- Printed amplitude $c$ from `(2.17)` (``, line 436 of `arXiv:2104.11131v1`). -/
+/-- Printed amplitude $c$ from `(2.17)` (``, line 436 of `arXiv:2104.11131v2`). -/
 noncomputable def paperAffineCoeff (K θ Cval : ℝ) : ℝ :=
   (3 / (4 * Real.pi * K ^ 2)) ^ (1 / (1 - θ)) *
     ((1 - 3 * θ) / (3 - 3 * θ)) * Cval ^ (1 / (1 - θ))

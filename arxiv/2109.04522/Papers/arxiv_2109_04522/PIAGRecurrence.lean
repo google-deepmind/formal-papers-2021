@@ -52,7 +52,7 @@ schedules, optimal solution set and quadratic functional growth (via canonical H
 
 Formalizes the problem formulation, algorithm specification, standing assumptions, and foundational
 descent lemmas in Section 4.1 (``) and Appendix C (``)
-of `PIAG1.tex` (`arXiv:2109.04522v1`):
+of `PIAG1.tex` (`arXiv:2109.04522v2`):
 
 * Problem & algorithm (``, ``,
   ``): `avgObj`, `avgLip`, `avgGrad`, `piagGrad`,

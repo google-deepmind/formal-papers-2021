@@ -71,10 +71,10 @@ $\|A\|_{\mathrm{op}}$.
 ## Source correspondence
 
 - `2_methodology.tex`, Section 3:
-  `\eqref{eq:kl-divergence}` (`klBregmanDiv`), `\eqref{eq:conv_conj}` (`psiFun`,
-  `fenchelConjugate_sum_logisticLoss`), `\eqref{eq:kullback_def}` (`klBregmanDivReal_eq_bregman`),
+  Eq. (2) (`klBregmanDiv`), Eq. (3) (`psiFun`,
+  `fenchelConjugate_sum_logisticLoss`), Eq. (7) (`klBregmanDivReal_eq_bregman`),
   repaired Pinsker bound (`two_div_m_mul_l1Norm_sq_le_klBregmanDivReal`), and
-  `\eqref{eq:matr_parameter}` (`matOpNorm`, `sSup_norm_adjoint_eq_matOpNorm`).
+  Eq. (8) (`matOpNorm`, `sSup_norm_adjoint_eq_matOpNorm`).
 
 ## Formalization Notes
 
@@ -83,7 +83,7 @@ modulus on $[0, 1]^m$ with respect to $\|\cdot\|_1$ is $4/m$, giving
 $D_H(s, s') \ge (2/m)\|s - s'\|_1^2$).
 -/
 
-@[expose] public section
+public section
 
 open Filter Matrix Metric Set
 open scoped BigOperators ENNReal NNReal RealInnerProductSpace Topology
@@ -95,7 +95,7 @@ namespace Papers.arxiv_2111_15426
 section ScalarDefs
 
 /-- Coordinate $\ell_1$ norm $\|x\|_1 = \sum_i |x_i|$ on `EuclideanSpace ℝ ι`. -/
-noncomputable def l1Norm {ι : Type*} [Fintype ι] (x : EuclideanSpace ℝ ι) : ℝ :=
+@[expose] noncomputable def l1Norm {ι : Type*} [Fintype ι] (x : EuclideanSpace ℝ ι) : ℝ :=
   ∑ i : ι, |x i|
 
 /-- Definitional unfolding of `l1Norm`. -/
@@ -148,7 +148,7 @@ lemma l1Norm_sq_le_card_mul_norm_sq {ι : Type*} [Fintype ι] (x : EuclideanSpac
   simpa [sq_abs] using h
 
 /-- Scalar logistic loss $u \mapsto \log(1 + \exp(u))$. -/
-noncomputable def logisticLoss1D (u : ℝ) : ℝ :=
+@[expose] noncomputable def logisticLoss1D (u : ℝ) : ℝ :=
   Real.log (1 + Real.exp u)
 
 /-- Definitional unfolding of `logisticLoss1D`. -/
@@ -178,7 +178,7 @@ lemma convexOn_logisticLoss1D : ConvexOn ℝ Set.univ logisticLoss1D := by
     exact mul_nonneg (Real.sigmoid_nonneg u) (sub_nonneg.mpr (Real.sigmoid_le_one u))
 
 /-- Negative binary entropy $s \mapsto s \log s + (1 - s) \log(1 - s)$ with $0 \log 0 = 0$. -/
-noncomputable def binaryNegEntropy1D (s : ℝ) : ℝ :=
+@[expose] noncomputable def binaryNegEntropy1D (s : ℝ) : ℝ :=
   s * Real.log s + (1 - s) * Real.log (1 - s)
 
 /-- Definitional unfolding of `binaryNegEntropy1D`. -/
@@ -427,7 +427,7 @@ section PsiPotential
 /-- Real-valued sum of negative binary entropies
 $\psi_{\mathrm{real}}(s) = \sum_{i=1}^m (s_i \log s_i + (1 - s_i)\log(1 - s_i))$ on
 `EuclideanSpace ℝ (Fin m)`. -/
-noncomputable def psiFunReal (m : ℕ) (s : EuclideanSpace ℝ (Fin m)) : ℝ :=
+@[expose] noncomputable def psiFunReal (m : ℕ) (s : EuclideanSpace ℝ (Fin m)) : ℝ :=
   ∑ i : Fin m, binaryNegEntropy1D (s i)
 
 lemma psiFunReal_def (m : ℕ) (s : EuclideanSpace ℝ (Fin m)) :
@@ -451,7 +451,7 @@ lemma convexOn_psiFunReal (m : ℕ) :
     exact Finset.sum_le_sum fun i _ ↦ convexOn_binaryNegEntropy1D.2 (hs i) (ht i) ha hb hab
 
 /-- Gradient of `psiFunReal` on `(0, 1)^m`: $(\nabla \psi(s))_i = \log(s_i / (1 - s_i))$. -/
-noncomputable def gradPsi (m : ℕ) (s : EuclideanSpace ℝ (Fin m)) :
+@[expose] noncomputable def gradPsi (m : ℕ) (s : EuclideanSpace ℝ (Fin m)) :
     EuclideanSpace ℝ (Fin m) :=
   WithLp.toLp 2 (fun i : Fin m ↦ Real.log (s i / (1 - s i)))
 
@@ -487,7 +487,7 @@ lemma hasGradientAt_psiFunReal {m : ℕ} {s : EuclideanSpace ℝ (Fin m)}
 /-- Extended-real Fenchel conjugate of the logistic loss sum:
 $\psi(s) = \sum_{i=1}^m (s_i \log s_i + (1 - s_i)\log(1 - s_i))$ on $[0, 1]^m$, and $+\infty$
 otherwise. -/
-noncomputable def psiFun (m : ℕ) (s : EuclideanSpace ℝ (Fin m)) : EReal :=
+@[expose] noncomputable def psiFun (m : ℕ) (s : EuclideanSpace ℝ (Fin m)) : EReal :=
   if ∀ i : Fin m, s i ∈ Set.Icc (0 : ℝ) 1 then (psiFunReal m s : EReal) else ⊤
 
 lemma psiFun_def (m : ℕ) (s : EuclideanSpace ℝ (Fin m)) :
@@ -786,7 +786,7 @@ section KLBregman
 
 /-- Kullback–Leibler Bregman divergence $D_H(s, s')$ on `EuclideanSpace ℝ (Fin m)`, defined as
 $\sum_{i=1}^m \mathrm{binaryKL}(s_i, s'_i)$ for $s, s' \in [0, 1]^m$ and $\infty$ otherwise. -/
-noncomputable def klBregmanDiv (m : ℕ) (s s' : EuclideanSpace ℝ (Fin m)) : ℝ≥0∞ :=
+@[expose] noncomputable def klBregmanDiv (m : ℕ) (s s' : EuclideanSpace ℝ (Fin m)) : ℝ≥0∞ :=
   if h : (∀ i : Fin m, s i ∈ Set.Icc (0 : ℝ) 1) ∧ (∀ i : Fin m, s' i ∈ Set.Icc (0 : ℝ) 1) then
     ∑ i : Fin m, InformationTheory.binaryKL ⟨s i, h.1 i⟩ ⟨s' i, h.2 i⟩
   else ⊤
@@ -799,7 +799,7 @@ lemma klBregmanDiv_def (m : ℕ) (s s' : EuclideanSpace ℝ (Fin m)) :
 
 /-- Real representative of `klBregmanDiv` (meaningful when finite, e.g. $s \in [0,1]^m$ and
 $s' \in (0,1)^m$). -/
-noncomputable def klBregmanDivReal (m : ℕ) (s s' : EuclideanSpace ℝ (Fin m)) : ℝ :=
+@[expose] noncomputable def klBregmanDivReal (m : ℕ) (s s' : EuclideanSpace ℝ (Fin m)) : ℝ :=
   (klBregmanDiv m s s').toReal
 
 lemma klBregmanDivReal_def (m : ℕ) (s s' : EuclideanSpace ℝ (Fin m)) :
@@ -835,7 +835,7 @@ lemma klBregmanDivReal_nonneg (m : ℕ) (s s' : EuclideanSpace ℝ (Fin m)) :
     0 ≤ klBregmanDivReal m s s' :=
   ENNReal.toReal_nonneg
 
-/-- Explicit log-ratio formula `\eqref{eq:kl-divergence}` for $D_H(s, s')$ when
+/-- Explicit log-ratio formula Eq. (2) for $D_H(s, s')$ when
 $s \in [0, 1]^m$ and $s' \in (0, 1)^m$. -/
 theorem klBregmanDivReal_eq_sum_log {m : ℕ} {s s' : EuclideanSpace ℝ (Fin m)}
     (hs : ∀ i, s i ∈ Set.Icc (0 : ℝ) 1) (hs' : ∀ i, s' i ∈ Set.Ioo (0 : ℝ) 1) :
@@ -868,7 +868,7 @@ theorem klBregmanDivReal_eq_sum_log {m : ℕ} {s s' : EuclideanSpace ℝ (Fin m)
     exact lt_irrefl 0 hneg
   exact ENNReal.toReal_ofReal hnonneg
 
-/-- Bregman identity `\eqref{eq:kullback_def}`:
+/-- Bregman identity Eq. (7):
 $D_H(s, s') = \psi(s) - \psi(s') - \langle s - s', \nabla\psi(s')\rangle$ for $s \in [0, 1]^m$
 and $s' \in (0, 1)^m$. -/
 theorem klBregmanDivReal_eq_bregman {m : ℕ} {s s' : EuclideanSpace ℝ (Fin m)}
@@ -1049,7 +1049,7 @@ section MatrixOpNorm
 
 /-- Induced $\ell_1 \to \ell_2$ operator norm of $A \in \mathbb{R}^{m \times n}$,
 $\|A\|_{\mathrm{op}} = \max_{i \in \{1,\dots,m\}} \|x_i\|_2$ where $x_i$ are the rows of $A$. -/
-noncomputable def matOpNorm {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) : ℝ :=
+@[expose] noncomputable def matOpNorm {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) : ℝ :=
   ((Finset.univ.sup (fun i : Fin m ↦ ‖WithLp.toLp 2 (A i)‖₊) : ℝ≥0) : ℝ)
 
 lemma matOpNorm_def {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) :
@@ -1135,7 +1135,7 @@ lemma inner_le_matOpNorm {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
     _ ≤ (matOpNorm A * l1Norm s) * ‖θ‖ :=
         mul_le_mul_of_nonneg_right (norm_adjoint_mul_le_matOpNorm A s) (norm_nonneg θ)
 
-/-- **Induced matrix norm identity `\eqref{eq:matr_parameter}`**: for $0 < m$,
+/-- **Induced matrix norm identity Eq. (8)**: for $0 < m$,
 $\sup_{\|s\|_1 = 1} \|A^T s\|_2 = \max_{i \in \{1,\dots,m\}} \|x_i\|_2$. -/
 theorem sSup_norm_adjoint_eq_matOpNorm {m n : ℕ} (hm : 0 < m)
     (A : Matrix (Fin m) (Fin n) ℝ) :

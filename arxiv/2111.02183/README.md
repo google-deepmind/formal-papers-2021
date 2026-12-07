@@ -1,14 +1,16 @@
-# On $k$-dprime Divisor Function Graph (`arXiv:2111.02183v1`)
+# On $k$-dprime Divisor Function Graph (`arXiv:2111.02183v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization, under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), of
-all definitions, examples, remarks, lemmas, theorems, and corollaries in `arXiv:2111.02183v1`
+all definitions, examples, remarks, lemmas, theorems, and corollaries in `arXiv:2111.02183v2`
 (`CLSUResearch.tex`).
 
 ## Formalization Notes
 
 The notes below record statement discrepancies identified in compiled `CLSUResearch.tex` of
 John Rafael M. Antalan, Jerwin G. De Leon, and Regine P. Dominguez, *On $k$-dprime Divisor
-Function Graph* (`arXiv:2111.02183v1`, submitted 2021-11-03; single arXiv version `v1`). Every
+Function Graph* (`arXiv:2111.02183v2`, submitted 2021-11-03; single arXiv version `v1`). Every
 substantive discrepancy below is paired with a compiling counterexample theorem in
 `Papers/arxiv_2111_02183/ErrataCounterexamples.lean` evaluated on a genuine $k$-dprime divisor
 function graph $G_{D(n)}$ (`IsKDPrime k n`).
@@ -17,7 +19,7 @@ function graph $G_{D(n)}$ (`IsKDPrime k n`).
 
 ### 1. Diameter Corollary Requires $k \ge 2$ (`CLSUResearch.tex`, lines 365–367)
 
-- **Source statement (`arXiv:2111.02183v1`, Section 2, Corollary at lines 365–367)**:
+- **Source statement (`arXiv:2111.02183v2`, Section 2, Corollary at lines 365–367)**:
   > Let $\Gamma_k$ denote the $k$-dprime divisor function graph. The diameter of $\Gamma_k$
   > denoted by $\mathrm{diam}(\Gamma_k)$ is $2$.
 - **Note**: For $k = 0$ ($n = 1$), $\Gamma_0$ has a single vertex $\{1\}$ and diameter $0$.
@@ -38,7 +40,7 @@ function graph $G_{D(n)}$ (`IsKDPrime k n`).
 
 ### 2. Second and Third $R$-Indices of $\Gamma_3$ (`CLSUResearch.tex`, lines 642, 646, 722–723, 731–732)
 
-- **Source statement (`arXiv:2111.02183v1`, Section 4, first theorem, lines 642 & 646)**:
+- **Source statement (`arXiv:2111.02183v2`, Section 4, first theorem, lines 642 & 646)**:
   With $s = 7 \cdot 4^6 + 31 = 28703$ and $t = 7^2 \cdot 4^5 + 34 = 50210$, the paper states
   $R^2(\Gamma_3) = s^2 + 12st + 15t^2$ and $R^3(\Gamma_3) = 14s + 42t$.
 - **Note**: In $\Gamma_3$, each of the six vertices of degree $4$ (the three primes $p_i$
@@ -60,7 +62,7 @@ function graph $G_{D(n)}$ (`IsKDPrime k n`).
 
 ### 3. Degree Distance, Gutman, Second Zagreb, and $R$-Indices of $\Gamma_4$ (`CLSUResearch.tex`, lines 746, 750, 758–769, 776, 826)
 
-- **Source statement (`arXiv:2111.02183v1`, Section 4, second theorem, lines 737–783 & 823–826)**:
+- **Source statement (`arXiv:2111.02183v2`, Section 4, second theorem, lines 737–783 & 823–826)**:
   For $\Gamma_4$, the paper states:
   - $DD(\Gamma_4) = 3712$ (line 746),
   - $\mathrm{Gut}(\Gamma_4) = 10557$ (line 750; while the proof on line 826 writes $= 3712$),
@@ -115,7 +117,7 @@ function graph $G_{D(n)}$ (`IsKDPrime k n`).
 
 ### 4. Second and Third $R$-Indices and Mostar Index of $\Gamma_5$ (`CLSUResearch.tex`, lines 855, 859, 869, 873)
 
-- **Source statement (`arXiv:2111.02183v1`, Section 4, third theorem, lines 831–876)**:
+- **Source statement (`arXiv:2111.02183v2`, Section 4, third theorem, lines 831–876)**:
   With $s = 31 \cdot 16^{10} \cdot 10^{20} + 391$, $t = 31^2 \cdot 16^9 \cdot 10^{20} + 406$, and
   $w = 31^2 \cdot 16^{10} \cdot 10^{19} + 412$, the paper writes:
   - $R^2(\Gamma_5) = s^2 + 20st + 30sw + 20t^2 + 100tw + 30w^2$ (line 855),
@@ -158,7 +160,7 @@ function graph $G_{D(n)}$ (`IsKDPrime k n`).
 - **Title**: *On $k$-dprime Divisor Function Graph*
 - **Author(s)**: John Rafael M. Antalan, Jerwin G. De Leon, Regine P. Dominguez
 - **Copyright**: Copyright © 2021 John Rafael M. Antalan, Jerwin G. De Leon, Regine P. Dominguez (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.02183 (`arXiv:2111.02183v1`); arXiv math.CO (2021)
+- **Source**: https://arxiv.org/abs/2111.02183 (`arXiv:2111.02183v2`); arXiv math.CO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

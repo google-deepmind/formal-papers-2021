@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jeffrey B. Remmel and
    Sittipong Thamrongpairoj, "Positional Marked Patterns in Permutations",
-   arXiv:2102.03867 (v1), https://arxiv.org/abs/2102.03867 (DOI: 10.46298/dmtcs.7171).
+   arXiv:2102.03867 (v4), https://arxiv.org/abs/2102.03867 (DOI: 10.46298/dmtcs.7171).
    Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -19,7 +19,7 @@ import Mathlib.Tactic.Ring
 
 Formalization of Lemma 24 (`\label{recur_t2}`), Lemma 25, and Theorem 22 (`\label{len4}`)
 from Section 4.2 of Jeffrey B. Remmel and Sittipong Thamrongpairoj,
-*Positional Marked Patterns in Permutations*, `arXiv:2102.03867v1`,
+*Positional Marked Patterns in Permutations*, `arXiv:2102.03867v4`,
 proving `1\underline{2}34 \equiv_{pmp} 1\underline{2}43`.
 
 ## Main declarations
@@ -36,7 +36,7 @@ proving `1\underline{2}34 \equiv_{pmp} 1\underline{2}43`.
 
 ## Source correspondence
 
-Corresponds to Section 4.2 (lines 1239 and 1295–1392) of `arXiv:2102.03867v1`
+Corresponds to Section 4.2 (lines 1239 and 1295–1392) of `arXiv:2102.03867v4`
 (`pmp.tex`):
 - Lemma 24 (`\label{recur_t2}`, line 1318): `MarkedPattern.genPoly1243At2ByDescentMin_rec_succ`,
   `MarkedPattern.genPoly1243At2ByDescentMin_literal_counterexample`,

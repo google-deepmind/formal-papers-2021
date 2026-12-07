@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Xiang Zhang, Kai Wan, Hua Sun, Mingyue Ji, and Giuseppe Caire, "A New Design of Cache-aided
-Multiuser Private Information Retrieval with Uncoded Prefetching", arXiv:2102.01643 (v1),
+Multiuser Private Information Retrieval with Uncoded Prefetching", arXiv:2102.01643 (v2),
 https://arxiv.org/abs/2102.01643. Original paper copyright (c) 2021 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import TauCeti.Probability.ProbabilityMassFunction.Finite
 # Section IV Examples: Explicit Schemes for `(K, Ku, N) = (2, 3, 2)`
 
 Formalization of the two concrete $(2, 3, 2)$ cache-aided MuPIR schemes in Section IV of
-Zhang, Wan, Sun, Ji, and Caire (`arXiv:2102.01643v1`), covering all demand vectors `θ`:
+Zhang, Wan, Sun, Ji, and Caire (`arXiv:2102.01643v2`), covering all demand vectors `θ`:
 
 - Example 1 (``): `t = 1`, `L = 6`, `(M, R) = (1/3, 3/2)`.
 - Example 2 (``): `t = 2`, `L = 4`, `(M, R) = (1, 3/4)`.
@@ -44,7 +44,7 @@ Zhang, Wan, Sun, Ji, and Caire (`arXiv:2102.01643v1`), covering all demand vecto
 
 ## Source correspondence
 
-Corresponds to `Uncoded_MuPIR_ISIT_arXIV_v1.tex` (`arXiv:2102.01643v1`):
+Corresponds to `Uncoded_MuPIR_ISIT_arXIV_v1.tex` (`arXiv:2102.01643v2`):
 - Section IV (``, Eqs. (5)–(8), ``,
   ``, ``, ``,
   Eqs. (9)–(10)).

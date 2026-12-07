@@ -6,7 +6,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maciej Błaszak, "Nonhomogeneous Dispersive
-   Water Waves and Painlev\'{e} equations", arXiv:2106.07388 (v1),
+   Water Waves and Painlev\'{e} equations", arXiv:2106.07388 (v2),
    https://arxiv.org/abs/2106.07388, DOI: https://doi.org/10.46298/ocnmp.7602. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
@@ -29,10 +29,10 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 /-!
-# Genuine-Carrier Counterexamples to Compiled-Source Algebraic Slips in `arXiv:2106.07388v1`
+# Genuine-Carrier Counterexamples to Compiled-Source Algebraic Slips in `arXiv:2106.07388v2`
 
 Formal verification of three genuine-carrier counterexamples witnessing intermediate algebraic
-slips in `main.tex` (`arXiv:2106.07388v1`), paired with
+slips in `main.tex` (`arXiv:2106.07388v2`), paired with
 `README.md#formalization-notes`:
 
 1. **`main.tex` line 330** (Section 3, reduction to $P_{\mathrm{II}}$): the compiled equation prints
@@ -68,7 +68,7 @@ slips in `main.tex` (`arXiv:2106.07388v1`), paired with
 
 ## Source correspondence
 
-- `main.tex`, lines 330, 372, 388, and 451 (`arXiv:2106.07388v1`).
+- `main.tex`, lines 330, 372, 388, and 451 (`arXiv:2106.07388v2`).
 
 ## Formalization Notes
 

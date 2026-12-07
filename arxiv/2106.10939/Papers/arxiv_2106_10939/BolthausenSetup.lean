@@ -25,7 +25,7 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
 This module formalizes the finite-mean subcase of Theorem 1(iv) and the Karamata / Potter-bound
 analytic setup for the infinite-mean $\alpha = 1$ regime of Thierry Huillet and Martin Möhle,
-*Asymptotic genealogies for a class of generalized Wright–Fisher models* (`arXiv:2106.10939v1`).
+*Asymptotic genealogies for a class of generalized Wright–Fisher models* (`arXiv:2106.10939v2`).
 
 ## Main declarations
 
@@ -40,7 +40,7 @@ All declarations below belong to namespace `Papers.arxiv_2106_10939`:
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2106.10939v1`), Section 2
+* `main.tex` (`arXiv:2106.10939v2`), Section 2
   (`\label{main}`(iv), lines 441–447) and Section 4 (lines 1299–1424).
 
 ## Formalization notes

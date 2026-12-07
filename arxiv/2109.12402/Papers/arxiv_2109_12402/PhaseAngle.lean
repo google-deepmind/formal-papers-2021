@@ -24,7 +24,7 @@ Formalization of the smooth spatial rectification, intermediate $(\chi, H)$ coor
 speed, period and frequency functions, strict monotonicity of the frequency
 (Lemma 4.3), and canonical angle coordinate $Q_\varepsilon(\chi, H)$ from
 Sections 3–5 of Sanchit Chaturvedi and Jonathan Luk, *Phase mixing for solutions to 1D transport
-equation in a confining potential* (`arXiv:2109.12402v1`,
+equation in a confining potential* (`arXiv:2109.12402v2`,
 `Glassey.VP.210924.tex`), under standard Lean axioms.
 
 ## Main declarations

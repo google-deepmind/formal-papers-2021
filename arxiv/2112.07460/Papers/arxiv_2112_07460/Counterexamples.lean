@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ewa M. Bednarczuk, Krzysztof W. Leśniewski,
    Krzysztof E. Rutkowski, "Abadie condition for infinite programming problems under Relaxed
-   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v1,
+   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v5,
    https://arxiv.org/abs/2112.07460. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import TauCeti.Analysis.Normed.Module.Dual.Adjoint
 import TauCeti.Analysis.Normed.Module.Dual.Reflexive.Basic
 
 /-!
-# Counterexample Witnesses for Section 4 and Section 6 (`arXiv:2112.07460v1`,
+# Counterexample Witnesses for Section 4 and Section 6 (`arXiv:2112.07460v5`,
 `README.md#formalization-notes`)
 
 1. **Unshrunk neighborhood `V(x₀)` in Remark 4.4 (L1224–1244), Lemma 4.1 (L1261–1309), and
@@ -220,7 +220,7 @@ theorem isCompl_unshrunkE1_unshrunkE2 :
     refine Submodule.add_mem_sup (Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)) ?_
     rw [unshrunkE2, mem_ker_fderiv_unshrunkMap_iff]; simp
 
-/-- **Counterexample to Remark 4.4 (`arXiv:2112.07460v1`, Eq. 4.3 `\label{eq:ker}`, L1224–1244)**:
+/-- **Counterexample to Remark 4.4 (`arXiv:2112.07460v5`, Eq. 4.3 `\label{eq:ker}`, L1224–1244)**:
 At `x_* = !₂[0, 1] ∈ unshrunkNbd`, `ker Df(x_*) = unshrunkE1 ≠ ker Df(0)` and
 `¬ IsCompl unshrunkE1 (ker Df(x_*))`. -/
 theorem unshrunkMap_ker_ne_at_unshrunkPoint :
@@ -246,7 +246,7 @@ theorem unshrunkMap_ker_ne_at_unshrunkPoint :
     have h10 : (1 : ℝ) = 0 := by simpa using congrArg (fun v : EuclideanSpace ℝ (Fin 2) ↦ v 0) hmem
     norm_num at h10
 
-/-- **Counterexample to Lemma 4.1 (`arXiv:2112.07460v1`, Eq. 4.5 `\label{coeficients}`, L1261–1309)
+/-- **Counterexample to Lemma 4.1 (`arXiv:2112.07460v5`, Eq. 4.5 `\label{coeficients}`, L1261–1309)
 on unshrunk `V(x₀)`**: no `d₀ ∈ E` (`Df_0(0) d₀ = 1`) and `x`-independent `β : E → ℝ` satisfy
 `Df_0(x) e = β(e) b_0*(Df(x) d₀)` across `unshrunkNbd`. -/
 theorem unshrunkMap_not_exists_x_independent_coeff :
@@ -265,7 +265,7 @@ theorem unshrunkMap_not_exists_x_independent_coeff :
     simp [e₁, unshrunkPoint]
   linarith [by rw [hβ0, zero_mul] at h_pt; exact h_pt]
 
-/-- **Counterexample to Proposition 4.4 (`arXiv:2112.07460v1`, Eq. 4.12 `\label{isomorphism}`,
+/-- **Counterexample to Proposition 4.4 (`arXiv:2112.07460v5`, Eq. 4.12 `\label{isomorphism}`,
 L1523–1556) on unshrunk `V(x₀)`**: at `x_* = !₂[0, 1] ∈ unshrunkNbd`, `(Df(x_*))|_{unshrunkE1}` and
 `(Df_0(x_*))|_{unshrunkE1}` vanish identically and fail to be injective. -/
 theorem unshrunkMap_not_injective_restrict_unshrunkE1 :
@@ -970,7 +970,7 @@ theorem not_holdsCRCPlus_radMap (V : Set RadSpace) (J₂ : Set ℕ) :
     ¬ HoldsCRCPlus lpTwoBasis (coordConstraint lpTwoBasis radMap) Set.univ 0 V J₂ := fun h ↦
   not_hasSubsetDualSection_radDualSpan h.2.2.2
 
-/-- **Counterexample to Remark 6.2 (`arXiv:2112.07460v1`, L2011–2040;
+/-- **Counterexample to Remark 6.2 (`arXiv:2112.07460v5`, L2011–2040;
 `README.md#formalization-notes` Item 2)**:
 `RadSpace` is reflexive and `radMap` satisfies all four conditions listed in Remark 6.2 for
 `I₀ = Set.univ`, `I₁ = ∅`, `x₀ = 0`, yet `HoldsRCRCQPlus` fails for every neighborhood `V`. -/
@@ -978,7 +978,7 @@ theorem not_holdsRCRCQPlus_radMap (V : Set RadSpace) :
     ¬ HoldsRCRCQPlus lpTwoBasis Set.univ ∅ (coordConstraint lpTwoBasis radMap) 0 V := by
   rw [holdsRCRCQPlus_empty_right_iff]; rintro ⟨J₂, h⟩; exact not_holdsCRCPlus_radMap V J₂ h
 
-/-- **Counterexample to Corollary 4.3 (`arXiv:2112.07460v1`, L1207–1222;
+/-- **Counterexample to Corollary 4.3 (`arXiv:2112.07460v5`, L1207–1222;
 `README.md#formalization-notes` Item 2)**:
 On the reflexive Banach space `RadSpace`, `ker Df(0)` admits no closed algebraic complement `E₁`. -/
 theorem not_isCompl_ker_radMap (E₁ : Submodule ℝ RadSpace) (hE₁ : IsClosed (E₁ : Set RadSpace)) :

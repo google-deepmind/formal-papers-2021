@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2103.15788"
     source_category: "arxiv"
     arxiv: "2103.15788"
+    arxiv_version: "v1"
     submitted_date: "2021-03-29"
     doi: "10.1287/ijoc.2022.1196"
 

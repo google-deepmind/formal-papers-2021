@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Theodore P. Papalexopoulos, Christian
    Tjandraatmadja, Ross Anderson, Juan Pablo Vielma, and David Belanger, "Constrained Discrete
-   Black-Box Optimization using Mixed-Integer Programming", arXiv:2110.09569 (v2),
+   Black-Box Optimization using Mixed-Integer Programming", arXiv:2110.09569 (v3),
    https://arxiv.org/abs/2110.09569. Original paper copyright (c) 2022 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ Formalization of the single-neuron and multi-layer ReLU mixed-integer linear pro
 formulations, interval-arithmetic and linear-programming (LP) Big-$M$ bound propagation, and
 negative-bound branch elimination from Section 3.3 and Appendix A of Papalexopoulos, Tjandraatmadja,
 Anderson, Vielma, and Belanger, *"Constrained Discrete Black-Box Optimization using Mixed-Integer
-Programming"* (`arXiv:2110.09569v2`, `ms.tex`).
+Programming"* (`arXiv:2110.09569v3`, `ms.tex`).
 
 ## Main declarations
 
@@ -72,7 +72,7 @@ Programming"* (`arXiv:2110.09569v2`, `ms.tex`).
 
 ## Source correspondence
 
-Anchored to `ms.tex` (`arXiv:2110.09569v2`):
+Anchored to `ms.tex` (`arXiv:2110.09569v3`):
 
 - `\label{eq:relu_0}`, `\label{eq:relu_1}` (Section 3.3 `\label{sec:algo_opt}`):
   `IsReluBigM`, `exists_isReluBigM_symm_iff`, `IsMlpBigM`, `eq_realize_of_isMlpBigM`,
@@ -96,7 +96,7 @@ Anchored to `ms.tex` (`arXiv:2110.09569v2`):
 
 ## Formalization notes
 
-Statement discrepancy note (`ms.tex:480`, `arXiv:2110.09569v2`, Appendix A):
+Statement discrepancy note (`ms.tex:480`, `arXiv:2110.09569v3`, Appendix A):
 the prose remarks that when $M_0 < 0$ or $M_1 < 0$, replacing the
 Big-$M$ constraints by $y = 0$ or $y = w^\top x + b$ "must be done because the formulation assumes
 nonnegative $M_0$ and $M_1$ for feasibility." In fact, on any nonempty domain, valid upper bounds

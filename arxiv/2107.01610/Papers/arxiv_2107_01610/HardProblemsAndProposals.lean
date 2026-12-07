@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Wenshuo Guo, Fang-Wei Fu, "Two Public-Key
-   Cryptosystems Based on Expanded Gabidulin Codes", arXiv:2107.01610 (v1),
+   Cryptosystems Based on Expanded Gabidulin Codes", arXiv:2107.01610 (v3),
    https://arxiv.org/abs/2107.01610. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ public import Papers.arxiv_2107_01610.ExpandedGabidulin
 
 This module formalizes Sections 4 and 5 of Wenshuo Guo
 and Fang-Wei Fu, *"Two Public Key Cryptosystems Based on Expanded Gabidulin Codes"*
-(`arXiv:2107.01610v1`):
+(`arXiv:2107.01610v3`):
 
 1. **Rank Syndrome Decoding (RSD) and MinRank problems (Section 4, `main.tex` lines 286–330)**:
    - `IsRSDSolution`: exact RSD instance predicate $w_R(\bm{e}) \le t$ and $H *ᵥ \bm{e} = \bm{s}$
@@ -30,12 +30,13 @@ and Fang-Wei Fu, *"Two Public Key Cryptosystems Based on Expanded Gabidulin Code
      $\mathrm{P}_{\mathbb{F}_q}(u, v, w) = \begin{bmatrix} u - w \\ v - w \end{bmatrix}_q /
      \begin{bmatrix} u \\ v \end{bmatrix}_q$ (`main.tex` line 295), its explicit product formula
      (`subspaceContainmentProb_eq_prod_div_prod`), asymptotic bounds around $q^{-w(u-v)}$
-     (`pow_sub_le_subspaceContainmentProb`, `subspaceContainmentProb_le_qBinomConst_mul_pow`), and
+     (`pow_div_qBinomConst_mul_pow_le_subspaceContainmentProb`,
+     `subspaceContainmentProb_le_qBinomConst_mul_inv_pow`), and
      the linear-system overdetermination thresholds in Cases 1 and 2
      (`rsd_case1_overdetermined_iff`, `rsd_case2_overdetermined_iff`, `main.tex` lines 299–302).
    - `IsMinRankSolution` and Table 1 algebraic attack parameter definitions
-     (`minRankAttackA`, `minRankAttackB`, `minRankAttackAb`, `minRankAttackBb`,
-     `minRankAttackAbBin`, `minRankAttackBbBin`, `main.tex` lines 305–329).
+     (`minRankAttackAB`, `minRankSupportMinorsLargeQ`, `minRankSupportMinorsBinary`,
+     `main.tex` lines 305–329).
 2. **Proposal I (`main.tex` lines 334–359)**:
    - `proposal1IndexEmbed`, `proposal1ParityCheckSubmatrix`, `proposal1ZeroPad`: column selection
      $S = \bigcup_{j=0}^{n-1} I_j$, shortened parity-check submatrix $\widehat{H}_S$, and
@@ -45,12 +46,12 @@ and Fang-Wei Fu, *"Two Public Key Cryptosystems Based on Expanded Gabidulin Code
    - `IsSystematicGenMatrix` and `proposal1_decryption_correct`: full proof of Proposal I
      decryption correctness showing $\mathrm{Rank}(E'') = \mathrm{Rank}(E') = \mathrm{Rank}(E) = t
      \le \lfloor (n - k) / 2 \rfloor$.
-3. **Proposal II and Proposition 4 (`\label{rank}`, `main.tex` lines 360–442)**:
-   - **Proposition 4 (`\label{rank}`, `main.tex` line 390)**:
+3. **Proposal II and Proposition 4 (`main.tex` lines 360–442)**:
+   - **Proposition 4 (`main.tex` line 390)**:
      `rank_verticalBlocks_le_mul_rank_horizontalBlocks` proving
      $\mathrm{Rank}([M_1^T, \dots, M_\lambda^T]^T) \le \lambda \cdot
      \mathrm{Rank}([M_1, \dots, M_\lambda])$.
-   - `proposal2BlockEquiv`, `proposal2Scrambler`, `proposal2ExtractVec`,
+   - `proposal2BlockEmbed`, `proposal2Scrambler`, `proposal2ExtractVec`,
      `proposal2_decodable_of_errorMatrix_rank`, and `proposal2_decryption_correct`: block-packing
      transformation and full proof of Proposal II decryption correctness (including the divisibility
      case $\lambda \mid n$ of Remark 3, `main.tex` line 439).
@@ -72,8 +73,8 @@ and Fang-Wei Fu, *"Two Public Key Cryptosystems Based on Expanded Gabidulin Code
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2107.01610v1`):
-  * Section 4.1 (`\label{section4.1}`, lines 288–303): RSD problem,
+* `main.tex` (`arXiv:2107.01610v3`):
+  * Section 4.1 (lines 288–303): RSD problem,
     $\mathrm{P}_{\mathbb{F}_q}(u,v,w)$, and Cases 1–2 overdetermination bounds.
   * Section 4.2 (lines 304–330): MinRank problem and Table 1.
   * Section 5.1 (lines 334–359): Proposal I key generation, encryption, decryption, and
@@ -86,7 +87,7 @@ and Fang-Wei Fu, *"Two Public Key Cryptosystems Based on Expanded Gabidulin Code
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -117,7 +118,7 @@ The Gaussian binomial ratio
 $\mathrm{P}_{\mathbb{F}_q}(u, v, w) = \begin{bmatrix} u - w \\ v - w \end{bmatrix}_q /
 \begin{bmatrix} u \\ v \end{bmatrix}_q$ giving the probability that a uniformly random
 $v$-dimensional subspace of $\mathbb{F}_q^u$ contains a fixed $w$-dimensional subspace. -/
-def subspaceContainmentProb (q u v w : ℕ) : ℝ :=
+@[expose] def subspaceContainmentProb (q u v w : ℕ) : ℝ :=
   qBinom (q : ℝ) (u - w) (v - w) / qBinom (q : ℝ) u v
 
 /-- Definitional unfolding of `subspaceContainmentProb`. -/
@@ -226,27 +227,49 @@ theorem isMinRankSolution_iff {F : Type*} [Field F] {m n k : ℕ}
     {M : Fin k → Matrix (Fin m) (Fin n) F} {t : ℕ} {x : Fin k → F} :
     IsMinRankSolution M t x ↔ (∑ i : Fin k, x i • M i).rank ≤ t := Iff.rfl
 
-/-- **Table 1 (`\label{table1}`, `main.tex` line 319)**:
+/-- **Table 1 (`main.tex` line 319)**:
 Parameters $A = k \binom{n}{t}$ and $B = m \binom{n}{t + 1}$ in the Kipnis–Shamir / minors
 algebraic attack on MinRank. -/
-def minRankAttackAB (m n k t : ℕ) : ℕ × ℕ :=
+@[expose] def minRankAttackAB (m n k t : ℕ) : ℕ × ℕ :=
   (k * n.choose t, m * n.choose (t + 1))
 
-/-- **Table 1 (`\label{table1}`, `main.tex` line 321)**:
+/-- Definitional unfolding of `minRankAttackAB`. -/
+theorem minRankAttackAB_def (m n k t : ℕ) :
+    minRankAttackAB m n k t = (k * n.choose t, m * n.choose (t + 1)) := rfl
+
+/-- **Table 1 (`main.tex` line 321)**:
 Support-minors parameters $A_b, B_b$ over fields $q > b$ at degree $b$. -/
-def minRankSupportMinorsLargeQ (m n k t b : ℕ) : ℕ × ℤ :=
+@[expose] def minRankSupportMinorsLargeQ (m n k t b : ℕ) : ℕ × ℤ :=
   (n.choose t * (k + b - 1).choose b,
     ∑ i ∈ Finset.Icc 1 b,
       (-1 : ℤ) ^ (i + 1) *
         (n.choose (t + i) * (m + i - 1).choose i * (k + b - i - 1).choose (b - i) : ℕ))
 
-/-- **Table 1 (`\label{table1}`, `main.tex` line 323)**:
+/-- Definitional unfolding of `minRankSupportMinorsLargeQ`. -/
+theorem minRankSupportMinorsLargeQ_def (m n k t b : ℕ) :
+    minRankSupportMinorsLargeQ m n k t b =
+      (n.choose t * (k + b - 1).choose b,
+        ∑ i ∈ Finset.Icc 1 b,
+          (-1 : ℤ) ^ (i + 1) *
+            (n.choose (t + i) * (m + i - 1).choose i * (k + b - i - 1).choose (b - i) : ℕ)) :=
+  rfl
+
+/-- **Table 1 (`main.tex` line 323)**:
 Support-minors parameters $A_b, B_b$ over $\mathbb{F}_2$ ($q = 2$) at degree $b$. -/
-def minRankSupportMinorsBinary (m n k t b : ℕ) : ℕ × ℤ :=
+@[expose] def minRankSupportMinorsBinary (m n k t b : ℕ) : ℕ × ℤ :=
   (∑ j ∈ Finset.Icc 1 b, n.choose t * k.choose j,
     ∑ j ∈ Finset.Icc 1 b, ∑ i ∈ Finset.Icc 1 j,
       (-1 : ℤ) ^ (i + 1) *
         (n.choose (t + i) * (m + i - 1).choose i * k.choose (j - i) : ℕ))
+
+/-- Definitional unfolding of `minRankSupportMinorsBinary`. -/
+theorem minRankSupportMinorsBinary_def (m n k t b : ℕ) :
+    minRankSupportMinorsBinary m n k t b =
+      (∑ j ∈ Finset.Icc 1 b, n.choose t * k.choose j,
+        ∑ j ∈ Finset.Icc 1 b, ∑ i ∈ Finset.Icc 1 j,
+          (-1 : ℤ) ^ (i + 1) *
+            (n.choose (t + i) * (m + i - 1).choose i * k.choose (j - i) : ℕ)) :=
+  rfl
 
 end HardProblems
 
@@ -259,7 +282,7 @@ variable {F : Type*} [Field F]
 /-- **Section 5.1 (`main.tex` line 335)**:
 Index embedding $S = \bigcup_{j=0}^{n-1} I_j \hookrightarrow \mathrm{Fin}\ n \times \mathrm{Fin}\ m$
 selecting the first $\lambda$ coordinates inside each of the $n$ blocks of size $m$. -/
-def proposal1IndexEmbed {n m lam : ℕ} (hlam : lam ≤ m) :
+@[expose] def proposal1IndexEmbed {n m lam : ℕ} (hlam : lam ≤ m) :
     Fin n × Fin lam ↪ Fin n × Fin m where
   toFun p := (p.1, Fin.castLT p.2 (p.2.is_lt.trans_le hlam))
   inj' p₁ p₂ h := by
@@ -275,16 +298,55 @@ theorem proposal1IndexEmbed_apply {n m lam : ℕ} (hlam : lam ≤ m) (j : Fin n)
 /-- **Section 5.1 (`main.tex` line 339)**:
 The shortened parity-check submatrix $\widehat{H}_S$ obtained by restricting the columns of
 $\widehat{H}$ to $S$. -/
-def proposal1ParityCheckSubmatrix {ι : Type*} {n m lam : ℕ} (hlam : lam ≤ m)
+@[expose] def proposal1ParityCheckSubmatrix {ι : Type*} {n m lam : ℕ} (hlam : lam ≤ m)
     (Hhat : Matrix ι (Fin n × Fin m) F) :
     Matrix ι (Fin n × Fin lam) F :=
   Hhat.submatrix id (proposal1IndexEmbed hlam)
 
+omit [Field F] in
+/-- Definitional unfolding of `proposal1ParityCheckSubmatrix`. -/
+theorem proposal1ParityCheckSubmatrix_def {ι : Type*} {n m lam : ℕ} (hlam : lam ≤ m)
+    (Hhat : Matrix ι (Fin n × Fin m) F) :
+    proposal1ParityCheckSubmatrix hlam Hhat =
+      Hhat.submatrix id (proposal1IndexEmbed hlam) := rfl
+
+omit [Field F] in
+/-- Entry formula for `proposal1ParityCheckSubmatrix`. -/
+@[simp, grind =]
+theorem proposal1ParityCheckSubmatrix_apply {ι : Type*} {n m lam : ℕ} (hlam : lam ≤ m)
+    (Hhat : Matrix ι (Fin n × Fin m) F) (r : ι) (p : Fin n × Fin lam) :
+    proposal1ParityCheckSubmatrix hlam Hhat r p = Hhat r (proposal1IndexEmbed hlam p) := rfl
+
 /-- Zero-padding a vector $\bm{e}' \in F^{\mathrm{Fin}\ n \times \mathrm{Fin}\ \lambda}$ to
 $\bm{e}'' \in F^{\mathrm{Fin}\ n \times \mathrm{Fin}\ m}$ by appending $m - \lambda$ zeros to
 each block (`main.tex` line 350). -/
-def proposal1ZeroPad {n m lam : ℕ} (e' : Fin n × Fin lam → F) : Fin n × Fin m → F :=
+@[expose] def proposal1ZeroPad {n m lam : ℕ} (e' : Fin n × Fin lam → F) :
+    Fin n × Fin m → F :=
   fun p ↦ if h : p.2.1 < lam then e' (p.1, ⟨p.2.1, h⟩) else 0
+
+/-- Definitional unfolding of `proposal1ZeroPad`. -/
+theorem proposal1ZeroPad_def {n m lam : ℕ} (e' : Fin n × Fin lam → F) :
+    proposal1ZeroPad (m := m) e' =
+      fun p ↦ if h : p.2.1 < lam then e' (p.1, ⟨p.2.1, h⟩) else 0 := rfl
+
+/-- Pointwise evaluation of `proposal1ZeroPad`. -/
+theorem proposal1ZeroPad_apply {n m lam : ℕ} (e' : Fin n × Fin lam → F)
+    (p : Fin n × Fin m) :
+    proposal1ZeroPad (m := m) e' p =
+      if h : p.2.1 < lam then e' (p.1, ⟨p.2.1, h⟩) else 0 := rfl
+
+/-- Inside $S$ ($i < \lambda$), `proposal1ZeroPad e'` agrees with `e'`. -/
+theorem proposal1ZeroPad_apply_lt {n m lam : ℕ} (e' : Fin n × Fin lam → F)
+    (j : Fin n) {i : Fin m} (hi : i.1 < lam) :
+    proposal1ZeroPad (m := m) e' (j, i) = e' (j, ⟨i.1, hi⟩) :=
+  dite_eq_left hi
+
+/-- Outside $S$ ($\lambda \le i$), `proposal1ZeroPad e'` vanishes. -/
+@[simp]
+theorem proposal1ZeroPad_apply_of_le {n m lam : ℕ} (e' : Fin n × Fin lam → F)
+    (j : Fin n) {i : Fin m} (hi : lam ≤ i.1) :
+    proposal1ZeroPad (m := m) e' (j, i) = 0 :=
+  dite_eq_right (not_lt.mpr hi)
 
 /-- Restricting `proposal1ZeroPad e'` back to $S$ recovers `e'`. -/
 @[simp]
@@ -351,9 +413,16 @@ theorem le_finrank_checkedBy_proposal1 {σ n m lam : ℕ} (hlam : lam ≤ m)
 The block-diagonal column scrambler
 $T = I_n \otimes A \in \mathcal{M}_{n \times \lambda, n \times \lambda}(F)$
 constructed from $A \in \mathcal{M}_{\lambda, \lambda}(F)$. -/
-def proposal1Scrambler {n lam : ℕ} [DecidableEq (Fin n)] (A : Matrix (Fin lam) (Fin lam) F) :
+@[expose] def proposal1Scrambler {n lam : ℕ} [DecidableEq (Fin n)]
+    (A : Matrix (Fin lam) (Fin lam) F) :
     Matrix (Fin n × Fin lam) (Fin n × Fin lam) F :=
   Matrix.kronecker (1 : Matrix (Fin n) (Fin n) F) A
+
+/-- Definitional unfolding of `proposal1Scrambler`. -/
+theorem proposal1Scrambler_def {n lam : ℕ} [DecidableEq (Fin n)]
+    (A : Matrix (Fin lam) (Fin lam) F) :
+    proposal1Scrambler (n := n) A =
+      Matrix.kronecker (1 : Matrix (Fin n) (Fin n) F) A := rfl
 
 /-- Entry formula for `proposal1Scrambler`. -/
 @[simp, grind =]
@@ -390,7 +459,7 @@ theorem proposal1Scrambler_mul_inv {n lam : ℕ} [DecidableEq (Fin n)] [Decidabl
 
 /-- Flattening an $n \times \lambda$ error matrix $E$ into a row vector
 $\bm{e} \in F^{\mathrm{Fin}\ n \times \mathrm{Fin}\ \lambda}$ (`main.tex` line 341). -/
-def flattenBlockMatrix {n s : ℕ} (E : Matrix (Fin n) (Fin s) F) : Fin n × Fin s → F :=
+@[expose] def flattenBlockMatrix {n s : ℕ} (E : Matrix (Fin n) (Fin s) F) : Fin n × Fin s → F :=
   fun p ↦ E p.1 p.2
 
 omit [Field F] in
@@ -448,8 +517,31 @@ theorem rank_errorMatrix_proposal1ZeroPad {n m lam : ℕ} (hlam : lam ≤ m)
 
 /-- A matrix $G_{pub} \in \mathcal{M}_{K, N}(F)$ ($K \le N$) is in **systematic form** if its
 first $K$ columns form the $K \times K$ identity matrix (`main.tex` lines 339, 372). -/
-def IsSystematicGenMatrix {K N : ℕ} (hKN : K ≤ N) (Gpub : Matrix (Fin K) (Fin N) F) : Prop :=
+@[expose] def IsSystematicGenMatrix {K N : ℕ} (hKN : K ≤ N)
+    (Gpub : Matrix (Fin K) (Fin N) F) : Prop :=
   ∀ (i j : Fin K), Gpub i (Fin.castLE hKN j) = if i = j then 1 else 0
+
+/-- Definitional unfolding of `IsSystematicGenMatrix`. -/
+theorem isSystematicGenMatrix_iff {K N : ℕ} {hKN : K ≤ N}
+    {Gpub : Matrix (Fin K) (Fin N) F} :
+    IsSystematicGenMatrix hKN Gpub ↔
+      ∀ (i j : Fin K), Gpub i (Fin.castLE hKN j) = if i = j then 1 else 0 := Iff.rfl
+
+/-- Constructor for `IsSystematicGenMatrix`. -/
+theorem isSystematicGenMatrix_of_eq {K N : ℕ} (hKN : K ≤ N) (Gpub : Matrix (Fin K) (Fin N) F)
+    (h : ∀ (i j : Fin K), Gpub i (Fin.castLE hKN j) = if i = j then 1 else 0) :
+    IsSystematicGenMatrix hKN Gpub := h
+
+/-- Entry evaluation from `IsSystematicGenMatrix`. -/
+theorem IsSystematicGenMatrix.apply {K N : ℕ} {hKN : K ≤ N}
+    {Gpub : Matrix (Fin K) (Fin N) F} (h : IsSystematicGenMatrix hKN Gpub) (i j : Fin K) :
+    Gpub i (Fin.castLE hKN j) = if i = j then 1 else 0 := h i j
+
+/-- The $K \times K$ identity matrix is systematic. -/
+theorem isSystematicGenMatrix_one (K : ℕ) :
+    IsSystematicGenMatrix (le_refl K) (1 : Matrix (Fin K) (Fin K) F) := by
+  intro i j
+  simp [Matrix.one_apply]
 
 /-- Restricting a codeword $\bm{x} G_{pub}$ of a systematic generator matrix to the first $K$
 coordinates recovers the plaintext $\bm{x}$ (`main.tex` lines 347, 387). -/
@@ -572,16 +664,40 @@ variable {F : Type*} [Field F]
 /-- Horizontal concatenation $M = [M_0, \dots, M_{\lambda - 1}] \in \mathcal{M}_{u, \lambda v}(F)$
 of $\lambda$ matrices $M_0, \dots, M_{\lambda - 1} \in \mathcal{M}_{u, v}(F)$
 (`main.tex` line 393). -/
-def horizontalBlockMatrix {lam u v : ℕ} (M : Fin lam → Matrix (Fin u) (Fin v) F) :
+@[expose] def horizontalBlockMatrix {lam u v : ℕ} (M : Fin lam → Matrix (Fin u) (Fin v) F) :
     Matrix (Fin u) (Fin lam × Fin v) F :=
   Matrix.of fun i p ↦ M p.1 i p.2
+
+omit [Field F] in
+/-- Definitional unfolding of `horizontalBlockMatrix`. -/
+theorem horizontalBlockMatrix_def {lam u v : ℕ} (M : Fin lam → Matrix (Fin u) (Fin v) F) :
+    horizontalBlockMatrix M = Matrix.of fun i p ↦ M p.1 i p.2 := rfl
+
+omit [Field F] in
+/-- Entry formula for `horizontalBlockMatrix`. -/
+@[simp, grind =]
+theorem horizontalBlockMatrix_apply {lam u v : ℕ} (M : Fin lam → Matrix (Fin u) (Fin v) F)
+    (i : Fin u) (l : Fin lam) (j : Fin v) :
+    horizontalBlockMatrix M i (l, j) = M l i j := rfl
 
 /-- Vertical stacking $M' = [M_0^T, \dots, M_{\lambda - 1}^T]^T \in \mathcal{M}_{\lambda u, v}(F)$
 of $\lambda$ matrices $M_0, \dots, M_{\lambda - 1} \in \mathcal{M}_{u, v}(F)$
 (`main.tex` line 395). -/
-def verticalBlockMatrix {lam u v : ℕ} (M : Fin lam → Matrix (Fin u) (Fin v) F) :
+@[expose] def verticalBlockMatrix {lam u v : ℕ} (M : Fin lam → Matrix (Fin u) (Fin v) F) :
     Matrix (Fin lam × Fin u) (Fin v) F :=
   Matrix.of fun p j ↦ M p.1 p.2 j
+
+omit [Field F] in
+/-- Definitional unfolding of `verticalBlockMatrix`. -/
+theorem verticalBlockMatrix_def {lam u v : ℕ} (M : Fin lam → Matrix (Fin u) (Fin v) F) :
+    verticalBlockMatrix M = Matrix.of fun p j ↦ M p.1 p.2 j := rfl
+
+omit [Field F] in
+/-- Entry formula for `verticalBlockMatrix`. -/
+@[simp, grind =]
+theorem verticalBlockMatrix_apply {lam u v : ℕ} (M : Fin lam → Matrix (Fin u) (Fin v) F)
+    (l : Fin lam) (i : Fin u) (j : Fin v) :
+    verticalBlockMatrix M (l, i) j = M l i j := rfl
 
 /-- Each block $M_l$ satisfies $\mathrm{Rank}(M_l) \le \mathrm{Rank}([M_0, \dots, M_{\lambda - 1}])$
 (`main.tex` line 407). -/
@@ -595,7 +711,7 @@ theorem rank_le_horizontalBlockMatrix {lam u v : ℕ}
     exact Submodule.subset_span ⟨(l, j), rfl⟩
   exact Submodule.finrank_mono hle
 
-/-- **Proposition 4 (`\label{rank}`, `main.tex` lines 390–408)**:
+/-- **Proposition 4 (`main.tex` lines 390–408)**:
 Given $\lambda$ matrices $M_1, \dots, M_\lambda \in \mathcal{M}_{u, v}(F)$, if
 $\mathrm{Rank}([M_1, \dots, M_\lambda]) \le t$, then
 $\mathrm{Rank}([M_1^T, \dots, M_\lambda^T]^T) \le \lambda t$. -/
@@ -645,7 +761,7 @@ theorem rank_verticalBlocks_le_mul_rank_horizontalBlocks {lam u v t : ℕ}
 /-- Block-coordinate embedding $\mathrm{Fin}\ n \hookrightarrow \mathrm{Fin}\ u_c \times
 \mathrm{Fin}\ \lambda$ (where $u_c = \lceil n / \lambda \rceil$) mapping block index $j$ to
 $(\lfloor j / \lambda \rfloor, j \bmod \lambda)$ (`main.tex` line 376). -/
-def proposal2BlockEmbed {lam : ℕ} (hlam : 1 ≤ lam) (n : ℕ) :
+@[expose] def proposal2BlockEmbed {lam : ℕ} (hlam : 1 ≤ lam) (n : ℕ) :
     Fin n ↪ Fin ((n + lam - 1) / lam) × Fin lam where
   toFun j :=
     (⟨j.1 / lam, Nat.div_lt_of_lt_mul (by
@@ -671,17 +787,87 @@ theorem proposal2BlockEmbed_apply {lam : ℕ} (hlam : 1 ≤ lam) (n : ℕ) (j : 
 
 /-- Extracting the $n$-block error vector $\bm{e} \in F^{\mathrm{Fin}\ n \times \mathrm{Fin}\ m}$
 from the $u_c \times m\lambda$ matrix $E$ (`main.tex` line 384). -/
-def proposal2ExtractVec {lam m : ℕ} (hlam : 1 ≤ lam) (n : ℕ)
+@[expose] def proposal2ExtractVec {lam m : ℕ} (hlam : 1 ≤ lam) (n : ℕ)
     (E : Matrix (Fin ((n + lam - 1) / lam)) (Fin lam × Fin m) F) :
     Fin n × Fin m → F :=
   fun p ↦ E (proposal2BlockEmbed hlam n p.1).1 ((proposal2BlockEmbed hlam n p.1).2, p.2)
 
-/-- Zero-padding condition (\ref{matrixE}) (`main.tex` line 381): in the last row of $E$, any
+omit [Field F] in
+/-- Definitional unfolding of `proposal2ExtractVec`. -/
+theorem proposal2ExtractVec_def {lam m : ℕ} (hlam : 1 ≤ lam) (n : ℕ)
+    (E : Matrix (Fin ((n + lam - 1) / lam)) (Fin lam × Fin m) F) :
+    proposal2ExtractVec hlam n E =
+      fun p ↦ E (proposal2BlockEmbed hlam n p.1).1 ((proposal2BlockEmbed hlam n p.1).2, p.2) :=
+  rfl
+
+omit [Field F] in
+/-- Entry formula for `proposal2ExtractVec`. -/
+@[simp, grind =]
+theorem proposal2ExtractVec_apply {lam m : ℕ} (hlam : 1 ≤ lam) (n : ℕ)
+    (E : Matrix (Fin ((n + lam - 1) / lam)) (Fin lam × Fin m) F)
+    (j : Fin n) (i : Fin m) :
+    proposal2ExtractVec hlam n E (j, i) =
+      E (proposal2BlockEmbed hlam n j).1 ((proposal2BlockEmbed hlam n j).2, i) := rfl
+
+/-- Extracting from the zero matrix yields the zero vector. -/
+@[simp]
+theorem proposal2ExtractVec_zero {lam m : ℕ} (hlam : 1 ≤ lam) (n : ℕ) :
+    proposal2ExtractVec hlam n
+      (0 : Matrix (Fin ((n + lam - 1) / lam)) (Fin lam × Fin m) F) = 0 := by
+  ext ⟨j, i⟩
+  rfl
+
+/-- Zero-padding condition (Equation (3), `main.tex` lines 375–382): in the last row of $E$, any
 block position $(q, r)$ with $q \lambda + r \ge n$ is zero. -/
-def IsProposal2ErrorMatrix {lam m : ℕ} (n : ℕ)
+@[expose] def IsProposal2ErrorMatrix {lam m : ℕ} (n : ℕ)
     (E : Matrix (Fin ((n + lam - 1) / lam)) (Fin lam × Fin m) F) : Prop :=
   ∀ (q : Fin ((n + lam - 1) / lam)) (r : Fin lam) (i : Fin m),
     n ≤ q.1 * lam + r.1 → E q (r, i) = 0
+
+/-- Definitional unfolding of `IsProposal2ErrorMatrix`. -/
+theorem isProposal2ErrorMatrix_iff {lam m : ℕ} {n : ℕ}
+    {E : Matrix (Fin ((n + lam - 1) / lam)) (Fin lam × Fin m) F} :
+    IsProposal2ErrorMatrix n E ↔
+      ∀ (q : Fin ((n + lam - 1) / lam)) (r : Fin lam) (i : Fin m),
+        n ≤ q.1 * lam + r.1 → E q (r, i) = 0 := Iff.rfl
+
+/-- Constructor for `IsProposal2ErrorMatrix`. -/
+theorem isProposal2ErrorMatrix_of_eq {lam m : ℕ} (n : ℕ)
+    (E : Matrix (Fin ((n + lam - 1) / lam)) (Fin lam × Fin m) F)
+    (h : ∀ (q : Fin ((n + lam - 1) / lam)) (r : Fin lam) (i : Fin m),
+      n ≤ q.1 * lam + r.1 → E q (r, i) = 0) :
+    IsProposal2ErrorMatrix n E := h
+
+/-- Entry evaluation from `IsProposal2ErrorMatrix`. -/
+theorem IsProposal2ErrorMatrix.apply {lam m : ℕ} {n : ℕ}
+    {E : Matrix (Fin ((n + lam - 1) / lam)) (Fin lam × Fin m) F}
+    (h : IsProposal2ErrorMatrix n E)
+    (q : Fin ((n + lam - 1) / lam)) (r : Fin lam) (i : Fin m)
+    (hqr : n ≤ q.1 * lam + r.1) :
+    E q (r, i) = 0 := h q r i hqr
+
+/-- The zero matrix satisfies `IsProposal2ErrorMatrix`. -/
+@[simp]
+theorem isProposal2ErrorMatrix_zero (lam m n : ℕ) :
+    IsProposal2ErrorMatrix n
+      (0 : Matrix (Fin ((n + lam - 1) / lam)) (Fin lam × Fin m) F) :=
+  fun _ _ _ _ ↦ rfl
+
+/-- When $\lambda \mid n$ (Remark 3, `main.tex` line 439), every error matrix satisfies
+`IsProposal2ErrorMatrix n E` without zero padding. -/
+theorem isProposal2ErrorMatrix_of_dvd {lam m n : ℕ} (hlam : 1 ≤ lam) (hdvd : lam ∣ n)
+    (E : Matrix (Fin ((n + lam - 1) / lam)) (Fin lam × Fin m) F) :
+    IsProposal2ErrorMatrix n E := by
+  intro q r i hqr
+  exfalso
+  rcases hdvd with ⟨k, rfl⟩
+  have hq_lt : q.1 < k := by
+    have h1 : lam * k + lam - 1 = (lam - 1) + lam * k := by omega
+    have hdiv : (lam * k + lam - 1) / lam = k := by
+      rw [h1, Nat.add_mul_div_left _ _ hlam, Nat.div_eq_of_lt (by omega), zero_add]
+    exact lt_of_lt_of_eq q.is_lt hdiv
+  have hr_lt : r.1 < lam := r.is_lt
+  nlinarith
 
 /-- **Section 5.2 (`main.tex` lines 366–371 & Remark 3 line 439)**:
 The block-diagonal column scrambler $T = \mathrm{diag}(I_{u_f} \otimes A, A_{sub}) \in
@@ -689,7 +875,7 @@ The block-diagonal column scrambler $T = \mathrm{diag}(I_{u_f} \otimes A, A_{sub
 $u_f = \lfloor n / \lambda \rfloor$ full super-blocks of $\lambda$ blocks and by the top-left
 $v \times v$ submatrix $A_{sub}$ ($v = n \bmod \lambda$) on the trailing remainder blocks
 (and reducing to $I_{u_f} \otimes A$ when $\lambda \mid n$, i.e. $v = 0$). -/
-def proposal2Scrambler {lam m n : ℕ} (hlam : 1 ≤ lam)
+@[expose] def proposal2Scrambler {lam m n : ℕ} (hlam : 1 ≤ lam)
     (A : Matrix (Fin lam × Fin m) (Fin lam × Fin m) F)
     (Asub : Matrix (Fin (n % lam) × Fin m) (Fin (n % lam) × Fin m) F) :
     Matrix (Fin n × Fin m) (Fin n × Fin m) F :=
@@ -710,6 +896,75 @@ def proposal2Scrambler {lam m n : ℕ} (hlam : 1 ≤ lam)
              (⟨p₂.1.1 - lam * (n / lam), by
               have hdiv := Nat.div_add_mod n lam
               omega⟩, p₂.2)
+
+/-- Definitional unfolding of `proposal2Scrambler`. -/
+theorem proposal2Scrambler_def {lam m n : ℕ} (hlam : 1 ≤ lam)
+    (A : Matrix (Fin lam × Fin m) (Fin lam × Fin m) F)
+    (Asub : Matrix (Fin (n % lam) × Fin m) (Fin (n % lam) × Fin m) F) :
+    proposal2Scrambler hlam A Asub =
+      Matrix.of fun p₁ p₂ ↦
+        if _h₁ : p₁.1.1 < lam * (n / lam) then
+          if _h₂ : p₂.1.1 < lam * (n / lam) then
+            if p₁.1.1 / lam = p₂.1.1 / lam then
+              A (⟨p₁.1.1 % lam, Nat.mod_lt _ hlam⟩, p₁.2)
+                (⟨p₂.1.1 % lam, Nat.mod_lt _ hlam⟩, p₂.2)
+            else 0
+          else 0
+        else
+          if _h₂ : p₂.1.1 < lam * (n / lam) then 0
+          else
+            Asub (⟨p₁.1.1 - lam * (n / lam), by
+                  have hdiv := Nat.div_add_mod n lam
+                  omega⟩, p₁.2)
+                 (⟨p₂.1.1 - lam * (n / lam), by
+                  have hdiv := Nat.div_add_mod n lam
+                  omega⟩, p₂.2) := rfl
+
+/-- Entry formula for `proposal2Scrambler` inside the full super-blocks. -/
+theorem proposal2Scrambler_apply_lt {lam m n : ℕ} (hlam : 1 ≤ lam)
+    (A : Matrix (Fin lam × Fin m) (Fin lam × Fin m) F)
+    (Asub : Matrix (Fin (n % lam) × Fin m) (Fin (n % lam) × Fin m) F)
+    {j₁ j₂ : Fin n} (hj₁ : j₁.1 < lam * (n / lam)) (hj₂ : j₂.1 < lam * (n / lam))
+    (i₁ i₂ : Fin m) :
+    proposal2Scrambler hlam A Asub (j₁, i₁) (j₂, i₂) =
+      if j₁.1 / lam = j₂.1 / lam then
+        A (⟨j₁.1 % lam, Nat.mod_lt _ hlam⟩, i₁)
+          (⟨j₂.1 % lam, Nat.mod_lt _ hlam⟩, i₂)
+      else 0 := by
+  simp [proposal2Scrambler, hj₁, hj₂]
+
+/-- Entry formula for `proposal2Scrambler` in the trailing remainder super-block. -/
+theorem proposal2Scrambler_apply_of_le {lam m n : ℕ} (hlam : 1 ≤ lam)
+    (A : Matrix (Fin lam × Fin m) (Fin lam × Fin m) F)
+    (Asub : Matrix (Fin (n % lam) × Fin m) (Fin (n % lam) × Fin m) F)
+    {j₁ j₂ : Fin n} (hj₁ : lam * (n / lam) ≤ j₁.1) (hj₂ : lam * (n / lam) ≤ j₂.1)
+    (i₁ i₂ : Fin m) :
+    proposal2Scrambler hlam A Asub (j₁, i₁) (j₂, i₂) =
+      Asub (⟨j₁.1 - lam * (n / lam), by
+            have hdiv := Nat.div_add_mod n lam
+            omega⟩, i₁)
+           (⟨j₂.1 - lam * (n / lam), by
+            have hdiv := Nat.div_add_mod n lam
+            omega⟩, i₂) := by
+  simp [proposal2Scrambler, not_lt.mpr hj₁, not_lt.mpr hj₂]
+
+/-- Off-diagonal zero entry of `proposal2Scrambler` between full super-blocks and remainder. -/
+theorem proposal2Scrambler_apply_lt_le {lam m n : ℕ} (hlam : 1 ≤ lam)
+    (A : Matrix (Fin lam × Fin m) (Fin lam × Fin m) F)
+    (Asub : Matrix (Fin (n % lam) × Fin m) (Fin (n % lam) × Fin m) F)
+    {j₁ j₂ : Fin n} (hj₁ : j₁.1 < lam * (n / lam)) (hj₂ : lam * (n / lam) ≤ j₂.1)
+    (i₁ i₂ : Fin m) :
+    proposal2Scrambler hlam A Asub (j₁, i₁) (j₂, i₂) = 0 := by
+  simp [proposal2Scrambler, hj₁, not_lt.mpr hj₂]
+
+/-- Off-diagonal zero entry of `proposal2Scrambler` between remainder and full super-blocks. -/
+theorem proposal2Scrambler_apply_le_lt {lam m n : ℕ} (hlam : 1 ≤ lam)
+    (A : Matrix (Fin lam × Fin m) (Fin lam × Fin m) F)
+    (Asub : Matrix (Fin (n % lam) × Fin m) (Fin (n % lam) × Fin m) F)
+    {j₁ j₂ : Fin n} (hj₁ : lam * (n / lam) ≤ j₁.1) (hj₂ : j₂.1 < lam * (n / lam))
+    (i₁ i₂ : Fin m) :
+    proposal2Scrambler hlam A Asub (j₁, i₁) (j₂, i₂) = 0 := by
+  simp [proposal2Scrambler, not_lt.mpr hj₁, hj₂]
 
 /-- Multiplication of `proposal2Scrambler A Asub` with `proposal2Scrambler A⁻¹ Asub⁻¹` is `1`
 when $A$ and $A_{sub}$ are invertible (`main.tex` line 387). -/

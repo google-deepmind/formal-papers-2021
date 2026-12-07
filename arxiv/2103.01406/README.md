@@ -1,8 +1,10 @@
 # The Secure Domination Number of Cartesian Products of Small Graphs with Paths and Cycles
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
-Source: Michael Haythorpe and Alex Newcombe, *The Secure Domination Number of Cartesian Products of Small Graphs with Paths and Cycles*, `arXiv:2103.01406v1` (`2021-03-01`), `sdresultsels.tex`.
+Source: Michael Haythorpe and Alex Newcombe, *The Secure Domination Number of Cartesian Products of Small Graphs with Paths and Cycles*, `arXiv:2103.01406v2` (`2021-03-01`), `sdresultsels.tex`.
 
 All counterexamples and sharp amended theorems listed below compile in Lean 4 under `namespace Papers.arxiv_2103_01406` and **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).
 
@@ -61,17 +63,17 @@ All counterexamples and sharp amended theorems listed below compile in Lean 4 un
 - **Title**: *The Secure Domination Number of Cartesian Products of Small Graphs with Paths and Cycles*
 - **Author(s)**: Michael Haythorpe, Alex Newcombe
 - **Copyright**: Copyright © 2021 Michael Haythorpe, Alex Newcombe (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.01406v1 (`arXiv:2103.01406v1`, submitted `2021-03-01`); arXiv math.CO (2021)
+- **Source**: https://arxiv.org/abs/2103.01406v2 (`arXiv:2103.01406v2`, submitted `2021-03-01`); arXiv math.CO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Scope
 
-This folder formalizes `sdresultsels.tex` (`arXiv:2103.01406v1`, submitted `2021-03-01`) in Lean 4 strictly inside `namespace Papers.arxiv_2103_01406`.
+This folder formalizes `sdresultsels.tex` (`arXiv:2103.01406v2`, submitted `2021-03-01`) in Lean 4 strictly inside `namespace Papers.arxiv_2103_01406`.
 
 - **Axioms and completeness**: Every theorem, structural lemma, upper-bound construction, finite case check, and counterexample is proved unconditionally **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`). Where the preprint delegates small parameter regimes to the exact binary-programming solver of Burdett and Haythorpe (2020) (`P_2 □ P_n` for `n ≤ 16`, `M_8`, `P_3 □ P_n` for `n ≤ 21`, and `P_3 □ C_n` for `n ≤ 26`), all small cases are verified directly inside Lean using certified structural reductions and kernel-decidable enumerations.
-- **Statement discrepancies**: Verified mathematical discrepancies in `arXiv:2103.01406v1`—together with compiling counterexamples on canonical carriers and sharp amended theorems—are documented in `## Formalization Notes`.
+- **Statement discrepancies**: Verified mathematical discrepancies in `arXiv:2103.01406v2`—together with compiling counterexamples on canonical carriers and sharp amended theorems—are documented in `## Formalization Notes`.
 
 ## Canonical Carriers & Upstream Reuse
 

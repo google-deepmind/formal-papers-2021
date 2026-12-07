@@ -21,7 +21,7 @@ import TauCeti.Analysis.Normed.Module.DualitySet
 # Myers T-Set Extension of Isometries on Vector-Valued Lipschitz Spaces
 
 This module formalizes Section 3 of Shiho Oi, *"Isometries and hermitian operators on spaces of
-vector-valued Lipschitz maps"* (`arXiv:2106.11546v1`), under standard Lean axioms (`propext`,
+vector-valued Lipschitz maps"* (`arXiv:2106.11546v2`), under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`).
 
 Starting from the general Myers T-set theory in `PaperLib.Analysis.Normed.MyersTSet`, we
@@ -53,7 +53,7 @@ that acts as a weighted composition operator on elementary tensors `f ⊗ e` ext
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2106.11546v1`, Section 3, L686–858):
+* `main.tex` (`arXiv:2106.11546v2`, Section 3, L686–858):
   - Definition (L688–690): `isTSetProperty_iff_fin`, `isTSet_iff`, `isTSet_iff_fin`.
   - Lemma (``, L692–694): `lemma_mreal`.
   - Lemma (``, L699–701): `lemma_isop`, `lemma_isop_complex`.

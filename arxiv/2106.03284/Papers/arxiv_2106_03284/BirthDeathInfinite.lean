@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 
 Formalization under standard Lean axioms of the spectral initial-value, transition-probability,
 and spectral-representation theorems of Section 3 (`Discrete time Birth and Death process`) of Ryu
-Sasaki, *Exactly solvable discrete time birth and death processes*, `arXiv:2106.03284v2`
+Sasaki, *Exactly solvable discrete time birth and death processes*, `arXiv:2106.03284v1`
 (`main.tex`, lines 548–709), on the semi-infinite lattice `ℕ`.
 
 ## Main declarations

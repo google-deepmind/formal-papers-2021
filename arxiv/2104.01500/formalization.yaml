@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2104.01500"
     source_category: "arxiv"
     arxiv: "2104.01500"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     doi: "10.1002/mma.7714"
 
 related_formalizations:

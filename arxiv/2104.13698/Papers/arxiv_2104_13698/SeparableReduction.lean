@@ -20,7 +20,7 @@ public import Papers.arxiv_2104_13698.Defs
 
 This module formalizes Lemmas 2–5 of Section 3 and the post-Lemma-5
 $\mathrm{Fn}(\omega_1, 2, \aleph_1)$ block-coding enumeration from Alan Dow and Klaas Pieter Hart,
-*"$\mathsf{PFA}$ and $\omega_1$-free compact spaces"*, `arXiv:2104.13698v2`:
+*"$\mathsf{PFA}$ and $\omega_1$-free compact spaces"*, `arXiv:2104.13698v3`:
 
 1. **Countable tightness (`main.tex`, Lemma 2, lines 214–222)**:
    - Every compact Hausdorff $\omega_1$-free space has countable tightness
@@ -78,7 +78,7 @@ $\mathrm{Fn}(\omega_1, 2, \aleph_1)$ block-coding enumeration from Alan Dow and 
 
 ## Source correspondence
 
-In `main.tex` (`arXiv:2104.13698v2`):
+In `main.tex` (`arXiv:2104.13698v3`):
 
 - Section 3, Lemma 2 (lines 214–222): `isCountablyTight_of_compact_isOmegaOneFree`
 - Section 3, Lemma 3 (lines 224–232):

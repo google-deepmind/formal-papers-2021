@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Antonios Mitsopoulos, Michael Tsamparlis,
-   "Integrable time-dependent central potentials", arXiv:2111.08624 (v1),
+   "Integrable time-dependent central potentials", arXiv:2111.08624 (v2),
    https://arxiv.org/abs/2111.08624, DOI: https://doi.org/10.1016/j.physleta.2021.127825.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -23,7 +23,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 # Classification of Integrable Time-Dependent Central Potentials (Theorem 1)
 
 Formalization of Subsections 2.1 (`sec.fx1`), 2.2 (`sec.fx2`), and Theorem 1 (`theorem`) of
-`arXiv:2111.08624v1`:
+`arXiv:2111.08624v2`:
 
 1. **Case a ($g_1 = 0$, LFIs, `eq.fx5.1`–`eq.fx7`)**: definition of `lfiScalarK`,
    `lfiEffectivePotential`, `lfiCentralPotential`, and `lfiFirstIntegral`; sufficiency

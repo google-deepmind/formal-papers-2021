@@ -1,5 +1,7 @@
 # Flatness-based Quadcopter Trajectory Planning and Tracking with Continuous-time Safety Guarantees
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of `arXiv:2111.00951v1` (*math.OC*, 2021) proved entirely **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero custom or domain-specific axioms.
 
 ## Formalization Notes

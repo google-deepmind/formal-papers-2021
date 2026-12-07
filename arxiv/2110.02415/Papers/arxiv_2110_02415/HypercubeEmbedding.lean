@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Miroslav Marinov, "Exponentially sized
-   pointsets with angles less than 61 degrees", arXiv:2110.02415 (v1),
+   pointsets with angles less than 61 degrees", arXiv:2110.02415 (v2),
    https://arxiv.org/abs/2110.02415. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Geometry.Euclidean.Triangle
 # Hypercube Characteristic-Vector Embedding, Angle Bounds, and Counterexamples
 
 This module formalizes the characteristic-vector hypercube embedding from Section 3 of Miroslav
-Marinov, *Exponentially sized pointsets with angles less than 61 degrees* (`arXiv:2110.02415v1`),
+Marinov, *Exponentially sized pointsets with angles less than 61 degrees* (`arXiv:2110.02415v2`),
 together with sharp trigonometric angle bounds, the connection to Danzer–Grünbaum acute-pointset
 cardinality bounds, and compiling counterexamples to two statement discrepancies in the source
 preprint, all proved under standard Lean axioms.

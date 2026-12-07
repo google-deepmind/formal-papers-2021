@@ -26,7 +26,7 @@ import TauCeti.Analysis.Convex.Hessian
 
 Formalization of Sections 4.1, 4.2 (Lemmas 9–11, Theorem 4, Corollary 5), and 4.3 (Proposition 1)
 of Haishan Ye, Dachao Lin, Zhihua Zhang, and Xiangyu Chang, *Explicit Superlinear Convergence Rates
-of The SR1 Algorithm* (`arXiv:2105.07162v1`), in Lean with standard axioms (see
+of The SR1 Algorithm* (`arXiv:2105.07162v3`), in Lean with standard axioms (see
 `Papers.arxiv_2105_07162.GeneralConvergence` for Theorem 6, Corollary 7, and the regularized
 logistic regression witness):
 
@@ -74,7 +74,7 @@ logistic regression witness):
 
 ## Source correspondence
 
-Read against `sr1.tex` (`arXiv:2105.07162v1`):
+Read against `sr1.tex` (`arXiv:2105.07162v3`):
 
 - Section 4 (``): `IsStronglySelfConcordantNonneg`.
 - Section 4, Lemma 9 (``, ``):

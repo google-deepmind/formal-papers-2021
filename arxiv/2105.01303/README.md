@@ -1,12 +1,14 @@
-# Personalized Algorithm Generation: A Case Study in Learning ODE Integrators (`arXiv:2105.01303v1`)
+# Personalized Algorithm Generation: A Case Study in Learning ODE Integrators (`arXiv:2105.01303v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-*Personalized Algorithm Generation: A Case Study in Learning ODE Integrators* — Yue Guo, Felix Dietrich, Tom Bertalan, Danimir T. Doncevic, Manuel Dahmen, Ioannis G. Kevrekidis, and Qianxiao Li (`arXiv:2105.01303v1`, *SIAM Journal on Scientific Computing*, DOI: `10.1137/21M1418629`, 2022).
+*Personalized Algorithm Generation: A Case Study in Learning ODE Integrators* — Yue Guo, Felix Dietrich, Tom Bertalan, Danimir T. Doncevic, Manuel Dahmen, Ioannis G. Kevrekidis, and Qianxiao Li (`arXiv:2105.01303v3`, *SIAM Journal on Scientific Computing*, DOI: `10.1137/21M1418629`, 2022).
 
-### Note 1: Omitted Step-Size Factor $h$ in the First RK-NN Stage Display (`method.tex:12` vs. Proposition 3.1, `arXiv:2105.01303v1`)
+### Note 1: Omitted Step-Size Factor $h$ in the First RK-NN Stage Display (`method.tex:12` vs. Proposition 3.1, `arXiv:2105.01303v3`)
 
-1. **Compiled source location (`arXiv:2105.01303v1`)**:
+1. **Compiled source location (`arXiv:2105.01303v3`)**:
    - In Section 3.1 (`NN Architectures Parameterizing RK-like Integrators`, `method.tex:12`), the stage recursion is printed as
      $$\mathbf{k}_1 = \mathbf{f}\left(\mathrm{id}(\hat{\mathbf{y}}_n)\right), \qquad \mathbf{k}_i = h \mathbf{f}\left(\hat{\mathbf{y}}_n + \sum_{j=1}^{i-1} \theta_{i-1,j} \mathbf{k}_j\right) \ (i = 2, \dots, m), \qquad \hat{\mathbf{y}}_{n+1} = \hat{\mathbf{y}}_n + \sum_{i=1}^m \theta_{ci} \mathbf{k}_i.$$
    - Proposition 3.1 (`method.tex:74–77`) states: *"For any $\boldsymbol{\theta} \in \Theta$, the NN parameterization in RK-NN (shown in Fig. 1) is consistent."*
@@ -32,20 +34,20 @@
 - **Title**: *Personalized Algorithm Generation: A Case Study in Learning ODE Integrators*
 - **Author(s)**: Yue Guo, Felix Dietrich, Tom Bertalan, Danimir T. Doncevic, Manuel Dahmen, Ioannis G. Kevrekidis, Qianxiao Li
 - **Copyright**: Copyright © 2021 Yue Guo, Felix Dietrich, Tom Bertalan, Danimir T. Doncevic, Manuel Dahmen, Ioannis G. Kevrekidis, Qianxiao Li (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.01303 (`arXiv:2105.01303v1`); DOI: https://doi.org/10.1137/21M1418629; SIAM Journal on Scientific Computing
+- **Source**: https://arxiv.org/abs/2105.01303 (`arXiv:2105.01303v3`); DOI: https://doi.org/10.1137/21M1418629; SIAM Journal on Scientific Computing
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Formalization Scope
 
-This repository formalizes the mathematical definitions, constructions, propositions, derivations, and analytical examples of `arXiv:2105.01303v1` inside `namespace Papers.arxiv_2105_01303` completely under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero custom axioms and zero open-conjecture hypotheses. Reusable background on explicit Runge–Kutta stability barriers and asymptotic autonomous Taylor accuracy is factored into the companion `PaperLib` module [`PaperLib.NumericalAnalysis.TimeIntegration.AutonomousTaylor`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/NumericalAnalysis/TimeIntegration/AutonomousTaylor.lean) on top of upstream `TauCeti.Dynamics.Flow.OfLipschitz`, `TauCeti.Analysis.ODE.Regularity`, `PaperLib.Analysis.ODE.AutonomousJet`, `PaperLib.NumericalAnalysis.TimeIntegration.{RungeKutta,ExplicitHeun,PerturbedRungeKutta}`, and `PaperLib.Analysis.GibbsMeasuresAs.LogSumExp`.
+This repository formalizes the mathematical definitions, constructions, propositions, derivations, and analytical examples of `arXiv:2105.01303v3` inside `namespace Papers.arxiv_2105_01303` completely under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero custom axioms and zero open-conjecture hypotheses. Reusable background on explicit Runge–Kutta stability barriers and asymptotic autonomous Taylor accuracy is factored into the companion `PaperLib` module [`PaperLib.NumericalAnalysis.TimeIntegration.AutonomousTaylor`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/NumericalAnalysis/TimeIntegration/AutonomousTaylor.lean) on top of upstream `TauCeti.Dynamics.Flow.OfLipschitz`, `TauCeti.Analysis.ODE.Regularity`, `PaperLib.Analysis.ODE.AutonomousJet`, `PaperLib.NumericalAnalysis.TimeIntegration.{RungeKutta,ExplicitHeun,PerturbedRungeKutta}`, and `PaperLib.Analysis.GibbsMeasuresAs.LogSumExp`.
 
 Empirical neural-network training curves, Adam/L-BFGS runtime timings, wall-clock tables, and floating-point benchmark plots from Section 4 and the Supplementary Material are experimental outputs rather than mathematical claims; their analytical mathematical content (exact order-3 and order-6 specialized parameterizations, softmax range boundaries, equilibrium frontiers, finite-step MSE vs. Taylor regularization trade-offs, and dimension-independent convergence guarantees) is formalized rigorously.
 
 ## Module Inventory
 
-| Module | Source Coverage (`arXiv:2105.01303v1`) | Key Formalized Results |
+| Module | Source Coverage (`arXiv:2105.01303v3`) | Key Formalized Results |
 |:--- |:--- |:--- |
 | [`AbstractSolvers`](Papers/arxiv_2105_01303/AbstractSolvers.lean) | §§1–2.1 (`introduction.tex`, `formulation.tex`) | Abstract operator equations `L(A(F), F) = 0`, worst-case vs. average residual order separation, non-autonomous ODE autonomization on `ℝ × E` |
 | [`Formulation`](Papers/arxiv_2105_01303/Formulation.lean) | §§2.1–2.3 (`formulation.tex`) | Local/global truncation errors, physical-horizon convergence (`max_{m ≤ ⌊T/h⌋} E_{h,m}`), ERK quadrature derivation, population risk optimality & Fubini splitting |

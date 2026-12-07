@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Richárd Grünwald, Zsolt Páles, "Local and
-   global comparison of generalized Bajraktarević means", arXiv:2112.11871 (v1),
+   global comparison of generalized Bajraktarević means", arXiv:2112.11871 (v2),
    https://arxiv.org/abs/2112.11871. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 This module formalizes the same-generator characterization (`f = g`) of global and local comparison
 for `n`-variable generalized Bajraktarević means (`2 ≤ n`) from Richárd Grünwald and Zsolt Páles,
-*"Local and global comparison of generalized Bajraktarević means"* (`arXiv:2112.11871v1`,
+*"Local and global comparison of generalized Bajraktarević means"* (`arXiv:2112.11871v2`,
 Section 3, Theorem 4), under standard Lean axioms, generalizing `C²` regularity on `f` to
 `DifferentiableOn ℝ f I` with nonvanishing derivative:
 
@@ -44,12 +44,12 @@ Section 3, Theorem 4), under standard Lean axioms, generalizing `C²` regularity
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2112.11871v1`, Section 3):
+* `main.tex` (`arXiv:2112.11871v2`, Section 3):
   * `\Thm{4}`: `thm4_tfae`, `thm4_unconditional`, `thm4_*`, `thm4_n_eq_one_counterexample`.
 
 ## Formalization Notes
 
-* **Omitted `2 ≤ n` arity hypothesis in `\Thm{4}` (`arXiv:2112.11871v1`, Section 3)**:
+* **Omitted `2 ≤ n` arity hypothesis in `\Thm{4}` (`arXiv:2112.11871v2`, Section 3)**:
   When `n = 1`, every generalized Bajraktarević mean collapses to the projection
   `A_{f,p}(x₁) = x₁` (`Real.bajraktarevicMean_finOne`), so global and local comparison hold
   unconditionally, whereas necessity of weight-ratio equality and monotonicity of `q₀ / p₀` fails

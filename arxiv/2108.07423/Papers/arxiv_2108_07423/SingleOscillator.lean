@@ -48,7 +48,7 @@ DOI `10.1137/20m1357755`):
    `singleOsc_fderiv_fast_at_critical`, `singleOsc_fullJacobian_eigenvectors`,
    `singleOsc_not_normallyHyperbolic_of_F_eq_zero`, `singleOsc_isNormallyHyperbolicFast`,
    `singleOsc_isAttractingSlowFastCritical`, and `singleOsc_isRepellingSlowFastCritical`.
-4. **Persisting slow manifolds, infinite family, relative position, & erratum counterexample**:
+4. **Persisting slow manifolds, infinite family, relative position, & slow-flow counterexample**:
    `singleOsc_slowManifold_theorem` (via `Dynamics.fenichel_slowManifold_persistence`),
    `singleOsc_exists_infinitely_many_slowManifolds` (uniform-$\epsilon_1$ pairwise-disjoint
    family via $2\pi\mathbb{Z}$ translation symmetry in $\Omega$),
@@ -67,9 +67,9 @@ from `PaperLib.Dynamics.SingularPerturbation.Persistence`) are proved under stan
 ## Source correspondence
 
 * `pooloscill.tex` (`arXiv:2108.07423v1`):
-  - `eq:adapt_phase1`–`eq:phase2`, line 205: `phaseOscField`, `phaseOscFast`, `phaseOscSlow`,
+  - Eqs. (5)–(8), line 205: `phaseOscField`, `phaseOscFast`, `phaseOscSlow`,
     `phaseOsc_not_isNormallyHyperbolicFast`.
-  - `eq:slow_dyn1`–`eq:fast_dyn3`: `singleOscFast`, `singleOscSlow`,
+  - Eqs. (10)–(15): `singleOscFast`, `singleOscSlow`,
     `hasDerivAt_phaseOscField_iff_singleOsc`, `hasDerivAt_singleOsc_slow_iff_fast`.
   - Section 2.1, lines 241–267: `singleOscCriticalGraph`, `singleOscFirstOrder`,
     `singleOscFast_eq_zero_iff`, `singleOsc_fderiv_fast_at_critical`,
@@ -84,7 +84,7 @@ from `PaperLib.Dynamics.SingularPerturbation.Persistence`) are proved under stan
   - Section 2.2, lines 313–334: `singleOsc_fastLayer_heteroclinic`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2108_07423
 
@@ -163,7 +163,7 @@ section OriginalPhaseOscillator
 
 /-- Vector field of the adaptive frequency phase oscillator
 $\dot\phi = \lambda\omega - K\sin(\phi)F(t)$, $\dot\omega = -K\sin(\phi)F(t)$. -/
-noncomputable def phaseOscField (F : ℝ → ℝ) (lam K : ℝ) (t : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
+@[expose] noncomputable def phaseOscField (F : ℝ → ℝ) (lam K : ℝ) (t : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
   (lam * p.2 - K * Real.sin p.1 * F t, -K * Real.sin p.1 * F t)
 
 /-- Definitional equality for `phaseOscField`. -/
@@ -179,7 +179,7 @@ lemma phaseOscField_apply (F : ℝ → ℝ) (lam K t φ ω : ℝ) :
 
 /-- Fast vector field in the original coordinates $(\phi, \omega, \theta)$ with
 $K = \epsilon^{-1}$. -/
-noncomputable def phaseOscFast (F : ℝ → ℝ) (lam : ℝ) : (ℝ × ℝ) → ℝ → ℝ → (ℝ × ℝ) :=
+@[expose] noncomputable def phaseOscFast (F : ℝ → ℝ) (lam : ℝ) : (ℝ × ℝ) → ℝ → ℝ → (ℝ × ℝ) :=
   fun p θ ε ↦ (ε * lam * p.2 - Real.sin p.1 * F θ, -Real.sin p.1 * F θ)
 
 /-- Definitional equality for `phaseOscFast`. -/
@@ -194,7 +194,7 @@ lemma phaseOscFast_apply (F : ℝ → ℝ) (lam φ ω θ ε : ℝ) :
       (ε * lam * ω - Real.sin φ * F θ, -Real.sin φ * F θ) := rfl
 
 /-- Slow vector field $\dot\theta = 1$ in the autonomous original phase-oscillator system. -/
-def phaseOscSlow : (ℝ × ℝ) → ℝ → ℝ → ℝ := fun _ _ _ ↦ 1
+@[expose] def phaseOscSlow : (ℝ × ℝ) → ℝ → ℝ → ℝ := fun _ _ _ ↦ 1
 
 /-- Definitional equality for `phaseOscSlow`. -/
 lemma phaseOscSlow_def : phaseOscSlow = fun _ _ _ ↦ (1 : ℝ) := rfl
@@ -248,7 +248,7 @@ section CoordinateChange
 
 /-- Fast vector field $f(\omega, (\Omega, \theta), \epsilon) = -\sin(\Omega + \omega) F(\theta)$
 in the transformed coordinates $(\omega, (\Omega, \theta)) \in \mathbb{R} \times \mathbb{R}^2$. -/
-noncomputable def singleOscFast (F : ℝ → ℝ) : ℝ → (ℝ × ℝ) → ℝ → ℝ :=
+@[expose] noncomputable def singleOscFast (F : ℝ → ℝ) : ℝ → (ℝ × ℝ) → ℝ → ℝ :=
   fun ω y _ ↦ -Real.sin (y.1 + ω) * F y.2
 
 /-- Definitional equality for `singleOscFast`. -/
@@ -262,7 +262,7 @@ lemma singleOscFast_apply (F : ℝ → ℝ) (ω Ω θ ε : ℝ) :
 
 /-- Slow vector field $g(\omega, (\Omega, \theta), \epsilon) = (\lambda\omega, 1)$
 in the transformed coordinates $(\omega, (\Omega, \theta)) \in \mathbb{R} \times \mathbb{R}^2$. -/
-def singleOscSlow (lam : ℝ) : ℝ → (ℝ × ℝ) → ℝ → (ℝ × ℝ) := fun ω _ _ ↦ (lam * ω, 1)
+@[expose] def singleOscSlow (lam : ℝ) : ℝ → (ℝ × ℝ) → ℝ → (ℝ × ℝ) := fun ω _ _ ↦ (lam * ω, 1)
 
 /-- Definitional equality for `singleOscSlow`. -/
 lemma singleOscSlow_def (lam : ℝ) : singleOscSlow lam = fun ω _ _ ↦ (lam * ω, 1) := rfl
@@ -324,7 +324,8 @@ end CoordinateChange
 section CriticalManifolds
 
 /-- The $k$-th critical manifold graph $\omega = k\pi - \Omega$ over $y = (\Omega, \theta)$. -/
-noncomputable def singleOscCriticalGraph (k : ℤ) (y : ℝ × ℝ) : ℝ := k * Real.pi - y.1
+@[expose] noncomputable def singleOscCriticalGraph (k : ℤ) (y : ℝ × ℝ) : ℝ :=
+  k * Real.pi - y.1
 
 /-- Definitional equality for `singleOscCriticalGraph`. -/
 lemma singleOscCriticalGraph_def (k : ℤ) :
@@ -337,7 +338,7 @@ lemma singleOscCriticalGraph_apply (k : ℤ) (Ω θ : ℝ) :
 
 /-- First-order $\epsilon$-correction
 $h_1(\Omega, \theta) = (k\pi - \Omega) \frac{(-1)^k \lambda}{F(\theta)}$. -/
-noncomputable def singleOscFirstOrder (F : ℝ → ℝ) (lam : ℝ) (k : ℤ) (y : ℝ × ℝ) : ℝ :=
+@[expose] noncomputable def singleOscFirstOrder (F : ℝ → ℝ) (lam : ℝ) (k : ℤ) (y : ℝ × ℝ) : ℝ :=
   (k * Real.pi - y.1) * ((-1 : ℝ) ^ k * lam / F y.2)
 
 /-- Definitional equality for `singleOscFirstOrder`. -/

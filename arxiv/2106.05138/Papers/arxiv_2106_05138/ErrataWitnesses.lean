@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hanna Okrasińska-Płociniczak, Łukasz
    Płociniczak, "Second order scheme for self-similar solutions of a time-fractional porous
-   medium equation on the half-line", arXiv:2106.05138v1, https://arxiv.org/abs/2106.05138, DOI:
+   medium equation on the half-line", arXiv:2106.05138v2, https://arxiv.org/abs/2106.05138, DOI:
    https://doi.org/10.1016/j.amc.2022.127033. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -18,10 +18,10 @@ public import Papers.arxiv_2106_05138.SelfSimilarPde
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
-# Source Discrepancy Witnesses for `arXiv:2106.05138v1`
+# Source Discrepancy Witnesses for `arXiv:2106.05138v2`
 
 Formalizes concrete mathematical witnesses on genuine carriers satisfying all standing assumptions
-for the source statement discrepancies in `main3.tex` (`arXiv:2106.05138v1`, Sections 3–4):
+for the source statement discrepancies in `main3.tex` (`arXiv:2106.05138v2`, Sections 3–4):
 
 * `Papers.arxiv_2106_05138.not_literal_volterraEqV_linear_lhs`: on $K \equiv 1$,
   $\gamma = 0$, $m = 1$, $v \equiv 1/2$ is a solution of `IsPeeledVolterraSolOn`, yet the linear-LHS
@@ -56,7 +56,7 @@ for the source statement discrepancies in `main3.tex` (`arXiv:2106.05138v1`, Sec
 
 ## Source correspondence
 
-`arXiv:2106.05138v1` (`main3.tex`): `\label{eqn:VolterraEqV}` (line 323),
+`arXiv:2106.05138v2` (`main3.tex`): `\label{eqn:VolterraEqV}` (line 323),
 `\label{eqn:RectangleSimplest}` (lines 363, 367), `\label{eqn:WeightsEven}` (lines 424–432),
 `\label{eqn:WeightsOdd}` (lines 451–460), `\label{lem:GB}` (line 536), `\label{lem:BoundV}`
 (lines 608–617), Section 4.2 (line 740), Section 4.3 (line 853).

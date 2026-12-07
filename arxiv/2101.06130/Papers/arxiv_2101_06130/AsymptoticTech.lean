@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Asymptotic Threshold Theorem for Exponential Sums
 
-This module formalizes Theorem 6 (`\label{th:5.1}`) in Section 5.1 of `arXiv:2101.06130v1`,
+This module formalizes Theorem 6 (`\label{th:5.1}`) in Section 5.1 of `arXiv:2101.06130v2`,
 establishing the asymptotic expansion $M(n) = C \log n + c + o(1)$ and integer threshold formula
 $N(n) = \lfloor M(n) \rfloor + 1$ for finite exponential sum equations
 $\sum_i q_{i,n} r_{i,n}^M = 1$, together with base-2 logarithmic specializations, active-subset
@@ -58,7 +58,7 @@ restrictions for vanishing terms, and $o(1 / \log n)$ error transfer lemmas.
 
 ## Source correspondence
 
-Corresponds to `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.tex`):
+Corresponds to `arXiv:2101.06130v2` (`Group-testing-revision-submission-second.tex`):
 - Section 5.1 (`\label{sec:5.1}`), Theorem 6 (`\label{th:5.1}`, `\label{eq:q}`, `\label{eq:51a}`,
   `\label{eq:C}`, `\label{eq:51d}`) — `leadingExpC`, `maximizerSet`, `thresholdSum`,
   `limitConst`, `thresholdReal`, `thresholdNat`, `thresholdNat_eq_of_one_le_sum`,

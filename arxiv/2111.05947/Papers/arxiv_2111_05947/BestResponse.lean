@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Photios A. Stavrou, Serkan Sarıtaş, Mikael
-   Skoglund, "Privacy signaling games with binary alphabets", arXiv:2111.05947 (v1),
+   Skoglund, "Privacy signaling games with binary alphabets", arXiv:2111.05947 (v2),
    https://arxiv.org/abs/2111.05947. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import TauCeti.Probability.ProbabilityMassFunction.Finite
 # Best-Response Characterization for Encoder and Decoders
 
 Formalizes the encoder and decoder best-response characterizations of Stavrou, Sarıtaş, and
-Skoglund (`arXiv:2111.05947v1`) under standard Lean axioms, together with the follower
+Skoglund (`arXiv:2111.05947v2`) under standard Lean axioms, together with the follower
 best-response payoff invariance theorem establishing equivalence between policy-map Stackelberg
 equilibria and tie-independent strong Stackelberg equilibria for symmetric encoders.
 
@@ -53,10 +53,10 @@ equilibria and tie-independent strong Stackelberg equilibria for symmetric encod
 
 ## Source correspondence
 
-- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v1`), Section III:
+- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v2`), Section III:
   Lemma 3.2 (``) and Lemma 3.3
   (``, Table I ``).
-- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v1`), Appendix B
+- `ecc2022_ps_arxivVersion.tex` (`arXiv:2111.05947v2`), Appendix B
   (``) and Appendix C
   (``, lines 588–631).
 

@@ -26,7 +26,7 @@ import Mathlib.Data.Finset.Powerset
 # Hypergeometric Extreme States and Convex Decomposition on Finite Free Boolean Algebras
 
 This module formalizes Section 3.2, Part 1 (`L3987–4130`) of Daniele Mundici's *"De Finetti for
-mathematics undergraduates"* (`arXiv:2107.00250v1`) under standard Lean axioms: the compact
+mathematics undergraduates"* (`arXiv:2107.00250v2`) under standard Lean axioms: the compact
 convex exchangeable state space `exchangeableFinStateSpace N`, binomial miniterm counts and
 hypergeometric states `hypergeomState N K hK`, identification of extreme points
 `extremePoints_exchangeableFinStateSpace` and Minkowski–Carathéodory decomposition
@@ -49,7 +49,7 @@ hypergeometric states `hypergeomState N K hK`, identification of extreme points
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2107.00250v1`):
+- `main.tex` (`arXiv:2107.00250v2`):
   - `main.tex` L3988–4072, ``: `exchangeableFinStateSpace`, `hypergeomState`,
     `extremePoints_exchangeableFinStateSpace`, `exists_weights_eq_sum_hypergeomState`.
   - `main.tex` L4074–4129, ``: `hypergeomState_embedLe_mintermFin`,

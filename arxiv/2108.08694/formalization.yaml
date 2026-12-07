@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2108.08694"
     source_category: "arxiv"
     arxiv: "2108.08694"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     submitted_date: "2021-08-19"
     updated_date: "2022-08-02"
     venue: "arXiv hep-th (2021)"

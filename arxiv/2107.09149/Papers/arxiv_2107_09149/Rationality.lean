@@ -37,7 +37,7 @@ multivariate rational function field `FractionRing (MvPolynomial (Fin (k + 1)) K
 
 ## Source correspondence
 
-Source file: `main_v3.tex` (`arXiv:2107.09149v3`):
+Source file: `main_v3.tex` (`arXiv:2107.09149v1`):
 - Section 2, `\label{T:main1}` and `\label{Eq:main_recursion}` (p. 3, lines 244–250):
   `genSeries_recursion_commRing`, `genSeries_recursion`, `genRatFunc`, `genRatFunc_recursion`.
 - Section 4, `\label{P:denominator}` (p. 9, lines 612–624): `genDenPoly`, `genNumPoly`,

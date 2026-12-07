@@ -36,7 +36,7 @@ canonical `Fin p → Matrix α β R` slice carriers via `Matrix.blockCirculant` 
 
 ## Source correspondence
 
-Read against `TProd_Major_Ind_v3.tex` (`arXiv:2109.10880v1`):
+Read against `TProd_Major_Ind_v3.tex` (`arXiv:2109.10880v2`):
 
 * `\label{eq:I_mmp def}`, `\label{eq:inverse tensor def}`: `tProd`, `tIdentity`, `tTranspose`,
   `tConjTranspose`, `IsSymmetric`, `IsHermitian`, `IsUnitary`, `IsOrthogonal`, `IsFDiagonal`.

@@ -58,7 +58,7 @@ spaces* (`arXiv:2101.07199`):
 
 ## Source correspondence
 
-- `main.tex` (arXiv:2101.07199v1):
+- `main.tex` (arXiv:2101.07199v3):
   - Section 2, Corollary 3, lines 358–375.
   - Section 2, Remark 4, lines 378–388.
   - Section 2, Remark 6, lines 422–444.

@@ -23,7 +23,7 @@ Formalization of the experimental machine-degradation models (`Q1`–`Q4`), cost
 (`C1`–`C3`), benchmark asset networks (`M1-Q1` through `M6-Q2Q3Q4-C`), the shifted negative binomial
 law of residual lifetime $T_m^{\mathrm{f}}$, and the full-observability collapse ($\mathbf{L}_0 =
 \mathbf{L}_3$) of three-state `Q1` networks vs. strict phase censoring on `Q2`–`Q4` from da Costa et
-al. (`arXiv:2105.15119v1`), proved under standard Lean axioms.
+al. (`arXiv:2105.15119v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -51,7 +51,7 @@ al. (`arXiv:2105.15119v1`), proved under standard Lean axioms.
 
 ## Source correspondence
 
-In `numresults.tex` (`arXiv:2105.15119v1`):
+In `numresults.tex` (`arXiv:2105.15119v2`):
 
 - ``, `` (``, ``):
   `degradationMatrix`, `matrixQ1`, `matrixQ2`, `matrixQ3`, `matrixQ4`, `assetQ1`, `assetQ2`,
@@ -68,7 +68,7 @@ In `numresults.tex` (`arXiv:2105.15119v1`):
 
 ## Formalization Notes
 
-In `numresults.tex` (`arXiv:2105.15119v1`, dated 2021-05-31):
+In `numresults.tex` (`arXiv:2105.15119v2`, dated 2021-05-31):
 
 1. In Section 6.1 (line 6), for 1-based state indices $x_m^{\mathrm{h}} = 1$,
    $x_m^{\mathrm{a}} = 2$, and failed state $x_m^{\mathrm{f}}$, the residual lifetime display writes

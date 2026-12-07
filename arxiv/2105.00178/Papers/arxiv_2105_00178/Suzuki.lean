@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sven Puchinger, Johan Rosenkilde, Grigory
-   Solomatov, "Improved Power Decoding of Algebraic Geometry Codes", arXiv:2105.00178 (v1),
+   Solomatov, "Improved Power Decoding of Algebraic Geometry Codes", arXiv:2105.00178 (v2),
    https://arxiv.org/abs/2105.00178. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -54,7 +54,7 @@ import TauCeti.RingTheory.Valuation.PowSubPow
 Existence, irreducibility, genus `g = q₀ * (q - 1)`, rational place count `q ^ 2 + 1` over `𝔽_q`,
 rational place count `25` for `S_1` (`q₀ = 1`, `q = 2`) over `𝔽_{16}`, and strict inequality
 `q ^ 2 + 1 < Nat.card {P // P.degree = 1}` over `𝔽_{q^4}` for `q = 2 * q₀ ^ 2 > 2`
-(`arXiv:2105.00178v1`, Section 6), proved under standard Lean axioms.
+(`arXiv:2105.00178v2`, Section 6), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -73,7 +73,7 @@ rational place count `25` for `S_1` (`q₀ = 1`, `q = 2`) over `𝔽_{16}`, and 
 
 ## Source correspondence
 
-- `power-decoding-ag.tex` (`arXiv:2105.00178v1`, Section 6,
+- `power-decoding-ag.tex` (`arXiv:2105.00178v2`, Section 6,
   Suzuki function field bullet and Table 1 Rows 5–8): `IsSuzukiCoordinates`, `SuzukiFunctionField`,
   `suzuki_genus_eq`, `suzuki_natCard_degree_one_places`,
   `suzuki_q_eq_two_over_gf16_natCard_degree_one_places`,
@@ -86,7 +86,7 @@ rational place count `25` for `S_1` (`q₀ = 1`, `q = 2`) over `𝔽_{16}`, and 
   (see `README.md#formalization-notes`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_00178
 
@@ -447,7 +447,7 @@ theorem irreducible_suzukiPoly (K : Type*) [Field K] [CharP K 2]
 
 /-- The Suzuki function field `S_q` over `K`, defined as
 `AdjoinRoot (Y ^ q + Y - X ^ q₀ * (X ^ q + X))` over `RatFunc K` where `q = 2 * q₀ ^ 2`. -/
-def SuzukiFunctionField (K : Type*) [Field K] (q₀ : ℕ) : Type _ :=
+@[expose] def SuzukiFunctionField (K : Type*) [Field K] (q₀ : ℕ) : Type _ :=
   AdjoinRoot (suzukiPoly K q₀)
 
 /-- Canonical `CommRing` structure on `SuzukiFunctionField K q₀`. -/

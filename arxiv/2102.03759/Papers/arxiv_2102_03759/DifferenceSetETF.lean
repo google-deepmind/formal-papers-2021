@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Royee Yosibash and Ram Zamir,
-"Frame Codes For Distributed Coded Computation", arXiv:2102.03759 (v1),
+"Frame Codes For Distributed Coded Computation", arXiv:2102.03759 (v2),
 https://arxiv.org/abs/2102.03759. Original paper copyright (c) 2021 the author(s),
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -18,7 +18,7 @@ public import Papers.arxiv_2102_03759.PolynomialCodes
 # Cyclic Difference Sets and Harmonic Equiangular Tight Frame Polynomial Codes
 
 This module formalizes Section V-D and Section V-E (Definition 4 and Lemma 1) of Royee Yosibash
-and Ram Zamir, *Frame Codes For Distributed Coded Computation* (`arXiv:2102.03759v1`), on
+and Ram Zamir, *Frame Codes For Distributed Coded Computation* (`arXiv:2102.03759v2`), on
 canonical `PaperLib` carriers (`Finset.IsDifferenceSet`, `Matrix.IsTightFrameMatrix`,
 `Matrix.IsETF`, `FiniteFrame.IsUnitNorm`, `FiniteFrame.IsTight`, `FiniteFrame.IsETF`, and
 `FiniteFrame.welchBound`) under standard Lean axioms.

@@ -29,7 +29,7 @@ import TauCeti.InformationTheory.KullbackLeibler.Finite
 Formalizes Section 2.4, Algorithm 1 (``), Eq. (``),
 Appendix D, and Appendix E (`` and repaired Proposition ``)
 of Guo et al., "Tight Mutual Information Estimation With Contrastive Fenchel-Legendre
-Optimization" (`arXiv:2107.01131v1`), under standard Lean axioms only.
+Optimization" (`arXiv:2107.01131v3`), under standard Lean axioms only.
 
 ## Main declarations
 

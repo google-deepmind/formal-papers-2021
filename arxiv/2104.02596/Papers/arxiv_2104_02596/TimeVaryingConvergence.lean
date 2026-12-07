@@ -24,7 +24,7 @@ Lean under standard Lean axioms.
 
 ## Source correspondence
 
-From `arxiv.tex` (`arXiv:2104.02596v1`), Sections 3.1 and 4.3:
+From `arxiv.tex` (`arXiv:2104.02596v5`), Sections 3.1 and 4.3:
 * Lemma 5 (`\label{lemma5}`, L1186–1221): `tvInitMaxS`,
   `tvAccGT_nonstrong_init_consensus_bound_of_isTimeVaryingConsensusTriple`,
   `tvAccGT_nonstrong_init_consensus_bound`.

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Onur Günlü, Ueli Maurer, João Ribeiro,
-   "Effects of Quantization on the Multiple-Round Secret-Key Capacity", arXiv:2105.01350 (v1),
+   "Effects of Quantization on the Multiple-Round Secret-Key Capacity", arXiv:2105.01350 (v3),
    https://arxiv.org/abs/2105.01350. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Papers.arxiv_2105_01350.SatelliteModel
 This module defines the `ℓ`-round interactive secret-key (SK) agreement protocol structure
 `SKProtocol`, its joint sample space `ProtocolSpace` and product probability measure
 `protocolMeasure`, and the round-by-round public transcripts and final secret keys for
-Günlü, Maurer, and Ribeiro (`arXiv:2105.01350v1`, Section II, Fig. 1 and Definition 1).
+Günlü, Maurer, and Ribeiro (`arXiv:2105.01350v3`, Section II, Fig. 1 and Definition 1).
 
 ## Main declarations
 
@@ -33,7 +33,7 @@ Günlü, Maurer, and Ribeiro (`arXiv:2105.01350v1`, Section II, Fig. 1 and Defin
 
 ## Source correspondence
 
-- `arXiv:2105.01350v1`, Section II (lines 278, 358–369, Fig. 1 ``,
+- `arXiv:2105.01350v3`, Section II (lines 278, 358–369, Fig. 1 ``,
   Definition 1 ``).
 
 ## Formalization Notes

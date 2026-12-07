@@ -35,25 +35,25 @@ Communications via Delay Adjustable Metasurface* (`arXiv:2110.09291v1`).
   into `Fin (L₁ + L₂ - 1) → ℂ`, plus commutativity `linearConv_comm` and associativity
   `linearConv_assoc`.
 - `damFilter`: impulse response `w_{k,m} = [0_{1×τ̄}, φ]ᵀ` of a delay-adjustable metasurface (DAM)
-  element `(94)`, and `linearConv_damFilter` showing `h * w` shifts `h` by `τ` and scales by `φ`.
+  element `(3)`, and `linearConv_damFilter` showing `h * w` shifts `h` by `τ` and scales by `φ`.
 - `zeroPad`, `cyclicShiftMatrix`: zero-padded CIR `h_{k,m}` and cyclic delay permutation matrix
-  `S_{k,m}` `(97)–(98)` via `Matrix.circulant`, with unitarity and shift identities.
+  `S_{k,m}` `(4)` (`line 98`) via `Matrix.circulant`, with unitarity and shift identities.
 - `dftMatrix`: the `N × N` DFT matrix `(Matrix.unnormalizedDftMatrix N)ᴴ` whose `(n, l)` entry is
-  `exp (-2πi n l / N)`, matching `f_nᴴ` in `(110)`–`(112)` and `Fig. 2`, together with the scaled
+  `exp (-2πi n l / N)`, matching `f_nᴴ` in `(7)`–`(8)` and `Fig. 2`, together with the scaled
   Parseval identity `sum_norm_sq_dftMatrix_mulVec`.
 - `compositeElementCIR`, `risCompositeCIR`, `compositeCIR`, `shiftedChannelMatrix`: individual and
-  superimposed channel impulse responses `g_k` and `g̃` `(97)–(99)`, plus Kronecker-product matrix
+  superimposed channel impulse responses `g_k` and `g̃` `(4)`–`(5)`, plus Kronecker-product matrix
   equivalence `risCompositeCIR_eq_blockShift_kronecker` and
   `compositeCIR_eq_shiftedChannelMatrix_mulVec`.
-- `subcarrierCFR`, `achievableRate`: channel frequency response `d_n` `(110)` and OFDM achievable
-  rate `R(p, φ, τ̄)` `(112)`.
+- `subcarrierCFR`, `achievableRate`: channel frequency response `d_n` `(7)` and OFDM achievable
+  rate `R(p, φ, τ̄)` `(8)`.
 - `PowerFeasible`, `ReflectionFeasible`, `DelayFeasible`, `ProblemP1Feasible`, `problemP1Obj`:
-  feasibility constraints `(13b)–(13f)` and objective `(13a)` of joint optimization problem `(P1)`.
+  feasibility constraints `(9b)`–`(9f)` and objective `(9a)` of joint optimization problem `(P1)`.
 
 ## Source correspondence
 
-- `bare_jrnl_comsoc.tex` Section II: equations `(90)`–`(112)`.
-- `bare_jrnl_comsoc.tex` Section III: problem `(P1)` `(119)`–`(125)`.
+- `bare_jrnl_comsoc.tex` Section II: lines 86–115, equations `(1)`–`(8)`.
+- `bare_jrnl_comsoc.tex` Section III: lines 116–126, problem `(P1)` equations `(9a)`–`(9f)`.
 
 ## Formalization Notes
 
@@ -61,7 +61,7 @@ None in the system model equations once zero-padding requires `L_k ≤ N` and cy
 `τ̄_{k,m} ≤ N` (which holds whenever `N_CP ≤ N` and `L_k + τ̄_{k,m} ≤ N_CP`).
 -/
 
-@[expose] public section
+public section
 
 open scoped BigOperators Matrix ComplexConjugate Kronecker
 
@@ -80,13 +80,13 @@ noncomputable def linearConv {L₁ L₂ : ℕ} (u : Fin L₁ → ℂ) (v : Fin L
 theorem linearConv_def {L₁ L₂ : ℕ} (u : Fin L₁ → ℂ) (v : Fin L₂ → ℂ) :
     linearConv u v =
       fun l : Fin (L₁ + L₂ - 1) ↦ ∑ i : Fin L₁, ∑ j : Fin L₂,
-        if (i : ℕ) + (j : ℕ) = (l : ℕ) then u i * v j else 0 :=
+        if (i : ℕ) + (j : ℕ) = (l : ℕ) then u i * v j else 0 := by
   rfl
 
 @[simp, grind =]
 theorem linearConv_apply {L₁ L₂ : ℕ} (u : Fin L₁ → ℂ) (v : Fin L₂ → ℂ) (l : Fin (L₁ + L₂ - 1)) :
     linearConv u v l =
-      ∑ i : Fin L₁, ∑ j : Fin L₂, if (i : ℕ) + (j : ℕ) = (l : ℕ) then u i * v j else 0 :=
+      ∑ i : Fin L₁, ∑ j : Fin L₂, if (i : ℕ) + (j : ℕ) = (l : ℕ) then u i * v j else 0 := by
   rfl
 
 /-- Commutativity of discrete linear convolution up to length cast `(L₁ + L₂ - 1 = L₂ + L₁ - 1)`:
@@ -209,17 +209,17 @@ theorem linearConv_assoc {L₁ L₂ L₃ : ℕ} (h₁ : 0 < L₁) (h₂ : 0 < L�
 
 /-- Impulse response vector `w = [0_{1×τ̄}, φ]ᵀ` of length `τ̄ + 1` modeling a delay-adjustable
 metasurface element with delay `τ̄` and reflection coefficient `φ` (`bare_jrnl_comsoc.tex`
-eq. `(94)`). -/
+eq. `(3)`). -/
 def damFilter (τ : ℕ) (φ : ℂ) : Fin (τ + 1) → ℂ :=
   fun i ↦ if (i : ℕ) = τ then φ else 0
 
 theorem damFilter_def (τ : ℕ) (φ : ℂ) :
-    damFilter τ φ = fun i : Fin (τ + 1) ↦ if (i : ℕ) = τ then φ else 0 :=
+    damFilter τ φ = fun i : Fin (τ + 1) ↦ if (i : ℕ) = τ then φ else 0 := by
   rfl
 
 @[simp, grind =]
 theorem damFilter_apply (τ : ℕ) (φ : ℂ) (i : Fin (τ + 1)) :
-    damFilter τ φ i = if (i : ℕ) = τ then φ else 0 :=
+    damFilter τ φ i = if (i : ℕ) = τ then φ else 0 := by
   rfl
 
 /-- Convolving a signal `h` of length `L` with `damFilter τ φ` shifts `h` by `τ` taps and
@@ -267,16 +267,16 @@ section ChannelsAndTransforms
 
 /-- Zero-pad a length-`L` vector to length `N` (putting `0` at indices `≥ L`). When `L ≤ N`,
 this matches `h_{k,m} = [(u_{k,m} * v_{k,m})ᵀ, 0_{1×(N - L_k)}]ᵀ`. -/
-def zeroPad {L N : ℕ} (v : Fin L → ℂ) : Fin N → ℂ :=
+@[expose] def zeroPad {L N : ℕ} (v : Fin L → ℂ) : Fin N → ℂ :=
   fun i ↦ if h : (i : ℕ) < L then v ⟨i.1, h⟩ else 0
 
 theorem zeroPad_def {L N : ℕ} (v : Fin L → ℂ) :
-    zeroPad v = fun i : Fin N ↦ if h : (i : ℕ) < L then v ⟨i.1, h⟩ else 0 :=
+    zeroPad v = fun i : Fin N ↦ if h : (i : ℕ) < L then v ⟨i.1, h⟩ else 0 := by
   rfl
 
 @[simp, grind =]
 theorem zeroPad_apply {L N : ℕ} (v : Fin L → ℂ) (i : Fin N) :
-    zeroPad v i = if h : (i : ℕ) < L then v ⟨i.1, h⟩ else 0 :=
+    zeroPad v i = if h : (i : ℕ) < L then v ⟨i.1, h⟩ else 0 := by
   rfl
 
 theorem zeroPad_apply_lt {L N : ℕ} (v : Fin L → ℂ) {i : Fin N} (hi : (i : ℕ) < L) :
@@ -288,18 +288,18 @@ theorem zeroPad_apply_ge {L N : ℕ} (v : Fin L → ℂ) {i : Fin N} (hi : L ≤
   simp [zeroPad_apply, Nat.not_lt_of_ge hi]
 
 /-- Cyclic delay matrix `S(N, τ) : Matrix (Fin N) (Fin N) ℂ` representing cyclic shift by `τ`
-samples `(S v) i = v (i - τ)` (`bare_jrnl_comsoc.tex` eq. `(98)`). Defined via `Matrix.circulant`
-on the `τ`-th standard basis vector. -/
+samples `(S v) i = v (i - τ)` (`bare_jrnl_comsoc.tex` line 98, eq. `(4)`). Defined via
+`Matrix.circulant` on the `τ`-th standard basis vector. -/
 noncomputable def cyclicShiftMatrix (N τ : ℕ) : Matrix (Fin N) (Fin N) ℂ :=
   Matrix.circulant (fun i : Fin N ↦ if (i : ℕ) = τ % N then (1 : ℂ) else 0)
 
 theorem cyclicShiftMatrix_def (N τ : ℕ) :
     cyclicShiftMatrix N τ =
-      Matrix.circulant (fun i : Fin N ↦ if (i : ℕ) = τ % N then (1 : ℂ) else 0) :=
+      Matrix.circulant (fun i : Fin N ↦ if (i : ℕ) = τ % N then (1 : ℂ) else 0) := by
   rfl
 
 theorem cyclicShiftMatrix_apply (N τ : ℕ) (i j : Fin N) :
-    cyclicShiftMatrix N τ i j = if ((i - j : Fin N) : ℕ) = τ % N then 1 else 0 :=
+    cyclicShiftMatrix N τ i j = if ((i - j : Fin N) : ℕ) = τ % N then 1 else 0 := by
   rfl
 
 /-- Applying `cyclicShiftMatrix N τ` to a vector `v : Fin N → ℂ` shifts indices by `-τ`
@@ -409,12 +409,12 @@ theorem sum_norm_sq_cyclicShiftMatrix_mulVec {N : ℕ} [NeZero N] (τ : ℕ) (v 
 
 /-- The `N × N` DFT matrix `F` whose `n`-th row `(F n l)` is `exp (-2πi n l / N)`
 (`(Matrix.unnormalizedDftMatrix N)ᴴ` from `PaperLib.Analysis.Fourier.WeightedRKHS`), matching
-`f_nᴴ` in `bare_jrnl_comsoc.tex` eqs. `(110)–(112)`, `Fig. 2`, and `Lemma 2`. -/
+`f_nᴴ` in `bare_jrnl_comsoc.tex` eqs. `(7)`–`(8)`, `Fig. 2`, and `Lemma 2`. -/
 noncomputable def dftMatrix (N : ℕ) : Matrix (Fin N) (Fin N) ℂ :=
   (Matrix.unnormalizedDftMatrix N)ᴴ
 
 theorem dftMatrix_def (N : ℕ) :
-    dftMatrix N = (Matrix.unnormalizedDftMatrix N)ᴴ :=
+    dftMatrix N = (Matrix.unnormalizedDftMatrix N)ᴴ := by
   rfl
 
 @[simp, grind =]
@@ -483,7 +483,7 @@ end ChannelsAndTransforms
 section SystemModelAndP1
 
 /-- Composite CIR contributed by reflecting element `(k, m)`:
-`φ k m • (cyclicShiftMatrix N (τ k m) *ᵥ zeroPad (h k m))` (`bare_jrnl_comsoc.tex` `(97)`). -/
+`φ k m • (cyclicShiftMatrix N (τ k m) *ᵥ zeroPad (h k m))` (`bare_jrnl_comsoc.tex` eq. `(4)`). -/
 noncomputable def compositeElementCIR {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ)
@@ -495,7 +495,7 @@ theorem compositeElementCIR_def {K M N : ℕ} (L : Fin K → ℕ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ)
     (k : Fin K) (m : Fin M) :
     compositeElementCIR L h φ τ k m =
-      φ k m • (cyclicShiftMatrix N (τ k m) *ᵥ zeroPad (h k m)) :=
+      φ k m • (cyclicShiftMatrix N (τ k m) *ᵥ zeroPad (h k m)) := by
   rfl
 
 @[simp, grind =]
@@ -504,10 +504,10 @@ theorem compositeElementCIR_apply {K M N : ℕ} (L : Fin K → ℕ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ)
     (k : Fin K) (m : Fin M) (i : Fin N) :
     compositeElementCIR L h φ τ k m i =
-      φ k m * (cyclicShiftMatrix N (τ k m) *ᵥ zeroPad (h k m)) i :=
+      φ k m * (cyclicShiftMatrix N (τ k m) *ᵥ zeroPad (h k m)) i := by
   rfl
 
-/-- Composite BS-RIS-UE CIR `g_k` via the `k`-th RIS (`bare_jrnl_comsoc.tex` eq. `(97)`):
+/-- Composite BS-RIS-UE CIR `g_k` via the `k`-th RIS (`bare_jrnl_comsoc.tex` eq. `(4)`):
 `g_k = ∑_{m=1}^M φ_{k,m} S_{k,m} h_{k,m}`. -/
 noncomputable def risCompositeCIR {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
@@ -518,7 +518,7 @@ theorem risCompositeCIR_def {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) (k : Fin K) :
     risCompositeCIR (N := N) L h φ τ k =
-      ∑ m : Fin M, compositeElementCIR (N := N) L h φ τ k m :=
+      ∑ m : Fin M, compositeElementCIR (N := N) L h φ τ k m := by
   rfl
 
 @[simp, grind =]
@@ -529,7 +529,7 @@ theorem risCompositeCIR_apply {K M N : ℕ} (L : Fin K → ℕ)
       ∑ m : Fin M, compositeElementCIR L h φ τ k m i := by
   simp [risCompositeCIR_def]
 
-/-- Matrix form `S_k * Φ_k * vec(H_k)` of `risCompositeCIR` (`bare_jrnl_comsoc.tex` eq. `(97)`),
+/-- Matrix form `S_k * Φ_k * vec(H_k)` of `risCompositeCIR` (`bare_jrnl_comsoc.tex` eq. `(4)`),
 where `Φ_k = diag(φ_k) ⊗ I_N` and `S_k` concatenates `S_{k,m}` horizontally. -/
 theorem risCompositeCIR_eq_blockShift_kronecker {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
@@ -563,7 +563,7 @@ theorem risCompositeCIR_eq_blockShift_kronecker {K M N : ℕ} (L : Fin K → ℕ
   rw [hinner, mul_left_comm]
 
 /-- Total composite CIR `g̃ = ∑_{k=1}^K g_k = ∑_{k,m} φ_{k,m} S_{k,m} h_{k,m}`
-(`bare_jrnl_comsoc.tex` eq. `(99)`). -/
+(`bare_jrnl_comsoc.tex` eq. `(5)`). -/
 noncomputable def compositeCIR {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) : Fin N → ℂ :=
@@ -572,7 +572,7 @@ noncomputable def compositeCIR {K M N : ℕ} (L : Fin K → ℕ)
 theorem compositeCIR_def {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) :
-    compositeCIR (N := N) L h φ τ = ∑ k : Fin K, risCompositeCIR (N := N) L h φ τ k :=
+    compositeCIR (N := N) L h φ τ = ∑ k : Fin K, risCompositeCIR (N := N) L h φ τ k := by
   rfl
 
 @[simp, grind =]
@@ -584,7 +584,7 @@ theorem compositeCIR_apply {K M N : ℕ} (L : Fin K → ℕ)
   simp [compositeCIR_def]
 
 /-- Matrix `T(τ)` whose `(i, (k, m))` entry is `(S_{k,m} h_{k,m})_i` (`bare_jrnl_comsoc.tex`
-Section IV-B, eq. `(20a)`). -/
+Section IV-B, eq. `(16a)`). -/
 noncomputable def shiftedChannelMatrix {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ) (τ : Fin K → Fin M → ℕ) :
     Matrix (Fin N) (Fin K × Fin M) ℂ :=
@@ -593,7 +593,7 @@ noncomputable def shiftedChannelMatrix {K M N : ℕ} (L : Fin K → ℕ)
 theorem shiftedChannelMatrix_def {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ) (τ : Fin K → Fin M → ℕ) :
     shiftedChannelMatrix (N := N) L h τ =
-      Matrix.of fun i km ↦ (cyclicShiftMatrix N (τ km.1 km.2) *ᵥ zeroPad (h km.1 km.2)) i :=
+      Matrix.of fun i km ↦ (cyclicShiftMatrix N (τ km.1 km.2) *ᵥ zeroPad (h km.1 km.2)) i := by
   rfl
 
 @[simp, grind =]
@@ -601,10 +601,10 @@ theorem shiftedChannelMatrix_apply {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ) (τ : Fin K → Fin M → ℕ)
     (i : Fin N) (km : Fin K × Fin M) :
     shiftedChannelMatrix L h τ i km =
-      (cyclicShiftMatrix N (τ km.1 km.2) *ᵥ zeroPad (h km.1 km.2)) i :=
+      (cyclicShiftMatrix N (τ km.1 km.2) *ᵥ zeroPad (h km.1 km.2)) i := by
   rfl
 
-/-- Composite CIR equals `T(τ) *ᵥ φ` (`bare_jrnl_comsoc.tex` `(99)` and `(20a)`). -/
+/-- Composite CIR equals `T(τ) *ᵥ φ` (`bare_jrnl_comsoc.tex` eqs. `(5)` and `(16a)`). -/
 theorem compositeCIR_eq_shiftedChannelMatrix_mulVec {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) :
@@ -616,7 +616,7 @@ theorem compositeCIR_eq_shiftedChannelMatrix_mulVec {K M N : ℕ} (L : Fin K →
   rw [compositeElementCIR_apply, shiftedChannelMatrix_apply, mul_comm]
 
 /-- Channel frequency response (CFR) `d_n = f_nᴴ g̃` on subcarrier `n` (`bare_jrnl_comsoc.tex`
-eq. `(110)`). -/
+eq. `(7)`). -/
 noncomputable def subcarrierCFR {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) : Fin N → ℂ :=
@@ -625,7 +625,7 @@ noncomputable def subcarrierCFR {K M N : ℕ} (L : Fin K → ℕ)
 theorem subcarrierCFR_def {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) :
-    subcarrierCFR L h φ τ = dftMatrix N *ᵥ compositeCIR L h φ τ :=
+    subcarrierCFR L h φ τ = dftMatrix N *ᵥ compositeCIR L h φ τ := by
   rfl
 
 @[simp, grind =]
@@ -633,7 +633,7 @@ theorem subcarrierCFR_apply {K M N : ℕ} (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) (n : Fin N) :
     subcarrierCFR L h φ τ n =
-      ∑ i : Fin N, dftMatrix N n i * compositeCIR L h φ τ i :=
+      ∑ i : Fin N, dftMatrix N n i * compositeCIR L h φ τ i := by
   rfl
 
 /-- Matrix factorization `d = F * T(τ) * φ` of the frequency-domain CFR vector. -/
@@ -645,7 +645,7 @@ theorem subcarrierCFR_eq_dft_mul_shiftedChannelMatrix {K M N : ℕ} (L : Fin K �
         fun km : Fin K × Fin M ↦ φ km.1 km.2 := by
   rw [subcarrierCFR_def, compositeCIR_eq_shiftedChannelMatrix_mulVec, Matrix.mulVec_mulVec]
 
-/-- Achievable OFDM rate `R(p, φ, τ̄)` in bits/s/Hz (`bare_jrnl_comsoc.tex` eq. `(112)`):
+/-- Achievable OFDM rate `R(p, φ, τ̄)` in bits/s/Hz (`bare_jrnl_comsoc.tex` eq. `(8)`):
 `(1 / (N + N_CP)) * ∑ n, log_2 (1 + |d_n|^2 * p_n / (Γ σ^2))`. -/
 noncomputable def achievableRate {K M N : ℕ} (Ncp : ℕ) (Γ σSq : ℝ) (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
@@ -658,10 +658,10 @@ theorem achievableRate_def {K M N : ℕ} (Ncp : ℕ) (Γ σSq : ℝ) (L : Fin K 
     (p : Fin N → ℝ) (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) :
     achievableRate Ncp Γ σSq L h p φ τ =
       ((N + Ncp : ℝ)⁻¹) *
-        ∑ n : Fin N, Real.logb 2 (1 + ‖subcarrierCFR L h φ τ n‖ ^ 2 * p n / (Γ * σSq)) :=
+        ∑ n : Fin N, Real.logb 2 (1 + ‖subcarrierCFR L h φ τ n‖ ^ 2 * p n / (Γ * σSq)) := by
   rfl
 
-/-- Sum-rate objective `(13a)` of problem `(P1)`, omitting the prefactor `1 / (N + N_CP)`. -/
+/-- Sum-rate objective `(9a)` of problem `(P1)`, omitting the prefactor `1 / (N + N_CP)`. -/
 noncomputable def problemP1Obj {K M N : ℕ} (Γ σSq : ℝ) (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (p : Fin N → ℝ) (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) : ℝ :=
@@ -671,14 +671,14 @@ theorem problemP1Obj_def {K M N : ℕ} (Γ σSq : ℝ) (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (p : Fin N → ℝ) (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) :
     problemP1Obj Γ σSq L h p φ τ =
-      ∑ n : Fin N, Real.logb 2 (1 + ‖subcarrierCFR L h φ τ n‖ ^ 2 * p n / (Γ * σSq)) :=
+      ∑ n : Fin N, Real.logb 2 (1 + ‖subcarrierCFR L h φ τ n‖ ^ 2 * p n / (Γ * σSq)) := by
   rfl
 
 theorem achievableRate_eq_inv_mul_problemP1Obj {K M N : ℕ} (Ncp : ℕ) (Γ σSq : ℝ) (L : Fin K → ℕ)
     (h : (k : Fin K) → Fin M → Fin (L k) → ℂ)
     (p : Fin N → ℝ) (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) :
     achievableRate Ncp Γ σSq L h p φ τ =
-      ((N + Ncp : ℝ)⁻¹) * problemP1Obj Γ σSq L h p φ τ :=
+      ((N + Ncp : ℝ)⁻¹) * problemP1Obj Γ σSq L h p φ τ := by
   rfl
 
 /-- Nonnegativity of `achievableRate` under nonnegative power allocations and positive noise/gap
@@ -695,20 +695,20 @@ theorem achievableRate_nonneg {K M N : ℕ} (Ncp : ℕ) {Γ σSq : ℝ}
     div_nonneg (mul_nonneg (sq_nonneg _) (hp n)) (mul_pos hΓ hσ).le
   linarith
 
-/-- Transmit power constraints `(13b)–(13c)`: `0 ≤ p_n` for all `n` and `∑ n, p_n ≤ P`. -/
-def PowerFeasible {N : ℕ} (P : ℝ) (p : Fin N → ℝ) : Prop :=
+/-- Transmit power constraints `(9b)–(9c)`: `0 ≤ p_n` for all `n` and `∑ n, p_n ≤ P`. -/
+@[expose] def PowerFeasible {N : ℕ} (P : ℝ) (p : Fin N → ℝ) : Prop :=
   (∀ n : Fin N, 0 ≤ p n) ∧ ∑ n : Fin N, p n ≤ P
 
-@[simp, grind =]
+@[grind =]
 theorem powerFeasible_iff {N : ℕ} (P : ℝ) (p : Fin N → ℝ) :
     PowerFeasible P p ↔ (∀ n : Fin N, 0 ≤ p n) ∧ ∑ n : Fin N, p n ≤ P :=
   Iff.rfl
 
-/-- Unit-modulus RIS reflection coefficient constraint `(13d)`: `‖φ k m‖ = 1`. -/
-def ReflectionFeasible {K M : ℕ} (φ : Fin K → Fin M → ℂ) : Prop :=
+/-- Unit-modulus RIS reflection coefficient constraint `(9d)`: `‖φ k m‖ = 1`. -/
+@[expose] def ReflectionFeasible {K M : ℕ} (φ : Fin K → Fin M → ℂ) : Prop :=
   ∀ k : Fin K, ∀ m : Fin M, ‖φ k m‖ = 1
 
-@[simp, grind =]
+@[grind =]
 theorem reflectionFeasible_iff {K M : ℕ} (φ : Fin K → Fin M → ℂ) :
     ReflectionFeasible φ ↔ ∀ k : Fin K, ∀ m : Fin M, ‖φ k m‖ = 1 :=
   Iff.rfl
@@ -716,26 +716,27 @@ theorem reflectionFeasible_iff {K M : ℕ} (φ : Fin K → Fin M → ℂ) :
 /-- Effective per-RIS delay upper bound `τ̄'_k = min τ̄_max (N_CP - L_k)` (`bare_jrnl_comsoc.tex`
 line 206). Note that natural-number subtraction `Ncp - L k` agrees with the integer margin
 whenever `L k ≤ Ncp`. -/
-def effectiveDelayBound (τMax Ncp L : ℕ) : ℕ :=
+@[expose] def effectiveDelayBound (τMax Ncp L : ℕ) : ℕ :=
   min τMax (Ncp - L)
 
 @[simp, grind =]
 theorem effectiveDelayBound_apply (τMax Ncp L : ℕ) :
-    effectiveDelayBound τMax Ncp L = min τMax (Ncp - L) :=
+    effectiveDelayBound τMax Ncp L = min τMax (Ncp - L) := by
   rfl
 
-/-- DAM discrete delay constraints `(13e)–(13f)`: `τ k m ≤ τMax` and `L k + τ k m ≤ Ncp`.
+/-- DAM discrete delay constraints `(9e)–(9f)`: `τ k m ≤ τMax` and `L k + τ k m ≤ Ncp`.
 Nonnegativity `0 ≤ τ k m` holds automatically on `ℕ`. -/
-def DelayFeasible {K M : ℕ} (τMax Ncp : ℕ) (L : Fin K → ℕ) (τ : Fin K → Fin M → ℕ) : Prop :=
+@[expose] def DelayFeasible {K M : ℕ} (τMax Ncp : ℕ) (L : Fin K → ℕ) (τ : Fin K → Fin M → ℕ) :
+    Prop :=
   ∀ k : Fin K, ∀ m : Fin M, τ k m ≤ τMax ∧ L k + τ k m ≤ Ncp
 
-@[simp, grind =]
+@[grind =]
 theorem delayFeasible_iff {K M : ℕ} (τMax Ncp : ℕ) (L : Fin K → ℕ) (τ : Fin K → Fin M → ℕ) :
     DelayFeasible τMax Ncp L τ ↔
       ∀ k : Fin K, ∀ m : Fin M, τ k m ≤ τMax ∧ L k + τ k m ≤ Ncp :=
   Iff.rfl
 
-/-- Equivalence between constraints `(13e)–(13f)` and the reduced bound `(23b)`
+/-- Equivalence between constraints `(9e)–(9f)` and the reduced bound `(18b)`
 `τ k m ≤ effectiveDelayBound τMax Ncp (L k)` when `L k ≤ Ncp`. -/
 theorem delayFeasible_iff_le_effectiveDelayBound {K M : ℕ} (τMax Ncp : ℕ)
     {L : Fin K → ℕ} (hL : ∀ k : Fin K, L k ≤ Ncp) (τ : Fin K → Fin M → ℕ) :
@@ -746,12 +747,12 @@ theorem delayFeasible_iff_le_effectiveDelayBound {K M : ℕ} (τMax Ncp : ℕ)
   have hk := hL k
   omega
 
-/-- Combined feasibility predicate `(13b)–(13f)` for problem `(P1)`. -/
-def ProblemP1Feasible {K M N : ℕ} (P : ℝ) (τMax Ncp : ℕ) (L : Fin K → ℕ)
+/-- Combined feasibility predicate `(9b)–(9f)` for problem `(P1)`. -/
+@[expose] def ProblemP1Feasible {K M N : ℕ} (P : ℝ) (τMax Ncp : ℕ) (L : Fin K → ℕ)
     (p : Fin N → ℝ) (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) : Prop :=
   PowerFeasible P p ∧ ReflectionFeasible φ ∧ DelayFeasible τMax Ncp L τ
 
-@[simp, grind =]
+@[grind =]
 theorem problemP1Feasible_iff {K M N : ℕ} (P : ℝ) (τMax Ncp : ℕ) (L : Fin K → ℕ)
     (p : Fin N → ℝ) (φ : Fin K → Fin M → ℂ) (τ : Fin K → Fin M → ℕ) :
     ProblemP1Feasible P τMax Ncp L p φ τ ↔

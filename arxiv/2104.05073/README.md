@@ -1,5 +1,7 @@
 # Multipoint Correlation Functions at Phase Separation (`arXiv:2104.05073v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization of Alessio Squarcini, *"Multipoint
 correlation functions at phase separation. Exact results from field theory"*, `arXiv:2104.05073v1`
 (*JHEP* 11 (2021) 096). All results are proved in `namespace Papers.arxiv_2104_05073` under

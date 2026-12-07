@@ -14,10 +14,10 @@ public import Papers.arxiv_2104_03405.Alternation
 public import Papers.arxiv_2104_03405.Optimality
 
 /-!
-# Proof of the Main Lower Bound for `arXiv:2104.03405v1`
+# Proof of the Main Lower Bound for `arXiv:2104.03405v2`
 
 Formalizes Section 3 and the combined main theorem of Nikita Shulga, "Rational approximations to
-two irrational numbers", `arXiv:2104.03405v1` (`main.tex`), under
+two irrational numbers", `arXiv:2104.03405v2` (`main.tex`), under
 standard Lean axioms.
 
 ## Main declarations

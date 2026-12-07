@@ -7,7 +7,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Benjamin Dubois-Taine, Sharan Vaswani, Reza
    Babanezhad, Mark Schmidt, Simon Lacoste-Julien, "SVRG Meets AdaGrad: Painless Variance
-   Reduction", arXiv:2102.09645 (v1), https://arxiv.org/abs/2102.09645. Original paper copyright
+   Reduction", arXiv:2102.09645 (v2), https://arxiv.org/abs/2102.09645. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ public import TauCeti.Analysis.Matrix.Sqrt
 Formalization of the analytical helper lemmas from Appendix J (`Proofs-Helper-lemmas.tex`),
 Duchi–Hazan–Singer (2011) Lemma 8, Kovalev–Horváth–Richtárik (2020) SVRG variance reduction, and
 generic finite-horizon AdaGrad trajectory bounds for *SVRG Meets AdaGrad: Painless Variance
-Reduction* (`arXiv:2102.09645v1`).
+Reduction* (`arXiv:2102.09645v2`).
 
 ## Main declarations
 

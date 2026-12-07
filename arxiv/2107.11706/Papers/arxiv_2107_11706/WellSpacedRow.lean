@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted from Noam Benson-Tilsen, Samuel Brock, Brandon Faunce, Monish Kumar, Noah Dokko Stein,
    and Joshua Zelinsky, "Total Difference Chromatic Numbers of Regular Infinite Graphs" ("Total
-   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v1,
+   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v3,
    https://arxiv.org/abs/2107.11706 (DOI: 10.2140/involve.2023.16.765).
    Copyright © 2021 the authors. Licensed under Creative Commons Attribution 4.0 International
    (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ and
@@ -23,7 +23,7 @@ import Mathlib.Order.Interval.Finset.Nat
 
 This module develops the foundational arithmetic and greedy-row theory of Section 2 ("Well-spaced
 rows and star-elimination") of Benson-Tilsen, Brock, Faunce, Kumar, Stein, and Zelinsky, *Total
-Difference Chromatic Numbers of Regular Infinite Graphs* (`arXiv:2107.11706v1`), under standard
+Difference Chromatic Numbers of Regular Infinite Graphs* (`arXiv:2107.11706v3`), under standard
 Lean axioms:
 
 1. **Well-spaced rows and non-averaging sets**: `IsWellSpacedRow` on `Set ℕ`, `IsWellSpacedFinset`

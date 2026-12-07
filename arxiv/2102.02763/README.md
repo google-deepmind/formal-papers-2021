@@ -1,22 +1,24 @@
-# Constrained Convex Quaternion Optimization (`arXiv:2102.02763v1`)
+# Constrained Convex Quaternion Optimization (`arXiv:2102.02763v2`)
 
-Lean 4 formalization of Julien Flamant, Sebastian Miron, and David Brie, *"A general framework for constrained convex quaternion optimization"* (`arXiv:2102.02763v1`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Julien Flamant, Sebastian Miron, and David Brie, *"A general framework for constrained convex quaternion optimization"* (`arXiv:2102.02763v2`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
 
 - **Title**: *A general framework for constrained convex quaternion optimization*
 - **Author(s)**: Julien Flamant, Sebastian Miron, David Brie
 - **Copyright**: Copyright © 2021 Julien Flamant, Sebastian Miron, David Brie (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.02763 (`arXiv:2102.02763v1`); DOI: https://doi.org/10.1109/TSP.2021.3137746; arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2102.02763 (`arXiv:2102.02763v2`); DOI: https://doi.org/10.1109/TSP.2021.3137746; arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the [Formalization Notes](#formalization-notes) below are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-All mathematical definitions, equivalences, propositions, optimality conditions, ADMM convergence results, and application derivations in Sections II–VI and Appendix A of `arXiv:2102.02763v1` are formalized under standard Lean axioms:
+All mathematical definitions, equivalences, propositions, optimality conditions, ADMM convergence results, and application derivations in Sections II–VI and Appendix A of `arXiv:2102.02763v2` are formalized under standard Lean axioms:
 
-- Three mathematical and typographical discrepancies in `arXiv:2102.02763v1` (Appendix A repeated `A₂ᴴ` factor, Section VI-B eqs. (113)–(114) omitted penalty parameter `ρ`, and Section V-D line 1221 dual non-uniqueness, plus the Section V-E sign convention note) are documented with compiling counterexamples and repaired statements in [Formalization Notes](#formalization-notes).
+- Three mathematical and typographical discrepancies in `arXiv:2102.02763v2` (Appendix A repeated `A₂ᴴ` factor, Section VI-B eqs. (113)–(114) omitted penalty parameter `ρ`, and Section V-D line 1221 dual non-uniqueness, plus the Section V-E sign convention note) are documented with compiling counterexamples and repaired statements in [Formalization Notes](#formalization-notes).
 - The empirical Monte Carlo convergence plots in Section VI-B (Figure 1, numerical curves for a random Gaussian dictionary) are experimental simulations rather than mathematical claims and are out of scope.
 
 ## Module Map
@@ -33,7 +35,7 @@ All mathematical definitions, equivalences, propositions, optimality conditions,
 
 ## Formalization Notes
 
-This document records three mathematical and typographical discrepancies (together with one notational convention note) identified in `quaternionConvexOptimization.tex` (`arXiv:2102.02763v1`), together with their repaired formulations and compiling counterexamples in [`BasisPursuitDenoising.lean`](Papers/arxiv_2102_02763/BasisPursuitDenoising.lean), [`ConstrainedWLLS.lean`](Papers/arxiv_2102_02763/ConstrainedWLLS.lean), and [`QuaternionADMMConvergence.lean`](Papers/arxiv_2102_02763/QuaternionADMMConvergence.lean).
+This document records three mathematical and typographical discrepancies (together with one notational convention note) identified in `quaternionConvexOptimization.tex` (`arXiv:2102.02763v2`), together with their repaired formulations and compiling counterexamples in [`BasisPursuitDenoising.lean`](Papers/arxiv_2102_02763/BasisPursuitDenoising.lean), [`ConstrainedWLLS.lean`](Papers/arxiv_2102_02763/ConstrainedWLLS.lean), and [`QuaternionADMMConvergence.lean`](Papers/arxiv_2102_02763/QuaternionADMMConvergence.lean).
 
 ### 1. Repeated `A₂ᴴ` Factor in Appendix A Gradient (Appendix A, line 1490)
 

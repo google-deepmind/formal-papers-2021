@@ -42,13 +42,13 @@ Csiszár's interior strict-feasibility hypothesis $D > D_{\min}$:
 ## Source correspondence
 
 In `neurips_arxiv.tex` (`arXiv:2110.13973v1`):
-- Section 2.3 (``, lines 191–200) & Appendix C (``,
-  lines 457–490): boundary counterexamples at $D = D_{\min}$ accompanying `SlopeDuality.lean`.
+- Section 2.3 (`Lemma 1`, lines 191–200) & Appendix C (`Lemma 1`, lines 457–490):
+  boundary counterexamples at $D = D_{\min}$ accompanying `SlopeDuality.lean`.
 
 ## Formalization Notes
 
 Documents the exact boundary failure modes at $D = D_{\min}$ when Csiszár's strict-feasibility
-condition $D > D_{\min}$ is omitted in `` of `arXiv:2110.13973v1`; see
+condition $D > D_{\min}$ is omitted in `Lemma 1` of `arXiv:2110.13973v1`; see
 `README.md#formalization-notes` and `Papers/arxiv_2110_13973/SlopeDuality.lean`.
 -/
 

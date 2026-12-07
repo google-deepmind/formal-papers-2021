@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Bartosz Regula, "Tight constraints on probabilistic convertibility of quantum states",
-arXiv:2112.11321 (v1), https://arxiv.org/abs/2112.11321 (Quantum 6, 817 (2022),
+arXiv:2112.11321 (v4), https://arxiv.org/abs/2112.11321 (Quantum 6, 817 (2022),
 DOI: 10.22331/q-2022-09-22-817). Original paper copyright (c) 2021 Bartosz Regula, licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -24,11 +24,11 @@ import TauCeti.Analysis.Matrix.Spectrum
 import TauCeti.Topology.Instances.Matrix
 
 /-!
-# Resource Monotones, Cones, and Projective Robustness (`arXiv:2112.11321v1`)
+# Resource Monotones, Cones, and Projective Robustness (`arXiv:2112.11321v4`)
 
 Formalization of Section 2.3 and the definitions and basic properties of Section 3 (Eqs. 6–12, 16)
 of Bartosz Regula, *"Tight constraints on probabilistic convertibility of quantum states"*
-(`arXiv:2112.11321v1`, <https://arxiv.org/abs/2112.11321>).
+(`arXiv:2112.11321v4`, <https://arxiv.org/abs/2112.11321>).
 
 ## Main declarations
 
@@ -46,7 +46,7 @@ All declarations live in `namespace Papers.arxiv_2112_11321`:
 
 ## Source correspondence
 
-`arXiv:2112.11321v1` (`probabilistic_long_quantum.tex`, lines
+`arXiv:2112.11321v4` (`probabilistic_long_quantum.tex`, lines
 483–562):
 - Section 2.3 (`\subsection{Resource monotones}`, Eqs. 6–12): `freeCone`, `rMax`, `rMaxFree`,
   `robustness`, `weight`, `stdRobustness`, and their scaling identities (line 527).

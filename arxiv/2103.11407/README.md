@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2103.11407v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 **Title**: *Posterior distributions for Hierarchical Spike and Slab Indian Buffet processes*  
 **Authors**: Lancelot F. James, Juho Lee, and Abhinav Pandey  
 **Source**: `arXiv:2103.11407v1` (`HIBPslabposteriorSubmit.tex`)  

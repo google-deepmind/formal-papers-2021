@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: K. R. Parthasarathy,
 "A pedagogical note on the computation of relative entropy of two n-mode gaussian states",
-arXiv:2102.06708 (v1), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
+arXiv:2102.06708 (v2), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -30,24 +30,26 @@ import TauCeti.Analysis.InnerProductSpace.L2.Pi
 
 Hilbert-space and finite-dimensional matrix formalizations of Section 5 Lemmas 1 and 2
 (Eq. 5.1–5.7) of K. R. Parthasarathy, *"A pedagogical note on the computation of relative entropy
-of two $n$-mode gaussian states"*, `arXiv:2102.06708v1`.
+of two $n$-mode gaussian states"*, `arXiv:2102.06708v2`.
 
 ## Main declarations
 
 * `opCrossEntropy_rankOne_eq_top`, `opRelativeEntropy_rankOne_eq_top`,
   `isHermitian_pureProjector`, `pureProjector_mulVec`, `trace_mul_pureProjector`,
-  `relativeEntropy_pureProjector_eq_top`: **Lemma 1** (`\label{L1}`, Eq. 5.1–5.3).
+  `relativeEntropy_pureProjector_eq_top`: **Lemma 1** (Eq. 5.1–5.3).
 * `exists_isDensityOp_infinite_entropy_opRelativeEntropy_self_eq_zero`: density operator on
   `BosonFockSpace 1` with infinite von Neumann entropy and `opRelativeEntropy ρ ρ = 0`.
 * `opCrossEntropy_eq_top_of_eigenbasis`, `opCrossEntropy_eq_toEReal_tsum_of_eigenbasis`:
   general spectral evaluation and support dichotomy for `opCrossEntropy`.
 * `opCrossEntropy_piTensorProdOp`, `opRelativeEntropy_piTensorProdOp`,
+  `opRelativeEntropy_add_opVonNeumannEntropyEReal_piTensorProdOp`,
   `opCrossEntropy_isoConjCLM`, `piBosonFockEquiv`, `piBosonFockEquiv_coe_tprod`,
   `piBosonFockEquiv_symm_fockBasis`, `piBosonFockEquiv_conj_piTensorLiftOp`,
   `piBosonFockEquiv_conj_piTensorProdOp`, `piTensorMarginalOp_conj_piBosonFockEquiv_symm`,
   `opCrossEntropy_modeProdOp`, `opRelativeEntropy_modeProdOp`,
+  `opRelativeEntropy_add_opVonNeumannEntropyEReal_modeProdOp`,
   `log_piKronecker_eq_sum_subsystemLift`, `trace_mul_log_piKronecker`,
-  `relativeEntropy_piKronecker`: **Lemma 2** (`\label{L2}`, Eq. 5.4–5.7).
+  `relativeEntropy_piKronecker`: **Lemma 2** (Eq. 5.4–5.7).
 -/
 
 public section
@@ -60,7 +62,7 @@ open scoped BigOperators ComplexOrder MatrixOrder ENNReal NNReal InnerProductSpa
 
 namespace Papers.arxiv_2102_06708
 
-/-! ### 1. Lemma 1 (`\label{L1}`) and infinite-entropy counterexample -/
+/-! ### 1. Lemma 1 and infinite-entropy counterexample -/
 
 section Lemma1AndWitness
 
@@ -151,7 +153,7 @@ private theorem iSup_log_asymp_eq_top (f : ℝ → ℝ) (C : ℝ) {d s : ℝ}
   exact lt_of_lt_of_le (EReal.coe_lt_coe_iff.mpr (by linarith [le_abs_self (M - C)]))
     (le_iSup (fun δ' : {δ' : ℝ // 0 < δ'} ↦ ((f δ'.1 : ℝ) : EReal)) ⟨ε, hε⟩)
 
-/-- **Lemma 1 (`\label{L1}`), cross-entropy divergence**: if `ρ` is a density operator, `‖ψ‖ = 1`,
+/-- **Lemma 1, cross-entropy divergence**: if `ρ` is a density operator, `‖ψ‖ = 1`,
 and `Re ⟪ψ, ρ ψ⟫ < 1`, then `opCrossEntropy ρ |ψ⟩⟨ψ| = ⊤`. -/
 theorem opCrossEntropy_rankOne_eq_top {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] {ρ : H →L[ℂ] H} {ψ : H} (hρ : IsDensityOp ρ) (hψ : ‖ψ‖ = 1)
@@ -163,7 +165,7 @@ theorem opCrossEntropy_rankOne_eq_top {H : Type*} [NormedAddCommGroup H] [InnerP
   have hv := re_operatorTrace_comp_cfc_log_add_rankOne hρ.mem_traceClass hψ hε
   rw [hρ.operatorTrace, RCLike.one_re] at hv; linarith
 
-/-- **Lemma 1 (`\label{L1}`, Eq. 5.1–5.3)**: if `ρ` is a density operator (with no finite-entropy
+/-- **Lemma 1 (Eq. 5.1–5.3)**: if `ρ` is a density operator (with no finite-entropy
 assumption), `‖ψ‖ = 1`, and `Re ⟪ψ, ρ ψ⟫ < 1`, then `opRelativeEntropy ρ |ψ⟩⟨ψ| = ⊤`. -/
 theorem opRelativeEntropy_rankOne_eq_top {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] {ρ : H →L[ℂ] H} {ψ : H}
@@ -227,7 +229,7 @@ theorem trace_mul_pureProjector (ρ : Matrix ι ι ℂ) (ψ : ι → ℂ) :
 
 variable [DecidableEq ι]
 
-/-- **Matrix Lemma 1 (`\label{L1}`, Eq. 5.1–5.3)**: for any finite-dimensional density matrix
+/-- **Matrix Lemma 1 (Eq. 5.1–5.3)**: for any finite-dimensional density matrix
 `ρ` and unit vector `ψ` with `Re ⟨ψ | ρ | ψ⟩ < 1`, `Matrix.relativeEntropy ρ |ψ⟩⟨ψ| = ⊤`. -/
 theorem relativeEntropy_pureProjector_eq_top {ρ : Matrix ι ι ℂ} {ψ : ι → ℂ}
     (hρ : ρ.IsDensityMatrix) (hψ : dotProduct (star ψ) ψ = 1)
@@ -356,7 +358,7 @@ theorem exists_isDensityOp_infinite_entropy_opRelativeEntropy_self_eq_zero :
 
 end Lemma1AndWitness
 
-/-! ### 2. General cross-entropy evaluation and Lemma 2 (`\label{L2}`) -/
+/-! ### 2. General cross-entropy evaluation and Lemma 2 -/
 
 section Lemma2
 
@@ -557,9 +559,9 @@ private theorem opCrossEntropy_piTensorProdOp_aux {ι : Type*} [Fintype ι] [Dec
     rw [hfiber, ← hp_enn, ← ENNReal.ofReal_mul (neg_nonneg.mpr (Real.log_nonpos (hν0 k m)
       (hν1 k m)))]; simp only [p, mul_comm]
 
-/-- **Lemma 2 (`\label{L2}`, Eq. 5.4–5.7)** on arbitrary Hilbert tensor products: for any density
-operator $\rho$ on `UniformSpace.Completion (⨂[ℂ] k : ι, H k)` and any family of density operators
-$\sigma_k$ on $H_k$, $H(\rho, \bigotimes_k \sigma_k) = \sum_{k} H(\rho_k, \sigma_k)$. -/
+/-- **Lemma 2 (Eq. 5.4–5.7)** on arbitrary Hilbert tensor products: for any density
+operator $\rho$ on `UniformSpace.Completion (⨂[ℂ] k : ι, H k)` and any family of density
+operators $\sigma_k$ on $H_k$, $H(\rho, \bigotimes_k \sigma_k) = \sum_{k} H(\rho_k, \sigma_k)$. -/
 theorem opCrossEntropy_piTensorProdOp {ι : Type*} [Fintype ι] [DecidableEq ι]
     {H : ι → Type*} [∀ k, NormedAddCommGroup (H k)] [∀ k, InnerProductSpace ℂ (H k)]
     [∀ k, CompleteSpace (H k)]
@@ -572,10 +574,12 @@ theorem opCrossEntropy_piTensorProdOp {ι : Type*} [Fintype ι] [DecidableEq ι]
   choose κ B ν hν0 hν1 _ hB using fun k : ι ↦ exists_eigenbasis_of_isDensityOp (hσ k)
   exact opCrossEntropy_piTensorProdOp_aux hρ hσ B hν0 hν1 hB
 
-/-- **Lemma 2 (`\label{L2}`, Eq. 5.4–5.7)** relative-entropy decomposition on arbitrary Hilbert
+/-- **Lemma 2 (Eq. 5.4–5.7)** relative-entropy decomposition on arbitrary Hilbert
 tensor products: for any finite-entropy density operator $\rho$ on
 `UniformSpace.Completion (⨂[ℂ] k : ι, H k)` and any family of density operators $\sigma_k$ on
-$H_k$, $S(\rho \parallel \bigotimes_k \sigma_k) = -S(\rho) + \sum_{k} H(\rho_k, \sigma_k)$. -/
+$H_k$, $S(\rho \parallel \bigotimes_k \sigma_k) = -S(\rho) + \sum_{k} H(\rho_k, \sigma_k)$.
+(See `opRelativeEntropy_add_opVonNeumannEntropyEReal_piTensorProdOp` for the unconditional
+version without `HasFiniteVonNeumannEntropy ρ`.) -/
 theorem opRelativeEntropy_piTensorProdOp {ι : Type*} [Fintype ι] [DecidableEq ι]
     {H : ι → Type*} [∀ k, NormedAddCommGroup (H k)] [∀ k, InnerProductSpace ℂ (H k)]
     [∀ k, CompleteSpace (H k)]
@@ -589,6 +593,25 @@ theorem opRelativeEntropy_piTensorProdOp {ι : Type*} [Fintype ι] [DecidableEq 
         ∑ k : ι, opCrossEntropy (piTensorMarginalOp k ρ) (σ k) := by
   rw [opRelativeEntropy_eq_neg_entropy_add_opCrossEntropy hρ (isDensityOp_piTensorProdOp hσ) hfin,
     opCrossEntropy_piTensorProdOp hρ hσ]
+
+/-- **Lemma 2 (Eq. 5.4–5.7)** unconditional relative-entropy identity on arbitrary
+Hilbert tensor products: for **any** density operator $\rho$ on
+`UniformSpace.Completion (⨂[ℂ] k : ι, H k)` (without assuming `HasFiniteVonNeumannEntropy ρ`)
+and any family of density operators $\sigma_k$ on $H_k$,
+$S(\rho \parallel \bigotimes_k \sigma_k) + S_{\mathrm{ext}}(\rho) =
+\sum_{k} H(\rho_k, \sigma_k)$. -/
+theorem opRelativeEntropy_add_opVonNeumannEntropyEReal_piTensorProdOp
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {H : ι → Type*} [∀ k, NormedAddCommGroup (H k)] [∀ k, InnerProductSpace ℂ (H k)]
+    [∀ k, CompleteSpace (H k)]
+    {ρ : UniformSpace.Completion (⨂[ℂ] k, H k) →L[ℂ]
+      UniformSpace.Completion (⨂[ℂ] k, H k)}
+    {σ : ∀ k : ι, H k →L[ℂ] H k}
+    (hρ : IsDensityOp ρ) (hσ : ∀ k : ι, IsDensityOp (σ k)) :
+    opRelativeEntropy ρ (piTensorProdOp σ) + opVonNeumannEntropyEReal ρ =
+      ∑ k : ι, opCrossEntropy (piTensorMarginalOp k ρ) (σ k) := by
+  rw [opRelativeEntropy_add_opVonNeumannEntropyEReal_eq_opCrossEntropy hρ
+    (isDensityOp_piTensorProdOp hσ), opCrossEntropy_piTensorProdOp hρ hσ]
 
 section UnitaryBridge
 
@@ -899,13 +922,14 @@ theorem piTensorMarginalOp_conj_piBosonFockEquiv_symm {n : ℕ} (k : Fin n)
 
 end UnitaryBridge
 
-/-- **Lemma 2 (`\label{L2}`, Eq. 5.4–5.7)** on `BosonFockSpace n`: for any $n$-mode density
+/-- **Lemma 2 (Eq. 5.4–5.7)** on `BosonFockSpace n`: for any $n$-mode density
 operator $\rho$ and any family of 1-mode density operators $\sigma_k$ (including pure/vacuum
 states), $H(\rho, \bigotimes_{k=0}^{n-1} \sigma_k) = \sum_{k=0}^{n-1} H(\rho_k, \sigma_k)$. -/
 theorem opCrossEntropy_modeProdOp {n : ℕ} {ρ : BosonFockSpace n →L[ℂ] BosonFockSpace n}
     {σ : Fin n → (BosonFockSpace 1 →L[ℂ] BosonFockSpace 1)}
     (hρ : IsDensityOp ρ) (hσ : ∀ k : Fin n, IsDensityOp (σ k)) :
-    opCrossEntropy ρ (modeProdOp σ) = ∑ k : Fin n, opCrossEntropy (modeMarginalOp k ρ) (σ k) := by
+    opCrossEntropy ρ (modeProdOp σ) =
+      ∑ k : Fin n, opCrossEntropy (modeMarginalOp k ρ) (σ k) := by
   let U := piBosonFockEquiv n
   let ρ' := isoConjCLM U.symm ρ
   have hρ' : IsDensityOp ρ' := isDensityOp_isoConjCLM U.symm hρ
@@ -927,10 +951,12 @@ theorem opCrossEntropy_modeProdOp {n : ℕ} {ρ : BosonFockSpace n →L[ℂ] Bos
       piTensorMarginalOp_conj_piBosonFockEquiv_symm k hρ.mem_traceClass
   rw [hmarg]
 
-/-- **Lemma 2 (`\label{L2}`, Eq. 5.4–5.7)** relative-entropy decomposition on `BosonFockSpace n`:
+/-- **Lemma 2 (Eq. 5.4–5.7)** relative-entropy decomposition on `BosonFockSpace n`:
 for any finite-entropy density operator $\rho$ and any 1-mode density operators $\sigma_k$,
 $S(\rho \parallel \bigotimes_{k=0}^{n-1} \sigma_k) =
--S(\rho) + \sum_{k=0}^{n-1} H(\rho_k, \sigma_k)$. -/
+-S(\rho) + \sum_{k=0}^{n-1} H(\rho_k, \sigma_k)$.
+(See `opRelativeEntropy_add_opVonNeumannEntropyEReal_modeProdOp` for the unconditional version
+without `HasFiniteVonNeumannEntropy ρ`.) -/
 theorem opRelativeEntropy_modeProdOp {n : ℕ}
     {ρ : BosonFockSpace n →L[ℂ] BosonFockSpace n}
     {σ : Fin n → (BosonFockSpace 1 →L[ℂ] BosonFockSpace 1)}
@@ -941,6 +967,20 @@ theorem opRelativeEntropy_modeProdOp {n : ℕ}
         ∑ k : Fin n, opCrossEntropy (modeMarginalOp k ρ) (σ k) := by
   rw [opRelativeEntropy_eq_neg_entropy_add_opCrossEntropy hρ (isDensityOp_modeProdOp hσ) hfin,
     opCrossEntropy_modeProdOp hρ hσ]
+
+/-- **Lemma 2 (Eq. 5.4–5.7)** unconditional relative-entropy identity on
+`BosonFockSpace n`: for **any** $n$-mode density operator $\rho$ (without assuming
+`HasFiniteVonNeumannEntropy ρ`) and any 1-mode density operators $\sigma_k$,
+$S(\rho \parallel \bigotimes_{k=0}^{n-1} \sigma_k) + S_{\mathrm{ext}}(\rho) =
+\sum_{k=0}^{n-1} H(\rho_k, \sigma_k)$. -/
+theorem opRelativeEntropy_add_opVonNeumannEntropyEReal_modeProdOp {n : ℕ}
+    {ρ : BosonFockSpace n →L[ℂ] BosonFockSpace n}
+    {σ : Fin n → (BosonFockSpace 1 →L[ℂ] BosonFockSpace 1)}
+    (hρ : IsDensityOp ρ) (hσ : ∀ k : Fin n, IsDensityOp (σ k)) :
+    opRelativeEntropy ρ (modeProdOp σ) + opVonNeumannEntropyEReal ρ =
+      ∑ k : Fin n, opCrossEntropy (modeMarginalOp k ρ) (σ k) := by
+  rw [opRelativeEntropy_add_opVonNeumannEntropyEReal_eq_opCrossEntropy hρ
+    (isDensityOp_modeProdOp hσ), opCrossEntropy_modeProdOp hρ hσ]
 
 section MatrixLemma2
 
@@ -964,13 +1004,14 @@ theorem trace_mul_log_piKronecker (ρ : Matrix (∀ k, α k) (∀ k, α k) ℂ)
   rw [Matrix.PosDef.cfc_log_piKronecker hσ]
   exact Matrix.trace_mul_multiKroneckerSum (fun k ↦ cfc Real.log (σ k)) (fun _ ↦ rfl)
 
-/-- **Matrix Lemma 2 (`\label{L2}`, Eq. 5.4–5.7)**:
+/-- **Matrix Lemma 2 (Eq. 5.4–5.7)**:
 $S(\rho \parallel \bigotimes_k \sigma_k) = -S(\rho) - \sum_k \mathrm{Tr}(\rho_k \log \sigma_k)$. -/
 theorem relativeEntropy_piKronecker {ρ : Matrix (∀ k, α k) (∀ k, α k) ℂ}
     (hρ : ρ.IsHermitian) {σ : ∀ k, Matrix (α k) (α k) ℂ} (hσ : ∀ k, (σ k).PosDef) :
     Matrix.relativeEntropy ρ (Matrix.piKronecker σ) =
       ((-ρ.vonNeumannEntropy -
-          ∑ k : ι, RCLike.re (Matrix.marginal k ρ * cfc Real.log (σ k)).trace : ℝ) : EReal) := by
+          ∑ k : ι, RCLike.re (Matrix.marginal k ρ * cfc Real.log (σ k)).trace : ℝ) :
+        EReal) := by
   have hker : LinearMap.ker (Matrix.piKronecker σ).mulVecLin ≤ LinearMap.ker ρ.mulVecLin := by
     rw [LinearMap.ker_eq_bot.mpr (Matrix.PosDef.piKronecker hσ).mulVec_injective]; exact bot_le
   rw [hρ.relativeEntropy_eq_neg_vonNeumannEntropy_sub hker, trace_mul_log_piKronecker ρ hσ, map_sum]

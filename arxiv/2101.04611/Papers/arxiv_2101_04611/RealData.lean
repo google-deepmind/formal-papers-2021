@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tiandong Wang, Panpan Zhang, "Directed
    Hybrid Random Networks Mixing Preferential Attachment with Uniform Attachment Mechanisms",
-   arXiv:2101.04611 (v1), https://arxiv.org/abs/2101.04611. Public domain dedication under CC0
+   arXiv:2101.04611 (v2), https://arxiv.org/abs/2101.04611. Public domain dedication under CC0
    1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -34,7 +34,7 @@ import TauCeti.Probability.Process.PathLaw.Filtration
 This module formalizes Section 6 (five-scenario real-data HRN extension, exact likelihood and
 log-likelihood, closed-form scenario MLEs, strong consistency, score functions, and empirical
 estimates for the Dutch Wikipedia talk and Facebook wall post networks) of Wang and Zhang
-(`arXiv:2101.04611v1`) under standard Lean axioms.
+(`arXiv:2101.04611v2`) under standard Lean axioms.
 
 ## Main declarations
 
@@ -87,7 +87,7 @@ estimates for the Dutch Wikipedia talk and Facebook wall post networks) of Wang 
 * Section 6 (`\label{Sec:RDA}`, five-scenario real-data extension, lines 1149–1183), Section 6.1
   (`\label{Sec:wiki}`, Dutch Wikipedia talk network hybrid and pure-PA estimates, lines 1184–1240),
   and Section 6.2 (`\label{Sec:fb}`, Facebook wall posts estimates, lines 1286–1304) in
-  `HRN-arxiv.tex` (`arXiv:2101.04611v1`).
+  `HRN-arxiv.tex` (`arXiv:2101.04611v2`).
 
 ## Source discrepancies
 

@@ -22,7 +22,7 @@ import TauCeti.Analysis.Convex.Intrinsic
 /-!
 # Sufficient Conditions for $K$-Epigraphs to Equal the Closed Convex Hull of the Graph
 
-This module formalizes Section 4.3 (`\label{sec:Suff}`, lines 1362–1575) of `arXiv:2107.00117v1`
+This module formalizes Section 4.3 (lines 1362–1575) of `arXiv:2107.00117v1`
 under standard Lean axioms:
 
 1. **Scalar sufficient conditions**: closed convex hull of the graph of `clFun f` equals
@@ -49,7 +49,7 @@ under standard Lean axioms:
 
 ## Source correspondence
 
-- `\label{sec:Suff}` (Section 4.3, lines 1362–1575 of `arXiv:2107.00117v1`): Lemma 42, Corollary
+- Section 4.3 (lines 1362–1575 of `arXiv:2107.00117v1`): Lemma 42, Corollary
   43, Corollary 44, Lemma 45,
   Proposition 46, Lemma 47, and Proposition 48.
 
@@ -145,7 +145,7 @@ theorem closedConvexHull_graphEReal_clFun_eq {f : E → EReal} (hf : f ∈ gamma
   exact Set.Subset.antisymm (closedConvexHull_min hsub₂ convex_closedConvexHull
     isClosed_closedConvexHull) (closedConvexHull_mono_set hsub₁)
 
-/-- Lemma 42(b) (`\label{lem:rint}`, fixed `φ`): for `f ∈ gammaSet E`, `φ : E →ᵃ[ℝ] ℝ` is an
+/-- Lemma 42(b) (fixed `φ`): for `f ∈ gammaSet E`, `φ : E →ᵃ[ℝ] ℝ` is an
 affine majorant of `clFun f` on `effDom (clFun f)` iff it is an affine majorant of `f` on
 `intrinsicInterior ℝ (effDom f)`. -/
 theorem isAffineMajorantOn_clFun_iff_intrinsicInterior {f : E → EReal} (hf : f ∈ gammaSet E)
@@ -165,7 +165,7 @@ theorem isAffineMajorantOn_clFun_iff_intrinsicInterior {f : E → EReal} (hf : f
     exact le_of_tendsto_of_tendsto hf_lim hφ_lim
       (Filter.Eventually.of_forall fun k ↦ hmaj (seq k) (hseq_ri k))
 
-/-- Lemma 42(b) (`\label{lem:rint}`, existence): for `f ∈ gammaSet E`, `clFun f` has an affine
+/-- Lemma 42(b) (existence): for `f ∈ gammaSet E`, `clFun f` has an affine
 majorant on `effDom (clFun f)` iff `f` has an affine majorant on
 `intrinsicInterior ℝ (effDom f)`. -/
 theorem hasAffineMajorantOn_clFun_iff_intrinsicInterior {f : E → EReal} (hf : f ∈ gammaSet E) :
@@ -174,7 +174,7 @@ theorem hasAffineMajorantOn_clFun_iff_intrinsicInterior {f : E → EReal} (hf : 
   simp only [hasAffineMajorantOn_iff]
   exact exists_congr fun φ ↦ isAffineMajorantOn_clFun_iff_intrinsicInterior hf φ
 
-/-- Lemma 42(c) (`\label{lem:rint}`, fixed `φ`): for `f ∈ gamma0OnSet (effDom f)`,
+/-- Lemma 42(c) (fixed `φ`): for `f ∈ gamma0OnSet (effDom f)`,
 `φ : E →ᵃ[ℝ] ℝ` is an affine majorant of `clFun f` on `effDom (clFun f)` iff it is an affine
 majorant of `f` on `effDom f`. -/
 theorem isAffineMajorantOn_clFun_iff_effDom {f : E → EReal} (hf : f ∈ gamma0OnSet (effDom f))
@@ -194,7 +194,7 @@ theorem isAffineMajorantOn_clFun_iff_effDom {f : E → EReal} (hf : f ∈ gamma0
     intro x hx
     exact hmaj x (intrinsicInterior_subset hx)
 
-/-- Lemma 42(c) (`\label{lem:rint}`, existence): for `f ∈ gamma0OnSet (effDom f)`, `clFun f` has
+/-- Lemma 42(c) (existence): for `f ∈ gamma0OnSet (effDom f)`, `clFun f` has
 an affine majorant on `effDom (clFun f)` iff `f` has an affine majorant on `effDom f`. -/
 theorem hasAffineMajorantOn_clFun_iff_effDom {f : E → EReal} (hf : f ∈ gamma0OnSet (effDom f)) :
     HasAffineMajorantOn (effDom (clFun f)) (clFun f) ↔ HasAffineMajorantOn (effDom f) f := by

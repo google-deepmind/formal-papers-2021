@@ -61,7 +61,7 @@ separate each constraint residual into its own `Optimization.ineqAugLagTerm` /
 slice bandwidth penalty `c6Mult`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2101_03405
 
@@ -111,6 +111,7 @@ lemma zero_c31Mult (M N K U : ℕ) : (0 : AugLagMultipliers M N K U).c31Mult = 0
 variable {M N K U : ℕ}
 
 /-- Entrywise nonnegativity of all dual multipliers in `AugLagMultipliers`. -/
+@[expose]
 def AugLagMultipliers.IsNonneg (mult : AugLagMultipliers M N K U) : Prop :=
   (∀ u, 0 ≤ mult.c3Mult u) ∧
   (∀ k, 0 ≤ mult.c7Mult k) ∧
@@ -129,7 +130,7 @@ lemma isNonneg_def (mult : AugLagMultipliers M N K U) :
       (∀ u n, 0 ≤ mult.c22Mult u n) ∧
       (∀ u n, 0 ≤ mult.c31Mult u n)) := rfl
 
-@[simp, grind =]
+@[grind =]
 lemma isNonneg_iff (mult : AugLagMultipliers M N K U) :
     mult.IsNonneg ↔
       (∀ u, 0 ≤ mult.c3Mult u) ∧
@@ -137,13 +138,15 @@ lemma isNonneg_iff (mult : AugLagMultipliers M N K U) :
       (∀ j n, 0 ≤ mult.c1Mult j n) ∧
       (∀ k, 0 ≤ mult.c6Mult k) ∧
       (∀ u n, 0 ≤ mult.c22Mult u n) ∧
-      (∀ u n, 0 ≤ mult.c31Mult u n) := Iff.rfl
+      (∀ u n, 0 ≤ mult.c31Mult u n) := by rfl
 
 /-- The zero multiplier vector is nonnegative. -/
 lemma isNonneg_zero (M N K U : ℕ) : (0 : AugLagMultipliers M N K U).IsNonneg := by
-  simp [isNonneg_iff]
+  rw [isNonneg_iff (0 : AugLagMultipliers M N K U)]
+  simp
 
 /-- Constraint residual `\sum_{n \in \mathcal{N}} p_{u,n} - P_{\max,u}` for `C_3`. -/
+@[expose]
 def MECNetwork.c3Residual (net : MECNetwork M N K U)
     (P : Fin U → Fin N → ℝ) (u : Fin U) : ℝ :=
   (∑ n : Fin N, P u n) - net.maxPower u
@@ -158,6 +161,7 @@ lemma c3Residual_apply (net : MECNetwork M N K U) (P : Fin U → Fin N → ℝ) 
 
 /-- Constraint residual `\sum_{u \in \mathcal{U}_k} \sum_{j \in \mathcal{M}} f_{u,j} -
 \beta_k^E S^E` for `C_7`. -/
+@[expose]
 def MECNetwork.c7Residual (net : MECNetwork M N K U)
     (F : Fin U → Fin M → ℝ) (k : Fin K) : ℝ :=
   (∑ u ∈ net.sliceUsers k, ∑ j : Fin M, F u j) - net.sliceCpuQuota k * net.totalEdgeCpu
@@ -176,6 +180,7 @@ lemma c7Residual_apply (net : MECNetwork M N K U) (F : Fin U → Fin M → ℝ) 
 
 /-- Constraint residual `\sum_{u \in \hat{\mathcal{U}}_j} x_{u,n} - 1` for per-cell subchannel
 exclusivity `C_1`. -/
+@[expose]
 def MECNetwork.c1Residual (net : MECNetwork M N K U)
     (X : Fin U → Fin N → ℝ) (j : Fin M) (n : Fin N) : ℝ :=
   (∑ u ∈ net.cellUsers j, X u n) - 1
@@ -191,6 +196,7 @@ lemma c1Residual_apply (net : MECNetwork M N K U)
 
 /-- Constraint residual `\sum_{u \in \mathcal{U}_k} \sum_{n \in \mathcal{N}} x_{u,n} - \alpha_k
 M N` for slice spectrum quota `C_6`. -/
+@[expose]
 def MECNetwork.c6Residual (net : MECNetwork M N K U)
     (X : Fin U → Fin N → ℝ) (k : Fin K) : ℝ :=
   (∑ u ∈ net.sliceUsers k, ∑ n : Fin N, X u n) - net.sliceBwQuota k * (M : ℝ) * (N : ℝ)
@@ -208,6 +214,7 @@ lemma c6Residual_apply (net : MECNetwork M N K U) (X : Fin U → Fin N → ℝ) 
   rfl
 
 /-- Quadratic binary penalty residual `x_{u,n} - x_{u,n}^2` for `C_{2,2}`. -/
+@[expose]
 def c22Residual (X : Fin U → Fin N → ℝ) (u : Fin U) (n : Fin N) : ℝ :=
   X u n - (X u n) ^ 2
 
@@ -221,6 +228,7 @@ lemma c22Residual_apply (X : Fin U → Fin N → ℝ) (u : Fin U) (n : Fin N) :
 
 /-- Constraint residual `p_{u,n} - x_{u,n} P_{\max,u}` for subchannel-power coupling `C_{3,1}`.
 -/
+@[expose]
 def MECNetwork.c31Residual (net : MECNetwork M N K U)
     (X P : Fin U → Fin N → ℝ) (u : Fin U) (n : Fin N) : ℝ :=
   P u n - X u n * net.maxPower u
@@ -275,6 +283,7 @@ variable {M N K U : ℕ}
 /-- Repaired smooth inequality Augmented Lagrangian `L(\mathbf{X}, \mathbf{P}, \mathbf{F},
 \mathbf{Z}, \mathbf{\Gamma})` augmenting `MECNetwork.delaySurrogate` with per-constraint
 `Optimization.ineqAugLagTerm` penalties for `(C_3, C_7, C_1, C_6, C_{2,2}, C_{3,1})`. -/
+@[expose]
 noncomputable def MECNetwork.augLagFun (net : MECNetwork M N K U)
     (y : OffloadingPlan M U) (t : Fin U → ℝ) (Z : Fin U → Fin N → ℝ)
     (mult : AugLagMultipliers M N K U) (ψ : ℝ) (alloc : RadioComputeAlloc M N U) : ℝ :=
@@ -313,6 +322,7 @@ lemma augLagFun_def (net : MECNetwork M N K U)
 
 /-- Total dual quadratic offset `\sum \mu^2 / (2 \psi)` bounding the negative excursion of the
 Augmented Lagrangian penalty terms below `net.delaySurrogate`. -/
+@[expose]
 noncomputable def augLagPenaltyOffset (mult : AugLagMultipliers M N K U) (ψ : ℝ) : ℝ :=
   (∑ u : Fin U, (mult.c3Mult u) ^ 2 / (2 * ψ)) +
     (∑ k : Fin K, (mult.c7Mult k) ^ 2 / (2 * ψ)) +
@@ -338,7 +348,7 @@ theorem augLagFun_ge (net : MECNetwork M N K U) (y : OffloadingPlan M U) (t : Fi
     (alloc : RadioComputeAlloc M N U) :
     net.delaySurrogate y t Z alloc.power alloc.cpuFreq - augLagPenaltyOffset mult ψ ≤
       net.augLagFun y t Z mult ψ alloc := by
-  rw [augLagFun_def, augLagPenaltyOffset_def]
+  rw [augLagFun_def net y t Z mult ψ alloc, augLagPenaltyOffset_def]
   have h1 : - ∑ u : Fin U, (mult.c3Mult u) ^ 2 / (2 * ψ) ≤
       ∑ u : Fin U, Optimization.ineqAugLagTerm ψ (mult.c3Mult u)
         (net.c3Residual alloc.power u) := by
@@ -386,7 +396,7 @@ theorem augLagFun_le_delaySurrogate_of_feasible {net : MECNetwork M N K U}
     {alloc : RadioComputeAlloc M N U} (hAlloc : net.IsContinuousRelaxedFeasible alloc) :
     net.augLagFun y t Z mult ψ alloc ≤
       net.delaySurrogate y t Z alloc.power alloc.cpuFreq := by
-  rw [augLagFun_def]
+  rw [augLagFun_def net y t Z mult ψ alloc]
   have h1 : ∑ u : Fin U, Optimization.ineqAugLagTerm ψ (mult.c3Mult u)
       (net.c3Residual alloc.power u) ≤ 0 :=
     Finset.sum_nonpos fun u _ ↦
@@ -434,6 +444,7 @@ theorem augLagFun_zero_eq_delaySurrogate_of_feasible {net : MECNetwork M N K U}
   exact le_antisymm hle hge
 
 /-- Projected dual multiplier update `\Gamma^{t+1}` (repaired Eqs. (16)–(20) plus `C_6`). -/
+@[expose]
 noncomputable def MECNetwork.augLagMultiplierUpdate (net : MECNetwork M N K U)
     (mult : AugLagMultipliers M N K U) (ψ : ℝ) (alloc : RadioComputeAlloc M N U) :
     AugLagMultipliers M N K U where
@@ -495,7 +506,8 @@ multipliers. -/
 theorem augLagMultiplierUpdate_isNonneg (net : MECNetwork M N K U)
     (mult : AugLagMultipliers M N K U) (ψ : ℝ) (alloc : RadioComputeAlloc M N U) :
     (net.augLagMultiplierUpdate mult ψ alloc).IsNonneg := by
-  simp [isNonneg_iff]
+  rw [isNonneg_iff (net.augLagMultiplierUpdate mult ψ alloc)]
+  simp
 
 private lemma convexOn_finset_sum_pf {E ι : Type*} [AddCommGroup E] [Module ℝ E]
     {S : Set E} (hS : Convex ℝ S) (s : Finset ι) (f : ι → E → ℝ)
@@ -511,7 +523,7 @@ private lemma convexOn_finset_sum_pf {E ι : Type*} [AddCommGroup E] [Module ℝ
     simp only [Pi.add_apply, Finset.sum_insert hi]
 
 /-- Joint convexity of `pf ↦ net.augLagFun y t Z mult ψ ⟨X, pf.1, pf.2⟩` in `(P, F)` for fixed
-`X`, `y ≥ 0`, `t > 0`, `Z ≥ 0`, `ψ > 0`, and `mult` on the positive-surrogate-rate domain. -/
+`X`, `y ≥ 0`, `t > 0`, `Z ≥ 0`, `ψ > 0`, and `mult` on the active offloading domain. -/
 theorem convexOn_augLagFun_power_compute {net : MECNetwork M N K U} (hNet : net.IsWellFormed)
     (X : Fin U → Fin N → ℝ) {y : OffloadingPlan M U}
     (hy : ∀ u : Fin U, ∀ j : Fin M, 0 ≤ y.edgeFrac u j)
@@ -521,15 +533,19 @@ theorem convexOn_augLagFun_power_compute {net : MECNetwork M N K U} (hNet : net.
     ConvexOn ℝ
       {pf : (Fin U → Fin N → ℝ) × (Fin U → Fin M → ℝ) |
         (∀ u : Fin U, ∀ n : Fin N, 0 ≤ pf.1 u n) ∧
-          (∀ u : Fin U, ∀ j : Fin M, 0 < pf.2 u j) ∧
-          (∀ u : Fin U, ∀ n : Fin N, 0 < net.rateSurrogateArg pf.1 Z u n) ∧
-          (∀ u : Fin U, 0 < net.totalRateSurrogate pf.1 Z u)}
+          (∀ u : Fin U, ∀ j : Fin M, 0 ≤ pf.2 u j) ∧
+          (∀ u : Fin U, ∀ j : Fin M, 0 < y.edgeFrac u j → 0 < pf.2 u j) ∧
+          (∀ u : Fin U, 0 < ∑ j : Fin M, y.edgeFrac u j →
+            (∀ n : Fin N, 0 < net.rateSurrogateArg pf.1 Z u n) ∧
+            0 < net.totalRateSurrogate pf.1 Z u)}
       (fun pf ↦ net.augLagFun y t Z mult ψ ⟨X, pf.1, pf.2⟩) := by
   let S : Set ((Fin U → Fin N → ℝ) × (Fin U → Fin M → ℝ)) :=
     {pf | (∀ u : Fin U, ∀ n : Fin N, 0 ≤ pf.1 u n) ∧
-      (∀ u : Fin U, ∀ j : Fin M, 0 < pf.2 u j) ∧
-      (∀ u : Fin U, ∀ n : Fin N, 0 < net.rateSurrogateArg pf.1 Z u n) ∧
-      (∀ u : Fin U, 0 < net.totalRateSurrogate pf.1 Z u)}
+      (∀ u : Fin U, ∀ j : Fin M, 0 ≤ pf.2 u j) ∧
+      (∀ u : Fin U, ∀ j : Fin M, 0 < y.edgeFrac u j → 0 < pf.2 u j) ∧
+      (∀ u : Fin U, 0 < ∑ j : Fin M, y.edgeFrac u j →
+        (∀ n : Fin N, 0 < net.rateSurrogateArg pf.1 Z u n) ∧
+        0 < net.totalRateSurrogate pf.1 Z u)}
   have hSurr := convexOn_delaySurrogate_power_compute hNet hy ht hZ
   have hS : Convex ℝ S := hSurr.1
   have hC3 : ConvexOn ℝ S (fun pf ↦

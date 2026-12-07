@@ -15,7 +15,7 @@ public import Papers.arxiv_2103_03603.MoorePenrose
 # Generalized Euclidean Distance Matrices: Circum-GEDMs, Rank Dichotomy, and Pseudoinverse Formula
 
 This module formalizes Section 2.5 (Generalized Circum Euclidean distance matrix) of R. Balaji,
-R. B. Bapat, and Shivani Goel, *Generalized Euclidean distance matrices* (`arXiv:2103.03603v1`),
+R. B. Bapat, and Shivani Goel, *Generalized Euclidean distance matrices* (`arXiv:2103.03603v2`),
 under standard Lean axioms.
 
 ## Main declarations

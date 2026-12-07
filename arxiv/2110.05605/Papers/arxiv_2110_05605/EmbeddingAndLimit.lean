@@ -25,7 +25,7 @@ symmetry obstruction showing that REK is not an instance of SAP on that embedded
 $\epsilon$-regularized SAP-REK($\epsilon$) family, its exact $2 \times 2$ inner Gram inverse and
 block update operators, the $\epsilon \to 0^+$ recovery of both the REK sampling laws and the REK
 iteration step, and the limiting normalized projection spectral calculation from Sections 2.2, 3.1,
-3.2, and 4 of Jarman, Mankovich, and Moorman (`arXiv:2110.05605v1`), proved in Lean with standard
+3.2, and 4 of Jarman, Mankovich, and Moorman (`arXiv:2110.05605v2`), proved in Lean with standard
 axioms.
 
 ## Main declarations

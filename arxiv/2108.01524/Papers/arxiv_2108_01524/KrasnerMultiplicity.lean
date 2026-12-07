@@ -22,7 +22,7 @@ This module establishes the general formula for root multiplicity at `0` over an
 `KrasnerHyperfield` together with the complete root-multiplicity, multiplicity-equality,
 multiplicity-bound, and linear-factor inheritance theory over `KrasnerHyper` (`𝕂`), used in
 Section 4 of James Maxwell, *Generalising Kapranov's theorem for tropical geometry over hyperfields*
-(`arXiv:2108.01524v2`, *Journal of Algebra* 637 (2024)), under standard Lean axioms.
+(`arXiv:2108.01524v3`, *Journal of Algebra* 637 (2024)), under standard Lean axioms.
 
 ## Main declarations
 
@@ -39,7 +39,7 @@ Section 4 of James Maxwell, *Generalising Kapranov's theorem for tropical geomet
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2108.01524v2`):
+`main.tex` (`arXiv:2108.01524v3`):
 - Section 2.4 (`\label{multidef}`, Remark on `𝕂`, `𝕊`, `𝕋` multiplicities, lines 364–386) and
   Section 4 (`\label{PKeg}`, Conjectures on doubly distributive hyperfields, lines 665–689).
 

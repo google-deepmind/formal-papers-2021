@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Khodr Shamseddine, "On the analyticity of
    WLUD^\infty functions of one variable and WLUD^\infty functions of several variables in a
-   complete non-Archimedean valued field", arXiv:2108.12933 (v1),
+   complete non-Archimedean valued field", arXiv:2108.12933 (v2),
    https://arxiv.org/abs/2108.12933. Original paper copyright (c) 2021 Khodr Shamseddine,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -20,7 +20,7 @@ public import Papers.arxiv_2108_12933.SeveralVariablesExamples
 This module formalizes the multivariate Taylor series convergence and analyticity theorem from
 Section 3 of Khodr Shamseddine, *"On the analyticity of $\mathrm{WLUD}^\infty$ functions of one
 variable and $\mathrm{WLUD}^\infty$ functions of several variables in a complete non-Archimedean
-valued field"* (`arXiv:2108.12933v1`), proved under standard Lean axioms, together with a
+valued field"* (`arXiv:2108.12933v2`), proved under standard Lean axioms, together with a
 concrete non-polynomial two-variable witness on the canonical real-closed Hahn field
 `Lex (HahnSeries ℚ ℝ)`:
 
@@ -54,9 +54,9 @@ concrete non-polynomial two-variable witness on the canonical real-closed Hahn f
 
 ## Source correspondence
 
-* Section 3, proof of `` (lines 453–492 of `arXiv:2108.12933v1`):
+* Section 3, proof of `` (lines 453–492 of `arXiv:2108.12933v2`):
   `Nonarchimedean.exists_hasSum_dirIterDeriv_of_limsup_lt`.
-* Section 3, `` (lines 407–512 of `arXiv:2108.12933v1`):
+* Section 3, `` (lines 407–512 of `arXiv:2108.12933v2`):
   `Nonarchimedean.analytic_of_isWLUDMvInftyAt`,
   `Nonarchimedean.rationalBenchmark_analytic_witness_lex_hahnSeries`.
 

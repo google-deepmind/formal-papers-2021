@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Saieed Akbari, Arash Beikmohammadi, Sandi
    Klavžar, Nazanin Movarraei, "On the chromatic vertex stability number of graphs",
-   arXiv:2108.12994 (arXiv:2108.12994v1), https://arxiv.org/abs/2108.12994, DOI:
+   arXiv:2108.12994 (arXiv:2108.12994v2), https://arxiv.org/abs/2108.12994, DOI:
    https://doi.org/10.1016/j.ejc.2021.103504. Original paper copyright (c) 2022 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -22,7 +22,7 @@ import TauCeti.Combinatorics.SimpleGraph.CycleGraph
 
 Formalization of Remark 3.1 (`\label{rem:1}`) and Problem 3.2 (`\label{problem1}`) in Section 3
 (`\label{sec:discuss}`) of Saieed Akbari, Arash Beikmohammadi, Sandi Klavžar, and Nazanin
-Movarraei, *On the chromatic vertex stability number of graphs* (`arXiv:2108.12994v1`):
+Movarraei, *On the chromatic vertex stability number of graphs* (`arXiv:2108.12994v2`):
 
 1. **Cycle double-clique construction $G_{n, k}$ (`\label{rem:1}`)**: obtained from $C_{2n}$
    (`2 ≤ n`, `3 ≤ k`) by identifying two disjoint copies of $K_k$ at each cycle vertex, satisfying
@@ -49,7 +49,7 @@ Movarraei, *On the chromatic vertex stability number of graphs* (`arXiv:2108.129
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2108.12994v1`), Section 3:
+Corresponds to `main.tex` (`arXiv:2108.12994v2`), Section 3:
 - Remark 3.1 (`\label{rem:1}`, `main.tex` lines 306–310): `cycleDoubleCliqueGraph`,
   `cycleDoubleCliqueGraph_invariants`.
 - Problem 3.2 (`\label{problem1}`, `main.tex` lines 314–316):

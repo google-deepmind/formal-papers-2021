@@ -13,27 +13,29 @@ module
 public import Papers.arxiv_2107_04918.ConvergenceCorollaries
 
 import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
-# Erratum 4 Counterexample and Joint Non-Vacuity Witness
+# Pathwise Fixed-Radius Witness and Joint Non-Vacuity Witness
 
-Provides the 2D counterexample to Corollary `cor:convergence2` (d) (`main.tex` line 1749) and the
-joint intended-domain non-vacuity witness on a non-Lipschitzian directionally Lipschitz function:
+Provides the fixed-radius `cubicBowl2D` analysis for Corollary `cor:convergence2` (d) (`main.tex`
+lines 1746–1780) and the joint intended-domain non-vacuity witness on a non-Lipschitzian
+directionally Lipschitz function:
 
 1. `erratum4_fixed_radius_cluster_not_clarke_stationary` (`cor:convergence2` (d), Section 3.1,
-   line 1749): for `f(x₁, x₂) = ((2 x₁ - 1) ^ 3 + 1) / 6 + 100 x₂ ^ 2` on `ℝ²` with
-   `ε_{opt} = ε_0 = 1`, `ν_{opt} = ν_0 = 0`, `θ_ν = 0`, `θ_ε = 1`, `m = 3`, an infinite GS
-   trajectory `x^k = (0, 2^{-(k+2)}) → (0, 0)` has `‖g^k‖ → 0` and
-   `(0, 0) ∈ ⋂_{δ > 0} G_{1 + δ}(0, 0)`, yet `(0, 0) ∉ ∂_C f(0, 0) = {(1, 0)}`.
+   lines 1746–1780): on `f(x₁, x₂) = ((2 x₁ - 1) ^ 3 + 1) / 6 + 100 x₂ ^ 2` (`C^∞` on `ℝ²`) with
+   `ε_{opt} = ε_0 = 1`, `ν_{opt} = ν_0 = 0`, `θ_ν = 0`, `θ_ε = 1`, `m = 3`, a deterministic
+   measure-zero `GSRun f univ P` (sampling along `x₁ = 1/2`) has `x^k = (0, 2^{-(k+2)}) → (0, 0)`,
+   `‖g^k‖ → 0`, and `(0, 0) ∈ ⋂_{δ > 0} G_{1 + δ}(0, 0)` with `(0, 0) ∉ ∂_C f(0, 0) = {(1, 0)}`
+   (showing why the proof at line 1779 cannot argue deterministically from `ε_k → 0`), whereas for
+   every adapted run `IsAdaptedGSRun R_ad`, `gsProductMeasure`-almost surely every bounded-below
+   infinite trajectory with `inf_k ‖g^k‖ = 0` satisfies `(0, 0) ∈ ∂_C f(x̄)` at every cluster point.
 2. `joint_nonvacuity_nonlipschitz_witness`: on `f(x) = if x ≤ 0 then x else √x` (`D = {0}ᶜ`),
    `SatisfiesHypothesisH f D`, `IsDirectionallyLipschitz f`, `IsACOnSegmentsOn f univ`, and all
-   three regularity conditions in `(12)` at `x̄ = 0` hold simultaneously.
+   three regularity conditions in `(11)` at `x̄ = 0` hold simultaneously.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Real Set Topology
 open scoped InnerProductSpace Pointwise ENNReal NNReal
@@ -58,7 +60,7 @@ private lemma innerErealClarkeSubdiff_coe_eq_singleton_of_contDiff_nw {H : Type*
   rw [VariationalAnalysis.innerErealClarkeSubdiff_coe_eq_clarkeGradSubdiff hlip,
     hstrict.clarkeGradSubdiff_eq_singleton]
 
-/-! ### Erratum 4: `cor:convergence2` (d) (`main.tex` line 1749) -/
+/-! ### Pathwise vs. Almost-Sure Fixed-Radius Behavior (`cor:convergence2` (d)) -/
 
 private noncomputable def cubicBowl2D (x : EuclideanSpace ℝ (Fin 2)) : ℝ :=
   ((2 * x.ofLp 0 - 1) ^ 3 + 1) / 6 + 100 * (x.ofLp 1) ^ 2
@@ -121,37 +123,57 @@ private lemma cubicBowl2D_contDiff : ContDiff ℝ 1 cubicBowl2D := by
     funext z; ring
   exact h1.add ((contDiff_const (c := (100 : ℝ))).mul (hp1.pow 2))
 
-/-- **Counterexample to Corollary `cor:convergence2` (d) (`main.tex` line 1749)**:
-For `f(x₁, x₂) = ((2 x₁ - 1) ^ 3 + 1) / 6 + 100 x₂ ^ 2` on `ℝ²` (`C^∞` everywhere) with
-`ε_{opt} = ε_0 = 1`, `ν_{opt} = ν_0 = 0`, `θ_ν = 0`, `θ_ε = 1`, `m = 3`, `β = γ = 1/2`, there
-exists an infinite `GSRun f univ P` with `x^k = (0, 2^{-(k+2)}) → (0, 0)`,
-`‖g^k‖ = 200 · 2^{-(k+2)} → 0`, and `(0, 0) ∈ ⋂_{δ > 0} G_{1 + δ}(0, 0)`, yet
-`(0, 0) ∉ ∂_C f(0, 0) = {(1, 0)}`. -/
+/-- **Deterministic vs. Almost-Sure Fixed-Radius Behavior (`cor:convergence2` (d),
+`main.tex` lines 1746–1780)**: for `f(x₁, x₂) = ((2 x₁ - 1) ^ 3 + 1) / 6 + 100 x₂ ^ 2` on `ℝ²`
+(`C^∞` everywhere) with `ε_{opt} = ε_0 = 1`, `ν_{opt} = ν_0 = 0`, `θ_ν = 0`, `θ_ε = 1`, `m = 3`,
+`β = γ = 1/2`:
+1. There exists a deterministic measure-zero `GSRun f univ P` (sampling along `x₁ = 1/2`) with
+   `x^k = (0, 2^{-(k+2)}) → (0, 0)`, `‖g^k‖ → 0`, and `(0, 0) ∈ ⋂_{δ > 0} G_{1 + δ}(0, 0)` yet
+   `(0, 0) ∉ ∂_C f(0, 0) = {(1, 0)}` (demonstrating why the proof at line 1779 requires
+   almost-sure Borel–Cantelli sampling at fixed radius rather than `ε_k → 0`).
+2. For every adapted run `IsAdaptedGSRun R_ad`, `gsProductMeasure`-almost surely every
+   bounded-below infinite trajectory with `inf_k ‖g^k‖ = 0` satisfies `(0, 0) ∈ ∂_C f(x̄)` at
+   every cluster point `x̄`. -/
 theorem erratum4_fixed_radius_cluster_not_clarke_stationary :
-    let H := EuclideanSpace ℝ (Fin 2)
-    let f : H → ℝ := fun x ↦ ((2 * x.ofLp 0 - 1) ^ 3 + 1) / 6 + 100 * (x.ofLp 1) ^ 2
-    let P : GSParams H := {
-      epsOpt := 1, nuOpt := 0, eps0 := 1, nu0 := 0, m := 3,
-      beta := 1 / 2, gamma := 1 / 2, thetaEps := 1, thetaNu := 0,
-      hm := by simp [H],
-      hepsOpt := by norm_num, hnuOpt := by norm_num,
-      heps0 := by norm_num, heps0_pos := by norm_num, hnu0 := by norm_num,
-      hbeta := ⟨by norm_num, by norm_num⟩, hgamma := ⟨by norm_num, by norm_num⟩,
-      hthetaEps := ⟨by norm_num, by norm_num⟩, hthetaNu := ⟨by norm_num, by norm_num⟩
-    }
-    ∃ R : GSRun f univ P,
-      Continuous f ∧
-      ContDiff ℝ 1 f ∧
-      IsACOnSegmentsOn f univ ∧
+    ∃ P : GSParams (EuclideanSpace ℝ (Fin 2)),
+      Continuous (fun x : EuclideanSpace ℝ (Fin 2) ↦
+        ((2 * x.ofLp 0 - 1) ^ 3 + 1) / 6 + 100 * (x.ofLp 1) ^ 2) ∧
+      ContDiff ℝ 1 (fun x : EuclideanSpace ℝ (Fin 2) ↦
+        ((2 * x.ofLp 0 - 1) ^ 3 + 1) / 6 + 100 * (x.ofLp 1) ^ 2) ∧
+      IsACOnSegmentsOn (fun x : EuclideanSpace ℝ (Fin 2) ↦
+        ((2 * x.ofLp 0 - 1) ^ 3 + 1) / 6 + 100 * (x.ofLp 1) ^ 2) univ ∧
       P.nuOpt = 0 ∧ P.nu0 = 0 ∧ 0 < P.epsOpt ∧ P.eps0 = P.epsOpt ∧
       P.thetaNu = 0 ∧ P.thetaEps = 1 ∧
-      (∀ k, R.active k) ∧
-      (∀ k, R.x (k + 1) ≠ R.x k) ∧
-      (¬ ∃ nubar > 0, ∀ k, nubar ≤ ‖R.g k‖) ∧
-      Tendsto R.x atTop (𝓝 (0 : H)) ∧
-      (0 : H) ∈ (⋂ δ > 0, gradHull f univ (P.epsOpt + δ) 0) ∧
-      (0 : H) ∉ VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) 0 := by
-  dsimp only
+      (∃ R : GSRun (fun x : EuclideanSpace ℝ (Fin 2) ↦
+          ((2 * x.ofLp 0 - 1) ^ 3 + 1) / 6 + 100 * (x.ofLp 1) ^ 2) univ P,
+        (∀ k, k ∈ R.active) ∧
+        (∀ k, R.x (k + 1) ≠ R.x k) ∧
+        (¬ ∃ nubar > 0, ∀ k, nubar ≤ ‖R.g k‖) ∧
+        Tendsto R.x atTop (𝓝 (0 : EuclideanSpace ℝ (Fin 2))) ∧
+        (0 : EuclideanSpace ℝ (Fin 2)) ∈
+          (⋂ δ > 0, gradHull (fun x : EuclideanSpace ℝ (Fin 2) ↦
+            ((2 * x.ofLp 0 - 1) ^ 3 + 1) / 6 + 100 * (x.ofLp 1) ^ 2) univ
+            (P.epsOpt + δ) 0) ∧
+        (0 : EuclideanSpace ℝ (Fin 2)) ∉ VariationalAnalysis.innerErealClarkeSubdiff
+          (fun z : EuclideanSpace ℝ (Fin 2) ↦
+            ((((2 * z.ofLp 0 - 1) ^ 3 + 1) / 6 + 100 * (z.ofLp 1) ^ 2 : ℝ) : EReal)) 0) ∧
+      (∀ [MeasureSpace (EuclideanSpace ℝ (Fin 2))] [BorelSpace (EuclideanSpace ℝ (Fin 2))]
+          [(volume : Measure (EuclideanSpace ℝ (Fin 2))).IsAddHaarMeasure]
+          (R_ad : (ℕ → StepSample (EuclideanSpace ℝ (Fin 2)) P.m) →
+            GSRun (fun x : EuclideanSpace ℝ (Fin 2) ↦
+              ((2 * x.ofLp 0 - 1) ^ 3 + 1) / 6 + 100 * (x.ofLp 1) ^ 2) univ P),
+        IsAdaptedGSRun R_ad →
+        ∀ᵐ ω ∂(gsProductMeasure (H := EuclideanSpace ℝ (Fin 2)) P.m),
+          BddBelow (range (fun k ↦
+            ((2 * ((R_ad ω).x k).ofLp 0 - 1) ^ 3 + 1) / 6 +
+              100 * (((R_ad ω).x k).ofLp 1) ^ 2)) →
+          (∀ k, k ∈ (R_ad ω).active) →
+          (¬ ∃ nubar > 0, ∀ k, nubar ≤ ‖(R_ad ω).g k‖) →
+          ∀ xbar : EuclideanSpace ℝ (Fin 2), MapClusterPt xbar atTop (R_ad ω).x →
+            (0 : EuclideanSpace ℝ (Fin 2)) ∈ VariationalAnalysis.innerErealClarkeSubdiff
+              (fun z : EuclideanSpace ℝ (Fin 2) ↦
+                ((((2 * z.ofLp 0 - 1) ^ 3 + 1) / 6 +
+                  100 * (z.ofLp 1) ^ 2 : ℝ) : EReal)) xbar) := by
   let H := EuclideanSpace ℝ (Fin 2)
   let xSeq : ℕ → H := fun k ↦ !₂[0, (1 / 2 : ℝ) ^ (k + 2)]
   let sSeq : ℕ → H := fun k ↦ !₂[1 / 2, (1 / 2 : ℝ) ^ (k + 2)]
@@ -188,11 +210,11 @@ theorem erratum4_fixed_radius_cluster_not_clarke_stationary :
     eps := fun _ ↦ 1
     nu := fun _ ↦ 0
     t := tSeq
-    active := fun _ ↦ True
+    active := univ
     hx0 := mem_univ _
     heps0 := rfl
     hnu0 := rfl
-    hactive0 := trivial
+    hactive0 := mem_univ 0
     hsample_ball := fun k _ _ ↦ by
       rw [Metric.mem_closedBall, dist_eq_norm, EuclideanSpace.norm_eq]
       simp [sSeq, xSeq, Fin.sum_univ_two]
@@ -238,7 +260,7 @@ theorem erratum4_fixed_radius_cluster_not_clarke_stationary :
       exact (Metric.le_infDist hne).2 fun w hw ↦ by
         rw [dist_zero_left]; exact hle_ball hw
     hactive_succ := fun k ↦ by
-      refine ⟨fun _ ↦ ⟨trivial, fun _ ↦ mem_univ _, ?_⟩, fun _ ↦ trivial⟩
+      refine ⟨fun _ ↦ ⟨mem_univ _, fun _ ↦ mem_univ _, ?_⟩, fun _ ↦ mem_univ _⟩
       rintro (hgrad0 | ⟨hgn, _⟩)
       · have h0 := congr_arg (fun v : H ↦ v.ofLp 0) hgrad0
         rw [cubicBowl2D_gradient] at h0
@@ -291,55 +313,76 @@ theorem erratum4_fixed_radius_cluster_not_clarke_stationary :
         dsimp [tSeq]; positivity
   }
   have hf_lip : LocallyLipschitz cubicBowl2D := fun x ↦ cubicBowl2D_contDiff.locallyLipschitz x
-  refine ⟨R, cubicBowl2D_contDiff.continuous, cubicBowl2D_contDiff,
-    LocallyLipschitz.isACOnSegmentsOn hf_lip, rfl, rfl, zero_lt_one, rfl, rfl, rfl,
-    fun _ ↦ trivial, fun k hne ↦ ?_, fun ⟨nubar, hnu_pos, hnu_le⟩ ↦ ?_, ?_, ?_, ?_⟩
-  · have h1 : (1 / 2 : ℝ) ^ (k + 1 + 2) = (1 / 2 : ℝ) ^ (k + 2) :=
-      congr_arg (fun v : H ↦ v.ofLp 1) hne
-    rw [pow_succ'] at h1
-    linarith [show (0 : ℝ) < (1 / 2 : ℝ) ^ (k + 2) by positivity]
-  · have ht : Tendsto (fun k : ℕ ↦ 200 * (1 / 2 : ℝ) ^ (k + 2)) atTop (𝓝 0) := by
-      simpa using ((tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num)
-        (by norm_num : (1 / 2 : ℝ) < 1)).comp (tendsto_add_atTop_nat 2)).const_mul 200
-    obtain ⟨k, hk⟩ := (ht.eventually (Iio_mem_nhds hnu_pos)).exists
-    have hle := hnu_le k
-    dsimp [R] at hle; rw [hg_norm k] at hle
-    linarith
-  · rw [Metric.tendsto_atTop]
-    intro ε hε
-    have ht : Tendsto (fun k : ℕ ↦ (1 / 2 : ℝ) ^ (k + 2)) atTop (𝓝 0) :=
-      (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num)
-        (by norm_num : (1 / 2 : ℝ) < 1)).comp (tendsto_add_atTop_nat 2)
-    obtain ⟨N, hN⟩ := (Metric.tendsto_atTop.1 ht) ε hε
-    refine ⟨N, fun k hk ↦ ?_⟩
-    have hdist : dist (R.x k) (0 : H) = (1 / 2 : ℝ) ^ (k + 2) := by
-      rw [dist_zero_right]
-      dsimp [R, xSeq]
-      rw [EuclideanSpace.norm_eq]
-      simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-        ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_add, Real.norm_eq_abs, sq_abs]
-      exact Real.sqrt_sq (by positivity)
-    rw [hdist]
-    have hN' := hN k hk
-    rw [Real.dist_eq, sub_zero, abs_of_pos (by positivity : (0 : ℝ) < (1 / 2 : ℝ) ^ (k + 2))] at hN'
-    exact hN'
-  · rw [mem_iInter₂]
-    intro δ hδ
-    have hgrad_half : gradient cubicBowl2D (!₂[1 / 2, 0] : H) = 0 := by
-      rw [cubicBowl2D_gradient]; ext i; fin_cases i <;> simp
-    suffices gradient cubicBowl2D (!₂[1 / 2, 0] : H) ∈ gradHull cubicBowl2D univ (1 + δ) 0 by
-      rwa [hgrad_half] at this
-    refine gradient_mem_gradHull cubicBowl2D univ ?_ (mem_univ _)
-    rw [Metric.mem_ball, dist_zero_right, EuclideanSpace.norm_eq]
-    simp [Fin.sum_univ_two]
-    linarith
-  · change (0 : H) ∉ VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (cubicBowl2D z : EReal)) 0
-    rw [innerErealClarkeSubdiff_coe_eq_singleton_of_contDiff_nw cubicBowl2D_contDiff (0 : H)]
-    intro hmem
-    rw [mem_singleton_iff] at hmem
-    have hcoord := congr_arg (fun v : H ↦ v.ofLp 0) hmem
-    rw [cubicBowl2D_gradient] at hcoord
-    simp at hcoord
+  have hf_ac : IsACOnSegmentsOn cubicBowl2D univ := LocallyLipschitz.isACOnSegmentsOn hf_lip
+  refine ⟨P, cubicBowl2D_contDiff.continuous, cubicBowl2D_contDiff, hf_ac,
+    rfl, rfl, zero_lt_one, rfl, rfl, rfl, ?_, ?_⟩
+  · refine ⟨R, fun _ ↦ trivial, fun k hne ↦ ?_, fun ⟨nubar, hnu_pos, hnu_le⟩ ↦ ?_, ?_, ?_, ?_⟩
+    · have h1 : (1 / 2 : ℝ) ^ (k + 1 + 2) = (1 / 2 : ℝ) ^ (k + 2) :=
+        congr_arg (fun v : H ↦ v.ofLp 1) hne
+      rw [pow_succ'] at h1
+      linarith [show (0 : ℝ) < (1 / 2 : ℝ) ^ (k + 2) by positivity]
+    · have ht : Tendsto (fun k : ℕ ↦ 200 * (1 / 2 : ℝ) ^ (k + 2)) atTop (𝓝 0) := by
+        simpa using ((tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num)
+          (by norm_num : (1 / 2 : ℝ) < 1)).comp (tendsto_add_atTop_nat 2)).const_mul 200
+      obtain ⟨k, hk⟩ := (ht.eventually (Iio_mem_nhds hnu_pos)).exists
+      have hle := hnu_le k
+      dsimp [R] at hle; rw [hg_norm k] at hle
+      linarith
+    · rw [Metric.tendsto_atTop]
+      intro ε hε
+      have ht : Tendsto (fun k : ℕ ↦ (1 / 2 : ℝ) ^ (k + 2)) atTop (𝓝 0) :=
+        (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num)
+          (by norm_num : (1 / 2 : ℝ) < 1)).comp (tendsto_add_atTop_nat 2)
+      obtain ⟨N, hN⟩ := (Metric.tendsto_atTop.1 ht) ε hε
+      refine ⟨N, fun k hk ↦ ?_⟩
+      have hdist : dist (R.x k) (0 : H) = (1 / 2 : ℝ) ^ (k + 2) := by
+        rw [dist_zero_right]
+        dsimp [R, xSeq]
+        rw [EuclideanSpace.norm_eq]
+        simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
+          ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_add,
+          Real.norm_eq_abs, sq_abs]
+        exact Real.sqrt_sq (by positivity)
+      rw [hdist]
+      have hN' := hN k hk
+      rw [Real.dist_eq, sub_zero,
+        abs_of_pos (by positivity : (0 : ℝ) < (1 / 2 : ℝ) ^ (k + 2))] at hN'
+      exact hN'
+    · rw [mem_iInter₂]
+      intro δ hδ
+      have hgrad_half : gradient cubicBowl2D (!₂[1 / 2, 0] : H) = 0 := by
+        rw [cubicBowl2D_gradient]; ext i; fin_cases i <;> simp
+      suffices gradient cubicBowl2D (!₂[1 / 2, 0] : H) ∈ gradHull cubicBowl2D univ (1 + δ) 0 by
+        rwa [hgrad_half] at this
+      refine gradient_mem_gradHull cubicBowl2D univ ?_ (mem_univ _)
+      rw [Metric.mem_ball, dist_zero_right, EuclideanSpace.norm_eq]
+      simp [Fin.sum_univ_two]
+      linarith
+    · change (0 : H) ∉
+        VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (cubicBowl2D z : EReal)) 0
+      rw [innerErealClarkeSubdiff_coe_eq_singleton_of_contDiff_nw cubicBowl2D_contDiff (0 : H)]
+      intro hmem
+      rw [mem_singleton_iff] at hmem
+      have hcoord := congr_arg (fun v : H ↦ v.ofLp 0) hmem
+      rw [cubicBowl2D_gradient] at hcoord
+      simp at hcoord
+  · intro _ _ _ R_ad hR_ad
+    have hH : SatisfiesHypothesisH cubicBowl2D univ :=
+      ⟨cubicBowl2D_contDiff.continuous, isOpen_univ, cubicBowl2D_contDiff.contDiffOn, by simp⟩
+    have hae := gs_convergence_fixed_radius_ae hH hf_ac
+      (P := P) rfl rfl zero_lt_one rfl rfl rfl hR_ad
+    filter_upwards [hae] with ω hω hbdd hall_act hnot_inf xbar hxbar
+    rcases hω.2 with ⟨k₀, _, _, _, hk₀_not⟩ | ⟨_, _, hbot⟩ | ⟨_, _, hpos, _⟩ |
+        ⟨_, _, _, hclust⟩
+    · exact absurd (hall_act (k₀ + 1)) hk₀_not
+    · obtain ⟨fbar, hfbar⟩ := hbdd
+      obtain ⟨N, hN⟩ := (tendsto_atBot.1 hbot (fbar - 1)).exists
+      have hle := hfbar (mem_range_self N)
+      change cubicBowl2D ((R_ad ω).x N) ≤ fbar - 1 at hN
+      change fbar ≤ cubicBowl2D ((R_ad ω).x N) at hle
+      linarith
+    · exact absurd hpos hnot_inf
+    · exact (hclust xbar hxbar).2.2 hf_lip
 
 /-! ### Joint Intended-Domain Non-Vacuity Witness -/
 
@@ -1002,19 +1045,21 @@ private lemma nonLipHingeSqrt_horizonSubdiff_zero :
 On `H = ℝ`, `D = {0}ᶜ`, and `f(x) = if x ≤ 0 then x else √x` (which is continuous on `ℝ`,
 non-Lipschitz at `0`, and `C^∞` on `D`), `SatisfiesHypothesisH f D`,
 `IsDirectionallyLipschitz f`, `IsACOnSegmentsOn f univ`, and all three regularity conditions in
-`(12)` at `x̄ = 0` (`∂_C f(0) = [1, ∞) ≠ ∅`, `0 ∉ ∂_C f(0)`, and
+`(11)` at `x̄ = 0` (`∂_C f(0) = [1, ∞) ≠ ∅`, `0 ∉ ∂_C f(0)`, and
 `-proj_{∂_C f(0)}(0) = -1 ∈ (-∞, 0) = int((∂_C^∞ f(0))^*)`) hold simultaneously, together with
 `IsProbabilityMeasure (gsProductMeasure 2)`. -/
 theorem joint_nonvacuity_nonlipschitz_witness :
-    let f : ℝ → ℝ := fun x ↦ if x ≤ 0 then x else Real.sqrt x
-    let D : Set ℝ := ({0} : Set ℝ)ᶜ
-    SatisfiesHypothesisH f D ∧
-    IsDirectionallyLipschitz (fun z ↦ (f z : EReal)) ∧
-    IsACOnSegmentsOn f univ ∧
-    (0 : ℝ) ∉ VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) 0 ∧
-    (VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) 0).Nonempty ∧
-    (-projConvex (VariationalAnalysis.innerErealClarkeSubdiff (fun z ↦ (f z : EReal)) 0) 0 ∈
-      interior (polarSet (innerErealClarkeHorizonSubdiff (fun z ↦ (f z : EReal)) 0))) ∧
+    SatisfiesHypothesisH (fun x : ℝ ↦ if x ≤ 0 then x else Real.sqrt x) ({0} : Set ℝ)ᶜ ∧
+    IsDirectionallyLipschitz (fun z : ℝ ↦ ((if z ≤ 0 then z else Real.sqrt z : ℝ) : EReal)) ∧
+    IsACOnSegmentsOn (fun x : ℝ ↦ if x ≤ 0 then x else Real.sqrt x) univ ∧
+    (0 : ℝ) ∉ VariationalAnalysis.innerErealClarkeSubdiff
+      (fun z : ℝ ↦ ((if z ≤ 0 then z else Real.sqrt z : ℝ) : EReal)) 0 ∧
+    (VariationalAnalysis.innerErealClarkeSubdiff
+      (fun z : ℝ ↦ ((if z ≤ 0 then z else Real.sqrt z : ℝ) : EReal)) 0).Nonempty ∧
+    (-projConvex (VariationalAnalysis.innerErealClarkeSubdiff
+      (fun z : ℝ ↦ ((if z ≤ 0 then z else Real.sqrt z : ℝ) : EReal)) 0) 0 ∈
+      interior (polarSet (innerErealClarkeHorizonSubdiff
+        (fun z : ℝ ↦ ((if z ≤ 0 then z else Real.sqrt z : ℝ) : EReal)) 0))) ∧
     IsProbabilityMeasure (gsProductMeasure (H := ℝ) 2) := by
   have hmain :
       SatisfiesHypothesisH nonLipHingeSqrt ({0}ᶜ : Set ℝ) ∧

@@ -13,9 +13,9 @@ module
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
-public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
 import TauCeti.LinearAlgebra.Matrix.SchurComplement
 
@@ -68,24 +68,24 @@ formalized under standard Lean axioms.
   `posSemidef_fromBlocks_iff_of_posDef`, `posSemidef_fromBlocks_three_iff_of_posDef`,
   `diagPseudoInv`, `posSemidef_sub_of_fromBlocks_three_diag_posSemidef`, `symmPseudoInv`,
   `posSemidef_sub_of_fromBlocks_three_posSemidef_diag`) correspond to the LMI reformulations in
-  `\label{thm:1}` and `\label{thm:2}`, generalized
-  Schur complements for singular `Z ∈ \mathbb{S}_+^{N_x}`, and zero-precision sensor pruning in
-  `double.tex`.
+  Theorem 1 and Theorem 2, generalized Schur complements for singular `Z ∈ \mathbb{S}_+^{N_x}`,
+  and zero-precision sensor pruning in `double.tex`.
 * Young-relation LMI and Lyapunov inverse/pseudoinverse dominance (`youngLMI`, `youngLMI_iff`,
   `mul_add_mul_le_of_youngLMI`, `posSemidef_inv_sub_of_mul_add_mul_le`,
   `posSemidef_inv_sub_of_youngLMI`, `posSemidef_conj_symmPseudoInv_sub_conj_of_youngLMI`)
-  correspond to `\label{eqn:young}` and `\label{eqn:delta}` in the proof of `\label{thm:2}`.
+  correspond to the Young-relation inequality and coupling LMI (Eq. (42c)) in the proof of
+  Theorem 2.
 * Trace monotonicity and reweighted precision weights (`trace_le_of_posSemidef_sub`,
   `trace_conj_le_of_posSemidef_sub`, `reweightedPrecisionDiag`, `posDef_reweightedPrecisionDiag`,
   `sum_log_add_le_add_trace_reweighted`) correspond to the iteratively reweighted scheme
-  `W_{j+1} = (S^*_{k,j} + ε I)⁻¹` in `\label{rem:improveSparseness}`.
+  `W_{j+1} = (S^*_{k,j} + ε I)⁻¹` in Remark 1.
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2106_06906
 
@@ -217,7 +217,8 @@ noncomputable def diagPseudoInv {ι : Type*} [DecidableEq ι] (s : ι → ℝ) :
 
 /-- Definitional unfolding of `diagPseudoInv`. -/
 theorem diagPseudoInv_def {ι : Type*} [DecidableEq ι] (s : ι → ℝ) :
-    diagPseudoInv s = Matrix.diagonal (fun i ↦ if s i = 0 then 0 else (s i)⁻¹) :=
+    diagPseudoInv s = Matrix.diagonal (fun i ↦ if s i = 0 then 0 else (s i)⁻¹) := by
+  unfold diagPseudoInv
   rfl
 
 /-- Entry `(i, j)` of `diagPseudoInv s`. -/
@@ -348,7 +349,8 @@ noncomputable def symmPseudoInv {n : Type*} [Fintype n] [DecidableEq n]
 theorem symmPseudoInv_def {n : Type*} [Fintype n] [DecidableEq n]
     (Z : Matrix n n ℝ) (hZ : Z.IsHermitian) :
     symmPseudoInv Z hZ = (hZ.eigenvectorUnitary : Matrix n n ℝ) *
-      diagPseudoInv hZ.eigenvalues * (hZ.eigenvectorUnitary : Matrix n n ℝ)ᵀ :=
+      diagPseudoInv hZ.eigenvalues * (hZ.eigenvectorUnitary : Matrix n n ℝ)ᵀ := by
+  unfold symmPseudoInv
   rfl
 
 /-- The spectral pseudoinverse of a real symmetric matrix is symmetric. -/
@@ -731,7 +733,8 @@ noncomputable def youngLMI {n : Type*} [DecidableEq n]
 theorem youngLMI_def {n : Type*} [DecidableEq n] (δ : ℝ) (P Z : Matrix n n ℝ) :
     youngLMI δ P Z = Matrix.fromBlocks (2 • (1 : Matrix n n ℝ))
       (Matrix.fromCols P Z) (Matrix.fromRows P Z)
-      (Matrix.fromBlocks (δ⁻¹ • (1 : Matrix n n ℝ)) 0 0 (δ • (1 : Matrix n n ℝ))) :=
+      (Matrix.fromBlocks (δ⁻¹ • (1 : Matrix n n ℝ)) 0 0 (δ • (1 : Matrix n n ℝ))) := by
+  unfold youngLMI
   rfl
 
 /-- Entry `(i, j)` of `youngLMI δ P Z`. -/
@@ -740,7 +743,8 @@ theorem youngLMI_apply {n : Type*} [DecidableEq n]
     (δ : ℝ) (P Z : Matrix n n ℝ) (i j : n ⊕ (n ⊕ n)) :
     youngLMI δ P Z i j = Matrix.fromBlocks (2 • (1 : Matrix n n ℝ))
       (Matrix.fromCols P Z) (Matrix.fromRows P Z)
-      (Matrix.fromBlocks (δ⁻¹ • (1 : Matrix n n ℝ)) 0 0 (δ • (1 : Matrix n n ℝ))) i j :=
+      (Matrix.fromBlocks (δ⁻¹ • (1 : Matrix n n ℝ)) 0 0 (δ • (1 : Matrix n n ℝ))) i j := by
+  unfold youngLMI
   rfl
 
 /-- For `δ > 0` and symmetric `P, Z`, `youngLMI δ P Z` is positive semidefinite if and only if
@@ -968,7 +972,8 @@ noncomputable def reweightedPrecisionDiag {ι : Type*} [DecidableEq ι]
 
 /-- Definitional unfolding of `reweightedPrecisionDiag`. -/
 theorem reweightedPrecisionDiag_def {ι : Type*} [DecidableEq ι] (s : ι → ℝ) (ε : ℝ) :
-    reweightedPrecisionDiag s ε = Matrix.diagonal (fun i ↦ (s i + ε)⁻¹) :=
+    reweightedPrecisionDiag s ε = Matrix.diagonal (fun i ↦ (s i + ε)⁻¹) := by
+  unfold reweightedPrecisionDiag
   rfl
 
 /-- Entry `(i, j)` of `reweightedPrecisionDiag s ε`. -/

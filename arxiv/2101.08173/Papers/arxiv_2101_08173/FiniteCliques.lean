@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Asaf Shapira and Mykhaylo Tyomkyn,
-"Quasirandom Graphs and the Pantograph Equation", arXiv:2101.08173 (v1),
+"Quasirandom Graphs and the Pantograph Equation", arXiv:2101.08173 (v2),
 https://arxiv.org/abs/2101.08173. Original paper copyright (c) 2021 Asaf Shapira and
 Mykhaylo Tyomkyn, licensed under Creative Commons Attribution 4.0 International (CC BY 4.0,
 https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
@@ -21,7 +21,7 @@ import PaperLib.Analysis.Polynomial.KurtzRealRoots
 # Finite Clique Families Are Not Forcing
 
 This module formalizes Section 1 and Section 3.1 of Shapira and Tyomkyn (*Quasirandom Graphs and
-the Pantograph Equation*, `arXiv:2101.08173v1`) under standard Lean axioms: uniqueness of
+the Pantograph Equation*, `arXiv:2101.08173v2`) under standard Lean axioms: uniqueness of
 solutions to the autonomous and pantograph initial-value problems via Mahler's deformed exponential,
 Kurtz's real-root criterion (``) and sharpness of the constant `4`, labeled
 clique counts in complete multipartite graphs, and the proof that no finite family of cliques
@@ -62,7 +62,7 @@ non-real roots of the truncated deformed exponential when `p > 1 / 2`.
 ## Source correspondence
 
 - Section 1 (`The pantograph equation and its solution`, `main.tex`,
-  `arXiv:2101.08173v1`, lines 58–78):
+  `arXiv:2101.08173v2`, lines 58–78):
   - Autonomous linear initial-value problem `y'(x) = p y(x), y(0) = 1` (lines 60–63):
     `autonomous_ode_unique_solution`.
   - Pantograph initial-value problem `y'(x) = y(p x), y(0) = 1` (`0 < p ≤ 1`) and

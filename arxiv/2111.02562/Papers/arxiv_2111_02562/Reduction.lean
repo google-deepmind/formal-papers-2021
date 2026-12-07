@@ -29,7 +29,7 @@ import TauCeti.RingTheory.Ideal.LiesOver
 # Reduction from `R_E` to `gcd(#E(𝔽_p), p - 1) = 1` for `arXiv:2111.02562`
 
 This file formalizes the reduction in the introduction (`main.tex:329-334`) of Nuno Arala's paper
-*"On the density of a set of primes associated to an elliptic curve"* (`arXiv:2111.02562v1`,
+*"On the density of a set of primes associated to an elliptic curve"* (`arXiv:2111.02562v3`,
 *Journal of Number Theory*, 2023):
 
 1. **Hasse-bound elimination (`frobeniusTraceAt_eq_one_of_prime_dvd_cardModP`)**: for a prime

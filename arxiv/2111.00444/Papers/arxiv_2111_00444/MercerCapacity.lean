@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jieao Zhu, Zijian Zhang, Zhongzhichao Wan,
-   Linglong Dai, "Finite-Time Capacity: Making Exceed-Shannon Possible?", arXiv:2111.00444 (v1),
+   Linglong Dai, "Finite-Time Capacity: Making Exceed-Shannon Possible?", arXiv:2111.00444 (v3),
    https://arxiv.org/abs/2111.00444. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -22,7 +22,7 @@ import TauCeti.LinearAlgebra.Matrix.Vec
 # Section III-B, Appendix A, and Appendix B: Closed-Form AWGN Mercer Capacity Formula
 
 Formalizes Section III-B (Theorem 1, Lemma 1, Remarks 1–2), Appendix A, and Appendix B of
-Jieao Zhu et al., *"Finite-Time Capacity: Making Exceed-Shannon Possible?"* (`arXiv:2111.00444v1`).
+Jieao Zhu et al., *"Finite-Time Capacity: Making Exceed-Shannon Possible?"* (`arXiv:2111.00444v3`).
 -/
 
 public section

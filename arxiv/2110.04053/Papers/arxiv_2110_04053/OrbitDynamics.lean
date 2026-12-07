@@ -53,11 +53,11 @@ $\mathbb{Q} + \mathbb{Q}\alpha + \mathbb{Q}\beta$, proved under standard Lean ax
 
 Corresponds to `arXiv:2110.04053v4` (`hrt.tex`):
 
-- `` (lines 234--249): definition and bijectivity of
+- Theorem 2 (`hrt.tex:234-249`): definition and bijectivity of
   $\alpha_{(-\beta, \alpha)} : [0, 1)^2 \to [0, 1)^2$, rational span
   $\mathbb{Q} + \mathbb{Q}\alpha + \mathbb{Q}\beta$, and the $\dim_{\mathbb{Q}} = 2$ and
   $\dim_{\mathbb{Q}} = 3$ dynamical regimes.
-- `` (lines 344--378): forward-orbit invariance under $\alpha_\gamma$, infinitude of
+- Section 2 (`hrt.tex:344-378`): forward-orbit invariance under $\alpha_\gamma$, infinitude of
   nonempty $\alpha_{(-\beta, \alpha)}$-invariant subsets when $\dim_{\mathbb{Q}} = 2$, and
   forward-orbit density in $[0, 1)^2$ and $[0, 1]^2$ when $\dim_{\mathbb{Q}} = 3$.
 
@@ -264,7 +264,7 @@ theorem mem_ratSpanOnePair_iff {α β x : ℝ} :
     · simpa [Rat.smul_def] using Submodule.smul_mem W q₂ (snd_mem_ratSpanOnePair α β)
 
 /-- The `ℚ`-submodule `ratSpanOnePair α β` is finitely generated over `ℚ`. -/
-instance instModuleFiniteRatSpanOnePair (α β : ℝ) : Module.Finite ℚ (ratSpanOnePair α β) :=
+scoped instance instModuleFiniteRatSpanOnePair (α β : ℝ) : Module.Finite ℚ (ratSpanOnePair α β) :=
   Module.Finite.iff_fg.mpr (Submodule.fg_span (Set.toFinite ({1, α, β} : Set ℝ)))
 
 private lemma range_vecThree_eq (α β : ℝ) :
@@ -291,6 +291,7 @@ theorem finrank_ratSpanOnePair_eq_one_iff {α β : ℝ} :
   let L := Submodule.span ℚ ({(1 : ℝ)} : Set ℝ)
   have hle : L ≤ ratSpanOnePair α β := Submodule.span_mono (by simp)
   have hfin1 : Module.finrank ℚ L = 1 := finrank_span_singleton (one_ne_zero : (1 : ℝ) ≠ 0)
+  have : Module.Finite ℚ (ratSpanOnePair α β) := instModuleFiniteRatSpanOnePair α β
   refine ⟨fun hdim ↦ ?_, ?_⟩
   · have hEq := Submodule.eq_of_le_of_finrank_eq hle (hfin1.trans hdim.symm)
     obtain ⟨q₁, hq₁⟩ := Submodule.mem_span_singleton.mp (hEq.symm ▸ fst_mem_ratSpanOnePair α β)

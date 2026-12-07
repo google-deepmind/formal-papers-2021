@@ -26,7 +26,7 @@ import Mathlib.Tactic
 
 This module formalizes Subsections 4.1 (`\label{simil}`--`\label{REns}`, `(4.28)`--`(4.33)`) and
 4.2 (`\label{FMscalu}`--`\label{KBXmatu}`, `(4.34)`--`(4.38)`) of Pascal Baseilhac,
-*Freidel--Maillet type presentations of $U_q(sl_2)$* (`arXiv:2106.11715v1`,
+*Freidel--Maillet type presentations of $U_q(sl_2)$* (`arXiv:2106.11715v2`,
 `main.tex` lines 1773--1871) under standard Lean axioms.
 
 ## Main declarations

@@ -1,23 +1,25 @@
-# Low-Bandwidth Recovery of Linear Functions of Reed–Solomon-Encoded Data (`arXiv:2107.11847v1`)
+# Low-Bandwidth Recovery of Linear Functions of Reed–Solomon-Encoded Data (`arXiv:2107.11847v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the mathematical definitions, remarks, lemmas, propositions, theorems,
 corollaries, and lower bounds of Noah Shutty and Mary Wootters, *Low-bandwidth recovery of linear
-functions of Reed-Solomon-encoded data* (`arXiv:2107.11847v1`, ITCS 2022, LIPIcs vol. 215,
+functions of Reed-Solomon-encoded data* (`arXiv:2107.11847v3`, ITCS 2022, LIPIcs vol. 215,
 Art. 117).
 
 ## Formalization Notes
 
 The notes below record statement discrepancies, boundary conditions, and literature notes encountered
 while formalizing Noah Shutty and Mary Wootters, *Low-bandwidth recovery of linear functions of
-Reed-Solomon-encoded data* (`arXiv:2107.11847v1`, ITCS 2022, LIPIcs vol. 215, Art. 117). Every
+Reed-Solomon-encoded data* (`arXiv:2107.11847v3`, ITCS 2022, LIPIcs vol. 215, Art. 117). Every
 counterexample and boundary witness referenced below is proved under standard Lean axioms in
 `Papers.arxiv_2107_11847.MDSCorollaries`.
 
 ---
 
-### 1. Circular-Shift Exponent Modulus in Remark 6 (`framework.tex:29`, `arXiv:2107.11847v1`)
+### 1. Circular-Shift Exponent Modulus in Remark 6 (`framework.tex:29`, `arXiv:2107.11847v3`)
 
-- **Source statement (`framework.tex:25–30`, `arXiv:2107.11847v1`)**: Writing
+- **Source statement (`framework.tex:25–30`, `arXiv:2107.11847v3`)**: Writing
   $x \in \{0, 1, \ldots, Q - 1\}$ in base $q$ ($Q = q^t$) as $x = \sum_{b=0}^{t-1} x_b q^b$ with
   $x_b \in \{0, \ldots, q - 1\}$, Remark 6 states
   $$\sigma_i(x) = \left\{ \sum_{b=0}^{t-1} x_b q^{b + i \bmod t - 1} \right\}.$$
@@ -34,9 +36,9 @@ counterexample and boundary witness referenced below is proved under standard Le
 
 ---
 
-### 2. Boundary Inequality `j_min ≤ d` vs. `j_min < d` in Definition 8 (`framework.tex:35`, `arXiv:2107.11847v1`)
+### 2. Boundary Inequality `j_min ≤ d` vs. `j_min < d` in Definition 8 (`framework.tex:35`, `arXiv:2107.11847v3`)
 
-- **Source statement (`framework.tex:35` and `proofs.tex:13–24`, `arXiv:2107.11847v1`)**:
+- **Source statement (`framework.tex:35` and `proofs.tex:13–24`, `arXiv:2107.11847v3`)**:
   Definition 8 requires $j_{\min} < d$, while the discussion and proof of Theorem 12
   (`intro.tex:106`, `proofs.tex:13–24`) highlight the binary extension instance
   $q = 2$, $t = 2$, $Q = 4$, $k = 1$ (rate $1/4$, downloading $1$ bit per node) using
@@ -52,9 +54,9 @@ counterexample and boundary witness referenced below is proved under standard Le
 
 ---
 
-### 3. Integer Dimension Bound `k ≤ (1 - ε) n` and `ε < 1` in Theorem 3 (`intro.tex:90–96`, `arXiv:2107.11847v1`)
+### 3. Integer Dimension Bound `k ≤ (1 - ε) n` and `ε < 1` in Theorem 3 (`intro.tex:90–96`, `arXiv:2107.11847v3`)
 
-- **Source statement (`intro.tex:90–96`, `arXiv:2107.11847v1`)**: Theorem 3 fixes real
+- **Source statement (`intro.tex:90–96`, `arXiv:2107.11847v3`)**: Theorem 3 fixes real
   parameters $\varepsilon > \gamma > 0$, lets $n = Q = q^t$ ($t \ge 2$) for any prime power
   $q \ge q_0 = \Theta(1 / (\varepsilon - \gamma))$, and writes *"let $k = (1 - \varepsilon) n$"* for
   the dimension of the Reed–Solomon code $\mathcal{C} : \mathbb{F}^k \to \mathbb{F}^n$.
@@ -74,9 +76,9 @@ counterexample and boundary witness referenced below is proved under standard Le
 
 ---
 
-### 4. Boundary Condition `k < n` in Observation 18 (`lb.tex:15–21`, `arXiv:2107.11847v1`)
+### 4. Boundary Condition `k < n` in Observation 18 (`lb.tex:15–21`, `arXiv:2107.11847v3`)
 
-- **Source statement (`lb.tex:15–21`, `arXiv:2107.11847v1`)**: For $\mathbb{F} = \mathbb{F}_Q$
+- **Source statement (`lb.tex:15–21`, `arXiv:2107.11847v3`)**: For $\mathbb{F} = \mathbb{F}_Q$
   ($Q = q^t$) and a non-maximal MDS code $\mathcal{C} : \mathbb{F}^k \to \mathbb{F}^n$, Observation 18
   states that any linear evaluation scheme over $\mathbb{B} = \mathbb{F}_q$ for all
   linear functions $\mathbb{F}^k \to \mathbb{F}$ has bandwidth
@@ -96,9 +98,9 @@ counterexample and boundary witness referenced below is proved under standard Le
 
 ---
 
-### 5. MDS Covering-Radius Conjecture and `k = 1` Edge Case in Corollary 20 (`lb.tex:37–62`, `arXiv:2107.11847v1`)
+### 5. MDS Covering-Radius Conjecture and `k = 1` Edge Case in Corollary 20 (`lb.tex:37–62`, `arXiv:2107.11847v3`)
 
-- **Source statement (`lb.tex:37–62`, `arXiv:2107.11847v1`)**: Corollary 20 states that for
+- **Source statement (`lb.tex:37–62`, `arXiv:2107.11847v3`)**: Corollary 20 states that for
   any MDS code $\mathcal{C} : \mathbb{F}^k \to \mathbb{F}^n$ over $\mathbb{F} = \mathbb{F}_Q$
   ($Q = q^t$) with $n > k + 1$, any linear evaluation scheme for $\mathcal{P} = \mathbb{F}^k$ over
   $\mathbb{B} = \mathbb{F}_q$ has bandwidth $b \ge n \log_q(n / (n - k + 3))$. Its proof invokes:
@@ -141,9 +143,9 @@ counterexample and boundary witness referenced below is proved under standard Le
 
 ---
 
-### 6. Strict Erasure Budget in Remark 8 (`proofs.tex:89–94`, `arXiv:2107.11847v1`)
+### 6. Strict Erasure Budget in Remark 8 (`proofs.tex:89–94`, `arXiv:2107.11847v3`)
 
-- **Source statement (`proofs.tex:89–94`, `arXiv:2107.11847v1`)**: Remark 8 states that the
+- **Source statement (`proofs.tex:89–94`, `arXiv:2107.11847v3`)**: Remark 8 states that the
   scheme of Theorem 13 can be used for shorter Reed–Solomon codes with $n < Q$ as long as
   $Q - n \le \gamma Q$, and that *"In total, the number of failed or nonexistent nodes can be at most $\gamma Q$."*
 - **Note**: Because Theorem 13 requires the failure set $\mathcal{I}_{\mathrm{ext}}$ of the
@@ -179,14 +181,14 @@ counterexample and boundary witness referenced below is proved under standard Le
 - **Title**: *Low-bandwidth recovery of linear functions of Reed-Solomon-encoded data*
 - **Author(s)**: Noah Shutty, Mary Wootters
 - **Copyright**: Copyright © 2021 Noah Shutty, Mary Wootters (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.11847 (`arXiv:2107.11847v1`); DOI: https://doi.org/10.4230/LIPIcs.ITCS.2022.117; ITCS 2022, LIPIcs vol. 215, Art. 117
+- **Source**: https://arxiv.org/abs/2107.11847 (`arXiv:2107.11847v3`); DOI: https://doi.org/10.4230/LIPIcs.ITCS.2022.117; ITCS 2022, LIPIcs vol. 215, Art. 117
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Formalized version**: `arXiv:2107.11847v1` (latest and only version on arXiv).
+- **Formalized version**: `arXiv:2107.11847v3` (latest and only version on arXiv).
 - **Open-conjecture disclosure (Corollary 20, Appendix A)**: Every main theorem and compiled remark in
   Sections 1–5 (Theorem 3, Remark 3, Remark 4, Proposition 5,
   Lemma 6, Lemma 10, Theorem 11, Theorem 12, Claim 14, Claim 15,

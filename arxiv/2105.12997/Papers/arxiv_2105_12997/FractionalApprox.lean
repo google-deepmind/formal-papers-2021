@@ -46,7 +46,7 @@ Formalizes Proposition 1 of `arXiv:2105.12997v1` (Eqs. (11)–(12)):
 * `arXiv:2105.12997v1`, Section 2 (Proposition 1, Eqs. (11)–(12)).
 -/
 
-@[expose] public section
+public section
 
 open Asymptotics Complex Filter MeasureTheory NumericalAnalysis Set
 open scoped Convolution ENNReal FourierTransform Topology

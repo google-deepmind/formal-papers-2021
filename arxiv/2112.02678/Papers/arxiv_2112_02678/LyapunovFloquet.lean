@@ -64,23 +64,23 @@ normalization invariance, and a concrete non-degenerate oscillatory witness.
 
 Read against `Burnett_JGCD_arXiv_winter2021.tex`
 (arXiv:2112.02678v1):
-- Section 2, `\label{FS_rm1}`, `\label{LFintro1}`–`\label{LFintro6}`, `\label{FS_rm2}`:
+- Section 2, Eqs. (1)–(8):
   `lfPeriodicFactor`, `lfPeriodicFactor_self`, `isUnit_lfPeriodicFactor`,
   `lfPeriodicFactor_add_period`, `lfPeriodicFactor_add_nat_mul_period`,
   `hasDerivAt_lfPeriodicFactor`, `lf_matrix_ode_iff`, `hasDerivAt_lf_transform_iff`,
   `hasDerivAt_lfPeriodicFactor_transform_iff`, `hasDerivAt_lf_eigenvector_mode`,
   `hasDerivAt_lf_modal_sum`, `hasDerivAt_lf_modal_sum_zero`.
-- Section 2, `\label{doeToCart1}`, `\label{transF3}`, `\label{doeToCart4}`:
+- Section 2, Eqs. (9)–(11):
   `linearPropagator_conj_of_coordTransform`, `monodromyOp_conj_of_coordTransform`,
   `exp_smul_conj_monodromyOp_of_coordTransform`, `lfPeriodicFactor_conj_of_coordTransform`,
   `periodic_lfPeriodicFactor_conj_of_coordTransform`, `lfPeriodicFactor_conj_self`,
   `hasDerivAt_lfPeriodicFactor_conj_of_coordTransform`.
-- Section 2, `\label{relpos1}`: `euclidNorm`, `lvlhEr`, `lvlhEn`, `lvlhEt`, `lvlhDCM`,
+- Section 2, Eqs. (12)–(13): `euclidNorm`, `lvlhEr`, `lvlhEn`, `lvlhEt`, `lvlhDCM`,
   `lvlh_orthonormal_triad`, `lvlhDCM_transpose_mul`, `lvlhDCM_det`.
 - Section 2.1, line 211: `realModeConstSum`, `realModeConstDiff`, `realModeConstSum_conj`,
   `realModeConstDiff_conj`, `conj_mode_pair_eq_real`.
-- Section 2.1, `\label{xRescale}`: `sum_rescaled_modes_eq`.
-- Section 2.2, `\label{VOP1}`–`\label{VOP5}`, `\label{SF1}`: `perturbationMatrix`,
+- Section 2.1, Eq. (26): `sum_rescaled_modes_eq`.
+- Section 2.2, Eqs. (27)–(34): `perturbationMatrix`,
   `modalControlMatrix`, `vop_nonlinear_iff`, `vop_linear_iff`,
   `vop_unperturbed_control_iff`, `vop_tracking_error_iff`, `vop_slowFast_iff`.
 - Section 3.1, Eqs. (47)–(51): `firstOrderModalCorr`,
@@ -88,7 +88,7 @@ Read against `Burnett_JGCD_arXiv_winter2021.tex`
   `norm_sub_firstOrderApprox_le`.
 -/
 
-@[expose] public section
+public section
 
 open MeasureTheory Set intervalIntegral
 open scoped Matrix Matrix.Norms.Operator ComplexConjugate
@@ -110,7 +110,7 @@ noncomputable def lfPeriodicFactor (A : ℝ → B) (Λ : B) (t₀ t : ℝ) : B :
 /-- Unfolded propagator-exponential formula for `lfPeriodicFactor`. -/
 theorem lfPeriodicFactor_def (A : ℝ → B) (Λ : B) (t₀ t : ℝ) :
     lfPeriodicFactor A Λ t₀ t =
-      TauCeti.linearPropagator A t t₀ * NormedSpace.exp ((-(t - t₀)) • Λ) := rfl
+      TauCeti.linearPropagator A t t₀ * NormedSpace.exp ((-(t - t₀)) • Λ) := by rfl
 
 /-- Explicit two-sided inverse `exp ((t - t₀) • Λ) * Φ(t₀, t)` of `lfPeriodicFactor`. -/
 noncomputable def lfPeriodicFactorInv (A : ℝ → B) (Λ : B) (t₀ t : ℝ) : B :=
@@ -119,7 +119,7 @@ noncomputable def lfPeriodicFactorInv (A : ℝ → B) (Λ : B) (t₀ t : ℝ) : 
 /-- Unfolded formula for `lfPeriodicFactorInv`. -/
 theorem lfPeriodicFactorInv_def (A : ℝ → B) (Λ : B) (t₀ t : ℝ) :
     lfPeriodicFactorInv A Λ t₀ t =
-      NormedSpace.exp ((t - t₀) • Λ) * TauCeti.linearPropagator A t₀ t := rfl
+      NormedSpace.exp ((t - t₀) • Λ) * TauCeti.linearPropagator A t₀ t := by rfl
 
 variable [CompleteSpace B]
 
@@ -307,7 +307,7 @@ theorem hasDerivAt_lf_modal_sum {𝕜 : Type*} [RCLike 𝕜] {ι : Type*} [Finty
   exact Finset.sum_congr rfl fun i _ ↦ (Matrix.mulVec_smul (A t) (c i) _).symm
 
 omit [DecidableEq n] in
-/-- Epoch-zero specialization (`t₀ = 0`) of `hasDerivAt_lf_modal_sum` (Eq. `\label{FS_rm2}`). -/
+/-- Epoch-zero specialization (`t₀ = 0`) of `hasDerivAt_lf_modal_sum` (Eq. (8)). -/
 theorem hasDerivAt_lf_modal_sum_zero {𝕜 : Type*} [RCLike 𝕜] {ι : Type*} [Fintype ι]
     {P A : ℝ → Matrix n n 𝕜} {Λ : Matrix n n 𝕜} {lam : ι → 𝕜} {v : ι → n → 𝕜}
     (c : ι → 𝕜) (t : ℝ)
@@ -328,14 +328,14 @@ section Realification
 noncomputable def realModeConstSum (c_m c_n : ℂ) : ℂ := (c_m + c_n) / 2
 
 /-- Unfolded formula for `realModeConstSum`. -/
-theorem realModeConstSum_def (c_m c_n : ℂ) : realModeConstSum c_m c_n = (c_m + c_n) / 2 := rfl
+theorem realModeConstSum_def (c_m c_n : ℂ) : realModeConstSum c_m c_n = (c_m + c_n) / 2 := by rfl
 
 /-- Real mode constant `\tilde{c}_n = (c_m - c_n) / (2i)` from a conjugate pair `(c_m, c_n)`. -/
 noncomputable def realModeConstDiff (c_m c_n : ℂ) : ℂ := (c_m - c_n) / (2 * Complex.I)
 
 /-- Unfolded formula for `realModeConstDiff`. -/
 theorem realModeConstDiff_def (c_m c_n : ℂ) :
-    realModeConstDiff c_m c_n = (c_m - c_n) / (2 * Complex.I) := rfl
+    realModeConstDiff c_m c_n = (c_m - c_n) / (2 * Complex.I) := by rfl
 
 /-- For `c_n = starRingEnd ℂ c_m`, `realModeConstSum` equals the real part `c_m.re`. -/
 @[simp, grind =]
@@ -452,7 +452,7 @@ theorem exp_smul_conj_monodromyOp_of_coordTransform
   rw [smul_conj_matrix, Matrix.exp_conj (G t₀) (T • Λ_y) (hG_unit t₀), hΛ_y,
     ← monodromyOp_conj_of_coordTransform hAx hAy hG_per hG_unit hG_deriv hG_ode t₀]
 
-/-- **Coordinate transformation of the LF periodic factor (Eq. `\label{transF3}`).**
+/-- **Coordinate transformation of the LF periodic factor (Eq. (10)).**
 Under `x = G(t) y`, `G(t) lfPeriodicFactor A_y Λ_y t₀ t G(t₀)⁻¹ =
 lfPeriodicFactor A_x (G(t₀) Λ_y G(t₀)⁻¹) t₀ t`. -/
 theorem lfPeriodicFactor_conj_of_coordTransform
@@ -519,7 +519,7 @@ section LVLHFrame
 noncomputable def euclidNorm (v : Fin 3 → ℝ) : ℝ := Real.sqrt (v ⬝ᵥ v)
 
 /-- Unfolded dot-product square-root formula for `euclidNorm`. -/
-theorem euclidNorm_def (v : Fin 3 → ℝ) : euclidNorm v = Real.sqrt (v ⬝ᵥ v) := rfl
+theorem euclidNorm_def (v : Fin 3 → ℝ) : euclidNorm v = Real.sqrt (v ⬝ᵥ v) := by rfl
 
 /-- `euclidNorm v` coincides with the `EuclideanSpace ℝ (Fin 3)` norm of `WithLp.toLp 2 v`. -/
 @[simp, grind =]
@@ -546,7 +546,7 @@ private lemma dotProduct_inv_euclidNorm_self {v : Fin 3 → ℝ} (hv : v ≠ 0) 
 noncomputable def lvlhEr (r_c : Fin 3 → ℝ) : Fin 3 → ℝ := (euclidNorm r_c)⁻¹ • r_c
 
 /-- Unfolded formula for `lvlhEr`. -/
-theorem lvlhEr_def (r_c : Fin 3 → ℝ) : lvlhEr r_c = (euclidNorm r_c)⁻¹ • r_c := rfl
+theorem lvlhEr_def (r_c : Fin 3 → ℝ) : lvlhEr r_c = (euclidNorm r_c)⁻¹ • r_c := by rfl
 
 /-- Orbit-normal unit vector `e_n = h_c / ‖h_c‖` where `h_c = r_c × v_c`. -/
 noncomputable def lvlhEn (r_c v_c : Fin 3 → ℝ) : Fin 3 → ℝ :=
@@ -554,13 +554,13 @@ noncomputable def lvlhEn (r_c v_c : Fin 3 → ℝ) : Fin 3 → ℝ :=
 
 /-- Unfolded formula for `lvlhEn`. -/
 theorem lvlhEn_def (r_c v_c : Fin 3 → ℝ) :
-    lvlhEn r_c v_c = (euclidNorm (r_c ⨯₃ v_c))⁻¹ • (r_c ⨯₃ v_c) := rfl
+    lvlhEn r_c v_c = (euclidNorm (r_c ⨯₃ v_c))⁻¹ • (r_c ⨯₃ v_c) := by rfl
 
 /-- Along-track unit vector `e_t = e_n × e_r` completing the LVLH triad. -/
 noncomputable def lvlhEt (r_c v_c : Fin 3 → ℝ) : Fin 3 → ℝ := lvlhEn r_c v_c ⨯₃ lvlhEr r_c
 
 /-- Unfolded cross-product formula for `lvlhEt`. -/
-theorem lvlhEt_def (r_c v_c : Fin 3 → ℝ) : lvlhEt r_c v_c = lvlhEn r_c v_c ⨯₃ lvlhEr r_c := rfl
+theorem lvlhEt_def (r_c v_c : Fin 3 → ℝ) : lvlhEt r_c v_c = lvlhEn r_c v_c ⨯₃ lvlhEr r_c := by rfl
 
 /-- Direction cosine matrix `M = [e_r, e_t, e_n]` whose columns are the LVLH basis vectors. -/
 noncomputable def lvlhDCM (r_c v_c : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
@@ -570,7 +570,7 @@ noncomputable def lvlhDCM (r_c v_c : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ
 /-- Unfolded `Matrix.of` formula for `lvlhDCM`. -/
 theorem lvlhDCM_def (r_c v_c : Fin 3 → ℝ) :
     lvlhDCM r_c v_c = Matrix.of fun i j ↦
-      if j = 0 then lvlhEr r_c i else if j = 1 then lvlhEt r_c v_c i else lvlhEn r_c v_c i := rfl
+      if j = 0 then lvlhEr r_c i else if j = 1 then lvlhEt r_c v_c i else lvlhEn r_c v_c i := by rfl
 
 /-- **LVLH right-handed orthonormal triad theorem.** Whenever `r_c ×₃ v_c ≠ 0`, `{e_r, e_t, e_n}`
 has unit Euclidean norms, pairwise zero dot products, and cyclic cross-product relations. -/
@@ -641,21 +641,21 @@ section VOPAndPerturbation
 
 variable {n m : Type*} [Fintype n]
 
-/-- Modal perturbation matrix `Ω(t) = Ψ(t)⁻¹ * δA(t) * Ψ(t)` (Eq. `\label{VOP5}`). -/
+/-- Modal perturbation matrix `Ω(t) = Ψ(t)⁻¹ * δA(t) * Ψ(t)` (Eq. (33)). -/
 noncomputable def perturbationMatrix [DecidableEq n] (Ψ δA : ℝ → Matrix n n ℝ) (t : ℝ) :
     Matrix n n ℝ := (Ψ t)⁻¹ * δA t * Ψ t
 
 /-- Unfolded formula for `perturbationMatrix`. -/
 theorem perturbationMatrix_def [DecidableEq n] (Ψ δA : ℝ → Matrix n n ℝ) (t : ℝ) :
-    perturbationMatrix Ψ δA t = (Ψ t)⁻¹ * δA t * Ψ t := rfl
+    perturbationMatrix Ψ δA t = (Ψ t)⁻¹ * δA t * Ψ t := by rfl
 
-/-- Modal control influence matrix `B_c(t) = Ψ(t)⁻¹ * B_x` (Eq. `\label{VOP5}`). -/
+/-- Modal control influence matrix `B_c(t) = Ψ(t)⁻¹ * B_x` (Eq. (33)). -/
 noncomputable def modalControlMatrix [DecidableEq n] (Ψ : ℝ → Matrix n n ℝ) (B_x : Matrix n m ℝ)
     (t : ℝ) : Matrix n m ℝ := (Ψ t)⁻¹ * B_x
 
 /-- Unfolded formula for `modalControlMatrix`. -/
 theorem modalControlMatrix_def [DecidableEq n] (Ψ : ℝ → Matrix n n ℝ) (B_x : Matrix n m ℝ)
-    (t : ℝ) : modalControlMatrix Ψ B_x t = (Ψ t)⁻¹ * B_x := rfl
+    (t : ℝ) : modalControlMatrix Ψ B_x t = (Ψ t)⁻¹ * B_x := by rfl
 
 private lemma vop_core_iff [DecidableEq n] {A_star : ℝ → Matrix n n ℝ} {Ψ : ℝ → Matrix n n ℝ}
     {c : ℝ → n → ℝ} {rhs : n → ℝ} {t : ℝ}
@@ -674,7 +674,7 @@ private lemma vop_core_iff [DecidableEq n] {A_star : ℝ → Matrix n n ℝ} {Ψ
       ← Matrix.mulVec_mulVec, eq_sub_of_add_eq' heq]
   exact hdc ▸ hc_diff.hasDerivAt
 
-/-- **Nonlinear variation-of-parameters equivalence (Eqs. `\label{VOP1}`–`\label{VOP3}`).** -/
+/-- **Nonlinear variation-of-parameters equivalence (Eqs. (27)–(30)).** -/
 theorem vop_nonlinear_iff [DecidableEq n] {A_star : ℝ → Matrix n n ℝ} {Ψ : ℝ → Matrix n n ℝ}
     (f : (n → ℝ) → (m → ℝ) → ℝ → n → ℝ) (u : ℝ → m → ℝ) (c : ℝ → n → ℝ) (t : ℝ)
     (hΨ_deriv : HasDerivAt Ψ (A_star t * Ψ t) t) (hΨ_unit : IsUnit (Ψ t))
@@ -683,7 +683,7 @@ theorem vop_nonlinear_iff [DecidableEq n] {A_star : ℝ → Matrix n n ℝ} {Ψ 
       HasDerivAt c ((Ψ t)⁻¹ *ᵥ (f (Ψ t *ᵥ c t) (u t) t - A_star t *ᵥ (Ψ t *ᵥ c t))) t :=
   vop_core_iff hΨ_deriv hΨ_unit hc_diff
 
-/-- **Linear variation-of-parameters equivalence (Eq. `\label{VOP3}` line 364).** -/
+/-- **Linear variation-of-parameters equivalence (Eq. (30)).** -/
 theorem vop_linear_iff [Fintype m] [DecidableEq n] {A A_star : ℝ → Matrix n n ℝ}
     {Ψ : ℝ → Matrix n n ℝ} (B_x : Matrix n m ℝ) (u : ℝ → m → ℝ) (c : ℝ → n → ℝ) (t : ℝ)
     (hΨ_deriv : HasDerivAt Ψ (A_star t * Ψ t) t) (hΨ_unit : IsUnit (Ψ t))
@@ -694,7 +694,7 @@ theorem vop_linear_iff [Fintype m] [DecidableEq n] {A A_star : ℝ → Matrix n 
     Matrix.mulVec_add, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec,
     Matrix.mul_assoc ((Ψ t)⁻¹)]
 
-/-- **Unperturbed controlled VOP equivalence (Eq. `\label{VOP3_alt}`).** -/
+/-- **Unperturbed controlled VOP equivalence (Eq. (31)).** -/
 theorem vop_unperturbed_control_iff [Fintype m] [DecidableEq n] {A_star : ℝ → Matrix n n ℝ}
     {Ψ : ℝ → Matrix n n ℝ} (B_x : Matrix n m ℝ) (u : ℝ → m → ℝ) (c : ℝ → n → ℝ) (t : ℝ)
     (hΨ_deriv : HasDerivAt Ψ (A_star t * Ψ t) t) (hΨ_unit : IsUnit (Ψ t))
@@ -720,7 +720,7 @@ theorem vop_tracking_error_iff [Fintype m] [DecidableEq n] {A_star : ℝ → Mat
     (Filter.Eventually.of_forall fun τ ↦ (sub_add_cancel (c τ) c_r).symm)).congr_deriv
     (add_zero _)
 
-/-- **Slow–fast splitting equivalence (Eqs. `\label{VOP4}`, `\label{VOP5}`, `\label{SF1}`).** -/
+/-- **Slow–fast splitting equivalence (Eqs. (32)–(34)).** -/
 theorem vop_slowFast_iff [Fintype m] [DecidableEq n] {A_star δA : ℝ → Matrix n n ℝ}
     {Ψ : ℝ → Matrix n n ℝ} (B_x : Matrix n m ℝ) (u : ℝ → m → ℝ) (c : ℝ → n → ℝ) (ε t : ℝ)
     (hΨ_deriv : HasDerivAt Ψ (A_star t * Ψ t) t) (hΨ_unit : IsUnit (Ψ t))
@@ -734,16 +734,16 @@ theorem vop_slowFast_iff [Fintype m] [DecidableEq n] {A_star δA : ℝ → Matri
     vop_linear_iff (A := fun τ ↦ A_star τ + ε • δA τ) B_x u c t hΨ_deriv hΨ_unit hc_diff
 
 /-- First-order perturbative modal correction `c¹(t) = (∫ φ in t₀..t, Ω(φ)) *ᵥ c₀`
-(Eq. `\label{Pertdyn7}`). -/
+(Eq. (50)). -/
 noncomputable def firstOrderModalCorr (Ω : ℝ → Matrix n n ℝ) (c₀ : n → ℝ) (t₀ t : ℝ) : n → ℝ :=
   (∫ φ in t₀..t, Ω φ) *ᵥ c₀
 
 /-- Unfolded formula for `firstOrderModalCorr`. -/
 theorem firstOrderModalCorr_def (Ω : ℝ → Matrix n n ℝ) (c₀ : n → ℝ) (t₀ t : ℝ) :
-    firstOrderModalCorr Ω c₀ t₀ t = (∫ φ in t₀..t, Ω φ) *ᵥ c₀ := rfl
+    firstOrderModalCorr Ω c₀ t₀ t = (∫ φ in t₀..t, Ω φ) *ᵥ c₀ := by rfl
 
 /-- First-order perturbative state approximation
-`Ψ(t) *ᵥ ((1 + ε • ∫ φ in 0..t, Ω(φ)) *ᵥ (Ψ(0)⁻¹ *ᵥ x₀))` (Eq. `\label{Pertdyn8}`). -/
+`Ψ(t) *ᵥ ((1 + ε • ∫ φ in 0..t, Ω(φ)) *ᵥ (Ψ(0)⁻¹ *ᵥ x₀))` (Eq. (51)). -/
 noncomputable def firstOrderApproxState [DecidableEq n] (Ψ Ω : ℝ → Matrix n n ℝ) (x₀ : n → ℝ)
     (ε t : ℝ) : n → ℝ :=
   Ψ t *ᵥ ((1 + ε • ∫ φ in (0 : ℝ)..t, Ω φ) *ᵥ ((Ψ 0)⁻¹ *ᵥ x₀))
@@ -752,9 +752,9 @@ noncomputable def firstOrderApproxState [DecidableEq n] (Ψ Ω : ℝ → Matrix 
 theorem firstOrderApproxState_def [DecidableEq n] (Ψ Ω : ℝ → Matrix n n ℝ) (x₀ : n → ℝ)
     (ε t : ℝ) :
     firstOrderApproxState Ψ Ω x₀ ε t =
-      Ψ t *ᵥ ((1 + ε • ∫ φ in (0 : ℝ)..t, Ω φ) *ᵥ ((Ψ 0)⁻¹ *ᵥ x₀)) := rfl
+      Ψ t *ᵥ ((1 + ε • ∫ φ in (0 : ℝ)..t, Ω φ) *ᵥ ((Ψ 0)⁻¹ *ᵥ x₀)) := by rfl
 
-/-- **Derivative of the first-order modal correction (Eq. `\label{Pertdyn6}`).** -/
+/-- **Derivative of the first-order modal correction (Eq. (49)).** -/
 theorem hasDerivAt_firstOrderModalCorr {Ω : ℝ → Matrix n n ℝ} (hΩ : Continuous Ω)
     (c₀ : n → ℝ) (t₀ t : ℝ) :
     HasDerivAt (firstOrderModalCorr Ω c₀ t₀) (Ω t *ᵥ c₀) t := by
@@ -765,7 +765,7 @@ theorem hasDerivAt_firstOrderModalCorr {Ω : ℝ → Matrix n n ℝ} (hΩ : Cont
   exact hasDerivAt_pi.mpr fun i ↦ hasDerivAt_pi.mp hcomp i
 
 /-- Expansion of `firstOrderApproxState` into zeroth- and first-order modal pieces
-(Eq. `\label{Pertdyn8}`). -/
+(Eq. (51)). -/
 theorem firstOrderApproxState_eq [DecidableEq n] (Ψ Ω : ℝ → Matrix n n ℝ) (x₀ : n → ℝ)
     (ε t : ℝ) :
     firstOrderApproxState Ψ Ω x₀ ε t =
@@ -854,11 +854,11 @@ theorem norm_sub_firstOrderApprox_le {Ω : ℝ → Matrix n n ℝ} (hΩ : Contin
 
 end VOPAndPerturbation
 
-/-! ### Section 2.1 (`\label{xRescale}`): Mode Normalization Invariance -/
+/-! ### Section 2.1 (Eq. (26)): Mode Normalization Invariance -/
 
 section ModeRescaling
 
-/-- **Mode normalization invariance (Eq. `\label{xRescale}`).** Rescaling each mode `ψ i` by a
+/-- **Mode normalization invariance (Eq. (26)).** Rescaling each mode `ψ i` by a
 nonzero factor `(s i)⁻¹` while multiplying its modal constant `c i` by `s i` preserves the modal
 sum `∑ i, c i • ψ i t`. -/
 theorem sum_rescaled_modes_eq {n m : Type*} [Fintype m]

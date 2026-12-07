@@ -7,7 +7,7 @@ module
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without
    warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See
-   Papers/arxiv-2102.07609/README.md.
+   README.md.
 -/
 
 public import Papers.arxiv_2102_07609.Section4Helly
@@ -19,7 +19,7 @@ import PaperLib.Analysis.LipschitzSelection.SegmentSelector
 
 Formalization (under standard Lean axioms) of the two-step balanced refinement nonemptiness,
 Hausdorff-Lipschitz estimates, and the one-dimensional core, stabilization, and Finiteness
-Principle theorems (`\label{X-LSGM}`, `\label{GM-FN-1}`, `\label{X1-H}`) of Pavel Shvartsman,
+Principle theorems (Theorem 1.10, Eq. (1.10), Eq. (1.11)) of Pavel Shvartsman,
 *On the Core of a Low Dimensional Set-Valued Mapping*, `arXiv:2102.07609v2`
 (`THE_CORE_VERSION_2_ARXIV_JAN_2022_.tex`, lines `1486–1520`, `1626–1629`, and `4236–4903`). All
 results hold in arbitrary (possibly infinite-dimensional) real normed vector spaces `X` and
@@ -27,57 +27,57 @@ extended pseudometric spaces `M`, with zero finite-dimensionality or completenes
 
 ## Main declarations
 
-All declarations live in `namespace Papers.«arxiv-2102.07609»`:
+All declarations live in `namespace Papers.arxiv_2102_07609`:
 
 - **Two-step balanced refinement representation, nonemptiness, and Hausdorff Lipschitzness**:
-  - `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_pair_eq_iInter_orbit`: two-step orbit
-    intersection representation (`\label{GW-2}`, `\label{G-XP1}`).
-  - `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_pair_nonempty`: pointwise nonemptiness of
-    `F^[2]` (`\label{TN-EM}`).
-  - Hausdorff-Lipschitz estimates for `F^[2]` (`\label{HD-1D}`):
-  `Papers.«arxiv-2102.07609».hausdorffEDist_iteratedBalancedRefinement_pair_le_modulusOfSquareness`,
-  `Papers.«arxiv-2102.07609».hausdorffEDist_iteratedBalancedRefinement_pair_le_banach`,
-  `Papers.«arxiv-2102.07609».hausdorffEDist_iteratedBalancedRefinement_pair_le_hilbert`.
+  - `Papers.arxiv_2102_07609.iteratedBalancedRefinement_pair_eq_iInter_orbit`: two-step orbit
+    intersection representation (Lemma 4.6, Eq. (4.13)).
+  - `Papers.arxiv_2102_07609.iteratedBalancedRefinement_pair_nonempty`: pointwise nonemptiness of
+    `F^[2]` (Proposition 4.7).
+  - Hausdorff-Lipschitz estimates for `F^[2]` (Proposition 4.8):
+  `Papers.arxiv_2102_07609.hausdorffEDist_iteratedBalancedRefinement_pair_le_modulusOfSquareness`,
+  `Papers.arxiv_2102_07609.hausdorffEDist_iteratedBalancedRefinement_pair_le_banach`,
+  `Papers.arxiv_2102_07609.hausdorffEDist_iteratedBalancedRefinement_pair_le_hilbert`.
 - **One-dimensional core, stabilization, conjecture resolution, and Finiteness Principle**:
-  - `Papers.«arxiv-2102.07609».isGammaCore_iteratedBalancedRefinement_one_banach`,
-    `Papers.«arxiv-2102.07609».isGammaCore_iteratedBalancedRefinement_one_hilbert`: main Banach
-    (`\label{GM-FN-1}`) and Euclidean/Hilbert (`\label{X1-H}`) core theorems (`\label{X-LSGM}`).
-  - `Papers.«arxiv-2102.07609».isGammaCore_iteratedBalancedRefinement_one_three_fifteen`,
-    `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_one_three_fifteen_eq`,
-    `Papers.«arxiv-2102.07609».isGammaCore_iteratedBalancedRefinement_one_three_ten`,
-    `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_one_three_ten_eq`: concrete parameter
+  - `Papers.arxiv_2102_07609.isGammaCore_iteratedBalancedRefinement_one_banach`,
+    `Papers.arxiv_2102_07609.isGammaCore_iteratedBalancedRefinement_one_hilbert`: main Banach
+    (Eq. (1.10)) and Euclidean/Hilbert (Eq. (1.11)) core theorems (Theorem 1.10).
+  - `Papers.arxiv_2102_07609.isGammaCore_iteratedBalancedRefinement_one_three_fifteen`,
+    `Papers.arxiv_2102_07609.iteratedBalancedRefinement_one_three_fifteen_eq`,
+    `Papers.arxiv_2102_07609.isGammaCore_iteratedBalancedRefinement_one_three_ten`,
+    `Papers.arxiv_2102_07609.iteratedBalancedRefinement_one_three_ten_eq`: concrete parameter
     specializations `(1, 3, 15)` (Banach core and stabilization) and `(1, 3, 10)`
     (Euclidean/Hilbert core and stabilization).
-  - `Papers.«arxiv-2102.07609».balancedRefinementCoreConjectureFor_one_of_one_lt_rank`,
-    `Papers.«arxiv-2102.07609».balancedRefinementStabilizationConjectureFor_one_of_one_lt_rank`:
+  - `Papers.arxiv_2102_07609.balancedRefinementCoreConjectureFor_one_of_one_lt_rank`,
+    `Papers.arxiv_2102_07609.balancedRefinementStabilizationConjectureFor_one_of_one_lt_rank`:
     unconditional resolution of `Metric.BalancedRefinementCoreConjectureFor M X 1` and
     `Metric.BalancedRefinementStabilizationConjectureFor M X 1` whenever `1 < Module.rank ℝ X`.
-  - `Papers.«arxiv-2102.07609».hasFinitenessPrinciple_one_banach_of_one_lt_rank`,
-    `Papers.«arxiv-2102.07609».hasFinitenessPrinciple_one_hilbert_of_one_lt_rank`: one-dimensional
+  - `Papers.arxiv_2102_07609.hasFinitenessPrinciple_one_banach_of_one_lt_rank`,
+    `Papers.arxiv_2102_07609.hasFinitenessPrinciple_one_hilbert_of_one_lt_rank`: one-dimensional
     Finiteness Principle corollaries (`HasFinitenessPrinciple M X 1 15` in general normed spaces
     and `HasFinitenessPrinciple M X 1 10` in inner product spaces when `1 < Module.rank ℝ X`).
 
 ## Source correspondence
 
-- `\label{GW-2}`, `\label{G-XP1}`:
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_pair_eq_iInter_orbit`.
-- `\label{TN-EM}`: `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_pair_nonempty`.
-- `\label{HD-1D}`:
-  `Papers.«arxiv-2102.07609».hausdorffEDist_iteratedBalancedRefinement_pair_le_modulusOfSquareness`,
-  `Papers.«arxiv-2102.07609».hausdorffEDist_iteratedBalancedRefinement_pair_le_banach`,
-  `Papers.«arxiv-2102.07609».hausdorffEDist_iteratedBalancedRefinement_pair_le_hilbert`.
-- `\label{X-LSGM}`, `\label{GM-FN-1}`, `\label{X1-H}`, and stabilization `{1, 3, 15}` /
+- Lemma 4.6, Eq. (4.13):
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_pair_eq_iInter_orbit`.
+- Proposition 4.7: `Papers.arxiv_2102_07609.iteratedBalancedRefinement_pair_nonempty`.
+- Proposition 4.8:
+  `Papers.arxiv_2102_07609.hausdorffEDist_iteratedBalancedRefinement_pair_le_modulusOfSquareness`,
+  `Papers.arxiv_2102_07609.hausdorffEDist_iteratedBalancedRefinement_pair_le_banach`,
+  `Papers.arxiv_2102_07609.hausdorffEDist_iteratedBalancedRefinement_pair_le_hilbert`.
+- Theorem 1.10, Eq. (1.10), Eq. (1.11), and stabilization `{1, 3, 15}` /
   `{1, 3, 10}`:
-  `Papers.«arxiv-2102.07609».isGammaCore_iteratedBalancedRefinement_one_banach`,
-  `Papers.«arxiv-2102.07609».isGammaCore_iteratedBalancedRefinement_one_hilbert`,
-  `Papers.«arxiv-2102.07609».isGammaCore_iteratedBalancedRefinement_one_three_fifteen`,
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_one_three_fifteen_eq`,
-  `Papers.«arxiv-2102.07609».isGammaCore_iteratedBalancedRefinement_one_three_ten`,
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_one_three_ten_eq`,
-  `Papers.«arxiv-2102.07609».balancedRefinementCoreConjectureFor_one_of_one_lt_rank`,
-  `Papers.«arxiv-2102.07609».balancedRefinementStabilizationConjectureFor_one_of_one_lt_rank`,
-  `Papers.«arxiv-2102.07609».hasFinitenessPrinciple_one_banach_of_one_lt_rank`,
-  `Papers.«arxiv-2102.07609».hasFinitenessPrinciple_one_hilbert_of_one_lt_rank`.
+  `Papers.arxiv_2102_07609.isGammaCore_iteratedBalancedRefinement_one_banach`,
+  `Papers.arxiv_2102_07609.isGammaCore_iteratedBalancedRefinement_one_hilbert`,
+  `Papers.arxiv_2102_07609.isGammaCore_iteratedBalancedRefinement_one_three_fifteen`,
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_one_three_fifteen_eq`,
+  `Papers.arxiv_2102_07609.isGammaCore_iteratedBalancedRefinement_one_three_ten`,
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_one_three_ten_eq`,
+  `Papers.arxiv_2102_07609.balancedRefinementCoreConjectureFor_one_of_one_lt_rank`,
+  `Papers.arxiv_2102_07609.balancedRefinementStabilizationConjectureFor_one_of_one_lt_rank`,
+  `Papers.arxiv_2102_07609.hasFinitenessPrinciple_one_banach_of_one_lt_rank`,
+  `Papers.arxiv_2102_07609.hasFinitenessPrinciple_one_hilbert_of_one_lt_rank`.
 
 ## Formalization notes
 
@@ -91,8 +91,8 @@ public section
 open Set Convex Metric
 open scoped NNReal ENNReal Pointwise
 
-/-! ### 1. Second balanced refinement orbit representation and nonemptiness (`\label{GW-2}`,
-`\label{TN-EM}`) -/
+/-! ### 1. Second balanced refinement orbit representation and nonemptiness (Lemma 4.6,
+Proposition 4.7) -/
 
 section SecondBalancedRefinementOneDim
 
@@ -144,8 +144,8 @@ private lemma edist_le_mul_of_one_le {a b : ℝ≥0∞} {lam : ℝ≥0} (hlam : 
     a ≤ (lam : ℝ≥0∞) * b :=
   h.trans (le_mul_of_one_le_left' (ENNReal.one_le_coe_iff.mpr hlam))
 
-/-- **Orbit intersection representation of the second balanced refinement** (`\label{GW-2}`,
-`\label{G-XP1}`): `iteratedBalancedRefinement [λ₁, λ₂] F x = ⋂ u, ⋂ u', T̃_x(u, u')`. -/
+/-- **Orbit intersection representation of the second balanced refinement** (Lemma 4.6,
+Eq. (4.13)): `iteratedBalancedRefinement [λ₁, λ₂] F x = ⋂ u, ⋂ u', T̃_x(u, u')`. -/
 theorem iteratedBalancedRefinement_pair_eq_iInter_orbit {F : M → Set X}
     (hF : ∀ z, F z ∈ compactConvexDimLe 1 X) (hFS : HasFinsetLipschitzSelection F 4 1)
     {lam₁ lam₂ : ℝ≥0} (hlam₁ : 1 ≤ lam₁) (x : M) :
@@ -279,7 +279,7 @@ private lemma orbit_triple_nonempty_of_le {F : M → Set X}
         ⟨gu₂', hgu₂'_mem, edist_le_mul_of_one_le hlam₁ (edist_comm u₂ u₂' ▸ hd_u₂u₂')⟩,
         hgu₂_1⟩, edist_le_mul_of_one_le h1_le_lam₂ (edist_comm gx gu₂ ▸ hd_u₂x)⟩
 
-/-- **Nonemptiness of the second balanced refinement** (`\label{TN-EM}`): if
+/-- **Nonemptiness of the second balanced refinement** (Proposition 4.7): if
 `F : M → compactConvexDimLe 1 X` admits `1`-Lipschitz selections on all subsets of cardinality at
 most `4`, `1 ≤ λ₁`, and `3 * λ₁ ≤ λ₂`, then `iteratedBalancedRefinement [λ₁, λ₂] F x` is nonempty
 for every `x : M`. -/
@@ -309,8 +309,8 @@ theorem iteratedBalancedRefinement_pair_nonempty {F : M → Set X}
     ext v; simp [𝒦, g]
   rwa [hsInter_eq] at hne
 
-/-! ### 2. Hausdorff-Lipschitz estimates and one-dimensional core theorem (`\label{HD-1D}`,
-`\label{X-LSGM}`) -/
+/-! ### 2. Hausdorff-Lipschitz estimates and one-dimensional core theorem (Proposition 4.8,
+Theorem 1.10) -/
 
 private lemma iteratedBalancedRefinement_pair_subset_closedThickening_of_threeSet {F : M → Set X}
     (hF : ∀ z, F z ∈ compactConvexDimLe 1 X) (hFS : HasFinsetLipschitzSelection F 4 1)
@@ -441,7 +441,7 @@ private lemma iteratedBalancedRefinement_pair_subset_closedThickening_of_threeSe
           rw [secondBalancedRefinementOrbit_def, ← hr₀, ← hd, hr_enn, hε_enn,
             closedThickening_ofReal hr_nonneg, closedThickening_ofReal hε_pos.le]
 
-/-- Universal modulus-of-squareness Hausdorff-Lipschitz estimate for `F^[2]` (`\label{HD-1D}`) in
+/-- Universal modulus-of-squareness Hausdorff-Lipschitz estimate for `F^[2]` (Proposition 4.8) in
 an arbitrary real normed vector space `X`. -/
 theorem hausdorffEDist_iteratedBalancedRefinement_pair_le_modulusOfSquareness {F : M → Set X}
     (hF : ∀ z, F z ∈ compactConvexDimLe 1 X) (hFS : HasFinsetLipschitzSelection F 4 1)
@@ -469,7 +469,7 @@ theorem hausdorffEDist_iteratedBalancedRefinement_pair_le_modulusOfSquareness {F
           hL_gt_one hε) a b
   exact hausdorffEDist_le_of_closedThickening (edist_comm y x ▸ hsub y x) (hsub x y)
 
-/-- **Banach-space Hausdorff-Lipschitz estimate for `F^[2]`** (`\label{HD-1D}`, `\label{GM-FN-1}`):
+/-- **Banach-space Hausdorff-Lipschitz estimate for `F^[2]`** (Proposition 4.8, Eq. (1.10)):
 in an arbitrary real normed vector space `X`,
 `hausdorffEDist (F^[2] x) (F^[2] y) ≤ ENNReal.ofReal (λ₂ * (3 * λ₂ + λ₁) / (λ₂ - λ₁)) * edist x y`.
 -/
@@ -503,7 +503,7 @@ theorem hausdorffEDist_iteratedBalancedRefinement_pair_le_banach {F : M → Set 
   rw [← hconst]
   exact hausdorffEDist_le_of_closedThickening (edist_comm y x ▸ hsub y x) (hsub x y)
 
-/-- **Banach-space one-dimensional core theorem** (`\label{X-LSGM}`, `\label{GM-FN-1}`): in an
+/-- **Banach-space one-dimensional core theorem** (Theorem 1.10, Eq. (1.10)): in an
 arbitrary real normed vector space `X`, if `F : M → compactConvexDimLe 1 X` admits `1`-Lipschitz
 selections on all subsets of cardinality at most `4`, `1 ≤ λ₁`, `3 * λ₁ ≤ λ₂`, and
 `λ₂ * (3 * λ₂ + λ₁) / (λ₂ - λ₁) ≤ γ`, then `iteratedBalancedRefinement [λ₁, λ₂] F` is a `γ`-core
@@ -529,15 +529,15 @@ theorem isGammaCore_iteratedBalancedRefinement_one_banach {F : M → Set X}
   rw [← ENNReal.ofReal_coe_nnreal]
   exact ENNReal.ofReal_le_ofReal hγ
 
-/-- Concrete Banach-space `(1, 3, 15)` core specialization (`\label{X-LSGM}`): in an arbitrary real
+/-- Concrete Banach-space `(1, 3, 15)` core specialization (Theorem 1.10): in an arbitrary real
 normed vector space `X`, `iteratedBalancedRefinement [1, 3] F` is a `15`-core of `F`. -/
 theorem isGammaCore_iteratedBalancedRefinement_one_three_fifteen {F : M → Set X}
     (hF : ∀ z, F z ∈ compactConvexDimLe 1 X) (hFS : HasFinsetLipschitzSelection F 4 1) :
     IsGammaCore 1 15 F (iteratedBalancedRefinement [1, 3] F) :=
   isGammaCore_iteratedBalancedRefinement_one_banach hF hFS le_rfl (by norm_num) (by norm_num)
 
-/-- Concrete Banach-space stabilization property at `{1, 3, 15}` (`\label{X-LSGM}`,
-`\label{ST-PR}`): in an arbitrary real normed vector space `X`,
+/-- Concrete Banach-space stabilization property at `{1, 3, 15}` (Theorem 1.10,
+Eq. (1.14)): in an arbitrary real normed vector space `X`,
 `iteratedBalancedRefinement [1, 3, 15] F = iteratedBalancedRefinement [1, 3] F`. -/
 theorem iteratedBalancedRefinement_one_three_fifteen_eq {F : M → Set X}
     (hF : ∀ z, F z ∈ compactConvexDimLe 1 X) (hFS : HasFinsetLipschitzSelection F 4 1) :
@@ -548,8 +548,8 @@ theorem iteratedBalancedRefinement_one_three_fifteen_eq {F : M → Set X}
   funext x
   exact hstab.2 x
 
-/-- **Resolution of `BalancedRefinementCoreConjectureFor M X 1`** (`\label{X-LSGM}`,
-`\label{BR-IT}`) for every extended pseudometric space `M` and every real normed vector space `X`
+/-- **Resolution of `BalancedRefinementCoreConjectureFor M X 1`** (Theorem 1.10,
+Conjecture 1.8) for every extended pseudometric space `M` and every real normed vector space `X`
 with `1 < Module.rank ℝ X` (finite- or infinite-dimensional). -/
 theorem balancedRefinementCoreConjectureFor_one_of_one_lt_rank
     (hrank : (1 : Cardinal) < Module.rank ℝ X) :
@@ -562,15 +562,15 @@ theorem balancedRefinementCoreConjectureFor_one_of_one_lt_rank
   · rw [finitenessNumber_one_of_one_lt_rank hrank] at hFS
     exact isGammaCore_iteratedBalancedRefinement_one_three_fifteen hF hFS
 
-/-- **Resolution of `BalancedRefinementStabilizationConjectureFor M X 1`** (`\label{X-LSGM}`,
-`\label{ST-IT}`) for every extended pseudometric space `M` and every real normed vector space `X`
+/-- **Resolution of `BalancedRefinementStabilizationConjectureFor M X 1`** (Theorem 1.10,
+Conjecture 1.12) for every extended pseudometric space `M` and every real normed vector space `X`
 with `1 < Module.rank ℝ X` (finite- or infinite-dimensional). -/
 theorem balancedRefinementStabilizationConjectureFor_one_of_one_lt_rank
     (hrank : (1 : Cardinal) < Module.rank ℝ X) :
     BalancedRefinementStabilizationConjectureFor M X 1 :=
   (balancedRefinementCoreConjectureFor_one_of_one_lt_rank hrank).stabilization
 
-/-- **One-dimensional Banach Finiteness Principle** (`\label{X-LSGM}`): for every extended
+/-- **One-dimensional Banach Finiteness Principle** (Theorem 1.10): for every extended
 pseudometric space `M` and every real normed vector space `X` with `1 < Module.rank ℝ X`, every
 `F : M → compactConvexDimLe 1 X` admitting `1`-Lipschitz selections on all subsets of cardinality
 at most `4` admits a global `15`-Lipschitz selection. -/
@@ -588,8 +588,8 @@ section SecondBalancedRefinementOneDimHilbert
 
 variable {M X : Type*} [PseudoEMetricSpace M] [NormedAddCommGroup X] [InnerProductSpace ℝ X]
 
-/-- **Euclidean/Hilbert Hausdorff-Lipschitz estimate for `F^[2]`** (`\label{HD-1D}`,
-`\label{X1-H}`): in an arbitrary real inner product space `X`,
+/-- **Euclidean/Hilbert Hausdorff-Lipschitz estimate for `F^[2]`** (Proposition 4.8,
+Eq. (1.11)): in an arbitrary real inner product space `X`,
 `hausdorffEDist (F^[2] x) (F^[2] y) ≤
   ENNReal.ofReal (λ₂ + 2 * λ₂ ^ 2 / √(λ₂ ^ 2 - λ₁ ^ 2)) * edist x y`. -/
 theorem hausdorffEDist_iteratedBalancedRefinement_pair_le_hilbert {F : M → Set X}
@@ -630,7 +630,7 @@ theorem hausdorffEDist_iteratedBalancedRefinement_pair_le_hilbert {F : M → Set
   rw [← hconst]
   exact hausdorffEDist_le_of_closedThickening (edist_comm y x ▸ hsub y x) (hsub x y)
 
-/-- **Euclidean/Hilbert one-dimensional core theorem** (`\label{X-LSGM}`, `\label{X1-H}`): in an
+/-- **Euclidean/Hilbert one-dimensional core theorem** (Theorem 1.10, Eq. (1.11)): in an
 arbitrary real inner product space `X`, if `F : M → compactConvexDimLe 1 X` admits `1`-Lipschitz
 selections on all subsets of cardinality at most `4`, `1 ≤ λ₁`, `3 * λ₁ ≤ λ₂`, and
 `λ₂ + 2 * λ₂ ^ 2 / √(λ₂ ^ 2 - λ₁ ^ 2) ≤ γ`, then `iteratedBalancedRefinement [λ₁, λ₂] F` is a
@@ -660,7 +660,7 @@ theorem isGammaCore_iteratedBalancedRefinement_one_hilbert {F : M → Set X}
   rw [← ENNReal.ofReal_coe_nnreal]
   exact ENNReal.ofReal_le_ofReal hγ
 
-/-- Concrete Euclidean/Hilbert `(1, 3, 10)` core specialization (`\label{X-LSGM}`, `\label{X1-H}`):
+/-- Concrete Euclidean/Hilbert `(1, 3, 10)` core specialization (Theorem 1.10, Eq. (1.11)):
 in an arbitrary real inner product space `X`, `iteratedBalancedRefinement [1, 3] F` is a `10`-core
 of `F`. -/
 theorem isGammaCore_iteratedBalancedRefinement_one_three_ten {F : M → Set X}
@@ -675,8 +675,8 @@ theorem isGammaCore_iteratedBalancedRefinement_one_three_ten {F : M → Set X}
     nlinarith
   linarith
 
-/-- Concrete Euclidean/Hilbert stabilization property at `{1, 3, 10}` (`\label{X-LSGM}`,
-`\label{X1-H}`, `\label{ST-PR}`): in an arbitrary real inner product space `X`,
+/-- Concrete Euclidean/Hilbert stabilization property at `{1, 3, 10}` (Theorem 1.10,
+Eq. (1.11), Eq. (1.14)): in an arbitrary real inner product space `X`,
 `iteratedBalancedRefinement [1, 3, 10] F = iteratedBalancedRefinement [1, 3] F`. -/
 theorem iteratedBalancedRefinement_one_three_ten_eq {F : M → Set X}
     (hF : ∀ z, F z ∈ compactConvexDimLe 1 X) (hFS : HasFinsetLipschitzSelection F 4 1) :
@@ -687,7 +687,7 @@ theorem iteratedBalancedRefinement_one_three_ten_eq {F : M → Set X}
   funext x
   exact hstab.2 x
 
-/-- **One-dimensional Euclidean/Hilbert Finiteness Principle** (`\label{X-LSGM}`, `\label{X1-H}`):
+/-- **One-dimensional Euclidean/Hilbert Finiteness Principle** (Theorem 1.10, Eq. (1.11)):
 for every extended pseudometric space `M` and every real inner product space `X` with
 `1 < Module.rank ℝ X`, every `F : M → compactConvexDimLe 1 X` admitting `1`-Lipschitz selections
 on all subsets of cardinality at most `4` admits a global `10`-Lipschitz selection. -/

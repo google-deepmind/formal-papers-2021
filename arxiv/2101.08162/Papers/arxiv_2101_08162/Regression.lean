@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: George Clark, Alex Gonye, Steven J Miller,
-   "Lessons from the German Tank Problem", arXiv:2101.08162 (v1),
+   "Lessons from the German Tank Problem", arXiv:2101.08162 (v2),
    https://arxiv.org/abs/2101.08162. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import Mathlib.Tactic.Ring
 # Linear Regression and Functional Form Analysis for the German Tank Problem
 
 This module formalizes Appendix A (``) of Clark, Gonye, and Miller,
-*Lessons from the German Tank Problem* (`arXiv:2101.08162v1`), connecting the combinatorial
+*Lessons from the German Tank Problem* (`arXiv:2101.08162v2`), connecting the combinatorial
 German Tank Problem formulas to ordinary least squares (OLS), forward vs. inverse regression,
 log-linearization, and asymptotic functional-form identification.
 

@@ -10,1019 +10,656 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2104_01513.BlowUpTheorem
 public import Papers.arxiv_2104_01513.Defs
 public import Papers.arxiv_2104_01513.Examples
 
-import TauCeti.Analysis.Sobolev.W1p.Extension
-import TauCeti.Analysis.Sobolev.W1p.MeasurePreserving
+import Mathlib.Analysis.Normed.Module.Convex
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Papers.arxiv_2104_01513.BlowUpTheorem
 import TauCeti.Analysis.Sobolev.W1p.VanishingBoundary
 
 /-!
-# Multi-Disk Construction for Remark 2.1
+# Connected Unit-Disk Separation Witness for Remark 1 and Flow Non-Vacuity
 
-This module constructs disjoint unions `Ω_N = ⋃_{k < N} B₁(3k e₁) ⊆ ℝ²` of `N` unit disks and
-superpositions of translated smooth Hopf-type bubbles in `H¹₀(Ω_N; ℝ³)` to prove the remaining
-direction of Remark 2.1 (`remark_2_1_initial_not_implies_huang`): the subcritical energy condition
-`E(u₀) < (λ₁ / 6) ‖u₀‖₂²` (`\eqref{initial}`) does not imply the blow-up criterion
-`E(u₀) < 4π / (3 H₀²)` of Huang–Tan–Wang (2011).
+This module constructs an explicit anisotropic rescaling `v_ε = (v₀, ε v₁, ε v₂)` of the smooth
+Hopf-type bubble `bubbleNegSob` in `H¹₀(B₁(0); ℝ³)` on the connected unit disk
+`unitDisk2D = B₁(0) ⊆ ℝ²` to prove the remaining direction of Remark 1
+(`remark_2_1_unitDisk_initial_not_implies_huang` and `remark_2_1_initial_not_implies_huang`):
+the subcritical energy condition `E(u₀) < (λ₁ / 6) ‖u₀‖₂²` does not imply the blow-up criterion
+`E(u₀) < 4π / (3 H₀²)` of Huang–Tan–Wang (2011). It also constructs an explicit nonzero global
+regular solution `u(t, x) = (e^{-2t} sin(x₀) sin(x₁), 0, 0)` on the connected open square
+`(0, π)² ⊆ ℝ²` to establish unconditional non-vacuity of `IsRegularHSurfaceFlow`
+(`isRegularHSurfaceFlow_nonvacuous`).
 
 ## Main declarations
 
-* `Papers.«arxiv-2104.01513».remark_2_1_initial_not_implies_huang`: Remark 2.1 (subcritical energy
-  vs. Huang–Tan–Wang).
+* `Papers.arxiv_2104_01513.remark_2_1_unitDisk_initial_not_implies_huang`: unit-disk witness for
+  Remark 1 (subcritical energy vs. Huang–Tan–Wang).
+* `Papers.arxiv_2104_01513.remark_2_1_initial_not_implies_huang`: connected-domain existential
+  witness for Remark 1 (subcritical energy vs. Huang–Tan–Wang).
+* `Papers.arxiv_2104_01513.isRegularHSurfaceFlow_nonvacuous`: unconditional nonzero global regular
+  solution witness for `IsRegularHSurfaceFlow` on `(0, π)²`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
 namespace Papers.arxiv_2104_01513
 
-open Bornology Filter InnerProductSpace MeasureTheory Metric Set TopologicalSpace
-open scoped Distributions ENNReal Gradient InnerProductSpace Topology
+open Bornology Filter InnerProductSpace Laplacian MeasureTheory Metric Set TopologicalSpace
+open scoped ENNReal Gradient InnerProductSpace Topology
 
-/-! ### 1. Disjoint Union of `N` Unit Disks and Translated Bubble Superposition -/
+attribute [local instance] TauCeti.W1p0.instNormedAddCommGroup TauCeti.W1p0.instInnerProductSpace
 
-private def diskCenter (k : ℕ) : EuclideanSpace ℝ (Fin 2) :=
-  EuclideanSpace.single 0 (3 * (k : ℝ))
+/-! ### 1. Anisotropically Rescaled Bubble on the Unit Disk -/
 
-private def shiftedDisk (k : ℕ) : Opens (EuclideanSpace ℝ (Fin 2)) :=
-  ⟨Metric.ball (diskCenter k) 1, Metric.isOpen_ball⟩
+private def scaleYZCLM (ε : ℝ) : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3) :=
+  ((EuclideanSpace.proj (0 : Fin 3) : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ).smulRight
+    (EuclideanSpace.single (0 : Fin 3) (1 : ℝ) : EuclideanSpace ℝ (Fin 3))) +
+  ((ε • (EuclideanSpace.proj (1 : Fin 3) : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ)).smulRight
+    (EuclideanSpace.single (1 : Fin 3) (1 : ℝ) : EuclideanSpace ℝ (Fin 3))) +
+  ((ε • (EuclideanSpace.proj (2 : Fin 3) : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ)).smulRight
+    (EuclideanSpace.single (2 : Fin 3) (1 : ℝ) : EuclideanSpace ℝ (Fin 3)))
 
-private def multiDisk2D (N : ℕ) : Opens (EuclideanSpace ℝ (Fin 2)) :=
-  ⟨⋃ k ∈ Finset.range N, Metric.ball (diskCenter k) 1,
-    isOpen_biUnion fun _ _ ↦ Metric.isOpen_ball⟩
+private lemma scaleYZCLM_apply (ε : ℝ) (v : EuclideanSpace ℝ (Fin 3)) (i : Fin 3) :
+    scaleYZCLM ε v i = if i = 0 then v 0 else ε * v i := by
+  fin_cases i <;> simp [scaleYZCLM]
 
-private lemma coe_multiDisk2D (N : ℕ) :
-    (multiDisk2D N : Set (EuclideanSpace ℝ (Fin 2))) =
-      ⋃ k ∈ Finset.range N, Metric.ball (diskCenter k) 1 := rfl
+private lemma inner_scaleYZCLM_vec3Cross (ε : ℝ) (a b c : EuclideanSpace ℝ (Fin 3)) :
+    ⟪scaleYZCLM ε a, vec3Cross (scaleYZCLM ε b) (scaleYZCLM ε c)⟫_ℝ =
+      ε ^ 2 * ⟪a, vec3Cross b c⟫_ℝ := by
+  simp only [EuclideanSpace.inner_eq_star_dotProduct, star_trivial, dotProduct, Fin.sum_univ_three,
+    vec3Cross_apply, cross_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    scaleYZCLM_apply]
+  norm_num
+  ring
 
-private lemma multiDisk2D_isBounded (N : ℕ) :
-    Bornology.IsBounded (multiDisk2D N : Set (EuclideanSpace ℝ (Fin 2))) := by
-  refine isBounded_iff_forall_norm_le.2 ⟨3 * (N : ℝ) + 1, fun x hx ↦ ?_⟩
-  obtain ⟨k, hk, hxk⟩ := Set.mem_iUnion₂.1 hx
-  rw [Metric.mem_ball, dist_eq_norm] at hxk
-  have hk_lt : (k : ℝ) ≤ (N : ℝ) := by exact_mod_cast (Finset.mem_range.1 hk).le
-  have hdk : ‖diskCenter k‖ ≤ 3 * (N : ℝ) := by
-    rw [diskCenter, PiLp.norm_single, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+private def scaleYZBubble (ε : ℝ) : H10Vec3 unitDisk2D :=
+  WithLp.toLp 2 (fun i : Fin 3 ↦ if i = 0 then bubbleNegSob 0 else ε • bubbleNegSob i)
+
+private lemma scaleYZBubble_ae (ε : ℝ) (i : Fin 3) :
+    (TauCeti.W1p.value (scaleYZBubble ε i : TauCeti.W1p volume unitDisk2D 2) :
+      EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict unitDisk2D]
+      fun x ↦ scaleYZCLM ε (bubbleNeg x) i := by
+  fin_cases i
+  · simpa [scaleYZBubble, scaleYZCLM_apply] using bubbleNegSob_ae 0
+  · have hv : TauCeti.W1p.value ((ε • bubbleNegSob 1 : TauCeti.W1p0 volume unitDisk2D 2) :
+        TauCeti.W1p volume unitDisk2D 2) =
+        ε • TauCeti.W1p.value (bubbleNegSob 1 : TauCeti.W1p volume unitDisk2D 2) := by
+      change TauCeti.W1p.value (ε • (bubbleNegSob 1 : TauCeti.W1p volume unitDisk2D 2)) = _
+      rw [← TauCeti.W1p.valueL_apply, map_smul, TauCeti.W1p.valueL_apply]
+    filter_upwards [Lp.coeFn_smul ε
+        (TauCeti.W1p.value (bubbleNegSob 1 : TauCeti.W1p volume unitDisk2D 2)),
+      bubbleNegSob_ae 1] with x hx hneg
+    simpa [scaleYZBubble, scaleYZCLM_apply, hv, smul_eq_mul, hneg] using hx
+  · have hv : TauCeti.W1p.value ((ε • bubbleNegSob 2 : TauCeti.W1p0 volume unitDisk2D 2) :
+        TauCeti.W1p volume unitDisk2D 2) =
+        ε • TauCeti.W1p.value (bubbleNegSob 2 : TauCeti.W1p volume unitDisk2D 2) := by
+      change TauCeti.W1p.value (ε • (bubbleNegSob 2 : TauCeti.W1p volume unitDisk2D 2)) = _
+      rw [← TauCeti.W1p.valueL_apply, map_smul, TauCeti.W1p.valueL_apply]
+    filter_upwards [Lp.coeFn_smul ε
+        (TauCeti.W1p.value (bubbleNegSob 2 : TauCeti.W1p volume unitDisk2D 2)),
+      bubbleNegSob_ae 2] with x hx hneg
+    simpa [scaleYZBubble, scaleYZCLM_apply, hv, smul_eq_mul, hneg] using hx
+
+private lemma l2NormSq_scaleYZBubble (ε : ℝ) :
+    l2NormSq (scaleYZBubble ε) =
+      ‖TauCeti.W1p.value (bubbleNegSob 0 : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 +
+        ε ^ 2 * (‖TauCeti.W1p.value (bubbleNegSob 1 : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 +
+          ‖TauCeti.W1p.value (bubbleNegSob 2 : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2) := by
+  rw [l2NormSq_def, Fin.sum_univ_three]
+  have hsmul (j : Fin 3) :
+      ‖TauCeti.W1p.value ((ε • bubbleNegSob j : TauCeti.W1p0 volume unitDisk2D 2) :
+        TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 =
+        ε ^ 2 * ‖TauCeti.W1p.value (bubbleNegSob j : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 := by
+    change ‖TauCeti.W1p.value (ε • (bubbleNegSob j : TauCeti.W1p volume unitDisk2D 2))‖ ^ 2 = _
+    rw [← TauCeti.W1p.valueL_apply, map_smul, TauCeti.W1p.valueL_apply,
+      norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
+  simp only [scaleYZBubble, WithLp.ofLp_toLp, Fin.isValue, ↓reduceIte, one_ne_zero, Fin.reduceEq,
+    hsmul]
+  ring
+
+private lemma dirichletNormSq_scaleYZBubble (ε : ℝ) :
+    dirichletNormSq (scaleYZBubble ε) =
+      ‖TauCeti.W1p.gradient (bubbleNegSob 0 : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 +
+        ε ^ 2 * (‖TauCeti.W1p.gradient (bubbleNegSob 1 : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 +
+          ‖TauCeti.W1p.gradient (bubbleNegSob 2 : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2) := by
+  rw [dirichletNormSq_def, Fin.sum_univ_three]
+  have hsmul (j : Fin 3) :
+      ‖TauCeti.W1p.gradient ((ε • bubbleNegSob j : TauCeti.W1p0 volume unitDisk2D 2) :
+        TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 =
+        ε ^ 2 * ‖TauCeti.W1p.gradient (bubbleNegSob j : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 := by
+    change ‖TauCeti.W1p.gradient (ε • (bubbleNegSob j : TauCeti.W1p volume unitDisk2D 2))‖ ^ 2 = _
+    rw [← TauCeti.W1p.gradientL_apply, map_smul, TauCeti.W1p.gradientL_apply,
+      norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
+  simp only [scaleYZBubble, WithLp.ofLp_toLp, Fin.isValue, ↓reduceIte, one_ne_zero, Fin.reduceEq,
+    hsmul]
+  ring
+
+private lemma tripleVolumeIntegral_scaleYZBubble (ε : ℝ) :
+    tripleVolumeIntegral (scaleYZBubble ε) = ε ^ 2 * tripleVolumeIntegral bubbleNegSob := by
+  let w : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3) := fun x ↦ scaleYZCLM ε (bubbleNeg x)
+  have hw_cd : ContDiff ℝ 2 w := (scaleYZCLM ε).contDiff.comp contDiff_bubbleNeg
+  have hw_fd (x : EuclideanSpace ℝ (Fin 2)) :
+      fderiv ℝ w x = (scaleYZCLM ε).comp (fderiv ℝ bubbleNeg x) :=
+    ((scaleYZCLM ε).hasFDerivAt.comp x
+      (contDiff_bubbleNeg.differentiable (by decide) x).hasFDerivAt).fderiv
+  have hpx (x : EuclideanSpace ℝ (Fin 2)) :
+      partialX w x = scaleYZCLM ε (partialX bubbleNeg x) := by
+    simp [partialX_def, hw_fd x]
+  have hpy (x : EuclideanSpace ℝ (Fin 2)) :
+      partialY w x = scaleYZCLM ε (partialY bubbleNeg x) := by
+    simp [partialY_def, hw_fd x]
+  have hw_bd : ∃ M : ℝ, ∀ x ∈ (unitDisk2D : Set (EuclideanSpace ℝ (Fin 2))), ‖w x‖ ≤ M := by
+    obtain ⟨M, hM⟩ := unitDisk2D_isBounded.isCompact_closure.exists_bound_of_continuousOn
+      hw_cd.continuous.continuousOn
+    exact ⟨M, fun x hx ↦ hM x (subset_closure hx)⟩
+  have hb_bd : ∃ M : ℝ, ∀ x ∈ (unitDisk2D : Set (EuclideanSpace ℝ (Fin 2))),
+      ‖bubbleNeg x‖ ≤ M := by
+    obtain ⟨M, hM⟩ := unitDisk2D_isBounded.isCompact_closure.exists_bound_of_continuousOn
+      contDiff_bubbleNeg.continuous.continuousOn
+    exact ⟨M, fun x hx ↦ hM x (subset_closure hx)⟩
+  rw [tripleVolumeIntegral_eq_setIntegral_of_contDiffOn (hw_cd.contDiffOn.of_le one_le_two)
+      hw_bd (scaleYZBubble_ae ε),
+    tripleVolumeIntegral_eq_setIntegral_of_contDiffOn
+      (contDiff_bubbleNeg.contDiffOn.of_le one_le_two) hb_bd bubbleNegSob_ae,
+    ← integral_const_mul]
+  refine setIntegral_congr_fun measurableSet_ball fun x _ ↦ ?_
+  rw [hpx x, hpy x]
+  exact inner_scaleYZCLM_vec3Cross ε (bubbleNeg x) (partialX bubbleNeg x) (partialY bubbleNeg x)
+
+/-! ### 2. Remark 1: Subcritical Energy Does Not Imply [Huang] -/
+
+private lemma exists_anisotropic_scale_params {lam1 M₀ D₀ D₁₂ V : ℝ}
+    (hlam1 : 0 < lam1) (hM₀ : 0 < M₀) (hD₀ : 0 < D₀) (hD₁₂ : 0 ≤ D₁₂) (hV : 0 < V)
+    (hpoinc : lam1 * M₀ ≤ D₀) :
+    ∃ ε s : ℝ, 0 < ε ∧ 0 < s ∧
+      (1 / 2 : ℝ) * (s ^ 2 * (D₀ + ε ^ 2 * D₁₂)) + (2 * 1 / 3 : ℝ) * (s ^ 3 * -(ε ^ 2 * V)) <
+        (lam1 / 6) * (s ^ 2 * M₀) ∧
+      4 * Real.pi / 3 <
+        (1 / 2 : ℝ) * (s ^ 2 * (D₀ + ε ^ 2 * D₁₂)) + (2 * 1 / 3 : ℝ) * (s ^ 3 * -(ε ^ 2 * V)) := by
+  obtain ⟨α, hα_eq⟩ : ∃ α : ℝ, α = (lam1 * M₀) / (4 * D₀) := ⟨_, rfl⟩
+  have hα_pos : 0 < α := by rw [hα_eq]; positivity
+  have hα_le : α ≤ 1 / 4 := by
+    rw [hα_eq, div_le_iff₀ (by positivity)]
     linarith
-  have htri : ‖x‖ ≤ ‖x - diskCenter k‖ + ‖diskCenter k‖ := by
-    simpa using norm_add_le (x - diskCenter k) (diskCenter k)
-  linarith
-
-private lemma multiDisk2D_nonempty {N : ℕ} (hN : 1 ≤ N) :
-    (multiDisk2D N : Set (EuclideanSpace ℝ (Fin 2))).Nonempty :=
-  ⟨diskCenter 0, mem_biUnion (Finset.mem_range.2 hN) (Metric.mem_ball_self zero_lt_one)⟩
-
-private lemma dist_diskCenter_ge {j k : ℕ} (hjk : j ≠ k) :
-    3 ≤ dist (diskCenter j) (diskCenter k) := by
-  have hsub : diskCenter j - diskCenter k =
-      EuclideanSpace.single 0 (3 * (j : ℝ) - 3 * (k : ℝ)) := by
-    ext i
-    fin_cases i <;> simp [diskCenter]
-  rw [dist_eq_norm, hsub, PiLp.norm_single, Real.norm_eq_abs]
-  have habs : (1 : ℝ) ≤ |(j : ℝ) - (k : ℝ)| := by
-    rcases lt_trichotomy j k with hlt | rfl | hgt
-    · have h1 : (j : ℝ) + 1 ≤ (k : ℝ) := by exact_mod_cast hlt
-      rw [abs_of_neg (by linarith)]
-      linarith
-    · exact absurd rfl hjk
-    · have h1 : (k : ℝ) + 1 ≤ (j : ℝ) := by exact_mod_cast hgt
-      rw [abs_of_pos (by linarith)]
-      linarith
-  have hmul : 3 * ((j : ℝ) - (k : ℝ)) = 3 * (j : ℝ) - 3 * (k : ℝ) := by ring
-  rw [← hmul, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 3)]
-  linarith
-
-private lemma disjoint_shiftedDisk {j k : ℕ} (hjk : j ≠ k) :
-    Disjoint (Metric.ball (diskCenter j) 1) (Metric.ball (diskCenter k) 1) := by
-  refine Metric.ball_disjoint_ball ?_
-  linarith [dist_diskCenter_ge hjk]
-
-private def shiftIso (k : ℕ) : EuclideanSpace ℝ (Fin 2) ≃ᵃⁱ[ℝ] EuclideanSpace ℝ (Fin 2) :=
-  AffineIsometryEquiv.constVAdd ℝ (EuclideanSpace ℝ (Fin 2)) (-diskCenter k)
-
-private lemma shift_preimage_unitDisk2D (k : ℕ) :
-    (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))) =
-      (shiftIso k) ⁻¹' (unitDisk2D : Set (EuclideanSpace ℝ (Fin 2))) := by
-  ext x
-  simp [shiftedDisk, unitDisk2D, shiftIso, Metric.mem_ball, dist_eq_norm, vadd_eq_add,
-    sub_eq_add_neg, add_comm]
-
-private lemma shift_symm_preimage_shiftedDisk (k : ℕ) :
-    (unitDisk2D : Set (EuclideanSpace ℝ (Fin 2))) =
-      (shiftIso k).symm ⁻¹' (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))) := by
-  ext x
-  have h1 : (shiftIso k) ((shiftIso k).symm x) = x := (shiftIso k).apply_symm_apply x
-  have h2 : (shiftIso k) ((shiftIso k).symm x) = -diskCenter k + (shiftIso k).symm x := rfl
-  have h3 : -diskCenter k + (shiftIso k).symm x = x := h2.symm.trans h1
-  have hsymm : (shiftIso k).symm x - diskCenter k = x := by
-    calc (shiftIso k).symm x - diskCenter k
-        = -diskCenter k + (shiftIso k).symm x := by abel
-      _ = x := h3
-  simp [shiftedDisk, unitDisk2D, Metric.mem_ball, dist_eq_norm, hsymm]
-
-private def shiftedBubbleNeg (k : ℕ) : H10Vec3 (shiftedDisk k) :=
-  WithLp.toLp 2 fun i : Fin 3 ↦
-    ⟨TauCeti.W1p.compAffineIsometryEquivL (shiftIso k)
-        (shift_preimage_unitDisk2D k) (bubbleNegSob i : TauCeti.W1p volume unitDisk2D 2),
-      TauCeti.W1p.compAffineIsometryEquivL_mem_w1p0Submodule (shiftIso k)
-        (shift_preimage_unitDisk2D k) (bubbleNegSob i).property⟩
-
-private lemma shiftedDisk_le_multiDisk2D {N k : ℕ} (hk : k ∈ Finset.range N) :
-    shiftedDisk k ≤ multiDisk2D N :=
-  fun _ hx ↦ mem_biUnion hk hx
-
-private def multiBubbleNegSob (N : ℕ) : H10Vec3 (multiDisk2D N) :=
-  ∑ k ∈ Finset.attach (Finset.range N),
-    WithLp.toLp 2 fun i : Fin 3 ↦
-      TauCeti.W1p0.extendByZeroL (shiftedDisk_le_multiDisk2D k.2) (shiftedBubbleNeg k.1 i)
-
-private lemma multiBubbleNegSob_coord (N : ℕ) (i : Fin 3) :
-    (multiBubbleNegSob N i : TauCeti.W1p volume (multiDisk2D N) 2) =
-      ∑ k ∈ Finset.attach (Finset.range N),
-        (TauCeti.W1p0.extendByZeroL (shiftedDisk_le_multiDisk2D k.2)
-          (shiftedBubbleNeg k.1 i) : TauCeti.W1p volume (multiDisk2D N) 2) := by
-  have hsum : ∀ {ι : Type} (s : Finset ι) (f : ι → H10Vec3 (multiDisk2D N)),
-      (∑ k ∈ s, f k).ofLp i = ∑ k ∈ s, (f k).ofLp i := by
-    intro ι s f
-    induction s using Finset.cons_induction_on with
-    | empty => rfl
-    | @cons a s ha ih =>
-      rw [Finset.sum_cons, Finset.sum_cons]
-      exact congrArg ((f a).ofLp i + ·) ih
-  have h1 : (multiBubbleNegSob N).ofLp i =
-      ∑ k ∈ Finset.attach (Finset.range N),
-        TauCeti.W1p0.extendByZeroL (shiftedDisk_le_multiDisk2D k.2) (shiftedBubbleNeg k.1 i) :=
-    hsum (Finset.attach (Finset.range N))
-      (fun k : {x // x ∈ Finset.range N} ↦ WithLp.toLp 2 fun j : Fin 3 ↦
-        TauCeti.W1p0.extendByZeroL (shiftedDisk_le_multiDisk2D k.2) (shiftedBubbleNeg k.1 j))
-  rw [h1]
-  exact map_sum (TauCeti.w1p0Submodule volume (multiDisk2D N) 2).subtype
-    (fun k : {x // x ∈ Finset.range N} ↦
-      TauCeti.W1p0.extendByZeroL (shiftedDisk_le_multiDisk2D k.2) (shiftedBubbleNeg k.1 i))
-    (Finset.attach (Finset.range N))
-
-private lemma norm_value_shiftedBubbleNeg (k : ℕ) (i : Fin 3) :
-    ‖TauCeti.W1p.value (shiftedBubbleNeg k i : TauCeti.W1p volume (shiftedDisk k) 2)‖ =
-      ‖TauCeti.W1p.value (bubbleNegSob i : TauCeti.W1p volume unitDisk2D 2)‖ := by
-  let g := shiftIso k
-  have hval_ae := TauCeti.W1p.value_compAffineIsometryEquivL_ae g (shift_preimage_unitDisk2D k)
-    (bubbleNegSob i : TauCeti.W1p volume unitDisk2D 2)
-  have hg_mp : MeasurePreserving g volume volume := by
-    simpa [g, shiftIso, vadd_eq_add, add_comm] using
-      (measurePreserving_add_right volume (-diskCenter k))
-  have hint1 : ∫ x in (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))),
-      (TauCeti.W1p.value (shiftedBubbleNeg k i : TauCeti.W1p volume (shiftedDisk k) 2) x) ^ 2 =
-      ∫ x in (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))),
-        (TauCeti.W1p.value (bubbleNegSob i : TauCeti.W1p volume unitDisk2D 2) (g x)) ^ 2 :=
-    integral_congr_ae (hval_ae.mono fun x hx ↦ by dsimp only [shiftedBubbleNeg]; rw [hx])
-  have hint2 : ∫ x in (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))),
-      (TauCeti.W1p.value (bubbleNegSob i : TauCeti.W1p volume unitDisk2D 2) (g x)) ^ 2 =
-      ∫ y in (unitDisk2D : Set (EuclideanSpace ℝ (Fin 2))),
-        (TauCeti.W1p.value (bubbleNegSob i : TauCeti.W1p volume unitDisk2D 2) y) ^ 2 := by
-    rw [shift_preimage_unitDisk2D k]
-    exact hg_mp.setIntegral_preimage_emb g.toHomeomorph.measurableEmbedding
-      (fun y ↦ (TauCeti.W1p.value (bubbleNegSob i : TauCeti.W1p volume unitDisk2D 2) y) ^ 2)
-      (unitDisk2D : Set (EuclideanSpace ℝ (Fin 2)))
-  have hsq_eq :
-      ‖TauCeti.W1p.value (shiftedBubbleNeg k i : TauCeti.W1p volume (shiftedDisk k) 2)‖ ^ 2 =
-      ‖TauCeti.W1p.value (bubbleNegSob i : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 := by
-    rw [← TauCeti.W1p.integral_value_sq_eq_norm_value_sq,
-      ← TauCeti.W1p.integral_value_sq_eq_norm_value_sq, hint1, hint2]
-  have hn1 : 0 ≤ ‖TauCeti.W1p.value
-      (shiftedBubbleNeg k i : TauCeti.W1p volume (shiftedDisk k) 2)‖ :=
-    norm_nonneg _
-  have hn2 : 0 ≤ ‖TauCeti.W1p.value
-      (bubbleNegSob i : TauCeti.W1p volume unitDisk2D 2)‖ :=
-    norm_nonneg _
-  nlinarith
-
-private lemma norm_gradient_shiftedBubbleNeg (k : ℕ) (i : Fin 3) :
-    ‖TauCeti.W1p.gradient (shiftedBubbleNeg k i : TauCeti.W1p volume (shiftedDisk k) 2)‖ =
-      ‖TauCeti.W1p.gradient (bubbleNegSob i : TauCeti.W1p volume unitDisk2D 2)‖ := by
-  let g := shiftIso k
-  have hgrad_ae := TauCeti.W1p.gradient_compAffineIsometryEquivL_ae g (shift_preimage_unitDisk2D k)
-    (bubbleNegSob i : TauCeti.W1p volume unitDisk2D 2)
-  have hg_mp : MeasurePreserving g volume volume := by
-    simpa [g, shiftIso, vadd_eq_add, add_comm] using
-      (measurePreserving_add_right volume (-diskCenter k))
-  have hint1 : ∫ x in (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))),
-      ‖TauCeti.W1p.gradient (shiftedBubbleNeg k i :
-        TauCeti.W1p volume (shiftedDisk k) 2) x‖ ^ 2 =
-      ∫ x in (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))),
-        ‖TauCeti.W1p.gradient (bubbleNegSob i :
-          TauCeti.W1p volume unitDisk2D 2) (g x)‖ ^ 2 :=
-    integral_congr_ae (hgrad_ae.mono fun x hx ↦ by
-      dsimp only [shiftedBubbleNeg]; rw [hx, LinearIsometryEquiv.norm_map])
-  have hint2 : ∫ x in (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))),
-      ‖TauCeti.W1p.gradient (bubbleNegSob i :
-        TauCeti.W1p volume unitDisk2D 2) (g x)‖ ^ 2 =
-      ∫ y in (unitDisk2D : Set (EuclideanSpace ℝ (Fin 2))),
-        ‖TauCeti.W1p.gradient (bubbleNegSob i :
-          TauCeti.W1p volume unitDisk2D 2) y‖ ^ 2 := by
-    rw [shift_preimage_unitDisk2D k]
-    exact hg_mp.setIntegral_preimage_emb g.toHomeomorph.measurableEmbedding
-      (fun y ↦ ‖TauCeti.W1p.gradient (bubbleNegSob i : TauCeti.W1p volume unitDisk2D 2) y‖ ^ 2)
-      (unitDisk2D : Set (EuclideanSpace ℝ (Fin 2)))
-  have hsq_eq : ‖TauCeti.W1p.gradient (shiftedBubbleNeg k i :
-      TauCeti.W1p volume (shiftedDisk k) 2)‖ ^ 2 =
-      ‖TauCeti.W1p.gradient (bubbleNegSob i : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 := by
-    rw [← TauCeti.W1p.integral_norm_gradient_sq_eq_norm_gradient_sq,
-      ← TauCeti.W1p.integral_norm_gradient_sq_eq_norm_gradient_sq, hint1, hint2]
-  have hn1 : 0 ≤ ‖TauCeti.W1p.gradient
-      (shiftedBubbleNeg k i : TauCeti.W1p volume (shiftedDisk k) 2)‖ :=
-    norm_nonneg _
-  have hn2 : 0 ≤ ‖TauCeti.W1p.gradient
-      (bubbleNegSob i : TauCeti.W1p volume unitDisk2D 2)‖ :=
-    norm_nonneg _
-  nlinarith
-
-private lemma shiftedBubbleNeg_val_ae (k : ℕ) (i : Fin 3) :
-    (TauCeti.W1p.value (shiftedBubbleNeg k i : TauCeti.W1p volume (shiftedDisk k) 2) :
-      EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict (shiftedDisk k)]
-      fun y ↦ bubbleNeg (y - diskCenter k) i := by
-  let g := shiftIso k
-  have h1 := TauCeti.W1p.value_compAffineIsometryEquivL_ae g (shift_preimage_unitDisk2D k)
-    (bubbleNegSob i : TauCeti.W1p volume unitDisk2D 2)
-  have hmp : MeasurePreserving g (volume.restrict (shiftedDisk k))
-      (volume.restrict unitDisk2D) := by
-    have hmp0 : MeasurePreserving g volume volume := by
-      simpa [g, shiftIso, vadd_eq_add, add_comm] using
-        (measurePreserving_add_right volume (-diskCenter k))
-    rw [shift_preimage_unitDisk2D k]
-    exact hmp0.restrict_preimage_emb g.toHomeomorph.measurableEmbedding _
-  have h2 := hmp.quasiMeasurePreserving.ae_eq_comp (bubbleNegSob_ae i)
-  filter_upwards [h1, h2] with y hy1 hy2
-  change (TauCeti.W1p.value
-    (shiftedBubbleNeg k i : TauCeti.W1p volume (shiftedDisk k) 2)) y = _ at hy1
-  dsimp only [Function.comp_apply] at hy2
-  rw [hy1, hy2]
-  simp [g, shiftIso, vadd_eq_add, sub_eq_add_neg, add_comm]
-
-private lemma lp_sum_coeFn_ae {E : Type*} [NormedAddCommGroup E]
-    {μ : Measure (EuclideanSpace ℝ (Fin 2))} {ι : Type*} (s : Finset ι) (f : ι → Lp E 2 μ) :
-    ((∑ k ∈ s, f k : Lp E 2 μ) : EuclideanSpace ℝ (Fin 2) → E) =ᵐ[μ]
-      fun x ↦ ∑ k ∈ s, f k x := by
-  induction s using Finset.cons_induction_on with
-  | empty =>
-    simp only [Finset.sum_empty]
-    filter_upwards [Lp.coeFn_zero E 2 μ] with x hx
-    simpa using hx
-  | @cons a s ha ih =>
-    simp only [Finset.sum_cons]
-    filter_upwards [Lp.coeFn_add (f a) (∑ k ∈ s, f k), ih] with x hx1 hx2
-    rw [hx1, Pi.add_apply, hx2]
-
-private lemma l2NormSq_multiBubbleNegSob (N : ℕ) :
-    l2NormSq (multiBubbleNegSob N) = (N : ℝ) * l2NormSq bubbleNegSob := by
-  rw [l2NormSq_def, l2NormSq_def, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun i _ ↦ ?_
-  rw [← TauCeti.W1p.integral_value_sq_eq_norm_value_sq]
-  let fw := fun k : {x // x ∈ Finset.range N} ↦
-    (TauCeti.W1p0.extendByZeroL (shiftedDisk_le_multiDisk2D k.2)
-      (shiftedBubbleNeg k.1 i) : TauCeti.W1p volume (multiDisk2D N) 2)
-  let fv := fun k : {x // x ∈ Finset.range N} ↦ TauCeti.W1p.value (fw k)
-  have hval_sum :
-      (TauCeti.W1p.value (multiBubbleNegSob N i : TauCeti.W1p volume (multiDisk2D N) 2) :
-        EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict (multiDisk2D N)]
-      fun x ↦ ∑ k ∈ Finset.attach (Finset.range N), fv k x := by
-    have hlin : (TauCeti.W1p.value (multiBubbleNegSob N i : TauCeti.W1p volume (multiDisk2D N) 2)) =
-        ∑ k ∈ Finset.attach (Finset.range N), fv k := by
-      rw [multiBubbleNegSob_coord]
-      dsimp only [fv, fw]
-      simp only [← TauCeti.W1p.valueL_apply]
-      exact map_sum (TauCeti.W1p.valueL (mu := volume) (Omega := multiDisk2D N) (p := 2))
-        fw (Finset.attach (Finset.range N))
-    rw [hlin]
-    exact lp_sum_coeFn_ae (E := ℝ) (Finset.attach (Finset.range N)) fv
-  have hterm_ae (k : {x // x ∈ Finset.range N}) :
-      (fv k : EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict (multiDisk2D N)]
-      (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))).indicator
-        (TauCeti.W1p.value (shiftedBubbleNeg k.1 i : TauCeti.W1p volume (shiftedDisk k.1) 2)) := by
-    dsimp only [fv, fw]
-    rw [TauCeti.W1p0.value_extendByZeroL]
-    exact TauCeti.coeFn_extendByZeroLpₗᵢ _ _ _ _
-  have hsq_sum : (fun x ↦
-      (TauCeti.W1p.value (multiBubbleNegSob N i : TauCeti.W1p volume (multiDisk2D N) 2) x) ^ 2)
-      =ᵐ[volume.restrict (multiDisk2D N)]
-      fun x ↦ ∑ k ∈ Finset.attach (Finset.range N),
-        ((shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))).indicator
-          (TauCeti.W1p.value
-            (shiftedBubbleNeg k.1 i : TauCeti.W1p volume (shiftedDisk k.1) 2)) x) ^ 2 := by
-    filter_upwards [hval_sum, ae_all_iff.2 hterm_ae] with x h1 h2
-    rw [h1]
-    have hrew : ∑ k ∈ Finset.attach (Finset.range N), fv k x =
-        ∑ k ∈ Finset.attach (Finset.range N),
-          (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))).indicator
-            (TauCeti.W1p.value
-              (shiftedBubbleNeg k.1 i : TauCeti.W1p volume (shiftedDisk k.1) 2)) x :=
-      Finset.sum_congr rfl fun k _ ↦ h2 k
-    rw [hrew]
-    by_cases hx_any : ∃ k ∈ Finset.attach (Finset.range N),
-        x ∈ (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2)))
-    · obtain ⟨k₀, hk₀, hxk₀⟩ := hx_any
-      have hzero_other : ∀ k ∈ Finset.attach (Finset.range N), k ≠ k₀ →
-          (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))).indicator
-            (TauCeti.W1p.value (shiftedBubbleNeg k.1 i :
-              TauCeti.W1p volume (shiftedDisk k.1) 2)) x = 0 := by
-        intro k _ hne
-        have hne_val : k.1 ≠ k₀.1 := fun h ↦ hne (Subtype.ext h)
-        have hnot : x ∉ (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))) :=
-          (disjoint_shiftedDisk hne_val).notMem_of_mem_right hxk₀
-        exact Set.indicator_of_notMem hnot _
-      rw [Finset.sum_eq_single k₀ hzero_other (fun h ↦ absurd hk₀ h),
-        Finset.sum_eq_single k₀ (fun k hk hne ↦ by rw [hzero_other k hk hne, zero_pow two_ne_zero])
-          (fun h ↦ absurd hk₀ h)]
-    · push Not at hx_any
-      have hall0 : ∀ k ∈ Finset.attach (Finset.range N),
-          (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))).indicator
-            (TauCeti.W1p.value (shiftedBubbleNeg k.1 i :
-              TauCeti.W1p volume (shiftedDisk k.1) 2)) x = 0 :=
-        fun k hk ↦ Set.indicator_of_notMem (hx_any k hk) _
-      have hsum2 : ∑ k ∈ Finset.attach (Finset.range N),
-          ((shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))).indicator
-            (TauCeti.W1p.value (shiftedBubbleNeg k.1 i :
-              TauCeti.W1p volume (shiftedDisk k.1) 2)) x) ^ 2 = 0 :=
-        Finset.sum_eq_zero fun k hk ↦ by rw [hall0 k hk, zero_pow two_ne_zero]
-      rw [Finset.sum_eq_zero hall0, zero_pow two_ne_zero, hsum2]
-  rw [integral_congr_ae hsq_sum]
-  let μN : Measure (EuclideanSpace ℝ (Fin 2)) :=
-    volume.restrict (multiDisk2D N : Set (EuclideanSpace ℝ (Fin 2)))
-  let term_v := fun (k : {x // x ∈ Finset.range N}) (x : EuclideanSpace ℝ (Fin 2)) ↦
-    ((shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))).indicator
-      (TauCeti.W1p.value (shiftedBubbleNeg k.1 i :
-        TauCeti.W1p volume (shiftedDisk k.1) 2)) x) ^ 2
-  have hint_ind (k : {x // x ∈ Finset.range N}) : Integrable (term_v k) μN := by
-    have hv_lp : MemLp (fv k : EuclideanSpace ℝ (Fin 2) → ℝ) 2 μN := Lp.memLp _
-    have h1 := (memLp_two_iff_integrable_sq (μ := μN) hv_lp.aestronglyMeasurable).1 hv_lp
-    exact h1.congr ((hterm_ae k).mono fun x hx ↦ by dsimp only [term_v]; rw [hx])
-  have hint_sum : ∀ s : Finset {x // x ∈ Finset.range N},
-      Integrable (fun x ↦ ∑ k ∈ s, term_v k x) μN := by
-    intro s
-    induction s using Finset.cons_induction_on with
-    | empty => simp
-    | @cons b t hb iht =>
-      simp_rw [Finset.sum_cons]
-      exact (hint_ind b).add iht
-  have heach (k : {x // x ∈ Finset.range N}) :
-      ∫ x, term_v k x ∂μN =
-      ‖TauCeti.W1p.value (bubbleNegSob i : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 := by
-    have hsq_ind : term_v k =
-        (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))).indicator
-          (fun x ↦ (TauCeti.W1p.value (shiftedBubbleNeg k.1 i :
-            TauCeti.W1p volume (shiftedDisk k.1) 2) x) ^ 2) := by
-      ext x; dsimp only [term_v]
-      by_cases hx : x ∈ (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))) <;> simp [hx]
-    dsimp only [μN]
-    rw [hsq_ind, setIntegral_indicator (shiftedDisk k.1).isOpen.measurableSet,
-      Set.inter_eq_right.2 (shiftedDisk_le_multiDisk2D k.2),
-      TauCeti.W1p.integral_value_sq_eq_norm_value_sq, norm_value_shiftedBubbleNeg]
-  have hsum_int : ∀ s : Finset {x // x ∈ Finset.range N},
-      ∫ x, (∑ k ∈ s, term_v k x) ∂μN =
-      (s.card : ℝ) *
-        ‖TauCeti.W1p.value (bubbleNegSob i : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 := by
-    intro s
-    induction s using Finset.cons_induction_on with
-    | empty => simp
-    | @cons a s' ha ih =>
-      simp_rw [Finset.sum_cons]
-      rw [integral_add (hint_ind a) (hint_sum s'), heach a, ih, Finset.card_cons, Nat.cast_succ]
+  obtain ⟨θ, hθ_eq⟩ : ∃ θ : ℝ, θ = 1 - α := ⟨_, rfl⟩
+  have hθ_ge : 3 / 4 ≤ θ := by linarith
+  have hθ_pos : 0 < θ := by linarith
+  obtain ⟨C_E, hCE_eq⟩ : ∃ C_E : ℝ, C_E = (9 / 32 : ℝ) * α * (3 / 4) ^ 2 * D₀ ^ 3 / V ^ 2 :=
+    ⟨_, rfl⟩
+  have hC_E : 0 < C_E := by rw [hCE_eq]; positivity
+  obtain ⟨bound, hbound_eq⟩ : ∃ bound : ℝ,
+      bound = min ((1 / 4 : ℝ) * D₀ / (D₁₂ + 1)) (C_E / (4 * Real.pi / 3 + 1)) := ⟨_, rfl⟩
+  have hbound : 0 < bound := by rw [hbound_eq]; exact lt_min (by positivity) (by positivity)
+  obtain ⟨ε, hε_eq⟩ : ∃ ε : ℝ, ε = min (1 / 2 : ℝ) (bound / 2) := ⟨_, rfl⟩
+  have hε_pos : 0 < ε := by rw [hε_eq]; exact lt_min (by norm_num) (by positivity)
+  have hε_le_half : ε ≤ 1 / 2 := by rw [hε_eq]; exact min_le_left _ _
+  have hε_lt_bound : ε < bound := by
+    rw [hε_eq]
+    exact (min_le_right _ _).trans_lt (half_lt_self hbound)
+  have hε2_le_ε : ε ^ 2 ≤ ε := by nlinarith
+  have hε4_le_ε : ε ^ 4 ≤ ε := by nlinarith [sq_nonneg ε]
+  have hε2_D₁₂ : ε ^ 2 * D₁₂ ≤ (1 / 4 : ℝ) * D₀ := by
+    have h1 : ε ^ 2 ≤ (1 / 4 : ℝ) * D₀ / (D₁₂ + 1) := by
+      have hb : bound ≤ (1 / 4 : ℝ) * D₀ / (D₁₂ + 1) := by rw [hbound_eq]; exact min_le_left _ _
+      exact hε2_le_ε.trans (hε_lt_bound.le.trans hb)
+    have h2 : ε ^ 2 * (D₁₂ + 1) ≤ (1 / 4 : ℝ) * D₀ := (le_div_iff₀ (by positivity)).1 h1
+    nlinarith [sq_nonneg ε]
+  have hε4_CE : 4 * Real.pi / 3 < C_E / ε ^ 4 := by
+    have h1 : ε ^ 4 < C_E / (4 * Real.pi / 3 + 1) := by
+      have hb : bound ≤ C_E / (4 * Real.pi / 3 + 1) := by rw [hbound_eq]; exact min_le_right _ _
+      exact hε4_le_ε.trans_lt (hε_lt_bound.trans_le hb)
+    have h2 : ε ^ 4 * (4 * Real.pi / 3 + 1) < C_E := (lt_div_iff₀ (by positivity)).1 h1
+    have h3 : 4 * Real.pi / 3 + 1 < C_E / ε ^ 4 := (lt_div_iff₀' (by positivity)).2 h2
+    linarith
+  obtain ⟨Dε, hDε_eq⟩ : ∃ Dε : ℝ, Dε = D₀ + ε ^ 2 * D₁₂ := ⟨_, rfl⟩
+  have hDε_ge : D₀ ≤ Dε := by rw [hDε_eq]; nlinarith [sq_nonneg ε]
+  have hDε_le : Dε ≤ (5 / 4 : ℝ) * D₀ := by rw [hDε_eq]; linarith
+  have hDε_pos : 0 < Dε := hD₀.trans_le hDε_ge
+  obtain ⟨Vε, hVε_eq⟩ : ∃ Vε : ℝ, Vε = ε ^ 2 * V := ⟨_, rfl⟩
+  have hVε_pos : 0 < Vε := by rw [hVε_eq]; positivity
+  obtain ⟨s, hs_eq⟩ : ∃ s : ℝ, s = θ * (3 * Dε / (4 * Vε)) := ⟨_, rfl⟩
+  have hs_pos : 0 < s := by rw [hs_eq]; positivity
+  have hE_eq : (1 / 2 : ℝ) * (s ^ 2 * Dε) + (2 * 1 / 3 : ℝ) * (s ^ 3 * -Vε) =
+      s ^ 2 * (α * Dε / 2) := by
+    have hs_mul : (2 / 3 : ℝ) * s * Vε = θ * Dε / 2 := by
+      rw [hs_eq]
+      field_simp [hVε_pos.ne']
       ring
-  exact (hsum_int (Finset.attach (Finset.range N))).trans (by simp)
-
-private lemma dirichletNormSq_multiBubbleNegSob_hsq_sum (N : ℕ) (i : Fin 3) :
-    (fun x ↦ ‖TauCeti.W1p.gradient
-      (multiBubbleNegSob N i : TauCeti.W1p volume (multiDisk2D N) 2) x‖ ^ 2)
-      =ᵐ[volume.restrict (multiDisk2D N)]
-      fun x ↦ ∑ k ∈ Finset.attach (Finset.range N),
-        ‖(shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))).indicator
-          (TauCeti.W1p.gradient (shiftedBubbleNeg k.1 i :
-            TauCeti.W1p volume (shiftedDisk k.1) 2)) x‖ ^ 2 := by
-  let fw := fun k : {x // x ∈ Finset.range N} ↦
-    (TauCeti.W1p0.extendByZeroL (shiftedDisk_le_multiDisk2D k.2)
-      (shiftedBubbleNeg k.1 i) : TauCeti.W1p volume (multiDisk2D N) 2)
-  let fg := fun k : {x // x ∈ Finset.range N} ↦ TauCeti.W1p.gradient (fw k)
-  have hgrad_sum : TauCeti.W1p.gradient
-      (multiBubbleNegSob N i : TauCeti.W1p volume (multiDisk2D N) 2) =
-      ∑ k ∈ Finset.attach (Finset.range N), fg k := by
-    rw [multiBubbleNegSob_coord]
-    dsimp only [fg, fw]
-    simp only [← TauCeti.W1p.gradientL_apply]
-    exact map_sum (TauCeti.W1p.gradientL (mu := volume) (Omega := multiDisk2D N) (p := 2))
-      fw (Finset.attach (Finset.range N))
-  have hterm (k : {x // x ∈ Finset.range N}) :
-      (fg k : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2))
-        =ᵐ[volume.restrict (multiDisk2D N)]
-      (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))).indicator
-        (TauCeti.W1p.gradient (shiftedBubbleNeg k.1 i :
-          TauCeti.W1p volume (shiftedDisk k.1) 2)) := by
-    dsimp only [fg, fw]
-    rw [TauCeti.W1p0.gradient_extendByZeroL]
-    exact TauCeti.coeFn_extendByZeroLpₗᵢ _ _ _ _
-  have hgrad_ae : (TauCeti.W1p.gradient
-      (multiBubbleNegSob N i : TauCeti.W1p volume (multiDisk2D N) 2) :
-      EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) =ᵐ[volume.restrict (multiDisk2D N)]
-      fun x ↦ ∑ k ∈ Finset.attach (Finset.range N),
-        (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))).indicator
-          (TauCeti.W1p.gradient (shiftedBubbleNeg k.1 i :
-            TauCeti.W1p volume (shiftedDisk k.1) 2)) x := by
-    rw [hgrad_sum]
-    filter_upwards [lp_sum_coeFn_ae (E := EuclideanSpace ℝ (Fin 2))
-        (Finset.attach (Finset.range N)) fg,
-      ae_all_iff.2 hterm] with x h1 h2
-    rw [h1]
-    exact Finset.sum_congr rfl fun k _ ↦ h2 k
-  filter_upwards [hgrad_ae] with x hx
-  rw [hx]
-  by_cases hx_any : ∃ k ∈ Finset.attach (Finset.range N),
-      x ∈ (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2)))
-  · obtain ⟨k₀, hk₀, hxk₀⟩ := hx_any
-    have hzero_other : ∀ k ∈ Finset.attach (Finset.range N), k ≠ k₀ →
-        (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))).indicator
-          (TauCeti.W1p.gradient (shiftedBubbleNeg k.1 i :
-            TauCeti.W1p volume (shiftedDisk k.1) 2)) x = 0 := by
-      intro k _ hne
-      have hne_val : k.1 ≠ k₀.1 := fun h ↦ hne (Subtype.ext h)
-      have hnot : x ∉ (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))) :=
-        (disjoint_shiftedDisk hne_val).notMem_of_mem_right hxk₀
-      exact Set.indicator_of_notMem hnot _
-    rw [Finset.sum_eq_single k₀ hzero_other (fun h ↦ absurd hk₀ h),
-      Finset.sum_eq_single k₀ (fun k hk hne ↦ by
-        rw [hzero_other k hk hne, norm_zero, zero_pow two_ne_zero]) (fun h ↦ absurd hk₀ h)]
-  · push Not at hx_any
-    have hall0 : ∀ k ∈ Finset.attach (Finset.range N),
-        (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))).indicator
-          (TauCeti.W1p.gradient (shiftedBubbleNeg k.1 i :
-            TauCeti.W1p volume (shiftedDisk k.1) 2)) x = 0 :=
-      fun k hk ↦ Set.indicator_of_notMem (hx_any k hk) _
-    have hsum1 : ∑ k ∈ Finset.attach (Finset.range N),
-        (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))).indicator
-          (TauCeti.W1p.gradient (shiftedBubbleNeg k.1 i :
-            TauCeti.W1p volume (shiftedDisk k.1) 2)) x = 0 :=
-      Finset.sum_eq_zero hall0
-    have hsum2 : ∑ k ∈ Finset.attach (Finset.range N),
-        ‖(shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))).indicator
-          (TauCeti.W1p.gradient (shiftedBubbleNeg k.1 i :
-            TauCeti.W1p volume (shiftedDisk k.1) 2)) x‖ ^ 2 = 0 :=
-      Finset.sum_eq_zero fun k hk ↦ by rw [hall0 k hk, norm_zero, zero_pow two_ne_zero]
-    rw [hsum1, norm_zero, zero_pow two_ne_zero, hsum2]
-
-private lemma dirichletNormSq_multiBubbleNegSob_coord (N : ℕ) (i : Fin 3) :
-    ‖TauCeti.W1p.gradient (multiBubbleNegSob N i : TauCeti.W1p volume (multiDisk2D N) 2)‖ ^ 2 =
-      (N : ℝ) * ‖TauCeti.W1p.gradient (bubbleNegSob i : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 := by
-  rw [← TauCeti.W1p.integral_norm_gradient_sq_eq_norm_gradient_sq,
-    integral_congr_ae (dirichletNormSq_multiBubbleNegSob_hsq_sum N i)]
-  let μN : Measure (EuclideanSpace ℝ (Fin 2)) :=
-    volume.restrict (multiDisk2D N : Set (EuclideanSpace ℝ (Fin 2)))
-  let term_g := fun (k : {x // x ∈ Finset.range N}) (x : EuclideanSpace ℝ (Fin 2)) ↦
-    ‖(shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))).indicator
-      (TauCeti.W1p.gradient (shiftedBubbleNeg k.1 i :
-        TauCeti.W1p volume (shiftedDisk k.1) 2)) x‖ ^ 2
-  have hint_ind (k : {x // x ∈ Finset.range N}) : Integrable (term_g k) μN := by
-    let fk := TauCeti.W1p.gradient (TauCeti.W1p0.extendByZeroL (shiftedDisk_le_multiDisk2D k.2)
-      (shiftedBubbleNeg k.1 i) : TauCeti.W1p volume (multiDisk2D N) 2)
-    have hg_lp : MemLp (fk : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) 2 μN :=
-      Lp.memLp _
-    have h1 : Integrable (fun x ↦ ‖fk x‖ ^ 2) μN := by
-      simpa [Real.rpow_two] using hg_lp.integrable_norm_rpow (by norm_num) (by norm_num)
-    have hterm_g : (fk : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) =ᵐ[μN]
-        (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))).indicator
-          (TauCeti.W1p.gradient (shiftedBubbleNeg k.1 i :
-            TauCeti.W1p volume (shiftedDisk k.1) 2)) := by
-      dsimp only [fk, μN]
-      rw [TauCeti.W1p0.gradient_extendByZeroL]
-      exact TauCeti.coeFn_extendByZeroLpₗᵢ _ _ _ _
-    refine h1.congr (hterm_g.mono fun x hx ↦ ?_)
-    dsimp only [term_g]; rw [hx]
-  have hint_sum : ∀ s : Finset {x // x ∈ Finset.range N},
-      Integrable (fun x ↦ ∑ k ∈ s, term_g k x) μN := by
-    intro s
-    induction s using Finset.cons_induction_on with
-    | empty => simp
-    | @cons b t hb iht =>
-      simp_rw [Finset.sum_cons]
-      exact (hint_ind b).add iht
-  have heach (k : {x // x ∈ Finset.range N}) :
-      ∫ x, term_g k x ∂μN =
-      ‖TauCeti.W1p.gradient (bubbleNegSob i : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 := by
-    have hsq_ind : term_g k =
-        (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))).indicator
-          (fun x ↦ ‖TauCeti.W1p.gradient (shiftedBubbleNeg k.1 i :
-            TauCeti.W1p volume (shiftedDisk k.1) 2) x‖ ^ 2) := by
-      ext x; dsimp only [term_g]
-      by_cases hx : x ∈ (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))) <;> simp [hx]
-    dsimp only [μN]
-    rw [hsq_ind, setIntegral_indicator (shiftedDisk k.1).isOpen.measurableSet,
-      Set.inter_eq_right.2 (shiftedDisk_le_multiDisk2D k.2),
-      TauCeti.W1p.integral_norm_gradient_sq_eq_norm_gradient_sq,
-      norm_gradient_shiftedBubbleNeg]
-  have hsum_int : ∀ s : Finset {x // x ∈ Finset.range N},
-      ∫ x, (∑ k ∈ s, term_g k x) ∂μN =
-      (s.card : ℝ) *
-        ‖TauCeti.W1p.gradient (bubbleNegSob i : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 := by
-    intro s
-    induction s using Finset.cons_induction_on with
-    | empty => simp
-    | @cons a s' ha ih =>
-      simp_rw [Finset.sum_cons]
-      rw [integral_add (hint_ind a) (hint_sum s'), heach a, ih, Finset.card_cons, Nat.cast_succ]
+    calc (1 / 2 : ℝ) * (s ^ 2 * Dε) + (2 * 1 / 3 : ℝ) * (s ^ 3 * -Vε)
+        = s ^ 2 * ((1 / 2 : ℝ) * Dε - ((2 / 3 : ℝ) * s * Vε)) := by ring
+      _ = s ^ 2 * ((1 / 2 : ℝ) * Dε - (θ * Dε / 2)) := by rw [hs_mul]
+      _ = s ^ 2 * (α * Dε / 2) := by rw [hθ_eq]; ring
+  refine ⟨ε, s, hε_pos, hs_pos, ?_, ?_⟩
+  · rw [← hDε_eq, ← hVε_eq, hE_eq]
+    have hcoeff : α * Dε / 2 ≤ (5 / 32 : ℝ) * (lam1 * M₀) := by
+      have h1 : α * Dε / 2 ≤ α * ((5 / 4 : ℝ) * D₀) / 2 := by nlinarith [hα_pos]
+      have h2 : α * ((5 / 4 : ℝ) * D₀) / 2 = (5 / 32 : ℝ) * (lam1 * M₀) := by
+        rw [hα_eq]; field_simp [hD₀.ne']; ring
+      linarith
+    have hstep1 : s ^ 2 * (α * Dε / 2) ≤ s ^ 2 * ((5 / 32 : ℝ) * (lam1 * M₀)) :=
+      mul_le_mul_of_nonneg_left hcoeff (sq_nonneg s)
+    have hstep2 : s ^ 2 * ((5 / 32 : ℝ) * (lam1 * M₀)) < s ^ 2 * ((lam1 / 6) * M₀) := by
+      have hs2 : 0 < s ^ 2 := sq_pos_of_pos hs_pos
+      have hlm : 0 < lam1 * M₀ := mul_pos hlam1 hM₀
+      nlinarith
+    linarith
+  · rw [← hDε_eq, ← hVε_eq, hE_eq]
+    have hE_val : s ^ 2 * (α * Dε / 2) =
+        (9 / 32 : ℝ) * α * θ ^ 2 * Dε ^ 3 / (ε ^ 4 * V ^ 2) := by
+      rw [hs_eq, hVε_eq]
+      field_simp [hε_pos.ne', hV.ne']
       ring
-  exact (hsum_int (Finset.attach (Finset.range N))).trans (by simp)
+    have hC_le : C_E / ε ^ 4 ≤ s ^ 2 * (α * Dε / 2) := by
+      rw [hE_val, hCE_eq]
+      have hnum : (9 / 32 : ℝ) * α * (3 / 4) ^ 2 * D₀ ^ 3 ≤
+          (9 / 32 : ℝ) * α * θ ^ 2 * Dε ^ 3 := by
+        have hθ2 : (3 / 4 : ℝ) ^ 2 ≤ θ ^ 2 := pow_le_pow_left₀ (by norm_num) hθ_ge 2
+        have hD3 : D₀ ^ 3 ≤ Dε ^ 3 := pow_le_pow_left₀ hD₀.le hDε_ge 3
+        have hmul : (3 / 4 : ℝ) ^ 2 * D₀ ^ 3 ≤ θ ^ 2 * Dε ^ 3 :=
+          mul_le_mul hθ2 hD3 (by positivity) (by positivity)
+        have hc : 0 ≤ (9 / 32 : ℝ) * α := by positivity
+        simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hmul hc
+      have hdiv : ((9 / 32 : ℝ) * α * (3 / 4) ^ 2 * D₀ ^ 3 / V ^ 2) / ε ^ 4 =
+          ((9 / 32 : ℝ) * α * (3 / 4) ^ 2 * D₀ ^ 3) / (ε ^ 4 * V ^ 2) := by ring
+      rw [hdiv]
+      exact div_le_div_of_nonneg_right hnum (by positivity)
+    exact hε4_CE.trans_le hC_le
 
-private lemma dirichletNormSq_multiBubbleNegSob (N : ℕ) :
-    dirichletNormSq (multiBubbleNegSob N) = (N : ℝ) * dirichletNormSq bubbleNegSob := by
-  rw [dirichletNormSq_def, dirichletNormSq_def, Finset.mul_sum]
-  exact Finset.sum_congr rfl fun i _ ↦ dirichletNormSq_multiBubbleNegSob_coord N i
+/-- **Remark 1 (subcritical energy vs [Huang] on the unit disk)**: on `Ω = B₁(0) ⊆ ℝ²` with
+`H₀ = 1 ≠ 0`, there exists `u₀ ∈ H¹₀(B₁(0); ℝ³) \ {0}` satisfying
+`E(u₀) < (λ₁ / 6) ‖u₀‖₂²` ((2.4)), yet failing `E(u₀) < 4π / (3 H₀²)` (and hence
+failing the joint blow-up condition of Huang–Tan–Wang (2011)). -/
+theorem remark_2_1_unitDisk_initial_not_implies_huang :
+    ∃ u₀ : H10Vec3 unitDisk2D,
+      u₀ ≠ 0 ∧
+      potentialEnergy 1 u₀ < (firstDirichletEigenvalue2D unitDisk2D / 6) * l2NormSq u₀ ∧
+      ¬ (potentialEnergy 1 u₀ < 4 * Real.pi / (3 * (1 : ℝ) ^ 2) ∧
+        (0 ≤ potentialEnergy 1 u₀ → 4 * Real.pi / |(1 : ℝ)| ^ 3 < |tripleVolumeIntegral u₀|)) := by
+  have hlam1 : 0 < firstDirichletEigenvalue2D unitDisk2D :=
+    firstDirichletEigenvalue2D_pos unitDisk2D_isBounded unitDisk2D_nonempty
+  have hM₀ : 0 < ‖TauCeti.W1p.value (bubbleNegSob 0 : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 :=
+    norm_value_bubbleNegSob_zero_pos
+  have hD₁₂ : 0 ≤ ‖TauCeti.W1p.gradient (bubbleNegSob 1 : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 +
+      ‖TauCeti.W1p.gradient (bubbleNegSob 2 : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 := by positivity
+  have hV : 0 < -tripleVolumeIntegral bubbleNegSob := by
+    linarith [tripleVolumeIntegral_bubbleNegSob_neg]
+  have hpoinc : firstDirichletEigenvalue2D unitDisk2D *
+        ‖TauCeti.W1p.value (bubbleNegSob 0 : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 ≤
+      ‖TauCeti.W1p.gradient (bubbleNegSob 0 : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 :=
+    firstDirichletEigenvalue2D_mul_norm_value_sq_le unitDisk2D_isBounded (bubbleNegSob 0)
+  have hD₀ : 0 < ‖TauCeti.W1p.gradient (bubbleNegSob 0 : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 :=
+    (mul_pos hlam1 hM₀).trans_le hpoinc
+  obtain ⟨ε, s, _, _, hE_lt, hE_gt⟩ :=
+    exists_anisotropic_scale_params hlam1 hM₀ hD₀ hD₁₂ hV hpoinc
+  let u₀ : H10Vec3 unitDisk2D := s • scaleYZBubble ε
+  have hE_eq : potentialEnergy 1 u₀ =
+      (1 / 2 : ℝ) * (s ^ 2 *
+        (‖TauCeti.W1p.gradient (bubbleNegSob 0 : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 +
+          ε ^ 2 * (‖TauCeti.W1p.gradient (bubbleNegSob 1 : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 +
+            ‖TauCeti.W1p.gradient (bubbleNegSob 2 : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2))) +
+        (2 * 1 / 3 : ℝ) * (s ^ 3 * -(ε ^ 2 * (-tripleVolumeIntegral bubbleNegSob))) := by
+    dsimp only [u₀]
+    rw [potentialEnergy_def, dirichletNormSq_smul, tripleVolumeIntegral_smul,
+      dirichletNormSq_scaleYZBubble, tripleVolumeIntegral_scaleYZBubble]
+    ring
+  have hL_ge :
+      s ^ 2 * ‖TauCeti.W1p.value (bubbleNegSob 0 : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 ≤
+        l2NormSq u₀ := by
+    dsimp only [u₀]
+    rw [l2NormSq_smul, l2NormSq_scaleYZBubble]
+    exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (by positivity)) (sq_nonneg s)
+  have hinit : potentialEnergy 1 u₀ <
+      (firstDirichletEigenvalue2D unitDisk2D / 6) * l2NormSq u₀ := by
+    have h1 : (firstDirichletEigenvalue2D unitDisk2D / 6) *
+        (s ^ 2 * ‖TauCeti.W1p.value (bubbleNegSob 0 : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2) ≤
+        (firstDirichletEigenvalue2D unitDisk2D / 6) * l2NormSq u₀ :=
+      mul_le_mul_of_nonneg_left hL_ge (by positivity)
+    linarith [hE_eq, hE_lt, h1]
+  have hnot : ¬ (potentialEnergy 1 u₀ < 4 * Real.pi / (3 * (1 : ℝ) ^ 2) ∧
+      (0 ≤ potentialEnergy 1 u₀ → 4 * Real.pi / |(1 : ℝ)| ^ 3 < |tripleVolumeIntegral u₀|)) := by
+    rintro ⟨hlt, _⟩
+    have hpi : 4 * Real.pi / (3 * (1 : ℝ) ^ 2) = 4 * Real.pi / 3 := by ring
+    linarith [hE_eq, hE_gt, hlt, hpi]
+  exact ⟨u₀, (ne_zero_of_init unitDisk2D_isBounded hinit).2, hinit, hnot⟩
 
-private lemma tripleVolumeIntegral_multiBubbleNegSob (N : ℕ) :
-    tripleVolumeIntegral (multiBubbleNegSob N) = (N : ℝ) * tripleVolumeIntegral bubbleNegSob := by
-  let w : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3) := fun x ↦
-    ∑ k ∈ Finset.range N,
-      (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))).indicator
-        (fun y ↦ bubbleNeg (y - diskCenter k)) x
-  have hw_eq_ball : ∀ k ∈ Finset.range N,
-      EqOn w (fun y ↦ bubbleNeg (y - diskCenter k))
-        (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))) := by
-    intro k hk x hx
-    dsimp only [w]
-    rw [Finset.sum_eq_single k]
-    · exact Set.indicator_of_mem hx _
-    · intro j _ hjk
-      exact Set.indicator_of_notMem ((disjoint_shiftedDisk hjk).notMem_of_mem_right hx) _
-    · intro hnot
-      exact absurd hk hnot
-  have hw_cd : ContDiffOn ℝ 1 w (multiDisk2D N : Set (EuclideanSpace ℝ (Fin 2))) := by
-    intro x hx
-    rw [coe_multiDisk2D] at hx
-    obtain ⟨k, hk, hxk⟩ := Set.mem_iUnion₂.1 hx
-    have hcd_k : ContDiffOn ℝ 1 (fun y ↦ bubbleNeg (y - diskCenter k))
-        (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))) :=
-      (contDiff_bubbleNeg.comp
-        (contDiff_id.sub (contDiff_const (c := diskCenter k)))).contDiffOn.of_le
-          one_le_two
-    exact ((hcd_k.congr (hw_eq_ball k hk) x hxk).contDiffAt
-      ((shiftedDisk k).isOpen.mem_nhds hxk)).contDiffWithinAt
-  have hw_ae : ∀ i : Fin 3,
-      (TauCeti.W1p.value (multiBubbleNegSob N i : TauCeti.W1p volume (multiDisk2D N) 2) :
-        EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict (multiDisk2D N)] fun x ↦ w x i := by
-    intro i
-    let fw := fun k : {x // x ∈ Finset.range N} ↦
-      (TauCeti.W1p0.extendByZeroL (shiftedDisk_le_multiDisk2D k.2)
-        (shiftedBubbleNeg k.1 i) : TauCeti.W1p volume (multiDisk2D N) 2)
-    let fv := fun k : {x // x ∈ Finset.range N} ↦ TauCeti.W1p.value (fw k)
-    have hlin : (TauCeti.W1p.value (multiBubbleNegSob N i : TauCeti.W1p volume (multiDisk2D N) 2)) =
-        ∑ k ∈ Finset.attach (Finset.range N), fv k := by
-      rw [multiBubbleNegSob_coord]
-      dsimp only [fv, fw]
-      simp only [← TauCeti.W1p.valueL_apply]
-      exact map_sum (TauCeti.W1p.valueL (mu := volume) (Omega := multiDisk2D N) (p := 2))
-        fw (Finset.attach (Finset.range N))
-    have hterm_ext (k : {x // x ∈ Finset.range N}) :
-        (fv k : EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict (multiDisk2D N)]
-        (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))).indicator
-          (fun y ↦ bubbleNeg (y - diskCenter k.1) i) := by
-      have h1 : (fv k : EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict (multiDisk2D N)]
-        (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2))).indicator
-          (TauCeti.W1p.value (shiftedBubbleNeg k.1 i :
-            TauCeti.W1p volume (shiftedDisk k.1) 2)) := by
-        dsimp only [fv, fw]
-        rw [TauCeti.W1p0.value_extendByZeroL]
-        exact TauCeti.coeFn_extendByZeroLpₗᵢ _ _ _ _
-      have h2 := ae_restrict_of_ae (μ := volume)
-        (s := (multiDisk2D N : Set (EuclideanSpace ℝ (Fin 2))))
-        ((ae_restrict_iff' (shiftedDisk k.1).isOpen.measurableSet).1
-          (shiftedBubbleNeg_val_ae k.1 i))
-      filter_upwards [h1, h2] with x hx1 hx2
-      rw [hx1]
-      by_cases hxk : x ∈ (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2)))
-      · simp [hxk, hx2 hxk]
-      · simp [hxk]
-    have hpi : ∀ (s : Finset ℕ) (f : ℕ → EuclideanSpace ℝ (Fin 3)),
-        (∑ k ∈ s, f k) i = ∑ k ∈ s, f k i := by
-      intro s f
-      induction s using Finset.cons_induction_on with
-      | empty => simp
-      | @cons a s' ha ih =>
-        rw [Finset.sum_cons, Finset.sum_cons]
-        exact congrArg₂ (· + ·) rfl ih
-    rw [hlin]
-    filter_upwards [lp_sum_coeFn_ae (E := ℝ) (Finset.attach (Finset.range N)) fv,
-      ae_all_iff.2 hterm_ext] with x h1 h2
-    rw [h1]
-    dsimp only [w]
-    rw [hpi, ← Finset.sum_attach (Finset.range N)]
-    refine Finset.sum_congr rfl fun k _ ↦ ?_
-    by_cases hxk : x ∈ (shiftedDisk k.1 : Set (EuclideanSpace ℝ (Fin 2)))
-    · simpa [hxk] using h2 k
-    · simpa [hxk] using h2 k
-  have hV_unit := tripleVolumeIntegral_eq_setIntegral_of_contDiffOn
-    (contDiff_bubbleNeg.contDiffOn.of_le one_le_two) bubbleNegSob_ae
-  rw [tripleVolumeIntegral_eq_setIntegral_of_contDiffOn hw_cd hw_ae, hV_unit]
-  let g_int : EuclideanSpace ℝ (Fin 2) → ℝ := fun x ↦
-    ⟪w x, vec3Cross (partialX w x) (partialY w x)⟫_ℝ
-  have hint_ball : ∀ k ∈ Finset.range N,
-      IntegrableOn g_int (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))) volume := by
-    intro k hk
-    have hcont_g : Continuous (fun y ↦ ⟪bubbleNeg (y - diskCenter k),
-        vec3Cross (partialX (fun z ↦ bubbleNeg (z - diskCenter k)) y)
-          (partialY (fun z ↦ bubbleNeg (z - diskCenter k)) y)⟫_ℝ) := by
-      have hcd1 : ContDiff ℝ 1 (fun z ↦ bubbleNeg (z - diskCenter k)) :=
-        (contDiff_bubbleNeg.comp (contDiff_id.sub contDiff_const)).of_le one_le_two
-      have hcX : Continuous (partialX (fun z ↦ bubbleNeg (z - diskCenter k))) :=
-        (ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3))
-          (EuclideanSpace.single 0 1)).continuous.comp (hcd1.continuous_fderiv one_ne_zero)
-      have hcY : Continuous (partialY (fun z ↦ bubbleNeg (z - diskCenter k))) :=
-        (ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin 3))
-          (EuclideanSpace.single 1 1)).continuous.comp (hcd1.continuous_fderiv one_ne_zero)
-      exact (contDiff_bubbleNeg.continuous.comp (continuous_id.sub continuous_const)).inner
-        (vec3CrossBilinL.continuous₂.comp (hcX.prodMk hcY))
-    have heq_f : EqOn g_int
-        (fun y ↦ ⟪bubbleNeg (y - diskCenter k),
-          vec3Cross (partialX (fun z ↦ bubbleNeg (z - diskCenter k)) y)
-            (partialY (fun z ↦ bubbleNeg (z - diskCenter k)) y)⟫_ℝ)
-        (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))) := by
-      intro x hx
-      have hnbhd : w =ᶠ[𝓝 x] fun y ↦ bubbleNeg (y - diskCenter k) :=
-        Filter.eventuallyEq_of_mem ((shiftedDisk k).isOpen.mem_nhds hx) (hw_eq_ball k hk)
-      dsimp only [g_int]
-      rw [hw_eq_ball k hk hx]
-      congr 2
-      · rw [partialX_def]; dsimp only; rw [hnbhd.fderiv_eq]; rfl
-      · rw [partialY_def]; dsimp only; rw [hnbhd.fderiv_eq]; rfl
-    exact ((hcont_g.continuousOn.integrableOn_compact
-      Metric.isBounded_ball.isCompact_closure).mono_set subset_closure).congr_fun
-      heq_f.symm (shiftedDisk k).isOpen.measurableSet
-  have hint_sub : ∀ s : Finset ℕ, s ⊆ Finset.range N →
-      IntegrableOn g_int (⋃ k ∈ s, (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2)))) volume ∧
-      ∫ x in (⋃ k ∈ s, (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2)))), g_int x =
-        ∑ k ∈ s, ∫ x in (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))), g_int x := by
-    intro s
-    induction s using Finset.cons_induction_on with
-    | empty =>
-      intro _
-      simp
-    | @cons a s' ha ih =>
-      intro hsub
-      have ha_mem : a ∈ Finset.range N := hsub (Finset.mem_cons_self a s')
-      have hs'_sub : s' ⊆ Finset.range N := fun k hk ↦ hsub (Finset.mem_cons_of_mem hk)
-      obtain ⟨hint_s', heq_s'⟩ := ih hs'_sub
-      have hdisj : Disjoint (shiftedDisk a : Set (EuclideanSpace ℝ (Fin 2)))
-          (⋃ k ∈ s', (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2)))) := by
-        rw [Set.disjoint_iUnion_right]
-        intro k
-        rw [Set.disjoint_iUnion_right]
-        intro hk
-        exact disjoint_shiftedDisk fun heq ↦ ha (heq ▸ hk)
-      have hmeas_s' : MeasurableSet (⋃ k ∈ s', (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2)))) :=
-        MeasurableSet.biUnion (Finset.countable_toSet s') fun _ _ ↦
-          (shiftedDisk _).isOpen.measurableSet
-      simp only [Finset.mem_cons, Set.iUnion_iUnion_eq_or_left, Finset.sum_cons]
-      refine ⟨(hint_ball a ha_mem).union hint_s', ?_⟩
-      rw [setIntegral_union hdisj hmeas_s' (hint_ball a ha_mem) hint_s', heq_s']
-  have hint_disj : ∫ x in (multiDisk2D N : Set (EuclideanSpace ℝ (Fin 2))), g_int x =
-      ∑ k ∈ Finset.range N, ∫ x in (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))), g_int x := by
-    rw [coe_multiDisk2D]
-    exact (hint_sub (Finset.range N) (Finset.Subset.refl _)).2
-  rw [hint_disj]
-  have heach (k : ℕ) (hk : k ∈ Finset.range N) :
-      ∫ x in (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))),
-        ⟪w x, vec3Cross (partialX w x) (partialY w x)⟫_ℝ =
-      ∫ y in (unitDisk2D : Set (EuclideanSpace ℝ (Fin 2))),
-        ⟪bubbleNeg y, vec3Cross (partialX bubbleNeg y) (partialY bubbleNeg y)⟫_ℝ := by
-    let g := shiftIso k
-    have hg_mp : MeasurePreserving g volume volume := by
-      simpa [g, shiftIso, vadd_eq_add, add_comm] using
-        (measurePreserving_add_right volume (-diskCenter k))
-    have heq_f : EqOn (fun x ↦ ⟪w x, vec3Cross (partialX w x) (partialY w x)⟫_ℝ)
-        (fun x ↦ ⟪bubbleNeg (g x), vec3Cross (partialX bubbleNeg (g x))
-          (partialY bubbleNeg (g x))⟫_ℝ)
-        (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))) := by
-      intro x hx
-      have hnbhd : w =ᶠ[𝓝 x] fun y ↦ bubbleNeg (g y) := by
-        filter_upwards [(shiftedDisk k).isOpen.mem_nhds hx] with y hy
-        rw [hw_eq_ball k hk hy]
-        simp [g, shiftIso, vadd_eq_add, sub_eq_add_neg, add_comm]
-      have hw_val : w x = bubbleNeg (g x) := by
-        rw [hw_eq_ball k hk hx]
-        simp [g, shiftIso, vadd_eq_add, sub_eq_add_neg, add_comm]
-      have hderiv : fderiv ℝ w x = fderiv ℝ bubbleNeg (g x) := by
-        rw [hnbhd.fderiv_eq]
-        have hd : DifferentiableAt ℝ bubbleNeg (g x) :=
-          (contDiff_bubbleNeg.differentiable (by decide)) (g x)
-        have hg_deriv : HasFDerivAt g (ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2))) x := by
-          simpa [g, shiftIso, vadd_eq_add, add_comm] using
-            ((hasFDerivAt_id (𝕜 := ℝ) x).add_const (-diskCenter k))
-        exact (hd.hasFDerivAt.comp x hg_deriv).fderiv
-      dsimp only
-      rw [hw_val]
-      congr 2
-      · rw [partialX_def]; dsimp only; rw [hderiv]; rfl
-      · rw [partialY_def]; dsimp only; rw [hderiv]; rfl
-    rw [setIntegral_congr_fun (shiftedDisk k).isOpen.measurableSet heq_f,
-      shift_preimage_unitDisk2D k]
-    exact hg_mp.setIntegral_preimage_emb g.toHomeomorph.measurableEmbedding
-      (fun y ↦ ⟪bubbleNeg y, vec3Cross (partialX bubbleNeg y) (partialY bubbleNeg y)⟫_ℝ)
-      (unitDisk2D : Set (EuclideanSpace ℝ (Fin 2)))
-  rw [Finset.sum_congr rfl heach]
-  simp
-
-private lemma poincare_multiDisk2D_test (N : ℕ) (φ : 𝓓(multiDisk2D N, ℝ)) :
-    firstDirichletEigenvalue2D unitDisk2D *
-        ‖TauCeti.W1p.value (TauCeti.W1p.ofTestFunctionₗ volume (multiDisk2D N) 2 φ)‖ ^ 2 ≤
-      ‖TauCeti.W1p.gradient (TauCeti.W1p.ofTestFunctionₗ volume (multiDisk2D N) 2 φ)‖ ^ 2 := by
-  let f : EuclideanSpace ℝ (Fin 2) → ℝ := (φ : EuclideanSpace ℝ (Fin 2) → ℝ)
-  have hf_cd := φ.contDiff
-  have hf_supp : tsupport f ⊆ (multiDisk2D N : Set (EuclideanSpace ℝ (Fin 2))) :=
-    φ.tsupport_subset
-  have hval_φ :
-      (TauCeti.W1p.value (TauCeti.W1p.ofTestFunctionₗ volume (multiDisk2D N) 2 φ) :
-        EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict (multiDisk2D N)] f :=
-    TauCeti.W1p.value_ofTestFunctionₗ_ae φ
-  have hgrad_φ :
-      (TauCeti.W1p.gradient (TauCeti.W1p.ofTestFunctionₗ volume (multiDisk2D N) 2 φ) :
-        EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2))
-        =ᵐ[volume.restrict (multiDisk2D N)] ∇ f := by
-    rw [TauCeti.W1p.gradient_ofTestFunctionₗ]
-    exact TauCeti.gradientTestFunctionLp_apply_ae 2 φ
-  have hint_v : ∫ x in (multiDisk2D N : Set (EuclideanSpace ℝ (Fin 2))),
-      (TauCeti.W1p.value (TauCeti.W1p.ofTestFunctionₗ volume (multiDisk2D N) 2 φ) x) ^ 2 =
-      ∫ x in (multiDisk2D N : Set (EuclideanSpace ℝ (Fin 2))), f x ^ 2 :=
-    integral_congr_ae (hval_φ.mono fun x hx ↦ by dsimp only; rw [hx])
-  have hint_g : ∫ x in (multiDisk2D N : Set (EuclideanSpace ℝ (Fin 2))),
-      ‖TauCeti.W1p.gradient (TauCeti.W1p.ofTestFunctionₗ volume (multiDisk2D N) 2 φ) x‖ ^ 2 =
-      ∫ x in (multiDisk2D N : Set (EuclideanSpace ℝ (Fin 2))), ‖∇ f x‖ ^ 2 :=
-    integral_congr_ae (hgrad_φ.mono fun x hx ↦ by dsimp only; rw [hx])
-  rw [← TauCeti.W1p.integral_value_sq_eq_norm_value_sq,
-    ← TauCeti.W1p.integral_norm_gradient_sq_eq_norm_gradient_sq, hint_v, hint_g]
-  have hbiUnion_int : ∀ (g : EuclideanSpace ℝ (Fin 2) → ℝ), Continuous g →
-      ∫ x in (multiDisk2D N : Set (EuclideanSpace ℝ (Fin 2))), g x =
-      ∑ k ∈ Finset.range N, ∫ x in (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))), g x := by
-    intro g hg
-    rw [coe_multiDisk2D]
-    dsimp only [shiftedDisk, Opens.coe_mk]
-    induction Finset.range N using Finset.cons_induction_on with
-    | empty => simp
-    | @cons a s ha ih =>
-      simp only [Finset.mem_cons, Set.iUnion_iUnion_eq_or_left, Finset.sum_cons]
-      rw [setIntegral_union]
-      · rw [ih]
-      · rw [Set.disjoint_iUnion_right]
-        intro k
-        rw [Set.disjoint_iUnion_right]
-        intro hk
-        exact disjoint_shiftedDisk fun heq ↦ ha (heq ▸ hk)
-      · exact MeasurableSet.biUnion (Finset.countable_toSet s) fun _ _ ↦ measurableSet_ball
-      · exact (hg.continuousOn.integrableOn_compact
-          Metric.isBounded_ball.isCompact_closure).mono_set subset_closure
-      · have hbdd_s : Bornology.IsBounded (⋃ k ∈ s, Metric.ball (diskCenter k) 1) := by
-          refine isBounded_iff_forall_norm_le.2 ⟨3 * ((s.sup id : ℕ) : ℝ) + 1, fun x hx ↦ ?_⟩
-          obtain ⟨k, hk, hxk⟩ := Set.mem_iUnion₂.1 hx
-          rw [Metric.mem_ball, dist_eq_norm] at hxk
-          have hk_le : (k : ℝ) ≤ ((s.sup id : ℕ) : ℝ) := by
-            exact_mod_cast (Finset.le_sup (f := id) hk)
-          have hdk : ‖diskCenter k‖ ≤ 3 * ((s.sup id : ℕ) : ℝ) := by
-            rw [diskCenter, PiLp.norm_single, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
-            linarith
-          have htri : ‖x‖ ≤ ‖x - diskCenter k‖ + ‖diskCenter k‖ := by
-            simpa using norm_add_le (x - diskCenter k) (diskCenter k)
-          linarith
-        exact (hg.continuousOn.integrableOn_compact
-          hbdd_s.isCompact_closure).mono_set subset_closure
-  have hgrad_cont : Continuous (fun x ↦ ‖∇ f x‖ ^ 2) := by
-    have h1 : (fun x ↦ ‖∇ f x‖ ^ 2) = fun x ↦ ‖fderiv ℝ f x‖ ^ 2 := by
-      ext x; simp [gradient]
-    rw [h1]
-    exact (hf_cd.continuous_fderiv (by simp)).norm.pow 2
-  rw [hbiUnion_int (fun x ↦ f x ^ 2) (hf_cd.continuous.pow 2),
-    hbiUnion_int (fun x ↦ ‖∇ f x‖ ^ 2) hgrad_cont, Finset.mul_sum]
-  refine Finset.sum_le_sum fun k hk ↦ ?_
-  have hf_front : ∀ x ∈ frontier (Metric.ball (diskCenter k) 1), f x = 0 := by
-    intro x hx
-    rw [frontier_ball (diskCenter k) one_ne_zero, Metric.mem_sphere] at hx
-    have hnot_multi : x ∉ (multiDisk2D N : Set (EuclideanSpace ℝ (Fin 2))) := by
-      intro hxm
-      rw [coe_multiDisk2D] at hxm
-      obtain ⟨j, _, hxj⟩ := Set.mem_iUnion₂.1 hxm
-      rw [Metric.mem_ball] at hxj
-      rcases eq_or_ne j k with rfl | hjk
-      · linarith
-      · have hd := dist_diskCenter_ge hjk
-        have htri := dist_triangle_left (diskCenter j) (diskCenter k) x
-        linarith
-    exact (notMem_tsupport_iff_eventuallyEq.1 fun hts ↦ hnot_multi (hf_supp hts)).eq_of_nhds
-  let μk := volume.restrict (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2)))
-  have : IsFiniteMeasure μk := isFiniteMeasure_restrict.2 measure_ball_lt_top.ne
-  obtain ⟨Sf, hSf⟩ := Metric.isBounded_ball.isCompact_closure.exists_bound_of_continuousOn
-    hf_cd.continuous.continuousOn
-  obtain ⟨Sdf, hSdf⟩ := Metric.isBounded_ball.isCompact_closure.exists_bound_of_continuousOn
-    (hf_cd.continuous_fderiv (by simp)).continuousOn
-  obtain ⟨Uk, hUv, hUg⟩ := TauCeti.W1p.exists_value_gradient_ae_eq_of_contDiffOn
-    (mu := volume) (p := 2)
-    (hf_cd.contDiffOn.of_le (WithTop.coe_le_coe.2 le_top))
-    (MemLp.of_bound (hf_cd.continuous.aestronglyMeasurable.mono_measure
-      Measure.restrict_le_self) (max Sf 0) (by
-        filter_upwards [ae_restrict_mem (shiftedDisk k).isOpen.measurableSet] with x hx
-        rw [Real.norm_eq_abs]; exact (hSf x (subset_closure hx)).trans (le_max_left _ _)))
-    (MemLp.of_bound (TauCeti.measurable_gradient f).aestronglyMeasurable (max Sdf 0) (by
-        filter_upwards [ae_restrict_mem (shiftedDisk k).isOpen.measurableSet] with x hx
-        have hgn : ‖∇ f x‖ = ‖fderiv ℝ f x‖ := by simp [gradient]
-        rw [hgn]; exact (hSdf x (subset_closure hx)).trans (le_max_left _ _)))
-  let fk : TauCeti.W1p0 volume (shiftedDisk k) 2 :=
-    ⟨Uk, TauCeti.W1p.mem_w1p0Submodule_of_continuousOn_closure
-      ENNReal.ofNat_ne_top Metric.isBounded_ball hf_cd.continuous.continuousOn hf_front hUv⟩
-  let g := shiftIso k
-  let f0 : TauCeti.W1p0 volume unitDisk2D 2 :=
-    ⟨TauCeti.W1p.compAffineIsometryEquivL g.symm (shift_symm_preimage_shiftedDisk k) Uk,
-      TauCeti.W1p.compAffineIsometryEquivL_mem_w1p0Submodule g.symm
-        (shift_symm_preimage_shiftedDisk k) fk.property⟩
-  have hpoinc0 := firstDirichletEigenvalue2D_mul_norm_value_sq_le unitDisk2D_isBounded f0
-  have hg_symm_eq : (g.symm : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) =
-      fun x ↦ x + diskCenter k := by
-    ext x : 1
-    rw [g.symm_apply_eq]
-    simp [g, shiftIso, vadd_eq_add, add_comm]
-  have hg_mp : MeasurePreserving g.symm volume volume := by
-    rw [hg_symm_eq]
-    exact measurePreserving_add_right volume (diskCenter k)
-  have hnorm_v : ‖TauCeti.W1p.value (f0 : TauCeti.W1p volume unitDisk2D 2)‖ =
-      ‖TauCeti.W1p.value (fk : TauCeti.W1p volume (shiftedDisk k) 2)‖ := by
-    have hval_ae := TauCeti.W1p.value_compAffineIsometryEquivL_ae g.symm
-      (shift_symm_preimage_shiftedDisk k) Uk
-    have hsq : ‖TauCeti.W1p.value (f0 : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 =
-        ‖TauCeti.W1p.value (fk : TauCeti.W1p volume (shiftedDisk k) 2)‖ ^ 2 := by
-      rw [← TauCeti.W1p.integral_value_sq_eq_norm_value_sq,
-        ← TauCeti.W1p.integral_value_sq_eq_norm_value_sq]
-      calc ∫ x in (unitDisk2D : Set (EuclideanSpace ℝ (Fin 2))),
-            (TauCeti.W1p.value (f0 : TauCeti.W1p volume unitDisk2D 2) x) ^ 2
-        _ = ∫ x in (unitDisk2D : Set (EuclideanSpace ℝ (Fin 2))),
-            (TauCeti.W1p.value Uk (g.symm x)) ^ 2 :=
-          integral_congr_ae (hval_ae.mono fun x hx ↦ by dsimp only [f0]; rw [hx])
-        _ = ∫ x in g.symm ⁻¹' (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))),
-            (TauCeti.W1p.value Uk (g.symm x)) ^ 2 := by
-          rw [shift_symm_preimage_shiftedDisk k]
-        _ = ∫ y in (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))),
-            (TauCeti.W1p.value Uk y) ^ 2 :=
-          hg_mp.setIntegral_preimage_emb g.symm.toHomeomorph.measurableEmbedding
-            (fun y ↦ (TauCeti.W1p.value Uk y) ^ 2)
-            (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2)))
-    nlinarith [norm_nonneg (TauCeti.W1p.value (f0 : TauCeti.W1p volume unitDisk2D 2)),
-      norm_nonneg (TauCeti.W1p.value (fk : TauCeti.W1p volume (shiftedDisk k) 2))]
-  have hnorm_g : ‖TauCeti.W1p.gradient (f0 : TauCeti.W1p volume unitDisk2D 2)‖ =
-      ‖TauCeti.W1p.gradient (fk : TauCeti.W1p volume (shiftedDisk k) 2)‖ := by
-    have hgrad_ae := TauCeti.W1p.gradient_compAffineIsometryEquivL_ae g.symm
-      (shift_symm_preimage_shiftedDisk k) Uk
-    have hsq : ‖TauCeti.W1p.gradient (f0 : TauCeti.W1p volume unitDisk2D 2)‖ ^ 2 =
-        ‖TauCeti.W1p.gradient (fk : TauCeti.W1p volume (shiftedDisk k) 2)‖ ^ 2 := by
-      rw [← TauCeti.W1p.integral_norm_gradient_sq_eq_norm_gradient_sq,
-        ← TauCeti.W1p.integral_norm_gradient_sq_eq_norm_gradient_sq]
-      calc ∫ x in (unitDisk2D : Set (EuclideanSpace ℝ (Fin 2))),
-            ‖TauCeti.W1p.gradient (f0 : TauCeti.W1p volume unitDisk2D 2) x‖ ^ 2
-        _ = ∫ x in (unitDisk2D : Set (EuclideanSpace ℝ (Fin 2))),
-            ‖TauCeti.W1p.gradient Uk (g.symm x)‖ ^ 2 :=
-          integral_congr_ae (hgrad_ae.mono fun x hx ↦ by
-            dsimp only [f0]; rw [hx, LinearIsometryEquiv.norm_map])
-        _ = ∫ x in g.symm ⁻¹' (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))),
-            ‖TauCeti.W1p.gradient Uk (g.symm x)‖ ^ 2 := by
-          rw [shift_symm_preimage_shiftedDisk k]
-        _ = ∫ y in (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))),
-            ‖TauCeti.W1p.gradient Uk y‖ ^ 2 :=
-          hg_mp.setIntegral_preimage_emb g.symm.toHomeomorph.measurableEmbedding
-            (fun y ↦ ‖TauCeti.W1p.gradient Uk y‖ ^ 2)
-            (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2)))
-    nlinarith [norm_nonneg (TauCeti.W1p.gradient (f0 : TauCeti.W1p volume unitDisk2D 2)),
-      norm_nonneg (TauCeti.W1p.gradient (fk : TauCeti.W1p volume (shiftedDisk k) 2))]
-  rw [hnorm_v, hnorm_g, ← TauCeti.W1p.integral_value_sq_eq_norm_value_sq,
-    ← TauCeti.W1p.integral_norm_gradient_sq_eq_norm_gradient_sq] at hpoinc0
-  have hv_eq : ∫ a in (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))),
-      (TauCeti.W1p.value (fk : TauCeti.W1p volume (shiftedDisk k) 2) a) ^ 2 =
-      ∫ x in (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))), f x ^ 2 :=
-    integral_congr_ae (hUv.mono fun x hx ↦ by dsimp only [fk, f]; rw [hx])
-  have hg_eq : ∫ x in (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))),
-      ‖TauCeti.W1p.gradient (fk : TauCeti.W1p volume (shiftedDisk k) 2) x‖ ^ 2 =
-      ∫ x in (shiftedDisk k : Set (EuclideanSpace ℝ (Fin 2))), ‖∇ f x‖ ^ 2 :=
-    integral_congr_ae (hUg.mono fun x hx ↦ by dsimp only [fk, f]; rw [hx])
-  rw [hv_eq, hg_eq] at hpoinc0
-  exact hpoinc0
-
-private lemma firstDirichletEigenvalue2D_unitDisk_le_multiDisk {N : ℕ} (hN : 1 ≤ N) :
-    firstDirichletEigenvalue2D unitDisk2D ≤ firstDirichletEigenvalue2D (multiDisk2D N) := by
-  let lam0 := firstDirichletEigenvalue2D unitDisk2D
-  have hpoinc_all : ∀ w : TauCeti.W1p0 volume (multiDisk2D N) 2,
-      lam0 * ‖TauCeti.W1p.value (w : TauCeti.W1p volume (multiDisk2D N) 2)‖ ^ 2 ≤
-        ‖TauCeti.W1p.gradient (w : TauCeti.W1p volume (multiDisk2D N) 2)‖ ^ 2 := by
-    let s_closed : Set (TauCeti.W1p volume (multiDisk2D N) 2) :=
-      {u | lam0 * ‖TauCeti.W1p.value u‖ ^ 2 ≤ ‖TauCeti.W1p.gradient u‖ ^ 2}
-    have hs_closed : IsClosed s_closed := by
-      have hv_cont : Continuous (fun u : TauCeti.W1p volume (multiDisk2D N) 2 ↦
-          ‖TauCeti.W1p.value u‖) := by
-        simpa [TauCeti.W1p.valueL_apply] using
-          (TauCeti.W1p.valueL (mu := volume) (Omega := multiDisk2D N) (p := 2)).continuous.norm
-      have hg_cont : Continuous (fun u : TauCeti.W1p volume (multiDisk2D N) 2 ↦
-          ‖TauCeti.W1p.gradient u‖) := by
-        simpa [TauCeti.W1p.gradientL_apply] using
-          (TauCeti.W1p.gradientL (mu := volume) (Omega := multiDisk2D N) (p := 2)).continuous.norm
-      exact isClosed_le (continuous_const.mul (hv_cont.pow 2)) (hg_cont.pow 2)
-    have hsub_s := TauCeti.w1p0Submodule_subset_of_isClosed hs_closed fun φ ↦
-      poincare_multiDisk2D_test N φ
-    exact fun w ↦ hsub_s w.property
-  rw [firstDirichletEigenvalue2D_def (multiDisk2D N)]
-  refine le_csSup ?_ hpoinc_all
-  have hL_pos : 0 < l2NormSq (multiBubbleNegSob N) := by
-    rw [l2NormSq_multiBubbleNegSob]
-    have hN_pos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast (Nat.pos_of_ne_zero (by omega))
-    exact mul_pos hN_pos l2NormSq_bubbleNegSob_pos
-  rw [l2NormSq_def] at hL_pos
-  obtain ⟨i₀, _, hi₀⟩ := Finset.sum_pos_iff_of_nonneg
-    (fun i _ ↦ sq_nonneg _) |>.1 hL_pos
-  refine ⟨‖TauCeti.W1p.gradient
-      (multiBubbleNegSob N i₀ : TauCeti.W1p volume (multiDisk2D N) 2)‖ ^ 2 /
-      ‖TauCeti.W1p.value
-      (multiBubbleNegSob N i₀ : TauCeti.W1p volume (multiDisk2D N) 2)‖ ^ 2, ?_⟩
-  intro C hC
-  exact (le_div_iff₀ hi₀).2 (hC (multiBubbleNegSob N i₀))
-
-/-! ### 2. Remark 2.1: Subcritical Energy Does Not Imply [Huang] -/
-
-/-- **Remark 2.1 (subcritical energy vs [Huang])**: there exist `Ω`, `H₀ ≠ 0`, and
-`u₀ ∈ H¹₀(Ω; ℝ³)` satisfying `E(u₀) < (λ₁ / 6) ‖u₀‖₂²` (`\eqref{initial}`), yet failing
-`E(u₀) < 4π / (3 H₀²)` (and hence failing the joint blow-up condition of Huang–Tan–Wang (2011)). -/
+/-- **Remark 1 (subcritical energy vs [Huang])**: there exist a bounded nonempty connected open
+domain `Ω ⊆ ℝ²`, `H₀ ≠ 0`, and `u₀ ∈ H¹₀(Ω; ℝ³) \ {0}` satisfying
+`E(u₀) < (λ₁ / 6) ‖u₀‖₂²` ((2.4)), yet failing `E(u₀) < 4π / (3 H₀²)` (and hence
+failing the joint blow-up condition of Huang–Tan–Wang (2011)). -/
 theorem remark_2_1_initial_not_implies_huang :
     ∃ (Omega : Opens (EuclideanSpace ℝ (Fin 2)))
       (_hOmega_bdd : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin 2))))
       (_hOmega_ne : (Omega : Set (EuclideanSpace ℝ (Fin 2))).Nonempty)
+      (_hOmega_conn : IsConnected (Omega : Set (EuclideanSpace ℝ (Fin 2))))
       (H₀ : ℝ) (u₀ : H10Vec3 Omega),
       H₀ ≠ 0 ∧ u₀ ≠ 0 ∧
       potentialEnergy H₀ u₀ < (firstDirichletEigenvalue2D Omega / 6) * l2NormSq u₀ ∧
       ¬ (potentialEnergy H₀ u₀ < 4 * Real.pi / (3 * H₀ ^ 2) ∧
         (0 ≤ potentialEnergy H₀ u₀ → 4 * Real.pi / |H₀| ^ 3 < |tripleVolumeIntegral u₀|)) := by
-  let lam0 := firstDirichletEigenvalue2D unitDisk2D
-  have hlam0 : 0 < lam0 := firstDirichletEigenvalue2D_pos unitDisk2D_isBounded unitDisk2D_nonempty
-  let L₁ := l2NormSq bubbleNegSob
-  let D₁ := dirichletNormSq bubbleNegSob
-  let V₁ := -tripleVolumeIntegral bubbleNegSob
-  have hL₁ : 0 < L₁ := l2NormSq_bubbleNegSob_pos
-  have hV₁ : 0 < V₁ := by dsimp only [V₁]; linarith [tripleVolumeIntegral_bubbleNegSob_neg]
-  have hpoinc1 : lam0 * L₁ ≤ D₁ :=
-    firstDirichletEigenvalue2D_mul_l2NormSq_le unitDisk2D_isBounded bubbleNegSob
-  have hnum_pos : 0 < (1 / 2 : ℝ) * D₁ - (lam0 / 12) * L₁ := by
-    have : 0 < lam0 * L₁ := mul_pos hlam0 hL₁
-    linarith
-  let c : ℝ := ((1 / 2 : ℝ) * D₁ - (lam0 / 12) * L₁) / ((2 / 3 : ℝ) * V₁)
-  have hc_pos : 0 < c := by positivity
-  let unitE : ℝ := c ^ 2 * ((lam0 / 12) * L₁)
-  have hunitE_pos : 0 < unitE := by positivity
-  let N : ℕ := Nat.ceil ((4 * Real.pi / 3 + 1) / unitE) + 1
-  have hN1 : 1 ≤ N := Nat.le_add_left 1 _
-  have hN_gt : (4 * Real.pi / 3 + 1) / unitE < (N : ℝ) := by
-    have h1 : (4 * Real.pi / 3 + 1) / unitE ≤ (Nat.ceil ((4 * Real.pi / 3 + 1) / unitE) : ℝ) :=
-      Nat.le_ceil _
-    have h2 : (Nat.ceil ((4 * Real.pi / 3 + 1) / unitE) : ℝ) < (N : ℝ) := by
-      dsimp only [N]; push_cast; linarith
-    linarith
-  let u₀ : H10Vec3 (multiDisk2D N) := c • multiBubbleNegSob N
-  have hE_eq : potentialEnergy 1 u₀ = (N : ℝ) * unitE := by
-    rw [potentialEnergy_def, dirichletNormSq_smul, tripleVolumeIntegral_smul,
-      dirichletNormSq_multiBubbleNegSob, tripleVolumeIntegral_multiBubbleNegSob]
-    have hV_eq : tripleVolumeIntegral bubbleNegSob = -V₁ := by dsimp only [V₁]; ring
-    rw [hV_eq]
-    have hc_mul : (2 / 3 : ℝ) * V₁ * c = (1 / 2 : ℝ) * D₁ - (lam0 / 12) * L₁ := by
-      dsimp only [c]
-      field_simp [hV₁.ne']
-    dsimp only [unitE]
-    dsimp only [D₁, L₁] at hc_mul ⊢
-    calc (1 / 2 : ℝ) * (c ^ 2 * ((N : ℝ) * dirichletNormSq bubbleNegSob)) +
-          2 * 1 / 3 * (c ^ 3 * ((N : ℝ) * -V₁))
-        = (N : ℝ) * (c ^ 2 * ((1 / 2 : ℝ) * dirichletNormSq bubbleNegSob -
-            (2 / 3 : ℝ) * V₁ * c)) := by ring
-      _ = (N : ℝ) * (c ^ 2 * ((lam0 / 12) * l2NormSq bubbleNegSob)) := by rw [hc_mul]; ring
-  have hL_eq : l2NormSq u₀ = (N : ℝ) * (c ^ 2 * L₁) := by
-    rw [l2NormSq_smul, l2NormSq_multiBubbleNegSob]
-    dsimp only [L₁]; ring
-  have hlamN : lam0 ≤ firstDirichletEigenvalue2D (multiDisk2D N) :=
-    firstDirichletEigenvalue2D_unitDisk_le_multiDisk hN1
-  have hinit : potentialEnergy 1 u₀ <
-      (firstDirichletEigenvalue2D (multiDisk2D N) / 6) * l2NormSq u₀ := by
-    have hN_pos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast (Nat.pos_of_ne_zero (by omega))
-    rw [hE_eq, hL_eq]
-    have h1 : (N : ℝ) * unitE = (lam0 / 12) * ((N : ℝ) * (c ^ 2 * L₁)) := by
-      dsimp only [unitE]; ring
-    have h2 : (lam0 / 12) * ((N : ℝ) * (c ^ 2 * L₁)) <
-        (lam0 / 6) * ((N : ℝ) * (c ^ 2 * L₁)) := by
-      have : 0 < (N : ℝ) * (c ^ 2 * L₁) := by positivity
-      nlinarith
-    have h3 : (lam0 / 6) * ((N : ℝ) * (c ^ 2 * L₁)) ≤
-        (firstDirichletEigenvalue2D (multiDisk2D N) / 6) * ((N : ℝ) * (c ^ 2 * L₁)) :=
-      mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hlamN (by norm_num)) (by positivity)
-    linarith
-  have hE_ge : 4 * Real.pi / (3 * (1 : ℝ) ^ 2) ≤ potentialEnergy 1 u₀ := by
-    rw [hE_eq]
-    have hmul : 4 * Real.pi / 3 + 1 < (N : ℝ) * unitE := (div_lt_iff₀ hunitE_pos).1 hN_gt
-    linarith
-  refine ⟨multiDisk2D N, multiDisk2D_isBounded N, multiDisk2D_nonempty hN1, 1, u₀, one_ne_zero,
-    (ne_zero_of_init (multiDisk2D_isBounded N) hinit).2, hinit, ?_⟩
-  rintro ⟨hlt, _⟩
-  linarith
+  obtain ⟨u₀, hu₀_ne, hinit, hnot⟩ := remark_2_1_unitDisk_initial_not_implies_huang
+  have hconn : IsConnected (unitDisk2D : Set (EuclideanSpace ℝ (Fin 2))) :=
+    ((convex_ball (0 : EuclideanSpace ℝ (Fin 2)) 1).isPathConnected
+      unitDisk2D_nonempty).isConnected
+  exact ⟨unitDisk2D, unitDisk2D_isBounded, unitDisk2D_nonempty, hconn, 1, u₀,
+    one_ne_zero, hu₀_ne, hinit, hnot⟩
+
+/-! ### 3. Unconditional Non-Vacuity Witness for `IsRegularHSurfaceFlow` -/
+
+private def openSquare2D : Opens (EuclideanSpace ℝ (Fin 2)) :=
+  ⟨{x | x 0 ∈ Ioo (0 : ℝ) Real.pi ∧ x 1 ∈ Ioo (0 : ℝ) Real.pi},
+    (isOpen_Ioo.preimage (EuclideanSpace.proj (0 : Fin 2)).continuous).inter
+      (isOpen_Ioo.preimage (EuclideanSpace.proj (1 : Fin 2)).continuous)⟩
+
+private lemma openSquare2D_isBounded :
+    Bornology.IsBounded (openSquare2D : Set (EuclideanSpace ℝ (Fin 2))) := by
+  rw [Metric.isBounded_iff_subset_closedBall 0]
+  refine ⟨2 * Real.pi, fun x hx ↦ ?_⟩
+  rw [Metric.mem_closedBall, dist_zero_right]
+  have h0sq : x 0 ^ 2 ≤ Real.pi ^ 2 := by nlinarith [hx.1.1, hx.1.2]
+  have h1sq : x 1 ^ 2 ≤ Real.pi ^ 2 := by nlinarith [hx.2.1, hx.2.2]
+  have hsq : ‖x‖ ^ 2 ≤ (2 * Real.pi) ^ 2 := by
+    rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]
+    simp only [Real.norm_eq_abs, sq_abs]
+    nlinarith [Real.pi_pos]
+  exact le_of_sq_le_sq hsq (by positivity)
+
+private lemma openSquare2D_nonempty :
+    (openSquare2D : Set (EuclideanSpace ℝ (Fin 2))).Nonempty :=
+  ⟨WithLp.toLp 2 ![Real.pi / 2, Real.pi / 2],
+    ⟨by simp [Real.pi_pos], by simp; linarith [Real.pi_pos]⟩,
+    ⟨by simp [Real.pi_pos], by simp; linarith [Real.pi_pos]⟩⟩
+
+private lemma openSquare2D_isConnected :
+    IsConnected (openSquare2D : Set (EuclideanSpace ℝ (Fin 2))) := by
+  have hc0 : Convex ℝ ((EuclideanSpace.proj (0 : Fin 2) :
+      EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ).toLinearMap ⁻¹' Ioo 0 Real.pi) :=
+    (convex_Ioo 0 Real.pi).linear_preimage _
+  have hc1 : Convex ℝ ((EuclideanSpace.proj (1 : Fin 2) :
+      EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ).toLinearMap ⁻¹' Ioo 0 Real.pi) :=
+    (convex_Ioo 0 Real.pi).linear_preimage _
+  exact ((hc0.inter hc1).isPathConnected openSquare2D_nonempty).isConnected
+
+private def sinMode2D (x : EuclideanSpace ℝ (Fin 2)) : ℝ :=
+  Real.sin (x 0) * Real.sin (x 1)
+
+private lemma contDiff_sinMode2D : ContDiff ℝ 2 sinMode2D :=
+  (Real.contDiff_sin.comp
+      (EuclideanSpace.proj (0 : Fin 2) : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ).contDiff).mul
+    (Real.contDiff_sin.comp
+      (EuclideanSpace.proj (1 : Fin 2) : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ).contDiff)
+
+private lemma sinMode2D_eq_zero_of_mem_frontier {x : EuclideanSpace ℝ (Fin 2)}
+    (hx : x ∈ frontier (openSquare2D : Set (EuclideanSpace ℝ (Fin 2)))) :
+    sinMode2D x = 0 := by
+  have hcl_sub : closure (openSquare2D : Set (EuclideanSpace ℝ (Fin 2))) ⊆
+      {y | y 0 ∈ Icc 0 Real.pi ∧ y 1 ∈ Icc 0 Real.pi} := by
+    refine closure_minimal
+      (fun y hy ↦ ⟨Ioo_subset_Icc_self hy.1, Ioo_subset_Icc_self hy.2⟩) ?_
+    exact (isClosed_Icc.preimage (EuclideanSpace.proj (0 : Fin 2)).continuous).inter
+      (isClosed_Icc.preimage (EuclideanSpace.proj (1 : Fin 2)).continuous)
+  have hcl := hcl_sub hx.1
+  have hnot : x ∉ (openSquare2D : Set (EuclideanSpace ℝ (Fin 2))) := by
+    have hmem := hx.2
+    rwa [openSquare2D.isOpen.interior_eq] at hmem
+  dsimp only [sinMode2D]
+  by_cases h0 : x 0 ∈ Ioo 0 Real.pi
+  · have h1 : x 1 ∉ Ioo 0 Real.pi := fun h1 ↦ hnot ⟨h0, h1⟩
+    have h1eq : x 1 = 0 ∨ x 1 = Real.pi := by
+      rcases eq_or_lt_of_le hcl.2.1 with h | h
+      · exact Or.inl h.symm
+      · rcases eq_or_lt_of_le hcl.2.2 with h' | h'
+        · exact Or.inr h'
+        · exact False.elim (h1 ⟨h, h'⟩)
+    rcases h1eq with h | h <;> simp [h]
+  · have h0eq : x 0 = 0 ∨ x 0 = Real.pi := by
+      rcases eq_or_lt_of_le hcl.1.1 with h | h
+      · exact Or.inl h.symm
+      · rcases eq_or_lt_of_le hcl.1.2 with h' | h'
+        · exact Or.inr h'
+        · exact False.elim (h0 ⟨h, h'⟩)
+    rcases h0eq with h | h <;> simp [h]
+
+private lemma laplacian_sinMode2D (x : EuclideanSpace ℝ (Fin 2)) :
+    Δ sinMode2D x = -2 * sinMode2D x := by
+  let p0 : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ := EuclideanSpace.proj 0
+  let p1 : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ := EuclideanSpace.proj 1
+  have hfd (y : EuclideanSpace ℝ (Fin 2)) :
+      fderiv ℝ sinMode2D y =
+        (Real.cos (p0 y) * Real.sin (p1 y)) • p0 +
+          (Real.sin (p0 y) * Real.cos (p1 y)) • p1 := by
+    have hd0 : HasFDerivAt (fun z ↦ Real.sin (p0 z)) (Real.cos (p0 y) • p0) y :=
+      (Real.hasDerivAt_sin (p0 y)).comp_hasFDerivAt y p0.hasFDerivAt
+    have hd1 : HasFDerivAt (fun z ↦ Real.sin (p1 z)) (Real.cos (p1 y) • p1) y :=
+      (Real.hasDerivAt_sin (p1 y)).comp_hasFDerivAt y p1.hasFDerivAt
+    refine (hd0.mul hd1).fderiv.trans ?_
+    ext z
+    simp [smul_eq_mul]
+    ring
+  have hfd_diff : DifferentiableAt ℝ (fderiv ℝ sinMode2D) x :=
+    ((contDiff_sinMode2D.fderiv_right (m := 1) (by norm_num)).differentiable one_ne_zero) x
+  let b := EuclideanSpace.basisFun (Fin 2) ℝ
+  rw [laplacian_eq_iteratedFDeriv_orthonormalBasis sinMode2D b]
+  dsimp only
+  rw [Fin.sum_univ_two]
+  have hterm0 : iteratedFDeriv ℝ 2 sinMode2D x ![b 0, b 0] = -sinMode2D x := by
+    rw [iteratedFDeriv_two_apply]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    have hfn : (fun y ↦ fderiv ℝ sinMode2D y (b 0)) =
+        fun y ↦ Real.cos (p0 y) * Real.sin (p1 y) := by
+      ext y; rw [hfd y]; simp [b, p0, p1]
+    have hd0 : HasFDerivAt (fun z ↦ Real.cos (p0 z)) ((-Real.sin (p0 x)) • p0) x :=
+      (Real.hasDerivAt_cos (p0 x)).comp_hasFDerivAt x p0.hasFDerivAt
+    have hd1 : HasFDerivAt (fun z ↦ Real.sin (p1 z)) (Real.cos (p1 x) • p1) x :=
+      (Real.hasDerivAt_sin (p1 x)).comp_hasFDerivAt x p1.hasFDerivAt
+    have hhd : HasFDerivAt (fun y ↦ fderiv ℝ sinMode2D y (b 0))
+        (Real.cos (p0 x) • (Real.cos (p1 x) • p1) +
+          Real.sin (p1 x) • ((-Real.sin (p0 x)) • p0)) x := by
+      rw [hfn]; exact hd0.mul hd1
+    have heval : fderiv ℝ (fun y ↦ fderiv ℝ sinMode2D y (b 0)) x =
+        (ContinuousLinearMap.apply ℝ ℝ (b 0)).comp (fderiv ℝ (fderiv ℝ sinMode2D) x) :=
+      ((ContinuousLinearMap.apply ℝ ℝ (b 0)).hasFDerivAt.comp x hfd_diff.hasFDerivAt).fderiv
+    have h1 := congrArg (fun L : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ ↦ L (b 0))
+      (hhd.fderiv.symm.trans heval)
+    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply] at h1
+    rw [← h1]
+    simp [b, p0, p1, sinMode2D, mul_comm]
+  have hterm1 : iteratedFDeriv ℝ 2 sinMode2D x ![b 1, b 1] = -sinMode2D x := by
+    rw [iteratedFDeriv_two_apply]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    have hfn : (fun y ↦ fderiv ℝ sinMode2D y (b 1)) =
+        fun y ↦ Real.sin (p0 y) * Real.cos (p1 y) := by
+      ext y; rw [hfd y]; simp [b, p0, p1]
+    have hd0 : HasFDerivAt (fun z ↦ Real.sin (p0 z)) (Real.cos (p0 x) • p0) x :=
+      (Real.hasDerivAt_sin (p0 x)).comp_hasFDerivAt x p0.hasFDerivAt
+    have hd1 : HasFDerivAt (fun z ↦ Real.cos (p1 z)) ((-Real.sin (p1 x)) • p1) x :=
+      (Real.hasDerivAt_cos (p1 x)).comp_hasFDerivAt x p1.hasFDerivAt
+    have hhd : HasFDerivAt (fun y ↦ fderiv ℝ sinMode2D y (b 1))
+        (Real.sin (p0 x) • ((-Real.sin (p1 x)) • p1) +
+          Real.cos (p1 x) • (Real.cos (p0 x) • p0)) x := by
+      rw [hfn]; exact hd0.mul hd1
+    have heval : fderiv ℝ (fun y ↦ fderiv ℝ sinMode2D y (b 1)) x =
+        (ContinuousLinearMap.apply ℝ ℝ (b 1)).comp (fderiv ℝ (fderiv ℝ sinMode2D) x) :=
+      ((ContinuousLinearMap.apply ℝ ℝ (b 1)).hasFDerivAt.comp x hfd_diff.hasFDerivAt).fderiv
+    have h1 := congrArg (fun L : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ ↦ L (b 1))
+      (hhd.fderiv.symm.trans heval)
+    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply] at h1
+    rw [← h1]
+    simp [b, p0, p1, sinMode2D]
+  rw [hterm0, hterm1]
+  ring
+
+private lemma exists_lift_sinMode2D_vec :
+    ∃ u₀ : H10Vec3 openSquare2D,
+      u₀ ≠ 0 ∧
+      ∀ i : Fin 3,
+        (TauCeti.W1p.value (u₀ i : TauCeti.W1p volume openSquare2D 2) :
+          EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[volume.restrict openSquare2D]
+          fun x ↦ (sinMode2D x • (EuclideanSpace.single (0 : Fin 3) (1 : ℝ))) i := by
+  let e₀ : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single (0 : Fin 3) (1 : ℝ)
+  let w : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3) := fun x ↦ sinMode2D x • e₀
+  let μ := volume.restrict (openSquare2D : Set (EuclideanSpace ℝ (Fin 2)))
+  have hOm := openSquare2D.isOpen.measurableSet
+  have hbdd := openSquare2D_isBounded
+  have : IsFiniteMeasure μ := isFiniteMeasure_restrict.2 hbdd.measure_lt_top.ne
+  have hw_cd : ContDiff ℝ 2 w := contDiff_sinMode2D.smul contDiff_const
+  have hcomp (i : Fin 3) : ∃ v : TauCeti.W1p0 volume openSquare2D 2,
+      (TauCeti.W1p.value (v : TauCeti.W1p volume openSquare2D 2) :
+        EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[μ] fun x ↦ w x i := by
+    let wi : EuclideanSpace ℝ (Fin 2) → ℝ := fun x ↦ w x i
+    have hwi_cd : ContDiff ℝ 2 wi :=
+      (EuclideanSpace.proj i : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ).contDiff.comp hw_cd
+    obtain ⟨Sw, hSw⟩ := hbdd.isCompact_closure.exists_bound_of_continuousOn
+      hwi_cd.continuous.continuousOn
+    obtain ⟨Sdw, hSdw⟩ := hbdd.isCompact_closure.exists_bound_of_continuousOn
+      (hwi_cd.continuous_fderiv two_ne_zero).continuousOn
+    have hv : MemLp wi 2 μ := by
+      refine MemLp.of_bound (hwi_cd.continuous.aestronglyMeasurable.mono_measure
+        Measure.restrict_le_self) (max Sw 0) ?_
+      filter_upwards [ae_restrict_mem hOm] with x hx
+      rw [Real.norm_eq_abs]
+      exact (hSw x (subset_closure hx)).trans (le_max_left _ _)
+    have hg : MemLp (∇ wi) 2 μ := by
+      refine MemLp.of_bound (TauCeti.measurable_gradient wi).aestronglyMeasurable (max Sdw 0) ?_
+      filter_upwards [ae_restrict_mem hOm] with x hx
+      have hgn : ‖∇ wi x‖ = ‖fderiv ℝ wi x‖ := by simp [gradient]
+      rw [hgn]
+      exact (hSdw x (subset_closure hx)).trans (le_max_left _ _)
+    obtain ⟨U, hUv, _⟩ := TauCeti.W1p.exists_value_gradient_ae_eq_of_contDiffOn
+      (hwi_cd.contDiffOn.of_le one_le_two) hv hg
+    refine ⟨⟨U, TauCeti.W1p.mem_w1p0Submodule_of_continuousOn_closure
+      ENNReal.ofNat_ne_top hbdd hwi_cd.continuous.continuousOn
+      (fun x hx ↦ by
+        dsimp only [wi, w]
+        rw [sinMode2D_eq_zero_of_mem_frontier hx]
+        simp) hUv⟩, hUv⟩
+  choose v hv using hcomp
+  let u₀ : H10Vec3 openSquare2D := WithLp.toLp 2 v
+  have hu₀_ne : u₀ ≠ 0 := by
+    intro h0
+    have hval0 : (TauCeti.W1p.value (u₀ 0 : TauCeti.W1p volume openSquare2D 2) :
+        EuclideanSpace ℝ (Fin 2) → ℝ) =ᵐ[μ] fun _ ↦ (0 : ℝ) := by
+      have hz : TauCeti.W1p.value (u₀ 0 : TauCeti.W1p volume openSquare2D 2) = 0 := by
+        rw [h0]
+        change TauCeti.W1p.value (0 : TauCeti.W1p volume openSquare2D 2) = 0
+        rw [← TauCeti.W1p.valueL_apply, map_zero]
+      rw [hz]
+      exact Lp.coeFn_zero ℝ 2 μ
+    have hφ_ae : (fun x ↦ sinMode2D x) =ᵐ[μ] fun _ ↦ (0 : ℝ) := by
+      filter_upwards [hv 0, hval0] with x h1 h2
+      have hw0 : w x 0 = sinMode2D x := by simp [w, e₀]
+      rw [← hw0, ← h1]
+      exact h2
+    let c : EuclideanSpace ℝ (Fin 2) := WithLp.toLp 2 ![Real.pi / 2, Real.pi / 2]
+    have hc_mem : c ∈ (openSquare2D : Set (EuclideanSpace ℝ (Fin 2))) :=
+      ⟨⟨by simp [c, Real.pi_pos], by simp [c]; linarith [Real.pi_pos]⟩,
+       ⟨by simp [c, Real.pi_pos], by simp [c]; linarith [Real.pi_pos]⟩⟩
+    have hφc : sinMode2D c = 1 := by simp [sinMode2D, c, Real.sin_pi_div_two]
+    have hopen : IsOpen ((openSquare2D : Set (EuclideanSpace ℝ (Fin 2))) ∩
+        {x | 0 < sinMode2D x}) :=
+      openSquare2D.isOpen.inter (isOpen_lt continuous_const contDiff_sinMode2D.continuous)
+    have hmem_open : c ∈ (openSquare2D : Set (EuclideanSpace ℝ (Fin 2))) ∩
+        {x | 0 < sinMode2D x} :=
+      ⟨hc_mem, show 0 < sinMode2D c by rw [hφc]; norm_num⟩
+    have hmeas_pos : 0 < μ {x | 0 < sinMode2D x} := by
+      calc 0 < volume ((openSquare2D : Set (EuclideanSpace ℝ (Fin 2))) ∩
+              {x | 0 < sinMode2D x}) :=
+            hopen.measure_pos volume ⟨c, hmem_open⟩
+        _ = μ {x | 0 < sinMode2D x} := by
+            rw [Measure.restrict_apply
+                (isOpen_lt continuous_const contDiff_sinMode2D.continuous).measurableSet,
+              Set.inter_comm]
+    have hmeas_zero : μ {x | 0 < sinMode2D x} = 0 :=
+      measure_mono_null (fun x (hx : 0 < sinMode2D x) ↦ ne_of_gt hx) hφ_ae
+    exact hmeas_pos.ne' hmeas_zero
+  exact ⟨u₀, hu₀_ne, hv⟩
+
+/-- Unconditional non-vacuity witness for `IsRegularHSurfaceFlow`: on the bounded nonempty
+connected open square `(0, π)² ⊆ ℝ²`, the smooth nonzero eigenmode
+`u(t, x) = (e^{-2t} sin(x₀) sin(x₁), 0, 0)` solves `u_t = Δ u - 2 H₀ (u_x ∧ u_y)` globally
+for every `H₀ ∈ ℝ` and every `T > 0` with nonzero initial datum `u₀ ∈ H¹₀((0, π)²; ℝ³)`.
+In particular, `IsRegularHSurfaceFlow` is inhabited by nontrivial solutions and the subcritical
+energy assumption `E(u₀) < (λ₁ / 6) ‖u₀‖₂²` in `theorem_main` cannot be omitted. -/
+theorem isRegularHSurfaceFlow_nonvacuous :
+    ∃ (Omega : Opens (EuclideanSpace ℝ (Fin 2)))
+      (_hOmega_bdd : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin 2))))
+      (_hOmega_ne : (Omega : Set (EuclideanSpace ℝ (Fin 2))).Nonempty)
+      (_hOmega_conn : IsConnected (Omega : Set (EuclideanSpace ℝ (Fin 2))))
+      (u₀ : H10Vec3 Omega)
+      (u : ℝ → EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)),
+      u₀ ≠ 0 ∧ ∀ (H₀ : ℝ) (T : ℝ), 0 < T → IsRegularHSurfaceFlow H₀ Omega u₀ T u := by
+  obtain ⟨u₀, hu₀_ne, hv⟩ := exists_lift_sinMode2D_vec
+  let e₀ : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single (0 : Fin 3) (1 : ℝ)
+  let w : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3) := fun x ↦ sinMode2D x • e₀
+  have hw_cd : ContDiff ℝ 2 w := contDiff_sinMode2D.smul contDiff_const
+  let u : ℝ → EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3) :=
+    fun t x ↦ Real.exp (-2 * t) • w x
+  refine ⟨openSquare2D, openSquare2D_isBounded, openSquare2D_nonempty, openSquare2D_isConnected,
+    u₀, u, hu₀_ne, fun H₀ T hT ↦ ?_⟩
+  let uSob : ℝ → H10Vec3 openSquare2D := fun t ↦ Real.exp (-2 * t) • u₀
+  let utSob : ℝ → H10Vec3 openSquare2D := fun t ↦ (-2 * Real.exp (-2 * t)) • u₀
+  let ut : ℝ → EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3) :=
+    fun t x ↦ (-2 * Real.exp (-2 * t)) • w x
+  have hexp_d (t : ℝ) : HasDerivAt (fun s : ℝ ↦ Real.exp (-2 * s)) (-2 * Real.exp (-2 * t)) t := by
+    have hlin : HasDerivAt (fun s : ℝ ↦ -2 * s) (-2) t := by
+      simpa using (hasDerivAt_id t).const_mul (-2 : ℝ)
+    simpa [mul_comm] using hlin.exp
+  have huSob_d (t : ℝ) : HasDerivAt uSob (utSob t) t := (hexp_d t).smul_const u₀
+  refine ⟨hT, uSob, utSob, ut, ?_, ?_, ?_, ?_⟩
+  · simp [uSob]
+  · exact (continuous_iff_continuousAt.2 fun t ↦ (huSob_d t).continuousAt).continuousOn
+  · intro t _ i
+    have hv_smul : TauCeti.W1p.value ((uSob t) i : TauCeti.W1p volume openSquare2D 2) =
+        Real.exp (-2 * t) • TauCeti.W1p.value (u₀ i : TauCeti.W1p volume openSquare2D 2) := by
+      change TauCeti.W1p.value (Real.exp (-2 * t) •
+        (u₀ i : TauCeti.W1p volume openSquare2D 2)) = _
+      rw [← TauCeti.W1p.valueL_apply, map_smul, TauCeti.W1p.valueL_apply]
+    filter_upwards [Lp.coeFn_smul (Real.exp (-2 * t))
+      (TauCeti.W1p.value (u₀ i : TauCeti.W1p volume openSquare2D 2)), hv i] with x hx hvi
+    simpa [hv_smul, u, w, e₀, smul_eq_mul, hvi] using hx
+  · intro t _
+    have hut_cd : ContDiff ℝ 2 (u t) := (contDiff_const (c := Real.exp (-2 * t))).smul hw_cd
+    refine ⟨huSob_d t, hut_cd.contDiffOn, fun x _ ↦ ?_⟩
+    refine ⟨(hexp_d t).smul_const (w x), ?_⟩
+    have hd : DifferentiableAt ℝ (u t) x := (hut_cd.differentiable two_ne_zero) x
+    have hcross : vec3Cross (partialX (u t) x) (partialY (u t) x) = 0 := by
+      have hzero_comp (j : Fin 3) (hj : j ≠ 0) : (fun y ↦ u t y j) = fun _ ↦ (0 : ℝ) := by
+        ext y; simp [u, w, e₀, hj]
+      have hpx1 : partialX (u t) x 1 = 0 := by
+        rw [partialX_apply hd 1, hzero_comp 1 one_ne_zero]; simp
+      have hpx2 : partialX (u t) x 2 = 0 := by
+        rw [partialX_apply hd 2, hzero_comp 2 (by decide)]; simp
+      have hpy1 : partialY (u t) x 1 = 0 := by
+        rw [partialY_apply hd 1, hzero_comp 1 one_ne_zero]; simp
+      have hpy2 : partialY (u t) x 2 = 0 := by
+        rw [partialY_apply hd 2, hzero_comp 2 (by decide)]; simp
+      ext i
+      fin_cases i <;> simp [vec3Cross_apply, cross_apply, hpx1, hpx2, hpy1, hpy2]
+    have hlap : Δ (u t) x = ut t x := by
+      ext i
+      rw [laplacian_apply (hut_cd.contDiffAt) i]
+      fin_cases i
+      · change Δ (fun y ↦ u t y 0) x = ut t x 0
+        have hfn : (fun y ↦ u t y 0) = fun y ↦ Real.exp (-2 * t) * sinMode2D y := by
+          ext y; simp [u, w, e₀]
+        rw [hfn]
+        have hsmul : Δ (fun y ↦ Real.exp (-2 * t) • sinMode2D y) x =
+            Real.exp (-2 * t) • Δ sinMode2D x := by
+          have := (contDiff_sinMode2D.contDiffAt (x := x)).laplacian_CLM_comp_left
+            (l := ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (Real.exp (-2 * t)))
+          simpa [Function.comp_def, smul_eq_mul, mul_comm] using this
+        simp only [smul_eq_mul] at hsmul
+        rw [hsmul, laplacian_sinMode2D x]
+        simp [ut, w, e₀]
+        ring
+      · change Δ (fun y ↦ u t y 1) x = ut t x 1
+        have hfn : (fun y ↦ u t y 1) = fun _ ↦ (0 : ℝ) := by ext y; simp [u, w, e₀]
+        rw [hfn]; simp [ut, w, e₀]
+      · change Δ (fun y ↦ u t y 2) x = ut t x 2
+        have hfn : (fun y ↦ u t y 2) = fun _ ↦ (0 : ℝ) := by ext y; simp [u, w, e₀]
+        rw [hfn]; simp [ut, w, e₀]
+    rw [hcross, smul_zero, sub_zero, hlap]
 
 end Papers.arxiv_2104_01513

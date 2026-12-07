@@ -25,10 +25,10 @@ import TauCeti.Analysis.Complex.Conformal.Poincare.Topology
 This module formalizes the Carathéodory–Poincaré metric $C_D$ and the biholomorphic automorphism
 group $\mathrm{Aut}(B)$ of the open unit ball $B$ of a complex inner product or Hilbert space $H$,
 following Section 2 (lines 49–57) of Mukund Madhav Mishra and Rachna Aggarwal,
-*"Group of isometries of Hilbert ball equipped with the Carathéodory metric"*, `arXiv:2108.05703v1`
+*"Group of isometries of Hilbert ball equipped with the Carathéodory metric"*, `arXiv:2108.05703v2`
 (building on T. Franzoni and E. Vesentini, *Holomorphic maps and invariant distances*, 1980).
 
-Note on inner-product conventions: `arXiv:2108.05703v1` writes $\langle x, y \rangle$ linear in the
+Note on inner-product conventions: `arXiv:2108.05703v2` writes $\langle x, y \rangle$ linear in the
 first argument $x$ and conjugate-linear in the second argument $y$, whereas Mathlib's
 `inner ℂ u v` (`⟪u, v⟫_ℂ`) is conjugate-linear in `u` and linear in `v`. Accordingly, the source
 pairing $\langle x, x_0 \rangle$ is represented by `inner ℂ x₀ x`.
@@ -60,7 +60,7 @@ pairing $\langle x, x_0 \rangle$ is represented by `inner ℂ x₀ x`.
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2108.05703v1`, Section 2, lines 49–57):
+From `main.tex` (`arXiv:2108.05703v2`, Section 2, lines 49–57):
 * Lines 52–54 ($C_D$, coincidence with $\rho$ on $\Delta$, holomorphic contraction, metric and
   completeness on $B$): `poincareCaratheodoryDist`, `poincareCaratheodoryDist_eq_artanh`,
   `poincareCaratheodoryDist_unitDisc`, `poincareCaratheodoryDist_unitBall`,

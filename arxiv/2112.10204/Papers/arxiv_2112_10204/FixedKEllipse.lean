@@ -70,16 +70,18 @@ This module proves the main theoretical results of `arXiv:2112.10204`:
 
 ## Formalization Notes
 
-- In Theorems 2.1, 2.2, 2.3, and 2.4 (–), the conclusion states
-  that $E[x_1, \dots, x_k; r]$ is a unique fixed $k$-ellipse of $T$. Because conditions
-  $(E_k 3)$, $(E_k' 3)$, and $(E_k''' 4)$ quantify over $x \in E[x_1, \dots, x_k; r]$ and
-  $y \in X \setminus E[x_1, \dots, x_k; r]$, when $E[x_1, \dots, x_k; r]$ is nonempty they force
-  $\mathrm{Fix}(T) = E[x_1, \dots, x_k; r]$ and hence $E' \subseteq E[x_1, \dots, x_k; r]$ for
-  every fixed $k$-ellipse $E'$ (with equality when $E'$ is nonempty and $E[x_1, \dots, x_k; r]$
-  is a singleton), whereas empty $k$-ellipses, proper sub-ellipses $E' \subsetneq E$, or
-  alternate focal tuples generating the same point set can still be fixed by $T$. Counterexamples
-  are provided in `threePt_exists_proper_sub_fixedKEllipse` and
-  `threePt_exists_alt_foci_fixedKEllipse`.
+- In Theorems 2.1, 2.2, 2.3, and 2.4 (`fixed_k-ellipse.tex`, lines 477–498, 725–744, 830–842,
+  913–960), the conclusion states that $E[x_1, \dots, x_k; r]$ is a unique fixed $k$-ellipse of
+  $T$. Because conditions $(E_k 3)$, $(E_k' 3)$, and $(E_k''' 4)$ quantify over
+  $x \in E[x_1, \dots, x_k; r]$ and $y \in X \setminus E[x_1, \dots, x_k; r]$, when
+  $E[x_1, \dots, x_k; r]$ is nonempty they force $\mathrm{Fix}(T) = E[x_1, \dots, x_k; r]$ and
+  hence $E' \subseteq E[x_1, \dots, x_k; r]$ for every fixed $k$-ellipse $E'$ (with set equality
+  when $E'$ is nonempty and $E[x_1, \dots, x_k; r]$ is a singleton, which Theorem 2.4 enforces
+  automatically for $k \ge 2$), whereas empty $k$-ellipses, proper sub-ellipses
+  $E' \subsetneq E$ (even in Theorem 2.4 for $k = 1$), or alternate focal tuples generating the
+  same point set can still be fixed by $T$. Counterexamples are provided in
+  `threePt_exists_proper_sub_fixedKEllipse`, `fourPt_exists_proper_sub_fixedKEllipse_ekTriplePrime`,
+  `threePt_exists_alt_foci_fixedKEllipse`, and `empty_kEllipse_id_satisfies_all`.
 -/
 
 public section
@@ -440,6 +442,52 @@ theorem subset_kEllipse_of_isFixedKEllipse_of_ekTriplePrime {T : X → X} {foci 
   rw [← fixedPoints_eq_kEllipse_of_ekTriplePrime h1 h2 h3 h4 hne]
   exact isFixedKEllipse_iff_subset_fixedPoints.mp hfix'
 
+/-- Theorem 2.4 (subsingleton property for $k \ge 2$): $(E_k''' 1)$–$(E_k''' 3)$ together with
+$k \ge 2$ force $E[x_1, \dots, x_k; r]$ to contain at most one point, since
+$k \cdot d(x, y) \le \sum_{i=1}^k (d(x, x_i) + d(y, x_i)) = 2r$ contradicts $d(x, y) > r$. -/
+theorem subsingleton_kEllipse_of_ekTriplePrime {T : X → X} {foci : Fin k → X} {r : ℝ}
+    (hk : 2 ≤ k) (h1 : SatisfiesEkTriplePrime1 T foci r)
+    (h2 : SatisfiesEkTriplePrime2 T foci r) (h3 : SatisfiesEkTriplePrime3 T foci r) :
+    (kEllipse foci r).Subsingleton := by
+  intro x hx y hy
+  by_contra hne
+  have hfix : IsFixedKEllipse T foci r := isFixedKEllipse_of_ekTriplePrime h1 h2 h3
+  rw [satisfiesEkTriplePrime2_iff] at h2
+  have hgt : r < dist x y := by
+    have := h2 x hx y hy hne
+    rwa [hfix.apply_eq hx, hfix.apply_eq hy] at this
+  have hsum : (k : ℝ) * dist x y ≤ 2 * r := by
+    calc
+      (k : ℝ) * dist x y
+        = ∑ _i : Fin k, dist x y := by simp
+      _ ≤ ∑ i : Fin k, (dist x (foci i) + dist y (foci i)) := by
+          refine Finset.sum_le_sum fun i _ ↦ ?_
+          simpa [dist_comm y (foci i)] using dist_triangle x (foci i) y
+      _ = (∑ i : Fin k, dist x (foci i)) + (∑ i : Fin k, dist y (foci i)) :=
+          Finset.sum_add_distrib
+      _ = 2 * r := by
+          rw [mem_kEllipse_iff.mp hx, mem_kEllipse_iff.mp hy]
+          ring
+  have hk2 : (2 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk
+  have hd0 : 0 ≤ dist x y := dist_nonneg
+  nlinarith
+
+/-- Theorem 2.4 (sharp set-equality uniqueness for $k \ge 2$): when $k \ge 2$ and
+$E[x_1, \dots, x_k; r]$ is nonempty, every nonempty fixed $k$-ellipse $E[x_1', \dots, x_k'; r']$
+of $T$ equals $E[x_1, \dots, x_k; r]$ as a set. -/
+theorem eq_kEllipse_of_isFixedKEllipse_of_ekTriplePrime {T : X → X} {foci foci' : Fin k → X}
+    {r r' : ℝ} (hk : 2 ≤ k) (h1 : SatisfiesEkTriplePrime1 T foci r)
+    (h2 : SatisfiesEkTriplePrime2 T foci r) (h3 : SatisfiesEkTriplePrime3 T foci r)
+    (h4 : SatisfiesEkTriplePrime4 T foci r) (hne : (kEllipse foci r).Nonempty)
+    (hne' : (kEllipse foci' r').Nonempty) (hfix' : IsFixedKEllipse T foci' r') :
+    kEllipse foci' r' = kEllipse foci r := by
+  have hsub := subset_kEllipse_of_isFixedKEllipse_of_ekTriplePrime h1 h2 h3 h4 hne hfix'
+  have hsing := subsingleton_kEllipse_of_ekTriplePrime hk h1 h2 h3
+  ext x
+  refine ⟨fun hx ↦ hsub hx, fun hx ↦ ?_⟩
+  rcases hne' with ⟨y, hy⟩
+  rwa [hsing hx (hsub hy)]
+
 /-- Remark 2.6(1): for $k = 1$, Theorem 2.4 yields a fixed circle `Metric.sphere x₁ r`. -/
 theorem isFixedCircle_of_ekTriplePrime_one {T : X → X} {x₁ : X} {r : ℝ}
     (h1 : SatisfiesEkTriplePrime1 T ![x₁] r) (h2 : SatisfiesEkTriplePrime2 T ![x₁] r)
@@ -522,18 +570,29 @@ private noncomputable def threePtCollapse (x : ThreePtSet) : ThreePtSet :=
 
 /-- Counterexample for Theorems 2.1–2.3: on $\{-3, 3, 100\} \subset \mathbb{R}$, the map fixing
 $-3$ and $3$ and sending $100 \mapsto 3$ satisfies all conditions of Theorems 2.1, 2.2, and 2.3
-for the $2$-ellipse $E[-3, 3; 6] = \{-3, 3\}$, yet $E[3, 3; 12] = \{-3\} \subsetneq \{-3, 3\}$
-is a distinct nonempty fixed $2$-ellipse. -/
+for the $2$-ellipse $E[-3, 3; 6] = \{-3, 3\}$, yet $E[3, 100; 109] = \{-3\} \subsetneq \{-3, 3\}$
+is a distinct nonempty fixed $2$-ellipse (with injective focal tuples, positive radii, and
+$T \neq \mathrm{id}$). -/
 theorem threePt_exists_proper_sub_fixedKEllipse :
     ∃ (foci foci' : Fin 2 → ThreePtSet) (r r' : ℝ) (T : ThreePtSet → ThreePtSet),
+      Function.Injective foci ∧ Function.Injective foci' ∧ 0 < r ∧ 0 < r' ∧ T ≠ id ∧
       SatisfiesEk1 T foci r ∧ SatisfiesEk2 T foci r ∧ SatisfiesEk3 T foci r ∧
       SatisfiesEkPrime1 T foci r ∧ SatisfiesEkPrime2 T foci r ∧ SatisfiesEkPrime3 T foci r ∧
       SatisfiesEkDoublePrime2 T foci r ∧
       IsFixedKEllipse T foci r ∧ IsFixedKEllipse T foci' r' ∧
-      (kEllipse foci' r').Nonempty ∧ kEllipse foci' r' ≠ kEllipse foci r := by
+      (kEllipse foci' r').Nonempty ∧ kEllipse foci' r' ⊂ kEllipse foci r := by
   let a : ThreePtSet := ⟨-3, by simp [ThreePtSet]⟩
   let b : ThreePtSet := ⟨3, by simp [ThreePtSet]⟩
-  refine ⟨![a, b], ![b, b], 6, 12, threePtCollapse, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  let c : ThreePtSet := ⟨100, by simp [ThreePtSet]⟩
+  refine ⟨![a, b], ![b, c], 6, 109, threePtCollapse,
+    ?_, ?_, by norm_num, by norm_num, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro i j hij
+    fin_cases i <;> fin_cases j <;> simp [a, b] at hij ⊢ <;> norm_num at hij
+  · intro i j hij
+    fin_cases i <;> fin_cases j <;> simp [b, c] at hij ⊢
+  · intro hT
+    have hc := congrFun hT c
+    simp [threePtCollapse, c] at hc
   · rw [satisfiesEk1_iff]
     rintro ⟨x, hxX⟩ hx
     rcases hxX with rfl | rfl | rfl <;>
@@ -572,31 +631,45 @@ theorem threePt_exists_proper_sub_fixedKEllipse :
   · rw [isFixedKEllipse_iff]
     rintro ⟨x, hxX⟩ hx
     rcases hxX with rfl | rfl | rfl <;>
-      simp [Subtype.dist_eq, Real.dist_eq, threePtCollapse, b] at hx ⊢ <;> norm_num at *
+      simp [Subtype.dist_eq, Real.dist_eq, threePtCollapse, b, c] at hx ⊢ <;> norm_num at *
   · refine ⟨a, ?_⟩
-    simp [Subtype.dist_eq, Real.dist_eq, a, b]
+    simp [Subtype.dist_eq, Real.dist_eq, a, b, c]
     norm_num
-  · intro heq
-    have hmem : b ∈ kEllipse (![a, b] : Fin 2 → ThreePtSet) 6 := by
-      simp [Subtype.dist_eq, Real.dist_eq, a, b]
-      norm_num
-    rw [← heq] at hmem
-    simp [Subtype.dist_eq, Real.dist_eq, b] at hmem
+  · refine ⟨?_, ?_⟩
+    · rintro ⟨x, hxX⟩ hx
+      rcases hxX with rfl | rfl | rfl <;>
+        simp [Subtype.dist_eq, Real.dist_eq, a, b, c] at hx ⊢ <;> norm_num at *
+    · intro hsub
+      have hmem : b ∈ kEllipse (![a, b] : Fin 2 → ThreePtSet) 6 := by
+        simp [Subtype.dist_eq, Real.dist_eq, a, b]
+        norm_num
+      have hmem' := hsub hmem
+      simp [Subtype.dist_eq, Real.dist_eq, b, c] at hmem'
+      norm_num at hmem'
 
 /-- Counterexample for Theorem 2.4: on $\{-3, 3, 100\} \subset \mathbb{R}$, the constant map
 $S(x) = -3$ satisfies all four conditions $(E_k''' 1)$–$(E_k''' 4)$ for $E[3; 6] = \{-3\}$, yet
 both the empty $1$-ellipse $E[3; 50] = \emptyset$ and the differently parametrized $1$-ellipse
-$E[-3; 0] = \{-3\}$ are also fixed by $S$. -/
+$E[100; 103] = \{-3\} = E[3; 6]$ are also fixed by $S$ (with positive radii and
+$S \neq \mathrm{id}$). -/
 theorem threePt_exists_alt_foci_fixedKEllipse :
     ∃ (foci foci' foci'' : Fin 1 → ThreePtSet) (r r' r'' : ℝ) (S : ThreePtSet → ThreePtSet),
+      0 < r ∧ 0 < r' ∧ 0 < r'' ∧ S ≠ id ∧
       SatisfiesEkTriplePrime1 S foci r ∧ SatisfiesEkTriplePrime2 S foci r ∧
       SatisfiesEkTriplePrime3 S foci r ∧ SatisfiesEkTriplePrime4 S foci r ∧
       IsFixedKEllipse S foci r ∧ IsFixedKEllipse S foci' r' ∧ IsFixedKEllipse S foci'' r'' ∧
-      kEllipse foci' r' ≠ kEllipse foci r ∧
+      (kEllipse foci r).Nonempty ∧
+      kEllipse foci' r' = ∅ ∧ kEllipse foci'' r'' = kEllipse foci r ∧
       (foci' ≠ foci ∨ r' ≠ r) ∧ (foci'' ≠ foci ∨ r'' ≠ r) := by
   let a : ThreePtSet := ⟨-3, by simp [ThreePtSet]⟩
   let b : ThreePtSet := ⟨3, by simp [ThreePtSet]⟩
-  refine ⟨![b], ![b], ![a], 6, 50, 0, fun _ ↦ a, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  let c : ThreePtSet := ⟨100, by simp [ThreePtSet]⟩
+  refine ⟨![b], ![b], ![c], 6, 50, 103, fun _ ↦ a,
+    by norm_num, by norm_num, by norm_num, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro hS
+    have hb := congrFun hS b
+    simp [a, b] at hb
+    norm_num at hb
   · rw [satisfiesEkTriplePrime1_iff]
     rintro ⟨x, hxX⟩ hx
     rcases hxX with rfl | rfl | rfl <;>
@@ -625,16 +698,107 @@ theorem threePt_exists_alt_foci_fixedKEllipse :
   · rw [isFixedKEllipse_iff]
     rintro ⟨x, hxX⟩ hx
     rcases hxX with rfl | rfl | rfl <;>
-      simp [Subtype.dist_eq, Real.dist_eq, a] at hx ⊢; norm_num at *
-  · intro heq
-    have hmem : a ∈ kEllipse (![b] : Fin 1 → ThreePtSet) 6 := by
-      simp [Subtype.dist_eq, Real.dist_eq, a, b]
-      norm_num
-    rw [← heq] at hmem
-    simp [Subtype.dist_eq, Real.dist_eq, a, b] at hmem
-    norm_num at hmem
+      simp [Subtype.dist_eq, Real.dist_eq, a, c] at hx ⊢; norm_num at *
+  · refine ⟨a, ?_⟩
+    simp [Subtype.dist_eq, Real.dist_eq, a, b]
+    norm_num
+  · ext ⟨x, hxX⟩
+    rcases hxX with rfl | rfl | rfl <;>
+      simp [Subtype.dist_eq, Real.dist_eq, b] <;> norm_num
+  · ext ⟨x, hxX⟩
+    rcases hxX with rfl | rfl | rfl <;>
+      simp [Subtype.dist_eq, Real.dist_eq, b, c] <;> norm_num
   · exact Or.inr (by norm_num)
   · exact Or.inr (by norm_num)
+
+/-- Vacuity counterexample for Theorems 2.1–2.4: when $E[x_1, \dots, x_k; r] = \emptyset$, the
+identity map `id` satisfies all hypotheses of Theorems 2.1–2.4 vacuously, yet fixes every
+$k$-ellipse (including nonempty ones when $X$ is nonempty). -/
+theorem empty_kEllipse_id_satisfies_all {X : Type*} [MetricSpace X] {k : ℕ}
+    (foci : Fin k → X) {r : ℝ} (he : kEllipse foci r = ∅) :
+    SatisfiesEk1 (id : X → X) foci r ∧ SatisfiesEk2 (id : X → X) foci r ∧
+      SatisfiesEk3 (id : X → X) foci r ∧ SatisfiesEkPrime1 (id : X → X) foci r ∧
+      SatisfiesEkPrime2 (id : X → X) foci r ∧ SatisfiesEkPrime3 (id : X → X) foci r ∧
+      SatisfiesEkDoublePrime2 (id : X → X) foci r ∧
+      SatisfiesEkTriplePrime1 (id : X → X) foci r ∧ SatisfiesEkTriplePrime2 (id : X → X) foci r ∧
+      SatisfiesEkTriplePrime3 (id : X → X) foci r ∧
+      SatisfiesEkTriplePrime4 (id : X → X) foci r := by
+  have hempty : ∀ x : X, x ∉ kEllipse foci r := by simp [he]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [satisfiesEk1_iff]; exact fun x hx ↦ (hempty x hx).elim
+  · rw [satisfiesEk2_iff]; exact fun x hx ↦ (hempty x hx).elim
+  · rw [satisfiesEk3_iff]; exact ⟨1 / 4, by norm_num, fun x hx ↦ (hempty x hx).elim⟩
+  · rw [satisfiesEkPrime1_iff]; exact fun x hx ↦ (hempty x hx).elim
+  · rw [satisfiesEkPrime2_iff]; exact fun x hx ↦ (hempty x hx).elim
+  · rw [satisfiesEkPrime3_iff]; exact ⟨0, by norm_num, fun x hx ↦ (hempty x hx).elim⟩
+  · rw [satisfiesEkDoublePrime2_iff]; exact ⟨0, by norm_num, fun x hx ↦ (hempty x hx).elim⟩
+  · rw [satisfiesEkTriplePrime1_iff]; exact fun x hx ↦ (hempty x hx).elim
+  · rw [satisfiesEkTriplePrime2_iff]; exact fun x hx ↦ (hempty x hx).elim
+  · rw [satisfiesEkTriplePrime3_iff]; exact fun x hx ↦ (hempty x hx).elim
+  · rw [satisfiesEkTriplePrime4_iff]; exact ⟨1 / 2, by norm_num, fun x hx ↦ (hempty x hx).elim⟩
+
+/-- Four-point subspace $\{(-1, 0), (1, 0), (0, 1), (0, -10)\} \subset (\mathbb{R}^2, \ell^\infty)$.
+-/
+abbrev FourPtSet : Set (ℝ × ℝ) := {(-1, 0), (1, 0), (0, 1), (0, -10)}
+
+private noncomputable def fourPtMap (p : FourPtSet) : FourPtSet :=
+  if p.1 = (0, 1) then ⟨(0, -10), by simp [FourPtSet]⟩
+  else if p.1 = (0, -10) then ⟨(-1, 0), by simp [FourPtSet]⟩
+  else p
+
+/-- Counterexample for Theorem 2.4 ($k = 1$, nonempty proper sub-ellipse): on `FourPtSet`
+equipped with the $\ell^\infty$ metric, `fourPtMap` satisfies $(E_k''' 1)$–$(E_k''' 4)$ for
+$E[(0, 1); 1] = \{(-1, 0), (1, 0)\}$, yet $E'[(-1, 0); 0] = \{(-1, 0)\} \subsetneq E$ is a
+distinct nonempty fixed $1$-ellipse. -/
+theorem fourPt_exists_proper_sub_fixedKEllipse_ekTriplePrime :
+    ∃ (foci foci' : Fin 1 → FourPtSet) (r r' : ℝ) (T : FourPtSet → FourPtSet),
+      SatisfiesEkTriplePrime1 T foci r ∧ SatisfiesEkTriplePrime2 T foci r ∧
+      SatisfiesEkTriplePrime3 T foci r ∧ SatisfiesEkTriplePrime4 T foci r ∧
+      IsFixedKEllipse T foci r ∧ IsFixedKEllipse T foci' r' ∧
+      (kEllipse foci' r').Nonempty ∧ kEllipse foci' r' ⊂ kEllipse foci r := by
+  let x₁ : FourPtSet := ⟨(-1, 0), by simp [FourPtSet]⟩
+  let x₂ : FourPtSet := ⟨(1, 0), by simp [FourPtSet]⟩
+  let z : FourPtSet := ⟨(0, 1), by simp [FourPtSet]⟩
+  refine ⟨![z], ![x₁], 1, 0, fourPtMap, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [satisfiesEkTriplePrime1_iff]
+    rintro ⟨p, hpX⟩ hp
+    rcases hpX with rfl | rfl | rfl | rfl <;>
+      simp [Subtype.dist_eq, Prod.dist_eq, Real.dist_eq, fourPtMap, z] at hp ⊢; norm_num at *
+  · rw [satisfiesEkTriplePrime2_iff]
+    rintro ⟨p, hpX⟩ hp ⟨q, hqX⟩ hq hpq
+    rcases hpX with rfl | rfl | rfl | rfl <;> rcases hqX with rfl | rfl | rfl | rfl <;>
+      simp [Subtype.dist_eq, Prod.dist_eq, Real.dist_eq, fourPtMap, z] at hp hq hpq ⊢ <;>
+      norm_num at *
+  · rw [satisfiesEkTriplePrime3_iff]
+    rintro ⟨p, hpX⟩ hp ⟨q, hqX⟩ hq
+    rcases hpX with rfl | rfl | rfl | rfl <;> rcases hqX with rfl | rfl | rfl | rfl <;>
+      simp [Subtype.dist_eq, Prod.dist_eq, Real.dist_eq, fourPtMap, z] at hp hq ⊢ <;>
+      norm_num at *
+  · rw [satisfiesEkTriplePrime4_iff]
+    refine ⟨21 / 22, by norm_num, ?_⟩
+    rintro ⟨p, hpX⟩ hp ⟨q, hqX⟩ hq
+    rcases hpX with rfl | rfl | rfl | rfl <;> rcases hqX with rfl | rfl | rfl | rfl <;>
+      simp [Subtype.dist_eq, Prod.dist_eq, Real.dist_eq, fourPtMap, z] at hp hq ⊢ <;>
+      norm_num at *
+  · rw [isFixedKEllipse_iff]
+    rintro ⟨p, hpX⟩ hp
+    rcases hpX with rfl | rfl | rfl | rfl <;>
+      simp [Subtype.dist_eq, Prod.dist_eq, Real.dist_eq, fourPtMap, z] at hp ⊢; norm_num at *
+  · rw [isFixedKEllipse_iff]
+    rintro ⟨p, hpX⟩ hp
+    rcases hpX with rfl | rfl | rfl | rfl <;>
+      simp [Subtype.dist_eq, Prod.dist_eq, Real.dist_eq, fourPtMap, x₁] at hp ⊢
+  · refine ⟨x₁, ?_⟩
+    simp [x₁]
+  · refine ⟨?_, ?_⟩
+    · rintro ⟨p, hpX⟩ hp
+      rcases hpX with rfl | rfl | rfl | rfl <;>
+        simp [Subtype.dist_eq, Prod.dist_eq, Real.dist_eq, x₁, z] at hp ⊢
+    · intro hsub
+      have hx₂ : x₂ ∈ kEllipse (![z] : Fin 1 → FourPtSet) 1 := by
+        simp [Subtype.dist_eq, Prod.dist_eq, Real.dist_eq, x₂, z]
+      have hmem := hsub hx₂
+      simp [Subtype.dist_eq, Prod.dist_eq, Real.dist_eq, x₁, x₂] at hmem
 
 end UniquenessCounterexamples
 

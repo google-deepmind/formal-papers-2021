@@ -22,7 +22,7 @@ This module formalizes (under standard Lean axioms) the matrix variants (square 
 and reciprocal distance matrix), matrix-sum expressions, the explicit $\Gamma_3$ distance-matrix
 example ($n = p_1 p_2 p_3$ and $n = 30$), and exact closed-form formulas for the Wiener index
 $W(\Gamma_k)$, hyper-Wiener index $WW(\Gamma_k)$, Harary index $H(\Gamma_k)$, and first Zagreb
-index $M_1(\Gamma_k)$, following compiled `CLSUResearch.tex` (`arXiv:2111.02183v1`) Section 3
+index $M_1(\Gamma_k)$, following compiled `CLSUResearch.tex` (`arXiv:2111.02183v2`) Section 3
 (lines 369–573).
 
 ## Main declarations
@@ -68,7 +68,7 @@ index $M_1(\Gamma_k)$, following compiled `CLSUResearch.tex` (`arXiv:2111.02183v
 
 ## Source correspondence
 
-Corresponds to compiled `CLSUResearch.tex` (`arXiv:2111.02183v1`), Section 3 (lines 369–573):
+Corresponds to compiled `CLSUResearch.tex` (`arXiv:2111.02183v2`), Section 3 (lines 369–573):
 - Matrix definitions (lines 390–391): `sqDistanceMatrix`, `reciprocalDistanceMatrix`.
 - Example (``, lines 393–481): `gamma3DistanceMatrix`, `gamma3SqDistanceMatrix`,
   `gamma3ReciprocalDistanceMatrix`, `threePrimesDivisorsEquiv`,

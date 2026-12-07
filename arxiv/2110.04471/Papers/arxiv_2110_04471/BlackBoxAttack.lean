@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Guanlin Liu, Lifeng Lai, "Provably
    Efficient Black-Box Action Poisoning Attacks Against Reinforcement Learning",
-   arXiv:2110.04471 (v1), https://arxiv.org/abs/2110.04471. Original paper copyright (c) 2021
+   arXiv:2110.04471 (v2), https://arxiv.org/abs/2110.04471. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -20,7 +20,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 Formalizes the main black-box attack cost and loss guarantees (Section 3.2 and Appendix C.2,
 repaired Theorem 2 `\label{thm:LCBHCL}`) under standard Lean axioms for Guanlin Liu and Lifeng
 Lai, *Provably Efficient Black-Box Action Poisoning Attacks Against Reinforcement Learning*
-(`arXiv:2110.04471v1`):
+(`arXiv:2110.04471v2`):
 
 1. **Stepwise advantage + bonus lower bounds** (`step_adv_add_bonus_bounds`): on the good
    concentration event, every non-target step satisfies either the `M₀` threshold margin

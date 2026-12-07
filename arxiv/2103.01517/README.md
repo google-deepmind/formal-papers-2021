@@ -1,5 +1,7 @@
 # Invariant Bilinear Forms under the Rigid Motions of a Regular Polygon (`arXiv:2103.01517`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record two mathematical statement discrepancies identified while formalizing `arXiv:2103.01517v1` (*Invariant bilinear forms under the rigid motions of a regular polygon*, Dilchand Mahto and Jagmohan Tanti, `main.tex`). Both items arise in Section 3 and its summary in Theorem 1.4; all results in Sections 1–2 and 4–6 (Theorems 1.1, 1.2, 1.3, 2.1, 2.2, 3.2, 3.3, 3.4, Corollaries 3.2, 3.3, Lemmas 4.1–4.4, Theorem 5.1, and Corollaries 5.1–5.2) hold as stated. Every counterexample below is machine-checked on canonical carriers in `Papers/arxiv_2103_01517/Errata.lean`.

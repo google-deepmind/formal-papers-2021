@@ -25,7 +25,7 @@ import TauCeti.Analysis.Calculus.ParametricIntegral.Basic
 This module formalizes the radial derivative profile and sharp constants for the harmonic extremal
 function `harmonicExtremalUpper m (1 / 2)` from Section 2 of M. Mateljević and N. Mutavdžić,
 *"The Boundary Schwarz lemma for harmonic and pluriharmonic mappings and some generalisations"*
-(`arXiv:2111.02384v1`, source `SchNM_MM_Malay.tex`):
+(`arXiv:2111.02384v5`, source `SchNM_MM_Malay.tex`):
 
 1. Explicit profile `kalajProfile` (`V_m(r) = d/dr harmonicExtremalUpper m (1 / 2) r`).
 2. Lemma 2.11 (`\label{Kalaj2016}`, `SchNM_MM_Malay.tex:718-724`): identification

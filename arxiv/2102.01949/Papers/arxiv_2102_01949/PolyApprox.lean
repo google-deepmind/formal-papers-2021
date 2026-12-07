@@ -74,7 +74,7 @@ All declarations live in `namespace Papers.arxiv_2102_01949`:
   `m = 0`), and all `B : ℝ` uniformly.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2102_01949
 
@@ -88,9 +88,9 @@ def exampleExpSeq : ℕ → ℕ
   | 2 => 2
   | j + 3 => 2 ^ exampleExpSeq (j + 2) + exampleExpSeq (j + 2) + 1
 
-@[simp] theorem exampleExpSeq_zero : exampleExpSeq 0 = 0 := rfl
-@[simp] theorem exampleExpSeq_one : exampleExpSeq 1 = 0 := rfl
-@[simp] theorem exampleExpSeq_two : exampleExpSeq 2 = 2 := rfl
+@[simp] theorem exampleExpSeq_zero : exampleExpSeq 0 = 0 := by rfl
+@[simp] theorem exampleExpSeq_one : exampleExpSeq 1 = 0 := by rfl
+@[simp] theorem exampleExpSeq_two : exampleExpSeq 2 = 2 := by rfl
 
 /-- Recurrence relation `b_{j + 1} = 2 ^ b_j + b_j + 1` for all `j ≥ 2`. -/
 theorem exampleExpSeq_succ_of_two_le {j : ℕ} (hj : 2 ≤ j) :
@@ -163,7 +163,7 @@ noncomputable def exampleAlpha : ℝ :=
 /-- Definitional unfolding of `exampleAlpha`. -/
 theorem exampleAlpha_def :
     exampleAlpha =
-      ∑' j : ℕ, if 2 ≤ j then ((j - 1 : ℕ) : ℝ) / (2 : ℝ) ^ exampleExpSeq j else 0 := rfl
+      ∑' j : ℕ, if 2 ≤ j then ((j - 1 : ℕ) : ℝ) / (2 : ℝ) ^ exampleExpSeq j else 0 := by rfl
 
 /-- The defining series of `exampleAlpha` is summable. -/
 theorem summable_exampleAlpha :
@@ -188,7 +188,7 @@ noncomputable def exampleLambda : ℂ :=
 
 /-- Definitional unfolding of `exampleLambda`. -/
 theorem exampleLambda_def :
-    exampleLambda = 2 * Complex.exp (2 * Real.pi * exampleAlpha * Complex.I) := rfl
+    exampleLambda = 2 * Complex.exp (2 * Real.pi * exampleAlpha * Complex.I) := by rfl
 
 private lemma sq_le_two_pow_of_four_le {u : ℕ} (hu : 4 ≤ u) : u ^ 2 ≤ 2 ^ u := by
   induction u, hu using Nat.le_induction with
@@ -532,13 +532,13 @@ def HasPolyExpApprox {m : ℕ} (Q : Polynomial ℂ) (c : Fin m → ℂ) (lam : �
 theorem hasPolyExpApprox_def {m : ℕ} (Q : Polynomial ℂ) (c : Fin m → ℂ) (lam : ℂ) (B : ℝ)
     (n : ℕ) :
     HasPolyExpApprox Q c lam B n ↔
-      ∃ k : Fin m → ℤ, ‖Q.eval (n : ℂ) - ∑ i : Fin m, c i * lam ^ (k i)‖ ≤ B := Iff.rfl
+      ∃ k : Fin m → ℤ, ‖Q.eval (n : ℂ) - ∑ i : Fin m, c i * lam ^ (k i)‖ ≤ B := by rfl
 
 @[simp, grind =]
 theorem hasPolyExpApprox_iff {m : ℕ} (Q : Polynomial ℂ) (c : Fin m → ℂ) (lam : ℂ) (B : ℝ)
     (n : ℕ) :
     HasPolyExpApprox Q c lam B n ↔
-      ∃ k : Fin m → ℤ, ‖Q.eval (n : ℂ) - ∑ i : Fin m, c i * lam ^ (k i)‖ ≤ B := Iff.rfl
+      ∃ k : Fin m → ℤ, ‖Q.eval (n : ℂ) - ∑ i : Fin m, c i * lam ^ (k i)‖ ≤ B := by rfl
 
 /-- The finite set of natural numbers `n ≤ N` satisfying `HasPolyExpApprox Q c lam B n`. -/
 noncomputable def polyExpApproxFinset {m : ℕ} (Q : Polynomial ℂ) (c : Fin m → ℂ) (lam : ℂ)
@@ -549,7 +549,7 @@ noncomputable def polyExpApproxFinset {m : ℕ} (Q : Polynomial ℂ) (c : Fin m 
 theorem polyExpApproxFinset_def {m : ℕ} (Q : Polynomial ℂ) (c : Fin m → ℂ) (lam : ℂ) (B : ℝ)
     (N : ℕ) :
     polyExpApproxFinset Q c lam B N =
-      (by classical exact (Finset.range (N + 1)).filter (HasPolyExpApprox Q c lam B)) := rfl
+      (by classical exact (Finset.range (N + 1)).filter (HasPolyExpApprox Q c lam B)) := by rfl
 
 @[simp, grind =]
 theorem mem_polyExpApproxFinset_iff {m : ℕ} (Q : Polynomial ℂ) (c : Fin m → ℂ) (lam : ℂ)
@@ -1106,14 +1106,14 @@ def HasIntPolyExpEq {m : ℕ} (Q : Polynomial ℤ) (c : Fin m → ℤ) (g : ℕ)
 /-- Definitional unfolding of `HasIntPolyExpEq`. -/
 theorem hasIntPolyExpEq_def {m : ℕ} (Q : Polynomial ℤ) (c : Fin m → ℤ) (g : ℕ) (n : ℕ) :
     HasIntPolyExpEq Q c g n ↔
-      ∃ k : Fin m → ℤ, ((Q.eval (n : ℤ) : ℤ) : ℚ) = ∑ i : Fin m, (c i : ℚ) * (g : ℚ) ^ (k i) :=
-  Iff.rfl
+      ∃ k : Fin m → ℤ, ((Q.eval (n : ℤ) : ℤ) : ℚ) = ∑ i : Fin m, (c i : ℚ) * (g : ℚ) ^ (k i) := by
+  rfl
 
 @[simp, grind =]
 theorem hasIntPolyExpEq_iff {m : ℕ} (Q : Polynomial ℤ) (c : Fin m → ℤ) (g : ℕ) (n : ℕ) :
     HasIntPolyExpEq Q c g n ↔
-      ∃ k : Fin m → ℤ, ((Q.eval (n : ℤ) : ℤ) : ℚ) = ∑ i : Fin m, (c i : ℚ) * (g : ℚ) ^ (k i) :=
-  Iff.rfl
+      ∃ k : Fin m → ℤ, ((Q.eval (n : ℤ) : ℤ) : ℚ) = ∑ i : Fin m, (c i : ℚ) * (g : ℚ) ^ (k i) := by
+  rfl
 
 /-- The finite set of natural numbers `n ≤ N` satisfying `HasIntPolyExpEq Q c g n`. -/
 noncomputable def intPolyExpEqFinset {m : ℕ} (Q : Polynomial ℤ) (c : Fin m → ℤ) (g : ℕ)
@@ -1123,7 +1123,7 @@ noncomputable def intPolyExpEqFinset {m : ℕ} (Q : Polynomial ℤ) (c : Fin m �
 /-- Definitional unfolding of `intPolyExpEqFinset`. -/
 theorem intPolyExpEqFinset_def {m : ℕ} (Q : Polynomial ℤ) (c : Fin m → ℤ) (g : ℕ) (N : ℕ) :
     intPolyExpEqFinset Q c g N =
-      (by classical exact (Finset.range (N + 1)).filter (HasIntPolyExpEq Q c g)) := rfl
+      (by classical exact (Finset.range (N + 1)).filter (HasIntPolyExpEq Q c g)) := by rfl
 
 @[simp, grind =]
 theorem mem_intPolyExpEqFinset_iff {m : ℕ} (Q : Polynomial ℤ) (c : Fin m → ℤ) (g : ℕ)

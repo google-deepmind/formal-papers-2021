@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Bartosz Regula, "Tight constraints on probabilistic convertibility of quantum states",
-arXiv:2112.11321 (v1), https://arxiv.org/abs/2112.11321 (Quantum 6, 817 (2022),
+arXiv:2112.11321 (v4), https://arxiv.org/abs/2112.11321 (Quantum 6, 817 (2022),
 DOI: 10.22331/q-2022-09-22-817). Original paper copyright (c) 2021 Bartosz Regula, licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -23,13 +23,13 @@ import Mathlib.Topology.Instances.ENNReal.Lemmas
 import TauCeti.Topology.Instances.Matrix
 
 /-!
-# SDP Instantiations, State Overlaps, and Conic Duality of Robustness (`arXiv:2112.11321v1`)
+# SDP Instantiations, State Overlaps, and Conic Duality of Robustness (`arXiv:2112.11321v4`)
 
 Formalization of SDP instantiations for projective robustness (coherence, imaginarity, singleton
 free states, and positive partial transpose), state and affine overlaps `V_F(ρ)` and
 `V_{aff(F)}(ρ)`, conic Slater strong duality for generalised robustness `R_F(ρ)`, and Regula's
 golden-state identity `R_F(φ_★) = F_F(φ_★)⁻¹` from Bartosz Regula,
-*"Tight constraints on probabilistic convertibility of quantum states"* (`arXiv:2112.11321v1`).
+*"Tight constraints on probabilistic convertibility of quantum states"* (`arXiv:2112.11321v4`).
 
 ## Main declarations
 

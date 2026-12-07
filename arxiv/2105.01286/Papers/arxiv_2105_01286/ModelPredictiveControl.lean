@@ -20,7 +20,7 @@ import TauCeti.Analysis.Convex.EffectiveDomain
 /-!
 # Model Predictive Control for Adaptive Radiation Therapy
 
-This module formalizes Section 5 (``) of Fu, Xing, and Boyd (arXiv:2105.01286v1)
+This module formalizes Section 5 (``) of Fu, Xing, and Boyd (arXiv:2105.01286v2)
 under standard Lean axioms, covering the soft health-bound violation penalty, the receding-horizon
 model predictive control (MPC) lookahead subproblem and its exact reduction to the optimal control
 problem on the remaining treatment horizon, unconditional feasibility under adverse health changes,

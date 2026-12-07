@@ -37,7 +37,7 @@ quadratically separable states (QSS) from Ha–Kim–Park
 
 ## Main declarations
 
-- **LT model (`\eqref{LT}`)**: `mixIdx`, `loheTensorMean`, `loheTensorRhs`, `IsLoheTensorSol`,
+- **LT model (`Eq. (1.1)`)**: `mixIdx`, `loheTensorMean`, `loheTensorRhs`, `IsLoheTensorSol`,
   `re_inner_loheTensorRhs_eq_zero`, `norm_eq_of_isLoheTensorSol`, `contDiff_loheTensorRhs`,
   `eqOn_Ici_of_hasDerivWithinAt_loheTensorRhs`, `existsUnique_isLoheTensorSol`.
 - **Interleaved tensor product & QSS (`Def 1.1`)**: `mmEven`, `mmOdd`, `mmEven_injective`,
@@ -47,7 +47,7 @@ quadratically separable states (QSS) from Ha–Kim–Park
 
 ## Source correspondence
 
-- `\eqref{LT}` (`main.tex` ll. 121–128):
+- `Eq. (1.1)` (`main.tex` ll. 121–128):
   `loheTensorMean`, `loheTensorRhs`, `IsLoheTensorSol`.
 - `Def 1.1` (`main.tex` ll. 131–138):
   `tensorProdMatrices`, `IsQuadraticallySeparable`.

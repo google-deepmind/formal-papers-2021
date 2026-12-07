@@ -29,8 +29,8 @@ import Mathlib.Probability.Notation
 
 This module formalizes models (1) and (2), error probabilities, likelihood ratio detectors,
 Kullback--Leibler divergence formulas, assumptions I--VI, compatibility functionals `f(M, V)`,
-`t(S, V)`, `f(S, K)`, and Gaussian quadratic-form expectation identities (`\eqref{Stein3b31h}`--
-`\eqref{Stein3b31m}`) from M. V. Burnashev, *"On Minimax Detection of Gaussian Stochastic Sequences
+`t(S, V)`, `f(S, K)`, and Gaussian quadratic-form expectation identities (Eq. (73)--
+Eq. (77)) from M. V. Burnashev, *"On Minimax Detection of Gaussian Stochastic Sequences
 and Gaussian Stationary Signals"* (`arXiv:2104.06355v1`).
 -/
 
@@ -45,7 +45,7 @@ namespace Papers.arxiv_2104_06355
 
 /-! ### 1. Gaussian sequence models (1) and (2) and testing probabilities -/
 
-/-- Null hypothesis law `P_{I_n} = N(0, I_n)` on `EuclideanSpace ℝ (Fin n)` (`\eqref{mod1}`). -/
+/-- Null hypothesis law `P_{I_n} = N(0, I_n)` on `EuclideanSpace ℝ (Fin n)` (Eq. (1)). -/
 def noiseLaw (n : ℕ) : Measure (EuclideanSpace ℝ (Fin n)) :=
   multivariateGaussian 0 (1 : Matrix (Fin n) (Fin n) ℝ)
 
@@ -55,7 +55,7 @@ theorem noiseLaw_def (n : ℕ) :
 instance instIsProbabilityMeasureNoiseLaw (n : ℕ) : IsProbabilityMeasure (noiseLaw n) := by
   rw [noiseLaw_def]; infer_instance
 
-/-- Alternative hypothesis law `Q_{M_n} = N(0, M_n)` for model (1) (`\eqref{mod1}`). -/
+/-- Alternative hypothesis law `Q_{M_n} = N(0, M_n)` for model (1) (Eq. (1)). -/
 def altLaw {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) : Measure (EuclideanSpace ℝ (Fin n)) :=
   multivariateGaussian 0 M
 
@@ -66,7 +66,7 @@ instance instIsProbabilityMeasureAltLaw {n : ℕ} (M : Matrix (Fin n) (Fin n) �
     IsProbabilityMeasure (altLaw M) := by
   rw [altLaw_def]; infer_instance
 
-/-- Signal-plus-white-noise law `N(0, I_n + S_n)` for model (2) (`\eqref{mod2}`). -/
+/-- Signal-plus-white-noise law `N(0, I_n + S_n)` for model (2) (Eq. (2)). -/
 def signalNoiseLaw {n : ℕ} (S : Matrix (Fin n) (Fin n) ℝ) :
     Measure (EuclideanSpace ℝ (Fin n)) :=
   multivariateGaussian 0 (1 + S)
@@ -79,7 +79,7 @@ instance instIsProbabilityMeasureSignalNoiseLaw {n : ℕ} (S : Matrix (Fin n) (F
   rw [signalNoiseLaw_def]; infer_instance
 
 /-- Sum of independent `N(0, I_n)` noise and `N(0, S_n)` signal has law `N(0, I_n + S_n)`
-(`\eqref{mod2}`). -/
+(Eq. (2)). -/
 theorem hasLaw_add_of_indepFun_noise_signal {n : ℕ} {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {ξ s : Ω → EuclideanSpace ℝ (Fin n)}
     {S : Matrix (Fin n) (Fin n) ℝ} (hS : S.PosSemidef)
@@ -91,7 +91,7 @@ theorem hasLaw_add_of_indepFun_noise_signal {n : ℕ} {Ω : Type*} [MeasurableSp
   rw [signalNoiseLaw_def]
   exact hind.hasLaw_add_multivariateGaussian_zero hξ' hs' Matrix.PosDef.one.posSemidef hS
 
-/-- First-kind error (false alarm) probability `α(D) = P_{I_n}(Dᶜ)` (`\eqref{defalpha2}`). -/
+/-- First-kind error (false alarm) probability `α(D) = P_{I_n}(Dᶜ)` (Eq. (4)). -/
 def falseAlarmProb {n : ℕ} (D : Set (EuclideanSpace ℝ (Fin n))) : ℝ :=
   (noiseLaw n).real Dᶜ
 
@@ -108,7 +108,7 @@ theorem missProbMatrix_def {n : ℕ} (D : Set (EuclideanSpace ℝ (Fin n)))
     missProbMatrix D M = (altLaw M).real D := by rfl
 
 /-- Worst-case second-kind error probability `β(D, ℳ) = sup_{M ∈ ℳ} Q_M(D)`
-(`\eqref{defbeta2}`). -/
+(Eq. (5)). -/
 def missProb {n : ℕ} (D : Set (EuclideanSpace ℝ (Fin n)))
     (ℳ : Set (Matrix (Fin n) (Fin n) ℝ)) : ℝ :=
   sSup { missProbMatrix D M | M ∈ ℳ }
@@ -117,7 +117,7 @@ theorem missProb_def {n : ℕ} (D : Set (EuclideanSpace ℝ (Fin n)))
     (ℳ : Set (Matrix (Fin n) (Fin n) ℝ)) :
     missProb D ℳ = sSup { missProbMatrix D M | M ∈ ℳ } := by rfl
 
-/-- Minimax second-kind error probability `β(α, ℳ)` (`\eqref{defbeta3a}`). -/
+/-- Minimax second-kind error probability `β(α, ℳ)` (Eq. (6)). -/
 def minimaxMissProb {n : ℕ} (α : ℝ) (ℳ : Set (Matrix (Fin n) (Fin n) ℝ)) : ℝ :=
   sInf { missProb D ℳ | (D : Set (EuclideanSpace ℝ (Fin n))) (_ : MeasurableSet D)
     (_ : falseAlarmProb D ≤ α) }
@@ -214,7 +214,7 @@ theorem simpleMissProb_le_minimaxMissProb {n : ℕ} {α : ℝ} (hα : 0 ≤ α)
   · rintro _ ⟨D, hDm, hDα, rfl⟩
     exact (simpleMissProb_le_missProbMatrix hDm hDα).trans (missProbMatrix_le_missProb hM)
 
-/-- Minimax inequality `\eqref{ineq1}` / `\eqref{ineq1a}`:
+/-- Minimax inequality Eq. (7) / Eq. (8):
 `sup_{M ∈ ℳ} β(α, M) ≤ β(α, ℳ)`. -/
 theorem sup_simpleMissProb_le_minimaxMissProb {n : ℕ} {α : ℝ} (hα : 0 ≤ α)
     {ℳ : Set (Matrix (Fin n) (Fin n) ℝ)} (hℳ : ℳ.Nonempty) :
@@ -226,7 +226,7 @@ theorem sup_simpleMissProb_le_minimaxMissProb {n : ℕ} {α : ℝ} (hα : 0 ≤ 
 /-! ### 2. Log-likelihood ratios, LRT acceptance regions, and KL divergence -/
 
 /-- Log-likelihood ratio `ln(p_{V_n}(y) / p_{M_n}(y))` for zero-mean Gaussian densities
-(`\eqref{deGaus2}`). -/
+(Eq. (11)). -/
 def llrPair {n : ℕ} (V M : Matrix (Fin n) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin n)) : ℝ :=
   2⁻¹ * (Real.log (M.det / V.det) + ⟪y, (M⁻¹ - V⁻¹).toEuclideanLin y⟫)
@@ -235,8 +235,8 @@ theorem llrPair_def {n : ℕ} (V M : Matrix (Fin n) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin n)) :
     llrPair V M y = 2⁻¹ * (Real.log (M.det / V.det) + ⟪y, (M⁻¹ - V⁻¹).toEuclideanLin y⟫) := by rfl
 
-/-- Log-likelihood ratio `f_{M_n}(y) = ln(p_{I_n}(y) / p_{M_n}(y))` (`\eqref{deGaus3}`,
-`\eqref{LLR1}`). -/
+/-- Log-likelihood ratio `f_{M_n}(y) = ln(p_{I_n}(y) / p_{M_n}(y))` (Eq. (12),
+Eq. (13)). -/
 def llrFun {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) (y : EuclideanSpace ℝ (Fin n)) : ℝ :=
   2⁻¹ * (Real.log M.det + ⟪y, (M⁻¹ - 1).toEuclideanLin y⟫)
 
@@ -299,7 +299,7 @@ theorem pdfRatio_eq_exp_llrPair {n : ℕ} {V M : Matrix (Fin n) (Fin n) ℝ}
   have he2 : Real.exp (-⟪y, M⁻¹.toEuclideanLin y⟫ / 2) ≠ 0 := (Real.exp_pos _).ne'
   field_simp [hc, hVpow_ne, hMpow_ne, he1, he2]
 
-/-- LRT decision region `{y | γ ≤ f_M(y)}` in favor of `H_0` (`\eqref{DLR}`). -/
+/-- LRT decision region `{y | γ ≤ f_M(y)}` in favor of `H_0` (Eq. (14)). -/
 def acceptRegion {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) (γ : ℝ) :
     Set (EuclideanSpace ℝ (Fin n)) :=
   { y | γ ≤ llrFun M y }
@@ -311,7 +311,7 @@ theorem measurableSet_acceptRegion {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) (�
     MeasurableSet (acceptRegion M γ) :=
   (measurable_llrFun M) measurableSet_Ici
 
-/-- Scalar Gaussian KL kernel `g(x) = ln x + x⁻¹ - 1` (`\eqref{Stein2}`). -/
+/-- Scalar Gaussian KL kernel `g(x) = ln x + x⁻¹ - 1` (Eq. (19)). -/
 def klScalarDiv (x : ℝ) : ℝ := Real.log x + x⁻¹ - 1
 
 theorem klScalarDiv_def (x : ℝ) : klScalarDiv x = Real.log x + x⁻¹ - 1 := by rfl
@@ -333,7 +333,7 @@ theorem klScalarDiv_eq_zero_iff {x : ℝ} (hx : 0 < x) : klScalarDiv x = 0 ↔ x
     linarith [klScalarDiv_def x]
   · rintro rfl; exact klScalarDiv_one
 
-/-- Real-valued KL divergence `D(I_n || M_n) = D(P_{I_n} || Q_{M_n})` (`\eqref{Stein0}`). -/
+/-- Real-valued KL divergence `D(I_n || M_n) = D(P_{I_n} || Q_{M_n})` (Eq. (17)). -/
 def klDivOne {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) : ℝ :=
   (klDiv (noiseLaw n) (altLaw M)).toReal
 
@@ -343,7 +343,7 @@ theorem klDivOne_def {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) :
 theorem klDivOne_nonneg {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) : 0 ≤ klDivOne M :=
   ENNReal.toReal_nonneg
 
-/-- Closed-form KL divergence between `N(0, V)` and `N(0, M)` (`\eqref{Stein1}`). -/
+/-- Closed-form KL divergence between `N(0, V)` and `N(0, M)` (Eq. (18)). -/
 theorem toReal_klDiv_altLaw_eq {n : ℕ} {V M : Matrix (Fin n) (Fin n) ℝ}
     (hV : V.PosDef) (hM : M.PosDef) :
     (klDiv (altLaw V) (altLaw M)).toReal =
@@ -353,7 +353,7 @@ theorem toReal_klDiv_altLaw_eq {n : ℕ} {V M : Matrix (Fin n) (Fin n) ℝ}
   simp only [Fintype.card_fin]
   ring
 
-/-- Closed-form KL divergence `D(I_n || M_n)` (`\eqref{Stein1}` at `V = I_n`). -/
+/-- Closed-form KL divergence `D(I_n || M_n)` (Eq. (18) at `V = I_n`). -/
 theorem klDivOne_eq_closed_form {n : ℕ} {M : Matrix (Fin n) (Fin n) ℝ} (hM : M.PosDef) :
     klDivOne M = 2⁻¹ * (Real.log M.det + M⁻¹.trace - (n : ℝ)) := by
   rw [klDivOne_def, noiseLaw_def, ← altLaw_def,
@@ -396,7 +396,7 @@ private lemma trace_inv_eq_sum_inv_eigenvalues {n : ℕ} {M : Matrix (Fin n) (Fi
   rw [hMinv_eq, Matrix.trace_mul_comm, ← Matrix.mul_assoc, hU_mul', Matrix.one_mul,
     Matrix.trace_diagonal]
 
-/-- Eigenvalue sum formula for `D(I_n || M_n)` (`\eqref{Stein2}`). -/
+/-- Eigenvalue sum formula for `D(I_n || M_n)` (Eq. (19)). -/
 theorem klDivOne_eq_sum_eigenvalues {n : ℕ} {M : Matrix (Fin n) (Fin n) ℝ} (hM : M.PosDef) :
     klDivOne M = 2⁻¹ * ∑ i : Fin n, klScalarDiv (hM.1.eigenvalues i) := by
   have hdet : M.det = ∏ i : Fin n, hM.1.eigenvalues i := hM.1.det_eq_prod_eigenvalues
@@ -408,7 +408,8 @@ theorem klDivOne_eq_sum_eigenvalues {n : ℕ} {M : Matrix (Fin n) (Fin n) ℝ} (
 
 /-! ### 3. Minimax classes, Assumptions I--VI, and compatibility functionals -/
 
-/-- Asymptotic minimax rate equivalence for model (1) (`\eqref{aseq1}`, `\eqref{DEfM}`):
+/-- Asymptotic minimax rate equivalence for model (1) (Eqs. (9)–(10), Definition 1 at
+`main.tex:181-187, 215-225` for a fixed false-alarm level `0 < α < 1`):
 `M_n ∈ ℳ_n`, every matrix in `ℳ_n` is positive definite, and
 `lim n⁻¹ ln β(α, ℳ_n) = lim n⁻¹ ln β(α, M_n)`. -/
 def MinimaxRateClass (α : ℝ) (M : ∀ n, Matrix (Fin n) (Fin n) ℝ)
@@ -429,8 +430,9 @@ theorem minimaxRateClass_def (α : ℝ) (M : ∀ n, Matrix (Fin n) (Fin n) ℝ)
         Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ * Real.log (minimaxMissProb α (ℳ n))) atTop (𝓝 d) :=
   Iff.rfl
 
-/-- LRT rate preservation (`\eqref{aseq1a}`, Definition 2): a sequence of level-`α` decision regions
-`D_n` satisfies `lim n⁻¹ ln β(D_n, ℳ_n) = lim n⁻¹ ln β(α, M_n)`. -/
+/-- LRT rate preservation (Eq. (16), Definition 2 at `main.tex:308-320` for a fixed false-alarm
+level `0 < α < 1`): a sequence of level-`α` decision regions `D_n` satisfies
+`lim n⁻¹ ln β(D_n, ℳ_n) = lim n⁻¹ ln β(α, M_n)` (equivalent to `≤` since `M_n ∈ ℳ_n`). -/
 def LRTRateClass (α : ℝ) (M : ∀ n, Matrix (Fin n) (Fin n) ℝ)
     (ℳ : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ))
     (D : ∀ n, Set (EuclideanSpace ℝ (Fin n))) : Prop :=
@@ -465,39 +467,42 @@ theorem eigInvSubOnePowerSum_eq {p : ℝ} {n : ℕ} {M : Matrix (Fin n) (Fin n) 
   classical
   simp [eigInvSubOnePowerSum, hM]
 
-/-- Assumption I (`\eqref{assump0}`): positive definite matrices in `ℳ_n` whose normalized KL sums
-`n⁻¹ ∑ (ln λ_i + λ_i⁻¹ - 1) = n⁻¹ · 2 D(I_n || M_n)` converge uniformly to `L > 0`. -/
-def AssumptionI (ℳ : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)) (L : ℝ) : Prop :=
-  0 < L ∧
-  (∀ n, ∀ M ∈ ℳ n, M.PosDef) ∧
-  ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ∀ M ∈ ℳ n, |(n : ℝ)⁻¹ * (2 * klDivOne M) - L| < ε
+/-- Assumption I (Eq. (21) at `main.tex:406-416`): for a family `{M_n(θ)}_{θ ∈ Θ}` of
+positive-definite covariance matrix sequences, there exist matrix-dependent positive limits
+`L θ > 0` such that `n⁻¹ ∑ (ln λ_i(M_n(θ)) + λ_i(M_n(θ))⁻¹ - 1) = n⁻¹ · 2 D(I_n || M_n(θ))`
+converges uniformly in `θ : Θ` to `L θ`. -/
+def AssumptionI {Θ : Type*} (M : Θ → ∀ n, Matrix (Fin n) (Fin n) ℝ) (L : Θ → ℝ) : Prop :=
+  (∀ θ, 0 < L θ) ∧
+  (∀ θ n, (M θ n).PosDef) ∧
+  ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ∀ θ : Θ, |(n : ℝ)⁻¹ * (2 * klDivOne (M θ n)) - L θ| < ε
 
-theorem assumptionI_iff (ℳ : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)) (L : ℝ) :
-    AssumptionI ℳ L ↔
-      0 < L ∧
-      (∀ n, ∀ M ∈ ℳ n, M.PosDef) ∧
-      ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ∀ M ∈ ℳ n, ∀ (hM : M.PosDef),
-        |(n : ℝ)⁻¹ * ∑ i : Fin n, klScalarDiv (hM.1.eigenvalues i) - L| < ε := by
+theorem assumptionI_iff {Θ : Type*} (M : Θ → ∀ n, Matrix (Fin n) (Fin n) ℝ) (L : Θ → ℝ) :
+    AssumptionI M L ↔
+      (∀ θ, 0 < L θ) ∧
+      (∀ θ n, (M θ n).PosDef) ∧
+      ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ∀ θ : Θ, ∀ (hM : (M θ n).PosDef),
+        |(n : ℝ)⁻¹ * ∑ i : Fin n, klScalarDiv (hM.1.eigenvalues i) - L θ| < ε := by
   constructor
   · rintro ⟨hL, hpos, hunif⟩
     refine ⟨hL, hpos, fun ε hε ↦ ?_⟩
     obtain ⟨N, hN⟩ := hunif ε hε
-    refine ⟨N, fun n hn M hMmem hM ↦ ?_⟩
-    have hkl : 2 * klDivOne M = ∑ i : Fin n, klScalarDiv (hM.1.eigenvalues i) := by
+    refine ⟨N, fun n hn θ hM ↦ ?_⟩
+    have hkl : 2 * klDivOne (M θ n) = ∑ i : Fin n, klScalarDiv (hM.1.eigenvalues i) := by
       rw [klDivOne_eq_sum_eigenvalues hM]; ring
     rw [← hkl]
-    exact hN n hn M hMmem
+    exact hN n hn θ
   · rintro ⟨hL, hpos, hunif⟩
     refine ⟨hL, hpos, fun ε hε ↦ ?_⟩
     obtain ⟨N, hN⟩ := hunif ε hε
-    refine ⟨N, fun n hn M hMmem ↦ ?_⟩
-    have hM := hpos n M hMmem
-    have hkl : 2 * klDivOne M = ∑ i : Fin n, klScalarDiv (hM.1.eigenvalues i) := by
+    refine ⟨N, fun n hn θ ↦ ?_⟩
+    have hM := hpos θ n
+    have hkl : 2 * klDivOne (M θ n) = ∑ i : Fin n, klScalarDiv (hM.1.eigenvalues i) := by
       rw [klDivOne_eq_sum_eigenvalues hM]; ring
     rw [hkl]
-    exact hN n hn M hMmem hM
+    exact hN n hn θ hM
 
-/-- Assumption II (`\eqref{assump3}`): uniform `(1 + δ)`-moment bound on `|λ_i(M)⁻¹ - 1|`. -/
+/-- Assumption II (Eq. (22) at `main.tex:418-425`): uniform `(1 + δ)`-moment bound on
+`|λ_i(M)⁻¹ - 1|`. -/
 def AssumptionII (ℳ : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)) : Prop :=
   ∃ δ > 0, ∃ C ≥ 0, ∃ N : ℕ, ∀ n ≥ N, ∀ M ∈ ℳ n,
     (n : ℝ)⁻¹ * eigInvSubOnePowerSum (1 + δ) M ≤ C
@@ -507,16 +512,18 @@ theorem assumptionII_def (ℳ : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)) :
       ∃ δ > 0, ∃ C ≥ 0, ∃ N : ℕ, ∀ n ≥ N, ∀ M ∈ ℳ n,
         (n : ℝ)⁻¹ * eigInvSubOnePowerSum (1 + δ) M ≤ C := Iff.rfl
 
-/-- Assumption III (`\eqref{assump0a}`): Model (2) analog of Assumption I on `I_n + S_n`. -/
-def AssumptionIII (𝒮 : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)) (L : ℝ) : Prop :=
-  (∀ n, ∀ S ∈ 𝒮 n, S.PosDef) ∧
-  AssumptionI (fun n ↦ { 1 + S | S ∈ 𝒮 n }) L
+/-- Assumption III (Eq. (84) at `main.tex:1280-1289`): Model (2) analog of Assumption I on
+`I_n + S_n(θ)` with matrix-dependent positive limits `L θ > 0`. -/
+def AssumptionIII {Θ : Type*} (S : Θ → ∀ n, Matrix (Fin n) (Fin n) ℝ) (L : Θ → ℝ) : Prop :=
+  (∀ θ n, (S θ n).PosDef) ∧
+  AssumptionI (fun θ n ↦ 1 + S θ n) L
 
-theorem assumptionIII_def (𝒮 : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)) (L : ℝ) :
-    AssumptionIII 𝒮 L ↔
-      (∀ n, ∀ S ∈ 𝒮 n, S.PosDef) ∧ AssumptionI (fun n ↦ { 1 + S | S ∈ 𝒮 n }) L := Iff.rfl
+theorem assumptionIII_def {Θ : Type*} (S : Θ → ∀ n, Matrix (Fin n) (Fin n) ℝ) (L : Θ → ℝ) :
+    AssumptionIII S L ↔
+      (∀ θ n, (S θ n).PosDef) ∧ AssumptionI (fun θ n ↦ 1 + S θ n) L := Iff.rfl
 
-/-- Assumption IV (`\eqref{assump3a}`): Model (2) analog of Assumption II on `I_n + S_n`. -/
+/-- Assumption IV (Eq. (85) at `main.tex:1291-1299`): Model (2) analog of Assumption II on
+`I_n + S_n`. -/
 def AssumptionIV (𝒮 : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)) : Prop :=
   (∀ n, ∀ S ∈ 𝒮 n, S.PosDef) ∧
   AssumptionII (fun n ↦ { 1 + S | S ∈ 𝒮 n })
@@ -525,23 +532,25 @@ theorem assumptionIV_def (𝒮 : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)) :
     AssumptionIV 𝒮 ↔
       (∀ n, ∀ S ∈ 𝒮 n, S.PosDef) ∧ AssumptionII (fun n ↦ { 1 + S | S ∈ 𝒮 n }) := Iff.rfl
 
-/-- Assumption V (`\eqref{assump4}`): Stationary spectral analog of Assumption I. -/
-def AssumptionV (𝒦 : ℕ → Set (ℝ → ℝ)) (L : ℝ) : Prop :=
-  0 < L ∧
-  (∀ n : ℕ, ∀ f ∈ 𝒦 n,
-    IntegrableOn (fun ω ↦ klScalarDiv (f ω + 1)) (Set.Icc (-Real.pi) Real.pi) volume) ∧
-  ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ∀ f ∈ 𝒦 n,
-    |(∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f ω + 1)) - L| < ε
+/-- Assumption V (Eq. (93) at `main.tex:1417-1426`): stationary spectral analog of Assumption I
+for a family of power spectral density sequences `{f_n(θ)}_{θ ∈ Θ}` with density-dependent
+positive limits `L θ > 0` (omitting the `(2π)⁻¹` normalization of Assumption III). -/
+def AssumptionV {Θ : Type*} (f : Θ → ℕ → ℝ → ℝ) (L : Θ → ℝ) : Prop :=
+  (∀ θ, 0 < L θ) ∧
+  (∀ θ n,
+    IntegrableOn (fun ω ↦ klScalarDiv (f θ n ω + 1)) (Set.Icc (-Real.pi) Real.pi) volume) ∧
+  ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ∀ θ : Θ,
+    |(∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f θ n ω + 1)) - L θ| < ε
 
-theorem assumptionV_def (𝒦 : ℕ → Set (ℝ → ℝ)) (L : ℝ) :
-    AssumptionV 𝒦 L ↔
-      0 < L ∧
-      (∀ n : ℕ, ∀ f ∈ 𝒦 n,
-        IntegrableOn (fun ω ↦ klScalarDiv (f ω + 1)) (Set.Icc (-Real.pi) Real.pi) volume) ∧
-      ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ∀ f ∈ 𝒦 n,
-        |(∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f ω + 1)) - L| < ε := Iff.rfl
+theorem assumptionV_def {Θ : Type*} (f : Θ → ℕ → ℝ → ℝ) (L : Θ → ℝ) :
+    AssumptionV f L ↔
+      (∀ θ, 0 < L θ) ∧
+      (∀ θ n,
+        IntegrableOn (fun ω ↦ klScalarDiv (f θ n ω + 1)) (Set.Icc (-Real.pi) Real.pi) volume) ∧
+      ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ∀ θ : Θ,
+        |(∫ ω in Set.Icc (-Real.pi) Real.pi, klScalarDiv (f θ n ω + 1)) - L θ| < ε := Iff.rfl
 
-/-- Assumption VI (`\eqref{assump4a}`): Stationary spectral analog of Assumption II. -/
+/-- Assumption VI (Eq. (94)): Stationary spectral analog of Assumption II. -/
 def AssumptionVI (𝒦 : ℕ → Set (ℝ → ℝ)) : Prop :=
   ∃ δ > (0 : ℝ), ∃ C ≥ 0, ∃ N : ℕ, ∀ n ≥ N, ∀ f ∈ 𝒦 n,
     IntegrableOn (fun ω ↦ |f ω / (f ω + 1)| ^ (1 + δ)) (Set.Icc (-Real.pi) Real.pi) volume ∧
@@ -553,14 +562,14 @@ theorem assumptionVI_def (𝒦 : ℕ → Set (ℝ → ℝ)) :
         IntegrableOn (fun ω ↦ |f ω / (f ω + 1)| ^ (1 + δ)) (Set.Icc (-Real.pi) Real.pi) volume ∧
         (∫ ω in Set.Icc (-Real.pi) Real.pi, |f ω / (f ω + 1)| ^ (1 + δ)) ≤ C := Iff.rfl
 
-/-- Compatibility functional `f(M_n, V_n)` for model (1) (`\eqref{Theor1a}`). -/
+/-- Compatibility functional `f(M_n, V_n)` for model (1) (Eq. (23)). -/
 def fFactor {n : ℕ} (M V : Matrix (Fin n) (Fin n) ℝ) : ℝ :=
   M.det ^ (1 / 2 : ℝ) / (1 + V * (1 - M⁻¹)).det ^ (1 / 2 : ℝ)
 
 theorem fFactor_def {n : ℕ} (M V : Matrix (Fin n) (Fin n) ℝ) :
     fFactor M V = M.det ^ (1 / 2 : ℝ) / (1 + V * (1 - M⁻¹)).det ^ (1 / 2 : ℝ) := by rfl
 
-/-- Algebraic identity `\eqref{Theor1ab}`:
+/-- Algebraic identity Eq. (24):
 `I_n + V_n (I_n - M_n⁻¹) = M_n + (V_n - M_n)(I_n - M_n⁻¹)`. -/
 theorem one_add_mul_one_sub_inv_eq {n : ℕ} {M V : Matrix (Fin n) (Fin n) ℝ} (hM : M.PosDef) :
     1 + V * (1 - M⁻¹) = M + (V - M) * (1 - M⁻¹) := by
@@ -635,7 +644,7 @@ private lemma orthogonalGroup_isUnit {n : ℕ} {Q : Matrix (Fin n) (Fin n) ℝ}
       _ = 1 := by rw [orthogonalGroup_mul_transpose hQ, Matrix.det_one]
   exact isUnit_iff_ne_zero.mpr (fun h0 ↦ by simp [h0] at hdet_sq)
 
-/-- Simultaneous diagonalization formula `\eqref{deffVM}` for `fFactor M V` given an orthogonal
+/-- Simultaneous diagonalization formula Eq. (27) for `fFactor M V` given an orthogonal
 basis diagonalizing both `M` and `V`. -/
 theorem fFactor_of_orthogonal_diag {n : ℕ} {M V : Matrix (Fin n) (Fin n) ℝ}
     (hM : M.PosDef) (hV : V.PosDef) {Q : Matrix (Fin n) (Fin n) ℝ}
@@ -742,8 +751,8 @@ theorem fFactor_of_orthogonal_diag {n : ℕ} {M V : Matrix (Fin n) (Fin n) ℝ}
     rw [Real.div_rpow hni.le hl.le, div_div_eq_mul_div,
       ← Real.rpow_add hl, show (1 / 2 : ℝ) + 1 / 2 = 1 by norm_num, Real.rpow_one]
 
-/-- Commuting compatibility formula (`\eqref{deffVM}`): when `M` and `V` commute, there exists
-a shared orthogonal eigenbasis with eigenvalues `lam`, `nu` satisfying `\eqref{deffVM}`. -/
+/-- Commuting compatibility formula (Eq. (27)): when `M` and `V` commute, there exists
+a shared orthogonal eigenbasis with eigenvalues `lam`, `nu` satisfying Eq. (27). -/
 theorem exists_fFactor_comm_eq {n : ℕ} {M V : Matrix (Fin n) (Fin n) ℝ}
     (hM : M.PosDef) (hV : V.PosDef) (hcomm : Commute M V) :
     ∃ (lam nu : Fin n → ℝ),
@@ -761,7 +770,7 @@ theorem exists_fFactor_comm_eq {n : ℕ} {M V : Matrix (Fin n) (Fin n) ℝ}
   obtain ⟨h1, h2⟩ := fFactor_of_orthogonal_diag hM hV hQ hQM hQV
   exact ⟨lam, nu, hlam, hnu, h1, h2⟩
 
-/-- Compatibility functional `t(S_n, V_n)` for model (2) (`\eqref{Theor121}`). -/
+/-- Compatibility functional `t(S_n, V_n)` for model (2) (Eq. (86)). -/
 def tFactor {n : ℕ} (S V : Matrix (Fin n) (Fin n) ℝ) : ℝ :=
   (1 + S + (V - S) * S * (1 + S)⁻¹).det / (1 + S).det
 
@@ -793,7 +802,7 @@ theorem tFactor_eq_fFactor_inv_sq {n : ℕ} {S V : Matrix (Fin n) (Fin n) ℝ}
     ← Real.rpow_natCast _ 2, ← Real.rpow_mul hS1.det_pos.le]
   norm_num
 
-/-- Simultaneous diagonalization formula `\eqref{Theor122}` for `tFactor S V`. -/
+/-- Simultaneous diagonalization formula Eq. (89) for `tFactor S V`. -/
 theorem tFactor_of_orthogonal_diag {n : ℕ} {S V : Matrix (Fin n) (Fin n) ℝ}
     (hS1 : (1 + S).PosDef) (hV1 : (1 + V).PosDef) {Q : Matrix (Fin n) (Fin n) ℝ}
     (hQ : Q ∈ Matrix.orthogonalGroup (Fin n) ℝ) {mu nu : Fin n → ℝ}
@@ -825,7 +834,7 @@ theorem tFactor_of_orthogonal_diag {n : ℕ} {S V : Matrix (Fin n) (Fin n) ℝ}
   field_simp [hmu1.ne']
   ring
 
-/-- Stationary spectral functional `f(S_n, K_n)` (`\eqref{stoch3b}`). -/
+/-- Stationary spectral functional `f(S_n, K_n)` (Eq. (96)). -/
 def stationaryFFactor (fS fK : ℝ → ℝ) : ℝ :=
   ∫ ω in Set.Icc (-Real.pi) Real.pi,
     Real.log (1 + fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2)
@@ -835,9 +844,9 @@ theorem stationaryFFactor_def (fS fK : ℝ → ℝ) :
       ∫ ω in Set.Icc (-Real.pi) Real.pi,
         Real.log (1 + fS ω * (fK ω - fS ω) / (1 + fS ω) ^ 2) := by rfl
 
-/-! ### 4. Quadratic-form exponential expectations (`\eqref{Stein3b31h}`--`\eqref{Stein3b31m}`) -/
+/-! ### 4. Quadratic-form exponential expectations (Eq. (73)--Eq. (77)) -/
 
-/-- Exact Gaussian quadratic-form MGF (`\eqref{Stein3b31h}`):
+/-- Exact Gaussian quadratic-form MGF (Eq. (73)):
 if `I_n + A_n > 0` for symmetric `A_n`, then
 `E_{I_n}[exp(-(x, A_n x)/2)] = |I_n + A_n|^{-1/2}`. -/
 theorem integral_exp_neg_half_inner_noiseLaw {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ}
@@ -864,7 +873,7 @@ theorem integral_exp_neg_half_inner_noiseLaw {n : ℕ} {A : Matrix (Fin n) (Fin 
     rw [hmat]
   rw [hlhs, hmgf, hrhs]
 
-/-- Divergence of quadratic-form exponential expectation (`\eqref{Stein3b31t}`):
+/-- Divergence of quadratic-form exponential expectation (Eq. (74)):
 if `I_n + A_n` is not positive definite, `exp(-(x, A_n x)/2)` is not integrable under `P_{I_n}`. -/
 theorem not_integrable_exp_neg_half_inner_noiseLaw {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ}
     (hA : A.IsHermitian) (hnot : ¬ (1 + A).PosDef) :
@@ -885,7 +894,7 @@ theorem not_integrable_exp_neg_half_inner_noiseLaw {n : ℕ} {A : Matrix (Fin n)
     simpa [CFC.sqrt_one, smul_neg, sub_neg_eq_add] using hmem
   exact hnot hpos
 
-/-- Exact likelihood-ratio expectation identity (`\eqref{Stein3b31k}`):
+/-- Exact likelihood-ratio expectation identity (Eq. (75)):
 when `M, V, I_n + V⁻¹ - M⁻¹` are positive definite, `E_{I_n}[p_V / p_M] = f(M, V)`. -/
 theorem integral_pdfRatio_noiseLaw_eq_fFactor {n : ℕ} {M V : Matrix (Fin n) (Fin n) ℝ}
     (hM : M.PosDef) (hV : V.PosDef) (hcompat : (1 + V⁻¹ - M⁻¹).PosDef) :
@@ -921,7 +930,7 @@ theorem integral_pdfRatio_noiseLaw_eq_fFactor {n : ℕ} {M V : Matrix (Fin n) (F
     (Real.rpow_pos_of_pos h1A.det_pos _).ne']
 
 /-- Non-integrability of `p_V / p_M` under `P_{I_n}` when `I_n + V⁻¹ - M⁻¹` fails to be
-positive definite (`\eqref{Stein3b31m}`). -/
+positive definite (Eq. (77)). -/
 theorem not_integrable_pdfRatio_noiseLaw_of_not_posDef {n : ℕ} {M V : Matrix (Fin n) (Fin n) ℝ}
     (hM : M.PosDef) (hV : V.PosDef) (hnot : ¬ (1 + V⁻¹ - M⁻¹).PosDef) :
     ¬ Integrable (fun y : EuclideanSpace ℝ (Fin n) ↦

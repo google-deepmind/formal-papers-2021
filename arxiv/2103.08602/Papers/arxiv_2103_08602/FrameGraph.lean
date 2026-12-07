@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Albert T. Schmitz, Nicolas P. D. Sawaya,
 Sonika Johri, and A.Y. Matsuura, "Graph Optimization Perspective for Low-Depth Trotter-Suzuki
-Decomposition", arXiv:2103.08602 (v1), https://arxiv.org/abs/2103.08602.
+Decomposition", arXiv:2103.08602 (v2), https://arxiv.org/abs/2103.08602.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -44,7 +44,7 @@ for all $N \in \mathbb{N}$, and that Proposition 1, item 4 holds unconditionally
 
 ## Source correspondence
 
-- `circsynth_paper.tex` (`arXiv:2103.08602v1`):
+- `circsynth_paper.tex` (`arXiv:2103.08602v2`):
   - Section 3.2, line 262: `closure_pfgGenerators_eq_top`
   - Section 3.3, line 308: `PfgGate`, `applyGateList`, `pauliFrameGraph`, `walkOfGateList`,
     `exists_gateList_of_walk`, `gateListSymplecticAut`, `gateListSymplecticAut_path_independent`,

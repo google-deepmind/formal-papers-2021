@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ege Coban, Ilmar Gahramanov, Dilara Kosva,
    "Variational symmetries of Lagrangian systems with higher-order derivatives",
-   arXiv:2112.13440 (v1), https://arxiv.org/abs/2112.13440, DOI:
+   arXiv:2112.13440 (v2), https://arxiv.org/abs/2112.13440, DOI:
    https://doi.org/10.1140/epjp/s13360-023-04241-5. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -37,7 +37,7 @@ Rund–Trautman conserved charge `conservedCharge2` (`G = 0`), plus a joint non-
 
 ## Source correspondence
 
-Read against `varsym.tex` (`arXiv:2112.13440v1`,
+Read against `varsym.tex` (`arXiv:2112.13440v2`,
 `varsym.tex:243-250`): conjugate momentum under extended point transformations, `(245)-(247)`.
 
 ## Formalization Notes

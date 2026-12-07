@@ -23,7 +23,7 @@ import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 # Cliques in GIRGs: Total Clique Asymptotics, Moment Optimality & Typical Cliques
 (`arxiv-2106.01875`)
 
-This module formalizes the main asymptotic and structural theorems of `arXiv:2106.01875v2`
+This module formalizes the main asymptotic and structural theorems of `arXiv:2106.01875v3`
 (*Cliques in geometric inhomogeneous random graphs*, R. Michielan, C. Stegehuis) under standard
 Lean axioms:
 
@@ -50,7 +50,7 @@ Lean axioms:
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2106.01875v2`):
+`main.tex` (`arXiv:2106.01875v3`):
 - `` (``, ``),
   Sections 4.1–4.2 and Section 2.3 ($\Theta_{\mathbb{P}}$): `thm_totalcliques_ng`,
   `thm_totalcliques_g`, `thm_totalcliques_ng_isThetaInProb`, `thm_totalcliques_g_isThetaInProb`.

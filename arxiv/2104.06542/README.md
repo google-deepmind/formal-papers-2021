@@ -1,14 +1,16 @@
 # Cameron--Storvick Theorem Associated with Gaussian Paths on Function Space
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Jae Gil Choi, *Cameron--Storvick theorem associated with Gaussian paths
-on function space* (`arXiv:2104.06542v1`, `main.tex`).
+on function space* (`arXiv:2104.06542v2`, `main.tex`).
 
 ## Source & Attribution
 
 - **Title**: *Cameron-Storvick theorem associated with Gaussian paths on function space*
 - **Author(s)**: Jae Gil Choi
 - **Copyright**: Copyright © 2021 Jae Gil Choi (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.06542 (`arXiv:2104.06542v1`, 2021-04-13); arXiv math.PR (2021)
+- **Source**: https://arxiv.org/abs/2104.06542 (`arXiv:2104.06542v2`, 2021-04-13); arXiv math.PR (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -16,7 +18,7 @@ on function space* (`arXiv:2104.06542v1`, `main.tex`).
 ## Scope
 
 All definitions, intermediate constructions, theorems, corollaries, remarks, and monomial
-evaluations of `arXiv:2104.06542v1` (`main.tex`, Sections 1–5,
+evaluations of `arXiv:2104.06542v2` (`main.tex`, Sections 1–5,
 lines 1–1353) are formalized and proved in Lean 4 **under standard Lean axioms**
 (`propext`, `Classical.choice`, `Quot.sound`), with no `sorry`s or custom axioms.
 
@@ -70,7 +72,7 @@ Umbrella entry point: `Papers.arxiv_2104_06542` (namespace `Papers.arxiv_2104_06
 
 This document records two mathematical statement discrepancies identified while formalizing
 Jae Gil Choi, *Cameron--Storvick theorem associated with Gaussian paths on function space*
-(`arXiv:2104.06542v1`, `main.tex`) in Lean 4 under standard
+(`arXiv:2104.06542v2`, `main.tex`) in Lean 4 under standard
 Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Each entry cites the exact compiled
 source location, summarizes the missing hypothesis under the paper's standing assumptions,
 describes the formalized repair, and points to a compiling counterexample verified in Lean 4.

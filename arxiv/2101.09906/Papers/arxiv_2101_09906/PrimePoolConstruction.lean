@@ -11,8 +11,8 @@ module
 -/
 
 public import Papers.arxiv_2101_09906.ShiftedPrimes
-public import Papers.arxiv_2101_09906.CutoffAndSieve
 
+import Papers.arxiv_2101_09906.CutoffAndSieve
 import PaperLib.NumberTheory.CarmichaelNumber.ExceptionalModuliPillar
 
 /-!
@@ -781,7 +781,7 @@ $$|\mathcal{P}| \ge \frac{(3/2)^{\omega(L)}}{12 (\omega(L) + 1) \varphi(M) \log 
 theorem exists_pomerance_primePool {M a : ℕ} (hM : 2 ≤ M) (haM : a.Coprime M)
     {B ε : ℝ} (hB_pos : 0 < B) (hB_lt : B < 5 / 12) (hε_pos : 0 < ε)
     (hε_bt : 864 * ε ≤ 1 - B) (hε_half : ε < 1 / 4) :
-    ∃ y₁ : ℝ, Real.exp 4 ≤ y₁ ∧ ∀ y : ℝ, y₁ ≤ y →
+    ∃ y₁ : ℝ, Real.exp 4 ≤ y₁ ∧ (∀ y : ℝ, y₁ ≤ y →
       let x := pomeranceScaleX M B y
       ((1 - ε) / ((auxModulus M).totient : ℝ)) * y * (Real.log y) ^ 2 ≤
         Real.log ((∏ q ∈ shiftedPrimesQ0 M y, q : ℕ) : ℝ) ∧
@@ -810,7 +810,7 @@ theorem exists_pomerance_primePool {M a : ℕ} (hM : 2 ≤ M) (haM : a.Coprime M
               (calP.card : ℝ) ∧
           ((1 - 2 * ε) / (B * ((auxModulus M).totient : ℝ))) * y * (Real.log y) ^ 2 ≤
             Real.log Z ∧
-          Z ≤ x ^ (1 + ε) := by
+          Z ≤ x ^ (1 + ε)) := by
   obtain ⟨D, x₁, hx₁_exp2, hAGP⟩ := Nat.exists_agp_gluedQuadraticResidue_primes hB_pos hB_lt
   obtain ⟨y₀, hy₀_exp4, hy₀_bd⟩ := exists_shiftedPrimesQ0_and_pruned_bounds hM D hε_pos
     (by linarith only [hε_half])

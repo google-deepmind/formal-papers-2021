@@ -20,24 +20,24 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # Randomized Weighted and Non-Randomized Greedy Kaczmarz Algorithms
 
-This module formalizes Section 2 (``) and Appendix A (``) of
+This module formalizes Section 2 and Appendix A of
 Jürgen Groß, *A Note On The Randomized Kaczmarz Method With A Partially Weighted Selection Step*
 (`arXiv:2105.14583`):
 
 1. **Discrete conditional expectation on `PMF` (`pmfExpectation`, `uniformFinPMF`)**: expectation
    `∑ i, (μ i).toReal * f i` over a finite `PMF`, uniform distribution on `Fin m`, linearity,
    point-mass evaluation, and the discrete maximum upper bound (`pmfExpectation_le_of_forall_le`).
-2. **Algorithm 1 (``): Randomized Weighted Kaczmarz (`weightedKaczmarzProb`,
+2. **Algorithm 1: Randomized Weighted Kaczmarz (`weightedKaczmarzProb`,
    `alg1IteratePMF`)**: row selection probabilities `p_k(i) = |r_k(i)|^p / ∑_j |r_k(j)|^p`
    (`(E4)`) and multi-step `PMF` evolution.
-3. **Algorithm 2 (``): Non-Randomized Greedy Kaczmarz (`IsMaxResidualIndex`,
+3. **Algorithm 2: Non-Randomized Greedy Kaczmarz (`IsMaxResidualIndex`,
    `greedyKaczmarzSelect`, `greedyKaczmarzProb`, `alg2Iterate`)**: greedy selection of a row
    maximizing `|r_k(j)|`, its Dirac probability representation `PMF.pure`, and deterministic
    iterate sequence.
 4. **Main Proposition (`proposition_alg2_le_alg1`) & Remarks (`greedy_next_error_sq_le_any_prob`,
    `alg2_contraction_of_alg1_contraction`, `weightedKaczmarz_next_error_sq_le_classicalRK`,
    `alg2_next_error_sq_le_classicalRK`, `counterexample_weightedKaczmarz_neg_exp`)**: proves
-   every identity in Appendix A (``), establishes
+   every identity in Appendix A, establishes
    `𝔼_{Alg2} ‖x_{k+1} - x‖_2^2 ≤ 𝔼_{Alg1} ‖x_{k+1} - x‖_2^2` as well as dominance over any
    row-selection distribution (`Remark`, Appendix A), proves Algorithm 1 outperforms classical
    randomized Kaczmarz for `0 ≤ p` (with a `2 × 2` counterexample at `p = -1`), and deduces
@@ -58,31 +58,31 @@ Jürgen Groß, *A Note On The Randomized Kaczmarz Method With A Partially Weight
 ## Source correspondence
 
 - `Kaczmarz.tex` (`arXiv:2105.14583`):
-  - Section 2 (``), `(E4)` & Algorithm 1 (``):
+  - Section 2, `(E4)` & Algorithm 1:
     `weightedKaczmarzProb`, `weightedKaczmarzProb_apply_of_sum_ne_zero`,
     `weightedKaczmarzProb_apply_of_ne`, `alg1IteratePMF`.
-  - Section 2 (``), Algorithm 2 (``): `IsMaxResidualIndex`,
+  - Section 2, Algorithm 2: `IsMaxResidualIndex`,
     `greedyKaczmarzSelect`, `isMaxResidualIndex_greedyKaczmarzSelect`, `greedyKaczmarzProb`,
     `alg2Iterate`.
-  - Section 2 (``), Proposition: `proposition_alg2_le_alg1`.
-  - Section 2 (``), Remark on convergence rate (with Steinerberger's theorem):
+  - Section 2, Proposition: `proposition_alg2_le_alg1`.
+  - Section 2, Remark on convergence rate (with Steinerberger's theorem):
     `alg2_contraction_of_alg1_contraction`, `weightedKaczmarz_next_error_sq_le_classicalRK`,
     `alg2_next_error_sq_le_classicalRK`, `counterexample_weightedKaczmarz_neg_exp`.
-  - Appendix A (``), conditional expectation identities & Remark:
+  - Appendix A, conditional expectation identities & Remark:
     `pmfExpectation`, `pmfExpectation_le_of_forall_le`,
     `condExp_inner_sq_le_of_isMaxResidualIndex`, `condExp_next_error_sq_eq`,
     `greedy_next_error_sq_le_any_prob`.
 
 ## Formalization Notes
 
-- Section 2 (``), text following Algorithm 1 (``): the claim that
+- Section 2, text following Algorithm 1: the claim that
   Algorithm 1 is at least as efficient as classical randomized Kaczmarz *"irrespective of the choice
   of p"* fails for negative exponents (`p < 0`); `weightedKaczmarz_next_error_sq_le_classicalRK`
   requires `0 ≤ p`, and `counterexample_weightedKaczmarz_neg_exp` gives an explicit `2 × 2`
   counterexample at `p = -1`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_14583
 
@@ -91,7 +91,7 @@ open scoped InnerProductSpace ENNReal
 section DiscreteExpectation
 
 /-- Uniform probability mass function on a nonempty finite type `α`. -/
-noncomputable def uniformFinPMF (α : Type*) [Fintype α] [Nonempty α] : PMF α :=
+@[expose] noncomputable def uniformFinPMF (α : Type*) [Fintype α] [Nonempty α] : PMF α :=
   PMF.ofFintype (fun _ : α ↦ ((Fintype.card α : ℝ≥0∞))⁻¹) (by
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
       ENNReal.mul_inv_cancel (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)
@@ -107,7 +107,7 @@ variable {α : Type*} [Fintype α]
 
 /-- Discrete expectation `𝔼_μ[f] = ∑ i, (μ i).toReal * f i` of a real-valued function `f` under a
 finite probability mass function `μ : PMF α`. -/
-noncomputable def pmfExpectation (μ : PMF α) (f : α → ℝ) : ℝ :=
+@[expose] noncomputable def pmfExpectation (μ : PMF α) (f : α → ℝ) : ℝ :=
   ∑ i : α, (μ i).toReal * f i
 
 /-- Definitional formula for `pmfExpectation`. -/
@@ -172,7 +172,7 @@ variable {𝕜 : Type*} [RCLike 𝕜] {m n : ℕ}
 /-- Row-selection probability distribution `p_k(i) = |r_k(i)|^p / ∑_{j=1}^m |r_k(j)|^p` for
 Algorithm 1 whenever the denominator is nonzero (and when `p < 0`, restricted mathematically to
 nonvanishing weights), defaulting to uniform selection on `Fin m` when the denominator vanishes. -/
-noncomputable def weightedKaczmarzProb [Nonempty (Fin m)]
+@[expose] noncomputable def weightedKaczmarzProb [Nonempty (Fin m)]
     (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜)
     (x_k : EuclideanSpace 𝕜 (Fin n)) (p : ℝ) : PMF (Fin m) :=
   let w : Fin m → ℝ := fun i ↦ ‖residualEntry A b x_k i‖ ^ p
@@ -224,7 +224,7 @@ theorem weightedKaczmarzProb_apply_of_ne [Nonempty (Fin m)]
   exact weightedKaczmarzProb_apply_of_sum_ne_zero A b x_k p hZ_pos.ne' i
 
 /-- Multi-step `PMF` evolution of Algorithm 1 starting from `x₀`. -/
-noncomputable def alg1IteratePMF [Nonempty (Fin m)]
+@[expose] noncomputable def alg1IteratePMF [Nonempty (Fin m)]
     (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜) (p : ℝ)
     (x₀ : EuclideanSpace 𝕜 (Fin n)) : ℕ → PMF (EuclideanSpace 𝕜 (Fin n))
   | 0 => PMF.pure x₀
@@ -251,7 +251,7 @@ theorem alg1IteratePMF_succ [Nonempty (Fin m)]
 
 /-- Predicate stating that row `i_star` achieves the maximum residual magnitude
 `‖r_k(j)‖ ≤ ‖r_k(i_star)‖` across all `j ∈ Fin m`. -/
-def IsMaxResidualIndex (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜)
+@[expose] def IsMaxResidualIndex (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜)
     (x_k : EuclideanSpace 𝕜 (Fin n)) (i_star : Fin m) : Prop :=
   ∀ j : Fin m, ‖residualEntry A b x_k j‖ ≤ ‖residualEntry A b x_k i_star‖
 
@@ -263,7 +263,7 @@ theorem isMaxResidualIndex_iff (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 
   Iff.rfl
 
 /-- Canonical greedy row selection `i_star = argmax_j |r_k(j)|` in Algorithm 2. -/
-noncomputable def greedyKaczmarzSelect [Nonempty (Fin m)]
+@[expose] noncomputable def greedyKaczmarzSelect [Nonempty (Fin m)]
     (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜)
     (x_k : EuclideanSpace 𝕜 (Fin n)) : Fin m :=
   (Finset.exists_max_image Finset.univ
@@ -281,7 +281,7 @@ theorem isMaxResidualIndex_greedyKaczmarzSelect [Nonempty (Fin m)]
 
 /-- Point-mass (probability-one) distribution representing the deterministic row selection of
 Algorithm 2. -/
-noncomputable def greedyKaczmarzProb [Nonempty (Fin m)]
+@[expose] noncomputable def greedyKaczmarzProb [Nonempty (Fin m)]
     (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜)
     (x_k : EuclideanSpace 𝕜 (Fin n)) : PMF (Fin m) :=
   PMF.pure (greedyKaczmarzSelect A b x_k)
@@ -294,7 +294,7 @@ theorem greedyKaczmarzProb_def [Nonempty (Fin m)]
   rfl
 
 /-- Deterministic iterate sequence of Algorithm 2 starting from `x₀`. -/
-noncomputable def alg2Iterate [Nonempty (Fin m)]
+@[expose] noncomputable def alg2Iterate [Nonempty (Fin m)]
     (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜)
     (x₀ : EuclideanSpace 𝕜 (Fin n)) : ℕ → EuclideanSpace 𝕜 (Fin n)
   | 0 => x₀

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Akrout, Volodymyr Shyianov, Faouzi
    Bellili, Amine Mezghani, Robert W. Heath, "Achievable Rate of Near-Field Communications Based
-   on Physically Consistent Models", arXiv:2111.08928 (v1), https://arxiv.org/abs/2111.08928.
+   on Physically Consistent Models", arXiv:2111.08928 (v2), https://arxiv.org/abs/2111.08928.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Topology.Order.IntermediateValue
 # SISO Channel Power, Effective Noise PSD, and Water-Filling Power Allocation
 
 This module formalizes Section V of *Achievable Rate of Near-Field Communications Based on
-Physically Consistent Models* (`arXiv:2111.08928v1`) under standard Lean axioms.
+Physically Consistent Models* (`arXiv:2111.08928v2`) under standard Lean axioms.
 
 We formalize the finite-dimensional joint cumulative distribution function of the transmit voltage
 process, the per-frequency transmit power constraint and its achievable-rate upper bound, the
@@ -114,7 +114,7 @@ and dominance over uniform passband power allocation.
 ## Formalization Notes
 
 * In Section V.B, Eq. (28) (``, line 664 of
-  `arXiv:2111.08928v1`), the water-filling transmit PSD is printed with an extra prefactor
+  `arXiv:2111.08928v2`), the water-filling transmit PSD is printed with an extra prefactor
   $P_{\max}$ as $P_{\mathrm{t}}^{\star}(f) = P_{\max} \max(0, 1/\gamma_0 - 1/\gamma(f))$.
   Substituting this literal expression into the achievable rate objective of Eq. (27) gives
   $\log_2(1 + P_{\max}(1/\gamma_0 - 1/\gamma(f))\gamma(f))$ on the active band, which coincides
@@ -123,7 +123,7 @@ and dominance over uniform passband power allocation.
   literal expression `waterFillingPSDLiteral`, prove Eq. (29) for `waterFillingPSD`, and prove
   the concrete counterexample `waterFillingPSDLiteral_rate_integrand_ne_of_P_max_ne_one` for
   $P_{\max} = 2$.
-* In Section V.B, Eq. (30) (lines 678–680 of `arXiv:2111.08928v1`), the water-filling power
+* In Section V.B, Eq. (30) (lines 678–680 of `arXiv:2111.08928v2`), the water-filling power
   constraint omits the positive-part truncation $\max(0, \cdot)$ (or active-support restriction
   $\{f : \gamma(f) \ge \gamma_0\}$) in the second integral $\int_0^\infty (1/\gamma_0 -
   1/\gamma(f))\,\mathrm{d}f$. We prove that the equality holds when $\gamma(f) \ge \gamma_0$ on

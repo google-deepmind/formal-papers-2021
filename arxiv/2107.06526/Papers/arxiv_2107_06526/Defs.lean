@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joachim Paulusch, Sebastian Schlütter,
-   "Taylor Expansion of homogeneous functions", arXiv:2107.06526 (v1),
+   "Taylor Expansion of homogeneous functions", arXiv:2107.06526 (v4),
    https://arxiv.org/abs/2107.06526. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 # Higher-Order Differentials, Taylor Polynomials, and Positive Homogeneity
 
 This module defines the basic objects used in Joachim Paulusch and Sebastian Schlütter,
-"Taylor Expansion of homogeneous functions" (`arXiv:2107.06526v1`):
+"Taylor Expansion of homogeneous functions" (`arXiv:2107.06526v4`):
 
 * `Papers.arxiv_2107_06526.directionalDiff`: the `m`-th directional differential
   `d^m f(x; t) = D^m f(x)(t, ..., t)`, together with its coordinate expansion in the standard
@@ -48,7 +48,7 @@ This module defines the basic objects used in Joachim Paulusch and Sebastian Sch
 
 ## Source correspondence
 
-* `main.tex` (arXiv:2107.06526v1), displays (1)–(2) and Footnote 1.
+* `main.tex` (arXiv:2107.06526v4), displays (1)–(2) and Footnote 1.
 -/
 
 public section

@@ -1,5 +1,7 @@
 # Generating solutions of a linear equation and structure of elements of the Zelisko group
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of V. A. Bovdi and V. P. Shchedryk, *Generating solutions of a linear equation and structure of elements of the Zelisko group* (`arXiv:2104.11439v1`).
 
 ## Source & Attribution

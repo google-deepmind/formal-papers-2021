@@ -18,7 +18,7 @@ import PaperLib.LinearAlgebra.Matrix.Metzler
 /-!
 # Exponential-Time Persistence Lower Bound for Hypergraph SIS Epidemics
 
-Formalizes Section 8.2 Theorem 8.5 (`\label{thm: non-zero steady-state}`) from Higham and
+Formalizes Section 8.2 Theorem 8.5 (`main.tex`, lines 1346–1354) from Higham and
 de Kergorlay (`arXiv:2103.07319v1`) under standard Lean axioms.
 
 ## Formalization Notes
@@ -390,7 +390,10 @@ private lemma sum_susceptible_infectionRate_ge {V : Type*} [Fintype V] [Decidabl
       boundaryInfectionRate H id Sᶜ := by
     have hle := csInf_le (cheegerFunctional_bddBelow H m (fun _ hx ↦ hx))
       ⟨Sᶜ, by omega, by omega, rfl⟩
-    change cheegerConstant H m ≤ boundaryInfectionRate H id Sᶜ / (Sᶜ.card : ℝ) at hle
+    change sInf {r : ℝ | ∃ S : Finset V, 1 ≤ S.card ∧ S.card ≤ m ∧
+      r = boundaryInfectionRate H id S / (S.card : ℝ)} ≤
+      boundaryInfectionRate H id Sᶜ / (Sᶜ.card : ℝ) at hle
+    rw [← cheegerFunctional_def, ← cheegerConstant_def] at hle
     have hcard_pos : (0 : ℝ) < (Sᶜ.card : ℝ) := by exact_mod_cast (by omega : 0 < Sᶜ.card)
     rwa [le_div_iff₀ hcard_pos, mul_comm, hSc_card] at hle
   calc (infectedCount x : ℝ) * γ
@@ -500,6 +503,7 @@ private lemma exp_smul_birthDeathGenerator_le_sisGenerator {V : Type*} [Fintype 
   have hcheeger_nn : 0 ≤ cheegerConstant H m := by
     obtain ⟨S, hS⟩ := Finset.exists_subset_card_eq (s := (univ : Finset V)) (n := 1)
       (by rw [card_univ]; omega)
+    rw [cheegerConstant_def, cheegerFunctional_def]
     exact le_csInf ⟨_, S, by omega, by omega, rfl⟩ (by
       rintro r ⟨T, -, -, rfl⟩
       exact div_nonneg (boundaryInfectionRate_nonneg H (fun _ h ↦ h) T) (Nat.cast_nonneg _))

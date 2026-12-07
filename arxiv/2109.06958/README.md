@@ -1,5 +1,7 @@
 # Probabilistic Analysis of Euclidean Capacitated Vehicle Routing
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Claire Mathieu and Hang Zhou, *"Probabilistic Analysis of Euclidean Capacitated Vehicle Routing"* (`arXiv:2109.06958`, DOI `10.4230/LIPIcs.ISAAC.2021.43`).
 
 Every compiled definition, lemma, fact, theorem, and generalization in `main.tex` — including the Beardwood–Halton–Hammersley strong law for 2D Euclidean TSP, the strict universal bounds $0.62866 < \beta < 0.92117$ (Steinerberger's lower bound and Beardwood–Halton–Hammersley's strip upper bound), Penrose's weak law for nearest-neighbor functionals, Bompadre–Dror–Orlin's multi-depot lemmas, the $0.915 + \alpha$ upper bound (single- and multi-depot), and the $1 + c_0$ lower bound against ITP — is formalized and proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero sorries and zero megatheorem axioms.
@@ -9,7 +11,7 @@ Every compiled definition, lemma, fact, theorem, and generalization in `main.tex
 - **Title**: *Probabilistic Analysis of Euclidean Capacitated Vehicle Routing*
 - **Author(s)**: Claire Mathieu, Hang Zhou
 - **Copyright**: \Copyright{Claire Mathieu and Hang Zhou}
-- **Source**: https://arxiv.org/abs/2109.06958 (`arXiv:2109.06958`); DOI: https://doi.org/10.4230/LIPIcs.ISAAC.2021.43
+- **Source**: https://arxiv.org/abs/2109.06958 (`arXiv:2109.06958v1`); DOI: https://doi.org/10.4230/LIPIcs.ISAAC.2021.43
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

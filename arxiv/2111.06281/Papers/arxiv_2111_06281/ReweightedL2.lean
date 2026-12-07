@@ -65,7 +65,7 @@ numerical schemes* (`arXiv:2111.06281`, `Arxiv2.tex`, lines 621–692).
 ## Source correspondence
 
 Corresponds to Section 4 (`\label{it_T}`, lines 621–692) of
-`Arxiv2.tex` (`arXiv:2111.06281v2`).
+`Arxiv2.tex` (`arXiv:2111.06281v1`).
 
 ## Formalization Notes
 

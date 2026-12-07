@@ -18,8 +18,8 @@ import Mathlib.Probability.Independence.Integration
 
 This module proves the necessity direction `(ii) → (iii)` (via symmetrization, Lévy's maximal
 inequality, the characteristic-function cosine bound `cos u ≤ 1 - 2 u^2 / π^2`, and truncation
-mean/variance splitting) and concludes the full equivalence `(ii) ↔ (iii)` of Theorem 2.4
-(``) of Yaskov (*Electron. Commun. Probab.* **28**, 2023, `arXiv:2111.04296`).
+mean/variance splitting) and concludes the full equivalence `(ii) ↔ (iii)` of Theorem 2.4 of
+Yaskov (*Electron. Commun. Probab.* **28**, 2023, `arXiv:2111.04296`).
 
 ## Main declarations
 
@@ -30,7 +30,7 @@ mean/variance splitting) and concludes the full equivalence `(ii) ↔ (iii)` of 
 ## Source correspondence
 
 * `main.tex`:
-  * Theorem 2.4 (``, lines 151–159): equivalence between `(ii)` and `(iii)`.
+  * Theorem 2.4 (lines 151–159): equivalence between `(ii)` and `(iii)`.
   * Proof of Theorem 2.4 (lines 282–308): Kolmogorov–Rogozin `d^2 = o(n)` and degenerate WLLN
     characterization `(ii) ↔ (iii)`.
 
@@ -567,7 +567,7 @@ lemma iii_of_ii_and_d_sq_div_tendsto_zero
     nlinarith [show (0 : ℝ) ≤ (d n : ℝ) ^ 2 / (n : ℝ) by positivity]
   exact ⟨hiii1, hiii2⟩
 
-/-- Equivalence between `(ii)` and `(iii)` of Theorem 2.4 (``): for i.i.d. nonnegative
+/-- Equivalence between `(ii)` and `(iii)` of Theorem 2.4: for i.i.d. nonnegative
 nondegenerate unit-mean random variables `Z_k`, `d(n) (S_n / n - 1) → 0` in probability if and
 only if `d(n) 𝔼[Z 1_{d Z > n}] → 0` and `(d(n)^2 / n) 𝔼[Z^2 1_{d Z ≤ n}] → 0`. -/
 theorem theorem_2_4_ii_iff_iii

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hampus Engsner, "Least Squares Monte Carlo
-   applied to Dynamic Monetary Utility Functions", arXiv:2101.10947 (v1),
+   applied to Dynamic Monetary Utility Functions", arXiv:2101.10947 (v2),
    https://arxiv.org/abs/2101.10947. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -15,7 +15,7 @@ public import PaperLib.Probability.Decision.SpectralRiskMeasure
 public import Papers.arxiv_2101_10947.CostOfCapital
 
 /-!
-# Conditional Distributions and Conditional Quantiles (`arXiv:2101.10947v1`, Section 3)
+# Conditional Distributions and Conditional Quantiles (`arXiv:2101.10947v2`, Section 3)
 
 This module constructs regular conditional distributions (`condLaw`) and conditional quantile
 functions (`condQuantile`) given a sub-$\sigma$-algebra `mHt ≤ m0` via
@@ -42,9 +42,9 @@ excess-loss identities used by both Section 3.1 (spectral risk measures) and Sec
 
 ## Source correspondence
 
-- Section 3.1 (`\eqref{def:spec_risk_meas}`): Conditional quantile infrastructure for spectral
+- Section 3.1 (Eq. (20)): Conditional quantile infrastructure for spectral
   risk measures.
-- Section 3.2 (`\eqref{eq:VaR_phi_def}`): Conditional CDF and quantile infrastructure for
+- Section 3.2 (Eq. (21)): Conditional CDF and quantile infrastructure for
   $\mathrm{VaR}_{t,\alpha}(-Y) = F^{-1}_{t,Y}(1 - \alpha)$.
 -/
 
@@ -599,6 +599,104 @@ lemma dyadic_partial_subadditive (P : Measure Ω) [IsProbabilityMeasure P]
   simp only [Pi.add_apply] at h3
   dsimp [fXY, fX, fY] at h4'
   rw [h3, h1, h2] at h4'
+  linarith
+
+omit [@StandardBorelSpace Ω m0] [Nonempty Ω] in
+private lemma integrable_max_sub_zero_of_integrable_id (μ : Measure ℝ) [IsProbabilityMeasure μ]
+    (hμ : Integrable id μ) (r : ℝ) :
+    Integrable (fun x : ℝ ↦ max (r - x) 0) μ := by
+  have hcont : Continuous (fun x : ℝ ↦ max (r - x) 0) :=
+    (continuous_const.sub continuous_id).max continuous_const
+  refine ((integrable_const (|r|)).add hμ.norm).mono' hcont.aestronglyMeasurable ?_
+  filter_upwards with x
+  rw [Real.norm_eq_abs, abs_of_nonneg (le_max_right _ _)]
+  exact max_le ((le_abs_self _).trans (by simpa [Real.norm_eq_abs] using abs_sub r x))
+    (add_nonneg (abs_nonneg r) (norm_nonneg x))
+
+omit [@StandardBorelSpace Ω m0] [Nonempty Ω] in
+/-- Disintegration of $\mathbb{E}[(R - X)^+ \mid \mathcal{H}_t]$ against `condLaw P mHt X`
+whenever `R` is $\mathcal{H}_t$-measurable and integrable (`X ∈ L¹(ℙ)`). -/
+lemma condExp_max_sub_zero_ae_eq_integral_condLaw (P : Measure Ω) [IsProbabilityMeasure P]
+    {mHt : MeasurableSpace Ω} (hm : mHt ≤ m0) {X R : Ω → ℝ}
+    (hX : Integrable X P) (hR_meas : AEStronglyMeasurable[mHt] R P) (hR : Integrable R P) :
+    P[fun ω' ↦ max (R ω' - X ω') 0 | mHt] =ᵐ[P]
+      fun ω ↦ ∫ x, max (R ω - x) 0 ∂(condLaw P mHt X ω) := by
+  obtain ⟨R', hR'_sm, hRR'⟩ := hR_meas
+  obtain ⟨X', hX'_sm, hXX'⟩ := hX.aestronglyMeasurable
+  have hR'_int : Integrable R' P := hR.congr hRR'
+  have hX'_int : Integrable X' P := hX.congr hXX'
+  let f : Ω × ℝ → ℝ := fun p ↦ max (R' p.1 - p.2) 0
+  have hf_meas : @Measurable (Ω × ℝ) ℝ (@Prod.instMeasurableSpace Ω ℝ mHt Real.measurableSpace)
+      Real.measurableSpace f :=
+    ((hR'_sm.measurable.comp measurable_fst).sub measurable_snd).sup measurable_const
+  have hf_int : Integrable (fun ω ↦ f (ω, X' ω)) P := (hR'_int.sub hX'_int).pos_part
+  have hdis := condExp_prod_ae_eq_integral_condDistrib (μ := P) (mβ := mHt)
+    (id_measurable_of_le hm) hX'_sm.measurable.aemeasurable hf_meas.stronglyMeasurable hf_int
+  simp only [MeasurableSpace.comap_id, id_eq] at hdis
+  have hce_congr : P[fun ω' ↦ max (R ω' - X ω') 0 | mHt] =ᵐ[P] P[fun ω ↦ f (ω, X' ω) | mHt] := by
+    refine condExp_congr_ae ?_
+    filter_upwards [hRR', hXX'] with ω hRω hXω
+    dsimp [f]
+    rw [hRω, hXω]
+  have hlaw_eq : condLaw P mHt X = condLaw P mHt X' := condLaw_congr_ae P mHt hXX'
+  filter_upwards [hce_congr, hdis, hRR'] with ω hce hdis_ω hRω
+  rw [hce, hdis_ω, hlaw_eq]
+  simp only [condLaw, f, hRω]
+
+omit [@StandardBorelSpace Ω m0] [Nonempty Ω] in
+/-- **Lemma 9 (general $L^0(\mathcal{H}_t)$ form via `condLaw`)**:
+for any $X \in L^1(\mathbb{P})$, $\eta \ge 0$, and arbitrary random variables
+$R_1, R_2 : \Omega \to \mathbb{R}$ with $R_1 \le R_2$ a.s. (requiring no integrability on
+$R_1, R_2$),
+$$R_1 - \frac{1}{1+\eta}\int (R_1(\omega) - x)^+\,
+  \mathrm{d}\mathbb{P}(X \in \cdot \mid \mathcal{H}_t)(\omega)
+  \le R_2 - \frac{1}{1+\eta}\int (R_2(\omega) - x)^+\,
+  \mathrm{d}\mathbb{P}(X \in \cdot \mid \mathcal{H}_t)(\omega)
+  \quad \text{a.s.}$$ -/
+theorem monotone_costOfCapital_threshold_condLaw (P : Measure Ω) [IsProbabilityMeasure P]
+    {mHt : MeasurableSpace Ω} (hm : mHt ≤ m0) {X R1 R2 : Ω → ℝ}
+    (hX : Integrable X P) {η : ℝ} (hη : 0 ≤ η) (hle : R1 ≤ᵐ[P] R2) :
+    (fun ω ↦ R1 ω - (1 / (1 + η)) * ∫ x, max (R1 ω - x) 0 ∂(condLaw P mHt X ω)) ≤ᵐ[P]
+      (fun ω ↦ R2 ω - (1 / (1 + η)) * ∫ x, max (R2 ω - x) 0 ∂(condLaw P mHt X ω)) := by
+  filter_upwards [condLaw_integrable_id_ae P hm hX, hle] with ω hμ_id hω
+  let μ : Measure ℝ := condLaw P mHt X ω
+  have hint1 : Integrable (fun x ↦ max (R1 ω - x) 0) μ :=
+    integrable_max_sub_zero_of_integrable_id μ hμ_id (R1 ω)
+  have hint2 : Integrable (fun x ↦ max (R2 ω - x) 0) μ :=
+    integrable_max_sub_zero_of_integrable_id μ hμ_id (R2 ω)
+  have hdiff_nonneg : ∀ x : ℝ, 0 ≤ max (R2 ω - x) 0 - max (R1 ω - x) 0 := fun x ↦
+    sub_nonneg.mpr (max_le_max_right 0 (sub_le_sub_right hω x))
+  have hdiff_le : ∀ x : ℝ, max (R2 ω - x) 0 - max (R1 ω - x) 0 ≤ R2 ω - R1 ω := by
+    intro x
+    rcases le_or_gt (R2 ω) x with h2 | h2
+    · have h1 : R1 ω ≤ x := hω.trans h2
+      simp [max_eq_right (sub_nonpos.mpr h2), max_eq_right (sub_nonpos.mpr h1), sub_nonneg.mpr hω]
+    · rcases le_or_gt (R1 ω) x with h1 | h1
+      · simp [max_eq_left (sub_nonneg.mpr h2.le), max_eq_right (sub_nonpos.mpr h1)]
+        linarith
+      · simp [max_eq_left (sub_nonneg.mpr h2.le), max_eq_left (sub_nonneg.mpr h1.le)]
+  have hint_diff_nonneg : 0 ≤ (∫ x, max (R2 ω - x) 0 ∂μ) - ∫ x, max (R1 ω - x) 0 ∂μ := by
+    rw [← integral_sub hint2 hint1]
+    exact integral_nonneg hdiff_nonneg
+  have hint_diff_le : (∫ x, max (R2 ω - x) 0 ∂μ) - ∫ x, max (R1 ω - x) 0 ∂μ ≤ R2 ω - R1 ω := by
+    rw [← integral_sub hint2 hint1]
+    calc ∫ x, (max (R2 ω - x) 0 - max (R1 ω - x) 0) ∂μ
+        ≤ ∫ _ : ℝ, R2 ω - R1 ω ∂μ :=
+          integral_mono (hint2.sub hint1) (integrable_const _) hdiff_le
+      _ = R2 ω - R1 ω := by
+          rw [integral_const, smul_eq_mul, measureReal_def, measure_univ, ENNReal.toReal_one,
+            one_mul]
+  have hcoeff_le_one : 1 / (1 + η) ≤ 1 := by
+    rw [div_le_one (by linarith)]
+    linarith
+  have hscaled : (1 / (1 + η)) * ((∫ x, max (R2 ω - x) 0 ∂μ) - ∫ x, max (R1 ω - x) 0 ∂μ) ≤
+      R2 ω - R1 ω :=
+    calc (1 / (1 + η)) * ((∫ x, max (R2 ω - x) 0 ∂μ) - ∫ x, max (R1 ω - x) 0 ∂μ)
+        ≤ 1 * ((∫ x, max (R2 ω - x) 0 ∂μ) - ∫ x, max (R1 ω - x) 0 ∂μ) :=
+          mul_le_mul_of_nonneg_right hcoeff_le_one hint_diff_nonneg
+      _ = (∫ x, max (R2 ω - x) 0 ∂μ) - ∫ x, max (R1 ω - x) 0 ∂μ := one_mul _
+      _ ≤ R2 ω - R1 ω := hint_diff_le
+  dsimp [μ] at hscaled
   linarith
 
 end CondQuantiles

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Besik Dundua,
-   "PρLog: a system for rule-based programming", arXiv:2108.11699 (v1),
+   "PρLog: a system for rule-based programming", arXiv:2108.11699 (v2),
    https://arxiv.org/abs/2108.11699 (DOI: https://doi.org/10.35011/risc.21-16).
    Original paper copyright (c) 2021 Besik Dundua, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5
@@ -18,7 +18,7 @@ public import PaperLib.Logic.ProofTheory.Rewriting
 This module formalizes unit-interval fuzzy proximity relations, threshold $\lambda$-cut relations,
 Gödel (minimum) sequence proximity lifting, approximate duplicate merging (`merge_proximals` and
 `merge_all_proximals`), and the concrete Example 3 evaluations of Besik Dundua,
-*"PρLog: a system for rule-based programming"* (`arXiv:2108.11699v1`):
+*"PρLog: a system for rule-based programming"* (`arXiv:2108.11699v2`):
 
 1. **Fuzzy proximity relations and threshold cuts** (`IsProximityRel`, `crispProx`, `proxCut`,
    `listProx`, `IsMinTransitive`): reflexive, symmetric, degree-`1`-separating `[0, 1]`-valued
@@ -56,15 +56,15 @@ All declarations live in `namespace Papers.arxiv_2108_11699.RhoLog`:
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2108.11699v1`, `\section{Inference and
+- `main.tex` (`arXiv:2108.11699v2`, `\section{Inference and
   strategies}`, p. 4, l. 121): `IsProximityRel`, `crispProx`, `proxCut`,
   `mem_weakCut_uncurry_iff`, `IsProximityRel.proxCut_one_iff`, `listProx`,
   `IsProximityRel.listProx`, `IsMinTransitive`.
-- `main.tex` (`arXiv:2108.11699v1`, `\section{Examples}`, Example 3
+- `main.tex` (`arXiv:2108.11699v2`, `\section{Examples}`, Example 3
   *"Using proximity"*, p. 5, ll. 215–221): `MergeProxStep`, `isTerminating_mergeProxStep`,
   `isNormalForm_mergeProxStep_iff`, `dedupRight`, `IsProximityRel.isConfluent_mergeProxStep_one`,
   `MergeProxPath`, `mergeStepLeftmost`, `mergeAllLeftmost`, `mergeStepBorder`, `mergeAllBorder`.
-- `main.tex` (`arXiv:2108.11699v1`, `\section{Examples}`, Example 3
+- `main.tex` (`arXiv:2108.11699v2`, `\section{Examples}`, Example 3
   *"Using proximity"*, pp. 5–6, ll. 222–248): `ProxSym`, `exampleProxSym`,
   `isProximityRel_exampleProxSym`, `not_isMinTransitive_exampleProxSym`,
   `not_isConfluent_mergeProxStep_exampleProxSym_degHalf`,

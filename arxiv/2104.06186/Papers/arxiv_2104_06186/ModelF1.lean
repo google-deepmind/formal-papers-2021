@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Romain Raveaux, "On the unification of the
-   graph edit distance and graph matching problems", arXiv:2104.06186 (v1),
+   graph edit distance and graph matching problems", arXiv:2104.06186 (v2),
    https://arxiv.org/abs/2104.06186, DOI: https://doi.org/10.1016/j.patrec.2021.02.014. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -18,7 +18,7 @@ public import Papers.arxiv_2104_06186.GraphMatching
 # Integer Linear Programming Formulation F1 for Graph Edit Distance
 
 Formalization of Section 4 (Model `F1`, Eqs. `(4)`–`(8)`)
-of `arXiv:2104.06186v1`, establishing the binary integer linear programming formulation `F1` for
+of `arXiv:2104.06186v2`, establishing the binary integer linear programming formulation `F1` for
 the Graph Edit Distance (GED) problem and proving its exact equivalence (solution-set bijection and
 objective preservation) with complete graph edit paths.
 

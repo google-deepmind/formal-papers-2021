@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
 Title: L-DQN: An Asynchronous Limited-Memory Distributed Quasi-Newton Method
 Authors: Bugra Can, Saeed Soori, Maryam Mehri Dehnavi, Mert Gürbüzbalaban
-Source: arXiv:2108.09365 (arXiv:2108.09365v1), https://arxiv.org/abs/2108.09365
+Source: arXiv:2108.09365 (arXiv:2108.09365v2), https://arxiv.org/abs/2108.09365
 Copyright: Copyright (c) 2021 the author(s)
 License: Creative Commons Attribution 4.0 International (CC BY 4.0)
 License URL: https://creativecommons.org/licenses/by/4.0/
@@ -65,7 +65,7 @@ delays `delay` and penultimate double delays `doubleDelay`, and a non-degenerate
 
 ## Source correspondence
 
-Anchored to `arXiv:2108.09365v1`:
+Anchored to `arXiv:2108.09365v2`:
 
 * `LDQN.tex` (``): `IsSmoothStronglyConvex`,
   `hessianMatrix_mem_Icc_of_isSmoothStronglyConvex`,
@@ -83,7 +83,7 @@ Anchored to `arXiv:2108.09365v1`:
 
 ## Formalization Notes
 
-In `arXiv:2108.09365v1`:
+In `arXiv:2108.09365v2`:
 
 * `LDQN.tex:252` states Assumption `\ref{Assump 2}` only for `t > 0`, whereas Theorem
   `\ref{thm: L_DAveQN Convergence}` applies on `[E_1, E_2)` starting at `E_1 = 0`, so `t = 0` must

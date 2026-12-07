@@ -21,7 +21,7 @@ endpoint-path components, the exterior-major-vertex terminal-degree bound on non
 single-border Type C endpoint-path components, the union bound
 `|⋃_H S_H| ≤ lowerBoundL G + G.cyclomaticNumber`, and the global resolving-set size bound
 `|S| ≤ lowerBoundL G + 6 * G.cyclomaticNumber` from Section 3.3 of Bousquet, Deschamps, Parreau,
-and Pelayo (`arXiv:2111.07845v1`, `main.tex`), under standard Lean
+and Pelayo (`arXiv:2111.07845v2`, `main.tex`), under standard Lean
 axioms.
 
 ## Main declarations

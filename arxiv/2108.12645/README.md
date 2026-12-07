@@ -1,11 +1,13 @@
-# Knot Homologies and Generalized Quiver Partition Functions (`arXiv:2108.12645v1`)
+# Knot Homologies and Generalized Quiver Partition Functions (`arXiv:2108.12645v2`)
 
-Lean 4 formalization of Tobias Ekholm, Piotr Kucharski, and Pietro Longhi, *"Knot homologies and generalized quiver partition functions"*, `arXiv:2108.12645v1` (`hep-th`, `math.GT`, `math.SG`), inside `namespace Papers.arxiv_2108_12645`.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Tobias Ekholm, Piotr Kucharski, and Pietro Longhi, *"Knot homologies and generalized quiver partition functions"*, `arXiv:2108.12645v2` (`hep-th`, `math.GT`, `math.SG`), inside `namespace Papers.arxiv_2108_12645`.
 
 ## Scope
 
 - **Open Conjectures**: `Conjecture 3.6` (`GeneralizedKnotQuiverConjecture` in [`Defs.lean`](Papers/arxiv_2108_12645/Defs.lean), the generalized knots-quivers correspondence for symmetrically colored HOMFLY-PT superpolynomials over characteristic-zero fields) and `Conjecture 5.1` (`PrequiverConjecture` in [`RedundantPairs.lean`](Papers/arxiv_2108_12645/RedundantPairs.lean), existence and uniqueness up to $\mathfrak{sl}_1$-pair count and relabeling of preferred prequiver expansions for standard knot quivers) are open conjectures in the paper; they are formalized as `Prop` definitions and verified non-vacuously on the unknot (`generalizedKnotQuiverConjecture_unknot`, `prequiverConjecture_unknot_rat`). Likewise, as noted by the authors in Sections 6.2 and 6.3, the second-colored superpolynomial formulas $P_2(9_{42})$ (Section 6.2) and $P_2(10_{132})$ (Section 6.3) are literature inputs whose algebraic comparison against standard knots-quivers predictions (`pq942X2`, `pq10132X2`) is proved unconditionally for those polynomial expressions.
-- **Differential-geometric motivation**: Heuristic symplectic/M-theory motivation in Sections 2.1, 2.3, 3.3–3.4, and 3.6.1 (such as stretched SFT neck-stretching heuristics for embedded curves and M5-brane worldvolume spinor calibrations) is prose motivation rather than formal theorems in `arXiv:2108.12645v1`; every algebraic, combinatorial, formal-power-series, quantum-operator, chain-complex, and knot-invariant statement in the compiled `main.tex` is formalized.
+- **Differential-geometric motivation**: Heuristic symplectic/M-theory motivation in Sections 2.1, 2.3, 3.3–3.4, and 3.6.1 (such as stretched SFT neck-stretching heuristics for embedded curves and M5-brane worldvolume spinor calibrations) is prose motivation rather than formal theorems in `arXiv:2108.12645v2`; every algebraic, combinatorial, formal-power-series, quantum-operator, chain-complex, and knot-invariant statement in the compiled `main.tex` is formalized.
 
 ## Module Architecture
 
@@ -26,9 +28,9 @@ Lean 4 formalization of Tobias Ekholm, Piotr Kucharski, and Pietro Longhi, *"Kno
 
 - **Title**: *Knot homologies and generalized quiver partition functions*
 - **Authors**: Tobias Ekholm, Piotr Kucharski, and Pietro Longhi
-- **Source Version**: `arXiv:2108.12645v1` (`main.tex`)
+- **Source Version**: `arXiv:2108.12645v2` (`main.tex`)
 
-During formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), eleven discrepancies were identified in `arXiv:2108.12645v1`: ten are minor sign, exponent, conjugation-order, or index typos in intermediate or illustrative equations (Notes 1–7 and 9–11), while Note 8 documents a genuine mathematical counterexample to the claimed generalized filtered toric-brane recursion in Section 4.3.2 for quivers with multiplicity $\mu_i > 1$ (witnessed on `twiceAroundQuiver` at $\mu_0 = 2, q = 2$, where the valid annihilator is instead the node-wise quantum curve of Section 4.2). None of these affect the paper's core definitions (`Definition 3.5` / `GeneralizedQuiver`) or its other main algebraic identities (the refined and unrefined quantum $A$-polynomial annihilators, the $q$-multinomial theorem, prequiver expansion, or the `9_{42}` and `10_{132}` generalized-quiver obstructions) once stated in their intended forms. Each item below is accompanied by a machine-checked counterexample under all standing hypotheses in [`Errata.lean`](Papers/arxiv_2108_12645/Errata.lean) together with the corresponding amended or valid theorem.
+During formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), eleven discrepancies were identified in `arXiv:2108.12645v2`: ten are minor sign, exponent, conjugation-order, or index typos in intermediate or illustrative equations (Notes 1–7 and 9–11), while Note 8 documents a genuine mathematical counterexample to the claimed generalized filtered toric-brane recursion in Section 4.3.2 for quivers with multiplicity $\mu_i > 1$ (witnessed on `twiceAroundQuiver` at $\mu_0 = 2, q = 2$, where the valid annihilator is instead the node-wise quantum curve of Section 4.2). None of these affect the paper's core definitions (`Definition 3.5` / `GeneralizedQuiver`) or its other main algebraic identities (the refined and unrefined quantum $A$-polynomial annihilators, the $q$-multinomial theorem, prequiver expansion, or the `9_{42}` and `10_{132}` generalized-quiver obstructions) once stated in their intended forms. Each item below is accompanied by a machine-checked counterexample under all standing hypotheses in [`Errata.lean`](Papers/arxiv_2108_12645/Errata.lean) together with the corresponding amended or valid theorem.
 
 1. **Section 3.1.1, Eq. (3.2) (lines 527–534) — Sign of the M2–M5 skein difference**
    - **Printed statement**: $q^{2d}\xi - \xi = x^d / d$, followed by $\xi = \frac{x^d}{d(1 - q^{2d})}$.
@@ -90,7 +92,7 @@ During formalization under standard Lean axioms (`propext`, `Classical.choice`, 
 - **Title**: *Knot homologies and generalized quiver partition functions*
 - **Author(s)**: Tobias Ekholm, Piotr Kucharski, Pietro Longhi
 - **Copyright**: Copyright © 2021 Tobias Ekholm, Piotr Kucharski, Pietro Longhi (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.12645 (`arXiv:2108.12645v1`); arXiv hep-th (2021)
+- **Source**: https://arxiv.org/abs/2108.12645 (`arXiv:2108.12645v2`); arXiv hep-th (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -22,7 +22,7 @@ This module formalizes the prime spectrum `specCarrier`, the Zariski closed subs
 `closedSubsets`, and the Zariski topology `isZariskiOpen` on an explicit-carrier commutative ring
 `(R, add, mul, zero, one)` from Section 3 (*The Zariski Topology*) of Anthony Bordg, Lawrence
 Paulson, and Wenda Li, *Simple Type Theory is not too Simple: Grothendieck's Schemes without
-Dependent Types* (`arXiv:2104.09366v2`).
+Dependent Types* (`arXiv:2104.09366v3`).
 
 In addition to the ideal-vanishing identities for `{zero}`, `R`, binary ideal products
 `idealGenByProd`, and indexed ideal sums `idealSum` (yielding the single-complement

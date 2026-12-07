@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ilias Kotsireas, Christoph Koutschan,
-   "Legendre pairs of lengths $\ell \equiv 0$ (mod $3$)", arXiv:2101.03116v1,
+   "Legendre pairs of lengths $\ell \equiv 0$ (mod $3$)", arXiv:2101.03116v3,
    https://arxiv.org/abs/2101.03116, DOI: https://doi.org/10.1002/jcd.21806. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -67,7 +67,7 @@ and Hadamard matrices of order $260$, proved under standard Lean axioms:
 
 ## Source correspondence
 
-- `arXiv:2101.03116v1`, Section 4.2 (``, `main.tex:602-657`):
+- `arXiv:2101.03116v3`, Section 4.2 (``, `main.tex:602-657`):
   - Initial 5-pair cubic PSD spectrum at $\ell = 129, m = 43$ (`main.tex:605-609`):
     `cubicPsdSortedSpectrum_129` (imported from `CubicSpectrum`) and
     `cubicPsdSortedSpectrum_129_filter_orbitCompatible`.

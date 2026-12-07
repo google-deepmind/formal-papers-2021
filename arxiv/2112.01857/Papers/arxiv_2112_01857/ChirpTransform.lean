@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ziyu Chen, Hau-Tieng Wu, "Disentangling
    modes with crossover instantaneous frequencies by synchrosqueezed chirplet transforms, from
-   theory to application", arXiv:2112.01857 (v1), https://arxiv.org/abs/2112.01857, DOI:
+   theory to application", arXiv:2112.01857 (v2), https://arxiv.org/abs/2112.01857, DOI:
    https://doi.org/10.1016/j.acha.2022.08.004. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -28,7 +28,7 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Interval
 # Properties of the Chirp Transform
 
 This module formalizes the chirp transform and its basic harmonic analysis properties from
-Section 2.2 of Chen and Wu (`arXiv:2112.01857v1`).
+Section 2.2 of Chen and Wu (`arXiv:2112.01857v2`).
 
 ## Main declarations
 

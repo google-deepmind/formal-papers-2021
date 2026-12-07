@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jehanzeb Chaudhry, Don Estep, Trevor
    Giannini, Zachary Stevens, Simon Tavener, "Error estimation for the time to a threshold value
-   in evolutionary partial differential equations", arXiv:2111.09834,
+   in evolutionary partial differential equations", arXiv:2111.09834v3,
    https://arxiv.org/abs/2111.09834, DOI: https://doi.org/10.1007/s10543-023-00947-1. Original
    paper copyright (c) 2023 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -46,12 +46,12 @@ effectivity ratio $\rho_{\mathrm{eff}}$ from Chaudhry, Estep, Giannini, Stevens,
 ## Source correspondence
 
 * `PDE_NSQOI_BIT.tex`:
-  * Section 1, `\label{eq:QoI_time_to_event}` (lines 88–95):
+  * Section 1, Eq. (3) (lines 88–95):
     `crossingSet`, `thresholdTime`, domain-guarded infimum bounds, continuity attainment,
     IVT existence, and multi-event invariance `thresholdTime_eq_of_mem_Ico` (lines 92–93).
-  * Section 3, `\label{eq:G}` (lines 166–170): `linearQoI` and `linearQoI_eq_setIntegral`.
-  * Section 3, `\label{eq:effectivity}`
-    (lines 170–186): `qoiError`, `effectivityRatio`, `effectivityRatio_mul_qoiError`.
+  * Section 3, Eq. (9) (lines 166–170): `linearQoI` and `linearQoI_eq_setIntegral`.
+  * Section 3, Eq. (13) (lines 170–186): `qoiError`, `effectivityRatio`,
+    `effectivityRatio_mul_qoiError`.
 
 ## Formalization Notes
 

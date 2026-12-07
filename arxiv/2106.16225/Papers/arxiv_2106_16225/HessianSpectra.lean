@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sidak Pal Singh, Gregor Bachmann, Thomas
    Hofmann, "Analytic Insights into Structure and Rank of Neural Network Hessian Maps",
-   arXiv:2106.16225 (v1), https://arxiv.org/abs/2106.16225. Original paper copyright (c) 2021
+   arXiv:2106.16225 (v2), https://arxiv.org/abs/2106.16225. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -27,11 +27,11 @@ plateaus for linear and nonlinear networks with linear output layers, and the ex
 Schur-complement characteristic polynomial and signed singular-value plateaus of the
 $1$-hidden-layer functional Hessian from Section 1 (Fig. 2) and Appendix S8 of S. P. Singh,
 G. Bachmann, and T. Hofmann, *Analytic Insights into Structure and Rank of Neural Network Hessian
-Maps* (`arXiv:2106.16225v1`) under standard Lean axioms.
+Maps* (`arXiv:2106.16225v2`) under standard Lean axioms.
 
 ## Main declarations and source correspondence
 
-Corresponds to `{main,supplementary}.tex` (`arXiv:2106.16225v1`):
+Corresponds to `{main,supplementary}.tex` (`arXiv:2106.16225v2`):
 * **Spectral and characteristic-polynomial preliminaries**:
   `mem_spectrum_matrix_iff_isRoot_charpoly`, `mem_spectrum_matrix_iff_pos_rootMultiplicity`,
   `charpoly_dvd_of_mul_eq_mul_of_injective`.

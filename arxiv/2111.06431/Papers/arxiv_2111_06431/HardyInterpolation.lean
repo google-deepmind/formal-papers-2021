@@ -19,20 +19,20 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 /-!
 # Power-Weighted Hardy and Interval `H²` Interpolation Inequalities
 
-Formalization of Lemmas `\ref{PSBKV27}`, `\ref{PSBKV106}`, and `\ref{PSBKV112}` from Section 3
-(`\label{PLBKV}`) of Fathi Hassine, *Stabilization for Euler-Bernoulli beam equation with a local
+Formalization of Lemmas 3.2, 3.3, and 3.4 from Section 3
+of Fathi Hassine, *Stabilization for Euler-Bernoulli beam equation with a local
 degenerated Kelvin-Voigt damping* (`arXiv:2111.06431v1`,
 `Beam_KV.tex`).
 
 ## Main declarations
 
-* `Papers.«arxiv-2111.06431».weighted_hardy_power_Ioo` (`\label{PSBKV27}`, `\cite[Lemma 2.3]{LZ}`)
-  and `Papers.«arxiv-2111.06431».weighted_hardy_critical_Ioo` (`\label{PSBKV106}`,
-  `\cite[Lemma 3.3]{GLL}`): power-weighted Hardy inequalities on `(0, 1)`, including `α = 1`.
+* `Papers.«arxiv-2111.06431».weighted_hardy_power_Ioo` (`Lemma 3.2`)
+  and `Papers.«arxiv-2111.06431».weighted_hardy_critical_Ioo` (`Lemma 3.3`):
+  power-weighted Hardy inequalities on `(0, 1)`, including `α = 1`.
 * `Papers.«arxiv-2111.06431».h2_unit_interval_deriv_norm_le`,
   `Papers.«arxiv-2111.06431».h2_interval_deriv_norm_le`, and
   `Papers.«arxiv-2111.06431».h2_interval_deriv_norm_missing_parens_counterexample`
-  (`\label{PSBKV112}`): unit-interval and domain-scaled `H²(c, d; ℂ)` interpolation
+  (`Lemma 3.4`): unit-interval and domain-scaled `H²(c, d; ℂ)` interpolation
   inequalities (`K = 9`) and counterexample to the literal parenthesization in the source.
 
 ## Formalization notes
@@ -380,26 +380,12 @@ theorem h2_unit_interval_deriv_norm_le {g : ℝ → ℂ} (hg : IsInH2Interval 0 
   exact (Real.sqrt_le_sqrt hsq_bound).trans_eq (Real.sqrt_sq hB_nonneg)
 
 /-- Affine rescaling `t ↦ c + h * t` commutes with `deriv` unconditionally for `h ≠ 0`. -/
-private lemma deriv_comp_affine_eq {c h : ℝ} (hh : h ≠ 0) (f : ℝ → ℂ) (t : ℝ) :
+private lemma deriv_comp_affine_eq {c h : ℝ} (_hh : h ≠ 0) (f : ℝ → ℂ) (t : ℝ) :
     deriv (fun s ↦ f (c + h * s)) t = (h : ℂ) * deriv f (c + h * t) := by
-  have hlin : HasDerivAt (fun s : ℝ ↦ c + h * s) h t := by
-    simpa using ((hasDerivAt_id' t).const_mul h).const_add c
-  by_cases hdiff : DifferentiableAt ℝ f (c + h * t)
-  · have hc : HasDerivAt (fun s ↦ f (c + h * s)) ((h : ℝ) • deriv f (c + h * t)) t :=
-      HasDerivAt.scomp t hdiff.hasDerivAt hlin
-    rw [hc.deriv, Complex.real_smul]
-  · have hndiff : ¬ DifferentiableAt ℝ (fun s ↦ f (c + h * s)) t := fun hd ↦ by
-      have hinv : HasDerivAt (fun u : ℝ ↦ (u - c) / h) h⁻¹ (c + h * t) := by
-        simpa [div_eq_mul_inv] using ((hasDerivAt_id' (c + h * t)).sub_const c).div_const h
-      have hd' : DifferentiableAt ℝ (fun s ↦ f (c + h * s)) ((c + h * t - c) / h) := by
-        have heq_t : (c + h * t - c) / h = t := by field_simp [hh]; ring
-        rwa [heq_t]
-      have hcomp := hd'.comp (c + h * t) hinv.differentiableAt
-      have heq : ((fun s ↦ f (c + h * s)) ∘ fun u ↦ (u - c) / h) = f := by
-        ext u; simp [mul_div_cancel₀ _ hh]
-      rw [heq] at hcomp; exact hdiff hcomp
-    rw [deriv_zero_of_not_differentiableAt hndiff,
-      deriv_zero_of_not_differentiableAt hdiff, mul_zero]
+  have h1 : deriv (fun s ↦ (fun y ↦ f (c + y)) (h * s)) t =
+      h • deriv (fun y ↦ f (c + y)) (h * t) :=
+    deriv_comp_mul_left h (fun y ↦ f (c + y)) t
+  simpa only [deriv_comp_const_add, Complex.real_smul] using h1
 
 /-- Domain-scaled interval `H²(c, d; ℂ)` interpolation inequality: there exists `K > 0`
 (explicitly `K = 9`) such that for all `c d : ℝ` with `c < d` and all `f : ℝ → ℂ` with

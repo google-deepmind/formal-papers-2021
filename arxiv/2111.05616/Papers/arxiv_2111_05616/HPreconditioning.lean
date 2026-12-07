@@ -12,15 +12,15 @@ module
 -/
 
 public import PaperLib.NumericalAnalysis.LinearAlgebra.Krylov.WeightedGMRES
-public import Papers.arxiv_2111_05616.HSSIteration
 
+import Papers.arxiv_2111_05616.HSSIteration
 import TauCeti.Analysis.Matrix.Eigenvalues.OperatorNorm
 
 /-!
 # Left-Preconditioned `I + K` System, `H`-Adjoint, `H`-Normal(1), and `H`-Unitary Diagonalization
 
 Formalizes the left-preconditioned system $(I + K) x = \hat{b}$ ($K = H^{-1} S$,
-$\hat{b} = H^{-1} b$) in Section 5 of `arXiv:2111.05616v1`: equivalence with $(H + S) x = b$,
+$\hat{b} = H^{-1} b$) in Section 5 of `arXiv:2111.05616v3`: equivalence with $(H + S) x = b$,
 Krylov subspace coincidence $\mathcal{K}_k(H^{-1}(H + S), \hat{b}) =
 \mathcal{K}_k(I + K, \hat{b}) = \mathcal{K}_k(K, \hat{b})$, the $H$-adjoint
 $H^{-1} M^* H$, $H$-skew-adjointness $H^{-1} K^* H = -K$, `IsHNormalOne`, symmetric
@@ -43,8 +43,8 @@ $I + K$ over $\mathbb{C}$ with pure-imaginary spectrum, and `Fin 2` witnesses.
 
 ## Source correspondence
 
-- `GudLMS21_arxiv.tex`, Section `\label{sec:solvers}`,
-  lines 720--732 (`\label{eqn:IpKsystem}`, $H$-adjoint, $H$-normal(1)), 762, 825--833, and 865.
+- `glms.tex`, Section 5,
+  lines 701--712 (equation (5.1), $H$-adjoint, $H$-normal(1)), 743, 805, and 845.
 
 ## Formalization Notes
 

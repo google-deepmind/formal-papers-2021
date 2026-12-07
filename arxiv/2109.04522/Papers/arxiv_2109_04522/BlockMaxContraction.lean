@@ -61,7 +61,7 @@ block-maximum norm on arbitrary finite products of normed spaces.
 
 Formalizes Subsection 4.4 (``) and Appendix F
 (``–``)
-of arXiv:2109.04522v1:
+of arXiv:2109.04522v2:
 
 * Definition 4.23 (`‖·‖_{b,∞}^w` and pseudo-contractions): `blockMaxNorm`,
   `IsBlockMaxPseudoContraction`, `fixedPoint_unique_of_blockMaxPseudoContraction`,

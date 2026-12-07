@@ -15,9 +15,9 @@ public import Papers.arxiv_2106_03057.Prop4
 public import Papers.arxiv_2106_03057.Prop5
 public import Papers.arxiv_2106_03057.Prop6Bivar
 public import Papers.arxiv_2106_03057.Prop6
-public import Papers.arxiv_2106_03057.Main
 
 import PaperLib.NumberTheory.LSeries.RiemannHypothesis
+import Papers.arxiv_2106_03057.Main
 
 /-!
 # Binder-Free `RH`-Pillar Headline Forms (`Papers.arxiv_2106_03057.Unconditional`)

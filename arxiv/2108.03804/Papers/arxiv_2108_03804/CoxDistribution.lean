@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gourab Ghatak, "Binomial Line Processes:
-   Distance Distributions", arXiv:2108.03804 (v1), https://arxiv.org/abs/2108.03804. Original
+   Distance Distributions", arXiv:2108.03804 (v2), https://arxiv.org/abs/2108.03804. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -15,12 +15,12 @@ public import Papers.arxiv_2108_03804.CoxProcess
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
-# Binomial Line Cox Process Distance Distributions and Section III Notes (`arXiv:2108.03804v1`)
+# Binomial Line Cox Process Distance Distributions and Section III Notes (`arXiv:2108.03804v2`)
 
 Exact void probability, spherical contact distribution, and nearest-point distance cumulative
 distribution function (Theorem 2) for a Binomial Line Cox Process (BLCP), together with
 genuine-carrier counterexamples for the four statement discrepancies in Section III of
-`arXiv:2108.03804v1` under standard Lean axioms.
+`arXiv:2108.03804v2` under standard Lean axioms.
 
 ## Main declarations
 
@@ -41,7 +41,7 @@ genuine-carrier counterexamples for the four statement discrepancies in Section 
   `Papers.arxiv_2108_03804.printedBoundaryChordFactor`,
   `Papers.arxiv_2108_03804.printedBlcpCdf`,
   `Papers.arxiv_2108_03804.printedBlcpCdf_neg_example`: genuine-carrier counterexamples for the
-  discrepancies in Section III of `arXiv:2108.03804v1`.
+  discrepancies in Section III of `arXiv:2108.03804v2`.
 
 ## Source correspondence
 
@@ -50,7 +50,7 @@ genuine-carrier counterexamples for the four statement discrepancies in Section 
 
 ## Formalization notes
 
-In Section III of `arXiv:2108.03804v1`, (i) L417–418 write $\max(0, \min(R, r_k(\theta)))$ rather
+In Section III of `arXiv:2108.03804v2`, (i) L417–418 write $\max(0, \min(R, r_k(\theta)))$ rather
 than $\max(-R, \min(R, r_k(\theta)))$ on $[-R, R]$; (ii) L432, L466, and L469 write $\lambda_B$
 for the 1D Cox intensity $\lambda$; (iii) L468 omits the binomial coefficient $\binom{n_B - 1}{n}$
 when conditioning on the number $n$ of lines in the domain band, producing the geometric-series
@@ -206,7 +206,7 @@ theorem blcp_voidProb_testDisk_ennreal {Ω : Type*} [MeasurableSpace Ω] {P : Me
   simp_rw [hterm]
   rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← ENNReal.ofReal_pow hbase_nn]
 
-/-- **Theorem 2 (`arXiv:2108.03804v1`, Section III, real-valued void probability):** For any
+/-- **Theorem 2 (`arXiv:2108.03804v2`, Section III, real-valued void probability):** For any
 BLCP of $n_B$ lines on $\mathcal{D}_R$ ($R > 0$) with 1D intensity $\lambda \ge 0$, the void
 probability that no BLCP point lies in $\mathcal{B}((x_t, 0), t)$ ($t \ge 0$) equals
 $\left(\frac{\mathcal{T}(R, \lambda, x_t, t) + 2\pi R - \mathcal{A}_D(R, x_t, t)}{2\pi R}
@@ -223,7 +223,7 @@ theorem blcp_voidProb_testDisk {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω
   rw [← integral_cylinderDomain_exp_neg_chordLength hR lam x_t ht]
   exact integral_nonneg fun _ ↦ (Real.exp_pos _).le
 
-/-- **Theorem 2 (`arXiv:2108.03804v1`, Section III, spherical contact distribution):** For any
+/-- **Theorem 2 (`arXiv:2108.03804v2`, Section III, spherical contact distribution):** For any
 BLCP of $n_B$ lines on $\mathcal{D}_R$ ($R > 0$) with 1D intensity $\lambda \ge 0$, the spherical
 contact probability at $(x_t, 0)$ for radius $t \ge 0$ equals
 $1 - \left(\frac{\mathcal{T}(R, \lambda, x_t, t) + 2\pi R - \mathcal{A}_D(R, x_t, t)}{2\pi R}
@@ -412,7 +412,7 @@ private lemma infDist_support_le_iff_closedBall_ne_zero {μ : Measure (Euclidean
     obtain ⟨y, hy_ball, hy_supp⟩ := hnonempty
     exact (Metric.infDist_le_dist_of_mem hy_supp).trans (Metric.mem_closedBall'.1 hy_ball)
 
-/-- **Theorem 2 (`arXiv:2108.03804v1`, Section III, nearest-point distance CDF):** For any BLCP
+/-- **Theorem 2 (`arXiv:2108.03804v2`, Section III, nearest-point distance CDF):** For any BLCP
 of $n_B > 0$ lines on $\mathcal{D}_R$ ($R > 0$) with 1D intensity $\lambda > 0$, the cumulative
 distribution function `ProbabilityTheory.cdf` of the distance from $(x_t, 0)$ to the nearest
 BLCP point equals
@@ -497,7 +497,7 @@ end VoidContactAndCdf
 
 section SectionIIICounterexamples
 
-/-- Literal transcription of the chord Laplace integral from `arXiv:2108.03804v1` (L417–418,
+/-- Literal transcription of the chord Laplace integral from `arXiv:2108.03804v2` (L417–418,
 L432) using lower clipping limit $\max(0, \min(R, r_2(\theta)))$ instead of
 $\max(-R, \min(R, r_2(\theta)))$. -/
 def printedBandChordIntegral (R lam x_t t : ℝ) : ℝ :=
@@ -562,7 +562,7 @@ theorem printedBandChordIntegral_ne_blcpBandChordIntegral :
     nlinarith [Real.pi_pos]
   exact ⟨hlt, hlt.ne⟩
 
-/-- Literal transcription of the geometric-series factor in `arXiv:2108.03804v1` (L427)
+/-- Literal transcription of the geometric-series factor in `arXiv:2108.03804v2` (L427)
 arising from omitting $\binom{n_B - 1}{n}$. -/
 def printedGeometricSum (n_B : ℕ) (R lam x_t t : ℝ) : ℝ :=
   (blcpBandChordIntegral R lam x_t t ^ n_B -
@@ -684,7 +684,7 @@ theorem printedGeometricSum_two_lt_binomial :
   rw [hfac, mul_div_cancel_left₀ _ hne]
   nlinarith [Real.pi_pos]
 
-/-- Literal transcription of the un-summed conditioning expression in `arXiv:2108.03804v1`
+/-- Literal transcription of the un-summed conditioning expression in `arXiv:2108.03804v2`
 (L468–469) without the binomial coefficient $\binom{n_B - 1}{n}$. -/
 def printedNonTaggedSum (n_B : ℕ) (R lam x_t t : ℝ) : ℝ :=
   ∑ n ∈ Finset.range n_B,
@@ -718,7 +718,7 @@ theorem printedNonTaggedSum_three_lt_binomial :
   linarith
 
 /-- Literal transcription of the boundary-chord factor $\mathcal{P}_C(x_t, t)$ from
-`arXiv:2108.03804v1` (L436–438). -/
+`arXiv:2108.03804v2` (L436–438). -/
 def printedBoundaryChordFactor (R lam x_t t : ℝ) : ℝ :=
   (1 / Real.pi) *
     ∫ φ in (Real.pi / 2)..(3 * Real.pi / 2),
@@ -727,7 +727,7 @@ def printedBoundaryChordFactor (R lam x_t t : ℝ) : ℝ :=
           Real.exp (-lam * chordLength x_t t (boundaryLineOffset x_t t φ θ) θ)
 
 /-- Literal transcription of the printed BLCP nearest-point CDF formula $F_d^{BLCP}(t)$ from
-`arXiv:2108.03804v1` (L426–428). -/
+`arXiv:2108.03804v2` (L426–428). -/
 def printedBlcpCdf (n_B : ℕ) (R lam x_t t : ℝ) : ℝ :=
   1 - printedBoundaryChordFactor R lam x_t t *
     (1 / (2 * Real.pi * R)) ^ (n_B - 1) *

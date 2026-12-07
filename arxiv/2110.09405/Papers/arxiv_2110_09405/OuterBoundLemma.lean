@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Viswanathan Ramachandran, Gabriele Liga,
    Astrid Barreiro, Alex Alvarado, "Capacity Region Bounds for the K user Dispersive Nonlinear
-   Optical WDM Channel with Peak Power Constraints", arXiv:2110.09405 (v1),
+   Optical WDM Channel with Peak Power Constraints", arXiv:2110.09405 (v3),
    https://arxiv.org/abs/2110.09405. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ Formalization of Lemma 1,
 Appendix A (`\label{app:lem:genieK}`, Fig. `\ref{fig:lem1}`), and the single-symbol quadrature
 covariance trace/determinant bound (`\label{eq:Kvar1}`–`\label{eq:Kvar2}`) and
 Gaussian max-entropy bound (`\label{eq:convKg}` step `(j)`) of Ramachandran, Liga, Barreiro, and
-Alvarado (`arXiv:2110.09405v1`), in Lean with standard axioms
+Alvarado (`arXiv:2110.09405v3`), in Lean with standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Main declarations
@@ -52,7 +52,7 @@ Alvarado (`arXiv:2110.09405v1`), in Lean with standard axioms
 
 ## Source correspondence
 
-From `arxiv.tex` (`arXiv:2110.09405v1`): Lemma 1 and Appendix A
+From `arxiv.tex` (`arXiv:2110.09405v3`): Lemma 1 and Appendix A
 (`fig_lem1.tikz`, eqs. `\label{eq:lemineq1}`–`\label{eq:lemineq2}`); Appendix B eqs.
 (`\label{eq:Kvar1}`–`\label{eq:Kvar2}`, and `\label{eq:convKg}` step `(j)`).
 

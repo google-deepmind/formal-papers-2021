@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2102.05355v1`: Partitions into $d$-th Powers
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Maciej Ulas, *"Some observations and speculations on partitions into $d$-th powers"* (`arXiv:2102.05355v1`).
 
 ## Source & Attribution

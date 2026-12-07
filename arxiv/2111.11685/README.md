@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2111.11685v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The following discrepancies were identified in the compiled text of Shyam Swarup Mondal, *Boundedness and Nuclearity of pseudo-differential operators on Homogeneous Trees* (`arXiv:2111.11685v1`, `main.tex`). Each entry records the compiled location, explains why the printed formulation does not hold under the stated hypotheses, specifies the repaired Lean formalization, and cites a compiling counterexample in [ErrataCounterexamples.lean](Papers/arxiv_2111_11685/ErrataCounterexamples.lean) (Formalization notes 1–3), [ErrataSymbolProducts.lean](Papers/arxiv_2111_11685/ErrataSymbolProducts.lean) (Formalization notes 4–7 and $p > 2$ in Note 8), or [ErrataProducts.lean](Papers/arxiv_2111_11685/ErrataProducts.lean) ($1 \le p < 2$ in Note 8).

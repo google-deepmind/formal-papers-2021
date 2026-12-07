@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Amie Albrecht, Phil Howlett, Peter Pudney
    (compiled TeX header order: Phil Howlett, Peter Pudney, Amie Albrecht), "Optimal driving
    strategies for a fleet of trains on level track with prescribed intermediate signal times and
-   safe separation", arXiv:2104.00135v2, https://arxiv.org/abs/2104.00135.
+   safe separation", arXiv:2104.00135v4, https://arxiv.org/abs/2104.00135.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -32,7 +32,7 @@ This module formalizes the piecewise-smooth single-phase distance, elapsed-time,
 integral identities on `RealisticTrajectory` (allowing arbitrary finite interior control-switching
 sets `switchingPoints`), together with the position-domain forward and backward acceleration maps
 $x_a(v)$, their inverse speed profiles $x_a^{-1}(x)$, and the concrete multi-phase level-track
-trajectory construction from `arXiv:2104.00135v2` under standard Lean axioms.
+trajectory construction from `arXiv:2104.00135v4` under standard Lean axioms.
 
 ## Main declarations
 
@@ -61,15 +61,15 @@ trajectory construction from `arXiv:2104.00135v2` under standard Lean axioms.
 
 ## Source correspondence
 
-* `arXiv:2104.00135v2` (`tsft_arxiv_20220211.tex`):
-  * §1.3–§1.4 (``, ``):
+* `arXiv:2104.00135v4` (`tsft_arxiv_20220616.tex`):
+  * §1.3–§1.4 (lines 164–240), Eqs. (1)–(8):
     `control_eq_resistance_of_speedhold`, `elapsed_sub_of_speedhold`, `tractiveCost_of_speedhold`,
     `dist_eq_integral_of_maxAccel`, `elapsed_sub_eq_integral_of_maxAccel`,
     `tractiveCost_eq_integral_of_maxAccel`, `dist_eq_integral_of_coast`,
     `elapsed_sub_eq_integral_of_coast`, `tractiveCost_eq_zero_of_coast`,
     `dist_eq_integral_of_maxBrake`, `elapsed_sub_eq_integral_of_maxBrake`,
     `tractiveCost_eq_zero_of_maxBrake`.
-  * §11.1 (``, lines 1124–1147):
+  * §11.1 (lines 1124–1147), Eq. (42):
     `forwardAccelPos`, `backwardAccelPos`, `bijOn_forwardAccelPos`, `bijOn_backwardAccelPos`,
     `forwardAccelSpeed`, `backwardAccelSpeed`, `sectionAccelSpeedProfile`, `sectionAccelControl`,
     `sectionAccelTrajectory`, `sectionAccelTrajectory_elapsed_sub`,
@@ -80,24 +80,24 @@ trajectory construction from `arXiv:2104.00135v2` under standard Lean axioms.
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2104_00135
 
 private lemma accelTimeIntegrand_def (M : TrainPerformance) (v : ℝ) :
-    accelTimeIntegrand M v = 1 / (M.tractionBound v - M.resistance v) := rfl
+    accelTimeIntegrand M v = 1 / (M.tractionBound v - M.resistance v) := by rfl
 private lemma accelDistIntegrand_def (M : TrainPerformance) (v : ℝ) :
-    accelDistIntegrand M v = v / (M.tractionBound v - M.resistance v) := rfl
+    accelDistIntegrand M v = v / (M.tractionBound v - M.resistance v) := by rfl
 private lemma accelCostIntegrand_def (M : TrainPerformance) (v : ℝ) :
-    accelCostIntegrand M v = v * M.tractionBound v / (M.tractionBound v - M.resistance v) := rfl
+    accelCostIntegrand M v = v * M.tractionBound v / (M.tractionBound v - M.resistance v) := by rfl
 private lemma coastTimeIntegrand_def (R : TrainResistance) (v : ℝ) :
-    coastTimeIntegrand R v = 1 / R.resistance v := rfl
+    coastTimeIntegrand R v = 1 / R.resistance v := by rfl
 private lemma coastDistIntegrand_def (R : TrainResistance) (v : ℝ) :
-    coastDistIntegrand R v = v / R.resistance v := rfl
+    coastDistIntegrand R v = v / R.resistance v := by rfl
 private lemma brakeTimeIntegrand_def (M : TrainPerformance) (v : ℝ) :
-    brakeTimeIntegrand M v = 1 / (M.brakingBound v + M.resistance v) := rfl
+    brakeTimeIntegrand M v = 1 / (M.brakingBound v + M.resistance v) := by rfl
 private lemma brakeDistIntegrand_def (M : TrainPerformance) (v : ℝ) :
-    brakeDistIntegrand M v = v / (M.brakingBound v + M.resistance v) := rfl
+    brakeDistIntegrand M v = v / (M.brakingBound v + M.resistance v) := by rfl
 
 /-! ### Piecewise-Smooth Single-Phase Integral Identities on `RealisticTrajectory` -/
 
@@ -223,10 +223,11 @@ theorem control_eq_resistance_of_speedhold {M : TrainPerformance} {x₀ x₁ a b
   rw [hspeed x hx.1, Pi.zero_apply, add_zero, div_eq_zero_iff] at hzero
   linarith [hzero.resolve_right hV.ne']
 
-/-- Elapsed time $t(b) - t(a) = (b - a) / V$ across a speedhold phase at constant speed $V$. -/
+/-- Elapsed time $t(b) - t(a) = (b - a) / V$ across a speedhold phase at constant speed $V > 0$.
+-/
 theorem elapsed_sub_of_speedhold {M : TrainPerformance} {g : ℝ → ℝ} {x₀ x₁ a b V : ℝ}
     (T : RealisticTrajectory M g x₀ x₁) (hx₀a : x₀ ≤ a) (hab : a ≤ b) (hbx₁ : b ≤ x₁)
-    (hspeed : ∀ x ∈ Set.Ioo a b, T.speed x = V) :
+    (hV : 0 < V) (hspeed : ∀ x ∈ Set.Ioo a b, T.speed x = V) :
     T.elapsed b - T.elapsed a = (b - a) / V := by
   have hsub : Set.Icc a b ⊆ Set.Icc x₀ x₁ := Set.Icc_subset_Icc hx₀a hbx₁
   let Φ : ℝ → ℝ := fun x ↦ T.elapsed x - x / V
@@ -237,7 +238,8 @@ theorem elapsed_sub_of_speedhold {M : TrainPerformance} {g : ℝ → ℝ} {x₀ 
       simpa [one_div] using (hasDerivAt_id x).div_const V
     have hd := ht.fun_sub hx_lin; rwa [sub_self] at hd
   have hzero := eq_sub_of_hasDerivAt_zero_off_finset ∅ hab
-    ((T.continuousOn_elapsed.mono hsub).sub (continuousOn_id.div_const V)) hΦ_deriv
+    ((T.continuousOn_elapsed.mono hsub).sub
+      (continuousOn_id.div continuousOn_const fun _ _ ↦ hV.ne')) hΦ_deriv
   change (T.elapsed b - b / V) - (T.elapsed a - a / V) = 0 at hzero; linarith [sub_div b a V]
 
 /-- Tractive energy cost $J = r(V) (b - a)$ across a level-track speedhold phase at constant speed
@@ -537,11 +539,11 @@ noncomputable def forwardAccelPos (M : TrainPerformance) (x₀ u₀ v : ℝ) : �
 
 /-- Unfolding lemma for `forwardAccelPos`. -/
 theorem forwardAccelPos_def (M : TrainPerformance) (x₀ u₀ v : ℝ) :
-    forwardAccelPos M x₀ u₀ v = x₀ + ∫ w in u₀..v, accelDistIntegrand M w := rfl
+    forwardAccelPos M x₀ u₀ v = x₀ + ∫ w in u₀..v, accelDistIntegrand M w := by rfl
 
 @[simp, grind =]
 theorem forwardAccelPos_self (M : TrainPerformance) (x₀ u₀ : ℝ) :
-    forwardAccelPos M x₀ u₀ u₀ = x₀ := by simp [forwardAccelPos]
+    forwardAccelPos M x₀ u₀ u₀ = x₀ := by rw [forwardAccelPos_def M]; simp
 
 /-- Backward-anchored maximum-acceleration position map
 $x_a(v) = x_1 - \int_v^{u_1} \frac{w}{H(w) - r(w)} dw$ giving the track coordinate at which a train
@@ -551,11 +553,11 @@ noncomputable def backwardAccelPos (M : TrainPerformance) (x₁ u₁ v : ℝ) : 
 
 /-- Unfolding lemma for `backwardAccelPos`. -/
 theorem backwardAccelPos_def (M : TrainPerformance) (x₁ u₁ v : ℝ) :
-    backwardAccelPos M x₁ u₁ v = x₁ - ∫ w in v..u₁, accelDistIntegrand M w := rfl
+    backwardAccelPos M x₁ u₁ v = x₁ - ∫ w in v..u₁, accelDistIntegrand M w := by rfl
 
 @[simp, grind =]
 theorem backwardAccelPos_self (M : TrainPerformance) (x₁ u₁ : ℝ) :
-    backwardAccelPos M x₁ u₁ u₁ = x₁ := by simp [backwardAccelPos]
+    backwardAccelPos M x₁ u₁ u₁ = x₁ := by rw [backwardAccelPos_def M]; simp
 
 /-- Re-anchoring identity expressing `backwardAccelPos M x₁ u₁ v` as a forward acceleration
 position map starting from `(backwardAccelPos M x₁ u₁ V, V)` for $V, u_1, v \in [0, V_{\sup})$. -/
@@ -698,7 +700,7 @@ noncomputable def clampedForwardAccelPos (M : TrainPerformance) (x₀ p q v : �
 /-- Unfolding lemma for `clampedForwardAccelPos`. -/
 theorem clampedForwardAccelPos_def (M : TrainPerformance) (x₀ p q v : ℝ) :
     clampedForwardAccelPos M x₀ p q v =
-      x₀ + ∫ w in p..v, accelDistIntegrand M (max p (min q w)) := rfl
+      x₀ + ∫ w in p..v, accelDistIntegrand M (max p (min q w)) := by rfl
 
 private lemma clampedAccelPos_props (M : TrainPerformance) (x₀ : ℝ) {p q : ℝ}
     (hp : 0 < p) (hpq : p ≤ q) (hq : q < M.vSup) :
@@ -799,7 +801,7 @@ noncomputable def forwardAccelOrderIso (M : TrainPerformance) (x₀ p q : ℝ)
 @[simp, grind =]
 theorem forwardAccelOrderIso_apply (M : TrainPerformance) (x₀ p q : ℝ)
     (hp : 0 < p) (hpq : p ≤ q) (hq : q < M.vSup) (v : ℝ) :
-    forwardAccelOrderIso M x₀ p q hp hpq hq v = clampedForwardAccelPos M x₀ p q v := rfl
+    forwardAccelOrderIso M x₀ p q hp hpq hq v = clampedForwardAccelPos M x₀ p q v := by rfl
 
 /-- Inverse speed profile $x_a^{-1}(x)$ along a forward maximum-acceleration phase starting from
 speed $u_0 > 0$ at $x_0$ up to driving speed $V < V_{\sup}$. -/
@@ -813,7 +815,7 @@ theorem forwardAccelSpeed_def (M : TrainPerformance) (x₀ u₀ V x : ℝ) :
     forwardAccelSpeed M x₀ u₀ V x =
       if h : 0 < u₀ ∧ u₀ ≤ V ∧ V < M.vSup then
         (forwardAccelOrderIso M x₀ u₀ V h.1 h.2.1 h.2.2).symm x
-      else u₀ := rfl
+      else u₀ := by rfl
 
 private lemma forwardAccelSpeed_eq_symm (M : TrainPerformance) (x₀ : ℝ) {u₀ V : ℝ}
     (hu₀ : 0 < u₀) (hu₀V : u₀ ≤ V) (hV_sup : V < M.vSup) :
@@ -918,7 +920,8 @@ noncomputable def backwardAccelSpeed (M : TrainPerformance) (x₁ u₁ V x : ℝ
 
 /-- Unfolding lemma for `backwardAccelSpeed`. -/
 theorem backwardAccelSpeed_def (M : TrainPerformance) (x₁ u₁ V x : ℝ) :
-    backwardAccelSpeed M x₁ u₁ V x = forwardAccelSpeed M (backwardAccelPos M x₁ u₁ V) V u₁ x := rfl
+    backwardAccelSpeed M x₁ u₁ V x = forwardAccelSpeed M (backwardAccelPos M x₁ u₁ V) V u₁ x :=
+  by rfl
 
 /-- Global continuity of `backwardAccelSpeed M x₁ u₁ V` when $0 < V \le u_1 < V_{\sup}$. -/
 theorem continuous_backwardAccelSpeed (M : TrainPerformance) (x₁ : ℝ) {V u₁ : ℝ}
@@ -1008,7 +1011,7 @@ theorem sectionAccelSpeedProfile_def (M : TrainPerformance) (x₀ x₁ u₀ V u�
     sectionAccelSpeedProfile M x₀ x₁ u₀ V u₁ x =
       if x < forwardAccelPos M x₀ u₀ V then forwardAccelSpeed M x₀ u₀ V x
       else if backwardAccelPos M x₁ u₁ V < x then backwardAccelSpeed M x₁ u₁ V x
-      else V := rfl
+      else V := by rfl
 
 /-- Piecewise applied acceleration control $u(x)$ matching `sectionAccelSpeedProfile`: maximum
 traction $H(v(x))$ on $(-\infty, a) \cup (b, \infty)$ and speedhold traction $r(V)$ on $[a, b]$. -/
@@ -1024,7 +1027,7 @@ theorem sectionAccelControl_def (M : TrainPerformance) (x₀ x₁ u₀ V u₁ x 
       if x < forwardAccelPos M x₀ u₀ V ∨ backwardAccelPos M x₁ u₁ V < x then
         M.tractionBound (sectionAccelSpeedProfile M x₀ x₁ u₀ V u₁ x)
       else
-        M.resistance V := rfl
+        M.resistance V := by rfl
 
 /-- On $(-\infty, a]$, `sectionAccelSpeedProfile` agrees with `forwardAccelSpeed` whenever
 $0 < u_0 \le V < V_{\sup}$ and $a \le b$. -/
@@ -1042,7 +1045,9 @@ theorem sectionAccelSpeedProfile_of_le_forward (M : TrainPerformance) {x₀ x₁
 theorem sectionAccelSpeedProfile_of_mem_hold (M : TrainPerformance) {x₀ x₁ u₀ V u₁ x : ℝ}
     (hx : x ∈ Set.Icc (forwardAccelPos M x₀ u₀ V) (backwardAccelPos M x₁ u₁ V)) :
     sectionAccelSpeedProfile M x₀ x₁ u₀ V u₁ x = V := by
-  simp [sectionAccelSpeedProfile, not_lt.mpr hx.1, not_lt.mpr hx.2]
+  have hnot1 : ¬ x < forwardAccelPos M x₀ u₀ V := not_lt.mpr hx.1
+  have hnot2 : ¬ backwardAccelPos M x₁ u₁ V < x := not_lt.mpr hx.2
+  simp [sectionAccelSpeedProfile, hnot1, hnot2]
 
 /-- On $[b, \infty)$, `sectionAccelSpeedProfile` agrees with `backwardAccelSpeed` whenever
 $0 < V \le u_1 < V_{\sup}$ and $a \le b$. -/
@@ -1178,7 +1183,8 @@ noncomputable def sectionAccelTrajectory (M : TrainPerformance) (t₀ : ℝ) {x�
       have hvx := sectionAccelSpeedProfile_of_le_forward M hu₀ hu₀V hV_sup hab hxa.le
       have hux : sectionAccelControl M x₀ x₁ u₀ V u₁ x =
           M.tractionBound (forwardAccelSpeed M x₀ u₀ V x) := by
-        simp [sectionAccelControl, hxa, hvx]
+        have hor : x < forwardAccelPos M x₀ u₀ V ∨ backwardAccelPos M x₁ u₁ V < x := Or.inl hxa
+        simp [sectionAccelControl, hor, hvx]
       refine (hd.congr_of_eventuallyEq hev).congr_deriv ?_
       rw [hux, hvx, Pi.zero_apply, add_zero]
     · exact absurd hxa hx_ne_a
@@ -1191,7 +1197,8 @@ noncomputable def sectionAccelTrajectory (M : TrainPerformance) (t₀ : ℝ) {x�
         have hvx := sectionAccelSpeedProfile_of_backward_le M hV hVu₁ hu₁_sup hab hbx.le
         have hux : sectionAccelControl M x₀ x₁ u₀ V u₁ x =
             M.tractionBound (backwardAccelSpeed M x₁ u₁ V x) := by
-          simp [sectionAccelControl, hbx, hvx]
+          have hor : x < forwardAccelPos M x₀ u₀ V ∨ backwardAccelPos M x₁ u₁ V < x := Or.inr hbx
+          simp [sectionAccelControl, hor, hvx]
         refine (hd.congr_of_eventuallyEq hev).congr_deriv ?_
         rw [hux, hvx, Pi.zero_apply, add_zero]
       · exact absurd hbx.symm hx_ne_b
@@ -1282,7 +1289,7 @@ private lemma sectionAccelTrajectory_time_and_cost (M : TrainPerformance) (t₀ 
   have hv₁ := sectionAccelTrajectory_speed_right M t₀ hx₀₁ hu₀ hu₀V hVu₁ hu₁_sup hab
   have ht₁ := elapsed_sub_eq_integral_of_maxAccel T le_rfl hx₀a (hab.trans hbx₁) hu₁_ctrl
     (fun x hx ↦ hsup_all x ⟨hx.1, hx.2.trans (hab.trans hbx₁)⟩)
-  have ht₂ := elapsed_sub_of_speedhold T hx₀a hab hbx₁ hhold_spd
+  have ht₂ := elapsed_sub_of_speedhold T hx₀a hab hbx₁ hV hhold_spd
   have ht₃ := elapsed_sub_eq_integral_of_maxAccel T (hx₀a.trans hab) hbx₁ le_rfl hu₃_ctrl
     (fun x hx ↦ hsup_all x ⟨(hx₀a.trans hab).trans hx.1, hx.2⟩)
   have hint₁ := intervalIntegrable_max_control_of_maxAccel T le_rfl hx₀a (hab.trans hbx₁) hu₁_ctrl

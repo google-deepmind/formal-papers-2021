@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xiaomeng Chen, Lingying Huang, Lidong He,
    Subhrakanti Dey, Ling Shi, "A Differential Private Method for Distributed Optimization in
-   Directed Networks via State Decomposition", arXiv:2107.04370 (v1),
+   Directed Networks via State Decomposition", arXiv:2107.04370 (v2),
    https://arxiv.org/abs/2107.04370. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 # Conditional Step Inequalities for Lyapunov Rows 0 and 1 (Lemma 9, `\label{mainl}`)
 
 Formalizes the first two row-wise conditional expectation bounds in Appendix A (`\label{ap1}`,
-`(39)`–`(41)`) of Chen, Huang, He, Dey, and Shi (`arXiv:2107.04370v1`):
+`(39)`–`(41)`) of Chen, Huang, He, Dey, and Shi (`arXiv:2107.04370v2`):
 
 * `Papers.«arxiv-2107.04370».sdLyap_row0_cond`: first inequality (`(39)`, `\label{c1}`) bounding
   `𝔼[‖x̄_{k+1} - x*‖₂² | ℱ_k]`.

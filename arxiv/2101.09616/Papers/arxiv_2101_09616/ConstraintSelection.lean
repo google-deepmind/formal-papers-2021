@@ -21,7 +21,7 @@ import TauCeti.Geometry.Convex.Cone.Alternative
 
 This module formalizes Subsections 2.2 ("Constraint vectors") and 2.3 ("Linear constraints and
 convexity") of Ajay B. Harish, Vijay Nandurdikar, Shubham Deshpande, and Stephanie R. Andress,
-*Mathematics of stable tensegrity structures* (`arXiv:2101.09616v1`), under standard Lean axioms:
+*Mathematics of stable tensegrity structures* (`arXiv:2101.09616v4`), under standard Lean axioms:
 
 * **Standard joint-axis basis and fixed-pair singularity**: `jointAxisBasisVec`, compatibility with
   `configLinearEquivFlat`, linear independence and spanning, existence of a nontrivial rigid-body
@@ -85,16 +85,16 @@ convexity") of Ajay B. Harish, Vijay Nandurdikar, Shubham Deshpande, and Stephan
 
 ## Formalization Notes
 
-* `Section2/section2.tex`, L103, Eq. (13) (L105), L108 (`arXiv:2101.09616v1`): $\mathbf{v}_{N-1}$
+* `Section2/section2.tex`, L103, Eq. (13) (L105), L108 (`arXiv:2101.09616v4`): $\mathbf{v}_{N-1}$
   is printed for $\mathbf{v}_{3N-1}$, and the last two vectors of Eq. (13) print an extra top $1$.
-* `Section2/section2.tex`, Eq. (14) (L110–113, `arXiv:2101.09616v1`): maximizing $\|p_j - p_i\|$
+* `Section2/section2.tex`, Eq. (14) (L110–113, `arXiv:2101.09616v4`): maximizing $\|p_j - p_i\|$
   over $0 \le i < j < k < N$ can uniquely select a collinear triple
   (`unique_max_pairDist_collinear_triple`); repaired via `triangleSqArea`.
-* `Section2/section2.tex`, L120 and Eq. (16) (L133–143, `arXiv:2101.09616v1`): L120 swaps the
+* `Section2/section2.tex`, L120 and Eq. (16) (L133–143, `arXiv:2101.09616v4`): L120 swaps the
   prose labels of $[A]$ and $[B]$ and writes $[C]_{(9 \times 3)}$ for $[C]_{(9 \times 6)}$, and
   Eq. (16) prints $+x_m$ instead of $-x_m$ in entry $(3, 2)$ of each block of $[B]$
   (`printedTriangleRotBlock_collinear_det_ne_zero`).
-* `Section2/section2.tex`, L178 and Eq. (19) (L180, `arXiv:2101.09616v1`): $\mathbf{g}^{c-1}$ is
+* `Section2/section2.tex`, L178 and Eq. (19) (L180, `arXiv:2101.09616v4`): $\mathbf{g}^{c-1}$ is
   printed for the final inequality functional $\mathbf{f}^{c-1}$.
 -/
 

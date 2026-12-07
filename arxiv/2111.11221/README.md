@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2111.11221v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Swaine L. Chen and Nico M. Temme, *"A distribution function from population genetics statistics using Stirling numbers of the first kind: Asymptotics, inversion and numerical evaluation"* (`arXiv:2111.11221v1`, `SumAsy02-Rev.tex`, published in *Mathematics of Computation*, DOI `10.1090/mcom/3711`).
 
 ## Source & Attribution

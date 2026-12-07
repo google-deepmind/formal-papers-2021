@@ -18,7 +18,7 @@ import PaperLib.Analysis.QCalculus.SixPhiFive
 
 Formalization under standard Lean axioms of §§4.9 (`main.tex:948–976`) and 4.10
 (`main.tex:979–1018`) of Ryu Sasaki, *Exactly solvable discrete time birth and death processes*,
-`arXiv:2106.03284v2`: §4.9 (`0 < q < 1`, `0 < a, b < 1`, `a * b ≠ q` required for `B(0) > 0`
+`arXiv:2106.03284v1`: §4.9 (`0 < q < 1`, `0 < a, b < 1`, `a * b ≠ q` required for `B(0) > 0`
 and `\phi_0(0)^2 = 1`) and §4.10 (`0 < q < 1`, `0 < d < 1`, `0 < a < q^N d`, `q d < b < 1`,
 `a ≤ b`; pole-free `qRacahDNorm` removes the `\tilde d = 1` pole in `main.tex:1004` and agrees
 with `main.tex:1002–1007` when `\tilde d ≠ 1` via `qRacahDNorm_sq_eq`).

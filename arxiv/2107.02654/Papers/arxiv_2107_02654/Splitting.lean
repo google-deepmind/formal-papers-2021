@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Fasma Diele, Carmela Marangi, Cristiano Tamborrino, Cristina Tarantino,
 "Novel energy-preserving splitting integration for Hamiltonian Monte Carlo method",
-arXiv:2107.02654 (v1), https://arxiv.org/abs/2107.02654.
+arXiv:2107.02654 (v3), https://arxiv.org/abs/2107.02654.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -21,7 +21,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 Formalization of the multivariate block-diagonal symplectic framework, univariate Störmer–Verlet
 analysis, the one-parameter second-order splitting family `nSP2S`, its exact energy-preservation
 and stability theory, and the rescaled multivariate energy-preserving generalization from
-Sections 3.2 and 4.1–4.3 of Diele, Marangi, Tamborrino, and Tarantino (`arXiv:2107.02654v1`).
+Sections 3.2 and 4.1–4.3 of Diele, Marangi, Tamborrino, and Tarantino (`arXiv:2107.02654v3`).
 
 ## Main declarations
 - **Multivariate Gaussian Hamiltonian & block-diagonal maps**:
@@ -74,7 +74,7 @@ Sections 3.2 and 4.1–4.3 of Diele, Marangi, Tamborrino, and Tarantino (`arXiv:
   `Papers.arxiv_2107_02654.thm_multi_nsp2sTilde`.
 
 ## Source correspondence
-- `SplittingHMC_New.tex` (`arXiv:2107.02654v1`):
+- `SplittingHMC_New.tex` (`arXiv:2107.02654v3`):
   - Section 3.2 (`\label{sec:3.2}`, `\label{eq:Hmulti}`, `\label{eq:tildeMmulti}`,
     `\label{eq:energy_error_2d}`, `\label{eq:matcalEsigmahb}`):
     `multivariateHamiltonian` through `multi_energy_preserving_of_E_eq_zero`.

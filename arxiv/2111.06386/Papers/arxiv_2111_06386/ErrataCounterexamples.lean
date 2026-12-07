@@ -982,11 +982,13 @@ theorem counterexample_cor_2ndcode_slow_rate :
         have hsqrt_le_n : (Nat.sqrt n : ℝ) ≤ (n : ℝ) := by
           exact_mod_cast Nat.sqrt_le_self n
         have hcard_pos : (0 : ℝ) < (Fintype.card M₀ : ℝ) := by
-          by_contra h0; have h0' : Fintype.card M₀ = 0 := by
-            have : (Fintype.card M₀ : ℝ) ≤ 0 := not_lt.mp h0
-            exact Nat.eq_zero_of_le_zero (by exact_mod_cast this)
-          have hr := hf₀.rate_ge
-          rw [h0', Nat.cast_zero, Real.log_zero, zero_div] at hr; linarith
+          by_contra h0
+          have h1 : (Fintype.card M₀ : ℝ) ≤ 1 := by linarith [not_lt.mp h0]
+          have hlog_le : Real.log (Fintype.card M₀ : ℝ) ≤ 0 :=
+            Real.log_nonpos (Nat.cast_nonneg _) h1
+          have hrate_le : Real.log (Fintype.card M₀ : ℝ) / (n : ℝ) ≤ 0 :=
+            div_nonpos_of_nonpos_of_nonneg hlog_le hn_pos.le
+          linarith [hf₀.rate_ge]
         have hlog_ge : (n : ℝ) / 2 ≤ Real.log (Fintype.card M₀ : ℝ) := by
           have := hf₀.rate_ge
           rw [le_div_iff₀ hn_pos] at this

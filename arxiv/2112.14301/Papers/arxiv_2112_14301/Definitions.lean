@@ -15,6 +15,7 @@ public import PaperLib.LinearAlgebra.Matrix.RealJordan
 public import PaperLib.Optimization.Control.Controllability.PiecewiseConstant
 public import PaperLib.Topology.ContinuousMap.ModuleStoneWeierstrass
 
+import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 import PaperLib.Optimization.Control.Controllability.Hautus
 
 /-!
@@ -60,24 +61,22 @@ Controllability of Diagonalizable Linear Ensemble Systems* (`arXiv:2112.14301`, 
 
 Corresponds to `SICON_UEC_complex_eigenvalues.tex`
 (`arXiv:2112.14301`):
-* `\label{def: ensemble controllability}` & `\label{equ: sys}`:
+* Section 2, Definition 2.1 & Eq. (2.1):
   `Dynamics.IsUniformlyEnsembleControllable`,
   `Dynamics.isUniformlyEnsembleControllable_iff_linearEquiv_norm`.
-* `\label{equ: one-dim sysm}` & `\label{equ: ensemble.controllability.matrix.Li.20}`:
+* Section 2, Eqs. (2.2)–(2.3):
   `Papers.arxiv_2112_14301.scalarSeparationMatrix`.
-* `\label{equ: real eigenvalue induced system}`:
+* Section 2, Eq. (2.4):
   `Papers.arxiv_2112_14301.diagonalInducedDrift`,
   `Papers.arxiv_2112_14301.diagonalInducedInput`.
-* Section 3 Definitions 3.1–3.3,
-  `\label{cor: Stone-Weierstrass for complex modules}`:
+* Section 3, Definitions 3.1–3.3, Theorem 3.4, Remark 3.5, Lemma 3.6, Corollary 3.7:
   `Papers.arxiv_2112_14301.module_stoneWeierstrass_real`,
   `Papers.arxiv_2112_14301.complex_module_iff_realPart`,
   `Papers.arxiv_2112_14301.module_stoneWeierstrass_complex`.
-* `\label{equ: diagonal.linear.ensemble.general.eigenvalue}` &
-  `\label{equ: UEC.general.complex.module.self.adjoint.varphi}`:
+* Section 3, Eqs. (3.1)–(3.2):
   `Papers.arxiv_2112_14301.realJordanDrift`, `Papers.arxiv_2112_14301.realJordanAdjointDrift`,
   `Papers.arxiv_2112_14301.IsAdjointInvariantReachableSpan`.
-* `\label{equ: subsys.general.complex.module.self.adjoint}` & Eq. (3.11) $G(\eta)$:
+* Section 3, Eq. (3.3) & ensemble controllability matrix $G(\eta)$:
   `Papers.arxiv_2112_14301.complexSpectrumUnion`, `Papers.arxiv_2112_14301.eigenvalueFiber`,
   `Papers.arxiv_2112_14301.ensembleSubDrift`, `Papers.arxiv_2112_14301.ensembleSubInput`,
   `Papers.arxiv_2112_14301.ensembleControllabilityMatrix`,
@@ -88,7 +87,7 @@ Corresponds to `SICON_UEC_complex_eigenvalues.tex`
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2112_14301
 
@@ -103,7 +102,7 @@ variable {K : Type*} [TopologicalSpace K] {r l : ℕ}
 /-- Continuous parameter-varying drift matrix in real Jordan canonical form
 $A(\beta) = \mathrm{diag}(\lambda_1(\beta), \dots, \lambda_r(\beta),
 G_1(\beta), \dots, G_l(\beta)) \in M_{r + 2l}(\mathbb{R})$. -/
-def realJordanDrift (lam : Fin r → C(K, ℝ)) (α ω : Fin l → C(K, ℝ)) :
+@[expose] def realJordanDrift (lam : Fin r → C(K, ℝ)) (α ω : Fin l → C(K, ℝ)) :
     C(K, Matrix (Fin (r + 2 * l)) (Fin (r + 2 * l)) ℝ) where
   toFun β := Matrix.realJordanFin (fun i ↦ lam i β) (fun j ↦ α j β) (fun j ↦ ω j β)
   continuous_toFun := by
@@ -136,7 +135,7 @@ lemma realJordanDrift_apply (lam : Fin r → C(K, ℝ)) (α ω : Fin l → C(K, 
 /-- Adjoint real Jordan drift matrix
 $A^*(\beta) = \mathrm{diag}(\lambda_1(\beta), \dots, \lambda_r(\beta),
 G_1^*(\beta), \dots, G_l^*(\beta))$, obtained by negating the frequencies $\omega_j$. -/
-def realJordanAdjointDrift (lam : Fin r → C(K, ℝ)) (α ω : Fin l → C(K, ℝ)) :
+@[expose] def realJordanAdjointDrift (lam : Fin r → C(K, ℝ)) (α ω : Fin l → C(K, ℝ)) :
     C(K, Matrix (Fin (r + 2 * l)) (Fin (r + 2 * l)) ℝ) :=
   realJordanDrift lam α (fun j ↦ -ω j)
 
@@ -154,8 +153,8 @@ theorem realJordanAdjointDrift_apply_eq_transpose (lam : Fin r → C(K, ℝ))
 
 /-- Pointwise left multiplication of a continuous ensemble state $f \in C(K, \mathbb{R}^n)$ by
 the transpose drift $A(\beta)^\top$. -/
-def transposeDriftMul {n : Type*} [Fintype n] (A : C(K, Matrix n n ℝ)) (f : C(K, n → ℝ)) :
-    C(K, n → ℝ) where
+@[expose] def transposeDriftMul {n : Type*} [Fintype n] (A : C(K, Matrix n n ℝ))
+    (f : C(K, n → ℝ)) : C(K, n → ℝ) where
   toFun β := (A β)ᵀ *ᵥ f β
   continuous_toFun := by
     refine continuous_pi fun i ↦ ?_
@@ -175,7 +174,7 @@ lemma transposeDriftMul_apply {n : Type*} [Fintype n] (A : C(K, Matrix n n ℝ))
 /-- Predicate asserting that the ensemble Krylov reachable span
 $\mathcal{L} = \mathrm{span}_{\mathbb{R}}\{A^k b_j : k \in \mathbb{N}, j \in [1:m]\}$
 is closed under left multiplication by $A^*(\cdot) = A(\cdot)^\top$. -/
-def IsAdjointInvariantReachableSpan {n m : Type*} [Fintype n] [DecidableEq n] [Fintype m]
+@[expose] def IsAdjointInvariantReachableSpan {n m : Type*} [Fintype n] [DecidableEq n] [Fintype m]
     (A : C(K, Matrix n n ℝ)) (B : C(K, Matrix n m ℝ)) : Prop :=
   ∀ f ∈ ensembleReachableSpan A B, transposeDriftMul A f ∈ ensembleReachableSpan A B
 
@@ -228,7 +227,7 @@ variable {K : Type*} [TopologicalSpace K] {r l : ℕ}
 /-- The ensemble complex spectrum union
 $\mathcal{K} = \bigcup_{j=1}^r \lambda_j(K) \cup \bigcup_{j=1}^l (\alpha_j + i\omega_j)(K)
 \cup \bigcup_{j=1}^l (\alpha_j - i\omega_j)(K) \subset \mathbb{C}$. -/
-def complexSpectrumUnion (lam : Fin r → C(K, ℝ)) (α ω : Fin l → C(K, ℝ)) : Set ℂ :=
+@[expose] def complexSpectrumUnion (lam : Fin r → C(K, ℝ)) (α ω : Fin l → C(K, ℝ)) : Set ℂ :=
   (⋃ j : Fin r, Set.range fun β : K ↦ (lam j β : ℂ)) ∪
     (⋃ j : Fin l, Set.range fun β : K ↦ (α j β : ℂ) + Complex.I * ω j β) ∪
     (⋃ j : Fin l, Set.range fun β : K ↦ (α j β : ℂ) - Complex.I * ω j β)
@@ -269,7 +268,7 @@ theorem complexSpectrumUnion_eq_iUnion_spectrum (lam : Fin r → C(K, ℝ)) (α 
 
 /-- The spectral preimage fiber
 $\gamma^{-1}(\eta) = \{\beta \in K : \eta \in \sigma_{\mathbb{C}}(A(\beta))\}$. -/
-def eigenvalueFiber (lam : Fin r → C(K, ℝ)) (α ω : Fin l → C(K, ℝ)) (η : ℂ) : Set K :=
+@[expose] def eigenvalueFiber (lam : Fin r → C(K, ℝ)) (α ω : Fin l → C(K, ℝ)) (η : ℂ) : Set K :=
   {β : K |
     (∃ j : Fin r, (lam j β : ℂ) = η) ∨
       (∃ j : Fin l, (α j β : ℂ) + Complex.I * ω j β = η) ∨
@@ -317,7 +316,7 @@ theorem nonempty_eigenvalueFiber_iff {lam : Fin r → C(K, ℝ)} {α ω : Fin l 
 
 /-- Standing finite-to-one assumption on the eigenvalue branches of $A(\cdot)$: every spectral
 preimage fiber $\gamma^{-1}(\eta)$ is finite. -/
-def IsFiniteToOneEigenvalues (lam : Fin r → C(K, ℝ)) (α ω : Fin l → C(K, ℝ)) : Prop :=
+@[expose] def IsFiniteToOneEigenvalues (lam : Fin r → C(K, ℝ)) (α ω : Fin l → C(K, ℝ)) : Prop :=
   ∀ η : ℂ, (eigenvalueFiber lam α ω η).Finite
 
 /-- Definitional unfolding of `IsFiniteToOneEigenvalues`. -/
@@ -349,8 +348,8 @@ noncomputable def eigenvalueFiberFintype {lam : Fin r → C(K, ℝ)} {α ω : Fi
   (hfin η).fintype
 
 /-- Cardinality $\kappa(\eta) = |\gamma^{-1}(\eta)|$ of the spectral preimage fiber. -/
-noncomputable def eigenvalueFiberCard (lam : Fin r → C(K, ℝ)) (α ω : Fin l → C(K, ℝ)) (η : ℂ) :
-    ℕ :=
+@[expose] noncomputable def eigenvalueFiberCard (lam : Fin r → C(K, ℝ)) (α ω : Fin l → C(K, ℝ))
+    (η : ℂ) : ℕ :=
   Nat.card (eigenvalueFiber lam α ω η)
 
 /-- Definitional expansion of `eigenvalueFiberCard`. -/
@@ -383,7 +382,8 @@ variable {K : Type*} [TopologicalSpace K] {r l : ℕ}
 
 /-- Block-diagonal subensemble drift matrix $\mathcal{D}_A(\gamma^{-1}(\eta))$ indexed by
 $\gamma^{-1}(\eta) \times \mathrm{Fin}(r + 2l)$. -/
-def ensembleSubDrift [DecidableEq K] (lam : Fin r → C(K, ℝ)) (α ω : Fin l → C(K, ℝ)) (η : ℂ) :
+@[expose] def ensembleSubDrift [DecidableEq K] (lam : Fin r → C(K, ℝ)) (α ω : Fin l → C(K, ℝ))
+    (η : ℂ) :
     Matrix (eigenvalueFiber lam α ω η × Fin (r + 2 * l))
       (eigenvalueFiber lam α ω η × Fin (r + 2 * l)) ℝ :=
   ensembleBlockDiagDrift (realJordanDrift lam α ω) Subtype.val
@@ -396,7 +396,7 @@ theorem ensembleSubDrift_def [DecidableEq K] (lam : Fin r → C(K, ℝ)) (α ω 
 
 /-- Vertically stacked subensemble input matrix $\mathcal{V}_B(\gamma^{-1}(\eta))$ indexed by
 $(\gamma^{-1}(\eta) \times \mathrm{Fin}(r + 2l)) \times m$. -/
-def ensembleSubInput {m : Type*} (lam : Fin r → C(K, ℝ)) (α ω : Fin l → C(K, ℝ))
+@[expose] def ensembleSubInput {m : Type*} (lam : Fin r → C(K, ℝ)) (α ω : Fin l → C(K, ℝ))
     (B : C(K, Matrix (Fin (r + 2 * l)) m ℝ)) (η : ℂ) :
     Matrix (eigenvalueFiber lam α ω η × Fin (r + 2 * l)) m ℝ :=
   ensembleStackedInput B Subtype.val
@@ -498,7 +498,7 @@ theorem isControllable_subensemble_iff_rank_eq [DecidableEq K] {m : Type*} [Fint
 /-- Scalar $s$-separation matrix $D(s) \in \mathbb{R}^{\kappa(s) \times m}$ of a 1-dimensional
 RR-ensemble $\dot{x}(t, \beta) = a(\beta) x(t, \beta) + b(\beta)^\top u(t)$, whose rows are
 $b(\beta)^\top$ as $\beta$ ranges over the preimage $a^{-1}(s)$. -/
-def scalarSeparationMatrix {m : Type*} (a : C(K, ℝ)) (b : C(K, m → ℝ)) (s : ℝ) :
+@[expose] def scalarSeparationMatrix {m : Type*} (a : C(K, ℝ)) (b : C(K, m → ℝ)) (s : ℝ) :
     Matrix {β : K // a β = s} m ℝ :=
   Matrix.of fun β j ↦ b β.1 j
 
@@ -509,14 +509,15 @@ theorem scalarSeparationMatrix_def {m : Type*} (a : C(K, ℝ)) (b : C(K, m → �
 /-- Block-diagonal state matrix $\mathrm{diag}(s_1 I_{\kappa_1(s_1)}, \dots,
 s_n I_{\kappa_n(s_n)})$ of the Li–Qi induced finite-dimensional system for an $n$-dimensional
 diagonal RR-ensemble. -/
-def diagonalInducedDrift [DecidableEq K] {n : ℕ} (lam : Fin n → C(K, ℝ)) (s : Fin n → ℝ) :
+@[expose] def diagonalInducedDrift [DecidableEq K] {n : ℕ} (lam : Fin n → C(K, ℝ))
+    (s : Fin n → ℝ) :
     Matrix (Σ j : Fin n, {β : K // lam j β = s j})
       (Σ j : Fin n, {β : K // lam j β = s j}) ℝ :=
   Matrix.diagonal fun p ↦ s p.1
 
 /-- Vertically stacked $s_j$-separation input matrix $[D_1(s_1); \dots; D_n(s_n)]$ of the
 Li–Qi induced finite-dimensional system for an $n$-dimensional diagonal RR-ensemble. -/
-def diagonalInducedInput {n : ℕ} {m : Type*} (lam : Fin n → C(K, ℝ))
+@[expose] def diagonalInducedInput {n : ℕ} {m : Type*} (lam : Fin n → C(K, ℝ))
     (b : Fin n → C(K, m → ℝ)) (s : Fin n → ℝ) :
     Matrix (Σ j : Fin n, {β : K // lam j β = s j}) m ℝ :=
   Matrix.of fun p k ↦ scalarSeparationMatrix (lam p.1) (b p.1) (s p.1) p.2 k
@@ -528,16 +529,17 @@ end SubensembleAndMatrices
 section ModuleStoneWeierstrassSpecializations
 
 /-- **Nachbin–Prolla Stone–Weierstrass theorem for real-valued modules** (`Theorem 3.4` in
-`arXiv:2112.14301`): for a compact space $X$, a seminormed $\mathbb{R}$-vector space $V$, a
+`arXiv:2112.14301`): for a compact space $X$, a locally convex $\mathbb{R}$-vector space $V$, a
 subalgebra $\mathcal{A} \subseteq C(X, \mathbb{R})$, and an $\mathcal{A}$-module
 $W \subseteq C(X, V)$, $f \in \overline{W}$ iff $f$ is localizable by $W$ under $\mathcal{A}$. -/
 theorem module_stoneWeierstrass_real {X V : Type*} [TopologicalSpace X] [CompactSpace X]
-    [SeminormedAddCommGroup V] [NormedSpace ℝ V]
+    [AddCommGroup V] [TopologicalSpace V] [IsTopologicalAddGroup V]
+    [Module ℝ V] [ContinuousSMul ℝ V] [LocallyConvexSpace ℝ V]
     {A : Subalgebra ℝ C(X, ℝ)} {W : Submodule ℝ C(X, V)}
     (hAW : IsSubalgebraModule (A : Set C(X, ℝ)) (W : Set C(X, V))) (f : C(X, V)) :
     f ∈ closure (W : Set C(X, V)) ↔
-      IsNormLocalizableBy (A : Set C(X, ℝ)) (W : Set C(X, V)) f :=
-  mem_closure_iff_isNormLocalizableBy_of_isSubalgebraModule hAW f
+      IsLocalizableBy (A : Set C(X, ℝ)) (W : Set C(X, V)) f :=
+  mem_closure_iff_isLocalizableBy hAW f
 
 /-- **Complex-to-real module reduction** (`Lemma 3.6` in `arXiv:2112.14301`): for a
 conjugation-invariant $\mathbb{C}$-subalgebra $\mathcal{A} \subseteq C(X, \mathbb{C})$ and a
@@ -552,17 +554,18 @@ theorem complex_module_iff_realPart {X V : Type*} [TopologicalSpace X]
   isSubalgebraModule_iff_realPartSet_of_star_mem hA
 
 /-- **Stone–Weierstrass theorem for complex-valued modules** (`Corollary 3.7` in
-`arXiv:2112.14301`): for a compact space $X$, a seminormed $\mathbb{C}$-vector space $V$, a
+`arXiv:2112.14301`): for a compact space $X$, a locally convex $\mathbb{C}$-vector space $V$, a
 self-adjoint subalgebra $\mathcal{A} \subseteq C(X, \mathbb{C})$, and an $\mathcal{A}$-module
 $W \subseteq C(X, V)$, $f \in \overline{W}$ iff $f$ is localizable by $W$ under
 $\mathcal{B} = \{\Re(a) : a \in \mathcal{A}\}$. -/
 theorem module_stoneWeierstrass_complex {X V : Type*} [TopologicalSpace X] [CompactSpace X]
-    [SeminormedAddCommGroup V] [NormedSpace ℂ V]
+    [AddCommGroup V] [TopologicalSpace V] [IsTopologicalAddGroup V]
+    [Module ℂ V] [ContinuousSMul ℂ V] [ContinuousSMul ℝ V] [LocallyConvexSpace ℝ V]
     {A : Subalgebra ℝ C(X, ℂ)} (hA : ∀ a ∈ A, star a ∈ A) {W : Submodule ℝ C(X, V)}
     (hAW : IsSubalgebraModule (A : Set C(X, ℂ)) (W : Set C(X, V))) (f : C(X, V)) :
     f ∈ closure (W : Set C(X, V)) ↔
-      IsNormLocalizableBy (realPartSet (A : Set C(X, ℂ))) (W : Set C(X, V)) f :=
-  mem_closure_iff_isNormLocalizableBy_realPartSet_of_star_mem hA hAW f
+      IsLocalizableBy (realPartSet (A : Set C(X, ℂ))) (W : Set C(X, V)) f :=
+  mem_closure_iff_isLocalizableBy_realPartSet_of_star_mem hA hAW f
 
 end ModuleStoneWeierstrassSpecializations
 

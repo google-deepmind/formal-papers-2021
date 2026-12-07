@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Q Le, Edward Smith, "Observations on cycles
-   in a variant of the Collatz Graph", arXiv:2109.01180 (v1), https://arxiv.org/abs/2109.01180.
+   in a variant of the Collatz Graph", arXiv:2109.01180 (v4), https://arxiv.org/abs/2109.01180.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,10 +16,10 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# Cyclic Rotations and Unique Tuple Representation (`arXiv:2109.01180v1`)
+# Cyclic Rotations and Unique Tuple Representation (`arXiv:2109.01180v4`)
 
 This module formalizes Section 2.2 and Section 2.3 of Q Le and Edward Smith,
-*Observations on cycles in a variant of the Collatz Graph* (`arXiv:2109.01180v1`):
+*Observations on cycles in a variant of the Collatz Graph* (`arXiv:2109.01180v4`):
 
 1. **Left cyclic rotation `rotateLeft` and orbit evaluation**:
    - Left cyclic shift $R(a_1, a_2, \dots, a_n) = (a_2, \dots, a_n, a_1)$ (`rotateLeft`),

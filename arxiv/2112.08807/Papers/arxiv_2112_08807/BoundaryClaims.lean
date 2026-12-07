@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Samvel Kh. Darbinyan, Gregory Z. Gutin, "On
-   d-panconnected tournaments with large semidegrees", arXiv:2112.08807 (v2),
+   d-panconnected tournaments with large semidegrees", arXiv:2112.08807 (v1),
    https://arxiv.org/abs/2112.08807, DOI: https://doi.org/10.1016/j.disc.2022.112931. Original
    paper copyright (c) 2022 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -16,7 +16,7 @@ public import Papers.arxiv_2112_08807.PathSurgeryLemmas
 # Section 4 Boundary Claims, Canonical Pivot, and Initial Exclusions
 
 This module formalizes the first half of Section 4 (L395–548 of
-`main.tex`) of Darbinyan and Gutin (`arXiv:2112.08807v2`) under
+`main.tex`) of Darbinyan and Gutin (`arXiv:2112.08807v1`) under
 standard Lean axioms, under the unified parameter condition
 `(5 ≤ n ∧ 2 * #S + 2 ≤ n) ∨ (n = 4 ∧ S = ∅)` covering both Theorem 1.5 (`n ≥ 5`) and regular
 tournaments of order `9` (`n = 4`, `S = ∅`):

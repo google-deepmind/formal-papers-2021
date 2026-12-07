@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shaojie Tang, "Robust Adaptive Submodular
-   Maximization", arXiv:2107.11333 (v1), https://arxiv.org/abs/2107.11333. Original paper
+   Maximization", arXiv:2107.11333 (v4), https://arxiv.org/abs/2107.11333. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the pool-based active learning (generalized binary search) application from
 Sections 4.3.1 (eq. (10), Proposition 1), 5.4 (Proposition 4), and Appendix A.2 of Shaojie Tang,
-"Robust Adaptive Submodular Maximization" (`arXiv:2107.11333v1`).
+"Robust Adaptive Submodular Maximization" (`arXiv:2107.11333v4`).
 
 * **Active learning setup (`activeLearningPrior`, `activeVersionSpace`, `versionSpaceMass`,
   `activeLearningUtility`)**: given a finite hypothesis class `H`, labeling map

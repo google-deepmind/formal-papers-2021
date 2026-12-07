@@ -67,7 +67,7 @@ following Nguyen's optimal mass-transport method:
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 

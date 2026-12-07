@@ -24,7 +24,7 @@ import Mathlib.FieldTheory.RatFunc.AsPolynomial
 
 This module formalizes the foundational definitions, homomorphism bridges, and motivating examples
 from Section 2 (Subsections 2.1–2.4, plus Lemma 2.30) of James Maxwell, *Generalising Kapranov's
-theorem for tropical geometry over hyperfields* (`arXiv:2108.01524v2`, *Journal of Algebra* 637
+theorem for tropical geometry over hyperfields* (`arXiv:2108.01524v3`, *Journal of Algebra* 637
 (2024)), on top of the canonical `KrasnerHyperfield`, `HyperringHom`, `HyperPoly`, `MvHyperPoly`,
 `TropComplex`, `MaxTropHyper`, `KrasnerHyper`, `SignHyper`, and `PhaseHyper` carriers from
 `PaperLib.Algebra.Hyperstructure`, under standard Lean axioms.
@@ -52,7 +52,7 @@ theorem for tropical geometry over hyperfields* (`arXiv:2108.01524v2`, *Journal 
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2108.01524v2`):
+`main.tex` (`arXiv:2108.01524v3`):
 - Section 2.1–2.3: canonical hyperfields, homomorphisms, and `eta : TropComplex → MaxTropHyper ℝ`.
 - Section 2.4: univariate
   examples over `𝕂`, `𝕊`, and `ℝ`, `IsRelAlgClosed`, `K ↪ K(X)` non-surjective RAC example,

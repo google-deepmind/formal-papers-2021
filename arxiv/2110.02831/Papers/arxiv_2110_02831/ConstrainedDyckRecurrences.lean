@@ -16,7 +16,7 @@ public import Papers.arxiv_2110_02831.ConstrainedDefs
 # Dyck, Motzkin Benchmark, and Skew Dyck Constrained Recurrences
 
 This module proves the first-return generating-series recurrences for pattern-height constrained
-Dyck paths (`arXiv:2110.02831v1` Section 3.1), the Section 1 Motzkin enumeration theorem for
+Dyck paths (`arXiv:2110.02831v2` Section 3.1), the Section 1 Motzkin enumeration theorem for
 height-constrained Dyck paths ($\mathcal{D}^{h,\ge}$), and the skew Dyck recurrence (`Section 3.2`),
 together with shared pattern-height and convolution helpers.
 
@@ -40,7 +40,7 @@ together with shared pattern-height and convolution helpers.
 
 ## Source correspondence
 
-- `arXiv:2110.02831v1`:
+- `arXiv:2110.02831v2`:
   - Section 1, Eq. ``: `dyckConstrainedFiberSeries_up_zero`,
     `isAnchoredMobiusRecurrence_zero_dyckConstrainedFiberSeries_up`,
     `dyckConstrainedFiberSeries_up_eq_heightConstrainedDyckSeries`,

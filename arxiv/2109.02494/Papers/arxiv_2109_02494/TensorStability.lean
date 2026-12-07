@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Philipp Grohs, Lukas Liehr, "Stable Gabor
-   phase retrieval in Gaussian shift-invariant spaces via biorthogonality", arXiv:2109.02494v1,
+   phase retrieval in Gaussian shift-invariant spaces via biorthogonality", arXiv:2109.02494v4,
    https://arxiv.org/abs/2109.02494, DOI: https://doi.org/10.1007/s00365-023-09629-1. Original
    paper copyright (c) 2023 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -20,7 +20,7 @@ import Papers.arxiv_2109_02494.ThetaReciprocal
 # Global $L^2$ and RKHS Stability of Tensor Products in Gaussian Shift-Invariant Spaces
 
 Formalization of the first half of Section 3.2 (`sec:stab`, `main.tex:641-711, 862-879`) of
-Grohs–Liehr (*Constr. Approx.* 59 (2024), 61–111, `arXiv:2109.02494v1`) under standard Lean axioms:
+Grohs–Liehr (*Constr. Approx.* 59 (2024), 61–111, `arXiv:2109.02494v4`) under standard Lean axioms:
 
 - Shift-invariant embeddings $V_\beta^1(\varphi^\sigma) \subseteq V_\beta^2(\varphi^\sigma) \cap
   V_\beta^\infty(\varphi^\sigma)$ (`inShiftSpace_one_imp_two_and_top`), membership of

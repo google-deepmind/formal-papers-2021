@@ -590,39 +590,86 @@ theorem hasFDerivAt_symAdjoint_state {n m : ℕ}
 
 /-! ### Nonlinear Sign Counterexample (Section 3.2 Erratum Verification) -/
 
-/-- Concrete `Fin 2` nonlinear residual exhibiting the exact signs of the state-perturbation
-derivatives `D_x(symTangent)[dx]` (`-1/4 ≠ 1/4`) and `D_x(symAdjoint)[dx]` (`1/2 ≠ 3/2`). -/
+/-- Concrete `Fin 2` nonlinear residual at a primal root `R (x, p) = 0` with nonsingular `R_x`
+exhibiting the exact signs of `D_x(symTangent)[dx]`, `D_x(symAdjointAux)[dx]`, and
+`D_x(symAdjoint)[dx]` and refuting the omitted minus signs in `paper.tex` lines 387/398, 419, and
+435–436. -/
 theorem erratum2_nonlinear_sign_counterexample :
     let R : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2) :=
       fun qp ↦ WithLp.toLp 2
-        ![1 / 2 * (qp.1.ofLp 0) ^ 2 + (qp.1.ofLp 0) * (qp.2.ofLp 0), qp.1.ofLp 1]
+        ![1 / 2 * (qp.1.ofLp 0) ^ 2 + (qp.1.ofLp 0) * (qp.2.ofLp 0) - 3 / 2, qp.1.ofLp 1]
     let x : EuclideanSpace ℝ (Fin 2) := WithLp.toLp 2 ![1, 0]
     let p : EuclideanSpace ℝ (Fin 2) := WithLp.toLp 2 ![1, 0]
     let pdot : EuclideanSpace ℝ (Fin 2) := WithLp.toLp 2 ![1, 0]
     let xbar : EuclideanSpace ℝ (Fin 2) := WithLp.toLp 2 ![-2, 0]
     let dx : EuclideanSpace ℝ (Fin 2) := WithLp.toLp 2 ![1, 0]
+    let xdot := symTangent R x p pdot
+    let z := symAdjointAux R x p xbar
+    R (x, p) = 0 ∧
+    (jacX R x p).det ≠ 0 ∧
     ((fderiv ℝ (fun x' ↦ symTangent R x' p pdot) x dx).ofLp 0 = -(1 / 4 : ℝ) ∧
-      -(1 / 4 : ℝ) ≠ 1 / 4) ∧
+      (((jacX R x p)⁻¹ * (deltaTanJacX R x p xdot + deltaTanJacP R x p pdot)).toEuclideanLin
+        dx).ofLp 0 = (1 / 4 : ℝ) ∧
+      fderiv ℝ (fun x' ↦ symTangent R x' p pdot) x dx ≠
+        ((jacX R x p)⁻¹ *
+          (deltaTanJacX R x p xdot + deltaTanJacP R x p pdot)).toEuclideanLin dx) ∧
+    ((fderiv ℝ (fun x' ↦ symAdjointAux R x' p xbar) x dx).ofLp 0 = -(1 / 2 : ℝ) ∧
+      ((((jacX R x p)ᵀ)⁻¹ * deltaAdjJacX R x p z).toEuclideanLin dx).ofLp 0 = (1 / 2 : ℝ) ∧
+      fderiv ℝ (fun x' ↦ symAdjointAux R x' p xbar) x dx ≠
+        (((jacX R x p)ᵀ)⁻¹ * deltaAdjJacX R x p z).toEuclideanLin dx) ∧
     ((fderiv ℝ (fun x' ↦ symAdjoint R x' p xbar) x dx).ofLp 0 = (1 / 2 : ℝ) ∧
-      (1 / 2 : ℝ) ≠ 3 / 2) := by
-  intro R x p pdot xbar dx
+      ((deltaAdjJacP R x p z +
+        (jacP R x p)ᵀ * ((jacX R x p)ᵀ)⁻¹ * deltaAdjJacX R x p z).toEuclideanLin dx).ofLp 0 =
+          (3 / 2 : ℝ) ∧
+      fderiv ℝ (fun x' ↦ symAdjoint R x' p xbar) x dx ≠
+        (deltaAdjJacP R x p z +
+          (jacP R x p)ᵀ * ((jacX R x p)ᵀ)⁻¹ * deltaAdjJacX R x p z).toEuclideanLin dx ∧
+      ‖fderiv ℝ (fun x' ↦ symAdjoint R x' p xbar) x dx‖ ≠
+        ‖(deltaAdjJacP R x p z +
+          (jacP R x p)ᵀ * ((jacX R x p)ᵀ)⁻¹ * deltaAdjJacX R x p z).toEuclideanLin dx‖) := by
+  intro R x p pdot xbar dx xdot z
   let coord0 : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ :=
     ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 ↦ ℝ) 0 ∘L
       (WithLp.linearEquiv 2 ℝ (Fin 2 → ℝ)).toContinuousLinearEquiv.toContinuousLinearMap
   let coord1 : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ :=
     ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 ↦ ℝ) 1 ∘L
       (WithLp.linearEquiv 2 ℝ (Fin 2 → ℝ)).toContinuousLinearEquiv.toContinuousLinearMap
+  have hroot : R (x, p) = 0 := by
+    apply WithLp.ofLp_injective 2
+    ext i
+    fin_cases i <;> norm_num [R, x, p]
+  have hR_cd : ContDiffAt ℝ 2 R (x, p) := by
+    let c10 : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ :=
+      coord0 ∘L ContinuousLinearMap.fst ℝ _ _
+    let c20 : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ :=
+      coord0 ∘L ContinuousLinearMap.snd ℝ _ _
+    let c11 : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ :=
+      coord1 ∘L ContinuousLinearMap.fst ℝ _ _
+    let e2 := (WithLp.linearEquiv 2 ℝ (Fin 2 → ℝ)).symm.toContinuousLinearEquiv
+    have hpi : ContDiff ℝ 2 (fun qp : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2) ↦
+        ![1 / 2 * (c10 qp) ^ 2 + (c10 qp) * (c20 qp) - 3 / 2, c11 qp]) := by
+      refine contDiff_pi.mpr fun i ↦ ?_
+      fin_cases i
+      · exact (((contDiff_const.mul (c10.contDiff.pow 2)).add
+          (c10.contDiff.mul c20.contDiff)).sub contDiff_const)
+      · exact c11.contDiff
+    have hcomp : R = e2 ∘ (fun qp : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2) ↦
+        ![1 / 2 * (c10 qp) ^ 2 + (c10 qp) * (c20 qp) - 3 / 2, c11 qp]) := by
+      ext qp i
+      fin_cases i <;> rfl
+    rw [hcomp]
+    exact (e2.contDiff.comp hpi).contDiffAt
   have hjacX : ∀ x' : EuclideanSpace ℝ (Fin 2),
       jacX R x' p = !![x'.ofLp 0 + 1, 0; 0, 1] := by
     intro x'
     have h0 : (fun y : EuclideanSpace ℝ (Fin 2) ↦ (R (y, p)).ofLp 0) =
-        fun y ↦ 1 / 2 * (coord0 y) ^ 2 + (coord0 y) * 1 := by
+        fun y ↦ 1 / 2 * (coord0 y) ^ 2 + (coord0 y) * 1 - 3 / 2 := by
       ext y; simp [R, p, coord0]
     have hd0 : HasFDerivAt (fun y : EuclideanSpace ℝ (Fin 2) ↦ (R (y, p)).ofLp 0)
         (((x'.ofLp 0 + 1) • coord0)) x' := by
       rw [h0]
-      convert ((coord0.hasFDerivAt (x := x')).pow 2 |>.const_mul (1 / 2)).add
-        ((coord0.hasFDerivAt (x := x')).mul_const 1) using 1
+      convert (((coord0.hasFDerivAt (x := x')).pow 2 |>.const_mul (1 / 2)).add
+        ((coord0.hasFDerivAt (x := x')).mul_const 1)).sub_const (3 / 2 : ℝ) using 1
       ext v
       simp [coord0]
       ring
@@ -649,17 +696,20 @@ theorem erratum2_nonlinear_sign_counterexample :
     · change (fderiv ℝ (fun y ↦ (R (y, p)).ofLp 1) x') (EuclideanSpace.single 1 1) =
         !![x'.ofLp 0 + 1, 0; 0, 1] 1 1
       rw [hd1.fderiv]; simp [coord1, EuclideanSpace.single]
+  have hdet : (jacX R x p).det ≠ 0 := by
+    rw [hjacX x]
+    norm_num [Matrix.det_fin_two, x]
   have hjacP : ∀ x' : EuclideanSpace ℝ (Fin 2),
       jacP R x' p = !![x'.ofLp 0, 0; 0, 0] := by
     intro x'
     have h0 : (fun q : EuclideanSpace ℝ (Fin 2) ↦ (R (x', q)).ofLp 0) =
-        fun q ↦ 1 / 2 * (x'.ofLp 0) ^ 2 + (x'.ofLp 0) * (coord0 q) := by
+        fun q ↦ 1 / 2 * (x'.ofLp 0) ^ 2 + (x'.ofLp 0) * (coord0 q) - 3 / 2 := by
       ext q; simp [R, coord0]
     have hd0 : HasFDerivAt (fun q : EuclideanSpace ℝ (Fin 2) ↦ (R (x', q)).ofLp 0)
         ((x'.ofLp 0) • coord0) p := by
       rw [h0]
-      convert (hasFDerivAt_const _ p).add
-        ((coord0.hasFDerivAt (x := p)).const_mul (x'.ofLp 0)) using 1
+      convert ((hasFDerivAt_const _ p).add
+        ((coord0.hasFDerivAt (x := p)).const_mul (x'.ofLp 0))).sub_const (3 / 2 : ℝ) using 1
       ext v
       simp [coord0]
     have h1 : (fun q : EuclideanSpace ℝ (Fin 2) ↦ (R (x', q)).ofLp 1) =
@@ -707,6 +757,11 @@ theorem erratum2_nonlinear_sign_counterexample :
     simp [Matrix.toLpLin_apply, pdot]
     field_simp [hne]
     ring
+  have hev_adjAux : (fun x' ↦ (symAdjointAux R x' p xbar).ofLp 0) =ᶠ[𝓝 x]
+      fun x' ↦ 2 * (x'.ofLp 0 + 1)⁻¹ := by
+    filter_upwards [hev_ne] with x' hne
+    rw [symAdjointAux_def, ← Matrix.transpose_nonsing_inv, hinv_mat x' hne]
+    simp [Matrix.toLpLin_apply, xbar]
   have hev_adj : (fun x' ↦ (symAdjoint R x' p xbar).ofLp 0) =ᶠ[𝓝 x]
       fun x' ↦ 2 - 2 * (x'.ofLp 0 + 1)⁻¹ := by
     filter_upwards [hev_ne] with x' hne
@@ -735,6 +790,13 @@ theorem erratum2_nonlinear_sign_counterexample :
     convert (hasFDerivAt_const (-1 : ℝ) x).add hderiv_inv using 1
     ext v
     simp
+  have hadjAux_fderiv : HasFDerivAt (fun x' ↦ (symAdjointAux R x' p xbar).ofLp 0)
+      ((-(1 / 2 : ℝ)) • coord0) x := by
+    refine (HasFDerivAt.congr_of_eventuallyEq ?_ hev_adjAux)
+    convert hderiv_inv.const_mul (2 : ℝ) using 1
+    ext v
+    simp only [smul_apply, smul_eq_mul]
+    ring
   have hadj_fderiv : HasFDerivAt (fun x' ↦ (symAdjoint R x' p xbar).ofLp 0)
       ((1 / 2 : ℝ) • coord0) x := by
     refine (HasFDerivAt.congr_of_eventuallyEq ?_ hev_adj)
@@ -751,20 +813,127 @@ theorem erratum2_nonlinear_sign_counterexample :
         rw [symTangent_def, hinv_mat x' hne, hjacP x']
         simp [toEuclideanLin_apply_ofLp, Fin.sum_univ_two]
       exact (differentiableAt_const (0 : ℝ)).congr_of_eventuallyEq hev0
+  have hadjAux_diff : DifferentiableAt ℝ (fun x' ↦ symAdjointAux R x' p xbar) x := by
+    refine differentiableAt_coord_iff.mpr fun i ↦ ?_
+    fin_cases i
+    · exact hadjAux_fderiv.differentiableAt
+    · have hev0 : (fun x' ↦ (symAdjointAux R x' p xbar).ofLp 1) =ᶠ[𝓝 x] fun _ ↦ (0 : ℝ) := by
+        filter_upwards [hev_ne] with x' hne
+        rw [symAdjointAux_def, ← Matrix.transpose_nonsing_inv, hinv_mat x' hne]
+        simp [xbar]
+      exact (differentiableAt_const (0 : ℝ)).congr_of_eventuallyEq hev0
+  have hadj_diff1 : (fun x' ↦ (symAdjoint R x' p xbar).ofLp 1) =ᶠ[𝓝 x] fun _ ↦ (0 : ℝ) := by
+    filter_upwards [hev_ne] with x' hne
+    rw [symAdjoint_eq_neg_transpose_inv_mul, ← Matrix.transpose_nonsing_inv, hinv_mat x' hne,
+      hjacP x']
+    simp [toEuclideanLin_apply_ofLp, Fin.sum_univ_two]
   have hadj_diff : DifferentiableAt ℝ (fun x' ↦ symAdjoint R x' p xbar) x := by
     refine differentiableAt_coord_iff.mpr fun i ↦ ?_
     fin_cases i
     · exact hadj_fderiv.differentiableAt
-    · have hev0 : (fun x' ↦ (symAdjoint R x' p xbar).ofLp 1) =ᶠ[𝓝 x] fun _ ↦ (0 : ℝ) := by
-        filter_upwards [hev_ne] with x' hne
-        rw [symAdjoint_eq_neg_transpose_inv_mul, ← Matrix.transpose_nonsing_inv, hinv_mat x' hne,
-          hjacP x']
-        simp [toEuclideanLin_apply_ofLp, Fin.sum_univ_two]
-      exact (differentiableAt_const (0 : ℝ)).congr_of_eventuallyEq hev0
-  refine ⟨⟨?_, by norm_num⟩, ⟨?_, by norm_num⟩⟩
-  · rw [← fderiv_coord_apply htan_diff 0 dx, htan_fderiv.fderiv]
+    · exact (differentiableAt_const (0 : ℝ)).congr_of_eventuallyEq hadj_diff1
+  have htan0 : (fderiv ℝ (fun x' ↦ symTangent R x' p pdot) x dx).ofLp 0 = -(1 / 4 : ℝ) := by
+    rw [← fderiv_coord_apply htan_diff 0 dx, htan_fderiv.fderiv]
     simp [coord0, dx]
-  · rw [← fderiv_coord_apply hadj_diff 0 dx, hadj_fderiv.fderiv]
+  have hadjAux0 : (fderiv ℝ (fun x' ↦ symAdjointAux R x' p xbar) x dx).ofLp 0 = -(1 / 2 : ℝ) := by
+    rw [← fderiv_coord_apply hadjAux_diff 0 dx, hadjAux_fderiv.fderiv]
     simp [coord0, dx]
+  have hadj_vec : fderiv ℝ (fun x' ↦ symAdjoint R x' p xbar) x dx = WithLp.toLp 2 ![1 / 2, 0] := by
+    apply WithLp.ofLp_injective 2
+    ext i
+    fin_cases i
+    · change (fderiv ℝ (fun x' ↦ symAdjoint R x' p xbar) x dx).ofLp 0 = 1 / 2
+      rw [← fderiv_coord_apply hadj_diff 0 dx, hadj_fderiv.fderiv]
+      simp [coord0, dx]
+    · change (fderiv ℝ (fun x' ↦ symAdjoint R x' p xbar) x dx).ofLp 1 = 0
+      rw [← fderiv_coord_apply hadj_diff 1 dx, hadj_diff1.fderiv_eq]
+      simp
+  have htan_err_eq :
+      ((jacX R x p)⁻¹ * (deltaTanJacX R x p xdot + deltaTanJacP R x p pdot)).toEuclideanLin dx =
+        -(fderiv ℝ (fun x' ↦ symTangent R x' p pdot) x dx) := by
+    have hf := (hasFDerivAt_symTangent_state hR_cd hdet pdot).fderiv
+    have hdx := congrArg (fun L ↦ L dx) hf
+    simp only [neg_apply, Matrix.toEuclideanCLM_apply] at hdx
+    rw [hdx, neg_neg]
+  have htan_err0 :
+      (((jacX R x p)⁻¹ * (deltaTanJacX R x p xdot + deltaTanJacP R x p pdot)).toEuclideanLin
+        dx).ofLp 0 = (1 / 4 : ℝ) := by
+    rw [htan_err_eq, PiLp.neg_apply, htan0]
+    norm_num
+  have htan_ne : fderiv ℝ (fun x' ↦ symTangent R x' p pdot) x dx ≠
+      ((jacX R x p)⁻¹ * (deltaTanJacX R x p xdot + deltaTanJacP R x p pdot)).toEuclideanLin dx := by
+    intro heq
+    have h0 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) ↦ v.ofLp 0) heq
+    rw [htan0, htan_err0] at h0
+    norm_num at h0
+  have hadjAux_err_eq :
+      (((jacX R x p)ᵀ)⁻¹ * deltaAdjJacX R x p z).toEuclideanLin dx =
+        -(fderiv ℝ (fun x' ↦ symAdjointAux R x' p xbar) x dx) := by
+    have hf := (hasFDerivAt_symAdjointAux_state hR_cd hdet xbar).fderiv
+    have hdx := congrArg (fun L ↦ L dx) hf
+    simp only [neg_apply, Matrix.toEuclideanCLM_apply] at hdx
+    rw [hdx, neg_neg]
+  have hadjAux_err0 :
+      ((((jacX R x p)ᵀ)⁻¹ * deltaAdjJacX R x p z).toEuclideanLin dx).ofLp 0 = (1 / 2 : ℝ) := by
+    rw [hadjAux_err_eq, PiLp.neg_apply, hadjAux0]
+    norm_num
+  have hadjAux_ne : fderiv ℝ (fun x' ↦ symAdjointAux R x' p xbar) x dx ≠
+      (((jacX R x p)ᵀ)⁻¹ * deltaAdjJacX R x p z).toEuclideanLin dx := by
+    intro heq
+    have h0 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) ↦ v.ofLp 0) heq
+    rw [hadjAux0, hadjAux_err0] at h0
+    norm_num at h0
+  have hadj_tail_vec :
+      ((jacP R x p)ᵀ * ((jacX R x p)ᵀ)⁻¹ * deltaAdjJacX R x p z).toEuclideanLin dx =
+        WithLp.toLp 2 ![1 / 2, 0] := by
+    rw [Matrix.mul_assoc, toEuclideanLin_mul_apply, hadjAux_err_eq, hjacP x]
+    apply WithLp.ofLp_injective 2
+    ext i
+    fin_cases i <;> dsimp only
+    · simp [-symAdjointAux_apply, toEuclideanLin_apply_ofLp, Fin.sum_univ_two, x, hadjAux0]
+    · simp [toEuclideanLin_apply_ofLp, Fin.sum_univ_two]
+  have hadj_err_vec :
+      (deltaAdjJacP R x p z +
+        (jacP R x p)ᵀ * ((jacX R x p)ᵀ)⁻¹ * deltaAdjJacX R x p z).toEuclideanLin dx =
+        WithLp.toLp 2 ![3 / 2, 0] := by
+    have hf := (hasFDerivAt_symAdjoint_state hR_cd hdet xbar).fderiv
+    have hdx := congrArg (fun L ↦ L dx) hf
+    change fderiv ℝ (fun x' ↦ symAdjoint R x' p xbar) x dx =
+      (deltaAdjJacP R x p z -
+        (jacP R x p)ᵀ * ((jacX R x p)ᵀ)⁻¹ * deltaAdjJacX R x p z).toEuclideanLin dx at hdx
+    rw [toEuclideanLin_sub_apply, hadj_vec, hadj_tail_vec] at hdx
+    have hdeltaP : (deltaAdjJacP R x p z).toEuclideanLin dx = WithLp.toLp 2 ![1, 0] := by
+      have hsum := congrArg (· + WithLp.toLp 2 ![1 / 2, 0]) hdx.symm
+      simpa [sub_add_cancel] using hsum.trans (by
+        apply WithLp.ofLp_injective 2; ext i; fin_cases i <;> norm_num)
+    rw [toEuclideanLin_add_apply, hdeltaP, hadj_tail_vec]
+    apply WithLp.ofLp_injective 2
+    ext i
+    fin_cases i <;> norm_num
+  have hadj0 : (fderiv ℝ (fun x' ↦ symAdjoint R x' p xbar) x dx).ofLp 0 = (1 / 2 : ℝ) := by
+    rw [hadj_vec]; rfl
+  have hadj_err0 :
+      ((deltaAdjJacP R x p z +
+        (jacP R x p)ᵀ * ((jacX R x p)ᵀ)⁻¹ * deltaAdjJacX R x p z).toEuclideanLin dx).ofLp 0 =
+        (3 / 2 : ℝ) := by
+    rw [hadj_err_vec]; rfl
+  have hadj_ne : fderiv ℝ (fun x' ↦ symAdjoint R x' p xbar) x dx ≠
+      (deltaAdjJacP R x p z +
+        (jacP R x p)ᵀ * ((jacX R x p)ᵀ)⁻¹ * deltaAdjJacX R x p z).toEuclideanLin dx := by
+    intro heq
+    have h0 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) ↦ v.ofLp 0) heq
+    rw [hadj0, hadj_err0] at h0
+    norm_num at h0
+  have hadj_norm_ne : ‖fderiv ℝ (fun x' ↦ symAdjoint R x' p xbar) x dx‖ ≠
+      ‖(deltaAdjJacP R x p z +
+        (jacP R x p)ᵀ * ((jacX R x p)ᵀ)⁻¹ * deltaAdjJacX R x p z).toEuclideanLin dx‖ := by
+    rw [hadj_vec, hadj_err_vec, EuclideanSpace.norm_eq, EuclideanSpace.norm_eq,
+      Fin.sum_univ_two, Fin.sum_univ_two]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Real.norm_eq_abs,
+      sq_abs, ne_eq, zero_pow (by norm_num : 2 ≠ 0), add_zero]
+    rw [Real.sqrt_sq (by norm_num), Real.sqrt_sq (by norm_num)]
+    norm_num
+  exact ⟨hroot, hdet, ⟨htan0, htan_err0, htan_ne⟩, ⟨hadjAux0, hadjAux_err0, hadjAux_ne⟩,
+    ⟨hadj0, hadj_err0, hadj_ne, hadj_norm_ne⟩⟩
 
 end Papers.arxiv_2106_08714

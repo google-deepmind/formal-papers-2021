@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sina Rezaei Aghdam, Ehsan Amid, Marija
    Furdek, Alexandre Graell i Amat, "Privacy-Preserving Wireless Federated Learning Exploiting
-   Inherent Hardware Impairments", arXiv:2102.10639 (v1), https://arxiv.org/abs/2102.10639.
+   Inherent Hardware Impairments", arXiv:2102.10639 (v2), https://arxiv.org/abs/2102.10639.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 # Adaptive vs. Non-Adaptive Privacy Loss and Main $(\varepsilon, \delta)$-DP Theorems
 
 This module formalizes the second half of Section III of Sina Rezaei Aghdam, Ehsan Amid, Marija
-Furdek, and Alexandre Graell i Amat (`arXiv:2102.10639v1`), proving the exact Gaussian law of the
+Furdek, and Alexandre Graell i Amat (`arXiv:2102.10639v2`), proving the exact Gaussian law of the
 linear privacy-loss term in the deterministic case, refuting the intermediate symmetry step on the
 adaptive random-threshold event while satisfying $s = \varepsilon - \nu/2 > 0$, and proving the
 main unconditional $T$-round adaptive $(\varepsilon, \delta)$-differential privacy theorems for
@@ -50,7 +50,7 @@ both general local-gradient maps and concrete over-the-air distributed SGD.
 
 ## Source correspondence
 
-From `CAMAD_v1.tex` (`arXiv:2102.10639v1`,
+From `CAMAD_v1.tex` (`arXiv:2102.10639v2`,
 Section III, compiled Eqs. (12)–(24)):
 
 - Eqs. (19)–(22) (`\label{eq:violprb}`, line 381, `\label{eq:bound_expression}`, `\label{eq:s}`,

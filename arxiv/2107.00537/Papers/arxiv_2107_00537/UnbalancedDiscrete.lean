@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Christophe Renaudin, Matthieu Martin,
-   "About evaluation metrics for contextual uplift modeling", arXiv:2107.00537 (v1),
+   "About evaluation metrics for contextual uplift modeling", arXiv:2107.00537 (v3),
    https://arxiv.org/abs/2107.00537v1. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Papers.arxiv_2107_00537.Unbalanced
 This module formalizes, under standard Lean axioms, the discrete logged-bandit uplift curve and
 AUUC/AUNUC estimators together with iso-predicted-uplift tie-block interpolation from Christophe
 Renaudin and Matthieu Martin, *About evaluation metrics for contextual uplift modeling*
-(`arXiv:2107.00537v1`, Sections 6.4–6.5; measure-theoretic two-axis re-balancing from Sections
+(`arXiv:2107.00537v3`, Sections 6.4–6.5; measure-theoretic two-axis re-balancing from Sections
 6.1–6.3 and Appendix B is formalized in `Papers.arxiv_2107_00537.Unbalanced`).
 
 ## Main declarations
@@ -51,7 +51,7 @@ Renaudin and Matthieu Martin, *About evaluation metrics for contextual uplift mo
 ## Formalization notes
 
 Two minor discrepancies in Section 6.5 (`section_unbalanced_dataset.tex` lines 135–144,
-`arXiv:2107.00537v1`) are recorded in `README.md#formalization-notes` alongside compiling
+`arXiv:2107.00537v3`) are recorded in `README.md#formalization-notes` alongside compiling
 witnesses and repaired theorems:
 1. On line 135, the block-end set $L$ on a decreasingly sorted dataset is printed with a reversed
    strict inequality $\widehat{u}(i) < \widehat{u}(i + 1) \lor i = N$, which collapses to $\{N\}$

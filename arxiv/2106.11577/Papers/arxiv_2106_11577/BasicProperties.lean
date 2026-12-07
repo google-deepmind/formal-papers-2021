@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Liwei Zhang, Yule Zhang, Jia Wu, Xiantao
    Xiao, "Solving Stochastic Optimization with Expectation Constraints Efficiently by a
-   Stochastic Augmented Lagrangian-Type Algorithm", arXiv:2106.11577v1,
+   Stochastic Augmented Lagrangian-Type Algorithm", arXiv:2106.11577v3,
    https://arxiv.org/abs/2106.11577. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ Deterministic one-step subproblem optimality and primal displacement bounds, Sla
 inner-product inequality, multi-step piecewise Lyapunov drift of the dual multiplier norm, and
 expectation and high-probability multiplier bounds for Liwei Zhang, Yule Zhang, Jia Wu, and
 Xiantao Xiao, *Solving Stochastic Optimization with Expectation Constraints Efficiently by a
-Stochastic Augmented Lagrangian-Type Algorithm* (`arXiv:2106.11577v1`).
+Stochastic Augmented Lagrangian-Type Algorithm* (`arXiv:2106.11577v3`).
 
 ## Main declarations
 
@@ -59,7 +59,7 @@ Stochastic Augmented Lagrangian-Type Algorithm* (`arXiv:2106.11577v1`).
 
 ## Formalization Notes
 
-Lemma 5 (``) in `arXiv:2106.11577v1` states its jump and drift hypotheses for
+Lemma 5 (``) in `arXiv:2106.11577v3` states its jump and drift hypotheses for
 `t ≥ 1` rather than `t ≥ 0`; `integral_norm_slpmmDual_le_psi` and
 `measureReal_norm_slpmmDual_ge_le` supply Lemma 4 (``) for all `k : ℕ` (`0 ≤ k`)
 into `ProbabilityTheory.integral_le_of_piecewise_drift` and

@@ -12,7 +12,6 @@ module
 
 public import Papers.arxiv_2111_04296.SubsetQuadrupleCounting
 public import Mathlib.Probability.Moments.Variance
-import all Papers.arxiv_2111_04296.Defs
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Order.ConditionallyCompleteLattice.Finset
@@ -47,10 +46,10 @@ arbitrary matrices under `2 K_n d^2 ≤ n` using standard Lean axioms.
 ## Source correspondence
 
 * `main.tex`:
-  * Theorem 2.2 (``, lines 128–135): `maxFourthMoment`, `IsRandomTensorModelWith`,
+  * Theorem 2.2 (lines 128–135): `maxFourthMoment`, `IsRandomTensorModelWith`,
     `theorem_2_2_diag`, `theorem_2_2_offDiag`, `theorem_2_2_general`, `theorem_2_2`,
     `variance_quadForm_symmetricTensorVector_le`.
-  * Proof of Theorem 2.2 (lines 173–217, labeled `\begin{proof}[Proof of Theorem \ref{th:1}.]` in
+  * Proof of Theorem 2.2 (lines 173–217, mislabeled "Proof of Theorem 2.1." in
     the source text): diagonal covariance expansion and hypergeometric-to-binomial bound
     (lines 173–182), zero-diagonal intersection-size decomposition `Δ_t`, `Λ_c` fourth-moment
     factorization, `Γ(s, t)` fiber bound via `lemma_3_1`, and geometric series estimate
@@ -147,7 +146,7 @@ lemma isRandomTensorModelWith_iff {Ω : Type*} [MeasurableSpace Ω] (P : Measure
         (∀ α, ∫ ω, X α ω ^ 2 ∂P = 1) ∧ (∀ ω i, x ω i = ∏ α ∈ i.1, X α ω) := by rfl
 
 /-- Any explicit-generator tensor realization satisfies the standing `IsRandomTensorModel`
-predicate of Definition 1.1 (``). -/
+predicate of Definition 1.1. -/
 lemma IsRandomTensorModelWith.isRandomTensorModel {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {n d : ℕ} {X : Fin n → Ω → ℝ} {x : Ω → tensorProductIndex n d → ℝ}
     (hx : IsRandomTensorModelWith P X x) :

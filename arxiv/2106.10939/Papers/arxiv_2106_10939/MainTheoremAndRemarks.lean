@@ -36,7 +36,7 @@ import Mathlib.MeasureTheory.Measure.WithDensity
 
 This module combines all six asymptotic regimes of Theorem 1 of Thierry Huillet
 and Martin Möhle, *Asymptotic genealogies for a class of generalized Wright–Fisher models*
-(`arXiv:2106.10939v1`), connects them with the Section 1 effective population size bounds, and
+(`arXiv:2106.10939v2`), connects them with the Section 1 effective population size bounds, and
 formalizes Remarks 1 and 2 of Section 2.
 
 ## Main declarations
@@ -59,7 +59,7 @@ All declarations below belong to namespace `Papers.arxiv_2106_10939`:
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2106.10939v1`), Section 2 (`\label{results}`,
+* `main.tex` (`arXiv:2106.10939v2`), Section 2 (`\label{results}`,
   lines 418–524): Theorem 1, Remark 1, and Remark 2.
 
 ## Formalization notes

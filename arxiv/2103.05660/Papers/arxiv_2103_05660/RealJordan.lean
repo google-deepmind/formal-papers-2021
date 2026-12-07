@@ -20,7 +20,7 @@ import TauCeti.Analysis.Normed.Algebra.MatrixExponential
 /-!
 # Block Invariant Subspaces, ICIS, and Fundamental Solutions
 
-This module builds on `Papers.«arxiv-2103.05660».RealJordanCore` to prove the remaining main
+This module builds on `Papers.arxiv_2103_05660.RealJordanCore` to prove the remaining main
 results of Section 2 and Supplementary Section S4 of Qiu, Xu, Soltanalizadeh, and Wu
 (`arXiv:2103.05660v1`):
 
@@ -285,8 +285,8 @@ theorem blockWeightNorm_def (D : RealJordanDecomp A) (x₀ : Fin d → ℝ) (k :
       match D.blockEquiv.symm k with
       | Sum.inl i => |D.tildeInit x₀ (D.realCol i)|
       | Sum.inr j => Real.sqrt
-          (D.tildeInit x₀ (D.complexColFst j) ^ 2 + D.tildeInit x₀ (D.complexColSnd j) ^ 2) := by
-  rfl
+          (D.tildeInit x₀ (D.complexColFst j) ^ 2 + D.tildeInit x₀ (D.complexColSnd j) ^ 2) :=
+        by rfl
 
 @[simp, grind =] theorem blockWeightNorm_realBlock (D : RealJordanDecomp A) (x₀ : Fin d → ℝ)
     (i : Fin D.kReal) :
@@ -950,6 +950,86 @@ theorem icis_eq_of_orthogonal_real [NeZero d] (D : RealJordanDecomp A) (hk : D.k
     · rw [blockEquiv_inl, blockWeightNorm_realBlock, tildeInit_def, hQinv]
       exact Finset.inf'_le (fun r : Fin d ↦ |(D.Qᵀ *ᵥ x₀) r|) (Finset.mem_univ (D.realCol i))
     · exact Fin.elim0 (hk ▸ j)
+
+/-- Without column normalization (`IsComplexUnitNormalized`), `ICIS(x₀; A)` is not invariant across
+real Jordan decompositions $A = Q \Lambda Q^{-1}$: scaling $Q \mapsto 2 Q$ halves `D.icis`. -/
+theorem exists_icis_ne_of_not_isComplexUnitNormalized :
+    ∃ (D₁ D₂ : RealJordanDecomp (1 : Matrix (Fin 1) (Fin 1) ℝ)) (x₀ : Fin 1 → ℝ),
+      D₁.HasDistinctEigenvalues ∧ D₂.HasDistinctEigenvalues ∧
+        D₁.IsComplexUnitNormalized ∧ ¬ D₂.IsComplexUnitNormalized ∧
+        D₁.icis x₀ = 1 ∧ D₂.icis x₀ = 1 / 2 ∧ D₁.icis x₀ ≠ D₂.icis x₀ := by
+  let x₀ : Fin 1 → ℝ := fun _ ↦ 1
+  have hJ : mkJordanMatrix 1 0 rfl (fun _ ↦ (1 : ℝ)) Fin.elim0 Fin.elim0 =
+      (1 : Matrix (Fin 1) (Fin 1) ℝ) := by
+    let e := mkDimEquiv 1 0 rfl
+    have he : e.symm 0 = Sum.inl 0 := e.symm_apply_eq.mpr (Fin.ext (by simp [e]))
+    ext i j; fin_cases i; fin_cases j
+    simp [mkJordanMatrix_def, show mkDimEquiv 1 0 rfl = e from rfl, he]
+  let Q₂ : Matrix (Fin 1) (Fin 1) ℝ := (2 : ℝ) • 1
+  have hQ₂_inv : Q₂⁻¹ = (2⁻¹ : ℝ) • (1 : Matrix (Fin 1) (Fin 1) ℝ) := Matrix.inv_eq_right_inv <| by
+    ext i j; fin_cases i; fin_cases j; simp [Q₂]
+  have hQ₂_unit : IsUnit Q₂ := by
+    rw [Matrix.isUnit_iff_isUnit_det]
+    have hdet : Q₂.det = 2 := by simp [Q₂]
+    rw [hdet]
+    exact Ne.isUnit (by norm_num)
+  let D₁ : RealJordanDecomp (1 : Matrix (Fin 1) (Fin 1) ℝ) :=
+    { kReal := 1, kComplex := 0, dim_eq := rfl, realEig := fun _ ↦ 1, complexRe := Fin.elim0,
+      complexIm := Fin.elim0, Q := 1, isUnit_Q := isUnit_one,
+      eq_conj := by rw [hJ]; simp }
+  let D₂ : RealJordanDecomp (1 : Matrix (Fin 1) (Fin 1) ℝ) :=
+    { kReal := 1, kComplex := 0, dim_eq := rfl, realEig := fun _ ↦ 1, complexRe := Fin.elim0,
+      complexIm := Fin.elim0, Q := Q₂, isUnit_Q := hQ₂_unit,
+      eq_conj := by rw [hJ, hQ₂_inv]; simp [Q₂] }
+  have hd1 : D₁.HasDistinctEigenvalues := by
+    rw [hasDistinctEigenvalues_iff]
+    refine ⟨fun i j _ ↦ Subsingleton.elim i j, fun j ↦ Fin.elim0 j, fun j ↦ Fin.elim0 j⟩
+  have hd2 : D₂.HasDistinctEigenvalues := by
+    rw [hasDistinctEigenvalues_iff]
+    refine ⟨fun i j _ ↦ Subsingleton.elim i j, fun j ↦ Fin.elim0 j, fun j ↦ Fin.elim0 j⟩
+  have hn1 : D₁.IsComplexUnitNormalized := by
+    rw [isComplexUnitNormalized_iff]
+    refine ⟨fun i ↦ ?_, fun j ↦ Fin.elim0 j⟩
+    rw [Subsingleton.elim (D₁.realCol i) 0]; simp [D₁]
+  have hn2 : ¬ D₂.IsComplexUnitNormalized := by
+    rw [isComplexUnitNormalized_iff]
+    intro h
+    have h0 := h.1 0
+    rw [Subsingleton.elim (D₂.realCol 0) 0] at h0
+    simp [D₂, Q₂] at h0
+    norm_num at h0
+  have hi1 : D₁.icis x₀ = 1 := by
+    rw [icis_eq_inf']
+    have h1 : ∀ k : Fin D₁.numBlocks, D₁.blockWeightNorm x₀ k = 1 := by
+      intro k
+      obtain ⟨u, rfl⟩ := D₁.blockEquiv.surjective k
+      rcases u with i | j
+      · have hi : i = 0 := Fin.ext (by have := i.2; dsimp [D₁] at this ⊢; omega)
+        rw [D₁.blockEquiv_inl, hi, blockWeightNorm_realBlock, tildeInit_def,
+          Subsingleton.elim (D₁.realCol 0) 0]
+        simp [D₁, x₀]
+      · exact Fin.elim0 j
+    exact le_antisymm
+      ((Finset.inf'_le _ (Finset.mem_univ (D₁.realBlock 0))).trans_eq (h1 _))
+      (Finset.le_inf' _ _ fun k _ ↦ (h1 k).ge)
+  have hi2 : D₂.icis x₀ = 1 / 2 := by
+    rw [icis_eq_inf']
+    have h1 : ∀ k : Fin D₂.numBlocks, D₂.blockWeightNorm x₀ k = 1 / 2 := by
+      intro k
+      obtain ⟨u, rfl⟩ := D₂.blockEquiv.surjective k
+      rcases u with i | j
+      · have hi : i = 0 := Fin.ext (by have := i.2; dsimp [D₂] at this ⊢; omega)
+        rw [D₂.blockEquiv_inl, hi, blockWeightNorm_realBlock, tildeInit_def,
+          Subsingleton.elim (D₂.realCol 0) 0]
+        change |((Q₂⁻¹ *ᵥ x₀) 0)| = 1 / 2
+        rw [hQ₂_inv, Matrix.smul_mulVec, Matrix.one_mulVec]
+        simp [x₀]
+      · exact Fin.elim0 j
+    exact le_antisymm
+      ((Finset.inf'_le _ (Finset.mem_univ (D₂.realBlock 0))).trans_eq (h1 _))
+      (Finset.le_inf' _ _ fun k _ ↦ (h1 k).ge)
+  refine ⟨D₁, D₂, x₀, hd1, hd2, hn1, hn2, hi1, hi2, ?_⟩
+  rw [hi1, hi2]; norm_num
 
 /-! ### Matrix Exponential and Linear Independence of Fundamental Solutions -/
 

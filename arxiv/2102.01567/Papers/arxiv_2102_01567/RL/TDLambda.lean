@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zaiwei Chen, Siva Theja Maguluri, Sanjay
    Shakkottai, Karthikeyan Shanmugam, "A Lyapunov Theory for Finite-Sample Guarantees of
-   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v1),
+   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v4),
    https://arxiv.org/abs/2102.01567. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -12,7 +12,7 @@ module
 public import Papers.arxiv_2102_01567.RL.TDLambda.Operators
 /-! # On-Policy $\mathrm{TD}(\lambda)$: Finite-Sample MSE Convergence Bound
 Finite-sample MSE bound for constant-step-size on-policy $\mathrm{TD}(\lambda)$
-(`arXiv:2102.01567v1`, Theorem 3.4).
+(`arXiv:2102.01567v4`, Theorem 3.4).
 ## Main declarations
 * `tdLambda_lyapunov_decomp`, `tdLambdaConstC1`, `tdLambdaConstC2`,
   `norm_tdLambdaIterate_sub_le`, `norm_tdLambdaIterate_sub_init_le`,
@@ -20,7 +20,7 @@ Finite-sample MSE bound for constant-step-size on-policy $\mathrm{TD}(\lambda)$
   `tdLambda_drift_term5_le`, `tdLambda_drift_term6_le`, `integral_tdLambda_drift_term2_le`,
   `tdLambda_finite_sample_bound`.
 ## Source correspondence
-`arXiv.tex` (`arXiv:2102.01567v1`): `\label{eq:TDlambda:composition}` (1829),
+`arXiv.tex` (`arXiv:2102.01567v4`): `\label{eq:TDlambda:composition}` (1829),
 `\label{le:TDlambda1}` (1836), `\label{le:TDlambda}` (1917), `\label{thm:TDlambda}` (707).
 ## Formalization notes
 * `\label{eq:TDlambda:composition}` (1833) and `\label{le:TDlambda}` (1922) write $2\alpha$ for

@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Albert T. Schmitz, Nicolas P. D. Sawaya,
 Sonika Johri, and A.Y. Matsuura, "Graph Optimization Perspective for Low-Depth Trotter-Suzuki
-Decomposition", arXiv:2103.08602 (v1), https://arxiv.org/abs/2103.08602.
+Decomposition", arXiv:2103.08602 (v2), https://arxiv.org/abs/2103.08602.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Linarith
 # Four-of-Nine Support Reduction, ASAP Gate Pace, and Ultra-Greedy Trotter Synthesis
 
 This module formalizes Section 5 (`circsynth_paper.tex` lines 449–469, Eq. 26) of
-`arXiv:2103.08602v1`: local Pauli-axis classification and the unit-support single-qubit rotation
+`arXiv:2103.08602v2`: local Pauli-axis classification and the unit-support single-qubit rotation
 rule, the $\mathcal{O}(1)$ local two-qubit support-change formula under TQE gates, the
 Four-of-Nine Support Reduction Theorem across all nine nonzero two-qubit bit configurations,
 ASAP gate scheduling and gate pace, the ultra-greedy cost metric $\mathrm{cost}_c(g)$ (Eq. 26),
@@ -61,7 +61,7 @@ cost-optimality, halting, and target-coverage proofs.
 
 ## Source correspondence
 
-- `circsynth_paper.tex` (`arXiv:2103.08602v1`):
+- `circsynth_paper.tex` (`arXiv:2103.08602v2`):
   - Section 5, line 453: `card_nonzero_twoQubitSupportConfigs`, `localAxisType`,
     `card_localDeltaSupport_eq_neg_one`, `card_tqeGate_support_reduction_eq_four`,
     `card_tqeGate_support_preserved_eq_five`, `QubitSchedule`, `circuitDepth`,

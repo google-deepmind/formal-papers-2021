@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Michael Bildhauer, Martin Fuchs,
    "Liouville-type results in two dimensions for stationary points of functionals with linear
-   growth", arXiv:2101.00623 (v1), https://arxiv.org/abs/2101.00623. Original paper copyright
+   growth", arXiv:2101.00623 (v2), https://arxiv.org/abs/2101.00623. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -56,7 +56,7 @@ import TauCeti.Analysis.Calculus.Gradient
 # Tangential Curvature and Weighted Sternberg–Zumbrun Inequality for Radial Integrands
 
 This module builds the planar geometric curvature apparatus and the weighted Sternberg–Zumbrun
-stability inequality in Lean with standard axioms for `arXiv:2101.00623v1`:
+stability inequality in Lean with standard axioms for `arXiv:2101.00623v2`:
 - **Planar quarter-turn frame**: counterclockwise quarter-turn `perpVec`, orthogonality,
   isometry, adapted orthonormal frame `(ν, τ)` along `∇ u ≠ 0`, and basis-independence of the
   bilinear trace.

@@ -26,7 +26,7 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 # Lemma 1, Parametric Sensitivity (Eq. (9)), and Exact Penalty Optimality
 
 Formalizes the first half of Section 3 (`main_v2.tex:171-241`) of Tang, Li,
-Zidek, and Kolmanovsky (`arXiv:2112.11611v2`):
+Zidek, and Kolmanovsky (`arXiv:2112.11611v1`):
 
 1. **Lemma 1 (`main_v2.tex:189-194`)**: Any feasible solution
    $z = (u, \epsilon)$ to the equality-constrained Problem (7) with

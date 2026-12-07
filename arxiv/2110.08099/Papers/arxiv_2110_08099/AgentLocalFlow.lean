@@ -24,7 +24,7 @@ import TauCeti.Analysis.Normed.Algebra.Exponential
 # Local Well-Posedness and Smoothness for the $N$-Agent Dynamics
 
 This module formalizes Lemma 3.1 (``) of Benedetto–Caglioti–Rossi
-(arXiv:2110.08099v1), establishing local existence, uniqueness, Lipschitz regularity, and smooth
+(arXiv:2110.08099v2), establishing local existence, uniqueness, Lipschitz regularity, and smooth
 exponential flow structure for the microscopic topological Cucker–Smale $N$-agent system on
 $\mathcal{R} \cup \mathcal{S}_r^*$.
 

@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Papers.arxiv_2103_03540"
-  description: "Lean 4 formalization of Seong-Joon Park, Yongwoo Lee, and Jong-Seon No, \"Iterative DNA Coding Scheme With GC Balance and Run-Length Constraints Using a Greedy Algorithm\" (arXiv:2103.03540v1), covering Definitions 1-3, Lemma 1, Theorems 1-2, Equations (1)-(5), Algorithm 1, Section III-D unique decoding, and Tables 1-6 under standard Lean axioms."
+  description: "Lean 4 formalization of Seong-Joon Park, Yongwoo Lee, and Jong-Seon No, \"Iterative DNA Coding Scheme With GC Balance and Run-Length Constraints Using a Greedy Algorithm\" (arXiv:2103.03540v3), covering Definitions 1-3, Lemma 1, Theorems 1-2, Equations (1)-(5), Algorithm 1, Section III-D unique decoding, and Tables 1-6 under standard Lean axioms."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -14,7 +14,7 @@ sources:
       - "Seong-Joon Park"
       - "Yongwoo Lee"
       - "Jong-Seon No"
-    id: "arXiv:2103.03540v1"
+    id: "arXiv:2103.03540v3"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-4.0"
@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2103.03540"
     source_category: "arxiv"
     arxiv: "2103.03540"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     submitted_date: "2021-03-05"
     updated_date: "2021-08-01"
     doi: "10.23919/JCN.2022.000008"

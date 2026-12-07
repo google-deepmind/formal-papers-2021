@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Keqin Liu, "Relaxed Indexability and Index
-   Policy for Partially Observable Restless Bandits", arXiv:2107.11939 (v1),
+   Policy for Partially Observable Restless Bandits", arXiv:2107.11939 (v4),
    https://arxiv.org/abs/2107.11939, DOI: https://doi.org/10.1287/mnsc.2022.02831. Original
    paper copyright (c) 2025 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -71,11 +71,11 @@ and decision boundary $C(m)$ on the belief simplex `Convexity.StdSimplex ℝ (Fi
   `counterexample_decisionBoundary_not_connected`: explicit 3-state primitive counterexample.
 
 ## Source correspondence
-- `Liu22ArXiv_v2.tex` (`arXiv:2107.11939v1`), Section 2.3
+- `Liu22ArXiv_v2.tex` (`arXiv:2107.11939v4`), Section 2.3
   (Lemma `lm:boundary`, eqs. `def:active`–`def:boundary`) and e-companion `proof:lmBoundary`.
 
 ## Formalization Notes
-Lemma 2 (`lm:boundary`, `arXiv:2107.11939v1`) asserts unconditionally that $C(m)$ is simply
+Lemma 2 (`lm:boundary`, `arXiv:2107.11939v4`) asserts unconditionally that $C(m)$ is simply
 connected and $P(m)$ is connected; `counterexample_passiveSet_not_connected` and
 `counterexample_decisionBoundary_not_connected` exhibit a 3-state primitive instance with
 $0 = B_0 < B_1 < m < B_2$ where both $P(m)$ and $C(m)$ are disconnected. The repaired statements

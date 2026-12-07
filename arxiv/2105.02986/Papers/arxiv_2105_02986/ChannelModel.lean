@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bayan Al-Nahhas, Mohanad Obeed, Anas
    Chaaban, Md. Jahangir Hossain, "RIS-Aided Cell-Free Massive MIMO: Performance Analysis and
-   Competitiveness", arXiv:2105.02986 (v1), https://arxiv.org/abs/2105.02986. Original paper
+   Competitiveness", arXiv:2105.02986 (v2), https://arxiv.org/abs/2105.02986. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -30,7 +30,7 @@ import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Affine
 # RIS-Aided Cell-Free Massive MIMO System and Cascaded Channel Model
 
 This module formalizes Section II (and the RIS phase-shift invariance properties of Section IV) of
-`arXiv:2105.02986v1`: the reconfigurable intelligent surface (RIS) diagonal reflection response,
+`arXiv:2105.02986v2`: the reconfigurable intelligent surface (RIS) diagonal reflection response,
 the AP-to-RIS line-of-sight row channel, the cascaded RIS-plus-direct downlink channel $g_{m,k}$,
 its variance $\rho_{m,k}$ and cross-AP covariance $c_{m,m',k}$, and its proper complex Gaussian
 law $\mathcal{CN}(0, \rho_{m,k})$ under both deterministic and random unit-modulus RIS phase

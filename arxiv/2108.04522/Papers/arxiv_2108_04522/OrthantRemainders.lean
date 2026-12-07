@@ -167,14 +167,15 @@ private lemma coordProd_le_div_sqrt_pow_of_mem_orthantBall {n : ℕ} (hn : 2 ≤
 theorem orthant_hardy_sobolev_mazya_le {n : ℕ} (hn : 2 ≤ n) {p : ℝ} (hp : 2 < p)
     (hpD : p < 2 * (n : ℝ)) {Ω : Opens (EuclideanSpace ℝ (Fin n))} (hΩ : Ω ≤ firstOrthant n)
     (φ : 𝓓(Ω, ℝ)) :
-    let D := 2 * (n : ℝ)
     ((1 / p ^ p) * ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))), invPowSum p x * |φ x| ^ p) +
       ((1 / ((2 : ℝ) ^ (p - 1) - 1)) * orthantHomogSobolevConst n 1 p ^ p *
         (∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
-          coordProd x ^ (-p / (D - p)) * |φ x| ^ (D * p / (D - p))) ^ ((D - p) / D)) ≤
+          coordProd x ^ (-p / (2 * (n : ℝ) - p)) *
+            |φ x| ^ (2 * (n : ℝ) * p / (2 * (n : ℝ) - p))) ^
+          ((2 * (n : ℝ) - p) / (2 * (n : ℝ)))) ≤
       ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
         ‖∇ (φ : EuclideanSpace ℝ (Fin n) → ℝ) x‖ ^ p := by
-  intro D
+  let D : ℝ := 2 * (n : ℝ)
   let E := EuclideanSpace ℝ (Fin n)
   let A : Fin n → ℝ := fun _ ↦ 1
   have hn1 : 1 ≤ n := by omega
@@ -272,7 +273,6 @@ theorem orthant_hardy_sobolev_mazya_ball_le {n : ℕ} (hn : 2 ≤ n) {p R : ℝ}
   have hD_pos : 0 < D := hp0.trans hpD
   have hDp_pos : 0 < D - p := sub_pos.mpr hpD
   have hmain := orthant_hardy_sobolev_mazya_le hn hp hpD (orthantBall_le_firstOrthant n R) φ
-  dsimp only at hmain
   let pStar : ℝ := D * p / (D - p)
   have hpStar_pos : 0 < pStar := div_pos (mul_pos hD_pos hp0) hDp_pos
   have hS_nn : 0 ≤ orthantHomogSobolevConst n 1 p ^ p := by
@@ -1052,7 +1052,7 @@ theorem differential_remainders_nonvacuity_witness :
     exact lt_of_lt_of_le (mul_pos (by norm_num) (hφ₁_pos hp0)) hmono
   have hineq₁ := orthant_hardy_remainder_of_nonneg_neg_div hn3 hp
     (orthantBall_le_firstOrthant 3 1) (hδ_cd.contDiffOn.mono (Set.subset_univ _))
-    hδ_pos₁ hdiv₁ φ₁
+    (fun x hx ↦ (hδ_pos₁ x hx).le) hdiv₁ φ₁ hint_rem₁
   -- Half-space bump centered at `(1 / 2) • e₂` with radius `1 / 4`
   let c₂ : E3 := (1 / 2 : ℝ) • EuclideanSpace.single i₂ (1 : ℝ)
   have hc₂_sub : Metric.closedBall c₂ (1 / 4 : ℝ) ⊆ (halfSpaceBall 3 1 : Set E3) := fun y hy ↦ by
@@ -1156,9 +1156,21 @@ theorem differential_remainders_nonvacuity_witness :
           exact ite_eq_right_iff.mpr fun hmem ↦ (hx hmem).elim
       exact h1.trans h2
     rwa [hset_eq]
+  have hint_rem₂ : IntegrableOn (fun x : E3 ↦
+      x i₂ ^ (p - 1) * (‖∇ δ x‖ ^ p / δ x ^ p) * |φ₂ x| ^ p) (halfSpaceBall 3 1) volume := by
+    have hw : ContinuousOn (fun x : E3 ↦ x i₂ ^ (p - 1) * (‖∇ δ x‖ ^ p / δ x ^ p))
+        (halfSpaceBall 3 1) := by
+      refine ContinuousOn.mul ?_ ?_
+      · exact (EuclideanSpace.proj (𝕜 := ℝ) i₂).continuous.continuousOn.rpow_const fun x hx ↦
+          Or.inl ((mem_halfSpaceBall_iff x).mp hx).2.ne'
+      · refine ContinuousOn.div ?_ (hδ_cd.continuous.continuousOn.rpow_const fun x hx ↦
+          Or.inl (hδ_pos₂ x hx).ne') fun x hx ↦ (Real.rpow_pos_of_pos (hδ_pos₂ x hx) p).ne'
+        exact ((hδ_cd.continuous_gradient (by norm_num)).norm.rpow_const
+          fun _ ↦ Or.inr hp0.le).continuousOn
+    exact integrableOn_mul_abs_rpow_of_continuousOn hw hp0 φ₂
   have hineq₂ := mazya_remainder_of_nonneg_neg_div hn3 (by linarith : 2 ≤ p)
     (halfSpaceBall_le_upperHalfSpace 3 1) (hδ_cd.contDiffOn.mono (Set.subset_univ _))
-    hδ_pos₂ hdiv₂ φ₂
+    (fun x hx ↦ (hδ_pos₂ x hx).le) hdiv₂ φ₂ hint_rem₂
   exact ⟨hδ_cd.contDiffOn.mono (Set.subset_univ _), hδ_pos₁, hdiv₁,
     hδ_cd.contDiffOn.mono (Set.subset_univ _), hδ_pos₂, hdiv₂,
     ⟨φ₁, hrem₁_pos, hineq₁⟩, ⟨φ₂, hrem₂_pos, hineq₂⟩⟩

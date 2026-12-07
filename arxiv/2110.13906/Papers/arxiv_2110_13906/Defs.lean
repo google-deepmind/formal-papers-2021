@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: John Irving, Amarpreet Rattan,
    "$k$-Factorizations of the full cycle and generalized Mahonian statistics on $k$-forests",
-   arXiv:2110.13906 (v1), https://arxiv.org/abs/2110.13906, DOI:
+   arXiv:2110.13906 (v2), https://arxiv.org/abs/2110.13906, DOI:
    https://doi.org/10.1016/j.aam.2023.102566. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -31,7 +31,7 @@ import TauCeti.GroupTheory.Perm.SwapFactors
 
 This module establishes the foundational carriers, statistics, and basic structural identities for
 the formalization of Irving and Rattan, *`$k$-Factorizations of the full cycle and generalized
-Mahonian statistics on $k$-forests`* (`arXiv:2110.13906v1`).
+Mahonian statistics on $k$-forests`* (`arXiv:2110.13906v2`).
 
 Permutations are multiplied left-to-right via `permProdLR`, `(k + 1)`-cycles on `Fin (N + 1)` are
 presented least-element-first via `cycleMin` and `cycleEntry`, and minimal `k`-factorizations of
@@ -61,7 +61,7 @@ All results are proved under standard Lean axioms.
 
 ## Source correspondence
 
-* `kparking.tex` (`arXiv:2110.13906v1`), Section 1:
+* `kparking.tex` (`arXiv:2110.13906v2`), Section 1:
   notational conventions, Mahonian statistics on rooted forests, minimal
   factorizations and lower/upper decompositions (`\label{sec:factorizations}`,
   `\eqref{eq:expdecomp}`, `\eqref{eq:upperdecomp}`), minimal `k`-factorizations and area/semiarea

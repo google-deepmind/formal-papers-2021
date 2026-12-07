@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jeffrey B. Remmel and
    Sittipong Thamrongpairoj, "Positional Marked Patterns in Permutations",
-   arXiv:2102.03867 (v1), https://arxiv.org/abs/2102.03867 (DOI: 10.46298/dmtcs.7171).
+   arXiv:2102.03867 (v4), https://arxiv.org/abs/2102.03867 (DOI: 10.46298/dmtcs.7171).
    Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -18,7 +18,7 @@ import Mathlib.Tactic.Ring
 # Equivalence of `\underline{1}23` and `\underline{1}32` in `S_3^*`
 
 Formalization of Section 3.1 (`\label{threeone}`) of Jeffrey B. Remmel and Sittipong
-Thamrongpairoj, *Positional Marked Patterns in Permutations*, `arXiv:2102.03867v1`
+Thamrongpairoj, *Positional Marked Patterns in Permutations*, `arXiv:2102.03867v4`
 (`pmp.tex`, lines 376–571), proving
 `\underline{1}23 \equiv_{pmp} \underline{1}32` via matching recurrences on the last-ascent /
 last-descent refined generating polynomials (Lemmas 8–9) and via the explicit recursive bijection

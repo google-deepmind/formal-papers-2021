@@ -1,5 +1,7 @@
 # Quantum Description of Angles in the Plane (`arXiv:2111.11501v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Roberto Beneduci, Emmanuel Frion, and Jean-Pierre Gazeau, *Quantum Description of Angles in the Plane* (`arXiv:2111.11501v2`, *Acta Polytechnica* 62(1):8–15, 2022).
 
 All mathematical definitions, operator identities, and theorems compiled in `POVM_Acta_RB_EF_JPG_3.tex` (`arXiv:2111.11501v2`) are proved inside `namespace Papers.arxiv_2111_11501` **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s, no extra axioms, and no unproved conjectures. One repairable coefficient swap in Eq. (54) (and the accompanying tensor-product expansion in Eq. (55), Section 4.3 of `POVM_Acta_RB_EF_JPG_3.tex`) is formally shown not to hold as stated via counterexample (`paper_entangstates_counterexample`) and replaced by its exact identity (`tensorToC2_symm_spinHalfCoherent`); see [Formalization Notes](#formalization-notes).

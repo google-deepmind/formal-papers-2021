@@ -1,5 +1,7 @@
 # Associated Meixner Polynomials: Closed-Form Expressions, Generating Functions, and Mehler–Heine Formulas
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization of Khalid Ahbli, *Closed-form expressions, generating function and Mehler-Heine type formula for the associated Meixner polynomials and some applications*, [`arXiv:2103.08367v1`](https://arxiv.org/abs/2103.08367v1) (`math-ph`, 2021).
 
 All formalization declarations live inside `namespace Papers.arxiv_2103_08367` (built atop canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers) with zero `sorry`s and solely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).

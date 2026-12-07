@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Christophe Renaudin, Matthieu Martin,
-   "About evaluation metrics for contextual uplift modeling", arXiv:2107.00537 (v1),
+   "About evaluation metrics for contextual uplift modeling", arXiv:2107.00537 (v3),
    https://arxiv.org/abs/2107.00537v1. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Probability.ProbabilityMassFunction.Integrals
 # Sections 5.3–5.4 Counterexamples: Unbalanced RCT Failures and Balanced RCT Optimality
 
 This module formalizes Sections 5.3 and 5.4 of Christophe Renaudin and Matthieu Martin,
-*About evaluation metrics for contextual uplift modeling* (`arXiv:2107.00537v1`), under standard
+*About evaluation metrics for contextual uplift modeling* (`arXiv:2107.00537v3`), under standard
 Lean axioms:
 
 - **Section 5.3 (Toy Example 2: Unbalanced RCT Failure & Balanced RCT Optimality)**: uniform
@@ -57,7 +57,7 @@ Lean axioms:
 
 ## Source correspondence
 
-Source: `main.tex` (`arXiv:2107.00537v1`, lines 917–1012,
+Source: `main.tex` (`arXiv:2107.00537v3`, lines 917–1012,
 Tables 4–5, `\label{eq:inversion}`, Remark 9).
 
 ## Formalization notes

@@ -12,14 +12,22 @@ README.md. -/
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Papers.arxiv_2101_03250.Assumptions
+public import Papers.arxiv_2101_03250.ConvergenceRates
 public import Papers.arxiv_2101_03250.JumpPaths
 public import Papers.arxiv_2101_03250.LambertAppendix
 public import Papers.arxiv_2101_03250.LampertiTransform
 public import Papers.arxiv_2101_03250.PoissonTail
 
+import Mathlib.Analysis.PSeries
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Data.Nat.Log
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Probability.BorelCantelli
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
+import PaperLib.Probability.StochasticCalculus.LocalIntegral.Basic
+import TauCeti.Probability.BrownianMotion.ExponentialMartingale
+import TauCeti.Probability.Martingale.MaximalInequality.Basic
 
 /-!
 # Genuine-Carrier Errata Counterexamples and Sharp Repairs
@@ -27,30 +35,33 @@ import Mathlib.Tactic.Positivity
 Lean 4 counterexamples on genuine mathematical carriers together with sharp repairs for the five
 statement discrepancies in Giang T. Nguyen and Oscar Peralta, *Wong--Zakai approximations with
 convergence rate for stochastic differential equations with regime switching*
-(`arXiv:2101.03250v1`):
+(`arXiv:2101.03250v2`):
 
 1. **One-sided vs. two-sided linear growth (Section 2, line 389)**: `negSqDrift t x = -x ^ 2` is
    `IsC12`, `IsLocallyLipschitzHalfPlane`, and satisfies the literal one-sided inequality
    `g(t, x) ≤ E(1 + t + |x|)` (`HasOneSidedLinearGrowth`), yet fails two-sided `HasLinearGrowth`
    and exhibits finite-time blowup `negSqBlowupSol t = -1 / (1 - t)` as `t → 1⁻`, precluding any
    global solution on `[0, 1]`.
-2. **Sign of `γ₀ = log c + 1` in Lemma 3.2 vs. Assumption 4 (Section 3.1, lines 718 & 726)**:
+2. **Sign of `γ₀ = log c + 1` in Lemma 4.3 vs. Assumption 4 (Section 4.1, lines 718 & 726)**:
    At `c = exp (-1)`, `HasJumpTailBound (poissonMeasure c) id (Real.log c + 1)` holds while
    `¬ (0 < Real.log c + 1)`, whereas `HasJumpTailBound.regimeSDEAssump4` upgrades `γ₀` to
    `max (Real.log c + 1) 1 > 0` and feeds into the Lambert-$W$ cutoff estimate.
 3. **Uncountable continuous-`λ` almost-sure convergence without pathwise continuity or countable
-   grid (Section 1, Theorem 1.1(i), lines 220–237)**: On `(ℝ, volume.restrict (Set.Icc 0 1))`
-   with `μ = 0`, `σ = 1`, `x₀ = 0`, `B = 0`, `J = 0`, the smooth driver
-   `uncountableWongZakaiDriver lam t ω = if ω = Int.fract lam then (t : ℝ) else 0` satisfies the
-   super-polynomial rate bound for every fixed `λ` yet fails to converge as `λ → ∞` along the
-   uncountable index `λ ∈ ℝ` on the full-measure event `Set.Ico 0 1`.
-4. **Horizon `[0, 1]` vs. `[0, T]` in Assumption 4 (Section 3.1, line 710 & Remark 5.2, line 976)**:
+   grid (Section 1, Theorem 1.1(i), lines 220–237)**: On a genuine continuous filtered standard
+   Brownian motion `(Ω, ℱ, P, W)` (`IsFilteredPreBrownianReal ℱ W P`) with `μ = 0`, `σ = 1`,
+   `x₀ = 0`, `J = false`, and `X = W` (solving Eq. (1.1) and satisfying `RegimeSDEAssump1`--`4`),
+   the smooth `C¹` driver `erratum3Driver W lam t ω` (a `P`-a.s. zero-measure perturbation of the
+   cubic-Hermite grid approximation `erratum3GridApprox W lam t ω` along `Int.fract (W 1 ω) =
+   Int.fract lam`) satisfies `IsWongZakaiSDESol` and the super-polynomial driver rate bound
+   `o(λ ^ (-q))` at `δ(λ) = (max λ 1) ^ (-1/4)` for every fixed `λ`, yet fails continuous-`λ`
+   uniform convergence `P`-almost surely.
+4. **Horizon `[0, 1]` vs. `[0, T]` in Assumption 4 (Section 4.1, line 710 & Remark 5.2, line 976)**:
    On `(ℕ, poissonMeasure 1)`, `horizonCounterexampleJump` has `0` jumps on `(0, 1]` (satisfying
    `RegimeSDEAssump4` at `T = 1`) and `2 ^ ω - 1` jumps on `(1, 2)`, violating `RegimeSDEAssump4`
    at `T = 2`.
-5. **Initial value `S₀ = h_{J₀}(0, x₀) = 0 ≠ x₀` (Section 3.1, Theorem 3.1, line 562 & Section 4.1,
-   Proposition 4.1, line 655)**: By definition `h_i(t, x) = ∫_{x₀}^x σ_i(t, y)⁻¹ dy`, so
-   `S₀ = h_{J₀}(0, x₀) = 0` rather than `x₀` whenever `x₀ ≠ 0`.
+5. **Initial value `S₀ = h_{J₀}(0, x₀) = 0 ≠ x₀` (Section 3.2, line 562 & Section 4, line 655)**:
+   By definition `h_i(t, x) = ∫_{x₀}^x σ_i(t, y)⁻¹ dy`, so `S₀ = h_{J₀}(0, x₀) = 0` rather than
+   `x₀` whenever `x₀ ≠ 0`.
 
 ## Main declarations
 
@@ -60,9 +71,10 @@ convergence rate for stochastic differential equations with regime switching*
   `negSqBlowupSol_integral_eq`, `tendsto_abs_negSqBlowupSol_atTop`,
   `not_exists_global_sol_negSqDrift`.
 * `erratum2_poisson_nonpos_gamma0`, `erratum2_poisson_repair`.
-* `unitIntervalProb`, `isProbabilityMeasure_unitIntervalProb`, `uncountableWongZakaiDriver`,
-  `isLittleO_uncountableWongZakaiDriver_rate`, `ae_not_tendsto_uncountableWongZakaiDriver`,
-  `ae_tendsto_countable_wongZakaiDriver`.
+* `erratum3GridApprox`, `erratum3Driver`, `erratum3DriverDeriv`,
+  `isWongZakaiSDESol_erratum3Driver`, `isLittleO_erratum3Driver_rate`,
+  `ae_not_tendsto_erratum3Driver`, `ae_tendsto_countable_erratum3Driver`,
+  `exists_erratum3_uncountable_wongZakai_counterexample`.
 * `horizonCounterexampleJump`, `isCadlagJumpPath_horizonCounterexampleJump`,
   `regimeSDEAssump4_horizonCounterexampleJump_one`,
   `not_regimeSDEAssump4_horizonCounterexampleJump_two`, `regimeSDEAssump4_of_horizon_mono`.
@@ -71,17 +83,16 @@ convergence rate for stochastic differential equations with regime switching*
 ## Source correspondence
 
 * `On_Wong_Zakai_approximations_for_MMSDE.tex`
-  (`arXiv:2101.03250v1`):
+  (`arXiv:2101.03250v2`):
   * Section 2 (line 389): Erratum 1 (`HasOneSidedLinearGrowth`, `negSqDrift`, `negSqBlowupSol`).
-  * Section 3.1 (`\label{ass:tailN}`, line 718; `\label{th:Poissonnlog1}`, line 726): Erratum 2.
-  * Section 1 (`\label{th:mainmainresult}`, lines 220–237): Erratum 3.
-  * Section 3.1 (`\label{eqn:jumpscounter}`, line 710) and Section 5 (Remark 5.2, line 976):
+  * Section 4.1 (Assumption 4, line 718; Lemma 4.3, line 726): Erratum 2.
+  * Section 1 (Theorem 1.1, lines 220–237): Erratum 3.
+  * Section 4.1 (Eq. (4.7), line 710) and Section 5 (Remark 5.2, line 976):
     Erratum 4.
-  * Section 3.1 (`\label{th:Lamperti1}`, line 562) and Section 4.1 (`\label{theo:Xlambda}`,
-    line 655): Erratum 5.
+  * Section 3.2 (line 562) and Section 4 (line 655): Erratum 5.
 -/
 
-@[expose] public section
+public section
 
 open Asymptotics Filter MeasureTheory ProbabilityTheory Set Topology
 open scoped NNReal Nat
@@ -94,14 +105,14 @@ section Erratum1
 
 /-- One-sided linear growth `g(t, x) ≤ E(1 + t + |x|)` on `t ≥ 0, x ∈ ℝ`, without absolute value
 on `g(t, x)`. -/
-def HasOneSidedLinearGrowth (g : ℝ → ℝ → ℝ) : Prop :=
+@[expose] def HasOneSidedLinearGrowth (g : ℝ → ℝ → ℝ) : Prop :=
   ∃ E : ℝ, 0 < E ∧ ∀ t : ℝ, 0 ≤ t → ∀ x : ℝ, g t x ≤ E * (1 + t + |x|)
 
 theorem hasOneSidedLinearGrowth_def (g : ℝ → ℝ → ℝ) :
     HasOneSidedLinearGrowth g =
-      (∃ E : ℝ, 0 < E ∧ ∀ t : ℝ, 0 ≤ t → ∀ x : ℝ, g t x ≤ E * (1 + t + |x|)) := rfl
+      (∃ E : ℝ, 0 < E ∧ ∀ t : ℝ, 0 ≤ t → ∀ x : ℝ, g t x ≤ E * (1 + t + |x|)) := by rfl
 
-@[simp, grind =]
+@[grind =]
 theorem hasOneSidedLinearGrowth_iff (g : ℝ → ℝ → ℝ) :
     HasOneSidedLinearGrowth g ↔
       ∃ E : ℝ, 0 < E ∧ ∀ t : ℝ, 0 ≤ t → ∀ x : ℝ, g t x ≤ E * (1 + t + |x|) := Iff.rfl
@@ -117,10 +128,10 @@ theorem HasLinearGrowth.hasOneSidedLinearGrowth {g : ℝ → ℝ → ℝ} (hg : 
 /-- Quadratic negative drift `g(t, x) = -x²` on `ℝ × ℝ`. -/
 def negSqDrift (_ x : ℝ) : ℝ := -x ^ 2
 
-theorem negSqDrift_def : negSqDrift = fun _ x : ℝ ↦ -x ^ 2 := rfl
+theorem negSqDrift_def : negSqDrift = fun _ x : ℝ ↦ -x ^ 2 := by rfl
 
 @[simp, grind =]
-theorem negSqDrift_apply (t x : ℝ) : negSqDrift t x = -x ^ 2 := rfl
+theorem negSqDrift_apply (t x : ℝ) : negSqDrift t x = -x ^ 2 := by rfl
 
 /-- `negSqDrift` satisfies the literal one-sided linear growth inequality with `E = 1`. -/
 theorem hasOneSidedLinearGrowth_negSqDrift : HasOneSidedLinearGrowth negSqDrift := by
@@ -160,10 +171,10 @@ theorem not_hasLinearGrowth_negSqDrift : ¬ HasLinearGrowth negSqDrift := by
 /-- Explicit blowup trajectory `y(t) = -1 / (1 - t)` solving `y' = -y²`, `y(0) = -1` on `[0, 1)`. -/
 noncomputable def negSqBlowupSol (t : ℝ) : ℝ := -1 / (1 - t)
 
-theorem negSqBlowupSol_def : negSqBlowupSol = fun t : ℝ ↦ -1 / (1 - t) := rfl
+theorem negSqBlowupSol_def : negSqBlowupSol = fun t : ℝ ↦ -1 / (1 - t) := by rfl
 
 @[simp, grind =]
-theorem negSqBlowupSol_apply (t : ℝ) : negSqBlowupSol t = -1 / (1 - t) := rfl
+theorem negSqBlowupSol_apply (t : ℝ) : negSqBlowupSol t = -1 / (1 - t) := by rfl
 
 private lemma hasDerivAt_negSqBlowupSol {s : ℝ} (hs : s < 1) :
     HasDerivAt negSqBlowupSol (negSqDrift s (negSqBlowupSol s)) s := by
@@ -272,7 +283,7 @@ theorem not_exists_global_sol_negSqDrift :
 
 end Erratum1
 
-/-! ### 2. Erratum 2: Sign of `γ₀ = log c + 1` in Lemma 3.2 vs. Assumption 4 (Section 3.1) -/
+/-! ### 2. Erratum 2: Sign of `γ₀ = log c + 1` in Lemma 4.3 vs. Assumption 4 (Section 4.1) -/
 
 section Erratum2
 
@@ -290,13 +301,12 @@ theorem erratum2_poisson_nonpos_gamma0 :
 positivity in `RegimeSDEAssump4` and supplies the Lambert-$W$ cutoff estimate. -/
 theorem erratum2_poisson_repair {c : ℝ≥0} (hc : 0 < c) {q lam : ℝ}
     (hq : 0 < q) (hlam : 1 ≤ lam) :
-    let γ₁ := max (Real.log (c : ℝ) + 1) 1
-    0 < γ₁ ∧
-      HasJumpTailBound (poissonMeasure c) id γ₁ ∧
+    0 < max (Real.log (c : ℝ) + 1) 1 ∧
+      HasJumpTailBound (poissonMeasure c) id (max (Real.log (c : ℝ) + 1) 1) ∧
       RegimeSDEAssump4 (poissonMeasure c) id ∧
-      Real.exp (-((⌈lambertRateInv γ₁ q lam⌉₊ : ℝ) *
-        (Real.log (⌈lambertRateInv γ₁ q lam⌉₊ : ℝ) - γ₁))) ≤ lam ^ (-q) := by
-  dsimp only
+      Real.exp (-((⌈lambertRateInv (max (Real.log (c : ℝ) + 1) 1) q lam⌉₊ : ℝ) *
+        (Real.log (⌈lambertRateInv (max (Real.log (c : ℝ) + 1) 1) q lam⌉₊ : ℝ) -
+          max (Real.log (c : ℝ) + 1) 1))) ≤ lam ^ (-q) := by
   have hbase := hasJumpTailBound_poissonMeasure_id hc
   exact ⟨lt_of_lt_of_le zero_lt_one (le_max_right _ 1),
     hbase.mono (le_max_left _ 1),
@@ -312,7 +322,7 @@ section Erratum3
 /-- Standard Uniform`[0, 1]` probability measure on `ℝ`. -/
 noncomputable def unitIntervalProb : Measure ℝ := volume.restrict (Icc (0 : ℝ) 1)
 
-theorem unitIntervalProb_def : unitIntervalProb = volume.restrict (Icc (0 : ℝ) 1) := rfl
+theorem unitIntervalProb_def : unitIntervalProb = volume.restrict (Icc (0 : ℝ) 1) := by rfl
 
 /-- `unitIntervalProb` is a probability measure on `ℝ`. -/
 theorem isProbabilityMeasure_unitIntervalProb : IsProbabilityMeasure unitIntervalProb where
@@ -327,11 +337,11 @@ noncomputable def uncountableWongZakaiDriver (lam : ℝ) (t : ℝ≥0) (ω : ℝ
   if ω = Int.fract lam then (t : ℝ) else 0
 
 theorem uncountableWongZakaiDriver_def (lam : ℝ) (t : ℝ≥0) (ω : ℝ) :
-    uncountableWongZakaiDriver lam t ω = if ω = Int.fract lam then (t : ℝ) else 0 := rfl
+    uncountableWongZakaiDriver lam t ω = if ω = Int.fract lam then (t : ℝ) else 0 := by rfl
 
 @[simp, grind =]
 theorem uncountableWongZakaiDriver_apply (lam : ℝ) (t : ℝ≥0) (ω : ℝ) :
-    uncountableWongZakaiDriver lam t ω = if ω = Int.fract lam then (t : ℝ) else 0 := rfl
+    uncountableWongZakaiDriver lam t ω = if ω = Int.fract lam then (t : ℝ) else 0 := by rfl
 
 /-- Each sample path `t ↦ F^λ_t(ω)` is smooth and solves `X^λ_t(ω) = ∫_0^t 1 dF^λ_s(ω)` for
 `μ = 0`, `σ = 1`, `x₀ = 0`. -/
@@ -440,9 +450,658 @@ theorem ae_tendsto_countable_wongZakaiDriver (lam : ℕ → ℝ) :
     exact measure_mono_null hsub (unitIntervalProb_singleton _)
   exact hall.mono fun ω hω ↦ tendsto_const_nhds.congr fun k ↦ (hω k).symm
 
+open TauCeti TauCeti.Probability
+open scoped ENNReal
+
+/-- Piecewise-constant-in-`λ` cubic-Hermite Brownian approximation
+`G^λ_t(ω) = smoothGridApprox (W · ω) (⌊max λ 1⌋₊ ^ 2) t -`
+`smoothGridApprox (W · ω) (⌊max λ 1⌋₊ ^ 2) 0`,
+which is constant in `λ` on `[n, n + 1)` for `n ≥ 1` and normalized so `G^λ_0(ω) = 0`. -/
+noncomputable def erratum3GridApprox {Ω : Type*} (W : ℝ≥0 → Ω → ℝ) (lam : ℝ) (t : ℝ≥0)
+    (ω : Ω) : ℝ :=
+  smoothGridApprox (fun s ↦ W s ω) (⌊max lam 1⌋₊ ^ 2) t -
+    smoothGridApprox (fun s ↦ W s ω) (⌊max lam 1⌋₊ ^ 2) 0
+
+theorem erratum3GridApprox_def {Ω : Type*} (W : ℝ≥0 → Ω → ℝ) (lam : ℝ) :
+    erratum3GridApprox W lam = fun t ω ↦
+      smoothGridApprox (fun s ↦ W s ω) (⌊max lam 1⌋₊ ^ 2) t -
+        smoothGridApprox (fun s ↦ W s ω) (⌊max lam 1⌋₊ ^ 2) 0 := by rfl
+
+theorem erratum3GridApprox_apply {Ω : Type*} (W : ℝ≥0 → Ω → ℝ) (lam : ℝ) (t : ℝ≥0) (ω : Ω) :
+    erratum3GridApprox W lam t ω =
+      smoothGridApprox (fun s ↦ W s ω) (⌊max lam 1⌋₊ ^ 2) t -
+        smoothGridApprox (fun s ↦ W s ω) (⌊max lam 1⌋₊ ^ 2) 0 := by rfl
+
+/-- Smooth `C¹` Wong--Zakai driver
+`F^λ_t(ω) = G^λ_t(ω) + 1_{fract(W_1(ω)) = fract(λ)} · t` indexed by continuous `λ ∈ ℝ`. -/
+noncomputable def erratum3Driver {Ω : Type*} (W : ℝ≥0 → Ω → ℝ) (lam : ℝ) (t : ℝ≥0)
+    (ω : Ω) : ℝ :=
+  erratum3GridApprox W lam t ω +
+    if Int.fract (W 1 ω) = Int.fract lam then (t : ℝ) else 0
+
+theorem erratum3Driver_def {Ω : Type*} (W : ℝ≥0 → Ω → ℝ) (lam : ℝ) :
+    erratum3Driver W lam = fun t ω ↦
+      erratum3GridApprox W lam t ω +
+        if Int.fract (W 1 ω) = Int.fract lam then (t : ℝ) else 0 := by rfl
+
+theorem erratum3Driver_apply {Ω : Type*} (W : ℝ≥0 → Ω → ℝ) (lam : ℝ) (t : ℝ≥0) (ω : Ω) :
+    erratum3Driver W lam t ω =
+      erratum3GridApprox W lam t ω +
+        if Int.fract (W 1 ω) = Int.fract lam then (t : ℝ) else 0 := by rfl
+
+/-- Continuous derivative of `t ↦ erratum3Driver W lam t ω` on `[0, ∞)`. -/
+noncomputable def erratum3DriverDeriv {Ω : Type*} (W : ℝ≥0 → Ω → ℝ) (lam : ℝ) (t : ℝ≥0)
+    (ω : Ω) : ℝ :=
+  smoothGridApproxDeriv (fun s ↦ W s ω) (⌊max lam 1⌋₊ ^ 2) t +
+    if Int.fract (W 1 ω) = Int.fract lam then (1 : ℝ) else 0
+
+theorem erratum3DriverDeriv_def {Ω : Type*} (W : ℝ≥0 → Ω → ℝ) (lam : ℝ) :
+    erratum3DriverDeriv W lam = fun t ω ↦
+      smoothGridApproxDeriv (fun s ↦ W s ω) (⌊max lam 1⌋₊ ^ 2) t +
+        if Int.fract (W 1 ω) = Int.fract lam then (1 : ℝ) else 0 := by rfl
+
+theorem erratum3DriverDeriv_apply {Ω : Type*} (W : ℝ≥0 → Ω → ℝ) (lam : ℝ) (t : ℝ≥0) (ω : Ω) :
+    erratum3DriverDeriv W lam t ω =
+      smoothGridApproxDeriv (fun s ↦ W s ω) (⌊max lam 1⌋₊ ^ 2) t +
+        if Int.fract (W 1 ω) = Int.fract lam then (1 : ℝ) else 0 := by rfl
+
+@[simp, grind =]
+theorem erratum3GridApprox_zero {Ω : Type*} (W : ℝ≥0 → Ω → ℝ) (lam : ℝ) (ω : Ω) :
+    erratum3GridApprox W lam 0 ω = 0 :=
+  sub_self _
+
+@[simp, grind =]
+theorem erratum3Driver_zero {Ω : Type*} (W : ℝ≥0 → Ω → ℝ) (lam : ℝ) (ω : Ω) :
+    erratum3Driver W lam 0 ω = 0 := by
+  simp [erratum3Driver]
+
+theorem continuous_erratum3GridApprox {Ω : Type*} (W : ℝ≥0 → Ω → ℝ) (lam : ℝ) (ω : Ω) :
+    Continuous (fun t ↦ erratum3GridApprox W lam t ω) :=
+  (continuous_smoothGridApprox (fun s ↦ W s ω) (⌊max lam 1⌋₊ ^ 2)).sub continuous_const
+
+theorem continuous_erratum3Driver {Ω : Type*} (W : ℝ≥0 → Ω → ℝ) (lam : ℝ) (ω : Ω) :
+    Continuous (fun t ↦ erratum3Driver W lam t ω) := by
+  refine (continuous_erratum3GridApprox W lam ω).add ?_
+  by_cases h : Int.fract (W 1 ω) = Int.fract lam
+  · simpa [h] using NNReal.continuous_coe
+  · simpa [h] using (continuous_const : Continuous (fun _ : ℝ≥0 ↦ (0 : ℝ)))
+
+theorem continuous_erratum3DriverDeriv {Ω : Type*} (W : ℝ≥0 → Ω → ℝ) (lam : ℝ) (ω : Ω) :
+    Continuous (fun t ↦ erratum3DriverDeriv W lam t ω) :=
+  (continuous_smoothGridApproxDeriv (fun s ↦ W s ω) (⌊max lam 1⌋₊ ^ 2)).add continuous_const
+
+theorem hasDerivWithinAt_erratum3Driver {Ω : Type*} (W : ℝ≥0 → Ω → ℝ) (lam : ℝ) (t : ℝ≥0)
+    (ω : Ω) :
+    HasDerivWithinAt (fun s : ℝ ↦ erratum3Driver W lam s.toNNReal ω)
+      (erratum3DriverDeriv W lam t ω) (Ici 0) (t : ℝ) := by
+  have hg : HasDerivWithinAt (fun s : ℝ ↦ erratum3GridApprox W lam s.toNNReal ω)
+      (smoothGridApproxDeriv (fun s ↦ W s ω) (⌊max lam 1⌋₊ ^ 2) t) (Ici 0) (t : ℝ) :=
+    (hasDerivWithinAt_smoothGridApprox (fun s ↦ W s ω) (⌊max lam 1⌋₊ ^ 2) t).sub_const _
+  have hp : HasDerivWithinAt
+      (fun s : ℝ ↦ if Int.fract (W 1 ω) = Int.fract lam then (s.toNNReal : ℝ) else 0)
+      (if Int.fract (W 1 ω) = Int.fract lam then (1 : ℝ) else 0) (Ici 0) (t : ℝ) := by
+    by_cases h : Int.fract (W 1 ω) = Int.fract lam
+    · simp only [h, ↓reduceIte]
+      refine (hasDerivWithinAt_id (t : ℝ) (Ici 0)).congr_of_eventuallyEq
+        (eventually_of_mem self_mem_nhdsWithin fun s hs ↦ Real.coe_toNNReal s hs) ?_
+      simp
+    · simp only [h, ↓reduceIte]
+      exact hasDerivWithinAt_const (t : ℝ) (Ici 0) (0 : ℝ)
+  exact (hg.add hp).congr (fun _ _ ↦ rfl) rfl
+
+theorem boundedVariationOn_erratum3Driver {Ω : Type*} (W : ℝ≥0 → Ω → ℝ) (lam : ℝ) (ω : Ω) :
+    BoundedVariationOn (fun v : ℝ ↦ erratum3Driver W lam v.toNNReal ω) (Icc (0 : ℝ) 1) :=
+  (continuousOn_and_bv_of_hasDerivWithinAt_Ici le_rfl zero_le_one
+    (fun r hr ↦ by
+      have hd := hasDerivWithinAt_erratum3Driver W lam r.toNNReal ω
+      rwa [Real.coe_toNNReal r hr.1] at hd)
+    ((continuous_erratum3DriverDeriv W lam ω).comp continuous_real_toNNReal).continuousOn).2
+
+/-- For every `λ : ℝ` and every `ω : Ω`, `X^λ = erratum3Driver W lam · ω` solves the
+regime-switching Wong--Zakai equation `IsWongZakaiSDESol` (Eqs. (1.2), (4.1)) for `μ = 0`, `σ = 1`,
+`x₀ = 0`, and `J = false`. -/
+theorem isWongZakaiSDESol_erratum3Driver {Ω : Type*} (W : ℝ≥0 → Ω → ℝ) (lam : ℝ) (ω : Ω) :
+    IsWongZakaiSDESol (fun _ _ _ ↦ (0 : ℝ)) (fun _ _ _ ↦ (1 : ℝ)) 0
+      (fun _ ↦ false) (fun s ↦ erratum3Driver W lam s ω) 1
+      (fun s ↦ erratum3Driver W lam s ω) := by
+  refine ⟨(continuous_erratum3Driver W lam ω).continuousOn, fun t ht ↦ ?_⟩
+  have hdrift : ∀ s : ℝ,
+      wongZakaiDrift (fun (_ : Bool) (_ _ : ℝ) ↦ (0 : ℝ)) (fun _ _ _ ↦ (1 : ℝ)) false s
+        (erratum3Driver W lam s.toNNReal ω) = 0 := fun s ↦ by
+    rw [wongZakaiDrift_apply]
+    have hp2 : partial2 (fun (_ _ : ℝ) ↦ (1 : ℝ)) s (erratum3Driver W lam s.toNNReal ω) = 0 := by
+      rw [partial2_def]; simp
+    rw [hp2]; ring
+  have hcont_Icc :
+      ContinuousOn (fun s : ℝ ↦ erratum3Driver W lam s.toNNReal ω) (Icc (0 : ℝ) (t : ℝ)) :=
+    ((continuous_erratum3Driver W lam ω).comp continuous_real_toNNReal).continuousOn
+  have hbv_Icc :
+      BoundedVariationOn (fun s : ℝ ↦ erratum3Driver W lam s.toNNReal ω) (Icc (0 : ℝ) (t : ℝ)) :=
+    (boundedVariationOn_erratum3Driver W lam ω).mono
+      (Icc_subset_Icc_right (NNReal.coe_le_coe.mpr ht))
+  have hrs : riemannStieltjesBVIntegral (fun _ ↦ (1 : ℝ))
+      (fun s : ℝ ↦ erratum3Driver W lam s.toNNReal ω) 0 (t : ℝ) =
+      erratum3Driver W lam t ω := by
+    rw [riemannStieltjesBVIntegral_const_one (NNReal.coe_nonneg t) hcont_Icc hbv_Icc]
+    simp
+  simp_rw [hdrift]
+  simp [hrs]
+
+private lemma measure_fract_eq_zero {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω} {W : ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredPreBrownianReal ℱ W P) (x : ℝ) :
+    P {ω | Int.fract (W 1 ω) = x} = 0 := by
+  have hlaw : HasLaw (W 1 - W 0) (gaussianReal 0 1) P := by
+    simpa using hW.toIsPreBrownianReal.hasLaw_sub_of_le (zero_le_one : (0 : ℝ≥0) ≤ 1)
+  have hsub_null (c : ℝ) : P {ω | W 1 ω - W 0 ω = c} = 0 := by
+    have hpre : {ω | W 1 ω - W 0 ω = c} = (W 1 - W 0) ⁻¹' {c} := rfl
+    rw [hpre, ← Measure.map_apply_of_aemeasurable hlaw.aemeasurable (measurableSet_singleton c),
+      hlaw.map_eq]
+    exact (gaussianReal_absolutelyContinuous 0 one_ne_zero) (measure_singleton c)
+  have h0_null : P {ω | W 0 ω ≠ 0} = 0 := ae_iff.mp hW.eval_zero_ae_eq_zero
+  have hpt_null (c : ℝ) : P {ω | W 1 ω = c} = 0 := by
+    refine measure_mono_null (fun ω hω ↦ ?_) (measure_union_null (hsub_null c) h0_null)
+    by_cases h0 : W 0 ω = 0
+    · exact Or.inl (by simp [mem_ofPred_eq.mp hω, h0])
+    · exact Or.inr h0
+  have hsub : {ω | Int.fract (W 1 ω) = x} ⊆ ⋃ k : ℤ, {ω | W 1 ω = (k : ℝ) + x} := by
+    intro ω hω
+    refine Set.mem_iUnion.mpr ⟨⌊W 1 ω⌋, ?_⟩
+    change W 1 ω = (⌊W 1 ω⌋ : ℝ) + x
+    rw [← mem_ofPred_eq.mp hω, Int.fract]
+    ring
+  exact measure_mono_null hsub (measure_iUnion_null fun k ↦ hpt_null ((k : ℝ) + x))
+
+private lemma measureReal_sup_increment_gt_le_exp_erratum3
+    {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω}
+    [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredPreBrownianReal ℱ W P) (hW_cont : ∀ ω, Continuous (fun t ↦ W t ω))
+    (s h : ℝ≥0) (hh : 0 < h) {r : ℝ} (hr : 0 < r) :
+    P.real {ω | ∃ t ≤ h, r < |W (s + t) ω - W s ω|} ≤
+      2 * Real.exp (- (r ^ 2 / (2 * (h : ℝ)))) := by
+  let W_sh : ℝ≥0 → Ω → ℝ := fun t ω ↦ W (s + t) ω - W s ω
+  have hW_sh := hW.shift s
+  have hW_sh_cont : ∀ ω, Continuous (fun t ↦ W_sh t ω) := fun ω ↦
+    ((hW_cont ω).comp (continuous_const.add continuous_id)).sub continuous_const
+  let θ : ℝ := r / (h : ℝ)
+  have hh_r : (0 : ℝ) < (h : ℝ) := NNReal.coe_pos.mpr hh
+  let ε : ℝ≥0 := ⟨Real.exp (r ^ 2 / (2 * (h : ℝ))), (Real.exp_pos _).le⟩
+  have hε_pos : 0 < (ε : ℝ) := Real.exp_pos _
+  have hone_side (η : ℝ) :
+      P.real {ω | ∃ t ≤ h, (ε : ℝ) < exponentialMartingale η W_sh t ω} ≤
+        Real.exp (- (r ^ 2 / (2 * (h : ℝ)))) := by
+    have hsub := (hW_sh.martingale_exponentialMartingale η).submartingale
+    have hcont : ∀ᵐ ω ∂P, ∀ t < h,
+        ContinuousWithinAt (fun u ↦ exponentialMartingale η W_sh u ω) (Ioi t) t :=
+      .of_forall fun ω t _ ↦ by
+        have hfun : (fun u : ℝ≥0 ↦ exponentialMartingale η W_sh u ω) =
+            fun u ↦ Real.exp (η * W_sh u ω - η ^ 2 * (u : ℝ) / 2) :=
+          funext fun u ↦ exponentialMartingale_def η W_sh u ω
+        rw [hfun]
+        exact (Real.continuous_exp.comp ((continuous_const.mul (hW_sh_cont ω)).sub
+          ((continuous_const.mul NNReal.continuous_coe).div_const _)))
+            |>.continuousAt.continuousWithinAt
+    have hdoob := hsub.mul_measure_exists_le_lt_le
+      (fun t ω ↦ (exponentialMartingale_pos η W_sh t ω).le) hcont ε
+    rw [hW_sh.toIsPreBrownianReal.integral_exponentialMartingale η h, ENNReal.ofReal_one,
+      mul_comm] at hdoob
+    have hε_ne0 : (ε : ℝ≥0∞) ≠ 0 := ENNReal.coe_ne_zero.mpr (NNReal.coe_ne_zero.mp hε_pos.ne')
+    have hle : P {ω | ∃ t ≤ h, (ε : ℝ) < exponentialMartingale η W_sh t ω} ≤
+        ENNReal.ofReal (Real.exp (- (r ^ 2 / (2 * (h : ℝ))))) := by
+      have hdiv := (ENNReal.le_div_iff_mul_le (Or.inl hε_ne0) (Or.inl ENNReal.coe_ne_top)).mpr hdoob
+      refine hdiv.trans_eq ?_
+      rw [one_div, ← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_inv_of_pos hε_pos, Real.exp_neg]
+      rfl
+    exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hle).trans_eq
+      (ENNReal.toReal_ofReal (Real.exp_pos _).le)
+  have hsub_side (sgn : ℝ) (hsgn : sgn = 1 ∨ sgn = -1) :
+      {ω | ∃ t ≤ h, r < sgn * W_sh t ω} ⊆
+        {ω | ∃ t ≤ h, (ε : ℝ) < exponentialMartingale (sgn * θ) W_sh t ω} := by
+    rintro ω ⟨t, ht, hrt⟩
+    refine ⟨t, ht, ?_⟩
+    rw [exponentialMartingale_def]; refine Real.exp_lt_exp.mpr ?_
+    have ht_r : (t : ℝ) ≤ (h : ℝ) := NNReal.coe_le_coe.mpr ht
+    have hs2 : sgn ^ 2 = 1 := by rcases hsgn with rfl | rfl <;> norm_num
+    have hquad : θ * r - θ ^ 2 * (h : ℝ) / 2 = r ^ 2 / (2 * (h : ℝ)) := by
+      dsimp only [θ]; field_simp; ring
+    have hmul : (sgn * θ) * W_sh t ω - (sgn * θ) ^ 2 * (t : ℝ) / 2 =
+        θ * (sgn * W_sh t ω) - θ ^ 2 * (t : ℝ) / 2 := by
+      rw [mul_pow, hs2, one_mul]; ring
+    rw [hmul]; nlinarith [sq_nonneg θ, div_pos hr hh_r]
+  have hsub_abs : {ω | ∃ t ≤ h, r < |W_sh t ω|} ⊆
+      {ω | ∃ t ≤ h, r < (1 : ℝ) * W_sh t ω} ∪ {ω | ∃ t ≤ h, r < (-1 : ℝ) * W_sh t ω} := by
+    rintro ω ⟨t, ht, hrt⟩
+    rcases lt_abs.mp hrt with hp | hn
+    · exact Or.inl ⟨t, ht, by simpa using hp⟩
+    · exact Or.inr ⟨t, ht, by simpa using hn⟩
+  calc P.real {ω | ∃ t ≤ h, r < |W_sh t ω|}
+      ≤ P.real {ω | ∃ t ≤ h, r < (1 : ℝ) * W_sh t ω} +
+          P.real {ω | ∃ t ≤ h, r < (-1 : ℝ) * W_sh t ω} :=
+        (measureReal_mono hsub_abs).trans (measureReal_union_le _ _)
+    _ ≤ Real.exp (- (r ^ 2 / (2 * (h : ℝ)))) + Real.exp (- (r ^ 2 / (2 * (h : ℝ)))) :=
+        add_le_add ((measureReal_mono (hsub_side 1 (Or.inl rfl))).trans (hone_side _))
+          ((measureReal_mono (hsub_side (-1) (Or.inr rfl))).trans (hone_side _))
+    _ = 2 * Real.exp (- (r ^ 2 / (2 * (h : ℝ)))) := by ring
+
+private lemma isLittleO_sq_mul_exp_neg {c q : ℝ} (hc : 0 < c) :
+    (fun lam : ℝ ↦ 2 * lam ^ 2 * Real.exp (-c * lam)) =o[atTop] (fun lam : ℝ ↦ lam ^ (-q)) := by
+  rw [Asymptotics.isLittleO_iff_tendsto']
+  · have h_tend : Tendsto (fun lam : ℝ ↦
+        (2 * lam ^ 2 * lam ^ q) * Real.exp (-c * lam)) atTop (𝓝 0) := by
+      let m : ℕ := Nat.ceil (2 + max q 0)
+      have hm_exp : 2 + max q 0 ≤ (m : ℝ) := Nat.le_ceil _
+      have hu : Tendsto (fun lam : ℝ ↦
+          2 / c ^ m * ((c * lam) ^ m * Real.exp (-(c * lam)))) atTop (𝓝 0) := by
+        simpa using (tendsto_const_nhds (x := 2 / c ^ m)).mul
+          ((Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero m).comp
+            (tendsto_id.const_mul_atTop hc))
+      refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hu
+        (eventually_ge_atTop (1 : ℝ) |>.mono fun lam hlam ↦ by
+          have hlam_pos : 0 < lam := zero_lt_one.trans_le hlam; positivity)
+        (eventually_ge_atTop (1 : ℝ) |>.mono fun lam hlam ↦ ?_)
+      have hlam_pos : 0 < lam := zero_lt_one.trans_le hlam
+      have hlamq : lam ^ q ≤ lam ^ (max q 0) :=
+        Real.rpow_le_rpow_of_exponent_le hlam (le_max_left q 0)
+      have hpow : lam ^ 2 * lam ^ q ≤ lam ^ m := by
+        calc lam ^ 2 * lam ^ q
+            ≤ lam ^ (2 : ℝ) * lam ^ (max q 0) := by
+              rw [Real.rpow_two]; exact mul_le_mul_of_nonneg_left hlamq (sq_nonneg _)
+          _ = lam ^ (2 + max q 0) := (Real.rpow_add hlam_pos _ _).symm
+          _ ≤ lam ^ (m : ℝ) := Real.rpow_le_rpow_of_exponent_le hlam hm_exp
+          _ = lam ^ m := Real.rpow_natCast lam m
+      have hc_ne : c ^ m ≠ 0 := (pow_pos hc m).ne'
+      have hmul : (c * lam) ^ m = c ^ m * lam ^ m := by ring
+      calc (2 * lam ^ 2 * lam ^ q) * Real.exp (-c * lam)
+          = 2 * (lam ^ 2 * lam ^ q) * Real.exp (-c * lam) := by ring
+        _ ≤ 2 * lam ^ m * Real.exp (-c * lam) := by
+            gcongr
+        _ = 2 / c ^ m * ((c * lam) ^ m * Real.exp (-(c * lam))) := by
+            rw [hmul, neg_mul]; field_simp [hc_ne]
+    refine h_tend.congr' ((eventually_gt_atTop (0 : ℝ)).mono fun lam hlam ↦ ?_)
+    dsimp only; rw [Real.rpow_neg hlam.le, div_inv_eq_mul]; ring
+  · exact (eventually_gt_atTop (0 : ℝ)).mono fun lam hlam hz ↦
+      absurd hz (Real.rpow_pos_of_pos hlam (-q)).ne'
+
+private lemma erratum3GridApprox_rate_bound {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω} [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredPreBrownianReal ℱ W P) (hW_cont : ∀ ω, Continuous (fun t ↦ W t ω))
+    {lam : ℝ} (hlam : 1 ≤ lam) :
+    P.real {ω | (max lam 1) ^ (-(1 / 4 : ℝ)) ≤
+        supNormOn 1 (fun t ↦ erratum3GridApprox W lam t ω - W t ω)} ≤
+      2 * lam ^ 2 * Real.exp (-(1 / 200 : ℝ) * lam) := by
+  have hlam_pos : 0 < lam := zero_lt_one.trans_le hlam
+  let n : ℕ := ⌊lam⌋₊
+  have hn_pos : 0 < n := Nat.floor_pos.mpr hlam
+  let m : ℕ := n ^ 2
+  have hm_eq : ⌊max lam 1⌋₊ ^ 2 = m := by simp [m, n, max_eq_left hlam]
+  have hm_pos : 0 < m := pow_pos hn_pos 2
+  have hn_le : (n : ℝ) ≤ lam := Nat.floor_le hlam_pos.le
+  have hlam_lt_2n : lam < 2 * (n : ℝ) := by
+    have hlt : lam < (n : ℝ) + 1 := Nat.lt_floor_add_one lam
+    have h1n : (1 : ℝ) ≤ (n : ℝ) := Nat.one_le_cast.mpr hn_pos
+    linarith
+  have hm_ge : lam ^ 2 / 4 ≤ (m : ℝ) := by
+    have h1 : lam / 2 ≤ (n : ℝ) := by linarith
+    have h2 : (lam / 2) ^ 2 ≤ (n : ℝ) ^ 2 :=
+      pow_le_pow_left₀ (by positivity) h1 2
+    rw [div_pow] at h2
+    have h2' : lam ^ 2 / 4 ≤ (n : ℝ) ^ 2 := by linarith
+    simpa [m] using h2'
+  have hm_le : (m : ℝ) ≤ lam ^ 2 := by
+    have h2 : (n : ℝ) ^ 2 ≤ lam ^ 2 := pow_le_pow_left₀ (by positivity) hn_le 2
+    simpa [m] using h2
+  let η : ℝ := lam ^ (-(1 / 4 : ℝ))
+  let r : ℝ := η / 5
+  have hη_pos : 0 < η := Real.rpow_pos_of_pos hlam_pos _
+  have hr_pos : 0 < r := div_pos hη_pos (by norm_num)
+  let S : Fin m → Set Ω := fun k ↦ {ω | ∃ t ≤ (1 : ℝ≥0) / (m : ℝ≥0),
+    r < |W (((k : ℝ≥0) / (m : ℝ≥0)) + t) ω - W ((k : ℝ≥0) / (m : ℝ≥0)) ω|}
+  have hinc_union :
+      {ω | (max lam 1) ^ (-(1 / 4 : ℝ)) ≤
+          supNormOn 1 (fun t ↦ erratum3GridApprox W lam t ω - W t ω)} ⊆
+        {ω | W 0 ω ≠ 0} ∪ ⋃ k : Fin m, S k := by
+    intro ω hω
+    by_cases hW0 : W 0 ω = 0
+    · right; by_contra hno
+      simp only [S, Set.mem_iUnion, Set.mem_ofPred_eq, not_exists, not_and, not_lt] at hno
+      have h0_bound : |smoothGridApprox (fun s ↦ W s ω) m 0| ≤ 2 * r := by
+        simpa [hW0] using abs_smoothGridApprox_sub_le (fun s ↦ W s ω) hm_pos hW0
+          (fun k hk s hs ↦ hno ⟨k, hk⟩ s hs) (zero_le_one : (0 : ℝ≥0) ≤ 1)
+      have hsup : supNormOn 1 (fun t ↦ erratum3GridApprox W lam t ω - W t ω) ≤ 4 * r := by
+        refine supNormOn_le fun t ht ↦ ?_
+        have ht_bound := abs_smoothGridApprox_sub_le (fun s ↦ W s ω) hm_pos hW0
+          (fun k hk s hs ↦ hno ⟨k, hk⟩ s hs) ht
+        have hrew : erratum3GridApprox W lam t ω - W t ω =
+            (smoothGridApprox (fun s ↦ W s ω) m t - W t ω) -
+              smoothGridApprox (fun s ↦ W s ω) m 0 := by
+          simp [erratum3GridApprox, hm_eq]; ring
+        rw [hrew]
+        exact (abs_sub _ _).trans (by linarith)
+      have hle : η ≤ supNormOn 1 (fun t ↦ erratum3GridApprox W lam t ω - W t ω) := by
+        simpa [η, max_eq_left hlam] using mem_ofPred_eq.mp hω
+      dsimp only [r] at hsup
+      linarith
+    · exact Or.inl hW0
+  have hW0_null : P.real {ω | W 0 ω ≠ 0} = 0 := by
+    rw [Measure.real_def, ae_iff.mp hW.eval_zero_ae_eq_zero]; simp
+  have hinv_m : (0 : ℝ≥0) < (1 : ℝ≥0) / (m : ℝ≥0) := by positivity
+  have hbound_k (k : Fin m) :
+      P.real (S k) ≤ 2 * Real.exp (-((1 / 200 : ℝ) * lam)) := by
+    refine (measureReal_sup_increment_gt_le_exp_erratum3 hW hW_cont ((k : ℝ≥0) / (m : ℝ≥0))
+      ((1 : ℝ≥0) / (m : ℝ≥0)) hinv_m hr_pos).trans ?_
+    refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (by norm_num)
+    rw [NNReal.coe_div, NNReal.coe_one, NNReal.coe_natCast]
+    have hr_sq : r ^ 2 = (1 / 25 : ℝ) * lam ^ (-(1 / 2 : ℝ)) := by
+      dsimp only [r, η]
+      rw [div_pow, ← Real.rpow_natCast (lam ^ (-(1 / 4 : ℝ))) 2,
+        ← Real.rpow_mul hlam_pos.le]; ring_nf
+    have hlam32 : lam ≤ lam ^ (3 / 2 : ℝ) := by
+      calc lam = lam ^ (1 : ℝ) := (Real.rpow_one lam).symm
+        _ ≤ lam ^ (3 / 2 : ℝ) := Real.rpow_le_rpow_of_exponent_le hlam (by norm_num)
+    have hprod : lam ^ (-(1 / 2 : ℝ)) * lam ^ 2 = lam ^ (3 / 2 : ℝ) := by
+      rw [← Real.rpow_natCast lam 2, ← Real.rpow_add hlam_pos]; ring_nf
+    have hm_ne : (m : ℝ) ≠ 0 := (Nat.cast_pos.mpr hm_pos).ne'
+    have hdiv_eq : r ^ 2 / (2 * (1 / (m : ℝ))) =
+        (1 / 25 : ℝ) * lam ^ (-(1 / 2 : ℝ)) * (m : ℝ) / 2 := by
+      rw [hr_sq]; field_simp [hm_ne]
+    have hexp : (1 / 200 : ℝ) * lam ≤ r ^ 2 / (2 * (1 / (m : ℝ))) := by
+      rw [hdiv_eq]
+      calc (1 / 200 : ℝ) * lam
+          ≤ (1 / 200 : ℝ) * lam ^ (3 / 2 : ℝ) :=
+            mul_le_mul_of_nonneg_left hlam32 (by norm_num)
+        _ = (1 / 25 : ℝ) * lam ^ (-(1 / 2 : ℝ)) * (lam ^ 2 / 4) / 2 := by
+            rw [← hprod]; ring
+        _ ≤ (1 / 25 : ℝ) * lam ^ (-(1 / 2 : ℝ)) * (m : ℝ) / 2 := by gcongr
+    linarith
+  have hfin_sum : P.real (⋃ k : Fin m, S k) ≤ ∑ k : Fin m, P.real (S k) := by
+    simp only [Measure.real_def]
+    rw [← ENNReal.toReal_sum (fun _ _ ↦ measure_ne_top P _)]
+    refine ENNReal.toReal_mono (ENNReal.sum_ne_top.mpr fun _ _ ↦ measure_ne_top P _) ?_
+    simpa only [tsum_fintype] using measure_iUnion_le S
+  calc P.real {ω | (max lam 1) ^ (-(1 / 4 : ℝ)) ≤
+          supNormOn 1 (fun t ↦ erratum3GridApprox W lam t ω - W t ω)}
+      ≤ P.real {ω | W 0 ω ≠ 0} + P.real (⋃ k : Fin m, S k) :=
+        (measureReal_mono hinc_union).trans (measureReal_union_le _ _)
+    _ ≤ 0 + ∑ _k : Fin m, (2 * Real.exp (-((1 / 200 : ℝ) * lam))) :=
+        add_le_add (le_of_eq hW0_null) (hfin_sum.trans (Finset.sum_le_sum fun k _ ↦ hbound_k k))
+    _ = (m : ℝ) * (2 * Real.exp (-((1 / 200 : ℝ) * lam))) := by
+        rw [zero_add, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    _ ≤ lam ^ 2 * (2 * Real.exp (-((1 / 200 : ℝ) * lam))) :=
+        mul_le_mul_of_nonneg_right hm_le (by positivity)
+    _ = 2 * lam ^ 2 * Real.exp (-(1 / 200 : ℝ) * lam) := by ring_nf
+
+/-- Super-polynomial driver rate `P(sup_{t ∈ [0, 1]} |F^λ_t - W_t| ≥ 1 · δ(λ)) = o(λ^{-q})` for
+`δ(λ) = (max λ 1)^{-1/4}` and every fixed `q > 0`. -/
+theorem isLittleO_erratum3Driver_rate {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω} [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredPreBrownianReal ℱ W P) (hW_cont : ∀ ω, Continuous (fun t ↦ W t ω))
+    (q : ℝ) :
+    (fun lam : ℝ ↦ P.real {ω | 1 * (max lam 1) ^ (-(1 / 4 : ℝ)) ≤
+        supNormOn 1 (fun t ↦ erratum3Driver W lam t ω - W t ω)}) =o[atTop]
+      (fun lam : ℝ ↦ lam ^ (-q)) := by
+  refine Asymptotics.IsBigO.trans_isLittleO (Asymptotics.IsBigO.of_bound 1 ?_)
+    (isLittleO_sq_mul_exp_neg (c := (1 / 200 : ℝ)) (q := q) (by norm_num))
+  filter_upwards [eventually_ge_atTop (1 : ℝ)] with lam hlam
+  have hnull : P {ω | Int.fract (W 1 ω) = Int.fract lam} = 0 :=
+    measure_fract_eq_zero hW (Int.fract lam)
+  have hsub :
+      {ω | 1 * (max lam 1) ^ (-(1 / 4 : ℝ)) ≤
+          supNormOn 1 (fun t ↦ erratum3Driver W lam t ω - W t ω)} ⊆
+        {ω | (max lam 1) ^ (-(1 / 4 : ℝ)) ≤
+          supNormOn 1 (fun t ↦ erratum3GridApprox W lam t ω - W t ω)} ∪
+          {ω | Int.fract (W 1 ω) = Int.fract lam} := by
+    intro ω hω
+    by_cases hfr : Int.fract (W 1 ω) = Int.fract lam
+    · exact Or.inr hfr
+    · left
+      have heq : (fun t ↦ erratum3Driver W lam t ω - W t ω) =
+          fun t ↦ erratum3GridApprox W lam t ω - W t ω := by
+        ext t; simp [erratum3Driver, hfr]
+      have hω' := mem_ofPred_eq.mp hω
+      rw [one_mul, heq] at hω'
+      exact hω'
+  have hle :
+      P.real {ω | 1 * (max lam 1) ^ (-(1 / 4 : ℝ)) ≤
+          supNormOn 1 (fun t ↦ erratum3Driver W lam t ω - W t ω)} ≤
+        2 * lam ^ 2 * Real.exp (-(1 / 200 : ℝ) * lam) := by
+    calc P.real {ω | 1 * (max lam 1) ^ (-(1 / 4 : ℝ)) ≤
+            supNormOn 1 (fun t ↦ erratum3Driver W lam t ω - W t ω)}
+        ≤ P.real {ω | (max lam 1) ^ (-(1 / 4 : ℝ)) ≤
+            supNormOn 1 (fun t ↦ erratum3GridApprox W lam t ω - W t ω)} +
+            P.real {ω | Int.fract (W 1 ω) = Int.fract lam} :=
+          (measureReal_mono hsub).trans (measureReal_union_le _ _)
+      _ = P.real {ω | (max lam 1) ^ (-(1 / 4 : ℝ)) ≤
+            supNormOn 1 (fun t ↦ erratum3GridApprox W lam t ω - W t ω)} := by
+          simp [Measure.real_def, hnull]
+      _ ≤ 2 * lam ^ 2 * Real.exp (-(1 / 200 : ℝ) * lam) :=
+          erratum3GridApprox_rate_bound hW hW_cont hlam
+  rw [Real.norm_of_nonneg measureReal_nonneg, Real.norm_of_nonneg (by positivity)]
+  simpa only [one_mul] using hle
+
+/-- The underlying piecewise-constant grid approximation `G^λ` converges `P`-almost surely to `W`
+uniformly on `[0, 1]` as continuous `λ → ∞`. -/
+theorem ae_tendsto_erratum3GridApprox {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω} [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredPreBrownianReal ℱ W P) (hW_cont : ∀ ω, Continuous (fun t ↦ W t ω)) :
+    ∀ᵐ ω ∂P, Tendsto (fun lam : ℝ ↦
+        supNormOn 1 (fun t ↦ erratum3GridApprox W lam t ω - W t ω)) atTop (𝓝 0) := by
+  let lamSeq : ℕ → ℝ := fun n ↦ (n : ℝ) + 1
+  let E_set : ℕ → Set Ω := fun n ↦ {ω | (max (lamSeq n) 1) ^ (-(1 / 4 : ℝ)) ≤
+    supNormOn 1 (fun t ↦ erratum3GridApprox W (lamSeq n) t ω - W t ω)}
+  have hsumm_real : Summable (fun n : ℕ ↦ P.real (E_set n)) := by
+    have hbound : ∀ n : ℕ, P.real (E_set n) ≤
+        2 * (lamSeq n) ^ 2 * Real.exp (-(1 / 200 : ℝ) * lamSeq n) := fun n ↦
+      erratum3GridApprox_rate_bound hW hW_cont (by simp [lamSeq])
+    have hlam_top : Tendsto lamSeq atTop atTop :=
+      tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds
+    have hrate := (isLittleO_sq_mul_exp_neg (c := (1 / 200 : ℝ)) (q := 2) (by norm_num)).isBigO
+    obtain ⟨C, hC⟩ := (hrate.comp_tendsto hlam_top).bound
+    have hev : ∀ᶠ n in atTop, P.real (E_set n) ≤ max C 0 * (lamSeq n) ^ (-2 : ℝ) := by
+      filter_upwards [hC, hlam_top.eventually_ge_atTop (0 : ℝ)] with n hn hnn
+      dsimp only [Function.comp_apply] at hn
+      rw [Real.norm_of_nonneg (by positivity),
+        Real.norm_of_nonneg (Real.rpow_nonneg hnn (-2 : ℝ))] at hn
+      exact (hbound n).trans (hn.trans (mul_le_mul_of_nonneg_right (le_max_left C 0)
+        (Real.rpow_nonneg hnn (-2 : ℝ))))
+    obtain ⟨N, hN⟩ := eventually_atTop.mp hev
+    have hnat_summ : Summable (fun n : ℕ ↦ (lamSeq n) ^ (-2 : ℝ)) :=
+      ((Real.summable_nat_rpow_inv.mpr (by norm_num : (1 : ℝ) < 2)).comp_injective
+        Nat.succ_injective).congr fun n ↦ by
+        simp [lamSeq, Real.rpow_neg (by positivity : (0 : ℝ) ≤ (n : ℝ) + 1)]
+    exact (summable_nat_add_iff N).mp (Summable.of_nonneg_of_le (fun _ ↦ measureReal_nonneg)
+      (fun m ↦ hN (m + N) (Nat.le_add_left N m))
+      ((hnat_summ.comp_injective (add_left_injective N)).mul_left (max C 0)))
+  have htsum_ne_top : (∑' n, P (E_set n)) ≠ ⊤ := by
+    rw [show (∑' n, P (E_set n)) = ENNReal.ofReal (∑' n, P.real (E_set n)) by
+      rw [ENNReal.ofReal_tsum_of_nonneg (fun _ ↦ measureReal_nonneg) hsumm_real]
+      exact tsum_congr fun n ↦ (ENNReal.ofReal_toReal (measure_ne_top P (E_set n))).symm]
+    exact ENNReal.ofReal_ne_top
+  filter_upwards [ae_eventually_notMem htsum_ne_top] with ω hω
+  have hseq : Tendsto (fun n : ℕ ↦
+      supNormOn 1 (fun t ↦ erratum3GridApprox W (lamSeq n) t ω - W t ω)) atTop (𝓝 0) := by
+    have hlim_rhs : Tendsto (fun n : ℕ ↦ (max (lamSeq n) 1) ^ (-(1 / 4 : ℝ))) atTop (𝓝 0) := by
+      have htop : Tendsto (fun n : ℕ ↦ max (lamSeq n) 1) atTop atTop :=
+        tendsto_atTop_mono (fun _ ↦ le_max_left _ _)
+          (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds)
+      exact (tendsto_rpow_neg_atTop (by norm_num : (0 : ℝ) < 1 / 4)).comp htop
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim_rhs
+      (Eventually.of_forall fun _ ↦ supNormOn_nonneg 1 _) ?_
+    filter_upwards [hω] with n hn
+    dsimp only [E_set, mem_ofPred_eq] at hn
+    exact (not_le.mp hn).le
+  have hidx_top : Tendsto (fun lam : ℝ ↦ ⌊lam⌋₊ - 1) atTop atTop :=
+    tendsto_atTop_atTop.mpr fun b ↦ ⟨((b + 1 : ℕ) : ℝ), fun lam hlam ↦
+      Nat.le_sub_of_add_le (Nat.le_floor hlam)⟩
+  refine (hseq.comp hidx_top).congr' ?_
+  filter_upwards [eventually_ge_atTop (1 : ℝ)] with lam hlam
+  have hfl_ge : 1 ≤ ⌊lam⌋₊ := Nat.le_floor (by simpa using hlam)
+  have heq_fl : ⌊max (lamSeq (⌊lam⌋₊ - 1)) 1⌋₊ = ⌊max lam 1⌋₊ := by
+    have h1 : lamSeq (⌊lam⌋₊ - 1) = ((⌊lam⌋₊ : ℕ) : ℝ) := by
+      dsimp only [lamSeq]
+      rw [← Nat.cast_add_one, Nat.sub_add_cancel hfl_ge]
+    rw [max_eq_left hlam, h1, max_eq_left (Nat.one_le_cast.mpr hfl_ge), Nat.floor_natCast]
+  simp only [Function.comp_apply, erratum3GridApprox, heq_fl]
+
+/-- Continuous-`λ` uniform convergence `sup_{t ∈ [0, 1]} |F^λ_t - W_t| → 0` fails `P`-almost surely
+along `λ_n = n + fract(W_1(ω))`. -/
+theorem ae_not_tendsto_erratum3Driver {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω} [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredPreBrownianReal ℱ W P) (hW_cont : ∀ ω, Continuous (fun t ↦ W t ω)) :
+    ∀ᵐ ω ∂P, ¬ Tendsto (fun lam : ℝ ↦
+        supNormOn 1 (fun t ↦ erratum3Driver W lam t ω - W t ω)) atTop (𝓝 0) := by
+  filter_upwards [ae_tendsto_erratum3GridApprox hW hW_cont] with ω hG htend
+  obtain ⟨M₁, hM₁⟩ :=
+    eventually_atTop.mp (hG.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < 1 / 3)))
+  obtain ⟨M₂, hM₂⟩ := eventually_atTop.mp
+    (htend.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < 1 / 3)))
+  let lam : ℝ := (⌈max M₁ M₂⌉ : ℝ) + Int.fract (W 1 ω)
+  have hlam_ge1 : M₁ ≤ lam := by
+    have h1 : M₁ ≤ max M₁ M₂ := le_max_left _ _
+    have h2 : max M₁ M₂ ≤ ⌈max M₁ M₂⌉ := Int.le_ceil _
+    linarith [Int.fract_nonneg (W 1 ω)]
+  have hlam_ge2 : M₂ ≤ lam := by
+    have h1 : M₂ ≤ max M₁ M₂ := le_max_right _ _
+    have h2 : max M₁ M₂ ≤ ⌈max M₁ M₂⌉ := Int.le_ceil _
+    linarith [Int.fract_nonneg (W 1 ω)]
+  have hfract : Int.fract lam = Int.fract (W 1 ω) := by
+    dsimp [lam]
+    rw [Int.fract_intCast_add, Int.fract_fract]
+  have hG_lt := hM₁ lam hlam_ge1
+  have hF_lt := hM₂ lam hlam_ge2
+  have hG1 : |erratum3GridApprox W lam 1 ω - W 1 ω| ≤
+      supNormOn 1 (fun t ↦ erratum3GridApprox W lam t ω - W t ω) :=
+    abs_le_supNormOn_of_continuousOn
+      ((continuous_erratum3GridApprox W lam ω).sub (hW_cont ω)).continuousOn
+      (le_rfl : (1 : ℝ≥0) ≤ 1)
+  have hF1 : |erratum3Driver W lam 1 ω - W 1 ω| ≤
+      supNormOn 1 (fun t ↦ erratum3Driver W lam t ω - W t ω) :=
+    abs_le_supNormOn_of_continuousOn
+      ((continuous_erratum3Driver W lam ω).sub (hW_cont ω)).continuousOn
+      (le_rfl : (1 : ℝ≥0) ≤ 1)
+  have hdiff : erratum3Driver W lam 1 ω - erratum3GridApprox W lam 1 ω = 1 := by
+    simp [erratum3Driver, hfract.symm]
+  have htri : |erratum3Driver W lam 1 ω - erratum3GridApprox W lam 1 ω| ≤
+      |erratum3Driver W lam 1 ω - W 1 ω| + |erratum3GridApprox W lam 1 ω - W 1 ω| := by
+    have heq : erratum3Driver W lam 1 ω - erratum3GridApprox W lam 1 ω =
+        (erratum3Driver W lam 1 ω - W 1 ω) - (erratum3GridApprox W lam 1 ω - W 1 ω) := by ring
+    rw [heq]; exact abs_sub _ _
+  rw [hdiff, abs_one] at htri
+  linarith
+
+/-- Sharp repair for Erratum 3: along any diverging countable sequence `λ_k → ∞`, almost-sure
+uniform convergence `sup_{t ∈ [0, 1]} |F^{λ_k}_t - W_t| → 0` holds. -/
+theorem ae_tendsto_countable_erratum3Driver {Ω : Type*} {mΩ : MeasurableSpace Ω}
+    {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω} [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ}
+    (hW : IsFilteredPreBrownianReal ℱ W P) (hW_cont : ∀ ω, Continuous (fun t ↦ W t ω))
+    {lamSeq : ℕ → ℝ} (hlam_top : Tendsto lamSeq atTop atTop) :
+    ∀ᵐ ω ∂P, Tendsto (fun k : ℕ ↦
+        supNormOn 1 (fun t ↦ erratum3Driver W (lamSeq k) t ω - W t ω)) atTop (𝓝 0) := by
+  have hall : ∀ᵐ ω ∂P, ∀ k : ℕ, Int.fract (W 1 ω) ≠ Int.fract (lamSeq k) := by
+    rw [ae_all_iff]
+    intro k
+    rw [ae_iff]
+    simpa only [not_not, ofPred_eq_eq_singleton] using
+      measure_fract_eq_zero hW (Int.fract (lamSeq k))
+  filter_upwards [ae_tendsto_erratum3GridApprox hW hW_cont, hall] with ω hG hne
+  refine (hG.comp hlam_top).congr fun k ↦ ?_
+  have hfn : (fun t ↦ erratum3Driver W (lamSeq k) t ω - W t ω) =
+      fun t ↦ erratum3GridApprox W (lamSeq k) t ω - W t ω := by
+    ext t; simp [erratum3Driver, hne k]
+  simp [Function.comp_apply, hfn]
+
+/-- **Genuine Brownian counterexample to continuous-`λ` a.s. convergence in Theorem 1.1(i)**:
+there exist a filtered probability space `(Ω, ℱ, P)`, a continuous filtered standard Brownian motion
+`W` (`IsFilteredPreBrownianReal ℱ W P`), constant regime process `J = false`, coefficients `μ = 0`
+and `σ = 1` satisfying `RegimeSDEAssump1`--`4`, solution `X = W` satisfying
+`IsRegimeSwitchingSDESol`, and `C¹` Wong--Zakai drivers `F^λ` (`X^λ = F^λ`) satisfying
+`IsWongZakaiSDESol` and the super-polynomial driver rate `o(λ^{-q})` at
+`δ(λ) = (max λ 1)^{-1/4} → 0`, such that continuous-`λ` uniform convergence fails `P`-a.s. while
+countable-sequence convergence (`lamSeq n = n + 1`) holds `P`-almost surely. -/
+theorem exists_erratum3_uncountable_wongZakai_counterexample :
+    ∃ (Ω : Type) (mΩ : MeasurableSpace Ω) (P : @Measure Ω mΩ) (_ : @IsProbabilityMeasure Ω mΩ P)
+      (ℱ : Filtration ℝ≥0 mΩ) (W X : ℝ≥0 → Ω → ℝ) (J : ℝ≥0 → Ω → Bool)
+      (μ σ : Bool → ℝ → ℝ → ℝ) (F X_lam : ℝ → ℝ≥0 → Ω → ℝ) (δ : ℝ → ℝ),
+      RegimeSDEAssump1 μ σ ∧ RegimeSDEAssump2 σ ∧ RegimeSDEAssump3 μ σ 0 ∧
+      RegimeSDEAssump4 P (fun ω ↦ jumpCount (fun t ↦ J t ω) 1) ∧
+      IsFilteredPreBrownianReal ℱ W P ∧ (∀ ω, Continuous (fun t ↦ W t ω)) ∧
+      Adapted ℱ J ∧ (∀ ω, IsCadlagJumpPath (fun s ↦ J s ω)) ∧
+      IsRegimeSwitchingSDESol ℱ W P μ σ 0 X J ∧
+      (∀ lam ω, Continuous (fun s ↦ F lam s ω)) ∧
+      (∀ lam ω, BoundedVariationOn (fun v : ℝ ↦ F lam v.toNNReal ω) (Icc (0 : ℝ) (1 : ℝ))) ∧
+      (∀ lam ω, IsWongZakaiSDESol μ σ 0 (fun s ↦ J s ω) (fun s ↦ F lam s ω) 1
+        (fun s ↦ X_lam lam s ω)) ∧
+      Tendsto δ atTop (𝓝 0) ∧
+      (∀ q : ℝ, 0 < q → ∃ α > 0,
+        (fun lam : ℝ ↦ P.real {ω | α * δ lam ≤ supNormOn 1 (fun t ↦ F lam t ω - W t ω)}) =o[atTop]
+          (fun lam : ℝ ↦ lam ^ (-q))) ∧
+      (∀ᵐ ω ∂P, ¬ Tendsto (fun lam : ℝ ↦ supNormOn 1 (fun t ↦ X_lam lam t ω - X t ω))
+        atTop (𝓝 0)) ∧
+      (∀ᵐ ω ∂P, Tendsto (fun n : ℕ ↦ supNormOn 1 (fun t ↦ X_lam ((n : ℝ) + 1) t ω - X t ω))
+        atTop (𝓝 0)) := by
+  classical
+  obtain ⟨Ω, mΩ, P, hP, ℱ, W, hW, _, hW_cont, _, _⟩ :=
+    exists_locallyBrownianIntegrable_localItoIntegral_self
+  let _ : MeasurableSpace Ω := mΩ
+  have _ : IsProbabilityMeasure P := hP
+  let μ : Bool → ℝ → ℝ → ℝ := fun _ _ _ ↦ 0
+  let σ : Bool → ℝ → ℝ → ℝ := fun _ _ _ ↦ 1
+  let J : ℝ≥0 → Ω → Bool := fun _ _ ↦ false
+  have h₁ : RegimeSDEAssump1 μ σ := regimeSDEAssump1_const (fun _ ↦ 0) (fun _ ↦ 1)
+  have h₂ : RegimeSDEAssump2 σ :=
+    regimeSDEAssump2_const (σ₀ := fun _ ↦ 1) (v := 1 / 2) (V := 2) (by norm_num) (by norm_num)
+      fun _ ↦ by norm_num
+  have h₃ : RegimeSDEAssump3 μ σ 0 :=
+    regimeSDEAssump3_const (fun _ ↦ 0) (v := 1 / 2) (V := 2) (by norm_num) (by norm_num)
+      (fun _ ↦ by norm_num) 0
+  have hJ_ad : Adapted ℱ J := fun _ ↦ measurable_const
+  have hJ_path : ∀ ω, IsCadlagJumpPath (fun s ↦ J s ω) := fun _ ↦ isCadlagJumpPath_const false
+  have hJ_cnt : ∀ ω, jumpCount (fun t ↦ J t ω) 1 = 0 := fun ω ↦ by
+    have hzero : jumpTimesFinset (fun t ↦ J t ω) 1 = ∅ :=
+      Finset.eq_empty_of_forall_notMem fun s hs ↦ by
+        rw [mem_jumpTimesFinset_iff (hJ_path ω), mem_jumpTimesSet_iff] at hs
+        exact hs.2.2 (jumpLeftLimit_eq_of_const_on_Ioo hs.1 fun _ _ ↦ rfl)
+    rw [← card_jumpTimesFinset, hzero, Finset.card_empty]
+  have hN4 : RegimeSDEAssump4 P (fun ω ↦ jumpCount (fun t ↦ J t ω) 1) := by
+    refine ⟨1, zero_lt_one, Asymptotics.IsLittleO.of_bound fun _ _ ↦
+      Eventually.of_forall fun n ↦ ?_⟩
+    have hempty : {ω | n < jumpCount (fun t ↦ J t ω) 1} = ∅ := by
+      ext ω; simp [hJ_cnt ω]
+    rw [hempty, measureReal_empty, norm_zero]; positivity
+  have hW_pred : IsStronglyPredictable ℱ W :=
+    hW.adapted.stronglyAdapted.isStronglyPredictable_of_continuous hW_cont
+  have hX_ito : ProbabilityTheory.IsItoProcess ℱ W P W 0 1 :=
+    ProbabilityTheory.IsItoProcess.of_brownian hW (Eventually.of_forall hW_cont) hW_pred
+  have hX_sol : IsRegimeSwitchingSDESol ℱ W P μ σ 0 W J := ⟨hX_ito, hW.eval_zero_ae_eq_zero⟩
+  let F : ℝ → ℝ≥0 → Ω → ℝ := erratum3Driver W
+  let δ : ℝ → ℝ := fun lam ↦ (max lam 1) ^ (-(1 / 4 : ℝ))
+  have hδ : Tendsto δ atTop (𝓝 0) := by
+    have htop : Tendsto (fun lam : ℝ ↦ max lam 1) atTop atTop :=
+      tendsto_atTop_mono (fun _ ↦ le_max_left _ _) tendsto_id
+    exact (tendsto_rpow_neg_atTop (by norm_num : (0 : ℝ) < 1 / 4)).comp htop
+  have hF_rate : ∀ q : ℝ, 0 < q → ∃ α > 0,
+      (fun lam : ℝ ↦ P.real {ω | α * δ lam ≤ supNormOn 1 (fun t ↦ F lam t ω - W t ω)}) =o[atTop]
+        (fun lam : ℝ ↦ lam ^ (-q)) :=
+    fun q _ ↦ ⟨1, zero_lt_one, isLittleO_erratum3Driver_rate hW hW_cont q⟩
+  have hseq_lam : Tendsto (fun n : ℕ ↦ (n : ℝ) + 1) atTop atTop :=
+    tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds
+  have hsumm_lam : Summable (fun n : ℕ ↦ ((n : ℝ) + 1) ^ (-2 : ℝ)) :=
+    ((Real.summable_nat_rpow_inv.mpr (by norm_num : (1 : ℝ) < 2)).comp_injective
+      Nat.succ_injective).congr fun n ↦ by
+      simp [Real.rpow_neg (by positivity : (0 : ℝ) ≤ (n : ℝ) + 1)]
+  have hseq : ∀ᵐ ω ∂P, Tendsto (fun n : ℕ ↦
+      supNormOn 1 (fun t ↦ F ((n : ℝ) + 1) t ω - W t ω)) atTop (𝓝 0) :=
+    wongZakai_mmsde_sol_ae_tendsto_seq 0 h₁ h₂ h₃ hX_sol hJ_ad hJ_path
+      (continuous_erratum3Driver W) 1 (boundedVariationOn_erratum3Driver W)
+      (isWongZakaiSDESol_erratum3Driver W) hδ hF_rate hseq_lam hsumm_lam
+  exact ⟨Ω, mΩ, P, hP, ℱ, W, W, J, μ, σ, F, F, δ,
+    h₁, h₂, h₃, hN4, hW, hW_cont, hJ_ad, hJ_path, hX_sol,
+    continuous_erratum3Driver W, boundedVariationOn_erratum3Driver W,
+    isWongZakaiSDESol_erratum3Driver W, hδ, hF_rate,
+    ae_not_tendsto_erratum3Driver hW hW_cont, hseq⟩
+
 end Erratum3
 
-/-! ### 4. Erratum 4: Horizon `[0, 1]` vs. `[0, T]` in Assumption 4 (Section 3.1 & Remark 5.2) -/
+/-! ### 4. Erratum 4: Horizon `[0, 1]` vs. `[0, T]` in Assumption 4 (Section 4.1 & Remark 5.2) -/
 
 section Erratum4
 
@@ -452,12 +1111,12 @@ noncomputable def horizonCounterexampleJump (t : ℝ≥0) (ω : ℕ) : Bool :=
 
 theorem horizonCounterexampleJump_def (t : ℝ≥0) (ω : ℕ) :
     horizonCounterexampleJump t ω =
-      if 1 < t ∧ t < 2 then decide (Odd ⌊((t : ℝ) - 1) * (2 : ℝ) ^ ω⌋₊) else false := rfl
+      if 1 < t ∧ t < 2 then decide (Odd ⌊((t : ℝ) - 1) * (2 : ℝ) ^ ω⌋₊) else false := by rfl
 
 @[simp, grind =]
 theorem horizonCounterexampleJump_apply (t : ℝ≥0) (ω : ℕ) :
     horizonCounterexampleJump t ω =
-      if 1 < t ∧ t < 2 then decide (Odd ⌊((t : ℝ) - 1) * (2 : ℝ) ^ ω⌋₊) else false := rfl
+      if 1 < t ∧ t < 2 then decide (Odd ⌊((t : ℝ) - 1) * (2 : ℝ) ^ ω⌋₊) else false := by rfl
 
 private noncomputable def scaledTime (t : ℝ≥0) (ω : ℕ) : ℝ := ((t : ℝ) - 1) * (2 : ℝ) ^ ω
 
@@ -611,6 +1270,7 @@ private lemma jumpGridPoint_jump_mem {ω k : ℕ} (hk1 : 1 ≤ k) (hk2 : k < 2 ^
     have hk_lt_pow : (k : ℝ≥0) < (2 : ℝ≥0) ^ ω := by exact_mod_cast hk2
     simpa [jumpGridPoint, one_add_one_eq_two] using
       add_lt_add_right ((div_lt_one hpow_pos).mpr hk_lt_pow) 1
+  rw [mem_jumpTimesSet_iff]
   refine ⟨zero_lt_one.trans hgt1, hlt2.le, ?_⟩
   have hval : horizonCounterexampleJump (jumpGridPoint ω k) ω = decide (Odd k) := by
     simp [horizonCounterexampleJump_apply, hgt1, hlt2, scaledTime_jumpGridPoint]
@@ -634,7 +1294,6 @@ private lemma jumpGridPoint_jump_mem {ω k : ℕ} (hk1 : 1 ≤ k) (hk2 : k < 2 ^
         rw [Nat.floor_eq_iff hnonneg]
         exact ⟨by linarith, by linarith⟩
       simp [horizonCounterexampleJump_apply, hs1, hs2, hfl]
-  dsimp only
   rw [hlim, hval, ne_eq, decide_eq_decide]
   intro hiff
   have hk_eq : (k - 1) + 1 = k := Nat.sub_add_cancel hk1
@@ -662,7 +1321,8 @@ theorem pow_sub_one_le_jumpCount_horizonCounterexampleJump_two (ω : ℕ) :
     exact Nat.cast_injective (mul_right_cancel₀ hpow_ne hdiv)
   calc 2 ^ ω - 1 = S.card := by simp [S]
     _ = (S.image (jumpGridPoint ω)).card := (Finset.card_image_of_injOn hinj).symm
-    _ ≤ jumpCount (fun t ↦ horizonCounterexampleJump t ω) 2 := Finset.card_le_card hsub
+    _ ≤ jumpCount (fun t ↦ horizonCounterexampleJump t ω) 2 := by
+        rw [jumpCount_def]; exact Finset.card_le_card hsub
 
 private lemma sq_le_two_pow : ∀ k : ℕ, 4 ≤ k → k ^ 2 ≤ 2 ^ k
   | 0, hk => by omega
@@ -772,7 +1432,7 @@ theorem regimeSDEAssump4_of_horizon_mono {Ω E : Type*} [MeasurableSpace Ω] {P 
 
 end Erratum4
 
-/-! ### 5. Erratum 5: Initial Value `S₀ = h_{J₀}(0, x₀) = 0 ≠ x₀` (Sections 3.1 & 4.1) -/
+/-! ### 5. Erratum 5: Initial Value `S₀ = h_{J₀}(0, x₀) = 0 ≠ x₀` (Sections 3.2 & 4) -/
 
 section Erratum5
 

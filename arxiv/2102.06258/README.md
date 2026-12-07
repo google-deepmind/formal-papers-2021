@@ -1,9 +1,11 @@
-# Formalization of *Using Echo State Networks to Approximate Value Functions for Control* (`arXiv:2102.06258v1`)
+# Formalization of *Using Echo State Networks to Approximate Value Functions for Control* (`arXiv:2102.06258v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the mathematical definitions, algorithms, and theorems of
 Allen G. Hart, Kevin R. Olding, A. M. G. Cox, Olga Isupova, and J. H. P. Dawes,
 *Using Echo State Networks to Approximate Value Functions for Control*
-([`arXiv:2102.06258v1`](https://arxiv.org/abs/2102.06258)), inside
+([`arXiv:2102.06258v2`](https://arxiv.org/abs/2102.06258)), inside
 `namespace Papers.arxiv_2102_06258`.
 
 ## Scope
@@ -14,7 +16,7 @@ Allen G. Hart, Kevin R. Olding, A. M. G. Cox, Olga Isupova, and J. H. P. Dawes,
   Algorithms 1–3, the Bee World Euler–Lagrange ODE derivation (Section 4), and the continuous- and
   discrete-time market making LQR solutions, $\epsilon \to 0^+$ limit, and invariant Gaussian
   measures (Section 5).
-- **Repaired source discrepancies**: Five mathematical discrepancies in `arXiv:2102.06258v1`
+- **Repaired source discrepancies**: Five mathematical discrepancies in `arXiv:2102.06258v2`
   (Theorem 3.6 sample-TD conditional-variance bias, Definition 2.1 delayed vs. causal indexing,
   Theorem 3.5 all-Borel and missing-hypothesis CLT wording, the missing $\alpha$ factor in
   Section 5.1's continuous-time Riccati rate $h$, and $\pi^* = -p y$ vs. $\pi^* = -k^* y$ in
@@ -32,28 +34,28 @@ Allen G. Hart, Kevin R. Olding, A. M. G. Cox, Olga Isupova, and J. H. P. Dawes,
 
 | Module | Source section (`main.tex`) | Contents |
 | :--- | :--- | :--- |
-| [`Papers/arxiv_2102_06258.lean`](Papers/arxiv_2102_06258/) | All | Public umbrella re-exporting all submodules. |
 | [`Defs.lean`](Papers/arxiv_2102_06258/Defs.lean) | Sections 2–3 (`L339-506`) | CTI filters/functionals and bijection (`ctiFilterEquivCausalFunctional`), `ReservoirSystem`, `ESNParams`, `HasCausalESP` / `HasDelayedESP` (Definition 2.3, Echo State Property, with `hasCausalESP_iff_hasDelayedESP`), admissibility, Procedure 1 matrices and `procWeightMeasure`, `pastSigmaAlgebra`, `IsStationaryProcess`, `IsErgodicProcess`. |
 | [`ProcESN.lean`](Papers/arxiv_2102_06258/ProcESN.lean) | Section 2 (`L396-473`) | Procedure 1 delay-shift identities, closed-form states (`procHalfState`, `procFullState`), causal and delayed ESP (`procESN_hasCausalESP`, `esnFunctional_procESN_eq`), linear readout representations, and past-sequence factorization of causal functionals. |
 | [`RandomESNApprox.lean`](Papers/arxiv_2102_06258/RandomESNApprox.lean) | Section 2 (`L478-489`) | Theorem 2.6 (`general_ESN_approximation_theorem`, Gonon–Grigoryeva–Ortega 2020) with explicit open high-probability event and measurable bounded readout selection. |
 | [`ErgodicTikhonov.lean`](Papers/arxiv_2102_06258/ErgodicTikhonov.lean) | Section 3 (`L496-516`) | Theorem 3.3 (`ergodic_theorem_process`), Cesàro-mixing equivalence (`isErgodicProcess_iff_cesaro_mixing`), uniform Tikhonov least-squares convergence (`ae_tendsto_popLoss_empTikhonovMinimizer_uniform`), and Fubini–Tikhonov bridge (`fubini_tikhonov_bridge`). |
 | [`OfflineTraining.lean`](Papers/arxiv_2102_06258/OfflineTraining.lean) | Section 3 (`L520-798`) | Bellman operator `bellmanOperator`, `valueFunctional` fixed point, Pythagorean TD–Bellman decomposition (`td_loss_eq_bellman_residual_add_condVar`), Theorem 3.4 (`generalised_training_theorem`), and repaired/generalized Theorem 3.6 (`offline_q_learning_deterministic`, `offline_q_learning_td_loss_optimal`, `offline_q_learning_bellman_residual`). |
-| [`OnlineLearning.lean`](Papers/arxiv_2102_06258/OnlineLearning.lean) | Section 3 (`L608-618, 806-938`) | Lemma 3.7 (`online_ode_exp_conv`, `esn_online_ode_exp_conv`, sharpened `online_ode_exp_conv_strong` for all `0 ≤ τ < 1`), projected Bellman fixed point, explicit Euler contraction (`contractingWith_onlineEulerStep`), Algorithm 1 (`onlineAlgorithmRun`), and repaired Theorem 3.5 (`stationary_iid_multivariate_clt`). |
+| [`DependentCLTHelpers.lean`](Papers/arxiv_2102_06258/DependentCLTHelpers.lean) | Section 3 (`L608-618`) | Internal bridging lemmas connecting `IsStationaryProcess` on `(ℝ^d)^ℤ` to `PaperLib`'s multivariate `m`-dependent and Billingsley `α`-mixing Central Limit Theorems. |
+| [`OnlineLearning.lean`](Papers/arxiv_2102_06258/OnlineLearning.lean) | Section 3 (`L608-618, 806-938`) | Lemma 3.7 (`online_ode_exp_conv`, `esn_online_ode_exp_conv`, sharpened `online_ode_exp_conv_strong` for all `0 ≤ τ < 1`), projected Bellman fixed point, explicit Euler contraction (`contractingWith_onlineEulerStep`), Algorithm 1 (`onlineAlgorithmRun`), and repaired Theorem 3.5 in i.i.d. `L²` (`stationary_iid_multivariate_clt`), `m`-dependent `L²` (`stationary_mDependent_multivariate_clt`), and `α`-mixing `L¹²` (`alphaMixingCovMatrix`, `posSemidef_alphaMixingCovMatrix`, `stationary_alphaMixing_multivariate_clt`) regimes. |
 | [`BeeWorld.lean`](Papers/arxiv_2102_06258/BeeWorld.lean) | Section 4 (`L940-1127`) | Nectar density `beeNectar`, Tikhonov TD normal equations (`bee_lsq_unique_minimizer`), Algorithm 2 (`beeOneStepAlgorithm_spec`), barrier penalty `beePenalty`, and exact Euler–Lagrange / 3D ODE equivalence (`bee_eulerLagrange_iff_ode`, `hasDerivAt_beeODEField_iff_eulerLagrange`). |
 | [`MarketMaking.lean`](Papers/arxiv_2102_06258/MarketMaking.lean) | Section 5 (`L1129-1328`) | Continuous-time HJB and Ornstein–Uhlenbeck invariance (`mmCont_hjb_eq_iff`, `mmCont_invariant_ornsteinUhlenbeckKernel`), discrete-time Bellman optimality (`mmDisc_bellman_eq_iff`), `ε → 0⁺` convergence (`tendsto_mmDiscValue_nhdsWithin_zero`), transition operator and invariant Gaussian density (`mmDisc_transitionOp_stationaryDensity`), Tikhonov TD solver, and Algorithm 3 (`mmOneStepAlgorithm_spec`). |
 | [`Counterexamples.lean`](Papers/arxiv_2102_06258/Counterexamples.lean) | `Formalization Notes` | Intended-domain benchmark processes (`rademacherSeqMeasure`, `alternatingSeqMeasure`) and compiling counterexamples for all five entries in `## Formalization Notes`. |
 | [`CLTCounterexamples.lean`](Papers/arxiv_2102_06258/CLTCounterexamples.lean) | `Formalization Notes` (§3) | Convergence-in-distribution (`TendstoInDistribution`) counterexamples to Theorem 3.5: compactly supported stationary ergodic Liouville circle rotation without mixing, and stationary ergodic i.i.d. integrable heavy-tailed process with infinite variance. |
-| [`NonVacuity.lean`](Papers/arxiv_2102_06258/NonVacuity.lean) | Sections 2–5 | Joint intended-domain non-vacuity witnesses inhabiting all main theorems across Sections 2–5. |
+| [`NonVacuity.lean`](Papers/arxiv_2102_06258/NonVacuity.lean) | Sections 2–5 | Joint intended-domain non-vacuity witnesses inhabiting all main theorems across Sections 2–5, including the non-i.i.d. stationary ergodic `MA(1)` Rademacher process `ma1SeqMeasure` (`nonvacuity_stationary_mDependent_clt`, `nonvacuity_stationary_alphaMixing_clt`). |
 
 ## Formalization Notes
 
-During formalization of `arXiv:2102.06258v1` (`main.tex`), five
+During formalization of `arXiv:2102.06258v2` (`main.tex`), five
 mathematical discrepancies were identified in compiled statements. Each entry below cites the
 exact location in `main.tex`, records the compiling counterexample(s) proved under standard Lean
 axioms in `Counterexamples.lean` and `CLTCounterexamples.lean`, and lists the repaired theorems
 proved in the corresponding modules.
 
-### 1. Theorem 3.6 (``, `main.tex:696-798`): Conditional-Variance Bias of Sample Temporal-Difference Regression
+### 1. Theorem 3.6 (`main.tex:696-798`): Conditional-Variance Bias of Sample Temporal-Difference Regression
 
 - **Compiled statement (`main.tex:701-708, 770-772, 793-794`)**:
   Theorem 3.6 asserts that for any admissible stationary ergodic process $\boldsymbol{Z}$ with
@@ -109,7 +111,7 @@ proved in the corresponding modules.
      arbitrarily small Bellman residual for all compactly supported stationary ergodic processes
      and all $\gamma \in [0, 1)$.
 
-### 2. Definition 2.1 (``, `main.tex:351`) vs. Procedure 1 and Theorems 2.6, 3.4, 3.6: Reservoir Indexing Convention
+### 2. Definition 2.1 (`main.tex:351`) vs. Procedure 1 and Theorems 2.6, 3.4, 3.6: Reservoir Indexing Convention
 
 - **Compiled statement (`main.tex:351, 368-371, 401, 478-489, 964`)**:
   Definition 2.1 writes the state update as $x_{k+1} = F(x_k, z_k)$, and `main.tex:371` defines
@@ -169,14 +171,29 @@ proved in the corresponding modules.
     outside $L^2$ whose $1/\sqrt{\ell}$-normalized partial sums escape to infinity with
     probability at least $1/4$ along $\ell = 8^m$ and fail to converge in distribution to any
     probability measure.
-- **Repaired theorems (`OnlineLearning.lean`)**:
-  - `Papers.arxiv_2102_06258.stationary_iid_multivariate_clt` and
-    `Papers.arxiv_2102_06258.exists_covMatrix_stationary_iid_multivariate_clt`: establish
-    convergence in distribution (`TendstoInDistribution`) of the centered $1/\sqrt{\ell}$-normalized
-    partial sums to a centered multivariate Gaussian $\mathcal{N}(0, \Sigma)$ for all stationary
-    i.i.d. square-integrable processes on $(\mathbb{R}^d)^\mathbb{Z}$.
+- **Repaired theorems (`OnlineLearning.lean`, `NonVacuity.lean`)**:
+  1. `Papers.arxiv_2102_06258.stationary_iid_multivariate_clt` and
+     `Papers.arxiv_2102_06258.exists_covMatrix_stationary_iid_multivariate_clt`: establish
+     convergence in distribution (`TendstoInDistribution`) of the centered $1/\sqrt{\ell}$-normalized
+     partial sums to a centered multivariate Gaussian $\mathcal{N}(0, \Sigma)$ for all stationary
+     i.i.d. square-integrable processes on $(\mathbb{R}^d)^\mathbb{Z}$.
+  2. `Papers.arxiv_2102_06258.stationary_mDependent_multivariate_clt` and
+     `Papers.arxiv_2102_06258.exists_covMatrix_stationary_mDependent_multivariate_clt`: generalize
+     Theorem 3.5 to all stationary $m$-dependent square-integrable processes on $(\mathbb{R}^d)^\mathbb{Z}$
+     with truncated long-run covariance matrix $S_{a,b} = \sum_{r=-m}^m \mathrm{Cov}_\mu(Z_{r,a}, Z_{0,b})$.
+  3. `Papers.arxiv_2102_06258.alphaMixingCovMatrix`,
+     `Papers.arxiv_2102_06258.posSemidef_alphaMixingCovMatrix`,
+     `Papers.arxiv_2102_06258.stationary_alphaMixing_multivariate_clt`, and
+     `Papers.arxiv_2102_06258.exists_covMatrix_stationary_alphaMixing_multivariate_clt`: establish
+     the full stationary strongly mixing ($\alpha$-mixing) multivariate CLT under $L^{12}(\mu)$
+     marginals and polynomial mixing rate $\alpha(n) = O(n^{-5})$.
+  4. `Papers.arxiv_2102_06258.ma1SeqMeasure`, `Papers.arxiv_2102_06258.nonvacuity_stationary_mDependent_clt`,
+     and `Papers.arxiv_2102_06258.nonvacuity_stationary_alphaMixing_clt` (`NonVacuity.lean`):
+     inhabit both dependent regimes on a non-i.i.d. (`1`-dependent, not `0`-dependent,
+     compactly supported, stationary ergodic) `MA(1)` Rademacher process with nonzero asymptotic
+     covariance $S = !![4]$.
 
-### 4. Section 5.1 (``, `main.tex:1159`): Missing Factor $\alpha$ in the Continuous-Time Riccati Rate $h$
+### 4. Section 5.1 (`main.tex:1159`): Missing Factor $\alpha$ in the Continuous-Time Riccati Rate $h$
 
 - **Compiled statement (`main.tex:1156-1160`)**:
   For the continuous-time linear-quadratic market making problem with running profit
@@ -246,8 +263,8 @@ Build and verify the formalization from the repository root:
 ```bash
 lake build
 lake exe runLinter --no-build
-lake exe module-system 'Papers.arxiv_2102_06258'
-lake exe axioms --module 'Papers.arxiv_2102_06258'
+lake exe module-system Papers.arxiv_2102_06258.OnlineLearning Papers.arxiv_2102_06258.NonVacuity
+lake exe axioms --module Papers.arxiv_2102_06258.OnlineLearning
 ```
 
 ## Source & Attribution
@@ -255,7 +272,7 @@ lake exe axioms --module 'Papers.arxiv_2102_06258'
 - **Title**: *Using Echo State Networks to Approximate Value Functions for Control*
 - **Author(s)**: Allen G. Hart, Kevin R. Olding, A. M. G. Cox, Olga Isupova, J. H. P. Dawes
 - **Copyright**: Copyright © 2021 Allen G. Hart, Kevin R. Olding, A. M. G. Cox, Olga Isupova, J. H. P. Dawes (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.06258 (`arXiv:2102.06258v1`); arXiv math.DS (2021)
+- **Source**: https://arxiv.org/abs/2102.06258 (`arXiv:2102.06258v2`); arXiv math.DS (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -1,5 +1,7 @@
 # Training Saturation in Layerwise Quantum Approximate Optimisation (`arXiv:2106.13814`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of the analytical definitions, overlap formulas, necessary
 saturation conditions (Proposition 1), Appendix family of non-trainable symmetric states, and
 coherent/Pauli noise analysis in E. Campos, D. Rabinovich, V. Akshay, and J. Biamonte, *Training

@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2104.10495v2`
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 **Paper**: Olga Frolkina, *Most Cantor sets in $\mathbb{R}^N$ are in general position with respect to all projections* (`arXiv:2104.10495v2`, 2022; published in *Bulletin Polish Acad. Sci. Math.* 2022).
 **Source**: `main.tex`
 **Umbrella module**: `Papers.arxiv_2104_10495` (`Papers/arxiv_2104_10495.lean`)

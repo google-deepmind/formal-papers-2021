@@ -1,12 +1,14 @@
 # Clairaut's Theorem on Rotational Surfaces in Pseudo-Euclidean 4-Space with Index 2 (`arXiv:2108.00224`)
 
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Fatma Almaz and Mihriban Alyamaç Külahcı, *The Clairaut's theorem on rotational surfaces in pseudo Euclidean 4-space with index 2* (`arXiv:2108.00224`).
 
 All definitions, intermediate constructions, theorem statements, proofs, non-vacuity witnesses, and formalization notes counterexamples live inside `namespace Papers.arxiv_2108_00224` and are verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s.
 
 ## Formalization Notes
 
-The notes below record statement discrepancies and typographical issues identified in `main.tex` (`arXiv:2108.00224v2`, submitted 2021-07-31, updated 2023-07-04, `LastRevised` 2023-01-21) during Lean 4 formalization, together with the amended statements and explicit formal counterexamples verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+The notes below record statement discrepancies and typographical issues identified in `main.tex` (`arXiv:2108.00224v5`, submitted 2021-07-31, updated 2023-07-04, `LastRevised` 2023-01-21) during Lean 4 formalization, together with the amended statements and explicit formal counterexamples verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 All counterexamples below are constructed on genuine `Mathlib`/`TauCeti`/`PaperLib` carriers satisfying the standing smoothness, regularity, and nondegeneracy hypotheses of the source preprint.
 
@@ -138,7 +140,7 @@ All counterexamples below are constructed on genuine `Mathlib`/`TauCeti`/`PaperL
 
 ## Scope & Verification
 
-- **Source text**: `main.tex` (`arXiv:2108.00224v2`, submitted 2021-07-31, updated 2023-07-04, `LastRevised` 2023-01-21; single compiled LaTeX file, lines 1--1263).
+- **Source text**: `main.tex` (`arXiv:2108.00224v5`, submitted 2021-07-31, updated 2023-07-04, `LastRevised` 2023-01-21; single compiled LaTeX file, lines 1--1263).
 - **Axioms**: Strictly standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no external megatheorems or conditional conjecture assumptions.
 - **Canonical mathematical carriers**:
   - Neutral pseudo-Euclidean space $E_2^4$ built on `PseudoEuclidean.signedBilinForm` / `signedInner`, `PseudoEuclidean.IsPseudoOrthonormalFrame`, `PseudoEuclidean.IsUnitNormalAt`, `PseudoEuclidean.coordPartial`, and smooth nondegenerate metrics `TauCeti.Manifold.ContMDiffNondegenerateMetric`.

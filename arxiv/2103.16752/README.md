@@ -1,5 +1,7 @@
 # Iteration Complexity Analysis of a Partial LQP-Based ADMM (`arXiv:2103.16752`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 A Lean 4 formalization of Jianchao Bai, Yuxue Ma, Hao Sun, and Miao Zhang, *Iteration complexity analysis of a partial LQP-based alternating direction method of multipliers* (`arXiv:2103.16752`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero megatheorems.
 
 ## Formalization Notes
@@ -59,7 +61,7 @@ All references below are to `main.tex` (`arXiv:2103.16752`). Every discrepancy d
 - **Title**: *Iteration complexity analysis of a partial LQP-based alternating direction method of multipliers*
 - **Author(s)**: Jianchao Bai, Yuxue Ma, Hao Sun, Miao Zhang
 - **Copyright**: Copyright © 2021 Jianchao Bai, Yuxue Ma, Hao Sun, Miao Zhang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.16752 (`arXiv:2103.16752`); arXiv math.NA (2021). Extracted source file: `main.tex`.
+- **Source**: https://arxiv.org/abs/2103.16752 (`arXiv:2103.16752v1`); arXiv math.NA (2021). Extracted source file: `main.tex`.
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source work. No endorsement by or affiliation with the original authors or copyright holders is implied.

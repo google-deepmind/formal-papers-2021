@@ -1,10 +1,12 @@
 # Characteristic Polynomials and Finitely Dimensional Representations of $\mathfrak{sl}(2, \mathbb{C})$
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *Characteristic polynomials and finitely dimensional representations of $\mathfrak{sl}(2, \mathbb{C})$*
 - **Author(s)**: Tianyi Jiang and Shoumin Liu
-- **Source**: https://arxiv.org/abs/2112.07933
+- **Source**: https://arxiv.org/abs/2112.07933 (`arXiv:2112.07933v1`)
 - **Source Paper License**: CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
 - **Copyright**: Dedicated to the public domain under CC0-1.0.
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source work. No endorsement by or affiliation with the original authors or copyright holders is implied.

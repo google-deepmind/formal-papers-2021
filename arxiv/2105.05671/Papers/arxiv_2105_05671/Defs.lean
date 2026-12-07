@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arkadiusz Bochniak, Leszek Hadasz,
    Piotr Korcyl, Błażej Ruba, "Dynamics of a lattice 2-group gauge theory model",
-   arXiv:2105.05671 (v1), https://arxiv.org/abs/2105.05671, DOI: 10.1007/JHEP09(2021)068.
+   arXiv:2105.05671 (v2), https://arxiv.org/abs/2105.05671, DOI: 10.1007/JHEP09(2021)068.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ public import Mathlib.Tactic
 /-!
 # Lattice 2-Group Degrees of Freedom, Action, and Gauge Freedom
 
-This module formalizes Section 2.1 (`\label{DOF}`, `main.tex:82-143`) of `arXiv:2105.05671v1`,
+This module formalizes Section 2.1 (`\label{DOF}`, `main.tex:82-143`) of `arXiv:2105.05671v2`,
 including the underlying finite crossed module $\mathbb{Z}_4 \xrightarrow{\cdot 2} \mathbb{Z}_4$
 with alternating inversion action $m \rhd n = (-1)^m n$, the periodic $D$-dimensional torus
 lattice, link and face degrees of freedom, plaquette curvature $f_{\mu\nu}(x)$, the fake-flatness
@@ -156,7 +156,7 @@ theorem zmod4Sign_add_eq_of_sub_even {a b c d : ZMod 4} (h : 2 * (a + b - c - d)
   decide
 
 /-- Wrapper type equipping `Multiplicative (ZMod 4)` with the crossed-module top-group structure
-used in `arXiv:2105.05671v1`. -/
+used in `arXiv:2105.05671v2`. -/
 @[ext]
 structure ZMod4Top where
   /-- Underlying element of `Multiplicative (ZMod 4)`. -/

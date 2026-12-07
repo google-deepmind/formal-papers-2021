@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: J. van Waaij, B. J. K. Kleijn, "Uncertainty
    quantification and testing in a stochastic block model with two unequal communities",
-   arXiv:2105.08478 (v1), https://arxiv.org/abs/2105.08478. Original paper copyright (c) 2021 the
+   arXiv:2105.08478 (v2), https://arxiv.org/abs/2105.08478. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -27,7 +27,7 @@ Specializes the frequentist posterior-odds testing bounds from
 `Papers.arxiv_2105_08478.Uncertainty` to hypothesis tests between community-size strata
 $\Theta_{n, m_0}$ and $\Theta_{n, m_1}$ (as well as the complement alternative
 $\Theta_n \setminus \Theta_{n, m_0}$, including the Erdős–Rényi null $m_0 = 0$) in the planted
-bi-section stochastic block model (`arXiv:2105.08478v1`). Covers Type I error bounds in the
+bi-section stochastic block model (`arXiv:2105.08478v2`). Covers Type I error bounds in the
 uniform sparse and repaired dense regimes across the folded Bernoulli, Beta-Bernoulli, and
 uniform-on-class-size priors, Type II error and power complements, asymptotic testing consistency,
 counterexamples to the two inherited dense-phase statement discrepancies, and a joint non-vacuity
@@ -64,18 +64,18 @@ witness on a non-trivial unequal-community model (`n = 5`), under standard Lean 
 
 - `withmorepriors.tex`, Section 6
   (`withmorepriors.tex:1299-1365`, and Corollary 6.2
-  following Theorem 6.1), `arXiv:2105.08478v1`.
+  following Theorem 6.1), `arXiv:2105.08478v2`.
 
 ## Formalization Notes
 
 - Dense-phase affinity inequality in Corollary 6.2 following Theorem 6.1
-  (`withmorepriors.tex:1346-1358`, `arXiv:2105.08478v1`): the source writes
+  (`withmorepriors.tex:1346-1358`, `arXiv:2105.08478v2`): the source writes
   `c \ge -\log \rho(p_n, q_n)`, under which the claimed
   posterior-odds bound fails even for the uniform prior
   (`posteriorOdds_paramStratum_dense_counterexample_flipped_ineq`). Under the repaired inequality
   `c \le -\log \rho(p_n, q_n)`, the corollary holds (`posteriorOdds_paramStratum_dense_le`).
 - Beta-Bernoulli hyperparameter domain in Corollary 6.2 following Theorem 6.1
-  (`withmorepriors.tex:1346-1358`, `arXiv:2105.08478v1`): the Beta specialization inherits
+  (`withmorepriors.tex:1346-1358`, `arXiv:2105.08478v2`): the Beta specialization inherits
   `\alpha, \beta > 0` without `\alpha + \beta - 2 \le n`, whereas it fails both when
   `0 < \alpha, \beta < 1` (`posteriorOdds_paramStratum_dense_beta_counterexample_of_lt_one`) and
   `1 \le \alpha, \beta` with `n < \alpha + \beta - 2`

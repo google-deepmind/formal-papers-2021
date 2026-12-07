@@ -12,7 +12,7 @@ public import PaperLib.Optimization.FirstOrder.DouglasRachford
 Faithful formalization of Section 3 (lines 122–267) of
 `main.tex` (R. Díaz Millán, O. P. Ferreira, and J. Ugon,
 *"Approximate Douglas-Rachford algorithm for two-sets convex feasibility problems"*,
-`arXiv:2105.13005v1`, dedicated under CC0 1.0) on the canonical Euclidean carrier
+`arXiv:2105.13005v2`, dedicated under CC0 1.0) on the canonical Euclidean carrier
 `EuclideanSpace ℝ (Fin n)` (`n : ℕ`), built directly on `Optimization.convexProj`,
 `Optimization.convexReflect`, `Optimization.douglasRachfordOp`, `Optimization.inexactProjSet`,
 `Optimization.inexactReflectSet`, `Optimization.inexactDouglasRachfordSet`,
@@ -70,7 +70,7 @@ Faithful formalization of Section 3 (lines 122–267) of
 ## Source correspondence
 
 Read against Section 3 (lines 122–267) of
-`main.tex` (`arXiv:2105.13005v1`):
+`main.tex` (`arXiv:2105.13005v2`):
 
 - Algorithm 1 (Eq. (4), Eq. (5), Eq. (6), lines 127–148, including the quadratic majorization
   and duality-gap nonnegativity inequalities on lines 142–144):
@@ -106,7 +106,7 @@ Read against Section 3 (lines 122–267) of
 ## Formalization notes
 
 Two statement discrepancies in Section 3 of `main.tex`
-(`arXiv:2105.13005v1`, with formal counterexamples in `Papers/arxiv_2105_13005/Errata.lean`):
+(`arXiv:2105.13005v2`, with formal counterexamples in `Papers/arxiv_2105_13005/Errata.lean`):
 
 1. Definition 1 (Eq. (7), line 153) prints
    `⟨v - y^+, z - y^+⟩ ≤ ε ‖y - v‖^2` with `v - y^+` in place of the intended `u - y^+` from

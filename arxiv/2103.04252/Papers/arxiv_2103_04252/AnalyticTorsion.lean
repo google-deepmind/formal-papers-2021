@@ -18,7 +18,7 @@ import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
 Formalization of the main invariance and scaling theorems in Section 4 (``, lines 719–818)
 and the Main Result (`Theorem~\ref{th-main}`, lines 144–167) of Shiquan Ren and Chengyuan Wu,
-*Weighted Simplicial Complexes and Weighted Analytic Torsions* (`arXiv:2103.04252v1`), proved under
+*Weighted Simplicial Complexes and Weighted Analytic Torsions* (`arXiv:2103.04252v2`), proved under
 standard Lean axioms.
 
 ## Main declarations

@@ -1,8 +1,10 @@
-# Bell-Based Apostol-Type Polynomials and Their Properties (`arXiv:2109.10550`)
+# Bell-Based Apostol-Type Polynomials and Their Properties (`arXiv:2109.10550v1`)
+
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-The notes below record the mathematical discrepancies identified between the compiled LaTeX source (`main.tex`, `arXiv:2109.10550`, Nabiullah Khan and Saddam Husain, *Bell based Apostol type polynomials and its properties*) and the Lean 4 formalization in `Papers.arxiv_2109_10550`. Each item below cites the exact compiled source location, states the mathematical discrepancy, points to a compiling Lean counterexample on canonical complex and natural-number carriers, and documents the repaired Lean theorem.
+The notes below record the mathematical discrepancies and domain clarifications identified between the compiled LaTeX source (`main.tex`, `arXiv:2109.10550v1`, Nabiullah Khan and Saddam Husain, *Bell based Apostol type polynomials and its properties*) and the Lean 4 formalization in `Papers.arxiv_2109_10550`. Each item below cites the exact compiled source location, states the mathematical discrepancy, points to compiling Lean counterexamples on canonical complex and natural-number carriers where applicable, and documents the formalized statements.
 
 ---
 
@@ -56,6 +58,32 @@ The notes below record the mathematical discrepancies identified between the com
 
 ---
 
+### 4. Parameter Specialization in Remark 2.1 ($\eta = \delta = \lambda = 1$ vs. $\delta = 0$)
+
+- **Source location**:
+  - Section 2, Remark 2.1 (`main.tex`, lines 248–250)
+- **Note**:
+  Remark 2.1 states that choosing $\eta = \delta = \lambda = 1$ in Eq. (2.1) reduces ${}_{\mathfrak{B}}\mathcal{F}_n^{(\alpha)}(x_1, x_2; \lambda; \eta, \delta)$ to "Bell based Euler polynomials of order $\alpha$". With $\eta = \delta = \lambda = 1$, the generating factor is $\left(\frac{2t}{e^t + 1}\right)^\alpha$, which defines the Bell-based **Genocchi** polynomials of order $\alpha$ (reducing at $x_2 = 0, \alpha = 1$ to `Polynomial.genocchi`), whereas Bell-based **Euler** polynomials of order $\alpha$ correspond to $\eta = \lambda = 1, \delta = 0$ (matching Eq. (1.24), reducing at $x_2 = 0, \alpha = 1$ to `Polynomial.euler`).
+- **Formalization** (`Papers/arxiv_2109_10550/Definition.lean`, `Properties.lean`):
+  - `bellApostolEulerPoly` (`hasSum_bellApostolEulerPoly`, `bivariateBellPoly_eq_bellApostolEulerPoly_order_one`) preserves Remark 2.1's literal parameters $\eta = \delta = \lambda = 1$ and is bridged to `apostolGenocchiOrderPoly` and `Polynomial.genocchi` via `bellApostolEulerPoly_zero_right` and `bellApostolEulerPoly_one_zero_right`.
+  - The Euler-parameter specialization $\eta = \lambda = 1, \delta = 0$ is likewise proved via `hasSum_bellApostolPoly_eulerParams`, `bellApostolPoly_eulerParams_zero_right`, `bellApostolPoly_eulerParams_one_zero_right`, and `bivariateBellPoly_eq_bellApostolPoly_eulerParams_order_one`.
+
+---
+
+### 5. Order $\alpha \in \mathbb{N}_0$ in Section 1 Background Equations (1.16)–(1.18)
+
+- **Source location**:
+  - Section 1, Eqs. (1.16)–(1.18) (`main.tex`, lines 154–188)
+- **Note**:
+  Equations (1.16)–(1.18) introduce the generalized Apostol–Bernoulli, Apostol–Euler, and Apostol–Genocchi polynomials of order $\alpha \in \mathbb{C}$, before specializing to $\alpha \in \mathbb{N}_0$ in Eq. (1.21) and the reductions Eqs. (1.23)–(1.25). Moreover, for generic $\lambda$ in Eqs. (1.16) and (1.18) (such as $\lambda = 2$ in Eq. (1.16) and $\lambda = 1$ in Eq. (1.18) at $x_1 = 0$), the generating functions vanish at $t = 0$ and behave like $t^\alpha$ as $t \to 0^+$, so they admit no power-series expansion at $t = 0$ for fractional orders such as $\alpha = 1/2$.
+- **Lean counterexamples** (`Papers/arxiv_2109_10550/DerivativesAndErrata.lean`):
+  - `Papers.arxiv_2109_10550.not_exists_hasSum_apostolBernoulli_half` ($\alpha = 1/2, \lambda = 2, x_1 = 0$)
+  - `Papers.arxiv_2109_10550.not_exists_hasSum_apostolGenocchi_half` ($\alpha = 1/2, \lambda = 1, x_1 = 0$)
+- **Formalization** (`Papers/arxiv_2109_10550/Definition.lean`):
+  - `apostolBernoulliOrderPoly`, `apostolEulerOrderPoly`, and `apostolGenocchiOrderPoly` are typed with `alpha : ℕ` ($\alpha \in \mathbb{N}_0$), matching Eq. (1.21) and Eqs. (1.23)–(1.25).
+
+---
+
 ### Routine Notational Conventions
 
 - In Section 1 (Eqs. (1.19)–(1.20), lines 192 and 197), the summation variable under $\sum$ is printed as $n \ge 0$ while the summand varies in the first index $m$ of $\mathcal{S}_2(m, n; x_1)$ and $\mathcal{S}_2(m, n)$; formalized with summation index `m : ℕ` (`hasSum_stirlingSecondPoly`, `hasSum_stirlingSecond`).
@@ -67,7 +95,7 @@ The notes below record the mathematical discrepancies identified between the com
 - **Title**: *Bell based Apostol type polynomials and its properties*
 - **Author(s)**: Nabiullah Khan, Saddam Husain
 - **Copyright**: Copyright © 2021 Nabiullah Khan, Saddam Husain (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.10550 (`arXiv:2109.10550`); arXiv math.NT (2021)
+- **Source**: https://arxiv.org/abs/2109.10550 (`arXiv:2109.10550v1`); arXiv math.NT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are AI-generated mathematical formalizations adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -76,19 +104,18 @@ The notes below record the mathematical discrepancies identified between the com
 
 ## Overview & Mathematical Scope
 
-This directory contains a complete Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of the mathematical definitions, remarks, specializations, and theorems of Khan and Husain's preprint *Bell based Apostol type polynomials and its properties* (`arXiv:2109.10550`, `main.tex`).
+This directory contains a complete Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of the mathematical definitions, remarks, specializations, and theorems of Khan and Husain's preprint *Bell based Apostol type polynomials and its properties* (`arXiv:2109.10550v1`, `main.tex`).
 
-Every formalizable result in the compiled source is proved without `sorry` or custom axioms, using formal power series (`PowerSeries ℂ`), univariate and bivariate polynomial rings (`ℂ[X]` and `MvPolynomial (Fin 2) ℂ`), and complex-analytic Taylor series convergence (`HasSum`) and differentiation (`HasDerivAt`, `deriv`, `Polynomial.derivative`). Three mathematical discrepancies in the compiled source statements are amended in the main formalization and documented with compiling counterexamples in `## Formalization Notes`.
+Every formalizable result in the compiled source is proved without `sorry` or custom axioms, using formal power series (`PowerSeries ℂ`), univariate and bivariate polynomial rings (`ℂ[X]` and `MvPolynomial (Fin 2) ℂ`), and complex-analytic Taylor series convergence (`HasSum`) and differentiation (`HasDerivAt`, `deriv`, `Polynomial.derivative`). Source discrepancies and parameter-domain clarifications are documented with compiling Lean counterexamples in `## Formalization Notes`.
 
 ## Module Structure
 
 | Module | Contents |
 |:--- |:--- |
-| [`Papers.arxiv_2109_10550`](Papers/arxiv_2109_10550/) | Top-level umbrella module re-exporting the entire formalization. |
 | [`Preliminaries`](Papers/arxiv_2109_10550/Preliminaries.lean) | Formal exponential generating series `formalEGF` and Taylor-series bridge `hasSum_of_differentiableOn_ball`; Touchard polynomials, Bell numbers, and bivariate Bell polynomials (Eqs. (1.1)–(1.3)); Stirling polynomials of the second kind (Eqs. (1.19)–(1.20)) and falling-factorial monomial expansion. |
-| [`Definition`](Papers/arxiv_2109_10550/Definition.lean) | Bell-based Apostol-type polynomials `bellApostolPoly` (Eq. (2.1)) and numbers `bellApostolNum` (Eq. (2.2)), Lu–Luo generalized Apostol-type polynomials `luLuoApostolPoly` (Eq. (1.21)) and numbers `luLuoApostolNum` (Eq. (1.22)), polynomial carriers `bellApostolUnivariatePoly` and `bellApostolMvPoly`, complex-analytic convergence on the pole-free disk $\lvert t \rvert < \lvert \log(-\lambda) \rvert$, Remarks 2.1–2.3, and reductions (Eqs. (1.23)–(1.25)). |
+| [`Definition`](Papers/arxiv_2109_10550/Definition.lean) | Bell-based Apostol-type polynomials `bellApostolPoly` (Eq. (2.1)) and numbers `bellApostolNum` (Eq. (2.2)), Lu–Luo generalized Apostol-type polynomials `luLuoApostolPoly` (Eq. (1.21)) and numbers `luLuoApostolNum` (Eq. (1.22)), polynomial carriers `bellApostolUnivariatePoly` and `bellApostolMvPoly`, complex-analytic convergence on the pole-free disk $\lvert t \rvert < \lvert \log(-\lambda) \rvert$, Remarks 2.1–2.3, and reductions (Eqs. (1.16)–(1.18), (1.23)–(1.25)). |
 | [`Properties`](Papers/arxiv_2109_10550/Properties.lean) | Section 2.1 correlation and binomial identities (Theorems 2.1–2.4, Eqs. (2.3)–(2.6)) and Section 3 implicit summation, forward-difference, bivariate Bell recovery, and falling-factorial / Stirling expansions (Theorem 3.1, Remark 3.1, Theorems 3.2–3.4, Eqs. (3.1)–(3.5)). |
-| [`DerivativesAndErrata`](Papers/arxiv_2109_10550/DerivativesAndErrata.lean) | Section 4 partial derivative formulas with respect to $x_1$ and $x_2$ (Theorems 4.1–4.2, Eqs. (4.1) and (4.3)), compiling Lean counterexamples for the three source statement discrepancies, and the non-degenerate joint domain witness `intended_domain_joint_witness`. |
+| [`DerivativesAndErrata`](Papers/arxiv_2109_10550/DerivativesAndErrata.lean) | Section 4 partial derivative formulas with respect to $x_1$ and $x_2$ (Theorems 4.1–4.2, Eqs. (4.1) and (4.3)), compiling Lean counterexamples for the source statement discrepancies, and the non-degenerate joint domain witness `intended_domain_joint_witness`. |
 
 ## Source-to-Lean Correspondence
 
@@ -97,11 +124,12 @@ Every formalizable result in the compiled source is proved without `sorry` or cu
 | Eq. (1.1) (Bivariate Bell) | `bivariateBellPoly`, `bivariateBellSeries`, `hasSum_bivariateBellPoly`, `bivariateBellPoly_add` | Entire generating series on `ℂ` |
 | Eq. (1.2) (Classical Bell / Touchard) | `touchardPoly`, `touchardPoly_eq_touchardBellPoly`, `touchardSeries`, `bivariateBellPoly_zero_left`, `hasSum_touchardPoly` | Specializes and bridges to `Combinatorics.touchardBellPoly` |
 | Eq. (1.3) (Bell numbers) | `touchardPoly_one_right`, `bivariateBellPoly_zero_one`, `hasSum_bellNumber` | Bridges to `Nat.bell` |
+| Eqs. (1.16)–(1.18) (Apostol–Bernoulli/Euler/Genocchi) | `apostolBernoulliOrderPoly`, `apostolEulerOrderPoly`, `apostolGenocchiOrderPoly` | `alpha : ℕ`; see `## Formalization Notes` #5 |
 | Eqs. (1.19)–(1.20) (Stirling polynomials & numbers) | `stirlingSecondPoly`, `stirlingSecondPoly_zero`, `hasSum_stirlingSecondPoly`, `hasSum_stirlingSecond` | Sums over first index `m : ℕ` |
 | Eqs. (1.21)–(1.22) (Lu–Luo Apostol polynomials) | `luLuoApostolPoly`, `luLuoApostolNum`, `hasSum_luLuoApostolPoly` | `delta : ℕ`; see `## Formalization Notes` #1 |
 | Eqs. (1.23)–(1.25) (Apostol–Bernoulli/Euler/Genocchi reductions) | `apostolBernoulliOrderPoly_eq_luLuo`, `apostolEulerOrderPoly_eq_luLuo`, `apostolGenocchiOrderPoly_eq_luLuo`, `apostolBernoulliOrderPoly_one`, `apostolEulerOrderPoly_one` | Bridges at $\alpha = 1$ to `Polynomial.apostolBernoulli`, `Polynomial.apostolEuler`, `Polynomial.bernoulli`, `Polynomial.euler`, and `Polynomial.genocchi` |
 | Definition 2.1, Eqs. (2.1)–(2.2) | `bellApostolPoly`, `bellApostolNum`, `hasSum_bellApostolPoly`, `hasSum_bellApostolNum`, `bellApostolUnivariatePoly`, `bellApostolMvPoly` | Also covers $\lambda = 0$ and $\lambda = -1, \delta > 0$; see `## Formalization Notes` #1 |
-| Remark 2.1 ($\eta = \delta = \lambda = 1$) | `bellApostolEulerPoly`, `bellApostolEulerPoly_zero_order`, `hasSum_bellApostolEulerPoly` | Bell-based Euler polynomials of order $\alpha$ |
+| Remark 2.1 ($\eta = \delta = \lambda = 1$) | `bellApostolEulerPoly`, `bellApostolEulerPoly_zero_order`, `hasSum_bellApostolEulerPoly`, `bellApostolEulerPoly_zero_right`, `hasSum_bellApostolPoly_eulerParams` | Literal $\eta = \delta = \lambda = 1$ gives Genocchi; $\delta = 0$ gives Euler; see `## Formalization Notes` #4 |
 | Remark 2.2 ($\alpha = 0$) | `bellApostolPoly_zero_order` | Reduces to `bivariateBellPoly` |
 | Remark 2.3 ($x_2 = 0$) | `bellApostolPoly_zero_right` | Reduces to `luLuoApostolPoly` |
 | Section 2.1, Theorem 2.1 (Eq. (2.3)) | `bellApostolPoly_eq_sum_luLuoApostol_touchard` | Repaired with `luLuoApostolPoly` per proof; see `## Formalization Notes` #2 |
@@ -111,7 +139,7 @@ Every formalizable result in the compiled source is proved without `sorry` or cu
 | Section 3, Theorem 3.1 (Eq. (3.1)) | `bellApostolPoly_add_order_add` | Implicit addition in order and variables |
 | Section 3, Remark 3.1 (Eq. (3.2)) | `bellApostolPoly_add_one_left` | Unit forward shift in $x_1$ |
 | Section 3, Theorem 3.2 (Eq. (3.3)) | `bellApostolPoly_succ_add_one_sub` | Forward difference identity |
-| Section 3, Theorem 3.3 (Eq. (3.4)) | `bivariateBellPoly_eq_bellApostolPoly_order_one`, `bivariateBellPoly_eq_bellApostolEulerPoly_order_one` | With `delta : ℕ` and `lam ≠ -1 ∨ 0 < delta`; see `## Formalization Notes` #1 |
+| Section 3, Theorem 3.3 (Eq. (3.4)) | `bivariateBellPoly_eq_bellApostolPoly_order_one`, `bivariateBellPoly_eq_bellApostolEulerPoly_order_one`, `bivariateBellPoly_eq_bellApostolPoly_eulerParams_order_one` | With `delta : ℕ` and `lam ≠ -1 ∨ 0 < delta`; see `## Formalization Notes` #1 & #4 |
 | Section 3, Theorem 3.4 (Eq. (3.5)) | `bellApostolPoly_eq_sum_descPochhammer_stirlingSecond`, `bellApostolPoly_eq_sum_tsum_descPochhammer_stirlingSecond` | Repaired with index `n - j`; see `## Formalization Notes` #3 |
 | Section 4, Theorem 4.1 (Eq. (4.1)) | `derivative_bellApostolUnivariatePoly`, `hasDerivAt_bellApostolPoly_left`, `deriv_bellApostolPoly_left` | Derivative with respect to $x_1$ |
 | Section 4, Theorem 4.2 (Eq. (4.3)) | `hasDerivAt_bellApostolPoly_right`, `deriv_bellApostolPoly_right` | Derivative with respect to $x_2$ |

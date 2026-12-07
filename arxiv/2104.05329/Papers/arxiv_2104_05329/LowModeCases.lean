@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chen Ling, Jinjie Liu, Chen Ouyang, Liqun
-   Qi, "ST-SVD Factorization and s-Diagonal Tensors", arXiv:2104.05329 (v1),
+   Qi, "ST-SVD Factorization and s-Diagonal Tensors", arXiv:2104.05329 (v3),
    https://arxiv.org/abs/2104.05329. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -56,7 +56,7 @@ genuine non-f-diagonal ST-SVD factorizations.
 
 ## Source correspondence
 
-Corresponds to `LLOQnew.tex` (`arXiv:2104.05329v1`), Section 7
+Corresponds to `LLOQnew.tex` (`arXiv:2104.05329v3`), Section 7
 ("Direct Sufficient and Necessary Conditions In the Cases that `p=2, 3, 4`", lines 473–625):
 * Subsection 7.1 (`p = 2`, lines 477–525):
   - `\label{e6.11}`: `HasTubalLeadingMax2`, `hasTubalLeadingMax2_iff_hasTubalLeadingMax`.

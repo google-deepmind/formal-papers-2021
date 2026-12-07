@@ -29,7 +29,7 @@ This module establishes the probabilistic exit-place distribution of a $\rho$-co
 Brownian motion $(B_1(t), B_2(t))$ starting inside the disk $C_R = \mathrm{ball}(0, R)$ upon first
 hitting the boundary circle $\partial C_R = \mathrm{sphere}(0, R)$, completing the formalization of
 Sections 1–5 of Manfred Marvin Marchione and Enzo Orsingher, *Hitting distribution of a correlated
-planar Brownian motion in a disk* (`arXiv:2109.00144v1`), under standard Lean axioms.
+planar Brownian motion in a disk* (`arXiv:2109.00144v3`), under standard Lean axioms.
 
 Combining radial-contraction harmonic optional stopping on `canonicalEllipse R ρ` with the Cholesky
 decorrelation equivalence (`CholeskyTransform`) and the classical Cartesian Dirichlet solution
@@ -67,7 +67,7 @@ series expansion and the elliptic-coordinate Fourier representation.
 ## Source correspondence
 
 Corresponds to Sections 1, 2, 3, and 5 of `MarchioneOrsingherManuscript.tex`
-(`arXiv:2109.00144v1`):
+(`arXiv:2109.00144v3`):
 * Dynkin exit-expectation bridge between Brownian hitting distributions and the correlated
   Dirichlet problem (``, ``,
   ``): `IsIndepBrownian.integral_stopped_canonicalEllipse_eq`,

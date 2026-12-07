@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Đ. Khuê Lê-Huu, Karteek Alahari,
    "Regularized Frank-Wolfe for Dense CRFs: Generalizing Mean Field and Beyond",
-   arXiv:2110.14759 (v1), https://arxiv.org/abs/2110.14759. Original paper copyright (c) 2021
+   arXiv:2110.14759 (v2), https://arxiv.org/abs/2110.14759. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -20,7 +20,7 @@ import Mathlib.Analysis.InnerProductSpace.Adjoint
 /-!
 # Relaxation Tightness and Rounding Bounds for Regularized Frank-Wolfe
 
-Formalization of Section 4.2 and Appendix C.2 of Lê-Huu and Alahari (`arXiv:2110.14759v1`), proving
+Formalization of Section 4.2 and Appendix C.2 of Lê-Huu and Alahari (`arXiv:2110.14759v2`), proving
 additive energy-tightness bounds for global minimizers of regularized continuous CRF objectives
 under both nearest rounding and block coordinate descent (BCD) rounding, along with the five
 explicit regularizer corollaries. All results hold under standard Lean axioms.
@@ -43,10 +43,10 @@ explicit regularizer corollaries. All results hold under standard Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2110.14759v1`, Section 4.2 (`sec:tightness-analysis`, Theorem 2
+- `arXiv:2110.14759v2`, Section 4.2 (`sec:tightness-analysis`, Theorem 2
   `theorem:energy-additive-bound`): nearest and BCD rounding procedures, additive energy-tightness
   bounds, and the zero, Ravikumar–Lafferty QP, `ℓ₂`, and entropic regularizer corollaries.
-- `arXiv:2110.14759v1`, Appendix C.2 (`sec:tightness-full`, `eq:rounding-bound-C`, Lemma 4
+- `arXiv:2110.14759v2`, Appendix C.2 (`sec:tightness-full`, `eq:rounding-bound-C`, Lemma 4
   `eq:rounding-bound-d`, `eq:rounding-bound`): simplex nearest-vertex distance bound
   `1 - 1 / |S|` and continuous-energy variation constant `C`.
 -/

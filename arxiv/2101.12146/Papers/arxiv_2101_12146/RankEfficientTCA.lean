@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Navneet Garg, Tharmalingam Ratnarajah,
    "Low-complexity Rank-Efficient Tensor Completion For Prediction And Online Wireless Edge
-   Caching", arXiv:2101.12146 (v1), https://arxiv.org/abs/2101.12146. Public domain dedication
+   Caching", arXiv:2101.12146 (v3), https://arxiv.org/abs/2101.12146. Public domain dedication
    under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without
    warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -23,7 +23,7 @@ Algorithm 1 (`TCA`), Proposition 1 (β-invariance), the Algorithm 1 `\Ensure` nu
 discrepancy with sharp bounds, and Section III.A.5 time and space complexity bounds from
 Sections III.A.4–III.A.5 of Navneet Garg and Tharmalingam Ratnarajah, *"Low-complexity
 Rank-Efficient Tensor Completion For Prediction And Online Wireless Edge Caching"*
-(`arXiv:2101.12146v1`), proved under standard Lean axioms.
+(`arXiv:2101.12146v3`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -47,7 +47,7 @@ Rank-Efficient Tensor Completion For Prediction And Online Wireless Edge Caching
 
 ## Formalization Notes
 
-* Algorithm 1 (`arXiv:2101.12146v1`, line 759) states `\Ensure` `‖X‖_{TR} ≤ β`, contradicting
+* Algorithm 1 (`arXiv:2101.12146v3`, line 759) states `\Ensure` `‖X‖_{TR} ≤ β`, contradicting
   Proposition 1 (`tcaRun_indep_beta`); `exists_fourthOrder_tcaRun_exceeds_beta` gives an explicit
   fourth-order counterexample, while `trLatentNuclearNorm_tcaStep_le` and
   `trLatentNuclearNorm_convexCombo_le` establish the valid bounds.

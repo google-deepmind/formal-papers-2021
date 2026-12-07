@@ -6,7 +6,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhenan Fan, Huang Fang, Michael P.
-   Friedlander, "Cardinality-constrained structured data-fitting problems", arXiv:2107.11373v1
+   Friedlander, "Cardinality-constrained structured data-fitting problems", arXiv:2107.11373v2
    (2021-07-23), https://arxiv.org/abs/2107.11373. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -46,7 +46,7 @@ showing necessity of an optimal spectral gap, and a concrete `3 × 3` joint non-
 
 ## Source correspondence
 
-Read against `main.tex` (`arXiv:2107.11373v1`):
+Read against `main.tex` (`arXiv:2107.11373v2`):
 * Section 6.2 (`\label{sec:spectral}`, `\eqref{eq:unsymm-recovered-soln}`,
   `\eqref{eq-spectral-reduced}`):
   `isConeRecoveredSol_essConeSpectralLp_iff`, `isConeRecoveredSol_essConeSymmSpectralLp_iff`.
@@ -63,7 +63,7 @@ Read against `main.tex` (`arXiv:2107.11373v1`):
 
 ## Formalization Notes
 
-* In `arXiv:2107.11373v1`, Corollary 15 (`\label{coro:spectral}`, `main.tex:723–727`) omits the
+* In `arXiv:2107.11373v2`, Corollary 15 (`\label{coro:spectral}`, `main.tex:723–727`) omits the
   optimal singular-value gap condition `\sigma_1(M^*(Y^*)) > \sigma_{k+1}(M^*(Y^*))` needed to apply
   Proposition 14 along dual iterates `Y^{(t)} \to Y^*`. Without this gap,
   a concrete `2 × 2` problem (`not_coro_spectral_without_gap`) satisfies all stated hypotheses with

@@ -12,6 +12,7 @@ module
 -/
 
 public import Papers.arxiv_2112_00792.IPSGadgets
+import Papers.arxiv_2112_00792.BorderLST
 import Mathlib.Data.Rat.Defs
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Tactic.FinCases

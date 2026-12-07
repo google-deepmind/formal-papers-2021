@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammadreza Doostmohammadian, Usman A.
    Khan, Mohammad Pirani, Themistoklis Charalambous, "Consensus-Based Distributed Estimation in
-   the Presence of Heterogeneous, Time-Invariant Delays", arXiv:2104.00394 (v1),
+   the Presence of Heterogeneous, Time-Invariant Delays", arXiv:2104.00394 (v2),
    https://arxiv.org/abs/2104.00394. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import TauCeti.LinearAlgebra.Eigenspace.Matrix
 # Perturbation Construction and Unconditional Digraph Structural Observability
 
 This module proves the core existence theorem underlying Lemma 1 and
-Section III.D item 2 of `arXiv:2104.00394v1`: for any strongly connected self-damped digraph `D`
+Section III.D item 2 of `arXiv:2104.00394v2`: for any strongly connected self-damped digraph `D`
 on `Fin N`, invertible plant matrix `A`, and observable multi-sensor pair `(A, C)`, there exists
 an entrywise nonnegative structured matrix `W ∈ structuredMatrices D ℝ` such that
 `(W ⊗ₖ A, obsDiagGram C)` is observable (`exists_structuredMatrices_isObservable`).
@@ -44,7 +44,7 @@ nonzero for small `δ > 0`.
 
 ## Source correspondence
 
-Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v1`),
+Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v2`),
 Section III, Lemma 1 and Section III.D, item 2.
 -/
 

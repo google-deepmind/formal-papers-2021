@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mingya Long, Zhengbang Li, Wei Zhang,
    Qizhai Li, "The Cauchy Combination Test under Arbitrary Dependence Structures",
-   arXiv:2107.06040 (v1), https://arxiv.org/abs/2107.06040. Public domain dedication under CC0
+   arXiv:2107.06040 (v4), https://arxiv.org/abs/2107.06040. Public domain dedication under CC0
    1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -27,7 +27,7 @@ import TauCeti.Probability.Distributions.Gaussian.Cdf
 # Extreme-Value Gumbel Limit for MAX under Condition (D3) (Corollary 1)
 
 Formalization of Corollary 1 (`\label{cl1}`, `ArkivCCT.tex:199–211, 707–751`) of
-`arXiv:2107.06040v1` (*The Cauchy Combination Test under Arbitrary Dependence Structures* by
+`arXiv:2107.06040v4` (*The Cauchy Combination Test under Arbitrary Dependence Structures* by
 Mingya Long, Zhengbang Li, Wei Zhang, and Qizhai Li), proved under standard Lean axioms:
 
 1. Extreme-value centering and scaling sequences `maxSqLocation` ($\tilde{a}_m$), `maxSqScale`
@@ -51,7 +51,7 @@ Mingya Long, Zhengbang Li, Wei Zhang, and Qizhai Li), proved under standard Lean
 
 ## Source correspondence
 
-- `ArkivCCT.tex` (`arXiv:2107.06040v1`), Section 2.3 & Section 5,
+- `ArkivCCT.tex` (`arXiv:2107.06040v4`), Section 2.3 & Section 5,
   Corollary 1 (`\label{cl1}`, `ArkivCCT.tex:199–211, 707–751`): `maxSqLocation`, `maxSqScale`,
   `maxAbsLocation`, `maxAbsScale`, `corollary1_maxAbs_gumbel_limit`,
   `corollary1_max_gumbel_limit`.

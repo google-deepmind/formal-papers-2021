@@ -27,9 +27,9 @@ sources:
     url: "https://arxiv.org/abs/2107.11706"
     source_category: "arxiv"
     arxiv: "2107.11706"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     submitted_date: "2021-07-24"
-    updated_date: "2021-07-24"
+    updated_date: "2022-11-02"
     doi: "10.2140/involve.2023.16.765"
     venue: "Involve 16 (2023) 765-781"
 

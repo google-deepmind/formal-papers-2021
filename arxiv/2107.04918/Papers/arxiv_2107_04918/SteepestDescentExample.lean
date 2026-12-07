@@ -44,7 +44,7 @@ lines 1250–1266): for `h(x) = ⟪(-1, β), x⟫ + dist(x | ℝ²_+)^{1/2}` on 
   `β ≥ 0`, whereas `-proj_{∂̄ h(0)}(0) = (1, -β) ∈ interior (∂̄^∞ h(0))^*` when `β < 0`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Topology
 open scoped InnerProductSpace Pointwise
@@ -54,17 +54,21 @@ namespace Papers.arxiv_2107_04918
 section Example1
 
 /-- Non-negative quadrant `ℝ²_+ = {x ∈ ℝ² | 0 ≤ x₀ ∧ 0 ≤ x₁}` in `EuclideanSpace ℝ (Fin 2)`. -/
+@[expose]
 def nonnegQuadrant2D : Set (EuclideanSpace ℝ (Fin 2)) := {x | 0 ≤ x 0 ∧ 0 ≤ x 1}
 
 /-- Non-positive quadrant `ℝ²_- = {x ∈ ℝ² | x₀ ≤ 0 ∧ x₁ ≤ 0}` in `EuclideanSpace ℝ (Fin 2)`. -/
+@[expose]
 def nonposQuadrant2D : Set (EuclideanSpace ℝ (Fin 2)) := {x | x 0 ≤ 0 ∧ x 1 ≤ 0}
 
 /-- The objective function `h(x) = ⟪(-1, β), x⟫ + dist(x | ℝ²_+)^{1/2}` of Example 1. -/
+@[expose]
 noncomputable def example1Fun (β : ℝ) (x : EuclideanSpace ℝ (Fin 2)) : ℝ :=
   -x 0 + β * x 1 + Real.sqrt (Metric.infDist x nonnegQuadrant2D)
 
 /-- Shifted Clarke subdifferential set `C_β = (-1, β) + ℝ²_- = {v | v₀ ≤ -1 ∧ v₁ ≤ β}` in
 Example 1. -/
+@[expose]
 def example1SubdiffSet (β : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) := {v | v 0 ≤ -1 ∧ v 1 ≤ β}
 
 /-- `example1SubdiffSet β` is nonempty, closed, and convex. -/
@@ -681,13 +685,18 @@ for `h(x) = ⟪(-1, β), x⟫ + dist(x | ℝ²_+)^{1/2}`, the nearest point `p` 
 satisfies `-p = (1, 0) ∉ interior (∂̄^∞ h(0))^*` when `β ≥ 0`, and
 `-p = (1, -β) ∈ interior (∂̄^∞ h(0))^*` when `β < 0`. -/
 theorem example1Fun_neg_proj_dichotomy (β : ℝ) :
-    let C := VariationalAnalysis.innerErealClarkeSubdiff (fun x ↦ (example1Fun β x : EReal)) 0
-    let H_cone := innerErealClarkeHorizonSubdiff (fun x ↦ (example1Fun β x : EReal)) 0
-    let p : EuclideanSpace ℝ (Fin 2) := if 0 ≤ β then !₂[-1, 0] else !₂[-1, β]
-    p ∈ C ∧ (∀ y ∈ C, ⟪-p, y - p⟫_ℝ ≤ 0) ∧ (-p ∈ interior (polarSet H_cone) ↔ β < 0) := by
-  dsimp only
+    (if 0 ≤ β then (!₂[-1, 0] : EuclideanSpace ℝ (Fin 2)) else !₂[-1, β]) ∈
+        VariationalAnalysis.innerErealClarkeSubdiff (fun x ↦ (example1Fun β x : EReal)) 0 ∧
+      (∀ y ∈ VariationalAnalysis.innerErealClarkeSubdiff (fun x ↦ (example1Fun β x : EReal)) 0,
+        ⟪-(if 0 ≤ β then (!₂[-1, 0] : EuclideanSpace ℝ (Fin 2)) else !₂[-1, β]),
+          y - (if 0 ≤ β then (!₂[-1, 0] : EuclideanSpace ℝ (Fin 2)) else !₂[-1, β])⟫_ℝ ≤ 0) ∧
+      (-(if 0 ≤ β then (!₂[-1, 0] : EuclideanSpace ℝ (Fin 2)) else !₂[-1, β]) ∈
+        interior (polarSet
+          (innerErealClarkeHorizonSubdiff (fun x ↦ (example1Fun β x : EReal)) 0)) ↔ β < 0) := by
   rw [example1Fun_innerErealClarkeSubdiff_zero, example1Fun_polarSet_horizonSubdiff_zero]
   set p : EuclideanSpace ℝ (Fin 2) := if 0 ≤ β then !₂[-1, 0] else !₂[-1, β]
+  change p ∈ example1SubdiffSet β ∧ (∀ y ∈ example1SubdiffSet β, ⟪-p, y - p⟫_ℝ ≤ 0) ∧
+    (-p ∈ interior nonnegQuadrant2D ↔ β < 0)
   have hint_eq : interior nonnegQuadrant2D =
       {v : EuclideanSpace ℝ (Fin 2) | 0 < v 0 ∧ 0 < v 1} := by
     refine Subset.antisymm (fun v hv ↦ ?_) (fun v hv ↦ ?_)

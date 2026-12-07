@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gerdus Benade, Nam Ho-Nguyen, J. N. Hooker,
-   "Political districting without geography", arXiv:2108.06381 (v1),
+   "Political districting without geography", arXiv:2108.06381 (v2),
    https://arxiv.org/abs/2108.06381. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.Tactic.Ring
 # Proportionality versus Uniform Competitiveness
 
 This module formalizes Section 4 ("Proportionality and Competitiveness") of Benadè, Ho-Nguyen,
-and Hooker (`arXiv:2108.06381v1`), proving that requiring a uniform competitiveness margin $\delta$
+and Hooker (`arXiv:2108.06381v2`), proving that requiring a uniform competitiveness margin $\delta$
 in every equal-population district enforces an exact trade-off between $\delta$ and the party-B
 proportionality ratio $\rho = (1 - m / n) / \beta$.
 
@@ -39,7 +39,7 @@ proportionality ratio $\rho = (1 - m / n) / \beta$.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2108.06381v1`): Equations `eq:023` (lines
+- `main.tex` (`arXiv:2108.06381v2`): Equations `eq:023` (lines
   751–756), Proposition 4 / Equation `eq:010` (lines 758–764), and trade-off analysis and
   running examples (lines 766–770).
 

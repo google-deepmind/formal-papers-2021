@@ -22,7 +22,7 @@ import TauCeti.Analysis.Matrix.L2OpNorm
 /-!
 # Frequency Observer Convergence and Input-to-State Stability
 
-Formalizes Section III, Lemma 3.1 (``, lines 419–710) of Zhiyong Chen,
+Formalizes Section III, Lemma 3.1 (lines 419–710) of Zhiyong Chen,
 *Synchronization of Frequency Modulated Multi-Agent Systems*, `arXiv:2108.06719v1`, under standard
 Lean axioms, plus reusable finite-horizon tube and global composite Lyapunov ISS inequalities.
 
@@ -35,21 +35,21 @@ Lean axioms, plus reusable finite-horizon tube and global composite Lyapunov ISS
 * `observer_global_lyapunov_and_gain`: global $[0, \infty)$ tube, composite and $\tilde x$
   Lyapunov differential inequalities, and ISS $\limsup$ gain.
 * `exists_frequency_observer_gain`, `exists_frequency_observer_twoArg_skewSymm`: Lemma 3.1
-  (``) and skew-symmetric two-argument variant for $f(v) = J v$.
+  and skew-symmetric two-argument variant for $f(v) = J v$.
 
 ## Source correspondence
 
-* `FMMAS.tex`, Section III (``, lines 419–710):
-  `\eqref{beta}`–`\eqref{beta3}`, `\eqref{xbound}`–`\eqref{nubound2}`,
-  `\eqref{dV1}`–`\eqref{sigmachi2}`, and Lemma 3.1.
+* `FMMAS.tex`, Section III (lines 419–710):
+  Eq. (20)–(22), Eq. (23)–(27),
+  Eq. (25)–(31), and Lemma 3.1.
 
 ## Formalization notes
 
-* `\eqref{beta}` (line 556) and line 638 write $\rho$ for $\|PB\|$ from `\eqref{nubound2}`.
-* Lines 575–590 and 663–688 (`\eqref{dV10}`, `\eqref{dV1}`, `\eqref{dbarV2}`, `\eqref{beta3}`)
-  omit a factor of $1/2$ when differentiating $V_1(\nu) = \nu^\top P\nu/2$; `\eqref{nubound2}` and
+* Eq. (20) (line 556) and line 638 write $\rho$ for $\|PB\|$ from Eq. (27).
+* Lines 575–590 and 663–688 (Eq. (24), Eq. (25), Eq. (30), Eq. (22))
+  omit a factor of $1/2$ when differentiating $V_1(\nu) = \nu^\top P\nu/2$; Eq. (27) and
   the final ISS gain $4\|PB\|\sqrt{\varpi(P)}$ hold unchanged, and `observerBeta` enforces both
-  `\eqref{beta3}` and
+  Eq. (22) and
   $\beta \ge \frac{1}{8\lambda_{\min}(P)} + 2\lambda_{\min}(P)\theta^2\alpha^2$.
 * The hypothesis $\omega_c > 0$ is unnecessary in Lemma 3.1, and for skew-symmetric $f(v) = J v$
   the two-argument `IsFrequencyObserverTwoArg` also satisfies Lemma 3.1.
@@ -800,7 +800,7 @@ theorem observer_global_lyapunov_and_gain {p m q : ℕ} {S P : Matrix (Fin p) (F
       · rw [norm_zero, show (0 : ℝ) ^ 2 + 0 ^ 2 = 0 by norm_num, mul_zero, zero_add]; positivity
       · rw [mul_zero, zero_add]; positivity
 
-/-! ### 5. Lemma 3.1 (``) and Skew-Symmetric Two-Argument Variant -/
+/-! ### 5. Lemma 3.1 and Skew-Symmetric Two-Argument Variant -/
 
 /-- Existence of explicit nonlinear frequency observer gain laws $(\mu, \kappa)$: for any
 bounded persistently exciting oscillator signal $\underline\alpha \le \|x(t)\| \le \bar\alpha$,

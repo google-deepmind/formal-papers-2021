@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -17,18 +17,18 @@ import Mathlib.Tactic
 /-!
 # Integer Ideals, Composition Vectors, and $\star$-Sets
 
-Formalization of Section 6 (``--``, ``) of Shai Haran,
-*Meditations on the Farey Fractal* (`arXiv:2105.14537v1`).
+Formalization of Section 6 ((6.1)--Definition 6.5, (6.9)) of Shai Haran,
+*Meditations on the Farey Fractal* (`arXiv:2105.14537v2`).
 
 ## Main declarations
 
-- ``: `IdealSet.intIdeal`, `IdealSet.card_intIdeal`, `IdealSet.m_intIdeal`,
+- Equation (6.1): `IdealSet.intIdeal`, `IdealSet.card_intIdeal`, `IdealSet.m_intIdeal`,
   `IdealSet.maxSet_intIdeal_nonneg`, `IdealSet.maxSet_intIdeal_nonpos`, `IdealSet.Phi_intIdeal`,
   `IdealSet.intIdeal_straightLine`, `IdealSet.mem_range_intIdeal_iff`.
-- ``--``: `IdealSet.vecL1Norm`, `IdealSet.compVec`,
+- Equations (6.2)--(6.4): `IdealSet.vecL1Norm`, `IdealSet.compVec`,
   `IdealSet.m_compVec`, `IdealSet.mem_compVec_between_edge_iff`, `IdealSet.Phi_compVec`,
   `IdealSet.compVec_injective`.
-- ``, ``: `IdealSet.IsStarSet`, `IdealSet.StarSet`, `IdealSet.StarDeg`,
+- Definition 6.5, (6.9): `IdealSet.IsStarSet`, `IdealSet.StarSet`, `IdealSet.StarDeg`,
   `IdealSet.isStarSet_iff_friezePattern`, `IdealSet.isStarSet_compVec`,
   `IdealSet.IsStarSet.closed_Phi`, `IdealSet.phiIdeal`, `IdealSet.instDecidablePredIsStarSet`.
 
@@ -118,7 +118,7 @@ private def mkY1 (k : ℕ) : PosRatPair :=
   ⟨k + 1, 1, k.succ_pos, Nat.one_pos, Nat.coprime_one_right _⟩
 
 /-- The $\lideal$-set $\nu_m \in \mathcal{C}_{|m|+2}$ associated to $m \in \mathbb{Z}$
-(``). -/
+((6.1)). -/
 @[expose] def intIdeal (m : ℤ) : IdealSet where
   carrier := (Finset.range (m.natAbs + 1)).image fun k ↦
     if 0 ≤ m then ⟨1, k + 1, Nat.one_pos, Nat.succ_pos k, Nat.coprime_one_left _⟩
@@ -279,7 +279,7 @@ private lemma vertexList_eq_of_mem_list {c : IdealSet} {l : List PosRatPair}
   · simp only [vertexList_def, List.mem_cons, List.mem_append, List.mem_map, List.mem_nil_iff,
       or_false, mem_sortedList, hmem]
 
-/-- Boundary vertex list of $\nu_m$ for $m \ge 0$ (``). -/
+/-- Boundary vertex list of $\nu_m$ for $m \ge 0$ ((6.1)). -/
 theorem vertexList_intIdeal_nonneg {m : ℤ} (hm : 0 ≤ m) :
     (intIdeal m).vertexList = FareyVertex.zero :: ((List.range (m.natAbs + 1)).map (fun k ↦
       (⟨1, k + 1, Nat.one_pos, Nat.succ_pos k, Nat.coprime_one_left _⟩ : PosRatPair).toVertex) ++
@@ -293,7 +293,7 @@ theorem vertexList_intIdeal_nonneg {m : ℤ} (hm : 0 ≤ m) :
           PosRatPair.ext hx.symm (Nat.sub_add_cancel v.y_pos)⟩,
         fun ⟨k, hk, he⟩ ↦ by have hlt := List.mem_range.mp hk; rw [← he]; exact ⟨rfl, hlt⟩⟩
 
-/-- Boundary vertex list of $\nu_m$ for $m \le 0$ (``). -/
+/-- Boundary vertex list of $\nu_m$ for $m \le 0$ ((6.1)). -/
 theorem vertexList_intIdeal_nonpos {m : ℤ} (hm : m ≤ 0) :
     (intIdeal m).vertexList = FareyVertex.zero :: (((List.range (m.natAbs + 1)).reverse).map
       (fun k ↦ (⟨k + 1, 1, Nat.succ_pos k, Nat.one_pos, Nat.coprime_one_right _⟩ :
@@ -349,7 +349,7 @@ private lemma friezePattern_eq_two_of_intIdeal {c : IdealSet} {i : Fin (c.m + 1)
     have := (hneg 0).mpr (by simpa using hlo); have := (hneg 1).not.mpr hn1
     have := (hpos 0).not.mpr (by simpa using hup); omega
 
-/-- Straight-line collinearity away from the unique maximum of $\nu_m$ (``). -/
+/-- Straight-line collinearity away from the unique maximum of $\nu_m$ ((6.1)). -/
 theorem intIdeal_straightLine (m : ℤ) :
     ∀ i : Fin ((intIdeal m).m + 1), ∀ (_ : 0 < i.1) (_ : i.1 < (intIdeal m).m),
       (∀ v ∈ (intIdeal m).maxSet, (intIdeal m).vertex i ≠ (v : FareyVertex)) →
@@ -412,7 +412,7 @@ private lemma vXY_boundary (c : IdealSet) :
   · rw [vY_eq (by omega : c.m < c.m + 1), show (⟨c.m, by omega⟩ : Fin (c.m + 1)) = Fin.last c.m
       from rfl, c.vertex_last]; simp
 
-/-- Characterization of $\{\nu_m\}_{m \in \mathbb{Z}}$ (``): $c \in \{\nu_m\}$ iff
+/-- Characterization of $\{\nu_m\}_{m \in \mathbb{Z}}$ ((6.1)): $c \in \{\nu_m\}$ iff
 $c^{\max}$ is a singleton and $\partial c$ is piecewise straight from $\underline{0}$ to the
 maximal point and from there to $\underline{\infty}$. -/
 theorem mem_range_intIdeal_iff (c : IdealSet) :
@@ -498,12 +498,12 @@ theorem mem_range_intIdeal_iff (c : IdealSet) :
 /-! ### Part 2: Composition $c \circ \nu$ with Integral Boundary Vectors -/
 
 /-- $\ell^1$ norm $|\nu| = \sum_{i=1}^m |n_i|$ of a boundary vector $\nu \in \mathbb{Z}\partial c$
-(``). -/
+((6.2)). -/
 @[expose] def vecL1Norm {m : ℕ} (ν : Fin m → ℤ) : ℕ := ∑ i : Fin m, (ν i).natAbs
 lemma vecL1Norm_def {m : ℕ} (ν : Fin m → ℤ) : vecL1Norm ν = ∑ i : Fin m, (ν i).natAbs := rfl
 
 /-- Composition $c \circ \nu = c \circ \{\nu_{n_i}\} \in \mathcal{C}$ of $c \in \mathcal{C}_m$
-with $\nu \in \mathbb{Z}\partial c$ (``). -/
+with $\nu \in \mathbb{Z}\partial c$ ((6.2)). -/
 @[expose] noncomputable def compVec (c : IdealSet) (ν : Fin c.m → ℤ) : IdealSet :=
   c.comp fun i ↦ intIdeal (ν i)
 lemma compVec_def (c : IdealSet) (ν : Fin c.m → ℤ) :
@@ -513,7 +513,7 @@ lemma compVec_nonempty (c : IdealSet) (ν : Fin c.m → ℤ) : (c.compVec ν).ca
   ⟨PosRatPair.one.act (c.edgeMat ⟨0, c.one_le_m⟩),
     mem_comp_iff.mpr (.inr ⟨⟨0, c.one_le_m⟩, PosRatPair.one, one_mem_intIdeal _, rfl⟩)⟩
 
-/-- Degree formula for $c \circ \nu$ (``): $(c \circ \nu).m = 2m + |\nu|$. -/
+/-- Degree formula for $c \circ \nu$ ((6.2)): $(c \circ \nu).m = 2m + |\nu|$. -/
 @[simp] theorem m_compVec (c : IdealSet) (ν : Fin c.m → ℤ) :
     (c.compVec ν).m = 2 * c.m + vecL1Norm ν := by
   rw [compVec_def, m_comp]
@@ -568,7 +568,7 @@ lemma mem_comp_between_edge_iff (c : IdealSet) (b : Fin c.m → IdealSet) (i : F
       · exact (h2.trans_le (c.strictMono_vertex.monotone (Fin.mk_le_mk.mpr hgt))).not_gt hL
     exact hij ▸ ⟨w, hw, rfl⟩
 
-/-- Explicit edge substitution formula for $c \circ \nu$ (``). -/
+/-- Explicit edge substitution formula for $c \circ \nu$ ((6.3)). -/
 theorem mem_compVec_between_edge_iff (c : IdealSet) (ν : Fin c.m → ℤ) (i : Fin c.m)
     {u : PosRatPair} (h1 : c.vertex i.castSucc < (u : FareyVertex))
     (h2 : (u : FareyVertex) < c.vertex i.succ) :
@@ -597,7 +597,7 @@ theorem mem_compVec_between_edge_iff (c : IdealSet) (ν : Fin c.m → ℤ) (i : 
       (lowerChain_act_edgeMat c i w.x_pos)
   · rw [compVec_def, hslot]; simp [hz, one_act_edgeMat, eq_comm]
 
-/-- Local-minima identity $\Phi(c \circ \nu) = c$ (``). -/
+/-- Local-minima identity $\Phi(c \circ \nu) = c$ ((6.4)). -/
 @[simp] theorem Phi_compVec (c : IdealSet) (ν : Fin c.m → ℤ) :
     (c.compVec ν).Phi = c.carrier := by
   ext v; rw [mem_Phi]; constructor
@@ -656,7 +656,7 @@ theorem compVec_injective (c : IdealSet) : Function.Injective c.compVec := by
 /-! ### Part 3: $\star$-Sets $\mathcal{C}^\star$ (`IsStarSet`, `StarSet`, `phiIdeal`) -/
 
 /-- A $\lideal$-set $c \in \mathcal{C}_m$ is a $\star$-set ($c \in \mathcal{C}_m^\star$,
-``) if every interior vertex $c_i$ ($0 < i < m$) is in $c^{\max}$, $\Phi c$, or
+Definition 6.5) if every interior vertex $c_i$ ($0 < i < m$) is in $c^{\max}$, $\Phi c$, or
 collinear with its neighbors ($2 c_i = c_{i-1} + c_{i+1}$). -/
 @[expose] def IsStarSet (c : IdealSet) : Prop :=
   ∀ i : Fin (c.m + 1), ∀ (_ : 0 < i.1) (_ : i.1 < c.m),
@@ -667,10 +667,10 @@ collinear with its neighbors ($2 c_i = c_{i-1} + c_{i+1}$). -/
       2 * (c.vertex i).y =
         (c.vertex ⟨i.1 - 1, by have := i.2; omega⟩).y + (c.vertex ⟨i.1 + 1, by omega⟩).y)
 
-/-- Collection $\mathcal{C}^\star = \coprod_{m \ge 1} \mathcal{C}_m^\star$ (``). -/
+/-- Collection $\mathcal{C}^\star = \coprod_{m \ge 1} \mathcal{C}_m^\star$ (Definition 6.5). -/
 abbrev StarSet : Type := {c : IdealSet // c.IsStarSet}
 
-/-- Degree-$m$ $\star$-sets $\mathcal{C}_m^\star$ (``). -/
+/-- Degree-$m$ $\star$-sets $\mathcal{C}_m^\star$ (Definition 6.5). -/
 abbrev StarDeg (m : ℕ) : Type := {c : StarSet // c.1.m = m}
 
 theorem isStarSet_iff_mem (c : IdealSet) :
@@ -697,7 +697,7 @@ theorem isStarSet_iff_mem (c : IdealSet) :
       have hcy : v.y = (c.vertex i).y := by simpa using congrArg FareyVertex.y hveq
       rw [hcx] at hx; rw [hcy] at hy; exact .inr (.inr ⟨hx, hy⟩)
 
-/-- Characterization of $\star$-sets via `friezePattern` (``, ``). -/
+/-- Characterization of $\star$-sets via `friezePattern` (Definition 6.5, Remark 5.5). -/
 theorem isStarSet_iff_friezePattern (c : IdealSet) :
     c.IsStarSet ↔
       ∀ i : Fin (c.m + 1), ∀ (_ : 0 < i.1) (_ : i.1 < c.m), ∀ v ∈ c,
@@ -714,7 +714,7 @@ theorem isStarSet_iff_friezePattern (c : IdealSet) :
     · have hfp := add_adjacent_eq_friezePattern_smul c hv hi him
       rw [hfp2] at hfp; exact .inr (.inr ⟨hfp.1.symm, hfp.2.symm⟩)
 
-/-- Tree-order characterization of $\star$-sets directly matching Definition ``. -/
+/-- Tree-order characterization of $\star$-sets directly matching Definition 6.5. -/
 theorem isStarSet_iff_treeOrder (c : IdealSet) :
     c.IsStarSet ↔
       ∀ i : Fin (c.m + 1), ∀ (_ : 0 < i.1) (_ : i.1 < c.m),
@@ -834,7 +834,7 @@ private lemma mother_mem_Phi_of_isStarSet {c : IdealSet} (hc : c.IsStarSet) {w :
     exact (by omega : ¬ 1 < c.friezeNegIndex i) ((lt_friezeNegIndex_iff c hi 1).mpr
       (by rw [negFinAt_succ, PosRatPair.negFinAt_zero, ← hw_eq]; exact hw.2.1))
 
-/-- For $c \in \mathcal{C}^\star$, $\Phi c$ is $\unlhd$-downward closed (``). -/
+/-- For $c \in \mathcal{C}^\star$, $\Phi c$ is $\unlhd$-downward closed ((6.9)). -/
 theorem IsStarSet.closed_Phi {c : IdealSet} (hc : c.IsStarSet) {u w : PosRatPair}
     (hw : w ∈ c.Phi) (huw : u.TreeLE w) : u ∈ c.Phi := by
   rw [PosRatPair.treeLE_def] at huw; rcases huw with ⟨n, rfl⟩
@@ -843,7 +843,7 @@ theorem IsStarSet.closed_Phi {c : IdealSet} (hc : c.IsStarSet) {u w : PosRatPair
   | succ _ ih => rw [Function.iterate_succ_apply']; exact mother_mem_Phi_of_isStarSet hc ih
 
 /-- The $\lideal$-set $\Phi c \in \mathcal{C}$ of a $\star$-set $c \in \mathcal{C}^\star$
-(``). -/
+((6.9)). -/
 @[expose] noncomputable def phiIdeal {c : IdealSet} (hc : c.IsStarSet) : IdealSet where
   carrier := c.Phi
   closed_tree := fun hw huw ↦ hc.closed_Phi hw huw

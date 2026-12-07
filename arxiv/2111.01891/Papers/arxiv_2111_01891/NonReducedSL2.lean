@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jayadev S. Athreya, David Aulicino, Harry
-   Richman, "Counting Tripods on the Torus", arXiv:2111.01891v7,
+   Richman, "Counting Tripods on the Torus", arXiv:2111.01891v1,
    https://arxiv.org/abs/2111.01891, DOI: https://doi.org/10.1007/s40598-022-00216-z. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Measure.Prod
 /-!
 # Generic Absence of Non-Reduced Tripods for Haar-Almost Every `SL(2, ℝ)` Lattice
 
-Proves Theorem 1.2 of `arXiv:2111.01891v7` directly with respect to any Borel left-Haar measure
+Proves Theorem 1.2 of `arXiv:2111.01891v1` directly with respect to any Borel left-Haar measure
 `μ` on `Matrix.SpecialLinearGroup (Fin 2) ℝ` under standard Lean axioms: for `μ`-almost every
 `g ∈ SL(2, ℝ)`, the lattice `sl2ComplexLattice g` admits zero non-reduced tripods and hence
 satisfies `N^{nr}(g, R) = o(R ^ 4)` and `N^{nr, prim}(g, R) = o(R ^ 4)`.
@@ -31,7 +31,7 @@ satisfies `N^{nr}(g, R) = o(R ^ 4)` and `N^{nr, prim}(g, R) = o(R ^ 4)`.
 ## Source correspondence
 
 Formalizes the `SL(2, ℝ)` Haar-measure statement of `\label{theorem:AEreduced}`
-(`arXiv:2111.01891v7`).
+(`arXiv:2111.01891v1`).
 -/
 
 public section

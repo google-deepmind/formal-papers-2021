@@ -80,17 +80,17 @@ Bhattacharya, *Optimal Sensor Precision for Multi-Rate Sensing for Bounded Estim
 
 ## Source correspondence
 
-- `\label{eqn:processDynamics}`, `\label{eqn:sensing}`: discrete-time LTV dynamics and ordered
+- Section 2 (`Preliminaries`): discrete-time LTV dynamics and ordered
   transition products (`transitionProd`, `ltvStateTrajectory`, `ltvStateTrajectory_add`).
-- `\label{eqn:augDyn}`, `\label{eqn:Ck}`: multi-rate lifted dynamics and
+- Section 3.1 (`Augmented Dynamical System`): multi-rate lifted dynamics and
   stacked measurement model (`LiftedMeasIdx`, `liftedStateMatrix`, `liftedProcessMatrix`,
   `liftedStateVec`, `liftedProcessVec`, `liftedStateVec_eq`, `liftedObsMatrix`,
   `liftedMeasVec`, `liftedNoiseVec`, `liftedMeasVec_eq`).
-- `\label{eqn:Rk}`: block-diagonal process and measurement noise covariances, diagonal sensor
-  precision and noise covariance matrices, and $l_1$-norm trace identity (`liftedProcessCov`,
-  `liftedMeasCov`, `precisionDiag`, `noiseCovOfPrecision`,
+- Section 3.1 (`Augmented Dynamical System`): block-diagonal process and measurement noise
+  covariances, diagonal sensor precision and noise covariance matrices, and $l_1$-norm trace
+  identity (`liftedProcessCov`, `liftedMeasCov`, `precisionDiag`, `noiseCovOfPrecision`,
   `liftedMeasCov_eq_noiseCovOfPrecision`, `trace_precisionDiag_eq_l1`).
-- `\label{eqn:P+}`, `\label{eqn:Mn}`:
+- Section 3.2 (`Uncertainty Propagation and Measurement Update`):
   lifted prior covariance, Joseph-form posterior covariance and Loewner optimality of the
   Kalman gain, terminal state extraction, and stochastic second-order error propagation
   (`liftedPriorCov`, `josephPosteriorCov`, `josephPosteriorCov_kalmanGain_eq`,
@@ -103,7 +103,7 @@ Bhattacharya, *Optimal Sensor Precision for Multi-Rate Sensing for Bounded Estim
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2106_06906
 
@@ -200,14 +200,17 @@ lemma ltvStateTrajectory_def {nx nw : ℕ} (A : ℕ → Matrix (Fin nx) (Fin nx)
 @[simp, grind =] lemma ltvStateTrajectory_zero {nx nw : ℕ}
     (A : ℕ → Matrix (Fin nx) (Fin nx) ℝ) (B : ℕ → Matrix (Fin nx) (Fin nw) ℝ)
     (x₀ : Fin nx → ℝ) (w : ℕ → Fin nw → ℝ) :
-    ltvStateTrajectory A B x₀ w 0 = x₀ := rfl
+    ltvStateTrajectory A B x₀ w 0 = x₀ := by
+  unfold ltvStateTrajectory
+  rfl
 
 /-- One-step state update `ltvStateTrajectory A B x₀ w (t + 1)`. -/
 @[simp, grind =] lemma ltvStateTrajectory_succ {nx nw : ℕ}
     (A : ℕ → Matrix (Fin nx) (Fin nx) ℝ) (B : ℕ → Matrix (Fin nx) (Fin nw) ℝ)
     (x₀ : Fin nx → ℝ) (w : ℕ → Fin nw → ℝ) (t : ℕ) :
     ltvStateTrajectory A B x₀ w (t + 1) =
-      A t *ᵥ ltvStateTrajectory A B x₀ w t + B t *ᵥ w t := rfl
+      A t *ᵥ ltvStateTrajectory A B x₀ w t + B t *ᵥ w t := by
+  conv_lhs => unfold ltvStateTrajectory
 
 private lemma ltvStateTrajectory_add_succ {nx nw : ℕ}
     (A : ℕ → Matrix (Fin nx) (Fin nx) ℝ) (B : ℕ → Matrix (Fin nx) (Fin nw) ℝ)
@@ -278,12 +281,16 @@ def liftedStateMatrix {nx : ℕ} (A : ℕ → Matrix (Fin nx) (Fin nx) ℝ) (k m
 /-- Definitional unfolding of `liftedStateMatrix`. -/
 lemma liftedStateMatrix_def {nx : ℕ} (A : ℕ → Matrix (Fin nx) (Fin nx) ℝ) (k m : ℕ) :
     liftedStateMatrix A k m =
-      Matrix.of fun ja b ↦ transitionProd A (k * m) (k * m + ja.1.1) ja.2 b := rfl
+      Matrix.of fun ja b ↦ transitionProd A (k * m) (k * m + ja.1.1) ja.2 b := by
+  unfold liftedStateMatrix
+  rfl
 
 /-- Entry `((j, a), b)` of `liftedStateMatrix A k m`. -/
 @[simp, grind =] lemma liftedStateMatrix_apply {nx : ℕ}
     (A : ℕ → Matrix (Fin nx) (Fin nx) ℝ) (k m : ℕ) (j : Fin m) (a b : Fin nx) :
-    liftedStateMatrix A k m (j, a) b = transitionProd A (k * m) (k * m + j.1) a b := rfl
+    liftedStateMatrix A k m (j, a) b = transitionProd A (k * m) (k * m + j.1) a b := by
+  unfold liftedStateMatrix
+  rfl
 
 /-- Block lower-triangular lifted process-noise input matrix
 $\mathcal{B}_k \in \mathbb{R}^{(m n_x) \times (m n_w)}$ whose $(r, c)$ block is
@@ -302,7 +309,9 @@ lemma liftedProcessMatrix_def {nx nw : ℕ} (A : ℕ → Matrix (Fin nx) (Fin nx
     liftedProcessMatrix A B k m = Matrix.of fun ra cb ↦
       if cb.1.1 ≤ ra.1.1 then
         (transitionProd A (k * m + cb.1.1 + 1) (k * m + ra.1.1) * B (k * m + cb.1.1)) ra.2 cb.2
-      else 0 := rfl
+      else 0 := by
+  unfold liftedProcessMatrix
+  rfl
 
 /-- Entry `((r, a), (c, b))` of `liftedProcessMatrix A B k m`. -/
 @[simp, grind =] lemma liftedProcessMatrix_apply {nx nw : ℕ}
@@ -311,7 +320,9 @@ lemma liftedProcessMatrix_def {nx nw : ℕ} (A : ℕ → Matrix (Fin nx) (Fin nx
     liftedProcessMatrix A B k m (r, a) (c, b) =
       if c.1 ≤ r.1 then
         (transitionProd A (k * m + c.1 + 1) (k * m + r.1) * B (k * m + c.1)) a b
-      else 0 := rfl
+      else 0 := by
+  unfold liftedProcessMatrix
+  rfl
 
 /-- Lifted $m$-step state vector $X_k \in \mathbb{R}^{m n_x}$ stacking
 $x_{km + 1}, \dots, x_{(k+1)m}$. -/
@@ -320,12 +331,16 @@ def liftedStateVec {nx : ℕ} (x : ℕ → Fin nx → ℝ) (k m : ℕ) : Fin m �
 
 /-- Definitional unfolding of `liftedStateVec`. -/
 lemma liftedStateVec_def {nx : ℕ} (x : ℕ → Fin nx → ℝ) (k m : ℕ) :
-    liftedStateVec x k m = fun ja ↦ x (k * m + ja.1.1 + 1) ja.2 := rfl
+    liftedStateVec x k m = fun ja ↦ x (k * m + ja.1.1 + 1) ja.2 := by
+  unfold liftedStateVec
+  rfl
 
 /-- Coordinate `(j, a)` of `liftedStateVec x k m`. -/
 @[simp, grind =] lemma liftedStateVec_apply {nx : ℕ}
     (x : ℕ → Fin nx → ℝ) (k m : ℕ) (j : Fin m) (a : Fin nx) :
-    liftedStateVec x k m (j, a) = x (k * m + j.1 + 1) a := rfl
+    liftedStateVec x k m (j, a) = x (k * m + j.1 + 1) a := by
+  unfold liftedStateVec
+  rfl
 
 /-- Lifted $m$-step process noise vector $W_k \in \mathbb{R}^{m n_w}$ stacking
 $w_{km}, \dots, w_{km + m - 1}$. -/
@@ -334,12 +349,16 @@ def liftedProcessVec {nw : ℕ} (w : ℕ → Fin nw → ℝ) (k m : ℕ) : Fin m
 
 /-- Definitional unfolding of `liftedProcessVec`. -/
 lemma liftedProcessVec_def {nw : ℕ} (w : ℕ → Fin nw → ℝ) (k m : ℕ) :
-    liftedProcessVec w k m = fun jb ↦ w (k * m + jb.1.1) jb.2 := rfl
+    liftedProcessVec w k m = fun jb ↦ w (k * m + jb.1.1) jb.2 := by
+  unfold liftedProcessVec
+  rfl
 
 /-- Coordinate `(j, b)` of `liftedProcessVec w k m`. -/
 @[simp, grind =] lemma liftedProcessVec_apply {nw : ℕ}
     (w : ℕ → Fin nw → ℝ) (k m : ℕ) (j : Fin m) (b : Fin nw) :
-    liftedProcessVec w k m (j, b) = w (k * m + j.1) b := rfl
+    liftedProcessVec w k m (j, b) = w (k * m + j.1) b := by
+  unfold liftedProcessVec
+  rfl
 
 /-- Multi-rate lifted state equation $X_k = \mathcal{A}_k x_{km} + \mathcal{B}_k W_k$ for the
 discrete-time LTV trajectory `ltvStateTrajectory A B x₀ w`. -/
@@ -415,14 +434,18 @@ def liftedObsMatrix {nx : ℕ} {ny : ℕ → ℕ} (C : ∀ t, Matrix (Fin (ny t)
 lemma liftedObsMatrix_def {nx : ℕ} {ny : ℕ → ℕ} (C : ∀ t, Matrix (Fin (ny t)) (Fin nx) ℝ)
     (k m : ℕ) :
     liftedObsMatrix C k m = Matrix.of fun ji ra ↦
-      if ji.1 = ra.1 then C (k * m + ji.1.1 + 1) ji.2 ra.2 else 0 := rfl
+      if ji.1 = ra.1 then C (k * m + ji.1.1 + 1) ji.2 ra.2 else 0 := by
+  unfold liftedObsMatrix
+  rfl
 
 /-- Entry `(⟨j, i⟩, (r, a))` of `liftedObsMatrix C k m`. -/
 @[simp, grind =] lemma liftedObsMatrix_apply {nx : ℕ} {ny : ℕ → ℕ}
     (C : ∀ t, Matrix (Fin (ny t)) (Fin nx) ℝ) (k m : ℕ)
     (j : Fin m) (i : Fin (ny (k * m + j.1 + 1))) (r : Fin m) (a : Fin nx) :
     liftedObsMatrix C k m ⟨j, i⟩ (r, a) =
-      if j = r then C (k * m + j.1 + 1) i a else 0 := rfl
+      if j = r then C (k * m + j.1 + 1) i a else 0 := by
+  unfold liftedObsMatrix
+  rfl
 
 /-- Stacked $m$-step measurement vector $Y_k \in \mathbb{R}^{n_{y_{k,m}}}$ over times
 $km + 1, \dots, (k+1)m$. -/
@@ -432,12 +455,16 @@ def liftedMeasVec {ny : ℕ → ℕ} (y : ∀ t, Fin (ny t) → ℝ) (k m : ℕ)
 
 /-- Definitional unfolding of `liftedMeasVec`. -/
 lemma liftedMeasVec_def {ny : ℕ → ℕ} (y : ∀ t, Fin (ny t) → ℝ) (k m : ℕ) :
-    liftedMeasVec y k m = fun ji ↦ y (k * m + ji.1.1 + 1) ji.2 := rfl
+    liftedMeasVec y k m = fun ji ↦ y (k * m + ji.1.1 + 1) ji.2 := by
+  unfold liftedMeasVec
+  rfl
 
 /-- Coordinate `⟨j, i⟩` of `liftedMeasVec y k m`. -/
 @[simp, grind =] lemma liftedMeasVec_apply {ny : ℕ → ℕ} (y : ∀ t, Fin (ny t) → ℝ)
     (k m : ℕ) (j : Fin m) (i : Fin (ny (k * m + j.1 + 1))) :
-    liftedMeasVec y k m ⟨j, i⟩ = y (k * m + j.1 + 1) i := rfl
+    liftedMeasVec y k m ⟨j, i⟩ = y (k * m + j.1 + 1) i := by
+  unfold liftedMeasVec
+  rfl
 
 /-- Stacked $m$-step observation noise vector $N_k \in \mathbb{R}^{n_{y_{k,m}}}$ over times
 $km + 1, \dots, (k+1)m$. -/
@@ -447,12 +474,16 @@ def liftedNoiseVec {ny : ℕ → ℕ} (n : ∀ t, Fin (ny t) → ℝ) (k m : ℕ
 
 /-- Definitional unfolding of `liftedNoiseVec`. -/
 lemma liftedNoiseVec_def {ny : ℕ → ℕ} (n : ∀ t, Fin (ny t) → ℝ) (k m : ℕ) :
-    liftedNoiseVec n k m = fun ji ↦ n (k * m + ji.1.1 + 1) ji.2 := rfl
+    liftedNoiseVec n k m = fun ji ↦ n (k * m + ji.1.1 + 1) ji.2 := by
+  unfold liftedNoiseVec
+  rfl
 
 /-- Coordinate `⟨j, i⟩` of `liftedNoiseVec n k m`. -/
 @[simp, grind =] lemma liftedNoiseVec_apply {ny : ℕ → ℕ} (n : ∀ t, Fin (ny t) → ℝ)
     (k m : ℕ) (j : Fin m) (i : Fin (ny (k * m + j.1 + 1))) :
-    liftedNoiseVec n k m ⟨j, i⟩ = n (k * m + j.1 + 1) i := rfl
+    liftedNoiseVec n k m ⟨j, i⟩ = n (k * m + j.1 + 1) i := by
+  unfold liftedNoiseVec
+  rfl
 
 /-- Multi-rate lifted measurement equation $Y_k = \mathcal{C}_k X_k + N_k$ whenever
 $y_t = C_t x_t + n_t$ for all $t$. -/
@@ -489,14 +520,18 @@ def liftedProcessCov {nw : ℕ} (Q : ℕ → Matrix (Fin nw) (Fin nw) ℝ) (k m 
 /-- Definitional unfolding of `liftedProcessCov`. -/
 lemma liftedProcessCov_def {nw : ℕ} (Q : ℕ → Matrix (Fin nw) (Fin nw) ℝ) (k m : ℕ) :
     liftedProcessCov Q k m =
-      Matrix.of fun ra cb ↦ if ra.1 = cb.1 then Q (k * m + ra.1.1) ra.2 cb.2 else 0 := rfl
+      Matrix.of fun ra cb ↦ if ra.1 = cb.1 then Q (k * m + ra.1.1) ra.2 cb.2 else 0 := by
+  unfold liftedProcessCov
+  rfl
 
 /-- Entry `((r, a), (c, b))` of `liftedProcessCov Q k m`. -/
 @[simp, grind =] lemma liftedProcessCov_apply {nw : ℕ}
     (Q : ℕ → Matrix (Fin nw) (Fin nw) ℝ) (k m : ℕ) (r : Fin m) (a : Fin nw)
     (c : Fin m) (b : Fin nw) :
     liftedProcessCov Q k m (r, a) (c, b) =
-      if r = c then Q (k * m + r.1) a b else 0 := rfl
+      if r = c then Q (k * m + r.1) a b else 0 := by
+  unfold liftedProcessCov
+  rfl
 
 /-- If each step process-noise covariance $Q_t$ is positive semidefinite, then so is the
 lifted process-noise covariance $\mathcal{Q}_k$. -/
@@ -535,12 +570,16 @@ def precisionDiag {ι : Type*} [DecidableEq ι] (s : ι → ℝ) : Matrix ι ι 
 
 /-- Definitional unfolding of `precisionDiag`. -/
 lemma precisionDiag_def {ι : Type*} [DecidableEq ι] (s : ι → ℝ) :
-    precisionDiag s = Matrix.diagonal s := rfl
+    precisionDiag s = Matrix.diagonal s := by
+  unfold precisionDiag
+  rfl
 
 /-- Entry `(i, j)` of `precisionDiag s`. -/
 @[simp, grind =] lemma precisionDiag_apply {ι : Type*} [DecidableEq ι]
     (s : ι → ℝ) (i j : ι) :
-    precisionDiag s i j = if i = j then s i else 0 := rfl
+    precisionDiag s i j = if i = j then s i else 0 := by
+  unfold precisionDiag
+  rfl
 
 /-- Diagonal sensor noise covariance matrix $R = S^{-1} = \mathrm{diag}(s_i^{-1})$ associated
 with sensor precision vector $s$. -/
@@ -549,12 +588,16 @@ noncomputable def noiseCovOfPrecision {ι : Type*} [DecidableEq ι] (s : ι → 
 
 /-- Definitional unfolding of `noiseCovOfPrecision`. -/
 lemma noiseCovOfPrecision_def {ι : Type*} [DecidableEq ι] (s : ι → ℝ) :
-    noiseCovOfPrecision s = Matrix.diagonal (fun i ↦ (s i)⁻¹) := rfl
+    noiseCovOfPrecision s = Matrix.diagonal (fun i ↦ (s i)⁻¹) := by
+  unfold noiseCovOfPrecision
+  rfl
 
 /-- Entry `(i, j)` of `noiseCovOfPrecision s`. -/
 @[simp, grind =] lemma noiseCovOfPrecision_apply {ι : Type*} [DecidableEq ι]
     (s : ι → ℝ) (i j : ι) :
-    noiseCovOfPrecision s i j = if i = j then (s i)⁻¹ else 0 := rfl
+    noiseCovOfPrecision s i j = if i = j then (s i)⁻¹ else 0 := by
+  unfold noiseCovOfPrecision
+  rfl
 
 /-- Componentwise nonnegative sensor precisions yield a positive semidefinite
 `precisionDiag`. -/
@@ -603,7 +646,9 @@ def liftedMeasCov {ny : ℕ → ℕ} (R : ∀ t, Matrix (Fin (ny t)) (Fin (ny t)
 /-- Definitional unfolding of `liftedMeasCov`. -/
 lemma liftedMeasCov_def {ny : ℕ → ℕ} (R : ∀ t, Matrix (Fin (ny t)) (Fin (ny t)) ℝ)
     (k m : ℕ) :
-    liftedMeasCov R k m = Matrix.blockDiagonal' fun j : Fin m ↦ R (k * m + j.1 + 1) := rfl
+    liftedMeasCov R k m = Matrix.blockDiagonal' fun j : Fin m ↦ R (k * m + j.1 + 1) := by
+  unfold liftedMeasCov
+  rfl
 
 /-- Diagonal block entry `(⟨j, a⟩, ⟨j, b⟩)` of `liftedMeasCov R k m`. -/
 @[simp, grind =] lemma liftedMeasCov_apply_same {ny : ℕ → ℕ}
@@ -711,7 +756,9 @@ lemma liftedPriorCov_def {nx nw : ℕ} (A : ℕ → Matrix (Fin nx) (Fin nx) ℝ
     liftedPriorCov A B Q SigmaPlus k m =
       liftedStateMatrix A k m * SigmaPlus * (liftedStateMatrix A k m)ᵀ +
         liftedProcessMatrix A B k m * liftedProcessCov Q k m *
-          (liftedProcessMatrix A B k m)ᵀ := rfl
+          (liftedProcessMatrix A B k m)ᵀ := by
+  unfold liftedPriorCov
+  rfl
 
 /-- Entry `(u, v)` of `liftedPriorCov A B Q SigmaPlus k m`. -/
 @[simp, grind =] lemma liftedPriorCov_apply {nx nw : ℕ}
@@ -721,7 +768,9 @@ lemma liftedPriorCov_def {nx nw : ℕ} (A : ℕ → Matrix (Fin nx) (Fin nx) ℝ
     liftedPriorCov A B Q SigmaPlus k m u v =
       (liftedStateMatrix A k m * SigmaPlus * (liftedStateMatrix A k m)ᵀ +
         liftedProcessMatrix A B k m * liftedProcessCov Q k m *
-          (liftedProcessMatrix A B k m)ᵀ) u v := rfl
+          (liftedProcessMatrix A B k m)ᵀ) u v := by
+  unfold liftedPriorCov
+  rfl
 
 /-- If $\Sigma_{km}^+ \succeq 0$ and $Q_t \succeq 0$ for all $t$, then the lifted prior
 covariance $P_k^-$ is positive semidefinite. -/
@@ -747,7 +796,9 @@ lemma josephPosteriorCov_def {nx ny : Type*} [Fintype nx] [Fintype ny] [Decidabl
     (C : Matrix ny nx ℝ) (R : Matrix ny ny ℝ) (Pminus : Matrix nx nx ℝ)
     (K : Matrix nx ny ℝ) :
     josephPosteriorCov C R Pminus K =
-      (1 - K * C) * Pminus * (1 - K * C)ᵀ + K * R * Kᵀ := rfl
+      (1 - K * C) * Pminus * (1 - K * C)ᵀ + K * R * Kᵀ := by
+  unfold josephPosteriorCov
+  rfl
 
 /-- Entry `(i, j)` of `josephPosteriorCov C R Pminus K`. -/
 @[simp, grind =] lemma josephPosteriorCov_apply {nx ny : Type*} [Fintype nx] [Fintype ny]
@@ -755,7 +806,9 @@ lemma josephPosteriorCov_def {nx ny : Type*} [Fintype nx] [Fintype ny] [Decidabl
     (Pminus : Matrix nx nx ℝ) (K : Matrix nx ny ℝ) (i j : nx) :
     josephPosteriorCov C R Pminus K i j =
       (((1 : Matrix nx nx ℝ) - K * C) * Pminus * ((1 : Matrix nx nx ℝ) - K * C)ᵀ +
-        K * R * Kᵀ) i j := rfl
+        K * R * Kᵀ) i j := by
+  unfold josephPosteriorCov
+  rfl
 
 /-- For any gain $K$, if $P^- \succeq 0$ and $R \succeq 0$, then
 `josephPosteriorCov C R Pminus K` is positive semidefinite. -/
@@ -797,13 +850,17 @@ def terminalStateMask (nx m : ℕ) (hm : 0 < m) : Matrix (Fin nx) (Fin m × Fin 
 /-- Definitional unfolding of `terminalStateMask`. -/
 lemma terminalStateMask_def (nx m : ℕ) (hm : 0 < m) :
     terminalStateMask nx m hm = Matrix.of fun a jb ↦
-      if jb = (⟨m - 1, Nat.sub_lt hm Nat.one_pos⟩, a) then 1 else 0 := rfl
+      if jb = (⟨m - 1, Nat.sub_lt hm Nat.one_pos⟩, a) then 1 else 0 := by
+  unfold terminalStateMask
+  rfl
 
 /-- Entry `(a, (j, b))` of `terminalStateMask nx m hm`. -/
 @[simp, grind =] lemma terminalStateMask_apply (nx m : ℕ) (hm : 0 < m)
     (a : Fin nx) (j : Fin m) (b : Fin nx) :
     terminalStateMask nx m hm a (j, b) =
-      if (j, b) = (⟨m - 1, Nat.sub_lt hm Nat.one_pos⟩, a) then 1 else 0 := rfl
+      if (j, b) = (⟨m - 1, Nat.sub_lt hm Nat.one_pos⟩, a) then 1 else 0 := by
+  unfold terminalStateMask
+  rfl
 
 private lemma terminalStateMask_mulVec_general (nx m : ℕ) (hm : 0 < m)
     (v : Fin m × Fin nx → ℝ) :
@@ -851,13 +908,17 @@ def terminalPosteriorCov (nx m : ℕ) (hm : 0 < m)
 lemma terminalPosteriorCov_def (nx m : ℕ) (hm : 0 < m)
     (Pplus : Matrix (Fin m × Fin nx) (Fin m × Fin nx) ℝ) :
     terminalPosteriorCov nx m hm Pplus =
-      terminalStateMask nx m hm * Pplus * (terminalStateMask nx m hm)ᵀ := rfl
+      terminalStateMask nx m hm * Pplus * (terminalStateMask nx m hm)ᵀ := by
+  unfold terminalPosteriorCov
+  rfl
 
 /-- Entry `(a, b)` of `terminalPosteriorCov nx m hm Pplus`. -/
 @[simp, grind =] lemma terminalPosteriorCov_apply (nx m : ℕ) (hm : 0 < m)
     (Pplus : Matrix (Fin m × Fin nx) (Fin m × Fin nx) ℝ) (a b : Fin nx) :
     terminalPosteriorCov nx m hm Pplus a b =
-      (terminalStateMask nx m hm * Pplus * (terminalStateMask nx m hm)ᵀ) a b := rfl
+      (terminalStateMask nx m hm * Pplus * (terminalStateMask nx m hm)ᵀ) a b := by
+  unfold terminalPosteriorCov
+  rfl
 
 /-- If the lifted posterior covariance $P_k^+$ is positive semidefinite, then the extracted
 terminal posterior covariance $\Sigma_{(k+1)m}^+ = M_m P_k^+ M_m^\top$ is positive

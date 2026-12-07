@@ -1,5 +1,7 @@
 # Spin and Pseudo-Spin Symmetries in Radial Dirac Equation and Exceptional Hermite Polynomials (`arXiv:2107.13644v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Özlem Yeşiltaş and Aynur Özcan's paper on spin- and pseudospin-symmetric solutions of the radial Dirac equation with tensor potentials in terms of multi-indexed (exceptional) Hermite polynomials and nonlinear isotonic oscillators.
 
 ## Source & Attribution

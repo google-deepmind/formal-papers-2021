@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gourab Ghatak, "Binomial Line Processes:
-   Distance Distributions", arXiv:2108.03804 (v1), https://arxiv.org/abs/2108.03804. Original
+   Distance Distributions", arXiv:2108.03804 (v2), https://arxiv.org/abs/2108.03804. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Probability.Distributions.Poisson.Basic
 
 /-!
 # Poisson and Binomial Line Processes, Void Probabilities, and Nearest-Line CDF
-(`arXiv:2108.03804v1`)
+(`arXiv:2108.03804v2`)
 
 Stationary Poisson line process (PLP) hitting-count distributions and void probabilities,
 Binomial Line Process (BLP) definition via Hesse normal coordinates on $[0, \pi) \times [-R, R]$,
@@ -69,7 +69,7 @@ and nearest-line distance cumulative distribution function (CDF) under standard 
 
 ## Formalization notes
 
-In `arXiv:2108.03804v1`, Corollary 2 (L290–292) writes the Poisson hitting-count parameter as
+In `arXiv:2108.03804v2`, Corollary 2 (L290–292) writes the Poisson hitting-count parameter as
 $2\pi t$ in its first sentence while writing the void probability $\exp(-2\pi\lambda t)$ with line
 intensity $\lambda$ in its second sentence. For general $\lambda \ge 0$, the Poisson parameter is
 $2\pi\lambda t$ (`plp_hittingCount_hasLaw_poisson`), coinciding with $2\pi t$ at $\lambda = 1$
@@ -321,7 +321,7 @@ theorem plpLineIntensity_hittingLines {lam : ℝ} (hlam : 0 ≤ lam)
     ← ENNReal.ofReal_mul hlam]
   congr 1; ring
 
-/-- **Corollary 2 (`arXiv:2108.03804v1`, Section II-B, arbitrary-center count law):** For a PLP
+/-- **Corollary 2 (`arXiv:2108.03804v2`, Section II-B, arbitrary-center count law):** For a PLP
 with intensity $\lambda \ge 0$ on `PlanarLine`, the number of lines intersecting
 $\mathcal{B}(c, t)$ ($t \ge 0$) is Poisson-distributed with parameter $2\pi\lambda t$. -/
 theorem plp_hittingCount_hasLaw_poisson_center {lam : ℝ} (hlam : 0 ≤ lam)
@@ -339,7 +339,7 @@ theorem plp_hittingCount_hasLaw_poisson_center {lam : ℝ} (hlam : 0 ≤ lam)
     rw [hint]; rfl
   simpa only [id_eq, heq_param] using hprm.hasLaw_natFloor hm hfin
 
-/-- **Corollary 2 (`arXiv:2108.03804v1`, Section II-B, repaired count law):** For a PLP with
+/-- **Corollary 2 (`arXiv:2108.03804v2`, Section II-B, repaired count law):** For a PLP with
 intensity $\lambda \ge 0$ on `PlanarLine`, the number of lines intersecting
 $\mathcal{B}((0, x_t), t)$ ($t \ge 0$) is Poisson-distributed with parameter $2\pi\lambda t$. -/
 theorem plp_hittingCount_hasLaw_poisson {lam : ℝ} (hlam : 0 ≤ lam) (x_t : ℝ) {t : ℝ}
@@ -349,7 +349,7 @@ theorem plp_hittingCount_hasLaw_poisson {lam : ℝ} (hlam : 0 ≤ lam) (x_t : �
       (plpLineIntensity lam).poissonLaw :=
   plp_hittingCount_hasLaw_poisson_center hlam !₂[0, x_t] ht
 
-/-- **Corollary 2 (`arXiv:2108.03804v1`, Section II-B, unit-intensity specialization):** At
+/-- **Corollary 2 (`arXiv:2108.03804v2`, Section II-B, unit-intensity specialization):** At
 $\lambda = 1$, the number of lines of `(plpLineIntensity 1).poissonLaw` intersecting
 $\mathcal{B}((0, x_t), t)$ ($t \ge 0$) is Poisson-distributed with parameter $2\pi t$. -/
 theorem plp_hittingCount_hasLaw_poisson_unit (x_t : ℝ) {t : ℝ} (ht : 0 ≤ t) :
@@ -379,7 +379,7 @@ theorem plp_hittingCount_not_hasLaw_two_pi_t_of_lam_two :
     Real.toNNReal_eq_toNNReal_iff (by positivity) (by positivity)] at hexp
   linarith [Real.pi_pos]
 
-/-- **Corollary 2 (`arXiv:2108.03804v1`, Section II-B, arbitrary-center void probability):** For a
+/-- **Corollary 2 (`arXiv:2108.03804v2`, Section II-B, arbitrary-center void probability):** For a
 PLP with intensity $\lambda \ge 0$, the void probability that no line intersects
 $\mathcal{B}(c, t)$ ($t \ge 0$) equals $\exp(-2\pi\lambda t)$. -/
 theorem plp_voidProb_closedBall_center {lam : ℝ} (hlam : 0 ≤ lam)
@@ -395,7 +395,7 @@ theorem plp_voidProb_closedBall_center {lam : ℝ} (hlam : 0 ≤ lam)
   ext
   simp [Real.coe_toNNReal _ hnn]
 
-/-- **Corollary 2 (`arXiv:2108.03804v1`, Section II-B, void probability):** For a PLP with
+/-- **Corollary 2 (`arXiv:2108.03804v2`, Section II-B, void probability):** For a PLP with
 intensity $\lambda \ge 0$, the void probability that no line intersects $\mathcal{B}((0, x_t), t)$
 ($t \ge 0$) equals $\exp(-2\pi\lambda t)$. -/
 theorem plp_voidProb_closedBall {lam : ℝ} (hlam : 0 ≤ lam) (x_t : ℝ) {t : ℝ} (ht : 0 ≤ t) :
@@ -496,7 +496,7 @@ theorem isBinomialLineProcess_def {Ω : Type*} [MeasurableSpace Ω] (P : Measure
           ((uniformCylinderMeasure R).map (fun p : ℝ × ℝ ↦ hesseLine p.1 p.2)) P) :=
   (rfl)
 
-/-- **Definition 1 (`arXiv:2108.03804v1`, Section II):** For $R > 0$, a collection of $n$ planar
+/-- **Definition 1 (`arXiv:2108.03804v2`, Section II):** For $R > 0$, a collection of $n$ planar
 lines is a BLP on $\mathcal{D}_R$ if and only if their generating coordinates in $\mathcal{D}_R$
 form a Binomial Point Process (BPP) on $\mathcal{D}_R$. -/
 theorem isBinomialLineProcess_iff_isBinomialPointProcess {Ω : Type*} [MeasurableSpace Ω]
@@ -879,7 +879,7 @@ private lemma volume_real_preimage_hittingLines_inter_cylinderDomain {R : ℝ} (
     · rintro ⟨hθ, ⟨h3, h1⟩, h4, h2⟩; exact ⟨⟨by linarith, by linarith⟩, hθ, h3, h4⟩
   rw [hband, volume_real_blpDomainBand hR ‖c‖ ht]
 
-/-- **Corollary 3 (`arXiv:2108.03804v1`, Section II-B, isotropic arbitrary-center form):** For any
+/-- **Corollary 3 (`arXiv:2108.03804v2`, Section II-B, isotropic arbitrary-center form):** For any
 BLP of $n_B$ lines on $\mathcal{D}_R$ ($R > 0$) and any disk center $c \in \mathbb{R}^2$, the
 probability that no line of the BLP intersects $\mathcal{B}(c, t)$ ($t \ge 0$) depends on $c$ only
 through its Euclidean norm $\|c\|$ and equals
@@ -919,7 +919,7 @@ theorem blp_voidProb_closedBall_norm {Ω : Type*} [MeasurableSpace Ω]
   congr 1
   field_simp
 
-/-- **Corollary 3 (`arXiv:2108.03804v1`, Section II-B):** For any BLP of $n_B$ lines on
+/-- **Corollary 3 (`arXiv:2108.03804v2`, Section II-B):** For any BLP of $n_B$ lines on
 $\mathcal{D}_R$ ($R > 0$), the probability that no line of the BLP intersects
 $\mathcal{B}((x_t, 0), t)$ ($t \ge 0$) equals
 $\left(\frac{2\pi R - \mathcal{A}_D(R, x_t, t)}{2\pi R}\right)^{n_B}$. -/
@@ -1013,7 +1013,7 @@ theorem measurable_nearestLineDist (x_t : ℝ) {n_B : ℕ} [NeZero n_B] :
     exact (MeasurableSet.iInter fun i ↦
       (measurableSet_hittingLines !₂[x_t, 0] ht).compl.preimage (measurable_pi_apply i)).compl
 
-/-- **Lemma 1 (`arXiv:2108.03804v1`, Section II-B):** For any BLP of $n_B > 0$ lines on
+/-- **Lemma 1 (`arXiv:2108.03804v2`, Section II-B):** For any BLP of $n_B > 0$ lines on
 $\mathcal{D}_R$ ($R > 0$) and any test point $(x_t, 0)$, the probability that the nearest-line
 distance is at most $t \ge 0$ equals
 $F_d(t) = 1 - \left(\frac{2\pi R - \mathcal{A}_D(R, x_t, t)}{2\pi R}\right)^{n_B}$. -/
@@ -1037,7 +1037,7 @@ theorem probReal_nearestLineDist_le {Ω : Type*} [MeasurableSpace Ω]
     simp [nearestLineDist_le_iff_exists_hittingLines ht]
   rw [hcompl, probReal_compl_eq_one_sub hvoid_meas, blp_voidProb_closedBall hR hblp x_t ht]
 
-/-- **Lemma 1 (`arXiv:2108.03804v1`, Section II-B, CDF form):** For every $t \ge 0$, the
+/-- **Lemma 1 (`arXiv:2108.03804v2`, Section II-B, CDF form):** For every $t \ge 0$, the
 cumulative distribution function `ProbabilityTheory.cdf` of the nearest-line distance from
 $(x_t, 0)$ in a BLP of $n_B > 0$ lines on $\mathcal{D}_R$ ($R > 0$) equals
 $1 - \left(\frac{2\pi R - \mathcal{A}_D(R, x_t, t)}{2\pi R}\right)^{n_B}$. -/

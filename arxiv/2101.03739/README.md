@@ -1,5 +1,7 @@
 # Solvability of a Regular Polynomial Vector Optimization Problem without Convexity
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Danyang Liu, Rong Hu, and Yaping Fang, *Solvability of a Regular Polynomial
 Vector Optimization Problem without Convexity* (`arXiv:2101.03739v1`).
 

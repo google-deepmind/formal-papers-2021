@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gerdus Benade, Nam Ho-Nguyen, J. N. Hooker,
-   "Political districting without geography", arXiv:2108.06381 (v1),
+   "Political districting without geography", arXiv:2108.06381 (v2),
    https://arxiv.org/abs/2108.06381. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Tactic.Ring
 # Seat-Share Identities and Average-Vote Bounds
 
 This module formalizes Section 2 ("The Basic Model") of Benadè, Ho-Nguyen, and Hooker
-(`arXiv:2108.06381v1`), establishing the fundamental seat-share identity and sharp upper and
+(`arXiv:2108.06381v2`), establishing the fundamental seat-share identity and sharp upper and
 lower bounds on the average majority-party vote fractions $\bar{\alpha}$ and $\bar{\beta}$ under
 equal-population districting.
 
@@ -41,7 +41,7 @@ equal-population districting.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2108.06381v1`): Equation `eq:00` (lines
+- `main.tex` (`arXiv:2108.06381v2`): Equation `eq:00` (lines
   635–647), Proposition `prop:1` / Equation `eq:02` (lines 650–656), Equation `eq:03` (lines
   660–670), Equation `eq:04` (lines 671–674), Proposition 2 / Equations `eq:04a`–`eq:06`
   (lines 676–682), and the running example (line 685).

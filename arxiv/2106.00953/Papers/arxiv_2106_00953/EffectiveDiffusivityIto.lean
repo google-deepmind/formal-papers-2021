@@ -17,10 +17,10 @@ import Mathlib.Analysis.Calculus.Taylor
 import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
-# Itô–Taylor Cross-Term Estimate `(706)`–`(723)` for `arxiv-2106.00953`
+# Itô–Taylor Cross-Term Estimate (lines 706–723) for `arxiv-2106.00953`
 
 This module formalizes the one-step Itô–Taylor expansion and uniform $\mathcal{O}(1/N)$
-cross-term error estimate `(706)`–`(723)` from Section 4.4 (`sec:EstimateEffectiveDiffusivity`)
+cross-term error estimate (lines 706–723) from Section 4.4 (`sec:EstimateEffectiveDiffusivity`)
 of `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`):
 
 1. **Cross-term kernel**: `crossTermIntegrand`, `continuous_crossTermIntegrand`, and
@@ -39,11 +39,14 @@ of `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`):
   `Papers.«arxiv-2106.00953».ito_taylor_cross_term_zero_le`,
   `Papers.«arxiv-2106.00953».ito_taylor_cross_term_one_le`
 
-## Source correspondence & errata
+## Source correspondence
 
 * Compiled source `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`),
-  Section 4.4 (`sec:EstimateEffectiveDiffusivity`), Eqns. `(706)`–`(727)`.
-* Errata: None.
+  Section 4.4 (`sec:EstimateEffectiveDiffusivity`), lines 706–727.
+
+## Formalization notes
+
+None.
 -/
 
 public section

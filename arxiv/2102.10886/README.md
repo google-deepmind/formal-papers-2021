@@ -1,8 +1,10 @@
-# Anchor-Assisted Channel Estimation for Intelligent Reflecting Surface Aided Multiuser Communication (`arXiv:2102.10886v1`)
+# Anchor-Assisted Channel Estimation for Intelligent Reflecting Surface Aided Multiuser Communication (`arXiv:2102.10886v4`)
+
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Xinrong Guan, Qingqing Wu, and Rui Zhang, *"Anchor-Assisted Channel
 Estimation for Intelligent Reflecting Surface Aided Multiuser Communication"*
-(`arXiv:2102.10886v1`), proved under standard Lean axioms (`propext`, `Classical.choice`,
+(`arXiv:2102.10886v4`), proved under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`) and zero `sorry`s.
 
 ## Scope
@@ -11,7 +13,7 @@ This formalization covers all mathematical models, estimators, noiseless exact-r
 sign-ambiguity reductions, Kronecker user-grouped sensing and Vandermonde/cyclic-window rank
 guarantees, perturbation error decompositions, training-overhead and feedback-complexity formulas and
 analytical inequalities (Table I), and 3D node-geometry path-loss inequalities in Sections II–V
-and the Appendix of `arXiv:2102.10886v1`.
+and the Appendix of `arXiv:2102.10886v4`.
 
 - **Empirical plots boundary**: The Monte Carlo simulation curves in Section V (Figs. 5–6) are
   numerical experiments rather than mathematical theorems; their underlying analytical overhead
@@ -19,7 +21,7 @@ and the Appendix of `arXiv:2102.10886v1`.
   metric are formalized.
 - **Explicit hypotheses and formalization notes**: Necessary full-rank and nonvanishing channel
   conditions that are left implicit in the preprint prose are stated explicitly as theorem
-  hypotheses, and four mathematical discrepancies in `arXiv:2102.10886v1` are documented with
+  hypotheses, and four mathematical discrepancies in `arXiv:2102.10886v4` are documented with
   amended statements and compiling Lean counterexamples in
   `## Formalization Notes`.
 
@@ -27,7 +29,7 @@ and the Appendix of `arXiv:2102.10886v1`.
 
 The notes below record mathematical discrepancies identified while formalizing Xinrong Guan, Qingqing Wu,
 and Rui Zhang, *"Anchor-Assisted Channel Estimation for Intelligent Reflecting Surface Aided
-Multiuser Communication"*, `arXiv:2102.10886v1`
+Multiuser Communication"*, `arXiv:2102.10886v4`
 (`manuscript_SingleColumn_arxiv.tex`), together with their
 compiling Lean 4 counterexamples in
 [`OverheadAndSimulation.lean`](Papers/arxiv_2102_10886/OverheadAndSimulation.lean) and their amended formulations.
@@ -36,7 +38,7 @@ compiling Lean 4 counterexamples in
 
 ### 1. Horizontal Block Concatenation Formula in Case 2 (Eqs. (23) and (25))
 
-- **Source location**: `arXiv:2102.10886v1`, Section III-B, Case 2, Steps 2 and 3, Eqs. (23) and (25)
+- **Source location**: `arXiv:2102.10886v4`, Section III-B, Case 2, Steps 2 and 3, Eqs. (23) and (25)
   (`manuscript_SingleColumn_arxiv.tex:444-446, 508-511`).
 - **Note**: Having defined the stacked Kronecker sensing matrices
   $\mathbf{B}_1 \in \mathbb{C}^{M \tau_{4,1} \times M N}$ (for the first $L - 1$ groups of $M$
@@ -68,7 +70,7 @@ compiling Lean 4 counterexamples in
 
 ### 2. Unconditional Full-Column-Rank Claim for Case 2 DFT Training Matrices
 
-- **Source location**: `arXiv:2102.10886v1`, Section III-B, Case 2, Steps 2 and 3
+- **Source location**: `arXiv:2102.10886v4`, Section III-B, Case 2, Steps 2 and 3
   (`manuscript_SingleColumn_arxiv.tex:419-443, 487-506`).
 - **Note**: In Case 2 ($M < N$), the text states that choosing the rectangular DFT
   pilot matrix $\mathbf{X}_2 \in \mathbb{C}^{M \times N}$ and DFT reflection matrix
@@ -96,7 +98,7 @@ compiling Lean 4 counterexamples in
 
 ### 3. Strict Phase II Overhead Inequality Against the Full-Duplex Benchmark
 
-- **Source location**: `arXiv:2102.10886v1`, Section IV-D (`Comparison of Proposed and Benchmark Schemes — Training Overhead`), line 637
+- **Source location**: `arXiv:2102.10886v4`, Section IV-D (`Comparison of Proposed and Benchmark Schemes — Training Overhead`), line 637
   (`manuscript_SingleColumn_arxiv.tex:637`).
 - **Note**: Comparing Phase II training overheads in Table I ($K + \lceil K N / M \rceil$
   for Scheme 1 vs. $K + K \lceil N / M \rceil$ for the full-duplex benchmark when $M < N$), the text
@@ -125,7 +127,7 @@ compiling Lean 4 counterexamples in
 
 ### 4. Column Stacking Start Index in Eq. (11)
 
-- **Source location**: `arXiv:2102.10886v1`, Section III-A, Eq. (11), line 251
+- **Source location**: `arXiv:2102.10886v4`, Section III-A, Eq. (11), line 251
   (`manuscript_SingleColumn_arxiv.tex:251`).
 - **Note**: During the second sub-phase of Phase I, anchor $\mathrm{A2}$ transmits
   $\tau_2$ pilot symbols indexed by $i_2 = \tau_1 + 1, \dots, \tau_1 + \tau_2$, and the text defines
@@ -149,7 +151,7 @@ compiling Lean 4 counterexamples in
 - **Authors**: Xinrong Guan, Qingqing Wu, and Rui Zhang
 - **Copyright**: Copyright © 2021 Xinrong Guan, Qingqing Wu, and Rui Zhang (retained under the
   Creative Commons Attribution 4.0 International license).
-- **Source**: `arXiv:2102.10886v1` (<https://arxiv.org/abs/2102.10886>), submitted 2021-02-22,
+- **Source**: `arXiv:2102.10886v4` (<https://arxiv.org/abs/2102.10886>), submitted 2021-02-22,
   updated 2021-08-25 (`cs.IT`, `eess.SP`, `math.IT`); staged LaTeX source in
   `manuscript_SingleColumn_arxiv.tex` with companion figures
   `fig1_System_model.pdf`, `fig2.pdf`, `fig3.pdf`, `fig4_Simulation_setup.pdf`,

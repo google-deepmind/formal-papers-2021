@@ -17,7 +17,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 # Weight-Scaling Isomorphisms for Weighted Simplicial Homology
 
 Formalization of the second half of Section 3 (``) of Shiquan Ren and Chengyuan Wu,
-*Weighted Simplicial Complexes and Weighted Analytic Torsions* (`arXiv:2103.04252v1`), proved
+*Weighted Simplicial Complexes and Weighted Analytic Torsions* (`arXiv:2103.04252v2`), proved
 under standard Lean axioms.
 
 Given a simplicial complex `K` on a vertex type `V`, real vertex weights `f g : V → ℝ`, and a

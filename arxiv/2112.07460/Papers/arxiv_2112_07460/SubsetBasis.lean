@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ewa M. Bednarczuk, Krzysztof W. Leśniewski,
    Krzysztof E. Rutkowski, "Abadie condition for infinite programming problems under Relaxed
-   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v1,
+   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v5,
    https://arxiv.org/abs/2112.07460. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,11 +20,11 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Data.Nat.Nth
 
 /-!
-# Unified Subset Schauder Bases (`arXiv:2112.07460v1`, §3)
+# Unified Subset Schauder Bases (`arXiv:2112.07460v5`, §3)
 
 This module develops the unified `J₂`-indexed subset basis API (`J₂ : Set ℕ` empty, finite, or
 infinite) underlying the Constant Rank Condition (`CRC`) and Constant Rank Condition Plus (`CRC+`)
-in Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v1`, Section 3):
+in Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v5`, Section 3):
 
 1. **Unified subset basis (`IsSubsetBasis`)**:
    unique conditional-series expansion `∑_{n ∈ J₂} a_n w_n = z` on a subspace `W ≤ Z`, continuous
@@ -48,7 +48,7 @@ in Bednarczuk–Leśniewski–Rutkowski (`arXiv:2112.07460v1`, Section 3):
 
 ## Source correspondence
 
-Anchored to `atricle_arxiv.tex` (`arXiv:2112.07460v1`):
+Anchored to `atricle_arxiv.tex` (`arXiv:2112.07460v5`):
 - `\label{definition:crc}` & `\label{definition:crcplus}` (L943–1088): `IsSubsetBasis`,
   `IsSubsetShrinking`, `IsSubsetBoundedlyComplete`, `IsSubsetBesselian`.
 - Remark 3.6(3–5) (L1086–1088): `IsSubsetBasis.isSubsetShrinking_of_finite`,

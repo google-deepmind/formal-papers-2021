@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -15,9 +15,9 @@ public import Papers.arxiv_2105_14537.SmallCoronasBase
 /-!
 # Small-Corona Counts and Degree $m \le 6$ Cohomology Vanishing
 
-Formalization of Figure 4 (`fib.tex:1688–2357`, ``) and the degree-$7$ total count
-(``, `fib.tex:2358–2869`) in Shai Haran, *Meditations on the Farey Fractal*
-(`arXiv:2105.14537v1`), proved under standard Lean axioms.
+Formalization of Figure 4 (`fib.tex:1688–2357`) and the degree-$7$ total count
+(Figure 5, `fib.tex:2358–2869`) in Shai Haran, *Meditations on the Farey Fractal*
+(`arXiv:2105.14537v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -35,35 +35,35 @@ namespace IdealSet
 open SmallCoronas
 attribute [local instance] fintypeCoronaDeg
 
-/-- $|\mathcal{K}_1| = 1$ (``, level 1). -/
+/-- $|\mathcal{K}_1| = 1$ (Figure 4, level 1). -/
 theorem card_coronaDeg_one : Fintype.card (CoronaDeg 1) = 1 :=
   (SmallCoronas.card_coronaDeg_eq_enumByDeg_length 1).trans (by decide)
 
-/-- $|\mathcal{K}_2| = 1$ (``, level 2). -/
+/-- $|\mathcal{K}_2| = 1$ (Figure 4, level 2). -/
 theorem card_coronaDeg_two : Fintype.card (CoronaDeg 2) = 1 :=
   (SmallCoronas.card_coronaDeg_eq_enumByDeg_length 2).trans (by decide)
 
-/-- $|\mathcal{K}_3| = 2$ (``, level 3). -/
+/-- $|\mathcal{K}_3| = 2$ (Figure 4, level 3). -/
 theorem card_coronaDeg_three : Fintype.card (CoronaDeg 3) = 2 :=
   (SmallCoronas.card_coronaDeg_eq_enumByDeg_length 3).trans (by decide)
 
-/-- $|\mathcal{K}_4| = 3$ (``, level 4). -/
+/-- $|\mathcal{K}_4| = 3$ (Figure 4, level 4). -/
 theorem card_coronaDeg_four : Fintype.card (CoronaDeg 4) = 3 :=
   (SmallCoronas.card_coronaDeg_eq_enumByDeg_length 4).trans (by decide)
 
-/-- $|\mathcal{K}_5| = 6$ (``, level 5). -/
+/-- $|\mathcal{K}_5| = 6$ (Figure 4, level 5). -/
 theorem card_coronaDeg_five : Fintype.card (CoronaDeg 5) = 6 :=
   (SmallCoronas.card_coronaDeg_eq_enumByDeg_length 5).trans (by decide)
 
-/-- $|\mathcal{K}_6| = 12$ (``, level 6). -/
+/-- $|\mathcal{K}_6| = 12$ (Figure 4, level 6). -/
 theorem card_coronaDeg_six : Fintype.card (CoronaDeg 6) = 12 :=
   (SmallCoronas.card_coronaDeg_eq_enumByDeg_length 6).trans (by decide)
 
-/-- $|\mathcal{K}_7| = 26$ (``, level 7). -/
+/-- $|\mathcal{K}_7| = 26$ (Figure 5, level 7). -/
 theorem card_coronaDeg_seven : Fintype.card (CoronaDeg 7) = 26 :=
   (SmallCoronas.card_coronaDeg_eq_enumByDeg_length 7).trans (by decide)
 
-/-- Every nonempty corona of degree $2 \le m \le 4$ has $h^\circ(c) = 0$ (``). -/
+/-- Every nonempty corona of degree $2 \le m \le 4$ has $h^\circ(c) = 0$ (Figure 4). -/
 theorem hZero_eq_zero_of_le_four {m : ℕ} (hm2 : 2 ≤ m) (hm4 : m ≤ 4) (c : CoronaDeg m) :
     c.1.1.hZero = 0 := by
   have hcn : c.1.1.carrier.Nonempty := nonempty_iff_two_le_m.mpr (by rw [c.2]; exact hm2)
@@ -73,7 +73,7 @@ theorem hZero_eq_zero_of_le_four {m : ℕ} (hm2 : 2 ≤ m) (hm4 : m ≤ 4) (c : 
   exact beq_iff_eq.mp
     (List.all_eq_true.mp (hall m (by simp; omega)) _ (SmallCoronas.vertexPairs_mem_enumByDeg c))
 
-/-- Every nonempty corona of degree $2 \le m \le 6$ has $h^1(c) = 0$ (``). -/
+/-- Every nonempty corona of degree $2 \le m \le 6$ has $h^1(c) = 0$ (Figure 4). -/
 theorem hOne_eq_zero_of_le_six {m : ℕ} (hm2 : 2 ≤ m) (hm6 : m ≤ 6) (c : CoronaDeg m) :
     c.1.1.hOne = 0 := by
   have hcn : c.1.1.carrier.Nonempty := nonempty_iff_two_le_m.mpr (by rw [c.2]; exact hm2)
@@ -136,7 +136,7 @@ private lemma card_edges_deg (m : ℕ) :
     List.sum_toFinset _ hnodup]
 
 /-- Total number of edges in $\mathcal{K}^1$ from $\mathcal{K}_m$ to $\mathcal{K}_{m+1}$ equals
-`1, 2, 4, 8, 20` for $m = 1, 2, 3, 4, 5$ (``). -/
+`1, 2, 4, 8, 20` for $m = 1, 2, 3, 4, 5$ (Figure 4). -/
 theorem card_coronaEdge_le_six :
     (∑ c : CoronaDeg 1, c.1.1.openEdges.card) = 1 ∧
     (∑ c : CoronaDeg 2, c.1.1.openEdges.card) = 2 ∧
@@ -153,7 +153,7 @@ theorem card_coronaEdge_le_six :
   exact ⟨h14.1, h14.2.1, h14.2.2.1, h14.2.2.2, h5⟩
 
 /-- The first non-closed maximal points occur at $m = 5$, witnessed by DNA `((0), (0, -1))` and
-`((0), (1, 0))` (``, level 5). -/
+`((0), (1, 0))` (Figure 4, level 5). -/
 theorem m5_nonclosed_witnesses :
     let L₁ : DNACode := [[0], [0, -1]]
     let L₂ : DNACode := [[0], [1, 0]]

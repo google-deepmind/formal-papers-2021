@@ -1,22 +1,24 @@
-# When Is Every Non Central-Unit a Sum of Two Nilpotents? (`arXiv:2101.05449v1`)
+# When Is Every Non Central-Unit a Sum of Two Nilpotents? (`arXiv:2101.05449v3`)
 
-Lean 4 (`v4.36.0`) formalization of Simion Breaz and Yiqiang Zhou, *When is every non central-unit a sum of two nilpotents?* (`arXiv:2101.05449v1`, `main.tex`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 (`v4.36.0`) formalization of Simion Breaz and Yiqiang Zhou, *When is every non central-unit a sum of two nilpotents?* (`arXiv:2101.05449v3`, `main.tex`).
 
 ## Source & Attribution
 
 - **Title**: *When is every non central-unit a sum of two nilpotents?*
 - **Authors**: Simion Breaz and Yiqiang Zhou
 - **Copyright**: Copyright © 2021 Simion Breaz and Yiqiang Zhou (retained under the Creative Commons Attribution 4.0 International License)
-- **Source**: [https://arxiv.org/abs/2101.05449](https://arxiv.org/abs/2101.05449) (`arXiv:2101.05449v1`, submitted 2021-01-13; `main.tex`)
+- **Source**: [https://arxiv.org/abs/2101.05449](https://arxiv.org/abs/2101.05449) (`arXiv:2101.05449v3`, submitted 2021-01-13; `main.tex`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`) — [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/) (full legal code: [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Disclaimer of Warranties**: The original paper is provided without warranties as set forth in Section 5 of the `CC BY 4.0` legal code ([https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)).
-- **Modifications / Adaptation Notice**: The Lean 4 modules under `Papers/arxiv_2101_05449.lean` and `Papers/arxiv_2101_05449/` together with this `README.md` constitute an AI-generated formalization adapted from the preprint `arXiv:2101.05449v1`, translating its mathematical definitions, statements, and proofs into machine-checked Lean 4 code. No endorsement by, or affiliation with, Simion Breaz or Yiqiang Zhou is implied.
+- **Modifications / Adaptation Notice**: The Lean 4 modules under `Papers/arxiv_2101_05449.lean` and `Papers/arxiv_2101_05449/` together with this `README.md` constitute an AI-generated formalization adapted from the preprint `arXiv:2101.05449v3`, translating its mathematical definitions, statements, and proofs into machine-checked Lean 4 code. No endorsement by, or affiliation with, Simion Breaz or Yiqiang Zhou is implied.
 
 ## Mathematical Scope
 
 An associative unital ring $R$ satisfies the **$2$-nil-sum property** (`Papers.arxiv_2101_05449.HasTwoNilSum R`) if every element $a \in R$ that is not a central unit ($a \notin Z(R) \cap R^\times$) can be written as a sum of two nilpotent elements (`Papers.arxiv_2101_05449.IsTwoNilgoodElem a`).
 
-- **Scope**: Every formalizable definition, lemma, proposition, theorem, example, remark, and corollary of `arXiv:2101.05449v1` is formalized inside `namespace Papers.arxiv_2101_05449` and proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with **zero** `sorry`s, **zero** imported `megatheorem`s, and **zero** open-conjecture hypotheses. All external theorems invoked by the paper's proofs — Ferrero–Puczyłowski–Sidki's idempotent decomposition theorem, Salwa's $(2, 3, 5)$ nilpotent-sum obstruction in characteristic zero, Fillmore and Breaz–Călugăreanu's zero-diagonal / `2`-nilgood similarity theorem over fields, Goodearl's simplicity of directed matrix colimits, Goldie's Second Theorem, the Hart–Koh theorem on simple rings with uniform right ideals, and Beidar's Artinianity theorem for simple semipotent rings of bounded nilpotency index — are proved under standard Lean axioms (building on `PaperLib.RingTheory.OreLocalization.SemiprimeGoldie`, `PaperLib.RingTheory.SimpleRing.{Centroid,Corner}`, and `PaperLib.RingTheory.Semilocal.{Basic,Semipotent,UniformSimple}`).
+- **Scope**: Every formalizable definition, lemma, proposition, theorem, example, remark, and corollary of `arXiv:2101.05449v3` is formalized inside `namespace Papers.arxiv_2101_05449` and proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with **zero** `sorry`s, **zero** imported `megatheorem`s, and **zero** open-conjecture hypotheses. All external theorems invoked by the paper's proofs — Ferrero–Puczyłowski–Sidki's idempotent decomposition theorem, Salwa's $(2, 3, 5)$ nilpotent-sum obstruction in characteristic zero, Fillmore and Breaz–Călugăreanu's zero-diagonal / `2`-nilgood similarity theorem over fields, Goodearl's simplicity of directed matrix colimits, Goldie's Second Theorem, the Hart–Koh theorem on simple rings with uniform right ideals, and Beidar's Artinianity theorem for simple semipotent rings of bounded nilpotency index — are proved under standard Lean axioms (building on `PaperLib.RingTheory.OreLocalization.SemiprimeGoldie`, `PaperLib.RingTheory.SimpleRing.{Centroid,Corner}`, and `PaperLib.RingTheory.Semilocal.{Basic,Semipotent,UniformSimple}`).
 - **Formalization conventions**: Standard nonzero-ring and positive-dimension assumptions (`[Nontrivial R]` when characterizing local rings, simple rings, or fields, and `[NeZero n]` for $n \times n$ matrix rings with $n \ge 1$) are stated explicitly via Lean typeclasses. Section 2 closes with an open question (`main.tex:200`, whether every ring of type $(p, q)$ with $p \in \mathbb{N}$ and $q \in \mathbb{N} \cup \{\infty\}$ is commutative), which is not claimed as a theorem.
 - **Formalization notes**: `None.` (see `## Formalization Notes`).
 

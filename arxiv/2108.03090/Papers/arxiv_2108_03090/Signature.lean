@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Wiebke Bartolomaeus, Youness Boutaib,
    Sandra Nestler, Holger Rauhut, "Path classification by stochastic linear recurrent neural
-   networks", arXiv:2108.03090 (v1), https://arxiv.org/abs/2108.03090, DOI:
+   networks", arXiv:2108.03090 (v2), https://arxiv.org/abs/2108.03090, DOI:
    https://doi.org/10.1186/s13662-022-03686-9. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 # Asymptotic Scaling Limits, Partial Signatures, and Truncated ERM Approximation
 
 Formalization of Sections 4.2 and 4.3 of Bartolomaeus, Boutaib, Nestler, and Rauhut,
-*Path classification by stochastic linear recurrent neural networks* (`arXiv:2108.03090v1`):
+*Path classification by stochastic linear recurrent neural networks* (`arXiv:2108.03090v2`):
 asymptotic scaling and bias-shift limits (`Section 4.2`), partial signatures `Ŝ(x)_k`, iterated
 time-integrals (`Remark 4.3`), information retained by linear RNNs
 (`Theorem 4.4`), faithfulness (`Theorem 4.5`), factorial tail decay
@@ -51,7 +51,7 @@ time-integrals (`Remark 4.3`), information retained by linear RNNs
 
 * `arXiv:2108.03090`
   `Path-classification-by-stochastic-linear-recurrent-neural-networks.tex`
-  (`arXiv:2108.03090v1`), Sections 4.2 and 4.3 (`Remark 4.3`, `Theorem 4.4`,
+  (`arXiv:2108.03090v2`), Sections 4.2 and 4.3 (`Remark 4.3`, `Theorem 4.4`,
   `Theorem 4.5`, `Lemma 4.7`, `Theorem 4.8`).
 
 ## Formalization notes

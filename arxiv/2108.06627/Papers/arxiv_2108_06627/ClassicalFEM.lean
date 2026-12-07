@@ -1,9 +1,9 @@
 module
 
 public import Papers.arxiv_2108_06627.Interpolation
-public import Papers.arxiv_2108_06627.IntervalBridges
 public import Papers.arxiv_2108_06627.SturmLiouville
 
+import Papers.arxiv_2108_06627.IntervalBridges
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
@@ -14,7 +14,7 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Bilinear.Holder
 /-!
 # Global `P¹` Dirichlet Finite Element Space `V_h ⊂ H¹₀(x_l, x_r)` and Classical Galerkin System
 
-Formalization of Section 2 (`\label{weak}`, lines 172–216) of Baiying Dong and Zhilin Li,
+Formalization of Section 2 (lines 172–216) of Baiying Dong and Zhilin Li,
 *A simple third order compact finite element method for 1D BVP*
 (`arXiv:2108.06627v1`, https://arxiv.org/abs/2108.06627):
 
@@ -38,7 +38,7 @@ Formalization of Section 2 (`\label{weak}`, lines 172–216) of Baiying Dong and
 ## Source correspondence
 
 * `Third_order_1D_FEM_v1.tex` (`arXiv:2108.06627v1`), Section 2
-  (`\label{weak}`, lines 172–216).
+  (Section 2, lines 172–216).
 
 ## Formalization notes
 
@@ -47,7 +47,7 @@ Formalization of Section 2 (`\label{weak}`, lines 172–216) of Baiying Dong and
   strict interval subdivisions `Order.IsStrictIntervalSubdivision mesh xl xr`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -81,7 +81,7 @@ theorem globalHatBasisDeriv_def {N : ℕ} (mesh : Fin (N + 2) → ℝ) (j : Fin 
           if j = k.castSucc then linearLagrangeShapeDeriv (mesh k.castSucc) (mesh k.succ) 0
           else if j = k.succ then linearLagrangeShapeDeriv (mesh k.castSucc) (mesh k.succ) 1
           else 0
-        else 0 :=
+        else 0 := by
   rfl
 
 /-- Open cells `(mesh k.castSucc, mesh k.succ)` of a strictly monotone subdivision are pairwise
@@ -146,7 +146,7 @@ theorem hasDerivAt_globalHatBasis_of_mem_cell {N : ℕ} {mesh : Fin (N + 2) → 
     (hx : x ∈ Ioo (mesh k.castSucc) (mesh k.succ)) :
     HasDerivAt (globalHatBasis mesh j) (globalHatBasisDeriv mesh j x) x := by
   rw [globalHatBasisDeriv_eq_of_mem_Ioo hmono j hx]
-  exact hasDerivAt_globalHatBasis_of_mem_Ioo hmono j hx
+  exact PaperLib.FiniteElement.hasDerivAt_hatBasis_of_mem_Ioo hmono j hx
 
 /-- Square-integrability `MemLp (globalHatBasisDeriv mesh j) 2 (volume.restrict (Ioo xl xr))`. -/
 theorem memLp_globalHatBasisDeriv {N : ℕ} (xl xr : ℝ) (mesh : Fin (N + 2) → ℝ)
@@ -231,7 +231,7 @@ def p1DirichletSubmodule {N : ℕ} {xl xr : ℝ} (hlr : xl < xr)
 /-- Definitional unfolding of `p1DirichletSubmodule`. -/
 theorem p1DirichletSubmodule_def {N : ℕ} {xl xr : ℝ} (hlr : xl < xr)
     {mesh : Fin (N + 2) → ℝ} (hmesh : Order.IsStrictIntervalSubdivision mesh xl xr) :
-    p1DirichletSubmodule hlr hmesh = Submodule.span ℝ (Set.range (hatBasisH10 hlr hmesh)) :=
+    p1DirichletSubmodule hlr hmesh = Submodule.span ℝ (Set.range (hatBasisH10 hlr hmesh)) := by
   rfl
 
 /-- Each interior hat function belongs to `p1DirichletSubmodule`. -/
@@ -282,7 +282,7 @@ theorem completeSpace_p1DirichletSubmodule {N : ℕ} {xl xr : ℝ} (hlr : xl < x
     Module.Finite.of_basis (p1DirichletBasis hlr hmesh)
   exact FiniteDimensional.completeSpace ℝ (p1DirichletSubmodule hlr hmesh)
 
-/-- Classical `P¹` Sturm–Liouville stiffness matrix `A_{ij} = a(φ_i, φ_j)` (`\label{weak}`). -/
+/-- Classical `P¹` Sturm–Liouville stiffness matrix `A_{ij} = a(φ_i, φ_j)` (Section 2, line 208). -/
 def p1StiffnessMatrixSL {N : ℕ} {xl xr : ℝ} (hlr : xl < xr)
     {mesh : Fin (N + 2) → ℝ} (hmesh : Order.IsStrictIntervalSubdivision mesh xl xr)
     {β q : ℝ → ℝ} (hβ : MemLp β ∞ (volume.restrict (Ioo xl xr)))
@@ -290,7 +290,7 @@ def p1StiffnessMatrixSL {N : ℕ} {xl xr : ℝ} (hlr : xl < xr)
   Matrix.of fun i j ↦
     sturmLiouvilleBilinH10 hβ hq (hatBasisH10 hlr hmesh i) (hatBasisH10 hlr hmesh j)
 
-/-- Classical `P¹` Sturm–Liouville load vector `F_i = L(φ_i)` (`\label{weak}`). -/
+/-- Classical `P¹` Sturm–Liouville load vector `F_i = L(φ_i)` (Section 2, line 208). -/
 def p1LoadVecSL {N : ℕ} {xl xr : ℝ} (hlr : xl < xr)
     {mesh : Fin (N + 2) → ℝ} (hmesh : Order.IsStrictIntervalSubdivision mesh xl xr)
     {f : ℝ → ℝ} (hf : MemLp f 2 (volume.restrict (Ioo xl xr))) : Fin N → ℝ :=
@@ -435,8 +435,9 @@ theorem p1StiffnessMatrixSL_eq_zero_of_far {N : ℕ} {xl xr : ℝ} (hlr : xl < x
         _ = 0 := by rw [hmul, mul_zero]
   rw [integral_congr_ae hae, MeasureTheory.integral_zero]
 
-/-- Classical `P¹` Galerkin finite element solution `u_h ∈ V_h ⊂ H¹₀(xl, xr)` (`\label{weak}`). -/
-def p1GalerkinSol {N : ℕ} {xl xr β₀ : ℝ} {β q f : ℝ → ℝ}
+/-- Classical `P¹` Galerkin finite element solution `u_h ∈ V_h ⊂ H¹₀(xl, xr)`
+(Section 2, lines 164–205). -/
+@[expose] def p1GalerkinSol {N : ℕ} {xl xr β₀ : ℝ} {β q f : ℝ → ℝ}
     (hlr : xl < xr) {mesh : Fin (N + 2) → ℝ}
     (hmesh : Order.IsStrictIntervalSubdivision mesh xl xr)
     (hβ : MemLp β ∞ (volume.restrict (Ioo xl xr)))
@@ -553,7 +554,7 @@ theorem nodalP1InterpH10_def {N : ℕ} {xl xr : ℝ} (hlr : xl < xr)
     {mesh : Fin (N + 2) → ℝ} (hmesh : Order.IsStrictIntervalSubdivision mesh xl xr)
     (w : ℝ → ℝ) :
     nodalP1InterpH10 hlr hmesh w =
-      ∑ j : Fin N, w (mesh j.succ.castSucc) • hatBasisH10 hlr hmesh j :=
+      ∑ j : Fin N, w (mesh j.succ.castSucc) • hatBasisH10 hlr hmesh j := by
   rfl
 
 /-- `nodalP1InterpH10` belongs to `p1DirichletSubmodule hlr hmesh`. -/
@@ -916,8 +917,17 @@ theorem norm_value_sub_nodalP1InterpH10_le {N : ℕ} {xl xr : ℝ} (hlr : xl < x
 
 /-- Canonical coercion of `Wkp volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2 1` into
 `W1p volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2`. -/
-def wkpOneToW1p {xl xr : ℝ} (u : Wkp volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2 1) :
+@[expose] def wkpOneToW1p {xl xr : ℝ} (u : Wkp volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2 1) :
     W1p volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2 := u
+
+theorem wkpOneToW1p_value_lowerOrder_one {xl xr : ℝ}
+    (W : Wkp volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2 2) :
+    W1p.value (wkpOneToW1p (Wkp.lowerOrder 1 W)) = Wkp.value 2 W := by
+  rw [wkpOneToW1p, ← Wkp.value_lowerOrder_one]
+
+theorem wkpOneToW1p_gradient_lowerOrder_one {xl xr : ℝ}
+    (W : Wkp volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2 2) :
+    W1p.gradient (wkpOneToW1p (Wkp.lowerOrder 1 W)) = W1p.gradient (Wkp.lowerOrder 1 W) := by rfl
 
 /-- Global `O(h)` `H¹` interpolation estimate for `nodalP1InterpH10` on `H²(xl, xr) ∩ H¹₀(xl, xr)`.
 -/

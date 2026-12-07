@@ -22,7 +22,7 @@ This module formalizes the Cameron--Martin space `C'_{a,b}[0, T]` of paths
 `Dw(t) = w'(t) / b'(t)` (`\eqref{eq:Dt}`), its inverse `D⁻¹`, the inner product
 `(w₁, w₂)_{C'_{a,b}}`, and the canonical drift and variance elements `a, b ∈ C'_{a,b}[0, T]`
 from Section 1 of Jae Gil Choi, *Cameron--Storvick theorem associated with Gaussian paths on
-function space* (`arXiv:2104.06542v1`).
+function space* (`arXiv:2104.06542v2`).
 
 All results are proved under standard Lean axioms.
 
@@ -43,7 +43,7 @@ All results are proved under standard Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2104.06542v1`), Section 1 (`\label{sec:intro}`,
+* `main.tex` (`arXiv:2104.06542v2`), Section 1 (`\label{sec:intro}`,
   lines 310--352, `\label{eq:Dt}`).
 -/
 

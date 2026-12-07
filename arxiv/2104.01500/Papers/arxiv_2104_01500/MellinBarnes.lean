@@ -35,7 +35,7 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Basic
 
 This module formalizes Section 1.1 and the Mellin–Barnes contour reduction in Section 3 of
 Nelson Faustino, *On Fundamental Solutions of Higher-Order Space-Fractional Dirac equations*
-(`arXiv:2104.01500v1`):
+(`arXiv:2104.01500v2`):
 
 * `fourierInversion_radial_eq_besselJ`, `levyKernel_eq_sphericalBessel`,
   `levyKernel_one_eq_cos_integral`: Bochner's radial Fourier–Bessel inversion on $\mathbb{R}^n$,

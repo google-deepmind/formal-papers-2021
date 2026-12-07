@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: C. Muriel, M. C. Nucci, "Generalized
    symmetries, first integrals, and exact solutions of chains of differential equations",
-   arXiv:2104.04800 (v1), https://arxiv.org/abs/2104.04800, DOI:
+   arXiv:2104.04800 (v2), https://arxiv.org/abs/2104.04800, DOI:
    https://doi.org/10.46298/ocnmp.7360. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -31,7 +31,7 @@ Formalizes compiling counterexamples on genuine paper carriers and the correspon
 repaired statements for the typographical and algebraic discrepancies documented under
 `## Formalization Notes` in `Papers/arxiv_2104_04800/README.md` for C. Muriel and M. C. Nucci,
 *Generalized symmetries, first integrals, and exact solutions of chains of differential equations*
-(`arXiv:2104.04800v1`):
+(`arXiv:2104.04800v2`):
 
 1. **Table 2 (rows `n = 3, 4`, `main.tex` lines 684, 688)**:
    Row `n = 3` prints leading denominator `t^3` instead of `2 t^3`, and row `n = 4` prints

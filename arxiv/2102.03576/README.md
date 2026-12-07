@@ -1,12 +1,10 @@
 # Formalization of `arXiv:2102.03576v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Cui Chen, Ya Wang, and Yu-Xia Liang, *On quasi-similarity of multiplication operator on the weighted Bergman space in the unit ball* (`arXiv:2102.03576v1`).
 
-**Important scope note**: All results are formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Every sound definition, Lemma 1(i)–(iii), the operator decomposition $M_{z^n} = \bigoplus_j M_{z^n}|_{\mathcal{A}_j}$, the basis-action formulas, and the sound one-sided bounded quasi-invertible intertwining operators $X_j$ and $Y = \bigoplus_j X_j$ are proved. However, the paper's main claim (**Theorem 1**, `similarity.tex:92-94`) is **mathematically false** under all standing hypotheses ($N \ge 2$, $\alpha > -1$, $n_i \ge 1$ for all $i$, and $n_{i_0} \ge 2$ for some $i_0$) and is formally **refuted** here rather than proved (see `## Refuted Key Results` below and [Formalization Notes](#formalization-notes)).
-
-## Refuted Key Results
-
-- **Theorem 1** (`similarity.tex:92-94`, `arXiv:2102.03576v1`): refuted under all standing hypotheses ($N \ge 2$, $\alpha > -1$, $\forall i, 1 \le n_i$, $\exists i, 2 \le n_i$) by `Papers.arxiv_2102_03576.not_quasiSimilar_mulMonomialOp_directSumMulZOp`, via the stronger obstruction `Papers.arxiv_2102_03576.no_denseRange_intertwiner_mulMonomialOp_to_directSumMulZOp` (no bounded operator $X$ with dense range satisfies $X M_{z^n} = (\bigoplus_1^{\prod n_i} M_z) X$). Non-vacuity of the standing hypotheses is witnessed by `Papers.arxiv_2102_03576.standing_hypotheses_nonvacuous` on the nontrivial weighted Bergman space `Complex.WeightedBallBergmanSpace 2 0` with $n = (2, 1)$, and the specific unbounded-operator step at `similarity.tex:246` ($Y_j e_{nk+j} = c_{kj}^{-1} e_k$) is refuted by `Papers.arxiv_2102_03576.not_exists_bounded_reverseIntertwiner`. See [Formalization Notes](#formalization-notes). Downstream dependents of refuted Theorem 1: None (Theorem 1 is the paper's sole theorem; there are no subsequent corollaries or theorems depending on it).
+**Important scope note**: All results are formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Every sound definition, Lemma 1(i)–(iii), the operator decomposition $M_{z^n} = \bigoplus_j M_{z^n}|_{\mathcal{A}_j}$, the basis-action formulas, and the sound one-sided bounded quasi-invertible intertwining operators $X_j$ and $Y = \bigoplus_j X_j$ are proved. However, the paper's main claim (**Theorem 1**, `similarity.tex:92-94`) is **mathematically false** under all standing hypotheses ($N \ge 2$, $\alpha > -1$, $n_i \ge 1$ for all $i$, and $n_{i_0} \ge 2$ for some $i_0$) and is formally **refuted** here rather than proved (see [Formalization Notes](#formalization-notes)).
 
 ## Sound Results Formalized
 
@@ -74,3 +72,4 @@ Under the standing hypotheses of `similarity.tex:87` ($N \ge 2$, $\alpha > -1$, 
 - `Papers.arxiv_2102_03576.no_denseRange_intertwiner_mulMonomialOp_to_directSumMulZOp`: nonexistence of any bounded dense-range operator $X$ with $X M_{z^n} = (\bigoplus_1^{\prod n_i} M_z) X$.
 - `Papers.arxiv_2102_03576.not_quasiSimilar_mulMonomialOp_directSumMulZOp`: disproof of Theorem 1 (`similarity.tex:92-94`) under all standing hypotheses ($N \ge 2$, $\alpha > -1$, $\forall i, 1 \le n_i$, $\exists i, 2 \le n_i$).
 - `Papers.arxiv_2102_03576.standing_hypotheses_nonvacuous`: non-vacuity witness instantiating all standing hypotheses on the nontrivial Hilbert space `Complex.WeightedBallBergmanSpace 2 0` with $n = (2, 1)$.
+- Downstream dependents of Theorem 1: None (Theorem 1 is the paper's sole theorem; there are no subsequent corollaries or theorems depending on it).

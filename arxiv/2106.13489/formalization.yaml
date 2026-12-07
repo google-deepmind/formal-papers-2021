@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2106.13489"
     source_category: "arxiv"
     arxiv: "2106.13489"
+    arxiv_version: "v3"
     submitted_date: "2021-06-25"
     doi: "10.4204/EPTCS.351.14"
     venue: "EPTCS 351, 2021, pp. 218-241"

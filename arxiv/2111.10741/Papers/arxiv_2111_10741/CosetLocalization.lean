@@ -243,7 +243,7 @@ theorem besovENorm_localizedDilatePiece_eq (fc : FundamentalChar K) (s : ℝ) (r
     (ϖ : Kˣ) (i : ℤ) (z : K) (j : ℤ) (u : DistributionSpace K) :
     besovENorm fc s r t (localizedDilatePiece ϖ i z j u) =
       besovENorm fc s r t (dilateDist ϖ j (cosetLocalize i z u)) := by
-  rw [localizedDilatePiece_def, dilateDist_translateDist_neg, besovENorm_translateDist]
+  rw [localizedDilatePiece_def, dilateDist_translateDist_neg, besovENorm_translateDist fc]
 
 end BesovTranslationEquiv
 

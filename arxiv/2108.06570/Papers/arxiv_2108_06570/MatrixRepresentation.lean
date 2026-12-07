@@ -83,7 +83,7 @@ matrices over $\mathbb{F}_d[x^{\pm 1}, y^{\pm 1}, z^{\pm 1}]$, proved under stan
 ## Source correspondence
 
 All references are to D. S. Passman, *On the Counterexamples to the Unit Conjecture for Group
-Rings*, `arXiv:2108.06570v1` (`main.tex`):
+Rings*, `arXiv:2108.06570v2` (`main.tex`):
 - Lines 68–79: `isRightCosetTransversal_promislowCosetRep`, `abelianLaurentRingEquiv`,
   `abelianLaurentAlgEquiv`, `promislowMatrixRingHom`, `promislowMatrixAlgHom`, and their
   injectivity and inverse-closedness.

@@ -22,7 +22,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 # Monomial Codes, Synthetic-Channel Partial Order, and Variable Stabilizers
 
 This module formalizes Section II of Geiselhart et al., *On the Automorphism Group of Polar
-Codes* (`arXiv:2101.09679v1`):
+Codes* (`arXiv:2101.09679v3`):
 
 * Binary index expansion `binToFin` / `finToBin` identifying codeword coordinates `Fin (2 ^ n)`
   with evaluation points `Fin n → ZMod 2`, generator-matrix row indices `rowIndex`, monomial

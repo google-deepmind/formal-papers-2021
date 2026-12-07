@@ -18,7 +18,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
-# Discrete–Continuous Residual `(573)`–`(595)` and Uniform `O(1/N)` $C^m$ Bounds
+# Discrete–Continuous Residual (lines 573–595) and Uniform `O(1/N)` $C^m$ Bounds
 
 Expresses the splitting consistency residual `discContResidual v σ hσ c N` between the continuous
 cell corrector $\chi_c$ (`continuousCellCorrector`) and the discrete one-step flow operator
@@ -27,7 +27,7 @@ cell corrector $\chi_c$ (`continuousCellCorrector`) and the discrete one-step fl
 `integral_stepDiffFun_deriv2_eq_two_kolmogorovOp`, and establishes spatial zero mean
 (`isMeanZeroSpace_discContResidual`), smoothness (`isSmoothSpaceTime_discContResidual`), and
 uniform-in-`(N, q)` $O(1/N)$ derivative bounds (`norm_iteratedFDeriv_discContResidual_lift_le`),
-supporting Section 4.3 (`sec:ConvergenceDiscreteProblem`, Theorem 4.2 `thm:disc-to-cont`) of
+supporting Section 4.3 (`sec:ConvergenceDiscreteProblem`, Theorem 4.6 `thm:disc-to-cont`) of
 `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`).
 
 ## Main declarations
@@ -41,11 +41,14 @@ supporting Section 4.3 (`sec:ConvergenceDiscreteProblem`, Theorem 4.2 `thm:disc-
 * `Papers.«arxiv-2106.00953».isSmoothSpaceTime_discContResidual`,
   `Papers.«arxiv-2106.00953».norm_iteratedFDeriv_discContResidual_lift_le`
 
-## Source correspondence & errata
+## Source correspondence
 
 * Compiled source `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`),
-  Section 4.3 (`sec:ConvergenceDiscreteProblem`), consistency bounds `(573)`–`(609)`.
-* Errata: None.
+  Section 4.3 (`sec:ConvergenceDiscreteProblem`), consistency bounds (lines 573–609).
+
+## Formalization notes
+
+None.
 -/
 
 public section

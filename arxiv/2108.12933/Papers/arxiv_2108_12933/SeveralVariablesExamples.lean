@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Khodr Shamseddine, "On the analyticity of
    WLUD^\infty functions of one variable and WLUD^\infty functions of several variables in a
-   complete non-Archimedean valued field", arXiv:2108.12933 (v1),
+   complete non-Archimedean valued field", arXiv:2108.12933 (v2),
    https://arxiv.org/abs/2108.12933. Original paper copyright (c) 2021 Khodr Shamseddine,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -28,7 +28,7 @@ any open set and constructs an explicit non-polynomial `WLUD^∞` multivariate r
 `F(x) = (1 - x₀ - x₁)⁻¹` on `{x : Fin 2 → 𝒩 | maxNorm x < 1 / 6}` under standard Lean axioms,
 following Section 3 of Khodr Shamseddine, *On the analyticity of $\mathrm{WLUD}^\infty$
 functions of one variable and $\mathrm{WLUD}^\infty$ functions of several variables in a complete
-non-Archimedean valued field*, `arXiv:2108.12933v1`.
+non-Archimedean valued field*, `arXiv:2108.12933v2`.
 
 ## Main declarations
 

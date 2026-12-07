@@ -22,7 +22,7 @@ import Papers.arxiv_2105_15196.LogisticModel
 Formalization of Subsection 4.2 ("The cubic differential equation", including Proposition 2 on
 power/Bernoulli ODEs) of Manh Tuan Hoang, *A novel second-order nonstandard finite difference
 method for solving one-dimensional autonomous dynamical systems*
-(`TuanHM_ver2.tex`, `arXiv:2105.15196v2`).
+(`TuanHM_ver2.tex`, `arXiv:2105.15196v3`).
 
 ## Main declarations
 
@@ -81,7 +81,7 @@ method for solving one-dimensional autonomous dynamical systems*
 
 ## Source discrepancies
 
-* In `arXiv:2105.15196v2` (`TuanHM_ver2.tex`, lines 581, 589, 597), in Subsection 4.2 for
+* In `arXiv:2105.15196v3` (`TuanHM_ver2.tex`, lines 581, 589, 597), in Subsection 4.2 for
   `y' = y(1 - y^2)`:
   - Line 581 prints `f^-(y) = y^2` instead of `-y^2` (`\in \mathcal{F}^-`); the explicit
     difference equation on line 585 uses `f^-(y) = -y^2`.
@@ -96,7 +96,7 @@ method for solving one-dimensional autonomous dynamical systems*
     `\partial_h^2 \varphi(0, y) = 1` (satisfied by Proposition `\ref{Proposition1}`'s
     `\varphi(h) = e^h - 1`), whereas `\varphi(h) = 1 - e^{-h}` in `\eqref{eq:21b}` has
     `\varphi''(0) = -1` and achieves only order `1` (`not_isOrderAccurateOn_two_cubicEqExpNeg`).
-* In `arXiv:2105.15196v2` (`TuanHM_ver2.tex`, line 608 and line 618) for Mickens' symmetric scheme
+* In `arXiv:2105.15196v3` (`TuanHM_ver2.tex`, line 608 and line 618) for Mickens' symmetric scheme
   `\eqref{eq:21}`–`\eqref{eq:22}`:
   - Line 608 prints `f^+(y) = (1/2)y + (y)^3` instead of `(1/2)y + (1/2)y^3` (as used on line 612).
   - Line 618 states that `\varphi(h) = (1 - e^{-2h})/2` satisfies Theorem `\ref{Maintheorem}` and
@@ -106,7 +106,7 @@ method for solving one-dimensional autonomous dynamical systems*
     denominator with `\varphi'(0) = 1`, `\varphi''(0) = 0`, and `0 < \varphi(h) < 1/2` for `h > 0`,
     such as `\varphi(h) = h / (1 + 4h^2)`, simultaneously satisfies positivity, elementary
     stability, and second-order accuracy (`mickensCubicRational_pos_elementaryStable_secondOrder`).
-* In `arXiv:2105.15196v2` (`TuanHM_ver2.tex`, line 629, Eq. `\eqref{eq:23a}`), for `y' = ay - by^m`
+* In `arXiv:2105.15196v3` (`TuanHM_ver2.tex`, line 629, Eq. `\eqref{eq:23a}`), for `y' = ay - by^m`
   (`a, b > 0`, `m \ge 2`), `f^-(y) = -by^{m-1}` and `\beta = m/2` give
   `f'(y) - 2\beta f^-(y) = a`, so Proposition `\ref{Proposition1}` yields
   `\varphi(h) = (e^{ah} - 1)/a`, whereas the printed `\varphi(h) = (1 - e^{-ah})/a` satisfies

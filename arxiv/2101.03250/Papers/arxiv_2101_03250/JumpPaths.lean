@@ -40,15 +40,15 @@ horizon-capped jump epochs `jumpEpochTrunc`, and epoch-telescoping identities.
 ## Source correspondence
 
 * `On_Wong_Zakai_approximations_for_MMSDE.tex`
-  (`arXiv:2101.03250v1`): Sections 1, 2 (`\label{th:itoRS1}`, `\eqref{eq:RSitoaux1}`),
-  3.1, 3.2, 4.1, and 4.2 (`\eqref{eqn:jumpscounter}`).
+  (`arXiv:2101.03250v2`): Sections 1, 2 (Theorem 2.3, Eq. (2.2)),
+  3.1, 3.2, 4.1, and 4.2 (Eq. (4.7)).
 
 ## Formalization notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2101_03250
 
@@ -61,11 +61,11 @@ section JumpPaths
 
 /-- A path `J : ℝ≥0 → E` is a piecewise-constant càdlàg jump path if it is locally constant from
 the right at every `t ≥ 0` and locally constant from the left at every `t > 0`. -/
-def IsCadlagJumpPath {E : Type*} (J : ℝ≥0 → E) : Prop :=
+@[expose] def IsCadlagJumpPath {E : Type*} (J : ℝ≥0 → E) : Prop :=
   (∀ t : ℝ≥0, ∃ δ : ℝ≥0, 0 < δ ∧ ∀ s : ℝ≥0, t ≤ s → s < t + δ → J s = J t) ∧
     (∀ t : ℝ≥0, 0 < t → ∃ δ : ℝ≥0, 0 < δ ∧ ∃ e : E, ∀ s : ℝ≥0, s < t → t < s + δ → J s = e)
 
-@[simp, grind =]
+@[grind =]
 theorem isCadlagJumpPath_iff {E : Type*} (J : ℝ≥0 → E) :
     IsCadlagJumpPath J ↔
       (∀ t : ℝ≥0, ∃ δ : ℝ≥0, 0 < δ ∧ ∀ s : ℝ≥0, t ≤ s → s < t + δ → J s = J t) ∧
@@ -116,7 +116,7 @@ theorem jumpLeftLimit_def {E : Type*} (J : ℝ≥0 → E) (t : ℝ≥0) :
     jumpLeftLimit J t =
       @ite E (t = 0) (Classical.propDecidable _) (J 0)
         (@dite E (∃ e : E, ∃ δ : ℝ≥0, 0 < δ ∧ ∀ s : ℝ≥0, s < t → t < s + δ → J s = e)
-          (Classical.propDecidable _) (fun h ↦ h.choose) (fun _ ↦ J t)) := rfl
+          (Classical.propDecidable _) (fun h ↦ h.choose) (fun _ ↦ J t)) := by rfl
 
 @[simp, grind =]
 theorem jumpLeftLimit_zero {E : Type*} (J : ℝ≥0 → E) : jumpLeftLimit J 0 = J 0 := by
@@ -161,13 +161,13 @@ theorem jumpLeftLimit_eq_self_of_const_on_Ioo {E : Type*} {J : ℝ≥0 → E} {a
   jumpLeftLimit_eq_of_const_on_Ioo hat h
 
 /-- Set `{s ∈ (0, T] | J_{s-} ≠ J_s}` of jump times of `J` on `(0, T]`. -/
-def jumpTimesSet {E : Type*} (J : ℝ≥0 → E) (T : ℝ≥0) : Set ℝ≥0 :=
+@[expose] def jumpTimesSet {E : Type*} (J : ℝ≥0 → E) (T : ℝ≥0) : Set ℝ≥0 :=
   {s | 0 < s ∧ s ≤ T ∧ jumpLeftLimit J s ≠ J s}
 
 theorem jumpTimesSet_def {E : Type*} (J : ℝ≥0 → E) (T : ℝ≥0) :
-    jumpTimesSet J T = {s | 0 < s ∧ s ≤ T ∧ jumpLeftLimit J s ≠ J s} := rfl
+    jumpTimesSet J T = {s | 0 < s ∧ s ≤ T ∧ jumpLeftLimit J s ≠ J s} := by rfl
 
-@[simp, grind =]
+@[grind =]
 theorem mem_jumpTimesSet_iff {E : Type*} {J : ℝ≥0 → E} {T s : ℝ≥0} :
     s ∈ jumpTimesSet J T ↔ 0 < s ∧ s ≤ T ∧ jumpLeftLimit J s ≠ J s := Iff.rfl
 
@@ -210,7 +210,7 @@ noncomputable def jumpTimesFinset {E : Type*} (J : ℝ≥0 → E) (T : ℝ≥0) 
 theorem jumpTimesFinset_def {E : Type*} (J : ℝ≥0 → E) (T : ℝ≥0) :
     jumpTimesFinset J T =
       @dite (Finset ℝ≥0) (jumpTimesSet J T).Finite (Classical.propDecidable _)
-        (fun h ↦ h.toFinset) (fun _ ↦ ∅) := rfl
+        (fun h ↦ h.toFinset) (fun _ ↦ ∅) := by rfl
 
 theorem mem_jumpTimesFinset_iff {E : Type*} {J : ℝ≥0 → E} (hJ : IsCadlagJumpPath J)
     {T s : ℝ≥0} : s ∈ jumpTimesFinset J T ↔ s ∈ jumpTimesSet J T := by
@@ -222,25 +222,28 @@ noncomputable def jumpCount {E : Type*} (J : ℝ≥0 → E) (T : ℝ≥0) : ℕ 
   (jumpTimesFinset J T).card
 
 theorem jumpCount_def {E : Type*} (J : ℝ≥0 → E) (T : ℝ≥0) :
-    jumpCount J T = (jumpTimesFinset J T).card := rfl
+    jumpCount J T = (jumpTimesFinset J T).card := by rfl
 
 @[simp, grind =]
 theorem card_jumpTimesFinset {E : Type*} (J : ℝ≥0 → E) (T : ℝ≥0) :
-    (jumpTimesFinset J T).card = jumpCount J T := rfl
+    (jumpTimesFinset J T).card = jumpCount J T := by rfl
 
 /-- Ordered jump epochs `0 = t_0 < t_1 < ⋯ < t_{N_T} ≤ T` of `J` on `(0, T]`. -/
 noncomputable def jumpEpoch {E : Type*} (J : ℝ≥0 → E) (T : ℝ≥0) :
     Fin (jumpCount J T + 1) → ℝ≥0 :=
-  Fin.cases 0 (fun k ↦ (jumpTimesFinset J T).orderEmbOfFin rfl k)
+  Fin.cases 0 (fun k ↦ (jumpTimesFinset J T).orderEmbOfFin (card_jumpTimesFinset J T) k)
 
 theorem jumpEpoch_def {E : Type*} (J : ℝ≥0 → E) (T : ℝ≥0) :
-    jumpEpoch J T = Fin.cases 0 (fun k ↦ (jumpTimesFinset J T).orderEmbOfFin rfl k) := rfl
+    jumpEpoch J T =
+      Fin.cases 0 (fun k ↦ (jumpTimesFinset J T).orderEmbOfFin (card_jumpTimesFinset J T) k) := by
+  rfl
 
 @[simp, grind =]
-theorem jumpEpoch_zero {E : Type*} (J : ℝ≥0 → E) (T : ℝ≥0) : jumpEpoch J T 0 = 0 := rfl
+theorem jumpEpoch_zero {E : Type*} (J : ℝ≥0 → E) (T : ℝ≥0) : jumpEpoch J T 0 = 0 := by rfl
 
 theorem jumpEpoch_succ {E : Type*} (J : ℝ≥0 → E) (T : ℝ≥0) (k : Fin (jumpCount J T)) :
-    jumpEpoch J T k.succ = (jumpTimesFinset J T).orderEmbOfFin rfl k := rfl
+    jumpEpoch J T k.succ =
+      (jumpTimesFinset J T).orderEmbOfFin (card_jumpTimesFinset J T) k := by rfl
 
 theorem jumpEpoch_succ_mem {E : Type*} {J : ℝ≥0 → E} (hJ : IsCadlagJumpPath J) {T : ℝ≥0}
     (k : Fin (jumpCount J T)) : jumpEpoch J T k.succ ∈ jumpTimesSet J T :=
@@ -403,7 +406,7 @@ noncomputable def supNormOn (T : ℝ≥0) (U : ℝ≥0 → ℝ) : ℝ :=
   sSup ((fun t : ℝ≥0 ↦ |U t|) '' Icc 0 T)
 
 theorem supNormOn_def (T : ℝ≥0) (U : ℝ≥0 → ℝ) :
-    supNormOn T U = sSup ((fun t : ℝ≥0 ↦ |U t|) '' Icc 0 T) := rfl
+    supNormOn T U = sSup ((fun t : ℝ≥0 ↦ |U t|) '' Icc 0 T) := by rfl
 
 theorem supNormOn_nonneg (T : ℝ≥0) (U : ℝ≥0 → ℝ) : 0 ≤ supNormOn T U :=
   Real.sSup_nonneg fun _ ⟨t, _, ht⟩ ↦ ht ▸ abs_nonneg (U t)
@@ -428,28 +431,21 @@ theorem supNormOn_le {T : ℝ≥0} {U : ℝ≥0 → ℝ} {C : ℝ}
     (h : ∀ t : ℝ≥0, t ≤ T → |U t| ≤ C) : supNormOn T U ≤ C :=
   csSup_le ⟨|U 0|, 0, ⟨le_rfl, zero_le⟩, rfl⟩ fun _ ⟨t, ht, hEq⟩ ↦ hEq ▸ h t ht.2
 
-theorem supNormOn_const_mul (T : ℝ≥0) (c : ℝ) (U : ℝ≥0 → ℝ) :
+theorem supNormOn_const_mul (T : ℝ≥0) (c : ℝ) (U : ℝ≥0 → ℝ)
+    (hU : BddAbove ((fun t : ℝ≥0 ↦ |U t|) '' Icc 0 T)) :
     supNormOn T (fun t ↦ c * U t) = |c| * supNormOn T U := by
   by_cases hc : c = 0
   · subst hc; simpa using le_antisymm (supNormOn_le fun _ _ ↦ by simp) (supNormOn_nonneg T _)
   · have hc_pos : 0 < |c| := abs_pos.mpr hc
-    by_cases hbdd : BddAbove ((fun t : ℝ≥0 ↦ |U t|) '' Icc 0 T)
-    · have hcbdd : BddAbove ((fun t : ℝ≥0 ↦ |c * U t|) '' Icc 0 T) :=
-        ⟨|c| * hbdd.some, by rintro _ ⟨t, ht, rfl⟩; simpa only [abs_mul] using
-          mul_le_mul_of_nonneg_left (hbdd.some_mem ⟨t, ht, rfl⟩) hc_pos.le⟩
-      refine le_antisymm (supNormOn_le fun t ht ↦ ?_) ((le_div_iff₀' hc_pos).mp (supNormOn_le
-        fun t ht ↦ (le_div_iff₀' hc_pos).mpr ?_))
-      · simpa only [abs_mul] using mul_le_mul_of_nonneg_left (abs_le_supNormOn hbdd ht) hc_pos.le
-      · have h1 : |c * U t| ≤ supNormOn T fun s ↦ c * U s :=
-          le_csSup hcbdd ⟨t, ⟨zero_le, ht⟩, rfl⟩
-        simpa only [abs_mul] using h1
-    · have hnot : ¬ BddAbove ((fun t : ℝ≥0 ↦ |c * U t|) '' Icc 0 T) := by
-        rintro ⟨B, hB⟩
-        refine hbdd ⟨B / |c|, ?_⟩
-        rintro _ ⟨t, ht, rfl⟩
-        exact (le_div_iff₀' hc_pos).mpr (by simpa only [abs_mul] using hB ⟨t, ht, rfl⟩)
-      rw [supNormOn_def, supNormOn_def, Real.sSup_of_not_bddAbove hbdd,
-        Real.sSup_of_not_bddAbove hnot, mul_zero]
+    have hcbdd : BddAbove ((fun t : ℝ≥0 ↦ |c * U t|) '' Icc 0 T) :=
+      ⟨|c| * hU.some, by rintro _ ⟨t, ht, rfl⟩; simpa only [abs_mul] using
+        mul_le_mul_of_nonneg_left (hU.some_mem ⟨t, ht, rfl⟩) hc_pos.le⟩
+    refine le_antisymm (supNormOn_le fun t ht ↦ ?_) ((le_div_iff₀' hc_pos).mp (supNormOn_le
+      fun t ht ↦ (le_div_iff₀' hc_pos).mpr ?_))
+    · simpa only [abs_mul] using mul_le_mul_of_nonneg_left (abs_le_supNormOn hU ht) hc_pos.le
+    · have h1 : |c * U t| ≤ supNormOn T fun s ↦ c * U s :=
+        le_csSup hcbdd ⟨t, ⟨zero_le, ht⟩, rfl⟩
+      simpa only [abs_mul] using h1
 
 @[simp]
 theorem supNormOn_neg (T : ℝ≥0) (U : ℝ≥0 → ℝ) :
@@ -551,7 +547,7 @@ theorem dyadicJumpCount_def {E : Type*} (J : ℝ≥0 → E) (t : ℝ≥0) (n : �
       (@Finset.filter (Fin (2 ^ n))
         (fun i : Fin (2 ^ n) ↦
           J ((i : ℝ≥0) * t / 2 ^ n) ≠ J (((i : ℕ) + 1 : ℝ≥0) * t / 2 ^ n))
-        (fun _ ↦ Classical.propDecidable _) Finset.univ).card := rfl
+        (fun _ ↦ Classical.propDecidable _) Finset.univ).card := by rfl
 
 private noncomputable def dyadicLeft (t : ℝ≥0) (n : ℕ) (i : Fin (2 ^ n)) : ℝ≥0 :=
   (i : ℝ≥0) * t / 2 ^ n
@@ -764,7 +760,7 @@ theorem jumpEpochTrunc_def {Ω E : Type*} (J : ℝ≥0 → Ω → E) (T : ℝ≥
     jumpEpochTrunc J T k ω =
       if h : k ≤ jumpCount (fun s ↦ J s ω) T then
         (jumpEpoch (fun s ↦ J s ω) T ⟨k, Nat.lt_succ_of_le h⟩ : WithTop ℝ≥0)
-      else (T : WithTop ℝ≥0) := rfl
+      else (T : WithTop ℝ≥0) := by rfl
 
 @[simp, grind =]
 theorem jumpEpochTrunc_zero {Ω E : Type*} (J : ℝ≥0 → Ω → E) (T : ℝ≥0) (ω : Ω) :

@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Rahul Ghosh,
 "Position-dependent mass Dirac equation and local Fermi velocity",
-arXiv:2107.01668 (v1), https://arxiv.org/abs/2107.01668,
+arXiv:2107.01668 (v2), https://arxiv.org/abs/2107.01668,
 DOI: https://doi.org/10.1088/1751-8121/ac3ce0.
 Original paper copyright (c) 2021 Rahul Ghosh, licensed under Creative Commons
 Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/),
@@ -20,7 +20,7 @@ public import Papers.arxiv_2107_01668.FreeAndOscillator
 # Non-Polynomial Rational Partner Potentials: CPRS Oscillator and Double-Well Partner
 
 This module formalizes Section 6 of Rahul Ghosh, *Position-dependent mass Dirac equation and
-local Fermi velocity* (`arXiv:2107.01668v1`, `main.tex`,
+local Fermi velocity* (`arXiv:2107.01668v2`, `main.tex`,
 lines 326–380):
 
 1. Effective partner potentials $V_{\mathrm{eff}}^\pm(x) = W^2 \pm v_f W' - \frac{1}{4}(v_f')^2 -

@@ -23,7 +23,7 @@ import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 This module completes the moving-plane analysis of Section 2 (`Lemma 2.2` `\label{lem2}` and
 `Lemma 2.3` `\label{lem3}`) and the symmetry-to-critical-exponent / 1D-ODE reductions of Section 3
 (lines 674–699) of Yating Niu, *Liouville type theorem of integral equation with anisotropic
-structure* (`arXiv:2107.03902v1`), under standard Lean axioms.
+structure* (`arXiv:2107.03902v2`), under standard Lean axioms.
 -/
 
 public section
@@ -828,7 +828,7 @@ Under the assumptions of Theorem 1.1 (`\label{thm0}`), there exists $\lambda_0 >
 all $\lambda \ge \lambda_0$, $v_\lambda(x) \ge v(x)$ for all $x \in \Sigma_\lambda$, where
 $v = \text{anisotropicKelvin } b\, u$.
 
-*Source correspondence*: Lemma 2.2 (`\label{lem2}`), lines 266–335 of `arXiv:2107.03902v1`. -/
+*Source correspondence*: Lemma 2.2 (`\label{lem2}`), lines 266–335 of `arXiv:2107.03902v2`. -/
 theorem lemma_2_2_moving_plane_start [NeZero n] (hn : 3 ≤ n) {b : ℝ} (hb : 0 < b)
     {f : ℝ → ℝ} (hf : IsAdmissibleNonlinearity n b f)
     {u : EuclideanSpace ℝ (Fin n) → ℝ} (hu : IsPositiveIntegralSolution b f u) :

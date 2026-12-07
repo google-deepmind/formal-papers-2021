@@ -1,5 +1,7 @@
 # 3D Orientation Estimation with Multiple 5G mmWave Base Stations (`arXiv:2101.01639v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical system model, Fisher information analysis, Orientation Error Bound (OEB), and $\mathrm{SO}(3)$ manifold optimization theory in:
 
 > Mohammad A. Nazari, Gonzalo Seco-Granados, Pontus Johannisson, Henk Wymeersch, *3D Orientation Estimation with Multiple 5G mmWave Base Stations*, `arXiv:2101.01639v1` (2021).

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: M. Bruna, M. Burger, A. Esposito, S. M.
    Schulz, "Phase Separation in Systems of Interacting Active Brownian Particles",
-   arXiv:2110.07054 (v1), https://arxiv.org/abs/2110.07054. Original paper copyright (c) 2021
+   arXiv:2110.07054 (v4), https://arxiv.org/abs/2110.07054. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -26,7 +26,7 @@ Formalizes Lemma 3.3, Lemma 3.5, the operator splitting
 `\eqref{eig_reduced}`, the dispersion relation `\eqref{Lambda_def}` for general `(m, n)` Fourier
 modes, the critical Péclet dispersion curves `Pe_2(φ)`, `Pe_3(φ)`, `Pe_4(φ)`,
 and the smooth zero-mean positive-eigenvalue eigenmodes of `L_i^S` above `Pe_i(φ)` for Models 2–4
-(`arXiv:2110.07054v1`, Section 3.2, `p1_arxivF.tex`), verified under
+(`arXiv:2110.07054v4`, Section 3.2, `p1_arxivF.tex`), verified under
 standard Lean axioms. Errata: None.
 
 ## Main declarations

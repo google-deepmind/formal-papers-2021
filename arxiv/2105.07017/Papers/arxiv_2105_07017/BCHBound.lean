@@ -10,11 +10,13 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2105_07017.Defs
 public import PaperLib.RepresentationTheory.Lie.Lorentz.PrincipalLog
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Normed.Algebra.Logarithm
 public import TauCeti.Analysis.Normed.Algebra.Logarithm.Basic
 public import TauCeti.Analysis.Normed.Algebra.Logarithm.Inverse
+import Papers.arxiv_2105_07017.Defs
 import Mathlib.Analysis.Analytic.ChangeOrigin
 import Mathlib.Analysis.Analytic.Composition
 import Mathlib.Analysis.Analytic.Uniqueness

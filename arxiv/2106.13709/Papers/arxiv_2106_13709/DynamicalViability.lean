@@ -79,7 +79,7 @@ iterations, forward-Euler discretizations, and periodic orbits.
 
 Formalizes Section IV (lines 255–306) of Vladimir García-Morales,
 *A constructive theory of shape* (`shapetheory.tex`,
-`arXiv:2106.13709v1`):
+`arXiv:2106.13709v2`):
 
 * Section IV (lines 257–283, Eqs. (27), (29)–(31)): forward-Euler and discrete-map landmark
   invariance `eulerLandmarks_mem_of_mapsTo`, `openShape_eulerLandmarks_mem`,
@@ -104,7 +104,7 @@ Formalizes Section IV (lines 255–306) of Vladimir García-Morales,
 
 ## Formalization notes
 
-* **Theorem IV.2 (Section IV, lines 303–305, `arXiv:2106.13709v1`)**:
+* **Theorem IV.2 (Section IV, lines 303–305, `arXiv:2106.13709v2`)**:
   For a closed periodic orbit $\mathbf{y}(t) = \mathbf{y}(t + T)$ of period $T$ with $N$ sampled
   landmarks $\mathbf{r}_0, \dots, \mathbf{r}_{N-1}$ on the orbit, the compiled text states that
   $\mathbf{r}_\kappa(t)$ given directly by Eq. (15) is a closed curve with period $T$

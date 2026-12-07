@@ -1,10 +1,12 @@
-# On the anti-quasi-steady-state conditions of enzyme kinetics (`arXiv:2112.04098v1`)
+# On the anti-quasi-steady-state conditions of enzyme kinetics (`arXiv:2112.04098v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Formalization in Lean 4 of Justin Eilertsen, Santiago Schnell, and Sebastian Walcher, *On the anti-quasi-steady-state conditions of enzyme kinetics*, verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-The following discrepancies in `main.tex` (`arXiv:2112.04098v1`) were identified during formalization, verified via compiling counterexamples, and repaired in the formal development:
+The following discrepancies in `main.tex` (`arXiv:2112.04098v3`) were identified during formalization, verified via compiling counterexamples, and repaired in the formal development:
 
 1. **Calder--Siegel reduced differential equation (`main.tex`, Section 4, eq. (19))**:
    - **Printed statement**: The reduced substrate equation along $c = \sigma(s) = \frac{\alpha e_0 s}{e_0 + \alpha s}$ is printed as $\dot{s} -\frac{e_0 s}{e_0 + \alpha s} \cdot (k_1 e_0 + k_{-1} \alpha)$ (omitting the equality sign and writing $+ k_{-1}\alpha$ instead of $- k_{-1}\alpha$), and the preceding line writes $\sigma'(s) = \alpha$ instead of $\sigma'(0) = \alpha$.
@@ -43,14 +45,14 @@ The following discrepancies in `main.tex` (`arXiv:2112.04098v1`) were identified
 - **Title**: *On the anti-quasi-steady-state conditions of enzyme kinetics*
 - **Author(s)**: Justin Eilertsen, Santiago Schnell, Sebastian Walcher
 - **Copyright**: Copyright © 2021 Justin Eilertsen, Santiago Schnell, Sebastian Walcher (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.04098 (`arXiv:2112.04098v1`); DOI: https://doi.org/10.1016/j.mbs.2022.108870; Mathematical Biosciences, Volume 350, August 2022, 108870
+- **Source**: https://arxiv.org/abs/2112.04098 (`arXiv:2112.04098v3`); DOI: https://doi.org/10.1016/j.mbs.2022.108870; Mathematical Biosciences, Volume 350, August 2022, 108870
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-All mathematical definitions, lemmas, propositions, algebraic identities, differential-inequality envelopes, sharp appendix estimates, and parameter counterexamples in `main.tex` (`arXiv:2112.04098v1`) are proved unconditionally under standard Lean axioms inside `namespace Papers.arxiv_2112_04098`. Illustrative numerical trajectory plots (Figures 1–7) are represented by the exact analytical parameter inequalities and sample parameter points proved in the modules. Source statement discrepancies in `arXiv:2112.04098v1` are documented with counterexamples and adjusted formulations in `## Formalization Notes`.
+All mathematical definitions, lemmas, propositions, algebraic identities, differential-inequality envelopes, sharp appendix estimates, and parameter counterexamples in `main.tex` (`arXiv:2112.04098v3`) are proved unconditionally under standard Lean axioms inside `namespace Papers.arxiv_2112_04098`. Illustrative numerical trajectory plots (Figures 1–7) are represented by the exact analytical parameter inequalities and sample parameter points proved in the modules. Source statement discrepancies in `arXiv:2112.04098v3` are documented with counterexamples and adjusted formulations in `## Formalization Notes`.
 
 ## Module Map
 

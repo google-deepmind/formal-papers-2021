@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tiandong Wang, Panpan Zhang, "Directed
    Hybrid Random Networks Mixing Preferential Attachment with Uniform Attachment Mechanisms",
-   arXiv:2101.04611 (v1), https://arxiv.org/abs/2101.04611. Public domain dedication under CC0
+   arXiv:2101.04611 (v2), https://arxiv.org/abs/2101.04611. Public domain dedication under CC0
    1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -55,7 +55,7 @@ and Zhang) under standard Lean axioms.
 
 * Section 3.1 (comparison of $C_1, C_2$ with the pure preferential-attachment case $p = 1$) and
   Section 3.2 (conditional increment lower bound, Equations (6)–(7), and Theorem 2) in
-  `HRN-arxiv.tex` (`arXiv:2101.04611v1`).
+  `HRN-arxiv.tex` (`arXiv:2101.04611v2`).
 * Appendix B, deterministic-time submartingale $L^1$ bound and Doob martingale convergence.
 
 ## Source discrepancies

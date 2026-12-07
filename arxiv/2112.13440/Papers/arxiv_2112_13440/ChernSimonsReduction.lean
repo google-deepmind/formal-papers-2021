@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ege Coban, Ilmar Gahramanov, Dilara Kosva,
    "Variational symmetries of Lagrangian systems with higher-order derivatives",
-   arXiv:2112.13440 (v1), https://arxiv.org/abs/2112.13440, DOI:
+   arXiv:2112.13440 (v2), https://arxiv.org/abs/2112.13440, DOI:
    https://doi.org/10.1140/epjp/s13360-023-04241-5. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -48,7 +48,7 @@ witness (`varsym.tex:428–459`).
 
 ## Source correspondence & errata
 
-`varsym.tex` (`arXiv:2112.13440v1`, lines `428–459`): eqs.
+`varsym.tex` (`arXiv:2112.13440v2`, lines `428–459`): eqs.
 `(430)–(437)` (`I_1..I_8`), `(441)`, `(445)`, `(449)`, `(455)–(457)`. Erratum (`436`): printed
 `I_7` has `+m(-x + \dot{x} t)` instead of `+m(-y + \dot{y} t)` (`csIntegral7Lit_not_conserved`).
 -/

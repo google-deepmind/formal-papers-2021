@@ -137,7 +137,6 @@ theorem isProperPriorInfo_def (𝒮 : Set (Matrix (Fin d) (Fin d) ℝ))
     (A : Matrix (Fin d) (Fin d) ℝ) (x₀ : Fin d → ℝ) (T : ℝ) :
     IsProperPriorInfo 𝒮 A x₀ T = (∃! B, B ∈ 𝒮 ∩ unidentifiableClass A x₀ T) := by rfl
 
-@[simp, grind =]
 theorem isProperPriorInfo_iff {𝒮 : Set (Matrix (Fin d) (Fin d) ℝ)}
     {A : Matrix (Fin d) (Fin d) ℝ} {x₀ : Fin d → ℝ} {T : ℝ} :
     IsProperPriorInfo 𝒮 A x₀ T ↔ ∃! B, B ∈ 𝒮 ∩ unidentifiableClass A x₀ T := by rfl
@@ -273,7 +272,7 @@ theorem priorCoeffSlice_mulVec_vec {d L : ℕ} {A : Matrix (Fin d) (Fin d) ℝ}
     (M : Matrix (Fin d) (Fin d) ℝ) :
     priorCoeffSlice D x₀ S *ᵥ M.vec =
       S *ᵥ (D.Q * (zeroProjMatrix D x₀ * M * zeroProjMatrix D x₀) * D.Q⁻¹).vec := by
-  rw [priorCoeffSlice_def, ← mulVec_mulVec, Matrix.kronecker_mulVec_vec, transpose_transpose]
+  rw [priorCoeffSlice_def D x₀ S, ← mulVec_mulVec, Matrix.kronecker_mulVec_vec, transpose_transpose]
   simp only [Matrix.mul_assoc]
 
 /-- Roth's vectorization identity on the full unidentifiable tangent space:
@@ -283,7 +282,7 @@ theorem priorCoeffFull_mulVec_vec {d L : ℕ} {A : Matrix (Fin d) (Fin d) ℝ}
     (M : Matrix (Fin d) (Fin d) ℝ) :
     priorCoeffFull D x₀ S *ᵥ M.vec =
       S *ᵥ (D.Q * (M * zeroProjMatrix D x₀) * D.Q⁻¹).vec := by
-  rw [priorCoeffFull_def, ← mulVec_mulVec, Matrix.kronecker_mulVec_vec, transpose_transpose]
+  rw [priorCoeffFull_def D x₀ S, ← mulVec_mulVec, Matrix.kronecker_mulVec_vec, transpose_transpose]
   simp only [Matrix.mul_assoc]
 
 /-- Equivalence of the affine prior constraint on the `I₀ M I₀` slice with the linear system

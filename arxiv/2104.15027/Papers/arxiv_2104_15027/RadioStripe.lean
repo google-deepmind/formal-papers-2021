@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lorenzo Miretti, Emil Björnson, David
    Gesbert, "Team MMSE Precoding with Applications to Cell-free Massive MIMO", arXiv:2104.15027
-   (v1), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
+   (v2), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -27,7 +27,7 @@ import TauCeti.Analysis.Matrix.Sqrt
 /-!
 # Radio Stripe: Unidirectional Team MMSE Precoding
 
-Formalizes Section IV-B and Appendix A-E of `arXiv:2104.15027v1` under standard Lean axioms:
+Formalizes Section IV-B and Appendix A-E of `arXiv:2104.15027v2` under standard Lean axioms:
 the backward matrix recursion for unidirectional CSIT sharing (`th:teamMMSE_undirectional`,
 `ms.tex:313-353`) and the forward sequential matrix and symbol-state recursions (`rem:recursive`,
 `ms.tex:355-359`), noting the boundary index typo at `ms.tex:648` (`Π_{L-1} = 𝔼[P_{L-1}]` vs.
@@ -444,7 +444,7 @@ theorem unidirectionalVBar_def (μ : Measure Ω) (H_hat : Fin L → Ω → Matri
       1 - localMMSEProj H_hat Sigma P l ω * unidirectionalV μ H_hat Sigma P l ω := by rfl
 
 /-- Optimal unidirectional TMMSE precoder `t^\star_{l, k} = F_l V_l (∏_{i < l} V̄_i) e_k`
-(`ms.tex:316`, `\label{eq:teamMMSE_solution}`). -/
+(`ms.tex:316`, Eq. (21)). -/
 noncomputable def unidirectionalTMMSEPrecoder (μ : Measure Ω)
     (H_hat : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ) (Sigma : Fin L → Matrix (Fin N) (Fin N) ℂ)
     (P : ℝ) (k : Fin K) (l : Fin L) (ω : Ω) : EuclideanSpace ℂ (Fin N) :=
@@ -887,7 +887,7 @@ private lemma condExp_unidirectional_offDiag [MeasurableSpace Ω] {μ : Measure 
       (fun i ↦ ⟨BVBar i, hBVBar0 i, hBVBar i⟩) (l.1 + 1) j.1 j.2.le
   rw [hfac] at hce; rw [hrew]; exact hce
 
-/-- **Theorem 5** (`ms.tex:313-353`, `\label{th:teamMMSE_undirectional}`):
+/-- **Theorem 5** (`ms.tex:313-353`):
 Under unidirectional CSIT sharing `S_l = (Ĥ_0, …, Ĥ_l)`, `unidirectionalTMMSEPrecoder` is the
 almost-surely unique optimal team MMSE precoder (`unitWeights K`). -/
 theorem teamMMSE_unidirectional_isTeamOptimal [MeasurableSpace Ω] [StandardBorelSpace Ω]
@@ -1072,7 +1072,7 @@ theorem unidirectionalSymbolState_eq_matVec_stateMatrix (μ : Measure Ω)
           unidirectionalStateMatrix_succ μ H_hat Sigma P hl ω, ih, matVec_mul]
       · simp only [unidirectionalSymbolState, unidirectionalStateMatrix, hl, ↓reduceDIte]; exact ih
 
-/-- **Remark 2** (`ms.tex:355-359`, `\label{rem:recursive}`):
+/-- **Remark 2** (`ms.tex:355-359`):
 The transmitted signal under optimal unidirectional TMMSE precoding equals
 `x_l = F_l V_l s_l`, requiring only sequential forwarding of the `K`-dimensional vector `s_l`. -/
 theorem precodedSignal_unidirectional_eq_symbolState (μ : Measure Ω)

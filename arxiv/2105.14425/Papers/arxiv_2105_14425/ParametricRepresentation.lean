@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Erich Cavalcanti, "Feynman Amplitudes in Periodically Compactified Spaces -- Spin 0",
-arXiv:2105.14425 (v1), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
+arXiv:2105.14425 (v2), https://arxiv.org/abs/2105.14425, DOI: 10.1103/PhysRevD.104.085019.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -22,7 +22,7 @@ import Papers.arxiv_2105_14425.ProperTimeIntegrals
 # Schwinger Parametric Representation and Loop Mode Elimination
 
 Derivation of the compactified Schwinger parametric representation for scalar Feynman amplitudes on
-`ℝ^{D - d} × ∏_{α=1}^d S^1_{L_α}` (`arXiv:2105.14425v1`, Section 2), proved under standard Lean
+`ℝ^{D - d} × ∏_{α=1}^d S^1_{L_α}` (`arXiv:2105.14425v2`, Section 2), proved under standard Lean
 axioms:
 
 1. **Schwinger proper-time propagator identity**: `integrableOn_schwinger_propagator`,
@@ -47,7 +47,7 @@ axioms:
 
 ## Source correspondence
 
-`CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v1`),
+`CompactifiedParametricRepresentation.tex` (`arXiv:2105.14425v2`),
 Section 2 (``, lines 57–411):
 - Schwinger propagator representation (Eq. 87): `schwinger_propagator_integral`.
 - Internal momentum Gaussian integral (Eqs. 127–133): `integral_internal_momentum_gaussian`.

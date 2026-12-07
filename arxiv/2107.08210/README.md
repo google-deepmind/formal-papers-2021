@@ -1,5 +1,7 @@
 # On Some Properties of $\mathsf{Lie}$-Centroids of Leibniz Algebras
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical results in **José Manuel Casas, Xabier García-Martínez, and Natalia Pacheco-Rego**, *On some properties of $\mathsf{Lie}$-centroids of Leibniz algebras* (`arXiv:2107.08210v1`).
 
 ## Formalization Notes

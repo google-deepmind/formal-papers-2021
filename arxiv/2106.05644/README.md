@@ -1,5 +1,7 @@
 # Optimal Non-Convex Exact Recovery in Stochastic Block Model via Projected Power Method (`arXiv:2106.05644v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Peng Wang, Huikang Liu, Zirui Zhou, and Anthony Man-Cho So, *Optimal Non-Convex Exact Recovery in Stochastic Block Model via Projected Power Method* (`arXiv:2106.05644v1`).
 
 ## Formalization Notes

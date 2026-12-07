@@ -36,7 +36,7 @@ specializations) and verify joint non-vacuity on $\mathbb{N} \to \mathrm{Bool}$.
 
 ## Source correspondence
 
-- Specification file: `main.tex` (`arXiv:2109.07214v1`), Section 3
+- Specification file: `main.tex` (`arXiv:2109.07214v2`), Section 3
   (Theorem 3.4 and Corollary 3.5, lines 327–383).
 
 ## Formalization Notes

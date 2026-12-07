@@ -68,7 +68,7 @@ empirical score condition $P_n D^*_{\Phi_I}(P_n^*) = o_P(n^{-1/2})$ from the the
 $P_n D^*_{\Phi_I}(P_n^*) = o_P(n^{-1/2})$. See `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_05373
 

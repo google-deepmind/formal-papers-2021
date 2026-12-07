@@ -6,7 +6,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhenan Fan, Huang Fang, Michael P.
-   Friedlander, "Cardinality-constrained structured data-fitting problems", arXiv:2107.11373v1
+   Friedlander, "Cardinality-constrained structured data-fitting problems", arXiv:2107.11373v2
    (2021-07-23), https://arxiv.org/abs/2107.11373. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -42,7 +42,7 @@ of scaled rank-one and signed-entry matrix dictionaries.
 
 ## Source correspondence
 
-Read against `main.tex` (`arXiv:2107.11373v1`): Section 6.2,
+Read against `main.tex` (`arXiv:2107.11373v2`): Section 6.2,
 Example 11 (`\label{ex:mc}`, `\eqref{eq:lrmc}`, `\eqref{eq:mc}`, `main.tex:570-600`); Section 6.2,
 Example 12 (`\label{ex:partial-svd}`, `\eqref{eq:example_P}`, `\eqref{eq:example_D}`,
 `main.tex:606-638`); Section 7.3 (`\label{sec:rpca}`, `\eqref{eq:rpca}`, `main.tex:824-838`).

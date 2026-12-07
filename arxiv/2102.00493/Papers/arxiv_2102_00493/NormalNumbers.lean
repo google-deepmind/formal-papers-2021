@@ -7,7 +7,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Edmund Weitz, "Hausdorff's forgotten proof
-   that almost all numbers are normal", arXiv:2102.00493v2, https://arxiv.org/abs/2102.00493v2,
+   that almost all numbers are normal", arXiv:2102.00493v5, https://arxiv.org/abs/2102.00493v5,
    DOI: https://doi.org/10.1007/s00591-021-00303-w. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -25,7 +25,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 
 Formalization of the general definitions and lemmas of Section 3 ("Normal numbers") of Edmund
 Weitz, *Hausdorff's forgotten proof that almost all numbers are normal*
-(`main.tex`, `arXiv:2102.00493v2`), bridging Weitz's 1-based positional
+(`main.tex`, `arXiv:2102.00493v5`), bridging Weitz's 1-based positional
 notation, uniqueness conditions, finite-word counts, bounded-shift reduction, word-equidistribution
 lemma, and rational non-normality directly to `PaperLib.NumberTheory.NormalNumber`.
 

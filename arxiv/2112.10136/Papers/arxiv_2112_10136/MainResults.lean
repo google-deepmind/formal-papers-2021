@@ -19,11 +19,11 @@ import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Mathlib.Analysis.PSeries
 
 /-!
-# Sampled Gabor Phase Retrieval: Main Results (`arXiv:2112.10136v1`)
+# Sampled Gabor Phase Retrieval: Main Results (`arXiv:2112.10136v4`)
 
 Formalization of Section 3 (Theorem 3.1, `thm:mainthm`) of:
 - Matthias Wellershoff, *Injectivity of sampled Gabor phase retrieval in spaces with general
-  integrability conditions*, J. Math. Anal. Appl. 530 (2024), 127692, `arXiv:2112.10136v1`
+  integrability conditions*, J. Math. Anal. Appl. 530 (2024), 127692, `arXiv:2112.10136v4`
   (source distributed under CC BY 4.0).
 
 See `Papers.«arxiv-2112.10136».Basic` for Section 2 (`lem:frftandgabor`, `lem:acha_masterlockI`) and

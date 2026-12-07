@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 This module formalizes the concavity structure (Lemma 5, `lem:SINGLE_CONCAVE`, `pbca.tex:322-334`)
 and exact one-dimensional root analysis (`pbca.tex:190-202, 267-288`) of Bhadane, Wagner, and
 Acharya (2021), *Principal Bit Analysis: Autoencoding with Schur-Concave Loss*
-(`arXiv:2106.02796v1`):
+(`arXiv:2106.02796v2`):
 
 1. **Single-concave lemma (Lemma 5, `lem:SINGLE_CONCAVE`)**:
    for `α > 2`, `pbaRateTerm σSq_i α D = log (σSq_i / D - (α - 1))` is strictly concave on

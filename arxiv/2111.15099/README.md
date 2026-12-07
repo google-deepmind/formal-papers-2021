@@ -1,5 +1,7 @@
 # Trust the Critics: Generatorless and Multipurpose WGANs with Initial Convergence Guarantees
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, lemmas, propositions, and theorems from
 Tristan Milne, Étienne Bilocq, and Adrian Nachman, *Trust the Critics: Generatorless and
 Multipurpose WGANs with Initial Convergence Guarantees* (`arXiv:2111.15099v1`).

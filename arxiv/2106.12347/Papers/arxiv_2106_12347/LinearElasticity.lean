@@ -60,17 +60,16 @@ analytical intact vs. pinched-off dual-strut stress-drop benchmarks.
 
 ## Source correspondence
 
-`chapters/linearelasticity.tex`, Section 5.1
-(`\label{sec:elasticity}`):
-- Eq. (41) (`\label{eq:strong_linear_elasticity}`): `LinearElasticity.IsStrongLinearElasticityOn`.
-- Eq. (42) (`\label{eq:effectivemodulus}`): `LinearElasticity.effectiveElasticModulus` and its
+`chapters/linearelasticity.tex`, Section 5.1:
+- Eq. (41): `LinearElasticity.IsStrongLinearElasticityOn`.
+- Eq. (42): `LinearElasticity.effectiveElasticModulus` and its
   scaling, nonnegativity, and disjoint-union additivity lemmas.
-- Eq. (43) (`\label{eq:linear_elasticiy}`): `LinearElasticity.elasticityGalerkinBilinCont`,
+- Eq. (43): `LinearElasticity.elasticityGalerkinBilinCont`,
   `LinearElasticity.elasticity_variational_consistency`,
   `LinearElasticity.elasticityGalerkin_conforming_wellPosed`,
   `LinearElasticity.elasticityGalerkin_lifted_conforming_eq`, and
   `LinearElasticity.elasticityGalerkin_unitSquare_wellPosed`.
-- Figures 12–13 (`\label{fig:linearelasticity}`, `\label{fig:youngsmodulus}`):
+- Figures 12–13:
   `LinearElasticity.isolatedTopPiece_zeroStress`,
   `LinearElasticity.isolatedBottomPiece_zeroStress`,
   `LinearElasticity.dualStrutIntact_benchmark`, and
@@ -80,7 +79,7 @@ analytical intact vs. pinched-off dual-strut stress-drop benchmarks.
 
 None.
 -/
-@[expose] public section
+public section
 noncomputable section
 namespace Papers.arxiv_2106_12347.LinearElasticity
 open ContinuousLinearMap Elasticity Filter InnerProductSpace Matrix MeasureTheory Metric
@@ -97,7 +96,7 @@ variable {d : ℕ}
 
 /-- Strong linear elasticity BVP on `Ω ⊆ ℝ^d`: `div(σ(u)) = 0` in `Ω`, `u = 0` on `Γ0`,
 `u = uBar • ν` on `ΓuBar`, frictionless roller conditions on `Γroll`, and `σ ν = 0` on `Γfree`. -/
-def IsStrongLinearElasticityOn (lam μ uBar : ℝ) (Ω Γ0 ΓuBar Γroll Γfree :
+@[expose] def IsStrongLinearElasticityOn (lam μ uBar : ℝ) (Ω Γ0 ΓuBar Γroll Γfree :
     Set (EuclideanSpace ℝ (Fin d))) (u : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)) :
     Prop := (∀ x ∈ Ω, divMatrix (hookeStressField lam μ u) x = 0) ∧ (∀ y ∈ Γ0, u y = 0) ∧
   (∀ y ∈ ΓuBar, u y = uBar • outerNormal volume ⊤ Ω y) ∧ (∀ y ∈ Γroll, ⟪u y, outerNormal volume ⊤ Ω
@@ -129,7 +128,7 @@ theorem isStrongLinearElasticityOn_iff (lam μ uBar : ℝ) (Ω Γ0 ΓuBar Γroll
     (outerNormal volume ⊤ Ω y) = 0) := Iff.rfl
 /-- Effective elastic modulus `Q = (L / uBar) * (1 / vImg) * ∫_Ω σ₂₂(u)(x) dV` (`(1 : Fin 2)`
 vertical `x₂`; callers enforce `0 < uBar`, `0 < vImg`). -/
-def effectiveElasticModulus (lam μ L uBar vImg : ℝ) (Ω : Set (EuclideanSpace ℝ (Fin 2)))
+@[expose] def effectiveElasticModulus (lam μ L uBar vImg : ℝ) (Ω : Set (EuclideanSpace ℝ (Fin 2)))
     (u : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) : ℝ :=
   (L / uBar) * (vImg⁻¹ * ∫ x in Ω, hookeStressField lam μ u x 1 1)
 /-- Definitional unfolding of `LinearElasticity.effectiveElasticModulus`. -/
@@ -232,7 +231,7 @@ section VariationalConsistency
 variable {d : ℕ}
 
 /-- Continuum Galerkin linear elasticity bilinear form `a(u, v) = ∫_Ω ⟪σ(u), ∇^s v⟫_F dV`. -/
-def elasticityGalerkinBilinCont (lam μ : ℝ) (Ω : Set (EuclideanSpace ℝ (Fin d)))
+@[expose] def elasticityGalerkinBilinCont (lam μ : ℝ) (Ω : Set (EuclideanSpace ℝ (Fin d)))
     (u v : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)) : ℝ :=
   ∫ x in Ω, ⟪hookeStressField lam μ u x, symmGrad v x⟫_ℝ
 /-- Definitional unfolding of `LinearElasticity.elasticityGalerkinBilinCont`. -/
@@ -550,12 +549,13 @@ theorem isBoundedLipschitzDomain_unitSquare :
   exact ⟨by have h := hmatch'.1; rwa [← himg stokesUnitSquare, hT_img] at h,
     by have h := hmatch'.2; rwa [← himg (frontier stokesUnitSquare), hT_fr] at h⟩
 /-- The unit square `StabilizedStokes.stokesUnitSquare` wrapped as an `Opens`. -/
-def unitSquareOpens : Opens (EuclideanSpace ℝ (Fin 2)) :=
+@[expose] def unitSquareOpens : Opens (EuclideanSpace ℝ (Fin 2)) :=
   ⟨stokesUnitSquare, by rw [stokesUnitSquare_def]; exact isOpen_interior⟩
 /-- Definitional unfolding of `LinearElasticity.unitSquareOpens`. -/
 theorem unitSquareOpens_def :
     (unitSquareOpens : Set (EuclideanSpace ℝ (Fin 2))) = stokesUnitSquare := rfl
 /-- The bottom clamping boundary `[0, 1] × {0}` of `stokesUnitSquare`. -/
+@[expose]
 def unitSquareBottomSide : Set (EuclideanSpace ℝ (Fin 2)) := {y | 0 ≤ y 0 ∧ y 0 ≤ 1 ∧ y 1 = 0}
 /-- Definitional unfolding of `LinearElasticity.unitSquareBottomSide`. -/
 theorem unitSquareBottomSide_def :
@@ -849,7 +849,7 @@ private lemma outerNormal_openBox_eq {a b y : EuclideanSpace ℝ (Fin 2)}
     simp only [conj_trivial, one_mul, sub_neg]; exact (mem_openBox_iff.mp hx i).2
   exact ⟨hlo 0, hhi 0, hlo 1, hhi 1⟩
 /-- Linear uniaxial extension displacement field `u(x) = (uBar * x₁ / L) e₁` on `ℝ²`. -/
-def uniaxialExtensionDisp (L uBar : ℝ) (x : EuclideanSpace ℝ (Fin 2)) :
+@[expose] def uniaxialExtensionDisp (L uBar : ℝ) (x : EuclideanSpace ℝ (Fin 2)) :
     EuclideanSpace ℝ (Fin 2) := (uBar * x 1 / L) • EuclideanSpace.single 1 1
 /-- Definitional unfolding of `LinearElasticity.uniaxialExtensionDisp`. -/
 theorem uniaxialExtensionDisp_def (L uBar : ℝ) (x : EuclideanSpace ℝ (Fin 2)) :
@@ -1029,32 +1029,35 @@ end UniaxialAndDisconnected
 /-! ### 5. Concrete Intact Dual-Strut vs Pinched-Off Anomaly Benchmark -/
 section DualStrutBenchmark
 /-- Intact left vertical strut `(0.1, 0.2) × (0, 1)`. -/
-def leftStrut : Set (EuclideanSpace ℝ (Fin 2)) := openBox !₂[1 / 10, 0] !₂[1 / 5, 1]
+@[expose] def leftStrut : Set (EuclideanSpace ℝ (Fin 2)) := openBox !₂[1 / 10, 0] !₂[1 / 5, 1]
 /-- Definitional unfolding of `LinearElasticity.leftStrut`. -/
 theorem leftStrut_def : leftStrut = openBox !₂[1 / 10, 0] !₂[1 / 5, 1] := rfl
 /-- Right vertical strut `(0.7, 0.9) × (0, 1)`. -/
-def rightStrut : Set (EuclideanSpace ℝ (Fin 2)) := openBox !₂[7 / 10, 0] !₂[9 / 10, 1]
+@[expose] def rightStrut : Set (EuclideanSpace ℝ (Fin 2)) := openBox !₂[7 / 10, 0] !₂[9 / 10, 1]
 /-- Definitional unfolding of `LinearElasticity.rightStrut`. -/
 theorem rightStrut_def : rightStrut = openBox !₂[7 / 10, 0] !₂[9 / 10, 1] := rfl
 /-- Pinched-off bottom-left strut piece `(0.1, 0.2) × (0, 0.4)`. -/
+@[expose]
 def leftBottomPiece : Set (EuclideanSpace ℝ (Fin 2)) := openBox !₂[1 / 10, 0] !₂[1 / 5, 2 / 5]
 /-- Definitional unfolding of `LinearElasticity.leftBottomPiece`. -/
 theorem leftBottomPiece_def : leftBottomPiece = openBox !₂[1 / 10, 0] !₂[1 / 5, 2 / 5] := rfl
 /-- Pinched-off top-left strut piece `(0.1, 0.2) × (0.6, 1)`. -/
+@[expose]
 def leftTopPiece : Set (EuclideanSpace ℝ (Fin 2)) := openBox !₂[1 / 10, 3 / 5] !₂[1 / 5, 1]
 /-- Definitional unfolding of `LinearElasticity.leftTopPiece`. -/
 theorem leftTopPiece_def : leftTopPiece = openBox !₂[1 / 10, 3 / 5] !₂[1 / 5, 1] := rfl
 /-- Intact dual-strut specimen `((0.1, 0.2) × (0, 1)) ∪ ((0.7, 0.9) × (0, 1))`. -/
-def dualStrutIntact : Set (EuclideanSpace ℝ (Fin 2)) := leftStrut ∪ rightStrut
+@[expose] def dualStrutIntact : Set (EuclideanSpace ℝ (Fin 2)) := leftStrut ∪ rightStrut
 /-- Definitional unfolding of `LinearElasticity.dualStrutIntact`. -/
 theorem dualStrutIntact_def : dualStrutIntact = leftStrut ∪ rightStrut := rfl
 /-- Pinched-off topological anomaly domain. -/
-def dualStrutAnomaly : Set (EuclideanSpace ℝ (Fin 2)) :=
+@[expose] def dualStrutAnomaly : Set (EuclideanSpace ℝ (Fin 2)) :=
   (leftBottomPiece ∪ leftTopPiece) ∪ rightStrut
 /-- Definitional unfolding of `LinearElasticity.dualStrutAnomaly`. -/
 theorem dualStrutAnomaly_def :
     dualStrutAnomaly = (leftBottomPiece ∪ leftTopPiece) ∪ rightStrut := rfl
 /-- Equilibrium piecewise displacement field on `dualStrutAnomaly`. -/
+@[expose]
 def dualStrutAnomalyDisp (uBar : ℝ) (x : EuclideanSpace ℝ (Fin 2)) : EuclideanSpace ℝ (Fin 2) :=
   if x 0 < 1 / 2 then (if 1 / 2 < x 1 then !₂[0, uBar] else 0) else uniaxialExtensionDisp 1 uBar x
 /-- Definitional unfolding of `LinearElasticity.dualStrutAnomalyDisp`. -/

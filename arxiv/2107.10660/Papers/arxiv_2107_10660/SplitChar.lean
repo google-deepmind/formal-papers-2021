@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hany Ibrahim, "Characterisations for split
    graphs and unbalanced split graphs" (source metadata: "Characterizations for split graphs and
-   unbalanced split graphs"), arXiv:2107.10660v1, https://arxiv.org/abs/2107.10660. Original paper
+   unbalanced split graphs"), arXiv:2107.10660v2, https://arxiv.org/abs/2107.10660. Original paper
    copyright (c) 2021 Hany Ibrahim, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (Section 5 of CC BY
    4.0; see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Papers.arxiv_2107_10660.Contraction
 
 Formalization of the $2K_2$ edge-contraction characterization, the Földes–Hammer forbidden
 induced-subgraph characterization, and the single-edge contraction characterization of split graphs
-from Hany Ibrahim's `arXiv:2107.10660v1`.
+from Hany Ibrahim's `arXiv:2107.10660v2`.
 
 ## Main declarations
 
@@ -45,29 +45,29 @@ from Hany Ibrahim's `arXiv:2107.10660v1`.
 
 ## Source correspondence
 
-- `\label{Claim1: 2K2 characterisation}` through `\label{Claim13: 2K2 characterisation}`:
+- Claims 8.1–8.13 in the proof of Lemma 8 (`splitGraphs.tex:284-354`):
   `claim1_2k2` through `claim13_2k2`.
-- `\label{2K2 characterisation}`: `twoK2_contraction_characterisation`.
-- `\label{Theorem: split graph hammer characterisation}`: `foldesHammer_characterisation`.
-- `\label{Split graph characterisation}`: `IsSplit.contractEdge`,
+- Lemma 8 (`splitGraphs.tex:276-358`): `twoK2_contraction_characterisation`.
+- Theorem 1 (`splitGraphs.tex:48-50`): `foldesHammer_characterisation`.
+- Theorem 9 (`splitGraphs.tex:376-390`): `IsSplit.contractEdge`,
   `isSplit_iff_forall_contractEdge_isSplit`.
 
 ## Formalization notes
 
-- In `\label{Claim8: 2K2 characterisation}`, when $N_C(u) \cap N_C(v) = \emptyset$, the proof only
-  checks a third vertex $w \notin C$ with $|N_C(w)| \in \{3, 4\}$, omitting $|N_C(w)| = 2$ (which
-  produces an induced $C_4$ if $N_C(w) \in \{N_C(u), N_C(v)\}$, an induced $C_5$ if
-  $|N_C(w) \cap N_C(u)| = 1$, or a $2K_2$-preserving contraction when $w$ has two adjacent neighbors
-  in $C$). Claims 8–13 also rely on the running context of Lemma 8 (connectedness, $u \neq v$,
-  non-adjacency of $u$ and $v$, and in Claims 8, 11, 12 that degree-$2$ vertices outside $C$ are
-  not adjacent to two adjacent vertices in $C$); `claim8_2k2` through `claim13_2k2` make these
-  local hypotheses explicit.
-- In `\label{Split graph characterisation}`, the backward implication cites
-  `\label{2K2 characterisation}` without addressing the $C_6$ case; contracting any edge of $C_6$
-  produces $C_5$ (`contractEdge_cycleGraph_iso`), which is not split.
+- In Claim 8.8 of Lemma 8 (`splitGraphs.tex:314-322`), when $N_C(u) \cap N_C(v) = \emptyset$, the
+  proof only checks a third vertex $w \notin C$ with $|N_C(w)| \in \{3, 4\}$, omitting
+  $|N_C(w)| = 2$ (which produces an induced $C_4$ if $N_C(w) \in \{N_C(u), N_C(v)\}$, an induced
+  $C_5$ if $|N_C(w) \cap N_C(u)| = 1$, or a $2K_2$-preserving contraction when $w$ has two adjacent
+  neighbors in $C$). Claims 8.8–8.13 also rely on the running context of Lemma 8 (connectedness,
+  $u \neq v$, non-adjacency of $u$ and $v$, and in Claims 8.8, 8.11, 8.12 that degree-$2$ vertices
+  outside $C$ are not adjacent to two adjacent vertices in $C$); `claim8_2k2` through `claim13_2k2`
+  make these local hypotheses explicit.
+- In Theorem 9 (`splitGraphs.tex:376-390`), the backward implication cites Lemma 8 without
+  addressing the $C_6$ case; contracting any edge of $C_6$ produces $C_5$
+  (`contractEdge_cycleGraph_iso`), which is not split.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2107_10660
 

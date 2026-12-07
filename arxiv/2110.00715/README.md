@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2110.00715v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the convergence analysis and variational optimization model in Wanyu Bian,
 Yunmei Chen, Xiaojing Ye, and Qingchao Zhang, *An Optimization-Based Meta-Learning Model for MRI
 Reconstruction with Diverse Dataset* (`arXiv:2110.00715v1`).

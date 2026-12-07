@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Priyank Srivastava, Guido Cavraro, Jorge
    Cortes, "Agent-Supervisor Coordination for Decentralized Event-Triggered Optimization",
-   arXiv:2109.05356 (v1), https://arxiv.org/abs/2109.05356, DOI:
+   arXiv:2109.05356 (v2), https://arxiv.org/abs/2109.05356, DOI:
    https://doi.org/10.1109/LCSYS.2021.3135510. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -65,7 +65,7 @@ unconstrained decentralized event-triggered coordination scheme:
 
 ## Source correspondence
 
-Anchored to `main.tex` (`arXiv:2109.05356v1`, Section IV):
+Anchored to `main.tex` (`arXiv:2109.05356v2`, Section IV):
 
 - Remark 3 (self-triggered implementation): `agentTriggerPred`, `IsFirstTriggerAfter`,
   `remark_self_triggered_equiv`.
@@ -77,7 +77,7 @@ Anchored to `main.tex` (`arXiv:2109.05356v1`, Section IV):
 
 ## Formalization Notes
 
-In `main.tex` (`arXiv:2109.05356v1`), `` states
+In `main.tex` (`arXiv:2109.05356v2`), `` states
 that the minimum inter-event time is lower bounded by
 $\tau_{\mathrm{paper}} = \frac{1}{\lambda H} \log(\sigma \lambda H / L_g + 1) > 0$, because eq (13)
 (``) omits a factor of $\lambda$ when differentiating

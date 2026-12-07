@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amélie Lambert, "A tight compact
    quadratically constrained convex relaxation of the Optimal Power Flow problem",
-   arXiv:2105.00453, https://arxiv.org/abs/2105.00453. Original paper copyright (c) 2021 the
+   arXiv:2105.00453v1, https://arxiv.org/abs/2105.00453. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 
 Formalizes **Algorithm 1** (`COPF`, `CompactRelaxationsOfOPF.tex:502-517`)
 of Amélie Lambert, *A tight compact quadratically constrained convex relaxation of the Optimal Power
-Flow problem* (`arXiv:2105.00453`), inside `namespace Papers.arxiv_2105_00453`:
+Flow problem* (`arXiv:2105.00453v1`), inside `namespace Papers.arxiv_2105_00453`:
 
 1. **Box-refined node relaxations**: `OPFProblem.InBoxOPFMcCormick`,
    `OPFProblem.IsBoxRelaxedOPFFeasible`, and `OPFProblem.boxRelaxedOPFOptVal` specializing at
@@ -43,7 +43,7 @@ Flow problem* (`arXiv:2105.00453`), inside `namespace Papers.arxiv_2105_00453`:
 
 ## Source correspondence
 
-- Algorithm 1 (`\label{algo_opfdiag}`, `CompactRelaxationsOfOPF.tex:502-517`):
+- Algorithm 1 (`CompactRelaxationsOfOPF.tex:502-517`):
   `OPFProblem.InBoxOPFMcCormick`, `OPFProblem.IsBoxRelaxedOPFFeasible`,
   `OPFProblem.boxRelaxedOPFOptVal`, `OPFProblem.convex_isBoxRelaxedOPFFeasible`,
   `OPFProblem.isClosed_isBoxRelaxedOPFFeasible`,
@@ -123,7 +123,7 @@ lemma OPFProblem.inBoxOPFMcCormick_def (P : OPFProblem Ng Nd) (l u x z : XVar Ng
 
 theorem OPFProblem.inBoxOPFMcCormick_root_iff (P : OPFProblem Ng Nd) (x z : XVar Ng Nd → ℝ) :
     P.InBoxOPFMcCormick P.mcLower P.mcUpper x z ↔ P.InOPFMcCormick x z := by
-  rw [OPFProblem.inBoxOPFMcCormick_iff, OPFProblem.inOPFMcCormick_iff]
+  rw [P.inBoxOPFMcCormick_iff, P.inOPFMcCormick_iff]
 
 theorem OPFProblem.convex_inBoxOPFMcCormick (P : OPFProblem Ng Nd) (l u : XVar Ng Nd → ℝ) :
     Convex ℝ {p : (XVar Ng Nd → ℝ) × (XVar Ng Nd → ℝ) | P.InBoxOPFMcCormick l u p.1 p.2} := by
@@ -487,8 +487,9 @@ theorem OPFProblem.copf_global_optimality_of_sq (P : OPFProblem Ng Nd)
 `0 ≤ z_k - x_k^2 ≤ (u_k - l_k)^2 / 4`. -/
 theorem OPFProblem.copf_sq_violation_le (P : OPFProblem Ng Nd) {l u x y z}
     (hf : P.IsBoxRelaxedOPFFeasible l u x y z) (k : XVar Ng Nd) :
-    0 ≤ z k - x k ^ 2 ∧ z k - x k ^ 2 ≤ (u k - l k) ^ 2 / 4 :=
-  isQuadEnvelope_gap_le (hf.2.2.2.2 k)
+    0 ≤ z k - x k ^ 2 ∧ z k - x k ^ 2 ≤ (u k - l k) ^ 2 / 4 := by
+  rw [P.isBoxRelaxedOPFFeasible_iff] at hf
+  exact isQuadEnvelope_gap_le (hf.2.2.2.2 k)
 
 end BoxFintype
 

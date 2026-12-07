@@ -24,7 +24,7 @@ import TauCeti.Analysis.Normed.Module.DualitySet
 
 This module defines the paper-specific constructions used across sections 2–4 of
 Shiho Oi, *"Isometries and hermitian operators on spaces of vector-valued Lipschitz maps"*
-(`arXiv:2106.11546v1`), built on `LipschitzSum`, `NormedSpace.IsHermitianOperator`,
+(`arXiv:2106.11546v2`), built on `LipschitzSum`, `NormedSpace.IsHermitianOperator`,
 `Set.IsMyersTSet`, and `StoneCech`:
 
 * Off-diagonal pairs `wx X`, dual unit ball `es E`, and target unit ball `unitBall E`.
@@ -48,7 +48,7 @@ Shiho Oi, *"Isometries and hermitian operators on spaces of vector-valued Lipsch
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2106.11546v1`):
+* `main.tex` (`arXiv:2106.11546v2`):
   - Section 1.3 (L277–289): `unitBall`, `es`, `tensor_one`.
   - Section 2 (L372–379): `wx`, `tildeExtend`, `gammaMap`, `gammaEmbed`, `peakSet`.
   - Section 3 (L706–709): `tSetSlice`.

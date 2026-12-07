@@ -1,18 +1,20 @@
-# Forward--Backward Splitting with Deviations for Monotone Inclusions (`arXiv:2112.00776v1`)
+# Forward--Backward Splitting with Deviations for Monotone Inclusions (`arXiv:2112.00776v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Hamed Sadeghi, Sebastian Banert, and Pontus Giselsson,
-*Forward--Backward Splitting with Deviations for Monotone Inclusions* (`arXiv:2112.00776v1`).
+*Forward--Backward Splitting with Deviations for Monotone Inclusions* (`arXiv:2112.00776v2`).
 
 ## Formalization Notes
 
 The notes below record mathematical statement discrepancies identified in the compiled LaTeX source
-`ms.tex` (`arXiv:2112.00776v1`, *Forward--Backward Splitting with
+`ms.tex` (`arXiv:2112.00776v2`, *Forward--Backward Splitting with
 Deviations for Monotone Inclusions*, by Hamed Sadeghi, Sebastian Banert, and Pontus Giselsson)
 together with explicit counterexamples and amended statements formalized in Lean 4.
 
 ### 1. Cocoercivity Modulus in Primal--Dual Splitting (Section 5.1, Line 872 and Corollary 1)
 
-- **Source location**: `ms.tex` (`arXiv:2112.00776v1`), Section 5.1
+- **Source location**: `ms.tex` (`arXiv:2112.00776v2`), Section 5.1
   (`subsec:primal--dual`), line 872 and Corollary 1 (`cor:primal_dual_split`, lines 905–920),
   applied to Algorithm 2 (`alg:CondatVu_corrected`, lines 882–902).
 - **Published claim**: Given maximally monotone operators $A : \mathcal{H} \to 2^{\mathcal{H}}$ and
@@ -63,7 +65,7 @@ together with explicit counterexamples and amended statements formalized in Lean
 - **Title**: *Forward--Backward Splitting with Deviations for Monotone Inclusions*
 - **Author(s)**: Hamed Sadeghi, Sebastian Banert, Pontus Giselsson
 - **Copyright**: Copyright © 2021 Hamed Sadeghi, Sebastian Banert, Pontus Giselsson (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.00776 (`arXiv:2112.00776v1`); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2112.00776 (`arXiv:2112.00776v2`); arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -71,7 +73,7 @@ together with explicit counterexamples and amended statements formalized in Lean
 ## Scope
 
 - All definitions, assumptions, algorithms, lemmas, propositions, theorems, corollaries, examples,
-  and remarks from Sections 1–6.1 of `ms.tex` (`arXiv:2112.00776v1`)
+  and remarks from Sections 1–6.1 of `ms.tex` (`arXiv:2112.00776v2`)
   are formalized in Lean 4 and proved **under standard Lean axioms** (`propext`,
   `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero additional axioms.
 - In Section 5.1 (`subsec:primal--dual`, line 872 and Corollary 1 `cor:primal_dual_split`), the

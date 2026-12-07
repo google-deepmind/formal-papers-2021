@@ -26,7 +26,7 @@ import Mathlib.Analysis.Normed.Operator.Basic
 
 Formalization of Section 2 preliminary Hilbert-space geometry and operator calculus for
 M. Mateljević and N. Mutavdžić, *"The Boundary Schwarz lemma for harmonic and pluriharmonic
-mappings and some generalisations"* (`arXiv:2111.02384v1`, source `SchNM_MM_Malay.tex`):
+mappings and some generalisations"* (`arXiv:2111.02384v5`, source `SchNM_MM_Malay.tex`):
 
 1. **Claim 2.3 (`\label{531-1}`)**: Normal-vector adjoint characterization
    `realAdjoint (Df a) n_b = λ • n_a` for differentiable maps preserving half-spaces, together with

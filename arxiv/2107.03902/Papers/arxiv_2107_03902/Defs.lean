@@ -25,7 +25,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 This module defines the geometric domains, reflection operators, anisotropic Neumann Green's
 function $K_b(x,y)$, Kelvin transform, integral equation and system solution predicates, 1D ODE
 reduction problems, and explicit bubble profiles from Yating Niu, *Liouville type theorem of
-integral equation with anisotropic structure* (`arXiv:2107.03902v1`), and proves Remark 1.1
+integral equation with anisotropic structure* (`arXiv:2107.03902v2`), and proves Remark 1.1
 (`\label{r1}`) and Remark 1.2 under standard Lean axioms.
 -/
 
@@ -366,7 +366,7 @@ theorem nonneg_of_monotoneOn_of_antitoneOn_quotient {n : ℕ} {b : ℝ} (hn : 3 
 /-- **Remark 1.1** (`\label{r1}`, lines 180–182):
 Under the assumptions of Theorem 1.1 (`\label{thm0}`), $f(t) \ge 0$ for all $t \in [0,+\infty)$.
 
-*Source correspondence*: Remark 1.1 (`\label{r1}`), lines 180–182 of `arXiv:2107.03902v1`. -/
+*Source correspondence*: Remark 1.1 (`\label{r1}`), lines 180–182 of `arXiv:2107.03902v2`. -/
 theorem remark_1_1_nonneg {n : ℕ} {b : ℝ} (hn : 3 ≤ n) (hb : 0 < b) {f : ℝ → ℝ}
     (hf : IsAdmissibleNonlinearity n b f) {t : ℝ} (ht : 0 ≤ t) : 0 ≤ f t := by
   rcases eq_or_lt_of_le ht with rfl | ht_pos
@@ -394,7 +394,7 @@ theorem quotientNonlinearity_nonneg {n : ℕ} {b : ℝ} (hn : 3 ≤ n) (hb : 0 <
 Under the conditions of Theorem 1.2 (`\label{thm1}`), $f(t) \ge 0$ and $g(t) \ge 0$ for all
 $t \in [0,+\infty)$.
 
-*Source correspondence*: Remark 1.2, lines 190–192 of `arXiv:2107.03902v1`. -/
+*Source correspondence*: Remark 1.2, lines 190–192 of `arXiv:2107.03902v2`. -/
 theorem remark_1_2_nonneg {n : ℕ} {b : ℝ} (hn : 3 ≤ n) (hb : 0 < b) {f g : ℝ → ℝ}
     (hf : IsAdmissibleNonlinearity n b f) (hg : IsAdmissibleNonlinearity n b g)
     {t : ℝ} (ht : 0 ≤ t) : 0 ≤ f t ∧ 0 ≤ g t :=

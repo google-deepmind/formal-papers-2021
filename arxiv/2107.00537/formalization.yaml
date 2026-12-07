@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2107.00537"
-  description: "Lean 4 formalization of \"About evaluation metrics for contextual uplift modeling\" (arXiv:2107.00537v1)."
+  description: "Lean 4 formalization of \"About evaluation metrics for contextual uplift modeling\" (arXiv:2107.00537v3)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -14,16 +14,17 @@ sources:
     authors:
       - "Christophe Renaudin"
       - "Matthieu Martin"
-    id: "https://arxiv.org/abs/2107.00537v1"
+    id: "https://arxiv.org/abs/2107.00537v3"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2021
-    url: "https://arxiv.org/abs/2107.00537v1"
+    url: "https://arxiv.org/abs/2107.00537v3"
     source_category: "arxiv"
-    arxiv: "2107.00537v1"
+    arxiv: "2107.00537"
+    arxiv_version: "v3"
     submitted_date: "2021-07-01"
 
 classification:

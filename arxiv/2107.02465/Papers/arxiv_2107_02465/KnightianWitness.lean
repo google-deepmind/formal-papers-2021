@@ -35,7 +35,7 @@ Corollary 3.1, and Remark 3.1 of Hu, Li, and Li
   `exists_sublinearExpectation_witness`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 

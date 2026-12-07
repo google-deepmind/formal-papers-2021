@@ -19,7 +19,7 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 # Foundations for Standardized Kaczmarz Iterations
 
 This module formalizes the foundational objects, equations, and one-step Euclidean error identities
-from Section 1 (``) and Appendix A (``) of Jürgen Groß,
+from Section 1 and Appendix A of Jürgen Groß,
 *A Note On The Randomized Kaczmarz Method With A Partially Weighted Selection Step*
 (`arXiv:2105.14583`):
 
@@ -56,19 +56,19 @@ from Section 1 (``) and Appendix A (``) of Jürgen Groß,
 ## Source correspondence
 
 - `Kaczmarz.tex` (`arXiv:2105.14583`):
-  - Section 1 (``), `(E1)`: `IsConsistentSystem`, `IsFullColumnRank`,
+  - Section 1, `(E1)`: `IsConsistentSystem`, `IsFullColumnRank`,
     `injective_mulVec_of_isFullColumnRank`.
-  - Section 1 (``), `(E2)` & cyclic ART: `kaczmarzStepGen`, `cyclicRowIndex`,
+  - Section 1, `(E2)` & cyclic ART: `kaczmarzStepGen`, `cyclicRowIndex`,
     `cyclicKaczmarzIterate`.
-  - Section 1 (``), standardized matrices: `rowNormal`, `IsStandardized`,
+  - Section 1, standardized matrices: `rowNormal`, `IsStandardized`,
     `frobeniusNormSq`, `frobeniusNormSq_eq_frobenius_norm_sq`,
     `frobeniusNormSq_eq_card_of_isStandardized`, `classicalRKProb`,
     `classicalRKProb_eq_inv_of_isStandardized`, `kaczmarzStepGen_eq_kaczmarzStepStd`.
-  - Section 2 (``), `(E3)`: `residualVec`, `residualEntry`,
+  - Section 2, `(E3)`: `residualVec`, `residualEntry`,
     `residualEntry_eq_residualVec`.
-  - Section 3 (``), Remark on `r_{k+1}(i) = 0`:
+  - Section 3, Remark on `r_{k+1}(i) = 0`:
     `residualEntry_kaczmarzStepStd_self_eq_zero`.
-  - Appendix A (``), residual-error and norm-squared drop identities:
+  - Appendix A, residual-error and norm-squared drop identities:
     `norm_residualEntry_eq_norm_inner_error`, `norm_sq_kaczmarzStepStd_sub_eq`,
     `norm_sq_kaczmarzStepStd_sub_le`, `norm_sq_kaczmarzTrajectory_sub_antitone`.
 
@@ -77,7 +77,7 @@ from Section 1 (``) and Appendix A (``) of Jürgen Groß,
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_14583
 
@@ -88,7 +88,7 @@ section LinearSystem
 variable {𝕜 : Type*} [RCLike 𝕜] {m n : ℕ}
 
 /-- Consistency of the linear system `A x = b` in `EuclideanSpace 𝕜 (Fin n)`. -/
-def IsConsistentSystem (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜) : Prop :=
+@[expose] def IsConsistentSystem (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜) : Prop :=
   ∃ x : EuclideanSpace 𝕜 (Fin n), A.mulVec x.ofLp = b
 
 /-- Characterization of `IsConsistentSystem A b`. -/
@@ -97,7 +97,7 @@ theorem isConsistentSystem_iff (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 
   Iff.rfl
 
 /-- Full column rank `rank(A) = n` of a matrix `A ∈ 𝕜^{m × n}`. -/
-def IsFullColumnRank (A : Matrix (Fin m) (Fin n) 𝕜) : Prop :=
+@[expose] def IsFullColumnRank (A : Matrix (Fin m) (Fin n) 𝕜) : Prop :=
   A.rank = n
 
 /-- Characterization of `IsFullColumnRank A` as `A.rank = n`. -/
@@ -131,7 +131,7 @@ theorem unique_solution_of_isFullColumnRank {A : Matrix (Fin m) (Fin n) 𝕜}
 
 /-- The `i`-th row of `A` viewed as a column vector `a_i ∈ EuclideanSpace 𝕜 (Fin n)` via conjugate
 transposition so that the Hermitian inner product `⟪a_i, z⟫_𝕜` equals `(A z)_i`. -/
-noncomputable def rowNormal (A : Matrix (Fin m) (Fin n) 𝕜) (i : Fin m) :
+@[expose] noncomputable def rowNormal (A : Matrix (Fin m) (Fin n) 𝕜) (i : Fin m) :
     EuclideanSpace 𝕜 (Fin n) :=
   WithLp.toLp 2 (star (A i))
 
@@ -161,7 +161,7 @@ theorem inner_rowNormal_eq_mulVec (A : Matrix (Fin m) (Fin n) 𝕜) (i : Fin m)
   rfl
 
 /-- A matrix `A` is *standardized* if every row has unit Euclidean norm (`‖a_i‖_2 = 1`). -/
-def IsStandardized (A : Matrix (Fin m) (Fin n) 𝕜) : Prop :=
+@[expose] def IsStandardized (A : Matrix (Fin m) (Fin n) 𝕜) : Prop :=
   ∀ i : Fin m, ‖rowNormal A i‖ = 1
 
 /-- Characterization of `IsStandardized A`. -/
@@ -170,7 +170,7 @@ theorem isStandardized_iff (A : Matrix (Fin m) (Fin n) 𝕜) :
   Iff.rfl
 
 /-- Squared Frobenius norm `‖A‖_F^2 = ∑_{i=1}^m ‖a_i‖_2^2`. -/
-noncomputable def frobeniusNormSq (A : Matrix (Fin m) (Fin n) 𝕜) : ℝ :=
+@[expose] noncomputable def frobeniusNormSq (A : Matrix (Fin m) (Fin n) 𝕜) : ℝ :=
   ∑ i : Fin m, ‖rowNormal A i‖ ^ 2
 
 /-- Definitional formula for `frobeniusNormSq`. -/
@@ -204,7 +204,7 @@ theorem frobeniusNormSq_eq_card_of_isStandardized {A : Matrix (Fin m) (Fin n) �
   simp [frobeniusNormSq_def, hA _]
 
 /-- Classical Strohmer–Vershynin row selection probability `‖a_i‖_2^2 / ‖A‖_F^2`. -/
-noncomputable def classicalRKProb (A : Matrix (Fin m) (Fin n) 𝕜) (i : Fin m) : ℝ :=
+@[expose] noncomputable def classicalRKProb (A : Matrix (Fin m) (Fin n) 𝕜) (i : Fin m) : ℝ :=
   ‖rowNormal A i‖ ^ 2 / frobeniusNormSq A
 
 /-- Definitional formula for `classicalRKProb`. -/
@@ -226,7 +226,7 @@ section KaczmarzSteps
 variable {𝕜 : Type*} [RCLike 𝕜] {m n : ℕ}
 
 /-- Residual vector `r = b - A x_k`. -/
-noncomputable def residualVec (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜)
+@[expose] noncomputable def residualVec (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜)
     (x : EuclideanSpace 𝕜 (Fin n)) : Fin m → 𝕜 :=
   b - A.mulVec x.ofLp
 
@@ -237,7 +237,7 @@ theorem residualVec_def (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜)
   rfl
 
 /-- Individual residual entry `r_k(i) := b_i - ⟪a_i, x_k⟫_𝕜`. -/
-noncomputable def residualEntry (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜)
+@[expose] noncomputable def residualEntry (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜)
     (x : EuclideanSpace 𝕜 (Fin n)) (i : Fin m) : 𝕜 :=
   b i - ⟪rowNormal A i, x⟫_𝕜
 
@@ -272,7 +272,7 @@ theorem norm_residualEntry_eq_norm_inner_error {A : Matrix (Fin m) (Fin n) 𝕜}
 
 /-- General Kaczmarz row-action update:
 `x_{k+1} = x_k + ((b_i - ⟪a_i, x_k⟫_𝕜) / ‖a_i‖_2^2) • a_i`. -/
-noncomputable def kaczmarzStepGen (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜)
+@[expose] noncomputable def kaczmarzStepGen (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜)
     (x : EuclideanSpace 𝕜 (Fin n)) (i : Fin m) : EuclideanSpace 𝕜 (Fin n) :=
   x + ((residualEntry A b x i) / ((‖rowNormal A i‖ ^ 2 : ℝ) : 𝕜)) • rowNormal A i
 
@@ -284,7 +284,7 @@ theorem kaczmarzStepGen_def (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → �
   rfl
 
 /-- Standardized Kaczmarz row-action update: `x_{k+1} = x_k + r_k(i) • a_i`. -/
-noncomputable def kaczmarzStepStd (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜)
+@[expose] noncomputable def kaczmarzStepStd (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜)
     (x : EuclideanSpace 𝕜 (Fin n)) (i : Fin m) : EuclideanSpace 𝕜 (Fin n) :=
   x + (residualEntry A b x i) • rowNormal A i
 
@@ -318,7 +318,7 @@ theorem kaczmarzStepGen_real_eq_matrix_kaczmarzStep (A : Matrix (Fin m) (Fin n) 
   ring
 
 /-- Cyclic Kaczmarz / ART row index `i = (k mod m) + 1` (0-indexed `k % m`). -/
-def cyclicRowIndex (m : ℕ) [NeZero m] (k : ℕ) : Fin m :=
+@[expose] def cyclicRowIndex (m : ℕ) [NeZero m] (k : ℕ) : Fin m :=
   ⟨k % m, Nat.mod_lt k (NeZero.pos m)⟩
 
 /-- Definitional formula for `cyclicRowIndex`. -/
@@ -327,7 +327,7 @@ theorem cyclicRowIndex_def (m : ℕ) [NeZero m] (k : ℕ) :
   rfl
 
 /-- Deterministic cyclic Kaczmarz / ART iterate sequence starting from `x₀`. -/
-noncomputable def cyclicKaczmarzIterate (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜)
+@[expose] noncomputable def cyclicKaczmarzIterate (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜)
     [NeZero m] (x₀ : EuclideanSpace 𝕜 (Fin n)) : ℕ → EuclideanSpace 𝕜 (Fin n)
   | 0 => x₀
   | k + 1 => kaczmarzStepGen A b (cyclicKaczmarzIterate A b x₀ k) (cyclicRowIndex m k)
@@ -396,7 +396,7 @@ theorem residualEntry_kaczmarzStepStd_self_eq_zero {A : Matrix (Fin m) (Fin n) �
 
 /-- Deterministic trajectory of standardized Kaczmarz updates along a row-selection sequence
 `ω : ℕ → Fin m`. -/
-noncomputable def kaczmarzTrajectory (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜)
+@[expose] noncomputable def kaczmarzTrajectory (A : Matrix (Fin m) (Fin n) 𝕜) (b : Fin m → 𝕜)
     (x₀ : EuclideanSpace 𝕜 (Fin n)) (ω : ℕ → Fin m) : ℕ → EuclideanSpace 𝕜 (Fin n)
   | 0 => x₀
   | k + 1 => kaczmarzStepStd A b (kaczmarzTrajectory A b x₀ ω k) (ω k)

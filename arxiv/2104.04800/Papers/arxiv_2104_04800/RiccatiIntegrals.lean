@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: C. Muriel, M. C. Nucci, "Generalized
    symmetries, first integrals, and exact solutions of chains of differential equations",
-   arXiv:2104.04800 (v1), https://arxiv.org/abs/2104.04800, DOI:
+   arXiv:2104.04800 (v2), https://arxiv.org/abs/2104.04800, DOI:
    https://doi.org/10.46298/ocnmp.7360. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -34,7 +34,7 @@ import Mathlib.Tactic.Ring
 Formalizes Section 5.2–5.3 (Corollary 1,
 Equations (49)–(53), Remark 2, and Table 2)
 of C. Muriel and M. C. Nucci, *Generalized symmetries, first integrals, and exact
-solutions of chains of differential equations* (`arXiv:2104.04800v1`):
+solutions of chains of differential equations* (`arXiv:2104.04800v2`):
 
 1. **Corollary 1 (Eq. (49)–(50))**:
    the `(n + 1)`-st first integral `I_{(n;n+1)} = H^R_{n,n+1} / R_{n-1}` satisfying

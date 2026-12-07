@@ -1,18 +1,20 @@
-# Formalization of *Embedding Grid Graphs on Surfaces* (`arXiv:2104.12270v1`)
+# Formalization of *Embedding Grid Graphs on Surfaces* (`arXiv:2104.12270v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *Embedding Grid Graphs on Surfaces*
 - **Author(s)**: Christian Millichap, Fabian Salinas
 - **Copyright**: Copyright © 2021 Christian Millichap, Fabian Salinas (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.12270v1 (`arXiv:2104.12270v1`, submitted 2021-04-25); DOI: https://doi.org/10.1007/s00373-022-02488-w; *Graphs and Combinatorics*, vol. 38, Article number 87 (2022).
+- **Source**: https://arxiv.org/abs/2104.12270v2 (`arXiv:2104.12270v2`, submitted 2021-04-25); DOI: https://doi.org/10.1007/s00373-022-02488-w; *Graphs and Combinatorics*, vol. 38, Article number 87 (2022).
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the accompanying [Formalization Notes](#formalization-notes) section are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Scope
 
-This Lean 4 development formalizes Christian Millichap and Fabian Salinas, *Embedding Grid Graphs on Surfaces* (`arXiv:2104.12270v1`, submitted 2021-04-25, compiled source `EmbedGridFinal.tex`), inside `namespace Papers.arxiv_2104_12270`.
+This Lean 4 development formalizes Christian Millichap and Fabian Salinas, *Embedding Grid Graphs on Surfaces* (`arXiv:2104.12270v2`, submitted 2021-04-25, compiled source `EmbedGridFinal.tex`), inside `namespace Papers.arxiv_2104_12270`.
 
 All formalized definitions, theorems, and supporting combinatorial infrastructure across `Papers/arxiv_2104_12270/` and their reusable `PaperLib` prerequisites are proved strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no custom axioms or external megatheorems.
 
@@ -87,7 +89,7 @@ Paper-independent combinatorial graph-embedding results and grid-rotation constr
 
 ## Formalization Notes
 
-This section records mathematical statement discrepancies and minor typographical notes found while formalizing Christian Millichap and Fabian Salinas, *Embedding Grid Graphs on Surfaces* (`arXiv:2104.12270v1`, submitted 2021-04-25, DOI `10.1007/s00373-022-02488-w`, compiled source `EmbedGridFinal.tex`). Every result, counterexample, and sharp repair below is proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+This section records mathematical statement discrepancies and minor typographical notes found while formalizing Christian Millichap and Fabian Salinas, *Embedding Grid Graphs on Surfaces* (`arXiv:2104.12270v2`, submitted 2021-04-25, DOI `10.1007/s00373-022-02488-w`, compiled source `EmbedGridFinal.tex`). Every result, counterexample, and sharp repair below is proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ### Statement Discrepancies (Repaired)
 

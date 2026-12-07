@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2104.02823"
     source_category: "arxiv"
     arxiv: "2104.02823"
+    arxiv_version: "v1"
     submitted_date: "2021-04-06"
     doi: "10.1007/s10589-021-00344-w"
     venue: "Computational Optimization and Applications 81, pp. 689-715, 2022"

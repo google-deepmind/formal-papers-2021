@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sergio Albeverio, Alexander K. Motovilov,
-   "Optimal bounds on the speed of subspace evolution", arXiv:2111.05677v1,
+   "Optimal bounds on the speed of subspace evolution", arXiv:2111.05677v2,
    https://arxiv.org/abs/2111.05677, DOI: https://doi.org/10.1088/1751-8121/ac6bcf.
    Copyright © 2021 Sergio Albeverio, Alexander K. Motovilov (retained under CC BY 4.0,
    https://creativecommons.org/licenses/by/4.0/). Provided as-is without warranties
@@ -23,7 +23,7 @@ import TauCeti.Analysis.InnerProductSpace.LinearPMap.PairShift
 
 This module formalizes the sharpness equalities, counterexamples, and infinite-dimensional
 unbounded non-vacuity witnesses for Sergio Albeverio and Alexander K. Motovilov,
-*Optimal bounds on the speed of subspace evolution* (`arXiv:2111.05677v1`):
+*Optimal bounds on the speed of subspace evolution* (`arXiv:2111.05677v2`):
 
 1. **Remark 3.2 (`\label{rhoth}`) converse failure**: `Q.projectionGap R < c` does not imply
    `Q.maxPrincipalAngle R < c` (`exists_projectionGap_lt_not_maxPrincipalAngle_lt`).
@@ -60,7 +60,7 @@ All declarations live in `namespace Papers.arxiv_2111_05677`.
 
 ## Source correspondence
 
-Cites `main.tex` (`arXiv:2111.05677v1`):
+Cites `main.tex` (`arXiv:2111.05677v2`):
 * `\label{rhoth}` (Remark 3.2, lines 939–946):
   `exists_projectionGap_lt_not_maxPrincipalAngle_lt`.
 * `\label{t12}`, `\label{impr1}` (Remark 3.4, eqs. (3.12)–(3.13), lines 974–982):

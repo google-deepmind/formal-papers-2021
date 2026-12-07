@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lorenzo Miretti, Emil Björnson, David
    Gesbert, "Team MMSE Precoding with Applications to Cell-free Massive MIMO", arXiv:2104.15027
-   (v1), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
+   (v2), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -23,30 +23,29 @@ import TauCeti.AlgebraicTopology.Singular.BrouwerFixedPoint
 # Pareto Optimality and Brouwer Parametrization of the Hardening Rate Boundary
 
 Pareto optimality of team-optimal rates and Brouwer fixed-point parametrization of the weak
-Pareto boundary (`th:duality_WMSE`, Part 2) under standard Lean axioms.
+Pareto boundary (Theorem 1, Part 2) under standard Lean axioms.
 
 ## Main declarations
 
-* `Papers.«arxiv-2104.15027».teamOptRate_mem_hardeningRateRegion`,
-  `Papers.«arxiv-2104.15027».teamOptRate_not_strictly_dominated`,
-  `Papers.«arxiv-2104.15027».teamOptRate_mem_weakParetoBoundary`,
-  `Papers.«arxiv-2104.15027».mem_regHardeningRateRegion_of_mem_hardeningRateRegion_pos`,
-  `Papers.«arxiv-2104.15027».regHardeningRateRegion_eq_hardeningRateRegion_of_hasAllGainsL2`
-* `Papers.«arxiv-2104.15027».duality_boundary_pos`,
-  `Papers.«arxiv-2104.15027».teamOptRate_mem_weakParetoBoundary_reg`,
-  `Papers.«arxiv-2104.15027».duality_boundary_reg_pos`,
-  `Papers.«arxiv-2104.15027».duality_boundary_reg`
-* `Papers.«arxiv-2104.15027».duality_WMSE_reg`, `Papers.«arxiv-2104.15027».duality_WMSE_hardening`,
-  `Papers.«arxiv-2104.15027».duality_WMSE_bounded`,
-  `Papers.«arxiv-2104.15027».duality_WMSE_bounded_nonvacuous`
+* `Papers.arxiv_2104_15027.teamOptRate_mem_hardeningRateRegion`,
+  `Papers.arxiv_2104_15027.teamOptRate_not_strictly_dominated`,
+  `Papers.arxiv_2104_15027.teamOptRate_mem_weakParetoBoundary`,
+  `Papers.arxiv_2104_15027.mem_regHardeningRateRegion_of_mem_hardeningRateRegion_pos`,
+  `Papers.arxiv_2104_15027.regHardeningRateRegion_eq_hardeningRateRegion_of_hasAllGainsL2`
+* `Papers.arxiv_2104_15027.duality_boundary_pos`,
+  `Papers.arxiv_2104_15027.teamOptRate_mem_weakParetoBoundary_reg`,
+  `Papers.arxiv_2104_15027.duality_boundary_reg_pos`,
+  `Papers.arxiv_2104_15027.duality_boundary_reg`
+* `Papers.arxiv_2104_15027.duality_WMSE_reg`, `Papers.arxiv_2104_15027.duality_WMSE_hardening`,
+  `Papers.arxiv_2104_15027.duality_WMSE_bounded`,
+  `Papers.arxiv_2104_15027.duality_WMSE_bounded_nonvacuous`
 
 ## Source correspondence
 
-* `ms.tex` (`arXiv:2104.15027v1`):
-  * Theorem `\label{th:duality_WMSE}` (`ms.tex:131-136`) and Appendix `\label{proof:duality}`
-    (`ms.tex:498-524`): Pareto optimality of team-optimal rates and surjectivity of the
-    weight-simplex parametrization onto the weak Pareto boundary (`ms.tex:135, 500-504`;
-    see `README.md`).
+* `ms.tex` (`arXiv:2104.15027v2`):
+  * Theorem 1 (`ms.tex:131-136`) and Appendix A-A (`ms.tex:498-524`): Pareto optimality of
+    team-optimal rates and surjectivity of the weight-simplex parametrization onto the weak Pareto
+    boundary (`ms.tex:135, 500-504`; see `README.md`).
 -/
 
 public section
@@ -635,7 +634,7 @@ theorem duality_boundary_reg {μ : Measure Ω} [IsProbabilityMeasure μ]
   obtain ⟨w, hw, _, _, heq⟩ := duality_boundary_reg_aux hS hH_pow hK hPsum hR
   exact ⟨w, hw, fun k ↦ heq k (hL2 w hw k)⟩
 
-/-- Complete regularized Theorem 1 (`ms.tex:131-136`, `\label{th:duality_WMSE}`). -/
+/-- Complete regularized Theorem 1 (`ms.tex:131-136`). -/
 theorem duality_WMSE_reg {μ : Measure Ω} [IsProbabilityMeasure μ]
     {S : ∀ l, Ω → α l} (hS : ∀ l, Measurable (S l))
     {H : Fin L → Ω → Matrix (Fin K) (Fin N) ℂ} (hH_pow : HasFiniteFadingPower μ H)
@@ -732,7 +731,7 @@ theorem regHardeningRateRegion_eq_hardeningRateRegion_of_hasAllGainsL2
           rw [← teamOptRate_eq_uatfRate hS hw'_nn hH hP k]
           exact ((hrate k).trans hmono).trans (uatfRate_le_teamOptRate hS hw'_nn hH hP k (ht k))
 
-/-- Unconditional Theorem 1 (`ms.tex:131-136`, `\label{th:duality_WMSE}`) on `hardeningRateRegion`
+/-- Unconditional Theorem 1 (`ms.tex:131-136`) on `hardeningRateRegion`
 under `HasFiniteFadingPower μ H` alone, plus full boundary parametrization whenever simplex
 optimizers satisfy `HasAllGainsL2`. -/
 theorem duality_WMSE_hardening {μ : Measure Ω} [IsProbabilityMeasure μ]
@@ -773,7 +772,7 @@ theorem duality_WMSE_hardening {μ : Measure Ω} [IsProbabilityMeasure μ]
   · rw [← regHardeningRateRegion_eq_hardeningRateRegion_of_hasAllGainsL2 hS hH hPsum hL2] at hR
     exact duality_boundary_reg hS hH_pow hK hPsum hL2 hR
 
-/-- Complete bounded-channel Theorem 1 (`ms.tex:131-136`, `\label{th:duality_WMSE}`): under the
+/-- Complete bounded-channel Theorem 1 (`ms.tex:131-136`): under the
 almost-sure Gram matrix bound `Q ≺ B I`, `regHardeningRateRegion` equals `hardeningRateRegion` and
 the weight simplex parametrizes the entire weak Pareto boundary. -/
 theorem duality_WMSE_bounded {μ : Measure Ω} [IsProbabilityMeasure μ]

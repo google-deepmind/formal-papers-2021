@@ -21,7 +21,7 @@ import Mathlib.Analysis.Complex.Schwarz
 # Foundations for Genericity in the Disk Algebra $A(\mathbb{D})$
 
 This module develops the analytic and measure-theoretic preliminaries for Yiannis Galanos's
-paper *"Genericity of a result in Nevanlinna Theory"* (`arXiv:2111.11990v1`), formalized under
+paper *"Genericity of a result in Nevanlinna Theory"* (`arXiv:2111.11990v2`), formalized under
 standard Lean axioms. It defines the positive part of the real logarithm $\log^+ t$, establishes
 its elementary sum and product inequalities (together with a counterexample and sharp repair for
 negative real inputs), introduces the open-unit-disk complex derivative on the disk algebra
@@ -61,13 +61,13 @@ $T_{A,B}(g)(r)$.
 
 ## Source correspondence
 
-* `arXiv:2111.11990v1`, Section 1, Equation (1): `logPlus`, `nevanlinnaChar`,
+* `arXiv:2111.11990v2`, Section 1, Equation (1): `logPlus`, `nevanlinnaChar`,
   `InNevanlinnaClass`, `inNevanlinnaClass_of_bounded`, `diskZeroExtend_inNevanlinnaClass`.
-* `arXiv:2111.11990v1`, Section 2, Lemma 2.1(1) and Remark 2.1: `exists_const_logPlus_add_le`,
+* `arXiv:2111.11990v2`, Section 2, Lemma 2.1(1) and Remark 2.1: `exists_const_logPlus_add_le`,
   `logPlus_add_le`.
-* `arXiv:2111.11990v1`, Section 2, Lemma 2.1(2): `logPlus_mul_counterexample`,
+* `arXiv:2111.11990v2`, Section 2, Lemma 2.1(2): `logPlus_mul_counterexample`,
   `not_forall_logPlus_mul_le`, `logPlus_mul_le`, `logPlus_mul_le_iff`.
-* `arXiv:2111.11990v1`, Section 3, items 1--2, Equation (2), and Remark 3.1:
+* `arXiv:2111.11990v2`, Section 3, items 1--2, Equation (2), and Remark 3.1:
   `diskDeriv`, `norm_diskDeriv_sub_le`, `arcLogDerivIntegral`,
   `intervalIntegrable_logPlus_norm_diskDeriv`, `arcLogDerivIntegral_nonneg`,
   `continuous_arcLogDerivIntegral`, `arcLogDerivIntegral_add_smul_le`,

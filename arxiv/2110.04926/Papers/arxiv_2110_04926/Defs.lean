@@ -35,7 +35,7 @@ import Mathlib.Topology.Sequences
 Core mathematical setup, algorithmic iterates, desingularizing function classes,
 Kurdyka--Łojasiewicz (`KL`) predicates, and standing assumptions from Xiao Li, Andre Milzarek,
 and Junwen Qiu, *Convergence of Random Reshuffling Under The Kurdyka-{\L}ojasiewicz Inequality*
-(`arXiv:2110.04926v1`).
+(`arXiv:2110.04926v4`).
 
 ## Main declarations
 

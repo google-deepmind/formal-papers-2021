@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hanna Okrasińska-Płociniczak, Łukasz
    Płociniczak, "Second order scheme for self-similar solutions of a time-fractional porous
-   medium equation on the half-line", arXiv:2106.05138v1, https://arxiv.org/abs/2106.05138, DOI:
+   medium equation on the half-line", arXiv:2106.05138v2, https://arxiv.org/abs/2106.05138, DOI:
    https://doi.org/10.1016/j.amc.2022.127033. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -18,7 +18,7 @@ public import PaperLib.Geometry.Euclidean.BallIntersection
 # Volterra Kernel Representation, Continuity, and Two-Sided Bounds
 
 Formalizes the Volterra integral kernel reduction from Section 2 and Section 4.3 of
-Okrasińska-Płociniczak and Płociniczak (`arXiv:2106.05138v1`), together with joint continuity on
+Okrasińska-Płociniczak and Płociniczak (`arXiv:2106.05138v2`), together with joint continuity on
 $[0, 1]^2$, exact representation via unregularized incomplete beta functions, and two-sided
 power-kernel bounds (including the Dirichlet specialization).
 
@@ -55,7 +55,7 @@ power-kernel bounds (including the Dirichlet specialization).
 
 ## Source correspondence
 
-* `arXiv:2106.05138v1` (`main3.tex`, Section 2 and Section 4.3):
+* `arXiv:2106.05138v2` (`main3.tex`, Section 2 and Section 4.3):
   - `\label{eqn:VolterraEquationF}`: `volterraFKernel`.
   - `\label{eqn:VolterraRobin}`: `fractionalPmeKernel`, `fractionalPmeKernel_eq_of_lt`,
     `integral_volterraFKernel_mul_gAlphaOp_eq`, `continuousOn_fractionalPmeKernel`.

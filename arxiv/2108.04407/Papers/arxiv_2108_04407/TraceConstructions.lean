@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shuai Hou, Yunhe Sheng, "Reynolds $n$-Lie
-   algebras and NS-$n$-Lie algebras", arXiv:2108.04407 (v1), https://arxiv.org/abs/2108.04407,
+   algebras and NS-$n$-Lie algebras", arXiv:2108.04407 (v2), https://arxiv.org/abs/2108.04407,
    DOI: https://doi.org/10.1080/00927872.2022.2113403. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -20,7 +20,7 @@ import Mathlib.Tactic.Ring
 
 Formalization of Section 4.1 (`main.tex`, lines 940–1060) of
 Shuai Hou and Yunhe Sheng, *Reynolds $n$-Lie algebras and NS-$n$-Lie algebras*,
-`arXiv:2108.04407v1`, under standard Lean axioms.
+`arXiv:2108.04407v2`, under standard Lean axioms.
 
 Given an $n$-ary Reynolds Filippov ($n$-Lie) algebra `(L, [-, …, -], R)` over a commutative ring
 `K` and a bracket-annihilating linear form `f : L →ₗ[K] K`
@@ -76,7 +76,7 @@ non-abelian Lie algebra of Example 4.4.
   `isSimultaneousReynolds_example44Matrix1`, `isSimultaneousReynolds_example44Matrix2`.
 
 ## Formalization Notes
-- Corollary 4.3 (``, `main.tex` L978–979, `arXiv:2108.04407v1`):
+- Corollary 4.3 (``, `main.tex` L978–979, `arXiv:2108.04407v2`):
   In the displayed expansion of the induced `(n + 1)`-Lie bracket `\{x_1, \dots, x_{n+1}\}_R`, the
   printed formula omits the sum `\sum_{i=1}^{n+1} (-1)^{i-1} f(x_i) [Rx_1, \dots, \widehat{Rx_i},
   \dots, Rx_{n+1}]`, writes `+` instead of `-` before `\sum_{j=1}^{n+1} (-1)^{j-1} f(Rx_j)

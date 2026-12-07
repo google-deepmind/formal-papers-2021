@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Guillermo Gallego and Gerardo Berbeglia, "Bounds and Heuristics for Multi-Product Personalized
-Pricing", arXiv:2102.03038 (v1), https://arxiv.org/abs/2102.03038. Original paper copyright (c)
+Pricing", arXiv:2102.03038 (v2), https://arxiv.org/abs/2102.03038. Original paper copyright (c)
 2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -19,7 +19,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Multi-Product Personalized Pricing: Single-Factor Bounds and Tightness
 
 Formalization of Section 2 (lines 75–155) of Guillermo Gallego and Gerardo Berbeglia,
-"Bounds and Heuristics for Multi-Product Personalized Pricing" (`arXiv:2102.03038v1`):
+"Bounds and Heuristics for Multi-Product Personalized Pricing" (`arXiv:2102.03038v2`):
 
 1. **Profit functionals and pricing hierarchy**: customer-type profit `segmentProfit`, aggregate
    profit `aggregateProfit`, optimal personalized profit `optPersonalizedProfit`, optimal
@@ -72,7 +72,7 @@ Formalization of Section 2 (lines 75–155) of Guillermo Gallego and Gerardo Ber
 
 ## Source correspondence
 
-- `PPV9.tex` (`arXiv:2102.03038v1`), Section 2 (lines 75–155):
+- `PPV9.tex` (`arXiv:2102.03038v2`), Section 2 (lines 75–155):
   - Profit functionals and hierarchy (lines 77–80): `segmentProfit`, `aggregateProfit`,
     `optPersonalizedProfit`, `optNonPersonalizedProfit`, `singleFactorProfit`.
   - Preview bounds (line 82): `optPersonalizedProfit_le_one_add_log_mul_of_bounds`,

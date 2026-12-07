@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maor Siboni, Pavel Sasorov, Baruch Meerson,
-   "Fluctuations of a swarm of Brownian bees", arXiv:2106.11619 (v1),
+   "Fluctuations of a swarm of Brownian bees", arXiv:2106.11619 (v2),
    https://arxiv.org/abs/2106.11619, DOI: https://doi.org/10.1103/PhysRevE.104.054131. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -19,7 +19,7 @@ public import Papers.arxiv_2106_11619.SeriesIdentities
 # Counterexamples and Sign-Factor Consistency Checks (`README.md#formalization-notes`)
 
 Provides compiling Lean 4 counterexample and consistency-check theorems on the paper's actual
-objects for `SSM_revision_final.tex` (`arXiv:2106.11619v1`):
+objects for `SSM_revision_final.tex` (`arXiv:2106.11619v2`):
 
 1. **Fig. 1 caption (`SSM_revision_final.tex:267`)**: omits the $1 / N$ prefactor of Eq. `COM100`
    when stating the small-$\tau$ linear asymptotic of $g_X(\tau)$ at $N = 2500$.

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Haewon Jeong, Hao Wang, Flavio P. Calmon,
    "Fairness without Imputation: A Decision Tree Approach for Fair Prediction with Missing
-   Values", arXiv:2109.10431 (v1), https://arxiv.org/abs/2109.10431. Original paper copyright
+   Values", arXiv:2109.10431 (v2), https://arxiv.org/abs/2109.10431. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 # Biased Imputation Decomposition under Group-wise MCAR
 
 This module formalizes Section 3.1 (`` and `Remark 1`) together with the
-Appendix A.2 proof from Jeong, Wang, and Calmon (`arXiv:2109.10431v1`), all verified under
+Appendix A.2 proof from Jeong, Wang, and Calmon (`arXiv:2109.10431v2`), all verified under
 standard Lean axioms:
 
 - Missing-conditioned group proportions `pMs`, group-conditional means `groupMean`,
@@ -65,7 +65,7 @@ standard Lean axioms:
 ## Source correspondence
 
 Corresponds to `main.tex` (lines 441–486) and
-`Proofs.tex` (lines 48–87) of `arXiv:2109.10431v1`:
+`Proofs.tex` (lines 48–87) of `arXiv:2109.10431v2`:
 
 - Section 3.1 (``): `pMs`, `groupMean`, `groupVar`, `optImpConst`,
   `optMeanImp`, `groupImpRisk_optMeanImp_eq`, `impDiscRisk_optMeanImp_eq`, `thm1_dec_disc_imp`.

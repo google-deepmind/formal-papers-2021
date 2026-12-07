@@ -20,7 +20,7 @@ public import PaperLib.Optimization.FirstOrder.ExactLineSearch
 
 Lean 4 formalization of Sections 5.2, 5.4–5.5, and Section 6 of Ashkan Javaherian and
 Ben Cox, *Ray-based inversion accounting for scattering for biomedical ultrasound tomography*
-(`RayToWave_v3.tex`, `arXiv:2105.14098v1`).
+(`RayToWave_v3.tex`, `arXiv:2105.14098v2`).
 
 The companion module `Papers.arxiv_2105_14098.BSplineInterpolation` formalizes Section 5.3
 (uniform cubic B-spline grid-to-ray interpolation and global $C^2$ regularity).

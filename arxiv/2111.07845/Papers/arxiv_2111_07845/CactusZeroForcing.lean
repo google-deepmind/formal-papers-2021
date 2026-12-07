@@ -33,7 +33,7 @@ Formalizes the unicyclic zero forcing bounds, the edge-disjoint-cycle characteri
 graphs on `SimpleGraph.IsCactus`, the proof of $\dim(G) \le c(G) + Z(G)$ on cactus graphs, its
 consequence for finite connected graphs with no even cycles, and the 5-vertex bowtie cactus
 witness (`c = 2`) from Section 4.1 of Bousquet, Deschamps, Parreau, and Pelayo
-(`arXiv:2111.07845v1`, `main.tex`).
+(`arXiv:2111.07845v2`, `main.tex`).
 
 ## Main declarations
 

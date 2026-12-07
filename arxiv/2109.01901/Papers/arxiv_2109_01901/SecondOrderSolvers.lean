@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Siu A. Chin, Durward Cator, "The anatomy of
    Boris type solvers and the Lie operator formalism for deriving large time-step magnetic field
-   integrators", arXiv:2109.01901 (v1), https://arxiv.org/abs/2109.01901, DOI:
+   integrators", arXiv:2109.01901 (v2), https://arxiv.org/abs/2109.01901, DOI:
    https://doi.org/10.1016/j.jcp.2022.111422. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 # Second-Order Magnetic Boris-Type Solvers, BLF vs. B2B, and Exact Solvers
 
 Formalizes Sections 4–5 and Appendix A (Eqs. (4.1)–(4.8),
-(5.1)–(5.6), and (A.1)–(A.4)) of Chin and Cator (`arXiv:2109.01901v1`) under standard Lean axioms:
+(5.1)–(5.6), and (A.1)–(A.4)) of Chin and Cator (`arXiv:2109.01901v2`) under standard Lean axioms:
 - Second-order symmetric Strang-split magnetic integrators (Section 4, Eqs. (4.1)–(4.3)):
   - Velocity-centered (`2A`): `stepMag2A`, `stepM2A`, `stepC2A`, `stepB2A` using half-angle
     velocity rotations `flowVBHalf` with angle $\phi(\omega(\mathbf{r})\Delta t)/2$.

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shaojie Tang, "Robust Adaptive Submodular
-   Maximization", arXiv:2107.11333 (v1), https://arxiv.org/abs/2107.11333. Original paper
+   Maximization", arXiv:2107.11333 (v4), https://arxiv.org/abs/2107.11333. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes Section 4.3 (`sec:doesnot`, `def:121`, Table 1 `rrr`) and Section 4.5
 (deterministic non-adaptive hardness reduction) of Shaojie Tang, "Robust Adaptive Submodular
-Maximization" (`arXiv:2107.11333v1`):
+Maximization" (`arXiv:2107.11333v4`):
 
 * **Three-item separation instance (`tableOnePhi1`, `tableOnePhi2`, `tableOnePhi3`,
   `tableOnePrior`, `tableOneUtility`)**: a modular-per-realization utility on `Fin 3` and `Bool`

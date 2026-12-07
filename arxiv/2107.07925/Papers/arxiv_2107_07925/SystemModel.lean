@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Kangda Zhi, Cunhua Pan, Hong Ren, Kezhi
    Wang, "Ergodic Rate Analysis of Reconfigurable Intelligent Surface-Aided Massive MIMO Systems
-   with ZF Detectors", arXiv:2107.07925 (v1), https://arxiv.org/abs/2107.07925. Original paper
+   with ZF Detectors", arXiv:2107.07925 (v2), https://arxiv.org/abs/2107.07925. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -30,7 +30,7 @@ import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Moments
 Formalization of the uplink reconfigurable intelligent surface (RIS)-aided massive MIMO system
 model, channel matrices, statistical channel state information (CSI) covariance matrices,
 zero-forcing (ZF) detector, post-ZF noise covariance, signal-to-interference-plus-noise ratio
-(SINR), and Jensen ergodic rate lower bound from Zhi, Pan, Ren, and Wang (`arXiv:2107.07925v1`).
+(SINR), and Jensen ergodic rate lower bound from Zhi, Pan, Ren, and Wang (`arXiv:2107.07925v2`).
 
 ## Main declarations
 
@@ -62,7 +62,7 @@ zero-forcing (ZF) detector, post-ZF noise covariance, signal-to-interference-plu
 
 ## Source correspondence
 
-* `IRS_ZF.tex` (`arXiv:2107.07925v1`):
+* `IRS_ZF.tex` (`arXiv:2107.07925v2`):
   * Section II, `\label{D}`: `directPathLossMatrix`, `directPathLossCov`, `directChannelD`,
     `directPathLossMatrix_conjTranspose_mul_self`.
   * Section II, `\label{H1}` and `\label{USPA}`: `uspaArrayResponse`, `uspaArrayResponseVec`,

@@ -18,7 +18,7 @@ public import Papers.arxiv_2101_09679.Stabilizer.MainTheorem
 
 This module formalizes the block-interval decomposition, **Algorithm 1**, and the stabilizer
 partition **Corollary** from Section III of Geiselhart et al.,
-*On the Automorphism Group of Polar Codes* (`arXiv:2101.09679v1`):
+*On the Automorphism Group of Polar Codes* (`arXiv:2101.09679v3`):
 
 * Contiguous block intervals `BlockPartition.blockInterval`, their cardinality `s_k`
   (`\label{eq:sk}`), the decomposition

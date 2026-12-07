@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Der-Chen Chang, Ophir Frieder, Chi-Feng
    Hung, Hao-Ren Yao, "The Analysis from Nonlinear Distance Metric to Kernel-based Drug
-   Prescription Prediction System", arXiv:2102.02446 (v1), https://arxiv.org/abs/2102.02446.
+   Prescription Prediction System", arXiv:2102.02446 (v2), https://arxiv.org/abs/2102.02446.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Tactic.FinCases
 Formalization in Lean under standard Lean axioms of the geometric comparison between Euclidean
 and cosine distances on real inner-product spaces and unit spheres, together with the unified
 three-kernel contrastive and binary cross-entropy optimization framework for drug prescription
-outcome prediction (`main.tex`, `arXiv:2102.02446v1`, Section 3.1
+outcome prediction (`main.tex`, `arXiv:2102.02446v2`, Section 3.1
 lines 158--160 and Section 4 lines 494--555, eqs. (4.1)--(4.6)).
 
 ## Formalization notes

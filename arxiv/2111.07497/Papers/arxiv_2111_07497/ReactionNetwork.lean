@@ -13,7 +13,7 @@ module
    Non-endorsement: this adapted work does not imply endorsement by the authors. -/
 
 public import PaperLib.Probability.MarkovProcess.Lumpability
-public import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Factorial.Basic
 
 /-!
 # Chemical Reaction Network Stoichiometry, Mass-Action Kinetics, and the CME
@@ -62,9 +62,9 @@ mass-action propensity rates, the CME Markov generator, and a catalytic three-cy
 ## Source correspondence
 
 `main.tex` (`arXiv:2111.07497v1`, Sections 2.1–2.2):
-* `\label{subsec model}`, `\label{hypthe 1}` (ii) (lines 215–266): network stoichiometry and
+* Section 2.1, Hypothesis 2.1(ii) (lines 215–266): network stoichiometry and
   distinct-column conditions.
-* `\label{r1}`–`\label{r4}`, CME (lines 274–335): mass-action propensities,
+* Equations (2.3)–(2.6), CME (lines 274–335): mass-action propensities,
   CME transition rate matrix, and CME equation.
 
 ## Formalization Notes
@@ -75,10 +75,10 @@ mass-action propensity rates, the CME Markov generator, and a catalytic three-cy
 * Literal column injectivity of `\Xi` (`HasDistinctStoichColumns`) does not rule out distinct
   reactions sharing an internal jump `±\Xi_\ell^Y`; `HasDistinctSignedInternalColumns` captures the
   required internal injectivity and sign-disjointness.
-* Equation `\label{r3}` (line 288) prints `- M` for `+ 1`, and line 245 writes "row" for "column".
+* Equation (2.5) (line 288) prints `- M` for `+ 1`, and line 245 writes "row" for "column".
 -/
 
-@[expose] public section
+public section
 
 open scoped BigOperators Matrix
 
@@ -107,14 +107,14 @@ variable {N₁ N₂ M : ℕ}
 reaction `0` and as products only in reaction `M - 1`. Automatically satisfied when `N₁ = 0`. -/
 def IsSingleInputOutput (crn : ChemicalReactionNetwork N₁ N₂ M) : Prop :=
   (∀ i ℓ, ℓ.1 ≠ 0 → crn.reactantX i ℓ = 0) ∧ ∀ i ℓ, ℓ.1 + 1 ≠ M → crn.productX i ℓ = 0
+@[grind =] theorem isSingleInputOutput_iff (crn : ChemicalReactionNetwork N₁ N₂ M) :
+    crn.IsSingleInputOutput ↔
+      (∀ i ℓ, ℓ.1 ≠ 0 → crn.reactantX i ℓ = 0) ∧
+        ∀ i ℓ, ℓ.1 + 1 ≠ M → crn.productX i ℓ = 0 := Iff.rfl
 theorem isSingleInputOutput_def (crn : ChemicalReactionNetwork N₁ N₂ M) :
     crn.IsSingleInputOutput ↔
       (∀ i ℓ, ℓ.1 ≠ 0 → crn.reactantX i ℓ = 0) ∧
-        ∀ i ℓ, ℓ.1 + 1 ≠ M → crn.productX i ℓ = 0 := Iff.rfl
-@[simp, grind =] theorem isSingleInputOutput_iff (crn : ChemicalReactionNetwork N₁ N₂ M) :
-    crn.IsSingleInputOutput ↔
-      (∀ i ℓ, ℓ.1 ≠ 0 → crn.reactantX i ℓ = 0) ∧
-        ∀ i ℓ, ℓ.1 + 1 ≠ M → crn.productX i ℓ = 0 := Iff.rfl
+        ∀ i ℓ, ℓ.1 + 1 ≠ M → crn.productX i ℓ = 0 := crn.isSingleInputOutput_iff
 /-- Under `IsSingleInputOutput`, external reactant coefficients vanish away from reaction `0`. -/
 theorem IsSingleInputOutput.reactantX_eq_zero {crn : ChemicalReactionNetwork N₁ N₂ M}
     (h : crn.IsSingleInputOutput) (i : Fin N₁) {ℓ : Fin M} (hℓ : ℓ.1 ≠ 0) :
@@ -127,15 +127,15 @@ theorem IsSingleInputOutput.productX_eq_zero {crn : ChemicalReactionNetwork N₁
 theorem isSingleInputOutput_of_zero_external (crn : ChemicalReactionNetwork 0 N₂ M) :
     crn.IsSingleInputOutput := ⟨fun i ↦ i.elim0, fun i ↦ i.elim0⟩
 /-- External net stoichiometric matrix `productX - reactantX` over `ℤ`. -/
-def stoichX (crn : ChemicalReactionNetwork N₁ N₂ M) : Matrix (Fin N₁) (Fin M) ℤ :=
+@[expose] def stoichX (crn : ChemicalReactionNetwork N₁ N₂ M) : Matrix (Fin N₁) (Fin M) ℤ :=
   Matrix.of fun i ℓ ↦ (crn.productX i ℓ : ℤ) - (crn.reactantX i ℓ : ℤ)
 theorem stoichX_def (crn : ChemicalReactionNetwork N₁ N₂ M) :
-    crn.stoichX = Matrix.of fun i ℓ ↦ (crn.productX i ℓ : ℤ) - (crn.reactantX i ℓ : ℤ) := rfl
+    crn.stoichX = Matrix.of fun i ↦ fun ℓ ↦ (crn.productX i ℓ : ℤ) - (crn.reactantX i ℓ : ℤ) := rfl
 @[simp, grind =] theorem stoichX_apply (crn : ChemicalReactionNetwork N₁ N₂ M)
     (i : Fin N₁) (ℓ : Fin M) :
     crn.stoichX i ℓ = (crn.productX i ℓ : ℤ) - (crn.reactantX i ℓ : ℤ) := rfl
 /-- Internal net stoichiometric matrix `productY - reactantY` over `ℤ`. -/
-def stoichY (crn : ChemicalReactionNetwork N₁ N₂ M) : Matrix (Fin N₂) (Fin M) ℤ :=
+@[expose] def stoichY (crn : ChemicalReactionNetwork N₁ N₂ M) : Matrix (Fin N₂) (Fin M) ℤ :=
   Matrix.of fun j ℓ ↦ (crn.productY j ℓ : ℤ) - (crn.reactantY j ℓ : ℤ)
 theorem stoichY_def (crn : ChemicalReactionNetwork N₁ N₂ M) :
     crn.stoichY = Matrix.of fun j ℓ ↦ (crn.productY j ℓ : ℤ) - (crn.reactantY j ℓ : ℤ) := rfl
@@ -143,7 +143,8 @@ theorem stoichY_def (crn : ChemicalReactionNetwork N₁ N₂ M) :
     (j : Fin N₂) (ℓ : Fin M) :
     crn.stoichY j ℓ = (crn.productY j ℓ : ℤ) - (crn.reactantY j ℓ : ℤ) := rfl
 /-- Complete block stoichiometric matrix stacking `stoichX` above `stoichY`. -/
-def stoichMatrix (crn : ChemicalReactionNetwork N₁ N₂ M) : Matrix (Fin N₁ ⊕ Fin N₂) (Fin M) ℤ :=
+@[expose] def stoichMatrix (crn : ChemicalReactionNetwork N₁ N₂ M) :
+    Matrix (Fin N₁ ⊕ Fin N₂) (Fin M) ℤ :=
   Matrix.of fun s ℓ ↦ match s with | Sum.inl i => crn.stoichX i ℓ | Sum.inr j => crn.stoichY j ℓ
 theorem stoichMatrix_def (crn : ChemicalReactionNetwork N₁ N₂ M) :
     crn.stoichMatrix = Matrix.of fun s ℓ ↦
@@ -153,13 +154,15 @@ theorem stoichMatrix_def (crn : ChemicalReactionNetwork N₁ N₂ M) :
 @[simp, grind =] theorem stoichMatrix_inr (crn : ChemicalReactionNetwork N₁ N₂ M)
     (j : Fin N₂) (ℓ : Fin M) : crn.stoichMatrix (Sum.inr j) ℓ = crn.stoichY j ℓ := rfl
 /-- The `ℓ`-th column of the internal stoichiometric matrix `stoichY`. -/
-def colY (crn : ChemicalReactionNetwork N₁ N₂ M) (ℓ : Fin M) : Fin N₂ → ℤ := fun j ↦ crn.stoichY j ℓ
+@[expose] def colY (crn : ChemicalReactionNetwork N₁ N₂ M) (ℓ : Fin M) : Fin N₂ → ℤ :=
+  fun j ↦ crn.stoichY j ℓ
 theorem colY_def (crn : ChemicalReactionNetwork N₁ N₂ M) (ℓ : Fin M) :
     crn.colY ℓ = fun j ↦ crn.stoichY j ℓ := rfl
 @[simp, grind =] theorem colY_apply (crn : ChemicalReactionNetwork N₁ N₂ M)
     (ℓ : Fin M) (j : Fin N₂) : crn.colY ℓ j = crn.stoichY j ℓ := rfl
 /-- The `ℓ`-th column of the complete stoichiometric matrix `stoichMatrix`. -/
-def colStoich (crn : ChemicalReactionNetwork N₁ N₂ M) (ℓ : Fin M) : Fin N₁ ⊕ Fin N₂ → ℤ :=
+@[expose] def colStoich (crn : ChemicalReactionNetwork N₁ N₂ M) (ℓ : Fin M) :
+    Fin N₁ ⊕ Fin N₂ → ℤ :=
   fun s ↦ crn.stoichMatrix s ℓ
 theorem colStoich_def (crn : ChemicalReactionNetwork N₁ N₂ M) (ℓ : Fin M) :
     crn.colStoich ℓ = fun s ↦ crn.stoichMatrix s ℓ := rfl
@@ -168,7 +171,7 @@ theorem colStoich_def (crn : ChemicalReactionNetwork N₁ N₂ M) (ℓ : Fin M) 
 @[simp, grind =] theorem colStoich_inr (crn : ChemicalReactionNetwork N₁ N₂ M)
     (ℓ : Fin M) (j : Fin N₂) : crn.colStoich ℓ (Sum.inr j) = crn.colY ℓ j := rfl
 /-- Total forward molecularity `n_{+ℓ}` summing internal and external reactant counts. -/
-def forwardMolecularity (crn : ChemicalReactionNetwork N₁ N₂ M) (ℓ : Fin M) : ℕ :=
+@[expose] def forwardMolecularity (crn : ChemicalReactionNetwork N₁ N₂ M) (ℓ : Fin M) : ℕ :=
   (∑ j, crn.reactantY j ℓ) + ∑ i, crn.reactantX i ℓ
 theorem forwardMolecularity_def (crn : ChemicalReactionNetwork N₁ N₂ M) (ℓ : Fin M) :
     crn.forwardMolecularity ℓ = (∑ j, crn.reactantY j ℓ) + ∑ i, crn.reactantX i ℓ := rfl
@@ -178,7 +181,7 @@ theorem IsSingleInputOutput.forwardMolecularity_of_ne_zero
     (hℓ : ℓ.1 ≠ 0) : crn.forwardMolecularity ℓ = ∑ j, crn.reactantY j ℓ := by
   simp [forwardMolecularity_def, h.reactantX_eq_zero _ hℓ]
 /-- Total backward molecularity `n_{-ℓ}` summing internal and external product counts. -/
-def backwardMolecularity (crn : ChemicalReactionNetwork N₁ N₂ M) (ℓ : Fin M) : ℕ :=
+@[expose] def backwardMolecularity (crn : ChemicalReactionNetwork N₁ N₂ M) (ℓ : Fin M) : ℕ :=
   (∑ j, crn.productY j ℓ) + ∑ i, crn.productX i ℓ
 theorem backwardMolecularity_def (crn : ChemicalReactionNetwork N₁ N₂ M) (ℓ : Fin M) :
     crn.backwardMolecularity ℓ = (∑ j, crn.productY j ℓ) + ∑ i, crn.productX i ℓ := rfl
@@ -191,27 +194,39 @@ theorem IsSingleInputOutput.backwardMolecularity_of_succ_ne
 /-- Pairwise distinctness of the columns of the full stoichiometric matrix. -/
 def HasDistinctStoichColumns (crn : ChemicalReactionNetwork N₁ N₂ M) : Prop :=
   Function.Injective crn.colStoich
-theorem hasDistinctStoichColumns_def (crn : ChemicalReactionNetwork N₁ N₂ M) :
-    crn.HasDistinctStoichColumns ↔ Function.Injective crn.colStoich := Iff.rfl
 @[simp, grind =] theorem hasDistinctStoichColumns_iff (crn : ChemicalReactionNetwork N₁ N₂ M) :
     crn.HasDistinctStoichColumns ↔ Function.Injective crn.colStoich := Iff.rfl
+theorem hasDistinctStoichColumns_def (crn : ChemicalReactionNetwork N₁ N₂ M) :
+    crn.HasDistinctStoichColumns ↔ Function.Injective crn.colStoich :=
+  crn.hasDistinctStoichColumns_iff
 /-- Sharpened column-uniqueness condition on internal stoichiometric columns: every `colY ℓ` is
 nonzero, `colY` is injective, and no column equals the negation of any column. -/
 def HasDistinctSignedInternalColumns (crn : ChemicalReactionNetwork N₁ N₂ M) : Prop :=
   (∀ ℓ, crn.colY ℓ ≠ 0) ∧ Function.Injective crn.colY ∧ ∀ ℓ m, crn.colY ℓ ≠ -crn.colY m
-theorem hasDistinctSignedInternalColumns_def (crn : ChemicalReactionNetwork N₁ N₂ M) :
-    crn.HasDistinctSignedInternalColumns ↔
-      (∀ ℓ, crn.colY ℓ ≠ 0) ∧ Function.Injective crn.colY ∧ ∀ ℓ m, crn.colY ℓ ≠ -crn.colY m :=
-  Iff.rfl
-@[simp, grind =] theorem hasDistinctSignedInternalColumns_iff
+@[grind =] theorem hasDistinctSignedInternalColumns_iff
     (crn : ChemicalReactionNetwork N₁ N₂ M) :
     crn.HasDistinctSignedInternalColumns ↔
       (∀ ℓ, crn.colY ℓ ≠ 0) ∧ Function.Injective crn.colY ∧ ∀ ℓ m, crn.colY ℓ ≠ -crn.colY m :=
   Iff.rfl
+theorem hasDistinctSignedInternalColumns_def (crn : ChemicalReactionNetwork N₁ N₂ M) :
+    crn.HasDistinctSignedInternalColumns ↔
+      (∀ ℓ, crn.colY ℓ ≠ 0) ∧ Function.Injective crn.colY ∧ ∀ ℓ m, crn.colY ℓ ≠ -crn.colY m :=
+  crn.hasDistinctSignedInternalColumns_iff
 /-- Every internal stoichiometric column under `HasDistinctSignedInternalColumns` is nonzero. -/
 theorem HasDistinctSignedInternalColumns.colY_ne_zero
     {crn : ChemicalReactionNetwork N₁ N₂ M} (h : crn.HasDistinctSignedInternalColumns)
     (ℓ : Fin M) : crn.colY ℓ ≠ 0 := h.1 ℓ
+/-- Under `HasDistinctSignedInternalColumns`, the internal stoichiometric columns are pairwise
+distinct. -/
+theorem HasDistinctSignedInternalColumns.colY_injective
+    {crn : ChemicalReactionNetwork N₁ N₂ M} (h : crn.HasDistinctSignedInternalColumns) :
+    Function.Injective crn.colY := (crn.hasDistinctSignedInternalColumns_iff.mp h).2.1
+/-- Under `HasDistinctSignedInternalColumns`, no internal stoichiometric column equals the
+negation of any internal column. -/
+theorem HasDistinctSignedInternalColumns.colY_ne_neg
+    {crn : ChemicalReactionNetwork N₁ N₂ M} (h : crn.HasDistinctSignedInternalColumns)
+    (ℓ m : Fin M) : crn.colY ℓ ≠ -crn.colY m :=
+  (crn.hasDistinctSignedInternalColumns_iff.mp h).2.2 ℓ m
 /-- Every signed internal column under `HasDistinctSignedInternalColumns` is nonzero. -/
 theorem HasDistinctSignedInternalColumns.signedCol_ne_zero
     {crn : ChemicalReactionNetwork N₁ N₂ M} (h : crn.HasDistinctSignedInternalColumns)
@@ -247,7 +262,7 @@ section FallingProduct
 def fallingProd {n : ℕ} (c : Fin n → ℝ) (m : Fin n → ℕ) : ℝ :=
   ∏ j, ∏ a ∈ Finset.range (m j), (c j - (a : ℝ))
 theorem fallingProd_def {n : ℕ} (c : Fin n → ℝ) (m : Fin n → ℕ) :
-    fallingProd c m = ∏ j, ∏ a ∈ Finset.range (m j), (c j - (a : ℝ)) := rfl
+    fallingProd c m = ∏ j, ∏ a ∈ Finset.range (m j), (c j - (a : ℝ)) := by rfl
 @[simp, grind =] theorem fallingProd_zero_right {n : ℕ} (c : Fin n → ℝ) :
     fallingProd c 0 = 1 := by simp [fallingProd_def]
 /-- Whenever every multiplicity `m j` vanishes, `fallingProd c m = 1`. -/
@@ -287,7 +302,7 @@ def shiftNatOpt {N : ℕ} (y : Fin N → ℕ) (δ : Fin N → ℤ) : Option (Fin
   if ∀ j, 0 ≤ (y j : ℤ) + δ j then some fun j ↦ ((y j : ℤ) + δ j).toNat else none
 theorem shiftNatOpt_def {N : ℕ} (y : Fin N → ℕ) (δ : Fin N → ℤ) :
     shiftNatOpt y δ =
-      if ∀ j, 0 ≤ (y j : ℤ) + δ j then some fun j ↦ ((y j : ℤ) + δ j).toNat else none := rfl
+      if ∀ j, 0 ≤ (y j : ℤ) + δ j then some fun j ↦ ((y j : ℤ) + δ j).toNat else none := by rfl
 /-- Characterization of `shiftNatOpt y δ = some u` as `(u : ℤ) = (y : ℤ) + δ`. -/
 theorem shiftNatOpt_eq_some_iff {N : ℕ} (y : Fin N → ℕ) (δ : Fin N → ℤ) (u : Fin N → ℕ) :
     shiftNatOpt y δ = some u ↔ ∀ j, (u j : ℤ) = (y j : ℤ) + δ j := by
@@ -336,36 +351,37 @@ def mesoscopicRatePos (kin : MassActionKinetics crn) (ℓ : Fin M) (V : ℝ) : �
   kin.kPos ℓ / (V * kin.avogadro) ^ ((crn.forwardMolecularity ℓ : ℤ) - 1)
 theorem mesoscopicRatePos_def (kin : MassActionKinetics crn) (ℓ : Fin M) (V : ℝ) :
     kin.mesoscopicRatePos ℓ V =
-      kin.kPos ℓ / (V * kin.avogadro) ^ ((crn.forwardMolecularity ℓ : ℤ) - 1) := rfl
+      kin.kPos ℓ / (V * kin.avogadro) ^ ((crn.forwardMolecularity ℓ : ℤ) - 1) := by rfl
 /-- Volume-scaled mesoscopic backward rate constant `k_{-\ell} / (V * N_A)^{n_{-\ell} - 1}`. -/
 def mesoscopicRateNeg (kin : MassActionKinetics crn) (ℓ : Fin M) (V : ℝ) : ℝ :=
   kin.kNeg ℓ / (V * kin.avogadro) ^ ((crn.backwardMolecularity ℓ : ℤ) - 1)
 theorem mesoscopicRateNeg_def (kin : MassActionKinetics crn) (ℓ : Fin M) (V : ℝ) :
     kin.mesoscopicRateNeg ℓ V =
-      kin.kNeg ℓ / (V * kin.avogadro) ^ ((crn.backwardMolecularity ℓ : ℤ) - 1) := rfl
+      kin.kNeg ℓ / (V * kin.avogadro) ^ ((crn.backwardMolecularity ℓ : ℤ) - 1) := by rfl
 /-- Literal volume-only forward rate constant `k_{+\ell} / V^{n_{+\ell} - 1}` without `N_A`. -/
 def mesoscopicRateLiteralPos (kin : MassActionKinetics crn) (ℓ : Fin M) (V : ℝ) : ℝ :=
   kin.kPos ℓ / V ^ ((crn.forwardMolecularity ℓ : ℤ) - 1)
 theorem mesoscopicRateLiteralPos_def (kin : MassActionKinetics crn) (ℓ : Fin M) (V : ℝ) :
-    kin.mesoscopicRateLiteralPos ℓ V = kin.kPos ℓ / V ^ ((crn.forwardMolecularity ℓ : ℤ) - 1) := rfl
+    kin.mesoscopicRateLiteralPos ℓ V = kin.kPos ℓ / V ^ ((crn.forwardMolecularity ℓ : ℤ) - 1) :=
+  by rfl
 /-- Literal volume-only backward rate constant `k_{-\ell} / V^{n_{-\ell} - 1}` without `N_A`. -/
 def mesoscopicRateLiteralNeg (kin : MassActionKinetics crn) (ℓ : Fin M) (V : ℝ) : ℝ :=
   kin.kNeg ℓ / V ^ ((crn.backwardMolecularity ℓ : ℤ) - 1)
 theorem mesoscopicRateLiteralNeg_def (kin : MassActionKinetics crn) (ℓ : Fin M) (V : ℝ) :
     kin.mesoscopicRateLiteralNeg ℓ V =
-      kin.kNeg ℓ / V ^ ((crn.backwardMolecularity ℓ : ℤ) - 1) := rfl
+      kin.kNeg ℓ / V ^ ((crn.backwardMolecularity ℓ : ℤ) - 1) := by rfl
 /-- Comparison between `mesoscopicRatePos` and `mesoscopicRateLiteralPos`, isolating
 `N_A^{n_{+\ell} - 1}`. -/
 theorem mesoscopicRatePos_eq_literal_div (kin : MassActionKinetics crn) (ℓ : Fin M) (V : ℝ) :
     kin.mesoscopicRatePos ℓ V =
       kin.mesoscopicRateLiteralPos ℓ V / kin.avogadro ^ ((crn.forwardMolecularity ℓ : ℤ) - 1) := by
-  rw [mesoscopicRatePos_def, mesoscopicRateLiteralPos_def, mul_zpow, div_div]
+  rw [kin.mesoscopicRatePos_def, kin.mesoscopicRateLiteralPos_def, mul_zpow, div_div]
 /-- Comparison between `mesoscopicRateNeg` and `mesoscopicRateLiteralNeg`, isolating
 `N_A^{n_{-\ell} - 1}`. -/
 theorem mesoscopicRateNeg_eq_literal_div (kin : MassActionKinetics crn) (ℓ : Fin M) (V : ℝ) :
     kin.mesoscopicRateNeg ℓ V =
       kin.mesoscopicRateLiteralNeg ℓ V / kin.avogadro ^ ((crn.backwardMolecularity ℓ : ℤ) - 1) := by
-  rw [mesoscopicRateNeg_def, mesoscopicRateLiteralNeg_def, mul_zpow, div_div]
+  rw [kin.mesoscopicRateNeg_def, kin.mesoscopicRateLiteralNeg_def, mul_zpow, div_div]
 /-- Nonnegativity of `mesoscopicRatePos` for `0 < V`. -/
 theorem mesoscopicRatePos_nonneg (kin : MassActionKinetics crn) (ℓ : Fin M) {V : ℝ}
     (hV : 0 < V) : 0 ≤ kin.mesoscopicRatePos ℓ V :=
@@ -383,7 +399,8 @@ def forwardRate (kin : MassActionKinetics crn) (ℓ : Fin M)
 theorem forwardRate_def (kin : MassActionKinetics crn) (ℓ : Fin M)
     (nx : Fin N₁ → ℝ) (ny : Fin N₂ → ℝ) (V : ℝ) :
     kin.forwardRate ℓ nx ny V = kin.mesoscopicRatePos ℓ V *
-      fallingProd nx (fun i ↦ crn.reactantX i ℓ) * fallingProd ny (fun j ↦ crn.reactantY j ℓ) := rfl
+      fallingProd nx (fun i ↦ crn.reactantX i ℓ) * fallingProd ny (fun j ↦ crn.reactantY j ℓ) :=
+  by rfl
 /-- Mesoscopic backward propensity rate `r_{-\ell}(n^x, n^y; V)` for reaction `ℓ`. -/
 def backwardRate (kin : MassActionKinetics crn) (ℓ : Fin M)
     (nx : Fin N₁ → ℝ) (ny : Fin N₂ → ℝ) (V : ℝ) : ℝ :=
@@ -392,14 +409,15 @@ def backwardRate (kin : MassActionKinetics crn) (ℓ : Fin M)
 theorem backwardRate_def (kin : MassActionKinetics crn) (ℓ : Fin M)
     (nx : Fin N₁ → ℝ) (ny : Fin N₂ → ℝ) (V : ℝ) :
     kin.backwardRate ℓ nx ny V = kin.mesoscopicRateNeg ℓ V *
-      fallingProd nx (fun i ↦ crn.productX i ℓ) * fallingProd ny (fun j ↦ crn.productY j ℓ) := rfl
+      fallingProd nx (fun i ↦ crn.productX i ℓ) * fallingProd ny (fun j ↦ crn.productY j ℓ) :=
+  by rfl
 /-- Under `IsSingleInputOutput`, `forwardRate` for `ℓ ≠ 0` is independent of `nx`. -/
 theorem forwardRate_of_isSingleInputOutput_ne_zero (kin : MassActionKinetics crn)
     (hio : crn.IsSingleInputOutput) {ℓ : Fin M} (hℓ : ℓ.1 ≠ 0)
     (nx : Fin N₁ → ℝ) (ny : Fin N₂ → ℝ) (V : ℝ) :
     kin.forwardRate ℓ nx ny V =
       kin.mesoscopicRatePos ℓ V * fallingProd ny (fun j ↦ crn.reactantY j ℓ) := by
-  rw [forwardRate_def, fallingProd_eq_one_of_eq_zero nx (fun i ↦ hio.reactantX_eq_zero i hℓ),
+  rw [kin.forwardRate_def, fallingProd_eq_one_of_eq_zero nx (fun i ↦ hio.reactantX_eq_zero i hℓ),
     mul_one]
 /-- Under `IsSingleInputOutput`, `backwardRate` for `ℓ.1 + 1 ≠ M` is independent of `nx`. -/
 theorem backwardRate_of_isSingleInputOutput_succ_ne (kin : MassActionKinetics crn)
@@ -407,7 +425,7 @@ theorem backwardRate_of_isSingleInputOutput_succ_ne (kin : MassActionKinetics cr
     (nx : Fin N₁ → ℝ) (ny : Fin N₂ → ℝ) (V : ℝ) :
     kin.backwardRate ℓ nx ny V =
       kin.mesoscopicRateNeg ℓ V * fallingProd ny (fun j ↦ crn.productY j ℓ) := by
-  rw [backwardRate_def, fallingProd_eq_one_of_eq_zero nx (fun i ↦ hio.productX_eq_zero i hℓ),
+  rw [kin.backwardRate_def, fallingProd_eq_one_of_eq_zero nx (fun i ↦ hio.productX_eq_zero i hℓ),
     mul_one]
 /-- Nonnegativity of `forwardRate` at nonnegative external falling products and `ℕ` counts. -/
 theorem forwardRate_nonneg_of_fallingProd_nonneg (kin : MassActionKinetics crn) (ℓ : Fin M)
@@ -447,7 +465,7 @@ theorem cmeOffDiagRate_def (kin : MassActionKinetics crn) (nx : Fin N₁ → ℝ
       ((if (fun j ↦ (v j : ℤ)) = (fun j ↦ (u j : ℤ)) + crn.colY ℓ then
           kin.forwardRate ℓ nx (fun j ↦ (u j : ℝ)) V else 0) +
         (if (fun j ↦ (v j : ℤ)) = (fun j ↦ (u j : ℤ)) - crn.colY ℓ then
-          kin.backwardRate ℓ nx (fun j ↦ (u j : ℝ)) V else 0)) := rfl
+          kin.backwardRate ℓ nx (fun j ↦ (u j : ℝ)) V else 0)) := by rfl
 /-- Nonnegativity of `cmeOffDiagRate` for `0 < V` and nonnegative external falling products. -/
 theorem cmeOffDiagRate_nonneg_of_fallingProd_nonneg (kin : MassActionKinetics crn)
     {nx : Fin N₁ → ℝ} (hfx : ∀ ℓ, 0 ≤ fallingProd nx (fun i ↦ crn.reactantX i ℓ))
@@ -475,15 +493,15 @@ def cmeGenerator (kin : MassActionKinetics crn) (S : Finset (Fin N₂ → ℕ))
 theorem cmeGenerator_def (kin : MassActionKinetics crn) (S : Finset (Fin N₂ → ℕ))
     (nx : Fin N₁ → ℝ) (V : ℝ) :
     kin.cmeGenerator S nx V =
-      ProbabilityTheory.stdRateMatrix (fun u v : S ↦ kin.cmeOffDiagRate nx V u.1 v.1) := rfl
+      ProbabilityTheory.stdRateMatrix (fun u v : S ↦ kin.cmeOffDiagRate nx V u.1 v.1) := by rfl
 theorem cmeGenerator_apply_of_ne (kin : MassActionKinetics crn) (S : Finset (Fin N₂ → ℕ))
     (nx : Fin N₁ → ℝ) (V : ℝ) {u v : S} (huv : u ≠ v) :
     kin.cmeGenerator S nx V u v = kin.cmeOffDiagRate nx V u.1 v.1 :=
-  ProbabilityTheory.stdRateMatrix_of_ne _ huv
+  ProbabilityTheory.stdRateMatrix_of_ne (fun a b : S ↦ kin.cmeOffDiagRate nx V a.1 b.1) huv
 theorem cmeGenerator_diag (kin : MassActionKinetics crn) (S : Finset (Fin N₂ → ℕ))
     (nx : Fin N₁ → ℝ) (V : ℝ) (u : S) :
     kin.cmeGenerator S nx V u u = -∑ v ∈ Finset.univ.erase u, kin.cmeOffDiagRate nx V u.1 v.1 :=
-  ProbabilityTheory.stdRateMatrix_diag _ u
+  ProbabilityTheory.stdRateMatrix_diag (fun a b : S ↦ kin.cmeOffDiagRate nx V a.1 b.1) u
 /-- `cmeGenerator` is a Markov generator when `0 < V` and external falling products are
 nonnegative. -/
 theorem isMarkovGenerator_cmeGenerator_of_fallingProd_nonneg (kin : MassActionKinetics crn)
@@ -571,7 +589,7 @@ theorem cmeOffDiagRate_eq_zero_of_ne (kin : MassActionKinetics crn) (nx : Fin N�
     (hfwd : ∀ ℓ, (fun j ↦ (v j : ℤ)) ≠ (fun j ↦ (u j : ℤ)) + crn.colY ℓ)
     (hbwd : ∀ ℓ, (fun j ↦ (v j : ℤ)) ≠ (fun j ↦ (u j : ℤ)) - crn.colY ℓ) :
     kin.cmeOffDiagRate nx V u v = 0 := by
-  rw [cmeOffDiagRate_def]
+  rw [kin.cmeOffDiagRate_def]
   exact Finset.sum_eq_zero fun ℓ _ ↦ by
     rw [ite_eq_right (hfwd ℓ), ite_eq_right (hbwd ℓ), add_zero]
 /-- Under `HasDistinctSignedInternalColumns`, the generator entry from `u` to `v = u + colY ℓ`
@@ -583,7 +601,7 @@ theorem cmeGenerator_apply_add_colY (kin : MassActionKinetics crn)
     kin.cmeGenerator S nx V u v = kin.forwardRate ℓ nx (fun j ↦ (u.1 j : ℝ)) V := by
   have huv : u ≠ v := fun heq ↦ by
     subst heq; exact huniq.colY_ne_zero ℓ (eq_zero_of_add_self hstep)
-  rw [cmeGenerator_apply_of_ne _ _ _ _ huv, cmeOffDiagRate_add_colY _ huniq _ _ hstep]
+  rw [kin.cmeGenerator_apply_of_ne _ _ _ huv, kin.cmeOffDiagRate_add_colY huniq _ _ hstep]
 /-- Under `HasDistinctSignedInternalColumns`, the generator entry from `u` to `v = u - colY ℓ`
 equals `backwardRate ℓ`. -/
 theorem cmeGenerator_apply_sub_colY (kin : MassActionKinetics crn)
@@ -596,14 +614,14 @@ theorem cmeGenerator_apply_sub_colY (kin : MassActionKinetics crn)
     have hstep' : (fun j ↦ (u.1 j : ℤ)) = (fun j ↦ (u.1 j : ℤ)) + -crn.colY ℓ := by
       simpa [sub_eq_add_neg] using hstep
     exact huniq.colY_ne_zero ℓ (neg_eq_zero.mp (eq_zero_of_add_self hstep'))
-  rw [cmeGenerator_apply_of_ne _ _ _ _ huv, cmeOffDiagRate_sub_colY _ huniq _ _ hstep]
+  rw [kin.cmeGenerator_apply_of_ne _ _ _ huv, kin.cmeOffDiagRate_sub_colY huniq _ _ hstep]
 /-- Any off-diagonal generator entry not matching `±colY ℓ` vanishes. -/
 theorem cmeGenerator_apply_eq_zero_of_ne (kin : MassActionKinetics crn)
     (S : Finset (Fin N₂ → ℕ)) (nx : Fin N₁ → ℝ) (V : ℝ) {u v : S} (huv : u ≠ v)
     (hfwd : ∀ ℓ, (fun j ↦ (v.1 j : ℤ)) ≠ (fun j ↦ (u.1 j : ℤ)) + crn.colY ℓ)
     (hbwd : ∀ ℓ, (fun j ↦ (v.1 j : ℤ)) ≠ (fun j ↦ (u.1 j : ℤ)) - crn.colY ℓ) :
     kin.cmeGenerator S nx V u v = 0 := by
-  rw [cmeGenerator_apply_of_ne _ _ _ _ huv, cmeOffDiagRate_eq_zero_of_ne _ _ _ hfwd hbwd]
+  rw [kin.cmeGenerator_apply_of_ne _ _ _ huv, kin.cmeOffDiagRate_eq_zero_of_ne _ _ hfwd hbwd]
 
 /-- Right-hand side of the chemical master equation (CME) at internal molecular count state `y`,
 summing incoming and outgoing mass-action probability fluxes over all reactions. -/
@@ -624,7 +642,7 @@ theorem cmeRHS_def (kin : MassActionKinetics crn) (p : (Fin N₂ → ℕ) → �
        (kin.forwardRate ℓ nx (fun j ↦ (y j : ℝ)) V +
           kin.backwardRate ℓ nx (fun j ↦ (y j : ℝ)) V) * p y +
        (match shiftNatOpt y (crn.colY ℓ) with
-        | some u => kin.backwardRate ℓ nx (fun j ↦ (u j : ℝ)) V * p u | none => 0)) := rfl
+        | some u => kin.backwardRate ℓ nx (fun j ↦ (u j : ℝ)) V * p u | none => 0)) := by rfl
 
 private lemma natVec_eq_of_add_eq {u₁ u₂ v : Fin N₂ → ℕ} {δ : Fin N₂ → ℤ}
     (h1 : (fun j ↦ (u₁ j : ℤ)) = (fun j ↦ (v j : ℤ)) + δ)
@@ -743,7 +761,8 @@ theorem cmeRHS_eq_vecMul_cmeGenerator (kin : MassActionKinetics crn) (S : Finset
       (shiftNatOpt_eq_some_iff y.1 δ y.1).mpr fun j ↦ by simp [hδ]
     rw [ite_eq_left hcol, ite_eq_left hcol, ite_eq_left hcol, ite_eq_left hcol,
       hs _ (neg_eq_zero.mpr hcol), hs _ hcol]; ring
-  · rw [ite_eq_right hcol, ite_eq_right hcol, ite_eq_right hcol, ite_eq_right hcol]; ring
+  · rw [ite_eq_right hcol, ite_eq_right hcol, ite_eq_right hcol, ite_eq_right hcol]
+    cases shiftNatOpt y.1 (-crn.colY ℓ) <;> cases shiftNatOpt y.1 (crn.colY ℓ) <;> ring
 
 end
 end MassActionKinetics
@@ -753,14 +772,14 @@ section Witnesses
 /-- Non-degenerate open three-cycle catalytic network with `N₁ = 2` external species, `N₂ = 3`
 internal species, and `M = 3` reactions:
 `R₁ : X₁ + Y₁ ⇌ Y₂`, `R₂ : Y₂ ⇌ Y₃`, `R₃ : Y₃ ⇌ Y₁ + X₂`. -/
-def catalyticThreeCycleCRN : ChemicalReactionNetwork 2 3 3 where
+@[expose] def catalyticThreeCycleCRN : ChemicalReactionNetwork 2 3 3 where
   reactantX := Matrix.of fun i ℓ ↦ if i = 0 ∧ ℓ = 0 then 1 else 0
   productX := Matrix.of fun i ℓ ↦ if i = 1 ∧ ℓ = 2 then 1 else 0
   reactantY := Matrix.of fun j ℓ ↦ if j.1 = ℓ.1 then 1 else 0
   productY := Matrix.of fun j ℓ ↦ if j.1 = (ℓ.1 + 1) % 3 then 1 else 0
 /-- Canonical three-state internal counting space `{(1,0,0), (0,1,0), (0,0,1)}` for
 `catalyticThreeCycleCRN`. -/
-def catalyticThreeCycleStates : Finset (Fin 3 → ℕ) :=
+@[expose] def catalyticThreeCycleStates : Finset (Fin 3 → ℕ) :=
   {fun j ↦ if j = 0 then 1 else 0, fun j ↦ if j = 1 then 1 else 0, fun j ↦ if j = 2 then 1 else 0}
 @[simp, grind =] theorem mem_catalyticThreeCycleStates_iff (x : Fin 3 → ℕ) :
     x ∈ catalyticThreeCycleStates ↔

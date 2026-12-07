@@ -24,7 +24,7 @@ import Mathlib.Tactic
 # Preliminaries: $q$-Commutators and Quantum Groups $U_q(\mathfrak{gl}_2)$, $U_q(\mathfrak{sl}_2)$
 
 This file formalizes Notation 1.1 and Section 2 of Pascal Baseilhac,
-*Freidel--Maillet type presentations of $U_q(sl_2)$* (`arXiv:2106.11715v1`,
+*Freidel--Maillet type presentations of $U_q(sl_2)$* (`arXiv:2106.11715v2`,
 `main.tex` lines 489--761), over an arbitrary field `𝕜` with
 parameter `q : 𝕜` (and over `ℂ` when bridging to `TauCeti.UqSl2.LadderModule`).
 

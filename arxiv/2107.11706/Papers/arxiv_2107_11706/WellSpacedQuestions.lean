@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Noam Benson-Tilsen, Samuel Brock, Brandon
    Faunce, Monish Kumar, Noah Dokko Stein, Joshua Zelinsky, "Total Difference Labeling of
-   Regular Infinite Graphs", arXiv:2107.11706v1 (arXiv:2107.11706),
+   Regular Infinite Graphs", arXiv:2107.11706v3 (arXiv:2107.11706),
    https://arxiv.org/abs/2107.11706, DOI: https://doi.org/10.2140/involve.2023.16.765.
    Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -19,7 +19,7 @@ public import Papers.arxiv_2107_11706.PlanarLattices
 
 This module completes the remaining Section 2 and Section 3 items of Benson-Tilsen, Brock,
 Faunce, Kumar, Stein, and Zelinsky, *Total Difference Labeling of Regular Infinite Graphs*
-(`arXiv:2107.11706v1`), under standard Lean axioms:
+(`arXiv:2107.11706v3`), under standard Lean axioms:
 
 1. **Section 2 open questions (`main.tex:265–279`)**: All eight open questions on `OS(n)`, `E(n)`,
    `D(n)`, `Mi₁(n)`, `Mi₂(n)`, and `J(n)` formalized as `Prop` definitions with `_def` and `@[simp]`

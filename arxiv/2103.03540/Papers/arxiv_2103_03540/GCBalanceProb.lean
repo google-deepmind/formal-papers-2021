@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Seong-Joon Park, Yongwoo Lee, Jong-Seon No,
    "Iterative DNA Coding Scheme With GC Balance and Run-Length Constraints Using a Greedy
-   Algorithm", arXiv:2103.03540 (v1), https://arxiv.org/abs/2103.03540, DOI:
+   Algorithm", arXiv:2103.03540 (v3), https://arxiv.org/abs/2103.03540, DOI:
    https://doi.org/10.23919/JCN.2022.000008. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -31,7 +31,7 @@ import Mathlib.Tactic.Ring
 This module formalizes the 6-tuple and prefix GC-count distributions and proves the exact
 probabilistic identities of Section III-C of Seong-Joon Park, Yongwoo Lee, and Jong-Seon No,
 *"Iterative DNA Coding Scheme With GC Balance and Run-Length Constraints Using a Greedy Algorithm"*
-(`arXiv:2103.03540v1`), connecting the generating polynomials of Equations (2)–(4) to canonical
+(`arXiv:2103.03540v3`), connecting the generating polynomials of Equations (2)–(4) to canonical
 uniform probability measures:
 
 1. **Exact 6-tuple and prefix GC-count distributions (lines 853–895)**:
@@ -81,7 +81,7 @@ uniform probability measures:
 
 ## Source correspondence
 
-- `arXiv:2103.03540v1`, Section III-C (`main.tex:824–895`), Equations (2)–(4)
+- `arXiv:2103.03540v3`, Section III-C (`main.tex:824–895`), Equations (2)–(4)
   (`main.tex:853–867`, `main.tex:893–895`) — `sixTupleGCCountFreq`,
   `sixTupleGCProb`, `sixTupleGCPolynomial`, `strandGCDistPoly`, `strandGCProbCoeff`,
   `singleIterGCBalanceProb`, `multiIterGCBalanceProb`, `uniformBlock11Measure`,

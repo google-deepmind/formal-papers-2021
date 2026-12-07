@@ -20,7 +20,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 /-!
 # Quaternion Algebra and Augmented Representations
 
-Formalizes Section II-A and Section II-B of Flamant, Miron, and Brie (`arXiv:2102.02763v1`):
+Formalizes Section II-A and Section II-B of Flamant, Miron, and Brie (`arXiv:2102.02763v2`):
 
 - Canonical imaginary units `qi`, `qj`, `qk` in `ℍ = Quaternion ℝ`, quaternion rotation
   `quatRot μ q = μ * q * μ⁻¹`, pure unit quaternion involutions `quatInvol`, and the three

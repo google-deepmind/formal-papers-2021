@@ -70,22 +70,22 @@ large-dimensional covariance cleaning with correlated samples.
 Corresponds to `main.tex` (`arXiv:2107.01352`), Sections III.A,
 III.B, IV.A (resolvent spectral formulas), and Appendix A:
 
-* ``, ``, ``, ``:
+* Eq. (16), Eq. (17), Eq. (18), Eq. (46):
   `matrixResolvent`, `isUnit_smul_one_sub_of_im_ne_zero`, `mul_matrixResolvent`,
   `matrixResolvent_map_ofReal_eq_sum`, `matrixResolvent_mulVec_of_mulVec_eq_smul`,
   `finiteStieltjes`, `stieltjesTransform`, `stieltjesTransform_eq_integral`,
   `finiteStieltjes_map_ofReal_eq_stieltjesTransform`.
-* ``, ``, ``, ``, ``:
+* Eq. (19), Eq. (20), Eq. (21), Eq. (44), Eq. (45):
   `densityHilbert`, `tendsto_stieltjesTransform_sokhotski`,
   `tendsto_smul_im_matrixResolvent_eigenspace`,
   `tendsto_mul_im_dotProduct_matrixResolvent_eigenspace`,
   `tendsto_mul_im_inner_matrixResolvent_eigenspace`.
-* ``, ``, ``, ``, ``:
+* Eq. (22), Eq. (23), Eq. (24), Eq. (25), Eq. (26):
   `matrixMTransform`, `matrixMTransform_eq_mul_matrixResolvent`, `finiteMTransform`,
   `scalarMTransform`, `scalarMTransform_eq_integral`, `measureMoment`, `matrixMoment`,
   `scalarMTransform_eq_tsum`, `psiTransform`, `psiTransform_eq_scalarMTransform_inv`,
   `psiTransform_eq_tsum`, `psiTransform_conj`, `hasStrictDerivAt_psiTransform_zero`.
-* ``, ``, ``, ``:
+* Eq. (27), Eq. (28), Eq. (29), Eq. (64):
   `HasCompactNonzeroMean`, `chiTransform`, `chiTransform_zero`,
   `eventually_chiTransform_psiTransform`, `eventually_psiTransform_chiTransform`,
   `hasStrictDerivAt_chiTransform_zero`, `eventually_chiTransform_conj`, `sTransform`,
@@ -541,9 +541,8 @@ def matrixMTransform {N : ℕ} (E : Matrix (Fin N) (Fin N) ℂ) (z : ℂ) :
 theorem matrixMTransform_def {N : ℕ} (E : Matrix (Fin N) (Fin N) ℂ) (z : ℂ) :
     matrixMTransform E z = z • matrixResolvent E z - 1 := by rw [matrixMTransform]
 
-/-- At $z = 0$, $M_E(0) = -I$. -/
-@[simp, grind =]
-theorem matrixMTransform_zero {N : ℕ} (E : Matrix (Fin N) (Fin N) ℂ) :
+/-- At $z = 0$ for an invertible matrix $E$, $M_E(0) = -I$. -/
+theorem matrixMTransform_zero {N : ℕ} {E : Matrix (Fin N) (Fin N) ℂ} (_hE : IsUnit E) :
     matrixMTransform E 0 = -1 := by simp [matrixMTransform_def]
 
 /-- Algebraic factorization $M_E(z) = E G_E(z)$ whenever $z I - E$ is invertible. -/
@@ -599,9 +598,10 @@ def scalarMTransform (ρ : Measure ℝ) (z : ℂ) : ℂ := z * stieltjesTransfor
 theorem scalarMTransform_def (ρ : Measure ℝ) (z : ℂ) :
     scalarMTransform ρ z = z * stieltjesTransform ρ z - 1 := by rw [scalarMTransform]
 
-/-- At $z = 0$, $m_\rho(0) = -1$. -/
-@[simp, grind =]
-theorem scalarMTransform_zero (ρ : Measure ℝ) : scalarMTransform ρ 0 = -1 := by
+/-- At $z = 0$ when $0 \notin \mathrm{supp}(\rho)$ for a probability measure $\rho$,
+$m_\rho(0) = -1$. -/
+theorem scalarMTransform_zero {ρ : Measure ℝ} [_hρ : IsProbabilityMeasure ρ] (_h0 : 0 ∉ ρ.support) :
+    scalarMTransform ρ 0 = -1 := by
   simp [scalarMTransform_def]
 
 /-- Empirical spectral measure bridge for `finiteMTransform` when $\mathrm{Im}\,z \neq 0$. -/
@@ -995,7 +995,8 @@ theorem chiTransform_def (ρ : Measure ℝ) (w : ℂ) :
             (Complex.ofReal_ne_zero.mpr h.2.2)).toOpenPartialHomeomorph (psiTransform ρ)).symm w)
         (fun _ ↦ 0) := by rw [chiTransform]
 
-/-- Outside `HasCompactNonzeroMean`, `chiTransform ρ` vanishes identically. -/
+/-- Totalization fallback of `chiTransform`: outside `HasCompactNonzeroMean`, the Lean definition
+`chiTransform ρ w` evaluates to the dummy value `0` (not a mathematical claim about $\chi_\rho$). -/
 theorem chiTransform_of_not_hasCompactNonzeroMean {ρ : Measure ℝ}
     (hρ : ¬ HasCompactNonzeroMean ρ) (w : ℂ) : chiTransform ρ w = 0 := by
   classical
@@ -1007,15 +1008,13 @@ private lemma chiTransform_eq_localInverse {ρ : Measure ℝ} (hρ : HasCompactN
       (psiTransform ρ) (measureMoment ρ 1 : ℂ) 0 (Complex.ofReal_ne_zero.mpr h.2.2) := by
   intro _ _; ext w; rw [chiTransform_def]; exact dite_eq_left_of_eq_true (eq_true hρ) ▸ rfl
 
-/-- At $w = 0$, $\chi_\rho(0) = 0$. -/
-@[simp, grind =]
-theorem chiTransform_zero (ρ : Measure ℝ) : chiTransform ρ 0 = 0 := by
-  by_cases hρ : HasCompactNonzeroMean ρ
-  · obtain ⟨_, hsupp, hmean⟩ := (hasCompactNonzeroMean_iff ρ).mp hρ
-    rw [chiTransform_eq_localInverse hρ]; simpa [psiTransform_zero] using
-      ((hasStrictDerivAt_psiTransform_zero hsupp).hasStrictFDerivAt_equiv
-        (Complex.ofReal_ne_zero.mpr hmean)).localInverse_apply_image
-  · exact chiTransform_of_not_hasCompactNonzeroMean hρ 0
+/-- At $w = 0$ under `HasCompactNonzeroMean ρ`, $\chi_\rho(0) = 0$. -/
+theorem chiTransform_zero {ρ : Measure ℝ} (hρ : HasCompactNonzeroMean ρ) :
+    chiTransform ρ 0 = 0 := by
+  obtain ⟨_, hsupp, hmean⟩ := (hasCompactNonzeroMean_iff ρ).mp hρ
+  rw [chiTransform_eq_localInverse hρ]; simpa [psiTransform_zero] using
+    ((hasStrictDerivAt_psiTransform_zero hsupp).hasStrictFDerivAt_equiv
+      (Complex.ofReal_ne_zero.mpr hmean)).localInverse_apply_image
 
 /-- Left functional inverse identity $\chi_\rho(\psi_\rho(z)) = z$ near $z = 0$. -/
 theorem eventually_chiTransform_psiTransform {ρ : Measure ℝ} (hρ : HasCompactNonzeroMean ρ) :
@@ -1115,9 +1114,8 @@ theorem sTransform_def (ρ : Measure ℝ) (w : ℂ) :
       if w = 0 then (measureMoment ρ 1 : ℂ)⁻¹ else ((1 + w) / w) * chiTransform ρ w := by
   rw [sTransform]
 
-/-- At $w = 0$, $S_\rho(0) = m_{\rho, 1}^{-1}$. -/
-@[simp, grind =]
-theorem sTransform_zero (ρ : Measure ℝ) :
+/-- At $w = 0$ under `HasCompactNonzeroMean ρ`, $S_\rho(0) = m_{\rho, 1}^{-1}$. -/
+theorem sTransform_zero {ρ : Measure ℝ} (_hρ : HasCompactNonzeroMean ρ) :
     sTransform ρ 0 = (measureMoment ρ 1 : ℂ)⁻¹ := by simp [sTransform_def]
 
 /-- For $w \neq 0$, $S_\rho(w) = \frac{1 + w}{w}\chi_\rho(w)$. -/
@@ -1130,10 +1128,10 @@ theorem continuousAt_sTransform_zero {ρ : Measure ℝ} (hρ : HasCompactNonzero
     ContinuousAt (sTransform ρ) 0 := by
   rw [← continuousWithinAt_compl_self]
   change Tendsto (sTransform ρ) (𝓝[≠] 0) (𝓝 (sTransform ρ 0))
-  rw [sTransform_zero]
+  rw [sTransform_zero hρ]
   have hslope0 : Tendsto (fun w : ℂ ↦ w⁻¹ * chiTransform ρ w) (𝓝[≠] 0)
       (𝓝 ((measureMoment ρ 1 : ℂ)⁻¹)) := by
-    simpa [slope_def_field, chiTransform_zero] using
+    simpa [slope_def_field, chiTransform_zero hρ] using
       (hasStrictDerivAt_chiTransform_zero hρ).hasDerivAt.tendsto_slope_zero
   have h1w : Tendsto (fun w : ℂ ↦ 1 + w) (𝓝[≠] 0) (𝓝 (1 + (0 : ℂ))) :=
     tendsto_nhdsWithin_of_tendsto_nhds ((continuous_const.add continuous_id').tendsto (0 : ℂ))
@@ -1147,7 +1145,10 @@ $\chi_\rho(w) = \frac{w}{1 + w} S_\rho(w)$. -/
 theorem chiTransform_eq_mul_sTransform (ρ : Measure ℝ) {w : ℂ} (hw : w ≠ -1) :
     chiTransform ρ w = (w / (1 + w)) * sTransform ρ w := by
   by_cases hw0 : w = 0
-  · subst hw0; simp
+  · subst hw0
+    by_cases hρ : HasCompactNonzeroMean ρ
+    · simp [chiTransform_zero hρ]
+    · simp [chiTransform_of_not_hasCompactNonzeroMean hρ 0]
   · have h1w : 1 + w ≠ 0 := fun h ↦ hw (eq_neg_of_add_eq_zero_right h)
     rw [sTransform_of_ne_zero ρ hw0]; field_simp [hw0, h1w]
 
@@ -1162,7 +1163,7 @@ theorem eventually_sTransform_conj {ρ : Measure ℝ} (hρ : HasCompactNonzeroMe
     ∀ᶠ w in 𝓝 0, sTransform ρ (star w) = star (sTransform ρ w) := by
   filter_upwards [eventually_chiTransform_conj hρ] with w hw
   by_cases hw0 : w = 0
-  · subst hw0; simp [RCLike.star_def]
+  · subst hw0; simp [sTransform_zero hρ, RCLike.star_def]
   · rw [sTransform_of_ne_zero ρ (star_ne_zero.mpr hw0), sTransform_of_ne_zero ρ hw0, hw]; simp
 
 /-- Closed-form $\chi$-transform of a Dirac point mass $\delta_c$ ($c \neq 0$) near $0$:
@@ -1190,7 +1191,7 @@ theorem eventually_sTransform_dirac {c : ℝ} (hc : c ≠ 0) :
     (by fun_prop : ContinuousAt (fun w : ℂ ↦ 1 + w) 0).eventually_ne (by simp)
   filter_upwards [eventually_chiTransform_dirac hc, h1w] with w hchi h1
   by_cases hw0 : w = 0
-  · subst hw0; simp
+  · subst hw0; simp [sTransform_zero (hasCompactNonzeroMean_dirac hc)]
   · rw [sTransform_of_ne_zero _ hw0, hchi]; field_simp [hw0, h1, hcc]
 
 /-! ### Self-Adjoint Free Product and Voiculescu's $S$-Series Multiplicativity -/
@@ -1432,7 +1433,8 @@ theorem sTransform_rect_eq {μ_WV μ_VW : Measure ℝ} [IsFiniteMeasure μ_VW]
   filter_upwards [hchi, hden] with w hw_chi hw_den
   by_cases hw0 : w = 0
   · subst hw0
-    simp only [mul_zero, add_zero, mul_one, div_one, sTransform_zero, hm1, Complex.ofReal_mul]
+    simp only [mul_zero, add_zero, mul_one, div_one, sTransform_zero hWV, sTransform_zero hVW, hm1,
+      Complex.ofReal_mul]
     field_simp [hqc, Complex.ofReal_ne_zero.mpr hWV_mean]
   · rw [sTransform_of_ne_zero μ_WV hw0, sTransform_of_ne_zero μ_VW (mul_ne_zero hqc hw0), hw_chi]
     generalize chiTransform μ_VW ((q : ℂ) * w) = u

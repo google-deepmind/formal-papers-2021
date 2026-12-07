@@ -42,7 +42,7 @@ import TauCeti.RingTheory.Ideal.LiesOver
 # The Local Count for `arXiv:2111.02562`
 
 This module formalizes Section 3 (*The local count*) of Nuno Arala's paper
-*"On the density of a set of primes associated to an elliptic curve"* (`arXiv:2111.02562v1`),
+*"On the density of a set of primes associated to an elliptic curve"* (`arXiv:2111.02562v3`),
 along with the reusable general-`N` Chebotarev-to-`GL₂(ℤ/Nℤ)` density bridge and a concrete
 non-vacuity witness:
 

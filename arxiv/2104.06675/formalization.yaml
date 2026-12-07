@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2104.06675"
-  description: "Lean 4 formalization of \"FrankWolfe.jl: a high-performance and flexible toolbox for Frank-Wolfe algorithms and Conditional Gradients\" (arXiv:2104.06675v1)."
+  description: "Lean 4 formalization of \"FrankWolfe.jl: a high-performance and flexible toolbox for Frank-Wolfe algorithms and Conditional Gradients\" (arXiv:2104.06675v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -22,12 +22,12 @@ sources:
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2021
-    url: "https://arxiv.org/abs/2104.06675v1"
+    url: "https://arxiv.org/abs/2104.06675v2"
     source_category: "arxiv"
     arxiv: "2104.06675"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-04-14"
-    updated_date: "2021-04-14"
+    updated_date: "2021-10-05"
 
 classification:
   arxiv:

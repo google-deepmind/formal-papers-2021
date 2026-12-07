@@ -31,7 +31,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 
 This module formalizes Section 9 (`\label{sap2}`, *Exclusion processes*, lines 2392–2533) of
 Angèle Bouley and Claudio Landim, *Thermodynamics of nonequilibrium driven diffusive systems in
-weak contact with boundary reservoirs* (`arXiv:2112.01091v1`), proved under standard Lean axioms:
+weak contact with boundary reservoirs* (`arXiv:2112.01091v2`), proved under standard Lean axioms:
 
 1. **Microscopic exclusion generator and equilibrium Bernoulli product stationarity** (`exclOcc`,
    `exclSwap`, `exclCreate`, `exclAnnihilate`, `exclExtNeighbors`, `exclBulkRate`, `exclBdRate`,

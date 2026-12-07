@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sarper Aydın, Sina Arefizadeh, Ceyhun
    Eksin, "Decentralized Fictitious Play in Near-Potential Games with Time-Varying Communication
-   Networks", arXiv:2103.09845, https://arxiv.org/abs/2103.09845. Original paper copyright (c)
+   Networks", arXiv:2103.09845v1, https://arxiv.org/abs/2103.09845v1. Original paper copyright (c)
    2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -17,16 +17,16 @@ public import Papers.arxiv_2103_09845.PotentialImprovement
 
 Formalizes the main convergence results of Sarper Aydın, Sina Arefizadeh, and Ceyhun Eksin,
 *Decentralized Fictitious Play in Near-Potential Games with Time-Varying Communication Networks*
-(`arXiv:2103.09845`, Section 4.2, Theorem 1 `\label{thm_min}` and Corollary 1 `\label{cor_1}`):
+(`arXiv:2103.09845v1`, Section 4.2, Theorem 1 and Corollary 1):
 
 1. **Finite-time entry into approximate potential level sets (`eventually_mem_potentialLevelSet`,
-   Theorem 1 `\label{thm_min}`)**: Under Assumptions 1–4 (`HasConnectedPersistentGraph`,
+   Theorem 1)**: Under Assumptions 1–4 (`HasConnectedPersistentGraph`,
    `HasBoundedCommInterval`, `HasValidCommWeights`, `HasBoundedPotential`) and
    `IsClosestPotentialGame u Φ δ` ($\delta \ge 0$), for every $\varepsilon > 0$ there exists
    $T_\varepsilon \in \mathbb{N}$ such that $f_t \in C_{N\delta + \varepsilon}$ for all
    $t > T_\varepsilon$.
 2. **Asymptotic convergence to $C_{N\delta}$ (`eventually_mem_openNeighborhood`,
-   `tendsto_infDist_potentialLevelSet`, Corollary 1 `\label{cor_1}`)**: Every open
+   `tendsto_infDist_potentialLevelSet`, Corollary 1)**: Every open
    $\xi$-neighborhood $S_\xi$ ($\xi > 0$) of $C_{N\delta}$ contains $f_t$ for all sufficiently
    large $t$, so $\lim_{t \to \infty} \inf_{z \in C_{N\delta}} \|z - f_t\|_1 = 0$.
 3. **Exact potential specialization (`tendsto_infDist_exactPotentialLevelSet`, `main.tex:464`)**:
@@ -35,12 +35,12 @@ Formalizes the main convergence results of Sarper Aydın, Sina Arefizadeh, and C
 
 ## Main declarations
 
-- `eventually_mem_potentialLevelSet`: Theorem 1 (`\label{thm_min}`, `\label{eq_near_eq}`).
+- `eventually_mem_potentialLevelSet`: Theorem 1 (eq. (18)).
 - `distToTarget`: $\ell^1$ distance $\inf_{z \in C_{N\delta}} \mathrm{profileDist}(z, \sigma)$
   from a mixed profile $\sigma$ to the target set $C_{N\delta}$.
 - `eventually_mem_openNeighborhood`: finite-time entry into every $\xi$-neighborhood $S_\xi$ of
   $C_{N\delta}$ (`main.tex:455`).
-- `tendsto_infDist_potentialLevelSet`: Corollary 1 (`\label{cor_1}`, `main.tex:448-462`).
+- `tendsto_infDist_potentialLevelSet`: Corollary 1 (`main.tex:448-462`).
 - `tendsto_infDist_exactPotentialLevelSet`: exact-potential game ($\delta = 0$) specialization
   (`main.tex:464`).
 - `exists_nontrivial_closest_potential_dfp_instance`: joint satisfiability witness on a strict
@@ -48,9 +48,8 @@ Formalizes the main convergence results of Sarper Aydın, Sina Arefizadeh, and C
 
 ## Source correspondence
 
-- `\label{thm_min}`, `\label{eq_near_eq}`, `\label{eq_inc_mod}`, `\label{eq_sup}`,
-  `\label{eq_eps}`, `\label{eq_eps_2}` (`main.tex:391-441`): `eventually_mem_potentialLevelSet`.
-- `\label{cor_1}` (`main.tex:448-462`): `distToTarget`, `eventually_mem_openNeighborhood`,
+- Theorem 1, eqs. (18)–(23) (`main.tex:391-441`): `eventually_mem_potentialLevelSet`.
+- Corollary 1 (`main.tex:448-462`): `distToTarget`, `eventually_mem_openNeighborhood`,
   `tendsto_infDist_potentialLevelSet`.
 - Exact potential case $\delta = 0$ (`main.tex:464`): `tendsto_infDist_exactPotentialLevelSet`.
 
@@ -142,7 +141,7 @@ private lemma half_mul_le_sum_shifted_harmonic (T₁ m : ℕ) :
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {A : ι → Type*} [∀ i, Fintype (A i)]
 
-/-- Theorem 1 (`\label{thm_min}`, `\label{eq_near_eq}`, `main.tex:391-441`): under Assumptions 1–4
+/-- Theorem 1 (eq. (18), `main.tex:391-441`): under Assumptions 1–4
 (`HasConnectedPersistentGraph`, `HasBoundedCommInterval`, `HasValidCommWeights`,
 `HasBoundedPotential`) and `IsClosestPotentialGame u Φ δ` ($\delta \ge 0$), for any
 $\varepsilon > 0$ there exists $T_\varepsilon \in \mathbb{N}$ such that for all
@@ -346,7 +345,7 @@ theorem eventually_mem_openNeighborhood [Nonempty (Σ i : ι, (∀ j, A j) × A 
     eventually_mem_potentialLevelSet hconn hTB hw hclose hbdd hdfp hq_inv_pos
   exact ⟨T_ξ, fun t ht ↦ hsub (hT t ht)⟩
 
-/-- Corollary 1 (`\label{cor_1}`, `main.tex:448-462`): under Assumptions 1–4 and
+/-- Corollary 1 (`main.tex:448-462`): under Assumptions 1–4 and
 `IsClosestPotentialGame u Φ δ`, the DFP empirical frequency trajectory
 $\{f_t\}_{t \ge 0}$ converges in $\ell^1$ distance to $C_{N\delta}$:
 $$\lim_{t \to \infty} \inf_{z \in C_{N\delta}} \mathrm{profileDist}(z, f_t) = 0.$$ -/

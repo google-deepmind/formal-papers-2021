@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jonas Berx, Joseph O. Indekeu, "The BLUES
    function method applied to partial differential equations and analytic approximants for
-   interface growth under shear", arXiv:2103.08356 (v1), https://arxiv.org/abs/2103.08356, DOI:
+   interface growth under shear", arXiv:2103.08356 (v4), https://arxiv.org/abs/2103.08356, DOI:
    https://doi.org/10.1103/PhysRevResearch.3.033113. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -31,7 +31,7 @@ import Mathlib.RingTheory.Polynomial.Pochhammer
 /-!
 # Diffusion Equation with Power-Law Nonlinearity $u^m u_x^n$
 
-Formalizes Section 4 (`sec:general`) of Berx and Indekeu (`arXiv:2103.08356v1`):
+Formalizes Section 4 (`sec:general`) of Berx and Indekeu (`arXiv:2103.08356v4`):
 
 1. **PDE, Gaussian initial datum, and zeroth BLUES approximant**: the nonlinear diffusion equation
    $u_t - D u_{xx} - u^m u_x^n = 0$ with Gaussian initial profile

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Edileno de Almeida Santos, Sergio
    Rodrigues, "Positive characteristic Darboux-Jouanolou integrability of differential forms",
-   arXiv:2102.00520, https://arxiv.org/abs/2102.00520, DOI:
+   arXiv:2102.00520v1, https://arxiv.org/abs/2102.00520v1, DOI:
    https://doi.org/10.1016/j.jpaa.2022.107195. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -25,14 +25,15 @@ import TauCeti.RingTheory.MvPolynomial.RestrictTotalDegree
 /-!
 # Filtrations by $p$-Degree, Jouanolou Dimensions, and Cofactors
 
-This module formalizes the $p$-degree filtrations, dimension bounds (`D:NK`), canonical
-polynomial-to-rational form embeddings (`main.tex:300-350`), and cofactor degree/Nullstellensatz
-properties (`main.tex:480-488`) inside `namespace Papers.«arxiv-2102.00520»`:
+This module formalizes the $p$-degree filtrations, dimension bounds (Definition 2.4,
+`main.tex:320-337`), canonical polynomial-to-rational form embeddings (`main.tex:300-350`), and
+cofactor degree/Nullstellensatz properties (`main.tex:480-488`) inside
+`namespace Papers.arxiv_2102_00520`:
 
 1. Filtrations `polyPDegSubmodule` ($\mathcal{M}_d$), `ratPDegSubspace` ($\mathcal{L}_d$), and
    `ratFormsOfPDegree` ($\Omega^r_{\mathcal{L}_d / K(z^p)}$), stabilizing at $s(d) = \min(d,
    n(p-1))$.
-2. Exact formula and upper bound `dimN_le_min` (`D:NK`, `main.tex:334`):
+2. Exact formula and upper bound `dimN_le_min` (Definition 2.4, `main.tex:320-337`):
    $N_K(n, d, r) \le \min\{\binom{n}{r} p^n, \dim_K \Omega^r_d(K^n)\}$.
 3. Coordinate-basis compatibility and injectivity of `toRatForm`, plus the canonical inclusion
    $\Omega^r_d(K^n) \to \Omega^r_{\mathcal{L}_{s(d)} / K(z^p)}$ (`main.tex:350`).
@@ -41,14 +42,14 @@ properties (`main.tex:480-488`) inside `namespace Papers.«arxiv-2102.00520»`:
 
 ## Main declarations
 
-* `Papers.«arxiv-2102.00520».polyPDegSubmodule_eq_top`,
-  `Papers.«arxiv-2102.00520».ratPDegSubspace_eq_top`,
-  `Papers.«arxiv-2102.00520».ratFormsOfPDegree_eq_top`
-* `Papers.«arxiv-2102.00520».dimN_eq`, `Papers.«arxiv-2102.00520».dimN_le_min`
-* `Papers.«arxiv-2102.00520».toRatForm_injective`,
-  `Papers.«arxiv-2102.00520».toRatForm_mem_ratFormsOfPDegree`
-* `Papers.«arxiv-2102.00520».cofactor_mem_polyFormsOfDegree`,
-  `Papers.«arxiv-2102.00520».isInvariantPoly_iff_zeroLocus`
+* `Papers.arxiv_2102_00520.polyPDegSubmodule_eq_top`,
+  `Papers.arxiv_2102_00520.ratPDegSubspace_eq_top`,
+  `Papers.arxiv_2102_00520.ratFormsOfPDegree_eq_top`
+* `Papers.arxiv_2102_00520.dimN_eq`, `Papers.arxiv_2102_00520.dimN_le_min`
+* `Papers.arxiv_2102_00520.toRatForm_injective`,
+  `Papers.arxiv_2102_00520.toRatForm_mem_ratFormsOfPDegree`
+* `Papers.arxiv_2102_00520.cofactor_mem_polyFormsOfDegree`,
+  `Papers.arxiv_2102_00520.isInvariantPoly_iff_zeroLocus`
 -/
 
 public section
@@ -266,7 +267,7 @@ theorem ratFormsOfPDegree_eq_top [Fact p.Prime] [CharP K p] (r : ℕ) {d : ℕ}
 
 /-- `K(z^p)`-linear equivalence identifying `ratFormsOfPDegree K n r p d` with
 `(Set.powersetCard (Fin n) r → ratPDegSubspace K n p d)` (coordinatewise formulation of
-`Ω^r_0(K^n) ⊗_K L_d`, `main.tex:330`). -/
+`Ω^r_0(K^n) ⊗_K L_d`, Definition 2.4, `main.tex:320-337`). -/
 noncomputable def ratFormsOfPDegreeEquiv (r : ℕ) [NeZero p] (d : ℕ) :
     ratFormsOfPDegree K n r p d ≃ₗ[ratDiffConstants K n p]
       (Set.powersetCard (Fin n) r → ratPDegSubspace K n p d) where
@@ -310,7 +311,8 @@ private lemma card_powersetCard_fin (r : ℕ) :
     Fintype.card (Set.powersetCard (Fin n) r) = n.choose r := by
   rw [Fintype.card_eq_nat_card, Set.powersetCard.card, Nat.card_eq_fintype_card, Fintype.card_fin]
 
-/-- Exact formula for Jouanolou's dimension `dimN K n d r p` (`D:NK`, `main.tex:334`). -/
+/-- Exact formula for Jouanolou's dimension `dimN K n d r p`
+(Definition 2.4, `main.tex:320-337`). -/
 theorem dimN_eq [Fact p.Prime] [CharP K p] (d r : ℕ) :
     dimN K n d r p =
       n.choose r * Fintype.card { m : PMonomialIndex p n // (∑ j : Fin n, (m j : ℕ)) ≤ d } := by
@@ -373,7 +375,7 @@ theorem finrank_polyFormsOfDegree (r d : ℕ) :
     TauCeti.finrank_restrictTotalDegree, Fintype.card_fin]
 
 /-- Dimension upper bound `N_K(n, d, r) ≤ min ((n.choose r) * p ^ n) (dim_K Ω^r_d(K^n))`
-(`D:NK`, `main.tex:334`). -/
+(Definition 2.4, `main.tex:320-337`). -/
 theorem dimN_le_min [Fact p.Prime] [CharP K p] (d r : ℕ) :
     dimN K n d r p ≤ min (n.choose r * p ^ n) (Module.finrank K (polyFormsOfDegree K n r d)) := by
   rw [dimN_eq, finrank_polyFormsOfDegree]

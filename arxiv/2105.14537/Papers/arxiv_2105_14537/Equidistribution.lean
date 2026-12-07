@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -17,8 +17,8 @@ import Mathlib.Tactic
 /-!
 # Zero-DNA Coronas and Non-Equidistribution of Pure Mediant Subdivision
 
-Formalization of Remark `` and `` (`fib.tex:3725-3742`) of Shai Haran,
-*Meditations on the Farey Fractal* (`arXiv:2105.14537v1`), proved under standard Lean axioms.
+Formalization of Remark 10.13 and (10.14) (`fib.tex:3725-3742`) of Shai Haran,
+*Meditations on the Farey Fractal* (`arXiv:2105.14537v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -27,7 +27,7 @@ Formalization of Remark `` and `` (`fib.tex:3725-3742`) of Shai Haran,
   `vertexList_zeroDNACorona_succ`, `toPartialIdeal_zeroDNACorona_succ`,
   `vertex_zeroDNACorona_two_mul`, `vertex_zeroDNACorona_two_mul_add_one`,
   `zeroDNAVertex`, `zeroDNAVertex_one`.
-- Quadratic discrepancy $S_n$ (``) and $\delta_2(c(n))$:
+- Quadratic discrepancy $S_n$ ((10.14)) and $\delta_2(c(n))$:
   `zeroDNADiscrepancy`, `zeroDNADiscrepancy_eq_sum_coords`,
   `zeroDNADiscrepancy_eq_deltaP_two`, `zeroDNADiscrepancy_succ_eq_add_odd`,
   `zeroDNADiscrepancy_succ_eq_add_odd_fin`.
@@ -197,13 +197,13 @@ theorem toPartialIdeal_compVec_zero (c : IdealSet) :
   PartialIdeal.ext (vertexList_compVec_zero c)
 
 /-- Operadic recurrence for zero-DNA coronas: $c(n+1) = c(n) \circ \{\nu_0\}$
-(Remark ``). -/
+(Remark 10.13). -/
 theorem zeroDNACorona_succ_eq_comp (n : ℕ) :
     (Corona.zeroDNACorona (n + 1)).1 = (Corona.zeroDNACorona n).1.comp (fun _ ↦ intIdeal 0) := by
   rw [Corona.zeroDNACorona_succ, compVecCorona_val, IdealSet.compVec_def]
   rfl
 
-/-- Carrier mediant-subdivision step for zero-DNA coronas (Remark ``):
+/-- Carrier mediant-subdivision step for zero-DNA coronas (Remark 10.13):
 $c(n+1)$ is obtained from $c(n)$ by adding all consecutive boundary mediants $c_i + c_{i+1}$. -/
 theorem zeroDNACorona_succ_eq_biUnion_mediant (n : ℕ) :
     (Corona.zeroDNACorona (n + 1)).1.carrier =
@@ -213,7 +213,7 @@ theorem zeroDNACorona_succ_eq_biUnion_mediant (n : ℕ) :
   rw [Corona.zeroDNACorona_succ, compVecCorona_val]
   exact carrier_compVec_zero (Corona.zeroDNACorona n).1
 
-/-- Boundary vertex list recurrence for zero-DNA coronas (Remark ``). -/
+/-- Boundary vertex list recurrence for zero-DNA coronas (Remark 10.13). -/
 theorem vertexList_zeroDNACorona_succ (n : ℕ) :
     (Corona.zeroDNACorona (n + 1)).1.vertexList =
       insertMediantsVertices (Corona.zeroDNACorona n).1.vertexList
@@ -228,7 +228,7 @@ theorem toPartialIdeal_zeroDNACorona_succ (n : ℕ) :
   PartialIdeal.ext (vertexList_zeroDNACorona_succ n)
 
 /-- Even boundary vertices of $c(n+1)$ reproduce the boundary vertices of $c(n)$
-(Remark ``). -/
+(Remark 10.13). -/
 theorem vertex_zeroDNACorona_two_mul (n : ℕ) (j : Fin (2 ^ n + 1)) :
     (Corona.zeroDNACorona (n + 1)).1.vertex
         ⟨2 * j.1, by rw [Corona.m_zeroDNACorona, pow_succ']; have := j.2; omega⟩ =
@@ -251,7 +251,7 @@ theorem vertex_zeroDNACorona_two_mul (n : ℕ) (j : Fin (2 ^ n + 1)) :
   exact h1.trans (hstep.trans (toPartialIdeal_vertex c ⟨j.1, hjp⟩))
 
 /-- Odd boundary vertices of $c(n+1)$ are the mediants of consecutive boundary vertices of $c(n)$
-(Remark ``). -/
+(Remark 10.13). -/
 theorem vertex_zeroDNACorona_two_mul_add_one (n : ℕ) (j : Fin (2 ^ n)) :
     (Corona.zeroDNACorona (n + 1)).1.vertex
         ⟨2 * j.1 + 1, by rw [Corona.m_zeroDNACorona, pow_succ']; have := j.2; omega⟩ =
@@ -355,7 +355,7 @@ theorem zeroDNAVertex_one (n : ℕ) :
     · rw [hxy.2, FareyVertex.zero_y]; rfl
 
 /-- For $1 \le i \le 2^n - 1$, `zeroDNAVertex n i` is the $(i-1)$-th element of the strictly
-increasing sorted list of $c(n)$ (Remark ``). -/
+increasing sorted list of $c(n)$ (Remark 10.13). -/
 theorem zeroDNAVertex_succ_eq_sortedList (n : ℕ) (k : Fin (2 ^ n - 1)) :
     zeroDNAVertex n (k.1 + 1) =
       (((Corona.zeroDNACorona n).1.sortedList[k.1]'(by
@@ -373,7 +373,7 @@ theorem zeroDNAVertex_succ_eq_sortedList (n : ℕ) (k : Fin (2 ^ n - 1)) :
       Option.map_some])
 
 /-- Quadratic discrepancy $S_n = \sum_{i=1}^{2^n-1} |i / 2^n - H(c(n)_i)|^2$ of the zero-DNA
-height-$n$ corona $c(n)$ (Remark ``, ``). -/
+height-$n$ corona $c(n)$ (Remark 10.13, (10.14)). -/
 @[expose] noncomputable def zeroDNADiscrepancy (n : ℕ) : ℝ :=
   ∑ i ∈ Finset.Ico (1 : ℕ) (2 ^ n),
     |((i : ℝ) / (2 ^ n : ℝ)) - potentialH (zeroDNAVertex n i)| ^ 2
@@ -383,7 +383,7 @@ lemma zeroDNADiscrepancy_def (n : ℕ) :
       ∑ i ∈ Finset.Ico (1 : ℕ) (2 ^ n),
         |((i : ℝ) / (2 ^ n : ℝ)) - potentialH (zeroDNAVertex n i)| ^ 2 := rfl
 
-/-- Coordinate form of ``:
+/-- Coordinate form of (10.14):
 $S_n = \sum_{i=1}^{2^n-1} |i / 2^n - y_i / (x_i + y_i)|^2$. -/
 theorem zeroDNADiscrepancy_eq_sum_coords (n : ℕ) :
     zeroDNADiscrepancy n =
@@ -393,7 +393,7 @@ theorem zeroDNADiscrepancy_eq_sum_coords (n : ℕ) :
             (((zeroDNAVertex n i).x : ℝ) + ((zeroDNAVertex n i).y : ℝ))| ^ 2 :=
   Finset.sum_congr rfl fun i _ ↦ by rw [potentialH_eq_div]
 
-/-- Equality $S_n = \delta_2(c(n))$ connecting `` to ``. -/
+/-- Equality $S_n = \delta_2(c(n))$ connecting (10.14) to (10.7). -/
 theorem zeroDNADiscrepancy_eq_deltaP_two (n : ℕ) :
     zeroDNADiscrepancy n = deltaP 2 (Corona.zeroDNACorona n).1 := by
   rw [zeroDNADiscrepancy_def, deltaP_eq_sum_Icc 2 (Corona.zeroDNACorona n).1]
@@ -412,7 +412,7 @@ theorem zeroDNADiscrepancy_eq_deltaP_two (n : ℕ) :
       zeroDNAVertex_eq (by omega), IdealSet.vertex_def]
   rw [hm, hv, Real.rpow_two]; norm_cast
 
-/-- Even-index embedding identity (Remark ``, `fib.tex:3736`):
+/-- Even-index embedding identity (Remark 10.13, `fib.tex:3736`):
 $S_n$ appears in all the even places of $S_{n+1}$, leaving the sum over all odd indices
 $2j + 1$ ($0 \le j < 2^n$). -/
 theorem zeroDNADiscrepancy_succ_eq_add_odd (n : ℕ) :
@@ -508,14 +508,14 @@ private lemma zeroDNAVertex_three_odd_vals :
     ⟨by rw [h5.1, hx22, hx23], by rw [h5.2, hy22, hy23]⟩,
     ⟨by rw [h7.1, hx23, FareyVertex.infty_x], by rw [h7.2, hy23, FareyVertex.infty_y]⟩⟩
 
-/-- Exact evaluation $S_1 = 0$ (Remark ``). -/
+/-- Exact evaluation $S_1 = 0$ (Remark 10.13). -/
 @[simp] theorem zeroDNADiscrepancy_one : zeroDNADiscrepancy 1 = 0 := by
   rw [zeroDNADiscrepancy_succ_eq_add_odd 0, zeroDNADiscrepancy_zero, zero_add]
   simp only [pow_zero, Finset.range_one, Finset.sum_singleton, Nat.cast_zero, mul_zero, zero_add,
     pow_one, potentialH_eq_div, zeroDNAVertex_one_one.1, zeroDNAVertex_one_one.2]
   norm_num
 
-/-- Exact evaluation $S_2 = 2/144 = 1/72$ (Remark ``). -/
+/-- Exact evaluation $S_2 = 2/144 = 1/72$ (Remark 10.13). -/
 theorem zeroDNADiscrepancy_two : zeroDNADiscrepancy 2 = 1 / 72 := by
   obtain ⟨⟨hx21, hy21⟩, _, ⟨hx23, hy23⟩⟩ := zeroDNAVertex_two_vals
   rw [zeroDNADiscrepancy_succ_eq_add_odd 1, zeroDNADiscrepancy_one, zero_add]
@@ -523,7 +523,7 @@ theorem zeroDNADiscrepancy_two : zeroDNADiscrepancy 2 = 1 / 72 := by
   simp only [potentialH_eq_div, hx21, hy21, hx23, hy23]
   norm_num
 
-/-- Exact evaluation $S_3 = 668/14400 = 167/3600$ (Remark ``). -/
+/-- Exact evaluation $S_3 = 668/14400 = 167/3600$ (Remark 10.13). -/
 theorem zeroDNADiscrepancy_three : zeroDNADiscrepancy 3 = 167 / 3600 := by
   obtain ⟨⟨hx31, hy31⟩, ⟨hx33, hy33⟩, ⟨hx35, hy35⟩, ⟨hx37, hy37⟩⟩ := zeroDNAVertex_three_odd_vals
   rw [zeroDNADiscrepancy_succ_eq_add_odd 2, zeroDNADiscrepancy_two]
@@ -532,20 +532,20 @@ theorem zeroDNADiscrepancy_three : zeroDNADiscrepancy 3 = 167 / 3600 := by
   simp only [potentialH_eq_div, hx31, hy31, hx33, hy33, hx35, hy35, hx37, hy37]
   norm_num
 
-/-- Strict initial chain $S_1 = 0 < S_2 = 2/144 < S_3 = 668/14400$ (Remark ``). -/
+/-- Strict initial chain $S_1 = 0 < S_2 = 2/144 < S_3 = 668/14400$ (Remark 10.13). -/
 theorem zeroDNADiscrepancy_chain_lt :
     zeroDNADiscrepancy 1 < zeroDNADiscrepancy 2 ∧
       zeroDNADiscrepancy 2 < zeroDNADiscrepancy 3 := by
   rw [zeroDNADiscrepancy_one, zeroDNADiscrepancy_two, zeroDNADiscrepancy_three]
   norm_num
 
-/-- Monotone step $S_n \le S_{n+1}$ for all $n \in \mathbb{N}$ (Remark ``). -/
+/-- Monotone step $S_n \le S_{n+1}$ for all $n \in \mathbb{N}$ (Remark 10.13). -/
 theorem zeroDNADiscrepancy_le_succ (n : ℕ) :
     zeroDNADiscrepancy n ≤ zeroDNADiscrepancy (n + 1) := by
   rw [zeroDNADiscrepancy_succ_eq_add_odd n]
   exact le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _)
 
-/-- Non-decreasing monotonicity of $n \mapsto S_n$ on $\mathbb{N}$ (Remark ``). -/
+/-- Non-decreasing monotonicity of $n \mapsto S_n$ on $\mathbb{N}$ (Remark 10.13). -/
 theorem monotone_zeroDNADiscrepancy : Monotone zeroDNADiscrepancy :=
   monotone_nat_of_le_succ zeroDNADiscrepancy_le_succ
 
@@ -559,7 +559,7 @@ private lemma add_two_lt_two_pow_succ {n : ℕ} (hn : 1 ≤ n) : n + 2 < 2 ^ (n 
       rw [pow_succ']
       omega
 
-/-- Strict step $S_n < S_{n+1}$ for every $n \ge 1$ (Remark ``): the $j = 0$ odd term
+/-- Strict step $S_n < S_{n+1}$ for every $n \ge 1$ (Remark 10.13): the $j = 0$ odd term
 contributes $|1 / 2^{n+1} - 1 / (n + 2)|^2 > 0$. -/
 theorem zeroDNADiscrepancy_lt_succ {n : ℕ} (hn : 1 ≤ n) :
     zeroDNADiscrepancy n < zeroDNADiscrepancy (n + 1) := by
@@ -593,21 +593,21 @@ theorem zeroDNADiscrepancy_lt_succ {n : ℕ} (hn : 1 ≤ n) :
     exact sub_ne_zero.mpr hdiv_lt.ne
   exact sq_pos_of_pos (abs_pos.mpr hne)
 
-/-- Strict monotonicity of $S_n$ for $n \ge 1$ (Remark ``):
+/-- Strict monotonicity of $S_n$ for $n \ge 1$ (Remark 10.13):
 $S_1 < S_2 < S_3 < \cdots$. -/
 theorem strictMonoOn_zeroDNADiscrepancy :
     StrictMonoOn zeroDNADiscrepancy {n : ℕ | 1 ≤ n} := by
   intro a ha b _ hab
   exact (zeroDNADiscrepancy_lt_succ ha).trans_le (monotone_zeroDNADiscrepancy (by omega))
 
-/-- Uniform positive lower bound $S_n \ge 1/72$ for all $n \ge 2$ (Remark ``). -/
+/-- Uniform positive lower bound $S_n \ge 1/72$ for all $n \ge 2$ (Remark 10.13). -/
 theorem one_div_72_le_zeroDNADiscrepancy {n : ℕ} (hn : 2 ≤ n) :
     (1 / 72 : ℝ) ≤ zeroDNADiscrepancy n := by
   rw [← zeroDNADiscrepancy_two]
   exact monotone_zeroDNADiscrepancy hn
 
-/-- Non-convergence to $0$ (Remark ``): pure mediant subdivision with identically zero
-d.n.a. fails to equidistribute, contrasting with Franel's criterion ``. -/
+/-- Non-convergence to $0$ (Remark 10.13): pure mediant subdivision with identically zero
+d.n.a. fails to equidistribute, contrasting with Franel's criterion (10.8). -/
 theorem not_tendsto_zeroDNADiscrepancy_zero :
     ¬ Filter.Tendsto zeroDNADiscrepancy Filter.atTop (nhds 0) := by
   intro h
@@ -617,7 +617,7 @@ theorem not_tendsto_zeroDNADiscrepancy_zero :
   norm_num at hle
 
 /-- Equivalent statement in terms of $\delta_2$: $\delta_2(c(n)) \not\to 0$ as $n \to \infty$
-(Remark ``, ``). -/
+(Remark 10.13, (10.14)). -/
 theorem not_tendsto_deltaP_two_zeroDNACorona_zero :
     ¬ Filter.Tendsto (fun n ↦ deltaP 2 (Corona.zeroDNACorona n).1) Filter.atTop (nhds 0) := by
   simpa only [← zeroDNADiscrepancy_eq_deltaP_two] using not_tendsto_zeroDNADiscrepancy_zero

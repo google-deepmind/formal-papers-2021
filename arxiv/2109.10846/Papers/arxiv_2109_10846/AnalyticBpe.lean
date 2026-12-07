@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shailesh Trivedi,
    "Bounded point evaluation for operators with the wandering subspace property",
-   arXiv:2109.10846 (v1), https://arxiv.org/abs/2109.10846.
+   arXiv:2109.10846 (v2), https://arxiv.org/abs/2109.10846.
    Original paper copyright (c) 2021 Shailesh Trivedi, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -31,7 +31,7 @@ import TauCeti.Analysis.Normed.Lp.Basic
 Formalization under standard Lean axioms of analytic bounded point evaluations $\mathrm{abpe}(T)$,
 Theorems 3.4 and 3.5, Corollary 3.6, and Shimorin's analytic reproducing-kernel model from Section 3
 of Shailesh Trivedi, *Bounded point evaluation for operators with the wandering subspace property*
-(`arXiv:2109.10846v1`), together with an explicit infinite-multiplicity counterexample on
+(`arXiv:2109.10846v2`), together with an explicit infinite-multiplicity counterexample on
 $\ell^2(\mathbb{N} \times \mathbb{N})$ with nonempty $\mathrm{int}\,\mathrm{bpe}(T)$ showing the
 necessity of the local Bessel bound in Theorem 3.4(iii).
 
@@ -64,16 +64,16 @@ necessity of the local Bessel bound in Theorem 3.4(iii).
 
 ## Source correspondence
 
-* Definition of $\mathrm{abpe}(T)$ (`arXiv:2109.10846v1`, `main.tex`, line 764):
+* Definition of $\mathrm{abpe}(T)$ (`arXiv:2109.10846v2`, `main.tex`, line 764):
   `abpe`, `isOpen_abpe`, `abpe_subset_bpe`, `subset_abpe_iff`, `mem_abpe_iff`.
-* Theorem 3.4 (`arXiv:2109.10846v1`, `main.tex`, lines 768–775):
+* Theorem 3.4 (`arXiv:2109.10846v2`, `main.tex`, lines 768–775):
   `subset_abpe_iff_bddAbove_norm_adjoint_modelBpeEval`,
   `mem_abpe_iff_exists_conjAnalytic_adjoint_modelBpeEval`,
   `mem_abpe_iff_exists_conjAnalytic_biorthogonal`,
   `mem_abpe_iff_exists_conjAnalytic_biorthogonal_of_fintype`.
-* Theorem 3.5 (`arXiv:2109.10846v1`, `main.tex`, lines 779–785):
+* Theorem 3.5 (`arXiv:2109.10846v2`, `main.tex`, lines 779–785):
   `IsLeftInvertible.mem_abpe_iff_exists_open_bddAbove_iSup_norm_projCauchyDualPartialSum`.
-* Corollary 3.6 (`arXiv:2109.10846v1`, `main.tex`, lines 789–791) and
+* Corollary 3.6 (`arXiv:2109.10846v2`, `main.tex`, lines 789–791) and
   Shimorin's analytic model (`main.tex`, lines 793–797):
   `IsLeftInvertible.eball_invLocalSpectralRadiusInf_subset_abpe`,
   `IsLeftInvertible.eball_inv_spectralRadius_subset_abpe`,
@@ -375,7 +375,7 @@ section AnalyticBpeChar
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- **Theorem 3.4(i) (`arXiv:2109.10846v1`).** For an open set $O \subseteq \mathrm{bpe}(T)$,
+/-- **Theorem 3.4(i) (`arXiv:2109.10846v2`).** For an open set $O \subseteq \mathrm{bpe}(T)$,
 $O \subseteq \mathrm{abpe}(T)$ if and only if $w \mapsto \|\mathscr{E}_w^*\|$ is bounded on
 every compact subset of $O$. -/
 theorem subset_abpe_iff_bddAbove_norm_adjoint_modelBpeEval
@@ -434,7 +434,7 @@ theorem subset_abpe_iff_bddAbove_norm_adjoint_modelBpeEval
           ((mul_lt_mul_of_pos_left hdist hM_pos).trans_eq (mul_div_cancel₀ ε hM_pos.ne')))
     exact hunif.differentiableOn (Eventually.of_forall hF_diff) hO
 
-/-- **Theorem 3.4(ii) (`arXiv:2109.10846v1`).** $w \in \mathrm{abpe}(T)$ if and only if there
+/-- **Theorem 3.4(ii) (`arXiv:2109.10846v2`).** $w \in \mathrm{abpe}(T)$ if and only if there
 exists an open neighborhood $O \subseteq \mathrm{bpe}(T)$ of $w$ such that $\lambda \mapsto
 \mathscr{E}_\lambda^* x$ is conjugate analytic on $O$ for every $x \in \ker T^*$. -/
 theorem mem_abpe_iff_exists_conjAnalytic_adjoint_modelBpeEval
@@ -729,7 +729,7 @@ section LeftInvertibleAnalyticBpe
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- **Theorem 3.5 (`arXiv:2109.10846v1`).** For a left-invertible operator $T$ with the
+/-- **Theorem 3.5 (`arXiv:2109.10846v2`).** For a left-invertible operator $T$ with the
 wandering subspace property, $u \in \mathrm{abpe}(T)$ if and only if there exists an open
 neighborhood $O \subseteq \mathrm{bpe}(T)$ of $u$ such that
 $w \mapsto \sup_{n \in \mathbb{N}} \|P_{\mathcal{M}_n} S_n(w)|_{\ker T^*}\|$ is bounded on

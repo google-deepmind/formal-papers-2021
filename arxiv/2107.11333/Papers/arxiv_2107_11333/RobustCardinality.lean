@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shaojie Tang, "Robust Adaptive Submodular
-   Maximization", arXiv:2107.11333 (v1), https://arxiv.org/abs/2107.11333. Original paper
+   Maximization", arXiv:2107.11333 (v4), https://arxiv.org/abs/2107.11333. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 # Robust Adaptive Submodular Maximization under Cardinality Constraints
 
 This module formalizes Section 5.1 of Shaojie Tang, "Robust Adaptive Submodular Maximization"
-(`arXiv:2107.11333v1`), covering Algorithms 4 and 5, Theorem 4, and the `1 - e^{-1/2}`
+(`arXiv:2107.11333v4`), covering Algorithms 4 and 5, Theorem 4, and the `1 - e^{-1/2}`
 asymptotic limit:
 
 * **Algorithm 4 (`avgCardGreedyDet`)**: adaptive average-case greedy policy running

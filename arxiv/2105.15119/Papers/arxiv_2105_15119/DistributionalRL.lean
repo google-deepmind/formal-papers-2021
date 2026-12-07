@@ -49,7 +49,7 @@ Problem with Alerts under standard Lean axioms:
 
 ## Source correspondence & errata
 
-- `solutions.tex` (`arXiv:2105.15119v1`): ``,
+- `solutions.tex` (`arXiv:2105.15119v2`): ``,
   ``, ``, ``
   (`nqrddqnLoss`, `nqrddqnCoordGrad`, `hasDerivAt_nqrddqnLoss_coord`), ``,
   `` (`NeuralNetwork.AffineLayer`, `NeuralNetwork.relu`, `fourLayerQuantileNet`,

@@ -52,16 +52,16 @@ Section 3.5 of `arXiv:2107.00117v1` under standard Lean axioms:
 
 ## Source correspondence
 
-- `\label{sec:Prelim}` (Section 2, lines 338–468 of `arXiv:2107.00117v1`):
-  - `\label{l:affine-hull-of-a-convex-set}`: `affineSpan_eq_sub_combo`,
+- Section 2 (lines 338–468 of `arXiv:2107.00117v1`):
+  - Lemma 1: `affineSpan_eq_sub_combo`,
     `direction_affineSpan_eq_sub`, `affineSpan_closure_eq`, `closure_intrinsicInterior_eq_closure`,
     `intrinsicInterior_closure_eq_intrinsicInterior`.
-  - `\label{l:ri-of-convex-cone}`: `IsPreCone`, `IsCone`, `coneHull`,
+  - Lemma 5: `IsPreCone`, `IsCone`, `coneHull`,
     `isClosed_coneHull_of_finite`, `isPreCone_intrinsicInterior_of_isCone`,
     `closure_add_intrinsicInterior_subset`.
-  - `\label{eq:general-inequality}` and `\label{lem:Pointed}`: `coneLE`, `IsPointedCone`,
+  - Cone ordering display (line 438) and Lemma 7: `coneLE`, `IsPointedCone`,
     `eq_iff_coneLE_and_coneLE`.
-- `\label{l:ball-in-affine-space}` (Section 3.5, Lemma 28, lines 1006–1030 of `arXiv:2107.00117v1`):
+- Lemma 28 (Section 3.5, lines 1006–1030 of `arXiv:2107.00117v1`):
   `closedBall_inter_affine_subset_convexHull`, `ball_inter_affine_subset_convexHull`.
 
 ## Formalization Notes

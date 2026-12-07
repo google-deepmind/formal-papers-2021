@@ -1,18 +1,20 @@
-# Schur's Theorem in Integer Lattices (`arXiv:2112.03127v1`)
+# Schur's Theorem in Integer Lattices (`arXiv:2112.03127v4`)
+
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Vishal Balaji, Andrew Lott, and Alex Rice, *"Schur's theorem in integer
-lattices"*, `arXiv:2112.03127v1` (*Involve* **15** (2022), 857–884).
+lattices"*, `arXiv:2112.03127v4` (*Involve* **15** (2022), 857–884).
 
 ## Formalization Notes
 
 Source paper: Vishal Balaji, Andrew Lott, and Alex Rice, *"Schur's theorem in integer lattices"*,
-`arXiv:2112.03127v1` (https://arxiv.org/abs/2112.03127; *Involve* **15** (2022), 857–884,
+`arXiv:2112.03127v4` (https://arxiv.org/abs/2112.03127; *Involve* **15** (2022), 857–884,
 DOI: https://doi.org/10.2140/involve.2022.15.857).
 
 ### 1. Theorem 1.4 at the Boundary Case $k = 1$
 
 1. **Source location**: `SchurLatticeREVISED2.tex`
-   (`arXiv:2112.03127v1`), Section 1, Theorem 1.4, lines 99–104.
+   (`arXiv:2112.03127v4`), Section 1, Theorem 1.4, lines 99–104.
 2. **Note**: Theorem 1.4 states: *"Suppose $N, r, k \in \mathbb{N}$. If
    $N \ge R_r(k) - 1$, then every $r$-coloring of $[N]$ yields a monochromatic solution to
    $x_1 + \cdots + x_{k-1} = x_k$."* Under the paper's positive-integer convention
@@ -42,7 +44,7 @@ DOI: https://doi.org/10.2140/involve.2022.15.857).
 - **Title**: *Schur's theorem in integer lattices*
 - **Author(s)**: Vishal Balaji, Andrew Lott, Alex Rice
 - **Copyright**: Copyright © 2021 Vishal Balaji, Andrew Lott, Alex Rice (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.03127 (`arXiv:2112.03127`, version `arXiv:2112.03127v1`); DOI: https://doi.org/10.2140/involve.2022.15.857; *Involve* **15** (2022), 857–884
+- **Source**: https://arxiv.org/abs/2112.03127 (`arXiv:2112.03127`, version `arXiv:2112.03127v4`); DOI: https://doi.org/10.2140/involve.2022.15.857; *Involve* **15** (2022), 857–884
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -50,7 +52,7 @@ DOI: https://doi.org/10.2140/involve.2022.15.857).
 ## Scope
 
 All definitions, propositions, theorems, corollaries, CNF encodings, and planar computational
-results in `SchurLatticeREVISED2.tex` (`arXiv:2112.03127v1`) —
+results in `SchurLatticeREVISED2.tex` (`arXiv:2112.03127v4`) —
 including the three counterexample colorings in Figures 1–3 (`6by6counterexample.png`,
 `17by17counterexample.png`, `48by48counterexample.png`) and the exact planar evaluations
 $S^*_2(2, 3) = 7$, $S^*_2(3, 3) = 18$, and $S^*_2(4, 3) \ge 49$ — are formalized inside

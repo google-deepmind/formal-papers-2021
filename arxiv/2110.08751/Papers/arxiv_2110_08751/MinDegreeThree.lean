@@ -14,7 +14,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Jürgen Jost, Raffaella Mulas, and Dong Zhang,
-"Petals and books: The largest Laplacian spectral gap from 1", arXiv:2110.08751 (v2),
+"Petals and books: The largest Laplacian spectral gap from 1", arXiv:2110.08751 (v5),
 https://arxiv.org/abs/2110.08751 (Journal of Graph Theory, https://doi.org/10.1002/jgt.22999).
 Original paper copyright (c) 2023 Jürgen Jost, Raffaella Mulas, and Dong Zhang, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -31,7 +31,7 @@ public import Papers.arxiv_2110_08751.SpectralGap
 This module formalizes the optimal-case preliminary inequalities at the beginning of Section 3.2
 and the complete minimum-degree `d ≥ 3` analysis of Section 3.2.1 in Jürgen Jost, Raffaella Mulas,
 and Dong Zhang, *Petals and books: The largest Laplacian spectral gap from 1*
-(`arXiv:2110.08751v2`):
+(`arXiv:2110.08751v5`):
 
 1. **Section 3.2 optimal-case preliminaries**: for any connected simple graph `G` on `|V| ≥ 3`
    vertices with `G.normLapGapFromOne = 1 / 2` (or `1 / 2 ≤ G.normLapGapFromOne`), establishes the
@@ -76,7 +76,7 @@ and Dong Zhang, *Petals and books: The largest Laplacian spectral gap from 1*
 
 ## Source correspondence
 
-Corresponds to `arXiv:2110.08751v2` (`Gap1.tex`):
+Corresponds to `arXiv:2110.08751v5` (`Gap1.tex`):
 - Section 3.2 (``, lines 535–543, `\eqref{eq:important-equa}` and Lemma 15,
   unlabelled `\eqref{eq:repeat-key-opti}`):
   `Connected.quarter_mul_normLapGapDen_le_normLapGapNum_of_le`,

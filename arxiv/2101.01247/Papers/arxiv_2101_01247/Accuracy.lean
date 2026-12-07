@@ -20,7 +20,7 @@ import Papers.arxiv_2101_01247.Background
 Formalization of the orthonormal basis augmentation, sum-of-Krylov-subspaces structure, multi-step
 deflated Golub–Kahan recurrence, local orthogonality distortion, and Frobenius error-indicator
 accuracy bounds for `randUBV` in Eric Hallman, *A Block Bidiagonalization Method for
-Fixed-Accuracy Low-Rank Matrix Approximation* (`arXiv:2101.01247v1`, Sections 3.4 and 4.1).
+Fixed-Accuracy Low-Rank Matrix Approximation* (`arXiv:2101.01247v2`, Sections 3.4 and 4.1).
 
 ## Main declarations
 
@@ -67,7 +67,7 @@ Fixed-Accuracy Low-Rank Matrix Approximation* (`arXiv:2101.01247v1`, Sections 3.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2101.01247v1`):
+- `main.tex` (`arXiv:2101.01247v2`):
   - Section 1.1 (line 121), Section 3.4 (lines 294–300), and Algorithm `alg:randubv` (lines
     330–334): `exists_orthonormal_augmentation`, `augmented_krylov_range_le`,
     `exists_augmented_identity_krylov_fin_two`.
@@ -88,7 +88,7 @@ Fixed-Accuracy Low-Rank Matrix Approximation* (`arXiv:2101.01247v1`, Sections 3.
 
 ## Formalization notes
 
-In `arXiv:2101.01247v1`, Section 4.1, Theorem 4.3 (Eq. (4.6)),
+In `arXiv:2101.01247v2`, Section 4.1, Theorem 4.3 (Eq. (4.6)),
 the proof bounds `‖B'_{k+1}‖_F` and `‖B_k‖_F` directly by `‖A‖_F` in Eq. (4.9) and the
 subsequent norm-substitution step (`main.tex`, lines 425 and 439). Under
 nonzero local loss of orthogonality `ε_{k+1}` and nonzero deflation residual `D_{k+1}`, the exact

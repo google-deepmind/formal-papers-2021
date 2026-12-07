@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Danylo Malyuta, Yue Yu, Purnanand Elango, and Behçet Açıkmeşe, "Advances in Trajectory Optimization
-for Space Vehicle Control", arXiv:2108.02335v1, https://arxiv.org/abs/2108.02335v1.
+for Space Vehicle Control", arXiv:2108.02335v2, https://arxiv.org/abs/2108.02335v2.
 Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -24,12 +24,12 @@ import TauCeti.Analysis.ODE.Gronwall.TwoSided
 # Discretization Methods for Space Vehicle Trajectory Optimization
 
 Formalization of Section 2.2 (`2.2.1`–`2.2.4`) of Malyuta, Yu, Elango, and Açıkmeşe, *Advances in
-Trajectory Optimization for Space Vehicle Control* (`arXiv:2108.02335v1`): LTI/linearized dynamics
+Trajectory Optimization for Space Vehicle Control* (`arXiv:2108.02335v2`): LTI/linearized dynamics
 and mass–spring–damper (`2.2.1`), ZOH (`2.2.2`), RK4 (`2.2.3`), and global/adaptive pseudospectral
 collocation with LGR quadrature (`2.2.4`). All declarations live inside
 `namespace Papers.arxiv_2108_02335`.
 
-## Main declarations (`arXiv:2108.02335v1`, Sec. 2.2)
+## Main declarations (`arXiv:2108.02335v2`, Sec. 2.2)
 
 - **Sec. 2.2.1 (LTI, linearization, mass–spring–damper)**: `Dynamics.IsLtiTrajectory`,
   `Dynamics.isLtiTrajectory_Ioo_iff_eq_linearVariationOfConstants`,
@@ -54,6 +54,7 @@ collocation with LGR quadrature (`2.2.4`). All declarations live inside
   `Dynamics.timeToCheb`, `Dynamics.chebToTime`, `Dynamics.timeIccEquivUnitIcc`,
   `Dynamics.pseudoState`, `Dynamics.pseudoState_node`,
   `Dynamics.pseudoState_uniform_approx_of_continuousOn`, `Dynamics.hasDerivAt_pseudoState`,
+  `Dynamics.pseudoState_deriv_eq_collocationDiffMatrix`,
   `Dynamics.selMat`, `Dynamics.pseudoDynamicsMat`, `Dynamics.pseudoInputStackedMat`,
   `Dynamics.pseudoDynamicsMat_id`, `Dynamics.collocation_iff_pseudo_stacked`,
   `Dynamics.cgl_grid_and_root_characterization`, `Lagrange.isUnit_collocationDiffMatrix_submatrix`,
@@ -75,9 +76,7 @@ the CGL root polynomial (`Dynamics.cgl_grid_and_root_characterization`), and the
 (`Dynamics.lgr_integral_form_zero_A`, `Dynamics.pseudo_ivp_general_A`).
 -/
 
-set_option linter.style.longFile 1700
-
-@[expose] public section
+public section
 
 open MeasureTheory
 open scoped Matrix Kronecker Polynomial
@@ -98,7 +97,7 @@ def IsLtiTrajectory (A : Matrix n n ℝ) (B : Matrix n m ℝ) (x : ℝ → n →
     (u : ℝ → m → ℝ) (s : Set ℝ) : Prop := ∀ t ∈ s, HasDerivAt x (A *ᵥ x t + B *ᵥ u t) t
 theorem isLtiTrajectory_def (A : Matrix n n ℝ) (B : Matrix n m ℝ) (x : ℝ → n → ℝ)
     (u : ℝ → m → ℝ) (s : Set ℝ) :
-    IsLtiTrajectory A B x u s = ∀ t ∈ s, HasDerivAt x (A *ᵥ x t + B *ᵥ u t) t := rfl
+    IsLtiTrajectory A B x u s = ∀ t ∈ s, HasDerivAt x (A *ᵥ x t + B *ᵥ u t) t := by rfl
 @[simp, grind =] lemma isLtiTrajectory_iff {A : Matrix n n ℝ} {B : Matrix n m ℝ}
     {x : ℝ → n → ℝ} {u : ℝ → m → ℝ} {s : Set ℝ} :
     IsLtiTrajectory A B x u s ↔ ∀ t ∈ s, HasDerivAt x (A *ᵥ x t + B *ᵥ u t) t := Iff.rfl
@@ -117,11 +116,11 @@ def linearizationResidual (f : (n → ℝ) → (m → ℝ) → ℝ → (n → �
 theorem linearizationResidual_def (f : (n → ℝ) → (m → ℝ) → ℝ → (n → ℝ)) (A : ℝ → Matrix n n ℝ)
     (B : ℝ → Matrix n m ℝ) (xbar : ℝ → n → ℝ) (ubar : ℝ → m → ℝ) (t : ℝ) :
     linearizationResidual f A B xbar ubar t =
-      f (xbar t) (ubar t) t - A t *ᵥ xbar t - B t *ᵥ ubar t := rfl
+      f (xbar t) (ubar t) t - A t *ᵥ xbar t - B t *ᵥ ubar t := by rfl
 @[simp, grind =] lemma linearizationResidual_apply (f : (n → ℝ) → (m → ℝ) → ℝ → (n → ℝ))
     (A : ℝ → Matrix n n ℝ) (B : ℝ → Matrix n m ℝ) (xbar : ℝ → n → ℝ) (ubar : ℝ → m → ℝ)
     (t : ℝ) : linearizationResidual f A B xbar ubar t =
-      f (xbar t) (ubar t) t - A t *ᵥ xbar t - B t *ᵥ ubar t := rfl
+      f (xbar t) (ubar t) t - A t *ᵥ xbar t - B t *ᵥ ubar t := by rfl
 /-- Coordinate partial derivatives of `f` at `(x̄(t), ū(t))` recover `A(t)` and `B(t)`. -/
 theorem jacobianEntries_of_hasFDerivAt [DecidableEq n] [DecidableEq m]
     {f : (n → ℝ) → (m → ℝ) → ℝ → (n → ℝ)} {A : ℝ → Matrix n n ℝ} {B : ℝ → Matrix n m ℝ}
@@ -172,14 +171,14 @@ section MassSpringDamper
 def msdStateMat (ζ ωn : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   Matrix.of ![![0, 1], ![-(ωn ^ 2), -(2 * ζ * ωn)]]
 theorem msdStateMat_def (ζ ωn : ℝ) :
-    msdStateMat ζ ωn = Matrix.of ![![0, 1], ![-(ωn ^ 2), -(2 * ζ * ωn)]] := rfl
+    msdStateMat ζ ωn = Matrix.of ![![0, 1], ![-(ωn ^ 2), -(2 * ζ * ωn)]] := by rfl
 @[simp, grind =] lemma msdStateMat_apply (ζ ωn : ℝ) (i j : Fin 2) :
-    msdStateMat ζ ωn i j = ![![0, 1], ![-(ωn ^ 2), -(2 * ζ * ωn)]] i j := rfl
+    msdStateMat ζ ωn i j = ![![0, 1], ![-(ωn ^ 2), -(2 * ζ * ωn)]] i j := by rfl
 /-- Mass–spring–damper input matrix `[0; m⁻¹]`. -/
 noncomputable def msdInputMat (m : ℝ) : Matrix (Fin 2) (Fin 1) ℝ := Matrix.of ![![0], ![m⁻¹]]
-theorem msdInputMat_def (m : ℝ) : msdInputMat m = Matrix.of ![![0], ![m⁻¹]] := rfl
+theorem msdInputMat_def (m : ℝ) : msdInputMat m = Matrix.of ![![0], ![m⁻¹]] := by rfl
 @[simp, grind =] lemma msdInputMat_apply (m : ℝ) (i : Fin 2) (j : Fin 1) :
-    msdInputMat m i j = ![![0], ![m⁻¹]] i j := rfl
+    msdInputMat m i j = ![![0], ![m⁻¹]] i j := by rfl
 /-- Equivalence between `r'' + 2 ζ ω_n r' + ω_n^2 r = m⁻¹ f` (`m ≠ 0`) and `eq:msd_lti`. -/
 theorem msd_secondOrder_iff_lti {ζ ωn m t : ℝ} (hm : m ≠ 0) (r v f : ℝ → ℝ) :
     (HasDerivAt r (v t) t ∧
@@ -327,21 +326,18 @@ end STMAndNorms
 def forwardEulerStep (A : Matrix n n ℝ) (B : Matrix n m ℝ) (h : ℝ)
     (x : n → ℝ) (u : m → ℝ) : n → ℝ := x + h • (A *ᵥ x + B *ᵥ u)
 theorem forwardEulerStep_def (A : Matrix n n ℝ) (B : Matrix n m ℝ) (h : ℝ)
-    (x : n → ℝ) (u : m → ℝ) : forwardEulerStep A B h x u = x + h • (A *ᵥ x + B *ᵥ u) := rfl
+    (x : n → ℝ) (u : m → ℝ) : forwardEulerStep A B h x u = x + h • (A *ᵥ x + B *ᵥ u) := by rfl
 @[simp, grind =] lemma forwardEulerStep_apply (A : Matrix n n ℝ) (B : Matrix n m ℝ) (h : ℝ)
-    (x : n → ℝ) (u : m → ℝ) : forwardEulerStep A B h x u = x + h • (A *ᵥ x + B *ᵥ u) := rfl
+    (x : n → ℝ) (u : m → ℝ) : forwardEulerStep A B h x u = x + h • (A *ᵥ x + B *ᵥ u) := by rfl
 /-- Matrix-linear form `x + h (A x + B u) = (1 + h A) x + (h B) u` of `forwardEulerStep`. -/
 theorem forwardEulerStep_eq_linear [DecidableEq n] (A : Matrix n n ℝ) (B : Matrix n m ℝ) (h : ℝ)
     (x : n → ℝ) (u : m → ℝ) :
     forwardEulerStep A B h x u = (1 + h • A) *ᵥ x + (h • B) *ᵥ u := by
   rw [forwardEulerStep_apply, Matrix.add_mulVec, Matrix.one_mulVec, Matrix.smul_mulVec,
     Matrix.smul_mulVec, smul_add]; abel
-
 section NormBounds
-
 variable [DecidableEq n]
 open scoped Matrix.Norms.L2Operator
-
 /-- Tail bound `‖exp X - ∑ k < d, (k!)⁻¹ • X^k‖ ≤ ((d!)⁻¹ * exp ‖X‖) * ‖X‖^d`. -/
 private lemma norm_exp_sub_partialSum_le (X : Matrix n n ℝ) (d : ℕ) :
     ‖NormedSpace.exp X - ∑ k ∈ Finset.range d, (k.factorial : ℝ)⁻¹ • X ^ k‖ ≤
@@ -377,7 +373,6 @@ private lemma norm_exp_sub_partialSum_le (X : Matrix n n ℝ) (d : ℕ) :
       (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℝ) ‖X‖).mul_left ((d.factorial : ℝ)⁻¹ * ‖X‖ ^ d)
   simpa [mul_comm, mul_assoc, mul_left_comm] using
     ((hasSum_nat_add_iff d).mpr hsum_exp).norm_le_of_bounded hreal hnorm_term
-
 /-- **Second-order matrix-exponential truncation bound for Forward Euler**. -/
 theorem norm_forwardEuler_sub_exp_le (h : ℝ) (A : Matrix n n ℝ) :
     ‖(1 + h • A) - NormedSpace.exp (h • A)‖ ≤
@@ -388,13 +383,9 @@ theorem norm_forwardEuler_sub_exp_le (h : ℝ) (A : Matrix n n ℝ) :
   rw [hps, show ‖h • A‖ = |h| * ‖A‖ from by rw [norm_smul, Real.norm_eq_abs], norm_sub_rev,
     mul_pow] at h2
   simpa [Nat.factorial, mul_assoc, mul_comm, mul_left_comm] using h2
-
 end NormBounds
-
 section ZOHStackedAndOCP
-
 variable [DecidableEq n]
-
 /-- Stacked ZOH linear system equivalence (`eq:zoh_stacked_explicit`, `eq:zoh_stacked`). -/
 theorem zoh_stacked_eq_iff (M : ℕ) (A : Matrix n n ℝ) (B : Matrix n m ℝ)
     (X : Fin (M + 1) × n → ℝ) (U : Fin M × m → ℝ) :
@@ -402,7 +393,6 @@ theorem zoh_stacked_eq_iff (M : ℕ) (A : Matrix n n ℝ) (B : Matrix n m ℝ)
       ∀ k : Fin M, (fun i ↦ X (k.succ, i)) =
         A *ᵥ (fun i ↦ X (k.castSucc, i)) + B *ᵥ (fun j ↦ U (k, j)) :=
   zohDynamicsMat_mulVec_eq_iff A B X U
-
 /-- Trivial nullspace (`ker F_{2:} = {0}`) and normal-matrix invertibility of `F_{2:}`. -/
 theorem zoh_tail_trivial_nullspace (M : ℕ) (A : Matrix n n ℝ) :
     Function.Injective (zohDynamicsTailMat M A).mulVec ∧
@@ -410,7 +400,6 @@ theorem zoh_tail_trivial_nullspace (M : ℕ) (A : Matrix n n ℝ) :
       ((zohDynamicsTailMat M A)ᵀ * zohDynamicsTailMat M A).PosDef :=
   ⟨zohDynamicsTailMat_mulVec_injective M A, ker_zohDynamicsTailMat_eq_bot M A,
     posDef_zohDynamicsTailMat_transpose_mul M A⟩
-
 /-- **Repaired ZOH IVP solution** (`eq:zoh_solution` sign repair):
 `F X = G U ↔ X_{2:} = F_{2:}^+ (G U - F_1 x_1)` given `zohInitState X = x₁`. -/
 theorem zoh_ivp_repaired_solution {M : ℕ} (A : Matrix n n ℝ) (B : Matrix n m ℝ)
@@ -420,7 +409,6 @@ theorem zoh_ivp_repaired_solution {M : ℕ} (A : Matrix n n ℝ) (B : Matrix n m
           (zohDynamicsTailMat M A)ᵀ) *ᵥ
           (zohInputStackedMat M B *ᵥ U - zohDynamicsInitMat M A *ᵥ x₁) :=
   zoh_ivp_unique_leftInv A B hx₁
-
 /-- **ZOH OCP feasibility bridge** (`problem:ocp_zoh`): for `0 < t_f` and `2 ≤ N`, stacked ZOH
 feasibility `F X = G U` holds iff `X` matches the continuous piecewise-`C¹` LTI trajectory `x`
 under staircase input `u_pc = piecewiseConstFun 0 t_f (N - 1) uSeq`. -/
@@ -466,9 +454,7 @@ theorem ocp_zoh_feasible_iff_continuous (A : Matrix n n ℝ) (B : Matrix n m ℝ
     rw [integral_comp_piecewiseConstFun 0 tf hNpos uSeq Lu, smul_eq_mul, timeGridStep_apply,
       sub_zero, hcast, Finset.sum_range]
     congr 1; exact Finset.sum_congr rfl fun k _ ↦ by simp [uSeq, k.isLt]
-
 end ZOHStackedAndOCP
-
 end ZOHSection
 
 /-! ### 2.2.3 Classic Fourth-Order Runge–Kutta Discretization -/
@@ -485,38 +471,38 @@ variable [Fintype n] [Fintype m]
 def rk4Stage1 (A : Matrix n n ℝ) (B : Matrix n m ℝ) (x : n → ℝ) (u₀ : m → ℝ) : n → ℝ :=
   A *ᵥ x + B *ᵥ u₀
 theorem rk4Stage1_def (A : Matrix n n ℝ) (B : Matrix n m ℝ) (x : n → ℝ) (u₀ : m → ℝ) :
-    rk4Stage1 A B x u₀ = A *ᵥ x + B *ᵥ u₀ := rfl
+    rk4Stage1 A B x u₀ = A *ᵥ x + B *ᵥ u₀ := by rfl
 @[simp, grind =] lemma rk4Stage1_apply (A : Matrix n n ℝ) (B : Matrix n m ℝ) (x : n → ℝ)
-    (u₀ : m → ℝ) : rk4Stage1 A B x u₀ = A *ᵥ x + B *ᵥ u₀ := rfl
+    (u₀ : m → ℝ) : rk4Stage1 A B x u₀ = A *ᵥ x + B *ᵥ u₀ := by rfl
 /-- Second RK4 stage `k₂ = A (x + (h / 2) k₁) + B ((1 / 2) (u₀ + u₁))`. -/
 noncomputable def rk4Stage2 (h : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ) (x : n → ℝ)
     (u₀ u₁ : m → ℝ) : n → ℝ :=
   A *ᵥ (x + (h / 2) • rk4Stage1 A B x u₀) + B *ᵥ ((1 / 2 : ℝ) • (u₀ + u₁))
 theorem rk4Stage2_def (h : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ) (x : n → ℝ)
     (u₀ u₁ : m → ℝ) : rk4Stage2 h A B x u₀ u₁ =
-      A *ᵥ (x + (h / 2) • rk4Stage1 A B x u₀) + B *ᵥ ((1 / 2 : ℝ) • (u₀ + u₁)) := rfl
+      A *ᵥ (x + (h / 2) • rk4Stage1 A B x u₀) + B *ᵥ ((1 / 2 : ℝ) • (u₀ + u₁)) := by rfl
 @[simp, grind =] lemma rk4Stage2_apply (h : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ) (x : n → ℝ)
     (u₀ u₁ : m → ℝ) : rk4Stage2 h A B x u₀ u₁ =
-      A *ᵥ (x + (h / 2) • rk4Stage1 A B x u₀) + B *ᵥ ((1 / 2 : ℝ) • (u₀ + u₁)) := rfl
+      A *ᵥ (x + (h / 2) • rk4Stage1 A B x u₀) + B *ᵥ ((1 / 2 : ℝ) • (u₀ + u₁)) := by rfl
 /-- Third RK4 stage `k₃ = A (x + (h / 2) k₂) + B ((1 / 2) (u₀ + u₁))`. -/
 noncomputable def rk4Stage3 (h : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ) (x : n → ℝ)
     (u₀ u₁ : m → ℝ) : n → ℝ :=
   A *ᵥ (x + (h / 2) • rk4Stage2 h A B x u₀ u₁) + B *ᵥ ((1 / 2 : ℝ) • (u₀ + u₁))
 theorem rk4Stage3_def (h : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ) (x : n → ℝ)
     (u₀ u₁ : m → ℝ) : rk4Stage3 h A B x u₀ u₁ =
-      A *ᵥ (x + (h / 2) • rk4Stage2 h A B x u₀ u₁) + B *ᵥ ((1 / 2 : ℝ) • (u₀ + u₁)) := rfl
+      A *ᵥ (x + (h / 2) • rk4Stage2 h A B x u₀ u₁) + B *ᵥ ((1 / 2 : ℝ) • (u₀ + u₁)) := by rfl
 @[simp, grind =] lemma rk4Stage3_apply (h : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ) (x : n → ℝ)
     (u₀ u₁ : m → ℝ) : rk4Stage3 h A B x u₀ u₁ =
-      A *ᵥ (x + (h / 2) • rk4Stage2 h A B x u₀ u₁) + B *ᵥ ((1 / 2 : ℝ) • (u₀ + u₁)) := rfl
+      A *ᵥ (x + (h / 2) • rk4Stage2 h A B x u₀ u₁) + B *ᵥ ((1 / 2 : ℝ) • (u₀ + u₁)) := by rfl
 /-- Fourth RK4 stage `k₄ = A (x + h k₃) + B u₁`. -/
 noncomputable def rk4Stage4 (h : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ) (x : n → ℝ)
     (u₀ u₁ : m → ℝ) : n → ℝ := A *ᵥ (x + h • rk4Stage3 h A B x u₀ u₁) + B *ᵥ u₁
 theorem rk4Stage4_def (h : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ) (x : n → ℝ)
     (u₀ u₁ : m → ℝ) : rk4Stage4 h A B x u₀ u₁ =
-      A *ᵥ (x + h • rk4Stage3 h A B x u₀ u₁) + B *ᵥ u₁ := rfl
+      A *ᵥ (x + h • rk4Stage3 h A B x u₀ u₁) + B *ᵥ u₁ := by rfl
 @[simp, grind =] lemma rk4Stage4_apply (h : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ) (x : n → ℝ)
     (u₀ u₁ : m → ℝ) : rk4Stage4 h A B x u₀ u₁ =
-      A *ᵥ (x + h • rk4Stage3 h A B x u₀ u₁) + B *ᵥ u₁ := rfl
+      A *ᵥ (x + h • rk4Stage3 h A B x u₀ u₁) + B *ᵥ u₁ := by rfl
 /-- Classic four-stage RK4 update `x + (h / 6) (k₁ + 2 k₂ + 2 k₃ + k₄)`. -/
 noncomputable def rk4Step (h : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ) (x : n → ℝ)
     (u₀ u₁ : m → ℝ) : n → ℝ := x + (h / 6) • (rk4Stage1 A B x u₀ +
@@ -524,11 +510,11 @@ noncomputable def rk4Step (h : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ) (x
       rk4Stage4 h A B x u₀ u₁)
 theorem rk4Step_def (h : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ) (x : n → ℝ) (u₀ u₁ : m → ℝ) :
     rk4Step h A B x u₀ u₁ = x + (h / 6) • (rk4Stage1 A B x u₀ + (2 : ℝ) • rk4Stage2 h A B x u₀ u₁ +
-      (2 : ℝ) • rk4Stage3 h A B x u₀ u₁ + rk4Stage4 h A B x u₀ u₁) := rfl
+      (2 : ℝ) • rk4Stage3 h A B x u₀ u₁ + rk4Stage4 h A B x u₀ u₁) := by rfl
 @[simp, grind =] lemma rk4Step_apply (h : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ) (x : n → ℝ)
     (u₀ u₁ : m → ℝ) : rk4Step h A B x u₀ u₁ = x + (h / 6) • (rk4Stage1 A B x u₀ +
       (2 : ℝ) • rk4Stage2 h A B x u₀ u₁ + (2 : ℝ) • rk4Stage3 h A B x u₀ u₁ +
-      rk4Stage4 h A B x u₀ u₁) := rfl
+      rk4Stage4 h A B x u₀ u₁) := by rfl
 
 end RK4Stages
 
@@ -540,28 +526,28 @@ variable [Fintype n] [DecidableEq n]
 noncomputable def rk4StateMat (h : ℝ) (A : Matrix n n ℝ) : Matrix n n ℝ :=
   1 + h • A + (h ^ 2 / 2) • A ^ 2 + (h ^ 3 / 6) • A ^ 3 + (h ^ 4 / 24) • A ^ 4
 theorem rk4StateMat_def (h : ℝ) (A : Matrix n n ℝ) : rk4StateMat h A =
-    1 + h • A + (h ^ 2 / 2) • A ^ 2 + (h ^ 3 / 6) • A ^ 3 + (h ^ 4 / 24) • A ^ 4 := rfl
+    1 + h • A + (h ^ 2 / 2) • A ^ 2 + (h ^ 3 / 6) • A ^ 3 + (h ^ 4 / 24) • A ^ 4 := by rfl
 @[simp, grind =] lemma rk4StateMat_apply (h : ℝ) (A : Matrix n n ℝ) : rk4StateMat h A =
-    1 + h • A + (h ^ 2 / 2) • A ^ 2 + (h ^ 3 / 6) • A ^ 3 + (h ^ 4 / 24) • A ^ 4 := rfl
+    1 + h • A + (h ^ 2 / 2) • A ^ 2 + (h ^ 3 / 6) • A ^ 3 + (h ^ 4 / 24) • A ^ 4 := by rfl
 /-- Closed-form RK4 left input matrix. -/
 noncomputable def rk4InputMatLeft (h : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ) : Matrix n m ℝ :=
   ((h / 2) • (1 : Matrix n n ℝ) + (h ^ 2 / 3) • A + (h ^ 3 / 8) • A ^ 2 +
     (h ^ 4 / 24) • A ^ 3) * B
 theorem rk4InputMatLeft_def (h : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ) :
     rk4InputMatLeft h A B = ((h / 2) • (1 : Matrix n n ℝ) + (h ^ 2 / 3) • A +
-      (h ^ 3 / 8) • A ^ 2 + (h ^ 4 / 24) • A ^ 3) * B := rfl
+      (h ^ 3 / 8) • A ^ 2 + (h ^ 4 / 24) • A ^ 3) * B := by rfl
 @[simp, grind =] lemma rk4InputMatLeft_apply (h : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ) :
     rk4InputMatLeft h A B = ((h / 2) • (1 : Matrix n n ℝ) + (h ^ 2 / 3) • A +
-      (h ^ 3 / 8) • A ^ 2 + (h ^ 4 / 24) • A ^ 3) * B := rfl
+      (h ^ 3 / 8) • A ^ 2 + (h ^ 4 / 24) • A ^ 3) * B := by rfl
 /-- Closed-form RK4 right input matrix `((h / 2) I + (h^2 / 6) Ã + (h^3 / 24) Ã^2) B̃`. -/
 noncomputable def rk4InputMatRight (h : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ) : Matrix n m ℝ :=
   ((h / 2) • (1 : Matrix n n ℝ) + (h ^ 2 / 6) • A + (h ^ 3 / 24) • A ^ 2) * B
 theorem rk4InputMatRight_def (h : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ) :
     rk4InputMatRight h A B =
-      ((h / 2) • (1 : Matrix n n ℝ) + (h ^ 2 / 6) • A + (h ^ 3 / 24) • A ^ 2) * B := rfl
+      ((h / 2) • (1 : Matrix n n ℝ) + (h ^ 2 / 6) • A + (h ^ 3 / 24) • A ^ 2) * B := by rfl
 @[simp, grind =] lemma rk4InputMatRight_apply (h : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ) :
     rk4InputMatRight h A B =
-      ((h / 2) • (1 : Matrix n n ℝ) + (h ^ 2 / 6) • A + (h ^ 3 / 24) • A ^ 2) * B := rfl
+      ((h / 2) • (1 : Matrix n n ℝ) + (h ^ 2 / 6) • A + (h ^ 3 / 24) • A ^ 2) * B := by rfl
 /-- **Exact algebraic equivalence** (`eq:rk4_update`) between `rk4Step` and LTI matrices. -/
 theorem rk4Step_eq_update [Fintype m] (h : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ)
     (x : n → ℝ) (u₀ u₁ : m → ℝ) : rk4Step h A B x u₀ u₁ =
@@ -619,10 +605,10 @@ def rk4ColShiftMat (M : ℕ) (m : Type*) [DecidableEq m] :
     then 1 else 0
 theorem rk4ColShiftMat_def (M : ℕ) (m : Type*) [DecidableEq m] : rk4ColShiftMat M m =
     Matrix.of fun p q ↦ if q.1 = (if p.2.1 = 0 then p.1.castSucc else p.1.succ) ∧ p.2.2 = q.2
-      then 1 else 0 := rfl
+      then 1 else 0 := by rfl
 @[simp, grind =] lemma rk4ColShiftMat_apply (M : ℕ) (m : Type*) [DecidableEq m]
     (p : Fin M × (Fin 2 × m)) (q : Fin (M + 1) × m) : rk4ColShiftMat M m p q =
-      if q.1 = (if p.2.1 = 0 then p.1.castSucc else p.1.succ) ∧ p.2.2 = q.2 then 1 else 0 := rfl
+      if q.1 = (if p.2.1 = 0 then p.1.castSucc else p.1.succ) ∧ p.2.2 = q.2 then 1 else 0 := by rfl
 /-- Block-diagonal overlap of `Dynamics.rk4ColShiftMat` (`eq:rk4_col_shift_matrix`) for `1 ≤ M`. -/
 theorem rk4ColShiftMat_blkdiag_blocks [DecidableEq m] {M : ℕ} (hM : 1 ≤ M) :
     (∀ i j : m, rk4ColShiftMat M m (⟨0, hM⟩, (0, i)) (0, j) = if i = j then 1 else 0) ∧
@@ -643,13 +629,13 @@ def rk4InputStackedMat [Fintype m] [DecidableEq m] (M : ℕ) (Bminus Bplus : Mat
 theorem rk4InputStackedMat_def [Fintype m] [DecidableEq m] (M : ℕ) (Bminus Bplus : Matrix n m ℝ) :
     rk4InputStackedMat M Bminus Bplus = Matrix.of fun p q ↦ Fin.cases (fun _ ↦ 0) (fun k i ↦
       (((1 : Matrix (Fin M) (Fin M) ℝ) ⊗ₖ Matrix.of fun i (r : Fin 2 × m) ↦
-        if r.1 = 0 then Bminus i r.2 else Bplus i r.2) * rk4ColShiftMat M m) (k, i) q) p.1 p.2 :=
+        if r.1 = 0 then Bminus i r.2 else Bplus i r.2) * rk4ColShiftMat M m) (k, i) q) p.1 p.2 := by
   rfl
 @[simp, grind =] lemma rk4InputStackedMat_apply [Fintype m] [DecidableEq m] (M : ℕ)
     (Bminus Bplus : Matrix n m ℝ) (p : Fin (M + 1) × n) (q : Fin (M + 1) × m) :
     rk4InputStackedMat M Bminus Bplus p q = Fin.cases (fun _ ↦ 0) (fun k i ↦
       (((1 : Matrix (Fin M) (Fin M) ℝ) ⊗ₖ Matrix.of fun i (r : Fin 2 × m) ↦
-        if r.1 = 0 then Bminus i r.2 else Bplus i r.2) * rk4ColShiftMat M m) (k, i) q) p.1 p.2 :=
+        if r.1 = 0 then Bminus i r.2 else Bplus i r.2) * rk4ColShiftMat M m) (k, i) q) p.1 p.2 := by
   rfl
 private lemma rk4InputStackedMat_mulVec_succ [Fintype m] [DecidableEq m] (M : ℕ)
     (Bminus Bplus : Matrix n m ℝ) (U : Fin (M + 1) × m → ℝ) (k : Fin M) :
@@ -847,15 +833,15 @@ section TimeNormalizationAndLagrange
 
 /-- Normalized pseudospectral time `τ(t) = 2 t_f⁻¹ t - 1` mapping `[0, t_f]` to `[-1, 1]`. -/
 noncomputable def timeToCheb (tf t : ℝ) : ℝ := 2 * tf⁻¹ * t - 1
-theorem timeToCheb_def (tf t : ℝ) : timeToCheb tf t = 2 * tf⁻¹ * t - 1 := rfl
-@[simp, grind =] lemma timeToCheb_apply (tf t : ℝ) : timeToCheb tf t = 2 * tf⁻¹ * t - 1 := rfl
+theorem timeToCheb_def (tf t : ℝ) : timeToCheb tf t = 2 * tf⁻¹ * t - 1 := by rfl
+@[simp, grind =] lemma timeToCheb_apply (tf t : ℝ) : timeToCheb tf t = 2 * tf⁻¹ * t - 1 := by rfl
 @[fun_prop] theorem continuous_timeToCheb (tf : ℝ) : Continuous (timeToCheb tf) := by
   change Continuous fun t ↦ 2 * tf⁻¹ * t - 1; fun_prop
 
 /-- Physical time `t(τ) = (t_f / 2) (τ + 1)` inverse to `Dynamics.timeToCheb`. -/
 noncomputable def chebToTime (tf τ : ℝ) : ℝ := (tf / 2) * (τ + 1)
-theorem chebToTime_def (tf τ : ℝ) : chebToTime tf τ = (tf / 2) * (τ + 1) := rfl
-@[simp, grind =] lemma chebToTime_apply (tf τ : ℝ) : chebToTime tf τ = (tf / 2) * (τ + 1) := rfl
+theorem chebToTime_def (tf τ : ℝ) : chebToTime tf τ = (tf / 2) * (τ + 1) := by rfl
+@[simp, grind =] lemma chebToTime_apply (tf τ : ℝ) : chebToTime tf τ = (tf / 2) * (τ + 1) := by rfl
 @[fun_prop] theorem continuous_chebToTime (tf : ℝ) : Continuous (chebToTime tf) := by
   change Continuous fun τ ↦ (tf / 2) * (τ + 1); fun_prop
 
@@ -885,9 +871,9 @@ noncomputable def timeIccEquivUnitIcc {tf : ℝ} (htf : 0 < tf) :
   continuous_toFun := ((continuous_timeToCheb tf).comp continuous_subtype_val).subtype_mk _
   continuous_invFun := ((continuous_chebToTime tf).comp continuous_subtype_val).subtype_mk _
 @[simp] lemma timeIccEquivUnitIcc_apply {tf : ℝ} (htf : 0 < tf) (t : Set.Icc (0 : ℝ) tf) :
-    (timeIccEquivUnitIcc htf t).1 = timeToCheb tf t.1 := rfl
+    (timeIccEquivUnitIcc htf t).1 = timeToCheb tf t.1 := by rfl
 @[simp] lemma timeIccEquivUnitIcc_symm_apply {tf : ℝ} (htf : 0 < tf)
-    (τ : Set.Icc (-1 : ℝ) 1) : ((timeIccEquivUnitIcc htf).symm τ).1 = chebToTime tf τ.1 := rfl
+    (τ : Set.Icc (-1 : ℝ) 1) : ((timeIccEquivUnitIcc htf).symm τ).1 = chebToTime tf τ.1 := by rfl
 /-- Derivative `d/dt τ(t) = 2 t_f⁻¹`. -/
 theorem hasDerivAt_timeToCheb (tf t : ℝ) : HasDerivAt (timeToCheb tf) (2 * tf⁻¹) t := by
   rw [show timeToCheb tf = fun s ↦ 2 * tf⁻¹ * s - 1 from rfl]
@@ -898,10 +884,10 @@ noncomputable def pseudoState {N : ℕ} {n : Type*} (tf : ℝ) (τ : Fin N → �
   ∑ k : Fin N, (Lagrange.basis Finset.univ τ k).eval (timeToCheb tf t) • X k
 theorem pseudoState_def {N : ℕ} {n : Type*} (tf : ℝ) (τ : Fin N → ℝ) (X : Fin N → n → ℝ) :
     pseudoState tf τ X = fun t ↦
-      ∑ k : Fin N, (Lagrange.basis Finset.univ τ k).eval (timeToCheb tf t) • X k := rfl
+      ∑ k : Fin N, (Lagrange.basis Finset.univ τ k).eval (timeToCheb tf t) • X k := by rfl
 @[simp, grind =] lemma pseudoState_apply {N : ℕ} {n : Type*} (tf : ℝ) (τ : Fin N → ℝ)
     (X : Fin N → n → ℝ) (t : ℝ) : pseudoState tf τ X t =
-      ∑ k : Fin N, (Lagrange.basis Finset.univ τ k).eval (timeToCheb tf t) • X k := rfl
+      ∑ k : Fin N, (Lagrange.basis Finset.univ τ k).eval (timeToCheb tf t) • X k := by rfl
 /-- Isolation property at grid nodes: for `t_f ≠ 0` and injective `τ`, `x(t_j) = x_j`. -/
 theorem pseudoState_node {N : ℕ} {n : Type*} {tf : ℝ} (htf : tf ≠ 0) {τ : Fin N → ℝ}
     (hτ : Function.Injective τ) (X : Fin N → n → ℝ) (j : Fin N) :
@@ -977,9 +963,9 @@ section GlobalCollocationAndCGL
 def selMat {M N : ℕ} (sel : Fin M → Fin N) : Matrix (Fin M) (Fin N) ℝ :=
   Matrix.of fun j i ↦ if i = sel j then 1 else 0
 theorem selMat_def {M N : ℕ} (sel : Fin M → Fin N) :
-    selMat sel = Matrix.of fun j i ↦ if i = sel j then 1 else 0 := rfl
+    selMat sel = Matrix.of fun j i ↦ if i = sel j then 1 else 0 := by rfl
 @[simp, grind =] lemma selMat_apply {M N : ℕ} (sel : Fin M → Fin N) (j : Fin M) (i : Fin N) :
-    selMat sel j i = if i = sel j then 1 else 0 := rfl
+    selMat sel j i = if i = sel j then 1 else 0 := by rfl
 @[simp] lemma selMat_id (N : ℕ) : selMat (id : Fin N → Fin N) = 1 := by
   ext j i; simp [Matrix.one_apply, eq_comm]
 /-- Global pseudospectral dynamics matrix `F = (2 t_f⁻¹ D) ⊗ I_n - selMat(sel) ⊗ Ã`. -/
@@ -989,7 +975,8 @@ noncomputable def pseudoDynamicsMat {M N : ℕ} {n : Type*} [DecidableEq n] (tf 
   ((2 * tf⁻¹) • D) ⊗ₖ (1 : Matrix n n ℝ) - selMat sel ⊗ₖ A
 theorem pseudoDynamicsMat_def {M N : ℕ} {n : Type*} [DecidableEq n] (tf : ℝ)
     (D : Matrix (Fin M) (Fin N) ℝ) (sel : Fin M → Fin N) (A : Matrix n n ℝ) :
-    pseudoDynamicsMat tf D sel A = ((2 * tf⁻¹) • D) ⊗ₖ (1 : Matrix n n ℝ) - selMat sel ⊗ₖ A := rfl
+    pseudoDynamicsMat tf D sel A = ((2 * tf⁻¹) • D) ⊗ₖ (1 : Matrix n n ℝ) - selMat sel ⊗ₖ A := by
+  rfl
 @[simp, grind =] lemma pseudoDynamicsMat_apply {M N : ℕ} {n : Type*} [DecidableEq n] (tf : ℝ)
     (D : Matrix (Fin M) (Fin N) ℝ) (sel : Fin M → Fin N) (A : Matrix n n ℝ)
     (p : Fin M × n) (q : Fin N × n) : pseudoDynamicsMat tf D sel A p q =
@@ -1005,7 +992,7 @@ theorem pseudoDynamicsMat_id {N : ℕ} {n : Type*} [DecidableEq n] (tf : ℝ)
 def pseudoInputStackedMat (M : ℕ) {n m : Type*} (B : Matrix n m ℝ) :
     Matrix (Fin M × n) (Fin M × m) ℝ := (1 : Matrix (Fin M) (Fin M) ℝ) ⊗ₖ B
 theorem pseudoInputStackedMat_def (M : ℕ) {n m : Type*} (B : Matrix n m ℝ) :
-    pseudoInputStackedMat M B = (1 : Matrix (Fin M) (Fin M) ℝ) ⊗ₖ B := rfl
+    pseudoInputStackedMat M B = (1 : Matrix (Fin M) (Fin M) ℝ) ⊗ₖ B := by rfl
 @[simp, grind =] lemma pseudoInputStackedMat_apply (M : ℕ) {n m : Type*} (B : Matrix n m ℝ)
     (p : Fin M × n) (q : Fin M × m) :
     pseudoInputStackedMat M B p q = (if p.1 = q.1 then 1 else 0) * B p.2 q.2 := by
@@ -1126,9 +1113,9 @@ theorem pseudo_ivp_general_A {N : ℕ} (hN : 2 ≤ N) {n m : Type*} [Fintype n] 
     rw [hsplit, h, Matrix.mulVec_add, Matrix.mulVec_neg, h1, h2]; abel
 
 /-- **Repaired LGR integral form for `Ã = 0`** (`eq:lgr_integral_form`). -/
-theorem lgr_integral_form_zero_A {N : ℕ} (hN : 2 ≤ N) {n : Type*} [Fintype n] [DecidableEq n]
-    {tf : ℝ} (htf : tf ≠ 0) (G : Matrix (Fin (N - 1) × n) (Fin (N - 1) × n) ℝ)
-    (X : Fin N × n → ℝ) (U : Fin (N - 1) × n → ℝ) :
+theorem lgr_integral_form_zero_A {N : ℕ} (hN : 2 ≤ N) {n m : Type*} [Fintype n] [DecidableEq n]
+    [Fintype m] {tf : ℝ} (htf : tf ≠ 0) (G : Matrix (Fin (N - 1) × n) (Fin (N - 1) × m) ℝ)
+    (X : Fin N × n → ℝ) (U : Fin (N - 1) × m → ℝ) :
     let τ := Quadrature.lgrNode N; let c : Fin (N - 1) → ℝ := fun j ↦ τ ⟨j.1 + 1, by omega⟩
     let F : Matrix (Fin (N - 1) × n) (Fin N × n) ℝ :=
       ((2 * tf⁻¹) • Lagrange.collocationDiffMatrix τ c) ⊗ₖ (1 : Matrix n n ℝ)
@@ -1232,9 +1219,9 @@ section AdaptiveCollocation
 def segNodeToGlobal {S : ℕ} (N : Fin S → ℕ) (ℓ : Fin S) (k : ℕ) : ℕ :=
   (∑ j ∈ Finset.univ.filter (· < ℓ), (N j - 1)) + k
 theorem segNodeToGlobal_def {S : ℕ} (N : Fin S → ℕ) (ℓ : Fin S) (k : ℕ) :
-    segNodeToGlobal N ℓ k = (∑ j ∈ Finset.univ.filter (· < ℓ), (N j - 1)) + k := rfl
+    segNodeToGlobal N ℓ k = (∑ j ∈ Finset.univ.filter (· < ℓ), (N j - 1)) + k := by rfl
 @[simp, grind =] lemma segNodeToGlobal_apply {S : ℕ} (N : Fin S → ℕ) (ℓ : Fin S) (k : ℕ) :
-    segNodeToGlobal N ℓ k = (∑ j ∈ Finset.univ.filter (· < ℓ), (N j - 1)) + k := rfl
+    segNodeToGlobal N ℓ k = (∑ j ∈ Finset.univ.filter (· < ℓ), (N j - 1)) + k := by rfl
 lemma segNodeToGlobal_lt {S : ℕ} {N : Fin S → ℕ} (ℓ : Fin S) (k : Fin (N ℓ)) :
     segNodeToGlobal N ℓ k.1 < 1 + ∑ j : Fin S, (N j - 1) := by
   have hsum : (∑ j ∈ Finset.univ.filter (· < ℓ), (N j - 1)) + (N ℓ - 1) ≤
@@ -1260,10 +1247,10 @@ def rectBlockDiag {α : Type*} [DecidableEq α] {r c : α → Type*}
   Matrix.of fun ⟨a₁, i⟩ ⟨a₂, j⟩ ↦ if h : a₁ = a₂ then M a₁ i (h ▸ j) else 0
 theorem rectBlockDiag_def {α : Type*} [DecidableEq α] {r c : α → Type*}
     (M : ∀ a, Matrix (r a) (c a) ℝ) : rectBlockDiag M = Matrix.of fun ⟨a₁, i⟩ ⟨a₂, j⟩ ↦
-      if h : a₁ = a₂ then M a₁ i (h ▸ j) else 0 := rfl
+      if h : a₁ = a₂ then M a₁ i (h ▸ j) else 0 := by rfl
 @[simp, grind =] lemma rectBlockDiag_apply {α : Type*} [DecidableEq α] {r c : α → Type*}
     (M : ∀ a, Matrix (r a) (c a) ℝ) (a₁ a₂ : α) (i : r a₁) (j : c a₂) :
-    rectBlockDiag M ⟨a₁, i⟩ ⟨a₂, j⟩ = if h : a₁ = a₂ then M a₁ i (h ▸ j) else 0 := rfl
+    rectBlockDiag M ⟨a₁, i⟩ ⟨a₂, j⟩ = if h : a₁ = a₂ then M a₁ i (h ▸ j) else 0 := by rfl
 lemma rectBlockDiag_mulVec {α : Type*} [Fintype α] [DecidableEq α] {r c : α → Type*}
     [∀ a, Fintype (c a)] (M : ∀ a, Matrix (r a) (c a) ℝ) (v : (Σ a, c a) → ℝ)
     (a : α) (i : r a) : (rectBlockDiag M *ᵥ v) ⟨a, i⟩ = (M a *ᵥ (fun j ↦ v ⟨a, j⟩)) i := by
@@ -1278,12 +1265,12 @@ def localPseudoColShiftMat {S : ℕ} (N : Fin S → ℕ) (n : Type*) [DecidableE
   Matrix.of fun ⟨ℓ, (k, i)⟩ ⟨g, j⟩ ↦ if g.1 = segNodeToGlobal N ℓ k.1 ∧ i = j then 1 else 0
 theorem localPseudoColShiftMat_def {S : ℕ} (N : Fin S → ℕ) (n : Type*) [DecidableEq n] :
     localPseudoColShiftMat N n = Matrix.of fun ⟨ℓ, (k, i)⟩ ⟨g, j⟩ ↦
-      if g.1 = segNodeToGlobal N ℓ k.1 ∧ i = j then 1 else 0 := rfl
+      if g.1 = segNodeToGlobal N ℓ k.1 ∧ i = j then 1 else 0 := by rfl
 @[simp, grind =] lemma localPseudoColShiftMat_apply {S : ℕ} (N : Fin S → ℕ) (n : Type*)
     [DecidableEq n] (ℓ : Fin S) (k : Fin (N ℓ)) (i : n)
     (g : Fin (1 + ∑ ℓ : Fin S, (N ℓ - 1))) (j : n) :
     localPseudoColShiftMat N n ⟨ℓ, (k, i)⟩ (g, j) =
-      if g.1 = segNodeToGlobal N ℓ k.1 ∧ i = j then 1 else 0 := rfl
+      if g.1 = segNodeToGlobal N ℓ k.1 ∧ i = j then 1 else 0 := by rfl
 /-- Monolithic adaptive pseudospectral dynamics matrix `F = blkdiag(F₁, ..., F_S) E`. -/
 noncomputable def localPseudoDynamicsMat {S : ℕ} {N M : Fin S → ℕ} {n : Type*} [Fintype n]
     [DecidableEq n] (F_seg : ∀ ℓ : Fin S, Matrix (Fin (M ℓ) × n) (Fin (N ℓ) × n) ℝ) :
@@ -1291,7 +1278,7 @@ noncomputable def localPseudoDynamicsMat {S : ℕ} {N M : Fin S → ℕ} {n : Ty
   rectBlockDiag F_seg * localPseudoColShiftMat N n
 theorem localPseudoDynamicsMat_def {S : ℕ} {N M : Fin S → ℕ} {n : Type*} [Fintype n]
     [DecidableEq n] (F_seg : ∀ ℓ : Fin S, Matrix (Fin (M ℓ) × n) (Fin (N ℓ) × n) ℝ) :
-    localPseudoDynamicsMat F_seg = rectBlockDiag F_seg * localPseudoColShiftMat N n := rfl
+    localPseudoDynamicsMat F_seg = rectBlockDiag F_seg * localPseudoColShiftMat N n := by rfl
 /-- Monolithic adaptive collocation equivalence `F X_glob = G U ↔ ∀ ℓ, F_ℓ X_ℓ = G_ℓ U_ℓ`. -/
 theorem localPseudo_stacked_eq_iff {S : ℕ} {N M : Fin S → ℕ} {n m : Type*} [Fintype n]
     [DecidableEq n] [Fintype m]
@@ -1406,16 +1393,16 @@ section QuadratureCostIntegral
 noncomputable def lgrTimeWeight (tf : ℝ) (N : ℕ) (k : Fin N) : ℝ :=
   (tf / 2) * Quadrature.lgrWeight N k
 theorem lgrTimeWeight_def (tf : ℝ) (N : ℕ) (k : Fin N) :
-    lgrTimeWeight tf N k = (tf / 2) * Quadrature.lgrWeight N k := rfl
+    lgrTimeWeight tf N k = (tf / 2) * Quadrature.lgrWeight N k := by rfl
 @[simp, grind =] lemma lgrTimeWeight_apply (tf : ℝ) (N : ℕ) (k : Fin N) :
-    lgrTimeWeight tf N k = (tf / 2) * Quadrature.lgrWeight N k := rfl
+    lgrTimeWeight tf N k = (tf / 2) * Quadrature.lgrWeight N k := by rfl
 /-- LGR quadrature node mapped to `[0, t_f)`: `t_k = (t_f / 2) (τ_k^{LGR} + 1)`. -/
 noncomputable def lgrTimeNode (tf : ℝ) (N : ℕ) (k : Fin N) : ℝ :=
   chebToTime tf (Quadrature.lgrNode N k)
 theorem lgrTimeNode_def (tf : ℝ) (N : ℕ) (k : Fin N) :
-    lgrTimeNode tf N k = chebToTime tf (Quadrature.lgrNode N k) := rfl
+    lgrTimeNode tf N k = chebToTime tf (Quadrature.lgrNode N k) := by rfl
 @[simp, grind =] lemma lgrTimeNode_apply (tf : ℝ) (N : ℕ) (k : Fin N) :
-    lgrTimeNode tf N k = chebToTime tf (Quadrature.lgrNode N k) := rfl
+    lgrTimeNode tf N k = chebToTime tf (Quadrature.lgrNode N k) := by rfl
 /-- **Exact LGR running-cost quadrature on `[0, t_f]`** for polynomials of degree `≤ 2 m`. -/
 theorem integral_poly_eq_sum_lgrTimeWeight (tf : ℝ) (m : ℕ) {p : ℝ[X]}
     (hp : p.natDegree ≤ 2 * m) : ∫ t in (0 : ℝ)..tf, p.eval t =

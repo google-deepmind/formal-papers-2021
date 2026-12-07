@@ -59,7 +59,7 @@ Stochastic Proximal Point Algorithm with Momentum (SPPAM).
 ## Source correspondence
 
 From `sppam-l4dc2022-final.tex` and
-`supplement.tex` (`arXiv:2111.06171v1`):
+`supplement.tex` (`arXiv:2111.06171v5`):
 
 * Supplement `\label{lemma:pl-condition}`: `sq_mul_norm_sub_sq_le_norm_gradient_sq`,
   `two_mul_sub_le_norm_gradient_sq`, `isPolyakLojasiewicz_of_strongConvexOn`.

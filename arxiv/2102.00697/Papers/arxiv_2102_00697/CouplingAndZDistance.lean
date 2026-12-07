@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Milad Sefidgaran and Aslan Tchamkerten,
-   "Zero-Error Sum Modulo Two with a Common Observation", arXiv:2102.00697 (v1),
+   "Zero-Error Sum Modulo Two with a Common Observation", arXiv:2102.00697 (v2),
    https://arxiv.org/abs/2102.00697. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2102_00697.NairWangExtension
 # Markov Coupling `\eqref{eq:MarkovChain}`, Lemma 2, and $\mathbf{Z}$-Distance Bounds (Lemma 3)
 
 Formalizes the coupling construction and structural lemmas of Section IV of Milad Sefidgaran and
-Aslan Tchamkerten, *"Zero-Error Sum Modulo Two with a Common Observation"* (`arXiv:2102.00697v1`):
+Aslan Tchamkerten, *"Zero-Error Sum Modulo Two with a Common Observation"* (`arXiv:2102.00697v2`):
 
 - **Coupling `\eqref{eq:MarkovChain}` and Lemma 2 (`CouplingAndLemma2`)**:
   `coupledBlockPMF` constructing $(\tilde{\mathbf{X}}, \tilde{\mathbf{Y}}, \tilde{\mathbf{Z}}) -

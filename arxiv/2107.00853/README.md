@@ -1,5 +1,7 @@
 # Adaptive Regularized Zero-Forcing Beamforming in Massive MIMO with Multi-Antenna Users
 
+> This formalization is of v6 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the analytical system model, linear precoding algorithms, condition-number analysis, asymptotic analysis, and gradient-based regularization optimization in Sections 1–2 of **Adaptive Regularized Zero-Forcing Beamforming in Massive MIMO with Multi-Antenna Users** (`arXiv:2107.00853v6`).
 
 ## Source & Attribution

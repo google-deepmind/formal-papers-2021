@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zaiwei Chen, Siva Theja Maguluri, Sanjay
    Shakkottai, Karthikeyan Shanmugam, "A Lyapunov Theory for Finite-Sample Guarantees of
-   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v1),
+   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v4),
    https://arxiv.org/abs/2102.01567. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.MeasureTheory.Integral.Layercake
 
 Finite-sample convergence guarantees and sample complexity for asynchronous Q-learning under
 constant and diminishing step sizes, plus Appendix B.4 comparison with high-probability bounds
-(`arXiv:2102.01567v1`, §3.1 and Appendix B, under standard Lean axioms).
+(`arXiv:2102.01567v4`, §3.1 and Appendix B, under standard Lean axioms).
 
 ## Main declarations
 * `qLearning_constStep_bound`, `qLearning_constStep_threshold`,
@@ -30,7 +30,7 @@ constant and diminishing step sizes, plus Appendix B.4 comparison with high-prob
   `qLearning_expected_error_le_of_pointwise_concentration`, `tendsto_one_sub_div_sq_pow`.
 
 ## Source correspondence
-`arXiv.tex` (`arXiv:2102.01567v1`): `\label{thm:Q}` (359), `\label{pf:thm:Q}` (1333),
+`arXiv.tex` (`arXiv:2102.01567v4`): `\label{thm:Q}` (359), `\label{pf:thm:Q}` (1333),
 `\label{thm:Q1}` (1357), `\label{co:Q}` (373), `\label{pf:co:Q}` (1384),
 `\label{ap:Q:dimension}` (1399), `\label{eq:70}` (1447), `\label{eq:71}` (1461).
 

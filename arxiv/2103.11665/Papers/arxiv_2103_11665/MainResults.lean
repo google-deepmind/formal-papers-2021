@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Ziteng Huang, Weijun Fang, Fang-Wei Fu, "New constructions of MDS self-dual and self-orthogonal
-codes via GRS codes", arXiv:2103.11665 (v1), https://arxiv.org/abs/2103.11665. Original paper
+codes via GRS codes", arXiv:2103.11665 (v2), https://arxiv.org/abs/2103.11665. Original paper
 copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -19,7 +19,7 @@ import TauCeti.InformationTheory.Coding.Duality
 
 This module formalizes the main theorems, headline results, and special-case remarks of
 Ziteng Huang, Weijun Fang, and Fang-Wei Fu, *"New constructions of MDS self-dual and
-self-orthogonal codes via GRS codes"* (`arXiv:2103.11665v1`, Sections 1, 3, 4, and 5) inside
+self-orthogonal codes via GRS codes"* (`arXiv:2103.11665v2`, Sections 1, 3, 4, and 5) inside
 `namespace Papers.arxiv_2103_11665`:
 
 * **Theorem 1(i)–(ii)** (`exists_isMDS_isSelfDual_of_mod_four_eq_one_even`,
@@ -46,7 +46,7 @@ self-orthogonal codes via GRS codes"* (`arXiv:2103.11665v1`, Sections 1, 3, 4, a
 
 ## Source correspondence
 
-* `New-constr-of-MDS-self-dual.tex` (`arXiv:2103.11665v1`):
+* `New-constr-of-MDS-self-dual.tex` (`arXiv:2103.11665v2`):
   * Sec. 1, items (1)–(3) (p. 2): `main_result_one`, `main_result_two`, `main_result_three`.
   * Sec. 3, Theorem 1(i)–(ii): `exists_isMDS_isSelfDual_of_mod_four_eq_one_even`,
     `exists_isMDS_isSelfDual_add_two_of_mod_four_eq_one_odd`.

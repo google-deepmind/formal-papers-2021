@@ -31,7 +31,7 @@ import TauCeti.Analysis.Calculus.Gradient
 /-!
 # Section 2.2 Remarks and Section 3.2 Continuous-Time Case-2 Dual Reformulation
 
-Formalizes the remaining theoretical results from Sections 2.2 and 3.2 of `arXiv:2111.02636v1`
+Formalizes the remaining theoretical results from Sections 2.2 and 3.2 of `arXiv:2111.02636v2`
 under standard Lean axioms:
 
 1. **Affine-control generalization (`L541-549`)**: `affineControl_legendre_biconjugacy`

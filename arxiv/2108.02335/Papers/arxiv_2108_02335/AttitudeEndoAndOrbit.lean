@@ -2,24 +2,24 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Danylo Malyuta, Yue Yu, Purnanand Elango, and Behçet Açıkmeşe, "Advances in Trajectory Optimization
-for Space Vehicle Control", arXiv:2108.02335v1, https://arxiv.org/abs/2108.02335v1.
+for Space Vehicle Control", arXiv:2108.02335v2, https://arxiv.org/abs/2108.02335v2.
 Original paper copyright (c) 2021 the authors, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
 proofs translated and formalized in Lean 4; no endorsement by the original authors is implied.
 See README.md. -/
 
+public import Mathlib.LinearAlgebra.Matrix.Rank
 public import PaperLib.Algebra.Quaternion.AttitudeRotation
 public import PaperLib.Optimization.Control.DirectTranscription
-public import Papers.arxiv_2108_02335.ConvexificationAndSwitching
-
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import Papers.arxiv_2108_02335.ConvexificationAndSwitching
 
 /-!
 # Attitude Reorientation, Endo-Atmospheric Flight, and Orbit Transfer (`arXiv:2108.02335`)
 
 Lean 4 formalization of Sections 3.4, 3.5 (`3.5.1`–`3.5.2`), and 3.6 of Malyuta, Yu, Elango, and
-Açıkmeşe, *Advances in Trajectory Optimization for Space Vehicle Control* (`arXiv:2108.02335v1`):
+Açıkmeşe, *Advances in Trajectory Optimization for Space Vehicle Control* (`arXiv:2108.02335v2`):
 constrained attitude reorientation (`3.4`), ascent flight and reduced transversality (`3.5.1`),
 atmospheric entry and bank-angle convexification (`3.5.2`), and orbit transfer with Keplerian
 conservation laws (`3.6`).
@@ -60,7 +60,7 @@ conservation laws (`3.6`).
 All declarations are placed inside `namespace Papers.arxiv_2108_02335`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set
 open scoped Matrix Topology
@@ -249,12 +249,12 @@ theorem boresightKeepOutMat_def (sI bB : Fin 3 → ℝ) (cosθ : ℝ) :
     boresightKeepOutMat sI bB cosθ = Matrix.of fun i j ↦
       (Quaternion.finFourLinearEquiv (Pi.single i 1) * Quaternion.pureOfVec bB *
         star (Quaternion.finFourLinearEquiv (Pi.single j 1)) * star (Quaternion.pureOfVec sI)).re -
-        if i = j then cosθ else 0 := rfl
+        if i = j then cosθ else 0 := by rfl
 @[simp, grind =] lemma boresightKeepOutMat_apply (sI bB : Fin 3 → ℝ) (cosθ : ℝ) (i j : Fin 4) :
     boresightKeepOutMat sI bB cosθ i j =
       (Quaternion.finFourLinearEquiv (Pi.single i 1) * Quaternion.pureOfVec bB *
         star (Quaternion.finFourLinearEquiv (Pi.single j 1)) * star (Quaternion.pureOfVec sI)).re -
-        if i = j then cosθ else 0 := rfl
+        if i = j then cosθ else 0 := by rfl
 
 private noncomputable def boresightBilinear (sI bB : Fin 3 → ℝ) (p q : Fin 4 → ℝ) : ℝ :=
   (Quaternion.finFourLinearEquiv p * Quaternion.pureOfVec bB *
@@ -413,9 +413,9 @@ section ReorientationOCP
 noncomputable def reorientationCost (tf : ℝ) (u : ℝ → Fin 3 → ℝ) : ℝ :=
   ∫ t in (0 : ℝ)..tf, ‖WithLp.toLp 2 (u t)‖
 theorem reorientationCost_def (tf : ℝ) (u : ℝ → Fin 3 → ℝ) :
-    reorientationCost tf u = ∫ t in (0 : ℝ)..tf, ‖WithLp.toLp 2 (u t)‖ := rfl
+    reorientationCost tf u = ∫ t in (0 : ℝ)..tf, ‖WithLp.toLp 2 (u t)‖ := by rfl
 @[simp, grind =] lemma reorientationCost_apply (tf : ℝ) (u : ℝ → Fin 3 → ℝ) :
-    reorientationCost tf u = ∫ t in (0 : ℝ)..tf, ‖WithLp.toLp 2 (u t)‖ := rfl
+    reorientationCost tf u = ∫ t in (0 : ℝ)..tf, ‖WithLp.toLp 2 (u t)‖ := by rfl
 
 section
 variable {n : ℕ} (J : Matrix (Fin 3) (Fin 3) ℝ) (M : Fin n → Matrix (Fin 4) (Fin 4) ℝ)
@@ -443,7 +443,7 @@ theorem isReorientationFeasible_def : IsReorientationFeasible J M ωMax uMax q�
           HasDerivAt ω ω' t ∧ J *ᵥ ω' = u t - ω t ⨯₃ (J *ᵥ ω t))) ∧
       (∀ t ∈ Set.Icc 0 tf, ∀ i : Fin n, q t ⬝ᵥ (M i *ᵥ q t) ≤ 0) ∧
       (∀ t ∈ Set.Icc 0 tf, ‖ω t‖ ≤ ωMax ∧ ‖u t‖ ≤ uMax) ∧
-      q 0 = q₀ ∧ ω 0 = ω₀ ∧ q tf = qf ∧ ω tf = ωf) := rfl
+      q 0 = q₀ ∧ ω 0 = ω₀ ∧ q tf = qf ∧ ω tf = ωf) := by rfl
 end
 @[simp, grind =] lemma isReorientationFeasible_iff {n : ℕ} {J : Matrix (Fin 3) (Fin 3) ℝ}
     {M : Fin n → Matrix (Fin 4) (Fin 4) ℝ} {ωMax uMax : ℝ} {q₀ qf : Fin 4 → ℝ}
@@ -532,7 +532,7 @@ theorem isGoddardFeasible_def : IsGoddardFeasible μ α m₀ r₀ v₀ ψ tf r v
         (∀ t ∈ Set.Ioo 0 tf \ (F : Set ℝ),
           HasDerivAt v ((-(μ / ‖r t‖ ^ 3)) • r t + (m t)⁻¹ • T t) t) ∧
         (∀ t ∈ Set.Ioo 0 tf \ (F : Set ℝ), HasDerivAt m (-(α * ‖T t‖)) t)) ∧
-      m 0 = m₀ ∧ r 0 = r₀ ∧ v 0 = v₀ ∧ ψ (r tf, v tf) = 0) := rfl
+      m 0 = m₀ ∧ r 0 = r₀ ∧ v 0 = v₀ ∧ ψ (r tf, v tf) = 0) := by rfl
 end
 @[simp, grind =] lemma isGoddardFeasible_iff {k : ℕ} {μ α m₀ : ℝ}
     {r₀ v₀ : EuclideanSpace ℝ (Fin 3)}
@@ -705,7 +705,7 @@ theorem isAscentFeasible_def :
         (∀ t ∈ Set.Icc 0 tf, θ₁ ≤ θ t ∧ θ t ≤ θ₂) ∧
         (∀ t ∈ Set.Icc 0 tf, ρ (r t) * ‖v t‖ ^ 2 ≤ qMax) ∧
         (∀ t ∈ Set.Icc 0 tf, ρ (r t) * ‖v t‖ ^ 2 * |θ t| ≤ nMax) ∧
-        m 0 = m₀ ∧ r 0 = r₀ ∧ v 0 = v₀ ∧ ψ (r tf, v tf) = 0) := rfl
+        m 0 = m₀ ∧ r 0 = r₀ ∧ v 0 = v₀ ∧ ψ (r tf, v tf) = 0) := by rfl
 end
 @[simp, grind =] lemma isAscentFeasible_iff {k : ℕ} {μ α θ₁ θ₂ qMax nMax m₀ m₁ t₁ : ℝ}
     {r₀ v₀ : EuclideanSpace ℝ (Fin 2)}
@@ -732,14 +732,14 @@ end
 /-- Relaxed small-angle AoA control set `{(u₁, u₂) | θ₁ ≤ u₁ ≤ θ₂ ∧ u₁ ^ 2 ≤ u₂}`. -/
 def aoaLiftSet (θ₁ θ₂ : ℝ) : Set (ℝ × ℝ) := {u | θ₁ ≤ u.1 ∧ u.1 ≤ θ₂ ∧ u.1 ^ 2 ≤ u.2}
 theorem aoaLiftSet_def (θ₁ θ₂ : ℝ) :
-    aoaLiftSet θ₁ θ₂ = {u | θ₁ ≤ u.1 ∧ u.1 ≤ θ₂ ∧ u.1 ^ 2 ≤ u.2} := rfl
+    aoaLiftSet θ₁ θ₂ = {u | θ₁ ≤ u.1 ∧ u.1 ≤ θ₂ ∧ u.1 ^ 2 ≤ u.2} := by rfl
 @[simp, grind =] lemma mem_aoaLiftSet_iff (θ₁ θ₂ : ℝ) (u : ℝ × ℝ) :
     u ∈ aoaLiftSet θ₁ θ₂ ↔ θ₁ ≤ u.1 ∧ u.1 ≤ θ₂ ∧ u.1 ^ 2 ≤ u.2 := Iff.rfl
 
 /-- Unrelaxed small-angle AoA control set `{(u₁, u₂) | θ₁ ≤ u₁ ≤ θ₂ ∧ u₁ ^ 2 = u₂}`. -/
 def aoaEqSet (θ₁ θ₂ : ℝ) : Set (ℝ × ℝ) := {u | θ₁ ≤ u.1 ∧ u.1 ≤ θ₂ ∧ u.1 ^ 2 = u.2}
 theorem aoaEqSet_def (θ₁ θ₂ : ℝ) :
-    aoaEqSet θ₁ θ₂ = {u | θ₁ ≤ u.1 ∧ u.1 ≤ θ₂ ∧ u.1 ^ 2 = u.2} := rfl
+    aoaEqSet θ₁ θ₂ = {u | θ₁ ≤ u.1 ∧ u.1 ≤ θ₂ ∧ u.1 ^ 2 = u.2} := by rfl
 @[simp, grind =] lemma mem_aoaEqSet_iff (θ₁ θ₂ : ℝ) (u : ℝ × ℝ) :
     u ∈ aoaEqSet θ₁ θ₂ ↔ θ₁ ≤ u.1 ∧ u.1 ≤ θ₂ ∧ u.1 ^ 2 = u.2 := Iff.rfl
 
@@ -780,10 +780,10 @@ section AtmosphericEntry
 noncomputable def atmosphericDensity {E : Type*} [NormedAddCommGroup E] (ρ0 r0 h0 : ℝ)
     (r : E) : ℝ := ρ0 * Real.exp (-(‖r‖ - r0) / h0)
 theorem atmosphericDensity_def {E : Type*} [NormedAddCommGroup E] (ρ0 r0 h0 : ℝ) (r : E) :
-    atmosphericDensity ρ0 r0 h0 r = ρ0 * Real.exp (-(‖r‖ - r0) / h0) := rfl
+    atmosphericDensity ρ0 r0 h0 r = ρ0 * Real.exp (-(‖r‖ - r0) / h0) := by rfl
 @[simp, grind =] lemma atmosphericDensity_apply {E : Type*} [NormedAddCommGroup E]
     (ρ0 r0 h0 : ℝ) (r : E) :
-    atmosphericDensity ρ0 r0 h0 r = ρ0 * Real.exp (-(‖r‖ - r0) / h0) := rfl
+    atmosphericDensity ρ0 r0 h0 r = ρ0 * Real.exp (-(‖r‖ - r0) / h0) := by rfl
 
 /-- Strict positivity of `Dynamics.atmosphericDensity` when `0 < ρ0`. -/
 theorem atmosphericDensity_pos {E : Type*} [NormedAddCommGroup E] {ρ0 : ℝ} (hρ0 : 0 < ρ0)
@@ -806,9 +806,9 @@ theorem atmosphericDensity_eq_of_norm_eq {E : Type*} [NormedAddCommGroup E] (ρ0
 noncomputable def rot2D (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   Matrix.of ![![Real.cos θ, -Real.sin θ], ![Real.sin θ, Real.cos θ]]
 theorem rot2D_def (θ : ℝ) :
-    rot2D θ = Matrix.of ![![Real.cos θ, -Real.sin θ], ![Real.sin θ, Real.cos θ]] := rfl
+    rot2D θ = Matrix.of ![![Real.cos θ, -Real.sin θ], ![Real.sin θ, Real.cos θ]] := by rfl
 @[simp, grind =] lemma rot2D_apply (θ : ℝ) (i j : Fin 2) :
-    rot2D θ i j = ![![Real.cos θ, -Real.sin θ], ![Real.sin θ, Real.cos θ]] i j := rfl
+    rot2D θ i j = ![![Real.cos θ, -Real.sin θ], ![Real.sin θ, Real.cos θ]] i j := by rfl
 
 /-- For every angle `θ`, `Dynamics.rot2D θ` belongs to `SO(2)`. -/
 theorem rot2D_mem_specialOrthogonalGroup (θ : ℝ) :
@@ -839,19 +839,19 @@ noncomputable def planarLift (cL ρ : ℝ) (v : EuclideanSpace ℝ (Fin 2)) (u :
   WithLp.toLp 2 (rot2D (Real.pi / 2) *ᵥ ((cL * ρ * ‖v‖ * u) • v.ofLp))
 theorem planarLift_def (cL ρ : ℝ) (v : EuclideanSpace ℝ (Fin 2)) (u : ℝ) :
     planarLift cL ρ v u =
-      WithLp.toLp 2 (rot2D (Real.pi / 2) *ᵥ ((cL * ρ * ‖v‖ * u) • v.ofLp)) := rfl
+      WithLp.toLp 2 (rot2D (Real.pi / 2) *ᵥ ((cL * ρ * ‖v‖ * u) • v.ofLp)) := by rfl
 @[simp, grind =] lemma planarLift_apply (cL ρ : ℝ) (v : EuclideanSpace ℝ (Fin 2)) (u : ℝ) :
     planarLift cL ρ v u =
-      WithLp.toLp 2 (rot2D (Real.pi / 2) *ᵥ ((cL * ρ * ‖v‖ * u) • v.ofLp)) := rfl
+      WithLp.toLp 2 (rot2D (Real.pi / 2) *ᵥ ((cL * ρ * ‖v‖ * u) • v.ofLp)) := by rfl
 
 /-- Planar atmospheric drag force `R_π c_D ρ ‖v‖ v` in `EuclideanSpace ℝ (Fin 2)`. -/
 noncomputable def planarDrag (cD ρ : ℝ) (v : EuclideanSpace ℝ (Fin 2)) :
     EuclideanSpace ℝ (Fin 2) :=
   WithLp.toLp 2 (rot2D Real.pi *ᵥ ((cD * ρ * ‖v‖) • v.ofLp))
 theorem planarDrag_def (cD ρ : ℝ) (v : EuclideanSpace ℝ (Fin 2)) :
-    planarDrag cD ρ v = WithLp.toLp 2 (rot2D Real.pi *ᵥ ((cD * ρ * ‖v‖) • v.ofLp)) := rfl
+    planarDrag cD ρ v = WithLp.toLp 2 (rot2D Real.pi *ᵥ ((cD * ρ * ‖v‖) • v.ofLp)) := by rfl
 @[simp, grind =] lemma planarDrag_apply (cD ρ : ℝ) (v : EuclideanSpace ℝ (Fin 2)) :
-    planarDrag cD ρ v = WithLp.toLp 2 (rot2D Real.pi *ᵥ ((cD * ρ * ‖v‖) • v.ofLp)) := rfl
+    planarDrag cD ρ v = WithLp.toLp 2 (rot2D Real.pi *ᵥ ((cD * ρ * ‖v‖) • v.ofLp)) := by rfl
 
 private lemma norm_sq_rot2D_smul (θ s : ℝ) (v : EuclideanSpace ℝ (Fin 2)) :
     ‖WithLp.toLp 2 (rot2D θ *ᵥ (s • v.ofLp))‖ ^ 2 = (s * ‖v‖) ^ 2 := by
@@ -901,10 +901,10 @@ theorem norm_planarLift_add_planarDrag_le_iff (cL cD ρ : ℝ) (v : EuclideanSpa
 noncomputable def detraKempRiddellHeatRate {E : Type*} [NormedAddCommGroup E] (k ρ : ℝ)
     (v : E) : ℝ := k * Real.sqrt ρ * ‖v‖ ^ (3.15 : ℝ)
 theorem detraKempRiddellHeatRate_def {E : Type*} [NormedAddCommGroup E] (k ρ : ℝ) (v : E) :
-    detraKempRiddellHeatRate k ρ v = k * Real.sqrt ρ * ‖v‖ ^ (3.15 : ℝ) := rfl
+    detraKempRiddellHeatRate k ρ v = k * Real.sqrt ρ * ‖v‖ ^ (3.15 : ℝ) := by rfl
 @[simp, grind =] lemma detraKempRiddellHeatRate_apply {E : Type*} [NormedAddCommGroup E]
     (k ρ : ℝ) (v : E) :
-    detraKempRiddellHeatRate k ρ v = k * Real.sqrt ρ * ‖v‖ ^ (3.15 : ℝ) := rfl
+    detraKempRiddellHeatRate k ρ v = k * Real.sqrt ρ * ‖v‖ ^ (3.15 : ℝ) := by rfl
 
 /-- Epigraph minimax equivalence (`isMinOn_sSup_image_iff_epigraph`) for peak stagnation heating
 along entry trajectories on `[0, tf]` (`0 ≤ k`, `0 ≤ ρ`, `BddAbove`). -/
@@ -981,7 +981,7 @@ theorem isEntryFeasible_def : IsEntryFeasible μ m cL cD ρ0 r0 h0 qMax nMax r�
       (∀ t ∈ Set.Icc 0 tf, atmosphericDensity ρ0 r0 h0 (r t) * ‖v t‖ ^ 2 ≤ qMax) ∧
       (∀ t ∈ Set.Icc 0 tf, let ρt := atmosphericDensity ρ0 r0 h0 (r t)
         ‖planarLift cL ρt (v t) (u t) + planarDrag cD ρt (v t)‖ ≤ nMax) ∧
-      r 0 = r₀ ∧ v 0 = v₀) := rfl
+      r 0 = r₀ ∧ v 0 = v₀) := by rfl
 end
 @[simp, grind =] lemma isEntryFeasible_iff {μ m cL cD ρ0 r0 h0 qMax nMax : ℝ}
     {r₀ v₀ : EuclideanSpace ℝ (Fin 2)} {tf : ℝ}
@@ -1005,7 +1005,7 @@ def bankAngleEqSet (σMin σMax : ℝ) : Set (ℝ × ℝ) :=
   {u | Real.cos σMax ≤ u.1 ∧ u.1 ≤ Real.cos σMin ∧ u.1 ^ 2 + u.2 ^ 2 = 1}
 theorem bankAngleEqSet_def (σMin σMax : ℝ) :
     bankAngleEqSet σMin σMax =
-      {u | Real.cos σMax ≤ u.1 ∧ u.1 ≤ Real.cos σMin ∧ u.1 ^ 2 + u.2 ^ 2 = 1} := rfl
+      {u | Real.cos σMax ≤ u.1 ∧ u.1 ≤ Real.cos σMin ∧ u.1 ^ 2 + u.2 ^ 2 = 1} := by rfl
 @[simp, grind =] lemma mem_bankAngleEqSet_iff (σMin σMax : ℝ) (u : ℝ × ℝ) :
     u ∈ bankAngleEqSet σMin σMax ↔
       Real.cos σMax ≤ u.1 ∧ u.1 ≤ Real.cos σMin ∧ u.1 ^ 2 + u.2 ^ 2 = 1 := Iff.rfl
@@ -1016,7 +1016,7 @@ def bankAngleLiftSet (σMin σMax : ℝ) : Set (ℝ × ℝ) :=
   {u | Real.cos σMax ≤ u.1 ∧ u.1 ≤ Real.cos σMin ∧ u.1 ^ 2 + u.2 ^ 2 ≤ 1}
 theorem bankAngleLiftSet_def (σMin σMax : ℝ) :
     bankAngleLiftSet σMin σMax =
-      {u | Real.cos σMax ≤ u.1 ∧ u.1 ≤ Real.cos σMin ∧ u.1 ^ 2 + u.2 ^ 2 ≤ 1} := rfl
+      {u | Real.cos σMax ≤ u.1 ∧ u.1 ≤ Real.cos σMin ∧ u.1 ^ 2 + u.2 ^ 2 ≤ 1} := by rfl
 @[simp, grind =] lemma mem_bankAngleLiftSet_iff (σMin σMax : ℝ) (u : ℝ × ℝ) :
     u ∈ bankAngleLiftSet σMin σMax ↔
       Real.cos σMax ≤ u.1 ∧ u.1 ≤ Real.cos σMin ∧ u.1 ^ 2 + u.2 ^ 2 ≤ 1 := Iff.rfl
@@ -1149,7 +1149,7 @@ theorem isOrbitTransferFeasible_def {k : ℕ} (μ α ρ m₀ : ℝ) (r₀ v₀ :
     (tf : ℝ) (r v : ℝ → EuclideanSpace ℝ (Fin 3)) (m : ℝ → ℝ)
     (T : ℝ → EuclideanSpace ℝ (Fin 3)) :
     IsOrbitTransferFeasible μ α ρ m₀ r₀ v₀ ψ tf r v m T =
-      (IsGoddardFeasible μ α m₀ r₀ v₀ ψ tf r v m T ∧ ∀ t ∈ Set.Icc 0 tf, ‖T t‖ ≤ ρ) := rfl
+      (IsGoddardFeasible μ α m₀ r₀ v₀ ψ tf r v m T ∧ ∀ t ∈ Set.Icc 0 tf, ‖T t‖ ≤ ρ) := by rfl
 @[simp, grind =] lemma isOrbitTransferFeasible_iff {k : ℕ} {μ α ρ m₀ : ℝ}
     {r₀ v₀ : EuclideanSpace ℝ (Fin 3)}
     {ψ : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) → Fin k → ℝ}
@@ -1162,24 +1162,24 @@ theorem isOrbitTransferFeasible_def {k : ℕ} (μ α ρ m₀ : ℝ) (r₀ v₀ :
 noncomputable def orbitTransferCost (tf : ℝ) (T : ℝ → EuclideanSpace ℝ (Fin 3)) : ℝ :=
   ∫ t in (0 : ℝ)..tf, ‖T t‖
 theorem orbitTransferCost_def (tf : ℝ) (T : ℝ → EuclideanSpace ℝ (Fin 3)) :
-    orbitTransferCost tf T = ∫ t in (0 : ℝ)..tf, ‖T t‖ := rfl
+    orbitTransferCost tf T = ∫ t in (0 : ℝ)..tf, ‖T t‖ := by rfl
 @[simp, grind =] lemma orbitTransferCost_apply (tf : ℝ) (T : ℝ → EuclideanSpace ℝ (Fin 3)) :
-    orbitTransferCost tf T = ∫ t in (0 : ℝ)..tf, ‖T t‖ := rfl
+    orbitTransferCost tf T = ∫ t in (0 : ℝ)..tf, ‖T t‖ := by rfl
 
 /-- Specific angular momentum `h(t) = r(t) ⨯₃ v(t)` along a 3D orbital trajectory. -/
 def keplerAngularMomentum (r v : ℝ → Fin 3 → ℝ) (t : ℝ) : Fin 3 → ℝ := r t ⨯₃ v t
 theorem keplerAngularMomentum_def (r v : ℝ → Fin 3 → ℝ) (t : ℝ) :
-    keplerAngularMomentum r v t = r t ⨯₃ v t := rfl
+    keplerAngularMomentum r v t = r t ⨯₃ v t := by rfl
 @[simp, grind =] lemma keplerAngularMomentum_apply (r v : ℝ → Fin 3 → ℝ) (t : ℝ) :
-    keplerAngularMomentum r v t = r t ⨯₃ v t := rfl
+    keplerAngularMomentum r v t = r t ⨯₃ v t := by rfl
 
 /-- Specific mechanical energy `ε(t) = (1 / 2) * ‖v(t)‖₂² - μ / ‖r(t)‖₂` in a central field. -/
 noncomputable def keplerEnergy (μ : ℝ) (r v : ℝ → Fin 3 → ℝ) (t : ℝ) : ℝ :=
   (1 / 2 : ℝ) * (v t ⬝ᵥ v t) - μ / Real.sqrt (r t ⬝ᵥ r t)
 theorem keplerEnergy_def (μ : ℝ) (r v : ℝ → Fin 3 → ℝ) (t : ℝ) :
-    keplerEnergy μ r v t = (1 / 2 : ℝ) * (v t ⬝ᵥ v t) - μ / Real.sqrt (r t ⬝ᵥ r t) := rfl
+    keplerEnergy μ r v t = (1 / 2 : ℝ) * (v t ⬝ᵥ v t) - μ / Real.sqrt (r t ⬝ᵥ r t) := by rfl
 @[simp, grind =] lemma keplerEnergy_apply (μ : ℝ) (r v : ℝ → Fin 3 → ℝ) (t : ℝ) :
-    keplerEnergy μ r v t = (1 / 2 : ℝ) * (v t ⬝ᵥ v t) - μ / Real.sqrt (r t ⬝ᵥ r t) := rfl
+    keplerEnergy μ r v t = (1 / 2 : ℝ) * (v t ⬝ᵥ v t) - μ / Real.sqrt (r t ⬝ᵥ r t) := by rfl
 
 /-- Laplace–Runge–Lenz / eccentricity vector
 `e(t) = μ⁻¹ (v(t) ⨯₃ (r(t) ⨯₃ v(t))) - ‖r(t)‖₂⁻¹ r(t)`. -/
@@ -1187,10 +1187,10 @@ noncomputable def keplerEccentricityVec (μ : ℝ) (r v : ℝ → Fin 3 → ℝ)
   μ⁻¹ • (v t ⨯₃ (r t ⨯₃ v t)) - (Real.sqrt (r t ⬝ᵥ r t))⁻¹ • r t
 theorem keplerEccentricityVec_def (μ : ℝ) (r v : ℝ → Fin 3 → ℝ) (t : ℝ) :
     keplerEccentricityVec μ r v t =
-      μ⁻¹ • (v t ⨯₃ (r t ⨯₃ v t)) - (Real.sqrt (r t ⬝ᵥ r t))⁻¹ • r t := rfl
+      μ⁻¹ • (v t ⨯₃ (r t ⨯₃ v t)) - (Real.sqrt (r t ⬝ᵥ r t))⁻¹ • r t := by rfl
 @[simp, grind =] lemma keplerEccentricityVec_apply (μ : ℝ) (r v : ℝ → Fin 3 → ℝ) (t : ℝ) :
     keplerEccentricityVec μ r v t =
-      μ⁻¹ • (v t ⨯₃ (r t ⨯₃ v t)) - (Real.sqrt (r t ⬝ᵥ r t))⁻¹ • r t := rfl
+      μ⁻¹ • (v t ⨯₃ (r t ⨯₃ v t)) - (Real.sqrt (r t ⬝ᵥ r t))⁻¹ • r t := by rfl
 
 private lemma dotProduct_self_pos_of_ne_zero {n : Type*} [Fintype n] {x : n → ℝ} (hx : x ≠ 0) :
     0 < x ⬝ᵥ x := lt_of_le_of_ne (Finset.sum_nonneg fun i _ ↦ mul_self_nonneg (x i)) fun heq ↦

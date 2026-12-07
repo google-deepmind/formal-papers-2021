@@ -1,5 +1,7 @@
 # Stability Estimates for the Complex Monge–Ampère and Hessian Equations (`arXiv:2106.03913`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Bin Guo, Duong H. Phong, and Freid Tong, *"Stability estimates for the complex Monge-Ampère and Hessian equations"* (`arXiv:2106.03913`, *Calculus of Variations and Partial Differential Equations*, 2022, DOI `10.1007/s00526-022-02344-y`).
 
 ## Scope
@@ -26,7 +28,7 @@ In accordance with Section 2 of the paper, the cited external solvability of twi
 
 - **Title**: *Stability estimates for the complex Monge-Ampère and Hessian equations*
 - **Authors**: Bin Guo, Duong H. Phong, Freid Tong
-- **Source**: [https://arxiv.org/abs/2106.03913](https://arxiv.org/abs/2106.03913) (`arXiv:2106.03913`, published in *Calculus of Variations and Partial Differential Equations*, 2022, DOI [https://doi.org/10.1007/s00526-022-02344-y](https://doi.org/10.1007/s00526-022-02344-y))
+- **Source**: [https://arxiv.org/abs/2106.03913](https://arxiv.org/abs/2106.03913) (`arXiv:2106.03913v1`, published in *Calculus of Variations and Partial Differential Equations*, 2022, DOI [https://doi.org/10.1007/s00526-022-02344-y](https://doi.org/10.1007/s00526-022-02344-y))
 - **License / Public-Domain Dedication**: Public domain dedication under CC0 1.0 Universal ([https://creativecommons.org/publicdomain/zero/1.0/](https://creativecommons.org/publicdomain/zero/1.0/), legalcode at [https://creativecommons.org/publicdomain/zero/1.0/legalcode](https://creativecommons.org/publicdomain/zero/1.0/legalcode)), provided without warranties (see Section 4 of CC0 1.0).
 - **Modification / Adaptation Notice**: The Lean 4 modules in `Papers/arxiv_2106_03913/` (`Defs.lean`, `AlphaInvariant.lean`, `KolodziejLemma.lean`, `AuxiliaryMA.lean`, `LevelSetIteration.lean`, `MainTheorem.lean`), `Papers/arxiv_2106_03913.lean`, and this documentation are an AI-generated Lean 4 formalization adapted from the source preprint.
 - **Non-Endorsement**: No endorsement by the original authors is implied.

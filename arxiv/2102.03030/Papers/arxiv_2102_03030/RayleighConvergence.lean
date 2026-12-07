@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Rudolf Frühwirth, Roman Malina, and Winfried Mitaroff, "A new discrete distribution arising from a
-generalised random game and its asymptotic properties", arXiv:2102.03030 (v1),
+generalised random game and its asymptotic properties", arXiv:2102.03030 (v2),
 https://arxiv.org/abs/2102.03030, DOI: 10.9734/AJPAS/2021/v11i330267. Original paper copyright (c)
 2021 R. Frühwirth, R. Malina and W. Mitaroff, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/, also carrying article notice CC BY 2.0
@@ -21,7 +21,7 @@ import Mathlib.Probability.Moments.Variance
 /-!
 # Variance of the Mlynar Gain and Weak Convergence to the Rayleigh Distribution
 
-This module formalizes Section 5 of Fruehwirth, Malina, and Mitaroff (`arXiv:2102.03030v1`):
+This module formalizes Section 5 of Fruehwirth, Malina, and Mitaroff (`arXiv:2102.03030v2`):
 the closed-form second moment `E[G_n^2] = 2 * n - E[G_n]` and variance
 `Var[G_n] = 2 * n - E[G_n] - E[G_n]^2` of the Mlynar gain, the two-term asymptotic expansion
 `v(n) = Var[H_n] = 2 - pi / 2 - sqrt(pi / (18 * n)) + O(1 / n)` and limit `v(n) -> 2 - pi / 2`
@@ -74,7 +74,7 @@ convergence in distribution of `H_n` to `ProbabilityTheory.rayleighProbabilityMe
 
 ## Source correspondence
 
-From `arXiv:2102.03030v1` (`FMM_AJPS_Final.tex`):
+From `arXiv:2102.03030v2` (`FMM_AJPS_Final.tex`):
 * Section 5 (``), Proposition 5.1, Eq. `` and Eqs. (5.2)–(5.3):
   `mlynarSecondMoment`, `sum_sq_mul_mlynarPMFReal_eq_sum_odd_mul_tailProb`,
   `mul_mlynarTailProb_eq_mul_mlynarPMFReal`, `sum_mul_mlynarTailProb`,

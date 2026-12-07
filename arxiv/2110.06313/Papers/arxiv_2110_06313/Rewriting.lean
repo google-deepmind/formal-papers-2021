@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Elod P. Csirmaz, Laszlo Csirmaz, "Algebra
-   of Data Reconciliation", arXiv:2110.06313 (v1), https://arxiv.org/abs/2110.06313. Original
+   of Data Reconciliation", arXiv:2110.06313 (v3), https://arxiv.org/abs/2110.06313. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Data.List.Perm.Basic
 # Command Pair Rules, Syntactic Rewriting, and Functional Completeness
 
 This module formalizes Section 4 (``) of *Algebra of Data Reconciliation*
-(`arXiv:2110.06313v1`), covering:
+(`arXiv:2110.06313v3`), covering:
 1. **Command pairs on the same node**: Proposition `` characterizing when
    two commands on a common node contract (`⊑`) or break (`≡ 0`).
 2. **Ordering (`OrderRel`) and independence (`Indep`)**: binary relations `σ ≪ τ` and `σ ∥ τ` on

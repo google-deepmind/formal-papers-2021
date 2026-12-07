@@ -40,10 +40,10 @@ network witnesses.
 
 Corresponds to `main_arxiv.tex` (`arXiv:2112.09622v1`, 2021-12-17):
 - Section 2.2 (lines 213--243): directed graph gas network model and Kirchhoff nodal laws.
-- Section 3.1 (,
-  lines 307--363): 3-element regulator sub-network and local pressure-flow tendencies.
-- Section 6 (lines 731--759): 4-node pipe-regulator-pipe path
-  benchmark parameters (`L = 10 km`, `D = 0.9 m`, `r = 0.012 mm`).
+- Section 3.1 (Figure 1, lines 307--363): 3-element regulator sub-network and local pressure-flow
+  tendencies.
+- Section 6 (Figure 3, lines 731--759): 4-node pipe-regulator-pipe path benchmark parameters
+  (`L = 10 km`, `D = 0.9 m`, `r = 0.012 mm`).
 
 ## Formalization Notes
 

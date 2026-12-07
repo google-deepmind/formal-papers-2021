@@ -19,7 +19,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 This module establishes the asymptotic behavior of the WLS design moments, slope weights, and
 intercept weights from Section 2.1 of Ocran, Minkah, and Doku-Amponsah, *A Reduced-bias weighted
-least squares estimation of the Extreme Value Index* (`arXiv:2110.08570v1`).
+least squares estimation of the Extreme Value Index* (`arXiv:2110.08570v2`).
 
 ## Main declarations
 

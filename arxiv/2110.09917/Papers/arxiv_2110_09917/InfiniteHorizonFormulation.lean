@@ -30,64 +30,61 @@ denumerable-state statement of Theorem 1.
 
 ## Main declarations
 
-* `ProbabilityTheory.PackageDelivery.ihrReachProb`,
-  `ProbabilityTheory.PackageDelivery.ihrExpectedReward`,
-  `ProbabilityTheory.PackageDelivery.ihrPartialSum`: infinite-horizon epoch reachability
+* `Papers.arxiv_2110_09917.ihrReachProb`,
+  `Papers.arxiv_2110_09917.ihrExpectedReward`,
+  `Papers.arxiv_2110_09917.ihrPartialSum`: infinite-horizon epoch reachability
   probabilities, expected total reward series, and finite-horizon partial sums.
-* `ProbabilityTheory.PackageDelivery.ihrExpectedReward_not_summable_of_survProb_one`,
-  `ProbabilityTheory.PackageDelivery.ihrExpectedReward_summable`,
-  `ProbabilityTheory.PackageDelivery.ihrExpectedReward_le_bound`: counterexample showing divergence
+* `Papers.arxiv_2110_09917.ihrExpectedReward_not_summable_of_survProb_one`,
+  `Papers.arxiv_2110_09917.ihrExpectedReward_summable`,
+  `Papers.arxiv_2110_09917.ihrExpectedReward_le_bound`: counterexample showing divergence
   when $\rho_i = 1$, and repaired Lemma 4 under `IsStrictlyRisky`.
-* `ProbabilityTheory.PackageDelivery.countableStageExpectedReward`,
-  `ProbabilityTheory.PackageDelivery.countableTotalReward`,
-  `ProbabilityTheory.PackageDelivery.finite_action_stationary_optimal_totalReward`,
-  `ProbabilityTheory.PackageDelivery.exists_countable_unichain_no_optimal_stationary_policy`:
+* `Papers.arxiv_2110_09917.countableStageExpectedReward`,
+  `Papers.arxiv_2110_09917.countableTotalReward`,
+  `Papers.arxiv_2110_09917.finite_action_stationary_optimal_totalReward`,
+  `Papers.arxiv_2110_09917.exists_countable_unichain_no_optimal_stationary_policy`:
   uniform-action total-reward MDP definitions, finite-state finite-action Blackwell stationary
-  optimality substitute for `MIHRSPD`, and countable unichain counterexample (with compact discrete
-  metric action space `Bool`, continuous transitions and rewards, unique absorbing recurrent class
-  `{none}`, and summable total rewards $< 1$ for all policies and initial states, yet no optimal
-  stationary policy).
+  optimality, and countable unichain counterexample (with compact discrete metric action space
+  `Bool`, continuous transitions and rewards, unique absorbing recurrent class `{none}`, and
+  summable total rewards $< 1$ for all policies and initial states, yet no optimal stationary
+  policy).
 
 ## Source correspondence
 
 Corresponds to the first half of Subsection III-B (`variants.tex` lines 104–157 and 211–222) of
 `arXiv:2110.09917v1`:
-* Problem 2 (``): `ihrReachProb`, `ihrExpectedReward`,
+* Problem 2 (`variants.tex` lines 110–117, Eq. (18)): `ihrReachProb`, `ihrExpectedReward`,
   `ihrPartialSum_eq_totalExpectedReward`.
-* Lemma 4 (``): counterexample
+* Lemma 4 (`variants.tex` lines 121–140, Eq. (19)): counterexample
   `ihrExpectedReward_not_summable_of_survProb_one`, repaired statements
   `ihrExpectedReward_summable` and `ihrExpectedReward_le_bound`.
-* Definition 4 (``) and scoped Definition 3: `countableStageExpectedReward`,
-  `countableTotalReward` (uniform action type `A : Type*`, indexing stages from `t = 0`, which
-  coincides with `∑_{h=1}^∞` when initial-state reward is `0` as on `MIHRSPD`; metric `A`,
-  state-dependent compact `A(x) ⊂ A`, extended-real rewards `[−∞, ∞)`, and recurrent-class count
-  `N^τ` are not formalized).
-* Cited external Theorem 1 (``, `\cite{10.2307/3690506}`): countable
-  unichain disproof `exists_countable_unichain_no_optimal_stationary_policy` and finite-state,
-  finite-action Blackwell substitute `finite_action_stationary_optimal_totalReward` (compact-metric
-  `A(x)` and `N^τ`-continuity generality omitted; finite-action Blackwell suffices for `MIHRSPD`).
+* Definition 4 (`variants.tex` lines 149–155, Eq. (20)) and uniform-action specialization:
+  `countableStageExpectedReward`, `countableTotalReward` (see `CompactActionMdp.lean` and
+  `CompactActionTheorem1.lean` for the full compact-metric state-dependent `A(x) ⊂ A`,
+  extended-real `[−∞, ∞)`, `N^τ`-continuous formulation of Definitions 3–4 and Theorem 1).
+* Cited external Theorem 1 (`variants.tex` lines 213–222, Cavazos-Cadena–Feinberg–Montes-De-Oca
+  2000): countable unichain disproof `exists_countable_unichain_no_optimal_stationary_policy` and
+  finite-state finite-action Blackwell theorem `finite_action_stationary_optimal_totalReward`
+  (see `CompactActionTheorem1.lean` for the full compact-metric Theorem 1).
 
 ## Formalization Notes
 
-* Lemma 4 (``) requires `P.IsStrictlyRisky`
+* Lemma 4 (`variants.tex` lines 121–140) requires `P.IsStrictlyRisky`
   ($\forall i, \rho_i < 1$); at $\rho_i = 1$ (permitted by Section II), a stationary singleton plan
   has constant epoch reward $r_i > 0$ and diverges
   (`ihrExpectedReward_not_summable_of_survProb_one`).
-* Theorem 1 (``), citing Cavazos-Cadena–Feinberg–Montes-De-Oca
+* Theorem 1 (`variants.tex` lines 213–222), citing Cavazos-Cadena–Feinberg–Montes-De-Oca
   (2000), omits finite state space and stage-reward summability; on denumerable `Option ℕ` with
   compact `Bool` actions, continuous transitions/rewards, unique absorbing class `{none}`, and
   uniformly summable total rewards $< 1$, no optimal stationary policy exists
-  (`exists_countable_unichain_no_optimal_stationary_policy`). For downstream `MIHRSPD`, the
-  formalization proves finite-state, finite-action Blackwell optimality
-  (`finite_action_stationary_optimal_totalReward`) in place of the cited compact-metric theorem.
+  (`exists_countable_unichain_no_optimal_stationary_policy`).
 -/
 
-@[expose] public section
+public section
 noncomputable section
 
 open scoped BigOperators ENNReal NNReal Topology
 
-namespace ProbabilityTheory.PackageDelivery
+namespace Papers.arxiv_2110_09917
 
 /-! ### Problem 2 (`IHRSPD`) and Lemma 4 (Repaired + Counterexample) -/
 
@@ -101,7 +98,7 @@ def ihrReachProb (C : ℕ → EpochPlan ι) (h : ℕ) : ℝ :=
   ∏ l ∈ Finset.range h, epochSurvProb P (C l).1
 
 lemma ihrReachProb_def (C : ℕ → EpochPlan ι) (h : ℕ) :
-    ihrReachProb P C h = ∏ l ∈ Finset.range h, epochSurvProb P (C l).1 := rfl
+    ihrReachProb P C h = ∏ l ∈ Finset.range h, epochSurvProb P (C l).1 := by rfl
 
 @[simp]
 lemma ihrReachProb_zero (C : ℕ → EpochPlan ι) : ihrReachProb P C 0 = 1 := by
@@ -133,11 +130,15 @@ def ihrExpectedReward (C : ℕ → EpochPlan ι) : ℝ :=
   ∑' h : ℕ, epochExpectedReward P (C h).1 * ihrReachProb P C h
 
 lemma ihrExpectedReward_def (C : ℕ → EpochPlan ι) :
-    ihrExpectedReward P C = ∑' h : ℕ, epochExpectedReward P (C h).1 * ihrReachProb P C h := rfl
+    ihrExpectedReward P C = ∑' h : ℕ, epochExpectedReward P (C h).1 * ihrReachProb P C h := by rfl
 
 /-- Finite-horizon $N$-epoch partial sum of `ihrExpectedReward`. -/
 def ihrPartialSum (C : ℕ → EpochPlan ι) (N : ℕ) : ℝ :=
   ∑ h ∈ Finset.range N, epochExpectedReward P (C h).1 * ihrReachProb P C h
+
+lemma ihrPartialSum_def (C : ℕ → EpochPlan ι) (N : ℕ) :
+    ihrPartialSum P C N =
+      ∑ h ∈ Finset.range N, epochExpectedReward P (C h).1 * ihrReachProb P C h := by rfl
 
 /-- Coincidence between `ihrPartialSum P C N` and finite-horizon `totalExpectedReward` on
 `fun h : Fin N ↦ C h.1`. -/
@@ -848,7 +849,7 @@ theorem exists_countable_unichain_no_optimal_stationary_policy :
 
 end CountableMDPAndTheorem1
 
-end ProbabilityTheory.PackageDelivery
+end Papers.arxiv_2110_09917
 
 end
 end

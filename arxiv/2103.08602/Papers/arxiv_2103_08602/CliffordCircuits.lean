@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Albert T. Schmitz, Nicolas P. D. Sawaya,
 Sonika Johri, and A.Y. Matsuura, "Graph Optimization Perspective for Low-Depth Trotter-Suzuki
-Decomposition", arXiv:2103.08602 (v1), https://arxiv.org/abs/2103.08602.
+Decomposition", arXiv:2103.08602 (v2), https://arxiv.org/abs/2103.08602.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 This module constructs the concrete multi-qubit Hilbert-space unitaries `pQubitUnitary`,
 `hQubitUnitary`, `cxQubitUnitary`, and `gateListQubitUnitary` on `QuantumInformation.QubitSpace N`
 realizing walks in `pauliFrameGraph N`, and proves the bolded endpoint equivalence theorem from
-Section 3.3 of `arXiv:2103.08602v1` (`exists_pauli_gateListQubitUnitary_of_same_endpoint`): any two
+Section 3.3 of `arXiv:2103.08602v2` (`exists_pauli_gateListQubitUnitary_of_same_endpoint`): any two
 walks in $\mathrm{PFG}_N$ connecting the same pair of Pauli frames map to Clifford unitaries that
 are equal up to right-multiplication by a Pauli operator and a unit scalar phase.
 
@@ -42,7 +42,7 @@ are equal up to right-multiplication by a Pauli operator and a unit scalar phase
 
 ## Source correspondence
 
-- `circsynth_paper.tex` (`arXiv:2103.08602v1`):
+- `circsynth_paper.tex` (`arXiv:2103.08602v2`):
   - Section 3.2, line 262: `pQubitUnitary`, `hQubitUnitary`, `cxQubitUnitary`,
     `cliffordConj_pfgGate`
   - Section 3.3, line 308: `gateListQubitUnitary`, `cliffordConj_gateListQubitUnitary`,

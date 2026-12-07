@@ -7,7 +7,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jon Links, "The Yang-Baxter paradox",
-   arXiv:2105.02437 (v1), https://arxiv.org/abs/2105.02437, DOI:
+   arXiv:2105.02437 (v2), https://arxiv.org/abs/2105.02437, DOI:
    https://doi.org/10.1088/1751-8121/abfe48. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -18,11 +18,11 @@ module
 public import Papers.arxiv_2105_02437.JordanSchwinger
 
 /-!
-# Formalization Notes Counterexamples (`arXiv:2105.02437v1`, Section 3)
+# Formalization Notes Counterexamples (`arXiv:2105.02437v2`, Section 3)
 
 This module formalizes genuine counterexamples on canonical carriers witnessing the two
 Section 3 formula-parameterization discrepancies identified in Jon Links,
-*The Yang-Baxter paradox* (`arXiv:2105.02437v1`):
+*The Yang-Baxter paradox* (`arXiv:2105.02437v2`):
 
 1. **Opposite-sign spectral parameters $\varepsilon_j + \varepsilon_k = 0$ (`main.tex` L220,
    L315, L554)**: Section 3 assumes only that $\{\varepsilon_1, \dots, \varepsilon_L\}$ are

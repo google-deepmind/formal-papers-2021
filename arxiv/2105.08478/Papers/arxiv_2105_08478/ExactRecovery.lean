@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: J. van Waaij, B. J. K. Kleijn, "Uncertainty
    quantification and testing in a stochastic block model with two unequal communities",
-   arXiv:2105.08478 (v1), https://arxiv.org/abs/2105.08478. Original paper copyright (c) 2021 the
+   arXiv:2105.08478 (v2), https://arxiv.org/abs/2105.08478. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -31,7 +31,7 @@ across the uniform-prior Chernoff–Hellinger regime (including the bounded-coef
 Mossel–Neeman–Sly critical condition Eq. (2), `withmorepriors.tex:362`) and the repaired dense phase
 (across folded Bernoulli, Beta-Bernoulli, and uniform-on-class-size priors), shared `n = 2`
 posterior helpers, and counterexamples to all statement-domain discrepancies in
-`arXiv:2105.08478v1` under standard Lean axioms.
+`arXiv:2105.08478v2` under standard Lean axioms.
 
 ## Main declarations
 
@@ -65,18 +65,18 @@ posterior helpers, and counterexamples to all statement-domain discrepancies in
 
 - `withmorepriors.tex`, Section 1,
   Section 4.1 (Theorem 4.1, `withmorepriors.tex:776-811`, and `withmorepriors.tex:817-823`),
-  and Appendix B.2, `arXiv:2105.08478v1`.
+  and Appendix B.2, `arXiv:2105.08478v2`.
 
 ## Formalization Notes
 
 - Dense-phase affinity inequality in Theorem 4.1
-  (`withmorepriors.tex:788-791`, `arXiv:2105.08478v1`):
+  (`withmorepriors.tex:788-791`, `arXiv:2105.08478v2`):
   the theorem writes `c \ge -\log \rho(p_n, q_n)`, under which the claimed bound fails even for
   the uniform prior (`dense_bound_counterexample_flipped_ineq`, `n = 2`, `p = 1/2`, `q = 1/4`,
   `c = 10`). The proof requires the reversed lower bound `c \le -\log \rho(p_n, q_n)`
   (`posterior_erase_dense_le`).
 - Beta-Bernoulli hyperparameter domain in Theorem 4.1 (`withmorepriors.tex:788-791`,
-  `arXiv:2105.08478v1`): the dense-phase Beta bound inherits `\alpha, \beta > 0` without
+  `arXiv:2105.08478v2`): the dense-phase Beta bound inherits `\alpha, \beta > 0` without
   `n \ge \alpha + \beta - 2` in the main-text specialization, whereas it fails both when
   `0 < \alpha, \beta < 1` (`posterior_erase_dense_beta_counterexample_of_lt_one`, `n = 2`,
   `\alpha = \beta = 10^{-8}`) and when `1 \le \alpha, \beta` with `n < \alpha + \beta - 2`

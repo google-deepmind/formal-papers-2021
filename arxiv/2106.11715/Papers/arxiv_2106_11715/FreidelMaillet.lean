@@ -26,7 +26,7 @@ import Mathlib.Tactic
 This module formalizes Theorem 3.4, equations `(3.40)`--`(3.41)`, Remark 3.5, Proposition 3.6,
 the uninverted equitable equivalence at line 1172, and the Borel $K$-operator equivalence
 `(3.50)` of Subsection 3.3 of Pascal Baseilhac,
-*Freidel--Maillet type presentations of $U_q(sl_2)$* (`arXiv:2106.11715v1`,
+*Freidel--Maillet type presentations of $U_q(sl_2)$* (`arXiv:2106.11715v2`,
 `main.tex` lines 1078--1173 and 1201--1204) under standard Lean
 axioms.
 

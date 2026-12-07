@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bayan Al-Nahhas, Mohanad Obeed, Anas
    Chaaban, Md. Jahangir Hossain, "RIS-Aided Cell-Free Massive MIMO: Performance Analysis and
-   Competitiveness", arXiv:2105.02986 (v1), https://arxiv.org/abs/2105.02986. Original paper
+   Competitiveness", arXiv:2105.02986 (v2), https://arxiv.org/abs/2105.02986. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -38,7 +38,7 @@ This module uses the canonical product probability space `RisSystemSpace` and me
   `Papers.«arxiv-2105.02986».counterexample_beamformingUncertainty_pr2`,
   `Papers.«arxiv-2105.02986».counterexample_multiUserInterference_pr3`,
   `Papers.«arxiv-2105.02986».counterexample_theorem1_ach_v`:
-  compiling counterexamples under all standing assumptions of `arXiv:2105.02986v1`.
+  compiling counterexamples under all standing assumptions of `arXiv:2105.02986v2`.
 * `Papers.«arxiv-2105.02986».intendedDomain_cascaded_ris_witness`,
   `Papers.«arxiv-2105.02986».intendedDomain_orthogonal_los_ris_witness`:
   multi-AP, multi-user, multi-RIS/multi-element joint non-vacuity witnesses.
@@ -150,7 +150,7 @@ private lemma cex_hasLaw_joint :
     (iIndepFun_sysW cexBeta2 cexBetad) (indepFun_sysH2_sysHd cexBeta2 cexBetad)
     (indepFun_sysH_sysW cexBeta2 cexBetad)
 
-/-! ### Compiling counterexamples for `arXiv:2105.02986v1` under all standing assumptions -/
+/-! ### Compiling counterexamples for `arXiv:2105.02986v2` under all standing assumptions -/
 
 /-- **Counterexample 1 (Appendix A, line 306)**: under shared user-to-RIS Rayleigh fading
 ($M = 2, K = 2, S = 1, N = 1, \beta_1 = \beta_2 = \beta_d = 1, \alpha_0 = 1$), the total channels

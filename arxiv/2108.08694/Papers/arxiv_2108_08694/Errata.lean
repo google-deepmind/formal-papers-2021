@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Emir Syahreza Fadhilla, Bobby Eka Gunara,
    Ardian Nata Atmaja, "BPS Skyrmions of Generalized Skyrme Model In Higher Dimensions",
-   arXiv:2108.08694 (v1), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
+   arXiv:2108.08694 (v3), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -61,10 +61,10 @@ import Mathlib.RingTheory.MvPolynomial.Symmetric.Eval
 import Mathlib.Topology.Order.IntermediateValue
 
 /-!
-# Formalization Notes Counterexamples for `arXiv:2108.08694v1`
+# Formalization Notes Counterexamples for `arXiv:2108.08694v3`
 
 This module formalizes compiling, genuine-carrier counterexamples (satisfying all standing
-assumptions of the paper) for verified mathematical discrepancies in `arXiv:2108.08694v1`, proved
+assumptions of the paper) for verified mathematical discrepancies in `arXiv:2108.08694v3`, proved
 under standard Lean axioms:
 
 1. **Girard–Newton recurrence**: `e_{k-1}` printed instead of `e_{k-i}`, falsified on

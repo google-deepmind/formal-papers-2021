@@ -18,7 +18,7 @@ public import Papers.arxiv_2111_09349.GraphDist
 Polynomial profiles, refined polynomial profiles, recurrences, and generating functions on path
 graphs `P_n` for `EnCis(k)`, `Cis`, `Col`, and `Snort`, following Section 3 and Section 3.1 of
 *The Polynomial Profile of Distance Games on Paths and Cycles* (Svenja Huntemann and Lexi A. Nash,
-`arXiv:2111.09349v2`), under standard Lean axioms. Includes a disproof of the sign error in the
+`arXiv:2111.09349v1`), under standard Lean axioms. Includes a disproof of the sign error in the
 `Snort` path generating function formula and a proof of the corrected formula.
 -/
 

@@ -25,7 +25,7 @@ This module formalizes the discrete-time Lipschitz nonlinear disturbed plant, Lu
 observer, estimation error dynamics, $\mathcal{L}_{\infty}$ disturbance norm, quadratic Lyapunov
 dissipation theory, and finite-horizon coordinate root-mean-square estimation error (RMSE) from
 Section IV, Section V-B, and Appendix D of Nugroho, Vishnoi, Taha, Claudel, and Banerjee,
-*Where Should Traffic Sensors Be Placed on Highways?* (`arXiv:2110.00912v1`).
+*Where Should Traffic Sensors Be Placed on Highways?* (`arXiv:2110.00912v4`).
 
 All vector signals and nonlinearities are modeled on finite-dimensional Euclidean spaces
 `EuclideanSpace ℝ ι` so that `‖·‖` is genuinely the Euclidean $\ell_2$ norm
@@ -78,7 +78,7 @@ the square case `g = n` considered in Section IV.
 
 ## Formalization Notes
 
-- In `arXiv:2110.00912v1`, Section IV, `\eqref{eq:nonlinear_observer_dynamics}` (line 538), the
+- In `arXiv:2110.00912v4`, Section IV, `\eqref{eq:nonlinear_observer_dynamics}` (line 538), the
   right-hand side of the Luenberger observer update is printed with time index $k + 1$ in the
   linear state term ($\boldsymbol{A}\hat{\boldsymbol{x}}[k+1]$) rather than the standard current
   estimate $\boldsymbol{A}\hat{\boldsymbol{x}}[k]$. Under the literal $k + 1$ reading, subtracting

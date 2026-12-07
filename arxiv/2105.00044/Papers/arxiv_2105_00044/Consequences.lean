@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hortensia Galeana-Sánchez, Miguel
-   Tecpa-Galván, "On $(k,l,H)$-kernels by walks and the H-class digraph", arXiv:2105.00044 (v1),
+   Tecpa-Galván, "On $(k,l,H)$-kernels by walks and the H-class digraph", arXiv:2105.00044 (v2),
    https://arxiv.org/abs/2105.00044. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Papers.arxiv_2105_00044.MainResults
 
 This module formalizes all five main existence theorems of Section 5 of Hortensia
 Galeana-Sánchez and Miguel Tecpa-Galván, *On $(k,l,H)$-kernels by walks and the $H$-class
-digraph* (`arXiv:2105.00044v1`), together with concrete finite non-vacuity and sharpness
+digraph* (`arXiv:2105.00044v2`), together with concrete finite non-vacuity and sharpness
 witnesses:
 
 1. **Theorem 5.1 (line 510)**:
@@ -64,7 +64,7 @@ witnesses:
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2105.00044v1`, Section 5, lines 506–560):
+- `main.tex` (`arXiv:2105.00044v2`, Section 5, lines 506–560):
   - Theorem 5.1 (lines 510–515): `exists_isKLHKernelByWalks_of_outClassNeighborSet_eq_empty`
   - `\label{propgird}` (Theorem 5.2, lines 518–529):
     `exists_isKLHKernelByWalks_of_isStronglyConnected_of_girth`

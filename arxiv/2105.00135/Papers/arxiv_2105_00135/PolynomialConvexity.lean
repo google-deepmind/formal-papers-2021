@@ -34,7 +34,7 @@ import Mathlib.Topology.Order.IntermediateValue
 
 This module formalizes Section 2 (through Lemma 1) and the sign-variation and boundary-derivative
 estimates of Section 3 from Aaron Hendrickson and Claude F. Leibovici, *Exact and approximate
-solutions to the minimum of $1+x+\cdots+x^{2n}$* (`arXiv:2105.00135v1`):
+solutions to the minimum of $1+x+\cdots+x^{2n}$* (`arXiv:2105.00135v4`):
 
 1. **Polynomial definition and rational form** (`fPoly`, `f`, `f_eq_one_sub_pow_div`):
    for $m \in \mathbb{N}$ and $x \ne 1$, $f_m(x) = \sum_{j=0}^m x^j = (1 - x^{m+1})/(1 - x)$,
@@ -67,7 +67,7 @@ solutions to the minimum of $1+x+\cdots+x^{2n}$* (`arXiv:2105.00135v1`):
 
 ## Source correspondence
 
-* `hendrickson_leibovici_manuscript.tex` (`arXiv:2105.00135v1`):
+* `hendrickson_leibovici_manuscript.tex` (`arXiv:2105.00135v4`):
   * Section 2 (``): `fPoly`, `f`.
   * Eq. (1) (``): `f_eq_one_sub_pow_div`.
   * Lemma 1 (``): `f_strictConvexOn`.

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. L. Agore, G. Militaru, "Unified products
-   for Jordan algebras. Applications", arXiv:2107.04970v2, https://arxiv.org/abs/2107.04970, DOI:
+   for Jordan algebras. Applications", arXiv:2107.04970v4, https://arxiv.org/abs/2107.04970, DOI:
    https://doi.org/10.1016/j.jpaa.2022.107268. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -21,7 +21,7 @@ import Mathlib.Tactic.NormNum
 
 Formalization of the abelian specialization from Section 2 (``, Example
 `A = k^n`, `a * b = 0`) of A. L. Agore and G. Militaru, *Unified products for Jordan algebras.
-Applications* (`arXiv:2107.04970v2`), proved under standard Lean axioms, together with formal
+Applications* (`arXiv:2107.04970v4`), proved under standard Lean axioms, together with formal
 disproofs and sharp repairs of the source discrepancies:
 
 1. **Abelian flag data and classification**: characterization `isFlagDatum_iff_of_mul_eq_zero` on
@@ -59,7 +59,7 @@ disproofs and sharp repairs of the source discrepancies:
 ## Formalization Notes
 
 - In Section 2 (``, Example `A := k^n` after ``,
-  `arXiv:2107.04970v2`), the paper claims `𝒥_{k^n}(k, k^n) ≅ (ℱ_1(k^n)/≡_1) ⊔ (ℱ_1(k^n)/≡_2)`,
+  `arXiv:2107.04970v4`), the paper claims `𝒥_{k^n}(k, k^n) ≅ (ℱ_1(k^n)/≡_1) ⊔ (ℱ_1(k^n)/≡_2)`,
   omitting condition `(E8)` (the missing relations) and defining `ℱ_1(k^n)` without
   `2 D^3 - 3 α_0 D^2 + α_0^2 D = 0` and `ℱ_2(k^n)` with `λ ≠ 0` (also miswriting `ℱ_1` for `ℱ_2`
   in the second summand). Over any reduced ring with `2` invertible (in particular any field of
@@ -729,7 +729,7 @@ end AbelianMatrixClassification
 section ErrataAndWitness
 
 /-- Over any reduced ring `k` with `2` invertible, no pre-flag datum on `CommJordan.Abelian V` with
-`P.lam ≠ 0` is a flag datum (refuting `ℱ_2(k^n)` in `arXiv:2107.04970v2`). -/
+`P.lam ≠ 0` is a flag datum (refuting `ℱ_2(k^n)` in `arXiv:2107.04970v4`). -/
 theorem not_isFlagDatum_of_lam_ne_zero {k V : Type*} [CommRing k] [IsReduced k]
     [Invertible (2 : k)] [AddCommGroup V] [Module k V]
     (P : PreFlagDatum k (CommJordan.Abelian V)) (hlam : P.lam ≠ 0) : ¬ IsFlagDatum P :=

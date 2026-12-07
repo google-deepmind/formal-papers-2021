@@ -1,21 +1,23 @@
-# Golden States in Resource Theory of Superposition (`arXiv:2111.05690v1`)
+# Golden States in Resource Theory of Superposition (`arXiv:2111.05690v2`)
 
-Lean 4 formalization of Hüseyin Talha Şenyaşa and Gökhan Torun, *"Golden states in resource theory of superposition"*, `arXiv:2111.05690v1` (*Phys. Rev. A* 105, 042410 (2022)).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Hüseyin Talha Şenyaşa and Gökhan Torun, *"Golden states in resource theory of superposition"*, `arXiv:2111.05690v2` (*Phys. Rev. A* 105, 042410 (2022)).
 
 ## Formalization Notes
 
 The notes below record four statement refinements encountered while formalizing
 Hüseyin Talha Şenyaşa and Gökhan Torun, *"Golden states in resource theory of superposition"*,
-`arXiv:2111.05690v1` (`GoldenStates_RTofSuperposition_Revised2.tex`,
+`arXiv:2111.05690v2` (`GoldenStates_RTofSuperposition_Revised2.tex`,
 *Phys. Rev. A* 105, 042410 (2022)). Each item cites the exact compiled source location in
-`arXiv:2111.05690v1` and pairs a compiling counterexample on canonical Hilbert-space carriers
+`arXiv:2111.05690v2` and pairs a compiling counterexample on canonical Hilbert-space carriers
 under the paper's standing assumptions with the corresponding amended theorem.
 
 ---
 
 ### 1. Proposition 2 (``, Section IV.A, lines 404–406): Orthonormal Qubit Case $\langle c_1 | c_2 \rangle = 0$
 
-- **Source statement (`arXiv:2111.05690v1`, `GoldenStates_RTofSuperposition_Revised2.tex`, lines 404–406)**:
+- **Source statement (`arXiv:2111.05690v2`, `GoldenStates_RTofSuperposition_Revised2.tex`, lines 404–406)**:
   Proposition 2 states that for a Gram matrix $G$ constructed from linearly independent normalized
   basis states $\{\ket{c_1}, \ket{c_2}\}$, *"the eigenvector $\vec{\psi}$ corresponding to the
   minimum eigenvalue $\lambda_{\min}$ is then a maximal state."*
@@ -46,7 +48,7 @@ under the paper's standing assumptions with the corresponding amended theorem.
 
 ### 2. Section IV.B, Eq. (40) (Lines 519–521): Sign in the First $(1 + s)$-Eigenvector
 
-- **Source statement (`arXiv:2111.05690v1`, `GoldenStates_RTofSuperposition_Revised2.tex`, lines 514–521, Eq. (40))**:
+- **Source statement (`arXiv:2111.05690v2`, `GoldenStates_RTofSuperposition_Revised2.tex`, lines 514–521, Eq. (40))**:
   For the normalized linearly independent qutrit basis with $\langle c_1 | c_2 \rangle = -s$ and
   $\langle c_1 | c_3 \rangle = \langle c_2 | c_3 \rangle = s$ ($s \in (-1, 1 / 2)$), Eq. (40)
   (lines 519–521) lists $\vec{x}_1 = (1, 0, -1)^{\mathsf{T}}$,
@@ -72,7 +74,7 @@ under the paper's standing assumptions with the corresponding amended theorem.
 
 ### 3. Section IV.B (``, Lines 541–545): Complex Candidate at $s = 1 / 2$ vs. True Nonexistence
 
-- **Source statement (`arXiv:2111.05690v1`, `GoldenStates_RTofSuperposition_Revised2.tex`, lines 541–545, Eq. (44))**:
+- **Source statement (`arXiv:2111.05690v2`, `GoldenStates_RTofSuperposition_Revised2.tex`, lines 541–545, Eq. (44))**:
   At equal qutrit overlaps $\langle c_1 | c_2 \rangle = \langle c_1 | c_3 \rangle =
   \langle c_2 | c_3 \rangle = 1 / 2$ ($\lambda_{\min} = 1 / 2$ of multiplicity $2$), the text
   writes candidate $\lambda_{\min}$-eigenvectors as $\mathcal{N}(a_1 + a_2, -a_2, -a_1)^{\mathsf{T}}$
@@ -109,7 +111,7 @@ under the paper's standing assumptions with the corresponding amended theorem.
 
 ### 4. Section IV.B, Lines 559–575 (Eqs. (45)–(47)): Qutrit Eigenvalue Degeneracy and Spectral Parametrization
 
-- **Source statement (`arXiv:2111.05690v1`, `GoldenStates_RTofSuperposition_Revised2.tex`, lines 559–575, Eqs. (45)–(47))**:
+- **Source statement (`arXiv:2111.05690v2`, `GoldenStates_RTofSuperposition_Revised2.tex`, lines 559–575, Eqs. (45)–(47))**:
   Lines 559–560 state that *"a Gram matrix must necessarily have degenerate eigenvalues to admit a
   maximal state."* Writing $G = \sum_{i=1}^3 \lambda_i \vec{x}_i \vec{x}_i^\dagger$ (Eq. (45)) with
   $\vec{x}_1$ of the Corollary 1 equal-modulus form, Eq. (46) (lines 566–571) states
@@ -152,14 +154,14 @@ under the paper's standing assumptions with the corresponding amended theorem.
 - **Title**: *Golden states in resource theory of superposition*
 - **Author(s)**: Hüseyin Talha Şenyaşa, Gokhan Torun (published as Gökhan Torun)
 - **Copyright**: Copyright © 2021 Hüseyin Talha Şenyaşa, Gokhan Torun (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.05690 (`arXiv:2111.05690v1`); DOI: https://doi.org/10.1103/PhysRevA.105.042410; Phys. Rev. A 105, 042410 (2022)
+- **Source**: https://arxiv.org/abs/2111.05690 (`arXiv:2111.05690v2`); DOI: https://doi.org/10.1103/PhysRevA.105.042410; Phys. Rev. A 105, 042410 (2022)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-All definitions, propositions, corollaries, analytical figure/table properties, and proofs in `arXiv:2111.05690v1` (Sections II–IV, including Propositions 1–3, Corollary 1, Figures 1–3, and Table I) are formalized in `namespace Papers.arxiv_2111_05690` under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero external megatheorems and zero unproved conjecture hypotheses. Four statement refinements in `arXiv:2111.05690v1` are documented with compiling counterexamples and amended theorems in `## Formalization Notes`.
+All definitions, propositions, corollaries, analytical figure/table properties, and proofs in `arXiv:2111.05690v2` (Sections II–IV, including Propositions 1–3, Corollary 1, Figures 1–3, and Table I) are formalized in `namespace Papers.arxiv_2111_05690` under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero external megatheorems and zero unproved conjecture hypotheses. Four statement refinements in `arXiv:2111.05690v2` are documented with compiling counterexamples and amended theorems in `## Formalization Notes`.
 
 ## Module Map
 

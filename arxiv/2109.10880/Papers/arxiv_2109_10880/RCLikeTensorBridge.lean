@@ -26,7 +26,7 @@ import TauCeti.Analysis.Matrix.Rpow
 # Hirschman Probability Measures and `[RCLike 𝕜]` Tensor Complexification Bridge
 
 Provides two infrastructure bridges for multivariate T-product tensor norm inequalities and
-tensor Bernstein bounds (`arXiv:2109.10880v1`):
+tensor Bernstein bounds (`arXiv:2109.10880v2`):
 
 1. **Hirschman probability measures (`hirschmanMeasure`, `hirschmanMeasureZero`)**: wraps
    `hirschmanBeta θ` (`θ ∈ (0, 1)`) and `hirschmanBetaZero` into `Measure ℝ` probability measures

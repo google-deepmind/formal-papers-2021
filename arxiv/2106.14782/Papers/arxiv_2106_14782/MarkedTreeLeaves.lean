@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Helmut Prodinger, "Weighted unary-binary
-   trees, Hex-trees, marked ordered trees, and related structures", arXiv:2106.14782 (v1),
+   trees, Hex-trees, marked ordered trees, and related structures", arXiv:2106.14782 (v2),
    https://arxiv.org/abs/2106.14782. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 Formalization of the first half of Section 5 (*Parameters of marked ordered trees — The number of
 leaves*, lines 840–865, together with the abstract/introduction announcement at line 95) of Helmut
 Prodinger, *"Weighted unary-binary trees, Hex-trees, marked ordered trees, and related structures"*
-(`arXiv:2106.14782v1`, text revision August 16, 2021), under standard Lean axioms:
+(`arXiv:2106.14782v2`, text revision August 16, 2021), under standard Lean axioms:
 1. Structural summation decomposition `sum_ubTreesOfNumNodesEq_one_succ` over uncoloured
    unary-binary trees (`a = 1`).
 2. Bivariate leaf-counting polynomials `markedLeafPoly R n` (with Figure 1 verification
@@ -70,7 +70,7 @@ Anchored to Section 5 (*The number of leaves*, lines 840–865) of
 
 ## Formalization Notes
 
-Two minor slips in `arXiv:2106.14782v1` are corrected and formally refuted here (see
+Two minor slips in `arXiv:2106.14782v2` are corrected and formally refuted here (see
 `README.md#formalization-notes` Erratum 3):
 1. `main.tex:845` omits the `+` sign inside `zu + 2(F - zu)`, printing `zu2(F - zu)` (refuted by
    `markedLeafSeries_ne_typo_rhs` and repaired by `markedLeafSeries_eq`, matching the author's own

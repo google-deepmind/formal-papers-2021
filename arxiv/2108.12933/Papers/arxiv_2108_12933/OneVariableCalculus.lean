@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Khodr Shamseddine, "On the analyticity of
    WLUD^\infty functions of one variable and WLUD^\infty functions of several variables in a
-   complete non-Archimedean valued field", arXiv:2108.12933 (v1),
+   complete non-Archimedean valued field", arXiv:2108.12933 (v2),
    https://arxiv.org/abs/2108.12933. Original paper copyright (c) 2021 Khodr Shamseddine,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -22,7 +22,7 @@ import Papers.arxiv_2108_12933.OneVariableWLUD
 This module formalizes and proves the one-variable calculus theorems of Section 2 of Khodr
 Shamseddine, *On the analyticity of $\mathrm{WLUD}^\infty$ functions of one variable and
 $\mathrm{WLUD}^\infty$ functions of several variables in a complete non-Archimedean valued field*
-(`arXiv:2108.12933v1`), under standard Lean axioms:
+(`arXiv:2108.12933v2`), under standard Lean axioms:
 
 1. **Inverse Function Theorem (`Nonarchimedean.inverse_function_theorem`)**: If `f` is `WLUD` on
    `A` and `orderedDeriv f x₀ ≠ 0` at `x₀ ∈ A`, then there exists an open neighborhood `Ω ⊆ A` of
@@ -54,20 +54,20 @@ $\mathrm{WLUD}^\infty$ functions of several variables in a complete non-Archimed
 
 ## Source correspondence
 
-* Section 2, Inverse Function Theorem (unlabelled, lines 145–154 of `arXiv:2108.12933v1`):
+* Section 2, Inverse Function Theorem (unlabelled, lines 145–154 of `arXiv:2108.12933v2`):
   `Nonarchimedean.inverse_function_theorem`.
 * Section 2, Local Intermediate Value Theorem (``, lines 156–161 of
-  `arXiv:2108.12933v1`): `Nonarchimedean.local_intermediate_value_theorem`.
-* Section 2, Local Mean Value Theorem (``, lines 163–169 of `arXiv:2108.12933v1`):
+  `arXiv:2108.12933v2`): `Nonarchimedean.local_intermediate_value_theorem`.
+* Section 2, Local Mean Value Theorem (``, lines 163–169 of `arXiv:2108.12933v2`):
   `Nonarchimedean.local_mean_value_theorem`.
-* Section 2, L'Hôpital's Rule (unlabelled, lines 174–181 of `arXiv:2108.12933v1`):
+* Section 2, L'Hôpital's Rule (unlabelled, lines 174–181 of `arXiv:2108.12933v2`):
   `Nonarchimedean.lhopital_rule` (generalized by omitting the unneeded hypothesis `f''(a) ≠ 0`).
 * Section 2, Taylor's Theorem with Remainder (``, lines 191–200 of
-  `arXiv:2108.12933v1`): `Nonarchimedean.taylor_theorem_with_remainder`.
+  `arXiv:2108.12933v2`): `Nonarchimedean.taylor_theorem_with_remainder`.
 
 ## Formalization Notes
 
-* In `arXiv:2108.12933v1`, Section 2, `` (lines 191–200), the Lagrange remainder
+* In `arXiv:2108.12933v2`, Section 2, `` (lines 191–200), the Lagrange remainder
   statement omits the nondegeneracy condition $f^{(k+2)}(x) \neq 0$ needed at the expansion point
   $x \in A$ in a disconnected non-Archimedean field (analogous to the hypotheses $f'(x_0) \neq 0$
   in `` and $f''(x_0) \neq 0$ in ``). A counterexample satisfying all

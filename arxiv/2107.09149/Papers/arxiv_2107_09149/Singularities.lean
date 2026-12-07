@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 # Singularities of $Q_k(X_m)$ and the Quadratic Recursion for $B(k, m)$
 
 This module formalizes Proposition 4.3 (`\label{P:Q_k^m_singularities}`) and Proposition 4.4
-(`\label{P:Bkm_recursion}`) of Azam and Richmond (`arXiv:2107.09149v3`), establishing the exact
+(`\label{P:Bkm_recursion}`) of Azam and Richmond (`arXiv:2107.09149v1`), establishing the exact
 pole order $2k$ and positive leading residue $B(k, m) > 0$ of $Q_k(X_m)$ at $x = 1$, strict
 dominance of the pole at $x = 1$ over all complex singularities $z \neq 1$ for $k \ge 2$ (and for
 $k = 1, m = 0$), punctured-neighborhood limit formulas, and the quadratic recursion for $B(k, m)$,
@@ -54,7 +54,7 @@ under standard Lean axioms.
 
 ## Source correspondence
 
-Source file: `main_v3.tex` (`arXiv:2107.09149v3`):
+Source file: `main_v3.tex` (`arXiv:2107.09149v1`):
 - Section 4 (pp. 9–10, lines 643–659, `\label{P:Q_k^m_singularities}`):
   `poleOrderAt_singleVarRatFunc_one`, `isRegularAt_linFactor_pow_singleVarRatFunc`,
   `poleResidueB_pos`, `poleOrderAt_singleVarRatFunc_one_root_of_unity`,

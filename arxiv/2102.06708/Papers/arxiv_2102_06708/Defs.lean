@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: K. R. Parthasarathy,
 "A pedagogical note on the computation of relative entropy of two n-mode gaussian states",
-arXiv:2102.06708 (v1), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
+arXiv:2102.06708 (v2), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -24,39 +24,40 @@ public import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Pi.Basis
 
 This module collects the canonical definitions, carriers, and `@[simp]` / `@[ext]` APIs for the
 formalization of K. R. Parthasarathy, *"A pedagogical note on the computation of relative entropy
-of two $n$-mode gaussian states"*, `arXiv:2102.06708v1`.
+of two $n$-mode gaussian states"*, `arXiv:2102.06708v2`.
 
 ## Main declarations
 
-* `Papers.«arxiv-2102.06708».canonicalBasis`, `Papers.«arxiv-2102.06708».diracInner`,
-  `Papers.«arxiv-2102.06708».toRealPhase`, `Papers.«arxiv-2102.06708».ofRealPhase`,
-  `Papers.«arxiv-2102.06708».symplecticForm`: complex phase space $\mathbb{C}^n \simeq
+* `Papers.arxiv_2102_06708.canonicalBasis`, `Papers.arxiv_2102_06708.diracInner`,
+  `Papers.arxiv_2102_06708.toRealPhase`, `Papers.arxiv_2102_06708.ofRealPhase`,
+  `Papers.arxiv_2102_06708.symplecticForm`: complex phase space $\mathbb{C}^n \simeq
   \mathbb{R}^{2n}$, Dirac inner product, and symplectic form via `Matrix.symplecticJ`.
-* `Papers.«arxiv-2102.06708».uncertaintyMatrix`,
-  `Papers.«arxiv-2102.06708».IsGaussianCovariance`, `Papers.«arxiv-2102.06708».GaussianState`,
-  `Papers.«arxiv-2102.06708».charFun`, `Papers.«arxiv-2102.06708».weylShift`,
-  `Papers.«arxiv-2102.06708».symplecticAction`:
+* `Papers.arxiv_2102_06708.uncertaintyMatrix`,
+  `Papers.arxiv_2102_06708.IsGaussianCovariance`, `Papers.arxiv_2102_06708.GaussianState`,
+  `Papers.arxiv_2102_06708.charFun`, `Papers.arxiv_2102_06708.weylShift`,
+  `Papers.arxiv_2102_06708.symplecticAction`:
   quantum uncertainty condition $C + \frac{i}{2}J \ge 0$, $n$-mode Gaussian states, quantum
   characteristic function, Weyl translation, and symplectic symmetries.
-* `Papers.«arxiv-2102.06708».BosonFockSpace`, `Papers.«arxiv-2102.06708».fockBasis`,
-  `Papers.«arxiv-2102.06708».vacuumState`, `Papers.«arxiv-2102.06708».posOp`,
-  `Papers.«arxiv-2102.06708».momOp`, `Papers.«arxiv-2102.06708».posFieldOp`,
-  `Papers.«arxiv-2102.06708».momFieldOp`, `Papers.«arxiv-2102.06708».annihilateOp`,
-  `Papers.«arxiv-2102.06708».createOp`, `Papers.«arxiv-2102.06708».weylOp`: $n$-mode boson Fock
+* `Papers.arxiv_2102_06708.BosonFockSpace`, `Papers.arxiv_2102_06708.fockBasis`,
+  `Papers.arxiv_2102_06708.vacuumState`, `Papers.arxiv_2102_06708.posOp`,
+  `Papers.arxiv_2102_06708.momOp`, `Papers.arxiv_2102_06708.posFieldOp`,
+  `Papers.arxiv_2102_06708.momFieldOp`, `Papers.arxiv_2102_06708.annihilateOp`,
+  `Papers.arxiv_2102_06708.createOp`, `Papers.arxiv_2102_06708.weylOp`: $n$-mode boson Fock
   space $L^2(\mathbb{R}^n)$, Hermite Fock basis, canonical observables, and Weyl operators.
-* `Papers.«arxiv-2102.06708».thermalFockProb`,
-  `Papers.«arxiv-2102.06708».cothHalf`, `Papers.«arxiv-2102.06708».thermalDiag`,
-  `Papers.«arxiv-2102.06708».extendedGaussianVonNeumannEntropy`: thermal Fock distributions,
+* `Papers.arxiv_2102_06708.thermalFockProb`,
+  `Papers.arxiv_2102_06708.cothHalf`, `Papers.arxiv_2102_06708.thermalDiag`,
+  `Papers.arxiv_2102_06708.extendedGaussianVonNeumannEntropy`: thermal Fock distributions,
   structure-theorem parametrization, and von Neumann entropy (using Mathlib's `Real.binEntropy`).
-* `Papers.«arxiv-2102.06708».extendedGaussianRelativeEntropy`,
-  `Papers.«arxiv-2102.06708».gaussianRelativeEntropy`,
-  `Papers.«arxiv-2102.06708».gaussianPetzRenyi`,
-  `Papers.«arxiv-2102.06708».extendedGaussianPetzRenyi`: Umegaki relative entropy and Petz–Rényi
+* `Papers.arxiv_2102_06708.extendedGaussianRelativeEntropy`,
+  `Papers.arxiv_2102_06708.extendedSrcGaussianRelativeEntropy`,
+  `Papers.arxiv_2102_06708.gaussianRelativeEntropy`,
+  `Papers.arxiv_2102_06708.gaussianPetzRenyi`,
+  `Papers.arxiv_2102_06708.extendedGaussianPetzRenyi`: Umegaki relative entropy and Petz–Rényi
   relative entropy formulas for $n$-mode Gaussian states.
 
 ## Source correspondence
 
-* Sections 2–6 of `arXiv:2102.06708v1` (`main.tex`).
+* Sections 2–6 of `arXiv:2102.06708v2` (`main.tex`).
 
 ## Formalization notes
 
@@ -439,7 +440,7 @@ theorem thermalVonNeumannEntropy_def (s : ℝ) :
 
 /-- The single-mode thermal covariance entry
 $\frac{1}{2}\coth\left(\frac{s}{2}\right) = \frac{1}{2}\frac{1 + e^{-s}}{1 - e^{-s}}$
-appearing in Eq. (4.5), Eq. (5.21) (`\label{star1}`), and Eq. (6.6) (`\label{d0s}`). -/
+appearing in Eq. (4.5), Eq. (5.21), and Eq. (6.6). -/
 def cothHalf (s : ℝ) : ℝ :=
   (1 / 2) * ((1 + Real.exp (-s)) / (1 - Real.exp (-s)))
 
@@ -448,7 +449,7 @@ theorem cothHalf_def (s : ℝ) :
 
 /-- The $n \times n$ diagonal matrix
 $D_0(\mathbf{s}) = \mathrm{diag}\left[\frac{1}{2}\coth\left(\frac{s_k}{2}\right),
-k = 1, \dots, n\right]$ of Eq. (4.5) and Eq. (6.6) (`\label{d0s}`). -/
+k = 1, \dots, n\right]$ of Eq. (4.5) and Eq. (6.6). -/
 def thermalDiag0 (s : Fin n → ℝ) : Matrix (Fin n) (Fin n) ℝ :=
   Matrix.diagonal (fun k ↦ cothHalf (s k))
 
@@ -457,7 +458,7 @@ theorem thermalDiag0_def (s : Fin n → ℝ) :
 
 /-- The $2n \times 2n$ block-diagonal thermal covariance matrix
 $D(\mathbf{s}) = \begin{pmatrix} D_0(\mathbf{s}) & 0_n \\ 0_n & D_0(\mathbf{s}) \end{pmatrix}$
-of Eq. (4.4) and Eq. (6.6) (`\label{d0s}`). -/
+of Eq. (4.4) and Eq. (6.6). -/
 def thermalDiag (s : Fin n → ℝ) : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ :=
   Matrix.fromBlocks (thermalDiag0 s) 0 0 (thermalDiag0 s)
 
@@ -478,6 +479,21 @@ theorem extendedCothHalf_top : extendedCothHalf ⊤ = 1 / 2 := ite_eq_left rfl
 @[simp]
 theorem extendedCothHalf_coe (s : ℝ) : extendedCothHalf (s : EReal) = cothHalf s := by
   simp [extendedCothHalf]
+
+/-- Extended-parameter thermal particle probability $e^{-s}$ for $0 < s \le \infty$
+($s \in \mathrm{EReal}$), taking the vacuum value $0$ when $s = \infty$ (Sections 4–5). -/
+def extendedExpNeg (s : EReal) : ℝ :=
+  if s = ⊤ then 0 else Real.exp (-s.toReal)
+
+theorem extendedExpNeg_def (s : EReal) :
+    extendedExpNeg s = if s = ⊤ then 0 else Real.exp (-s.toReal) := by rfl
+
+@[simp]
+theorem extendedExpNeg_top : extendedExpNeg ⊤ = 0 := ite_eq_left rfl
+
+@[simp]
+theorem extendedExpNeg_coe (s : ℝ) : extendedExpNeg (s : EReal) = Real.exp (-s) := by
+  simp [extendedExpNeg]
 
 /-- Extended-parameter $2n \times 2n$ block-diagonal thermal covariance matrix $D(\mathbf{s})$ for
 $0 < s_k \le \infty$ (Eq. 4.4–4.5), built on `Matrix.williamsonDiag`. -/
@@ -544,7 +560,7 @@ theorem expectedPhotonNumber_def (m : ℂ) (T : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 
 
 /-- The cross-trace formula $\mathrm{Tr}(\rho(m, T)\log\rho(t)) =
 \log(1 - e^{-t}) - \frac{t}{2}(\mathrm{Tr}\,T + 2|m|^2 - 1)$ of **Lemma 3**
-(`\label{L3}`, Eq. 5.8 `\label{313}`). -/
+(Eq. 5.8). -/
 def gaussianCrossLogThermal (m : ℂ) (T : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ)
     (t : ℝ) : ℝ :=
   Real.log (1 - Real.exp (-t)) - (t / 2) * (T.trace + 2 * Complex.normSq m - 1)
@@ -604,7 +620,7 @@ theorem extendedGaussianRelativeEntropy_def (s t : Fin n → EReal) (m_ρ : Fin 
                   ((marginalCov C' k).trace + 2 * Complex.normSq (m_ρ k) - 1)) : ℝ) : EReal) := by
           rfl
 
-/-- **Equation (5.17) (`\label{re1}`)**: finite-temperature relative entropy
+/-- **Equation (5.17)**: finite-temperature relative entropy
 $S(\rho \parallel \sigma)$ of two $n$-mode Gaussian states with thermal parameters
 $0 < s_k < \infty$ and $0 < t_k < \infty$, transformed mean $\mathbf{m}_\rho = L^{-1} \circ
 (\mathbf{m} - \pmb{\ell})$, and transformed covariance matrix $C' = L^T C L$. -/
@@ -638,7 +654,7 @@ theorem shannonBinRelEntropy_def (p₁ p₂ : ℝ) :
 
 /-- The **classical part** $\sum_{k=1}^n \frac{H(e^{-s_k} : e^{-t_k})}{1 - e^{-s_k}}$ of the
 relative entropy $S(\rho \parallel \sigma)$ of two $n$-mode Gaussian states
-(Section 5, Eq. 5.22 `\label{reE}` and Remark 1, line 480). -/
+(Section 5, Eq. 5.22 and Remark 1, line 480). -/
 def gaussianRelEntropyClassicalPart (s t : Fin n → ℝ) : ℝ :=
   ∑ k : Fin n,
     shannonBinRelEntropy (Real.exp (-s k)) (Real.exp (-t k)) / (1 - Real.exp (-s k))
@@ -652,7 +668,7 @@ theorem gaussianRelEntropyClassicalPart_def (s t : Fin n → ℝ) :
 /-- The **quantum part**
 $\sum_{k=1}^n \frac{t_k}{2}\left[\mathrm{Tr}\,T_k - \coth\left(\frac{s_k}{2}\right) +
 2|(m_\rho)_k|^2\right]$ of the relative entropy $S(\rho \parallel \sigma)$ of two $n$-mode
-Gaussian states (Section 5, Eq. 5.22 `\label{reE}` and Remark 1, line 480). -/
+Gaussian states (Section 5, Eq. 5.22 and Remark 1, line 480). -/
 def gaussianRelEntropyQuantumPart (s t : Fin n → ℝ) (m_ρ : Fin n → ℂ)
     (C' : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ) : ℝ :=
   ∑ k : Fin n,
@@ -665,10 +681,81 @@ theorem gaussianRelEntropyQuantumPart_def (s t : Fin n → ℝ) (m_ρ : Fin n �
         (t k / 2) *
           ((marginalCov C' k).trace - 2 * cothHalf (s k) + 2 * Complex.normSq (m_ρ k)) := by rfl
 
+/-- **Equation (5.17)** with extended source parameters $0 < s_k \le \infty$
+and finite target parameters $0 < t_k < \infty$:
+$S(\rho \parallel \sigma) = \sum_{k=1}^n \left\{\frac{-H(e^{-s_k})}{1 - e^{-s_k}} -
+\log(1 - e^{-t_k}) + \frac{t_k}{2}\left[\mathrm{Tr}\,T_k + 2|(m_\rho)_k|^2 - 1\right]\right\}$,
+where vacuum source modes ($s_k = \infty$) have $e^{-s_k} = 0$ and $H(0) = 0$. -/
+def extendedSrcGaussianRelativeEntropy (s : Fin n → EReal) (t : Fin n → ℝ)
+    (m_ρ : Fin n → ℂ) (C' : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ) : ℝ :=
+  ∑ k : Fin n,
+    (-Real.binEntropy (extendedExpNeg (s k)) / (1 - extendedExpNeg (s k)) -
+      Real.log (1 - Real.exp (-t k)) +
+      (t k / 2) * ((marginalCov C' k).trace + 2 * Complex.normSq (m_ρ k) - 1))
+
+theorem extendedSrcGaussianRelativeEntropy_def (s : Fin n → EReal) (t : Fin n → ℝ)
+    (m_ρ : Fin n → ℂ) (C' : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ) :
+    extendedSrcGaussianRelativeEntropy s t m_ρ C' =
+      ∑ k : Fin n,
+        (-Real.binEntropy (extendedExpNeg (s k)) / (1 - extendedExpNeg (s k)) -
+          Real.log (1 - Real.exp (-t k)) +
+          (t k / 2) * ((marginalCov C' k).trace + 2 * Complex.normSq (m_ρ k) - 1)) := by rfl
+
+@[simp]
+theorem extendedSrcGaussianRelativeEntropy_coe (s t : Fin n → ℝ) (m_ρ : Fin n → ℂ)
+    (C' : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ) :
+    extendedSrcGaussianRelativeEntropy (fun k ↦ (s k : EReal)) t m_ρ C' =
+      gaussianRelativeEntropy s t m_ρ C' := by
+  simp [extendedSrcGaussianRelativeEntropy, gaussianRelativeEntropy]
+
+/-- The **classical part** $\sum_{k=1}^n \frac{H(e^{-s_k} : e^{-t_k})}{1 - e^{-s_k}}$ for
+extended source parameters $0 < s_k \le \infty$ and finite target parameters $0 < t_k < \infty$
+(Section 5, Eq. 5.22 and Remark 1). -/
+def extendedSrcGaussianRelEntropyClassicalPart (s : Fin n → EReal) (t : Fin n → ℝ) : ℝ :=
+  ∑ k : Fin n,
+    shannonBinRelEntropy (extendedExpNeg (s k)) (Real.exp (-t k)) / (1 - extendedExpNeg (s k))
+
+theorem extendedSrcGaussianRelEntropyClassicalPart_def (s : Fin n → EReal) (t : Fin n → ℝ) :
+    extendedSrcGaussianRelEntropyClassicalPart s t =
+      ∑ k : Fin n,
+        shannonBinRelEntropy (extendedExpNeg (s k)) (Real.exp (-t k)) /
+          (1 - extendedExpNeg (s k)) := by rfl
+
+@[simp]
+theorem extendedSrcGaussianRelEntropyClassicalPart_coe (s t : Fin n → ℝ) :
+    extendedSrcGaussianRelEntropyClassicalPart (fun k ↦ (s k : EReal)) t =
+      gaussianRelEntropyClassicalPart s t := by
+  simp [extendedSrcGaussianRelEntropyClassicalPart, gaussianRelEntropyClassicalPart]
+
+/-- The **quantum part**
+$\sum_{k=1}^n \frac{t_k}{2}\left[\mathrm{Tr}\,T_k - \coth\left(\frac{s_k}{2}\right) +
+2|(m_\rho)_k|^2\right]$ for extended source parameters $0 < s_k \le \infty$ and finite target
+parameters $0 < t_k < \infty$ (Section 5, Eq. 5.22 and Remark 1). -/
+def extendedSrcGaussianRelEntropyQuantumPart (s : Fin n → EReal) (t : Fin n → ℝ)
+    (m_ρ : Fin n → ℂ) (C' : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ) : ℝ :=
+  ∑ k : Fin n,
+    (t k / 2) *
+      ((marginalCov C' k).trace - 2 * extendedCothHalf (s k) + 2 * Complex.normSq (m_ρ k))
+
+theorem extendedSrcGaussianRelEntropyQuantumPart_def (s : Fin n → EReal) (t : Fin n → ℝ)
+    (m_ρ : Fin n → ℂ) (C' : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ) :
+    extendedSrcGaussianRelEntropyQuantumPart s t m_ρ C' =
+      ∑ k : Fin n,
+        (t k / 2) *
+          ((marginalCov C' k).trace - 2 * extendedCothHalf (s k) +
+            2 * Complex.normSq (m_ρ k)) := by rfl
+
+@[simp]
+theorem extendedSrcGaussianRelEntropyQuantumPart_coe (s t : Fin n → ℝ) (m_ρ : Fin n → ℂ)
+    (C' : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ) :
+    extendedSrcGaussianRelEntropyQuantumPart (fun k ↦ (s k : EReal)) t m_ρ C' =
+      gaussianRelEntropyQuantumPart s t m_ρ C' := by
+  simp [extendedSrcGaussianRelEntropyQuantumPart, gaussianRelEntropyQuantumPart]
+
 /-- Finite-dimensional Petz–Rényi relative entropy
 $S_\alpha(\rho \parallel \sigma) = \frac{1}{\alpha - 1}\log\mathrm{Tr}(\rho^\alpha
 \sigma^{1-\alpha}) = -\frac{1}{1 - \alpha}\log\mathrm{Tr}(\rho^\alpha \sigma^{1-\alpha})$ for
-$0 < \alpha < 1$, matching Equations (6.12)–(6.16) (`\label{prE}`–`\label{prE4}`) and repairing
+$0 < \alpha < 1$, matching Equations (6.12)–(6.16) and repairing
 the stray leading minus sign in printed Equation (6.1). -/
 def matrixPetzRenyiRelativeEntropy {ι : Type*} [Fintype ι] [DecidableEq ι]
     (α : ℝ) (ρ σ : Matrix ι ι ℂ) : ℝ :=
@@ -729,7 +816,7 @@ theorem tildeMean_inr (m_ρ : Fin n → ℂ) (k : Fin n) :
 
 /-- The combined covariance sum
 $L_\rho^T D(\alpha \mathbf{s}) L_\rho + D((1-\alpha)\mathbf{t})$ appearing in **Equations
-(6.11), (6.15), and (6.16)** (`\label{prE3}`, `\label{prE4}`). -/
+(6.11), (6.15), and (6.16)**. -/
 def petzRenyiCovSum (α : ℝ) (s t : Fin n → ℝ) (L_ρ : Matrix.symplecticGroup (Fin n) ℝ) :
     Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ :=
   L_ρ.1ᵀ * thermalDiag (fun k ↦ α * s k) * L_ρ.1 +
@@ -815,7 +902,7 @@ theorem extendedGaussianOverlapTrace_coe (α : ℝ) (s t : Fin n → ℝ) (m_ρ 
   simp only [extendedGaussianOverlapTrace_def, gaussianOverlapTrace_def, ← EReal.coe_mul,
     extendedThermalNormProd_coe, extendedPetzRenyiCovSum_coe]
 
-/-- **Equation (6.13) (`\label{prE1}`)**: the first Petz–Rényi term
+/-- **Equation (6.13)**: the first Petz–Rényi term
 $\mathcal{R}_\alpha^I = -\frac{1}{1-\alpha}\sum_{k=1}^n [\alpha\log(1 - e^{-s_k}) -
 \log(1 - e^{-\alpha s_k})]$. -/
 def petzRenyiTermI (α : ℝ) (s : Fin n → ℝ) : ℝ :=
@@ -828,7 +915,7 @@ theorem petzRenyiTermI_def (α : ℝ) (s : Fin n → ℝ) :
         ∑ k : Fin n,
           (α * Real.log (1 - Real.exp (-s k)) - Real.log (1 - Real.exp (-(α * s k)))) := by rfl
 
-/-- **Equation (6.14) (`\label{prE2}`)**: the second Petz–Rényi term
+/-- **Equation (6.14)**: the second Petz–Rényi term
 $\mathcal{R}_\alpha^{II} = \sum_{k=1}^n [-\log(1 - e^{-t_k}) +
 \frac{1}{1-\alpha}\log(1 - e^{-t_k(1-\alpha)})]$. -/
 def petzRenyiTermII (α : ℝ) (t : Fin n → ℝ) : ℝ :=
@@ -843,7 +930,7 @@ theorem petzRenyiTermII_def (α : ℝ) (t : Fin n → ℝ) :
           (1 / (1 - α)) * Real.log (1 - Real.exp (-t k * (1 - α)))) := by rfl
 
 /-- Extended-parameter second Petz–Rényi term summing over finite modes $t_k < \infty$
-(Section 6, line 548 and Eq. 6.14 `\label{prE2}`). -/
+(Section 6, line 548 and Eq. 6.14). -/
 def extendedPetzRenyiTermII (α : ℝ) (t : Fin n → EReal) : ℝ :=
   ∑ k ∈ Finset.univ.filter (fun k : Fin n ↦ t k < ⊤),
     (-Real.log (1 - Real.exp (-(t k).toReal)) +
@@ -860,7 +947,7 @@ theorem extendedPetzRenyiTermII_coe (α : ℝ) (t : Fin n → ℝ) :
     extendedPetzRenyiTermII α (fun k ↦ (t k : EReal)) = petzRenyiTermII α t := by
   simp [extendedPetzRenyiTermII, petzRenyiTermII, EReal.coe_lt_top]
 
-/-- **Equation (6.15) (`\label{prE3}`)**: the third Petz–Rényi term
+/-- **Equation (6.15)**: the third Petz–Rényi term
 $\mathcal{R}_\alpha^{III} = \frac{1}{1-\alpha} \widetilde{\mathbf{m}}_\rho^T
 \{L_\rho^T D(\alpha\mathbf{s}) L_\rho + D((1-\alpha)\mathbf{t})\}^{-1}
 \widetilde{\mathbf{m}}_\rho$. -/
@@ -878,7 +965,7 @@ theorem petzRenyiTermIII_def (α : ℝ) (s t : Fin n → ℝ) (m_ρ : Fin n → 
           ((petzRenyiCovSum α s t L_ρ)⁻¹.mulVec (tildeMean m_ρ)) := by rfl
 
 /-- Extended-parameter third Petz–Rényi term for $0 < s_k < \infty$ and $0 < t_k \le \infty$
-(Section 6, line 548 and Eq. 6.15 `\label{prE3}`). -/
+(Section 6, line 548 and Eq. 6.15). -/
 def extendedPetzRenyiTermIII (α : ℝ) (s : Fin n → ℝ) (t : Fin n → EReal) (m_ρ : Fin n → ℂ)
     (L_ρ : Matrix.symplecticGroup (Fin n) ℝ) : ℝ :=
   (1 / (1 - α)) *
@@ -899,7 +986,7 @@ theorem extendedPetzRenyiTermIII_coe (α : ℝ) (s t : Fin n → ℝ) (m_ρ : Fi
       petzRenyiTermIII α s t m_ρ L_ρ := by
   simp only [extendedPetzRenyiTermIII_def, petzRenyiTermIII_def, extendedPetzRenyiCovSum_coe]
 
-/-- **Equation (6.16) (`\label{prE4}`)**: the fourth Petz–Rényi term
+/-- **Equation (6.16)**: the fourth Petz–Rényi term
 $\mathcal{R}_\alpha^{IV} = \frac{1}{2(1-\alpha)}\log\det[L_\rho^T D(\alpha\mathbf{s}) L_\rho +
 D((1-\alpha)\mathbf{t})]$. -/
 def petzRenyiTermIV (α : ℝ) (s t : Fin n → ℝ)
@@ -912,7 +999,7 @@ theorem petzRenyiTermIV_def (α : ℝ) (s t : Fin n → ℝ)
       (1 / (2 * (1 - α))) * Real.log (petzRenyiCovSum α s t L_ρ).det := by rfl
 
 /-- Extended-parameter fourth Petz–Rényi term for $0 < s_k < \infty$ and $0 < t_k \le \infty$
-(Section 6, line 548 and Eq. 6.16 `\label{prE4}`). -/
+(Section 6, line 548 and Eq. 6.16). -/
 def extendedPetzRenyiTermIV (α : ℝ) (s : Fin n → ℝ) (t : Fin n → EReal)
     (L_ρ : Matrix.symplecticGroup (Fin n) ℝ) : ℝ :=
   (1 / (2 * (1 - α))) * Real.log (extendedPetzRenyiCovSum α s t L_ρ).det
@@ -928,7 +1015,7 @@ theorem extendedPetzRenyiTermIV_coe (α : ℝ) (s t : Fin n → ℝ)
     extendedPetzRenyiTermIV α s (fun k ↦ (t k : EReal)) L_ρ = petzRenyiTermIV α s t L_ρ := by
   simp only [extendedPetzRenyiTermIV_def, petzRenyiTermIV_def, extendedPetzRenyiCovSum_coe]
 
-/-- **Equation (6.12) (`\label{prE}`)**: the Petz–Rényi relative entropy
+/-- **Equation (6.12)**: the Petz–Rényi relative entropy
 $S_\alpha(\rho \parallel \sigma) = \mathcal{R}_\alpha^I + \mathcal{R}_\alpha^{II} +
 \mathcal{R}_\alpha^{III} + \mathcal{R}_\alpha^{IV}$ of two $n$-mode Gaussian states. -/
 def gaussianPetzRenyi (α : ℝ) (s t : Fin n → ℝ) (m_ρ : Fin n → ℂ)
@@ -943,7 +1030,7 @@ theorem gaussianPetzRenyi_def (α : ℝ) (s t : Fin n → ℝ) (m_ρ : Fin n →
         petzRenyiTermIII α s t m_ρ L_ρ + petzRenyiTermIV α s t L_ρ := by rfl
 
 /-- Extended-parameter Petz–Rényi relative entropy formula for $0 < s_k < \infty$ and
-$0 < t_k \le \infty$ (Section 6, line 548 and Eq. 6.12–6.16 `\label{prE}`–`\label{prE4}`). -/
+$0 < t_k \le \infty$ (Section 6, line 548 and Eq. 6.12–6.16). -/
 def extendedGaussianPetzRenyi (α : ℝ) (s : Fin n → ℝ) (t : Fin n → EReal) (m_ρ : Fin n → ℂ)
     (L_ρ : Matrix.symplecticGroup (Fin n) ℝ) : ℝ :=
   petzRenyiTermI α s + extendedPetzRenyiTermII α t +
@@ -963,7 +1050,7 @@ theorem extendedGaussianPetzRenyi_coe (α : ℝ) (s t : Fin n → ℝ) (m_ρ : F
   simp only [extendedGaussianPetzRenyi_def, gaussianPetzRenyi_def, extendedPetzRenyiTermII_coe,
     extendedPetzRenyiTermIII_coe, extendedPetzRenyiTermIV_coe]
 
-/-- **Equation (6.24) (`\label{balpha}`)**: the diagonal scaling matrix
+/-- **Equation (6.24)**: the diagonal scaling matrix
 $B_\alpha = D((1-\alpha)\mathbf{t})^{-1/2}$ of order $2n$. -/
 def petzRenyiB (α : ℝ) (t : Fin n → ℝ) : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ :=
   Matrix.diagonal

@@ -8,7 +8,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ajil Jalal, Marius Arvinte, Giannis Daras,
    Eric Price, Alexandros G. Dimakis, Jonathan I. Tamir, "Robust Compressed Sensing MRI with
-   Deep Generative Priors", arXiv:2108.01368 (v1), https://arxiv.org/abs/2108.01368. Original
+   Deep Generative Priors", arXiv:2108.01368 (v2), https://arxiv.org/abs/2108.01368. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 # Near-Optimality of Posterior Sampling Under Arbitrary Metrics
 
 This module formalizes Theorem 3.4 (`\label{thm:optimal}`, Section 3, `main.tex:657-668`, proof in
-Appendix B.2, `main.tex:1114-1132`) of Jalal et al. (`arXiv:2108.01368v1`):
+Appendix B.2, `main.tex:1114-1132`) of Jalal et al. (`arXiv:2108.01368v2`):
 
 * `posteriorSampling_nearOptimal_kernel`: For any prior `μ` on `ℝ^N`, any measurable forward
   operator `𝒜 : ℝ^N → ℝ^M`, and any measurable metric `d` on `ℝ^N`, if a (possibly randomized)

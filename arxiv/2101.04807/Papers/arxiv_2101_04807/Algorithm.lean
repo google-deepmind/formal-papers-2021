@@ -6,7 +6,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ziyang Yuan, Hui Zhang, Hongxia Wang,
-   "Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence", arXiv:2101.04807 (v1),
+   "Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence", arXiv:2101.04807 (v2),
    https://arxiv.org/abs/2101.04807, DOI: https://doi.org/10.1002/mma.7990. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
@@ -32,7 +32,7 @@ import Mathlib.Analysis.Convex.Continuous
 
 Formalization of Section 3 and the inexact Bregman step `\eqref{backbone}` of Ziyang Yuan,
 Hui Zhang, and Hongxia Wang, *Sparse Sampling Kaczmarz-Motzkin Method with Linear Convergence*
-(`arXiv:2101.04807v1`, `docsiamart.tex`).
+(`arXiv:2101.04807v2`, `docsiamart.tex`).
 
 ## Main declarations
 
@@ -83,7 +83,7 @@ Hui Zhang, and Hongxia Wang, *Sparse Sampling Kaczmarz-Motzkin Method with Linea
 
 ## Source correspondence
 
-Anchored to `docsiamart.tex` (`arXiv:2101.04807v1`):
+Anchored to `docsiamart.tex` (`arXiv:2101.04807v2`):
 - Section 3 (lines 320–329): augmented Basis Pursuit `\eqref{basispursuit1}` (`bpObjective`,
   `IsBpSolution`, `existsUnique_isBpSolution`, `isBpSolution_ne_zero`).
 - Algorithm `` (lines 346–391) & Section 3.1 (lines 394–401): sampling probability

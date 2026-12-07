@@ -1,5 +1,7 @@
 # A min-max regret approach for the Steiner Tree Problem with Interval Costs
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of the theoretical results in *A min-max regret approach for the Steiner Tree Problem with Interval Costs* (`arXiv:2101.03347`).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 (`v4.36.0`, `module` system) formalization under standard Lean axioms (`p
 - **Title**: A min-max regret approach for the Steiner Tree Problem with Interval Costs
 - **Authors**: Iago A. Carvalho, Amadeu A. Coco, Thiago F. Noronha, and Christophe Duhamel
 - **Copyright**: Copyright © 2021 the authors (retained under CC BY 4.0; no separate copyright line is supplied in the compiled TeX source)
-- **Source**: [https://arxiv.org/abs/2101.03347](https://arxiv.org/abs/2101.03347) (`arXiv:2101.03347`, submission date 2021-01-09; no `vN` version suffix is present in the archived metadata)
+- **Source**: [https://arxiv.org/abs/2101.03347](https://arxiv.org/abs/2101.03347) (`arXiv:2101.03347v1`, submission date 2021-01-09; no `vN` version suffix is present in the archived metadata)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) — [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/) (legal code: [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Disclaimer of Warranties**: Pursuant to Section 5 of CC BY 4.0 ([https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)), the original source material and this formalization are provided "as-is" without warranties of any kind.
 - **Modifications / Adaptation Notice**: The Lean 4 modules (`Papers/arxiv_2101_03347.lean`, `Papers/arxiv_2101_03347/*.lean`) and this documentation (`README.md`) are an AI-generated adaptation of the source paper, translating definitions, formulations, algorithms, and proofs into Lean 4 and documenting four repaired formulation discrepancies under `## Formalization Notes`. No endorsement by or affiliation with the original authors or copyright holders is implied.

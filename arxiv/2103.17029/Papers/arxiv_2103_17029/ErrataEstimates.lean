@@ -38,14 +38,14 @@ Public counterexample theorems under standard Lean axioms for the repaired diffe
 and threshold discrepancies in Section 4 and Appendices A–C (documented in `README.md` under
 `## Formalization Notes`; formal disproofs for `Theorem 4.1`, `Proposition 4.1`, and
 `Theorem 4.2(1),(3),(4)` are exported from `UnitaryEmergence.lean`):
-1. `lemmaA_2_counterexample` (`Lemma A.2` `\eqref{AA-12}`, `main.tex:1404–1412`).
-2. `lemma4_1_counterexample` (`Lemma 4.1` `\eqref{Z-9}`, `main.tex:773–780`).
-3. `lemmaB_1_B_2_4_2_counterexample` (`Lemma B.1` `\eqref{BB-0}`, `main.tex:1561–1571`;
-   `Lemma B.2` `\eqref{BB-14}`, `main.tex:1662–1672`; `Lemma 4.2` `\eqref{Z-55}`,
+1. `lemmaA_2_counterexample` (`Lemma A.2` `Eq. (A.8)`, `main.tex:1404–1412`).
+2. `lemma4_1_counterexample` (`Lemma 4.1` `Eq. (4.6)`, `main.tex:773–780`).
+3. `lemmaB_1_B_2_4_2_counterexample` (`Lemma B.1` `Eq. (B.1)`, `main.tex:1561–1571`;
+   `Lemma B.2` `Eq. (B.4)`, `main.tex:1662–1672`; `Lemma 4.2` `Eq. (4.12)`,
    `main.tex:866–875`).
 4. `theoremC_1_printed_alpha_ne_root` & `theoremC_1_counterexample_omitted_m_le_n`
-   (`Theorem C.1` `\eqref{Y-5}`, `main.tex:1818–1827`).
-5. `lemmaC_1_counterexample_single_L` (`Lemma C.1(2)` `\eqref{Y-15}_2`, `main.tex:1896`).
+   (`Theorem C.1` `Eq. (C.5)`, `main.tex:1818–1827`).
+5. `lemmaC_1_counterexample_single_L` (`Lemma C.1(2)` `Eq. (C.11)_2`, `main.tex:1896`).
 
 ## Main declarations
 

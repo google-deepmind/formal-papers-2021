@@ -23,11 +23,11 @@ import PaperLib.NumericalAnalysis.ModelReduction.RationalKrylov
 This module formalizes positive real balanced truncation (PRBT), tangential and Hermite rational
 interpolation via Petrov–Galerkin projection, the IRKA fixed-point optimality property, and
 structure-preserving port-Hamiltonian IRKA (IRKA-pH) from Tobias Breiten and Benjamin Unger,
-*Passivity preserving model reduction via spectral factorization* (`arXiv:2103.13194v1`).
+*Passivity preserving model reduction via spectral factorization* (`arXiv:2103.13194v3`).
 
 ## Source correspondence
 
-Corresponds to `BreU21.tex` (`arXiv:2103.13194v1`), Sections 2.3
+Corresponds to `BreU21.tex` (`arXiv:2103.13194v3`), Sections 2.3
 and 2.4 (`\label{alg:prbt}`, `\label{thm:rationalInterp}`, `\label{alg:IRKA}`,
 `\label{alg:pHIRKA}`).
 -/

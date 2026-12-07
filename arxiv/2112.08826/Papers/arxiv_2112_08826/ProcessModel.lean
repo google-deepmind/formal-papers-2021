@@ -26,7 +26,7 @@ import Mathlib.Data.Set.Insert
 
 This module formalizes the process template, global distributed system semantics, age-tagged
 partial synchrony constraints, and index-permutation / transposition symmetry lemmas for
-symmetric point-to-point algorithms (`arXiv:2112.08826v1`), proved under standard Lean axioms.
+symmetric point-to-point algorithms (`arXiv:2112.08826v4`), proved under standard Lean axioms.
 
 ## Main declarations
 

@@ -59,7 +59,7 @@ voxel topology (`VoxelTopology`).
 None.
 -/
 
-@[expose] public section
+public section
 namespace Papers.arxiv_2106_12347.ImageSegmentation
 open Finset MeasureTheory BSpline Papers.arxiv_2106_12347.VoxelTopology
 open scoped BigOperators
@@ -71,7 +71,7 @@ variable {d : ℕ}
 
 /-- Affine voxel map $T_{\mathbf{i}}(\boldsymbol{\xi}) = \mathrm{diag}(\boldsymbol{\Delta})
 (\boldsymbol{\xi} + \mathbf{i})$ mapping `[0, 1]^d` onto voxel `idx`. -/
-def voxelTransform (Δ : Fin d → ℝ) (idx : Fin d → ℕ) (ξ : EuclideanSpace ℝ (Fin d)) :
+@[expose] def voxelTransform (Δ : Fin d → ℝ) (idx : Fin d → ℕ) (ξ : EuclideanSpace ℝ (Fin d)) :
     EuclideanSpace ℝ (Fin d) := WithLp.toLp 2 (fun r ↦ Δ r * (ξ r + (idx r : ℝ)))
 theorem voxelTransform_def (Δ : Fin d → ℝ) (idx : Fin d → ℕ) (ξ : EuclideanSpace ℝ (Fin d)) :
     voxelTransform Δ idx ξ = WithLp.toLp 2 (fun r ↦ Δ r * (ξ r + (idx r : ℝ))) := rfl
@@ -84,13 +84,13 @@ theorem voxelTransform_injective {Δ : Fin d → ℝ} (hΔ : ∀ r, Δ r ≠ 0) 
   ext r; have hr := congrArg (fun x : EuclideanSpace ℝ (Fin d) ↦ x r) h
   simp only [voxelTransform_apply] at hr; exact add_right_cancel (mul_left_cancel₀ (hΔ r) hr)
 /-- Total image side length `L_r = Δ r * dims r` along axis `r`. -/
-def imageLength (dims : Fin d → ℕ) (Δ : Fin d → ℝ) (r : Fin d) : ℝ := Δ r * (dims r : ℝ)
+@[expose] def imageLength (dims : Fin d → ℕ) (Δ : Fin d → ℝ) (r : Fin d) : ℝ := Δ r * (dims r : ℝ)
 theorem imageLength_def (dims : Fin d → ℕ) (Δ : Fin d → ℝ) (r : Fin d) :
     imageLength dims Δ r = Δ r * (dims r : ℝ) := rfl
 @[simp, grind =] theorem imageLength_apply (dims : Fin d → ℕ) (Δ : Fin d → ℝ) (r : Fin d) :
     imageLength dims Δ r = Δ r * (dims r : ℝ) := rfl
 /-- Open image bounding box `∏ r, (0, Δ r * dims r)`. -/
-def imageOpenBox (dims : Fin d → ℕ) (Δ : Fin d → ℝ) : Set (EuclideanSpace ℝ (Fin d)) :=
+@[expose] def imageOpenBox (dims : Fin d → ℕ) (Δ : Fin d → ℝ) : Set (EuclideanSpace ℝ (Fin d)) :=
   openBox 0 (imageLength dims Δ)
 theorem imageOpenBox_def (dims : Fin d → ℕ) (Δ : Fin d → ℝ) :
     imageOpenBox dims Δ = openBox 0 (imageLength dims Δ) := rfl
@@ -98,6 +98,7 @@ theorem imageOpenBox_def (dims : Fin d → ℕ) (Δ : Fin d → ℝ) :
     {x : EuclideanSpace ℝ (Fin d)} :
     x ∈ imageOpenBox dims Δ ↔ ∀ r, 0 < x r ∧ x r < imageLength dims Δ r := mem_openBox
 /-- Half-open image bounding box `∏ r, [0, Δ r * dims r)`. -/
+@[expose]
 def imageHalfOpenBox (dims : Fin d → ℕ) (Δ : Fin d → ℝ) : Set (EuclideanSpace ℝ (Fin d)) :=
   halfOpenBox 0 (imageLength dims Δ)
 theorem imageHalfOpenBox_def (dims : Fin d → ℕ) (Δ : Fin d → ℝ) :
@@ -106,7 +107,7 @@ theorem imageHalfOpenBox_def (dims : Fin d → ℕ) (Δ : Fin d → ℝ) :
     {x : EuclideanSpace ℝ (Fin d)} :
     x ∈ imageHalfOpenBox dims Δ ↔ ∀ r, 0 ≤ x r ∧ x r < imageLength dims Δ r := mem_halfOpenBox
 /-- Closed image bounding box `∏ r, [0, Δ r * dims r]`. -/
-def imageClosedBox (dims : Fin d → ℕ) (Δ : Fin d → ℝ) : Set (EuclideanSpace ℝ (Fin d)) :=
+@[expose] def imageClosedBox (dims : Fin d → ℕ) (Δ : Fin d → ℝ) : Set (EuclideanSpace ℝ (Fin d)) :=
   closedBox 0 (imageLength dims Δ)
 theorem imageClosedBox_def (dims : Fin d → ℕ) (Δ : Fin d → ℝ) :
     imageClosedBox dims Δ = closedBox 0 (imageLength dims Δ) := rfl
@@ -114,7 +115,7 @@ theorem imageClosedBox_def (dims : Fin d → ℕ) (Δ : Fin d → ℝ) :
     {x : EuclideanSpace ℝ (Fin d)} :
     x ∈ imageClosedBox dims Δ ↔ ∀ r, 0 ≤ x r ∧ x r ≤ imageLength dims Δ r := mem_closedBox
 /-- Closed box of voxel `v` with side lengths `Δ`: `∏ r, [Δ r * v r, Δ r * (v r + 1)]`. -/
-def voxelClosedBox (Δ : Fin d → ℝ) {dims : Fin d → ℕ} (v : VoxelIndex dims) :
+@[expose] def voxelClosedBox (Δ : Fin d → ℝ) {dims : Fin d → ℕ} (v : VoxelIndex dims) :
     Set (EuclideanSpace ℝ (Fin d)) :=
   closedBox (fun r ↦ Δ r * (v r).val) (fun r ↦ Δ r * ((v r).val + 1))
 theorem voxelClosedBox_def (Δ : Fin d → ℝ) {dims : Fin d → ℕ} (v : VoxelIndex dims) : voxelClosedBox
@@ -123,7 +124,7 @@ theorem voxelClosedBox_def (Δ : Fin d → ℝ) {dims : Fin d → ℕ} (v : Voxe
     {v : VoxelIndex dims} {x : EuclideanSpace ℝ (Fin d)} : x ∈ voxelClosedBox Δ v ↔
       ∀ r, Δ r * (v r).val ≤ x r ∧ x r ≤ Δ r * ((v r).val + 1) := mem_closedBox
 /-- Open box of voxel `v` with side lengths `Δ`: `∏ r, (Δ r * v r, Δ r * (v r + 1))`. -/
-def voxelOpenBox (Δ : Fin d → ℝ) {dims : Fin d → ℕ} (v : VoxelIndex dims) :
+@[expose] def voxelOpenBox (Δ : Fin d → ℝ) {dims : Fin d → ℕ} (v : VoxelIndex dims) :
     Set (EuclideanSpace ℝ (Fin d)) :=
   openBox (fun r ↦ Δ r * (v r).val) (fun r ↦ Δ r * ((v r).val + 1))
 theorem voxelOpenBox_def (Δ : Fin d → ℝ) {dims : Fin d → ℕ} (v : VoxelIndex dims) :
@@ -132,7 +133,7 @@ theorem voxelOpenBox_def (Δ : Fin d → ℝ) {dims : Fin d → ℕ} (v : VoxelI
     {v : VoxelIndex dims} {x : EuclideanSpace ℝ (Fin d)} : x ∈ voxelOpenBox Δ v ↔
       ∀ r, Δ r * (v r).val < x r ∧ x r < Δ r * ((v r).val + 1) := mem_openBox
 /-- Half-open box of voxel `v` with side lengths `Δ`: `∏ r, [Δ r * v r, Δ r * (v r + 1))`. -/
-def voxelHalfOpenBox (Δ : Fin d → ℝ) {dims : Fin d → ℕ} (v : VoxelIndex dims) :
+@[expose] def voxelHalfOpenBox (Δ : Fin d → ℝ) {dims : Fin d → ℕ} (v : VoxelIndex dims) :
     Set (EuclideanSpace ℝ (Fin d)) :=
   halfOpenBox (fun r ↦ Δ r * (v r).val) (fun r ↦ Δ r * ((v r).val + 1))
 theorem voxelHalfOpenBox_def (Δ : Fin d → ℝ) {dims : Fin d → ℕ} (v : VoxelIndex dims) :
@@ -188,7 +189,7 @@ private lemma voxelHalfOpenBox_sub {Δ : Fin d → ℝ} {dims : Fin d → ℕ} (
   exact ⟨(mul_nonneg hΔr.le (Nat.cast_nonneg _)).trans hr.1,
     hr.2.trans_le (mul_le_mul_of_nonneg_left h2 hΔr.le)⟩
 /-- Finite voxel mesh $\mathcal{V}_{\mathrm{vox}}$ as all voxel indices in `dims`. -/
-def voxelMesh (dims : Fin d → ℕ) : Finset (VoxelIndex dims) := Finset.univ
+@[expose] def voxelMesh (dims : Fin d → ℕ) : Finset (VoxelIndex dims) := Finset.univ
 theorem voxelMesh_def (dims : Fin d → ℕ) :
     voxelMesh dims = (Finset.univ : Finset (VoxelIndex dims)) := rfl
 /-- Total voxel count $m_{\mathrm{vox}} = \#\mathcal{V}_{\mathrm{vox}} = \prod_r \mathrm{dims}_r$.
@@ -224,7 +225,7 @@ theorem biUnion_voxelHalfOpenBox_eq_imageHalfOpenBox (dims : Fin d → ℕ) {Δ 
   choose v hv using hcoord; exact ⟨v, mem_voxelHalfOpenBox.mpr hv⟩
 /-- Piecewise-constant voxel grayscale intensity function $g$ on $\Omega_{\mathrm{img}}$,
 taking value `α v` on `voxelHalfOpenBox Δ v` and `0` outside `imageHalfOpenBox dims Δ`. -/
-noncomputable def voxelGrayscale (dims : Fin d → ℕ) (Δ : Fin d → ℝ)
+@[expose] noncomputable def voxelGrayscale (dims : Fin d → ℕ) (Δ : Fin d → ℝ)
     (α : VoxelIndex dims → ℝ) (x : EuclideanSpace ℝ (Fin d)) : ℝ :=
   ∑ v ∈ voxelMesh dims, (voxelHalfOpenBox Δ v).indicator (fun _ ↦ α v) x
 theorem voxelGrayscale_def (dims : Fin d → ℕ) (Δ : Fin d → ℝ)
@@ -342,7 +343,7 @@ theorem integral_voxelGrayscale_eq {dims : Fin d → ℕ} {Δ : Fin d → ℝ} (
     Finset.sum_congr rfl fun v _ ↦ hterm v, voxelMesh_def, ← Finset.mul_sum]
 /-- Direct voxel-thresholded domain `{x ∈ imageOpenBox dims Δ | gCrit < voxelGrayscale dims Δ α x}`.
 -/
-def directThresholdDomain (dims : Fin d → ℕ) (Δ : Fin d → ℝ)
+@[expose] def directThresholdDomain (dims : Fin d → ℕ) (Δ : Fin d → ℝ)
     (α : VoxelIndex dims → ℝ) (gCrit : ℝ) : Set (EuclideanSpace ℝ (Fin d)) :=
   {x ∈ imageOpenBox dims Δ | gCrit < voxelGrayscale dims Δ α x}
 theorem directThresholdDomain_def (dims : Fin d → ℕ) (Δ : Fin d → ℝ) (α : VoxelIndex dims → ℝ)
@@ -353,6 +354,7 @@ theorem directThresholdDomain_def (dims : Fin d → ℕ) (Δ : Fin d → ℝ) (�
     x ∈ directThresholdDomain dims Δ α gCrit ↔
       x ∈ imageOpenBox dims Δ ∧ gCrit < voxelGrayscale dims Δ α x := Iff.rfl
 /-- Finite set of voxels whose grayscale intensity strictly exceeds `gCrit`. -/
+@[expose]
 noncomputable def voxelThresholdSet (dims : Fin d → ℕ) (α : VoxelIndex dims → ℝ) (gCrit : ℝ) :
     Finset (VoxelIndex dims) := Finset.univ.filter fun v ↦ gCrit < α v
 theorem voxelThresholdSet_def (dims : Fin d → ℕ) (α : VoxelIndex dims → ℝ) (gCrit : ℝ) :
@@ -382,7 +384,7 @@ variable {d : ℕ}
 /-- THB-spline convolution kernel $\mathcal{K}(x, y) = \sum_{(\ell, j) \text{ selected}}
 \frac{T_{L,(\ell,j)}(x) T_{L,(\ell,j)}(y)}{\int_{\Omega_{\mathrm{img}}} T_{L,(\ell,j)}}$
 over `BSpline.openBox a b`. -/
-noncomputable def thbConvolutionKernel (Ω : ℕ → Set (EuclideanSpace ℝ (Fin d)))
+@[expose] noncomputable def thbConvolutionKernel (Ω : ℕ → Set (EuclideanSpace ℝ (Fin d)))
     (k₀ : Fin d → ℕ → ℝ) (p m₀ : Fin d → ℕ) (L : ℕ) (a b : Fin d → ℝ)
     (x y : EuclideanSpace ℝ (Fin d)) : ℝ :=
   ∑ ℓ : Fin (L + 1), ∑ j : TensorIndex p (dyadicLastIdx p m₀ ℓ.val),
@@ -406,7 +408,7 @@ theorem thbConvolutionKernel_def (Ω : ℕ → Set (EuclideanSpace ℝ (Fin d)))
             ∫ z in openBox a b, truncBasis Ω k₀ p m₀ L ℓ.val (fun i ↦ (j i).val) z else 0 := rfl
 /-- Regular single-level tensor-product B-spline convolution kernel
 $\sum_j \frac{N_j(x) N_j(y)}{\int_{\Omega_{\mathrm{img}}} N_j}$ over `BSpline.openBox a b`. -/
-noncomputable def bsplineConvolutionKernel (k₀ : Fin d → ℕ → ℝ) (p m₀ : Fin d → ℕ)
+@[expose] noncomputable def bsplineConvolutionKernel (k₀ : Fin d → ℕ → ℝ) (p m₀ : Fin d → ℕ)
     (a b : Fin d → ℝ) (x y : EuclideanSpace ℝ (Fin d)) : ℝ := ∑ j : TensorIndex p m₀,
   (tensorBasisOn k₀ p (fun i ↦ (j i).val) x * tensorBasisOn k₀ p (fun i ↦ (j i).val) y) /
     ∫ z in openBox a b, tensorBasisOn k₀ p (fun i ↦ (j i).val) z
@@ -559,7 +561,7 @@ end SimpleKnotKernel
 /-- Single-level B-spline control point level set value
 $a_j = \frac{\int_{\Omega_{\mathrm{img}}} N_j(\boldsymbol{x}) g(\boldsymbol{x})\,d\boldsymbol{x}}
 {\int_{\Omega_{\mathrm{img}}} N_j(\boldsymbol{x})\,d\boldsymbol{x}}$. -/
-noncomputable def bsplineControlCoeff (k₀ : Fin d → ℕ → ℝ) (p : Fin d → ℕ)
+@[expose] noncomputable def bsplineControlCoeff (k₀ : Fin d → ℕ → ℝ) (p : Fin d → ℕ)
     (a b : Fin d → ℝ) (g : EuclideanSpace ℝ (Fin d) → ℝ) (j : Fin d → ℕ) : ℝ :=
   (∫ x in openBox a b, tensorBasisOn k₀ p j x * g x) / (∫ x in openBox a b, tensorBasisOn k₀ p j x)
 theorem bsplineControlCoeff_def (k₀ : Fin d → ℕ → ℝ) (p : Fin d → ℕ)
@@ -594,7 +596,7 @@ theorem integral_quasiInterp_voxelGrayscale_eq {dims : Fin d → ℕ} {Δ : Fin 
     (integrableOn_voxelGrayscale dims Δ α)]
   exact integral_voxelGrayscale_eq hΔ α
 /-- Smooth spline-segmented domain `{x ∈ imageOpenBox dims Δ | gCrit < thbQuasiInterp ... x}`. -/
-def splineSegmentedDomain (dims : Fin d → ℕ) (Δ : Fin d → ℝ)
+@[expose] def splineSegmentedDomain (dims : Fin d → ℕ) (Δ : Fin d → ℝ)
     (Ω : ℕ → Set (EuclideanSpace ℝ (Fin d))) (k₀ : Fin d → ℕ → ℝ) (p m₀ : Fin d → ℕ) (L : ℕ)
     (g : EuclideanSpace ℝ (Fin d) → ℝ) (gCrit : ℝ) : Set (EuclideanSpace ℝ (Fin d)) :=
   {x ∈ imageOpenBox dims Δ | gCrit < thbQuasiInterp Ω k₀ p m₀ L 0 (imageLength dims Δ) g x}
@@ -616,6 +618,7 @@ section AnomalyFlaggingAndHierarchy
 variable {d : ℕ}
 /-- Window-local topological comparison operator comparing foreground regions `V ∩ W` vs `F ∩ W`
 and window-void regions `Vᶜ ∩ W` vs `Fᶜ ∩ W` inside a window `W`. -/
+@[expose]
 noncomputable def windowCompareOn (dims : Fin d → ℕ) (W V F : Finset (VoxelIndex dims)) : Bool := by
   classical
   exact decide ((∀ c : ℤ, (eulerBuckets dims (V ∩ W) c).card = (eulerBuckets dims (F ∩ W) c).card) ∧
@@ -638,7 +641,7 @@ theorem windowCompareOn_def (dims : Fin d → ℕ) (W V F : Finset (VoxelIndex d
     compl_compl, compl_compl, and_comm]
 /-- Finite set of voxels whose `r`-neighborhood moving window detects a topological discrepancy
 between `V` and the masked smoothed image `F`. -/
-noncomputable def windowAnomalyVoxels (dims : Fin d → ℕ) (r : ℕ)
+@[expose] noncomputable def windowAnomalyVoxels (dims : Fin d → ℕ) (r : ℕ)
     (V F : Finset (VoxelIndex dims)) : Finset (VoxelIndex dims) :=
   Finset.univ.filter fun v ↦ !windowCompareOn dims (movingWindow dims r v) V F
 theorem windowAnomalyVoxels_def (dims : Fin d → ℕ) (r : ℕ) (V F : Finset (VoxelIndex dims)) :
@@ -660,7 +663,7 @@ theorem windowAnomalyVoxels_eq_empty_iff (dims : Fin d → ℕ) (r : ℕ)
     windowAnomalyVoxels dims r Vᶜ Fᶜ = windowAnomalyVoxels dims r V F := by
   ext v; simp [mem_windowAnomalyVoxels, windowCompareOn_compl]
 /-- Closed Euclidean domain covered by a finite set of flagged voxels `A`. -/
-def flaggedVoxelDomain (Δ : Fin d → ℝ) {dims : Fin d → ℕ} (A : Finset (VoxelIndex dims)) :
+@[expose] def flaggedVoxelDomain (Δ : Fin d → ℝ) {dims : Fin d → ℕ} (A : Finset (VoxelIndex dims)) :
     Set (EuclideanSpace ℝ (Fin d)) := ⋃ v ∈ A, voxelClosedBox Δ v
 theorem flaggedVoxelDomain_def (Δ : Fin d → ℝ) {dims : Fin d → ℕ} (A : Finset (VoxelIndex dims)) :
     flaggedVoxelDomain Δ A = ⋃ v ∈ A, voxelClosedBox Δ v := rfl
@@ -678,7 +681,7 @@ theorem flaggedVoxelDomain_mono (Δ : Fin d → ℝ) {dims : Fin d → ℕ}
   rw [mem_flaggedVoxelDomain] at hx ⊢; obtain ⟨v, hvA, hxv⟩ := hx; exact ⟨v, hAB hvA, hxv⟩
 /-- Nested hierarchy of THB refinement domains induced by levelwise flagged voxel sets `A`:
 level `0` is `imageClosedBox dims Δ`, and level `ℓ + 1` is `flaggedVoxelDomain Δ (A (ℓ + 1))`. -/
-def nestedVoxelRefinementDomains (dims : Fin d → ℕ) (Δ : Fin d → ℝ)
+@[expose] def nestedVoxelRefinementDomains (dims : Fin d → ℕ) (Δ : Fin d → ℝ)
     (A : ℕ → Finset (VoxelIndex dims)) : ℕ → Set (EuclideanSpace ℝ (Fin d))
   | 0 => imageClosedBox dims Δ | ℓ + 1 => flaggedVoxelDomain Δ (A (ℓ + 1))
 @[simp, grind =] theorem nestedVoxelRefinementDomains_zero (dims : Fin d → ℕ) (Δ : Fin d → ℝ)

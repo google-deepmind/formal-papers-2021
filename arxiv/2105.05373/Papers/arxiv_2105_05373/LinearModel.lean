@@ -78,7 +78,7 @@ if $f(0) / (f(0) - Pf) \in (0, 1)$, i.e. $f(0) \cdot Pf < 0$. See
 `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_05373
 
@@ -93,7 +93,7 @@ def linearConstraint {K : ℕ} (f : CaptureHistory K → ℝ) (Pstar : CaptureHi
 
 /-- Definitional unfolding of `linearConstraint`. -/
 lemma linearConstraint_def {K : ℕ} (f : CaptureHistory K → ℝ) (Pstar : CaptureHistory K → ℝ) :
-    linearConstraint f Pstar = ∑ b : CaptureHistory K, f b * Pstar b := rfl
+    linearConstraint f Pstar = ∑ b : CaptureHistory K, f b * Pstar b := by rfl
 
 /-- Membership in the full-data linear-constraint model
 ${\cal M}^F_f = \{P^* : \mathrm{IsFullDist}(P^*),\; \sum_b f(b) P^*(b) = 0\}$. -/
@@ -102,12 +102,12 @@ def InLinearModel {K : ℕ} (f : CaptureHistory K → ℝ) (Pstar : CaptureHisto
 
 /-- Definitional unfolding of `InLinearModel`. -/
 lemma inLinearModel_def {K : ℕ} (f : CaptureHistory K → ℝ) (Pstar : CaptureHistory K → ℝ) :
-    InLinearModel f Pstar = (IsFullDist Pstar ∧ linearConstraint f Pstar = 0) := rfl
+    InLinearModel f Pstar = (IsFullDist Pstar ∧ linearConstraint f Pstar = 0) := by rfl
 
 /-- Characterization of `InLinearModel`. -/
 @[simp, grind =]
 theorem inLinearModel_iff {K : ℕ} {f : CaptureHistory K → ℝ} {Pstar : CaptureHistory K → ℝ} :
-    InLinearModel f Pstar ↔ IsFullDist Pstar ∧ linearConstraint f Pstar = 0 := Iff.rfl
+    InLinearModel f Pstar ↔ IsFullDist Pstar ∧ linearConstraint f Pstar = 0 := by exact Iff.rfl
 
 /-- The observed-data linear mean functional $\Psi_{1f}(P) = Pf = \sum_{b \neq 0} f(b) P(b)$. -/
 def linearObservedMean {K : ℕ} (f : CaptureHistory K → ℝ) (P : ObservedHistory K → ℝ) : ℝ :=
@@ -115,7 +115,7 @@ def linearObservedMean {K : ℕ} (f : CaptureHistory K → ℝ) (P : ObservedHis
 
 /-- Definitional unfolding of `linearObservedMean`. -/
 lemma linearObservedMean_def {K : ℕ} (f : CaptureHistory K → ℝ) (P : ObservedHistory K → ℝ) :
-    linearObservedMean f P = ∑ b : ObservedHistory K, f b.1 * P b := rfl
+    linearObservedMean f P = ∑ b : ObservedHistory K, f b.1 * P b := by rfl
 
 /-- The linear-constraint statistical target parameter
 $\Psi_f(P) = \frac{f(0)}{f(0) - \sum_{b \neq 0} f(b) P(b)}$. -/
@@ -124,7 +124,7 @@ noncomputable def psiLinear {K : ℕ} (f : CaptureHistory K → ℝ) (P : Observ
 
 /-- Definitional unfolding of `psiLinear`. -/
 lemma psiLinear_def {K : ℕ} (f : CaptureHistory K → ℝ) (P : ObservedHistory K → ℝ) :
-    psiLinear f P = f (zeroHistory K) / (f (zeroHistory K) - linearObservedMean f P) := rfl
+    psiLinear f P = f (zeroHistory K) / (f (zeroHistory K) - linearObservedMean f P) := by rfl
 
 /-- Exact denominator identity under the linear model: for $P^* \in {\cal M}^F_f$,
 $f(0) - P_{P^*} f = f(0) / \Psi^F(P^*) = f(0) + f(0)(1 - \Psi^F(P^*)) / \Psi^F(P^*)$. -/
@@ -304,7 +304,7 @@ lemma eifLinear_def {K : ℕ} (f : CaptureHistory K → ℝ) (P : ObservedHistor
     (B : ObservedHistory K) :
     eifLinear f P B =
       f (zeroHistory K) / (f (zeroHistory K) - linearObservedMean f P) ^ 2 *
-        (f B.1 - linearObservedMean f P) := rfl
+        (f B.1 - linearObservedMean f P) := by rfl
 
 /-- Exact directional derivative of `linearObservedMean f` at $P$ in direction $h$. -/
 theorem lineDeriv_linearObservedMean {K : ℕ} (f : CaptureHistory K → ℝ)

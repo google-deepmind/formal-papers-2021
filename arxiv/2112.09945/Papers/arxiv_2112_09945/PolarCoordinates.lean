@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Štěpán Hudeček and Svatopluk Krýsl,
-   "Separation and symmetry on two dimensional manifolds", arXiv:2112.09945 (v1),
+   "Separation and symmetry on two dimensional manifolds", arXiv:2112.09945 (v2),
    https://arxiv.org/abs/2112.09945. Original paper copyright (c) 2021 Štěpán Hudeček and
    Svatopluk Krýsl, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode, Sec. 5).
@@ -24,7 +24,7 @@ import TauCeti.Geometry.Manifold.VectorField.ComplexDerivation
 Formalizes the planar differential operators, rotational symmetry calculation, and polar-chart
 transformations from Example 1 (`main.tex`, lines 197–201) and Section 3 (`main.tex`,
 lines 421–443) of Štěpán Hudeček and Svatopluk Krýsl, *"Separation and symmetry on two
-dimensional manifolds"*, `arXiv:2112.09945v1`.
+dimensional manifolds"*, `arXiv:2112.09945v2`.
 
 ## Main declarations
 
@@ -42,7 +42,7 @@ dimensional manifolds"*, `arXiv:2112.09945v1`.
 ## Source correspondence
 
 * Source paper: Štěpán Hudeček and Svatopluk Krýsl, *Separation and symmetry on two dimensional
-  manifolds*, `arXiv:2112.09945v1`.
+  manifolds*, `arXiv:2112.09945v2`.
 * Section 2, Example 1 (`main.tex`, lines 197–201): `slitPlane2`, `polarRect`, `polarChart`,
   `restrictDiffOp_helmholtzOp_eq_polar`.
 * Section 3 (`main.tex`, lines 421–443): `laplacianOp`, `helmholtzOp`, `rotSymmetryOp`,

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Edileno de Almeida Santos, Sergio
    Rodrigues, "Positive characteristic Darboux-Jouanolou integrability of differential forms",
-   arXiv:2102.00520, https://arxiv.org/abs/2102.00520, DOI:
+   arXiv:2102.00520v1, https://arxiv.org/abs/2102.00520v1, DOI:
    https://doi.org/10.1016/j.jpaa.2022.107195. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -25,9 +25,9 @@ import TauCeti.LinearAlgebra.ExteriorPower.Basic
 /-!
 # Polynomial Vector Fields, Rotational Forms, and Infinite Invariant Hypersurfaces
 
-Formalizes Section 5 (`main.tex:680-745`, `arXiv:2102.00520`) on vector fields, rotational forms,
+Formalizes Section 5 (`main.tex:680-745`, `arXiv:2102.00520v1`) on vector fields, rotational forms,
 and pencils with infinitely many non-$\partial$-constant factors inside
-`namespace Papers.«arxiv-2102.00520»`:
+`namespace Papers.arxiv_2102_00520`:
 
 ## Main declarations
 
@@ -39,16 +39,17 @@ and pencils with infinitely many non-$\partial$-constant factors inside
 * `isVectorFieldInvariantPoly_iff_form`, `isVectorFieldRationalFirstIntegral_iff_form`:
   equivalence of invariant polynomials and rational first integrals between `X` and `ω_X`.
 * `lemma_infinite_factor_witness`, `lemma_infinite_factor_H_zero_erratum`:
-  existence of non-$\partial$-constant factors coprime to `H ≠ 0` (`main.tex:704-720`) with
-  `H = 0` counterexample.
+  existence of non-$\partial$-constant factors coprime to `H ≠ 0` (Lemma 5.5, `main.tex:704-720`)
+  with `H = 0` counterexample.
 * `lemma_infiniteFactors_charP`, `lemma_infiniteFactors_charZero`,
-  `remark_pencil_coprime`, `remark_pencil_not_coprime_charP`: `L:InfiniteFactors` and pencil remark
+  `remark_pencil_coprime`, `remark_pencil_not_coprime_charP`: Lemma 5.6 and Remark 5.7
   (`main.tex:723-745`).
 
 ## Formalization notes
 
 * `main.tex:689`: prints `ω_X ∧ df = X(f) dz₁ ∧ ... ∧ dzₙ`, omitting the sign `(-1)^(n-1)`.
-* `main.tex:705`: requires `H ≠ 0` so that `G = 1 + H^p P^(p-1) Q` satisfies `dG ≠ 0`.
+* `main.tex:704-706` (Lemma 5.5): requires `H ≠ 0` so that `G = 1 + H^p P^(p-1) Q` satisfies
+  `dG ≠ 0`.
 -/
 
 public section
@@ -579,9 +580,9 @@ private lemma exists_irred_D_ne_zero_not_dvd_multiplicity (K : Type*) [Field K] 
         rw [hB]; exact not_dvd_multiplicity_prod_left hq (pow_ne_zero k hπ.ne_zero) hB0 hnqπk
       exact ⟨q, hq, dvd_trans hqB ⟨π ^ k, by rw [hB]; ring⟩, hDq, by rwa [hmult]⟩
 
-/-- Refutation of `main.tex:704-706` when `H = 0`: over `ZMod 2`, `P = X 0`, `Q = 1`, `H = 0`
-satisfy `d(P/Q) ≠ 0`, yet `P + (H * P)^2 * Q = X 0` admits no non-`∂`-constant factor coprime to
-`H = 0`. -/
+/-- Refutation of Lemma 5.5 (`main.tex:704-706`) when `H = 0`: over `ZMod 2`, `P = X 0`, `Q = 1`,
+`H = 0` satisfy `d(P/Q) ≠ 0`, yet `P + (H * P)^2 * Q = X 0` admits no non-`∂`-constant factor
+coprime to `H = 0`. -/
 theorem lemma_infinite_factor_H_zero_erratum :
     let P : MvPolynomial (Fin 1) (ZMod 2) := X 0
     let Q : MvPolynomial (Fin 1) (ZMod 2) := 1
@@ -604,10 +605,10 @@ theorem lemma_infinite_factor_H_zero_erratum :
     obtain ⟨c, _, rfl⟩ := (isUnit_mvPoly_iff G).mp hcop
     exact hDG (by rw [MvPolynomial.C_eq_algebraMap, Derivation.map_algebraMap])
 
-/-- Repaired infinite-factor witness (`main.tex:704-720`, requiring `H ≠ 0`): for `f = P / Q` with
-`df ≠ 0` and `H ≠ 0`, `G = 1 + H ^ p * P ^ (p - 1) * Q` divides `P + (H * P) ^ p * Q = P * G`,
-is coprime to both `H` and `P`, satisfies `dG ≠ 0`, and admits an irreducible factor `π ∣ G` with
-`dπ ≠ 0`, `¬ p ∣ multiplicity π G`, `¬ π ∣ H`, and `¬ π ∣ P`. -/
+/-- Repaired infinite-factor witness (Lemma 5.5, `main.tex:704-720`, requiring `H ≠ 0`): for
+`f = P / Q` with `df ≠ 0` and `H ≠ 0`, `G = 1 + H ^ p * P ^ (p - 1) * Q` divides
+`P + (H * P) ^ p * Q = P * G`, is coprime to both `H` and `P`, satisfies `dG ≠ 0`, and admits an
+irreducible factor `π ∣ G` with `dπ ≠ 0`, `¬ p ∣ multiplicity π G`, `¬ π ∣ H`, and `¬ π ∣ P`. -/
 theorem lemma_infinite_factor_witness (K : Type*) [Field K] {n p : ℕ} [Fact p.Prime] [CharP K p]
     {P Q H : MvPolynomial (Fin n) K} (hH : H ≠ 0)
     (hdf : D K (FractionRing (MvPolynomial (Fin n) K))
@@ -667,10 +668,10 @@ theorem lemma_infinite_factor_witness (K : Type*) [Field K] {n p : ℕ} [Fact p.
   have hnP : ¬ π ∣ P := fun hπP ↦ hπ.not_isUnit (hcop_PG.isUnit_of_dvd' hπP hπG)
   exact ⟨hPQ, hcop_HG, hcop_PG, hDG, π, hπ, hπG, hDπ, hmult, hnH, hnP⟩
 
-/-- Positive-characteristic infinite-factors lemma (`L:InfiniteFactors`, `main.tex:723-729`):
-given `f = P / Q ∈ K(z)` with `df ≠ 0`, there is an infinite sequence `(F_k, λ_k)` of pairwise
-distinct non-`∂`-constant irreducible polynomials `F_k` and polynomial differential constants
-`λ_k ∈ K[z^p]` such that `F_k ∣ P + λ_k Q` and `¬ p ∣ multiplicity (F_k) (P + λ_k Q)`. -/
+/-- Positive-characteristic infinite-factors lemma (Lemma 5.6, `main.tex:723-729`): given
+`f = P / Q ∈ K(z)` with `df ≠ 0`, there is an infinite sequence `(F_k, λ_k)` of pairwise distinct
+non-`∂`-constant irreducible polynomials `F_k` and polynomial differential constants `λ_k ∈ K[z^p]`
+such that `F_k ∣ P + λ_k Q` and `¬ p ∣ multiplicity (F_k) (P + λ_k Q)`. -/
 theorem lemma_infiniteFactors_charP (K : Type*) [Field K] {n p : ℕ} [Fact p.Prime] [CharP K p]
     {P Q : MvPolynomial (Fin n) K}
     (hdf : D K (FractionRing (MvPolynomial (Fin n) K))
@@ -798,7 +799,7 @@ private lemma D_poly_ne_zero_of_irreducible_charZero {K : Type*} [Field K] [Char
   · exact hπ.ne_zero (by simp)
   · exact hπ.not_isUnit ((isUnit_mvPoly_iff _).mpr ⟨c, hc0, rfl⟩)
 
-/-- Characteristic-`0` infinite-factors lemma (`L:InfiniteFactors`, `main.tex:723-736`): given
+/-- Characteristic-`0` infinite-factors lemma (Lemma 5.6, `main.tex:723-736`): given
 `f = P / Q ∈ K(z)` with `df ≠ 0`, there is an infinite sequence `(F_k, c_k)` of pairwise distinct
 non-`∂`-constant irreducible polynomials `F_k` and constants `c_k ∈ K` with
 `F_k ∣ P + C (c_k) * Q` and `P + C (c_k) * Q ≠ 0`. -/
@@ -946,8 +947,8 @@ theorem lemma_infiniteFactors_charZero (K : Type*) [Field K] [CharZero K] {n : �
     rw [distinctIrreds_iff] at hpw ⊢
     exact fun h ↦ hpw h.symm
 
-/-- Constant-parameter pencil coprimality remark (`main.tex:731-735`): for any field `K`, if
-`P, Q ∈ K[z]` are coprime and `λ₁ ≠ λ₂ ∈ K`, then `P + C λ₁ * Q` and `P + C λ₂ * Q` are
+/-- Constant-parameter pencil coprimality remark (Remark 5.7, `main.tex:731-735`): for any field
+`K`, if `P, Q ∈ K[z]` are coprime and `λ₁ ≠ λ₂ ∈ K`, then `P + C λ₁ * Q` and `P + C λ₂ * Q` are
 coprime. -/
 theorem remark_pencil_coprime {K : Type*} [Field K] {n : ℕ}
     {P Q : MvPolynomial (Fin n) K} (hcop : IsRelPrime P Q) {c₁ c₂ : K} (hc : c₁ ≠ c₂) :
@@ -989,9 +990,9 @@ private lemma irreducible_X_add_C_poly {A : Type*} [CommRing A] [IsDomain A] (a 
       rw [Polynomial.leadingCoeff, hg]
       exact (Polynomial.eq_C_of_natDegree_eq_zero hg).symm
 
-/-- Positive-characteristic failure of pencil coprimality (`main.tex:736-745`): in characteristic
-`2`, `P = z₀ + z₁³` and `Q = z₁` are coprime irreducibles, while for `λ₁ = z₁²` and
-`λ₂ = (z₀ + z₁)²` in `K[z^2]`, `P + λ₁ Q = z₀` and `P + λ₂ Q = z₀ (1 + z₀ z₁)` share the
+/-- Positive-characteristic failure of pencil coprimality (Remark 5.7, `main.tex:736-745`): in
+characteristic `2`, `P = z₀ + z₁³` and `Q = z₁` are coprime irreducibles, while for `λ₁ = z₁²`
+and `λ₂ = (z₀ + z₁)²` in `K[z^2]`, `P + λ₁ Q = z₀` and `P + λ₂ Q = z₀ (1 + z₀ z₁)` share the
 irreducible factor `z₀`. -/
 theorem remark_pencil_not_coprime_charP (K : Type*) [Field K] [CharP K 2] :
     let P : MvPolynomial (Fin 2) K := X 0 + X 1 ^ 3

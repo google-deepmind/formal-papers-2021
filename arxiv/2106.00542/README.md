@@ -1,6 +1,8 @@
 # Local and Uniform Moduli of Continuity of Chi-Square Processes (`arXiv:2106.00542`)
 
-This directory formalizes the theorems, lemmas, definitions, and remark of Marcus and Rosen's *Local and uniform moduli of continuity of chi--square processes* (`arXiv:2106.00542v1`, DOI `10.1214/22-ecp471`) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with Lemma 2.2 (`lem-med` / `(medgen)` / `(2.65)` at `main.tex:536-556`) refuted under all standing hypotheses of Theorem 1.2 (`theo-2.1m`) and Theorem 1.2 proved unconditionally without invoking Lemma 2.2 so that no downstream paper theorem is omitted.
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+This directory formalizes the theorems, lemmas, definitions, and remark of Marcus and Rosen's *Local and uniform moduli of continuity of chi--square processes* (`arXiv:2106.00542v1`, DOI `10.1214/22-ecp471`) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with Lemma 2.2 (`lem-med` / `(medgen)` / `(2.65)` at `main.tex:536-556`) refuted under all standing hypotheses of Theorem 1.2 (`theo-2.1m`) (see [Formalization Notes](#formalization-notes)) and Theorem 1.2 proved unconditionally without invoking Lemma 2.2 so that no downstream paper theorem is omitted.
 
 ## Source & Attribution
 
@@ -11,11 +13,6 @@ This directory formalizes the theorems, lemmas, definitions, and remark of Marcu
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-- **Lemma 2.2** (`lem-med` / `(medgen)` / `(2.65)`, `main.tex:536-556`, `arXiv:2106.00542v1`) does not hold as stated under the hypotheses of Theorem 1.2 (`theo-2.1m`): the multi-scale bipolar-wavelet Gaussian process `(P_ce, ceProcess, cePhi)` constructed in `CounterexampleBase.lean`–`Counterexample.lean` satisfies every standing and local hypothesis of Theorem 1.2 (centered, sample-continuous Gaussian process on `[0, 1]`, `inf_{t ∈ [0, 1]} U(t, t) ≥ 1 > 0`, `σ̃²(x) log(1/x) → 0`, and `(rev.1wqu)` with limit `1` a.s. on every non-degenerate subinterval), while refuting both the asymptotic median estimate `(2.65)` (`Papers.arxiv_2106_00542.lem_med_asymptotic_disproof`) and the literal tail inequality `(medgen)` at `k = 1` (`Papers.arxiv_2106_00542.lem_med_literal_disproof`). See [Formalization Notes](#formalization-notes).
-Downstream results not formalized (depend on refuted Lemma 2.2): None. Although the source paper's proof of Theorem 1.2 (`theo-2.1m`, `main.tex:483-511`) invokes `(2.67mm)` from `lem-med`, `Papers.arxiv_2106_00542.uniformModulus_chiSquare` and `Papers.arxiv_2106_00542.uniformModulus_chiSquare_eq_sSup_sqrt` prove Theorem 1.2 unconditionally under standard Lean axioms by bypassing Lemma 2.2 via Borell–TIS concentration and sample-path uniform continuity on shrinking subintervals and finite overlapping covers.
 
 ## Module Overview
 
@@ -53,21 +50,21 @@ In Marcus–Rosen (2006), `(7.113)` applies under stationary-type global entropy
 
 ### Formal counterexample and conditional repairs (standard Lean axioms)
 
-1. **Counterexample process** (`CounterexampleBase.lean`, `CounterexampleProcess.lean`, `CounterexampleModulus.lean`, `Counterexample.lean`):
-   `(P_ce, ceProcess, cePhi)` is constructed as an explicit infinite series of compactly supported bipolar dyadic wavelets weighted by independent standard normal random variables on `CEIdx = Unit ⊕ (Σ k : ℕ, Fin (ceCount k))`. It satisfies every standing hypothesis of Theorem 1.2:
+1. **Counterexample process** (`CounterexampleBase.lean`–`Counterexample.lean`, specifically `CounterexampleBase.lean`, `CounterexampleProcess.lean`, `CounterexampleModulus.lean`, `Counterexample.lean`):
+   `(P_ce, ceProcess, cePhi)` is constructed as an explicit infinite series of compactly supported bipolar dyadic wavelets weighted by independent standard normal random variables on `CEIdx = Unit ⊕ (Σ k : ℕ, Fin (ceCount k))`. It satisfies every standing and local hypothesis of Theorem 1.2:
    - centered continuous-path Gaussian process on `[0, 1]` (`ceProcess_isGaussianProcess`, `ceProcess_mean_zero`, `ceProcess_continuousOn`);
-   - non-degenerate variance (`1 ≤ covKernel ceProcess P_ce t t` on `[0, 1]`, `ceProcess_sInf_covKernel_pos`);
+   - non-degenerate variance (`inf_{t ∈ [0, 1]} U(t, t) ≥ 1 > 0`, `1 ≤ covKernel ceProcess P_ce t t` on `[0, 1]`, `ceProcess_sInf_covKernel_pos`);
    - uniform increment entropy decay `σ̃²(x) log(1/x) → 0` (`ceProcess_ovabs3`);
-   - exact uniform modulus `(rev.1wqu)` on every non-degenerate subinterval `Δ ⊆ [0, 1]` (`ceProcess_rev1wqu`).
+   - exact uniform modulus `(rev.1wqu)` with limit `1` a.s. on every non-degenerate subinterval `Δ ⊆ [0, 1]` (`ceProcess_rev1wqu`).
 2. **Standard-Lean-axioms refutation theorems**:
-   - `Papers.arxiv_2106_00542.lem_med_asymptotic_disproof`: verifies all standing hypotheses of Theorem 1.2 for `(P_ce, ceProcess, cePhi)` and refutes `(2.65)`, showing that for every `c : ℝ` and `δ > 0` there is a non-degenerate subinterval `Δ = [0, L_m] ⊆ [0, 1]` with `0 < |Δ| < min δ 1` and `d = 0 ∈ Δ` where `c * √(σ̃²(|Δ|) log(1/|Δ|)) < a` for any median `a`.
-   - `Papers.arxiv_2106_00542.lem_med_literal_disproof`: verifies all standing hypotheses of Theorem 1.2 together with `AreIndependentCopiesOnIcc P_ce 1 ceProcess (fun _ ↦ ceProcess)` and literally refutes `(medgen)` at `k = 1`, showing that for every `C > 0` and `δ > 0` there exists `Δ = [0, L_m]` with `|Δ| < δ` where `2 * 1 * |Δ|^C < P_ce(...)`.
+   - `Papers.arxiv_2106_00542.lem_med_asymptotic_disproof`: verifies all standing hypotheses of Theorem 1.2 for `(P_ce, ceProcess, cePhi)` and refutes the asymptotic median estimate `(2.65)`, showing that for every `c : ℝ` and `δ > 0` there is a non-degenerate subinterval `Δ = [0, L_m] ⊆ [0, 1]` with `0 < |Δ| < min δ 1` and `d = 0 ∈ Δ` where `c * √(σ̃²(|Δ|) log(1/|Δ|)) < a` for any median `a`.
+   - `Papers.arxiv_2106_00542.lem_med_literal_disproof`: verifies all standing hypotheses of Theorem 1.2 together with `AreIndependentCopiesOnIcc P_ce 1 ceProcess (fun _ ↦ ceProcess)` and literally refutes the tail inequality `(medgen)` at `k = 1`, showing that for every `C > 0` and `δ > 0` there exists `Δ = [0, L_m]` with `|Δ| < δ` where `2 * 1 * |Δ|^C < P_ce(...)`.
 3. **Sharp conditional repairs (`UniformModulusLemmas.lean`)**:
    - `borell_tis_sum_increment_sup_tail`: unconditional Borell–TIS concentration bound around the mean `𝔼[M_1]` with strict inequality (`<`) to guard the degenerate `σ_Δ = 0` case.
    - `borell_tis_sum_increment_sup_median_tail`: mean-to-median replacement via symmetry and the mean–median inequality on `closure Δ`.
    - `lem_med_of_asymptotic_median` and `lem_med_of_median_small`: recover the literal `(medgen)` conclusion under explicit smallness hypotheses on the median `m_1`.
 4. **Effect on downstream results**:
-   Although the source proof of Theorem 1.2 (`theo-2.1m`, `main.tex:483-511`) applies `(2.67mm)` from `lem-med`, Theorem 1.2 itself remains true and is proved unconditionally under standard Lean axioms in `Papers.arxiv_2106_00542.uniformModulus_chiSquare` and `Papers.arxiv_2106_00542.uniformModulus_chiSquare_eq_sSup_sqrt` (`UniformModulus.lean`), using `borell_tis_sum_increment_sup_tail` together with sample-path uniform continuity of `η` on `[0, 1]`. Consequently, no downstream theorem of the paper is omitted.
+   Downstream results not formalized: None. Although the source proof of Theorem 1.2 (`theo-2.1m`, `main.tex:483-511`) applies `(2.67mm)` from `lem-med`, Theorem 1.2 itself remains true and is proved unconditionally under standard Lean axioms in `Papers.arxiv_2106_00542.uniformModulus_chiSquare` and `Papers.arxiv_2106_00542.uniformModulus_chiSquare_eq_sSup_sqrt` (`UniformModulus.lean`), bypassing Lemma 2.2 via `borell_tis_sum_increment_sup_tail` (Borell–TIS concentration) together with sample-path uniform continuity of `η` on `[0, 1]` on shrinking subintervals and finite overlapping covers. Consequently, no downstream theorem of the paper is omitted.
 
 ### 2. Minor Notational Notes
 

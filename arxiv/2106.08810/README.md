@@ -1,12 +1,14 @@
 # Opportunistic Relay in Multicast Channels with Generalized Shadowed Fading Effects: A Physical Layer Security Perspective
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Authors**: S. M. S. Shahriyer, A. S. M. Badrudduza, S. Shabab, M. K. Kundu, Heejung Yu
-- **Preprint**: `arXiv:2106.08810v1` ([https://arxiv.org/abs/2106.08810](https://arxiv.org/abs/2106.08810))
+- **Preprint**: `arXiv:2106.08810v2` ([https://arxiv.org/abs/2106.08810](https://arxiv.org/abs/2106.08810))
 - **Lean Modules**: `Papers.arxiv_2106_08810.Model` through `Papers.arxiv_2106_08810.SecrecyMetrics` (namespace `Papers.arxiv_2106_08810`)
 
 ## Overview & Mathematical Scope
 
-This formalization covers the analytical derivations and closed-form performance expressions in Sections II and III of `arXiv:2106.08810v1` for physical-layer security in a dual-hop wireless multicast network with $P$ amplify-and-forward relays, $Q$ multi-antenna destination receivers ($G_Q$ antennas each), and $W$ multi-antenna eavesdroppers ($G_W$ antennas each) over independent $\kappa$-$\mu$ shadowed fading links.
+This formalization covers the analytical derivations and closed-form performance expressions in Sections II and III of `arXiv:2106.08810v2` for physical-layer security in a dual-hop wireless multicast network with $P$ amplify-and-forward relays, $Q$ multi-antenna destination receivers ($G_Q$ antennas each), and $W$ multi-antenna eavesdroppers ($G_W$ antennas each) over independent $\kappa$-$\mu$ shadowed fading links.
 
 All definitions and theorems are proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`). Section IV of the preprint presents Monte-Carlo simulation plots and parameter sweeps illustrating the analytical expressions of Section III and does not state additional mathematical theorems.
 
@@ -26,7 +28,7 @@ All definitions and theorems are proved under **standard Lean axioms** (`propext
 
 ## Formalization Notes
 
-This section records verified mathematical discrepancies found in `main.tex` (`arXiv:2106.08810v1`, *Opportunistic Relay in Multicast Channels with Generalized Shadowed Fading Effects: A Physical Layer Security Perspective* by S. M. S. Shahriyer, A. S. M. Badrudduza, S. Shabab, M. K. Kundu, and Heejung Yu), together with the corresponding formal repairs and counterexamples.
+This section records verified mathematical discrepancies found in `main.tex` (`arXiv:2106.08810v2`, *Opportunistic Relay in Multicast Channels with Generalized Shadowed Fading Effects: A Physical Layer Security Perspective* by S. M. S. Shahriyer, A. S. M. Badrudduza, S. Shabab, M. K. Kundu, and Heejung Yu), together with the corresponding formal repairs and counterexamples.
 
 ### 1. Uncancelled Rate Powers in Dual-Hop PDF Coefficients (Eq. (16), `main.tex` lines 238–246; Eq. (18), `main.tex` lines 259–267)
 
@@ -86,7 +88,7 @@ This section records verified mathematical discrepancies found in `main.tex` (`a
 - **Title**: *Opportunistic Relay in Multicast Channels with Generalized Shadowed Fading Effects: A Physical Layer Security Perspective*
 - **Author(s)**: S. M. S. Shahriyer, A. S. M. Badrudduza, S. Shabab, M. K. Kundu, Heejung Yu
 - **Copyright**: Copyright © 2021 S. M. S. Shahriyer, A. S. M. Badrudduza, S. Shabab, M. K. Kundu, Heejung Yu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.08810 (`arXiv:2106.08810v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2106.08810 (`arXiv:2106.08810v2`); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the accompanying documentation (including [Formalization Notes](#formalization-notes)) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

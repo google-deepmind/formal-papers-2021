@@ -23,7 +23,7 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Dimension
 Formalization of nerve complexes, simplicial trees/forests, and hierarchical tree-like and
 forest-like decompositions (`DefRef{HTLD}`) from Section 5 (`SecRef{EX}`) of Douglas Lenseth and
 Boris Goldfarb, *"Merging discrete Morse vector fields: a case of stubborn geometric
-parallelization"* (`arXiv:2111.09295v1`), under standard Lean axioms.
+parallelization"* (`arXiv:2111.09295v2`), under standard Lean axioms.
 
 ## Main declarations
 

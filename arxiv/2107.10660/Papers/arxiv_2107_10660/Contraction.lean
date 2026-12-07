@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hany Ibrahim, "Characterisations for split
    graphs and unbalanced split graphs" (source metadata: "Characterizations for split graphs and
-   unbalanced split graphs"), arXiv:2107.10660v1, https://arxiv.org/abs/2107.10660. Original paper
+   unbalanced split graphs"), arXiv:2107.10660v2, https://arxiv.org/abs/2107.10660. Original paper
    copyright (c) 2021 Hany Ibrahim, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (Section 5 of CC BY
    4.0; see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import TauCeti.Combinatorics.SimpleGraph.CycleGraph
 Induced-subgraph preservation under single-edge contractions, induced-contraction functoriality,
 contractions of cycles and complete graphs, and the complete $C_4$ edge-contraction
 characterization from Hany Ibrahim's edge-contraction characterization of split graphs
-(`arXiv:2107.10660v1`).
+(`arXiv:2107.10660v2`).
 
 ## Main declarations
 
@@ -56,38 +56,38 @@ characterization from Hany Ibrahim's edge-contraction characterization of split 
 
 ## Source correspondence
 
-- `\label{Proposition: contraction of vertex adjacent to some neighbours}`:
+- Proposition 2 (`splitGraphs.tex:59-61`):
   `contractionIsoOfSubsetNeighbors`, `contraction_iso_of_subset_neighbors`.
-- `\label{Proposition: contraction of vertices adjacent outside C}`:
+- Proposition 3 (`splitGraphs.tex:63-65`):
   `contractionIsoOfNotMem`, `contraction_iso_of_notMem`.
-- `\label{Proposition: contraction of vertices not dominated by C}`:
+- Proposition 4 (`splitGraphs.tex:67-69`):
   `exists_contractEdge_iso_of_not_isDominatingSet`,
   `exists_contractEdge_iso_of_not_isDominatingSet_of_nonempty`,
   `counterexample_not_isDominatingSet_top_fin_one`.
-- `\label{Lemma: contraction of a cycle}`:
+- Proposition 5 (`splitGraphs.tex:74-75`):
   `contractEdge_cycleGraph_iso`,
   `exists_contractEdge_embedding_cycleGraph_four_of_cycleGraph_five`.
-- `\label{Lemma: contraction of a complete graph}`:
+- Proposition 6 (`splitGraphs.tex:77-78`):
   `contractEdge_completeGraph_iso`.
-- `\label{Claim1: C4 characterisation}` through `\label{Claim6: C4 characterisation}` and
-  `\label{Claim8: C4 characterisation}` through `\label{Claim10: C4 characterisation}`:
+- Claims 7.1–7.9 in the proof of Lemma 7 (`splitGraphs.tex:213-260`):
   `claim1_c4`, `claim2_c4`, `claim3_c4`, `claim4_c4_ncard`, `claim4_c4`, `claim5_c4`, `claim6_c4`,
   `claim8_c4`, `claim9_c4`, `claim10_c4`.
-- `\label{C4 characterisation}`: `cycleFour_contraction_characterisation`.
+- Lemma 7 (`splitGraphs.tex:205-268`): `cycleFour_contraction_characterisation`.
 
 ## Formalization notes
 
-In `\label{Proposition: contraction of vertices not dominated by C}`, on $K_1$ (`|V| = 1`) with
+In Proposition 4 (`splitGraphs.tex:67-69`), on $K_1$ (`|V| = 1`) with
 $C = \emptyset$, $C$ is not dominating yet $E(K_1) = \emptyset$
 (`counterexample_not_isDominatingSet_top_fin_one`); both `[Nontrivial V]`
 (`exists_contractEdge_iso_of_not_isDominatingSet`) and `C.Nonempty`
 (`exists_contractEdge_iso_of_not_isDominatingSet_of_nonempty`) exclude this degenerate case. In
-`\label{Claim8: C4 characterisation}`, the statement writes $|V(G) \setminus C| = 3$ while its
-proof applies to any three distinct outside vertices ($\{u, v, w\} \subseteq V(G) \setminus C$), as
-needed when $|V(G) \setminus C| \ge 3$; `claim8_c4` formalizes this general three-vertex form.
+Claim 7.7 of Lemma 7 (`splitGraphs.tex:240-246`), the statement writes $|V(G) \setminus C| = 3$
+while its proof applies to any three distinct outside vertices
+($\{u, v, w\} \subseteq V(G) \setminus C$), as needed when $|V(G) \setminus C| \ge 3$;
+`claim8_c4` formalizes this general three-vertex form.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2107_10660
 
@@ -100,7 +100,7 @@ section ContractionPropositions
 /-- If `v ∉ C` and every neighbor of `v` in `C` other than `u` is also adjacent to `u`, then the
 contraction projection `contractProj s(u, v)` induces a graph isomorphism between `G.induce C` and
 `(G.contractEdge s(u, v)).induce (contractProj s(u, v) '' C)`. -/
-noncomputable def contractionIsoOfSubsetNeighbors {V : Type*} {G : SimpleGraph V}
+@[expose] noncomputable def contractionIsoOfSubsetNeighbors {V : Type*} {G : SimpleGraph V}
     {C : Set V} {u v : V} (hv : v ∉ C)
     (hsub : (G.neighborSet v ∩ C) \ {u} ⊆ G.neighborSet u ∩ C) :
     G.induce C ≃g (G.contractEdge s(u, v)).induce (contractProj s(u, v) '' C) where
@@ -144,7 +144,7 @@ theorem contraction_iso_of_subset_neighbors {V : Type*} {G : SimpleGraph V}
 
 /-- If `u ∉ C` and `v ∉ C`, then contracting `s(u, v)` preserves the induced subgraph on `C`:
 `G.induce C` is isomorphic to `(G.contractEdge s(u, v)).induce (contractProj s(u, v) '' C)`. -/
-noncomputable def contractionIsoOfNotMem {V : Type*} {G : SimpleGraph V}
+@[expose] noncomputable def contractionIsoOfNotMem {V : Type*} {G : SimpleGraph V}
     {C : Set V} {u v : V} (hu : u ∉ C) (hv : v ∉ C) :
     G.induce C ≃g (G.contractEdge s(u, v)).induce (contractProj s(u, v) '' C) where
   toEquiv := Equiv.Set.imageOfInjOn (contractProj s(u, v)) C (contractProj_injOn_of_notMem hv)
@@ -223,7 +223,7 @@ theorem counterexample_not_isDominatingSet_top_fin_one :
 /-- Induced-subgraph contraction functoriality: for `u, v ∈ S`, the subgraph of
 `G.contractEdge s(u, v)` induced by `contractProj s(u, v) '' S` is isomorphic to
 `(G.induce S).contractEdge s(⟨u, hu⟩, ⟨v, hv⟩)`. -/
-noncomputable def contractEdgeInduceSubsetIso {V : Type*} {G : SimpleGraph V}
+@[expose] noncomputable def contractEdgeInduceSubsetIso {V : Type*} {G : SimpleGraph V}
     {S : Set V} {u v : V} (hu : u ∈ S) (hv : v ∈ S) :
     (G.contractEdge s(u, v)).induce (contractProj s(u, v) '' S) ≃g
       (G.induce S).contractEdge s(⟨u, hu⟩, ⟨v, hv⟩) := by
@@ -265,7 +265,7 @@ theorem contractEdge_induce_subset_iso {V : Type*} {G : SimpleGraph V}
 
 /-- A graph isomorphism `φ : G ≃g H` induces a canonical isomorphism between single-edge
 contractions `G.contractEdge s(u, v) ≃g H.contractEdge s(φ u, φ v)`. -/
-def contractEdgeCongrIso {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
+@[expose] def contractEdgeCongrIso {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
     (φ : G ≃g H) (u v : V) :
     G.contractEdge s(u, v) ≃g H.contractEdge s(φ u, φ v) where
   toFun := Quotient.lift (fun x ↦ contractProj s(φ u, φ v) (φ x)) fun x y hxy ↦

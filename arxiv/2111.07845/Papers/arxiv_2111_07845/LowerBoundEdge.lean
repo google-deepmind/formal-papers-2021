@@ -45,16 +45,16 @@ bound.
 
 ## Source correspondence
 
-* Lemma `` (`main.tex` lines 281–283 of `arXiv:2111.07845v1`):
+* Lemma `` (`main.tex` lines 281–283 of `arXiv:2111.07845v2`):
   `lowerBoundL_le_metricDim` and `lowerBoundL_le_zeroForcingNumber`.
-* Spanning-tree monotonicity step (`main.tex` lines 379–381 of `arXiv:2111.07845v1`):
+* Spanning-tree monotonicity step (`main.tex` lines 379–381 of `arXiv:2111.07845v2`):
   `lowerBoundL_le_deleteEdge`.
 * Unicyclic cycle-edge deletion bound in Lemma `` (`main.tex` lines 393–395 of
-  `arXiv:2111.07845v1`): `lowerBoundL_deleteEdge_le_add_two`.
+  `arXiv:2111.07845v2`): `lowerBoundL_deleteEdge_le_add_two`.
 
 ## Formalization Notes
 
-In `main.tex` lines 278 and 369 of `arXiv:2111.07845v1`, `L(P_n) = 1` is prescribed for all
+In `main.tex` lines 278 and 369 of `arXiv:2111.07845v2`, `L(P_n) = 1` is prescribed for all
 `n ≥ 1`, whereas on the 1-vertex path `P_1` (`pathGraph 1`) the empty set resolves all pairs of
 distinct vertices so `dim(P_1) = 0 < 1 = L(P_1)`. Accordingly, `lowerBoundL_le_metricDim` carries
 the hypothesis `[Nontrivial V]`, and `pathGraph_one_counterexample_lowerbound` records the `P_1`

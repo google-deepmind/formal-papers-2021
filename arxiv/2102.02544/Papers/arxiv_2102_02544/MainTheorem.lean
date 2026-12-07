@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Magali Bardet, Rocco Mora, Jean-Pierre
    Tillich, "Decoding Reed-Solomon codes by solving a bilinear system with a Gr\"obner basis
-   approach", arXiv:2102.02544 (v1), https://arxiv.org/abs/2102.02544. Original paper copyright
+   approach", arXiv:2102.02544 (v3), https://arxiv.org/abs/2102.02544. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ This module formalizes Lemma 8 (`coeffInIdeal_chiPoly_sub_and_high`), Theorem 5
 (`coeffInIdeal_chiPolyHigh`, `coeffInIdeal_chiPoly_mixed`, `coeffInIdeal_chiPolyHigh_and_mixed`),
 and the total-degree and variable-support properties of the mixed identities
 (`coeffTotalDegreeLE_chiPoly_mixed`, `vars_coeff_chiPoly_mixed_subset`) from Sections 3.2 and 3.3
-of Bardet, Mora, and Tillich (`arXiv:2102.02544v1`).
+of Bardet, Mora, and Tillich (`arXiv:2102.02544v3`).
 
 ## Main declarations
 
@@ -33,7 +33,7 @@ of Bardet, Mora, and Tillich (`arXiv:2102.02544v1`).
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2102.02544v1`, Sections 3.2 and 3.3):
+- `main.tex` (`arXiv:2102.02544v3`, Sections 3.2 and 3.3):
   - Lemma 8 (`\label{lem:main}`, equations `\label{eq:basic}` and `\label{eq:high}`):
     `Papers.«arxiv-2102.02544».coeffInIdeal_chiPoly_sub_and_high`.
   - Theorem 5 (`\label{th:main}`, equations `\label{eq:highcoeff}` and `\label{eq:mixed}`, total

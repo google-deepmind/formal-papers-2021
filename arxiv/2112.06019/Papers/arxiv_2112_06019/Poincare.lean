@@ -24,7 +24,7 @@ import Mathlib.Topology.MetricSpace.Bounded
 /-!
 # Uniform Poincaré Inequality for $\mathrm{BV}^{\mathbb{A}}$-Functions (Section 3.2, Theorem 5)
 
-This module formalizes Section 3.2 (`\label{uniform_poincare_inequality_for_bva}`, Theorem 5) of
+This module formalizes Section 3.2 (Theorem 5) of
 Pascal Steinke's *Inequalities for $\mathrm{BV}^{\mathbb{A}}$-Functions* (`arXiv:2112.06019`):
 
 1. **Connected-domain nullspace rigidity

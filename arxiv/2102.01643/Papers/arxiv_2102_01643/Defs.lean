@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Xiang Zhang, Kai Wan, Hua Sun, Mingyue Ji, and Giuseppe Caire, "A New Design of Cache-aided
-Multiuser Private Information Retrieval with Uncoded Prefetching", arXiv:2102.01643 (v1),
+Multiuser Private Information Retrieval with Uncoded Prefetching", arXiv:2102.01643 (v2),
 https://arxiv.org/abs/2102.01643. Original paper copyright (c) 2021 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import TauCeti.Probability.ProbabilityMassFunction.Finite
 
 Formalization of Section II (Problem Formulation) of Zhang, Wan, Sun, Ji, and Caire,
 *A New Design of Cache-aided Multiuser Private Information Retrieval with Uncoded Prefetching*
-(`arXiv:2102.01643v1`).
+(`arXiv:2102.01643v2`).
 
 ## Main declarations
 
@@ -50,7 +50,7 @@ Formalization of Section II (Problem Formulation) of Zhang, Wan, Sun, Ji, and Ca
 
 ## Source correspondence
 
-Corresponds to `Uncoded_MuPIR_ISIT_arXIV_v1.tex` (`arXiv:2102.01643v1`):
+Corresponds to `Uncoded_MuPIR_ISIT_arXIV_v1.tex` (`arXiv:2102.01643v2`):
 - Section II (``, ``, Eqs. (1)–(3)):
   `PrivateRetrievalScheme`, `IsUncodedPrefetching`, `HasMemoryAtMost`, `IsDecodable`, `IsPrivate`,
   `downloadBits`, `load`, `IsExactAchievableFor`, `IsAchievableFor`, `IsExactAchievable`,

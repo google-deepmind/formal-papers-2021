@@ -56,11 +56,11 @@ sum-rate upper bound).
 
 ## Source correspondence
 
-* `arXiv:2111.08630v1`, Section IV-A, Lemma 5,
+* `arXiv:2111.08630v3`, Section IV-A, Lemma 5,
   auxiliary weight update, combiner subproblem, and continuous pattern subproblem.
-* `arXiv:2111.08630v1`, Section IV-B, monotonic alternating updates in the
+* `arXiv:2111.08630v3`, Section IV-B, monotonic alternating updates in the
   convergence chain.
-* `arXiv:2111.08630v1`, Section V-A, matched-filtering baseline, patch-antenna
+* `arXiv:2111.08630v3`, Section V-A, matched-filtering baseline, patch-antenna
   fully-digital MIMO reduction, and
   interference-free sum-rate upper bound.
 -/

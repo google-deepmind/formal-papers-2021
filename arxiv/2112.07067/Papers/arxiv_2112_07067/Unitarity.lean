@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Harish S. Bhat, Kevin Collins, Prachi
    Gupta, Christine M. Isborn, "Dynamic Learning of Correlation Potentials for a Time-Dependent
-   Kohn-Sham System", arXiv:2112.07067 (v1), https://arxiv.org/abs/2112.07067. Original paper
+   Kohn-Sham System", arXiv:2112.07067 (v2), https://arxiv.org/abs/2112.07067. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ public import Papers.arxiv_2112_07067.Defs
 
 Formalizes the structural properties of the spatial discretization operators and the second-order
 Strang-split time propagators for the 1D TDKS and 2D TDSE systems in
-Bhat–Collins–Gupta–Isborn (`arXiv:2112.07067v1`, Section 2 and Appendix A.1–A.2).
+Bhat–Collins–Gupta–Isborn (`arXiv:2112.07067v2`, Section 2 and Appendix A.1–A.2).
 
 ## Main results
 

@@ -1,4 +1,0 @@
-Build completed successfully (7974 jobs).
-duplicate-declarations: checked 13 local modules and 6389 dependency modules; no duplicate declarations.
-axioms: audited 455 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).
-axioms-used: ["propext","Classical.choice","Quot.sound","Metric.fefferman_shvartsman_finiteness_principle"]

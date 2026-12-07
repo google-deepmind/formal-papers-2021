@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jakub Bielawski, Thiparat Chotibut,
    Fryderyk Falniowski, Grzegorz Kosiorowski, Michał Misiurewicz, Georgios Piliouras,
-   "Follow-the-Regularized-Leader Routes to Chaos in Routing Games", arXiv:2102.07974 (v1),
+   "Follow-the-Regularized-Leader Routes to Chaos in Routing Games", arXiv:2102.07974 (v2),
    https://arxiv.org/abs/2102.07974. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import Mathlib.Topology.Order.IntermediateValue
 
 This module formalizes Appendix B of *Follow-the-Regularized-Leader Routes to Chaos in Routing
 Games* (Bielawski, Chotibut, Falniowski, Kosiorowski, Misiurewicz, and Piliouras,
-arXiv:2102.07974v1), under standard Lean axioms: the Schwarzian derivative identity for FoReL maps,
+arXiv:2102.07974v2), under standard Lean axioms: the Schwarzian derivative identity for FoReL maps,
 strict positivity of $S\Psi$ and negativity of $S(\Psi + a(\cdot - b))$ and $Sf_{a,b}$ for the
 log-barrier regularizer when $a > 8$ (and in particular for $a > -\Psi'(b) \ge 8$), Singer's
 critical-point basin obstruction, and non-injectivity of $f_{a,b}$ in the intermediate range

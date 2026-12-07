@@ -6,7 +6,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maciej Błaszak, "Nonhomogeneous Dispersive
-   Water Waves and Painlev\'{e} equations", arXiv:2106.07388 (v1),
+   Water Waves and Painlev\'{e} equations", arXiv:2106.07388 (v2),
    https://arxiv.org/abs/2106.07388, DOI: https://doi.org/10.46298/ocnmp.7602. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
@@ -33,7 +33,7 @@ Formalization of the variational derivative identities $\gamma_n = d\mathcal{H}_
 and the Virasoro (hereditary) Lie bracket relations among the commuting symmetries
 $\mathcal{K}_1, \mathcal{K}_2$ and the three local master symmetries
 $\sigma_{-1}, \sigma_0, \sigma_1$ of the Dispersive Water Wave (DWW) hierarchy
-(`arXiv:2106.07388v1`, lines 177–256 of `main.tex`).
+(`arXiv:2106.07388v2`, lines 177–256 of `main.tex`).
 
 ## Main declarations
 
@@ -60,7 +60,7 @@ $\sigma_{-1}, \sigma_0, \sigma_1$ of the Dispersive Water Wave (DWW) hierarchy
 - `main.tex`, variational relations
   $\gamma_n = d\mathcal{H}_n$ and Virasoro Lie bracket equations
   $[\mathcal{K}_m, \mathcal{K}_n] = 0$, $[\sigma_m, \mathcal{K}_n] = n \mathcal{K}_{n+m}$,
-  $[\sigma_m, \sigma_n] = (n - m)\sigma_{n+m}$ (lines 177–256 of `arXiv:2106.07388v1`).
+  $[\sigma_m, \sigma_n] = (n - m)\sigma_{n+m}$ (lines 177–256 of `arXiv:2106.07388v2`).
 
 ## Formalization Notes
 

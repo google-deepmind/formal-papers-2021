@@ -26,9 +26,9 @@ import TauCeti.Analysis.Matrix.L2OpNorm
 /-!
 # Nonlinear Frequency Observer Gain Design and Error Transformation
 
-Formalizes Section III (``, lines 395–560 and 736–811) of Zhiyong Chen,
-*Synchronization of Frequency Modulated Multi-Agent Systems*, `arXiv:2108.06719v1`, under standard
-Lean axioms.
+Formalizes Section III (Design of a Frequency Observer, lines 395–560 and 736–811) of Zhiyong
+Chen, *Synchronization of Frequency Modulated Multi-Agent Systems*, `arXiv:2108.06719v1`, under
+standard Lean axioms.
 
 ## Main declarations
 
@@ -54,17 +54,17 @@ Lean axioms.
 
 ## Source correspondence
 
-* `FMMAS.tex`, Section III (``):
-  - `\eqref{Kdef}` (lines 452–468) and lines 509–520: `kVec`, `observerGainK`,
+* `FMMAS.tex`, Section III (Design of a Frequency Observer):
+  - Eq. (13) (lines 452–468) and lines 509–520: `kVec`, `observerGainK`,
     `observerGainK_apply_self`, `opNorm_observerGainK_le`, `observerGainKFDeriv`,
     `hasFDerivAt_observerGainK`.
-  - `\eqref{nu}`–`\eqref{tildexdynamics}` (lines 478–535): `observerKappa`, `observerMu`,
+  - Eq. (15)–(17) (lines 478–535): `observerKappa`, `observerMu`,
     `observerNu`, `hasDerivWithinAt_observerNu_and_tildeX`.
-  - `\eqref{bx}`–`\eqref{bK}` (lines 538–554): `exists_observer_annulus_bounds`.
-  - `\eqref{observer}` (line 410) vs. line 534 and Example 1 line 1576: `planarSkewMatrix`,
+  - Eq. (18)–(19) (lines 538–554): `exists_observer_annulus_bounds`.
+  - Eq. (9) (line 410) vs. line 534 and Example 1 line 1576: `planarSkewMatrix`,
     `no_twoArg_kappa_error_reduction_example1`, `carrierFreq_smul_add_observerKappa`.
   - Remark 3.3 (lines 736–747): `norm_eq_of_skewSymm_fmOscillator`.
-  - Corollary 3.1 (``, lines 754–810): `exists_observer_lyapunov_planar`,
+  - Corollary 3.1 (lines 754–810): `exists_observer_lyapunov_planar`,
     `exists_observer_lyapunov_planar_scaled`.
 -/
 

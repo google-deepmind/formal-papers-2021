@@ -30,7 +30,7 @@ import Mathlib.Tactic.Ring
 Formalizes Proposition 4.5, Corollary 4.6, and Appendix B / Table 2 verification witnesses on
 $C_n^+(1, 3)$
 ($n > 3$) from Section 4.2 and Appendix B of Engelthaler, Hellerman, and Hudgins
-(`arXiv:2107.13051v1`), building on `SecondFamilyBonds.lean` and `PseudoOrbitsNoSelfInt.lean`.
+(`arXiv:2107.13051v2`), building on `SecondFamilyBonds.lean` and `PseudoOrbitsNoSelfInt.lean`.
 
 All proofs hold under standard Lean axioms.
 
@@ -45,7 +45,7 @@ All proofs hold under standard Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2107.13051` (`arXiv:2107.13051v1`, Section 4.2 & Appendix B):
+- `arXiv:2107.13051` (`arXiv:2107.13051v2`, Section 4.2 & Appendix B):
   - Proposition 4.5 (`\label{thm:numPsOsecondfamily2enc,eq:numPsOsecondfamily2enc}`,
     lines 839–922): `card_pseudoOrbits_twoEncounters_secondFamily`,
     `card_primitivePseudoOrbits_twoEncounters_secondFamily`.

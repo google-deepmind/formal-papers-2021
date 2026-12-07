@@ -26,6 +26,7 @@ sources:
     url: "https://arxiv.org/abs/2106.03581"
     source_category: "arxiv"
     arxiv: "2106.03581"
+    arxiv_version: "v1"
     submitted_date: "2021-06-07"
     doi: "10.1007/s11118-021-09962-9"
     venue: "Potential Anal (2021)"

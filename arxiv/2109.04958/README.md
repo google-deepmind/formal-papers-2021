@@ -1,5 +1,7 @@
 # Bidirectional Bond Percolation Model for the Spread of Information in Financial Markets (`arXiv:2109.04958v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization under standard Lean axioms of *Bidirectional bond percolation model for the spread of information in financial markets* by Stefano Chiaradonna and Nicolas Lanchier (`arXiv:2109.04958v1`).
 
 ## Formalization Notes

@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes Algorithm 1 (`alg:PBA`) and Theorem 3 (`eq:PBA_OPT_LAGRANGE`,
 `pbca.tex:177-230, 336-338`) of Bhadane, Wagner, and Acharya (2021), *Principal Bit Analysis:
-Autoencoding with Schur-Concave Loss* (`arXiv:2106.02796v1`):
+Autoencoding with Schur-Concave Loss* (`arXiv:2106.02796v2`):
 
 1. **Active-component cutoff (`pbaCutoffCount`)**:
    `d̄ = #{i : Fin d | μ < σ_i² / (4 * (α - 1))}` where `α = γ * noiseVar > 2` and

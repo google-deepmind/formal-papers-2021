@@ -1,8 +1,10 @@
 # Recursive Construction of a Nash Equilibrium in a Two-Player Nonzero-Sum Stopping Game with Asymmetric Information (`arXiv:2112.06527`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
-This document records mathematical and typographical discrepancies observed while formalizing Royi Jacobovic, *Recursive Construction of a Nash Equilibrium in a Two-Player Nonzero-Sum Stopping Game with Asymmetric Information* (`main.tex`, `arXiv:2112.06527`). All counterexamples below are formally proved in Lean 4 under the standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) on explicit finite-horizon `Bool` fair-coin probability spaces satisfying every standing assumption of Section 2, with joint standing-hypothesis non-vacuity established in `Papers.arxiv_2112_06527.nonvacuity_stopping_game_hypotheses`.
+This document records mathematical and typographical discrepancies observed while formalizing Royi Jacobovic, *Recursive Construction of a Nash Equilibrium in a Two-Player Nonzero-Sum Stopping Game with Asymmetric Information* (`main.tex`, `arXiv:2112.06527`). All counterexamples below are formally proved in Lean 4 under the standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), universally over any sequences satisfying `IsGameRecursion` and for the canonical sequences `tauSeq`, `nuSeq`, `thetaSeq`, `thetaStar`, on explicit finite-horizon `Bool` fair-coin probability spaces satisfying every standing assumption of Section 2, with joint standing-hypothesis non-vacuity established in `Papers.arxiv_2112_06527.nonvacuity_stopping_game_hypotheses`.
 
 ### 1. Lemma 3 — Recursive Stopping-Time Measurability and Monotonicity (`main.tex:406-409`)
 
@@ -42,12 +44,14 @@ This document records mathematical and typographical discrepancies observed whil
 - **Note**: Because the upstream claims in Proposition 1, Eq. (22), and Corollary 1 do not hold in general under Eq. (8), $(\tau^*, \theta^*) = (1, 0)$ fails to be a Nash equilibrium both on the `T = 1` game with strict $Y^1 < X^1, Y^2 < X^2, \mathcal{G}_1 < \mathcal{F}_1$, and on the `T = 2` game with strict $Y^1 < X^1, \mathcal{G}_1 < \mathcal{F}_1$ (where both players possess strictly profitable deviations $\tau' \equiv 0$ and $\nu' \equiv 1$ against $(\tau^*, \theta^*)$).
 - **Lean counterexample**: `Papers.arxiv_2112_06527.disproof_thm_equilibrium` and `Papers.arxiv_2112_06527.disproof_thm_equilibrium_canonical`.
 
+Downstream results not formalized (depending on Lemma 3, Lemma 4, Proposition 1, Eq. (22), and Corollary 1): positive proofs of the convergence step (lines 447–454) and conditional/positive proofs of Proposition 1, Eq. (22), Corollary 1, and Theorem 2, all of which are directly refuted above.
+
 ## Source & Attribution
 
 - **Title**: *Recursive Construction of a Nash Equilibrium in a Two-Player Nonzero-Sum Stopping Game with Asymmetric Information*
 - **Author(s)**: Royi Jacobovic
 - **Copyright**: Copyright © 2022 Royi Jacobovic (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.06527 (`arXiv:2112.06527`); DOI: https://doi.org/10.1137/21m1465044; SIAM Journal on Control and Optimization
+- **Source**: https://arxiv.org/abs/2112.06527 (`arXiv:2112.06527v3`); DOI: https://doi.org/10.1137/21m1465044; SIAM Journal on Control and Optimization
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -63,19 +67,7 @@ All sound definitions and positive results in the source paper are formalized in
 - Recursive definitions (`main.tex:171-186, 204-212`) and Eq. (21) (`main.tex:212-215`): `player1Value`, `player2Value`, `condValueV`, `tauTilde`, `tauSeq`, `nuTilde`, `nuSeq`, `thetaSeq`, `thetaStar`, `IsGameRecursion`, and the a.s. identity $\widetilde{\nu}_{n+1} = \theta_{n+1} \wedge \tau_n$ (`tilde_nu_ae_eq_theta_min_tau_of_spec`, `tilde_nu_ae_eq_theta_min_tau`).
 - Lemma 1 (`main.tex:233-240, 464-469`): $\Gamma_\epsilon$ equilibrium reduction under $X^1_t \ge Y^1_t$ (`lemma_auxiliary_gamma_eps`).
 
-**Scope note**: Several recursive, step-optimality, equivalence, and Nash-equilibrium statements in `main.tex` do not hold as written under the paper's standing assumptions (even with strict payoff dominance $Y^1 < X^1, Y^2 < X^2$ and strict information asymmetry $\mathcal{G}_1 < \mathcal{F}_1$). Rather than deriving downstream statements from those premises, this formalization provides explicit finite-horizon counterexamples under standard Lean axioms and omits conditional proofs of strictly dependent downstream statements; see `## Refuted Key Results` below and `## Formalization Notes`.
-
-## Refuted Key Results
-
-Each refuted claim below is disproved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) universally over any sequences satisfying `IsGameRecursion` and for the canonical sequences `tauSeq`, `nuSeq`, `thetaSeq`, `thetaStar`, on explicit `Bool` fair-coin spaces satisfying all standing hypotheses of Section 2 (see `## Formalization Notes`):
-
-- **Lemma 3 (`main.tex:406-409`, `arXiv:2112.06527`, stopping-time measurability and monotonicity)**: disproved at `n = 3` by `Papers.arxiv_2112_06527.disproof_lemma_monotonicity_stopping_tau`, `Papers.arxiv_2112_06527.disproof_lemma_monotonicity_stopping_tau_canonical` (`τ_3` fails `IsStoppingTime` and `τ_3 ≤ τ_2` a.s. without $Y^1 \le X^1$), and `Papers.arxiv_2112_06527.disproof_lemma_monotonicity_stopping_nu`, `Papers.arxiv_2112_06527.disproof_lemma_monotonicity_stopping_nu_canonical` (`ν_3` fails `IsStoppingTime` wrt both $\mathbb{G}^{\tau_2}$ and $\mathbb{G}$ and fails `ν_3 ≤ ν_2` a.s. even under strict $Y^1 < X^1$); see `## Formalization Notes`.
-- **Lemma 4 (`main.tex:430-441`, `arXiv:2112.06527`, stepwise best-response optimality)**: disproved at `n = 2` by `Papers.arxiv_2112_06527.disproof_lemma_step_optimality_part1`, `Papers.arxiv_2112_06527.disproof_lemma_step_optimality_part2`, `Papers.arxiv_2112_06527.disproof_lemma_step_optimality`, and `Papers.arxiv_2112_06527.disproof_lemma_step_optimality_canonical` even under strict $Y^1 < X^1$, $Y^2 < X^2$, and $\mathcal{G}_1 < \mathcal{F}_1$ (refuting Part (1) on `T = 1` and Part (2) on `T = 2`); see `## Formalization Notes`.
-- **Proposition 1 (`main.tex:189-203`, `arXiv:2112.06527`)**: disproved by `Papers.arxiv_2112_06527.disproof_prop_hamadene`, `Papers.arxiv_2112_06527.disproof_prop_hamadene_canonical` (on `T = 2` with strict $Y^1 < X^1$ and $\mathcal{G}_1 < \mathcal{F}_1$, failing both (2) and (3)), and `Papers.arxiv_2112_06527.disproof_prop_hamadene_strict` (on `T = 1` with strict $Y^1 < X^1, Y^2 < X^2, \mathcal{G}_1 < \mathcal{F}_1$, failing (2)); see `## Formalization Notes`.
-- **Corollary 1 and Eq. (22) (`main.tex:218, 221-225`, `arXiv:2112.06527`)**: disproved by `Papers.arxiv_2112_06527.disproof_cor_equivalence` and `Papers.arxiv_2112_06527.disproof_cor_equivalence_canonical` on `T = 3` under strict $Y^1 < X^1$ and $\mathcal{G}_1 < \mathcal{F}_1$ (where $\tau^*, \nu^*, \theta^*$ exist everywhere yet Eq. (22) and $\nu^* < \tau^* \iff \theta^* < \tau^*$ fail on `{true}`); see `## Formalization Notes`.
-- **Theorem 2 (`main.tex:228-230`, `arXiv:2112.06527`)**: disproved by `Papers.arxiv_2112_06527.disproof_thm_equilibrium` and `Papers.arxiv_2112_06527.disproof_thm_equilibrium_canonical` under Eq. (8) ($Y^1 \le X^1$), showing $(\tau^*, \theta^*)$ fails to be a Nash equilibrium both on `T = 1` (strict $Y^1 < X^1, Y^2 < X^2, \mathcal{G}_1 < \mathcal{F}_1$) and on `T = 2` (strict $Y^1 < X^1, \mathcal{G}_1 < \mathcal{F}_1$, with strictly profitable deviations for both players); see `## Formalization Notes`.
-
-Downstream results not formalized (depend on refuted Lemma 3, Lemma 4, Proposition 1, Eq. (22), and Corollary 1): positive proofs of the convergence step (lines 447–454) and conditional/positive proofs of Proposition 1, Eq. (22), Corollary 1, and Theorem 2, all of which are directly refuted above.
+**Scope note**: Several recursive, step-optimality, equivalence, and Nash-equilibrium statements in `main.tex` do not hold as written under the paper's standing assumptions (even with strict payoff dominance $Y^1 < X^1, Y^2 < X^2$ and strict information asymmetry $\mathcal{G}_1 < \mathcal{F}_1$). Rather than deriving downstream statements from those premises, this formalization provides explicit finite-horizon counterexamples under standard Lean axioms and omits conditional proofs of strictly dependent downstream statements; see `## Formalization Notes`.
 
 ## Module Map
 

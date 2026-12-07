@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Zhishuai Guo, Yi Xu, Wotao Yin, Rong Jin, and Tianbao Yang, "A Novel Convergence Analysis for
-Algorithms of the Adam Family and Beyond", arXiv:2104.14840 (v4),
+Algorithms of the Adam Family and Beyond", arXiv:2104.14840 (v7),
 https://arxiv.org/abs/2104.14840. Original paper copyright (c) 2022 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -22,7 +22,7 @@ import Mathlib.MeasureTheory.Function.Holder
 Formalizes the Frobenius-space matrix carrier, spectral-norm ball, SBMA trajectory
 (`\label{eqn:sbo_proj}`), filtered oracle (`\label{ass:5_proj}`), Lemma 16
 (`\label{lem:sbo_var_1_proj}`), and unified projected-SEMA one-step variance recursions from
-Appendix I (`\label{section:sbo_alter}`) of Guo–Xu–Yin–Jin–Yang (`arXiv:2104.14840v4`).
+Appendix I (`\label{section:sbo_alter}`) of Guo–Xu–Yin–Jin–Yang (`arXiv:2104.14840v7`).
 Re-exported by `Papers.«arxiv-2104.14840».BilevelSBMA`.
 
 ## Main declarations

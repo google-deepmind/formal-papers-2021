@@ -12,7 +12,6 @@ module
 
 public import Papers.arxiv_2111_04296.ElemSymmLLN
 public import Papers.arxiv_2111_04296.TensorMarchenkoPastur
-import all Papers.arxiv_2111_04296.Defs
 import Mathlib.Probability.Independence.InfinitePi
 import Mathlib.Probability.Independence.Integration
 import Mathlib.Probability.StrongLaw
@@ -20,7 +19,7 @@ import Mathlib.Probability.StrongLaw
 /-!
 # Converse Direction and Full Characterization of Theorem 2.3 (`arXiv:2111.04296`)
 
-This module proves the necessity direction of Theorem 2.3 (``) of Yaskov (*Electron.
+This module proves the necessity direction of Theorem 2.3 of Yaskov (*Electron.
 Commun. Probab.* **28**, 2023, `arXiv:2111.04296`), deducing the uniform truncated-moment condition
 `HasUniformTruncatedTensorMoments` from almost-sure weak Marchenko–Pastur convergence when the
 generating coordinates `X_{N, α}` are independent copies of a standardized variable `X_0` satisfying
@@ -30,9 +29,9 @@ non-Rademacher witness satisfying `P(X_0^2 = 1) = 0 < 1`.
 
 ## Main declarations
 
-* `Papers.arxiv_2111_04296.theorem_2_3_necessary`: necessity direction `\eqref{eq:mpp} →
-  \eqref{eq:14}` of Theorem 2.3.
-* `Papers.arxiv_2111_04296.theorem_2_3`: full equivalence `\eqref{eq:mpp} ↔ \eqref{eq:14}` of
+* `Papers.arxiv_2111_04296.theorem_2_3_necessary`: necessity direction `(2) → (3)` of
+  Theorem 2.3.
+* `Papers.arxiv_2111_04296.theorem_2_3`: full equivalence `(2) ↔ (3)` of
   Theorem 2.3 for i.i.d. standardized non-unit-modulus generating coordinates.
 * `Papers.arxiv_2111_04296.threePoint_theorem_2_3_nonvacuous`: concrete `{ -√2, 0, √2 }`
   non-vacuity witness verifying all hypotheses (`P(X_0^2 = 1) = 0 < 1`) and conclusions of
@@ -41,10 +40,10 @@ non-Rademacher witness satisfying `P(X_0^2 = 1) = 0 < 1`.
 ## Source correspondence
 
 * `main.tex`:
-  * Theorem 2.3 (``, ``, lines 141–148): `theorem_2_3_necessary`,
+  * Theorem 2.3 (equations (2)–(3), lines 141–148): `theorem_2_3_necessary`,
     `theorem_2_3`.
-  * Proof of Theorem 2.3 necessity (lines 275–280, where `\ref{th:3}` in prose refers to Theorem 2.4
-    ``).
+  * Proof of Theorem 2.3 necessity (lines 275–280, where the prose writes "Theorem 2.3" in place
+    of Theorem 2.4).
 
 ## Formalization Notes
 

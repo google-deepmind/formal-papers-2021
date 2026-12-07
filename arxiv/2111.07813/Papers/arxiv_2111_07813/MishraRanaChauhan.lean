@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Laurence Boxer, "Remarks on Fixed Point
-   Assertions in Digital Topology, 5", arXiv:2111.07813 (v1), https://arxiv.org/abs/2111.07813.
+   Assertions in Digital Topology, 5", arXiv:2111.07813 (v3), https://arxiv.org/abs/2111.07813.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Defs
 # Assertions in Mishra et al. (2019), Rana and Garg (2020), and Chauhan et al. (2021)
 
 Formalization of Sections 5, 6, and 7 of Laurence Boxer, *Remarks on Fixed Point Assertions in
-Digital Topology, 5* (`arXiv:2111.07813v1`), covering:
+Digital Topology, 5* (`arXiv:2111.07813v3`), covering:
 - Section 5 (Figure 12): vacuity of Theorem 4 of Mishra et al. (2019) when `h = 0`, with an
   explicit fixed-point-free and coincidence-free counterexample on `[0, 1]_ℤ`.
 - Section 6 (Figure 13): Boxer's Theorem 6.1 proving that on any subset `X ⊆ ℤ^n` with at least
@@ -74,7 +74,7 @@ open scoped ENNReal
 
 /-! ### Section 5: Theorem 4 of Mishra et al. (2019) (Figure 12) -/
 
-/-- Inequality `(i)` from Theorem 4 of Mishra et al. (2019) (Figure 12 of `arXiv:2111.07813v1`)
+/-- Inequality `(i)` from Theorem 4 of Mishra et al. (2019) (Figure 12 of `arXiv:2111.07813v3`)
 for a digital metric space `(L, b)` with coefficient `k ≥ 1` and maps `f, g : L → L`. -/
 def MishraThm4Condition {L : Type*} (b : L → L → ℝ) (k h : ℝ) (f g : L → L) : Prop :=
   1 ≤ k ∧ k * h < 1 ∧
@@ -159,7 +159,7 @@ theorem mishraThm4_counterexample :
 
 /-! ### Section 6: Theorem 4.1 of Rana and Garg (2020) and Boxer's Theorem 6.1 (Figure 13) -/
 
-/-- Hypotheses of Theorem 4.1 of Rana and Garg (2020) (Figure 13 of `arXiv:2111.07813v1`) with
+/-- Hypotheses of Theorem 4.1 of Rana and Garg (2020) (Figure 13 of `arXiv:2111.07813v3`) with
 scalar `φ : ℝ`: `T : X → X` is injective and satisfies items `1`, `2`, `3`, and `(4.1)` for all
 `u ≠ v` in `X` and some `α, β, γ > 0` with `α + β + γ < 1`. -/
 def RanaThm41Hypotheses {X : Type*} [MetricSpace X] (T : X → X) : Prop :=
@@ -183,7 +183,7 @@ def RanaThm41FnHypotheses {X : Type*} [MetricSpace X] (T : X → X) : Prop :=
         dist (T u) (T v) < φ (zamfirescuMax T u v)
 
 /-- Literal universal quantification of items `1`–`3` and `(4.1)` from Figure 13 of
-`arXiv:2111.07813v1` over all `α, β, γ > 0` with `α + β + γ < 1`. -/
+`arXiv:2111.07813v3` over all `α, β, γ > 0` with `α + β + γ < 1`. -/
 def RanaThm41LiteralHypotheses {X : Type*} [MetricSpace X] (T : X → X) : Prop :=
   Function.Injective T ∧
     ∃ φ : ℝ,
@@ -194,7 +194,7 @@ def RanaThm41LiteralHypotheses {X : Type*} [MetricSpace X] (T : X → X) : Prop 
           dist (T u) (T v) ≤ γ * (dist u (T v) + dist v (T v)) ∧
           dist (T u) (T v) < φ * zamfirescuMax T u v
 
-/-- Core obstruction behind Theorem 6.1 of `arXiv:2111.07813v1`: on any subset `X ⊆ ℤ^n` with at
+/-- Core obstruction behind Theorem 6.1 of `arXiv:2111.07813v3`: on any subset `X ⊆ ℤ^n` with at
 least two distinct points under any `ℓ_p` metric (`1 ≤ p ≤ ∞`), no injective map `T : X → X` can
 satisfy `d(T u, T v) ≤ α d(u, v)` for all `u ≠ v` with a constant `α < 1`. -/
 theorem boxer_thm6_1_of_injective_strict {n : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
@@ -210,7 +210,7 @@ theorem boxer_thm6_1_of_injective_strict {n : ℕ} {p : ℝ≥0∞} [Fact (1 ≤
   have h1 := hineq u₀ v₀ huv
   nlinarith
 
-/-- Theorem 6.1 of `arXiv:2111.07813v1`: if `X ⊆ ℤ^n` has more than one point and `d` is any
+/-- Theorem 6.1 of `arXiv:2111.07813v3`: if `X ⊆ ℤ^n` has more than one point and `d` is any
 `ℓ_p` metric (`1 ≤ p ≤ ∞`), then no function `T : X → X` satisfies the hypotheses shown in
 Figure 13 (Theorem 4.1 of Rana and Garg 2020, scalar `φ`). -/
 theorem boxer_thm6_1 {n : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
@@ -239,7 +239,7 @@ theorem boxer_thm6_1_literal {n : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
     ⟨T, hinj, 1 / 4, 1 / 4, 1 / 4, φ, by norm_num, by norm_num, by norm_num, by norm_num,
       hall (1 / 4) (1 / 4) (1 / 4) (by norm_num) (by norm_num) (by norm_num) (by norm_num)⟩
 
-/-- Specialization of Theorem 6.1 (`arXiv:2111.07813v1`) to any `SimpleGraph.DigitalImage n` with
+/-- Specialization of Theorem 6.1 (`arXiv:2111.07813v3`) to any `SimpleGraph.DigitalImage n` with
 at least two distinct points under any `ℓ_p` metric (`1 ≤ p ≤ ∞`). -/
 theorem boxer_thm6_1_digitalImage {n : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (I : SimpleGraph.DigitalImage n) (hI : ∃ x y : I.carrier, x ≠ y) :
@@ -251,7 +251,7 @@ theorem boxer_thm6_1_digitalImage {n : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 /-! ### Section 7: Definition 3.1 and Theorem 3.3 of Chauhan et al. (2021) (Figures 14–15) -/
 
 /-- The right-hand side expression `M(x, y)` of Equation `(3a)` in Definition 3.1 of Chauhan et al.
-(2021) (Figure 14 of `arXiv:2111.07813v1`), inserting the intended `max` operator and omitting the
+(2021) (Figure 14 of `arXiv:2111.07813v3`), inserting the intended `max` operator and omitting the
 extraneous third parameter `a`. -/
 @[expose]
 noncomputable def chauhanM {Y : Type*} [MetricSpace Y] (S : Y → Y) (μ ω : ℝ) (x y : Y) : ℝ :=

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Youhei Akimoto, "Saddle Point Optimization
-   with Approximate Minimization Oracle", arXiv:2103.15985 (v1),
+   with Approximate Minimization Oracle", arXiv:2103.15985 (v2),
    https://arxiv.org/abs/2103.15985, DOI: https://doi.org/10.1145/3449639.3459266. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -32,7 +32,7 @@ This module formalizes Proposition A.1 (`gecco.tex:1829-1837`), global
 saddle-point existence and uniqueness for globally strongly convex–concave `C²` functions
 (`gecco.tex:379`), and the mean-value-theorem deviation bounds for the implicit response maps
 `x̂(y)` and `ŷ(x)` (`gecco.tex:1840-1915`) from Youhei Akimoto, *Saddle Point Optimization
-with Approximate Minimization Oracle* (`arXiv:2103.15985v1`).
+with Approximate Minimization Oracle* (`arXiv:2103.15985v2`).
 
 All results are proved under standard Lean axioms.
 -/

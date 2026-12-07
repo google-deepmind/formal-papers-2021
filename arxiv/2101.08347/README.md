@@ -1,5 +1,7 @@
 # Generalized Tilings with Height Functions (`arXiv:2101.08347`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Olivier Bodini and Matthieu Latapy, *"Generalized Tilings with Height Functions"* (`arXiv:2101.08347v1`; Morfismos, Vol. 7, No. 1, 2003), from `potential1.tex`.
 
 ## Source & Attribution

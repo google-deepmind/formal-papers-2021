@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arkadiusz Jadczyk, "On the bundle of
-   Clifford algebras over the space of quadratic forms", arXiv:2103.09767 (v1),
+   Clifford algebras over the space of quadratic forms", arXiv:2103.09767 (v4),
    https://arxiv.org/abs/2103.09767, DOI: https://doi.org/10.1007/s00006-022-01251-x. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -19,7 +19,7 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Contraction
 # Generalized Chevalley Homomorphism and Right-Radical Cocycle Identity
 
 This module formalizes Section 3.2.1 (`\label{sec:bLF}`) of Arkadiusz Jadczyk, *On the bundle of
-Clifford algebras over the space of quadratic forms* (`arXiv:2103.09767v1`,
+Clifford algebras over the space of quadratic forms* (`arXiv:2103.09767v4`,
 `main.tex`, lines 684–726), under standard Lean axioms:
 
 1. **Generalized Chevalley homomorphism `Λ̄_F` (`\label{sec:bLF}`)**:
@@ -73,7 +73,7 @@ Clifford algebras over the space of quadratic forms* (`arXiv:2103.09767v1`,
 
 ## Formalization notes
 
-In `arXiv:2103.09767v1` (`main.tex`, lines 704–705,
+In `arXiv:2103.09767v4` (`main.tex`, lines 704–705,
 Eq. `\eqref{eq:bLFG}`), the right-hand side is printed as `\bL_{F+G}(u)(\bL_G(v)(w))` with
 subscript `G` on the inner operator alongside `v \in \cl(Q + Q_F)`. Matching Eq. `\eqref{eq:LFG}`
 (line 263) and the proof of the equivalence proposition in Section 3.2.2 (line 740), the inner

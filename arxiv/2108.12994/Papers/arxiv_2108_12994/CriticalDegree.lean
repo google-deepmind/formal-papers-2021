@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Saieed Akbari, Arash Beikmohammadi, Sandi
    Klavžar, Nazanin Movarraei, "On the chromatic vertex stability number of graphs",
-   arXiv:2108.12994 (arXiv:2108.12994v1), https://arxiv.org/abs/2108.12994, DOI:
+   arXiv:2108.12994 (arXiv:2108.12994v2), https://arxiv.org/abs/2108.12994, DOI:
    https://doi.org/10.1016/j.ejc.2021.103504. Original paper copyright (c) 2022 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -25,7 +25,7 @@ graph $P = \mathrm{KG}(5, 2)$, together with the connected Brooks-equality class
 (`\label{lemma:brooks}`) and the maximum-degree single-vertex-stabilizing lemma
 (`\label{lemma:delta}`) and $P_3$ uniqueness remark from Sections 1 and 2 of Saieed Akbari, Arash
 Beikmohammadi, Sandi Klavžar, and Nazanin Movarraei, *On the chromatic vertex stability number of
-graphs* (`arXiv:2108.12994v1`).
+graphs* (`arXiv:2108.12994v2`).
 
 ## Main declarations
 
@@ -46,7 +46,7 @@ graphs* (`arXiv:2108.12994v1`).
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2108.12994v1`):
+Corresponds to `main.tex` (`arXiv:2108.12994v2`):
 - Section 1 (`main.tex` line 99), Petersen graph $\mathrm{vs}_\chi(P) = 3$:
   `maxDegree_kneserGraph_fin_five_two`,
   `chromaticVertexStability_kneserGraph_fin_five_two`,

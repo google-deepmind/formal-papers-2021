@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohsen Jannesari, "On minimal doubly
-   resolving sets in graphs", arXiv:2106.03080 (arXiv:2106.03080v1),
+   resolving sets in graphs", arXiv:2106.03080 (arXiv:2106.03080v2),
    https://arxiv.org/abs/2106.03080. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import TauCeti.Combinatorics.SimpleGraph.CycleGraph
 This module formalizes the doubly resolving set constructions, sharp odd/even cycle-order upper
 bounds, exact equality $\psi(G) = l(G)$, and concrete non-vacuity and sharpness witnesses for
 unicyclic graphs from Section 4 of Mohsen Jannesari, *On doubly resolving sets in graphs*
-(`arXiv:2106.03080v1`), on top of the canonical `PaperLib` carriers `SimpleGraph.leaves`,
+(`arXiv:2106.03080v2`), on top of the canonical `PaperLib` carriers `SimpleGraph.leaves`,
 `SimpleGraph.DoublyResolves`, `SimpleGraph.IsDoublyResolvingSet`, `SimpleGraph.doublyMetricDim`,
 and `SimpleGraph.IsDoublyResolvingBasis`:
 

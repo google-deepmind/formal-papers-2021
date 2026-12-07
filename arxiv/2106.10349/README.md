@@ -1,14 +1,16 @@
-# Formalization of *The Perils of Learning Before Optimizing* (`arXiv:2106.10349v1`)
+# Formalization of *The Perils of Learning Before Optimizing* (`arXiv:2106.10349v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Chris Cameron, Jason Hartford, Taylor Lundy, and Kevin Leyton-Brown,
-*"The Perils of Learning Before Optimizing"* (`arXiv:2106.10349v1`).
+*"The Perils of Learning Before Optimizing"* (`arXiv:2106.10349v2`).
 
 ## Source & Attribution
 
 - **Title**: *The Perils of Learning Before Optimizing*
 - **Author(s)**: Chris Cameron, Jason Hartford, Taylor Lundy, Kevin Leyton-Brown
 - **Copyright**: Copyright © 2021 Chris Cameron, Jason Hartford, Taylor Lundy, Kevin Leyton-Brown (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.10349 (`arXiv:2106.10349v1`); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2106.10349 (`arXiv:2106.10349v2`); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -16,7 +18,7 @@ Lean 4 formalization of Chris Cameron, Jason Hartford, Taylor Lundy, and Kevin L
 ## Scope
 
 Every mathematical definition, lemma, proposition, theorem, corollary, and proof in Sections 3–4
-and Appendix A of `arXiv:2106.10349v1` is formalized and verified in Lean 4 under standard Lean
+and Appendix A of `arXiv:2106.10349v2` is formalized and verified in Lean 4 under standard Lean
 axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero custom or external axioms. Three
 compiled-source statement discrepancies (the $e / (1 - e)$ vs. $e / (e - 1)$ sign typo in
 Section 3 Corollary (iii), the tacit continuity / range-attainment hypothesis on $\gamma$ in
@@ -81,7 +83,7 @@ Paper-independent Price of Correlation prerequisites from Agrawal, Ding, Saberi,
 
 This document records three statement discrepancies identified in the compiled LaTeX source of
 Chris Cameron, Jason Hartford, Taylor Lundy, and Kevin Leyton-Brown,
-*The Perils of Learning Before Optimizing* (`arXiv:2106.10349v1`), together with their Lean 4
+*The Perils of Learning Before Optimizing* (`arXiv:2106.10349v2`), together with their Lean 4
 counterexamples and sharp repaired statements.
 
 ### 1. Sign Typo in Section 3 Corollary (iii) (`main.tex:219`)

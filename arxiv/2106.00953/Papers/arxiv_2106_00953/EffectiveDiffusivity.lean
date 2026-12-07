@@ -21,11 +21,11 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
-# Theorem 4.4 (`thm:convergence`): Effective Diffusivity Convergence for `arxiv-2106.00953`
+# Theorem 4.8 (`thm:convergence`): Effective Diffusivity Convergence for `arxiv-2106.00953`
 
 This module completes Section 4.4 (`sec:EstimateEffectiveDiffusivity`) of
-`TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`), proving **Theorem 4.4
-(`thm:convergence`, Eq. `(675)`)** together with the two accompanying remarks at lines 738–745:
+`TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`), proving **Theorem 4.8
+(`thm:convergence`, line 675)** together with Remarks 4.3–4.4 at lines 738–745:
 
 1. **Cesàro periodic ergodic averaging**: `tendsto_cesaro_periodic` proves that time-averages of
    continuous space-time observables along `schemePath2D` converge as `n → ∞` to the discrete
@@ -34,8 +34,8 @@ This module completes Section 4.4 (`sec:EstimateEffectiveDiffusivity`) of
 2. **Space-time Riemann quadrature**: `abs_riemann_sum_spaceTime_sub_integral_le` bounds the
    discretization error between the `N`-slice Riemann sum and the space-time torus integral of a
    smooth observable by `O(1 / N)`.
-3. **Theorem 4.4 & Remarks (`738–745`)**: `effectiveDiffusivity_component_convergence`,
-   `theorem_4_4`, `theorem_4_4_centered` (`(144)` Lagrangian diffusivity),
+3. **Theorem 4.8 & Remarks 4.3–4.4 (lines 738–745)**: `effectiveDiffusivity_component_convergence`,
+   `theorem_4_4`, `theorem_4_4_centered` (Eq. (8) Lagrangian diffusivity),
    `remark_4_3_eulerDiffusivity_eq` (`D^E_{11}` bridge), and
    `remark_4_4_second_component_convergence`.
 
@@ -49,12 +49,15 @@ This module completes Section 4.4 (`sec:EstimateEffectiveDiffusivity`) of
 * `Papers.«arxiv-2106.00953».remark_4_3_eulerDiffusivity_eq`,
   `Papers.«arxiv-2106.00953».remark_4_4_second_component_convergence`
 
-## Source correspondence & errata
+## Source correspondence
 
 * Compiled source `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`),
-  Section 4.4 (`sec:EstimateEffectiveDiffusivity`), Theorem 4.4 (`thm:convergence`, Eq. `(675)`),
-  and Remarks at lines 738–745.
-* Errata: None.
+  Section 4.4 (`sec:EstimateEffectiveDiffusivity`), Theorem 4.8 (`thm:convergence`, line 675),
+  and Remarks 4.3–4.4 at lines 738–745.
+
+## Formalization notes
+
+None.
 -/
 
 public section
@@ -387,7 +390,7 @@ theorem abs_riemann_sum_spaceTime_sub_integral_le {Φ : SpaceTimeTorus 2 → ℝ
 
 end CesaroAndQuadrature
 
-/-! ### 2. Theorem 4.4 (`thm:convergence`) and Remarks (`738–745`) -/
+/-! ### 2. Theorem 4.8 (`thm:convergence`) and Remarks 4.3–4.4 (lines 738–745) -/
 
 section Theorem4_4
 
@@ -469,7 +472,7 @@ private lemma tendsto_const_div_sqrt_atTop (K : ℝ) :
   refine squeeze_zero (fun _ ↦ norm_nonneg _) (fun n ↦ ?_) habs
   rw [sub_zero, Real.norm_eq_abs, abs_div, abs_of_nonneg (Real.sqrt_nonneg _)]
 
-/-- Componentwise **Theorem 4.4 (`thm:convergence`, `(675)`)**: for every `c : Fin 2`, there is a
+/-- Componentwise **Theorem 4.8 (`thm:convergence`, line 675)**: for every `c : Fin 2`, there is a
 constant `C ≥ 0` (independent of `N`, `n`, and `x₀`) such that for every `N ≥ 1`, the limiting
 diffusivity `L = lim_{n → ∞} 𝔼[(X^n_c)²] / (n Δt)` exists, is independent of `x₀`, and satisfies
 `|L - (σ² + 2 ∫ χ_c v_c)| ≤ C / N`. -/
@@ -928,9 +931,10 @@ theorem effectiveDiffusivity_component_convergence (v : VelocityField 2) {σ : �
           add_le_add hG_avg_bd (mul_le_mul_of_nonneg_left hK_tot zero_le_two)
       _ = C / (N : ℝ) := by dsimp only [C]; ring
 
-/-- **Theorem 4.4 (`thm:convergence`, `(675)`)**: for the first component $x^n_1$ of `schemePath2D`,
-there exists a constant `C ≥ 0` independent of `N`, `n`, and `x₀` such that for every `N ≥ 1`,
-`lim_{n → ∞} 𝔼[(x^n_1)²] / (n Δt)` exists and lies within `C / N` of `σ² + 2 ∫ χ_1 v_1`. -/
+/-- **Theorem 4.8 (`thm:convergence`, line 675)**: for the first component $x^n_1$ of
+`schemePath2D`, there exists a constant `C ≥ 0` independent of `N`, `n`, and `x₀` such that for
+every `N ≥ 1`, `lim_{n → ∞} 𝔼[(x^n_1)²] / (n Δt)` exists and lies within `C / N` of
+`σ² + 2 ∫ χ_1 v_1`. -/
 theorem theorem_4_4 (v : VelocityField 2) {σ : ℝ} (hσ : σ ≠ 0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {N : ℕ}, 0 < N →
       ∃ L : ℝ,
@@ -943,7 +947,7 @@ theorem theorem_4_4 (v : VelocityField 2) {σ : ℝ} (hσ : σ ≠ 0) :
           continuousCellCorrector v.toGeneralVelocityField σ hσ 0 p * v.val 0 p)| ≤ C / (N : ℝ) :=
   effectiveDiffusivity_component_convergence v hσ 0
 
-/-- Centered Lagrangian effective diffusivity form `(144)` of **Theorem 4.4**:
+/-- Centered Lagrangian effective diffusivity form Eq. (8) of **Theorem 4.8**:
 `lim_{n → ∞} 𝔼[(X^n_c - x₀ c)²] / (n Δt)` equals the same limit `L` and satisfies
 `|L - (σ² + 2 ∫ χ_c v_c)| ≤ C / N`. -/
 theorem theorem_4_4_centered (v : VelocityField 2) {σ : ℝ} (hσ : σ ≠ 0) (c : Fin 2) :
@@ -1028,8 +1032,8 @@ theorem theorem_4_4_centered (v : VelocityField 2) {σ : ℝ} (hσ : σ ≠ 0) (
   rw [heq']
   simpa only [add_zero] using hLt.add hcorr_zero
 
-/-- **Remark (lines 738–742)**: dividing both sides of Theorem 4.4 (`(675)`) by `2` recovers
-Eulerian effective diffusivity `(108)`
+/-- **Remark 4.3 (lines 738–742)**: dividing both sides of Theorem 4.8 (line 675) by `2` recovers
+Eulerian effective diffusivity Eq. (4)
 (`D^E_{11} = σ² / 2 + ∫ v_1 χ_1 = D^{E,\mathrm{sym}}_{11}`). -/
 theorem remark_4_3_eulerDiffusivity_eq (v : VelocityField 2) {σ : ℝ} (hσ : σ ≠ 0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {N : ℕ}, 0 < N →

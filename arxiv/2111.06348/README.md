@@ -1,5 +1,7 @@
 # Enhanced Formulation for Guillotine 2D Cutting Problems (`arXiv:2111.06348`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 (`namespace Papers.arxiv_2111_06348`) of all mathematical definitions, propositions, theorems, proofs, remarks, and examples in Henrique Becker, Olinto Araujo, and Luciana S. Buriol, *Enhanced Formulation for Guillotine 2D Cutting Problems* (`arXiv:2111.06348`).
 
 ## Formalization Notes
@@ -33,7 +35,7 @@ The notes below record mathematical discrepancies and tacit well-definedness con
 - **Title**: *Enhanced Formulation for Guillotine 2D Cutting Problems*
 - **Author(s)**: Henrique Becker, Olinto Araujo, Luciana S. Buriol
 - **Copyright**: Copyright © 2021 Henrique Becker, Olinto Araujo, Luciana S. Buriol (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.06348 (`arXiv:2111.06348`); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2111.06348 (`arXiv:2111.06348v1`); arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

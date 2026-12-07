@@ -41,7 +41,7 @@ axioms.
 
 ## Source correspondence
 
-- `arXiv:2111.09447v1` (`paper_revised_toarxiv.tex`): Section 4.2
+- `arXiv:2111.09447v3` (`paper_revised_toarxiv.tex`): Section 4.2
   Remarks 9 & 10 (`\eqref{eq:by_rvar_bd}`, `\eqref{eq:cb_rvar_diff_bd}`).
 
 ## Formalization Notes

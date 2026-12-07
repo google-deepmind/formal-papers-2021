@@ -198,8 +198,7 @@ def upSuccessProb (net : WncsNetwork) (a : SchedAction net.N net.M) (i : Fin net
 
 lemma upSuccessProb_def (net : WncsNetwork) (a : SchedAction net.N net.M) (i : Fin net.N) :
     upSuccessProb net a i =
-      match a.uplinkFreq i with | some m => net.xiS m i | none => 0 := by
-  unfold upSuccessProb; rfl
+      match a.uplinkFreq i with | some m => net.xiS m i | none => 0 := by rfl
 
 lemma upSuccessProb_mem_Icc (net : WncsNetwork) (a : SchedAction net.N net.M) (i : Fin net.N) :
     upSuccessProb net a i ∈ Set.Icc 0 1 := by
@@ -215,8 +214,7 @@ def dnSuccessProb (net : WncsNetwork) (a : SchedAction net.N net.M) (i : Fin net
 
 lemma dnSuccessProb_def (net : WncsNetwork) (a : SchedAction net.N net.M) (i : Fin net.N) :
     dnSuccessProb net a i =
-      match a.downlinkFreq i with | some m => net.xiC m i | none => 0 := by
-  unfold dnSuccessProb; rfl
+      match a.downlinkFreq i with | some m => net.xiC m i | none => 0 := by rfl
 
 lemma dnSuccessProb_mem_Icc (net : WncsNetwork) (a : SchedAction net.N net.M) (i : Fin net.N) :
     dnSuccessProb net a i ∈ Set.Icc 0 1 := by
@@ -231,8 +229,8 @@ noncomputable def plantBetaPMF (net : WncsNetwork) (a : SchedAction net.N net.M)
   bernPMF (upSuccessProb net a i) (upSuccessProb_mem_Icc net a i)
 
 lemma plantBetaPMF_def (net : WncsNetwork) (a : SchedAction net.N net.M) (i : Fin net.N) :
-    plantBetaPMF net a i = bernPMF (upSuccessProb net a i) (upSuccessProb_mem_Icc net a i) := by
-  unfold plantBetaPMF; rfl
+    plantBetaPMF net a i = bernPMF (upSuccessProb net a i) (upSuccessProb_mem_Icc net a i) :=
+  by rfl
 
 /-- Bernoulli law of the slot downlink ACK $\gamma_{i,k}$ for plant `i` under action `a`. -/
 noncomputable def plantGammaPMF (net : WncsNetwork) (a : SchedAction net.N net.M)
@@ -240,8 +238,8 @@ noncomputable def plantGammaPMF (net : WncsNetwork) (a : SchedAction net.N net.M
   bernPMF (dnSuccessProb net a i) (dnSuccessProb_mem_Icc net a i)
 
 lemma plantGammaPMF_def (net : WncsNetwork) (a : SchedAction net.N net.M) (i : Fin net.N) :
-    plantGammaPMF net a i = bernPMF (dnSuccessProb net a i) (dnSuccessProb_mem_Icc net a i) := by
-  unfold plantGammaPMF; rfl
+    plantGammaPMF net a i = bernPMF (dnSuccessProb net a i) (dnSuccessProb_mem_Icc net a i) :=
+  by rfl
 
 /-- Per-plant pre-decision AoI transition kernel induced by action `a`. -/
 noncomputable def wncsMdpPlantKernel (net : WncsNetwork) (a : SchedAction net.N net.M)
@@ -254,8 +252,7 @@ lemma wncsMdpPlantKernel_def (net : WncsNetwork) (a : SchedAction net.N net.M)
     (i : Fin net.N) (s : ExtendedAoiState (net.plants i).v) :
     wncsMdpPlantKernel net a i s =
       (plantBetaPMF net a i).bind fun β ↦
-        (plantGammaPMF net a i).map fun γ ↦ preExtStateStep s β γ := by
-  unfold wncsMdpPlantKernel; rfl
+        (plantGammaPMF net a i).map fun γ ↦ preExtStateStep s β γ := by rfl
 
 /-- Full countable MDP transition kernel $P(\mathbf{s}_{k+1}^{\mathrm{pre}} \mid
 \mathbf{s}_k^{\mathrm{pre}}, \mathbf{a}_k)$ (Section IV-C). -/
@@ -265,20 +262,19 @@ noncomputable def wncsMdpKernel (net : WncsNetwork) (s : WncsMdpState net)
 
 lemma wncsMdpKernel_def (net : WncsNetwork) (s : WncsMdpState net)
     (a : SchedAction net.N net.M) :
-    wncsMdpKernel net s a = pmfPiFin fun i ↦ wncsMdpPlantKernel net a i (s i) := by
-  unfold wncsMdpKernel; rfl
+    wncsMdpKernel net s a = pmfPiFin fun i ↦ wncsMdpPlantKernel net a i (s i) := by rfl
 
 @[simp, grind =]
 lemma wncsMdpKernel_apply (net : WncsNetwork) (s : WncsMdpState net)
     (a : SchedAction net.N net.M) (s' : WncsMdpState net) :
     wncsMdpKernel net s a s' = ∏ i : Fin net.N, wncsMdpPlantKernel net a i (s i) (s' i) := by
-  rw [wncsMdpKernel_def, pmfPiFin_apply]
+  rw [wncsMdpKernel_def net s a, pmfPiFin_apply]
 
 lemma wncsMdpKernel_toReal (net : WncsNetwork) (s : WncsMdpState net)
     (a : SchedAction net.N net.M) (s' : WncsMdpState net) :
     (wncsMdpKernel net s a s').toReal =
       ∏ i : Fin net.N, (wncsMdpPlantKernel net a i (s i) (s' i)).toReal := by
-  rw [wncsMdpKernel_apply, ENNReal.toReal_prod]
+  rw [wncsMdpKernel_apply net s a s', ENNReal.toReal_prod]
 
 /-- Per-plant expected stage cost $c_i(\mathbf{s}_i, \mathbf{a}) = J^x_i(\mathbf{s}_i) +
 \mathbb{E}[J^u_i(\mathbf{s}_i^{\mathrm{pre}}, \gamma_i) \mid \mathbf{a}]$ (Eq. (24)). -/
@@ -289,8 +285,8 @@ noncomputable def wncsMdpPlantCost (P : LinearPlant) (Sx : Matrix (Fin P.n) (Fin
 lemma wncsMdpPlantCost_def (P : LinearPlant) (Sx : Matrix (Fin P.n) (Fin P.n) ℝ)
     (Su : Matrix (Fin P.m) (Fin P.m) ℝ) (pγ : PMF Bool) (s : ExtendedAoiState P.v) :
     wncsMdpPlantCost P Sx Su pγ s =
-      stateCost P Sx s.toAoiState + ∑ γ : Bool, (pγ γ).toReal * repairedCtrlCost P Su s γ := by
-  unfold wncsMdpPlantCost; rfl
+      stateCost P Sx s.toAoiState + ∑ γ : Bool, (pγ γ).toReal * repairedCtrlCost P Su s γ :=
+  by rfl
 
 /-- Total expected per-step MDP cost $c(\mathbf{s}^{\mathrm{pre}}, \mathbf{a}) =
 \sum_{i=1}^N c_i(\mathbf{s}_i^{\mathrm{pre}}, \mathbf{a})$ (Eq. (24)). -/
@@ -305,8 +301,7 @@ lemma wncsMdpCost_def (net : WncsNetwork)
     (Su : ∀ i : Fin net.N, Matrix (Fin (net.plants i).m) (Fin (net.plants i).m) ℝ)
     (s : WncsMdpState net) (a : SchedAction net.N net.M) :
     wncsMdpCost net Sx Su s a = ∑ i : Fin net.N,
-      wncsMdpPlantCost (net.plants i) (Sx i) (Su i) (plantGammaPMF net a i) (s i) := by
-  unfold wncsMdpCost; rfl
+      wncsMdpPlantCost (net.plants i) (Sx i) (Su i) (plantGammaPMF net a i) (s i) := by rfl
 
 @[simp, grind =]
 lemma wncsMdpCost_apply (net : WncsNetwork)
@@ -316,7 +311,7 @@ lemma wncsMdpCost_apply (net : WncsNetwork)
     wncsMdpCost net Sx Su s a = ∑ i : Fin net.N, (stateCost (net.plants i) (Sx i) (s i).toAoiState +
       ∑ γ : Bool, (plantGammaPMF net a i γ).toReal *
         repairedCtrlCost (net.plants i) (Su i) (s i) γ) := by
-  rw [wncsMdpCost_def]
+  rw [wncsMdpCost_def net Sx Su s a]
   exact Finset.sum_congr rfl fun i _ ↦ wncsMdpPlantCost_def _ _ _ _ _
 
 lemma preExtStateStep_coord_bounds {v M : ℕ} {s : ExtendedAoiState v}
@@ -526,8 +521,7 @@ noncomputable def truncMdpKernel (net : WncsNetwork) (L : ℕ) (hL : 1 ≤ L)
 lemma truncMdpKernel_def (net : WncsNetwork) (L : ℕ) (hL : 1 ≤ L)
     (s : TruncatedMdpState net L) (a : SchedAction net.N net.M) :
     truncMdpKernel net L hL s a =
-      (wncsMdpKernel net (fun i ↦ (s i).1) a).map (clampTruncatedMdpState net L hL) := by
-  unfold truncMdpKernel; rfl
+      (wncsMdpKernel net (fun i ↦ (s i).1) a).map (clampTruncatedMdpState net L hL) := by rfl
 
 /-- Per-step cost of the truncated finite MDP on `TruncatedMdpState net L`. -/
 noncomputable def truncMdpCost (net : WncsNetwork)
@@ -540,8 +534,7 @@ lemma truncMdpCost_def (net : WncsNetwork)
     (Sx : ∀ i : Fin net.N, Matrix (Fin (net.plants i).n) (Fin (net.plants i).n) ℝ)
     (Su : ∀ i : Fin net.N, Matrix (Fin (net.plants i).m) (Fin (net.plants i).m) ℝ)
     (L : ℕ) (s : TruncatedMdpState net L) (a : SchedAction net.N net.M) :
-    truncMdpCost net Sx Su L s a = wncsMdpCost net Sx Su (fun i ↦ (s i).1) a := by
-  unfold truncMdpCost; rfl
+    truncMdpCost net Sx Su L s a = wncsMdpCost net Sx Su (fun i ↦ (s i).1) a := by rfl
 
 /-- Uniform stage-cost bound for the truncated finite MDP whenever `1 ≤ L`. -/
 theorem exists_abs_truncMdpCost_le (net : WncsNetwork)

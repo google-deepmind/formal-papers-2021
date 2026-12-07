@@ -38,7 +38,7 @@ import TauCeti.Geometry.Euclidean.Volume.Measure
 
 Formalizes a concrete 4-node, 2-subdomain Voronoi partition of the unit square `(0, 1)^2` and
 establishes the exact spectral/coercivity behavior of the assembled FPM global diffusion matrix
-`K` under homogeneous Neumann boundary conditions (`main.tex` line 276, `arXiv:2111.06975v1`)
+`K` under homogeneous Neumann boundary conditions (`main.tex` line 276, `arXiv:2111.06975v2`)
 under standard Lean axioms.
 
 ## Main declarations
@@ -69,7 +69,7 @@ under standard Lean axioms.
 
 ## Formalization Notes
 
-In Section 2.4 (`main.tex`, line 276, `arXiv:2111.06975v1`), the
+In Section 2.4 (`main.tex`, line 276, `arXiv:2111.06975v2`), the
 paper states without qualification that the assembled global diffusion matrix `K` is symmetric,
 sparse, and positive definite. Under the homogeneous Neumann boundary conditions of Equations
 `eq:monodomain` and `eq:monodomain_decoupled` (`Γ_D = ∅`), constant nodal vectors `1` satisfy

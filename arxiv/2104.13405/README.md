@@ -1,5 +1,7 @@
 # Relativistic BGK Model for Massless Particles in the FLRW Spacetime (`arXiv:2104.13405v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Authors**: Byung-Hoon Hwang, Ho Lee, and Seok-Bae Yun
 - **Title**: *Relativistic BGK model for massless particles in the FLRW spacetime*
 - **Publication**: *Kinetic and Related Models* (2021), DOI `10.3934/krm.2021031`

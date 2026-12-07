@@ -1,5 +1,7 @@
 # Generalized-Hukuhara Subgradient and its Application in Optimization Problem with Interval-Valued Functions (`arXiv:2104.07497v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record mathematical statement discrepancies identified while formalizing Amit Kumar Debnath, Debdas Ghosh, Radko Mesiar, and Ram Surat Chauhan, *"Generalized-Hukuhara Subgradient and its Application in Optimization Problem with Interval-valued Functions"*, `arXiv:2104.07497v1` (`IOP_Subgradient.tex`, submitted 2021-04-15; https://arxiv.org/abs/2104.07497). Each item cites the compiled `.tex` location and section-numbered environment in `arXiv:2104.07497v1`, summarizes the mathematical issue, and lists both a compiling Lean 4 counterexample on canonical carriers satisfying the paper's standing assumptions and the amended statement(s) proved in `namespace Papers.arxiv_2104_07497` under standard Lean axioms.

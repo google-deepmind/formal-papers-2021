@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Samvel Kh. Darbinyan, Gregory Z. Gutin, "On
-   d-panconnected tournaments with large semidegrees", arXiv:2112.08807 (v2),
+   d-panconnected tournaments with large semidegrees", arXiv:2112.08807 (v1),
    https://arxiv.org/abs/2112.08807, DOI: https://doi.org/10.1016/j.disc.2022.112931. Original
    paper copyright (c) 2022 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -19,7 +19,7 @@ public import Papers.arxiv_2112_08807.PathSurgeryLemmas
 This module establishes the small-order tournament base cases (`p ≤ 5`, `p = 7`, `p = 8`), the
 universal arc `4`-cycle property of the exceptional family $\mathcal{G} - S$, and the `p = 5`
 counterexamples refuting the semidegree reformulation in Remark 2 when the order hypothesis is
-omitted (`arXiv:2112.08807v2`, `main.tex`, Section 1, L77–161) under
+omitted (`arXiv:2112.08807v1`, `main.tex`, Section 1, L77–161) under
 standard Lean axioms:
 
 1. **Regular tournaments of order at most `5`** (`hasDirectedCycleOfArc_three`,

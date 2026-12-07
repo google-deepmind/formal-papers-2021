@@ -1,10 +1,12 @@
 # Optimizing Age-of-Information in Adversarial Environments with Channel State Information
 
-Lean 4 formalization of **arXiv:2109.12353v1** (*Optimizing Age-of-Information in Adversarial Environments with Channel State Information*) by Avijit Mandal, Rajarshi Bhattacharjee, and Abhishek Sinha. All formalizable mathematical definitions, lemmas, propositions, deterministic constructions, and Appendix counterexamples are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of **arXiv:2109.12353v2** (*Optimizing Age-of-Information in Adversarial Environments with Channel State Information*) by Avijit Mandal, Rajarshi Bhattacharjee, and Abhishek Sinha. All formalizable mathematical definitions, lemmas, propositions, deterministic constructions, and Appendix counterexamples are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-Formalization of `arXiv:2109.12353v1` (*Optimizing Age-of-Information in Adversarial Environments with Channel State Information* by Avijit Mandal, Rajarshi Bhattacharjee, and Abhishek Sinha) identified two intermediate proof-step discrepancies in the Appendix (`comsnets.tex`), while confirming that the headline $N = 3$ bound (**Proposition 2**, $\eta^{\textsf{MA-CSIT}} \le \frac{8}{3}$) holds unconditionally under an alternative potential-function proof.
+Formalization of `arXiv:2109.12353v2` (*Optimizing Age-of-Information in Adversarial Environments with Channel State Information* by Avijit Mandal, Rajarshi Bhattacharjee, and Abhishek Sinha) identified two intermediate proof-step discrepancies in the Appendix (`comsnets.tex`), while confirming that the headline $N = 3$ bound (**Proposition 2**, $\eta^{\textsf{MA-CSIT}} \le \frac{8}{3}$) holds unconditionally under an alternative potential-function proof.
 
 1. **Appendix Case 2 equality $a_{i-1} = l_{J_{i-1}}^{i-1} = l_{i-1}$ (`comsnets.tex:574`)**:
    - *Compiled claim*: In Appendix Case 2 ($I_{i-2} + I_{i-1} > l_i > I_{i-1}$, bullet 2 at `comsnets.tex:572-575`), when both $u_{\max}^i$ and the $2^{\mathrm{nd}}$ Max-age user have $\textsf{Good}$ channels at the start of interval $i - 1$ and `OPT` serves $u_{\max}^i$ instead of the $2^{\mathrm{nd}}$ Max-age user, the text states that `OPT` can serve $u_{\max}^{i-1}$ at most once after it was served by `MA-CSIT`, and deduces $a_{i-1} = l_{J_{i-1}}^{i-1} = l_{i-1}$ (alongside shifted sub-interval indices in `comsnets.tex:578-580`, and treating interval $i - 1$ as having no internal sub-intervals while writing an $a_i b_i$ split in `comsnets.tex:600-607`).
@@ -22,7 +24,7 @@ Formalization of `arXiv:2109.12353v1` (*Optimizing Age-of-Information in Adversa
 - **Title**: *Optimizing Age-of-Information in Adversarial Environments with Channel State Information*
 - **Author(s)**: Avijit Mandal, Rajarshi Bhattacharjee, Abhishek Sinha
 - **Copyright**: Copyright © 2021 Avijit Mandal, Rajarshi Bhattacharjee, Abhishek Sinha (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.12353 (`arXiv:2109.12353v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2109.12353 (`arXiv:2109.12353v2`); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and Formalization Notes are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -53,7 +55,7 @@ Formalization of `arXiv:2109.12353v1` (*Optimizing Age-of-Information in Adversa
 
 ## Scope & Formalization Notes
 
-- All mathematical definitions, lemmas, propositions, and deterministic periodic channel constructions from Sections II, III, IV, and the Appendix of `arXiv:2109.12353v1` are formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+- All mathematical definitions, lemmas, propositions, and deterministic periodic channel constructions from Sections II, III, IV, and the Appendix of `arXiv:2109.12353v2` are formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 - **Appendix Formalization Notes & Potential Repair**: As documented in `## Formalization Notes`, two intermediate assertions in the Appendix (`comsnets.tex:574` in Case 2 and `comsnets.tex:628` in Case 3) fail on concrete `IsMACSITSchedule` / `IsOfflineOptimal` trajectories (`errata_appendix_case2_a_ne_l` and `errata_appendix_case3_counterexample`). Proposition 2 ($\eta^{\textsf{MA-CSIT}} \le \frac{8}{3}$) holds unconditionally and is proved via an alternative quadratic potential function $\Psi_i = \frac{3}{2} d_1(i)^2 + \frac{5}{2} r_i^2$.
 - **Minor Typographical Notes in Source**: Equation (1) (`comsnets.tex:95`) prints the inner user sum upper limit as $T$ instead of $N$, and Definition 4 (`comsnets.tex:308`) refers to "the beginning of the $(j+1)^{\text{th}}$ sub-interval" where Eqs. (17) and (19)–(24) measure $l_j^i$ up to the start of the $j^{\text{th}}$ sub-interval; the formalization follows the intended $N$-user sum and $j^{\text{th}}$ sub-interval definitions throughout.
 - **Empirical Plots**: Section V (`comsnets.tex:514-548`, Figs. 7–10) presents Monte Carlo i.i.d. Bernoulli simulation plots comparing `MA-CSIT` against `MA` without CSIT; these are numerical experiments rather than mathematical theorem claims.

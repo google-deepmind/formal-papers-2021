@@ -33,11 +33,14 @@ proves predictability, smoothness, uniform-in-`(N, q₀)` derivative bounds of o
 * `Papers.«arxiv-2106.00953».norm_iteratedFDeriv_bridgeShift_le`
 * `Papers.«arxiv-2106.00953».norm_iteratedFDeriv_bridgeAction_bound`
 
-## Source correspondence & errata
+## Source correspondence
 
 * Supporting linear-bridge Bismut–Elworthy–Li derivative machinery for Section 4.3
   (`thm:disc-to-cont`) of `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`).
-* Errata: None.
+
+## Formalization notes
+
+None.
 -/
 
 public section
@@ -92,7 +95,13 @@ def bridgeShift (v : VelocityField 2) (σ : ℝ) (N : ℕ) (q₀ q : STVec)
 lemma bridgeShift_self (v : VelocityField 2) (σ : ℝ) (N : ℕ) (q₀ : STVec)
     (k : Fin N) (ξ : Fin N → Fin 2 → ℝ) :
     bridgeShift v σ N q₀ q₀ k ξ = 0 := by
-  simp [bridgeShift]
+  have h0 : driftStep2D v (1 / (N : ℝ)) (q₀.1 + (k.1 : ℝ) * (1 / (N : ℝ)))
+      (bridgeRefPath v σ N q₀ k.1 ξ) -
+      driftStep2D v (1 / (N : ℝ)) (q₀.1 + (k.1 : ℝ) * (1 / (N : ℝ)))
+        (bridgeRefPath v σ N q₀ k.1 ξ) = 0 := sub_self _
+  have hx : q₀.2 - q₀.2 = 0 := sub_self _
+  dsimp only [bridgeShift]
+  rw [hx, smul_zero, add_zero, h0, sub_zero, smul_zero]
 
 lemma isPredictableFin_bridgeShift (v : VelocityField 2) (σ : ℝ) (N : ℕ)
     (q₀ q : STVec) :

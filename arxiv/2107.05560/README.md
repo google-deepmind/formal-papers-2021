@@ -1,13 +1,15 @@
 # Geometric Pumping and Dephasing at Topological Phase Transition (`arXiv:2107.05560`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, derivations, propositions, and theorems of
 B. Q. Song, J. D. H. Smith, L. Luo, and J. Wang, *"Geometric pumping and dephasing at topological
-phase transition"* (`arXiv:2107.05560v1`, *Phys. Rev. B* **105**, 035101 (2022)).
+phase transition"* (`arXiv:2107.05560v3`, *Phys. Rev. B* **105**, 035101 (2022)).
 
 ## Formalization Notes
 
 Source: B. Q. Song, J. D. H. Smith, L. Luo, and J. Wang, *"Geometric pumping and dephasing at
-topological phase transition"*, `arXiv:2107.05560v1` (`arXiv:2107.05560`, *Phys. Rev. B* **105**,
+topological phase transition"*, `arXiv:2107.05560v3` (`arXiv:2107.05560`, *Phys. Rev. B* **105**,
 035101 (2022), compiled from `Ad_Pump_8.tex`).
 
 All core numbered theorems of the paper (Theorems 1.1, 1.2, 2.1, and 2.2) hold as stated under
@@ -156,7 +158,7 @@ counterexamples on the paper's parameter domains, and paired with exact amended 
 - **Title**: *Geometric pumping and dephasing at topological phase transition*
 - **Author(s)**: B. Q. Song, J. D. H. Smith, L. Luo, J. Wang
 - **Copyright**: Copyright © 2021 B. Q. Song, J. D. H. Smith, L. Luo, J. Wang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.05560 (`arXiv:2107.05560v1`, `arXiv:2107.05560`); DOI: https://doi.org/10.1103/PhysRevB.105.035101; Phys. Rev. B 105, 035101 (2022)
+- **Source**: https://arxiv.org/abs/2107.05560 (`arXiv:2107.05560v3`, `arXiv:2107.05560`); DOI: https://doi.org/10.1103/PhysRevB.105.035101; Phys. Rev. B 105, 035101 (2022)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

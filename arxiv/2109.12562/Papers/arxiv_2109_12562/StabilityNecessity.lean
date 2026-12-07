@@ -437,7 +437,7 @@ def necShockFun {net : WncsNetwork} {Ω : Type*} [MeasurableSpace Ω] {P : Measu
 /-- Evaluation of `necShockFun` on process noise index. -/
 @[simp] lemma necShockFun_w {net : WncsNetwork} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     (R : WncsRealization net Ω P) (i : Fin net.N) (k : ℕ) :
-    necShockFun R (Sum.inr (Sum.inl (i, k))) = R.w i k := by unfold necShockFun; rfl
+    necShockFun R (Sum.inr (Sum.inl (i, k))) = R.w i k := by rfl
 
 lemma aemeasurable_necShockFun {net : WncsNetwork} {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} (R : WncsRealization net Ω P) (idx : WncsShockIdx net.N net.M) :
@@ -457,7 +457,7 @@ def shockRestr {net : WncsNetwork} {Ω : Type*} [MeasurableSpace Ω] {P : Measur
 /-- Evaluation of `shockRestr` at an index in `S`. -/
 @[simp] lemma shockRestr_apply {net : WncsNetwork} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     (R : WncsRealization net Ω P) (S : Finset (WncsShockIdx net.N net.M)) (ω : Ω) (idx : S) :
-    shockRestr R S ω idx = necShockFun R idx.1 ω := by unfold shockRestr; rfl
+    shockRestr R S ω idx = necShockFun R idx.1 ω := by rfl
 
 lemma aemeasurable_shockRestr {net : WncsNetwork} {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} (R : WncsRealization net Ω P) (S : Finset (WncsShockIdx net.N net.M)) :
@@ -591,7 +591,7 @@ lemma simRun_zero (net : WncsNetwork) (π : CausalPolicy net)
     (chS chC : ℕ → Fin net.M → Fin net.N → Bool) :
     simRun net π xhat0 buf0 init w v chS chC 0 =
       ⟨fun i ↦ (init i).1, fun i ↦ (init i).1 - (init i).2,
-        xhat0, buf0, fun _ _ ↦ (false, false, 0)⟩ := by unfold simRun; rfl
+        xhat0, buf0, fun _ _ ↦ (false, false, 0)⟩ := by rfl
 
 @[simp]
 lemma simRun_succ (net : WncsNetwork) (π : CausalPolicy net)
@@ -603,7 +603,7 @@ lemma simRun_succ (net : WncsNetwork) (π : CausalPolicy net)
     (chS chC : ℕ → Fin net.M → Fin net.N → Bool) (k : ℕ) :
     simRun net π xhat0 buf0 init w v chS chC (k + 1) =
       simStep net π k (simRun net π xhat0 buf0 init w v chS chC k)
-        (chS k) (chC k) (w k) (v k) := by conv_lhs => unfold simRun
+        (chS k) (chC k) (w k) (v k) := by rfl
 
 lemma simRun_congr (net : WncsNetwork) (π : CausalPolicy net)
     (xhat0 : (i : Fin net.N) → Fin (net.plants i).n → ℝ)

@@ -34,7 +34,8 @@ under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
   and $\|A\| < 1/2$.
 - **Theorem 3** (`caristi_fixedPoint_of_monotone_tendsto`): Dur-e-Shehwar et al. (2016)
   Caristi fixed point theorem $d(x, Tx) \preceq \phi(x) - \phi(Tx)$ under norm convergence of
-  bounded antitone sequences in $\mathbb{A}_+$ and continuity of $\phi : X \to \mathbb{A}_+$.
+  bounded antitone sequences in $\mathbb{A}_+$ and sequential order-lower-semicontinuity of
+  $\phi : X \to \mathbb{A}_+$.
 - **Theorem 4** (`ciric_quasiContraction_unique_fixedPoint`): Kadelburg–Radenović (2016)
   Ćirić quasi-contraction principle
   $d(Tx, Ty) \preceq A^* u(x, y) A$ with $\|A\| < 1$ and
@@ -284,9 +285,11 @@ theorem chatterjea_contraction_unique_fixedPoint
 
 /-- **Theorem 3** (Dur-e-Shehwar et al., 2016): Let $(X, \mathbb{A}, d)$ be a complete
 $C^*$-algebra valued metric space, suppose every antitone sequence in $\mathbb{A}_+$ converges
-in norm, and let $\phi : X \to \mathbb{A}_+$ be continuous with respect to the induced metric
-topology. If $T : X \to X$ satisfies Caristi's condition $d(x, Tx) \preceq \phi(x) - \phi(Tx)$
-for all $x \in X$, then $T$ has at least one fixed point in $X$. -/
+in norm, and let $\phi : X \to \mathbb{A}_+$ be sequentially order-lower-semicontinuous with
+respect to the induced metric topology (whenever $u_n \to x$ in $X$ and $\phi(u_n) \to l$ in norm,
+$\phi(x) \preceq l$). If $T : X \to X$ satisfies Caristi's condition
+$d(x, Tx) \preceq \phi(x) - \phi(Tx)$ for all $x \in X$, then $T$ has at least one fixed point
+in $X$. -/
 theorem caristi_fixedPoint_of_monotone_tendsto
     (d : CStarMetric.CStarValuedMetricSpace X A)
     [Nonempty X]
@@ -294,7 +297,10 @@ theorem caristi_fixedPoint_of_monotone_tendsto
     (hmon : ∀ u : ℕ → A, Antitone u → (∀ n, 0 ≤ u n) →
       ∃ l : A, Filter.Tendsto u Filter.atTop (nhds l))
     (φ : X → A) (hφ_nonneg : ∀ x : X, 0 ≤ φ x)
-    (hφ_cont : @Continuous X A d.inducedMetricSpace.toUniformSpace.toTopologicalSpace _ φ)
+    (hφ_lsc : ∀ (u : ℕ → X) (x : X) (l : A),
+      @Filter.Tendsto ℕ X u Filter.atTop
+        (@nhds X d.inducedMetricSpace.toUniformSpace.toTopologicalSpace x) →
+      Filter.Tendsto (fun n ↦ φ (u n)) Filter.atTop (nhds l) → φ x ≤ l)
     (T : X → X) (hcaristi : ∀ x : X, d.dist x (T x) ≤ φ x - φ (T x)) :
     ∃ x : X, T x = x := by
   classical
@@ -422,6 +428,9 @@ theorem caristi_fixedPoint_of_monotone_tendsto
       refine ⟨xstar, fun x hxC ↦ ?_⟩
       by_cases hex : ∃ n : ℕ, leq x (w n)
       · obtain ⟨n, hxn⟩ := hex
+        have hw_anti : Antitone (fun m ↦ φ (w m)) :=
+          antitone_nat_of_succ_le fun m ↦ hφ_anti (hw_step m)
+        obtain ⟨l, hl⟩ := hmon (fun m ↦ φ (w m)) hw_anti (fun m ↦ hφ_nonneg (w m))
         have htend_d : Filter.Tendsto (fun m ↦ d.dist x (w m))
             Filter.atTop (nhds (d.dist x xstar)) := by
           rw [tendsto_iff_norm_sub_tendsto_zero]
@@ -430,10 +439,12 @@ theorem caristi_fixedPoint_of_monotone_tendsto
           exact squeeze_zero (fun _ ↦ norm_nonneg _)
             (fun m ↦ d.norm_dist_sub_dist_le x (w m) xstar) hlim0
         have htend_φ : Filter.Tendsto (fun m ↦ φ x - φ (w m))
-            Filter.atTop (nhds (φ x - φ xstar)) :=
-          tendsto_const_nhds.sub ((hφ_cont.tendsto xstar).comp hxstar)
-        exact le_of_tendsto_of_tendsto htend_d htend_φ
-          (Filter.eventually_atTop.mpr ⟨n, fun m hnm ↦ hleq_trans hxn (hw_mono hnm)⟩)
+            Filter.atTop (nhds (φ x - l)) :=
+          tendsto_const_nhds.sub hl
+        have hle_l : d.dist x xstar ≤ φ x - l :=
+          le_of_tendsto_of_tendsto htend_d htend_φ
+            (Filter.eventually_atTop.mpr ⟨n, fun m hnm ↦ hleq_trans hxn (hw_mono hnm)⟩)
+        exact hle_l.trans (sub_le_sub_left (hφ_lsc w xstar l hxstar hl) (φ x))
       · push Not at hex
         have hx_lim : Filter.Tendsto w Filter.atTop (nhds x) := by
           rw [Metric.tendsto_atTop]

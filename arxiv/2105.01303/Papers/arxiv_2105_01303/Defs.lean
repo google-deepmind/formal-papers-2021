@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yue Guo, Felix Dietrich, Tom Bertalan,
    Danimir T. Doncevic, Manuel Dahmen, Ioannis G. Kevrekidis, Qianxiao Li, "Personalized
-   Algorithm Generation: A Case Study in Learning ODE Integrators", arXiv:2105.01303 (v1),
+   Algorithm Generation: A Case Study in Learning ODE Integrators", arXiv:2105.01303 (v3),
    https://arxiv.org/abs/2105.01303, DOI: https://doi.org/10.1137/21M1418629. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -15,7 +15,7 @@ public import PaperLib.Analysis.GibbsMeasuresAs.LogSumExp
 public import Papers.arxiv_2105_01303.Formulation
 
 /-!
-# RK-NN Parameter Space, Softmax Simplex, and Butcher Tableau Realization (`arXiv:2105.01303v1`)
+# RK-NN Parameter Space, Softmax Simplex, and Butcher Tableau Realization (`arXiv:2105.01303v3`)
 
 Formalization under standard Lean axioms of the Runge–Kutta neural network (`RKNNWeights`)
 parameter space, dimension $m(m+1)/2$, softmax readout simplex, linear submodel/readout layers, and
@@ -23,7 +23,7 @@ induced explicit Butcher tableau from Section 3.1 (*NN Architectures Parameteriz
 Integrators*, Figure 1) of *Personalized Algorithm Generation: A Case Study in Learning ODE
 Integrators* by Yue Guo, Felix Dietrich, Tom Bertalan, Danimir T. Doncevic, Manuel Dahmen,
 Ioannis G. Kevrekidis, and Qianxiao Li (`method.tex`,
-`arXiv:2105.01303v1`).
+`arXiv:2105.01303v3`).
 
 ## Main declarations
 

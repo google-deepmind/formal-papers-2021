@@ -21,6 +21,7 @@ public import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.Analysis.Analytic.Binomial
 import Mathlib.Analysis.Calculus.SmoothSeries
 import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.PSeries
 
 /-!
@@ -62,7 +63,7 @@ symbol $G(z)$ consistency, order-$p$ equivalence, and error-coefficient expansio
   $\frac{(\alpha/d)(\alpha/d - 1)}{2} b_{p+d}^2$ unless $\alpha = d$ or $b_{p+d} = 0$.
 -/
 
-@[expose] public section
+public section
 
 open Filter NumericalAnalysis Polynomial Set
 open scoped Asymptotics ENNReal NNReal Topology
@@ -418,6 +419,61 @@ section RootStabilityR
 variable {M_R : ℕ} (γ : ℝ) {R : Polynomial ℝ} (hR0 : 0 < R.eval 0)
   (hR_disk : ∀ z : ℂ, ‖z‖ ≤ 1 → (R.map (algebraMap ℝ ℂ)).eval z ≠ 0)
 
+private lemma millerWeight_prod_series_rep {M_R : ℕ} (γ : ℝ) {R : Polynomial ℝ}
+    (hR0 : R.eval 0 ≠ 0) (hMR : R.natDegree + 1 ≤ M_R) :
+    let R_C : Polynomial ℂ := R.map (algebraMap ℝ ℂ)
+    let f_ser : ℂ → PowerSeries ℂ := fun ζ ↦
+      PowerSeries.mk fun m ↦ algebraMap ℝ ℂ (grunwaldCoeff γ m) * (ζ⁻¹) ^ m
+    let W_R : PowerSeries ℂ :=
+      PowerSeries.C ((R.eval 0 ^ γ : ℝ) : ℂ) * (R_C.roots.map f_ser).prod
+    ∀ l : ℕ, PowerSeries.coeff l W_R =
+      ((millerWeight (fun k ↦ R.coeff k) M_R γ ((R.eval 0) ^ γ) l : ℝ) : ℂ) := by
+  intro R_C f_ser W_R l
+  let r0 : ℝ := R.eval 0
+  have hRC0 : R_C.eval 0 ≠ 0 := by
+    rw [show R_C.eval 0 = (r0 : ℂ) by simpa [R_C, r0] using R.eval_map_apply (algebraMap ℝ ℂ) 0]
+    exact Complex.ofReal_ne_zero.mpr hR0
+  have hRC_split : R_C = Polynomial.C (r0 : ℂ) *
+      (R_C.roots.map fun ζ : ℂ ↦ 1 - Polynomial.C ζ⁻¹ * Polynomial.X).prod := by
+    have hfac : (R_C.roots.map fun ζ : ℂ ↦ Polynomial.X - Polynomial.C ζ) =
+        (R_C.roots.map fun ζ : ℂ ↦ Polynomial.C (-ζ) * (1 - Polynomial.C ζ⁻¹ * Polynomial.X)) :=
+      Multiset.map_congr rfl fun ζ hζ ↦ by
+        have hζ0 : ζ ≠ 0 := fun h0 ↦ by subst h0; exact hRC0 (Polynomial.isRoot_of_mem_roots hζ)
+        rw [mul_sub, mul_one, ← mul_assoc, ← Polynomial.C_mul, neg_mul, mul_inv_cancel₀ hζ0,
+          Polynomial.C_neg, Polynomial.C_neg, Polynomial.C_1]; ring
+    have hm := Multiset.map_map Polynomial.C (fun ζ : ℂ ↦ -ζ) R_C.roots
+    dsimp only [Function.comp_def] at hm
+    have hRC_c : R_C = Polynomial.C (R_C.leadingCoeff * (R_C.roots.map fun ζ : ℂ ↦ -ζ).prod) *
+        (R_C.roots.map fun ζ : ℂ ↦ 1 - Polynomial.C ζ⁻¹ * Polynomial.X).prod := by
+      conv_lhs => rw [(IsAlgClosed.splits R_C).eq_prod_roots, hfac, Multiset.prod_map_mul]
+      rw [← hm, ← map_multiset_prod Polynomial.C, ← mul_assoc, ← Polynomial.C_mul]
+    have hev := congr_arg (Polynomial.eval (0 : ℂ)) hRC_c
+    rw [show R_C.eval (0 : ℂ) = (r0 : ℂ) by
+      simpa [R_C, r0] using R.eval_map_apply (algebraMap ℝ ℂ) 0] at hev
+    simp only [eval_mul, eval_C, Polynomial.eval_multiset_prod, Multiset.map_map,
+      Function.comp_def, eval_sub, eval_one, eval_X, mul_zero, sub_zero, Multiset.map_const',
+      Multiset.prod_replicate, one_pow, mul_one] at hev
+    rwa [← hev] at hRC_c
+  have hS_coe : ((R_C : Polynomial ℂ) : PowerSeries ℂ) = PowerSeries.C (r0 : ℂ) *
+      (R_C.roots.map fun ζ : ℂ ↦ (1 : PowerSeries ℂ) - PowerSeries.C ζ⁻¹ * PowerSeries.X).prod := by
+    rw [← Polynomial.coeToPowerSeries.ringHom_apply]; conv_lhs => rw [hRC_split]
+    simp only [map_mul, map_multiset_prod, Multiset.map_map, Function.comp_def, map_sub, map_one,
+      Polynomial.coeToPowerSeries.ringHom_apply, Polynomial.coe_C, Polynomial.coe_X]
+  have hW_ode : (R_C : PowerSeries ℂ) * PowerSeries.derivative W_R =
+      (γ : ℂ) • ((Polynomial.derivative R_C : Polynomial ℂ) : PowerSeries ℂ) * W_R := by
+    rw [← PowerSeries.derivative_coe, hS_coe]
+    exact ode_mul (by simp [PowerSeries.derivative_C])
+      (ode_multiset_prod (γ : ℂ) _ _ R_C.roots fun ζ _ ↦ ode_linearFactor γ ζ⁻¹)
+  have hW_const : PowerSeries.constantCoeff W_R = ((r0 ^ γ : ℝ) : ℂ) := by
+    have hfc (ζ : ℂ) : PowerSeries.constantCoeff (f_ser ζ) = 1 := by
+      rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply]; simp [f_ser]
+    simp [W_R, map_multiset_prod, hfc, r0]
+  rw [(ode_iff_of_natDegree_lt ((Nat.add_le_add_right Polynomial.natDegree_map_le 1).trans hMR)
+    (by rw [R.coeff_map, coeff_zero_eq_eval_zero]; exact Complex.ofReal_ne_zero.mpr hR0)
+    (γ : ℂ) ((r0 ^ γ : ℝ) : ℂ) W_R).mp ⟨hW_const, hW_ode⟩ l]
+  simpa only [R_C, Polynomial.coeff_map, Complex.coe_algebraMap] using
+    (map_millerWeight (algebraMap ℝ ℂ) (fun k ↦ R.coeff k) M_R γ (r0 ^ γ) l).symm
+
 include hR0 hR_disk in
 /-- Geometric decay beyond the unit circle for the J. C. P. Miller coefficients of a root-stable
 real polynomial $R$ with $R(0) > 0$. -/
@@ -437,51 +493,9 @@ theorem exists_gt_one_summable_abs_millerWeight_mul_pow (hMR : R.natDegree + 1 �
     · rw [Finset.not_nonempty_iff_eq_empty] at hs
       exact ⟨2, by norm_num, fun ζ hζ ↦
         False.elim (Finset.notMem_empty ζ (hs ▸ Multiset.mem_toFinset.mpr hζ))⟩
-  have hRC_split : R_C = Polynomial.C (r0 : ℂ) *
-      (R_C.roots.map fun ζ : ℂ ↦ 1 - Polynomial.C ζ⁻¹ * Polynomial.X).prod := by
-    have hfac : (R_C.roots.map fun ζ : ℂ ↦ Polynomial.X - Polynomial.C ζ) =
-        (R_C.roots.map fun ζ : ℂ ↦ Polynomial.C (-ζ) * (1 - Polynomial.C ζ⁻¹ * Polynomial.X)) :=
-      Multiset.map_congr rfl fun ζ hζ ↦ by
-        have hζ0 : ζ ≠ 0 := fun h0 ↦ by have h1 := hroots_gt ζ hζ; simp [h0] at h1; linarith
-        rw [mul_sub, mul_one, ← mul_assoc, ← Polynomial.C_mul, neg_mul, mul_inv_cancel₀ hζ0,
-          Polynomial.C_neg, Polynomial.C_neg, Polynomial.C_1]; ring
-    have hm := Multiset.map_map Polynomial.C (fun ζ : ℂ ↦ -ζ) R_C.roots
-    dsimp only [Function.comp_def] at hm
-    have hRC_c : R_C = Polynomial.C (R_C.leadingCoeff * (R_C.roots.map fun ζ : ℂ ↦ -ζ).prod) *
-        (R_C.roots.map fun ζ : ℂ ↦ 1 - Polynomial.C ζ⁻¹ * Polynomial.X).prod := by
-      conv_lhs => rw [(IsAlgClosed.splits R_C).eq_prod_roots, hfac, Multiset.prod_map_mul]
-      rw [← hm, ← map_multiset_prod Polynomial.C, ← mul_assoc, ← Polynomial.C_mul]
-    have hev := congr_arg (Polynomial.eval (0 : ℂ)) hRC_c
-    rw [show R_C.eval (0 : ℂ) = (r0 : ℂ) by
-      simpa [R_C, r0] using R.eval_map_apply (algebraMap ℝ ℂ) 0] at hev
-    simp only [eval_mul, eval_C, Polynomial.eval_multiset_prod, Multiset.map_map,
-      Function.comp_def, eval_sub, eval_one, eval_X, mul_zero, sub_zero, Multiset.map_const',
-      Multiset.prod_replicate, one_pow, mul_one] at hev
-    rwa [← hev] at hRC_c
   let f_ser : ℂ → PowerSeries ℂ := fun ζ ↦
     PowerSeries.mk fun m ↦ algebraMap ℝ ℂ (grunwaldCoeff γ m) * (ζ⁻¹) ^ m
-  let W_R : PowerSeries ℂ := PowerSeries.C ((r0 ^ γ : ℝ) : ℂ) * (R_C.roots.map f_ser).prod
-  have hS_coe : ((R_C : Polynomial ℂ) : PowerSeries ℂ) = PowerSeries.C (r0 : ℂ) *
-      (R_C.roots.map fun ζ : ℂ ↦ (1 : PowerSeries ℂ) - PowerSeries.C ζ⁻¹ * PowerSeries.X).prod := by
-    rw [← Polynomial.coeToPowerSeries.ringHom_apply]; conv_lhs => rw [hRC_split]
-    simp only [map_mul, map_multiset_prod, Multiset.map_map, Function.comp_def, map_sub, map_one,
-      Polynomial.coeToPowerSeries.ringHom_apply, Polynomial.coe_C, Polynomial.coe_X]
-  have hW_ode : (R_C : PowerSeries ℂ) * PowerSeries.derivative W_R =
-      (γ : ℂ) • ((Polynomial.derivative R_C : Polynomial ℂ) : PowerSeries ℂ) * W_R := by
-    rw [← PowerSeries.derivative_coe, hS_coe]
-    exact ode_mul (by simp [PowerSeries.derivative_C])
-      (ode_multiset_prod (γ : ℂ) _ _ R_C.roots fun ζ _ ↦ ode_linearFactor γ ζ⁻¹)
-  have hW_const : PowerSeries.constantCoeff W_R = ((r0 ^ γ : ℝ) : ℂ) := by
-    have hfc (ζ : ℂ) : PowerSeries.constantCoeff (f_ser ζ) = 1 := by
-      rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply]; simp [f_ser]
-    simp [W_R, map_multiset_prod, hfc]
-  have hW_coeff (l : ℕ) : PowerSeries.coeff l W_R =
-      ((millerWeight (fun k ↦ R.coeff k) M_R γ (r0 ^ γ) l : ℝ) : ℂ) := by
-    rw [(ode_iff_of_natDegree_lt ((Nat.add_le_add_right Polynomial.natDegree_map_le 1).trans hMR)
-      (by rw [R.coeff_map, coeff_zero_eq_eval_zero]; exact Complex.ofReal_ne_zero.mpr hR0.ne')
-      (γ : ℂ) ((r0 ^ γ : ℝ) : ℂ) W_R).mp ⟨hW_const, hW_ode⟩ l]
-    simpa only [R_C, Polynomial.coeff_map, Complex.coe_algebraMap] using
-      (map_millerWeight (algebraMap ℝ ℂ) (fun k ↦ R.coeff k) M_R γ (r0 ^ γ) l).symm
+  have hW_coeff := millerWeight_prod_series_rep γ hR0.ne' hMR
   have hr0_nn : 0 ≤ r := by linarith
   have hc_sum : Summable fun l : ℕ ↦
       ‖PowerSeries.coeff l (PowerSeries.C ((r0 ^ γ : ℝ) : ℂ))‖ * r ^ l :=
@@ -517,9 +531,149 @@ theorem eval_pos_of_mem_Icc_of_map_eval_ne_zero {z : ℝ} (hz : z ∈ Set.Icc (0
   exact hR_disk (c : ℂ) hc_norm (by simpa [hc_zero] using R.eval_map_apply (algebraMap ℝ ℂ) c)
 
 end RootStabilityR
+section OpenDiskStability
+private lemma hasSum_multiset_prod_powerSeries {u : ℂ} {f_ser : ℂ → PowerSeries ℂ} {val : ℂ → ℂ} :
+    ∀ (s : Multiset ℂ),
+      (∀ ζ ∈ s, Summable fun n : ℕ ↦ ‖PowerSeries.coeff n (f_ser ζ) * u ^ n‖) →
+      (∀ ζ ∈ s, HasSum (fun n : ℕ ↦ PowerSeries.coeff n (f_ser ζ) * u ^ n) (val ζ)) →
+      (Summable fun n : ℕ ↦ ‖PowerSeries.coeff n (s.map f_ser).prod * u ^ n‖) ∧
+        HasSum (fun n : ℕ ↦ PowerSeries.coeff n (s.map f_ser).prod * u ^ n) (s.map val).prod := by
+  intro s
+  induction s using Multiset.induction_on with
+  | empty =>
+    intro _ _
+    simp only [Multiset.map_zero, Multiset.prod_zero]
+    refine ⟨summable_of_ne_finset_zero (s := {0}) fun n hn ↦ by
+        simp only [Finset.mem_singleton] at hn; simp [PowerSeries.coeff_one, hn],
+      (hasSum_ite_eq (0 : ℕ) (1 : ℂ)).congr_fun fun n ↦ by
+        by_cases hn : n = 0 <;> simp [PowerSeries.coeff_one, hn]⟩
+  | cons a s ih =>
+    intro hsum hval
+    obtain ⟨hs_norm, hs_val⟩ := ih (fun ζ hζ ↦ hsum ζ (Multiset.mem_cons_of_mem hζ))
+      (fun ζ hζ ↦ hval ζ (Multiset.mem_cons_of_mem hζ))
+    have ha_norm := hsum a (Multiset.mem_cons_self _ _)
+    have ha_val := hval a (Multiset.mem_cons_self _ _)
+    have hprod_eq (n : ℕ) : PowerSeries.coeff n ((a ::ₘ s).map f_ser).prod * u ^ n =
+        ∑ k ∈ Finset.range (n + 1), (PowerSeries.coeff k (f_ser a) * u ^ k) *
+          (PowerSeries.coeff (n - k) (s.map f_ser).prod * u ^ (n - k)) := by
+      rw [Multiset.map_cons, Multiset.prod_cons, PowerSeries.coeff_mul,
+        Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, Finset.sum_mul]
+      refine Finset.sum_congr rfl fun k hk ↦ ?_
+      rw [show u ^ n = u ^ k * u ^ (n - k) by
+        rw [← pow_add, Nat.add_sub_of_le (Finset.mem_range_succ_iff.mp hk)]]; ring
+    have hnorm_sum : Summable fun n : ℕ ↦
+        ‖PowerSeries.coeff n ((a ::ₘ s).map f_ser).prod * u ^ n‖ :=
+      Summable.of_nonneg_of_le (fun _ ↦ norm_nonneg _) (fun n ↦ by
+        rw [hprod_eq n]
+        exact (norm_sum_le _ _).trans (Finset.sum_le_sum fun k _ ↦ (norm_mul _ _).le))
+        (hasSum_sum_range_mul_of_summable_norm ha_norm.norm hs_norm.norm).summable
+    have hcauchy := hasSum_sum_range_mul_of_summable_norm ha_norm hs_norm
+    rw [ha_val.tsum_eq, hs_val.tsum_eq] at hcauchy
+    refine ⟨hnorm_sum, ?_⟩
+    have hsum_cons : HasSum
+        (fun n : ℕ ↦ PowerSeries.coeff n ((a ::ₘ s).map f_ser).prod * u ^ n)
+        (val a * (s.map val).prod) :=
+      hcauchy.congr_fun fun n ↦ hprod_eq n
+    simpa only [Multiset.map_cons, Multiset.prod_cons] using hsum_cons
 
+private lemma millerWeight_open_disk_core {M_R : ℕ} {γ : ℝ} (hγ : 0 < γ)
+    {R : Polynomial ℝ} (hR0 : 0 < R.eval 0)
+    (hR_disk : ∀ z : ℂ, ‖z‖ < 1 → (R.map (algebraMap ℝ ℂ)).eval z ≠ 0)
+    (hMR : R.natDegree + 1 ≤ M_R) :
+    (Summable fun l : ℕ ↦ |millerWeight (fun k ↦ R.coeff k) M_R γ ((R.eval 0) ^ γ) l|) ∧
+      (∀ u : ℂ, ‖u‖ < 1 →
+        HasSum (fun l : ℕ ↦
+            ((millerWeight (fun k ↦ R.coeff k) M_R γ ((R.eval 0) ^ γ) l : ℝ) : ℂ) * u ^ l)
+          (((R.eval 0 ^ γ : ℝ) : ℂ) *
+            ((R.map (algebraMap ℝ ℂ)).roots.map fun ζ : ℂ ↦ (1 - u * ζ⁻¹) ^ (γ : ℂ)).prod)) := by
+  let R_C : Polynomial ℂ := R.map (algebraMap ℝ ℂ); let r0 : ℝ := R.eval 0
+  have hroots_ge : ∀ ζ ∈ R_C.roots, 1 ≤ ‖ζ‖ := fun ζ hζ ↦ by
+    by_contra hlt; push Not at hlt; exact hR_disk ζ hlt (Polynomial.isRoot_of_mem_roots hζ)
+  let f_ser : ℂ → PowerSeries ℂ := fun ζ ↦
+    PowerSeries.mk fun m ↦ algebraMap ℝ ℂ (grunwaldCoeff γ m) * (ζ⁻¹) ^ m
+  let W_R : PowerSeries ℂ := PowerSeries.C ((r0 ^ γ : ℝ) : ℂ) * (R_C.roots.map f_ser).prod
+  have hW_coeff := millerWeight_prod_series_rep γ hR0.ne' hMR
+  have hc_sum : Summable fun l : ℕ ↦
+      ‖PowerSeries.coeff l (PowerSeries.C ((r0 ^ γ : ℝ) : ℂ))‖ * (1 : ℝ) ^ l :=
+    summable_of_ne_finset_zero (s := {0}) fun n hn ↦ by
+      simp [PowerSeries.coeff_C, Finset.mem_singleton.not.mp hn]
+  have hsum_abs : Summable fun l : ℕ ↦ |millerWeight (fun k ↦ R.coeff k) M_R γ (r0 ^ γ) l| := by
+    refine (summable_norm_coeff_mul_pow zero_le_one hc_sum
+      (summable_norm_coeff_multiset_prod f_ser R_C.roots zero_le_one fun ζ hζ ↦ ?_)).congr
+        fun l ↦ by rw [hW_coeff l, Complex.norm_real, Real.norm_eq_abs, one_pow, mul_one]
+    have hinv_le : ‖ζ⁻¹‖ ≤ 1 := by rw [norm_inv]; exact inv_le_one_of_one_le₀ (hroots_ge ζ hζ)
+    refine (summable_abs_grunwaldCoeff hγ).of_nonneg_of_le (fun _ ↦ by positivity) fun n ↦ ?_
+    simp only [f_ser, PowerSeries.coeff_mk, Complex.coe_algebraMap, norm_mul, norm_pow,
+      Complex.norm_real, Real.norm_eq_abs, one_pow, mul_one]
+    exact mul_le_of_le_one_right (abs_nonneg _) (pow_le_one₀ (norm_nonneg _) hinv_le)
+  refine ⟨hsum_abs, fun u hu ↦ ?_⟩
+  have hlt (ζ : ℂ) (hζ : ζ ∈ R_C.roots) : ‖u * ζ⁻¹‖ < 1 := by
+    rw [norm_mul, norm_inv]
+    exact (mul_le_of_le_one_right (norm_nonneg u)
+      (inv_le_one_of_one_le₀ (hroots_ge ζ hζ))).trans_lt hu
+  have hprod := hasSum_multiset_prod_powerSeries (u := u) (f_ser := f_ser)
+    (val := fun ζ ↦ (1 - u * ζ⁻¹) ^ (γ : ℂ)) R_C.roots
+    (fun ζ hζ ↦ (summable_norm_grunwaldCoeff_mul_pow γ (hlt ζ hζ)).congr fun n ↦ by
+      simp only [f_ser, PowerSeries.coeff_mk, Complex.coe_algebraMap]
+      rw [show (grunwaldCoeff γ n : ℂ) * ζ⁻¹ ^ n * u ^ n =
+        (grunwaldCoeff γ n : ℂ) * (u * ζ⁻¹) ^ n by rw [mul_pow]; ring])
+    (fun ζ hζ ↦ (hasSum_grunwaldCoeff γ (hlt ζ hζ)).congr_fun fun n ↦ by
+      simp only [f_ser, PowerSeries.coeff_mk, Complex.coe_algebraMap]; rw [mul_pow]; ring)
+  have hc_val : HasSum (fun n ↦ PowerSeries.coeff n (PowerSeries.C ((r0 ^ γ : ℝ) : ℂ)) * u ^ n)
+      ((r0 ^ γ : ℝ) : ℂ) :=
+    (hasSum_ite_eq (0 : ℕ) ((r0 ^ γ : ℝ) : ℂ)).congr_fun fun n ↦ by
+      by_cases hn : n = 0 <;> simp [PowerSeries.coeff_C, hn]
+  have hc_norm : Summable fun n : ℕ ↦
+      ‖PowerSeries.coeff n (PowerSeries.C ((r0 ^ γ : ℝ) : ℂ)) * u ^ n‖ :=
+    summable_of_ne_finset_zero (s := {0}) fun n hn ↦ by
+      simp [PowerSeries.coeff_C, Finset.mem_singleton.not.mp hn]
+  have hprod_eq (l : ℕ) : PowerSeries.coeff l W_R * u ^ l =
+      ∑ k ∈ Finset.range (l + 1),
+        (PowerSeries.coeff k (PowerSeries.C ((r0 ^ γ : ℝ) : ℂ)) * u ^ k) *
+          (PowerSeries.coeff (l - k) (R_C.roots.map f_ser).prod * u ^ (l - k)) := by
+    rw [show W_R = PowerSeries.C ((r0 ^ γ : ℝ) : ℂ) * (R_C.roots.map f_ser).prod from rfl,
+      PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun k hk ↦ ?_
+    rw [show u ^ l = u ^ k * u ^ (l - k) by
+      rw [← pow_add, Nat.add_sub_of_le (Finset.mem_range_succ_iff.mp hk)]]; ring
+  have hcauchy := hasSum_sum_range_mul_of_summable_norm hc_norm hprod.1
+  rw [hc_val.tsum_eq, hprod.2.tsum_eq] at hcauchy
+  exact hcauchy.congr_fun fun l ↦ by rw [← hW_coeff l, hprod_eq l]
+
+/-- Absolute summability of the J. C. P. Miller weights for any real polynomial $P$ with
+$P(0) > 0$ and no roots in the open unit disk $\{z \in \mathbb{C} : \|z\| < 1\}$. -/
+theorem summable_abs_millerWeight_of_open_disk {N : ℕ} {γ : ℝ} (hγ : 0 < γ)
+    {P : Polynomial ℝ} (hP0 : 0 < P.eval 0)
+    (hP_disk : ∀ z : ℂ, ‖z‖ < 1 → (P.map (algebraMap ℝ ℂ)).eval z ≠ 0)
+    (hN : P.natDegree + 1 ≤ N) :
+    Summable fun k : ℕ ↦
+      |millerWeight (fun j ↦ P.coeff j) N γ ((P.eval 0) ^ γ) k| :=
+  (millerWeight_open_disk_core hγ hP0 hP_disk hN).1
+/-- Complex product formula for the J. C. P. Miller generating series on the open unit disk
+$\|u\| < 1$ when $P(0) > 0$ and $P$ has no roots in the open unit disk. -/
+theorem hasSum_millerWeight_complex_mul_pow_of_open_disk {N : ℕ} {γ : ℝ} (hγ : 0 < γ)
+    {P : Polynomial ℝ} (hP0 : 0 < P.eval 0)
+    (hP_disk : ∀ z : ℂ, ‖z‖ < 1 → (P.map (algebraMap ℝ ℂ)).eval z ≠ 0)
+    (hN : P.natDegree + 1 ≤ N) {u : ℂ} (hu : ‖u‖ < 1) :
+    HasSum
+      (fun k : ℕ ↦
+        ((millerWeight (fun j ↦ P.coeff j) N γ ((P.eval 0) ^ γ) k : ℝ) : ℂ) * u ^ k)
+      (((P.eval 0 ^ γ : ℝ) : ℂ) *
+        ((P.map (algebraMap ℝ ℂ)).roots.map fun ζ : ℂ ↦ (1 - u * ζ⁻¹) ^ (γ : ℂ)).prod) :=
+  (millerWeight_open_disk_core hγ hP0 hP_disk hN).2 u hu
+/-- Positivity of $P(z)$ on $[0, 1)$ when $P(0) > 0$ and $P$ has no roots in the open unit disk. -/
+theorem eval_pos_of_mem_Ico_of_map_eval_ne_zero {P : Polynomial ℝ} (hP0 : 0 < P.eval 0)
+    (hP_disk : ∀ z : ℂ, ‖z‖ < 1 → (P.map (algebraMap ℝ ℂ)).eval z ≠ 0)
+    {z : ℝ} (hz : z ∈ Set.Ico (0 : ℝ) 1) : 0 < P.eval z := by
+  by_contra hle; push Not at hle
+  obtain ⟨c, hc_mem, hc_zero⟩ :=
+    intermediate_value_Icc' hz.1 P.continuous.continuousOn ⟨hle, hP0.le⟩
+  have hc_norm : ‖(c : ℂ)‖ < 1 := by
+    rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hc_mem.1]
+    exact hc_mem.2.trans_lt hz.2
+  exact hP_disk (c : ℂ) hc_norm (by simpa [hc_zero] using P.eval_map_apply (algebraMap ℝ ℂ) c)
+end OpenDiskStability
 section CauchyProductAndGeneratingSeries
-
 /-- Cauchy-product factorization of `millerWeight` for $P(X) = (1 - X)^d R(X)$. -/
 theorem millerWeight_eq_sum_grunwaldCoeff_mul {d N M_R : ℕ} (hd : 1 ≤ d) (α : ℝ)
     {P R : Polynomial ℝ} (hPR : P = (1 - Polynomial.X) ^ d * R) (hR0 : 0 < R.eval 0)
@@ -594,29 +748,35 @@ private lemma hasSum_poly_mul_powerSeries (S : Polynomial ℝ) (F : PowerSeries 
     rw [Polynomial.coeff_coe, show y ^ m = y ^ k * y ^ (m - k) by
       rw [← pow_add, Nat.add_sub_of_le (Finset.mem_range_succ_iff.mp hk)]]; ring
 
-private lemma hasSum_millerWeight_R_mul_pow {M_R : ℕ} (γ : ℝ) {R : Polynomial ℝ}
-    (hR0 : 0 < R.eval 0)
-    (hR_disk : ∀ z : ℂ, ‖z‖ ≤ 1 → (R.map (algebraMap ℝ ℂ)).eval z ≠ 0)
-    (hMR : R.natDegree + 1 ≤ M_R) {z : ℝ} (hz : z ∈ Set.Icc (0 : ℝ) 1) :
-    HasSum (fun l : ℕ ↦ millerWeight (fun k ↦ R.coeff k) M_R γ ((R.eval 0) ^ γ) l * z ^ l)
-      ((R.eval z) ^ γ) := by
-  let q := millerWeight (fun k ↦ R.coeff k) M_R γ ((R.eval 0) ^ γ)
-  obtain ⟨r, hr1, hsum_r⟩ := exists_gt_one_summable_abs_millerWeight_mul_pow γ hR0 hR_disk hMR
-  let r₁ : ℝ := (1 + r) / 2
-  have hr₁_gt : 1 < r₁ := by dsimp [r₁]; linarith
-  have hr₁_lt : r₁ < r := by dsimp [r₁]; linarith
+/-- Generating-series identity $\sum_{k=0}^\infty w_k z^k = P(z)^\gamma$ on $[0, 1)$ when
+$P(0) > 0$ and $P$ has no roots in the open unit disk. -/
+theorem hasSum_millerWeight_mul_pow_of_mem_Ico {N : ℕ} {γ : ℝ} (hγ : 0 < γ)
+    {P : Polynomial ℝ} (hP0 : 0 < P.eval 0)
+    (hP_disk : ∀ z : ℂ, ‖z‖ < 1 → (P.map (algebraMap ℝ ℂ)).eval z ≠ 0)
+    (hN : P.natDegree + 1 ≤ N) {z : ℝ} (hz : z ∈ Set.Ico (0 : ℝ) 1) :
+    HasSum
+      (fun k : ℕ ↦ millerWeight (fun j ↦ P.coeff j) N γ ((P.eval 0) ^ γ) k * z ^ k)
+      ((P.eval z) ^ γ) := by
+  let q := millerWeight (fun j ↦ P.coeff j) N γ ((P.eval 0) ^ γ)
+  have hsum_abs := summable_abs_millerWeight_of_open_disk hγ hP0 hP_disk hN
+  have hsum_1 : Summable fun l : ℕ ↦ |q l| * (1 : ℝ) ^ l := by simpa using hsum_abs
+  let r₁ : ℝ := (1 + z) / 2
+  have hr₁_pos : 0 < r₁ := by dsimp [r₁]; linarith [hz.1]
+  have hr₁_nn : 0 ≤ r₁ := hr₁_pos.le
+  have hr₁_lt : r₁ < 1 := by dsimp [r₁]; linarith [hz.2]
+  have hz_lt_r₁ : z < r₁ := by dsimp [r₁]; linarith [hz.2]
   have hsum_q (y : ℝ) (hy : |y| ≤ r₁) : Summable fun l : ℕ ↦ ‖q l * y ^ l‖ :=
     Summable.of_nonneg_of_le (fun _ ↦ norm_nonneg _) (fun l ↦ by
       rw [Real.norm_eq_abs, abs_mul, abs_pow]
-      exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (abs_nonneg y) (hy.trans hr₁_lt.le) l)
-        (abs_nonneg _)) hsum_r
+      exact mul_le_of_le_one_right (abs_nonneg _)
+        (pow_le_one₀ (abs_nonneg _) (hy.trans hr₁_lt.le))) hsum_abs
   have hsum_dq : Summable fun l : ℕ ↦ |q (l + 1)| * ((l + 1 : ℕ) : ℝ) * r₁ ^ l := by
     refine Summable.of_nonneg_of_le (fun _ ↦ by positivity) (fun l ↦ ?_)
       (((summable_nat_add_iff 1).mpr
-        (summable_pow_mul_abs_mul_pow (by linarith) hr₁_lt hsum_r 1)).mul_left r₁⁻¹)
+        (summable_pow_mul_abs_mul_pow hr₁_nn hr₁_lt hsum_1 1)).mul_left r₁⁻¹)
     dsimp only [q]
     have h1 : ((l + 1 : ℕ) : ℝ) ≤ (1 + ((l + 1 : ℕ) : ℝ)) ^ 1 := by rw [pow_one]; linarith
-    have hr₁_ne : r₁ ≠ 0 := by linarith
+    have hr₁_ne : r₁ ≠ 0 := hr₁_pos.ne'
     refine (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h1 (abs_nonneg _))
       (by positivity)).trans (le_of_eq ?_); rw [pow_succ' r₁ l]; field_simp
   let Q_fn : ℝ → ℝ := fun y ↦ ∑' l : ℕ, q l * y ^ l
@@ -627,75 +787,124 @@ private lemma hasSum_millerWeight_R_mul_pow {M_R : ℕ} (γ : ℝ) {R : Polynomi
       HasDerivAt Q_fn (∑' l : ℕ, q (l + 1) * ((l + 1 : ℕ) : ℝ) * y ^ l) y := by
     have hd := (hasDerivAt_const y (q 0)).add <|
       hasDerivAt_tsum_of_isPreconnected (t := Set.Ioo (-r₁) r₁)
-        (g := fun l z ↦ q (l + 1) * z ^ (l + 1))
-        (g' := fun l z ↦ q (l + 1) * ((l + 1 : ℕ) : ℝ) * z ^ l)
+        (g := fun l t ↦ q (l + 1) * t ^ (l + 1))
+        (g' := fun l t ↦ q (l + 1) * ((l + 1 : ℕ) : ℝ) * t ^ l)
         hsum_dq isOpen_Ioo isPreconnected_Ioo
         (fun l x _ ↦ by simpa only [Nat.add_sub_cancel, ← mul_assoc] using
           (hasDerivAt_pow (l + 1) x).const_mul (q (l + 1)))
         (fun l x hx ↦ by
-          have hl_nn : (0 : ℝ) ≤ ((l + 1 : ℕ) : ℝ) := Nat.cast_nonneg _
-          rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_of_nonneg hl_nn, abs_pow]
+          rw [Real.norm_eq_abs, abs_mul, abs_mul,
+            abs_of_nonneg (Nat.cast_nonneg (α := ℝ) (l + 1)), abs_pow]
           exact mul_le_mul_of_nonneg_left
             (pow_le_pow_left₀ (abs_nonneg x) (abs_le.mpr ⟨hx.1.le, hx.2.le⟩) l) (by positivity))
-        (y₀ := 0) (by constructor <;> linarith)
+        (y₀ := 0) (by constructor <;> linarith [hz.1])
         ((summable_nat_add_iff 1).mpr (hsum_q 0 (by simp; linarith)).of_norm) hy
     rw [zero_add] at hd; refine hd.congr_of_eventuallyEq ?_
     filter_upwards [Ioo_mem_nhds hy.1 hy.2] with x hx
     exact hQ_split x (abs_le.mpr ⟨hx.1.le, hx.2.le⟩)
   let Q_ps : PowerSeries ℝ := PowerSeries.mk q
-  have hQ_ps_ode := (ode_iff_of_natDegree_lt hMR (by rw [coeff_zero_eq_eval_zero]; exact hR0.ne')
-    γ ((R.eval 0) ^ γ) Q_ps).mpr fun m ↦ PowerSeries.coeff_mk m q
-  have hode_eval (y : ℝ) (hy : y ∈ Set.Icc (0 : ℝ) 1) :
-      R.eval y * (∑' l : ℕ, q (l + 1) * ((l + 1 : ℕ) : ℝ) * y ^ l) =
-        γ * (Polynomial.derivative R).eval y * Q_fn y := by
+  have hQ_ps_ode := (ode_iff_of_natDegree_lt hN (by rw [coeff_zero_eq_eval_zero]; exact hP0.ne')
+    γ ((P.eval 0) ^ γ) Q_ps).mpr fun m ↦ PowerSeries.coeff_mk m q
+  have hode_eval (y : ℝ) (hy : y ∈ Set.Icc (0 : ℝ) z) :
+      P.eval y * (∑' l : ℕ, q (l + 1) * ((l + 1 : ℕ) : ℝ) * y ^ l) =
+        γ * (Polynomial.derivative P).eval y * Q_fn y := by
     have hy_abs : |y| ≤ r₁ := by rw [abs_of_nonneg hy.1]; linarith [hy.2]
     have hdQ_sum := Summable.of_nonneg_of_le (fun _ ↦ norm_nonneg _)
       (f := fun m ↦ |q (m + 1)| * ((m + 1 : ℕ) : ℝ) * r₁ ^ m)
       (g := fun m ↦ ‖PowerSeries.coeff m (PowerSeries.derivative Q_ps) * y ^ m‖)
       (fun m ↦ by
-        have hm_nn : (0 : ℝ) ≤ (m : ℝ) + 1 := by positivity
-        rw [PowerSeries.coeff_derivative, PowerSeries.coeff_mk, Real.norm_eq_abs, abs_mul, abs_mul,
-          abs_of_nonneg hm_nn, abs_pow, ← Nat.cast_add_one]
+        rw [PowerSeries.coeff_derivative, PowerSeries.coeff_mk, Real.norm_eq_abs, abs_mul,
+          abs_mul, abs_of_nonneg (by positivity : (0 : ℝ) ≤ (m : ℝ) + 1), abs_pow,
+          ← Nat.cast_add_one]
         exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (abs_nonneg y) hy_abs m) (by positivity))
       hsum_dq
-    have heq_ps : (R : PowerSeries ℝ) * PowerSeries.derivative Q_ps =
-        ((Polynomial.C γ * Polynomial.derivative R : Polynomial ℝ) : PowerSeries ℝ) * Q_ps := by
+    have heq_ps : (P : PowerSeries ℝ) * PowerSeries.derivative Q_ps =
+        ((Polynomial.C γ * Polynomial.derivative P : Polynomial ℝ) : PowerSeries ℝ) * Q_ps := by
       rw [Polynomial.coe_mul, Polynomial.coe_C, ← PowerSeries.algebraMap_eq, ← Algebra.smul_def]
       exact hQ_ps_ode.2
-    have htsum := (hasSum_poly_mul_powerSeries R (PowerSeries.derivative Q_ps) y hdQ_sum).unique
-      (heq_ps ▸ hasSum_poly_mul_powerSeries (Polynomial.C γ * Polynomial.derivative R) Q_ps y
+    have htsum := (hasSum_poly_mul_powerSeries P (PowerSeries.derivative Q_ps) y hdQ_sum).unique
+      (heq_ps ▸ hasSum_poly_mul_powerSeries (Polynomial.C γ * Polynomial.derivative P) Q_ps y
         (by simpa only [Q_ps, PowerSeries.coeff_mk] using hsum_q y hy_abs))
     simp only [Q_ps, PowerSeries.coeff_derivative, PowerSeries.coeff_mk, eval_mul, eval_C] at htsum
     simpa only [Q_fn, Nat.cast_add, Nat.cast_one] using htsum
-  let H_fn : ℝ → ℝ := fun y ↦ Q_fn y * (R.eval y) ^ (-γ)
-  have hH_deriv (y : ℝ) (hy : y ∈ Set.Icc (0 : ℝ) 1) : HasDerivAt H_fn 0 y := by
-    have hRy_pos : 0 < R.eval y := eval_pos_of_mem_Icc_of_map_eval_ne_zero hR0 hR_disk hy
-    refine ((hQ_deriv y ⟨by linarith [hy.1], by linarith [hy.2]⟩).mul
-      ((R.hasDerivAt y).rpow_const (p := -γ) (Or.inl hRy_pos.ne'))).congr_deriv ?_
+  let H_fn : ℝ → ℝ := fun y ↦ Q_fn y * (P.eval y) ^ (-γ)
+  have hH_deriv (y : ℝ) (hy : y ∈ Set.Icc (0 : ℝ) z) : HasDerivAt H_fn 0 y := by
+    have hPy_pos : 0 < P.eval y :=
+      eval_pos_of_mem_Ico_of_map_eval_ne_zero hP0 hP_disk ⟨hy.1, hy.2.trans_lt hz.2⟩
+    refine ((hQ_deriv y ⟨by linarith [hy.1, hr₁_pos], hy.2.trans_lt hz_lt_r₁⟩).mul
+      ((P.hasDerivAt y).rpow_const (p := -γ) (Or.inl hPy_pos.ne'))).congr_deriv ?_
     have hsum_exp : (1 : ℝ) + (-γ - 1) = -γ := by ring
-    rw [show (R.eval y) ^ (-γ) = R.eval y * (R.eval y) ^ (-γ - 1) by
-      rw [← hsum_exp, Real.rpow_add hRy_pos, Real.rpow_one, hsum_exp],
+    rw [show (P.eval y) ^ (-γ) = P.eval y * (P.eval y) ^ (-γ - 1) by
+      rw [← hsum_exp, Real.rpow_add hPy_pos, Real.rpow_one, hsum_exp],
       show (∑' l : ℕ, q (l + 1) * ((l + 1 : ℕ) : ℝ) * y ^ l) *
-          (R.eval y * (R.eval y) ^ (-γ - 1)) +
-          Q_fn y * ((Polynomial.derivative R).eval y * -γ * (R.eval y) ^ (-γ - 1)) =
-        (R.eval y * (∑' l : ℕ, q (l + 1) * ((l + 1 : ℕ) : ℝ) * y ^ l) -
-          γ * (Polynomial.derivative R).eval y * Q_fn y) * (R.eval y) ^ (-γ - 1) by ring,
+          (P.eval y * (P.eval y) ^ (-γ - 1)) +
+          Q_fn y * ((Polynomial.derivative P).eval y * -γ * (P.eval y) ^ (-γ - 1)) =
+        (P.eval y * (∑' l : ℕ, q (l + 1) * ((l + 1 : ℕ) : ℝ) * y ^ l) -
+          γ * (Polynomial.derivative P).eval y * Q_fn y) * (P.eval y) ^ (-γ - 1) by ring,
       hode_eval y hy, sub_self, zero_mul]
   have hH0 : H_fn 0 = 1 := by
     dsimp only [H_fn]; rw [hQ_split 0 (by simp; linarith)]
     simp only [zero_pow (Nat.succ_ne_zero _), mul_zero, tsum_zero, add_zero, q, millerWeight_zero,
-      ← Real.rpow_add hR0, add_neg_cancel, Real.rpow_zero]
+      ← Real.rpow_add hP0, add_neg_cancel, Real.rpow_zero]
   have hHz : H_fn z = 1 := by
     rcases hz.1.eq_or_lt with rfl | hz_pos
     · exact hH0
     · obtain ⟨_, _, hc_eq⟩ := exists_hasDerivAt_eq_slope H_fn (fun _ ↦ 0) hz_pos
-        (fun y hy ↦ (hH_deriv y ⟨hy.1, hy.2.trans hz.2⟩).continuousAt.continuousWithinAt)
-        fun y hy ↦ hH_deriv y ⟨hy.1.le, hy.2.le.trans hz.2⟩
+        (fun y hy ↦ (hH_deriv y ⟨hy.1, hy.2⟩).continuousAt.continuousWithinAt)
+        fun y hy ↦ hH_deriv y ⟨hy.1.le, hy.2.le⟩
       linarith [(div_eq_zero_iff.mp hc_eq.symm).resolve_right (sub_ne_zero.mpr hz_pos.ne'), hH0]
-  have hRz_pos : 0 < R.eval z := eval_pos_of_mem_Icc_of_map_eval_ne_zero hR0 hR_disk hz
-  have hm := congr_arg (· * (R.eval z) ^ γ) hHz; dsimp only [H_fn] at hm
-  rw [mul_assoc, ← Real.rpow_add hRz_pos, neg_add_cancel, Real.rpow_zero, mul_one, one_mul] at hm
-  rw [← hm]; exact ((hsum_q z (by rw [abs_of_nonneg hz.1]; linarith [hz.2])).of_norm).hasSum
+  have hPz_pos : 0 < P.eval z := eval_pos_of_mem_Ico_of_map_eval_ne_zero hP0 hP_disk hz
+  have hm := congr_arg (· * (P.eval z) ^ γ) hHz; dsimp only [H_fn] at hm
+  rw [mul_assoc, ← Real.rpow_add hPz_pos, neg_add_cancel, Real.rpow_zero, mul_one, one_mul] at hm
+  rw [← hm]; exact ((hsum_q z (by rw [abs_of_nonneg hz.1]; exact hz_lt_r₁.le)).of_norm).hasSum
+
+/-- Closed-form `tsum` identity on $[0, 1)$ when $P(0) > 0$ and $P$ has no roots in the open
+unit disk. -/
+theorem tsum_millerWeight_mul_pow_eq_eval_rpow_of_mem_Ico {N : ℕ} {γ : ℝ} (hγ : 0 < γ)
+    {P : Polynomial ℝ} (hP0 : 0 < P.eval 0)
+    (hP_disk : ∀ z : ℂ, ‖z‖ < 1 → (P.map (algebraMap ℝ ℂ)).eval z ≠ 0)
+    (hN : P.natDegree + 1 ≤ N) {z : ℝ} (hz : z ∈ Set.Ico (0 : ℝ) 1) :
+    (∑' k : ℕ, millerWeight (fun j ↦ P.coeff j) N γ ((P.eval 0) ^ γ) k * z ^ k) =
+      (P.eval z) ^ γ :=
+  (hasSum_millerWeight_mul_pow_of_mem_Ico hγ hP0 hP_disk hN hz).tsum_eq
+private lemma hasSum_millerWeight_R_mul_pow {M_R : ℕ} {γ : ℝ} (hγ : 0 < γ) {R : Polynomial ℝ}
+    (hR0 : 0 < R.eval 0)
+    (hR_disk : ∀ z : ℂ, ‖z‖ ≤ 1 → (R.map (algebraMap ℝ ℂ)).eval z ≠ 0)
+    (hMR : R.natDegree + 1 ≤ M_R) {z : ℝ} (hz : z ∈ Set.Icc (0 : ℝ) 1) :
+    HasSum (fun l : ℕ ↦ millerWeight (fun k ↦ R.coeff k) M_R γ ((R.eval 0) ^ γ) l * z ^ l)
+      ((R.eval z) ^ γ) := by
+  have hR_open : ∀ ζ : ℂ, ‖ζ‖ < 1 → (R.map (algebraMap ℝ ℂ)).eval ζ ≠ 0 :=
+    fun ζ hζ ↦ hR_disk ζ hζ.le
+  rcases hz.2.lt_or_eq with hz_lt | rfl
+  · exact hasSum_millerWeight_mul_pow_of_mem_Ico hγ hR0 hR_open hMR ⟨hz.1, hz_lt⟩
+  · let q := millerWeight (fun k ↦ R.coeff k) M_R γ ((R.eval 0) ^ γ)
+    have hq_abs := summable_abs_millerWeight_of_open_disk hγ hR0 hR_open hMR
+    let ρ : ℕ → ℝ := fun n ↦ 1 - 1 / ((n + 2 : ℕ) : ℝ)
+    have hρ_mem (n : ℕ) : ρ n ∈ Set.Ico (0 : ℝ) 1 := by
+      refine ⟨sub_nonneg.mpr ?_, sub_lt_self 1 (by positivity)⟩
+      rw [div_le_one (by positivity)]; exact_mod_cast (by omega : 1 ≤ n + 2)
+    have hρ_lim : Tendsto ρ atTop (𝓝 1) := by
+      have hsub := (tendsto_const_nhds (x := (1 : ℝ))).sub
+        ((tendsto_const_nhds (x := (1 : ℝ))).div_atTop
+          ((tendsto_natCast_atTop_atTop (R := ℝ)).comp (tendsto_add_atTop_nat 2)))
+      simpa [ρ] using hsub
+    have hlhs : Tendsto (fun n : ℕ ↦ ∑' l : ℕ, q l * (ρ n) ^ l) atTop
+        (𝓝 (∑' l : ℕ, q l * (1 : ℝ) ^ l)) :=
+      tendsto_tsum_of_dominated_convergence hq_abs
+        (fun l ↦ (continuous_const.mul (continuous_pow l)).tendsto _ |>.comp hρ_lim)
+        (Eventually.of_forall fun n l ↦ by
+          rw [Real.norm_eq_abs, abs_mul, abs_pow, abs_of_nonneg (hρ_mem n).1]
+          exact mul_le_of_le_one_right (abs_nonneg _) (pow_le_one₀ (hρ_mem n).1 (hρ_mem n).2.le))
+    have hR1 : 0 < R.eval 1 :=
+      eval_pos_of_mem_Icc_of_map_eval_ne_zero hR0 hR_disk ⟨zero_le_one, le_rfl⟩
+    have hrhs : Tendsto (fun n : ℕ ↦ (R.eval (ρ n)) ^ γ) atTop (𝓝 ((R.eval 1) ^ γ)) :=
+      (ContinuousAt.comp (g := fun x : ℝ ↦ x ^ γ) (f := fun t : ℝ ↦ R.eval t)
+        (Real.continuousAt_rpow_const (R.eval 1) γ (Or.inl hR1.ne'))
+        R.continuous.continuousAt).tendsto.comp hρ_lim
+    have h1_sum : Summable fun l : ℕ ↦ q l * (1 : ℝ) ^ l := by simpa using hq_abs.of_abs
+    rw [← tendsto_nhds_unique (hlhs.congr fun n ↦
+      (hasSum_millerWeight_mul_pow_of_mem_Ico hγ hR0 hR_open hMR (hρ_mem n)).tsum_eq) hrhs]
+    exact h1_sum.hasSum
 
 private lemma summable_grunwald_and_R_on_Icc {α γ : ℝ} (hα : 0 < α) {R : Polynomial ℝ}
     (hR0 : 0 < R.eval 0)
@@ -711,11 +920,9 @@ private lemma summable_grunwald_and_R_on_Icc {α γ : ℝ} (hα : 0 < α) {R : P
     exact mul_le_of_le_one_right (abs_nonneg _) (pow_le_one₀ hz.1 hz.2)
   · rw [Real.norm_eq_abs, abs_mul, abs_pow, abs_of_nonneg hz.1]
     exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hz.1 (hz.2.trans hr1.le) l) (abs_nonneg _)
-
 variable {d N : ℕ} (hd : 1 ≤ d) {α : ℝ} (hα : 0 < α) {P R : Polynomial ℝ}
   (hPR : P = (1 - Polynomial.X) ^ d * R) (hR0 : 0 < R.eval 0)
   (hR_disk : ∀ z : ℂ, ‖z‖ ≤ 1 → (R.map (algebraMap ℝ ℂ)).eval z ≠ 0) (hN : P.natDegree + 1 ≤ N)
-
 include hd hα hPR hR0 hR_disk hN in
 /-- Absolute summability on $[0, 1]$ of the J. C. P. Miller series for $P(z) = (1 - z)^d R(z)$. -/
 theorem summable_abs_millerWeight_mul_pow_of_mem_Icc {z : ℝ} (hz : z ∈ Set.Icc (0 : ℝ) 1) :
@@ -732,7 +939,6 @@ theorem summable_abs_millerWeight_mul_pow_of_mem_Icc {z : ℝ} (hz : z ∈ Set.I
     rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul, abs_mul, abs_mul, abs_pow, abs_pow,
       abs_of_nonneg hz.1, show z ^ k = z ^ j * z ^ (k - j) by
         rw [← pow_add, Nat.add_sub_of_le (Finset.mem_range_succ_iff.mp hj)]]; ring
-
 include hd hα hPR hR0 hR_disk hN in
 /-- Generating-series identity $\sum_{k=0}^\infty w_k z^k = P(z)^{\alpha / d}$ on $[0, 1]$. -/
 theorem hasSum_millerWeight_mul_pow_of_mem_Icc {z : ℝ} (hz : z ∈ Set.Icc (0 : ℝ) 1) :
@@ -746,8 +952,8 @@ theorem hasSum_millerWeight_mul_pow_of_mem_Icc {z : ℝ} (hz : z ∈ Set.Icc (0 
     · simpa only [one_pow, mul_one, sub_self, Real.zero_rpow hα.ne'] using
         hasSum_grunwaldCoeff_one hα
   have hcauchy := hasSum_sum_range_mul_of_summable_norm hg_norm hq_norm
-  rw [hg_hasSum.tsum_eq, (hasSum_millerWeight_R_mul_pow (α / d) hR0 hR_disk le_rfl hz).tsum_eq]
-    at hcauchy
+  rw [hg_hasSum.tsum_eq,
+    (hasSum_millerWeight_R_mul_pow (by positivity) hR0 hR_disk le_rfl hz).tsum_eq] at hcauchy
   have h1z : 0 ≤ 1 - z := sub_nonneg.mpr hz.2
   have hRz : 0 < R.eval z := eval_pos_of_mem_Icc_of_map_eval_ne_zero hR0 hR_disk hz
   have hd_ne : (d : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
@@ -762,34 +968,26 @@ theorem hasSum_millerWeight_mul_pow_of_mem_Icc {z : ℝ} (hz : z ∈ Set.Icc (0 
   exact Finset.sum_congr rfl fun j hj ↦ by
     rw [show z ^ k = z ^ j * z ^ (k - j) by
       rw [← pow_add, Nat.add_sub_of_le (Finset.mem_range_succ_iff.mp hj)]]; ring
-
 include hd hα hPR hR0 hR_disk hN in
 /-- Closed-form `tsum` identity on $[0, 1]$ for $P(z) = (1 - z)^d R(z)$. -/
 theorem tsum_millerWeight_mul_pow_eq_eval_rpow {z : ℝ} (hz : z ∈ Set.Icc (0 : ℝ) 1) :
     (∑' k : ℕ, millerWeight (fun j ↦ P.coeff j) N (α / d) ((P.eval 0) ^ (α / d)) k * z ^ k) =
       (P.eval z) ^ (α / d) :=
   (hasSum_millerWeight_mul_pow_of_mem_Icc hd hα hPR hR0 hR_disk hN hz).tsum_eq
-
 end CauchyProductAndGeneratingSeries
-
 /-! ### Normalized Symbol $G(z)$ Expansion and Error Coefficients -/
-
 section NormalizedSymbolMoments
-
 /-- Shifted exponential Taylor moment $b_k = \frac{1}{k!} \sum_{j=0}^{N-1} (\lambda - j)^k \beta_j$.
 -/
 noncomputable def taylorMoment {K : Type*} [Field K] {N : ℕ} (lam : K) (β : Fin N → K)
     (k : ℕ) : K :=
   (k.factorial : K)⁻¹ * ∑ j : Fin N, (lam - ((j : ℕ) : K)) ^ k * β j
-
 lemma taylorMoment_def {K : Type*} [Field K] {N : ℕ} (lam : K) (β : Fin N → K) (k : ℕ) :
     taylorMoment lam β k =
-      (k.factorial : K)⁻¹ * ∑ j : Fin N, (lam - ((j : ℕ) : K)) ^ k * β j := rfl
-
+      (k.factorial : K)⁻¹ * ∑ j : Fin N, (lam - ((j : ℕ) : K)) ^ k * β j := by rfl
 @[simp, grind =]
 lemma taylorMoment_zero {K : Type*} [Field K] {N : ℕ} (lam : K) (β : Fin N → K) :
     taylorMoment lam β 0 = ∑ j : Fin N, β j := by simp [taylorMoment]
-
 /-- Convergent power-series expansion of $(\sum_{j=0}^{N-1} \beta_j e^{-jz}) e^{\lambda z}$. -/
 theorem hasSum_taylorMoment_mul_pow {N : ℕ} (lam : ℝ) (β : Fin N → ℝ) (z : ℝ) :
     HasSum (fun k : ℕ ↦ taylorMoment lam β k * z ^ k)
@@ -1065,8 +1263,7 @@ theorem exists_analytic_normalizedSymbol_expansion
       refine (hc1.trans hc2).trans (Asymptotics.isBigO_iff.mpr ⟨1, ?_⟩)
       filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with z hz
       rw [Real.norm_of_nonneg (pow_nonneg hz.1.le _), Real.norm_of_nonneg (pow_nonneg hz.1.le _),
-        one_mul]
-      exact pow_le_pow_of_le_one hz.1.le hz.2.le (by omega)
+        one_mul]; exact pow_le_pow_of_le_one hz.1.le hz.2.le (by omega)
     have hX_p1 : (fun z : ℝ ↦ X_fn z - c p * z ^ p) =O[𝓝[>] 0] (fun z : ℝ ↦ z ^ (p + 1)) :=
       (hX_rem (p + 1)).congr' (Eventually.of_forall fun z ↦ by
         dsimp only; rw [Finset.sum_range_succ, Finset.sum_eq_zero fun k hk ↦ by
@@ -1082,8 +1279,7 @@ theorem exists_analytic_normalizedSymbol_expansion
         =O[𝓝[>] 0] (fun z : ℝ ↦ z ^ (2 * p + 1)) :=
       (hcomp_O.add (((hX_rem (2 * p + 1)).const_mul_left γ).add
         (hX_sq.const_mul_left (γ * (γ - 1) / 2)))).congr' (Eventually.of_forall fun z ↦ by
-          dsimp only [a']
-          simp only [add_mul, Finset.sum_add_distrib, ite_mul, one_mul, zero_mul,
+          dsimp only [a']; simp only [add_mul, Finset.sum_add_distrib, ite_mul, one_mul, zero_mul,
             Finset.sum_ite_eq', Finset.mem_range, Nat.zero_lt_succ, lt_add_one, ↓reduceIte,
             pow_zero]
           rw [mul_sub γ (X_fn z), Finset.mul_sum,
@@ -1111,18 +1307,16 @@ theorem exists_analytic_normalizedSymbol_expansion
     have hc1_O : (fun z : ℝ ↦ G_an z - ∑ l ∈ Finset.range (M + 1), c1 l * z ^ l) =O[𝓝[>] 0]
         (fun z : ℝ ↦ z ^ (M + 1)) :=
       (hX_rem (M + 1)).congr' (Eventually.of_forall fun z ↦ by
-        dsimp only [G_an, c1]
-        simp only [hγ1, Real.rpow_one, add_mul, Finset.sum_add_distrib, ite_mul, one_mul, zero_mul,
-          Finset.sum_ite_eq', Finset.mem_range, Nat.zero_lt_succ, ↓reduceIte, pow_zero]; ring)
-        EventuallyEq.rfl
+        dsimp only [G_an, c1]; simp only [hγ1, Real.rpow_one, add_mul, Finset.sum_add_distrib,
+          ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_range, Nat.zero_lt_succ,
+          ↓reduceIte, pow_zero]; ring) EventuallyEq.rfl
     have hdiff_M : (fun z : ℝ ↦ ∑ l ∈ Finset.range (M + 1), (a l - c1 l) * z ^ l) =O[𝓝[>] 0]
         (fun z : ℝ ↦ z ^ (M + 1)) :=
       (hc1_O.sub (hGan_O M)).congr' (Eventually.of_forall fun z ↦ by
         dsimp only; rw [sub_sub_sub_cancel_left, ← Finset.sum_sub_distrib]
         exact Finset.sum_congr rfl fun _ _ ↦ by ring) EventuallyEq.rfl
-    have heqM : a M = c1 M := sub_eq_zero.mp (poly_coeff_eq_zero_of_isBigO hdiff_M M le_rfl)
     simpa [c1, c, shiftedCoeff, show M ≠ 0 by omega, M, Nat.sub_add_cancel (by omega : d ≤ m)]
-      using heqM
+      using sub_eq_zero.mp (poly_coeff_eq_zero_of_isBigO hdiff_M M le_rfl)
 
 include hα hd in
 private lemma taylorMoment_lt_d_eq_zero_of_tendsto
@@ -1204,13 +1398,13 @@ theorem taylorMoment_eq_ite_of_isBigO (hbd : 0 ≤ taylorMoment (r * d / α) β 
       exact mul_le_of_le_one_right (by positivity) (Real.cos_le_one _)
     · simp
     · rw [abs_of_pos hy]
-  have hbd_in : Tendsto (fun z ↦ taylorMoment lam β d + X_fn z) (𝓝[>] 0)
-      (𝓝 (taylorMoment lam β d)) := by simpa using tendsto_const_nhds.add hX_lim
+  have hbd_in :
+      Tendsto (fun z ↦ taylorMoment lam β d + X_fn z) (𝓝[>] 0) (𝓝 (taylorMoment lam β d)) := by
+    simpa using tendsto_const_nhds.add hX_lim
   have hbd_pos : 0 < taylorMoment lam β d := by
     have h1 : (1 : ℝ) ≤ |taylorMoment lam β d| ^ γ := le_of_tendsto_of_tendsto hG_lim
       ((Real.continuous_rpow_const hγ_pos.le).tendsto _ |>.comp hbd_in.abs)
-      (by filter_upwards [self_mem_nhdsWithin] with z hz
-          rw [hH_quot z hz]; exact hrpow_le_abs _)
+      (by filter_upwards [self_mem_nhdsWithin] with z hz; rw [hH_quot z hz]; exact hrpow_le_abs _)
     refine lt_of_le_of_ne hbd fun h0 ↦ ?_
     rw [← h0, abs_zero, Real.zero_rpow hγ_pos.ne'] at h1; norm_num at h1
   have hbd_eq_one : taylorMoment lam β d = 1 := by
@@ -1293,7 +1487,5 @@ theorem eventually_pos_and_isBigO_iff_taylorMoment_eq_ite :
       Finset.sum_eq_zero fun l hl ↦ by
         rw [hal l (Finset.mem_Ico.mp hl).1 (Finset.mem_Ico.mp hl).2, zero_mul], add_zero]
   simpa only [hsum1] using hM
-
 end NormalizedSymbolTheorems
-
 end Papers.arxiv_2105_12997

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zaiwei Chen, Siva Theja Maguluri, Sanjay
    Shakkottai, Karthikeyan Shanmugam, "A Lyapunov Theory for Finite-Sample Guarantees of
-   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v1),
+   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v4),
    https://arxiv.org/abs/2102.01567. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.Topology.MetricSpace.CauSeqFilter
 
 Sample-path recursion, operator Lipschitz/contraction assumptions, Banach fixed point, finite-state
 geometric total-variation mixing, mixing-time bounds, martingale-difference noise, adapted
-measurability/boundedness of iterates, burn-in `K`, and step-size conditions (`arXiv:2102.01567v1`).
+measurability/boundedness of iterates, burn-in `K`, and step-size conditions (`arXiv:2102.01567v4`).
 
 ## Main declarations
 
@@ -37,7 +37,7 @@ measurability/boundedness of iterates, burn-in `K`, and step-size conditions (`a
 
 ## Source correspondence
 
-Source: `arXiv.tex` (`arXiv:2102.01567v1`):
+Source: `arXiv.tex` (`arXiv:2102.01567v4`):
 * `\label{eq:sa}` (125), `\label{algo:sa}` (134), `\label{as:F}` (138), `\label{as:barF}` (145):
   `expectedOp`, `saIterate`, `IsUniformlyLipschitzBounded`, `IsExpectedContraction`, `saFixedPoint`.
 * `\label{as:MC}` (151), `\label{def:mixing_time}` (161), 165, 949, `\label{as:noise_w}` (168):

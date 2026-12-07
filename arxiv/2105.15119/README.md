@@ -1,8 +1,10 @@
 # Policies for the Dynamic Traveling Maintainer Problem with Alerts
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical model, stochastic decision process, heuristic and
 reinforcement-learning policy classes, renewal-reward analysis, and finite-state MDP reductions from
-*Policies for the Dynamic Traveling Maintainer Problem with Alerts* (`arXiv:2105.15119v1`, dated
+*Policies for the Dynamic Traveling Maintainer Problem with Alerts* (`arXiv:2105.15119v2`, dated
 2021-05-31), proved under standard Lean axioms inside `namespace Papers.arxiv_2105_15119`.
 
 ## Formalization Notes
@@ -10,7 +12,7 @@ reinforcement-learning policy classes, renewal-reward analysis, and finite-state
 The notes below record compiled statement and display discrepancies encountered while formalizing
 Paulo da Costa, Peter Verleijsdonk, Simon Voorberg, Alp Akcay, Stella Kapodistria,
 Willem van Jaarsveld, and Yingqian Zhang, *Policies for the Dynamic Traveling Maintainer Problem
-with Alerts*, `arXiv:2105.15119v1` (the source archive, dated 2021-05-31), together
+with Alerts*, `arXiv:2105.15119v2` (the source archive, dated 2021-05-31), together
 with their formal Lean 4 counterexamples and amended formulations inside
 `namespace Papers.arxiv_2105_15119`.
 
@@ -160,7 +162,7 @@ with their formal Lean 4 counterexamples and amended formulations inside
 - **Title**: *Policies for the Dynamic Traveling Maintainer Problem with Alerts*
 - **Author(s)**: Paulo da Costa, Peter Verleijsdonk, Simon Voorberg, Alp Akcay, Stella Kapodistria, Willem van Jaarsveld, Yingqian Zhang
 - **Copyright**: Copyright © 2021 Paulo da Costa, Peter Verleijsdonk, Simon Voorberg, Alp Akcay, Stella Kapodistria, Willem van Jaarsveld, Yingqian Zhang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.15119 (`arXiv:2105.15119v1`, dated 2021-05-31); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2105.15119 (`arXiv:2105.15119v2`, dated 2021-05-31); arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

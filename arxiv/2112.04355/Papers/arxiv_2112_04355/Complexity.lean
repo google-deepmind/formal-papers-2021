@@ -100,7 +100,7 @@ In `autosam.tex`:
 
 ## Formalization Notes
 
-In `autosam.tex` (arXiv:2112.04355v1):
+In `autosam.tex` (arXiv:2112.04355v2):
 1.  (lines 652–657) states that the total number of multiplications
    performed by  is `c = N ((p + q)^3 + (2p + 3)(p + q)^2)` and does not depend
    on the dataset trajectory count `L`. In , lines 1–8 form `D(k)ᵀ D(k)` and

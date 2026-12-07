@@ -1,5 +1,7 @@
 # Monads on Categories of Relational Structures (`arXiv:2107.03880v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Monads on Categories of Relational Structures* (`arXiv:2107.03880v1`) by Chase Ford, Stefan Milius, and Lutz Schröder. All declarations for this paper live inside `namespace Papers.arxiv_2107_03880` and are exported via [`Papers/arxiv_2107_03880.lean`](Papers/arxiv_2107_03880/).
 
 ## Source & Attribution

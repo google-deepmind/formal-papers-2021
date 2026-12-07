@@ -24,7 +24,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 # Moving Node Hermite--Fejér Interpolation
 
 Subsection 9.3 of Farkas, Nagy, and Révész, *A homeomorphism theorem for sums of translates*
-(`arXiv:2112.11029v1`) under standard Lean axioms: `logField`, `hermiteFejer_of_homeomorph`,
+(`arXiv:2112.11029v3`) under standard Lean axioms: `logField`, `hermiteFejer_of_homeomorph`,
 `abstract_hermiteFejer_interpolation` (Theorem 9.9, `thm:abstrMP`), Remark 9.10 (`rem:abstMP`),
 `mycielski_paszkowski_interpolation` (Theorem 9.8, `thm:eredetiMP`),
 `weighted_mycielski_paszkowski_interpolation` / `_nat` (Theorem 9.11, `thm:weightedMP`), and
@@ -561,7 +561,7 @@ theorem pos_zero_last_of_weight_zero {n : ℕ} {C : ℝ} {L : Fin n → ℝ → 
 
 /-! ### Counterexample to unrepaired Theorem 9.9 (`thm:abstrMP`) -/
 
-/-- Erratum counterexample for `arXiv:2112.11029v1`, Theorem 9.9 (`thm:abstrMP`):
+/-- Erratum counterexample for `arXiv:2112.11029v3`, Theorem 9.9 (`thm:abstrMP`):
 `L(t) = if t ≤ 0 then 0 else exp t` satisfies log-concavity, `L 0 = 0`, and
 `d/dt log (L(t)/L(1 - t)) = 2 > 0` on `(0, 1)`, yet for `w = indicator {1/4, 3/4} 1` and
 `α = ![1, 100]` no solution exists because `L` is not right-continuous at `0`. -/
@@ -972,7 +972,7 @@ theorem mycielski_paszkowski_interpolation {n : ℕ} (hn : 0 < n) {α : Fin (n +
     simpa [one_mul, Real.rpow_one, hC_eq, hy_eq] using hmax' j (hy_eq ▸ ht)⟩
     ⟨relIntIcc_subset _ (hz_rel j), hmax_id j⟩
 
-/-- Erratum counterexample for `arXiv:2112.11029v1`, Theorem 9.11 (`thm:weightedMP`, uniqueness):
+/-- Erratum counterexample for `arXiv:2112.11029v3`, Theorem 9.11 (`thm:weightedMP`, uniqueness):
 without `IsMaxOn`, the one-sided derivative conditions allow a spurious `(C', y') = (1, ![1/2])`
 with a strict local maximum `z'_0 = 1/4` that fails `IsMaxOn` on `[0, 1/2]`, so uniqueness fails. -/
 theorem weightedMP_local_extrema_not_unique :
@@ -1071,7 +1071,7 @@ theorem weightedMP_local_extrema_not_unique :
     have heq0 := heq 0; dsimp only at hle heq0; rw [hC1, hy1] at hle heq0
     rw [heq0] at hle; norm_num [w, y', α] at hle
 
-/-- Erratum counterexample for `arXiv:2112.11029v1`, Theorem 9.11 (`thm:weightedMP`, sign index
+/-- Erratum counterexample for `arXiv:2112.11029v3`, Theorem 9.11 (`thm:weightedMP`, sign index
 typo): for `n = 1`, `w = 1`, `ν = ![1]`, and `α = ![1, 1]`, `(C, y, z) = (2, ![1/2], ![0, 1])` has
 `w(z_1) * C * (z_1 - y_0) = +1`, whereas `∑_{k=1}^1 ν_k = 1` gives `(-1)^1 * α_1 = -1`. -/
 theorem weightedMP_sign_typo_counterexample :

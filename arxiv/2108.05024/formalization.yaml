@@ -25,7 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2108.05024"
     source_category: "arxiv"
     arxiv: "2108.05024"
-    arxiv_version: "v2"
+    arxiv_version: "v1"
     doi: "10.1088/1361-6544/ace492"
     venue: "Nonlinearity"
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Khodr Shamseddine, "On the analyticity of
    WLUD^\infty functions of one variable and WLUD^\infty functions of several variables in a
-   complete non-Archimedean valued field", arXiv:2108.12933 (v1),
+   complete non-Archimedean valued field", arXiv:2108.12933 (v2),
    https://arxiv.org/abs/2108.12933. Original paper copyright (c) 2021 Khodr Shamseddine,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -20,7 +20,7 @@ import Papers.arxiv_2108_12933.OneVariableWLUD
 # Counterexample to the Unamended One-Variable Non-Archimedean Taylor Remainder Formula
 
 This module formalizes a counterexample to the unamended one-variable Taylor remainder statement
-(``, Section 2, lines 191–200 of `arXiv:2108.12933v1`), proved in Lean with
+(``, Section 2, lines 191–200 of `arXiv:2108.12933v2`), proved in Lean with
 standard axioms over any complete real-closed non-Archimedean ordered `ℝ`-algebra field `𝒩` whose
 skeleton group is Archimedean, and instantiated concretely on `Lex (HahnSeries ℚ ℝ)`.
 
@@ -37,7 +37,7 @@ every `c : 𝒩`.
 
 * `Nonarchimedean.exists_isWLUDInftyOn_not_taylor_remainder`: over any non-Archimedean linearly
   ordered field `𝒩` with Archimedean skeleton group in its order topology (in particular, any field
-  satisfying all standing assumptions of `arXiv:2108.12933v1`), for every `k : ℕ` there exists
+  satisfying all standing assumptions of `arXiv:2108.12933v2`), for every `k : ℕ` there exists
   `f : 𝒩 → 𝒩` that is `WLUD^∞` on `Set.univ` with `WLUD^2` iterated derivatives up to order `k`
   for which the Lagrange Taylor remainder formula around `0` fails on every neighborhood of `0`.
 * `Nonarchimedean.exists_isWLUDInftyOn_not_taylor_remainder_lex_hahnSeries`: concrete instantiation
@@ -46,13 +46,13 @@ every `c : 𝒩`.
 ## Source correspondence
 
 * Section 2, Taylor's Theorem with Remainder (``, lines 191–200 of
-  `arXiv:2108.12933v1`): counterexample demonstrating necessity of the hypothesis
+  `arXiv:2108.12933v2`): counterexample demonstrating necessity of the hypothesis
   `iterOrderedDeriv (k + 2) f x ≠ 0` added in `Nonarchimedean.taylor_theorem_with_remainder`
   (`Papers/arxiv_2108_12933/OneVariableCalculus.lean`).
 
 ## Formalization Notes
 
-* In `arXiv:2108.12933v1`, Section 2, `` (lines 191–200), the statement of
+* In `arXiv:2108.12933v2`, Section 2, `` (lines 191–200), the statement of
   Taylor's theorem with remainder omits the nondegeneracy hypothesis $f^{(k+2)}(x) \neq 0$ at the
   expansion point $x \in A$. `Nonarchimedean.exists_isWLUDInftyOn_not_taylor_remainder` and
   `Nonarchimedean.exists_isWLUDInftyOn_not_taylor_remainder_lex_hahnSeries` verify that without

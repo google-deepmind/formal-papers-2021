@@ -17,13 +17,13 @@ public import PaperLib.NumberTheory.EulerProduct.MeisselMertens
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
-# Truncated-Exponential, Block-Degree, and Prime-Sum Preliminaries for Proposition 3.5
+# Truncated-Exponential, Block-Degree, and Prime-Sum Preliminaries for Proposition 3.6
 
 This module establishes the sharp quadratic truncated-exponential comparison bound
 `exp_two_mul_le_one_add_truncExpReal_sq`, block-degree growth bounds, prime-reciprocal sum bounds
 across the three dyadic comparison regions, and the Steinhaus cross-product exponent factorization
-needed for Proposition 3.5 in Peng Gao's paper *Sharp lower bounds for moments of $\zeta'(\rho)$*
-(`arXiv:2106.03057v1`, Section 3.4).
+needed for Proposition 3.6 in Peng Gao's paper *Sharp lower bounds for moments of $\zeta'(\rho)$*
+(`arXiv:2106.03057v1`, Subsection 3.10).
 -/
 
 public section

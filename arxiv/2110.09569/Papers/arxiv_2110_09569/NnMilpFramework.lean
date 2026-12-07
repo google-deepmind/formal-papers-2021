@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Theodore P. Papalexopoulos, Christian
    Tjandraatmadja, Ross Anderson, Juan Pablo Vielma, and David Belanger, "Constrained Discrete
-   Black-Box Optimization using Mixed-Integer Programming", arXiv:2110.09569 (v2),
+   Black-Box Optimization using Mixed-Integer Programming", arXiv:2110.09569 (v3),
    https://arxiv.org/abs/2110.09569. Original paper copyright (c) 2022 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ public import Papers.arxiv_2110_09569.ReluMilp
 Formalizes the complete inner- and outer-loop `NN+MILP` acquisition framework, surrogate neural
 network architectures (`Linear`, `FC(16)`, `FC(32)`, `FC(16,16)`), and joint end-to-end
 instantiations for constrained Ising fine-balance optimization and NAS-Bench-101 architecture search
-from `arXiv:2110.09569v2`.
+from `arXiv:2110.09569v3`.
 
 ## Main declarations
 
@@ -60,7 +60,7 @@ from `arXiv:2110.09569v2`.
 
 ## Source correspondence
 
-Corresponds to `ms.tex` (`arXiv:2110.09569v2`):
+Corresponds to `ms.tex` (`arXiv:2110.09569v3`):
 
 - Algorithm 2 (Section 2.1, `\label{alg:nn_milp}`, `ms.tex:191-204`) and Section 3.4
   (`\label{sec:algo_guarantees}`, `ms.tex:306-308`): `nnMilp_opt_isAcquisitionOpt`,

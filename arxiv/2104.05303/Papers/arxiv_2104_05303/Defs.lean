@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Rinchin Drema, Nipen Saikia, "Arithmetic
-   Properties For $(r,s)$-Regular Partition Functions With Distinct Parts", arXiv:2104.05303 (v1),
+   Properties For $(r,s)$-Regular Partition Functions With Distinct Parts", arXiv:2104.05303 (v2),
    https://arxiv.org/abs/2104.05303. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 Foundational definitions, formal power series generating-function identities, Ramanujan
 theta-function specializations, and coefficientwise congruence algebra in Lean with standard axioms
 for Rinchin Drema and Nipen Saikia, *"Arithmetic Properties For $(r,s)$-Regular Partition Functions
-With Distinct Parts"* (`arXiv:2104.05303v1`).
+With Distinct Parts"* (`arXiv:2104.05303v2`).
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ With Distinct Parts"* (`arXiv:2104.05303v1`).
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2104.05303v1`, Sections 1–2):
+Source file: `main.tex` (`arXiv:2104.05303v2`, Sections 1–2):
 
 * Section 1 (`\eqref{pngeni}`, `\eqref{9}`, definition of $f_k$):
   `eulerProd`, `eulerProd_eq_tprod`, `partitionSeries_mul_eulerProd_one`,
@@ -76,7 +76,7 @@ Source file: `main.tex` (`arXiv:2104.05303v1`, Sections 1–2):
 
 ## Formalization Notes
 
-In `arXiv:2104.05303v1`, Section 2 (Preliminaries) contains two typographical lower-summation-limit
+In `arXiv:2104.05303v2`, Section 2 (Preliminaries) contains two typographical lower-summation-limit
 omissions in displayed theta-series identities (where $\sum_{n=0}^\infty$ is written instead of the
 bilateral sum $\sum_{n=-\infty}^\infty$):
 

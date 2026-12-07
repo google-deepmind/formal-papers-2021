@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2103.09594`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization of Safari Mukeru, *Some applications of the
 Menshov–Rademacher theorem* (`arXiv:2103.09594v1`, DOI: `10.5802/crmath.225`,
 *Comptes Rendus. Mathématique*, published 2021-09-17).

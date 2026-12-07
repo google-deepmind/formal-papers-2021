@@ -17,7 +17,7 @@ Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Chaoyi Chen, Qing Xu, Mengchi Cai,
 Jiawei Wang, Biao Xu, Xiangbin Wu, Jianqiang Wang, Keqiang Li, and Chunyu Qi,
 "A Graph-based Conflict-free Cooperation Method for Intelligent Electric Vehicles at
-Unsignalized Intersections", arXiv:2103.14290 (v1), https://arxiv.org/abs/2103.14290.
+Unsignalized Intersections", arXiv:2103.14290 (v3), https://arxiv.org/abs/2103.14290.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -33,7 +33,7 @@ public import Papers.arxiv_2103_14290.Scenario
 This module formalizes the Optimized Depth-First Spanning Tree (`OPT-DFST`) algorithm, its
 `FIND-OPT-PARENT` subroutine, and the baseline Depth-First Spanning Tree (`DFST`) method of
 Xu et al. from Section III.A of Chaoyi Chen et al., *"A Graph-based Conflict-free Cooperation
-Method for Intelligent Electric Vehicles at Unsignalized Intersections"* (`arXiv:2103.14290v1`).
+Method for Intelligent Electric Vehicles at Unsignalized Intersections"* (`arXiv:2103.14290v3`).
 
 Both spanning-tree algorithms are constructed computably via structural iteration across arriving
 vehicles so that concrete scenarios evaluate directly in the kernel by `decide`. We prove
@@ -75,7 +75,7 @@ under `DFST`), and the `O(N ^ 2)` worst-case conflict-check complexity bound.
 
 ## Source correspondence
 
-Corresponds to `arXiv:2103.14290v1` (`root.tex`, Section III.A,
+Corresponds to `arXiv:2103.14290v3` (`root.tex`, Section III.A,
 ``, lines 178–262):
 * Algorithm 1 (``, lines 200–213) and Algorithm 2 (``,
   lines 216–229): `parentCandidates`, `maxDivergingDepth`, `crossingDepthSet`, `validOptParents`,

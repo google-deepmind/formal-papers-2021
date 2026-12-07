@@ -7,7 +7,7 @@ module
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without
    warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See
-   Papers/arxiv-2102.07609/README.md.
+   README.md.
 -/
 
 public import PaperLib.Analysis.LipschitzSelection.Conjectures
@@ -26,43 +26,43 @@ Set-Valued Mapping*, `arXiv:2102.07609v2`
 ## Main declarations
 
 - **Two-dimensional commutation & zero-radius three-set lemma**:
-  `Papers.«arxiv-2102.07609».sInter_add_closedBall_eq_iInter_finrank_le_two`,
-  `Papers.«arxiv-2102.07609».sInter_closedThickening_eq_iInter_finrank_le_two`,
-  `Papers.«arxiv-2102.07609».inter_three_add_closedBall_subset_zero`.
+  `Papers.arxiv_2102_07609.sInter_add_closedBall_eq_iInter_finrank_le_two`,
+  `Papers.arxiv_2102_07609.sInter_closedThickening_eq_iInter_finrank_le_two`,
+  `Papers.arxiv_2102_07609.inter_three_add_closedBall_subset_zero`.
 - **Extension, first refinement, and tree-orbit representation**:
-  `Papers.«arxiv-2102.07609».exists_lipschitzWith_extension_of_finset_four`,
-  `Papers.«arxiv-2102.07609».balancedRefinement_mem_compactConvexDimLe_two`,
-  `Papers.«arxiv-2102.07609».balancedRefinement_closedThickening_eq_iInter_two`,
-  `Papers.«arxiv-2102.07609».twoDimTreeOrbit`,
-  `Papers.«arxiv-2102.07609».twoDimTreeOrbit_def`,
-  `Papers.«arxiv-2102.07609».twoDimTreeOrbit_self_left`,
-  `Papers.«arxiv-2102.07609».twoDimTreeOrbit_self`,
-  `Papers.«arxiv-2102.07609».mem_twoDimTreeOrbit_iff`,
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_pair_eq_iInter_twoDimTreeOrbit`.
+  `Papers.arxiv_2102_07609.exists_lipschitzWith_extension_of_finset_four`,
+  `Papers.arxiv_2102_07609.balancedRefinement_mem_compactConvexDimLe_two`,
+  `Papers.arxiv_2102_07609.balancedRefinement_closedThickening_eq_iInter_two`,
+  `Papers.arxiv_2102_07609.twoDimTreeOrbit`,
+  `Papers.arxiv_2102_07609.twoDimTreeOrbit_def`,
+  `Papers.arxiv_2102_07609.twoDimTreeOrbit_self_left`,
+  `Papers.arxiv_2102_07609.twoDimTreeOrbit_self`,
+  `Papers.arxiv_2102_07609.mem_twoDimTreeOrbit_iff`,
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_pair_eq_iInter_twoDimTreeOrbit`.
 - **Nonemptiness and thickened `F^[2]` intersection representation**:
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_pair_nonempty_two`,
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_pair_closedThickening_eq_iInter_two`,
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_pair_add_closedBall_eq_iInter_two`.
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_pair_nonempty_two`,
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_pair_closedThickening_eq_iInter_two`,
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_pair_add_closedBall_eq_iInter_two`.
 
 ## Source correspondence
 
-- `\label{CL-D}`:
-  `Papers.«arxiv-2102.07609».exists_lipschitzWith_extension_of_finset_four`.
-- `\label{H-IN}`, `\label{H-SM}`:
-  `Papers.«arxiv-2102.07609».sInter_add_closedBall_eq_iInter_finrank_le_two`,
-  `Papers.«arxiv-2102.07609».sInter_closedThickening_eq_iInter_finrank_le_two`.
-- `\label{G-NE1}`:
-  `Papers.«arxiv-2102.07609».balancedRefinement_mem_compactConvexDimLe_two`,
-  `Papers.«arxiv-2102.07609».balancedRefinement_closedThickening_eq_iInter_two`.
-- `\label{REP-G}`, `\label{H-D}`, `\label{G-XP}`:
-  `Papers.«arxiv-2102.07609».twoDimTreeOrbit`,
-  `Papers.«arxiv-2102.07609».mem_twoDimTreeOrbit_iff`,
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_pair_eq_iInter_twoDimTreeOrbit`.
-- `\label{N-EM}`:
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_pair_nonempty_two`.
-- `\label{L-AW}`, `\label{GX-1}`:
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_pair_closedThickening_eq_iInter_two`,
-  `Papers.«arxiv-2102.07609».iteratedBalancedRefinement_pair_add_closedBall_eq_iInter_two`.
+- Claim 3.3:
+  `Papers.arxiv_2102_07609.exists_lipschitzWith_extension_of_finset_four`.
+- Lemma 3.4, Eq. (3.5):
+  `Papers.arxiv_2102_07609.sInter_add_closedBall_eq_iInter_finrank_le_two`,
+  `Papers.arxiv_2102_07609.sInter_closedThickening_eq_iInter_finrank_le_two`.
+- Lemma 3.5:
+  `Papers.arxiv_2102_07609.balancedRefinement_mem_compactConvexDimLe_two`,
+  `Papers.arxiv_2102_07609.balancedRefinement_closedThickening_eq_iInter_two`.
+- Lemma 3.6, Eq. (3.8), Eq. (3.9):
+  `Papers.arxiv_2102_07609.twoDimTreeOrbit`,
+  `Papers.arxiv_2102_07609.mem_twoDimTreeOrbit_iff`,
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_pair_eq_iInter_twoDimTreeOrbit`.
+- Proposition 3.8:
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_pair_nonempty_two`.
+- Lemma 3.9, Eq. (3.27):
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_pair_closedThickening_eq_iInter_two`,
+  `Papers.arxiv_2102_07609.iteratedBalancedRefinement_pair_add_closedBall_eq_iInter_two`.
 -/
 
 namespace Papers.arxiv_2102_07609
@@ -72,7 +72,7 @@ public section
 open Set Convex Metric
 open scoped NNReal ENNReal Pointwise
 
-/-! ### 1. Intersection-ball commutation and zero-radius three-set lemma (`\label{H-IN}`) -/
+/-! ### 1. Intersection-ball commutation and zero-radius three-set lemma (Lemma 3.4) -/
 
 section TwoDimCommutation
 
@@ -111,7 +111,7 @@ private lemma helly_four_of_omit (hdim : Module.finrank ℝ X ≤ 2) {A : Fin 4 
     Set.mem_iInter₂.mp hy 1 (Finset.mem_univ _), Set.mem_iInter₂.mp hy 2 (Finset.mem_univ _),
     Set.mem_iInter₂.mp hy 3 (Finset.mem_univ _)⟩
 
-/-- **Two-dimensional intersection-ball commutation** (`\label{H-IN}`, `\label{H-SM}`): in a real
+/-- **Two-dimensional intersection-ball commutation** (Lemma 3.4, Eq. (3.5)): in a real
 normed vector space `X` of dimension at most `2`, for any family `𝒦` of closed convex subsets with
 nonempty intersection and any `0 ≤ τ`,
 `(⋂₀ 𝒦) + B(0, τ) = ⋂ K ∈ 𝒦, ⋂ K' ∈ 𝒦, ((K ∩ K') + B(0, τ))`. -/
@@ -165,7 +165,7 @@ theorem sInter_add_closedBall_eq_iInter_finrank_le_two (hdim : Module.finrank �
     exact Metric.mem_closedBall.mp (Set.mem_sInter.mp hy B (Set.mem_insert B 𝒦))
 
 /-- Extended-radius (`r : ℝ≥0∞`) version of `sInter_add_closedBall_eq_iInter_finrank_le_two`
-(`\label{H-IN}`, `\label{H-SM}`), covering both finite radii and `r = ⊤`. -/
+(Lemma 3.4, Eq. (3.5)), covering both finite radii and `r = ⊤`. -/
 theorem sInter_closedThickening_eq_iInter_finrank_le_two (hdim : Module.finrank ℝ X ≤ 2)
     {𝒦 : Set (Set X)} (h_closed : ∀ K ∈ 𝒦, IsClosed K) (h_convex : ∀ K ∈ 𝒦, Convex ℝ K)
     (hne : (⋂₀ 𝒦).Nonempty) (r : ℝ≥0∞) :
@@ -184,7 +184,7 @@ theorem sInter_closedThickening_eq_iInter_finrank_le_two (hdim : Module.finrank 
       (NNReal.coe_nonneg r)
 
 /-- Zero-radius (`r = 0`) companion to the two-dimensional three-set neighborhood inclusion
-(`\label{P-F3}`): if `C, C₁, C₂` are convex sets in a real normed space of dimension at most `2`
+(Proposition 2.6): if `C, C₁, C₂` are convex sets in a real normed space of dimension at most `2`
 with `(C₁ ∩ C₂ ∩ C).Nonempty`, `0 ≤ ε`, and `1 ≤ θ`, then
 `((C₁ ∩ C₂) + B(0, ε)) ∩ ((C₁ ∩ C) + B(0, ε)) ∩ ((C₂ ∩ C) + B(0, ε)) ⊆
   (C₁ ∩ C₂ ∩ C) + B(0, θ * ε)`. -/
@@ -260,7 +260,7 @@ private lemma exists_global_lipschitzWith_four {F : M → Set X}
   exact ⟨g, hg_lip, hgF x₁ (by simp [S]), hgF x₂ (by simp [S]), hgF x₃ (by simp [S]),
     hgF x₄ (by simp [S])⟩
 
-/-- **Finite-subset Lipschitz extension of `4`-point selections** (`\label{CL-D}`): if `X` is
+/-- **Finite-subset Lipschitz extension of `4`-point selections** (Claim 3.3): if `X` is
 finite-dimensional, `0 < λ₁`, `lipschitzExtConst M X ≤ λ₁`, and `F` admits `1`-Lipschitz
 selections on all subsets of cardinality at most `4`, then for any finite `S ⊆ S'` with
 `S.card ≤ 4`, there exists a `λ₁`-Lipschitz map `f : S' → X` with `f x ∈ F x` on `S`. -/
@@ -272,7 +272,7 @@ theorem exists_lipschitzWith_extension_of_finset_four {F : M → Set X}
   obtain ⟨g, hg_lip, hgF⟩ := exists_global_lipschitzWith_of_finset_four hFS hlam₁ hext hcard
   exact ⟨fun x ↦ g x.1, fun x y ↦ hg_lip x.1 y.1, fun x ↦ hgF x.1 x.2⟩
 
-/-- **First balanced refinement membership in `compactConvexDimLe 2 X`** (`\label{G-NE1}`, part 1):
+/-- **First balanced refinement membership in `compactConvexDimLe 2 X`** (Lemma 3.5, part 1):
 in a real normed vector space `X` of dimension at most `2`, if `F : M → compactConvexDimLe 2 X`
 satisfies the `(4, 1)`-finite selection condition, `0 < λ₁`, and `lipschitzExtConst M X ≤ λ₁`,
 then `balancedRefinement λ₁ F x ∈ compactConvexDimLe 2 X` for every `x : M`. -/
@@ -299,7 +299,7 @@ theorem balancedRefinement_mem_compactConvexDimLe_two (hdim : Module.finrank ℝ
           hφ_lip x (idx ⟨K, hK⟩)⟩
   simpa [balancedRefinement_def, g, Set.sInter_range] using hne
 
-/-- **Intersection representation of thickened first balanced refinements** (`\label{G-NE1}`,
+/-- **Intersection representation of thickened first balanced refinements** (Lemma 3.5,
 part 2): for any `z : M` and any extended radius `r : ℝ≥0∞` (in particular
 `r = (λ₂ : ℝ≥0∞) * edist x z`),
 `closedThickening (balancedRefinement λ₁ F z) r =
@@ -333,7 +333,7 @@ variable {M X : Type*} [PseudoEMetricSpace M] [NormedAddCommGroup X]
 /-- The two-dimensional tree-orbit set
 `T_x(u, u', u'') = ((F u' + closedEBall 0 (λ₁ * edist u' u)) ∩
   (F u'' + closedEBall 0 (λ₁ * edist u'' u))) + closedEBall 0 (λ₂ * edist u x)`
-appearing in the intersection representation of `F^[2]` (`\label{H-D}`, `\label{G-XP}`). -/
+appearing in the intersection representation of `F^[2]` (Eq. (3.8), Eq. (3.9)). -/
 @[expose] noncomputable def twoDimTreeOrbit (lam₁ lam₂ : ℝ≥0) (F : M → Set X)
     (x u u' u'' : M) : Set X :=
   closedThickening
@@ -360,7 +360,7 @@ theorem twoDimTreeOrbit_self (lam₁ lam₂ : ℝ≥0) (F : M → Set X) (x : M)
     twoDimTreeOrbit lam₁ lam₂ F x x x x = F x := by
   simp
 
-/-- Metric-tree orbit characterization of `twoDimTreeOrbit` (`\label{H-D}`):
+/-- Metric-tree orbit characterization of `twoDimTreeOrbit` (Eq. (3.8)):
 `a ∈ T_x(u, u', u'')` holds if and only if there exist `gu, gu', gu'' : X` with `gu' ∈ F u'`,
 `gu'' ∈ F u''`, `edist gu' gu ≤ λ₁ * edist u' u`, `edist gu'' gu ≤ λ₁ * edist u'' u`, and
 `edist gu a ≤ λ₂ * edist u x`. -/
@@ -389,8 +389,8 @@ section SecondRefinementRepresentationAndNonemptiness
 variable {M X : Type*} [PseudoEMetricSpace M] [NormedAddCommGroup X] [NormedSpace ℝ X]
   [FiniteDimensional ℝ X]
 
-/-- **Tree-orbit intersection representation of the second balanced refinement** (`\label{REP-G}`,
-`\label{G-XP}`): `iteratedBalancedRefinement [λ₁, λ₂] F x =
+/-- **Tree-orbit intersection representation of the second balanced refinement** (Lemma 3.6,
+Eq. (3.9)): `iteratedBalancedRefinement [λ₁, λ₂] F x =
   ⋂ u : M, ⋂ u' : M, ⋂ u'' : M, twoDimTreeOrbit λ₁ λ₂ F x u u' u''`. -/
 theorem iteratedBalancedRefinement_pair_eq_iInter_twoDimTreeOrbit
     (hdim : Module.finrank ℝ X ≤ 2) {F : M → Set X} (hF : ∀ z, F z ∈ compactConvexDimLe 2 X)
@@ -677,7 +677,7 @@ private lemma three_treeOrbits_nonempty (hdim : Module.finrank ℝ X ≤ 2)
       · obtain ⟨z, ⟨hz2, hz3⟩, hz1⟩ := h _ _ _ _ _ _ _ _ _ h23 h31; exact ⟨z, ⟨hz1, hz2⟩, hz3⟩
       · obtain ⟨z, ⟨hz3, hz2⟩, hz1⟩ := h _ _ _ _ _ _ _ _ _ h32 h21; exact ⟨z, ⟨hz1, hz2⟩, hz3⟩
 
-/-- **Nonemptiness of the second balanced refinement** (`\label{N-EM}`): in a real normed vector
+/-- **Nonemptiness of the second balanced refinement** (Proposition 3.8): in a real normed vector
 space `X` of dimension at most `2`, if `F : M → compactConvexDimLe 2 X` admits `1`-Lipschitz
 selections on all subsets of cardinality at most `4`, `0 < λ₁`, `lipschitzExtConst M X ≤ λ₁`, and
 `3 * λ₁ ≤ λ₂`, then `iteratedBalancedRefinement [λ₁, λ₂] F x` is nonempty for every `x : M`. -/
@@ -715,8 +715,8 @@ theorem iteratedBalancedRefinement_pair_nonempty_two (hdim : Module.finrank ℝ 
       ⋂ u : M, ⋂ u' : M, ⋂ u'' : M, twoDimTreeOrbit lam₁ lam₂ F x u u' u'' := by ext v; simp [g]
   rwa [hsInter_eq] at hne
 
-/-- **Thickened second balanced refinement intersection formula (`ℝ≥0∞` form)** (`\label{L-AW}`,
-`\label{GX-1}`): for every `τ : ℝ≥0∞` and `x : M`,
+/-- **Thickened second balanced refinement intersection formula (`ℝ≥0∞` form)** (Lemma 3.9,
+Eq. (3.27)): for every `τ : ℝ≥0∞` and `x : M`,
 `closedThickening (iteratedBalancedRefinement [λ₁, λ₂] F x) τ =
   ⋂ u u' u'' v v' v'', closedThickening (T_x(u, u', u'') ∩ T_x(v, v', v'')) τ`. -/
 theorem iteratedBalancedRefinement_pair_closedThickening_eq_iInter_two
@@ -741,8 +741,8 @@ theorem iteratedBalancedRefinement_pair_closedThickening_eq_iInter_two
       h _ (Set.mem_range_self (u, u', u'')) _ (Set.mem_range_self (v, v', v'')),
     by rintro h _ ⟨⟨u, u', u''⟩, rfl⟩ _ ⟨⟨v, v', v''⟩, rfl⟩; exact h u u' u'' v v' v''⟩
 
-/-- **Thickened second balanced refinement intersection formula (real-ball form)** (`\label{L-AW}`,
-`\label{GX-1}`): for every `0 ≤ τ` and `x : M`,
+/-- **Thickened second balanced refinement intersection formula (real-ball form)** (Lemma 3.9,
+Eq. (3.27)): for every `0 ≤ τ` and `x : M`,
 `iteratedBalancedRefinement [λ₁, λ₂] F x + B(0, τ) =
   ⋂ u u' u'' v v' v'', ((T_x(u, u', u'') ∩ T_x(v, v', v'')) + B(0, τ))`. -/
 theorem iteratedBalancedRefinement_pair_add_closedBall_eq_iInter_two

@@ -23,7 +23,7 @@ import Mathlib.Topology.MetricSpace.PiNat
 
 This module develops the geometric, combinatorial, and topological foundations of ordered node
 systems in the unit interval $[0, 1]$ for the sum-of-translates method of Farkas, Nagy, and
-Révész (`arXiv:2112.10169v2`):
+Révész (`arXiv:2112.10169v3`):
 
 1. **Open, closed, and degenerate simplices**: `Papers.arxiv_2112_10169.openSimplex` ($S_n$),
    `Papers.arxiv_2112_10169.closedSimplex` ($\overline{S}_n$), and
@@ -94,7 +94,7 @@ Révész (`arXiv:2112.10169v2`):
 
 ## Source correspondence
 
-Anchored to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v2`):
+Anchored to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v3`):
 
 - `\label{sec:basics}` (lines 318–332, 354–357): `Papers.arxiv_2112_10169.openSimplex`,
   `Papers.arxiv_2112_10169.closedSimplex`, `Papers.arxiv_2112_10169.weightedPointCount`,
@@ -114,7 +114,7 @@ Anchored to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v2`):
 
 ## Formalization Notes
 
-- In `arXiv:2112.10169v2`, Section 2 (lines 451–452), the text remarks that $S = Y$ holds if and
+- In `arXiv:2112.10169v3`, Section 2 (lines 451–452), the text remarks that $S = Y$ holds if and
   only if the singularity set $X \subseteq [0, 1]$ has empty interior. For $n \ge 2$ this
   equivalence holds verbatim
   (`Papers.arxiv_2112_10169.interlacingSet_Icc_diff_eq_openSimplex_iff`). For

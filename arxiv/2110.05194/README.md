@@ -1,10 +1,12 @@
-# A note on some properties of the $\lambda$-Polynomial (`arXiv:2110.05194v1`)
+# A note on some properties of the $\lambda$-Polynomial (`arXiv:2110.05194v2`)
 
-Lean 4 formalization of David Bodiu, *A note on some properties of the $\lambda$-Polynomial* (`arXiv:2110.05194v1`, 2021).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of David Bodiu, *A note on some properties of the $\lambda$-Polynomial* (`arXiv:2110.05194v2`, 2021).
 
 ## Formalization Notes
 
-Formalization notes for David Bodiu, *A note on some properties of the $\lambda$-Polynomial* (`arXiv:2110.05194v1`).
+Formalization notes for David Bodiu, *A note on some properties of the $\lambda$-Polynomial* (`arXiv:2110.05194v2`).
 
 None.
 
@@ -13,14 +15,14 @@ None.
 - **Title**: *A note on some properties of the $\lambda$-Polynomial*
 - **Author(s)**: David Bodiu
 - **Copyright**: Copyright © 2021 David Bodiu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.05194 (`arXiv:2110.05194v1`); arXiv math.GM (2021)
+- **Source**: https://arxiv.org/abs/2110.05194 (`arXiv:2110.05194v2`); arXiv math.GM (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-Every definition, lemma, proposition, theorem, corollary, and remark in `sample.tex` (lines 1–235, `arXiv:2110.05194v1`)—including the cited Gauss lemma on unique $m$-th roots in $\mathbb{Z}/p\mathbb{Z}$ when $\gcd(m, p - 1) = 1$—is formalized and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+Every definition, lemma, proposition, theorem, corollary, and remark in `sample.tex` (lines 1–235, `arXiv:2110.05194v2`)—including the cited Gauss lemma on unique $m$-th roots in $\mathbb{Z}/p\mathbb{Z}$ when $\gcd(m, p - 1) = 1$—is formalized and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Module Map
 

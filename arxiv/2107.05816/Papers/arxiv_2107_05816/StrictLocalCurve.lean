@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Mengmeng Song, Hongying Liu, Yong Xia,
 "On Local Minimizers of Quadratically Constrained Nonconvex Homogeneous Quadratic Optimization
-with at Most Two Constraints", arXiv:2107.05816 (v1), https://arxiv.org/abs/2107.05816.
+with at Most Two Constraints", arXiv:2107.05816 (v2), https://arxiv.org/abs/2107.05816.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,7 +23,7 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 # Feasible Curve Constructions for Tangent Null Directions of `(QQ2)`
 
 Formalization of the feasible-curve impossibility arguments in Section 4.2
-of `HCDT_20200429.tex` (`arXiv:2107.05816v1`) on
+of `HCDT_20200429.tex` (`arXiv:2107.05816v2`) on
 `EuclideanSpace ℝ n`:
 
 1. **Case (b) (`G *ᵥ vBar = 0`, `quadForm (A₂ - A₁) vBar ≠ 0`)**:
@@ -44,7 +44,7 @@ of `HCDT_20200429.tex` (`arXiv:2107.05816v1`) on
 ## Source correspondence
 
 Formalizes Cases (b) and (c) in the proof of Theorem 4.4 of
-`HCDT_20200429.tex` (`arXiv:2107.05816v1`).
+`HCDT_20200429.tex` (`arXiv:2107.05816v2`).
 
 ## Formalization Notes
 

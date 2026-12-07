@@ -1,10 +1,12 @@
-# $\varepsilon$-Isometric Dimension Reduction for Incompressible Subsets of $\ell_p$ (`arXiv:2109.06602v2`)
+# $\varepsilon$-Isometric Dimension Reduction for Incompressible Subsets of $\ell_p$ (`arXiv:2109.06602v3`)
 
-Lean 4 formalization of Alexandros Eskenazis, *"$\varepsilon$-Isometric Dimension Reduction for Incompressible Subsets of $\ell_p$"*, `arXiv:2109.06602v2` (`arXiv:2109.06602`, *Discrete & Computational Geometry*, 2023).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Alexandros Eskenazis, *"$\varepsilon$-Isometric Dimension Reduction for Incompressible Subsets of $\ell_p$"*, `arXiv:2109.06602v3` (`arXiv:2109.06602`, *Discrete & Computational Geometry*, 2023).
 
 ## Formalization Notes
 
-Source: Alexandros Eskenazis, *"$\varepsilon$-Isometric Dimension Reduction for Incompressible Subsets of $\ell_p$"*, `arXiv:2109.06602v2` (`arXiv:2109.06602`; *Discrete & Computational Geometry*, 2023, DOI: https://doi.org/10.1007/s00454-023-00587-w; `quasi-dimension.tex`).
+Source: Alexandros Eskenazis, *"$\varepsilon$-Isometric Dimension Reduction for Incompressible Subsets of $\ell_p$"*, `arXiv:2109.06602v3` (`arXiv:2109.06602`; *Discrete & Computational Geometry*, 2023, DOI: https://doi.org/10.1007/s00454-023-00587-w; `quasi-dimension.tex`).
 
 During formalization under standard Lean axioms, three statement discrepancies were identified in Section 2.3. Each item below cites the compiled TeX location, links the corresponding counterexample proved on canonical `MeasureTheory.Lp` probability spaces in `Papers/arxiv_2109_06602/ErrataDisproofs.lean`, and records the adjusted formulations proved in `Papers/arxiv_2109_06602/MaureyFactorization.lean`.
 
@@ -45,7 +47,7 @@ During formalization under standard Lean axioms, three statement discrepancies w
 - **Title**: *$\varepsilon$-Isometric Dimension Reduction for Incompressible Subsets of $\ell_p$*
 - **Author(s)**: Alexandros Eskenazis
 - **Copyright**: Copyright © 2023 Alexandros Eskenazis (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.06602 (`arXiv:2109.06602`, staged TeX version `arXiv:2109.06602v2`); DOI: https://doi.org/10.1007/s00454-023-00587-w; *Discrete & Computational Geometry*
+- **Source**: https://arxiv.org/abs/2109.06602 (`arXiv:2109.06602`, staged TeX version `arXiv:2109.06602v3`); DOI: https://doi.org/10.1007/s00454-023-00587-w; *Discrete & Computational Geometry*
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -54,7 +56,7 @@ During formalization under standard Lean axioms, three statement discrepancies w
 
 ## Scope
 
-Every mathematical definition, lemma, proposition, theorem, corollary, proof argument, and quantitative remark in `quasi-dimension.tex` (`arXiv:2109.06602v2`) is formalized **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with **zero** external `megatheorem` axioms and **zero** open-conjecture hypotheses:
+Every mathematical definition, lemma, proposition, theorem, corollary, proof argument, and quantitative remark in `quasi-dimension.tex` (`arXiv:2109.06602v3`) is formalized **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with **zero** external `megatheorem` axioms and **zero** open-conjecture hypotheses:
 
 - All classical prerequisites used in the paper's proofs — $2$-uniform smoothness of $\ell_q^d$ ($q \ge 2$) and Ivanov's deterministic greedy Maurey approximation in $\ell_q^d$ and $\ell_\infty^N$, Schechtman–Zinn subgaussian concentration for the $\ell_\infty^n$-norm on the Euclidean sphere, and Haar orthogonal-group averaging — are proved from first principles under standard Lean axioms in `PaperLib/`.
 - Three minor statement discrepancies in Section 2.3 (Proposition 11 for the identically zero family, and Remark 12 / Eq. (47) regarding $\nu(S_s)$ vs. $\mu(S_s)$ normalization and sampling cells with replacement) are documented with counterexamples on canonical `MeasureTheory.Lp` probability spaces and adjusted formulations; see `## Formalization Notes`.

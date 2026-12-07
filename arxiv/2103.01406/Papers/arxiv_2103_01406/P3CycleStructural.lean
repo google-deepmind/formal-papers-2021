@@ -35,7 +35,7 @@ standard Lean axioms.
 
 ## Formalization notes
 
-- **`\label{lem-P3Cnm3}` ($k - l$ range)**: In `arXiv:2103.01406v1` (line 582), the proof cites
+- **`\label{lem-P3Cnm3}` ($k - l$ range)**: In `arXiv:2103.01406v2` (line 582), the proof cites
   `\label{lem-smoothing}` while writing $|S| \ge \gamma_s(P_3 \mathbin{\square} P_{k - l}) + l$
   and $k - l \in \{4, 7\}$ (the non-trivial equality locus for $P_3 \mathbin{\square} C_{k - l}$,
   whereas $P_3 \mathbin{\square} P_m$ achieves $m + 1$ for $m \le 7$ and $m = 9$, and under the
@@ -43,7 +43,7 @@ standard Lean axioms.
   the verified formula for $\gamma_s(P_3 \mathbin{\square} P_m)$,
   `typeCount_three_eq_zero_of_card_eq_succ` holds unconditionally for all $k \ge 3$ with
   $k \equiv 1 \pmod{3}$ and $\gamma_s(P_3 \mathbin{\square} C_{k - 3}) = k - 1$.
-- **`\label{lem-P3Cnm02}` (internal reference and sharp bound)**: In `arXiv:2103.01406v1`
+- **`\label{lem-P3Cnm02}` (internal reference and sharp bound)**: In `arXiv:2103.01406v2`
   (line 611), the proof cites `\label{lem-P3Cnm02}` in place of `\label{lem-P3Cn1s}` and
   deduces $k \le 14$ when $m_0 = 1$ (in fact $k \le 13$). We prove the sharp bound for all
   $k \ge 14$ (`two_le_typeCount_zero_of_fourteen_le`) and $k \ge 15$
@@ -954,7 +954,7 @@ theorem two_le_typeCount_zero_of_fifteen_le {k : ℕ} (hk : 15 ≤ k) (hmod : k 
     2 ≤ typeCount S 0 :=
   two_le_typeCount_zero_of_fourteen_le (by omega) hmod hS hcard hprev
 
-/-- Lemma `\label{lem-P3Cnm02}` for $k \ge 29$ (as stated in `arXiv:2103.01406v1`). -/
+/-- Lemma `\label{lem-P3Cnm02}` for $k \ge 29$ (as stated in `arXiv:2103.01406v2`). -/
 theorem two_le_typeCount_zero_of_twenty_nine_le {k : ℕ} (hk : 29 ≤ k) (hmod : k % 3 = 1)
     {S : Finset (Fin 3 × Fin k)}
     (hS : IsSecureDominatingSet (pathGraph 3 □ cycleGraph k) (S : Set (Fin 3 × Fin k)))

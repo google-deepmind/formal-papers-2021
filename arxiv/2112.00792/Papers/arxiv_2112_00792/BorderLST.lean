@@ -11,11 +11,14 @@ module
    original authors is implied. See README.md.
 -/
 
+public import CslibFrontier.Computability.Circuit.Arithmetic.Border
 public import CslibFrontier.Computability.Circuit.Arithmetic.CircuitLowerBound
-public import Papers.arxiv_2112_00792.Border
-public import Papers.arxiv_2112_00792.MatrixRank
+public import Mathlib.RingTheory.HahnSeries.PowerSeries
+public import Mathlib.RingTheory.LaurentSeries
+public import Mathlib.RingTheory.PowerSeries.Basic
 
-import Mathlib.RingTheory.HahnSeries.PowerSeries
+import Papers.arxiv_2112_00792.Border
+import Papers.arxiv_2112_00792.MatrixRank
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring

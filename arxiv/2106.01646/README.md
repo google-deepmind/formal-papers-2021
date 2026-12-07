@@ -1,5 +1,7 @@
 # Towards Coercive Boundary Element Methods for the Wave Equation
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Olaf Steinbach, Carolina Urzúa-Torres, and Marco Zank,
 *Towards coercive boundary element methods for the wave equation* (`arXiv:2106.01646v1`).
 

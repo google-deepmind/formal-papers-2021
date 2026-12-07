@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Khodr Shamseddine, "On the analyticity of
    WLUD^\infty functions of one variable and WLUD^\infty functions of several variables in a
-   complete non-Archimedean valued field", arXiv:2108.12933 (v1),
+   complete non-Archimedean valued field", arXiv:2108.12933 (v2),
    https://arxiv.org/abs/2108.12933. Original paper copyright (c) 2021 Khodr Shamseddine,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -24,7 +24,7 @@ This module proves $C^1$ and $C^2$ regularity, derivative inheritance, local con
 algebraic/compositional closure (`+`, `-`, scalar multiplication, `*`, and `∘`) for `WLUD`
 functions over a linearly ordered field `𝒩`, as well as $C^2$ regularity (`iterOrderedDeriv 2 f`
 continuous) and `WLUD` inheritance (`orderedDeriv f` is `WLUD`) for `WLUD^2` functions, following
-Section 2 of Khodr Shamseddine (`arXiv:2108.12933v1`).
+Section 2 of Khodr Shamseddine (`arXiv:2108.12933v2`).
 
 ## Main declarations
 

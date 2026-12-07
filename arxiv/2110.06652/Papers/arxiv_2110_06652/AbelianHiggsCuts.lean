@@ -32,14 +32,14 @@ Lean axioms.
 
 * `Papers.arxiv_2110_06652.weakCut_card_bound_of_abelian_selfStable`,
   `Papers.arxiv_2110_06652.weakCut_card_le_compl_sub_card_add_one`: Proposition 3.2
-  (``, Section 3.2 and Appendix A.5).
+  (Proposition A.10, Section 3.2 and Appendix A.5).
 * `Papers.arxiv_2110_06652.Cyclic433`, `Papers.arxiv_2110_06652.Cyclic433.isCut_cut01`,
   `Papers.arxiv_2110_06652.exists_generic_selfStable_cyclic433`: sharp `(4, 3, 3)` cyclic quiver
   saturating the weak-cut bound with an explicit generic potential and self-stable Abelian witness.
 
 ## Source correspondence
 
-* Section 3.2, Appendix A.5 (``)
+* Section 3.2, Appendix A.5 (Proposition A.10)
 
 ## Formalization notes
 
@@ -56,7 +56,7 @@ open scoped BigOperators Topology
 universe u v
 
 /-! ### 1. Weak-Cut Cardinality Bound for Abelian Self-Stable Representations
-(``, Section 3.2 and Appendix A.5) -/
+(Proposition 3.2 / Proposition A.10, Section 3.2 and Appendix A.5) -/
 
 section AbelianWeakCutBound
 

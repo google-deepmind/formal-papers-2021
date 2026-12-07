@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sven Puchinger, Johan Rosenkilde, Grigory
-   Solomatov, "Improved Power Decoding of Algebraic Geometry Codes", arXiv:2105.00178 (v1),
+   Solomatov, "Improved Power Decoding of Algebraic Geometry Codes", arXiv:2105.00178 (v2),
    https://arxiv.org/abs/2105.00178. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import TauCeti.FieldTheory.FunctionField.Consequences.HighDegree
 # Linear Algebra of the Key Equations and Power Decoding Algorithm
 
 This module formalizes Section 4 of Puchinger, Rosenkilde, and Solomatov,
-*Improved Power Decoding of Algebraic Geometry Codes* (`arXiv:2105.00178v1`), under standard Lean
+*Improved Power Decoding of Algebraic Geometry Codes* (`arXiv:2105.00178v2`), under standard Lean
 axioms:
 
 - **Canonical Riemann–Roch bases and multiplication matrices (`rrBasis`, `mulMatrix`)**:
@@ -34,7 +34,7 @@ axioms:
 - **Linearized key-equation problem (`LinearizedKeyEqSpace`, `IsLinearizedKeyEqSolution`)**:
   the solution space of Problem 4.1, containment of the special solution `(Λ f^t, Λ (f - R)^j)`
   from `(2)`, the block matrices `U_t`, left kernel matrices `K_t`, and full system matrix `U`,
-  proving `LinearizedKeyEqSpace ≃ₗ[k] ker U` (extending Lemma `lem:U_k` and Corollary `cor:U` to
+  proving `LinearizedKeyEqSpace ≃ₗ[k] ker U` (extending `Lemma 4.2` and `Corollary 4.3` to
   exact equivalence) and `ν > ε + 1 → 2 ≤ dim ker U`.
 - **Power decoding algorithm (`powerDecode`)**: Algorithm 1 iterating `λ_s = 0, …, sn + g`,
   scalar-multiple invariance, soundness, and recovery when the first one-dimensional solution space
@@ -70,27 +70,31 @@ axioms:
   `Papers.arxiv_2105_00178.PointedGoppaCode.two_le_finrank_linearizedKeyEqSpace_of_rows_lt`:
   explicit linear system representation `U` and kernel equivalence.
 - `Papers.arxiv_2105_00178.PointedGoppaCode.powerDecode`,
+  `Papers.arxiv_2105_00178.PointedGoppaCode.decodeFromOneDimSpace_eq_of_mem`,
   `Papers.arxiv_2105_00178.PointedGoppaCode.powerDecode_sound`,
   `Papers.arxiv_2105_00178.PointedGoppaCode.powerDecode_recovers_unique`:
   Algorithm 1 and its correctness properties.
 
 ## Source correspondence
 
-- `power-decoding-ag.tex` (`arXiv:2105.00178v1`, Section 4):
-  - ``: `LinearizedKeyEqSpace`, `IsLinearizedKeyEqSolution`.
-  - Equation `(2)` (``): `specialSolution`,
+- `power-decoding-ag.tex` (`arXiv:2105.00178v2`, Section 4):
+  - `Problem 4.1` (`power-decoding-ag.tex:289-301`): `LinearizedKeyEqSpace`,
+    `IsLinearizedKeyEqSolution`.
+  - `Eq. (2)` (`power-decoding-ag.tex:304-307`): `specialSolution`,
     `specialSolution_isLinearizedKeyEqSolution`.
-  - ``: `powerDecode`, `powerDecode_scalar_invariant`, `powerDecode_sound`,
-    `powerDecode_recovers_unique`.
+  - `Algorithm 1` (`power-decoding-ag.tex:320-336`): `powerDecode`,
+    `decodeFromOneDimSpace_eq_of_mem`, `powerDecode_sound`, `powerDecode_recovers_unique`.
   - Canonical bases & multiplication matrices: `rrBasis`, `list_ofFn_rrBasis_eq_iff`, `coordVec`,
     `evalCoord`, `mulMatrix`, `interpMatrix`.
-  - `` & ``: `uBlock`, `uBlock_mulVec_packVec`, `leftKernelBlock`,
-    `systemMatrix`, `systemMatrix_mulVec_packVec_eq_zero`, `linearizedKeyEqEquivKer`.
+  - `Lemma 4.2` & `Corollary 4.3` (`power-decoding-ag.tex:358-439`, `Eq. (3)`): `uBlock`,
+    `uBlock_mulVec_packVec`, `leftKernelBlock`, `systemMatrix`,
+    `systemMatrix_mulVec_packVec_eq_zero`, `linearizedKeyEqEquivKer`.
 
 ## Formalization Notes
 
-- Lemma `` requires `0 ≤ ρ` so that `V_t ≤ Q_t` and `1 ∈ L(Q_t - V_t)`.
-- Equation `(2)` and Algorithm 1 require `1 ≤ s` for `ψ_0` to exist and be nonzero.
+- `Lemma 4.2` (`power-decoding-ag.tex:358-402`) requires `0 ≤ ρ` so that `V_t ≤ Q_t` and
+  `1 ∈ L(Q_t - V_t)`.
+- `Eq. (2)` and `Algorithm 1` require `1 ≤ s` for `ψ_0` to exist and be nonzero.
 -/
 
 public section
@@ -631,7 +635,7 @@ theorem specialSolution_isLinearizedKeyEqSolution {r e : Fin n → k} {s l : ℕ
 
 end LinearizedProblem
 
-/-! ### Explicit linear system `U` (`lem:U_k` and `cor:U`) -/
+/-! ### Explicit linear system `U` (`Lemma 4.2` and `Corollary 4.3`) -/
 
 section MatrixU
 
@@ -1132,7 +1136,7 @@ theorem two_le_finrank_linearizedKeyEqSpace_of_rows_lt (s l : ℕ) (lam ρ : ℤ
 
 end MatrixU
 
-/-! ### Power decoding algorithm (`alg:decoder`) -/
+/-! ### Power decoding algorithm (`Algorithm 1`) -/
 
 section PowerDecoder
 

@@ -1,7 +1,9 @@
 # Control Theory Approach to Continuous-Time Finite State Mean Field Games
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Yurii Averboukh, *"Control theory approach to
-continuous-time finite state mean field games"*, `arXiv:2103.07493v1` (compiled source:
+continuous-time finite state mean field games"*, `arXiv:2103.07493v2` (compiled source:
 `averboukh_finite_mfg_b.tex`).
 
 ## Source & Attribution
@@ -9,7 +11,7 @@ continuous-time finite state mean field games"*, `arXiv:2103.07493v1` (compiled 
 - **Title**: *Control theory approach to continuous-time finite state mean field games*
 - **Author(s)**: Yurii Averboukh
 - **Copyright**: Copyright © 2021 Yurii Averboukh (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.07493 (`arXiv:2103.07493v1`); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2103.07493 (`arXiv:2103.07493v2`); arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -44,7 +46,7 @@ All mathematical objects use shared canonical carriers from `Mathlib`, `TauCeti`
   `PaperLib.Probability.StochasticGeometry.CampbellMecke.*`) for constructing representative-player
   jump processes solving the generator martingale problem.
 
-Minor typographical and statement discrepancies in `arXiv:2103.07493v1`—together with repaired
+Minor typographical and statement discrepancies in `arXiv:2103.07493v2`—together with repaired
 statements, concrete standard-Lean-axioms counterexamples (`signDiscrepancyMFG`,
 `viabilitySignDiscrepancyMFG`, `printedThetaHat`, `twoStateMasterValueShifted`), and intended-domain
 non-vacuity witnesses (`twoStateBenchmarkMFG`, `twoStateMasterMFG`)—are documented in
@@ -82,13 +84,13 @@ lake exe axioms --module 'Papers.arxiv_2103_07493'
 ## Formalization Notes
 
 All notes below refer to the compiled LaTeX source
-`averboukh_finite_mfg_b.tex` (`arXiv:2103.07493v1`) by Yurii
+`averboukh_finite_mfg_b.tex` (`arXiv:2103.07493v2`) by Yurii
 Averboukh. Each item documents a minor typographical or statement discrepancy between the printed
 text and the rest of the paper's internal proof chain, together with the repaired Lean 4
 definitions/theorems and (where applicable) concrete standard-Lean-axioms counterexamples on regular
 games satisfying all standing conditions `(C1)`–`(C3)`.
 
-1. **Terminal boundary argument in the Bellman equation (``, `averboukh_finite_mfg_b.tex:74`, `arXiv:2103.07493v1`)**:
+1. **Terminal boundary argument in the Bellman equation (``, `averboukh_finite_mfg_b.tex:74`, `arXiv:2103.07493v2`)**:
    Line 74 prints the terminal boundary condition as $\phi_i(T) = \sigma(i, T)$, whereas the
    objective (``, line 45), the vector notation $\sigma(m)$ (line 135), and
    the relaxed Bellman equation (``, line 147) evaluate $\sigma$ at the terminal
@@ -98,7 +100,7 @@ games satisfying all standing conditions `(C1)`–`(C3)`.
    `Papers.arxiv_2103_07493.MeanFieldGame.IsMFGSolutionWith` impose
    `φ G.horizon = G.terminalVec (m G.horizon)`.
 
-2. **Arguments and left $\mu$-factor in the classical master equation (`averboukh_finite_mfg_b.tex:89, 96, 108–111`, `arXiv:2103.07493v1`)**:
+2. **Arguments and left $\mu$-factor in the classical master equation (`averboukh_finite_mfg_b.tex:89, 96, 108–111`, `arXiv:2103.07493v2`)**:
    - Line 89 defines $\mathcal{O}(t, m, \phi)$ using $\phi_j(t)$ and $m(t)$ inside the set
      comprehension rather than the pointwise parameters $\phi_j$ and $m$.
    - Both `` (line 96) and the single-valued master equation in the Remark
@@ -117,7 +119,7 @@ games satisfying all standing conditions `(C1)`–`(C3)`.
    (verified on the explicit two-state benchmark in
    `Papers.arxiv_2103_07493.classical_master_eq_twoStateMasterMFG`).
 
-3. **Relaxed Hamiltonian summation index and matrix entry notation (`averboukh_finite_mfg_b.tex:133, 151`, `arXiv:2103.07493v1`)**:
+3. **Relaxed Hamiltonian summation index and matrix entry notation (`averboukh_finite_mfg_b.tex:133, 151`, `arXiv:2103.07493v2`)**:
    On line 133 and in `` (line 151), the summation upper limit is printed as $q$
    instead of the state-space dimension $d$, and $Q(t, m, u)$ stands for the entry
    $Q_{i,j}(t, m, u)$. (In Section 3 prose, line 163 also prints $[r, s]$ where $[s, r]$ with
@@ -126,7 +128,7 @@ games satisfying all standing conditions `(C1)`–`(C3)`.
    (`Papers.arxiv_2103_07493.MeanFieldGame.IsRegular.hamiltonianCoord_eq_sSup_probabilityMeasure`
    and `Papers.arxiv_2103_07493.MeanFieldGame.IsOptimalRelaxedControl`).
 
-4. **Running-payoff integral sign in `J` and control typo in (v) (``, ``, `averboukh_finite_mfg_b.tex:193, 251`, `arXiv:2103.07493v1`)**:
+4. **Running-payoff integral sign in `J` and control typo in (v) (``, ``, `averboukh_finite_mfg_b.tex:193, 251`, `arXiv:2103.07493v2`)**:
    In `` (line 193), the objective functional $J$ is printed with
    $+\int_{t_0}^T \mu(t) g(t, m(t), \nu(t))\,dt$, whereas `` (line 225),
    `` (line 235), the reduced objective $J'$ (line 293), and lines 357–358
@@ -146,7 +148,7 @@ games satisfying all standing conditions `(C1)`–`(C3)`.
      $(\phi^*(\cdot), m^*(\cdot), \mu^*(\cdot), \nu(\cdot))$ prints $\nu(\cdot)$ in place of
      $\nu^*(\cdot)$.
 
-5. **Hamiltonian sign in the auxiliary viability ODE (``, `averboukh_finite_mfg_b.tex:315, 344, 398`, `arXiv:2103.07493v1`)**:
+5. **Hamiltonian sign in the auxiliary viability ODE (``, `averboukh_finite_mfg_b.tex:315, 344, 398`, `arXiv:2103.07493v2`)**:
    Line 315 prints the Hamiltonian term in the $z$-ODE as $-\mu(t) H(t, m(t), \phi(t))$, arising
    from line 344 in the proof of `` where $\frac{d}{dt}[\mu(t)\phi(t)]$ along
    $\phi' = -H$ is written with $+\mu(t) H(t, m(t), \phi(t))$ instead of
@@ -169,7 +171,7 @@ games satisfying all standing conditions `(C1)`–`(C3)`.
      $z(s) = -(\mu(s)\phi(s) - \mu(T)\sigma(m(T)) - \int_s^T \mu(t)g(t, m(t), \nu(t))\,dt)$
      (both expressions equal $0$ along an equilibrium trajectory).
 
-6. **Simplex normalization of $\hat{\vartheta}$ in the backward-attainability characterization (``, ``, `averboukh_finite_mfg_b.tex:363, 367–373`, `arXiv:2103.07493v1`)**:
+6. **Simplex normalization of $\hat{\vartheta}$ in the backward-attainability characterization (``, ``, `averboukh_finite_mfg_b.tex:363, 367–373`, `arXiv:2103.07493v2`)**:
    Line 363 defines $\hat{\vartheta} = (1/\sqrt{d}, \ldots, 1/\sqrt{d})$, which has Euclidean norm
    $1$ and coordinate sum $\sqrt{d} \neq 1$ for every $d \ge 2$, hence lies outside $\Sigma^d$.
    Because `\mathcal{A}_*` (lines 367–368) requires $\mu$ to evolve in $\Sigma^d$ with
@@ -192,7 +194,7 @@ games satisfying all standing conditions `(C1)`–`(C3)`.
      (witnessed on `twoStateBenchmarkMFG` by
      `Papers.arxiv_2103_07493.maxValueMultifunction_eq_and_nonempty_twoStateBenchmarkMFG`).
 
-7. **Time/state arguments and omitted terminal condition in the relaxed master equation (``, ``, `averboukh_finite_mfg_b.tex:407–416, 423, 442, 451`, `arXiv:2103.07493v1`)**:
+7. **Time/state arguments and omitted terminal condition in the relaxed master equation (``, ``, `averboukh_finite_mfg_b.tex:407–416, 423, 442, 451`, `arXiv:2103.07493v2`)**:
    - Line 407 (``), line 409, line 423 (``), and
      line 442 (``) contain minor argument-name mismatches ($t$ vs.
      $s$ in $H$, and $m$ vs. $m(t)$).
@@ -214,7 +216,7 @@ games satisfying all standing conditions `(C1)`–`(C3)`.
      `Papers.arxiv_2103_07493.MeanFieldGame.IsRegular.isValueMultifunction_singleton_of_isSmoothRelaxedMasterSolution`
      holds (witnessed by `Papers.arxiv_2103_07493.isValueMultifunction_singleton_twoStateMasterValue`).
 
-8. **Control-measure Kolmogorov equation and Hamiltonian argument in the Appendix (``, ``, ``, `averboukh_finite_mfg_b.tex:477, 509, 512`, `arXiv:2103.07493v1`)**:
+8. **Control-measure Kolmogorov equation and Hamiltonian argument in the Appendix (``, ``, ``, `averboukh_finite_mfg_b.tex:477, 509, 512`, `arXiv:2103.07493v2`)**:
    - Line 477 prints $\frac{d}{dt} m_j(t) = m_{0,j} + \int_{[t_0, t] \times U} \dots$ instead of
      the integral form $m_j(t) = m_{0,j} + \int_{[t_0, t] \times U} \dots$.
    - Lines 509 and 512 print $H_i(t, m[t, \hat{\alpha}], u)$ in place of
@@ -225,7 +227,7 @@ games satisfying all standing conditions `(C1)`–`(C3)`.
    `Papers.arxiv_2103_07493.MeanFieldGame.SolvesControlMeasureKolmogorovOn` and
    `Papers.arxiv_2103_07493.MeanFieldGame.IsRegular.isMFGSolution_iff_exists_controlMeasure`.
 
-9. **Time-partition nodes and upper integration limit in `` (`averboukh_finite_mfg_b.tex:530, 555, 558, 570`, `arXiv:2103.07493v1`)**:
+9. **Time-partition nodes and upper integration limit in `` (`averboukh_finite_mfg_b.tex:530, 555, 558, 570`, `arXiv:2103.07493v2`)**:
    Line 555 sets $\tau_l^L = Tl/L$ and line 558 restricts to $[0, \tau_l^L]$, which covers $[0, T]$
    rather than a general interval $[t_0, T]$; using shifted nodes $t_0 + (T - t_0)l/L$ on
    $[t_0, \tau_l^L]$ handles arbitrary $t_0 \in [0, T]$. Similarly, line 570 prints upper limit $T$

@@ -1,6 +1,8 @@
 # Towards Practical Adam: Non-Convexity, Convergence Theory, and Mini-Batch Acceleration
 
-Formalization in Lean 4 of Congliang Chen, Li Shen, Fangyu Zou, and Wei Liu, *Towards Practical Adam: Non-Convexity, Convergence Theory, and Mini-Batch Acceleration* (`arXiv:2101.05471`, *Journal of Machine Learning Research* 23 (2022), `sample.tex`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization in Lean 4 of Congliang Chen, Li Shen, Fangyu Zou, and Wei Liu, *Towards Practical Adam: Non-Convexity, Convergence Theory, and Mini-Batch Acceleration* (`arXiv:2101.05471v2`, *Journal of Machine Learning Research* 23 (2022), `sample.tex`).
 
 ## Source & Attribution
 

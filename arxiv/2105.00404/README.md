@@ -1,14 +1,16 @@
 # A Joint Design for STAR-RIS enhanced NOMA-CoMP Networks: A Simultaneous-Signal-Enhancement-and-Cancellation-based (SSECB) Design
 
-Lean 4 formalization of `arXiv:2105.00404v1` by Tianwei Hou, Jun Wang, Yuanwei Liu, Xin Sun, Anna Li, and Bo Ai.
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of `arXiv:2105.00404v3` by Tianwei Hou, Jun Wang, Yuanwei Liu, Xin Sun, Anna Li, and Bo Ai.
 
 ## Formalization Notes
 
-The notes below record statement discrepancies identified while formalizing `arXiv:2105.00404v1` (*"A Joint Design for STAR-RIS enhanced NOMA-CoMP Networks: A Simultaneous-Signal-Enhancement-and-Cancellation-based (SSECB) Design"* by Tianwei Hou, Jun Wang, Yuanwei Liu, Xin Sun, Anna Li, and Bo Ai).
+The notes below record statement discrepancies identified while formalizing `arXiv:2105.00404v3` (*"A Joint Design for STAR-RIS enhanced NOMA-CoMP Networks: A Simultaneous-Signal-Enhancement-and-Cancellation-based (SSECB) Design"* by Tianwei Hou, Jun Wang, Yuanwei Liu, Xin Sun, Anna Li, and Bo Ai).
 
 ### 1. Reflection Phase-Shift Sign Convention in Section III, Equation (21) vs. Equation (22)
 
-- **Source location (`arXiv:2105.00404v1`)**: `STAR_RIS_CoMP_SSEC_letter.tex`, Section III, lines 171 and 253–259, Equation (21) (`STAR_RIS_CoMP_SSEC_letter.tex:253–255`) and Equation (22) (`STAR_RIS_CoMP_SSEC_letter.tex:257–259`).
+- **Source location (`arXiv:2105.00404v3`)**: `STAR_RIS_CoMP_SSEC_letter.tex`, Section III, lines 171 and 253–259, Equation (21) (`STAR_RIS_CoMP_SSEC_letter.tex:253–255`) and Equation (22) (`STAR_RIS_CoMP_SSEC_letter.tex:257–259`).
 - **Source statement**:
   In Section III (line 171), the phase-shift entry of the $l$-th RIS element is defined by $\phi_{1,\mathrm{R},l} = \exp(j\theta_{1,\mathrm{R},l})$ with $j = \sqrt{-1}$, and the effective reflection channel vector is $\overline{\mathbf{H}}_{1,\mathrm{R},c} = [h_{1,\mathrm{R},1} r_{1,c,1}, \dots, h_{1,\mathrm{R},L} r_{1,c,L}]$ (Equation (20)). Equation (21) states the reflection phase shift as
   $$\widetilde{\mathbf{\Phi}}_{1,\mathrm{R}}^T = \arg\!\left(\overline{\mathbf{H}}_{1,\mathrm{R},c}\right) - \arg(w_{1,1,c}),$$
@@ -24,7 +26,7 @@ The notes below record statement discrepancies identified while formalizing `arX
 
 ### 2. Right-Inverse / Pseudoinverse Convention in Section III, Equation (17)
 
-- **Source location (`arXiv:2105.00404v1`)**: `STAR_RIS_CoMP_SSEC_letter.tex`, Section III, lines 196–219, Equation (14) (`STAR_RIS_CoMP_SSEC_letter.tex:197–202`), Equation (16) (`STAR_RIS_CoMP_SSEC_letter.tex:209–215`), and Equation (17) (`STAR_RIS_CoMP_SSEC_letter.tex:217–219`).
+- **Source location (`arXiv:2105.00404v3`)**: `STAR_RIS_CoMP_SSEC_letter.tex`, Section III, lines 196–219, Equation (14) (`STAR_RIS_CoMP_SSEC_letter.tex:197–202`), Equation (16) (`STAR_RIS_CoMP_SSEC_letter.tex:209–215`), and Equation (17) (`STAR_RIS_CoMP_SSEC_letter.tex:217–219`).
 - **Source statement**:
   For the $2 \times L$ effective transmission channel matrix $\overline{\mathbf{H}}_{2,\mathrm{T}}$ (Equation (14)) and $2 \times 1$ normalized interference vector $\mathbf{I}_{2,1}$, Equation (17) writes the zero-forcing solution to $\overline{\mathbf{H}}_{2,\mathrm{T}}\overline{\mathbf{\Phi}}_{2,\mathrm{T}} = \mathbf{I}_{2,1}$ (Equation (16)) as $\overline{\mathbf{\Phi}}_{2,\mathrm{T}} = \overline{\mathbf{H}}_{2,\mathrm{T}}^{-1}\mathbf{I}_{2,1}$.
 - **Clarification and formalization (`Papers/arxiv_2105_00404/Beamforming.lean`)**:
@@ -35,7 +37,7 @@ The notes below record statement discrepancies identified while formalizing `arX
 
 ### 3. Unit-Modulus Strong-LoS vs. Identical All-Ones Matrix Rows in Section III, Remark 1
 
-- **Source location (`arXiv:2105.00404v1`)**: `STAR_RIS_CoMP_SSEC_letter.tex`, Section III, Remark 1 (`STAR_RIS_CoMP_SSEC_letter.tex:297–303`) and Equation (26) (`STAR_RIS_CoMP_SSEC_letter.tex:299–301`).
+- **Source location (`arXiv:2105.00404v3`)**: `STAR_RIS_CoMP_SSEC_letter.tex`, Section III, Remark 1 (`STAR_RIS_CoMP_SSEC_letter.tex:297–303`) and Equation (26) (`STAR_RIS_CoMP_SSEC_letter.tex:299–301`).
 - **Source statement**:
   Remark 1 assumes a strong-LoS scenario where all small-scale channel gains are normalized to one and states that mitigating inter-cell interference at both the CCU and CEU via the SSECB design in Equation (17) requires
   $$L > \max\left\{\sqrt{\frac{\varepsilon_{2,1,c}}{\varepsilon_{2,\mathrm{T},c}}},\, \sqrt{\frac{\varepsilon_{2,1,e}}{\varepsilon_{2,\mathrm{T},e}}}\right\},$$
@@ -51,14 +53,14 @@ The notes below record statement discrepancies identified while formalizing `arX
 - **Title**: A Joint Design for STAR-RIS enhanced NOMA-CoMP Networks: A Simultaneous-Signal-Enhancement-and-Cancellation-based (SSECB) Design
 - **Author(s)**: Tianwei Hou, Jun Wang, Yuanwei Liu, Xin Sun, Anna Li, and Bo Ai
 - **Copyright**: Copyright © 2021 Tianwei Hou, Jun Wang, Yuanwei Liu, Xin Sun, Anna Li, and Bo Ai (retained under CC BY 4.0)
-- **Source**: https://arxiv.org/abs/2105.00404 (`arXiv:2105.00404v1`, submitted 2 May 2021, updated 15 September 2021)
+- **Source**: https://arxiv.org/abs/2105.00404 (`arXiv:2105.00404v3`, submitted 2 May 2021, updated 15 September 2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/ (full legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: The original paper is provided under CC BY 4.0 on an "as-is" and "as-available" basis without warranties of any kind, as set forth in Section 5 of the CC BY 4.0 Legal Code (https://creativecommons.org/licenses/by/4.0/legalcode).
-- **Modifications / Adaptation Notice**: The Lean 4 modules in `Papers/arxiv_2105_00404/*.lean`, together with `README.md`, are an AI-generated formalization adapted from `arXiv:2105.00404v1`. The paper's mathematical definitions, system model equations, passive beamforming designs, feasibility conditions, and numerical benchmark analyses have been translated into Lean 4 definitions and machine-checked theorems. No endorsement by or affiliation with the original authors or copyright holders is implied.
+- **Modifications / Adaptation Notice**: The Lean 4 modules in `Papers/arxiv_2105_00404/*.lean`, together with `README.md`, are an AI-generated formalization adapted from `arXiv:2105.00404v3`. The paper's mathematical definitions, system model equations, passive beamforming designs, feasibility conditions, and numerical benchmark analyses have been translated into Lean 4 definitions and machine-checked theorems. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope & Verification Status
 
-All mathematical definitions, equations, analytical claims, and numerical benchmark thresholds in `arXiv:2105.00404v1` (Sections I–IV, Equations (1)–(28), Remark 1, Tables I–II, and the analytical properties underlying Figures 1–4) are formalized and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). No external megatheorems, custom axioms, or unproven conjecture hypotheses are used.
+All mathematical definitions, equations, analytical claims, and numerical benchmark thresholds in `arXiv:2105.00404v3` (Sections I–IV, Equations (1)–(28), Remark 1, Tables I–II, and the analytical properties underlying Figures 1–4) are formalized and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). No external megatheorems, custom axioms, or unproven conjecture hypotheses are used.
 
 Key formalized results include:
 1. **Channel and Path-Loss Models (Section II, Equations (1)–(10))**:

@@ -52,7 +52,7 @@ relaying.
 ## Source correspondence
 
 Formalizes Sections II and III.A of Zhenyu Kang, Changsheng You, and Rui Zhang, *IRS-Aided
-Wireless Relaying: Optimal Deployment and Capacity Scaling*, `arXiv:2105.08495v1`
+Wireless Relaying: Optimal Deployment and Capacity Scaling*, `arXiv:2105.08495v2`
 (`you_WCL.tex`), including the 3D node coordinates
 $\boldsymbol{u}_{\mathrm{S}}, \boldsymbol{u}_{\mathrm{R}}, \boldsymbol{u}_{\mathrm{D}},
 \boldsymbol{u}_{\mathrm{I_R}}, \boldsymbol{u}_{\mathrm{I_S}}, \boldsymbol{u}_{\mathrm{I_D}}$

@@ -205,13 +205,14 @@ theorem multiStepKernel2D_add (v : VelocityField 2) (σ dt : ℝ) (τ : UnitAddC
       multiStepKernel2D v σ dt (τ + ((a : ℝ) * dt : UnitAddCircle)) b ∘ₖ
         multiStepKernel2D v σ dt τ a := by
   induction b with
-  | zero => rw [add_zero, multiStepKernel2D_zero, Kernel.id_comp]
+  | zero => rw [add_zero, multiStepKernel2D_zero v, Kernel.id_comp]
   | succ b ih =>
     have htime : τ + (((a + b : ℕ) : ℝ) * dt : UnitAddCircle) =
         (τ + ((a : ℝ) * dt : UnitAddCircle)) + ((b : ℝ) * dt : UnitAddCircle) := by
       push_cast
       rw [add_mul, QuotientAddGroup.mk_add, add_assoc]
-    rw [← add_assoc, multiStepKernel2D_succ, multiStepKernel2D_succ, ih, htime, Kernel.comp_assoc]
+    rw [← add_assoc, multiStepKernel2D_succ v, multiStepKernel2D_succ v, ih, htime,
+      Kernel.comp_assoc]
 
 /-- `q * N` single steps with step `1 / N` equal the `q`-th power of `periodKernel2D`. -/
 theorem multiStepKernel2D_mul_N (v : VelocityField 2) (σ : ℝ) {N : ℕ} (hN : 0 < N)
@@ -373,7 +374,8 @@ theorem isCompactOperator_periodOp2DCLM (v : VelocityField 2) (σ : ℝ) {N : �
     (τ : UnitAddCircle) :
     IsCompactOperator (periodOp2DCLM v σ hN τ) := by
   dsimp only [periodOp2DCLM]
-  exact isCompactOperator_l1ContinuousKernelCLM (volume : Measure (UnitAddTorus (Fin 2))) _ _
+  exact isCompactOperator_l1ContinuousKernelCLM (volume : Measure (UnitAddTorus (Fin 2)))
+    (periodKernelDensity2D v σ N τ) _
 
 /-- Constant `1` is an eigenvector with eigenvalue `1` for `periodOp2DCLM`. -/
 theorem hasEigenvalue_one_periodOp2DCLM (v : VelocityField 2) {σ : ℝ} (hσ : σ ≠ 0)

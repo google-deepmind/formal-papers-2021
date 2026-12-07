@@ -35,8 +35,8 @@ proved under standard Lean axioms.
   `Papers.arxiv_2110_06652.exists_liftedCycle_decomposition_of_isAntisymmetricQuiver`,
   `Papers.arxiv_2110_06652.exists_liftedCycle_decomposition_triangularWitness_scaling`,
   `Papers.arxiv_2110_06652.exists_liftedCycle_decomposition_triangularWitness_attractor`:
-  elementary and inductive lifted-cycle decompositions (Lemma A.7, ``,
-  ``), proved unconditionally for antisymmetric quivers and for loopless quivers
+  elementary and inductive lifted-cycle decompositions (Lemma A.7, Appendix A.4),
+  proved unconditionally for antisymmetric quivers and for loopless quivers
   with $|Q_0| \ge 3$, together with non-Abelian witness instantiations on `TriangularNode 1 1 1`.
 * `Papers.arxiv_2110_06652.TwoCycleNode`,
   `Papers.arxiv_2110_06652.not_isBiconnectedQuiver_abelianized_twoCycle_split`,
@@ -46,7 +46,7 @@ proved under standard Lean axioms.
 
 ## Source correspondence
 
-* Section 2.5 (``), Appendix A.4 (``, ``).
+* Section 2.5 (Eq. (2.20)), Appendix A.4 (Lemma A.7).
 
 ## Formalization notes
 
@@ -128,7 +128,7 @@ private theorem total_mk_castHom {V : Type u} [Quiver.{v} V] {a b a' b' : V}
     (⟨a', b', castHom ha hb g⟩ : Total V) = ⟨a, b, g⟩ := by
   subst ha; subst hb; rfl
 
-/-! ### 1. Elementary Node Splitting and Lifted-Cycle Span (``) -/
+/-! ### 1. Elementary Node Splitting and Lifted-Cycle Span (Appendix A.4) -/
 
 /-- Elementary node-splitting dimension vector assigning dimension `2` to `i₀` and `1` to all
 other vertices of `V`. -/
@@ -720,7 +720,7 @@ theorem exists_liftedCycle_decomposition_splitDim {V : Type u} [Quiver.{v} V] [F
           cycleCurrent (AbelianizedNode V (splitDim i₀)) w :=
   (mem_liftedCycleSpan_iff _).mp (cycleCurrent_mem_liftedCycleSpan_splitDim hloop hbi hsc i₀ w)
 
-/-! ### 2. Inductive Node Splitting and Lemma A.7 (``) -/
+/-! ### 2. Inductive Node Splitting and Lemma A.7 (Appendix A.4) -/
 
 section InductiveSplit
 
@@ -1474,7 +1474,7 @@ theorem exists_posConservedCurrent_not_in_liftedSpan_twoCycle :
   have hlam10 : lam e10 = 1 := by simp [lam, e10]
   linarith
 
-/-- Literal negation of the unconditioned Appendix A.4 statement (``):
+/-- Literal negation of the unconditioned Appendix A.4 statement (Lemma A.7):
 biconnectedness and `1 ≤ d i` alone (without `3 ≤ Fintype.card V` or `IsAntisymmetricQuiver V`)
 do not guarantee that every strictly positive conserved current on `AbelianizedNode V d` lies in
 the span of lifted simple cycles. -/

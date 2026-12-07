@@ -1,5 +1,7 @@
 # Boundary Homogenization of a Class of Obstacle Problems (`arXiv:2104.06877v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the variational setup, sound well-posedness results, **formal refutation
 of the central corrector lemma (`Proposition \ref{prop}`, `main.tex:338-355`)**, and auxiliary
 statement discrepancy counterexamples for Jingzhi Li, Hongyu Liu, Lan Tang, and Jiangwen Wang,
@@ -16,8 +18,7 @@ counterexamples, and one quantitative domain-volume observation
 `Classical.choice`, `Quot.sound`) with zero imported megatheorems or conjecture axioms. Strictly
 dependent downstream claims relying on the refuted `Proposition \ref{prop}` (`Lemma \ref{le2}`,
 `Lemma \ref{le3}`, `Theorem \ref{thm}`, `Lemma \ref{le41}`, `Lemma \ref{le42}`) are omitted
-rather than wrapped conditionally; see [`## Refuted Key Results`](#refuted-key-results) and
-[Formalization Notes](#formalization-notes).
+rather than wrapped conditionally; see [Formalization Notes](#formalization-notes).
 
 ## Source & Attribution
 
@@ -28,14 +29,6 @@ rather than wrapped conditionally; see [`## Refuted Key Results`](#refuted-key-r
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-* **Proposition 2.1 (``, `main.tex:338-355`, `arXiv:2104.06877v1`)** — formally refuted under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) by `Papers.arxiv_2104_06877.refute_proposition_prop_witness` and `Papers.arxiv_2104_06877.refute_proposition_prop_annulus3`, with standing-hypothesis non-vacuity established by `Papers.arxiv_2104_06877.standingHypotheses_nonvacuous_annulus3` (see [Formalization Notes](#formalization-notes)). On the connected 3D spherical shell `annulusDomain3` with $\gamma \equiv I$, condition `(pr2)` ($\nabla \cdot (\gamma^T \gamma \nabla \omega_\epsilon) = 0$ in all of $D$) combined with `(pr1)` ($\omega_\epsilon = 1$ on nonempty open $T_\epsilon \subseteq D$) forces $\omega_\epsilon \equiv 1$ in $W^{1,2}(D)$ by Weyl's lemma and analytic unique continuation, contradicting `(pr4)` ($\omega_\epsilon \rightharpoonup 0$ in $W^{1,2}(D)$). While `Proposition \ref{prop}` admits the standard perforated-domain repair restricting `(pr2)` to $D \setminus \overline{T_\epsilon}$, the paper's proof of `Lemma \ref{le3}` (`main.tex:452-455`) explicitly invokes global harmonicity across all of $D$, and Sections 3–4 rely on the unnormalized ansatz `` (`main.tex:518-525`).
-  - **Downstream results omitted (depend on refuted Proposition 2.1 / ``)**:
-    Lemma 2.2 (``, `main.tex:359-366`), Lemma 2.3 (``, `main.tex:369-467`),
-    Theorem 1.1 (``, `main.tex:312-317`, `473-488`), Lemma 4.1 (``,
-    `main.tex:618-701`), and Lemma 4.2 (``, `main.tex:703-795`).
 
 ## Formalized Content
 

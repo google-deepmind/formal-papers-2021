@@ -150,7 +150,7 @@ noncomputable def runCircuit (M : LocalFactorizedModel n Λ₁ Λ₂) (C : Circu
 theorem runCircuit_append (M : LocalFactorizedModel n Λ₁ Λ₂) (C₁ C₂ : Circuit n)
     (s : FactorizedOnticState n Λ₁ Λ₂) :
     M.runCircuit (C₁ ++ C₂) s = M.runCircuit C₂ (M.runCircuit C₁ s) :=
-  List.foldl_append
+  show (C₁ ++ C₂).foldl M.stepGate s = _ from List.foldl_append
 
 /-- Step 4 (`main.tex:380, 400`): factorized readout distribution on the measured subset `meas`
 depending only on the local projection `λ_D`. -/

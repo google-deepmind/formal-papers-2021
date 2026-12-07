@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph Klobusicky, "Markov models of
-   coarsening in two-dimensional foams with edge rupture", arXiv:2101.00966 (v1),
+   coarsening in two-dimensional foams with edge rupture", arXiv:2101.00966 (v2),
    https://arxiv.org/abs/2101.00966, DOI: https://doi.org/10.1007/s00332-021-09696-3. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -29,7 +29,7 @@ import all Papers.arxiv_2101_00966.TenVertGeom
 import all Papers.arxiv_2101_00966.TenVertSpec
 
 /-!
-# Counterexamples and Disproofs of Printed Source Discrepancies (`arXiv:2101.00966v1`)
+# Counterexamples and Disproofs of Printed Source Discrepancies (`arXiv:2101.00966v2`)
 
 Formally refutes the six false literal statements / typos in `manuscript.tex` under standard Lean
 axioms:
@@ -340,7 +340,7 @@ end ConcreteErrataFoams
 
 section ErrataDisproofs
 
-/-- **Erratum 1 (`arXiv:2101.00966v1`, `manuscript.tex:559-561`, Lemma 1)**:
+/-- **Erratum 1 (`arXiv:2101.00966v2`, `manuscript.tex:559-561`, Lemma 1)**:
 The literal printed claim that if an edge `e` has `4` distinct neighbors then "two will be vertex
 neighbors, and two will be vertex neighbors" (all `4` vertex neighbors) is false in every
 combinatorial foam `(vertexNeighbors 𝒢 e).card ≤ 2`. Witnessed non-vacuously by `cubeCombFoam`
@@ -366,7 +366,7 @@ theorem erratum_lemma_one_literal :
     have h := (lemma_one_neighbors cubeCombFoam (d := d)).2.2.2 (hd ▸ h4)
     refine ⟨s(d.fst, d.snd), hd ▸ h4, h.1, h.2.1, by omega⟩
 
-/-- **Erratum 2 (`arXiv:2101.00966v1`, `manuscript.tex:581`, Definition 5)**:
+/-- **Erratum 2 (`arXiv:2101.00966v2`, `manuscript.tex:581`, Definition 5)**:
 The literal printed definition of a typical interior edge ("An edge with four edge neighbors")
 is universally false for every edge in every combinatorial foam (`(edgeNeighbors 𝒢 e).card ≤ 2`),
 whereas `cubeCombFoam` edge `s(4, 5)` satisfies the repaired `IsTypicalInteriorEdge` with
@@ -471,7 +471,7 @@ private lemma erratum_def5a_aux :
     · exact hNotTypBdry hbdry
   exact ⟨hadj, hbd0, hbd3, hEdgeCard, hVertCard, hNotDisj, hAllCard, hNotTypBdry, hNotTyp⟩
 
-/-- **Erratum 3 (`arXiv:2101.00966v1`, `manuscript.tex:585-587`, Definition 5(a))**:
+/-- **Erratum 3 (`arXiv:2101.00966v2`, `manuscript.tex:585-587`, Definition 5(a))**:
 Literal Definition 5(a) without disjointness admits `e = s(0, 3)` in `errataOverlapFoam`, which
 has exactly one endpoint on `∂S` (`0 ∈ ∂S`, `3 ∉ ∂S`), `(edgeNeighbors).card = 2`, and
 `(vertexNeighbors).card = 1`, **yet** its vertex neighbor coincides with an edge neighbor
@@ -600,7 +600,7 @@ private lemma erratum_def6_aux :
     ((hrup.2.2.2 d hd_eq).1) hadj12
   exact ⟨hf_eq, hs_eq, hadj, hTyp, hVert4, hEdge4, hadj12, hfilt, hNotRup⟩
 
-/-- **Erratum 4 (`arXiv:2101.00966v1`, `manuscript.tex:610-615, 721-726`, Def. 6 & Thm. 1)**:
+/-- **Erratum 4 (`arXiv:2101.00966v2`, `manuscript.tex:610-615, 721-726`, Def. 6 & Thm. 1)**:
 On `errataAdjFoam`, edge `e = s(0, 3)` satisfies repaired `IsTypicalBoundaryEdge` (hence
 `IsTypicalEdge`), every vertex neighbor has `≥ 4` sides (`5`), and an edge neighbor has `≥ 4`
 sides (`5`), fulfilling every condition of literal Definition 6; **yet** `u₁ = 1` and `u₂ = 2` are
@@ -622,7 +622,7 @@ theorem erratum_def6_literal_closure_fails :
       ¬ IsRupturable errataAdjFoam e :=
   ⟨adjSpec.sd 2, erratum_def6_aux⟩
 
-/-- **Erratum 5 (`arXiv:2101.00966v1`, `manuscript.tex:664`, Eq. `facerepend` vs. Figure 3(b))**:
+/-- **Erratum 5 (`arXiv:2101.00966v2`, `manuscript.tex:664`, Eq. `facerepend` vs. Figure 3(b))**:
 Literal Eq. (`facerepend`) reverses `[v₁, v₂, A₃]` to `[v₂, v₁, A₃]`, placing dart `(v₂ → v₁)` in
 `f₂'`. On `edgeRupture cubeCombFoam s(4, 5)` (`d = (4 → 5)`), dart `dv12 = (v₁ → v₂)` belongs to
 the `3`-gon `f₂'`, whereas `dv21 = (v₂ → v₁)` belongs to the `4`-gon `f₃'` together with
@@ -694,7 +694,7 @@ theorem erratum_def7_facerepend_reversed :
   exact ⟨d, rfl, rfl, dv12, dv21, du12, hf1, hs1, hsym, hu1, hu2, hsame, hnsame, hsz2, hsz3_v,
     hsz3_u, by omega⟩
 
-/-- **Erratum 6 (`arXiv:2101.00966v1`, `manuscript.tex:1120`, Eq. `foam2nd`)**:
+/-- **Erratum 6 (`arXiv:2101.00966v2`, `manuscript.tex:1120`, Eq. `foam2nd`)**:
 The literal printed `- 126 u₃²` in Eq. (`foam2nd`) disagrees with the true coefficient `+ 126 u₃²`
 of `foam1nd`: for `u = 1_{3} + 1_{4}`, all kinetic assumptions hold (`0 ≤ u`, finite second moment,
 `0 < sideSum u = 7`, `3 u₃ = 3 < 7`), yet `foam1nd u ≠ literalFoam2ndRHS (moment1 u) (moment2 u)`

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Fabio Camilli, Adriano Festa, "A system of
    of Hamilton-Jacobi equations characterizing geodesic centroidal tessellations",
-   arXiv:2106.10663 (v1), https://arxiv.org/abs/2106.10663. Original paper copyright (c) 2021
+   arXiv:2106.10663 (v3), https://arxiv.org/abs/2106.10663. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -19,7 +19,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 
 Analytical properties of the control distance $d_C$ and support Hamiltonian
 $H(x, p) = \sup_{q \in C(x)} \langle p, q \rangle$ from Section 2 of Camilli–Festa
-(`arXiv:2106.10663v1`), including metric/quasi-metric structure, equivalence with the Euclidean
+(`arXiv:2106.10663v3`), including metric/quasi-metric structure, equivalence with the Euclidean
 distance, positive homogeneity, convexity, and Hausdorff–Lipschitz continuity of $H$, and
 Crandall–Lions viscosity sub- and supersolution verification for $u(x) = -\omega + d_C(y, x)$.
 
@@ -39,7 +39,7 @@ Crandall–Lions viscosity sub- and supersolution verification for $u(x) = -\ome
 
 ## Source correspondence
 
-Read against `Camilli_Festa_17_5_22.tex` (`arXiv:2106.10663v1`):
+Read against `Camilli_Festa_17_5_22.tex` (`arXiv:2106.10663v3`):
 
 * Section 2 (`\label{sec:K_means}`, eq. `\eqref{eq:gendist_dist}`): `exists_isControlTraj_line`,
   `geodesicDist_nonneg`, `geodesicDist_self`, `geodesicDist_triangle`,

@@ -449,7 +449,7 @@ def driftStep2D (v : VelocityField 2) (dt τ : ℝ) (x : Fin 2 → ℝ) : Fin 2 
 
 theorem liftStepDet2D_eq_add_drift (v : VelocityField 2) (dt τ : ℝ) (x : Fin 2 → ℝ) :
     liftStepDet2D v dt τ x = x + dt • driftStep2D v dt τ x := by
-  ext i; fin_cases i <;> simp [liftStepDet2D_zero, liftStepDet2D_one, driftStep2D]
+  ext i; fin_cases i <;> simp [liftStepDet2D_zero v, liftStepDet2D_one v, driftStep2D]
 
 theorem contDiff_driftStep2D (v : VelocityField 2) (dt : ℝ) :
     ContDiff ℝ ∞ fun q : STVec ↦ driftStep2D v dt q.1 q.2 := by

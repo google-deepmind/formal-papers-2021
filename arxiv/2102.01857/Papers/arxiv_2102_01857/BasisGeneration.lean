@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrew Giuliani, "A two-dimensional
    stabilized discontinuous Galerkin method on curvilinear embedded boundary grids",
-   arXiv:2102.01857 (v1), https://arxiv.org/abs/2102.01857. Original paper copyright (c) 2021
+   arXiv:2102.01857 (v2), https://arxiv.org/abs/2102.01857. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -18,7 +18,7 @@ public import Papers.arxiv_2102_01857.ConservationExactness
 Formalization of the modal discontinuous Galerkin (DG) polynomial basis spaces, volume-normalized
 cut-cell Vandermonde–QR basis generation, merging-neighborhood weighted Vandermonde–QR basis
 generation, and end-to-end 2D cut-cell witness for two-dimensional cut-cell state redistribution
-(`arXiv:2102.01857v1`, `main.tex` §2.2 and §§4.2–4.3).
+(`arXiv:2102.01857v2`, `main.tex` §2.2 and §§4.2–4.3).
 
 ## Main declarations
 

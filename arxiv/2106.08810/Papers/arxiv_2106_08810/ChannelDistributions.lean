@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: S. M. S. Shahriyer, A. S. M. Badrudduza, S.
    Shabab, M. K. Kundu, H. Yu, "Opportunistic Relay in Multicast Channels with Generalized
-   Shadowed Fading Effects: A Physical Layer Security Perspective", arXiv:2106.08810 (v1),
+   Shadowed Fading Effects: A Physical Layer Security Perspective", arXiv:2106.08810 (v2),
    https://arxiv.org/abs/2106.08810. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -67,7 +67,7 @@ and multinomial-partition expansions supporting order-statistic density series.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2106.08810v1`, Section II):
+* `main.tex` (`arXiv:2106.08810v2`, Section II):
   - Table 1 and Eqs. (4)–(7): single-hop PDF
     equivalence, normalization, canonical distribution bridges, and classical special cases.
   - Eqs. (8)–(18): single-hop CCDF tail integrals and dual-hop CDF/PDF
@@ -78,7 +78,7 @@ and multinomial-partition expansions supporting order-statistic density series.
 
 ## Formalization notes
 
-* In `main.tex` (`arXiv:2106.08810v1`), Eq. (16)
+* In `main.tex` (`arXiv:2106.08810v2`), Eq. (16)
   (lines 238–246) and Eq. (18) (lines 259–267) keep $\mathcal{A}_2^{-\mu_a - s_2}$ in
   $\lambda_{e_4}$ (resp. $\lambda_{e_6}$) and $\mathcal{B}_2^{-G_Q\mu_b - e_5}$ in $\lambda_{e_5}$
   (resp. $\mathcal{C}_2^{-G_W\mu_c - e_7}$ in $\lambda_{e_7}$), omitting the cancellation of the

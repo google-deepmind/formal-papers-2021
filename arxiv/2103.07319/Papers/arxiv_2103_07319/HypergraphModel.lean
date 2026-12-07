@@ -66,7 +66,7 @@ whereas the smallest non-zero eigenvalue is strictly positive. Using the second 
 `## Formalization Notes` and `WitnessesAndNotes.lean`).
 -/
 
-@[expose] public section
+public section
 
 open scoped Finset Matrix
 
@@ -88,7 +88,7 @@ noncomputable def incidenceMatrix (H : Hypergraph V) : Matrix V H.edgeSet ℝ :=
   Matrix.of fun i h ↦ by classical exact if i ∈ (h : Set V) then 1 else 0
 
 lemma incidenceMatrix_apply (H : Hypergraph V) (i : V) (h : H.edgeSet) :
-    incidenceMatrix H i h = by classical exact if i ∈ (h : Set V) then 1 else 0 := rfl
+    incidenceMatrix H i h = by classical exact if i ∈ (h : Set V) then 1 else 0 := by rfl
 
 lemma incidenceMatrix_nonneg (H : Hypergraph V) (i : V) (h : H.edgeSet) :
     0 ≤ incidenceMatrix H i h := by
@@ -111,7 +111,7 @@ noncomputable def categoryIncidenceMatrix {κ : Type*} (H : Hypergraph V)
 lemma categoryIncidenceMatrix_apply {κ : Type*} (H : Hypergraph V)
     (cat : H.edgeSet → κ) (k : κ) (i : V) (h : H.edgeSet) :
     categoryIncidenceMatrix H cat k i h =
-      by classical exact if cat h = k ∧ i ∈ (h : Set V) then 1 else 0 := rfl
+      by classical exact if cat h = k ∧ i ∈ (h : Set V) then 1 else 0 := by rfl
 
 lemma categoryIncidenceMatrix_nonneg {κ : Type*} (H : Hypergraph V)
     (cat : H.edgeSet → κ) (k : κ) (i : V) (h : H.edgeSet) :
@@ -126,7 +126,7 @@ noncomputable def cooccurrenceMatrix [Finite V] (H : Hypergraph V) : Matrix V V 
   incidenceMatrix H * (incidenceMatrix H)ᵀ
 
 lemma cooccurrenceMatrix_def [Finite V] (H : Hypergraph V) :
-    cooccurrenceMatrix H = incidenceMatrix H * (incidenceMatrix H)ᵀ := rfl
+    cooccurrenceMatrix H = incidenceMatrix H * (incidenceMatrix H)ᵀ := by rfl
 
 lemma cooccurrenceMatrix_apply [Finite V] (H : Hypergraph V) (i j : V) :
     cooccurrenceMatrix H i j = ∑ h : H.edgeSet, incidenceMatrix H i h * incidenceMatrix H j h := by
@@ -155,7 +155,7 @@ noncomputable def categoryCooccurrenceMatrix [Finite V] {κ : Type*} (H : Hyperg
 lemma categoryCooccurrenceMatrix_def [Finite V] {κ : Type*} (H : Hypergraph V)
     (cat : H.edgeSet → κ) (k : κ) :
     categoryCooccurrenceMatrix H cat k =
-      categoryIncidenceMatrix H cat k * (categoryIncidenceMatrix H cat k)ᵀ := rfl
+      categoryIncidenceMatrix H cat k * (categoryIncidenceMatrix H cat k)ᵀ := by rfl
 
 lemma categoryCooccurrenceMatrix_apply [Finite V] {κ : Type*} (H : Hypergraph V)
     (cat : H.edgeSet → κ) (k : κ) (i j : V) :
@@ -216,7 +216,7 @@ noncomputable def largestEigenvalue [Nonempty V] {M : Matrix V V ℝ} (hM : M.Is
   hM.eigenvalues₀ ⟨0, Fintype.card_pos⟩
 
 lemma largestEigenvalue_def [Nonempty V] {M : Matrix V V ℝ} (hM : M.IsHermitian) :
-    largestEigenvalue hM = hM.eigenvalues₀ ⟨0, Fintype.card_pos⟩ := rfl
+    largestEigenvalue hM = hM.eigenvalues₀ ⟨0, Fintype.card_pos⟩ := by rfl
 
 lemma largestEigenvalue_eq_eigenvaluesInc_last [Nonempty V] {M : Matrix V V ℝ}
     (hM : M.IsHermitian) :
@@ -231,8 +231,7 @@ lemma largestEigenvalue_eq_eigenvaluesInc_last [Nonempty V] {M : Matrix V V ℝ}
 theorem largestEigenvalue_congr [Nonempty V] {M₁ M₂ : Matrix V V ℝ} (h : M₁ = M₂)
     (hM₁ : M₁.IsHermitian) (hM₂ : M₂.IsHermitian) :
     largestEigenvalue hM₁ = largestEigenvalue hM₂ := by
-  subst h
-  rfl
+  subst h; rfl
 
 /-- Rayleigh-quotient upper bound `R_M(x) ≤ λ(M)` for nonzero `x : V → ℝ`. -/
 theorem rayleighQuotient_le_largestEigenvalue [Nonempty V] {M : Matrix V V ℝ}
@@ -378,7 +377,7 @@ noncomputable def maxEdgeSize (H : Hypergraph V) : ℕ :=
 
 omit [DecidableEq V] in
 lemma maxEdgeSize_def (H : Hypergraph V) :
-    maxEdgeSize H = Finset.univ.sup fun h : H.edgeSet ↦ (h : Set V).ncard := rfl
+    maxEdgeSize H = Finset.univ.sup fun h : H.edgeSet ↦ (h : Set V).ncard := by rfl
 
 lemma card_compl_inter_edge_le_maxEdgeSize_sub_one (H : Hypergraph V) (S : Finset V)
     {i : V} (hi : i ∈ S) {h : H.edgeSet} (hih : i ∈ (h : Set V)) :
@@ -413,14 +412,14 @@ def degreeMatrix (W : Matrix V V ℝ) : Matrix V V ℝ :=
   Matrix.diagonal fun i ↦ ∑ j : V, W i j
 
 lemma degreeMatrix_def (W : Matrix V V ℝ) :
-    degreeMatrix W = Matrix.diagonal fun i ↦ ∑ j : V, W i j := rfl
+    degreeMatrix W = Matrix.diagonal fun i ↦ ∑ j : V, W i j := by rfl
 
 /-- Weighted graph Laplacian `Δ = D - W` associated with `W` (Section 8.2). -/
 def laplacianMatrix (W : Matrix V V ℝ) : Matrix V V ℝ :=
   degreeMatrix W - W
 
 lemma laplacianMatrix_def (W : Matrix V V ℝ) :
-    laplacianMatrix W = degreeMatrix W - W := rfl
+    laplacianMatrix W = degreeMatrix W - W := by rfl
 
 lemma laplacianMatrix_isHermitian {W : Matrix V V ℝ} (hW : W.IsHermitian) :
     (laplacianMatrix W).IsHermitian :=
@@ -475,7 +474,7 @@ noncomputable def algebraicConnectivity {W : Matrix V V ℝ} (hW : W.IsHermitian
 lemma algebraicConnectivity_def {W : Matrix V V ℝ} (hW : W.IsHermitian)
     (hcard : 2 ≤ Fintype.card V) :
     algebraicConnectivity hW hcard =
-      (laplacianMatrix_isHermitian hW).eigenvaluesInc ⟨1, by omega⟩ := rfl
+      (laplacianMatrix_isHermitian hW).eigenvaluesInc ⟨1, by omega⟩ := by rfl
 
 /-- Courant–Fischer upper bound on `λ_c(Δ)` via any nonzero vector `v` orthogonal to the all-ones
 vector `1`. -/
@@ -595,7 +594,7 @@ noncomputable def boundaryInfectionRate (H : Hypergraph V) (f : ℝ → ℝ) (S 
 
 @[simp] theorem boundaryInfectionRate_apply (H : Hypergraph V) (f : ℝ → ℝ) (S : Finset V) :
     boundaryInfectionRate H f S =
-      ∑ i ∈ S, ∑ h : H.edgeSet, incidenceMatrix H i h * f (∑ j ∈ Sᶜ, incidenceMatrix H j h) :=
+      ∑ i ∈ S, ∑ h : H.edgeSet, incidenceMatrix H i h * f (∑ j ∈ Sᶜ, incidenceMatrix H j h) := by
   rfl
 
 /-- Nonlinear isoperimetric / Cheeger functional `η(ℋ, m, f)` over nonempty node subsets of size
@@ -606,7 +605,7 @@ noncomputable def cheegerFunctional (H : Hypergraph V) (m : ℕ) (f : ℝ → �
 
 theorem cheegerFunctional_def (H : Hypergraph V) (m : ℕ) (f : ℝ → ℝ) :
     cheegerFunctional H m f = sInf {r : ℝ | ∃ S : Finset V, 1 ≤ S.card ∧ S.card ≤ m ∧
-      r = boundaryInfectionRate H f S / (S.card : ℝ)} := rfl
+      r = boundaryInfectionRate H f S / (S.card : ℝ)} := by rfl
 
 /-- Weighted Cheeger constant `η(ℋ, m) = η(ℋ, m, id)` of the co-occurrence graph `W = ℐ * ℐᵀ`
 (Definition 4). -/
@@ -614,7 +613,7 @@ noncomputable def cheegerConstant (H : Hypergraph V) (m : ℕ) : ℝ :=
   cheegerFunctional H m id
 
 theorem cheegerConstant_def (H : Hypergraph V) (m : ℕ) :
-    cheegerConstant H m = cheegerFunctional H m id := rfl
+    cheegerConstant H m = cheegerFunctional H m id := by rfl
 
 lemma boundaryInfectionRate_id_eq_cut (H : Hypergraph V) (S : Finset V) :
     boundaryInfectionRate H id S = ∑ i ∈ S, ∑ j ∈ Sᶜ, cooccurrenceMatrix H i j := by

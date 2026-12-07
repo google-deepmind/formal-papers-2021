@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jehanzeb Chaudhry, Don Estep, Trevor
    Giannini, Zachary Stevens, Simon Tavener, "Error estimation for the time to a threshold value
-   in evolutionary partial differential equations", arXiv:2111.09834,
+   in evolutionary partial differential equations", arXiv:2111.09834v3,
    https://arxiv.org/abs/2111.09834, DOI: https://doi.org/10.1007/s10543-023-00947-1. Original
    paper copyright (c) 2023 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -45,8 +45,8 @@ value in evolutionary partial differential equations"*
 
 ## Formalization Notes
 
-**Missing transversality guard in `\eqref{eq:err_rep}` and `\eqref{eq:err_rep_lin}`**: both
-formulas divide by `\mathcal{D}(U, t_c) - (w, R_2)` without assuming it nonzero; we supply both the
+**Missing transversality guard in Eq. (15) and Eq. (21)** (`Theorem 3.1` and `Corollary 1`):
+both formulas divide by `D(U, t_c) - (w, R_2)` without assuming it nonzero; we supply both the
 unconditional product identity `qoiError_mul_denom_eq` and the `≠ 0`-guarded division identities
 `qoiError_eq_err_rep` and `qoiError_eq_err_rep_linear` (with compiling counterexample and repair in
 `Errata.lean` and `README.md#formalization-notes`).

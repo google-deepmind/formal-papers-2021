@@ -34,7 +34,7 @@ standard Lean axioms:
 ## Source correspondence
 
 - Andrew R. Linshaw and Bailin Song, *Standard monomials and invariant theory for arc spaces I:
-  general linear group*, `arXiv:2108.06864v1` (`main.tex`,
+  general linear group*, `arXiv:2108.06864v4` (`main.tex`,
   Section 7 / `section:proof2.5`):
   - Lemma 7.2 (`lemma:straight1`, `main.tex` lines 1133–1530):
     `straightening_step_bihomog`, `exists_sum_lt_or_not_isGreaterThan`.

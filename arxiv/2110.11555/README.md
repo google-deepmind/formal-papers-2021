@@ -1,19 +1,21 @@
 # The Partial Derivative of Okamoto's Functions with Respect to the Parameter
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Nathan Dalaklis, Kiko Kawamura, Tobey Mathis, and Michalis Paizanis**,
 *The partial derivative of Okamoto's functions with respect to the parameter*,
-[`arXiv:2110.11555v1`](https://arxiv.org/abs/2110.11555).
+[`arXiv:2110.11555v2`](https://arxiv.org/abs/2110.11555).
 
 All theorems are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
 All items below refer strictly to compiled statements in
-`Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v1`).
+`Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v2`).
 
 ### 1. Unlabelled Partial-Derivative Formula on Line 270 (Section 2)
 
-- **Source location**: `Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v1`), Section 2,
+- **Source location**: `Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v2`), Section 2,
   line 270 (unlabelled display equation immediately preceding `` on line 274).
 - **Note**: In the unlabelled display formula
   $\partial_a F_a(x) = s(\varepsilon_1(x)) + \sum_{n=1}^{\infty} a^{n - I_1(1, n)}(1 - 2a)^{I_1(1, n)} q(\varepsilon_{n+1}(x))$,
@@ -33,7 +35,7 @@ All items below refer strictly to compiled statements in
 
 ### 2. Missing $|t| < 1$ Condition in Theorem 2.1 (Section 2)
 
-- **Source location**: `Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v1`), Section 2,
+- **Source location**: `Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v2`), Section 2,
   Theorem 2.1 (``, lines 305–318).
 - **Note**: Theorem 2.1 states that for a self-map $\psi : [0, 1] \to [0, 1]$ and any
   bounded measurable function $g$ on $[0, 1]$, the functional equation
@@ -52,17 +54,17 @@ All items below refer strictly to compiled statements in
 
 - **Title**: The partial derivative of Okamoto's functions with respect to the parameter
 - **Authors**: Nathan Dalaklis, Kiko Kawamura, Tobey Mathis, Michalis Paizanis
-- **e-Print**: [`arXiv:2110.11555v1`](https://arxiv.org/abs/2110.11555) (`math.CA`, 2021-10-21)
+- **e-Print**: [`arXiv:2110.11555v2`](https://arxiv.org/abs/2110.11555) (`math.CA`, 2021-10-21)
 - **Original Copyright & License**: Copyright (c) 2021 the author(s), distributed under the
   [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
   ([legal code](https://creativecommons.org/licenses/by/4.0/legalcode)), provided without warranties.
 - **Adaptation Notice**: This Lean 4 formalization is an adapted work translating and formalizing the
-  mathematical definitions, statements, and proofs of `arXiv:2110.11555v1` into Lean 4. No
+  mathematical definitions, statements, and proofs of `arXiv:2110.11555v2` into Lean 4. No
   endorsement by the original authors is implied.
 
 ## Scope & Module Mapping
 
-The formalization covers Sections 1–3 of `Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v1`),
+The formalization covers Sections 1–3 of `Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v2`),
 isolated inside `namespace Papers.arxiv_2110_11555`:
 
 | Paper Section / Result | Lean Module | Key Declarations |
@@ -76,5 +78,5 @@ isolated inside `namespace Papers.arxiv_2110_11555`:
 ## Source Notes
 
 See `## Formalization Notes` for two minor formula/hypothesis clarifications in
-`Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v1`), accompanied by compiling Lean
+`Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v2`), accompanied by compiling Lean
 counterexamples and sharp amended theorems.

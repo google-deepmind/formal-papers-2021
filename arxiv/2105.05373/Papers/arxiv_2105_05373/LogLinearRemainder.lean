@@ -61,7 +61,7 @@ $P_0 - P$ so $P_0 D^*_{\Phi_I}(P) = d\Psi_I(P)(P_0 - P)$
 `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_05373
 
@@ -78,7 +78,7 @@ noncomputable def logLinearRemainder {K : ℕ} (P P₀ : ObservedHistory K → �
 /-- Definitional unfolding of `logLinearRemainder`. -/
 lemma logLinearRemainder_def {K : ℕ} (P P₀ : ObservedHistory K → ℝ) :
     logLinearRemainder P P₀ =
-      psiLogLinear P₀ - psiLogLinear P - observedExpectation P₀ (eifLogLinear P) := rfl
+      psiLogLinear P₀ - psiLogLinear P - observedExpectation P₀ (eifLogLinear P) := by rfl
 
 /-- Exact algebraic decomposition relating $\Psi_I(P) - \Psi_I(P_0)$, the EIF expectation
 $P_0 D^*_{\Phi_I}(P)$, and the remainder $R_2(P, P_0)$ (Appendix A.6 line 1534). -/

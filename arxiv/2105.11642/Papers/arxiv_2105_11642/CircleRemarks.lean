@@ -10,8 +10,10 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2105_11642.CircleMaximizer
+public import PaperLib.Analysis.Fourier.MajorantLower
+public import Papers.arxiv_2105_11642.DualConjugation
 
+import Papers.arxiv_2105_11642.CircleMaximizer
 import TauCeti.MeasureTheory.Function.Lp.UniformConvex
 
 /-!
@@ -24,7 +26,7 @@ This module formalizes Remarks 2.2–2.5 and 3.1–3.4 of John J. F. Fournier,
    everywhere with the $L^2$ exact majorant $\sum_n |\widehat{f}(n)| e_n$.
 2. **Remark 3.1**: the maximizer $G \in PD^{2j}_{(g,f)}$ minimizes
    $\|H\|_{2j}$ among all $H \in PD_f^{2j}$ with $\Phi_f(H) = \Phi_f(G)$.
-3. **Remark 3.2 (`\label{rm:Reciprocal}`, `\eqref{eq:NormRatio}`)**:
+3. **Remark 3.2 (Eq. (3.4), `main.tex:885-929`)**:
    $r := \|G\|_{2j}^{2j}/\Phi_f(G) \ge 1$ and $F' = r^{-1} (G\overline{G})^{j-1}G$ achieves the
    minimal $L^p$ majorant norm $\Phi_f(G) / \|G\|_{2j}$.
 4. **Remark 3.3**: when $r > 1$, $\|F'\|_p < \|f\|_p$ and adding a
@@ -35,6 +37,9 @@ This module formalizes Remarks 2.2–2.5 and 3.1–3.4 of John J. F. Fournier,
 6. **Remarks 2.3–2.4**: when forming the $L^2$ exact majorant of $g$ preserves
    its $L^{2j}$ norm — in particular whenever $\mathrm{supp}(\widehat{g})$ is a Sidon
    $B_j$ set — that $L^2$ exact majorant is the dual maximizer $G$ of Theorem 2.1.
+   (See `Papers.arxiv_2105_11642.CircleSidonRemarks` for the full bidirectional
+   Remark 2.3 characterization and the general-$L^{2j}$ / $L^{2j/(2j-1)}$ Sidon-$B_j$
+   results of Remark 2.4.)
 
 ## Main declarations
 
@@ -50,14 +55,15 @@ This module formalizes Remarks 2.2–2.5 and 3.1–3.4 of John J. F. Fournier,
 
 ## Source correspondence
 
-* `main.tex`: Remarks `\label{rm:JustExact}`, and equation `\eqref{eq:NormRatio}`.
+* `main.tex`: Remarks 2.2–2.5 (`main.tex:502-587`), Remarks 3.1–3.4 (`main.tex:868-968`), and
+  Eq. (3.4) (`main.tex:904`).
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open AddCircle Filter MeasureTheory Metric Set Topology
 open scoped ComplexConjugate ENNReal Finset NNReal
@@ -149,10 +155,12 @@ theorem dualMaximizer_one_ae_eq_exactMajorantL2 {f : AddCircle T → ℂ}
       · simp only [Nat.cast_one, mul_one]
         norm_num
         rw [mul_div_cancel₀ (f x) (Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hfx))]
-    change (eLpNorm (G : AddCircle T → ℂ) 2 haarAddCircle).toReal =
-      (eLpNorm (dualConjugate 1 f) 2 haarAddCircle).toReal at h1
-    rw [hconj1] at h1
-    exact h1
+    calc (eLpNorm (G : AddCircle T → ℂ) 2 haarAddCircle).toReal
+        = (eLpNorm (G : AddCircle T → ℂ) (dualEvenExponent 1) haarAddCircle).toReal :=
+            congrArg (fun p ↦ (eLpNorm (G : AddCircle T → ℂ) p haarAddCircle).toReal)
+              dualEvenExponent_one.symm
+      _ = (eLpNorm (dualConjugate 1 f) (dualEvenExponent 1) haarAddCircle).toReal := h1
+      _ = (eLpNorm f 2 haarAddCircle).toReal := by rw [hconj1, dualEvenExponent_one]
   have hcoeff_eq : ∀ n : ℤ, fourierCoeff (G : AddCircle T → ℂ) n =
       fourierCoeff (exactMajorantL2 f hf) n := by
     intro n
@@ -264,7 +272,7 @@ theorem dualMaximizer_minimizes_norm {j : ℕ} (hj : 1 ≤ j) {f : AddCircle T �
     rw [← hr₀_eq]
     exact (div_le_one hH_pos).mp h1
 
-/-- **Norm Ratio `\eqref{eq:NormRatio}` (Remark 3.2)**: for a nontrivial
+/-- **Norm Ratio (Eq. (3.4), Remark 3.2, `main.tex:904`)**: for a nontrivial
 function $f$ with dual maximizer $G$, the ratio $r := \|G\|_{2j}^{2j} / \Phi_f(G)$ satisfies
 $r \ge 1$. -/
 theorem normRatio_ge_one {j : ℕ} (hj : 1 ≤ j) {f : AddCircle T → ℂ}
@@ -337,7 +345,8 @@ theorem minimalMajorant_characterization {j : ℕ} (hj : 1 ≤ j) {f : AddCircle
     have hsummf := summable_and_tsum_norm_fourierCoeff_mul_re_le hj hf (Lp.memLp G)
       ((isPosDefLp_iff_isFourierMajorant hj G).mp hG.1.1)
     calc phiFunctional (j := j) f G
-        = ∑' n : ℤ, ‖fourierCoeff f n‖ * (fourierCoeff (G : AddCircle T → ℂ) n).re := rfl
+        = ∑' n : ℤ, ‖fourierCoeff f n‖ * (fourierCoeff (G : AddCircle T → ℂ) n).re :=
+          phiFunctional_apply f G
       _ ≤ ∑' n : ℤ, ‖fourierCoeff J n‖ * (fourierCoeff (G : AddCircle T → ℂ) n).re := by
           refine hsummf.1.tsum_le_tsum (fun n ↦ ?_) hsummJ.1
           have hfn_le_Jn : ‖fourierCoeff f n‖ ≤ ‖fourierCoeff J n‖ := by
@@ -670,8 +679,7 @@ private lemma specialExponent_conjExponent_eq {j : ℕ} (hj : 1 ≤ j) :
     field_simp [hden]
     push_cast
     ring
-  rw [hval, ENNReal.ofReal_natCast]
-  rfl
+  rw [hval, ENNReal.ofReal_natCast, dualEvenExponent_def]
 
 /-- **Remark 2.3**: if the $L^2$ exact majorant $G_0 = \text{exactMajorantL2}(g)$
 has the same $L^{2j}$ norm as $g$, then $G_0$ (viewed in $L^{2j}$) is the unique maximizer in
@@ -785,8 +793,9 @@ theorem dualMaximizer_eq_exactMajorantL2_of_eLpNorm_eq {j : ℕ} (hj : 1 ≤ j)
                 Complex.re_le_norm _
             _ = ‖fourierCoeff f n‖ * ‖fourierCoeff (dualConjugate j f) n‖ := by
                 rw [norm_mul, RCLike.norm_conj]
-      _ ≤ phiFunctional (j := j) f G₀ :=
-          hsumm_phi.sum_le_tsum _ fun n _ ↦ mul_nonneg (norm_nonneg _) (hG₀_pd n).2
+      _ ≤ phiFunctional (j := j) f G₀ := by
+          rw [phiFunctional_apply]
+          exact hsumm_phi.sum_le_tsum _ fun n _ ↦ mul_nonneg (norm_nonneg _) (hG₀_pd n).2
   have hphi_le : phiFunctional (j := j) f G₀ ≤ r₀ ^ (2 * j) := by
     calc phiFunctional (j := j) f G₀
         ≤ (eLpNorm f (specialExponent j) haarAddCircle).toReal * ‖G₀‖ :=
@@ -822,7 +831,7 @@ theorem dualMaximizer_eq_exactMajorantL2_of_eLpNorm_eq {j : ℕ} (hj : 1 ≤ j)
 /-- **Sidon $B_j$ set (Remark 2.4)**: a subset $S \subseteq \mathbb{Z}$ such
 that every integer has at most one representation as a sum of $j$ elements of $S$, up to
 permutation of the $j$ summands. -/
-def IsSidonBjSet (j : ℕ) (S : Set ℤ) : Prop :=
+@[expose] def IsSidonBjSet (j : ℕ) (S : Set ℤ) : Prop :=
   ∀ A B : Multiset ℤ, A.card = j → B.card = j →
     (∀ x ∈ A, x ∈ S) → (∀ x ∈ B, x ∈ S) → A.sum = B.sum → A = B
 

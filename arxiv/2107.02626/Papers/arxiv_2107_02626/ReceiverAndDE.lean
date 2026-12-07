@@ -13,6 +13,7 @@ module
 public import PaperLib.Probability.RandomMatrix.DeterministicEquivalentPillar
 public import Papers.arxiv_2107_02626.UplinkSINR
 
+import Mathlib.Analysis.PSeries
 import Mathlib.Topology.Instances.Matrix
 import TauCeti.Analysis.Matrix.L2OpNorm
 
@@ -849,10 +850,26 @@ private lemma rxDistortionMatrix_sub_detRxDistortionMatrix_eq_diagonal {M K : �
   · simp [Matrix.smul_apply, Matrix.hadamard_apply, Matrix.one_apply_ne hab,
       Matrix.diagonal_apply_ne _ hab]
 
-/-- Footnote 4 almost-sure concentration of the BS receive-distortion matrix under standard Lean
-axioms: $\|\mathbf{C}_{\delta_{\mathrm{r}}}^{(n)} -
+private lemma summable_inv_sq_of_strictMono {M : ℕ → ℕ} (hM_pos : ∀ n, 1 ≤ M n)
+    (hM_mono : StrictMono M) : Summable (fun n ↦ ((M n : ℝ) ^ 2)⁻¹) := by
+  have hle : ∀ n : ℕ, n + 1 ≤ M n := fun n ↦ by
+    induction n with
+    | zero => exact hM_pos 0
+    | succ n ih => exact Nat.succ_le_of_lt (lt_of_le_of_lt ih (hM_mono (Nat.lt_succ_self n)))
+  have hsum : Summable (fun n : ℕ ↦ (((n + 1 : ℕ) : ℝ) ^ 2)⁻¹) := by
+    simpa [Function.comp_def] using
+      (Real.summable_nat_pow_inv.mpr (by norm_num : 1 < 2)).comp_injective Nat.succ_injective
+  refine hsum.of_nonneg_of_le (fun n ↦ by positivity) fun n ↦ ?_
+  have h1 : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) ^ 2 := by positivity
+  have h2 : (((n + 1 : ℕ) : ℝ) ^ 2) ≤ (M n : ℝ) ^ 2 := by
+    gcongr; exact Nat.cast_le.mpr (hle n)
+  exact inv_anti₀ h1 h2
+
+/-- Footnote 4 almost-sure concentration of the BS receive-distortion matrix along any sequence
+$n \mapsto (M_n, K_n)$ satisfying the Borel–Cantelli condition $\sum_n M_n^{-2} < \infty$:
+$\|\mathbf{C}_{\delta_{\mathrm{r}}}^{(n)} -
 \overline{\mathbf{C}}_{\delta_{\mathrm{r}}}^{(n)}\| \to 0$ almost surely. -/
-theorem footnote4_rxDistortion_ae_tendsto {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+theorem footnote4_rxDistortion_ae_tendsto_seq {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] (M K : ℕ → ℕ) (hM_pos : ∀ n, 1 ≤ M n)
     (hM_sum : Summable (fun n ↦ ((M n : ℝ) ^ 2)⁻¹))
     {κBS C_ratio C_p C_R : ℝ} (hκBS : 0 ≤ κBS)
@@ -874,6 +891,54 @@ theorem footnote4_rxDistortion_ae_tendsto {Ω : Type*} [MeasurableSpace Ω] {P :
     (fun n i ↦ κBS * p n i) hc_le R hR_psd hR_norm h hLaw hIndep] with ω hω
   exact hω.congr fun n ↦ by
     rw [rxDistortionMatrix_sub_detRxDistortionMatrix_eq_diagonal κBS (p n) _ (hR_psd n)]
+
+/-- Footnote 4 almost-sure concentration along any strictly increasing antenna-count sequence
+$M : \mathbb{N} \to \mathbb{N}$ (for instance $M_n = M_0(n+1)$ with fixed $K_n / M_n$ ratio),
+discharging the Borel–Cantelli summability condition automatically. -/
+theorem footnote4_rxDistortion_ae_tendsto_of_strictMono {Ω : Type*} [MeasurableSpace Ω]
+    {P : Measure Ω} [IsProbabilityMeasure P] (M K : ℕ → ℕ) (hM_pos : ∀ n, 1 ≤ M n)
+    (hM_mono : StrictMono M) {κBS C_ratio C_p C_R : ℝ} (hκBS : 0 ≤ κBS)
+    (hRatio : ∀ n, (K n : ℝ) / (M n : ℝ) ≤ C_ratio)
+    (p : ∀ n, Fin (K n) → ℝ) (hp_nonneg : ∀ n i, 0 ≤ p n i) (hp_le : ∀ n i, p n i ≤ C_p)
+    (R : ∀ n, Fin (K n) → Matrix (Fin (M n)) (Fin (M n)) ℂ)
+    (hR_psd : ∀ n i, (R n i).PosSemidef)
+    (hR_norm : ∀ n i, ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (R n i)‖ ≤ C_R)
+    (h : ∀ n, Fin (K n) → Ω → Fin (M n) → ℂ)
+    (hLaw : ∀ n i, HasLaw (h n i) (properComplexGaussianMeasure 0 (R n i)) P)
+    (hIndep : ∀ n, iIndepFun (fun i ω ↦ h n i ω) P) :
+    ∀ᵐ ω ∂P, Tendsto (fun n ↦ ‖Matrix.toEuclideanCLM (𝕜 := ℂ)
+      (rxDistortionMatrix κBS (p n) (fun i ↦ h n i ω) -
+        detRxDistortionMatrix κBS (p n) (R n))‖) atTop (nhds 0) :=
+  footnote4_rxDistortion_ae_tendsto_seq M K hM_pos (summable_inv_sq_of_strictMono hM_pos hM_mono)
+    hκBS hRatio p hp_nonneg hp_le R hR_psd hR_norm h hLaw hIndep
+
+/-- Footnote 4 almost-sure concentration of the BS receive-distortion matrix under standard Lean
+axioms as $M \to \infty$ (with bounded user-to-antenna ratio $K(M)/M \le C_{\mathrm{ratio}}$):
+$\|\mathbf{C}_{\delta_{\mathrm{r}}}^{(M)} -
+\overline{\mathbf{C}}_{\delta_{\mathrm{r}}}^{(M)}\| \xrightarrow[M \to \infty]{\text{a.s.}} 0$,
+without any external Borel–Cantelli summability assumption. -/
+theorem footnote4_rxDistortion_ae_tendsto {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    [IsProbabilityMeasure P] (K : ℕ → ℕ)
+    {κBS C_ratio C_p C_R : ℝ} (hκBS : 0 ≤ κBS)
+    (hRatio : ∀ M, 1 ≤ M → (K M : ℝ) / (M : ℝ) ≤ C_ratio)
+    (p : ∀ M, Fin (K M) → ℝ) (hp_nonneg : ∀ M i, 0 ≤ p M i) (hp_le : ∀ M i, p M i ≤ C_p)
+    (R : ∀ M, Fin (K M) → Matrix (Fin M) (Fin M) ℂ)
+    (hR_psd : ∀ M i, (R M i).PosSemidef)
+    (hR_norm : ∀ M i, ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (R M i)‖ ≤ C_R)
+    (h : ∀ M, Fin (K M) → Ω → Fin M → ℂ)
+    (hLaw : ∀ M i, HasLaw (h M i) (properComplexGaussianMeasure 0 (R M i)) P)
+    (hIndep : ∀ M, iIndepFun (fun i ω ↦ h M i ω) P) :
+    ∀ᵐ ω ∂P, Tendsto (fun M : ℕ ↦ ‖Matrix.toEuclideanCLM (𝕜 := ℂ)
+      (rxDistortionMatrix κBS (p M) (fun i ↦ h M i ω) -
+        detRxDistortionMatrix κBS (p M) (R M))‖) atTop (nhds 0) := by
+  have hae := footnote4_rxDistortion_ae_tendsto_of_strictMono (fun n ↦ n + 1)
+    (fun n ↦ K (n + 1)) (fun n ↦ by omega) (fun _ _ hlt ↦ Nat.add_lt_add_right hlt 1)
+    hκBS (fun n ↦ hRatio (n + 1) (by omega)) (fun n ↦ p (n + 1)) (fun n i ↦ hp_nonneg (n + 1) i)
+    (fun n i ↦ hp_le (n + 1) i) (fun n ↦ R (n + 1)) (fun n i ↦ hR_psd (n + 1) i)
+    (fun n i ↦ hR_norm (n + 1) i) (fun n ↦ h (n + 1)) (fun n i ↦ hLaw (n + 1) i)
+    (fun n ↦ hIndep (n + 1))
+  filter_upwards [hae] with ω hω
+  exact (tendsto_add_atTop_iff_nat 1).mp hω
 
 /-! ### Auxiliary Measurability, Operator-Norm, and Lipschitz Helpers for Lemma 2 -/
 
@@ -990,13 +1055,13 @@ private lemma hasLaw_leaveOneOut_scaled {Ω : Type*} [MeasurableSpace Ω] {P : M
     simpa only [Matrix.mulVec_zero, add_zero, hcov] using
       hLaw.affine_properComplexGaussianMeasure (hR i) ((s : ℂ) • (1 : Matrix (Fin M) (Fin M) ℂ)) 0
 
-/-- **Lemma 2**: Genuine
-almost-sure deterministic-equivalent convergence of the optimal LMMSE uplink SINR on independent
-correlated proper complex Gaussian channels $\mathbf{h}_{n,i} \sim
-\mathcal{CN}(\mathbf{0}, \mathbf{R}_{n,i})$:
+/-- **Lemma 2 (arbitrary-sequence form)**: Almost-sure deterministic-equivalent convergence of
+the optimal LMMSE uplink SINR along any sequence $n \mapsto (M_n, K_n)$ satisfying the
+Borel–Cantelli condition $\sum_n M_n^{-2} < \infty$ on independent correlated proper complex
+Gaussian channels $\mathbf{h}_{n,i} \sim \mathcal{CN}(\mathbf{0}, \mathbf{R}_{n,i})$:
 $\gamma_{j_n}^{(n)} - \bar{\gamma}_{j_n}^{(n)} \xrightarrow[n \to \infty]{\text{a.s.}} 0$, where
 $\bar{\gamma}_{j_n}^{(n)}$ uses the unique scaling-invariant fixed point `deDeltaTrueFixedPoint`. -/
-theorem lemma2_deSINR_ae_tendsto {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+theorem lemma2_deSINR_ae_tendsto_seq {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] (M K : ℕ → ℕ) (hM_pos : ∀ n, 1 ≤ M n)
     (hM_sum : Summable (fun n ↦ ((M n : ℝ) ^ 2)⁻¹))
     {κUE κBS σSq C_ratio C_p C_R : ℝ} (hκUE : 0 ≤ κUE) (hκBS : 0 ≤ κBS) (hσ : 0 < σSq)
@@ -1040,8 +1105,8 @@ theorem lemma2_deSINR_ae_tendsto {Ω : Type*} [MeasurableSpace Ω] {P : Measure 
       (Finset.disjoint_singleton_left.mpr (Finset.notMem_erase _ _)) (hh'_meas n)).comp
       (measurable_pi_apply (⟨j n, Finset.mem_singleton_self (j n)⟩ : {i // i ∈ ({j n} : Finset _)}))
       (measurable_sigmaKDetRxFromRest κUE κBS σSq (p n) (R n) (j n))
-  have hae_fn4 := footnote4_rxDistortion_ae_tendsto M K hM_pos hM_sum hκBS hRatio p hp_nonneg hp_le
-    R hR_psd hR_norm h' hLaw' hIndep'
+  have hae_fn4 := footnote4_rxDistortion_ae_tendsto_seq M K hM_pos hM_sum hκBS hRatio p
+    hp_nonneg hp_le R hR_psd hR_norm h' hLaw' hIndep'
   have hae_norm_h := ae_tendsto_quadForm_sub_trace_properComplexGaussian M hM_pos hM_sum
     (fun n ↦ R n (j n)) (fun n ↦ hR_psd n (j n)) (fun n ↦ hR_norm n (j n))
     (fun n _ ↦ (1 : Matrix (Fin (M n)) (Fin (M n)) ℂ)) (fun _ ↦ measurable_const)
@@ -1164,6 +1229,68 @@ theorem lemma2_deSINR_ae_tendsto {Ω : Type*} [MeasurableSpace Ω] {P : Measure 
     deDeltaTrueFixedPoint_nonneg (hM_pos n) hκUE hκBS hσ (hp_nonneg n) (hR_psd n) (j n) (j n)
   exact (abs_sinr_rational_sub_le hκUE (hp_nonneg n (j n)) hq_nn hδ_nn).trans
     (mul_le_mul_of_nonneg_right ((hp_le n (j n)).trans (le_max_left _ _)) (abs_nonneg _))
+
+/-- **Lemma 2 (`StrictMono` sequence form)**: Almost-sure deterministic-equivalent convergence of
+the optimal LMMSE uplink SINR along any strictly increasing antenna-count sequence
+$M : \mathbb{N} \to \mathbb{N}$ (for instance $M_n = M_0(n+1)$ with fixed $K_n / M_n$ ratio),
+discharging the Borel–Cantelli condition $\sum_n M_n^{-2} < \infty$ automatically. -/
+theorem lemma2_deSINR_ae_tendsto_of_strictMono {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    [IsProbabilityMeasure P] (M K : ℕ → ℕ) (hM_pos : ∀ n, 1 ≤ M n) (hM_mono : StrictMono M)
+    {κUE κBS σSq C_ratio C_p C_R : ℝ} (hκUE : 0 ≤ κUE) (hκBS : 0 ≤ κBS) (hσ : 0 < σSq)
+    (hRatio : ∀ n, (K n : ℝ) / (M n : ℝ) ≤ C_ratio)
+    (j : ∀ n, Fin (K n)) (p : ∀ n, Fin (K n) → ℝ)
+    (hp_nonneg : ∀ n i, 0 ≤ p n i) (hp_le : ∀ n i, p n i ≤ C_p)
+    (R : ∀ n, Fin (K n) → Matrix (Fin (M n)) (Fin (M n)) ℂ)
+    (hR_psd : ∀ n i, (R n i).PosSemidef)
+    (hR_norm : ∀ n i, ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (R n i)‖ ≤ C_R)
+    (h : ∀ n, Fin (K n) → Ω → Fin (M n) → ℂ)
+    (hLaw : ∀ n i, HasLaw (h n i) (properComplexGaussianMeasure 0 (R n i)) P)
+    (hIndep : ∀ n, iIndepFun (fun i ω ↦ h n i ω) P) :
+    ∀ᵐ ω ∂P, Tendsto (fun n ↦
+        optimalSINR κUE κBS σSq (p n) (fun i ↦ h n i ω) (j n) -
+          deSINR κUE (p n) (deDeltaTrueFixedPoint κUE κBS σSq (p n) (R n) (j n)) (j n))
+      atTop (nhds 0) :=
+  lemma2_deSINR_ae_tendsto_seq M K hM_pos (summable_inv_sq_of_strictMono hM_pos hM_mono)
+    hκUE hκBS hσ hRatio j p hp_nonneg hp_le R hR_psd hR_norm h hLaw hIndep
+
+/-- **Lemma 2**: Almost-sure deterministic-equivalent convergence of the optimal LMMSE uplink SINR
+as $M \to \infty$ (with bounded user-to-antenna ratio $K(M)/M \le C_{\mathrm{ratio}}$) on
+independent correlated proper complex Gaussian channels
+$\mathbf{h}_{M,i} \sim \mathcal{CN}(\mathbf{0}, \mathbf{R}_{M,i})$:
+$\gamma_{j_M}^{(M)} - \bar{\gamma}_{j_M}^{(M)} \xrightarrow[M \to \infty]{\text{a.s.}} 0$, where
+$\bar{\gamma}_{j_M}^{(M)}$ uses the unique scaling-invariant fixed point `deDeltaTrueFixedPoint`,
+without any external Borel–Cantelli summability assumption. -/
+theorem lemma2_deSINR_ae_tendsto {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    [IsProbabilityMeasure P] (K : ℕ → ℕ)
+    {κUE κBS σSq C_ratio C_p C_R : ℝ} (hκUE : 0 ≤ κUE) (hκBS : 0 ≤ κBS) (hσ : 0 < σSq)
+    (hRatio : ∀ M, 1 ≤ M → (K M : ℝ) / (M : ℝ) ≤ C_ratio)
+    (j : ∀ M, 1 ≤ M → Fin (K M)) (p : ∀ M, Fin (K M) → ℝ)
+    (hp_nonneg : ∀ M i, 0 ≤ p M i) (hp_le : ∀ M i, p M i ≤ C_p)
+    (R : ∀ M, Fin (K M) → Matrix (Fin M) (Fin M) ℂ)
+    (hR_psd : ∀ M i, (R M i).PosSemidef)
+    (hR_norm : ∀ M i, ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (R M i)‖ ≤ C_R)
+    (h : ∀ M, Fin (K M) → Ω → Fin M → ℂ)
+    (hLaw : ∀ M i, HasLaw (h M i) (properComplexGaussianMeasure 0 (R M i)) P)
+    (hIndep : ∀ M, iIndepFun (fun i ω ↦ h M i ω) P) :
+    ∀ᵐ ω ∂P, Tendsto (fun M : ℕ ↦
+        if hM : 1 ≤ M then
+          optimalSINR κUE κBS σSq (p M) (fun i ↦ h M i ω) (j M hM) -
+            deSINR κUE (p M)
+              (deDeltaTrueFixedPoint κUE κBS σSq (p M) (R M) (j M hM)) (j M hM)
+        else 0)
+      atTop (nhds 0) := by
+  have hae := lemma2_deSINR_ae_tendsto_of_strictMono (fun n ↦ n + 1) (fun n ↦ K (n + 1))
+    (fun n ↦ by omega) (fun _ _ hlt ↦ Nat.add_lt_add_right hlt 1) hκUE hκBS hσ
+    (fun n ↦ hRatio (n + 1) (by omega)) (fun n ↦ j (n + 1) (by omega))
+    (fun n ↦ p (n + 1)) (fun n i ↦ hp_nonneg (n + 1) i) (fun n i ↦ hp_le (n + 1) i)
+    (fun n ↦ R (n + 1)) (fun n i ↦ hR_psd (n + 1) i) (fun n i ↦ hR_norm (n + 1) i)
+    (fun n ↦ h (n + 1)) (fun n i ↦ hLaw (n + 1) i) (fun n ↦ hIndep (n + 1))
+  filter_upwards [hae] with ω hω
+  rw [← tendsto_add_atTop_iff_nat 1]
+  refine hω.congr fun n ↦ ?_
+  split_ifs with h1
+  · rfl
+  · omega
 
 /-! ## Section 4: Source Discrepancy Counterexamples for Lemma 2 (Line 186) -/
 

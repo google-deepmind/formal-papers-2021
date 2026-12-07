@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yu Xing, Benjamin Gravell, Xingkang He,
    Karl Henrik Johansson, Tyler Summers, "Identification of Linear Systems with Multiplicative
-   Noise from Multiple Trajectory Data", arXiv:2106.16078 (v1),
+   Noise from Multiple Trajectory Data", arXiv:2106.16078 (v3),
    https://arxiv.org/abs/2106.16078. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import TauCeti.Analysis.Matrix.L2OpNorm
 This module formalizes the rectangular Matrix Bernstein inequality (Lemma 3) and its empirical
 sample-mean corollary (Corollary 2) from Appendix E of Yu Xing, Benjamin Gravell, Xingkang He,
 Karl Henrik Johansson, and Tyler Summers, *Identification of Linear Systems with Multiplicative
-Noise from Multiple Trajectory Data* (`arXiv:2106.16078v1`):
+Noise from Multiple Trajectory Data* (`arXiv:2106.16078v3`):
 
 1. **Girko hermitization spectral reduction**: symmetry of `Matrix.hermitize A`, chiral grading
    symmetry `(-Matrix.hermitize A).lambdaMax = (Matrix.hermitize A).lambdaMax`, and exact

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph W. Iverson, Emily J. King, Dustin G.
-   Mixon, "A note on tight projective 2-designs", arXiv:2101.11756 (v1),
+   Mixon, "A note on tight projective 2-designs", arXiv:2101.11756 (v2),
    https://arxiv.org/abs/2101.11756. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import TauCeti.Probability.Distributions.Uniform.Sphere.Basic
 Formalization of Section 1 (`prop.proj2design`, dimension of
 $(\mathbb{C}^d)^{\otimes t}_{\mathrm{sym}}$, and downward $t$-design inheritance) together with
 the weighted frame-potential characterization for Iverson–King–Mixon,
-*A note on tight projective $2$-designs* (`arXiv:2101.11756v1`), under standard Lean axioms.
+*A note on tight projective $2$-designs* (`arXiv:2101.11756v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -47,7 +47,7 @@ the weighted frame-potential characterization for Iverson–King–Mixon,
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2101.11756v1`, Section 1 `L60-L84`,
+- `main.tex` (`arXiv:2101.11756v2`, Section 1 `L60-L84`,
   `prop.proj2design` `L66-L77`; Section 2 weighted designs `L183-L194`).
 
 ## Formalization Notes

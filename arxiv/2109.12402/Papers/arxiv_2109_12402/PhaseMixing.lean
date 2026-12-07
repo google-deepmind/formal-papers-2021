@@ -25,7 +25,7 @@ $\partial_t \varphi$ of the normalized Poisson potential (Eq. (1.2)) along smoot
 compactly supported solutions of the 1D linear transport equation (Eq. (1.1)) in the
 quartic-perturbed confining potential $\Phi_\varepsilon(x) = \frac{x^2}{2} + \frac{\varepsilon
 x^4}{2}$, from Sanchit Chaturvedi and Jonathan Luk, *Phase mixing for solutions to 1D transport
-equation in a confining potential* (`arXiv:2109.12402v1`,
+equation in a confining potential* (`arXiv:2109.12402v2`,
 `Glassey.VP.210924.tex`), under standard Lean axioms.
 
 ## Main declarations

@@ -43,10 +43,13 @@ exact bracket relations for a finite-dimensional cyclic left Leibniz algebra `L`
 
 ## Formalization Notes
 
-None.
+- In `main.tex:95`, the formula for `d_1` prints the final term as `β_n a_{n-t+1}` (with
+  1-based `t ≥ 3`). Comparing with `d_{t-1}, d_{t-2}, …` (`main.tex:88-94`) and the first row of
+  the transition matrix (`main.tex:113`), the final index is `n - t + 2` (matching
+  `b ⟨(i : ℕ) + 1 + r.1 - (t : ℕ), _⟩` for `i = 0`, `r = n - 1` in `typeIIIVec`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2108_06794
 
@@ -61,7 +64,7 @@ variable {n : ℕ}
 
 /-- The rescaled coefficients `β_r` (`(t : ℕ) ≤ r < n`) in the type (III) change of basis:
 `β_r = α_t⁻¹ * α_{r+1}` for `r + 1 < n` and `β_{n-1} = -α_t⁻¹` (Introduction, line 88). -/
-def typeIIICoeff (α : Fin n → F) (t : Fin n) (r : ℕ) : F :=
+@[expose] def typeIIICoeff (α : Fin n → F) (t : Fin n) (r : ℕ) : F :=
   if hr : r + 1 < n then (α t)⁻¹ * α ⟨r + 1, hr⟩ else -(α t)⁻¹
 
 lemma typeIIICoeff_of_lt (α : Fin n → F) (t : Fin n) {r : ℕ} (hr : r + 1 < n) :

@@ -21,7 +21,7 @@ import Mathlib.Analysis.Calculus.Taylor
 This module formalizes the general $d$-dimensional nonstandard finite difference (NSFD) method and
 the Lotka–Volterra and SIRS benchmark decompositions in the second half of Subsection 4.5
 ("An extension of the NSFD method for systems of ODEs", lines 738–773 of
-`TuanHM_ver2.tex`, `arXiv:2105.15196v2`) of Manh Tuan Hoang,
+`TuanHM_ver2.tex`, `arXiv:2105.15196v3`) of Manh Tuan Hoang,
 *A novel second-order nonstandard finite difference method for solving one-dimensional autonomous
 dynamical systems*.
 
@@ -76,7 +76,7 @@ dynamical systems*.
 
 ## Source discrepancies
 
-* In `arXiv:2105.15196v2` (`TuanHM_ver2.tex`, line 750), `\eqref{eq:36}` omits coordinate subscripts
+* In `arXiv:2105.15196v3` (`TuanHM_ver2.tex`, line 750), `\eqref{eq:36}` omits coordinate subscripts
   on $y^n$ and $f^-(y^n)$ in $\alpha_i y^n f_i^-(y^n) + \beta_i y_i^{n+1} f^-(y^n)$; formalized with
   coordinatewise $y_i$ and $f_i^-(y)$ in `Papers.«arxiv-2105.15196».systemNSFDStep`.
 -/

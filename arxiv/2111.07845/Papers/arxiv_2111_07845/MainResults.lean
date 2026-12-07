@@ -34,7 +34,7 @@ import Papers.arxiv_2111_07845.ZeroForcingCycles
 (`thm:mainbis`, `cor:ST`, `thm:main`)
 
 Proves the paper's main theorems for finite connected simple graphs `G` from
-`arXiv:2111.07845v1` (`main.tex`) under standard Lean axioms:
+`arXiv:2111.07845v2` (`main.tex`) under standard Lean axioms:
 
 * `metricDim_le_lowerBoundL_add_six_mul_cyclomaticNumber`:
   `G.metricDim ≤ lowerBoundL G + 6 * G.cyclomaticNumber`.
@@ -51,13 +51,13 @@ Proves the paper's main theorems for finite connected simple graphs `G` from
 
 ## Source correspondence
 
-* `` (`main.tex` lines 138–140, 373, 709–713 of `arXiv:2111.07845v1`):
+* `` (`main.tex` lines 138–140, 373, 709–713 of `arXiv:2111.07845v2`):
   `metricDim_le_lowerBoundL_add_six_mul_cyclomaticNumber`,
   `lowerBoundL_le_metricDim_and_le_add_six_mul_cyclomaticNumber`.
-* `` (`main.tex` lines 146–149, 377–381 of `arXiv:2111.07845v1`):
+* `` (`main.tex` lines 146–149, 377–381 of `arXiv:2111.07845v2`):
   `metricDim_le_of_isTree_le_add_six_mul_cyclomaticNumber`,
   `metricDim_le_spanningTree_add_six_mul_cyclomaticNumber`.
-* `` (`main.tex` lines 214–217, 789–794 of `arXiv:2111.07845v1`):
+* `` (`main.tex` lines 214–217, 789–794 of `arXiv:2111.07845v2`):
   `metricDim_le_zeroForcingNumber_add_six_mul_cyclomaticNumber`.
 
 ## Formalization Notes

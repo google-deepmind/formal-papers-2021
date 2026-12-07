@@ -12,13 +12,15 @@ module
 
 public import Papers.arxiv_2106_00902.TruncationCutoff
 public import Papers.arxiv_2106_00902.CanonicalSpace
+public import Papers.arxiv_2106_00902.CanonicalTruncMean
 public import PaperLib.Probability.SublinearExpectation.Capacity
 
 /-!
 # Counterexamples and Separating Examples (`Examples 4.7` and `4.8`)
 
 This module formalizes Examples 4.7 and 4.8 (`main.tex` lines 362–388) of Li
-and Zong (`arXiv:2106.00902`):
+and Zong (`arXiv:2106.00902`), together with a counterexample showing why
+Definition 4.1 alone does not ensure `φ(S_n / n) ∈ ℋ` for general `φ ∈ C_b(ℝ)`:
 
 1. **Example 4.7 (Repaired)**: On $\Omega = \mathbb{N}$ with $X(j) = j$, the credal
    set $\mathcal{P} = \{P_m : m \in \mathbb{N}\}$ placing weights $1 / (2 M \cdot 2^k)$ at $2^k$
@@ -37,12 +39,17 @@ and Zong (`arXiv:2106.00902`):
    $\varphi(x) = \max(0, \min(1, 1 - x)) \in C_{b,\mathrm{Lip}}(\mathbb{R})$,
    $\mathbb{E}^{\mathcal{P}}[\varphi(S_n / n)] = 1$ for all $n \geq 1$
    (`example48_upperExpectation_testFun_partialSum`, `not_tendsto_example48_pengLLN`).
+4. **Well-posedness counterexample for Theorem 4.6 over `C_b(ℝ)`**: Under Definition 4.1 alone,
+   there exist a sublinear expectation space `(ℝ, ℋ, 𝔼)`, an i.i.d. sequence `X` satisfying
+   conditions `(i)`–`(iii)` of Theorem 4.6 with `μ_lo = μ_hi = 0`, and `φ ∈ C_b(ℝ)` such that
+   `φ(S_n / n) ∉ ℋ` for all `n ≥ 1`
+   (`exists_sublinearSpace_not_mem_vars_comp_boundedContinuous`).
 -/
 
 public section
 
 open Filter Finset Function MeasureTheory Preorder ProbabilityTheory Set
-open scoped ENNReal NNReal Topology
+open scoped BoundedContinuousFunction ENNReal NNReal Topology
 
 namespace Papers.arxiv_2106_00902
 
@@ -302,7 +309,7 @@ private lemma integral_example47Measure_psiCutoff_le {n K : ℕ} (hK : 1 ≤ K)
             field_simp
         _ ≤ 2 / (K : ℝ) := by gcongr
 
-/-- **Example 4.7 (`\label{Exm3}`, condition `(i)` of Theorem 4.6)**:
+/-- **Example 4.7 (condition `(i)` of Theorem 4.6)**:
 `lim_{n → ∞} 𝔼^𝓟[ψ_n(X)] = 0` for the repaired Example 4.7 credal set. -/
 theorem tendsto_example47_upperExpectation_psiCutoff :
     Tendsto (fun n : ℕ ↦
@@ -328,7 +335,7 @@ theorem tendsto_example47_upperExpectation_psiCutoff :
     rintro _ ⟨P, ⟨m, rfl⟩, rfl⟩; exact integral_example47Measure_psiCutoff_le hK1 hn m
   rw [abs_of_nonneg hnonneg]; linarith
 
-/-- **Example 4.7 (`\label{Exm3}`, failure of Peng's uniform integrability condition `(1.1)`)**:
+/-- **Example 4.7 (failure of Peng's uniform integrability condition `(1.1)`)**:
 `lim_{λ → ∞} 𝔼^𝓟[(|X| - λ)^+] = 1/2`. -/
 theorem tendsto_example47_upperExpectation_tailExcess :
     Tendsto (fun lam : ℝ ↦ ProbabilityTheory.upperExpectation example47CredalSet
@@ -513,7 +520,8 @@ theorem integral_example47OrigMeasure_succ (k : ℕ) (f : ℕ → ℝ) :
     1 (fun j ↦ j * (k + 2)) f
 
 /-- **Counterexample to literal exponents in Example 4.7 (`main.tex` lines 365–371)**:
-for every `m ≥ 2`, `1/16 ≤ 𝔼^{𝓟_orig}[ψ_{m^2}(X)]` (witnessed by `P_{2m-1}`). -/
+for every `m ≥ 2`, `1/16 ≤ 𝔼^{𝓟_orig}[ψ_{m^2}(X)]` (witnessed by `example47OrigMeasure (2 * m - 1)`,
+corresponding to `P_{2m}` in the 1-indexed paper). -/
 theorem example47Orig_upperExpectation_psiCutoff_sq_ge {m : ℕ} (hm : 2 ≤ m) :
     (1 / 16 : ℝ) ≤ ProbabilityTheory.upperExpectation example47OrigCredalSet
       (psiCutoff (m ^ 2) ∘ example47RV) := by
@@ -660,7 +668,7 @@ private lemma integral_canonicalRV_zero_eq_one {P : Measure CanonicalSpace}
   have hM_ne : ((m + 1 : ℕ) : ℝ) ≠ 0 := by positivity
   field_simp
 
-/-- **Example 4.8 (`main.tex` line 378)**: the upper first moment equals `1`: `𝔼^𝓟[X_0] = 1`. -/
+/-- **Example 4.8 (`main.tex` line 377)**: the upper first moment equals `1`: `𝔼^𝓟[X_0] = 1`. -/
 theorem example48_upperExpectation_eq_one :
     ProbabilityTheory.upperExpectation
       (canonicalIIDLawSet example48MarginalCredal) (canonicalRV 0) = 1 := by
@@ -676,7 +684,7 @@ theorem example48_upperExpectation_eq_one :
       fun hr ↦ let ⟨P, hP⟩ := hne; ⟨P, hP, hr ▸ integral_canonicalRV_zero_eq_one hP⟩⟩
   rw [himg, csSup_singleton]
 
-/-- **Example 4.8 (`main.tex` line 378)**: the lower first moment equals `1`: `-𝔼^𝓟[-X_0] = 1`. -/
+/-- **Example 4.8 (`main.tex` line 377)**: the lower first moment equals `1`: `-𝔼^𝓟[-X_0] = 1`. -/
 theorem example48_lowerExpectation_eq_one :
     -ProbabilityTheory.upperExpectation
       (canonicalIIDLawSet example48MarginalCredal) (fun ω ↦ -canonicalRV 0 ω) = 1 := by
@@ -694,7 +702,7 @@ theorem example48_lowerExpectation_eq_one :
       exact ⟨P, hP, by rw [integral_neg, integral_canonicalRV_zero_eq_one hP]⟩
   rw [himg, csSup_singleton, neg_neg]
 
-/-- Separating test function `φ(x) = max 0 (min 1 (1 - x))` in Example 4.8 (`main.tex` line 382). -/
+/-- Separating test function `φ(x) = max 0 (min 1 (1 - x))` in Example 4.8 (`main.tex` line 380). -/
 @[expose] def example48TestFun (x : ℝ) : ℝ := max 0 (min 1 (1 - x))
 
 theorem example48TestFun_def : example48TestFun = fun x : ℝ ↦ max 0 (min 1 (1 - x)) := rfl
@@ -728,7 +736,7 @@ theorem isBoundedLip_example48TestFun : IsBoundedLip example48TestFun := by
     ((LipschitzWith.id.const_min (1 : ℝ)).comp hsub)
   simpa [example48TestFun_apply] using hcomp.dist_le_mul x y
 
-/-- **One-step invariance (`main.tex` line 384)**: for every `n ≥ 1` and `x : ℝ`,
+/-- **One-step invariance (`main.tex` line 380)**: for every `n ≥ 1` and `x : ℝ`,
 `sup_{μ ∈ 𝓟_0} ∫ y, φ((x + y)/n) dμ = φ(x/n)`. -/
 theorem example48_oneStep_upperExpectation {n : ℕ} (hn : 1 ≤ n) (x : ℝ) :
     ProbabilityTheory.upperExpectation example48MarginalCredal
@@ -772,7 +780,7 @@ theorem example48_oneStep_upperExpectation {n : ℕ} (hn : 1 ≤ n) (x : ℝ) :
         (1 - 1 / ((m + 1 : ℕ) : ℝ)) * example48TestFun (x / (n : ℝ)) + ε := by nlinarith
     linarith
 
-/-- **Example 4.8 (`main.tex` lines 384–386)**: for every `n ≥ 1`, `𝔼^𝓟[φ(S_n / n)] = 1`. -/
+/-- **Example 4.8 (`main.tex` lines 381–385)**: for every `n ≥ 1`, `𝔼^𝓟[φ(S_n / n)] = 1`. -/
 theorem example48_upperExpectation_testFun_partialSum {n : ℕ} (hn : 1 ≤ n) :
     ProbabilityTheory.upperExpectation (canonicalIIDLawSet example48MarginalCredal)
       (fun ω ↦ example48TestFun (canonicalPartialSum n ω / (n : ℝ))) = 1 := by
@@ -880,5 +888,145 @@ theorem not_tendsto_example48_pengLLN :
   intro h; rw [example48_sSup_limit_eq_zero] at h
   have huniq := tendsto_nhds_unique h tendsto_example48_upperExpectation_testFun_partialSum
   norm_num at huniq
+
+/-! ### Well-posedness counterexample for Theorem 4.6 over `C_b(ℝ)` -/
+
+/-- **Counterexample to implicit `C_b(ℝ)` closure under Definition 4.1 (`main.tex` line 352)**:
+Under Definition 4.1 alone (where `ℋ` is only required to be closed under `C_{b,Lip}(ℝ^n)`),
+there exist a sublinear expectation space `(ℝ, ℋ, 𝔼)`, an i.i.d. sequence `X` in `ℋ` satisfying
+all three conditions `(i)`–`(iii)` of Theorem 4.6 with `μ_lo = μ_hi = 0`, and a bounded continuous
+function `φ ∈ C_b(ℝ)` (`φ(x) = min 1 √|x|`) such that `φ(S_n / n) ∉ ℋ` for every `n ≥ 1`.
+Thus Theorem 4.6 over all `φ ∈ C_b(ℝ)` requires an explicit domain-closure condition such as
+`φ(S_n / n) ∈ ℋ`, whereas over `C_{b,Lip}(ℝ)` it holds unconditionally. -/
+theorem exists_sublinearSpace_not_mem_vars_comp_boundedContinuous :
+    ∃ (S : SublinearExpectationSpace ℝ) (X : ℕ → ℝ → ℝ) (φ : ℝ →ᵇ ℝ),
+      (∀ i, X i ∈ S.vars) ∧
+      IsIIDSeq S X ∧
+      Tendsto (fun n : ℕ ↦ S.exp (psiCutoff n ∘ X 0)) atTop (𝓝 0) ∧
+      Tendsto (fun n : ℕ ↦ S.exp (truncRV n ∘ X 0)) atTop (𝓝 0) ∧
+      Tendsto (fun n : ℕ ↦ -S.exp (truncRV n ∘ fun ω ↦ -X 0 ω)) atTop (𝓝 0) ∧
+      ∀ n : ℕ, 1 ≤ n →
+        (fun ω : ℝ ↦ φ ((∑ i ∈ Finset.range n, X i ω) / (n : ℝ))) ∉ S.vars := by
+  let S : SublinearExpectationSpace ℝ :=
+    { vars :=
+        { carrier := {f : ℝ → ℝ | ∃ K : ℝ≥0, LipschitzWith K f}
+          zero_mem' := ⟨0, LipschitzWith.const 0⟩
+          add_mem' := fun {f g} ⟨Kf, hKf⟩ ⟨Kg, hKg⟩ ↦ ⟨Kf + Kg, hKf.add hKg⟩
+          smul_mem' := fun c {f} ⟨Kf, hKf⟩ ↦
+            ⟨‖c‖₊ * Kf, LipschitzWith.of_dist_le_mul fun x y ↦ by
+              calc dist (c * f x) (c * f y) = |c| * dist (f x) (f y) := by
+                    simp [Real.dist_eq, ← mul_sub, abs_mul]
+                _ ≤ |c| * ((Kf : ℝ) * dist x y) :=
+                    mul_le_mul_of_nonneg_left (hKf.dist_le_mul x y) (abs_nonneg c)
+                _ = ↑(‖c‖₊ * Kf) * dist x y := by
+                    rw [NNReal.coe_mul, coe_nnNorm, Real.norm_eq_abs]; ring⟩ }
+      const_mem := fun c ↦ ⟨0, LipschitzWith.const c⟩
+      abs_mem := fun f ⟨Kf, hKf⟩ ↦
+        ⟨Kf, LipschitzWith.of_dist_le_mul fun x y ↦ by
+          calc dist |f x| |f y| = abs (|f x| - |f y|) := Real.dist_eq _ _
+            _ ≤ |f x - f y| := abs_abs_sub_abs_le _ _
+            _ = dist (f x) (f y) := (Real.dist_eq _ _).symm
+            _ ≤ (Kf : ℝ) * dist x y := hKf.dist_le_mul x y⟩
+      comp_lip_mem := fun {n} ψ hψ Y hY ↦ by
+        obtain ⟨L, hL⟩ := (isBoundedLip_iff.mp hψ).2
+        choose K hK using hY
+        let supK : ℝ≥0 := Finset.univ.sup K
+        refine ⟨L * supK, LipschitzWith.of_dist_le_mul fun x y ↦ ?_⟩
+        have hcoord : dist (fun j ↦ Y j x) (fun j ↦ Y j y) ≤ (supK : ℝ) * dist x y := by
+          rw [dist_pi_le_iff (by positivity)]
+          intro j
+          calc dist (Y j x) (Y j y)
+            _ ≤ (K j : ℝ) * dist x y := (hK j).dist_le_mul x y
+            _ ≤ (supK : ℝ) * dist x y := by
+                gcongr
+                exact_mod_cast Finset.le_sup (Finset.mem_univ j)
+        calc dist (ψ (fun j ↦ Y j x)) (ψ (fun j ↦ Y j y))
+          _ ≤ (L : ℝ) * dist (fun j ↦ Y j x) (fun j ↦ Y j y) := hL.dist_le_mul _ _
+          _ ≤ (L : ℝ) * ((supK : ℝ) * dist x y) :=
+              mul_le_mul_of_nonneg_left hcoord L.coe_nonneg
+          _ = ↑(L * supK) * dist x y := by push_cast; ring
+      exp := fun f ↦ f 0
+      mono := fun _ _ hle ↦ hle 0
+      const_preserving := fun _ ↦ rfl
+      subadditive := fun _ _ ↦ le_rfl
+      pos_hom := fun _ _ _ ↦ rfl }
+  let X : ℕ → ℝ → ℝ := fun _ ω ↦ ω
+  let φ : ℝ →ᵇ ℝ := BoundedContinuousFunction.ofNormedAddCommGroup
+    (fun x : ℝ ↦ min 1 (Real.sqrt |x|))
+    (continuous_const.min (Real.continuous_sqrt.comp continuous_abs)) 1
+    (fun x ↦ by
+      rw [Real.norm_eq_abs, abs_of_nonneg (le_min zero_le_one (Real.sqrt_nonneg _))]
+      exact min_le_left _ _)
+  refine ⟨S, X, φ, fun _ ↦ ⟨1, LipschitzWith.id⟩, ?_, ?_, ?_, ?_, ?_⟩
+  · refine isIIDSeq_iff.mpr ⟨isIndepSeq_iff.mpr fun n ↦ isIndepNext_iff.mpr fun ψ _ ↦ ?_,
+      fun _ ↦ isIdenticallyDistributed_iff.mpr fun _ _ ↦ rfl⟩
+    change ψ (fun _ ↦ 0) = ψ (Fin.snoc (fun _ : Fin (n + 1) ↦ (0 : ℝ)) 0)
+    congr 1
+    ext i
+    refine Fin.lastCases ?_ (fun j ↦ ?_) i <;> simp
+  · have h0 : (fun n : ℕ ↦ S.exp (psiCutoff n ∘ X 0)) = fun _ ↦ 0 := by
+      ext n
+      change psiCutoff n 0 = 0
+      rw [psiCutoff_apply]
+      cases n with
+      | zero => simp
+      | succ m =>
+        have hneg : ((m + 1 : ℕ) : ℝ) * (|(0 : ℝ)| - (((m + 1 : ℕ) : ℝ) - 1)) ≤ 0 := by
+          simp only [abs_zero, zero_sub]
+          have h1 : (0 : ℝ) ≤ ((m + 1 : ℕ) : ℝ) - 1 := by push_cast; linarith
+          nlinarith
+        exact max_eq_left ((min_le_right _ _).trans hneg)
+    rw [h0]
+    exact tendsto_const_nhds
+  · have h0 : (fun n : ℕ ↦ S.exp (truncRV n ∘ X 0)) = fun _ ↦ 0 := by
+      ext n
+      change truncRV n 0 = 0
+      rw [truncRV_apply, min_eq_right (Nat.cast_nonneg n),
+        max_eq_right (by linarith [Nat.cast_nonneg (α := ℝ) n])]
+    rw [h0]
+    exact tendsto_const_nhds
+  · have h0 : (fun n : ℕ ↦ -S.exp (truncRV n ∘ fun ω ↦ -X 0 ω)) = fun _ ↦ 0 := by
+      ext n
+      change -truncRV n (-0) = 0
+      rw [neg_zero, truncRV_apply, min_eq_right (Nat.cast_nonneg n),
+        max_eq_right (by linarith [Nat.cast_nonneg (α := ℝ) n]), neg_zero]
+    rw [h0]
+    exact tendsto_const_nhds
+  · intro n hn hmem
+    have hfun : (fun ω : ℝ ↦ φ ((∑ i ∈ Finset.range n, X i ω) / (n : ℝ))) = ⇑φ := by
+      ext ω
+      have hn_ne : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+      simp [X, mul_div_cancel_left₀ _ hn_ne]
+    rw [hfun] at hmem
+    obtain ⟨K, hK⟩ := hmem
+    let t : ℝ := min 1 (1 / ((K : ℝ) + 1) ^ 2)
+    have hK1_pos : (0 : ℝ) < (K : ℝ) + 1 := by positivity
+    have ht_pos : 0 < t := lt_min zero_lt_one (by positivity)
+    have ht_le1 : t ≤ 1 := min_le_left _ _
+    have ht_le_inv : t ≤ 1 / ((K : ℝ) + 1) ^ 2 := min_le_right _ _
+    have hsqrt_pos : 0 < Real.sqrt t := Real.sqrt_pos.mpr ht_pos
+    have hsqrt_le1 : Real.sqrt t ≤ 1 := by
+      rw [Real.sqrt_le_one]; exact ht_le1
+    have hsqrt_le : Real.sqrt t ≤ 1 / ((K : ℝ) + 1) := by
+      calc Real.sqrt t ≤ Real.sqrt (1 / ((K : ℝ) + 1) ^ 2) := Real.sqrt_le_sqrt ht_le_inv
+        _ = 1 / ((K : ℝ) + 1) := by
+            rw [Real.sqrt_div zero_le_one, Real.sqrt_one, Real.sqrt_sq hK1_pos.le]
+    have hlip := hK.dist_le_mul t 0
+    have hφt : φ t = Real.sqrt t := by
+      change min 1 (Real.sqrt |t|) = Real.sqrt t
+      rw [abs_of_pos ht_pos, min_eq_right hsqrt_le1]
+    have hφ0 : φ 0 = 0 := by
+      change min 1 (Real.sqrt |(0 : ℝ)|) = 0
+      simp
+    rw [hφt, hφ0, Real.dist_eq, Real.dist_eq, sub_zero, sub_zero, abs_of_pos hsqrt_pos,
+      abs_of_pos ht_pos] at hlip
+    have hsq : Real.sqrt t * Real.sqrt t = t := Real.mul_self_sqrt ht_pos.le
+    have h1_le : 1 ≤ (K : ℝ) * Real.sqrt t := by nlinarith
+    have hlt1 : (K : ℝ) * Real.sqrt t < 1 := by
+      calc (K : ℝ) * Real.sqrt t ≤ (K : ℝ) * (1 / ((K : ℝ) + 1)) :=
+            mul_le_mul_of_nonneg_left hsqrt_le K.coe_nonneg
+        _ = (K : ℝ) / ((K : ℝ) + 1) := by ring
+        _ < 1 := (div_lt_one hK1_pos).mpr (by linarith)
+    linarith
 
 end Papers.arxiv_2106_00902

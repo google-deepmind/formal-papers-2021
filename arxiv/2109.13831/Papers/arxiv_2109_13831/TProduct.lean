@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shih Yu Chang, "T-product Tensor Expander
-   Chernoff Bound", arXiv:2109.13831 (v2), https://arxiv.org/abs/2109.13831. Original paper
+   Chernoff Bound", arXiv:2109.13831 (v1), https://arxiv.org/abs/2109.13831. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Analysis.Matrix.Spectrum
 # Third-Order T-Product Tensors, DFT Block-Diagonalization, and Real T-Eigenvalue Decomposition
 
 This module formalizes the T-product algebraic and spectral foundations in Section 2.1 of
-*T-product Tensor Expander Chernoff Bound* (`arXiv:2109.13831v2`) on third-order tensors
+*T-product Tensor Expander Chernoff Bound* (`arXiv:2109.13831v1`) on third-order tensors
 `Tensor3 m n p 𝕜 := Fin p → Matrix (Fin m) (Fin n) 𝕜` using `Matrix.blockCirculant` and
 `Matrix.posDFTMatrix` from `PaperLib.LinearAlgebra.Matrix.BlockToeplitzDFT`:
 
@@ -53,7 +53,7 @@ Courant–Fischer variational characterizations (Theorem 4) are proved in `Compo
 
 ## Source correspondence
 
-- `TProd_Major_Expander_v2.tex` (`arXiv:2109.13831v2`, Section 2.1):
+- `TProd_Major_Expander_v2.tex` (`arXiv:2109.13831v1`, Section 2.1):
   - Eq. (241)–(273): `bcirc`, `unfold`, `fold`, `tMul`, `tTranspose`, `tConjTranspose`, `tOne`.
   - Eq. (291), Theorem 2:
     `isTSymm_tpd_tpsd_iff_forall_blockCirculantFreq`.

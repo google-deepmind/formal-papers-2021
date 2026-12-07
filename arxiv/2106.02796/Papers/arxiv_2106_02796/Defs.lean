@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the foundational mathematical model of Section 2 (`sec:FRAMEWORK`) of
 Bhadane, Wagner, and Acharya (2021), *Principal Bit Analysis: Autoencoding with Schur-Concave
-Loss* (`arXiv:2106.02796v1`):
+Loss* (`arXiv:2106.02796v2`):
 
 1. **Empirical covariance (`eq:cov`)**: Given a dataset `x : Fin n → Fin d → ℝ` (canonically
    centered via `IsCenteredDataset`), its empirical covariance `empCovariance x` equals

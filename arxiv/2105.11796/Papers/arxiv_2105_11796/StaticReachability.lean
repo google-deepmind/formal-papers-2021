@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Edward Kim, Stanley Bak, Parasara Sridhar
    Duggirala, "Automatic Dynamic Parallelotope Bundles for Reachability Analysis of Nonlinear
-   Systems", arXiv:2105.11796 (v1), https://arxiv.org/abs/2105.11796. Original paper copyright
+   Systems", arXiv:2105.11796 (v2), https://arxiv.org/abs/2105.11796. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ public import Papers.arxiv_2105_11796.Defs
 This module formalizes the static parallelotope bundle transformation `TransformBundle` and the
 manual static reachability algorithm from Section 4.1 (`theory.tex:13-116`, `algorithm_old.tex`) of
 Kim, Bak, and Duggirala, *Automatic Dynamic Parallelotope Bundles for Reachability Analysis of
-Nonlinear Systems* (`arXiv:2105.11796v1`):
+Nonlinear Systems* (`arXiv:2105.11796v2`):
 
 - **Box-domain reformulation (`boxObjectivePos`, `boxObjectiveNeg`, Eq. (8))**: reducing the
   extremization of `Λᵢ · f(x)` over a parallelotope `P = ⟨a, G⟩` to `optBox` over `[0, 1]ⁿ`.

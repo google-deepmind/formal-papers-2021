@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammadreza Doostmohammadian, Usman A.
    Khan, Mohammad Pirani, Themistoklis Charalambous, "Consensus-Based Distributed Estimation in
-   the Presence of Heterogeneous, Time-Invariant Delays", arXiv:2104.00394 (v1),
+   the Presence of Heterogeneous, Time-Invariant Delays", arXiv:2104.00394 (v2),
    https://arxiv.org/abs/2104.00394. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -33,7 +33,7 @@ import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Nonnegative
 
 This module formalizes the delay-partitioned augmented matrix construction and spectral-radius
 machinery for consensus-based distributed estimation under bounded, heterogeneous, time-invariant
-link delays in `arXiv:2104.00394v1`:
+link delays in `arXiv:2104.00394v2`:
 
 1. **Delay partition and augmented consensus matrix**: `BoundedDelay`, `delaySplitMatrix`,
    `blockCompanion`, and `delayAugmentedMatrix`, proving entrywise nonnegativity, preservation of
@@ -70,7 +70,7 @@ link delays in `arXiv:2104.00394v1`:
 
 ## Source correspondence
 
-Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v1`):
+Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v2`):
 * Section II.B: `tendsto_pow_consensus_of_isIrreducible_selfDamped`.
 * Section II.C (`\label{sec_delay}`, Eq. `\eqref{eq_aug_W}`, Assumption `\label{ass_tau}`):
   `BoundedDelay`, `delaySplitMatrix`, `sum_delaySplitMatrix_eq`, `blockCompanion`,
@@ -83,7 +83,7 @@ Corresponds to `dist_delay12.tex` (`arXiv:2104.00394v1`):
 
 ## Formalization notes
 
-In `arXiv:2104.00394v1`, Appendix Lemma 5 states the spectral radius
+In `arXiv:2104.00394v2`, Appendix Lemma 5 states the spectral radius
 bound `ρ(\overline{A}) ≤ ρ(A) ^ (1 / (\overline{τ} + 1)) < 1` for arbitrary matrices `A` with
 `ρ(A) < 1` under heterogeneous delays `τ_{ij} ≤ \overline{τ}` after proving only the uniform-delay
 cases `τ_{ij} = r`. For general signed matrices with heterogeneous delays, the bound can fail

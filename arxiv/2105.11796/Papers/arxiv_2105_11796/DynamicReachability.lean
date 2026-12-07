@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Edward Kim, Stanley Bak, Parasara Sridhar
    Duggirala, "Automatic Dynamic Parallelotope Bundles for Reachability Analysis of Nonlinear
-   Systems", arXiv:2105.11796 (v1), https://arxiv.org/abs/2105.11796. Original paper copyright
+   Systems", arXiv:2105.11796 (v2), https://arxiv.org/abs/2105.11796. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ public import Papers.arxiv_2105_11796.StaticReachability
 This module formalizes the automatic dynamic parallelotope bundle reachability algorithm
 (`Algorithm 2`, `alg:new`) from Section 4.2 (`theory.tex:117-190`, `algorithm_new.tex`) of Kim, Bak,
 and Duggirala, *Automatic Dynamic Parallelotope Bundles for Reachability Analysis of Nonlinear
-Systems* (`arXiv:2105.11796v1`):
+Systems* (`arXiv:2105.11796v2`):
 
 - **Exact linear image of a half-space parallelotope (`linear_image_halfSpaceParallelotope`,
   `theory.tex:133`)**: under an invertible linear map `x ↦ A x`, `{x | c_l ≤ Λ x ≤ c_u}` maps

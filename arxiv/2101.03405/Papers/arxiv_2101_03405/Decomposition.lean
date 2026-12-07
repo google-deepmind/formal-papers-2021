@@ -10,16 +10,18 @@ module
    original authors is implied. See README.md.
 -/
 
-public import PaperLib.Optimization.Fractional.ConvexSurrogates
-public import PaperLib.Optimization.NonlinearProgramming.QuadraticRatio
 public import Mathlib.Algebra.Module.Equiv.Defs
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Order.Filter.Extr
 public import Mathlib.Topology.Bornology.Basic
 public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Defs.Basic
 public import Papers.arxiv_2101_03405.Defs
 
+import PaperLib.Optimization.Fractional.ConvexSurrogates
+import PaperLib.Optimization.NonlinearProgramming.QuadraticRatio
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Analysis.Convex.Basic
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Data.Set.Prod
 import Mathlib.Tactic.FinCases
@@ -75,7 +77,7 @@ Formalizes Section IV (Eqs. (8)–(9), constraint `C_{3,1}` in Eq. (10), constra
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2101_03405
 
@@ -87,6 +89,7 @@ variable {M N K U : ℕ}
 
 /-- Uncoupled constraint set of partial offloading decisions (`C_4`, `C_5`, `C_8`, `C_9` with
 `y_{u,0} \in [0, 1]`). -/
+@[expose]
 def MECNetwork.offloadingFeasibleSet (net : MECNetwork M N K U) : Set (OffloadingPlan M U) :=
   {y | net.IsOffloadingFeasible y}
 
@@ -96,10 +99,11 @@ lemma offloadingFeasibleSet_def (net : MECNetwork M N K U) :
 
 @[simp, grind =]
 lemma mem_offloadingFeasibleSet (net : MECNetwork M N K U) (y : OffloadingPlan M U) :
-    y ∈ net.offloadingFeasibleSet ↔ net.IsOffloadingFeasible y := Iff.rfl
+    y ∈ net.offloadingFeasibleSet ↔ net.IsOffloadingFeasible y := by rfl
 
 /-- Uncoupled constraint set of joint radio and edge computation allocations
 (`C_1`–`C_3`, `C_6`, `C_7` with entrywise nonnegativity of powers and CPU frequencies). -/
+@[expose]
 def MECNetwork.radioComputeFeasibleSet (net : MECNetwork M N K U) :
     Set (RadioComputeAlloc M N U) :=
   {alloc | net.IsRadioComputeFeasible alloc}
@@ -110,11 +114,12 @@ lemma radioComputeFeasibleSet_def (net : MECNetwork M N K U) :
 
 @[simp, grind =]
 lemma mem_radioComputeFeasibleSet (net : MECNetwork M N K U) (alloc : RadioComputeAlloc M N U) :
-    alloc ∈ net.radioComputeFeasibleSet ↔ net.IsRadioComputeFeasible alloc := Iff.rfl
+    alloc ∈ net.radioComputeFeasibleSet ↔ net.IsRadioComputeFeasible alloc := by rfl
 
 /-- Active offloading fiber for subproblem `P1` at fixed radio/compute allocation `alloc`,
 enforcing `C_4, C_5, C_8, C_9` together with `MECNetwork.IsActiveOffloadingPair alloc y` so all
 active communication and computation delay denominators are strictly positive. -/
+@[expose]
 def MECNetwork.p1FeasibleSet (net : MECNetwork M N K U) (alloc : RadioComputeAlloc M N U) :
     Set (OffloadingPlan M U) :=
   {y | net.IsOffloadingFeasible y ∧ net.IsActiveOffloadingPair alloc y}
@@ -124,15 +129,16 @@ lemma p1FeasibleSet_def (net : MECNetwork M N K U) (alloc : RadioComputeAlloc M 
     net.p1FeasibleSet alloc =
       {y | net.IsOffloadingFeasible y ∧ net.IsActiveOffloadingPair alloc y} := rfl
 
-@[simp, grind =]
+@[grind =]
 lemma mem_p1FeasibleSet (net : MECNetwork M N K U) (alloc : RadioComputeAlloc M N U)
     (y : OffloadingPlan M U) :
     y ∈ net.p1FeasibleSet alloc ↔
-      net.IsOffloadingFeasible y ∧ net.IsActiveOffloadingPair alloc y := Iff.rfl
+      net.IsOffloadingFeasible y ∧ net.IsActiveOffloadingPair alloc y := by rfl
 
 /-- Active radio/compute allocation fiber for subproblem `P2` at fixed offloading plan `y`,
 enforcing `C_1`–`C_3`, `C_6`, `C_7` together with `MECNetwork.IsActiveOffloadingPair alloc y` so
 every user/server receiving offloaded bits has strictly positive rate and CPU frequency. -/
+@[expose]
 def MECNetwork.p2FeasibleSet (net : MECNetwork M N K U) (y : OffloadingPlan M U) :
     Set (RadioComputeAlloc M N U) :=
   {alloc | net.IsRadioComputeFeasible alloc ∧ net.IsActiveOffloadingPair alloc y}
@@ -142,13 +148,14 @@ lemma p2FeasibleSet_def (net : MECNetwork M N K U) (y : OffloadingPlan M U) :
     net.p2FeasibleSet y =
       {alloc | net.IsRadioComputeFeasible alloc ∧ net.IsActiveOffloadingPair alloc y} := rfl
 
-@[simp, grind =]
+@[grind =]
 lemma mem_p2FeasibleSet (net : MECNetwork M N K U) (y : OffloadingPlan M U)
     (alloc : RadioComputeAlloc M N U) :
     alloc ∈ net.p2FeasibleSet y ↔
-      net.IsRadioComputeFeasible alloc ∧ net.IsActiveOffloadingPair alloc y := Iff.rfl
+      net.IsRadioComputeFeasible alloc ∧ net.IsActiveOffloadingPair alloc y := by rfl
 
 /-- Joint feasible set of `(alloc, y)` pairs for the global MINLP problem `P`. -/
+@[expose]
 def MECNetwork.problemFeasibleSet (net : MECNetwork M N K U) :
     Set (RadioComputeAlloc M N U × OffloadingPlan M U) :=
   {p | net.IsProblemFeasible p.1 p.2}
@@ -160,7 +167,7 @@ lemma problemFeasibleSet_def (net : MECNetwork M N K U) :
 @[simp, grind =]
 lemma mem_problemFeasibleSet (net : MECNetwork M N K U)
     (p : RadioComputeAlloc M N U × OffloadingPlan M U) :
-    p ∈ net.problemFeasibleSet ↔ net.IsProblemFeasible p.1 p.2 := Iff.rfl
+    p ∈ net.problemFeasibleSet ↔ net.IsProblemFeasible p.1 p.2 := by rfl
 
 /-- The joint feasible set of the global MINLP problem `P` decomposes as the Cartesian product of
 the `P2` and `P1` constraint sets intersected with active denominator positivity
@@ -205,6 +212,7 @@ variable {M N K U : ℕ}
 /-- Constant term `- \sum_{k \in \mathcal{K}} \sum_{u \in \mathcal{U}_k} \lambda_k \bar{T}_k`
 in the affine expansion of `MECNetwork.weightedDelayDeviation` with respect to offloading
 decisions `y`. -/
+@[expose]
 def MECNetwork.p1ConstTerm (net : MECNetwork M N K U) : ℝ :=
   - ∑ k : Fin K, ∑ _ ∈ net.sliceUsers k, net.sliceWeight k * net.delayThreshold k
 
@@ -215,6 +223,7 @@ lemma p1ConstTerm_def (net : MECNetwork M N K U) :
 
 /-- Linear coefficient `\lambda_{k_u} L_u C_u / f_u^L` of local offloading fraction `y_{u,0}` in
 `MECNetwork.weightedDelayDeviation`. -/
+@[expose]
 noncomputable def MECNetwork.p1LocalCoeff (net : MECNetwork M N K U) (u : Fin U) : ℝ :=
   net.sliceWeight (net.userSlice u) * (net.taskSize u * net.cpuPerBit u / net.localCpuFreq u)
 
@@ -232,6 +241,7 @@ lemma p1LocalCoeff_apply (net : MECNetwork M N K U) (u : Fin U) :
 
 /-- Linear coefficient of edge offloading fraction `y_{u,j}` in `MECNetwork.weightedDelayDeviation`
 for fixed radio/compute allocation `alloc`. -/
+@[expose]
 noncomputable def MECNetwork.p1EdgeCoeff (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (u : Fin U) (j : Fin M) : ℝ :=
   net.sliceWeight (net.userSlice u) *
@@ -410,6 +420,7 @@ instance instModuleRealOffloadingPlan (M U : ℕ) : Module ℝ (OffloadingPlan M
 
 /-- Bundled `ℝ`-linear equivalence identifying `OffloadingPlan M U` with the coordinate product
 `(Fin U → ℝ) × (Fin U → Fin M → ℝ)`. -/
+@[expose]
 def offloadingPlanEquiv (M U : ℕ) :
     OffloadingPlan M U ≃ₗ[ℝ] (Fin U → ℝ) × (Fin U → Fin M → ℝ) where
   toFun y := (y.localFrac, y.edgeFrac)
@@ -666,7 +677,7 @@ theorem continuous_p1Objective_comp (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) :
     Continuous (fun p : (Fin U → ℝ) × (Fin U → Fin M → ℝ) ↦
       net.weightedDelayDeviation alloc ((offloadingPlanEquiv M U).symm p)) := by
-  simp_rw [weightedDelayDeviation_eq_affine_offloading, offloadingPlanEquiv_symm_apply]
+  simp_rw [weightedDelayDeviation_eq_affine_offloading net alloc, offloadingPlanEquiv_symm_apply]
   fun_prop
 
 /-- Global attainment for subproblem `P1`: whenever the active offloading fiber
@@ -703,6 +714,7 @@ variable {M N K U : ℕ}
 
 /-- Decoupled inter-cell interference `I_{u,n}(\mathbf{P})` obtained by replacing bilinear
 products `x_{u',n} p_{u',n}` with `p_{u',n}`. -/
+@[expose]
 def MECNetwork.decoupledInterference (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (u : Fin U) (n : Fin N) : ℝ :=
   ∑ j ∈ Finset.univ.erase (net.assignedServer u), ∑ u' ∈ net.cellUsers j,
@@ -724,6 +736,7 @@ lemma decoupledInterference_apply (net : MECNetwork M N K U)
 
 /-- Decoupled achievable uplink data rate `r_{u,n}(\mathbf{P})` of user `u` on subchannel `n`
 after replacing `x_{u,n} p_{u,n}` with `p_{u,n}`. -/
+@[expose]
 noncomputable def MECNetwork.decoupledSubchannelRate (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (u : Fin U) (n : Fin N) : ℝ :=
   net.bandwidth * Real.logb 2
@@ -746,6 +759,7 @@ lemma decoupledSubchannelRate_apply (net : MECNetwork M N K U)
 
 /-- Decoupled total uplink data rate
 `R_u(\mathbf{P}) = \sum_{n \in \mathcal{N}} r_{u,n}(\mathbf{P})` of user `u`. -/
+@[expose]
 noncomputable def MECNetwork.decoupledUserRate (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (u : Fin U) : ℝ :=
   ∑ n : Fin N, net.decoupledSubchannelRate alloc u n
@@ -763,6 +777,7 @@ lemma decoupledUserRate_apply (net : MECNetwork M N K U)
 
 /-- Decoupled uplink communication delay `T_{u, m_u}^{\mathrm{comm}}(\mathbf{P}, \mathbf{Y})`
 using `MECNetwork.decoupledUserRate`. -/
+@[expose]
 noncomputable def MECNetwork.decoupledCommDelay (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (y : OffloadingPlan M U) (u : Fin U) : ℝ :=
   net.offloadedBits y u / net.decoupledUserRate alloc u
@@ -780,6 +795,7 @@ lemma decoupledCommDelay_apply (net : MECNetwork M N K U)
 
 /-- Decoupled total edge delay `T_u^E(\mathbf{P}, \mathbf{F}, \mathbf{Y})` combining
 decoupled communication delay, hand-off delay, and edge computation delay. -/
+@[expose]
 noncomputable def MECNetwork.decoupledEdgeDelay (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (y : OffloadingPlan M U) (u : Fin U) : ℝ :=
   net.decoupledCommDelay alloc y u + net.handoffDelaySum y u +
@@ -800,6 +816,7 @@ lemma decoupledEdgeDelay_apply (net : MECNetwork M N K U)
         net.offloadCompDelay alloc.cpuFreq y u := rfl
 
 /-- Decoupled total end-to-end delay `T_u(\mathbf{P}, \mathbf{F}, \mathbf{Y})` of user `u`. -/
+@[expose]
 noncomputable def MECNetwork.decoupledTotalDelay (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (y : OffloadingPlan M U) (u : Fin U) : ℝ :=
   net.localDelay y u + net.decoupledEdgeDelay alloc y u
@@ -817,6 +834,7 @@ lemma decoupledTotalDelay_apply (net : MECNetwork M N K U)
 
 /-- Decoupled global objective obtained by replacing bilinear products `x_{u,n} p_{u,n}` with
 `p_{u,n}` in the communication rate and interference formulas. -/
+@[expose]
 noncomputable def MECNetwork.decoupledWeightedDelay (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (y : OffloadingPlan M U) : ℝ :=
   ∑ k : Fin K, ∑ u ∈ net.sliceUsers k,
@@ -836,6 +854,7 @@ lemma decoupledWeightedDelay_apply (net : MECNetwork M N K U)
 
 /-- Bilinearly decoupled feasibility predicate for subproblem `P2`, replacing `C_3` with
 `0 ≤ \sum_n p_{u,n} ≤ P_{\max,u}` and adding `C_{3,1}: 0 ≤ p_{u,n} ≤ x_{u,n} P_{\max,u}`. -/
+@[expose]
 def MECNetwork.IsDecoupledRadioComputeFeasible (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) : Prop :=
   (∀ j n, ∑ u ∈ net.cellUsers j, alloc.subchannel u n ≤ 1) ∧
@@ -862,7 +881,7 @@ lemma isDecoupledRadioComputeFeasible_def (net : MECNetwork M N K U)
         net.sliceCpuQuota k * net.totalEdgeCpu) ∧
       (∀ u j, 0 ≤ alloc.cpuFreq u j)) := rfl
 
-@[simp, grind =]
+@[grind =]
 lemma isDecoupledRadioComputeFeasible_iff (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) :
     net.IsDecoupledRadioComputeFeasible alloc ↔
@@ -874,9 +893,10 @@ lemma isDecoupledRadioComputeFeasible_iff (net : MECNetwork M N K U)
         net.sliceBwQuota k * (M : ℝ) * (N : ℝ)) ∧
       (∀ k, ∑ u ∈ net.sliceUsers k, ∑ j, alloc.cpuFreq u j ≤
         net.sliceCpuQuota k * net.totalEdgeCpu) ∧
-      (∀ u j, 0 ≤ alloc.cpuFreq u j) := Iff.rfl
+      (∀ u j, 0 ≤ alloc.cpuFreq u j) := by rfl
 
 /-- Feasible set for the bilinearly decoupled subproblem `P2`. -/
+@[expose]
 def MECNetwork.decoupledRadioComputeFeasibleSet (net : MECNetwork M N K U) :
     Set (RadioComputeAlloc M N U) :=
   {alloc | net.IsDecoupledRadioComputeFeasible alloc}
@@ -890,10 +910,11 @@ lemma decoupledRadioComputeFeasibleSet_def (net : MECNetwork M N K U) :
 lemma mem_decoupledRadioComputeFeasibleSet (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) :
     alloc ∈ net.decoupledRadioComputeFeasibleSet ↔ net.IsDecoupledRadioComputeFeasible alloc :=
-  Iff.rfl
+  by rfl
 
 /-- Active denominator positivity condition for decoupled `P2` allocations with respect to
 `MECNetwork.decoupledUserRate` and `alloc.cpuFreq`. -/
+@[expose]
 def MECNetwork.IsActiveDecoupledPair (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (y : OffloadingPlan M U) : Prop :=
   (∀ u : Fin U, 0 < ∑ j : Fin M, y.edgeFrac u j → 0 < net.decoupledUserRate alloc u) ∧
@@ -906,15 +927,16 @@ lemma isActiveDecoupledPair_def (net : MECNetwork M N K U)
       ((∀ u : Fin U, 0 < ∑ j : Fin M, y.edgeFrac u j → 0 < net.decoupledUserRate alloc u) ∧
       (∀ u : Fin U, ∀ j : Fin M, 0 < y.edgeFrac u j → 0 < alloc.cpuFreq u j)) := rfl
 
-@[simp, grind =]
+@[grind =]
 lemma isActiveDecoupledPair_iff (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) (y : OffloadingPlan M U) :
     net.IsActiveDecoupledPair alloc y ↔
       (∀ u : Fin U, 0 < ∑ j : Fin M, y.edgeFrac u j → 0 < net.decoupledUserRate alloc u) ∧
-      (∀ u : Fin U, ∀ j : Fin M, 0 < y.edgeFrac u j → 0 < alloc.cpuFreq u j) := Iff.rfl
+      (∀ u : Fin U, ∀ j : Fin M, 0 < y.edgeFrac u j → 0 < alloc.cpuFreq u j) := by rfl
 
 /-- Active feasible fiber for the bilinearly decoupled subproblem `P2` at fixed offloading plan
 `y`. -/
+@[expose]
 def MECNetwork.decoupledP2FeasibleSet (net : MECNetwork M N K U) (y : OffloadingPlan M U) :
     Set (RadioComputeAlloc M N U) :=
   {alloc | net.IsDecoupledRadioComputeFeasible alloc ∧ net.IsActiveDecoupledPair alloc y}
@@ -925,11 +947,11 @@ lemma decoupledP2FeasibleSet_def (net : MECNetwork M N K U) (y : OffloadingPlan 
       {alloc | net.IsDecoupledRadioComputeFeasible alloc ∧ net.IsActiveDecoupledPair alloc y} :=
   rfl
 
-@[simp, grind =]
+@[grind =]
 lemma mem_decoupledP2FeasibleSet (net : MECNetwork M N K U) (y : OffloadingPlan M U)
     (alloc : RadioComputeAlloc M N U) :
     alloc ∈ net.decoupledP2FeasibleSet y ↔
-      net.IsDecoupledRadioComputeFeasible alloc ∧ net.IsActiveDecoupledPair alloc y := Iff.rfl
+      net.IsDecoupledRadioComputeFeasible alloc ∧ net.IsActiveDecoupledPair alloc y := by rfl
 
 /-- Under binary subchannel selection `C_2` and constraint `C_{3,1}`
 (`0 ≤ p_{u,n} ≤ x_{u,n} P_{\max,u}`), the bilinear product `x_{u,n} * p_{u,n}` equals
@@ -985,7 +1007,7 @@ theorem decoupledWeightedDelay_eq_of_c31 {net : MECNetwork M N K U}
     {alloc : RadioComputeAlloc M N U} (hAlloc : net.IsDecoupledRadioComputeFeasible alloc)
     (y : OffloadingPlan M U) :
     net.decoupledWeightedDelay alloc y = net.weightedDelayDeviation alloc y := by
-  rw [decoupledWeightedDelay_apply, weightedDelayDeviation_def]
+  rw [decoupledWeightedDelay_apply net alloc y, weightedDelayDeviation_def net alloc y]
   refine Finset.sum_congr rfl fun k _ ↦ Finset.sum_congr rfl fun u _ ↦ ?_
   simp only [decoupledTotalDelay_apply, decoupledEdgeDelay_apply, decoupledCommDelay_apply,
     totalUserDelay_apply, edgeDelay_apply, commDelay_apply, decoupledUserRate_eq_of_c31 hAlloc u]
@@ -1096,6 +1118,7 @@ variable {M N K U : ℕ}
 /-- Continuous quadratic reformulation of decoupled `P2` feasibility replacing
 `Optimization.IsBinary (alloc.subchannel u n)` with `C_{2,1}: x_{u,n} \in [0, 1]` and
 `C_{2,2}: x_{u,n} - x_{u,n}^2 ≤ 0`. -/
+@[expose]
 def MECNetwork.IsContinuousRelaxedFeasible (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) : Prop :=
   (∀ j n, ∑ u ∈ net.cellUsers j, alloc.subchannel u n ≤ 1) ∧
@@ -1124,7 +1147,7 @@ lemma isContinuousRelaxedFeasible_def (net : MECNetwork M N K U)
         net.sliceCpuQuota k * net.totalEdgeCpu) ∧
       (∀ u j, 0 ≤ alloc.cpuFreq u j)) := rfl
 
-@[simp, grind =]
+@[grind =]
 lemma isContinuousRelaxedFeasible_iff (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) :
     net.IsContinuousRelaxedFeasible alloc ↔
@@ -1137,11 +1160,12 @@ lemma isContinuousRelaxedFeasible_iff (net : MECNetwork M N K U)
         net.sliceBwQuota k * (M : ℝ) * (N : ℝ)) ∧
       (∀ k, ∑ u ∈ net.sliceUsers k, ∑ j, alloc.cpuFreq u j ≤
         net.sliceCpuQuota k * net.totalEdgeCpu) ∧
-      (∀ u j, 0 ≤ alloc.cpuFreq u j) := Iff.rfl
+      (∀ u j, 0 ≤ alloc.cpuFreq u j) := by rfl
 
 /-- Aggregated continuous quadratic reformulation of decoupled `P2` feasibility replacing
 entrywise `C_{2,2}` with the single aggregated inequality
 `\sum_{u} \sum_{n} (x_{u,n} - x_{u,n}^2) ≤ 0`. -/
+@[expose]
 def MECNetwork.IsContinuousRelaxedAggFeasible (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) : Prop :=
   (∀ j n, ∑ u ∈ net.cellUsers j, alloc.subchannel u n ≤ 1) ∧
@@ -1170,7 +1194,7 @@ lemma isContinuousRelaxedAggFeasible_def (net : MECNetwork M N K U)
         net.sliceCpuQuota k * net.totalEdgeCpu) ∧
       (∀ u j, 0 ≤ alloc.cpuFreq u j)) := rfl
 
-@[simp, grind =]
+@[grind =]
 lemma isContinuousRelaxedAggFeasible_iff (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) :
     net.IsContinuousRelaxedAggFeasible alloc ↔
@@ -1183,9 +1207,10 @@ lemma isContinuousRelaxedAggFeasible_iff (net : MECNetwork M N K U)
         net.sliceBwQuota k * (M : ℝ) * (N : ℝ)) ∧
       (∀ k, ∑ u ∈ net.sliceUsers k, ∑ j, alloc.cpuFreq u j ≤
         net.sliceCpuQuota k * net.totalEdgeCpu) ∧
-      (∀ u j, 0 ≤ alloc.cpuFreq u j) := Iff.rfl
+      (∀ u j, 0 ≤ alloc.cpuFreq u j) := by rfl
 
 /-- Feasible set for the continuous quadratic binary-relaxed formulation of `P2`. -/
+@[expose]
 def MECNetwork.continuousRelaxedFeasibleSet (net : MECNetwork M N K U) :
     Set (RadioComputeAlloc M N U) :=
   {alloc | net.IsContinuousRelaxedFeasible alloc}
@@ -1197,10 +1222,11 @@ lemma continuousRelaxedFeasibleSet_def (net : MECNetwork M N K U) :
 @[simp, grind =]
 lemma mem_continuousRelaxedFeasibleSet (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) :
-    alloc ∈ net.continuousRelaxedFeasibleSet ↔ net.IsContinuousRelaxedFeasible alloc := Iff.rfl
+    alloc ∈ net.continuousRelaxedFeasibleSet ↔ net.IsContinuousRelaxedFeasible alloc := by rfl
 
 /-- Active feasible fiber for the continuous quadratic binary-relaxed formulation of `P2` at fixed
 offloading plan `y`. -/
+@[expose]
 def MECNetwork.continuousRelaxedP2FeasibleSet (net : MECNetwork M N K U)
     (y : OffloadingPlan M U) : Set (RadioComputeAlloc M N U) :=
   {alloc | net.IsContinuousRelaxedFeasible alloc ∧ net.IsActiveDecoupledPair alloc y}
@@ -1210,13 +1236,14 @@ lemma continuousRelaxedP2FeasibleSet_def (net : MECNetwork M N K U) (y : Offload
     net.continuousRelaxedP2FeasibleSet y =
       {alloc | net.IsContinuousRelaxedFeasible alloc ∧ net.IsActiveDecoupledPair alloc y} := rfl
 
-@[simp, grind =]
+@[grind =]
 lemma mem_continuousRelaxedP2FeasibleSet (net : MECNetwork M N K U) (y : OffloadingPlan M U)
     (alloc : RadioComputeAlloc M N U) :
     alloc ∈ net.continuousRelaxedP2FeasibleSet y ↔
-      net.IsContinuousRelaxedFeasible alloc ∧ net.IsActiveDecoupledPair alloc y := Iff.rfl
+      net.IsContinuousRelaxedFeasible alloc ∧ net.IsActiveDecoupledPair alloc y := by rfl
 
 /-- Feasible set for the aggregated continuous quadratic binary-relaxed formulation of `P2`. -/
+@[expose]
 def MECNetwork.continuousRelaxedAggFeasibleSet (net : MECNetwork M N K U) :
     Set (RadioComputeAlloc M N U) :=
   {alloc | net.IsContinuousRelaxedAggFeasible alloc}
@@ -1229,7 +1256,7 @@ lemma continuousRelaxedAggFeasibleSet_def (net : MECNetwork M N K U) :
 lemma mem_continuousRelaxedAggFeasibleSet (net : MECNetwork M N K U)
     (alloc : RadioComputeAlloc M N U) :
     alloc ∈ net.continuousRelaxedAggFeasibleSet ↔ net.IsContinuousRelaxedAggFeasible alloc :=
-  Iff.rfl
+  by rfl
 
 /-- Exact equivalence between binary subchannel feasibility (`IsDecoupledRadioComputeFeasible`)
 and the continuous `[0, 1]` + quadratic penalty formulation (`IsContinuousRelaxedFeasible`,
@@ -1237,7 +1264,8 @@ Remark 2). -/
 theorem isDecoupledRadioComputeFeasible_iff_continuousRelaxed
     (net : MECNetwork M N K U) (alloc : RadioComputeAlloc M N U) :
     net.IsDecoupledRadioComputeFeasible alloc ↔ net.IsContinuousRelaxedFeasible alloc := by
-  simp only [isDecoupledRadioComputeFeasible_iff, isContinuousRelaxedFeasible_iff,
+  simp only [isDecoupledRadioComputeFeasible_iff net alloc,
+    isContinuousRelaxedFeasible_iff net alloc,
     Optimization.isBinary_iff_mem_Icc_and_sub_sq_nonpos, Set.mem_Icc, forall_and]
   tauto
 
@@ -1246,7 +1274,8 @@ equivalent to the aggregated sum constraint `\sum_{u} \sum_{n} (x_{u,n} - x_{u,n
 theorem isContinuousRelaxedFeasible_iff_agg
     (net : MECNetwork M N K U) (alloc : RadioComputeAlloc M N U) :
     net.IsContinuousRelaxedFeasible alloc ↔ net.IsContinuousRelaxedAggFeasible alloc := by
-  simp only [isContinuousRelaxedFeasible_iff, isContinuousRelaxedAggFeasible_iff]
+  simp only [isContinuousRelaxedFeasible_iff net alloc,
+    isContinuousRelaxedAggFeasible_iff net alloc]
   refine and_congr_right fun _ ↦ and_congr_right fun hC21 ↦ and_congr_left fun _ ↦ ?_
   constructor
   · intro hEntry

@@ -32,7 +32,7 @@ import Mathlib.Tactic.FinCases
 This module formalizes Section 3 (Definition 3.1, parameterization equation (3.1), and
 Theorem 3.2(i)–(iv) including the repaired cusp parameterization formula (3.2)) of
 Michał Zwierzyński, *The Singular Evolutoids Set and the Extended Evolutoids Front*
-(`arXiv:2107.08605v1`).
+(`arXiv:2107.08605v2`).
 
 ## Main declarations
 

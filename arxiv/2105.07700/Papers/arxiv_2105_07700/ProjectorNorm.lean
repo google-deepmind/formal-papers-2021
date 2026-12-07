@@ -11,10 +11,10 @@ module
 -/
 
 public import Papers.arxiv_2105_07700.Basic
-public import TauCeti.LinearAlgebra.AffineSpace.Basis
 
 import Mathlib.Analysis.InnerProductSpace.Orthonormal
 import Mathlib.LinearAlgebra.Matrix.Adjugate
+import TauCeti.LinearAlgebra.AffineSpace.Basis
 
 /-!
 # Interpolation Projector Norms, Affine Invariance, and Regular Simplices
@@ -41,17 +41,14 @@ Mikhail Nevskii, *On Properties of a Regular Simplex Inscribed into a Ball* (`ar
 
 ## Source correspondence
 
-* Section 1 (`\label{nev_s1}`): Lebesgue constant formula for $\|P\|_\Omega$, barycentric formula
-  (`\label{norm_P_Omega_by_barycentric_coord}`), general ball formula
-  (`\label{norm_P_ball_general}`), and regular inscribed simplex norm formula
-  (`\label{norm_P_reg_formula}`).
-* Section 3 (`\label{nev_s3}`): Lemma 1 (`\label{lemma_1}`,
-  `\label{theor_affine_transform_matrices}`, `\label{theor_affine_transform_Lagrange_polynomials}`)
-  and Theorem 3 (`\label{theorem_inv_norm_proj_affine_transform}`).
+* Section 1: Lebesgue constant formula for $\|P\|_\Omega$, barycentric formula
+  (Eq. (2)), general ball formula (Eq. (3)), and regular inscribed simplex norm formula
+  (Eq. (4)).
+* Section 3: Lemma 1 (Eq. (12), Eq. (13)) and Theorem 3.
 
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -63,7 +60,7 @@ namespace Papers.arxiv_2105_07700
 -- ## Lebesgue function and operator norm on compact sets
 
 /-- The Lebesgue function $\lambda(x) = \sum_{j=1}^{n+1} |\lambda_j(x)|$ of an $n$-simplex $S$. -/
-def lebesgueFun {n : ℕ} (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n)
+@[expose] def lebesgueFun {n : ℕ} (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n)
     (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
   ∑ j : Fin (n + 1), |lagrangePoly s j x|
 
@@ -229,7 +226,7 @@ theorem opNorm_interpProjector_eq_sSup {n : ℕ}
   · rintro _ ⟨x, hx, rfl⟩; exact hmax x hx
   · rintro _ ⟨x, hx, rfl⟩; exact hmax x hx
 
-/-- Barycentric coordinate formula (`\label{norm_P_Omega_by_barycentric_coord}`):
+/-- Barycentric coordinate formula (Section 1, Eq. (2)):
 $\|P\|_\Omega = \sup \{ \sum_{j=1}^{n+1} |\beta_j| : \sum_{j=1}^{n+1} \beta_j x^{(j)} \in \Omega,
 \sum_{j=1}^{n+1} \beta_j = 1 \}$. -/
 theorem opNorm_interpProjector_eq_barycentric {n : ℕ}
@@ -332,7 +329,7 @@ theorem lagrangePoly_eq_vertexMatrix_inv {n : ℕ}
     exact hagree k
   exact congr_fun (congr_arg DFunLike.coe hext) x
 
-/-- General Euclidean ball norm formula (`\label{norm_P_ball_general}`): for $B = B(x^{(0)}; R)$
+/-- General Euclidean ball norm formula (Section 1, Eq. (3)): for $B = B(x^{(0)}; R)$
 with $R > 0$,
 $\|P\|_B = \sup_{f \in \{-1, 1\}^{n+1}} \left[ R \left(\sum_{i=1}^n \left(\sum_{j=1}^{n+1}
 f_j l_{ij}\right)^2\right)^{1/2} + \left|\sum_{j=1}^{n+1} f_j \lambda_j(x^{(0)})\right| \right]$. -/
@@ -493,43 +490,49 @@ theorem opNorm_interpProjector_ball {n : ℕ}
 
 -- ## Lemma 1 and Theorem 3: Affine transformations and norm invariance
 
-/-- **Lemma 1** (`\label{lemma_1}`): Given two nondegenerate $n$-simplices $S$ and $S'$ in
+/-- **Lemma 1** (Section 3): Given two nondegenerate $n$-simplices $S$ and $S'$ in
 $\mathbb{R}^n$, there exists a unique affine equivalence
 $F : \mathbb{R}^n \simeq^a[\mathbb{R}] \mathbb{R}^n$ mapping the vertices of $S$ to those of
 $S'$. Moreover, for every $x \in \mathbb{R}^n$, $F(x)$ is given by both the Lagrange formula
-$F(x) = \sum_{j=1}^{n+1} \lambda_j(x) y^{(j)}$
-(`\label{theor_affine_transform_Lagrange_polynomials}`)
-and the vertex-matrix formula (`\label{theor_affine_transform_matrices}`). -/
+$F(x) = \sum_{j=1}^{n+1} \lambda_j(x) y^{(j)}$ (Eq. (13))
+and the vertex-matrix formula (Eq. (12)). -/
 theorem existsUnique_affineEquiv_simplex {n : ℕ}
     (s s' : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n) :
-    ∃! F : EuclideanSpace ℝ (Fin n) ≃ᵃ[ℝ] EuclideanSpace ℝ (Fin n),
-      (∀ j : Fin (n + 1), F (s.points j) = s'.points j) ∧
-      (∀ x : EuclideanSpace ℝ (Fin n),
-        F x = ∑ j : Fin (n + 1), lagrangePoly s j x • s'.points j) ∧
-      (∀ (x : EuclideanSpace ℝ (Fin n)) (i : Fin n),
-        F x i = ∑ k : Fin (n + 1),
-          (∑ j : Fin (n + 1), s'.points j i * (vertexMatrix s)⁻¹ k j) *
-            Fin.lastCases (1 : ℝ) (fun m ↦ x m) k) := by
+    (∃! F : EuclideanSpace ℝ (Fin n) ≃ᵃ[ℝ] EuclideanSpace ℝ (Fin n),
+      ∀ j : Fin (n + 1), F (s.points j) = s'.points j) ∧
+    ∀ F : EuclideanSpace ℝ (Fin n) ≃ᵃ[ℝ] EuclideanSpace ℝ (Fin n),
+      (∀ j : Fin (n + 1), F (s.points j) = s'.points j) →
+        (∀ x : EuclideanSpace ℝ (Fin n),
+          F x = ∑ j : Fin (n + 1), lagrangePoly s j x • s'.points j) ∧
+        (∀ (x : EuclideanSpace ℝ (Fin n)) (i : Fin n),
+          F x i = ∑ k : Fin (n + 1),
+            (∑ j : Fin (n + 1), s'.points j i * (vertexMatrix s)⁻¹ k j) *
+              Fin.lastCases (1 : ℝ) (fun m ↦ x m) k) := by
   let b := FiniteElement.simplexAffineBasis s
   let b' := FiniteElement.simplexAffineBasis s'
-  obtain ⟨F, hF⟩ := b.exists_affineEquiv_apply_eq b'
-  have hF_lagrange (x : EuclideanSpace ℝ (Fin n)) :
-      F x = ∑ j : Fin (n + 1), lagrangePoly s j x • s'.points j := by
-    have hx := b.affineCombination_coord_eq_self x
-    have hw := sum_lagrangePoly_eq_one s x
-    have hmap := Finset.univ.map_affineCombination b (fun j ↦ lagrangePoly s j x) hw F.toAffineMap
-    have hFx : F x =
-        F.toAffineMap (Finset.univ.affineCombination ℝ b fun j ↦ lagrangePoly s j x) :=
-      congr_arg F hx.symm
-    rw [hFx, hmap, Finset.affineCombination_eq_linear_combination _ _ _ hw]
-    refine Finset.sum_congr rfl fun j _ ↦ ?_
-    simp only [Function.comp_apply, AffineEquiv.coe_toAffineMap]
-    rw [hF j]
-    simp [b']
-  have hF_matrix (x : EuclideanSpace ℝ (Fin n)) (i : Fin n) :
-      F x i = ∑ k : Fin (n + 1),
-        (∑ j : Fin (n + 1), s'.points j i * (vertexMatrix s)⁻¹ k j) *
-          Fin.lastCases (1 : ℝ) (fun m ↦ x m) k := by
+  obtain ⟨F₀, hF₀⟩ := b.exists_affineEquiv_apply_eq b'
+  refine ⟨⟨F₀, hF₀, fun G hG ↦ ?_⟩, fun F hF ↦ ?_⟩
+  · refine DFunLike.ext G F₀ fun x ↦ ?_
+    have haff : G.toAffineMap = F₀.toAffineMap := by
+      refine AffineMap.ext_on b.tot ?_
+      rintro _ ⟨j, rfl⟩
+      have hFj : F₀ (s.points j) = s'.points j := hF₀ j
+      simp only [b, FiniteElement.simplexAffineBasis_apply, AffineEquiv.coe_toAffineMap, hG j, hFj]
+    exact congr_arg
+      (fun f : EuclideanSpace ℝ (Fin n) →ᵃ[ℝ] EuclideanSpace ℝ (Fin n) ↦ f x) haff
+  · have hF_lagrange (x : EuclideanSpace ℝ (Fin n)) :
+        F x = ∑ j : Fin (n + 1), lagrangePoly s j x • s'.points j := by
+      have hx := b.affineCombination_coord_eq_self x
+      have hw := sum_lagrangePoly_eq_one s x
+      have hmap := Finset.univ.map_affineCombination b (fun j ↦ lagrangePoly s j x) hw F.toAffineMap
+      have hFx : F x =
+          F.toAffineMap (Finset.univ.affineCombination ℝ b fun j ↦ lagrangePoly s j x) :=
+        congr_arg F hx.symm
+      rw [hFx, hmap, Finset.affineCombination_eq_linear_combination _ _ _ hw]
+      refine Finset.sum_congr rfl fun j _ ↦ ?_
+      simp only [Function.comp_apply, AffineEquiv.coe_toAffineMap,
+        b, FiniteElement.simplexAffineBasis_apply, hF j]
+    refine ⟨hF_lagrange, fun x i ↦ ?_⟩
     rw [hF_lagrange x]
     have hsum_apply (t : Finset (Fin (n + 1))) :
         (∑ j ∈ t, lagrangePoly s j x • s'.points j) i =
@@ -552,15 +555,6 @@ theorem existsUnique_affineEquiv_simplex {n : ℕ}
       simp only [Fin.lastCases_castSucc]
       refine Finset.sum_congr rfl fun j _ ↦ by ring
     · refine Finset.sum_congr rfl fun j _ ↦ by ring
-  refine ⟨F, ⟨hF, hF_lagrange, hF_matrix⟩, fun G ⟨hG, _, _⟩ ↦ ?_⟩
-  refine DFunLike.ext G F fun x ↦ ?_
-  have haff : G.toAffineMap = F.toAffineMap := by
-    refine AffineMap.ext_on b.tot ?_
-    rintro _ ⟨j, rfl⟩
-    have hFj : F (s.points j) = s'.points j := hF j
-    simp only [b, FiniteElement.simplexAffineBasis_apply, AffineEquiv.coe_toAffineMap, hG j, hFj]
-  exact congr_arg
-    (fun f : EuclideanSpace ℝ (Fin n) →ᵃ[ℝ] EuclideanSpace ℝ (Fin n) ↦ f x) haff
 
 /-- Affine equivalences preserve basic Lagrange polynomials (barycentric coordinates). -/
 theorem lagrangePoly_map_affineEquiv {n : ℕ}
@@ -585,7 +579,7 @@ theorem lagrangePoly_map_affineEquiv {n : ℕ}
   rw [hFx]
   exact b'.coord_apply_combination_of_mem (Finset.mem_univ j) hw
 
-/-- **Theorem 3** (`\label{theorem_inv_norm_proj_affine_transform}`): The operator norm of the
+/-- **Theorem 3** (Section 3): The operator norm of the
 linear interpolation projector is invariant under any nondegenerate affine transformation $F$:
 $\|P\|_\Omega = \|P'\|_{F(\Omega)}$. -/
 theorem opNorm_interpProjector_map_affineEquiv {n : ℕ}
@@ -1192,7 +1186,7 @@ private theorem psi_nat_le_max_aIndex {n : ℕ} (hn : 1 ≤ n) (t : ℕ) (ht : t
     exact (psi_mono_right hn hstar_lt_a1.le (by exact_mod_cast ha1_le) hm_half).trans
       (le_max_right _ _)
 
-/-- **Regular simplex norm formula** (`\label{norm_P_reg_formula}`): For any regular $n$-simplex
+/-- **Regular simplex norm formula** (Section 1, Eq. (4)): For any regular $n$-simplex
 $S$ inscribed in a Euclidean ball $B = B(x^{(0)}; R)$ ($n \ge 1$, $R > 0$),
 $\|P\|_B = \max\{\psi(a), \psi(a+1)\}$. -/
 theorem opNorm_interpProjector_regularSimplex {n : ℕ} (hn : 1 ≤ n)

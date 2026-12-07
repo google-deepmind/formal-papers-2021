@@ -1,5 +1,7 @@
 # Reconstruction of hypergraphs from line graphs and degree sequences
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All observations below concern the staged compiled source `main.tex` (`arXiv:2104.14863`, no `arxiv_metadata.json` version record is present in the staged directory).
@@ -29,7 +31,7 @@ All observations below concern the staged compiled source `main.tex` (`arXiv:210
 - **Title**: *Reconstruction of hypergraphs from line graphs and degree sequences*
 - **Author(s)**: Amitava Bhattacharya, Aloysius Godinho, Pritam Majumder, Navin Singhi
 - **Copyright**: Copyright © 2021 Amitava Bhattacharya, Aloysius Godinho, Pritam Majumder, Navin Singhi (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.14863 (`arXiv:2104.14863`); staged `main.tex` and `SOURCE_LICENSE.txt` (`Publication Date: 2021-04-30`; `Journal: arXiv math.CO (2021)`), without an `arxiv_metadata.json` version record.
+- **Source**: https://arxiv.org/abs/2104.14863 (`arXiv:2104.14863v1`); staged `main.tex` and `SOURCE_LICENSE.txt` (`Publication Date: 2021-04-30`; `Journal: arXiv math.CO (2021)`), without an `arxiv_metadata.json` version record.
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

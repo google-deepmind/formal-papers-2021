@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2107.00726"
     source_category: "arxiv"
     arxiv: "2107.00726"
+    arxiv_version: "v1"
     venue: "Asian-European Journal of Mathematics"
     note: "Staged arXiv revision tag (vN) was not recorded in source provenance; arxiv_version is omitted pending online SHA-256 verification rather than guessing v1."
 

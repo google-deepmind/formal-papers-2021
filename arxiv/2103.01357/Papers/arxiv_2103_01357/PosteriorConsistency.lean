@@ -22,7 +22,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Posterior Consistency for Non-Gaussian Stationary Time Series and Examples
 
 This module formalizes Sections 3.5, 4, and 5 (final consistency proof) of Tang, Kirch, Lee,
-and Meyer (`arXiv:2103.01357v1`):
+and Meyer (`arXiv:2103.01357v3`):
 
 - **Main posterior consistency theorem (`Section 3.5` & `Section 5`)**:
   `thm_3_1_posteriorProb` and `thm_3_1_posteriorMeasure` (`thm:3.1`), proving that
@@ -41,7 +41,7 @@ and Meyer (`arXiv:2103.01357v1`):
 
 ## Source correspondence
 
-- `JTSA_arxiv.tex` (`arXiv:2103.01357v1`):
+- `JTSA_arxiv.tex` (`arXiv:2103.01357v3`):
   - Section 3.5 & Section 5: `\label{thm:3.1}` and proof of posterior consistency.
   - Section 4 (`\label{section:4}`): `\label{subsection 4.1}`, strong mixing sequences, and
     `\label{eq:psd0}`.

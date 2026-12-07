@@ -33,7 +33,7 @@ Cantor cubes $D^\tau$, and the characterization of negligible singletons via poi
 
 ## Source correspondence
 
-- Specification file: `main.tex` (`arXiv:2109.07214v1`), Section 1
+- Specification file: `main.tex` (`arXiv:2109.07214v2`), Section 1
   (lines 161–163, 174, 180–184) and Section 2 (line 191).
 
 ## Formalization Notes

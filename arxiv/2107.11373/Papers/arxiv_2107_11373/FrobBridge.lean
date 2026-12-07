@@ -6,7 +6,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhenan Fan, Huang Fang, Michael P.
-   Friedlander, "Cardinality-constrained structured data-fitting problems", arXiv:2107.11373v1
+   Friedlander, "Cardinality-constrained structured data-fitting problems", arXiv:2107.11373v2
    (2021-07-23), https://arxiv.org/abs/2107.11373. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -39,7 +39,7 @@ operators `M : EuclideanSpace ℝ (Fin m × Fin n) →L[ℝ] F` compose directly
 
 ## Source correspondence
 
-Read against `main.tex` (`arXiv:2107.11373v1`), Section 6.2
+Read against `main.tex` (`arXiv:2107.11373v2`), Section 6.2
 (`\label{sec:spectral}`, `main.tex:535`: matrix linear operators `M : ℝ^{m×n} → ℝ^{p×q}`).
 
 ## Formalization Notes

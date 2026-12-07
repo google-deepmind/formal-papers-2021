@@ -17,7 +17,7 @@ public import Papers.arxiv_2108_02529.Designs
 
 This module formalizes Hadamard-matrix equivalence, regular Hadamard matrices, and the equivalence
 between regular Hadamard matrices of order `4 * u ^ 2` and symmetric `2-(4u^2, 2u^2 - u, u^2 - u)`
-Menon designs from `arXiv:2108.02529v1` (Section 3.1, lines 174–178).
+Menon designs from `arXiv:2108.02529v2` (Section 3.1, lines 174–178).
 
 ## Main declarations
 
@@ -49,7 +49,7 @@ Menon designs from `arXiv:2108.02529v1` (Section 3.1, lines 174–178).
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2108.02529v1`):
+- `main.tex` (`arXiv:2108.02529v2`):
   - Section `` (lines 174–178): `AreHadamardEquivalent`,
     `IsRegularHadamardWith`, `IsRegularHadamard`, `menonBlocksOfHadamard`, `hadamardOfBlocks`,
     `IsRegularHadamardWith.isSymmetricTwoDesign_menonBlocks`,

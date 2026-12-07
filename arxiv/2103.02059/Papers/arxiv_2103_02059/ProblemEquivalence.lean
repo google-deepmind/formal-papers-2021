@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: C. Yalçın Kaya, "Observer Path Planning for
-   Maximum Information", arXiv:2103.02059v1, https://arxiv.org/abs/2103.02059, DOI:
+   Maximum Information", arXiv:2103.02059v2, https://arxiv.org/abs/2103.02059, DOI:
    https://doi.org/10.1080/02331934.2021.2011868. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,7 +23,7 @@ import TauCeti.MeasureTheory.Function.LocallyIntegrable
 This module proves that every `(P1)`-admissible trajectory can be approximated arbitrarily closely
 in terminal Mayer objective by a `(P2)`-admissible trajectory with any prescribed initial heading
 `θ0`, establishing sublevel and infimum equivalence between Problems `(P1)` and `(P2)` from
-C. Yalçın Kaya, *Observer Path Planning for Maximum Information* (`arXiv:2103.02059v1`, Section 2).
+C. Yalçın Kaya, *Observer Path Planning for Maximum Information* (`arXiv:2103.02059v2`, Section 2).
 
 ## Main declarations
 

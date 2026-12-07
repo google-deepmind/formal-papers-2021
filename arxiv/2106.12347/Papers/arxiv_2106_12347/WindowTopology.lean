@@ -62,31 +62,30 @@ covering:
 
 ## Source correspondence
 
-- `\label{sec:movingwindow}` (`chapters/adaptive_segmentation.tex`):
+- Section 3.1 (`chapters/adaptive_segmentation.tex`):
   - Eq. (17): `VoxelTopology.movingWindow`, `VoxelTopology.mem_movingWindow_iff`.
-  - Eq. (19) (`\label{eq:euler_number}`): `VoxelTopology.voxelEulerChar`,
+  - Eq. (19): `VoxelTopology.voxelEulerChar`,
     `VoxelTopology.voxelEulerChar_eq_sum_connectedRegions`,
     `VoxelTopology.bettiNumber_top_eq_zero`, `VoxelTopology.eulerChar_eq_bettiNumber_two`,
     `VoxelTopology.eulerChar_eq_bettiNumber_three`.
-  - Eq. (20) (`\label{eq:regionsets}`): `VoxelTopology.eulerBuckets`,
+  - Eq. (20): `VoxelTopology.eulerBuckets`,
     `VoxelTopology.eulerValues`.
-  - Eq. (21) (`\label{eq:comparisonoperator}`): `VoxelTopology.windowCompare`,
+  - Eq. (21): `VoxelTopology.windowCompare`,
     `VoxelTopology.windowCompare_compl`.
-  - Eqs. (22)–(26) (`\label{eq:filterdefs}`, `\label{eq:mask}`, `\label{eq:symdif}`,
-    `\label{eq:filtercomplement}`): `VoxelTopology.boundaryMask`, `VoxelTopology.symmDiff_compl`,
+  - Eqs. (22)–(26): `VoxelTopology.boundaryMask`, `VoxelTopology.symmDiff_compl`,
     `VoxelTopology.boundaryMask_compl`, `VoxelTopology.filterMask`,
     `VoxelTopology.filterMask_compl`.
 
 ## Formalization notes
 
-- In Eq. (19) (`\label{eq:euler_number}`), the compiled source states
+- In Eq. (19), the compiled source states
   $\chi(R) = 1 - \#\mathcal{V}_R$ for both $n_d = 2$ and $n_d = 3$. In dimension $3$, enclosed
   cavities contribute $+\beta_2$ rather than $-\beta_1$; the hollow $3 \times 3 \times 3$ voxel
   shell `hollowShell3D` forms a single connected region with $\chi = 2 \neq 1 - k$ for all
   $k \in \mathbb{N}$.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2106_12347.VoxelTopology
 
@@ -105,7 +104,7 @@ structure GridCoord {d : ℕ} (dims : Fin d → ℕ) : Type where
   pos : Fin (dims axis)
 
 /-- Equivalence between `GridCoord dims` and `Σ i : Fin d, Fin (dims i)`. -/
-def gridCoordEquivSigma {d : ℕ} (dims : Fin d → ℕ) :
+@[expose] def gridCoordEquivSigma {d : ℕ} (dims : Fin d → ℕ) :
     GridCoord dims ≃ Σ i : Fin d, Fin (dims i) where
   toFun p := ⟨p.axis, p.pos⟩
   invFun p := ⟨p.1, p.2⟩
@@ -134,6 +133,7 @@ scoped instance instLinearOrderGridCoord {d : ℕ} (dims : Fin d → ℕ) :
 /-- Thermometer subcube embedding of a voxel `v : VoxelIndex dims` into `{false, true} ^ GridCoord`:
 at `⟨i, m⟩`, coordinates below `(v i).val` are `some true`, coordinate `(v i).val` is free
 (`none`), and coordinates above `(v i).val` are `some false`. -/
+@[expose]
 def voxelSubcube {d : ℕ} (dims : Fin d → ℕ) (v : VoxelIndex dims) : Subcube (GridCoord dims) :=
   ⟨fun ⟨i, m⟩ ↦
     if m.val < (v i).val then some true
@@ -224,7 +224,7 @@ theorem compatible_voxelSubcube_iff {d : ℕ} (dims : Fin d → ℕ) (u v : Voxe
 
 /-- Genuine cubical complex realization of a finite voxel set `V : Finset (VoxelIndex dims)`,
 formed as the union of the principal closed `d`-cubes of its voxels. -/
-def toCubicalComplex {d : ℕ} (dims : Fin d → ℕ) (V : Finset (VoxelIndex dims)) :
+@[expose] def toCubicalComplex {d : ℕ} (dims : Fin d → ℕ) (V : Finset (VoxelIndex dims)) :
     CubicalComplex (GridCoord dims) :=
   V.sup fun v ↦ CubicalComplex.cube (voxelSubcube dims v) (Subcube.isFiniteDim_of_finite _)
 
@@ -329,7 +329,7 @@ scoped instance instDecidableRelVoxelGraphAdj {d : ℕ} (dims : Fin d → ℕ) :
 
 /-- Finite partition of a voxel subset `V` into vertex-connected components of
 `(voxelGraph dims).induce (V : Set (VoxelIndex dims))`. -/
-noncomputable def connectedRegions {d : ℕ} (dims : Fin d → ℕ)
+@[expose] noncomputable def connectedRegions {d : ℕ} (dims : Fin d → ℕ)
     (V : Finset (VoxelIndex dims)) : Finset (Finset (VoxelIndex dims)) := by
   classical
   exact V.image fun u ↦ V.filter fun v ↦
@@ -593,7 +593,7 @@ theorem preconnected_of_subset_reachClosure {d : ℕ} {dims : Fin d → ℕ}
 
 /-- Combinatorial Euler characteristic of a finite voxel region `V`, defined as the Euler
 characteristic of its cubical complex realization `toCubicalComplex dims V`. -/
-noncomputable def voxelEulerChar {d : ℕ} (dims : Fin d → ℕ)
+@[expose] noncomputable def voxelEulerChar {d : ℕ} (dims : Fin d → ℕ)
     (V : Finset (VoxelIndex dims)) : ℤ :=
   (toCubicalComplex dims V).eulerChar
 
@@ -988,7 +988,7 @@ def center3D : VoxelIndex (fun _ : Fin 3 ↦ 3) :=
   fun _ ↦ (1 : Fin 3)
 
 /-- The `26` boundary voxels of the `3 × 3 × 3` voxel cube obtained by removing `center3D`. -/
-def hollowShell3D : Finset (VoxelIndex (fun _ : Fin 3 ↦ 3)) :=
+@[expose] def hollowShell3D : Finset (VoxelIndex (fun _ : Fin 3 ↦ 3)) :=
   Finset.univ.filter fun v ↦ v ≠ center3D
 
 lemma hollowShell3D_def :
@@ -1206,7 +1206,7 @@ section MovingWindowOperators
 
 /-- Moving `r`-neighborhood window around voxel `v₀`: `r = 0` gives `{v₀}`, and `r + 1`
 takes all voxels sharing at least a vertex with the `r`-neighborhood. -/
-def movingWindow {d : ℕ} (dims : Fin d → ℕ) :
+@[expose] def movingWindow {d : ℕ} (dims : Fin d → ℕ) :
     ℕ → VoxelIndex dims → Finset (VoxelIndex dims)
   | 0, v₀ => {v₀}
   | r + 1, v₀ =>
@@ -1278,7 +1278,7 @@ theorem movingWindow_mono {d : ℕ} (dims : Fin d → ℕ) {r s : ℕ} (hrs : r 
 
 /-- Inner window `W_{r - 1}` used to distinguish interior differences from outer-ring boundary
 spillovers (`∅` for `r = 0` and `movingWindow dims (r - 1) v₀` for `r ≥ 1`). -/
-def innerWindow {d : ℕ} (dims : Fin d → ℕ) (r : ℕ) (v₀ : VoxelIndex dims) :
+@[expose] def innerWindow {d : ℕ} (dims : Fin d → ℕ) (r : ℕ) (v₀ : VoxelIndex dims) :
     Finset (VoxelIndex dims) :=
   if r = 0 then ∅ else movingWindow dims (r - 1) v₀
 
@@ -1302,7 +1302,7 @@ theorem innerWindow_subset_movingWindow {d : ℕ} (dims : Fin d → ℕ) (r : �
 
 /-- Euler-characteristic bucket `R_V^c`, collecting all connected regions of `V` whose
 Euler characteristic equals `c : ℤ`. -/
-noncomputable def eulerBuckets {d : ℕ} (dims : Fin d → ℕ) (V : Finset (VoxelIndex dims))
+@[expose] noncomputable def eulerBuckets {d : ℕ} (dims : Fin d → ℕ) (V : Finset (VoxelIndex dims))
     (c : ℤ) : Finset (Finset (VoxelIndex dims)) := by
   classical exact (connectedRegions dims V).filter fun R ↦ voxelEulerChar dims R = c
 
@@ -1348,7 +1348,7 @@ theorem voxelEulerChar_eq_sum_eulerBuckets {d : ℕ} (dims : Fin d → ℕ)
 /-- Topological window comparison operator `C(V, S)`: returns `true` if and only if
 both foreground regions `(V, S)` and background regions `(Vᶜ, Sᶜ)` have identical Euler-bucket
 cardinalities across all `c : ℤ`. -/
-noncomputable def windowCompare {d : ℕ} (dims : Fin d → ℕ)
+@[expose] noncomputable def windowCompare {d : ℕ} (dims : Fin d → ℕ)
     (V S : Finset (VoxelIndex dims)) : Bool := by
   classical
   exact decide ((∀ c : ℤ, (eulerBuckets dims V c).card = (eulerBuckets dims S c).card) ∧
@@ -1436,7 +1436,7 @@ theorem symmDiff_compl {d : ℕ} {dims : Fin d → ℕ} (V S : Finset (VoxelInde
 
 /-- Boundary mask `M(V, S)`: union of connected components `R` of `V Δ S` having
 Euler characteristic `1` and disjoint from `innerWindow dims r v₀`. -/
-noncomputable def boundaryMask {d : ℕ} (dims : Fin d → ℕ) (r : ℕ) (v₀ : VoxelIndex dims)
+@[expose] noncomputable def boundaryMask {d : ℕ} (dims : Fin d → ℕ) (r : ℕ) (v₀ : VoxelIndex dims)
     (V S : Finset (VoxelIndex dims)) : Finset (VoxelIndex dims) := by
   classical exact ((eulerBuckets dims (symmDiff V S) 1).filter fun R ↦
     Disjoint R (innerWindow dims r v₀)).biUnion id
@@ -1464,7 +1464,7 @@ theorem boundaryMask_compl {d : ℕ} (dims : Fin d → ℕ) (r : ℕ) (v₀ : Vo
 
 /-- Boundary-spillover filtering operator `F(V, S)`, replacing `S` by `V` on
 `boundaryMask dims r v₀ V S` and retaining `S` elsewhere. -/
-noncomputable def filterMask {d : ℕ} (dims : Fin d → ℕ) (r : ℕ) (v₀ : VoxelIndex dims)
+@[expose] noncomputable def filterMask {d : ℕ} (dims : Fin d → ℕ) (r : ℕ) (v₀ : VoxelIndex dims)
     (V S : Finset (VoxelIndex dims)) : Finset (VoxelIndex dims) :=
   (boundaryMask dims r v₀ V S ∩ V) ∪ ((boundaryMask dims r v₀ V S)ᶜ ∩ S)
 

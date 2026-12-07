@@ -24,7 +24,7 @@ import Mathlib.Geometry.Euclidean.Triangle
 
 Foundational definitions and planar convex-geometry tools for Section 4 of Csenge Lili Ködmön
 and Zsolt Lángi, "Extremal convex polygons inscribed in a given convex polygon"
-(`arXiv:2101.03061v1`).
+(`arXiv:2101.03061v3`).
 
 ## Main declarations
 

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Boldizsár Kalmár,
 "Some approximate solutions to the spread of influenza A virus infection",
-arXiv:2110.02790 (v1), https://arxiv.org/abs/2110.02790. Original paper copyright (c) 2021
+arXiv:2110.02790 (v2), https://arxiv.org/abs/2110.02790. Original paper copyright (c) 2021
 Boldizsár Kalmár, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -21,7 +21,7 @@ $\Phi_{T, E_1, \dots, E_{n_E}, I_1, \dots, I_{n_I}, V, W} : \mathbb{R}^2 \to
 \mathbb{R}^{n_E + n_I + 3}$, its hyperplane decomposition in terms of the slice endomorphism
 $\varphi$, and the equivalence between integral surfaces $S : \mathbb{R}^2 \to
 \mathbb{R}^{n_E + n_I + 3}$ and solutions to `\eqref{egyenlet0}` with constant second spatial
-derivative $\partial_{xx} V = a$ (`arXiv:2110.02790v1`, Sections 1, 2, and 3.1).
+derivative $\partial_{xx} V = a$ (`arXiv:2110.02790v2`, Sections 1, 2, and 3.1).
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ derivative $\partial_{xx} V = a$ (`arXiv:2110.02790v1`, Sections 1, 2, and 3.1).
 
 ## Source correspondence
 
-* `virus2.tex` (`arXiv:2110.02790v1`), Section 1, Equation
+* `virus2.tex` (`arXiv:2110.02790v2`), Section 1, Equation
   `\eqref{egyenlet0}` (lines 154–168): `SatisfiesInfluenzaPDE`.
 * `virus2.tex`, Section 1 (lines 189–286): `distributionMatrix`,
   `distributionMap`, and `isIntegralSurface_iff_satisfiesInfluenzaPDE`.

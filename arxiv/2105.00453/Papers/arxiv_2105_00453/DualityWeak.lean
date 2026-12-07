@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amélie Lambert, "A tight compact
    quadratically constrained convex relaxation of the Optimal Power Flow problem",
-   arXiv:2105.00453, https://arxiv.org/abs/2105.00453. Original paper copyright (c) 2021 the
+   arXiv:2105.00453v1, https://arxiv.org/abs/2105.00453. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 
 Formalizes the weak-duality chain and reduced rank relaxation of Section 4 of Amélie Lambert,
 *A tight compact quadratically constrained convex relaxation of the Optimal Power Flow problem*
-(`arXiv:2105.00453`), inside `namespace Papers.arxiv_2105_00453`:
+(`arXiv:2105.00453v1`), inside `namespace Papers.arxiv_2105_00453`:
 
 1. **Dual linear/block structure**: evaluation of `P.dualLinSlack`, symmetry and quadratic-form
    characterization of `P.dualTopBlock`, and trace pairing against `liftYBlock y Y`.
@@ -121,15 +121,15 @@ theorem OPFProblem.sum_mul_linVec_dotProduct (P : OPFProblem Ng Nd)
 theorem OPFProblem.dualLinSlack_inl (P : OPFProblem Ng Nd) (d : OPFDualVars Ng Nd) (i : Ng) :
     P.dualLinSlack d (Sum.inl i) =
       P.costLin i + d.thetaBarP i - d.thetaUnderlineP i + d.phi (Sum.inl (Sum.inl i)) := by
-  simp only [OPFProblem.dualLinSlack_apply, OPFProblem.costVec_inl, OPFDualVars.thetaBar_inl,
-    OPFDualVars.thetaUnderline_inl, P.sum_mul_linVec_inl]
+  simp only [P.dualLinSlack_apply, P.costVec_inl, d.thetaBar_inl,
+    d.thetaUnderline_inl, P.sum_mul_linVec_inl]
 
 /-- Reactive-power coordinate of `P.dualLinSlack d`. -/
 theorem OPFProblem.dualLinSlack_inr (P : OPFProblem Ng Nd) (d : OPFDualVars Ng Nd) (i : Ng) :
     P.dualLinSlack d (Sum.inr i) =
       d.thetaBarQ i - d.thetaUnderlineQ i + d.phi (Sum.inr (Sum.inl i)) := by
-  simp only [OPFProblem.dualLinSlack_apply, OPFProblem.costVec_inr, zero_add,
-    OPFDualVars.thetaBar_inr, OPFDualVars.thetaUnderline_inr, P.sum_mul_linVec_inr]
+  simp only [P.dualLinSlack_apply, P.costVec_inr, zero_add,
+    d.thetaBar_inr, d.thetaUnderline_inr, P.sum_mul_linVec_inr]
 
 end LinVecAndDualBlocks
 
@@ -152,7 +152,7 @@ theorem OPFProblem.dualTopBlock_isSymm [Fintype Ng] [Fintype Nd] (P : OPFProblem
   · simp
   · simp
   · simp
-  · simp only [OPFProblem.dualTopBlock_inr_inr]
+  · simp only [P.dualTopBlock_inr_inr d]
     exact (costBlock_isSymm P).apply i j
 
 section DualTopBlockWithFintype
@@ -604,9 +604,9 @@ end WithNonemptyBusWeak
 theorem OPFProblem.isBestRelaxParamFeasible_of_isSDPDualFeasible (P : OPFProblem Ng Nd)
     {d : OPFDualVars Ng Nd} (hd : P.IsSDPDualFeasible d) :
     P.IsBestRelaxParamFeasible d.phi d.gammaPrime := by
-  rw [OPFProblem.isSDPDualFeasible_iff, OPFProblem.dualBlockMatrix_def,
+  rw [P.isSDPDualFeasible_iff, P.dualBlockMatrix_def,
     Matrix.posSemidef_fromBlocks_zero_iff] at hd
-  rw [OPFProblem.isBestRelaxParamFeasible_iff, ← OPFProblem.dualBotBlock_def]
+  rw [P.isBestRelaxParamFeasible_iff, ← P.dualBotBlock_def]
   exact hd.1.2
 
 private lemma dualLinSlack_dotProduct_eq

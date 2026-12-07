@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Matthew de Brecht, "Constructing the space
-   of valuations of a quasi-Polish space as a space of ideals", arXiv:2106.15780 (v1),
+   of valuations of a quasi-Polish space as a space of ideals", arXiv:2106.15780 (v2),
    https://arxiv.org/abs/2106.15780. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -42,7 +42,7 @@ spaces as ideal spaces of countable transitive relations under standard Lean axi
 ## Source correspondence
 
 - Source preprint: Matthew de Brecht, "Constructing the space of valuations of a quasi-Polish
-  space as a space of ideals", `arXiv:2106.15780v1`.
+  space as a space of ideals", `arXiv:2106.15780v2`.
 - `` (`Arxiv_Valuations.tex`, lines 113–126): `IsIdeal`, `IdealSpace`,
   `IdealSpace.basicSet`, `IdealSpace.instTopologicalSpace`,
   `IdealSpace.isTopologicalBasis_basicSet`, `IdealSpace.specializes_iff_subset`,

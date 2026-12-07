@@ -1,5 +1,7 @@
 # Non-Parametric Quickest Mean Change Detection
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Yuchen Liang and Venugopal V. Veeravalli, *Non-Parametric Quickest Mean Change Detection* (`arXiv:2108.11348v1`, `amain.tex`), proven entirely under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s.
 
 All formalizable definitions, lemmas, theorems, and remarks in Sections II–IV and the Appendix of `arXiv:2108.11348v1` are proved on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers. Three literal statement discrepancies identified during formalization (unshifted `o(n)` variance growth in Lemma 2.1 / Theorem 2.3, omitted tilt-root and post-change variance/KL hypotheses in Theorem 3.1, and `o(Δ²)` vs `O(Δ²)` pointwise LLR remainder in Section III-B) are accompanied by formal counterexamples under standard Lean axioms and sharp repaired theorems proving all downstream results; see [Formalization Notes](#formalization-notes). Figures 1–4 (`cusum_mct.png`, `mct_non_stat.png`, `scan.png`, `covid.png`) in Section IV are empirical simulation and COVID-19 case-monitoring plots; the theoretical claims in Section IV (`ν = 1` worst-case shift reduction and the scan statistic stopping rule) are formalized.

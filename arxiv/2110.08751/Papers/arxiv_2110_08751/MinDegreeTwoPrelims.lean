@@ -14,7 +14,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Jürgen Jost, Raffaella Mulas, and Dong Zhang,
-"Petals and books: The largest Laplacian spectral gap from 1", arXiv:2110.08751 (v2),
+"Petals and books: The largest Laplacian spectral gap from 1", arXiv:2110.08751 (v5),
 https://arxiv.org/abs/2110.08751 (Journal of Graph Theory, https://doi.org/10.1002/jgt.22999).
 Original paper copyright (c) 2023 Jürgen Jost, Raffaella Mulas, and Dong Zhang, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -32,7 +32,7 @@ public import Papers.arxiv_2110_08751.PetalBookGraphs
 
 This module formalizes the preliminary propositions and structural lemmas of Section 3.2.2
 (minimum degree `d = 2`) in Jürgen Jost, Raffaella Mulas, and Dong Zhang, *Petals and books: The
-largest Laplacian spectral gap from 1* (`arXiv:2110.08751v2`):
+largest Laplacian spectral gap from 1* (`arXiv:2110.08751v5`):
 1. Cycle spectral gap (`normLapGapFromOne_cycleGraph_eq_half_iff`): `ε(C_N) = 1 / 2` iff
    `N = 3 ∨ N = 6` (`N ≥ 3`).
 2. Three consecutive degree-2 vertices force `C₃` or `C₆` (hence a petal or book graph).
@@ -63,7 +63,7 @@ largest Laplacian spectral gap from 1* (`arXiv:2110.08751v2`):
 
 ## Source correspondence
 
-Corresponds to `arXiv:2110.08751v2` (`Gap1.tex`, Section 3.2.2):
+Corresponds to `arXiv:2110.08751v5` (`Gap1.tex`, Section 3.2.2):
 - Proposition 23 (``, lines 644–670): `normLapGapFromOne_cycleGraph_*`.
 - Proposition 24 (``, lines 674–679):
   `Connected.nonempty_iso_cycleGraph_three_or_six_of_path_deg_two`,

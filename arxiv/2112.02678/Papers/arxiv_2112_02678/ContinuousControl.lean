@@ -29,15 +29,15 @@ concrete solved `Fin 2` witness.
 
 ## Main declarations
 
-- `Papers.«arxiv-2112.02678».state_sub_naturalRef_eq`,
-  `Papers.«arxiv-2112.02678».hasDerivAt_modalTrackingError`,
-  `Papers.«arxiv-2112.02678».modalLQRCost`,
-  `Papers.«arxiv-2112.02678».modalLQRFeedback`,
-  `Papers.«arxiv-2112.02678».IsModalRiccatiSolOn`,
-  `Papers.«arxiv-2112.02678».modalLQRCost_eq_completion_of_squares`,
-  `Papers.«arxiv-2112.02678».modalLQRCost_ge_value`,
-  `Papers.«arxiv-2112.02678».modalLQRCost_eq_value_of_feedback`,
-  `Papers.«arxiv-2112.02678».modalLQR_fin2_solved_witness`.
+- `Papers.arxiv_2112_02678.state_sub_naturalRef_eq`,
+  `Papers.arxiv_2112_02678.hasDerivAt_modalTrackingError`,
+  `Papers.arxiv_2112_02678.modalLQRCost`,
+  `Papers.arxiv_2112_02678.modalLQRFeedback`,
+  `Papers.arxiv_2112_02678.IsModalRiccatiSolOn`,
+  `Papers.arxiv_2112_02678.modalLQRCost_eq_completion_of_squares`,
+  `Papers.arxiv_2112_02678.modalLQRCost_ge_value`,
+  `Papers.arxiv_2112_02678.modalLQRCost_eq_value_of_feedback`,
+  `Papers.arxiv_2112_02678.modalLQR_fin2_solved_witness`.
 
 ## Source correspondence
 
@@ -45,7 +45,7 @@ Read against `Burnett_JGCD_arXiv_winter2021.tex`
 (`arXiv:2112.02678v1`), Section 3.2 (Eqs. (52)–(55)).
 -/
 
-@[expose] public section
+public section
 
 open MeasureTheory Set
 open scoped Matrix
@@ -127,7 +127,7 @@ theorem modalLQRCost_def (S Q : Matrix n n ℝ) (R : Matrix m m ℝ) (t₀ t_f :
     (δc : ℝ → n → ℝ) (u : ℝ → m → ℝ) :
     modalLQRCost S Q R t₀ t_f δc u =
       (1 / 2 : ℝ) * (δc t_f ⬝ᵥ (S *ᵥ δc t_f)) +
-        (1 / 2 : ℝ) * ∫ τ in t₀..t_f, (δc τ ⬝ᵥ (Q *ᵥ δc τ) + u τ ⬝ᵥ (R *ᵥ u τ)) :=
+        (1 / 2 : ℝ) * ∫ τ in t₀..t_f, (δc τ ⬝ᵥ (Q *ᵥ δc τ) + u τ ⬝ᵥ (R *ᵥ u τ)) := by
   rfl
 
 /-- Zero-horizon evaluation of `modalLQRCost` at `t_f = t₀`. -/
@@ -145,14 +145,14 @@ def modalLQRFeedback (RInv : Matrix m m ℝ) (B_c : Matrix n m ℝ) (K : Matrix 
 /-- Definitional equality for `modalLQRFeedback`. -/
 theorem modalLQRFeedback_def (RInv : Matrix m m ℝ) (B_c : Matrix n m ℝ) (K : Matrix n n ℝ)
     (δc : n → ℝ) :
-    modalLQRFeedback RInv B_c K δc = -((RInv * B_cᵀ * K) *ᵥ δc) :=
+    modalLQRFeedback RInv B_c K δc = -((RInv * B_cᵀ * K) *ᵥ δc) := by
   rfl
 
 /-- Coordinatewise evaluation of `modalLQRFeedback`. -/
 @[simp, grind =]
 theorem modalLQRFeedback_apply (RInv : Matrix m m ℝ) (B_c : Matrix n m ℝ) (K : Matrix n n ℝ)
     (δc : n → ℝ) (j : m) :
-    modalLQRFeedback RInv B_c K δc j = -(((RInv * B_cᵀ * K) *ᵥ δc) j) :=
+    modalLQRFeedback RInv B_c K δc j = -(((RInv * B_cᵀ * K) *ᵥ δc) j) := by
   rfl
 
 /-- Evaluating `modalLQRFeedback` at the zero modal error yields `0`. -/
@@ -174,11 +174,11 @@ theorem isModalRiccatiSolOn_def (B_c : ℝ → Matrix n m ℝ) (Q : Matrix n n �
     (S : Matrix n n ℝ) (t₀ t_f : ℝ) (K : ℝ → Matrix n n ℝ) :
     IsModalRiccatiSolOn B_c Q RInv S t₀ t_f K =
       (K t_f = S ∧ (∀ t ∈ uIcc t₀ t_f, (K t).IsSymm) ∧
-        ∀ t ∈ uIcc t₀ t_f, HasDerivAt K (K t * B_c t * RInv * (B_c t)ᵀ * K t - Q) t) :=
+        ∀ t ∈ uIcc t₀ t_f, HasDerivAt K (K t * B_c t * RInv * (B_c t)ᵀ * K t - Q) t) := by
   rfl
 
 /-- Logical characterization of `IsModalRiccatiSolOn`. -/
-@[simp, grind =]
+@[grind =]
 theorem isModalRiccatiSolOn_iff {B_c : ℝ → Matrix n m ℝ} {Q : Matrix n n ℝ} {RInv : Matrix m m ℝ}
     {S : Matrix n n ℝ} {t₀ t_f : ℝ} {K : ℝ → Matrix n n ℝ} :
     IsModalRiccatiSolOn B_c Q RInv S t₀ t_f K ↔

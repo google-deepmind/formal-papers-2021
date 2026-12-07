@@ -33,14 +33,13 @@ decay, the variance lower bound $\mathrm{Var}(X) \geq c \gamma^{-2} \varphi_\gam
 Berry--Esseen CLT under rotational decrease on $S(\delta / 2)$.
 
 ## Source correspondence
-Formalizes Section 2 (`\label{sec:definitions}`, Observation `\label{obs:basic-vp-facts}`) and
-Section 3 (`\label{sec:Var-and-phi}`, `\eqref{eq:var-is-2nd-cumulant}`,
-`\label{lem:CumulantDecay}`, `\label{lem:Var-and-phi}`) of Michelen and Sahasrabudhe,
-*Anti-concentration of random variables from zero-free regions*, `arXiv:2102.07699`
-(*Discrete Analysis* 2022:13, `DOI: 10.19086/da.38590`), and the sector CLT from `arXiv:1908.09020`.
+Formalizes Section 2 (Observation 5) and Section 3 (Eq. (5), Lemma 8, and conditional Lemma 6)
+of Michelen and Sahasrabudhe, *Anti-concentration of random variables from zero-free regions*,
+`arXiv:2102.07699` (*Discrete Analysis* 2022:13, `DOI: 10.19086/da.38590`), and the sector CLT
+from `arXiv:1908.09020`.
 ## Formalization notes
-See also `Papers/arxiv-2102.07699/README.md` (`## Formalization Notes`): display
-`\eqref{eq:var-is-2nd-cumulant}` (`michelen2022.tex:410`, repeated at `:460`) prints
+See also `README.md` (`## Formalization Notes`): Equation (5)
+(`michelen2022.tex:410`, repeated at `:460`) prints
 $\mathrm{Var}(X) = a_2 / 2$, whereas from $u_X(e^w) = \sum_{j \geq 1} a_j \Re(w^j)$ the true
 relation is $a_2 = \mathrm{Var}(X) / 2$ ($\mathrm{Var}(X) = 2 a_2$, proved in
 `normalizedCumulant_logPotential_two` and witnessed by `eq_var_is_2nd_cumulant_counterexample`).
@@ -326,8 +325,8 @@ theorem hasLogGrowthOnSector_logPotential {Ω : Type*} [MeasurableSpace Ω] {μ 
 
 /-! ### Companion Function $\varphi_\gamma$ -/
 
-/-- Harmonicity and non-negativity of $\varphi_\gamma(z) = u(z) - u(e^{i\gamma} z)$ for any
-$\delta > 0$ and $\gamma \in (0, \delta)$. -/
+/-- Observation 5 (Section 2): harmonicity and non-negativity of
+$\varphi_\gamma(z) = u(z) - u(e^{i\gamma} z)$ for any $\delta > 0$ and $\gamma \in (0, \delta)$. -/
 theorem obs_basic_vp_facts {δ γ : ℝ} {u : ℂ → ℝ} (hγ0 : 0 < γ) (hγδ : γ < δ) :
     (InnerProductSpace.HarmonicOnNhd u (interior (symmSector δ)) →
       InnerProductSpace.HarmonicOnNhd (phiGamma u γ) (interior (sector (-δ) (δ - γ)))) ∧
@@ -468,7 +467,7 @@ theorem normalizedCumulant_logPotential_two {Ω : Type*} [MeasurableSpace Ω] {�
     ProbabilityTheory.cumulant_two_eq_variance
       (zero_mem_interior_integrableExpSet_of_le hX hsupp), Nat.factorial_two, Nat.cast_ofNat]
 
-/-- Fair-Bernoulli counterexample to the literal display `\eqref{eq:var-is-2nd-cumulant}`
+/-- Fair-Bernoulli counterexample to the literal Equation (5) display
 (`michelen2022.tex:410`, repeated at `:460`), which prints $\mathrm{Var}(X) = a_2 / 2$: for a
 fair coin $X \in \{0, 1\}$, $\mathrm{Var}(X) = 1/4$ whereas $a_2(u_X) = \mathrm{Var}(X)/2 = 1/8$,
 so $\mathrm{Var}(X) \neq a_2(u_X)/2$. -/
@@ -894,11 +893,11 @@ private lemma rogosinski_coeff_bound {ε : ℝ} {u : ℂ → ℝ} (hε0 : 0 < ε
       (Filter.Eventually.mono (Ioo_mem_nhdsLT (by positivity : (0 : ℝ) < 3 * ε))
         fun r hr ↦ hr_tend r hr.1 hr.2)
 
-/-- Exponential cumulant decay: if $\varepsilon \in (0, 1/2)$ and $u$ is rotationally
-decreasing, conjugate-symmetric, and harmonic on $B(1, 16\varepsilon)$ with at least one nonzero
-cumulant $a_j$ ($j \geq 2$), then $\sum_{j \geq L} |a_j|\varepsilon^j /
-\sum_{j \geq 2} |a_j|\varepsilon^j \leq C \cdot 2^{-L}$ for all $L \geq 2$ with an absolute
-constant $C > 0$. -/
+/-- Lemma 8 (Section 3): exponential cumulant decay. If
+$\varepsilon \in (0, 1/2)$ and $u$ is rotationally decreasing, conjugate-symmetric, and harmonic
+on $B(1, 16\varepsilon)$ with at least one nonzero cumulant $a_j$ ($j \geq 2$), then
+$\sum_{j \geq L} |a_j|\varepsilon^j / \sum_{j \geq 2} |a_j|\varepsilon^j \leq C \cdot 2^{-L}$
+for all $L \geq 2$ with an absolute constant $C > 0$. -/
 theorem lem_CumulantDecay :
     ∃ C : ℝ, 0 < C ∧ ∀ {ε : ℝ} {u : ℂ → ℝ}, 0 < ε → ε < 1 / 2 →
       IsRotationallyDecreasingOnSet u (Metric.ball (1 : ℂ) (16 * ε)) →

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tyler Chen, Thomas Trogdon, Shashanka
    Ubaru, "Analysis of stochastic Lanczos quadrature for spectrum approximation",
-   arXiv:2105.06595 (v1), https://arxiv.org/abs/2105.06595. Original paper copyright (c) 2021
+   arXiv:2105.06595 (v2), https://arxiv.org/abs/2105.06595. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -26,7 +26,7 @@ Formalization of the Karlin–Shapley sign-change theorem for distribution funct
 moments, Gaussian quadrature interlacing envelopes, a posteriori Kolmogorov–Smirnov and
 Wasserstein error bounds for Gaussian quadrature and SLQ, the Lanczos–Gaussian quadrature
 identification (in both non-breakdown and invariant-subspace breakdown regimes), and exactness
-of $n$-step Lanczos for matrices with simple spectrum for `arXiv:2105.06595v1`, proved in Lean
+of $n$-step Lanczos for matrices with simple spectrum for `arXiv:2105.06595v2`, proved in Lean
 under standard Lean axioms:
 
 1. **Karlin–Shapley Moments–CDF Sign Changes**: `karlin_shapley_moments_cdf` via a Fubini
@@ -52,13 +52,13 @@ under standard Lean axioms:
 
 ## Formalization Notes
 
-- In `lanczos_spec_body.tex:535` (`arXiv:2105.06595v1`), `` writes
+- In `lanczos_spec_body.tex:535` (`arXiv:2105.06595v2`), `` writes
   $\gamma : [a, b] \to [0, 1]$ for $\gamma = \mu - \nu$, whereas $\mu - \nu$ takes values in
   $[-1, 1]$ and sign changes occur in $(a, b)$.
-- In `lanczos_spec_body.tex:354,359` (`arXiv:2105.06595v1`), `` writes
+- In `lanczos_spec_body.tex:354,359` (`arXiv:2105.06595v2`), `` writes
   upper summation index $n$ and $[\theta_i]_{n+1}, [d_i]_{n+1}$ in place of $k$ and $k + 1$
   (matching `lanczos_spec_body.tex:608`).
-- In `lanczos_spec_body.tex:264-268` (`arXiv:2105.06595v1`), `` omits
+- In `lanczos_spec_body.tex:264-268` (`arXiv:2105.06595v2`), `` omits
   the simple-spectrum assumption on $\mathbf{A}$; repeated eigenvalues cause early invariant
   breakdown even when $\mathbf{v}$ has nonzero projection on every eigenvector
   (`exists_not_exact_lanczos_of_repeated_eigenvalues`).

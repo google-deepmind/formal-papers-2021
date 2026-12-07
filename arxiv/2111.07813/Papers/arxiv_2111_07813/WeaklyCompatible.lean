@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Laurence Boxer, "Remarks on Fixed Point
-   Assertions in Digital Topology, 5", arXiv:2111.07813 (v1), https://arxiv.org/abs/2111.07813.
+   Assertions in Digital Topology, 5", arXiv:2111.07813 (v3), https://arxiv.org/abs/2111.07813.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.Analysis.SpecificLimits.Basic
 # Weakly Compatible Mappings in Digital Metric Spaces
 
 Formalization of Section 4 of Laurence Boxer, *Remarks on Fixed Point Assertions in Digital
-Topology, 5* (`arXiv:2111.07813v1`), reusing `Function.WeaklyCompatible` and
+Topology, 5* (`arXiv:2111.07813v3`), reusing `Function.WeaklyCompatible` and
 `IsWeaklyContractiveWrt.existsUnique_commonFixedPt` from
 `PaperLib.Topology.FixedPoint.WeakContraction`, covering the collapse result for Theorem 3.1 of
 Barve, Kabir, and Daheriya (Theorem 4.2, ``), the distinction between points of
@@ -78,7 +78,7 @@ theorem weaklyCompatible_def_eq {X : Type*} (S T : X → X) :
     Function.WeaklyCompatible S T ↔ ∀ x : X, S x = T x → S (T x) = T (S x) :=
   Function.weaklyCompatible_iff
 
-/-- The corrected metric combination `d_{G,H}(x, y)` of Equation `(6)` in `arXiv:2111.07813v1`:
+/-- The corrected metric combination `d_{G,H}(x, y)` of Equation `(6)` in `arXiv:2111.07813v3`:
 `max { d(Gx, Hy), d(Gx, Px), d(Hy, Qy), (d(Gx, Qy) + d(Hy, Px)) / 2 }`. -/
 @[expose]
 noncomputable def barveDGH {X : Type*} [MetricSpace X] {N : Set X} (G H : N → X) (P Q : N → N)

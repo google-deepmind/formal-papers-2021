@@ -22,7 +22,7 @@ import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 Formalizes the cycle-edge deletion lemma, its spanning-tree consequence, the lower bound
 $Z(G) \ge 2$ on non-acyclic finite graphs, and the single- and double-pendant-path zero forcing
 reductions from Sections 4.1 and 4.2 of Bousquet, Deschamps, Parreau, and Pelayo (*Metric
-dimension on sparse graphs and its applications to zero forcing sets*, `arXiv:2111.07845v1`).
+dimension on sparse graphs and its applications to zero forcing sets*, `arXiv:2111.07845v2`).
 
 ## Main declarations
 

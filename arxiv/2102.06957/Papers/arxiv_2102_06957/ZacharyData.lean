@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Pitambar Khanra, Subrata Ghosh, Karin
    Alfaro-Bittner, Prosenjit Kundu, Stefano Boccaletti, Chittaranjan Hens, Pinaki Pal,
    "Identifying symmetries and predicting cluster synchronization in complex networks",
-   arXiv:2102.06957 (v1), https://arxiv.org/abs/2102.06957, DOI:
+   arXiv:2102.06957 (v2), https://arxiv.org/abs/2102.06957, DOI:
    https://doi.org/10.1016/j.chaos.2021.111703. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:

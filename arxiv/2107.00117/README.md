@@ -1,8 +1,10 @@
 # A note on the $K$-epigraph (`arXiv:2107.00117v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Armand Gissler and Tim Hoheisel, *"A note on the $K$-epigraph"* (`arXiv:2107.00117v1`).
 
-All sound definitions, lemmas, propositions, theorems, corollaries, examples, and counterexamples in `main.tex`, together with sharp repairs and explicit counterexamples for source discrepancies, are formalized under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`). Two compiled claims in Section 4.2.1 (Proposition 36 and Corollary 37) are **refuted** under their stated hypotheses (see [Refuted Key Results](#refuted-key-results) and [Formalization Notes](#formalization-notes)); their un-repaired universal statements are omitted and replaced by compiling counterexamples, non-vacuity witnesses, unconditional partial results, and sharp repaired versions.
+All sound definitions, lemmas, propositions, theorems, corollaries, examples, and counterexamples in `main.tex`, together with sharp repairs and explicit counterexamples for source discrepancies, are formalized under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`). Two compiled claims in Section 4.2.1 (Proposition 36 and Corollary 37) admit counterexamples under their stated hypotheses (see [Formalization Notes](#formalization-notes)); their un-repaired universal statements are omitted and replaced by compiling counterexamples, non-vacuity witnesses, unconditional partial results, and sharp repaired versions.
 
 ## Source & Attribution
 
@@ -13,15 +15,6 @@ All sound definitions, lemmas, propositions, theorems, corollaries, examples, an
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-Two statements in Section 4.2.1 of `arXiv:2107.00117v1` (`main.tex`) are false under all standing and local hypotheses and are **omitted** in un-repaired universal form:
-
-1. **Proposition 36** (`main.tex:1202–1218`): disproved by `Papers.arxiv_2107_00117.erratum_prop_K_subset_dualCone_hatKF` (`Errata.lean`); claims that if $K \subset \mathbb{E}_2$ is a cone and $F : \mathbb{E}_1 \to \mathbb{E}_2^\bullet$ is proper with $K\text{-}\mathrm{epi}\, F = \overline{\mathrm{conv}}(\mathrm{gph}\, F)$, then $K \subset -\hat{K}_F^\circ$, whereas the closed convex pointed obtuse cone $K = \mathrm{cone}\{(1,0), (-1,1)\} \subset \mathbb{R}^2$ (`Papers.arxiv_2107_00117.erratum3Cone`) and $F(x_0, x_1) = (x_0^2 - x_1^2, x_1^2)$ (`Papers.arxiv_2107_00117.erratum3Map`) satisfy $\hat{K}_F = K$ and $K\text{-}\mathrm{epi}\, F = \overline{\mathrm{conv}}(\mathrm{gph}\, F)$ while $K \not\subseteq -K^\circ = -\hat{K}_F^\circ$.
-2. **Corollary 37** (`main.tex:1225–1232`): disproved in un-repaired form by `Papers.arxiv_2107_00117.erratum_cor_K_subset_dualCone_self` (`Errata.lean`); this is the sole direct dependent of Proposition 36, claiming $K \subset -K^\circ$ under the same hypotheses.
-
-Downstream results not formalized (depend on refuted Proposition 36): **Corollary 37** (`main.tex:1225–1232`) in un-repaired universal form.
 
 ## Scope
 
@@ -36,14 +29,14 @@ Downstream results not formalized (depend on refuted Proposition 36): **Corollar
 
 This section records mathematical and typographical discrepancies found in the compiled source `main.tex` of Armand Gissler and Tim Hoheisel, *"A note on the $K$-epigraph"* (`arXiv:2107.00117v1`), together with compiling counterexamples (`Errata.lean`) and sharp repairs across the Lean 4 formalization.
 
-### 1. Refuted Key Results (`main.tex:1202–1232`)
+### 1. Section 4.2.1: Proposition 36 and Corollary 37 (`main.tex:1202–1232`)
 
 ### 1.1 Proposition 36 (`main.tex:1202–1218`) and Corollary 37 (`main.tex:1225–1232`)
 
-- **Compiled claims**: Proposition 36 states that if $K \subset \mathbb{E}_2$ is a cone and $F : \mathbb{E}_1 \to \mathbb{E}_2^\bullet$ is proper with $K\text{-}\mathrm{epi}\, F = \overline{\mathrm{conv}}(\mathrm{gph}\, F)$, then $K \subset -\hat{K}_F^\circ$. Corollary 37 deduces $K \subset -K^\circ$ from Proposition 36 and $K = \hat{K}_F$.
+- **Compiled claims**: Two statements in Section 4.2.1 of `arXiv:2107.00117v1` (`main.tex`) are false under all standing and local hypotheses and are omitted in un-repaired universal form. Proposition 36 (`main.tex:1202–1218`) states that if $K \subset \mathbb{E}_2$ is a cone and $F : \mathbb{E}_1 \to \mathbb{E}_2^\bullet$ is proper with $K\text{-}\mathrm{epi}\, F = \overline{\mathrm{conv}}(\mathrm{gph}\, F)$, then $K \subset -\hat{K}_F^\circ$. Corollary 37 (`main.tex:1225–1232`) is the sole direct dependent of Proposition 36, deducing $K \subset -K^\circ$ from Proposition 36 and $K = \hat{K}_F$ under the same hypotheses.
 - **Why the proof fails**: At `main.tex:1216`, after showing $\{0\} \times \mathbb{R}_+ \subset [\overline{\mathrm{conv}}(\mathrm{gph}\, \langle u, F \rangle)]^\infty$ for $u \in K \setminus \{0\}$, the proof invokes Theorem 32 to conclude $\mathrm{epi}\, \langle u, F \rangle = \overline{\mathrm{conv}}(\mathrm{gph}\, \langle u, F \rangle)$ and hence $\langle u, F \rangle \in \Gamma_0(\mathbb{E}_1)$. Theorem 32 requires $\langle u, F \rangle$ to be convex and closed already (which holds when $u \in -K^\circ$, the very conclusion being proved, and can fail otherwise).
-- **Counterexample (`Errata.lean`)**: On $\mathbb{R}^2$, take the closed convex pointed obtuse cone $K = \{y \in \mathbb{R}^2 \mid y_1 \ge 0,\; y_0 + y_1 \ge 0\} = \mathrm{cone}\{(1, 0), (-1, 1)\}$ (`Papers.arxiv_2107_00117.erratum3Cone`) and $F(x_0, x_1) = (x_0^2 - x_1^2, x_1^2)$ (`Papers.arxiv_2107_00117.erratum3Map`). Then $F$ is proper, $K$-convex, and $K$-closed, $\hat{K}_F = K$, and $K\text{-}\mathrm{epi}\, F = \overline{\mathrm{conv}}(\mathrm{gph}\, F)$ (`kEpigraph_erratum3_eq_closedConvexHull`), yet $\langle (-1, 1), (1, 0) \rangle = -1 < 0$, so $K \not\subseteq -\hat{K}_F^\circ$ (`erratum_prop_K_subset_dualCone_hatKF`) and $K \not\subseteq -K^\circ$ (`erratum_cor_K_subset_dualCone_self`).
-- **Disposition & repairs**: The un-repaired universal statements of Proposition 36 and Corollary 37 are omitted. `Errata.lean` provides `nonvacuity_kEpigraph_eq_closedConvexHull` confirming joint satisfiability of all hypotheses on a nontrivial self-dual cone. `HorizonCharacterization.lean` proves the unconditional partial inclusions (`subset_horizonCone_closedConvexHull_rangeMap_of_kEpigraph_eq` and `Ici_subset_horizonCone_scalarize_of_kEpigraph_eq`) and the sharp repairs assuming $[\overline{\mathrm{conv}}(\mathrm{rge}\, F)]^\infty \subseteq -\hat{K}_F^\circ$ (`subset_dualCone_hatKFCone_of_kEpigraph_eq`, `subset_dualCone_self_of_kEpigraph_eq`) or $\mathrm{rge}\, F \subseteq -K^\circ$ (`subset_dualCone_self_of_rangeMap_subset_dualCone`). In Section 4.4.5 (Proposition 53), the spectral map satisfies $\mathrm{rge}\,\lambda \subseteq -K_n^\circ$, so the application at `main.tex:1762, 1790` holds cleanly.
+- **Counterexample (`Errata.lean`)**: On $\mathbb{R}^2$, take the closed convex pointed obtuse cone $K = \{y \in \mathbb{R}^2 \mid y_1 \ge 0,\; y_0 + y_1 \ge 0\} = \mathrm{cone}\{(1, 0), (-1, 1)\}$ (`Papers.arxiv_2107_00117.erratum3Cone`) and $F(x_0, x_1) = (x_0^2 - x_1^2, x_1^2)$ (`Papers.arxiv_2107_00117.erratum3Map`). Then $F$ is proper, $K$-convex, and $K$-closed, $\hat{K}_F = K$, and $K\text{-}\mathrm{epi}\, F = \overline{\mathrm{conv}}(\mathrm{gph}\, F)$ (`kEpigraph_erratum3_eq_closedConvexHull`), yet $\langle (-1, 1), (1, 0) \rangle = -1 < 0$, so $K \not\subseteq -\hat{K}_F^\circ$ (`Papers.arxiv_2107_00117.erratum_prop_K_subset_dualCone_hatKF`) and $K \not\subseteq -K^\circ$ (`Papers.arxiv_2107_00117.erratum_cor_K_subset_dualCone_self`).
+- **Disposition & repairs**: The un-repaired universal statements of Proposition 36 and Corollary 37 (the sole strictly dependent downstream result, `main.tex:1225–1232`) are omitted. `Errata.lean` provides `nonvacuity_kEpigraph_eq_closedConvexHull` confirming joint satisfiability of all hypotheses on a nontrivial self-dual cone. `HorizonCharacterization.lean` proves the unconditional partial inclusions (`subset_horizonCone_closedConvexHull_rangeMap_of_kEpigraph_eq` and `Ici_subset_horizonCone_scalarize_of_kEpigraph_eq`) and the sharp repairs assuming $[\overline{\mathrm{conv}}(\mathrm{rge}\, F)]^\infty \subseteq -\hat{K}_F^\circ$ (`subset_dualCone_hatKFCone_of_kEpigraph_eq`, `subset_dualCone_self_of_kEpigraph_eq`) or $\mathrm{rge}\, F \subseteq -K^\circ$ (`subset_dualCone_self_of_rangeMap_subset_dualCone`). In Section 4.4.5 (Proposition 53), the spectral map satisfies $\mathrm{rge}\,\lambda \subseteq -K_n^\circ$, so the application at `main.tex:1762, 1790` holds cleanly.
 
 ### 2. Other Statement and Formula Errata with Counterexamples
 
@@ -67,7 +60,6 @@ This section records mathematical and typographical discrepancies found in the c
 
 ## Module Map
 
-- [Papers/arxiv_2107_00117.lean](Papers/arxiv_2107_00117/) — root export importing all 14 modules of `Papers.arxiv_2107_00117`.
 - [Papers/arxiv_2107_00117/Cones.lean](Papers/arxiv_2107_00117/Cones.lean) — Section 2 & Lemma 28: affine hull, parallel subspace, relative interior, affine cross-polytope ball, cones/pre-cones/pointed cones, conical hull, cone order `coneLE`.
 - [Papers/arxiv_2107_00117/PolarityHorizon.lean](Papers/arxiv_2107_00117/PolarityHorizon.lean) — Section 2: polar/dual cones, bipolar theorem, repaired Lemma 6, horizon cone `horizonCone`, and repaired $C + C^\infty \subseteq \mathrm{cl}\, C$.
 - [Papers/arxiv_2107_00117/ExtendedConvex.lean](Papers/arxiv_2107_00117/ExtendedConvex.lean) — Section 2 & Sections 4.1–4.3 preliminaries: extended-real proper/convex/closed functions, $\Gamma(E)$, $\Gamma_0(E)$, $\Gamma_0(D)$, affine majorants, Lemma 3, Remark 4, support-function duality.

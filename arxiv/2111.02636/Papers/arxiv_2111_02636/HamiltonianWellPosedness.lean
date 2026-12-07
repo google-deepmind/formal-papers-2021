@@ -23,7 +23,7 @@ import TauCeti.Analysis.Calculus.Gradient
 # Section 2.1 Well-Posedness, Assumption 1(ii) Disproof, and Witnesses for `arXiv:2111.02636`
 
 Formalizes Section 2.1 Theorem 1 (`\label{thm:exist_unique_thm}`, `L241--L268`) of
-`arXiv:2111.02636v1`, the Case-1 erratum disproofs for `Assumption 1(ii)` vs. convexity of $H$
+`arXiv:2111.02636v2`, the Case-1 erratum disproofs for `Assumption 1(ii)` vs. convexity of $H$
 in $(y, z)$ (`not_strictConvexOn_and_negMonotone`), canonical systems (`stdHamPos`, `stdHamNeg`),
 and joint non-vacuity witnesses on `piGluedWienerProcess (Fin 1)`.
 

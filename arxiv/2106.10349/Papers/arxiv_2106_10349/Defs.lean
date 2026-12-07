@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chris Cameron, Jason Hartford, Taylor
-   Lundy, Kevin Leyton-Brown, "The Perils of Learning Before Optimizing", arXiv:2106.10349 (v1),
+   Lundy, Kevin Leyton-Brown, "The Perils of Learning Before Optimizing", arXiv:2106.10349 (v2),
    https://arxiv.org/abs/2106.10349. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 Core framework definitions and foundational results comparing decision-focused (end-to-end)
 learning against two-stage (predict-then-optimize) stochastic programming under standard Lean
 axioms, formalizing the opening theory of Cameron, Hartford, Lundy, and Leyton-Brown
-(*The Perils of Learning Before Optimizing*, `arXiv:2106.10349v1`).
+(*The Perils of Learning Before Optimizing*, `arXiv:2106.10349v2`).
 
 ## Main declarations
 
@@ -43,7 +43,7 @@ axioms, formalizing the opening theory of Cameron, Hartford, Lundy, and Leyton-B
 Corresponds to `main.tex` (`\ref{sec:theory}`, `\ref{eqn:1}`,
 Price of Correlation definition, `\ref{lemma:corr_gap}`, `\ref{prop:e2e-not-opt}`,
 `\ref{eqn:element_wise}`) and `appendix.tex` (proofs of
-`\ref{lemma:corr_gap}` and `\ref{prop:e2e-not-opt}` in `arXiv:2106.10349v1`).
+`\ref{lemma:corr_gap}` and `\ref{prop:e2e-not-opt}` in `arXiv:2106.10349v2`).
 
 ## Formalization Notes
 

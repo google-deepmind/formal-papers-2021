@@ -24,7 +24,7 @@ import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 This module formalizes the small-weight outer torus tail estimate `lintegral_outer_small_le` and
 proves `tendsto_girgTorusOuter_tail`, showing that for $k \ge 2$ and $k < 2 / (3 - \tau)$ the
 rescaled contribution of configurations outside `girgTorusInnerSet` vanishes as $n \to \infty$,
-for `arXiv:2106.01875v2` (*Cliques in geometric inhomogeneous random graphs*, R. Michielan,
+for `arXiv:2106.01875v3` (*Cliques in geometric inhomogeneous random graphs*, R. Michielan,
 C. Stegehuis).
 
 ## Main declarations
@@ -33,7 +33,7 @@ C. Stegehuis).
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2106.01875v2`):
+`main.tex` (`arXiv:2106.01875v3`):
 - Section 4.4 (small-weight torus wraparound bound and decay of the outer integral in the geometric
   regime $k < 2 / (3 - \tau)$): `tendsto_girgTorusOuter_tail`.
 

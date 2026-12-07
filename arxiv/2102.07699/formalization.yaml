@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2102.07699"
     source_category: "arxiv"
     arxiv: "2102.07699"
+    arxiv_version: "v2"
     doi: "10.19086/da.38590"
     venue: "Discrete Analysis 2022:13"
     note: "Staged source michelen2022.tex is the published Discrete Analysis 2022:13 version (published 7 October 2022, DOI 10.19086/da.38590); the arXiv revision suffix (vN) is unrecorded in the archived source metadata."
@@ -41,9 +42,9 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 

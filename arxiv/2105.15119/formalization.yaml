@@ -29,7 +29,7 @@ sources:
     url: "https://arxiv.org/abs/2105.15119"
     source_category: "arxiv"
     arxiv: "2105.15119"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-05-31"
 
 classification:

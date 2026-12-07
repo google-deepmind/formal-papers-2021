@@ -30,7 +30,7 @@ Formalizes the general 4-regular directed quantum graph model, secular equation,
 polynomial, Riemann–Siegel lookalike symmetry, existence of positive `ℚ`-linearly independent
 metric bond lengths, and the first-principles Harrison–Hudgins coefficient-variance formula from
 Section 5 (`Quantum Circulant Graphs`) of Engelthaler, Hellerman, and Hudgins
-(`arXiv:2107.13051v1`):
+(`arXiv:2107.13051v2`):
 
 1. **Port labelings (`FourRegularPortLabeling`) and `C_n^+(a₁, a₂)` instantiation**: indexes the
    two outgoing and two incoming bonds at each vertex by `Fin 2`, proves `Fintype.card (Bond D) =
@@ -77,7 +77,7 @@ All proofs hold under standard Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2107.13051` (`arXiv:2107.13051v1`, Section 5, lines 945–978,
+- `arXiv:2107.13051` (`arXiv:2107.13051v2`, Section 5, lines 945–978,
   `\eqref{eq:DFTmatrix}`–`\eqref{eq:secularequation}`): `FourRegularPortLabeling`,
   `twoArcPortLabeling`, `dftBondScattering`, `bondPhaseMatrix`, `quantumEvolution`,
   `quantumSpectrum`, `quantumCharPoly`, `quantumCharCoeff`,
@@ -86,14 +86,14 @@ All proofs hold under standard Lean axioms.
   `not_tendsto_timeAvg_quantumCharCoeff_of_pos_one`,
   `tendsto_timeAvg_norm_quantumCharCoeff_top_sq`,
   `quantumCharCoeff_top_mean_discrepancy_five`.
-- `arXiv:2107.13051` (`arXiv:2107.13051v1`, Section 5, lines 979–990 & 1142–1143,
+- `arXiv:2107.13051` (`arXiv:2107.13051v2`, Section 5, lines 979–990 & 1142–1143,
   `\eqref{eq:varianceeq}`): `unitary_charpoly_coeff_sub`, `quantumCharCoeff_eq_top_mul_star`,
   `norm_quantumCharCoeff_sq_symm`, `exists_pos_linearIndependent_bondLengths`,
   `tendsto_timeAvg_norm_quantumCharCoeff_sq`, `card_primNoSelfInt_length_zero`.
 
 ## Formalization Notes
 
-- In Section 5 (line 978 of `arXiv:2107.13051v1`), the introductory summary of
+- In Section 5 (line 978 of `arXiv:2107.13051v2`), the introductory summary of
   Band–Harrison–Joyner writes `\langle a_0 \rangle = \langle a_B \rangle = 1`. Since
   `a_B(k) = (-1) ^ B * det(U(k)) = (-1) ^ B * det(S) * exp(i * (∑_b L_b) * k)`, for strictly
   positive bond lengths `L_b > 0` on a graph with `B ≥ 1` bonds the `k`-average satisfies
@@ -102,7 +102,7 @@ All proofs hold under standard Lean axioms.
   `quantumCharCoeff_top_mean_discrepancy_five`), whereas `\langle a_0 \rangle = 1`
   (`tendsto_timeAvg_quantumCharCoeff_zero`) and
   `\langle |a_0|^2 \rangle = \langle |a_B|^2 \rangle = 1`
-  (`tendsto_timeAvg_norm_quantumCharCoeff_top_sq`, matching line 1143 of `arXiv:2107.13051v1`).
+  (`tendsto_timeAvg_norm_quantumCharCoeff_top_sq`, matching line 1143 of `arXiv:2107.13051v2`).
 -/
 
 public section

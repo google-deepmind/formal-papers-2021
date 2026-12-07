@@ -1,19 +1,21 @@
-# Lean 4 Formalization of `arXiv:2108.13332v2`
+# Lean 4 Formalization of `arXiv:2108.13332v3`
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 This directory contains a `sorry`-free Lean 4 (`v4.36.0`, `module` system) formalization
 under standard Lean axioms of the mathematical definitions, algorithms, lemmas, and theorems in
 Debarnab Mitra, Lev Tauz, and Lara Dolecek, *"Overcoming Data Availability Attacks in Blockchain
-Systems: Short Code-Length LDPC Code Design for Coded Merkle Tree"* (`arXiv:2108.13332v2`,
+Systems: Short Code-Length LDPC Code Design for Coded Merkle Tree"* (`arXiv:2108.13332v3`,
 IEEE Transactions on Communications, 2022; `ms.tex`).
 
 ## Formalization Notes
 
 The notes below record mathematical discrepancies and conventions clarified during Lean 4
-formalization of Mitra, Tauz, and Dolecek (`arXiv:2108.13332v2`, `ms.tex`).
+formalization of Mitra, Tauz, and Dolecek (`arXiv:2108.13332v3`, `ms.tex`).
 
-### 1. Remark 2 (Section III, `ms.tex`, `arXiv:2108.13332v2`)
+### 1. Remark 2 (Section III, `ms.tex`, `arXiv:2108.13332v3`)
 
-- **Statement in `arXiv:2108.13332v2`**: For the overall greedy sampling strategy choosing
+- **Statement in `arXiv:2108.13332v3`**: For the overall greedy sampling strategy choosing
   $S^{(\rho s)}_{greedy}$ deterministically followed by $s - \rho s$ uniform random
   base-layer samples against a weak adversary hiding a random weight-$\kappa$ stopping set, Remark 2
   writes
@@ -35,9 +37,9 @@ formalization of Mitra, Tauz, and Dolecek (`arXiv:2108.13332v2`, `ms.tex`).
   and `overallGreedyFailureProb_le` proves the upper bound with $\omega^{(l)}_{\min}$ when
   $\omega^{(l)}_{\min} \le \kappa$.
 
-### 2. Algorithm 2 (Section III-A, `ms.tex`, `arXiv:2108.13332v2`)
+### 2. Algorithm 2 (Section III-A, `ms.tex`, `arXiv:2108.13332v3`)
 
-- **Statement in `arXiv:2108.13332v2`**: Algorithm 2 initializes `counter = 1` once before
+- **Statement in `arXiv:2108.13332v3`**: Algorithm 2 initializes `counter = 1` once before
   the outer loop `for j = 1, 2, ..., l - 1 do` and increments `counter += 1` when indexing
   $S^{(j)}_{ordered}[\mathrm{counter}]$ without resetting `counter` between layers.
 - **Note**: Every layer $L_j$ has length $n_j$ and assigns all $n_j$ entries of
@@ -59,7 +61,7 @@ formalization of Mitra, Tauz, and Dolecek (`arXiv:2108.13332v2`, `ms.tex`).
   `j` yields the exact bijection `alignLayerPerm` satisfying
   `alignLayerPerm_prefix_correspondence` and `alignLayerPerm_greedyOrderPerm_prefix`.
 
-### 3. Remark 3 (Section III-A, `ms.tex`, `arXiv:2108.13332v2`)
+### 3. Remark 3 (Section III-A, `ms.tex`, `arXiv:2108.13332v3`)
 
 - **Convention clarified**: `alignedLayer_systematic_generator_exists` in
   `Papers/arxiv_2108_13332/LayerAlignment.lean` proves that full row rank of the aligned
@@ -73,7 +75,7 @@ formalization of Mitra, Tauz, and Dolecek (`arXiv:2108.13332v2`, `ms.tex`).
 - **Title**: *Overcoming Data Availability Attacks in Blockchain Systems: Short Code-Length LDPC Code Design for Coded Merkle Tree*
 - **Author(s)**: Debarnab Mitra, Lev Tauz, Lara Dolecek
 - **Copyright**: Copyright © 2021 Debarnab Mitra, Lev Tauz, Lara Dolecek (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2108.13332 (`arXiv:2108.13332v2`); DOI: https://doi.org/10.1109/TCOMM.2022.3194138; arXiv cs.IT (2021; revised 2022)
+- **Source**: https://arxiv.org/abs/2108.13332 (`arXiv:2108.13332v3`); DOI: https://doi.org/10.1109/TCOMM.2022.3194138; arXiv cs.IT (2021; revised 2022)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -86,14 +88,14 @@ under `PaperLib/InformationTheory/Coding/` are proved under standard Lean axioms
 external unproved assumptions.
 
 Two statement discrepancies identified in `ms.tex`
-(`arXiv:2108.13332v2`, Remark 2 and Algorithm 2) are documented alongside
+(`arXiv:2108.13332v3`, Remark 2 and Algorithm 2) are documented alongside
 compiling Lean counterexamples and amended theorems in `## Formalization Notes`. Empirical plots in
 Section VI are not formal mathematical claims; all five CMT parameter
 sets from Table I are instantiated in `Papers/arxiv_2108_13332/CMT.lean`.
 
 ## Module Structure and Source Correspondence
 
-| Module | Source Section / Labels (`ms.tex`, `arXiv:2108.13332v2`) | Key Declarations |
+| Module | Source Section / Labels (`ms.tex`, `arXiv:2108.13332v3`) | Key Declarations |
 |:--- |:--- |:--- |
 | `Papers/arxiv_2108_13332/CMT.lean` | Section II-A, Fig. 2, Section IV-A, Appendix ACeD bound, Table I | `CMTLayout`, `CodedMerkleTree`, `merkleProofAt`, `childIdxEquiv`, `aced_merkle_coverage`, `layerSampleMatrix`, `cmtFig2`, `cmtFig2Tree`, `cmtTable2_*` |
 | `Papers/arxiv_2108_13332/WeakAdversary.lean` | Section III, Def. 1, Lemma 1, Alg. 1, Remark 2 | `stoppingSetsOfWeight`, `cyclesOfLength`, `vnStoppingSetDist`, `vnCycleDist`, `touchedFraction`, `weakFailureProb_ge_one_sub_tauMax`, `greedySet`, `overallGreedyFailureProb_eq`, `remark2_omegaMin_claim_counterexample` |

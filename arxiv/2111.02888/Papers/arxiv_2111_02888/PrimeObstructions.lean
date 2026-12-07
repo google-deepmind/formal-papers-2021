@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yasushi Ieno, "Other special cases of a
-   square problem", arXiv:2111.02888 (v1), https://arxiv.org/abs/2111.02888. Original paper
+   square problem", arXiv:2111.02888 (v2), https://arxiv.org/abs/2111.02888. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Positivity
 
 This module formalizes **Theorem 1**, **Theorem 2**, **Theorem 3**, and **Theorem 4** of Section 2
 (*Our researches*) of Yasushi Ieno, *Other special cases of a square problem*
-(`arXiv:2111.02888v1`, `square_problem_02.tex`, lines 106–172):
+(`arXiv:2111.02888v2`, `square_problem_02.tex`, lines 106–172):
 
 1. **Theorem 1** (`leg_sq_ge_two_mul_add_one`, `theorem1_inequalities`,
    `square_problem_02.tex:106–121`): in any rational-distance square configuration $(x, y, z)$, all

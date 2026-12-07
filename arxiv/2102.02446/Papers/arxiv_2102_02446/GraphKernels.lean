@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Der-Chen Chang, Ophir Frieder, Chi-Feng
    Hung, Hao-Ren Yao, "The Analysis from Nonlinear Distance Metric to Kernel-based Drug
-   Prescription Prediction System", arXiv:2102.02446 (v1), https://arxiv.org/abs/2102.02446.
+   Prescription Prediction System", arXiv:2102.02446 (v2), https://arxiv.org/abs/2102.02446.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -40,15 +40,17 @@ Hilbert spaces.
   `weisfeilerLehmanGramMatrix`, `posSemidef_weisfeilerLehmanGramMatrix`,
   `weisfeilerLehmanComplexKernel`, `weisfeilerLehmanRKHS`, `weisfeilerLehmanRKHS_kernel_apply`.
 - **Temporal topological kernel & RKHS**: `edgePairCount`, `edgePairTimeWeight`,
-  `temporalTopologicalFeatureVec`, `temporalTopologicalKernel`, `temporalTopologicalGramMatrix`,
-  `posSemidef_temporalTopologicalGramMatrix`, `temporalTopologicalComplexKernel`,
-  `temporalTopologicalRKHS`, `temporalTopologicalRKHS_kernel_apply`.
+  `edgeLabelSupport`, `temporalTopologicalFeatureVec`, `temporalTopologicalKernel`,
+  `temporalTopologicalKernel_eq_sum_of_subset`, `temporalTopologicalKernel_eq_inner`,
+  `temporalTopologicalGramMatrix`, `posSemidef_temporalTopologicalGramMatrix`,
+  `temporalTopologicalComplexKernel`, `temporalTopologicalRKHS`,
+  `temporalTopologicalRKHS_kernel_apply`.
 - **Concrete non-vacuity and distinguishing power**: `pos_graphKernels_augmented_ofEventTimes`,
   `pgDeg22`, `pgDeg31`, `wl_distinguishes_degree_partitions`.
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2102.02446v1`), Sections 2.3 and 4
+From `main.tex` (`arXiv:2102.02446v2`), Sections 2.3 and 4
 (`vertexHistogramKernel`, `weisfeilerLehmanKernel`, `temporalTopologicalKernel`, and their
 associated pairwise Gram matrices and reproducing kernel Hilbert spaces).
 -/
@@ -95,11 +97,11 @@ theorem sum_vertexCount {n : ℕ} {Label : Type*} [Fintype Label] [DecidableEq L
     (pg : PatientGraph n Label) (lbl : Label) :
     vertexHistogramVec pg lbl = (vertexCount pg lbl : ℝ) := rfl
 
-private lemma posSemidef_scalarKernelMatrix_of_finCount {X ι : Type*} [Fintype ι]
+private lemma posSemidef_scalarKernelMatrix_of_finReal {X ι : Type*} [Fintype ι]
     {α : ι → Type*} [∀ s, DecidableEq (α s)]
-    (k : X → X → ℝ) (S : (s : ι) → X → Finset (α s)) (c : (s : ι) → X → α s → ℕ)
+    (k : X → X → ℝ) (S : (s : ι) → X → Finset (α s)) (c : (s : ι) → X → α s → ℝ)
     (hk : ∀ p₁ p₂, k p₁ p₂ =
-      ∑ s : ι, ∑ a ∈ S s p₁ ∩ S s p₂, (c s p₁ a : ℝ) * (c s p₂ a : ℝ))
+      ∑ s : ι, ∑ a ∈ S s p₁ ∩ S s p₂, c s p₁ a * c s p₂ a)
     (hk_symm : ∀ p₁ p₂, k p₁ p₂ = k p₂ p₁)
     (hc0 : ∀ s p a, a ∉ S s p → c s p a = 0) :
     (RKHS.scalarKernelMatrix fun p₁ p₂ : X ↦ (k p₁ p₂ : ℂ)).PosSemidef := by
@@ -165,10 +167,21 @@ private lemma posSemidef_scalarKernelMatrix_of_finCount {X ι : Type*} [Fintype 
             refine Finset.sum_congr rfl fun s _ ↦ Finset.sum_congr rfl fun a _ ↦ ?_
             have hconj : (∑ p₁ ∈ x.support, star (x p₁) * (c s p₁ a : ℂ)) =
                 starRingEnd ℂ (∑ p ∈ x.support, (c s p a : ℂ) * x p) := by
-              simp only [map_sum, map_mul, Complex.conj_natCast, Complex.star_def, mul_comm]
+              simp only [map_sum, map_mul, Complex.conj_ofReal, Complex.star_def, mul_comm]
             rw [hconj, ← Complex.normSq_eq_conj_mul_self]
     rw [hsum, Complex.zero_le_real]
     exact Finset.sum_nonneg fun _ _ ↦ Finset.sum_nonneg fun _ _ ↦ Complex.normSq_nonneg _
+
+private lemma posSemidef_scalarKernelMatrix_of_finCount {X ι : Type*} [Fintype ι]
+    {α : ι → Type*} [∀ s, DecidableEq (α s)]
+    (k : X → X → ℝ) (S : (s : ι) → X → Finset (α s)) (c : (s : ι) → X → α s → ℕ)
+    (hk : ∀ p₁ p₂, k p₁ p₂ =
+      ∑ s : ι, ∑ a ∈ S s p₁ ∩ S s p₂, (c s p₁ a : ℝ) * (c s p₂ a : ℝ))
+    (hk_symm : ∀ p₁ p₂, k p₁ p₂ = k p₂ p₁)
+    (hc0 : ∀ s p a, a ∉ S s p → c s p a = 0) :
+    (RKHS.scalarKernelMatrix fun p₁ p₂ : X ↦ (k p₁ p₂ : ℂ)).PosSemidef :=
+  posSemidef_scalarKernelMatrix_of_finReal k S (fun s p a ↦ (c s p a : ℝ)) hk hk_symm
+    (fun s p a ha ↦ by simp [hc0 s p a ha])
 
 section VertexHistogramBinary
 variable {n₁ n₂ : ℕ} {Label : Type*} [DecidableEq Label]
@@ -510,6 +523,36 @@ theorem edgePairTimeWeight_nonneg {n : ℕ} {Label : Type*} [DecidableEq Label]
   refine Finset.sum_nonneg fun e he ↦ ?_
   rw [Finset.mem_filter] at he; exact pg.edgeWeight_nonneg he.2.1
 
+/-- Finite set of active directed endpoint label pairs `(pg.event i, pg.event j)` appearing
+along edges of `pg`. -/
+@[expose] noncomputable def edgeLabelSupport {n : ℕ} {Label : Type*} [DecidableEq Label]
+    (pg : PatientGraph n Label) : Finset (Label × Label) := by
+  classical
+  exact (Finset.univ.filter fun e : Fin n × Fin n ↦ pg.adj.Adj e.1 e.2).image
+    fun e ↦ (pg.event e.1, pg.event e.2)
+
+private lemma edgePairCount_eq_zero_of_not_mem_edgeLabelSupport {n : ℕ} {Label : Type*}
+    [DecidableEq Label] (pg : PatientGraph n Label) {p : Label × Label}
+    (hp : p ∉ edgeLabelSupport pg) : edgePairCount pg p.1 p.2 = 0 := by
+  classical
+  rw [edgePairCount, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+  intro e _ h
+  apply hp
+  rw [edgeLabelSupport, Finset.mem_image]
+  exact ⟨e, Finset.mem_filter.mpr ⟨Finset.mem_univ _, h.1⟩, Prod.ext h.2.1 h.2.2⟩
+
+private lemma edgePairTimeWeight_eq_zero_of_not_mem_edgeLabelSupport {n : ℕ} {Label : Type*}
+    [DecidableEq Label] (pg : PatientGraph n Label) {p : Label × Label}
+    (hp : p ∉ edgeLabelSupport pg) : edgePairTimeWeight pg p.1 p.2 = 0 := by
+  classical
+  rw [edgePairTimeWeight, Finset.sum_eq_zero]
+  intro e he
+  rw [Finset.mem_filter] at he
+  exfalso
+  apply hp
+  rw [edgeLabelSupport, Finset.mem_image]
+  exact ⟨e, Finset.mem_filter.mpr ⟨Finset.mem_univ _, he.2.1⟩, Prod.ext he.2.2.1 he.2.2.2⟩
+
 /-- Feature embedding combining vertex counts, directed edge-pair counts, and temporal weights. -/
 @[expose] noncomputable def temporalTopologicalFeatureVec {n : ℕ} {Label : Type*}
     [DecidableEq Label] (pg : PatientGraph n Label) :
@@ -519,26 +562,71 @@ theorem edgePairTimeWeight_nonneg {n : ℕ} {Label : Type*} [DecidableEq Label]
       (fun p : Label × Label ↦ edgePairTimeWeight pg p.1 p.2))
 
 section TemporalTopologicalBinary
-variable {n₁ n₂ : ℕ} {Label : Type*} [Fintype Label] [DecidableEq Label]
+variable {n₁ n₂ : ℕ} {Label : Type*} [DecidableEq Label]
 
-/-- Temporal topological kernel $K_{tp}(P_1, P_2)$ as inner product of feature vectors. -/
+/-- Temporal topological kernel $K_{tp}(P_1, P_2)$ combining vertex-label counts, directed
+edge-pair counts, and accumulated temporal edge weights over active finite supports. -/
 @[expose] noncomputable def temporalTopologicalKernel (pg₁ : PatientGraph n₁ Label)
     (pg₂ : PatientGraph n₂ Label) : ℝ :=
-  ⟪temporalTopologicalFeatureVec pg₁, temporalTopologicalFeatureVec pg₂⟫_ℝ
+  vertexHistogramKernel pg₁ pg₂ +
+    (∑ p ∈ edgeLabelSupport pg₁ ∩ edgeLabelSupport pg₂,
+      (edgePairCount pg₁ p.1 p.2 : ℝ) * (edgePairCount pg₂ p.1 p.2 : ℝ)) +
+    (∑ p ∈ edgeLabelSupport pg₁ ∩ edgeLabelSupport pg₂,
+      edgePairTimeWeight pg₁ p.1 p.2 * edgePairTimeWeight pg₂ p.1 p.2)
 
 /-- Definitional equation for `temporalTopologicalKernel`. -/
 theorem temporalTopologicalKernel_def (pg₁ : PatientGraph n₁ Label)
     (pg₂ : PatientGraph n₂ Label) : temporalTopologicalKernel pg₁ pg₂ =
-      ⟪temporalTopologicalFeatureVec pg₁, temporalTopologicalFeatureVec pg₂⟫_ℝ := rfl
+      vertexHistogramKernel pg₁ pg₂ +
+        (∑ p ∈ edgeLabelSupport pg₁ ∩ edgeLabelSupport pg₂,
+          (edgePairCount pg₁ p.1 p.2 : ℝ) * (edgePairCount pg₂ p.1 p.2 : ℝ)) +
+        (∑ p ∈ edgeLabelSupport pg₁ ∩ edgeLabelSupport pg₂,
+          edgePairTimeWeight pg₁ p.1 p.2 * edgePairTimeWeight pg₂ p.1 p.2) := rfl
 
-/-- Decomposition of `temporalTopologicalKernel` into vertex, edge-pair, and interval terms. -/
-theorem temporalTopologicalKernel_eq_sum (pg₁ : PatientGraph n₁ Label)
+/-- Sum representation of `temporalTopologicalKernel` over any finite supersets `S₁`, `S₂` of
+common active vertex labels and directed edge-label pairs. -/
+theorem temporalTopologicalKernel_eq_sum_of_subset
+    {pg₁ : PatientGraph n₁ Label} {pg₂ : PatientGraph n₂ Label}
+    {S₁ : Finset Label} {S₂ : Finset (Label × Label)}
+    (hS₁ : Finset.univ.image pg₁.event ∩ Finset.univ.image pg₂.event ⊆ S₁)
+    (hS₂ : edgeLabelSupport pg₁ ∩ edgeLabelSupport pg₂ ⊆ S₂) :
+    temporalTopologicalKernel pg₁ pg₂ =
+      (∑ lbl ∈ S₁, (vertexCount pg₁ lbl : ℝ) * (vertexCount pg₂ lbl : ℝ)) +
+      (∑ p ∈ S₂, (edgePairCount pg₁ p.1 p.2 : ℝ) * (edgePairCount pg₂ p.1 p.2 : ℝ)) +
+      (∑ p ∈ S₂, edgePairTimeWeight pg₁ p.1 p.2 * edgePairTimeWeight pg₂ p.1 p.2) := by
+  rw [temporalTopologicalKernel_def, vertexHistogramKernel_eq_sum_of_subset hS₁]
+  congr 1
+  · congr 1
+    refine Finset.sum_subset hS₂ fun p _ hp ↦ ?_
+    rw [Finset.mem_inter, not_and_or] at hp
+    rcases hp with h1 | h2
+    · simp [edgePairCount_eq_zero_of_not_mem_edgeLabelSupport pg₁ h1]
+    · simp [edgePairCount_eq_zero_of_not_mem_edgeLabelSupport pg₂ h2]
+  · refine Finset.sum_subset hS₂ fun p _ hp ↦ ?_
+    rw [Finset.mem_inter, not_and_or] at hp
+    rcases hp with h1 | h2
+    · simp [edgePairTimeWeight_eq_zero_of_not_mem_edgeLabelSupport pg₁ h1]
+    · simp [edgePairTimeWeight_eq_zero_of_not_mem_edgeLabelSupport pg₂ h2]
+
+/-- Decomposition of `temporalTopologicalKernel` into vertex, edge-pair, and interval terms when
+`Label` is finite. -/
+theorem temporalTopologicalKernel_eq_sum [Fintype Label] (pg₁ : PatientGraph n₁ Label)
     (pg₂ : PatientGraph n₂ Label) :
     temporalTopologicalKernel pg₁ pg₂ = vertexHistogramKernel pg₁ pg₂ +
       (∑ p : Label × Label, (edgePairCount pg₁ p.1 p.2 : ℝ) * (edgePairCount pg₂ p.1 p.2 : ℝ)) +
       (∑ p : Label × Label, edgePairTimeWeight pg₁ p.1 p.2 * edgePairTimeWeight pg₂ p.1 p.2) := by
-  rw [temporalTopologicalKernel_def, PiLp.inner_apply, Fintype.sum_sum_type,
-    Fintype.sum_sum_type, vertexHistogramKernel_eq_sum, add_assoc]; congr 1
+  rw [temporalTopologicalKernel_eq_sum_of_subset (Finset.subset_univ _) (Finset.subset_univ _),
+    vertexHistogramKernel_eq_sum]
+
+/-- Inner-product representation of `temporalTopologicalKernel` in `EuclideanSpace` when `Label`
+is finite. -/
+theorem temporalTopologicalKernel_eq_inner [Fintype Label] (pg₁ : PatientGraph n₁ Label)
+    (pg₂ : PatientGraph n₂ Label) :
+    temporalTopologicalKernel pg₁ pg₂ =
+      ⟪temporalTopologicalFeatureVec pg₁, temporalTopologicalFeatureVec pg₂⟫_ℝ := by
+  rw [temporalTopologicalKernel_eq_sum, PiLp.inner_apply, Fintype.sum_sum_type,
+    Fintype.sum_sum_type, vertexHistogramKernel_eq_sum, add_assoc]
+  congr 1
   · exact Finset.sum_congr rfl fun _ _ ↦ by simp [temporalTopologicalFeatureVec, mul_comm]
   · congr 1 <;> exact Finset.sum_congr rfl fun _ _ ↦ by
       simp [temporalTopologicalFeatureVec, mul_comm]
@@ -546,12 +634,21 @@ theorem temporalTopologicalKernel_eq_sum (pg₁ : PatientGraph n₁ Label)
 /-- Symmetry of `temporalTopologicalKernel`. -/
 theorem temporalTopologicalKernel_symm (pg₁ : PatientGraph n₁ Label)
     (pg₂ : PatientGraph n₂ Label) :
-    temporalTopologicalKernel pg₁ pg₂ = temporalTopologicalKernel pg₂ pg₁ := real_inner_comm _ _
+    temporalTopologicalKernel pg₁ pg₂ = temporalTopologicalKernel pg₂ pg₁ := by
+  let S₁ : Finset Label := Finset.univ.image pg₁.event ∪ Finset.univ.image pg₂.event
+  let S₂ : Finset (Label × Label) := edgeLabelSupport pg₁ ∪ edgeLabelSupport pg₂
+  rw [temporalTopologicalKernel_eq_sum_of_subset (S₁ := S₁) (S₂ := S₂)
+        (Finset.inter_subset_left.trans Finset.subset_union_left)
+        (Finset.inter_subset_left.trans Finset.subset_union_left),
+      temporalTopologicalKernel_eq_sum_of_subset (S₁ := S₁) (S₂ := S₂)
+        (Finset.inter_subset_right.trans Finset.subset_union_left)
+        (Finset.inter_subset_right.trans Finset.subset_union_left)]
+  simp only [mul_comm]
 
 /-- Nonnegativity of `temporalTopologicalKernel`. -/
 theorem temporalTopologicalKernel_nonneg (pg₁ : PatientGraph n₁ Label)
     (pg₂ : PatientGraph n₂ Label) : 0 ≤ temporalTopologicalKernel pg₁ pg₂ := by
-  rw [temporalTopologicalKernel_eq_sum]
+  rw [temporalTopologicalKernel_def]
   exact add_nonneg (add_nonneg (vertexHistogramKernel_nonneg pg₁ pg₂)
     (Finset.sum_nonneg fun _ _ ↦ mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)))
     (Finset.sum_nonneg fun p _ ↦
@@ -561,7 +658,7 @@ theorem temporalTopologicalKernel_nonneg (pg₁ : PatientGraph n₁ Label)
 theorem vertexHistogramKernel_le_temporalTopologicalKernel (pg₁ : PatientGraph n₁ Label)
     (pg₂ : PatientGraph n₂ Label) :
     vertexHistogramKernel pg₁ pg₂ ≤ temporalTopologicalKernel pg₁ pg₂ := by
-  rw [temporalTopologicalKernel_eq_sum, add_assoc]
+  rw [temporalTopologicalKernel_def, add_assoc]
   exact le_add_of_nonneg_right (add_nonneg
     (Finset.sum_nonneg fun _ _ ↦ mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
     (Finset.sum_nonneg fun p _ ↦
@@ -572,53 +669,157 @@ theorem temporalTopologicalKernel_cauchy_schwarz (pg₁ : PatientGraph n₁ Labe
     (pg₂ : PatientGraph n₂ Label) :
     temporalTopologicalKernel pg₁ pg₂ ^ 2 ≤
       temporalTopologicalKernel pg₁ pg₁ * temporalTopologicalKernel pg₂ pg₂ := by
-  simpa only [temporalTopologicalKernel_def, sq] using real_inner_mul_inner_self_le
-    (temporalTopologicalFeatureVec pg₁) (temporalTopologicalFeatureVec pg₂)
+  let S₁ : Finset Label := Finset.univ.image pg₁.event ∪ Finset.univ.image pg₂.event
+  let S₂ : Finset (Label × Label) := edgeLabelSupport pg₁ ∪ edgeLabelSupport pg₂
+  let e1 : Label ↪ Label ⊕ (Label × Label) ⊕ (Label × Label) :=
+    ⟨Sum.inl, Sum.inl_injective⟩
+  let e2 : Label × Label ↪ Label ⊕ (Label × Label) ⊕ (Label × Label) :=
+    ⟨fun p ↦ Sum.inr (Sum.inl p), Sum.inr_injective.comp Sum.inl_injective⟩
+  let e3 : Label × Label ↪ Label ⊕ (Label × Label) ⊕ (Label × Label) :=
+    ⟨fun p ↦ Sum.inr (Sum.inr p), Sum.inr_injective.comp Sum.inr_injective⟩
+  let S : Finset (Label ⊕ (Label × Label) ⊕ (Label × Label)) :=
+    S₁.map e1 ∪ (S₂.map e2 ∪ S₂.map e3)
+  let f₁ : Label ⊕ (Label × Label) ⊕ (Label × Label) → ℝ :=
+    Sum.elim (fun lbl ↦ (vertexCount pg₁ lbl : ℝ))
+      (Sum.elim (fun p ↦ (edgePairCount pg₁ p.1 p.2 : ℝ))
+        (fun p ↦ edgePairTimeWeight pg₁ p.1 p.2))
+  let f₂ : Label ⊕ (Label × Label) ⊕ (Label × Label) → ℝ :=
+    Sum.elim (fun lbl ↦ (vertexCount pg₂ lbl : ℝ))
+      (Sum.elim (fun p ↦ (edgePairCount pg₂ p.1 p.2 : ℝ))
+        (fun p ↦ edgePairTimeWeight pg₂ p.1 p.2))
+  have hsum_eq : ∀ {m₁ m₂ : ℕ} (q₁ : PatientGraph m₁ Label) (q₂ : PatientGraph m₂ Label),
+      Finset.univ.image q₁.event ∩ Finset.univ.image q₂.event ⊆ S₁ →
+      edgeLabelSupport q₁ ∩ edgeLabelSupport q₂ ⊆ S₂ →
+      temporalTopologicalKernel q₁ q₂ =
+        ∑ x ∈ S,
+          Sum.elim (fun lbl ↦ (vertexCount q₁ lbl : ℝ))
+            (Sum.elim (fun p ↦ (edgePairCount q₁ p.1 p.2 : ℝ))
+              (fun p ↦ edgePairTimeWeight q₁ p.1 p.2)) x *
+          Sum.elim (fun lbl ↦ (vertexCount q₂ lbl : ℝ))
+            (Sum.elim (fun p ↦ (edgePairCount q₂ p.1 p.2 : ℝ))
+              (fun p ↦ edgePairTimeWeight q₂ p.1 p.2)) x := by
+    intro m₁ m₂ q₁ q₂ hq₁ hq₂
+    rw [temporalTopologicalKernel_eq_sum_of_subset (S₁ := S₁) (S₂ := S₂) hq₁ hq₂]
+    have hdisj1 : Disjoint (S₁.map e1) (S₂.map e2 ∪ S₂.map e3) := by
+      rw [Finset.disjoint_left]
+      intro x hx1 hx2
+      rcases Finset.mem_map.mp hx1 with ⟨_, _, rfl⟩
+      rcases Finset.mem_union.mp hx2 with hx2 | hx2 <;>
+        rcases Finset.mem_map.mp hx2 with ⟨_, _, hcontra⟩ <;> cases hcontra
+    have hdisj2 : Disjoint (S₂.map e2) (S₂.map e3) := by
+      rw [Finset.disjoint_left]
+      intro x hx1 hx2
+      rcases Finset.mem_map.mp hx1 with ⟨_, _, rfl⟩
+      rcases Finset.mem_map.mp hx2 with ⟨_, _, hcontra⟩
+      cases hcontra
+    simp only [S, Finset.sum_union hdisj1, Finset.sum_union hdisj2, Finset.sum_map,
+      e1, e2, e3, Function.Embedding.coeFn_mk, Sum.elim_inl, Sum.elim_inr, add_assoc]
+  rw [hsum_eq pg₁ pg₂
+        (Finset.inter_subset_left.trans Finset.subset_union_left)
+        (Finset.inter_subset_left.trans Finset.subset_union_left),
+      hsum_eq pg₁ pg₁
+        (Finset.inter_subset_left.trans Finset.subset_union_left)
+        (Finset.inter_subset_left.trans Finset.subset_union_left),
+      hsum_eq pg₂ pg₂
+        (Finset.inter_subset_left.trans Finset.subset_union_right)
+        (Finset.inter_subset_left.trans Finset.subset_union_right)]
+  have hcs := Finset.sum_mul_sq_le_sq_mul_sq S f₁ f₂
+  simp only [sq] at hcs ⊢
+  exact hcs
 end TemporalTopologicalBinary
 
 /-- Real `N × N` Gram matrix for `temporalTopologicalKernel`. -/
 @[expose] noncomputable def temporalTopologicalGramMatrix {N : ℕ} {Label : Type*}
-    [Fintype Label] [DecidableEq Label] (pgs : Fin N → Σ n : ℕ, PatientGraph n Label) :
+    [DecidableEq Label] (pgs : Fin N → Σ n : ℕ, PatientGraph n Label) :
     Matrix (Fin N) (Fin N) ℝ := Matrix.of fun i j ↦ temporalTopologicalKernel (pgs i).2 (pgs j).2
 
 /-- The `N × N` temporal topological Gram matrix is positive semidefinite. -/
 theorem posSemidef_temporalTopologicalGramMatrix {N : ℕ} {Label : Type*}
-    [Fintype Label] [DecidableEq Label] (pgs : Fin N → Σ n : ℕ, PatientGraph n Label) :
+    [DecidableEq Label] (pgs : Fin N → Σ n : ℕ, PatientGraph n Label) :
     (temporalTopologicalGramMatrix pgs).PosSemidef := by
-  have heq : temporalTopologicalGramMatrix pgs =
-      realFeatureGramMatrix 1 (fun i ↦ temporalTopologicalFeatureVec (pgs i).2) := by
-    ext i j; simp [temporalTopologicalGramMatrix, temporalTopologicalKernel_def]
-  exact heq ▸ posSemidef_realFeatureGramMatrix zero_le_one _
+  let activeLabels : Finset Label :=
+    Finset.univ.biUnion fun i ↦ Finset.univ.image (pgs i).2.event
+  let activeEdges : Finset (Label × Label) :=
+    Finset.univ.biUnion fun i ↦ edgeLabelSupport (pgs i).2
+  let feat : Fin N → EuclideanSpace ℝ (↥activeLabels ⊕ ↥activeEdges ⊕ ↥activeEdges) := fun i ↦
+    (WithLp.equiv 2 _).symm <| Sum.elim
+      (fun lbl ↦ (vertexCount (pgs i).2 lbl.1 : ℝ))
+      (Sum.elim
+        (fun p ↦ (edgePairCount (pgs i).2 p.1.1 p.1.2 : ℝ))
+        (fun p ↦ edgePairTimeWeight (pgs i).2 p.1.1 p.1.2))
+  have hgram : temporalTopologicalGramMatrix pgs = Matrix.gram ℝ feat := by
+    ext i j
+    have hi₁ : Finset.univ.image (pgs i).2.event ∩ Finset.univ.image (pgs j).2.event ⊆
+        activeLabels :=
+      Finset.inter_subset_left.trans
+        (Finset.subset_biUnion_of_mem (fun k ↦ Finset.univ.image (pgs k).2.event)
+          (Finset.mem_univ i))
+    have hi₂ : edgeLabelSupport (pgs i).2 ∩ edgeLabelSupport (pgs j).2 ⊆ activeEdges :=
+      Finset.inter_subset_left.trans
+        (Finset.subset_biUnion_of_mem (fun k ↦ edgeLabelSupport (pgs k).2) (Finset.mem_univ i))
+    rw [temporalTopologicalGramMatrix, Matrix.of_apply,
+      temporalTopologicalKernel_eq_sum_of_subset hi₁ hi₂, Matrix.gram_apply, PiLp.inner_apply,
+      Fintype.sum_sum_type, Fintype.sum_sum_type, add_assoc]
+    simp only [feat, WithLp.equiv_symm_apply, Sum.elim_inl, Sum.elim_inr, RCLike.inner_apply,
+      conj_trivial]
+    simp_rw [← Finset.sum_coe_sort activeLabels, ← Finset.sum_coe_sort activeEdges]
+    congr 1
+    · exact Finset.sum_congr rfl fun _ _ ↦ mul_comm _ _
+    · congr 1 <;> exact Finset.sum_congr rfl fun _ _ ↦ mul_comm _ _
+  exact hgram ▸ Matrix.posSemidef_gram ℝ _
 
 /-- Complex-valued scalar temporal topological kernel on patient graphs. -/
 noncomputable def temporalTopologicalComplexKernel (Label : Type*)
-    [Fintype Label] [DecidableEq Label] (p₁ p₂ : Σ n : ℕ, PatientGraph n Label) : ℂ :=
+    [DecidableEq Label] (p₁ p₂ : Σ n : ℕ, PatientGraph n Label) : ℂ :=
   (temporalTopologicalKernel p₁.2 p₂.2 : ℂ)
 
 /-- Evaluation of `temporalTopologicalComplexKernel` casts `temporalTopologicalKernel` to `ℂ`. -/
 @[simp] theorem temporalTopologicalComplexKernel_apply (Label : Type*)
-    [Fintype Label] [DecidableEq Label] (p₁ p₂ : Σ n : ℕ, PatientGraph n Label) :
+    [DecidableEq Label] (p₁ p₂ : Σ n : ℕ, PatientGraph n Label) :
     temporalTopologicalComplexKernel Label p₁ p₂ = (temporalTopologicalKernel p₁.2 p₂.2 : ℂ) := by
   rfl
 
 /-- `Fact` instance witnessing positive semidefiniteness of the temporal topological kernel. -/
 instance instFactPosSemidefTemporalTopological (Label : Type*)
-    [Fintype Label] [DecidableEq Label] :
+    [DecidableEq Label] :
     Fact (RKHS.scalarKernelMatrix (temporalTopologicalComplexKernel Label)).PosSemidef := by
-  have heq : (fun x y : Σ n : ℕ, PatientGraph n Label ↦
-      ((1 * ⟪temporalTopologicalFeatureVec x.2, temporalTopologicalFeatureVec y.2⟫_ℝ : ℝ) : ℂ)) =
-      temporalTopologicalComplexKernel Label := by
-    ext x y; rw [temporalTopologicalComplexKernel_apply, temporalTopologicalKernel_def, one_mul]
-  exact heq ▸ ⟨posSemidef_scalarKernelMatrix_of_realEuclidean zero_le_one
-    fun p : Σ n : ℕ, PatientGraph n Label ↦ temporalTopologicalFeatureVec p.2⟩
+  let α : Fin 3 → Type _ := fun s ↦ match s with
+    | ⟨0, _⟩ => Label
+    | ⟨1, _⟩ => Label × Label
+    | ⟨2, _⟩ => Label × Label
+  let inst : ∀ s : Fin 3, DecidableEq (α s) := fun s ↦ match s with
+    | ⟨0, _⟩ => inferInstance
+    | ⟨1, _⟩ => inferInstance
+    | ⟨2, _⟩ => inferInstance
+  let S : (s : Fin 3) → (Σ n : ℕ, PatientGraph n Label) → Finset (α s) := fun s p ↦
+    match s with
+    | ⟨0, _⟩ => Finset.univ.image p.2.event
+    | ⟨1, _⟩ => edgeLabelSupport p.2
+    | ⟨2, _⟩ => edgeLabelSupport p.2
+  let c : (s : Fin 3) → (Σ n : ℕ, PatientGraph n Label) → α s → ℝ := fun s p a ↦
+    match s, a with
+    | ⟨0, _⟩, a => (vertexCount p.2 a : ℝ)
+    | ⟨1, _⟩, a => (edgePairCount p.2 a.1 a.2 : ℝ)
+    | ⟨2, _⟩, a => edgePairTimeWeight p.2 a.1 a.2
+  refine ⟨posSemidef_scalarKernelMatrix_of_finReal
+    (fun p₁ p₂ : Σ n : ℕ, PatientGraph n Label ↦ temporalTopologicalKernel p₁.2 p₂.2) S c
+    (fun p₁ p₂ ↦ by
+      rw [Fin.sum_univ_three]
+      rfl)
+    (fun p₁ p₂ ↦ temporalTopologicalKernel_symm p₁.2 p₂.2)
+    (fun s p a ha ↦ by
+      fin_cases s
+      · exact Nat.cast_eq_zero.mpr (vertexCount_eq_zero_of_not_mem_image p.2 ha)
+      · exact Nat.cast_eq_zero.mpr (edgePairCount_eq_zero_of_not_mem_edgeLabelSupport p.2 ha)
+      · exact edgePairTimeWeight_eq_zero_of_not_mem_edgeLabelSupport p.2 ha)⟩
 
 /-- Reproducing kernel Hilbert space generated by the temporal topological kernel. -/
-noncomputable abbrev temporalTopologicalRKHS (Label : Type*) [Fintype Label] [DecidableEq Label] :=
+noncomputable abbrev temporalTopologicalRKHS (Label : Type*) [DecidableEq Label] :=
   RKHS.OfKernel (RKHS.scalarKernelMatrix (temporalTopologicalComplexKernel Label))
 
 /-- Reproducing kernel evaluation in `temporalTopologicalRKHS`. -/
 theorem temporalTopologicalRKHS_kernel_apply (Label : Type*)
-    [Fintype Label] [DecidableEq Label] (p₁ p₂ : Σ n : ℕ, PatientGraph n Label) :
+    [DecidableEq Label] (p₁ p₂ : Σ n : ℕ, PatientGraph n Label) :
     RKHS.kernel (temporalTopologicalRKHS Label) p₁ p₂ 1 =
       (temporalTopologicalKernel p₁.2 p₂.2 : ℂ) := by
   simp [temporalTopologicalRKHS, RKHS.OfKernel.kernel_ofKernel, RKHS.scalarKernelMatrix_apply_one]

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -17,37 +17,37 @@ import Mathlib.Tactic
 /-!
 # Iterated Linear-Norm Coronas, Boundary Fin Parameters, and Floor Formulas
 
-Formalization of the first half of Section 9 (``--``,
-`fib.tex:3243--3403`) of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v1`),
+Formalization of the first half of Section 9 ((9.1)--(9.10),
+`fib.tex:3243--3403`) of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v2`),
 proved under standard Lean axioms.
 
 ## Main declarations
 
-- ``: `linearCoronaIter`, `fibNorm_linearNorm`, `mem_linearCoronaIter_fibNorm_iff`,
+- Equation (9.1): `linearCoronaIter`, `fibNorm_linearNorm`, `mem_linearCoronaIter_fibNorm_iff`,
   `mem_linearCoronaIter_iff`, `mem_linearCoronaIter_pred_iff`, `nonempty_linearCoronaIter_iff`,
   `lt_height_linearCorona_iff`, `linearDnaEntry`, `linearCoronaIter_pred_eq_compVecCorona`.
-- ``--``: `FareyVertex.extUpper`, `FareyVertex.extLower`,
+- Equations (9.2)--(9.5): `FareyVertex.extUpper`, `FareyVertex.extLower`,
   `IsFareyEdge.posFinOffset`, `IsFareyEdge.negFinOffset`, `linearCoronaIter_edge_fin_cases`,
   `posFin_mem_and_fibNorm_bounds`, `negFin_mem_and_fibNorm_bounds`.
-- ``--``: `abs_dnaLayer_eq_floor_posFin`, `dnaLayer_eq_floor_negFin`,
+- Equations (9.6)--(9.10): `abs_dnaLayer_eq_floor_posFin`, `dnaLayer_eq_floor_negFin`,
   `not_both_edge_thresholds`, `dnaLayer_neg_iff`, `posFin_nonzero_properties`,
   `dnaLayer_pos_iff`, `negFin_nonzero_properties`.
 
 ## Source correspondence
 
-- ``: `Papers.arxiv_2105_14537.linearCoronaIter`,
+- Equation (9.1): `Papers.arxiv_2105_14537.linearCoronaIter`,
   `Papers.arxiv_2105_14537.mem_linearCoronaIter_iff`,
   `Papers.arxiv_2105_14537.mem_linearCoronaIter_pred_iff`,
   `Papers.arxiv_2105_14537.linearDnaEntry`,
   `Papers.arxiv_2105_14537.linearCoronaIter_pred_eq_compVecCorona`.
-- ``: `Papers.arxiv_2105_14537.linearCoronaIter_edge_fin_cases`.
-- ``--``: `Papers.arxiv_2105_14537.posFin_mem_and_fibNorm_bounds`,
+- Equation (9.2): `Papers.arxiv_2105_14537.linearCoronaIter_edge_fin_cases`.
+- Equations (9.3)--(9.5): `Papers.arxiv_2105_14537.posFin_mem_and_fibNorm_bounds`,
   `Papers.arxiv_2105_14537.negFin_mem_and_fibNorm_bounds`.
-- ``: `Papers.arxiv_2105_14537.abs_dnaLayer_eq_floor_posFin`.
-- ``: `Papers.arxiv_2105_14537.dnaLayer_eq_floor_negFin`.
-- ``--``: `Papers.arxiv_2105_14537.dnaLayer_neg_iff`,
+- Equation (9.6): `Papers.arxiv_2105_14537.abs_dnaLayer_eq_floor_posFin`.
+- Equation (9.7): `Papers.arxiv_2105_14537.dnaLayer_eq_floor_negFin`.
+- Equations (9.8)--(9.9): `Papers.arxiv_2105_14537.dnaLayer_neg_iff`,
   `Papers.arxiv_2105_14537.posFin_nonzero_properties`.
-- ``: `Papers.arxiv_2105_14537.dnaLayer_pos_iff`,
+- Equation (9.10): `Papers.arxiv_2105_14537.dnaLayer_pos_iff`,
   `Papers.arxiv_2105_14537.negFin_nonzero_properties`,
   `Papers.arxiv_2105_14537.not_both_edge_thresholds`.
 
@@ -60,10 +60,10 @@ public section
 
 namespace Papers.arxiv_2105_14537
 
-/-! ### Part 1: Iterated Linear-Norm Coronas (``) -/
+/-! ### Part 1: Iterated Linear-Norm Coronas ((9.1)) -/
 
 /-- Iterated $\Phi$-pullback $c^k = \Phi^k c_R^{(\alpha, \beta)} \in \mathcal{K}$ of the
-linear-norm corona (``). -/
+linear-norm corona ((9.1)). -/
 @[expose] noncomputable def linearCoronaIter {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (R : ℝ)
     (k : ℕ) : IdealSet.Corona :=
   (linearCorona hα hβ R).iterPhi k
@@ -132,7 +132,7 @@ theorem fibNorm_linearNorm (α β : ℝ) (k : ℕ) (v : PosRatPair) :
           (Nat.fib (k + 2) : ℝ) * vertexLinearNorm α β v.lowerVertex) := by
   rw [fibNorm_def, linearNorm_fibUpperShift, linearNorm_fibLowerShift]
 
-/-- Membership in $\Phi^k c_R^{(\alpha, \beta)}$ in terms of `fibNorm` (``). -/
+/-- Membership in $\Phi^k c_R^{(\alpha, \beta)}$ in terms of `fibNorm` ((9.1)). -/
 theorem mem_linearCoronaIter_fibNorm_iff {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (R : ℝ)
     (k : ℕ) {v : PosRatPair} :
     v ∈ (linearCoronaIter hα hβ R k).1 ↔ fibNorm (linearNorm α β) k v ≤ R := by
@@ -147,7 +147,7 @@ theorem mem_linearCoronaIter_fibNorm_iff {α β : ℝ} (hα : 0 < α) (hβ : 0 <
   simpa only [linearCoronaIter_def, IdealSet.Corona.iterPhi_def, hlc, hfn] using h
 
 /-- Explicit Fibonacci-weighted vertex-norm characterization of $c^k = \Phi^k c_R^{(\alpha, \beta)}$
-(``). -/
+((9.1)). -/
 theorem mem_linearCoronaIter_iff {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (R : ℝ) (k : ℕ)
     {v : PosRatPair} :
     v ∈ (linearCoronaIter hα hβ R k).1 ↔
@@ -158,7 +158,7 @@ theorem mem_linearCoronaIter_iff {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (R 
   rw [mem_linearCoronaIter_fibNorm_iff hα hβ R k, fibNorm_linearNorm, max_le_iff]
 
 /-- Explicit characterization of $c^{n-1} = \Phi^{n-1} c_R^{(\alpha, \beta)}$ for $n \ge 1$
-(``, `fib.tex:3248--3249`). -/
+((9.1), `fib.tex:3248--3249`). -/
 theorem mem_linearCoronaIter_pred_iff {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (R : ℝ) {n : ℕ}
     (hn : 1 ≤ n) {v : PosRatPair} :
     v ∈ (linearCoronaIter hα hβ R (n - 1)).1 ↔
@@ -197,7 +197,7 @@ theorem layerDeg_pred_succ_eq_m {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (R :
   rw [IdealSet.Corona.layerDeg_def, ← linearCoronaIter_def, show n - 1 + 1 = n by omega]
 
 /-- The $n$-th layer DNA vector $\lambda^n \in \mathbb{Z}\partial(\Phi^n c_R^{(\alpha, \beta)})$
-indexed directly over `Fin (linearCoronaIter hα hβ R n).1.m` (``). -/
+indexed directly over `Fin (linearCoronaIter hα hβ R n).1.m` ((9.1)). -/
 @[expose] noncomputable def linearDnaEntry {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (R : ℝ) {n : ℕ}
     (hn : 1 ≤ n) (r : Fin (linearCoronaIter hα hβ R n).1.m) : ℤ :=
   (linearCorona hα hβ R).dnaLayer (n - 1)
@@ -218,7 +218,7 @@ private lemma compVecCorona_cast_eq {b₁ b₂ : IdealSet.Corona} (hb : b₁ = b
   subst hb; congr 1; funext i; exact hν i
 
 /-- Layerwise corona factorization $c^{n-1} = c^n \circ \lambda^n$ when $c^{n-1}$ is nonempty
-(``, `fib.tex:3252`). -/
+((9.1), `fib.tex:3252`). -/
 theorem linearCoronaIter_pred_eq_compVecCorona {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {R : ℝ}
     {n : ℕ} (hn : 1 ≤ n) (hne : (linearCoronaIter hα hβ R (n - 1)).1.carrier.Nonempty) :
     linearCoronaIter hα hβ R (n - 1) =
@@ -232,7 +232,7 @@ theorem linearCoronaIter_pred_eq_compVecCorona {α β : ℝ} (hα : 0 < α) (hβ
   exact compVecCorona_cast_eq hb fun i ↦
     congrArg ((linearCorona hα hβ R).dnaLayer (n - 1)) (Fin.ext rfl)
 
-/-! ### Part 2: Extended Farey Partners and Boundary Fins (``--``) -/
+/-! ### Part 2: Extended Farey Partners and Boundary Fins ((9.2)--(9.5)) -/
 
 namespace FareyVertex
 
@@ -396,12 +396,12 @@ theorem right_ne_zero {a b : FareyVertex} (h : IsFareyEdge a b) : b ≠ FareyVer
   mt FareyVertex.y_eq_zero_iff.mpr h.y_pos_right.ne'
 
 /-- Unique nonnegative offset $k_0 \in \mathbb{N}$ expressing $b = a_+ + k_0 \cdot a$ along an
-oriented Farey edge $(a, b) \in \mathcal{G}_1$ (``). -/
+oriented Farey edge $(a, b) \in \mathcal{G}_1$ ((9.2)). -/
 @[expose] noncomputable def posFinOffset {a b : FareyVertex} (_ : IsFareyEdge a b) : ℕ :=
   (b.x - a.extUpper.x) / a.x
 
 /-- Unique nonnegative offset $k_0 \in \mathbb{N}$ expressing $a = b_- + k_0 \cdot b$ along an
-oriented Farey edge $(a, b) \in \mathcal{G}_1$ (``). -/
+oriented Farey edge $(a, b) \in \mathcal{G}_1$ ((9.2)). -/
 @[expose] noncomputable def negFinOffset {a b : FareyVertex} (_ : IsFareyEdge a b) : ℕ :=
   (a.y - b.extLower.y) / b.y
 
@@ -560,7 +560,7 @@ theorem vertexLinearNorm_addMulRight (α β : ℝ) {a b : FareyVertex} (h : IsFa
   simp only [vertexLinearNorm_def, IsFareyEdge.addMulRight_x, IsFareyEdge.addMulRight_y,
     Nat.cast_add, Nat.cast_mul]; ring
 
-/-- Dominant branch of `fibNorm` on $b + s \cdot a$ when $s \ge 2$ (``). -/
+/-- Dominant branch of `fibNorm` on $b + s \cdot a$ when $s \ge 2$ ((9.4)). -/
 theorem fibNorm_addMulLeftPos_of_two_le {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) {a b : FareyVertex}
     (h : IsFareyEdge a b) {s : ℕ} (hs : 2 ≤ s) (k : ℕ) :
     fibNorm (linearNorm α β) k (h.addMulLeftPos (by omega : 1 ≤ s)) =
@@ -577,7 +577,7 @@ theorem fibNorm_addMulLeftPos_of_two_le {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 
   linarith [mul_nonneg (sub_nonneg.mpr hfib)
     (add_nonneg hb0 (mul_nonneg (sub_nonneg.mpr hs_ge) ha0))]
 
-/-- Dominant branch of `fibNorm` on $a + t \cdot b$ when $t \ge 2$ (``). -/
+/-- Dominant branch of `fibNorm` on $a + t \cdot b$ when $t \ge 2$ ((9.4)). -/
 theorem fibNorm_addMulRightPos_of_two_le {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) {a b : FareyVertex}
     (h : IsFareyEdge a b) {t : ℕ} (ht : 2 ≤ t) (k : ℕ) :
     fibNorm (linearNorm α β) k (h.addMulRightPos (by omega : 1 ≤ t)) =
@@ -650,7 +650,7 @@ private lemma compVec_max_negFin (b : IdealSet) (ν : Fin b.m → ℤ) (r : Fin 
   exact ⟨hqmax, IdealSet.between_edge_of_mem_act b r qmax⟩
 
 /-- Boundary-fin decomposition on each edge $[c_{i-1}, c_i]$ of $c^n = \Phi^n c_R^{(\alpha, \beta)}$
-for nonempty $c^{n-1}$ (``, `fib.tex:3258--3284`). -/
+for nonempty $c^{n-1}$ ((9.2), `fib.tex:3258--3284`). -/
 theorem linearCoronaIter_edge_fin_cases {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {R : ℝ} {n : ℕ}
     (hn : 1 ≤ n) (hne : (linearCoronaIter hα hβ R (n - 1)).1.carrier.Nonempty)
     (r : Fin (linearCoronaIter hα hβ R n).1.m) :
@@ -736,7 +736,7 @@ private lemma vertex_posRat_mem_of_coe_eq (b : IdealSet) {j : Fin (b.m + 1)} {w 
   · rwa [← PosRatPair.toVertex_inj.mp hw'_eq]
 
 /-- Membership, Fibonacci-norm, and linear-norm inequalities for a positive fin $(f_{c_r}^+)$
-(``--``, `fib.tex:3285--3326`). -/
+((9.3)--(9.5), `fib.tex:3285--3326`). -/
 theorem posFin_mem_and_fibNorm_bounds {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {R : ℝ} {n : ℕ}
     (hn : 1 ≤ n) (hne : (linearCoronaIter hα hβ R (n - 1)).1.carrier.Nonempty)
     (r : Fin (linearCoronaIter hα hβ R n).1.m)
@@ -825,7 +825,7 @@ theorem posFin_mem_and_fibNorm_bounds {α β : ℝ} (hα : 0 < α) (hβ : 0 < β
     (mem_linearCoronaIter_fibNorm_iff hα hβ R (n - 1)).mp hk₁_mem, hk₁_succ_fib, hk₁_low, hk₁_up⟩
 
 /-- Symmetric membership, Fibonacci-norm, and linear-norm inequalities for a negative fin
-$(f_{c_{r+1}}^-)$ (``--``). -/
+$(f_{c_{r+1}}^-)$ ((9.3)--(9.5)). -/
 theorem negFin_mem_and_fibNorm_bounds {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {R : ℝ} {n : ℕ}
     (hn : 1 ≤ n) (hne : (linearCoronaIter hα hβ R (n - 1)).1.carrier.Nonempty)
     (r : Fin (linearCoronaIter hα hβ R n).1.m) (hlam : 0 ≤ linearDnaEntry hα hβ R hn r) :
@@ -905,11 +905,11 @@ theorem negFin_mem_and_fibNorm_bounds {α β : ℝ} (hα : 0 < α) (hβ : 0 < β
   exact ⟨hmed_not_b, hR_lt_med, hk0_part, hk₁_mem, hk₁_succ_not,
     (mem_linearCoronaIter_fibNorm_iff hα hβ R (n - 1)).mp hk₁_mem, hk₁_succ_fib, hk₁_low, hk₁_up⟩
 
-/-! ### Part 3: Floor Formulas and Nonzero Fins (``--``) -/
+/-! ### Part 3: Floor Formulas and Nonzero Fins ((9.6)--(9.10)) -/
 
 /-- On any boundary edge $[c_r, c_{r+1}]$ of $c^n$, the positive-fin and negative-fin activation
-thresholds cannot hold simultaneously because $c_r + c_{r+1} \notin c^n$ (``,
-``). -/
+thresholds cannot hold simultaneously because $c_r + c_{r+1} \notin c^n$ ((9.8),
+(9.10)). -/
 theorem not_both_edge_thresholds {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (R : ℝ) (n : ℕ)
     (r : Fin (linearCoronaIter hα hβ R n).1.m) :
     ¬ ((Nat.fib (n + 2) : ℝ) *
@@ -926,7 +926,7 @@ theorem not_both_edge_thresholds {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (R 
     exact ⟨h2, by linarith⟩
   exact not_mem_between_adjacent_vertices b r he.lt_mediant he.mediant_lt hmem
 
-/-- Floor formulas for $|\lambda_r^n|$ in the positive-fin case $(f_{c_r}^+)$ (``,
+/-- Floor formulas for $|\lambda_r^n|$ in the positive-fin case $(f_{c_r}^+)$ ((9.6),
 `fib.tex:3333--3347`). -/
 theorem abs_dnaLayer_eq_floor_posFin {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {R : ℝ} {n : ℕ}
     (hn : 1 ≤ n) (hne : (linearCoronaIter hα hβ R (n - 1)).1.carrier.Nonempty)
@@ -1008,7 +1008,7 @@ theorem abs_dnaLayer_eq_floor_posFin {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)
   rw [hf_eq2, hsplit1, hfloor2]; ring
 
 /-- Symmetric floor formulas for $\lambda_r^n$ in the negative-fin case $(f_{c_{r+1}}^-)$
-(``, `fib.tex:3348--3361`). -/
+((9.7), `fib.tex:3348--3361`). -/
 theorem dnaLayer_eq_floor_negFin {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {R : ℝ} {n : ℕ}
     (hn : 1 ≤ n) (hne : (linearCoronaIter hα hβ R (n - 1)).1.carrier.Nonempty)
     (r : Fin (linearCoronaIter hα hβ R n).1.m) (hlam : 0 ≤ linearDnaEntry hα hβ R hn r) :
@@ -1088,7 +1088,7 @@ theorem dnaLayer_eq_floor_negFin {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {R 
     exact ⟨(le_div_iff₀ hden2).mpr (by linarith), (div_lt_iff₀ hden2).mpr (by linarith)⟩
   rw [hf_eq2, hsplit1, hfloor2]; ring
 
-/-- Activation criterion for a nontrivial positive fin $\lambda_r^n < 0$ (``,
+/-- Activation criterion for a nontrivial positive fin $\lambda_r^n < 0$ ((9.8),
 `fib.tex:3362--3370`). -/
 theorem dnaLayer_neg_iff {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {R : ℝ} {n : ℕ}
     (hn : 1 ≤ n) (hne : (linearCoronaIter hα hβ R (n - 1)).1.carrier.Nonempty)
@@ -1141,7 +1141,7 @@ theorem dnaLayer_neg_iff {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {R : ℝ} {
         exact_mod_cast Int.le_floor.mp (hf_neg ▸ (by omega : (1 : ℤ) ≤ linearDnaEntry hα hβ R hn r))
       rw [le_div_iff₀ hden_d] at hge1_d; exact hnot_both ⟨hiff_alg.mp hge, by nlinarith [hfib]⟩
 
-/-- Activation criterion for a nontrivial negative fin $\lambda_r^n > 0$ (``,
+/-- Activation criterion for a nontrivial negative fin $\lambda_r^n > 0$ ((9.10),
 `fib.tex:3396--3400`). -/
 theorem dnaLayer_pos_iff {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {R : ℝ} {n : ℕ}
     (hn : 1 ≤ n) (hne : (linearCoronaIter hα hβ R (n - 1)).1.carrier.Nonempty)
@@ -1189,7 +1189,7 @@ theorem dnaLayer_pos_iff {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {R : ℝ} {
           ((Nat.fib (n + 1) : ℝ) * vertexLinearNorm α β d)⌋ := Int.le_floor.mpr (by simpa)
       rw [← hf1, h0] at hge1; omega
 
-/-- Structural consequences of $\lambda_r^n < 0$ in $(f_{c_r}^+)$ (``,
+/-- Structural consequences of $\lambda_r^n < 0$ in $(f_{c_r}^+)$ ((9.9),
 `fib.tex:3371--3395`): $k_0 \ge 1$, $k_1 \ge 3$, $|c_r| < |c_{r+1}|$ (whenever $c_r$ is interior
 or $c^n \ne \emptyset$), and every interior left endpoint $c_r = u \in c^n$ lies in
 $\Phi^{n+1} c_R^{(\alpha, \beta)}$ (`c_r ∈ (c^n)^{\min}`). -/
@@ -1290,7 +1290,7 @@ theorem posFin_nonzero_properties {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {R
         (IdealSet.isCorona_isStarSet (linearCoronaIter hα hβ R n).2)).mpr hu_phi
     exact ⟨hu_succ, IdealSet.mem_minSet.mpr (.inr (.inr ⟨u, hu_phi, (ha_def.symm.trans hau).symm⟩))⟩
 
-/-- Symmetric consequences of $\lambda_r^n > 0$ in $(f_{c_{r+1}}^-)$ (``,
+/-- Symmetric consequences of $\lambda_r^n > 0$ in $(f_{c_{r+1}}^-)$ ((9.10),
 `fib.tex:3396--3403`): $k_0 \ge 1$, $k_1 \ge 3$, $|c_{r+1}| < |c_r|$ (`|c_{i-1}| > |c_i|`), and
 every interior right endpoint $c_{r+1} = w \in c^n$ lies in $\Phi^{n+1} c_R^{(\alpha, \beta)}$
 (`c_{r+1} ∈ (c^n)^{\min}`). -/

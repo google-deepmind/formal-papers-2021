@@ -19,7 +19,7 @@ import PaperLib.Analysis.QCalculus.QGauss
 # The Dual Big $q$-Laguerre Two-Component Birth-and-Death Process
 
 Formalization under standard Lean axioms of Section 5.4 (`dual big q-Laguerre`) of Ryu Sasaki,
-*Exactly solvable discrete time birth and death processes*, `arXiv:2106.03284v2`
+*Exactly solvable discrete time birth and death processes*, `arXiv:2106.03284v1`
 (`main.tex`, lines 1380–1444), on `ℕ` (`ℤ_{≥ 0}`):
 
 1. **Rates, ground states, and intertwining (`0 < q < 1`, `0 < a < q⁻¹`, `b < 0`)**:

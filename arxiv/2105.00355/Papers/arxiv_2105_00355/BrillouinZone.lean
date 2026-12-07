@@ -27,7 +27,7 @@ Fourier and inverse discrete Fourier transforms, discrete convolution, Laplacian
 symbols $d_h(\xi)^2$ and $\mathbf{z}_h(\xi)$ with algebraic factorization $\mathbf{z}_h(\xi)^2 =
 d_h(\xi)^2$, and fractional multiplier operators $(-\Delta_h)^\sigma$ and
 $\exp(-t e^{i\theta}(-\Delta_h)^\alpha)$ from Sections 2.2, 3.2, and 4.1--4.3 of Nelson Faustino,
-*On fractional semidiscrete Dirac operators of Lévy-Leblond type* (`arXiv:2105.00355v1`), under
+*On fractional semidiscrete Dirac operators of Lévy-Leblond type* (`arXiv:2105.00355v2`), under
 standard Lean axioms.
 
 ## Main declarations

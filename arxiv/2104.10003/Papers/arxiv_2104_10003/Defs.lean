@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrew Lauziere, Ryan Christensen, Hari
    Shroff, Radu Balan, "An Exact Hypergraph Matching Algorithm for Nuclear Identification in
-   Embryonic Caenorhabditis elegans", arXiv:2104.10003 (v1), https://arxiv.org/abs/2104.10003,
+   Embryonic Caenorhabditis elegans", arXiv:2104.10003 (v3), https://arxiv.org/abs/2104.10003,
    DOI: https://doi.org/10.1371/journal.pone.0277343. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -24,9 +24,9 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# Hypergraph Matching Domain, Objectives, and Branch Stratification (`arXiv:2104.10003v1`)
+# Hypergraph Matching Domain, Objectives, and Branch Stratification (`arXiv:2104.10003v3`)
 
-This module formalizes the foundational mathematical objects of `arXiv:2104.10003v1` under
+This module formalizes the foundational mathematical objects of `arXiv:2104.10003v3` under
 standard Lean axioms:
 
 1. **Assignment matrix domain**: the binary one-to-one assignment matrix space `IsAssignmentMatrix`
@@ -69,7 +69,7 @@ standard Lean axioms:
 
 ## Source correspondence
 
-Corresponds to `plos_latex_template.tex` (`arXiv:2104.10003v1`):
+Corresponds to `plos_latex_template.tex` (`arXiv:2104.10003v3`):
 * Eq. (1) and Eq. (21) (lines 89–92, 910–912): `IsAssignmentMatrix`, `assignmentMatrixSet`,
   `assignmentMatrixEquiv`.
 * Eq. (2) (lines 96–102): `qapObjective`.

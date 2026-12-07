@@ -1,5 +1,7 @@
 # New Upper Bounds for the Forgotten Index Among Bicyclic Graphs (`arXiv:2102.02415v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Source checked: `main.tex` (`arXiv:2102.02415v1`, dated `2021-02-04`). Because `main.tex` lines 31–34 declare `\newtheorem{corollary}[theorem]{Corollary}` and `\newtheorem{remark}[theorem]{Remark}` sharing the `theorem` counter, Section 2 compiles as **Corollary 1** (lines 176–181), **Remark 2** (lines 183–187), **Theorem 3** (lines 189–193), **Theorem 4** (lines 319–323), and **Theorem 5** (lines 467–471). All Lean declarations below reside in `namespace Papers.arxiv_2102_02415`.

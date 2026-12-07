@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alexander J. Sutherland, "G.N. Chebotarev's
-   "On the Problem of Resolvents"", arXiv:2107.01006 (v1), https://arxiv.org/abs/2107.01006.
+   "On the Problem of Resolvents"", arXiv:2107.01006 (v2), https://arxiv.org/abs/2107.01006.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import TauCeti.FieldTheory.GaloisGroups.Orbits
 # Galois Group of the Generic Equation and Alternating Invariance
 
 This module proves the Galois-theoretic foundation of Chebotarev's 1954 paper "On the Problem of
-Resolvents" (`arXiv:2107.01006v1`) under standard Lean axioms (`propext`, `Classical.choice`,
+Resolvents" (`arXiv:2107.01006v2`) under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`):
 
 1. `genericPoly_hasFullSymmetricGaloisGroup`: the general degree-$n$ monic equation over
@@ -41,7 +41,7 @@ Resolvents" (`arXiv:2107.01006v1`) under standard Lean axioms (`propext`, `Class
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2107.01006v1`), lines 230–276 and 349–383.
+- `main.tex` (`arXiv:2107.01006v2`), lines 230–276 and 349–383.
 -/
 
 public section

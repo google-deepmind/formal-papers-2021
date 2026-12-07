@@ -36,7 +36,7 @@ T-singular values, unitarily invariant T-product tensor norms via symmetric gaug
 * `kyFanGaugeSeminorm`, `tKyFanNorm`, `tOpNorm`, `schattenGaugeSeminorm`, `tSchattenNorm`: Ky Fan
   `k`-norms, tensor operator norm, and Schatten `q`-norms (`1 ≤ q`).
 
-## Source correspondence (`arXiv:2109.10880v1`, §2.2, lines 583–608)
+## Source correspondence (`arXiv:2109.10880v2`, §2.2, lines 583–608)
 * `\label{eq:def gauge func and general unitarily invariant norm}`: `tSingVec`, `tSingMax`,
   `tUINorm`, `tUINorm_tAbs`, `tUINorm_tProd_unitary_left`, `tUINorm_tProd_unitary_right`.
 * `\label{eq: Ky Fan k norm for tensors}`: `kyFanGaugeSeminorm`, `tKyFanNorm`,

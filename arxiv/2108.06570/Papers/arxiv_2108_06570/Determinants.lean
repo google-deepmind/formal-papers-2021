@@ -50,7 +50,7 @@ when $d = 2$), proved under standard Lean axioms.
 ## Source correspondence
 
 All references are to D. S. Passman, *On the Counterexamples to the Unit Conjecture for Group
-Rings*, `arXiv:2108.06570v1` (`main.tex`):
+Rings*, `arXiv:2108.06570v2` (`main.tex`):
 * Lines 102–150: Proposition 1 (`det_matU`, `det_matUInv`), proved via specialization to
   $z = 1$ (`det_evalZOneAlgHom_mapMatrix_matUGen`) and $x = y = -1$
   (`det_evalXYNegOneAlgHom_mapMatrix_matUGen`).
@@ -478,13 +478,13 @@ theorem det_matUInvGen (d n : ℕ) [Fact d.Prime] (t w : ℤ) :
   rw [Matrix.det_mul, det_matUGen, one_mul, Matrix.det_one] at hmul
   exact hmul
 
-/-- **Proposition 1 (Passman, `arXiv:2108.06570v1`)**: for every prime $d$ and all
+/-- **Proposition 1 (Passman, `arXiv:2108.06570v2`)**: for every prime $d$ and all
 $t, w \in \mathbb{Z}$, Murray's matrix $U$ has determinant $1$. -/
 theorem det_matU (d : ℕ) [Fact d.Prime] (t w : ℤ) :
     Matrix.det (matU d t w) = 1 := by
   simpa [matUGen_one] using det_matUGen d 1 t w
 
-/-- **Proposition 1 (Passman, `arXiv:2108.06570v1`)**: for every prime $d$ and all
+/-- **Proposition 1 (Passman, `arXiv:2108.06570v2`)**: for every prime $d$ and all
 $t, w \in \mathbb{Z}$, the inverse matrix $U'$ has determinant $1$. -/
 theorem det_matUInv (d : ℕ) [Fact d.Prime] (t w : ℤ) :
     Matrix.det (matUInv d t w) = 1 := by

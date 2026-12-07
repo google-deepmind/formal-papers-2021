@@ -1,5 +1,7 @@
 # Boolean Functions on $S_n$ Which Are Nearly Linear
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Yuval Filmus, *Boolean Functions on $S_n$ Which Are Nearly Linear*
 (`arXiv:2107.07833`, *Discrete Analysis* 2021:25, DOI `10.19086/da.30186`), characterizing
 nearly linear Boolean functions and nearly Boolean linear functions on the symmetric group $S_n$
@@ -75,7 +77,7 @@ Source: Yuval Filmus, *Boolean Functions on $S_n$ Which Are Nearly Linear*, `arX
 - **Title**: *Boolean functions on $S_n$ which are nearly linear*
 - **Author(s)**: Yuval Filmus
 - **Copyright**: Copyright © 2021 Yuval Filmus (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.07833 (`arXiv:2107.07833`); DOI: https://doi.org/10.19086/da.30186; *Discrete Analysis*, 2021:25 (published 13 December 2021; formalized from the published *Discrete Analysis* 2021:25 camera-ready LaTeX source `filmus2021.tex`).
+- **Source**: https://arxiv.org/abs/2107.07833 (`arXiv:2107.07833v2`); DOI: https://doi.org/10.19086/da.30186; *Discrete Analysis*, 2021:25 (published 13 December 2021; formalized from the published *Discrete Analysis* 2021:25 camera-ready LaTeX source `filmus2021.tex`).
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and accompanying documentation are an AI-generated mathematical formalization adapted from the source paper. No endorsement by or affiliation with the original authors or copyright holders is implied.

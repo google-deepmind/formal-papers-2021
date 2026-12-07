@@ -1,8 +1,10 @@
-# Optimal Bounds on the Speed of Subspace Evolution (`arXiv:2111.05677v1`)
+# Optimal Bounds on the Speed of Subspace Evolution (`arXiv:2111.05677v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-1. **Remark 3.4, Eq. (3.13) (`main.tex`, `arXiv:2111.05677v1`, lines 974–1000)**
+1. **Remark 3.4, Eq. (3.13) (`main.tex`, `arXiv:2111.05677v2`, lines 974–1000)**
    - **Source statement**: With $\mathfrak{Q}, \mathfrak{R}$ closed subspaces of a Hilbert space $\mathfrak{H}$, $\mathfrak{Q} \neq \{0\}$, and orthogonal projections $Q, R$ onto $\mathfrak{Q}, \mathfrak{R}$, Eq. (3.12) defines the relative maximal angle $\varphi(\mathfrak{Q}, \mathfrak{R}) \in [0, \pi / 2]$ by
      $$\sin \varphi(\mathfrak{Q}, \mathfrak{R}) = \sup_{x \in \mathfrak{Q},\, \|x\| = 1} \operatorname{dist}(x, \mathfrak{R}).$$
      The text then writes in Eq. (3.13) that Eq. (3.12) is equivalent to $\sin \varphi(\mathfrak{Q}, \mathfrak{R}) = \|Q^\perp R\|$.
@@ -16,14 +18,14 @@
 - **Title**: *Optimal bounds on the speed of subspace evolution*
 - **Author(s)**: Sergio Albeverio, Alexander K. Motovilov
 - **Copyright**: Copyright © 2021 Sergio Albeverio, Alexander K. Motovilov (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.05677 (`arXiv:2111.05677v1`); DOI: https://doi.org/10.1088/1751-8121/ac6bcf; Journal of Physics A: Mathematical and Theoretical 55:23 (2022), 235203 [17 pages]
+- **Source**: https://arxiv.org/abs/2111.05677 (`arXiv:2111.05677v2`); DOI: https://doi.org/10.1088/1751-8121/ac6bcf; Journal of Physics A: Mathematical and Theoretical 55:23 (2022), 235203 [17 pages]
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview
 
-This directory contains a complete Lean 4 formalization of Sergio Albeverio and Alexander K. Motovilov, *Optimal bounds on the speed of subspace evolution*, `arXiv:2111.05677v1`, proven strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+This directory contains a complete Lean 4 formalization of Sergio Albeverio and Alexander K. Motovilov, *Optimal bounds on the speed of subspace evolution*, `arXiv:2111.05677v2`, proven strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 All mathematical objects are built directly on canonical Hilbert-space, unbounded self-adjoint operator, spectral projection-valued measure, and subspace maximal-angle structures:
 - complex Hilbert spaces `[NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]`,

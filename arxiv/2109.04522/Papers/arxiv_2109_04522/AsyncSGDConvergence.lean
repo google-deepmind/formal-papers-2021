@@ -55,7 +55,7 @@ delay-adaptive convergence rate, and a concrete Rademacher noise witness on
 
 ## Source correspondence
 
-From `PIAG1.tex` (`arXiv:2109.04522v1`, Subsection 4.2
+From `PIAG1.tex` (`arXiv:2109.04522v2`, Subsection 4.2
 `` and Appendix D ``):
 
 * Assumptions 4.10, 4.11, 4.12 (``–``):

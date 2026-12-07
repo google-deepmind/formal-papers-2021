@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -22,8 +22,8 @@ import Mathlib.Tactic
 /-!
 # Equidistribution, Farey Potentials, Franel--Landau Criteria, and Partial Ideals
 
-Formalization of Section 10 (`fib.tex:3568-3724`, ``--`` and the
-old-vertex spacing bounds) of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v1`).
+Formalization of Section 10 (`fib.tex:3568-3724`, (10.1)--(10.12) and the
+old-vertex spacing bounds) of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v2`).
 
 ## Main declarations
 
@@ -44,16 +44,16 @@ old-vertex spacing bounds) of Shai Haran, *Meditations on the Farey Fractal* (`a
 
 ## Source correspondence
 
-- ``--``: `potentialEdge`, `potentialEdge_add_mediant`,
+- Equations (10.1)--(10.5): `potentialEdge`, `potentialEdge_add_mediant`,
   `potentialEdge_lowerVertex_upperVertex`, `potentialH`,
   `potentialH_sub_potentialH_of_isFareyEdge`, `sum_zipWith_potentialEdge_eq_potentialH`,
   `sum_potentialEdge_idealSet`.
-- ``--``: `idealRatio`, `deltaP`, `sq_deltaP_one_le`.
-- ``--``: `posRatBoundedIdeal`, `posRatBoundedIdeal_m_eq_fareyCard`,
+- Equations (10.6)--(10.7): `idealRatio`, `deltaP`, `sq_deltaP_one_le`.
+- Equations (10.8)--(10.9): `posRatBoundedIdeal`, `posRatBoundedIdeal_m_eq_fareyCard`,
   `potentialH_posRatBoundedIdeal_vertex_eq_fareyElem`, `deltaP_posRatBoundedIdeal_eq_fareyElem`,
   `abs_mertensNat_le_two_pi_mul_deltaP_one`, `riemannHypothesis_of_deltaP_one_isBigO`,
   `riemannHypothesis_of_deltaP_two_isBigO`.
-- ``--``: `PartialIdeal`, `PartialIdeal.deltaP`,
+- Equations (10.10)--(10.12): `PartialIdeal`, `PartialIdeal.deltaP`,
   `PartialIdeal.realLength`, `IdealSet.toPartialIdeal`, `IdealSet.deltaP_toPartialIdeal`,
   `IdealSet.shiftToEdge`, `PartialIdeal.exists_idealSet_shiftToEdge`,
   `PartialIdeal.insertMediants`, `PartialIdeal.deltaP_insertMediants_le`, `PartialIdeal.append`,
@@ -65,7 +65,7 @@ old-vertex spacing bounds) of Shai Haran, *Meditations on the Farey Fractal* (`a
 
 ## Formalization Notes
 
-- **Off-by-one shift in the $v = \underline{0}$ spacing example (`arXiv:2105.14537v1`,
+- **Off-by-one shift in the $v = \underline{0}$ spacing example (`arXiv:2105.14537v2`,
   `fib.tex:3720-3722`)**: `fib.tex:3720` writes $c_1 = (R, 1)$ and $c_2 = (R - 1, 1)$ for
   $c_R = \{(x, y) \in \underline{\mathbb{Q}}^+ \mid x + y \le R\}$, but $|(R, 1)|_1 = R + 1 > R$
   (`not_mem_posRatBoundedIdeal_R_one`); the actual vertices are $c_1 = (R - 1, 1)$ with gap $1 / R$
@@ -73,13 +73,14 @@ old-vertex spacing bounds) of Shai Haran, *Meditations on the Farey Fractal* (`a
   (`posRatBoundedIdeal_vertex_two`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_14537
 
 /-! ### Part 1: Edge Potential $h$, Vertex Potential $H$, and Path Integrals -/
 
-/-- Exact edge potential $h(u, w) = 1 / (|u|_1 \cdot |w|_1)$ (``). -/
+/-- Exact edge potential $h(u, w) = 1 / (|u|_1 \cdot |w|_1)$ ((10.1)). -/
+@[expose]
 noncomputable def potentialEdge (u w : FareyVertex) : ℝ := 1 / ((u.l1Norm : ℝ) * (w.l1Norm : ℝ))
 
 lemma potentialEdge_pos (u w : FareyVertex) : 0 < potentialEdge u w := div_pos one_pos
@@ -94,7 +95,7 @@ lemma potentialEdge_mem_Icc (u w : FareyVertex) : potentialEdge u w ∈ Set.Icc 
 @[simp, grind =] lemma potentialEdge_zero_infty :
     potentialEdge FareyVertex.zero FareyVertex.infty = 1 := by simp [potentialEdge]
 
-/-- Exactness of $h$ on any Farey triangle (``). -/
+/-- Exactness of $h$ on any Farey triangle ((10.2)). -/
 theorem potentialEdge_add_mediant {u w : FareyVertex} (h : IsFareyEdge u w) :
     potentialEdge u w =
       potentialEdge u (h.mediant : FareyVertex) + potentialEdge (h.mediant : FareyVertex) w := by
@@ -104,7 +105,7 @@ theorem potentialEdge_add_mediant {u w : FareyVertex} (h : IsFareyEdge u w) :
     simp [FareyVertex.l1Norm_def, IsFareyEdge.mediant_x, IsFareyEdge.mediant_y]; ring
   simp only [potentialEdge, hm]; field_simp; ring
 
-/-- Exactness of $h$ on $\Delta_v$: $h(v_-, v_+) = h(v_-, v) + h(v, v_+)$ (``). -/
+/-- Exactness of $h$ on $\Delta_v$: $h(v_-, v_+) = h(v_-, v) + h(v, v_+)$ ((10.2)). -/
 theorem potentialEdge_lowerVertex_upperVertex (v : PosRatPair) :
     potentialEdge v.lowerVertex v.upperVertex = potentialEdge v.lowerVertex (v : FareyVertex) +
       potentialEdge (v : FareyVertex) v.upperVertex := by
@@ -112,7 +113,7 @@ theorem potentialEdge_lowerVertex_upperVertex (v : PosRatPair) :
     potentialEdge_add_mediant v.isFareyEdge_lower_upper
 
 /-- Rational potential $H_{\mathbb{Q}}(x, y) = y / (x + y) \in \mathbb{Q}$ on $\mathcal{G}_0$. -/
-def FareyVertex.potentialRat (v : FareyVertex) : ℚ := (v.y : ℚ) / ((v.x : ℚ) + (v.y : ℚ))
+@[expose] def FareyVertex.potentialRat (v : FareyVertex) : ℚ := (v.y : ℚ) / ((v.x : ℚ) + (v.y : ℚ))
 @[simp, grind =] lemma FareyVertex.potentialRat_zero : FareyVertex.zero.potentialRat = 0 := by
   simp [potentialRat]
 @[simp, grind =] lemma FareyVertex.potentialRat_infty : FareyVertex.infty.potentialRat = 1 := by
@@ -129,8 +130,8 @@ lemma FareyVertex.strictMono_potentialRat : StrictMono FareyVertex.potentialRat 
   exact div_pos hdet
     (mul_pos (by exact_mod_cast u.one_le_l1Norm) (by exact_mod_cast w.one_le_l1Norm))
 
-/-- Potential function $H(x, y) = y / (x + y) \in [0, 1]$ on $\mathcal{G}_0$ (``). -/
-noncomputable def potentialH (v : FareyVertex) : ℝ := (v.y : ℝ) / ((v.x : ℝ) + (v.y : ℝ))
+/-- Potential function $H(x, y) = y / (x + y) \in [0, 1]$ on $\mathcal{G}_0$ ((10.4)). -/
+@[expose] noncomputable def potentialH (v : FareyVertex) : ℝ := (v.y : ℝ) / ((v.x : ℝ) + (v.y : ℝ))
 @[simp, grind =] lemma coe_potentialRat (v : FareyVertex) :
     (v.potentialRat : ℝ) = potentialH v := by simp [FareyVertex.potentialRat, potentialH]
 @[simp, grind =] lemma potentialH_zero : potentialH FareyVertex.zero = 0 := by simp [potentialH]
@@ -150,12 +151,12 @@ lemma strictMono_potentialH : StrictMono potentialH := fun _ _ h ↦ by
   simpa only [← coe_potentialRat] using Rat.cast_lt.mpr (FareyVertex.strictMono_potentialRat h)
 
 /-- Coboundary identity $H(w) - H(u) = h(u, w)$ for $(u, w) \in \mathcal{G}_1$
-(``). -/
+((10.5)). -/
 theorem potentialH_sub_potentialH_of_isFareyEdge {u w : FareyVertex} (h : IsFareyEdge u w) :
     potentialH w - potentialH u = potentialEdge u w := by
   rw [potentialH_sub_potentialH, (isFareyEdge_def u w).mp h, Int.cast_one, potentialEdge]
 
-/-- Path-integral evaluation along a Farey edge chain (``). -/
+/-- Path-integral evaluation along a Farey edge chain ((10.3)). -/
 theorem sum_zipWith_potentialEdge_eq_sub {l : List FareyVertex} {u v : FareyVertex}
     (hc : l.IsChain IsFareyEdge) (hu : l.head? = some u) (hv : l.getLast? = some v) :
     (l.zipWith potentialEdge l.tail).sum = potentialH v - potentialH u := by
@@ -170,7 +171,7 @@ theorem sum_zipWith_potentialEdge_eq_sub {l : List FareyVertex} {u v : FareyVert
       simp only [List.tail_cons, List.zipWith_cons_cons, List.sum_cons] at hih ⊢
       rw [← potentialH_sub_potentialH_of_isFareyEdge hab, hih]; ring
 
-/-- Path-integral representation $H(v) = \int_{\underline{0}}^v h(dg)$ (``). -/
+/-- Path-integral representation $H(v) = \int_{\underline{0}}^v h(dg)$ ((10.3)). -/
 theorem sum_zipWith_potentialEdge_eq_potentialH {l : List FareyVertex} {v : FareyVertex}
     (hc : l.IsChain IsFareyEdge) (h0 : l.head? = some FareyVertex.zero)
     (hv : l.getLast? = some v) : (l.zipWith potentialEdge l.tail).sum = potentialH v :=
@@ -188,7 +189,7 @@ private lemma sum_zipWith_potentialEdge_eq_fin_sum : ∀ (l : List FareyVertex),
       ((a :: b :: t)[i.1]'(by dsimp; omega)) ((a :: b :: t)[i.1 + 1]'(by dsimp; omega))).symm
 
 /-- Total boundary edge-potential integral $\sum_{i=0}^{m-1} h(c_i, c_{i+1}) = 1$
-(``). -/
+((10.3)). -/
 theorem sum_potentialEdge_idealSet (c : IdealSet) :
     ∑ i : Fin c.m, potentialEdge (c.vertex i.castSucc) (c.vertex i.succ) = 1 := by
   have hsum := (sum_zipWith_potentialEdge_eq_potentialH c.toFareyPath.isChain_edge
@@ -202,7 +203,8 @@ theorem sum_potentialEdge_idealSet (c : IdealSet) :
 
 /-! ### Part 2: Boundary Ratio $R_c$ and $\ell_p$ Discrepancy $\delta_p$ -/
 
-/-- Normalized boundary ratio $R_c(c_j) = j / m \in [0, 1]$ (``). -/
+/-- Normalized boundary ratio $R_c(c_j) = j / m \in [0, 1]$ ((10.6)). -/
+@[expose]
 noncomputable def idealRatio (c : IdealSet) (j : Fin (c.m + 1)) : ℝ := (j.1 : ℝ) / (c.m : ℝ)
 @[simp, grind =] lemma idealRatio_zero (c : IdealSet) : idealRatio c 0 = 0 := by simp [idealRatio]
 @[simp, grind =] lemma idealRatio_last (c : IdealSet) : idealRatio c (Fin.last c.m) = 1 := by
@@ -213,8 +215,8 @@ lemma idealRatio_nonneg (c : IdealSet) (j : Fin (c.m + 1)) : 0 ≤ idealRatio c 
 lemma idealRatio_le_one (c : IdealSet) (j : Fin (c.m + 1)) : idealRatio c j ≤ 1 := by
   rw [idealRatio, div_le_one (by exact_mod_cast c.one_le_m)]; exact_mod_cast Nat.le_of_lt_succ j.2
 
-/-- $\ell_p$ discrepancy $\delta_p(c) = \sum_{j=1}^{m-1} |j / m - H(c_j)|^p$ (``). -/
-noncomputable def deltaP (p : ℝ) (c : IdealSet) : ℝ := ∑ j : Fin (c.m + 1),
+/-- $\ell_p$ discrepancy $\delta_p(c) = \sum_{j=1}^{m-1} |j / m - H(c_j)|^p$ ((10.7)). -/
+@[expose] noncomputable def deltaP (p : ℝ) (c : IdealSet) : ℝ := ∑ j : Fin (c.m + 1),
   if j = 0 ∨ j = Fin.last c.m then 0 else |idealRatio c j - potentialH (c.vertex j)| ^ p
 lemma deltaP_nonneg (p : ℝ) (c : IdealSet) : 0 ≤ deltaP p c :=
   Finset.sum_nonneg fun _ _ ↦ by split_ifs <;> positivity
@@ -262,7 +264,7 @@ theorem sq_deltaP_one_le (c : IdealSet) :
 
 /-- The bounded-norm $\lideal$-set $c_R = \{v \in \underline{\mathbb{Q}}^+ \mid |v|_1 \le R\}$
 (`fib.tex:3646`). -/
-def posRatBoundedIdeal (R : ℕ) : IdealSet where
+@[expose] def posRatBoundedIdeal (R : ℕ) : IdealSet where
   carrier := posRatBoundedFinset R
   closed_tree {u v} hv huv := by
     rw [mem_posRatBoundedFinset] at hv ⊢; rcases (PosRatPair.treeLE_def u v).mp huv with ⟨n, rfl⟩
@@ -381,7 +383,7 @@ lemma potentialRat_vertexList_idxOf {R : ℕ} (hR : 1 ≤ R) {r : ℚ} (hr : r �
 
 /-- Order isomorphism between the full boundary vertices of $c_R$ and `Rat.fareyFinset R`
 for $R \ge 1$. -/
-noncomputable def posRatBoundedIdealVertexOrderIsoFareyFinset {R : ℕ} (hR : 1 ≤ R) :
+@[expose] noncomputable def posRatBoundedIdealVertexOrderIsoFareyFinset {R : ℕ} (hR : 1 ≤ R) :
     {u : FareyVertex // u ∈ (posRatBoundedIdeal R).vertexList} ≃o Rat.fareyFinset R where
   toFun u := ⟨u.1.potentialRat, (potentialRat_mem_fareyFinset_iff hR).mpr u.2⟩
   invFun r := ⟨(posRatBoundedIdeal R).vertexList[(Rat.fareyList R).idxOf r.1]'(
@@ -447,7 +449,7 @@ private lemma mertensNat_eq_sum_vertex_exp {R : ℕ} (hR : 1 ≤ R) :
   congr 1; exact Finset.sum_congr rfl fun v _ ↦ by
     simp [f, potentialH, PosRatPair.toVertex_x, PosRatPair.toVertex_y]
 
-/-- Explicit exponential-sum bound for $M(R)$ in terms of $\delta_1(c_R)$ (``):
+/-- Explicit exponential-sum bound for $M(R)$ in terms of $\delta_1(c_R)$ ((10.9)):
 $|M(R)| \le 2 \pi \, \delta_1(c_R)$ for all $R \ge 2$. -/
 theorem abs_mertensNat_le_two_pi_mul_deltaP_one {R : ℕ} (hR : 2 ≤ R) :
     |(ArithmeticFunction.mertensNat R : ℝ)| ≤ 2 * Real.pi * deltaP 1 (posRatBoundedIdeal R) := by
@@ -474,7 +476,7 @@ theorem abs_mertensNat_le_two_pi_mul_deltaP_one {R : ℕ} (hR : 2 ≤ R) :
       rw [← Finset.mul_sum]; exact mul_le_mul_of_nonneg_left h1 (by positivity)))
   simpa [Complex.norm_intCast] using hnorm
 
-/-- **Landau's criterion (``)**: if $\delta_1(c_R) = O(R^{1/2} \log R)$ as
+/-- **Landau's criterion ((10.9))**: if $\delta_1(c_R) = O(R^{1/2} \log R)$ as
 $R \to \infty$, then the Riemann Hypothesis holds. -/
 theorem riemannHypothesis_of_deltaP_one_isBigO
     (h : (fun R : ℕ ↦ deltaP 1 (posRatBoundedIdeal R)) =O[Filter.atTop]
@@ -485,7 +487,7 @@ theorem riemannHypothesis_of_deltaP_one_isBigO
   rw [Real.norm_eq_abs, Real.norm_of_nonneg (deltaP_nonneg 1 _)]
   exact abs_mertensNat_le_two_pi_mul_deltaP_one hR
 
-/-- **Franel's criterion (``)**: if $\delta_2(c_R) = O(\log R / R)$ as
+/-- **Franel's criterion ((10.8))**: if $\delta_2(c_R) = O(\log R / R)$ as
 $R \to \infty$, then the Riemann Hypothesis holds. -/
 theorem riemannHypothesis_of_deltaP_two_isBigO
     (h : (fun R : ℕ ↦ deltaP 2 (posRatBoundedIdeal R)) =O[Filter.atTop]
@@ -548,18 +550,18 @@ private lemma isChain_fareyEdge_sortedLT :
 
 namespace PartialIdeal
 
-/-- Path degree $M(c) = m \ge 1$ (``). -/
-def m (c : PartialIdeal) : ℕ := c.vertices.length - 1
+/-- Path degree $M(c) = m \ge 1$ ((10.10)). -/
+@[expose] def m (c : PartialIdeal) : ℕ := c.vertices.length - 1
 lemma one_le_m (c : PartialIdeal) : 1 ≤ c.m := by have := c.two_le_length; rw [m]; omega
 lemma length_vertices (c : PartialIdeal) : c.vertices.length = c.m + 1 := by
   have := c.two_le_length; rw [m]; omega
 /-- Indexed vertex $c_i \in \mathcal{G}_0$ for $i \in \mathrm{Fin}(c.m + 1)$. -/
-def vertex (c : PartialIdeal) (i : Fin (c.m + 1)) : FareyVertex :=
+@[expose] def vertex (c : PartialIdeal) (i : Fin (c.m + 1)) : FareyVertex :=
   c.vertices[i.1]'(by rw [length_vertices]; exact i.2)
 /-- Initial point $c_0$. -/
-def initVertex (c : PartialIdeal) : FareyVertex := c.vertex 0
+@[expose] def initVertex (c : PartialIdeal) : FareyVertex := c.vertex 0
 /-- End point $c_m$. -/
-def endVertex (c : PartialIdeal) : FareyVertex := c.vertex (Fin.last c.m)
+@[expose] def endVertex (c : PartialIdeal) : FareyVertex := c.vertex (Fin.last c.m)
 
 lemma strictMono_vertex (c : PartialIdeal) : StrictMono c.vertex := fun _ _ hij ↦
   (isChain_fareyEdge_sortedLT c.isChain_edge).pairwise.rel_get_of_lt hij
@@ -569,8 +571,8 @@ lemma isFareyEdge_vertex (c : PartialIdeal) (i : Fin c.m) :
     IsFareyEdge (c.vertex i.castSucc) (c.vertex i.succ) :=
   (List.isChain_iff_getElem.mp c.isChain_edge) i.1 (by rw [length_vertices]; omega)
 
-/-- Real length $h(c) = H(c_m) - H(c_0) \in (0, 1]$ (``). -/
-noncomputable def realLength (c : PartialIdeal) : ℝ :=
+/-- Real length $h(c) = H(c_m) - H(c_0) \in (0, 1]$ ((10.10)). -/
+@[expose] noncomputable def realLength (c : PartialIdeal) : ℝ :=
   potentialH c.endVertex - potentialH c.initVertex
 lemma realLength_pos (c : PartialIdeal) : 0 < c.realLength :=
   sub_pos.mpr (strictMono_potentialH c.initVertex_lt_endVertex)
@@ -584,7 +586,7 @@ theorem realLength_of_isFareyEdge {c : PartialIdeal} (h : IsFareyEdge c.initVert
   potentialH_sub_potentialH_of_isFareyEdge h
 
 /-- Linear interpolation $H(c_0) + \frac{i}{m} h(c)$ along a partial $\lideal$-set. -/
-noncomputable def linearApprox (c : PartialIdeal) (i : Fin (c.m + 1)) : ℝ :=
+@[expose] noncomputable def linearApprox (c : PartialIdeal) (i : Fin (c.m + 1)) : ℝ :=
   potentialH c.initVertex + (i.1 : ℝ) / (c.m : ℝ) * c.realLength
 @[simp, grind =] lemma linearApprox_zero (c : PartialIdeal) :
     c.linearApprox 0 = potentialH c.initVertex := by simp [linearApprox]
@@ -593,8 +595,8 @@ noncomputable def linearApprox (c : PartialIdeal) (i : Fin (c.m + 1)) : ℝ :=
   have hm : (c.m : ℝ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt c.one_le_m
   simp [linearApprox, realLength, div_self hm]
 
-/-- Partial $\ell_p$ discrepancy $\delta_p(c)$ (``). -/
-noncomputable def deltaP (p : ℝ) (c : PartialIdeal) : ℝ := ∑ i : Fin (c.m + 1),
+/-- Partial $\ell_p$ discrepancy $\delta_p(c)$ ((10.10)). -/
+@[expose] noncomputable def deltaP (p : ℝ) (c : PartialIdeal) : ℝ := ∑ i : Fin (c.m + 1),
   if i = 0 ∨ i = Fin.last c.m then 0 else |c.linearApprox i - potentialH (c.vertex i)| ^ p
 lemma deltaP_nonneg (p : ℝ) (c : PartialIdeal) : 0 ≤ c.deltaP p :=
   Finset.sum_nonneg fun _ _ ↦ by split_ifs <;> positivity
@@ -609,7 +611,7 @@ lemma deltaP_one (c : PartialIdeal) :
   simpa [Real.rpow_one] using c.deltaP_eq_sum_univ zero_lt_one
 
 /-- Right action of $g \in \mathrm{SL}_2(\mathbb{N})$ on a `PartialIdeal` (`fib.tex:3684-3686`). -/
-def act (c : PartialIdeal) (g : SL2Nat) : PartialIdeal where
+@[expose] def act (c : PartialIdeal) (g : SL2Nat) : PartialIdeal where
   vertices := c.vertices.map (fun v ↦ v.act g)
   two_le_length := by simpa using c.two_le_length
   isChain_edge := List.isChain_iff_getElem.mpr fun i hi ↦ by
@@ -629,7 +631,7 @@ lemma vertex_act (c : PartialIdeal) (g : SL2Nat) (i : Fin ((c.act g).m + 1)) :
 end PartialIdeal
 
 /-- Embed an `IdealSet` as a `PartialIdeal` from $\underline{0}$ to $\underline{\infty}$. -/
-def IdealSet.toPartialIdeal (c : IdealSet) : PartialIdeal where
+@[expose] def IdealSet.toPartialIdeal (c : IdealSet) : PartialIdeal where
   vertices := c.vertexList
   two_le_length := by rw [c.length_vertexList]; have := c.one_le_m; omega
   isChain_edge := c.isChain_isFareyEdge_vertexList
@@ -647,7 +649,7 @@ def IdealSet.toPartialIdeal (c : IdealSet) : PartialIdeal where
 @[simp, grind =] lemma IdealSet.realLength_toPartialIdeal (c : IdealSet) :
     c.toPartialIdeal.realLength = 1 := by simp [PartialIdeal.realLength]
 
-/-- Agreement between partial discrepancy `` and `` when
+/-- Agreement between partial discrepancy (10.10) and (10.7) when
 $c_0 = \underline{0}$ and $c_m = \underline{\infty}$ (`fib.tex:3675-3676`). -/
 theorem IdealSet.deltaP_toPartialIdeal (p : ℝ) (c : IdealSet) :
     c.toPartialIdeal.deltaP p = deltaP p c := by
@@ -666,6 +668,7 @@ theorem IdealSet.deltaP_toPartialIdeal (p : ℝ) (c : IdealSet) :
 
 /-- Shift an `IdealSet` along an oriented Farey edge $(u, w) \in \mathcal{G}_1$
 (`fib.tex:3684-3686`). -/
+@[expose]
 def IdealSet.shiftToEdge (c : IdealSet) {u w : FareyVertex} (h : IsFareyEdge u w) : PartialIdeal :=
   c.toPartialIdeal.act (sl2NatEquivFareyEdge.symm ⟨(u, w), h⟩)
 
@@ -752,6 +755,7 @@ theorem PartialIdeal.exists_idealSet_shiftToEdge {c : PartialIdeal}
     pullbackEdgeVertex_act h (hbounds v hv).1 (hbounds v hv).2).trans (List.map_id _)
 
 /-- Insert the mediant $a + b$ between every adjacent pair $(a, b)$ of a Farey edge chain. -/
+@[expose]
 def insertMediantsVertices : ∀ (l : List FareyVertex), l.IsChain IsFareyEdge → List FareyVertex
   | [], _ => []
   | [a], _ => [a]
@@ -807,7 +811,7 @@ namespace PartialIdeal
 
 /-- Mediant-subdivided partial $\lideal$-set $\tilde{c} = c \cup \{c_{i-1} + c_i\}_{i=1}^m$
 (`fib.tex:3688-3690`). -/
-def insertMediants (c : PartialIdeal) : PartialIdeal where
+@[expose] def insertMediants (c : PartialIdeal) : PartialIdeal where
   vertices := insertMediantsVertices c.vertices c.isChain_edge
   two_le_length := by
     rw [length_insertMediantsVertices _ _ (by have := c.two_le_length; omega)]
@@ -854,7 +858,7 @@ private lemma sum_fin_two_mul_add_one (n : ℕ) (f : Fin (2 * n + 1) → ℝ) :
       right_inv := fun j ↦ by dsimp; split_ifs with h <;> exact Fin.ext (by dsimp; omega) }
   simpa [e, Fintype.sum_sum_type] using (Equiv.sum_comp e f).symm
 
-/-- Mediant-subdivision discrepancy bound (``):
+/-- Mediant-subdivision discrepancy bound ((10.11)):
 $\delta_1(\tilde{c}) \le 2 \, \delta_1(c) + \frac{1}{2} h(c)$. -/
 theorem deltaP_insertMediants_le (c : PartialIdeal) :
     c.insertMediants.deltaP 1 ≤ 2 * c.deltaP 1 + (1 / 2 : ℝ) * c.realLength := by
@@ -931,7 +935,7 @@ lemma isChain_append_tail (c₁ c₂ : PartialIdeal) (h : c₁.endVertex = c₂.
 
 /-- Binary concatenation of two composable partial $\lideal$-sets with $c_1.\text{endVertex} =
 c_2.\text{initVertex}$ (`fib.tex:3700-3701`). -/
-def append (c₁ c₂ : PartialIdeal) (h : c₁.endVertex = c₂.initVertex) : PartialIdeal where
+@[expose] def append (c₁ c₂ : PartialIdeal) (h : c₁.endVertex = c₂.initVertex) : PartialIdeal where
   vertices := c₁.vertices ++ c₂.vertices.tail
   two_le_length := by
     have := c₁.two_le_length; have := c₂.two_le_length
@@ -982,7 +986,7 @@ private lemma abs_sum_abs_sub_le {ι : Type*} (s : Finset ι) (a b v : ι → �
   rw [← Finset.sum_sub_distrib]; exact (Finset.abs_sum_le_sum_abs _ _).trans
     (Finset.sum_le_sum fun i _ ↦ (abs_abs_sub_abs_le_abs_sub _ _).trans_eq (congrArg abs (by ring)))
 
-/-- Binary concatenation estimate (`` for two intervals):
+/-- Binary concatenation estimate ((10.12) for two intervals):
 $|\delta_1(c_1 \amalg c_2) - (\delta_1(c_1) + \delta_1(c_2))| \le
 \frac{1}{2} |h(c_1) M(c_2) - h(c_2) M(c_1)|$. -/
 theorem abs_deltaP_append_sub_le (c₁ c₂ : PartialIdeal) (h : c₁.endVertex = c₂.initVertex) :
@@ -1103,7 +1107,7 @@ lemma realLength_concat {k : ℕ} (cs : Fin (k + 1) → PartialIdeal)
     (concat cs hcomp).realLength = ∑ j : Fin (k + 1), (cs j).realLength :=
   (concatAux cs hcomp).2.2.2.2
 
-/-- Concatenation discrepancy estimate (``): for $c = \coprod_j c_j$ with
+/-- Concatenation discrepancy estimate ((10.12)): for $c = \coprod_j c_j$ with
 composable endpoints, $\left|\delta_1(c) - \sum_j \delta_1(c_j)\right| \le
 \frac{1}{2} \sum_{j_1 < j_2} |h(c_{j_1}) M(c_{j_2}) - h(c_{j_2}) M(c_{j_1})|$. -/
 theorem abs_deltaP_concat_sub_sum_le {k : ℕ} (cs : Fin (k + 1) → PartialIdeal)

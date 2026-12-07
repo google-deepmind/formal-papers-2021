@@ -17,7 +17,7 @@ public import Papers.arxiv_2107_07935.Means
 
 Formal counterexamples, domain-sharpness witnesses, and machine-checked counterexamples for
 unstated side conditions in Frank Hansen, *"A note on the parallel sum"* (`arXiv:2107.07935`,
-revised November 16, 2021 / `arXiv:2107.07935v2`):
+revised November 16, 2021 / `arXiv:2107.07935v3`):
 
 1. **Failure of the `p = 1 / 4` harmonic-mean power conjecture**
    (`main.tex`, Eq. (6), `\label{conjecture}` at lines 365–368):

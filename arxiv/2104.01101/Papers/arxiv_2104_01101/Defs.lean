@@ -23,7 +23,7 @@ public import TauCeti.Analysis.Matrix.Frobenius
 
 This module formalizes the core matrix-tensor operators, deterministic and randomized alternating
 least-squares algorithms, and structural identities of Linjian Ma and Edgar Solomonik, *Fast and
-Accurate Randomized Algorithms for Low-rank Tensor Decompositions* (`arXiv:2104.01101v1`), under
+Accurate Randomized Algorithms for Low-rank Tensor Decompositions* (`arXiv:2104.01101v2`), under
 standard Lean axioms:
 1. **Kronecker chain matrices (`kronChainMatrix`)**: mixed-radix bridge, transpose, product,
    column-orthonormality, Frobenius norm, and Khatri-Rao multiplication laws.

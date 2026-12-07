@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2112.10204"
     source_category: "arxiv"
     arxiv: "2112.10204"
+    arxiv_version: "v1"
     submitted_date: "2021-12-19"
     doi: "10.5937/MatMor2301037A"
     venue: "Mathematica Moravica, vol. 27, no. 1, pp. 37-52, Jan. 2023"
@@ -45,9 +46,9 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 

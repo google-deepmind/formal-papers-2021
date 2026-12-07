@@ -67,17 +67,17 @@ $L_r^\Omega(K)$, Bessel-potential spaces $H^s_2(K)$, and the dilation operator $
     `DistributionSpace`, `fourierDist`, `invFourierDist`.
   - `Section 2.3` (lines 380--401): `japaneseBracket`, `pTypeDeriv`, `HasPTypeDeriv`,
     `pTypeIntegral`, `HasPTypeIntegral`.
-  - `Section 2.4` (`\label{def2}`, lines 404--541): `canonicalDyadic`,
+  - `Section 2.4` (`Definition 2.8`, lines 404--541): `canonicalDyadic`,
     `IsAdmissibleDyadic`, `lpProjTest`, `lpProjDist`, `lpProjFn`, `besovENorm`, `MemBesov`,
     `besovNorm`, `BandLimitedTest`, `BandLimitedLr`, `sobolevH2ENorm`, `sobolevH2Norm`.
-  - `Section 1` / `Section 3` (`\label{eq1}`, line 263): `dilateFn`, `dilateTest`, `dilateDist`.
+  - `Section 1` / `Section 3` (`Eq. (1.5)`, line 263): `dilateFn`, `dilateTest`, `dilateDist`.
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Measure Set Topology ValuativeRel
 open scoped ENNReal NNReal Pointwise
@@ -93,7 +93,7 @@ variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 /-- The cardinality $q = \#(\mathcal{O}_K / \mathfrak{m}_K)$ of the residue field of $K$,
 viewed as a real number. -/
-noncomputable def residueCard : ℝ := (Nat.card 𝓀[K] : ℝ)
+@[expose] noncomputable def residueCard : ℝ := (Nat.card 𝓀[K] : ℝ)
 
 theorem residueCard_def : residueCard K = (Nat.card 𝓀[K] : ℝ) := rfl
 
@@ -112,7 +112,7 @@ theorem one_lt_residueCard : 1 < residueCard K :=
 
 /-- The real-valued normalized nonarchimedean absolute value $|\cdot|_K$ on $K$, normalized so
 that $|\mathfrak{p}|_K = q^{-1}$ for any uniformizer $\mathfrak{p}$ of $\mathcal{O}_K$. -/
-noncomputable def localAbs (x : K) : ℝ := (TauCeti.normalizedAbsoluteValue K x : ℝ)
+@[expose] noncomputable def localAbs (x : K) : ℝ := (TauCeti.normalizedAbsoluteValue K x : ℝ)
 
 theorem localAbs_def (x : K) : localAbs K x = (TauCeti.normalizedAbsoluteValue K x : ℝ) := rfl
 
@@ -153,7 +153,7 @@ theorem localAbs_add_le_max (x y : K) :
   exact_mod_cast TauCeti.isNonarchimedean_normalizedAbsoluteValue (K := K) x y
 
 /-- The Japanese bracket $\langle \xi \rangle = \max(1, |\xi|_K)$ on $K$. -/
-noncomputable def japaneseBracket (x : K) : ℝ := max 1 (localAbs K x)
+@[expose] noncomputable def japaneseBracket (x : K) : ℝ := max 1 (localAbs K x)
 
 theorem japaneseBracket_def (x : K) : japaneseBracket K x = max 1 (localAbs K x) := rfl
 
@@ -218,7 +218,7 @@ abbrev DistributionSpace (K : Type*) [TopologicalSpace K] := TauCeti.localSchwar
 section TestOperations
 
 /-- Translation of a test function: $(\tau_h \phi)(x) = \phi(x - h)$. -/
-def translateTest {K : Type*} [AddGroup K] [TopologicalSpace K] [IsTopologicalAddGroup K]
+@[expose] def translateTest {K : Type*} [AddGroup K] [TopologicalSpace K] [IsTopologicalAddGroup K]
     (h : K) (φ : TestSpace K) : TestSpace K where
   val := fun x ↦ φ.1 (x - h)
   property := by
@@ -234,7 +234,7 @@ theorem translateTest_apply {K : Type*} [AddGroup K] [TopologicalSpace K] [IsTop
 
 /-- Dilation of a test function by $\mathfrak{p}^k$ ($k \in \mathbb{Z}$):
 $(D_{\mathfrak{p}^k} \phi)(x) = \phi(\mathfrak{p}^k x)$. -/
-def dilateTest {K : Type*} [DivisionRing K] [TopologicalSpace K] [IsTopologicalRing K]
+@[expose] def dilateTest {K : Type*} [DivisionRing K] [TopologicalSpace K] [IsTopologicalRing K]
     (ϖ : Kˣ) (k : ℤ) (φ : TestSpace K) : TestSpace K where
   val := fun x ↦ φ.1 (((ϖ ^ k : Kˣ) : K) * x)
   property := by
@@ -249,7 +249,7 @@ theorem dilateTest_apply {K : Type*} [DivisionRing K] [TopologicalSpace K] [IsTo
     (dilateTest ϖ k φ).1 x = φ.1 (((ϖ ^ k : Kˣ) : K) * x) := rfl
 
 /-- Pointwise product of a locally constant function $\psi$ with a test function $\phi \in S(K)$. -/
-def mulLocallyConstantTest {K : Type*} [TopologicalSpace K] {ψ : K → ℂ}
+@[expose] def mulLocallyConstantTest {K : Type*} [TopologicalSpace K] {ψ : K → ℂ}
     (hψ : IsLocallyConstant ψ) (φ : TestSpace K) : TestSpace K where
   val := fun x ↦ ψ x * φ.1 x
   property := by
@@ -262,7 +262,7 @@ theorem mulLocallyConstantTest_apply {K : Type*} [TopologicalSpace K] {ψ : K �
     (mulLocallyConstantTest hψ φ).1 x = ψ x * φ.1 x := rfl
 
 /-- Multiplication of a distribution $u \in S'(K)$ by a locally constant function $\psi$. -/
-def mulDist {K : Type*} [TopologicalSpace K] {ψ : K → ℂ} (hψ : IsLocallyConstant ψ)
+@[expose] def mulDist {K : Type*} [TopologicalSpace K] {ψ : K → ℂ} (hψ : IsLocallyConstant ψ)
     (u : DistributionSpace K) : DistributionSpace K where
   toFun := fun φ ↦ u (mulLocallyConstantTest hψ φ)
   map_add' := fun φ₁ φ₂ ↦ by
@@ -282,7 +282,7 @@ theorem mulDist_apply {K : Type*} [TopologicalSpace K] {ψ : K → ℂ} (hψ : I
 
 /-- Translation of a distribution $u \in S'(K)$ by $h \in K$:
 $\langle \tau_h u, \phi \rangle = \langle u, \tau_{-h} \phi \rangle$. -/
-def translateDist {K : Type*} [AddGroup K] [TopologicalSpace K] [IsTopologicalAddGroup K]
+@[expose] def translateDist {K : Type*} [AddGroup K] [TopologicalSpace K] [IsTopologicalAddGroup K]
     (h : K) (u : DistributionSpace K) : DistributionSpace K where
   toFun := fun φ ↦ u (translateTest (-h) φ)
   map_add' := fun φ₁ φ₂ ↦ by
@@ -300,7 +300,7 @@ theorem translateDist_apply {K : Type*} [AddGroup K] [TopologicalSpace K] [IsTop
     translateDist h u φ = u (translateTest (-h) φ) := rfl
 
 /-- Pointwise dilation operator $(T_k f)(x) = f(\mathfrak{p}^{-k} x)$. -/
-def dilateFn {K : Type*} [DivisionRing K] (ϖ : Kˣ) (k : ℤ) (f : K → ℂ) (x : K) : ℂ :=
+@[expose] def dilateFn {K : Type*} [DivisionRing K] (ϖ : Kˣ) (k : ℤ) (f : K → ℂ) (x : K) : ℂ :=
   f (((ϖ ^ (-k : ℤ) : Kˣ) : K) * x)
 
 @[simp]
@@ -309,7 +309,7 @@ theorem dilateFn_apply {K : Type*} [DivisionRing K] (ϖ : Kˣ) (k : ℤ) (f : K 
 
 /-- A distribution $u \in S'(K)$ is supported inside a set $\Omega \subseteq K$ if it vanishes
 on all test functions whose topological support is disjoint from $\Omega$. -/
-def HasDistSupportIn {K : Type*} [TopologicalSpace K] (u : DistributionSpace K)
+@[expose] def HasDistSupportIn {K : Type*} [TopologicalSpace K] (u : DistributionSpace K)
     (Ω : Set K) : Prop :=
   ∀ φ : TestSpace K, Disjoint (tsupport φ.1) Ω → u φ = 0
 
@@ -326,7 +326,7 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 /-- The Fourier transform $(\mathcal{F}\phi)(\xi) = \int_K \phi(x) \overline{\chi(\xi x)}\,dx$
 on $K$ relative to the normalized additive Haar measure and fundamental character $\chi$. -/
-noncomputable def fourierTest (fc : FundamentalChar K) (φ : K → ℂ) (ξ : K) : ℂ :=
+@[expose] noncomputable def fourierTest (fc : FundamentalChar K) (φ : K → ℂ) (ξ : K) : ℂ :=
   ∫ x, φ x * star (fc.χ (ξ * x)) ∂(TauCeti.localAddHaar K)
 
 theorem fourierTest_def (fc : FundamentalChar K) (φ : K → ℂ) (ξ : K) :
@@ -334,7 +334,7 @@ theorem fourierTest_def (fc : FundamentalChar K) (φ : K → ℂ) (ξ : K) :
 
 /-- The inverse Fourier transform
 $(\mathcal{F}^{-1}\phi)(x) = \int_K \phi(\xi) \chi(x \xi)\,d\xi$ on $K$. -/
-noncomputable def invFourierTest (fc : FundamentalChar K) (φ : K → ℂ) (x : K) : ℂ :=
+@[expose] noncomputable def invFourierTest (fc : FundamentalChar K) (φ : K → ℂ) (x : K) : ℂ :=
   ∫ ξ, φ ξ * fc.χ (x * ξ) ∂(TauCeti.localAddHaar K)
 
 theorem invFourierTest_def (fc : FundamentalChar K) (φ : K → ℂ) (x : K) :
@@ -449,7 +449,8 @@ theorem fourierTest_mem (fc : FundamentalChar K) {φ : K → ℂ}
   exact fourierTest_eq_localFourierTransform fc φ ξ
 
 /-- Bundled Fourier transform $\mathcal{F} : S(K) \to S(K)$. -/
-noncomputable def fourierTestElem (fc : FundamentalChar K) (φ : TestSpace K) : TestSpace K :=
+@[expose] noncomputable def fourierTestElem (fc : FundamentalChar K) (φ : TestSpace K) :
+    TestSpace K :=
   ⟨fourierTest fc φ.1, fourierTest_mem fc φ.2⟩
 
 @[simp]
@@ -457,7 +458,8 @@ theorem coe_fourierTestElem (fc : FundamentalChar K) (φ : TestSpace K) :
     (fourierTestElem fc φ : K → ℂ) = fourierTest fc φ.1 := rfl
 
 /-- Bundled inverse Fourier transform $\mathcal{F}^{-1} : S(K) \to S(K)$. -/
-noncomputable def invFourierTestElem (fc : FundamentalChar K) (φ : TestSpace K) : TestSpace K :=
+@[expose] noncomputable def invFourierTestElem (fc : FundamentalChar K) (φ : TestSpace K) :
+    TestSpace K :=
   ⟨invFourierTest fc φ.1, invFourierTest_mem fc φ.2⟩
 
 @[simp]
@@ -466,7 +468,7 @@ theorem coe_invFourierTestElem (fc : FundamentalChar K) (φ : TestSpace K) :
 
 /-- Embedding of a locally integrable function $f : K \to \mathbb{C}$ into $S'(K)$ via
 $\langle \Lambda_f, \phi \rangle = \int_K f(x)\,\phi(x)\,dx$. -/
-noncomputable def ofLocallyIntegrable (f : K → ℂ)
+@[expose] noncomputable def ofLocallyIntegrable (f : K → ℂ)
     (hf : LocallyIntegrable f (TauCeti.localAddHaar K)) : DistributionSpace K where
   toFun := fun φ ↦ ∫ x, f x * φ.1 x ∂(TauCeti.localAddHaar K)
   map_add' := fun φ ψ ↦ by
@@ -493,7 +495,7 @@ theorem ofLocallyIntegrable_apply (f : K → ℂ)
 
 /-- Distributional Fourier transform $\langle \widehat{u}, \phi \rangle =
 \langle u, \widehat{\phi} \rangle$. -/
-noncomputable def fourierDist (fc : FundamentalChar K) (u : DistributionSpace K) :
+@[expose] noncomputable def fourierDist (fc : FundamentalChar K) (u : DistributionSpace K) :
     DistributionSpace K where
   toFun := fun φ ↦ u (fourierTestElem fc φ)
   map_add' := fun φ₁ φ₂ ↦ by
@@ -524,7 +526,7 @@ theorem fourierDist_apply (fc : FundamentalChar K) (u : DistributionSpace K) (φ
 
 /-- Distributional inverse Fourier transform $\langle \widecheck{u}, \psi \rangle =
 \langle u, \widecheck{\psi} \rangle$. -/
-noncomputable def invFourierDist (fc : FundamentalChar K) (u : DistributionSpace K) :
+@[expose] noncomputable def invFourierDist (fc : FundamentalChar K) (u : DistributionSpace K) :
     DistributionSpace K where
   toFun := fun ψ ↦ u (invFourierTestElem fc ψ)
   map_add' := fun ψ₁ ψ₂ ↦ by
@@ -555,7 +557,7 @@ theorem invFourierDist_apply (fc : FundamentalChar K) (u : DistributionSpace K) 
 
 /-- Dilation of a distribution $u \in S'(K)$ by $\mathfrak{p}^{-k}$ ($k \in \mathbb{Z}$):
 $\langle T_k u, \phi \rangle = q^{-k} \langle u, D_{\mathfrak{p}^k} \phi \rangle$. -/
-noncomputable def dilateDist (ϖ : Kˣ) (k : ℤ) (u : DistributionSpace K) :
+@[expose] noncomputable def dilateDist (ϖ : Kˣ) (k : ℤ) (u : DistributionSpace K) :
     DistributionSpace K where
   toFun := fun φ ↦ ((residueCard K ^ (-k : ℤ) : ℝ) : ℂ) * u (dilateTest ϖ k φ)
   map_add' := fun φ₁ φ₂ ↦ by
@@ -582,16 +584,16 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [MeasurableSpace K] [BorelSpace K]
 
 /-- Pointwise existence of the $\alpha$-order $p$-type derivative $f^{\langle \alpha \rangle}(x)$
-(`Definition 2.1`). -/
-def HasPTypeDeriv (fc : FundamentalChar K) (α : ℝ) (f : K → ℂ) (x : K) : Prop :=
+(`Definition 2.4`). -/
+@[expose] def HasPTypeDeriv (fc : FundamentalChar K) (α : ℝ) (f : K → ℂ) (x : K) : Prop :=
   (∀ ξ : K, Integrable (fun t ↦ ((japaneseBracket K ξ ^ α : ℝ) : ℂ) * f t *
     star (fc.χ (ξ * (t - x)))) (TauCeti.localAddHaar K)) ∧
   Integrable (fun ξ ↦ ∫ t, ((japaneseBracket K ξ ^ α : ℝ) : ℂ) * f t *
     star (fc.χ (ξ * (t - x))) ∂(TauCeti.localAddHaar K)) (TauCeti.localAddHaar K)
 
 /-- The pointwise $\alpha$-order $p$-type derivative
-$f^{\langle \alpha \rangle}(x) = T_{\langle \cdot \rangle^\alpha} f(x)$ (`Definition 2.1`). -/
-noncomputable def pTypeDeriv (fc : FundamentalChar K) (α : ℝ) (f : K → ℂ) (x : K) : ℂ :=
+$f^{\langle \alpha \rangle}(x) = T_{\langle \cdot \rangle^\alpha} f(x)$ (`Definition 2.4`). -/
+@[expose] noncomputable def pTypeDeriv (fc : FundamentalChar K) (α : ℝ) (f : K → ℂ) (x : K) : ℂ :=
   ∫ ξ, (∫ t, ((japaneseBracket K ξ ^ α : ℝ) : ℂ) * f t *
     star (fc.χ (ξ * (t - x))) ∂(TauCeti.localAddHaar K)) ∂(TauCeti.localAddHaar K)
 
@@ -600,13 +602,14 @@ theorem pTypeDeriv_def (fc : FundamentalChar K) (α : ℝ) (f : K → ℂ) (x : 
       star (fc.χ (ξ * (t - x))) ∂(TauCeti.localAddHaar K)) ∂(TauCeti.localAddHaar K) := rfl
 
 /-- Pointwise existence of the $\alpha$-order $p$-type integral $f_{\langle \alpha \rangle}(x)$
-(`Definition 2.2`). -/
-def HasPTypeIntegral (fc : FundamentalChar K) (α : ℝ) (f : K → ℂ) (x : K) : Prop :=
+(`Definition 2.5`). -/
+@[expose] def HasPTypeIntegral (fc : FundamentalChar K) (α : ℝ) (f : K → ℂ) (x : K) : Prop :=
   HasPTypeDeriv fc (-α) f x
 
 /-- The pointwise $\alpha$-order $p$-type integral
-$f_{\langle \alpha \rangle}(x) = T_{\langle \cdot \rangle^{-\alpha}} f(x)$ (`Definition 2.2`). -/
-noncomputable def pTypeIntegral (fc : FundamentalChar K) (α : ℝ) (f : K → ℂ) (x : K) : ℂ :=
+$f_{\langle \alpha \rangle}(x) = T_{\langle \cdot \rangle^{-\alpha}} f(x)$ (`Definition 2.5`). -/
+@[expose] noncomputable def pTypeIntegral (fc : FundamentalChar K) (α : ℝ) (f : K → ℂ) (x : K) :
+    ℂ :=
   pTypeDeriv fc (-α) f x
 
 theorem pTypeIntegral_def (fc : FundamentalChar K) (α : ℝ) (f : K → ℂ) (x : K) :
@@ -624,7 +627,7 @@ variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
 /-- The canonical non-homogeneous dyadic partition of unity on $\Gamma \cong K$:
 $\phi_0 = \mathbf{1}_{\mathfrak{P}^0}$ and $\phi_j = \mathbf{1}_{\mathfrak{P}^{-j} \setminus
 \mathfrak{P}^{-(j-1)}}$ for $j \ge 1$ (`Section 2.4`). -/
-noncomputable def canonicalDyadic (j : ℕ) : K → ℂ :=
+@[expose] noncomputable def canonicalDyadic (j : ℕ) : K → ℂ :=
   match j with
   | 0 => (TauCeti.valuationBall K 0).indicator 1
   | n + 1 => (TauCeti.valuationSphere K (-((n + 1 : ℕ) : ℤ))).indicator 1
@@ -654,7 +657,7 @@ theorem canonicalDyadic_mem_testSpace (j : ℕ) :
       exact (isOpen_valuationBall _).sdiff (isCompact_valuationBall _).isClosed
 
 /-- Bundled element of `TestSpace K` corresponding to `canonicalDyadic K j`. -/
-noncomputable def canonicalDyadicElem (j : ℕ) : TestSpace K :=
+@[expose] noncomputable def canonicalDyadicElem (j : ℕ) : TestSpace K :=
   ⟨canonicalDyadic K j, canonicalDyadic_mem_testSpace K j⟩
 
 @[simp]
@@ -665,8 +668,8 @@ section BesovAndMultipliers
 
 variable {K} [MeasurableSpace K] [BorelSpace K]
 
-/-- Admissible dyadic partition of unity family $A(\Gamma)$ (`Definition 2.4`). -/
-def IsAdmissibleDyadic (fc : FundamentalChar K) (φ : ℕ → TestSpace K) : Prop :=
+/-- Admissible dyadic partition of unity family $A(\Gamma)$ (`Definition 2.8`). -/
+@[expose] def IsAdmissibleDyadic (fc : FundamentalChar K) (φ : ℕ → TestSpace K) : Prop :=
   (tsupport (φ 0).1 ⊆ {ξ : K | localAbs K ξ < residueCard K}) ∧
   (∀ j : ℕ, 1 ≤ j → tsupport (φ j).1 ⊆
     {ξ : K | residueCard K ^ ((j : ℤ) - 1) < localAbs K ξ ∧
@@ -678,16 +681,17 @@ def IsAdmissibleDyadic (fc : FundamentalChar K) (φ : ℕ → TestSpace K) : Pro
       c * residueCard K ^ (-(j : ℝ) + (j : ℝ) * s))
 
 /-- The Littlewood--Paley operator $\Delta_j : S(K) \to S(K)$ on test functions
-(`Definition 2.5`). -/
-noncomputable def lpProjTest (fc : FundamentalChar K) (j : ℕ) (φ : TestSpace K) : TestSpace K :=
+(`Definition 2.9`). -/
+@[expose] noncomputable def lpProjTest (fc : FundamentalChar K) (j : ℕ) (φ : TestSpace K) :
+    TestSpace K :=
   invFourierTestElem fc
     (mulLocallyConstantTest
       (TauCeti.mem_localSchwartz_iff.mp (canonicalDyadic_mem_testSpace K j)).1
       (fourierTestElem fc φ))
 
 /-- The Littlewood--Paley operator $\Delta_j : S'(K) \to S'(K)$ on distributions
-(`Definition 2.5`). -/
-noncomputable def lpProjDist (fc : FundamentalChar K) (j : ℕ) (u : DistributionSpace K) :
+(`Definition 2.9`). -/
+@[expose] noncomputable def lpProjDist (fc : FundamentalChar K) (j : ℕ) (u : DistributionSpace K) :
     DistributionSpace K :=
   invFourierDist fc
     (mulDist
@@ -704,8 +708,8 @@ theorem lpProjDist_apply (fc : FundamentalChar K) (j : ℕ) (u : DistributionSpa
 
 /-- The smooth function representative $(\Delta_j u)(x) = \langle u, t \mapsto
 \widecheck{\phi}_j(x - t) \rangle$ of the $j$-th Littlewood--Paley projection of a distribution
-$u \in S'(K)$ (`Definition 2.5`). -/
-noncomputable def lpProjFn (fc : FundamentalChar K) (j : ℕ) (u : DistributionSpace K)
+$u \in S'(K)$ (`Definition 2.9`). -/
+@[expose] noncomputable def lpProjFn (fc : FundamentalChar K) (j : ℕ) (u : DistributionSpace K)
     (x : K) : ℂ :=
   u (translateTest x (invFourierTestElem fc (canonicalDyadicElem K j)))
 
@@ -714,7 +718,7 @@ theorem lpProjFn_def (fc : FundamentalChar K) (j : ℕ) (u : DistributionSpace K
       u (translateTest x (invFourierTestElem fc (canonicalDyadicElem K j))) := rfl
 
 /-- Reciprocal exponent $1/r \in [0, \infty)$ for $r \in (0, \infty]$ (with $1/\infty = 0$). -/
-noncomputable def invParam (r : ℝ≥0∞) : ℝ := r⁻¹.toReal
+@[expose] noncomputable def invParam (r : ℝ≥0∞) : ℝ := r⁻¹.toReal
 
 theorem invParam_def (r : ℝ≥0∞) : invParam r = r⁻¹.toReal := rfl
 
@@ -722,14 +726,14 @@ theorem invParam_def (r : ℝ≥0∞) : invParam r = r⁻¹.toReal := rfl
 theorem invParam_top : invParam ⊤ = 0 := by simp [invParam_def]
 
 /-- The critical smoothness index $\sigma_r = \max(\frac{1}{r} - 1, 0)$ for $r \in (0, \infty]$. -/
-noncomputable def sigmaCrit (r : ℝ≥0∞) : ℝ := max (invParam r - 1) 0
+@[expose] noncomputable def sigmaCrit (r : ℝ≥0∞) : ℝ := max (invParam r - 1) 0
 
 theorem sigmaCrit_def (r : ℝ≥0∞) : sigmaCrit r = max (invParam r - 1) 0 := rfl
 
 theorem sigmaCrit_nonneg (r : ℝ≥0∞) : 0 ≤ sigmaCrit r := le_max_right _ 0
 
 /-- The multiplier regularity threshold $\frac{1}{\min(r, 1)} - \frac{1}{2}$. -/
-noncomputable def multiplierThreshold (r : ℝ≥0∞) : ℝ := invParam (min r 1) - 1 / 2
+@[expose] noncomputable def multiplierThreshold (r : ℝ≥0∞) : ℝ := invParam (min r 1) - 1 / 2
 
 theorem multiplierThreshold_def (r : ℝ≥0∞) :
     multiplierThreshold r = invParam (min r 1) - 1 / 2 := rfl
@@ -761,7 +765,7 @@ theorem multiplierThreshold_eq_sigmaCrit_add_half {r : ℝ≥0∞} (hr : 0 < r) 
 /-- The extended Besov quasi-norm
 $\|u\|_{B_{rt}^s(K)} = \| (q^{sj} \|\Delta_j u\|_{L^r(K)})_{j \in \mathbb{N}_0} \|_{\ell^t}$
 for $0 < r, t \le \infty$ and $s \in \mathbb{R}$. -/
-noncomputable def besovENorm (fc : FundamentalChar K) (s : ℝ) (r t : ℝ≥0∞)
+@[expose] noncomputable def besovENorm (fc : FundamentalChar K) (s : ℝ) (r t : ℝ≥0∞)
     (u : DistributionSpace K) : ℝ≥0∞ :=
   MeasureTheory.eLpNorm
     (fun j : ℕ ↦ ENNReal.ofReal (residueCard K ^ (s * (j : ℝ))) *
@@ -775,16 +779,17 @@ theorem besovENorm_def (fc : FundamentalChar K) (s : ℝ) (r t : ℝ≥0∞)
         MeasureTheory.eLpNorm (lpProjFn fc j u) r (TauCeti.localAddHaar K))
       t Measure.count := rfl
 
-/-- Membership $u \in B_{rt}^s(K)$ (`Definition 2.7`): $u \in S'(K)$ with finite Besov
+/-- Membership $u \in B_{rt}^s(K)$ (`Definition 2.11`): $u \in S'(K)$ with finite Besov
 quasi-norm $\|u\|_{B_{rt}^s(K)} < \infty$. -/
-def MemBesov (fc : FundamentalChar K) (s : ℝ) (r t : ℝ≥0∞) (u : DistributionSpace K) : Prop :=
+@[expose] def MemBesov (fc : FundamentalChar K) (s : ℝ) (r t : ℝ≥0∞)
+    (u : DistributionSpace K) : Prop :=
   besovENorm fc s r t u < ⊤
 
 theorem memBesov_def (fc : FundamentalChar K) (s : ℝ) (r t : ℝ≥0∞) (u : DistributionSpace K) :
     MemBesov fc s r t u = (besovENorm fc s r t u < ⊤) := rfl
 
 /-- The real-valued Besov quasi-norm $\|u\|_{B_{rt}^s(K)}$ for $u \in B_{rt}^s(K)$. -/
-noncomputable def besovNorm (fc : FundamentalChar K) (s : ℝ) (r t : ℝ≥0∞)
+@[expose] noncomputable def besovNorm (fc : FundamentalChar K) (s : ℝ) (r t : ℝ≥0∞)
     (u : DistributionSpace K) : ℝ :=
   (besovENorm fc s r t u).toReal
 
@@ -793,23 +798,23 @@ theorem besovNorm_def (fc : FundamentalChar K) (s : ℝ) (r t : ℝ≥0∞)
     besovNorm fc s r t u = (besovENorm fc s r t u).toReal := rfl
 
 /-- Band-limited test functions $S^\Omega(K) = \{\phi \in S(K) : \mathrm{supp}\,\mathcal{F}\phi
-\subseteq \Omega\}$ (`Definition 2.8`). -/
-def BandLimitedTest (fc : FundamentalChar K) (Ω : Set K) : Set (TestSpace K) :=
+\subseteq \Omega\}$ (`Definition 2.13`). -/
+@[expose] def BandLimitedTest (fc : FundamentalChar K) (Ω : Set K) : Set (TestSpace K) :=
   {φ : TestSpace K | tsupport (fourierTest fc φ.1) ⊆ Ω}
 
-/-- Band-limited $L^r$ distributions $L_r^\Omega(K)$ (`Definition 2.8`): distributions $u \in S'(K)$
-with $\mathrm{supp}\,\mathcal{F}u \subseteq \Omega$ represented by a locally integrable function
-$f \in L^r(K)$. -/
-def BandLimitedLr (fc : FundamentalChar K) (Ω : Set K) (r : ℝ≥0∞)
+/-- Band-limited $L^r$ distributions $L_r^\Omega(K)$ (`Definition 2.13`): distributions
+$u \in S'(K)$ with $\mathrm{supp}\,\mathcal{F}u \subseteq \Omega$ represented by a locally
+integrable function $f \in L^r(K)$. -/
+@[expose] def BandLimitedLr (fc : FundamentalChar K) (Ω : Set K) (r : ℝ≥0∞)
     (u : DistributionSpace K) : Prop :=
   ∃ (f : K → ℂ) (hf : LocallyIntegrable f (TauCeti.localAddHaar K)),
     u = ofLocallyIntegrable f hf ∧
     MeasureTheory.eLpNorm f r (TauCeti.localAddHaar K) < ⊤ ∧
-    ∀ φ : TestSpace K, Disjoint (tsupport φ.1) Ω → u (invFourierTestElem fc φ) = 0
+    ∀ φ : TestSpace K, Disjoint (tsupport φ.1) Ω → u (fourierTestElem fc φ) = 0
 
 /-- The extended $H^s_2(K)$ Sobolev norm $\|\langle \cdot \rangle^s \widehat{M}\|_{L^2(K)}$ for a
 measurable Fourier transform $\widehat{M} : K \to \mathbb{C}$. -/
-noncomputable def sobolevH2ENorm (s : ℝ) (mHat : K → ℂ) : ℝ≥0∞ :=
+@[expose] noncomputable def sobolevH2ENorm (s : ℝ) (mHat : K → ℂ) : ℝ≥0∞ :=
   MeasureTheory.eLpNorm (fun ξ : K ↦ ((japaneseBracket K ξ ^ s : ℝ) : ℂ) * mHat ξ)
     2 (TauCeti.localAddHaar K)
 
@@ -819,7 +824,7 @@ theorem sobolevH2ENorm_def (s : ℝ) (mHat : K → ℂ) :
         2 (TauCeti.localAddHaar K) := rfl
 
 /-- The real-valued $H^s_2(K)$ Sobolev norm $\|M \mid H^s_2\|$. -/
-noncomputable def sobolevH2Norm (s : ℝ) (mHat : K → ℂ) : ℝ :=
+@[expose] noncomputable def sobolevH2Norm (s : ℝ) (mHat : K → ℂ) : ℝ :=
   (sobolevH2ENorm s mHat).toReal
 
 theorem sobolevH2Norm_def (s : ℝ) (mHat : K → ℂ) :

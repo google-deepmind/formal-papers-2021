@@ -26,7 +26,7 @@ This module builds on `Papers.arxiv_2105_00135.SeriesPowers` and
 `Papers.arxiv_2105_00135.PerturbationRecurrence` to formalize the analytic convergence and
 functional equation of the perturbation series in Section 5 of Aaron Hendrickson and Claude F.
 Leibovici, *Exact and approximate solutions to the minimum of $1+x+\cdots+x^{2n}$*
-(`arXiv:2105.00135v1`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+(`arXiv:2105.00135v4`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 1. **Convergence of the parameterized perturbation series** (`summable_pertCoeff_mul_pow`,
    `summable_norm_pertCoeff_mul_pow`): absolute convergence of
@@ -54,7 +54,7 @@ Leibovici, *Exact and approximate solutions to the minimum of $1+x+\cdots+x^{2n}
 
 ## Source correspondence
 
-* `hendrickson_leibovici_manuscript.tex` (`arXiv:2105.00135v1`):
+* `hendrickson_leibovici_manuscript.tex` (`arXiv:2105.00135v4`):
   * Eq. (4) (``): `perturbedPoly_eval_tsum_pertCoeff`.
   * Theorem 3 (``): `summable_pertCoeff`,
     `summable_norm_pertCoeff`, `minimizer_eq_tsum_pertCoeff`.

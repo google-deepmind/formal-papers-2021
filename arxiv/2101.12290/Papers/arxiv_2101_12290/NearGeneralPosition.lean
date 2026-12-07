@@ -34,7 +34,7 @@ All results in this module are proved purely under standard Lean axioms (`propex
 ## Source correspondence
 
 In `Independent_hyperplanes_in_oriented_paving_matroids.tex`,
-Section 4 (`\label{sec:Discussion}`, lines 280–288):
+Section 4 (lines 280–288):
 
 - `nearGeneralPoints`, `nearGeneralMatroid`, `nearGeneralBaseSet`, `nearGeneralApex`,
   `nearGeneralMatroid_eq_disjointSum`, `nearGeneralMatroid_isOrientable`,

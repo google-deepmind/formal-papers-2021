@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Paul Dommel and Alois Pichler, "Foundations of Multistage Stochastic Programming",
-arXiv:2102.07464 (v1), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
+arXiv:2102.07464 (v2), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 
 This module formalizes the conditional-expectation building blocks (Eq. (4.1)) and the
 local Hölder regularity condition (Eq. (4.4)) from Section 4.1 of Paul Dommel and
-Alois Pichler, *Foundations of Multistage Stochastic Programming* (`arXiv:2102.07464v1`),
+Alois Pichler, *Foundations of Multistage Stochastic Programming* (`arXiv:2102.07464v2`),
 constructing jointly Borel-measurable, continuous, locally Hölder versions via the
 multidimensional Kolmogorov–Chentsov theorem.
 
@@ -41,7 +41,7 @@ multidimensional Kolmogorov–Chentsov theorem.
 
 ## Source correspondence
 
-Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v1`,
+Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v2`,
 Section 4.1):
 
 - Eq. (4.1): `stageCondExpRV`, `stageCondExpFun`,

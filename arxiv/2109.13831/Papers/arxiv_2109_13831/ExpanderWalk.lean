@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shih Yu Chang, "T-product Tensor Expander
-   Chernoff Bound", arXiv:2109.13831 (v2), https://arxiv.org/abs/2109.13831. Original paper
+   Chernoff Bound", arXiv:2109.13831 (v1), https://arxiv.org/abs/2109.13831. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 # Expander Random Walk Operator Norm Contraction and Product Moment Bounds
 
 This module formalizes Section 4.1 of *T-product Tensor Expander Chernoff Bound*
-(`arXiv:2109.13831v2`), establishing spectral contraction and expectation bounds for sequential
+(`arXiv:2109.13831v1`), establishing spectral contraction and expectation bounds for sequential
 T-products of tensor exponentials along a stationary random walk on a regular spectral expander:
 
 1. **Stationary expander random walk and `1_V^⊥` contraction**: `stationaryWalkLaw` (from

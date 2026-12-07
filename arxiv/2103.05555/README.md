@@ -1,5 +1,7 @@
 # Lean 4 Formalization of *$L^p$ Maximal Estimates for Quadratic Weyl Sums* (`arXiv:2103.05555v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a complete Lean 4 formalization of Roger Baker's paper
 *$L^p$ maximal estimates for quadratic Weyl sums* (`arXiv:2103.05555v1`), proved entirely
 **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with a local

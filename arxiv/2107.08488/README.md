@@ -1,16 +1,19 @@
 # A Note on the Article *"On Exploiting Spectral Properties for Solving MDP with Large State Space"* (`arXiv:2107.08488v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of D. Maran, *"A note on the article 'On Exploiting Spectral Properties for Solving MDP with Large State Space'"*, `arXiv:2107.08488v1`. Every sound definition, lemma, theorem, and proof estimate from the compiled preprint (`Sections 1–3`) is proved under **standard Lean axioms** on canonical `Mathlib` and `PaperLib` carriers, while three not valid as stated compiled claims (`Proposition 2.2`, `Proposition 3.1`, and the concluding asymptotic convergence rate claim) are formally refuted under standard Lean axioms without conditional wrappers, accompanied by repaired sufficient hypotheses and exact MDP policy-value recovery.
 
 ## Formalization Notes
 
 The notes below record three compiled claims in D. Maran, *"A note on the article 'On Exploiting
 Spectral Properties for Solving MDP with Large State Space'"*, `arXiv:2107.08488v1`
-(`main.tex`), that fail as stated, together with standard-Lean-axioms
-refutations and explicit counterexamples on genuine `Matrix`, `Matrix.rowStochastic`,
-`Matrix.IsOrthonormalCols`, `Matrix.orthogonalGroup`, and `ProbabilityTheory.MarkovDecisionProcess`
-carriers in [Errata.lean](Papers/arxiv_2107_08488/Errata.lean), standing-hypothesis non-vacuity proofs, and sharp repaired
-theorems in [SpectralRadius.lean](Papers/arxiv_2107_08488/SpectralRadius.lean) and
+(`main.tex`), that fail as stated, together with standard-Lean-axioms (`propext`, `Classical.choice`,
+`Quot.sound`) refutations (with zero conditional `(hFalse : ...) → ...` wrappers) and explicit
+counterexamples on genuine `Matrix`, `Matrix.rowStochastic`, `Matrix.IsOrthonormalCols`,
+`Matrix.orthogonalGroup`, and `ProbabilityTheory.MarkovDecisionProcess` carriers in
+[Errata.lean](Papers/arxiv_2107_08488/Errata.lean), standing-hypothesis non-vacuity proofs, and sharp
+repaired theorems in [SpectralRadius.lean](Papers/arxiv_2107_08488/SpectralRadius.lean) and
 [SpectralValueIteration.lean](Papers/arxiv_2107_08488/SpectralValueIteration.lean).
 
 ---
@@ -51,6 +54,9 @@ theorems in [SpectralRadius.lean](Papers/arxiv_2107_08488/SpectralRadius.lean) a
     `Papers.arxiv_2107_08488.exists_perronRoot_compression_gt`,
     `Papers.arxiv_2107_08488.counterexampleBaseDecrease_spec`, and
     `Papers.arxiv_2107_08488.counterexampleBaseIncrease_spec`.
+  - Downstream results not formalized (depend on Proposition 2.2): the general unrestricted
+    statement of Proposition 3.1 (`main.tex:171–173`) and the general unrestricted concluding
+    asymptotic convergence rate equality (`main.tex:204`), both formally refuted below.
   - Amended theorems in [SpectralRadius.lean](Papers/arxiv_2107_08488/SpectralRadius.lean):
     - Square orthogonal congruence: `Papers.arxiv_2107_08488.perronRoot_orthogonal_equiv_conj` and
       `Papers.arxiv_2107_08488.perronRoot_orthogonalGroup_conj` ($\rho(U^T A U) = \rho(A)$ when both
@@ -99,6 +105,8 @@ theorems in [SpectralRadius.lean](Papers/arxiv_2107_08488/SpectralRadius.lean) a
     `Papers.arxiv_2107_08488.not_prop_3_1_of_lt_one`,
     `Papers.arxiv_2107_08488.counterexampleMdp_spec`, and
     `Papers.arxiv_2107_08488.counterexampleProp3_not_tendsto`.
+  - Downstream results not formalized (depend on Proposition 3.1): none beyond the unrestricted
+    concluding asymptotic convergence rate claim (`main.tex:204`), which is directly refuted below.
   - Standing-hypothesis non-vacuity:
     `Papers.arxiv_2107_08488.prop_3_1_hypotheses_nonvacuous` (jointly inhabited on the `3`-state
     non-symmetric `witnessMdp` with `K = 2`) and
@@ -142,6 +150,7 @@ theorems in [SpectralRadius.lean](Papers/arxiv_2107_08488/SpectralRadius.lean) a
   - Formal refutations in [Errata.lean](Papers/arxiv_2107_08488/Errata.lean):
     `Papers.arxiv_2107_08488.not_asymptotic_rate_eq` and
     `Papers.arxiv_2107_08488.counterexampleMdp_asymptotic_rate_ne`.
+  - Downstream results not formalized (depend on `main.tex:204`): none (end of Section 3).
   - Repaired special-case equalities in [SpectralValueIteration.lean](Papers/arxiv_2107_08488/SpectralValueIteration.lean):
     `Papers.arxiv_2107_08488.asymptotic_rate_eq_of_orthogonalGroup` ($U \in O(n)$) and
     `Papers.arxiv_2107_08488.asymptotic_rate_eq_of_invariant_stationary` ($P_\mu$-invariant
@@ -158,22 +167,6 @@ theorems in [SpectralRadius.lean](Papers/arxiv_2107_08488/SpectralRadius.lean) a
 - **Disclaimer of Warranties**: In accordance with Section 5 of the CC BY 4.0 license ([https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)), the source preprint and this adapted formalization are provided as-is without warranties of any kind.
 - **Modifications and Adaptation Notice**: This Lean 4 formalization (`Papers/arxiv_2107_08488.lean` and `Papers/arxiv_2107_08488/`, including this `README.md`) is an AI-generated adaptation of D. Maran's preprint `arXiv:2107.08488v1`. All sound definitions, theorems, and proofs were translated into Lean 4 on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers, and three unguarded claims in the preprint are formally refuted under standard Lean axioms alongside explicit counterexamples and repaired sufficient hypotheses.
 - **Non-Endorsement**: No endorsement by, or affiliation with, the original author (D. Maran) is implied.
-
----
-
-## Refuted Key Results
-
-Under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), three key claims in `arXiv:2107.08488v1` are formally refuted on genuine `Matrix`, `Matrix.rowStochastic`, `Matrix.IsOrthonormalCols`, and `ProbabilityTheory.MarkovDecisionProcess` carriers (with zero conditional `(hFalse : ...) → ...` wrappers):
-
-- **Proposition 2.2 (`main.tex:143–146`, `arXiv:2107.08488v1`)**:
-  Asserts $\rho(A) = \rho(U^T A U)$ for $A \in \mathbb{R}^{n \times n}$ and rectangular $U \in \mathbb{R}^{n \times k}$ with orthonormal columns ($U^T U = I_k$). Refuted by `Papers.arxiv_2107_08488.not_prop_base`, `Papers.arxiv_2107_08488.not_prop_base_rowStochastic`, `Papers.arxiv_2107_08488.exists_perronRoot_compression_lt`, `Papers.arxiv_2107_08488.exists_perronRoot_compression_gt`, `Papers.arxiv_2107_08488.counterexampleBaseDecrease_spec`, and `Papers.arxiv_2107_08488.counterexampleBaseIncrease_spec` (see `## Formalization Notes`).
-  Downstream results not formalized (depend on refuted Proposition 2.2): the general unrestricted statement of Proposition 3.1 (`main.tex:171–173`) and the general unrestricted concluding asymptotic convergence rate equality (`main.tex:204`), both formally refuted below.
-- **Proposition 3.1 (`main.tex:171–173`, `arXiv:2107.08488v1`)**:
-  Asserts that Algorithm (2) converges in the transform domain for every $\alpha < 1$ (and Section 1, `main.tex:130`, asserts convergence for all $\alpha \in [0, 1)$, including $[0.95, 1)$). Refuted under all standing MDP and spectral-projection hypotheses by `Papers.arxiv_2107_08488.not_prop_3_1_mdp`, `Papers.arxiv_2107_08488.not_prop_3_1_on_Ico`, `Papers.arxiv_2107_08488.not_prop_3_1_of_lt_one`, `Papers.arxiv_2107_08488.counterexampleMdp_spec`, and `Papers.arxiv_2107_08488.counterexampleProp3_not_tendsto`, with joint standing-hypothesis non-vacuity proved in `Papers.arxiv_2107_08488.prop_3_1_hypotheses_nonvacuous` and `Papers.arxiv_2107_08488.prop_3_1_counterexample_hypotheses_nonvacuous` (see `## Formalization Notes`).
-  Downstream results not formalized (depend on refuted Proposition 3.1): none beyond the unrestricted concluding asymptotic convergence rate claim (`main.tex:204`), which is directly refuted below. All sound proof arguments (`Papers.arxiv_2107_08488.spectralValueIter_abs_summable_of_perronRoot_le_one`, `Papers.arxiv_2107_08488.spectralValueIter_norm_sum_le_of_perronRoot_le_one`) and valid restricted regimes (`Papers.arxiv_2107_08488.spectralValueIter_tendsto_of_invariant`, `Papers.arxiv_2107_08488.spectralValueIter_tendsto_of_l2OpNorm_le_one`, `Papers.arxiv_2107_08488.spectralValueIter_tendsto_of_doublyStochastic`, `Papers.arxiv_2107_08488.spectralValueIter_tendsto_of_rowStochastic_isSymm`, `Papers.arxiv_2107_08488.spectralValueIter_tendsto_of_orthogonalGroup`, `Papers.arxiv_2107_08488.lift_spectralValueIter_tendsto_mdpPolicyValue`) are proved in [SpectralValueIteration.lean](Papers/arxiv_2107_08488/SpectralValueIteration.lean).
-- **Concluding Asymptotic Convergence Rate Claim (`main.tex:204`, `arXiv:2107.08488v1`)**:
-  Asserts $\rho(U_K^T P_\mu U_K) = \rho(P_\mu)$ and identical asymptotic convergence rates for Algorithm (2) and standard value iteration. Refuted on genuine `ProbabilityTheory.MarkovDecisionProcess` instances by `Papers.arxiv_2107_08488.not_asymptotic_rate_eq` and `Papers.arxiv_2107_08488.counterexampleMdp_asymptotic_rate_ne` (see `## Formalization Notes`).
-  Downstream results not formalized (depend on refuted `main.tex:204`): none (end of Section 3). Valid special-case equalities (`Papers.arxiv_2107_08488.asymptotic_rate_eq_of_orthogonalGroup`, `Papers.arxiv_2107_08488.asymptotic_rate_eq_of_invariant_stationary`) are proved in [SpectralValueIteration.lean](Papers/arxiv_2107_08488/SpectralValueIteration.lean).
 
 ---
 

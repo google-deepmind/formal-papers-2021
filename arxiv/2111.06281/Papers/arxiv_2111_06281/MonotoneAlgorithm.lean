@@ -44,7 +44,7 @@ regularization with variable exponents `p_k ∈ (0, 1)` bounded away from `0`.
 * `minimizer_exists_subseq_tendsto_strong`, `minimizer_isMin_regObjZero_of_mapClusterPt_weak`:
   strong `ℓ²` convergence and optimality of cluster points of global minimizers as `ε → 0⁺`.
 
-## Source correspondence (`arXiv:2111.06281v2`, Section 5)
+## Source correspondence (`arXiv:2111.06281v1`, Section 5)
 
 * `\label{optprob2m}`, `\label{J_e}`: `MemFlexLp`,
   `regObjZero`, `regObjEps`, `psiEps`.

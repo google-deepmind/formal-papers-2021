@@ -18,7 +18,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 
 /-! # Stochastic Structural Dynamics of a Multi-Degree-of-Freedom Shear Building
 
-Formalizes Section 7 of Esquivel, Prakash, and Lin (`arXiv:2105.10544v1`): three-story
+Formalizes Section 7 of Esquivel, Prakash, and Lin (`arXiv:2105.10544v2`): three-story
 shear-building matrices, Rayleigh damping, quadratic-form and determinant identities,
 positive-definiteness, the second-order earthquake IVP and mechanical energy dissipation, the
 five-dimensional Beta-Uniform law with exact moments, a.e. positive-definiteness, and

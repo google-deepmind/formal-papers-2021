@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Elizabeth Newman, Julianne Chung, Matthias
    Chung, Lars Ruthotto, "slimTrain---A Stochastic Approximation Method for Training Separable
-   Deep Neural Networks", arXiv:2109.14002 (v2), https://arxiv.org/abs/2109.14002, DOI:
+   Deep Neural Networks", arXiv:2109.14002 (v1), https://arxiv.org/abs/2109.14002, DOI:
    https://doi.org/10.1137/21m1452512. Original paper copyright (c) 2022 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Data.Finset.Max
 # Sampled Limited-Memory Training (`slimTrain`) for Separable Deep Neural Networks
 
 Formalization of Section 3.2 (lines 340–400) and Algorithm 3.1 of Newman,
-Chung, Chung, and Ruthotto (`arXiv:2109.14002v2`):
+Chung, Chung, and Ruthotto (`arXiv:2109.14002v1`):
 cached vs recomputed feature memory (Eq. (3.8) vs Chung et al. 2019), the nonlinear
 `slimTik` subproblem, Algorithm 3.1 (`SlimTrainIterate`, continuous-interval and finite-grid
 `sGCV` selection, SGD/Adam directions, rolling-cache scheduled `slimTrainEpoch`, inline-`sGCV`

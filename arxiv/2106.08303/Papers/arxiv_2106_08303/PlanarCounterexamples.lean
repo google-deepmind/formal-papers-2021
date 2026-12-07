@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jesse Geneson, Eunjeong Yi, "The distance-k
-   dimension of graphs", arXiv:2106.08303v1, https://arxiv.org/abs/2106.08303. Original paper
+   dimension of graphs", arXiv:2106.08303v2, https://arxiv.org/abs/2106.08303. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import PaperLib.GroupTheory.GeometricGroupTheory.GraphMinor
 # Non-Planar Counterexamples for Metric, Connected, and Distance-$k$ Dimension
 Formalizes the constructive counterexamples in Section 4 (`\label{s:planar}`, Figure 1(b)
 `\label{fig_planarity}(b)`, and subdivided cliques $K_{\beta+2}^*$) of Jesse Geneson and
-Eunjeong Yi, *The distance-$k$ dimension of graphs* (`arXiv:2106.08303v1`):
+Eunjeong Yi, *The distance-$k$ dimension of graphs* (`arXiv:2106.08303v2`):
 * **Figure 1(b) (`fig1bGraph`)**: `metricDim_fig1bGraph` ($= 2$, Theorem 4.2(b)),
   `connectedMetricDim_fig1bGraph` ($= 3$, Theorem 4.4(a)), `distKDim_fig1bGraph`
   ($= 2$ for $k \ge 2$, Theorem 4.5(a)), and `not_isTopologicallyPlanar_fig1bGraph`.

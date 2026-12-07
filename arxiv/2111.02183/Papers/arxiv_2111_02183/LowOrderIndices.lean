@@ -22,7 +22,7 @@ Balaban index $J$, degree distance index $DD$, Gutman index $\mathrm{Gut}$, harm
 layer $R$-degrees and first, second, and third $R$-indices $R^1, R^2, R^3$, Randić index $R$,
 second Zagreb index $M_2$, and Mostar index $Mo$ for the $k$-dprime divisor function graph
 $G_{D(n)}$ (denoted $\Gamma_k$) at $k = 3, 4, 5$, together with concrete evaluations for
-$n = 30, 210, 2310$, following compiled `CLSUResearch.tex` (`arXiv:2111.02183v1`) Section 4
+$n = 30, 210, 2310$, following compiled `CLSUResearch.tex` (`arXiv:2111.02183v2`) Section 4
 (lines 618–914).
 
 ## Main declarations
@@ -50,7 +50,7 @@ $n = 30, 210, 2310$, following compiled `CLSUResearch.tex` (`arXiv:2111.02183v1`
 
 ## Source correspondence
 
-Corresponds to compiled `CLSUResearch.tex` (`arXiv:2111.02183v1`), Section 4 (lines 618–914):
+Corresponds to compiled `CLSUResearch.tex` (`arXiv:2111.02183v2`), Section 4 (lines 618–914):
 - First theorem of Section 4 ($\Gamma_3$, lines 618–662, proof lines 679–735):
   `gamma3_indices_theorem` and its individual component theorems.
 - Second theorem of Section 4 ($\Gamma_4$, lines 737–783, proof lines 785–829):
@@ -60,7 +60,7 @@ Corresponds to compiled `CLSUResearch.tex` (`arXiv:2111.02183v1`), Section 4 (li
 
 ## Formalization Notes
 
-Several arithmetic and copy-paste slips in `CLSUResearch.tex` (`arXiv:2111.02183v1`) Section 4
+Several arithmetic and copy-paste slips in `CLSUResearch.tex` (`arXiv:2111.02183v2`) Section 4
 are repaired to their exact values on genuine $k$-dprime divisor function graphs:
 - **$R^2(\Gamma_3)$ and $R^3(\Gamma_3)$ (lines 642, 646, 722–723, 731–732)**: Source lines 722
   and 731 count $5$ degree-$4$ neighbors per degree-$4$ vertex instead of $4 - 2 = 2$ (whereas

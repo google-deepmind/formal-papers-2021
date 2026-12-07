@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shaojie Tang, Jing Yuan, "Optimal Sampling
-   Gaps for Adaptive Submodular Maximization", arXiv:2104.01750 (v1),
+   Gaps for Adaptive Submodular Maximization", arXiv:2104.01750 (v5),
    https://arxiv.org/abs/2104.01750. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Main Sampling Gap Bounds, Approximation Corollaries, and Tightness (`thm:main`)
 
-This module completes the formalization of Section 4 of Tang and Yuan (`arXiv:2104.01750v1`):
+This module completes the formalization of Section 4 of Tang and Yuan (`arXiv:2104.01750v5`):
 
 1. **Theorem `thm:1` for general minimum sampling rate `r`**: via independent coordinate thinning
    (`retainWeight`, `thinSamplePMF`), we reduce `HasMinSamplingRate 𝒟 r` to
@@ -52,7 +52,7 @@ This module completes the formalization of Section 4 of Tang and Yuan (`arXiv:21
 
 ## Source correspondence
 
-* `online-nonmonotone.tex` (`arXiv:2104.01750v1`):
+* `online-nonmonotone.tex` (`arXiv:2104.01750v5`):
   * Section 4.1:
     `thm1_expectedSampleOptUtility_ge_of_minRate`, `cor1_sampling_ratio_le`, `samplingGap_le_inv`,
     `cor2_approx_mul_le`, `cor2_approx_sampling_ratio_le`,
@@ -62,7 +62,7 @@ This module completes the formalization of Section 4 of Tang and Yuan (`arXiv:21
 
 ## Formalization Notes
 
-* Corollary `cor:2` in `arXiv:2104.01750v1` omits the hypothesis `0 ≤ emptyExpected f p` (which is
+* Corollary `cor:2` in `arXiv:2104.01750v5` omits the hypothesis `0 ≤ emptyExpected f p` (which is
   explicit in `cor:1`); `cor2_counterexample_without_emptyExpected_nonneg` witnesses the failure
   when `emptyExpected f p < 0`, and `cor2_approx_sampling_ratio_le` proves the repaired bound.
 -/
@@ -380,7 +380,7 @@ theorem cor2_approx_mul_le {V O : Type*} [Fintype V] [Fintype O] [DecidableEq V]
         mul_le_mul_of_nonneg_left (hval T) ENNReal.toReal_nonneg
 
 /-- **Corollary `cor:2` (Repaired Ratio Bound)**: assuming `0 ≤ f(\emptyset)` (omitted in
-`arXiv:2104.01750v1` Corollary `cor:2`), any family `π^α_T` of `α`-approximate
+`arXiv:2104.01750v5` Corollary `cor:2`), any family `π^α_T` of `α`-approximate
 `ℐ^T_∅`-restricted policies (`α > 0`, `0 < r ≤ 1`) satisfies
 `f_{\mathrm{avg}}(\pi^*_V) / \mathbb{E}_{T \sim \mathcal{D}}[f_{\mathrm{avg}}(\pi^\alpha_T)] \le
 1 / (\alpha r)`. -/

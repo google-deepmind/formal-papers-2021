@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Paul Dommel and Alois Pichler, "Foundations of Multistage Stochastic Programming",
-arXiv:2102.07464 (v1), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
+arXiv:2102.07464 (v2), https://arxiv.org/abs/2102.07464. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -22,7 +22,7 @@ import TauCeti.Topology.Compactness.Compact
 # Infinite-Horizon Stationary Bellman Contraction and SDDP Collapse
 
 This module formalizes Sections 5.3–5.4 of Paul Dommel and Alois Pichler,
-*Foundations of Multistage Stochastic Programming* (`arXiv:2102.07464v1`), covering infinite-horizon
+*Foundations of Multistage Stochastic Programming* (`arXiv:2102.07464v2`), covering infinite-horizon
 discounted costs (Eq. (5.6)), the stationary Bellman contraction on
 $C(K, \mathbb{R})$ for all $|\gamma| < 1$ (Eq. (5.7), Theorem 5.2) with sharpness
 counterexamples and a weak-Feller witness on $[0, 1]$, and the Stochastic Dual Dynamic Programming
@@ -46,7 +46,7 @@ counterexamples and a weak-Feller witness on $[0, 1]$, and the Stochastic Dual D
 
 ## Source correspondence
 
-Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v1`,
+Source file: `dynamicEquations2021Feb.tex` (`arXiv:2102.07464v2`,
 Sections 5.3–5.4):
 
 - Section 5.3 (Eq. (5.6), Eq. (5.7), Theorem 5.2): `infiniteHorizonCost`,

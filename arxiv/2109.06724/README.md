@@ -1,13 +1,15 @@
-# Immersion and Invariance Orbital Stabilization of Underactuated Mechanical Systems (`arXiv:2109.06724v1`)
+# Immersion and Invariance Orbital Stabilization of Underactuated Mechanical Systems (`arXiv:2109.06724v2`)
 
-Lean 4 formalization of Jose Guadalupe Romero and Bowen Yi, *"Immersion and invariance orbital stabilization of underactuated mechanical systems with collocated pre-feedback"*, `arXiv:2109.06724v1` (`arxiv_v6.tex`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Jose Guadalupe Romero and Bowen Yi, *"Immersion and invariance orbital stabilization of underactuated mechanical systems with collocated pre-feedback"*, `arXiv:2109.06724v2` (`arxiv_v6.tex`).
 
 ## Source & Attribution
 
 - **Title**: *Immersion and invariance orbital stabilization of underactuated mechanical systems with collocated pre-feedback*
 - **Author(s)**: Jose Guadalupe Romero, Bowen Yi
 - **Copyright**: Copyright © 2021 Jose Guadalupe Romero, Bowen Yi (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.06724 (`arXiv:2109.06724v1`); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2109.06724 (`arXiv:2109.06724v2`); arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and accompanying documentation are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -42,7 +44,7 @@ Figures `figfuruta/fig_1.pdf`, `figfuruta/fig_2.pdf` (Example 1 phase portraits)
 
 ## Formalization Notes
 
-The following mathematical discrepancies in the compiled source `arXiv:2109.06724v1` (`arxiv_v6.tex`) were verified by explicit counterexamples under standard Lean axioms, together with sharp repairs and downstream proofs:
+The following mathematical discrepancies in the compiled source `arXiv:2109.06724v2` (`arxiv_v6.tex`) were verified by explicit counterexamples under standard Lean axioms, together with sharp repairs and downstream proofs:
 
 1. **Section 2 (Eq. (3) and `u_{\mathrm{PL}}`, `arxiv_v6.tex:411-420`; Assumption A2, `arxiv_v6.tex:492`)**:
    - Under Assumption **A1** (`M(q_u)` symmetric with off-diagonal entry `m_{au}(q_u)`), row 1 of Eq. (3) omits the inertial coupling `+ m_{au}(q_u)\ddot{q}_a`, and row 2 / `u_{\mathrm{PL}}` omits the actuated centrifugal term `c_{\mathrm{act}, uu}(q_u)\dot{q}_u^2` (which is nonzero in both Section 5 benchmark models: `-𝒥 a₁ sin(q_u) q̇_u²` in Furuta at `arxiv_v6.tex:976` and `-c₃ sin(q_u) q̇_u²` in Pendubot at `arxiv_v6.tex:1138`). Without these terms, substituting `\ddot{q}_a = u` does not yield Eq. (4). In addition, **A2** states `\bar{c}_u(x_1) \neq 0`, which vanishes at equilibrium configurations in both benchmarks and is never divided by in Proposition 1.

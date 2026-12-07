@@ -30,7 +30,7 @@ Formalization of Section 2.1 (`2-1_Bracket.tex`) and the state-term degree estim
 (`4-1_spanAdequate.tex`, equations `\eqref{MurasugiSpan_ThOdegDsAj}`,
 `\eqref{MurasugiSpan_ThOdegDsBj}`, Lemma `\ref{odegsA(j)<sAudegsB(j)<sB}`, and inequalities
 `\eqref{Atom_3_ThAproperOdegDsAj}`–`\eqref{Atom_3_ThAproperOdegDsBj}`) from Okamura–Sakai
-(`arXiv:2101.05999v1`), under standard Lean axioms.
+(`arXiv:2101.05999v2`), under standard Lean axioms.
 
 ## Main declarations
 

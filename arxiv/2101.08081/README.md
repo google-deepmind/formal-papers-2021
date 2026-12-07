@@ -1,14 +1,16 @@
 # Recursive Trellis Processing of Large Polarization Kernels
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Peter Trifonov, *Recursive Trellis Processing of Large Polarization
-Kernels*, `arXiv:2101.08081v1`, proved under standard Lean axioms.
+Kernels*, `arXiv:2101.08081v2`, proved under standard Lean axioms.
 
 ## Source & Attribution
 
 - **Title**: *Recursive Trellis Processing of Large Polarization Kernels*
 - **Author(s)**: Peter Trifonov
 - **Copyright**: Copyright © 2021 Peter Trifonov (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.08081 (`arXiv:2101.08081v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2101.08081 (`arXiv:2101.08081v2`); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -17,7 +19,7 @@ Kernels*, `arXiv:2101.08081v1`, proved under standard Lean axioms.
 
 This formalization covers all mathematical definitions, equations, examples, lemmas, remarks,
 special trellis simplifications, min-sum successive cancellation equivalences, and sectionalization
-complexity formulas in Sections II and III of `arXiv:2101.08081v1` under standard Lean axioms
+complexity formulas in Sections II and III of `arXiv:2101.08081v2` under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`), with no external megatheorems or conjecture axioms:
 
 1. **Polar codes, Kronecker products, kernel marginalization, and LLRs (Section II-A)**:
@@ -104,13 +106,13 @@ complexity formulas in Sections II and III of `arXiv:2101.08081v1` under standar
      `SplitSectionBasis.specialTrellis4_cbtQ_abs_reduction_of_kS_zero`), plus concrete
      non-vacuity witnesses on the Arikan kernel (`arikanPhase0SplitBasis`,
      `arikanPhase1SplitBasis`, `arikan_lemma2_nonvacuity`).
-   - Two typographical discrepancies in Special Trellis 3 (`rkp.tex:358`, `arXiv:2101.08081v1`)
+   - Two typographical discrepancies in Special Trellis 3 (`rkp.tex:358`, `arXiv:2101.08081v2`)
      disproved under standard Lean axioms (`specialTrellis3_literal_dims_impossible`,
      `specialTrellis3_literal_counterexample`) and repaired on a genuine linear-code witness
      (`specialTrellis3WitnessCode`, `specialTrellis3WitnessBasis`,
      `SplitSectionBasis.specialTrellis3_repaired_cbtQ_eq_shift`), plus a non-singular
      $6 \times 6$ polarization kernel counterexample showing Special Trellis 4 (`rkp.tex:359`,
-     `arXiv:2101.08081v1`) fails in general for recursive CBT merges when a subsection shortened
+     `arXiv:2101.08081v2`) fails in general for recursive CBT merges when a subsection shortened
      code is nontrivial (`specialTrellis4CounterexampleKernel`,
      `isUnit_specialTrellis4CounterexampleKernel`, `specialTrellis4CounterexampleBasis`,
      `specialTrellis4_literal_counterexample`); see `## Formalization Notes`.
@@ -130,7 +132,7 @@ Section IV reports empirical simulation plots (Figures 1–3) and numerical oper
 
 ## Formalization Notes
 
-### Section III-B.1 (Lemma 2 and Equation (9), `rkp.tex:280-306`, `arXiv:2101.08081v1`)
+### Section III-B.1 (Lemma 2 and Equation (9), `rkp.tex:280-306`, `arXiv:2101.08081v2`)
 
 Two minor precision adjustments are handled explicitly in the formalization of Lemma 2 and
 Equation (9):
@@ -157,7 +159,7 @@ Equation (9):
    (`Papers.arxiv_2101_08081.lemma2_maxForest_subtree_reduction`,
    `Papers.arxiv_2101_08081.lemma2_extendedKernelCode_subtree_reduction`).
 
-### Section III-B.2 (Equation (12), `rkp.tex:339-352`, `arXiv:2101.08081v1`)
+### Section III-B.2 (Equation (12), `rkp.tex:339-352`, `arXiv:2101.08081v2`)
 
 In Equation (12) (`rkp.tex:339-352`), the offset vector $\omega_{j,x,y}$ is written both as the
 solution to $\omega_{j,x,y} \begin{pmatrix} G_{i_0,x,y}^{(s)} \\ G_{i_0,x,y}' \end{pmatrix} = (K_{j,x}, \dots, K_{j,y-1})$
@@ -169,9 +171,9 @@ subsection coset indices unchanged) from the $(k_{i_0,x,y}'' + k_{i_0,x,y}')$ fo
 $\omega_{j,x,y}$ (`Papers.arxiv_2101_08081.subforest_index_with_priorDecisionOffset`,
 `Papers.arxiv_2101_08081.extendedCBTEntryQ_eq_maxForestSubtreeQ_with_priorDecisionOffset`).
 
-### Section III-B.3, Item 3 (Special Trellis 3, `rkp.tex:358`, `arXiv:2101.08081v1`)
+### Section III-B.3, Item 3 (Special Trellis 3, `rkp.tex:358`, `arXiv:2101.08081v2`)
 
-The printed statement of Special Trellis 3 in `rkp.tex:358` (`arXiv:2101.08081v1`) contains two
+The printed statement of Special Trellis 3 in `rkp.tex:358` (`arXiv:2101.08081v2`) contains two
 repairable typographical discrepancies:
 
 1. **Swapped parameters $k_{i,x,y}'$ and $k_{i,x,y}''$**: `rkp.tex:358` prints
@@ -200,9 +202,9 @@ repairable typographical discrepancies:
    `specialTrellis3WitnessBasis` with $s = (-1, -2, 0, 0)$
    (`Papers.arxiv_2101_08081.specialTrellis3_literal_counterexample`).
 
-### Section III-B.3, Item 4 (Special Trellis 4, `rkp.tex:359`, `arXiv:2101.08081v1`)
+### Section III-B.3, Item 4 (Special Trellis 4, `rkp.tex:359`, `arXiv:2101.08081v2`)
 
-`rkp.tex:359` (`arXiv:2101.08081v1`) states that if there is an all-ones row in $G_{i,x,y}^{(s)}$,
+`rkp.tex:359` (`arXiv:2101.08081v2`) states that if there is an all-ones row in $G_{i,x,y}^{(s)}$,
 then one step of maximization can be avoided in Equation (8) by
 taking absolute values of the corresponding terms.
 

@@ -1,17 +1,19 @@
-# About Evaluation Metrics for Contextual Uplift Modeling (`arXiv:2107.00537v1`)
+# About Evaluation Metrics for Contextual Uplift Modeling (`arXiv:2107.00537v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Christophe Renaudin and Matthieu Martin, *About evaluation metrics for
-contextual uplift modeling* (`arXiv:2107.00537v1`), proved under standard Lean axioms
+contextual uplift modeling* (`arXiv:2107.00537v3`), proved under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`) inside `namespace Papers.arxiv_2107_00537`.
 
 ## Formalization Notes
 
 The notes below record five minor statement discrepancies encountered while formalizing the compiled
 source of Christophe Renaudin and Matthieu Martin, *About evaluation metrics for contextual uplift
-modeling* (`arXiv:2107.00537v1`, submitted 2021-07-01). None affect the main conclusions of the
+modeling* (`arXiv:2107.00537v3`, submitted 2021-07-01). None affect the main conclusions of the
 report (the failure of unweighted AUUC on observational and unbalanced RCT datasets, the two-axis
 importance-weighted $\mathrm{AUNUC}$ equivalence, or the optimal variance-reducing estimator
-$V_\nu$). Each note below cites the exact compiled source location in `arXiv:2107.00537v1`, pairs
+$V_\nu$). Each note below cites the exact compiled source location in `arXiv:2107.00537v3`, pairs
 it with a Lean counterexample satisfying the paper's standing assumptions, and points to the
 corresponding amended theorem.
 
@@ -20,7 +22,7 @@ corresponding amended theorem.
 ### 1. Conditional vs. Marginal Propensity Weights in the 3-Term CATE Decomposition
 
 - **Source location**: `main.tex`, Section 3.6, displayed
-  equations on lines 421–427 (`arXiv:2107.00537v1`).
+  equations on lines 421–427 (`arXiv:2107.00537v3`).
 - **Note**: Prior to introducing Assumption 1 (Unconfoundedness), the decomposition of
   $\tau(x) = \mathbb{E}[y^{(1)} - y^{(0)} \mid x]$ into observed uplift plus two counterfactual
   bias terms writes the marginal treatment probabilities $P(t = 1)$ and $P(t = 0)$ as weights on
@@ -46,7 +48,7 @@ corresponding amended theorem.
 
 ### 2. Typographical Group Argument in the Perfect-RCT Control-Responder Split
 
-- **Source location**: `main.tex`, Section 4.2.2, line 602 (`arXiv:2107.00537v1`).
+- **Source location**: `main.tex`, Section 4.2.2, line 602 (`arXiv:2107.00537v3`).
 - **Note**: In the four identities deduced from the perfect-RCT prefix decomposition
   $\Upsilon(D_N, k) = \Upsilon(T, p|T|) \cup \Upsilon(C, p|C|)$, the fourth relation is printed as
   $R_{\Upsilon}^C(D_N, k) = R_{\Upsilon}(T, p|C|)$, writing $T$ in place of the control group $C$
@@ -73,7 +75,7 @@ corresponding amended theorem.
 ### 3. Table 1 Reference (`Uplift/Sep./Abs.` vs. `Uplift/Sep./Rel.`) for Un-Rebalanced Curves
 
 - **Source location**: `main.tex`, Section 4.2.2, lines 597 and 604, referring to Table 1
-  (lines 569–575) (`arXiv:2107.00537v1`).
+  (lines 569–575) (`arXiv:2107.00537v3`).
 - **Note**: Lines 597 and 604 state that among the formulas in Table 1, only
   `Uplift/Sep./Rel.` omits population re-balancing and fails proportionality under perfect RCT. In
   Table 1, however, `Uplift/Sep./Rel.` is $\frac{R_{\Upsilon}(T, p|T|)}{|T|} -
@@ -107,7 +109,7 @@ corresponding amended theorem.
 
 - **Source location**: `section_unbalanced_dataset.tex`, Section 6.3, line 60, and
   `appendix_lebesgue.tex`, Appendix A.2–A.3, Theorems A.4, A.5, A.7, and A.8
-  (`arXiv:2107.00537v1`).
+  (`arXiv:2107.00537v3`).
 - **Note**: Appendix A.1–A.2 explicitly allows $\mathcal{R}$ and the score image
   $\mathcal{U}^*$ to be bounded unions of closed intervals including singletons (covering discrete
   and atomic uplift distributions). Under Definition 3 (`main.tex` line 714),
@@ -154,7 +156,7 @@ corresponding amended theorem.
 ### 5. Block-End Inequality Direction and Step 4 Tie-Weight Dependence in Section 6.5
 
 - **Source location**: `section_unbalanced_dataset.tex`, Section 6.5, lines 135–144,
-  referring to Eq. (31) on line 104 (`arXiv:2107.00537v1`).
+  referring to Eq. (31) on line 104 (`arXiv:2107.00537v3`).
 - **Note**: Section 6.5 addresses datasets sorted by decreasing predicted uplift
   ($\widehat{u}(1) \ge \dots \ge \widehat{u}(N)$) that contain iso-predicted-uplift sub-sequences:
   1. On line 135, the set $L \subseteq \{1, \dots, N\}$ of last individuals of all
@@ -207,7 +209,7 @@ corresponding amended theorem.
 - **Title**: *About evaluation metrics for contextual uplift modeling*
 - **Author(s)**: Christophe Renaudin, Matthieu Martin
 - **Copyright**: Copyright © 2021 Christophe Renaudin, Matthieu Martin (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.00537v1 (`arXiv:2107.00537v1`, submitted 2021-07-01); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2107.00537v3 (`arXiv:2107.00537v3`, submitted 2021-07-01); arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -215,7 +217,7 @@ corresponding amended theorem.
 ## Mathematical Scope
 
 This formalization covers the mathematical definitions, propositions, theorems, corollaries,
-counterexamples, and appendix derivations from the compiled source of `arXiv:2107.00537v1` under
+counterexamples, and appendix derivations from the compiled source of `arXiv:2107.00537v3` under
 standard Lean axioms. Specifically:
 
 - **Causal potential-outcome framework and uplift identification (Section 3)**: full-information
@@ -271,12 +273,12 @@ standard Lean axioms. Specifically:
 *Scope notes*: Section 7.4 summarizes empirical simulation plots from an external repository
 without additional theorems; `appendix_nu.tex` is commented out (`%\input{appendix_nu}`) in
 `main.tex` and is therefore outside the compiled paper. Five minor statement discrepancies in
-`arXiv:2107.00537v1` are documented with compiling counterexamples and amended theorems in
+`arXiv:2107.00537v3` are documented with compiling counterexamples and amended theorems in
 `## Formalization Notes`.
 
 ## Section-to-Module Mapping
 
-| Paper section (`arXiv:2107.00537v1`) | Lean module | Key declarations |
+| Paper section (`arXiv:2107.00537v3`) | Lean module | Key declarations |
 |:--- |:--- |:--- |
 | Section 3, Section 4.1–4.2 (standard IPS), Section 5.1 | `Papers/arxiv_2107_00537/Setting.lean` | `IsRCTPolicy`, `IsStrictRCTPolicy`, `HasStrictOverlap`, `fiberCATE_eq_uplift_add_bias`, `condAvgTreatmentEffect_ae_eq_condUplift`, `pehe`, `IsDecreasingScorePerm`, `upliftCurveStandardIPS`, `condExp_standardIPSTerm_ae_eq` |
 | Section 4.2 (Table 1, local IPS) | `Papers/arxiv_2107_00537/Metrics.lean` | `jointTreatedNat`, `jointControlNat`, `sepTreatedResponders`, `sepControlResponders`, `jointTreatedResponders_eq_sepTreatedResponders`, `sampleQiniSepAbs`, `sampleUpliftCurveLocalIPS`, `perfectRCT_proportionality`, `sample_perfectRCT_proportionality` |

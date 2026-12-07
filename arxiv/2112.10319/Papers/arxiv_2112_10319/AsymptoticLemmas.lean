@@ -15,7 +15,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Yue Ju, Tianshi Chen, Biqiang Mu, and
 Lennart Ljung, "A Tutorial on Asymptotic Properties of Regularized Least Squares Estimator
-for Finite Impulse Response Model", arXiv:2112.10319 (v1), https://arxiv.org/abs/2112.10319.
+for Finite Impulse Response Model", arXiv:2112.10319 (v2), https://arxiv.org/abs/2112.10319.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -33,7 +33,7 @@ import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Cdf
 
 This module formalizes the remaining stochastic convergence, Slutsky, continuous-mapping, strong
 law, squeeze, uniform-evaluation, and moment-convergence lemmas from Appendix B of the tutorial by
-Ju, Chen, Mu, and Ljung (`arXiv:2112.10319v1`).
+Ju, Chen, Mu, and Ljung (`arXiv:2112.10319v2`).
 
 ## Main declarations
 
@@ -126,10 +126,10 @@ Ju, Chen, Mu, and Ljung (`arXiv:2112.10319v1`).
 
 ## Formalization Notes
 
-* Statement discrepancy in `\label{lem:Limiting theorem of sum}` (`arXiv:2112.10319v1`, lines
+* Statement discrepancy in `\label{lem:Limiting theorem of sum}` (`arXiv:2112.10319v2`, lines
   1419–1437): the pointwise cumulative-distribution conclusion $\lim_{N \to \infty} \Pr\{S_N \le z\}
   = F(z)$ requires $z$ to be a continuity point of the limiting function $F$ (as in Ljung 1999,
-  Lemma 9.A2). In `arXiv:2112.10319v1` this lemma is applied exclusively to centered Gaussian
+  Lemma 9.A2). In `arXiv:2112.10319v2` this lemma is applied exclusively to centered Gaussian
   limits (`Tutorial_ls_estimator.tex`, lines 786–793), where weak convergence holds unconditionally;
   `FIRLeastSquares.tendsto_multivariateCdf_sum_of_continuousAt` adds `ContinuousAt F z`,
   `FIRLeastSquares.tendstoInDistribution_sum_multivariateGaussian_of_l2_approx` proves the

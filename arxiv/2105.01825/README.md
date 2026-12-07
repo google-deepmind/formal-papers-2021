@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2105.01825`
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All entries below concern strictly compiled text before `\end{document}` in `main.tex` (`arXiv:2105.01825`, lines `47–286`). Each discrepancy is documented with a compiling Lean counterexample on genuine objects satisfying the stated hypotheses and a sharp amended theorem proved under standard Lean axioms.
@@ -66,7 +68,7 @@ All entries below concern strictly compiled text before `\end{document}` in `mai
 - **Title**: *Inconsequential results on the Merino-Welsh conjecture for Tutte polynomials* (printed in `main.tex` as *Inconsquential results on the Merino-Welsh conjecture for Tutte polynomials*)
 - **Author(s)**: Joseph P. S. Kung
 - **Copyright**: Copyright © 2021 Joseph P. S. Kung (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.01825 (`arXiv:2105.01825`); DOI: https://doi.org/10.1016/j.aam.2025.102866; Advances in Applied Mathematics (2025)
+- **Source**: https://arxiv.org/abs/2105.01825 (`arXiv:2105.01825v2`); DOI: https://doi.org/10.1016/j.aam.2025.102866; Advances in Applied Mathematics (2025)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

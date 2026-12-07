@@ -75,7 +75,7 @@ inequalities with weighted Sobolev remainder terms on open subsets of the upper 
 
 ## Formalization notes
 
-* **Section 4, Corollary (`\label{Corollary}`, Equation `(4.10)` in `arXiv:2108.04522v1`,
+* **Section 4, Corollary 4.1 (Equation `(4.10)` in `arXiv:2108.04522v1`,
   `main.tex` lines 613--622)**: Equation `(4.10)` is derived by applying the Maz'ya--Sobolev
   interpolation inequality `(4.1)` to `ψ = (x_{n-1}^2 + x_n^2)^{1/(2p)} φ` inside Equation `(4.8)`.
   Because `|ψ|^{p*(s)} = (x_{n-1}^2 + x_n^2)^{p*(s)/(2p)} |φ|^{p*(s)}`, back-substituting `ψ`
@@ -395,16 +395,18 @@ weighted `L^{p*}` norm of `φ ∈ 𝓓(Ω, ℝ)` with weight
 theorem mazya_sobolev_interp_le {n : ℕ} [NeZero n] (hn : 2 ≤ n) {p s : ℝ} (hp : 1 < p)
     (hs0 : 0 ≤ s) (hsp : s ≤ p) {Ω : Opens (EuclideanSpace ℝ (Fin n))}
     (hΩ : Ω ≤ upperHalfSpace n) (φ : 𝓓(Ω, ℝ)) :
-    let D := (n : ℝ) + p - 1
-    let pStar := monomialInterpExp D p s
-    (halfSpaceSobolevConst n p ^ (D * (p - s) / (p * (D - s))) / (2 * p) ^ (s / pStar)) *
+    (halfSpaceSobolevConst n p ^ (((n : ℝ) + p - 1) * (p - s) / (p * ((n : ℝ) + p - 1 - s))) /
+        (2 * p) ^ (s / monomialInterpExp ((n : ℝ) + p - 1) p s)) *
         (∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
           (x ⟨n - 1, by omega⟩ ^ ((p - 1) * (p - s) / p) /
-            lastTwoSqSum hn x ^ (s / (2 * p))) * |φ x| ^ pStar) ^ (1 / pStar) ≤
+            lastTwoSqSum hn x ^ (s / (2 * p))) *
+            |φ x| ^ monomialInterpExp ((n : ℝ) + p - 1) p s) ^
+          (1 / monomialInterpExp ((n : ℝ) + p - 1) p s) ≤
       (∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
         x ⟨n - 1, by omega⟩ ^ (p - 1) *
           ‖∇ (φ : EuclideanSpace ℝ (Fin n) → ℝ) x‖ ^ p) ^ (1 / p) := by
-  intro D pStar
+  let D : ℝ := (n : ℝ) + p - 1
+  let pStar : ℝ := monomialInterpExp D p s
   let E := EuclideanSpace ℝ (Fin n)
   have hp0 : 0 < p := zero_lt_one.trans hp
   have hpD : p < D := by

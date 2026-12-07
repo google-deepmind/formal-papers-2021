@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Elod P. Csirmaz, Laszlo Csirmaz, "Algebra
-   of Data Reconciliation", arXiv:2110.06313 (v1), https://arxiv.org/abs/2110.06313. Original
+   of Data Reconciliation", arXiv:2110.06313 (v3), https://arxiv.org/abs/2110.06313. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Data.Finset.Card
 # Reduction and Converse Theorems for Refluent Sequences
 
 Formalizes the remainder of Section 7 (``) of *Algebra of Data
-Reconciliation* (`arXiv:2110.06313v1`) under standard Lean axioms, building on `Refluent`:
+Reconciliation* (`arXiv:2110.06313v3`) under standard Lean axioms, building on `Refluent`:
 Lemma `` (`refluent_of_mul_left_of_seqIndep`), Lemma ``
 (`exists_cmdType_eq_of_orderRel_of_refluent`), `\captp{\alpha}{\beta}` (`capTp`, `capTpList`),
 Theorem `` (`reduction_wequiv_of_refluent`, `reduction_of_refluent`), and

@@ -69,17 +69,17 @@ of `L * quadPotential - f`, we establish:
 Read against `main.tex` (`arXiv:2110.15470`, Section 3.1,
 lines 229–304):
 
-- ``, ``, ``–`` (`main.tex` lines 231–240):
+- Proposition 3.1, Eq. (16a)–(16c) (`main.tex:231–240`):
   `isSmooth_iff_comb`, `isSmooth_iff_grad_mono_upper`, `isSmooth_iff_quad_upper_norm_sub`,
   `isSmooth_primal_tfae`.
-- ``, ``, ``–`` (`main.tex` lines 249–258):
+- Proposition 3.2, Eq. (17a)–(17c) (`main.tex:249–258`):
   `InGammaClass.isSmooth_iff_conj_comb`, `InGammaClass.isSmooth_iff_conj_grad_mono`,
   `InGammaClass.isSmooth_iff_conj_quad_lower`, `InGammaClass.isSmooth_dual_tfae`.
-- ``, ``, ``–`` (`main.tex` lines 260–298):
+- Corollary 3.1, Eq. (18a)–(18c) (`main.tex:260–298`):
   `isSmooth_iff_cocoercive_of_convexOn`, `isSmooth_iff_grad_norm_lower_of_convexOn`,
   `isSmooth_iff_grad_lipschitz_of_convexOn`, `isSmooth_of_convexOn_tfae`,
   `isSmooth_of_convexOn_full_tfae`.
-- `` (`main.tex` lines 299–301): `convexOn_and_isSmooth_iff_cocoercive`,
+- Corollary 3.2 (`main.tex:299–301`): `convexOn_and_isSmooth_iff_cocoercive`,
   `convexOn_and_isSmooth_iff_grad_norm_lower`, `convexOn_and_isSmooth_tfae`.
 
 ## Formalization Notes
@@ -87,7 +87,7 @@ lines 229–304):
 None.
 -/
 
-@[expose] public section
+public section
 
 open Filter PaperLib.Optimization.FirstOrder Set Topology
 open scoped InnerProductSpace

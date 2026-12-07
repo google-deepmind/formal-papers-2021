@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2108.06864v4`
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 - **Manuscript alignment (`arXiv:2108.06864v4`, *Commun. Contemp. Math.* 26 (2024), Paper No. 2350013)**: All 34 theorem-like statements in the published manuscript are formalized faithfully under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no divergences from `arXiv:2108.06864v4`.

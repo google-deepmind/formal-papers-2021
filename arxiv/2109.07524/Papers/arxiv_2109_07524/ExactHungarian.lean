@@ -327,6 +327,23 @@ def exactSearchInit (y : LeftV nS nT → ℝ) (z : RightV nS nT → ℝ)
   B' := Finset.univ
   path := fun _ => []
 
+@[simp] theorem exactSearchInit_y (y : LeftV nS nT → ℝ) (z : RightV nS nT → ℝ)
+    (M : Finset (LeftV nS nT × RightV nS nT)) : (exactSearchInit y z M).y = y := by rfl
+@[simp] theorem exactSearchInit_z (y : LeftV nS nT → ℝ) (z : RightV nS nT → ℝ)
+    (M : Finset (LeftV nS nT × RightV nS nT)) : (exactSearchInit y z M).z = z := by rfl
+@[simp] theorem exactSearchInit_Δ (y : LeftV nS nT → ℝ) (z : RightV nS nT → ℝ)
+    (M : Finset (LeftV nS nT × RightV nS nT)) : (exactSearchInit y z M).Δ = 0 := by rfl
+@[simp] theorem exactSearchInit_σR (y : LeftV nS nT → ℝ) (z : RightV nS nT → ℝ)
+    (M : Finset (LeftV nS nT × RightV nS nT)) : (exactSearchInit y z M).σR = y := by rfl
+@[simp] theorem exactSearchInit_σB (y : LeftV nS nT → ℝ) (z : RightV nS nT → ℝ)
+    (M : Finset (LeftV nS nT × RightV nS nT)) : (exactSearchInit y z M).σB = z := by rfl
+@[simp] theorem exactSearchInit_R' (y : LeftV nS nT → ℝ) (z : RightV nS nT → ℝ)
+    (M : Finset (LeftV nS nT × RightV nS nT)) :
+    (exactSearchInit y z M).R' = Finset.univ \ matchedLeft M := by rfl
+@[simp] theorem exactSearchInit_B' (y : LeftV nS nT → ℝ) (z : RightV nS nT → ℝ)
+    (M : Finset (LeftV nS nT × RightV nS nT)) :
+    (exactSearchInit y z M).B' = Finset.univ := by rfl
+
 theorem exactSearchInit_inv {c : LeftV nS nT × RightV nS nT → ℝ}
     {y : LeftV nS nT → ℝ} {z : RightV nS nT → ℝ}
     {M : Finset (LeftV nS nT × RightV nS nT)}
@@ -356,6 +373,23 @@ def exactSearchDualAdjust (st : ExactSearchState nS nT) (δ : ℝ) : ExactSearch
   R' := st.R'
   B' := st.B'
   path := st.path
+
+@[simp] theorem exactSearchDualAdjust_y (st : ExactSearchState nS nT) (δ : ℝ) (u : LeftV nS nT) :
+    (exactSearchDualAdjust st δ).y u = if u ∈ st.R' then st.y u + δ else st.y u := by rfl
+@[simp] theorem exactSearchDualAdjust_z (st : ExactSearchState nS nT) (δ : ℝ) (v : RightV nS nT) :
+    (exactSearchDualAdjust st δ).z v = if v ∉ st.B' then st.z v - δ else st.z v := by rfl
+@[simp] theorem exactSearchDualAdjust_Δ (st : ExactSearchState nS nT) (δ : ℝ) :
+    (exactSearchDualAdjust st δ).Δ = st.Δ + δ := by rfl
+@[simp] theorem exactSearchDualAdjust_σR (st : ExactSearchState nS nT) (δ : ℝ) :
+    (exactSearchDualAdjust st δ).σR = st.σR := by rfl
+@[simp] theorem exactSearchDualAdjust_σB (st : ExactSearchState nS nT) (δ : ℝ) :
+    (exactSearchDualAdjust st δ).σB = st.σB := by rfl
+@[simp] theorem exactSearchDualAdjust_R' (st : ExactSearchState nS nT) (δ : ℝ) :
+    (exactSearchDualAdjust st δ).R' = st.R' := by rfl
+@[simp] theorem exactSearchDualAdjust_B' (st : ExactSearchState nS nT) (δ : ℝ) :
+    (exactSearchDualAdjust st δ).B' = st.B' := by rfl
+@[simp] theorem exactSearchDualAdjust_path (st : ExactSearchState nS nT) (δ : ℝ) :
+    (exactSearchDualAdjust st δ).path = st.path := by rfl
 
 theorem exactSearchDualAdjust_inv {c : LeftV nS nT × RightV nS nT → ℝ}
     {M : Finset (LeftV nS nT × RightV nS nT)} {st : ExactSearchState nS nT}
@@ -419,6 +453,28 @@ def exactSearchExtend (st : ExactSearchState nS nT)
   R' := insert u' st.R'
   B' := st.B'.erase v
   path x := if x = u' then st.path u ++ [(u, v)] else st.path x
+
+@[simp] theorem exactSearchExtend_y (st : ExactSearchState nS nT)
+    (u : LeftV nS nT) (v : RightV nS nT) (u' : LeftV nS nT) :
+    (exactSearchExtend st u v u').y = st.y := by rfl
+@[simp] theorem exactSearchExtend_z (st : ExactSearchState nS nT)
+    (u : LeftV nS nT) (v : RightV nS nT) (u' : LeftV nS nT) :
+    (exactSearchExtend st u v u').z = st.z := by rfl
+@[simp] theorem exactSearchExtend_Δ (st : ExactSearchState nS nT)
+    (u : LeftV nS nT) (v : RightV nS nT) (u' : LeftV nS nT) :
+    (exactSearchExtend st u v u').Δ = st.Δ := by rfl
+@[simp] theorem exactSearchExtend_σR (st : ExactSearchState nS nT)
+    (u : LeftV nS nT) (v : RightV nS nT) (u' x : LeftV nS nT) :
+    (exactSearchExtend st u v u').σR x = if x = u' then st.y u' - st.Δ else st.σR x := by rfl
+@[simp] theorem exactSearchExtend_σB (st : ExactSearchState nS nT)
+    (u : LeftV nS nT) (v : RightV nS nT) (u' : LeftV nS nT) (w : RightV nS nT) :
+    (exactSearchExtend st u v u').σB w = if w = v then st.z v + st.Δ else st.σB w := by rfl
+@[simp] theorem exactSearchExtend_R' (st : ExactSearchState nS nT)
+    (u : LeftV nS nT) (v : RightV nS nT) (u' : LeftV nS nT) :
+    (exactSearchExtend st u v u').R' = insert u' st.R' := by rfl
+@[simp] theorem exactSearchExtend_B' (st : ExactSearchState nS nT)
+    (u : LeftV nS nT) (v : RightV nS nT) (u' : LeftV nS nT) :
+    (exactSearchExtend st u v u').B' = st.B'.erase v := by rfl
 
 private theorem isChain_append_singleton {α : Type*} {r : α → α → Prop}
     {l : List α} {x : α} (hl : l.IsChain r)
@@ -655,6 +711,31 @@ def r1Active (R' : Finset (LeftV nS nT)) : Finset (Fin nT) :=
 /-- Active `B₁ ∩ B'` vertices (stored in max-heap `H₁ᵇ`, `main.tex:547`). -/
 def b1Active (B' : Finset (RightV nS nT)) : Finset (Fin nS) :=
   Finset.univ.filter fun u => Sum.inr u ∈ B'
+
+@[simp] theorem mem_e0Crossing (R' : Finset (LeftV nS nT)) (B' : Finset (RightV nS nT))
+    (e : LeftV nS nT × RightV nS nT) :
+    e ∈ e0Crossing R' B' ↔ e ∈ crossingEdges nS nT R' B' ∧ e.1.isLeft ∧ e.2.isLeft := by
+  simp [e0Crossing]
+
+@[simp] theorem mem_e1Crossing (R' : Finset (LeftV nS nT)) (B' : Finset (RightV nS nT))
+    (e : LeftV nS nT × RightV nS nT) :
+    e ∈ e1Crossing R' B' ↔ e ∈ crossingEdges nS nT R' B' ∧ e.1.isRight ∧ e.2.isRight := by
+  simp [e1Crossing]
+
+@[simp] theorem mem_e23Crossing (R' : Finset (LeftV nS nT)) (B' : Finset (RightV nS nT))
+    (e : LeftV nS nT × RightV nS nT) :
+    e ∈ e23Crossing R' B' ↔
+      e ∈ crossingEdges nS nT R' B' ∧
+        ((e.1.isLeft ∧ e.2.isRight) ∨ (e.1.isRight ∧ e.2.isLeft)) := by
+  simp [e23Crossing]
+
+@[simp] theorem mem_r1Active (R' : Finset (LeftV nS nT)) (v : Fin nT) :
+    v ∈ r1Active R' ↔ Sum.inr v ∈ R' := by
+  simp [r1Active]
+
+@[simp] theorem mem_b1Active (B' : Finset (RightV nS nT)) (u : Fin nS) :
+    u ∈ b1Active B' ↔ Sum.inr u ∈ B' := by
+  simp [b1Active]
 
 /-- Every crossing edge belongs to exactly one of `E₀`, `E₁`, or `E₂ ∪ E₃`. -/
 theorem crossingEdges_eq_union (R' : Finset (LeftV nS nT)) (B' : Finset (RightV nS nT)) :
@@ -902,7 +983,7 @@ theorem exactHungarianSearch_spec (c : LeftV nS nT × RightV nS nT → ℝ)
     exact card_rightV nS nT
   have h := exactSearchLoop_spec c M (nS + nT) (exactSearchInit y z M)
     (exactSearchInit_inv htight) hcard hB.le
-  simpa [exactHungarianSearch, hB] using h
+  simpa [exactHungarianSearch, hB, Nat.add_comm] using h
 
 /-- Outer loop of the exact Hungarian algorithm: runs up to `k` searches until `M` is perfect. -/
 noncomputable def exactHungarianLoop (c : LeftV nS nT × RightV nS nT → ℝ) :

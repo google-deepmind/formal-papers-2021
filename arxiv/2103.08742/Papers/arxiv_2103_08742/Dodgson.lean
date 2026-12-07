@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Carter, Charles Johnson, "The
-   Complexity of Checking Partial Total Positivity", arXiv:2103.08742 (v1),
+   Complexity of Checking Partial Total Positivity", arXiv:2103.08742 (v2),
    https://arxiv.org/abs/2103.08742. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 # Section 2: Checking Total Positivity in Cubic Time via Dodgson Condensation
 
 Formalizes Section 2 ("TP in Cubic Time") of Daniel Carter and Charles Johnson,
-*The Complexity of Checking Partial Total Positivity* (`arXiv:2103.08742v1`), together with the
+*The Complexity of Checking Partial Total Positivity* (`arXiv:2103.08742v2`), together with the
 contiguous-minor and initial-minor criteria from Section 1 used to justify the algorithm:
 
 1. **Desnanot–Jacobi–Sylvester Division Identity**: `det_eq_sub_div_det_interiorCore`,

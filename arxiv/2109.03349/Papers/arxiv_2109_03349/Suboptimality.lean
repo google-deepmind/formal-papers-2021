@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Heng Yang, Luca Carlone, "Certifiably
    Optimal Outlier-Robust Geometric Perception: Semidefinite Relaxations and Scalable Global
-   Optimization", arXiv:2109.03349 (v1), https://arxiv.org/abs/2109.03349. Original paper
+   Optimization", arXiv:2109.03349 (v2), https://arxiv.org/abs/2109.03349. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Positivity
 
 This module formalizes Supplementary Section A4 (`Relative Suboptimality`) from Heng Yang and
 Luca Carlone, *Certifiably Optimal Outlier-Robust Geometric Perception: Semidefinite Relaxations
-and Scalable Global Optimization* (`arXiv:2109.03349v1`), verified under standard Lean axioms:
+and Scalable Global Optimization* (`arXiv:2109.03349v2`), verified under standard Lean axioms:
 
 1. **Bounded primal block traces (`Supp. A4`)**: explicit trace identities for moment and
    localizing blocks of `PolyTLSProblem.ssrLift`, plus concrete blockwise trace bounds across all
@@ -35,7 +35,7 @@ and Scalable Global Optimization* (`arXiv:2109.03349v1`), verified under standar
 
 ## Source correspondence
 
-Corresponds to `arXiv:2109.03349v1`:
+Corresponds to `arXiv:2109.03349v2`:
 - `\label{sec:app-compute-subopt}`, `\eqref{eq:app-subopt}`–
   `\eqref{eq:app-lower-bound-tracemineig}`, eqs. (A9)–(A13) (`sections/app-compute-subopt.tex`):
   `trace_sparseMomentSymm_eq`, `trace_ssrLift_some_le`, `PolyTLSProblem.SatisfiesTraceBounds`,

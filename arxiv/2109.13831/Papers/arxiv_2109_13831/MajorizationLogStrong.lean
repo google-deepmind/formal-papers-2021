@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shih Yu Chang, "T-product Tensor Expander
-   Chernoff Bound", arXiv:2109.13831 (v2), https://arxiv.org/abs/2109.13831. Original paper
+   Chernoff Bound", arXiv:2109.13831 (v1), https://arxiv.org/abs/2109.13831. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -44,7 +44,7 @@ import TauCeti.Analysis.Matrix.Exponential.Log
 # Strong Log-Majorization with Integral Average (Section 3.3, Lemma 6 & Theorem 8)
 
 Formalizes the second half of Section 3.3 of *T-product Tensor Expander Chernoff Bound*
-(`arXiv:2109.13831v2`): Lemma 6
+(`arXiv:2109.13831v1`): Lemma 6
 (`integrable_schattenNorm_one_rpow_neg_of_unitarilyInvariantSeminorm`,
 `tendsto_rpow_inv_mul_log_integral_nuclear_inv_rpow`,
 `tendsto_rpow_inv_mul_log_integral_tSchattenOne_inv_rpow`) and Theorem 8
@@ -63,7 +63,7 @@ Formalizes the second half of Section 3.3 of *T-product Tensor Expander Chernoff
 
 ## Source correspondence & errata
 
-- `TProd_Major_Expander_v2.tex` (`arXiv:2109.13831v2`, Sec. 3.3): Lemma 6 (`\label{lma:15}`,
+- `TProd_Major_Expander_v2.tex` (`arXiv:2109.13831v1`, Sec. 3.3): Lemma 6 (`\label{lma:15}`,
   Eq. 1254–1256) and Theorem 8 (`\label{thm:int log average thm 10}`, Eq. 1050–1062).
   Negative-power integrability uses `schattenNorm 1` (implied by any nonzero unitarily invariant
   seminorm).

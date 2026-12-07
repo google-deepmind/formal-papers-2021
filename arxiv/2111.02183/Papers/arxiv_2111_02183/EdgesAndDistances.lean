@@ -21,7 +21,7 @@ import Mathlib.Data.Nat.Choose.Sum
 This module formalizes (under standard Lean axioms) the edge-count recurrence, exact graph size,
 connectedness, shortest-path distances, diameter classification, and vertex transmissions of the
 $k$-dprime divisor function graph $G_{D(n)}$ (denoted $\Gamma_k$), following compiled
-`CLSUResearch.tex` (`arXiv:2111.02183v1`) Section 2 (lines 280–368).
+`CLSUResearch.tex` (`arXiv:2111.02183v2`) Section 2 (lines 280–368).
 
 ## Main declarations
 
@@ -55,7 +55,7 @@ $k$-dprime divisor function graph $G_{D(n)}$ (denoted $\Gamma_k$), following com
 
 ## Source correspondence
 
-Corresponds to compiled `CLSUResearch.tex` (`arXiv:2111.02183v1`), Section 2 (lines 280–368):
+Corresponds to compiled `CLSUResearch.tex` (`arXiv:2111.02183v2`), Section 2 (lines 280–368):
 - Lemma (``, lines 282–288): `card_edgeFinset_divisorFunctionGraph_mul_prime`,
   `card_edgeFinset_divisorFunctionGraph_succ`,
   `card_edgeFinset_divisorFunctionGraph_sorted_list`.

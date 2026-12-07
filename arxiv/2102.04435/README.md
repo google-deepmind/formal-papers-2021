@@ -1,5 +1,7 @@
 # Understand Slope Limiter - Graphically (`arXiv:2102.04435`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Ling Zou, *Understand Slope Limiter - Graphically* (`arXiv:2102.04435`, source dated `2021-02-08`).
 
 ## Formalization Notes
@@ -54,7 +56,7 @@ The following standard tacit conventions in the source exposition are made expli
 - **Title**: *Understand Slope Limiter - Graphically*
 - **Author**: Ling Zou (Nuclear Science and Engineering Division, Argonne National Laboratory)
 - **Copyright**: Copyright © 2021 Ling Zou, retained under the Creative Commons Attribution 4.0 International license
-- **Source**: <https://arxiv.org/abs/2102.04435> (`arXiv:2102.04435`, source dated `2021-02-08`)
+- **Source**: <https://arxiv.org/abs/2102.04435> (`arXiv:2102.04435v1`, source dated `2021-02-08`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) — <https://creativecommons.org/licenses/by/4.0/> (legal code: <https://creativecommons.org/licenses/by/4.0/legalcode>)
 - **Disclaimer of Warranties**: The source work and this formalization are provided on an "as-is" basis without warranties of any kind (see Section 5 of CC BY 4.0 at <https://creativecommons.org/licenses/by/4.0/legalcode>).
 - **Modifications / Adaptation Notice**: The Lean 4 modules in `Papers/arxiv_2102_04435/`, `Papers/arxiv_2102_04435.lean`, and `README.md` are an AI-generated mathematical formalization adapted from the source preprint (not authored by Ling Zou). All definitions, statements, and proofs have been translated into Lean 4, with documented adjustments for the typographical discrepancies in printed Eq. (32) (`repairedBergerVanLeer`).

@@ -24,7 +24,7 @@ import Mathlib.Tactic.FinCases
 
 This module proves under standard Lean axioms that literal Proposition 2.2 (i) of
 Michał Zwierzyński, *The Singular Evolutoids Set and the Extended Evolutoids Front*
-(`arXiv:2107.08605v1`, `Z_SES_and_EEF_2021.tex` lines 180–183) fails without a finite-order
+(`arXiv:2107.08605v2`, `Z_SES_and_EEF_2021.tex` lines 180–183) fails without a finite-order
 curvature-vanishing hypothesis at the undulation point: there exists a $C^\infty$ unit-speed
 nowhere-locally-linear planar curve `flatAsymptoteCurve` with an infinite-order flat undulation
 point at $s = 0$ whose rotated tangent line `evolutoidLine α flatAsymptoteCurve 0` is **not**

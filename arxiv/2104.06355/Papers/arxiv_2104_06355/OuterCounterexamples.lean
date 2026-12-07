@@ -24,12 +24,12 @@ import TauCeti.Probability.Moments.Variance
 /-!
 # Outer-Bound and Reverse-LRT Counterexamples for `arXiv:2104.06355v1`
 
-This module formalizes exact Case-2 refutations (under standard Lean axioms only) of the false
-outer-bound inclusions in Theorem 1 (`\eqref{Theor1}`) and Example 1 (`\eqref{example1d}`) from
+This module formalizes exact refutations (under standard Lean axioms only) of the false
+outer-bound inclusions in Theorem 1 (Eq. (25)) and Example 1 (Eq. (99)) from
 Sections 1, 3, and 5 of M. V. Burnashev, *"On Minimax Detection of Gaussian Stochastic Sequences
 and Gaussian Stationary Signals"* (`arXiv:2104.06355v1`):
 
-* Refutation of Theorem 1 (`\eqref{Theor1}` outer inclusions) and Example 1 (`\eqref{example1d}`)
+* Refutation of Theorem 1 (Eq. (25) outer inclusions) and Example 1 (Eq. (99))
   via `M_n = 2 I_n` and `V_n = ν₂ I_n` (`klScalarDiv ν₂ = klScalarDiv 2`, `0 < ν₂ < 1`).
 * Refutation of the reverse LRT inclusion `ℳ_n^{LR}(M_n) ⊆ {V : I_n + V⁻¹ - M_n⁻¹ > 0, f ≤ ...}`
   via `M_n = diag(1/2, 2, ..., 2)` and `V_n = diag(1, 2, ..., 2)`.
@@ -158,11 +158,31 @@ theorem eigInvSubOnePowerSum_two_smul_one (n : ℕ) {c : ℝ} (hc : 0 < c) :
     sq, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, smul_smul, ← sq,
     Matrix.trace_smul, Matrix.trace_one, Fintype.card_fin, smul_eq_mul, mul_comm]
 
-theorem assumptionI_mono {ℳ₁ ℳ₂ : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)} {L : ℝ}
-    (hI : AssumptionI ℳ₂ L) (hsub : ∀ n, ℳ₁ n ⊆ ℳ₂ n) : AssumptionI ℳ₁ L := by
+theorem assumptionI_mono {Θ₁ Θ₂ : Type*}
+    {M₁ : Θ₁ → ∀ n, Matrix (Fin n) (Fin n) ℝ} {L₁ : Θ₁ → ℝ}
+    {M₂ : Θ₂ → ∀ n, Matrix (Fin n) (Fin n) ℝ} {L₂ : Θ₂ → ℝ}
+    (hI : AssumptionI M₂ L₂)
+    (hsub : ∀ θ₁ : Θ₁, ∃ θ₂ : Θ₂, (∀ n, M₁ θ₁ n = M₂ θ₂ n) ∧ L₁ θ₁ = L₂ θ₂) :
+    AssumptionI M₁ L₁ := by
   rw [assumptionI_iff] at hI ⊢
-  exact ⟨hI.1, fun n A hA ↦ hI.2.1 n A (hsub n hA), fun ε hε ↦
-    let ⟨N, hN⟩ := hI.2.2 ε hε; ⟨N, fun n hn A hA hpd ↦ hN n hn A (hsub n hA) hpd⟩⟩
+  refine ⟨fun θ₁ ↦ let ⟨θ₂, _, hL⟩ := hsub θ₁; hL ▸ hI.1 θ₂,
+    fun θ₁ n ↦ let ⟨θ₂, hM, _⟩ := hsub θ₁; hM n ▸ hI.2.1 θ₂ n,
+    fun ε hε ↦ let ⟨N, hN⟩ := hI.2.2 ε hε; ⟨N, fun n hn θ₁ hpd ↦ ?_⟩⟩
+  obtain ⟨θ₂, hM, hL⟩ := hsub θ₁
+  have hpd₂ : (M₂ θ₂ n).PosDef := hM n ▸ hpd
+  have heig : ∑ i : Fin n, klScalarDiv (hpd.1.eigenvalues i) =
+      ∑ i : Fin n, klScalarDiv (hpd₂.1.eigenvalues i) := by
+    have h1 := klDivOne_eq_sum_eigenvalues hpd
+    have h2 := klDivOne_eq_sum_eigenvalues hpd₂
+    have hkl : klDivOne (M₁ θ₁ n) = klDivOne (M₂ θ₂ n) := congrArg klDivOne (hM n)
+    linarith
+  rw [heig, hL]
+  exact hN n hn θ₂ hpd₂
+
+theorem assumptionI_comp {Θ₁ Θ₂ : Type*} {M : Θ₂ → ∀ n, Matrix (Fin n) (Fin n) ℝ}
+    {L : Θ₂ → ℝ} (hI : AssumptionI M L) (g : Θ₁ → Θ₂) :
+    AssumptionI (fun θ n ↦ M (g θ) n) (fun θ ↦ L (g θ)) :=
+  assumptionI_mono hI fun θ₁ ↦ ⟨g θ₁, fun _ ↦ rfl, rfl⟩
 
 theorem assumptionII_mono {ℳ₁ ℳ₂ : ∀ n, Set (Matrix (Fin n) (Fin n) ℝ)}
     (hII : AssumptionII ℳ₂) (hsub : ∀ n, ℳ₁ n ⊆ ℳ₂ n) : AssumptionII ℳ₁ := by
@@ -170,10 +190,11 @@ theorem assumptionII_mono {ℳ₁ ℳ₂ : ∀ n, Set (Matrix (Fin n) (Fin n) �
   exact ⟨δ, hδ, C, hC0, N, fun n hn A hA ↦ hN n hn A (hsub n hA)⟩
 
 theorem assumptionI_singleton_smul_one {c : ℝ} (hc : 0 < c) (hne : c ≠ 1) :
-    AssumptionI (fun n ↦ {c • (1 : Matrix (Fin n) (Fin n) ℝ)}) (klScalarDiv c) := by
+    AssumptionI (fun (_ : Unit) n ↦ c • (1 : Matrix (Fin n) (Fin n) ℝ))
+      (fun _ ↦ klScalarDiv c) := by
   rw [assumptionI_iff]
-  refine ⟨klScalarDiv_pos hc hne, fun n A hA ↦ hA ▸ posDef_smul_one hc, fun ε hε ↦ ⟨1, ?_⟩⟩
-  intro n hn A hA hM; subst hA
+  refine ⟨fun _ ↦ klScalarDiv_pos hc hne, fun _ _ ↦ posDef_smul_one hc, fun ε hε ↦ ⟨1, ?_⟩⟩
+  intro n hn _ hM
   have hkl : ∑ i : Fin n, klScalarDiv (hM.1.eigenvalues i) =
       2 * klDivOne (c • (1 : Matrix (Fin n) (Fin n) ℝ)) := by
     rw [klDivOne_eq_sum_eigenvalues hM]; ring
@@ -266,7 +287,7 @@ private lemma normSq_chebyshev_noiseLaw (n : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ENNReal.toReal_mono ENNReal.ofReal_ne_top hcheb
 
 theorem tendsto_mu0_div_n_zero {M : ∀ n, Matrix (Fin n) (Fin n) ℝ} {L : ℝ}
-    (hI : AssumptionI (fun n ↦ {M n}) L) (hII : AssumptionII (fun n ↦ {M n}))
+    (hI : AssumptionI (fun _ : Unit ↦ M) (fun _ ↦ L)) (hII : AssumptionII (fun n ↦ {M n}))
     (hpd : ∀ n, (M n).PosDef) {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) :
     Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ * mu0 α (M n)) atTop (𝓝 0) := by
   rw [Metric.tendsto_atTop]; intro ε hε
@@ -289,7 +310,7 @@ theorem tendsto_mu0_div_n_zero {M : ∀ n, Matrix (Fin n) (Fin n) ℝ} {L : ℝ}
     -(n : ℝ)⁻¹ * klDivOne (M n) + (n : ℝ)⁻¹ * mu0 α (M n) from by ring] at hth3
   rw [Real.dist_eq, sub_zero, abs_lt]; exact ⟨by linarith [hs.1, hk.1], by linarith⟩
 
-/-! ### 2. Counterexample to Theorem 1 (`\eqref{Theor1}`) and Example 1 (`\eqref{example1d}`) -/
+/-! ### 2. Counterexample to Theorem 1 (Eq. (25)) and Example 1 (Eq. (99)) -/
 
 /-- Existence of `0 < ν₂ < 1` matching the scalar Gaussian KL divergence at `2`. -/
 theorem exists_klScalarDiv_eq_klScalarDiv_two :
@@ -338,23 +359,29 @@ theorem scalarCounterexampleV_def (n : ℕ) :
     scalarCounterexampleV n = scalarDualVar • (1 : Matrix (Fin n) (Fin n) ℝ) := by rfl
 
 theorem scalarCounterexample_assumptions :
-    AssumptionI (fun n ↦ {scalarCounterexampleM n, scalarCounterexampleV n}) (klScalarDiv 2) ∧
+    AssumptionI (fun b : Bool ↦ fun n ↦
+      if b then scalarCounterexampleM n else scalarCounterexampleV n) (fun _ ↦ klScalarDiv 2) ∧
     AssumptionII (fun n ↦ {scalarCounterexampleM n, scalarCounterexampleV n}) ∧
     ∀ n, Commute (scalarCounterexampleM n) (scalarCounterexampleV n) := by
   have hν := scalarDualVar_spec
-  have hI : AssumptionI (fun n ↦ {scalarCounterexampleM n, scalarCounterexampleV n})
-      (klScalarDiv 2) := by
+  have hI : AssumptionI (fun b : Bool ↦ fun n ↦
+      if b then scalarCounterexampleM n else scalarCounterexampleV n)
+      (fun _ ↦ klScalarDiv 2) := by
     rw [assumptionI_iff]
-    refine ⟨klScalarDiv_pos (by norm_num) (by norm_num),
-      by rintro n A (rfl | rfl) <;>
-        [exact posDef_smul_one (by norm_num); exact posDef_smul_one hν.1],
-      fun ε hε ↦ ⟨1, fun n hn A hA hApd ↦ ?_⟩⟩
-    rw [show ∑ i : Fin n, klScalarDiv (hApd.1.eigenvalues i) = 2 * klDivOne A from by
-      rw [klDivOne_eq_sum_eigenvalues hApd]; ring]
-    rcases hA with rfl | rfl
-    · rw [scalarCounterexampleM_def, two_mul_klDivOne_smul_one n (by norm_num), ← mul_assoc,
-        inv_mul_cancel₀ (Nat.cast_pos.mpr hn).ne', one_mul, sub_self, abs_zero]; exact hε
+    refine ⟨fun _ ↦ klScalarDiv_pos (by norm_num) (by norm_num),
+      fun b n ↦ by
+        cases b <;> simp only [Bool.false_eq_true, ↓reduceIte]
+        · exact posDef_smul_one hν.1
+        · exact posDef_smul_one (by norm_num),
+      fun ε hε ↦ ⟨1, fun n hn b hApd ↦ ?_⟩⟩
+    have hkl : ∑ i : Fin n, klScalarDiv (hApd.1.eigenvalues i) =
+        2 * klDivOne (if b then scalarCounterexampleM n else scalarCounterexampleV n) := by
+      rw [klDivOne_eq_sum_eigenvalues hApd]; ring
+    rw [hkl]
+    cases b <;> simp only [↓reduceIte, Bool.false_eq_true]
     · rw [scalarCounterexampleV_def, two_mul_klDivOne_smul_one n hν.1, hν.2.2, ← mul_assoc,
+        inv_mul_cancel₀ (Nat.cast_pos.mpr hn).ne', one_mul, sub_self, abs_zero]; exact hε
+    · rw [scalarCounterexampleM_def, two_mul_klDivOne_smul_one n (by norm_num), ← mul_assoc,
         inv_mul_cancel₀ (Nat.cast_pos.mpr hn).ne', one_mul, sub_self, abs_zero]; exact hε
   have hII : AssumptionII (fun n ↦ {scalarCounterexampleM n, scalarCounterexampleV n}) := by
     rw [assumptionII_def]
@@ -377,9 +404,10 @@ theorem scalarCounterexample_minimaxRateClass {α : ℝ} (hα0 : 0 < α) (hα1 :
       (fun n ↦ {scalarCounterexampleM n, scalarCounterexampleV n}) := by
   have hν := scalarDualVar_spec
   obtain ⟨hI, hII, _⟩ := scalarCounterexample_assumptions
-  have hI_M := assumptionI_mono hI fun _ ↦ Set.singleton_subset_iff.mpr (Set.mem_insert _ _)
-  have hI_V := assumptionI_mono hI fun _ _ h ↦
-    (Set.mem_singleton_iff.mp h) ▸ Set.mem_insert_of_mem _ rfl
+  have hI_M : AssumptionI (fun _ : Unit ↦ scalarCounterexampleM) (fun _ ↦ klScalarDiv 2) :=
+    assumptionI_comp hI (fun _ ↦ true)
+  have hI_V : AssumptionI (fun _ : Unit ↦ scalarCounterexampleV) (fun _ ↦ klScalarDiv 2) :=
+    assumptionI_comp hI (fun _ ↦ false)
   have hII_M := assumptionII_mono hII fun _ ↦ Set.singleton_subset_iff.mpr (Set.mem_insert _ _)
   have hII_V := assumptionII_mono hII fun _ _ h ↦
     (Set.mem_singleton_iff.mp h) ▸ Set.mem_insert_of_mem _ rfl
@@ -569,7 +597,7 @@ theorem scalarCounterexample_not_lrtRateClass {α : ℝ} (hα0 : 0 < α) (hα1 :
       (fun n ↦ acceptRegion (scalarCounterexampleM n) (γ n)) := by
   intro hlrt; rw [lrtRateClass_def] at hlrt; rcases hlrt with ⟨_, _, _, d, hlim_s, hlim_D⟩
   obtain ⟨hI, hII, _⟩ := scalarCounterexample_assumptions
-  have hI_M := assumptionI_mono hI fun _ ↦ Set.singleton_subset_iff.mpr (Set.mem_insert _ _)
+  have hI_M := assumptionI_comp hI (fun _ : Unit ↦ true)
   have hII_M := assumptionII_mono hII fun _ ↦ Set.singleton_subset_iff.mpr (Set.mem_insert _ _)
   have hd_eq : d = -(klScalarDiv 2) / 2 :=
     tendsto_nhds_unique hlim_s (tendsto_log_simpleMissProb_div_n hI_M hII_M hα0 hα1)
@@ -610,12 +638,13 @@ theorem scalarCounterexample_fFactor_exponential_growth :
         field_simp; ring,
       Real.sqrt_div (by positivity), Real.sqrt_sq (by norm_num)]
 
-/-- **Case-2 Refutation of Theorem 1 (`\eqref{Theor1}` outer) and Example 1 (`\eqref{example1d}`)**:
+/-- **Refutation of Theorem 1 (Eq. (25) outer) and Example 1 (Eq. (99))**:
 Under all standing hypotheses (`AssumptionI`, `AssumptionII`, `Commute`, `0 < α < 1`),
 `{2 I_n, ν₂ I_n}` belongs to `MinimaxRateClass` for `M_n = 2 I_n`, yet fails `LRTRateClass` for
 every level-`α` LRT threshold sequence `γ` and has exponentially growing `fFactor`. -/
 theorem theorem_1_outer_and_example_1_refuted {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) :
-    AssumptionI (fun n ↦ {scalarCounterexampleM n, scalarCounterexampleV n}) (klScalarDiv 2) ∧
+    AssumptionI (fun b : Bool ↦ fun n ↦
+      if b then scalarCounterexampleM n else scalarCounterexampleV n) (fun _ ↦ klScalarDiv 2) ∧
     AssumptionII (fun n ↦ {scalarCounterexampleM n, scalarCounterexampleV n}) ∧
     (∀ n, Commute (scalarCounterexampleM n) (scalarCounterexampleV n)) ∧
     MinimaxRateClass α scalarCounterexampleM
@@ -632,7 +661,7 @@ theorem theorem_1_outer_and_example_1_refuted {α : ℝ} (hα0 : 0 < α) (hα1 :
   exact ⟨hI, hII, hcomm, scalarCounterexample_minimaxRateClass hα0 hα1,
     fun _ hγ ↦ scalarCounterexample_not_lrtRateClass hα0 hα1 hγ, hbase, hf⟩
 
-/-! ### 3. Counterexample to reverse LRT inclusion (`\eqref{Theor1}`) -/
+/-! ### 3. Counterexample to reverse LRT inclusion (Eq. (25)) -/
 
 /-- Reference diagonal sequence `M_n = diag(1/2, 2, ..., 2)` for the reverse LRT inclusion
 counterexample. -/
@@ -661,24 +690,29 @@ private lemma diagCounterexampleV_pos (n : ℕ) (i : Fin n) :
   split_ifs <;> norm_num
 
 theorem diagCounterexample_assumptions :
-    AssumptionI (fun n ↦ {diagCounterexampleM n, diagCounterexampleV n}) (klScalarDiv 2) ∧
+    AssumptionI (fun b : Bool ↦ fun n ↦
+      if b then diagCounterexampleM n else diagCounterexampleV n) (fun _ ↦ klScalarDiv 2) ∧
     AssumptionII (fun n ↦ {diagCounterexampleM n, diagCounterexampleV n}) ∧
     ∀ n, Commute (diagCounterexampleM n) (diagCounterexampleV n) := by
-  have hI : AssumptionI (fun n ↦ {diagCounterexampleM n, diagCounterexampleV n})
-      (klScalarDiv 2) := by
+  have hI : AssumptionI (fun b : Bool ↦ fun n ↦
+      if b then diagCounterexampleM n else diagCounterexampleV n) (fun _ ↦ klScalarDiv 2) := by
     rw [assumptionI_iff]
-    refine ⟨klScalarDiv_pos (by norm_num) (by norm_num),
-      by rintro n A (rfl | rfl) <;> exact Matrix.posDef_diagonal_iff.mpr (by
-        first | exact diagCounterexampleM_pos n | exact diagCounterexampleV_pos n),
+    refine ⟨fun _ ↦ klScalarDiv_pos (by norm_num) (by norm_num),
+      fun b n ↦ by
+        cases b <;> simp only [Bool.false_eq_true, ↓reduceIte]
+        · exact Matrix.posDef_diagonal_iff.mpr (diagCounterexampleV_pos n)
+        · exact Matrix.posDef_diagonal_iff.mpr (diagCounterexampleM_pos n),
       fun ε hε ↦ ?_⟩
     let K : ℝ := max |klScalarDiv (1 / 2) - klScalarDiv 2| |klScalarDiv 1 - klScalarDiv 2|
     obtain ⟨N0, hN0⟩ := exists_nat_gt (K / ε)
-    refine ⟨max N0 1, fun n hn A hA hApd ↦ ?_⟩
+    refine ⟨max N0 1, fun n hn b hApd ↦ ?_⟩
     have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr (le_trans (le_max_right N0 1) hn)
     have hK_lt : K < (n : ℝ) * ε := (div_lt_iff₀ hε).mp
       (lt_of_lt_of_le hN0 (Nat.cast_le.mpr (le_trans (le_max_left N0 1) hn)))
-    rw [show ∑ i : Fin n, klScalarDiv (hApd.1.eigenvalues i) = 2 * klDivOne A from by
-      rw [klDivOne_eq_sum_eigenvalues hApd]; ring]
+    have hkl_sum : ∑ i : Fin n, klScalarDiv (hApd.1.eigenvalues i) =
+        2 * klDivOne (if b then diagCounterexampleM n else diagCounterexampleV n) := by
+      rw [klDivOne_eq_sum_eigenvalues hApd]; ring
+    rw [hkl_sum]
     obtain ⟨m, rfl⟩ :=
       Nat.exists_eq_succ_of_ne_zero (Nat.succ_le_iff.mp (le_trans (le_max_right N0 1) hn)).ne'
     have hbound : ∀ {d : Fin (m + 1) → ℝ}, (∀ i, 0 < d i) →
@@ -696,9 +730,9 @@ theorem diagCounterexample_assumptions :
         rcases h0 with h0 | h0 <;> rw [h0] <;> [exact le_max_left _ _; exact le_max_right _ _]
       exact (mul_le_mul_of_nonneg_left hle_K (inv_nonneg.mpr hn_pos.le)).trans_lt
         ((inv_mul_lt_iff₀ hn_pos).mpr hK_lt)
-    rcases hA with rfl | rfl
-    · exact diagCounterexampleM_def _ ▸ hbound (diagCounterexampleM_pos _) (Or.inl rfl) fun _ ↦ rfl
+    cases b <;> simp only [↓reduceIte, Bool.false_eq_true]
     · exact diagCounterexampleV_def _ ▸ hbound (diagCounterexampleV_pos _) (Or.inr rfl) fun _ ↦ rfl
+    · exact diagCounterexampleM_def _ ▸ hbound (diagCounterexampleM_pos _) (Or.inl rfl) fun _ ↦ rfl
   have hII : AssumptionII (fun n ↦ {diagCounterexampleM n, diagCounterexampleV n}) := by
     rw [assumptionII_def]
     refine ⟨1, one_pos, 2, by norm_num, 1, fun n hn A hA ↦ ?_⟩
@@ -734,7 +768,7 @@ theorem diagCounterexample_lrtRateClass {α : ℝ} (hα0 : 0 < α) (hα1 : α < 
       (fun n ↦ acceptRegion (diagCounterexampleM n)
         (klDivOne (diagCounterexampleM n) - mu0 α (diagCounterexampleM n))) := by
   obtain ⟨hI, hII, _⟩ := diagCounterexample_assumptions
-  have hI_M := assumptionI_mono hI fun _ ↦ Set.singleton_subset_iff.mpr (Set.mem_insert _ _)
+  have hI_M := assumptionI_comp hI (fun _ : Unit ↦ true)
   have hII_M := assumptionII_mono hII fun _ ↦ Set.singleton_subset_iff.mpr (Set.mem_insert _ _)
   have hM_pd : ∀ n, (diagCounterexampleM n).PosDef :=
     fun n ↦ diagCounterexampleM_def n ▸ Matrix.posDef_diagonal_iff.mpr (diagCounterexampleM_pos n)
@@ -869,13 +903,14 @@ theorem diagCounterexample_lrtRateClass {α : ℝ} (hα0 : 0 < α) (hα1 : α < 
     by rintro n A (rfl | rfl) <;> [exact hM_pd n; exact hV_pd n],
     -(klScalarDiv 2) / 2, hlim_s, hlim_D⟩
 
-/-- **Case-2 Refutation of the reverse LRT inclusion in Theorem 1 (`\eqref{Theor1}`)**:
+/-- **Refutation of the reverse LRT inclusion in Theorem 1 (Eq. (25))**:
 Under all standing hypotheses (`AssumptionI`, `AssumptionII`, `Commute`, `0 < α < 1`),
 `{M_n, V_n}` with `M_n = diag(1/2, 2, ..., 2)` and `V_n = diag(1, 2, ..., 2)` belongs to
 `LRTRateClass` (and `MinimaxRateClass`), yet for every `n ≥ 1`, `I_n + V_n⁻¹ - M_n⁻¹` fails to be
 positive definite and `p_{V_n} / p_{M_n}` is not integrable under `P_{I_n}`. -/
 theorem theorem_1_reverse_lrt_inclusion_refuted {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) :
-    AssumptionI (fun n ↦ {diagCounterexampleM n, diagCounterexampleV n}) (klScalarDiv 2) ∧
+    AssumptionI (fun b : Bool ↦ fun n ↦
+      if b then diagCounterexampleM n else diagCounterexampleV n) (fun _ ↦ klScalarDiv 2) ∧
     AssumptionII (fun n ↦ {diagCounterexampleM n, diagCounterexampleV n}) ∧
     (∀ n, Commute (diagCounterexampleM n) (diagCounterexampleV n)) ∧
     LRTRateClass α diagCounterexampleM

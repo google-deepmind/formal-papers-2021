@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tobias Ekholm, Piotr Kucharski, Pietro
-   Longhi, "Knot homologies and generalized quiver partition functions", arXiv:2108.12645 (v1),
+   Longhi, "Knot homologies and generalized quiver partition functions", arXiv:2108.12645 (v2),
    https://arxiv.org/abs/2108.12645. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -31,9 +31,9 @@ axioms.
 ## Source correspondence
 
 Formalizes Sections 3.6.2, 3.6.3, and 5.1 (`conj:prequivers` / Conjecture 5.1, `eq:Q and preQ`,
-`eq:3_1 quiver`, `eq:3_1 prequiver linked`, `eq:3_1 prequiver unlinked`) of `arXiv:2108.12645v1`.
+`eq:3_1 quiver`, `eq:3_1 prequiver linked`, `eq:3_1 prequiver unlinked`) of `arXiv:2108.12645v2`.
 
-## Formalization Notes (`arXiv:2108.12645v1`)
+## Formalization Notes (`arXiv:2108.12645v2`)
 
 - Section 3.6.3 refined canceling-pair identity carries an extra factor `q^(μ r^2 - μ r)` on the
   displayed RHS (`r = 2, t = 0`); `cancelingPair_refined_deformation` proves `μ ρ r^2 + 2 μ r S`.

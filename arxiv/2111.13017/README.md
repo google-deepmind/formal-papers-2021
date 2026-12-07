@@ -1,5 +1,7 @@
 # Lean 4 Formalization of `arXiv:2111.13017v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Yi Zhang, Xianzheng Jia, and Gongsheng Li, *Uniqueness in determination
 of the fractional order in the TFDE using one measurement* (`arXiv:2111.13017v1`). **Theorem 2**
 (`Identification_orders_one-data.tex:283-285`, `arXiv:2111.13017v1`) is false as stated under all
@@ -34,21 +36,6 @@ eq. (2.3), repaired Lemma 2, Lemma 3, Lemma 4, repaired Corollary 1, the Section
 verification, **Theorem 1** (local well-posedness), and the closed-form algebraic formulas of
 Examples 1 and 2 — are formally proved in full. Figures 1 and 2 in Section 4.3 are numerical
 plots of $F(\alpha) - d$ and carry no additional formal theorem statements.
-
-## Refuted Key Results
-
-- **Theorem 2** (`Identification_orders_one-data.tex:283-285`, `arXiv:2111.13017v1`): formally
-  refuted by `Papers.arxiv_2111_13017.not_theorem_two_conditional_uniqueness` and
-  `Papers.arxiv_2111_13017.theorem_two_counterexample_all_points` (with joint
-  standing-hypothesis non-vacuity proved in
-  `Papers.arxiv_2111_13017.theorem_two_hypotheses_nonempty` and auxiliary higher-mode
-  sign-change remark in `Papers.arxiv_2111_13017.higher_mode_sign_change_on_Ioo`). For
-  $D = 1/100$, $T = 2$, $\Sigma = \{1\}$, $f(x) = \sin(x)$ (satisfying $f_1 \sin(x) \ge 0$ on
-  $(0, \pi)$ and the Caputo TFDE forward problem (3.1)–(3.3)), and $t_1 = 1$, there exist distinct
-  orders $\alpha_1 < \alpha_2$ in $(0, 1)$ with $u(\alpha_1)(x_0, 1) = u(\alpha_2)(x_0, 1)$ for
-  every $x_0 \in (0, \pi)$. See [Formalization Notes](#formalization-notes). Downstream results not formalized
-  (depend on refuted Theorem 2): None (Lemmas 1–4, Corollary 1, Theorem 1, and the algebraic
-  identities of Examples 1–2 do not depend on Theorem 2).
 
 ## Module Map
 
@@ -108,7 +95,7 @@ standing and local hypotheses of the source preprint.
     already forces $\Sigma_N \subseteq \{1\}$. The counterexample above satisfies this literal
     hypothesis with $\Sigma_N = \{1\}$.
 - **Downstream impact**: None of the remaining numbered results (Lemmas 1–4, Corollary 1,
-  Theorem 1) depend on Theorem 2.
+  Theorem 1, and the algebraic identities of Examples 1–2) depend on Theorem 2.
 
 ### 2. Lemma 2 (`Identification_orders_one-data.tex:131-134`, `arXiv:2111.13017v1`) — Repaired
 

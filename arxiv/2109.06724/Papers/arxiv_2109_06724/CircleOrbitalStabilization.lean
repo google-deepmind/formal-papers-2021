@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jose Guadalupe Romero, Bowen Yi, "Immersion
    and invariance orbital stabilization of underactuated mechanical systems with collocated
-   pre-feedback", arXiv:2109.06724 (v1), https://arxiv.org/abs/2109.06724. Original paper
+   pre-feedback", arXiv:2109.06724 (v2), https://arxiv.org/abs/2109.06724. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ public import Papers.arxiv_2109_06724.TargetPotentialWell
 # Scalar Shaping Integral, Non-Isolated Orbit Continuum, and Unconditional `𝕊 × ℝ` Stabilization
 
 This module completes three analytical components of Section 3 and the Appendix of Romero and Yi
-(`arXiv:2109.06724v1`):
+(`arXiv:2109.06724v2`):
 
 1. **Remark 1** (Section 3, lines 533–535): scalar quadrature existence and matching identity for
    `𝒦(x₁) = ∫₀^{x₁} (𝔰(τ) - m_{uu}(τ)) / m_{au}(τ) dτ` on open and closed intervals when
@@ -63,7 +63,7 @@ This module completes three analytical components of Section 3 and the Appendix 
 
 - Section 2 (line 388, `q ∈ 𝕊 × ℝ`), Section 3 (`\label{sec4}`, **A2–A3**, Remark 1 lines 533–535,
   Proposition 2 `\label{pro2}`, Remark 2 lines 876–879), and Appendix (Proposition 1 `\label{pro1}`,
-  line 1333) of `arXiv:2109.06724v1`.
+  line 1333) of `arXiv:2109.06724v2`.
 
 ## Formalization Notes
 

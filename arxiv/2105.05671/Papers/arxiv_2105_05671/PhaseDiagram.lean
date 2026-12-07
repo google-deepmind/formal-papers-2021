@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arkadiusz Bochniak, Leszek Hadasz,
    Piotr Korcyl, Błażej Ruba, "Dynamics of a lattice 2-group gauge theory model",
-   arXiv:2105.05671 (v1), https://arxiv.org/abs/2105.05671, DOI: 10.1007/JHEP09(2021)068.
+   arXiv:2105.05671 (v2), https://arxiv.org/abs/2105.05671, DOI: 10.1007/JHEP09(2021)068.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2105_05671.Duality
 
 This module formalizes the four renormalization-group fixed-point regimes of Section 2.4
 (`main.tex:345-365`) and the analytical order-parameter scaling and phase-distinction laws of
-Section 3.3 (`\label{sec:MC3}`, `main.tex:465-520`) of `arXiv:2105.05671v1`:
+Section 3.3 (`\label{sec:MC3}`, `main.tex:465-520`) of `arXiv:2105.05671v2`:
 - Topological-sector Boltzmann state sums and expectations (`sectorStateSum`, `sectorPartitionFn`,
   `sectorExpectation`), and exact independence of $\langle P_\mu \rangle$ from both $J_2$ and the
   topological charge sector $Q$ (`sectorExpectation_polyakovLoopAvg_eq_wegner`, `main.tex:503`).

@@ -18,7 +18,7 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 Dynamical evolution equations under the adjoint Taylor diffusion operator $\partial_t - L^\star$
 for three-dimensional incompressible viscous flows from Section 2 (lines 245–321) of Jiawei Li and
 Zhongmin Qian, *"The vortex dynamics in incompressible viscous turbulent flows"*
-(`arXiv:2101.00375v1`), proved under standard Lean axioms.
+(`arXiv:2101.00375v2`), proved under standard Lean axioms.
 
 ## Main declarations
 * `vorticity_sub_taylorAdjoint_eq` — vorticity transport $(\partial_t - L^\star)\omega = S\omega$

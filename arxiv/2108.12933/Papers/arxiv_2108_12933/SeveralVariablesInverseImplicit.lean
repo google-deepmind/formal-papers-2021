@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Khodr Shamseddine, "On the analyticity of
    WLUD^\infty functions of one variable and WLUD^\infty functions of several variables in a
-   complete non-Archimedean valued field", arXiv:2108.12933 (v1),
+   complete non-Archimedean valued field", arXiv:2108.12933 (v2),
    https://arxiv.org/abs/2108.12933. Original paper copyright (c) 2021 Khodr Shamseddine,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -26,7 +26,7 @@ Function Theorem for weakly locally uniformly differentiable (WLUD) maps over a 
 non-Archimedean ordered field `𝒩` with Archimedean skeleton group under standard Lean axioms,
 following Section 2 of Khodr Shamseddine, *"On the analyticity of $\mathrm{WLUD}^\infty$ functions
 of one variable and $\mathrm{WLUD}^\infty$ functions of several variables in a complete
-non-Archimedean valued field"* (`arXiv:2108.12933v1`).
+non-Archimedean valued field"* (`arXiv:2108.12933v2`).
 
 ## Main declarations
 
@@ -39,8 +39,8 @@ non-Archimedean valued field"* (`arXiv:2108.12933v1`).
 
 ## Source correspondence
 
-* Section 2, Inverse Function Theorem (``, lines 233–243 of `arXiv:2108.12933v1`).
-* Section 2, Implicit Function Theorem (lines 252–267 of `arXiv:2108.12933v1`).
+* Section 2, Inverse Function Theorem (``, lines 233–243 of `arXiv:2108.12933v2`).
+* Section 2, Implicit Function Theorem (lines 252–267 of `arXiv:2108.12933v2`).
 
 ## Formalization Notes
 

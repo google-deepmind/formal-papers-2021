@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2107.09039"
-  description: "Lean 4 formalization of \"Engineering geometrically flat Chern bands with Fubini-Study Kähler structure\" (arXiv:2107.09039v1)."
+  description: "Lean 4 formalization of \"Engineering geometrically flat Chern bands with Fubini-Study Kähler structure\" (arXiv:2107.09039v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2107.09039"
     source_category: "arxiv"
     arxiv: "2107.09039"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-07-19"
     updated_date: "2021-09-27"
     doi: "10.1103/PhysRevB.104.115160"

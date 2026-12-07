@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2109.02761"
     source_category: "arxiv"
     arxiv: "2109.02761"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     doi: "10.3934/fods.2021023"
 
 related_formalizations:

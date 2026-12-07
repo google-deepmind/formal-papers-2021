@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andreas Oslandsbotn, Zeljko Kereta,
    Valeriya Naumova, Yoav Freund, Alexander Cloninger, "StreaMRAK a Streaming Multi-Resolution
-   Adaptive Kernel Algorithm", arXiv:2108.10411 (v1), https://arxiv.org/abs/2108.10411. Original
+   Adaptive Kernel Algorithm", arXiv:2108.10411 (v2), https://arxiv.org/abs/2108.10411. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ This module formalizes the residual recurrence, spectral convergence theorem, Ga
 minimum-eigenvalue monotonicity, and spectrally band-limited subspace contraction for the full-KRR
 Laplacian pyramid (LP) estimator of Andreas Oslandsbotn, Željko Kereta, Valeriya Naumova, Yoav
 Freund, and Alexander Cloninger, *"StreaMRAK a Streaming Multi-Resolution Adaptive Kernel
-Algorithm"* (`arXiv:2108.10411v1`), under standard Lean axioms:
+Algorithm"* (`arXiv:2108.10411v2`), under standard Lean axioms:
 
 1. **Spectral band-limiting and residual step contraction**: definition of spectrally band-limited
    residual vectors (`IsSpectrallyBandLimited`), Euclidean norm contraction under the KRR residual
@@ -60,7 +60,7 @@ Algorithm"* (`arXiv:2108.10411v1`), under standard Lean axioms:
 
 ## Source correspondence
 
-`manuscript.tex` and `Appendix.tex` (`arXiv:2108.10411v1`):
+`manuscript.tex` and `Appendix.tex` (`arXiv:2108.10411v2`):
 * Section 5.3, `Eq. (5.3)` (`manuscript.tex:579`) & `Appendix C`, `Lemma C.2`
   (`Appendix.tex:166-188`): `lpApprox_error_succ_eq_mat_mulVec`,
   `lp_eq_5_3_gaussian_counterexample`.
@@ -76,7 +76,7 @@ Algorithm"* (`arXiv:2108.10411v1`), under standard Lean axioms:
 
 ## Formalization Notes
 
-Two discrepancies in `arXiv:2108.10411v1` Section 5.3 are documented and witnessed in this module
+Two discrepancies in `arXiv:2108.10411v2` Section 5.3 are documented and witnessed in this module
 (see `README.md#formalization-notes`, items 1 and 3):
 1. **Off-by-one kernel level index in Eq. (5.3) and Theorem 5.1**: `manuscript.tex:579` writes
    $\widehat{f}^{(l+1)}([\mathbf{x}_n]) - f([\mathbf{x}_n]) = (\mathbf{I} - \mathbf{P}_{nn}^{(l)})

@@ -1,5 +1,7 @@
 # A New Method to Generate Superoscillating Functions and Supershifts
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Authors**: Y. Aharonov, F. Colombo, I. Sabadini, T. Shushi, D. C. Struppa, and J. Tollaksen
 - **Source**: *Proceedings of the Royal Society A* **477** (2021), 20210020, DOI
   `10.1098/rspa.2021.0020` (`arXiv:2101.06416v1`)

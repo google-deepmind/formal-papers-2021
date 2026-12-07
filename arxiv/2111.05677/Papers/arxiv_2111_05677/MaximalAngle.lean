@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sergio Albeverio, Alexander K. Motovilov,
-   "Optimal bounds on the speed of subspace evolution", arXiv:2111.05677v1,
+   "Optimal bounds on the speed of subspace evolution", arXiv:2111.05677v2,
    https://arxiv.org/abs/2111.05677, DOI: https://doi.org/10.1088/1751-8121/ac6bcf.
    Copyright © 2021 Sergio Albeverio, Alexander K. Motovilov (retained under CC BY 4.0,
    https://creativecommons.org/licenses/by/4.0/). Provided as-is without warranties
@@ -22,7 +22,7 @@ This module formalizes the operator-norm subspace metric, the Krein–Krasnosels
 maximal angle, the maximal angle between subspaces, block-diagonal square decompositions of
 projection differences, quantum pure-state transition probability bounds, and Brown's triangle
 inequality from Sections 1 and 3 of Sergio Albeverio and Alexander K. Motovilov,
-*Optimal bounds on the speed of subspace evolution* (`arXiv:2111.05677v1`):
+*Optimal bounds on the speed of subspace evolution* (`arXiv:2111.05677v2`):
 
 1. **One-dimensional pure-state angle identity (`\label{thetNaiv}`, eq. (1.8))**:
    for unit vectors `ψ₀, ψ₁`, the maximal angle between the one-dimensional subspaces `𝕜 ∙ ψ₀`
@@ -106,7 +106,7 @@ All declarations live in `namespace Papers.arxiv_2111_05677`.
 
 ## Source correspondence
 
-Cites `main.tex` (`arXiv:2111.05677v1`):
+Cites `main.tex` (`arXiv:2111.05677v2`):
 * `\label{thetNaiv}` (eq. (1.8), lines 366–371 and 440–442):
   `cos_vecAngle_eq`, `vecAngle_eq_arccos`,
   `vecAngle_eq_arccos_of_norm_eq_one`,

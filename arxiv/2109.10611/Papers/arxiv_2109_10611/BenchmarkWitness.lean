@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamad T. Shahab, Daniel E. Miller, "Model
-   Reference Adaptive Control with Linear-like Closed-loop Behavior", arXiv:2109.10611 (v1),
+   Reference Adaptive Control with Linear-like Closed-loop Behavior", arXiv:2109.10611 (v2),
    https://arxiv.org/abs/2109.10611. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -13,18 +13,15 @@ module
 public import Papers.arxiv_2109_10611.CausalRollout
 public import Papers.arxiv_2109_10611.Simulation
 public import Papers.arxiv_2109_10611.SpectralBounds
-import all Papers.arxiv_2109_10611.CausalRollout
-import all Papers.arxiv_2109_10611.EstimatorControl
-import all Papers.arxiv_2109_10611.Gluing
-import all Papers.arxiv_2109_10611.MainResult
-import all Papers.arxiv_2109_10611.Setup
-import all Papers.arxiv_2109_10611.Simulation
-import all Papers.arxiv_2109_10611.SpectralBounds
+import Papers.arxiv_2109_10611.EstimatorControl
+import Papers.arxiv_2109_10611.Gluing
+import Papers.arxiv_2109_10611.MainResult
+import Papers.arxiv_2109_10611.Setup
 
 /-!
 # Section VI Benchmark Instantiation and Standing-Hypothesis Non-Vacuity
 
-This module instantiates the main results of Shahab and Miller (`arXiv:2109.10611v1`)—namely
+This module instantiates the main results of Shahab and Miller (`arXiv:2109.10611v2`)—namely
 Theorem 1, Remark 3, and Remark 4—on the
 concrete Section VI second-order benchmark plant ($n = 2$, $m = 1$, $d = 1$, $n' = 2$) with
 causal unit square-wave reference command, nonzero initial state, bounded disturbance, and both
@@ -54,7 +51,7 @@ infinite and finite deadzone thresholds.
 
 ## Source correspondence
 
-- Section IV & Section VI (`\label{thm1}`, lines 1400–1465,
+- Section IV & Section VI (Theorem 1, lines 1400–1465,
   1917–2030): `Papers.arxiv_2109_10611.benchmarkNoisyRollout_theorem1`,
   `Papers.arxiv_2109_10611.benchmarkNoiseFreeRollout_theorem1`,
   `Papers.arxiv_2109_10611.benchmarkStandingNonvacuity`.

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Viswanathan Ramachandran, Gabriele Liga,
    Astrid Barreiro, Alex Alvarado, "Capacity Region Bounds for the K user Dispersive Nonlinear
-   Optical WDM Channel with Peak Power Constraints", arXiv:2110.09405 (v1),
+   Optical WDM Channel with Peak Power Constraints", arXiv:2110.09405 (v3),
    https://arxiv.org/abs/2110.09405. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ public import Papers.arxiv_2110_09405.OperationalCapacity
 
 Formalization of Definition 5 (`\label{timeshare}`, eq. (14)) and Proposition 4.1 (time-sharing
 achievability and convexity of $\mathcal{C}_K$, Example 2 `\label{ex:it}`) of Ramachandran, Liga,
-Barreiro, and Alvarado (`arXiv:2110.09405v1`), proved rigorously via $2M$-symbol zero guard-band
+Barreiro, and Alvarado (`arXiv:2110.09405v3`), proved rigorously via $2M$-symbol zero guard-band
 block concatenation, in Lean with standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Main declarations
@@ -49,7 +49,7 @@ block concatenation, in Lean with standard axioms (`propext`, `Classical.choice`
 
 ## Source correspondence
 
-From `arxiv.tex` (`arXiv:2110.09405v1`, Section II-B):
+From `arxiv.tex` (`arXiv:2110.09405v3`, Section II-B):
 - Definition 5 (`\label{timeshare}`, eq. (14)) and time-sharing achievability / Example 2
   (`\label{ex:it}`, Fig. `\ref{fig:capillus}`): `timeShareTuple`, `concatWDMCode`,
   `wdmCodeErrorProb_concatWDMCode_le`, `timeShareTuple_mem_capacityRegion`,

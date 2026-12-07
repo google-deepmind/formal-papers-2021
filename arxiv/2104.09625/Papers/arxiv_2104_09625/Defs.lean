@@ -11,6 +11,7 @@ module
 -/
 
 public import PaperLib.Analysis.PDE.ConservationLaw
+public import PaperLib.NumericalAnalysis.NeuralNetwork.ConvolutionalNetwork.Basic
 public import PaperLib.NumericalAnalysis.NeuralNetwork.Operations
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
@@ -33,7 +34,7 @@ Nets: A Deep Recurrent Framework for Solving Evolution PDEs* (`arXiv:2104.09625`
      as `I 1 - I 0`.
    - `conv1DSum`: the standard stencil-weighted convolution (`I y * K (y - x)`), which realizes
      translation-invariant finite-difference schemes and bridges directly to
-     `NeuralNetwork.Conv1DLayer.validEval`.
+     `PaperLib.NeuralNetwork.Conv1DLayer.validEval`.
 3. **Matrix reformulation of 1D convolutional layers**: flattening/unflattening equivalences
    `flattenSeq` / `unflattenSeq` / `flattenLinearEquiv`, explicit Toeplitz-block matrix
    `convMatrix`, fully-connected layer conversion `convToAffineLayer`, exact evaluation agreement
@@ -77,52 +78,7 @@ From `FD_Net_Final.tex` (`arXiv:2104.09625`, Sections 2.1–2.2):
 See `README.md#formalization-notes` Item 1 regarding Eq. (2) (`I(x)` vs `I(y)`).
 -/
 
-@[expose] public section
-
-namespace NeuralNetwork
-
-open scoped BigOperators
-
-/-- Output sequence length for a valid-mode 1D convolution. -/
-def validOutLen (seqLen kSize : ℕ) : ℕ :=
-  seqLen + 1 - kSize
-
-lemma validOutLen_def (seqLen kSize : ℕ) :
-    validOutLen seqLen kSize = seqLen + 1 - kSize := rfl
-
-/-- A 1D convolutional layer with `inCh` input channels, `outCh` output channels, and kernel
-size `kSize`. -/
-structure Conv1DLayer (inCh outCh kSize : ℕ) where
-  kernel : Fin outCh → Fin kSize → Fin inCh → ℝ
-  bias : Fin outCh → ℝ
-
-namespace Conv1DLayer
-
-/-- Valid-mode evaluation of a 1D convolutional layer on a sequence of length `seqLen`. -/
-def validEval {inCh outCh kSize seqLen : ℕ} (L : Conv1DLayer inCh outCh kSize)
-    (x : Fin seqLen → Fin inCh → ℝ) (t : Fin (validOutLen seqLen kSize))
-    (c : Fin outCh) : ℝ :=
-  (∑ k : Fin kSize, ∑ i : Fin inCh,
-    L.kernel c k i * x ⟨t.1 + k.1, by
-      have hk := k.2
-      have ht : t.1 < seqLen + 1 - kSize := by
-        simpa only [validOutLen_def] using t.2
-      omega⟩ i) + L.bias c
-
-lemma validEval_apply {inCh outCh kSize seqLen : ℕ} (L : Conv1DLayer inCh outCh kSize)
-    (x : Fin seqLen → Fin inCh → ℝ) (t : Fin (validOutLen seqLen kSize))
-    (c : Fin outCh) :
-    L.validEval x t c =
-      (∑ k : Fin kSize, ∑ i : Fin inCh,
-        L.kernel c k i * x ⟨t.1 + k.1, by
-          have hk := k.2
-          have ht : t.1 < seqLen + 1 - kSize := by
-            simpa only [validOutLen_def] using t.2
-          omega⟩ i) + L.bias c := rfl
-
-end Conv1DLayer
-
-end NeuralNetwork
+public section
 
 namespace Papers.arxiv_2104_09625
 
@@ -134,7 +90,7 @@ section FiniteDifferenceStencil
 
 /-- One explicit finite-difference time-step update
 $u^{(n)}(x) = \sum_{y \in N(x)} \alpha(x, y)\, u^{(n-1)}(y)$ over a finite neighborhood `N x`. -/
-def fdStencilStep {ι : Type*} (N : ι → Finset ι) (α : ι → ι → ℝ)
+@[expose] def fdStencilStep {ι : Type*} (N : ι → Finset ι) (α : ι → ι → ℝ)
     (uPrev : ι → ℝ) (x : ι) : ℝ :=
   ∑ y ∈ N x, α x y * uPrev y
 
@@ -203,7 +159,7 @@ section ConvolutionComparison
 
 /-- Literal expression written in Eq. (2) of the source preprint:
 `∑ y ∈ N x, I x * K (y - x)`. -/
-def conv1DLiteral (N : ℤ → Finset ℤ) (I K : ℤ → ℝ) (x : ℤ) : ℝ :=
+@[expose] def conv1DLiteral (N : ℤ → Finset ℤ) (I K : ℤ → ℝ) (x : ℤ) : ℝ :=
   ∑ y ∈ N x, I x * K (y - x)
 
 /-- Definitional unfolding of `conv1DLiteral`. -/
@@ -230,7 +186,7 @@ theorem erratum_conv1DLiteral_cannot_realize_fd_stencil :
 /-- Repaired 1D stencil-weighted convolution operator
 $\mathrm{Conv}(x, I; K) = \sum_{y \in N(x)} I(y)\, K(y - x)$
 (replacing `I(x)` by `I(y)` in Eq. (2)). -/
-def conv1DSum (N : ℤ → Finset ℤ) (I K : ℤ → ℝ) (x : ℤ) : ℝ :=
+@[expose] def conv1DSum (N : ℤ → Finset ℤ) (I K : ℤ → ℝ) (x : ℤ) : ℝ :=
   ∑ y ∈ N x, I y * K (y - x)
 
 /-- Definitional unfolding of `conv1DSum`. -/
@@ -251,21 +207,21 @@ theorem conv1DSum_eq_fdStencilStep (offsets : Finset ℤ) (coeff : ℤ → ℝ)
   refine Finset.sum_congr rfl fun y _ ↦ ?_
   ring
 
-/-- Bridge to `NeuralNetwork.Conv1DLayer.validEval`: a single-channel zero-bias 1D convolutional
-layer `L : NeuralNetwork.Conv1DLayer 1 1 kSize` evaluated at `t` agrees with `conv1DSum` over
-the forward window `{(t : ℤ) + k | k < kSize}` when `I` extends `x` on `Fin seqLen`. -/
+/-- Bridge to `PaperLib.NeuralNetwork.Conv1DLayer.validEval`: a single-channel zero-bias 1D
+convolutional layer `L : PaperLib.NeuralNetwork.Conv1DLayer 1 1 kSize` evaluated at `t` agrees
+with `conv1DSum` over the forward window `{(t : ℤ) + k | k < kSize}` when `I` extends `x` on
+`Fin seqLen`. -/
 theorem conv1DSum_eq_conv1DLayer_validEval {kSize seqLen : ℕ}
-    (L : NeuralNetwork.Conv1DLayer 1 1 kSize) (hb : L.bias = 0)
+    (L : PaperLib.NeuralNetwork.Conv1DLayer 1 1 kSize) (hb : L.bias = 0)
     (x : Fin seqLen → Fin 1 → ℝ) (I : ℤ → ℝ)
     (hI : ∀ s : Fin seqLen, I (s.1 : ℤ) = x s 0)
     (K : ℤ → ℝ) (hK : ∀ k : Fin kSize, K (k.1 : ℤ) = L.kernel 0 k 0)
-    (t : Fin (NeuralNetwork.validOutLen seqLen kSize)) :
+    (t : Fin (PaperLib.NeuralNetwork.validOutLen seqLen kSize)) :
     conv1DSum (fun z ↦ (Finset.range kSize).image fun k : ℕ ↦ z + (k : ℤ)) I K (t.1 : ℤ) =
       L.validEval x t 0 := by
-  have ht : t.1 < seqLen + 1 - kSize := by
-    simpa only [NeuralNetwork.validOutLen_def] using t.2
-  rw [conv1DSum_def, NeuralNetwork.Conv1DLayer.validEval_apply, hb, Pi.zero_apply, add_zero,
-    Finset.sum_image]
+  have ht : t.1 < seqLen + 1 - kSize := t.2
+  rw [conv1DSum_def, PaperLib.NeuralNetwork.Conv1DLayer.validEval_apply, hb, Pi.zero_apply,
+    add_zero, Finset.sum_image]
   · rw [← Fin.sum_univ_eq_sum_range]
     refine Finset.sum_congr rfl fun k _ ↦ ?_
     rw [Fin.sum_univ_one]
@@ -286,13 +242,13 @@ section ConvToAffine
 
 /-- Flatten a multichannel sequence `Fin seqLen → Fin ch → ℝ` into `Fin (seqLen * ch) → ℝ`
 via `finProdFinEquiv`. -/
-def flattenSeq {seqLen ch : ℕ} (x : Fin seqLen → Fin ch → ℝ) : Fin (seqLen * ch) → ℝ :=
+@[expose] def flattenSeq {seqLen ch : ℕ} (x : Fin seqLen → Fin ch → ℝ) : Fin (seqLen * ch) → ℝ :=
   fun idx ↦
     let p := finProdFinEquiv.symm idx
     x p.1 p.2
 
 /-- Unflatten a coordinate vector `Fin (seqLen * ch) → ℝ` back into `Fin seqLen → Fin ch → ℝ`. -/
-def unflattenSeq {seqLen ch : ℕ} (v : Fin (seqLen * ch) → ℝ) : Fin seqLen → Fin ch → ℝ :=
+@[expose] def unflattenSeq {seqLen ch : ℕ} (v : Fin (seqLen * ch) → ℝ) : Fin seqLen → Fin ch → ℝ :=
   fun t c ↦ v (finProdFinEquiv (t, c))
 
 /-- Definitional unfolding of `flattenSeq`. -/
@@ -324,7 +280,7 @@ lemma flattenSeq_unflattenSeq {seqLen ch : ℕ} (v : Fin (seqLen * ch) → ℝ) 
 
 /-- Linear equivalence `(Fin seqLen → Fin ch → ℝ) ≃ₗ[ℝ] (Fin (seqLen * ch) → ℝ)` given by
 `flattenSeq` and `unflattenSeq`. -/
-def flattenLinearEquiv (seqLen ch : ℕ) :
+@[expose] def flattenLinearEquiv (seqLen ch : ℕ) :
     (Fin seqLen → Fin ch → ℝ) ≃ₗ[ℝ] (Fin (seqLen * ch) → ℝ) where
   toFun := flattenSeq
   map_add' _ _ := rfl
@@ -341,11 +297,12 @@ lemma flattenLinearEquiv_apply {seqLen ch : ℕ} (x : Fin seqLen → Fin ch → 
 lemma flattenLinearEquiv_symm_apply {seqLen ch : ℕ} (v : Fin (seqLen * ch) → ℝ) :
     (flattenLinearEquiv seqLen ch).symm v = unflattenSeq v := rfl
 
-/-- Equivalent weight matrix of a valid-mode `NeuralNetwork.Conv1DLayer` acting on flattened
-input sequences of length `seqLen`. -/
-def convMatrix {inCh outCh kSize : ℕ} (L : NeuralNetwork.Conv1DLayer inCh outCh kSize)
-    (seqLen : ℕ) :
-    Matrix (Fin (NeuralNetwork.validOutLen seqLen kSize * outCh)) (Fin (seqLen * inCh)) ℝ :=
+/-- Equivalent weight matrix of a valid-mode `PaperLib.NeuralNetwork.Conv1DLayer` acting on
+flattened input sequences of length `seqLen`. -/
+@[expose] def convMatrix {inCh outCh kSize : ℕ}
+    (L : PaperLib.NeuralNetwork.Conv1DLayer inCh outCh kSize) (seqLen : ℕ) :
+    Matrix (Fin (PaperLib.NeuralNetwork.validOutLen seqLen kSize * outCh))
+      (Fin (seqLen * inCh)) ℝ :=
   Matrix.of fun row col ↦
     let outIdx := finProdFinEquiv.symm row
     let inIdx := finProdFinEquiv.symm col
@@ -355,9 +312,9 @@ def convMatrix {inCh outCh kSize : ℕ} (L : NeuralNetwork.Conv1DLayer inCh outC
       0
 
 /-- Definitional entry formula for `convMatrix`. -/
-lemma convMatrix_apply {inCh outCh kSize : ℕ} (L : NeuralNetwork.Conv1DLayer inCh outCh kSize)
-    (seqLen : ℕ)
-    (row : Fin (NeuralNetwork.validOutLen seqLen kSize * outCh))
+lemma convMatrix_apply {inCh outCh kSize : ℕ}
+    (L : PaperLib.NeuralNetwork.Conv1DLayer inCh outCh kSize) (seqLen : ℕ)
+    (row : Fin (PaperLib.NeuralNetwork.validOutLen seqLen kSize * outCh))
     (col : Fin (seqLen * inCh)) :
     convMatrix L seqLen row col =
       let outIdx := finProdFinEquiv.symm row
@@ -370,8 +327,8 @@ lemma convMatrix_apply {inCh outCh kSize : ℕ} (L : NeuralNetwork.Conv1DLayer i
 /-- Special Toeplitz-banded sparsity: entries of `convMatrix` vanish outside the local kernel
 window `t ≤ s < t + kSize`. -/
 theorem convMatrix_eq_zero_of_not_in_window {inCh outCh kSize : ℕ}
-    (L : NeuralNetwork.Conv1DLayer inCh outCh kSize) (seqLen : ℕ)
-    (t : Fin (NeuralNetwork.validOutLen seqLen kSize)) (c : Fin outCh)
+    (L : PaperLib.NeuralNetwork.Conv1DLayer inCh outCh kSize) (seqLen : ℕ)
+    (t : Fin (PaperLib.NeuralNetwork.validOutLen seqLen kSize)) (c : Fin outCh)
     (s : Fin seqLen) (i : Fin inCh) (hnot : ¬ (t.1 ≤ s.1 ∧ s.1 < t.1 + kSize)) :
     convMatrix L seqLen (finProdFinEquiv (t, c)) (finProdFinEquiv (s, i)) = 0 := by
   simp [convMatrix_apply, hnot]
@@ -380,15 +337,14 @@ theorem convMatrix_eq_zero_of_not_in_window {inCh outCh kSize : ℕ}
 offset `k`, the matrix entry at `((t, c), (t + k, i))` depends only on `(c, k, i)` and equals
 `L.kernel c k i`. -/
 theorem convMatrix_toeplitz_shift {inCh outCh kSize seqLen : ℕ}
-    (L : NeuralNetwork.Conv1DLayer inCh outCh kSize)
-    (t : Fin (NeuralNetwork.validOutLen seqLen kSize)) (c : Fin outCh)
+    (L : PaperLib.NeuralNetwork.Conv1DLayer inCh outCh kSize)
+    (t : Fin (PaperLib.NeuralNetwork.validOutLen seqLen kSize)) (c : Fin outCh)
     (k : Fin kSize) (i : Fin inCh) :
     convMatrix L seqLen (finProdFinEquiv (t, c))
         (finProdFinEquiv
           (⟨t.1 + k.1, by
             have hk := k.2
-            have ht : t.1 < seqLen + 1 - kSize := by
-              simpa only [NeuralNetwork.validOutLen_def] using t.2
+            have ht : t.1 < seqLen + 1 - kSize := t.2
             omega⟩, i)) =
       L.kernel c k i := by
   have hk := k.2
@@ -400,35 +356,37 @@ theorem convMatrix_toeplitz_shift {inCh outCh kSize seqLen : ℕ}
     simp
   · exact absurd (by omega : t.1 ≤ t.1 + k.1 ∧ t.1 + k.1 < t.1 + kSize) h
 
-/-- Reformulate a 1D convolutional layer `L : NeuralNetwork.Conv1DLayer inCh outCh kSize` on
-sequences of length `seqLen` as a fully-connected `NeuralNetwork.AffineLayer` with structured
+/-- Reformulate a 1D convolutional layer `L : PaperLib.NeuralNetwork.Conv1DLayer inCh outCh kSize`
+on sequences of length `seqLen` as a fully-connected `NeuralNetwork.AffineLayer` with structured
 matrix `convMatrix L seqLen` and repeated channel bias. -/
-def convToAffineLayer {inCh outCh kSize : ℕ} (L : NeuralNetwork.Conv1DLayer inCh outCh kSize)
-    (seqLen : ℕ) :
-    NeuralNetwork.AffineLayer (seqLen * inCh) (NeuralNetwork.validOutLen seqLen kSize * outCh)
-    where
+@[expose] def convToAffineLayer {inCh outCh kSize : ℕ}
+    (L : PaperLib.NeuralNetwork.Conv1DLayer inCh outCh kSize) (seqLen : ℕ) :
+    NeuralNetwork.AffineLayer (seqLen * inCh)
+      (PaperLib.NeuralNetwork.validOutLen seqLen kSize * outCh) where
   weight := convMatrix L seqLen
   bias := fun row ↦ L.bias (finProdFinEquiv.symm row).2
 
 @[simp, grind =]
 lemma convToAffineLayer_weight {inCh outCh kSize : ℕ}
-    (L : NeuralNetwork.Conv1DLayer inCh outCh kSize) (seqLen : ℕ) :
+    (L : PaperLib.NeuralNetwork.Conv1DLayer inCh outCh kSize) (seqLen : ℕ) :
     (convToAffineLayer L seqLen).weight = convMatrix L seqLen := rfl
 
 @[simp, grind =]
-lemma convToAffineLayer_bias {inCh outCh kSize : ℕ} (L : NeuralNetwork.Conv1DLayer inCh outCh kSize)
-    (seqLen : ℕ) (row : Fin (NeuralNetwork.validOutLen seqLen kSize * outCh)) :
+lemma convToAffineLayer_bias {inCh outCh kSize : ℕ}
+    (L : PaperLib.NeuralNetwork.Conv1DLayer inCh outCh kSize) (seqLen : ℕ)
+    (row : Fin (PaperLib.NeuralNetwork.validOutLen seqLen kSize * outCh)) :
     (convToAffineLayer L seqLen).bias row = L.bias (finProdFinEquiv.symm row).2 := rfl
 
 /-- Exact evaluation equivalence between `convToAffineLayer L seqLen` on flattened inputs and
 `L.validEval` followed by flattening. -/
 theorem eval_convToAffineLayer {inCh outCh kSize seqLen : ℕ}
-    (L : NeuralNetwork.Conv1DLayer inCh outCh kSize) (x : Fin seqLen → Fin inCh → ℝ) :
+    (L : PaperLib.NeuralNetwork.Conv1DLayer inCh outCh kSize)
+    (x : Fin seqLen → Fin inCh → ℝ) :
     (convToAffineLayer L seqLen).eval (flattenSeq x) = flattenSeq (L.validEval x) := by
   ext row
   obtain ⟨⟨t, c⟩, rfl⟩ := finProdFinEquiv.surjective row
   rw [NeuralNetwork.AffineLayer.eval_apply, flattenSeq_finProdFinEquiv,
-    NeuralNetwork.Conv1DLayer.validEval_apply]
+    PaperLib.NeuralNetwork.Conv1DLayer.validEval_apply]
   change (convMatrix L seqLen).mulVec (flattenSeq x) (finProdFinEquiv (t, c)) +
       L.bias (finProdFinEquiv.symm (finProdFinEquiv (t, c))).2 = _
   rw [Equiv.symm_apply_apply]
@@ -442,8 +400,7 @@ theorem eval_convToAffineLayer {inCh outCh kSize seqLen : ℕ}
       ∑ k : Fin kSize, ∑ i : Fin inCh,
         L.kernel c k i * x ⟨t.1 + k.1, by
           have hk := k.2
-          have ht : t.1 < seqLen + 1 - kSize := by
-            simpa only [NeuralNetwork.validOutLen_def] using t.2
+          have ht : t.1 < seqLen + 1 - kSize := t.2
           omega⟩ i := by
     let p : Fin seqLen → Prop := fun s ↦ t.1 ≤ s.1 ∧ s.1 < t.1 + kSize
     classical
@@ -464,8 +421,7 @@ theorem eval_convToAffineLayer {inCh outCh kSize seqLen : ℕ}
     refine Finset.sum_bij
       (fun k _ ↦ (⟨t.1 + k.1, by
         have hk := k.2
-        have ht : t.1 < seqLen + 1 - kSize := by
-          simpa only [NeuralNetwork.validOutLen_def] using t.2
+        have ht : t.1 < seqLen + 1 - kSize := t.2
         omega⟩ : Fin seqLen))
       (fun k _ ↦ Finset.mem_filter.mpr ⟨Finset.mem_univ _, by
         have hk := k.2
@@ -496,7 +452,7 @@ section ConservationSystems
 is a classical solution of the 1D conservation system $\partial_t u + \partial_x F(u) = 0$ on
 `Ω × I` if at every `(x, t) ∈ Ω × I`, `τ ↦ u x τ` is differentiable at `t`, `y ↦ F (u y t)` is
 differentiable at `x`, and the sum of their derivatives vanishes. -/
-def IsConservationSystemSolution {m : ℕ}
+@[expose] def IsConservationSystemSolution {m : ℕ}
     (F : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin m))
     (Ω I : Set ℝ) (u : ℝ → ℝ → EuclideanSpace ℝ (Fin m)) : Prop :=
   ∀ x ∈ Ω, ∀ t ∈ I,

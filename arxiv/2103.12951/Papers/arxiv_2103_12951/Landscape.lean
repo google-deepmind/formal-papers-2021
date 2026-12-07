@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amit Verma, Mark Lewis, "Goal Seeking
-   Quadratic Unconstrained Binary Optimization", arXiv:2103.12951 (v1),
+   Quadratic Unconstrained Binary Optimization", arXiv:2103.12951 (v2),
    https://arxiv.org/abs/2103.12951. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 # Landscape Local-Optima Bounds and Lemma 1 Errata Repair
 
 Combinatorial cardinality and monotonicity analysis of the QUBO local-optima estimators in
-Section 2 (Equations (1)–(4) and Lemma 1) of Verma and Lewis (`arXiv:2103.12951v1`), built
+Section 2 (Equations (1)–(4) and Lemma 1) of Verma and Lewis (`arXiv:2103.12951v2`), built
 under standard Lean axioms.
 
 ## Main declarations
@@ -42,7 +42,7 @@ under standard Lean axioms.
 
 ## Source correspondence
 
-Corresponds to `targetQv8a.tex` (`arXiv:2103.12951v1`),
+Corresponds to `targetQv8a.tex` (`arXiv:2103.12951v2`),
 Section 2, Equations (1)–(4) and Lemma 1 (lines 171–195).
 
 ## Formalization Notes

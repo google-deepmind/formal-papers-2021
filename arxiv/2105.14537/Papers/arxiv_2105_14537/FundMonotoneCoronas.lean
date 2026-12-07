@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shai Haran,
-"Meditations on the Farey Fractal", arXiv:2105.14537 (v1),
+"Meditations on the Farey Fractal", arXiv:2105.14537 (v2),
 https://arxiv.org/abs/2105.14537. Original paper copyright (c) 2021 Shai Haran,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -10,19 +10,20 @@ Modifications: mathematical statements and proofs translated and formalized in L
 no endorsement by the original author is implied. See README.md. -/
 
 public import Papers.arxiv_2105_14537.Coronas
-public import Papers.arxiv_2105_14537.Zeckendorf
+public import Mathlib.Data.Nat.Fib.Basic
+import Papers.arxiv_2105_14537.Zeckendorf
 
 import Mathlib.Tactic
 
 /-!
 # Fundamentally Monotone Maps and Fibonacci Pullback Coronas
 
-Formalization of Section 8 (``--``, including `` and
-``) of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v1`).
+Formalization of Section 8 ((8.4)--(8.11), including Theorem 1 and
+Claim) of Shai Haran, *Meditations on the Farey Fractal* (`arXiv:2105.14537v2`).
 
 ## Main declarations
 
-- ``--``, ``, ``: `IsPointwiseMonotone`,
+- Equations (8.4)--(8.11), Theorem 1, Claim: `IsPointwiseMonotone`,
   `IsFundMonotone`, `fundIdeal`, `isStarSet_fundIdeal`, `PosRatPair.fibUpperShift`,
   `PosRatPair.fibLowerShift`, `PosRatPair.fibMotherFatherShift`, `fibNorm`, `iterNorm`,
   `isFundMonotone_fibNorm`, `fibNorm_eq_mother_father_of_pointwiseMono`, `phiIdeal_fundIdeal`,
@@ -32,15 +33,15 @@ Formalization of Section 8 (``--``, including `` and
 
 ## Formalization Notes
 
-- **Pointwise monotonicity needed for ``--`` (`arXiv:2105.14537v1`,
+- **Pointwise monotonicity needed for (8.10)--(8.11) (`arXiv:2105.14537v2`,
   `fib.tex:3108--3152`)**: For an arbitrary fundamentally monotone map
-  $f : \underline{\mathbb{Q}}^+ \to \mathbb{R}$, Claim `` and Theorem
-  `` (`isCorona_fundIdeal`) hold unconditionally via `iterNorm`. Under
+  $f : \underline{\mathbb{Q}}^+ \to \mathbb{R}$, the unnumbered Claim and Theorem 1
+  (`isCorona_fundIdeal`) hold unconditionally via `iterNorm`. Under
   `IsPointwiseMonotone f`, both the mother--father identity $|v|_n = |a_{n+2} M(v) + a_{n+1} F(v)|$
   (`fibNorm_eq_mother_father_of_pointwiseMono`, for $v \ne \underline{1}$) and the recurrence
-  `` (`fibNorm_succ_of_pointwiseMono`, `iterate_phiCorona_fundCorona_of_pointwiseMono`)
+  (8.11) (`fibNorm_succ_of_pointwiseMono`, `iterate_phiCorona_fundCorona_of_pointwiseMono`)
   hold. Under mere `IsFundMonotone f`, both fail: `eq90_mother_father_counterexample` refutes
-  `` at $v = (1, 2), n = 1$, and `eq91_counterexample` refutes `` at
+  (8.10) at $v = (1, 2), n = 1$, and `eq91_counterexample` refutes (8.11) at
   $n = 2, R = 5$.
 -/
 
@@ -48,9 +49,9 @@ public section
 
 namespace Papers.arxiv_2105_14537
 
-/-! ### Part 1: Fundamentally Monotone Maps, `claim:85`, and `thm:84` -/
+/-! ### Part 1: Fundamentally Monotone Maps, Claim, and Theorem 1 -/
 
-/-- Pointwise coordinate monotonicity on $\underline{\mathbb{Q}}^+$ (``,
+/-- Pointwise coordinate monotonicity on $\underline{\mathbb{Q}}^+$ ((8.1),
 `fib.tex:3153`): $u \prec v \implies f(u) \le f(v)$. -/
 @[expose] def IsPointwiseMonotone (f : PosRatPair → ℝ) : Prop :=
   ∀ ⦃u v : PosRatPair⦄, u.PointwiseLE v → f u ≤ f v
@@ -61,7 +62,7 @@ lemma isPointwiseMonotone_def (f : PosRatPair → ℝ) :
 lemma IsPointwiseMonotone.mono {f : PosRatPair → ℝ} (hf : IsPointwiseMonotone f)
     {u v : PosRatPair} (h : u.PointwiseLE v) : f u ≤ f v := hf h
 
-/-- Fundamental monotonicity on $\underline{\mathbb{Q}}^+$ (``):
+/-- Fundamental monotonicity on $\underline{\mathbb{Q}}^+$ ((8.4)):
 $u \llcurly v \implies f(u) \le f(v)$. -/
 @[expose] def IsFundMonotone (f : PosRatPair → ℝ) : Prop :=
   ∀ ⦃u v : PosRatPair⦄, u.FundLE v → f u ≤ f v
@@ -72,7 +73,7 @@ lemma isFundMonotone_def (f : PosRatPair → ℝ) :
 lemma IsFundMonotone.mono {f : PosRatPair → ℝ} (hf : IsFundMonotone f)
     {u v : PosRatPair} (h : u.FundLE v) : f u ≤ f v := hf h
 
-/-- Combining `` and ``: $u \unlhd v \implies f(u) \le f(v)$. -/
+/-- Combining (8.3) and (8.4): $u \unlhd v \implies f(u) \le f(v)$. -/
 lemma IsFundMonotone.of_treeLE {f : PosRatPair → ℝ} (hf : IsFundMonotone f)
     {u v : PosRatPair} (h : u.TreeLE v) : f u ≤ f v := hf h.fundLE
 
@@ -81,7 +82,7 @@ lemma IsPointwiseMonotone.isFundMonotone {f : PosRatPair → ℝ} (hf : IsPointw
     IsFundMonotone f := fun _ _ huv ↦ hf huv.pointwiseLE
 
 /-- Sublevel $\lideal$-set $c(|\cdot| \le R) = \{v \in \underline{\mathbb{Q}}^+ \mid f(v) \le R\}$
-for a fundamentally monotone map $f$ with finite $R$-sublevel set (``). -/
+for a fundamentally monotone map $f$ with finite $R$-sublevel set ((8.5)). -/
 @[expose] noncomputable def fundIdeal {f : PosRatPair → ℝ} (hf : IsFundMonotone f) (R : ℝ)
     (hfin : Set.Finite {v : PosRatPair | f v ≤ R}) : IdealSet where
   carrier := hfin.toFinset
@@ -180,8 +181,8 @@ private lemma lowerChild_fundLE_posFinAt {v : PosRatPair} {k : ℕ} (hk : 1 ≤ 
   exact ⟨le_trans (Nat.le_mul_of_pos_left _ hk) (Nat.le_add_left _ _),
     le_trans (Nat.le_mul_of_pos_left _ hk) (Nat.le_add_left _ _)⟩
 
-/-- Claim ``: every finite sublevel ideal $c(|\cdot| \le R)$ of a fundamentally
-monotone map is a $\star$-set (``--``). -/
+/-- Unnumbered Claim (Section 8): every finite sublevel ideal $c(|\cdot| \le R)$ of a fundamentally
+monotone map is a $\star$-set ((8.6)--(8.7)). -/
 theorem isStarSet_fundIdeal {f : PosRatPair → ℝ} (hf : IsFundMonotone f) (R : ℝ)
     (hfin : Set.Finite {v : PosRatPair | f v ≤ R}) :
     (fundIdeal hf R hfin).IsStarSet := by
@@ -259,14 +260,14 @@ private lemma act_toSL2Nat_y (w v : PosRatPair) :
   push_cast; ring
 
 /-- Upper Fibonacci shift $a_{n+2} v_+ + a_{n+1} v_- \in \underline{\mathbb{Q}}^+$
-(``). -/
+((8.10)). -/
 @[expose] noncomputable def fibUpperShift (v : PosRatPair) (n : ℕ) : PosRatPair :=
   (⟨Nat.fib (n + 1), Nat.fib (n + 2), Nat.fib_pos.mpr (Nat.succ_pos n),
     Nat.fib_pos.mpr (Nat.succ_pos (n + 1)),
     Nat.fib_coprime_fib_succ (n + 1)⟩ : PosRatPair).act v.toSL2Nat
 
 /-- Lower Fibonacci shift $a_{n+1} v_+ + a_{n+2} v_- \in \underline{\mathbb{Q}}^+$
-(``). -/
+((8.10)). -/
 @[expose] noncomputable def fibLowerShift (v : PosRatPair) (n : ℕ) : PosRatPair :=
   (⟨Nat.fib (n + 2), Nat.fib (n + 1), Nat.fib_pos.mpr (Nat.succ_pos (n + 1)),
     Nat.fib_pos.mpr (Nat.succ_pos n),
@@ -428,7 +429,7 @@ lemma FundLE.fibLowerShift {u v : PosRatPair} (h : u.FundLE v) (n : ℕ) :
     (u.fibLowerShift n).FundLE (v.fibLowerShift n) := by
   rw [fibLowerShift_def, fibLowerShift_def]; exact fundLE_act_right _ h
 
-/-- Mother--father Fibonacci shift $a_{n+2} M(v) + a_{n+1} F(v)$ (``, for
+/-- Mother--father Fibonacci shift $a_{n+2} M(v) + a_{n+1} F(v)$ ((8.10), for
 $v \ne \underline{1}$). -/
 @[expose] noncomputable def fibMotherFatherShift (v : PosRatPair) (n : ℕ) : PosRatPair :=
   if v.cfSignBool = false then v.fibLowerShift n else v.fibUpperShift n
@@ -474,7 +475,7 @@ private lemma father_pointwiseLE_mother {v : PosRatPair} (hv : v ≠ PosRatPair.
 end PosRatPair
 
 /-- Fibonacci norm $|v|_n := \sup\{|a_{n+2} v_+ + a_{n+1} v_-|, |a_{n+1} v_+ + a_{n+2} v_-|\}$
-(``, matching `` at $n = 1$). -/
+((8.10), matching (8.8) at $n = 1$). -/
 @[expose] noncomputable def fibNorm (f : PosRatPair → ℝ) (n : ℕ) (v : PosRatPair) : ℝ :=
   max (f (v.fibUpperShift n)) (f (v.fibLowerShift n))
 
@@ -488,7 +489,7 @@ lemma fibNorm_def (f : PosRatPair → ℝ) (n : ℕ) (v : PosRatPair) :
     fibNorm f 1 v = max (f v.upperChild) (f v.lowerChild) := by
   simp [fibNorm_def]
 
-/-- Second equality of `` (`fib.tex:3108--3112`) under `IsPointwiseMonotone f`:
+/-- Second equality of (8.10) (`fib.tex:3108--3112`) under `IsPointwiseMonotone f`:
 for every $v \ne \underline{1}$, $|v|_n = |a_{n+2} M(v) + a_{n+1} F(v)|$. -/
 theorem fibNorm_eq_mother_father_of_pointwiseMono {f : PosRatPair → ℝ}
     (hf : IsPointwiseMonotone f) (n : ℕ) {v : PosRatPair} (hv : v ≠ PosRatPair.one) :
@@ -595,7 +596,7 @@ theorem iterNorm_eq_fibNorm_of_pointwiseMono {f : PosRatPair → ℝ} (hf : IsPo
   | succ n ih =>
     rw [iterNorm_succ, ih v.upperChild, ih v.lowerChild, fibNorm_succ_of_pointwiseMono hf n v]
 
-/-- One-step $\Phi$-pullback identity (``):
+/-- One-step $\Phi$-pullback identity ((8.8)):
 $\Phi c(|\cdot| \le R) = c(|\cdot|_1 \le R)$. -/
 theorem phiIdeal_fundIdeal {f : PosRatPair → ℝ} (hf : IsFundMonotone f) (R : ℝ)
     (hfin : Set.Finite {v : PosRatPair | f v ≤ R}) :
@@ -621,14 +622,14 @@ private lemma isIterStarSet_fundIdeal (n : ℕ) :
     rw [phiIdeal_fundIdeal hf R hfin]
     exact ih (isFundMonotone_fibNorm hf 1) R (finite_fibNorm hf hfin 1)
 
-/-- **Theorem ``**: every finite sublevel ideal $c(|\cdot| \le R)$ of a
+/-- **Theorem 1**: every finite sublevel ideal $c(|\cdot| \le R)$ of a
 fundamentally monotone map is a corona. -/
 theorem isCorona_fundIdeal {f : PosRatPair → ℝ} (hf : IsFundMonotone f) (R : ℝ)
     (hfin : Set.Finite {v : PosRatPair | f v ≤ R}) :
     (fundIdeal hf R hfin).IsCorona := fun n ↦ isIterStarSet_fundIdeal n hf R hfin
 
 /-- The corona $c(|\cdot| \le R) \in \mathcal{K}$ associated to a fundamentally monotone map
-with finite $R$-sublevel set (``). -/
+with finite $R$-sublevel set ((8.5)). -/
 @[expose] noncomputable def fundCorona {f : PosRatPair → ℝ} (hf : IsFundMonotone f) (R : ℝ)
     (hfin : Set.Finite {v : PosRatPair | f v ≤ R}) : IdealSet.Corona :=
   ⟨fundIdeal hf R hfin, isCorona_fundIdeal hf R hfin⟩
@@ -672,7 +673,7 @@ theorem iterate_phiCorona_subset_fibNorm {f : PosRatPair → ℝ} (hf : IsFundMo
   rw [IdealSet.mem_carrier, mem_fundIdeal]
   exact (fibNorm_le_iterNorm f n v).trans hv
 
-/-- Repaired identity `` under pointwise monotonicity:
+/-- Repaired identity (8.11) under pointwise monotonicity:
 $\Phi^n c(|\cdot| \le R) = c(|\cdot|_n \le R)$. -/
 theorem iterate_phiCorona_fundCorona_of_pointwiseMono {f : PosRatPair → ℝ}
     (hf : IsPointwiseMonotone f) (R : ℝ) (hfin : Set.Finite {v : PosRatPair | f v ≤ R})
@@ -712,7 +713,7 @@ private lemma finite_eq91CounterFun : Set.Finite {v : PosRatPair | eq91CounterFu
   · rfl
   · exact absurd ⟨v.x_pos, v.y_pos, v.coprime⟩ h
 
-/-- Counterexample showing the mother--father equality of `` fails at
+/-- Counterexample showing the mother--father equality of (8.10) fails at
 $v = (1, 2) \ne \underline{1}$, $n = 1$ under mere `IsFundMonotone f` (with finite sublevel sets):
 `fibNorm f 1 (1, 2) = 10 ≠ 5 = f ((1, 2).fibMotherFatherShift 1)`. -/
 theorem eq90_mother_father_counterexample :
@@ -740,7 +741,7 @@ theorem eq90_mother_father_counterexample :
       dsimp [eq91CounterFun]; rw [hly_up]; simp [v]; norm_num
     rw [hmf, fibNorm_one, hf_up, hf_lo]; norm_num
 
-/-- Counterexample showing `` fails at $n = 2$ when $f$ is merely fundamentally
+/-- Counterexample showing (8.11) fails at $n = 2$ when $f$ is merely fundamentally
 monotone (not pointwise monotone): $f(v) = \max(v_x + v_y, 10 \cdot \mathbf{1}_{v_{-,y} \ge 2})$
 at $R = 5$ has `PosRatPair.one` in $c(|\cdot|_2 \le 5)$ but not in
 $\Phi^2 c(|\cdot| \le 5)$. -/

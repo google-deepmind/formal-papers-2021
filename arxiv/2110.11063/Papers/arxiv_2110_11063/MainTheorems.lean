@@ -65,11 +65,11 @@ Calderón Problem with Quasilocal Perturbations* (`arXiv:2110.11063v1`):
 ## Source correspondence
 
 * `MAIN.tex` (`arXiv:2110.11063v1`):
-  * Section 1 (lines 173--176) and Section 6 (lines 585--597), Theorem 1.1 (`\label{main-finite}`):
+  * Section 1 (lines 173--176) and Section 6 (lines 585--597), Theorem 1.1:
     `subset_exterior_closedNeighborhood_of_isOpen_of_le_dist`, `uniqueness_finite_propagation`.
-  * Section 1 (lines 191--195) and Section 6 (lines 601--627), Theorem 1.3 (`\label{main-quasi}`):
+  * Section 1 (lines 191--195) and Section 6 (lines 601--627), Theorem 1.3:
     `uniqueness_quasilocal`.
-  * Section 6 (lines 629--636), Remark 6.2 (`\label{geom-remark}`): `polarCone`,
+  * Section 6 (lines 629--636), Remark 6.2: `polarCone`,
     `subset_polarCone_comm`, `ge_max_infDist_of_subset_polarCone`, `posOrthant`, `negOrthant`,
     `posParaboloid`, `negParaboloid`, `paraboloids_satisfy_quasilocal_geometry`.
   * Section 6 (lines 646--653), Corollary 6.3: `opSchwartzKernel`, `opSchwartzKernel_eq_iff`,

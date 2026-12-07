@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Na Tang, Hongying Tang, Tho Le-Ngoc,
    Baoqing Li, and Xiaobing Yuan, "Lifetime Maximization for UAV-Enabled Cognitive-NOMA IoT
-   Networks: Joint Location, Power, and Decoding Order Optimization", arXiv:2110.01133 (v1),
+   Networks: Joint Location, Power, and Decoding Order Optimization", arXiv:2110.01133 (v2),
    https://arxiv.org/abs/2110.01133. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -23,7 +23,7 @@ import TauCeti.Analysis.Calculus.Gradient
 # Optimal Power Allocation, Convexity, and Lagrange Duality
 
 Formalization of Section III (`Global Optimization Solution`) and Appendix A of
-`arXiv:2110.01133v1` (`IEEEtran.tex`):
+`arXiv:2110.01133v2` (`IEEEtran.tex`):
 
 1. **Optimal power & recurrence**: `closedFormPower`, `powerCoeff_succ`,
    `lemma1_closedFormPower_eq`, `closedFormPower_le_of_qos`, `eq_closedFormPower_of_qos_eq`, and
@@ -57,7 +57,7 @@ Formalization of Section III (`Global Optimization Solution`) and Appendix A of
 
 ## Source correspondence
 
-Read against `IEEEtran.tex` (`arXiv:2110.01133v1`):
+Read against `IEEEtran.tex` (`arXiv:2110.01133v2`):
 
 * Lemma 1 (`IEEEtran.tex:494–499`, Appendix A `IEEEtran.tex:1114–1138`, Eq. (18)):
   `closedFormPower`, `lemma1_closedFormPower_eq`, `eq_closedFormPower_of_qos_eq`.

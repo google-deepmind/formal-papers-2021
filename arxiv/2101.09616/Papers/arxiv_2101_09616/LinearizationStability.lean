@@ -21,7 +21,7 @@ import TauCeti.Geometry.Convex.Cone.Alternative
 This module formalizes the linearization stability criterion, Gordan--Stiemke characterization,
 $5(n - 1)$ string-count bounds, one-dimensional self-stress uniqueness, Gauss-elimination
 expansion and negative multiplier test, Euclidean stress normalization, and a non-degenerate
-three-dimensional 3-rod, 10-string intended-domain witness from `arXiv:2101.09616v1` in Lean with
+three-dimensional 3-rod, 10-string intended-domain witness from `arXiv:2101.09616v4` in Lean with
 standard axioms.
 
 ## Main declarations
@@ -95,8 +95,8 @@ standard axioms.
 ## Formalization Notes
 
 * **Sign convention for rod self-stress scalars (`Section4a/section4a.tex` L63, L91, L100,
-  `arXiv:2101.09616v1`)**: In `Section4a/section4a.tex` L91 and L100 (Eqs. (35) and (37) of
-  `arXiv:2101.09616v1`), the rod self-stress coefficient $\rho_r$ in
+  `arXiv:2101.09616v4`)**: In `Section4a/section4a.tex` L91 and L100 (Eqs. (35) and (37) of
+  `arXiv:2101.09616v4`), the rod self-stress coefficient $\rho_r$ in
   $\sum_r \rho_r [C_{2r,2r+1}] + \sum_{\{i,j\}} a_{i,j} [C_{i,j}] = 0$ is written as
   $+c_r / \|\mathbf{v}_{2r,2r+1}\|$ with $c_r = +\gamma \rho_r \|\mathbf{v}_{2r,2r+1}\|$, whereas
   covector-to-vertex balance requires $\rho_r = -c_r / \|\mathbf{v}_{2r,2r+1}\|$ and
@@ -105,7 +105,7 @@ standard axioms.
   `threeRodTenString_rod_selfStress_neg` verifies on the 3-rod, 10-string tensegrity that every
   self-stress with $a_k > 0$ has $\rho_0, \rho_1, \rho_2 < 0$ while the static-equilibrium
   compressive rod forces $c_r = (-\rho_r)\|\mathbf{v}_{2r,2r+1}\|$ are strictly positive.
-* **Index and factor typos (`Section4a/section4a.tex` L63, L86, `arXiv:2101.09616v1`)**: L63
+* **Index and factor typos (`Section4a/section4a.tex` L63, L86, `arXiv:2101.09616v4`)**: L63
   (Eq. (30)) writes $\rho_n [C_{2n-2,2n-1}]$ for $\rho_{n-1} [C_{2n-2,2n-1}]$, and L86 (Eq. (34))
   appends an extraneous factor $\delta\mathbf{p}$ on the right-hand side of a covector identity.
 -/

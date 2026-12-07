@@ -53,7 +53,7 @@ is intended (matching eq. `` and line 419); see
 `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_05373
 
@@ -297,7 +297,7 @@ theorem npmleLinear_asymptotically_linear {K : ℕ} {Ω : Type*} [MeasurableSpac
             rw [observedExpectation_def]
             simp_rw [eifLinear_def, mul_assoc, ← Finset.mul_sum, sub_mul, Finset.sum_sub_distrib,
               ← Finset.mul_sum, hPn.2, mul_one]
-            rfl
+            simp only [c, d₀, m₀, mn, linearObservedMean_def]
           have hrem_eq :
               (psiLinear f (empiricalCellDist B n ω) - psiLinear f P₀) -
                 (observedExpectation (empiricalCellDist B n ω) (eifLinear f P₀) -

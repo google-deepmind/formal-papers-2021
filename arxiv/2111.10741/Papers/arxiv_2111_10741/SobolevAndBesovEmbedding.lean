@@ -26,7 +26,7 @@ import Papers.arxiv_2111_10741.LittlewoodPaley
 # $H^s_2(K)$ Sobolev Spaces, Test-Space Besov Embedding, and Dyadic Dilation $H^\sigma_2$ Bounds
 
 This module formalizes the $H^s_2(K)$ Bessel-potential characterization (`Section 2.4`), the
-test-space Besov embedding (`Remark 2.7`), and the sharp $H^\sigma_2(K)$ upper bounds (plus
+test-space Besov embedding (`Remark 2.12`), and the sharp $H^\sigma_2(K)$ upper bounds (plus
 counterexamples to the printed equalities) for dilated canonical dyadic functions (`Section 3`)
 from Ashraf and Jahan (`arXiv:2111.10741`), proved under standard Lean axioms.
 
@@ -41,7 +41,7 @@ from Ashraf and Jahan (`arXiv:2111.10741`), proved under standard Lean axioms.
 * `Papers.arxiv_2111_10741.fourierDist_ofLocallyIntegrable_testSpace`:
   $\mathcal{F}(\Lambda_\phi) = \Lambda_{\mathcal{F}\phi}$ for $\phi \in S(K)$.
 * `Papers.arxiv_2111_10741.ofLocallyIntegrable_memBesov_of_mem_testSpace`:
-  $S(K) \subset B_{rt}^s(K)$ for all $0 < r, t \le \infty$ and $s \in \mathbb{R}$ (`Remark 2.7`).
+  $S(K) \subset B_{rt}^s(K)$ for all $0 < r, t \le \infty$ and $s \in \mathbb{R}$ (`Remark 2.12`).
 * `Papers.arxiv_2111_10741.continuous_localAbs`: continuity of $|\cdot|_K$ on $K$.
 * `Papers.arxiv_2111_10741.sobolevH2Norm_dilate_canonicalDyadic_zero_le`,
   `Papers.arxiv_2111_10741.sobolevH2Norm_dilate_canonicalDyadic_succ_le`: sharp $H^\sigma_2(K)$
@@ -53,7 +53,7 @@ from Ashraf and Jahan (`arXiv:2111.10741`), proved under standard Lean axioms.
 ## Source correspondence
 
 * `main.tex` (`arXiv:2111.10741`):
-  - `Section 2.4` (`Remark 2.7`, line 514): `ofLocallyIntegrable_memBesov_of_mem_testSpace`.
+  - `Section 2.4` (`Remark 2.12`, line 514): `ofLocallyIntegrable_memBesov_of_mem_testSpace`.
   - `Section 2.4` (lines 533--541): `MemSobolevH2`, `distSobolevH2ENorm`, `distSobolevH2Norm`,
     `fourierDist_ofLocallyIntegrable_testSpace`.
   - `Section 3` (lines 622--656): `sobolevH2Norm_dilate_canonicalDyadic_zero_le`,
@@ -155,8 +155,8 @@ def MemSobolevH2 (fc : FundamentalChar K) (s : ℝ) (M : DistributionSpace K) : 
 theorem memSobolevH2_def (fc : FundamentalChar K) (s : ℝ) (M : DistributionSpace K) :
     MemSobolevH2 fc s M =
       ∃ (mHat : K → ℂ) (hmHat : LocallyIntegrable mHat (TauCeti.localAddHaar K)),
-        fourierDist fc M = ofLocallyIntegrable mHat hmHat ∧ sobolevH2ENorm s mHat < ⊤ := by
-  rw [MemSobolevH2]
+        fourierDist fc M = ofLocallyIntegrable mHat hmHat ∧ sobolevH2ENorm s mHat < ⊤ :=
+  (by rw [MemSobolevH2] : MemSobolevH2 fc s M = _)
 
 /-- The extended $H^s_2(K)$ Sobolev norm $\|M \mid H^s_2\| \in [0, \infty]$ for $M \in S'(K)$. -/
 noncomputable def distSobolevH2ENorm (fc : FundamentalChar K) (s : ℝ)
@@ -170,8 +170,8 @@ noncomputable def distSobolevH2Norm (fc : FundamentalChar K) (s : ℝ)
   (distSobolevH2ENorm fc s M).toReal
 
 theorem distSobolevH2Norm_def (fc : FundamentalChar K) (s : ℝ) (M : DistributionSpace K) :
-    distSobolevH2Norm fc s M = (distSobolevH2ENorm fc s M).toReal := by
-  rw [distSobolevH2Norm]
+    distSobolevH2Norm fc s M = (distSobolevH2ENorm fc s M).toReal :=
+  (by rw [distSobolevH2Norm] : distSobolevH2Norm fc s M = _)
 
 /-- Any $L^1_{\mathrm{loc}}(K)$ representative $\widehat{M}$ of $\mathcal{F}M$ with finite
 $H^s_2(K)$ norm determines `distSobolevH2ENorm fc s M`. -/
@@ -201,7 +201,7 @@ theorem fourierDist_ofLocallyIntegrable_testSpace (fc : FundamentalChar K) (φ :
 
 end SobolevH2
 
-/-! ### Test-Space Besov Embedding $S(K) \subset B_{rt}^s(K)$ (`Remark 2.7`) -/
+/-! ### Test-Space Besov Embedding $S(K) \subset B_{rt}^s(K)$ (`Remark 2.12`) -/
 
 section TestSpaceBesov
 
@@ -223,7 +223,7 @@ private lemma eLpNorm_lt_top_of_mem_testSpace (r : ℝ≥0∞) {φ : K → ℂ} 
       (ENNReal.mul_lt_top eNorm_lt_top
         (ENNReal.rpow_lt_top_of_nonneg (by positivity) hφ_supp.isCompact.measure_ne_top)))
 
-/-- `Remark 2.7` (line 514): every Bruhat--Schwartz test function $\phi \in S(K)$ belongs to
+/-- `Remark 2.12` (line 514): every Bruhat--Schwartz test function $\phi \in S(K)$ belongs to
 $B_{rt}^s(K)$ for all $0 < r, t \le \infty$ and $s \in \mathbb{R}$. -/
 theorem ofLocallyIntegrable_memBesov_of_mem_testSpace (fc : FundamentalChar K)
     (s : ℝ) {r t : ℝ≥0∞} (ht : 0 < t) (φ : TestSpace K)

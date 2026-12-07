@@ -21,7 +21,7 @@ import TauCeti.MeasureTheory.Integral.RpowLaplace
 # Alternating Moments of Hurwitz Zeta Function Sums
 
 Formalizes with standard Lean axioms $\tilde{\kappa}(s; m) = \sum_{k=1}^{\infty} (-1)^{k-1} k^m
-\zeta(s, k)$ from `arXiv:2104.00957v1`: alternating Eulerian series, partial-sum convergence
+\zeta(s, k)$ from `arXiv:2104.00957v2`: alternating Eulerian series, partial-sum convergence
 ($\mathrm{Re}(s) > m + 1$), summability ($\mathrm{Re}(s) > m + 2$), closed forms for $m = 1, 2$
 with Erratum 3 counterexamples to the uncompensated $\tfrac{1}{2}$-prefactored sum (`main.tex`
 line 231), and even-index sums.

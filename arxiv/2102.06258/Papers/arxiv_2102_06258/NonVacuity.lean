@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Allen G. Hart, Kevin R. Olding, A. M. G.
    Cox, Olga Isupova, J. H. P. Dawes, "Using Echo State Networks to Approximate Value Functions
-   for Control", arXiv:2102.06258 (v1), https://arxiv.org/abs/2102.06258. Original paper
+   for Control", arXiv:2102.06258 (v2), https://arxiv.org/abs/2102.06258. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,13 +20,14 @@ public import Papers.arxiv_2102_06258.OfflineTraining
 public import Papers.arxiv_2102_06258.OnlineLearning
 public import Papers.arxiv_2102_06258.RandomESNApprox
 
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Probability.Independence.InfinitePi
 
 /-!
 # Intended-Domain Joint Non-Vacuity Witnesses
 
 This module verifies that the hypotheses of every main theorem in the formalization of
-*Using Echo State Networks to Approximate Value Functions for Control* (`arXiv:2102.06258v1`)
+*Using Echo State Networks to Approximate Value Functions for Control* (`arXiv:2102.06258v2`)
 are jointly satisfiable on concrete, non-degenerate intended-domain objects:
 
 - `nonvacuity_general_ESN_approximation_theorem`: inhabits Theorem 2.6
@@ -37,6 +38,12 @@ are jointly satisfiable on concrete, non-degenerate intended-domain objects:
   on `rademacherSeqMeasure`.
 - `nonvacuity_stationary_iid_clt`: inhabits the repaired Theorem 3.5
   (`exists_covMatrix_stationary_iid_multivariate_clt`) on `rademacherSeqMeasure`.
+- `ma1SeqMeasure`, `nonvacuity_stationary_mDependent_clt`,
+  `nonvacuity_stationary_alphaMixing_clt`: inhabit the dependent and strongly mixing
+  generalizations of Theorem 3.5 (`exists_covMatrix_stationary_mDependent_multivariate_clt`,
+  `exists_covMatrix_stationary_alphaMixing_multivariate_clt`) on a genuinely non-i.i.d.
+  (`1`-dependent, not `0`-dependent, `α(n) = 0` for `n ≥ 2`, compactly supported, stationary
+  ergodic) `MA(1)` Rademacher process with nonzero long-run variance `S = !![4]`.
 - `isDeterministicProcess_alternatingSeqMeasure`, `nonvacuity_offline_q_learning_deterministic`,
   `nonvacuity_offline_q_learning_stochastic`: inhabit Theorem 3.6 on both the non-trivial
   deterministic stationary ergodic two-cycle `alternatingSeqMeasure` (at `γ = 1/2 > 0`) and the
@@ -130,6 +137,461 @@ theorem nonvacuity_stationary_iid_clt :
   exact exists_covMatrix_stationary_iid_multivariate_clt
     isStationaryProcess_rademacherSeqMeasure iIndepFun_rademacherSeqMeasure
     (memLp_of_continuous_rademacher (continuous_apply (0 : ℤ)))
+
+/-- Deterministic lag-`1` moving-average map `z ↦ (k ↦ z k + z (k - 1))` on `SeqSpace 1`. -/
+def ma1Map (z : SeqSpace 1) : SeqSpace 1 := fun k ↦ z k + z (k - 1)
+
+/-- Definitional equation for `ma1Map`. -/
+theorem ma1Map_def : ma1Map = fun z k ↦ z k + z (k - 1) := by rfl
+
+@[simp]
+lemma ma1Map_apply (z : SeqSpace 1) (k : ℤ) : ma1Map z k = z k + z (k - 1) := by rfl
+
+private lemma continuous_ma1Map : Continuous ma1Map :=
+  continuous_pi fun k ↦ (continuous_apply k).add (continuous_apply (k - 1))
+
+private lemma measurable_ma1Map : Measurable ma1Map := continuous_ma1Map.measurable
+
+private lemma ma1Map_timeShift (z : SeqSpace 1) :
+    ma1Map (timeShift 1 z) = timeShift 1 (ma1Map z) := by
+  ext k j
+  simp only [ma1Map_apply, timeShift_apply, PiLp.add_apply, sub_add_cancel, add_sub_cancel_right]
+
+/-- Stationary ergodic `MA(1)` Rademacher process `Z_k = ε_k + ε_{k-1}` on `SeqSpace 1`,
+pushforward of `rademacherSeqMeasure` under `ma1Map`. -/
+noncomputable def ma1SeqMeasure : Measure (SeqSpace 1) :=
+  rademacherSeqMeasure.map ma1Map
+
+/-- Definitional equation for `ma1SeqMeasure`. -/
+theorem ma1SeqMeasure_def : ma1SeqMeasure = rademacherSeqMeasure.map ma1Map := by rfl
+
+/-- `ma1SeqMeasure` is a probability measure on `SeqSpace 1`. -/
+theorem isProbabilityMeasure_ma1SeqMeasure : IsProbabilityMeasure ma1SeqMeasure := by
+  have : IsProbabilityMeasure rademacherSeqMeasure := isProbabilityMeasure_rademacherSeqMeasure
+  rw [ma1SeqMeasure_def]
+  exact ⟨by rw [Measure.map_apply measurable_ma1Map MeasurableSet.univ, Set.preimage_univ,
+    measure_univ]⟩
+
+/-- Every coordinate of `ma1SeqMeasure` lies almost surely in the compact closed ball of radius
+`2` centered at `0`. -/
+theorem supportedInSet_ma1SeqMeasure :
+    SupportedInSet ma1SeqMeasure (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 1)) 2) := by
+  rw [supportedInSet_iff]
+  intro k
+  have hmeas :
+      MeasurableSet {z : SeqSpace 1 | z k ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 1)) 2} :=
+    measurableSet_closedBall.preimage (measurable_pi_apply k)
+  rw [ae_iff, ma1SeqMeasure_def]
+  change (rademacherSeqMeasure.map ma1Map)
+    ({z : SeqSpace 1 | z k ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 1)) 2}ᶜ) = 0
+  rw [Measure.map_apply measurable_ma1Map hmeas.compl]
+  have hae : ∀ᵐ z ∂rademacherSeqMeasure,
+      ma1Map z k ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 1)) 2 := by
+    filter_upwards [supportedInSet_iff.mp supportedInSet_rademacherSeqMeasure k,
+      supportedInSet_iff.mp supportedInSet_rademacherSeqMeasure (k - 1)] with z hzk hzk1
+    simp only [Metric.mem_closedBall, dist_zero_right, ma1Map_apply]
+    have hnorm : ∀ {x : EuclideanSpace ℝ (Fin 1)},
+        x ∈ ({rademacherVec true, rademacherVec false} : Set (EuclideanSpace ℝ (Fin 1))) →
+          ‖x‖ = 1 := by
+      intro x hx
+      rcases hx with rfl | rfl <;> exact norm_rademacherVec _
+    calc
+      ‖z k + z (k - 1)‖ ≤ ‖z k‖ + ‖z (k - 1)‖ := norm_add_le _ _
+      _ = 1 + 1 := by rw [hnorm hzk, hnorm hzk1]
+      _ = 2 := by norm_num
+  exact ae_iff.mp hae
+
+/-- `ma1SeqMeasure` is an admissible input process. -/
+theorem isAdmissibleProcess_ma1SeqMeasure : IsAdmissibleProcess ma1SeqMeasure :=
+  isAdmissibleProcess_of_supportedIn_isCompact (isCompact_closedBall 0 2)
+    supportedInSet_ma1SeqMeasure
+
+/-- Every `Lᵖ(ma1SeqMeasure)` space contains every coordinate projection `z ↦ z k`. -/
+theorem memLp_ma1SeqMeasure_coord (k : ℤ) (p : ℝ≥0∞) :
+    MemLp (fun z : SeqSpace 1 ↦ z k) p ma1SeqMeasure := by
+  have : IsProbabilityMeasure ma1SeqMeasure := isProbabilityMeasure_ma1SeqMeasure
+  refine MemLp.of_bound (measurable_pi_apply k).aestronglyMeasurable 2 ?_
+  filter_upwards [supportedInSet_iff.mp supportedInSet_ma1SeqMeasure k] with z hz
+  simpa [Metric.mem_closedBall, dist_zero_right] using hz
+
+/-- Every `Lᵖ(ma1SeqMeasure)` space contains the coordinate projection `z ↦ z 0`. -/
+theorem memLp_ma1SeqMeasure (p : ℝ≥0∞) :
+    MemLp (fun z : SeqSpace 1 ↦ z 0) p ma1SeqMeasure :=
+  memLp_ma1SeqMeasure_coord 0 p
+
+/-- The `MA(1)` Rademacher process `ma1SeqMeasure` is ergodic under `timeShift 1`. -/
+theorem isErgodicProcess_ma1SeqMeasure : IsErgodicProcess ma1SeqMeasure := by
+  rw [isErgodicProcess_iff]
+  have hcomm : (timeShift 1 : SeqSpace 1 → SeqSpace 1) ∘ ma1Map = ma1Map ∘ timeShift 1 :=
+    funext fun z ↦ (ma1Map_timeShift z).symm
+  have hmp_rad := isStationaryProcess_iff.mp isStationaryProcess_rademacherSeqMeasure
+  have hmp_ma1 : MeasurePreserving (timeShift 1) ma1SeqMeasure ma1SeqMeasure := by
+    refine ⟨(timeShift 1).continuous.measurable, ?_⟩
+    rw [ma1SeqMeasure_def, Measure.map_map (timeShift 1).continuous.measurable measurable_ma1Map,
+      hcomm, ← Measure.map_map measurable_ma1Map (timeShift 1).continuous.measurable,
+      hmp_rad.map_eq]
+  refine Ergodic.of_preimage_eq hmp_ma1 fun s hs hpre ↦ ?_
+  have hs' : MeasurableSet (ma1Map ⁻¹' s) := hs.preimage measurable_ma1Map
+  have hpre' : (timeShift 1) ⁻¹' (ma1Map ⁻¹' s) = ma1Map ⁻¹' s := by
+    rw [← Set.preimage_comp, ← hcomm, Set.preimage_comp, hpre]
+  have hpre_ae :
+      (timeShift 1 ⁻¹' (ma1Map ⁻¹' s) : Set (SeqSpace 1)) =ᵐ[rademacherSeqMeasure]
+        (ma1Map ⁻¹' s) := by
+    rw [hpre']
+  have h_alt :=
+    (isErgodicProcess_iff.mp isErgodicProcess_rademacherSeqMeasure).measure_self_or_compl_eq_zero
+      hs'.nullMeasurableSet hpre_ae
+  rw [eventuallyEmptyOrUniv_iff']
+  rcases h_alt with h | h
+  · left
+    rw [ae_eq_empty, ma1SeqMeasure_def, Measure.map_apply measurable_ma1Map hs]
+    exact h
+  · right
+    rw [ae_eq_univ, ma1SeqMeasure_def, Measure.map_apply measurable_ma1Map hs.compl]
+    exact h
+
+/-- The `MA(1)` Rademacher process `ma1SeqMeasure` is stationary under `timeShift 1`. -/
+theorem isStationaryProcess_ma1SeqMeasure : IsStationaryProcess ma1SeqMeasure :=
+  isErgodicProcess_ma1SeqMeasure.isStationaryProcess
+
+private lemma indep_map_of_comap_le {α β : Type*}
+    {m₁ m₂ : MeasurableSpace β} {n₁ n₂ : MeasurableSpace α}
+    [mα : MeasurableSpace α] [mβ : MeasurableSpace β]
+    {μ : Measure α} {f : α → β} (hf : Measurable f)
+    (hm₁ : m₁ ≤ mβ) (hm₂ : m₂ ≤ mβ)
+    (hn₁ : m₁.comap f ≤ n₁) (hn₂ : m₂.comap f ≤ n₂)
+    (hind : Indep n₁ n₂ μ) :
+    Indep m₁ m₂ (μ.map f) := by
+  rw [Indep_iff] at hind ⊢
+  intro s t hs ht
+  rw [Measure.map_apply hf ((hm₁ s hs).inter (hm₂ t ht)),
+    Measure.map_apply hf (hm₁ s hs), Measure.map_apply hf (hm₂ t ht), Set.preimage_inter]
+  exact hind (f ⁻¹' s) (f ⁻¹' t) (hn₁ _ ⟨s, hs, rfl⟩) (hn₂ _ ⟨t, ht, rfl⟩)
+
+private lemma comap_ma1Map_blockSigma_Icc_le (u v : ℤ) :
+    (TauCeti.Probability.blockSigma (fun (k : ℤ) (z : SeqSpace 1) ↦ z k)
+      (Set.Icc u v)).comap ma1Map ≤
+      TauCeti.Probability.blockSigma (fun (k : ℤ) (z : SeqSpace 1) ↦ z k)
+        (Set.Icc (u - 1) v) := by
+  refine MeasurableSpace.comap_le_iff_le_map.mpr ?_
+  rw [TauCeti.Probability.blockSigma_le_iff]
+  intro t ht A hA
+  simp only [Set.mem_Icc] at ht
+  have ht0 :
+      Measurable[TauCeti.Probability.blockSigma
+        (fun (k : ℤ) (z : SeqSpace 1) ↦ z k) (Set.Icc (u - 1) v)]
+        (fun z : SeqSpace 1 ↦ z t) :=
+    TauCeti.Probability.measurable_blockSigma_of_mem
+      (Z := fun (k : ℤ) (z : SeqSpace 1) ↦ z k) (Set.mem_Icc.mpr ⟨by omega, ht.2⟩)
+  have ht1 :
+      Measurable[TauCeti.Probability.blockSigma
+        (fun (k : ℤ) (z : SeqSpace 1) ↦ z k) (Set.Icc (u - 1) v)]
+        (fun z : SeqSpace 1 ↦ z (t - 1)) :=
+    TauCeti.Probability.measurable_blockSigma_of_mem
+      (Z := fun (k : ℤ) (z : SeqSpace 1) ↦ z k) (Set.mem_Icc.mpr ⟨by omega, by omega⟩)
+  exact (ht0.add ht1) hA
+
+/-- `ma1SeqMeasure` is `1`-dependent. -/
+theorem isMDependentProcess_ma1SeqMeasure :
+    IsMDependentProcess (fun k : ℤ ↦ fun z : SeqSpace 1 ↦ z k) ma1SeqMeasure 1 := by
+  rw [isMDependentProcess_iff]
+  intro a b c d _ _ hsep
+  have hdisj : Disjoint (Set.Icc (a - 1) b) (Set.Icc (c - 1) d) := by
+    rw [Set.disjoint_left]
+    intro s hs1 hs2
+    simp only [Set.mem_Icc] at hs1 hs2
+    omega
+  rw [ma1SeqMeasure_def]
+  exact indep_map_of_comap_le measurable_ma1Map
+    (TauCeti.Probability.blockSigma_le _ fun k _ ↦ measurable_pi_apply k)
+    (TauCeti.Probability.blockSigma_le _ fun k _ ↦ measurable_pi_apply k)
+    (comap_ma1Map_blockSigma_Icc_le a b) (comap_ma1Map_blockSigma_Icc_le c d)
+    (TauCeti.Probability.indep_blockSigma_of_disjoint iIndepFun_rademacherSeqMeasure
+      (fun k ↦ measurable_pi_apply k) hdisj)
+
+private lemma comap_ma1Map_pastSigma_le (t : ℤ) :
+    (pastSigma (fun (k : ℤ) (z : SeqSpace 1) ↦ z k) t).comap ma1Map ≤
+      TauCeti.Probability.blockSigma (fun (k : ℤ) (z : SeqSpace 1) ↦ z k) (Set.Iic t) := by
+  refine MeasurableSpace.comap_le_iff_le_map.mpr ?_
+  rw [pastSigma_def]
+  refine sSup_le ?_
+  rintro _ ⟨s, hs, rfl⟩ A ⟨B, hB, rfl⟩
+  have hs0 :
+      Measurable[TauCeti.Probability.blockSigma
+        (fun (k : ℤ) (z : SeqSpace 1) ↦ z k) (Set.Iic t)]
+        (fun z : SeqSpace 1 ↦ z s) :=
+    TauCeti.Probability.measurable_blockSigma_of_mem
+      (Z := fun (k : ℤ) (z : SeqSpace 1) ↦ z k) (Set.mem_Iic.mpr hs)
+  have hs1 :
+      Measurable[TauCeti.Probability.blockSigma
+        (fun (k : ℤ) (z : SeqSpace 1) ↦ z k) (Set.Iic t)]
+        (fun z : SeqSpace 1 ↦ z (s - 1)) :=
+    TauCeti.Probability.measurable_blockSigma_of_mem
+      (Z := fun (k : ℤ) (z : SeqSpace 1) ↦ z k) (Set.mem_Iic.mpr (by omega))
+  exact (hs0.add hs1) hB
+
+private lemma comap_ma1Map_futureSigma_le (u : ℤ) :
+    (futureSigma (fun (k : ℤ) (z : SeqSpace 1) ↦ z k) u).comap ma1Map ≤
+      TauCeti.Probability.blockSigma (fun (k : ℤ) (z : SeqSpace 1) ↦ z k) (Set.Ici (u - 1)) := by
+  refine MeasurableSpace.comap_le_iff_le_map.mpr ?_
+  rw [futureSigma_def]
+  refine sSup_le ?_
+  rintro _ ⟨s, hs, rfl⟩ A ⟨B, hB, rfl⟩
+  have hs0 :
+      Measurable[TauCeti.Probability.blockSigma
+        (fun (k : ℤ) (z : SeqSpace 1) ↦ z k) (Set.Ici (u - 1))]
+        (fun z : SeqSpace 1 ↦ z s) :=
+    TauCeti.Probability.measurable_blockSigma_of_mem
+      (Z := fun (k : ℤ) (z : SeqSpace 1) ↦ z k) (Set.mem_Ici.mpr (by omega))
+  have hs1 :
+      Measurable[TauCeti.Probability.blockSigma
+        (fun (k : ℤ) (z : SeqSpace 1) ↦ z k) (Set.Ici (u - 1))]
+        (fun z : SeqSpace 1 ↦ z (s - 1)) :=
+    TauCeti.Probability.measurable_blockSigma_of_mem
+      (Z := fun (k : ℤ) (z : SeqSpace 1) ↦ z k) (Set.mem_Ici.mpr (by omega))
+  exact (hs0.add hs1) hB
+
+/-- The strong mixing coefficients of `ma1SeqMeasure` vanish identically for lag `n ≥ 2`. -/
+theorem processAlphaMixing_ma1SeqMeasure_eq_zero {n : ℕ} (hn : 2 ≤ n) :
+    processAlphaMixing (fun k : ℤ ↦ fun z : SeqSpace 1 ↦ z k) ma1SeqMeasure n = 0 := by
+  have : IsProbabilityMeasure ma1SeqMeasure := isProbabilityMeasure_ma1SeqMeasure
+  refine le_antisymm (processAlphaMixing_le_iff.mpr fun t ↦ ?_) (processAlphaMixing_nonneg _ _ _)
+  refine le_of_eq (alphaMixing_eq_zero_iff_indep.mpr ?_)
+  have hdisj : Disjoint (Set.Iic t) (Set.Ici (t + (n : ℤ) - 1)) := by
+    rw [Set.disjoint_left]
+    intro s hs1 hs2
+    simp only [Set.mem_Iic, Set.mem_Ici] at hs1 hs2
+    omega
+  rw [ma1SeqMeasure_def]
+  exact indep_map_of_comap_le measurable_ma1Map
+    (pastSigma_le (fun k ↦ measurable_pi_apply k) t)
+    (futureSigma_le (fun k ↦ measurable_pi_apply k) (t + (n : ℤ)))
+    (comap_ma1Map_pastSigma_le t) (comap_ma1Map_futureSigma_le (t + (n : ℤ)))
+    (TauCeti.Probability.indep_blockSigma_of_disjoint iIndepFun_rademacherSeqMeasure
+      (fun k ↦ measurable_pi_apply k) hdisj)
+
+/-- Consequently `ma1SeqMeasure` satisfies the polynomial `α`-mixing decay rate `α(n) = O(n⁻⁵)`. -/
+theorem processAlphaMixing_ma1SeqMeasure_isBigO :
+    (processAlphaMixing (fun k : ℤ ↦ fun z : SeqSpace 1 ↦ z k) ma1SeqMeasure) =O[atTop]
+      fun n : ℕ ↦ (n : ℝ) ^ (-5 : ℝ) := by
+  refine Asymptotics.isBigO_iff.mpr ⟨0, ?_⟩
+  filter_upwards [eventually_ge_atTop 2] with n hn
+  rw [processAlphaMixing_ma1SeqMeasure_eq_zero hn]
+  simp
+
+private lemma integral_ma1SeqMeasure_eval_coord (k : ℤ) :
+    ∫ z : SeqSpace 1, z k 0 ∂ma1SeqMeasure = 0 := by
+  have : IsProbabilityMeasure rademacherSeqMeasure := isProbabilityMeasure_rademacherSeqMeasure
+  have hmeas : Measurable (fun z : SeqSpace 1 ↦ z k 0) :=
+    (PiLp.continuous_apply 2 (fun _ : Fin 1 ↦ ℝ) 0).measurable.comp (measurable_pi_apply k)
+  rw [ma1SeqMeasure_def, integral_map measurable_ma1Map.aemeasurable hmeas.aestronglyMeasurable]
+  have hcont1 : Continuous (fun z : SeqSpace 1 ↦ z k 0) :=
+    (PiLp.continuous_apply 2 (fun _ : Fin 1 ↦ ℝ) 0).comp (continuous_apply k)
+  have hcont2 : Continuous (fun z : SeqSpace 1 ↦ z (k - 1) 0) :=
+    (PiLp.continuous_apply 2 (fun _ : Fin 1 ↦ ℝ) 0).comp (continuous_apply (k - 1))
+  have hint1 : Integrable (fun z : SeqSpace 1 ↦ z k 0) rademacherSeqMeasure :=
+    (memLp_of_continuous_rademacher hcont1).integrable one_le_two
+  have hint2 : Integrable (fun z : SeqSpace 1 ↦ z (k - 1) 0) rademacherSeqMeasure :=
+    (memLp_of_continuous_rademacher hcont2).integrable one_le_two
+  simp only [ma1Map_apply, PiLp.add_apply]
+  rw [integral_add hint1 hint2, integral_rademacher_eval k, integral_rademacher_eval (k - 1),
+    add_zero]
+
+private lemma cov_ma1SeqMeasure_eval_coord (j k : ℤ) :
+    cov[fun z : SeqSpace 1 ↦ z j 0, fun z : SeqSpace 1 ↦ z k 0; ma1SeqMeasure] =
+      ∫ z : SeqSpace 1,
+        (z j 0 + z (j - 1) 0) * (z k 0 + z (k - 1) 0) ∂rademacherSeqMeasure := by
+  have hj_meas : Measurable (fun z : SeqSpace 1 ↦ z j 0) :=
+    (PiLp.continuous_apply 2 (fun _ : Fin 1 ↦ ℝ) 0).measurable.comp (measurable_pi_apply j)
+  have hk_meas : Measurable (fun z : SeqSpace 1 ↦ z k 0) :=
+    (PiLp.continuous_apply 2 (fun _ : Fin 1 ↦ ℝ) 0).measurable.comp (measurable_pi_apply k)
+  have hprod_meas : Measurable (fun z : SeqSpace 1 ↦ z j 0 * z k 0) := hj_meas.mul hk_meas
+  rw [covariance, integral_ma1SeqMeasure_eval_coord j, integral_ma1SeqMeasure_eval_coord k]
+  simp only [sub_zero, ma1SeqMeasure_def]
+  rw [integral_map measurable_ma1Map.aemeasurable hprod_meas.aestronglyMeasurable]
+  simp only [ma1Map_apply, PiLp.add_apply]
+
+private lemma integral_rademacher_eval_mul (a b : ℤ) :
+    ∫ z : SeqSpace 1, z a 0 * z b 0 ∂rademacherSeqMeasure = if a = b then 1 else 0 := by
+  split_ifs with hab
+  · subst hab
+    simpa only [sq] using integral_rademacher_eval_sq a
+  · exact integral_rademacher_eval_mul_ne hab
+
+private lemma cov_ma1SeqMeasure_formula (j k : ℤ) :
+    cov[fun z : SeqSpace 1 ↦ z j 0, fun z : SeqSpace 1 ↦ z k 0; ma1SeqMeasure] =
+      (if j = k then 1 else 0) + (if j = k - 1 then 1 else 0) +
+        (if j - 1 = k then 1 else 0) + (if j - 1 = k - 1 then 1 else 0) := by
+  have : IsProbabilityMeasure rademacherSeqMeasure := isProbabilityMeasure_rademacherSeqMeasure
+  rw [cov_ma1SeqMeasure_eval_coord j k]
+  have hint_prod (a b : ℤ) :
+      Integrable (fun z : SeqSpace 1 ↦ z a 0 * z b 0) rademacherSeqMeasure :=
+    (memLp_of_continuous_rademacher
+      (((PiLp.continuous_apply 2 (fun _ : Fin 1 ↦ ℝ) 0).comp (continuous_apply a)).mul
+        ((PiLp.continuous_apply 2 (fun _ : Fin 1 ↦ ℝ) 0).comp (continuous_apply b)))).integrable
+      one_le_two
+  have hint12 :
+      Integrable (fun z : SeqSpace 1 ↦ z j 0 * z k 0 + z j 0 * z (k - 1) 0)
+        rademacherSeqMeasure :=
+    (hint_prod j k).add (hint_prod j (k - 1))
+  have hint123 :
+      Integrable (fun z : SeqSpace 1 ↦
+        (z j 0 * z k 0 + z j 0 * z (k - 1) 0) + z (j - 1) 0 * z k 0)
+        rademacherSeqMeasure :=
+    hint12.add (hint_prod (j - 1) k)
+  have hexp :
+      (fun z : SeqSpace 1 ↦ (z j 0 + z (j - 1) 0) * (z k 0 + z (k - 1) 0)) =
+        fun z ↦ ((z j 0 * z k 0 + z j 0 * z (k - 1) 0) + z (j - 1) 0 * z k 0) +
+          z (j - 1) 0 * z (k - 1) 0 := by
+    ext z; ring
+  rw [hexp, integral_add hint123 (hint_prod (j - 1) (k - 1)),
+    integral_add hint12 (hint_prod (j - 1) k),
+    integral_add (hint_prod j k) (hint_prod j (k - 1)),
+    integral_rademacher_eval_mul j k, integral_rademacher_eval_mul j (k - 1),
+    integral_rademacher_eval_mul (j - 1) k, integral_rademacher_eval_mul (j - 1) (k - 1)]
+
+/-- `ma1SeqMeasure` has lag-`1` covariance `1 ≠ 0` between times `0` and `1`. -/
+theorem cov_ma1SeqMeasure_zero_one :
+    cov[fun z : SeqSpace 1 ↦ z 0 0, fun z : SeqSpace 1 ↦ z 1 0; ma1SeqMeasure] = 1 := by
+  rw [cov_ma1SeqMeasure_formula]; norm_num
+
+/-- `ma1SeqMeasure` is not `0`-dependent. -/
+theorem not_isMDependentProcess_zero_ma1SeqMeasure :
+    ¬ IsMDependentProcess (fun k : ℤ ↦ fun z : SeqSpace 1 ↦ z k) ma1SeqMeasure 0 := by
+  intro h0
+  have hind : IndepFun (fun z : SeqSpace 1 ↦ z 0) (fun z : SeqSpace 1 ↦ z 1) ma1SeqMeasure :=
+    h0.indepFun_of_lt (by norm_num : (0 : ℤ) < |(0 : ℤ) - 1|)
+  have hproj : Measurable (fun x : EuclideanSpace ℝ (Fin 1) ↦ x 0) :=
+    (PiLp.continuous_apply 2 (fun _ : Fin 1 ↦ ℝ) 0).measurable
+  have hind0 :
+      IndepFun (fun z : SeqSpace 1 ↦ z 0 0) (fun z : SeqSpace 1 ↦ z 1 0) ma1SeqMeasure :=
+    hind.comp hproj hproj
+  have hz0 : MemLp (fun z : SeqSpace 1 ↦ z 0 0) 2 ma1SeqMeasure :=
+    (EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ).comp_memLp'
+      (memLp_ma1SeqMeasure_coord 0 2)
+  have hz1 : MemLp (fun z : SeqSpace 1 ↦ z 1 0) 2 ma1SeqMeasure :=
+    (EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ).comp_memLp'
+      (memLp_ma1SeqMeasure_coord 1 2)
+  have hcov : cov[fun z : SeqSpace 1 ↦ z 0 0, fun z : SeqSpace 1 ↦ z 1 0; ma1SeqMeasure] = 0 :=
+    hind0.covariance_eq_zero hz0 hz1
+  rw [cov_ma1SeqMeasure_zero_one] at hcov
+  exact one_ne_zero hcov
+
+/-- `ma1SeqMeasure` is not mutually independent across time indices. -/
+theorem not_iIndepFun_ma1SeqMeasure :
+    ¬ iIndepFun (fun k : ℤ ↦ fun z : SeqSpace 1 ↦ z k) ma1SeqMeasure := by
+  intro hi
+  have hind : IndepFun (fun z : SeqSpace 1 ↦ z 0) (fun z : SeqSpace 1 ↦ z 1) ma1SeqMeasure :=
+    hi.indepFun (by decide : (0 : ℤ) ≠ 1)
+  have hproj : Measurable (fun x : EuclideanSpace ℝ (Fin 1) ↦ x 0) :=
+    (PiLp.continuous_apply 2 (fun _ : Fin 1 ↦ ℝ) 0).measurable
+  have hind0 :
+      IndepFun (fun z : SeqSpace 1 ↦ z 0 0) (fun z : SeqSpace 1 ↦ z 1 0) ma1SeqMeasure :=
+    hind.comp hproj hproj
+  have hz0 : MemLp (fun z : SeqSpace 1 ↦ z 0 0) 2 ma1SeqMeasure :=
+    (EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ).comp_memLp'
+      (memLp_ma1SeqMeasure_coord 0 2)
+  have hz1 : MemLp (fun z : SeqSpace 1 ↦ z 1 0) 2 ma1SeqMeasure :=
+    (EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ).comp_memLp'
+      (memLp_ma1SeqMeasure_coord 1 2)
+  have hcov : cov[fun z : SeqSpace 1 ↦ z 0 0, fun z : SeqSpace 1 ↦ z 1 0; ma1SeqMeasure] = 0 :=
+    hind0.covariance_eq_zero hz0 hz1
+  rw [cov_ma1SeqMeasure_zero_one] at hcov
+  exact one_ne_zero hcov
+
+/-- Exact long-run covariance matrix `alphaMixingCovMatrix ma1SeqMeasure = !![(4 : ℝ)] ≠ 0`. -/
+theorem alphaMixingCovMatrix_ma1SeqMeasure_eq :
+    alphaMixingCovMatrix ma1SeqMeasure = !![(4 : ℝ)] := by
+  ext a b
+  obtain rfl := Subsingleton.elim a 0
+  obtain rfl := Subsingleton.elim b 0
+  simp only [alphaMixingCovMatrix_apply, Matrix.of_apply, Matrix.cons_val_fin_one]
+  have h00 : cov[fun z : SeqSpace 1 ↦ z 0 0, fun z : SeqSpace 1 ↦ z 0 0; ma1SeqMeasure] = 2 := by
+    rw [cov_ma1SeqMeasure_formula]; norm_num
+  have hsum :
+      (∑' k : ℕ, cov[fun z : SeqSpace 1 ↦ z 0 0, fun z : SeqSpace 1 ↦ z ((k : ℤ) + 1) 0;
+        ma1SeqMeasure]) = 1 := by
+    rw [tsum_eq_single (0 : ℕ)]
+    · simpa using cov_ma1SeqMeasure_zero_one
+    · intro k hk
+      rw [cov_ma1SeqMeasure_formula]
+      split_ifs <;> first | (norm_num; done) | omega
+  rw [h00, hsum]; norm_num
+
+/-- Non-vacuity witness inhabiting `stationary_mDependent_multivariate_clt` and
+`exists_covMatrix_stationary_mDependent_multivariate_clt` on the genuinely non-i.i.d.
+(`1`-dependent, not `0`-dependent, stationary ergodic admissible) `MA(1)` process `ma1SeqMeasure`
+with nonzero asymptotic covariance `S = !![(4 : ℝ)]`. -/
+theorem nonvacuity_stationary_mDependent_clt :
+    let _ : IsProbabilityMeasure ma1SeqMeasure := isProbabilityMeasure_ma1SeqMeasure
+    IsErgodicProcess ma1SeqMeasure ∧
+    IsAdmissibleProcess ma1SeqMeasure ∧
+    IsMDependentProcess (fun k : ℤ ↦ fun z : SeqSpace 1 ↦ z k) ma1SeqMeasure 1 ∧
+    ¬ IsMDependentProcess (fun k : ℤ ↦ fun z : SeqSpace 1 ↦ z k) ma1SeqMeasure 0 ∧
+    ¬ iIndepFun (fun k : ℤ ↦ fun z : SeqSpace 1 ↦ z k) ma1SeqMeasure ∧
+    (!![(4 : ℝ)] : Matrix (Fin 1) (Fin 1) ℝ).PosSemidef ∧
+    ∀ i : ℤ, TendstoInDistribution
+      (fun (ℓ : ℕ) (z : SeqSpace 1) ↦
+        (Real.sqrt (ℓ : ℝ))⁻¹ •
+          ∑ k ∈ Finset.range ℓ, (z (i + (k : ℤ)) - ∫ z', z' i ∂ma1SeqMeasure))
+      atTop id (fun _ ↦ ma1SeqMeasure) (multivariateGaussian 0 !![(4 : ℝ)]) := by
+  intro _
+  have hS : ∀ a b : Fin 1, (!![(4 : ℝ)] : Matrix (Fin 1) (Fin 1) ℝ) a b =
+      ∑ r ∈ Finset.Icc (-(1 : ℕ) : ℤ) (1 : ℕ),
+        cov[fun z : SeqSpace 1 ↦ z r a, fun z : SeqSpace 1 ↦ z 0 b; ma1SeqMeasure] := by
+    intro a b
+    obtain rfl := Subsingleton.elim a 0
+    obtain rfl := Subsingleton.elim b 0
+    have hIcc : Finset.Icc (-(1 : ℕ) : ℤ) (1 : ℕ) = {-1, 0, 1} := by decide
+    rw [hIcc, Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_singleton]
+    simp only [Matrix.of_apply, Matrix.cons_val_fin_one]
+    rw [cov_ma1SeqMeasure_formula (-1) 0, cov_ma1SeqMeasure_formula 0 0,
+      cov_ma1SeqMeasure_formula 1 0]
+    norm_num
+  have hdiag :
+      (!![(4 : ℝ)] : Matrix (Fin 1) (Fin 1) ℝ) = Matrix.diagonal (fun _ : Fin 1 ↦ (4 : ℝ)) := by
+    ext a b
+    obtain rfl := Subsingleton.elim a 0
+    obtain rfl := Subsingleton.elim b 0
+    rfl
+  have hS_psd : (!![(4 : ℝ)] : Matrix (Fin 1) (Fin 1) ℝ).PosSemidef := by
+    rw [hdiag]
+    exact Matrix.PosSemidef.diagonal (fun _ ↦ by norm_num)
+  refine ⟨isErgodicProcess_ma1SeqMeasure, isAdmissibleProcess_ma1SeqMeasure,
+    isMDependentProcess_ma1SeqMeasure, not_isMDependentProcess_zero_ma1SeqMeasure,
+    not_iIndepFun_ma1SeqMeasure, hS_psd, fun i ↦ ?_⟩
+  exact stationary_mDependent_multivariate_clt isStationaryProcess_ma1SeqMeasure
+    isMDependentProcess_ma1SeqMeasure (memLp_ma1SeqMeasure 2) i !![(4 : ℝ)] hS HasLaw.id
+
+/-- Non-vacuity witness inhabiting `stationary_alphaMixing_multivariate_clt` and
+`exists_covMatrix_stationary_alphaMixing_multivariate_clt` on the genuinely non-i.i.d.
+(`1`-dependent, `α(n) = O(n⁻⁵)`, `L¹²`, stationary ergodic admissible) `MA(1)` process
+`ma1SeqMeasure` with nonzero long-run covariance
+`alphaMixingCovMatrix ma1SeqMeasure = !![(4 : ℝ)]`. -/
+theorem nonvacuity_stationary_alphaMixing_clt :
+    let _ : IsProbabilityMeasure ma1SeqMeasure := isProbabilityMeasure_ma1SeqMeasure
+    IsErgodicProcess ma1SeqMeasure ∧
+    IsAdmissibleProcess ma1SeqMeasure ∧
+    MemLp (fun z : SeqSpace 1 ↦ z 0) 12 ma1SeqMeasure ∧
+    ((processAlphaMixing (fun k : ℤ ↦ fun z : SeqSpace 1 ↦ z k) ma1SeqMeasure) =O[atTop]
+      fun n : ℕ ↦ (n : ℝ) ^ (-5 : ℝ)) ∧
+    ¬ iIndepFun (fun k : ℤ ↦ fun z : SeqSpace 1 ↦ z k) ma1SeqMeasure ∧
+    alphaMixingCovMatrix ma1SeqMeasure = !![(4 : ℝ)] ∧
+    (alphaMixingCovMatrix ma1SeqMeasure).PosSemidef ∧
+    ∀ i : ℤ, TendstoInDistribution
+      (fun (ℓ : ℕ) (z : SeqSpace 1) ↦
+        (Real.sqrt (ℓ : ℝ))⁻¹ •
+          ∑ k ∈ Finset.range ℓ, (z (i + (k : ℤ)) - ∫ z', z' i ∂ma1SeqMeasure))
+      atTop id (fun _ ↦ ma1SeqMeasure)
+      (multivariateGaussian 0 (alphaMixingCovMatrix ma1SeqMeasure)) := by
+  intro _
+  refine ⟨isErgodicProcess_ma1SeqMeasure, isAdmissibleProcess_ma1SeqMeasure,
+    memLp_ma1SeqMeasure 12, processAlphaMixing_ma1SeqMeasure_isBigO,
+    not_iIndepFun_ma1SeqMeasure, alphaMixingCovMatrix_ma1SeqMeasure_eq,
+    posSemidef_alphaMixingCovMatrix isStationaryProcess_ma1SeqMeasure (memLp_ma1SeqMeasure 12)
+      processAlphaMixing_ma1SeqMeasure_isBigO,
+    fun i ↦ stationary_alphaMixing_multivariate_clt isStationaryProcess_ma1SeqMeasure
+      (memLp_ma1SeqMeasure 12) processAlphaMixing_ma1SeqMeasure_isBigO i HasLaw.id⟩
 
 /-- The non-trivial stationary ergodic two-cycle `alternatingSeqMeasure` is deterministic:
 `timeShift 1 z` agrees almost surely with the `pastSigmaAlgebra 1`-measurable map

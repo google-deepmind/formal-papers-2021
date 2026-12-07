@@ -1,5 +1,7 @@
 # Formalization of *On Arroyo-Figueroa's Proof that $\mathrm{P} \neq \mathrm{NP}$*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All line numbers and labels below refer to the compiled LaTeX source `main.tex` of Mandar Juvekar, David E. Narváez, and Melissa Welsh, *On Arroyo-Figueroa's Proof that $\mathrm{P} \neq \mathrm{NP}$*, `arXiv:2103.15246v1` (March 28, 2021).

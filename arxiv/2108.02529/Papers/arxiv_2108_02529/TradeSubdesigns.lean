@@ -15,7 +15,7 @@ public import Papers.arxiv_2108_02529.Switching
 # Combinatorial Trades, Dual Trade Subdesigns, and Size-`2` Switching Sets
 
 This module formalizes combinatorial block trades (`Section 1`, lines 90–93), Remark 3
-(``, lines 154–157), and Remark 4 (lines 160–162) of `arXiv:2108.02529v1`
+(``, lines 154–157), and Remark 4 (lines 160–162) of `arXiv:2108.02529v2`
 (Section 2), together with concrete Fano plane witnesses and counterexamples.
 
 ## Main declarations
@@ -45,7 +45,7 @@ This module formalizes combinatorial block trades (`Section 1`, lines 90–93), 
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2108.02529v1`):
+- `main.tex` (`arXiv:2108.02529v2`):
   - Section 1 (lines 90–93): `IsBlockTrade`, `IsBlockTrade.isBIBD_sdiff_union`,
     `isBlockTrade_of_disjoint_subdesigns`, `IsSymmetricTwoDesign.isBlockTrade_image_switchBlocks`.
   - Remark `` (lines 154–157): `tradeDualBlocksWith`, `tradeDualBlocks`,

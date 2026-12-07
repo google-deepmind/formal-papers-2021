@@ -23,7 +23,7 @@ import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
 /-!
-# Errata Disproofs and Non-Degenerate Intended-Domain Witnesses (`arXiv:2106.11879v1`)
+# Errata Disproofs and Non-Degenerate Intended-Domain Witnesses (`arXiv:2106.11879v2`)
 
 Concrete Lean 4 disproofs of the compiled-source discrepancies in `paper_main.tex` and
 `supplementary_neurips.tex`, together with explicit non-degenerate intended-domain inhabitation

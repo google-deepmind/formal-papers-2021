@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xuefeng Liu, Mitsuhiro T. Nakao, Shin'ichi
    Oishi, "Computer-assisted proof for the stationary solution existence of the Navier-Stokes
-   equation over 3D domains", arXiv:2101.03727, https://arxiv.org/abs/2101.03727, DOI:
+   equation over 3D domains", arXiv:2101.03727v2, https://arxiv.org/abs/2101.03727v2, DOI:
    https://doi.org/10.1016/j.cnsns.2021.106223. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -26,7 +26,7 @@ Formalization in Lean under standard Lean axioms of the Hilbert-space Newton–K
 verification theorem and the $(K, \delta, G)$ quantitative existence-uniqueness reduction from
 Section 2.1 (lines 194–231) of Xuefeng Liu, Mitsuhiro T. Nakao, and Shin'ichi Oishi,
 *Computer-assisted proof for the stationary solution existence of the Navier--Stokes equation over
-3D domains* (`arXiv:2101.03727`), together with an infinite-dimensional $\ell^2(\mathbb{N})$
+3D domains* (`arXiv:2101.03727v2`), together with an infinite-dimensional $\ell^2(\mathbb{N})$
 nonlinear witness.
 
 ## Main declarations
@@ -42,7 +42,7 @@ nonlinear witness.
 * `Papers.arxiv_2101_03727.newton_kantorovich_hilbert_dual_nonneg`,
   `Papers.arxiv_2101_03727.newton_kantorovich_hilbert_dual`: Hilbert-space dual
   Newton–Kantorovich existence, closed-ball uniqueness, and Newton-iterate convergence to
-  `TauCeti.kantorovichLimit`.
+  `PaperLib.Optimization.kantorovichLimit`.
 * `Papers.arxiv_2101_03727.newton_kantorovich_of_K_delta_G`: quantitative $(K, \delta, G)$
   verification corollary under $K^2 G \delta \le 1 / 2$.
 * `Papers.arxiv_2101_03727.exists_hilbert_dual_newton_kantorovich_witness`: infinite-dimensional
@@ -50,9 +50,9 @@ nonlinear witness.
 
 ## Source correspondence
 
-Read against `manuscript.tex` (`arXiv:2101.03727`), Section 2.1
+Read against `manuscript.tex` (`arXiv:2101.03727v2`), Section 2.1
 (lines 194–231):
-* Theorem 2 (`\label{thm:Newton--Kantorovich}`, lines 200–216):
+* Theorem 2 (lines 200–216):
   `kantorovichVerificationRadius`, `newton_kantorovich_hilbert_dual_nonneg`,
   `newton_kantorovich_hilbert_dual`.
 * $(K, \delta, G)$ verification reduction (lines 218–231): `newton_kantorovich_of_K_delta_G`.
@@ -62,11 +62,7 @@ Read against `manuscript.tex` (`arXiv:2101.03727`), Section 2.1
 None.
 -/
 
-@[expose] public section
-
-namespace TauCeti
-export PaperLib.Optimization (kantorovichSmallerRoot kantorovichLimit newtonIter)
-end TauCeti
+public section
 
 open Filter Set Topology
 open scoped InnerProductSpace NNReal
@@ -84,17 +80,19 @@ noncomputable def kantorovichVerificationRadius (α ω : ℝ) : ℝ :=
 
 /-- Defining formula for `kantorovichVerificationRadius`. -/
 theorem kantorovichVerificationRadius_def (α ω : ℝ) :
-    kantorovichVerificationRadius α ω = (1 - Real.sqrt (1 - 2 * α * ω)) / ω := rfl
+    kantorovichVerificationRadius α ω = (1 - Real.sqrt (1 - 2 * α * ω)) / ω := by
+  unfold kantorovichVerificationRadius; rfl
 
 @[simp, grind =]
 theorem kantorovichVerificationRadius_zero_left (ω : ℝ) :
     kantorovichVerificationRadius 0 ω = 0 := by
   simp [kantorovichVerificationRadius_def]
 
-/-- Bridge identifying `kantorovichVerificationRadius α ω` with `TauCeti.kantorovichSmallerRoot α ω`
-up to factor commutativity inside the discriminant. -/
+/-- Bridge identifying `kantorovichVerificationRadius α ω` with
+`PaperLib.Optimization.kantorovichSmallerRoot α ω` up to factor commutativity inside the
+discriminant. -/
 theorem kantorovichVerificationRadius_eq_kantorovichSmallerRoot (α ω : ℝ) :
-    kantorovichVerificationRadius α ω = TauCeti.kantorovichSmallerRoot α ω := by
+    kantorovichVerificationRadius α ω = PaperLib.Optimization.kantorovichSmallerRoot α ω := by
   rw [kantorovichVerificationRadius_def, PaperLib.Optimization.kantorovichSmallerRoot_def]
   ring_nf
 
@@ -135,7 +133,8 @@ $B(c, r) \supseteq \overline{B}(\hat{u}, 2\alpha)$ with invertible Fréchet deri
 initial Newton step bound $\|\mathcal{F}'[\hat{u}]^{-1} \mathcal{F}[\hat{u}]\|_V \le \alpha$,
 affine-covariant Lipschitz constant $\omega > 0$ on $B(c, r)$, and $\alpha \omega \le 1 / 2$, there
 exists a unique root $u \in \overline{B}(\hat{u}, \rho(\alpha, \omega))$ of $\mathcal{F}(u) = 0$,
-realized as the limit `TauCeti.kantorovichLimit ℱ uHat` of `TauCeti.newtonIter ℱ uHat`. -/
+realized as the limit `PaperLib.Optimization.kantorovichLimit ℱ uHat` of
+`PaperLib.Optimization.newtonIter ℱ uHat`. -/
 theorem newton_kantorovich_hilbert_dual_nonneg {ℱ : V → StrongDual ℝ V} {uHat c : V}
     {r α ω : ℝ} (hInv : (fderiv ℝ ℱ uHat).IsInvertible) (hα : 0 ≤ α) (hω : 0 < ω)
     (hBall : Metric.closedBall uHat (2 * α) ⊆ Metric.ball c r)
@@ -145,16 +144,17 @@ theorem newton_kantorovich_hilbert_dual_nonneg {ℱ : V → StrongDual ℝ V} {u
       ‖(fderiv ℝ ℱ uHat).inverse.comp (fderiv ℝ ℱ v - fderiv ℝ ℱ w)‖ ≤ ω * ‖v - w‖)
     (hKanto : α * ω ≤ 1 / 2) :
     (∃! u : V, u ∈ Metric.closedBall uHat (kantorovichVerificationRadius α ω) ∧ ℱ u = 0) ∧
-      TauCeti.kantorovichLimit ℱ uHat ∈
+      PaperLib.Optimization.kantorovichLimit ℱ uHat ∈
         Metric.closedBall uHat (kantorovichVerificationRadius α ω) ∧
-      ℱ (TauCeti.kantorovichLimit ℱ uHat) = 0 ∧
-      Tendsto (TauCeti.newtonIter ℱ uHat) atTop (𝓝 (TauCeti.kantorovichLimit ℱ uHat)) := by
+      ℱ (PaperLib.Optimization.kantorovichLimit ℱ uHat) = 0 ∧
+      Tendsto (PaperLib.Optimization.newtonIter ℱ uHat) atTop
+        (𝓝 (PaperLib.Optimization.kantorovichLimit ℱ uHat)) := by
   obtain ⟨L₀, hL₀⟩ := hInv
   have hInvEq : (fderiv ℝ ℱ uHat).inverse = (L₀.symm : StrongDual ℝ V →L[ℝ] V) := by
     rw [← hL₀, ContinuousLinearMap.inverse_equiv]
   have hωα : ω * α ≤ 1 / 2 := by linarith
   have hSubSmall :
-      Metric.closedBall uHat (TauCeti.kantorovichSmallerRoot α ω) ⊆ Metric.ball c r :=
+      Metric.closedBall uHat (PaperLib.Optimization.kantorovichSmallerRoot α ω) ⊆ Metric.ball c r :=
     (Metric.closedBall_subset_closedBall
       (PaperLib.Optimization.kantorovichSmallerRoot_le_two_mul_eta hα hω hωα)).trans hBall
   have huHatMem : uHat ∈ Metric.ball c r :=
@@ -164,22 +164,24 @@ theorem newton_kantorovich_hilbert_dual_nonneg {ℱ : V → StrongDual ℝ V} {u
     · simpa [hInvEq] using hRes
     · intro x hx y hy
       simpa [hInvEq] using hLip y hy x hx
-  have hMem : TauCeti.kantorovichLimit ℱ uHat ∈
+  have hMem : PaperLib.Optimization.kantorovichLimit ℱ uHat ∈
       Metric.closedBall uHat (kantorovichVerificationRadius α ω) := by
     rw [kantorovichVerificationRadius_eq_kantorovichSmallerRoot]
     exact hk.kantorovichLimit_mem_closedBall
-  have hZero : ℱ (TauCeti.kantorovichLimit ℱ uHat) = 0 := hk.apply_kantorovichLimit
-  have hTend : Tendsto (TauCeti.newtonIter ℱ uHat) atTop (𝓝 (TauCeti.kantorovichLimit ℱ uHat)) :=
+  have hZero : ℱ (PaperLib.Optimization.kantorovichLimit ℱ uHat) = 0 := hk.apply_kantorovichLimit
+  have hTend : Tendsto (PaperLib.Optimization.newtonIter ℱ uHat) atTop
+      (𝓝 (PaperLib.Optimization.kantorovichLimit ℱ uHat)) :=
     hk.tendsto_newtonIter
   have hUniq : ∀ u : V,
       u ∈ Metric.closedBall uHat (kantorovichVerificationRadius α ω) ∧ ℱ u = 0 →
-        u = TauCeti.kantorovichLimit ℱ uHat := by
+        u = PaperLib.Optimization.kantorovichLimit ℱ uHat := by
     rintro u ⟨huBall, huZero⟩
     rw [kantorovichVerificationRadius_eq_kantorovichSmallerRoot] at huBall
     rcases lt_or_eq_of_le hωα with hlt | heq
     · have hSqrtPos : 0 < Real.sqrt (1 - 2 * ω * α) := Real.sqrt_pos.mpr (by linarith)
       have hSmallLtLarge :
-          TauCeti.kantorovichSmallerRoot α ω < PaperLib.Optimization.kantorovichLargerRoot α ω := by
+          PaperLib.Optimization.kantorovichSmallerRoot α ω <
+            PaperLib.Optimization.kantorovichLargerRoot α ω := by
         rw [PaperLib.Optimization.kantorovichSmallerRoot_def,
           PaperLib.Optimization.kantorovichLargerRoot_def]
         exact div_lt_div_of_pos_right (by linarith) hω
@@ -188,13 +190,15 @@ theorem newton_kantorovich_hilbert_dual_nonneg {ℱ : V → StrongDual ℝ V} {u
           hSmallLtLarge
       exact hk.eq_kantorovichLimit_of_apply_eq_zero (hSubSmall huBall) huZero hNormLt
     · exact hk.eq_kantorovichLimit_of_mem_closedBall_of_mul_eq_half heq huBall huZero
-  exact ⟨⟨TauCeti.kantorovichLimit ℱ uHat, ⟨hMem, hZero⟩, hUniq⟩, hMem, hZero, hTend⟩
+  exact ⟨⟨PaperLib.Optimization.kantorovichLimit ℱ uHat, ⟨hMem, hZero⟩, hUniq⟩,
+    hMem, hZero, hTend⟩
 
 /-- **Hilbert-space dual Newton–Kantorovich theorem ($\alpha > 0$ form)**: under the strict step
 bound $\alpha > 0$, $\omega > 0$, $\overline{B}(\hat{u}, 2\alpha) \subseteq B(c, r)$, and
 $\alpha \omega \le 1 / 2$, $\mathcal{F}(u) = 0$ admits a unique solution in
-$\overline{B}(\hat{u}, \rho(\alpha, \omega))$, given by `TauCeti.kantorovichLimit ℱ uHat` as the
-limit of `TauCeti.newtonIter ℱ uHat`. -/
+$\overline{B}(\hat{u}, \rho(\alpha, \omega))$, given by
+`PaperLib.Optimization.kantorovichLimit ℱ uHat` as the limit of
+`PaperLib.Optimization.newtonIter ℱ uHat`. -/
 theorem newton_kantorovich_hilbert_dual {ℱ : V → StrongDual ℝ V} {uHat c : V}
     {r α ω : ℝ} (hInv : (fderiv ℝ ℱ uHat).IsInvertible) (hα : 0 < α) (hω : 0 < ω)
     (hBall : Metric.closedBall uHat (2 * α) ⊆ Metric.ball c r)
@@ -204,10 +208,11 @@ theorem newton_kantorovich_hilbert_dual {ℱ : V → StrongDual ℝ V} {uHat c :
       ‖(fderiv ℝ ℱ uHat).inverse.comp (fderiv ℝ ℱ v - fderiv ℝ ℱ w)‖ ≤ ω * ‖v - w‖)
     (hKanto : α * ω ≤ 1 / 2) :
     (∃! u : V, u ∈ Metric.closedBall uHat (kantorovichVerificationRadius α ω) ∧ ℱ u = 0) ∧
-      TauCeti.kantorovichLimit ℱ uHat ∈
+      PaperLib.Optimization.kantorovichLimit ℱ uHat ∈
         Metric.closedBall uHat (kantorovichVerificationRadius α ω) ∧
-      ℱ (TauCeti.kantorovichLimit ℱ uHat) = 0 ∧
-      Tendsto (TauCeti.newtonIter ℱ uHat) atTop (𝓝 (TauCeti.kantorovichLimit ℱ uHat)) :=
+      ℱ (PaperLib.Optimization.kantorovichLimit ℱ uHat) = 0 ∧
+      Tendsto (PaperLib.Optimization.newtonIter ℱ uHat) atTop
+        (𝓝 (PaperLib.Optimization.kantorovichLimit ℱ uHat)) :=
   newton_kantorovich_hilbert_dual_nonneg hInv hα.le hω hBall hDiff hRes hLip hKanto
 
 /-- **Quantitative $(K, \delta, G)$ Newton–Kantorovich verification corollary**: if
@@ -234,7 +239,8 @@ theorem newton_kantorovich_of_K_delta_G {ℱ : V → StrongDual ℝ V} {uHat c :
         ≤ ‖(fderiv ℝ ℱ uHat).inverse‖ * ‖fderiv ℝ ℱ v - fderiv ℝ ℱ w‖ :=
           ContinuousLinearMap.opNorm_comp_le _ _
       _ ≤ K * (G * ‖v - w‖) :=
-          mul_le_mul hInvNorm (hLip v hv w hw) (norm_nonneg _) hK.le
+          mul_le_mul hInvNorm (hLip v hv w hw)
+            (norm_nonneg (fderiv ℝ ℱ v - fderiv ℝ ℱ w)) hK.le
       _ = (K * G) * ‖v - w‖ := by ring
 
 end HilbertNewtonKantorovich
@@ -253,19 +259,31 @@ nonzero solution $u_\star \in \overline{B}(0, \rho(1 / 8, 1 / 2))$ to which Newt
 converges. -/
 theorem exists_hilbert_dual_newton_kantorovich_witness :
     ∃ (ℱ : lp (fun _ : ℕ ↦ ℝ) 2 → StrongDual ℝ (lp (fun _ : ℕ ↦ ℝ) 2))
-      (α ω : ℝ) (u_star : lp (fun _ : ℕ ↦ ℝ) 2),
-      0 < α ∧ 0 < ω ∧ α * ω < 1 / 2 ∧ ℱ 0 ≠ 0 ∧ u_star ≠ 0 ∧
+      (c : lp (fun _ : ℕ ↦ ℝ) 2) (r α ω : ℝ) (u_star : lp (fun _ : ℕ ↦ ℝ) 2),
+      0 < α ∧ 0 < ω ∧ α * ω < 1 / 2 ∧
+      (fderiv ℝ ℱ 0).IsInvertible ∧
+      Metric.closedBall (0 : lp (fun _ : ℕ ↦ ℝ) 2) (2 * α) ⊆ Metric.ball c r ∧
+      (∀ v ∈ Metric.ball c r, DifferentiableAt ℝ ℱ v) ∧
+      ‖(fderiv ℝ ℱ 0).inverse (ℱ 0)‖ ≤ α ∧
+      (∀ v ∈ Metric.ball c r, ∀ w ∈ Metric.ball c r,
+        ‖(fderiv ℝ ℱ 0).inverse.comp (fderiv ℝ ℱ v - fderiv ℝ ℱ w)‖ ≤ ω * ‖v - w‖) ∧
+      ℱ 0 ≠ 0 ∧ u_star ≠ 0 ∧ fderiv ℝ ℱ u_star ≠ fderiv ℝ ℱ 0 ∧
       u_star ∈ Metric.closedBall 0 (kantorovichVerificationRadius α ω) ∧
       ℱ u_star = 0 ∧
       (∃! u : lp (fun _ : ℕ ↦ ℝ) 2,
         u ∈ Metric.closedBall 0 (kantorovichVerificationRadius α ω) ∧ ℱ u = 0) ∧
-      Tendsto (TauCeti.newtonIter ℱ 0) atTop (𝓝 u_star) := by
+      Tendsto (PaperLib.Optimization.newtonIter ℱ 0) atTop (𝓝 u_star) := by
   let J : lp (fun _ : ℕ ↦ ℝ) 2 ≃L[ℝ] StrongDual ℝ (lp (fun _ : ℕ ↦ ℝ) 2) :=
     (InnerProductSpace.toDual ℝ (lp (fun _ : ℕ ↦ ℝ) 2)).toContinuousLinearEquiv
   let e₀ : lp (fun _ : ℕ ↦ ℝ) 2 := lp.single 2 0 (1 : ℝ)
   have he₀_norm : ‖e₀‖ = 1 := by
     dsimp [e₀]; rw [lp.norm_single (by norm_num : (0 : ENNReal) < 2)]; norm_num
+  have he₀_ne : e₀ ≠ 0 := by intro h; simp [h] at he₀_norm
   let coord₀ : lp (fun _ : ℕ ↦ ℝ) 2 →L[ℝ] ℝ := innerSL ℝ e₀
+  have hcoord₀_e₀ : coord₀ e₀ = 1 := by
+    change ⟪e₀, e₀⟫_ℝ = 1
+    rw [real_inner_self_eq_norm_sq, he₀_norm]
+    norm_num
   have hcoord₀_norm : ∀ v : lp (fun _ : ℕ ↦ ℝ) 2, |coord₀ v| ≤ ‖v‖ := fun v ↦ by
     simpa [coord₀, Real.norm_eq_abs, he₀_norm] using norm_inner_le_norm (𝕜 := ℝ) e₀ v
   let g : lp (fun _ : ℕ ↦ ℝ) 2 → lp (fun _ : ℕ ↦ ℝ) 2 :=
@@ -333,12 +351,33 @@ theorem exists_hilbert_dual_newton_kantorovich_witness :
   have hpos_α : (0 : ℝ) < 1 / 8 := by norm_num
   have hpos_ω : (0 : ℝ) < 1 / 2 := by norm_num
   have hprod_lt : (1 / 8 : ℝ) * (1 / 2) < 1 / 2 := by norm_num
-  rcases newton_kantorovich_hilbert_dual hInv hpos_α hpos_ω hBall
-      (fun v _ ↦ (hℱ_fderiv v).differentiableAt) hRes hLip hprod_lt.le with
+  have hDiff : ∀ v ∈ Metric.ball (0 : lp (fun _ : ℕ ↦ ℝ) 2) 1, DifferentiableAt ℝ ℱ v :=
+    fun v _ ↦ (hℱ_fderiv v).differentiableAt
+  rcases newton_kantorovich_hilbert_dual hInv hpos_α hpos_ω hBall hDiff hRes hLip hprod_lt.le with
     ⟨hUniq, hMem, hZero, hTend⟩
-  have hu_ne : TauCeti.kantorovichLimit ℱ 0 ≠ 0 := fun h0 ↦ hℱ0_ne (h0 ▸ hZero)
-  exact ⟨ℱ, 1 / 8, 1 / 2, TauCeti.kantorovichLimit ℱ 0, hpos_α, hpos_ω, hprod_lt,
-    hℱ0_ne, hu_ne, hMem, hZero, hUniq, hTend⟩
+  have hu_ne : PaperLib.Optimization.kantorovichLimit ℱ 0 ≠ 0 := fun h0 ↦ hℱ0_ne (h0 ▸ hZero)
+  have hcoord₀_ne : coord₀ (PaperLib.Optimization.kantorovichLimit ℱ 0) ≠ 0 := by
+    intro h0
+    have hg_zero : g (PaperLib.Optimization.kantorovichLimit ℱ 0) = 0 :=
+      J.map_eq_zero_iff.mp hZero
+    have hval := congrArg coord₀ hg_zero
+    simp only [g, map_add, map_smul, smul_eq_mul, h0, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+      zero_pow, mul_zero, zero_sub, hcoord₀_e₀, mul_one, map_zero] at hval
+    norm_num at hval
+  have hfderiv_ne : fderiv ℝ ℱ (PaperLib.Optimization.kantorovichLimit ℱ 0) ≠ fderiv ℝ ℱ 0 := by
+    intro heq
+    have happly := congrArg (fun T : lp (fun _ : ℕ ↦ ℝ) 2 →L[ℝ]
+        StrongDual ℝ (lp (fun _ : ℕ ↦ ℝ) 2) ↦ J.symm (T e₀)) heq
+    rw [(hℱ_fderiv (PaperLib.Optimization.kantorovichLimit ℱ 0)).fderiv, hfderiv0] at happly
+    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
+      ContinuousLinearEquiv.symm_apply_apply, dg, add_apply, ContinuousLinearMap.id_apply,
+      smul_apply, ContinuousLinearMap.smulRight_apply, hcoord₀_e₀, smul_smul, mul_one,
+      add_eq_left] at happly
+    have hcoef0 : (1 / 2 : ℝ) * coord₀ (PaperLib.Optimization.kantorovichLimit ℱ 0) = 0 :=
+      (smul_eq_zero.mp happly).resolve_right he₀_ne
+    exact hcoord₀_ne (by linarith)
+  exact ⟨ℱ, 0, 1, 1 / 8, 1 / 2, PaperLib.Optimization.kantorovichLimit ℱ 0, hpos_α, hpos_ω,
+    hprod_lt, hInv, hBall, hDiff, hRes, hLip, hℱ0_ne, hu_ne, hfderiv_ne, hMem, hZero, hUniq, hTend⟩
 
 end NonlinearWitness
 

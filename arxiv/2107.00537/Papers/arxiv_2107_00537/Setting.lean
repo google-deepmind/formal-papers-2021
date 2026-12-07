@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Christophe Renaudin, Matthieu Martin,
-   "About evaluation metrics for contextual uplift modeling", arXiv:2107.00537 (v1),
+   "About evaluation metrics for contextual uplift modeling", arXiv:2107.00537 (v3),
    https://arxiv.org/abs/2107.00537v1. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import TauCeti.Probability.Independence.Conditional
 This module formalizes the foundational potential-outcome setting, treatment policy
 characterizations, causal uplift identification, finite-sample PEHE, score-sorting permutations,
 and standard inverse-propensity-scored uplift estimator from Christophe Renaudin and Matthieu
-Martin, *About evaluation metrics for contextual uplift modeling* (`arXiv:2107.00537v1`), under
+Martin, *About evaluation metrics for contextual uplift modeling* (`arXiv:2107.00537v3`), under
 standard Lean axioms.
 
 ## Main declarations
@@ -51,7 +51,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-Source: `main.tex` (`arXiv:2107.00537v1`, lines 179–540, 592–596,
+Source: `main.tex` (`arXiv:2107.00537v3`, lines 179–540, 592–596,
 and 797–805).
 
 - `\label{sec:setting}` (Sections 3.1–3.2, `\label{eq:true_conv}`): potential outcomes,
@@ -80,7 +80,7 @@ and 797–805).
 
 ## Formalization notes
 
-One minor statement discrepancy in Section 3.6 of `arXiv:2107.00537v1` is documented here with an
+One minor statement discrepancy in Section 3.6 of `arXiv:2107.00537v3` is documented here with an
 explicit counterexample alongside the repaired theorem (see `README.md#formalization-notes`,
 Item 1):
 - In Section 3.6 (displayed decomposition on lines 421–427), the weights multiplying the two

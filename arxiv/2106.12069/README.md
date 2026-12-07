@@ -1,5 +1,7 @@
 # Heat Transport in an Ordered Harmonic Chain in Presence of a Uniform Magnetic Field
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of **Junaid Majeed Bhat, Gaëtan Cane, Cédric Bernardin, and Abhishek Dhar**, *Heat Transport in an Ordered Harmonic Chain in Presence of a Uniform Magnetic Field* (`arXiv:2106.12069`, DOI [`10.1007/s10955-021-02848-5`](https://doi.org/10.1007/s10955-021-02848-5); compiled source `ordered_JStatPV7.tex`, identical to `Resubmission without the red colors/ordered_JStatPV7.tex`).
 
 All definitions, intermediate derivations, and theorems are formalized inside `namespace Papers.arxiv_2106_12069` and verified entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no extra axioms, external megatheorems, or open-conjecture hypotheses.
@@ -9,7 +11,7 @@ All definitions, intermediate derivations, and theorems are formalized inside `n
 - **Title**: *Heat Transport in an Ordered Harmonic Chain in Presence of a Uniform Magnetic Field*
 - **Author(s)**: Junaid Majeed Bhat, Gaëtan Cane, Cédric Bernardin, Abhishek Dhar
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2106.12069 (`arXiv:2106.12069`); DOI: https://doi.org/10.1007/s10955-021-02848-5; *Journal of Statistical Physics*
+- **Source**: https://arxiv.org/abs/2106.12069 (`arXiv:2106.12069v2`); DOI: https://doi.org/10.1007/s10955-021-02848-5; *Journal of Statistical Physics*
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

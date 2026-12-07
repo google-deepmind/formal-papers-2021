@@ -28,7 +28,7 @@ import TauCeti.Analysis.Normed.Algebra.MatrixExponential
 /-!
 # Antisymmetric Kronecker Product and Compound Identities for T-Product Tensors
 
-Formalization of `tCompound` for third-order T-product tensors in `arXiv:2109.10880v1`:
+Formalization of `tCompound` for third-order T-product tensors in `arXiv:2109.10880v2`:
 * Exterior-power bridge (`\label{sec:Antisymmetric ...}`, L651–677): `tCompound`,
   `tCompoundIdxEquiv`, `tCompound_eq_exteriorPowerCoords`, `tCompound_exteriorPower_ιMulti`,
   `tCompound_clm_eq_exteriorPowerCoords`, `exteriorPower_inner_piEquiv`.

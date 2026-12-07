@@ -20,7 +20,7 @@ import TauCeti.GroupTheory.FreeGroup.CyclicallyReduced
 # Section 3 (Part 2B-2): Free-Group Splitting Substitutions with Private Markers
 
 Auxiliary free-group normal-form injectivity theorem `freeSplit_lift_injective` supporting
-Theorem 3.8 (`\label{thm:markers}`, `arXiv:2103.02995v2`): if a map
+Theorem 3.8 (`arXiv:2103.02995v2`): if a map
 `q : β₂ → FreeGroup (γ ⊕ β₂)` carries a private letter `Sum.inr j ∈ letterSet (q j)` for each
 `j : β₂`, then extending `q` identically on `γ` defines an injective endomorphism of
 `FreeGroup (γ ⊕ β₂)`.

@@ -19,7 +19,7 @@ import PaperLib.Analysis.QCalculus.QGauss
 # The $q$-Meixner and $q$-Charlier Two-Component Birth-and-Death Processes
 
 Formalization under standard Lean axioms of Sections 5.1 and 5.2 (`q-Meixner` and `q-Charlier`) of
-Ryu Sasaki, *Exactly solvable discrete time birth and death processes*, `arXiv:2106.03284v2`
+Ryu Sasaki, *Exactly solvable discrete time birth and death processes*, `arXiv:2106.03284v1`
 (`main.tex`, lines 1057–1279), on `ℕ`:
 
 1. **$q$-Meixner (`§5.1`, lines 1057–1243)**: rates `(B, D)` and `(B^{(-)}, D^{(-)})`, polynomials

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted from Noam Benson-Tilsen, Samuel Brock, Brandon Faunce, Monish Kumar, Noah Dokko Stein,
    and Joshua Zelinsky, "Total Difference Chromatic Numbers of Regular Infinite Graphs" ("Total
-   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v1 (arXiv:2107.11706),
+   Difference Labeling of Regular Infinite Graphs"), arXiv:2107.11706v3 (arXiv:2107.11706),
    https://arxiv.org/abs/2107.11706 (DOI: 10.2140/involve.2023.16.765).
    Copyright © 2021 the authors. Licensed under Creative Commons Attribution 4.0 International
    (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ and
@@ -18,7 +18,7 @@ public import Papers.arxiv_2107_11706.BoundedDegreeInfinite
 # Questions 19 and 20 on Cartesian Products of Graphs
 
 This module resolves both Cartesian-product questions posed in Section 4 ("Cloning and hypercubes")
-of `arXiv:2107.11706v1` under standard Lean axioms (`Theorem 18` for `K_m □ G` lives in
+of `arXiv:2107.11706v3` under standard Lean axioms (`Theorem 18` for `K_m □ G` lives in
 `Papers.arxiv_2107_11706.CartesianProducts`):
 
 1. **Question 19 (`boxProdUpperBound`, `totalDiffChromaticNumber_boxProd_le_boxProdUpperBound`)**:
@@ -35,7 +35,7 @@ of `arXiv:2107.11706v1` under standard Lean axioms (`Theorem 18` for `K_m □ G`
 
 ## Source correspondence
 
-Corresponds to Section 4 (lines 1208–1217) of `arXiv:2107.11706v1`
+Corresponds to Section 4 (lines 1208–1217) of `arXiv:2107.11706v3`
 (`main.tex`):
 - Question 19 (lines 1210–1211): `boxProdUpperBound`, `boxProdUpperBound_def`,
   `boxProdUpperBound_zero_left`, `boxProdUpperBound_zero_right`, `boxProdUpperBound_top_left`,

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Konstantinos Konstantinidis, Aditya
-   Ramamoorthy, "Aspis: Robust Detection for Distributed Learning", arXiv:2108.02416 (v1),
+   Ramamoorthy, "Aspis: Robust Detection for Distributed Learning", arXiv:2108.02416 (v3),
    https://arxiv.org/abs/2108.02416. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.Tactic.NormNum
 # Aspis Guarantees Under Weak Adversarial Strategies
 
 This module formalizes the weak adversarial strategy analysis of Aspis
-(`arXiv:2108.02416v1`, Section 4.1 and Figure 2(a)):
+(`arXiv:2108.02416v3`, Section 4.1 and Figure 2(a)):
 
 1. **Weak attack model (`IsWeakAttack`)**: Every adversarial worker $u \in A$ adheres to honest
    reporting on non-adversaries (`IsHonestConsistent`) and disagrees with every honest worker
@@ -54,7 +54,7 @@ This module formalizes the weak adversarial strategy analysis of Aspis
 
 ## Source correspondence
 
-From `mlsys_2022.tex` (`arXiv:2108.02416v1`):
+From `mlsys_2022.tex` (`arXiv:2108.02416v3`):
 
 - Section 4.1: `IsWeakAttack`,
   `isWeakAttack_of_distort_honest_files`, `isWeakAttack_of_distort_all_files`,

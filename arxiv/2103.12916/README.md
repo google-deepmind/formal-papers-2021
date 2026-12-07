@@ -1,5 +1,7 @@
 # Formalization of *Solitons: Kinks, Collisions and Breathers*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Shivani Sickotra, *Solitons: Kinks, Collisions and Breathers*
 (`arXiv:2103.12916v1`), covering 100% of the compiled mathematical definitions, derivations,
 solutions, conservation laws, Bogomol'nyi bounds, Lorentz invariance, multi-kink collisions,

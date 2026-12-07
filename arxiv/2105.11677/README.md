@@ -1,5 +1,7 @@
 # `arxiv-2105.11677` — The Distribution of Roots of Ehrhart Polynomials for the Dual of Root Polytopes of Type C
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, under standard Lean axioms `propext`, `Classical.choice`, `Quot.sound`) formalization of:
 
 > Akihiro Higashitani, Yumi Yamada, *The distribution of roots of Ehrhart polynomials for the dual of root polytopes of type C*, *Graphs and Combinatorics* (2023), `arXiv:2105.11677v3`, DOI: `10.1007/s00373-023-02679-z`.

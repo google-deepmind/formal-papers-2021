@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mats K. Brun, Elyes Ahmed, Jan Martin
    Nordbotten, Nils Christian Stenseth, "Modeling the process of speciation using a multi-scale
-   framework including error estimates", arXiv:2102.04746 (v1),
+   framework including error estimates", arXiv:2102.04746 (v2),
    https://arxiv.org/abs/2102.04746. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -33,7 +33,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 This module formalizes Section 2.1 (the continuous trait-specific Population Level Model) of
 Mats K. Brun, Elyes Ahmed, Jan Martin Nordbotten, and Nils Christian Stenseth, *Modeling the
 process of speciation using a multi-scale framework including error estimates*
-(`arXiv:2102.04746v1`), under standard Lean axioms. The Species Level Model of Section 2.2 is
+(`arXiv:2102.04746v2`), under standard Lean axioms. The Species Level Model of Section 2.2 is
 formalized in `Papers/arxiv-2102.04746/SpeciesModels.lean`, the statistical moment connection of
 Section 2.3 is formalized in `Papers/arxiv-2102.04746/Moments.lean`, and the multi-scale
 speciation framework of Sections 5.1–5.3 is formalized in

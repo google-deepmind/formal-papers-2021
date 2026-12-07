@@ -1,10 +1,12 @@
-# Formalization of `arXiv:2109.01901v1`
+# Formalization of `arXiv:2109.01901v2`
 
-Lean 4 formalization of Siu A. Chin and Durward Cator, *"The anatomy of Boris type solvers and the Lie operator formalism for deriving large time-step magnetic field integrators"*, `arXiv:2109.01901v1`.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Siu A. Chin and Durward Cator, *"The anatomy of Boris type solvers and the Lie operator formalism for deriving large time-step magnetic field integrators"*, `arXiv:2109.01901v2`.
 
 ## Formalization Notes
 
-Source: Siu A. Chin and Durward Cator, *"The anatomy of Boris type solvers and the Lie operator formalism for deriving large time-step magnetic field integrators"*, `arXiv:2109.01901v1` (`ManyborRevisedFinal.tex`).
+Source: Siu A. Chin and Durward Cator, *"The anatomy of Boris type solvers and the Lie operator formalism for deriving large time-step magnetic field integrators"*, `arXiv:2109.01901v2` (`ManyborRevisedFinal.tex`).
 
 ### 1. Missing Gyrofrequency Factor $\omega(\mathbf{r})$ in Eq. (2.23)
 
@@ -24,14 +26,14 @@ Source: Siu A. Chin and Durward Cator, *"The anatomy of Boris type solvers and t
 - **Title**: *The anatomy of Boris type solvers and the Lie operator formalism for deriving large time-step magnetic field integrators*
 - **Author(s)**: Siu A. Chin, Durward Cator
 - **Copyright**: Copyright © 2021 Siu A. Chin, Durward Cator (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.01901 (`arXiv:2109.01901v1`); DOI: https://doi.org/10.1016/j.jcp.2022.111422; arXiv physics.plasm-ph (2021)
+- **Source**: https://arxiv.org/abs/2109.01901 (`arXiv:2109.01901v2`); DOI: https://doi.org/10.1016/j.jcp.2022.111422; arXiv physics.plasm-ph (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-This formalization covers all analytical definitions, Lie-operator derivations, integrator constructions, conservation laws, gyrocenter/gyroradius error formulas, asymptotic limits, algebraic equivalences, and Appendix A exact solvers in `ManyborRevisedFinal.tex` (`arXiv:2109.01901v1`) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+This formalization covers all analytical definitions, Lie-operator derivations, integrator constructions, conservation laws, gyrocenter/gyroradius error formulas, asymptotic limits, algebraic equivalences, and Appendix A exact solvers in `ManyborRevisedFinal.tex` (`arXiv:2109.01901v2`) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 1. **Cross-Product Operator & Rodrigues Rotation (Section 2)**: Skew-symmetric cross-product operator $\mathcal{C} = \hat{\mathbf{B}} \times \cdot$, parallel/perpendicular orthogonal decomposition, $\mathcal{C}^2 \mathbf{v}_\perp = -\mathbf{v}_\perp$, $\mathcal{C}^3 = -\mathcal{C}$, Rodrigues' matrix exponential formula $\exp(\theta \mathcal{C}) = I + \sin\theta\,\mathcal{C} + (1 - \cos\theta)\,\mathcal{C}^2 \in \mathrm{SO}(3)$, and axis-angle rotation isometries $R(\hat{\mathbf{B}}, \theta) \in \mathrm{O}(3)$.
 2. **Lie Differential Operators & Phase-Space Volume Preservation (Section 2)**: Lie operators $T, V_F, V_B, V_{BF}$, trajectory derivative identity $\frac{d}{dt}W = (T + V_{BF})W$, exact fixed-position ODE solutions for $\mathbf{v}_B$ and $\mathbf{v}_B + \mathbf{v}_F$, kinetic energy conservation $V_B(\|\mathbf{v}\|^2) = 0$, and exact phase-space volume preservation (both Lebesgue `MeasurePreserving` and unit Jacobian determinant `NumericalAnalysis.IsVolumePreservingMap`) for elementary and sequentially composed flows.

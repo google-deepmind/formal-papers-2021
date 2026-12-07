@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roberto Beneduci, Emmanuel Frion,
-   Jean-Pierre Gazeau, "Quantum Description of Angles in the Plane", arXiv:2111.11501 (v1),
+   Jean-Pierre Gazeau, "Quantum Description of Angles in the Plane", arXiv:2111.11501 (v2),
    https://arxiv.org/abs/2111.11501, DOI: https://doi.org/10.14311/AP.2022.62.0008. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 # Covariant Integral Quantization and Induced POVMs
 
 This module formalizes Section 2.2 of Beneduci, Frion, and Gazeau, *Quantum Description of Angles
-in the Plane* (`arXiv:2111.11501v1`), under standard Lean axioms.
+in the Plane* (`arXiv:2111.11501v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -46,7 +46,7 @@ in the Plane* (`arXiv:2111.11501v1`), under standard Lean axioms.
 
 ## Source correspondence
 
-`QuantumAnglesPlane.tex` (`arXiv:2111.11501v1`), Section 2.2:
+`QuantumAnglesPlane.tex` (`arXiv:2111.11501v2`), Section 2.2:
 - Eqs. `\eqref{qmap1}`, `\eqref{iqmap}`, `\eqref{resunitM}`, and quantization axioms 1–4:
   `integralQuantOp`, `integralQuantLp`, `integralQuantOp_one`, `integralQuantOp_isSelfAdjoint`,
   `integralQuantOp_covariance`, `integralQuantPOVM`, `integralQuantPOVM_isNormalizedPOVM`.

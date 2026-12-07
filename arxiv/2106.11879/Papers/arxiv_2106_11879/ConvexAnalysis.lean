@@ -25,7 +25,7 @@ import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 
 Formalization of the low-noise, high-noise, main convergence, and high-probability amplification
 theorems from Appendix Section A (`` in `supplementary_neurips.tex`) of
-*Asynchronous Stochastic Optimization Robust to Arbitrary Delays* (`arXiv:2106.11879v1`).
+*Asynchronous Stochastic Optimization Robust to Arbitrary Delays* (`arXiv:2106.11879v2`).
 
 ## Main declarations
 

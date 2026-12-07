@@ -30,11 +30,11 @@ import TauCeti.Analysis.SpecialFunctions.Sigmoid
 # Sparse Logistic Regression: Objectives, Saddle-Point Equivalence, and Optimality Conditions
 
 Formalizes the elastic-net and $\ell_1$-regularized binary logistic regression objectives
-(Section 2 and `\eqref{eq:binary_LR_wp}`, `\eqref{eq:lr_l1}`), existence and uniqueness of global
+(Section 2 and Eq. (1), Eq. (11)), existence and uniqueness of global
 minimizers, the convex–concave saddle-point Lagrangian $L(\theta, s)$
-(`\eqref{eq:binary_LR_saddle}`, `\eqref{eq:binary_LR_saddle_l1}`), primal recovery via the
+(Eq. (4), Eq. (12)), primal recovery via the
 conjugate supremum, equivalence to the first-order primal–dual optimality conditions
-(`\eqref{eq:opt_conds}`), and existence/uniqueness of saddle points.
+(Eq. (5)), and existence/uniqueness of saddle points.
 
 ## Main declarations
 
@@ -60,12 +60,12 @@ conjugate supremum, equivalence to the first-order primal–dual optimality cond
 
 ## Source correspondence
 
-- `1_introduction.tex`, Section 2: `\eqref{eq:binary_LR_wp}`
+- `1_introduction.tex`, Section 2: Eq. (1)
   (`logisticObjective`), existence and uniqueness of global minimizers
   (`existsUnique_isMinOn_logisticObjective`).
 - `2_methodology.tex`, Section 3:
-  `\eqref{eq:binary_LR_saddle}` (`saddleLagrangian`), `\eqref{eq:opt_conds}`
-  (`isSaddlePoint_iff_optCond`), `\eqref{eq:lr_l1}` & `\eqref{eq:binary_LR_saddle_l1}`
+  Eq. (4) (`saddleLagrangian`), Eq. (5)
+  (`isSaddlePoint_iff_optCond`), Eq. (11) & Eq. (12)
   (`exists_isSaddlePoint_lasso`).
 
 ## Formalization Notes
@@ -73,7 +73,7 @@ conjugate supremum, equivalence to the first-order primal–dual optimality cond
 None in this module; see `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Matrix Metric Set
 open scoped BigOperators ENNReal NNReal RealInnerProductSpace Topology
@@ -83,6 +83,7 @@ namespace Papers.arxiv_2111_15426
 section ProblemFormulation
 
 /-- Elastic-net penalty $\lambda(\alpha \|\theta\|_1 + \frac{1-\alpha}{2}\|\theta\|_2^2)$. -/
+@[expose]
 noncomputable def elasticNetPenalty {n : ℕ} (α lam : ℝ) (θ : EuclideanSpace ℝ (Fin n)) : ℝ :=
   lam * (α * l1Norm θ + ((1 - α) / 2) * ‖θ‖ ^ 2)
 
@@ -109,11 +110,11 @@ lemma strongConvexOn_elasticNetPenalty (n : ℕ) {α lam : ℝ} (hlam : 0 ≤ la
   rw [strongConvexOn_iff_convex, heq]
   exact (convexOn_l1Norm n).smul (mul_nonneg hlam hα0)
 
-/-- Elastic-net / Lasso regularized binary logistic regression objective `\eqref{eq:binary_LR_wp}`:
+/-- Elastic-net / Lasso regularized binary logistic regression objective Eq. (1):
 $f(\theta; \alpha, \lambda) = \frac{1}{m}\sum_{i=1}^m \log(1 + \exp((A\theta)_i))
 - \frac{1}{m}\langle y, A\theta\rangle + \lambda(\alpha\|\theta\|_1 +
 \frac{1-\alpha}{2}\|\theta\|_2^2)$. -/
-noncomputable def logisticObjective (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def logisticObjective (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (α lam : ℝ) (θ : EuclideanSpace ℝ (Fin n)) : ℝ :=
   (m : ℝ)⁻¹ * ∑ i : Fin m, logisticLoss1D (A.toEuclideanLin θ i) -
     (m : ℝ)⁻¹ * @inner ℝ (EuclideanSpace ℝ (Fin m)) _ y (A.toEuclideanLin θ) +
@@ -236,7 +237,7 @@ lemma logisticObjective_ge_coercive (m n : ℕ) (hm : 0 < m) (A : Matrix (Fin m)
   rw [logisticObjective_def]
   linarith
 
-/-- **Unique global minimizer for elastic-net logistic regression** (`\eqref{eq:binary_LR_wp}`):
+/-- **Unique global minimizer for elastic-net logistic regression** (Eq. (1)):
 when $0 < m$, $\lambda > 0$, $\alpha \in (0, 1)$, and $y \in \{0, 1\}^m$, `logisticObjective`
 admits a unique global minimizer $\theta^* \in \mathbb{R}^n$. -/
 theorem existsUnique_isMinOn_logisticObjective (m n : ℕ) (hm : 0 < m)
@@ -278,7 +279,7 @@ theorem existsUnique_isMinOn_logisticObjective (m n : ℕ) (hm : 0 < m)
   have hstrict : StrictConvexOn ℝ Set.univ f := hsc.strictConvexOn (mul_pos hlam (sub_pos.mpr hα1))
   exact hstrict.eq_of_isMinOn hmin' hmin (Set.mem_univ θ') (Set.mem_univ θStar)
 
-/-- **Existence of a global minimizer for Lasso logistic regression** (`\eqref{eq:lr_l1}`):
+/-- **Existence of a global minimizer for Lasso logistic regression** (Eq. (11)):
 at $\alpha = 1$, $0 < m$, $\lambda > 0$, $y \in \{0, 1\}^m$, `logisticObjective` admits at least
 one global minimizer $\theta^* \in \mathbb{R}^n$. -/
 theorem exists_isMinOn_lassoObjective (m n : ℕ) (hm : 0 < m)
@@ -309,11 +310,11 @@ theorem exists_isMinOn_lassoObjective (m n : ℕ) (hm : 0 < m)
     change f θStar ≤ f θ
     linarith
 
-/-- Saddle-point Lagrangian `\eqref{eq:binary_LR_saddle}` (and `\eqref{eq:binary_LR_saddle_l1}` at
+/-- Saddle-point Lagrangian Eq. (4) (and Eq. (12) at
 $\alpha = 1$):
 $L(\theta, s) = -\frac{1}{m}\psi(s) - \frac{1}{m}\langle y - s, A\theta\rangle +
 \lambda(\alpha\|\theta\|_1 + \frac{1-\alpha}{2}\|\theta\|_2^2)$. -/
-noncomputable def saddleLagrangian (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def saddleLagrangian (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (α lam : ℝ)
     (θ : EuclideanSpace ℝ (Fin n)) (s : EuclideanSpace ℝ (Fin m)) : ℝ :=
   -(m : ℝ)⁻¹ * psiFunReal m s -
@@ -328,7 +329,7 @@ lemma saddleLagrangian_def (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
         (m : ℝ)⁻¹ * @inner ℝ (EuclideanSpace ℝ (Fin m)) _ (y - s) (A.toEuclideanLin θ) +
         elasticNetPenalty α lam θ := rfl
 
-/-- Primal recovery from the saddle Lagrangian (`\eqref{eq:binary_LR_saddle}`):
+/-- Primal recovery from the saddle Lagrangian (Eq. (4)):
 taking the supremum over $s \in [0, 1]^m$ recovers `logisticObjective m n A y α lam θ`. -/
 theorem sSup_saddleLagrangian_eq_logisticObjective {m n : ℕ} (hm : 0 < m)
     (A : Matrix (Fin m) (Fin n) ℝ) (y : EuclideanSpace ℝ (Fin m)) (α lam : ℝ)
@@ -385,7 +386,7 @@ theorem sSup_saddleLagrangian_eq_logisticObjective {m n : ℕ} (hm : 0 < m)
 $\mathbb{R}^n \times [0, 1]^m$ if $s^* \in [0, 1]^m$ and
 $L(\theta^*, s) \le L(\theta^*, s^*) \le L(\theta, s^*)$ for all $\theta \in \mathbb{R}^n$ and
 $s \in [0, 1]^m$. -/
-def IsSaddlePoint (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] def IsSaddlePoint (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)
     (y : EuclideanSpace ℝ (Fin m)) (α lam : ℝ)
     (θStar : EuclideanSpace ℝ (Fin n)) (sStar : EuclideanSpace ℝ (Fin m)) : Prop :=
   (∀ i : Fin m, sStar i ∈ Set.Icc (0 : ℝ) 1) ∧
@@ -515,7 +516,7 @@ private lemma isMaxOn_dual_iff_sigmoid {m n : ℕ} (hm : 0 < m)
     have hinv_nn : 0 ≤ (m : ℝ)⁻¹ := inv_nonneg.mpr hm_pos.le
     nlinarith
 
-/-- **First-order saddle-point optimality conditions `\eqref{eq:opt_conds}`**:
+/-- **First-order saddle-point optimality conditions Eq. (5)**:
 for $0 < m$, $\lambda \ge 0$, $\alpha \in [0, 1]$, `(θStar, sStar)` is a saddle point of
 `saddleLagrangian` iff
 $\frac{1}{m} A^T (y - s^*) - \lambda(1 - \alpha)\theta^* \in \lambda\alpha \partial \|\theta^*\|_1$
@@ -782,8 +783,8 @@ theorem isSaddlePoint_of_isMinOn_logisticObjective {m n : ℕ} (hm : 0 < m)
   rw [real_inner_comm]
   linarith
 
-/-- **Global primal minimizer recovery from any saddle point** (`\eqref{eq:binary_LR_saddle}`,
-`\eqref{eq:binary_LR_saddle_l1}`): if `(θStar, sStar)` is a saddle point of `saddleLagrangian`,
+/-- **Global primal minimizer recovery from any saddle point** (Eq. (4),
+Eq. (12)): if `(θStar, sStar)` is a saddle point of `saddleLagrangian`,
 then `θStar` is a global minimizer of `logisticObjective`. -/
 theorem isMinOn_logisticObjective_of_isSaddlePoint {m n : ℕ} (hm : 0 < m)
     (A : Matrix (Fin m) (Fin n) ℝ) (y : EuclideanSpace ℝ (Fin m)) (α lam : ℝ)
@@ -855,7 +856,7 @@ theorem eq_dual_of_isSaddlePoint {m n : ℕ} (hm : 0 < m)
   rw [hs₁_sig i, hs₂_sig i]
 
 /-- **Existence and uniqueness of the saddle point for elastic-net logistic regression**
-(`\eqref{eq:binary_LR_saddle}`): when $0 < m$, $\lambda > 0$, $\alpha \in (0, 1)$, and
+(Eq. (4)): when $0 < m$, $\lambda > 0$, $\alpha \in (0, 1)$, and
 $y \in \{0, 1\}^m$, `saddleLagrangian` admits a unique saddle point $(\theta^*, s^*)$ on
 $\mathbb{R}^n \times [0, 1]^m$. -/
 theorem existsUnique_isSaddlePoint_elasticNet (m n : ℕ) (hm : 0 < m)
@@ -882,7 +883,7 @@ theorem existsUnique_isSaddlePoint_elasticNet (m n : ℕ) (hm : 0 < m)
     exact hsp'_cond.2 i
 
 /-- **Existence of a saddle point for Lasso logistic regression**
-(`\eqref{eq:binary_LR_saddle_l1}`): at $\alpha = 1$, $0 < m$, $\lambda > 0$, $y \in \{0, 1\}^m$,
+(Eq. (12)): at $\alpha = 1$, $0 < m$, $\lambda > 0$, $y \in \{0, 1\}^m$,
 `saddleLagrangian` admits a saddle point $(\theta^*, s^*)$ on $\mathbb{R}^n \times [0, 1]^m$. -/
 theorem exists_isSaddlePoint_lasso (m n : ℕ) (hm : 0 < m)
     (A : Matrix (Fin m) (Fin n) ℝ) (y : EuclideanSpace ℝ (Fin m)) {lam : ℝ}

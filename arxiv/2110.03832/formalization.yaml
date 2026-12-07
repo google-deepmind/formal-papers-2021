@@ -25,7 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2110.03832"
     source_category: "arxiv"
     arxiv: "2110.03832"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2021-10-07"
     updated_date: "2021-10-24"
     doi: "10.1061/(ASCE)IS.1943-555X.0000682"

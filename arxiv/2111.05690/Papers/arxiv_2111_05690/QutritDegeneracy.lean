@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Hüseyin Talha Şenyaşa and Gökhan Torun, "Golden states in resource theory of superposition",
-arXiv:2111.05690 (v1), https://arxiv.org/abs/2111.05690, Phys. Rev. A 105, 042410 (2022),
+arXiv:2111.05690 (v2), https://arxiv.org/abs/2111.05690, Phys. Rev. A 105, 042410 (2022),
 DOI: 10.1103/PhysRevA.105.042410. Original paper copyright (c) 2021 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -32,12 +32,12 @@ complex-eigenbasis and non-unit-diagonal sharpness counterexamples.
 
 Formalizes the three-dimensional eigenvalue-degeneracy and Gram-matrix spectral parametrization
 analysis of Section IV.B (lines 558–575 and Eqs. (45), (46), and (47)) of
-`arXiv:2111.05690v1`, together with the general $d \ge 2$ uniform-protocol characterization
+`arXiv:2111.05690v2`, together with the general $d \ge 2$ uniform-protocol characterization
 underlying the qutrit degeneracy proof.
 
 ## Formalization Notes
 
-Documents two statement refinements for lines 558–575 of `arXiv:2111.05690v1` (see
+Documents two statement refinements for lines 558–575 of `arXiv:2111.05690v2` (see
 `README.md#formalization-notes`):
 1. Over `ℂ`, a qutrit Gram matrix with distinct eigenvalues `(1/2, 1, 3/2)` along the discrete
    Fourier eigenbasis has unit diagonal entries without satisfying Eq. (46) and admits no

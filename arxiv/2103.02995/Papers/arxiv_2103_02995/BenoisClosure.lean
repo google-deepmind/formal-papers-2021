@@ -16,7 +16,7 @@ public import Papers.arxiv_2103_02995.BenoisAlgorithm
 /-!
 # Section 4 (Parts 3 & 4): Partial Free Reduction Closure, Adjan Refinement, and O'Hare Monoid
 
-Formalizes the second half of Section 4 (`\label{sec:Benois}`, L1772–2142) of Gray and Ruškuc,
+Formalizes the second half of Section 4 (L1772–2142) of Gray and Ruškuc,
 *On groups of units of special and one-relator inverse monoids* (`arXiv:2103.02995v2`):
 
 ## Main declarations
@@ -24,18 +24,18 @@ Formalizes the second half of Section 4 (`\label{sec:Benois}`, L1772–2142) of 
 - **Partial free reduction closure and comparison with Adjan's algorithm** (L1772–2006):
   - `benoisSclo`, `mk_mem_rightUnits_of_mem_benoisSclo`, `isRegular_benoisSclo`
     (Remark 4.6, L1796–1803), `benoisU`, `benoisUSubmonoid`;
-  - `benoisU_prefix_mem_benoisV` (`\label{lem:UandBenois}`),
-    `rewriteStep_freeGroupCancelRel_mul_split` (`\label{lem:split}`),
-    `rewritesTo_freeGroupCancelRel_mul_split` (`\label{lem:split:cor}`),
-    `benoisSclo_prefix_closed` (`\label{lem:pref:closed}`),
-    `benoisSclo_mul` (`\label{lem:closed:for:products}`),
-    `mem_benoisU_of_mem` (`\label{lem:relators:in:U}`),
-    `wordInv_mem_benoisU` (`\label{lem:closed:under:inverses}`),
-    `benoisU_mul` (`\label{lem:Uclosed:under:products}`),
-    `benoisU_of_rewritesTo` (`\label{lem:closed:for:pfreductions}`),
-    `hasPropertyA_benoisUSubmonoid` (`\label{lem:key:lemma:BA}`);
+  - `benoisU_prefix_mem_benoisV` (Lemma 4.7),
+    `rewriteStep_freeGroupCancelRel_mul_split` (Lemma 4.9),
+    `rewritesTo_freeGroupCancelRel_mul_split` (Corollary 4.10),
+    `benoisSclo_prefix_closed` (Lemma 4.11),
+    `benoisSclo_mul` (Lemma 4.12),
+    `mem_benoisU_of_mem` (Lemma 4.13),
+    `wordInv_mem_benoisU` (Lemma 4.14),
+    `benoisU_mul` (Lemma 4.15),
+    `benoisU_of_rewritesTo` (Lemma 4.16),
+    `hasPropertyA_benoisUSubmonoid` (Lemma 4.17);
   - `adjanClosure_le_benoisUSubmonoid`, `benois_refines_adjan_prefix`, and
-    `benoisDecompose_refines_adjan` (`\label{thm_findsmore}`, L1772–1774, L1989–2006).
+    `benoisDecompose_refines_adjan` (Theorem 4.5, L1772–1774, L1989–2006).
 - **`i`-overlap-freeness and the O'Hare monoid** (L2010–2142):
   - `IsIOverlapFree`, `benoisPieceSet`, `benoisPieceSet_subset_benoisU_of_isReduced`,
     `isIOverlapFree_benoisPieceSet_of_isReduced` (Remark 4.20, L2027–2039);
@@ -43,16 +43,16 @@ Formalizes the second half of Section 4 (`\label{sec:Benois}`, L1772–2142) of 
     `ohareRel`, `ohareRelSet`, `isOverlapFree_ohareRelSet`, `adjanCode_ohareRelSet`,
     `ohare_benois_prefixes_mem_benoisV`, `ohareToBicyclic`, `surjective_ohareToBicyclic`,
     `ohare_minPieces`, `isUnit_ohare_pieces`, and `ohare_benoisDecompose`
-    (`\label{ex:OHareBenois}`, L2041–2142).
+    (Example 4.21, L2041–2142).
 
 Every declaration in this module is proved under standard Lean axioms only.
 
 ## Source correspondence
 
-- `\label{thm_findsmore}` and `\label{lem:UandBenois}`–`\label{lem:key:lemma:BA}` (L1772–2006):
+- Theorem 4.5 and Lemmas 4.7, 4.9–4.17 (L1772–2006):
   `benoisU_prefix_mem_benoisV` through `benoisDecompose_refines_adjan`.
 - Remark 4.20 (L2027–2039): `isIOverlapFree_benoisPieceSet_of_isReduced`.
-- `\label{ex:OHareBenois}` (L2041–2142): `isOverlapFree_ohareRelSet`, `adjanCode_ohareRelSet`,
+- Example 4.21 (L2041–2142): `isOverlapFree_ohareRelSet`, `adjanCode_ohareRelSet`,
   `ohare_benois_prefixes_mem_benoisV`, `ohareToBicyclic`, `surjective_ohareToBicyclic`,
   `ohare_minPieces`, `ohare_benoisDecompose`.
 -/

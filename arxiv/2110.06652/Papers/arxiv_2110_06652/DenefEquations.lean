@@ -34,18 +34,17 @@ under standard Lean axioms.
   `Papers.arxiv_2110_06652.attractorCurrent`.
 * `Papers.arxiv_2110_06652.isStronglyConnected_of_isScalingSolution`,
   `Papers.arxiv_2110_06652.isStronglyConnected_of_isAttractorSolution`,
-  `Papers.arxiv_2110_06652.denefQuotientEquivPiBlock`: Proposition 2.1 (``)
+  `Papers.arxiv_2110_06652.denefQuotientEquivPiBlock`: Proposition 2.1 (Section 2.2)
   and block-cut moduli gluing $S_Q^\zeta \simeq \prod_{b \in B} S_{Q^b}^{\zeta^b}$ (Eq. 2.7).
 * `Papers.arxiv_2110_06652.AbelianizedNode`, `Papers.arxiv_2110_06652.abelianizedProj`,
   `Papers.arxiv_2110_06652.isStronglyConnected_of_nonAbelian_scaling`,
   `Papers.arxiv_2110_06652.isStronglyConnected_of_nonAbelian_attractor`: totally Abelianized
-  quiver $Q^d$ (``) and Proposition 2.4 (``).
+  quiver $Q^d$ (Section 2.5) and Proposition 2.5 (Section 2.5, line 1159).
 
 ## Source correspondence
 
-* Section 1 (``, ``, ``), Section 2.1
-  (``, ``), Section 2.2 (``, Eq. 2.7),
-  Section 2.5 (``, ``, ``).
+* Section 1 (Eqs. (1.1), (1.3), (1.4)), Section 2.1 (Eq. (2.2), Eq. (2.5)),
+  Section 2.2 (Proposition 2.1, Eq. (2.7)), Section 2.5 (Eq. (2.18), Proposition 2.5).
 
 ## Formalization notes
 
@@ -61,7 +60,7 @@ open scoped BigOperators
 
 universe u v
 
-/-! ### 1. Denef's Equations as Current Conservation (``, ``) -/
+/-! ### 1. Denef's Equations as Current Conservation (Section 2.1, Eqs. (2.2), (2.5)) -/
 
 /-- Three-dimensional Euclidean ambient space $\mathbb{R}^3$ for black hole centers. -/
 abbrev Space3 : Type := EuclideanSpace ℝ (Fin 3)
@@ -346,7 +345,7 @@ theorem attractorZeta_dsz {V : Type u} [Fintype V] [DecidableEq V]
   dsimp only [DSZCenter.equiv_symm_apply]; rw [sub_self, zero_add, ← Finset.sum_neg_distrib]
   exact Finset.sum_congr rfl fun j _ ↦ by linarith [card_sub_dsz hskew i j]
 
-/-! ### 2. Strong Connectivity (``) and Block-Cut Gluing (Eq. 2.7) -/
+/-! ### 2. Strong Connectivity (Proposition 2.1) and Block-Cut Gluing (Eq. 2.7) -/
 
 private def treeWalkSum {W : Type*} {G : SimpleGraph W} {E : Type*} [AddCommGroup E]
     (w : W → W → E) : ∀ {u v : W}, G.Walk u v → E
@@ -675,7 +674,7 @@ theorem boundaryMap₁_restrictCurrent_one {V : Type u} [Quiver.{v} V] [Finite V
     [∀ a b : V, Fintype (a ⟶ b)] (b : (TauCeti.Quiver.underlyingGraph V).BlockVertex) :
     boundaryMap₁ b.val (restrictCurrent b (fun _ ↦ 1)) = attractorZeta b.val := by rfl
 
-/-! ### 3. Totally Abelianized Quiver $Q^d$ and Non-Abelian Solutions (``) -/
+/-! ### 3. Totally Abelianized Quiver $Q^d$ and Non-Abelian Solutions (Section 2.5) -/
 
 /-- A node $(i, k)$ of the totally Abelianized quiver $Q^d$ attached to $d : V \to \mathbb{N}$. -/
 @[ext]

@@ -12,7 +12,7 @@ This module establishes the unshifted and successor-shifted $r$-Stirling transfo
 inverse $r$-Stirling expansions, small-$r$ and classical Cauchy specializations, and polynomial
 extensions for poly-Cauchy numbers and polynomials of both kinds from Sections 3, 4, and 5 of
 Takao Komatsu, *Recurrence relations of poly-Cauchy numbers by the $r$-Stirling transform*
-(`main.tex`, `arXiv:2103.15291v1`).
+(`main.tex`, `arXiv:2103.15291v2`).
 
 Specifically, we formalize:
 1. **Unshifted and successor-shifted $r$-Stirling transforms of $c_n^{(k)}$**:
@@ -80,7 +80,7 @@ Specifically, we formalize:
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2103.15291v1`):
+Source file: `main.tex` (`arXiv:2103.15291v2`):
 
 - Section 3, `` (lines 274–280) and Remark (lines 283–291):
   `sum_rStirlingSecond_mul_polyCauchyFirst`, `sum_Icc_stirlingSecond_mul_polyCauchyFirst`,
@@ -114,7 +114,7 @@ Source file: `main.tex` (`arXiv:2103.15291v1`):
 
 ## Formalization Notes
 
-In `main.tex` (`arXiv:2103.15291v1`), several display formulas in
+In `main.tex` (`arXiv:2103.15291v2`), several display formulas in
 Sections 3, 4, and 5 contain minor statement discrepancies:
 1. In Section 3 (line 317), the first line of the $n = r - 1$ boundary remark prints the outer index
    range as $\sum_{\ell=0}^{r-1}$ rather than $\sum_{\ell=1}^{r}$ (whereas line 318 immediately uses

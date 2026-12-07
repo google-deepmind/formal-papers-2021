@@ -42,8 +42,8 @@ under standard Lean axioms.
 
 ## Source correspondence
 
-- `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Section 2.2 `\label{subsecsiegel}`,
-  Proposition 1 `\label{propsiegel}`, lines 506–568, and Remark 5 at lines 1842–1843):
+- `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Section 2.2,
+  Proposition 1, lines 506–568, and Remark 5 at lines 1842–1843):
   `Papers.arxiv_2109_10136.archDegree`,
   `Papers.arxiv_2109_10136.one_le_archDegree`,
   `Papers.arxiv_2109_10136.siegel_linear_independence_criterion`,

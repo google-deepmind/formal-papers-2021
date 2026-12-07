@@ -20,7 +20,7 @@ import Mathlib.Analysis.Convex.Deriv
 
 Formalization of the variational characterization of the Anderson–Duffin parallel sum and the
 quadratic operator-inequality generator theorem from Frank Hansen, *"A note on the parallel sum"*
-(`arXiv:2107.07935`, revised November 16, 2021 / `arXiv:2107.07935v2`, Sections 1 and 2):
+(`arXiv:2107.07935`, revised November 16, 2021 / `arXiv:2107.07935v3`, Sections 1 and 2):
 
 1. **Quadratic-form directional derivative and variational objective**:
    the symmetric difference-quotient limit

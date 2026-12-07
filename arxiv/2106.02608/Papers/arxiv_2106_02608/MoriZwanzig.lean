@@ -13,6 +13,7 @@ module
 public import Papers.arxiv_2106_02608.Defs
 public import Papers.arxiv_2106_02608.JumpProcess
 public import PaperLib.Dynamics.KoopmanOperator.Generator
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
@@ -758,6 +759,96 @@ theorem thm_mz_cic {V : Type*} [Fintype V] {A : Matrix V V ℝ}
     (cicMomentResidual_hasDerivAt hA S)
     hφ_init hφ_diff hφ_pde hφ_pde_res t hk_int
   simpa [cicMomentResidualDrift_zero_fst] using hgle
+
+/-- `C¹` nonlinear Mori-Zwanzig GLE deriving interval integrability of `mzMemoryKernel` and
+resolved-state differentiation directly from `ContDiff ℝ 1 (Function.uncurry φ)` and
+`Continuous F`. -/
+theorem nonlinear_moriZwanzig_gle_of_contDiff {X Y : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {F : X × Y → X × Y} (hF_cont : Continuous F) {x : ℝ → X} {e : ℝ → Y}
+    (he0 : e 0 = 0)
+    (hz_ode : ∀ s : ℝ, HasDerivAt (fun r ↦ (x r, e r)) (F (x s, e s)) s)
+    {φ : ℝ → X × Y → X}
+    (hφ_init : ∀ z : X × Y, φ 0 z = (F z).1 - (F (z.1, 0)).1)
+    (hφ_cd : ContDiff ℝ 1 (Function.uncurry φ))
+    (hφ_pde : ∀ τ s : ℝ,
+      HasDerivAt (fun r ↦ φ r (x s, e s))
+        (orthProj (ODE.koopmanGenerator F (φ τ)) (x s, e s)) τ)
+    (t : ℝ) :
+    HasDerivAt x
+      ((F (x t, 0)).1 + ∫ s in (0 : ℝ)..t, mzMemoryKernel F φ (t - s) (x s)) t := by
+  have hx_cont : Continuous x := continuous_iff_continuousAt.mpr fun s ↦
+    ((ContinuousLinearMap.fst ℝ X Y).hasFDerivAt.comp_hasDerivAt s (hz_ode s)).continuousAt
+  have hk_cont : Continuous (fun s ↦ mzMemoryKernel F φ (t - s) (x s)) := by
+    have hfd_cont : Continuous (fun p : ℝ × (X × Y) ↦ fderiv ℝ (Function.uncurry φ) p) :=
+      hφ_cd.continuous_fderiv one_ne_zero
+    have hpath : Continuous (fun s : ℝ ↦ (t - s, (x s, (0 : Y)))) :=
+      (continuous_const.sub continuous_id).prodMk (hx_cont.prodMk continuous_const)
+    have hvec : Continuous (fun s : ℝ ↦ F (x s, (0 : Y))) :=
+      hF_cont.comp (hx_cont.prodMk continuous_const)
+    have heq : (fun s : ℝ ↦ mzMemoryKernel F φ (t - s) (x s)) =
+        fun s : ℝ ↦
+          ((fderiv ℝ (Function.uncurry φ) (t - s, (x s, (0 : Y)))).comp
+            (.inr ℝ ℝ (X × Y))) (F (x s, (0 : Y))) := by
+      funext s
+      rw [mzMemoryKernel_apply, ODE.koopmanGenerator_apply]
+      have hD : HasFDerivAt (φ (t - s))
+          ((fderiv ℝ (Function.uncurry φ) (t - s, (x s, (0 : Y)))).comp (.inr ℝ ℝ (X × Y)))
+          (x s, (0 : Y)) :=
+        ((hφ_cd.differentiable one_ne_zero) _).hasFDerivAt.comp (x s, (0 : Y))
+          (hasFDerivAt_prodMk_right (t - s) (x s, (0 : Y)))
+      rw [hD.fderiv]
+    rw [heq]
+    exact ((hfd_cont.comp hpath).clm_comp continuous_const).clm_apply hvec
+  exact nonlinear_moriZwanzig_gle he0 hz_ode hφ_init
+    (fun τ s ↦ (hφ_cd.differentiable one_ne_zero) _) hφ_pde
+    (fun τ ↦ by simpa [he0] using hφ_pde τ 0) t (hk_cont.intervalIntegrable 0 t)
+
+/-- `C¹` CIC nonlinear Mori-Zwanzig GLE (`thm:mz`, `eq:mz`) with interval integrability and
+resolved-state PDE derived automatically from `ContDiff ℝ 1 (Function.uncurry φ)`. -/
+theorem thm_mz_cic_of_contDiff {V : Type*} [Fintype V] {A : Matrix V V ℝ}
+    (hA : IsTransmissionMatrix A) (S : Finset V)
+    {φ : ℝ → ((V → ℝ) × (Finset V → ℝ)) → (V → ℝ)}
+    (hφ_init : ∀ z : (V → ℝ) × (Finset V → ℝ),
+      φ 0 z = (cicMomentResidualDrift A z).1 - (cicMomentResidualDrift A (z.1, 0)).1)
+    (hφ_cd : ContDiff ℝ 1 (Function.uncurry φ))
+    (hφ_pde : ∀ τ s : ℝ,
+      HasDerivAt (fun r ↦ φ r (nodeProb A S s, residualMoment A S s))
+        (orthProj (ODE.koopmanGenerator (cicMomentResidualDrift A) (φ τ))
+          (nodeProb A S s, residualMoment A S s)) τ)
+    (t : ℝ) :
+    HasDerivAt (nodeProb A S)
+      (meanFieldDrift A (nodeProb A S t) +
+        ∫ s in (0 : ℝ)..t,
+          mzMemoryKernel (cicMomentResidualDrift A) φ (t - s) (nodeProb A S s)) t := by
+  simpa [cicMomentResidualDrift_zero_fst] using
+    nonlinear_moriZwanzig_gle_of_contDiff (continuous_cicMomentResidualDrift A)
+      (funext (residualMoment_zero A S)) (cicMomentResidual_hasDerivAt hA S)
+      hφ_init hφ_cd hφ_pde t
+
+/-- Exact `(2^n - n - 1)`-dimensional reduced CIC Mori-Zwanzig GLE (`thm:mz`, `eq:mz`) on
+`(V → ℝ) × (ResidualSubset V → ℝ)`. -/
+theorem thm_mz_cic_reduced {V : Type*} [Fintype V] {A : Matrix V V ℝ}
+    (hA : IsTransmissionMatrix A) (S : Finset V)
+    {φ : ℝ → ((V → ℝ) × (ResidualSubset V → ℝ)) → (V → ℝ)}
+    (hφ_init : ∀ z : (V → ℝ) × (ResidualSubset V → ℝ),
+      φ 0 z =
+        (cicMomentResidualReducedDrift A z).1 - (cicMomentResidualReducedDrift A (z.1, 0)).1)
+    (hφ_cd : ContDiff ℝ 1 (Function.uncurry φ))
+    (hφ_pde : ∀ τ s : ℝ,
+      HasDerivAt (fun r ↦ φ r (nodeProb A S s, residualMomentReduced A S s))
+        (orthProj (ODE.koopmanGenerator (cicMomentResidualReducedDrift A) (φ τ))
+          (nodeProb A S s, residualMomentReduced A S s)) τ)
+    (t : ℝ) :
+    HasDerivAt (nodeProb A S)
+      (meanFieldDrift A (nodeProb A S t) +
+        ∫ s in (0 : ℝ)..t,
+          mzMemoryKernel (cicMomentResidualReducedDrift A) φ (t - s) (nodeProb A S s)) t := by
+  simpa [cicMomentResidualReducedDrift_zero_fst] using
+    nonlinear_moriZwanzig_gle_of_contDiff (continuous_cicMomentResidualReducedDrift A)
+      (funext fun I ↦ (residualMomentReduced_apply A S 0 I).trans (residualMoment_zero A S I.1))
+      (cicMomentResidualReduced_hasDerivAt hA S) hφ_init hφ_cd hφ_pde t
 
 end NonlinearMoriZwanzigGLE
 

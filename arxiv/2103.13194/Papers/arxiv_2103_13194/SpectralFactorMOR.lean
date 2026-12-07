@@ -31,7 +31,7 @@ import Mathlib.LinearAlgebra.Matrix.Block
 # Passivity-Preserving Model Reduction via Spectral Factorization
 
 This module formalizes Section 3 of Tobias Breiten and Benjamin Unger, *Passivity preserving model
-reduction via spectral factorization* (`arXiv:2103.13194v1`): Algorithm 4, Remarks 1–4, the main
+reduction via spectral factorization* (`arXiv:2103.13194v3`): Algorithm 4, Remarks 1–4, the main
 passivity-preservation theorem, Example 3.3, the Sylvester rank post-processing remark, and the
 repaired dual Popov factorization of Remark 3.5.
 
@@ -61,7 +61,7 @@ repaired dual Popov factorization of Remark 3.5.
 
 ## Source correspondence
 
-Corresponds to `BreU21.tex` (`arXiv:2103.13194v1`), Section 3:
+Corresponds to `BreU21.tex` (`arXiv:2103.13194v3`), Section 3:
 * `\label{alg:MORspectralFactor}`, `\label{eqn:LyapunovSpectralFactorROM}`:
   `alg4D`, `alg4X`, `alg4C`, `alg4X_lyapunov`, `alg4_isSpectralFactor`.
 * Remarks 1–4 (incl. `\label{eqn:correctionTerm}`):

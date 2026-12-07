@@ -14,7 +14,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Jürgen Jost, Raffaella Mulas, and Dong Zhang,
-"Petals and books: The largest Laplacian spectral gap from 1", arXiv:2110.08751 (v2),
+"Petals and books: The largest Laplacian spectral gap from 1", arXiv:2110.08751 (v5),
 https://arxiv.org/abs/2110.08751 (Journal of Graph Theory, https://doi.org/10.1002/jgt.22999).
 Original paper copyright (c) 2023 Jürgen Jost, Raffaella Mulas, and Dong Zhang, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -33,7 +33,7 @@ import TauCeti.Analysis.InnerProductSpace.CourantFischer
 This module formalizes the foundational definitions, variational Rayleigh characterization,
 extremal non-harmonic spectral distance bounds, gap-achieving eigenfunctions, and parameterized
 symmetric-difference degree inequalities in Jürgen Jost, Raffaella Mulas, and Dong Zhang,
-*Petals and books: The largest Laplacian spectral gap from 1* (`arXiv:2110.08751v2`):
+*Petals and books: The largest Laplacian spectral gap from 1* (`arXiv:2110.08751v5`):
 
 1. **Spectral gap from `1` (`normLapGapFromOne`)**: defined for any finite simple graph
    as `min_i |1 - λ_i|` over the ascending normalized Laplacian spectrum (guarded by `0` on empty
@@ -105,7 +105,7 @@ symmetric-difference degree inequalities in Jürgen Jost, Raffaella Mulas, and D
 
 ## Source correspondence
 
-Corresponds to `arXiv:2110.08751v2` (`Gap1.tex`):
+Corresponds to `arXiv:2110.08751v5` (`Gap1.tex`):
 - Section 1 (line 86, `K₂` gap) and Section 2 (``, lines 95–98, spectral gap `ε`
   and duplicate-vertex remark): `normLapGapFromOne` and its structural/component/twin
   API, `normLapGapFromOne_top_fin_two`,

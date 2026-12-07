@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Emir Syahreza Fadhilla, Bobby Eka Gunara,
    Ardian Nata Atmaja, "BPS Skyrmions of Generalized Skyrme Model In Higher Dimensions",
-   arXiv:2108.08694 (v1), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
+   arXiv:2108.08694 (v3), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -43,7 +43,7 @@ import Papers.arxiv_2108_08694.PolysphericalLaplacian
 Derivation of the odd-dimensional (`d = 2N + 1`, for all `N : ℕ` including `N = 0`) radial and
 first-submodel angular Euler–Lagrange reductions directly from the full Cartesian
 sphere-constrained operator `covariantProjectedEL` on the regular patch `oddChartDomain`
-(`arXiv:2108.08694v1`, Appendix B.1):
+(`arXiv:2108.08694v3`, Appendix B.1):
 
 - **Coordinate Jacobian and inverse metric**: `skyrmeJacobian_hedgehogOddParam`,
   `oddCoordMetricDiag_inv_eq`, and `odd_patch_nhds_props`.

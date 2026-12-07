@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sarper Aydın, Sina Arefizadeh, Ceyhun
    Eksin, "Decentralized Fictitious Play in Near-Potential Games with Time-Varying Communication
-   Networks", arXiv:2103.09845, https://arxiv.org/abs/2103.09845. Original paper copyright (c)
+   Networks", arXiv:2103.09845v1, https://arxiv.org/abs/2103.09845v1. Original paper copyright (c)
    2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -16,38 +16,37 @@ public import Papers.arxiv_2103_09845.Defs
 # Lipschitz Perturbation and Upper Semicontinuity of Approximate Equilibria
 
 Formalizes the Lipschitz continuity of multilinear payoffs, potential extensions, and the
-deviation functional $\psi$, together with Appendix Lemma 3 (`\label{lem_sigma_ab}`), Definition 5
-(`\label{def_upsc_cr}`), Lemma 4 (`\label{lem_up_sc}`), and Lemma 5 (`\label{lem_subset_c}`) from
-Sarper Aydın, Sina Arefizadeh, and Ceyhun Eksin, *Decentralized Fictitious Play in Near-Potential
-Games with Time-Varying Communication Networks* (`arXiv:2103.09845`, Appendix).
+deviation functional $\psi$, together with Appendix Lemma 3, Definition 5, Lemma 4, and Lemma 5
+from Sarper Aydın, Sina Arefizadeh, and Ceyhun Eksin, *Decentralized Fictitious Play in
+Near-Potential Games with Time-Varying Communication Networks* (`arXiv:2103.09845v1`, Appendix).
 
 ## Main declarations
 
 - `abs_mixedPayoff_sub_le`, `abs_mixedPotential_sub_le`, `abs_maxDeviationNeg_sub_le`: global
   Lipschitz bounds on expected utilities, mixed potentials, and $\psi(\sigma)$ in `profileDist`.
-- `approxNash_perturb_of_le_div`, `approxNash_perturb`: Lemma 3 (`\label{lem_sigma_ab}`), showing
+- `approxNash_perturb_of_le_div`, `approxNash_perturb`: Lemma 3, showing
   $\sigma' \in \Delta_\alpha$ and $\mathrm{profileDist}(\sigma', \sigma'') \le \xi$ imply
   $\sigma'' \in \Delta_{\alpha + \beta}$.
-- `IsUpperSemicontinuousCorr`: Definition 5 (`\label{def_upsc_cr}`), upper semicontinuity of
+- `IsUpperSemicontinuousCorr`: Definition 5, upper semicontinuity of
   set-valued correspondences via open neighborhoods or compact range with closed graph.
-- `isUpperSemicontinuousCorr_approxNashSet`, `upperHemicontinuous_approxNashSet`: Lemma 4
-  (`\label{lem_up_sc}`), upper semicontinuity of $\alpha \mapsto \Delta_\alpha$.
-- `exists_rat_potentialLevelSet_subset_openNeighborhood`: Lemma 5 (`\label{lem_subset_c}`),
+- `isUpperSemicontinuousCorr_approxNashSet`, `upperHemicontinuous_approxNashSet`: Lemma 4,
+  upper semicontinuity of $\alpha \mapsto \Delta_\alpha$.
+- `exists_rat_potentialLevelSet_subset_openNeighborhood`: Lemma 5,
   inclusion $C_{N\delta + 1/q} \subseteq S_\xi$ for sufficiently large $q \in \mathbb{N}^+$.
 
 ## Source correspondence
 
-- `\label{lem_sigma_ab}`, `\label{eq_psi}` (`appendix.tex:11-20`): `abs_maxDeviationNeg_sub_le`,
+- Lemma 3, eq. (27) (`appendix.tex:11-20`): `abs_maxDeviationNeg_sub_le`,
   `approxNash_perturb_of_le_div`, `approxNash_perturb`.
-- `\label{def_upsc_cr}` (`appendix.tex:25-31`): `IsUpperSemicontinuousCorr`.
-- `\label{lem_up_sc}`, `\label{eq_usc}` (`appendix.tex:33-48`):
+- Definition 5 (`appendix.tex:25-31`): `IsUpperSemicontinuousCorr`.
+- Lemma 4, eq. (28) (`appendix.tex:33-48`):
   `isUpperSemicontinuousCorr_approxNashSet`, `upperHemicontinuous_approxNashSet`.
-- `\label{lem_subset_c}`, `\label{eq_xi_neighborhood}`, `\label{eq_lem_ck}` (`appendix.tex:50-65`):
+- Lemma 5, eq. (29), eq. (30) (`appendix.tex:50-65`):
   `exists_rat_potentialLevelSet_subset_openNeighborhood`.
 
 ## Formalization notes
 
-- Lemma 3 (`\label{lem_sigma_ab}`, `appendix.tex:12`) states $\beta \ge 0$ together with
+- Lemma 3 (`appendix.tex:12`) states $\beta \ge 0$ together with
   $\xi > 0$, which is false at $\beta = 0$ (the proof at `appendix.tex:19` uses
   $\xi \le \beta / L_\psi$, requiring $\beta > 0$). Here `approxNash_perturb` takes
   `hβ : 0 < β` and `ErrataExamples.lean` formalizes the $\beta = 0$ counterexample.
@@ -196,7 +195,7 @@ private theorem profileDist_update_same_le
   · subst hji; simp [stratDist_nonneg]
   · simp [Function.update_of_ne hji]
 
-/-- Global Lipschitz bound on `maxDeviationNeg u` (`\label{eq_psi}`) with respect to
+/-- Global Lipschitz bound on `maxDeviationNeg u` (eq. (27)) with respect to
 `profileDist`. -/
 theorem abs_maxDeviationNeg_sub_le (u : ι → (∀ j, A j) → ℝ)
     (σ₁ σ₂ : MixedProfile ι A) :
@@ -308,7 +307,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {A : ι → Type*} [∀ i, Fintype (A i)]
 
 /-- Quantitative Lipschitz perturbation bound for approximate Nash equilibria
-(`\label{lem_sigma_ab}`, `appendix.tex:11-20`): with $L_\psi = 2 \sum_{a, i} |u_i(a)| + 1 > 0$,
+(`appendix.tex:11-20`): with $L_\psi = 2 \sum_{a, i} |u_i(a)| + 1 > 0$,
 $\mathrm{profileDist}(\sigma', \sigma'') \le \beta / L_\psi$ and $\sigma' \in \Delta_\alpha$
 imply $\sigma'' \in \Delta_{\alpha + \beta}$. -/
 theorem approxNash_perturb_of_le_div (u : ι → (∀ j, A j) → ℝ)
@@ -343,7 +342,7 @@ theorem approxNash_perturb_of_le_div (u : ι → (∀ j, A j) → ℝ)
     intro i b
     exact (hne ⟨i, b⟩).elim
 
-/-- Lemma 3 (`\label{lem_sigma_ab}`, `appendix.tex:11-20`): for any $\alpha \in \mathbb{R}$ and
+/-- Lemma 3 (`appendix.tex:11-20`): for any $\alpha \in \mathbb{R}$ and
 $\beta > 0$, there exists $\xi > 0$ such that $\mathrm{profileDist}(\sigma', \sigma'') \le \xi$
 and $\sigma' \in \Delta_\alpha$ imply $\sigma'' \in \Delta_{\alpha + \beta}$. -/
 theorem approxNash_perturb (u : ι → (∀ j, A j) → ℝ)
@@ -361,7 +360,7 @@ theorem approxNash_perturb (u : ι → (∀ j, A j) → ℝ)
   refine ⟨β / L, div_pos hβ hLpos, fun σ' σ'' hdist hσ' ↦ ?_⟩
   exact approxNash_perturb_of_le_div u hdist hσ'
 
-/-- Upper semicontinuous correspondence (`\label{def_upsc_cr}`, `appendix.tex:25-31`):
+/-- Upper semicontinuous correspondence (Definition 5, `appendix.tex:25-31`):
 a correspondence $h : X \Rightarrow Y$ between topological spaces satisfies either
 (i) for every $\bar{x} \in X$ and open neighborhood $V \supseteq h(\bar{x})$, there is a
 neighborhood $U$ of $\bar{x}$ with $h(x) \subseteq V$ and $h(x)$ compact for all $x \in U$, or
@@ -381,7 +380,7 @@ theorem isUpperSemicontinuousCorr_def {X Y : Type*} [TopologicalSpace X] [Topolo
       (CompactSpace Y ∧ IsClosed {p : X × Y | p.2 ∈ h p.1})) := by
   rfl
 
-/-- Lemma 4 (`\label{lem_up_sc}`, `appendix.tex:33-48`): the $\alpha$-Nash equilibrium
+/-- Lemma 4 (`appendix.tex:33-48`): the $\alpha$-Nash equilibrium
 correspondence $\alpha \mapsto \Delta_\alpha$ has compact range and closed graph, hence is upper
 semicontinuous in the sense of Definition 5. -/
 theorem isUpperSemicontinuousCorr_approxNashSet (u : ι → (∀ j, A j) → ℝ) :
@@ -408,7 +407,7 @@ theorem isUpperSemicontinuousCorr_approxNashSet (u : ι → (∀ j, A j) → ℝ
   · exact ((GameTheory.continuous_mixedPayoff u q.1).comp continuous_snd).add continuous_fst
 
 /-- Upper hemicontinuity (`UpperHemicontinuous`) of $\alpha \mapsto \Delta_\alpha$
-(`\label{lem_up_sc}`, `appendix.tex:33-48`). -/
+(Lemma 4, `appendix.tex:33-48`). -/
 theorem upperHemicontinuous_approxNashSet (u : ι → (∀ j, A j) → ℝ) :
     UpperHemicontinuous (approxNashSet u) := by
   have heq : approxNashSet u = fun ε ↦ {σ | GameTheory.IsEpsMixedNashEquilibrium u ε σ} := by
@@ -417,7 +416,7 @@ theorem upperHemicontinuous_approxNashSet (u : ι → (∀ j, A j) → ℝ) :
   rw [heq]
   exact GameTheory.upperHemicontinuous_setOf_isEpsMixedNashEquilibrium u
 
-/-- Lemma 5 (`\label{lem_subset_c}`, `appendix.tex:50-65`): for any $\delta \ge 0$ and $\xi > 0$,
+/-- Lemma 5 (`appendix.tex:50-65`): for any $\delta \ge 0$ and $\xi > 0$,
 there exists a positive integer $q \ge 1$ such that
 $C_{N\delta + 1/q} \subseteq S_\xi$. -/
 theorem exists_rat_potentialLevelSet_subset_openNeighborhood [∀ i, Nonempty (A i)]

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sidak Pal Singh, Gregor Bachmann, Thomas
    Hofmann, "Analytic Insights into Structure and Rank of Neural Network Hessian Maps",
-   arXiv:2106.16225 (v1), https://arxiv.org/abs/2106.16225. Original paper copyright (c) 2021
+   arXiv:2106.16225 (v2), https://arxiv.org/abs/2106.16225. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ upper bounds and exact rank formulas for the outer-product Hessian, sharpness of
 chain-rank hypothesis for depth $L \ge 3$, and the affine-bias outer-product Hessian and rank
 deficiency from Sections 4.2, 7.2 and Appendices S3, S7 of S. P. Singh, G. Bachmann, and
 T. Hofmann, *Analytic Insights into Structure and Rank of Neural Network Hessian Maps*
-(`arXiv:2106.16225v1`) under standard Lean axioms.
+(`arXiv:2106.16225v2`) under standard Lean axioms.
 
 ## Main declarations
 
@@ -65,7 +65,7 @@ T. Hofmann, *Analytic Insights into Structure and Rank of Neural Network Hessian
 ## Source correspondence
 
 Corresponds to `main.tex` and
-`supplementary.tex` (`arXiv:2106.16225v1`):
+`supplementary.tex` (`arXiv:2106.16225v2`):
 * Section 4.1 Assumption A1 (`\label{assump:2}`, `main.tex:221`) & Appendix S2.6
   (`supplementary.tex:359-426`): `minLayerDim`, `chainMinWidth`,
   `DeepLinearNet.rank_weightChainFwd_le_chainMinWidth`, `DeepLinearNet.HasMaximalLayerRank`,

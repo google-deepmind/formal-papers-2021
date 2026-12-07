@@ -69,12 +69,10 @@ noncomputable instance : AddCommGroup CounterModule where
   add_comm x y := by apply CounterModule.ext <;> exact add_comm _ _
 
 @[simp]
-theorem zero_fst : (0 : CounterModule).fst = 0 := by
-  rfl
+theorem zero_fst : (0 : CounterModule).fst = 0 := rfl
 
 @[simp]
-theorem zero_snd : (0 : CounterModule).snd = 0 := by
-  rfl
+theorem zero_snd : (0 : CounterModule).snd = 0 := rfl
 
 @[simp]
 theorem add_fst (x y : CounterModule) : (x + y).fst = x.fst + y.fst := by
@@ -85,12 +83,10 @@ theorem add_snd (x y : CounterModule) : (x + y).snd = x.snd + y.snd := by
   rfl
 
 @[simp]
-theorem neg_fst (x : CounterModule) : (-x).fst = -x.fst := by
-  rfl
+theorem neg_fst (x : CounterModule) : (-x).fst = -x.fst := rfl
 
 @[simp]
-theorem neg_snd (x : CounterModule) : (-x).snd = -x.snd := by
-  rfl
+theorem neg_snd (x : CounterModule) : (-x).snd = -x.snd := rfl
 
 @[simp]
 theorem sub_fst (x y : CounterModule) : (x - y).fst = x.fst - y.fst := by
@@ -106,13 +102,11 @@ noncomputable instance : SMul TriRing CounterModule where
 
 @[simp]
 theorem smul_fst (t : TriRing) (m : CounterModule) :
-    (t • m).fst = t.r11 * m.fst + t.r12 * m.snd := by
-  rfl
+    (t • m).fst = t.r11 * m.fst + t.r12 * m.snd := rfl
 
 @[simp]
 theorem smul_snd (t : TriRing) (m : CounterModule) :
-    (t • m).snd = LanskiRing.ofAlg t.a21 * m.fst + t.r22 * m.snd := by
-  rfl
+    (t • m).snd = LanskiRing.ofAlg t.a21 * m.fst + t.r22 * m.snd := rfl
 
 noncomputable instance : Module TriRing CounterModule where
   one_smul m := by
@@ -892,7 +886,7 @@ private theorem counterSubmodule_le_primeRadical :
   exact ((isSemiprimeSubmodule_iff P).mp hP.isSemiprimeSubmodule).2
     counterSubmodule_isFullyInvariant hprod
 
-/-! ### Part 4: Four Public Disproof Theorems for `arXiv:2109.14043v1` -/
+/-! ### Part 4: Four Public Disproof Theorems for `arXiv:2109.14043v2` -/
 
 /-- Counterexample to the unamended form of Proposition 3.10 Part 2 (`Lfiyrad`): there exists a
 projective (hence `M^(Λ)`-projective) module `M` such that `𝔏(M / 𝔏(M)) ≠ ⊥`. -/
@@ -983,6 +977,377 @@ theorem counterexample_prop_4_4 :
     counterSubmodule_isFullyInvariant, counterSubmodule_lt_top,
     counterSubmodule_isNilSubmodule, counterSubmodule_not_isLocallyNilpotent⟩
 
+private def shiftInc (n k : ℕ) : BWord where
+  toList := (List.range (k + 1)).map (n + ·)
+  ne_nil := by simp
+  sorted := List.pairwise_lt_range.map (f := (n + ·)) fun _ _ h ↦ Nat.add_lt_add_left h n
+
+@[simp]
+private theorem shiftInc_head (n k : ℕ) : (shiftInc n k).head = n := by
+  have hmem : n ∈ (shiftInc n k).toList := by simp [shiftInc]
+  have hle : (shiftInc n k).head ≤ n := (shiftInc n k).head_le_of_mem hmem
+  have hmem_head : (shiftInc n k).head ∈ (List.range (k + 1)).map (n + ·) :=
+    (shiftInc n k).head_mem
+  simp only [List.mem_map, List.mem_range] at hmem_head
+  rcases hmem_head with ⟨i, _, hi⟩
+  omega
+
+@[simp]
+private theorem shiftInc_last (n k : ℕ) : (shiftInc n k).last = n + k := by
+  have hmem : n + k ∈ (shiftInc n k).toList := by simp [shiftInc]
+  have hge : n + k ≤ (shiftInc n k).last := (shiftInc n k).le_last_of_mem hmem
+  have hmem_last : (shiftInc n k).last ∈ (List.range (k + 1)).map (n + ·) :=
+    (shiftInc n k).last_mem
+  simp only [List.mem_map, List.mem_range] at hmem_last
+  rcases hmem_last with ⟨i, hi_lt, hi⟩
+  omega
+
+@[simp]
+private theorem shiftInc_zero (n : ℕ) : shiftInc n 0 = BWord.single n := by
+  apply BWord.ext
+  simp [shiftInc]
+
+private theorem shiftInc_append_single (n k : ℕ)
+    (h : (shiftInc n k).last < (BWord.single (n + k + 1)).head) :
+    (shiftInc n k).append (BWord.single (n + k + 1)) h = shiftInc n (k + 1) := by
+  apply BWord.ext
+  simp [shiftInc, List.range_succ, add_assoc]
+
+private theorem rightMul_shiftInc_range_le_pow (n : ℕ) :
+    ∀ k : ℕ,
+      LinearMap.range
+        (CounterModule.rightMul (LanskiRing.ofAlg (LanskiAlg.single (shiftInc n k) 1))) ≤
+        submodulePow CounterSubmodule (k + 1)
+  | 0 => by
+      rintro _ ⟨m, rfl⟩
+      rw [submodulePow_one, mem_counterSubmodule_iff, CounterModule.rightMul_apply]
+      simp
+  | k + 1 => by
+      have ih := rightMul_shiftInc_range_le_pow n k
+      let s₁ := LanskiRing.ofAlg (LanskiAlg.single (shiftInc n k) 1)
+      let s₂ := LanskiRing.ofAlg (LanskiAlg.single (BWord.single (n + k + 1)) 1)
+      have hlt : (shiftInc n k).last < (BWord.single (n + k + 1)).head := by simp
+      have hmul : s₁ * s₂ = LanskiRing.ofAlg (LanskiAlg.single (shiftInc n (k + 1)) 1) := by
+        dsimp only [s₁, s₂]
+        rw [LanskiRing.ofAlg_mul_ofAlg, LanskiAlg.single_mul_single]
+        simp only [hlt, ↓reduceDIte, mul_one, shiftInc_append_single]
+      have hf₂ : LinearMap.range (CounterModule.rightMul s₂) ≤ CounterSubmodule := by
+        rintro _ ⟨m, rfl⟩
+        rw [mem_counterSubmodule_iff, CounterModule.rightMul_apply]
+        simp [s₂]
+      rintro _ ⟨m, rfl⟩
+      have hm₁ : CounterModule.rightMul s₁ m ∈ submodulePow CounterSubmodule (k + 1) :=
+        ih ⟨m, rfl⟩
+      have heq :
+          CounterModule.rightMul (LanskiRing.ofAlg (LanskiAlg.single (shiftInc n (k + 1)) 1)) m =
+            CounterModule.rightMul s₂ (CounterModule.rightMul s₁ m) := by
+        rw [← hmul]
+        apply CounterModule.ext <;> simp [CounterModule.rightMul_apply, mul_assoc]
+      rw [heq, submodulePow_succ (Nat.succ_pos k)]
+      exact apply_mem_submoduleProd hf₂ hm₁
+
+/-- Despite failing local nilpotency (`counterexample_prop_4_4`), `CounterSubmodule` still
+satisfies Lemma 4.12 (`relRightAnn CounterSubmodule CounterSubmodule ≠ ⊥`), witnessed by
+`⟨ofAlg (single [0] 1), 0⟩`. -/
+theorem counterSubmodule_relRightAnn_self_ne_bot :
+    relRightAnn CounterSubmodule CounterSubmodule ≠ ⊥ := by
+  let y : CounterModule := ⟨LanskiRing.ofAlg (LanskiAlg.single (BWord.single 0) 1), 0⟩
+  have hyN : y ∈ CounterSubmodule := by simp [y]
+  have hy_ne : y ≠ 0 := by
+    intro h0
+    have h1 := congrArg (fun m : CounterModule ↦ m.fst.alg.toFinsupp (BWord.single 0)) h0
+    simp only [y, LanskiRing.ofAlg_alg, LanskiAlg.single_toFinsupp, Finsupp.single_eq_same,
+      CounterModule.zero_fst, LanskiRing.zero_alg, LanskiAlg.zero_toFinsupp,
+      Finsupp.zero_apply] at h1
+    exact (by decide : (1 : ZMod 2) ≠ 0) h1
+  have hyR : y ∈ rightAnnSubmodule CounterSubmodule := by
+    rw [rightAnnSubmodule_def]
+    have hK : submoduleProd CounterSubmodule (Submodule.span TriRing {y}) = ⊥ := by
+      rw [eq_bot_iff, submoduleProd_le_iff]
+      intro f hf
+      obtain ⟨s, rfl⟩ : ∃ s : LanskiRing, f = CounterModule.rightMul s :=
+        ⟨_, CounterModule.end_eq_rightMul f⟩
+      have h0s : (⟨0, s⟩ : CounterModule) ∈ Submodule.span TriRing {y} := by
+        have h1 := hf (LinearMap.mem_range_self (CounterModule.rightMul s) ⟨0, 1⟩)
+        simpa [CounterModule.rightMul_apply] using h1
+      rcases Submodule.mem_span_singleton.mp h0s with ⟨t, ht⟩
+      have hs : s = LanskiRing.ofAlg t.a21 *
+          LanskiRing.ofAlg (LanskiAlg.single (BWord.single 0) 1) := by
+        have h := congrArg CounterModule.snd ht
+        simpa [y] using h.symm
+      have hmul0 : t.a21 * LanskiAlg.single (BWord.single 0) 1 = 0 := by
+        have hne : LanskiAlg.single (BWord.single 0) (1 : ZMod 2) ≠ 0 := by
+          intro h0
+          have hv := congrArg (fun a : LanskiAlg ↦ a.toFinsupp (BWord.single 0)) h0
+          simp at hv
+        rw [LanskiAlg.mul_eq_zero_iff hne]
+        intro u _
+        rw [single_support_eq, Finset.sup_singleton, BWord.single_head]
+        exact Nat.zero_le _
+      have hs0 : s = 0 := by
+        rw [hs, LanskiRing.ofAlg_mul_ofAlg, hmul0, LanskiRing.ofAlg_zero]
+      subst hs0
+      rintro _ ⟨m, _, rfl⟩
+      simp only [CounterModule.rightMul_apply, mul_zero, Submodule.mem_bot]
+      apply CounterModule.ext <;> rfl
+    exact (show Submodule.span TriRing {y} ≤ _ from le_sSup hK) (Submodule.subset_span rfl)
+  intro hbot
+  have hyRel : y ∈ relRightAnn CounterSubmodule CounterSubmodule := by
+    rw [relRightAnn_def]
+    exact ⟨hyR, hyN⟩
+  rw [hbot, Submodule.mem_bot] at hyRel
+  exact hy_ne hyRel
+
+private theorem mul_shiftInc_eq_zero_imp {x : LanskiRing} {n k : ℕ}
+    (hx : x * LanskiRing.ofAlg (LanskiAlg.single (shiftInc n k) 1) = 0) :
+    x.scalar = 0 ∧ ∀ w ∈ x.alg.toFinsupp.support, n ≤ w.last := by
+  let u := shiftInc n k
+  have h1 : x.scalar • LanskiAlg.single u 1 + x.alg * LanskiAlg.single u 1 = 0 := by
+    have h := congrArg LanskiRing.alg hx
+    simpa [u] using h
+  have hlen : ∀ w ∈ (x.alg * LanskiAlg.single u 1).toFinsupp.support, u.len < w.len := by
+    intro w hw
+    rcases LanskiAlg.mem_support_mul_elim hw with ⟨a, _, b, hb, _, rfl⟩
+    rw [single_support_eq, Finset.mem_singleton] at hb
+    subst hb
+    simp [BWord.len_pos]
+  have hcoeff : x.scalar = 0 := by
+    have hu := congrArg (fun a : LanskiAlg ↦ a.toFinsupp u) h1
+    have hmul_u : (x.alg * LanskiAlg.single u 1).toFinsupp u = 0 := by
+      by_contra hne
+      have hu_mem : u ∈ (x.alg * LanskiAlg.single u 1).toFinsupp.support :=
+        Finsupp.mem_support_iff.mpr hne
+      exact (hlen u hu_mem).ne rfl
+    simpa [hmul_u] using hu
+  refine ⟨hcoeff, ?_⟩
+  have hmul0 : x.alg * LanskiAlg.single u 1 = 0 := by
+    simpa [hcoeff] using h1
+  have hu_ne : LanskiAlg.single u (1 : ZMod 2) ≠ 0 := by
+    intro h0
+    have hv := congrArg (fun a : LanskiAlg ↦ a.toFinsupp u) h0
+    simp at hv
+  rw [LanskiAlg.mul_eq_zero_iff hu_ne] at hmul0
+  intro w hw
+  have hsup := hmul0 w hw
+  rw [single_support_eq, Finset.sup_singleton] at hsup
+  simpa [u] using hsup
+
+private theorem lanskiRing_mul_ofAlg_support (r : LanskiRing) (a : LanskiAlg) :
+    ∀ v ∈ (r * LanskiRing.ofAlg a).alg.toFinsupp.support,
+      v ∈ a.toFinsupp.support ∨
+        ∃ u ∈ r.alg.toFinsupp.support, ∃ b ∈ a.toFinsupp.support,
+          ∃ h : u.last < b.head, v = u.append b h := by
+  intro v hv
+  rw [LanskiRing.mul_alg, LanskiRing.ofAlg_scalar, LanskiRing.ofAlg_alg,
+    zero_smul, add_zero] at hv
+  rcases Finset.mem_union.mp (Finsupp.support_add hv) with h1 | h2
+  · left
+    rcases LanskiAlg.zmod2_eq_zero_or_one r.scalar with hr | hr
+    · simp [hr] at h1
+    · simpa [hr] using h1
+  · right
+    exact LanskiAlg.mem_support_mul_elim h2
+
+/-- `CounterSubmodule` also satisfies Proposition 4.13 (`subm`): `relLeftAnn CounterSubmodule
+(submodulePow CounterSubmodule j) = ⊥` for all `j > 0`, and the explicit sequence
+`A k = range (rightMul (single [k] 1))` inside `CounterSubmodule` satisfies both conclusions. -/
+theorem counterSubmodule_prop_4_13_holds :
+    (∀ j > 0, relLeftAnn CounterSubmodule (submodulePow CounterSubmodule j) = ⊥) ∧
+    ∃ A : ℕ → Submodule TriRing CounterModule,
+      (∀ i, A i ≤ CounterSubmodule) ∧
+      (∀ k, submoduleListProd ((List.range (k + 1)).map A) ≠ ⊥) ∧
+      (∀ k n, n ≤ k →
+        submoduleProd (submoduleListProd ((List.range (k + 1)).map A)) (A n) = ⊥) := by
+  refine ⟨?_, ?_⟩
+  · intro j hj
+    rw [eq_bot_iff]
+    intro m hm
+    rw [relLeftAnn_def] at hm
+    have hmL : m ∈ leftAnnSubmodule (submodulePow CounterSubmodule j) := hm.1
+    rw [mem_leftAnnSubmodule_iff] at hmL
+    let n : ℕ := 1 + (m.fst.alg.toFinsupp.support.sup BWord.last ⊔
+      m.snd.alg.toFinsupp.support.sup BWord.last)
+    let k : ℕ := j - 1
+    have hpow : k + 1 = j := Nat.sub_add_cancel hj
+    let f := CounterModule.rightMul (LanskiRing.ofAlg (LanskiAlg.single (shiftInc n k) 1))
+    have hf : LinearMap.range f ≤ submodulePow CounterSubmodule j := by
+      rw [← hpow]
+      exact rightMul_shiftInc_range_le_pow n k
+    have hfm := hmL f hf
+    have hf1 : m.fst * LanskiRing.ofAlg (LanskiAlg.single (shiftInc n k) 1) = 0 := by
+      simpa [f, CounterModule.rightMul_apply] using congrArg CounterModule.fst hfm
+    have hf2 : m.snd * LanskiRing.ofAlg (LanskiAlg.single (shiftInc n k) 1) = 0 := by
+      simpa [f, CounterModule.rightMul_apply] using congrArg CounterModule.snd hfm
+    obtain ⟨hs1, hsupp1⟩ := mul_shiftInc_eq_zero_imp hf1
+    obtain ⟨hs2, hsupp2⟩ := mul_shiftInc_eq_zero_imp hf2
+    have ha1 : m.fst.alg = 0 := by
+      apply LanskiAlg.ext
+      ext w
+      by_contra hne
+      have hw : w ∈ m.fst.alg.toFinsupp.support := by
+        simpa using hne
+      have hle : w.last ≤ m.fst.alg.toFinsupp.support.sup BWord.last := Finset.le_sup hw
+      have hge := hsupp1 w hw
+      omega
+    have ha2 : m.snd.alg = 0 := by
+      apply LanskiAlg.ext
+      ext w
+      by_contra hne
+      have hw : w ∈ m.snd.alg.toFinsupp.support := by
+        simpa using hne
+      have hle : w.last ≤ m.snd.alg.toFinsupp.support.sup BWord.last := Finset.le_sup hw
+      have hge := hsupp2 w hw
+      omega
+    rw [Submodule.mem_bot]
+    apply CounterModule.ext <;> apply LanskiRing.ext <;> simp [hs1, hs2, ha1, ha2]
+  · let A : ℕ → Submodule TriRing CounterModule := fun k ↦
+      LinearMap.range
+        (CounterModule.rightMul (LanskiRing.ofAlg (LanskiAlg.single (BWord.single k) 1)))
+    have hA_sub : ∀ i, A i ≤ CounterSubmodule := by
+      rintro i _ ⟨m, rfl⟩
+      rw [mem_counterSubmodule_iff, CounterModule.rightMul_apply]
+      simp
+    have hfold : ∀ k : ℕ, submoduleListProd ((List.range (k + 2)).map A) =
+        submoduleProd (submoduleListProd ((List.range (k + 1)).map A)) (A (k + 1)) := by
+      intro k
+      have hne : (List.range (k + 1)).map A ≠ [] := by simp
+      obtain ⟨hd, tl, hdt⟩ := List.exists_cons_of_ne_nil hne
+      have hr : (List.range (k + 2)).map A = (List.range (k + 1)).map A ++ [A (k + 1)] := by
+        rw [List.range_succ, List.map_append, List.map_singleton]
+      rw [hr, hdt, List.cons_append, submoduleListProd_cons, List.foldl_append, List.foldl_cons,
+        List.foldl_nil, ← submoduleListProd_cons]
+    have hinc : ∀ k : ℕ,
+        (⟨LanskiRing.ofAlg (LanskiAlg.single (BWord.incWord k) 1), 0⟩ : CounterModule) ∈
+          submoduleListProd ((List.range (k + 1)).map A) := by
+      intro k
+      induction k with
+      | zero =>
+          change _ ∈ submoduleListProd [A 0]
+          rw [submoduleListProd_singleton]
+          refine ⟨⟨1, 0⟩, ?_⟩
+          apply CounterModule.ext <;> simp [CounterModule.rightMul_apply]
+      | succ k ih =>
+          rw [hfold k]
+          let f := CounterModule.rightMul
+            (LanskiRing.ofAlg (LanskiAlg.single (BWord.single (k + 1)) 1))
+          have hf : LinearMap.range f ≤ A (k + 1) := le_rfl
+          have hmem := apply_mem_submoduleProd hf ih
+          have hlt : (BWord.incWord k).last < (BWord.single (k + 1)).head := by simp
+          have hmul :
+              LanskiRing.ofAlg (LanskiAlg.single (BWord.incWord k) 1) *
+                  LanskiRing.ofAlg (LanskiAlg.single (BWord.single (k + 1)) 1) =
+                LanskiRing.ofAlg (LanskiAlg.single (BWord.incWord (k + 1)) 1) := by
+            rw [LanskiRing.ofAlg_mul_ofAlg, LanskiAlg.single_mul_single]
+            simp only [hlt, ↓reduceDIte, mul_one, BWord.incWord_append_single]
+          have heq : f ⟨LanskiRing.ofAlg (LanskiAlg.single (BWord.incWord k) 1), 0⟩ =
+              ⟨LanskiRing.ofAlg (LanskiAlg.single (BWord.incWord (k + 1)) 1), 0⟩ := by
+            apply CounterModule.ext <;> simp [f, CounterModule.rightMul_apply, hmul]
+          rwa [← heq]
+    have hle_ann : ∀ k : ℕ, submoduleListProd ((List.range (k + 1)).map A) ≤ annSub k := by
+      intro k
+      induction k with
+      | zero =>
+          change submoduleListProd [A 0] ≤ annSub 0
+          rw [submoduleListProd_singleton]
+          rintro _ ⟨m, rfl⟩
+          rw [mem_annSub_iff, CounterModule.rightMul_apply]
+          simp only [LanskiRing.mul_scalar, LanskiRing.ofAlg_scalar, mul_zero,
+            LanskiRing.mul_alg, LanskiRing.ofAlg_alg, zero_smul, add_zero, true_and]
+          exact ⟨fun _ _ ↦ Nat.zero_le _, fun _ _ ↦ Nat.zero_le _⟩
+      | succ k ih =>
+          rw [hfold k, submoduleProd_le_iff]
+          intro f hf
+          obtain ⟨s, rfl⟩ : ∃ s : LanskiRing, f = CounterModule.rightMul s :=
+            ⟨_, CounterModule.end_eq_rightMul f⟩
+          have hs_mem : ⟨0, s⟩ ∈ A (k + 1) := by
+            simpa [CounterModule.rightMul_apply] using
+              hf (LinearMap.mem_range_self (CounterModule.rightMul s) ⟨0, 1⟩)
+          rcases hs_mem with ⟨m₀, hm₀⟩
+          have hs_eq : s =
+              m₀.snd * LanskiRing.ofAlg (LanskiAlg.single (BWord.single (k + 1)) 1) := by
+            simpa [CounterModule.rightMul_apply] using congrArg CounterModule.snd hm₀.symm
+          have hs_prop : s.scalar = 0 ∧ ∀ v ∈ s.alg.toFinsupp.support, v.last = k + 1 := by
+            rw [hs_eq]
+            refine ⟨by simp, fun v hv ↦ ?_⟩
+            rcases lanskiRing_mul_ofAlg_support m₀.snd
+                (LanskiAlg.single (BWord.single (k + 1)) 1) v hv with hv1 |
+                ⟨a, _, b, hb, hlt, rfl⟩
+            · rw [single_support_eq, Finset.mem_singleton] at hv1
+              subst hv1
+              simp
+            · rw [single_support_eq, Finset.mem_singleton] at hb
+              subst hb
+              simp
+          rintro _ ⟨x, _, rfl⟩
+          rw [mem_annSub_iff, CounterModule.rightMul_apply]
+          have hmul_prop : ∀ r : LanskiRing,
+              (r * s).scalar = 0 ∧ ∀ w ∈ (r * s).alg.toFinsupp.support, k + 1 ≤ w.last := by
+            intro r
+            refine ⟨by simp [hs_prop.1], fun w hw ↦ ?_⟩
+            have hdecomp : w ∈ s.alg.toFinsupp.support ∨
+                ∃ a ∈ r.alg.toFinsupp.support, ∃ b ∈ s.alg.toFinsupp.support,
+                  ∃ h : a.last < b.head, w = a.append b h := by
+              rw [LanskiRing.mul_alg, hs_prop.1, zero_smul, add_zero] at hw
+              rcases Finset.mem_union.mp (Finsupp.support_add hw) with h1 | h2
+              · left
+                by_cases hr0 : r.scalar = 0
+                · simp [hr0] at h1
+                · rcases LanskiAlg.zmod2_eq_zero_or_one r.scalar with hr | hr
+                  · exact absurd hr hr0
+                  · simpa [hr] using h1
+              · right
+                exact LanskiAlg.mem_support_mul_elim h2
+            rcases hdecomp with hv | ⟨a, _, b, hb, hlt, rfl⟩
+            · exact (hs_prop.2 w hv).ge
+            · simp [hs_prop.2 b hb]
+          exact ⟨hmul_prop x.fst, hmul_prop x.snd⟩
+    refine ⟨A, hA_sub, ?_, ?_⟩
+    · intro k hbot
+      have hmem := hinc k
+      rw [hbot, Submodule.mem_bot] at hmem
+      have h1 := congrArg (fun m : CounterModule ↦ m.fst.alg.toFinsupp (BWord.incWord k)) hmem
+      simp only [LanskiRing.ofAlg_alg, LanskiAlg.single_toFinsupp, Finsupp.single_eq_same,
+        CounterModule.zero_fst, LanskiRing.zero_alg, LanskiAlg.zero_toFinsupp,
+        Finsupp.zero_apply] at h1
+      exact (by decide : (1 : ZMod 2) ≠ 0) h1
+    · intro k n hnk
+      rw [eq_bot_iff, submoduleProd_le_iff]
+      intro f hf
+      obtain ⟨s, rfl⟩ : ∃ s : LanskiRing, f = CounterModule.rightMul s :=
+        ⟨_, CounterModule.end_eq_rightMul f⟩
+      have hs_mem : ⟨0, s⟩ ∈ A n := by
+        simpa [CounterModule.rightMul_apply] using
+          hf (LinearMap.mem_range_self (CounterModule.rightMul s) ⟨0, 1⟩)
+      rcases hs_mem with ⟨m₀, hm₀⟩
+      have hs_eq : s = m₀.snd * LanskiRing.ofAlg (LanskiAlg.single (BWord.single n) 1) := by
+        simpa [CounterModule.rightMul_apply] using congrArg CounterModule.snd hm₀.symm
+      have hs_prop : s.scalar = 0 ∧ ∀ v ∈ s.alg.toFinsupp.support, v.head ≤ n := by
+        rw [hs_eq]
+        refine ⟨by simp, fun v hv ↦ ?_⟩
+        rcases lanskiRing_mul_ofAlg_support m₀.snd
+            (LanskiAlg.single (BWord.single n) 1) v hv with h1 | ⟨a, _, b, hb, hlt, rfl⟩
+        · rw [single_support_eq, Finset.mem_singleton] at h1
+          subst h1; simp
+        · rw [single_support_eq, Finset.mem_singleton] at hb
+          subst hb; simp only [BWord.append_head]
+          exact (a.head_le_last.trans hlt.le).trans (by simp)
+      rintro _ ⟨x, hx, rfl⟩
+      have hx_ann : x ∈ annSub n := (annSub_le_iff.mpr hnk) (hle_ann k hx)
+      rw [mem_annSub_iff] at hx_ann
+      have kill_of_ann : ∀ {r : LanskiRing},
+          (r.scalar = 0 ∧ ∀ u ∈ r.alg.toFinsupp.support, n ≤ u.last) → r * s = 0 := by
+        intro r ⟨hrs, hru⟩
+        apply LanskiRing.ext
+        · simp [hrs, hs_prop.1]
+        · rw [LanskiRing.mul_alg, hrs, hs_prop.1, zero_smul, zero_smul, zero_add, zero_add]
+          apply LanskiAlg.ext; ext w; by_contra hne
+          have hw : w ∈ (r.alg * s.alg).toFinsupp.support := by simpa using hne
+          rcases LanskiAlg.mem_support_mul_elim hw with ⟨u, hu, v, hv, hlt, _⟩
+          have h1 := hru u hu; have h2 := hs_prop.2 v hv; omega
+      rw [Submodule.mem_bot, CounterModule.rightMul_apply,
+        kill_of_ann hx_ann.1, kill_of_ann hx_ann.2]
+      rfl
+
 /-! ### Part 5: Counterexample to Unamended Lemma 4.7 (`rannintersection`) -/
 
 private abbrev Ex47Mod := ℤ × ZMod 2
@@ -996,7 +1361,8 @@ private def ex47N2 : Submodule ℤ Ex47Mod :=
 private theorem ex47_rightAnn_N1 : rightAnnSubmodule ex47N1 = ⊤ := by
   let K₁ : Submodule ℤ Ex47Mod := Submodule.span ℤ {((1 : ℤ), (0 : ZMod 2))}
   let K₂ : Submodule ℤ Ex47Mod := Submodule.span ℤ {((1 : ℤ), (1 : ZMod 2))}
-  have hK₁ : submoduleProd ex47N1 K₁ = ⊥ := by
+  have hK : ∀ b : ZMod 2, submoduleProd ex47N1 (Submodule.span ℤ {((1 : ℤ), b)}) = ⊥ := by
+    intro b
     rw [← le_bot_iff, submoduleProd_le_iff]
     intro f hf
     rw [ex47N1, Submodule.map_span, Submodule.span_le]
@@ -1004,38 +1370,16 @@ private theorem ex47_rightAnn_N1 : rightAnnSubmodule ex47N1 = ⊤ := by
     rw [Set.mem_singleton_iff] at hx
     subst hx
     rcases Submodule.mem_span_singleton.mp (hf (LinearMap.mem_range_self f (0, 1))) with ⟨c, hc⟩
-    have h2 : (2 : ℤ) • ((0 : ℤ), (1 : ZMod 2)) = 0 := by
-      apply Prod.ext
-      · simp
-      · decide
-    have h2f : (2 : ℤ) • f (0, 1) = 0 := by
-      rw [← map_smul, h2, map_zero]
+    have h2 : (2 : ℤ) • ((0 : ℤ), (1 : ZMod 2)) = 0 := by apply Prod.ext <;> decide
+    have h2f : (2 : ℤ) • f (0, 1) = 0 := by rw [← map_smul, h2, map_zero]
     rw [← hc] at h2f
     have hc0 : c = 0 := by
       have hf1 := congrArg Prod.fst h2f
       simp only [Prod.smul_fst, smul_eq_mul, mul_one, Prod.fst_zero] at hf1
       omega
     rw [SetLike.mem_coe, Submodule.mem_bot, ← hc, hc0, zero_smul]
-  have hK₂ : submoduleProd ex47N1 K₂ = ⊥ := by
-    rw [← le_bot_iff, submoduleProd_le_iff]
-    intro f hf
-    rw [ex47N1, Submodule.map_span, Submodule.span_le]
-    rintro _ ⟨x, hx, rfl⟩
-    rw [Set.mem_singleton_iff] at hx
-    subst hx
-    rcases Submodule.mem_span_singleton.mp (hf (LinearMap.mem_range_self f (0, 1))) with ⟨c, hc⟩
-    have h2 : (2 : ℤ) • ((0 : ℤ), (1 : ZMod 2)) = 0 := by
-      apply Prod.ext
-      · simp
-      · decide
-    have h2f : (2 : ℤ) • f (0, 1) = 0 := by
-      rw [← map_smul, h2, map_zero]
-    rw [← hc] at h2f
-    have hc0 : c = 0 := by
-      have hf1 := congrArg Prod.fst h2f
-      simp only [Prod.smul_fst, smul_eq_mul, mul_one, Prod.fst_zero] at hf1
-      omega
-    rw [SetLike.mem_coe, Submodule.mem_bot, ← hc, hc0, zero_smul]
+  have hK₁ : submoduleProd ex47N1 K₁ = ⊥ := hK 0
+  have hK₂ : submoduleProd ex47N1 K₂ = ⊥ := hK 1
   have hsup : K₁ ⊔ K₂ = ⊤ := by
     refine top_unique fun x _ ↦ ?_
     rcases x with ⟨a, b⟩

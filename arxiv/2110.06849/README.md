@@ -1,10 +1,12 @@
-# 2D Viscoelastic Equation from the Perspective of Lie Groups (`arXiv:2110.06849v1`)
+# 2D Viscoelastic Equation from the Perspective of Lie Groups (`arXiv:2110.06849v2`)
 
-Formalization in Lean 4 of Yadollah AryaNejad and Nishteman Zandi, *2D viscoelastic equation from the perspective of Lie groups* (`arXiv:2110.06849v1`, https://arxiv.org/abs/2110.06849), covering all compiled sections, tables, and proofs of `ViscoelasticEQ.tex` (Sections 1–4 and Tables 1–4, lines 1–498) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization in Lean 4 of Yadollah AryaNejad and Nishteman Zandi, *2D viscoelastic equation from the perspective of Lie groups* (`arXiv:2110.06849v2`, https://arxiv.org/abs/2110.06849), covering all compiled sections, tables, and proofs of `ViscoelasticEQ.tex` (Sections 1–4 and Tables 1–4, lines 1–498) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-The notes below record twelve typographical and mathematical discrepancies identified in the compiled source `ViscoelasticEQ.tex` (`arXiv:2110.06849v1`, lines 1–498) of Yadollah AryaNejad and Nishteman Zandi, *2D viscoelastic equation from the perspective of Lie groups*, together with the corresponding Lean counterexamples and amended statements in `Papers.arxiv_2110_06849`.
+The notes below record twelve typographical and mathematical discrepancies identified in the compiled source `ViscoelasticEQ.tex` (`arXiv:2110.06849v2`, lines 1–498) of Yadollah AryaNejad and Nishteman Zandi, *2D viscoelastic equation from the perspective of Lie groups*, together with the corresponding Lean counterexamples and amended statements in `Papers.arxiv_2110_06849`.
 
 ### Section 2: Symmetry Algebra and Infinitesimal Generators
 
@@ -78,18 +80,18 @@ The notes below record twelve typographical and mathematical discrepancies ident
 - **Title**: *2D viscoelastic equation from the perspective of Lie groups*
 - **Author(s)**: Yadollah AryaNejad, Nishteman Zandi
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2110.06849 (`arXiv:2110.06849`, version `arXiv:2110.06849v1`); arXiv math.DG (2021)
+- **Source**: https://arxiv.org/abs/2110.06849 (`arXiv:2110.06849`, version `arXiv:2110.06849v2`); arXiv math.DG (2021)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Source coverage**: Formalizes every mathematical statement, table, and proof in `ViscoelasticEQ.tex` (`arXiv:2110.06849v1`, lines 1–498 up to `\end{document}`), including the 2D viscoelastic PDE, its 3rd-order jet prolongation, the determining equations and full necessary-and-sufficient classification of $C^3$ and $C^\infty$ point symmetries (under the implicit non-degeneracy hypothesis $a \neq 0, b \neq 0$, shown sharp by `genScale0` at $b = 0$ and `genWaveScale` at $a = 0$), parameter uniqueness, the homogeneous Corollary 2.2 characterization, the 5-dimensional symmetry Lie algebra and Table 1 brackets, the rotational flow $\Phi_\varepsilon$ of $X_4$, the adjoint representation (Table 2) and optimal 1D subalgebra system (Section 3), and the similarity invariants (Table 3) and reduced PDEs (Table 4, Section 4). Twelve typographical or mathematical discrepancies in the preprint are shown not to hold as stated by Lean counterexamples and repaired; see `## Formalization Notes`.
+- **Source coverage**: Formalizes every mathematical statement, table, and proof in `ViscoelasticEQ.tex` (`arXiv:2110.06849v2`, lines 1–498 up to `\end{document}`), including the 2D viscoelastic PDE, its 3rd-order jet prolongation, the determining equations and full necessary-and-sufficient classification of $C^3$ and $C^\infty$ point symmetries (under the implicit non-degeneracy hypothesis $a \neq 0, b \neq 0$, shown sharp by `genScale0` at $b = 0$ and `genWaveScale` at $a = 0$), parameter uniqueness, the homogeneous Corollary 2.2 characterization, the 5-dimensional symmetry Lie algebra and Table 1 brackets, the rotational flow $\Phi_\varepsilon$ of $X_4$, the adjoint representation (Table 2) and optimal 1D subalgebra system (Section 3), and the similarity invariants (Table 3) and reduced PDEs (Table 4, Section 4). Twelve typographical or mathematical discrepancies in the preprint are shown not to hold as stated by Lean counterexamples and repaired; see `## Formalization Notes`.
 
 ## Module Overview
 
-| Module | Source Correspondence (`ViscoelasticEQ.tex`, `arXiv:2110.06849v1`) | Main Contents |
+| Module | Source Correspondence (`ViscoelasticEQ.tex`, `arXiv:2110.06849v2`) | Main Contents |
 |:--- |:--- |:--- |
 | [`Foundations.lean`](Papers/arxiv_2110_06849/Foundations.lean) | Section 1 (Eq. (1)), Section 2 (generators, Table 1, flow $\Phi_\varepsilon$) | 3rd-order jet formulation `viscoelasticPde`, coordinate residual `viscoelasticResidual`, point symmetry generators `genX1`–`genX5`, `genXAlpha`, `genF2`, sufficiency `isPdePointSymmetryOn_linearComb`, `isPdePointSymmetryOn_genXAlpha_iff`, Table 1 Lie brackets `lieBracket_table_genX`, and rotational flow invariance `viscoelasticResidual_comp_flowX4`. |
 | [`JetProbes.lean`](Papers/arxiv_2110_06849/JetProbes.lean) | Section 2 (lines 148–167, on-shell 3-jet probes) | On-shell 3-jet family `onShellJet`, unit perturbations `unitJet`, probe identities `probe_order3_diff` and `probe_totalDeriv_of_order3`, base-only total derivative rules, and 1D integration helpers. |

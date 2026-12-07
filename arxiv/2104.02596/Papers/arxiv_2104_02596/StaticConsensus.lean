@@ -37,7 +37,7 @@ gradient tracking over static graphs, formalized in Lean under standard Lean axi
 
 ## Source correspondence
 
-From `arxiv.tex` (`arXiv:2104.02596v1`), Section 4.2:
+From `arxiv.tex` (`arXiv:2104.02596v5`), Section 4.2:
 
 * Section 4.2, equations,,:
   `accGTPhi`, `accGTPhi_nonneg`, `norm_aggregateGrad_sub_sq_le`, `sq_mul_add_le`,

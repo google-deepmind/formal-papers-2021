@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sven Puchinger, Johan Rosenkilde, Grigory
-   Solomatov, "Improved Power Decoding of Algebraic Geometry Codes", arXiv:2105.00178 (v1),
+   Solomatov, "Improved Power Decoding of Algebraic Geometry Codes", arXiv:2105.00178 (v2),
    https://arxiv.org/abs/2105.00178. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -36,7 +36,7 @@ import TauCeti.FieldTheory.RatFunc.Transcendental
 # Hermitian Function Field `H_q : y ^ q + y = x ^ (q + 1)`
 
 Existence, genus formula `2 * g = q * (q - 1)`, and rational place count `q ^ 3 + 1` over `𝔽_{q²}`
-for the Hermitian function field (`arXiv:2105.00178v1`, Section 6), proved under standard Lean
+for the Hermitian function field (`arXiv:2105.00178v2`, Section 6), proved under standard Lean
 axioms.
 
 ## Main declarations
@@ -51,7 +51,7 @@ axioms.
 
 ## Source correspondence
 
-- `power-decoding-ag.tex` (`arXiv:2105.00178v1`, Section 6,
+- `power-decoding-ag.tex` (`arXiv:2105.00178v2`, Section 6,
   Hermitian function field bullet): `exists_hermitianFunctionField`, `hermitian_genus_eq`,
   `hermitian_natCard_degree_one_places`, `hermitian_H4_exists_place_six_le_dim_ten`.
 
@@ -60,7 +60,7 @@ axioms.
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_00178
 

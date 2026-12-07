@@ -18,7 +18,7 @@ import TauCeti.Geometry.Euclidean.Volume.Measure
 
 Formalization of Example 8.3 (`\label{ex1}`, `main.tex` lines 1079–1108) in Section 8
 (`\label{example}`) of Pertti Mattila, *Parabolic rectifiability, tangent planes and tangent
-measures* (`arXiv:2103.16401v2`):
+measures* (`arXiv:2103.16401v4`):
 
 * `ParabolicSpace.exists_compact_euclideanRectifiable_not_isParabolicRectifiable`: for
   $1 \le m \le n$, there exists a compact Euclidean $m$-rectifiable set $E \subset \mathbb{P}^n$

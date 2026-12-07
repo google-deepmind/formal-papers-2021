@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: S. M. S. Shahriyer, A. S. M. Badrudduza, S.
    Shabab, M. K. Kundu, H. Yu, "Opportunistic Relay in Multicast Channels with Generalized
-   Shadowed Fading Effects: A Physical Layer Security Perspective", arXiv:2106.08810 (v1),
+   Shadowed Fading Effects: A Physical Layer Security Perspective", arXiv:2106.08810 (v2),
    https://arxiv.org/abs/2106.08810. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Data.Finsupp.Encodable
 
 This module evaluates the double integral `sopmSeriesIntegral` for the secure outage probability
 for multicasting (SOPM) in closed form as `sopmClosedForm` (Eqs. (42)–(44) of
-`arXiv:2106.08810v1`), and deduces the closed-form PNSMC identity at target secrecy rate
+`arXiv:2106.08810v2`), and deduces the closed-form PNSMC identity at target secrecy rate
 $\xi_s = 0$ (Eq. (46)).
 
 ## Main declarations
@@ -32,7 +32,7 @@ $\xi_s = 0$ (Eq. (46)).
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2106.08810v1`, Section III):
+* `main.tex` (`arXiv:2106.08810v2`, Section III):
   - Eqs. (42)–(44): `sopmSeriesIntegral_eq_sopmClosedForm`, `sopmIntegral_eq_sopmClosedForm`.
   - Eq. (46): `pnsmcSeriesIntegral_eq_pnsmcClosedForm`, `pnsmcIntegral_eq_pnsmcClosedForm`.
 

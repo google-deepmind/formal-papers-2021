@@ -1,5 +1,7 @@
 # Formalization of Dai et al., `arXiv:2110.06439v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a Lean 4 formalization of the statistical CSI uplink rate analysis,
 hardware-impairment (HWI) fourth-moment derivations, pure-NLoS power-scaling limit, phase-shift
 optimization, and elitist genetic algorithm (Algorithm 1) in Jianxin Dai, Feng Zhu, Cunhua Pan,

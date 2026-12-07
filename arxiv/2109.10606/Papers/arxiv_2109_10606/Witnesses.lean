@@ -15,6 +15,7 @@ module
 public import Papers.arxiv_2109_10606.CreditScoringProtocol
 public import Papers.arxiv_2109_10606.NeuralNetwork
 public import Papers.arxiv_2109_10606.SGPScheme
+import CslibFrontier.Languages.Probabilistic.Oracle.Norm
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Data.ZMod.Basic
 import Mathlib.LinearAlgebra.BilinearMap
@@ -44,6 +45,11 @@ jointly inhabited.
   `softMax` probability normalization, and distinct-borrower ciphertext collision.
 * `Papers.arxiv_2109_10606.witness_xMargin_dimensions`: concrete non-degenerate witness at the
   exact X-Margin network dimensions `(n = 130, d = 20, l = 2)` (`main.tex:153`).
+* `Papers.arxiv_2109_10606.witness_symmetricFE_privacy_and_separation`: non-vacuity and
+  separation witness for `SymmetricFE.ssExperiment` and `SymmetricFE.indCpaExperiment`,
+  showing a transparent `SymmetricFE` scheme achieves advantage `1` on an admissible non-colliding
+  pair while `creditScoringFE` achieves advantage `0` against active querying adversaries on a
+  distinct colliding pair.
 -/
 
 public section
@@ -289,5 +295,200 @@ theorem witness_xMargin_dimensions :
   refine ⟨hscore0, hscore1, fun i => defaultScore_eq_singleVarQuad X Pr D i, hhalf,
     exists_distinct_borrower_same_projection (q := 101) (n := xMarginInputDim)
       (d := xMarginHiddenDim) (by decide) (Pr.map (Int.castRingHom (ZMod 101))) _⟩
+
+/-- Non-vacuity and separation witness for `SymmetricFE.ssExperiment` and
+`SymmetricFE.indCpaExperiment`:
+1. A transparent `SymmetricFE` scheme satisfying `SymmetricFE.Correct` achieves advantage `1` in
+   both `ssExperiment` and `indCpaExperiment` on an admissible non-colliding pair `(x, -x)`.
+2. For `creditScoringFE` over `witnessPairing` `(2, 3, 6)` and `Pr : Matrix (Fin 3) (Fin 2)`, an
+   active querying adversary (making both `keyGen` and `encrypt` oracle queries) achieves advantage
+   `0` in both `ssExperiment` and `indCpaExperiment` on a distinct colliding pair
+   (`colPair.msg₀ ≠ colPair.msg₁` with `Prᵀ *ᵥ colPair.msg₀ = Prᵀ *ᵥ colPair.msg₁`). -/
+theorem witness_symmetricFE_privacy_and_separation :
+    let Pr : Matrix (Fin 3) (Fin 2) (ZMod 101) :=
+      Matrix.of fun r j => match r, j with | 0, 0 => 1 | 1, 1 => 1 | _, _ => 0
+    let F := creditScoringFunctionality Pr
+    let E := creditScoringFE witnessPairing (2 : ZMod 101) (3 : ZMod 101) (6 : ZMod 101)
+      witnessTargetGen_bijective Pr
+    let negPair : MessagePair (Fin 3 → ZMod 101) := ⟨![1, 0, 0], -![1, 0, 0]⟩
+    let colPair : MessagePair (Fin 3 → ZMod 101) := ⟨![2, 3, 1], ![2, 3, 99]⟩
+    let leakyE :
+        SymmetricFE (ZMod 101) (Fin 2 → ZMod 101) (Fin 2 → ZMod 101)
+          (Fin 3 → ZMod 101) (Fin 3 → ZMod 101) (ZMod 101) :=
+      { setup := pure (1 : ZMod 101)
+        keyGen := fun _ w => pure w
+        encrypt := fun _ x => pure x
+        decrypt := fun w x => F.eval w x }
+    let leakySSAdv :
+        SymmetricFE.Adversary (Fin 2 → ZMod 101) (Fin 2 → ZMod 101)
+          (Fin 3 → ZMod 101) (Fin 3 → ZMod 101) (ZMod 101) :=
+      { choose := fun _ => do
+          let _ ← ProbOracleComp.query
+            (spec := SymmetricFE.ssOracleSpec (Fin 2 → ZMod 101) (Fin 2 → ZMod 101)
+              (Fin 3 → ZMod 101) (Fin 3 → ZMod 101))
+            (Sum.inl (![3, 5] : Fin 2 → ZMod 101))
+          return (negPair, (1 : ZMod 101))
+        guess := fun _ c => return decide (c 0 = -1) }
+    let leakyIndCpaAdv :
+        (Fin 2 → ZMod 101) →
+          ProbOracleComp (SymmetricFE.indCpaOracleSpec (Fin 2 → ZMod 101) (Fin 2 → ZMod 101)
+            (Fin 3 → ZMod 101) (Fin 3 → ZMod 101)) Bool := fun _ => do
+      let _ ← ProbOracleComp.query
+        (spec := SymmetricFE.indCpaOracleSpec (Fin 2 → ZMod 101) (Fin 2 → ZMod 101)
+          (Fin 3 → ZMod 101) (Fin 3 → ZMod 101))
+        (Sum.inl (![3, 5] : Fin 2 → ZMod 101))
+      let c : Fin 3 → ZMod 101 ← ProbOracleComp.query
+        (spec := SymmetricFE.indCpaOracleSpec (Fin 2 → ZMod 101) (Fin 2 → ZMod 101)
+          (Fin 3 → ZMod 101) (Fin 3 → ZMod 101))
+        (Sum.inr negPair)
+      return decide (c 0 = -1)
+    let activeColSSAdv :
+        SymmetricFE.Adversary (Fin 2 → ZMod 101) (SGPFunctionalKey (ZMod 101) 101 2 2)
+          (Fin 3 → ZMod 101) (SGPCiphertext (ZMod 101) (ZMod 101) 2 2)
+          (SGPFunctionalKey (ZMod 101) 101 2 2) :=
+      { choose := fun _ => do
+          let sk : SGPFunctionalKey (ZMod 101) 101 2 2 ← ProbOracleComp.query
+            (spec := SymmetricFE.ssOracleSpec (Fin 2 → ZMod 101)
+              (SGPFunctionalKey (ZMod 101) 101 2 2)
+              (Fin 3 → ZMod 101) (SGPCiphertext (ZMod 101) (ZMod 101) 2 2))
+            (Sum.inl (![4, 7] : Fin 2 → ZMod 101))
+          let _ ← ProbOracleComp.query
+            (spec := SymmetricFE.ssOracleSpec (Fin 2 → ZMod 101)
+              (SGPFunctionalKey (ZMod 101) 101 2 2)
+              (Fin 3 → ZMod 101) (SGPCiphertext (ZMod 101) (ZMod 101) 2 2))
+            (Sum.inr (![2, 3, 1] : Fin 3 → ZMod 101))
+          return (colPair, sk)
+        guess := fun sk c =>
+          return decide (sgpDecryptGroup witnessPairing c sk.keyElem sk.funcMatrix = 0) }
+    let activeColIndCpaAdv :
+        SGPFunctionalKey (ZMod 101) 101 2 2 →
+          ProbOracleComp (SymmetricFE.indCpaOracleSpec (Fin 2 → ZMod 101)
+            (SGPFunctionalKey (ZMod 101) 101 2 2)
+            (Fin 3 → ZMod 101) (SGPCiphertext (ZMod 101) (ZMod 101) 2 2)) Bool := fun _ => do
+      let sk : SGPFunctionalKey (ZMod 101) 101 2 2 ← ProbOracleComp.query
+        (spec := SymmetricFE.indCpaOracleSpec (Fin 2 → ZMod 101)
+          (SGPFunctionalKey (ZMod 101) 101 2 2)
+          (Fin 3 → ZMod 101) (SGPCiphertext (ZMod 101) (ZMod 101) 2 2))
+        (Sum.inl (![4, 7] : Fin 2 → ZMod 101))
+      let c : SGPCiphertext (ZMod 101) (ZMod 101) 2 2 ← ProbOracleComp.query
+        (spec := SymmetricFE.indCpaOracleSpec (Fin 2 → ZMod 101)
+          (SGPFunctionalKey (ZMod 101) 101 2 2)
+          (Fin 3 → ZMod 101) (SGPCiphertext (ZMod 101) (ZMod 101) 2 2))
+        (Sum.inr colPair)
+      return decide (sgpDecryptGroup witnessPairing c sk.keyElem sk.funcMatrix = 0)
+    leakyE.Correct F ∧
+    Prᵀ *ᵥ negPair.msg₀ ≠ Prᵀ *ᵥ negPair.msg₁ ∧
+    (∀ q : List (Fin 2 → ZMod 101), F.admissible q negPair = true) ∧
+    Experiment.advantage
+      (leakyE.ssExperiment F leakySSAdv false)
+      (leakyE.ssExperiment F leakySSAdv true) = 1 ∧
+    Experiment.advantage
+      (leakyE.indCpaExperiment F leakyIndCpaAdv false)
+      (leakyE.indCpaExperiment F leakyIndCpaAdv true) = 1 ∧
+    colPair.msg₀ ≠ colPair.msg₁ ∧
+    Prᵀ *ᵥ colPair.msg₀ = Prᵀ *ᵥ colPair.msg₁ ∧
+    Experiment.advantage
+      (E.ssExperiment F activeColSSAdv false)
+      (E.ssExperiment F activeColSSAdv true) = 0 ∧
+    Experiment.advantage
+      (E.indCpaExperiment F activeColIndCpaAdv false)
+      (E.indCpaExperiment F activeColIndCpaAdv true) = 0 := by
+  intro Pr F E negPair colPair leakyE leakySSAdv leakyIndCpaAdv activeColSSAdv activeColIndCpaAdv
+  have hleakyCorr : leakyE.Correct F := by
+    intro msk _ f m y hy sk hsk c hc
+    simp only [leakyE, ProbComp.eval_pure, PMF.support_pure, Set.mem_singleton_iff] at hsk hc
+    subst hsk
+    subst hc
+    exact hy
+  have hnegNe : Prᵀ *ᵥ negPair.msg₀ ≠ Prᵀ *ᵥ negPair.msg₁ := by
+    intro h
+    have h0 := congrFun h 0
+    revert h0
+    decide
+  have hnegAdm : ∀ q : List (Fin 2 → ZMod 101), F.admissible q negPair = true :=
+    fun q => creditScoringFunctionality_admissible_neg Pr q ![1, 0, 0]
+  have h1ne : decide ((![1, 0, 0] : Fin 3 → ZMod 101) 0 = -1) = false := by decide
+  have hneg1eq : decide ((-![1, 0, 0] : Fin 3 → ZMod 101) 0 = -1) = true := by decide
+  have hleakySS :
+      Experiment.advantage
+        (leakyE.ssExperiment F leakySSAdv false)
+        (leakyE.ssExperiment F leakySSAdv true) = 1 := by
+    have hfalse : ProbComp.eval (leakyE.ssExperiment F leakySSAdv false) = PMF.pure false := by
+      rw [SymmetricFE.ssExperiment_eq]
+      simp only [leakyE, leakySSAdv, ProbComp.eval_bind, ProbComp.eval_pure,
+        ProbOracleComp.eval_runState, runWith_norm, SymmetricFE.ssOracle_inl, pmf_norm, negPair,
+        MessagePair.select, Bool.cond_false]
+      simp only [h1ne, Bool.false_and]
+    have htrue : ProbComp.eval (leakyE.ssExperiment F leakySSAdv true) = PMF.pure true := by
+      rw [SymmetricFE.ssExperiment_eq]
+      simp only [leakyE, leakySSAdv, ProbComp.eval_bind, ProbComp.eval_pure,
+        ProbOracleComp.eval_runState, runWith_norm, SymmetricFE.ssOracle_inl, pmf_norm, negPair,
+        MessagePair.select, Bool.cond_true, List.nil_append]
+      rw [hneg1eq, hnegAdm [![3, 5]]]
+      rfl
+    change Game.advantage _ _ = 1
+    rw [hfalse, htrue]
+    simp [Game.advantage, Game.succProbability]
+  have hleakyInd :
+      Experiment.advantage
+        (leakyE.indCpaExperiment F leakyIndCpaAdv false)
+        (leakyE.indCpaExperiment F leakyIndCpaAdv true) = 1 := by
+    have hfalse : ProbComp.eval (leakyE.indCpaExperiment F leakyIndCpaAdv false) =
+        PMF.pure false := by
+      rw [SymmetricFE.indCpaExperiment_eq]
+      simp only [leakyE, leakyIndCpaAdv, ProbComp.eval_bind, ProbComp.eval_pure,
+        ProbOracleComp.eval_runState, runWith_norm, SymmetricFE.indCpaOracle_inl,
+        SymmetricFE.indCpaOracle_inr, pmf_norm, negPair, MessagePair.select, Bool.cond_false]
+      simp only [h1ne, Bool.false_and]
+    have htrue : ProbComp.eval (leakyE.indCpaExperiment F leakyIndCpaAdv true) =
+        PMF.pure true := by
+      rw [SymmetricFE.indCpaExperiment_eq]
+      simp only [leakyE, leakyIndCpaAdv, ProbComp.eval_bind, ProbComp.eval_pure,
+        ProbOracleComp.eval_runState, runWith_norm, SymmetricFE.indCpaOracle_inl,
+        SymmetricFE.indCpaOracle_inr, pmf_norm, negPair, MessagePair.select, Bool.cond_true,
+        List.nil_append]
+      rw [hneg1eq]
+      simp only [List.all_cons, List.all_nil, Bool.and_true, Bool.true_and]
+      rw [hnegAdm [![3, 5]]]
+    change Game.advantage _ _ = 1
+    rw [hfalse, htrue]
+    simp [Game.advantage, Game.succProbability]
+  have hcolNe : colPair.msg₀ ≠ colPair.msg₁ := by
+    intro h
+    have h2 := congrFun h 2
+    revert h2
+    decide
+  have hcolProj : Prᵀ *ᵥ colPair.msg₀ = Prᵀ *ᵥ colPair.msg₁ := by
+    decide
+  have hcolSS :
+      Experiment.advantage
+        (E.ssExperiment F activeColSSAdv false)
+        (E.ssExperiment F activeColSSAdv true) = 0 := by
+    apply creditScoringFE_advantage_ssExperiment_eq_zero_of_proj_eq
+    intro msk _ skNull _ out hout
+    rw [ProbOracleComp.eval_runState] at hout
+    dsimp only [activeColSSAdv] at hout
+    simp only [ProbComp.eval_map, runWith_norm, SymmetricFE.ssOracle_inl,
+      SymmetricFE.ssOracle_inr, pmf_norm, PMF.mem_support_bind_iff, PMF.mem_support_pure_iff]
+      at hout
+    rcases hout with ⟨⟨sk, s₁⟩, _, ⟨c, s₂⟩, _, rfl⟩
+    exact hcolProj
+  have hcolInd :
+      Experiment.advantage
+        (E.indCpaExperiment F activeColIndCpaAdv false)
+        (E.indCpaExperiment F activeColIndCpaAdv true) = 0 := by
+    apply creditScoringFE_advantage_indCpaExperiment_eq_zero_of_proj_eq
+    intro msk _ skNull _ out hout
+    rw [ProbOracleComp.eval_runState] at hout
+    dsimp only [activeColIndCpaAdv] at hout
+    simp only [ProbComp.eval_map, runWith_norm, SymmetricFE.indCpaOracle_inl,
+      SymmetricFE.indCpaOracle_inr, pmf_norm, PMF.mem_support_bind_iff, PMF.mem_support_pure_iff]
+      at hout
+    rcases hout with ⟨⟨sk, s₁⟩, _, ⟨c, s₂⟩, _, rfl⟩
+    intro pair hpair
+    simp only [List.nil_append, List.mem_singleton] at hpair
+    subst hpair
+    exact hcolProj
+  exact ⟨hleakyCorr, hnegNe, hnegAdm, hleakySS, hleakyInd, hcolNe, hcolProj, hcolSS, hcolInd⟩
 
 end Papers.arxiv_2109_10606

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arman Darbinyan, Rostislav Grigorchuk, Asif
    Shaikh, "Finitely generated subgroups of free groups as formal languages and their cogrowth",
-   arXiv:2106.11552 (v1), https://arxiv.org/abs/2106.11552, DOI:
+   arXiv:2106.11552 (v2), https://arxiv.org/abs/2106.11552, DOI:
    https://doi.org/10.46298/jgcc.2021.13.2.7617. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -37,7 +37,7 @@ import TauCeti.GroupTheory.FreeGroup.Reduce
 
 Complete formalization of Section 7.1 of Darbinyan, Grigorchuk, and Shaikh,
 *Finitely generated subgroups of free groups as formal languages and their cogrowth*
-(`arXiv:2106.11552v1`):
+(`arXiv:2106.11552v2`):
 
 - **Example 1(a) (§7.1, L822–871)**:
   `ex1aSubgroup = ⟨a², b, c, aba⁻¹, aca⁻¹⟩ ≤ F₃` (index `2`, normal, `6`-regular core),

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Manuel Dubinsky, César Massri, Gabriel
-   Taubin, "Minimum Spanning Tree Cycle Intersection Problem", arXiv:2102.13193 (v1),
+   Taubin, "Minimum Spanning Tree Cycle Intersection Problem", arXiv:2102.13193 (v2),
    https://arxiv.org/abs/2102.13193, DOI: https://doi.org/10.1016/j.dam.2021.01.031. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -18,7 +18,7 @@ public import Papers.arxiv_2102_13193.StarGeneralFormulas
 # Minimum Spanning Tree Cycle Intersection: Edge Removal and Intrinsic Tree Invariants
 
 Formalization of Section 4.4 (`main.tex`, lines 999–1158) of Manuel Dubinsky, César Massri, and
-Gabriel Taubin, *Minimum Spanning Tree Cycle Intersection Problem* (`arXiv:2102.13193v1`),
+Gabriel Taubin, *Minimum Spanning Tree Cycle Intersection Problem* (`arXiv:2102.13193v2`),
 under standard Lean axioms.
 
 ## Main declarations

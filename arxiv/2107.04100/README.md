@@ -1,5 +1,7 @@
 # `arxiv-2107.04100`: SoS Certification for Symmetric Quadratic Functions and Constrained Boolean Hypercube Optimization
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of every section and appendix of `arXiv:2107.04100` (`arxiv.tex`) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero external megatheorem axioms or unproved hypotheses. All paper declarations reside in `namespace Papers.arxiv_2107_04100`.
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of every section and appendix of `arXiv:2107.04100` (`arxiv
 - **Title**: *SoS Certification for Symmetric Quadratic Functions and Its Connection to Constrained Boolean Hypercube Optimization*
 - **Author(s)**: Adam Kurpisz, Aaron Potechin, Elias Wirth
 - **Copyright**: Copyright © 2021 Adam Kurpisz, Aaron Potechin, Elias Wirth (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.04100 (`arXiv:2107.04100`); DOI: https://doi.org/10.1287/moor.2024.0422; *Mathematics of Operations Research*
+- **Source**: https://arxiv.org/abs/2107.04100 (`arXiv:2107.04100v1`); DOI: https://doi.org/10.1287/moor.2024.0422; *Mathematics of Operations Research*
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

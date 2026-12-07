@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 # Quasi-Linear John and Hadamard Material Models
 
 Formalization of the John (``, Section 3.2) and Hadamard (``, Section 3.3)
-hyperelastic material models from `arXiv:2104.11131v1`, including the `(2.13)` erratum disproof.
+hyperelastic material models from `arXiv:2104.11131v2`, including the `(2.13)` erratum disproof.
 
 ## Main declarations
 
@@ -39,7 +39,7 @@ hyperelastic material models from `arXiv:2104.11131v1`, including the `(2.13)` e
 
 ## Source correspondence
 
-- `Power_law_revision.tex` (`arXiv:2104.11131v1`):
+- `Power_law_revision.tex` (`arXiv:2104.11131v2`):
   ``, ``, ``, ``.
 
 ## Formalization Notes
@@ -121,7 +121,7 @@ matching Definition 1 and the Section 3.2 center formulas (lines 618–620). -/
   | _, 0 => -(3 * (2 - ν) / (1 + ν) + ε)
   | _, _ => -(6 * (2 - ν) / (1 + ν) + 2 * ε)
 
-/-- The exact coefficients printed in `(2.13)` (lines 396–399) of `arXiv:2104.11131v1`, which use
+/-- The exact coefficients printed in `(2.13)` (lines 396–399) of `arXiv:2104.11131v2`, which use
 $1 + 4\nu$ denominators. -/
 noncomputable def paperJohnAlpha (ν ε : ℝ) (j : Fin johnExponents.m) :
     Fin (johnExponents.n j) → ℝ :=

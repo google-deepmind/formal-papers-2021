@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Nathan Gaby, Fumin Zhang, and Xiaojing Ye,
 "Lyapunov-Net: A Deep Neural Network Architecture for Lyapunov Function Approximation",
-arXiv:2109.13359 (v1), https://arxiv.org/abs/2109.13359. Original paper copyright (c) 2021
+arXiv:2109.13359 (v2), https://arxiv.org/abs/2109.13359. Original paper copyright (c) 2021
 Nathan Gaby, Fumin Zhang, and Xiaojing Ye, licensed under Creative Commons Attribution 4.0
 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -30,7 +30,7 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 
 This module develops the RePU neural network infrastructure for Section III-C of Gaby, Zhang, and
 Ye, *"Lyapunov-Net: A Deep Neural Network Architecture for Lyapunov Function Approximation"*
-(`arXiv:2109.13359v1`) on canonical `NeuralNetwork.repu 2` and `NeuralNetwork.ANNChain` carriers
+(`arXiv:2109.13359v2`) on canonical `NeuralNetwork.repu 2` and `NeuralNetwork.ANNChain` carriers
 under standard Lean axioms:
 
 1. **Quadratic RePU activation `repu2`**: `repu2 x = NeuralNetwork.repu 2 x = (max x 0) ^ 2`,

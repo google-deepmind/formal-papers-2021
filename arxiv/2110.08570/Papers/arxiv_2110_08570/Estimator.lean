@@ -20,7 +20,7 @@ public import Mathlib.Probability.Moments.Variance
 This module formalizes the foundational definitions and finite-sample algebraic, optimization,
 expectation, and variance identities from Sections 1 and 2 of Ocran, Minkah, and Doku-Amponsah,
 *A Reduced-bias weighted least squares estimation of the Extreme Value Index*
-(`arXiv:2110.08570v1`).
+(`arXiv:2110.08570v2`).
 
 ## Main declarations
 

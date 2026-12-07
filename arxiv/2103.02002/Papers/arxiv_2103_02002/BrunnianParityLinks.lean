@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pierre Baudot, "On Information Links",
-   arXiv:2103.02002 (v1), https://arxiv.org/abs/2103.02002, DOI:
+   arXiv:2103.02002 (v3), https://arxiv.org/abs/2103.02002, DOI:
    https://doi.org/10.1007/978-3-030-80209-7_68. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -18,7 +18,7 @@ public import Papers.arxiv_2103_02002.KirkwoodSuperposition
 
 Formalization of the Boolean parity distributions, $k$-hypercube and Boolean-lattice covering
 geometry (Figures 1–2), and fiber cardinality identities from Section 3 (*Information $k$-links*)
-of Pierre Baudot, *On Information Links* (`arXiv:2103.02002v1`), under standard Lean axioms.
+of Pierre Baudot, *On Information Links* (`arXiv:2103.02002v3`), under standard Lean axioms.
 
 ## Main declarations
 

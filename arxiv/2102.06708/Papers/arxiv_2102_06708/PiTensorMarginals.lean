@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: K. R. Parthasarathy,
 "A pedagogical note on the computation of relative entropy of two n-mode gaussian states",
-arXiv:2102.06708 (v1), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
+arXiv:2102.06708 (v2), https://arxiv.org/abs/2102.06708. Original paper copyright (c) 2021
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -32,7 +32,7 @@ partial-trace marginals `piTensorMarginalOp`, product Hilbert bases `piHilbertBa
 finite tensor product operators `piTensorProdOp` on completed finite tensor products
 `UniformSpace.Completion (⨂[ℂ] k : ι, H k)` of arbitrary complete complex Hilbert spaces,
 supporting Section 5, Lemma 2 of K. R. Parthasarathy, *"A pedagogical note on the computation of
-relative entropy of two $n$-mode gaussian states"*, `arXiv:2102.06708v1`.
+relative entropy of two $n$-mode gaussian states"*, `arXiv:2102.06708v2`.
 
 ## Main declarations
 
@@ -576,7 +576,6 @@ private theorem isDensityState_isoConj_symm {H₁ H₂ : Type*}
     rw [hρ'_eq]
     exact (operatorTrace_isoConjCLM U.symm hρ.mem_traceClass).trans hρ.operatorTrace
 
-set_option linter.unusedDecidableInType false in
 theorem isDensityOp_piTensorMarginalOp (k : ι)
     {ρ : UniformSpace.Completion (⨂[ℂ] i, H i) →L[ℂ]
       UniformSpace.Completion (⨂[ℂ] i, H i)}

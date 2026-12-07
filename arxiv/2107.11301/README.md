@@ -1,5 +1,7 @@
 # Closure Operators, Topologies, and Poset Topoi (`arXiv:2107.11301v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record compiled mathematical statement discrepancies found in Eduardo Ochs, *Each closure operator induces a topology and vice-versa ("version for children")* (`arXiv:2107.11301v1`, `2020clops-and-tops.tex`), together with Lean 4 counterexamples and amended statements.

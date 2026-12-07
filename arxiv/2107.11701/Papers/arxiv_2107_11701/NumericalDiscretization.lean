@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Min-Jhe Lu, Wenrui Hao, Chun Liu, John
    Lowengrub, Shuwang Li, "Nonlinear simulation of vascular tumor growth with chemotaxis and the
-   control of necrosis", arXiv:2107.11701, https://arxiv.org/abs/2107.11701, DOI:
+   control of necrosis", arXiv:2107.11701v2, https://arxiv.org/abs/2107.11701, DOI:
    https://doi.org/10.1016/j.jcp.2022.111153. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -34,7 +34,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 This module formalizes the boundary-integral quadrature splittings, interface-evolution equations,
 small-scale decomposition, semi-implicit linear-propagator time-stepping scheme, interface
 reconstruction, and temporal convergence-rate definition of Lu, Hao, Liu, Lowengrub, and Li
-(`arXiv:2107.11701v1`, Appendices B, C, D, Algorithm 1, and Section 6.1).
+(`arXiv:2107.11701v2`, Appendices B, C, D, Algorithm 1, and Section 6.1).
 
 1. **Boundary Integral Evaluation and Kress Singularity Splitting (Appendix B)**:
    - Planar curve arclength derivative, unit tangent, and outward unit normal on
@@ -79,10 +79,10 @@ public section
 
 noncomputable section
 
+namespace Papers.arxiv_2107_11701
+
 open Filter Finset MeasureTheory Set Topology
 open scoped Real
-
-namespace Papers.arxiv_2107_11701
 
 /-! ### 1. Appendix B: Curve Geometry and Kress Singularity Splitting -/
 
@@ -644,7 +644,7 @@ theorem tendsto_mhDoubleLayerG2 {x y x' y' : ℝ → ℝ} {α x'' y'' : ℝ}
   filter_upwards [hr_gt.eventually self_mem_nhdsWithin] with α' hrpos
   rw [mhDoubleLayerG2_apply]; field_simp [hrpos.ne']
 
-/-- **Erratum 5 counterexample**: on the counterclockwise unit circle
+/-- **Appendix B diagonal-limit counterexample**: on the counterclockwise unit circle
 $(x(\alpha), y(\alpha)) = (\cos\alpha, \sin\alpha)$, the true diagonal limit of
 $g_2(\alpha, \alpha')$ as $\alpha' \to \alpha$ is $-\frac{1}{4\pi}$, whereas the formula
 $+\frac{1}{4\pi}\frac{x_\alpha y_{\alpha\alpha} - x_{\alpha\alpha} y_\alpha}

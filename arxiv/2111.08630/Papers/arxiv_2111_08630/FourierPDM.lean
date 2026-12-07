@@ -56,7 +56,7 @@ finite-mode truncation convergence together with minimality of the wavenumber cu
 
 ## Source correspondence
 
-* `arXiv:2111.08630v1`, Section III-A:
+* `arXiv:2111.08630v3`, Section III-A:
   - Lemma 2 (`\label{eqn:16}`, `CAP-MIMO-doublecluomn.tex:295-316`): `apertureFourierBasis`,
     `integral_fourierBasisFun_mul_conj`, `hasSum_patternCoeff_L2_coord`,
     `hasSum_patternCoeff_pointwise`, and `tsum_patternCoeff_pointwise`.

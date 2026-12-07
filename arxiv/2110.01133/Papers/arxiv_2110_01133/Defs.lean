@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Na Tang, Hongying Tang, Tho Le-Ngoc,
    Baoqing Li, and Xiaobing Yuan, "Lifetime Maximization for UAV-Enabled Cognitive-NOMA IoT
-   Networks: Joint Location, Power, and Decoding Order Optimization", arXiv:2110.01133 (v1),
+   Networks: Joint Location, Power, and Decoding Order Optimization", arXiv:2110.01133 (v2),
    https://arxiv.org/abs/2110.01133. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -22,7 +22,7 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 # System Model, Problem Formulations, and Equivalence Transformations
 
 Core definitions and elementary problem transformations for the UAV-enabled cognitive-NOMA IoT
-uplink lifetime maximization problem in `arXiv:2110.01133v1` (Na Tang, Hongying Tang, Tho Le-Ngoc,
+uplink lifetime maximization problem in `arXiv:2110.01133v2` (Na Tang, Hongying Tang, Tho Le-Ngoc,
 Baoqing Li, and Xiaobing Yuan):
 
 1. **System model quantities**: squared distance `distSq`, 3D distance `dist3D`, LoS free-space
@@ -51,7 +51,7 @@ Baoqing Li, and Xiaobing Yuan):
 
 ## Source correspondence
 
-Read against `IEEEtran.tex` (`arXiv:2110.01133v1`):
+Read against `IEEEtran.tex` (`arXiv:2110.01133v2`):
 
 * Eq. (1) (`IEEEtran.tex:311–313`): `channelGain`, `distSq`, `dist3D`.
 * Eq. (2)–(3) (`IEEEtran.tex:324–327`): `IsChannelSorted`.

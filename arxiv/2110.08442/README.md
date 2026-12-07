@@ -1,5 +1,7 @@
 # Koopman Operator Theory for Nonlinear Dynamic Modeling using Dynamic Mode Decomposition
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical Koopman operator framework, Dynamic Mode Decomposition (DMD), Extended Dynamic Mode Decomposition (EDMD), data-driven Koopman eigenfunction approximation, and benchmark nonlinear mechanical systems in **Sections II and III** of Gregory Snyder and Zhuoyuan Song, *"Koopman Operator Theory for Nonlinear Dynamic Modeling using Dynamic Mode Decomposition"* (`arXiv:2110.08442v1`, `2021-10-15`).
 
 ## Formalization Notes

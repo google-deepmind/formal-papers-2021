@@ -1,5 +1,7 @@
 # Lean 4 Formalization of *New applications to combinatorics and invariant matrix norms of an integral representation of natural powers of the numerical values* (`arXiv:2106.03810v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record minor typographical and statement discrepancies identified in the compiled LaTeX source `main.tex` (`arXiv:2106.03810v1`, submitted 2021-06-07) of H. A. Issa, B. Mourad, and H. Abbas, *"New applications to combinatorics and invariant matrix norms of an integral representation of natural powers of the numerical values"*. Each amended or refuted claim is accompanied by a compiling counterexample on genuine `Fin 2` carriers under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`); for Remark 3.1 and Eq. (4.5), all valid claims are formalized in full and the refuted side claims are explicitly scoped here with their formal counterexamples.

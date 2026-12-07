@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 Combines the projection/symmetry reduction (`SymmetricReduction`), optimal symmetric schedule
 properties (`SymmetricProperties`), and Category 1/2 bounds (`CategoryBounds`) to prove the
 main theorems of Dogan, Ezzeldin, and Fragouli, *On optimal relay placement in directional
-networks* (`arXiv:2102.01174v1`).
+networks* (`arXiv:2102.01174v2`).
 
 ## Main results
 - `main_theorem_strict_upper_bound`, `main_theorem_strict_upper_bound_P1`:

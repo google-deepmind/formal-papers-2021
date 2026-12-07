@@ -1,5 +1,7 @@
 # Parity Alternating Permutations Starting with an Odd Integer
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Frether Getachew Kebede** and **Fanja Rakotondrajao**, *"Parity alternating permutations starting with an odd integer"*, `arXiv:2101.09125v1` (`arXiv:2101.09125`).
 
 ## Formalization Notes

@@ -1,8 +1,10 @@
-# Repeated Sums and Binomial Coefficients (`arXiv:2102.12391v1`)
+# Repeated Sums and Binomial Coefficients (`arXiv:2102.12391v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-Every mathematical theorem, lemma, and corollary in the compiled source of Roudy El Haddad, *Repeated Sums and Binomial Coefficients* (`arXiv:2102.12391v1`, `Repeated_Sums_2.tex`), holds unconditionally as stated and is formalized with its full statement strength. The notes below record minor index-domain conventions and informal proof-exposition slips encountered while translating `arXiv:2102.12391v1` into Lean 4.
+Every mathematical theorem, lemma, and corollary in the compiled source of Roudy El Haddad, *Repeated Sums and Binomial Coefficients* (`arXiv:2102.12391v2`, `Repeated_Sums_2.tex`), holds unconditionally as stated and is formalized with its full statement strength. The notes below record minor index-domain conventions and informal proof-exposition slips encountered while translating `arXiv:2102.12391v2` into Lean 4.
 
 ### 1. Domain Conventions at Boundary Indices (`q = 0`, `p = 0`, `m ≥ 1`)
 
@@ -27,14 +29,14 @@ Every mathematical theorem, lemma, and corollary in the compiled source of Roudy
 - **Title**: *Repeated Sums and Binomial Coefficients*
 - **Author(s)**: Roudy El Haddad
 - **Copyright**: Copyright © 2021 Roudy El Haddad (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.12391 (`arXiv:2102.12391v1`); DOI: https://doi.org/10.30538/psrp-odam2021.0057; Open Journal of Discrete Applied Mathematics Vol. 4 (2021), Issue 2, pp. 30-47
+- **Source**: https://arxiv.org/abs/2102.12391 (`arXiv:2102.12391v2`); DOI: https://doi.org/10.30538/psrp-odam2021.0057; Open Journal of Discrete Applied Mathematics Vol. 4 (2021), Issue 2, pp. 30-47
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Scope
 
-This formalization covers all definitions, lemmas, theorems, corollaries, and worked examples in Sections 2–5 of `arXiv:2102.12391v1` (`Repeated_Sums_2.tex`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s.
+This formalization covers all definitions, lemmas, theorems, corollaries, and worked examples in Sections 2–5 of `arXiv:2102.12391v2` (`Repeated_Sums_2.tex`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s.
 
 All declarations live inside `namespace Papers.arxiv_2102_12391` and are built directly on canonical `Mathlib` types (`Nat.choose`, `Finset.Icc`, `harmonic`, `ℤ`, `ℚ`) together with the paper's core recursive operators (`repeatedSum`, `repeatedBiSeqSum`, `backwardDiff`, `iterBackwardDiff`, `IsRepeatedSequence`, `repeatedSeq`, `unityRepeatedSeq`).
 

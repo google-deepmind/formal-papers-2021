@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2104.10713`
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Source: `paper.tex` (`arXiv:2104.10713`, unversioned in `SOURCE_LICENSE.txt`, dated `2021-04-21`, manuscript header `Draft Version : 19`).
@@ -14,7 +16,7 @@ Source: `paper.tex` (`arXiv:2104.10713`, unversioned in `SOURCE_LICENSE.txt`, da
 - **Title**: *Novel Theorems and Algorithms Relating to the Collatz Conjecture*
 - **Author(s)**: Michael R. Schwob, Peter Shiue, Rama Venkat
 - **Copyright**: Copyright © 2021 Michael R. Schwob, Peter Shiue, Rama Venkat (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.10713 (`arXiv:2104.10713`); arXiv math.NT (2021). The staged source bundle (`paper.tex`, manuscript header `Draft Version : 19`, `SOURCE_LICENSE.txt` dated `2021-04-21`) records unversioned `arXiv ID: 2104.10713` without a separate `vN` tag or `arxiv_metadata.json`.
+- **Source**: https://arxiv.org/abs/2104.10713 (`arXiv:2104.10713v3`); arXiv math.NT (2021). The staged source bundle (`paper.tex`, manuscript header `Draft Version : 19`, `SOURCE_LICENSE.txt` dated `2021-04-21`) records unversioned `arXiv ID: 2104.10713` without a separate `vN` tag or `arxiv_metadata.json`.
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

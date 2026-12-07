@@ -24,7 +24,7 @@ import Papers.arxiv_2108_05703.ProjectiveDynamics
 
 This module formalizes Section 4 of Mukund Madhav Mishra and Rachna Aggarwal,
 *"Group of isometries of the Hilbert ball equipped with the Carathéodory metric"*,
-`arXiv:2108.05703v1`:
+`arXiv:2108.05703v2`:
 
 1. **Unitary conjugacy to the inverse in the Pontryagin isometry group $G$**: exact block-entry and
    phase characterization of when $T = e^{i\theta}\begin{bmatrix} UA & U\xi \\ \langle \cdot, \xi
@@ -44,7 +44,7 @@ This module formalizes Section 4 of Mukund Madhav Mishra and Rachna Aggarwal,
    \infty$, and $|\mathcal{N}| = |\mathcal{N}_U| = \mathfrak{c}$ on both $H$ and $H \oplus
    \mathbb{C}$.
 
-Note on inner-product convention: `arXiv:2108.05703v1` takes $\langle x, y \rangle$ linear in $x$
+Note on inner-product convention: `arXiv:2108.05703v2` takes $\langle x, y \rangle$ linear in $x$
 and conjugate-linear in $y$, whereas Mathlib's `inner ℂ u v` is conjugate-linear in `u` and linear
 in `v`; accordingly $\langle x, y \rangle_{\mathrm{paper}} = \text{`inner ℂ y x`}$.
 
@@ -88,7 +88,7 @@ in `v`; accordingly $\langle x, y \rangle_{\mathrm{paper}} = \text{`inner ℂ y 
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2108.05703v1`, Section 4, lines 343–421):
+From `main.tex` (`arXiv:2108.05703v2`, Section 4, lines 343–421):
 * Proposition 4.1 & example (lines 346–380): `exists_kreinUnitaryLift_conj_eq_inv_iff`,
   `exists_unitary_krein_conj_eq_inv_iff`, `isUnitarilyEquiv_kreinOp_inv_of_exists_unitary`,
   `kreinUnitaryLift_neg_one_conj_kreinBoost`, `isUnitarilyEquiv_kreinOp_kreinBoost_inv`,
@@ -113,7 +113,7 @@ From `main.tex` (`arXiv:2108.05703v1`, Section 4, lines 343–421):
 
 ## Formalization Notes
 
-In `arXiv:2108.05703v1`, Proposition 4.1 (lines 346–376), the proof restricts the conjugating
+In `arXiv:2108.05703v2`, Proposition 4.1 (lines 346–376), the proof restricts the conjugating
 unitary operator on $H \oplus \mathbb{C}$ to a block-diagonal lift $\mathrm{diag}(V, 1)$ (which up
 to a central scalar phase $e^{i\alpha} I$ accounts for all unitary elements inside the Pontryagin
 isometry group $G$; see `exists_kreinUnitaryLift_conj_eq_inv_iff` and

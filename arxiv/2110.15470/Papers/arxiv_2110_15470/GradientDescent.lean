@@ -54,16 +54,15 @@ per-step contraction factor `1 - ν / L` to `(L - ν) / (L + ν)`.
 
 ## Source correspondence
 
-Read against `main.tex` (`arXiv:2110.15470`, Section 4,
-``, ``, ``, ``, ``–``,
-``, lines 359–393).
+Read against `main.tex` (`arXiv:2110.15470`, Section 4, Lemma 4.1, Proposition 4.1,
+Eq. (24)–(30), `main.tex:359–393`).
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open PaperLib.Optimization.FirstOrder Set
 open scoped InnerProductSpace
@@ -78,7 +77,7 @@ variable {d : ℕ}
 
 /-- The global solution set `𝒳* = {x ∈ ℝ^d | IsMinOn f Set.univ x}` of the unconstrained
 minimization problem `min_{x ∈ ℝ^d} f(x)`. -/
-def optimalSet (f : EuclideanSpace ℝ (Fin d) → ℝ) : Set (EuclideanSpace ℝ (Fin d)) :=
+@[expose] def optimalSet (f : EuclideanSpace ℝ (Fin d) → ℝ) : Set (EuclideanSpace ℝ (Fin d)) :=
   {x | IsMinOn f Set.univ x}
 
 /-- Definitional unfolding of `optimalSet`. -/
@@ -94,7 +93,7 @@ theorem mem_optimalSet_iff {f : EuclideanSpace ℝ (Fin d) → ℝ}
 
 /-- The optimal function value `f̄ = sInf (Set.range f)` on `ℝ^d`. Analytical bounds guard `sInf`
 with `(optimalSet f).Nonempty` so that `Set.range f` attains its global minimum. -/
-noncomputable def optimalValue (f : EuclideanSpace ℝ (Fin d) → ℝ) : ℝ :=
+@[expose] noncomputable def optimalValue (f : EuclideanSpace ℝ (Fin d) → ℝ) : ℝ :=
   sInf (Set.range f)
 
 /-- Definitional unfolding of `optimalValue`. -/
@@ -122,7 +121,7 @@ theorem optimalValue_le_of_nonempty {f : EuclideanSpace ℝ (Fin d) → ℝ}
 
 /-- The Polyak–Łojasiewicz (PL) inequality with modulus `ν : ℝ` on `ℝ^d`:
 `ν * (f x - optimalValue f) ≤ (1 / 2) * ‖gradient f x‖ ^ 2` for every `x ∈ ℝ^d`. -/
-def IsPolyakLojasiewicz (ν : ℝ) (f : EuclideanSpace ℝ (Fin d) → ℝ) : Prop :=
+@[expose] def IsPolyakLojasiewicz (ν : ℝ) (f : EuclideanSpace ℝ (Fin d) → ℝ) : Prop :=
   ∀ x : EuclideanSpace ℝ (Fin d),
     ν * (f x - optimalValue f) ≤ (1 / 2) * ‖gradient f x‖ ^ 2
 
@@ -415,7 +414,7 @@ section CoupledQuadraticBenchmark
 /-- Non-diagonal coupled quadratic benchmark on `ℝ^2` with Hessian `[[2, 1], [1, 2]]` (eigenvalues
 `μ = 1` and `L = 3`) and unique global minimizer `x* = (1, -1)` attaining minimum `-1`:
 `coupledQuadraticBench(x₀, x₁) = x₀² + x₀ x₁ + x₁² - x₀ + x₁`. -/
-noncomputable def coupledQuadraticBench (x : EuclideanSpace ℝ (Fin 2)) : ℝ :=
+@[expose] noncomputable def coupledQuadraticBench (x : EuclideanSpace ℝ (Fin 2)) : ℝ :=
   (x 0) ^ 2 + x 0 * x 1 + (x 1) ^ 2 - x 0 + x 1
 
 /-- Definitional unfolding of `coupledQuadraticBench`. -/

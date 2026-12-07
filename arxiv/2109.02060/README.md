@@ -1,5 +1,7 @@
 # Periodic Solutions from Lie Symmetries for the Generalized Chen–Lee–Liu Equation
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Andronikos Paliathanasis, *Periodic solutions from Lie symmetries for the generalized Chen-Lee-Liu equation*, `arXiv:2109.02060v1` (`Eur. Phys. J. Plus 136, 934 (2021)`).
 
 ## Formalization Notes

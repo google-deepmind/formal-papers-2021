@@ -1,5 +1,7 @@
 # Formalization of *Optimal Binary Classification Beyond Accuracy* (`arXiv:2107.01777`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization of the mathematical definitions, theorems, lemmas, corollaries, and
 analytical examples in Shashank Singh and Justin Khim, *Optimal Binary Classification Beyond
 Accuracy* (`arXiv:2107.01777`).
@@ -22,7 +24,7 @@ Accuracy* (`arXiv:2107.01777`).
   hypotheses.
 - Formalized against the NeurIPS 2022 camera-ready LaTeX source staged in
   `arXiv:2107.01777` (`arXiv:2107.01777`, updated 2022-09-26; initial arXiv
-  preprint `arXiv:2107.01777v1`, 2021-07-04).
+  preprint `arXiv:2107.01777v3`, 2021-07-04).
 - All declarations live inside `namespace Papers.arxiv_2107_01777` and are re-exported from the
   umbrella module `Papers/arxiv_2107_01777.lean`.
 - Seven mathematical discrepancies in the compiled LaTeX source (`main.tex` and `appendix.tex`)
@@ -85,7 +87,7 @@ Accuracy* (`arXiv:2107.01777`).
 This document records verified mathematical discrepancies found in the compiled LaTeX source of
 Shashank Singh and Justin Khim, *Optimal Binary Classification Beyond Accuracy*
 (`arXiv:2107.01777`, NeurIPS 2022 camera-ready revision updated 2022-09-26; initial preprint
-`arXiv:2107.01777v1`, 2021-07-04; staged from `main.tex` and
+`arXiv:2107.01777v3`, 2021-07-04; staged from `main.tex` and
 `appendix.tex`). Each entry cites the exact compiled location, summarizes the counterexample proved
 in Lean 4 under the paper's standing assumptions, and points to the sharp repaired theorem
 formalized in `Papers/arxiv_2107_01777/`.

@@ -69,7 +69,7 @@ In `elbueno3107.tex` (`arXiv:2111.08076v2`):
 None.
 -/
 
-@[expose] public section
+public section
 
 open Finset Function
 open scoped Pointwise
@@ -310,7 +310,7 @@ def maxBhCardIcc (h n : ℕ) : ℕ :=
 
 theorem maxBhCardIcc_def (h n : ℕ) :
     maxBhCardIcc h n = ((Finset.Icc 1 (n : ℤ)).powerset.filter fun S : Finset ℤ ↦
-      Set.IsAddSidonOfOrder (S : Set ℤ) h 1).sup Finset.card := rfl
+      Set.IsAddSidonOfOrder (S : Set ℤ) h 1).sup Finset.card := by rfl
 
 /-- Every additive $B_h$-subset of `Finset.Icc 1 (n : ℤ)` has size at most `maxBhCardIcc h n`. -/
 theorem card_le_maxBhCardIcc {h n : ℕ} {S : Finset ℤ} (hSn : S ⊆ Finset.Icc 1 (n : ℤ))
@@ -400,7 +400,7 @@ def intBox {d : ℕ} (n : Fin d → ℕ) : Finset (Fin d → ℤ) :=
   Fintype.piFinset fun j ↦ Finset.Icc 1 (n j : ℤ)
 
 theorem intBox_def {d : ℕ} (n : Fin d → ℕ) :
-    intBox n = Fintype.piFinset fun j ↦ Finset.Icc 1 (n j : ℤ) := rfl
+    intBox n = Fintype.piFinset fun j ↦ Finset.Icc 1 (n j : ℤ) := by rfl
 
 @[simp, grind =]
 theorem mem_intBox {d : ℕ} {n : Fin d → ℕ} {x : Fin d → ℤ} :
@@ -432,7 +432,7 @@ def maxBhCardBox {d : ℕ} (h : ℕ) (n : Fin d → ℕ) : ℕ :=
 
 theorem maxBhCardBox_def {d : ℕ} (h : ℕ) (n : Fin d → ℕ) :
     maxBhCardBox h n = ((intBox n).powerset.filter fun S : Finset (Fin d → ℤ) ↦
-      Set.IsAddSidonOfOrder (S : Set (Fin d → ℤ)) h 1).sup Finset.card := rfl
+      Set.IsAddSidonOfOrder (S : Set (Fin d → ℤ)) h 1).sup Finset.card := by rfl
 
 /-- Every additive $B_h$-subset of `intBox n` has cardinality at most `maxBhCardBox h n`. -/
 theorem card_le_maxBhCardBox {d h : ℕ} {n : Fin d → ℕ} {S : Finset (Fin d → ℤ)}
@@ -548,7 +548,7 @@ def HasSidonPartition (k : ℕ) (X : Set G) : Prop :=
 
 theorem hasSidonPartition_def (k : ℕ) (X : Set G) :
     HasSidonPartition k X = (∃ P : Fin k → Set G,
-      Pairwise (Disjoint on P) ∧ (⋃ i, P i) = X ∧ ∀ i, Set.IsAddSidon (P i)) := rfl
+      Pairwise (Disjoint on P) ∧ (⋃ i, P i) = X ∧ ∀ i, Set.IsAddSidon (P i)) := by rfl
 
 @[grind =]
 theorem hasSidonPartition_iff {k : ℕ} {X : Set G} :
@@ -563,7 +563,7 @@ def HasBhPartition (h k : ℕ) (X : Set G) : Prop :=
 
 theorem hasBhPartition_def (h k : ℕ) (X : Set G) :
     HasBhPartition h k X = (∃ P : Fin k → Set G,
-      Pairwise (Disjoint on P) ∧ (⋃ i, P i) = X ∧ ∀ i, Set.IsAddSidonOfOrder (P i) h 1) := rfl
+      Pairwise (Disjoint on P) ∧ (⋃ i, P i) = X ∧ ∀ i, Set.IsAddSidonOfOrder (P i) h 1) := by rfl
 
 @[grind =]
 theorem hasBhPartition_iff {h k : ℕ} {X : Set G} :
@@ -810,11 +810,11 @@ noncomputable def sidonRamseyNumber (k : ℕ) : ℕ :=
 
 theorem bhRamseyNumber_def (h k : ℕ) :
     bhRamseyNumber h k =
-      sInf {n : ℕ | 1 ≤ n ∧ ¬ HasBhPartition h k (Finset.Icc 1 (n : ℤ) : Set ℤ)} := rfl
+      sInf {n : ℕ | 1 ≤ n ∧ ¬ HasBhPartition h k (Finset.Icc 1 (n : ℤ) : Set ℤ)} := by rfl
 
 theorem sidonRamseyNumber_def (k : ℕ) :
     sidonRamseyNumber k =
-      sInf {n : ℕ | 1 ≤ n ∧ ¬ HasSidonPartition k (Finset.Icc 1 (n : ℤ) : Set ℤ)} := rfl
+      sInf {n : ℕ | 1 ≤ n ∧ ¬ HasSidonPartition k (Finset.Icc 1 (n : ℤ) : Set ℤ)} := by rfl
 
 /-- At order `h = 2`, `bhRamseyNumber 2 k` equals `sidonRamseyNumber k`. -/
 @[simp]
@@ -955,7 +955,7 @@ noncomputable def boxBhRamsey {d : ℕ} (h : ℕ) (n : Fin d → ℕ) : ℕ :=
 
 theorem boxBhRamsey_def {d : ℕ} (h : ℕ) (n : Fin d → ℕ) :
     boxBhRamsey h n =
-      sSup {k : ℕ | 0 < k ∧ ¬ HasBhPartition h k (intBox n : Set (Fin d → ℤ))} := rfl
+      sSup {k : ℕ | 0 < k ∧ ¬ HasBhPartition h k (intBox n : Set (Fin d → ℤ))} := by rfl
 
 /-- The defining set of `boxBhRamsey h n` is bounded above by `∏ j, n j`. -/
 theorem bddAbove_boxBhRamsey_set {d : ℕ} (h : ℕ) (n : Fin d → ℕ) :
@@ -1126,7 +1126,7 @@ def boxPrefixProd {d : ℕ} (n : Fin d → ℕ) (i : ℕ) : ℕ :=
   ∏ j : Fin d with j.val < i, n j
 
 theorem boxPrefixProd_def {d : ℕ} (n : Fin d → ℕ) (i : ℕ) :
-    boxPrefixProd n i = ∏ j : Fin d with j.val < i, n j := rfl
+    boxPrefixProd n i = ∏ j : Fin d with j.val < i, n j := by rfl
 
 @[simp]
 theorem boxPrefixProd_zero {d : ℕ} (n : Fin d → ℕ) : boxPrefixProd n 0 = 1 := by
@@ -1174,22 +1174,22 @@ def mixedRadixCoords {d : ℕ} (n : Fin d → ℕ) (a : ℕ) : Fin d → ℕ :=
   fun j ↦ (a / boxPrefixProd n j.val) % n j
 
 theorem mixedRadixCoords_def {d : ℕ} (n : Fin d → ℕ) (a : ℕ) :
-    mixedRadixCoords n a = fun j ↦ (a / boxPrefixProd n j.val) % n j := rfl
+    mixedRadixCoords n a = fun j ↦ (a / boxPrefixProd n j.val) % n j := by rfl
 
 @[simp]
 theorem mixedRadixCoords_apply {d : ℕ} (n : Fin d → ℕ) (a : ℕ) (j : Fin d) :
-    mixedRadixCoords n a j = (a / boxPrefixProd n j.val) % n j := rfl
+    mixedRadixCoords n a j = (a / boxPrefixProd n j.val) % n j := by rfl
 
 /-- Shifted mixed-radix map sending `{1, ..., ∏ j, n j}` to `intBox n`. -/
 def intIntervalToBox {d : ℕ} (n : Fin d → ℕ) (x : ℤ) : Fin d → ℤ :=
   fun j ↦ (mixedRadixCoords n (x - 1).toNat j : ℤ) + 1
 
 theorem intIntervalToBox_def {d : ℕ} (n : Fin d → ℕ) (x : ℤ) :
-    intIntervalToBox n x = fun j ↦ (mixedRadixCoords n (x - 1).toNat j : ℤ) + 1 := rfl
+    intIntervalToBox n x = fun j ↦ (mixedRadixCoords n (x - 1).toNat j : ℤ) + 1 := by rfl
 
 @[simp]
 theorem intIntervalToBox_apply {d : ℕ} (n : Fin d → ℕ) (x : ℤ) (j : Fin d) :
-    intIntervalToBox n x j = (mixedRadixCoords n (x - 1).toNat j : ℤ) + 1 := rfl
+    intIntervalToBox n x j = (mixedRadixCoords n (x - 1).toNat j : ℤ) + 1 := by rfl
 
 /-- Additive homomorphism evaluating a $d$-dimensional integer vector against the mixed-radix
 weights `boxPrefixProd n j.val`. -/
@@ -1200,7 +1200,7 @@ def boxLinearEval {d : ℕ} (n : Fin d → ℕ) : (Fin d → ℤ) →+ ℤ where
 
 @[simp]
 theorem boxLinearEval_apply {d : ℕ} (n : Fin d → ℕ) (z : Fin d → ℤ) :
-    boxLinearEval n z = ∑ j : Fin d, z j * (boxPrefixProd n j.val : ℤ) := rfl
+    boxLinearEval n z = ∑ j : Fin d, z j * (boxPrefixProd n j.val : ℤ) := by rfl
 
 private lemma nat_mod_mul_eq (a P m : ℕ) : a % (P * m) = a % P + ((a / P) % m) * P := by
   rcases eq_or_ne P 0 with rfl | hP

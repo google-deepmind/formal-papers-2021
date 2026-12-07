@@ -1,5 +1,7 @@
 # Quantum-Resistant Digital Signatures Schemes for Low-Power IoT (`arXiv:2106.11710`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of the mathematical constructions, algorithms, and security
 properties presented in Hannes Hattenbach, *Quantum-resistant digital signatures schemes for
 low-power IoT* (`arXiv:2106.11710v1`), proved strictly under standard Lean axioms (`propext`,

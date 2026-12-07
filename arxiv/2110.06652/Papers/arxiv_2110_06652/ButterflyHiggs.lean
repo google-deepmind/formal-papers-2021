@@ -17,17 +17,17 @@ public import Papers.arxiv_2110_06652.NonAbelianHiggsCuts
 /-!
 # Non-Abelian Higgs-Branch Counterexample on the Butterfly Quiver
 
-This module formalizes the Section 3.3 butterfly-quiver counterexample (``,
+This module formalizes the Section 3.3 butterfly-quiver counterexample (Section 3.3,
 Equations 3.14–3.15) from Pierre Descombes and Boris Pioline, *On the existence of scaling
 multi-centered black holes* (`arXiv:2110.06652v3`), refuting `CycleArrowVanishingAssumption`
-(``) and the stronger non-Abelian Higgs-branch cut dimension inequality
-`\eqref{ineqsnonabhiggs}` on non-biconnected quivers. All definitions and theorems in this module
+(Assumption 3.3) and the stronger non-Abelian Higgs-branch cut dimension inequality
+Eq. (3.14) on non-biconnected quivers. All definitions and theorems in this module
 are verified under standard Lean axioms.
 
 ## Main declarations
 
 * `Papers.arxiv_2110_06652.butterflyHiggsRep`: the $d = (2, 1, 1, 1, 1)$ complex quiver
-  representation of `ButterflyNode p` from Equation 3.14 (``).
+  representation of `ButterflyNode p` from Section 3.3 (Equation 3.14).
 * `Papers.arxiv_2110_06652.isPotentialSolution_butterflyHiggsRep`: F-term criticality of
   `butterflyHiggsRep p α u v` whenever $\sum_k \nu(w_k) u_k = 0$ and
   $\sum_k \nu(\bar{w}_k) v_k = 0$.
@@ -42,13 +42,13 @@ are verified under standard Lean axioms.
   `Papers.arxiv_2110_06652.not_cycleArrowVanishingAssumption_butterfly`,
   `Papers.arxiv_2110_06652.exists_butterfly_higgs_violating_cut_dim_bound`: for every $p \ge 2$,
   a generic potential `ν ∈ genericPotentialSet (ButterflyNode p)` admits a King self-stable F-term
-  and D-term solution with all arrows non-vanishing, refuting Assumption 3.3 (``)
-  and violating `\eqref{ineqsnonabhiggs}` ($2p > 1$, Equation 3.15).
+  and D-term solution with all arrows non-vanishing, refuting Assumption 3.3
+  and violating Eq. (3.14) ($2p > 1$, lines 1468–1471).
 
 ## Source correspondence
 
-* Section 3.3 (``, ``, ``,
-  Equations 3.14–3.15, lines 1463–1523).
+* Section 3.3 (Assumption 3.3, Eq. (3.14), Figure 9,
+  lines 1463–1523).
 
 ## Formalization notes
 
@@ -109,7 +109,7 @@ def butterflyMap51 (α : ℂ) : (Fin 1 → ℂ) →ₗ[ℂ] (Fin 2 → ℂ) wher
     butterflyMap51 α x r = if r = 0 then α * x 0 else 0 := by rfl
 
 /-- The $d = (2, 1, 1, 1, 1)$ representation of `ButterflyNode p` from Section 3.3, Equation 3.14
-(``), scaled on the four central arrows by `α : ℂ` and taking scalar values
+(Figure 9), scaled on the four central arrows by `α : ℂ` and taking scalar values
 `u k` on `hom23 k` and `v k` on `hom45 k`. Setting `α = 1` gives Equation 3.14 verbatim; setting
 `α = Real.sqrt (p - 1)` with unit-norm `u, v` lies in the same `GL(d)`-orbit and solves the
 Fayet–Iliopoulos D-term equations at `selfStabilityZeta`. -/
@@ -541,7 +541,7 @@ theorem isPotentialSolution_butterflyHiggsRep {p : ℕ} (ν : SimpleCycle (Butte
     exact sum_smul_zero_of_eq Finset.univ (fun k ↦ ν (ButterflyNode.leftCycle k)) v
       (butterflyMap14 α) hv
 
-/-! ### 3. Simplicity and King Stability (``) -/
+/-! ### 3. Simplicity and King Stability (Section 3.3) -/
 
 private theorem subrep_step_butterfly {V : Type*} [Quiver V] {d : V → ℕ}
     (φ : TauCeti.dimensionRepSpace ℂ V d)
@@ -603,7 +603,7 @@ private theorem fin1_eq_smul_single (x : Fin 1 → ℂ) :
     x = x (0 : Fin 1) • Pi.single (0 : Fin 1) (1 : ℂ) := by
   ext r; fin_cases r; simp
 
-/-- Simplicity of `butterflyHiggsRep p α u v` (``, line 1467): whenever `α ≠ 0`,
+/-- Simplicity of `butterflyHiggsRep p α u v` (Figure 9, line 1467): whenever `α ≠ 0`,
 `∃ k, u k ≠ 0`, and `∃ l, v l ≠ 0`, every nonzero vector generates the entire representation, so
 the only subrepresentations are `⊥` and `⊤`. -/
 theorem subrep_eq_bot_or_top_butterflyHiggsRep {p : ℕ} {α : ℂ} {u v : Fin p → ℂ}
@@ -1157,7 +1157,7 @@ theorem isDTermSolution_butterflyHiggsRep {p : ℕ} {α : ℂ} {u v : Fin p → 
   · exact dterm_butterfly_v4 inst α u v hv
   · exact dterm_butterfly_v5 inst α u v hv
 
-/-! ### 5. Refutation of Assumption 3.3 and Conditional Cut Bound (``, Eq. 3.15) -/
+/-! ### 5. Refutation of Assumption 3.3 and Conditional Cut Bound (Eqs. (3.14)–(3.15)) -/
 
 private theorem exists_unit_orthog_all_nonzero {p : ℕ} (hp : 2 ≤ p) {c : Fin p → ℂ}
     (hc0 : c ⟨0, by omega⟩ ≠ 0)
@@ -1267,7 +1267,7 @@ theorem exists_generic_selfStable_butterfly_all_nonzero {p : ℕ} (hp : 2 ≤ p)
       (kingPairing_selfStabilityZeta_top φ),
     forall_arrow_ne_zero_butterflyHiggsRep hα_ne hu_nz hv_nz⟩
 
-/-- **Refutation of Assumption 3.3 (``)** on the butterfly quiver: for every
+/-- **Refutation of Assumption 3.3** on the butterfly quiver: for every
 `2 ≤ p`, `CycleArrowVanishingAssumption (ButterflyNode p) (butterflyDim p)` is false. -/
 theorem not_cycleArrowVanishingAssumption_butterfly {p : ℕ} (hp : 2 ≤ p) :
     ¬ CycleArrowVanishingAssumption (ButterflyNode p) (butterflyDim p) := by
@@ -1283,10 +1283,10 @@ theorem not_cycleArrowVanishingAssumption_butterfly {p : ℕ} (hp : 2 ≤ p) :
     (ButterflyNode.rightCycle ⟨0, by omega⟩) (Finset.mem_univ _)
   exact hnz a ha0
 
-/-- Complete non-biconnected Higgs-branch counterexample (Section 3.3, Equation 3.15): for every
+/-- Complete non-biconnected Higgs-branch counterexample (Section 3.3, lines 1463–1471): for every
 `2 ≤ p`, `ButterflyNode p` is not biconnected, admits a generic potential and a King self-stable
 F-term and D-term solution at $d = (2, 1, 1, 1, 1)$ with all arrows non-vanishing, and its cut
-`butterflyCut p` violates `\eqref{ineqsnonabhiggs}` ($2p > 1$). -/
+`butterflyCut p` violates Eq. (3.14) ($2p > 1$). -/
 theorem exists_butterfly_higgs_violating_cut_dim_bound {p : ℕ} (hp : 2 ≤ p) :
     ¬ IsBiconnectedQuiver (ButterflyNode p) ∧
     IsCut (butterflyCut p) ∧

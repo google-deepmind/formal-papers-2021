@@ -1,5 +1,7 @@
 # Formalization of *A Geometric Interpretation to Fixed-Point Theory on $S_b$-Metric Spaces* (`arXiv:2108.03516v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Hülya Aytimur and Nihal Taş, *A Geometric Interpretation to Fixed-Point Theory on $S_b$-Metric Spaces*, proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound` only; zero `sorry`s, zero external axioms, and zero open-conjecture hypotheses).
 
 ## Formalization Notes

@@ -31,16 +31,16 @@ Concrete coupled unbalanced three-phase network witnesses certifying:
 
 Anchored to `arXiv:2110.11244` (`arXiv:2110.11244`, `v1`):
 
-- `Methodology.tex` (Subsection III-D, lines 71, 146–155, ``) and `Results.tex`
-  (lines 65, 69, 83): concrete verification of $L_1$ dual screening and interior-point
-  perturbed complementary slackness below `defaultInfeasibilityThreshold`.
+- `Methodology.tex` (Subsection III-D, lines 71, 146–155) and `Results.tex` (lines 65, 69, 83):
+  concrete verification of $L_1$ dual screening and interior-point perturbed complementary
+  slackness below `defaultInfeasibilityThreshold`.
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Optimization
 open scoped Topology BigOperators Matrix

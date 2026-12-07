@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Jixiang Zhang and Yinfei Xu, "Age of Information in Relay-Assisted Status Updating Systems",
-arXiv:2107.01833 (v1), https://arxiv.org/abs/2107.01833. Original paper copyright (c) 2021 Jixiang
+arXiv:2107.01833 (v2), https://arxiv.org/abs/2107.01833. Original paper copyright (c) 2021 Jixiang
 Zhang and Yinfei Xu, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -15,7 +15,7 @@ public import Papers.arxiv_2107_01833.Defs
 
 This module formalizes the two-dimensional discrete-time Age of Information (AoI) Markov chain
 $AoI_{NB}^P = \{(n_k, m_k) : n_k > m_k \ge 0\}$ of Section III-A (Tables I–II, Theorems 1–2) and
-Appendix A (Equations (33)–(48)) of `arXiv:2107.01833v1` under standard Lean axioms, for a
+Appendix A (Equations (33)–(48)) of `arXiv:2107.01833v2` under standard Lean axioms, for a
 bufferless relay-assisted status updating system in which newly arriving packets at the relay
 preempt any currently stored relay packet.
 
@@ -48,7 +48,7 @@ preempt any currently stored relay packet.
 
 ## Formalization Notes
 
-* In Theorem 2, Equation (3) (and Appendix A, Equations (47)–(48)) of `arXiv:2107.01833v1`, the
+* In Theorem 2, Equation (3) (and Appendix A, Equations (47)–(48)) of `arXiv:2107.01833v2`, the
   closed-form fraction divides by $\delta - (1 - p P_1)(1 - P_3)$, which vanishes on the resonant
   parameter locus $\delta = (1 - p P_1)(1 - P_3)$ inside $(0, 1)^4$. Defining `piNBP` directly via
   the division-free convolution sum of Appendix A, Equation (46) (`piNBPColOne`) makes positivity,

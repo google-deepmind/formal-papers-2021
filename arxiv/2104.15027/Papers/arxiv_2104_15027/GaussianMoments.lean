@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lorenzo Miretti, Emil Björnson, David
    Gesbert, "Team MMSE Precoding with Applications to Cell-free Massive MIMO", arXiv:2104.15027
-   (v1), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
+   (v2), https://arxiv.org/abs/2104.15027. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -36,7 +36,7 @@ moment consequences (`iIndepFun_of_hasStandardRayleighLaw`,
 for `N < K` (`ae_posDef_conjTranspose_mul_self_of_lt`), and exact expectations of the orthogonal
 projection `H_l (H_lᴴ H_l)⁻¹ H_lᴴ` (`matrixExpectation_projMat_eq`) and inverse-squared Gram
 projection `H_l (H_lᴴ H_l)⁻² H_lᴴ` (`matrixExpectation_gramInvSqProj_eq`) used in Appendix A-F
-(`ms.tex:651`) of `arXiv:2104.15027v1`, proved under standard Lean axioms.
+(`ms.tex:651`) of `arXiv:2104.15027v2`, proved under standard Lean axioms.
 
 ## Main declarations
 

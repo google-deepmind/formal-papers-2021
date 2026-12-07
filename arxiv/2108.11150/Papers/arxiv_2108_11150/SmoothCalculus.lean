@@ -23,7 +23,7 @@ This module develops curried multivariable $C^\infty$ regularity predicates, coo
 partial derivative operators in two, three, and four real variables bridged to
 `TauCeti.PDE.partialDeriv` on `EuclideanSpace ℝ (Fin d)`, Schwarz commutation identities, coordinate
 lifts, vertical monomial multipliers, algebraic and scaling derivative rules, and right-neighborhood
-asymptotic `IsBigO` perturbation lemmas supporting the formalization of `arXiv:2108.11150v1`
+asymptotic `IsBigO` perturbation lemmas supporting the formalization of `arXiv:2108.11150v3`
 (Anna Karczewska and Piotr Rozmej, *Boussinesq's equations for (2+1)-dimensional surface gravity
 waves in an ideal fluid model*).
 

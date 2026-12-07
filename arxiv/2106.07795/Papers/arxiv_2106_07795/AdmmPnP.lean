@@ -19,7 +19,7 @@ import TauCeti.Analysis.Convex.Strong
 
 Formalizes Section 4.2 of Abinash Nayak,
 *Interpretation of Plug-and-Play (PnP) algorithms from a different angle*
-(`arXiv:2106.07795v1`, https://arxiv.org/abs/2106.07795, dedicated to the public domain under
+(`arXiv:2106.07795v2`, https://arxiv.org/abs/2106.07795, dedicated to the public domain under
 CC0 1.0).
 
 ## Main declarations

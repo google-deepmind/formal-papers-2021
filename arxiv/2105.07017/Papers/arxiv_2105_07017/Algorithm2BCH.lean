@@ -10,8 +10,9 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2105_07017.BCHBound
 public import Papers.arxiv_2105_07017.ShortQuasiGeodesics
+public import PaperLib.RepresentationTheory.Lie.Lorentz.PrincipalLog
+import Papers.arxiv_2105_07017.BCHBound
 
 /-!
 # End-to-End Integration of Algorithm 2 with the Fifth-Order BCH Bound

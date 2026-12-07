@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tiandong Wang, Panpan Zhang, "Directed
    Hybrid Random Networks Mixing Preferential Attachment with Uniform Attachment Mechanisms",
-   arXiv:2101.04611 (v1), https://arxiv.org/abs/2101.04611. Public domain dedication under CC0
+   arXiv:2101.04611 (v2), https://arxiv.org/abs/2101.04611. Public domain dedication under CC0
    1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -54,7 +54,7 @@ axioms.
 
 * Section 3.3 (`\label{thm:degnum}`), Equations `\eqref{eq:psi_in}` and `\eqref{eq:psi_out}`, and
   Appendix C (`\label{sec:appthm3}`) in `HRN-arxiv.tex`
-  (`arXiv:2101.04611v1`).
+  (`arXiv:2101.04611v2`).
 
 ## Source discrepancies
 

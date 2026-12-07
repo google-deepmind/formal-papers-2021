@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Behzad Chitsaz, Ahmad Khonsari, Masoumeh
    Moradian, Aresh Dadlani, Mohammad Sadegh Talebi, "Scaling Power Management in Cloud Data
-   Centers: A Multi-Level Continuous-Time MDP Approach", arXiv:2108.01292 (v1),
+   Centers: A Multi-Level Continuous-Time MDP Approach", arXiv:2108.01292 (v2),
    https://arxiv.org/abs/2108.01292, DOI: https://doi.org/10.1109/TSC.2024.3354202. Original
    paper copyright (c) 2023 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -60,7 +60,7 @@ bulk-setup and staggered-setup benchmark policies under standard Lean axioms.
 Formalizes Section 4.2 action spaces (`ArXiv_TSC_submission.tex:466-474`), Section 5.4 and Lemma 3
 (`ArXiv_TSC_submission.tex:765-785`, ``, ``), and
 Section 6 fixed-threshold benchmark policies and dimensionality comparisons
-(`ArXiv_TSC_submission.tex:367, 815-866`, ``, `\eqref{31}`) of `arXiv:2108.01292v1`.
+(`ArXiv_TSC_submission.tex:367, 815-866`, ``, `\eqref{31}`) of `arXiv:2108.01292v2`.
 
 ## Formalization Notes
 

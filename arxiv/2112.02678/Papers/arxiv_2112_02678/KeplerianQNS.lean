@@ -38,25 +38,25 @@ from Section 2.1 of Burnett and Schaub (`arXiv:2112.02678v1`):
 
 ## Main declarations
 
-- `Papers.«arxiv-2112.02678».KeplerChiefOrbit.F21`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.F24`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.F25`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.P21`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.P22`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.P24`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.P25`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.Pdoe`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.PdoeInv`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.Adoe`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.LambdaDoe`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.hasDerivAt_Pdoe`.
-- `Papers.«arxiv-2112.02678».KeplerChiefOrbit.Fmat`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.FmatInv`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.GsMat`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.GsMatInv`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.GsMat_mulVec_phase`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.Pxs`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.LambdaXs`.
+- `Papers.arxiv_2112_02678.KeplerChiefOrbit.F21`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.F24`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.F25`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.P21`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.P22`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.P24`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.P25`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.Pdoe`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.PdoeInv`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.Adoe`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.LambdaDoe`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.hasDerivAt_Pdoe`.
+- `Papers.arxiv_2112_02678.KeplerChiefOrbit.Fmat`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.FmatInv`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.GsMat`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.GsMatInv`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.GsMat_mulVec_phase`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.Pxs`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.LambdaXs`.
 
 ## Source correspondence
 
@@ -78,17 +78,17 @@ section QNSLF
 
 variable (o : KeplerChiefOrbit)
 
-/-- Auxiliary integral function `𝔽₂₁(θ)` in Eq. `\label{Pfinal2}`. -/
+/-- Auxiliary integral function `𝔽₂₁(θ)` in Eq. (20b). -/
 noncomputable def F21 (θ : ℝ) : ℝ :=
   (6 / o.eta ^ 3) * (Real.arctan ((o.q2 + (1 - o.q1) * Real.tan (θ / 2)) / o.eta) - θ / 2) +
     3 * (o.q2 + (o.q1 ^ 2 + o.q2 ^ 2) * Real.sin θ) /
       (o.q1 * (o.q1 ^ 2 + o.q2 ^ 2 - 1) * o.kappa θ)
 
-/-- Auxiliary integral function `𝔽₂₄(θ)` in Eq. `\label{Pfinal2}`. -/
+/-- Auxiliary integral function `𝔽₂₄(θ)` in Eq. (20e). -/
 noncomputable def F24 (θ : ℝ) : ℝ :=
   4 * (o.q2 + Real.sin θ) / (o.kappa θ) ^ 2 + 4 * Real.sin θ / o.kappa θ
 
-/-- Auxiliary integral function `𝔽₂₅(θ)` in Eq. `\label{Pfinal2}`. -/
+/-- Auxiliary integral function `𝔽₂₅(θ)` in Eq. (20g). -/
 noncomputable def F25 (θ : ℝ) : ℝ :=
   4 * (1 - o.q1 ^ 2 + o.q2 * Real.sin θ) / (o.q1 * (o.kappa θ) ^ 2) +
     4 * o.q2 * Real.sin θ / (o.q1 * o.kappa θ)
@@ -165,7 +165,7 @@ theorem P22_sub_q2_P24_add_q1_P25 (he_nonneg : 0 ≤ o.e) (he_lt : o.e < 1) (hq1
             (-4 * (o.q1 ^ 2 + o.q2 ^ 2 - 1) / o.kappa θ ^ 2)) := by rw [h0, hid θ hk_ne]
     _ = 1 := by field_simp [hk_ne, hk0_ne, h1e_ne]; ring
 
-/-- QNS orbital-element Lyapunov–Floquet matrix `[P_{δoe}(θ)]` (Eq. `\label{PofTheta_QNS1}`). -/
+/-- QNS orbital-element Lyapunov–Floquet matrix `[P_{δoe}(θ)]` (Eq. (19)). -/
 noncomputable def Pdoe (θ : ℝ) : Matrix (Fin 6) (Fin 6) ℝ := Matrix.of fun i j ↦
   if i.1 = 1 ∧ j.1 = 0 then o.P21 θ else if i.1 = 1 ∧ j.1 = 1 then o.P22 θ
   else if i.1 = 1 ∧ j.1 = 3 then o.P24 θ else if i.1 = 1 ∧ j.1 = 4 then o.P25 θ
@@ -240,7 +240,7 @@ theorem isUnit_Pdoe (he_nonneg : 0 ≤ o.e) (he_lt : o.e < 1) (θ : ℝ) : IsUni
 theorem Pdoe_inv_eq (he_nonneg : 0 ≤ o.e) (he_lt : o.e < 1) (θ : ℝ) :
     (o.Pdoe θ)⁻¹ = o.PdoeInv θ := Matrix.inv_eq_right_inv (o.Pdoe_mul_PdoeInv he_nonneg he_lt θ)
 
-/-- Exact derivative of `𝔽₂₄(θ)` in Eq. `\label{Pfinal2}`. -/
+/-- Exact derivative of `𝔽₂₄(θ)` in Eq. (20e). -/
 theorem hasDerivAt_F24 (he_nonneg : 0 ≤ o.e) (he_lt : o.e < 1) (θ : ℝ) :
     HasDerivAt o.F24
       (8 * (1 - o.e ^ 2) * Real.cos θ / (o.kappa θ) ^ 3 + 12 * o.q1 / (o.kappa θ) ^ 2) θ := by
@@ -256,7 +256,7 @@ theorem hasDerivAt_F24 (he_nonneg : 0 ≤ o.e) (he_lt : o.e < 1) (θ : ℝ) :
   have hs3 : Real.sin θ ^ 3 = Real.sin θ * (1 - Real.cos θ ^ 2) := by rw [pow_succ, hs2]; ring
   rw [← o.q1_sq_add_q2_sq]; field_simp [hk_ne]; rw [kappa_def]; ring_nf; rw [hs3, hs2]; ring
 
-/-- Exact derivative of `𝔽₂₅(θ)` in Eq. `\label{Pfinal2}`. -/
+/-- Exact derivative of `𝔽₂₅(θ)` in Eq. (20g). -/
 theorem hasDerivAt_F25 (he_nonneg : 0 ≤ o.e) (he_lt : o.e < 1) (hq1 : o.q1 ≠ 0) (θ : ℝ) :
     HasDerivAt o.F25
       (8 * (1 - o.e ^ 2) * Real.sin θ / (o.kappa θ) ^ 3 + 12 * o.q2 / (o.kappa θ) ^ 2) θ := by
@@ -274,7 +274,7 @@ theorem hasDerivAt_F25 (he_nonneg : 0 ≤ o.e) (he_lt : o.e < 1) (hq1 : o.q1 ≠
   have hs3 : Real.sin θ ^ 3 = Real.sin θ * (1 - Real.cos θ ^ 2) := by rw [pow_succ, hs2]; ring
   rw [← o.q1_sq_add_q2_sq]; field_simp [hq1, hk_ne]; rw [kappa_def]; ring_nf; rw [hs3, hs2]; ring
 
-/-- Exact derivative of `𝔽₂₁(θ)` in Eq. `\label{Pfinal2}`. -/
+/-- Exact derivative of `𝔽₂₁(θ)` in Eq. (20b). -/
 theorem hasDerivAt_F21 (he_nonneg : 0 ≤ o.e) (he_lt : o.e < 1) (hq1 : o.q1 ≠ 0)
     {θ : ℝ} (hcos : Real.cos (θ / 2) ≠ 0) :
     HasDerivAt o.F21 (3 / (o.kappa θ) ^ 2 - 3 / o.eta ^ 3) θ := by
@@ -331,7 +331,7 @@ private lemma hasDerivAt_P2j {o : KeplerChiefOrbit} (he_nonneg : 0 ≤ o.e) (he_
   · field_simp [hk_ne, hc]; ring
 
 /-- Exact QNS Lyapunov–Floquet differential equation
-`[P_{δoe}'(θ)] = [A_{δoe}(θ)][P_{δoe}(θ)] - [P_{δoe}(θ)][Λ_{δoe}]` (Eq. `\label{LFintro3}`). -/
+`[P_{δoe}'(θ)] = [A_{δoe}(θ)][P_{δoe}(θ)] - [P_{δoe}(θ)][Λ_{δoe}]` (Eq. (4)). -/
 theorem hasDerivAt_Pdoe (ha : 0 < o.a) (he_nonneg : 0 ≤ o.e) (he_lt : o.e < 1) (hq1 : o.q1 ≠ 0)
     {θ : ℝ} (hcos : Real.cos (θ / 2) ≠ 0) :
     HasDerivAt o.Pdoe (o.Adoe θ * o.Pdoe θ - o.Pdoe θ * o.LambdaDoe) θ := by
@@ -392,7 +392,7 @@ section Transformations
 variable (o : KeplerChiefOrbit)
 
 /-- Linear map `[F(θ)]` from Cartesian LVLH coordinates to spherical relative coordinates
-(Eq. `\label{FofTheta}`). -/
+(Eq. (21)). -/
 noncomputable def Fmat (θ : ℝ) : Matrix (Fin 6) (Fin 6) ℝ := Matrix.of fun i j ↦
   if i.1 = 0 ∧ j.1 = 0 then 1 else if i.1 = 1 ∧ j.1 = 1 then 1 / o.radius θ
   else if i.1 = 2 ∧ j.1 = 2 then 1 / o.radius θ else if i.1 = 3 ∧ j.1 = 3 then 1
@@ -447,7 +447,7 @@ theorem Fmat_inv_eq (ha : 0 < o.a) (he_nonneg : 0 ≤ o.e) (he_lt : o.e < 1) (θ
     (o.Fmat θ)⁻¹ = o.FmatInv θ := Matrix.inv_eq_right_inv (o.Fmat_mul_FmatInv ha he_nonneg he_lt θ)
 
 /-- Linearized transformation `[G_s(θ)]` from QNS orbital-element differences to spherical relative
-coordinates (Eq. `\label{GsofTheta}`). -/
+coordinates (Eq. (22)). -/
 noncomputable def GsMat (θ : ℝ) : Matrix (Fin 6) (Fin 6) ℝ :=
   let r := o.radius θ; let dr := o.vr θ; let td := o.thetaDot θ
   let ct := Real.cos θ; let st := Real.sin θ; let si := Real.sin o.inc
@@ -606,12 +606,12 @@ theorem GsMat_inv_eq (hμ : 0 < o.μ) (ha : 0 < o.a) (he_nonneg : 0 ≤ o.e) (he
   Matrix.inv_eq_right_inv (o.GsMat_mul_GsMatInv hμ ha he_nonneg he_lt hinc θ)
 
 /-- Mapped spherical-coordinate LF matrix `[P_{x_s}(θ)] = [G_s(θ)] [P_{δoe}(θ)] [G_s(θ₀)]⁻¹`
-(Eq. `\label{LF_map2}`). -/
+(Eq. (18)). -/
 noncomputable def Pxs (θ : ℝ) : Matrix (Fin 6) (Fin 6) ℝ :=
   o.GsMat θ * o.Pdoe θ * (o.GsMat o.θ₀)⁻¹
 
 /-- Mapped spherical-coordinate LTI matrix `[Λ_{x_s}] = [G_s(θ₀)] [Λ_{δoe}] [G_s(θ₀)]⁻¹`
-(Eq. `\label{doeToCart4}`). -/
+(Eq. (11)). -/
 noncomputable def LambdaXs : Matrix (Fin 6) (Fin 6) ℝ :=
   o.GsMat o.θ₀ * o.LambdaDoe * (o.GsMat o.θ₀)⁻¹
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jehanzeb Chaudhry, Don Estep, Trevor
    Giannini, Zachary Stevens, Simon Tavener, "Error estimation for the time to a threshold value
-   in evolutionary partial differential equations", arXiv:2111.09834,
+   in evolutionary partial differential equations", arXiv:2111.09834v3,
    https://arxiv.org/abs/2111.09834, DOI: https://doi.org/10.1007/s10543-023-00947-1. Original
    paper copyright (c) 2023 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -46,12 +46,12 @@ differential equations"* (`PDE_NSQOI_BIT.tex`).
 
 ## Source correspondence
 
-`PDE_NSQOI_BIT.tex`: `\S 3.2`, `\S 3.3`
-(`\label{eq:error_estimate_computable}`, First/Second/Third adjoint problems, Remark 2).
+`PDE_NSQOI_BIT.tex`: Section 3.2, Section 3.3
+(Eq. (30), First/Second/Third adjoint problems, Remark 2).
 
 ## Formalization Notes
 
-**Missing time derivative in `\eqref{eq:adj_weak}`**: Remark 1 writes `-(\phi(\cdot, t),
+**Missing time derivative in Eq. (29)**: Remark 1 writes `-(\phi(\cdot, t),
 v(\cdot))` instead of `-(\phi_t(\cdot, t), v(\cdot))` and restricts tests to `H_0^1(\Omega)`
 rather than `W`; `HasWeakAdjointForm` restores `φ_t` and tests over `v : W` so
 `hasWeakAdjointForm_of_hasStrongAdjointForm` holds (compiling counterexample in `Errata.lean` and
@@ -278,7 +278,7 @@ theorem spatialInner_secantAdjointLp_sub (μ : Measure E) (Ω : Opens E)
     show ι (u_val - U_val) x = ι u_val x - ι U_val x by simpa [map_sub] using hxsub,
     secantPointwiseOp_apply_sub hxC1, hxrsub, Pi.sub_apply, hxu, hxU]
 
-/-- Repaired weak adjoint PDE (`\label{eq:adj_weak}` with `φ_t` restored). -/
+/-- Repaired weak adjoint PDE (Section 3.2, Remark 1, Eq. (29) with `φ_t` restored). -/
 def HasWeakAdjointForm (μ : Measure E) (Ω : Opens E) (ι : W →L[ℝ] Lp F 2 (μ.restrict Ω))
     (L₁ L₂ : W →L[ℝ] Lp G 2 (μ.restrict Ω)) (f : F → E → ℝ → F) (tHat : ℝ) (u U φ φ_t : ℝ → W)
     (ψ : Lp F 2 (μ.restrict Ω)) : Prop :=
@@ -596,7 +596,7 @@ variable [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 variable [NormedAddCommGroup G] [InnerProductSpace ℝ G]
 variable [SeminormedAddCommGroup W] [NormedSpace ℝ W]
 
-/-- Right-hand side of `\eqref{eq:standard_error_rep}` representing `(ψ, e(tHat))` via `φ`. -/
+/-- Right-hand side of Theorem 3.2, Eq. (22) representing `(ψ, e(tHat))` via `φ`. -/
 def adjointFunctionalRep (μ : Measure E) (Ω : Opens E) (ι : W →L[ℝ] Lp F 2 (μ.restrict Ω))
     (L₁ L₂ : W →L[ℝ] Lp G 2 (μ.restrict Ω)) (f : F → E → ℝ → F) (tHat : ℝ) (u U φ : ℝ → W)
     (U_t_lp : ℝ → Lp F 2 (μ.restrict Ω)) : ℝ :=

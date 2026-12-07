@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Christophe Renaudin, Matthieu Martin,
-   "About evaluation metrics for contextual uplift modeling", arXiv:2107.00537 (v1),
+   "About evaluation metrics for contextual uplift modeling", arXiv:2107.00537 (v3),
    https://arxiv.org/abs/2107.00537v1. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Probability.ProbabilityMassFunction.Integrals
 # Section 5.2 Counterexample: Non-RCT Observational Failure and IPS Repair
 
 This module formalizes Section 5.2 of Christophe Renaudin and Matthieu Martin,
-*About evaluation metrics for contextual uplift modeling* (`arXiv:2107.00537v1`), under standard
+*About evaluation metrics for contextual uplift modeling* (`arXiv:2107.00537v3`), under standard
 Lean axioms:
 
 - **Four-group observational model (`ResponseCategory × Bool`)**: the probability measure
@@ -56,7 +56,7 @@ Lean axioms:
 
 ## Source correspondence
 
-Source: `main.tex` (`arXiv:2107.00537v1`, lines 806–915, Tables 2–3, Remark 8).
+Source: `main.tex` (`arXiv:2107.00537v3`, lines 806–915, Tables 2–3, Remark 8).
 
 ## Formalization notes
 

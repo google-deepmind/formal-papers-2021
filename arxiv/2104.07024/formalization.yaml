@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2104.07024"
     source_category: "arxiv"
     arxiv: "2104.07024"
+    arxiv_version: "v4"
     submitted_date: "2021-04-13"
     updated_date: "2021-07-18"
     doi: "10.30538/psrp-oma2022.0117"

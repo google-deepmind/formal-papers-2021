@@ -27,7 +27,7 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 
 Formalizes the stochastic optimal control formulation, optimality/uniqueness from any Hamiltonian
 solution, full control-Hamiltonian equivalence, and benchmark Riccati control solution for
-Example 1 (`L828-886`) of `arXiv:2111.02636v1` under standard Lean axioms.
+Example 1 (`L828-886`) of `arXiv:2111.02636v2` under standard Lean axioms.
 
 ## Main declarations
 

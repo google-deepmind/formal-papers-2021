@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sajad Khodadadian, Mohamed Nafea, AmirEmad
    Ghassami, Negar Kiyavash, "Information Theoretic Measures for Fairness-aware Feature
-   Selection", arXiv:2106.00772 (v1), https://arxiv.org/abs/2106.00772. Original paper copyright
+   Selection", arXiv:2106.00772 (v2), https://arxiv.org/abs/2106.00772. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ public import Papers.arxiv_2106_00772.ShapleyValue
 This module formalizes Section 3 (`\label{sec:agg}`, Definition 5, Lemma 3 instantiations,
 Corollaries 1–3 `\label{cor:1}`, and the fairness-utility
 score $\mathcal{F}_i(\alpha)$) and Appendices E–G of Khodadadian, Nafea, Ghassami, and Kiyavash,
-*Information Theoretic Measures for Fairness-aware Feature Selection* (`arXiv:2106.00772v1`),
+*Information Theoretic Measures for Fairness-aware Feature Selection* (`arXiv:2106.00772v2`),
 under standard Lean axioms.
 
 ## Main declarations

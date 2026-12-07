@@ -35,7 +35,7 @@ Arbitrarily Many Quadratic Factors* (`arXiv:2102.09129`):
 
 ## Formalization notes
 
-* In Section 6.2 (`main.tex` lines 437–449, `arXiv:2102.09129v1`), the printed sequence
+* In Section 6.2 (`main.tex` lines 437–449, `arXiv:2102.09129v2`), the printed sequence
   $(15, 17, 557, 255, 871711)$ has $a_3 = 557 \equiv 2 \pmod 3$, $a_5 = 871711 \equiv 1 \pmod 3$,
   and $a_5 \equiv 7 \pmod 8$, so its proper divisor
   $(X^2 - 15)(X^2 - 17)(X^2 - 255)(X^2 - 871711)$ is already intersective.

@@ -22,7 +22,7 @@ import TauCeti.LinearAlgebra.Eigenspace.Matrix
 This module formalizes Section 3.2 (and the arbitrary-symmetric-permutation quasi-definite
 $LDL^\top$ property cited in Section 2.2) of Jacek Gondzio, Spyridon Pougkakiotis, and John W.
 Pearson, *"General-purpose preconditioning for regularized interior point methods"*
-(`arXiv:2107.06822v1`), under standard Lean axioms.
+(`arXiv:2107.06822v2`), under standard Lean axioms.
 
 ## Main declarations
 

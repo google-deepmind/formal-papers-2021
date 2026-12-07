@@ -22,7 +22,7 @@ import Mathlib.Data.Nat.Find
 This module formalizes, proved under standard Lean axioms, the parametric liveness proofs
 (Eventual Strong Accuracy and Strong Completeness via liveness-to-safety reductions),
 non-vacuity and parameter-sharpness witnesses, and synchronous lockstep completeness for
-`chandraTouegAlg` (`arXiv:2112.08826v1`).
+`chandraTouegAlg` (`arXiv:2112.08826v4`).
 
 ## Main declarations
 

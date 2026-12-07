@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marco Federici, Ryota Tomioka, Patrick
-   Forré, "An Information-theoretic Approach to Distribution Shifts", arXiv:2106.03783 (v1),
+   Forré, "An Information-theoretic Approach to Distribution Shifts", arXiv:2106.03783 (v2),
    https://arxiv.org/abs/2106.03783. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -13,12 +13,12 @@ module
 public import Papers.arxiv_2106_03783.CMNISTSetup
 
 /-!
-# CMNIST, d-CMNIST, and y-CMNIST Marginals, Sampling, and Table 1 (`arXiv:2106.03783v1`)
+# CMNIST, d-CMNIST, and y-CMNIST Marginals, Sampling, and Table 1 (`arXiv:2106.03783v2`)
 
 Formalization of uniform digit/label marginals, Appendix C.4 Bayes sampling identities, and all
 14 × 3 Table 1 (`tab:measures`) mutual-information and conditional mutual-information entries
 for CMNIST, d-CMNIST, and y-CMNIST from Federici, Tomioka, and Forré, *"An
-Information-theoretic Approach to Distribution Shifts"* (`arXiv:2106.03783v1`), under standard
+Information-theoretic Approach to Distribution Shifts"* (`arXiv:2106.03783v2`), under standard
 Lean axioms.
 
 ## Main declarations

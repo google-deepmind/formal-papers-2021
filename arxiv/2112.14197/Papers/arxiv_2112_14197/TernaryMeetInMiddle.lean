@@ -21,7 +21,7 @@ Formalization of the prefix/suffix reversal meet-in-the-middle characterization
 (`hasRTwins_append_iff_qtState`) and the $S_3$-orbit canonical word count reduction
 (`card_filter_hasRTwins_append_canonWords`) supporting Table 3 and
 Theorem 1.1 of Dudek–Grytczuk–Ruciński, *Long twins in random words*
-(`arXiv:2112.14197v1`).
+(`arXiv:2112.14197v3`).
 -/
 
 public section

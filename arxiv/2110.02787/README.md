@@ -1,5 +1,7 @@
 # Relative Entropy Gradient Sampler for Unnormalized Distributions (`arXiv:2110.02787v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a Lean 4 formalization of the mathematical definitions, variational formulations, relative entropy gradient flow and energy dissipation derivation (Equations 1–9), density-ratio Bregman score optimality theory (Theorem 1), discrete particle evolution updates (Algorithm 1), Gaussian mixture benchmark distributions, and joint intended-domain non-vacuity theorems from `arXiv:2110.02787v1` (see `## Formalization Notes` below for abstract carrier generalization and explicit regularity hypotheses).
 
 ## Formalization Notes

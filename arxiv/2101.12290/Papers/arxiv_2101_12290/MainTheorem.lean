@@ -43,23 +43,23 @@ proved in `PaperLib` under standard Lean axioms.
   `Papers.arxiv_2101_12290.topological_representation_reorientationClass_rank_three`,
   `Papers.arxiv_2101_12290.topological_representation_rank_three`,
   `Papers.arxiv_2101_12290.topological_representation_simplification_rank_three`:
-  Section 1 Theorem 1 (`\label{trt}`) for simple rank-`3` chirotopes, reorientation classes, and
+  Section 1 Theorem 1 for simple rank-`3` chirotopes, reorientation classes, and
   orientable matroids (plus the unconditional representation of `M.simplification` for arbitrary
   rank-`3` orientable matroids).
 - `Papers.arxiv_2101_12290.not_exists_pseudolineArrangement_rep_parallelPair`:
-  witness showing that Theorem 1 (`\label{trt}`) requires simplicity when demanding a bijection
+  witness showing that Theorem 1 requires simplicity when demanding a bijection
   between ground elements and pseudolines.
 - `Papers.arxiv_2101_12290.isIndepHyperplane_insert_of_contractElem`,
   `Papers.arxiv_2101_12290.isIndepHyperplane_contractElem_sdiff`,
   `Papers.arxiv_2101_12290.indepHyperplaneContractEquiv`,
   `Papers.arxiv_2101_12290.mul_ncard_indepHyperplane_eq_sum_contract`:
-  Section 3 (`\label{sec:proof}`) contraction-extension bijection and double-counting identity.
+  Section 3 contraction-extension bijection and double-counting identity.
 - `Papers.arxiv_2101_12290.indepHyperplaneBound`,
   `Papers.arxiv_2101_12290.oriented_paving_indep_hyperplane_nat_bound`,
   `Papers.arxiv_2101_12290.oriented_paving_indep_hyperplane_bound`,
   `Papers.arxiv_2101_12290.oriented_paving_kelly_moser_nat_bound`,
   `Papers.arxiv_2101_12290.exists_indepHyperplane_of_oriented_paving`:
-  Theorem 2 (`\label{thm}`, `12 / (13 * (r - 1)) * choose n (r - 2)` for `n ≥ 5 + r`), its
+  Theorem 2 (`12 / (13 * (r - 1)) * choose n (r - 2)` for `n ≥ 5 + r`), its
   Kelly–Moser `n ≥ 4 + r` counterpart (`6 / (7 * (r - 1)) * choose n (r - 2)`), and general
   existence for all orientable paving matroids of rank at least `3`.
 
@@ -67,22 +67,22 @@ proved in `PaperLib` under standard Lean axioms.
 
 In `Independent_hyperplanes_in_oriented_paving_matroids.tex`:
 
-- Section 1 Theorem 1 (`\label{trt}`): `ReorientationEquivalent`,
+- Section 1 Theorem 1: `ReorientationEquivalent`,
   `topological_representation_chirotope_rank_three`,
   `topological_representation_reorientationClass_rank_three`,
   `topological_representation_rank_three`,
   `topological_representation_simplification_rank_three`, and
   `not_exists_pseudolineArrangement_rep_parallelPair`.
-- Section 1 Theorem 2 (`\label{thm}`): `indepHyperplaneBound`,
+- Section 1 Theorem 2: `indepHyperplaneBound`,
   `oriented_paving_indep_hyperplane_nat_bound`, `oriented_paving_indep_hyperplane_bound`.
-- Section 3 (`\label{sec:proof}`): `isIndepHyperplane_insert_of_contractElem`,
+- Section 3: `isIndepHyperplane_insert_of_contractElem`,
   `isIndepHyperplane_contractElem_sdiff`, `indepHyperplaneContractEquiv`,
   `mul_ncard_indepHyperplane_eq_sum_contract`, `oriented_paving_kelly_moser_nat_bound`, and
   `exists_indepHyperplane_of_oriented_paving`.
 
 ## Formalization notes
 
-In Section 1 Theorem 1 (`\label{trt}`) and the immediately following paragraph
+In Section 1 Theorem 1 and the immediately following paragraph
 (`arXiv:2101.12290v1`, lines 170–176), the paper states that any reorientation class of a rank-`3`
 oriented matroid has a representation as a pseudoline arrangement in which the pseudolines
 correspond to the elements of the oriented matroid and intersection points correspond to
@@ -92,7 +92,7 @@ element-to-pseudoline bijection fails; `not_exists_pseudolineArrangement_rep_par
 the `4`-element rank-`3` chirotope `LineArrangement.parallelPairRankThreeChirotope` with parallel
 pair `{0, 3}` for which no such bijective pseudoline arrangement exists. Adding `M.Simple` (or
 passing to `M.simplification`, as in `topological_representation_simplification_rank_three`)
-resolves the statement; in Theorem 2 (`\label{thm}`), `M.IsPaving` and `3 ≤ M.rank` imply
+resolves the statement; in Theorem 2, `M.IsPaving` and `3 ≤ M.rank` imply
 `M.Simple` automatically. Moreover, our formalization of Theorem 1 via
 `LineArrangement.folkman_lawrence_rank_three_representation` establishes the incidence-preserving
 and independent-hyperplane-to-simple-point correspondence stated in lines 170–175 and used in
@@ -173,7 +173,7 @@ theorem ReorientationEquivalent.toMatroid_eq {E : Type*} [Fintype E] [DecidableE
   obtain ⟨S, rfl⟩ := h
   exact (OrientedMatroid.Chirotope.reorient_toMatroid χ₁ S).symm
 
-/-- **Theorem 1 (`\label{trt}`, chirotope form)**: Every simple rank-`3` oriented matroid
+/-- **Theorem 1 (chirotope form)**: Every simple rank-`3` oriented matroid
 `χ : OrientedMatroid.Chirotope E 3` admits a representation by a pseudoline arrangement `𝒜` in
 $\mathbb{P}_{\mathbb{R}}(\mathbb{R}^3)$ with incidence-preserving bijections between elements
 and pseudolines and between hyperplanes and intersection vertices, matching independent
@@ -205,7 +205,7 @@ theorem topological_representation_chirotope_rank_three
     simp [isIndepHyperplane_iff]
   rw [hind_eq, hcnt, ← ncard_isSimplePoint_eq_pointCountOfMultiplicity]
 
-/-- **Theorem 1 (`\label{trt}`, reorientation-class form)**: One pseudoline arrangement `𝒜`
+/-- **Theorem 1 (reorientation-class form)**: One pseudoline arrangement `𝒜`
 simultaneously gives the incidence and simple-point representation for every chirotope `χ'` in the
 reorientation class of a simple rank-`3` chirotope `χ` (matching lines 170–175 and 245–247 of the
 paper rather than full oriented covector-lattice / cell-complex equivalence). -/
@@ -226,7 +226,7 @@ theorem topological_representation_reorientationClass_rank_three
     topological_representation_chirotope_rank_three χ hsimple
   exact ⟨𝒜, hA, eL, eV, hinc, hcnt, fun χ' hre ↦ hre.toMatroid_eq.symm⟩
 
-/-- **Theorem 1 (`\label{trt}`, orientable-matroid form)**: Every simple orientable matroid `M`
+/-- **Theorem 1 (orientable-matroid form)**: Every simple orientable matroid `M`
 of rank `3` admits a pseudoline arrangement representation preserving element/hyperplane
 incidences and matching independent hyperplanes to simple points. -/
 theorem topological_representation_rank_three {α : Type*} {M : Matroid α}
@@ -556,7 +556,7 @@ private lemma oriented_paving_general_nat_bound {α : Type*} (c b m : ℕ)
     rw [hlhs, hrhs] at hsum_le
     exact Nat.le_of_mul_le_mul_left hsum_le (by omega)
 
-/-- **Theorem 2 (`\label{thm}`, cleared-denominator `ℕ` form)**: Any orientable paving matroid `M`
+/-- **Theorem 2 (cleared-denominator `ℕ` form)**: Any orientable paving matroid `M`
 of rank `r ≥ 3` on `n ≥ 5 + r` elements satisfies
 `12 * Nat.choose n (r - 2) ≤ 13 * (r - 1) * #{H | IsIndepHyperplane M H}`. -/
 theorem oriented_paving_indep_hyperplane_nat_bound {α : Type*} {M : Matroid α}
@@ -579,7 +579,7 @@ theorem oriented_paving_indep_hyperplane_nat_bound {α : Type*} {M : Matroid α}
     (by omega) hn
   simpa using hgen
 
-/-- **Theorem 2 (`\label{thm}`, exact `ℝ` form)**: Any orientable paving matroid `M` of rank
+/-- **Theorem 2 (exact `ℝ` form)**: Any orientable paving matroid `M` of rank
 `r ≥ 3` on `n ≥ 5 + r` elements has at least `indepHyperplaneBound n r = 12 / (13 * (r - 1)) *
 Nat.choose n (r - 2)` independent hyperplanes. -/
 theorem oriented_paving_indep_hyperplane_bound {α : Type*} {M : Matroid α}

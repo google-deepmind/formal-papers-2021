@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sergio Albeverio, Alexander K. Motovilov,
-   "Optimal bounds on the speed of subspace evolution", arXiv:2111.05677v1,
+   "Optimal bounds on the speed of subspace evolution", arXiv:2111.05677v2,
    https://arxiv.org/abs/2111.05677, DOI: https://doi.org/10.1088/1751-8121/ac6bcf.
    Copyright © 2021 Sergio Albeverio, Alexander K. Motovilov (retained under CC BY 4.0,
    https://creativecommons.org/licenses/by/4.0/). Provided as-is without warranties
@@ -18,11 +18,11 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
 /-!
-# Energy Dispersion Speed Limits and Spectral-Width Bounds (`arXiv:2111.05677v1`)
+# Energy Dispersion Speed Limits and Spectral-Width Bounds (`arXiv:2111.05677v2`)
 
 This module formalizes the energy-dispersion and spectral-width subspace speed limits of Sergio
 Albeverio and Alexander K. Motovilov, *Optimal bounds on the speed of subspace evolution*
-(`arXiv:2111.05677v1`), establishing:
+(`arXiv:2111.05677v2`), establishing:
 
 1. **Bundled Schrödinger projection evolution equation (`\label{Lmain}`)**, **Remark 3.7**
    (unconditional strict domination `‖P_s - P_t‖ < V_{A, P₀} |t - s|` for `s ≠ t` and
@@ -78,7 +78,7 @@ All declarations live in `namespace Papers.arxiv_2111_05677`.
 
 ## Source correspondence
 
-Cites `main.tex` (`arXiv:2111.05677v1`):
+Cites `main.tex` (`arXiv:2111.05677v2`):
 * `\label{Lmain}`, `\label{Pder}`, `\label{UPSh}` (Theorem 2.1, eqs. (2.20)–(2.21), lines 646–669):
   `schrodinger_projectionPath_evol_eq`.
 * `\label{Rem-on-naive}` (Remark 3.7, lines 1071–1075):

@@ -1,5 +1,7 @@
 # Recovering or Testing Extended-Affine Equivalence (`arXiv:2103.00078`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Anne Canteaut, Alain Couvreur, and Léo Perrin, *Recovering or Testing
 Extended-Affine Equivalence*, *IEEE Transactions on Information Theory* (2022),
 DOI [`10.1109/tit.2022.3166692`](https://doi.org/10.1109/tit.2022.3166692),
@@ -55,7 +57,7 @@ compiling Lean 4 counterexamples on genuine intended-domain objects and amended 
 - **Title**: *Recovering or Testing Extended-Affine Equivalence*
 - **Author(s)**: Anne Canteaut, Alain Couvreur, Léo Perrin
 - **Copyright**: Copyright © 2021 Anne Canteaut, Alain Couvreur, Léo Perrin (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.00078 (`arXiv:2103.00078`)
+- **Source**: https://arxiv.org/abs/2103.00078 (`arXiv:2103.00078v3`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

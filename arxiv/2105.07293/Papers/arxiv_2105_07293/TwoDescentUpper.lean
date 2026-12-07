@@ -12,7 +12,8 @@ module
 -/
 
 public import Papers.arxiv_2105_07293.TwoDescentCongruences
-public import Mathlib.Tactic.NormNum.Prime
+
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # Bitmask 2-Descent Upper Rank Certificate Engine

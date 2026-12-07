@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "Papers.arxiv_2111_05806"
-  description: "Lean 4 formalization of \"On the efficiency of a general attack against the MOBS cryptosystem\" (arXiv:2111.05806v1)."
+  description: "Lean 4 formalization of \"On the efficiency of a general attack against the MOBS cryptosystem\" (arXiv:2111.05806v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -23,10 +23,10 @@ sources:
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2021
-    url: "https://arxiv.org/abs/2111.05806v1"
+    url: "https://arxiv.org/abs/2111.05806v2"
     source_category: "arxiv"
     arxiv: "2111.05806"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     language: "en"
     note: "arXiv open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)."
 

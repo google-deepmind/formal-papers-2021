@@ -27,7 +27,7 @@ import TauCeti.Analysis.Calculus.Gradient
 Formalizes the time partition, Euler-Maruyama scheme, shared-parameter neural networks
 (`IsPaperArchNet`), Algorithm 1 (Case 1), Algorithm 2 (Case 2 via `dualPreFunc`), loss
 equivalences, and a joint non-vacuity witness from Section 3 (`\label{sec:nemrical_method}`,
-`L560-822`, `L1142-1143`, Figure `Network_Algo1`) of `arXiv:2111.02636v1`.
+`L560-822`, `L1142-1143`, Figure `Network_Algo1`) of `arXiv:2111.02636v2`.
 -/
 
 public section

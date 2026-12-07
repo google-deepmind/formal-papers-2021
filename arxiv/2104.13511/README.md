@@ -1,5 +1,7 @@
 # KL-Randomness and Effective Dimension Under Strong Reducibility (`arXiv:2104.13511`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *KL-randomness and effective dimension under strong reducibility*
 (`arXiv:2104.13511`) by Bjørn Kjos-Hanssen and David J. Webb, verified under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`) on canonical `Mathlib`, `TauCeti`, and `PaperLib`
@@ -146,7 +148,7 @@ counterexample in `Papers/arxiv_2104_13511/SourceCounterexamples.lean`.
 - **Title**: *KL-randomness and effective dimension under strong reducibility*
 - **Author(s)**: Bjørn Kjos-Hanssen, David J. Webb
 - **Copyright**: Copyright © 2021 Bjørn Kjos-Hanssen, David J. Webb (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.13511 (`arXiv:2104.13511`); Lectures Notes in Computer Science, Computability in Europe, 2021
+- **Source**: https://arxiv.org/abs/2104.13511 (`arXiv:2104.13511v2`); Lectures Notes in Computer Science, Computability in Europe, 2021
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

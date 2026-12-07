@@ -1,5 +1,7 @@
 # Formalization of *On the Bound of Energy Consumption in Cellular IoT Networks*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Bassel Al Homssi, Akram Al-Hourani, Sathyanarayanan Chandrasekharan, Karina Mabell Gomez, and Sithamparanathan Kandeepan, *On the Bound of Energy Consumption in Cellular IoT Networks* (`arXiv:2106.06008v1`, DOI `10.1109/TGCN.2019.2960061`), derived from `Energy_Bounds.tex`.
 
 ## Source & Attribution

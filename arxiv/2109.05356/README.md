@@ -1,16 +1,18 @@
-# Agent-Supervisor Coordination for Decentralized Event-Triggered Optimization (`arXiv:2109.05356v1`)
+# Agent-Supervisor Coordination for Decentralized Event-Triggered Optimization (`arXiv:2109.05356v2`)
 
-Lean 4 formalization of Priyank Srivastava, Guido Cavraro, and Jorge Cortés, *Agent-Supervisor Coordination for Decentralized Event-Triggered Optimization* (`arXiv:2109.05356v1`, IEEE Control Systems Letters, vol. 6, pp. 1970–1975, 2021).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Priyank Srivastava, Guido Cavraro, and Jorge Cortés, *Agent-Supervisor Coordination for Decentralized Event-Triggered Optimization* (`arXiv:2109.05356v2`, IEEE Control Systems Letters, vol. 6, pp. 1970–1975, 2021).
 
 ## Formalization Notes
 
-The notes below record all statement discrepancies and boundary formalization notes identified while formalizing Priyank Srivastava, Guido Cavraro, and Jorge Cortés, *Agent-Supervisor Coordination for Decentralized Event-Triggered Optimization* (`arXiv:2109.05356v1`, compiled source `main.tex`). Every discrepancy is backed by compiling Lean 4 counterexamples on genuine Euclidean carriers satisfying all explicit source hypotheses of `arXiv:2109.05356v1`.
+The notes below record all statement discrepancies and boundary formalization notes identified while formalizing Priyank Srivastava, Guido Cavraro, and Jorge Cortés, *Agent-Supervisor Coordination for Decentralized Event-Triggered Optimization* (`arXiv:2109.05356v2`, compiled source `main.tex`). Every discrepancy is backed by compiling Lean 4 counterexamples on genuine Euclidean carriers satisfying all explicit source hypotheses of `arXiv:2109.05356v2`.
 
 ---
 
 ### 1. Missing Convexity, Closedness, and Minimizer Hypotheses in `` (Section II)
 
-- **Source statement (`main.tex`, `arXiv:2109.05356v1`, Section II, lines 202–209, ``)**:
+- **Source statement (`main.tex`, `arXiv:2109.05356v2`, Section II, lines 202–209, ``)**:
   Assuming only that $\Omega \subseteq \mathbb{R}^n$ is convex and $\nabla h$ is locally Lipschitz continuous on an open set containing $\Omega$, part (ii) asserts that for all $\lambda > 0$, the continuous projected gradient dynamics $\dot{x} = \Pi_\Omega(x - \lambda \nabla h(x)) - x$ (eq (6), ``) is stable and every trajectory starting in $\Omega$ converges to a solution of $\min_{x \in \Omega} h(x)$ (eq (5), ``).
 - **Note**:
   Without closedness of $\Omega$ (needed for well-definedness of $\Pi_\Omega$), convexity of $h$ on $\Omega$, and existence of a constrained minimizer of $h$ over $\Omega$, part (ii) does not hold — even when $\Omega$ is closed (or compact) convex and $h \in C^\infty$ with locally Lipschitz gradient everywhere:
@@ -29,7 +31,7 @@ The notes below record all statement discrepancies and boundary formalization no
 
 ### 2. Omitted Step-Size Factor $\lambda$ in `` and Eq (13) `` (Section IV)
 
-- **Source statement (`main.tex`, `arXiv:2109.05356v1`, Section IV, lines 328–369, `` & eq (13) ``)**:
+- **Source statement (`main.tex`, `arXiv:2109.05356v2`, Section IV, lines 328–369, `` & eq (13) ``)**:
   The proposition states that for all $\lambda > 0$, the minimum inter-event time under eq (10) (``) is lower bounded by
   $$\tau_{\mathrm{paper}} = \frac{1}{\lambda H} \log\!\left(\frac{\sigma \lambda H}{L_g} + 1\right) > 0, \qquad H = \max_{i \in [n]} \max_{x \in \mathcal{F}_0} \nabla_{x_i}^2 f_i(x_i).$$
   In eq (13) (``), the time derivative of $|x_i - x_i^k| / |z_i|$ along $\dot{x}_i = -\lambda z_i$ (eq (9)) is written with leading term $1$ instead of $\lambda$, leading to comparison ODE $\dot{y} = 1 + \lambda H y$ instead of $\dot{y} = \lambda + \lambda H y$.
@@ -46,7 +48,7 @@ The notes below record all statement discrepancies and boundary formalization no
 
 ### 3. Degeneracy Guards in `` (Section V) & Notation Note in Figure 1 (Section VI)
 
-- **Source statements (`main.tex`, `arXiv:2109.05356v1`, Section V, lines 456–462 & 487–490, ``; Section VI, line 507, ``)**:
+- **Source statements (`main.tex`, `arXiv:2109.05356v2`, Section V, lines 456–462 & 487–490, ``; Section VI, line 507, ``)**:
   1. `` states $\lambda < \bar{\lambda} = 1 / \bar{H}$ and $\bar{\tau} = \log(\sigma / (\lambda \bar{L}_g) + 1) > 0$, where $\bar{H} = \max_i \max_{x_i \in \mathcal{X}_i} f_i''(x_i)$.
   2. The caption of Figure 1 (``) writes "The values of $\lambda$ and $\gamma$ are taken as 0.2 and 0.9, respectively".
 - **Formalization notes**:
@@ -58,18 +60,18 @@ The notes below record all statement discrepancies and boundary formalization no
 - **Title**: *Agent-Supervisor Coordination for Decentralized Event-Triggered Optimization*
 - **Author(s)**: Priyank Srivastava, Guido Cavraro, Jorge Cortes
 - **Copyright**: Copyright © 2021 Priyank Srivastava, Guido Cavraro, Jorge Cortes (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.05356 (`arXiv:2109.05356v1`); DOI: https://doi.org/10.1109/LCSYS.2021.3135510; in IEEE Control Systems Letters, vol. 6, pp. 1970-1975 (2021)
+- **Source**: https://arxiv.org/abs/2109.05356 (`arXiv:2109.05356v2`); DOI: https://doi.org/10.1109/LCSYS.2021.3135510; in IEEE Control Systems Letters, vol. 6, pp. 1970-1975 (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Formalization Scope
 
-All mathematical definitions, theorems, propositions, assumptions, remarks, and analytical power-distribution models in the compiled source `main.tex` (`arXiv:2109.05356v1`, `v1` matching the latest available arXiv revision) are formalized with zero `sorry`s entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero extra axioms or external conjectures.
+All mathematical definitions, theorems, propositions, assumptions, remarks, and analytical power-distribution models in the compiled source `main.tex` (`arXiv:2109.05356v2`, `v1` matching the latest available arXiv revision) are formalized with zero `sorry`s entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero extra axioms or external conjectures.
 
 Scope and statement repairs:
 
-- **Statement repairs (see `## Formalization Notes`)**: Two statements in `arXiv:2109.05356v1` require amended hypotheses or formulas for validity: (1) `` requires closedness of the constraint set $\Omega$, convexity of $h$ on $\Omega$, and existence of a constrained minimizer in $\Omega$ (`thm_invariant_part_ii`, `thm_invariant_part_ii_of_isCompact`), with three explicit counterexamples proving necessity; (2) `` contains an omitted factor of $\lambda$ in eq (13) (``), repaired by `sharpUnconstrainedMIET` (`prop_zeno_miet`, `prop_zeno`), with an explicit counterexample `prop_zeno_paper_formula_counterexample` at $\lambda = 10$. Boundary cases ($H = 0$, $L_g = 0$, $\bar{H} = 0$, $\bar{L}_g = 0$, $n = 0$) are likewise guarded cleanly.
+- **Statement repairs (see `## Formalization Notes`)**: Two statements in `arXiv:2109.05356v2` require amended hypotheses or formulas for validity: (1) `` requires closedness of the constraint set $\Omega$, convexity of $h$ on $\Omega$, and existence of a constrained minimizer in $\Omega$ (`thm_invariant_part_ii`, `thm_invariant_part_ii_of_isCompact`), with three explicit counterexamples proving necessity; (2) `` contains an omitted factor of $\lambda$ in eq (13) (``), repaired by `sharpUnconstrainedMIET` (`prop_zeno_miet`, `prop_zeno`), with an explicit counterexample `prop_zeno_paper_formula_counterexample` at $\lambda = 10$. Boundary cases ($H = 0$, $L_g = 0$, $\bar{H} = 0$, $\bar{L}_g = 0$, $n = 0$) are likewise guarded cleanly.
 - **Constructive existence and unconditional constrained convergence**: Beyond the statements explicitly numbered in the paper, the formalization constructs global hybrid event-triggered trajectories for both unconstrained (`exists_unconstrainedEventTriggeredTrajectory`) and constrained (`exists_constrainedEventTriggeredTrajectory`) systems, proves self-triggered implementation equivalence (`remark_self_triggered_equiv`, `remark_constrained_self_triggered_equiv`), and formalizes the Section V conservativeness remark by proving Zeno-freeness and asymptotic convergence for every $\lambda > 0$ (`constrained_unconditional_miet`, `constrained_unconditional_convergence`).
 - **Numerical simulations**: The nonlinear exact AC power flow MATPOWER numerical simulations and time-series plots in Figure 1(b)–(c) of Section VI are outside the scope of symbolic theorem proving; the formalization covers the analytical linearized substation power-balance model of eq (16) (``), its gradient chain rule, and a complete 5-generator IEEE 37-bus polynomial witness (`PowerSystemWitness.lean`) jointly inhabiting both the unconstrained and constrained theorems at the paper's Section VI parameters ($\lambda = 0.2$, $\sigma = 0.9$, $c = 2$, $\overline{x} = (0.7, 1, 0.8, 0.5, 0.3)$).
 

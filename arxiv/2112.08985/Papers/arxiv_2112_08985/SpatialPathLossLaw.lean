@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Long Kong, Steven Kisseleff, Symeon Chatzinotas, Björn Ottersten, and Melike Erol-Kantarci,
 "Effective Rate of RIS-aided Networks with Location and Phase Estimation Uncertainty",
-arXiv:2112.08985 (v1), https://arxiv.org/abs/2112.08985. Original paper copyright (c) 2021 the
+arXiv:2112.08985 (v2), https://arxiv.org/abs/2112.08985. Original paper copyright (c) 2021 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
 mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -25,7 +25,7 @@ import TauCeti.Probability.Density
 First-principles stochastic-geometry derivation of the annular distance and path-loss densities
 (Eq. (6)–(7)) and the canonical joint RIS network probability space for Kong, Kisseleff,
 Chatzinotas, Ottersten, and Erol-Kantarci, *Effective Rate of RIS-aided Networks with Location
-and Phase Estimation Uncertainty* (`arXiv:2112.08985v1`):
+and Phase Estimation Uncertainty* (`arXiv:2112.08985v2`):
 
 1. **Planar annulus volume and HPPP conditioning**: `planarAnnulus R₁ R₂` in `EuclideanSpace ℝ
    (Fin 2)` has Lebesgue area `ringCoverageArea R₁ R₂ = π (R₂² - R₁²)` for `0 ≤ R₁ ≤ R₂`;

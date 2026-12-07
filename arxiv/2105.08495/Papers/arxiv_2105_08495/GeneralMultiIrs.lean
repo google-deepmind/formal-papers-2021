@@ -18,7 +18,7 @@ public import Papers.arxiv_2105_08495.GeneralMultiIrsPlacement
 
 This module completes the formalization of Footnote 2 (`you_WCL.tex:350`) of Zhenyu Kang,
 Changsheng You, and Rui Zhang, *IRS-Aided Wireless Relaying: Optimal Deployment and Capacity
-Scaling*, `arXiv:2105.08495v1` (`you_WCL.tex`), establishing
+Scaling*, `arXiv:2105.08495v2` (`you_WCL.tex`), establishing
 asymptotic quadratic capacity scaling (`order 2`) under arbitrary unequal transmit powers
 $(P_{\mathrm{S}}, P_{\mathrm{R}})$ and intermediate relay placements $x_{\mathrm{R}} \in (0, 2L)$
 (including rate-balancing placements), strict asymptotic dominance over all single-IRS strategies,

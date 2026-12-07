@@ -1,5 +1,7 @@
 # On the Relation of the COVID-19 Reproduction Number to the Explosive Timescales (`arXiv:2101.06101v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the deductive mathematical models, Next Generation Matrix derivations, and analytical SIRD timescale theorems in Dimitrios G. Patsatzis, *"On the relation of the COVID-19 reproduction number to the explosive timescales: the case of Italy"* (`arXiv:2101.06101v1`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes

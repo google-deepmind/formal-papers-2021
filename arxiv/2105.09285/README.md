@@ -1,20 +1,22 @@
 # Proof of Cayley-Hamilton theorem using polynomials over the algebra of module endomorphisms
 
-Lean 4 formalization of `arXiv:2105.09285v1` by Alexey Muranov.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of `arXiv:2105.09285v2` by Alexey Muranov.
 
 ## Source & Attribution
 
 - **Title**: *Proof of Cayley-Hamilton theorem using polynomials over the algebra of module endomorphisms*
 - **Author(s)**: Alexey Muranov
 - **Copyright**: Copyright © 2021 Alexey Muranov (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2105.09285 (`arXiv:2105.09285v1`); DOI: https://doi.org/10.1016/j.laa.2022.03.012; *Linear Algebra and its Applications*, Elsevier, 2022, 645, pp. 165–169
+- **Source**: https://arxiv.org/abs/2105.09285 (`arXiv:2105.09285v2`); DOI: https://doi.org/10.1016/j.laa.2022.03.012; *Linear Algebra and its Applications*, Elsevier, 2022, 645, pp. 165–169
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-All definitions, intermediate identities, theorems, propositions, and examples in `arXiv:2105.09285v1` are formalized in `namespace Papers.arxiv_2105_09285` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+All definitions, intermediate identities, theorems, propositions, and examples in `arXiv:2105.09285v2` are formalized in `namespace Papers.arxiv_2105_09285` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 - **Coordinate-free exterior-power determinant and adjugate (Section 2)**: `exteriorPower_det` and `eq_det_of_exteriorPower` establish the top exterior-power characterization of `LinearMap.det`; `adjugate` constructs the coordinate-free adjugate endomorphism $\tilde{a} \in \mathrm{End}_R(M)$ via the right-wedge isomorphism `wedgeRightEquiv`, proves its defining identity `exteriorPower_adjugate` and uniqueness `eq_adjugate_of_exteriorAlgebra`, and deduces $\tilde{a} a = (\det a)\,\mathrm{id}_M$ (`adjugate_mul_self`) directly from exterior powers without matrices or $a \tilde{a} = \tilde{a} a$.
 - **Base-change isomorphisms and right-evaluation left actions (Abstract, Sections 1–4)**: `endTensorAlgEquiv` and `endPolyAlgEquiv` construct the canonical $R$-algebra isomorphisms $\mathrm{End}_R(M) \otimes_R S \cong \mathrm{End}_S(S \otimes_R M)$ and $(\mathrm{End}_R(M))[X] \cong \mathrm{End}_{R[X]}(R[X] \otimes_R M)$ (using Mathlib's canonical left scalar extension $S \otimes_R M$ for $M[X]$); `rightEvalModule`, `rightEvalAct`, and `rightEvalPolyAct` formalize the left action $\triangleleft_a$ of $\mathrm{End}_R(M)[X]$ on $\mathrm{End}_R(M)$; `mvAevalCommute` and `mvRightEvalAct` extend evaluation and the left action to $R[X_1, \dots, X_n]$ for pairwise commuting families.

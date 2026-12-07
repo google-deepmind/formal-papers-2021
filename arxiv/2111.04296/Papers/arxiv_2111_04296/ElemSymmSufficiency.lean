@@ -20,16 +20,15 @@ import Mathlib.Probability.StrongLaw
 # Saddle-Point Bounds and Sufficiency `(ii) → (i)` for Elementary Symmetric Polynomials
 
 This module establishes the deterministic logarithmic bounds on the saddle-point main term
-(``, ``), the probability vanishings of the degenerate saddle-point
-complement event, the slow-multiplier sequence lemma, and the sufficiency direction `(ii) → (i)` of
-Theorem 2.4 (``) of Yaskov (*Electron. Commun. Probab.* **28**, 2023,
-`arXiv:2111.04296`).
+(equations (9)–(10)), the probability vanishings of the degenerate saddle-point complement event,
+the slow-multiplier sequence lemma, and the sufficiency direction `(ii) → (i)` of Theorem 2.4 of
+Yaskov (*Electron. Commun. Probab.* **28**, 2023, `arXiv:2111.04296`).
 
 ## Main declarations
 
 * `Papers.arxiv_2111_04296.saddleMainTerm`, `Papers.arxiv_2111_04296.saddleQuadSum`,
   `Papers.arxiv_2111_04296.saddleMainTerm_bounds`: deterministic saddle-point inequalities
-  `\eqref{eq:21}` and `\eqref{eq:22}`.
+  (equations (9) and (10)).
 * `Papers.arxiv_2111_04296.tendsto_prob_bad_saddle`: asymptotic vanishing of the event where the
   saddle-point equation fails.
 * `Papers.arxiv_2111_04296.i_of_ii`: sufficiency direction `(ii) → (i)` of Theorem 2.4.
@@ -37,7 +36,7 @@ Theorem 2.4 (``) of Yaskov (*Electron. Commun. Probab.* **28**, 2023,
 ## Source correspondence
 
 * `main.tex`:
-  * Proof of Theorem 2.4 (``, ``, lines 309–331).
+  * Proof of Theorem 2.4 (equations (9)–(10), lines 309–331).
 
 ## Formalization Notes
 

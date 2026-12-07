@@ -14,6 +14,7 @@ public import Papers.arxiv_2111_06431.BeamOperator
 public import Papers.arxiv_2111_06431.DecayRateOptimization
 
 import Papers.arxiv_2111_06431.BeamRegularity
+import Papers.arxiv_2111_06431.BeamWeightedHardy
 import Papers.arxiv_2111_06431.ContradictionEstimates
 import Papers.arxiv_2111_06431.InterfaceEstimates
 import Papers.arxiv_2111_06431.InterfacePointBounds
@@ -21,11 +22,11 @@ import Papers.arxiv_2111_06431.RiccatiVolterra
 import Papers.arxiv_2111_06431.RightHeadBound
 
 /-!
-# High-Frequency Imaginary-Axis Resolvent Bound (`\label{PSBKV}`, `\label{DTBKV}`)
+# High-Frequency Imaginary-Axis Resolvent Bound (Sections 4 and 5)
 
 This module proves the high-frequency imaginary-axis resolvent lower bound
 `‖U‖_ℋ ≤ C lam^γ ‖(i lam I - 𝒜) U‖_ℋ` for `lam ≥ Λ₀` and `γ > 2 / τ(α)` in Section 4
-(`\label{PSBKV}`) and Section 5 (`\label{DTBKV}`) of Fathi Hassine, *Stabilization for
+and Section 5 of Fathi Hassine, *Stabilization for
 Euler-Bernoulli beam equation with a local degenerated Kelvin-Voigt damping*
 (`arXiv:2111.06431v1`, `Beam_KV.tex`).
 
@@ -36,8 +37,7 @@ Euler-Bernoulli beam equation with a local degenerated Kelvin-Voigt damping*
 
 ## Source correspondence
 
-* `Beam_KV.tex` (`arXiv:2111.06431v1`, Section 4 `\label{PSBKV}`,
-  `\eqref{PSBKV75}`–`\eqref{PSBKV87}`, and Section 5 `\label{DTBKV}`).
+* `Beam_KV.tex` (`arXiv:2111.06431v1`, Section 4, `(4.41)`–`(4.86)`, and Section 5, `(5.1)`).
 
 ## Formalization notes
 
@@ -172,7 +172,7 @@ private lemma norm_derivFun_zero_sq_le (u : BeamH2Zero) :
 
 end Helpers
 
-/-! ### Section 2: High-frequency resolvent bound (`\eqref{PSBKV75}`–`\eqref{PSBKV87}`) -/
+/-! ### Section 2: High-frequency resolvent bound (`(4.41)`–`(5.1)`) -/
 
 section HighFreqBound
 

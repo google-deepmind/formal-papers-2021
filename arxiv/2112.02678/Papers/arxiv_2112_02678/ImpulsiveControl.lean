@@ -28,25 +28,25 @@ two-burn modal and state-transition-matrix (STM) solutions, and a concrete solve
 
 ## Main declarations
 
-- `Papers.«arxiv-2112.02678».matrixToEuclideanCLM`,
-  `Papers.«arxiv-2112.02678».adjoint_matrixToEuclideanCLM`,
-  `Papers.«arxiv-2112.02678».impulsiveModalUpdate`,
-  `Papers.«arxiv-2112.02678».totalDeltaV`,
-  `Papers.«arxiv-2112.02678».admissibleImpulses`,
-  `Papers.«arxiv-2112.02678».reachableSet`,
-  `Papers.«arxiv-2112.02678».zero_mem_reachableSet`,
-  `Papers.«arxiv-2112.02678».convex_reachableSet`,
-  `Papers.«arxiv-2112.02678».isCompact_reachableSet`,
-  `Papers.«arxiv-2112.02678».reachableSet_eq_smul_one`,
-  `Papers.«arxiv-2112.02678».mem_frontier_reachableSet_of_minCost`,
-  `Papers.«arxiv-2112.02678».inner_le_max_adjoint_mul_totalDeltaV`,
-  `Papers.«arxiv-2112.02678».socp_weak_duality`,
-  `Papers.«arxiv-2112.02678».socp_algorithm_optimal`,
-  `Papers.«arxiv-2112.02678».exists_unit_normal_minDeltaV_eq`,
-  `Papers.«arxiv-2112.02678».primer_vector_complementary_slackness`,
-  `Papers.«arxiv-2112.02678».exists_impulses_card_le_dim_of_minCost`,
-  `Papers.«arxiv-2112.02678».two_burn_modal_iff_stm`,
-  `Papers.«arxiv-2112.02678».impulsiveSOCP_fin2_solved_witness`.
+- `Papers.arxiv_2112_02678.matrixToEuclideanCLM`,
+  `Papers.arxiv_2112_02678.adjoint_matrixToEuclideanCLM`,
+  `Papers.arxiv_2112_02678.impulsiveModalUpdate`,
+  `Papers.arxiv_2112_02678.totalDeltaV`,
+  `Papers.arxiv_2112_02678.admissibleImpulses`,
+  `Papers.arxiv_2112_02678.reachableSet`,
+  `Papers.arxiv_2112_02678.zero_mem_reachableSet`,
+  `Papers.arxiv_2112_02678.convex_reachableSet`,
+  `Papers.arxiv_2112_02678.isCompact_reachableSet`,
+  `Papers.arxiv_2112_02678.reachableSet_eq_smul_one`,
+  `Papers.arxiv_2112_02678.mem_frontier_reachableSet_of_minCost`,
+  `Papers.arxiv_2112_02678.inner_le_max_adjoint_mul_totalDeltaV`,
+  `Papers.arxiv_2112_02678.socp_weak_duality`,
+  `Papers.arxiv_2112_02678.socp_algorithm_optimal`,
+  `Papers.arxiv_2112_02678.exists_unit_normal_minDeltaV_eq`,
+  `Papers.arxiv_2112_02678.primer_vector_complementary_slackness`,
+  `Papers.arxiv_2112_02678.exists_impulses_card_le_dim_of_minCost`,
+  `Papers.arxiv_2112_02678.two_burn_modal_iff_stm`,
+  `Papers.arxiv_2112_02678.impulsiveSOCP_fin2_solved_witness`.
 
 ## Source correspondence
 
@@ -54,7 +54,7 @@ Read against `Burnett_JGCD_arXiv_winter2021.tex`
 (`arXiv:2112.02678v1`), Section 3.3 (Eqs. (56)–(63)).
 -/
 
-@[expose] public section
+public section
 
 open scoped InnerProductSpace Matrix Pointwise
 
@@ -76,14 +76,14 @@ noncomputable def matrixToEuclideanCLM (M : Matrix (Fin n) (Fin m) ℝ) :
 
 /-- Definitional equality for `matrixToEuclideanCLM`. -/
 theorem matrixToEuclideanCLM_def (M : Matrix (Fin n) (Fin m) ℝ) :
-    matrixToEuclideanCLM M = (Matrix.toEuclideanLin M).toContinuousLinearMap :=
+    matrixToEuclideanCLM M = (Matrix.toEuclideanLin M).toContinuousLinearMap := by
   rfl
 
 /-- Evaluation of `matrixToEuclideanCLM` matches matrix-vector multiplication. -/
 @[simp, grind =]
 theorem matrixToEuclideanCLM_apply (M : Matrix (Fin n) (Fin m) ℝ)
     (v : EuclideanSpace ℝ (Fin m)) (i : Fin n) :
-    matrixToEuclideanCLM M v i = (M *ᵥ v.ofLp) i :=
+    matrixToEuclideanCLM M v i = (M *ᵥ v.ofLp) i := by
   rfl
 
 /-- The Hilbert-space adjoint of `matrixToEuclideanCLM M` is `matrixToEuclideanCLM Mᵀ`. -/
@@ -120,7 +120,7 @@ def impulsiveModalUpdate (c₀ : EuclideanSpace ℝ (Fin n))
 theorem impulsiveModalUpdate_def (c₀ : EuclideanSpace ℝ (Fin n))
     (B : Fin k → (EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin n)))
     (Δv : Fin k → EuclideanSpace ℝ (Fin m)) :
-    impulsiveModalUpdate c₀ B Δv = c₀ + ∑ i, B i (Δv i) :=
+    impulsiveModalUpdate c₀ B Δv = c₀ + ∑ i, B i (Δv i) := by
   rfl
 
 /-- Zero impulse sequence leaves the modal constant vector unchanged. -/
@@ -136,7 +136,7 @@ noncomputable def totalDeltaV (Δv : Fin k → EuclideanSpace ℝ (Fin m)) : ℝ
 
 /-- Definitional equality for `totalDeltaV`. -/
 theorem totalDeltaV_def (Δv : Fin k → EuclideanSpace ℝ (Fin m)) :
-    totalDeltaV Δv = ∑ i, ‖Δv i‖ :=
+    totalDeltaV Δv = ∑ i, ‖Δv i‖ := by
   rfl
 
 /-- Total delta-V of the zero maneuver sequence is `0`. -/
@@ -165,7 +165,7 @@ def admissibleImpulses (k m : ℕ) (J : ℝ) : Set (Fin k → EuclideanSpace ℝ
 
 /-- Definitional equality for `admissibleImpulses`. -/
 theorem admissibleImpulses_def (k m : ℕ) (J : ℝ) :
-    admissibleImpulses k m J = {Δv | totalDeltaV Δv ≤ J} :=
+    admissibleImpulses k m J = {Δv | totalDeltaV Δv ≤ J} := by
   rfl
 
 /-- Membership characterization for `admissibleImpulses`. -/
@@ -183,7 +183,7 @@ def reachableSet (B : Fin k → (EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanS
 /-- Definitional equality for `reachableSet`. -/
 theorem reachableSet_def (B : Fin k → (EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin n)))
     (J : ℝ) :
-    reachableSet B J = {Δc | ∃ Δv ∈ admissibleImpulses k m J, ∑ i, B i (Δv i) = Δc} :=
+    reachableSet B J = {Δc | ∃ Δv ∈ admissibleImpulses k m J, ∑ i, B i (Δv i) = Δc} := by
   rfl
 
 /-- Membership characterization for `reachableSet`. -/

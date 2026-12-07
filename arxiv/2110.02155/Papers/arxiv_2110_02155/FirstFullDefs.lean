@@ -18,7 +18,7 @@ import Mathlib.Tactic.FinCases
 # First-Full Definitions and Benchmarks
 
 Pointwise first-full probabilities in the multinomial, hypergeometric, and Pólya modes together
-with concrete numerical benchmarks for Bart Jacobs, *Urns & Tubes* (`arXiv:2110.02155v1`),
+with concrete numerical benchmarks for Bart Jacobs, *Urns & Tubes* (`arXiv:2110.02155v2`),
 covering Section 2 and Section 5 (including Figure 1 and Section 5.1).
 
 ## Main declarations

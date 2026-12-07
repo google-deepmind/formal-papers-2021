@@ -54,7 +54,7 @@ $\beta(L)$ for right Leibniz algebras under standard Lean axioms.
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_06797
 
@@ -67,7 +67,7 @@ section SeriesDefs
 variable (R : Type u) (L : Type v) [CommRing R] [RightLeibnizRing L] [RightLeibnizAlgebra R L]
 
 /-- The `k`-th term of the lower central series bundled as a two-sided `Ideal R L`. -/
-def lowerCentralSeriesIdeal (k : ℕ) : Ideal R L where
+@[expose] def lowerCentralSeriesIdeal (k : ℕ) : Ideal R L where
   toSubmodule := RightLeibnizAlgebra.lowerCentralSeries R L k
   lie_mem_left' := by
     intro x y hx
@@ -81,24 +81,25 @@ def lowerCentralSeriesIdeal (k : ℕ) : Ideal R L where
       (hle (RightLeibnizAlgebra.lie_mem_bracketSubmodule Submodule.mem_top hy))
 
 /-- The derived ideal `L^2 = [L, L]` as a two-sided `Ideal R L`. -/
-def derivedIdeal : Ideal R L := lowerCentralSeriesIdeal R L 1
+@[expose] def derivedIdeal : Ideal R L := lowerCentralSeriesIdeal R L 1
 
 /-- 1-indexed lower central power `L^i := lowerCentralSeries R L (i - 1)`, matching the paper's
 convention `L^1 = L` and `L^{i+1} = [L^i, L]`. -/
-def lowerPower (i : ℕ) : Submodule R L := RightLeibnizAlgebra.lowerCentralSeries R L (i - 1)
+@[expose] def lowerPower (i : ℕ) : Submodule R L :=
+  RightLeibnizAlgebra.lowerCentralSeries R L (i - 1)
 
 /-- 0-indexed derived series `L^{(0)} = ⊤`, `L^{(k+1)} = [L^{(k)}, L^{(k)}]`. -/
-def derivedSeries : ℕ → Submodule R L
+@[expose] def derivedSeries : ℕ → Submodule R L
   | 0 => ⊤
   | k + 1 => RightLeibnizAlgebra.bracketSubmodule R L (derivedSeries k) (derivedSeries k)
 
 /-- Each term of `derivedSeries R L` bundled as a two-sided ideal of `L`. -/
-def derivedSeriesIdeal : ℕ → Ideal R L
+@[expose] def derivedSeriesIdeal : ℕ → Ideal R L
   | 0 => ⊤
   | k + 1 => (derivedSeriesIdeal k).derived
 
 /-- A right Leibniz `R`-algebra `L` is solvable if `derivedSeries R L k = ⊥` for some `k`. -/
-def IsSolvable : Prop := ∃ k : ℕ, derivedSeries R L k = ⊥
+@[expose] def IsSolvable : Prop := ∃ k : ℕ, derivedSeries R L k = ⊥
 
 end SeriesDefs
 
@@ -120,7 +121,7 @@ theorem leibnizKernel_le_derivedIdeal : leibnizKernel R L ≤ derivedIdeal R L :
   leibnizKernel_le_iff.mpr fun x ↦ lie_mem_derivedIdeal x x
 
 /-- Any subalgebra containing `L^2` is a two-sided ideal of `L`. -/
-def Ideal.ofDerivedLe (S : Subalgebra R L)
+@[expose] def Ideal.ofDerivedLe (S : Subalgebra R L)
     (h : RightLeibnizAlgebra.lowerCentralSeries R L 1 ≤ S.toSubmodule) : Ideal R L where
   toSubmodule := S.toSubmodule
   lie_mem_left' := by intro x y _; exact h (lie_mem_derivedIdeal x y)
@@ -353,7 +354,7 @@ section SupersolvableDef
 
 /-- Supersolvability of a finite-dimensional right Leibniz algebra `L` over a field `F`: existence
 of an ideal flag `0 = L_0 ⊂ L_1 ⊂ ⋯ ⊂ L_n = L` with `dim L_i = i`. -/
-def IsSupersolvable (F : Type u) (L : Type v) [Field F] [RightLeibnizRing L]
+@[expose] def IsSupersolvable (F : Type u) (L : Type v) [Field F] [RightLeibnizRing L]
     [RightLeibnizAlgebra F L] : Prop :=
   FiniteDimensional F L ∧
     ∃ f : Fin (Module.finrank F L + 1) → Ideal F L,
@@ -554,7 +555,7 @@ section NilradicalAndBarnes
 variable {R : Type u} {L : Type v} [CommRing R] [RightLeibnizRing L] [RightLeibnizAlgebra R L]
 
 /-- A two-sided ideal `J` is nilpotent if `↥J.toSubalgebra` is a nilpotent right Leibniz algebra. -/
-def Ideal.IsNilpotent (J : Ideal R L) : Prop :=
+@[expose] def Ideal.IsNilpotent (J : Ideal R L) : Prop :=
   RightLeibnizAlgebra.IsNilpotent R ↥J.toSubalgebra
 
 private theorem map_incl_top (J : Ideal R L) :
@@ -610,7 +611,7 @@ theorem map_incl_lowerCentralSeries_succ_le (J : Ideal R L) (m : ℕ) :
   simpa using hle
 
 /-- Auxiliary builder for `idealLowerCentralSeries`. -/
-def idealLCSAux (J : Ideal R L) :
+@[expose] def idealLCSAux (J : Ideal R L) :
     ∀ m : ℕ, { K : Ideal R L // K.toSubmodule =
       (RightLeibnizAlgebra.lowerCentralSeries R ↥J.toSubalgebra m).map
         J.toSubalgebra.incl.toLinearMap }
@@ -636,7 +637,7 @@ def idealLCSAux (J : Ideal R L) :
 
 /-- Each term of the lower central series of an ideal `J` is itself a two-sided ideal of the
 ambient right Leibniz algebra `L`. -/
-def idealLowerCentralSeries (J : Ideal R L) (m : ℕ) : Ideal R L :=
+@[expose] def idealLowerCentralSeries (J : Ideal R L) (m : ℕ) : Ideal R L :=
   (idealLCSAux J m).1
 
 @[simp] theorem idealLowerCentralSeries_zero (J : Ideal R L) : idealLowerCentralSeries J 0 = J :=
@@ -830,7 +831,7 @@ section NilradicalDef
 
 /-- The nilradical `N(L)` of a right Leibniz algebra `L`, defined as the supremum of all nilpotent
 ideals of `L`. -/
-def nilradical (R : Type u) (L : Type v) [CommRing R] [RightLeibnizRing L]
+@[expose] def nilradical (R : Type u) (L : Type v) [CommRing R] [RightLeibnizRing L]
     [RightLeibnizAlgebra R L] : Ideal R L :=
   sSup {J : Ideal R L | J.IsNilpotent}
 
@@ -897,13 +898,13 @@ section RadicalDef
 
 /-- A two-sided ideal `J` of a right Leibniz algebra `L` is solvable if `↥J.toSubalgebra` is a
 solvable right Leibniz algebra. -/
-def Ideal.IsSolvable {R : Type u} {L : Type v} [CommRing R] [RightLeibnizRing L]
+@[expose] def Ideal.IsSolvable {R : Type u} {L : Type v} [CommRing R] [RightLeibnizRing L]
     [RightLeibnizAlgebra R L] (J : Ideal R L) : Prop :=
   Papers.arxiv_2105_06797.IsSolvable R ↥J.toSubalgebra
 
 /-- The solvable radical `R(L)` of a right Leibniz algebra `L`, defined as the supremum of all
 solvable ideals of `L`. -/
-def radical (R : Type u) (L : Type v) [CommRing R] [RightLeibnizRing L]
+@[expose] def radical (R : Type u) (L : Type v) [CommRing R] [RightLeibnizRing L]
     [RightLeibnizAlgebra R L] : Ideal R L :=
   sSup {J : Ideal R L | J.IsSolvable}
 
@@ -1097,13 +1098,13 @@ theorem derived_le_of_isNilpotent_of_isCoatom (hnil : RightLeibnizAlgebra.IsNilp
     · refine le_trans (RightLeibnizAlgebra.bracketSubmodule_mono le_rfl le_top) hk_le
 
 /-- Every maximal subalgebra of a nilpotent right Leibniz algebra is a two-sided ideal. -/
-def barnes_ideal_of_isNilpotent_of_isCoatom (hnil : RightLeibnizAlgebra.IsNilpotent R L)
+@[expose] def barnesIdealOfIsNilpotentOfIsCoatom (hnil : RightLeibnizAlgebra.IsNilpotent R L)
     {M : Subalgebra R L} (hmax : IsCoatom M) : Ideal R L :=
   Ideal.ofDerivedLe M (derived_le_of_isNilpotent_of_isCoatom hnil hmax)
 
 @[simp] theorem barnes_ideal_of_isNilpotent_of_isCoatom_toSubalgebra
     (hnil : RightLeibnizAlgebra.IsNilpotent R L) {M : Subalgebra R L} (hmax : IsCoatom M) :
-    (barnes_ideal_of_isNilpotent_of_isCoatom hnil hmax).toSubalgebra = M := rfl
+    (barnesIdealOfIsNilpotentOfIsCoatom hnil hmax).toSubalgebra = M := rfl
 
 end RadicalAndBarnesProps
 
@@ -1159,7 +1160,7 @@ algebra has codimension `1`. -/
 theorem barnes_finrank_of_isNilpotent_of_isCoatom [FiniteDimensional F L]
     (hnil : RightLeibnizAlgebra.IsNilpotent F L) {M : Subalgebra F L} (hmax : IsCoatom M) :
     Module.finrank F ↥M.toSubmodule + 1 = Module.finrank F L := by
-  let J := barnes_ideal_of_isNilpotent_of_isCoatom hnil hmax
+  let J := barnesIdealOfIsNilpotentOfIsCoatom hnil hmax
   have hq : Module.finrank F (L ⧸ J.toSubmodule) = 1 :=
     Ideal.finrank_quotient_eq_one_of_isCoatom (J := J) hmax
   have hadd := Submodule.finrank_quotient_add_finrank J.toSubmodule
@@ -1180,16 +1181,16 @@ variable (F : Type u) (L : Type v) [Field F] [RightLeibnizRing L] [RightLeibnizA
 /-- A finite-dimensional nilpotent right Leibniz algebra `L` of dimension `n` is `p`-filiform if
 `p ≤ n` and `dim(L^i) = n - p - i + 1` for all `2 ≤ i ≤ n - p + 1` (written in `ℕ` as
 `n - p + 1 - i`, using 1-indexed `lowerPower F L i`). -/
-def IsPFiliform (p : ℕ) : Prop :=
+@[expose] def IsPFiliform (p : ℕ) : Prop :=
   FiniteDimensional F L ∧ RightLeibnizAlgebra.IsNilpotent F L ∧ p ≤ Module.finrank F L ∧
     ∀ i : ℕ, 2 ≤ i → i ≤ Module.finrank F L - p + 1 →
       Module.finrank F ↥(lowerPower F L i) = Module.finrank F L - p + 1 - i
 
 /-- Null-filiform right Leibniz algebra (`0`-filiform). -/
-def IsNullFiliform : Prop := IsPFiliform F L 0
+@[expose] def IsNullFiliform : Prop := IsPFiliform F L 0
 
 /-- Filiform right Leibniz algebra (`1`-filiform). -/
-def IsFiliform : Prop := IsPFiliform F L 1
+@[expose] def IsFiliform : Prop := IsPFiliform F L 1
 
 /-- Maximal dimension `α(L)` of an abelian subalgebra of `L`. -/
 noncomputable def alpha : ℕ :=
@@ -1203,7 +1204,7 @@ end
 
 /-- `L` is `k`-abelian if `k` is the smallest positive integer such that `L^k` (1-indexed) is
 abelian. -/
-def IsKAbelian (R : Type u) (L : Type v) [CommRing R] [RightLeibnizRing L]
+@[expose] def IsKAbelian (R : Type u) (L : Type v) [CommRing R] [RightLeibnizRing L]
     [RightLeibnizAlgebra R L] (k : ℕ) : Prop :=
   1 ≤ k ∧ (lowerCentralSeriesIdeal R L (k - 1)).IsAbelian ∧
     ∀ j : ℕ, 1 ≤ j → j < k → ¬ (lowerCentralSeriesIdeal R L (j - 1)).IsAbelian

@@ -1,7 +1,7 @@
 module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Xingde Dai and Wei Huang, "Euclidean Algebras", arXiv:2107.04896v1 (v1, 2021-07-10),
+Xingde Dai and Wei Huang, "Euclidean Algebras", arXiv:2107.04896v2 (v1, 2021-07-10),
 https://arxiv.org/abs/2107.04896. Original paper copyright (c) 2021 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -17,7 +17,7 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 # Haar Measure on the Unit Group of a Euclidean Algebra
 
 This module formalizes Section 5 (`\label{ss:haar}`) and Section 8 items 5–6 (`\label{ss:4d}`) of
-Xingde Dai and Wei Huang, *Euclidean Algebras* (`arXiv:2107.04896v1`, 2021-07-10): the Haar
+Xingde Dai and Wei Huang, *Euclidean Algebras* (`arXiv:2107.04896v2`, 2021-07-10): the Haar
 measure `euclideanAlgebraHaar n` on the open abelian unit group `UnitGroup n`, its uniqueness up
 to positive real scalar multiplication, and the explicit 4-dimensional zero-divisor union and Haar
 integral formulas.
@@ -43,7 +43,7 @@ integral formulas.
 
 ## Source correspondence
 
-All references are to `main.tex` (`arXiv:2107.04896v1`):
+All references are to `main.tex` (`arXiv:2107.04896v2`):
 - Section 5 (`\label{ss:haar}`): `unitGroupBaseMeasure`, `haarDensity`, `euclideanAlgebraHaar`,
   `euclideanAlgebraHaar_apply`, `euclideanAlgebraHaar_real_apply`, and Theorem `\label{thm:haar}`
   (`haarMeasure_and_unique`).

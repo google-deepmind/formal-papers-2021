@@ -1,5 +1,7 @@
 # On Koopman Mode Decomposition and Tensor Component Analysis (`arXiv:2101.00555`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization of William T. Redman's paper *On Koopman Mode Decomposition and Tensor Component Analysis* (`arXiv:2101.00555`, DOI [`10.1063/5.0046325`](https://doi.org/10.1063/5.0046325)), proving every formalizable theorem, equation, and synthetic-system construction from `CHAOS_revision_1.tex` strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound` — no custom axioms or megatheorems).
 
 ## Formalization Notes
@@ -59,7 +61,7 @@ All line numbers and equation labels below refer to the compiled source of Willi
 - **Title**: On Koopman Mode Decomposition and Tensor Component Analysis
 - **Author**: William T. Redman (University of California Santa Barbara)
 - **Copyright**: Copyright © 2021 William T. Redman (retained by the original author under CC BY 4.0)
-- **Source**: [https://arxiv.org/abs/2101.00555](https://arxiv.org/abs/2101.00555) (`arXiv:2101.00555`, compiled source `CHAOS_revision_1.tex`, DOI [`10.1063/5.0046325`](https://doi.org/10.1063/5.0046325))
+- **Source**: [https://arxiv.org/abs/2101.00555](https://arxiv.org/abs/2101.00555) (`arXiv:2101.00555v3`, compiled source `CHAOS_revision_1.tex`, DOI [`10.1063/5.0046325`](https://doi.org/10.1063/5.0046325))
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0), [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/) (legal code: [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Disclaimer of Warranties**: The source work and this adaptation are provided as-is without warranties of any kind (see Section 5 of CC BY 4.0, [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)).
 - **Modifications / Adaptation Notice**: These Lean 4 modules, and `README.md` are an AI-generated formalization adapted from the source preprint. Mathematical statements and proofs were translated into Lean 4, with four compiled-source statements paired with Lean counterexamples and repaired formulations as detailed in `## Formalization Notes`. No endorsement by or affiliation with the original author or copyright holder is implied.

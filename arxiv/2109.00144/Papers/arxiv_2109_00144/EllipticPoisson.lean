@@ -35,7 +35,7 @@ This module formalizes the elliptic-coordinate Fourier–Poisson kernel, the com
 the elliptic-coordinate Dirichlet problem, the equivalence with the Ghizzetti circular-annulus
 solution, and the formalization errata for Section 4 (`Solution in elliptic coordinates`) and
 Section 5 (``) of Manfred Marvin Marchione and Enzo Orsingher, *Hitting
-distribution of a correlated planar Brownian motion in a disk* (`arXiv:2109.00144v1`), under
+distribution of a correlated planar Brownian motion in a disk* (`arXiv:2109.00144v3`), under
 standard Lean axioms.
 
 ## Main declarations
@@ -68,7 +68,7 @@ standard Lean axioms.
 ## Source correspondence
 
 Corresponds to Section 4 and Section 5 (``, line 353) of
-`MarchioneOrsingherManuscript.tex` (`arXiv:2109.00144v1`):
+`MarchioneOrsingherManuscript.tex` (`arXiv:2109.00144v3`):
 * Elliptic Fourier coefficients and series (``, ``,
   lines 295–300): `ellipticFourierA`, `ellipticFourierD`,
   `ellipticPoissonIntegral_eq_fourier_series`.
@@ -85,7 +85,7 @@ Corresponds to Section 4 and Section 5 (``, line 353) of
 ## Formalization Notes
 
 * **Hyperbolic coefficient swap and omitted mode index $k$ in ``
-  (`arXiv:2109.00144v1`, Section 4, lines 280–283)**: The displayed kernel writes
+  (`arXiv:2109.00144v3`, Section 4, lines 280–283)**: The displayed kernel writes
   $\frac{\sinh \eta}{\sinh \hat{\eta}} \cos k\varphi \cos k\tau +
   \frac{\cosh \eta}{\cosh \hat{\eta}} \sin k\varphi \sin k\tau$, swapping $\cosh$ and $\sinh$
   and omitting $k$ inside the hyperbolic arguments relative to `` and

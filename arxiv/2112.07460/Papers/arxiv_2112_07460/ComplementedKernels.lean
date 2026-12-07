@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ewa M. Bednarczuk, Krzysztof W. Leśniewski,
    Krzysztof E. Rutkowski, "Abadie condition for infinite programming problems under Relaxed
-   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v1,
+   Constant Rank Constraint Qualification Plus", arXiv:2112.07460v5,
    https://arxiv.org/abs/2112.07460. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ import TauCeti.Analysis.Normed.Module.WeakSpace.SeqCompact
 import TauCeti.Topology.Algebra.Module.WeakSpace
 
 /-!
-# Complemented Kernels and Local Derivative Isomorphisms (`arXiv:2112.07460v1`, §3 Ex. 3.7 & §4)
+# Complemented Kernels and Local Derivative Isomorphisms (`arXiv:2112.07460v5`, §3 Ex. 3.7 & §4)
 
 Formalizes Example 3.7 (§3) and Section 4 (`\label{section:Complemented_and_isomorphism}`):
 - **Example 3.7 (L1110–1120)**: `boossBleeckerCLM`, `boossBleecker_nonClosed_range`, and infinite-

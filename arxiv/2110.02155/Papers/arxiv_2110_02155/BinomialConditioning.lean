@@ -16,7 +16,7 @@ public import Papers.arxiv_2110_02155.DrawDistributions
 # Hypergeometric and Pólya Distributions via Conditioning Parallel Binomials
 
 Probabilistic conditioning of parallel binomial and shifted negative binomial distributions for
-Bart Jacobs, *Urns & Tubes* (`arXiv:2110.02155v1`), covering Section 8.
+Bart Jacobs, *Urns & Tubes* (`arXiv:2110.02155v2`), covering Section 8.
 
 ## Main declarations
 

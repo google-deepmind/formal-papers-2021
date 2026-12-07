@@ -58,7 +58,7 @@ Baire-category nested-interval density lemma used in the proof of $\dim(S \times
 
 ## Source correspondence
 
-- Paper: `main.tex` (`arXiv:2110.08867v1`, lines 134–141 and
+- Paper: `main.tex` (`arXiv:2110.08867v2`, lines 134–141 and
   201–226).
 - `main.tex:135–138`: `smallInductiveDimension_sorgenfreyLine`,
   `smallInductiveDimension_nat_pi_sorgenfreyLine`, `lindelofSpace_sorgenfreyLine`,

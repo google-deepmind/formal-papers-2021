@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yu Xing, Benjamin Gravell, Xingkang He,
    Karl Henrik Johansson, Tyler Summers, "Identification of Linear Systems with Multiplicative
-   Noise from Multiple Trajectory Data", arXiv:2106.16078 (v1),
+   Noise from Multiple Trajectory Data", arXiv:2106.16078 (v3),
    https://arxiv.org/abs/2106.16078. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 This module formalizes the matrix-analytic, metric-entropy, probabilistic union-bound, and
 least-squares perturbation inequalities from Section 3.3 and Appendices E, F, and G of Yu Xing,
 Benjamin Gravell, Xingkang He, Karl Henrik Johansson, and Tyler Summers, *Identification of Linear
-Systems with Multiplicative Noise from Multiple Trajectory Data* (`arXiv:2106.16078v1`):
+Systems with Multiplicative Noise from Multiple Trajectory Data* (`arXiv:2106.16078v3`):
 
 1. **Euclidean operator norm, Kronecker products, Frobenius/zero-row bounds, and inverse
    perturbation**: submultiplicativity, transpose and Gram norm identities, the Kronecker product
@@ -122,7 +122,7 @@ Systems with Multiplicative Noise from Multiple Trajectory Data* (`arXiv:2106.16
 
 ## Formalization Notes
 
-* In Lemma 2 (`\label{eq:covering_number_sphere}`, line 1900 of `arXiv:2106.16078v1`), the upper
+* In Lemma 2 (`\label{eq:covering_number_sphere}`, line 1900 of `arXiv:2106.16078v3`), the upper
   bound $M_\gamma \le (2/\gamma + 1)^n$ on the covering number of the unit sphere
   $\mathcal{S}_{n-1} \subset \mathbb{R}^n$ holds for all $n \ge 1$ and $\gamma > 0$ (and is the
   only direction used in the paper's proofs of Lemma 6 and Lemma 9), whereas the stated lower

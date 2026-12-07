@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Boldizsár Kalmár,
 "Some approximate solutions to the spread of influenza A virus infection",
-arXiv:2110.02790 (v1), https://arxiv.org/abs/2110.02790. Original paper copyright (c) 2021
+arXiv:2110.02790 (v2), https://arxiv.org/abs/2110.02790. Original paper copyright (c) 2021
 Boldizsár Kalmár, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -21,7 +21,7 @@ import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 This file formalizes the compartment transition rates, index embeddings, constant-$T$ hyperplane
 slice matrix $A$, associated linear endomorphism $\varphi$, $n_E = 0$ specialization, and
 characteristic polynomial formulas for the within-host influenza A virus infection system studied
-by Boldizsár Kalmár (`arXiv:2110.02790v1`).
+by Boldizsár Kalmár (`arXiv:2110.02790v2`).
 
 For $n_E$ eclipse-phase age classes $E_1, \dots, E_{n_E}$ with mean duration $\tau_E$, $n_I$
 infectious-phase age classes $I_1, \dots, I_{n_I}$ with mean duration $\tau_I$, extracellular
@@ -56,7 +56,7 @@ with the eclipse-free ($n_E = 0$) specialization on $\mathbb{R}^{n_I + 2}$.
 
 ## Source correspondence
 
-* `virus2.tex` (`arXiv:2110.02790v1`), Section 1 (line 186):
+* `virus2.tex` (`arXiv:2110.02790v2`), Section 1 (line 186):
   compartment transition rates `eclipseRate` and `infectiousRate`.
 * `virus2.tex`, Section 2 (lines 303–349): hyperplane slice matrix
   `influenzaMatrix` and linear map `influenzaSliceEndo`.

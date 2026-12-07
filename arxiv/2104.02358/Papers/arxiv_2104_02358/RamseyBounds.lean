@@ -13,7 +13,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Enhui Shi and Hui Xu,
-"A dynamical argument for a Ramsey property", arXiv:2104.02358 (v1),
+"A dynamical argument for a Ramsey property", arXiv:2104.02358 (v3),
 https://arxiv.org/abs/2104.02358. Original paper copyright (c) 2021 Enhui Shi and Hui Xu,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -28,7 +28,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 # Opposite-Ramsey Numbers and Symmetric Multicolor Ramsey Bounds
 
 This module develops the Ramsey-theoretic foundations of Enhui Shi and Hui Xu, *A dynamical
-argument for a Ramsey property* (`arXiv:2104.02358v1`):
+argument for a Ramsey property* (`arXiv:2104.02358v3`):
 
 1. **Opposite-Ramsey numbers (`oppositeRamsey`)**: definition of $r(p, q)$, attainment, threshold
    equivalences, monochromatic `Finset` extraction, monotonicity, and boundary values.
@@ -63,7 +63,7 @@ argument for a Ramsey property* (`arXiv:2104.02358v1`):
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2104.02358v1`):
+Source file: `main.tex` (`arXiv:2104.02358v3`):
 - Section 1 (lines 129, 134–136): `oppositeRamsey`,
   `exists_monochromatic_finset_card_eq_oppositeRamsey`, `tendsto_oppositeRamsey_atTop`,
   `liminf_oppositeRamsey_eq_top`.

@@ -6,7 +6,7 @@ Authors: The Formal Papers contributors
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Raymond Centner, "Optimal Polynomial
-   Approximants in $L^p$", arXiv:2112.14002v1, https://arxiv.org/abs/2112.14002. Original paper
+   Approximants in $L^p$", arXiv:2112.14002v3, https://arxiv.org/abs/2112.14002. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -33,7 +33,7 @@ import TauCeti.MeasureTheory.Integral.Circle.Haar
 # Optimal Polynomial Approximants in $L^p$: Hardy Space Reduction to $H^2$
 
 This module formalizes Theorem 4.5 (`\label{4.7}`) of Raymond Centner's paper
-*Optimal Polynomial Approximants in $L^p$* (`arXiv:2112.14002v1`) under standard Lean axioms:
+*Optimal Polynomial Approximants in $L^p$* (`arXiv:2112.14002v3`) under standard Lean axioms:
 
 - `ae_ne_zero_boundaryLp_of_ne_zero` and `integrable_log_norm_boundaryLp_of_ne_zero`: for any
   nonzero $f \in H^p(\mathbb{D})$ ($1 \le p < \infty$), the boundary function $f^*$ is nonzero

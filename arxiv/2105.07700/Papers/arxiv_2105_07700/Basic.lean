@@ -40,16 +40,16 @@ index $k(n)$ from Mikhail Nevskii, *On Properties of a Regular Simplex Inscribed
 
 ## Source correspondence
 
-* Section 1 (`\label{nev_s1}`): Euclidean balls, vertex matrix $\mathbf{S}$, basic Lagrange
-  polynomials $\lambda_j$, interpolation projector $P$, $\psi(t)$ (`\label{psi_function_modulus}`),
+* Section 1: Euclidean balls, vertex matrix $\mathbf{S}$, basic Lagrange
+  polynomials $\lambda_j$, interpolation projector $P$, $\psi(t)$ (Eq. (5)),
   and $a(n)$.
-* Section 2 (`\label{nev_s2}`): definition of $k(n)$, inequality $k(n) \le n / 2$ for $n \ge 2$,
+* Section 2: definition of $k(n)$, inequality $k(n) \le n / 2$ for $n \ge 2$,
   values $k(1) = k(2) = k(3) = k(4) = 1$, and the concrete regular simplex in the proof of
-  Theorem 1 (`\label{max_points_of_lambda}`).
+  Theorem 1.
 
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -61,7 +61,7 @@ namespace Papers.arxiv_2105_07700
 -- ## Euclidean balls and regular inscribed simplices
 
 /-- The $n$-dimensional closed unit Euclidean ball $B_n = B(0; 1) \subset \mathbb{R}^n$. -/
-def unitBall (n : ℕ) : Set (EuclideanSpace ℝ (Fin n)) :=
+@[expose] def unitBall (n : ℕ) : Set (EuclideanSpace ℝ (Fin n)) :=
   Metric.closedBall 0 1
 
 /-- Definitional unfolding of `unitBall`. -/
@@ -78,7 +78,7 @@ theorem mem_unitBall_iff {n : ℕ} {x : EuclideanSpace ℝ (Fin n)} :
 /-- A nondegenerate $n$-simplex $S$ in $\mathbb{R}^n$ is a *regular simplex inscribed in the ball*
 $B(x^{(0)}; R)$ ($R > 0$) if all vertices lie on the boundary sphere $\partial B(x^{(0)}; R)$ and
 all pairwise distances between distinct vertices are equal to a common positive edge length $d$. -/
-def IsRegularInscribedSimplex {n : ℕ}
+@[expose] def IsRegularInscribedSimplex {n : ℕ}
     (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n)
     (x₀ : EuclideanSpace ℝ (Fin n)) (R : ℝ) : Prop :=
   0 < R ∧ (∀ j : Fin (n + 1), s.points j ∈ Metric.sphere x₀ R) ∧
@@ -94,7 +94,6 @@ theorem isRegularInscribedSimplex_def {n : ℕ}
   rfl
 
 /-- Characterization of `IsRegularInscribedSimplex` in terms of norms and pairwise distances. -/
-@[simp, grind =]
 theorem isRegularInscribedSimplex_iff {n : ℕ}
     {s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n}
     {x₀ : EuclideanSpace ℝ (Fin n)} {R : ℝ} :
@@ -240,7 +239,7 @@ theorem IsRegularInscribedSimplex.edge_sq_and_inner {n : ℕ} (hn : 1 ≤ n)
 /-- Vertices of Nevskii's concrete regular simplex in $\mathbb{R}^n$:
 $x^{(1)} = e_1, \dots, x^{(n)} = e_n$, and
 $x^{(n+1)} = \frac{1 - \sqrt{n+1}}{n} \sum_{i=1}^n e_i$. -/
-def nevskiiRegVertex (n : ℕ) (j : Fin (n + 1)) : EuclideanSpace ℝ (Fin n) :=
+@[expose] def nevskiiRegVertex (n : ℕ) (j : Fin (n + 1)) : EuclideanSpace ℝ (Fin n) :=
   Fin.lastCases
     (((1 - Real.sqrt ((n : ℝ) + 1)) / (n : ℝ)) • ∑ i : Fin n, EuclideanSpace.single i 1)
     (fun i ↦ EuclideanSpace.single i 1) j
@@ -265,7 +264,7 @@ theorem nevskiiRegVertex_last_apply (n : ℕ) (i : Fin n) :
 
 /-- Center of the circumscribed ball of Nevskii's concrete regular simplex:
 $x^{(0)} = \frac{1 - (n+1)^{-1/2}}{n} \sum_{i=1}^n e_i$. -/
-def nevskiiRegCenter (n : ℕ) : EuclideanSpace ℝ (Fin n) :=
+@[expose] def nevskiiRegCenter (n : ℕ) : EuclideanSpace ℝ (Fin n) :=
   ((1 - 1 / Real.sqrt ((n : ℝ) + 1)) / (n : ℝ)) • ∑ i : Fin n, EuclideanSpace.single i 1
 
 /-- Coordinate entry of `nevskiiRegCenter n`. -/
@@ -350,7 +349,7 @@ theorem affineIndependent_nevskiiRegVertex {n : ℕ} (hn : 1 ≤ n) :
 
 /-- Nevskii's concrete regular $n$-simplex in $\mathbb{R}^n$ ($n \ge 1$) with vertices $e_1, \dots,
 e_n$ and $\frac{1 - \sqrt{n+1}}{n} \sum_{i=1}^n e_i$. -/
-def nevskiiRegSimplex (n : ℕ) (hn : 1 ≤ n) :
+@[expose] def nevskiiRegSimplex (n : ℕ) (hn : 1 ≤ n) :
     Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n where
   points := nevskiiRegVertex n
   independent := affineIndependent_nevskiiRegVertex hn
@@ -461,7 +460,7 @@ theorem isRegularInscribedSimplex_nevskiiRegSimplex {n : ℕ} (hn : 1 ≤ n) :
 
 /-- Canonical regular $n$-simplex inscribed in the unit Euclidean ball $B_n$ ($n \ge 1$), obtained
 by translating `nevskiiRegSimplex n hn` to center `0` and scaling by $\sqrt{(n + 1) / n}$. -/
-def unitBallRegSimplex (n : ℕ) (hn : 1 ≤ n) :
+@[expose] def unitBallRegSimplex (n : ℕ) (hn : 1 ≤ n) :
     Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n :=
   let scale : ℝ := Real.sqrt (((n : ℝ) + 1) / (n : ℝ))
   let aff : EuclideanSpace ℝ (Fin n) →ᵃ[ℝ] EuclideanSpace ℝ (Fin n) :=
@@ -504,7 +503,7 @@ theorem isRegularInscribedSimplex_unitBallRegSimplex {n : ℕ} (hn : 1 ≤ n) :
 
 /-- The $(n + 1) \times (n + 1)$ vertex matrix $\mathbf{S}$ of an $n$-simplex $S$ in
 $\mathbb{R}^n$, with $j$-th row $(x_1^{(j)}, \dots, x_n^{(j)}, 1)$. -/
-def vertexMatrix {n : ℕ} (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n) :
+@[expose] def vertexMatrix {n : ℕ} (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n) :
     Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ :=
   Matrix.of fun j k ↦ Fin.lastCases 1 (fun i ↦ s.points j i) k
 
@@ -524,7 +523,7 @@ theorem vertexMatrix_last {n : ℕ} (s : Affine.Simplex ℝ (EuclideanSpace ℝ 
 
 /-- The $j$-th basic Lagrange polynomial $\lambda_j : \mathbb{R}^n \to^a[\mathbb{R}] \mathbb{R}$
 corresponding to a nondegenerate $n$-simplex $S$ in $\mathbb{R}^n$. -/
-def lagrangePoly {n : ℕ} (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n)
+@[expose] def lagrangePoly {n : ℕ} (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n)
     (j : Fin (n + 1)) : EuclideanSpace ℝ (Fin n) →ᵃ[ℝ] ℝ :=
   FiniteElement.barycentricCoord s j
 
@@ -576,7 +575,7 @@ theorem lagrangePoly_centroid {n : ℕ} (s : Affine.Simplex ℝ (EuclideanSpace 
 
 /-- The restriction of `lagrangePoly s j` to a subset $\Omega \subseteq \mathbb{R}^n$ as a
 continuous real-valued function on $\Omega$. -/
-def lagrangeContinuousMap {n : ℕ} (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n)
+@[expose] def lagrangeContinuousMap {n : ℕ} (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n)
     (Ω : Set (EuclideanSpace ℝ (Fin n))) (j : Fin (n + 1)) : C(Ω, ℝ) where
   toFun x := lagrangePoly s j x.1
   continuous_toFun :=
@@ -592,7 +591,7 @@ theorem lagrangeContinuousMap_apply {n : ℕ} (s : Affine.Simplex ℝ (Euclidean
 /-- The linear interpolation projector $P : C(\Omega, \mathbb{R}) \to_L C(\Omega, \mathbb{R})$
 with interpolation nodes at the vertices $x^{(1)}, \dots, x^{(n+1)} \in \Omega$ of $S$:
 $(Pf)(x) = \sum_{j=1}^{n+1} f(x^{(j)}) \lambda_j(x)$. -/
-def interpProjector {n : ℕ} (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n)
+@[expose] def interpProjector {n : ℕ} (s : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n)
     (Ω : Set (EuclideanSpace ℝ (Fin n))) (hs : ∀ j : Fin (n + 1), s.points j ∈ Ω) :
     C(Ω, ℝ) →L[ℝ] C(Ω, ℝ) :=
   IntegralEquation.lagrangeProjectorCLM (fun j ↦ ⟨s.points j, hs j⟩) (lagrangeContinuousMap s Ω)
@@ -655,7 +654,7 @@ theorem interpProjector_eq_affineMap {n : ℕ} (s : Affine.Simplex ℝ (Euclidea
 
 /-- The function $\psi(t) = \frac{2\sqrt{n}}{n+1} \sqrt{t(n+1-t)} + \left|1 - \frac{2t}{n+1}\right|$
 on $0 \le t \le n + 1$. -/
-def psi (n : ℕ) (t : ℝ) : ℝ :=
+@[expose] def psi (n : ℕ) (t : ℝ) : ℝ :=
   2 * Real.sqrt n / ((n : ℝ) + 1) * Real.sqrt (t * ((n : ℝ) + 1 - t)) +
     |1 - 2 * t / ((n : ℝ) + 1)|
 
@@ -683,7 +682,7 @@ theorem psi_symm (n : ℕ) (t : ℝ) : psi n ((n : ℝ) + 1 - t) = psi n t := by
 
 /-- The floor threshold $a(n) = \left\lfloor \frac{n + 1}{2} - \frac{\sqrt{n + 1}}{2} \right\rfloor$
 as a natural number. -/
-def aIndex (n : ℕ) : ℕ :=
+@[expose] def aIndex (n : ℕ) : ℕ :=
   Int.toNat ⌊((n : ℝ) + 1) / 2 - Real.sqrt ((n : ℝ) + 1) / 2⌋
 
 /-- Definitional unfolding of `aIndex`. -/
@@ -692,7 +691,7 @@ theorem aIndex_def (n : ℕ) :
   rfl
 
 /-- The integer $k(n) \in \{a(n), a(n) + 1\}$ maximizing $\psi(t)$ over integers. -/
-def kIndex (n : ℕ) : ℕ :=
+@[expose] def kIndex (n : ℕ) : ℕ :=
   if psi n ((aIndex n : ℝ) + 1) ≥ psi n (aIndex n) then aIndex n + 1 else aIndex n
 
 /-- Definitional unfolding of `kIndex`. -/

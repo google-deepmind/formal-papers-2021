@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Bartosz Regula, "Tight constraints on probabilistic convertibility of quantum states",
-arXiv:2112.11321 (v1), https://arxiv.org/abs/2112.11321 (Quantum 6, 817 (2022),
+arXiv:2112.11321 (v4), https://arxiv.org/abs/2112.11321 (Quantum 6, 817 (2022),
 DOI: 10.22331/q-2022-09-22-817). Original paper copyright (c) 2021 Bartosz Regula, licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -28,12 +28,12 @@ import Mathlib.Topology.Instances.ENNReal.Lemmas
 import TauCeti.Topology.Instances.Matrix
 
 /-!
-# Conic Strong Duality for Projective Robustness (`arXiv:2112.11321v1`)
+# Conic Strong Duality for Projective Robustness (`arXiv:2112.11321v4`)
 
 Conic strong duality for projective robustness `Ω_F(ρ)`, free projective robustness `Ω_F^F(ρ)`,
 their ratio formulations, the reciprocal dual `Ω_F(ρ)⁻¹`, and equality-constrained duals in
 affine resource theories from Bartosz Regula, *"Tight constraints on probabilistic convertibility
-of quantum states"* (`arXiv:2112.11321v1`), proved under standard Lean axioms.
+of quantum states"* (`arXiv:2112.11321v4`), proved under standard Lean axioms.
 
 ## Main declarations (`namespace Papers.arxiv_2112_11321`)
 

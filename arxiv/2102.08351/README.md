@@ -1,11 +1,13 @@
-# Lean 4 Formalization of `arXiv:2102.08351v1`
+# Lean 4 Formalization of `arXiv:2102.08351v2`
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *Learning Symbolic Expressions: Mixed-Integer Formulations, Cuts, and Heuristics*
 - **Author(s)**: Jongeun Kim, Sven Leyffer, Prasanna Balaprakash
 - **Copyright**: Copyright © 2021 Jongeun Kim, Sven Leyffer, Prasanna Balaprakash (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.08351 (`arXiv:2102.08351v1`); arXiv math.OC (2021)
+- **Source**: https://arxiv.org/abs/2102.08351 (`arXiv:2102.08351v2`); arXiv math.OC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the accompanying documentation (including [Formalization Notes](#formalization-notes)) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -14,7 +16,7 @@
 
 This directory formalizes all mathematical definitions, formulations, cutting-plane theorems,
 evaluation-soundness guarantees, expression-tree counting bounds, algorithm invariants, and
-illustrative figures/examples in `arXiv:2102.08351v1` (`main.tex`),
+illustrative figures/examples in `arXiv:2102.08351v2` (`main.tex`),
 proved strictly **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with
 no external axioms or `sorry`s.
 
@@ -68,7 +70,7 @@ no external axioms or `sorry`s.
   $\exp(v_{\mathrm{up}}) - v_{\mathrm{lo}}$; [`log_ub_typo_dominates`](Papers/arxiv_2102_08351/ValueConstraints.lean) proves
   that the printed bound dominates the intended expression whenever $v_{\mathrm{lo}} \le 0 \le
   v_{\mathrm{up}}$, so `(A.11a)` remains a valid looser Big-$M$ constraint.
-- Six mathematical statement adjustments observed while formalizing `arXiv:2102.08351v1` (in
+- Six mathematical statement adjustments observed while formalizing `arXiv:2102.08351v2` (in
   Lemma 2.1's proof, Lemma 2.2, Lemma 2.3 and `(A.2a)`--`(A.2b)`, `(A.9a)`--`(A.9c)`,
   Lemma 2.4, and Eq. `(2.13)`) are detailed below, each with an explicit compiling counterexample
   and a verified repaired formulation in `Papers/arxiv_2102_08351/`:

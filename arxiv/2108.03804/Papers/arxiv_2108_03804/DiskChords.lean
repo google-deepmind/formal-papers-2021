@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gourab Ghatak, "Binomial Line Processes:
-   Distance Distributions", arXiv:2108.03804 (v1), https://arxiv.org/abs/2108.03804. Original
+   Distance Distributions", arXiv:2108.03804 (v2), https://arxiv.org/abs/2108.03804. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -14,7 +14,7 @@ public import Mathlib.MeasureTheory.Measure.Prod
 public import Papers.arxiv_2108_03804.PlanarLine
 
 /-!
-# Planar Line–Disk Intersection Abscissas and Chord Lengths (`arXiv:2108.03804v1`)
+# Planar Line–Disk Intersection Abscissas and Chord Lengths (`arXiv:2108.03804v2`)
 
 Euclidean line–disk intersection bands, perpendicular point-to-line distances, intersection
 abscissas and ordinates, 1D chord lengths, and boundary-point chord geometry under standard Lean

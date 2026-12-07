@@ -26,7 +26,7 @@ import Mathlib.NumberTheory.Harmonic.Bounds
 
 This module formalizes Hall's sextic residue sequence $\mathcal{H} = (h_n)_{n=0}^\infty$ on
 canonical order-$6$ cyclotomic cosets (`ZMod.cyclotomicCoset`) and proves the Aly--Winterhof
-$k$th-order aperiodic correlation bound (`\label{Hall:bound}`) unconditionally under standard Lean
+$k$th-order aperiodic correlation bound (Eq. (9)) unconditionally under standard Lean
 axioms via `PaperLib.NumberTheory.ExponentialSum.WeightedPerelmuterSum`.
 
 ## Main declarations
@@ -34,12 +34,12 @@ axioms via `PaperLib.NumberTheory.ExponentialSum.WeightedPerelmuterSum`.
 * `exists_primitiveRoot_zmod`, `isPrimitiveRoot_zmod_iff_orderOf_eq`: primitive roots modulo $T$.
 * `hallCyclotomicCoset`, `hallCyclotomicCoset_eq_image_range`,
   `mem_hallCyclotomicCoset_iff_exists_lt`, `card_hallCyclotomicCoset`,
-  `disjoint_hallCyclotomicCoset`: order-$6$ cyclotomic cosets (`\label{cycl}`).
+  `disjoint_hallCyclotomicCoset`: order-$6$ cyclotomic cosets (Eq. (7)).
 * `hallSupport`, `zero_notMem_hallSupport`, `card_hallSupport`, `hallSexticSeq`,
-  `hallSexticSeq_periodic`, `hallSexticSeq_zero`: Hall's sextic sequence (`\label{1}`).
+  `hallSexticSeq_periodic`, `hallSexticSeq_zero`: Hall's sextic sequence (Eq. (8)).
 * `corrSum_hallSexticSeq_natAbs_le_seven_thirds`,
   `aperiodicCorrelation_hallSexticSeq_le_seven_thirds`, `aperiodicCorrelation_hallSexticSeq_le`,
-  `hallSexticSeq_seven_three_witness`: correlation bounds (`\label{Hall:bound}`) and witness.
+  `hallSexticSeq_seven_three_witness`: correlation bounds (Eq. (9)) and witness.
 -/
 
 public section
@@ -90,7 +90,7 @@ private lemma orderOf_pow_six_eq {T g : ℕ} (hT6 : T % 6 = 1)
 
 /-- The `ℓ`th cyclotomic coset $C_\ell = \{g^{6i + \ell} \bmod T \mid 0 \le i < (T - 1) / 6\}$ of
 order `6` modulo `T`, defined via `ZMod.cyclotomicCoset T (g ^ 6) ((g : ZMod T) ^ ℓ)`
-(`\label{cycl}`). -/
+(Eq. (7)). -/
 def hallCyclotomicCoset (T g ℓ : ℕ) : Finset (ZMod T) :=
   ZMod.cyclotomicCoset T (g ^ 6) ((g : ZMod T) ^ ℓ)
 
@@ -99,7 +99,7 @@ theorem hallCyclotomicCoset_def (T g ℓ : ℕ) :
     hallCyclotomicCoset T g ℓ = ZMod.cyclotomicCoset T (g ^ 6) ((g : ZMod T) ^ ℓ) := by
   unfold hallCyclotomicCoset; rfl
 
-/-- Explicit range parametrization matching Equation `\eqref{cycl}` of the paper: when `T % 6 = 1`
+/-- Explicit range parametrization matching Eq. (7) of the paper: when `T % 6 = 1`
 and `orderOf (g : ZMod T) = T - 1`, `hallCyclotomicCoset T g ℓ` is the image of
 `Finset.range ((T - 1) / 6)` under `i ↦ (g : ZMod T) ^ (6 * i + ℓ)`. -/
 theorem hallCyclotomicCoset_eq_image_range {T g : ℕ} (hT6 : T % 6 = 1)
@@ -112,7 +112,7 @@ theorem hallCyclotomicCoset_eq_image_range {T g : ℕ} (hT6 : T % 6 = 1)
     orderOf_pow_six_eq hT6 hg]
   exact Finset.image_congr fun i _ ↦ by rw [Nat.cast_pow, ← pow_mul, ← pow_add, add_comm]
 
-/-- Membership characterization for `hallCyclotomicCoset` matching Equation `\eqref{cycl}`:
+/-- Membership characterization for `hallCyclotomicCoset` matching Eq. (7):
 `x ∈ hallCyclotomicCoset T g ℓ` iff `x = (g : ZMod T) ^ (6 * i + ℓ)` for some `i < (T - 1) / 6`. -/
 theorem mem_hallCyclotomicCoset_iff_exists_lt {T g ℓ : ℕ} (hT6 : T % 6 = 1)
     (hg : orderOf (g : ZMod T) = T - 1) {x : ZMod T} :
@@ -183,7 +183,7 @@ theorem card_hallSupport {T g : ℕ} (hT6 : T % 6 = 1) (hg : orderOf (g : ZMod T
 
 /-- Hall's sextic residue sequence $\mathcal{H} = (h_n)_{n=0}^\infty$ with modulus `T` and
 generator `g`, defined by $h_n = 1$ if $(n \bmod T) \in C_0 \cup C_1 \cup C_3$ and $h_n = 0$
-otherwise (`\label{1}`). -/
+otherwise (Eq. (8)). -/
 def hallSexticSeq (T g : ℕ) (n : ℕ) : Fin 2 :=
   if (n : ZMod T) ∈ hallSupport T g then 1 else 0
 
@@ -686,7 +686,7 @@ theorem aperiodicCorrelation_hallSexticSeq_le_seven_thirds
       (corrSum_hallSexticSeq_natAbs_le_seven_thirds hT6 hg hk hN hU hD hUD)
   exact (Nat.cast_le.mpr hle_floor).trans (Nat.floor_le hR_nn)
 
-/-- **Aly--Winterhof $k$th-order aperiodic correlation bound** (`\label{Hall:bound}`): for every
+/-- **Aly--Winterhof $k$th-order aperiodic correlation bound** (Eq. (9)): for every
 prime $T \equiv 1 \pmod 6$, primitive root $g \bmod T$ (`orderOf (g : ZMod T) = T - 1`), $k \ge 1$,
 and $N \le T$, $C_k(\mathcal{H}, N) \le 2 (14/3)^k k \sqrt{T} \log T$. -/
 theorem aperiodicCorrelation_hallSexticSeq_le

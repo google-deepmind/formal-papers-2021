@@ -1,5 +1,7 @@
 # Time-dependent Darboux transformation and supersymmetric hierarchy of Fokker-Planck equations
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Author:** Choon-Lin Ho
 - **Reference:** *Chin. J. Phys.* **77** (2022) 1903 · DOI: [`10.1016/j.cjph.2021.12.028`](https://doi.org/10.1016/j.cjph.2021.12.028) · [`arXiv:2109.03854v2`](https://arxiv.org/abs/2109.03854)
 

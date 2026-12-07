@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Song Liu, "Estimating the Arc Length of the
-   Optimal ROC Curve and Lower Bounding the Maximal AUC", arXiv:2110.09651v1,
+   Optimal ROC Curve and Lower Bounding the Maximal AUC", arXiv:2110.09651v3,
    https://arxiv.org/abs/2110.09651. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 Formalizes the closed-ball KKT optimality theorem and two Section 4.3 / Appendix E errata
 witnesses for Song Liu, *Estimating the Arc Length of the Optimal ROC Curve and Lower Bounding
-the Maximal AUC* (`arXiv:2110.09651v1`, `neurips_2022.tex`):
+the Maximal AUC* (`arXiv:2110.09651v3`, `neurips_2022.tex`):
 
 * **Closed-ball KKT optimality (`isMinOn_closedBall_kkt`)**: general Hilbert-space first-order
   variational inequality and sphere-normal Lagrange multiplier characterization on
@@ -54,9 +54,9 @@ App. E (`\label{sec:proof.them.1}`, lines 1284, 1378).
 
 ## Formalization notes
 
-- Section 4.3 (`arXiv:2110.09651v1`, line 730): `4 / max(B₊, B₋)` instead of
+- Section 4.3 (`arXiv:2110.09651v3`, line 730): `4 / max(B₊, B₋)` instead of
   `(4 * max(B₊, B₋))⁻¹` (line 1284).
-- Appendix E (`arXiv:2110.09651v1`, line 1378): `‖ũ‖ = o_p(1)` does not imply
+- Appendix E (`arXiv:2110.09651v3`, line 1378): `‖ũ‖ = o_p(1)` does not imply
   `‖ṽ - v*‖ < δ_{n_{\min}}` whp when `δ_{n_{\min}} ≥ K n_{\min}^{-\beta / 4}`.
 -/
 

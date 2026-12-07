@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Magali Bardet, Rocco Mora, Jean-Pierre
    Tillich, "Decoding Reed-Solomon codes by solving a bilinear system with a Gr\"obner basis
-   approach", arXiv:2102.02544 (v1), https://arxiv.org/abs/2102.02544. Original paper copyright
+   approach", arXiv:2102.02544 (v3), https://arxiv.org/abs/2102.02544. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ public import PaperLib.InformationTheory.Coding.ReedSolomon
 This module formalizes the bilinear polynomial system modeling Reed–Solomon decoding, its
 decoding correspondence with Reed–Solomon codewords within Hamming distance `t`, and its
 linearized reformulation, following Sections 1 and 2 of Bardet, Mora, and Tillich
-(`arXiv:2102.02544v1`).
+(`arXiv:2102.02544v3`).
 
 ## Main declarations
 
@@ -56,7 +56,7 @@ linearized reformulation, following Sections 1 and 2 of Bardet, Mora, and Tillic
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2102.02544v1`, Sections 1 and 2):
+* `main.tex` (`arXiv:2102.02544v3`, Sections 1 and 2):
   `\label{eq:error_locator}` (`groundErrorLocator`),
   `\label{eq:bilinear}` (`bilinearSystemEq`, `bilinearSystemList`),
   `\label{eq:bilinearprime}` (`linearizedProductVar`, `bilinearSystemEq_eq_linearized`).

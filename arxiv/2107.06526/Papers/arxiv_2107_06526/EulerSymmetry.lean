@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joachim Paulusch, Sebastian Schlütter,
-   "Taylor Expansion of homogeneous functions", arXiv:2107.06526 (v1),
+   "Taylor Expansion of homogeneous functions", arXiv:2107.06526 (v4),
    https://arxiv.org/abs/2107.06526. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.GroupTheory.Perm.Fin
 # Symmetry of Higher Derivatives and Euler's Homogeneous Function Theorem
 
 This module establishes the two analytic ingredients of the proof in Joachim Paulusch and
-Sebastian Schlütter, "Taylor Expansion of homogeneous functions" (`arXiv:2107.06526v1`):
+Sebastian Schlütter, "Taylor Expansion of homogeneous functions" (`arXiv:2107.06526v4`):
 
 1. **Permutation symmetry of iterated Fréchet derivatives** (`iteratedFDeriv_comp_perm`,
    corresponding to display (5) in `main.tex`): for a function `f : E → ℝ` of class `C^m` at `a`,
@@ -47,7 +47,7 @@ Sebastian Schlütter, "Taylor Expansion of homogeneous functions" (`arXiv:2107.0
 
 ## Source correspondence
 
-* `main.tex` (arXiv:2107.06526v1), displays (4), (5), and (7).
+* `main.tex` (arXiv:2107.06526v4), displays (4), (5), and (7).
 -/
 
 public section

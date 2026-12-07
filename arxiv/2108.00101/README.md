@@ -1,5 +1,7 @@
 # The Pyro Game: A Slow Intelligent Fire (`arXiv:2108.00101v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a Lean 4 formalization of *The Pyro game: a slow intelligent fire* by Margaret-Ellen Messinger and Spencer Yarnell (`arXiv:2108.00101v1`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 The paper introduces the **Pyro game**, an adversarial two-player variant of the Firefighter problem on a graph $G$: starting from a single burning root vertex $r$ at step $0$, at each subsequent round the **firefighters** first permanently protect up to $k$ unburned vertices, and then **Pyro** chooses one burning vertex and spreads the fire to all of its unprotected, unburned neighbors (whenever such a move exists). On finite graphs the objective is the maximum number of saved vertices (`msvPyro`); on infinite graphs the objective is finite-time containment (`PyroCanContain`).

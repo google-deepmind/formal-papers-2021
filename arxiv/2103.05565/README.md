@@ -1,7 +1,9 @@
 # Line transversals in families of connected sets in the plane
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Daniel McGinnis and Shira Zerbib, *Line transversals in families of
-connected sets in the plane* (`arXiv:2103.05565`, staged source dated 2021-03-09).
+connected sets in the plane* (`arXiv:2103.05565v2`, staged source dated 2021-03-09).
 
 ## Source & Attribution
 

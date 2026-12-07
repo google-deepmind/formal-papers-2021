@@ -26,7 +26,7 @@ Provides the recursive parabolic-Fourier weight bootstrap and explicit $C^0$ (`s
 spatial gradient $C^1_x$ bounds for smooth spatial mean-zero solutions of
 `kolmogorovOp v σ u = f`, supporting the $\varepsilon \to 0$ limit in
 `Papers/arxiv-2106.00953/KolmogorovLimit.lean` (`TDFlows-JSCV6.tex`,
-Appendix A `\label{sec:Limit-K-Flow}`).
+Appendix A, `sec:Limit-K-Flow`).
 
 ## Main declarations
 
@@ -36,11 +36,14 @@ Appendix A `\label{sec:Limit-K-Flow}`).
 * `Papers.«arxiv-2106.00953».supNorm_le_of_kolmogorovOp_eq`,
   `Papers.«arxiv-2106.00953».supNorm_partialSpace_le_of_kolmogorovOp_eq`
 
-## Source correspondence & errata
+## Source correspondence
 
 * Compiled source `TDFlows-JSCV6.tex` (`arXiv:2106.00953v1`),
-  Appendix A (`\label{sec:Limit-K-Flow}`).
-* Errata: None.
+  Appendix A (`sec:Limit-K-Flow`).
+
+## Formalization notes
+
+None.
 -/
 
 public section

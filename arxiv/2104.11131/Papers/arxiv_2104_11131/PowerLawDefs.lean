@@ -31,7 +31,7 @@ import Mathlib.Tactic.Ring
 
 Formalization of Section 1 constitutive definitions (eqs. `(1.2)`–`(1.3)`) and Section 2
 Definition 1 (``) and constitutive relations (`(2.3)`–`(2.8)`) of
-`arXiv:2104.11131v1`.
+`arXiv:2104.11131v2`.
 
 ## Main declarations
 
@@ -53,7 +53,7 @@ Definition 1 (``) and constitutive relations (`(2.3)`–`(2.8)`) of
 
 ## Source correspondence
 
-- `Power_law_revision.tex` (`arXiv:2104.11131v1`):
+- `Power_law_revision.tex` (`arXiv:2104.11131v2`):
   ``, ``, ``, ``, ``,
   ``, ``, ``, ``, ``,
   ``, ``, ``.
@@ -341,7 +341,7 @@ theorem powerBHat_def (e : PowerLawExponents) (κ : ℝ)
             (((δ / η) ^ (1 + e.β j i) - δ / η) / (1 - δ / η) +
               e.β j i * (δ / η) ^ (1 + e.β j i)) := by rfl
 
-/-- The formula written in `(2.5b)` of `arXiv:2104.11131v1`, which restricts to $j \in J, i \in I_j$
+/-- The formula written in `(2.5b)` of `arXiv:2104.11131v2`, which restricts to $j \in J, i \in I_j$
 while subtracting $1$ instead of $\delta/\eta$. -/
 noncomputable def paperPowerBHat (e : PowerLawExponents) (κ : ℝ)
     (α : (j : Fin e.m) → Fin (e.n j) → ℝ) (δ η : ℝ) : ℝ :=

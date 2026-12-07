@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tor Lattimore, Botao Hao, "Bandit Phase
-   Retrieval", arXiv:2106.01660 (v1), https://arxiv.org/abs/2106.01660. Original paper copyright
+   Retrieval", arXiv:2106.01660 (v2), https://arxiv.org/abs/2106.01660. Original paper copyright
    (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import TauCeti.Analysis.Normed.Module.CoveringNumber
 This module formalizes the continuous covering-number concentration inequality
 (``) and subspace-dimension concentration bounds (``) from
 Appendix B (``, `rank-1.tex` lines 791–851) of *Bandit Phase Retrieval*
-(`arXiv:2106.01660v1`) under standard Lean axioms.
+(`arXiv:2106.01660v2`) under standard Lean axioms.
 
 ## Main declarations
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. L. Agore, G. Militaru, "Unified products
-   for Jordan algebras. Applications", arXiv:2107.04970v2, https://arxiv.org/abs/2107.04970, DOI:
+   for Jordan algebras. Applications", arXiv:2107.04970v4, https://arxiv.org/abs/2107.04970, DOI:
    https://doi.org/10.1016/j.jpaa.2022.107268. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -20,7 +20,7 @@ import Mathlib.Tactic.NormNum
 Formalization of the compatibility conditions `(E1)`–`(E7)` for flag data, codimension-one
 characterization, equivalence relation on flag data, classification `FlagClass k A ≃ Jext ι`, and
 a strictly non-associative `2`-dimensional flag Jordan algebra witness from Section 2 of A. L.
-Agore and G. Militaru, *Unified products for Jordan algebras. Applications* (`arXiv:2107.04970v2`):
+Agore and G. Militaru, *Unified products for Jordan algebras. Applications* (`arXiv:2107.04970v4`):
 
 1. **Compatibility equations and codimension-one reconstruction**:
    `preFlagDatum_satisfiesE1_to_E7_iff`, `codim_one_of_injective_iff_exists_flagAlgebra`,

@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2101.08766"
-  description: "Lean 4 formalization of \"Supersymmetries in non-equilibrium Langevin dynamics\" (arXiv:2101.08766v1)."
+  description: "Lean 4 formalization of \"Supersymmetries in non-equilibrium Langevin dynamics\" (arXiv:2101.08766v4)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -25,7 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2101.08766"
     source_category: "arxiv"
     arxiv: "2101.08766"
-    arxiv_version: "v1"
+    arxiv_version: "v4"
     submitted_date: "2021-01-21"
     updated_date: "2021-10-20"
     doi: "10.1103/PhysRevE.104.044120"

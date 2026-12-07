@@ -35,6 +35,10 @@ from *Randomized Multiple Model Multiple Hypothesis Tracking* (`arXiv:2105.01379
   `Papers.arxiv_2105_01379.meanStackedMeasMatrix`,
   `Papers.arxiv_2105_01379.targetEffectiveMeasCov`,
   `Papers.arxiv_2105_01379.multiTargetEffectiveMeasCov`,
+  `Papers.arxiv_2105_01379.measRowRealization`,
+  `Papers.arxiv_2105_01379.meanMeasRow`,
+  `Papers.arxiv_2105_01379.rowwiseMeasNoiseBlockCov`,
+  `Papers.arxiv_2105_01379.rowwiseMultiTargetEffectiveMeasCov`,
   `Papers.arxiv_2105_01379.meanMultiTargetStateMatrix`,
   `Papers.arxiv_2105_01379.multiTargetEffectiveProcessCov`,
   `Papers.arxiv_2105_01379.blockDiagRect_transition_spread_eq`,
@@ -64,16 +68,21 @@ from *Randomized Multiple Model Multiple Hypothesis Tracking* (`arXiv:2105.01379
 
 ## Source correspondence
 
-- Sections 3.2–3.4 (``–``), Corollary 1 (``), and
-  Appendix D (``).
-- Section 4 (``, ``).
+- Sections 3.2–3.4 (Eqs. 3.22–3.40), Corollary 1, and Appendix D (Eq. A3).
+- Section 4 (kinematic CV/CT models, process noise Eq. `cov`, and IMM transition matrices).
 
 ## Formalization notes
 
-None.
+- `targetEffectiveMeasCov` and `multiTargetEffectiveMeasCov` formalize the target-wise remark
+  formula from Section 3.4, while `rowwiseMeasNoiseBlockCov` and
+  `rowwiseMultiTargetEffectiveMeasCov` formalize the row-wise Section 3.2 / Eq. (3.38) / Appendix D
+  formulation (`blockDiagRect` of $m \times m$ blocks with unit weighting on `Rk`); both coincide
+  with `blockDiagRect Rk` for unshared measurements.
+- `processNoiseCov` uses the balanced `(0, 0)` entry `\Delta T^3 / 3` rather than the printed
+  Section 4 typo `\Delta T^3` (retained separately as `processNoiseCovPrinted`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_01379
 
@@ -86,7 +95,7 @@ section MultiTargetRandomized
 variable {T R1 S1 n m : Type*}
 
 /-- Elementary block-column measurement matrix realization `\mathbf{E}_{R_1, r_1} ⊗ \mathbf{H}`. -/
-def singleTargetMeasRealization [DecidableEq R1] (H : Matrix m n ℝ) (r1 : R1) :
+@[expose] def singleTargetMeasRealization [DecidableEq R1] (H : Matrix m n ℝ) (r1 : R1) :
     Matrix (R1 × m) n ℝ := Matrix.of fun rm j ↦ if rm.1 = r1 then H rm.2 j else 0
 /-- Definitional expansion of `singleTargetMeasRealization`. -/
 theorem singleTargetMeasRealization_def [DecidableEq R1] (H : Matrix m n ℝ) (r1 : R1) :
@@ -98,7 +107,7 @@ theorem singleTargetMeasRealization_def [DecidableEq R1] (H : Matrix m n ℝ) (r
     singleTargetMeasRealization H r1 (r, i) j = if r = r1 then H i j else 0 := rfl
 
 /-- Option-indexed measurement matrix realization `\mathbf{h}_{k+1}^{\tau, r_1}` for target `τ`. -/
-def targetMeasMatrixOption [DecidableEq R1] (H : Matrix m n ℝ) :
+@[expose] def targetMeasMatrixOption [DecidableEq R1] (H : Matrix m n ℝ) :
     Option R1 → Matrix (R1 × m) n ℝ
   | none => 0
   | some r1 => singleTargetMeasRealization H r1
@@ -111,7 +120,7 @@ def targetMeasMatrixOption [DecidableEq R1] (H : Matrix m n ℝ) :
     targetMeasMatrixOption H (some r1) = singleTargetMeasRealization H r1 := rfl
 
 /-- Mean measurement matrix `\bar{\mathbf{h}}_{k+1}^\tau` for target `τ`. -/
-def meanTargetMeasMatrix [Fintype R1] [DecidableEq R1]
+@[expose] def meanTargetMeasMatrix [Fintype R1] [DecidableEq R1]
     (H : Matrix m n ℝ) (Ph : T → Option R1 → ℝ) (τ : T) : Matrix (R1 × m) n ℝ :=
   ∑ rOpt : Option R1, Ph τ rOpt • targetMeasMatrixOption H rOpt
 /-- Definitional expansion of `meanTargetMeasMatrix`. -/
@@ -135,8 +144,8 @@ theorem meanTargetMeasMatrix_eq_sum_valid [Fintype R1] [DecidableEq R1]
   simp [Matrix.sum_apply, singleTargetMeasRealization_apply]
 
 /-- Stacked multi-target measurement matrix `\mathbf{h}_{k+1} = [\mathbf{h}_{k+1}^1, \dots]`. -/
-def stackedMeasMatrix (hTarget : T → Matrix (R1 × m) n ℝ) : Matrix (R1 × m) (T × n) ℝ :=
-  Matrix.of fun rm τj ↦ hTarget τj.1 rm τj.2
+@[expose] def stackedMeasMatrix (hTarget : T → Matrix (R1 × m) n ℝ) :
+    Matrix (R1 × m) (T × n) ℝ := Matrix.of fun rm τj ↦ hTarget τj.1 rm τj.2
 /-- Definitional expansion of `stackedMeasMatrix`. -/
 theorem stackedMeasMatrix_def (hTarget : T → Matrix (R1 × m) n ℝ) :
     stackedMeasMatrix hTarget = Matrix.of (fun rm τj ↦ hTarget τj.1 rm τj.2) := rfl
@@ -146,7 +155,7 @@ theorem stackedMeasMatrix_def (hTarget : T → Matrix (R1 × m) n ℝ) :
     stackedMeasMatrix hTarget (r1, i) (τ, j) = hTarget τ (r1, i) j := rfl
 
 /-- Mean stacked multi-target measurement matrix `\bar{\mathbf{h}}_{k+1}`. -/
-def meanStackedMeasMatrix [Fintype R1] [DecidableEq R1]
+@[expose] def meanStackedMeasMatrix [Fintype R1] [DecidableEq R1]
     (H : Matrix m n ℝ) (Ph : T → Option R1 → ℝ) : Matrix (R1 × m) (T × n) ℝ :=
   stackedMeasMatrix (meanTargetMeasMatrix H Ph)
 /-- Definitional expansion of `meanStackedMeasMatrix`. -/
@@ -160,7 +169,7 @@ def meanStackedMeasMatrix [Fintype R1] [DecidableEq R1]
   simp [meanStackedMeasMatrix_def]
 
 /-- Elementary measurement noise block for option-indexed measurement `rOpt : Option R1`. -/
-def measNoiseBlock [DecidableEq R1] (Rk : R1 → Matrix m m ℝ) :
+@[expose] def measNoiseBlock [DecidableEq R1] (Rk : R1 → Matrix m m ℝ) :
     Option R1 → Matrix (R1 × m) (R1 × m) ℝ
   | none => 0
   | some r1 => Matrix.of fun rm rm' ↦
@@ -175,7 +184,7 @@ def measNoiseBlock [DecidableEq R1] (Rk : R1 → Matrix m m ℝ) :
       if r = r1 ∧ r' = r1 then Rk r1 i j else 0 := rfl
 
 /-- Analytical per-target effective measurement noise covariance contribution. -/
-def targetEffectiveMeasCov [Fintype R1] [DecidableEq R1] [Fintype n]
+@[expose] def targetEffectiveMeasCov [Fintype R1] [DecidableEq R1] [Fintype n]
     (H : Matrix m n ℝ) (Ph : T → Option R1 → ℝ) (Rk : R1 → Matrix m m ℝ)
     (ExxTarget : T → Matrix n n ℝ) (τ : T) : Matrix (R1 × m) (R1 × m) ℝ :=
   ∑ rOpt : Option R1, Ph τ rOpt •
@@ -194,7 +203,7 @@ def targetEffectiveMeasCov [Fintype R1] [DecidableEq R1] [Fintype n]
 
 /-- Analytical multi-target effective measurement noise covariance decomposition
 `\widetilde{\mathbf{R}}_{k+1} = ∑_{\tau=1}^T (\widetilde{\mathbf{R}}_{k+1})_{(\tau)}`. -/
-def multiTargetEffectiveMeasCov [Fintype T] [Fintype R1] [DecidableEq R1] [Fintype n]
+@[expose] def multiTargetEffectiveMeasCov [Fintype T] [Fintype R1] [DecidableEq R1] [Fintype n]
     (H : Matrix m n ℝ) (Ph : T → Option R1 → ℝ) (Rk : R1 → Matrix m m ℝ)
     (ExxTarget : T → Matrix n n ℝ) : Matrix (R1 × m) (R1 × m) ℝ :=
   ∑ τ : T, targetEffectiveMeasCov H Ph Rk ExxTarget τ
@@ -230,16 +239,174 @@ theorem targetEffectiveMeasCov_of_deterministic [Fintype R1] [DecidableEq R1] [F
   · intro rOpt _ hr; rw [h0 rOpt hr, zero_smul]
   · intro hmem; exact (hmem (Finset.mem_univ _)).elim
 
+/-- Row-wise measurement matrix realization `\mathbf{h}_{k+1}^{r_1}` (Section 3.2): places `H`
+in column-block `τ` for `some τ` and `0` for `none` (unassociated / born-track measurement). -/
+@[expose] def measRowRealization [DecidableEq T] (H : Matrix m n ℝ) :
+    Option T → Matrix m (T × n) ℝ
+  | none => 0
+  | some τ => Matrix.of fun i τj ↦ if τj.1 = τ then H i τj.2 else 0
+/-- Evaluation of `measRowRealization` at `none`. -/
+@[simp, grind =] theorem measRowRealization_none [DecidableEq T] (H : Matrix m n ℝ) :
+    measRowRealization H (none : Option T) = 0 := rfl
+/-- Entrywise evaluation of `measRowRealization` at `some τ`. -/
+@[simp, grind =] theorem measRowRealization_some_apply [DecidableEq T]
+    (H : Matrix m n ℝ) (τ τ' : T) (i : m) (j : n) :
+    measRowRealization H (some τ) i (τ', j) = if τ' = τ then H i j else 0 := rfl
+
+/-- Mean measurement row `\bar{\mathbf{h}}_{k+1}^{r_1}` for measurement `r_1` (Section 3.2). -/
+@[expose] def meanMeasRow [Fintype T] [DecidableEq T]
+    (H : Matrix m n ℝ) (Ph : T → Option R1 → ℝ) (r1 : R1) : Matrix m (T × n) ℝ :=
+  ∑ τ : T, Ph τ (some r1) • measRowRealization H (some τ)
+/-- Definitional expansion of `meanMeasRow`. -/
+@[simp, grind =] theorem meanMeasRow_def [Fintype T] [DecidableEq T]
+    (H : Matrix m n ℝ) (Ph : T → Option R1 → ℝ) (r1 : R1) :
+    meanMeasRow H Ph r1 = ∑ τ : T, Ph τ (some r1) • measRowRealization H (some τ) := rfl
+/-- Entrywise evaluation of `meanMeasRow`. -/
+@[simp, grind =] theorem meanMeasRow_apply [Fintype T] [DecidableEq T]
+    (H : Matrix m n ℝ) (Ph : T → Option R1 → ℝ) (r1 : R1) (i : m) (τ : T) (j : n) :
+    meanMeasRow H Ph r1 i (τ, j) = Ph τ (some r1) * H i j := by
+  simp [meanMeasRow_def, Matrix.sum_apply]
+
+/-- Stacking the row-wise mean matrices `meanMeasRow H Ph r1` vertically coincides with
+`meanStackedMeasMatrix H Ph`. -/
+theorem stacked_meanMeasRow_eq_meanStackedMeasMatrix [Fintype T] [DecidableEq T]
+    [Fintype R1] [DecidableEq R1] (H : Matrix m n ℝ) (Ph : T → Option R1 → ℝ) :
+    Matrix.of (fun rm τj ↦ meanMeasRow H Ph rm.1 rm.2 τj) = meanStackedMeasMatrix H Ph := by
+  ext ⟨r1, i⟩ ⟨τ, j⟩
+  simp
+
+/-- Row-wise `m × m` diagonal block of `\widetilde{\mathbf{R}}_{k+1}` at measurement `r1`
+(Section 3.2, Eq. (3.38), and Appendix D): raw noise `Rk r1` plus centered row-matrix spread
+weighted by `Ph τ (some r1)` and residual unassociated weight `1 - ∑ τ, Ph τ (some r1)`. -/
+@[expose] def rowwiseMeasNoiseBlockCov [Fintype T] [DecidableEq T] [Fintype n]
+    (H : Matrix m n ℝ) (Ph : T → Option R1 → ℝ) (Rk : R1 → Matrix m m ℝ)
+    (Exx : Matrix (T × n) (T × n) ℝ) (r1 : R1) : Matrix m m ℝ :=
+  Rk r1 +
+    (∑ τ : T, Ph τ (some r1) •
+      ((measRowRealization H (some τ) - meanMeasRow H Ph r1) * Exx *
+        (measRowRealization H (some τ) - meanMeasRow H Ph r1)ᵀ)) +
+    (1 - ∑ τ : T, Ph τ (some r1)) •
+      (meanMeasRow H Ph r1 * Exx * (meanMeasRow H Ph r1)ᵀ)
+
+/-- Definitional expansion of `rowwiseMeasNoiseBlockCov`. -/
+@[simp, grind =] theorem rowwiseMeasNoiseBlockCov_def [Fintype T] [DecidableEq T] [Fintype n]
+    (H : Matrix m n ℝ) (Ph : T → Option R1 → ℝ) (Rk : R1 → Matrix m m ℝ)
+    (Exx : Matrix (T × n) (T × n) ℝ) (r1 : R1) :
+    rowwiseMeasNoiseBlockCov H Ph Rk Exx r1 =
+      Rk r1 +
+        (∑ τ : T, Ph τ (some r1) •
+          ((measRowRealization H (some τ) - meanMeasRow H Ph r1) * Exx *
+            (measRowRealization H (some τ) - meanMeasRow H Ph r1)ᵀ)) +
+        (1 - ∑ τ : T, Ph τ (some r1)) •
+          (meanMeasRow H Ph r1 * Exx * (meanMeasRow H Ph r1)ᵀ) := rfl
+
+/-- Row-wise block-diagonal effective measurement noise covariance `\widetilde{\mathbf{R}}_{k+1}`
+from Section 3.2, Eq. (3.38), and Appendix D (each block has size `m × m`). -/
+@[expose] def rowwiseMultiTargetEffectiveMeasCov [Fintype T] [DecidableEq T]
+    [DecidableEq R1] [Fintype n]
+    (H : Matrix m n ℝ) (Ph : T → Option R1 → ℝ) (Rk : R1 → Matrix m m ℝ)
+    (Exx : Matrix (T × n) (T × n) ℝ) : Matrix (R1 × m) (R1 × m) ℝ :=
+  Matrix.blockDiagRect (rowwiseMeasNoiseBlockCov H Ph Rk Exx)
+
+/-- Definitional expansion of `rowwiseMultiTargetEffectiveMeasCov`. -/
+@[simp, grind =] theorem rowwiseMultiTargetEffectiveMeasCov_def [Fintype T] [DecidableEq T]
+    [DecidableEq R1] [Fintype n]
+    (H : Matrix m n ℝ) (Ph : T → Option R1 → ℝ) (Rk : R1 → Matrix m m ℝ)
+    (Exx : Matrix (T × n) (T × n) ℝ) :
+    rowwiseMultiTargetEffectiveMeasCov H Ph Rk Exx =
+      Matrix.blockDiagRect (rowwiseMeasNoiseBlockCov H Ph Rk Exx) := rfl
+
+/-- Positive semidefiniteness of `rowwiseMeasNoiseBlockCov` under sub-probability weights
+`0 ≤ Ph τ (some r1)` and `∑ τ, Ph τ (some r1) ≤ 1`. -/
+theorem posSemidef_rowwiseMeasNoiseBlockCov [Fintype T] [DecidableEq T] [Fintype n]
+    (H : Matrix m n ℝ) (Ph : T → Option R1 → ℝ) (Rk : R1 → Matrix m m ℝ)
+    (Exx : Matrix (T × n) (T × n) ℝ) (r1 : R1)
+    (hNonneg : ∀ τ : T, 0 ≤ Ph τ (some r1)) (hSumLe : ∑ τ : T, Ph τ (some r1) ≤ 1)
+    (hR : (Rk r1).PosSemidef) (hExx : Exx.PosSemidef) :
+    (rowwiseMeasNoiseBlockCov H Ph Rk Exx r1).PosSemidef := by
+  rw [rowwiseMeasNoiseBlockCov_def]
+  refine (hR.add (posSemidef_sum Finset.univ fun τ _ ↦ ?_)).add ?_
+  · exact (hExx.mul_mul_conjTranspose_same _).smul (hNonneg τ)
+  · exact (hExx.mul_mul_conjTranspose_same _).smul (sub_nonneg.mpr hSumLe)
+
+/-- Positive semidefiniteness of `rowwiseMultiTargetEffectiveMeasCov`. -/
+theorem posSemidef_rowwiseMultiTargetEffectiveMeasCov [Fintype T] [DecidableEq T]
+    [Finite R1] [DecidableEq R1] [Fintype n] [Finite m]
+    (H : Matrix m n ℝ) (Ph : T → Option R1 → ℝ) (Rk : R1 → Matrix m m ℝ)
+    (Exx : Matrix (T × n) (T × n) ℝ)
+    (hNonneg : ∀ τ r1, 0 ≤ Ph τ (some r1)) (hSumLe : ∀ r1, ∑ τ : T, Ph τ (some r1) ≤ 1)
+    (hR : ∀ r1, (Rk r1).PosSemidef) (hExx : Exx.PosSemidef) :
+    (rowwiseMultiTargetEffectiveMeasCov H Ph Rk Exx).PosSemidef := by
+  let _ : Fintype R1 := Fintype.ofFinite R1
+  let _ : Fintype m := Fintype.ofFinite m
+  have hBlk : ∀ r1, (rowwiseMeasNoiseBlockCov H Ph Rk Exx r1).PosSemidef := fun r1 ↦
+    posSemidef_rowwiseMeasNoiseBlockCov H Ph Rk Exx r1 (fun τ ↦ hNonneg τ r1) (hSumLe r1)
+      (hR r1) hExx
+  have hSymm : (rowwiseMultiTargetEffectiveMeasCov H Ph Rk Exx).IsSymm := by
+    ext ⟨r1, i⟩ ⟨r2, j⟩
+    simp only [rowwiseMultiTargetEffectiveMeasCov_def, Matrix.transpose_apply, blockDiagRect_apply]
+    by_cases h : r1 = r2
+    · subst h
+      simpa only [↓reduceIte, star_trivial] using (hBlk r1).isHermitian.apply i j
+    · simp [Ne.symm h, h]
+  refine PosSemidef.of_dotProduct_mulVec_nonneg hSymm fun x ↦ ?_
+  have hSum : star x ⬝ᵥ (rowwiseMultiTargetEffectiveMeasCov H Ph Rk Exx *ᵥ x) =
+      ∑ r1 : R1, star (fun i ↦ x (r1, i)) ⬝ᵥ
+        (rowwiseMeasNoiseBlockCov H Ph Rk Exx r1 *ᵥ fun i ↦ x (r1, i)) := by
+    simp only [star_trivial, dotProduct, mulVec, Fintype.sum_prod_type,
+      rowwiseMultiTargetEffectiveMeasCov_def, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun r1 _ ↦ Finset.sum_congr rfl fun i _ ↦ ?_
+    rw [Finset.sum_eq_single r1]
+    · simp
+    · intro r2 _ hr2
+      exact Finset.sum_eq_zero fun j _ ↦ by simp [hr2.symm]
+    · intro hm; exact (hm (Finset.mem_univ _)).elim
+  rw [hSum]
+  exact Finset.sum_nonneg fun r1 _ ↦ (hBlk r1).dotProduct_mulVec_nonneg _
+
+/-- When measurement `r1` is deterministically associated with target `τ0`, `meanMeasRow` equals
+`measRowRealization H (some τ0)` and `rowwiseMeasNoiseBlockCov` reduces to `Rk r1`. -/
+theorem rowwiseMeasNoiseBlockCov_of_deterministic [Fintype T] [DecidableEq T] [Fintype n]
+    (H : Matrix m n ℝ) (Ph : T → Option R1 → ℝ) (Rk : R1 → Matrix m m ℝ)
+    (Exx : Matrix (T × n) (T × n) ℝ) (r1 : R1) (τ0 : T)
+    (h1 : Ph τ0 (some r1) = 1) (h0 : ∀ τ, τ ≠ τ0 → Ph τ (some r1) = 0) :
+    rowwiseMeasNoiseBlockCov H Ph Rk Exx r1 = Rk r1 := by
+  have hMean : meanMeasRow H Ph r1 = measRowRealization H (some τ0) := by
+    rw [meanMeasRow_def, Finset.sum_eq_single τ0]
+    · rw [h1, one_smul]
+    · intro τ _ hτ; rw [h0 τ hτ, zero_smul]
+    · intro hm; exact (hm (Finset.mem_univ _)).elim
+  have hSum : ∑ τ : T, Ph τ (some r1) = 1 := by
+    rw [Finset.sum_eq_single τ0 (fun τ _ hτ ↦ h0 τ hτ) (fun hm ↦ (hm (Finset.mem_univ _)).elim),
+      h1]
+  rw [rowwiseMeasNoiseBlockCov_def, hSum, sub_self, zero_smul, add_zero, Finset.sum_eq_single τ0]
+  · rw [hMean, sub_self, Matrix.zero_mul, Matrix.zero_mul, smul_zero, add_zero]
+  · intro τ _ hτ; rw [h0 τ hτ, zero_smul]
+  · intro hm; exact (hm (Finset.mem_univ _)).elim
+
+/-- When every real measurement `r1` is deterministically associated with some target `τ0 r1`,
+`rowwiseMultiTargetEffectiveMeasCov` equals `Matrix.blockDiagRect Rk`. -/
+theorem rowwiseMultiTargetEffectiveMeasCov_of_unshared [Fintype T] [DecidableEq T]
+    [DecidableEq R1] [Fintype n]
+    (H : Matrix m n ℝ) (Ph : T → Option R1 → ℝ) (Rk : R1 → Matrix m m ℝ)
+    (Exx : Matrix (T × n) (T × n) ℝ)
+    (hDet : ∀ r1 : R1, ∃ τ0 : T, Ph τ0 (some r1) = 1 ∧ ∀ τ, τ ≠ τ0 → Ph τ (some r1) = 0) :
+    rowwiseMultiTargetEffectiveMeasCov H Ph Rk Exx = Matrix.blockDiagRect Rk := by
+  rw [rowwiseMultiTargetEffectiveMeasCov_def]
+  refine congrArg Matrix.blockDiagRect (funext fun r1 ↦ ?_)
+  rcases hDet r1 with ⟨τ0, h1, h0⟩
+  exact rowwiseMeasNoiseBlockCov_of_deterministic H Ph Rk Exx r1 τ0 h1 h0
+
 /-- Mean state transition matrix `\bar{\mathbf{f}}_k^\tau` for target `τ`. -/
-def meanTargetStateMatrix [Fintype S1] (Pf : T → S1 → ℝ) (Fk : S1 → Matrix n n ℝ) (τ : T) :
-    Matrix n n ℝ := meanStateMatrix (Pf τ) Fk
+@[expose] def meanTargetStateMatrix [Fintype S1] (Pf : T → S1 → ℝ) (Fk : S1 → Matrix n n ℝ)
+    (τ : T) : Matrix n n ℝ := meanStateMatrix (Pf τ) Fk
 /-- Definitional expansion of `meanTargetStateMatrix`. -/
 @[simp, grind =] theorem meanTargetStateMatrix_def [Fintype S1]
     (Pf : T → S1 → ℝ) (Fk : S1 → Matrix n n ℝ) (τ : T) :
     meanTargetStateMatrix Pf Fk τ = ∑ s1 : S1, Pf τ s1 • Fk s1 := rfl
 
 /-- Multi-target block-diagonal mean state transition matrix `\overline{\mathbf{F}}_k`. -/
-def meanMultiTargetStateMatrix [DecidableEq T] [Fintype S1]
+@[expose] def meanMultiTargetStateMatrix [DecidableEq T] [Fintype S1]
     (Pf : T → S1 → ℝ) (Fk : S1 → Matrix n n ℝ) : Matrix (T × n) (T × n) ℝ :=
   Matrix.blockDiagRect (meanTargetStateMatrix Pf Fk)
 /-- Definitional expansion of `meanMultiTargetStateMatrix`. -/
@@ -248,7 +415,7 @@ def meanMultiTargetStateMatrix [DecidableEq T] [Fintype S1]
     meanMultiTargetStateMatrix Pf Fk = Matrix.blockDiagRect (meanTargetStateMatrix Pf Fk) := rfl
 
 /-- Per-target effective process noise covariance `\widetilde{\mathbf{Q}}_k^\tau` for target `τ`. -/
-def targetEffectiveProcessCov [Fintype n] [Fintype S1]
+@[expose] def targetEffectiveProcessCov [Fintype n] [Fintype S1]
     (Pf : T → S1 → ℝ) (Fk : S1 → Matrix n n ℝ) (Qk : S1 → Matrix n n ℝ)
     (ExxTarget : T → Matrix n n ℝ) (τ : T) : Matrix n n ℝ :=
   ∑ s1 : S1, Pf τ s1 •
@@ -273,7 +440,7 @@ theorem targetEffectiveProcessCov_eq_effectiveProcessCov [Fintype n] [Fintype S1
     meanTargetStateMatrix_def, meanStateMatrix_def, add_comm]
 
 /-- Block-diagonal multi-target effective process noise covariance `\widetilde{\mathbf{Q}}_k`. -/
-def multiTargetEffectiveProcessCov [DecidableEq T] [Fintype n] [Fintype S1]
+@[expose] def multiTargetEffectiveProcessCov [DecidableEq T] [Fintype n] [Fintype S1]
     (Pf : T → S1 → ℝ) (Fk : S1 → Matrix n n ℝ) (Qk : S1 → Matrix n n ℝ)
     (ExxTarget : T → Matrix n n ℝ) : Matrix (T × n) (T × n) ℝ :=
   Matrix.blockDiagRect (targetEffectiveProcessCov Pf Fk Qk ExxTarget)
@@ -352,7 +519,7 @@ theorem pinv_blockDiagRect [Fintype U] [DecidableEq U] [Fintype m]
     exact congrArg Matrix.blockDiagRect (funext fun i ↦ (isHermitian_pinv_mul (A i)).eq)
 
 /-- Unshared measurement `m × m` innovation covariance block `\mathbf{A}_i`. -/
-def unsharedTargetInnovBlock [Fintype n]
+@[expose] def unsharedTargetInnovBlock [Fintype n]
     (H : Matrix m n ℝ) (Ppred : U → Matrix n n ℝ) (R : U → Matrix m m ℝ) (i : U) :
     Matrix m m ℝ := H * Ppred i * Hᵀ + R i
 /-- Definitional expansion of `unsharedTargetInnovBlock`. -/
@@ -362,7 +529,7 @@ def unsharedTargetInnovBlock [Fintype n]
 
 /-- Partitioned multi-target mean measurement matrix
 `\bar{\mathbf{h}}_{k+1} = \mathrm{diag}(H, \dots, H, \bar{\mathbf{h}}_{\mathrm{sh}})`. -/
-def partitionedMeanMeasMatrix {Tsh : Type*} [DecidableEq U]
+@[expose] def partitionedMeanMeasMatrix {Tsh : Type*} [DecidableEq U]
     (H : Matrix m n ℝ) (HbarSh : Matrix (Sh × m) (Tsh × n) ℝ) :
     Matrix ((U × m) ⊕ (Sh × m)) ((U × n) ⊕ (Tsh × n)) ℝ :=
   fromBlocks (Matrix.blockDiagRect (fun _ : U ↦ H)) 0 0 HbarSh
@@ -375,7 +542,7 @@ def partitionedMeanMeasMatrix {Tsh : Type*} [DecidableEq U]
 /-- Block-diagonal innovation covariance matrix
 `\mathbf{S}_{k+1} = \mathrm{diag}(\mathbf{A}_1, \dots, \mathbf{A}_{R_1 - \hat{R}_1}, \mathbf{B})`.
 -/
-def partitionedInnovCov [DecidableEq U]
+@[expose] def partitionedInnovCov [DecidableEq U]
     (A : U → Matrix m m ℝ) (B : Matrix (Sh × m) (Sh × m) ℝ) :
     Matrix ((U × m) ⊕ (Sh × m)) ((U × m) ⊕ (Sh × m)) ℝ :=
   fromBlocks (Matrix.blockDiagRect A) 0 0 B
@@ -410,20 +577,21 @@ theorem pinv_partitionedInnovCov [Fintype U] [DecidableEq U] [Fintype Sh] [Finty
     pinv_blockDiagRect]
 
 /-- Full cubic matrix-inversion operation count `(R_1 m)^3`. -/
-def fullInversionComplexity (R1 m : ℕ) : ℕ := (R1 * m) ^ 3
+@[expose] def fullInversionComplexity (R1 m : ℕ) : ℕ := (R1 * m) ^ 3
 /-- Definitional expansion of `fullInversionComplexity`. -/
 theorem fullInversionComplexity_def (R1 m : ℕ) :
     fullInversionComplexity R1 m = (R1 * m) ^ 3 := rfl
 
 /-- Block-decomposed cubic matrix-inversion operation count
 `(R_1 - \hat{R}_1) m^3 + (\hat{R}_1 m)^3`. -/
-def blockInversionComplexity (R1 R1hat m : ℕ) : ℕ := (R1 - R1hat) * m ^ 3 + (R1hat * m) ^ 3
+@[expose] def blockInversionComplexity (R1 R1hat m : ℕ) : ℕ :=
+  (R1 - R1hat) * m ^ 3 + (R1hat * m) ^ 3
 /-- Definitional expansion of `blockInversionComplexity`. -/
 theorem blockInversionComplexity_def (R1 R1hat m : ℕ) :
     blockInversionComplexity R1 R1hat m = (R1 - R1hat) * m ^ 3 + (R1hat * m) ^ 3 := rfl
 
 /-- Standard Kalman filter unshared matrix-inversion complexity `R_1 m^3` when `\hat{R}_1 = 0`. -/
-def unsharedKFInversionComplexity (R1 m : ℕ) : ℕ := R1 * m ^ 3
+@[expose] def unsharedKFInversionComplexity (R1 m : ℕ) : ℕ := R1 * m ^ 3
 /-- Definitional expansion of `unsharedKFInversionComplexity`. -/
 theorem unsharedKFInversionComplexity_def (R1 m : ℕ) :
     unsharedKFInversionComplexity R1 m = R1 * m ^ 3 := rfl
@@ -549,7 +717,8 @@ private lemma det_fin_four (M : Matrix (Fin 4) (Fin 4) ℝ) :
   ring
 
 /-- Two-dimensional position measurement matrix `\mathbf{H}` on `Fin 2 × Fin 4`. -/
-def kinematicMeasMatrix : Matrix (Fin 2) (Fin 4) ℝ := Matrix.of ![![1, 0, 0, 0], ![0, 0, 1, 0]]
+@[expose] def kinematicMeasMatrix : Matrix (Fin 2) (Fin 4) ℝ :=
+  Matrix.of ![![1, 0, 0, 0], ![0, 0, 1, 0]]
 /-- Definitional expansion of `kinematicMeasMatrix`. -/
 theorem kinematicMeasMatrix_def :
     kinematicMeasMatrix = Matrix.of ![![(1 : ℝ), 0, 0, 0], ![0, 0, 1, 0]] := rfl
@@ -566,7 +735,7 @@ theorem kinematicMeasMatrix_def :
   fin_cases i <;> fin_cases j <;> simp [kinematicMeasMatrix, Matrix.mul_apply, Fin.sum_univ_four]
 
 /-- Constant Velocity (CV) state transition matrix `\mathbf{F}_{CV}(\Delta t)` on `Fin 4`. -/
-def cvTransitionMatrix (dt : ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
+@[expose] def cvTransitionMatrix (dt : ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
   Matrix.of ![![1, dt, 0, 0], ![0, 1, 0, 0], ![0, 0, 1, dt], ![0, 0, 0, 1]]
 /-- Definitional expansion of `cvTransitionMatrix`. -/
 theorem cvTransitionMatrix_def (dt : ℝ) :
@@ -599,7 +768,7 @@ theorem cvTransitionMatrix_add (dt1 dt2 : ℝ) :
   rw [det_fin_four]; simp [cvTransitionMatrix]
 
 /-- Coordinated Turn (CT) state transition matrix `\mathbf{F}_{CT}(\Delta t, \omega)` on `Fin 4`. -/
-noncomputable def ctTransitionMatrix (dt ω : ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
+@[expose] noncomputable def ctTransitionMatrix (dt ω : ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
   Matrix.of
     ![![1, Real.sin (ω * dt) / ω, 0, -(1 - Real.cos (ω * dt)) / ω],
       ![0, Real.cos (ω * dt), 0, -Real.sin (ω * dt)],
@@ -647,7 +816,7 @@ theorem ctTransitionMatrix_preserves_speed_sq (dt ω x vx y vy : ℝ) :
 
 /-- Balanced continuous white-noise acceleration process noise covariance `\mathbf{Q}(\Delta t, q)`.
 -/
-noncomputable def processNoiseCov (dt q : ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
+@[expose] noncomputable def processNoiseCov (dt q : ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
   q • Matrix.of
     ![![dt ^ 3 / 3, dt ^ 2 / 2, 0, 0],
       ![dt ^ 2 / 2, dt, 0, 0],
@@ -663,7 +832,7 @@ noncomputable def processNoiseCov (dt q : ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
           ![0, 0, dt ^ 2 / 2, dt]] := rfl
 
 /-- Printed process noise matrix from Section 4 with `\Delta T^3` in entry `(0, 0)`. -/
-noncomputable def processNoiseCovPrinted (dt q : ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
+@[expose] noncomputable def processNoiseCovPrinted (dt q : ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
   q • Matrix.of
     ![![dt ^ 3, dt ^ 2 / 2, 0, 0],
       ![dt ^ 2 / 2, dt, 0, 0],
@@ -732,21 +901,21 @@ theorem posDef_processNoiseCov {dt q : ℝ} (hdt : 0 < dt) (hq : 0 < q) :
   exact ne_of_gt (det_processNoiseCov_pos hdt hq)
 
 /-- First IMM mode transition probability matrix `P^{(1)}` (`0.95 / 0.05` and `0.1 / 0.9`). -/
-noncomputable def immTransitionP1 : Matrix (Fin 2) (Fin 2) ℝ :=
+@[expose] noncomputable def immTransitionP1 : Matrix (Fin 2) (Fin 2) ℝ :=
   Matrix.of ![![(95 : ℝ) / 100, 5 / 100], ![1 / 10, 9 / 10]]
 /-- Definitional expansion of `immTransitionP1`. -/
 @[simp, grind =] theorem immTransitionP1_def :
     immTransitionP1 = Matrix.of ![![(95 : ℝ) / 100, 5 / 100], ![1 / 10, 9 / 10]] := rfl
 
 /-- Second IMM mode transition probability matrix `P^{(2)}` (`0.95 / 0.05` and `0.2 / 0.8`). -/
-noncomputable def immTransitionP2 : Matrix (Fin 2) (Fin 2) ℝ :=
+@[expose] noncomputable def immTransitionP2 : Matrix (Fin 2) (Fin 2) ℝ :=
   Matrix.of ![![(95 : ℝ) / 100, 5 / 100], ![2 / 10, 8 / 10]]
 /-- Definitional expansion of `immTransitionP2`. -/
 @[simp, grind =] theorem immTransitionP2_def :
     immTransitionP2 = Matrix.of ![![(95 : ℝ) / 100, 5 / 100], ![2 / 10, 8 / 10]] := rfl
 
 /-- Third IMM mode transition probability matrix `P^{(3)}` (`0.95 / 0.05` and `0.3 / 0.7`). -/
-noncomputable def immTransitionP3 : Matrix (Fin 2) (Fin 2) ℝ :=
+@[expose] noncomputable def immTransitionP3 : Matrix (Fin 2) (Fin 2) ℝ :=
   Matrix.of ![![(95 : ℝ) / 100, 5 / 100], ![3 / 10, 7 / 10]]
 /-- Definitional expansion of `immTransitionP3`. -/
 @[simp, grind =] theorem immTransitionP3_def :
@@ -780,12 +949,12 @@ end KinematicModels
 section ConcreteBenchmark
 
 /-- Two-model kinematic state transition ensemble on `Fin 4` with `\Delta t = 1`. -/
-noncomputable def benchmarkModelMatrices : Fin 2 → Matrix (Fin 4) (Fin 4) ℝ
+@[expose] noncomputable def benchmarkModelMatrices : Fin 2 → Matrix (Fin 4) (Fin 4) ℝ
   | 0 => cvTransitionMatrix 1
   | 1 => ctTransitionMatrix 1 1
 
 /-- Two-model process noise covariance ensemble on `Fin 4` with `q_1 = 0.01` and `q_2 = 4`. -/
-noncomputable def benchmarkProcessCovs : Fin 2 → Matrix (Fin 4) (Fin 4) ℝ
+@[expose] noncomputable def benchmarkProcessCovs : Fin 2 → Matrix (Fin 4) (Fin 4) ℝ
   | 0 => processNoiseCov 1 (1 / 100)
   | 1 => processNoiseCov 1 4
 

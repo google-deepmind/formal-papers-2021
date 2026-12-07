@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hamed Sadeghi, Sebastian Banert, Pontus
    Giselsson, "Forward--Backward Splitting with Deviations for Monotone Inclusions",
-   arXiv:2112.00776 (v1), https://arxiv.org/abs/2112.00776. Original paper copyright (c) 2021
+   arXiv:2112.00776 (v2), https://arxiv.org/abs/2112.00776. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -26,7 +26,7 @@ import TauCeti.Analysis.Normed.Module.WeakSpace.SeqCompact
 # Metric Geometry, $M$-Cocoercivity, and Weighted Opial Convergence
 
 This module formalizes the Hilbert-space preliminaries of Section 2 of
-*Forward--Backward Splitting with Deviations for Monotone Inclusions* (`arXiv:2112.00776v1`)
+*Forward--Backward Splitting with Deviations for Monotone Inclusions* (`arXiv:2112.00776v2`)
 directly on the canonical `PaperLib.Optimization.MonotoneOperator` carriers
 `IsMetricOperator`, `metricNorm`, `IsMaximalMonotone`, `opAdd`, and `ofFun`.
 
@@ -46,7 +46,7 @@ directly on the canonical `PaperLib.Optimization.MonotoneOperator` carriers
 
 ## Source correspondence
 
-- `ms.tex` (`arXiv:2112.00776v1`), Section 2 (`sec:prelim`,
+- `ms.tex` (`arXiv:2112.00776v2`), Section 2 (`sec:prelim`,
   lines 233–270) and Section 3 (`sec:alg`, line 293).
 
 ## Formalization Notes

@@ -1,5 +1,7 @@
 # On the Structure of Optimal Transportation Plans between Discrete Measures (`arXiv:2104.13106v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a Lean 4 formalization of Gennaro Auricchio and Marco Veneroni, *On the Structure of Optimal Transportation Plans between Discrete Measures* (`arXiv:2104.13106v1`, 2021). All definitions, lemmas, theorems, corollaries, examples, and remarks in the compiled preprint are formalized unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside `namespace Papers.arxiv_2104_13106`, with zero custom axioms or megatheorems.
 
 ## Source & Attribution

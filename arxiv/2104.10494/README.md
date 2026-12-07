@@ -1,5 +1,7 @@
 # On the embeddability of countably branching bundle graphs into dual spaces (`arXiv:2104.10494v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization of Yoël Perreau, *On the embeddability of countably branching bundle graphs into dual spaces* (`arXiv:2104.10494v1`), covering Introduction Theorems A, B, and C together with Sections 1–5.
 
 ## Source & Attribution
@@ -22,6 +24,8 @@ Complete Lean 4 formalization of Yoël Perreau, *On the embeddability of countab
 - `PaperLib/Analysis/BanachLocalTheory/SzlenkRenorming.lean`: equivalence `IsWeakStarAUC ↔ IsUKKStar`, `IsWeakStarAUC → szlenkIndex ≤ ω`, and the Knaust–Odell–Schlumprecht / Godefroy–Kalton–Lancien / Lancien–Procházka–Raja $p$-`AUC^*` renorming theorem.
 - `PaperLib/Analysis/SequenceSpace/JamesTreeSpace.lean`: the dyadic James tree space `SequenceSpace.JamesTreeSpace` (`JT`), completeness, separability, non-separability of `StrongDual ℝ JT`, and Girardi's `AUC` theorem for `JT^*`.
 - `PaperLib/Analysis/BanachLocalTheory/BundleGraphEmbedding.lean`: countably branching trees (`CountableTreeSeq`), compatible linear orderings, $D$-basic sequences (`IsBasicSequenceWith`), good $\ell_p$-trees (`IsGoodLpTree`, `HasAlmostIsometricGoodLpTrees`), `EquiBiLipschitzEmbeds`, unconditional base/sharpness witnesses, and the Baudier et al. obstruction and Swift embedding theorems.
+- `PaperLib/Dynamics/FixedPoints/KuratowskiMeasure.lean`: Kuratowski measure of non-compactness (`Dynamics.kuratowskiMeasure`) used in the approximate-midpoint characterization of `AMUC` (Section 3.2).
+- `PaperLib/Topology/MetricSpace/BiLipschitzDistortion.lean`: scale-invariant bi-Lipschitz distortion (`Metric.IsBiLipschitzDistortion`) used in the bundle-graph embeddability and stability theorems (Section 4.2).
 
 ### Paper Modules (`Papers/arxiv_2104_10494/`)
 - `Papers/arxiv_2104_10494/Defs.lean`: paper-level tree predicates, full subtree embeddings, weak and weak$^*$ asymptotic structure games, unconditionality, property `(*)`, approximate midpoints, $c_0$-spreading models, coarse-Lipschitz embeddings, and renorming predicates.
@@ -40,7 +44,7 @@ Complete Lean 4 formalization of Yoël Perreau, *On the embeddability of countab
 
 ## Scope Summary
 
-Every compiled definition, proposition, lemma, theorem, and corollary of `arXiv:2104.10494v1` is formalized and proved under standard Lean axioms together with one allowlisted published external Banach-space geometry theorem declared as a `megatheorem` in `PaperLib`.
+Every compiled definition, proposition, lemma, theorem, and corollary of `arXiv:2104.10494v1` is formalized and proved completely (`sorry`-free) under standard Lean axioms, building on published background results (including James and Krivine–Rosenthal finite block nondistortability, the Szlenk-index renorming theorem, Girardi's theorem for `JT^*`, Baudier et al.'s `AMUC` obstruction, and Swift's bundle-graph embedding theorem) proved under standard Lean axioms in `PaperLib`.
 
 Two minor repairable source discrepancies in `arXiv:2104.10494v1` (the $t > 0$ vs. $t \in (0, 1]$ domain in Theorem 3.4(3) and the naive non-triviality clause in Section 4.2) are formally disproved under standard Lean axioms (`Papers.arxiv_2104_10494.not_exists_unbounded_pWeakStarAUC_equiv_lp_two` and `Papers.arxiv_2104_10494.parallel_edge_counterexample_to_naive_nontrivial`) and detailed in [Formalization Notes](#formalization-notes). Sections 5.2 and 5.3 consist of open questions and remarks.
 
@@ -58,6 +62,9 @@ Two minor repairable source discrepancies in `arXiv:2104.10494v1` (the $t > 0$ v
    - **Formal counterexample** (proved under standard Lean axioms): `Papers.arxiv_2104_10494.parallel_edge_counterexample_to_naive_nontrivial` (`Papers/arxiv_2104_10494/GoodLpTrees.lean`), backed by `SimpleGraph.BundleGraph.fintype_vert_parallel_edge` and `SimpleGraph.BundleGraph.equiBiLipschitz_parallel_edge_lp_two`.
    - **Repair**: Characterize non-triviality by requiring an infinite vertex set (`SimpleGraph.BundleGraph.IsNonTrivial`, i.e., `Infinite G.Vert`), which holds for the countably branching diamond graph (`diamondGraph`) and is closed under edge replacement (`replace`) and iteration (`iterated`). All downstream embeddability and characterization theorems hold under this sharp hypothesis.
 
-### Formalization Notes
+### Conventions & Indexing Clarifications
 
-- In Section 4.3 (`cbbg_in_dual_spaces.tex:885`), under $0$-indexed natural numbers the weight $\phi(s) = |s| + \sum_{i=1}^{|s|} s_i$ satisfies $\phi(s|_1) = 1 + s_1 \ge 1$ when $s_1 = 0$; adding the tree height $n$ via $\phi(s) = n + |s| + \sum_{i=1}^{|s|} s_i$ ensures $n \le \phi(s|_1) < \dots < \phi(s|_n)$ as needed for condition $(\Box)$ in `Papers/arxiv_2104_10494/C0Spreading.lean`.
+- **Positivity guard in Proposition 2.4** (`cbbg_in_dual_spaces.tex:330, 347`, `Papers/arxiv_2104_10494/SzlenkTrees.lean`): `exists_almostBiorthogonal_weakNull_tree_of_omega_lt_szlenkIndex` includes the implicit positivity hypothesis `0 < δ`, which is used in the proof (`L347`, "fix $\delta > 0$") and matches Proposition 2.2 (`L305`).
+- **Infinite-dimensionality guard in Section 3.1 Remark 3** (`cbbg_in_dual_spaces.tex:461–465`, `Papers/arxiv_2104_10494/MidpointConvexity.lean`): `weakStarAucModulusAt_eq_iInf_ge_one` and `weakStarAmucModulusAt_eq_iInf_ge_one` include `¬ FiniteDimensional ℝ X` so that every finite-codimensional weak$^*$-closed subspace $Y \in \mathrm{cof}^*(X^*)$ has a nonempty unit sphere (matching `PaperLib`'s `AsymptoticConvexity` modulus convention and avoiding Mathlib's empty-infimum totalization `sInf ∅ = 0`).
+- **Canonical-basis convention for $c_0$-spreading models** (`cbbg_in_dual_spaces.tex:857–870`, `Papers/arxiv_2104_10494/Defs.lean`): `HasC0SpreadingModel` formalizes equivalence of the fundamental spreading sequence $(e_i)$ to the canonical unit vector basis of $c_0$, matching standard Banach-space usage and how Section 4.3 uses it (e.g., `L870`, where a $c_0$-spreading model is always generated by a weakly null sequence).
+- **0-indexed tree weight in Section 4.3** (`cbbg_in_dual_spaces.tex:885`, `Papers/arxiv_2104_10494/C0Spreading.lean`): under $0$-indexed natural numbers the weight $\phi(s) = |s| + \sum_{i=1}^{|s|} s_i$ satisfies $\phi(s|_1) = 1 + s_1 \ge 1$ when $s_1 = 0$; adding the tree height $n$ via $\phi(s) = n + |s| + \sum_{i=1}^{|s|} s_i$ ensures $n \le \phi(s|_1) < \dots < \phi(s|_n)$ as needed for condition $(\Box)$.

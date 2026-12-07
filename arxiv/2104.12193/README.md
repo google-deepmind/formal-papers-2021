@@ -1,6 +1,8 @@
 # Quantum Chirikov criterion: Two particles in a box as a toy model for a quantum gas
 
-Lean 4 formalization of Dmitry Yampolsky, N. L. Harshman, Vanja Dunjko, Zaijong Hwang, and Maxim Olshanii, *"Quantum Chirikov criterion: Two particles in a box as a toy model for a quantum gas"* (`arXiv:2104.12193v1`; SciPost Phys. 12, 035 (2022)), inside `namespace Papers.arxiv_2104_12193` (`Papers/arxiv_2104_12193.lean`).
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Dmitry Yampolsky, N. L. Harshman, Vanja Dunjko, Zaijong Hwang, and Maxim Olshanii, *"Quantum Chirikov criterion: Two particles in a box as a toy model for a quantum gas"* (`arXiv:2104.12193v4`; SciPost Phys. 12, 035 (2022)), inside `namespace Papers.arxiv_2104_12193` (`Papers/arxiv_2104_12193.lean`).
 
 All definitions, intermediate derivations, and main theorems are proved strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`. Four minor discrepancies identified in the source LaTeX (see [Formalization Notes](#formalization-notes)) are explicitly resolved with verified counterexamples and sharp repairs. Note that the exact-diagonalization plots in Figs. 2–3 (4,950-state inverse participation ratio heatmaps and Wigner–Dyson level statistics) are numerical experiments in the paper rather than mathematical theorems; we formally verify the associated resonance-line pairs (`fig2_colored_pairs`) and quantitative resonance-emergence width inequalities (`fig3_resonance_emergence`).
 
@@ -9,7 +11,7 @@ All definitions, intermediate derivations, and main theorems are proved strictly
 - **Title**: *Quantum Chirikov criterion: Two particles in a box as a toy model for a quantum gas*
 - **Author(s)**: Dmitry Yampolsky, N. L. Harshman, Vanja Dunjko, Zaijong Hwang, Maxim Olshanii
 - **Copyright**: Copyright © 2021 Dmitry Yampolsky, N. L. Harshman, Vanja Dunjko, Zaijong Hwang, Maxim Olshanii (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.12193 (`arXiv:2104.12193v1`); DOI: https://doi.org/10.21468/SciPostPhys.12.1.035; SciPost Phys. 12, 035 (2022)
+- **Source**: https://arxiv.org/abs/2104.12193 (`arXiv:2104.12193v4`); DOI: https://doi.org/10.21468/SciPostPhys.12.1.035; SciPost Phys. 12, 035 (2022)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -39,7 +41,7 @@ lake exe axioms --module 'Papers.arxiv_2104_12193'
 
 ## Formalization Notes
 
-All findings below refer to the compiled LaTeX source `qc_arXiv_v011.tex` (`arXiv:2104.12193v1`) and are established under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Each item has a sharp repair verified in the formalization so all downstream results remain proved.
+All findings below refer to the compiled LaTeX source `qc_arXiv_v011.tex` (`arXiv:2104.12193v4`) and are established under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Each item has a sharp repair verified in the formalization so all downstream results remain proved.
 
 ### 1. Resonant Half-Period `l(p, q)` (`qc_arXiv_v011.tex:852`)
 

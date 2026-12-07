@@ -32,7 +32,7 @@ import TauCeti.Analysis.Matrix.L2OpNorm
 
 This module establishes compiling Lean 4 counterexamples on genuine 2-dimensional RNN carriers
 (`M = 2`) for Discrepancies #3, #4, and #5 documented in `Papers/arxiv_2110_07238/README.md` for
-Mikhaeil, Monfared, and Durstewitz (`arXiv:2110.07238v1`):
+Mikhaeil, Monfared, and Durstewitz (`arXiv:2110.07238v3`):
 
 1. **Discrepancy #3 — Theorem 4(ii) (`neurips_2022.tex` lines 2046--2062,
    2139--2150)**:

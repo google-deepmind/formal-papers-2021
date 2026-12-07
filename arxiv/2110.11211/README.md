@@ -1,31 +1,33 @@
 # Formalization of `arxiv-2110.11211`
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of:
 
 > Michael Griebel, Marc Alexander Schweitzer, and Lukas Troska, *"A dimension-oblivious domain
 > decomposition method based on space-filling curves"*, SIAM Journal on Scientific Computing 45(3),
-> 2023 (`arXiv:2110.11211v2`, DOI: https://doi.org/10.1137/21m1454481).
+> 2023 (`arXiv:2110.11211v3`, DOI: https://doi.org/10.1137/21m1454481).
 
-All definitions, lemmas, propositions, and theorems in Sections 2–4 of `arXiv:2110.11211v2` are
+All definitions, lemmas, propositions, and theorems in Sections 2–4 of `arXiv:2110.11211v3` are
 proved in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with `0`
 `sorry`s, `0` megatheorems, and `0` assumed open-conjecture hypotheses.
 
 ## Formalization Notes
 
 Source: M. Griebel, M. A. Schweitzer, and L. Troska, *"A dimension-oblivious domain decomposition
-method based on space-filling curves"*, SIAM J. Sci. Comput. 45(3), 2023 (`arXiv:2110.11211v2`,
+method based on space-filling curves"*, SIAM J. Sci. Comput. 45(3), 2023 (`arXiv:2110.11211v3`,
 the source archive).
 
-All core definitions, lemmas, and theorems in Sections 2–4 of `arXiv:2110.11211v2` hold without
+All core definitions, lemmas, and theorems in Sections 2–4 of `arXiv:2110.11211v3` hold without
 extra repair hypotheses. Two arithmetic slips in numerical evaluations in `intro.tex` and
 `experiments.tex` are recorded below alongside their exact general identities and compiling Lean 4
 counterexamples under standard Lean axioms.
 
 ---
 
-### Note 1 — Table 1 (`d = 6`, `L = 20`) Total Subdomain Count (`arXiv:2110.11211v2`)
+### Note 1 — Table 1 (`d = 6`, `L = 20`) Total Subdomain Count (`arXiv:2110.11211v3`)
 
-1. **Exact source location**: `intro.tex` (`arXiv:2110.11211v2`),
+1. **Exact source location**: `intro.tex` (`arXiv:2110.11211v3`),
    lines 50–66 (``, specifically line 64, column `d = 6` at `L = 20` from lines 53 and
    55).
 2. **Mathematical explanation and counterexample**: Line 50 gives the total number of subdomain
@@ -50,10 +52,10 @@ counterexamples under standard Lean axioms.
 
 ---
 
-### Note 2 — Section 4.3 Layer-`0` Processor Exponent under `P̂ = 2^{L - 8}` (`arXiv:2110.11211v2`)
+### Note 2 — Section 4.3 Layer-`0` Processor Exponent under `P̂ = 2^{L - 8}` (`arXiv:2110.11211v3`)
 
 1. **Exact source location**: `experiments.tex`
-   (`arXiv:2110.11211v2`), line 250 (``, referencing
+   (`arXiv:2110.11211v3`), line 250 (``, referencing
    `\eqref{Pchoice}` and $\hat{P} = 2^{L - 8}$ from line 238).
 2. **Mathematical explanation and counterexample**: With $\hat{P} = 2^{L - 8}$ (line 238) and
    $P = \hat{P} \cdot 2^{d - 1 - i} = 2^{L - 8 + d - 1 - i}$ (line 238, `\eqref{Pchoice}`), the
@@ -78,7 +80,7 @@ counterexamples under standard Lean axioms.
 - **Title**: *A Dimension-Oblivious Domain Decomposition Method Based on Space-Filling Curves*
 - **Author(s)**: Michael Griebel, Marc A. Schweitzer, Lukas Troska
 - **Copyright**: Copyright © 2023 Michael Griebel, Marc A. Schweitzer, Lukas Troska (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.11211 (`arXiv:2110.11211v2`); DOI: https://doi.org/10.1137/21m1454481; SIAM Journal on Scientific Computing 45(3), 2023
+- **Source**: https://arxiv.org/abs/2110.11211 (`arXiv:2110.11211v3`); DOI: https://doi.org/10.1137/21m1454481; SIAM Journal on Scientific Computing 45(3), 2023
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

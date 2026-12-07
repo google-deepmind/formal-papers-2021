@@ -1,8 +1,10 @@
 # A Novel Key Generation Scheme Using Quaternary PUF Responses and Wiretap Polar Coding
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of all mathematical definitions, lemmas, the main secrecy leakage
 bound, and its corollaries from Yonghong Bai and Zhiyuan Yan, *A Novel Key Generation Scheme Using
-Quaternary PUF Responses and Wiretap Polar Coding* (`arXiv:2102.10433v1`), proved unconditionally
+Quaternary PUF Responses and Wiretap Polar Coding* (`arXiv:2102.10433v2`), proved unconditionally
 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
@@ -10,7 +12,7 @@ under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 - **Title**: *A Novel Key Generation Scheme Using Quaternary PUF Responses and Wiretap Polar Coding*
 - **Author(s)**: Yonghong Bai, Zhiyuan Yan
 - **Copyright**: Copyright © 2021 Yonghong Bai, Zhiyuan Yan (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.10433v1 (`arXiv:2102.10433v1`)
+- **Source**: https://arxiv.org/abs/2102.10433v2 (`arXiv:2102.10433v2`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -18,7 +20,7 @@ under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 ## Scope & Overview
 
 This formalization covers every mathematical claim in Sections III–IV, the Appendix, and the
-entropy discussion in Section V of `arXiv:2102.10433v1`, built directly on canonical upstream
+entropy discussion in Section V of `arXiv:2102.10433v2`, built directly on canonical upstream
 carriers: `TauCeti.LinearCode` and MacWilliams duality (`TauCeti.InformationTheory.Coding`),
 `Mathlib.InformationTheory.Hamming` (`hammingNorm`), and discrete Shannon entropy / mutual
 information (`Cslib.Probability.PMF.{entropy,conditionalEntropy,mutualInfo,pi,uniformOfFintype}`).
@@ -75,7 +77,7 @@ scope.
 
 ## Formalization Notes
 
-- **Quaternary four-coset extension formula (`main.tex:392`, `arXiv:2102.10433v1`)**: In Section IV
+- **Quaternary four-coset extension formula (`main.tex:392`, `arXiv:2102.10433v2`)**: In Section IV
   (`main.tex:392`), while explaining why adding a mask row `g ∉ C₂` reduces the upper bound of
   Theorem 1, the text writes `C₂' = {C₂, g + C₂}` and
   `F_{C₂'}(p₀) = (F_{C₂}(p₀) + F_{g + C₂}(p₀)) / 2`, which is the two-coset average for binary

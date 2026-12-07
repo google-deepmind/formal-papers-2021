@@ -27,10 +27,10 @@ public import Papers.arxiv_2110_10515.ErrataN11L0
 public import Papers.arxiv_2110_10515.ErrataWitnesses
 
 /-!
-# Planar Turán Number of Double Stars (`arXiv:2110.10515v1`)
+# Planar Turán Number of Double Stars (`arXiv:2110.10515v3`)
 
 Formalization of Debarun Ghosh, Ervin Győri, Addisu Paulos, and Chuanqi Xiao,
-*Planar Turán Number of Double Stars* (`arXiv:2110.10515v1`, 2021), proved under standard Lean
+*Planar Turán Number of Double Stars* (`arXiv:2110.10515v3`, 2021), proved under standard Lean
 axioms (`propext`, `Classical.choice`, `Quot.sound`) on canonical `SimpleGraph`,
 `SimpleGraph.doubleStar`, `SimpleGraph.IsTopologicallyPlanar`, `SimpleGraph.IsOuterplanar`,
 `SimpleGraph.IsMinor`, `SimpleGraph.planarExtremalNumber`, and `SimpleGraph.icosahedronGraph`
@@ -67,11 +67,11 @@ carriers.
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2110.10515v1`, lines 1–2447).
+Corresponds to `main.tex` (`arXiv:2110.10515v3`, lines 1–2447).
 
 ## Formalization notes
 
-Two minor statement discrepancies in `arXiv:2110.10515v1` are documented in
+Two minor statement discrepancies in `arXiv:2110.10515v3` are documented in
 `README.md#formalization-notes` with compiling witness disproofs and sharp repaired bounds:
 1. In the main theorem part (v) (`main.tex`, line 164), the unfloored lower bound
    $\frac{5}{2}n - 5 \le \mathrm{ex}_{\mathcal{P}}(n, S_{3,3})$ holds for all even $n \ge 4$
@@ -92,7 +92,7 @@ namespace Papers.arxiv_2110_10515
 
 open SimpleGraph
 
-/-- Combined main result of Ghosh–Győri–Paulos–Xiao (`arXiv:2110.10515v1`), bundling parts
+/-- Combined main result of Ghosh–Győri–Paulos–Xiao (`arXiv:2110.10515v3`), bundling parts
 `(i)`–`(vi)` for the planar Turán numbers of double stars $S_{2,2}$, $S_{2,3}$, $S_{2,4}$,
 $S_{2,5}$, $S_{3,3}$ (with the sharp floored lower bound $\lfloor \frac{5}{2}n \rfloor - 5$ for all
 $n \ge 3$), and $S_{3,4}$. -/

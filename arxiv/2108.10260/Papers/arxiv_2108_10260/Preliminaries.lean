@@ -26,7 +26,7 @@ import Mathlib.Analysis.Convex.Jensen
 # Preliminaries for the Proportional-Integral Projected Gradient Method
 
 Foundational definitions, optimality criteria, and convex/conic projection inequalities for
-*Proportional-Integral Projected Gradient Method for Conic Optimization* (`arXiv:2108.10260v1`).
+*Proportional-Integral Projected Gradient Method for Conic Optimization* (`arXiv:2108.10260v2`).
 
 ## Main declarations
 

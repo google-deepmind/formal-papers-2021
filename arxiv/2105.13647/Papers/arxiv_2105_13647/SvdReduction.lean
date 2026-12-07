@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sung Hyuck Hong, Jaeyong Park, Sung-Jin
    Kim, Junil Choi, "Hybrid Beamforming for Intelligent Reflecting Surface Aided Millimeter Wave
-   MIMO Systems", arXiv:2105.13647 (v1), https://arxiv.org/abs/2105.13647, DOI:
+   MIMO Systems", arXiv:2105.13647 (v5), https://arxiv.org/abs/2105.13647, DOI:
    https://doi.org/10.1109/TWC.2022.3157880. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -23,7 +23,7 @@ import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.EckartYoung
 This module develops the finite-dimensional matrix SVD factorization, truncated semi-unitary
 analog/baseband beamformers, exact SVD spectral efficiency and power identities (Section III.A,
 Eqs. (6)–(7)), semi-unitary hybrid beamforming reductions, and Frobenius-norm singular value
-perturbation bounds for `arXiv:2105.13647v1`.
+perturbation bounds for `arXiv:2105.13647v5`.
 
 ## Main declarations
 

@@ -9,12 +9,14 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
+public import PaperLib.Combinatorics.Additive.HigherSidon
 public import PaperLib.Combinatorics.Additive.SumsetSizes
 public import PaperLib.NumberTheory.ExponentialSum.KonyaginBound
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Combinatorics.Additive.Energy
-public import Papers.arxiv_2111_08076.Defs
+public import Mathlib.Data.Finset.Sym
 
+import Papers.arxiv_2111_08076.Defs
 import Mathlib.Data.Sym.Card
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith

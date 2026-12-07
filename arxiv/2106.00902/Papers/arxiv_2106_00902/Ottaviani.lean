@@ -13,16 +13,16 @@ module
 public import Papers.arxiv_2106_00902.CanonicalSpace
 
 /-!
-# Sublinear Ottaviani Maximal Inequality (`Proposition 2.2`)
+# Sublinear Ottaviani Maximal Inequality (`Proposition 2.3`)
 
-This module formalizes Proposition 2.2 of Li and Zong (`arXiv:2106.00902`),
+This module formalizes Proposition 2.3 of Li and Zong (`arXiv:2106.00902`),
 establishing Ottaviani's maximal inequality for partial sums on the canonical kernel-generated
 credal space, in existential, `Finset.sup'`, `iSup`, and tail-shifted block forms.
 
 ## Main declarations
 
 * `Papers.arxiv_2106_00902.ottaviani_inequality`: existential maximum form of Ottaviani's
-  inequality (`Proposition 2.2`).
+  inequality (`Proposition 2.3`).
 * `Papers.arxiv_2106_00902.ottaviani_inequality_sup'`: `Finset.sup'` maximum form.
 * `Papers.arxiv_2106_00902.ottaviani_inequality_iSup`: `iSup` maximum form.
 * `Papers.arxiv_2106_00902.shiftTail`, `Papers.arxiv_2106_00902.measurable_shiftTail`:
@@ -32,7 +32,7 @@ credal space, in existential, `Finset.sup'`, `iSup`, and tail-shifted block form
 
 ## Source correspondence
 
-* Section 2, `Proposition 2.2` (`\label{otta}`, `main.tex` lines 217–222) and Section 5
+* Section 2, `Proposition 2.3` (`main.tex` lines 217–222) and Section 5
   (`main.tex` lines 420–442): `ottaviani_inequality`, `ottaviani_inequality_sup'`,
   `ottaviani_inequality_iSup`, `ottaviani_inequality_shift`.
 
@@ -49,7 +49,7 @@ open scoped BoundedContinuousFunction ENNReal NNReal Topology
 
 namespace Papers.arxiv_2106_00902
 
-/-! ### 4. Sublinear Ottaviani Inequality (Proposition 2.2) -/
+/-! ### 4. Sublinear Ottaviani Inequality (Proposition 2.3) -/
 
 section OttavianiInequality
 
@@ -566,7 +566,7 @@ private lemma traj_real_tail_le_upperProb
   exact le_upperProb_of_mem (fun _ hQ ↦ isProbabilityMeasure_of_mem_canonicalLawSet hQ)
     hQ_full_mem B
 
-/-- **Proposition 2.2 (`\label{otta}`, Ottaviani's Inequality, existential maximum form)**:
+/-- **Proposition 2.3 (Ottaviani's Inequality, existential maximum form)**:
 If `0 < c < 1` and `sup_{1 ≤ k ≤ n} V(|S_n - S_k| ≥ α) ≤ c`, then
 `V(∃ 1 ≤ k ≤ n, |S_k| ≥ 2α) ≤ (1 - c)⁻¹ * V(|S_n| ≥ α)`. -/
 theorem ottaviani_inequality
@@ -798,7 +798,7 @@ theorem ottaviani_inequality
     le_upperProb_of_mem h𝓟_prob hP E_end
   exact (le_inv_mul_iff₀ h1c_pos).mpr (h1.trans h2)
 
-/-- **Proposition 2.2 (`Finset.sup'` maximum form)**: For `1 ≤ n`, `0 < c < 1`, and
+/-- **Proposition 2.3 (`Finset.sup'` maximum form)**: For `1 ≤ n`, `0 < c < 1`, and
 `sup_{1 ≤ k ≤ n} V(|S_n - S_k| ≥ α) ≤ c`,
 `V(sup'_{1 ≤ k ≤ n} |S_k| ≥ 2α) ≤ (1 - c)⁻¹ * V(|S_n| ≥ α)`. -/
 theorem ottaviani_inequality_sup'
@@ -829,7 +829,7 @@ theorem ottaviani_inequality_sup'
   rw [heq]
   exact ottaviani_inequality hne hprob hc0 hc1 n α htail
 
-/-- **Proposition 2.2 (`iSup` maximum form)**: For `1 ≤ n`, `0 < c < 1`, and
+/-- **Proposition 2.3 (`iSup` maximum form)**: For `1 ≤ n`, `0 < c < 1`, and
 `sup_{1 ≤ k ≤ n} V(|S_n - S_k| ≥ α) ≤ c`,
 `V(⨆ k : Finset.Icc 1 n, |S_k| ≥ 2α) ≤ (1 - c)⁻¹ * V(|S_n| ≥ α)`. -/
 theorem ottaviani_inequality_iSup

@@ -22,7 +22,7 @@ import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 
 This module formalizes $k$-clique events, the total $k$-clique count $N(\mathcal{K}_k)$, attribute
 exchangeability across injective $k$-tuples, restricted $k$-clique counts $N(\mathcal{K}_k, S)$, and
-their exact first-moment and overlapping-pair second-moment formulas for `arXiv:2106.01875v2`
+their exact first-moment and overlapping-pair second-moment formulas for `arXiv:2106.01875v3`
 (*Cliques in geometric inhomogeneous random graphs*, R. Michielan, C. Stegehuis).
 
 ## Main declarations
@@ -43,7 +43,7 @@ their exact first-moment and overlapping-pair second-moment formulas for `arXiv:
 
 ## Source correspondence
 
-`main.tex` (`arXiv:2106.01875v2`):
+`main.tex` (`arXiv:2106.01875v3`):
 - Section 2 (`N(\mathcal{K}_k)`), ``: `girgCliqueCount`,
   `girgCliqueCount_eq_sum_orderEmb`, `girgTupleCliqueCount`, `integral_girgTupleCliqueCount`.
 - `` (variance decomposition into overlapping pairs):

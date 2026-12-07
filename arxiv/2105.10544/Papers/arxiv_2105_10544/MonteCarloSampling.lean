@@ -24,7 +24,7 @@ import TauCeti.Probability.Distributions.Affine
 This module formalizes the standard Monte Carlo sampling framework on multidimensional product
 spaces together with the parametric input probability laws and numerical moment benchmarks used to
 validate the flow-driven spectral chaos (FSC) method for second-order stochastic dynamical systems
-(`arXiv:2105.10544v1`).
+(`arXiv:2105.10544v2`).
 
 ## Main declarations
 

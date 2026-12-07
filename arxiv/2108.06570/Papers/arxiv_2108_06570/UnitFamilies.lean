@@ -28,7 +28,7 @@ This module establishes two-sided invertibility in characteristic $d$, nontrivia
 parameter injectivity for the doubly infinite Murray family $u_{t,w}$ and the triply infinite
 generalized family $u_{n,t,w}$ in $\mathbb{F}_d[\mathfrak{G}]$, together with additional
 nontrivial units obtained from coset-permuting automorphisms and odd-power coset-fixing
-endomorphisms of $\mathfrak{G}$ (`arXiv:2108.06570v1`), proved under standard Lean axioms.
+endomorphisms of $\mathfrak{G}$ (`arXiv:2108.06570v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -54,7 +54,7 @@ endomorphisms of $\mathfrak{G}$ (`arXiv:2108.06570v1`), proved under standard Le
 ## Source correspondence
 
 All references are to D. S. Passman, *On the Counterexamples to the Unit Conjecture for Group
-Rings*, `arXiv:2108.06570v1` (`main.tex`):
+Rings*, `arXiv:2108.06570v2` (`main.tex`):
 * Lines 62–66 and 98–101: two-sided invertibility and nontriviality of Gardam's and Murray's
   units.
 * Lines 151–153 and 174–176: doubly infinite family `murrayUnit_injective` and pushforward of

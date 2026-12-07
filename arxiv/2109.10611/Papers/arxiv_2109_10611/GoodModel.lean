@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mohamad T. Shahab and Daniel E. Miller, "Model Reference Adaptive Control with Linear-like
-Closed-loop Behavior", arXiv:2109.10611 (v1), https://arxiv.org/abs/2109.10611. Original paper
+Closed-loop Behavior", arXiv:2109.10611 (v2), https://arxiv.org/abs/2109.10611. Original paper
 copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -10,14 +10,13 @@ proofs translated and formalized in Lean 4; no endorsement by the original autho
 See README.md. -/
 
 public import Papers.arxiv_2109_10611.Setup
-import all Papers.arxiv_2109_10611.EstimatorControl
-import all Papers.arxiv_2109_10611.Setup
+import Papers.arxiv_2109_10611.EstimatorControl
 
 /-!
 # Section III.A: The Good Closed-Loop Model
 
 This module formalizes Subsection III.A ("A Good Model") of Shahab and Miller
-(`arXiv:2109.10611v1`), constructing the parameter-estimate-free regressor dynamics driven by the
+(`arXiv:2109.10611v2`), constructing the parameter-estimate-free regressor dynamics driven by the
 tracking error $\varepsilon(\cdot)$, the $n'$-th order error filter $\zeta(t)$ and lifted state
 $\overline{\zeta}(t) \in \mathbb{R}^{n'(d+1)}$, and the augmented good model state
 $\overline{\phi}(t) = [\phi(t); \overline{\zeta}(t)] \in \mathbb{R}^{n+m+d+n'(d+1)}$ governed by
@@ -28,7 +27,7 @@ $\overline{\varepsilon}(\cdot)$.
 
 - `Papers.arxiv_2109_10611.goodModelMat`, `Papers.arxiv_2109_10611.regressorVec_add_one_good`:
   good model state matrix $A_g(\theta) \in \mathbb{R}^{(n+m+d)\times(n+m+d)}$ and identity
-  `\label{plant_good1}`.
+  Eq. (19).
 - `Papers.arxiv_2109_10611.errorStateVec`, `Papers.arxiv_2109_10611.errorFilterMat`,
   `Papers.arxiv_2109_10611.liftedErrorStateVec`,
   `Papers.arxiv_2109_10611.liftedErrorFilterMat`,
@@ -41,7 +40,7 @@ $\overline{\varepsilon}(\cdot)$.
   `Papers.arxiv_2109_10611.goodExogVec`,
   `Papers.arxiv_2109_10611.augRegressorVec_add_one_good`: augmented state
   $\overline{\phi}(t)$, coupling matrix $\widetilde{B}(\theta)$, augmented good matrix
-  $\widetilde{A}_g(\theta)$, exogenous input $\eta(t)$, and identity `\label{goodmodel3}`.
+  $\widetilde{A}_g(\theta)$, exogenous input $\eta(t)$, and identity Eq. (25).
 
 ## Source correspondence
 
@@ -75,7 +74,7 @@ private lemma sum_range_eq_add_Ico (f : ℕ → ℝ) {m n : ℕ} (h : m ≤ n) :
 /-! ### Part 1: The Regressor Good Model Matrix $A_g(\theta)$ -/
 
 /-- The $(n + m + d) \times (n + m + d)$ good model matrix $A_g(\theta)$ appearing in
-`\label{plant_good1}`:
+Eq. (19):
 - row $0$ is zero;
 - rows $1, \dots, n - 1$ shift $y(t), \dots, y(t - n + 2)$ down;
 - row $n$ computes $u(t + 1)$ from past outputs $(a_{d+1}/b_0, \dots, a_{d+n}/b_0)$ and past
@@ -329,7 +328,7 @@ theorem regressorVec_add_one_good {n m d : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
 /-! ### Part 2: Error Filter State $\zeta(t)$ and Lifted State $\overline{\zeta}(t)$ -/
 
 /-- Tracking-error state vector $\zeta(t) = [\varepsilon(t), \dots, \varepsilon(t - n' + 1)]^\top
-\in \mathbb{R}^{n'}$ from `\label{xi_sys}`. -/
+\in \mathbb{R}^{n'}$ from Eq. (21). -/
 noncomputable def errorStateVec (n' : ℕ) (y yStar : ℤ → ℝ) (t : ℤ) :
     EuclideanSpace ℝ (Fin n') :=
   WithLp.toLp 2 fun idx : Fin n' ↦ trackingError y yStar (t - idx.1)
@@ -345,7 +344,7 @@ theorem inner_stdBasisVec_errorStateVec {n' : ℕ} (hn' : 1 ≤ n') (y yStar : �
   simp
 
 /-- Companion matrix $A_l \in \mathbb{R}^{n' \times n'}$ of the reference denominator polynomial
-$\mathbf{L}(z^{-1})$ from `\label{xi_sys}`. -/
+$\mathbf{L}(z^{-1})$ from Eq. (21). -/
 def errorFilterMat {n' d : ℕ} (ref : RefModelParams n' d) : Matrix (Fin n') (Fin n') ℝ :=
   Matrix.of fun i j ↦
     if i.1 = 0 then -ref.l j
@@ -398,7 +397,7 @@ theorem errorStateVec_add_one {n' d : ℕ} (hn' : 1 ≤ n') (ref : RefModelParam
 
 /-- Lifted error state vector
 $\overline{\zeta}(t) = [\zeta(t + d + 1)^\top, \dots, \zeta(t + 1)^\top]^\top
-\in \mathbb{R}^{n'(d+1)}$ from `\label{xi_sys_no2}`. -/
+\in \mathbb{R}^{n'(d+1)}$ from Eq. (23). -/
 noncomputable def liftedErrorStateVec (n' d : ℕ) (y yStar : ℤ → ℝ) (t : ℤ) :
     EuclideanSpace ℝ (Fin (n' * (d + 1))) :=
   WithLp.toLp 2 fun idx : Fin (n' * (d + 1)) ↦
@@ -412,9 +411,9 @@ theorem liftedErrorStateVec_apply (n' d : ℕ) (y yStar : ℤ → ℝ) (t : ℤ)
   rfl
 
 /-- Lifted error filter matrix $\widetilde{A}_l \in \mathbb{R}^{(n'(d+1)) \times (n'(d+1))}$
-from `\label{xi_sys_no2}` with $A_l$ in the top-left $n' \times n'$ block and $I_{n'}$ on the
+from Eq. (23) with $A_l$ in the top-left $n' \times n'$ block and $I_{n'}$ on the
 block subdiagonal. -/
-def liftedErrorFilterMat {n' d : ℕ} (ref : RefModelParams n' d) :
+@[expose] def liftedErrorFilterMat {n' d : ℕ} (ref : RefModelParams n' d) :
     Matrix (Fin (n' * (d + 1))) (Fin (n' * (d + 1))) ℝ :=
   Matrix.of fun i j ↦
     if hi : i.1 < n' then
@@ -532,7 +531,7 @@ theorem liftedErrorStateVec_add_one {n' d : ℕ} (hn' : 1 ≤ n') (ref : RefMode
 
 /-- Dimension $N = n + m + d + n'(d + 1)$ of the augmented good model state
 $\overline{\phi}(t)$. -/
-def augDim (n m d n' : ℕ) : ℕ :=
+@[expose] def augDim (n m d n' : ℕ) : ℕ :=
   n + m + d + n' * (d + 1)
 
 theorem augDim_def (n m d n' : ℕ) : augDim n m d n' = n + m + d + n' * (d + 1) := by
@@ -594,7 +593,7 @@ theorem norm_regressorVec_le_norm_augRegressorVec (n m d n' : ℕ) (y yStar u : 
     norm_nonneg (augRegressorVec n m d n' y yStar u t)]
 
 /-- Coupling matrix $\tilde{B}(\theta) \in \mathbb{R}^{(n + m + d) \times (n'(d + 1))}$ mapping
-$\overline{\zeta}(t)$ into the $\varepsilon$-terms of `\label{plant_good1}`. -/
+$\overline{\zeta}(t)$ into the $\varepsilon$-terms of Eq. (19). -/
 noncomputable def goodCouplingMat {n m : ℕ} (d n' : ℕ) (θ : PlantParams n m) :
     Matrix (Fin (n + m + d)) (Fin (n' * (d + 1))) ℝ :=
   Matrix.of fun i j ↦
@@ -614,7 +613,7 @@ theorem goodCouplingMat_apply {n m : ℕ} (d n' : ℕ) (θ : PlantParams n m)
 
 /-- Augmented good model matrix
 $\widetilde{A}_g(\theta) = \begin{bmatrix} A_g(\theta) & \tilde{B}(\theta) \\ 0 & \widetilde{A}_l
-\end{bmatrix} \in \mathbb{R}^{N \times N}$ from `\label{goodmodel3}`. -/
+\end{bmatrix} \in \mathbb{R}^{N \times N}$ from Eq. (25). -/
 noncomputable def augGoodModelMat {n m d n' : ℕ} (θ : PlantParams n m)
     (ref : RefModelParams n' d) :
     Matrix (Fin (augDim n m d n')) (Fin (augDim n m d n')) ℝ :=
@@ -647,8 +646,8 @@ theorem augGoodModelMat_apply {n m d n' : ℕ} (θ : PlantParams n m)
           ⟨j.1 - (n + m + d), by have hj2 := j.2; unfold augDim at hj2; omega⟩ := by
   rfl
 
-/-- Exogenous input vector $\eta(t) \in \mathbb{R}^{n + m + d + n'(d + 1)}$ from `\label{eta_2}`
-and `\label{goodmodel3}`, supported on coordinates $0$ and $n$ ($\mathbf{e}_1$ and
+/-- Exogenous input vector $\eta(t) \in \mathbb{R}^{n + m + d + n'(d + 1)}$ from Eq. (24)
+and Eq. (25), supported on coordinates $0$ and $n$ ($\mathbf{e}_1$ and
 $\mathbf{e}_{n+1}$ in 1-based indexing). -/
 noncomputable def goodExogVec {n m : ℕ} (d n' : ℕ) (θ : PlantParams n m)
     (yStar w : ℤ → ℝ) (t : ℤ) :

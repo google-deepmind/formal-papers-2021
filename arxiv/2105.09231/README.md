@@ -1,5 +1,7 @@
 # Formalization of *On Cosymplectic Conformal Connections* (`arXiv:2105.09231v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a complete Lean 4 formalization of Punam Gupta's *On Cosymplectic Conformal Connections* (`arXiv:2105.09231v1`, `main.tex`). All definitions, intermediate identities, propositions, theorems, amended statements, non-vacuity witnesses, and source-formalization note counterexamples are proved **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with no external axioms or open-conjecture assumptions.
 
 Several statements and intermediate equations in `arXiv:2105.09231v1` require amended hypotheses or corrected signs/coefficients (`Theorem 1.2`, `Theorem 1.3`, `Theorem 1.5`, `Proposition 3.1`, and `11` intermediate Section 4 equations); in each case the Lean formalization establishes the repaired mathematical result together with a concrete compiling counterexample refuting the unguarded or misprinted source formula (see `## Formalization Notes`).

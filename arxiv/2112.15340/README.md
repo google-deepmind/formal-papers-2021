@@ -1,13 +1,15 @@
 # Modelling Virus Contact Mechanics under Atomic Force Imaging Conditions
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
-All source locations below refer to the compiled LaTeX source of `arXiv:2112.15340v1`
+All source locations below refer to the compiled LaTeX source of `arXiv:2112.15340v4`
 (`PWDT.tex` inputting `ApplAnMs.tex`).
 
 ### 1. Subdiagonal sign and row dimension of the displayed bending matrix $\Theta$
 
-- **Source location**: `arXiv:2112.15340v1`, Section 4, `ApplAnMs.tex`,
+- **Source location**: `arXiv:2112.15340v4`, Section 4, `ApplAnMs.tex`,
   lines 161--182.
 - **Note**: On line 163, the total linearized bending energy is defined as the sum over the
   $n - 1$ free vertices $i = 2, \dots, n$:
@@ -40,7 +42,7 @@ All source locations below refer to the compiled LaTeX source of `arXiv:2112.153
 
 ### 2. Sign of $\cos \alpha_i$ in the cross-product expansion of $\sin(\alpha_i - \alpha_i')$
 
-- **Source location**: `arXiv:2112.15340v1`, Section 4, `ApplAnMs.tex`,
+- **Source location**: `arXiv:2112.15340v4`, Section 4, `ApplAnMs.tex`,
   lines 120--128.
 - **Note**: Letting $\alpha_i = \widehat{P_{i-1} P_i P_{i+1}}$ denote the interior vertex
   angle at $P_i$, lines 122--126 expand $\sin(\alpha_i - \alpha_i') = \sin \alpha_i \cos \alpha_i'
@@ -72,7 +74,7 @@ All source locations below refer to the compiled LaTeX source of `arXiv:2112.153
 - **Title**: Modelling Virus Contact Mechanics under Atomic Force Imaging Conditions
 - **Author(s)**: Paolo Piersanti, Kristen White, Bogdan Dragnea, Roger Temam
 - **Copyright**: Copyright © 2021 Paolo Piersanti, Kristen White, Bogdan Dragnea, Roger Temam
-- **Source**: [https://arxiv.org/abs/2112.15340v1](https://arxiv.org/abs/2112.15340v1) (`arXiv:2112.15340v1`; published version DOI: `10.1080/00036811.2022.2044027`)
+- **Source**: [https://arxiv.org/abs/2112.15340v4](https://arxiv.org/abs/2112.15340v4) (`arXiv:2112.15340v4`; published version DOI: `10.1080/00036811.2022.2044027`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`), [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/) (legal code: [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Disclaimer of Warranties**: The original work is licensed without warranties; see Section 5 of the CC BY 4.0 legal code ([https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)).
 - **Modifications / Adaptation Notice**: This Lean 4 formalization (`Papers/arxiv_2112_15340/*.lean` and `README.md`) is an AI-generated adapted work translating the mathematical definitions, analytical claims, and proofs of the source preprint into Lean 4. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -80,7 +82,7 @@ All source locations below refer to the compiled LaTeX source of `arXiv:2112.153
 ## Mathematical Scope
 
 This formalization verifies the analytical theory of the discrete planar contact mechanics model
-in Sections 3, 4, and 6 of `arXiv:2112.15340v1` under standard Lean axioms (`propext`,
+in Sections 3, 4, and 6 of `arXiv:2112.15340v4` under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`), with no custom axioms and no unproved conjectures.
 Sections 1--2 (biological motivation and empirical AFM imaging overview) and the
 numerical primal-dual active-set simulations, plots, and circle-fitting tables in Sections 5--6
@@ -120,7 +122,7 @@ variational formulation and the regular-decagon equilibrium witness:
 
 ## Section-to-Module Mapping
 
-| Source section (`arXiv:2112.15340v1`) | Lean module | Main declarations (in `namespace Papers.arxiv_2112_15340`) |
+| Source section (`arXiv:2112.15340v4`) | Lean module | Main declarations (in `namespace Papers.arxiv_2112_15340`) |
 |:--- |:--- |:--- |
 | Section 3 (Geometrical preliminaries), Section 4 (geometric setup) | `Papers/arxiv_2112_15340/Geometry.lean` | `regularPolygon`, `regularPolygon_zero`, `regularPolygon_y_pos_of_ne_zero`, `regularPolygon_isPosRegular`, `regularPolygon_isStrictlyPosConvex`, `regularPolygon_isSimple`, `regularPolygon_edgeLength_eq`, `vertexAngle`, `vertexAngle_regularPolygon_eq`, `exactVertexBendingEnergy`, `sin_vertexAngle_sub_deformed`, `cos_vertexAngle_sign_counterexample`, `sin_vertexAngle_sub_sign_counterexample`, `deformedEdgeVec_eq`, `deformed_edge_inner_sub_eq`, `bendingConst_eq_vertex_formula` |
 | Section 4 (elastic energies & matrices) | `Papers/arxiv_2112_15340/Energy.lean` | `DispSpace`, `finrank_dispSpace`, `stretchingEnergy`, `stretchingMatrix`, `stretchingEnergy_eq_matrix_form`, `posDef_stretchingGram`, `eigenvalues_stretchingGram_pos`, `bendingEnergy`, `bendingMatrix`, `bendingEnergy_eq_matrix_form`, `posSemidef_bendingGram`, `eigenvalues_bendingGram_nonneg`, `totalEnergyMatrix`, `totalEnergy_eq_add`, `posDef_totalEnergyMatrix`, `strictConvexOn_totalEnergy`, `printedBendingMatrix_discrepancy_counterexample`, `bendingMatrix_rowCard_ne` |

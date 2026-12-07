@@ -20,7 +20,7 @@ polynomial profiles for `Col` and `Snort` on $C_4$) and Section 4.3 results (`Co
 `Cis` on stars $K_{1,n}$ and complete bipartite graphs $K_{m,n}$, equality of `Col` and `Snort`
 univariate profiles on bipartite graphs, and the unconditional proof of the complete bipartite
 recurrence) from *The Polynomial Profile of Distance Games on Paths and Cycles* (Svenja Huntemann
-and Lexi A. Nash, `arXiv:2111.09349v2`), under standard Lean axioms.
+and Lexi A. Nash, `arXiv:2111.09349v1`), under standard Lean axioms.
 -/
 
 public section

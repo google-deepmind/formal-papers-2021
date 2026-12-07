@@ -17,12 +17,12 @@ public import Papers.arxiv_2103_02356.QuasiOptimalProj
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-!
-# Cost Function, Gradient, Adjoint, and IHT Algorithms (`arXiv:2103.02356v1`)
+# Cost Function, Gradient, Adjoint, and IHT Algorithms (`arXiv:2103.02356v2`)
 
 Formalizes the least-squares objective, Frobenius adjoint and Fréchet gradient, and Algorithms 1
 and 2 (with constant and Armijo backtracking step sizes) of Eisenmann, Krahmer, Pfeffer, and
 Uschmajew, *Riemannian thresholding methods for row-sparse and low-rank matrix recovery*
-(`arXiv:2103.02356v1`).
+(`arXiv:2103.02356v2`).
 
 ## Main declarations
 
@@ -33,7 +33,7 @@ Uschmajew, *Riemannian thresholding methods for row-sparse and low-rank matrix r
 - `riemIhtStep`, `riemIht_retraction_rank_bound`, `riemIhtArmijoCond`, `riemIhtArmijoStepSize`,
   `riemIhtInit`, `riemIhtSeq`, `riemIhtArmijoSeq`.
 
-## Source correspondence (`main.tex`, `arXiv:2103.02356v1`)
+## Source correspondence (`main.tex`, `arXiv:2103.02356v2`)
 
 - Cost function & Algorithm 1 (`\label{eq: cost function IHT}`, `\label{alg: IHT quasi}`,
   lines 189–205, 306–334): `costFunc`, `measAdjoint`, `gradCostFunc`, `hasFDerivAt_costFunc`,

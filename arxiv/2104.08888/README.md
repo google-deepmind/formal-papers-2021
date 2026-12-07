@@ -1,5 +1,7 @@
 # Existence Theorem of Finite Krasner Hyperfields (`arXiv:2104.08888v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a complete, `sorry`-free Lean 4 formalization of *Existence theorem of finite Krasner hyperfields* (`arXiv:2104.08888v1`), proving all formalizable definitions, examples, existence results, and non-uniqueness results under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution

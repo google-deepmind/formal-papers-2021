@@ -24,7 +24,7 @@ import TauCeti.Analysis.Matrix.Eigenvalues.OperatorNorm
 Formalizes the Hermitian/skew-Hermitian splitting (HSS) iteration and unconditional convergence
 theory in Section 5 of Candan Güdücü, Jörg Liesen, Volker Mehrmann, and Daniel B. Szyld,
 *On Non-Hermitian Positive (Semi)Definite Linear Algebraic Systems Arising from Dissipative
-Hamiltonian DAEs* (`arXiv:2111.05616v1`): nonsingularity of $\alpha I + H$, $\alpha I + S$, and
+Hamiltonian DAEs* (`arXiv:2111.05616v3`): nonsingularity of $\alpha I + H$, $\alpha I + S$, and
 $H + S$ for $H > 0$, $S = -S^*$, and $\alpha > 0$; `hssHalfStep`, `hssStep`, `hssIterMatrix`, and
 `hssSimMatrix`; exact two-step linear equations, fixed-point consistency, multi-step error
 recurrence, unitarity of the skew-Hermitian Cayley factor, contraction
@@ -45,8 +45,8 @@ and unconditional iterate convergence for every finite index type.
 
 ## Source correspondence
 
-- `GudLMS21_arxiv.tex`, Section `\label{sec:solvers}`,
-  lines 705--719 (HSS two-step iteration and Bai--Golub--Ng Theorem 2.2 convergence).
+- `glms.tex`, Section 5,
+  lines 688--699 (HSS two-step iteration and Bai--Golub--Ng Theorem 2.2 convergence).
 
 ## Formalization Notes
 

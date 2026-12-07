@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Hüseyin Talha Şenyaşa and Gökhan Torun, "Golden states in resource theory of superposition",
-arXiv:2111.05690 (v1), https://arxiv.org/abs/2111.05690, Phys. Rev. A 105, 042410 (2022),
+arXiv:2111.05690 (v2), https://arxiv.org/abs/2111.05690, Phys. Rev. A 105, 042410 (2022),
 DOI: 10.1103/PhysRevA.105.042410. Original paper copyright (c) 2021 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -37,7 +37,7 @@ Formalizes the uniform $S_1 \cup S_2$ operator ansatz and majorization vector of
 (``, ``) and the uniform doubly stochastic matrix
 relation (lines 247–248) and completeness sum evaluations of Section III
 (``, ``, ``,
-``, ``) of `arXiv:2111.05690v1`.
+``, ``) of `arXiv:2111.05690v2`.
 
 ## Formalization Notes
 

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shaojie Xu, Joel Vaughan, Jie Chen, Aijun
    Zhang, Agus Sudjianto, "Traversing the Local Polytopes of ReLU Neural Networks: A Unified
-   Approach for Network Verification", arXiv:2111.08922 (v1), https://arxiv.org/abs/2111.08922.
+   Approach for Network Verification", arXiv:2111.08922 (v2), https://arxiv.org/abs/2111.08922.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2111_08922.LocalPolytopes
 
 Formalizes Section 4 and the Appendix proof of Theorem 1 of Xu, Vaughan, Chen, Zhang, and
 Sudjianto (*Traversing the Local Polytopes of ReLU Neural Networks: A Unified Approach for
-Network Verification*, `arXiv:2111.08922v1`):
+Network Verification*, `arXiv:2111.08922v2`):
 
 - **One-hidden-layer BFS traversal (§4.1 & Appendix)**:
   - Explicit FIFO queue `Q`, visited polytope set `S_R`, and checked activation-code hash set
@@ -44,7 +44,7 @@ Network Verification*, `arXiv:2111.08922v1`):
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2111.08922v1`):
+- `main.tex` (`arXiv:2111.08922v2`):
   - §4.1 (``, Algorithm 1 ``, Theorem 1
     ``, lines 315–360): `algo1Traverse`, `algo1Checked`,
     `algo1Traverse_eq_bfsTraverseHalfspaces`, `algo1_visited_subset_checked`,

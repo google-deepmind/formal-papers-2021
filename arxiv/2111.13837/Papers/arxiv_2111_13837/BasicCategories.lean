@@ -31,7 +31,7 @@ import Mathlib.Logic.Small.Basic
 
 Formalization of the foundational category-theoretic definitions, examples, and laws from Chapter 3
 (`Capitulos/03Categorias.tex`) of Gabriel Granda and Miguel Flores, *Category theory with examples
-in probability theory* (`arXiv:2111.13837v1`), realized directly on canonical `Mathlib` and
+in probability theory* (`arXiv:2111.13837v2`), realized directly on canonical `Mathlib` and
 `PaperLib` carriers inside `namespace Papers.arxiv_2111_13837`.
 
 In `Mathlib`, categorical composition `f ≫ g` is written in diagrammatic order (corresponding to

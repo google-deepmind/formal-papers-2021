@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shih Yu Chang, "T-product Tensor Expander
-   Chernoff Bound", arXiv:2109.13831 (v2), https://arxiv.org/abs/2109.13831. Original paper
+   Chernoff Bound", arXiv:2109.13831 (v1), https://arxiv.org/abs/2109.13831. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -43,7 +43,7 @@ import TauCeti.Analysis.Matrix.Exponential.Log
 # Log-Majorization with Integral Average (Section 3.3, Theorem 7)
 
 Formalizes the weak log-majorization equivalence (Theorem 7) from Section 3.3 of
-*T-product Tensor Expander Chernoff Bound* (`arXiv:2109.13831v2`):
+*T-product Tensor Expander Chernoff Bound* (`arXiv:2109.13831v1`):
 `weakLogMajorization_integral_tfae`, `tWeakLogMajorization_integral_tfae`,
 `weakLogMajorization_posSemidef_integral_tfae`, `tWeakLogMajorization_tpsd_integral_tfae`,
 `not_weakLogMajorization_imp_nonmonotone`, `weakLogMajorization_posSemidef_integral_iff`,
@@ -62,7 +62,7 @@ and `tWeakLogMajorization_tpsd_integral_iff`, plus shared log-majorization and i
 
 ## Source correspondence & errata
 
-- `TProd_Major_Expander_v2.tex` (`arXiv:2109.13831v2`, Sec. 3.3): Theorem 7 (`\label{thm:weak int
+- `TProd_Major_Expander_v2.tex` (`arXiv:2109.13831v1`, Sec. 3.3): Theorem 7 (`\label{thm:weak int
   average thm 7}`, Eq. 842–854; lacks `MonotoneOn`, disproved on `Tensor3 1 1 1 ℝ` in
   `not_weakLogMajorization_imp_nonmonotone`). Lemma 6 and Theorem 8 live in
   `Papers.arxiv_2109_13831.MajorizationLogStrong`.

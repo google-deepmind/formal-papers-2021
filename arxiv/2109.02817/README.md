@@ -1,5 +1,7 @@
 # Exact and Asymptotic Tests for Sufficient Followup in Censored Survival Data (`arXiv:2109.02817`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Ross Maller, Sidney Resnick, and Soudabeh Shemehsavar, *Exact and Asymptotic Tests for Sufficient Followup in Censored Survival Data* (`arXiv:2109.02817`), built on `Mathlib`, `TauCeti`, and `PaperLib` carriers.
 
 ## Formalization Notes
@@ -58,7 +60,7 @@ Formalization notes for Ross Maller, Sidney Resnick, and Soudabeh Shemehsavar, *
 - **Title**: *Exact and Asymptotic Tests for Sufficient Followup in Censored Survival Data*
 - **Author(s)**: Ross Maller, Sidney Resnick, Soudabeh Shemehsavar
 - **Copyright**: Copyright © 2021 Ross Maller, Sidney Resnick, Soudabeh Shemehsavar (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.02817 (`arXiv:2109.02817`); arXiv math.ST (2021) (`Exact_and_Asymptotic_Tests_for_Sufficient_Followup.tex`, June 2022 revision; initial submission date 2021-09-06)
+- **Source**: https://arxiv.org/abs/2109.02817 (`arXiv:2109.02817v2`); arXiv math.ST (2021) (`Exact_and_Asymptotic_Tests_for_Sufficient_Followup.tex`, June 2022 revision; initial submission date 2021-09-06)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

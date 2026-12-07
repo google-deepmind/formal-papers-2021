@@ -21,7 +21,7 @@ import Mathlib.Algebra.Central.Matrix
 
 This module formalizes Section 4 and the main isometry classification theorems (Section 1) of
 Shiho Oi, *"Isometries and hermitian operators on spaces of vector-valued Lipschitz maps"*
-(`arXiv:2106.11546v1`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+(`arXiv:2106.11546v2`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 Using the characterization of Hermitian operators on `LipschitzSum X A` (`theorem_hermitian`) and
 Sinclair's characterization of Hermitian operators on unital $C^*$-algebras (`theorem_Si`), we
@@ -59,7 +59,7 @@ operator norm recovers the matrix-valued characterization (Theorem 3.3 in `[herm
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2106.11546v1`):
+* `main.tex` (`arXiv:2106.11546v2`):
   - Section 4, `$*$-derivation` and `D(1) = 0` (L873–882, correcting prose `$D(1)=1$` at L882):
     `isStarDerivation_map_one`.
   - Section 4, Theorem `` (L889–892): `theorem_Si`.

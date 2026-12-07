@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted from: Meysam Mahjoob, Seyed Sajjad Fazeli, Soodabeh Milanlouei, and Leyla Sadat
    Tavassoli, "A Modified Adaptive Genetic Algorithm for Multi-product Multi-period Inventory
-   Routing Problem", arXiv:2104.09031 (v1), https://arxiv.org/abs/2104.09031.
+   Routing Problem", arXiv:2104.09031 (v2), https://arxiv.org/abs/2104.09031.
    Copyright (c) 2021 the authors, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/,
    https://creativecommons.org/licenses/by/4.0/legalcode), provided without warranties
@@ -15,13 +15,13 @@ module
 public import Papers.arxiv_2104_09031.Defs
 
 /-!
-# Chromosome Schedule Decoder and Constructive Tour-to-MILP Lifting (`arXiv:2104.09031v1`)
+# Chromosome Schedule Decoder and Constructive Tour-to-MILP Lifting (`arXiv:2104.09031v2`)
 
 Formalizes the delivery-schedule chromosome decoder, exact MILP inventory balance, storage
 feasibility reduction to served periods, Fubini holding-duration cost identity, delivery-insertion
 storage repair, constructive lifting from admissible vehicle tour schedules to non-split MILP
 solutions, and verification of the four-customer explanatory example from Sections 3.1.1 and 3.1.2
-of Mahjoob, Fazeli, Milanlouei, and Tavassoli (`arXiv:2104.09031v1`).
+of Mahjoob, Fazeli, Milanlouei, and Tavassoli (`arXiv:2104.09031v2`).
 
 ## Main declarations (`namespace Papers.arxiv_2104_09031`)
 
@@ -58,7 +58,7 @@ of Mahjoob, Fazeli, Milanlouei, and Tavassoli (`arXiv:2104.09031v1`).
 
 ## Source correspondence
 
-Corresponds to `Manuscript.tex` (`arXiv:2104.09031v1`),
+Corresponds to `Manuscript.tex` (`arXiv:2104.09031v2`),
 Sections 3.1.1 and 3.1.2 (``, ``):
 
 - Solution representation matrix and decoded period shipments: `servicePeriodsUpTo`,

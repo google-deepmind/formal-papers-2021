@@ -56,7 +56,7 @@ $G \mathbin{\square} C_{n_0}$, proved under standard Lean axioms:
 
 ## Source correspondence
 
-Corresponds to `computational_paper.tex` (`arXiv:2110.08943v2`):
+Corresponds to `computational_paper.tex` (`arXiv:2110.08943v4`):
 - ``: `boundStepMax`, `coe_nat_eq_boundStepMax_iff_int`,
   `boundStepMax_eq_top_iff_int`.
 - ``: `colRangeCount`, `sortedRangeCols`, `stripRetainedIndex`,

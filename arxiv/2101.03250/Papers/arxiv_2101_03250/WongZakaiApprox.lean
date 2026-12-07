@@ -20,12 +20,11 @@ import Mathlib.Tactic.Positivity
 /-!
 # Wong--Zakai Approximations, Path Continuity, and Proposition 4.1
 
-Pathwise Wong--Zakai approximation `wongZakaiApproxX` (`X^λ_t = h^{-1}_{J_t}(t, S^λ_t)`,
-`\label{eqn:xlambda}`), initial value and horizon consistency, path continuity on `[0, T]` via
-jump cancellation under `h^{-1}_{J_t}`, and Proposition 4.1 (`\label{theo:Xlambda}`,
-`\label{eq:RSSDEXlambda3}`) proving existence and uniqueness of continuous solutions to the
-regime-switching Wong--Zakai ODE, formalizing Section 4.1 (lines 610--665) of
-`On_Wong_Zakai_approximations_for_MMSDE.tex` (`arXiv:2101.03250v1`).
+Pathwise Wong--Zakai approximation `wongZakaiApproxX` (`X^λ_t = h^{-1}_{J_t}(t, S^λ_t)`, Eq. (1.2)),
+initial value and horizon consistency, path continuity on `[0, T]` via jump cancellation under
+`h^{-1}_{J_t}`, and Proposition 4.1 (Eq. (4.1)) proving existence and uniqueness of continuous
+solutions to the regime-switching Wong--Zakai ODE, formalizing Section 4.1 (lines 610--665) of
+`On_Wong_Zakai_approximations_for_MMSDE.tex` (`arXiv:2101.03250v2`).
 
 ## Main declarations
 
@@ -36,23 +35,27 @@ regime-switching Wong--Zakai ODE, formalizing Section 4.1 (lines 610--665) of
   consistency for `t ≤ T₁ ≤ T₂`.
 * `continuousOn_wongZakaiApproxX`: continuity of `t ↦ X^λ_t` on `[0, T]`.
 * `wongZakaiDrift`, `wongZakaiApproxX_solves_ode`, `wongZakaiApproxX_unique`: Proposition 4.1
-  (`\label{theo:Xlambda}`, `\label{eq:RSSDEXlambda3}`) for `C¹` drivers.
-* `IsWongZakaiSDESol`, `wongZakaiApproxX_unique_bv`: regime-switching Wong--Zakai equation
-  (`\label{eq:RSSDEXlambda}`) and uniqueness for continuous bounded-variation drivers.
+  (Eq. (4.1)) for `C¹` drivers.
+* `IsWongZakaiSDESol`, `wongZakaiApproxX_isWongZakaiSDESol_of_hasDerivWithinAt`,
+  `wongZakaiApproxX_unique_bv`: regime-switching Wong--Zakai equation (Eq. (1.2) / Eq. (4.1)),
+  `C¹` producer, and uniqueness for continuous bounded-variation drivers.
+* `smoothGridApprox`, `smoothGridApproxDeriv`, `continuous_smoothGridApprox`,
+  `continuous_smoothGridApproxDeriv`, `hasDerivWithinAt_smoothGridApprox`,
+  `abs_smoothGridApprox_sub_le`: explicit `C¹` cubic-Hermite grid interpolant on `[0, 1]`.
 
 ## Formalization notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Topology MeasureTheory
 open scoped NNReal
 
 namespace Papers.arxiv_2101_03250
 
-/-! ### 1. Wong--Zakai Approximating Process `wongZakaiApproxX` (`\label{eqn:xlambda}`) -/
+/-! ### 1. Wong--Zakai Approximating Process `wongZakaiApproxX` (Eq. (1.2)) -/
 
 section WongZakaiDefinition
 
@@ -62,7 +65,7 @@ private lemma continuous_sigma_snd_wz {E : Type*} {μ σ : E → ℝ → ℝ →
     fun _ ↦ ⟨ht, trivial⟩
 
 /-- Section 4.1 Wong--Zakai approximating process
-`X^λ_t = h^{-1}_{J_t}(t, S^λ_t)` (`\label{eqn:xlambda}`). -/
+`X^λ_t = h^{-1}_{J_t}(t, S^λ_t)` (Eq. (1.2)). -/
 noncomputable def wongZakaiApproxX {E : Type*} (μ σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ) (J : ℝ≥0 → E)
     (F_lam : ℝ≥0 → ℝ) (T t : ℝ≥0) : ℝ :=
   lampertiHInv σ x₀ (J t) t (lampertiJumpSol μ σ x₀ J F_lam T t)
@@ -70,15 +73,15 @@ noncomputable def wongZakaiApproxX {E : Type*} (μ σ : E → ℝ → ℝ → �
 theorem wongZakaiApproxX_def {E : Type*} (μ σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ) (J : ℝ≥0 → E)
     (F_lam : ℝ≥0 → ℝ) (T : ℝ≥0) :
     wongZakaiApproxX μ σ x₀ J F_lam T =
-      fun t ↦ lampertiHInv σ x₀ (J t) t (lampertiJumpSol μ σ x₀ J F_lam T t) := rfl
+      fun t ↦ lampertiHInv σ x₀ (J t) t (lampertiJumpSol μ σ x₀ J F_lam T t) := by rfl
 
 @[simp, grind =]
 theorem wongZakaiApproxX_apply {E : Type*} (μ σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ) (J : ℝ≥0 → E)
     (F_lam : ℝ≥0 → ℝ) (T t : ℝ≥0) :
     wongZakaiApproxX μ σ x₀ J F_lam T t =
-      lampertiHInv σ x₀ (J t) t (lampertiJumpSol μ σ x₀ J F_lam T t) := rfl
+      lampertiHInv σ x₀ (J t) t (lampertiJumpSol μ σ x₀ J F_lam T t) := by rfl
 
-/-- Initial value `X^λ_0 = x₀` (`\label{eq:RSSDEXlambda3}`). -/
+/-- Initial value `X^λ_0 = x₀` (Eq. (4.1)). -/
 theorem wongZakaiApproxX_zero {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ)
     (x₀ : ℝ) {J : ℝ≥0 → E} (hJ : IsCadlagJumpPath J) {F_lam : ℝ≥0 → ℝ} (hF : Continuous F_lam)
@@ -87,7 +90,7 @@ theorem wongZakaiApproxX_zero {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
   rw [wongZakaiApproxX_apply, lampertiJumpSol_zero h₁ h₂ x₀ hJ hF T, NNReal.coe_zero,
     lampertiHInv_lampertiH hb le_rfl (continuous_sigma_snd_wz h₁ (J 0) le_rfl) x₀ x₀]
 
-/-- Forward Lamperti identity `h_{J_t}(t, X^λ_t) = S^λ_t` (`\label{rem:Lamperti1}`). -/
+/-- Forward Lamperti identity `h_{J_t}(t, X^λ_t) = S^λ_t` (Remark 3.2). -/
 theorem lampertiH_wongZakaiApproxX {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ)
     (x₀ : ℝ) (J : ℝ≥0 → E) (F_lam : ℝ≥0 → ℝ) (T t : ℝ≥0) :
@@ -221,21 +224,21 @@ theorem continuousOn_wongZakaiApproxX {E : Type*} {μ σ : E → ℝ → ℝ →
 
 end PathContinuity
 
-/-! ### 3. Proposition 4.1 (`\label{theo:Xlambda}`, `\label{eq:RSSDEXlambda3}`) -/
+/-! ### 3. Proposition 4.1 (Eq. (4.1)) -/
 
 section Proposition41
 
 /-- Stratonovich-corrected drift `μ_i(t, x) - (1 / 2) σ_i(t, x) ∂₂ σ_i(t, x)`
-(`Equation 1.2`, `\label{eq:RSSDEXlambda}`). -/
+(Eq. (1.2) / Eq. (4.1)). -/
 noncomputable def wongZakaiDrift {E : Type*} (μ σ : E → ℝ → ℝ → ℝ) (i : E) (t x : ℝ) : ℝ :=
   μ i t x - (1 / 2) * σ i t x * partial2 (σ i) t x
 
 theorem wongZakaiDrift_def {E : Type*} (μ σ : E → ℝ → ℝ → ℝ) (i : E) :
-    wongZakaiDrift μ σ i = fun t x ↦ μ i t x - (1 / 2) * σ i t x * partial2 (σ i) t x := rfl
+    wongZakaiDrift μ σ i = fun t x ↦ μ i t x - (1 / 2) * σ i t x * partial2 (σ i) t x := by rfl
 
 @[simp, grind =]
 theorem wongZakaiDrift_apply {E : Type*} (μ σ : E → ℝ → ℝ → ℝ) (i : E) (t x : ℝ) :
-    wongZakaiDrift μ σ i t x = μ i t x - (1 / 2) * σ i t x * partial2 (σ i) t x := rfl
+    wongZakaiDrift μ σ i t x = μ i t x - (1 / 2) * σ i t x * partial2 (σ i) t x := by rfl
 
 /-- Joint half-plane continuity of `wongZakaiDrift` under `RegimeSDEAssump1`. -/
 theorem isC00HalfPlane_wongZakaiDrift {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
@@ -565,8 +568,8 @@ private lemma intervalIntegrable_piecewise_jumpPath {E : Type*} {J : ℝ≥0 →
   rw [uIcc_of_le (NNReal.coe_le_coe.mpr hab), uIcc_of_le (NNReal.coe_nonneg T)]
   exact Icc_subset_Icc a.2 (NNReal.coe_le_coe.mpr hbT)
 
-/-- **Proposition 4.1 (`\label{theo:Xlambda}`), existence**: `wongZakaiApproxX` solves the
-regime-switching Wong--Zakai integral equation (`\label{eq:RSSDEXlambda3}`) on `[0, T]`. -/
+/-- **Proposition 4.1, existence**: `wongZakaiApproxX` solves the
+regime-switching Wong--Zakai integral equation (Eq. (4.1)) on `[0, T]`. -/
 theorem wongZakaiApproxX_solves_ode {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ) (x₀ : ℝ)
     {J : ℝ≥0 → E} (hJ : IsCadlagJumpPath J) {F_lam f_lam : ℝ≥0 → ℝ}
@@ -705,8 +708,8 @@ private lemma jumpTimesFinset_eq_last {E : Type*} {J : ℝ≥0 → E}
       ⟨lt_of_le_of_lt zero_le hs.1, hs.2.trans ht.2, hne⟩
     exact not_le_of_gt ((strictMono_jumpEpoch hJ).lt_iff_lt.mp hs.1) (Fin.le_last j.succ)
 
-/-- **Proposition 4.1 (`\label{theo:Xlambda}`), uniqueness**: any continuous path `X'` solving
-the Wong--Zakai integral equation (`\label{eq:RSSDEXlambda3}`) on `[0, T]` agrees with
+/-- **Proposition 4.1, uniqueness**: any continuous path `X'` solving
+the Wong--Zakai integral equation (Eq. (4.1)) on `[0, T]` agrees with
 `wongZakaiApproxX` on `[0, T]`. -/
 theorem wongZakaiApproxX_unique {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ) (x₀ : ℝ)
@@ -819,11 +822,11 @@ theorem wongZakaiApproxX_unique {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
   rw [← hX_ext_eq t ht, recover_from_lampertiTransform h₁ h₂ x₀ J hL'_def t,
     hL_uniq t ht, wongZakaiApproxX_apply]
 
-/-- **Solution predicate for the regime-switching Wong--Zakai equation (`\label{eq:RSSDEXlambda}`,
-`\label{eq:RSSDEXlambda3}`)**: `X_lam` is continuous on `[0, T]` and solves
+/-- **Solution predicate for the regime-switching Wong--Zakai equation (Eqs. (1.2), (4.1))**:
+`X_lam` is continuous on `[0, T]` and solves
 `X^λ_t = x₀ + ∫_0^t (μ_{J_s}(s, X^λ_s) - (1/2) σ_{J_s}(s, X^λ_s) ∂₂ σ_{J_s}(s, X^λ_s)) ds +
 ∫_0^t σ_{J_s}(s, X^λ_s) dF^λ_s` on `[0, T]`. -/
-def IsWongZakaiSDESol {E : Type*} (μ σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ)
+@[expose] def IsWongZakaiSDESol {E : Type*} (μ σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ)
     (J : ℝ≥0 → E) (F_lam : ℝ≥0 → ℝ) (T : ℝ≥0) (X_lam : ℝ≥0 → ℝ) : Prop :=
   ContinuousOn X_lam (Icc 0 T) ∧
   ∀ t ≤ T, X_lam t = x₀ +
@@ -833,8 +836,53 @@ def IsWongZakaiSDESol {E : Type*} (μ σ : E → ℝ → ℝ → ℝ) (x₀ : �
       (fun s ↦ σ (J (Real.toNNReal s)) s (X_lam (Real.toNNReal s)))
       (fun s ↦ F_lam (Real.toNNReal s)) 0 (t : ℝ)
 
+/-- **Proposition 4.1, BV/Stieltjes producer**: for any `C¹` driver
+`F_lam` with continuous derivative `f_lam` on `ℝ≥0`, `wongZakaiApproxX μ σ x₀ J F_lam T`
+satisfies `IsWongZakaiSDESol μ σ x₀ J F_lam T`. -/
+theorem wongZakaiApproxX_isWongZakaiSDESol_of_hasDerivWithinAt
+    {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
+    (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ) (x₀ : ℝ)
+    {J : ℝ≥0 → E} (hJ : IsCadlagJumpPath J) {F_lam f_lam : ℝ≥0 → ℝ}
+    (hF : Continuous F_lam) (hf : Continuous f_lam)
+    (hF_deriv : ∀ t : ℝ≥0,
+      HasDerivWithinAt (fun s : ℝ ↦ F_lam (Real.toNNReal s)) (f_lam t) (Ici 0) (t : ℝ))
+    (T : ℝ≥0) :
+    IsWongZakaiSDESol μ σ x₀ J F_lam T (wongZakaiApproxX μ σ x₀ J F_lam T) := by
+  let X := wongZakaiApproxX μ σ x₀ J F_lam T
+  have hX_cont : ContinuousOn X (Icc 0 T) := continuousOn_wongZakaiApproxX h₁ h₂ x₀ hJ hF T
+  refine ⟨hX_cont, fun t ht ↦ ?_⟩
+  have hode := wongZakaiApproxX_solves_ode h₁ h₂ x₀ hJ hF hf hF_deriv T t ht
+  have hX_nn : ContinuousOn (fun r : ℝ ↦ X (Real.toNNReal r)) (Icc (0 : ℝ) (T : ℝ)) :=
+    comp_toNNReal_cont_wz hX_cont
+  let A_fn (j : E) (r : ℝ) : ℝ := wongZakaiDrift μ σ j r (X r.toNNReal)
+  let B_fn (j : E) (r : ℝ) : ℝ := σ j r (X r.toNNReal)
+  have hA_cont (j : E) : ContinuousOn (A_fn j) (Icc (0 : ℝ) (T : ℝ)) := by
+    have hc := (isC00HalfPlane_wongZakaiDrift h₁ j).comp
+      (continuousOn_id.prodMk hX_nn) fun _ hr ↦ ⟨hr.1, trivial⟩
+    simpa only [A_fn, Function.comp_def, Function.uncurry_apply_pair, id_eq] using hc
+  have hB_cont (j : E) : ContinuousOn (B_fn j) (Icc (0 : ℝ) (T : ℝ)) := by
+    have hc := (h₁.sigma_c11 j).isC00HalfPlane.comp
+      (continuousOn_id.prodMk hX_nn) fun _ hr ↦ ⟨hr.1, trivial⟩
+    simpa only [B_fn, Function.comp_def, Function.uncurry_apply_pair, id_eq] using hc
+  have hBf_cont (j : E) :
+      ContinuousOn (fun r ↦ B_fn j r * f_lam r.toNNReal) (Icc (0 : ℝ) (T : ℝ)) :=
+    (hB_cont j).mul (hf.comp continuous_real_toNNReal).continuousOn
+  have hF_hd : ∀ r ∈ Icc (0 : ℝ) (T : ℝ),
+      HasDerivWithinAt (fun v : ℝ ↦ F_lam v.toNNReal) (f_lam r.toNNReal) (Ici 0) r := by
+    intro r hr; have hd := hF_deriv r.toNNReal; rwa [Real.coe_toNNReal r hr.1] at hd
+  have hrs := riemannStieltjesBVIntegral_jumpPath_eq_integral_mul_of_hasDerivWithinAt hJ T B_fn
+    hB_cont hF_hd (hf.comp continuous_real_toNNReal).continuousOn ht
+  have hAi := intervalIntegrable_piecewise_jumpPath hJ T A_fn hA_cont zero_le ht
+  have hBi := intervalIntegrable_piecewise_jumpPath hJ T _ hBf_cont zero_le ht
+  rw [NNReal.coe_zero] at hAi hBi
+  rw [hrs, hode]
+  change x₀ + ∫ r in (0 : ℝ)..(t : ℝ),
+      (A_fn (J r.toNNReal) r + B_fn (J r.toNNReal) r * f_lam r.toNNReal) = _
+  rw [intervalIntegral.integral_add hAi hBi]
+  ring
+
 /-- **Uniqueness of continuous bounded-variation Wong--Zakai solutions
-(`\label{eq:RSSDEXlambda}`)**: for any continuous bounded-variation driver `F_lam`, any solution
+(Eqs. (1.2), (4.1))**: for any continuous bounded-variation driver `F_lam`, any solution
 `X'` satisfying `IsWongZakaiSDESol μ σ x₀ J F_lam T X'` agrees with
 `wongZakaiApproxX μ σ x₀ J F_lam T` on `[0, T]`. -/
 theorem wongZakaiApproxX_unique_bv {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
@@ -966,5 +1014,222 @@ theorem wongZakaiApproxX_unique_bv {E : Type*} {μ σ : E → ℝ → ℝ → �
     hL_uniq t ht, wongZakaiApproxX_apply]
 
 end Proposition41
+
+section SmoothGridApprox
+
+private noncomputable def hermiteRamp (u : ℝ) : ℝ :=
+  if u ≤ 0 then 0 else if 1 ≤ u then 1 else 3 * u ^ 2 - 2 * u ^ 3
+
+private noncomputable def hermiteRampDeriv (u : ℝ) : ℝ :=
+  max (6 * u * (1 - u)) 0
+
+private lemma continuous_hermiteRampDeriv : Continuous hermiteRampDeriv := by
+  unfold hermiteRampDeriv; continuity
+
+private lemma hermiteRamp_nonneg (u : ℝ) : 0 ≤ hermiteRamp u := by
+  dsimp only [hermiteRamp]
+  split_ifs with h0 h1
+  · exact le_rfl
+  · exact zero_le_one
+  · push Not at h0 h1; nlinarith [sq_nonneg u]
+
+private lemma hermiteRamp_le_one (u : ℝ) : hermiteRamp u ≤ 1 := by
+  dsimp only [hermiteRamp]
+  split_ifs with h0 h1
+  · exact zero_le_one
+  · exact le_rfl
+  · push Not at h0 h1; nlinarith [sq_nonneg (1 - u)]
+
+private lemma hermiteRamp_eq_zero {u : ℝ} (hu : u ≤ 0) : hermiteRamp u = 0 := by
+  simp [hermiteRamp, hu]
+
+private lemma hermiteRamp_eq_one {u : ℝ} (hu : 1 ≤ u) : hermiteRamp u = 1 := by
+  simp [hermiteRamp, not_le.mpr (zero_lt_one.trans_le hu), hu]
+
+private lemma hermiteRamp_eq_poly {u : ℝ} (hu0 : 0 ≤ u) (hu1 : u ≤ 1) :
+    hermiteRamp u = 3 * u ^ 2 - 2 * u ^ 3 := by
+  rcases eq_or_lt_of_le hu0 with rfl | h0
+  · norm_num [hermiteRamp]
+  · rcases eq_or_lt_of_le hu1 with rfl | h1
+    · norm_num [hermiteRamp]
+    · simp [hermiteRamp, not_le.mpr h0, not_le.mpr h1]
+
+private lemma hasDerivAt_hermiteRamp (u : ℝ) :
+    HasDerivAt hermiteRamp (hermiteRampDeriv u) u := by
+  let p : ℝ → ℝ := fun x ↦ 3 * x ^ 2 - 2 * x ^ 3
+  have hp_hd : ∀ x : ℝ, HasDerivAt p (6 * x * (1 - x)) x := fun x ↦ by
+    have h := ((hasDerivAt_pow 2 x).const_mul (3 : ℝ)).sub
+      ((hasDerivAt_pow 3 x).const_mul (2 : ℝ))
+    convert h using 1; ring
+  have hL0 : HasDerivWithinAt hermiteRamp 0 (Iic 0) 0 :=
+    (hasDerivWithinAt_const 0 (Iic 0) 0).congr (fun _ hx ↦ hermiteRamp_eq_zero hx)
+      (hermiteRamp_eq_zero le_rfl)
+  have hR0 : HasDerivWithinAt hermiteRamp 0 (Ici 0) 0 := by
+    have hp0 : HasDerivWithinAt p 0 (Ici 0) 0 := by simpa using (hp_hd 0).hasDerivWithinAt
+    refine hp0.congr_of_eventuallyEq (mem_nhdsWithin.mpr
+      ⟨Iio 1, isOpen_Iio, zero_lt_one, fun x hx ↦ hermiteRamp_eq_poly hx.2 hx.1.le⟩)
+      (by norm_num [hermiteRamp, p])
+  have hL1 : HasDerivWithinAt hermiteRamp 0 (Iic 1) 1 := by
+    have hp1 : HasDerivWithinAt p 0 (Iic 1) 1 := by simpa using (hp_hd 1).hasDerivWithinAt
+    refine hp1.congr_of_eventuallyEq (mem_nhdsWithin.mpr
+      ⟨Ioi 0, isOpen_Ioi, zero_lt_one, fun x hx ↦ hermiteRamp_eq_poly hx.1.le hx.2⟩)
+      (by norm_num [hermiteRamp, p])
+  have hR1 : HasDerivWithinAt hermiteRamp 0 (Ici 1) 1 :=
+    (hasDerivWithinAt_const 1 (Ici 1) 1).congr (fun _ hx ↦ hermiteRamp_eq_one hx)
+      (hermiteRamp_eq_one le_rfl)
+  rcases lt_trichotomy u 0 with hu_neg | rfl | hu_pos
+  · have hder : hermiteRampDeriv u = 0 := max_eq_right (by nlinarith)
+    rw [hder]
+    exact (hasDerivAt_const u (0 : ℝ)).congr_of_eventuallyEq
+      (Filter.eventuallyEq_of_mem (Iio_mem_nhds hu_neg) fun _ hx ↦ hermiteRamp_eq_zero hx.le)
+  · have hder : hermiteRampDeriv 0 = 0 := by simp [hermiteRampDeriv]
+    rw [hder]
+    have hU := hL0.union hR0
+    rw [Iic_union_Ici] at hU
+    exact hasDerivWithinAt_univ.mp hU
+  · rcases lt_trichotomy u 1 with hu_lt1 | rfl | hu_gt1
+    · have hder : hermiteRampDeriv u = 6 * u * (1 - u) := max_eq_left (by nlinarith)
+      rw [hder]
+      exact (hp_hd u).congr_of_eventuallyEq
+        (Filter.eventuallyEq_of_mem (Ioo_mem_nhds hu_pos hu_lt1) fun _ hx ↦
+          hermiteRamp_eq_poly hx.1.le hx.2.le)
+    · have hder : hermiteRampDeriv 1 = 0 := by simp [hermiteRampDeriv]
+      rw [hder]
+      have hU := hL1.union hR1
+      rw [Iic_union_Ici] at hU
+      exact hasDerivWithinAt_univ.mp hU
+    · have hder : hermiteRampDeriv u = 0 := max_eq_right (by nlinarith)
+      rw [hder]
+      exact (hasDerivAt_const u (1 : ℝ)).congr_of_eventuallyEq
+        (Filter.eventuallyEq_of_mem (Ioi_mem_nhds hu_gt1) fun _ hx ↦ hermiteRamp_eq_one hx.le)
+
+/-- Smooth (`C¹`) cubic-Hermite interpolation of `W` along the uniform `m`-step grid on `[0, 1]`. -/
+noncomputable def smoothGridApprox (W : ℝ≥0 → ℝ) (m : ℕ) (t : ℝ≥0) : ℝ :=
+  ∑ k ∈ Finset.range m,
+    (W (((k + 1 : ℕ) : ℝ≥0) / (m : ℝ≥0)) - W ((k : ℝ≥0) / (m : ℝ≥0))) *
+      hermiteRamp ((m : ℝ) * (t : ℝ) - (k : ℝ))
+
+/-- Continuous derivative of `smoothGridApprox W m` on `[0, ∞)`. -/
+noncomputable def smoothGridApproxDeriv (W : ℝ≥0 → ℝ) (m : ℕ) (t : ℝ≥0) : ℝ :=
+  ∑ k ∈ Finset.range m,
+    (W (((k + 1 : ℕ) : ℝ≥0) / (m : ℝ≥0)) - W ((k : ℝ≥0) / (m : ℝ≥0))) *
+      ((m : ℝ) * hermiteRampDeriv ((m : ℝ) * (t : ℝ) - (k : ℝ)))
+
+theorem continuous_smoothGridApprox (W : ℝ≥0 → ℝ) (m : ℕ) :
+    Continuous (smoothGridApprox W m) := by
+  have hr : Continuous hermiteRamp :=
+    continuous_iff_continuousAt.mpr fun u ↦ (hasDerivAt_hermiteRamp u).continuousAt
+  unfold smoothGridApprox; fun_prop
+
+theorem continuous_smoothGridApproxDeriv (W : ℝ≥0 → ℝ) (m : ℕ) :
+    Continuous (smoothGridApproxDeriv W m) := by
+  have hr := continuous_hermiteRampDeriv
+  unfold smoothGridApproxDeriv; fun_prop
+
+theorem hasDerivWithinAt_smoothGridApprox (W : ℝ≥0 → ℝ) (m : ℕ) (t : ℝ≥0) :
+    HasDerivWithinAt (fun s : ℝ ↦ smoothGridApprox W m s.toNNReal)
+      (smoothGridApproxDeriv W m t) (Ici 0) (t : ℝ) := by
+  let g : ℝ → ℝ := fun s ↦ ∑ k ∈ Finset.range m,
+    (W (((k + 1 : ℕ) : ℝ≥0) / (m : ℝ≥0)) - W ((k : ℝ≥0) / (m : ℝ≥0))) *
+      hermiteRamp ((m : ℝ) * s - (k : ℝ))
+  have hsum : HasDerivAt g (smoothGridApproxDeriv W m t) (t : ℝ) := by
+    refine HasDerivAt.fun_sum fun k _ ↦ ?_
+    have hlin : HasDerivAt (fun s : ℝ ↦ (m : ℝ) * s - (k : ℝ)) (m : ℝ) (t : ℝ) := by
+      simpa using ((hasDerivAt_id (t : ℝ)).const_mul (m : ℝ)).sub_const (k : ℝ)
+    simpa [mul_assoc, mul_comm (hermiteRampDeriv _)] using
+      ((hasDerivAt_hermiteRamp _).comp (t : ℝ) hlin).const_mul
+        (W (((k + 1 : ℕ) : ℝ≥0) / (m : ℝ≥0)) - W ((k : ℝ≥0) / (m : ℝ≥0)))
+  refine hsum.hasDerivWithinAt.congr_of_eventuallyEq (eventually_of_mem self_mem_nhdsWithin
+    fun s hs ↦ ?_) ?_
+  · simp [g, smoothGridApprox, Real.coe_toNNReal s hs]
+  · simp [g, smoothGridApprox]
+
+theorem abs_smoothGridApprox_sub_le (W : ℝ≥0 → ℝ) {m : ℕ} (hm : 0 < m)
+    {r : ℝ} (hW0 : W 0 = 0)
+    (hinc : ∀ k < m, ∀ s : ℝ≥0, s ≤ (1 : ℝ≥0) / (m : ℝ≥0) →
+      |W ((k : ℝ≥0) / (m : ℝ≥0) + s) - W ((k : ℝ≥0) / (m : ℝ≥0))| ≤ r)
+    {t : ℝ≥0} (ht : t ≤ 1) :
+    |smoothGridApprox W m t - W t| ≤ 2 * r := by
+  have hm_r : (0 : ℝ) < m := Nat.cast_pos.mpr hm
+  let j : ℕ := min ⌊(m : ℝ) * (t : ℝ)⌋₊ (m - 1)
+  have hj_lt : j < m := lt_of_le_of_lt (min_le_right _ _) (Nat.sub_lt hm zero_lt_one)
+  have hj_le : (j : ℝ) ≤ (m : ℝ) * (t : ℝ) :=
+    (Nat.cast_le.mpr (min_le_left _ _)).trans (Nat.floor_le (by positivity))
+  have ht_le : (m : ℝ) * (t : ℝ) ≤ (j : ℝ) + 1 := by
+    by_cases hfl : ⌊(m : ℝ) * (t : ℝ)⌋₊ ≤ m - 1
+    · rw [show j = ⌊(m : ℝ) * (t : ℝ)⌋₊ from min_eq_left hfl]
+      exact (Nat.lt_floor_add_one _).le
+    · push Not at hfl
+      rw [show j = m - 1 from min_eq_right hfl.le]
+      have hj1 : ((m - 1 : ℕ) : ℝ) + 1 = (m : ℝ) := by exact_mod_cast Nat.sub_add_cancel hm
+      have ht1 : (t : ℝ) ≤ 1 := by exact_mod_cast ht
+      rw [hj1]; nlinarith
+  have hsum_split : smoothGridApprox W m t =
+      (W ((j : ℝ≥0) / (m : ℝ≥0)) - W 0) +
+        (W (((j + 1 : ℕ) : ℝ≥0) / (m : ℝ≥0)) - W ((j : ℝ≥0) / (m : ℝ≥0))) *
+          hermiteRamp ((m : ℝ) * (t : ℝ) - (j : ℝ)) := by
+    dsimp only [smoothGridApprox]
+    rw [← Finset.sum_range_add_sum_Ico _ hj_lt.le, Finset.sum_eq_sum_Ico_succ_bot hj_lt]
+    have hL : ∑ k ∈ Finset.range j,
+        (W (((k + 1 : ℕ) : ℝ≥0) / (m : ℝ≥0)) - W ((k : ℝ≥0) / (m : ℝ≥0))) *
+          hermiteRamp ((m : ℝ) * (t : ℝ) - (k : ℝ)) =
+        W ((j : ℝ≥0) / (m : ℝ≥0)) - W 0 := by
+      have hcongr : ∑ k ∈ Finset.range j,
+          (W (((k + 1 : ℕ) : ℝ≥0) / (m : ℝ≥0)) - W ((k : ℝ≥0) / (m : ℝ≥0))) *
+            hermiteRamp ((m : ℝ) * (t : ℝ) - (k : ℝ)) =
+          ∑ k ∈ Finset.range j,
+            (W (((k + 1 : ℕ) : ℝ≥0) / (m : ℝ≥0)) - W ((k : ℝ≥0) / (m : ℝ≥0))) := by
+        refine Finset.sum_congr rfl fun k hk ↦ ?_
+        have hkj : (k : ℝ) + 1 ≤ (j : ℝ) := by exact_mod_cast Finset.mem_range.mp hk
+        rw [hermiteRamp_eq_one (by linarith), mul_one]
+      rw [hcongr, Finset.sum_range_sub (fun k ↦ W ((k : ℝ≥0) / (m : ℝ≥0)))]
+      simp
+    have hR : ∑ k ∈ Finset.Ico (j + 1) m,
+        (W (((k + 1 : ℕ) : ℝ≥0) / (m : ℝ≥0)) - W ((k : ℝ≥0) / (m : ℝ≥0))) *
+          hermiteRamp ((m : ℝ) * (t : ℝ) - (k : ℝ)) = 0 :=
+      Finset.sum_eq_zero fun k hk ↦ by
+        have hjk : (j : ℝ) + 1 ≤ (k : ℝ) := by exact_mod_cast (Finset.mem_Ico.mp hk).1
+        rw [hermiteRamp_eq_zero (by linarith), mul_zero]
+    rw [hL, hR, add_zero]
+  rw [hsum_split, hW0, sub_zero]
+  have hj_nn : (j : ℝ≥0) / (m : ℝ≥0) ≤ t := by
+    rw [← NNReal.coe_le_coe, NNReal.coe_div, NNReal.coe_natCast, NNReal.coe_natCast,
+      div_le_iff₀ hm_r]
+    nlinarith
+  have hs_le : t - (j : ℝ≥0) / (m : ℝ≥0) ≤ 1 / (m : ℝ≥0) := by
+    rw [← NNReal.coe_le_coe, NNReal.coe_sub hj_nn, NNReal.coe_div, NNReal.coe_div, NNReal.coe_one,
+      NNReal.coe_natCast, NNReal.coe_natCast]
+    exact sub_le_iff_le_add.mpr (by rw [← add_div, le_div_iff₀ hm_r]; nlinarith)
+  have ht_eq : (j : ℝ≥0) / (m : ℝ≥0) + (t - (j : ℝ≥0) / (m : ℝ≥0)) = t :=
+    add_tsub_cancel_of_le hj_nn
+  have h1 : |W t - W ((j : ℝ≥0) / (m : ℝ≥0))| ≤ r := by
+    have := hinc j hj_lt (t - (j : ℝ≥0) / (m : ℝ≥0)) hs_le
+    rwa [ht_eq] at this
+  have hsucc_eq : ((j + 1 : ℕ) : ℝ≥0) / (m : ℝ≥0) = (j : ℝ≥0) / (m : ℝ≥0) + 1 / (m : ℝ≥0) := by
+    push_cast; rw [add_div]
+  have h2 : |W (((j + 1 : ℕ) : ℝ≥0) / (m : ℝ≥0)) - W ((j : ℝ≥0) / (m : ℝ≥0))| ≤ r := by
+    rw [hsucc_eq]; exact hinc j hj_lt (1 / (m : ℝ≥0)) le_rfl
+  have hr_nn : 0 ≤ r := (abs_nonneg _).trans h1
+  have h3 : |(W (((j + 1 : ℕ) : ℝ≥0) / (m : ℝ≥0)) - W ((j : ℝ≥0) / (m : ℝ≥0))) *
+      hermiteRamp ((m : ℝ) * (t : ℝ) - (j : ℝ))| ≤ r := by
+    rw [abs_mul, abs_of_nonneg (hermiteRamp_nonneg _)]
+    calc |W (((j + 1 : ℕ) : ℝ≥0) / (m : ℝ≥0)) - W ((j : ℝ≥0) / (m : ℝ≥0))| *
+          hermiteRamp ((m : ℝ) * (t : ℝ) - (j : ℝ))
+        ≤ r * 1 := mul_le_mul h2 (hermiteRamp_le_one _) (hermiteRamp_nonneg _) hr_nn
+      _ = r := mul_one r
+  calc |W ((j : ℝ≥0) / (m : ℝ≥0)) + (W (((j + 1 : ℕ) : ℝ≥0) / (m : ℝ≥0)) -
+          W ((j : ℝ≥0) / (m : ℝ≥0))) * hermiteRamp ((m : ℝ) * (t : ℝ) - (j : ℝ)) - W t|
+      = |(W ((j : ℝ≥0) / (m : ℝ≥0)) - W t) + (W (((j + 1 : ℕ) : ℝ≥0) / (m : ℝ≥0)) -
+          W ((j : ℝ≥0) / (m : ℝ≥0))) * hermiteRamp ((m : ℝ) * (t : ℝ) - (j : ℝ))| := by
+        congr 1; ring
+    _ ≤ |W ((j : ℝ≥0) / (m : ℝ≥0)) - W t| + |(W (((j + 1 : ℕ) : ℝ≥0) / (m : ℝ≥0)) -
+          W ((j : ℝ≥0) / (m : ℝ≥0))) * hermiteRamp ((m : ℝ) * (t : ℝ) - (j : ℝ))| := abs_add_le _ _
+    _ = |W t - W ((j : ℝ≥0) / (m : ℝ≥0))| + |(W (((j + 1 : ℕ) : ℝ≥0) / (m : ℝ≥0)) -
+          W ((j : ℝ≥0) / (m : ℝ≥0))) * hermiteRamp ((m : ℝ) * (t : ℝ) - (j : ℝ))| := by
+        rw [abs_sub_comm]
+    _ ≤ r + r := add_le_add h1 h3
+    _ = 2 * r := by ring
+
+end SmoothGridApprox
 
 end Papers.arxiv_2101_03250

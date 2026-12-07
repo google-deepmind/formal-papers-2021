@@ -1,5 +1,7 @@
 # Distributed Optimization with Coupling Constraints (`arXiv:2102.12989v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Xuyang Wu, He Wang, and Jie Lu, *Distributed Optimization with Coupling Constraints* (`arXiv:2102.12989v1`, 2021).
 
 All definitions, assumptions, constructions, propositions, lemmas, theorems, corollaries, and numerical problem models from the compiled TeX source (`nonseparable_JL08_arxiv.tex`) are formalized in `Papers.arxiv_2102_12989` with zero `sorry`s under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) and no external megatheorems.

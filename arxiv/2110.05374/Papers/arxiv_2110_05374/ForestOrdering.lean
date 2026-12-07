@@ -39,7 +39,7 @@ indices (`forestParentIdx`) on finite acyclic graphs (`SimpleGraph.IsAcyclic`) a
 
 ## Source correspondence
 
-Corresponds to `main1.tex` (`arXiv:2110.05374v1`):
+Corresponds to `main1.tex` (`arXiv:2110.05374v2`):
 - Section 3 (`\textsf{Rooted}` and `\textsf{Ordered}`, lines 861--874 and 925):
   `forestCompRoot`, `forestOrder`, `forestIsRoot`, `forestLast_isRoot`,
   `forestIsRoot_iff_of_isTree`, `forestParentIdx`, `lt_of_forestParentIdx_eq_some`.

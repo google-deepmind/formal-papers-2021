@@ -22,7 +22,7 @@ import TauCeti.Probability.Quantile.Map
 
 This module formalizes Theorem 1 (``, equation `(E18)`) of Ocran, Minkah, and
 Doku-Amponsah, *A Reduced-bias weighted least squares estimation of the Extreme Value Index*
-(`arXiv:2110.08570v1`), on sample weighted log-spacings `weightedLogSpacing` under `(E4) + (E10)`
+(`arXiv:2110.08570v2`), on sample weighted log-spacings `weightedLogSpacing` under `(E4) + (E10)`
 with $k_n \to \infty$ and $k_n / n \to 0$, together with `(E2) + (E10)` transfer theorems and an
 unconditional shifted-Pareto non-vacuity witness under standard Lean axioms.
 

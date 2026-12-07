@@ -1,5 +1,7 @@
 # Covert Beamforming Design for Intelligent Reflecting Surface Assisted IoT Networks (`arXiv:2109.00324v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Shuai Ma, Yunqi Zhang, Hang Li, Junchang Sun, Jia Shi, Han Zhang, Chao Shen, and Shiyin Li, *Covert Beamforming Design for Intelligent Reflecting Surface Assisted IoT Networks* (`arXiv:2109.00324v1`), built on canonical complex Gaussian channel, Pinsker/total-variation, Hermitian semidefinite, rank-one projection, and complex inhomogeneous $\mathcal{S}$-lemma infrastructure from `Mathlib`, `TauCeti`, and `PaperLib`.
 
 All declarations live strictly inside `namespace Papers.arxiv_2109_00324` and compile with zero `sorry`s **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with no external axioms or megatheorems.

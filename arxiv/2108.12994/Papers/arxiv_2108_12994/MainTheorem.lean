@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Saieed Akbari, Arash Beikmohammadi, Sandi
    Klavžar, Nazanin Movarraei, "On the chromatic vertex stability number of graphs",
-   arXiv:2108.12994 (arXiv:2108.12994v1), https://arxiv.org/abs/2108.12994, DOI:
+   arXiv:2108.12994 (arXiv:2108.12994v2), https://arxiv.org/abs/2108.12994, DOI:
    https://doi.org/10.1016/j.ejc.2021.103504. Original paper copyright (c) 2022 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -24,7 +24,7 @@ import Papers.arxiv_2108_12994.StabilizingClaims
 
 Assembly of the main theorem (`\label{thm:main}`) of Saieed Akbari, Arash Beikmohammadi, Sandi
 Klavžar, and Nazanin Movarraei, *On the chromatic vertex stability number of graphs*
-(`arXiv:2108.12994v1`), proving that every finite simple graph `G` with
+(`arXiv:2108.12994v2`), proving that every finite simple graph `G` with
 `G.chromaticNumber ∈ {G.maxDegree, G.maxDegree + 1}` satisfies
 `chromaticVertexStability G = indepChromaticVertexStability G`:
 
@@ -62,7 +62,7 @@ Klavžar, and Nazanin Movarraei, *On the chromatic vertex stability number of gr
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2108.12994v1`):
+Corresponds to `main.tex` (`arXiv:2108.12994v2`):
 - Section 1, Theorem 1.1 (`\label{thm:main}`, `main.tex` lines 103–106) and Section 2
   (`main.tex` lines 145–296):
   `chromaticVertexStability_eq_indepChromaticVertexStability_of_eq_maxDegree`,

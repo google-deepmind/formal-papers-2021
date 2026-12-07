@@ -23,7 +23,7 @@ import Mathlib.LinearAlgebra.Matrix.Rank
 
 This module formalizes Section 4.1 ("Further results about Gabidulin codes") of Wenshuo Guo and
 Fang-Wei Fu, *Polynomial-Time Key Recovery Attack on the Lau-Tan Cryptosystem Based on Gabidulin
-Codes* (`arXiv:2112.15466v1`), together with boundary counterexamples at $k = n = 2$, under
+Codes* (`arXiv:2112.15466v2`), together with boundary counterexamples at $k = n = 2$, under
 standard Lean axioms.
 
 ## Main declarations
@@ -52,7 +52,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2112.15466v1`, Section 4.1, lines 206–251;
+* `main.tex` (`arXiv:2112.15466v2`, Section 4.1, lines 206–251;
   note `lemma` shares the `[theorem]` counter with `definition`, so `\label{lemma1}` compiles as
   Lemma 4 and `\label{lemma2}` compiles as Lemma 5):
   - Lemma 4 (`\label{lemma1}`, lines 208–213): Frobenius power of a Gabidulin code.

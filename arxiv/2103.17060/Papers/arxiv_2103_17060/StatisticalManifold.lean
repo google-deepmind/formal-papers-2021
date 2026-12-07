@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Masanari Kimura, Hideitsu Hino,
-   "$\alpha$-Geodesical Skew Divergence", arXiv:2103.17060 (v1),
+   "$\alpha$-Geodesical Skew Divergence", arXiv:2103.17060 (v4),
    https://arxiv.org/abs/2103.17060, DOI: https://doi.org/10.3390/e23050528. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -24,7 +24,7 @@ Formalization of the parametric statistical manifold definitions, Fisher–Rao m
 symbols, Levi-Civita connection $\nabla^{(0)}$, exponential connection $\nabla^{(1)}$, mixture
 connection $\nabla^{(-1)}$, and $\alpha$-connections $\nabla^{(\alpha)}$ (`preprint.tex`
 lines 248–387, Definitions 2.2–2.6 and Propositions 2.5–2.6) of Kimura and Hino,
-*$\alpha$-Geodesical Skew Divergence*, `arXiv:2103.17060v1`, under standard Lean axioms.
+*$\alpha$-Geodesical Skew Divergence*, `arXiv:2103.17060v4`, under standard Lean axioms.
 
 ## Main declarations
 

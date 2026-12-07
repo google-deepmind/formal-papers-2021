@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2111.02562v3`
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Nuno Arala, *"On the density of a set of primes associated to an
 elliptic curve"*, *Journal of Number Theory* (2023), `arXiv:2111.02562v3`.
 

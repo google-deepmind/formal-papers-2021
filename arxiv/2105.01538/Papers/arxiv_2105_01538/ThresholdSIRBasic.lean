@@ -24,7 +24,7 @@ import Mathlib.Topology.Order.IntermediateValue
 # Piecewise-Constant Threshold SIR Model: Filippov Solutions, Sliding Geometry, and Phase Uniqueness
 
 Foundational Filippov differential inclusion theory for Section III ("SIR model with threshold
-terms") of Alutto, Como, and Fagnani (`arXiv:2105.01538v1`), modeling the scalar SIR epidemic
+terms") of Alutto, Como, and Fagnani (`arXiv:2105.01538v2`), modeling the scalar SIR epidemic
 system with piecewise-constant lockdown contact rate
 $$f(y) = \begin{cases} \beta & \text{if } y < k, \\ \bar\beta & \text{if } y \ge k \end{cases}$$
 for $0 < \bar\beta < \beta$, $\gamma > 0$, $\rho = \gamma / \beta$, and

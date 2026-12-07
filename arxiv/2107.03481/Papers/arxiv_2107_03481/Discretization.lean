@@ -28,7 +28,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 Formalization of Section 4 (time discretization, spatial discretization, and space-time discrete
 gradients) and Section 5 (clustered approximation ansatz and the Cole–Hopf analytical solution to
-viscous Burgers' equation) of Black–Schulze–Unger (`arXiv:2107.03481v1`).
+viscous Burgers' equation) of Black–Schulze–Unger (`arXiv:2107.03481v2`).
 
 ## Main declarations
 
@@ -52,7 +52,7 @@ viscous Burgers' equation) of Black–Schulze–Unger (`arXiv:2107.03481v1`).
 
 ## Source correspondence
 
-- Compiled source `BlaSU21c.tex` (`arXiv:2107.03481v1`): Section 4 (`sec:discretization`,
+- Compiled source `BlaSU21c.tex` (`arXiv:2107.03481v2`): Section 4 (`sec:discretization`,
   L578–695), equations `eqn:innerProductQuantities`, `eqn:variationCoefficientTimeDiscrete`,
   `eqn:variationPathTimeDiscrete`, `eqn:variationModeTimeDiscrete`,
   `eqn:pathDependentInnerProducts` (`M_{i,j}, N_{i,j}, F_i, G_i ∈ ℝ^{n × n}` indexed over `Fin n`);

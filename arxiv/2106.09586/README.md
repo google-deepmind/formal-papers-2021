@@ -1,5 +1,7 @@
 # Prevalence and Propagation of Fake News (`arXiv:2106.09586v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Two analytical assertions in `FakeNews_arXiv.tex` (`arXiv:2106.09586v1`) require domain qualifications relative to the explicit model formula in Equation `(1)` (`FakeNews_arXiv.tex:97–103`). Each discrepancy is documented below together with its compiling Lean 4 counterexample and adjusted formulation proved under standard Lean axioms. In addition, the scaling-parameter positivity and probability-range assumptions left implicit in Section 2 are stated explicitly in the Lean theorem signatures.

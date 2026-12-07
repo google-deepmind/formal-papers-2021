@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hoon Hong, Jing Yang, "Subresultant of
-   several univariate polynomials", arXiv:2112.15370 (v1), https://arxiv.org/abs/2112.15370.
+   several univariate polynomials", arXiv:2112.15370 (v4), https://arxiv.org/abs/2112.15370.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 This module formalizes the coefficient-side matrix constructions, companion-matrix row
 evaluation congruences, and root-to-coefficient equivalence matrix for multi-polynomial
 subresultants from Hoon Hong and Jing Yang, *Subresultant of several univariate polynomials*
-(`arXiv:2112.15370v1`), under standard Lean axioms:
+(`arXiv:2112.15370v4`), under standard Lean axioms:
 
 - **Companion and shift matrices**: `companionOfPoly` (the $n \times n$ Frobenius companion matrix
   $C_A$ of $A \in K[X]$ scaled by $a_n^{-1}$, together with `companionOfPoly_map`) and
@@ -40,7 +40,7 @@ subresultants from Hoon Hong and Jing Yang, *Subresultant of several univariate 
 
 ## Source correspondence
 
-- Specification file: `paper.tex` (`arXiv:2112.15370v1`)
+- Specification file: `paper.tex` (`arXiv:2112.15370v4`)
 - : `companionOfPoly`, `companionOfPoly_map`, `shiftSubmatrix`, and
   `Polynomial.descBezoutMatrix`.
 - : `sylvesterSubresMatrix`, `barnettSubresMatrix`, and

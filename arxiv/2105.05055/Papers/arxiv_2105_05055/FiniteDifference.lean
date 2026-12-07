@@ -4,7 +4,7 @@ Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from:
 Michał Białończyk, Fernando Javier Gómez-Ruiz, Adolfo del Campo,
 "Uhlmann Fidelity and Fidelity Susceptibility for Integrable Spin Chains at Finite
-Temperature: Exact Results", arXiv:2105.05055 (v1), https://arxiv.org/abs/2105.05055,
+Temperature: Exact Results", arXiv:2105.05055 (v2), https://arxiv.org/abs/2105.05055,
 New J. Phys. 23, 093033 (2021), https://doi.org/10.1088/1367-2630/ac23f0.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
@@ -27,7 +27,7 @@ import Mathlib.Analysis.Calculus.Taylor
 
 This module formalizes Appendix A (``) of Białończyk, Gómez-Ruiz, and del Campo,
 *Uhlmann Fidelity and Fidelity Susceptibility for Integrable Spin Chains at Finite Temperature:
-Exact Results*, New J. Phys. 23, 093033 (2021) (`arXiv:2105.05055v1`), establishing linearity,
+Exact Results*, New J. Phys. 23, 093033 (2021) (`arXiv:2105.05055v2`), establishing linearity,
 polynomial exactness up to degree five, leading-order error $-8\,\Delta x^4$ on $x^6$, and
 fourth-order $\mathcal{O}(\Delta x^4)$ convergence to $f''(x)$ for $C^6$ functions.
 

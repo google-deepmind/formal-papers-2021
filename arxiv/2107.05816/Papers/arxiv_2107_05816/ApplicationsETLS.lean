@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Mengmeng Song, Hongying Liu, Yong Xia,
 "On Local Minimizers of Quadratically Constrained Nonconvex Homogeneous Quadratic Optimization
-with at Most Two Constraints", arXiv:2107.05816 (v1), https://arxiv.org/abs/2107.05816.
+with at Most Two Constraints", arXiv:2107.05816 (v2), https://arxiv.org/abs/2107.05816.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -22,7 +22,7 @@ import Papers.arxiv_2107_05816.StrictLocalMinimizers
 # Application to Ellipsoid-Regularized Total Least Squares `(ETLS)`
 
 Formalization of the `(ETLS)` results in Section 4.3 of
-`HCDT_20200429.tex` (`arXiv:2107.05816v1`):
+`HCDT_20200429.tex` (`arXiv:2107.05816v2`):
 
 1. Beck et al. regularity condition `\eqref{as_etrs}` (`HasBeckConditionETLS`) and its
    spectral characterization for any orthonormal kernel basis matrix (`beckAugMatrix`,
@@ -37,7 +37,7 @@ Formalization of the `(ETLS)` results in Section 4.3 of
 ## Source correspondence & errata
 
 Section 4.3 (`\label{sec43}`, `\eqref{as_etrs}`, Lemma 4.7 `\label{le:z0}`, Theorem 4.8) of
-`HCDT_20200429.tex` (`arXiv:2107.05816v1`). Errata: None.
+`HCDT_20200429.tex` (`arXiv:2107.05816v2`). Errata: None.
 -/
 
 public section

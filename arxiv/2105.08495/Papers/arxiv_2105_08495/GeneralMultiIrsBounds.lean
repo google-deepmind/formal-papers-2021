@@ -20,7 +20,7 @@ public import Papers.arxiv_2105_08495.MultiIrsBounds
 
 This module generalizes the multi-IRS effective channels, hop rates, DF relay capacity, and
 non-asymptotic capacity bounds (Lemmas 1–2) of Zhenyu Kang, Changsheng You, and Rui Zhang,
-*IRS-Aided Wireless Relaying: Optimal Deployment and Capacity Scaling*, `arXiv:2105.08495v1`
+*IRS-Aided Wireless Relaying: Optimal Deployment and Capacity Scaling*, `arXiv:2105.08495v2`
 (`you_WCL.tex`), to arbitrary unequal transmit powers
 $(P_{\mathrm{S}}, P_{\mathrm{R}})$ and intermediate relay locations $x_{\mathrm{R}} \in (0, 2L)$
 (Footnote 2, `you_WCL.tex:350`).

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lena Sembach, Jan Pablo Burgard, Volker H.
    Schulz, "A Riemannian Newton Trust-Region Method for Fitting Gaussian Mixture Models",
-   arXiv:2104.14957 (v1), https://arxiv.org/abs/2104.14957, DOI:
+   arXiv:2104.14957 (v2), https://arxiv.org/abs/2104.14957, DOI:
    https://doi.org/10.1007/s11222-021-10071-1. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:

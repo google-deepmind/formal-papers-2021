@@ -33,7 +33,7 @@ import TauCeti.Probability.Distributions.Beta.Symmetric
 
 Core definitions and foundational properties for M. Mateljević and N. Mutavdžić, *"The Boundary
 Schwarz lemma for harmonic and pluriharmonic mappings and some generalisations"*
-(`arXiv:2111.02384v1`, source `SchNM_MM_Malay.tex`):
+(`arXiv:2111.02384v5`, source `SchNM_MM_Malay.tex`):
 
 1. Real inner-product adjoint `realAdjoint` on real-linear operators between complex Hilbert spaces
    without registering a global `InnerProductSpace ℝ` instance, avoiding `PiLp` diamonds.

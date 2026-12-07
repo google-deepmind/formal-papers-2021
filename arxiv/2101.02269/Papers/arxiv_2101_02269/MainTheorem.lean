@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Uyen Le, Dmitry E. Pelinovsky, "Green's
    function for the fractional KdV equation on the periodic domain via Mittag-Leffler's
-   function", arXiv:2101.02269 (v1), https://arxiv.org/abs/2101.02269, DOI:
+   function", arXiv:2101.02269 (v2), https://arxiv.org/abs/2101.02269, DOI:
    https://doi.org/10.1515/fca-2021-0063. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:

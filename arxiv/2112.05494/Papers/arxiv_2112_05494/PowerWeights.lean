@@ -57,7 +57,7 @@ repaired parameter range, and concrete parameter examples for Theorems 1.3, 1.4,
   - Theorem 1.5 (`Thm-Ex`, `main.tex:220-224`, proof `main.tex:449-473`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2112_05494
 
@@ -67,6 +67,7 @@ open scoped ENNReal NNReal BigOperators
 /-! ### 1. Power Weights on $\mathcal{T}^k$ -/
 
 /-- The level-power weight `w(x) = (k : ℝ) ^ (β * |x|)` on `KaryTreeVertex k`. -/
+@[expose]
 noncomputable def powerWeight (k : ℕ) (β : ℝ) (x : KaryTreeVertex k) : ℝ≥0 :=
   ⟨(k : ℝ) ^ (β * (x.1.length : ℝ)), Real.rpow_nonneg (Nat.cast_nonneg k) _⟩
 
@@ -274,7 +275,7 @@ theorem powerWeight_isLevelScaleWeight {k : ℕ} [MeasurableSpace (KaryTreeVerte
   rw [one_mul]
   by_cases hne : (karyLevel k i ∩ karySphere k x r).Nonempty
   · rcases hne with ⟨y₀, hy₀_lvl, hy₀_sph⟩
-    obtain ⟨m, hmr, hmj, hm_eq, -, -⟩ :=
+    obtain ⟨m, hmr, hmj, hm_eq, -⟩ :=
       (dist_eq_iff_exists_confluent_depth hx hy₀_lvl).mp (mem_karySphere_iff.mp hy₀_sph)
     have hwm := weightedMeasure_powerWeight_const_le hk1 β hx r m hm_eq hmr
     have hw_pow : (powerWeight k β x : ℝ≥0∞) ^ (q / p) =

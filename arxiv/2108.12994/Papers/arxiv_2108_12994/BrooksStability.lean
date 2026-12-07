@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Saieed Akbari, Arash Beikmohammadi, Sandi
    Klavžar, Nazanin Movarraei, "On the chromatic vertex stability number of graphs",
-   arXiv:2108.12994 (arXiv:2108.12994v1), https://arxiv.org/abs/2108.12994, DOI:
+   arXiv:2108.12994 (arXiv:2108.12994v2), https://arxiv.org/abs/2108.12994, DOI:
    https://doi.org/10.1016/j.ejc.2021.103504. Original paper copyright (c) 2022 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,7 +23,7 @@ Formalization of the Brooks-equality branch ($\chi(G) = \Delta(G) + 1$) and the 
 ($\chi(G) = \Delta(G)$ with $\Delta(G) \le 2$) of the main equality
 $\mathrm{vs}_\chi(G) = \mathrm{ivs}_\chi(G)$ from Saieed Akbari, Arash Beikmohammadi, Sandi
 Klavžar, and Nazanin Movarraei, *On the chromatic vertex stability number of graphs*
-(`arXiv:2108.12994v1`), together with concrete multi-vertex witnesses:
+(`arXiv:2108.12994v2`), together with concrete multi-vertex witnesses:
 
 1. **Brooks-equality regime ($\chi(G) = \Delta(G) + 1$)**: for every finite simple graph `G` with
    `G.chromaticNumber = G.maxDegree + 1`, `chromaticVertexStability G` equals the number of
@@ -51,7 +51,7 @@ Klavžar, and Nazanin Movarraei, *On the chromatic vertex stability number of gr
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2108.12994v1`):
+Corresponds to `main.tex` (`arXiv:2108.12994v2`):
 - Section 1 (`\label{thm:main}`, lines 103–106) and Section 2 (`\label{sec:proof}`, line 145),
   Brooks-equality regime $\chi(G) = \Delta(G) + 1$:
   `chromaticVertexStability_eq_ncard_connectedComponent_of_eq_maxDegree_add_one`,

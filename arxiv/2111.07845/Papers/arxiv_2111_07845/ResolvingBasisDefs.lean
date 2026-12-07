@@ -22,7 +22,7 @@ import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 Defines the attachment vertex sets, clean terminal vertices, clean terminal bases, Type `B_1*` and
 Type `C` endpoint-path refinements, component basis sets `compBasisSH`, their union
 `compBasisUnion`, and the global candidate resolving set `resolvingSetS` (`M ∪ P ∪ ⋃_H S_H`) from
-Section 3.1 of Bousquet, Deschamps, Parreau, and Pelayo (`arXiv:2111.07845v1`,
+Section 3.1 of Bousquet, Deschamps, Parreau, and Pelayo (`arXiv:2111.07845v2`,
 `main.tex`), under standard Lean axioms.
 
 ## Main declarations

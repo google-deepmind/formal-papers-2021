@@ -24,7 +24,8 @@ sources:
     year: 2021
     url: "https://arxiv.org/abs/2101.10686v8"
     source_category: "arxiv"
-    arxiv: "2101.10686v8"
+    arxiv: "2101.10686"
+    arxiv_version: "v8"
     submitted_date: "2021-01-26"
     updated_date: "2021-11-11"
     doi: "10.2298/AADM210401017G"

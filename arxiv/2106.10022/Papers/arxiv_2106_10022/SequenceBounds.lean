@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Luofeng Liao, Li Shen, Jia Duan, Mladen
    Kolar, Dacheng Tao, "Local AdaGrad-Type Algorithm for Stochastic Convex-Concave
-   Optimization", arXiv:2106.10022 (v1), https://arxiv.org/abs/2106.10022. Original paper
+   Optimization", arXiv:2106.10022 (v2), https://arxiv.org/abs/2106.10022. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Tactic.FieldSimp
 This module formalizes elementary finite-sum inequalities, schedule sets, gradient-bound ratios,
 and stopping-time indices used in the convergence analysis of the LocalAdaSEG algorithm from
 Luofeng Liao, Li Shen, Jia Duan, Mladen Kolar, and Dacheng Tao, *"Local AdaGrad-Type Algorithm
-for Stochastic Convex-Concave Optimization"* (`arXiv:2106.10022v1`), under standard Lean axioms.
+for Stochastic Convex-Concave Optimization"* (`arXiv:2106.10022v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -42,7 +42,7 @@ for Stochastic Convex-Concave Optimization"* (`arXiv:2106.10022v1`), under stand
 
 ## Source correspondence
 
-Anchored to `sn-article.tex` (`arXiv:2106.10022v1`):
+Anchored to `sn-article.tex` (`arXiv:2106.10022v2`):
 
 - `commTimes`: periodic synchronization set $S = \{0, K, 2K, \dots, RK\}$ in Section 3.2,
   Algorithm 1.
@@ -55,7 +55,7 @@ Anchored to `sn-article.tex` (`arXiv:2106.10022v1`):
 
 ## Formalization Notes
 
-In Appendix D, Lemma 7 of `arXiv:2106.10022v1`, the upper bound
+In Appendix D, Lemma 7 of `arXiv:2106.10022v2`, the upper bound
 displays a leading term `2 a / a₀` rather than `2 a / √a₀` (compare Lemma A.1 of Bach and Levy,
 2019). For `n = 1`, `a₀ = 100`, `a = 10000`, and `f(0) = 10000`, the sum equals `1000` whereas
 `2 a / a₀ + 3 √a + 3 √a₀ = 530`, as shown by `not_sum_div_sqrt_add_lagged_partialSum_le_of_div_a0`.

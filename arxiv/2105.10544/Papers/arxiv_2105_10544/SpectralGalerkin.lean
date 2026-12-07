@@ -18,7 +18,7 @@ public import Papers.arxiv_2105_10544.FunctionSpaces
 /-!
 # Spectral Galerkin Discretization, Time Integration, and Moment Formulas
 
-Formalizes Section 4 of Esquivel, Prakash, and Lin (`arXiv:2105.10544v1`): smoothness and
+Formalizes Section 4 of Esquivel, Prakash, and Lin (`arXiv:2105.10544v2`): smoothness and
 differentiation of stochastic spectral modes, the finite-dimensional $p$-discretized subspace
 $\mathscr{Z}^{[P]} = \mathrm{span}\{\Psi_j\}_{j=0}^P$, truncated spectral expansion as orthogonal
 projection with best-$L^2$ approximation and $L^2$ convergence, bounded-mass multiplication on

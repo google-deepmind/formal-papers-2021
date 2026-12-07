@@ -36,10 +36,8 @@ standard Lean axioms (`arXiv:2109.10136v3`, Sections 4.1, 4.4, 4.6, and 4.7).
 
 ## Source correspondence
 
-- `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Sections 4.1, 4.4, 4.6, and
-  4.7, `\label{lemasy}`, `\label{eq1235}`, `\label{eq12357}`, `\label{eq319ter}`,
-  `\label{eq319bis}`, `\label{eqmajolemasytemp}`, `\label{eq319bisdeux}`,
-  `\label{subsecpolylogs}`).
+- `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`, Sections 4.1, 4.4 (Lemma 6), 4.6, and 4.7,
+  lines 1134–1235, 1353–1448, 1739–1786, and 1802–1843).
 
 ## Formalization notes
 

@@ -47,7 +47,7 @@ Patil, Walthall, and Boyles (`arXiv:2110.03832`, `Revised_manuscript_v1.tex`).
 
 ## Source correspondence
 
-`Revised_manuscript_v1.tex` (`arXiv:2110.03832v1`), Sections 3, 4, and 6.
+`Revised_manuscript_v1.tex` (`arXiv:2110.03832v2`), Sections 3, 4, and 6.
 
 ## Formalization Notes
 

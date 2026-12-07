@@ -1,5 +1,7 @@
 # Convergence of Random Reshuffling Under The Kurdyka–Łojasiewicz Inequality
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 - **Theorem 3.6 (explicit uniformized KL parameters)**: The Lean statements (`rr_strong_convergence_kl`, `rr_strong_convergence_kl_eventually`, `ig_strong_convergence_kl`) make explicit the manuscript's standing convention that `ϱ ∈ Q_η` is the uniformized desingularizing function on the accumulation point set `accumPointSet`, threading `(δ, η_kl, ϱ, hUniKL)` directly into the step-size summability hypothesis.

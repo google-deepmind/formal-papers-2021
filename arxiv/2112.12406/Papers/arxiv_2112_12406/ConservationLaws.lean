@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amrita Ghosh, Barbara Niethammer, Juan J.
    L. Velazquez, "Revisiting Shikhmurzaev's approach to the contact line problem",
-   arXiv:2112.12406 (v1), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
+   arXiv:2112.12406 (v4), https://arxiv.org/abs/2112.12406. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,7 +23,7 @@ import TauCeti.Geometry.Euclidean.Volume.Measure
 This module formalizes the continuum distributional densities, momentum and energy fluxes, spatial
 pairings, and the complete weak-to-strong conservation of mass across bulk liquid, rigid solid,
 curved fluid-fluid and fluid-solid interfaces, and the moving contact line in Shikhmurzaev's
-contact-line theory as revisited by Ghosh, Niethammer, and Velázquez (`arXiv:2112.12406v1`).
+contact-line theory as revisited by Ghosh, Niethammer, and Velázquez (`arXiv:2112.12406v4`).
 
 All results are proved under standard Lean axioms on canonical Euclidean smooth-boundary domains
 (`TauCeti.PDE.IsCompactSmoothDomain`) and compact oriented `C²` surfaces with boundary
@@ -54,12 +54,11 @@ All results are proved under standard Lean axioms on canonical Euclidean smooth-
 
 ## Source correspondence
 
-* `new.tex`, Section 2.2 (`\label{Conservation_Law}`, lines 201–283): distributional mass,
+* `Revision_new.tex`, Section 2.2 (lines 209–291): distributional mass,
   momentum, and energy densities and fluxes.
-* `new.tex`, Section 2.2.1 (`\label{34}`, lines 284–360): spatial integration by parts of the
-  weak mass flux `II`,
-  moving-interface transport rearrangement, strong bulk/interfacial/contact-line mass conservation,
-  and immiscible normal-velocity specialization.
+* `Revision_new.tex`, Section 2.2.1 (lines 292–368, including `(2.13)`): spatial integration by
+  parts of the weak mass flux `II`, moving-interface transport rearrangement, strong
+  bulk/interfacial/contact-line mass conservation, and immiscible normal-velocity specialization.
 
 ## Formalization Notes
 

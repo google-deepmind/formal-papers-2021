@@ -1,5 +1,7 @@
 # Decentralized Fictitious Play in Near-Potential Games with Time-Varying Communication Networks
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Sarper Aydın, Sina Arefizadeh, and Ceyhun Eksin, *"Decentralized Fictitious Play in Near-Potential Games with Time-Varying Communication Networks"* (`arXiv:2103.09845v1`, `math.OC`).
 
 ## Source & Attribution
@@ -16,7 +18,7 @@ Lean 4 formalization of Sarper Aydın, Sina Arefizadeh, and Ceyhun Eksin, *"Dece
 
 - Every theoretical definition, assumption, lemma, proposition, theorem, and corollary in the compiled LaTeX source (`{main.tex,my_sections.tex,introduction.tex,appendix.tex}`) is formalized and proved **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero custom axioms.
 - Section 5 (`main.tex:470-514`) presents numerical target-assignment simulations (Figure 1, eq. (26)) rather than mathematical theorems; the mathematical framework and convergence guarantees underlying those simulations are covered in full by Sections 2–4 and the Appendix.
-- Four minor typographical or index issues in the compiled source (three accompanied by compiling genuine-carrier counterexamples in [`ErrataExamples.lean`](Papers/arxiv_2103_09845/ErrataExamples.lean), plus the eq. (6) time-index convention) are documented in [Formalization Notes](#formalization-notes).
+- Four minor typographical or index issues in the compiled source (all four accompanied by compiling genuine-carrier counterexamples in [`ErrataExamples.lean`](Papers/arxiv_2103_09845/ErrataExamples.lean)) are documented in [Formalization Notes](#formalization-notes).
 
 ## Module Map
 
@@ -26,7 +28,7 @@ Lean 4 formalization of Sarper Aydın, Sina Arefizadeh, and Ceyhun Eksin, *"Dece
 - [`Papers/arxiv_2103_09845/NetworkConsensus.lean`](Papers/arxiv_2103_09845/NetworkConsensus.lean): Backward row-stochastic matrix products, $B$-step persistent-graph reachability lower bounds, geometric tail summation, and Lemma 1 (`profileDist_localEstimate_empiricalFreq_isBigO`, `stratDist_localEstimate_empiricalFreq_isBigO`, `localEstimate_weights_sub_empiricalFreq_isBigO`).
 - [`Papers/arxiv_2103_09845/PotentialImprovement.lean`](Papers/arxiv_2103_09845/PotentialImprovement.lean): Closest potential games (`IsClosestPotentialGame`, `IsClosestPotentialGame.nonneg`), multilinear Taylor remainder bound (`abs_mixedPotential_succ_sub_firstOrder_le`), Lemma 2 (`potential_step_lower_bound_quantitative`, `potential_step_lower_bound`), and strict one-step potential improvement (`potential_step_strict_increase_of_not_mem_approxNashSet`).
 - [`Papers/arxiv_2103_09845/Convergence.lean`](Papers/arxiv_2103_09845/Convergence.lean): Theorem 1 (`eventually_mem_potentialLevelSet`), Corollary 1 (`distToTarget`, `eventually_mem_openNeighborhood`, `tendsto_infDist_potentialLevelSet`), exact-potential ($\delta = 0$) convergence (`tendsto_infDist_exactPotentialLevelSet`), and strict near-potential ($\delta = 1/4 > 0$) joint satisfiability witness (`exists_nontrivial_closest_potential_dfp_instance`).
-- [`Papers/arxiv_2103_09845/ErrataExamples.lean`](Papers/arxiv_2103_09845/ErrataExamples.lean): Compiling counterexamples (`exists_assumption3_self_weight_inconsistency`, `exists_existential_delta_trivial_satisfaction`, `exists_lemma3_beta_zero_counterexample`) for the source discrepancies in [Formalization Notes](#formalization-notes).
+- [`Papers/arxiv_2103_09845/ErrataExamples.lean`](Papers/arxiv_2103_09845/ErrataExamples.lean): Compiling counterexamples (`exists_assumption3_self_weight_inconsistency`, `exists_simultaneous_eq6_counterexample`, `exists_existential_delta_trivial_satisfaction`, `exists_lemma3_beta_zero_counterexample`) for the source discrepancies in [Formalization Notes](#formalization-notes).
 
 ## Source-to-Lean Correspondence
 
@@ -62,8 +64,8 @@ Notes on mathematical discrepancies identified while formalizing Sarper Aydın, 
 - **Compiled source statement**: Assumption 3 (`main.tex:289-297`) states:
   - *(i)* $w_{jl,t}^i \ge \eta$ for all $l \in \mathcal{N}_{i,t} \cup \{i\}$ and $w_{jl,t}^i = 0$ otherwise;
   - *(ii)* $w_{ii,t}^i = 1$;
-  - *(iii)* $\sum_{l \in \mathcal{N}} w_{jl,t}^i = 1$ for all $j \in \mathcal{N}$.
-- **Discrepancy**: Item *(i)* omits the condition $j \neq i$. When $j = i$ and agent $i$ has at least one neighbor $l \in \mathcal{N}_{i,t}$ ($l \neq i$), item *(ii)* forces $w_{ii,t}^i = 1$, item *(i)* forces $w_{il,t}^i \ge \eta > 0$, and item *(iii)* requires $\sum_{k \in \mathcal{N}} w_{ik,t}^i = 1$, yielding $1 + \eta \le 1$, which contradicts $\eta > 0$.
+  - *(iii)* $\sum_{l \in \mathcal{N}_{i,t} \cup \{i\}} w_{jl,t}^i = 1$ for all $t$.
+- **Discrepancy**: Item *(i)* omits the condition $j \neq i$. When $j = i$ and agent $i$ has at least one neighbor $l \in \mathcal{N}_{i,t}$ ($l \neq i$), item *(ii)* forces $w_{ii,t}^i = 1$, item *(i)* forces $w_{il,t}^i \ge \eta > 0$, and item *(iii)* requires $\sum_{k \in \mathcal{N}_{i,t} \cup \{i\}} w_{ik,t}^i = 1$, yielding $1 + \eta \le 1$, which contradicts $\eta > 0$.
 - **Counterexample**: Formalized in `Papers.arxiv_2103_09845.exists_assumption3_self_weight_inconsistency` ([`ErrataExamples.lean`](Papers/arxiv_2103_09845/ErrataExamples.lean)), which exhibits a two-node strongly connected graph satisfying Assumptions 1 and 2 ($T_B = 1$) for which no weight tensor satisfies *(i)* without $j \neq i$ together with *(ii)* and *(iii)*.
 - **Formalization resolution**: In `HasValidCommWeights` ([`Defs.lean`](Papers/arxiv_2103_09845/Defs.lean)), both branches of clause *(i)* are scoped to $j \neq i$, while for $j = i$ the weights satisfy $w_{il,t}^i = \mathbf{1}_{l = i}$, preserving row stochasticity ($\sum_l w_{jl,t}^i = 1$) for all $(j, i)$.
 
@@ -84,5 +86,6 @@ Notes on mathematical discrepancies identified while formalizing Sarper Aydın, 
 ### 4. Time-Index Slip in the Local Estimate Update Equation (eq. (6), `main.tex:221`)
 
 - **Compiled source statement**: Equation (6) (`main.tex:221`) writes the consensus update of agent $i$'s local estimate of agent $j$'s empirical frequency as $\upsilon_{j,t}^i = \sum_{l \in \mathcal{N}} w_{jl,t}^i \upsilon_{j,t}^l$.
-- **Discrepancy**: Using time index $t$ on both sides yields an implicit simultaneous relation rather than an explicit causal recursion; the text immediately below (`main.tex:229`) defines the best-response argument using the previous-step estimates $\upsilon_{-i,t}^i := \{\upsilon_{j,t-1}^i\}_{j \in \mathcal{N} \setminus i}$, and the consensus dynamics in Arefizadeh–Eksin (2019) likewise use $\upsilon_{j,t-1}^l$ on the right-hand side.
-- **Formalization resolution**: In `IsDFPTrajectory.neighbor_succ` ([`Defs.lean`](Papers/arxiv_2103_09845/Defs.lean)), the update for $j \neq i$ is formalized with the time-lagged recursion $\upsilon_{j,t+1}^i = \sum_{l \in \mathcal{N}} w_{jl,t}^i \upsilon_{j,t}^l$ (i.e., replacing $\upsilon_{j,t}^l$ with $\upsilon_{j,t-1}^l$ in eq. (6)), consistent with `main.tex:229` and Arefizadeh–Eksin (2019).
+- **Discrepancy**: Using time index $t$ on both sides yields an implicit simultaneous relation rather than an explicit causal recursion; when $\mathcal{E}_t = \emptyset$ on odd steps, the equation reduces to $\upsilon_{j,t}^i = \upsilon_{j,t}^i$, putting no constraint on $\upsilon_{j,t}^i$ and causing Lemma 1 (`main.tex:303-305`) to fail. The text immediately below (`main.tex:229`) defines the best-response argument using the previous-step estimates $\upsilon_{-i,t}^i := \{\upsilon_{j,t-1}^i\}_{j \in \mathcal{N} \setminus i}$, and the consensus dynamics in Arefizadeh–Eksin (2019) likewise use $\upsilon_{j,t-1}^l$ on the right-hand side.
+- **Counterexample**: Formalized in `Papers.arxiv_2103_09845.exists_simultaneous_eq6_counterexample` ([`ErrataExamples.lean`](Papers/arxiv_2103_09845/ErrataExamples.lean)), which constructs a two-player exact potential game satisfying Assumptions 1–4 ($T_B = 2$, $\eta = 1/2$), best-response actions, initial equality $\upsilon_{j,0}^i = f_{j,0}$, and the literal simultaneous eq. (6), yet $|\upsilon_{1,t}^0(0) - f_{1,t}(0)| = 1$ at every odd $t$, contradicting Lemma 1.
+- **Formalization resolution**: In `IsDFPTrajectory.neighbor_succ` ([`Defs.lean`](Papers/arxiv_2103_09845/Defs.lean)), the update for $j \neq i$ is formalized with the time-lagged recursion $\upsilon_{j,t+1}^i = \sum_{l \in \mathcal{N}} w_{jl,t+1}^i \upsilon_{j,t}^l$ (i.e., replacing $\upsilon_{j,t}^l$ with $\upsilon_{j,t-1}^l$ in eq. (6)), consistent with `main.tex:229` and Arefizadeh–Eksin (2019).

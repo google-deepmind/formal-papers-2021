@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Emir Syahreza Fadhilla, Bobby Eka Gunara,
    Ardian Nata Atmaja, "BPS Skyrmions of Generalized Skyrme Model In Higher Dimensions",
-   arXiv:2108.08694 (v1), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
+   arXiv:2108.08694 (v3), https://arxiv.org/abs/2108.08694. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -34,7 +34,7 @@ import TauCeti.LinearAlgebra.Matrix.Divisibility
 /-!
 # Tensorial Self-Duality Equation for the Second BPS Submodel (eq. (273) → (277))
 
-Formalization of the tensorial self-duality equation eq. (273) of `arXiv:2108.08694v1`
+Formalization of the tensorial self-duality equation eq. (273) of `arXiv:2108.08694v3`
 (Fadhilla–Gunara–Atmaja), its exact reduction to the eigenvalue product equations eq. (277),
 orthonormal frame transformation and direct instantiation on the even-dimensional generalized
 hedgehog ansatz (yielding `w_i² = 1` rigidity for `k ≥ 2`), and the general Laplace-expansion
@@ -55,7 +55,7 @@ namespace Papers.arxiv_2108_08694
 /-! ### 1. Antisymmetrized Minors and Tensorial Self-Duality (eq. (273)) -/
 
 /-- Antisymmetrized `k × k` minor `det (J[A, I])`, representing `φ^{a₁}_{[i₁} ⋯ φ^{a_k}_{i_k]}`
-as in eq. (98) and eq. (273) of `arXiv:2108.08694v1`. -/
+as in eq. (98) and eq. (273) of `arXiv:2108.08694v3`. -/
 def antisymMinor (k m n : ℕ) (J : Matrix (Fin m) (Fin n) ℝ)
     (A : Fin k → Fin m) (I : Fin k → Fin n) : ℝ :=
   (Matrix.of fun p q ↦ J (A p) (I q)).det
@@ -94,7 +94,7 @@ theorem augmentedSkyrmeMatrix_apply_succ (d : ℕ) (φ : Fin (d + 1) → ℝ)
     (J : Matrix (Fin (d + 1)) (Fin d) ℝ) (a : Fin (d + 1)) (i : Fin d) :
     augmentedSkyrmeMatrix d φ J a i.succ = J a i := by rfl
 
-/-- **Second-submodel tensorial self-duality equation** (eq. (273) of `arXiv:2108.08694v1`):
+/-- **Second-submodel tensorial self-duality equation** (eq. (273) of `arXiv:2108.08694v3`):
 for sign `σ : ℝ`, target field `φ : Fin (2 * k + 1) → ℝ`, Jacobian `J`, and positive diagonal
 inverse metric `gInv : Fin (2 * k) → ℝ` (with covariant Riemannian Levi-Civita tensor
 `ε_{i₁…i_{2k}} = √(det g) [i₁…i_{2k}] = (∏ m, √(gInv m))⁻¹ [i₁…i_{2k}]`), every `k × k` minor

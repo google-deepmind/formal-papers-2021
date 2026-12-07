@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Wenshuo Guo, Fang-Wei Fu, "Two Public-Key
-   Cryptosystems Based on Expanded Gabidulin Codes", arXiv:2107.01610 (v1),
+   Cryptosystems Based on Expanded Gabidulin Codes", arXiv:2107.01610 (v3),
    https://arxiv.org/abs/2107.01610. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import TauCeti.InformationTheory.Coding.Matrix
 # Expanded Gabidulin Codes and Syndrome Decoding Reduction
 
 This module formalizes Section 3 of Wenshuo Guo and Fang-Wei Fu,
-*"Two Public Key Cryptosystems Based on Expanded Gabidulin Codes"* (`arXiv:2107.01610v1`):
+*"Two Public Key Cryptosystems Based on Expanded Gabidulin Codes"* (`arXiv:2107.01610v3`):
 
 1. **Basis coordinate isomorphism $\phi_{\mathcal{B}}$ and matrix representation
    $\Phi_{\mathcal{B}}$ (Section 3.1, `main.tex` lines 188–205)**:
@@ -28,10 +28,9 @@ This module formalizes Section 3 of Wenshuo Guo and Fang-Wei Fu,
      componentwise to `phiVecBasis B κ : (κ → E) ≃ₗ[F] (κ × ι → F)` and to codes
      `expandedCode B C`.
    - `phiMatBasis B : E →ₐ[F] Matrix ι ι F`: the $F$-algebra embedding $\Phi_{\mathcal{B}}$
-     representing multiplication by $\alpha \in E$ in the basis $\mathcal{B}$, with block extensions
-     `phiVecMatBasis B` and `phiMatMatBasis B`.
-2. **Trace dual basis (Theorem 8 `\label{theorem3}` and Remark 2 `\label{remark2}`,
-   `main.tex` lines 208–226)**:
+     representing multiplication by $\alpha \in E$ in the basis $\mathcal{B}$, with block extension
+     `phiMatMatBasis B`.
+2. **Trace dual basis (Theorem 8 and Remark 2, `main.tex` lines 208–226)**:
    - `traceDualBasis_orthogonality`, `existsUnique_traceDualBasis`: existence and uniqueness of
      the dual basis $\mathcal{B}^*$ satisfying
      $\mathrm{Tr}_{E/F}(\alpha_i \alpha_j^*) = \delta_{ij}$.
@@ -40,11 +39,11 @@ This module formalizes Section 3 of Wenshuo Guo and Fang-Wei Fu,
 3. **Expanded Gabidulin codes and algebraic properties (Section 3.1, `main.tex` lines 229–270)**:
    - `expandedGabidulinCode B k g`: the $[nm, km]$ expanded code $\widehat{\mathcal{G}} =
      \phi_{\mathcal{B}}(\mathrm{Gab}_{n, k}(\bm{g}))$.
-   - **Proposition 2 (`\label{theorem}`, `main.tex` line 234)**:
+   - **Proposition 2 (`main.tex` line 234)**:
      `isGeneratorMatrix_phiMatMatBasis` and `isParityCheckMatrix_phiMatMatBasis` constructing the
      normal generator matrix $\widehat{G} = \Phi_{\mathcal{B}}(G)$ and parity-check matrix
      $\widehat{H} = \Phi_{\mathcal{B}}(H^T)^T$.
-   - **Proposition 3 (`\label{theorem5}`, `main.tex` line 259)**:
+   - **Proposition 3 (`main.tex` line 259)**:
      `card_sub_add_one_le_hammingMinDist_expandedGabidulinCode`,
      `hammingMinDist_expandedGabidulinCode_le`,
      `hammingMinDist_expandedGabidulinCode_eq_of_subset`, and
@@ -77,7 +76,7 @@ This module formalizes Section 3 of Wenshuo Guo and Fang-Wei Fu,
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2107.01610v1`), Section 3:
+* `main.tex` (`arXiv:2107.01610v3`), Section 3:
   * Section 3.1 (lines 187–270): $\phi_{\mathcal{B}}$, $\Phi_{\mathcal{B}}$, Theorem 8, Remark
     2, Definition of expanded Gabidulin codes,
     Proposition 2, and Proposition 3.
@@ -85,7 +84,7 @@ This module formalizes Section 3 of Wenshuo Guo and Fang-Wei Fu,
     and reduction to parent Gabidulin syndrome decoding.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -101,7 +100,7 @@ variable {F E ι κ : Type*} [Field F] [Field E] [Algebra F E]
 
 /-- The $F$-linear coordinate isomorphism $\phi_{\mathcal{B}} : E \simeq_F F^\iota$ induced by
 an $F$-basis $\mathcal{B} = (\alpha_i)_{i \in \iota}$ of $E$ (`main.tex` line 189). -/
-def phiBasis [Finite ι] (B : Module.Basis ι F E) : E ≃ₗ[F] (ι → F) :=
+@[expose] def phiBasis [Finite ι] (B : Module.Basis ι F E) : E ≃ₗ[F] (ι → F) :=
   B.equivFun
 
 /-- Coordinate formula $\phi_{\mathcal{B}}(\alpha)_i = \mathcal{B}.\mathrm{repr}(\alpha)_i$. -/
@@ -150,7 +149,8 @@ theorem hammingNorm_phiBasis_self [Fintype ι] [DecidableEq F]
 $\phi_{\mathcal{B}} : E^\kappa \simeq_F F^{\kappa \times \iota}$
 defined by $\phi_{\mathcal{B}}(\bm{v})_{(j, i)} = \phi_{\mathcal{B}}(v_j)_i$
 (`main.tex` line 193). -/
-def phiVecBasis [Finite ι] (B : Module.Basis ι F E) (κ : Type*) : (κ → E) ≃ₗ[F] (κ × ι → F) where
+@[expose] def phiVecBasis [Finite ι] (B : Module.Basis ι F E) (κ : Type*) :
+    (κ → E) ≃ₗ[F] (κ × ι → F) where
   toFun v p := phiBasis B (v p.1) p.2
   invFun w j := (phiBasis B).symm fun i ↦ w (j, i)
   map_add' u v := by
@@ -252,7 +252,7 @@ variable {F E ι : Type*} [Field F] [Field E] [Algebra F E] [Fintype ι] [Decida
 /-- The $F$-algebra homomorphism $\Phi_{\mathcal{B}} : E \toₐ[F] \mathcal{M}_{\iota, \iota}(F)$
 representing multiplication by $\alpha \in E$ in the basis $\mathcal{B} = (\alpha_i)_{i \in \iota}$,
 whose $i$-th row is $\phi_{\mathcal{B}}(\alpha \alpha_i)$ (`main.tex` lines 195–203). -/
-def phiMatBasis (B : Module.Basis ι F E) : E →ₐ[F] Matrix ι ι F where
+@[expose] def phiMatBasis (B : Module.Basis ι F E) : E →ₐ[F] Matrix ι ι F where
   toFun α := Matrix.of fun i j ↦ phiBasis B (α * B i) j
   map_one' := by
     ext i j
@@ -340,7 +340,7 @@ theorem phiBasis_mul_eq_vecMul_phiMatBasis (B : Module.Basis ι F E) (u α : E) 
 \mathcal{M}_{\rho \times \iota, \kappa \times \iota}(F)$
 obtained by replacing each entry $M_{r, c} \in E$ with the $\iota \times \iota$ block
 $\Phi_{\mathcal{B}}(M_{r, c})$ (`main.tex` line 204). -/
-def phiMatMatBasis {ρ κ : Type*} (B : Module.Basis ι F E) (M : Matrix ρ κ E) :
+@[expose] def phiMatMatBasis {ρ κ : Type*} (B : Module.Basis ι F E) (M : Matrix ρ κ E) :
     Matrix (ρ × ι) (κ × ι) F :=
   Matrix.of fun p q ↦ phiMatBasis B (M p.1 q.1) p.2 q.2
 
@@ -404,7 +404,7 @@ section TraceDual
 variable {F E ι : Type*} [Field F] [Field E] [Algebra F E] [FiniteDimensional F E]
   [Algebra.IsSeparable F E] [Finite ι] [DecidableEq ι]
 
-/-- **Theorem 8 (`\label{theorem3}`, `main.tex` line 208)**:
+/-- **Theorem 8 (`main.tex` line 208)**:
 The trace dual basis $\mathcal{B}^* = (\alpha_1^*, \dots, \alpha_m^*)$ (`Module.Basis.traceDual`)
 satisfies $\mathrm{Tr}_{E/F}(\alpha_i \alpha_j^*) = \delta_{ij}$. -/
 theorem traceDualBasis_orthogonality (B : Module.Basis ι F E) (i j : ι) :
@@ -413,7 +413,7 @@ theorem traceDualBasis_orthogonality (B : Module.Basis ι F E) (i j : ι) :
   simp only [Algebra.traceForm_apply, mul_comm] at h ⊢
   exact h
 
-/-- **Theorem 8 & Remark 2 (`\label{theorem3}`, `main.tex` lines 208–221)**:
+/-- **Theorem 8 & Remark 2 (`main.tex` lines 208–221)**:
 For any $F$-basis $\mathcal{B}$ of $E$, there exists a unique $F$-basis $\mathcal{B}^*$ of $E$
 satisfying $\mathrm{Tr}_{E/F}(\alpha_i \alpha_j^*) = \delta_{ij}$. -/
 theorem existsUnique_traceDualBasis (B : Module.Basis ι F E) :
@@ -426,7 +426,7 @@ theorem existsUnique_traceDualBasis (B : Module.Basis ι F E) :
     simpa [Algebra.traceForm_apply, mul_comm] using hB' i j
   exact DFunLike.ext B' B.traceDual fun j ↦ (congrFun hfn j).symm
 
-/-- **Remark 2 (`\label{remark2}`, `main.tex` line 225)**:
+/-- **Remark 2 (`main.tex` line 225)**:
 Every element $\alpha \in E$ has coordinate expansion
 $\phi_{\mathcal{B}}(\alpha)_j = \mathrm{Tr}_{E/F}(\alpha \alpha_j^*)$ with respect to the dual
 basis $\mathcal{B}^*$. -/
@@ -450,7 +450,7 @@ For an $[n, k]$ Gabidulin code $\mathcal{G} = \mathrm{Gab}_{n, k}(\bm{g}) \subse
 E^{\mathrm{Fin}\ n}$ and an $F$-basis $\mathcal{B}$ of $E$, the expanded Gabidulin code
 $\widehat{\mathcal{G}}$ is $\phi_{\mathcal{B}}(\mathcal{G}) \subseteq
 F^{\mathrm{Fin}\ n \times \iota}$. -/
-def expandedGabidulinCode [Fintype F] [Finite ι] (B : Module.Basis ι F E) {n : ℕ} (k : ℕ)
+@[expose] def expandedGabidulinCode [Fintype F] [Finite ι] (B : Module.Basis ι F E) {n : ℕ} (k : ℕ)
     (g : Fin n → E) :
     LinearCode F (Fin n × ι) :=
   expandedCode B (gabidulinCode F k g)
@@ -467,7 +467,7 @@ theorem finrank_expandedGabidulinCode [Fintype F] [Fintype ι] (B : Module.Basis
     Module.finrank F (expandedGabidulinCode B k g) = k * Fintype.card ι := by
   rw [expandedGabidulinCode_def, finrank_expandedCode, finrank_gabidulinCode F hg hkn, mul_comm]
 
-/-- **Proposition 2(1) (`\label{theorem}`, `main.tex` line 237)**:
+/-- **Proposition 2(1) (`main.tex` line 237)**:
 If $G \in \mathcal{M}_{\rho, \kappa}(E)$ is a generator matrix of $\mathcal{C}$, then the
 normal matrix $\widehat{G} = \Phi_{\mathcal{B}}(G)$ is a generator matrix of
 $\widehat{\mathcal{C}} = \phi_{\mathcal{B}}(\mathcal{C})$. -/
@@ -510,7 +510,7 @@ theorem linearIndependent_row_phiMatMatBasis {ρ κ : Type*} [Fintype ι] [Decid
   rw [hr, map_zero, Pi.zero_apply] at hri
   exact hri
 
-/-- **Proposition 2(2) (`\label{theorem}`, `main.tex` line 250)**:
+/-- **Proposition 2(2) (`main.tex` line 250)**:
 If $H \in \mathcal{M}_{\sigma, \kappa}(E)$ is a parity-check matrix of $\mathcal{C}$, then
 $\widehat{H} = \Phi_{\mathcal{B}}(H^T)^T$ is a parity-check matrix of
 $\widehat{\mathcal{C}} = \phi_{\mathcal{B}}(\mathcal{C})$. -/
@@ -537,7 +537,7 @@ theorem isParityCheckMatrix_phiMatMatBasis {σ κ : Type*} [Fintype ι] [Decidab
     apply (phiVecBasis B σ).injective
     rw [← hsyndrome, (phiVecBasis B κ).apply_symm_apply, h0, map_zero]
 
-/-- **Proposition 3, lower bound (`\label{theorem5}`, `main.tex` line 261)**:
+/-- **Proposition 3, lower bound (`main.tex` line 261)**:
 For any $[n, k]$ Gabidulin code $\mathcal{G}$ ($1 \le k \le n$, $w_R(\bm{g}) = n$) and any
 $F$-basis $\mathcal{B}$ of $E$, $n - k + 1 \le d_H(\widehat{\mathcal{G}})$. -/
 theorem card_sub_add_one_le_hammingMinDist_expandedGabidulinCode [Fintype F] [Fintype ι]
@@ -578,7 +578,7 @@ theorem card_sub_add_one_le_hammingMinDist_expandedGabidulinCode [Fintype F] [Fi
   rw [← hwt]
   exact hu_wt.trans hle
 
-/-- **Proposition 3, upper bound (`\label{theorem5}`, `main.tex` line 261)**:
+/-- **Proposition 3, upper bound (`main.tex` line 261)**:
 For any $[n, k]$ Gabidulin code $\mathcal{G}$ ($1 \le k \le n$, $w_R(\bm{g}) = n$) and any
 $F$-basis $\mathcal{B}$ of $E$ of size $m = |\iota|$,
 $d_H(\widehat{\mathcal{G}}) \le m(n - k) + 1$. -/
@@ -602,7 +602,7 @@ theorem hammingMinDist_expandedGabidulinCode_le [Fintype F] [Fintype ι] [Decida
       _ = n * Fintype.card ι := mul_comm _ _
   omega
 
-/-- **Proposition 3, attainment (`\label{theorem5}`, `main.tex` line 268)**:
+/-- **Proposition 3, attainment (`main.tex` line 268)**:
 If $\bm{v} \in \mathrm{Gab}_{n, k}(\bm{g})$ has $w_H(\bm{v}) = n - k + 1$ and every nonzero
 coordinate of $\bm{v}$ lies in the basis $\mathcal{B}$,
 then $d_H(\widehat{\mathcal{G}}) = n - k + 1$. -/
@@ -639,7 +639,7 @@ theorem hammingMinDist_expandedGabidulinCode_eq_of_subset [Fintype F] [Fintype �
   exact Set.hammingMinDist_le_hammingNorm (expandedGabidulinCode B k g).zero_mem
     (phiVecBasis_mem_expandedCode B hv) hc_ne
 
-/-- **Proposition 3, existential attainment (`\label{theorem5}`, `main.tex` line 262)**:
+/-- **Proposition 3, existential attainment (`main.tex` line 262)**:
 For any $[n, k]$ Gabidulin code $\mathcal{G}$ ($1 \le k \le n \le \dim_F E$, $w_R(\bm{g}) = n$),
 there exists an $F$-basis $\mathcal{B}$ of $E$ such that
 $d_H(\widehat{\mathcal{G}}) = n - k + 1$. -/
@@ -731,7 +731,7 @@ section ExpandedDecoding
 The $n \times m$ error matrix $E \in \mathcal{M}_{n, \iota}(F)$ corresponding to an error vector
 $\bm{e} \in F^{\mathrm{Fin}\ n \times \iota}$, whose $j$-th row is
 $\bm{e}_j = (e_{(j, i)})_{i \in \iota}$. -/
-def errorMatrix {F ι : Type*} {n : ℕ} (e : Fin n × ι → F) : Matrix (Fin n) ι F :=
+@[expose] def errorMatrix {F ι : Type*} {n : ℕ} (e : Fin n × ι → F) : Matrix (Fin n) ι F :=
   Matrix.of fun j i ↦ e (j, i)
 
 /-- Entry formula for `errorMatrix`. -/
@@ -743,7 +743,7 @@ theorem errorMatrix_apply {F ι : Type*} {n : ℕ} (e : Fin n × ι → F) (j : 
 theorem errorMatrix_sub {F ι : Type*} [Sub F] {n : ℕ} (e₁ e₂ : Fin n × ι → F) :
     errorMatrix (e₁ - e₂) = errorMatrix e₁ - errorMatrix e₂ := rfl
 
-/-- **Section 3.2 (`\label{condition}`, `main.tex` line 275)**:
+/-- **Section 3.2 (`main.tex` line 275)**:
 The **decodable condition** $\mathrm{Rank}(E) \le \lfloor \frac{n - k}{2} \rfloor$ for an error
 vector $\bm{e} \in F^{\mathrm{Fin}\ n \times \iota}$ with corresponding error matrix $E$. -/
 def IsDecodableExpandedError {F ι : Type*} [Field F] [Fintype ι] (k n : ℕ)
@@ -796,7 +796,7 @@ theorem expanded_syndrome_eq_phiVecBasis {F E ι σ κ : Type*} [Field F] [Field
     (phiVecBasis B κ).apply_symm_apply] at h1
   exact h1.symm
 
-/-- **Section 3.2 (`\label{condition}`, `main.tex` lines 274–283)**:
+/-- **Section 3.2 (`main.tex` lines 274–283)**:
 Unique decoding of an expanded Gabidulin code
 $\widehat{\mathcal{G}} = \phi_{\mathcal{B}}(\mathcal{G})$
 for all error vectors $\bm{e}$ satisfying the decodable condition

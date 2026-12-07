@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Navneet Garg, Tharmalingam Ratnarajah,
    "Low-complexity Rank-Efficient Tensor Completion For Prediction And Online Wireless Edge
-   Caching", arXiv:2101.12146 (v1), https://arxiv.org/abs/2101.12146. Public domain dedication
+   Caching", arXiv:2101.12146 (v3), https://arxiv.org/abs/2101.12146. Public domain dedication
    under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without
    warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -29,7 +29,7 @@ windows, constrained least-squares linear demand prediction, convex and closed f
 the equal-weight mean prediction special case, global minimizer existence, and the per-BS
 `LP` and `MP` prediction operators from Section II.C, Algorithm 2, and Section IV of Navneet Garg
 and Tharmalingam Ratnarajah, *"Low-complexity Rank-Efficient Tensor Completion For Prediction And
-Online Wireless Edge Caching"* (`arXiv:2101.12146v1`), proved under standard Lean axioms.
+Online Wireless Edge Caching"* (`arXiv:2101.12146v3`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -67,14 +67,14 @@ Online Wireless Edge Caching"* (`arXiv:2101.12146v1`), proved under standard Lea
 
 ## Formalization Notes
 
-* In Section II.C (`arXiv:2101.12146v1`, line 472), the mean-based special case is written
+* In Section II.C (`arXiv:2101.12146v3`, line 472), the mean-based special case is written
   $c_{bi} = 1 / d, \forall i = 1, \dots, d$, using $d$ (Section II.D's shift parameter) in place
   of the prediction order $M$ of Eq. (3) and Eq. (4a)–(4c);
   `not_isLinearPredictionFeasible_const_inv` and `exists_inv_shift_not_isLinearPredictionFeasible`
   show this violates Eq. (4c) whenever $M / d \ne 1$ (e.g. $M = 6, d = 1$ from Section IV), whereas
   `meanPredictionCoeffs` ($1 / M$) satisfies Eq. (4b)–(4c)
   (`isLinearPredictionFeasible_meanPredictionCoeffs`).
-* In Section II.C (`arXiv:2101.12146v1`, lines 456, 465–466, and 470), Eq. (3), Eq. (4b)–(4c), and
+* In Section II.C (`arXiv:2101.12146v3`, lines 456, 465–466, and 470), Eq. (3), Eq. (4b)–(4c), and
   $\hat{\bar{D}}_{fb,t+1} = \sum_{m=1}^M c_{bm} \bar{D}_{fbm}$ write shorthand subscript $m$ for
   the $M$ most recent observations $t, t - 1, \dots, t - M + 1$ (`predictionLagIndex`).
 -/

@@ -31,7 +31,7 @@ import TauCeti.Analysis.Calculus.Gradient
 # Section 4 Examples: Linear Quadratic, Hadamard Nonlinear, and Log-Sum-Exp Systems
 
 Formalizes the three benchmark Hamiltonian systems from Section 4 (`L824-L1143`) of
-`arXiv:2111.02636v1` under standard Lean axioms.
+`arXiv:2111.02636v2` under standard Lean axioms.
 -/
 
 public section

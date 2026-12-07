@@ -25,7 +25,7 @@ public import Mathlib.RingTheory.SimpleModule.Isotypic
 
 This module formalizes Section 2 ("Preliminaries") of John A. Beachy and Mauricio
 Medina-Bárcenas, *"The nilpotency of the prime radical of a Goldie module"*
-(`arXiv:2109.14043v1`), together with the core definitions used across Sections 3–5:
+(`arXiv:2109.14043v2`), together with the core definitions used across Sections 3–5:
 
 1. **Relative projectivity**: `IsRelProjective`, `IsQuasiProjective`, `IsCoprodProjective`,
    closure under submodules, quotients, finite direct sums, finitely generated quasi-projective

@@ -62,7 +62,7 @@ semicontinuous external $n$-field function $J$:
 
 ## Source correspondence
 
-Anchored to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v2`):
+Anchored to `vegtelen-revision-arxiv.tex` (`arXiv:2112.10169v3`):
 
 - `\label{sec:basics}` (lines 426–432):
   `Papers.arxiv_2112_10169.minimaxVal_regularitySet_eq_openSimplex_of_strict`.

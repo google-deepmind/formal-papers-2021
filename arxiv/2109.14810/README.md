@@ -1,5 +1,7 @@
 # Extended double covers of non-symmetric association schemes of class 2
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Takuya Ikuta and Akihiro Munemasa, *"Extended double covers of non-symmetric association schemes of class $2$"*, `arXiv:2109.14810v2` (arXiv submission date September 29, 2021; v2 manuscript dated February 18, 2022). Every sound definition, lemma, theorem, construction, and remark in `main.tex` (Sections 1–4) is formalized under standard Lean axioms (with two missing-`i` display typos in Eqs. (26)–(27) and $Q$ repaired and proved), while two compiled claims — Section 1's `"and self-dual"` (`main.tex:162-165`) and Section 1/4 Remark 6's Eq. (3) eigenmatrix claim (`main.tex:148-157, 450-451`) — are formally refuted under all standing hypotheses (with no downstream results omitted; see `## Refuted Claims and Repairs` and `## Formalization Notes`).
 
 ## Formalization Notes

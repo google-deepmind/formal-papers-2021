@@ -1,11 +1,13 @@
-# Formalization of *"Hoffman's ratio bound"* (`arXiv:2102.05529v1`)
+# Formalization of *"Hoffman's ratio bound"* (`arXiv:2102.05529v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *Hoffman's ratio bound*
 - **Author(s)**: Willem H. Haemers
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2102.05529 (`arXiv:2102.05529v1`, submitted `2021-02-10`); arXiv math.CO (2021)
+- **Source**: https://arxiv.org/abs/2102.05529 (`arXiv:2102.05529v2`, submitted `2021-02-10`); arXiv math.CO (2021)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and accompanying documentation are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -14,7 +16,7 @@
 
 This package formalizes all sound mathematical definitions, theorems, propositions,
 derivations, and equality analyses in Willem H. Haemers's survey *"Hoffman's ratio bound"*
-(`arXiv:2102.05529v1`, submitted `2021-02-10`; Section 1 is historical narrative prose with no
+(`arXiv:2102.05529v2`, submitted `2021-02-10`; Section 1 is historical narrative prose with no
 mathematical assertions), while documenting, formally refuting for general non-regular graphs,
 and repairing via Laplacian equitability the equality remark following Godsil–Newman's Laplacian
 bound (`main.tex:237`; see `## Formalization Notes`).
@@ -30,7 +32,7 @@ bound (`main.tex:237`; see `## Formalization Notes`).
 
 ## Formalization Notes
 
-1. **Equality Remark Following Godsil–Newman's Laplacian Bound (`main.tex:237`, `arXiv:2102.05529v1`)**:
+1. **Equality Remark Following Godsil–Newman's Laplacian Bound (`main.tex:237`, `arXiv:2102.05529v2`)**:
 
    After deriving $\alpha \le n(1 - \delta / \varphi)$ by applying two-block quotient interlacing to
    the Laplacian matrix $L = D - A$ on the bipartition $(C, V \setminus C)$ where $C$ is an

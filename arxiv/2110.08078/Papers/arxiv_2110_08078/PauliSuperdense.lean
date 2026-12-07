@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daryus Chandra, Marcello Caleffi, Angela
    Sara Cacciapuoti, "The Entanglement-Assisted Communication Capacity over Quantum
-   Trajectories", arXiv:2110.08078 (v1), https://arxiv.org/abs/2110.08078. Original paper
+   Trajectories", arXiv:2110.08078 (v2), https://arxiv.org/abs/2110.08078. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import PaperLib.LinearAlgebra.QuantumInformation.PauliGroup
 # Quantum Pauli Channels and Superdense Coding Over Pauli Channels
 
 This module formalizes single-qubit quantum Pauli channels and the quantum superdense coding
-protocol over Pauli channels from Sections III.A–III.B of `arXiv:2110.08078v1` under standard
+protocol over Pauli channels from Sections III.A–III.B of `arXiv:2110.08078v2` under standard
 Lean axioms:
 
 1. **Quantum Pauli channels**: the Pauli basis $\sigma_0 = I_2, \sigma_1 = X, \sigma_2 = Y,
@@ -70,7 +70,7 @@ In `main.tex` (Sections III.A–III.B, lines 157–199):
 ## Formalization Notes
 
 In `main.tex` (Section III.B, Eq. (9), line 195, and Fig. 3,
-`arXiv:2110.08078v1`), the $b_0 b_1 = 11$ branch writes $X_A Z_A |\Phi^+\rangle_{AB} =
+`arXiv:2110.08078v2`), the $b_0 b_1 = 11$ branch writes $X_A Z_A |\Phi^+\rangle_{AB} =
 \frac{1}{\sqrt{2}}(|01\rangle - |10\rangle)_{AB} = |\Psi^-\rangle_{AB}$ (matching Fig. 3's gate
 order $Z$ then $X$), whereas line 190 defines $(Z)^{b_0}(X)^{b_1} = Z_A X_A$. Because $X Z =
 -Z X$, `pauliMatrix_one_mul_three_kronecker_one_mulVec_eprState_ne` disproves the literal ket

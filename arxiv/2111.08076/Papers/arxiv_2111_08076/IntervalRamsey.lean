@@ -102,7 +102,7 @@ In `elbueno3107.tex` (`arXiv:2111.08076v2`, Sections 1 and 2, lines 69–205):
   `chinos_repaired_witness_two_five` ($\mathrm{SR}(2) \le 9$).
 -/
 
-@[expose] public section
+public section
 
 open Finset Function
 open scoped Pointwise

@@ -1,21 +1,23 @@
-# Performance Analysis of IOS-Assisted NOMA System with Channel Correlation and Phase Errors (`arXiv:2112.11512v1`)
+# Performance Analysis of IOS-Assisted NOMA System with Channel Correlation and Phase Errors (`arXiv:2112.11512v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Tianxiong Wang, Mihai-Alin Badiu, Gaojie Chen, and Justin P. Coon,
 *Performance Analysis of IOS-Assisted NOMA System with Channel Correlation and Phase Errors*
-(`arXiv:2112.11512v1`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`,
+(`arXiv:2112.11512v2`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`).
 
 ## Scope
 
 Every compiled mathematical definition, proposition, lemma, corollary, and analytical remark in
-Sections II–V and Appendices A–G of `irs.tex` (`arXiv:2112.11512v1`)
+Sections II–V and Appendices A–G of `irs.tex` (`arXiv:2112.11512v2`)
 is formalized inside `namespace Papers.arxiv_2112_11512` on canonical probability, complex
 Gaussian, elliptic integral, and modified Bessel carriers, together with concrete Section VI
 simulation-parameter non-vacuity and NOMA-versus-OMA crossover witnesses. Section VI Monte Carlo
 plots and Section VII prose conclusions carry no additional mathematical theorems beyond the
 formalized formulas and crossover bounds.
 
-Four compiled source discrepancies in `arXiv:2112.11512v1` (Eq. (17b), Section II-B.4 quantization
+Four compiled source discrepancies in `arXiv:2112.11512v2` (Eq. (17b), Section II-B.4 quantization
 support, Corollary 2 strict `<` boundary cases, and Remark 6 / Appendix F uniform-phase asymptotic
 equivalence) are documented with formal counterexamples, disproofs, and sharp repairs in
 [Formalization Notes](#formalization-notes). Because no downstream proposition or corollary depends on Remark 6, all
@@ -25,20 +27,20 @@ laws.
 
 ## Formalization Notes
 
-- **Eq. (17b) (`irs.tex:261`, `arXiv:2112.11512v1`)**: Printed
+- **Eq. (17b) (`irs.tex:261`, `arXiv:2112.11512v2`)**: Printed
   $\bar{\psi}_n = -\arg(r_n) - \arg(g_n)$ is suboptimal (`errata_eq17b_printed_psi_suboptimal`);
   repaired to $-\arg(r_n) - \arg(h_n)$ (`rawSINR_R_le_optimalPhase`).
-- **Section II-B.4 (`irs.tex:271`, `arXiv:2112.11512v1`)**: Discrete
+- **Section II-B.4 (`irs.tex:271`, `arXiv:2112.11512v2`)**: Discrete
   two-point support $\{-\pi/2^b, \pi/2^b\}$ yields strictly smaller cosine moment than Eq. (33)
   (`errata_quantization_twoPoint_lt_sinc`); repaired to the continuous interval $[-\pi/2^b, \pi/2^b]$
   (`isSymmetricPhaseMeasure_quantization`).
-- **Corollary 2 (`irs.tex:413`, `arXiv:2112.11512v1`)**: Strict
+- **Corollary 2 (`irs.tex:413`, `arXiv:2112.11512v2`)**: Strict
   upper bound `<` fails with equality at $N = 1$ (`errata_cor2_twoUserLaw_gainT_eq_of_N_eq_one`)
   and $\epsilon_t = 0$ (`errata_cor2_twoUserLaw_gainT_eq_of_uniformPhase`); repaired to $\le$
   unconditionally (`cor2_twoUserLaw_gainT_bounds`) and $<$ under $N \ge 2$, $l, w, \lambda > 0$,
   $\epsilon_t \ne 0$ (`cor2_twoUserLaw_gainT_lt`).
 - **Remark 6 (`irs.tex:657–661`; Appendix F,
-  `irs.tex:1107`, `arXiv:2112.11512v1`)**: The compiled remark
+  `irs.tex:1107`, `arXiv:2112.11512v2`)**: The compiled remark
   asserts that Eq. (60) of Proposition 5 ($R_t \sim R_t^*$ as $N \to \infty$) does not hold when
   phase errors are uniformly distributed over $[-\pi, \pi)$ ($\epsilon_t = 0$). Refuted under
   standard Lean axioms across all four channel laws by
@@ -56,7 +58,7 @@ laws.
 
 All line references below refer to the compiled source file `irs.tex`
 of Tianxiong Wang, Mihai-Alin Badiu, Gaojie Chen, and Justin P. Coon, *Performance Analysis of
-IOS-Assisted NOMA System with Channel Correlation and Phase Errors* (`arXiv:2112.11512v1`). All
+IOS-Assisted NOMA System with Channel Correlation and Phase Errors* (`arXiv:2112.11512v2`). All
 counterexamples, disproofs, and repaired statements below are proved under standard Lean axioms.
 
 ### 1. Eq. (17b): Reflecting-mode optimal co-phasing formula (`irs.tex:261`)
@@ -167,7 +169,7 @@ Root import: `Papers.arxiv_2112_11512` (`Papers/arxiv_2112_11512.lean`).
 - **Title**: *Performance Analysis of IOS-Assisted NOMA System with Channel Correlation and Phase Errors*
 - **Author(s)**: Tianxiong Wang, Mihai-Alin Badiu, Gaojie Chen, Justin P. Coon
 - **Copyright**: Copyright © 2021 Tianxiong Wang, Mihai-Alin Badiu, Gaojie Chen, Justin P. Coon (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.11512 (`arXiv:2112.11512v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2112.11512 (`arXiv:2112.11512v2`); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: K. V. Chelpanov, "Alternative proof of
-   upper bound of spanning trees in a graph", arXiv:2103.00310 (v1),
+   upper bound of spanning trees in a graph", arXiv:2103.00310 (v3),
    https://arxiv.org/abs/2103.00310. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 
 This module formalizes the augmented spectral majorization and spanning-tree degree bound from
 Section 4.1 ("Generalization for multigraphs") of K. V. Chelpanov, *Alternative proof of upper
-bound for spanning trees in a graph* (`arXiv:2103.00310v1`), on the canonical multigraph carrier
+bound for spanning trees in a graph* (`arXiv:2103.00310v3`), on the canonical multigraph carrier
 `Graph α β` under standard Lean axioms.
 
 Building on the multigraph Laplacian, Kirchhoff product formula, and complement spectrum in

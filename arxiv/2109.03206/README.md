@@ -1,5 +1,7 @@
 # Bivariate Collocation for Computing $R_{0}$ in Epidemic Models with Two Structures
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Dimitri Breda, Simone De Reggi, Francesca Scarabel, Rossana Vermiglio, and Jianhong Wu, *Bivariate collocation for computing $R_{0}$ in epidemic models with two structures* (`arXiv:2109.03206v1`).
 
 ## Formalization Notes

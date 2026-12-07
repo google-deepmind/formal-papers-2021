@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: C. Yalçın Kaya, "Observer Path Planning for
-   Maximum Information", arXiv:2103.02059v1, https://arxiv.org/abs/2103.02059, DOI:
+   Maximum Information", arXiv:2103.02059v2, https://arxiv.org/abs/2103.02059, DOI:
    https://doi.org/10.1080/02331934.2021.2011868. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -25,7 +25,7 @@ Oshman–Davidson benchmark configuration (`v = 40`, `(x0, y0) = (5, 0)`, `θ0 =
 (`Dynamics.timeGridStep` / `Dynamics.timeGridNode`) and composite trapezoidal
 (`intervalIntegral.compositeTrapezoidal`) discretizations of the Fisher information matrix and
 Mayer objective along any `(P3)`-admissible trajectory from C. Yalçın Kaya,
-*Observer Path Planning for Maximum Information* (`arXiv:2103.02059v1`).
+*Observer Path Planning for Maximum Information* (`arXiv:2103.02059v2`).
 
 ## Main declarations
 

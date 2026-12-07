@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bingli Jiao, Mingxi Yin, Yuli Yang,
-   "Application of Opportunistic Bit to Multilevel Codes", arXiv:2105.11273 (v1),
+   "Application of Opportunistic Bit to Multilevel Codes", arXiv:2105.11273 (v2),
    https://arxiv.org/abs/2105.11273. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import TauCeti.InformationTheory.KullbackLeibler.ChainRule
 This module proves the strict positivity, global SNR monotonicity, and sharp saturation upper
 bounds stated in Section II-A (line 171, line 173, Figures 2-3) and Section II-B (line 244,
 line 260, line 280, Figures 4-6) of Bingli Jiao, Mingxi Yin, and Yuli Yang,
-*"Application of Opportunistic Bit to Multilevel Codes"* (`arXiv:2105.11273v1`):
+*"Application of Opportunistic Bit to Multilevel Codes"* (`arXiv:2105.11273v2`):
 
 * Strict positivity $D_T(\gamma) > 0$ (equivalently $I_{LQ}(\gamma) < 2 I_o(\gamma)$) and
   nonnegativity $I_{LQ}(\gamma) \ge 0$ for all $\gamma \ge 0$ (Section II-B line 280, Figure 5,

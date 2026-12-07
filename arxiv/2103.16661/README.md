@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2103.16661`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Heinrich Freistühler, *"Non-Existence and Existence of Shock Profiles in the Bemfica-Disconzi-Noronha Model"*, compiled from `TWRFD_v270321.tex` (dated March 27, 2021; `arXiv:2103.16661v1`, published in *Physical Review D* **103**, 124045 (2021)).
 
 ## Source & Attribution

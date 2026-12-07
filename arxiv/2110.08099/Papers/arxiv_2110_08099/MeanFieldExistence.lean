@@ -32,7 +32,7 @@ import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Map
 # Global Existence for the Mean-Field Equation via Picard Iteration
 
 This module establishes the existence half of Theorem 4.1 (``,
-`main.tex:1041-1088`) of Benedetto–Caglioti–Rossi (`arXiv:2110.08099v1`), constructing a global
+`main.tex:1041-1088`) of Benedetto–Caglioti–Rossi (`arXiv:2110.08099v2`), constructing a global
 weak solution $f \in C_w([0, T]; L^\infty(\mathbb{R}^d \times \mathbb{R}^d))$ to the topological
 Cucker–Smale PDE via Lagrangian Picard iteration, together with the pushforward velocity-field
 stability estimate `norm_topAvgVelocityField_map_sub_le`.

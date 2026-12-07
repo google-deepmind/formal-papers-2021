@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Luofeng Liao, Li Shen, Jia Duan, Mladen
    Kolar, Dacheng Tao, "Local AdaGrad-Type Algorithm for Stochastic Convex-Concave
-   Optimization", arXiv:2106.10022 (v1), https://arxiv.org/abs/2106.10022. Original paper
+   Optimization", arXiv:2106.10022 (v2), https://arxiv.org/abs/2106.10022. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import Mathlib.Tactic.FieldSimp
 Formalizes deterministic pathwise step-size, telescoping, proxy-gradient, nonsmooth, and smooth
 head/tail convergence bounds for `LocalAdaSEG` from Luofeng Liao, Li Shen, Jia Duan, Mladen Kolar,
 and Dacheng Tao, *"Local AdaGrad-Type Algorithm for Stochastic Convex-Concave Optimization"*
-(`arXiv:2106.10022v1`), under standard Lean axioms.
+(`arXiv:2106.10022v2`), under standard Lean axioms.
 
 ## Main declarations
 `norm_midIter_sub_syncAnchor_le`, `norm_endIter_sub_syncAnchor_le`, `norm_endIter_sub_midIter_le`,
@@ -41,7 +41,7 @@ and Dacheng Tao, *"Local AdaGrad-Type Algorithm for Stochastic Convex-Concave Op
 `dualGap_localAdaSEGHorizon_smooth_pathwise`, `dualGap_localAdaSEGHorizon_smooth_noV_pathwise`.
 
 ## Source correspondence
-`sn-article.tex` (`arXiv:2106.10022v1`): Appendix C, Steps 1 & 3-5,
+`sn-article.tex` (`arXiv:2106.10022v2`): Appendix C, Steps 1 & 3-5,
 `\eqref{eq:defV}`, `\eqref{eq:endofcChead}`, `\label{thm:smooth_noV}`.
 
 ## Formalization Notes

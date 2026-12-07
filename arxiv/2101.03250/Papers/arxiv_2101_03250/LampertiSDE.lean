@@ -12,19 +12,20 @@ README.md. -/
 public import Papers.arxiv_2101_03250.LampertiTransform
 public import Papers.arxiv_2101_03250.RegimeSwitchingIto
 
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
+import TauCeti.Probability.Independence.Sup
 
 /-!
 # Lamperti Transformation for Regime-Switching SDEs and Wong--Zakai ODEs
 
 Algebraic drift/diffusion/Stratonovich cancellation identities for `lampertiH`, left-limit and
 jump-term rewrite identities along continuous paths `X` and càdlàg jump paths `J`, Theorem 3.1
-(`\label{th:Lamperti1}`, `\label{eq:RSSDELamp1}`) showing that `L_t := h_{J_t}(t, X_t)` solves the
-unit-diffusion regime-switching SDE with jumps, Remark 3.1 (`\label{rem:Lamperti1}`) on injectivity
-and inverse recovery `X_t = h^{-1}_{J_t}(t, L_t)`, and the Section 4.1 Wong--Zakai Lamperti
-equation (`\label{eq:approx}`), formalizing lines 447--530 and 638--645 of
-`On_Wong_Zakai_approximations_for_MMSDE.tex` (`arXiv:2101.03250v1`).
+(Eq. (3.2)) showing that `L_t := h_{J_t}(t, X_t)` solves the unit-diffusion regime-switching SDE
+with jumps, Remark 3.2 on injectivity and inverse recovery `X_t = h^{-1}_{J_t}(t, L_t)`, and the
+Section 4.1 Wong--Zakai Lamperti equation (Eq. (4.3)), formalizing lines 447--530 and 638--645 of
+`On_Wong_Zakai_approximations_for_MMSDE.tex` (`arXiv:2101.03250v2`).
 
 ## Main declarations
 
@@ -33,20 +34,22 @@ equation (`\label{eq:approx}`), formalizing lines 447--530 and 638--645 of
 * `tendsto_lampertiTransform_nhdsLT`, `leftLim_lampertiTransform`, `lamperti_jump_identity`,
   `isCadlag_lampertiTransform`: left-limit behavior, jump rewrite, and càdlàg regularity of
   `t ↦ lampertiH σ x₀ (J t) t (X t)`.
-* `IsRegimeSwitchingSDESol`, `isFilteredPreBrownianReal_lampertiTransform_sde`,
-  `lampertiTransform_sde`: regime-switching SDE solution predicate (`\label{eq:RSSDE1}`) and
-  Theorem 3.1 (`\label{th:Lamperti1}`, `\label{eq:RSSDELamp1}`).
+* `IsRegimeSwitchingSDESol`, `isRegimeSwitchingSDESol_of_isItoProcess`,
+  `IsRegimeSwitchingSDESol.eq_indist_drift`,
+  `exists_isRegimeSwitchingSDESol_naturalJointFiltration`,
+  `isFilteredPreBrownianReal_lampertiTransform_sde`, `lampertiTransform_sde`: regime-switching SDE
+  solution predicate (Eq. (1.1)), natural joint filtration witness, and Theorem 3.1 (Eq. (3.2)).
 * `lampertiTransform_injective`, `recover_from_lampertiTransform`, `lampertiTransform_recover`:
-  Remark 3.1 (`\label{rem:Lamperti1}`).
+  Remark 3.2.
 * `lampertiTransform_wongZakai_bv`, `lampertiTransform_wongZakai_ode`: Section 4.1 Wong--Zakai
-  Lamperti equation (`\label{eq:approx}`) for continuous bounded-variation and `C¹` drivers.
+  Lamperti equation (Eq. (4.3)) for continuous bounded-variation and `C¹` drivers.
 
 ## Formalization notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -64,7 +67,7 @@ private lemma continuous_sigma_snd {E : Type*} {μ σ : E → ℝ → ℝ → �
   (h₁.sigma_c11 i).isC00HalfPlane.comp_continuous (continuous_const.prodMk continuous_id)
     fun _ ↦ ⟨ht, trivial⟩
 
-/-- **Lamperti drift cancellation identity (Theorem 3.1, `\eqref{eq:mustar1}`)**: for every regime
+/-- **Lamperti drift cancellation identity (Theorem 3.1, Eq. (3.3))**: for every regime
 `i : E`, `0 ≤ t`, and `x : ℝ`,
 `∂₁^+ h_i(t, x) + ∂₂ h_i(t, x) μ_i(t, x) + (1/2) ∂₂₂ h_i(t, x) σ_i(t, x)² = μ_i^*(t, h_i(t, x))`. -/
 theorem lamperti_drift_identity {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
@@ -90,7 +93,7 @@ theorem lamperti_diff_identity {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
   rw [partial2_lampertiH hb ht (continuous_sigma_snd h₁ i ht) x₀ x,
     inv_mul_cancel₀ (hb.sigma_ne_zero i ht x)]
 
-/-- **Wong--Zakai / Stratonovich drift-diffusion cancellation identity (`\eqref{eq:approx}`)**:
+/-- **Wong--Zakai / Stratonovich drift-diffusion cancellation identity (Eq. (4.3))**:
 for `0 ≤ t`, applying `∂₁^+ h_i + ∂₂ h_i * ((μ_i - (1/2) σ_i ∂₂ σ_i) + σ_i f')` yields
 `μ_i^*(t, h_i(t, x)) + f'`. -/
 theorem lamperti_wongZakai_identity {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
@@ -215,7 +218,7 @@ theorem continuousOn_lampertiTransform_Icc_last_jumpEpoch {E : Type*} {μ σ : E
 
 end AlgebraicAndJumpIdentities
 
-/-! ### 2. Theorem 3.1 (`\label{th:Lamperti1}`, `\label{eq:RSSDELamp1}`) -/
+/-! ### 2. Theorem 3.1 (Eq. (3.2)) -/
 
 section LampertiSDETheorem
 
@@ -272,25 +275,349 @@ private lemma integrableOn_Iic_mu_jumpPath {E : Type*} {μ σ : E → ℝ → �
 
 /-- A continuous adapted process `X : ℝ≥0 → Ω → ℝ` solves the regime-switching SDE (1.1),
 `dX_t = μ_{J_t}(t, X_t) dt + σ_{J_t}(t, X_t) dW_t`, `X_0 = x₀`, with respect to `(ℱ, W, P)` and
-regime process `J`. -/
-def IsRegimeSwitchingSDESol {Ω E : Type*} {mΩ : MeasurableSpace Ω}
+regime process `J`. On a general raw filtration `ℱ` (including the natural joint filtration
+`σ(W_s, J_s : s ≤ t)` where `J` is adapted and càdlàg rather than predictable), coefficients are
+evaluated at the canonical predictable left-limit `predictableJumpLeftLimit J` (`J_{s-}`), which
+agrees `nnvolume`-a.e. with `J_s` on every càdlàg jump path. -/
+@[expose] def IsRegimeSwitchingSDESol {Ω E : Type*} {mΩ : MeasurableSpace Ω} [Nonempty E]
     (ℱ : Filtration ℝ≥0 mΩ) (W : ℝ≥0 → Ω → ℝ) (P : Measure Ω)
     (μ σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ) (X : ℝ≥0 → Ω → ℝ) (J : ℝ≥0 → Ω → E) : Prop :=
   ProbabilityTheory.IsItoProcess ℱ W P X
-    (fun s ω ↦ μ (J s ω) (s : ℝ) (X s ω)) (fun s ω ↦ σ (J s ω) (s : ℝ) (X s ω)) ∧
+    (fun s ω ↦ μ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω))
+    (fun s ω ↦ σ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω)) ∧
   ∀ᵐ ω ∂P, X 0 ω = x₀
 
-@[simp]
-theorem isRegimeSwitchingSDESol_def {Ω E : Type*} {mΩ : MeasurableSpace Ω}
+theorem isRegimeSwitchingSDESol_def {Ω E : Type*} {mΩ : MeasurableSpace Ω} [Nonempty E]
     (ℱ : Filtration ℝ≥0 mΩ) (W : ℝ≥0 → Ω → ℝ) (P : Measure Ω)
     (μ σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ) (X : ℝ≥0 → Ω → ℝ) (J : ℝ≥0 → Ω → E) :
     IsRegimeSwitchingSDESol ℱ W P μ σ x₀ X J ↔
       ProbabilityTheory.IsItoProcess ℱ W P X
-        (fun s ω ↦ μ (J s ω) (s : ℝ) (X s ω)) (fun s ω ↦ σ (J s ω) (s : ℝ) (X s ω)) ∧
+        (fun s ω ↦ μ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω))
+        (fun s ω ↦ σ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω)) ∧
       ∀ᵐ ω ∂P, X 0 ω = x₀ := Iff.rfl
 
-/-- **Theorem 3.1 (`\label{th:Lamperti1}`, `\label{eq:RSSDELamp1}`, filtered pre-Brownian
-version)**: under `RegimeSDEAssump1 μ σ` and `RegimeSDEAssump2 σ`, if `X` is a continuous adapted
+private lemma ae_predictableJumpLeftLimit_eq_nnvolume {Ω E : Type*} [Nonempty E]
+    {J : ℝ≥0 → Ω → E} {ω : Ω} (hJω : IsCadlagJumpPath (fun s ↦ J s ω)) (T : ℝ≥0) :
+    ∀ᵐ s ∂(nnvolume.restrict (Iic T)), predictableJumpLeftLimit J s ω = J s ω := by
+  have hnull : nnvolume (jumpTimesFinset (fun u ↦ J u ω) T : Set ℝ≥0) = 0 :=
+    (Finset.finite_toSet _).measure_zero nnvolume
+  have hae_not : ∀ᵐ s ∂nnvolume, s ∉ (jumpTimesFinset (fun u ↦ J u ω) T : Set ℝ≥0) := by
+    rw [ae_iff]; simpa [compl_compl] using hnull
+  rw [ae_restrict_iff' measurableSet_Iic]
+  refine hae_not.mono fun s hs_not hs_iic ↦ ?_
+  rw [predictableJumpLeftLimit_eq_jumpLeftLimit hJω s]
+  by_cases hs0 : s = 0
+  · subst hs0; exact jumpLeftLimit_zero _
+  · by_contra hne
+    exact hs_not ((mem_jumpTimesFinset_iff hJω).mpr ⟨pos_iff_ne_zero.mpr hs0, hs_iic, hne⟩)
+
+private lemma ae_predictableJumpLeftLimit_eq_Ioc {Ω E : Type*} [Nonempty E]
+    {J : ℝ≥0 → Ω → E} {ω : Ω} (hJω : IsCadlagJumpPath (fun s ↦ J s ω)) (T : ℝ≥0) :
+    ∀ᵐ s ∂(nnvolume.restrict (Ioc 0 T)), predictableJumpLeftLimit J s ω = J s ω :=
+  ae_restrict_of_ae_restrict_of_subset Ioc_subset_Iic_self
+    (ae_predictableJumpLeftLimit_eq_nnvolume hJω T)
+
+/-- Compatibility of `IsRegimeSwitchingSDESol` with filtrations on which `J_s` itself is
+predictable (such as the initially enlarged filtration `σ(W_s : s ≤ t) ∨ σ(J_u : u ≥ 0)`):
+any `IsItoProcess` driven by `(μ(J_s, s, X_s), σ(J_s, s, X_s))` yields
+`IsRegimeSwitchingSDESol`. -/
+theorem isRegimeSwitchingSDESol_of_isItoProcess {Ω E : Type*} {mΩ : MeasurableSpace Ω}
+    [Countable E] [Nonempty E] [MeasurableSpace E] [MeasurableSingletonClass E]
+    {ℱ : Filtration ℝ≥0 mΩ} {W : ℝ≥0 → Ω → ℝ} {P : Measure Ω}
+    {μ σ : E → ℝ → ℝ → ℝ} {x₀ : ℝ} {X : ℝ≥0 → Ω → ℝ} {J : ℝ≥0 → Ω → E}
+    (h₁ : RegimeSDEAssump1 μ σ)
+    (hX : ProbabilityTheory.IsItoProcess ℱ W P X
+      (fun s ω ↦ μ (J s ω) (s : ℝ) (X s ω)) (fun s ω ↦ σ (J s ω) (s : ℝ) (X s ω)))
+    (hX0 : ∀ᵐ ω ∂P, X 0 ω = x₀)
+    (hJ_ad : Adapted ℱ J)
+    (hJ_path : ∀ᵐ ω ∂P, IsCadlagJumpPath (fun s ↦ J s ω)) :
+    IsRegimeSwitchingSDESol ℱ W P μ σ x₀ X J := by
+  have hμ_pred : IsStronglyPredictable ℱ
+      (fun s ω ↦ μ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω)) :=
+    isStronglyPredictable_predictableJumpLeftLimit_comp (fun i ↦ h₁.mu_c00 i)
+      hJ_ad hX.isStronglyPredictable_X
+  have hσ_pred : IsStronglyPredictable ℱ
+      (fun s ω ↦ σ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω)) :=
+    isStronglyPredictable_predictableJumpLeftLimit_comp
+      (fun i ↦ (h₁.sigma_c11 i).isC00HalfPlane) hJ_ad hX.isStronglyPredictable_X
+  have hμ_int : ∀ᵐ ω ∂P, ∀ T : ℝ≥0,
+      IntegrableOn (fun s ↦ μ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω))
+        (Ioc 0 T) nnvolume := by
+    filter_upwards [hX.ae_integrableOn_drift, hJ_path] with ω hω hJω T
+    refine (hω T).congr_fun_ae ?_
+    exact (ae_predictableJumpLeftLimit_eq_Ioc hJω T).mono fun s hs ↦ by dsimp only; rw [hs]
+  have hσ_loc : LocallyBrownianIntegrable ℱ P
+      (fun s ω ↦ σ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω)) := by
+    refine ⟨hσ_pred, ?_⟩
+    filter_upwards [hX.locallyBrownianIntegrable_diff.ae_memLp, hJ_path] with ω hω hJω T
+    have hμT_eq : Measure.comap NNReal.toReal (volume.restrict (Ioc 0 (T : ℝ))) =
+        nnvolume.restrict (Ioc 0 T) := by
+      rw [NNReal.comap_volume_restrict_Ioc, ← nnvolume_def]
+    refine (hω T).ae_eq ?_
+    rw [hμT_eq]
+    exact (ae_predictableJumpLeftLimit_eq_Ioc hJω T).mono fun s hs ↦ by dsimp only; rw [hs]
+  have hito_eq : hX.isFilteredPreBrownian.localItoIntegral
+        (fun s ω ↦ σ (J s ω) (s : ℝ) (X s ω)) ≡ᵐ[P]
+      hX.isFilteredPreBrownian.localItoIntegral
+        (fun s ω ↦ σ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω)) := by
+    refine hX.isFilteredPreBrownian.localItoIntegral_congr_indist hX.ae_continuous_W
+      hX.locallyBrownianIntegrable_diff hσ_pred fun T ↦ ?_
+    filter_upwards [hJ_path] with ω hJω
+    exact (ae_predictableJumpLeftLimit_eq_Ioc hJω T).mono fun s hs ↦ by rw [hs]
+  have heq_indist : X ≡ᵐ[P] fun t ω ↦
+      X 0 ω + (∫ s in Ioc 0 t, μ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω) ∂nnvolume) +
+        hX.isFilteredPreBrownian.localItoIntegral
+          (fun s ω' ↦ σ (predictableJumpLeftLimit J s ω') (s : ℝ) (X s ω')) t ω := by
+    filter_upwards [hX.eq_indist, hJ_path, hito_eq] with ω hω hJω hito t
+    have hdrift : ∫ s in Ioc 0 t, μ (J s ω) (s : ℝ) (X s ω) ∂nnvolume =
+        ∫ s in Ioc 0 t, μ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω) ∂nnvolume :=
+      setIntegral_congr_ae measurableSet_Ioc
+        (((ae_restrict_iff' measurableSet_Ioc).mp (ae_predictableJumpLeftLimit_eq_Ioc hJω t)).mono
+          fun s hs hmem ↦ by rw [hs hmem])
+    rw [hω t, hdrift, hito t]
+  exact ⟨⟨hX.isFilteredPreBrownian, hX.ae_continuous_W, hX.isStronglyPredictable_X,
+    hX.ae_continuous_X, hμ_pred, hμ_int, hσ_loc, heq_indist⟩, hX0⟩
+
+/-- On any càdlàg jump path, the drift integral in `IsRegimeSwitchingSDESol` coincides with
+`∫ s in Ioc 0 t, μ (J s ω) (s : ℝ) (X s ω) ∂nnvolume`. -/
+theorem IsRegimeSwitchingSDESol.eq_indist_drift {Ω E : Type*} {mΩ : MeasurableSpace Ω}
+    [Nonempty E] {ℱ : Filtration ℝ≥0 mΩ} {W : ℝ≥0 → Ω → ℝ} {P : Measure Ω}
+    {μ σ : E → ℝ → ℝ → ℝ} {x₀ : ℝ} {X : ℝ≥0 → Ω → ℝ} {J : ℝ≥0 → Ω → E}
+    (hX : IsRegimeSwitchingSDESol ℱ W P μ σ x₀ X J)
+    (hJ_path : ∀ᵐ ω ∂P, IsCadlagJumpPath (fun s ↦ J s ω)) :
+    X ≡ᵐ[P] fun t ω ↦
+      X 0 ω + (∫ s in Ioc 0 t, μ (J s ω) (s : ℝ) (X s ω) ∂nnvolume) +
+        hX.1.isFilteredPreBrownian.localItoIntegral
+          (fun s ω' ↦ σ (predictableJumpLeftLimit J s ω') (s : ℝ) (X s ω')) t ω := by
+  filter_upwards [hX.1.eq_indist, hJ_path] with ω hω hJω t
+  have hdrift : ∫ s in Ioc 0 t, μ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω) ∂nnvolume =
+      ∫ s in Ioc 0 t, μ (J s ω) (s : ℝ) (X s ω) ∂nnvolume :=
+    setIntegral_congr_ae measurableSet_Ioc
+      (((ae_restrict_iff' measurableSet_Ioc).mp (ae_predictableJumpLeftLimit_eq_Ioc hJω t)).mono
+        fun s hs hmem ↦ by rw [hs hmem])
+  rw [hω t, hdrift]
+
+/-- Non-predictable natural joint filtration witness for `IsRegimeSwitchingSDESol`: there exist a
+probability space, the natural joint filtration `ℱ_t = σ(W_s, J_s : s ≤ t)`, a filtered
+pre-Brownian motion `W`, an adapted càdlàg jump process `J : ℝ≥0 → Ω → Bool` that is NOT strongly
+predictable on `ℱ`, bounded smooth coefficients `μ, σ` satisfying `RegimeSDEAssump1` and
+`RegimeSDEAssump2`, and a continuous adapted process `X` solving `IsRegimeSwitchingSDESol ℱ W P μ σ
+0 X J`, whereas the literal `IsItoProcess` condition with unshifted `σ(J_s, s, X_s)` fails. -/
+theorem exists_isRegimeSwitchingSDESol_naturalJointFiltration :
+    ∃ (Ω : Type) (mΩ : MeasurableSpace Ω) (P : @Measure Ω mΩ) (_ : @IsProbabilityMeasure Ω mΩ P)
+      (ℱ : Filtration ℝ≥0 mΩ) (W X : ℝ≥0 → Ω → ℝ) (J : ℝ≥0 → Ω → Bool)
+      (μ σ : Bool → ℝ → ℝ → ℝ),
+      RegimeSDEAssump1 μ σ ∧ RegimeSDEAssump2 σ ∧
+      IsFilteredPreBrownianReal ℱ W P ∧ (∀ ω, Continuous (fun t ↦ W t ω)) ∧
+      Adapted ℱ J ∧ (∀ ω, IsCadlagJumpPath (fun s ↦ J s ω)) ∧
+      ¬ IsStronglyPredictable ℱ (fun s ω ↦ if J s ω then (1 : ℝ) else 0) ∧
+      ¬ ProbabilityTheory.IsItoProcess ℱ W P X
+          (fun s ω ↦ μ (J s ω) (s : ℝ) (X s ω)) (fun s ω ↦ σ (J s ω) (s : ℝ) (X s ω)) ∧
+      IsRegimeSwitchingSDESol ℱ W P μ σ 0 X J := by
+  classical
+  obtain ⟨Ω₀, m₀, P₀, hP₀, ℱ₀, W₀, hW₀, hNontriv₀, hW₀_cont, _, _⟩ :=
+    ProbabilityTheory.exists_locallyBrownianIntegrable_localItoIntegral_self
+  let _ : MeasurableSpace Ω₀ := m₀
+  have _ : IsProbabilityMeasure P₀ := hP₀
+  let Q : Measure ℝ := volume.restrict (Icc (0 : ℝ) 1)
+  have _ : IsProbabilityMeasure Q := ⟨by simp [Q, Real.volume_Icc]⟩
+  let Ω : Type := Ω₀ × ℝ
+  let mΩ : MeasurableSpace Ω := @Prod.instMeasurableSpace Ω₀ ℝ m₀ inferInstance
+  let P : @Measure Ω mΩ := @Measure.prod Ω₀ ℝ m₀ inferInstance P₀ Q
+  have hP : @IsProbabilityMeasure Ω mΩ P :=
+    @Measure.prod.instIsProbabilityMeasure Ω₀ ℝ m₀ inferInstance P₀ Q hP₀ ‹_›
+  let W : ℝ≥0 → Ω → ℝ := fun t p ↦ W₀ t p.1
+  let J : ℝ≥0 → Ω → Bool := fun t p ↦ decide (p.2 ≤ (t : ℝ))
+  let 𝒢_seq : ℝ≥0 → MeasurableSpace ℝ := fun t ↦
+    ⨆ (r : ℝ≥0) (_ : r ≤ t),
+      MeasurableSpace.comap (fun u : ℝ ↦ decide (u ≤ (r : ℝ))) inferInstance
+  have h𝒢_mono : Monotone 𝒢_seq := fun _ _ hst ↦ iSup₂_mono' fun r hr ↦ ⟨r, hr.trans hst, le_rfl⟩
+  have h𝒢_le : ∀ t, 𝒢_seq t ≤ (inferInstance : MeasurableSpace ℝ) := fun t ↦
+    iSup₂_le fun r _ ↦ measurable_iff_comap_le.mp <| by
+      have heq : (fun u : ℝ ↦ decide (u ≤ (r : ℝ))) =
+          fun u ↦ if u ≤ (r : ℝ) then true else false := by
+        ext u; by_cases h : u ≤ (r : ℝ) <;> simp [h]
+      rw [heq]; exact Measurable.ite measurableSet_Iic measurable_const measurable_const
+  let ℱ : Filtration ℝ≥0 mΩ :=
+    { seq := fun t ↦ (ℱ₀ t).comap Prod.fst ⊔ (𝒢_seq t).comap Prod.snd
+      mono' := fun _ _ hst ↦
+        sup_le_sup (MeasurableSpace.comap_mono (ℱ₀.mono hst))
+          (MeasurableSpace.comap_mono (h𝒢_mono hst))
+      le' := fun t ↦ sup_le
+        ((MeasurableSpace.comap_mono (ℱ₀.le t)).trans le_sup_left)
+        ((MeasurableSpace.comap_mono (h𝒢_le t)).trans le_sup_right) }
+  have hW_ad : Adapted ℱ W := fun t ↦ (hW₀.adapted t).comp measurable_fst
+  have hJ_ad : Adapted ℱ J := fun t ↦ by
+    have hm : Measurable[𝒢_seq t] (fun u : ℝ ↦ decide (u ≤ (t : ℝ))) :=
+      measurable_iff_comap_le.mpr
+        (le_iSup_of_le t (le_iSup (fun _ : t ≤ t ↦
+          MeasurableSpace.comap (fun u : ℝ ↦ decide (u ≤ (t : ℝ))) inferInstance) le_rfl))
+    exact hm.comp measurable_snd
+  have hJ_path : ∀ p, IsCadlagJumpPath (fun s ↦ J s p) := fun p ↦ by
+    by_cases hp0 : p.2 ≤ 0
+    · rw [show (fun s ↦ J s p) = fun _ ↦ true from
+        funext fun s ↦ by simp [J, hp0.trans s.coe_nonneg]]
+      exact isCadlagJumpPath_const true
+    · rw [show (fun s ↦ J s p) = fun s ↦ if s < p.2.toNNReal then false else true from
+        funext fun s ↦ by
+          by_cases hs : p.2 ≤ (s : ℝ)
+          · simp [J, hs, not_lt.mpr (Real.toNNReal_le_iff_le_coe.mpr hs)]
+          · simp [J, hs, (Real.lt_toNNReal_iff_coe_lt).mpr (lt_of_not_ge hs)]]
+      exact isCadlagJumpPath_singleJump p.2.toNNReal false true
+  have hmp : MeasurePreserving Prod.fst P P₀ := MeasureTheory.measurePreserving_fst
+  have hW : IsFilteredPreBrownianReal ℱ W P := by
+    refine MeasureTheory.Adapted.isFilteredPreBrownianReal hW_ad
+      (hmp.quasiMeasurePreserving.ae hW₀.eval_zero_ae_eq_zero)
+      (fun s t hst ↦ (hW₀.hasLaw_sub_of_le hst).fun_comp hmp.hasLaw) fun s t hst ↦ ?_
+    have hinc_meas₀ : Measurable[m₀] (W₀ t - W₀ s) :=
+      ((hW₀.adapted t).mono (ℱ₀.le t) le_rfl).sub ((hW₀.adapted s).mono (ℱ₀.le s) le_rfl)
+    have hinc_comap : MeasurableSpace.comap (W t - W s) inferInstance =
+        (MeasurableSpace.comap (W₀ t - W₀ s) inferInstance).comap Prod.fst := by
+      rw [show W t - W s = (W₀ t - W₀ s) ∘ Prod.fst from rfl, ← MeasurableSpace.comap_comp]
+    rw [hinc_comap]
+    refine (ProbabilityTheory.Indep.sup_left
+      (m₁ := (ℱ₀ s).comap Prod.fst) (m₂ := (𝒢_seq s).comap Prod.snd)
+      (m := (MeasurableSpace.comap (W₀ t - W₀ s) inferInstance).comap Prod.fst) ?_ ?_
+      ((MeasurableSpace.comap_mono (ℱ₀.le s)).trans le_sup_left)
+      ((MeasurableSpace.comap_mono (h𝒢_le s)).trans le_sup_right)
+      ((MeasurableSpace.comap_mono (measurable_iff_comap_le.mp hinc_meas₀)).trans
+        le_sup_left)).symm
+    · rw [ProbabilityTheory.indep_iff_forall_indepSet]
+      rintro A B ⟨A', hA', rfl⟩ ⟨B', hB', rfl⟩
+      have hA'₀ : MeasurableSet[m₀] A' := ℱ₀.le s A' hA'
+      have hB'₀ : MeasurableSet[m₀] B' := measurable_iff_comap_le.mp hinc_meas₀ B' hB'
+      have hI := ((hW₀.indep_sub hst).symm.indepSet_of_measurableSet hA' hB').measure_inter_eq_mul
+      rw [ProbabilityTheory.indepSet_iff_measure_inter_eq_mul
+        (measurable_fst hA'₀) (measurable_fst hB'₀) P, ← Set.preimage_inter,
+        hmp.measure_preimage (hA'₀.inter hB'₀).nullMeasurableSet,
+        hmp.measure_preimage hA'₀.nullMeasurableSet,
+        hmp.measure_preimage hB'₀.nullMeasurableSet, hI]
+    · have hle : (ℱ₀ s).comap (@Prod.fst Ω₀ ℝ) ⊔
+          (MeasurableSpace.comap (W₀ t - W₀ s) inferInstance).comap (@Prod.fst Ω₀ ℝ) ≤
+          MeasurableSpace.comap (@Prod.fst Ω₀ ℝ) m₀ :=
+        sup_le (MeasurableSpace.comap_mono (ℱ₀.le s))
+          (MeasurableSpace.comap_mono (measurable_iff_comap_le.mp hinc_meas₀))
+      exact ProbabilityTheory.indep_of_indep_of_le
+        (ProbabilityTheory.indepFun_prod (μ := P₀) (ν := Q)
+          (@measurable_id Ω₀ m₀) measurable_id).symm
+        (MeasurableSpace.comap_mono (h𝒢_le s)) hle
+  have hW_cont : ∀ p, Continuous (fun t ↦ W t p) := fun p ↦ hW₀_cont p.1
+  have hnot_pred : ¬ IsStronglyPredictable ℱ (fun s p ↦ if J s p then (1 : ℝ) else 0) := by
+    obtain ⟨ω₀⟩ := (inferInstance : Nonempty Ω₀)
+    let q_f : Ω := (ω₀, (3 / 4 : ℝ))
+    let q_t : Ω := (ω₀, (1 / 2 : ℝ))
+    let ψ : Ω → Ω := fun q ↦ if q = q_f then q_t else q
+    let φ : ℝ≥0 × Ω → ℝ≥0 × Ω :=
+      fun p ↦ if p = ((1 / 2 : ℝ≥0), q_f) then ((1 / 2 : ℝ≥0), q_t) else p
+    have hℱ_le_ψ : ∀ i : ℝ≥0, i < 1 / 2 → ℱ i ≤ MeasurableSpace.comap ψ ⊤ := fun i hi ↦ by
+      refine sup_le ((MeasurableSpace.comap_mono le_top).trans ?_) ?_
+      · rw [show (Prod.fst : Ω → Ω₀) = Prod.fst ∘ ψ from by
+          ext q; dsimp [ψ]; split_ifs with h <;> simp [h, q_f, q_t], ← MeasurableSpace.comap_comp]
+        exact MeasurableSpace.comap_mono le_top
+      · simp only [𝒢_seq, MeasurableSpace.comap_iSup, MeasurableSpace.comap_comp]
+        refine iSup₂_le fun r hr ↦ ?_
+        have hrt : (r : ℝ) < 1 / 2 := calc
+          (r : ℝ) ≤ (i : ℝ) := NNReal.coe_le_coe.mpr hr
+          _ < ((1 / 2 : ℝ≥0) : ℝ) := NNReal.coe_lt_coe.mpr hi
+          _ = 1 / 2 := by norm_num
+        rw [show ((fun u : ℝ ↦ decide (u ≤ (r : ℝ))) ∘ Prod.snd) =
+            ((fun u : ℝ ↦ decide (u ≤ (r : ℝ))) ∘ Prod.snd) ∘ ψ from by
+          ext q; dsimp [ψ]; split_ifs with h
+          · subst h; simp only [q_f, q_t, decide_eq_decide]
+            constructor <;> intro hle <;> exfalso <;> norm_num at hrt hle <;> linarith
+          · rfl, ← MeasurableSpace.comap_comp]
+        exact MeasurableSpace.comap_mono le_top
+    have hψf : ψ q_f = q_t := by simp [ψ]
+    have hψt : ψ q_t = q_t := by simp [ψ, q_f, q_t]
+    have hpred_le : ℱ.predictable ≤ MeasurableSpace.comap φ ⊤ :=
+      measurableSpace_le_predictable_of_measurableSet
+        (fun A _ ↦ ⟨{(0 : ℝ≥0)} ×ˢ A, trivial, by
+          ext ⟨t, q⟩; simp only [Set.mem_preimage, Set.mem_prod, φ]
+          split_ifs with hp
+          · obtain ⟨rfl, rfl⟩ := Prod.ext_iff.mp hp
+            simp only [Set.mem_singleton_iff]; norm_num
+          · rfl⟩)
+        (fun i A hA ↦ ⟨(Ioi i) ×ˢ A, trivial, by
+          ext ⟨t, q⟩; simp only [Set.mem_preimage, Set.mem_prod, φ]
+          split_ifs with hp
+          · obtain ⟨rfl, rfl⟩ := Prod.ext_iff.mp hp
+            by_cases hi : i < 1 / 2
+            · obtain ⟨B, _, hB⟩ := (hℱ_le_ψ i hi) A hA
+              have hmem : q_t ∈ A ↔ q_f ∈ A := by
+                rw [← hB, Set.mem_preimage, Set.mem_preimage, hψf, hψt]
+              simp [hmem]
+            · simp only [Set.mem_Ioi]; exact ⟨fun ⟨h, _⟩ ↦ (hi h).elim, fun ⟨h, _⟩ ↦ (hi h).elim⟩
+          · rfl⟩)
+    intro hpred
+    let target : Set (ℝ≥0 × Ω) :=
+      (fun p : ℝ≥0 × Ω ↦ if J p.1 p.2 then (1 : ℝ) else 0) ⁻¹' {1}
+    have hS : MeasurableSet[ℱ.predictable] target := hpred.measurable (measurableSet_singleton 1)
+    obtain ⟨T, _, hT⟩ := hpred_le _ hS
+    have hφf : φ ((1 / 2 : ℝ≥0), q_f) = ((1 / 2 : ℝ≥0), q_t) := by simp [φ]
+    have hφt : φ ((1 / 2 : ℝ≥0), q_t) = ((1 / 2 : ℝ≥0), q_t) := by simp [φ, q_f, q_t]
+    have hne : ((1 / 2 : ℝ≥0), q_f) ∈ target ↔ ((1 / 2 : ℝ≥0), q_t) ∈ target := by
+      rw [← hT, Set.mem_preimage, Set.mem_preimage, hφf, hφt]
+    have hJf : J (1 / 2 : ℝ≥0) q_f = false := by
+      simp only [J, q_f, decide_eq_false_iff_not]; norm_num
+    have hJt : J (1 / 2 : ℝ≥0) q_t = true := by simp [J, q_t]
+    simp only [target, Set.mem_preimage, Set.mem_singleton_iff, hJf, hJt] at hne
+    norm_num at hne
+  let μ₀ : Bool → ℝ := fun _ ↦ 0
+  let σ₀ : Bool → ℝ := fun b ↦ if b then 2 else 1
+  let μ : Bool → ℝ → ℝ → ℝ := fun b _ _ ↦ μ₀ b
+  let σ : Bool → ℝ → ℝ → ℝ := fun b _ _ ↦ σ₀ b
+  have h₁ : RegimeSDEAssump1 μ σ := regimeSDEAssump1_const μ₀ σ₀
+  have h₂ : RegimeSDEAssump2 σ :=
+    regimeSDEAssump2_const (σ₀ := σ₀) (v := 1 / 2) (V := 3) (by norm_num) (by norm_num)
+      fun b ↦ by cases b <;> simp [σ₀] <;> norm_num
+  let H : ℝ≥0 → Ω → ℝ := fun s p ↦ σ (predictableJumpLeftLimit J s p) (s : ℝ) 0
+  have hH_pred : IsStronglyPredictable ℱ H :=
+    isStronglyPredictable_predictableJumpLeftLimit_comp
+      (fun i ↦ (h₁.sigma_c11 i).isC00HalfPlane) hJ_ad
+      (Measurable.stronglyMeasurable measurable_const)
+  have h1_bi : BrownianIntegrable ℱ P 1 :=
+    (brownianIntegrable_const_iff (P := P)).mpr ⟨stronglyMeasurable_const, memLp_const 1⟩
+  have hH_loc : LocallyBrownianIntegrable ℱ P H := by
+    have hbd : ∀ s p, ‖H s p‖ ≤ 3 := fun s p ↦ by
+      simp only [H, σ, σ₀, Real.norm_eq_abs]; cases predictableJumpLeftLimit J s p <;> norm_num
+    simpa only [Pi.one_apply, one_mul] using
+      (h1_bi.mul_of_bound hH_pred 3 hbd).locallyBrownianIntegrable
+  let X : ℝ≥0 → Ω → ℝ := fun t p ↦ hW.localItoIntegral H t p
+  have hX_pred : IsStronglyPredictable ℱ X := hW.isStronglyPredictable_localItoIntegral H
+  have hX_cont : ∀ᵐ p ∂P, Continuous (fun t ↦ X t p) :=
+    hW.ae_continuous_localItoIntegral (Eventually.of_forall hW_cont) hH_loc
+  have heq_indist : X ≡ᵐ[P] fun t p ↦
+      X 0 p + (∫ s in Ioc 0 t, μ (predictableJumpLeftLimit J s p) (s : ℝ) (X s p) ∂nnvolume) +
+        hW.localItoIntegral (fun s p' ↦ σ (predictableJumpLeftLimit J s p') (s : ℝ) (X s p'))
+          t p := by
+    filter_upwards [hW.localItoIntegral_zero_time_ae_eq (Eventually.of_forall hW_cont) hH_loc]
+      with p hp0 t
+    have hσ_def : (fun s p' ↦ σ (predictableJumpLeftLimit J s p') (s : ℝ) (X s p')) = H := rfl
+    have hμ0 : (fun s ↦ μ (predictableJumpLeftLimit J s p) (s : ℝ) (X s p)) = 0 := rfl
+    simp [X, hp0, hμ0, hσ_def]
+  have hX0_ae : ∀ᵐ p ∂P, X 0 p = 0 :=
+    hW.localItoIntegral_zero_time_ae_eq (Eventually.of_forall hW_cont) hH_loc
+  have hsol : IsRegimeSwitchingSDESol ℱ W P μ σ 0 X J :=
+    ⟨⟨hW, Eventually.of_forall hW_cont, hX_pred, hX_cont,
+      Measurable.stronglyMeasurable measurable_const,
+      .of_forall fun _ _ ↦ integrableOn_zero, hH_loc, heq_indist⟩, hX0_ae⟩
+  have hnot_ito : ¬ ProbabilityTheory.IsItoProcess ℱ W P X
+      (fun s ω ↦ μ (J s ω) (s : ℝ) (X s ω)) (fun s ω ↦ σ (J s ω) (s : ℝ) (X s ω)) := by
+    intro hito
+    have h1_pred : IsStronglyPredictable ℱ (fun _ _ ↦ (1 : ℝ)) :=
+      Measurable.stronglyMeasurable measurable_const
+    have hsp : IsStronglyPredictable ℱ (fun s p ↦ if J s p then (1 : ℝ) else 0) := by
+      have hsub : (fun s p ↦ if J s p then (1 : ℝ) else 0) =
+          fun s p ↦ σ (J s p) (s : ℝ) (X s p) - (1 : ℝ) := by
+        ext s p; cases J s p <;> simp [σ, σ₀]; norm_num
+      rw [hsub]
+      exact hito.locallyBrownianIntegrable_diff.isStronglyPredictable.sub h1_pred
+    exact hnot_pred hsp
+  exact ⟨Ω, mΩ, P, hP, ℱ, W, X, J, μ, σ, h₁, h₂, hW, hW_cont, hJ_ad, hJ_path, hnot_pred,
+    hnot_ito, hsol⟩
+
+/-- **Theorem 3.1 (Eq. (3.2), filtered pre-Brownian version)**: under `RegimeSDEAssump1 μ σ` and
+`RegimeSDEAssump2 σ`, if `X` is a continuous adapted
 regime-switching Brownian Itô process starting at `x₀` and `J` is an adapted process whose sample
 paths are `P`-a.s. càdlàg jump paths in a countable state space `E`, then
 `L t ω := lampertiH σ x₀ (J t ω) t (X t ω)` satisfies `P`-almost surely for all `t ≥ 0`:
@@ -303,10 +630,12 @@ theorem isFilteredPreBrownianReal_lampertiTransform_sde {Ω E : Type*}
     (hW : IsFilteredPreBrownianReal ℱ W P) (hc : ∀ᵐ ω ∂P, Continuous (fun t ↦ W t ω))
     (hX_ad : Adapted ℱ X) (hX_cont : ∀ᵐ ω ∂P, Continuous (fun t ↦ X t ω))
     (hX_init : ∀ᵐ ω ∂P, X 0 ω = x₀)
-    (hσ_loc : LocallyBrownianIntegrable ℱ P (fun s ω ↦ σ (J s ω) (s : ℝ) (X s ω)))
+    (hσ_loc : LocallyBrownianIntegrable ℱ P
+      (fun s ω ↦ σ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω)))
     (hX_eq : X ≡ᵐ[P] fun t ω ↦ X 0 ω +
-      hW.localItoIntegral (fun s ω' ↦ σ (J s ω') (s : ℝ) (X s ω')) t ω +
-      ∫ s in Iic t, μ (J s ω) (s : ℝ) (X s ω) ∂nnvolume)
+      hW.localItoIntegral
+        (fun s ω' ↦ σ (predictableJumpLeftLimit J s ω') (s : ℝ) (X s ω')) t ω +
+      ∫ s in Iic t, μ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω) ∂nnvolume)
     (hJ_ad : Adapted ℱ J)
     (hJ_path : ∀ᵐ ω ∂P, IsCadlagJumpPath (fun s ↦ J s ω)) :
     ∀ᵐ ω ∂P, ∀ t : ℝ≥0,
@@ -325,7 +654,8 @@ theorem isFilteredPreBrownianReal_lampertiTransform_sde {Ω E : Type*}
     (brownianIntegrable_const_iff (P := P)).mpr ⟨stronglyMeasurable_const, memLp_const 1⟩
   let H₁ : ℝ≥0 → Ω → ℝ := fun s ω ↦
     partial2 (lampertiHExtended σ x₀ (predictableJumpLeftLimit J s ω)) (s : ℝ)
-      (predictableLeftSample X s ω) * σ (J s ω) (s : ℝ) (X s ω)
+      (predictableLeftSample X s ω) *
+      σ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω)
   have hH₁_loc : LocallyBrownianIntegrable ℱ P H₁ :=
     locallyBrownianIntegrable_jumpLeftLimit_comp hJ_ad hJ_path fun i ↦
       isC12_locallyBrownianIntegrable_partial2_comp_mul (isC12_lampertiHExtended h₁ h₂ x₀ i)
@@ -349,9 +679,11 @@ theorem isFilteredPreBrownianReal_lampertiTransform_sde {Ω E : Type*}
       partial2_lampertiHExtended_of_nonneg σ x₀ (J s ω) (NNReal.coe_nonneg s),
       lamperti_diff_identity h₁ h₂ x₀ (J s ω) (NNReal.coe_nonneg s) (X s ω)]
   have hb_int : ∀ᵐ ω ∂P, ∀ T : ℝ≥0,
-      IntegrableOn (fun s ↦ μ (J s ω) (s : ℝ) (X s ω)) (Iic T) nnvolume := by
+      IntegrableOn (fun s ↦ μ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω))
+        (Iic T) nnvolume := by
     filter_upwards [hJ_path, hX_cont] with ω hJω hcX T
-    exact integrableOn_Iic_mu_jumpPath h₁ hJω hcX T
+    refine (integrableOn_Iic_mu_jumpPath h₁ hJω hcX T).congr_fun_ae ?_
+    exact (ae_predictableJumpLeftLimit_eq_nnvolume hJω T).mono fun s hs ↦ by dsimp only; rw [hs]
   have hIto := isFilteredPreBrownianReal_regimeSwitching_ito_formula hW hc
     (fun i ↦ isC12_lampertiHExtended h₁ h₂ x₀ i) hX_ad hX_cont hσ_loc hb_int hX_eq hJ_ad hJ_path
   filter_upwards [hIto, hX_init, hJ_path, hX_cont, hH₁_eq_1,
@@ -362,16 +694,19 @@ theorem isFilteredPreBrownianReal_lampertiTransform_sde {Ω E : Type*}
     lampertiHExtended_of_nonneg σ x₀ (J 0 ω) le_rfl x₀] at h_at_t
   have hdrift : ∫ s in Iic t,
       (partial1 (lampertiHExtended σ x₀ (J s ω)) (s : ℝ) (X s ω) +
-        partial2 (lampertiHExtended σ x₀ (J s ω)) (s : ℝ) (X s ω) * μ (J s ω) (s : ℝ) (X s ω) +
+        partial2 (lampertiHExtended σ x₀ (J s ω)) (s : ℝ) (X s ω) *
+          μ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω) +
         (1 / 2) * partial22 (lampertiHExtended σ x₀ (J s ω)) (s : ℝ) (X s ω) *
-          (σ (J s ω) (s : ℝ) (X s ω)) ^ 2) ∂nnvolume =
+          (σ (predictableJumpLeftLimit J s ω) (s : ℝ) (X s ω)) ^ 2) ∂nnvolume =
       ∫ s in Iic t, lampertiDrift μ σ x₀ (J s ω) (s : ℝ)
         (lampertiH σ x₀ (J s ω) (s : ℝ) (X s ω)) ∂nnvolume :=
-    setIntegral_congr_fun measurableSet_Iic fun s _ ↦ by
-      rw [partial1_lampertiHExtended_of_nonneg h₁ h₂ x₀ (J s ω) (NNReal.coe_nonneg s),
-        partial2_lampertiHExtended_of_nonneg σ x₀ (J s ω) (NNReal.coe_nonneg s),
-        partial22_lampertiHExtended_of_nonneg σ x₀ (J s ω) (NNReal.coe_nonneg s)]
-      exact lamperti_drift_identity h₁ h₂ x₀ (J s ω) (NNReal.coe_nonneg s) (X s ω)
+    setIntegral_congr_ae measurableSet_Iic
+      (((ae_restrict_iff' measurableSet_Iic).mp
+        (ae_predictableJumpLeftLimit_eq_nnvolume hJω t)).mono fun s hs hmem ↦ by
+          rw [hs hmem, partial1_lampertiHExtended_of_nonneg h₁ h₂ x₀ (J s ω) (NNReal.coe_nonneg s),
+            partial2_lampertiHExtended_of_nonneg σ x₀ (J s ω) (NNReal.coe_nonneg s),
+            partial22_lampertiHExtended_of_nonneg σ x₀ (J s ω) (NNReal.coe_nonneg s)]
+          exact lamperti_drift_identity h₁ h₂ x₀ (J s ω) (NNReal.coe_nonneg s) (X s ω))
   have hjump : ∑ s ∈ jumpTimesFinset (fun u ↦ J u ω) t,
       (lampertiHExtended σ x₀ (J s ω) (s : ℝ) (X s ω) -
         lampertiHExtended σ x₀ (jumpLeftLimit (fun u ↦ J u ω) s) (s : ℝ) (X s ω)) =
@@ -388,10 +723,10 @@ theorem isFilteredPreBrownianReal_lampertiTransform_sde {Ω E : Type*}
     have := hW1 t; linarith
   linarith [h_at_t, hdrift, hjump, hW1t]
 
-/-- **Theorem 3.1 (`\label{th:Lamperti1}`, `\label{eq:RSSDELamp1}`, `IsRegimeSwitchingSDESol`
-version)**: if `X` solves the regime-switching SDE (1.1) with drift `μ(J_s, s, X_s)` and diffusion
-`σ(J_s, s, X_s)` starting at `x₀`, and `J` is an adapted càdlàg jump process, then
-`L t ω := lampertiH σ x₀ (J t ω) t (X t ω)` satisfies `\eqref{eq:RSSDELamp1}` `P`-almost surely
+/-- **Theorem 3.1 (Eq. (3.2), `IsRegimeSwitchingSDESol` version)**: if `X` solves the
+regime-switching SDE (1.1) with drift `μ(J_{s-}, s, X_s)` and diffusion `σ(J_{s-}, s, X_s)`
+starting at `x₀`, and `J` is an adapted càdlàg jump process, then
+`L t ω := lampertiH σ x₀ (J t ω) t (X t ω)` satisfies Eq. (3.2) `P`-almost surely
 for all `t ≥ 0`. -/
 theorem lampertiTransform_sde {Ω E : Type*} {mΩ : MeasurableSpace Ω}
     {ℱ : Filtration ℝ≥0 mΩ} {W : ℝ≥0 → Ω → ℝ} {P : Measure Ω} {X : ℝ≥0 → Ω → ℝ}
@@ -421,11 +756,11 @@ theorem lampertiTransform_sde {Ω E : Type*} {mΩ : MeasurableSpace Ω}
 
 end LampertiSDETheorem
 
-/-! ### 3. Remark 3.1 (`\label{rem:Lamperti1}`): Injectivity and Inverse Recovery -/
+/-! ### 3. Remark 3.2: Injectivity and Inverse Recovery -/
 
 section Remark31
 
-/-- **Remark 3.1 (`\label{rem:Lamperti1}`, injectivity)**: for any regime path `J : ℝ≥0 → E`,
+/-- **Remark 3.2 (injectivity)**: for any regime path `J : ℝ≥0 → E`,
 if `h_{J_t}(t, X₁(t)) = h_{J_t}(t, X₂(t))` for all `t ≥ 0`, then `X₁ = X₂`. -/
 theorem lampertiTransform_injective {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ) (x₀ : ℝ)
@@ -438,7 +773,7 @@ theorem lampertiTransform_injective {E : Type*} {μ σ : E → ℝ → ℝ → �
   exact (strictMono_lampertiH hb (NNReal.coe_nonneg t)
     (continuous_sigma_snd h₁ (J t) (NNReal.coe_nonneg t)) x₀).injective (heq t)
 
-/-- **Remark 3.1 (`\label{rem:Lamperti1}`, recovery of `X` from `L`)**: if
+/-- **Remark 3.2 (recovery of `X` from `L`)**: if
 `L t = h_{J_t}(t, X_t)` for all `t ≥ 0`, then `X t = h^{-1}_{J_t}(t, L_t)` for all `t ≥ 0`. -/
 theorem recover_from_lampertiTransform {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ) (x₀ : ℝ)
@@ -462,7 +797,7 @@ theorem lampertiTransform_recover {E : Type*} {μ σ : E → ℝ → ℝ → ℝ
 
 end Remark31
 
-/-! ### 4. Section 4.1 Wong--Zakai Lamperti Equation (`\label{eq:approx}`, lines 638--645) -/
+/-! ### 4. Section 4.1 Wong--Zakai Lamperti Equation (Eq. (4.3), lines 638--645) -/
 
 section WongZakaiLampertiODE
 
@@ -752,7 +1087,7 @@ private lemma lampertiH_sub_wongZakai_bv_on_const_regime {E : Type*} {μ σ : E 
     ← lampertiHExtended_of_nonneg σ x₀ i a.coe_nonneg, ← hZib, ← hZia]
   linarith [hval, hchain, hdiff_one, hdrift_eq]
 
-/-- **Section 4.1 Wong--Zakai Lamperti equation (`\label{eq:approx}`) for continuous
+/-- **Section 4.1 Wong--Zakai Lamperti equation (Eq. (4.3)) for continuous
 bounded-variation drivers `F_lam`**: if `X_lam` is a continuous path solving the regime-switching
 Stratonovich--Stieltjes equation driven by `F_lam` on `[0, t]`, then
 `S^λ_u := lampertiH σ x₀ (J u) u (X_lam u)` satisfies
@@ -922,7 +1257,9 @@ theorem lampertiTransform_wongZakai_bv {E : Type*} {μ σ : E → ℝ → ℝ �
   dsimp only [g] at hsum_g
   linarith [htel, hsum_g, hsum_F, hjump]
 
-private lemma continuousOn_and_bv_of_hasDerivWithinAt_Ici {Z Z' : ℝ → ℝ} {a b : ℝ}
+/-- A function on `[a, b]` with continuous right/within derivative on `[0, ∞)` is continuous and of
+bounded variation on `[a, b]`. -/
+lemma continuousOn_and_bv_of_hasDerivWithinAt_Ici {Z Z' : ℝ → ℝ} {a b : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b)
     (hZ : ∀ r ∈ Icc a b, HasDerivWithinAt Z (Z' r) (Ici 0) r)
     (hZ' : ContinuousOn Z' (Icc a b)) :
@@ -976,7 +1313,105 @@ private lemma continuousOn_and_bv_of_hasDerivWithinAt_Ici {Z Z' : ℝ → ℝ} {
         ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left
           (by linarith [(hmem n).2, (hmem 0).1]) (le_max_right B 0))
 
-/-- **Section 4.1 Wong--Zakai Lamperti equation (`\label{eq:approx}`) for `C¹` drivers**:
+/-- For any càdlàg jump path `J`, regime-continuous integrand family `B`, and `C¹` driver `Fr`
+with continuous derivative `f'` on `[0, t]`, the piecewise Riemann--Stieltjes integral over
+`[0, u]` (`u ≤ t`) equals the Riemann integral `∫ r in 0..u, B (J r.toNNReal) r * f' r`. -/
+theorem riemannStieltjesBVIntegral_jumpPath_eq_integral_mul_of_hasDerivWithinAt
+    {E : Type*} {J : ℝ≥0 → E} (hJ : IsCadlagJumpPath J) (t : ℝ≥0)
+    (B : E → ℝ → ℝ) (hB_cont : ∀ j : E, ContinuousOn (B j) (Icc (0 : ℝ) (t : ℝ)))
+    {Fr f' : ℝ → ℝ}
+    (hF_deriv : ∀ r ∈ Icc (0 : ℝ) (t : ℝ), HasDerivWithinAt Fr (f' r) (Ici 0) r)
+    (hf_cont : ContinuousOn f' (Icc (0 : ℝ) (t : ℝ))) {u : ℝ≥0} (hut : u ≤ t) :
+    riemannStieltjesBVIntegral (fun r ↦ B (J r.toNNReal) r) Fr 0 (u : ℝ) =
+      ∫ r in (0 : ℝ)..(u : ℝ), B (J r.toNNReal) r * f' r := by
+  obtain ⟨hFr_cont, hFr_bv⟩ := continuousOn_and_bv_of_hasDerivWithinAt_Ici le_rfl t.coe_nonneg
+    hF_deriv hf_cont
+  have hBf_cont (j : E) : ContinuousOn (fun r ↦ B j r * f' r) (Icc (0 : ℝ) (t : ℝ)) :=
+    (hB_cont j).mul hf_cont
+  have hconst_eq : ∀ (j : E) {a b : ℝ≥0}, a ≤ b → b ≤ u → (∀ s ∈ Ico a b, J s = j) →
+      riemannStieltjesBVIntegral (fun r ↦ B (J r.toNNReal) r) Fr (a : ℝ) (b : ℝ) =
+      ∫ r in (a : ℝ)..(b : ℝ), B (J r.toNNReal) r * f' r := by
+    intro j a b hab hbu hJi
+    have hab_r : (a : ℝ) ≤ (b : ℝ) := NNReal.coe_le_coe.mpr hab
+    have hbt_r : (b : ℝ) ≤ (t : ℝ) := NNReal.coe_le_coe.mpr (hbu.trans hut)
+    have hsub := Icc_subset_Icc a.coe_nonneg hbt_r
+    have hV_eq (V : StieltjesFunction ℝ) (hV : Continuous V) :
+        (∫ r in Ioc (a : ℝ) (b : ℝ), B (J r.toNNReal) r ∂V.measure) =
+        ∫ r in Ioc (a : ℝ) (b : ℝ), B j r ∂V.measure := by
+      refine setIntegral_congr_ae measurableSet_Ioc ?_
+      have hae_ne : ∀ᵐ r ∂V.measure, r ∉ ({(b : ℝ)} : Set ℝ) := by
+        rw [ae_iff]; simpa [compl_compl] using stieltjes_measure_singleton_zero hV (b : ℝ)
+      refine hae_ne.mono fun r hne hr ↦ ?_
+      have hr0 : 0 ≤ r := a.coe_nonneg.trans hr.1.le
+      rw [hJi r.toNNReal ⟨by rw [← NNReal.coe_le_coe, Real.coe_toNNReal r hr0]; exact hr.1.le,
+        (Real.toNNReal_lt_iff_lt_coe hr0).mpr (lt_of_le_of_ne hr.2 hne)⟩]
+    have h1 : riemannStieltjesBVIntegral (fun r ↦ B (J r.toNNReal) r) Fr (a : ℝ) (b : ℝ) =
+        riemannStieltjesBVIntegral (B j) Fr (a : ℝ) (b : ℝ) := by
+      rw [riemannStieltjesBVIntegral_eq_setIntegral_sub t.coe_nonneg hab_r a.coe_nonneg
+            hbt_r hFr_cont hFr_bv,
+          riemannStieltjesBVIntegral_eq_setIntegral_sub t.coe_nonneg hab_r a.coe_nonneg
+            hbt_r hFr_cont hFr_bv]
+      congr 1
+      · exact hV_eq _ (continuous_jordanPosStieltjes t.coe_nonneg hFr_cont hFr_bv)
+      · exact hV_eq _ (continuous_jordanNegStieltjes t.coe_nonneg hFr_cont hFr_bv)
+    have h2 := riemannStieltjesBVIntegral_eq_integral_mul_of_hasDerivWithinAt
+      a.coe_nonneg hab_r ((hB_cont j).mono hsub)
+      (fun r hr ↦ hF_deriv r (hsub hr)) (hf_cont.mono hsub)
+    have h3 : (∫ r in (a : ℝ)..(b : ℝ), B j r * f' r) =
+        ∫ r in (a : ℝ)..(b : ℝ), B (J r.toNNReal) r * f' r := by
+      refine intervalIntegral.integral_congr_ae ?_
+      rw [uIoc_of_le hab_r]
+      filter_upwards [(ae_iff.mpr (by simp) : ∀ᵐ r ∂volume, r ∉ ({(b : ℝ)} : Set ℝ))]
+        with r hne hr
+      have hr0 : 0 ≤ r := a.coe_nonneg.trans hr.1.le
+      rw [hJi r.toNNReal ⟨by rw [← NNReal.coe_le_coe, Real.coe_toNNReal r hr0]; exact hr.1.le,
+        (Real.toNNReal_lt_iff_lt_coe hr0).mpr (lt_of_le_of_ne hr.2 hne)⟩]
+    rw [h1, h2, h3]
+  have hind : ∀ (m : ℕ) (hm : m < jumpCount J u + 1),
+      riemannStieltjesBVIntegral (fun r ↦ B (J r.toNNReal) r) Fr 0
+        (jumpEpoch J u ⟨m, hm⟩ : ℝ) =
+      ∫ r in (0 : ℝ)..(jumpEpoch J u ⟨m, hm⟩ : ℝ), B (J r.toNNReal) r * f' r := by
+    intro m; induction m with
+    | zero => intro hm; rw [show (⟨0, hm⟩ : Fin _) = 0 from rfl, jumpEpoch_zero]; simp
+    | succ m ih =>
+      intro hm; have hm' : m < jumpCount J u := Nat.lt_of_succ_lt_succ hm
+      let k : Fin (jumpCount J u) := ⟨m, hm'⟩
+      have hcast : (⟨m, Nat.lt_succ_of_lt hm'⟩ : Fin (jumpCount J u + 1)) = k.castSucc := rfl
+      have hsucc : (⟨m + 1, hm⟩ : Fin (jumpCount J u + 1)) = k.succ := rfl
+      rw [hsucc]
+      have hprev := ih (Nat.lt_succ_of_lt hm'); rw [hcast] at hprev
+      have hadj1 := riemannStieltjesBVIntegral_piecewise_jumpPath_add hJ t B hB_cont
+        hFr_cont hFr_bv zero_le ((strictMono_jumpEpoch hJ Fin.castSucc_lt_succ).le)
+        ((jumpEpoch_le hJ k.succ).trans hut)
+      have hadj2 := intervalIntegral.integral_add_adjacent_intervals
+        (intervalIntegrable_piecewise_jumpPath_wz hJ t _ hBf_cont zero_le
+          ((jumpEpoch_le hJ k.castSucc).trans hut))
+        (intervalIntegrable_piecewise_jumpPath_wz hJ t _ hBf_cont
+          ((strictMono_jumpEpoch hJ Fin.castSucc_lt_succ).le)
+          ((jumpEpoch_le hJ k.succ).trans hut))
+      have hstep := hconst_eq (J (jumpEpoch J u k.castSucc))
+        (strictMono_jumpEpoch hJ Fin.castSucc_lt_succ).le (jumpEpoch_le hJ k.succ)
+        (fun s hs ↦ hJ.eq_on_Ico_jumpEpoch k hs)
+      rw [NNReal.coe_zero] at hadj1 hadj2
+      linarith [hprev, hadj1, hadj2, hstep]
+  have h0 := hind (jumpCount J u) (Fin.last (jumpCount J u)).2
+  have hlast_eq : (⟨jumpCount J u, (Fin.last (jumpCount J u)).2⟩ :
+      Fin (jumpCount J u + 1)) = Fin.last (jumpCount J u) := rfl
+  rw [hlast_eq] at h0
+  have hadj1 := riemannStieltjesBVIntegral_piecewise_jumpPath_add hJ t B hB_cont
+    hFr_cont hFr_bv zero_le (jumpEpoch_le hJ (Fin.last (jumpCount J u))) hut
+  have hadj2 := intervalIntegral.integral_add_adjacent_intervals
+    (intervalIntegrable_piecewise_jumpPath_wz hJ t _ hBf_cont zero_le
+      ((jumpEpoch_le hJ (Fin.last (jumpCount J u))).trans hut))
+    (intervalIntegrable_piecewise_jumpPath_wz hJ t _ hBf_cont
+      (jumpEpoch_le hJ (Fin.last (jumpCount J u))) hut)
+  have hlast := hconst_eq (J (jumpEpoch J u (Fin.last (jumpCount J u))))
+    (jumpEpoch_le hJ (Fin.last (jumpCount J u))) le_rfl
+    (fun s hs ↦ hJ.eq_on_Icc_last_jumpEpoch ⟨hs.1, hs.2.le⟩)
+  rw [NNReal.coe_zero] at hadj1 hadj2
+  linarith [h0, hadj1, hadj2, hlast]
+
+/-- **Section 4.1 Wong--Zakai Lamperti equation (Eq. (4.3)) for `C¹` drivers**:
 if `F_lam` has continuous derivative on `[0, t]` and `X_lam` is a continuous solution of the
 Wong--Zakai ODE on `[0, t]`, then `S^λ_u := lampertiH σ x₀ (J u) u (X_lam u)` satisfies
 `S^λ_t = h_{J_0}(0, x₀) + ∫_0^t μ^*_{J_s}(s, S^λ_s) ds + (F^λ_t - F^λ_0) + ∑_{s ≤ t} Δ S^λ_s`. -/
@@ -1025,90 +1460,9 @@ theorem lampertiTransform_wongZakai_ode {E : Type*} {μ σ : E → ℝ → ℝ �
     (hB_cont j).mul hf_cont
   have hbv_eq : ∀ u ≤ t,
       riemannStieltjesBVIntegral (fun r ↦ B_fn (J r.toNNReal) r) Fr 0 (u : ℝ) =
-      ∫ r in (0 : ℝ)..(u : ℝ), B_fn (J r.toNNReal) r * f' r := by
-    intro u hut
-    have hconst_eq : ∀ (j : E) {a b : ℝ≥0}, a ≤ b → b ≤ u → (∀ s ∈ Ico a b, J s = j) →
-        riemannStieltjesBVIntegral (fun r ↦ B_fn (J r.toNNReal) r) Fr (a : ℝ) (b : ℝ) =
-        ∫ r in (a : ℝ)..(b : ℝ), B_fn (J r.toNNReal) r * f' r := by
-      intro j a b hab hbu hJi
-      have hab_r : (a : ℝ) ≤ (b : ℝ) := NNReal.coe_le_coe.mpr hab
-      have hbt_r : (b : ℝ) ≤ (t : ℝ) := NNReal.coe_le_coe.mpr (hbu.trans hut)
-      have hsub := Icc_subset_Icc a.coe_nonneg hbt_r
-      have hV_eq (V : StieltjesFunction ℝ) (hV : Continuous V) :
-          (∫ r in Ioc (a : ℝ) (b : ℝ), B_fn (J r.toNNReal) r ∂V.measure) =
-          ∫ r in Ioc (a : ℝ) (b : ℝ), B_fn j r ∂V.measure := by
-        refine setIntegral_congr_ae measurableSet_Ioc ?_
-        have hae_ne : ∀ᵐ r ∂V.measure, r ∉ ({(b : ℝ)} : Set ℝ) := by
-          rw [ae_iff]; simpa [compl_compl] using stieltjes_measure_singleton_zero hV (b : ℝ)
-        refine hae_ne.mono fun r hne hr ↦ ?_
-        have hr0 : 0 ≤ r := a.coe_nonneg.trans hr.1.le
-        rw [hJi r.toNNReal ⟨by rw [← NNReal.coe_le_coe, Real.coe_toNNReal r hr0]; exact hr.1.le,
-          (Real.toNNReal_lt_iff_lt_coe hr0).mpr (lt_of_le_of_ne hr.2 hne)⟩]
-      have h1 : riemannStieltjesBVIntegral (fun r ↦ B_fn (J r.toNNReal) r) Fr (a : ℝ) (b : ℝ) =
-          riemannStieltjesBVIntegral (B_fn j) Fr (a : ℝ) (b : ℝ) := by
-        rw [riemannStieltjesBVIntegral_eq_setIntegral_sub t.coe_nonneg hab_r a.coe_nonneg
-              hbt_r hFr_cont hFr_bv,
-            riemannStieltjesBVIntegral_eq_setIntegral_sub t.coe_nonneg hab_r a.coe_nonneg
-              hbt_r hFr_cont hFr_bv]
-        congr 1
-        · exact hV_eq _ (continuous_jordanPosStieltjes t.coe_nonneg hFr_cont hFr_bv)
-        · exact hV_eq _ (continuous_jordanNegStieltjes t.coe_nonneg hFr_cont hFr_bv)
-      have h2 := riemannStieltjesBVIntegral_eq_integral_mul_of_hasDerivWithinAt
-        a.coe_nonneg hab_r ((hB_cont j).mono hsub)
-        (fun r hr ↦ hF_deriv r (hsub hr)) (hf_cont.mono hsub)
-      have h3 : (∫ r in (a : ℝ)..(b : ℝ), B_fn j r * f' r) =
-          ∫ r in (a : ℝ)..(b : ℝ), B_fn (J r.toNNReal) r * f' r := by
-        refine intervalIntegral.integral_congr_ae ?_
-        rw [uIoc_of_le hab_r]
-        filter_upwards [(ae_iff.mpr (by simp) : ∀ᵐ r ∂volume, r ∉ ({(b : ℝ)} : Set ℝ))]
-          with r hne hr
-        have hr0 : 0 ≤ r := a.coe_nonneg.trans hr.1.le
-        rw [hJi r.toNNReal ⟨by rw [← NNReal.coe_le_coe, Real.coe_toNNReal r hr0]; exact hr.1.le,
-          (Real.toNNReal_lt_iff_lt_coe hr0).mpr (lt_of_le_of_ne hr.2 hne)⟩]
-      rw [h1, h2, h3]
-    have hind : ∀ (m : ℕ) (hm : m < jumpCount J u + 1),
-        riemannStieltjesBVIntegral (fun r ↦ B_fn (J r.toNNReal) r) Fr 0
-          (jumpEpoch J u ⟨m, hm⟩ : ℝ) =
-        ∫ r in (0 : ℝ)..(jumpEpoch J u ⟨m, hm⟩ : ℝ), B_fn (J r.toNNReal) r * f' r := by
-      intro m; induction m with
-      | zero => intro hm; rw [show (⟨0, hm⟩ : Fin _) = 0 from rfl, jumpEpoch_zero]; simp
-      | succ m ih =>
-        intro hm; have hm' : m < jumpCount J u := Nat.lt_of_succ_lt_succ hm
-        let k : Fin (jumpCount J u) := ⟨m, hm'⟩
-        have hcast : (⟨m, Nat.lt_succ_of_lt hm'⟩ : Fin (jumpCount J u + 1)) = k.castSucc := rfl
-        have hsucc : (⟨m + 1, hm⟩ : Fin (jumpCount J u + 1)) = k.succ := rfl
-        rw [hsucc]
-        have hprev := ih (Nat.lt_succ_of_lt hm'); rw [hcast] at hprev
-        have hadj1 := riemannStieltjesBVIntegral_piecewise_jumpPath_add hJ t B_fn hB_cont
-          hFr_cont hFr_bv zero_le ((strictMono_jumpEpoch hJ Fin.castSucc_lt_succ).le)
-          ((jumpEpoch_le hJ k.succ).trans hut)
-        have hadj2 := intervalIntegral.integral_add_adjacent_intervals
-          (intervalIntegrable_piecewise_jumpPath_wz hJ t _ hBf_cont zero_le
-            ((jumpEpoch_le hJ k.castSucc).trans hut))
-          (intervalIntegrable_piecewise_jumpPath_wz hJ t _ hBf_cont
-            ((strictMono_jumpEpoch hJ Fin.castSucc_lt_succ).le)
-            ((jumpEpoch_le hJ k.succ).trans hut))
-        have hstep := hconst_eq (J (jumpEpoch J u k.castSucc))
-          (strictMono_jumpEpoch hJ Fin.castSucc_lt_succ).le (jumpEpoch_le hJ k.succ)
-          (fun s hs ↦ hJ.eq_on_Ico_jumpEpoch k hs)
-        rw [NNReal.coe_zero] at hadj1 hadj2
-        dsimp only [Fr] at *
-        linarith [hprev, hadj1, hadj2, hstep]
-    have h0 := hind (jumpCount J u) (Fin.last (jumpCount J u)).2
-    have hlast_eq : (⟨jumpCount J u, (Fin.last (jumpCount J u)).2⟩ :
-        Fin (jumpCount J u + 1)) = Fin.last (jumpCount J u) := rfl
-    rw [hlast_eq] at h0
-    have hadj1 := riemannStieltjesBVIntegral_piecewise_jumpPath_add hJ t B_fn hB_cont
-      hFr_cont hFr_bv zero_le (jumpEpoch_le hJ (Fin.last (jumpCount J u))) hut
-    have hadj2 := intervalIntegral.integral_add_adjacent_intervals
-      (intervalIntegrable_piecewise_jumpPath_wz hJ t _ hBf_cont zero_le
-        ((jumpEpoch_le hJ (Fin.last (jumpCount J u))).trans hut))
-      (intervalIntegrable_piecewise_jumpPath_wz hJ t _ hBf_cont
-        (jumpEpoch_le hJ (Fin.last (jumpCount J u))) hut)
-    have hlast := hconst_eq (J (jumpEpoch J u (Fin.last (jumpCount J u))))
-      (jumpEpoch_le hJ (Fin.last (jumpCount J u))) le_rfl
-      (fun s hs ↦ hJ.eq_on_Icc_last_jumpEpoch ⟨hs.1, hs.2.le⟩)
-    rw [NNReal.coe_zero] at hadj1 hadj2; dsimp only [Fr] at *; linarith [h0, hadj1, hadj2, hlast]
+      ∫ r in (0 : ℝ)..(u : ℝ), B_fn (J r.toNNReal) r * f' r :=
+    fun u hut ↦ riemannStieltjesBVIntegral_jumpPath_eq_integral_mul_of_hasDerivWithinAt
+      hJ t B_fn hB_cont hF_deriv hf_cont hut
   refine lampertiTransform_wongZakai_bv h₁ h₂ x₀ hJ hX_cont t hFr_cont hFr_bv fun u hut ↦ ?_
   rw [hX_ode u hut, hbv_eq u hut]
   have hAi := intervalIntegrable_piecewise_jumpPath_wz hJ t A_fn hA_cont zero_le hut

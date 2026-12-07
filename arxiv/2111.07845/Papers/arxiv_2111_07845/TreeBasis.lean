@@ -33,7 +33,7 @@ terminal vertices.
 
 ## Source correspondence
 
-* Lemma `` (`main.tex` lines 285–287 of `arXiv:2111.07845v1`):
+* Lemma `` (`main.tex` lines 285–287 of `arXiv:2111.07845v2`):
   `isTree_metricDim_eq_lowerBoundL` (`dim(T) = L(T)` on nontrivial finite trees),
   `isTree_isMetricGenerator_of_terminal_subset` (resolving property of sets missing at most one
   terminal vertex per major vertex on non-path trees), and

@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Donniell E. Fishkind, Felix Parker,
    Hamilton Sawczuk, Lingyao Meng, Eric Bridgeford, Avanti Athreya, Carey E. Priebe, Vince
    Lyzinski, "The Phantom Alignment Strength Conjecture: Practical use of graph matching
-   alignment strength to indicate a meaningful graph match", arXiv:2103.00624v1,
+   alignment strength to indicate a meaningful graph match", arXiv:2103.00624v2,
    https://arxiv.org/abs/2103.00624, DOI: https://doi.org/10.1007/s41109-021-00398-z. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -23,7 +23,7 @@ This module formalizes the deterministic seeded graph matching framework, edge d
 graph densities, and full and restricted alignment strength statistics from Section 2 of Donniell
 E. Fishkind, Felix Parker, Hamilton Sawczuk, Lingyao Meng, Eric Bridgeford, Avanti Athreya, Carey
 Priebe, and Vince Lyzinski, *"The Phantom Alignment Strength Conjecture: Practical use of graph
-matching alignment strength to indicate a meaningful graph match"* (`arXiv:2103.00624v1`):
+matching alignment strength to indicate a meaningful graph match"* (`arXiv:2103.00624v2`):
 
 1. **Seeded bijections and match ratio**: the seed-agreement predicate
    `Papers.«arxiv-2103.00624».IsSeededBijection`, the finset
@@ -77,7 +77,7 @@ matching alignment strength to indicate a meaningful graph match"* (`arXiv:2103.
 
 ## Source correspondence
 
-`manuscript.tex` (`arXiv:2103.00624v1`, `\label{sec:overview}`):
+`manuscript.tex` (`arXiv:2103.00624v2`, `\label{sec:overview}`):
 - `\label{sec:overview}` (seed-preserving bijections `Π^S` and match ratio):
   `Papers.«arxiv-2103.00624».IsSeededBijection`, `Papers.«arxiv-2103.00624».seededBijections`,
   `Papers.«arxiv-2103.00624».seededBijectionsEquiv`,

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yadollah AryaNejad, Nishteman Zandi, "2D
-   viscoelastic equation from the perspective of Lie groups", arXiv:2110.06849 (v1),
+   viscoelastic equation from the perspective of Lie groups", arXiv:2110.06849 (v2),
    https://arxiv.org/abs/2110.06849. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 # Similarity Variables, Invariant Functions, and Reduced PDEs for the 2D Viscoelastic Equation
 
 Formalization of Section 4 and Tables 3–4 of Yadollah AryaNejad and Nishteman Zandi,
-*2D viscoelastic equation from the perspective of Lie groups* (`arXiv:2110.06849v1`,
+*2D viscoelastic equation from the perspective of Lie groups* (`arXiv:2110.06849v2`,
 `ViscoelasticEQ.tex`, lines 360–440, CC0 1.0):
 
 1. **Table 3 similarity projections, sections, and invariant function characterizations**:
@@ -68,7 +68,7 @@ Formalization of Section 4 and Tables 3–4 of Yadollah AryaNejad and Nishteman 
 
 ## Source correspondence
 
-`ViscoelasticEQ.tex` (`arXiv:2110.06849v1`), Section 4, Tables 3–4 (lines 360–440):
+`ViscoelasticEQ.tex` (`arXiv:2110.06849v2`), Section 4, Tables 3–4 (lines 360–440):
 - Table 3: `simMap1`–`simMap5`, `secMap1`–`secMap5`, `genH1`–`genH5`,
   `isInvariantH1_iff`–`isInvariantH5_iff`, and `contDiff_invariantH1`–`contDiff_invariantH5`.
 - Table 4 and Eq. `\eqref{redu}` (exact reductions):
@@ -82,7 +82,7 @@ Formalization of Section 4 and Tables 3–4 of Yadollah AryaNejad and Nishteman 
 
 ## Formalization Notes
 
-In `arXiv:2110.06849v1` (Section 4 and Tables 3–4):
+In `arXiv:2110.06849v2` (Section 4 and Tables 3–4):
 1. Table 4 Rows 1–2 add spurious terms `-a h_{ηηη} - b h_{ηη}` absent from the true reduced PDE
    `h_{ηη} - a h_{ξξη} - b h_{ξξ} - g = 0`; refutations hold whenever `a ≠ 0 ∨ b ≠ 0`.
 2. Table 4 Row 3 (`H₃ = ∂_t`) duplicates Rows 1–2 instead of `-b (h_{ξξ} + h_{ηη}) - g = 0`;

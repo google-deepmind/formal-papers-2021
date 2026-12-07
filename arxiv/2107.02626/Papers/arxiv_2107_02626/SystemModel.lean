@@ -67,7 +67,7 @@ matrix and vector spaces (`Matrix m n ℂ`, `m → ℂ`, `k → ℝ`), Mathlib's
   `tildeRIRS`, `effectiveCovariance`, `remark1_effectiveCovariance_of_mCF_eq_zero`,
   `remark1_effectiveCovariance_of_uncorrelated_irs`, `remark1_phase_invariance`,
   `remark1_phase_dependence_of_offDiag_ne_zero`, `remark1_effectiveCovariance_phase_dependence`.
-- Section II-2, `\label{eta_rU}`: `txDistortionVar`, `rxDistortionCov`,
+- Section II-2, Eqs. (5)–(6): `txDistortionVar`, `rxDistortionCov`,
   `txDistortionMatrix`, `rxDistortionMatrix`.
 - Section III-A and Section IV: `weightedSINR`, `minWeightedSINR`,
   `sinr_constraint_iff_le_minWeightedSINR`, `equalized_weightedSINR_characterization`,
@@ -435,7 +435,6 @@ theorem isUnitModulusPhase_def {n : Type*} (ϕ : n → ℂ) :
   rfl
 
 /-- Equivalential characterization of `IsUnitModulusPhase`. -/
-@[simp, grind =]
 theorem isUnitModulusPhase_iff {n : Type*} (ϕ : n → ℂ) :
     IsUnitModulusPhase ϕ ↔ ∀ i : n, ‖ϕ i‖ = 1 := by
   rfl

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrew Lauziere, Ryan Christensen, Hari
    Shroff, Radu Balan, "An Exact Hypergraph Matching Algorithm for Nuclear Identification in
-   Embryonic Caenorhabditis elegans", arXiv:2104.10003 (v1), https://arxiv.org/abs/2104.10003,
+   Embryonic Caenorhabditis elegans", arXiv:2104.10003 (v3), https://arxiv.org/abs/2104.10003,
    DOI: https://doi.org/10.1371/journal.pone.0277343. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -25,7 +25,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Model Fitting and 3D Posture Modeling (`arXiv:2104.10003v1`)
+# Model Fitting and 3D Posture Modeling (`arXiv:2104.10003v3`)
 
 Formalizes Supporting Information *Model Fitting* (Eqs. (22)–(24)) and *Posture Modeling*
 (*Sides*, *Pairs*, *Posture*, Eqs. (25)–(53)) under standard Lean axioms:
@@ -46,7 +46,7 @@ Formalizes Supporting Information *Model Fitting* (Eqs. (22)–(24)) and *Postur
 
 ## Source correspondence
 
-`plos_latex_template.tex` (`arXiv:2104.10003v1`): lines 958–1103
+`plos_latex_template.tex` (`arXiv:2104.10003v3`): lines 958–1103
 (Supporting Information *Model Fitting* and *Posture Modeling*, Eqs. (22)–(53)).
 See `Papers/arxiv_2104_10003/README.md` for formalization notes on Eq. (52) and Eq. (53).
 -/

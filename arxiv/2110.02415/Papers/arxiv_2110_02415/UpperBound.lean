@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Miroslav Marinov, "Exponentially sized
-   pointsets with angles less than 61 degrees", arXiv:2110.02415 (v1),
+   pointsets with angles less than 61 degrees", arXiv:2110.02415 (v2),
    https://arxiv.org/abs/2110.02415. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import Mathlib.Geometry.Euclidean.Triangle
 
 This module formalizes Section 4 and the exponential upper bound for $\alpha = \pi / 3 + c$ from
 Section 1 of Miroslav Marinov, *Exponentially sized pointsets with angles less than 61 degrees*
-(`arXiv:2110.02415v1`), proved under standard Lean axioms.
+(`arXiv:2110.02415v2`), proved under standard Lean axioms.
 
 ## Main declarations
 

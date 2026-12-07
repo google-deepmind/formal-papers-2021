@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Amie Albrecht, Phil Howlett, Peter Pudney
    (compiled TeX header order: Phil Howlett, Peter Pudney, Amie Albrecht), "Optimal driving
    strategies for a fleet of trains on level track with prescribed intermediate signal times and
-   safe separation", arXiv:2104.00135v2, https://arxiv.org/abs/2104.00135.
+   safe separation", arXiv:2104.00135v4, https://arxiv.org/abs/2104.00135.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ This module formalizes unified section-transition integrands (unifying maximum a
 coasting phases across interior signals), the general $n$-section realistic speedhold lengths
 $\xi_j$, section traversal times $\tau_j$, total tractive energy cost $J$, and the differentiated
 time-constraint speed-sensitivity identities for initial, interior, and terminal track sections
-from `arXiv:2104.00135v2` under standard Lean axioms.
+from `arXiv:2104.00135v4` under standard Lean axioms.
 
 ## Main declarations
 
@@ -47,14 +47,14 @@ from `arXiv:2104.00135v2` under standard Lean axioms.
 
 ## Source correspondence
 
-* `arXiv:2104.00135v2` (`tsft_arxiv_20220211.tex`), §7 (``):
+* `arXiv:2104.00135v4` (`tsft_arxiv_20220616.tex`), §7 (lines 482–526):
   * Unified transition integrands: `transitionAccel`, `transitionTimeIntegrand`,
     `transitionDistIntegrand`, `transitionCostIntegrand`.
-  * Equations `(\ref{time1})`–`(\ref{delxn})` and `(\ref{jtc})`: `multiSectionHold`,
+  * Eqs. (24)–(29) and (33): `multiSectionHold`,
     `multiSectionTime`, `multiSectionCost`, `multiSectionHold_zero`,
     `multiSectionHold_interior`, `multiSectionHold_last`, `multiSectionTime_zero`,
     `multiSectionTime_interior`, `multiSectionTime_last`, `multiSectionCost_eq`.
-  * Equations `(\ref{dv1dgk})`–`(\ref{dvndgk})`: `multiSectionSpeed_deriv_rel_zero`,
+  * Eqs. (30)–(32): `multiSectionSpeed_deriv_rel_zero`,
     `multiSectionSpeed_deriv_rel_interior`, `multiSectionSpeed_deriv_rel_last`.
 
 ## Formalization Notes
@@ -62,7 +62,7 @@ from `arXiv:2104.00135v2` under standard Lean axioms.
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2104_00135
 
@@ -73,10 +73,10 @@ open MeasureTheory Set
 section TransitionIntegrands
 
 private lemma coastTimeIntegrand_eq (R : TrainResistance) (v : ℝ) :
-    coastTimeIntegrand R v = 1 / R.resistance v := rfl
+    coastTimeIntegrand R v = 1 / R.resistance v := by rfl
 
 private lemma coastDistIntegrand_eq (R : TrainResistance) (v : ℝ) :
-    coastDistIntegrand R v = v / R.resistance v := rfl
+    coastDistIntegrand R v = v / R.resistance v := by rfl
 
 /-- Unified transition acceleration $A_j(v)$ at speed $v$: equals maximum tractive acceleration
 $H(v)$ when `accelMode = true` and coasting zero acceleration when `accelMode = false`. -/
@@ -85,13 +85,13 @@ def transitionAccel (M : TrainPerformance) (accelMode : Bool) (v : ℝ) : ℝ :=
 
 /-- Definitional expansion of `transitionAccel`. -/
 theorem transitionAccel_def (M : TrainPerformance) (accelMode : Bool) (v : ℝ) :
-    transitionAccel M accelMode v = if accelMode then M.tractionBound v else 0 := rfl
+    transitionAccel M accelMode v = if accelMode then M.tractionBound v else 0 := by rfl
 
 @[simp, grind =] theorem transitionAccel_true (M : TrainPerformance) (v : ℝ) :
-    transitionAccel M true v = M.tractionBound v := rfl
+    transitionAccel M true v = M.tractionBound v := by rfl
 
 @[simp, grind =] theorem transitionAccel_false (M : TrainPerformance) (v : ℝ) :
-    transitionAccel M false v = 0 := rfl
+    transitionAccel M false v = 0 := by rfl
 
 /-- Unified transition time differential integrand $dt / dv = 1 / (A(v) - r(v))$. -/
 noncomputable def transitionTimeIntegrand (M : TrainPerformance) (accelMode : Bool) (v : ℝ) : ℝ :=
@@ -108,20 +108,20 @@ noncomputable def transitionCostIntegrand (M : TrainPerformance) (accelMode : Bo
 /-- Definitional expansion of `transitionTimeIntegrand`. -/
 theorem transitionTimeIntegrand_def (M : TrainPerformance) (accelMode : Bool) (v : ℝ) :
     transitionTimeIntegrand M accelMode v =
-      1 / (transitionAccel M accelMode v - M.resistance v) := rfl
+      1 / (transitionAccel M accelMode v - M.resistance v) := by rfl
 
 /-- Definitional expansion of `transitionDistIntegrand`. -/
 theorem transitionDistIntegrand_def (M : TrainPerformance) (accelMode : Bool) (v : ℝ) :
     transitionDistIntegrand M accelMode v =
-      v / (transitionAccel M accelMode v - M.resistance v) := rfl
+      v / (transitionAccel M accelMode v - M.resistance v) := by rfl
 
 /-- Definitional expansion of `transitionCostIntegrand`. -/
 theorem transitionCostIntegrand_def (M : TrainPerformance) (accelMode : Bool) (v : ℝ) :
     transitionCostIntegrand M accelMode v =
-      v * transitionAccel M accelMode v / (transitionAccel M accelMode v - M.resistance v) := rfl
+      v * transitionAccel M accelMode v / (transitionAccel M accelMode v - M.resistance v) := by rfl
 
 @[simp, grind =] theorem transitionTimeIntegrand_true (M : TrainPerformance) (v : ℝ) :
-    transitionTimeIntegrand M true v = accelTimeIntegrand M v := rfl
+    transitionTimeIntegrand M true v = accelTimeIntegrand M v := by rfl
 
 @[simp, grind =] theorem transitionTimeIntegrand_false (M : TrainPerformance) (v : ℝ) :
     transitionTimeIntegrand M false v = -coastTimeIntegrand M.toTrainResistance v := by
@@ -129,7 +129,7 @@ theorem transitionCostIntegrand_def (M : TrainPerformance) (accelMode : Bool) (v
     div_neg]
 
 @[simp, grind =] theorem transitionDistIntegrand_true (M : TrainPerformance) (v : ℝ) :
-    transitionDistIntegrand M true v = accelDistIntegrand M v := rfl
+    transitionDistIntegrand M true v = accelDistIntegrand M v := by rfl
 
 @[simp, grind =] theorem transitionDistIntegrand_false (M : TrainPerformance) (v : ℝ) :
     transitionDistIntegrand M false v = -coastDistIntegrand M.toTrainResistance v := by
@@ -137,7 +137,7 @@ theorem transitionCostIntegrand_def (M : TrainPerformance) (accelMode : Bool) (v
     div_neg]
 
 @[simp, grind =] theorem transitionCostIntegrand_true (M : TrainPerformance) (v : ℝ) :
-    transitionCostIntegrand M true v = accelCostIntegrand M v := rfl
+    transitionCostIntegrand M true v = accelCostIntegrand M v := by rfl
 
 @[simp, grind =] theorem transitionCostIntegrand_false (M : TrainPerformance) (v : ℝ) :
     transitionCostIntegrand M false v = 0 := by
@@ -146,7 +146,7 @@ theorem transitionCostIntegrand_def (M : TrainPerformance) (accelMode : Bool) (v
 /-- Kinematic relation `transitionDistIntegrand M accelMode v = v * transitionTimeIntegrand ...`. -/
 theorem transitionDistIntegrand_eq_mul (M : TrainPerformance) (accelMode : Bool) (v : ℝ) :
     transitionDistIntegrand M accelMode v = v * transitionTimeIntegrand M accelMode v := by
-  rw [transitionDistIntegrand_def, transitionTimeIntegrand_def, mul_one_div]
+  rw [transitionDistIntegrand_def M, transitionTimeIntegrand_def M, mul_one_div]
 
 /-- Non-vanishing denominator $A(v) - r(v) \ne 0$ for every speed $v \in (0, V_{\sup})$ under both
 maximum acceleration and coasting. -/
@@ -231,16 +231,16 @@ end TransitionIntegrands
 section MultiSectionStrategy
 
 private lemma accelTimeIntegrand_eq (M : TrainPerformance) (v : ℝ) :
-    accelTimeIntegrand M v = 1 / (M.tractionBound v - M.resistance v) := rfl
+    accelTimeIntegrand M v = 1 / (M.tractionBound v - M.resistance v) := by rfl
 
 private lemma accelDistIntegrand_eq (M : TrainPerformance) (v : ℝ) :
-    accelDistIntegrand M v = v / (M.tractionBound v - M.resistance v) := rfl
+    accelDistIntegrand M v = v / (M.tractionBound v - M.resistance v) := by rfl
 
 private lemma brakeTimeIntegrand_eq (M : TrainPerformance) (v : ℝ) :
-    brakeTimeIntegrand M v = 1 / (M.brakingBound v + M.resistance v) := rfl
+    brakeTimeIntegrand M v = 1 / (M.brakingBound v + M.resistance v) := by rfl
 
 private lemma brakeDistIntegrand_eq (M : TrainPerformance) (v : ℝ) :
-    brakeDistIntegrand M v = v / (M.brakingBound v + M.resistance v) := rfl
+    brakeDistIntegrand M v = v / (M.brakingBound v + M.resistance v) := by rfl
 
 private lemma hasDerivAt_integral_endpoints' {f a b : ℝ → ℝ} {a' b' s₀ : ℝ}
     {sa sb : Set ℝ} (hsa : IsOpen sa) (ha_mem : a s₀ ∈ sa)
@@ -319,7 +319,7 @@ theorem multiSectionHold_def {n : ℕ} (P : TrackPartition n) (M : TrainPerforma
           P.sectionLength j -
             (∫ v in U kPrev..V j, transitionDistIntegrand M (modes kPrev) v) -
             (∫ v in V j..U kCurr, transitionDistIntegrand M (modes kCurr) v)
-      else 0 := rfl
+      else 0 := by rfl
 
 /-- Unfolding formula for `multiSectionHold` on the initial section `j = 0` (`2 ≤ n`). -/
 theorem multiSectionHold_zero {n : ℕ} (hn : 2 ≤ n) (P : TrackPartition n) (M : TrainPerformance)
@@ -329,7 +329,7 @@ theorem multiSectionHold_zero {n : ℕ} (hn : 2 ≤ n) (P : TrackPartition n) (M
         (∫ v in (0 : ℝ)..V ⟨0, by omega⟩, accelDistIntegrand M v) -
         (∫ v in V ⟨0, by omega⟩..U ⟨0, by omega⟩,
           transitionDistIntegrand M (modes ⟨0, by omega⟩) v) := by
-  simp [multiSectionHold, hn]
+  rw [multiSectionHold_def P M]; simp [hn]
 
 /-- Unfolding formula for `multiSectionHold` on an interior section `0 < j.val` and
 `j.val < n - 1`. -/
@@ -343,7 +343,7 @@ theorem multiSectionHold_interior {n : ℕ} (P : TrackPartition n) (M : TrainPer
         (∫ v in V j..U ⟨j.val, by omega⟩,
           transitionDistIntegrand M (modes ⟨j.val, by omega⟩) v) := by
   have h2 : 2 ≤ n := by omega
-  simp [multiSectionHold, h2, hj0.ne', hjlast.ne]
+  rw [multiSectionHold_def P M]; simp [h2, hj0.ne', hjlast.ne]
 
 /-- Unfolding formula for `multiSectionHold` on the final section `j = ⟨n - 1, _⟩` (`2 ≤ n`). -/
 theorem multiSectionHold_last {n : ℕ} (hn : 2 ≤ n) (P : TrackPartition n) (M : TrainPerformance)
@@ -355,7 +355,7 @@ theorem multiSectionHold_last {n : ℕ} (hn : 2 ≤ n) (P : TrackPartition n) (M
         (∫ v in uLast..V ⟨n - 1, by omega⟩, coastDistIntegrand M.toTrainResistance v) -
         (∫ v in (0 : ℝ)..uLast, brakeDistIntegrand M v) := by
   have hne : n - 1 ≠ 0 := by omega
-  simp [multiSectionHold, hn, hne]
+  rw [multiSectionHold_def P M]; simp [hn, hne]
 
 /-- Section traversal time $\tau_j$ on section $j : \mathrm{Fin}\,n$ (`2 ≤ n`, returning `0`
 when `n < 2`) for driving speeds `V`, interior switching speeds `U`, and final braking speed
@@ -406,7 +406,7 @@ theorem multiSectionTime_def {n : ℕ} (P : TrackPartition n) (M : TrainPerforma
           (∫ v in U kPrev..V j, transitionTimeIntegrand M (modes kPrev) v) +
             (∫ v in V j..U kCurr, transitionTimeIntegrand M (modes kCurr) v) +
             ξ / V j
-      else 0 := rfl
+      else 0 := by rfl
 
 /-- Unfolding formula for `multiSectionTime` on the initial section `j = 0` (`2 ≤ n`). -/
 theorem multiSectionTime_zero {n : ℕ} (hn : 2 ≤ n) (P : TrackPartition n) (M : TrainPerformance)
@@ -416,7 +416,7 @@ theorem multiSectionTime_zero {n : ℕ} (hn : 2 ≤ n) (P : TrackPartition n) (M
         (∫ v in V ⟨0, by omega⟩..U ⟨0, by omega⟩,
           transitionTimeIntegrand M (modes ⟨0, by omega⟩) v) +
         multiSectionHold P M modes V U uLast ⟨0, by omega⟩ / V ⟨0, by omega⟩ := by
-  simp [multiSectionTime, hn]
+  rw [multiSectionTime_def P M]; simp [hn]
 
 /-- Unfolding formula for `multiSectionTime` on an interior section `0 < j.val` and
 `j.val < n - 1`. -/
@@ -430,7 +430,7 @@ theorem multiSectionTime_interior {n : ℕ} (P : TrackPartition n) (M : TrainPer
           transitionTimeIntegrand M (modes ⟨j.val, by omega⟩) v) +
         multiSectionHold P M modes V U uLast j / V j := by
   have h2 : 2 ≤ n := by omega
-  simp [multiSectionTime, h2, hj0.ne', hjlast.ne]
+  rw [multiSectionTime_def P M]; simp [h2, hj0.ne', hjlast.ne]
 
 /-- Unfolding formula for `multiSectionTime` on the final section `j = ⟨n - 1, _⟩` (`2 ≤ n`). -/
 theorem multiSectionTime_last {n : ℕ} (hn : 2 ≤ n) (P : TrackPartition n) (M : TrainPerformance)
@@ -442,7 +442,7 @@ theorem multiSectionTime_last {n : ℕ} (hn : 2 ≤ n) (P : TrackPartition n) (M
         (∫ v in (0 : ℝ)..uLast, brakeTimeIntegrand M v) +
         multiSectionHold P M modes V U uLast ⟨n - 1, by omega⟩ / V ⟨n - 1, by omega⟩ := by
   have hne : n - 1 ≠ 0 := by omega
-  simp [multiSectionTime, hn, hne]
+  rw [multiSectionTime_def P M]; simp [hn, hne]
 
 /-- Total tractive energy cost $J$ for an $n$-section realistic strategy (`2 ≤ n`). -/
 noncomputable def multiSectionCost {n : ℕ} (P : TrackPartition n) (M : TrainPerformance)
@@ -463,7 +463,7 @@ theorem multiSectionCost_def {n : ℕ} (P : TrackPartition n) (M : TrainPerforma
           (∑ j : Fin n, M.resistance (V j) * multiSectionHold P M modes V U uLast j) +
           (∑ k : Fin (n - 1),
             ∫ v in V ⟨k.val, by omega⟩..V ⟨k.val + 1, by omega⟩,
-              transitionCostIntegrand M (modes k) v) := rfl
+              transitionCostIntegrand M (modes k) v) := by rfl
 
 /-- Unfolding formula for `multiSectionCost` when `1 ≤ n`. -/
 theorem multiSectionCost_eq {n : ℕ} (hn : 1 ≤ n) (P : TrackPartition n) (M : TrainPerformance)
@@ -475,7 +475,7 @@ theorem multiSectionCost_eq {n : ℕ} (hn : 1 ≤ n) (P : TrackPartition n) (M :
           ∫ v in V ⟨k.val, by omega⟩..V ⟨k.val + 1, by omega⟩,
             transitionCostIntegrand M (modes k) v) := by
   have hne : n ≠ 0 := by omega
-  simp [multiSectionCost, hne]
+  rw [multiSectionCost_def P M]; simp [hne]
 
 /-- Derivative of the initial speedhold length $\xi_0(s)$ (`2 ≤ n`). -/
 theorem hasDerivAt_multiSectionHold_zero {n : ℕ} (hn : 2 ≤ n) (P : TrackPartition n)

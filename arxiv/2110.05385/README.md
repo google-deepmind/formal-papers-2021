@@ -1,16 +1,18 @@
-# Restricted Gröbner Fans and Re-Embeddings of Affine Algebras (`arXiv:2110.05385v1`)
+# Restricted Gröbner Fans and Re-Embeddings of Affine Algebras (`arXiv:2110.05385v3`)
 
-Lean 4 formalization of Martin Kreuzer, Le Ngoc Long, and Lorenzo Robbiano, *"Restricted Gröbner fans and re-embeddings of affine algebras"* (`arXiv:2110.05385v1`, October 11, 2021), proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Martin Kreuzer, Le Ngoc Long, and Lorenzo Robbiano, *"Restricted Gröbner fans and re-embeddings of affine algebras"* (`arXiv:2110.05385v3`, October 11, 2021), proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-The notes below record mathematical discrepancies found in compiled claims of Martin Kreuzer, Le Ngoc Long, and Lorenzo Robbiano, *"Restricted Gröbner fans and re-embeddings of affine algebras"* (`arXiv:2110.05385v1`), together with compiling counterexamples under all standing and local hypotheses and the corresponding amended statements formalized in Lean 4.
+The notes below record mathematical discrepancies found in compiled claims of Martin Kreuzer, Le Ngoc Long, and Lorenzo Robbiano, *"Restricted Gröbner fans and re-embeddings of affine algebras"* (`arXiv:2110.05385v3`), together with compiling counterexamples under all standing and local hypotheses and the corresponding amended statements formalized in Lean 4.
 
 ---
 
 ### 1. Proposition 4.2(d) (`main.tex`, lines 975–979, ``)
 
-#### Statement in Source (`arXiv:2110.05385v1`)
+#### Statement in Source (`arXiv:2110.05385v3`)
 
 For an ideal $I \subseteq \mathfrak{M}$ in $P = K[x_1, \dots, x_n]$, a subset of indeterminates $Z = \{z_1, \dots, z_s\}$, $\widehat{P} = K[Y]$ ($Y = X \setminus Z$), and a term ordering $\sigma$ on $\mathbb{T}^n$, Proposition 4.2 asserts the equivalence of four conditions, where condition (a) is that $\sigma$ is a $Z$-separating term ordering for $I$, and condition (d) reads:
 
@@ -39,7 +41,7 @@ Thus all literal hypotheses of Proposition 4.2(d) are satisfied with $F = (y^2 -
 
 ### 2. Proposition 7.4(b) (`main.tex`, lines 1863–1875)
 
-#### Statement in Source (`arXiv:2110.05385v1`)
+#### Statement in Source (`arXiv:2110.05385v3`)
 
 In Section 7 (*$T$-Restricted Gröbner Fans*), Proposition 7.4 considers a finite set of non-unit terms $T = (t_1, \dots, t_s) \subseteq \mathbb{T}^n \setminus \{1\}$, the support variables $Z = \mathrm{Supp}(T) = \{z_1, \dots, z_m\}$, the remaining variables $Y = X \setminus Z$, the order ideal $\mathcal{O}_T = \{u \in \mathbb{T}(Z) \mid t_i \nmid u \text{ for } i = 1, \dots, s\}$, and the free $K[Y]$-submodule $M = \bigoplus_{u \in \mathcal{O}_T} u \cdot K[Y] \subseteq P = K[X]$.
 
@@ -70,7 +72,7 @@ $$
 
 ### 3. Example 7.6(b)–(c) (`main.tex`, lines 1956–1981, ``)
 
-#### Statement in Source (`arXiv:2110.05385v1`)
+#### Statement in Source (`arXiv:2110.05385v3`)
 
 Applying Proposition 7.4 to $P = \mathbb{Q}[x, y, z, w]$, $T = (x, yz)$ ($Z = (x, y, z)$, $Y = (w)$), and the reduced $\sigma$-Gröbner basis $G = \{g_1, g_2, g_3\}$ with $\mathrm{LT}_\sigma = (x, w^2, yz)$ where
 $$
@@ -98,7 +100,7 @@ Because `Example 7.6` inherits the missing $\mathrm{NF}_F$ reduction from Propos
 - **Title**: *Restricted Gr\"obner fans and re-embeddings of affine algebras*
 - **Author(s)**: Martin Kreuzer, Le Ngoc Long, Lorenzo Robbiano
 - **Copyright**: Copyright © 2021 Martin Kreuzer, Le Ngoc Long, Lorenzo Robbiano (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.05385 (`arXiv:2110.05385v1`); arXiv math.AC (2021)
+- **Source**: https://arxiv.org/abs/2110.05385 (`arXiv:2110.05385v3`); arXiv math.AC (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -107,7 +109,7 @@ Because `Example 7.6` inherits the missing $\mathrm{NF}_F$ reduction from Propos
 
 All declarations live inside `namespace Papers.arxiv_2110_05385` and are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) on canonical polynomial (`MvPolynomial σ K`), monomial-order (`MonomialOrder σ`), ideal (`Ideal`), module Gröbner basis (`MonomialOrder.IsModuleGroebnerBasis`), and regular local ring (`IsRegularLocalRing`) carriers.
 
-- **Formalized results**: Every numbered definition, lemma, proposition, theorem, and corollary in Sections 2–7 of `arXiv:2110.05385v1`, together with the concrete mathematical examples and explicit counterexamples/repairs for the three formalization notes documented in `## Formalization Notes`:
+- **Formalized results**: Every numbered definition, lemma, proposition, theorem, and corollary in Sections 2–7 of `arXiv:2110.05385v3`, together with the concrete mathematical examples and explicit counterexamples/repairs for the three formalization notes documented in `## Formalization Notes`:
   - Section 2: $z$-separating polynomials, $Z$-separating tuples, coherently $Z$-separating tuples, $Z$-separating term orderings and ideals, $\mathrm{Sep}_Z(I)$, Proposition 2.2(a)–(e), and Examples 2.3–2.6.
   - Section 3: $\mathrm{DLog}_Z(F)$, linear programming feasibility characterization of $Z$-separating tuples (Definition 3.1, Proposition 3.3, Definition 3.4, and Corollary 3.5), and Examples 3.2 and 3.6.
   - Section 4: $Z$-separating term orderings for ideals $I \subseteq \mathfrak{M}$ (Definition 4.1), 4-way characterization (Proposition 4.2; see `## Formalization Notes` for part (d)), Remark 4.3, $Z$-separating re-embeddings $\Phi : P / I \simeqₐ[K] \widehat{P} / (I \cap \widehat{P})$ (Definition 4.4), and independence of the chosen term ordering (Remark 4.5).

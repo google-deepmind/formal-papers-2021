@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Štěpán Hudeček and Svatopluk Krýsl,
-   "Separation and symmetry on two dimensional manifolds", arXiv:2112.09945 (v1),
+   "Separation and symmetry on two dimensional manifolds", arXiv:2112.09945 (v2),
    https://arxiv.org/abs/2112.09945. Original paper copyright (c) 2021 Štěpán Hudeček and
    Svatopluk Krýsl, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode, Sec. 5).
@@ -20,7 +20,7 @@ import Mathlib.Analysis.Normed.Group.Tannery
 
 Formalizes Example 1 (`main.tex`, lines 195–216) and Section 3 (`main.tex`, lines 444–458) of
 Štěpán Hudeček and Svatopluk Krýsl, *"Separation and symmetry on two dimensional manifolds"*,
-`arXiv:2112.09945v1`.
+`arXiv:2112.09945v2`.
 
 ## Main declarations
 
@@ -38,7 +38,7 @@ Formalizes Example 1 (`main.tex`, lines 195–216) and Section 3 (`main.tex`, li
 ## Source correspondence
 
 * Source paper: Štěpán Hudeček and Svatopluk Krýsl, *Separation and symmetry on two dimensional
-  manifolds*, `arXiv:2112.09945v1`.
+  manifolds*, `arXiv:2112.09945v2`.
 * Section 2, Example 1 (`main.tex`, lines 195–216): `polarExpTheta`, `polarReducedOp`,
   `example1_laplacian_exp_chartInvariant`, `example1_reducedOp_nonunique`.
 * Section 3 (`main.tex`, lines 444–458): `polarHelmholtzOp_polarExpTheta_mul`,

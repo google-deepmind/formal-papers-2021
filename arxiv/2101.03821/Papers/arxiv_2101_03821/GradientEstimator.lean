@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Vasilii Novitskii, Alexander Gasnikov,
    "Improved Exploiting Higher Order Smoothness in Derivative-free Optimization and Continuous
-   Bandit", arXiv:2101.03821, https://arxiv.org/abs/2101.03821. Original paper copyright (c)
+   Bandit", arXiv:2101.03821v2, https://arxiv.org/abs/2101.03821. Original paper copyright (c)
    2021 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -22,11 +22,12 @@ import Mathlib.Tactic.Ring
 import TauCeti.Probability.Distributions.Uniform.Sphere.Moments
 
 /-!
-# Descent Inequality, Bias Bound, and Second-Moment Bound (`arXiv:2101.03821`)
+# Descent Inequality, Bias Bound, and Second-Moment Bound (`arXiv:2101.03821v2`)
 
-Formalizes Steps 1–3 of the proof of Theorem 1 in Vasilii Novitskii and Alexander Gasnikov,
-*Improved Exploiting Higher Order Smoothness in Derivative-free Optimization and Continuous
-Bandit* (`arXiv:2101.03821v1`, 2021):
+Formalizes the deterministic foundations for Steps 1–3 of the proof of Theorem 1 in Vasilii
+Novitskii and Alexander Gasnikov, *Improved Exploiting Higher Order Smoothness in Derivative-free
+Optimization and Continuous Bandit* (`arXiv:2101.03821v2`, 2021) (lifted to expectations under
+`AdversarialNoiseAssumptions` in `Papers.arxiv_2101_03821.ProbabilisticBounds`):
 
 1. **One-step projected strong-convex descent and Jensen averaging**:
    `Papers.arxiv_2101_03821.strongConvexOn_sub_le_inner_gradient`,
@@ -38,22 +39,19 @@ Bandit* (`arXiv:2101.03821v1`, 2021):
    `Papers.arxiv_2101_03821.deterministic_bias_inner_bound`,
    `Papers.arxiv_2101_03821.shamirConstantStar`, and
    `Papers.arxiv_2101_03821.deterministic_second_moment_bound`.
-3. **Probabilistic bias and second-moment bounds under adversarial noise**:
-   `Papers.arxiv_2101_03821.expected_bias_inner_bound` and
-   `Papers.arxiv_2101_03821.expected_gradientEstimator_norm_sq_le`.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2101.03821v1`):
-  - Section 2.2 (eq. (8)) and Theorem 1 Step 1 (eqs. (17)–(19)):
+* `main.tex` (`arXiv:2101.03821v2`):
+  - Section 2.2 (lines 312–315) and Theorem 1 Step 1 (eqs. (8)–(11), lines 425–452):
     `strongConvexOn_sub_le_inner_gradient`, `one_step_projected_strongConvex_bound`,
     `convexOn_averagedIterate_sub_le`.
-  - Theorem 1 Step 2 (eqs. (20)–(25)):
+  - Theorem 1 Step 2 (eqs. (13)–(21), lines 454–497):
     `integral_inner_smul_uniformSphereMeasure`, `abs_integral_inner_uniformSphereMeasure_le`,
-    `deterministic_bias_inner_bound`, `expected_bias_inner_bound`.
-  - Theorem 1 Step 3 (eqs. (26)–(31)):
-    `shamirConstantStar`, `deterministic_second_moment_bound`,
-    `expected_gradientEstimator_norm_sq_le`.
+    `deterministic_bias_inner_bound` (lifted in `ProbabilisticBounds.expected_bias_inner_bound`).
+  - Theorem 1 Step 3 (eqs. (23)–(31), lines 499–540):
+    `shamirConstantStar`, `deterministic_second_moment_bound`
+    (lifted in `ProbabilisticBounds.expected_gradientEstimator_norm_sq_le`).
 
 ## Formalization Notes
 
@@ -120,7 +118,7 @@ theorem strongConvexOn_sub_le_inner_gradient {Q : Set E} {γ : ℝ} {f : E → �
     rw [← inner_neg_right, neg_sub]
   linarith
 
-/-- One-step deterministic bound for projected strong-convex descent (`eq. (18)`):
+/-- One-step deterministic bound for projected strong-convex descent (`eq. (10)`):
 for `x_k, x ∈ Q`, `0 < α_k`, and
 `x_{k+1} = GameTheory.hilbertProjection Q ... (x_k - α_k • g̃_k)`,
 `f(x_k) - f(x) ≤ ⟪∇ f(x_k) - g̃_k, x_k - x⟫ + (‖x_k - x‖^2 - ‖x_{k+1} - x‖^2)/(2 α_k)
@@ -168,7 +166,7 @@ theorem one_step_projected_strongConvex_bound {Q : Set E} (hQ_ne : Q.Nonempty)
   linarith
 
 omit [CompleteSpace E] in
-/-- Jensen's inequality for the averaged estimator `averagedIterate x N ω` (`eq. (8)`):
+/-- Jensen's inequality for the averaged estimator `averagedIterate x N ω` (Section 2.2):
 if `f` is convex on `Q` and `x k ω ∈ Q` for all `k < N` (`1 ≤ N`), then
 `f (averagedIterate x N ω) - f xStar ≤ (1 / N) * ∑ k ∈ Finset.range N, (f (x k ω) - f xStar)`. -/
 theorem convexOn_averagedIterate_sub_le {Ω : Type*} {Q : Set E} {f : E → ℝ}
@@ -322,7 +320,7 @@ private lemma integrable_prod_mul_of_continuousOn_Icc {g : ℝ → ℝ}
   calc ‖g p.1‖ * ‖φ p‖ ≤ ‖g p.1‖ * M₀ := mul_le_mul_of_nonneg_left hφ_le (norm_nonneg _)
     _ = M₀ * ‖g p.1‖ := by ring
 
-/-- Deterministic bias inner-product bound (`eqs. (20)–(24)`):
+/-- Deterministic bias inner-product bound (`eqs. (13)–(21)`):
 under `(uniformMeasure (-1) 1).prod (uniformSphereMeasure E)` at a fixed point `z ∈ Q`,
 `|𝔼_{r,e}[⟪∇ f(z) - g̃_det(z, r, e), z - xStar⟫]| ≤ κ_β * L * √n * τ^(β - 1) * ‖z - xStar‖`. -/
 theorem deterministic_bias_inner_bound (hn : 1 ≤ finrank ℝ E) {U : Set E} {β L : ℝ}
@@ -771,7 +769,7 @@ theorem deterministic_bias_inner_bound (hn : 1 ≤ finrank ℝ E) {U : Set E} {�
           positivity
         linarith
 
-/-- Deterministic second-moment bound (`eqs. (27)–(30)`):
+/-- Deterministic second-moment bound (`eqs. (24)–(31)`):
 under `(uniformMeasure (-1) 1).prod (uniformSphereMeasure E)` at a fixed point `z ∈ Q`,
 `𝔼_{r,e}[‖g̃_det(z, r, e)‖^2] ≤ (2 / 3) * c^* * κ * n * G^2`. -/
 theorem deterministic_second_moment_bound (hn : 1 ≤ finrank ℝ E) {β : ℝ} {K : ℝ → ℝ}

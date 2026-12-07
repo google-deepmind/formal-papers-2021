@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jieao Zhu, Zijian Zhang, Zhongzhichao Wan,
-   Linglong Dai, "Finite-Time Capacity: Making Exceed-Shannon Possible?", arXiv:2111.00444 (v1),
+   Linglong Dai, "Finite-Time Capacity: Making Exceed-Shannon Possible?", arXiv:2111.00444 (v3),
    https://arxiv.org/abs/2111.00444. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -22,7 +22,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 This module formalizes the core definitions, sampling grids, colored-noise Shannon capacity, AWGN
 rectangular-pulse filter discretization, and Mercer kernel expansion predicates from Sections II,
 III-A, and Appendix A of Jieao Zhu, Zijian Zhang, Zhongzhichao Wan, and Linglong Dai,
-*"Finite-Time Capacity: Making Exceed-Shannon Possible?"* (`arXiv:2111.00444v1`,
+*"Finite-Time Capacity: Making Exceed-Shannon Possible?"* (`arXiv:2111.00444v3`,
 `journal.tex`).
 
 ## Main declarations

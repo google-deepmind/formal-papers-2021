@@ -18,7 +18,7 @@ public import Papers.arxiv_2104_09366.CarrierAlgebra
 # Carrier-Set Localizations and Local Rings at Prime Ideals
 
 This module formalizes carrier-set localizations `S⁻¹ R` (`locCarrier`) and localizations
-`R_I` at prime ideals (`localRingAtCarrier`) for `arXiv:2104.09366v2`, together with bundled
+`R_I` at prime ideals (`localRingAtCarrier`) for `arXiv:2104.09366v3`, together with bundled
 ring isomorphisms to Mathlib's `Localization` and `Localization.AtPrime` and proofs that `R_I`
 is a carrier-set local ring.
 

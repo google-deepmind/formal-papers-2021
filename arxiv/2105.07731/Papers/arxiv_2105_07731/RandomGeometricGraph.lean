@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alexander P. Kartun-Giles, Kostas Koufos,
-   Nicolas Privault, "Connectivity of 1d random geometric graphs", arXiv:2105.07731 (v1),
+   Nicolas Privault, "Connectivity of 1d random geometric graphs", arXiv:2105.07731 (v2),
    https://arxiv.org/abs/2105.07731. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -32,7 +32,7 @@ the non-overlapping lens intervals $L_1, \dots, L_{k-1}$ of common width $k r_0 
 $1 / k < r_0 < 1 / (k - 1)$, the bijection between $k$-hop paths and increasing lens chains, the
 right-to-left normalized lens coordinates, the spatial-permutation bijection onto lattice-path
 hypervolumes on open simplex cells, and the exact distribution and probability generating function
-of the $k$-hop path count under fixed per-lens sample counts (`arXiv:2105.07731v1`).
+of the $k$-hop path count under fixed per-lens sample counts (`arXiv:2105.07731v2`).
 
 ## Main declarations (`namespace Papers.arxiv_2105_07731`)
 - `rggVertexSet`, `vZero`, `vOne`, `rgg1d`, `kHopPaths`, `kHopCount`,
@@ -53,7 +53,7 @@ of the $k$-hop path count under fixed per-lens sample counts (`arXiv:2105.07731v
   `card_filter_ofFn_eq_prod_factorial`, `ae_ncard_range_fixedLensSampleMeasure`,
   `prob_fixedLensSampleMeasure_kHopCount_eq`, `integral_fixedLensSampleMeasure_pow_kHopCount`.
 
-## Source correspondence (`1d.tex`, `arXiv:2105.07731v1`)
+## Source correspondence (`1d.tex`, `arXiv:2105.07731v2`)
 - Section 3.1 (`1d.tex:224-239, 300-306, 527`): `rggVertexSet`, `vZero`, `vOne`, `rgg1d`,
   `kHopPaths`, `kHopCount`, `kHopPaths_eq_empty_of_le`, `kHopCount_eq_zero_of_le`,
   `oneHopCount_eq`, `oneHopCount_at_one`.
@@ -65,7 +65,7 @@ of the $k$-hop path count under fixed per-lens sample counts (`arXiv:2105.07731v
   `prob_fixedLensSampleMeasure_kHopCount_eq`, `integral_fixedLensSampleMeasure_pow_kHopCount`.
 
 ## Formalization Notes
-- In lines 231 and 553 of `1d.tex` (`arXiv:2105.07731v1`), the boundary one-hop count is written
+- In lines 231 and 553 of `1d.tex` (`arXiv:2105.07731v2`), the boundary one-hop count is written
   $\sigma_1 = \mathbf{1}_{\{r_0 \ge 1\}}$, whereas the graph edge set in lines 229 and 305 uses the
   strict inequality $|x - y| < r_0$. Under $|x - y| < r_0$, $|0 - 1| = 1 < r_0$ holds if and only
   if $1 < r_0$, giving $\sigma_1 = \mathbf{1}_{\{r_0 > 1\}}$ and $\sigma_1 = 0$ at $r_0 = 1$

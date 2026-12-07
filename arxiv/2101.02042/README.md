@@ -1,5 +1,7 @@
 # Topological Full Groups of Line-Like Minimal Group Actions Are Amenable
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Nóra Gabriella Szőke, *"Topological full groups of line-like minimal group actions are amenable"* (`arXiv:2101.02042v1`, 2021-01-06; `top_full_gr_QI_Z_Schreier_graph.tex`, 0 figures), proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero external axiomatized theorems or unproved hypotheses.
 
 All declarations live strictly in `namespace Papers.arxiv_2101_02042`. In Section 3.3, the formalization uses the Baire category theorem to select an action continuity point (`IsActionContinuityPoint`), transfers the `ℤ`-quasi-isometric orbit to that continuity point via König's lemma (`Papers.arxiv_2101_02042.exists_continuityPoint_orbit_qi_int`), establishes ubiquitous local patterns there (`Papers.arxiv_2101_02042.ubiquitous_pattern_at_continuityPoint`), and deduces local finiteness of the quasi-half-line stabilizer (`locallyFinite_orbitSetStabilizer`), Theorem 1.1 (`thm:main`), Corollary 1.2 (Matte Bon), and Corollary 1.3 (Nekrashevych) unconditionally under standard Lean axioms.

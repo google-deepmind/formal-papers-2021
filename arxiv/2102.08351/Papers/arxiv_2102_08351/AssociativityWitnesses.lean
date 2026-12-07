@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jongeun Kim, Sven Leyffer, Prasanna
    Balaprakash, "Learning Symbolic Expressions: Mixed-Integer Formulations, Cuts, and
-   Heuristics", arXiv:2102.08351 (v1), https://arxiv.org/abs/2102.08351. Original paper
+   Heuristics", arXiv:2102.08351 (v2), https://arxiv.org/abs/2102.08351. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 
 Formalizes the sharpness boundary of Lemma 2.4 (`lem:redundancy`) and the concrete
 associativity witnesses from **Figures 3 and 4** (`fig:redun-new12`, `fig:redun-new34`) of
-`arXiv:2102.08351v1`:
+`arXiv:2102.08351v2`:
 
 - `redundancy_no_binOp_eq_witness`: whenever `ExprOp.binSet P = ∅`, telescoping `(7a)--(7b)`
   with `(18b)` forces `y n .cst = 0` at every node `n ∈ N.nodes`, so `(9c)` holds identically on

@@ -1,18 +1,20 @@
-# Formalization of *Robust Regression via Model Based Methods* (`arXiv:2106.10759v1`)
+# Formalization of *Robust Regression via Model Based Methods* (`arXiv:2106.10759v4`)
+
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *Robust Regression via Model Based Methods*
 - **Author(s)**: Armin Moharrer, Khashayar Kamran, Edmund Yeh, Stratis Ioannidis
 - **Copyright**: Copyright © 2021 Armin Moharrer, Khashayar Kamran, Edmund Yeh, Stratis Ioannidis (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.10759 (`arXiv:2106.10759v1`); arXiv cs.LG (2021)
+- **Source**: https://arxiv.org/abs/2106.10759 (`arXiv:2106.10759v4`); arXiv cs.LG (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` (`## Formalization Notes`) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-This directory formalizes every mathematical definition, construction, algorithm specification, lemma, proposition, theorem, and corollary in `arXiv:2106.10759v1` (`main.tex` and `suppl.tex`), under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero external megatheorems, zero open-conjecture axioms, and zero `sorry`s.
+This directory formalizes every mathematical definition, construction, algorithm specification, lemma, proposition, theorem, and corollary in `arXiv:2106.10759v4` (`main.tex` and `suppl.tex`), under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero external megatheorems, zero open-conjecture axioms, and zero `sorry`s.
 
 ## Canonical Carriers & Scope
 
@@ -22,7 +24,7 @@ This directory formalizes every mathematical definition, construction, algorithm
 
 ## Formalization Notes
 
-During formalization of `arXiv:2106.10759v1` (`main.tex` and `suppl.tex`), four minor, locally repairable mathematical discrepancies were identified in intermediate inequalities, constant formulas, and dual-variable scaling. In each case, the literal formula is refuted on an explicit canonical-carrier counterexample in [Counterexamples.lean](Papers/arxiv_2106_10759/Counterexamples.lean), while the repaired statement and all downstream results in the paper are proved in full under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+During formalization of `arXiv:2106.10759v4` (`main.tex` and `suppl.tex`), four minor, locally repairable mathematical discrepancies were identified in intermediate inequalities, constant formulas, and dual-variable scaling. In each case, the literal formula is refuted on an explicit canonical-carrier counterexample in [Counterexamples.lean](Papers/arxiv_2106_10759/Counterexamples.lean), while the repaired statement and all downstream results in the paper are proved in full under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 1. **Feasibility Sum Bound in Lemma 1 (``, `suppl.tex`, lines 62--64)**:
    - **Literal statement**: Appendix C states the OADM feasibility sum bound as

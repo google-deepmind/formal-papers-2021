@@ -1,5 +1,7 @@
 # Inner Functions of Matrix Argument and Conjugacy Classes in Unitary Groups
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Yury A. Neretin, *Inner functions of matrix argument and conjugacy classes
 in unitary groups* (`arXiv:2109.09168v1`).
 

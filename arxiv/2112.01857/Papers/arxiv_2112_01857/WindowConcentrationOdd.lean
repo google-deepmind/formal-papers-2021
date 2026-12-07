@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ziyu Chen, Hau-Tieng Wu, "Disentangling
    modes with crossover instantaneous frequencies by synchrosqueezed chirplet transforms, from
-   theory to application", arXiv:2112.01857 (v1), https://arxiv.org/abs/2112.01857, DOI:
+   theory to application", arXiv:2112.01857 (v2), https://arxiv.org/abs/2112.01857, DOI:
    https://doi.org/10.1016/j.acha.2022.08.004. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -19,7 +19,7 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 # Chirp-Rate Concentration at Crossovers (Odd Orders and Counterexamples)
 
 This module formalizes the odd-order cases of Proposition 6 (`\label{vanishorder}`,
-`arxiv.tex:624-734`) of Chen and Wu (`arXiv:2112.01857v1`), together with explicit
+`arxiv.tex:624-734`) of Chen and Wu (`arXiv:2112.01857v2`), together with explicit
 counterexamples refuting the unguarded literal statement of Proposition 6 (`arxiv.tex:624-633`)
 for both even (`n = 0`) and odd (`n = 1`) Gaussian windows when only `|λ - λ₁| < |λ - λ₂|` is
 assumed without a strict separation margin `η < 1`, as well as the exact `O(m)` order growth
@@ -41,7 +41,7 @@ factor in `crossoverWeight` at `λ₁ = 0`.
 
 ## Source correspondence
 
-* `arxiv.tex` (`arXiv:2112.01857v1`), Section 3.3, Proposition 6
+* `arxiv.tex` (`arXiv:2112.01857v2`), Section 3.3, Proposition 6
   (`\label{vanishorder}`, `arxiv.tex:624-633`, `650`, `731`).
 
 ## Formalization notes

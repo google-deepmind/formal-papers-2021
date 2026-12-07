@@ -1,5 +1,7 @@
 # Entropy and the Discrete Central Limit Theorem (`arXiv:2106.00514`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Lampros Gavalakis and Ioannis Kontoyiannis, *"Entropy and the discrete central limit theorem"* (`arXiv:2106.00514`; published in *Stochastic Processes and their Applications*, DOI `10.1016/j.spa.2023.104294`).
 
 ## Formalization Notes
@@ -41,7 +43,7 @@ The main theorems of Lampros Gavalakis and Ioannis Kontoyiannis, *"Entropy and t
 - **Title**: *Entropy and the discrete central limit theorem*
 - **Author(s)**: Lampros Gavalakis, Ioannis Kontoyiannis
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2106.00514 (`arXiv:2106.00514`); DOI: https://doi.org/10.1016/j.spa.2023.104294; Stochastic Processes and their Applications
+- **Source**: https://arxiv.org/abs/2106.00514 (`arXiv:2106.00514v1`); DOI: https://doi.org/10.1016/j.spa.2023.104294; Stochastic Processes and their Applications
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

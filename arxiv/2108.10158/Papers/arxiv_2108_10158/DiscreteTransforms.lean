@@ -42,10 +42,11 @@ probability distributions* (`arXiv:2108.10158`).
 
 ## Source correspondence
 
-* Section 2 (`\paragraph{Discretization \mathcal{F}_N}`): Definition 1, `\eqref{DiscDyson}`,
-  `\eqref{FNexpansion}`, and `\eqref{Ddisc}`.
-* Section 2 (`\paragraph{Discretization \mathcal{G}_N}`): Definition 2, `\eqref{G-prod}`, the
-  tangent-scaled comparison between $\mathcal{G}_N$ and $\mathcal{F}_N$, and $SU(2)$ membership.
+* Section 2 (`\paragraph{Discretization \mathcal{F}_N}`): Definition 1, `Eq. (11)`,
+  `Eq. (12)`, and `Eq. (13)`.
+* Section 2 (`\paragraph{Discretization \mathcal{G}_N}`): Definition 2, trigonometric product
+  formula (`main.tex:597–600`), the tangent-scaled comparison between $\mathcal{G}_N$ and
+  $\mathcal{F}_N$, and $SU(2)$ membership.
 -/
 
 public section
@@ -232,7 +233,7 @@ private lemma discreteFRec_eq_sum_powerset {N : ℕ} (u : Fin N → ℝ) (n : Fi
       have herase := congrArg (fun T ↦ T.erase k₀) h_eq
       simpa [Finset.erase_insert h₁, Finset.erase_insert h₂] using herase
 
-/-- Discrete Dyson expansion (`\eqref{DiscDyson}`):
+/-- Discrete Dyson expansion (`Eq. (11)`):
 `\mathcal{F}_N[\vec{u}](n) = I + \sum_{d = 1}^N N^{-d} \sum_{|S| = d} \prod_{k \in S} L_N(k, n)`. -/
 theorem discreteF_eq_one_add_sum_powerset (N : ℕ) (u : Fin N → ℝ) (n : Fin N) :
     discreteF N u n =
@@ -334,13 +335,13 @@ private lemma prod_E_delta_mul_J (N : ℕ) (n : Fin N) (xs : List (Fin N)) :
             J ^ (xs.length + 1) := by
           simp
 
-/-- Discrete polytope subset `\widehat{D}_d^{\mathrm{disc}}(l)` (`\eqref{Ddisc}`): subsets
+/-- Discrete polytope subset `\widehat{D}_d^{\mathrm{disc}}(l)` (`Eq. (13)`): subsets
 `S ⊆ Fin N` of cardinality `d` whose descending elements have alternating sum equal to `l`. -/
 @[expose] def discreteDHat (N l d : ℕ) : Finset (Finset (Fin N)) :=
   ((Finset.univ : Finset (Fin N)).powersetCard d).filter fun S ↦
     altSum ((S.sort (· ≥ ·)).map Fin.val) = (l : ℤ)
 
-/-- Constant-potential expansion (`\eqref{FNexpansion}`):
+/-- Constant-potential expansion (`Eq. (12)`):
 `\mathcal{F}_N[\vec{u}_c](n) = I + \sum_{d = 1}^N (u / N)^d \sum_{l = 0}^{N - 1}
   |\widehat{D}_d^{\mathrm{disc}}(l)| E_\delta(-2l, n) J^d`. -/
 theorem discreteF_const (N : ℕ) (u : ℝ) (n : Fin N) :
@@ -475,7 +476,7 @@ private lemma discreteG_prefix_eq_E_delta_mul_conj (N : ℕ) (u : Fin N → ℝ)
                   E_delta N (l : ℝ) (n : ℝ)).prod) := by
           simp only [l₀, mul_assoc]
 
-/-- Conjugated product representation (`\eqref{G-prod}`):
+/-- Conjugated product representation (`main.tex:597–600`):
 `\mathcal{G}_N[\vec{u}](n) = E_\delta(N, n) \prod_{l = N - 1}^0 E_\delta(-l, n) R(u_l / N)
   E_\delta(l, n)`. -/
 theorem discreteG_eq_prod_conj (N : ℕ) (u : Fin N → ℝ) (n : Fin N) :
@@ -506,7 +507,7 @@ private lemma E_delta_neg_mul_R_mul_E_delta (N : ℕ) (θ l n : ℝ) :
           congr 2
           ring
 
-/-- Trigonometric product representation (`\eqref{G-prod}`):
+/-- Trigonometric product representation (`main.tex:597–600`):
 `\mathcal{G}_N[\vec{u}](n) = E_\delta(N, n) \prod_{l = N - 1}^0 (\cos(u_l / N) I +
   \sin(u_l / N) E_\delta(-2l, n) J)`. -/
 theorem discreteG_eq_prod_cos_sin (N : ℕ) (u : Fin N → ℝ) (n : Fin N) :

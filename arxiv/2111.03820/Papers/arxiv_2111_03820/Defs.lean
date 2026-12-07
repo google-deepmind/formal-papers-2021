@@ -24,11 +24,11 @@ public import Mathlib.Probability.ProductMeasure
 import Mathlib.Analysis.Convex.Continuous
 
 /-!
-# Definitions, Assumptions, and Algorithm 1 for DPG-RR (`arXiv:2111.03820v1`)
+# Definitions, Assumptions, and Algorithm 1 for DPG-RR (`arXiv:2111.03820v2`)
 
 Formalizes Sections II–III of Xia Jiang, Xianlin Zeng, Jian Sun, Jie Chen, and Lihua Xie,
 *Distributed stochastic proximal algorithm with random reshuffling for non-smooth finite-sum
-optimization* (`arXiv:2111.03820v1`), on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers.
+optimization* (`arXiv:2111.03820v2`), on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers.
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ optimization* (`arXiv:2111.03820v1`), on canonical `Mathlib`, `TauCeti`, and `Pa
 
 ## Source correspondence
 
-Read against `TNNLS-2021-P-19414.R1.tex` (`arXiv:2111.03820v1`):
+Read against `TNNLS-2021-P-19414.R1.tex` (`arXiv:2111.03820v2`):
 
 * `\eqref{part_phi}` (L490–492): `TauCeti.epsSubdifferential` (`mem_epsSubdiff_real_iff`).
 * `\eqref{prox_ope}` & `Proposition \ref{prox_proposition}` (L495–505): `proximalReal`,

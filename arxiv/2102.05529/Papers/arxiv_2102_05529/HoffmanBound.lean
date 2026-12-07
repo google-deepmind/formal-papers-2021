@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Willem H. Haemers, "Hoffman's ratio bound",
-   arXiv:2102.05529 (v1), https://arxiv.org/abs/2102.05529. Public domain dedication under CC0 1.0
+   arXiv:2102.05529 (v2), https://arxiv.org/abs/2102.05529. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -20,7 +20,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Finite
 # Hoffman's Ratio Bound for Regular Graphs
 
 This module formalizes Section 2 of Willem H. Haemers, *"Hoffman's ratio bound"*
-(`arXiv:2102.05529v1`), proving Hoffman's upper bound on the independence number of a finite
+(`arXiv:2102.05529v2`), proving Hoffman's upper bound on the independence number of a finite
 `k`-regular simple graph via Haemers's direct positive-semidefinite principal-submatrix argument
 in Lean with standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
@@ -58,7 +58,7 @@ in Lean with standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source correspondence
 
-Corresponds to Section 2 of `main.tex` (`arXiv:2102.05529v1`):
+Corresponds to Section 2 of `main.tex` (`arXiv:2102.05529v2`):
 - `A * 1 = k * 1` and Perron–Frobenius identification `k = λ₁`:
   `adjMatrix_mulVec_allOnes_regular`, `eigenvalues₀_zero_eq_degree_of_regular`.
 - Least eigenvalue of `A - ((k - λₙ) / n) Jₙ` equals `λₙ` and PSD matrix

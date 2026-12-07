@@ -82,7 +82,7 @@ implicit-constraint EIF (`eif_implicit_constraint`) are proved here; see
 `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2105_05373
 
@@ -96,25 +96,25 @@ section Histories
 abbrev CaptureHistory (K : ℕ) := Fin K → Bool
 
 /-- The all-zero capture history representing an individual never captured by any sample. -/
-def zeroHistory (K : ℕ) : CaptureHistory K := fun _ ↦ false
+@[expose] def zeroHistory (K : ℕ) : CaptureHistory K := fun _ ↦ false
 
 /-- Definitional unfolding of `zeroHistory`. -/
-lemma zeroHistory_def (K : ℕ) : zeroHistory K = fun _ ↦ false := rfl
+lemma zeroHistory_def (K : ℕ) : zeroHistory K = fun _ ↦ false := by rfl
 
 /-- Evaluation of `zeroHistory` at any sample index. -/
 @[simp, grind =]
-theorem zeroHistory_apply (K : ℕ) (k : Fin K) : zeroHistory K k = false := rfl
+theorem zeroHistory_apply (K : ℕ) (k : Fin K) : zeroHistory K k = false := by rfl
 
 /-- The finite type of observable (nonzero) capture histories $\{b \in \{0, 1\}^K : b \neq 0\}$. -/
 abbrev ObservedHistory (K : ℕ) := {b : CaptureHistory K // b ≠ zeroHistory K}
 
 /-- Number of samples in which an individual with capture history $b$ was captured. -/
-def captureCount {K : ℕ} (b : CaptureHistory K) : ℕ :=
+@[expose] def captureCount {K : ℕ} (b : CaptureHistory K) : ℕ :=
   (Finset.univ.filter fun k : Fin K ↦ b k = true).card
 
 /-- Definitional unfolding of `captureCount`. -/
 lemma captureCount_def {K : ℕ} (b : CaptureHistory K) :
-    captureCount b = (Finset.univ.filter fun k : Fin K ↦ b k = true).card := rfl
+    captureCount b = (Finset.univ.filter fun k : Fin K ↦ b k = true).card := by rfl
 
 /-- The unobserved history `zeroHistory K` has zero captures. -/
 @[simp, grind =]
@@ -180,35 +180,35 @@ section Distributions
 /-- A real-valued function on `CaptureHistory K` is a valid full-data capture–recapture
 distribution if it is a probability distribution with $0 < P^*(0) < 1$ (equivalently
 $0 < \Psi^F(P^*) < 1$). -/
-def IsFullDist {K : ℕ} (Pstar : CaptureHistory K → ℝ) : Prop :=
+@[expose] def IsFullDist {K : ℕ} (Pstar : CaptureHistory K → ℝ) : Prop :=
   ProbabilityTheory.IsProbDist Pstar ∧ 0 < Pstar (zeroHistory K) ∧ Pstar (zeroHistory K) < 1
 
 /-- Definitional unfolding of `IsFullDist`. -/
 lemma isFullDist_def {K : ℕ} (Pstar : CaptureHistory K → ℝ) :
     IsFullDist Pstar =
       (ProbabilityTheory.IsProbDist Pstar ∧ 0 < Pstar (zeroHistory K) ∧
-        Pstar (zeroHistory K) < 1) := rfl
+        Pstar (zeroHistory K) < 1) := by rfl
 
 /-- Characterization of `IsFullDist`. -/
 @[simp, grind =]
 theorem isFullDist_iff {K : ℕ} {Pstar : CaptureHistory K → ℝ} :
     IsFullDist Pstar ↔
       ProbabilityTheory.IsProbDist Pstar ∧ 0 < Pstar (zeroHistory K) ∧
-        Pstar (zeroHistory K) < 1 := Iff.rfl
+        Pstar (zeroHistory K) < 1 := by exact Iff.rfl
 
 /-- A real-valued function on `ObservedHistory K` is an observed-data probability distribution if
 it is nonnegative and sums to $1$ over all nonzero capture histories. -/
-def IsObservedDist {K : ℕ} (P : ObservedHistory K → ℝ) : Prop :=
+@[expose] def IsObservedDist {K : ℕ} (P : ObservedHistory K → ℝ) : Prop :=
   ProbabilityTheory.IsProbDist P
 
 /-- Definitional unfolding of `IsObservedDist`. -/
 lemma isObservedDist_def {K : ℕ} (P : ObservedHistory K → ℝ) :
-    IsObservedDist P = ProbabilityTheory.IsProbDist P := rfl
+    IsObservedDist P = ProbabilityTheory.IsProbDist P := by rfl
 
 /-- Characterization of `IsObservedDist`. -/
 @[simp, grind =]
 theorem isObservedDist_iff {K : ℕ} {P : ObservedHistory K → ℝ} :
-    IsObservedDist P ↔ (∀ b, 0 ≤ P b) ∧ ∑ b, P b = 1 := Iff.rfl
+    IsObservedDist P ↔ (∀ b, 0 ≤ P b) ∧ ∑ b, P b = 1 := by exact Iff.rfl
 
 /-- The full-data target parameter $\Psi^F(P^*) = P^*(B^* \neq 0) = 1 - P^*(0)$. -/
 def fullTarget {K : ℕ} (Pstar : CaptureHistory K → ℝ) : ℝ :=
@@ -216,7 +216,7 @@ def fullTarget {K : ℕ} (Pstar : CaptureHistory K → ℝ) : ℝ :=
 
 /-- Definitional unfolding of `fullTarget`. -/
 lemma fullTarget_def {K : ℕ} (Pstar : CaptureHistory K → ℝ) :
-    fullTarget Pstar = 1 - Pstar (zeroHistory K) := rfl
+    fullTarget Pstar = 1 - Pstar (zeroHistory K) := by rfl
 
 /-- Under a full-data distribution, `fullTarget Pstar` equals the sum of cell probabilities over all
 observable capture histories. -/
@@ -244,18 +244,18 @@ theorem fullTarget_lt_one {K : ℕ} {Pstar : CaptureHistory K → ℝ} (hP : IsF
 
 /-- The observed-data conditional distribution $P_{P^*}(b) = P^*(b) / \Psi^F(P^*)$ on
 `ObservedHistory K`. -/
-noncomputable def observedDist {K : ℕ} (Pstar : CaptureHistory K → ℝ) :
+@[expose] noncomputable def observedDist {K : ℕ} (Pstar : CaptureHistory K → ℝ) :
     ObservedHistory K → ℝ :=
   fun b ↦ Pstar b.1 / fullTarget Pstar
 
 /-- Definitional unfolding of `observedDist`. -/
 lemma observedDist_def {K : ℕ} (Pstar : CaptureHistory K → ℝ) :
-    observedDist Pstar = fun b ↦ Pstar b.1 / fullTarget Pstar := rfl
+    observedDist Pstar = fun b ↦ Pstar b.1 / fullTarget Pstar := by rfl
 
 /-- Evaluation of `observedDist` at an observable capture history. -/
 @[simp, grind =]
 theorem observedDist_apply {K : ℕ} (Pstar : CaptureHistory K → ℝ) (b : ObservedHistory K) :
-    observedDist Pstar b = Pstar b.1 / fullTarget Pstar := rfl
+    observedDist Pstar b = Pstar b.1 / fullTarget Pstar := by rfl
 
 /-- The induced observed distribution of any `IsFullDist` is an `IsObservedDist`. -/
 theorem isObservedDist_observedDist {K : ℕ} {Pstar : CaptureHistory K → ℝ}
@@ -266,20 +266,22 @@ theorem isObservedDist_observedDist {K : ℕ} {Pstar : CaptureHistory K → ℝ}
   exact div_self hpos.ne'
 
 /-- Expectation of a function $g$ on `CaptureHistory K` under a full-data distribution $P^*$. -/
-def fullExpectation {K : ℕ} (Pstar : CaptureHistory K → ℝ) (g : CaptureHistory K → ℝ) : ℝ :=
+@[expose] def fullExpectation {K : ℕ} (Pstar : CaptureHistory K → ℝ)
+    (g : CaptureHistory K → ℝ) : ℝ :=
   ∑ b : CaptureHistory K, g b * Pstar b
 
 /-- Definitional unfolding of `fullExpectation`. -/
 lemma fullExpectation_def {K : ℕ} (Pstar : CaptureHistory K → ℝ) (g : CaptureHistory K → ℝ) :
-    fullExpectation Pstar g = ∑ b : CaptureHistory K, g b * Pstar b := rfl
+    fullExpectation Pstar g = ∑ b : CaptureHistory K, g b * Pstar b := by rfl
 
 /-- Expectation of a function $g$ on `ObservedHistory K` under an observed distribution $P$. -/
-def observedExpectation {K : ℕ} (P : ObservedHistory K → ℝ) (g : ObservedHistory K → ℝ) : ℝ :=
+@[expose] def observedExpectation {K : ℕ} (P : ObservedHistory K → ℝ)
+    (g : ObservedHistory K → ℝ) : ℝ :=
   ∑ b : ObservedHistory K, g b * P b
 
 /-- Definitional unfolding of `observedExpectation`. -/
 lemma observedExpectation_def {K : ℕ} (P : ObservedHistory K → ℝ) (g : ObservedHistory K → ℝ) :
-    observedExpectation P g = ∑ b : ObservedHistory K, g b * P b := rfl
+    observedExpectation P g = ∑ b : ObservedHistory K, g b * P b := by rfl
 
 /-- Reconstructing a full-data distribution $P^*_{P,\psi}$ from an observed distribution $P$ and
 capture probability $\psi$: $P^*_{P,\psi}(0) = 1 - \psi$ and $P^*_{P,\psi}(b) = \psi P(b)$ for
@@ -290,7 +292,7 @@ def reconstructFullDist {K : ℕ} (P : ObservedHistory K → ℝ) (ψ : ℝ) : C
 /-- Definitional unfolding of `reconstructFullDist`. -/
 lemma reconstructFullDist_def {K : ℕ} (P : ObservedHistory K → ℝ) (ψ : ℝ) :
     reconstructFullDist P ψ =
-      fun b ↦ if h : b = zeroHistory K then 1 - ψ else ψ * P ⟨b, h⟩ := rfl
+      fun b ↦ if h : b = zeroHistory K then 1 - ψ else ψ * P ⟨b, h⟩ := by rfl
 
 /-- Value of `reconstructFullDist P ψ` at the zero history. -/
 @[simp, grind =]
@@ -377,7 +379,7 @@ def interactionSign (K : ℕ) (b : CaptureHistory K) : ℝ :=
 
 /-- Definitional unfolding of `interactionSign`. -/
 lemma interactionSign_def (K : ℕ) (b : CaptureHistory K) :
-    interactionSign K b = (-1 : ℝ) ^ (K + captureCount b) := rfl
+    interactionSign K b = (-1 : ℝ) ^ (K + captureCount b) := by rfl
 
 /-- Value of `interactionSign` at the zero capture history: $f_I(0) = (-1)^K$. -/
 @[simp, grind =]
@@ -435,17 +437,17 @@ def saturatedExpansion {K : ℕ} (α : CaptureHistory K → ℝ) (b : CaptureHis
 lemma saturatedExpansion_def {K : ℕ} (α : CaptureHistory K → ℝ) (b : CaptureHistory K) :
     saturatedExpansion α b =
       ∑ b' : CaptureHistory K,
-        α b' * ∏ j : Fin K, if b' j = true then (if b j = true then 1 else 0) else 1 := rfl
+        α b' * ∏ j : Fin K, if b' j = true then (if b j = true then 1 else 0) else 1 := by rfl
 
 /-- The all-ones capture history $(1, \dots, 1)$. -/
-def allOnesHistory (K : ℕ) : CaptureHistory K := fun _ ↦ true
+@[expose] def allOnesHistory (K : ℕ) : CaptureHistory K := fun _ ↦ true
 
 /-- Definitional unfolding of `allOnesHistory`. -/
-lemma allOnesHistory_def (K : ℕ) : allOnesHistory K = fun _ ↦ true := rfl
+lemma allOnesHistory_def (K : ℕ) : allOnesHistory K = fun _ ↦ true := by rfl
 
 /-- Evaluation of `allOnesHistory` at any sample index. -/
 @[simp, grind =]
-theorem allOnesHistory_apply (K : ℕ) (k : Fin K) : allOnesHistory K k = true := rfl
+theorem allOnesHistory_apply (K : ℕ) (k : Fin K) : allOnesHistory K k = true := by rfl
 
 /-- Mobius inversion for the saturated expansion: for any coefficient vector $\alpha$, the
 alternating sum $\sum_b (-1)^{K + \sum b_k} g(b)$ extracts the $K$-way interaction coefficient
@@ -516,12 +518,12 @@ def diracObserved {K : ℕ} (B : ObservedHistory K) : ObservedHistory K → ℝ 
 
 /-- Definitional unfolding of `diracObserved`. -/
 lemma diracObserved_def {K : ℕ} (B : ObservedHistory K) :
-    diracObserved B = fun b ↦ if b = B then 1 else 0 := rfl
+    diracObserved B = fun b ↦ if b = B then 1 else 0 := by rfl
 
 /-- Evaluation of `diracObserved`. -/
 @[simp, grind =]
 theorem diracObserved_apply {K : ℕ} (B b : ObservedHistory K) :
-    diracObserved B b = if b = B then 1 else 0 := rfl
+    diracObserved B b = if b = B then 1 else 0 := by rfl
 
 /-- `diracObserved B` is a valid observed probability distribution. -/
 theorem isObservedDist_diracObserved {K : ℕ} (B : ObservedHistory K) :
@@ -540,7 +542,7 @@ noncomputable def eifFromGateaux {K : ℕ} (Ψ : (ObservedHistory K → ℝ) →
 /-- Definitional unfolding of `eifFromGateaux`. -/
 lemma eifFromGateaux_def {K : ℕ} (Ψ : (ObservedHistory K → ℝ) → ℝ)
     (P : ObservedHistory K → ℝ) (B : ObservedHistory K) :
-    eifFromGateaux Ψ P B = lineDeriv ℝ Ψ P (fun b ↦ diracObserved B b - P b) := rfl
+    eifFromGateaux Ψ P B = lineDeriv ℝ Ψ P (fun b ↦ diracObserved B b - P b) := by rfl
 
 /-- If `lineDeriv ℝ Ψ P` is a linear functional of the direction $h$ with representation
 $\sum_{b} w(b) h(b)$, then `eifFromGateaux Ψ P B = w(B) - ∑_b w(b) P(b)`. -/
@@ -572,7 +574,7 @@ def reconstructPsiDir {K : ℕ} (P : ObservedHistory K → ℝ) : CaptureHistory
 
 /-- Definitional unfolding of `reconstructPsiDir`. -/
 lemma reconstructPsiDir_def {K : ℕ} (P : ObservedHistory K → ℝ) :
-    reconstructPsiDir P = fun b ↦ if h : b = zeroHistory K then -1 else P ⟨b, h⟩ := rfl
+    reconstructPsiDir P = fun b ↦ if h : b = zeroHistory K then -1 else P ⟨b, h⟩ := by rfl
 
 /-- Value of `reconstructPsiDir P` at the zero history. -/
 @[simp, grind =]
@@ -593,7 +595,7 @@ def liftObservedDir {K : ℕ} (ψ : ℝ) (h : ObservedHistory K → ℝ) : Captu
 
 /-- Definitional unfolding of `liftObservedDir`. -/
 lemma liftObservedDir_def {K : ℕ} (ψ : ℝ) (h : ObservedHistory K → ℝ) :
-    liftObservedDir ψ h = fun b ↦ if hb : b = zeroHistory K then 0 else ψ * h ⟨b, hb⟩ := rfl
+    liftObservedDir ψ h = fun b ↦ if hb : b = zeroHistory K then 0 else ψ * h ⟨b, hb⟩ := by rfl
 
 /-- Value of `liftObservedDir ψ h` at the zero history. -/
 @[simp, grind =]

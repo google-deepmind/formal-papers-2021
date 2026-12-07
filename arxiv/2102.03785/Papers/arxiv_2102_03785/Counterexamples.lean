@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Rami Mochaourab, Sugandh Sinha, Stanley
    Greenstein, Panagiotis Papapetrou, "Robust Explanations for Private Support Vector Machines",
-   arXiv:2102.03785 (v1), https://arxiv.org/abs/2102.03785. Original paper copyright (c) 2021
+   arXiv:2102.03785 (v2), https://arxiv.org/abs/2102.03785. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -14,12 +14,12 @@ public import Papers.arxiv_2102_03785.Counterfactual
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
-# Counterexamples Documenting Source Discrepancies (`arXiv:2102.03785v1`)
+# Counterexamples Documenting Source Discrepancies (`arXiv:2102.03785v2`)
 
 This module provides public, zero-`sorry`, standard-Lean-axioms counterexample theorems backing
 each entry in `README.md#formalization-notes` for Rami Mochaourab, Sugandh Sinha, Stanley
 Greenstein, and Panagiotis Papapetrou, *"Robust Explanations for Private Support Vector Machines"*
-(`arXiv:2102.03785v1`):
+(`arXiv:2102.03785v2`):
 
 1. **Erratum 1 — Eq. (9) vs. Eq. (13) in dimension $F \ge 2$ (`paper.tex:240-244`)**:
    - The paper models $\boldsymbol{\xi} = \tilde{\boldsymbol{w}} - \boldsymbol{\mu}$ with

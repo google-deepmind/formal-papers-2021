@@ -1,5 +1,7 @@
 # Stanley--Elder--Fine Theorems for Colored Partitions (`arXiv:2102.03486`, revised 2021-03-04)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free formalization under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`) of Hartosh Singh Bal and Gaurav Bhatnagar, *Stanley--Elder--Fine theorems for
 colored partitions* (`main.tex`, `arXiv:2102.03486`, submitted
@@ -11,7 +13,7 @@ Sections 1–6 is formalized directly on the canonical `Nat.Partition`,
 
 - **Title**: *Stanley--Elder--Fine theorems for colored partitions*
 - **Authors**: Hartosh Singh Bal, Gaurav Bhatnagar
-- **Source**: <https://arxiv.org/abs/2102.03486> (`arXiv:2102.03486`, submitted 2021-02-05,
+- **Source**: <https://arxiv.org/abs/2102.03486> (`arXiv:2102.03486v2`, submitted 2021-02-05,
   updated 2021-03-04; staged `main.tex` reflects the post-`v1`
   2021-03-04 revision, without an explicit `vN` tag in offline metadata)
 - **Copyright**: Copyright © 2021 Hartosh Singh Bal and Gaurav Bhatnagar (retained under CC BY 4.0)

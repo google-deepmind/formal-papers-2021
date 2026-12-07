@@ -44,14 +44,14 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 
 fidelity:
-  divergences: "One clarification in Appendix A: EuclideanDualSet makes explicit the intended a.e. support condition in R(c) used in Eq. (A.2) and Lemma A.2. See README.md ## Formalization Notes."
+  divergences: "One clarification in Appendix A (main.tex:1673-1683, 1823-1824, 1906-1910): EuclideanDualSet makes explicit the intended a.e. support condition in R(c) required for Eq. (A.2) and Lemma A.2 (counterexample for the literal omission in exists_counterexample_euclideanDualSetLiteral). See README.md ## Formalization Notes."
 
 review:
   status: "agent-reviewed"

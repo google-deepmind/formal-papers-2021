@@ -23,6 +23,7 @@ import Mathlib.Analysis.InnerProductSpace.Trace
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.Topology.Compactness.Compact
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
@@ -32,32 +33,32 @@ import TauCeti.Geometry.Euclidean.Volume.Sphere
 /-!
 # Half-Ball and Half-Space Pohozaev and Energy Identities
 
-Formalizes Lemma 4.1 (`\label{l4}`, `\eqref{j}`) and the global half-space Pohozaev and energy
-identities (`\eqref{l}`, `\eqref{l1}`, `\eqref{l2}`) from Section 4 of Mtiri–Selmi–Zaidi
+Formalizes Lemma 4.1 (Eq. (4.1)) and the global half-space Pohozaev and energy
+identities (Eqs. (4.5)–(4.7)) from Section 4 of Mtiri–Selmi–Zaidi
 (`arXiv:2107.04999`) for classical solutions of both the mixed nonlinear Neumann problem and the
 mixed nonlinear Dirichlet–Neumann problem.
 
 ## Main declarations
 
-* `Papers.arxiv_2107_04999.pohozaev_halfBall_identity`: Lemma 4.1 (`\label{l4}`, `\eqref{j}`),
+* `Papers.arxiv_2107_04999.pohozaev_halfBall_identity`: Lemma 4.1 (Eq. (4.1)),
   the Pohozaev identity on the open half-ball $B_R^+$ for $R > 0$.
 * `Papers.arxiv_2107_04999.energy_halfBall_identity`: the energy identity on $B_R^+$ obtained by
   testing the equation against $u$.
 * `Papers.arxiv_2107_04999.pohozaev_halfSpace_identity`: the global half-space Pohozaev
-  identity (`\eqref{l}`) passed to the limit $R_n \to \infty$ under finite energy assumptions.
+  identity (Eq. (4.5)) passed to the limit $R_n \to \infty$ under finite energy assumptions.
 * `Papers.arxiv_2107_04999.energy_halfSpace_identity`: the global half-space energy identity
-  (`\eqref{l1}`).
+  (Eq. (4.6)).
 * `Papers.arxiv_2107_04999.combined_pohozaev_energy_identity`: the linear combination
-  (`\eqref{l2}`) eliminating the boundary integral $\int_{\Sigma_1} |u|^{q+1}\,dx'$.
+  (Eq. (4.7)) eliminating the boundary integral $\int_{\Sigma_1} |u|^{q+1}\,dx'$.
 
 ## Source correspondence
 
 From `main.tex`:
 
-* Lemma 4.1, `\eqref{j}` — `pohozaev_halfBall_identity`.
-* `\eqref{l}` — `pohozaev_halfSpace_identity`.
-* `\eqref{l1}` — `energy_halfSpace_identity`.
-* `\eqref{l2}` — `combined_pohozaev_energy_identity`.
+* Lemma 4.1, Eq. (4.1) — `pohozaev_halfBall_identity`.
+* Eq. (4.5) — `pohozaev_halfSpace_identity`.
+* Eq. (4.6) — `energy_halfSpace_identity`.
+* Eq. (4.7) — `combined_pohozaev_energy_identity`.
 
 ## Formalization Notes
 
@@ -556,117 +557,189 @@ private lemma dirichlet_inner_self_gradient_eq_zero {N : ℕ} (hN : 2 ≤ N)
   rw [real_inner_comm, inner_gradient_left]
   exact hcurve.unique hcurve0
 
-/-- Tangential radial divergence identity on $\Sigma_1 \cap B_R$ for $N \ge 3$ and $g \in C^1$. -/
-private lemma integral_inner_self_gradient_sigmaOneBall {N : ℕ} (hN : 3 ≤ N)
+/-- Tangential radial divergence identity on $\Sigma_1 \cap B_R$ for $N \ge 2$ and $g \in C^1$. -/
+private lemma integral_inner_self_gradient_sigmaOneBall {N : ℕ} (hN : 2 ≤ N)
     {R : ℝ} (hR : 0 < R) {g : EuclideanSpace ℝ (Fin N) → ℝ} (hg : ContDiff ℝ 1 g) :
-    ∫ x in sigmaOneBall (by omega) R, ⟪x, gradient g x⟫_ℝ ∂μHE[N - 1] =
-      -((N : ℝ) - 1) * (∫ x in sigmaOneBall (by omega) R, g x ∂μHE[N - 1]) +
-      R * (∫ x in sigmaOneSphere (by omega) R, g x ∂μHE[N - 2]) := by
-  have hN2 : 2 ≤ N := by omega
+    ∫ x in sigmaOneBall hN R, ⟪x, gradient g x⟫_ℝ ∂μHE[N - 1] =
+      -((N : ℝ) - 1) * (∫ x in sigmaOneBall hN R, g x ∂μHE[N - 1]) +
+      R * (∫ x in sigmaOneSphere hN R, g x ∂μHE[N - 2]) := by
   let E := EuclideanSpace ℝ (Fin N)
-  let ν := inwardUnitNormal hN2
-  have hν : ‖ν‖ = 1 := norm_inwardUnitNormal hN2
-  let H := (ℝ ∙ ν)ᗮ
-  have hν0 : ν ≠ 0 := norm_ne_zero_iff.mp (hν ▸ one_ne_zero)
-  have : Fact (Module.finrank ℝ E = (N - 1) + 1) :=
-    ⟨by rw [finrank_euclideanSpace_fin]; omega⟩
-  have hfinH : Module.finrank ℝ H = N - 1 :=
-    Submodule.finrank_orthogonal_span_singleton (n := N - 1) hν0
-  have hdimH : 2 ≤ Module.finrank ℝ H := by omega
-  have he1_mem : EuclideanSpace.single (firstIdx hN2) (1 : ℝ) ∈ H := by
-    rw [Submodule.mem_orthogonal_singleton_iff_inner_left]
-    dsimp only [ν]
-    rw [inner_inwardUnitNormal]
-    simp [firstIdx_ne_lastIdx hN2]
-  let νH : H := ⟨EuclideanSpace.single (firstIdx hN2) 1, he1_mem⟩
-  have hνH : ‖νH‖ = 1 := by simp [νH]
-  let gH : H → ℝ := fun y ↦ g (y : E)
-  have hgH : ContDiff ℝ 1 gH := hg.comp H.subtypeL.contDiff
-  have hdiv := EllipticPDE.integral_inner_self_gradient_halfBall hdimH hνH hR hgH.contDiffOn
-  let emb : H → E := Subtype.val
-  have hemb_meas : MeasurableEmbedding emb :=
-    H.isClosed_of_finiteDimensional.isClosedEmbedding_subtypeVal.measurableEmbedding
-  have hemb_range : range emb = {x : E | ⟪x, ν⟫_ℝ = 0} := by
-    ext x
-    simp [emb, H, Submodule.mem_orthogonal_singleton_iff_inner_left]
-  have hinner_eq : ∀ y : H, ⟪y, νH⟫_ℝ = (y : E) (firstIdx hN2) := fun y ↦ by
-    change ⟪(y : E), EuclideanSpace.single (firstIdx hN2) 1⟫_ℝ = _
-    simp [EuclideanSpace.inner_single_right]
-  have hlast_eq : ∀ y : H, (y : E) (lastIdx hN2) = 0 := fun y ↦ by
-    rw [← inner_inwardUnitNormal hN2]
-    exact Submodule.mem_orthogonal_singleton_iff_inner_left.mp y.2
-  have hball_transport : ∀ φ : E → ℝ,
-      (∫ y in Metric.ball (0 : H) R ∩ {y : H | 0 < ⟪y, νH⟫_ℝ}, φ (emb y)) =
-        ∫ x in sigmaOneBall hN2 R, φ x ∂μHE[N - 1] := by
-    intro φ
-    have hsub : sigmaOneBall hN2 R ⊆ {x : E | ⟪x, ν⟫_ℝ = 0} := fun x hx ↦ by
-      change ⟪x, ν⟫_ℝ = 0
-      dsimp only [ν]
-      rw [inner_inwardUnitNormal]
-      exact ((mem_sigmaOne_iff hN2).mp hx.2).1
-    have hpre : emb ⁻¹' (sigmaOneBall hN2 R) =
-        Metric.ball (0 : H) R ∩ {y : H | 0 < ⟪y, νH⟫_ℝ} := by
-      ext y
-      simp only [emb, sigmaOneBall_def, sigmaOne_def, mem_preimage, mem_inter_iff,
-        mem_ball_zero_iff, Submodule.norm_coe, mem_ofPred_eq]
-      exact ⟨fun ⟨h1, _, h2⟩ ↦ ⟨h1, by rwa [hinner_eq]⟩,
-        fun ⟨h1, h2⟩ ↦ ⟨h1, hlast_eq y, by rwa [← hinner_eq]⟩⟩
-    have hres : (μHE[N - 1] : Measure E).restrict (sigmaOneBall hN2 R) =
-        ((volume : Measure H).map emb).restrict (sigmaOneBall hN2 R) := by
-      have hfin : Module.finrank ℝ E - 1 = N - 1 := by
-        dsimp only [E]
-        rw [finrank_euclideanSpace_fin]
-      rw [← Measure.restrict_restrict_of_subset hsub, ← hfin,
-        TauCeti.euclideanHausdorffMeasure_restrict_setOf_inner_eq hν 0]
-      simp [emb]
+  by_cases hN3 : 3 ≤ N
+  · let ν := inwardUnitNormal hN
+    have hν : ‖ν‖ = 1 := norm_inwardUnitNormal hN
+    let H := (ℝ ∙ ν)ᗮ
+    have hν0 : ν ≠ 0 := norm_ne_zero_iff.mp (hν ▸ one_ne_zero)
+    have : Fact (Module.finrank ℝ E = (N - 1) + 1) :=
+      ⟨by rw [finrank_euclideanSpace_fin]; omega⟩
+    have hfinH : Module.finrank ℝ H = N - 1 :=
+      Submodule.finrank_orthogonal_span_singleton (n := N - 1) hν0
+    have hdimH : 2 ≤ Module.finrank ℝ H := by omega
+    have he1_mem : EuclideanSpace.single (firstIdx hN) (1 : ℝ) ∈ H := by
+      rw [Submodule.mem_orthogonal_singleton_iff_inner_left]
+      dsimp only [ν]; rw [inner_inwardUnitNormal]; simp [firstIdx_ne_lastIdx hN]
+    let νH : H := ⟨EuclideanSpace.single (firstIdx hN) 1, he1_mem⟩
+    have hνH : ‖νH‖ = 1 := by simp [νH]
+    let gH : H → ℝ := fun y ↦ g (y : E)
+    have hgH : ContDiff ℝ 1 gH := hg.comp H.subtypeL.contDiff
+    have hdiv := EllipticPDE.integral_inner_self_gradient_halfBall hdimH hνH hR hgH.contDiffOn
+    let emb : H → E := Subtype.val
+    have hemb_meas : MeasurableEmbedding emb :=
+      H.isClosed_of_finiteDimensional.isClosedEmbedding_subtypeVal.measurableEmbedding
+    have hemb_range : range emb = {x : E | ⟪x, ν⟫_ℝ = 0} := by
+      ext x; simp [emb, H, Submodule.mem_orthogonal_singleton_iff_inner_left]
+    have hinner_eq : ∀ y : H, ⟪y, νH⟫_ℝ = (y : E) (firstIdx hN) := fun y ↦ by
+      change ⟪(y : E), EuclideanSpace.single (firstIdx hN) 1⟫_ℝ = _
+      simp [EuclideanSpace.inner_single_right]
+    have hlast_eq : ∀ y : H, (y : E) (lastIdx hN) = 0 := fun y ↦ by
+      rw [← inner_inwardUnitNormal hN]
+      exact Submodule.mem_orthogonal_singleton_iff_inner_left.mp y.2
+    have hball_transport : ∀ φ : E → ℝ,
+        (∫ y in Metric.ball (0 : H) R ∩ {y : H | 0 < ⟪y, νH⟫_ℝ}, φ (emb y)) =
+          ∫ x in sigmaOneBall hN R, φ x ∂μHE[N - 1] := by
+      intro φ
+      have hsub : sigmaOneBall hN R ⊆ {x : E | ⟪x, ν⟫_ℝ = 0} := fun x hx ↦ by
+        change ⟪x, ν⟫_ℝ = 0; dsimp only [ν]; rw [inner_inwardUnitNormal]
+        exact ((mem_sigmaOne_iff hN).mp hx.2).1
+      have hpre : emb ⁻¹' (sigmaOneBall hN R) =
+          Metric.ball (0 : H) R ∩ {y : H | 0 < ⟪y, νH⟫_ℝ} := by
+        ext y
+        simp only [emb, sigmaOneBall_def, sigmaOne_def, mem_preimage, mem_inter_iff,
+          mem_ball_zero_iff, Submodule.norm_coe, mem_ofPred_eq]
+        exact ⟨fun ⟨h1, _, h2⟩ ↦ ⟨h1, by rwa [hinner_eq]⟩,
+          fun ⟨h1, h2⟩ ↦ ⟨h1, hlast_eq y, by rwa [← hinner_eq]⟩⟩
+      have hres : (μHE[N - 1] : Measure E).restrict (sigmaOneBall hN R) =
+          ((volume : Measure H).map emb).restrict (sigmaOneBall hN R) := by
+        have hfin : Module.finrank ℝ E - 1 = N - 1 := by
+          dsimp only [E]; rw [finrank_euclideanSpace_fin]
+        rw [← Measure.restrict_restrict_of_subset hsub, ← hfin,
+          TauCeti.euclideanHausdorffMeasure_restrict_setOf_inner_eq hν 0]
+        simp [emb]; rfl
+      rw [hres, hemb_meas.restrict_map, hpre, hemb_meas.integral_map]
+    have hsphere_transport : ∀ φ : E → ℝ,
+        (∫ y in Metric.sphere (0 : H) R ∩ {y : H | 0 < ⟪y, νH⟫_ℝ},
+          φ (emb y) ∂μHE[Module.finrank ℝ H - 1]) =
+        ∫ x in sigmaOneSphere hN R, φ x ∂μHE[N - 2] := by
+      intro φ
+      have hfin2 : Module.finrank ℝ H - 1 = N - 2 := by omega
+      have hsub : sigmaOneSphere hN R ⊆ range emb := by
+        rw [hemb_range]; intro x hx; change ⟪x, ν⟫_ℝ = 0
+        dsimp only [ν]; rw [inner_inwardUnitNormal]; exact ((mem_sigmaOne_iff hN).mp hx.2).1
+      have hpre : emb ⁻¹' (sigmaOneSphere hN R) =
+          Metric.sphere (0 : H) R ∩ {y : H | 0 < ⟪y, νH⟫_ℝ} := by
+        ext y
+        simp only [emb, sigmaOneSphere_def, sigmaOne_def, mem_preimage, mem_inter_iff,
+          mem_sphere_zero_iff_norm, Submodule.norm_coe, mem_ofPred_eq]
+        exact ⟨fun ⟨h1, _, h2⟩ ↦ ⟨h1, by rwa [hinner_eq]⟩,
+          fun ⟨h1, h2⟩ ↦ ⟨h1, hlast_eq y, by rwa [← hinner_eq]⟩⟩
+      have hmap : (μHE[N - 2] : Measure H).map emb =
+          (μHE[N - 2] : Measure E).restrict (range emb) :=
+        isometry_subtype_coe.map_euclideanHausdorffMeasure
+      have hres : (μHE[N - 2] : Measure E).restrict (sigmaOneSphere hN R) =
+          ((μHE[N - 2] : Measure H).map emb).restrict (sigmaOneSphere hN R) := by
+        rw [hmap, Measure.restrict_restrict_of_subset hsub]
+      rw [hfin2] at hdiv ⊢
+      rw [hres, hemb_meas.restrict_map, hpre, hemb_meas.integral_map]
+    have hgrad_eq : ∀ y : H, ⟪y, gradient gH y⟫_ℝ = ⟪emb y, gradient g (emb y)⟫_ℝ := fun y ↦ by
+      have hchain : HasFDerivAt gH ((fderiv ℝ g (emb y)).comp H.subtypeL) y :=
+        ((hg.differentiable one_ne_zero) (emb y)).hasFDerivAt.comp y H.subtypeL.hasFDerivAt
+      rw [real_inner_comm, inner_gradient_left, hchain.fderiv, ContinuousLinearMap.comp_apply,
+        ← inner_gradient_left, real_inner_comm (gradient g (emb y))]
       rfl
-    rw [hres, hemb_meas.restrict_map, hpre, hemb_meas.integral_map]
-  have hsphere_transport : ∀ φ : E → ℝ,
-      (∫ y in Metric.sphere (0 : H) R ∩ {y : H | 0 < ⟪y, νH⟫_ℝ},
-        φ (emb y) ∂μHE[Module.finrank ℝ H - 1]) =
-      ∫ x in sigmaOneSphere hN2 R, φ x ∂μHE[N - 2] := by
-    intro φ
-    have hfin2 : Module.finrank ℝ H - 1 = N - 2 := by omega
-    have hsub : sigmaOneSphere hN2 R ⊆ range emb := by
-      rw [hemb_range]
-      intro x hx
-      change ⟪x, ν⟫_ℝ = 0
-      dsimp only [ν]
-      rw [inner_inwardUnitNormal]
-      exact ((mem_sigmaOne_iff hN2).mp hx.2).1
-    have hpre : emb ⁻¹' (sigmaOneSphere hN2 R) =
-        Metric.sphere (0 : H) R ∩ {y : H | 0 < ⟪y, νH⟫_ℝ} := by
-      ext y
-      simp only [emb, sigmaOneSphere_def, sigmaOne_def, mem_preimage, mem_inter_iff,
-        mem_sphere_zero_iff_norm, Submodule.norm_coe, mem_ofPred_eq]
-      exact ⟨fun ⟨h1, _, h2⟩ ↦ ⟨h1, by rwa [hinner_eq]⟩,
-        fun ⟨h1, h2⟩ ↦ ⟨h1, hlast_eq y, by rwa [← hinner_eq]⟩⟩
-    have hmap : (μHE[N - 2] : Measure H).map emb =
-        (μHE[N - 2] : Measure E).restrict (range emb) :=
-      isometry_subtype_coe.map_euclideanHausdorffMeasure
-    have hres : (μHE[N - 2] : Measure E).restrict (sigmaOneSphere hN2 R) =
-        ((μHE[N - 2] : Measure H).map emb).restrict (sigmaOneSphere hN2 R) := by
-      rw [hmap, Measure.restrict_restrict_of_subset hsub]
-    rw [hfin2] at hdiv ⊢
-    rw [hres, hemb_meas.restrict_map, hpre, hemb_meas.integral_map]
-  have hgrad_eq : ∀ y : H, ⟪y, gradient gH y⟫_ℝ = ⟪emb y, gradient g (emb y)⟫_ℝ := fun y ↦ by
-    have hchain : HasFDerivAt gH ((fderiv ℝ g (emb y)).comp H.subtypeL) y :=
-      ((hg.differentiable one_ne_zero) (emb y)).hasFDerivAt.comp y H.subtypeL.hasFDerivAt
-    rw [real_inner_comm, inner_gradient_left, hchain.fderiv, ContinuousLinearMap.comp_apply,
-      ← inner_gradient_left, real_inner_comm (gradient g (emb y))]
-    rfl
-  have hmeasH : MeasurableSet (Metric.ball (0 : H) R ∩ {y : H | 0 < ⟪y, νH⟫_ℝ}) :=
-    measurableSet_ball.inter
-      (isOpen_lt continuous_const (continuous_id.inner continuous_const)).measurableSet
-  rw [setIntegral_congr_fun hmeasH (fun y _ ↦ hgrad_eq y),
-    hball_transport (fun x ↦ ⟪x, gradient g x⟫_ℝ), hball_transport g, hsphere_transport g,
-    hfinH, Nat.cast_sub (by omega), Nat.cast_one] at hdiv
-  exact hdiv
+    have hmeasH : MeasurableSet (Metric.ball (0 : H) R ∩ {y : H | 0 < ⟪y, νH⟫_ℝ}) :=
+      measurableSet_ball.inter
+        (isOpen_lt continuous_const (continuous_id.inner continuous_const)).measurableSet
+    rw [setIntegral_congr_fun hmeasH (fun y _ ↦ hgrad_eq y),
+      hball_transport (fun x ↦ ⟪x, gradient g x⟫_ℝ), hball_transport g, hsphere_transport g,
+      hfinH, Nat.cast_sub (by omega), Nat.cast_one] at hdiv
+    exact hdiv
+  · have hN2eq : N = 2 := by omega
+    let e₀ : EuclideanSpace ℝ (Fin N) := EuclideanSpace.single (firstIdx hN) 1
+    have he₀ : ‖e₀‖ = 1 := by dsimp [e₀]; simp
+    have he₀_first : e₀ (firstIdx hN) = 1 := by simp [e₀, EuclideanSpace.single]
+    have he₀_last : e₀ (lastIdx hN) = 0 := by
+      simp [e₀, EuclideanSpace.single, (firstIdx_ne_lastIdx hN).symm]
+    let γ : ℝ → E := fun t ↦ t • e₀
+    have hγ_iso : Isometry γ := Isometry.of_dist_eq fun t s ↦ by
+      simp [γ, dist_eq_norm, ← sub_smul, norm_smul, he₀]
+    have hγ_emb : MeasurableEmbedding γ := hγ_iso.isClosedEmbedding.measurableEmbedding
+    have hx_eq : ∀ x : E, x (lastIdx hN) = 0 → x = γ (x (firstIdx hN)) := fun x hx ↦ by
+      ext i
+      have hi : i = firstIdx hN ∨ i = lastIdx hN := by
+        have h0 : (firstIdx hN : ℕ) = 0 := rfl
+        have h1 : (lastIdx hN : ℕ) = N - 1 := rfl
+        rcases Nat.eq_zero_or_pos i.1 with hi0 | hi_pos
+        · exact Or.inl (Fin.ext (hi0.trans h0.symm))
+        · exact Or.inr (Fin.ext (by omega))
+      rcases hi with rfl | rfl
+      · simp [γ, he₀_first]
+      · simp [γ, hx, he₀_last]
+    have hsub_ball : sigmaOneBall hN R ⊆ range γ := fun x hx ↦
+      ⟨x (firstIdx hN), (hx_eq x ((mem_sigmaOne_iff hN).mp hx.2).1).symm⟩
+    have hpre_ball : γ ⁻¹' (sigmaOneBall hN R) = Set.Ioo 0 R := by
+      ext t
+      have ht_first : (γ t) (firstIdx hN) = t := by simp [γ, he₀_first]
+      have ht_last : (γ t) (lastIdx hN) = 0 := by simp [γ, he₀_last]
+      have hnorm : ‖γ t‖ = |t| := by simp [γ, norm_smul, he₀]
+      simp only [sigmaOneBall_def, sigmaOne_def, mem_preimage, mem_inter_iff,
+        mem_ball_zero_iff, mem_Ioo]
+      rw [hnorm, mem_ofPred_eq, ht_last, ht_first]
+      exact ⟨fun ⟨ht, _, h0⟩ ↦ ⟨h0, (abs_lt.mp ht).2⟩,
+        fun ⟨h0, ht⟩ ↦ ⟨abs_lt.mpr ⟨by linarith, ht⟩, rfl, h0⟩⟩
+    have hball_tr : ∀ φ : E → ℝ,
+        (∫ x in sigmaOneBall hN R, φ x ∂μHE[N - 1]) = ∫ t in Set.Ioo 0 R, φ (γ t) := by
+      intro φ
+      have hres : (μHE[N - 1] : Measure E).restrict (sigmaOneBall hN R) =
+          ((volume : Measure ℝ).map γ).restrict (sigmaOneBall hN R) := by
+        have hvol : (volume : Measure ℝ) = μHE[1] :=
+          (InnerProductSpace.euclideanHausdorffMeasure_eq_volume (V := ℝ)).symm.trans
+            (by simp [Module.finrank_self])
+        rw [show N - 1 = 1 by omega, hvol, hγ_iso.map_euclideanHausdorffMeasure,
+          Measure.restrict_restrict_of_subset hsub_ball]
+      rw [hres, hγ_emb.restrict_map, hpre_ball, hγ_emb.integral_map]
+    have hsph_eq : sigmaOneSphere hN R = {γ R} := by
+      ext x; constructor
+      · intro hx
+        have h0 := ((mem_sigmaOne_iff hN).mp hx.2).1
+        have h1 := ((mem_sigmaOne_iff hN).mp hx.2).2
+        have hn : ‖x‖ = R := by simpa [dist_zero_right] using hx.1
+        rw [hx_eq x h0] at hn ⊢
+        have hnorm : ‖γ (x (firstIdx hN))‖ = x (firstIdx hN) := by
+          simp [γ, norm_smul, he₀, abs_of_pos h1]
+        rw [hnorm] at hn; simp [hn]
+      · intro hx; rw [mem_singleton_iff.mp hx]
+        refine ⟨?_, ?_⟩
+        · simp [γ, norm_smul, he₀, abs_of_pos hR]
+        · simp [γ, mem_sigmaOne_iff, he₀_first, he₀_last, hR]
+    let f : ℝ → ℝ := fun t ↦ g (γ t)
+    have hf_deriv : ∀ t : ℝ, HasDerivAt f (⟪e₀, gradient g (γ t)⟫_ℝ) t := fun t ↦ by
+      have hd := ((hg.differentiable one_ne_zero) (γ t)).hasFDerivAt.comp_hasDerivAt t
+        ((hasDerivAt_id t).smul_const e₀)
+      simpa [f, γ, Function.comp_def, inner_gradient_left, real_inner_comm] using hd
+    have hgrad_cont : Continuous (gradient g) :=
+      (InnerProductSpace.toDual ℝ E).symm.continuous.comp (hg.continuous_fderiv one_ne_zero)
+    have hibp := intervalIntegral.integral_mul_deriv_eq_deriv_mul
+      (fun t _ ↦ hasDerivAt_id t) (fun t _ ↦ hf_deriv t)
+      (continuous_one.intervalIntegrable 0 R)
+      ((continuous_const.inner (hgrad_cont.comp hγ_iso.continuous)).intervalIntegrable 0 R)
+    have hcongr_lhs : (∫ x in sigmaOneBall hN R, ⟪x, gradient g x⟫_ℝ ∂μHE[N - 1]) =
+        ∫ t in (0 : ℝ)..R, t * ⟪e₀, gradient g (γ t)⟫_ℝ := by
+      rw [hball_tr (fun x ↦ ⟪x, gradient g x⟫_ℝ), ← integral_Ioc_eq_integral_Ioo,
+        ← intervalIntegral.integral_of_le hR.le]
+      simp [γ]
+    have hcongr_rhs : (∫ x in sigmaOneBall hN R, g x ∂μHE[N - 1]) = ∫ t in (0 : ℝ)..R, f t := by
+      rw [hball_tr g, ← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le hR.le]
+    have hsph_val : (∫ x in sigmaOneSphere hN R, g x ∂μHE[N - 2]) = f R := by
+      rw [hsph_eq, show N - 2 = 0 by omega, Measure.euclideanHausdorffMeasure_zero,
+        Measure.restrict_singleton, integral_smul_measure, integral_dirac,
+        Measure.hausdorffMeasure_zero_singleton, ENNReal.toReal_one, one_smul]
+    simp only [id_eq, one_mul, zero_mul, sub_zero] at hibp
+    have hN2R : (N : ℝ) = 2 := by exact_mod_cast hN2eq
+    rw [hcongr_lhs, hcongr_rhs, hsph_val, hN2R, hibp]; ring
 
 /-! ### Half-Ball Pohozaev and Energy Identities -/
 
-/-- **Lemma 4.1 (`\label{l4}`, `\eqref{j}`): Half-ball Pohozaev identity.**
-For $N \ge 3$, $p, q > 1$, $R > 0$, and any classical $C^2(\overline{\mathbb{R}^N_+})$ solution
+/-- **Lemma 4.1 (Eq. (4.1)): Half-ball Pohozaev identity.**
+For $N \ge 2$, $p, q > 1$, $R > 0$, and any classical $C^2(\overline{\mathbb{R}^N_+})$ solution
 $u$ of either the mixed Neumann problem or the mixed Dirichlet–Neumann problem,
 $$\begin{aligned}
 \frac{N - 2}{2} &\int_{B_R^+} |\nabla u|^2 + \frac{N}{2}\lambda \int_{B_R^+} u^2
@@ -678,27 +751,26 @@ $$\begin{aligned}
   - \frac{R}{p + 1} \int_{\partial^+ B_R^+} |u|^{p+1}
   - \frac{R}{q + 1} \int_{\partial B_R \cap \Sigma_1} |u|^{q+1}.
 \end{aligned}$$ -/
-private lemma euc_finrank_props {N : ℕ} (hN : 3 ≤ N) :
+private lemma euc_finrank_props {N : ℕ} (hN : 2 ≤ N) :
     2 ≤ Module.finrank ℝ (EuclideanSpace ℝ (Fin N)) ∧
     Module.finrank ℝ (EuclideanSpace ℝ (Fin N)) - 1 = N - 1 := by
   have hfin : Module.finrank ℝ (EuclideanSpace ℝ (Fin N)) = N := finrank_euclideanSpace_fin
   exact ⟨by omega, by omega⟩
 
-public theorem pohozaev_halfBall_identity {N : ℕ} (hN : 3 ≤ N) {p q lam : ℝ}
+public theorem pohozaev_halfBall_identity {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
     (hp : 1 < p) (hq : 1 < q) {R : ℝ} (hR : 0 < R)
-    {u : EuclideanSpace ℝ (Fin N) → ℝ}
-    (hu : IsHalfSpaceMixedSol (by omega) p q lam u) :
-    ((N : ℝ) - 2) / 2 * (∫ x in halfBall (by omega) R, ‖gradient u x‖ ^ 2) +
-      (N : ℝ) / 2 * lam * (∫ x in halfBall (by omega) R, u x ^ 2) -
-      (N : ℝ) / (p + 1) * (∫ x in halfBall (by omega) R, |u x| ^ (p + 1)) -
+    {u : EuclideanSpace ℝ (Fin N) → ℝ} (hu : IsHalfSpaceMixedSol hN p q lam u) :
+    ((N : ℝ) - 2) / 2 * (∫ x in halfBall hN R, ‖gradient u x‖ ^ 2) +
+      (N : ℝ) / 2 * lam * (∫ x in halfBall hN R, u x ^ 2) -
+      (N : ℝ) / (p + 1) * (∫ x in halfBall hN R, |u x| ^ (p + 1)) -
       ((N : ℝ) - 1) / (q + 1) *
-        (∫ x in sigmaOneBall (by omega) R, |u x| ^ (q + 1) ∂μHE[N - 1]) =
-    R / 2 * (∫ x in halfSphere (by omega) R, ‖gradient u x‖ ^ 2 ∂μHE[N - 1]) -
-      R * (∫ x in halfSphere (by omega) R, ⟪gradient u x, R⁻¹ • x⟫_ℝ ^ 2 ∂μHE[N - 1]) +
-      R / 2 * lam * (∫ x in halfSphere (by omega) R, u x ^ 2 ∂μHE[N - 1]) -
-      R / (p + 1) * (∫ x in halfSphere (by omega) R, |u x| ^ (p + 1) ∂μHE[N - 1]) -
-      R / (q + 1) * (∫ x in sigmaOneSphere (by omega) R, |u x| ^ (q + 1) ∂μHE[N - 2]) := by
-  have hN2 : 2 ≤ N := by omega
+        (∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1]) =
+    R / 2 * (∫ x in halfSphere hN R, ‖gradient u x‖ ^ 2 ∂μHE[N - 1]) -
+      R * (∫ x in halfSphere hN R, ⟪gradient u x, R⁻¹ • x⟫_ℝ ^ 2 ∂μHE[N - 1]) +
+      R / 2 * lam * (∫ x in halfSphere hN R, u x ^ 2 ∂μHE[N - 1]) -
+      R / (p + 1) * (∫ x in halfSphere hN R, |u x| ^ (p + 1) ∂μHE[N - 1]) -
+      R / (q + 1) * (∫ x in sigmaOneSphere hN R, |u x| ^ (q + 1) ∂μHE[N - 2]) := by
+  let hN2 := hN
   let E := EuclideanSpace ℝ (Fin N)
   let ν := inwardUnitNormal hN2
   have hν : ‖ν‖ = 1 := norm_inwardUnitNormal hN2
@@ -940,22 +1012,20 @@ $B_R^+$ gives
 $$\int_{B_R^+} |\nabla u|^2 + \lambda \int_{B_R^+} u^2 - \int_{B_R^+} |u|^{p+1}
   - \int_{B_R \cap \Sigma_1} |u|^{q+1}
   = \int_{\partial^+ B_R^+} u \left\langle \nabla u, \frac{x}{R} \right\rangle.$$ -/
-public theorem energy_halfBall_identity {N : ℕ} (hN : 3 ≤ N) {p q lam : ℝ}
+public theorem energy_halfBall_identity {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
     (hp : 1 < p) (hq : 1 < q) {R : ℝ} (hR : 0 < R)
-    {u : EuclideanSpace ℝ (Fin N) → ℝ}
-    (hu : IsHalfSpaceMixedSol (by omega) p q lam u) :
-    (∫ x in halfBall (by omega) R, ‖gradient u x‖ ^ 2) +
-      lam * (∫ x in halfBall (by omega) R, u x ^ 2) -
-      (∫ x in halfBall (by omega) R, |u x| ^ (p + 1)) -
-      (∫ x in sigmaOneBall (by omega) R, |u x| ^ (q + 1) ∂μHE[N - 1]) =
-    ∫ x in halfSphere (by omega) R, u x * ⟪gradient u x, R⁻¹ • x⟫_ℝ ∂μHE[N - 1] := by
+    {u : EuclideanSpace ℝ (Fin N) → ℝ} (hu : IsHalfSpaceMixedSol hN p q lam u) :
+    (∫ x in halfBall hN R, ‖gradient u x‖ ^ 2) +
+      lam * (∫ x in halfBall hN R, u x ^ 2) -
+      (∫ x in halfBall hN R, |u x| ^ (p + 1)) -
+      (∫ x in sigmaOneBall hN R, |u x| ^ (q + 1) ∂μHE[N - 1]) =
+    ∫ x in halfSphere hN R, u x * ⟪gradient u x, R⁻¹ • x⟫_ℝ ∂μHE[N - 1] := by
   obtain ⟨hdim, hfin1⟩ := euc_finrank_props hN
-  have hN2 : 2 ≤ N := by omega
+  let hN2 := hN
   let E := EuclideanSpace ℝ (Fin N)
   let ν := inwardUnitNormal hN2
   have hu_cd : ContDiffOn ℝ 2 u {x : E | 0 ≤ ⟪x, ν⟫_ℝ} := by
-    rw [← closedUpperHalfSpace_eq_setOf_inner_nonneg hN2]
-    exact hu.contDiffOn
+    rw [← closedUpperHalfSpace_eq_setOf_inner_nonneg hN2]; exact hu.contDiffOn
   obtain ⟨uExt, huExt, huExt_eq, hgrad_eq, _, hgrad_cont, _⟩ :=
     exists_contDiff_two_extension hN2 hu.contDiffOn
   have hgreen := EllipticPDE.integral_mul_laplacian_halfBall hdim (norm_inwardUnitNormal hN2) hR
@@ -996,8 +1066,7 @@ public theorem energy_halfBall_identity {N : ℕ} (hN : 3 ≤ N) {p q lam : ℝ}
       rcases hu with hneu | hdir
       · have hneu' : fderivWithin ℝ u {y : E | 0 ≤ ⟪y, ν⟫_ℝ} x (-ν) = 0 := by
           simpa [outwardNormalDeriv_def, outwardUnitNormal_def, hset] using hneu.2.2.2 x hx.2
-        rw [map_neg, neg_eq_zero] at hneu'
-        simp [hneu']
+        rw [map_neg, neg_eq_zero] at hneu'; simp [hneu']
       · simp [hdir.2.2.2 x hx.2]
     have hS1_eq : (∫ x in sigmaOneBall hN2 R,
         u x * fderivWithin ℝ u {y : E | 0 ≤ ⟪y, ν⟫_ℝ} x ν ∂μHE[N - 1]) =
@@ -1014,18 +1083,15 @@ public theorem energy_halfBall_identity {N : ℕ} (hN : 3 ≤ N) {p q lam : ℝ}
         rw [← sq, ← sq_abs, ← Real.rpow_natCast |u x| 2, ← Real.rpow_add_of_nonneg (abs_nonneg _)
           (by linarith : 0 ≤ q - 1) (by norm_num)]
         ring_nf
-      calc
-        u x * -(|u x| ^ (q - 1) * u x) = -(|u x| ^ (q - 1) * (u x * u x)) := by ring
+      calc u x * -(|u x| ^ (q - 1) * u x) = -(|u x| ^ (q - 1) * (u x * u x)) := by ring
         _ = -(|u x| ^ (q + 1)) := by rw [hpow]
     rw [hS1_eq, hS2_zero, add_zero]
   have hint_g2 : IntegrableOn (fun x : E ↦ ‖gradient u x‖ ^ 2) (halfBall hN2 R) :=
     integrableOn_halfBall_of_cont hN2 R (hgrad_cont.norm.pow 2)
       fun x hx ↦ by dsimp only [Pi.pow_apply]; rw [hgrad_eq hx.2]
   have hint_u2 : IntegrableOn (fun x : E ↦ u x ^ 2) (halfBall hN2 R) :=
-    integrableOn_halfBall_of_cont hN2 R (huExt.continuous.pow 2)
-      fun x hx ↦ by
-        dsimp only [Pi.pow_apply]
-        rw [huExt_eq (upperHalfSpace_subset_closedUpperHalfSpace hN2 hx.2)]
+    integrableOn_halfBall_of_cont hN2 R (huExt.continuous.pow 2) fun x hx ↦ by
+      dsimp only [Pi.pow_apply]; rw [huExt_eq (upperHalfSpace_subset_closedUpperHalfSpace hN2 hx.2)]
   have hint_up : IntegrableOn (fun x : E ↦ |u x| ^ (p + 1)) (halfBall hN2 R) :=
     integrableOn_halfBall_of_cont hN2 R
       ((contDiff_abs_rpow (by linarith : 2 < p + 1)).continuous.comp huExt.continuous)
@@ -1037,8 +1103,7 @@ public theorem energy_halfBall_identity {N : ℕ} (hN : 3 ≤ N) {p q lam : ℝ}
   have hpde_ball :
       (∫ x in halfBall hN2 R, (u x * Δ u x + ⟪gradient u x, gradient u x⟫_ℝ)) =
       (∫ x in halfBall hN2 R, ‖gradient u x‖ ^ 2) +
-        lam * (∫ x in halfBall hN2 R, u x ^ 2) -
-        (∫ x in halfBall hN2 R, |u x| ^ (p + 1)) := by
+        lam * (∫ x in halfBall hN2 R, u x ^ 2) - (∫ x in halfBall hN2 R, |u x| ^ (p + 1)) := by
     rw [← integral_const_mul, ← integral_add hint_g2 (hint_u2.const_mul lam),
       ← integral_sub hint_sum hint_up]
     refine setIntegral_congr_fun (measurableSet_halfBall hN2 R) fun x hx ↦ ?_
@@ -1047,49 +1112,46 @@ public theorem energy_halfBall_identity {N : ℕ} (hN : 3 ≤ N) {p q lam : ℝ}
         (by linarith : 0 ≤ p - 1) (by norm_num)]
       ring_nf
     rw [real_inner_self_eq_norm_sq]
-    calc
-      u x * Δ u x + ‖gradient u x‖ ^ 2
+    calc u x * Δ u x + ‖gradient u x‖ ^ 2
         = ‖gradient u x‖ ^ 2 + lam * u x ^ 2 - (-Δ u x + lam * u x) * u x := by ring
       _ = ‖gradient u x‖ ^ 2 + lam * u x ^ 2 - |u x| ^ (p + 1) := by
-            rw [hu.pde_eq hx.2, mul_assoc, hpow]
-  rw [hpde_ball, hflat_split] at hgreen
-  linarith
+          rw [hu.pde_eq hx.2, mul_assoc, hpow]
+  rw [hpde_ball, hflat_split] at hgreen; linarith
 
 /-! ### Global Half-Space Pohozaev and Energy Identities -/
 
 /-- Shared radial exhaustion sequence $R_n \to \infty$ along which all spherical boundary terms
-in `\eqref{j}` and the half-ball energy identity vanish, while the half-ball and $\Sigma_1$-disk
+in Eq. (4.1) and the half-ball energy identity vanish, while the half-ball and $\Sigma_1$-disk
 integrals converge to their global half-space values. -/
-private lemma exists_seq_halfSpace_polar_tail {N : ℕ} (hN : 3 ≤ N) {p q lam : ℝ}
+private lemma exists_seq_halfSpace_polar_tail {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
     (hp : 1 < p) (hq : 1 < q) (hlam : 0 < lam)
-    {u : EuclideanSpace ℝ (Fin N) → ℝ}
-    (hu : IsHalfSpaceMixedSol (by omega) p q lam u)
-    (hint_grad : IntegrableOn (fun x ↦ ‖gradient u x‖ ^ 2) (upperHalfSpace (by omega)))
-    (hint_u2 : IntegrableOn (fun x ↦ u x ^ 2) (upperHalfSpace (by omega)))
-    (hint_up : IntegrableOn (fun x ↦ |u x| ^ (p + 1)) (upperHalfSpace (by omega)))
-    (hint_uq : IntegrableOn (fun x ↦ |u x| ^ (q + 1)) (sigmaOne (by omega)) μHE[N - 1]) :
+    {u : EuclideanSpace ℝ (Fin N) → ℝ} (hu : IsHalfSpaceMixedSol hN p q lam u)
+    (hint_grad : IntegrableOn (fun x ↦ ‖gradient u x‖ ^ 2) (upperHalfSpace hN))
+    (hint_u2 : IntegrableOn (fun x ↦ u x ^ 2) (upperHalfSpace hN))
+    (hint_up : IntegrableOn (fun x ↦ |u x| ^ (p + 1)) (upperHalfSpace hN))
+    (hint_uq : IntegrableOn (fun x ↦ |u x| ^ (q + 1)) (sigmaOne hN) μHE[N - 1]) :
     ∃ R : ℕ → ℝ, (∀ n, 0 < R n) ∧
-      Tendsto (fun n ↦ ∫ x in halfBall (by omega) (R n), ‖gradient u x‖ ^ 2)
-        atTop (𝓝 (∫ x in upperHalfSpace (by omega), ‖gradient u x‖ ^ 2)) ∧
-      Tendsto (fun n ↦ ∫ x in halfBall (by omega) (R n), u x ^ 2)
-        atTop (𝓝 (∫ x in upperHalfSpace (by omega), u x ^ 2)) ∧
-      Tendsto (fun n ↦ ∫ x in halfBall (by omega) (R n), |u x| ^ (p + 1))
-        atTop (𝓝 (∫ x in upperHalfSpace (by omega), |u x| ^ (p + 1))) ∧
-      Tendsto (fun n ↦ ∫ x in sigmaOneBall (by omega) (R n), |u x| ^ (q + 1) ∂μHE[N - 1])
-        atTop (𝓝 (∫ x in sigmaOne (by omega), |u x| ^ (q + 1) ∂μHE[N - 1])) ∧
-      Tendsto (fun n ↦ R n / 2 * (∫ x in halfSphere (by omega) (R n),
+      Tendsto (fun n ↦ ∫ x in halfBall hN (R n), ‖gradient u x‖ ^ 2)
+        atTop (𝓝 (∫ x in upperHalfSpace hN, ‖gradient u x‖ ^ 2)) ∧
+      Tendsto (fun n ↦ ∫ x in halfBall hN (R n), u x ^ 2)
+        atTop (𝓝 (∫ x in upperHalfSpace hN, u x ^ 2)) ∧
+      Tendsto (fun n ↦ ∫ x in halfBall hN (R n), |u x| ^ (p + 1))
+        atTop (𝓝 (∫ x in upperHalfSpace hN, |u x| ^ (p + 1))) ∧
+      Tendsto (fun n ↦ ∫ x in sigmaOneBall hN (R n), |u x| ^ (q + 1) ∂μHE[N - 1])
+        atTop (𝓝 (∫ x in sigmaOne hN, |u x| ^ (q + 1) ∂μHE[N - 1])) ∧
+      Tendsto (fun n ↦ R n / 2 * (∫ x in halfSphere hN (R n),
         ‖gradient u x‖ ^ 2 ∂μHE[N - 1])) atTop (𝓝 0) ∧
-      Tendsto (fun n ↦ R n * (∫ x in halfSphere (by omega) (R n),
+      Tendsto (fun n ↦ R n * (∫ x in halfSphere hN (R n),
         ⟪gradient u x, (R n)⁻¹ • x⟫_ℝ ^ 2 ∂μHE[N - 1])) atTop (𝓝 0) ∧
-      Tendsto (fun n ↦ R n / 2 * lam * (∫ x in halfSphere (by omega) (R n),
+      Tendsto (fun n ↦ R n / 2 * lam * (∫ x in halfSphere hN (R n),
         u x ^ 2 ∂μHE[N - 1])) atTop (𝓝 0) ∧
-      Tendsto (fun n ↦ R n / (p + 1) * (∫ x in halfSphere (by omega) (R n),
+      Tendsto (fun n ↦ R n / (p + 1) * (∫ x in halfSphere hN (R n),
         |u x| ^ (p + 1) ∂μHE[N - 1])) atTop (𝓝 0) ∧
-      Tendsto (fun n ↦ R n / (q + 1) * (∫ x in sigmaOneSphere (by omega) (R n),
+      Tendsto (fun n ↦ R n / (q + 1) * (∫ x in sigmaOneSphere hN (R n),
         |u x| ^ (q + 1) ∂μHE[N - 2])) atTop (𝓝 0) ∧
-      Tendsto (fun n ↦ ∫ x in halfSphere (by omega) (R n),
+      Tendsto (fun n ↦ ∫ x in halfSphere hN (R n),
         u x * ⟪gradient u x, (R n)⁻¹ • x⟫_ℝ ∂μHE[N - 1]) atTop (𝓝 0) := by
-  have hN2 : 2 ≤ N := by omega
+  let hN2 := hN
   let E := EuclideanSpace ℝ (Fin N)
   let ν := inwardUnitNormal hN2
   have hν : ‖ν‖ = 1 := norm_inwardUnitNormal hN2
@@ -1108,9 +1170,7 @@ private lemma exists_seq_halfSpace_polar_tail {N : ℕ} (hN : 3 ≤ N) {p q lam 
       (huExt.continuous.abs.mul hgrad_cont.norm)
   have hg₂_cont : Continuous g₂ :=
     (contDiff_abs_rpow (by linarith : 2 < q + 1)).continuous.comp huExt.continuous
-  have hg₁_nonneg : ∀ x, 0 ≤ g₁ x := fun x ↦ by
-    dsimp only [g₁]
-    positivity
+  have hg₁_nonneg : ∀ x, 0 ≤ g₁ x := fun x ↦ by dsimp only [g₁]; positivity
   have hg₂_nonneg : ∀ x, 0 ≤ g₂ x := fun x ↦ Real.rpow_nonneg (abs_nonneg _) _
   have hH_meas : MeasurableSet (upperHalfSpace hN2) := (isOpen_upperHalfSpace hN2).measurableSet
   have hg₁_eq : EqOn g₁ (fun x ↦
@@ -1134,44 +1194,36 @@ private lemma exists_seq_halfSpace_polar_tail {N : ℕ} (hN : 3 ≤ N) {p q lam 
   have hg₂_eq : EqOn g₂ (fun x ↦ |u x| ^ (q + 1)) (sigmaOne hN2) := fun x hx ↦ by
     simp [g₂, huExt_eq (sigmaOne_subset_closedUpperHalfSpace hN2 hx)]
   have hg₂_int : IntegrableOn g₂ (sigmaOne hN2) μHE[Module.finrank ℝ E - 1] := by
-    rw [hfin1]
-    exact hint_uq.congr_fun hg₂_eq.symm (measurableSet_sigmaOne hN2)
+    rw [hfin1]; exact hint_uq.congr_fun hg₂_eq.symm (measurableSet_sigmaOne hN2)
   obtain ⟨R, hmono, hpos, htop, hlim₁, hlim₂⟩ :=
     EllipticPDE.exists_seq_tendsto_atTop_joint_halfSpace_hyperplane_tail_tendsto_zero
       hdim hν hg₁_cont.measurable hg₁_nonneg hg₁_int (measurableSet_sigmaOne hN2) hS1_sub
       hg₂_cont.measurable hg₂_nonneg hg₂_int
   have hlim₁' : Tendsto
       (fun n ↦ R n * ∫ x in halfSphere hN2 (R n), g₁ x ∂μHE[N - 1]) atTop (𝓝 0) := by
-    convert hlim₁ using 2 with n
-    rw [halfSphere_eq_setOf_inner_pos hN2, hfin1]
+    convert hlim₁ using 2 with n; rw [halfSphere_eq_setOf_inner_pos hN2, hfin1]
   rw [hfin2] at hlim₂
-  have hlim₁_u : Tendsto
-      (fun n ↦ R n * ∫ x in halfSphere hN2 (R n),
-        (‖gradient u x‖ ^ 2 + lam * u x ^ 2 + |u x| ^ (p + 1) + |u x| * ‖gradient u x‖)
-          ∂μHE[N - 1])
-      atTop (𝓝 0) := by
-    refine hlim₁'.congr fun n ↦ ?_
-    congr 1
-    exact setIntegral_congr_fun (measurableSet_halfSphere hN2 (R n)) fun _ hx ↦ hg₁_eq hx.2
+  have hlim₁_u : Tendsto (fun n ↦ R n * ∫ x in halfSphere hN2 (R n),
+      (‖gradient u x‖ ^ 2 + lam * u x ^ 2 + |u x| ^ (p + 1) + |u x| * ‖gradient u x‖)
+        ∂μHE[N - 1]) atTop (𝓝 0) :=
+    hlim₁'.congr fun n ↦ congrArg (R n * ·)
+      (setIntegral_congr_fun (measurableSet_halfSphere hN2 (R n)) fun _ hx ↦ hg₁_eq hx.2)
   have hlim₂_u : Tendsto
       (fun n ↦ R n * ∫ x in sigmaOneSphere hN2 (R n), |u x| ^ (q + 1) ∂μHE[N - 2])
-      atTop (𝓝 0) := by
-    refine hlim₂.congr fun n ↦ ?_
-    congr 1
-    exact setIntegral_congr_fun (measurableSet_sigmaOneSphere hN2 (R n)) fun _ hx ↦ hg₂_eq hx.2
-  have hball_mono : Monotone (fun n ↦ halfBall hN2 (R n)) := fun m n hmn ↦
+      atTop (𝓝 0) :=
+    hlim₂.congr fun n ↦ congrArg (R n * ·)
+      (setIntegral_congr_fun (measurableSet_sigmaOneSphere hN2 (R n)) fun _ hx ↦ hg₂_eq hx.2)
+  have hball_mono : Monotone (fun n ↦ halfBall hN2 (R n)) := fun _ _ hmn ↦
     inter_subset_inter_left _ (Metric.ball_subset_ball (hmono.monotone hmn))
   have hball_union : (⋃ n, halfBall hN2 (R n)) = upperHalfSpace hN2 := by
-    ext x
-    simp only [mem_iUnion, halfBall_def, mem_inter_iff, mem_ball_zero_iff]
+    ext x; simp only [mem_iUnion, halfBall_def, mem_inter_iff, mem_ball_zero_iff]
     refine ⟨fun ⟨_, _, hxU⟩ ↦ hxU, fun hxU ↦ ?_⟩
     obtain ⟨n, hn⟩ := (tendsto_atTop.mp htop (‖x‖ + 1)).exists
     exact ⟨n, by linarith, hxU⟩
-  have hS1_ball_mono : Monotone (fun n ↦ sigmaOneBall hN2 (R n)) := fun m n hmn ↦
+  have hS1_ball_mono : Monotone (fun n ↦ sigmaOneBall hN2 (R n)) := fun _ _ hmn ↦
     inter_subset_inter_left _ (Metric.ball_subset_ball (hmono.monotone hmn))
   have hS1_ball_union : (⋃ n, sigmaOneBall hN2 (R n)) = sigmaOne hN2 := by
-    ext x
-    simp only [mem_iUnion, sigmaOneBall_def, mem_inter_iff, mem_ball_zero_iff]
+    ext x; simp only [mem_iUnion, sigmaOneBall_def, mem_inter_iff, mem_ball_zero_iff]
     refine ⟨fun ⟨_, _, hxS⟩ ↦ hxS, fun hxS ↦ ?_⟩
     obtain ⟨n, hn⟩ := (tendsto_atTop.mp htop (‖x‖ + 1)).exists
     exact ⟨n, by linarith, hxS⟩
@@ -1183,165 +1235,128 @@ private lemma exists_seq_halfSpace_polar_tail {N : ℕ} (hN : 3 ≤ N) {p q lam 
     (fun n ↦ measurableSet_halfBall hN2 (R n)) hball_mono (hball_union ▸ hint_up)
   have ht_uq := tendsto_setIntegral_of_monotone
     (fun n ↦ measurableSet_sigmaOneBall hN2 (R n)) hS1_ball_mono (hS1_ball_union ▸ hint_uq)
-  rw [hball_union] at ht_grad ht_u2 ht_up
-  rw [hS1_ball_union] at ht_uq
+  rw [hball_union] at ht_grad ht_u2 ht_up; rw [hS1_ball_union] at ht_uq
   have hint_g1_sph : ∀ n, IntegrableOn (fun x : E ↦
       ‖gradient u x‖ ^ 2 + lam * u x ^ 2 + |u x| ^ (p + 1) + |u x| * ‖gradient u x‖)
       (halfSphere hN2 (R n)) μHE[N - 1] := fun n ↦
     integrableOn_halfSphere_of_cont hN2 (hpos n) hg₁_cont fun _ hx ↦ hg₁_eq hx.2
-  have hterm1 : Tendsto
-      (fun n ↦ R n / 2 * (∫ x in halfSphere hN2 (R n), ‖gradient u x‖ ^ 2 ∂μHE[N - 1]))
-      atTop (𝓝 0) := by
-    have h0 : (1 / 2 : ℝ) * 0 = 0 := mul_zero _
+  have hterm1 : Tendsto (fun n ↦ R n / 2 *
+      (∫ x in halfSphere hN2 (R n), ‖gradient u x‖ ^ 2 ∂μHE[N - 1])) atTop (𝓝 0) := by
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
-      (h0 ▸ hlim₁_u.const_mul (1 / 2 : ℝ)) (fun n ↦ ?_) (fun n ↦ ?_)
-    · exact mul_nonneg (by linarith [hpos n])
-        (setIntegral_nonneg (measurableSet_halfSphere hN2 (R n)) fun _ _ ↦ sq_nonneg _)
-    · have hle : (∫ x in halfSphere hN2 (R n), ‖gradient u x‖ ^ 2 ∂μHE[N - 1]) ≤
-          ∫ x in halfSphere hN2 (R n),
-            (‖gradient u x‖ ^ 2 + lam * u x ^ 2 + |u x| ^ (p + 1) + |u x| * ‖gradient u x‖)
-              ∂μHE[N - 1] := by
-        refine setIntegral_mono_on
-          (integrableOn_halfSphere_of_cont hN2 (hpos n) (hgrad_cont.norm.pow 2)
-            fun x hx ↦ by dsimp only [Pi.pow_apply]; rw [hgrad_eq hx.2])
-          (hint_g1_sph n) (measurableSet_halfSphere hN2 (R n)) fun x _ ↦ ?_
-        have h1 : 0 ≤ lam * u x ^ 2 := mul_nonneg hlam.le (sq_nonneg _)
-        have h2 : 0 ≤ |u x| ^ (p + 1) := Real.rpow_nonneg (abs_nonneg _) _
-        have h3 : 0 ≤ |u x| * ‖gradient u x‖ := mul_nonneg (abs_nonneg _) (norm_nonneg _)
-        linarith
-      calc
-        R n / 2 * (∫ x in halfSphere hN2 (R n), ‖gradient u x‖ ^ 2 ∂μHE[N - 1])
-          = 1 / 2 * (R n * ∫ x in halfSphere hN2 (R n), ‖gradient u x‖ ^ 2 ∂μHE[N - 1]) := by ring
-        _ ≤ 1 / 2 * (R n * ∫ x in halfSphere hN2 (R n),
-              (‖gradient u x‖ ^ 2 + lam * u x ^ 2 + |u x| ^ (p + 1) + |u x| * ‖gradient u x‖)
-                ∂μHE[N - 1]) :=
-            mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hle (hpos n).le) (by norm_num)
-  have hterm2 : Tendsto
-      (fun n ↦ R n * (∫ x in halfSphere hN2 (R n),
-        ⟪gradient u x, (R n)⁻¹ • x⟫_ℝ ^ 2 ∂μHE[N - 1]))
-      atTop (𝓝 0) := by
-    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim₁_u
-      (fun n ↦ ?_) (fun n ↦ ?_)
-    · exact mul_nonneg (hpos n).le
-        (setIntegral_nonneg (measurableSet_halfSphere hN2 (R n)) fun _ _ ↦ sq_nonneg _)
-    · refine mul_le_mul_of_nonneg_left ?_ (hpos n).le
-      refine setIntegral_mono_on
-        (integrableOn_halfSphere_of_cont hN2 (hpos n)
-          ((hgrad_cont.inner (continuous_id.const_smul (R n)⁻¹)).pow 2)
-          fun x hx ↦ by
-            dsimp only [Pi.pow_apply]
-            rw [hgrad_eq hx.2]
-            rfl)
-        (hint_g1_sph n) (measurableSet_halfSphere hN2 (R n)) fun x hx ↦ ?_
-      have hnx : ‖x‖ = R n := by simpa [dist_zero_right] using hx.1
-      have hunit : ‖(R n)⁻¹ • x‖ = 1 := by
-        rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (hpos n).le), hnx,
-          inv_mul_cancel₀ (hpos n).ne']
-      have hcs : ⟪gradient u x, (R n)⁻¹ • x⟫_ℝ ^ 2 ≤ ‖gradient u x‖ ^ 2 := by
-        calc
-          ⟪gradient u x, (R n)⁻¹ • x⟫_ℝ ^ 2
-            = |⟪gradient u x, (R n)⁻¹ • x⟫_ℝ| ^ 2 := (sq_abs _).symm
-          _ ≤ (‖gradient u x‖ * ‖(R n)⁻¹ • x‖) ^ 2 :=
-              pow_le_pow_left₀ (abs_nonneg _) (abs_real_inner_le_norm _ _) 2
-          _ = ‖gradient u x‖ ^ 2 := by rw [hunit, mul_one]
+      (by simpa using hlim₁_u.const_mul (1 / 2 : ℝ))
+      (fun n ↦ mul_nonneg (by linarith [hpos n])
+        (setIntegral_nonneg (measurableSet_halfSphere hN2 (R n)) fun _ _ ↦ sq_nonneg _))
+      fun n ↦ ?_
+    have hle : (∫ x in halfSphere hN2 (R n), ‖gradient u x‖ ^ 2 ∂μHE[N - 1]) ≤
+        ∫ x in halfSphere hN2 (R n),
+          (‖gradient u x‖ ^ 2 + lam * u x ^ 2 + |u x| ^ (p + 1) + |u x| * ‖gradient u x‖)
+            ∂μHE[N - 1] := by
+      refine setIntegral_mono_on (integrableOn_halfSphere_of_cont hN2 (hpos n)
+        (hgrad_cont.norm.pow 2) fun x hx ↦ by dsimp only [Pi.pow_apply]; rw [hgrad_eq hx.2])
+        (hint_g1_sph n) (measurableSet_halfSphere hN2 (R n)) fun x _ ↦ ?_
       have h1 : 0 ≤ lam * u x ^ 2 := mul_nonneg hlam.le (sq_nonneg _)
       have h2 : 0 ≤ |u x| ^ (p + 1) := Real.rpow_nonneg (abs_nonneg _) _
       have h3 : 0 ≤ |u x| * ‖gradient u x‖ := mul_nonneg (abs_nonneg _) (norm_nonneg _)
       linarith
-  have hterm3 : Tendsto
-      (fun n ↦ R n / 2 * lam * (∫ x in halfSphere hN2 (R n), u x ^ 2 ∂μHE[N - 1]))
-      atTop (𝓝 0) := by
-    have h0 : (1 / 2 : ℝ) * 0 = 0 := mul_zero _
+    rw [div_eq_mul_inv, mul_comm (R n) 2⁻¹, mul_assoc]
+    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hle (hpos n).le) (by positivity)
+  have hterm2 : Tendsto (fun n ↦ R n * (∫ x in halfSphere hN2 (R n),
+      ⟪gradient u x, (R n)⁻¹ • x⟫_ℝ ^ 2 ∂μHE[N - 1])) atTop (𝓝 0) := by
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim₁_u
+      (fun n ↦ mul_nonneg (hpos n).le
+        (setIntegral_nonneg (measurableSet_halfSphere hN2 (R n)) fun _ _ ↦ sq_nonneg _))
+      fun n ↦ mul_le_mul_of_nonneg_left ?_ (hpos n).le
+    refine setIntegral_mono_on (integrableOn_halfSphere_of_cont hN2 (hpos n)
+      ((hgrad_cont.inner (continuous_id.const_smul (R n)⁻¹)).pow 2) fun x hx ↦ by
+        dsimp only [Pi.pow_apply]; rw [hgrad_eq hx.2]; rfl)
+      (hint_g1_sph n) (measurableSet_halfSphere hN2 (R n)) fun x hx ↦ ?_
+    have hnx : ‖x‖ = R n := by simpa [dist_zero_right] using hx.1
+    have hunit : ‖(R n)⁻¹ • x‖ = 1 := by
+      rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (hpos n).le), hnx,
+        inv_mul_cancel₀ (hpos n).ne']
+    have hcs : ⟪gradient u x, (R n)⁻¹ • x⟫_ℝ ^ 2 ≤ ‖gradient u x‖ ^ 2 := by
+      calc ⟪gradient u x, (R n)⁻¹ • x⟫_ℝ ^ 2
+          = |⟪gradient u x, (R n)⁻¹ • x⟫_ℝ| ^ 2 := (sq_abs _).symm
+        _ ≤ (‖gradient u x‖ * ‖(R n)⁻¹ • x‖) ^ 2 :=
+            pow_le_pow_left₀ (abs_nonneg _) (abs_real_inner_le_norm _ _) 2
+        _ = ‖gradient u x‖ ^ 2 := by rw [hunit, mul_one]
+    have h1 : 0 ≤ lam * u x ^ 2 := mul_nonneg hlam.le (sq_nonneg _)
+    have h2 : 0 ≤ |u x| ^ (p + 1) := Real.rpow_nonneg (abs_nonneg _) _
+    have h3 : 0 ≤ |u x| * ‖gradient u x‖ := mul_nonneg (abs_nonneg _) (norm_nonneg _)
+    linarith
+  have hterm3 : Tendsto (fun n ↦ R n / 2 * lam *
+      (∫ x in halfSphere hN2 (R n), u x ^ 2 ∂μHE[N - 1])) atTop (𝓝 0) := by
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
-      (h0 ▸ hlim₁_u.const_mul (1 / 2 : ℝ)) (fun n ↦ ?_) (fun n ↦ ?_)
-    · exact mul_nonneg (mul_nonneg (by linarith [hpos n]) hlam.le)
-        (setIntegral_nonneg (measurableSet_halfSphere hN2 (R n)) fun _ _ ↦ sq_nonneg _)
-    · have hle : (∫ x in halfSphere hN2 (R n), lam * u x ^ 2 ∂μHE[N - 1]) ≤
-          ∫ x in halfSphere hN2 (R n),
-            (‖gradient u x‖ ^ 2 + lam * u x ^ 2 + |u x| ^ (p + 1) + |u x| * ‖gradient u x‖)
-              ∂μHE[N - 1] := by
-        refine setIntegral_mono_on
-          (integrableOn_halfSphere_of_cont hN2 (hpos n)
-            ((continuous_const (y := lam)).mul (huExt.continuous.pow 2))
-            fun x hx ↦ by
-              dsimp only [Pi.mul_apply, Pi.pow_apply]
-              rw [huExt_eq (upperHalfSpace_subset_closedUpperHalfSpace hN2 hx.2)])
-          (hint_g1_sph n) (measurableSet_halfSphere hN2 (R n)) fun x _ ↦ ?_
-        have h1 : 0 ≤ ‖gradient u x‖ ^ 2 := sq_nonneg _
-        have h2 : 0 ≤ |u x| ^ (p + 1) := Real.rpow_nonneg (abs_nonneg _) _
-        have h3 : 0 ≤ |u x| * ‖gradient u x‖ := mul_nonneg (abs_nonneg _) (norm_nonneg _)
-        linarith
-      rw [integral_const_mul] at hle
-      calc
-        R n / 2 * lam * (∫ x in halfSphere hN2 (R n), u x ^ 2 ∂μHE[N - 1])
-          = 1 / 2 * (R n * (lam * ∫ x in halfSphere hN2 (R n), u x ^ 2 ∂μHE[N - 1])) := by ring
-        _ ≤ 1 / 2 * (R n * ∫ x in halfSphere hN2 (R n),
-              (‖gradient u x‖ ^ 2 + lam * u x ^ 2 + |u x| ^ (p + 1) + |u x| * ‖gradient u x‖)
-                ∂μHE[N - 1]) :=
-            mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hle (hpos n).le) (by norm_num)
-  have hterm4 : Tendsto
-      (fun n ↦ R n / (p + 1) * (∫ x in halfSphere hN2 (R n), |u x| ^ (p + 1) ∂μHE[N - 1]))
-      atTop (𝓝 0) := by
-    have h0 : (1 / (p + 1)) * 0 = 0 := mul_zero _
+      (by simpa using hlim₁_u.const_mul (1 / 2 : ℝ))
+      (fun n ↦ mul_nonneg (mul_nonneg (by linarith [hpos n]) hlam.le)
+        (setIntegral_nonneg (measurableSet_halfSphere hN2 (R n)) fun _ _ ↦ sq_nonneg _))
+      fun n ↦ ?_
+    have hle : (∫ x in halfSphere hN2 (R n), lam * u x ^ 2 ∂μHE[N - 1]) ≤
+        ∫ x in halfSphere hN2 (R n),
+          (‖gradient u x‖ ^ 2 + lam * u x ^ 2 + |u x| ^ (p + 1) + |u x| * ‖gradient u x‖)
+            ∂μHE[N - 1] := by
+      refine setIntegral_mono_on (integrableOn_halfSphere_of_cont hN2 (hpos n)
+        ((continuous_const (y := lam)).mul (huExt.continuous.pow 2)) fun x hx ↦ by
+          dsimp only [Pi.mul_apply, Pi.pow_apply]
+          rw [huExt_eq (upperHalfSpace_subset_closedUpperHalfSpace hN2 hx.2)])
+        (hint_g1_sph n) (measurableSet_halfSphere hN2 (R n)) fun x _ ↦ ?_
+      have h1 : 0 ≤ ‖gradient u x‖ ^ 2 := sq_nonneg _
+      have h2 : 0 ≤ |u x| ^ (p + 1) := Real.rpow_nonneg (abs_nonneg _) _
+      have h3 : 0 ≤ |u x| * ‖gradient u x‖ := mul_nonneg (abs_nonneg _) (norm_nonneg _)
+      linarith
+    rw [integral_const_mul] at hle
+    rw [div_eq_mul_inv, mul_comm (R n) 2⁻¹, mul_assoc, mul_assoc]
+    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hle (hpos n).le) (by positivity)
+  have hterm4 : Tendsto (fun n ↦ R n / (p + 1) *
+      (∫ x in halfSphere hN2 (R n), |u x| ^ (p + 1) ∂μHE[N - 1])) atTop (𝓝 0) := by
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
-      (h0 ▸ hlim₁_u.const_mul (1 / (p + 1))) (fun n ↦ ?_) (fun n ↦ ?_)
-    · exact mul_nonneg (div_nonneg (hpos n).le (by linarith))
+      (by simpa using hlim₁_u.const_mul (1 / (p + 1)))
+      (fun n ↦ mul_nonneg (div_nonneg (hpos n).le (by linarith))
         (setIntegral_nonneg (measurableSet_halfSphere hN2 (R n))
-          fun _ _ ↦ Real.rpow_nonneg (abs_nonneg _) _)
-    · have hle : (∫ x in halfSphere hN2 (R n), |u x| ^ (p + 1) ∂μHE[N - 1]) ≤
-          ∫ x in halfSphere hN2 (R n),
-            (‖gradient u x‖ ^ 2 + lam * u x ^ 2 + |u x| ^ (p + 1) + |u x| * ‖gradient u x‖)
-              ∂μHE[N - 1] := by
-        refine setIntegral_mono_on
-          (integrableOn_halfSphere_of_cont hN2 (hpos n)
-            ((contDiff_abs_rpow (by linarith : 2 < p + 1)).continuous.comp huExt.continuous)
-            fun x hx ↦ by
-              dsimp only [Function.comp_apply]
-              rw [huExt_eq (upperHalfSpace_subset_closedUpperHalfSpace hN2 hx.2)])
-          (hint_g1_sph n) (measurableSet_halfSphere hN2 (R n)) fun x _ ↦ ?_
-        have h1 : 0 ≤ ‖gradient u x‖ ^ 2 := sq_nonneg _
-        have h2 : 0 ≤ lam * u x ^ 2 := mul_nonneg hlam.le (sq_nonneg _)
-        have h3 : 0 ≤ |u x| * ‖gradient u x‖ := mul_nonneg (abs_nonneg _) (norm_nonneg _)
-        linarith
-      calc
-        R n / (p + 1) * (∫ x in halfSphere hN2 (R n), |u x| ^ (p + 1) ∂μHE[N - 1])
-          = 1 / (p + 1) * (R n * ∫ x in halfSphere hN2 (R n), |u x| ^ (p + 1) ∂μHE[N - 1]) := by
-              ring
-        _ ≤ 1 / (p + 1) * (R n * ∫ x in halfSphere hN2 (R n),
-              (‖gradient u x‖ ^ 2 + lam * u x ^ 2 + |u x| ^ (p + 1) + |u x| * ‖gradient u x‖)
-                ∂μHE[N - 1]) :=
-            mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hle (hpos n).le) (by positivity)
-  have hterm5 : Tendsto
-      (fun n ↦ R n / (q + 1) * (∫ x in sigmaOneSphere hN2 (R n), |u x| ^ (q + 1) ∂μHE[N - 2]))
-      atTop (𝓝 0) := by
+          fun _ _ ↦ Real.rpow_nonneg (abs_nonneg _) _))
+      fun n ↦ ?_
+    have hle : (∫ x in halfSphere hN2 (R n), |u x| ^ (p + 1) ∂μHE[N - 1]) ≤
+        ∫ x in halfSphere hN2 (R n),
+          (‖gradient u x‖ ^ 2 + lam * u x ^ 2 + |u x| ^ (p + 1) + |u x| * ‖gradient u x‖)
+            ∂μHE[N - 1] := by
+      refine setIntegral_mono_on (integrableOn_halfSphere_of_cont hN2 (hpos n)
+        ((contDiff_abs_rpow (by linarith : 2 < p + 1)).continuous.comp huExt.continuous)
+        fun x hx ↦ by
+          dsimp only [Function.comp_apply]
+          rw [huExt_eq (upperHalfSpace_subset_closedUpperHalfSpace hN2 hx.2)])
+        (hint_g1_sph n) (measurableSet_halfSphere hN2 (R n)) fun x _ ↦ ?_
+      have h1 : 0 ≤ ‖gradient u x‖ ^ 2 := sq_nonneg _
+      have h2 : 0 ≤ lam * u x ^ 2 := mul_nonneg hlam.le (sq_nonneg _)
+      have h3 : 0 ≤ |u x| * ‖gradient u x‖ := mul_nonneg (abs_nonneg _) (norm_nonneg _)
+      linarith
+    rw [div_eq_mul_inv, mul_comm (R n) (p + 1)⁻¹, mul_assoc]
+    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hle (hpos n).le) (by positivity)
+  have hterm5 : Tendsto (fun n ↦ R n / (q + 1) *
+      (∫ x in sigmaOneSphere hN2 (R n), |u x| ^ (q + 1) ∂μHE[N - 2])) atTop (𝓝 0) := by
     have heq : (fun n ↦ R n / (q + 1) *
         (∫ x in sigmaOneSphere hN2 (R n), |u x| ^ (q + 1) ∂μHE[N - 2])) =
         fun n ↦ 1 / (q + 1) *
           (R n * ∫ x in sigmaOneSphere hN2 (R n), |u x| ^ (q + 1) ∂μHE[N - 2]) :=
       funext fun n ↦ by ring
-    rw [heq]
-    simpa using hlim₂_u.const_mul (1 / (q + 1))
-  have hterm6 : Tendsto
-      (fun n ↦ ∫ x in halfSphere hN2 (R n), u x * ⟪gradient u x, (R n)⁻¹ • x⟫_ℝ ∂μHE[N - 1])
-      atTop (𝓝 0) := by
-    refine tendsto_zero_iff_norm_tendsto_zero.mpr ?_
-    refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim₁_u
-      (Eventually.of_forall fun _ ↦ norm_nonneg _) ?_
+    rw [heq]; simpa using hlim₂_u.const_mul (1 / (q + 1))
+  have hterm6 : Tendsto (fun n ↦ ∫ x in halfSphere hN2 (R n),
+      u x * ⟪gradient u x, (R n)⁻¹ • x⟫_ℝ ∂μHE[N - 1]) atTop (𝓝 0) := by
+    refine tendsto_zero_iff_norm_tendsto_zero.mpr
+      (tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim₁_u
+        (Eventually.of_forall fun _ ↦ norm_nonneg _) ?_)
     filter_upwards [htop.eventually_ge_atTop 1] with n hn1
     have hle_int :
         ‖∫ x in halfSphere hN2 (R n), u x * ⟪gradient u x, (R n)⁻¹ • x⟫_ℝ ∂μHE[N - 1]‖ ≤
         ∫ x in halfSphere hN2 (R n),
           (‖gradient u x‖ ^ 2 + lam * u x ^ 2 + |u x| ^ (p + 1) + |u x| * ‖gradient u x‖)
             ∂μHE[N - 1] := by
-      refine (norm_integral_le_integral_norm _).trans ?_
-      refine setIntegral_mono_on
+      refine (norm_integral_le_integral_norm _).trans (setIntegral_mono_on
         (integrableOn_halfSphere_of_cont hN2 (hpos n)
           (huExt.continuous.mul (hgrad_cont.inner (continuous_id.const_smul (R n)⁻¹))).norm
           fun x hx ↦ by
             dsimp only [Pi.mul_apply]
-            rw [huExt_eq (upperHalfSpace_subset_closedUpperHalfSpace hN2 hx.2), hgrad_eq hx.2]
-            rfl)
-        (hint_g1_sph n) (measurableSet_halfSphere hN2 (R n)) fun x hx ↦ ?_
+            rw [huExt_eq (upperHalfSpace_subset_closedUpperHalfSpace hN2 hx.2), hgrad_eq hx.2]; rfl)
+        (hint_g1_sph n) (measurableSet_halfSphere hN2 (R n)) fun x hx ↦ ?_)
       have hnx : ‖x‖ = R n := by simpa [dist_zero_right] using hx.1
       have hunit : ‖(R n)⁻¹ • x‖ = 1 := by
         rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (hpos n).le), hnx,
@@ -1349,16 +1364,14 @@ private lemma exists_seq_halfSpace_polar_tail {N : ℕ} (hN : 3 ≤ N) {p q lam 
       have hcs : ‖u x * ⟪gradient u x, (R n)⁻¹ • x⟫_ℝ‖ ≤ |u x| * ‖gradient u x‖ := by
         rw [Real.norm_eq_abs, abs_mul]
         refine mul_le_mul_of_nonneg_left ?_ (abs_nonneg _)
-        calc
-          |⟪gradient u x, (R n)⁻¹ • x⟫_ℝ|
+        calc |⟪gradient u x, (R n)⁻¹ • x⟫_ℝ|
             ≤ ‖gradient u x‖ * ‖(R n)⁻¹ • x‖ := abs_real_inner_le_norm _ _
           _ = ‖gradient u x‖ := by rw [hunit, mul_one]
       have h1 : 0 ≤ ‖gradient u x‖ ^ 2 := sq_nonneg _
       have h2 : 0 ≤ lam * u x ^ 2 := mul_nonneg hlam.le (sq_nonneg _)
       have h3 : 0 ≤ |u x| ^ (p + 1) := Real.rpow_nonneg (abs_nonneg _) _
       linarith
-    calc
-      ‖∫ x in halfSphere hN2 (R n), u x * ⟪gradient u x, (R n)⁻¹ • x⟫_ℝ ∂μHE[N - 1]‖
+    calc ‖∫ x in halfSphere hN2 (R n), u x * ⟪gradient u x, (R n)⁻¹ • x⟫_ℝ ∂μHE[N - 1]‖
         ≤ 1 * ∫ x in halfSphere hN2 (R n),
             (‖gradient u x‖ ^ 2 + lam * u x ^ 2 + |u x| ^ (p + 1) + |u x| * ‖gradient u x‖)
               ∂μHE[N - 1] := by simpa using hle_int
@@ -1374,111 +1387,101 @@ private lemma exists_seq_halfSpace_polar_tail {N : ℕ} (hN : 3 ≤ N) {p q lam 
               linarith)
   exact ⟨R, hpos, ht_grad, ht_u2, ht_up, ht_uq, hterm1, hterm2, hterm3, hterm4, hterm5, hterm6⟩
 
-/-- **Global half-space Pohozaev identity (`\eqref{l}`).**
-For $N \ge 3$, $p, q > 1$, $\lambda > 0$, and any classical mixed solution $u$ with finite
+/-- **Global half-space Pohozaev identity (Eq. (4.5)).**
+For $N \ge 2$, $p, q > 1$, $\lambda > 0$, and any classical mixed solution $u$ with finite
 Dirichlet, $L^2$, bulk potential, and boundary potential energies,
 $$\frac{N - 2}{2} \int_{\mathbb{R}^N_+} |\nabla u|^2 + \frac{N}{2}\lambda \int_{\mathbb{R}^N_+} u^2
   = \frac{N}{p + 1} \int_{\mathbb{R}^N_+} |u|^{p+1}
   + \frac{N - 1}{q + 1} \int_{\Sigma_1} |u|^{q+1}\,dx'.$$ -/
-public theorem pohozaev_halfSpace_identity {N : ℕ} (hN : 3 ≤ N) {p q lam : ℝ}
+public theorem pohozaev_halfSpace_identity {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
     (hp : 1 < p) (hq : 1 < q) (hlam : 0 < lam)
-    {u : EuclideanSpace ℝ (Fin N) → ℝ}
-    (hu : IsHalfSpaceMixedSol (by omega) p q lam u)
-    (hint_grad : IntegrableOn (fun x ↦ ‖gradient u x‖ ^ 2) (upperHalfSpace (by omega)))
-    (hint_u2 : IntegrableOn (fun x ↦ u x ^ 2) (upperHalfSpace (by omega)))
-    (hint_up : IntegrableOn (fun x ↦ |u x| ^ (p + 1)) (upperHalfSpace (by omega)))
-    (hint_uq : IntegrableOn (fun x ↦ |u x| ^ (q + 1)) (sigmaOne (by omega)) μHE[N - 1]) :
-    ((N : ℝ) - 2) / 2 * (∫ x in upperHalfSpace (by omega), ‖gradient u x‖ ^ 2) +
-      (N : ℝ) / 2 * lam * (∫ x in upperHalfSpace (by omega), u x ^ 2) =
-    (N : ℝ) / (p + 1) * (∫ x in upperHalfSpace (by omega), |u x| ^ (p + 1)) +
+    {u : EuclideanSpace ℝ (Fin N) → ℝ} (hu : IsHalfSpaceMixedSol hN p q lam u)
+    (hint_grad : IntegrableOn (fun x ↦ ‖gradient u x‖ ^ 2) (upperHalfSpace hN))
+    (hint_u2 : IntegrableOn (fun x ↦ u x ^ 2) (upperHalfSpace hN))
+    (hint_up : IntegrableOn (fun x ↦ |u x| ^ (p + 1)) (upperHalfSpace hN))
+    (hint_uq : IntegrableOn (fun x ↦ |u x| ^ (q + 1)) (sigmaOne hN) μHE[N - 1]) :
+    ((N : ℝ) - 2) / 2 * (∫ x in upperHalfSpace hN, ‖gradient u x‖ ^ 2) +
+      (N : ℝ) / 2 * lam * (∫ x in upperHalfSpace hN, u x ^ 2) =
+    (N : ℝ) / (p + 1) * (∫ x in upperHalfSpace hN, |u x| ^ (p + 1)) +
       ((N : ℝ) - 1) / (q + 1) *
-        (∫ x in sigmaOne (by omega), |u x| ^ (q + 1) ∂μHE[N - 1]) := by
+        (∫ x in sigmaOne hN, |u x| ^ (q + 1) ∂μHE[N - 1]) := by
   obtain ⟨R, hpos, ht_grad, ht_u2, ht_up, ht_uq, hterm1, hterm2, hterm3, hterm4, hterm5, _⟩ :=
     exists_seq_halfSpace_polar_tail hN hp hq hlam hu hint_grad hint_u2 hint_up hint_uq
   have hlhs_lim :=
     (((ht_grad.const_mul (((N : ℝ) - 2) / 2)).add (ht_u2.const_mul ((N : ℝ) / 2 * lam))).sub
       (ht_up.const_mul ((N : ℝ) / (p + 1)))).sub (ht_uq.const_mul (((N : ℝ) - 1) / (q + 1)))
-  have hrhs_lim : Tendsto
-      (fun n ↦
-        R n / 2 * (∫ x in halfSphere (by omega) (R n), ‖gradient u x‖ ^ 2 ∂μHE[N - 1]) -
-          R n * (∫ x in halfSphere (by omega) (R n),
-            ⟪gradient u x, (R n)⁻¹ • x⟫_ℝ ^ 2 ∂μHE[N - 1]) +
-          R n / 2 * lam * (∫ x in halfSphere (by omega) (R n), u x ^ 2 ∂μHE[N - 1]) -
-          R n / (p + 1) * (∫ x in halfSphere (by omega) (R n), |u x| ^ (p + 1) ∂μHE[N - 1]) -
-          R n / (q + 1) *
-            (∫ x in sigmaOneSphere (by omega) (R n), |u x| ^ (q + 1) ∂μHE[N - 2]))
+  have hrhs_lim : Tendsto (fun n ↦
+      R n / 2 * (∫ x in halfSphere hN (R n), ‖gradient u x‖ ^ 2 ∂μHE[N - 1]) -
+        R n * (∫ x in halfSphere hN (R n), ⟪gradient u x, (R n)⁻¹ • x⟫_ℝ ^ 2 ∂μHE[N - 1]) +
+        R n / 2 * lam * (∫ x in halfSphere hN (R n), u x ^ 2 ∂μHE[N - 1]) -
+        R n / (p + 1) * (∫ x in halfSphere hN (R n), |u x| ^ (p + 1) ∂μHE[N - 1]) -
+        R n / (q + 1) * (∫ x in sigmaOneSphere hN (R n), |u x| ^ (q + 1) ∂μHE[N - 2]))
       atTop (𝓝 0) := by
     simpa using (((hterm1.sub hterm2).add hterm3).sub hterm4).sub hterm5
   have heq_seq :
       (fun n ↦
-        ((N : ℝ) - 2) / 2 * (∫ x in halfBall (by omega) (R n), ‖gradient u x‖ ^ 2) +
-          (N : ℝ) / 2 * lam * (∫ x in halfBall (by omega) (R n), u x ^ 2) -
-          (N : ℝ) / (p + 1) * (∫ x in halfBall (by omega) (R n), |u x| ^ (p + 1)) -
+        ((N : ℝ) - 2) / 2 * (∫ x in halfBall hN (R n), ‖gradient u x‖ ^ 2) +
+          (N : ℝ) / 2 * lam * (∫ x in halfBall hN (R n), u x ^ 2) -
+          (N : ℝ) / (p + 1) * (∫ x in halfBall hN (R n), |u x| ^ (p + 1)) -
           ((N : ℝ) - 1) / (q + 1) *
-            (∫ x in sigmaOneBall (by omega) (R n), |u x| ^ (q + 1) ∂μHE[N - 1])) =
+            (∫ x in sigmaOneBall hN (R n), |u x| ^ (q + 1) ∂μHE[N - 1])) =
       (fun n ↦
-        R n / 2 * (∫ x in halfSphere (by omega) (R n), ‖gradient u x‖ ^ 2 ∂μHE[N - 1]) -
-          R n * (∫ x in halfSphere (by omega) (R n),
-            ⟪gradient u x, (R n)⁻¹ • x⟫_ℝ ^ 2 ∂μHE[N - 1]) +
-          R n / 2 * lam * (∫ x in halfSphere (by omega) (R n), u x ^ 2 ∂μHE[N - 1]) -
-          R n / (p + 1) * (∫ x in halfSphere (by omega) (R n), |u x| ^ (p + 1) ∂μHE[N - 1]) -
-          R n / (q + 1) * (∫ x in sigmaOneSphere (by omega) (R n), |u x| ^ (q + 1) ∂μHE[N - 2])) :=
+        R n / 2 * (∫ x in halfSphere hN (R n), ‖gradient u x‖ ^ 2 ∂μHE[N - 1]) -
+          R n * (∫ x in halfSphere hN (R n), ⟪gradient u x, (R n)⁻¹ • x⟫_ℝ ^ 2 ∂μHE[N - 1]) +
+          R n / 2 * lam * (∫ x in halfSphere hN (R n), u x ^ 2 ∂μHE[N - 1]) -
+          R n / (p + 1) * (∫ x in halfSphere hN (R n), |u x| ^ (p + 1) ∂μHE[N - 1]) -
+          R n / (q + 1) * (∫ x in sigmaOneSphere hN (R n), |u x| ^ (q + 1) ∂μHE[N - 2])) :=
     funext fun n ↦ pohozaev_halfBall_identity hN hp hq (hpos n) hu
   rw [heq_seq] at hlhs_lim
-  have hzero := tendsto_nhds_unique hlhs_lim hrhs_lim
-  linarith
+  have hzero := tendsto_nhds_unique hlhs_lim hrhs_lim; linarith
 
-/-- **Global half-space energy identity (`\eqref{l1}`).**
+/-- **Global half-space energy identity (Eq. (4.6)).**
 Under the assumptions of `pohozaev_halfSpace_identity`,
 $$\int_{\mathbb{R}^N_+} |\nabla u|^2 + \lambda \int_{\mathbb{R}^N_+} u^2
   = \int_{\mathbb{R}^N_+} |u|^{p+1} + \int_{\Sigma_1} |u|^{q+1}\,dx'.$$ -/
-public theorem energy_halfSpace_identity {N : ℕ} (hN : 3 ≤ N) {p q lam : ℝ}
+public theorem energy_halfSpace_identity {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
     (hp : 1 < p) (hq : 1 < q) (hlam : 0 < lam)
-    {u : EuclideanSpace ℝ (Fin N) → ℝ}
-    (hu : IsHalfSpaceMixedSol (by omega) p q lam u)
-    (hint_grad : IntegrableOn (fun x ↦ ‖gradient u x‖ ^ 2) (upperHalfSpace (by omega)))
-    (hint_u2 : IntegrableOn (fun x ↦ u x ^ 2) (upperHalfSpace (by omega)))
-    (hint_up : IntegrableOn (fun x ↦ |u x| ^ (p + 1)) (upperHalfSpace (by omega)))
-    (hint_uq : IntegrableOn (fun x ↦ |u x| ^ (q + 1)) (sigmaOne (by omega)) μHE[N - 1]) :
-    (∫ x in upperHalfSpace (by omega), ‖gradient u x‖ ^ 2) +
-      lam * (∫ x in upperHalfSpace (by omega), u x ^ 2) =
-    (∫ x in upperHalfSpace (by omega), |u x| ^ (p + 1)) +
-      (∫ x in sigmaOne (by omega), |u x| ^ (q + 1) ∂μHE[N - 1]) := by
+    {u : EuclideanSpace ℝ (Fin N) → ℝ} (hu : IsHalfSpaceMixedSol hN p q lam u)
+    (hint_grad : IntegrableOn (fun x ↦ ‖gradient u x‖ ^ 2) (upperHalfSpace hN))
+    (hint_u2 : IntegrableOn (fun x ↦ u x ^ 2) (upperHalfSpace hN))
+    (hint_up : IntegrableOn (fun x ↦ |u x| ^ (p + 1)) (upperHalfSpace hN))
+    (hint_uq : IntegrableOn (fun x ↦ |u x| ^ (q + 1)) (sigmaOne hN) μHE[N - 1]) :
+    (∫ x in upperHalfSpace hN, ‖gradient u x‖ ^ 2) +
+      lam * (∫ x in upperHalfSpace hN, u x ^ 2) =
+    (∫ x in upperHalfSpace hN, |u x| ^ (p + 1)) +
+      (∫ x in sigmaOne hN, |u x| ^ (q + 1) ∂μHE[N - 1]) := by
   obtain ⟨R, hpos, ht_grad, ht_u2, ht_up, ht_uq, _, _, _, _, _, hterm6⟩ :=
     exists_seq_halfSpace_polar_tail hN hp hq hlam hu hint_grad hint_u2 hint_up hint_uq
   have hlhs_lim := ((ht_grad.add (ht_u2.const_mul lam)).sub ht_up).sub ht_uq
   have heq_seq :
-      (fun n ↦
-        (∫ x in halfBall (by omega) (R n), ‖gradient u x‖ ^ 2) +
-          lam * (∫ x in halfBall (by omega) (R n), u x ^ 2) -
-          (∫ x in halfBall (by omega) (R n), |u x| ^ (p + 1)) -
-          (∫ x in sigmaOneBall (by omega) (R n), |u x| ^ (q + 1) ∂μHE[N - 1])) =
-      (fun n ↦ ∫ x in halfSphere (by omega) (R n),
+      (fun n ↦ (∫ x in halfBall hN (R n), ‖gradient u x‖ ^ 2) +
+          lam * (∫ x in halfBall hN (R n), u x ^ 2) -
+          (∫ x in halfBall hN (R n), |u x| ^ (p + 1)) -
+          (∫ x in sigmaOneBall hN (R n), |u x| ^ (q + 1) ∂μHE[N - 1])) =
+      (fun n ↦ ∫ x in halfSphere hN (R n),
         u x * ⟪gradient u x, (R n)⁻¹ • x⟫_ℝ ∂μHE[N - 1]) :=
     funext fun n ↦ energy_halfBall_identity hN hp hq (hpos n) hu
   rw [heq_seq] at hlhs_lim
-  have hzero := tendsto_nhds_unique hlhs_lim hterm6
-  linarith
+  have hzero := tendsto_nhds_unique hlhs_lim hterm6; linarith
 
-/-- **Combined half-space Pohozaev–energy identity (`\eqref{l2}`).**
-Eliminating $\int_{\Sigma_1} |u|^{q+1}\,dx'$ between `\eqref{l}` and `\eqref{l1}` yields
+/-- **Combined half-space Pohozaev–energy identity (Eq. (4.7)).**
+Eliminating $\int_{\Sigma_1} |u|^{q+1}\,dx'$ between Eq. (4.5) and Eq. (4.6) yields
 $$\left(\frac{N - 2}{2} - \frac{N - 1}{q + 1}\right) \int_{\mathbb{R}^N_+} |\nabla u|^2
   + \left(\frac{N}{2} - \frac{N - 1}{q + 1}\right)\lambda \int_{\mathbb{R}^N_+} u^2
   = \left(\frac{N}{p + 1} - \frac{N - 1}{q + 1}\right) \int_{\mathbb{R}^N_+} |u|^{p+1}.$$ -/
-public theorem combined_pohozaev_energy_identity {N : ℕ} (hN : 3 ≤ N) {p q lam : ℝ}
+public theorem combined_pohozaev_energy_identity {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
     (hp : 1 < p) (hq : 1 < q) (hlam : 0 < lam)
-    {u : EuclideanSpace ℝ (Fin N) → ℝ}
-    (hu : IsHalfSpaceMixedSol (by omega) p q lam u)
-    (hint_grad : IntegrableOn (fun x ↦ ‖gradient u x‖ ^ 2) (upperHalfSpace (by omega)))
-    (hint_u2 : IntegrableOn (fun x ↦ u x ^ 2) (upperHalfSpace (by omega)))
-    (hint_up : IntegrableOn (fun x ↦ |u x| ^ (p + 1)) (upperHalfSpace (by omega)))
-    (hint_uq : IntegrableOn (fun x ↦ |u x| ^ (q + 1)) (sigmaOne (by omega)) μHE[N - 1]) :
+    {u : EuclideanSpace ℝ (Fin N) → ℝ} (hu : IsHalfSpaceMixedSol hN p q lam u)
+    (hint_grad : IntegrableOn (fun x ↦ ‖gradient u x‖ ^ 2) (upperHalfSpace hN))
+    (hint_u2 : IntegrableOn (fun x ↦ u x ^ 2) (upperHalfSpace hN))
+    (hint_up : IntegrableOn (fun x ↦ |u x| ^ (p + 1)) (upperHalfSpace hN))
+    (hint_uq : IntegrableOn (fun x ↦ |u x| ^ (q + 1)) (sigmaOne hN) μHE[N - 1]) :
     (((N : ℝ) - 2) / 2 - ((N : ℝ) - 1) / (q + 1)) *
-        (∫ x in upperHalfSpace (by omega), ‖gradient u x‖ ^ 2) +
+        (∫ x in upperHalfSpace hN, ‖gradient u x‖ ^ 2) +
       (((N : ℝ) / 2) - ((N : ℝ) - 1) / (q + 1)) * lam *
-        (∫ x in upperHalfSpace (by omega), u x ^ 2) =
+        (∫ x in upperHalfSpace hN, u x ^ 2) =
     (((N : ℝ) / (p + 1)) - ((N : ℝ) - 1) / (q + 1)) *
-      (∫ x in upperHalfSpace (by omega), |u x| ^ (p + 1)) := by
+      (∫ x in upperHalfSpace hN, |u x| ^ (p + 1)) := by
   have hpoh := pohozaev_halfSpace_identity hN hp hq hlam hu hint_grad hint_u2 hint_up hint_uq
   have henr := energy_halfSpace_identity hN hp hq hlam hu hint_grad hint_u2 hint_up hint_uq
   linear_combination hpoh - ((N : ℝ) - 1) / (q + 1) * henr

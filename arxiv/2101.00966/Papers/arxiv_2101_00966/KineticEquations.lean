@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph Klobusicky, "Markov models of
-   coarsening in two-dimensional foams with edge rupture", arXiv:2101.00966 (v1),
+   coarsening in two-dimensional foams with edge rupture", arXiv:2101.00966 (v2),
    https://arxiv.org/abs/2101.00966, DOI: https://doi.org/10.1007/s00332-021-09696-3. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -25,7 +25,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Real
 # Kinetic Equations of the Mean-Field Foam Model
 
 Formalization of Section 4 of Joseph Klobusicky, "Markov models of coarsening in two-dimensional
-foams with edge rupture" (`arXiv:2101.00966v1`, `manuscript.tex:916-1125`).
+foams with edge rupture" (`arXiv:2101.00966v2`, `manuscript.tex:916-1125`).
 
 ## Main declarations
 

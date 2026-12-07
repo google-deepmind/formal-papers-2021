@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2109.03503"
     source_category: "arxiv"
     arxiv: "2109.03503"
+    arxiv_version: "v1"
     submitted_date: "2021-09-08"
     doi: "10.1007/s00022-021-00607-1"
     venue: "J. Geom. 112, No. 3, Paper No. 41, 7 p. (2021)"

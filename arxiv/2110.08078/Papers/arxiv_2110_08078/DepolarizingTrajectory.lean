@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daryus Chandra, Marcello Caleffi, Angela
    Sara Cacciapuoti, "The Entanglement-Assisted Communication Capacity over Quantum
-   Trajectories", arXiv:2110.08078 (v1), https://arxiv.org/abs/2110.08078. Original paper
+   Trajectories", arXiv:2110.08078 (v2), https://arxiv.org/abs/2110.08078. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import TauCeti.Analysis.SpecialFunctions.Log.MulLog
 # Entanglement-Assisted Capacity of Depolarizing Trajectories and Causal Activation
 
 This module formalizes Section V.A.3, Corollaries 5–6, Remarks 7–8, and Figures 10–11 of
-`arXiv:2110.08078v1` under standard Lean axioms:
+`arXiv:2110.08078v2` under standard Lean axioms:
 
 1. **Depolarizing classical and quantum trajectories (Corollaries 5–6, Eqs. 46–47)**:
    composition closure `serialPauliCoeff (depolarizingProb p) (depolarizingProb q) =
@@ -72,7 +72,7 @@ In `main.tex` (Section V.A.3, lines 587–665):
 
 ## Formalization Notes
 
-- **Remark 7 (`main.tex:656–658`, `arXiv:2110.08078v1`)**: Remark 7
+- **Remark 7 (`main.tex:656–658`, `arXiv:2110.08078v2`)**: Remark 7
   states unconditionally that $C_{\mathrm{E, Q}}$ is always strictly positive, even when no
   classical information can be sent through an individual channel. On $[0, 1]^2$, both $(0, 3 / 4)$
   and $(3 / 4, 0)$ define valid `IsPauliProb` distributions with zero single-channel capacity
@@ -82,7 +82,7 @@ In `main.tex` (Section V.A.3, lines 587–665):
   `depolarizingSwitchEACapacity_pos` (on $(0, 1]^2$), `depolarizingSwitchEACapacity_self_pos`
   (along $p = q \in [0, 1]$ in Fig. 10), and `depolarizingSwitchEACapacity_pos_iff` (on
   $[0, 1]^2 \setminus \{(0, 3 / 4), (3 / 4, 0)\}$) resolve this discrepancy.
-- **Corollary 5 proof (`main.tex:610`, `arXiv:2110.08078v1`)**:
+- **Corollary 5 proof (`main.tex:610`, `arXiv:2110.08078v2`)**:
   the substitution sentence writes $p_0 = q_0 = 1 - p$ and
   $p_1 = p_2 = p_3 = q_1 = q_2 = q_3 = p / 3$ (repeating $p$ in place of $q$); Eq. (46)
   (`main.tex:604–607`) and `pauliSerialEAClassicalCapacity_depolarizingProb` use the intended

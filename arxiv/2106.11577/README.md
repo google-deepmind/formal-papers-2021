@@ -1,19 +1,21 @@
 # Solving Stochastic Optimization with Expectation Constraints Efficiently by a Stochastic Augmented Lagrangian-Type Algorithm
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization of **Liwei Zhang, Yule Zhang, Jia Wu, and Xiantao Xiao**,
 *Solving Stochastic Optimization with Expectation Constraints Efficiently by a Stochastic
-Augmented Lagrangian-Type Algorithm*, `arXiv:2106.11577v1` (2021), verified under **standard Lean
+Augmented Lagrangian-Type Algorithm*, `arXiv:2106.11577v3` (2021), verified under **standard Lean
 axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero external
 megatheorems.
 
 ## Formalization Notes
 
-Source file inspected: `SLPMM_ZZWX_r2.tex` (`arXiv:2106.11577v1`,
+Source file inspected: `SLPMM_ZZWX_r2.tex` (`arXiv:2106.11577v3`,
 2021-06-22, lines 1–1411).
 
 ### 1. Missing `t = 0` Base Step in Lemma 5 (``, Equations `(14)`–`(15)`, lines 554–584)
 
-- **Location in `arXiv:2106.11577v1`**: Section 2, Lemma 5 (``, equations `(14)`–`(15)`
+- **Location in `arXiv:2106.11577v3`**: Section 2, Lemma 5 (``, equations `(14)`–`(15)`
   ``–``, lines 554–584), reproduced from Yu, Neely, and Wei (2017,
   Lemma 5).
 - **Issue**: Lemma 5 assumes `Z_0 = 0` and `ℱ_0 = {∅, Ω}`, and then requires the one-step jump
@@ -45,7 +47,7 @@ Source file inspected: `SLPMM_ZZWX_r2.tex` (`arXiv:2106.11577v1`,
 - **Title**: *Solving Stochastic Optimization with Expectation Constraints Efficiently by a
   Stochastic Augmented Lagrangian-Type Algorithm*
 - **Authors**: Liwei Zhang, Yule Zhang, Jia Wu, Xiantao Xiao
-- **Source**: `arXiv:2106.11577v1` (`math.OC`, submitted 2021-06-22),
+- **Source**: `arXiv:2106.11577v3` (`math.OC`, submitted 2021-06-22),
   https://arxiv.org/abs/2106.11577
 - **Copyright**: Copyright (c) 2021 Liwei Zhang, Yule Zhang, Jia Wu, and Xiantao Xiao.
 - **License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`),

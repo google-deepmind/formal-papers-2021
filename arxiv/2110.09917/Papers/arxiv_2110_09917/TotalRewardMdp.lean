@@ -43,53 +43,55 @@ finite-state total-reward Markov decision processes:
 
 ## Main declarations
 
-* `ProbabilityTheory.PackageDelivery.stationaryHistoryPolicy`,
-  `ProbabilityTheory.PackageDelivery.detStationaryHistoryPolicy`,
-  `ProbabilityTheory.PackageDelivery.shiftHistoryPolicy`: stationary embeddings and one-step tail
+* `Papers.arxiv_2110_09917.stationaryHistoryPolicy`,
+  `Papers.arxiv_2110_09917.detStationaryHistoryPolicy`,
+  `Papers.arxiv_2110_09917.shiftHistoryPolicy`: stationary embeddings and one-step tail
   shifts.
-* `ProbabilityTheory.PackageDelivery.historyPMF`,
-  `ProbabilityTheory.PackageDelivery.stageExpectedReward`,
-  `ProbabilityTheory.PackageDelivery.finiteHorizonVal`,
-  `ProbabilityTheory.PackageDelivery.discountedTotalReward`,
-  `ProbabilityTheory.PackageDelivery.totalReward`: trajectory history distributions and
+* `Papers.arxiv_2110_09917.historyPMF`,
+  `Papers.arxiv_2110_09917.stageExpectedReward`,
+  `Papers.arxiv_2110_09917.finiteHorizonVal`,
+  `Papers.arxiv_2110_09917.discountedTotalReward`,
+  `Papers.arxiv_2110_09917.totalReward`: trajectory history distributions and
   stage/discounted/total expected returns.
-* `ProbabilityTheory.PackageDelivery.discountedTotalReward_detStationary`,
-  `ProbabilityTheory.PackageDelivery.discountedTotalReward_stationary`,
-  `ProbabilityTheory.PackageDelivery.discountedTotalReward_le_optValue`: coincidence with Banach
+* `Papers.arxiv_2110_09917.discountedTotalReward_detStationary`,
+  `Papers.arxiv_2110_09917.discountedTotalReward_stationary`,
+  `Papers.arxiv_2110_09917.discountedTotalReward_le_optValue`: coincidence with Banach
   fixed-point values (`policyValue`, `randPolicyValue`, `optValue`) and global optimality over all
   history-dependent randomized policies.
-* `ProbabilityTheory.PackageDelivery.tendsto_discountedTotalReward_one`,
-  `ProbabilityTheory.PackageDelivery.exists_detStationary_optimal_totalReward`: radial
+* `Papers.arxiv_2110_09917.tendsto_discountedTotalReward_one`,
+  `Papers.arxiv_2110_09917.exists_detStationary_optimal_totalReward`: radial
   $\gamma \uparrow 1^-$ convergence and Blackwell's stationary deterministic optimality for
   finite-state total-reward MDPs.
-* `ProbabilityTheory.PackageDelivery.exists_detStationary_optimal_totalReward_fin_two`,
-  `ProbabilityTheory.PackageDelivery.exists_not_summable_totalReward_fin_one`: `Fin 2` positive
+* `Papers.arxiv_2110_09917.exists_detStationary_optimal_totalReward_fin_two`,
+  `Papers.arxiv_2110_09917.exists_not_summable_totalReward_fin_one`: `Fin 2` positive
   witness and `Fin 1` non-summability sharpness witness.
 
 ## Source correspondence
 
 Supports Subsection III-B (`variants.tex` lines 143–157 and 211–222) of `arXiv:2110.09917v1`:
 * Trajectory law and total-reward expectations (specializing Definition 4,
-  ``, indexed from `t = 0` over uniform action spaces `A`): `historyPMF`,
-  `stageExpectedReward`, `finiteHorizonVal`, `discountedTotalReward`, `totalReward`.
+  `variants.tex` lines 149–155, Eq. (20), indexed from `t = 0` over uniform action spaces `A`):
+  `historyPMF`, `stageExpectedReward`, `finiteHorizonVal`, `discountedTotalReward`, `totalReward`.
 * Finite-state, finite-action Blackwell deterministic stationary optimality substitute for Theorem 1
-  (``): `tendsto_discountedTotalReward_one`,
+  (`variants.tex` lines 213–222): `tendsto_discountedTotalReward_one`,
   `exists_detStationary_optimal_totalReward`,
   `exists_detStationary_optimal_totalReward_fin_two`,
   `exists_not_summable_totalReward_fin_one`.
 
 ## Formalization Notes
 
-See `README.md#formalization-notes` for Theorem 1 (``), which
-requires finite state space and stage-reward summability.
+See `README.md#formalization-notes` for Theorem 1 (`variants.tex` lines 213–222), which
+requires finite state space and stage-reward summability (see `CompactActionMdp.lean` for the
+compact-metric state-dependent action-space version).
 -/
 
-@[expose] public section
+public section
 noncomputable section
 
 open scoped BigOperators ENNReal NNReal Topology
+open ProbabilityTheory
 
-namespace ProbabilityTheory.PackageDelivery
+namespace Papers.arxiv_2110_09917
 
 /-! ### History-Dependent Policies, Trajectory Distributions, and Stage Rewards -/
 
@@ -105,12 +107,12 @@ def stationaryHistoryPolicy (π : S → PMF A) :
 
 /-- Definitional unfolding of `stationaryHistoryPolicy`. -/
 lemma stationaryHistoryPolicy_def (π : S → PMF A) :
-    stationaryHistoryPolicy π = fun t h ↦ π (h (Fin.last t)) := rfl
+    stationaryHistoryPolicy π = fun t h ↦ π (h (Fin.last t)) := by rfl
 
 /-- Evaluation of `stationaryHistoryPolicy` on a trajectory prefix. -/
 @[simp, grind =]
 lemma stationaryHistoryPolicy_apply (π : S → PMF A) (t : ℕ) (h : Fin (t + 1) → S) :
-    stationaryHistoryPolicy π t h = π (h (Fin.last t)) := rfl
+    stationaryHistoryPolicy π t h = π (h (Fin.last t)) := by rfl
 
 /-- Embeds a deterministic stationary policy $d : S \to A$ as a history-dependent randomized
 policy via point masses. -/
@@ -120,16 +122,16 @@ def detStationaryHistoryPolicy (d : S → A) :
 
 /-- Definitional unfolding of `detStationaryHistoryPolicy`. -/
 lemma detStationaryHistoryPolicy_def (d : S → A) :
-    detStationaryHistoryPolicy d = fun t h ↦ PMF.pure (d (h (Fin.last t))) := rfl
+    detStationaryHistoryPolicy d = fun t h ↦ PMF.pure (d (h (Fin.last t))) := by rfl
 
 /-- Evaluation of `detStationaryHistoryPolicy` on a trajectory prefix. -/
 @[simp, grind =]
 lemma detStationaryHistoryPolicy_apply (d : S → A) (t : ℕ) (h : Fin (t + 1) → S) :
-    detStationaryHistoryPolicy d t h = PMF.pure (d (h (Fin.last t))) := rfl
+    detStationaryHistoryPolicy d t h = PMF.pure (d (h (Fin.last t))) := by rfl
 
 /-- Relationship between `detStationaryHistoryPolicy` and `stationaryHistoryPolicy`. -/
 lemma detStationaryHistoryPolicy_eq_stationary (d : S → A) :
-    detStationaryHistoryPolicy d = stationaryHistoryPolicy (fun s ↦ PMF.pure (d s)) := rfl
+    detStationaryHistoryPolicy d = stationaryHistoryPolicy (fun s ↦ PMF.pure (d s)) := by rfl
 
 /-- One-step tail shift of a history-dependent policy after starting from initial state `x₀`:
 prepends `x₀` to future trajectory prefixes. -/
@@ -139,13 +141,13 @@ def shiftHistoryPolicy (π : (t : ℕ) → (Fin (t + 1) → S) → PMF A) (x₀ 
 
 /-- Definitional unfolding of `shiftHistoryPolicy`. -/
 lemma shiftHistoryPolicy_def (π : (t : ℕ) → (Fin (t + 1) → S) → PMF A) (x₀ : S) :
-    shiftHistoryPolicy π x₀ = fun t h ↦ π (t + 1) (Fin.cons x₀ h) := rfl
+    shiftHistoryPolicy π x₀ = fun t h ↦ π (t + 1) (Fin.cons x₀ h) := by rfl
 
 /-- Evaluation of `shiftHistoryPolicy` on a trajectory prefix. -/
 @[simp, grind =]
 lemma shiftHistoryPolicy_apply (π : (t : ℕ) → (Fin (t + 1) → S) → PMF A) (x₀ : S) (t : ℕ)
     (h : Fin (t + 1) → S) :
-    shiftHistoryPolicy π x₀ t h = π (t + 1) (Fin.cons x₀ h) := rfl
+    shiftHistoryPolicy π x₀ t h = π (t + 1) (Fin.cons x₀ h) := by rfl
 
 /-- Shifting a stationary randomized policy preserves it identically. -/
 @[simp]
@@ -181,7 +183,7 @@ def historyPMF (π : (t : ℕ) → (Fin (t + 1) → S) → PMF A) (x : S) :
 /-- Base case `t = 0` for `historyPMF`. -/
 @[simp]
 lemma historyPMF_zero (π : (t : ℕ) → (Fin (t + 1) → S) → PMF A) (x : S) :
-    historyPMF P π x 0 = PMF.pure (fun _ ↦ x) := rfl
+    historyPMF P π x 0 = PMF.pure (fun _ ↦ x) := by rfl
 
 /-- Recursive step for `historyPMF`. -/
 lemma historyPMF_succ (π : (t : ℕ) → (Fin (t + 1) → S) → PMF A) (x : S) (t : ℕ) :
@@ -189,7 +191,7 @@ lemma historyPMF_succ (π : (t : ℕ) → (Fin (t + 1) → S) → PMF A) (x : S)
       (historyPMF P π x t).bind fun h ↦
         (π t h).bind fun a ↦
           (P (h (Fin.last t)) a).bind fun y ↦
-            PMF.pure (Fin.snoc (α := fun _ ↦ S) h y) := rfl
+            PMF.pure (Fin.snoc (α := fun _ ↦ S) h y) := by rfl
 
 private lemma snoc_const_eq_cons_const (x y : S) :
     Fin.snoc (α := fun _ ↦ S) (fun _ : Fin 1 ↦ x) y =
@@ -271,7 +273,7 @@ def stageExpectedReward (π : (t : ℕ) → (Fin (t + 1) → S) → PMF A) (x : 
 lemma stageExpectedReward_def (π : (t : ℕ) → (Fin (t + 1) → S) → PMF A) (x : S) (t : ℕ) :
     stageExpectedReward P r π x t =
       ∑ h : Fin (t + 1) → S, (historyPMF P π x t h).toReal *
-        ∑ a : A, (π t h a).toReal * r (h (Fin.last t)) a := rfl
+        ∑ a : A, (π t h a).toReal * r (h (Fin.last t)) a := by rfl
 
 /-- Step-$0$ expected stage reward starting from state $x$. -/
 @[simp]
@@ -339,7 +341,7 @@ def finiteHorizonVal (γ : ℝ) (π : (t : ℕ) → (Fin (t + 1) → S) → PMF 
 /-- Definitional unfolding of `finiteHorizonVal`. -/
 lemma finiteHorizonVal_def (γ : ℝ) (π : (t : ℕ) → (Fin (t + 1) → S) → PMF A) (N : ℕ) (x : S) :
     finiteHorizonVal P r γ π N x =
-      ∑ t ∈ Finset.range N, γ ^ t * stageExpectedReward P r π x t := rfl
+      ∑ t ∈ Finset.range N, γ ^ t * stageExpectedReward P r π x t := by rfl
 
 /-- Zero-horizon value vanishes identically. -/
 @[simp]
@@ -377,7 +379,7 @@ def discountedTotalReward (γ : ℝ) (π : (t : ℕ) → (Fin (t + 1) → S) →
 
 /-- Definitional unfolding of `discountedTotalReward`. -/
 lemma discountedTotalReward_def (γ : ℝ) (π : (t : ℕ) → (Fin (t + 1) → S) → PMF A) (x : S) :
-    discountedTotalReward P r γ π x = ∑' t : ℕ, γ ^ t * stageExpectedReward P r π x t := rfl
+    discountedTotalReward P r γ π x = ∑' t : ℕ, γ ^ t * stageExpectedReward P r π x t := by rfl
 
 /-- Undiscounted expected total trajectory reward
 $\sum_{t = 0}^\infty \mathbb{E}_x^\pi[r(X_t, A_t)]$. -/
@@ -386,7 +388,7 @@ def totalReward (π : (t : ℕ) → (Fin (t + 1) → S) → PMF A) (x : S) : ℝ
 
 /-- Definitional unfolding of `totalReward`. -/
 lemma totalReward_def (π : (t : ℕ) → (Fin (t + 1) → S) → PMF A) (x : S) :
-    totalReward P r π x = ∑' t : ℕ, stageExpectedReward P r π x t := rfl
+    totalReward P r π x = ∑' t : ℕ, stageExpectedReward P r π x t := by rfl
 
 /-- Evaluating `discountedTotalReward` at discount $\gamma = 1$ recovers `totalReward`. -/
 @[simp]
@@ -679,7 +681,7 @@ theorem exists_not_summable_totalReward_fin_one :
 
 end BlackwellTotalReward
 
-end ProbabilityTheory.PackageDelivery
+end Papers.arxiv_2110_09917
 
 end
 end

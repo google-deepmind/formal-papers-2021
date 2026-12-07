@@ -18,7 +18,7 @@ import Mathlib.Topology.Order.Basic
 # Improper Infinite Derivatives of Kawamura's Function (Theorem 1.1)
 
 This module formalizes Section 3 (``) of Dalaklis, Kawamura, Mathis, and
-Paizanis (`arXiv:2110.11555v1`), characterizing the points `x ∈ [0, 1]` where `kawamuraFun`
+Paizanis (`arXiv:2110.11555v2`), characterizing the points `x ∈ [0, 1]` where `kawamuraFun`
 possesses a right-hand, left-hand, or two-sided improper infinite derivative `±∞`:
 
 1. **Score function `f(a, b; x)` and global secant slope bounds**:
@@ -50,7 +50,7 @@ possesses a right-hand, left-hand, or two-sided improper infinite derivative `±
 
 ## Source correspondence
 
-* `Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v1`):
+* `Draft-Okamoto-partial_derivative.tex` (`arXiv:2110.11555v2`):
   * Section 3, `` (Theorem 1.1) — all declarations in this module.
 
 ## Formalization Notes

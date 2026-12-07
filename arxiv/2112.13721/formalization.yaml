@@ -22,7 +22,8 @@ sources:
     year: 2022
     url: "https://arxiv.org/abs/2112.13721v1"
     source_category: "arxiv"
-    arxiv: "2112.13721v1"
+    arxiv: "2112.13721"
+    arxiv_version: "v1"
     doi: "10.1007/s10543-022-00932-0"
 
 related_formalizations:

@@ -23,8 +23,8 @@ import TauCeti.Geometry.Euclidean.Volume.Sphere
 /-!
 # Monotonicity Formula for Rescaled Half-Space Solutions
 
-Formalizes Proposition 1.2 (`\label{po}`, `\eqref{M2}`) and the scaling identities `\eqref{mp}`,
-`\eqref{mp1}`, and `\eqref{mn}` for $u^\tau$ from Mtiri–Selmi–Zaidi (`arXiv:2107.04999`).
+Formalizes Proposition 1.2 (Eq. (1.9)) and the scaling identities (Eqs. (2.6),
+(2.13), and (2.10)) for $u^\tau$ from Mtiri–Selmi–Zaidi (`arXiv:2107.04999`).
 
 ## Main declarations
 
@@ -33,33 +33,33 @@ Formalizes Proposition 1.2 (`\label{po}`, `\eqref{M2}`) and the scaling identiti
   `Papers.arxiv_2107_04999.rescaledSol_sigmaOne`,
   `Papers.arxiv_2107_04999.rescaledSol_sigmaTwo_neumann`,
   `Papers.arxiv_2107_04999.rescaledSol_sigmaTwo_dirichlet`: regularity, rescaled PDE, and
-  boundary conditions `\eqref{mp}` and `\eqref{mp1}` for $u^\tau$.
+  boundary conditions Eq. (2.6) and Eq. (2.13) for $u^\tau$.
 * `Papers.arxiv_2107_04999.rescaledTauDeriv`,
-  `Papers.arxiv_2107_04999.hasDerivAt_rescaledSol`: the scaling derivative identity `\eqref{mn}`.
+  `Papers.arxiv_2107_04999.hasDerivAt_rescaledSol`: the scaling derivative identity Eq. (2.10).
 * `Papers.arxiv_2107_04999.hasDerivAt_monotonicityEnergy`,
   `Papers.arxiv_2107_04999.monotoneOn_monotonicityEnergy`,
   `Papers.arxiv_2107_04999.monotonicityEnergy_zero`,
   `Papers.arxiv_2107_04999.tendsto_monotonicityEnergy_nhdsWithin_zero`,
   `Papers.arxiv_2107_04999.monotonicityEnergy_nonneg`: Proposition 1.2, the
-  monotonicity identity `\eqref{M2}` and nonnegativity of $E(u, \tau)$.
+  monotonicity identity Eq. (1.9) and nonnegativity of $E(u, \tau)$.
 
 ## Source correspondence
 
 From `main.tex` (`arXiv:2107.04999`):
 
-* Proposition 1.2 (`\label{po}`, `\eqref{M2}`) — `hasDerivAt_monotonicityEnergy`,
+* Proposition 1.2 (Eq. (1.9)) — `hasDerivAt_monotonicityEnergy`,
   `monotoneOn_monotonicityEnergy`, `monotonicityEnergy_zero`,
   `tendsto_monotonicityEnergy_nhdsWithin_zero`, `monotonicityEnergy_nonneg`.
-* `\eqref{mp}`, `\eqref{mp1}` — `rescaledSol_contDiffOn`, `rescaledSol_pde`,
+* Eqs. (2.6), (2.13) — `rescaledSol_contDiffOn`, `rescaledSol_pde`,
   `rescaledSol_sigmaOne`, `rescaledSol_sigmaTwo_neumann`, `rescaledSol_sigmaTwo_dirichlet`.
-* `\eqref{mn}` — `rescaledTauDeriv`, `hasDerivAt_rescaledSol`.
+* Eq. (2.10) — `rescaledTauDeriv`, `hasDerivAt_rescaledSol`.
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -378,7 +378,7 @@ theorem rescaledSol_sigmaTwo_dirichlet {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
 
 /-- Scaling derivative $\frac{d u^\tau}{d\tau}(x) =
 \tau^{-1}\bigl(\frac{2}{p-1} u^\tau(x) + \langle x, \nabla u^\tau(x)\rangle\bigr)$. -/
-def rescaledTauDeriv {N : ℕ} (p : ℝ) (u : EuclideanSpace ℝ (Fin N) → ℝ)
+@[expose] def rescaledTauDeriv {N : ℕ} (p : ℝ) (u : EuclideanSpace ℝ (Fin N) → ℝ)
     (tau : ℝ) (x : EuclideanSpace ℝ (Fin N)) : ℝ :=
   tau⁻¹ * ((2 / (p - 1)) * rescaledSol p u tau x + ⟪x, gradient (rescaledSol p u tau) x⟫_ℝ)
 
@@ -407,7 +407,7 @@ private lemma hasDerivAt_rescaledSol_of_differentiable {N : ℕ} (p : ℝ)
   simp only [Function.comp_apply]
   field_simp [htau.ne']
 
-/-- Scaling derivative identity `\eqref{mn}`: for $x \in \mathbb{R}^N_+$ and $\tau > 0$,
+/-- Scaling derivative identity Eq. (2.10): for $x \in \mathbb{R}^N_+$ and $\tau > 0$,
 $\frac{d}{d\tau} u^\tau(x) = \tau^{-1}\bigl(\frac{2}{p-1} u^\tau(x) +
 \langle x, \nabla u^\tau(x)\rangle\bigr)$. -/
 theorem hasDerivAt_rescaledSol {N : ℕ} (hN : 2 ≤ N) {p : ℝ}
@@ -430,7 +430,7 @@ theorem hasDerivAt_rescaledSol {N : ℕ} (hN : 2 ≤ N) {p : ℝ}
   exact (hasDerivAt_rescaledSol_of_differentiable p (huExt.differentiable (by norm_num)) htau x)
     |>.congr_of_eventuallyEq hev_t
 
-/-! ### Proposition 1.2: Monotonicity Identity `\eqref{M2}` and Nonnegativity -/
+/-! ### Proposition 1.2: Monotonicity Identity Eq. (1.9) and Nonnegativity -/
 
 private lemma hasDerivAt_abs_rpow_add_one {r : ℝ} (hr : 1 ≤ r) (z : ℝ) :
     HasDerivAt (fun y : ℝ ↦ |y| ^ (r + 1)) ((r + 1) * |z| ^ (r - 1) * z) z := by
@@ -1083,7 +1083,7 @@ private lemma green_ibp_monotonicity {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
   linear_combination hsph_eq + hflat_eq +
     hcoeff_eq * ∫ x in sigmaOneBall hN 1, |rescaledSol p u tau x| ^ (q + 1) ∂μHE[N - 1]
 
-/-- Derivative formula `\eqref{M2}` for the monotonicity energy $E(u, \tau)$ for $\tau > 0$. -/
+/-- Derivative formula Eq. (1.9) for the monotonicity energy $E(u, \tau)$ for $\tau > 0$. -/
 theorem hasDerivAt_monotonicityEnergy {N : ℕ} (hN : 2 ≤ N) {p q lam : ℝ}
     (hp : 1 < p) (hq : 1 < q) {u : EuclideanSpace ℝ (Fin N) → ℝ}
     (hu : IsHalfSpaceMixedSol hN p q lam u) {tau : ℝ} (htau : 0 < tau) :

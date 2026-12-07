@@ -18,7 +18,7 @@ public import Papers.arxiv_2104_09366.MathlibSpecSheafBridge
 
 This module completes the explicit locally ringed space isomorphism between
 `(specCarrier R, isZariskiOpen R, sheafSpec R)` from Anthony Bordg, Lawrence Paulson, and Wenda Li
-(`arXiv:2104.09366v2`) and Mathlib's `AlgebraicGeometry.Spec.locallyRingedSpaceObj (CommRingCat.of
+(`arXiv:2104.09366v3`) and Mathlib's `AlgebraicGeometry.Spec.locallyRingedSpaceObj (CommRingCat.of
 ↥R)` for every carrier-set commutative ring with `zero ≠ one`, together with the empty-spectrum
 characterization in the degenerate case `zero = one`.
 
@@ -32,7 +32,7 @@ characterization in the degenerate case `zero = one`.
 
 ## Source correspondence
 
-- Complements Section 3 (*The Spectrum of a Ring* and *Schemes*) of `arXiv:2104.09366v2`
+- Complements Section 3 (*The Spectrum of a Ring* and *Schemes*) of `arXiv:2104.09366v3`
   (`article.tex`, `\label{sec:schemes}`, lines 1059–1261).
 -/
 

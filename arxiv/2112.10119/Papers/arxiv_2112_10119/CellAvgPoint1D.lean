@@ -114,7 +114,7 @@ private lemma sum_central_even_symm {R : Type*} [CommRing R] (r : ℕ) (f : ℤ 
   rw [hsymm]
   ring
 
-/-- Auxiliary alternating binomial identity (`\label{lema1}`). -/
+/-- Auxiliary alternating binomial identity (Lemma 2.1). -/
 theorem lema1 {r : ℕ} (hr : 1 ≤ r) :
     (-1 : ℚ) ^ r * ((2 * r).choose r : ℚ) +
       2 * ∑ j ∈ Finset.Icc (r + 1) (2 * r), (-1 : ℚ) ^ j * ((2 * r).choose j : ℚ) = 0 := by
@@ -194,7 +194,7 @@ theorem centralEvenDiff_pow_eq_factorial (r : ℕ) (h a : ℝ) :
     rw [heq]
     simpa [Pi.smul_apply, smul_eq_mul, mul_comm] using hfd
 
-/-- Even-power alternating binomial sum identity (`\label{cor2}`). -/
+/-- Even-power alternating binomial sum identity (Corollary 2.2). -/
 theorem cor2 {r k : ℕ} (hk : 1 ≤ k) (hkr : k ≤ r) :
     ∑ j ∈ Finset.Icc (r + 1) (2 * r),
         (-1 : ℚ) ^ j * ((2 * r).choose j : ℚ) * ((j : ℚ) - (r : ℚ)) ^ (2 * k) =
@@ -238,7 +238,7 @@ theorem cor2_real {r k : ℕ} (hk : 1 ≤ k) (hkr : k ≤ r) :
 
 /-! ### 2. Linear System `M_m a_m = b_m` and Explicit `m = 5` Verification -/
 
-/-- Upper entries of `cellAvgMatEntry` vanish (`\eqref{valoresmatriz}`). -/
+/-- Upper entries of `cellAvgMatEntry` vanish (Eq. (17)). -/
 theorem cellAvgMatEntry_of_lt {i j : ℕ} (hij : i < j) : cellAvgMatEntry i j = 0 := by
   rw [cellAvgMatEntry_def, ite_eq_right_iff.mpr (fun h ↦ absurd h (not_le_of_gt hij))]
 
@@ -309,7 +309,7 @@ theorem cellAvgMatrix_mulVec_cellAvgCoeff (m : ℕ) :
   ring
 
 /-- The Taylor linear system `cellAvgMatrix m *ᵥ a = cellAvgRhsVec m` has a unique solution
-(`Prop. 2.3`, `\eqref{sys}`). -/
+(Proposition 2.3, Eq. (15)). -/
 theorem existsUnique_cellAvgMatrix_mulVec (m : ℕ) :
     ∃! a : Fin m → ℚ, Matrix.mulVec (cellAvgMatrix m) a = cellAvgRhsVec m := by
   refine ⟨fun i ↦ cellAvgCoeff (i.1 + 1), cellAvgMatrix_mulVec_cellAvgCoeff m, ?_⟩
@@ -319,7 +319,7 @@ theorem existsUnique_cellAvgMatrix_mulVec (m : ℕ) :
     rw [Matrix.mulVec_sub, ha, cellAvgMatrix_mulVec_cellAvgCoeff, sub_self]
   exact sub_eq_zero.mp (Matrix.eq_zero_of_mulVec_eq_zero hdet hsub)
 
-/-- Explicit verification of `cellAvgMatrix 5` (`\eqref{variablessystem}`). -/
+/-- Explicit verification of `cellAvgMatrix 5` (Example 2.1, Eq. (18)). -/
 theorem cellAvgMatrix_five_eq :
     cellAvgMatrix 5 = Matrix.of
       ![![1, 0, 0, 0, 0],
@@ -332,7 +332,7 @@ theorem cellAvgMatrix_five_eq :
     Matrix.of_apply] <;>
     norm_num [Finset.sum_Icc_succ_top, Finset.sum_range_succ, Nat.factorial, Nat.choose]
 
-/-- Explicit verification of `cellAvgRhsVec 5` (`\eqref{variablessystem2}`). -/
+/-- Explicit verification of `cellAvgRhsVec 5` (Example 2.1, Eq. (19)). -/
 theorem cellAvgRhsVec_five_eq :
     cellAvgRhsVec 5 =
       ![-(1 / 24), -(1 / 1920), -(1 / 322560), -(1 / 92897280), -(1 / 40874803200)] := by
@@ -625,7 +625,7 @@ private lemma cellAvgApprox_rescale_poly (m : ℕ) {h : ℝ} (hh : h ≠ 0) (P :
   refine intervalIntegral.integral_congr fun s _ ↦ ?_
   simp only [eval_comp, eval_add, eval_mul, eval_C, eval_X, zero_add, mul_one]; congr 1; ring
 
-/-- `cellAvgApprox` reproduces all polynomials of degree `≤ 2 * m + 1` (`Cor. \ref{papolinomios}`).
+/-- `cellAvgApprox` reproduces all polynomials of degree `≤ 2 * m + 1` (Corollary 2.5).
 Valid for all `m : ℕ` (including `m = 0`). -/
 theorem cellAvgApprox_poly_eq (m : ℕ) {h : ℝ} (hh : h ≠ 0) {P : ℝ[X]}
     (hP : P.natDegree ≤ 2 * m + 1) (a : ℝ) :
@@ -675,7 +675,7 @@ theorem cellAvgApprox_poly_eq (m : ℕ) {h : ℝ} (hh : h ≠ 0) {P : ℝ[X]}
   · intro h; exact absurd (Finset.mem_range.mpr (Nat.zero_lt_succ _)) h
 
 /-- Equivalence between `cellAvgApprox` and the unique polynomial interpolant matching
-local cell averages (`Prop. \ref{system}`). -/
+local cell averages (Proposition 2.6). -/
 theorem cellAvgApprox_eq_of_cellAverage_eq (m : ℕ) {h : ℝ} (hh : h ≠ 0) {g : ℝ[X]}
     (hg : g.natDegree ≤ 2 * m + 1) (f : ℝ → ℝ) (a : ℝ)
     (heq : ∀ j ∈ Finset.Icc (-(m : ℤ)) (m : ℤ),

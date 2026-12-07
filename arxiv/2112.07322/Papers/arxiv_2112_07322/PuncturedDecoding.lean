@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maxime Bombar, Alain Couvreur, "Right-hand
-   side decoding of Gabidulin code and applications", arXiv:2112.07322 (v1),
+   side decoding of Gabidulin code and applications", arXiv:2112.07322 (v2),
    https://arxiv.org/abs/2112.07322. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.LinearAlgebra.Dimension.Finrank
 # Non-Full-Length Right-Hand Side Decoding of Gabidulin Codes ($n < m$)
 
 Formalizes Section 2.2 of Maxime Bombar and Alain Couvreur, *Right-hand side decoding of
-Gabidulin code and applications* (`arXiv:2112.07322v1`):
+Gabidulin code and applications* (`arXiv:2112.07322v2`):
 * `exists_coInterpolator` and `coInterpolator_via_traceAdjoint`: Proposition 3
   (`prop:co-interpolator`), existence and trace-adjoint construction of a $q$-polynomial
   $G \in \mathcal{L}_{\le m - n}$ whose image equals $\mathrm{Span}_K(g_1, \dots, g_n)$.

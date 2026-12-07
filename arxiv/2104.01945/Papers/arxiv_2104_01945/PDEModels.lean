@@ -11,7 +11,7 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2104_01945.Preliminaries
+import Papers.arxiv_2104_01945.Preliminaries
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -94,7 +94,7 @@ Peherstorfer (`arXiv:2104.01945v1`), under standard Lean axioms.
   stiffness approximation $\hat{E}_d$.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Real Set Topology
 open scoped InnerProductSpace Matrix
@@ -273,12 +273,12 @@ noncomputable def reactionDiffusionForcing (x₁ x₂ : ℝ) : ℝ :=
 
 /-- Definitional formula for `reactionDiffusionForcing`. -/
 theorem reactionDiffusionForcing_def (x₁ x₂ : ℝ) : reactionDiffusionForcing x₁ x₂ =
-    100 * Real.sin (2 * Real.pi * x₁) * Real.sin (2 * Real.pi * x₂) := rfl
+    100 * Real.sin (2 * Real.pi * x₁) * Real.sin (2 * Real.pi * x₂) := by rfl
 
 /-- Evaluation of `reactionDiffusionForcing`. -/
 @[simp, grind =]
 theorem reactionDiffusionForcing_apply (x₁ x₂ : ℝ) : reactionDiffusionForcing x₁ x₂ =
-    100 * Real.sin (2 * Real.pi * x₁) * Real.sin (2 * Real.pi * x₂) := rfl
+    100 * Real.sin (2 * Real.pi * x₁) * Real.sin (2 * Real.pi * x₂) := by rfl
 
 /-- Exponential reaction nonlinearity
 $g(u, \theta) = (0.1\sin(\theta_0) + 2)\exp(-2.7\theta_0^2)(\exp(1.8\theta_1 u) - 1)$
@@ -289,13 +289,13 @@ noncomputable def reactionNonlinearity (u : ℝ) (θ : EuclideanSpace ℝ (Fin 2
 /-- Definitional formula for `reactionNonlinearity`. -/
 theorem reactionNonlinearity_def (u : ℝ) (θ : EuclideanSpace ℝ (Fin 2)) :
     reactionNonlinearity u θ = (0.1 * Real.sin (θ 0) + 2) *
-      Real.exp (-2.7 * (θ 0) ^ 2) * (Real.exp (1.8 * θ 1 * u) - 1) := rfl
+      Real.exp (-2.7 * (θ 0) ^ 2) * (Real.exp (1.8 * θ 1 * u) - 1) := by rfl
 
 /-- Evaluation of `reactionNonlinearity`. -/
 @[simp, grind =]
 theorem reactionNonlinearity_apply (u : ℝ) (θ : EuclideanSpace ℝ (Fin 2)) :
     reactionNonlinearity u θ = (0.1 * Real.sin (θ 0) + 2) *
-      Real.exp (-2.7 * (θ 0) ^ 2) * (Real.exp (1.8 * θ 1 * u) - 1) := rfl
+      Real.exp (-2.7 * (θ 0) ^ 2) * (Real.exp (1.8 * θ 1 * u) - 1) := by rfl
 
 /-- The reaction nonlinearity vanishes at `u = 0`. -/
 @[grind =]
@@ -335,7 +335,7 @@ theorem hasDerivAt_reactionNonlinearity (u : ℝ) (θ : EuclideanSpace ℝ (Fin 
 
 /-- Classical Dirichlet solution predicate for the 2D reaction–diffusion PDE on `(0, 1)^2` with
 homogeneous Dirichlet boundary conditions on all four edges of `[0, 1]^2`. -/
-def IsReactionDiffusionSolution (u : ℝ → ℝ → ℝ) (θ : EuclideanSpace ℝ (Fin 2)) : Prop :=
+@[expose] def IsReactionDiffusionSolution (u : ℝ → ℝ → ℝ) (θ : EuclideanSpace ℝ (Fin 2)) : Prop :=
   ContinuousOn (Function.uncurry u) (Set.Icc 0 1 ×ˢ Set.Icc 0 1) ∧
     (∀ x₂ ∈ Set.Icc (0 : ℝ) 1, u 0 x₂ = 0) ∧ (∀ x₂ ∈ Set.Icc (0 : ℝ) 1, u 1 x₂ = 0) ∧
     (∀ x₁ ∈ Set.Icc (0 : ℝ) 1, u x₁ 0 = 0) ∧ (∀ x₁ ∈ Set.Icc (0 : ℝ) 1, u x₁ 1 = 0) ∧
@@ -444,11 +444,11 @@ theorem unique_isReactionDiffusionSolution {θ : EuclideanSpace ℝ (Fin 2)} (h�
 noncomputable def diffusionMeshWidth (l : ℕ) : ℝ := 2 ^ (-((l : ℤ) + 2))
 
 /-- Definitional formula for `diffusionMeshWidth`. -/
-theorem diffusionMeshWidth_def (l : ℕ) : diffusionMeshWidth l = 2 ^ (-((l : ℤ) + 2)) := rfl
+theorem diffusionMeshWidth_def (l : ℕ) : diffusionMeshWidth l = 2 ^ (-((l : ℤ) + 2)) := by rfl
 
 /-- Evaluation of `diffusionMeshWidth`. -/
 @[simp, grind =]
-theorem diffusionMeshWidth_apply (l : ℕ) : diffusionMeshWidth l = 2 ^ (-((l : ℤ) + 2)) := rfl
+theorem diffusionMeshWidth_apply (l : ℕ) : diffusionMeshWidth l = 2 ^ (-((l : ℤ) + 2)) := by rfl
 
 /-- Positivity of the mesh width `diffusionMeshWidth l` at every level `l`. -/
 theorem diffusionMeshWidth_pos (l : ℕ) : 0 < diffusionMeshWidth l := by
@@ -458,11 +458,11 @@ theorem diffusionMeshWidth_pos (l : ℕ) : 0 < diffusionMeshWidth l := by
 def diffusionGridIntervals (l : ℕ) : ℕ := 2 ^ (l + 2)
 
 /-- Definitional formula for `diffusionGridIntervals`. -/
-theorem diffusionGridIntervals_def (l : ℕ) : diffusionGridIntervals l = 2 ^ (l + 2) := rfl
+theorem diffusionGridIntervals_def (l : ℕ) : diffusionGridIntervals l = 2 ^ (l + 2) := by rfl
 
 /-- Evaluation of `diffusionGridIntervals`. -/
 @[simp, grind =]
-theorem diffusionGridIntervals_apply (l : ℕ) : diffusionGridIntervals l = 2 ^ (l + 2) := rfl
+theorem diffusionGridIntervals_apply (l : ℕ) : diffusionGridIntervals l = 2 ^ (l + 2) := by rfl
 
 /-- At every level `l`, there are at least `4` grid intervals per axis. -/
 theorem four_le_diffusionGridIntervals (l : ℕ) : 4 ≤ diffusionGridIntervals l := by
@@ -554,7 +554,7 @@ theorem discreteNegLaplacian_def (l : ℕ)
         diffusionGridExtend l U p.val (q.val + 1) -
         diffusionGridExtend l U (p.val + 2) (q.val + 1) -
         diffusionGridExtend l U (p.val + 1) q.val -
-        diffusionGridExtend l U (p.val + 1) (q.val + 2)) / (diffusionMeshWidth l) ^ 2 := rfl
+        diffusionGridExtend l U (p.val + 1) (q.val + 2)) / (diffusionMeshWidth l) ^ 2 := by rfl
 
 /-- Evaluation of `discreteNegLaplacian`. -/
 @[simp, grind =]
@@ -565,7 +565,7 @@ theorem discreteNegLaplacian_apply (l : ℕ)
         diffusionGridExtend l U p.val (q.val + 1) -
         diffusionGridExtend l U (p.val + 2) (q.val + 1) -
         diffusionGridExtend l U (p.val + 1) q.val -
-        diffusionGridExtend l U (p.val + 1) (q.val + 2)) / (diffusionMeshWidth l) ^ 2 := rfl
+        diffusionGridExtend l U (p.val + 1) (q.val + 2)) / (diffusionMeshWidth l) ^ 2 := by rfl
 
 /-- Linearity of `discreteNegLaplacian` under pointwise subtraction. -/
 theorem discreteNegLaplacian_sub (l : ℕ)
@@ -626,7 +626,7 @@ theorem sum_discreteNegLaplacian_mul_eq (l : ℕ)
 
 /-- Discrete 5-point finite-difference nonlinear system for the reaction–diffusion PDE at level `l`.
 -/
-def IsDiscreteReactionDiffusionSolution (l : ℕ) (θ : EuclideanSpace ℝ (Fin 2))
+@[expose] def IsDiscreteReactionDiffusionSolution (l : ℕ) (θ : EuclideanSpace ℝ (Fin 2))
     (U : Fin (diffusionGridIntervals l - 1) → Fin (diffusionGridIntervals l - 1) → ℝ) : Prop :=
   ∀ p q : Fin (diffusionGridIntervals l - 1),
     discreteNegLaplacian l U p q + reactionNonlinearity (U p q) θ =
@@ -773,10 +773,10 @@ noncomputable def diffusionPriorMean : EuclideanSpace ℝ (Fin 2) :=
   WithLp.toLp 2 ![Real.pi / 2, 1.5]
 
 /-- First coordinate of `diffusionPriorMean`. -/
-@[simp] theorem diffusionPriorMean_zero : diffusionPriorMean 0 = Real.pi / 2 := rfl
+@[simp] theorem diffusionPriorMean_zero : diffusionPriorMean 0 = Real.pi / 2 := by rfl
 
 /-- Second coordinate of `diffusionPriorMean`. -/
-@[simp] theorem diffusionPriorMean_one : diffusionPriorMean 1 = 1.5 := rfl
+@[simp] theorem diffusionPriorMean_one : diffusionPriorMean 1 = 1.5 := by rfl
 
 /-- Gaussian prior diagonal covariance `Matrix.diagonal ![50, 0.5]` for the reaction–diffusion
 Bayesian inverse problem. -/
@@ -792,10 +792,10 @@ noncomputable def diffusionTrueParam : EuclideanSpace ℝ (Fin 2) :=
   WithLp.toLp 2 ![-Real.pi / 4, 3]
 
 /-- First coordinate of `diffusionTrueParam`. -/
-@[simp] theorem diffusionTrueParam_zero : diffusionTrueParam 0 = -Real.pi / 4 := rfl
+@[simp] theorem diffusionTrueParam_zero : diffusionTrueParam 0 = -Real.pi / 4 := by rfl
 
 /-- Second coordinate of `diffusionTrueParam`. -/
-@[simp] theorem diffusionTrueParam_one : diffusionTrueParam 1 = 3 := rfl
+@[simp] theorem diffusionTrueParam_one : diffusionTrueParam 1 = 3 := by rfl
 
 /-- Radial Gaussian kernel $k(\theta, \theta') = \exp(-\|\theta - \theta'\|^2 / (2\sigma_k))$
 on `EuclideanSpace ℝ (Fin d)`. -/
@@ -804,12 +804,12 @@ noncomputable def gaussianKernel {d : ℕ} (σk : ℝ) (θ θ' : EuclideanSpace 
 
 /-- Definitional formula for `gaussianKernel`. -/
 theorem gaussianKernel_def {d : ℕ} (σk : ℝ) (θ θ' : EuclideanSpace ℝ (Fin d)) :
-    gaussianKernel σk θ θ' = Real.exp (-‖θ - θ'‖ ^ 2 / (2 * σk)) := rfl
+    gaussianKernel σk θ θ' = Real.exp (-‖θ - θ'‖ ^ 2 / (2 * σk)) := by rfl
 
 /-- Evaluation of `gaussianKernel`. -/
 @[simp, grind =]
 theorem gaussianKernel_apply {d : ℕ} (σk : ℝ) (θ θ' : EuclideanSpace ℝ (Fin d)) :
-    gaussianKernel σk θ θ' = Real.exp (-‖θ - θ'‖ ^ 2 / (2 * σk)) := rfl
+    gaussianKernel σk θ θ' = Real.exp (-‖θ - θ'‖ ^ 2 / (2 * σk)) := by rfl
 
 /-- Strict positivity of `gaussianKernel`. -/
 theorem gaussianKernel_pos {d : ℕ} (σk : ℝ) (θ θ' : EuclideanSpace ℝ (Fin d)) :
@@ -828,12 +828,12 @@ noncomputable def gaussianKernelGrad1 {d : ℕ} (σk : ℝ)
 
 /-- Definitional formula for `gaussianKernelGrad1`. -/
 theorem gaussianKernelGrad1_def {d : ℕ} (σk : ℝ) (θ θ' : EuclideanSpace ℝ (Fin d)) :
-    gaussianKernelGrad1 σk θ θ' = (-gaussianKernel σk θ θ' / σk) • (θ - θ') := rfl
+    gaussianKernelGrad1 σk θ θ' = (-gaussianKernel σk θ θ' / σk) • (θ - θ') := by rfl
 
 /-- Evaluation of `gaussianKernelGrad1`. -/
 @[simp, grind =]
 theorem gaussianKernelGrad1_apply {d : ℕ} (σk : ℝ) (θ θ' : EuclideanSpace ℝ (Fin d)) :
-    gaussianKernelGrad1 σk θ θ' = (-gaussianKernel σk θ θ' / σk) • (θ - θ') := rfl
+    gaussianKernelGrad1 σk θ θ' = (-gaussianKernel σk θ θ' / σk) • (θ - θ') := by rfl
 
 /-- Fréchet gradient of `θ ↦ gaussianKernel σk θ θ'` at `θ`. -/
 theorem hasGradientAt_gaussianKernel {d : ℕ} (σk : ℝ) (θ θ' : EuclideanSpace ℝ (Fin d)) :
@@ -877,11 +877,14 @@ section EulerBernoulliBeam
 /-- Classical solution predicate for the Euler–Bernoulli cantilever beam PDE
 $\partial_x^2(E(x)\partial_x^2 u(x)) = f(x)$ on $(0, 1)$ with clamped left boundary
 ($u(0) = 0, u'(0) = 0$) and free right boundary ($u''(1) = 0, (E u'')'(1) = 0$). -/
-def IsEulerBernoulliSolution (E f u : ℝ → ℝ) : Prop :=
+@[expose] def IsEulerBernoulliSolution (E f u : ℝ → ℝ) : Prop :=
   ContDiffOn ℝ 2 u (Set.Icc 0 1) ∧ u 0 = 0 ∧ DifferentiableAt ℝ u 0 ∧ deriv u 0 = 0 ∧
     DifferentiableAt ℝ (deriv u) 1 ∧ deriv (deriv u) 1 = 0 ∧
     DifferentiableAt ℝ (fun x ↦ E x * deriv (deriv u) x) 1 ∧
     deriv (fun x ↦ E x * deriv (deriv u) x) 1 = 0 ∧
+    (∀ x ∈ Set.Ioo (0 : ℝ) 1,
+      DifferentiableAt ℝ (fun y ↦ E y * deriv (deriv u) y) x ∧
+        DifferentiableAt ℝ (deriv (fun y ↦ E y * deriv (deriv u) y)) x) ∧
     ∀ x ∈ Set.Ioo (0 : ℝ) 1, deriv (deriv (fun y ↦ E y * deriv (deriv u) y)) x = f x
 
 /-- Uniqueness of classical solutions to the Euler–Bernoulli cantilever beam PDE on `[0, 1]`
@@ -894,8 +897,8 @@ theorem unique_isEulerBernoulliSolution {E f u₁ u₂ : ℝ → ℝ}
     (hM₁ : ContDiffOn ℝ 2 (fun x ↦ E x * deriv (deriv u₁) x) (Set.Icc 0 1))
     (hM₂ : ContDiffOn ℝ 2 (fun x ↦ E x * deriv (deriv u₂) x) (Set.Icc 0 1)) :
     ∀ x ∈ Set.Icc (0 : ℝ) 1, u₁ x = u₂ x := by
-  rcases hu₁ with ⟨hu₁_c2, hu₁_0, hu₁_d0, hu₁_0', _, hu₁_1'', hu₁_dM1, hu₁_M1', hu₁_pde⟩
-  rcases hu₂ with ⟨hu₂_c2, hu₂_0, hu₂_d0, hu₂_0', _, hu₂_1'', hu₂_dM1, hu₂_M1', hu₂_pde⟩
+  rcases hu₁ with ⟨hu₁_c2, hu₁_0, hu₁_d0, hu₁_0', _, hu₁_1'', hu₁_dM1, hu₁_M1', _, hu₁_pde⟩
+  rcases hu₂ with ⟨hu₂_c2, hu₂_0, hu₂_d0, hu₂_0', _, hu₂_1'', hu₂_dM1, hu₂_M1', _, hu₂_pde⟩
   let M₁ : ℝ → ℝ := fun x ↦ E x * deriv (deriv u₁) x
   let M₂ : ℝ → ℝ := fun x ↦ E x * deriv (deriv u₂) x
   let M : ℝ → ℝ := fun x ↦ M₁ x - M₂ x
@@ -967,11 +970,13 @@ theorem isEulerBernoulliSolution_uniformLoad :
       12).congr_deriv (by simp; ring)
   have hderiv3 : deriv (fun y ↦ 1 * deriv (deriv u) y) = fun x ↦ 24 * x - 24 :=
     funext fun x ↦ (h3 x).deriv
+  have h4 : ∀ x : ℝ, HasDerivAt (deriv (fun y ↦ 1 * deriv (deriv u) y)) 24 x := fun x ↦ by
+    rw [hderiv3]
+    exact (((hasDerivAt_id x).const_mul 24).sub_const 24).congr_deriv (by simp)
   refine ⟨hu_c.contDiffOn.of_le le_top, by norm_num [u], (h1 0).differentiableAt,
     by rw [(h1 0).deriv]; norm_num, (h2 1).differentiableAt, by rw [(h2 1).deriv]; norm_num,
-    (h3 1).differentiableAt, by rw [(h3 1).deriv]; norm_num, fun x _ ↦ ?_⟩
-  rw [hderiv3]
-  exact (((hasDerivAt_id x).const_mul 24).sub_const 24).congr_deriv (by simp) |>.deriv
+    (h3 1).differentiableAt, by rw [(h3 1).deriv]; norm_num,
+    fun x _ ↦ ⟨(h3 x).differentiableAt, (h4 x).differentiableAt⟩, fun x _ ↦ (h4 x).deriv⟩
 
 /-- Smooth sigmoid transition function $I_\tau(x, \alpha) = (1 + \exp(-(x - \alpha) / \tau))^{-1}$
 with transition width parameter `τ`. -/
@@ -979,12 +984,12 @@ noncomputable def beamTransitionWithScale (τ x α : ℝ) : ℝ := (1 + Real.exp
 
 /-- Definitional formula for `beamTransitionWithScale`. -/
 theorem beamTransitionWithScale_def (τ x α : ℝ) :
-    beamTransitionWithScale τ x α = (1 + Real.exp (-(x - α) / τ))⁻¹ := rfl
+    beamTransitionWithScale τ x α = (1 + Real.exp (-(x - α) / τ))⁻¹ := by rfl
 
 /-- Evaluation of `beamTransitionWithScale`. -/
 @[simp, grind =]
 theorem beamTransitionWithScale_apply (τ x α : ℝ) :
-    beamTransitionWithScale τ x α = (1 + Real.exp (-(x - α) / τ))⁻¹ := rfl
+    beamTransitionWithScale τ x α = (1 + Real.exp (-(x - α) / τ))⁻¹ := by rfl
 
 /-- Canonical smooth transition function $I(x, \alpha) = (1 + \exp(-(x - \alpha) / 0.005))^{-1}$
 from Appendix E.3. -/
@@ -992,12 +997,12 @@ noncomputable def beamTransition (x α : ℝ) : ℝ := beamTransitionWithScale 0
 
 /-- Definitional formula for `beamTransition`. -/
 theorem beamTransition_def (x α : ℝ) :
-    beamTransition x α = beamTransitionWithScale 0.005 x α := rfl
+    beamTransition x α = beamTransitionWithScale 0.005 x α := by rfl
 
 /-- Evaluation of `beamTransition`. -/
 @[simp, grind =]
 theorem beamTransition_apply (x α : ℝ) :
-    beamTransition x α = beamTransitionWithScale 0.005 x α := rfl
+    beamTransition x α = beamTransitionWithScale 0.005 x α := by rfl
 
 /-- Strict positivity of `beamTransitionWithScale τ x α`. -/
 theorem beamTransitionWithScale_pos (τ x α : ℝ) : 0 < beamTransitionWithScale τ x α := by
@@ -1051,11 +1056,11 @@ theorem contDiff_beamTransition (α : ℝ) : ContDiff ℝ ⊤ (fun x ↦ beamTra
 noncomputable def beamKnot (d : ℕ) (i : ℕ) : ℝ := (i : ℝ) / (d : ℝ)
 
 /-- Definitional formula for `beamKnot`. -/
-theorem beamKnot_def (d : ℕ) (i : ℕ) : beamKnot d i = (i : ℝ) / (d : ℝ) := rfl
+theorem beamKnot_def (d : ℕ) (i : ℕ) : beamKnot d i = (i : ℝ) / (d : ℝ) := by rfl
 
 /-- Evaluation of `beamKnot`. -/
 @[simp, grind =]
-theorem beamKnot_apply (d : ℕ) (i : ℕ) : beamKnot d i = (i : ℝ) / (d : ℝ) := rfl
+theorem beamKnot_apply (d : ℕ) (i : ℕ) : beamKnot d i = (i : ℝ) / (d : ℝ) := by rfl
 
 /-- Repaired smooth affine stiffness recursion $\hat{E}_k(x; \theta)$ with transition width `τ`:
 starts at `θ 0` (when `0 < d`) and smoothly blends across each knot `beamKnot d k` via convex
@@ -1073,7 +1078,7 @@ noncomputable def smoothedBeamStiffnessWithScale (τ : ℝ) {d : ℕ}
 /-- Base case `k = 0` of `smoothedBeamStiffnessWithScale`. -/
 @[simp, grind =]
 theorem smoothedBeamStiffnessWithScale_zero (τ : ℝ) {d : ℕ} (θ : Fin d → ℝ) (x : ℝ) :
-    smoothedBeamStiffnessWithScale τ θ 0 x = if h : 0 < d then θ ⟨0, h⟩ else 1 := rfl
+    smoothedBeamStiffnessWithScale τ θ 0 x = if h : 0 < d then θ ⟨0, h⟩ else 1 := by rfl
 
 /-- Recursive step `k + 1` of `smoothedBeamStiffnessWithScale`. -/
 @[simp, grind =]
@@ -1083,7 +1088,7 @@ theorem smoothedBeamStiffnessWithScale_succ (τ : ℝ) {d : ℕ} (θ : Fin d →
         let w := beamTransitionWithScale τ x (beamKnot d k)
         (1 - w) * smoothedBeamStiffnessWithScale τ θ k x + w * θ ⟨k, hk⟩
       else
-        smoothedBeamStiffnessWithScale τ θ k x := rfl
+        smoothedBeamStiffnessWithScale τ θ k x := by rfl
 
 /-- Canonical smooth piecewise-constant beam stiffness approximation $\hat{E}_k(x; \theta)$ with
 transition scale `τ = 0.005`. -/
@@ -1092,12 +1097,12 @@ noncomputable def smoothedBeamStiffness {d : ℕ} (θ : Fin d → ℝ) (k : ℕ)
 
 /-- Definitional formula for `smoothedBeamStiffness`. -/
 theorem smoothedBeamStiffness_def {d : ℕ} (θ : Fin d → ℝ) (k : ℕ) (x : ℝ) :
-    smoothedBeamStiffness θ k x = smoothedBeamStiffnessWithScale 0.005 θ k x := rfl
+    smoothedBeamStiffness θ k x = smoothedBeamStiffnessWithScale 0.005 θ k x := by rfl
 
 /-- Evaluation of `smoothedBeamStiffness`. -/
 @[simp, grind =]
 theorem smoothedBeamStiffness_apply {d : ℕ} (θ : Fin d → ℝ) (k : ℕ) (x : ℝ) :
-    smoothedBeamStiffness θ k x = smoothedBeamStiffnessWithScale 0.005 θ k x := rfl
+    smoothedBeamStiffness θ k x = smoothedBeamStiffnessWithScale 0.005 θ k x := by rfl
 
 /-- Literal un-repaired multiplicative stiffness recursion from Appendix E.3, which multiplies by
 `1 - beamTransitionWithScale τ x (beamKnot d k)` at each step without the convex-combination term
@@ -1115,7 +1120,7 @@ noncomputable def rawMultiplicativeBeamStiffness (τ : ℝ) {d : ℕ}
 /-- Base case `k = 0` of `rawMultiplicativeBeamStiffness`. -/
 @[simp, grind =]
 theorem rawMultiplicativeBeamStiffness_zero (τ : ℝ) {d : ℕ} (θ : Fin d → ℝ) (x : ℝ) :
-    rawMultiplicativeBeamStiffness τ θ 0 x = if h : 0 < d then θ ⟨0, h⟩ else 1 := rfl
+    rawMultiplicativeBeamStiffness τ θ 0 x = if h : 0 < d then θ ⟨0, h⟩ else 1 := by rfl
 
 /-- Recursive step `k + 1` of `rawMultiplicativeBeamStiffness`. -/
 @[simp, grind =]
@@ -1125,7 +1130,7 @@ theorem rawMultiplicativeBeamStiffness_succ (τ : ℝ) {d : ℕ} (θ : Fin d →
         (1 - beamTransitionWithScale τ x (beamKnot d k)) *
           rawMultiplicativeBeamStiffness τ θ k x
       else
-        rawMultiplicativeBeamStiffness τ θ k x := rfl
+        rawMultiplicativeBeamStiffness τ θ k x := by rfl
 
 /-- Strict positivity of `smoothedBeamStiffnessWithScale τ θ k x` whenever all segment stiffnesses
 `θ i` are strictly positive. -/
@@ -1256,7 +1261,7 @@ noncomputable def beamPriorCov (d : ℕ) : Matrix (Fin d) (Fin d) ℝ :=
 
 /-- Definitional formula for `beamPriorCov`. -/
 theorem beamPriorCov_def (d : ℕ) :
-    beamPriorCov d = (4e-4 : ℝ) • (1 : Matrix (Fin d) (Fin d) ℝ) := rfl
+    beamPriorCov d = (4e-4 : ℝ) • (1 : Matrix (Fin d) (Fin d) ℝ) := by rfl
 
 /-- Positive definiteness of `beamPriorCov d` for every dimension `d : ℕ`. -/
 theorem beamPriorCov_posDef (d : ℕ) : (beamPriorCov d).PosDef := by

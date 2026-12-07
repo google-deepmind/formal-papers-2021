@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shailesh Trivedi,
    "Bounded point evaluation for operators with the wandering subspace property",
-   arXiv:2109.10846 (v1), https://arxiv.org/abs/2109.10846.
+   arXiv:2109.10846 (v2), https://arxiv.org/abs/2109.10846.
    Original paper copyright (c) 2021 Shailesh Trivedi, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -21,7 +21,7 @@ import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 
 Foundational Hilbert-space and $\ell^2(\iota)$ operator infrastructure used for the weighted
 shift examples in Section 3 of Shailesh Trivedi, *Bounded point evaluation for operators with the
-wandering subspace property* (`arXiv:2109.10846v1`):
+wandering subspace property* (`arXiv:2109.10846v2`):
 
 1. **Analytic Cauchy dual implies wandering subspace property** (`Shimorin [S, Proposition 2.7]`):
    for any left-invertible operator $T$ on a complex Hilbert space, if $T' = T (T^* T)^{-1}$ is
@@ -48,7 +48,7 @@ wandering subspace property* (`arXiv:2109.10846v1`):
 
 ## Source correspondence
 
-* Section 3, Example 3.7 (`arXiv:2109.10846v1`, `main.tex`, line 861,
+* Section 3, Example 3.7 (`arXiv:2109.10846v2`, `main.tex`, line 861,
   citing `[S, Proposition 2.7]`):
   `IsLeftInvertible.hasWanderingSubspaceProperty_of_isAnalyticOperator_cauchyDual`.
 

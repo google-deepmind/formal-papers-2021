@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2110.03225"
     source_category: "arxiv"
     arxiv: "2110.03225"
+    arxiv_version: "v1"
     submitted_date: "2021-10-07"
     doi: "10.1142/S1793557123500523"
     venue: "Asian-European Journal of Mathematics, 2022"

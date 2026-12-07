@@ -1,5 +1,7 @@
 # Semialgebras and Weak Distributive Laws
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 ### 1. Strict equality $K \circ F^{M^s} = F^M$ in Section 6 (`conclusion.tex:52-54`, `arXiv:2106.13489`)
@@ -48,7 +50,7 @@
 - **Title**: *Semialgebras and Weak Distributive Laws*
 - **Author(s)**: Daniela Petrişan, Ralph Sarkis
 - **Copyright**: Copyright © 2021 Daniela Petrişan, Ralph Sarkis (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.13489 (`arXiv:2106.13489`); DOI: https://doi.org/10.4204/EPTCS.351.14; EPTCS 351, 2021, pp. 218-241
+- **Source**: https://arxiv.org/abs/2106.13489 (`arXiv:2106.13489v3`); DOI: https://doi.org/10.4204/EPTCS.351.14; EPTCS 351, 2021, pp. 218-241
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

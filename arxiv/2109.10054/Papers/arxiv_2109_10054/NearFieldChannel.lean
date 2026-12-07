@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mingyao Cui, Linglong Dai, "Near-Field
-   Wideband Beamforming for Extremely Large Antenna Arrays", arXiv:2109.10054 (v1),
+   Wideband Beamforming for Extremely Large Antenna Arrays", arXiv:2109.10054 (v4),
    https://arxiv.org/abs/2109.10054. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in

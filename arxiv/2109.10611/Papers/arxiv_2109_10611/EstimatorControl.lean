@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mohamad T. Shahab and Daniel E. Miller, "Model Reference Adaptive Control with Linear-like
-Closed-loop Behavior", arXiv:2109.10611 (v1), https://arxiv.org/abs/2109.10611. Original paper
+Closed-loop Behavior", arXiv:2109.10611 (v2), https://arxiv.org/abs/2109.10611. Original paper
 copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -10,13 +10,12 @@ proofs translated and formalized in Lean 4; no endorsement by the original autho
 See README.md. -/
 
 public import Papers.arxiv_2109_10611.Setup
-import all Papers.arxiv_2109_10611.Setup
 
 /-!
 # Initialization, Deadzone-Projected Parameter Estimator, and Certainty-Equivalence Control Law
 
 This module formalizes Subsections II.A (Initialization), II.B (Parameter Estimation), and II.C
-(The Control Law) of Shahab and Miller (`arXiv:2109.10611v1`), including the initial condition
+(The Control Law) of Shahab and Miller (`arXiv:2109.10611v2`), including the initial condition
 vector $x_0 \in \mathbb{R}^{n+m+3d-2}$, the shifted predictor equation, the prediction error and
 parameter error, the ideal projection update and its constrained minimum-norm optimality, the
 deadzone-projected parameter estimator with threshold $\delta \in (0, \infty]$, the one-step and
@@ -88,7 +87,7 @@ adaptive control law, and the closed-loop auxiliary and prediction error identit
   `Papers.arxiv_2109_10611.deadzoneSwitch_eq_one_iff_regressorVec_ne_zero_of_zero_noise`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Polynomial Set
 open scoped BigOperators Matrix RealInnerProductSpace Topology
@@ -316,7 +315,8 @@ theorem predictionError_add_one {n m d n' : ℕ} (ref : RefModelParams n' d) (y 
 
 /-- The parameter estimation error $\tilde{\theta}(t) = \hat{\theta}(t) - \theta^* \in
 \mathbb{R}^{n+m+d}$. -/
-noncomputable def paramError {n m d n' : ℕ} (θ : PlantParams n m) (ref : RefModelParams n' d)
+@[expose] noncomputable def paramError {n m d n' : ℕ} (θ : PlantParams n m)
+    (ref : RefModelParams n' d)
     (θHat : ℤ → EuclideanSpace ℝ (Fin (n + m + d))) (t : ℤ) :
     EuclideanSpace ℝ (Fin (n + m + d)) :=
   θHat t - predictorParam θ ref
@@ -526,7 +526,7 @@ theorem le_abs_of_deadzoneVal_coe_eq_zero {p : ℕ} {S : Set (EuclideanSpace ℝ
 
 /-- The sequence-level deadzone switch
 $\rho(t) = \mathrm{deadzoneVal}_{\mathcal{S},\delta}(e(t+1), \phi(t-d+1))$. -/
-noncomputable def deadzoneSwitch {n m d n' : ℕ}
+@[expose] noncomputable def deadzoneSwitch {n m d n' : ℕ}
     (S : Set (EuclideanSpace ℝ (Fin (n + m + d)))) (δ : WithTop ℝ)
     (ref : RefModelParams n' d) (y u : ℤ → ℝ)
     (θHat : ℤ → EuclideanSpace ℝ (Fin (n + m + d))) (t : ℤ) : ℝ :=
@@ -567,7 +567,7 @@ theorem deadzoneSwitch_sq {n m d n' : ℕ}
 
 /-- The normalized estimator update vector
 $\nu(t) = \rho(t) \frac{e(t+1)}{\|\phi(t-d+1)\|^2} \phi(t-d+1) \in \mathbb{R}^{n+m+d}$. -/
-noncomputable def estimatorUpdateVec {n m d n' : ℕ}
+@[expose] noncomputable def estimatorUpdateVec {n m d n' : ℕ}
     (S : Set (EuclideanSpace ℝ (Fin (n + m + d)))) (δ : WithTop ℝ)
     (ref : RefModelParams n' d) (y u : ℤ → ℝ)
     (θHat : ℤ → EuclideanSpace ℝ (Fin (n + m + d))) (t : ℤ) :
@@ -610,7 +610,7 @@ theorem norm_estimatorUpdateVec_sq {n m d n' : ℕ}
 
 /-- The unprojected next-step parameter estimate
 $\check{\theta}(t + 1) = \hat{\theta}(t) + \nu(t) \in \mathbb{R}^{n+m+d}$. -/
-noncomputable def estimatorUnproj {n m d n' : ℕ}
+@[expose] noncomputable def estimatorUnproj {n m d n' : ℕ}
     (S : Set (EuclideanSpace ℝ (Fin (n + m + d)))) (δ : WithTop ℝ)
     (ref : RefModelParams n' d) (y u : ℤ → ℝ)
     (θHat : ℤ → EuclideanSpace ℝ (Fin (n + m + d))) (t : ℤ) :
@@ -635,7 +635,7 @@ theorem estimatorUnproj_top_eq_idealProjUpdate {n m d n' : ℕ}
 /-- Predicate asserting that $\hat{\theta} \colon \mathbb{Z} \to \mathbb{R}^{n+m+d}$ satisfies the
 deadzone-projected parameter estimator equations from initial time $t_0$ with initial estimate
 $\hat{\theta}(t_0) = \theta_0$. -/
-def SatisfiesEstimator {n m d n' : ℕ}
+@[expose] def SatisfiesEstimator {n m d n' : ℕ}
     (S : Set (EuclideanSpace ℝ (Fin (n + m + d)))) (δ : WithTop ℝ)
     (ref : RefModelParams n' d) (t₀ : ℤ)
     (θ₀ : EuclideanSpace ℝ (Fin (n + m + d))) (y u : ℤ → ℝ)
@@ -644,7 +644,7 @@ def SatisfiesEstimator {n m d n' : ℕ}
     ∀ t ≥ t₀, θHat (t + 1) = Metric.nearestPointProj S (estimatorUnproj S δ ref y u θHat t)
 
 /-- Single-step deadzone-projected parameter estimator transition map at time $t \in \mathbb{Z}$. -/
-noncomputable def estimatorStep {n m d n' : ℕ}
+@[expose] noncomputable def estimatorStep {n m d n' : ℕ}
     (S : Set (EuclideanSpace ℝ (Fin (n + m + d)))) (δ : WithTop ℝ)
     (ref : RefModelParams n' d) (y u : ℤ → ℝ) (t : ℤ)
     (θ_t : EuclideanSpace ℝ (Fin (n + m + d))) :
@@ -1092,12 +1092,12 @@ theorem exists_prop1_counterexample_of_incompatible_init :
 
 /-- The $i$-th output-weight coordinate $\hat{\alpha}_i$ ($0 \le i < n$) of a predictor parameter
 estimate $v \in \mathbb{R}^{n+m+d}$ (extended by $0$ for $i \ge n$). -/
-def alphaCoord {n m d : ℕ} (v : EuclideanSpace ℝ (Fin (n + m + d))) (i : ℕ) : ℝ :=
+@[expose] def alphaCoord {n m d : ℕ} (v : EuclideanSpace ℝ (Fin (n + m + d))) (i : ℕ) : ℝ :=
   if h : i < n then v.ofLp ⟨i, by omega⟩ else 0
 
 /-- The $i$-th input-weight coordinate $\hat{\beta}_i$ ($0 \le i < m + d$) of a predictor parameter
 estimate $v \in \mathbb{R}^{n+m+d}$ (extended by $0$ for $i \ge m + d$). -/
-def betaCoord {n m d : ℕ} (v : EuclideanSpace ℝ (Fin (n + m + d))) (i : ℕ) : ℝ :=
+@[expose] def betaCoord {n m d : ℕ} (v : EuclideanSpace ℝ (Fin (n + m + d))) (i : ℕ) : ℝ :=
   if h : i < m + d then v.ofLp ⟨n + i, by omega⟩ else 0
 
 @[simp]
@@ -1179,7 +1179,7 @@ theorem inner_regressorVec_eq {n m d : ℕ} (hd : 1 ≤ d) (y u : ℤ → ℝ)
 /-- The certainty-equivalence Model Reference Adaptive Control (MRAC) law:
 $u(t) = \frac{1}{\hat{\beta}_0(t)}\left[-\sum_{i=0}^{n-1}\hat{\alpha}_i(t)y(t-i) -
 \sum_{i=1}^{m+d-1}\hat{\beta}_i(t)u(t-i) + \sum_{i=0}^{n'-d} h_i r(t-i)\right]$. -/
-noncomputable def mracControlLaw {n m d n' : ℕ} (hd : 1 ≤ d) (ref : RefModelParams n' d)
+@[expose] noncomputable def mracControlLaw {n m d n' : ℕ} (hd : 1 ≤ d) (ref : RefModelParams n' d)
     (y u r : ℤ → ℝ) (θHat_t : EuclideanSpace ℝ (Fin (n + m + d))) (t : ℤ) : ℝ :=
   (1 / beta0Coord hd θHat_t) *
     (-(∑ i ∈ Finset.range n, alphaCoord θHat_t i * y (t - i)) -
@@ -1210,7 +1210,7 @@ theorem inner_regressorVec_eq_weightedOutput_yStar_of_mracControlLaw {n m d n' :
 /-- Closed-loop adaptive control system predicate combining the plant difference equation,
 reference model, deadzone-projected parameter estimator, and certainty-equivalence MRAC control
 law. -/
-def SatisfiesClosedLoop {n m d n' : ℕ} (hd : 1 ≤ d) (θ : PlantParams n m)
+@[expose] def SatisfiesClosedLoop {n m d n' : ℕ} (hd : 1 ≤ d) (θ : PlantParams n m)
     (ref : RefModelParams n' d) (S : Set (EuclideanSpace ℝ (Fin (n + m + d))))
     (δ : WithTop ℝ) (t₀ : ℤ) (θ₀ : EuclideanSpace ℝ (Fin (n + m + d)))
     (y yStar u r w : ℤ → ℝ) (θHat : ℤ → EuclideanSpace ℝ (Fin (n + m + d))) : Prop :=

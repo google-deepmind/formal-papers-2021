@@ -1,7 +1,7 @@
 module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Xingde Dai and Wei Huang, "Euclidean Algebras", arXiv:2107.04896v1 (v1, 2021-07-10),
+Xingde Dai and Wei Huang, "Euclidean Algebras", arXiv:2107.04896v2 (v1, 2021-07-10),
 https://arxiv.org/abs/2107.04896. Original paper copyright (c) 2021 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -22,7 +22,7 @@ import TauCeti.MeasureTheory.Constructions.HaarToSphere
 # Analytic Function Theory in Even-Dimensional Euclidean Algebras
 
 This module formalizes Section 6 (`\label{ss:analytic}`) of Xingde Dai and Wei Huang,
-*Euclidean Algebras* (`arXiv:2107.04896v1`, 2021-07-10): algebra differentiability along the
+*Euclidean Algebras* (`arXiv:2107.04896v2`, 2021-07-10): algebra differentiability along the
 open unit group `unitSet n`, coordinate partial derivatives `algPartialDeriv` and
 `IsEuclideanAnalyticOn` functions, Cauchy–Riemann equations and harmonicity in even dimensions
 `n = 2 * k`, analyticity and harmonicity of polynomials, the odd-dimensional non-harmonic
@@ -67,7 +67,7 @@ counterexample `x ^ 2` in `ℝ_{2k - 1}`, the rotationally invariant spherical p
 
 ## Source correspondence
 
-All references are to `main.tex` (`arXiv:2107.04896v1`, Section 6):
+All references are to `main.tex` (`arXiv:2107.04896v2`, Section 6):
 - Lines 629–660: `HasEuclideanDerivAt`, `EuclideanDifferentiableAt`, `EuclideanDifferentiableOn`,
   `euclideanDeriv`, `algPartialDeriv`, `HasAlgPartialDerivAt`,
   `HasEuclideanDerivAt.euclideanDeriv_eq_inv_basisVec_mul` (`\eqref{eq:deri}`),

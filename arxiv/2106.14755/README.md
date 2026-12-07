@@ -1,5 +1,7 @@
 # Counting Divisions of a $2 \times n$ Rectangular Grid
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Jacob Brown, *Counting Divisions of a $2\times n$ Rectangular Grid* (`arXiv:2106.14755`).
 
 ## Formalization Notes
@@ -52,7 +54,7 @@ All entries below refer to the compiled LaTeX source (`main.tex` and `formula_ta
 - **Title**: *Counting Divisions of a $2\times n$ Rectangular Grid*
 - **Author(s)**: Jacob Brown
 - **Copyright**: Copyright © 2021 Jacob Brown (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2106.14755 (`arXiv:2106.14755`); arXiv math.CO (2021)
+- **Source**: https://arxiv.org/abs/2106.14755 (`arXiv:2106.14755v2`); arXiv math.CO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

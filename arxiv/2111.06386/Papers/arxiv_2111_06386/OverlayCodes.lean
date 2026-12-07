@@ -1157,9 +1157,10 @@ theorem exists_overlayCode {r : ℝ} {K : Finset ℝ} {γ : ℝ} {n : ℕ}
       have h0 : binaryMutualInfo γ 0 = 0 := by
         rw [binaryMutualInfo_def, zero_mul, zero_add, sub_zero, zero_mul, zero_div,
           InformationTheory.binaryKLDiv_self, mul_zero]
-      simp only [Nat.cast_zero, zero_mul, Nat.sub_zero, Real.sqrt_zero, mul_zero,
-        Real.log_zero, sub_zero, zero_div]
-      rw [h0, zero_sub, max_eq_left (neg_nonpos.mpr (by positivity)), mul_zero]
+      have hlog0 : Real.log ((n : ℝ) * Real.sqrt 0) = 0 := by simp
+      simp only [Nat.cast_zero, zero_mul, Nat.sub_zero, zero_div, h0, hlog0, mul_zero,
+        sub_zero, zero_sub]
+      rw [max_eq_left (neg_nonpos.mpr (by positivity)), mul_zero]
     change r ≤ (∑ k ∈ K, termA (n - ℓ * (K.filter (· < k)).card)) / (n : ℝ) at h_rate
     rw [hsum0, zero_div] at h_rate; linarith
   let termB : Fin K.card → ℝ := fun t ↦

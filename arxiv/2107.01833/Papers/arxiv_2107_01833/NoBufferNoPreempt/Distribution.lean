@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Jixiang Zhang and Yinfei Xu, "Age of Information in Relay-Assisted Status Updating Systems",
-arXiv:2107.01833 (v1), https://arxiv.org/abs/2107.01833. Original paper copyright (c) 2021 Jixiang
+arXiv:2107.01833 (v2), https://arxiv.org/abs/2107.01833. Original paper copyright (c) 2021 Jixiang
 Zhang and Yinfei Xu, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -16,7 +16,7 @@ public import Papers.arxiv_2107_01833.NoBufferNoPreempt.Stationary
 This module formalizes the stationary Age of Information distribution $\Delta_{NB}^{NP}$ at the
 destination for the single-relay status updating system without a relay buffer and without packet
 preemption in Section III-B (Theorem 6, Equations (11)–(13)) of Jixiang Zhang and Yinfei Xu,
-"Age of Information in Relay-Assisted Status Updating Systems" (`arXiv:2107.01833v1`), under
+"Age of Information in Relay-Assisted Status Updating Systems" (`arXiv:2107.01833v2`), under
 standard Lean axioms:
 
 1. The resonance-free marginal Age of Information probability mass function `aoiPMFNBNP`, defined
@@ -63,7 +63,7 @@ standard Lean axioms:
 
 ## Formalization Notes
 
-* In `arXiv:2107.01833v1`, Section III-B, Theorem 6, Equation (11) and its derivation in
+* In `arXiv:2107.01833v2`, Section III-B, Theorem 6, Equation (11) and its derivation in
   Equations (12)–(13) divide by $\delta - (1 - p P_1)(1 - P_3)$ (and inherit $\beta_2$ from
   Equation (10)) without stating the non-resonance hypothesis $\delta \ne (1 - p P_1)(1 - P_3)$.
   While `aoiPMFNBNP` and `aoiDistributionNBNP` are defined unconditionally on $(0, 1)^4$, at the

@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 # A Lower Bound for the Wilf Density, Deduced from a Result of Zhai
 
 This module formalizes M. Hellus, A. Rechenauer, and R. Waldi, *"A lower bound for the Wilf
-density, deduced from a result of Zhai"* (`arXiv:2107.06752v1`) under standard Lean axioms.
+density, deduced from a result of Zhai"* (`arXiv:2107.06752v2`) under standard Lean axioms.
 
 For a numerical semigroup `S : AddSubmonoid ℕ` (`S.IsNumericalSemigroup`) different from `⊤ = ℕ`,
 with Frobenius number `f = S.numericalFrobenius`, genus `g = S.numericalGenus`, multiplicity
@@ -77,7 +77,7 @@ Eliahou's small-conductor theorem (`f + 1 ≤ 3 * m → d ≥ 1 / e`) and an ato
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2107.06752v1`).
+Source file: `main.tex` (`arXiv:2107.06752v2`).
 
 - Abstract (`main.tex` lines 47–50): `one_div_le_wilfDensity_of_embeddingDim_eq_two`,
   `one_div_le_wilfDensity_of_embeddingDim_eq_three`, `abstract_wilfDensity_lower_bound_of_four_le`,

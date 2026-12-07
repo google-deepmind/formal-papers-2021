@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mukund Madhav Mishra and Rachna Aggarwal, "Group of isometries of the Hilbert ball equipped with
-the Caratheodory metric", arXiv:2108.05703 (v1), https://arxiv.org/abs/2108.05703. Original paper
+the Caratheodory metric", arXiv:2108.05703 (v2), https://arxiv.org/abs/2108.05703. Original paper
 copyright (c) 2021 Mukund Madhav Mishra and Rachna Aggarwal, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/, legalcode:
 https://creativecommons.org/licenses/by/4.0/legalcode), provided without warranties (Section 5).
@@ -17,7 +17,7 @@ public import Papers.arxiv_2108_05703.SpecialSubclasses
 
 This module formalizes Propositions 3.4, 3.7, and 3.8, Theorem 3.6, and the unitary-involutory
 remark from Section 3 (lines 208–340) of Mukund Madhav Mishra and Rachna Aggarwal, *"Group of
-isometries of Hilbert ball equipped with the Carathéodory metric"*, `arXiv:2108.05703v1`.
+isometries of Hilbert ball equipped with the Carathéodory metric"*, `arXiv:2108.05703v2`.
 
 ## Main declarations
 
@@ -41,7 +41,7 @@ isometries of Hilbert ball equipped with the Carathéodory metric"*, `arXiv:2108
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:2108.05703v1`, Section 3, lines 208–340):
+From `main.tex` (`arXiv:2108.05703v2`, Section 3, lines 208–340):
 * Proposition 3.4 (lines 208–235): `not_eigenvector_kreinCanonical_toLp_zero`,
   `exists_quadratic_roots_kreinCanonical`, `spectrum_kreinCanonical_zero_of_apply_eq_smul`,
   `spectrum_kreinCanonical_of_apply_eq_smul`, `eigenvector_and_eigenspace_kreinCanonical_zero`,
@@ -57,13 +57,13 @@ From `main.tex` (`arXiv:2108.05703v1`, Section 3, lines 208–340):
 
 ## Formalization Notes
 
-1. In `arXiv:2108.05703v1`, Theorem 3.6(3) (line 280), the spectrum of a normal element
+1. In `arXiv:2108.05703v2`, Theorem 3.6(3) (line 280), the spectrum of a normal element
    `S = e^{iθ} [[UA, ξ], [⟨·, ξ⟩, a]]` is written without the phase factor `e^{iθ}` as
    `{a ± ‖ξ‖} ∪ σ(U|_{⟨ξ⟩⊥})`. Multiplying `S` by `e^{iθ}` scales the spectrum by `e^{iθ}`; for
    example, at `θ = π / 2` with `ξ = 0` and `U = I`, `S = iI` is normal with `σ(S) = {i}` rather
    than `{1}`. See `spectrum_kreinOp_of_isStarNormal_kreinCanonical` and
    `exists_kreinCanonical_isStarNormal_spectrum_ne_unshifted`.
-2. In `arXiv:2108.05703v1`, Proposition 3.7(2) (line 301), the spectrum of a self-adjoint element
+2. In `arXiv:2108.05703v2`, Proposition 3.7(2) (line 301), the spectrum of a self-adjoint element
    `T = ±[[UA, ξ], [⟨·, ξ⟩, a]]` is stated as `{a ± ‖ξ‖} ∪ {±1}`. First, when the outer sign is
    `-1`, the eigenvalues are `-(a ± ‖ξ‖)` rather than `a ± ‖ξ‖` (e.g., `T = -I` has
    `σ(-I) = {-1}`). Second, for an involutory unitary `U` on `⟨ξ⟩⊥`, `σ(U|_{⟨ξ⟩⊥})` is a nonempty
@@ -235,7 +235,7 @@ section Proposition3_4
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- **Proposition 3.4 (`arXiv:2108.05703v1`, remark in proof)**: for `ξ ≠ 0`, `(ξ, 0)` cannot be an
+/-- **Proposition 3.4 (`arXiv:2108.05703v2`, remark in proof)**: for `ξ ≠ 0`, `(ξ, 0)` cannot be an
 eigenvector of `kreinCanonical θ U ξ`. -/
 theorem not_eigenvector_kreinCanonical_toLp_zero
     (θ : ℝ) (U : unitary (H →L[ℂ] H)) {ξ : H} (hξ : ξ ≠ 0) (μ : ℂ) :
@@ -288,7 +288,7 @@ theorem kreinOp_kreinCanonical_zero_toLp_smul
     ring
   · rfl
 
-/-- **Proposition 3.4 (`arXiv:2108.05703v1`, eigenvector & eigenspace)**: for `ξ ≠ 0`,
+/-- **Proposition 3.4 (`arXiv:2108.05703v2`, eigenvector & eigenspace)**: for `ξ ≠ 0`,
 `U ξ = r • ξ`, and a root `r₀` of `r₀^2 - a(r + 1)r₀ + r = 0`, setting `k₀ = (r₀ - a) / ‖ξ‖^2`,
 `(k₀ • ξ, 1)` is a nonzero eigenvector of `kreinCanonical 0 U ξ` with eigenvalue `r₀`, and its span
 is the full `r₀`-eigenspace inside `⟨ξ⟩ ⊕ ℂ`. -/
@@ -354,7 +354,7 @@ theorem eigenvector_and_eigenspace_kreinCanonical_zero
   rw [hv_eq, hc_eq]
   refine WithLp.ofLp_injective 2 <| Prod.ext ?_ ?_ <;> simp [v₀, smul_smul]
 
-/-- **Proposition 3.4(1) (`arXiv:2108.05703v1`, `θ = 0` spectrum)**: for `ξ ≠ 0` and `U ξ = r • ξ`
+/-- **Proposition 3.4(1) (`arXiv:2108.05703v2`, `θ = 0` spectrum)**: for `ξ ≠ 0` and `U ξ = r • ξ`
 with `‖r‖ = 1`, if `r₁, r₂ : ℂ` satisfy `r₁ + r₂ = a(r + 1)` and `r₁ * r₂ = r`, then
 `σ(T) = {r₁, r₂} ∪ σ(U|_{⟨ξ⟩⊥})`. -/
 theorem spectrum_kreinCanonical_zero_of_apply_eq_smul
@@ -496,7 +496,7 @@ theorem spectrum_kreinCanonical_zero_of_apply_eq_smul
         simp [Submodule.mem_span_singleton]
       exact ⟨⟨_, hmem⟩, fun h0 ↦ hv_ne (congrArg Subtype.val h0), Subtype.ext hv_eig⟩
 
-/-- **Proposition 3.4 (`arXiv:2108.05703v1`, general phase `θ`)**: spectrum of
+/-- **Proposition 3.4 (`arXiv:2108.05703v2`, general phase `θ`)**: spectrum of
 `kreinCanonical θ U ξ` is the `e^{iθ}`-rescaled image of the `θ = 0` spectrum. -/
 theorem spectrum_kreinCanonical_of_apply_eq_smul
     (θ : ℝ) (U : unitary (H →L[ℂ] H)) {ξ : H} (hξ : ξ ≠ 0) {r : ℂ}
@@ -521,7 +521,7 @@ theorem spectrum_kreinCanonical_of_apply_eq_smul
     spectrum_kreinCanonical_zero_of_apply_eq_smul U hξ hr hUξ hsum hprod]
 
 omit [CompleteSpace H] in
-/-- **Proposition 3.4(2) (`arXiv:2108.05703v1`)**: `‖r₁‖ = ‖r₂‖⁻¹` and `‖k₁ • ξ‖ = ‖k₂ • ξ‖⁻¹`
+/-- **Proposition 3.4(2) (`arXiv:2108.05703v2`)**: `‖r₁‖ = ‖r₂‖⁻¹` and `‖k₁ • ξ‖ = ‖k₂ • ξ‖⁻¹`
 when `r₁ * r₂ = r`, `r₁ + r₂ = a(r + 1)`, and `‖r‖ = 1`. -/
 theorem norm_eq_inv_and_norm_smul_eq_inv_of_quadratic_roots
     {ξ : H} (hξ : ξ ≠ 0) {r r₁ r₂ : ℂ}
@@ -572,7 +572,7 @@ section Theorem3_6_And_Props3_7_3_8
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- **Theorem 3.6(1) (`arXiv:2108.05703v1`)**: `S = kreinCanonical θ U ξ` is normal
+/-- **Theorem 3.6(1) (`arXiv:2108.05703v2`)**: `S = kreinCanonical θ U ξ` is normal
 (`IsStarNormal (kreinOp S)`) if and only if `U ξ = ξ`. -/
 theorem isStarNormal_kreinOp_kreinCanonical_iff
     (θ : ℝ) (U : unitary (H →L[ℂ] H)) (ξ : H) :
@@ -681,7 +681,7 @@ theorem isStarNormal_kreinOp_kreinCanonical_iff
       _ = (U : H →L[ℂ] H) * boostPosOp ξ * (boostPosOp ξ * star (U : H →L[ℂ] H)) +
             (innerSL ℂ ξ).smulRight ξ := by simp only [mul_assoc]
 
-/-- **Theorem 3.6(2) (`arXiv:2108.05703v1`)**: `S = kreinCanonical θ U ξ` is unitary
+/-- **Theorem 3.6(2) (`arXiv:2108.05703v2`)**: `S = kreinCanonical θ U ξ` is unitary
 (`kreinOp S ∈ unitary _`) if and only if `ξ = 0`. -/
 theorem kreinOp_kreinCanonical_mem_unitary_iff
     (θ : ℝ) (U : unitary (H →L[ℂ] H)) (ξ : H) :
@@ -731,7 +731,7 @@ theorem kreinOp_kreinCanonical_mem_unitary_iff
         kreinBlockCLM_eq_iff]
       simp
 
-/-- **Theorem 3.6(3) (`arXiv:2108.05703v1`, repaired)**: if `S = kreinCanonical θ U ξ` is normal
+/-- **Theorem 3.6(3) (`arXiv:2108.05703v2`, repaired)**: if `S = kreinCanonical θ U ξ` is normal
 (`U ξ = ξ`) with `ξ ≠ 0`, then `σ(S) = e^{iθ} ({a + ‖ξ‖, a - ‖ξ‖} ∪ σ(U|_{⟨ξ⟩⊥}))`, where
 `a + ‖ξ‖ > 1 > a - ‖ξ‖ > 0` with `(a + ‖ξ‖)(a - ‖ξ‖) = 1`, and the eigenspaces of
 `e^{iθ}(a ± ‖ξ‖)` are spanned by `(± ‖ξ‖⁻¹ • ξ, 1)`. -/
@@ -821,7 +821,7 @@ theorem spectrum_kreinOp_of_isStarNormal_kreinCanonical
   · rw [hop_smul, heig10, smul_smul]
   · rw [hop_smul, heig20, smul_smul]
 
-/-- **Counterexample to `arXiv:2108.05703v1`, Theorem 3.6(3)**: on `H = ℂ` with `θ = π / 2`,
+/-- **Counterexample to `arXiv:2108.05703v2`, Theorem 3.6(3)**: on `H = ℂ` with `θ = π / 2`,
 `U = 1`, and `ξ = 1 ≠ 0`, `S = kreinCanonical (π / 2) 1 1` is normal with `i(√2 + 1) ∈ σ(S)`
 (nonzero imaginary part), whereas the unshifted set `{a ± ‖ξ‖} ∪ σ(U|_{⟨ξ⟩⊥}) = {√2 + 1, √2 - 1}`
 lies entirely in `ℝ`. -/
@@ -873,7 +873,7 @@ theorem exists_kreinCanonical_isStarNormal_spectrum_ne_unshifted :
     Complex.ofReal_re, one_mul, zero_add] at him
   linarith [boostScalar_pos ξ, norm_pos_iff.mpr (one_ne_zero : ξ ≠ 0)]
 
-/-- **Theorem 3.6(4) (`arXiv:2108.05703v1`, boundary fixed points)**: for a non-unitary normal
+/-- **Theorem 3.6(4) (`arXiv:2108.05703v2`, boundary fixed points)**: for a non-unitary normal
 element `S = kreinCanonical θ U ξ` (`U ξ = ξ`, `ξ ≠ 0`), the two unit-sphere points
 `± ‖ξ‖⁻¹ • ξ` are fixed by the projective Möbius action `kreinMoebiusMap S`. -/
 theorem ballBoundaryFixed_of_isStarNormal_kreinCanonical
@@ -922,7 +922,7 @@ theorem ballBoundaryFixed_of_isStarNormal_kreinCanonical
     rw [hfst, hsnd, inv_smul_smul₀ hμ₂_ne]
   exact ⟨hvPlus_norm, hvMinus_norm, hfix1, hfix2⟩
 
-/-- **Proposition 3.7(1) (`arXiv:2108.05703v1`)**: `T : kreinIsometryGroup H` is self-adjoint
+/-- **Proposition 3.7(1) (`arXiv:2108.05703v2`)**: `T : kreinIsometryGroup H` is self-adjoint
 (`IsSelfAdjoint (kreinOp T)`) if and only if
 `kreinOp T = ± kreinBlockCLM (U * boostPosOp ξ) ξ ξ (boostScalar ξ)` for a unitary and
 involutory operator `U : unitary (H →L[ℂ] H)` (`U ^ 2 = 1`) satisfying `U ξ = ξ`. -/
@@ -994,7 +994,7 @@ theorem isSelfAdjoint_kreinOp_iff (T : kreinIsometryGroup H) :
     rw [star_smul, star_kreinBlockCLM, star_mul, star_boostPosOp, hU_sa, ← hcommU,
       RCLike.star_def, Complex.conj_ofReal, Complex.conj_ofReal]
 
-/-- **Proposition 3.7(2) (`arXiv:2108.05703v1`, repaired)**: for a self-adjoint element
+/-- **Proposition 3.7(2) (`arXiv:2108.05703v2`, repaired)**: for a self-adjoint element
 `kreinOp T = s • kreinBlockCLM (U * boostPosOp ξ) ξ ξ (boostScalar ξ)` with `s ∈ {1, -1}`,
 `U ^ 2 = 1`, `U ξ = ξ`, and `ξ ≠ 0`, `σ(T) = s • ({a + ‖ξ‖, a - ‖ξ‖} ∪ σ(U|_{⟨ξ⟩⊥}))` where
 `σ(U|_{⟨ξ⟩⊥}) ⊆ {1, -1}`. -/
@@ -1032,7 +1032,7 @@ theorem spectrum_kreinOp_of_isSelfAdjoint
     simp only [sq, Submonoid.coe_mul] at hmul
     exact DFunLike.congr_fun hmul (y : H)
 
-/-- **Counterexamples to `arXiv:2108.05703v1`, Proposition 3.7(2)**: on `H = ℂ` with `U = 1`
+/-- **Counterexamples to `arXiv:2108.05703v2`, Proposition 3.7(2)**: on `H = ℂ` with `U = 1`
 and `ξ = 1 ≠ 0`, both `Tm = kreinCanonical π 1 1` (outer sign `-1`) and `Tp = kreinCanonical 0 1 1`
 (outer sign `+1`) are self-adjoint elements of `kreinIsometryGroup ℂ` with
 `σ(Tm) = {-(√2 + 1), -(√2 - 1)}` and `σ(Tp) = {√2 + 1, √2 - 1}`, neither of which equals the
@@ -1136,7 +1136,7 @@ theorem exists_isSelfAdjoint_kreinOp_spectrum_ne :
       simp only [Complex.ofReal_re, Complex.one_re] at hre
       linarith
 
-/-- **Section 3 remark (`arXiv:2108.05703v1`, lines 316–320)**: `T : kreinIsometryGroup H` is
+/-- **Section 3 remark (`arXiv:2108.05703v2`, lines 316–320)**: `T : kreinIsometryGroup H` is
 both unitary and involutory (`kreinOp T ∈ unitary _ ∧ T * T = 1`) if and only if
 `kreinOp T = kreinBlockCLM (V : H →L[ℂ] H) 0 0 (s : ℂ)` for `s ∈ {1, -1}` and a unitary
 involutory operator `V : unitary (H →L[ℂ] H)` (`V ^ 2 = 1`). -/
@@ -1207,7 +1207,7 @@ theorem isUnitary_and_mul_self_eq_one_iff (T : kreinIsometryGroup H) :
     rw [Unitary.mem_iff, hT_sa]
     exact ⟨hT_sq, hT_sq⟩
 
-/-- **Proposition 3.8(1) (`arXiv:2108.05703v1`)**: `T : kreinIsometryGroup H` is involutory
+/-- **Proposition 3.8(1) (`arXiv:2108.05703v2`)**: `T : kreinIsometryGroup H` is involutory
 (`T * T = 1`) if and only if
 `kreinOp T = ± kreinBlockCLM (U * boostPosOp ξ) (-ξ) ξ (boostScalar ξ)` for a unitary and
 involutory operator `U : unitary (H →L[ℂ] H)` (`U ^ 2 = 1`) satisfying `U ξ = -ξ`. -/
@@ -1315,7 +1315,7 @@ theorem mul_self_eq_one_kreinIsometryGroup_iff (T : kreinIsometryGroup H) :
         ← Complex.ofReal_pow, ← sq]
       linear_combination ha_sq
 
-/-- **Proposition 3.8(2)–(3) (`arXiv:2108.05703v1`)**: for a non-unitary involutory element
+/-- **Proposition 3.8(2)–(3) (`arXiv:2108.05703v2`)**: for a non-unitary involutory element
 `T = kreinCanonical 0 U ξ` with `ξ ≠ 0`, `U ^ 2 = 1`, and `U ξ = -ξ`, `σ(T) = {1, -1}` and the
 eigenvectors for `±1` inside `⟨ξ⟩ ⊕ ℂ` are `(((-a ± 1) / ‖ξ‖^2) • ξ, 1)`. -/
 theorem spectrum_kreinOp_of_mul_self_eq_one_ne_zero

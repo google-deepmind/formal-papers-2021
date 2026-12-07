@@ -19,7 +19,7 @@ public import Papers.arxiv_2111_11637.Prelims
 This module formalizes Section III-E and III-F of:
 Ru-Han Chen, Longguang Li, Jian Zhang, Wenyi Zhang, and Jing Zhou,
 *On the Capacity of MISO Optical Intensity Channels With Per-Antenna Intensity Constraints*
-(`arXiv:2111.11637v3`).
+(`arXiv:2111.11637v2`).
 
 ## Main declarations
 

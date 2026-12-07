@@ -19,7 +19,7 @@ public import Papers.arxiv_2107_03902.Defs
 # Nonexistence of Positive $C^2$ Solutions to the Anisotropic 1D ODE System
 
 This module formalizes Section 4 Case 2 (lines 834–920) of Yating Niu, *Liouville type theorem of
-integral equation with anisotropic structure* (`arXiv:2107.03902v1`), proving monotonicity
+integral equation with anisotropic structure* (`arXiv:2107.03902v2`), proving monotonicity
 estimates (4.12)–(4.13) (`\eqref{o3}`, `\eqref{o4}`), coupled differential inequalities, a priori
 decay bounds (4.14)–(4.15) (`\eqref{o5}`, `\eqref{o6}`), coupled Pohozaev–Rellich identities
 (4.16)–(4.24) (`\eqref{o7}`–`\eqref{o9}`, `\eqref{l13}`–`\eqref{l15}`), and the nonexistence of
@@ -180,7 +180,7 @@ admissible nonlinearities $f, g$, for every $t > 0$,
 $$t u'(t) + (b - 1) u(t) \ge 0 \quad \text{and} \quad t v'(t) + (b - 1) v(t) \ge 0.$$
 
 *Source correspondence*: Equations (4.12)–(4.13) (`\eqref{o3}`, `\eqref{o4}`), lines 849–855 of
-`arXiv:2107.03902v1`. -/
+`arXiv:2107.03902v2`. -/
 theorem ode_system_monotonicity (hn : 3 ≤ n) (hb : 1 < b)
     (hf : IsAdmissibleNonlinearity n b f) (hg : IsAdmissibleNonlinearity n b g)
     (huv : IsAnisotropicODESystemSolution b f g u v) {t : ℝ} (ht : 0 < t) :
@@ -295,7 +295,7 @@ private theorem nonlinearity_zero_at_zero_of_component (hn : 3 ≤ n) (hb : 1 < 
 nonlinearities $f, g$, both $f(0) = 0$ and $g(0) = 0$ (paralleling Lemma 3.4, lines 585–598).
 
 *Source correspondence*: Section 4 Case 2 (line 856) and Lemma 3.4 (`\label{lem10}`,
-lines 585–598) of `arXiv:2107.03902v1`. -/
+lines 585–598) of `arXiv:2107.03902v2`. -/
 theorem ode_system_nonlinearity_zero_at_zero (hn : 3 ≤ n) (hb : 1 < b)
     (hf : IsAdmissibleNonlinearity n b f) (hg : IsAdmissibleNonlinearity n b g)
     (huv : IsAnisotropicODESystemSolution b f g u v) :
@@ -339,7 +339,7 @@ private theorem deriv_nonpos_of_ode_component (hb : 1 < b) {w s : ℝ → ℝ} (
 admissible nonlinearities $f, g$, $u'(t) \le 0$ and $v'(t) \le 0$ for all $t \ge 0$.
 
 *Source correspondence*: Section 4 Case 2 (line 856) and Lemma 3.4 (`\label{lem10}`,
-lines 601–605) of `arXiv:2107.03902v1`. -/
+lines 601–605) of `arXiv:2107.03902v2`. -/
 theorem deriv_nonpos_of_isAnisotropicODESystemSolution (hn : 3 ≤ n) (hb : 1 < b)
     (hf : IsAdmissibleNonlinearity n b f) (hg : IsAdmissibleNonlinearity n b g)
     (huv : IsAnisotropicODESystemSolution b f g u v) {t : ℝ} (ht : 0 ≤ t) :
@@ -462,7 +462,7 @@ $$C_0 t^2 v(t)^{\tilde{\tau}} \le -t u'(t) \le (b - 1) u(t)
   \quad \text{and} \quad
   C_0 t^2 u(t)^{\tilde{\tau}} \le -t v'(t) \le (b - 1) v(t).$$
 
-*Source correspondence*: Section 4 Case 2, lines 856–862 of `arXiv:2107.03902v1`. -/
+*Source correspondence*: Section 4 Case 2, lines 856–862 of `arXiv:2107.03902v2`. -/
 theorem ode_system_coupled_diff_ineq (hn : 3 ≤ n) (hb : 1 < b)
     (hf : IsAdmissibleNonlinearity n b f) (hg : IsAdmissibleNonlinearity n b g)
     (hf_ne : ∃ t₀ ≥ 0, f t₀ ≠ 0) (hg_ne : ∃ t₀ ≥ 0, g t₀ ≠ 0)
@@ -510,7 +510,7 @@ $$u(t) \le C t^{-\frac{n+b-2}{2}}, \quad v(t) \le C t^{-\frac{n+b-2}{2}}, \quad
   |u'(t)| \le C t^{-\frac{n+b}{2}}, \quad |v'(t)| \le C t^{-\frac{n+b}{2}}.$$
 
 *Source correspondence*: Equations (4.14)–(4.15) (`\eqref{o5}`, `\eqref{o6}`), lines 863–870 of
-`arXiv:2107.03902v1`. -/
+`arXiv:2107.03902v2`. -/
 theorem ode_system_decay_bounds (hn : 3 ≤ n) (hb : 1 < b)
     (hf : IsAdmissibleNonlinearity n b f) (hg : IsAdmissibleNonlinearity n b g)
     (hf_ne : ∃ t₀ ≥ 0, f t₀ ≠ 0) (hg_ne : ∃ t₀ ≥ 0, g t₀ ≠ 0)
@@ -758,7 +758,7 @@ and
 $$t^b u(t) v'(t) - \int_0^t s^b u'(s) v'(s) \, ds = -\int_0^t s^b g(u(s)) u(s) \, ds.$$
 
 *Source correspondence*: Equations (4.16)–(4.17) (`\eqref{o7}`, `\eqref{o8}`), lines 871–877 of
-`arXiv:2107.03902v1`. -/
+`arXiv:2107.03902v2`. -/
 theorem ode_system_pohozaev_identities (hb : 1 < b)
     (hf : IsAdmissibleNonlinearity n b f) (hg : IsAdmissibleNonlinearity n b g)
     (huv : IsAnisotropicODESystemSolution b f g u v) {t : ℝ} (ht : 0 ≤ t) :
@@ -808,7 +808,7 @@ lines 650–660):
 For any admissible nonlinearity $f$ and any $x \ge 0$,
 $$\frac{1}{\tilde{\tau} + 1} f(x) x \le F(x) \le f(x) x.$$
 
-*Source correspondence*: Equation (4.22) (`\eqref{l14}`), lines 909–911 of `arXiv:2107.03902v1`. -/
+*Source correspondence*: Equation (4.22) (`\eqref{l14}`), lines 909–911 of `arXiv:2107.03902v2`. -/
 theorem primitiveNonlinearity_bounds (hn : 3 ≤ n) (hb : 0 < b)
     (hf : IsAdmissibleNonlinearity n b f) {x : ℝ} (hx : 0 ≤ x) :
     1 / (critExp n b + 1) * f x * x ≤ primitiveNonlinearity f x ∧
@@ -873,7 +873,7 @@ $$t^{b+1} u'(t) v'(t) + (b - 1) \int_0^t s^b u'(s) v'(s) \, ds
   + t^{b+1} (F(v(t)) + G(u(t)))
   - (b + 1) \int_0^t s^b (F(v(s)) + G(u(s))) \, ds = 0.$$
 
-*Source correspondence*: Section 4 Case 2, lines 889–899 of `arXiv:2107.03902v1`. -/
+*Source correspondence*: Section 4 Case 2, lines 889–899 of `arXiv:2107.03902v2`. -/
 theorem ode_system_rellich_identity (hb : 1 < b)
     (hf : IsAdmissibleNonlinearity n b f) (hg : IsAdmissibleNonlinearity n b g)
     (huv : IsAnisotropicODESystemSolution b f g u v) {t : ℝ} (ht : 0 ≤ t) :
@@ -979,7 +979,7 @@ For $n \ge 3$, $b > 1$, and non-trivial admissible nonlinearities $f, g$, the co
 anisotropic ODE system (4.10)–(4.11) (`\eqref{o1}`, `\eqref{o2}`) has no positive $C^2$ solution
 $(u, v)$.
 
-*Source correspondence*: Section 4 Case 2, lines 834–920 of `arXiv:2107.03902v1`. -/
+*Source correspondence*: Section 4 Case 2, lines 834–920 of `arXiv:2107.03902v2`. -/
 theorem no_positive_ode_system_solution (hn : 3 ≤ n) (hb : 1 < b)
     (hf : IsAdmissibleNonlinearity n b f) (hg : IsAdmissibleNonlinearity n b g)
     (hf_ne : ∃ t₀ ≥ 0, f t₀ ≠ 0) (hg_ne : ∃ t₀ ≥ 0, g t₀ ≠ 0) :

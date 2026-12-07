@@ -1,20 +1,22 @@
-# *T-product Tensor Expander Chernoff Bound* (`arXiv:2109.13831v2`)
+# *T-product Tensor Expander Chernoff Bound* (`arXiv:2109.13831v1`)
+
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *T-product Tensor Expander Chernoff Bound*
 - **Author(s)**: Shih Yu Chang
 - **Copyright**: Copyright © 2021 Shih Yu Chang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.13831 (`arXiv:2109.13831v2`, `TProd_Major_Expander_v2.tex`); arXiv math.PR (2021)
+- **Source**: https://arxiv.org/abs/2109.13831 (`arXiv:2109.13831v1`, `TProd_Major_Expander_v2.tex`); arXiv math.PR (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` (`## Formalization Notes`) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview
 
-This directory formalizes the compiled mathematical results of `TProd_Major_Expander_v2.tex` (`arXiv:2109.13831v2`) inside `namespace Papers.arxiv_2109_13831`, built over canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers (`Tensor3`, `Matrix.blockCirculant`, `Matrix.posDFTMatrix`, `TauCeti.UnitarilyInvariantSeminorm`, `Matrix.compoundMatrix`, `SimpleGraph.IsSpectralExpander`, `TauCeti.Probability.markovChainLaw`).
+This directory formalizes the compiled mathematical results of `TProd_Major_Expander_v2.tex` (`arXiv:2109.13831v1`) inside `namespace Papers.arxiv_2109_13831`, built over canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers (`Tensor3`, `Matrix.blockCirculant`, `Matrix.posDFTMatrix`, `TauCeti.UnitarilyInvariantSeminorm`, `Matrix.compoundMatrix`, `SimpleGraph.IsSpectralExpander`, `TauCeti.Probability.markovChainLaw`).
 
-All compiled theorems and lemmas—Theorem 1.1, Theorems 1–8, Lemmas 1–10, Corollary 1, the joint non-vacuity witness, and eleven compiling counterexamples documenting repaired statement/proof discrepancies—are proved with zero `sorry`s under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). No source plots or external empirical tables appear in `arXiv:2109.13831v2`. Where the preprint states a claim or intermediate step that does not hold as printed under its standing assumptions (detailed in `## Formalization Notes`), the formalization commits both an explicit standard-Lean-axioms disproof on genuine domain objects and a sharp repaired theorem with all downstream dependents proved.
+All compiled theorems and lemmas—Theorem 1.1, Theorems 1–8, Lemmas 1–10, Corollary 1, the joint non-vacuity witness, and eleven compiling counterexamples documenting repaired statement/proof discrepancies—are proved with zero `sorry`s under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). No source plots or external empirical tables appear in `arXiv:2109.13831v1`. Where the preprint states a claim or intermediate step that does not hold as printed under its standing assumptions (detailed in `## Formalization Notes`), the formalization commits both an explicit standard-Lean-axioms disproof on genuine domain objects and a sharp repaired theorem with all downstream dependents proved.
 
 ## Module Architecture
 
@@ -54,7 +56,7 @@ All compiled theorems and lemmas—Theorem 1.1, Theorems 1–8, Lemmas 1–10, C
 
 ## Formalization Notes
 
-During formalization of `TProd_Major_Expander_v2.tex` (`arXiv:2109.13831v2`), the following compiled mathematical claims and intermediate proof steps were found to require repair under the paper's standing assumptions. Each note below pairs a public standard-Lean-axioms counterexample on genuine domain objects with the repaired statement proved in this formalization:
+During formalization of `TProd_Major_Expander_v2.tex` (`arXiv:2109.13831v1`), the following compiled mathematical claims and intermediate proof steps were found to require repair under the paper's standing assumptions. Each note below pairs a public standard-Lean-axioms counterexample on genuine domain objects with the repaired statement proved in this formalization:
 
 1. **Tensor trace vs. sum of T-eigenvalues (Sec. 2.1, Eq. (26))**: Eq. (26) states $\mathrm{Tr}(\mathcal{C}) = \sum_i \lambda_i(\mathcal{C})$ where $\mathrm{Tr}(\mathcal{C}) = \sum_{k=1}^p \mathrm{Tr}(\mathbf{C}_k)$ (`tTrace`). For $p \ge 2$, the sum of all $mp$ T-eigenvalues equals $\mathrm{Tr}(\mathrm{bcirc}(\mathcal{C})) = p\,\mathrm{Tr}(\mathbf{C}_0)$ (`bcircTrace`). Counterexample: `Papers.arxiv_2109_13831.erratum_eq437_tTrace_ne_sum_tEigenvalues` (`tOne 1 2 ℝ` has `tTrace = 1` vs. eigenvalue sum `2`). Repaired statement: `Papers.arxiv_2109_13831.bcircTrace_eq_sum_tEigenvalues` (with `tSchattenNorm` and Wolkowicz–Styan using `bcircTrace`).
 2. **Courant–Fischer variational subspaces over $\mathbb{R}$ vs. $\mathbb{C}$ (Sec. 2.1, Theorem 3)**: Real tensors obey DFT conjugate symmetry $\widehat{x}_{-i} = \overline{\widehat{x}_i}$, forcing conjugate frequency blocks $i$ and $-i$ of any real subspace $S \subseteq \mathbb{R}^{m \times 1 \times p}$ to have equal real dimension rather than independent dimensions $\{k_1, \dots, k_p\}$ (the displayed statement also writes $n - k_i$ for $m - k_i$). Counterexample: `Papers.arxiv_2109_13831.erratum_thm4_real_freq_conjugate_symmetry` (`Fin 3` frequencies force $\dim_{\mathbb{R}} \widehat{V}_1 = \dim_{\mathbb{R}} \widehat{V}_2$). Repaired statements: `Papers.arxiv_2109_13831.courantFischer_max_min`, `Papers.arxiv_2109_13831.courantFischer_min_max`, and `Papers.arxiv_2109_13831.courantFischer_tProduct` over complex frequency-mode subspaces `Fin p → Submodule ℂ (EuclideanSpace ℂ (Fin m))`.

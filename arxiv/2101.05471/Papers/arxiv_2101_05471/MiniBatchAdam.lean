@@ -25,10 +25,10 @@ import Mathlib.Tactic
 import all Papers.arxiv_2101_05471.Defs
 
 /-!
-# Mini-Batch and Distributed Adam Convergence Theory (`arXiv:2101.05471v1`)
+# Mini-Batch and Distributed Adam Convergence Theory (`arXiv:2101.05471v2`)
 
 This module formalizes the main mini-batch and distributed Adam convergence results of Sections 3.3
-and 3.4 (and Appendix F) of Chen, Shen, Zou, and Liu (`arXiv:2101.05471v1`) under standard Lean
+and 3.4 (and Appendix F) of Chen, Shen, Zou, and Liu (`arXiv:2101.05471v2`) under standard Lean
 axioms:
 
 1. `sum_MVal_le_miniBatch` and `sum_MVal_le_lemma4`: mini-batch potential bounds (Lemma

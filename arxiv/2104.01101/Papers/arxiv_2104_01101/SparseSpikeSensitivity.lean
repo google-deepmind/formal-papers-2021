@@ -17,7 +17,7 @@ public import Papers.arxiv_2104_01101.RandomizedRangeInit
 
 This module formalizes the high-coherence sparse-spike example of Linjian Ma and Edgar Solomonik,
 *Fast and Accurate Randomized Algorithms for Low-rank Tensor Decompositions*
-(`arXiv:2104.01101v1`, Section 5, `contents/init.tex`), under standard Lean axioms:
+(`arXiv:2104.01101v2`, Section 5, `contents/init.tex`), under standard Lean axioms:
 
 1. **Sparse-spike perturbation and high tensor coherence (`sparseSpikePerturbation`,
    `sparseSpikeTensor`, `tensorModeCoherence_sparseSpikePerturbation`)**: for `s > 0` and `δ ≠ 0`,

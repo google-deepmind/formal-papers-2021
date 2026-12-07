@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2104.12916"
     source_category: "arxiv"
     arxiv: "2104.12916"
+    arxiv_version: "v3"
     submitted_date: "2022-11-23"
     doi: "10.1137/21m1416552"
     venue: "SIAM Journal on Matrix Analysis and Applications (Rank #64)"

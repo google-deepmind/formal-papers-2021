@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nizar El Idrissi, Samir Kabbaj,
-   "Independence, infinite dimension, and operators", arXiv:2107.11834v2,
+   "Independence, infinite dimension, and operators", arXiv:2107.11834v5,
    https://arxiv.org/abs/2107.11834. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Data.Finset.Max
 # Model-Theoretic Shift Criterion and the Christensen–Hasannasab Theorem
 
 This module formalizes Section 4, Proposition 1.1, and Corollary 4.2 of Nizar El Idrissi and
-Samir Kabbaj, *Independence, infinite dimension, and operators* (`arXiv:2107.11834v2`).
+Samir Kabbaj, *Independence, infinite dimension, and operators* (`arXiv:2107.11834v5`).
 
 By interpreting first-order substructure closure on the power set lattice `Set A` as an order
 projection (`substructureClosure_isOrderProjection`), the iterative upper-bound theorem

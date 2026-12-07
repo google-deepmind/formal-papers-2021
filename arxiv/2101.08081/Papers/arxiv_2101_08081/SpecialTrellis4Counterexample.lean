@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Peter Trifonov, "Recursive Trellis
-   Processing of Large Polarization Kernels", arXiv:2101.08081 (v1),
+   Processing of Large Polarization Kernels", arXiv:2101.08081 (v2),
    https://arxiv.org/abs/2101.08081. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ This module constructs a genuine non-singular $6 \times 6$ polarization kernel $
 extended kernel code $\overline{\mathcal{C}}^{(3)} \le \mathbb{F}_2^7$, together with a valid
 block-partitioned generator basis (`SplitSectionBasis`) on section $[0, 6)$ split at $z = 3$
 ($k_{S,L} = 1, k_{S,R} = 0, k_{C,L} = k_{C,R} = 2, k'' = 1, k' = 1$), proving that Special
-Trellis 4 (`rkp.tex:359`, `arXiv:2101.08081v1`) fails in general when subsection shortened codes
+Trellis 4 (`rkp.tex:359`, `arXiv:2101.08081v2`) fails in general when subsection shortened codes
 are nontrivial ($k_{S,L} > 0$), even up to arbitrary input/output constant shifts or arbitrary
 post-processing functions. All results are proved under standard Lean axioms.
 
@@ -38,7 +38,7 @@ post-processing functions. All results are proved under standard Lean axioms.
 
 ## Source correspondence
 
-- Section III-B.3, item 4 (`rkp.tex:359`, `arXiv:2101.08081v1`):
+- Section III-B.3, item 4 (`rkp.tex:359`, `arXiv:2101.08081v2`):
   `specialTrellis4CounterexampleKernel`, `isUnit_specialTrellis4CounterexampleKernel`,
   `specialTrellis4CounterexampleBasis`, `specialTrellis4_literal_counterexample`
 -/
@@ -530,7 +530,7 @@ private lemma st4_cbtQ_R (s : Fin 7 → ℝ) (x : Fin 2 → ZMod 2) :
   · exact sectionCorrelation_le_cosetMaxCorrelation (by decide) _ _ s
       (self_mem_sectionCosetOfRep _ (by decide) _)
 
-/-- **Counterexample to Special Trellis 4 (`rkp.tex:359`, `arXiv:2101.08081v1`)**:
+/-- **Counterexample to Special Trellis 4 (`rkp.tex:359`, `arXiv:2101.08081v2`)**:
 on `specialTrellis4CounterexampleBasis` (where $k_{S,L} = 1 > 0$) and LLRs
 $s = (1, 1, -2, -1, 0, 0, 0)$, the all-ones row hypothesis holds literally in both $G''_{0,6}$
 (`B.G''.row 0 = fun _ ↦ 1`) and $G^{(s)}_{0,6}$ (`B.Gs.row (Sum.inr 0) = fun _ ↦ 1`), yet the

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mats K. Brun, Elyes Ahmed, Jan Martin
    Nordbotten, Nils Christian Stenseth, "Modeling the process of speciation using a multi-scale
-   framework including error estimates", arXiv:2102.04746 (v1),
+   framework including error estimates", arXiv:2102.04746 (v2),
    https://arxiv.org/abs/2102.04746. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import TauCeti.MeasureTheory.Function.Lp.Norm
 Formalizes compiling counterexamples on $\Omega = (0, 1)^3$ (`unitCube3D`) demonstrating the two
 statement discrepancies in Section 4.2 of Mats K. Brun, Elyes Ahmed, Jan Martin Nordbotten, and
 Nils Christian Stenseth, *Modeling the process of speciation using a multi-scale framework including
-error estimates* (`arXiv:2102.04746v1`), under standard Lean axioms.
+error estimates* (`arXiv:2102.04746v2`), under standard Lean axioms.
 
 ## Main declarations
 

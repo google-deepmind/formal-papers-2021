@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zaiwei Chen, Siva Theja Maguluri, Sanjay
    Shakkottai, Karthikeyan Shanmugam, "A Lyapunov Theory for Finite-Sample Guarantees of
-   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v1),
+   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v4),
    https://arxiv.org/abs/2102.01567. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -12,7 +12,7 @@ module
 public import Papers.arxiv_2102_01567.RL.VTrace.Operators
 import Mathlib.Analysis.Complex.ExponentialBounds
 /-! # Off-Policy Prediction: V-Trace Finite-Sample Bounds and Sample Complexity
-Formalization of off-policy V-trace (`arXiv:2102.01567v1`, Section 3.2 and Appendix C):
+Formalization of off-policy V-trace (`arXiv:2102.01567v4`, Section 3.2 and Appendix C):
 constant-step finite-sample MSE bound (`thm:Vtrace`, plus `|S| = 1` $\ell_2$ fallback), unbiased
 sample complexity (`co:sc:Vtrace`), and linear diminishing-step bound (`thm:V-trace-diminishing`).
 Tacit `2 ≤ |S|` is made explicit wherever `log |S| > 0` is used.

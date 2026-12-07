@@ -24,7 +24,7 @@ This module connects the global nonnegative D-optimality (`dRootCriterion`) and 
 (`invTraceInvCriterion`) criteria directly to the virtual-noise concavity theorem, optimal
 information-matrix uniqueness, maximizer existence, the injective `n`-tuple equivalence theorem,
 the quantitative `(κ / n) * δ` suboptimality bound, and Kelley's cutting-plane algorithm,
-following Pázman, Hainy, and Müller (`arXiv:2103.02989v1`, Sections 2.1, 2.3–2.5, Section 3.1,
+following Pázman, Hainy, and Müller (`arXiv:2103.02989v3`, Sections 2.1, 2.3–2.5, Section 3.1,
 Appendix A.2, and Appendix A.6):
 
 1. **Concrete D- and A-optimality theorems on `Ξ` and information-matrix uniqueness**: proves
@@ -75,7 +75,7 @@ Appendix A.2, and Appendix A.6):
 
 ## Source correspondence
 
-Corresponds to `phm.tex` (`arXiv:2103.02989v1`):
+Corresponds to `phm.tex` (`arXiv:2103.02989v3`):
 - Section 2.1 (lines 179–180), Section 2.3, Theorem 1 (`\label{concav}`, lines 289–306),
   Section 2.4 (`\label{subsec:design_algorithm}`, `\label{linear_Taylor_formula}`, lines 320–466),
   Section 2.5, Theorem 2 (`\label{equivt1}`, `\label{equiv1}`, `\label{equiv1_delta}`,
@@ -84,7 +84,7 @@ Corresponds to `phm.tex` (`arXiv:2103.02989v1`):
 
 ## Formalization notes
 
-1. **Distinctness of `n`-tuples (`phm.tex`, lines 489–505, `arXiv:2103.02989v1`)**: even for the
+1. **Distinctness of `n`-tuples (`phm.tex`, lines 489–505, `arXiv:2103.02989v3`)**: even for the
    canonical multi-parameter D-optimality criterion `dRootCriterion` (`p = 2`, `n = 2`) with
    correlated positive-definite `C` and full-column-rank `F`, an optimal design can violate the
    unrestricted `n`-tuple inequality on repeated tuples; see

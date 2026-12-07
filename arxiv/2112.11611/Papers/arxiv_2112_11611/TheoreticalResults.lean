@@ -19,7 +19,7 @@ import Mathlib.Analysis.Convex.Star
 # Theoretical Results: Equivalence of DCOC and the Continuous NLP Reformulation
 
 Formalizes the main theorems of Section 3 (`main_v2.tex:213-300`) of Tang, Li,
-Zidek, and Kolmanovsky (`arXiv:2112.11611v2`), building on `Papers.arxiv_2112_11611.Sensitivity`:
+Zidek, and Kolmanovsky (`arXiv:2112.11611v1`), building on `Papers.arxiv_2112_11611.Sensitivity`:
 
 1. **Assumptions 1 and 2 (, `main_v2.tex:213-230`)**:
    Local $C^2$ strong second-order sufficient conditions (`IsKKTPoint`, `HasStrictComplementarity`,

@@ -1,14 +1,16 @@
-# On Sombor Coindex of Graphs (`arXiv:2109.03108v1`)
+# On Sombor Coindex of Graphs (`arXiv:2109.03108v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Phanjoubam Chinglensana and Sainkupar Mn Mawiong,
-*On Sombor coindex of graphs* (`arXiv:2109.03108v1`), built on canonical `SimpleGraph` carriers
+*On Sombor coindex of graphs* (`arXiv:2109.03108v2`), built on canonical `SimpleGraph` carriers
 from `Mathlib` and reusable topological-coindex foundations in
 `PaperLib.Combinatorics.TopologicalIndex.Coindex`.
 
 ## Scope
 
 - Every compiled definition, example, remark, lemma, theorem, and corollary in Sections 2–5 of
-  `main.tex` (`arXiv:2109.03108v1`) is formalized and proved with
+  `main.tex` (`arXiv:2109.03108v2`) is formalized and proved with
   zero `sorry` solely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`),
   with zero custom axioms or megatheorems. Section 6 (*Conclusion*) consists solely of prose
   summary and future directions.
@@ -52,7 +54,7 @@ from `Mathlib` and reusable topological-coindex foundations in
 - **Title**: *On Sombor coindex of graphs*
 - **Author(s)**: Phanjoubam Chinglensana, Sainkupar Mn Mawiong
 - **Copyright**: Copyright © 2021 Phanjoubam Chinglensana, Sainkupar Mn Mawiong (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2109.03108 (`arXiv:2109.03108v1`); DOI: https://doi.org/10.22049/CCO.2022.27751.1343; *Communications in Combinatorics and Optimization*, 2022
+- **Source**: https://arxiv.org/abs/2109.03108 (`arXiv:2109.03108v2`); DOI: https://doi.org/10.22049/CCO.2022.27751.1343; *Communications in Combinatorics and Optimization*, 2022
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -60,12 +62,12 @@ from `Mathlib` and reusable topological-coindex foundations in
 ## Formalization Notes
 
 The following five mathematical discrepancies were identified in the compiled LaTeX source
-(`main.tex`, `arXiv:2109.03108v1`) by Phanjoubam Chinglensana and
+(`main.tex`, `arXiv:2109.03108v2`) by Phanjoubam Chinglensana and
 Sainkupar Mn Mawiong. Each discrepancy is local and repairable; every disproof and repaired
 statement is proved under standard Lean axioms inside `namespace Papers.arxiv_2109_03108`.
 
 1. **Example 2.2(iii) — $(2, 2)$-edge count in $\overline{P_n}$**
-   (`main.tex:131`, `arXiv:2109.03108v1`)
+   (`main.tex:131`, `arXiv:2109.03108v2`)
    - **Statement in source**: For $n \ge 3$, the complement of the path graph $P_n$ has
      $\binom{n - 4}{2}$ edges of type $(2, 2)$.
    - **Discrepancy**: For $n \ge 3$, $P_n$ has $n - 2$ interior vertices of degree $2$ forming a
@@ -82,7 +84,7 @@ statement is proved under standard Lean axioms inside `namespace Papers.arxiv_21
        `Papers.arxiv_2109_03108.somborCoindex_pathGraph`
 
 2. **Remark 3.1(i)–(ii) — Monotonicity of $\overline{SO}(G)$ under edge deletion and addition**
-   (`main.tex:136–142`, `arXiv:2109.03108v1`)
+   (`main.tex:136–142`, `arXiv:2109.03108v2`)
    - **Statement in source**: For any graph $G$, (i) $\overline{SO}(G - e) > \overline{SO}(G)$ for
      every edge $e \in E(G)$, and (ii) $\overline{SO}(G + e) < \overline{SO}(G)$ for every non-edge
      $e = uv \notin E(G)$.
@@ -108,7 +110,7 @@ statement is proved under standard Lean axioms inside `namespace Papers.arxiv_21
        `Papers.arxiv_2109_03108.somborCoindex_sup_fromEdgeSet_lt_of_almost_universal`
 
 3. **Theorem 3.8 — Upper bound and equality case for $\overline{SO}(G) + \overline{SO}(\overline{G})$**
-   (`main.tex:212–227`, `arXiv:2109.03108v1`)
+   (`main.tex:212–227`, `arXiv:2109.03108v2`)
    - **Statement in source**:
      $\overline{SO}(G) + \overline{SO}(\overline{G}) \le 2\overline{M}_1(G) - (2 - \sqrt{2})\delta \binom{n}{2}$,
      with equality if $G$ is regular.
@@ -137,7 +139,7 @@ statement is proved under standard Lean axioms inside `namespace Papers.arxiv_21
        `Papers.arxiv_2109_03108.theorem_3_8_of_minDegree_le_compl`
 
 4. **Lemma 4.1 (``) — Equality characterization in the Pólya–Szegő inequality**
-   (`main.tex:230–233`, `arXiv:2109.03108v1`)
+   (`main.tex:230–233`, `arXiv:2109.03108v2`)
    - **Statement in source**: Equality holds in the Pólya–Szegő inequality if and only if
      $p = m\frac{A}{a} / (\frac{A}{a} + \frac{B}{b})$ and
      $q = m\frac{B}{b} / (\frac{A}{a} + \frac{B}{b})$ are integers and $p$ terms satisfy
@@ -151,7 +153,7 @@ statement is proved under standard Lean axioms inside `namespace Papers.arxiv_21
      - Repaired `iff`: `Papers.arxiv_2109_03108.polyaSzego_eq_iff`
 
 5. **Corollary 5.8 — Sombor coindex of closed fences $C_n[K_2]$**
-   (`main.tex:356–358`, `arXiv:2109.03108v1`)
+   (`main.tex:356–358`, `arXiv:2109.03108v2`)
    - **Statement in source**: $\overline{SO}(C_n[K_2]) = 5[2n(n - 3) + 4]\sqrt{2}$.
    - **Discrepancy**: Since $C_n[K_2]$ is $5$-regular on $2n$ vertices with
      $m = n \cdot 1 + n \cdot 2^2 = 5n$ edges, its complement has

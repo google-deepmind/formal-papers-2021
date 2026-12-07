@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2102.03040v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Formalization notes documenting printed intermediate inequalities, asymptotic terms, constants, and equalities in Dalia Popescu, Philippe Jacquet, and Bernard Mans, *Connecting flying backhauls of UAVs to enhance vehicular networks with fixed 5G NR infrastructure* (`arXiv:2102.03040v1`), together with their Lean 4 repairs and compiling counterexamples in `Papers.arxiv_2102_03040.Errata` under all standing paper assumptions.

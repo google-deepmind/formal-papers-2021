@@ -40,7 +40,7 @@ their closed-form cardinality formulas $Q(n, l, m, p)$ on `Fin n`.
 
 ## Source correspondence
 
-Corresponds to `arXiv:2101.06130v1` (`Group-testing-revision-submission-second.tex`):
+Corresponds to `arXiv:2101.06130v2` (`Group-testing-revision-submission-second.tex`):
 - Section 2.5 (`\label{sec:2.5}`), `\label{eq:T}`, Lemma 2 (`\label{th:q}`, `\label{eq:Q}`) —
   `targetPairs`, `unorderedTargetPairs`, `pairProfileCount`, `card_targetPairs`,
   `card_unorderedTargetPairs`, `pairProfileCount_cast_real`.

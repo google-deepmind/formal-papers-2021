@@ -64,10 +64,10 @@ Tirkel, *Correlation, Linear Complexity, Maximum order Complexity on Families of
 ## Source correspondence
 
 * `main.tex`:
-  - Section 1 (`\label{eq:defLin}`): `nthLinearComplexity`, `IsNLFSRGenerated`,
+  - Section 1 (Eq. (1)): `nthLinearComplexity`, `IsNLFSRGenerated`,
     `nthMaxOrderComplexity`, `corrSum`, `aperiodicCorrelation`, `periodicCorrelation`,
     `HasAperiodicFullPeak`, `HasAperiodicHalfPeak`, `HasPeriodicFullPeak`, `HasPeriodicHalfPeak`.
-  - Section 2 (`\label{lemma:Hamming}`): `hammingWeight`,
+  - Section 2 (Lemma 1): `hammingWeight`,
     `exists_ne_zero_hammingWeight_le_of_sum_choose_gt`,
     `exists_ne_zero_mem_euclideanDual_hammingWeight_le`.
 

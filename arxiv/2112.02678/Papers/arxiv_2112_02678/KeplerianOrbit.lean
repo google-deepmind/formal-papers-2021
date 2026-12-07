@@ -34,28 +34,28 @@ supporting Section 2.1 of Burnett and Schaub (`arXiv:2112.02678v1`):
 
 ## Main declarations
 
-- `Papers.«arxiv-2112.02678».KeplerChiefOrbit`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.q1`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.q2`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.eta`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.p`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.h`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.meanMotion`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.kappa`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.radius`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.vr`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.vt`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.thetaDot`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.R21`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.A0`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.B0`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.gamma`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.C0`.
-- `Papers.«arxiv-2112.02678».KeplerChiefOrbit.hasDerivAt_kappa`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.hasDerivAt_radius`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.hasDerivAt_vr`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.hasDerivAt_vt`,
-  `Papers.«arxiv-2112.02678».KeplerChiefOrbit.hasDerivAt_thetaDot`.
+- `Papers.arxiv_2112_02678.KeplerChiefOrbit`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.q1`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.q2`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.eta`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.p`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.h`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.meanMotion`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.kappa`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.radius`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.vr`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.vt`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.thetaDot`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.R21`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.A0`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.B0`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.gamma`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.C0`.
+- `Papers.arxiv_2112_02678.KeplerChiefOrbit.hasDerivAt_kappa`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.hasDerivAt_radius`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.hasDerivAt_vr`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.hasDerivAt_vt`,
+  `Papers.arxiv_2112_02678.KeplerChiefOrbit.hasDerivAt_thetaDot`.
 
 ## Source correspondence
 

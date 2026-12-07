@@ -1,10 +1,12 @@
-# Independence, infinite dimension, and operators (`arXiv:2107.11834v2`)
+# Independence, infinite dimension, and operators (`arXiv:2107.11834v5`)
+
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
 ### 1. Orbit Index in the Proof of Proposition 5.1 (Section 5, line 363)
 
-- **Source location**: `article.tex` (`arXiv:2107.11834v2`, submitted 2021-07-25, revised 2023-06-19), Section 5, proof of Proposition 5.1, line 363.
+- **Source location**: `article.tex` (`arXiv:2107.11834v5`, submitted 2021-07-25, revised 2023-06-19), Section 5, proof of Proposition 5.1, line 363.
 - **Note**: In the second half of the forward direction ($\Rightarrow$), the proof fixes $a \in I$ minimizing $|I \setminus Orb_\phi(a)|$, chooses for each $b \in I$ a pair $(m(b), n(b)) \in \mathbb{N}^2$ minimizing $m(b) + n(b)$ subject to $\phi^{m(b)}(b) = \phi^{n(b)}(a)$, sets $e_i = a_{n(i) - m(i)}$ for a linearly independent sequence $(a_k)_{k \in \mathbb{N}}$, and then argues that $Orb_\phi(a) = I$ by writing:
   > otherwise, $\exists b \in I \setminus Orb_\phi(a)$, and so $e_b = a_{n(b)-m(b)} = e_{\phi^{n(b)}(a)}$ with $b \neq \phi^{n(b)}(a)$, contradicting the independence of $(e_i)_{i \in I}$.
 
@@ -14,7 +16,7 @@
 
 ### 2. Quantifier Scope and Domain in Proposition 6.1 (Section 6, condition 4)
 
-- **Source location**: `article.tex` (`arXiv:2107.11834v2`), Section 6, Proposition 6.1, condition 4 (line 384) and proof (line 437).
+- **Source location**: `article.tex` (`arXiv:2107.11834v5`), Section 6, Proposition 6.1, condition 4 (line 384) and proof (line 437).
 - **Note**: In Proposition 6.1, condition 2 specifies $T(I^*, j) \in L(\operatorname{span}(e_k)_{k \in G(I^*)}, E)$ for each $(I^*, j) \in \mathcal{P}_{\omega,*}(I) \times J$, whereas condition 4 is written as $\forall i \in I : \dim\operatorname{span}\{T(I^*, j) e_i\}_{j \in J} = \infty$, leaving $I^*$ unbound and quantifying $i \in I$ outside the domain $\operatorname{span}(e_k)_{k \in G(I^*)}$ of $T(I^*, j)$. In the proof of Proposition 6.1 (and in Examples 6.1 and 6.2), condition 4 is applied only for a given $I^* \in \mathcal{P}_{\omega,*}(I)$ and $i = u(I^*) \in I^* \subseteq G(I^*)$. In the Lean formalization (`linearIndependent_of_rel_span_induction` in `Papers/arxiv_2107_11834/Generalization.lean`), condition 4 binds `∀ s : { s : Finset I // s.Nonempty }` (corresponding to $I^* \in \mathcal{P}_{\omega,*}(I)$) and restricts $i$ to `(G s).1` so that $T(I^*, j) e_i$ is well-typed without weakening the theorem or its applications. In addition, the displayed sum in the proof of Proposition 6.1 (`article.tex`, line 437) contains a minor typographic slip writing $T(I^*, j'') f_{i''}$ where $T(I^*, j'') e_{i''}$ is intended.
 
 ## Source & Attribution
@@ -22,14 +24,14 @@
 - **Title**: *Independence, infinite dimension, and operators*
 - **Author(s)**: Nizar El Idrissi, Samir Kabbaj
 - **Copyright**: Copyright © 2021 Nizar El Idrissi, Samir Kabbaj (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2107.11834 (`arXiv:2107.11834v2`, submitted 2021-07-25, revised 2023-06-19); arXiv math.FA (2021)
+- **Source**: https://arxiv.org/abs/2107.11834 (`arXiv:2107.11834v5`, submitted 2021-07-25, revised 2023-06-19); arXiv math.FA (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-This formalization covers all definitions, lemmas, propositions, corollaries, and examples from the compiled LaTeX source (`article.tex`, `arXiv:2107.11834v2`, submitted 2021-07-25, revised 2023-06-19). All proofs are verified in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, and `Quot.sound`) only, with no extra axioms or imported megatheorems.
+This formalization covers all definitions, lemmas, propositions, corollaries, and examples from the compiled LaTeX source (`article.tex`, `arXiv:2107.11834v5`, submitted 2021-07-25, revised 2023-06-19). All proofs are verified in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, and `Quot.sound`) only, with no extra axioms or imported megatheorems.
 
 ## Module Structure
 

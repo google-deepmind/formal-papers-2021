@@ -1,7 +1,9 @@
-# Perceptive Mobile Network with Distributed Target Monitoring Terminals: Leaking Communication Energy for Sensing (`arXiv:2112.14391v1`)
+# Perceptive Mobile Network with Distributed Target Monitoring Terminals: Leaking Communication Energy for Sensing (`arXiv:2112.14391v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the mathematical system model, alternating optimization theory and
-subproblem reformulations, linear transceiver designs, and proofs from `arXiv:2112.14391v1` under
+subproblem reformulations, linear transceiver designs, and proofs from `arXiv:2112.14391v2` under
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
@@ -9,7 +11,7 @@ standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 - **Title**: *Perceptive Mobile Network with Distributed Target Monitoring Terminals: Leaking Communication Energy for Sensing*
 - **Author(s)**: Lei Xie, Peilan Wang, S. H. Song, Khaled B. Letaief
 - **Copyright**: Copyright © 2021 Lei Xie, Peilan Wang, S. H. Song, Khaled B. Letaief (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.14391 (`arXiv:2112.14391v1`); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2112.14391 (`arXiv:2112.14391v2`); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -18,7 +20,7 @@ standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 This formalization covers all mathematical definitions, lemmas, propositions, subproblem
 reformulations, algorithm steps, second-moment expectation identities, and appendix proofs of
-`arXiv:2112.14391v1` under standard Lean axioms, with zero external axioms or unproved hypotheses.
+`arXiv:2112.14391v2` under standard Lean axioms, with zero external axioms or unproved hypotheses.
 Empirical Monte-Carlo numerical simulation plots in Section V (and CVX/MATLAB solver runs) are
 represented via their analytical transmit and receive beam pattern metrics ($P_i(\phi)$,
 $P(\phi)$, and $P_{\mathrm{rx}}(\phi)$), rank-one target power factorization, and PSD convexity
@@ -37,14 +39,14 @@ verification of the Section III.C QCQP matrices.
 
 ## Formalization Notes
 
-Five mathematical and notation discrepancies in `ISAC_PMN_test2.tex` (`arXiv:2112.14391v1`) were
+Five mathematical and notation discrepancies in `ISAC_PMN_test2.tex` (`arXiv:2112.14391v2`) were
 identified during formalization, with four formula/notation repairs paired with
 standard-Lean-axioms counterexample theorems and one optimization-claim weakening in Proposition 1:
 
 ### 1. Penalty Scaling and $1 / \|\mathbf{u}_r\|^4$ Prefactor in Eqs. (20)–(21)
 
 - **Source Location**: `ISAC_PMN_test2.tex:403` (Eq. 20) and `ISAC_PMN_test2.tex:411` (Eq. 21),
-  `arXiv:2112.14391v1`.
+  `arXiv:2112.14391v2`.
 - **Discussion**: From $L_w^{(t)}(\mathbf{w}) = -\mathcal{F}_R(\mathbf{w}) +
   \gamma_w(\mathbf{w}^\mathrm{H}\mathbf{w} - 1)$ (Eq. 19), setting
   $\nabla_{\mathbf{w}^*} L_w^{(t)}(\mathbf{w}) = -\kappa_r \mathbf{a}_w + (\kappa_r
@@ -66,7 +68,7 @@ standard-Lean-axioms counterexample theorems and one optimization-claim weakenin
 ### 2. Missing Complex Conjugate $\mathbf{w}_{RF}^*$ in Eqs. (24)–(25)
 
 - **Source Location**: `ISAC_PMN_test2.tex:441` (Eq. 24) and `ISAC_PMN_test2.tex:447` (Eq. 25),
-  `arXiv:2112.14391v1`.
+  `arXiv:2112.14391v2`.
 - **Discussion**: Differentiating $|w_{RF,i}|^2 = w_{RF,i}^* w_{RF,i} = 1$ gives
   $2\Re(\delta w_{RF,i} \cdot w_{RF,i}^*) = 0$, so both the complex circle manifold tangent space
   and orthogonal projection require the elementwise conjugate $\mathbf{w}_{RF}^*$:
@@ -84,7 +86,7 @@ standard-Lean-axioms counterexample theorems and one optimization-claim weakenin
 ### 3. Diagonal vs. Rank-One Indicator Matrix in Eq. (30) (accompanying Eq. 29)
 
 - **Source Location**: `ISAC_PMN_test2.tex:517` (Eq. 30, defining $\mathbf{B}_{F_k}$ in Eq. 29),
-  `arXiv:2112.14391v1`.
+  `arXiv:2112.14391v2`.
 - **Discussion**: In Eq. (14), the interference quadratic term is $\kappa_c |u_k|^2 \sum_{j \neq k}
   |\mathbf{h}_{c,k}^\mathrm{H}\mathbf{f}_j|^2$, which sums squared magnitudes diagonally across
   interfering columns $j \neq k$. Printing $(\mathbf{1} - \mathbf{e}_k)(\mathbf{1} -
@@ -100,7 +102,7 @@ standard-Lean-axioms counterexample theorems and one optimization-claim weakenin
 ### 4. Complex Conjugate Orientation in Proposition 2 (Eq. 48) and Appendix C (Eq. 65)
 
 - **Source Location**: `ISAC_PMN_test2.tex:717` (Proposition 2, Eq. 48) and
-  `ISAC_PMN_test2.tex:1274` (Appendix C, Eq. 65), `arXiv:2112.14391v1`.
+  `ISAC_PMN_test2.tex:1274` (Appendix C, Eq. 65), `arXiv:2112.14391v2`.
 - **Discussion**: In Eq. (43) (line 671), $\mathbf{f}_{\mathrm{B\text{-}syn}, c, i} =
   \alpha_\star \mathbf{f}_{\mathrm{ZF}, i} + \beta_i \mathbf{f}_\perp$ gives target-direction
   cross-term $2\alpha_\star \sum_{i=1}^K \Re(\beta_i^* \mathbf{a}_T^\mathrm{H}(\phi_t)
@@ -121,7 +123,7 @@ standard-Lean-axioms counterexample theorems and one optimization-claim weakenin
 ### 5. Stationarity Claim Omitted in Proposition 1 (Eqs. 10 and 15)
 
 - **Source Location**: `ISAC_PMN_test2.tex:371` (Proposition 1) and `ISAC_PMN_test2.tex:355`
-  (Eq. 15c), `arXiv:2112.14391v1`.
+  (Eq. 15c), `arXiv:2112.14391v2`.
 - **Discussion**: Proposition 1 literally claims that the alternating-optimization iteration in
   Eqs. (15a)–(15f) converges to a stationary point of Eq. (10). As written, however, Eq. (15c)
   maximizes only $\mathcal{F}_R(\mathbf{F} \mid \mathbf{w}^{(t+1)}, \mathbf{W}_{RF}^{(t+1)},

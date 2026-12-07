@@ -24,7 +24,7 @@ timing regimes (unrestricted, synchronous, asynchronous, unconstrained timed, an
 synchrony with unknown bounds `Δ` and `Φ`), their quantifier-movement equivalences, the
 crash-permanence vs. always-correct trace equivalence, and the resulting cutoff and `(1, 0)`
 symmetry-reduction theorems for the Chandra–Toueg failure detector (`chandraTouegAlg`,
-`arXiv:2112.08826v1`).
+`arXiv:2112.08826v4`).
 
 ## Main declarations
 

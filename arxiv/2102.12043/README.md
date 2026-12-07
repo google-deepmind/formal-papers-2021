@@ -1,13 +1,15 @@
-# Formalization of `arXiv:2102.12043v2`
+# Formalization of `arXiv:2102.12043v3`
 
-Lean 4 formalization of **Jahan Claes** and **Wim van Dam**, *Instance Independence of Single Layer Quantum Approximate Optimization Algorithm on Mixed-Spin Models at Infinite Size* (`arXiv:2102.12043v2`, accepted in *Quantum* on 2021-08-24, published in *Quantum* 5, 542 (2021)).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of **Jahan Claes** and **Wim van Dam**, *Instance Independence of Single Layer Quantum Approximate Optimization Algorithm on Mixed-Spin Models at Infinite Size* (`arXiv:2102.12043v3`, accepted in *Quantum* on 2021-08-24, published in *Quantum* 5, 542 (2021)).
 
 ## Source & Attribution
 
 - **Title**: *Instance Independence of Single Layer Quantum Approximate Optimization Algorithm on Mixed-Spin Models at Infinite Size*
 - **Author(s)**: Jahan Claes, Wim van Dam
 - **Copyright**: Copyright © 2021 Jahan Claes, Wim van Dam (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2102.12043v2 (`arXiv:2102.12043v2`, accepted 2021-08-24); DOI: https://doi.org/10.22331/q-2021-09-15-542
+- **Source**: https://arxiv.org/abs/2102.12043v3 (`arXiv:2102.12043v3`, accepted 2021-08-24); DOI: https://doi.org/10.22331/q-2021-09-15-542
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -51,7 +53,7 @@ Lean 4 formalization of **Jahan Claes** and **Wim van Dam**, *Instance Independe
 
 ## Formalization Notes
 
-During formalization of `arXiv:2102.12043v2` (accepted in *Quantum* on 2021-08-24), two minor typographical discrepancies were identified in intermediate specialization equations of Section 3.2 (leaving all main theorems of the paper intact):
+During formalization of `arXiv:2102.12043v3` (accepted in *Quantum* on 2021-08-24), two minor typographical discrepancies were identified in intermediate specialization equations of Section 3.2 (leaving all main theorems of the paper intact):
 
 1. **Exponent factor in the `σ_q = δ_{d,q} √(d!/2)` pure `d`-spin specialization (Section 3.2, Eq. 11)**:
    Substituting `σ_q = δ_{d,q} √(d!/2)` (so `c_d^2 = 1/2` and `ξ'(1) = d/2`) into the paper's central formulas Eq. 6, Eq. 7, and the general pure `d`-spin formula in Section 4.10 gives `-γ^2 a d` and `-γ^2 d` in the exponential arguments, whereas Eq. 11 prints `-2γ^2 a d` and `-2γ^2 d` (omitting the factor `1/2` from `σ_d^2 = d!/2`). Note that the paper's own SK specialization (`d = 2, σ_2 = 1`, Eq. 12, giving `e^{-2γ^2}`) and pure `3`-spin specialization (`d = 3, σ_3 = √3`, Eq. 16, giving `e^{-3γ^2}` and `e^{-9γ^2}`) agree with the corrected `-γ^2 d` exponent.

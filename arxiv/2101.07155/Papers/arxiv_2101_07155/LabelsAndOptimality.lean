@@ -50,11 +50,11 @@ Corresponds to `approach.tex`, Sections 2.3.1 and 2.4:
 
 See `README.md` (`## Formalization Notes`) and
 `Papers/arxiv_2101_07155/ErrataCounterexamples.lean` for the printed terminal-vertex index and
-path-length range in `Lemma 1` and the label-threshold factor in `Procedure 1`
+path-length range in `Lemma 1` and the label-threshold factor in `Procedure 2`
 (`MatchVertex`).
 -/
 
-@[expose] public section
+public section
 
 open Finset SimpleGraph
 
@@ -451,6 +451,7 @@ end GlobalLabelBounds
 section MatchingOptimality
 
 /-- Total weight of all bipartite edges `(Sum.inl u, Sum.inr v)` in a subgraph `M : G.Subgraph`. -/
+@[expose]
 noncomputable def bipartiteSubgraphWeight {U V : Type*} [Fintype U] [Fintype V]
     {G : SimpleGraph (U ⊕ V)} (w : Sym2 (U ⊕ V) → ℝ) (M : G.Subgraph) : ℝ :=
   ∑ u : U, ∑ v : V,

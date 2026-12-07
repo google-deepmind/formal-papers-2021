@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pourya Habib Zadeh, Suvrit Sra,
    "Introducing discrepancy values of matrices with application to bounding norms of
-   commutators", arXiv:2111.11855v1, https://arxiv.org/abs/2111.11855v1, DOI:
+   commutators", arXiv:2111.11855v3, https://arxiv.org/abs/2111.11855v3, DOI:
    https://doi.org/10.1016/j.laa.2022.06.026. Original paper copyright (c) 2022 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -26,7 +26,7 @@ import TauCeti.Analysis.Normed.Module.FiniteDimension
 
 First half of Section 4.4 (`properties.tex`, lines 398--441) of
 *Introducing Discrepancy Values of Matrices and their Application to Bounding Norms of Commutators*
-by Pourya Habib Zadeh and Suvrit Sra (`arXiv:2111.11855v1`): Mirsky's singular-value difference
+by Pourya Habib Zadeh and Suvrit Sra (`arXiv:2111.11855v3`): Mirsky's singular-value difference
 majorization and Wielandt eigenvalue difference bounds, Proposition 4.14
 with Hermitian lower-bound repairs and normal-matrix counterexamples, Proposition 4.15 (general
 orthogonal-projection pinching via `Matrix.pinching`), and Proposition 4.16 for $2$-projection

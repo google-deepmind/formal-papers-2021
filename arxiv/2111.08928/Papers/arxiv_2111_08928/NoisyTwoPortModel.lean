@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Akrout, Volodymyr Shyianov, Faouzi
    Bellili, Amine Mezghani, Robert W. Heath, "Achievable Rate of Near-Field Communications Based
-   on Physically Consistent Models", arXiv:2111.08928 (v1), https://arxiv.org/abs/2111.08928.
+   on Physically Consistent Models", arXiv:2111.08928 (v2), https://arxiv.org/abs/2111.08928.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2111_08928.ChuAntennaCircuit
 /-!
 # Circuit-Theoretic Noisy SISO Communication System Model
 
-This module formalizes Section III of Akrout et al. (`arXiv:2111.08928v1`), including the Nyquist
+This module formalizes Section III of Akrout et al. (`arXiv:2111.08928v2`), including the Nyquist
 thermal noise power spectral densities and covariance matrix, the receive low-noise amplifier
 (LNA) model, the affine noisy two-port relation, and Kirchhoff's voltage law (KVL) derivation of
 the effective SISO channel transfer function $H(f)$ and output noise $W(f)$ across both the

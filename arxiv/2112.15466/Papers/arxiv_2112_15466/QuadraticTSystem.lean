@@ -26,7 +26,7 @@ import Mathlib.LinearAlgebra.Matrix.Rank
 This module formalizes the first half of Section 4.2 ("Recovering the secret $T$", lines 266–282:
 Equation (3) `\label{equation1}` and Proposition 5) of Wenshuo Guo and Fang-Wei Fu,
 *Polynomial-Time Key Recovery Attack on the Lau-Tan Cryptosystem Based on Gabidulin Codes*
-(`arXiv:2112.15466v1`), under standard Lean axioms.
+(`arXiv:2112.15466v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -53,7 +53,7 @@ Equation (3) `\label{equation1}` and Proposition 5) of Wenshuo Guo and Fang-Wei 
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2112.15466v1`, Section 4.2):
+* `main.tex` (`arXiv:2112.15466v2`, Section 4.2):
   - Lines 266–270, Equation (3): quadratic system formulation.
   - Lines 272–281, Proposition 5 (unlabelled): $\ge q^m$ solutions and full rank of $X$.
 

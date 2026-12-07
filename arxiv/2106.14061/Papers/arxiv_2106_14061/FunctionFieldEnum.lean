@@ -13,7 +13,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Brian D. Sittinger and Vickie V. Chen,
-"The Density of Tuples Restricted by Relatively r-Prime Conditions", arXiv:2106.14061 (v1),
+"The Density of Tuples Restricted by Relatively r-Prime Conditions", arXiv:2106.14061 (v2),
 https://arxiv.org/abs/2106.14061. Original paper copyright (c) 2021 Brian D. Sittinger and
 Vickie V. Chen, licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
@@ -36,7 +36,7 @@ import Mathlib.Data.Nat.Digits.Lemmas
 This module formalizes the base-`q` enumeration `Φ` of `Fq[X]`, the division-algorithm modular
 bijection, cylinder boxes `ℳ_N`, and upper/lower/natural density over `Fq[X]` from Section 3 of
 Brian D. Sittinger and Vickie V. Chen, *The Density of Tuples Restricted by Relatively `r`-Prime
-Conditions* (`arXiv:2106.14061v1`).
+Conditions* (`arXiv:2106.14061v2`).
 
 ## Main declarations
 
@@ -58,7 +58,7 @@ Conditions* (`arXiv:2106.14061v1`).
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2106.14061v1`), Section 3:
+- `main.tex` (`arXiv:2106.14061v2`), Section 3:
   - Base-`q` enumeration `Φ` and sequence `f_j` (`main.tex` lines 305–311):
     `exists_zero_preserving_field_enum`, `polyEnum`, `polyEnumEquiv`, `polySeqPhi`.
   - Cylinder boxes `ℳ_N` and densities (`main.tex` lines 313–319): `polyTupleBox`,

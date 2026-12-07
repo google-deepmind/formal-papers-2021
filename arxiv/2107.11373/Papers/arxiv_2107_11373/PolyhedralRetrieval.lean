@@ -6,7 +6,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhenan Fan, Huang Fang, Michael P.
-   Friedlander, "Cardinality-constrained structured data-fitting problems", arXiv:2107.11373v1
+   Friedlander, "Cardinality-constrained structured data-fitting problems", arXiv:2107.11373v2
    (2021-07-23), https://arxiv.org/abs/2107.11373. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -42,11 +42,11 @@ span recovery under centrosymmetry, and basis pursuit denoising (BPDN).
 
 ## Source correspondence and errata
 
-Read against `main.tex` (`arXiv:2107.11373v1`):
+Read against `main.tex` (`arXiv:2107.11373v2`):
 `\label{sec:primal-retrieval}`, `\eqref{eq-top-k-recover}`, Example 6
 (`\label{ex:bpdn}`, `\eqref{eq:bpdn}`), Definition 7 (`main.tex:481–483`), Proposition 8
 (`\label{prop:polyhedral}`, Appendix D `\label{app:prop_proof}`), Corollary 9, and Corollary 10
-(`main.tex:518–524`). In `arXiv:2107.11373v1`,
+(`main.tex:518–524`). In `arXiv:2107.11373v2`,
 Appendix D (`main.tex:1044`) writes `|\mathcal{E}_{\mathcal{A}}(M^* y_i^*)| = k` and divides by
 `\|M\|_{\mathcal{A}}`, whereas Assumption 3 only assumes
 `\mathrm{card}_{\mathcal{A}}(x_i^*) \le k`; `exposedAtoms_subset_topKAtoms_of_norm_sub_lt` handles

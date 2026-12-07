@@ -1,5 +1,7 @@
 # Kraus Operators and Symmetric Groups (`arXiv:2102.00506`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Sections 1–4 of *Kraus operators and symmetric groups*.
 
 ## Formalization Notes
@@ -89,7 +91,7 @@ All references below cite the compiled text of `Time_orbit_def.tex` (`arXiv:2102
 - **Title**: *Kraus operators and symmetric groups*
 - **Authors**: Alessia Cattabriga, Elisa Ercolessi, Riccardo Gozzi, and Erika Meucci
 - **Copyright**: Copyright © 2021 the author(s), retained under the Creative Commons Attribution 4.0 International License (no separate copyright notice appears in `Time_orbit_def.tex`).
-- **Source**: [https://arxiv.org/abs/2102.00506](https://arxiv.org/abs/2102.00506) (`arXiv:2102.00506`, publication date 2021-01-31; DOI: `10.1142/S0219887821501425`; compiled TeX source `Time_orbit_def.tex`, with no explicit `vN` revision suffix recorded in the staged source files).
+- **Source**: [https://arxiv.org/abs/2102.00506](https://arxiv.org/abs/2102.00506) (`arXiv:2102.00506v1`, publication date 2021-01-31; DOI: `10.1142/S0219887821501425`; compiled TeX source `Time_orbit_def.tex`, with no explicit `vN` revision suffix recorded in the staged source files).
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`), [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/) (legal code: [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)).
 - **Disclaimer of Warranties**: The source work and this adaptation are provided as-is and strictly without warranties, as set forth in Section 5 of CC BY 4.0 ([https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)).
 - **Modifications / Adaptation Notice**: The Lean 4 modules (`Papers/arxiv_2102_00506.lean`, `Papers/arxiv_2102_00506/*.lean`) and companion documentation (`Papers/arxiv_2102_00506/README.md`) are an AI-generated Lean 4 formalization adapted from the source preprint. Mathematical statements and proofs were translated into Lean 4, with statement discrepancies and repaired formulations documented in `## Formalization Notes`. No endorsement by or affiliation with the original authors or copyright holders is implied.

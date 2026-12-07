@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph Klobusicky, "Markov models of
-   coarsening in two-dimensional foams with edge rupture", arXiv:2101.00966 (v1),
+   coarsening in two-dimensional foams with edge rupture", arXiv:2101.00966 (v2),
    https://arxiv.org/abs/2101.00966, DOI: https://doi.org/10.1007/s00332-021-09696-3. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -19,7 +19,7 @@ import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
 import TauCeti.GroupTheory.Perm.SwapFactors
 
 /-!
-# Combinatorial Edge-Rupture Surgery (`arXiv:2101.00966v1`, §2.3, Def. 7, Lemmas 2–3)
+# Combinatorial Edge-Rupture Surgery (`arXiv:2101.00966v2`, §2.3, Def. 7, Lemmas 2–3)
 
 Formalizes the graph and rotation-system surgery for rupturing a rupturable edge `e = {u₀, v₀}`
 of a combinatorial foam `𝒢 : CombinatorialFoam`, proving:

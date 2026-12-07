@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: C. Muriel, M. C. Nucci, "Generalized
    symmetries, first integrals, and exact solutions of chains of differential equations",
-   arXiv:2104.04800 (v1), https://arxiv.org/abs/2104.04800, DOI:
+   arXiv:2104.04800 (v2), https://arxiv.org/abs/2104.04800, DOI:
    https://doi.org/10.46298/ocnmp.7360. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -32,7 +32,7 @@ import Mathlib.Tactic.Ring
 Formalizes the `C^∞`-symmetry invariance of differential chains $\mathbb{D}_g^n u = 0$ and the
 `λ`-prolongation gauge transformation from Section 1 and Section 2 of C. Muriel and M. C. Nucci,
 *Generalized symmetries, first integrals, and exact solutions of chains of differential equations*
-(`arXiv:2104.04800v1`), verified under standard Lean axioms:
+(`arXiv:2104.04800v2`), verified under standard Lean axioms:
 
 1. **Common `C^∞`-symmetry of general chains $\mathbb{D}_g^n u = 0$** (Eq. (4) and Eq. (11)):
    `lambdaProlong_iterDiffOp` proves
@@ -667,7 +667,7 @@ private lemma lambdaProlong_mul_jetU_zero {lam g : JetPoint → ℝ} {g0 : ℝ �
     add_assoc, hsum_shift, sum_range_succ, hFtop, mul_zero, add_zero, lambdaProlong_def]
 
 /-- **`C^∞`-symmetry invariance of general differential chains** (Eq. (4) and Eq. (11)
-of `arXiv:2104.04800v1`): for `λ = u₁ / u₀ - u₀ g'(u₀)` on an open domain `U` with `u₀ ≠ 0`,
+of `arXiv:2104.04800v2`): for `λ = u₁ / u₀ - u₀ g'(u₀)` on an open domain `U` with `u₀ ≠ 0`,
 `v^{[λ,(n)]}(D_g^n u) = (D_g^n u) / u₀`. -/
 theorem lambdaProlong_iterDiffOp {g : ℝ → ℝ} {U : Set ℝ} (hU : IsOpen U)
     (hg : ContDiffOn ℝ ⊤ g U) (n : ℕ) {p : JetPoint} (hpU : jetU 0 p ∈ U)
@@ -784,7 +784,7 @@ theorem lambdaProlong_iterDiffOp {g : ℝ → ℝ} {U : Set ℝ} (hU : IsOpen U)
 /-! ### 3. Specialization to Real, Integer, and Natural Power Chains on `{P_n = 0}` -/
 
 /-- `C^∞`-symmetry invariance of real-power chains on `{P_n = 0}` for `0 < u₀`
-(Eq. (4) and Eq. (11) of `arXiv:2104.04800v1`). -/
+(Eq. (4) and Eq. (11) of `arXiv:2104.04800v2`). -/
 theorem lambdaProlong_chainPoly_eq_zero (k m : ℝ) (n : ℕ) {p : JetPoint}
     (hu0 : 0 < jetU 0 p) (hPn : chainPoly k m n p = 0) :
     lambdaProlong (fun q ↦ jetU 1 q / jetU 0 q - k * m * (jetU 0 q) ^ m) n
@@ -1153,7 +1153,7 @@ theorem generalLambdaProlong_iterDiffOp_gauge {g : ℝ → ℝ} {U : Set ℝ} (h
 
 /-- Arbitrary-order recursive `λ`-prolongation coefficients `η^{[λ,(i)]}` for a general vector
 field `v = ξ ∂_t + η ∂_u` of differential order `≤ r`, truncating total derivatives at order
-`r + i` (Eq. (10) of `arXiv:2104.04800v1`). -/
+`r + i` (Eq. (10) of `arXiv:2104.04800v2`). -/
 @[expose, nolint defsWithUnderscore]
 noncomputable def generalLambdaCoeffOrder (r : ℕ) (lam xi eta : JetPoint → ℝ) :
     ℕ → JetPoint → ℝ

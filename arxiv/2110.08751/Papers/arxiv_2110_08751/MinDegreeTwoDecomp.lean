@@ -14,7 +14,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Jürgen Jost, Raffaella Mulas, and Dong Zhang,
-"Petals and books: The largest Laplacian spectral gap from 1", arXiv:2110.08751 (v2),
+"Petals and books: The largest Laplacian spectral gap from 1", arXiv:2110.08751 (v5),
 https://arxiv.org/abs/2110.08751 (Journal of Graph Theory, https://doi.org/10.1002/jgt.22999).
 Original paper copyright (c) 2023 Jürgen Jost, Raffaella Mulas, and Dong Zhang, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -35,7 +35,7 @@ import Papers.arxiv_2110_08751.UpperBound
 
 This module formalizes the first half of the proof of Theorem 22 (``, lines
 773–968) in Jürgen Jost, Raffaella Mulas, and Dong Zhang, *Petals and books: The largest Laplacian
-spectral gap from 1* (`arXiv:2110.08751v2`):
+spectral gap from 1* (`arXiv:2110.08751v5`):
 
 1. **High-degree pivot existence**: if a connected finite simple graph `G` on `|V| ≥ 3` vertices
    with `G.minDegree = 2` and `G.normLapGapFromOne = 1 / 2` is neither a petal graph nor a
@@ -65,7 +65,7 @@ spectral gap from 1* (`arXiv:2110.08751v2`):
 
 ## Source correspondence
 
-Corresponds to `arXiv:2110.08751v2` (`Gap1.tex`), Section 3.2.2
+Corresponds to `arXiv:2110.08751v5` (`Gap1.tex`), Section 3.2.2
 (``, proof of Theorem 22 ``, lines 773–968):
 `MinDegreeTwoPivot`, `exists_minDegreeTwoPivot`.
 

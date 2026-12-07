@@ -37,7 +37,7 @@ Formalization of the logistic and Gompertzian tumor growth initial value problem
 cell-volume and AJCC breast cancer stage cell-count conversions, ratio-dependent Hill trophic
 response monotonicity and hyperbolic-versus-sigmoid curvature regimes, and *in vitro* natural
 death, Treg–NK apoptosis, and NK–tumor lysis initial value problems from Bitsouni and Tsilidis
-(`BT_2021.tex`, `arXiv:2110.01545v1`), proved under standard Lean
+(`BT_2021.tex`, `arXiv:2110.01545v2`), proved under standard Lean
 axioms.
 
 ## Main declarations
@@ -64,7 +64,7 @@ axioms.
   `Papers.arxiv_2110_01545.tregApoptosisR`,
   `Papers.arxiv_2110_01545.tumorInVitro_eq_exp_neg_integral`: *in vitro* turnover rates and IVPs.
 
-## Source correspondence (`BT_2021.tex`, `arXiv:2110.01545v1`)
+## Source correspondence (`BT_2021.tex`, `arXiv:2110.01545v2`)
 
 * `\label{SectionLargeModelParameterEstimationTumourcells}`, `\label{BreastCancerStageAppendix}`:
   logistic and Gompertzian IVPs, `15.15 μm` cell volume, and AJCC Table 3 cell counts.

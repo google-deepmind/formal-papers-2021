@@ -29,36 +29,36 @@ equations.
 
 ## Main declarations
 
-* `ProbabilityTheory.PackageDelivery.PackageDeliveryProblem`: problem parameters
+* `Papers.arxiv_2110_09917.PackageDeliveryProblem`: problem parameters
   $(r_i, \rho_i, \theta)$ with $r_i > 0$, $\rho_i \in [0, 1]$, and $\theta \ge 0$, plus
   `IsStrictlyRisky` ($\rho_i < 1$).
-* `ProbabilityTheory.PackageDelivery.EpochPlan`: ordered subsets of packages without repetition.
-* `ProbabilityTheory.PackageDelivery.epochExecPMF`, `ProbabilityTheory.PackageDelivery.planExecPMF`:
+* `Papers.arxiv_2110_09917.EpochPlan`: ordered subsets of packages without repetition.
+* `Papers.arxiv_2110_09917.epochExecPMF`, `Papers.arxiv_2110_09917.planExecPMF`:
   genuine probability mass functions (`PMF`) modeling independent outbound/return leg failures
   across one epoch and across $K$ epochs.
-* `ProbabilityTheory.PackageDelivery.epochSurvProb`,
-  `ProbabilityTheory.PackageDelivery.deliveryProb`,
-  `ProbabilityTheory.PackageDelivery.epochExpectedReward`,
-  `ProbabilityTheory.PackageDelivery.epochReachProb`,
-  `ProbabilityTheory.PackageDelivery.totalExpectedReward`: survival, delivery, conditional epoch
+* `Papers.arxiv_2110_09917.epochSurvProb`,
+  `Papers.arxiv_2110_09917.deliveryProb`,
+  `Papers.arxiv_2110_09917.epochExpectedReward`,
+  `Papers.arxiv_2110_09917.epochReachProb`,
+  `Papers.arxiv_2110_09917.totalExpectedReward`: survival, delivery, conditional epoch
   reward, epoch reachability, and total expected reward functionals, proved equal to the
   expectations under `epochExecPMF` and `planExecPMF`.
-* `ProbabilityTheory.PackageDelivery.inductiveExpectedReward`,
-  `ProbabilityTheory.PackageDelivery.remainingBellmanValue`,
-  `ProbabilityTheory.PackageDelivery.epochBellmanValue`: recursive expected reward and backward
+* `Papers.arxiv_2110_09917.inductiveExpectedReward`,
+  `Papers.arxiv_2110_09917.remainingBellmanValue`,
+  `Papers.arxiv_2110_09917.epochBellmanValue`: recursive expected reward and backward
   Bellman optimality recursion, with global optimality and monotonicity (`V_{h+1} ≤ V_h`).
 
 ## Source correspondence
 
 Corresponds to Section II (`1_package_delivery_formulation.tex`) of `arXiv:2110.09917v1`:
-* Problem 1 (``), ``:
+* Problem 1 (`1_package_delivery_formulation.tex` lines 26–33, Eq. (2)), Eq. (3):
   `PackageDeliveryProblem`, `EpochPlan`, `totalExpectedReward`, `planExecPMF_expectedReward_eq`.
-* ``, ``:
+* Eqs. (4)–(5) (`1_package_delivery_formulation.tex` lines 40–49):
   `epochReachProb`, `epochExpectedReward`, `epochExecPMF_survProb_eq`,
   `epochExecPMF_expectedReward_eq`, `planExecPMF_reachProb_eq`.
-* ``, Definition 1 (``):
+* Eq. (6), Definition 1 (`1_package_delivery_formulation.tex` lines 51–61):
   `inductiveExpectedReward`, `totalExpectedReward_eq_inductiveExpectedReward`.
-* ``, ``:
+* Eqs. (7)–(8) (`1_package_delivery_formulation.tex` lines 65–72):
   `remainingBellmanValue`, `epochBellmanValue`, `epochBellmanValue_last`,
   `epochBellmanValue_castSucc`, `totalExpectedReward_le_remainingBellmanValue`,
   `exists_optimal_plan_eq_remainingBellmanValue`.
@@ -68,12 +68,12 @@ Corresponds to Section II (`1_package_delivery_formulation.tex`) of `arXiv:2110.
 None in Section II.
 -/
 
-@[expose] public section
+public section
 noncomputable section
 
 open scoped BigOperators ENNReal
 
-namespace ProbabilityTheory.PackageDelivery
+namespace Papers.arxiv_2110_09917
 
 /-! ### Problem Instances and Epoch Delivery Plans -/
 
@@ -101,17 +101,18 @@ structure PackageDeliveryProblem (ι : Type*) where
 
 /-- A problem instance is strictly risky if every package has nontrivial failure risk
 $\rho_i < 1$. -/
+@[expose]
 def PackageDeliveryProblem.IsStrictlyRisky {ι : Type*} (P : PackageDeliveryProblem ι) : Prop :=
   ∀ i, P.survProb i < 1
 
 /-- Definitional unfolding of `PackageDeliveryProblem.IsStrictlyRisky`. -/
 lemma isStrictlyRisky_def {ι : Type*} (P : PackageDeliveryProblem ι) :
-    P.IsStrictlyRisky = ∀ i, P.survProb i < 1 := rfl
+    P.IsStrictlyRisky = ∀ i, P.survProb i < 1 := by rfl
 
 /-- Characterization of `PackageDeliveryProblem.IsStrictlyRisky`. -/
 @[simp, grind =]
 lemma isStrictlyRisky_iff {ι : Type*} (P : PackageDeliveryProblem ι) :
-    P.IsStrictlyRisky ↔ ∀ i, P.survProb i < 1 := Iff.rfl
+    P.IsStrictlyRisky ↔ ∀ i, P.survProb i < 1 := by rfl
 
 /-- An ordered subset of distinct packages from `ι` forming a single-epoch delivery plan. -/
 abbrev EpochPlan (ι : Type*) : Type _ := { C : List ι // C.Nodup }
@@ -123,13 +124,13 @@ def emptyEpochPlan (ι : Type*) : EpochPlan ι := ⟨[], List.nodup_nil⟩
 def singletonEpochPlan {ι : Type*} (i : ι) : EpochPlan ι := ⟨[i], List.nodup_singleton i⟩
 
 /-- Every `EpochPlan ι` type is inhabited by `emptyEpochPlan ι`. -/
-instance (ι : Type*) : Nonempty (EpochPlan ι) := ⟨emptyEpochPlan ι⟩
+scoped instance (ι : Type*) : Nonempty (EpochPlan ι) := ⟨emptyEpochPlan ι⟩
 
 @[simp]
-lemma emptyEpochPlan_val (ι : Type*) : (emptyEpochPlan ι).1 = [] := rfl
+lemma emptyEpochPlan_val (ι : Type*) : (emptyEpochPlan ι).1 = [] := by rfl
 
 @[simp]
-lemma singletonEpochPlan_val {ι : Type*} (i : ι) : (singletonEpochPlan i).1 = [i] := rfl
+lemma singletonEpochPlan_val {ι : Type*} (i : ι) : (singletonEpochPlan i).1 = [i] := by rfl
 
 end ProblemDefs
 
@@ -146,11 +147,11 @@ def epochSurvProb : List ι → ℝ
   | i :: C => P.survProb i ^ 2 * epochSurvProb C
 
 @[simp]
-lemma epochSurvProb_nil : epochSurvProb P [] = 1 := rfl
+lemma epochSurvProb_nil : epochSurvProb P [] = 1 := by rfl
 
 @[simp]
 lemma epochSurvProb_cons (i : ι) (C : List ι) :
-    epochSurvProb P (i :: C) = P.survProb i ^ 2 * epochSurvProb P C := rfl
+    epochSurvProb P (i :: C) = P.survProb i ^ 2 * epochSurvProb P C := by rfl
 
 /-- Survival probability for a single-package epoch plan `[i]`. -/
 lemma epochSurvProb_singleton (i : ι) :
@@ -221,7 +222,7 @@ def deliveryProb (C : List ι) (j : Fin C.length) : ℝ :=
   prefixSurvProb P C j * P.survProb C[j]
 
 lemma deliveryProb_def (C : List ι) (j : Fin C.length) :
-    deliveryProb P C j = prefixSurvProb P C j * P.survProb C[j] := rfl
+    deliveryProb P C j = prefixSurvProb P C j * P.survProb C[j] := by rfl
 
 /-- Expected gross delivery rewards $\sum_{j=1}^{q} r_j \psi_j$ within a single epoch. -/
 def epochGrossReward : List ι → ℝ
@@ -229,12 +230,12 @@ def epochGrossReward : List ι → ℝ
   | i :: C => P.reward i * P.survProb i + P.survProb i ^ 2 * epochGrossReward C
 
 @[simp]
-lemma epochGrossReward_nil : epochGrossReward P [] = 0 := rfl
+lemma epochGrossReward_nil : epochGrossReward P [] = 0 := by rfl
 
 @[simp]
 lemma epochGrossReward_cons (i : ι) (C : List ι) :
     epochGrossReward P (i :: C) =
-      P.reward i * P.survProb i + P.survProb i ^ 2 * epochGrossReward P C := rfl
+      P.reward i * P.survProb i + P.survProb i ^ 2 * epochGrossReward P C := by rfl
 
 /-- Gross delivery reward for a single-package epoch plan `[i]`. -/
 lemma epochGrossReward_singleton (i : ι) :
@@ -280,7 +281,8 @@ def epochExpectedReward (C : List ι) : ℝ :=
   epochGrossReward P C - P.failureCost * (1 - epochSurvProb P C)
 
 lemma epochExpectedReward_def (C : List ι) :
-    epochExpectedReward P C = epochGrossReward P C - P.failureCost * (1 - epochSurvProb P C) := rfl
+    epochExpectedReward P C =
+      epochGrossReward P C - P.failureCost * (1 - epochSurvProb P C) := by rfl
 
 @[simp]
 lemma epochExpectedReward_nil : epochExpectedReward P [] = 0 := by
@@ -332,7 +334,7 @@ def legPMF (p : ℝ) (hp₀ : 0 ≤ p) (hp₁ : p ≤ 1) : PMF Bool :=
     rw [← ENNReal.ofReal_add hp₀ (sub_nonneg.mpr hp₁), add_sub_cancel, ENNReal.ofReal_one])
 
 lemma legPMF_apply (p : ℝ) (hp₀ : 0 ≤ p) (hp₁ : p ≤ 1) (b : Bool) :
-    legPMF p hp₀ hp₁ b = if b then ENNReal.ofReal p else ENNReal.ofReal (1 - p) := rfl
+    legPMF p hp₀ hp₁ b = if b then ENNReal.ofReal p else ENNReal.ofReal (1 - p) := by rfl
 
 @[simp]
 lemma legPMF_true_toReal (p : ℝ) (hp₀ : 0 ≤ p) (hp₁ : p ≤ 1) :
@@ -401,17 +403,17 @@ def epochRealizedReward : (C : List ι) → Option (Fin C.length × Bool) → �
 
 /-- Realized reward for surviving an entire epoch (`o = none`). -/
 lemma epochRealizedReward_none (C : List ι) :
-    epochRealizedReward P C none = ∑ j : Fin C.length, P.reward C[j] := rfl
+    epochRealizedReward P C none = ∑ j : Fin C.length, P.reward C[j] := by rfl
 
 /-- Realized reward when failing on the outbound leg of cycle `j`. -/
 lemma epochRealizedReward_some_false (C : List ι) (j : Fin C.length) :
     epochRealizedReward P C (some (j, false)) =
-      (∑ k : Fin C.length, if k < j then P.reward C[k] else 0) - P.failureCost := rfl
+      (∑ k : Fin C.length, if k < j then P.reward C[k] else 0) - P.failureCost := by rfl
 
 /-- Realized reward when failing on the return leg of cycle `j`. -/
 lemma epochRealizedReward_some_true (C : List ι) (j : Fin C.length) :
     epochRealizedReward P C (some (j, true)) =
-      (∑ k : Fin C.length, if k ≤ j then P.reward C[k] else 0) - P.failureCost := rfl
+      (∑ k : Fin C.length, if k ≤ j then P.reward C[k] else 0) - P.failureCost := by rfl
 
 private lemma sum_option_fin_succ {n : ℕ} (f : Option (Fin (n + 1) × Bool) → ℝ) :
     ∑ o : Option (Fin (n + 1) × Bool), f o =
@@ -574,7 +576,7 @@ def epochReachProb {K : ℕ} (C : Fin K → EpochPlan ι) (h : Fin K) : ℝ :=
   ∏ l ∈ Finset.univ.filter (· < h), epochSurvProb P (C l).1
 
 lemma epochReachProb_def {K : ℕ} (C : Fin K → EpochPlan ι) (h : Fin K) :
-    epochReachProb P C h = ∏ l ∈ Finset.univ.filter (· < h), epochSurvProb P (C l).1 := rfl
+    epochReachProb P C h = ∏ l ∈ Finset.univ.filter (· < h), epochSurvProb P (C l).1 := by rfl
 
 @[simp]
 lemma epochReachProb_zero {K : ℕ} (C : Fin (K + 1) → EpochPlan ι) :
@@ -616,7 +618,7 @@ def totalExpectedReward {K : ℕ} (C : Fin K → EpochPlan ι) : ℝ :=
 
 lemma totalExpectedReward_def {K : ℕ} (C : Fin K → EpochPlan ι) :
     totalExpectedReward P C =
-      ∑ h : Fin K, epochExpectedReward P (C h).1 * epochReachProb P C h := rfl
+      ∑ h : Fin K, epochExpectedReward P (C h).1 * epochReachProb P C h := by rfl
 
 @[simp]
 lemma totalExpectedReward_zero (C : Fin 0 → EpochPlan ι) :
@@ -932,7 +934,7 @@ theorem inductiveExpectedReward_last {K : ℕ} (C : Fin (K + 1) → EpochPlan ι
   | zero => rfl
   | succ K ih =>
     rw [inductiveExpectedReward]
-    have hlast : Fin.last (K + 1) = (Fin.last K).succ := rfl
+    have hlast : Fin.last (K + 1) = (Fin.last K).succ := by rfl
     rw [hlast, Fin.cases_succ]
     exact ih (fun j ↦ C j.succ)
 
@@ -946,7 +948,7 @@ theorem inductiveExpectedReward_castSucc {K : ℕ} (C : Fin (K + 1) → EpochPla
   | succ K ih =>
     refine Fin.cases ?_ (fun j ↦ ?_) h
     · rfl
-    · have hcast : j.succ.castSucc = j.castSucc.succ := rfl
+    · have hcast : j.succ.castSucc = j.castSucc.succ := by rfl
       rw [inductiveExpectedReward, hcast, Fin.cases_succ, inductiveExpectedReward, Fin.cases_succ]
       exact ih (fun i ↦ C i.succ) j
 
@@ -982,13 +984,13 @@ section BellmanTheorems
 variable [Fintype ι]
 
 @[simp]
-lemma remainingBellmanValue_zero : remainingBellmanValue P 0 = 0 := rfl
+lemma remainingBellmanValue_zero : remainingBellmanValue P 0 = 0 := by rfl
 
 /-- Recursive unfolding of `remainingBellmanValue` on `m + 1` remaining epochs. -/
 lemma remainingBellmanValue_succ (m : ℕ) :
     remainingBellmanValue P (m + 1) =
       Finset.univ.sup' Finset.univ_nonempty fun C : EpochPlan ι ↦
-        epochExpectedReward P C.1 + epochSurvProb P C.1 * remainingBellmanValue P m := rfl
+        epochExpectedReward P C.1 + epochSurvProb P C.1 * remainingBellmanValue P m := by rfl
 
 @[simp]
 lemma epochBellmanValue_zero {K : ℕ} (hK : 0 < K) :
@@ -1095,7 +1097,7 @@ end BellmanTheorems
 
 end MultiEpochBellman
 
-end ProbabilityTheory.PackageDelivery
+end Papers.arxiv_2110_09917
 
 end
 end

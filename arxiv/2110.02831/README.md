@@ -1,10 +1,12 @@
 # Lattice Paths with a First Return Decomposition Constrained by the Maximal Height of a Pattern
 
-Lean 4 formalization of Jean-Luc Baril and Sergey Kirgizov, *"Lattice paths with a first return decomposition constrained by the maximal height of a pattern"* (`arXiv:2110.02831v1`), built on canonical `Mathlib` and `PaperLib` formal power series, lattice-path, and Motzkin generating-series foundations.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Jean-Luc Baril and Sergey Kirgizov, *"Lattice paths with a first return decomposition constrained by the maximal height of a pattern"* (`arXiv:2110.02831v2`), built on canonical `Mathlib` and `PaperLib` formal power series, lattice-path, and Motzkin generating-series foundations.
 
 ## Formalization Notes
 
-The notes below record mathematical discrepancies encountered when formalizing Jean-Luc Baril and Sergey Kirgizov, *"Lattice paths with a first return decomposition constrained by the maximal height of a pattern"* (`arXiv:2110.02831v1`), along with the amended Lean statements and genuine-carrier counterexamples proved in `Papers/arxiv_2110_02831/`.
+The notes below record mathematical discrepancies encountered when formalizing Jean-Luc Baril and Sergey Kirgizov, *"Lattice paths with a first return decomposition constrained by the maximal height of a pattern"* (`arXiv:2110.02831v2`), along with the amended Lean statements and genuine-carrier counterexamples proved in `Papers/arxiv_2110_02831/`.
 
 ---
 
@@ -98,14 +100,14 @@ The notes below record mathematical discrepancies encountered when formalizing J
 - **Title**: *Lattice paths with a first return decomposition constrained by the maximal height of a pattern*
 - **Author(s)**: Jean-Luc Baril, Sergey Kirgizov
 - **Copyright**: Copyright © 2021 Jean-Luc Baril, Sergey Kirgizov (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2110.02831 (`arXiv:2110.02831`, formalized from `arXiv:2110.02831v1`); arXiv math.CO (2021)
+- **Source**: https://arxiv.org/abs/2110.02831 (`arXiv:2110.02831`, formalized from `arXiv:2110.02831v2`); arXiv math.CO (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-Every compiled definition, recurrence, theorem, corollary, explicit pattern example, Section 4 enumerative observation, and table entry in `arXiv:2110.02831v1` is formalized inside `namespace Papers.arxiv_2110_02831` with zero `sorry`s and verified **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) — no custom axioms or external `megatheorem` axioms are used.
+Every compiled definition, recurrence, theorem, corollary, explicit pattern example, Section 4 enumerative observation, and table entry in `arXiv:2110.02831v2` is formalized inside `namespace Papers.arxiv_2110_02831` with zero `sorry`s and verified **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) — no custom axioms or external `megatheorem` axioms are used.
 
 - **Boundary & statement repairs**: Five verified mathematical discrepancies (four boundary, closed-form, and suffix discrepancies in Sections 3.1–3.2 — covering every $r_\pi = 0$ recurrence/closed-form failure across all four path classes — and one direct-map gap in Cases `(i)` and `(ii)` of the proof of Theorem ``) are formally refuted on genuine carriers and proved in repaired/unconditional form; see `## Formalization Notes` for full details.
 - **Section 4 open research directions**: The open future-work suggestions posed in Section 4 (bijections with peak-less Motzkin paths `A004148`, bijections for Fibonacci minus one `A000071`, modular congruences, and other combinatorial classes) are open research questions rather than proved claims of the source paper and are not formalized. Both concrete enumerative results stated in Section 4 (`A000071` for $h_{UU} = 2$ and the `A004148` functional equation for `UU`-constrained Dyck paths avoiding `UDU`) are proved in `Section4Remarks.lean`.

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hortensia Galeana-Sánchez, Miguel
-   Tecpa-Galván, "On $(k,l,H)$-kernels by walks and the H-class digraph", arXiv:2105.00044 (v1),
+   Tecpa-Galván, "On $(k,l,H)$-kernels by walks and the H-class digraph", arXiv:2105.00044 (v2),
    https://arxiv.org/abs/2105.00044. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ import Papers.arxiv_2105_00044.Absorbency
 # Section 4 Main Results: Existence of $(k, l, H)$-Kernels by Walks via $C_{\mathscr{F}}(D)$
 
 This module formalizes all results of Section 4 of Hortensia Galeana-Sánchez and Miguel
-Tecpa-Galván, *On $(k,l,H)$-kernels by walks and the $H$-class digraph* (`arXiv:2105.00044v1`):
+Tecpa-Galván, *On $(k,l,H)$-kernels by walks and the $H$-class digraph* (`arXiv:2105.00044v2`):
 
 1. **Proposition 4.1 (`\label{propgird2}`) and Remark (line 416)**:
    `isKLHKernelByWalks_succ_of_girth_of_subset_outClassNeighborSet` (showing on arbitrary vertex
@@ -54,7 +54,7 @@ Tecpa-Galván, *On $(k,l,H)$-kernels by walks and the $H$-class digraph* (`arXiv
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2105.00044v1`, Section 4, lines 360–505):
+- `main.tex` (`arXiv:2105.00044v2`, Section 4, lines 360–505):
   - `\label{propgird2}` (Proposition 4.1 & Remark):
     `isKLHKernelByWalks_succ_of_girth_of_subset_outClassNeighborSet`,
     `exists_isKLHKernelByWalks_of_girth`

@@ -42,7 +42,7 @@ orthant-type cones in `EuclideanSpace ℝ (Fin n)`:
    (`monomialBubble_extremal_eq`).
 
 The mass-transport proof of the sharp Cabré--Ros-Oton monomial-weight Sobolev inequality on test
-functions and open subdomains is given in `Papers.arxiv-2108.04522.MonomialTransport`.
+functions and open subdomains is given in `Papers.arxiv_2108_04522.MonomialTransport`.
 
 ## Main declarations
 
@@ -82,7 +82,7 @@ functions and open subdomains is given in `Papers.arxiv-2108.04522.MonomialTrans
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -96,7 +96,7 @@ namespace Papers.arxiv_2108_04522
 
 /-- The open cone `{x ∈ ℝⁿ | ∀ i, 0 < A i → 0 < x i}` on which the monomial weight `x^A` is smooth
 and strictly positive. -/
-def monomialDomain {n : ℕ} (A : Fin n → ℝ) : Opens (EuclideanSpace ℝ (Fin n)) where
+@[expose] def monomialDomain {n : ℕ} (A : Fin n → ℝ) : Opens (EuclideanSpace ℝ (Fin n)) where
   carrier := {x | ∀ i : Fin n, 0 < A i → 0 < x i}
   is_open' := by
     have h : {x : EuclideanSpace ℝ (Fin n) | ∀ i : Fin n, 0 < A i → 0 < x i} =
@@ -138,7 +138,7 @@ theorem smul_mem_monomialDomain {n : ℕ} {A : Fin n → ℝ} {t : ℝ} (ht : 0 
   exact mul_pos ht (hx i hi)
 
 /-- The monomial weight `x^A = ∏ i, |x i| ^ A i` on `EuclideanSpace ℝ (Fin n)`. -/
-def monomialWeight {n : ℕ} (A : Fin n → ℝ) (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
+@[expose] def monomialWeight {n : ℕ} (A : Fin n → ℝ) (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
   ∏ i : Fin n, |x i| ^ A i
 
 /-- Unfolding lemma for `monomialWeight`. -/
@@ -196,7 +196,7 @@ theorem continuous_monomialWeight {n : ℕ} {A : Fin n → ℝ} (hA : ∀ i, 0 �
     ((PiLp.continuous_apply 2 _ i).abs).rpow_const fun _ ↦ Or.inr (hA i)
 
 /-- Effective homogeneous dimension `D = n + ∑ i, A i` associated with a monomial weight `x^A`. -/
-def monomialDim {n : ℕ} (A : Fin n → ℝ) : ℝ :=
+@[expose] def monomialDim {n : ℕ} (A : Fin n → ℝ) : ℝ :=
   (n : ℝ) + ∑ i : Fin n, A i
 
 /-- Unfolding lemma for `monomialDim`. -/
@@ -238,7 +238,7 @@ theorem monomialDim_last_sub_one {n : ℕ} (hn : 1 ≤ n) (p : ℝ) :
   rw [hsum]; ring
 
 /-- Critical weighted Sobolev conjugate exponent `p* = D * p / (D - p)`. -/
-def monomialConjugate (D p : ℝ) : ℝ :=
+@[expose] def monomialConjugate (D p : ℝ) : ℝ :=
   D * p / (D - p)
 
 /-- Unfolding lemma for `monomialConjugate`. -/
@@ -262,7 +262,7 @@ theorem lt_monomialConjugate {D p : ℝ} (hp : 0 < p) (hpD : p < D) :
   nlinarith [sq_pos_of_pos hp]
 
 /-- Hardy--Sobolev interpolation exponent `p*(s) = p * ((D - s) / (D - p))`. -/
-def monomialInterpExp (D p s : ℝ) : ℝ :=
+@[expose] def monomialInterpExp (D p s : ℝ) : ℝ :=
   p * ((D - s) / (D - p))
 
 /-- Unfolding lemma for `monomialInterpExp`. -/
@@ -291,7 +291,7 @@ theorem monomialInterpExp_pos {D p s : ℝ} (hp : 0 < p) (hpD : p < D) (hsD : s 
 /-- The weighted polar integration constant
 `K_A = 2 * (∏ i, (if 0 < A i then 1 / 2 else 1) * Γ((A i + 1) / 2)) / Γ(D / 2)`
 for `x^A` over `monomialDomain A`. -/
-def monomialSphereConst {n : ℕ} (A : Fin n → ℝ) : ℝ :=
+@[expose] def monomialSphereConst {n : ℕ} (A : Fin n → ℝ) : ℝ :=
   2 * (∏ i : Fin n, (if 0 < A i then (1 / 2 : ℝ) else 1) * Real.Gamma ((A i + 1) / 2)) /
     Real.Gamma (monomialDim A / 2)
 
@@ -315,7 +315,7 @@ theorem monomialSphereConst_pos {n : ℕ} (hn : 1 ≤ n) {A : Fin n → ℝ} (hA
 
 /-- Cabré--Ros-Oton's sharp monomial-weight Sobolev constant `S_p(A)` such that
 `monomialSobolevConst A p * ‖φ‖_{L^{p*}(x^A)} ≤ ‖∇φ‖_{L^p(x^A)}`. -/
-def monomialSobolevConst {n : ℕ} (A : Fin n → ℝ) (p : ℝ) : ℝ :=
+@[expose] def monomialSobolevConst {n : ℕ} (A : Fin n → ℝ) (p : ℝ) : ℝ :=
   let D := monomialDim A
   (D - p) / (p - 1) * (D * (p - 1) / (D - p)) ^ (1 / p) *
     (monomialSphereConst A * ((p - 1) / p) *
@@ -347,7 +347,7 @@ theorem monomialSobolevConst_pos {n : ℕ} (hn : 1 ≤ n) {A : Fin n → ℝ} (h
 
 /-- Sharp homogeneous-weight Sobolev constant on the positive orthant with weight
 `(x₁ ⋯ xₙ)^α`, corresponding to `A = (α, ..., α)` (`D = n * (1 + α)`). -/
-def orthantHomogSobolevConst (n : ℕ) (α p : ℝ) : ℝ :=
+@[expose] def orthantHomogSobolevConst (n : ℕ) (α p : ℝ) : ℝ :=
   monomialSobolevConst (fun _ : Fin n ↦ α) p
 
 /-- Unfolding lemma for `orthantHomogSobolevConst`. -/
@@ -364,7 +364,7 @@ theorem orthantHomogSobolevConst_pos {n : ℕ} (hn : 1 ≤ n) {α p : ℝ} (hα 
 
 /-- Sharp upper-half-space Sobolev constant with weight `xₙ ^ (p - 1)`, corresponding to
 `A = (0, ..., 0, p - 1)` (`D = n + p - 1`). -/
-def halfSpaceSobolevConst (n : ℕ) (p : ℝ) : ℝ :=
+@[expose] def halfSpaceSobolevConst (n : ℕ) (p : ℝ) : ℝ :=
   monomialSobolevConst (fun i : Fin n ↦ if i.1 = n - 1 then p - 1 else 0) p
 
 /-- Unfolding lemma for `halfSpaceSobolevConst`. -/
@@ -625,7 +625,7 @@ theorem integrableOn_monomialWeight_mul_norm_comp {n : ℕ} (hn : 1 ≤ n) {A : 
 
 /-- Mass factor `M_A(p) = K_A * ((p - 1) / p) * B(D (p - 1) / p, D / p)` of the unnormalized
 monomial Talenti profile `(1 + ‖y‖ ^ (p / (p - 1))) ^ (-D)`. -/
-def monomialMassFactor {n : ℕ} (A : Fin n → ℝ) (p : ℝ) : ℝ :=
+@[expose] def monomialMassFactor {n : ℕ} (A : Fin n → ℝ) (p : ℝ) : ℝ :=
   monomialSphereConst A * ((p - 1) / p) *
     beta (monomialDim A * (p - 1) / p) (monomialDim A / p)
 
@@ -650,7 +650,7 @@ theorem monomialMassFactor_pos {n : ℕ} (hn : 1 ≤ n) {A : Fin n → ℝ} (hA 
 
 /-- Unit-mass normalization constant `κ_A(p) = M_A(p) ^ (-(D - p) / (D * p))` so that
 `∫_{monomialDomain A} x^A * (monomialProfile A p x) ^ (monomialConjugate D p) = 1`. -/
-def monomialNormConst {n : ℕ} (A : Fin n → ℝ) (p : ℝ) : ℝ :=
+@[expose] def monomialNormConst {n : ℕ} (A : Fin n → ℝ) (p : ℝ) : ℝ :=
   monomialMassFactor A p ^ (-(monomialDim A - p) / (monomialDim A * p))
 
 /-- Unfolding lemma for `monomialNormConst`. -/
@@ -680,7 +680,7 @@ theorem monomialNormConst_rpow_mul_massFactor {n : ℕ} (hn : 1 ≤ n) {A : Fin 
 
 /-- Unit-normalized monomial extremal profile
 `U_{A,p}(y) = κ_A(p) * (1 + ‖y‖ ^ (p / (p - 1))) ^ (-(D - p) / p)` on `EuclideanSpace ℝ (Fin n)`. -/
-def monomialProfile {n : ℕ} (A : Fin n → ℝ) (p : ℝ) (y : EuclideanSpace ℝ (Fin n)) : ℝ :=
+@[expose] def monomialProfile {n : ℕ} (A : Fin n → ℝ) (p : ℝ) (y : EuclideanSpace ℝ (Fin n)) : ℝ :=
   monomialNormConst A p * (1 + ‖y‖ ^ (p / (p - 1))) ^ (-(monomialDim A - p) / p)
 
 /-- Unfolding lemma for `monomialProfile`. -/
@@ -981,7 +981,8 @@ theorem setIntegral_monomialWeight_mul_norm_gradient_profile_rpow {n : ℕ} (hn 
 
 /-- Cabré--Ros-Oton's two-parameter radial extremal bubble family
 `u_{a,b}(x) = (a + b * ‖x‖ ^ (p / (p - 1))) ^ (1 - D / p)` for `a > 0`, `b > 0`. -/
-def monomialBubble {n : ℕ} (A : Fin n → ℝ) (p a b : ℝ) (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
+@[expose] def monomialBubble {n : ℕ} (A : Fin n → ℝ) (p a b : ℝ)
+    (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
   (a + b * ‖x‖ ^ (p / (p - 1))) ^ (1 - monomialDim A / p)
 
 /-- Unfolding lemma for `monomialBubble`. -/

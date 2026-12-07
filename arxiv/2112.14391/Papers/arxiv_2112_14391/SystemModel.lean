@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lei Xie, Peilan Wang, S. H. Song, Khaled B.
    Letaief, "Perceptive Mobile Network with Distributed Target Monitoring Terminals: Leaking
-   Communication Energy for Sensing", arXiv:2112.14391 (v1), https://arxiv.org/abs/2112.14391.
+   Communication Energy for Sensing", arXiv:2112.14391 (v2), https://arxiv.org/abs/2112.14391.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ import Mathlib.Tactic.Ring
 /-!
 # System Model for Perceptive Mobile Network with Distributed Target Monitoring Terminals
 
-This module formalizes Section II and Section V.B of `arXiv:2112.14391v1`, covering polymorphic
+This module formalizes Section II and Section V.B of `arXiv:2112.14391v2`, covering polymorphic
 Hermitian vector/matrix primitives, positive-definite Gram and covariance matrices via Mathlib's
 `Matrix.PosDef`/`Matrix.PosSemidef`, the unified block precoder $\mathbf{F} = [\mathbf{F}_c,
 \mathbf{F}_R]$, the Saleh-Valenzuela channel model, communication SINR, bistatic radar binary
@@ -79,7 +79,7 @@ Lean axioms.
 
 * Section II.A, Eqs. (1)–(2), Section II.B, Eqs. (3)–(5), Section II.C, Eqs. (6)–(9), Section
   IV.B (`\mathbf{R}_{CN}`), and Section V.B (lines 897, 920, 966) of
-  `ISAC_PMN_test2.tex` (`arXiv:2112.14391v1`).
+  `ISAC_PMN_test2.tex` (`arXiv:2112.14391v2`).
 
 ## Formalization notes
 

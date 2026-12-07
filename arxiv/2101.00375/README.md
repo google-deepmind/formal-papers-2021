@@ -1,14 +1,16 @@
-# The Vortex Dynamics in Incompressible Viscous Turbulent Flows (`arXiv:2101.00375v1`)
+# The Vortex Dynamics in Incompressible Viscous Turbulent Flows (`arXiv:2101.00375v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Jiawei Li and Zhongmin Qian, *"The vortex dynamics in incompressible
-viscous turbulent flows"* (`arXiv:2101.00375v1`).
+viscous turbulent flows"* (`arXiv:2101.00375v2`).
 
 ## Source & Attribution
 
 - **Title**: *The vortex dynamics in incompressible viscous turbulent flows*
 - **Author(s)**: Jiawei Li, Zhongmin Qian
 - **Copyright**: Copyright © 2021 Jiawei Li, Zhongmin Qian (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2101.00375 (`arXiv:2101.00375v1`); arXiv math.AP (2021)
+- **Source**: https://arxiv.org/abs/2101.00375 (`arXiv:2101.00375v2`); arXiv math.AP (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -16,7 +18,7 @@ viscous turbulent flows"* (`arXiv:2101.00375v1`).
 ## Scope & Formalization Notes
 
 - All definitions, constructions, intermediate identities, and theorems in Sections 2–4 of
-  `arXiv:2101.00375v1` are formalized inside `namespace Papers.arxiv_2101_00375` with zero
+  `arXiv:2101.00375v2` are formalized inside `namespace Papers.arxiv_2101_00375` with zero
   `sorry` placeholders and zero non-standard axioms.
 - Smoothness ($C^2$–$C^4$), Bochner integrability, differentiation under the integral sign, and
   vanishing spatial-divergence expectations are stated explicitly where formal differentiations,
@@ -74,7 +76,7 @@ viscous turbulent flows"* (`arXiv:2101.00375v1`).
 ## Formalization Notes
 
 The following discrepancies between displayed equations in Jiawei Li and Zhongmin Qian, *"The vortex
-dynamics in incompressible viscous turbulent flows"* (`arXiv:2101.00375v1`), and exact
+dynamics in incompressible viscous turbulent flows"* (`arXiv:2101.00375v2`), and exact
 three-dimensional vector-calculus / analytical identities were identified and resolved in the
 formalization. Each item is accompanied by a compiling counterexample on genuine Navier–Stokes
 solutions or standard analytical domains and a proof of the repaired identity.

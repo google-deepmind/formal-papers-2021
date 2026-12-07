@@ -27,7 +27,7 @@ import Mathlib.Tactic.Ring
 # Coordinate Inversion and Elliptic-Annulus Equivalence
 
 This module formalizes Section 5 of Manfred Marvin Marchione and Enzo Orsingher,
-*"Hitting distribution of a correlated planar Brownian motion in a disk"* (`arXiv:2109.00144v1`),
+*"Hitting distribution of a correlated planar Brownian motion in a disk"* (`arXiv:2109.00144v3`),
 inverting both Ghizzetti's Joukowsky-type annulus transformation and the elliptic coordinate
 parametrization of the canonical ellipse $w^2 / a^2 + z^2 / b^2 < 1$ ($0 < b < a$), and
 establishing the explicit correspondence between annulus coordinates $(r, \theta)$ and elliptic
@@ -68,7 +68,7 @@ coordinates $(\eta, \varphi)$.
 ## Source correspondence
 
 - Source file: `MarchioneOrsingherManuscript.tex`
-  (`arXiv:2109.00144v1`, Section 5):
+  (`arXiv:2109.00144v3`, Section 5):
   - ``, ``, ``: parameter definitions $A = (a+b)/2$,
     $B = (a-b)/2$ and Ghizzetti coordinates $(w, z)$.
   - ``: `ghizzetti_sum_sq`.
@@ -91,7 +91,7 @@ coordinates $(\eta, \varphi)$.
 
 ## Formalization Notes
 
-- **Sign discrepancy in `` (`arXiv:2109.00144v1`, Section 5, line 332)**:
+- **Sign discrepancy in `` (`arXiv:2109.00144v3`, Section 5, line 332)**:
   Equation `` states $\sin\theta = \sqrt{\cdots}$ with a non-negative principal
   square root on the right-hand side. Because the right-hand side is always $\ge 0$, it actually
   equals $|\sin\theta|$ (`ghizzettiInvSinAbs_ghizzettiMap`), so the stated equality fails whenever

@@ -22,7 +22,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 Formalization of Theorem 6 (``), Corollary 7 (``), and a concrete
 non-quadratic regularized logistic regression witness (``) from Sections 4.2 and 5
 of Haishan Ye, Dachao Lin, Zhihua Zhang, and Xiangyu Chang, *Explicit Superlinear Convergence Rates
-of The SR1 Algorithm* (`arXiv:2105.07162v1`), in Lean with standard axioms:
+of The SR1 Algorithm* (`arXiv:2105.07162v3`), in Lean with standard axioms:
 
 1. **Correction-factor geometric decay and partial-sum bounds**:
    `sr1CSFactor_sub_one_le`, `sr1CSFactor_le_five_div_four`, and partial-sum bounds
@@ -54,7 +54,7 @@ of The SR1 Algorithm* (`arXiv:2105.07162v1`), in Lean with standard axioms:
 
 ## Source correspondence
 
-Read against `sr1.tex` (`arXiv:2105.07162v1`):
+Read against `sr1.tex` (`arXiv:2105.07162v3`):
 
 - Section 4.2, Theorem 6 (``, ``, ``, ``):
   `sr1CS_superlinear_rate`, `sr1CS_superlinear_rate_of_isStronglySelfConcordant`.
@@ -67,7 +67,7 @@ Read against `sr1.tex` (`arXiv:2105.07162v1`):
 ## Formalization notes
 
 - **Section 4.2, Proof of Theorem 6 (``, `sr1.tex` lines 1180–1189 of
-  `arXiv:2105.07162v1`)**: In the displayed inequality chain bounding
+  `arXiv:2105.07162v3`)**: In the displayed inequality chain bounding
   `∑_{i=0}^{k-1} ln(1 + g_{i+1}^2 / g_i^2)`, replacing
   `∑_{i=0}^{k-1} ln(2 a_i) = k ln 2 + ∑_{i=0}^{k-1} ln a_i` by
   `n ln 2 + ∑_{i=0}^{k-1} (a_i - 1)` fails whenever `k > n` (including the entire superlinear

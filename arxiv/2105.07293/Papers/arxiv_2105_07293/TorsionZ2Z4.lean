@@ -35,7 +35,7 @@ Diophantine quadruples with torsion subgroup $\mathbb{Z}/2\mathbb{Z} \times \mat
    $\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/4\mathbb{Z}$.
 3. **Second family (`sec3C2FromABC`, `sec3C2`) and high-rank examples**:
    proof that `sec3C2` matches the `[D-quin, Proposition 3]` extension formula and yields rational
-   Diophantine quadruples, verification of `rank6Quad1_eval`, `rank6Quad1_paper`, and `rank6Quad2`,
+   Diophantine quadruples, verification of `rank6Quad1Eval`, `rank6Quad1Paper`, and `rank6Quad2`,
    proof of exact torsion $\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/4\mathbb{Z}$ (with exact
    Mordell–Weil rank $6$ proved in `RanksZ2Z4`), and the exact discrepancy theorem
    `sec3_3_1_12_ne_paper_quadruple`.
@@ -48,9 +48,9 @@ Diophantine quadruples with torsion subgroup $\mathbb{Z}/2\mathbb{Z} \times \mat
 ## Formalization notes
 
 * In `arXiv:2105.07293v1`, Section 3, the parameter specialization $(t, u) = (3, 1/12)$ is stated
-  as producing $\{32/7, 15/14, 4808055945/27887662112, -7/32\}$ (`rank6Quad1_paper`), whereas
+  as producing $\{32/7, 15/14, 4808055945/27887662112, -7/32\}$ (`rank6Quad1Paper`), whereas
   evaluating `(sec3A, sec3B, sec3C2, sec3D)` at $(3, 1/12)$ yields
-  `{3/7, 48/175, -625153729200/363378690481, -7/3}` (`rank6Quad1_eval`). Both quadruples are
+  `{3/7, 48/175, -625153729200/363378690481, -7/3}` (`rank6Quad1Eval`). Both quadruples are
   verified to be valid rational Diophantine quadruples, and `sec3_3_1_12_ne_paper_quadruple`
   proves they are distinct.
 -/
@@ -1003,18 +1003,18 @@ theorem sec3C2Family_torsion {t u : ℚ}
     hp1_sq hp2_sq hnsq
 
 /-- Actual evaluation of `(sec3A, sec3B, sec3C2, sec3D)` at `(t, u) = (3, 1/12)`. -/
-def rank6Quad1_eval : ℚ × ℚ × ℚ × ℚ :=
+def rank6Quad1Eval : ℚ × ℚ × ℚ × ℚ :=
   (3 / 7, 48 / 175, -625153729200 / 363378690481, -7 / 3)
 
-theorem rank6Quad1_eval_def :
-    rank6Quad1_eval = (3 / 7, 48 / 175, -625153729200 / 363378690481, -7 / 3) := by
-  rw [rank6Quad1_eval]
+theorem rank6Quad1Eval_def :
+    rank6Quad1Eval = (3 / 7, 48 / 175, -625153729200 / 363378690481, -7 / 3) := by
+  rw [rank6Quad1Eval]
 
-/-- `rank6Quad1_eval` equals `(sec3A 3 (1/12), sec3B 3 (1/12), sec3C2 3 (1/12), sec3D 3 (1/12))`. -/
-theorem rank6Quad1_eval_eq_sec3 :
-    rank6Quad1_eval =
+/-- `rank6Quad1Eval` equals `(sec3A 3 (1/12), sec3B 3 (1/12), sec3C2 3 (1/12), sec3D 3 (1/12))`. -/
+theorem rank6Quad1Eval_eq_sec3 :
+    rank6Quad1Eval =
       (sec3A 3 (1 / 12), sec3B 3 (1 / 12), sec3C2 3 (1 / 12), sec3D 3 (1 / 12)) := by
-  rw [rank6Quad1_eval_def, sec3A_def, sec3B_def, sec3C2_def, sec3C2Den_def, sec3D_def, sec3A_def]
+  rw [rank6Quad1Eval_def, sec3A_def, sec3B_def, sec3C2_def, sec3C2Den_def, sec3D_def, sec3A_def]
   norm_num
 
 private lemma sec3C2_valid_of {t u : ℚ}
@@ -1030,12 +1030,12 @@ private lemma sec3C2_valid_of {t u : ℚ}
   ⟨sec3C2_isRationalDiophantineQuadruple htu htu1 ht0 hu0 htu_m1 htu_p0 hden hc hac hbc hcd,
    sec3C2Family_torsion htu htu1 ht0 hu0 htu_m1 htu_p0 hden hc hac hbc hcd hnsq⟩
 
-private lemma rank6Quad1_eval_pair :
-    IsRationalDiophantineQuadruple rank6Quad1_eval.1 rank6Quad1_eval.2.1
-      rank6Quad1_eval.2.2.1 rank6Quad1_eval.2.2.2 ∧
-      Nonempty (AddCommGroup.torsion (inducedCurve rank6Quad1_eval.1 rank6Quad1_eval.2.1
-        rank6Quad1_eval.2.2.1 rank6Quad1_eval.2.2.2).toAffine.Point ≃+ ZMod 2 × ZMod 4) := by
-  rw [rank6Quad1_eval_eq_sec3]
+private lemma rank6Quad1Eval_pair :
+    IsRationalDiophantineQuadruple rank6Quad1Eval.1 rank6Quad1Eval.2.1
+      rank6Quad1Eval.2.2.1 rank6Quad1Eval.2.2.2 ∧
+      Nonempty (AddCommGroup.torsion (inducedCurve rank6Quad1Eval.1 rank6Quad1Eval.2.1
+        rank6Quad1Eval.2.2.1 rank6Quad1Eval.2.2.2).toAffine.Point ≃+ ZMod 2 × ZMod 4) := by
+  rw [rank6Quad1Eval_eq_sec3]
   refine sec3C2_valid_of
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by rw [sec3C2Den_def]; norm_num)
@@ -1050,32 +1050,32 @@ private lemma rank6Quad1_eval_pair :
       rw [sec3C2R1_def, sec3C2R2_def, sec3C2Den_def]; norm_num)
   exact not_isSquare_of_odd_padicValRat hp2 7 (by norm_num) hv2
 
-/-- `rank6Quad1_eval` is a rational Diophantine quadruple. -/
-theorem isRationalDiophantineQuadruple_rank6Quad1_eval :
-    IsRationalDiophantineQuadruple rank6Quad1_eval.1 rank6Quad1_eval.2.1
-      rank6Quad1_eval.2.2.1 rank6Quad1_eval.2.2.2 :=
-  rank6Quad1_eval_pair.1
+/-- `rank6Quad1Eval` is a rational Diophantine quadruple. -/
+theorem isRationalDiophantineQuadruple_rank6Quad1Eval :
+    IsRationalDiophantineQuadruple rank6Quad1Eval.1 rank6Quad1Eval.2.1
+      rank6Quad1Eval.2.2.1 rank6Quad1Eval.2.2.2 :=
+  rank6Quad1Eval_pair.1
 
-/-- The elliptic curve induced by `rank6Quad1_eval` (evaluating `sec3C2` at `(3, 1/12)`) has
+/-- The elliptic curve induced by `rank6Quad1Eval` (evaluating `sec3C2` at `(3, 1/12)`) has
 rational torsion subgroup isomorphic to $\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/4\mathbb{Z}$. -/
-theorem rank6Quad1_eval_torsion :
-    Nonempty (AddCommGroup.torsion (inducedCurve rank6Quad1_eval.1 rank6Quad1_eval.2.1
-      rank6Quad1_eval.2.2.1 rank6Quad1_eval.2.2.2).toAffine.Point ≃+ ZMod 2 × ZMod 4) :=
-  rank6Quad1_eval_pair.2
+theorem rank6Quad1Eval_torsion :
+    Nonempty (AddCommGroup.torsion (inducedCurve rank6Quad1Eval.1 rank6Quad1Eval.2.1
+      rank6Quad1Eval.2.2.1 rank6Quad1Eval.2.2.2).toAffine.Point ≃+ ZMod 2 × ZMod 4) :=
+  rank6Quad1Eval_pair.2
 
 /-- First rank-$6$ quadruple displayed in Section 3 of `arXiv:2105.07293v1`. -/
-def rank6Quad1_paper : ℚ × ℚ × ℚ × ℚ :=
+def rank6Quad1Paper : ℚ × ℚ × ℚ × ℚ :=
   (32 / 7, 15 / 14, 4808055945 / 27887662112, -7 / 32)
 
-theorem rank6Quad1_paper_def :
-    rank6Quad1_paper = (32 / 7, 15 / 14, 4808055945 / 27887662112, -7 / 32) := by
-  rw [rank6Quad1_paper]
+theorem rank6Quad1Paper_def :
+    rank6Quad1Paper = (32 / 7, 15 / 14, 4808055945 / 27887662112, -7 / 32) := by
+  rw [rank6Quad1Paper]
 
-/-- `rank6Quad1_paper` is a rational Diophantine quadruple (`arXiv:2105.07293v1`, Section 3). -/
-theorem isRationalDiophantineQuadruple_rank6Quad1_paper :
-    IsRationalDiophantineQuadruple rank6Quad1_paper.1 rank6Quad1_paper.2.1
-      rank6Quad1_paper.2.2.1 rank6Quad1_paper.2.2.2 := by
-  rw [rank6Quad1_paper_def]
+/-- `rank6Quad1Paper` is a rational Diophantine quadruple (`arXiv:2105.07293v1`, Section 3). -/
+theorem isRationalDiophantineQuadruple_rank6Quad1Paper :
+    IsRationalDiophantineQuadruple rank6Quad1Paper.1 rank6Quad1Paper.2.1
+      rank6Quad1Paper.2.2.1 rank6Quad1Paper.2.2.2 := by
+  rw [rank6Quad1Paper_def]
   exact isRationalDiophantineQuadruple_of_witnesses
     (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -1085,7 +1085,7 @@ theorem isRationalDiophantineQuadruple_rank6Quad1_paper :
 
 /-- Specialization discrepancy counterexample: evaluating `(sec3A, sec3B, sec3C2, sec3D)` (and
 likewise `(sec3A, sec3B, sec3C1, sec3D)`) at `(t, u) = (3, 1/12)` does not yield
-`rank6Quad1_paper = {32/7, 15/14, 4808055945/27887662112, -7/32}`, even as an unordered
+`rank6Quad1Paper = {32/7, 15/14, 4808055945/27887662112, -7/32}`, even as an unordered
 `Finset ℚ` (`arXiv:2105.07293v1`, Section 3; see `README.md` under `Formalization Notes`). -/
 theorem sec3_3_1_12_ne_paper_quadruple :
     sec3A 3 (1 / 12) ≠ 32 / 7 ∧
@@ -1112,10 +1112,10 @@ theorem sec3C2FromABC_32_7_ne_paper :
   rw [sec3C2FromABC_def]
   constructor <;> norm_num
 
-/-- `rank6Quad1_paper` does not lie in the `sec3C2` two-parameter family for any rational `(t, u)`
+/-- `rank6Quad1Paper` does not lie in the `sec3C2` two-parameter family for any rational `(t, u)`
 even up to permutation of entries (`arXiv:2105.07293v1`, Section 3; see `README.md` under
 `Formalization Notes`). -/
-theorem rank6Quad1_paper_not_mem_sec3C2 (t u : ℚ) :
+theorem rank6Quad1Paper_not_mem_sec3C2 (t u : ℚ) :
     quadrupleFinset (sec3A t u) (sec3B t u) (sec3C2 t u) (sec3D t u) ≠
       quadrupleFinset (32 / 7) (15 / 14) (4808055945 / 27887662112) (-7 / 32) := by
   intro hset
@@ -1221,7 +1221,7 @@ theorem isRationalDiophantineQuadruple_rank6Quad2 :
       rank6Quad2.1 rank6Quad2.2.1 rank6Quad2.2.2.1 rank6Quad2.2.2.2 :=
   rank6Quad2_pair.1
 
-private lemma rank6Quad1_paper_order4_witness :
+private lemma rank6Quad1Paper_order4_witness :
     let a : ℚ := 32 / 7; let b : ℚ := 15 / 14
     let c : ℚ := 4808055945 / 27887662112; let d : ℚ := -7 / 32
     have hE : (inducedCurve a b c d).IsElliptic := inducedCurve_isElliptic_of_pairwise_ne
@@ -1237,16 +1237,16 @@ private lemma rank6Quad1_paper_order4_witness :
   exact ⟨hnsR, two_nsmul_some_eq_pointA_of_sq hE hnsR (by norm_num [yR])
     (by norm_num [xR, a, b, c, d])⟩
 
-/-- The elliptic curve induced by `rank6Quad1_paper` has rational torsion subgroup isomorphic to
+/-- The elliptic curve induced by `rank6Quad1Paper` has rational torsion subgroup isomorphic to
 $\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/4\mathbb{Z}$. -/
-theorem rank6Quad1_paper_torsion :
-    Nonempty (AddCommGroup.torsion (inducedCurve rank6Quad1_paper.1 rank6Quad1_paper.2.1
-      rank6Quad1_paper.2.2.1 rank6Quad1_paper.2.2.2).toAffine.Point ≃+ ZMod 2 × ZMod 4) := by
-  rw [rank6Quad1_paper_def]
+theorem rank6Quad1Paper_torsion :
+    Nonempty (AddCommGroup.torsion (inducedCurve rank6Quad1Paper.1 rank6Quad1Paper.2.1
+      rank6Quad1Paper.2.2.1 rank6Quad1Paper.2.2.2).toAffine.Point ≃+ ZMod 2 × ZMod 4) := by
+  rw [rank6Quad1Paper_def]
   set a : ℚ := 32 / 7; set b : ℚ := 15 / 14
   set c : ℚ := 4808055945 / 27887662112; set d : ℚ := -7 / 32
   set xR : ℚ := 155473058051 / 55775324224
-  obtain ⟨hnsR, h2R⟩ := rank6Quad1_paper_order4_witness
+  obtain ⟨hnsR, h2R⟩ := rank6Quad1Paper_order4_witness
   have hp3 : Nat.Prime 3 := by decide
   have hv3 : padicValRat 3 (xR + (b - a) * (d - c)) = 1 :=
     padicValRat_eq_of_split hp3 1 77277477425 55775324224

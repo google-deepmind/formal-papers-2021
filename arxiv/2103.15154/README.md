@@ -1,9 +1,11 @@
-# Formalization of `arXiv:2103.15154v1`
+# Formalization of `arXiv:2103.15154v8`
+
+> This formalization is of v8 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
 This section documents mathematical adjustments, explicit side conditions, and scope clarifications
-adopted while formalizing `arXiv:2103.15154v1` (`ActiveRIS-double.tex`, *Active RIS vs.
+adopted while formalizing `arXiv:2103.15154v8` (`ActiveRIS-double.tex`, *Active RIS vs.
 Passive RIS: Which Will Prevail in 6G?* by Zijian Zhang, Linglong Dai, Xibi Chen, Changhao Liu,
 Fan Yang, Robert Schober, and H. Vincent Poor) inside `Papers.arxiv_2103_15154`.
 
@@ -178,7 +180,7 @@ Fan Yang, Robert Schober, and H. Vincent Poor) inside `Papers.arxiv_2103_15154`.
 - **Title**: *Active RIS vs. Passive RIS: Which Will Prevail in 6G?*
 - **Author(s)**: Zijian Zhang, Linglong Dai, Xibi Chen, Changhao Liu, Fan Yang, Robert Schober, H. Vincent Poor
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2103.15154 (`arXiv:2103.15154v1`); DOI: https://doi.org/10.1109/TCOMM.2022.3231893; arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2103.15154 (`arXiv:2103.15154v8`); DOI: https://doi.org/10.1109/TCOMM.2022.3231893; arXiv cs.IT (2021)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and accompanying documentation are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -188,7 +190,7 @@ Fan Yang, Robert Schober, and H. Vincent Poor) inside `Papers.arxiv_2103_15154`.
 ## Overview & Module Map
 
 This formalization covers all analytical results, optimization subproblems, algorithms, convergence
-theorems, and asymptotic complexity statements of `arXiv:2103.15154v1`
+theorems, and asymptotic complexity statements of `arXiv:2103.15154v8`
 (`ActiveRIS-double.tex`), verified completely under standard Lean
 axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and no additional axioms.
 

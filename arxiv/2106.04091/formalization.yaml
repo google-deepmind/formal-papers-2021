@@ -21,7 +21,8 @@ sources:
     year: 2021
     url: "https://arxiv.org/abs/2106.04091v1"
     source_category: "arxiv"
-    arxiv: "2106.04091v1"
+    arxiv: "2106.04091"
+    arxiv_version: "v1"
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-papers"

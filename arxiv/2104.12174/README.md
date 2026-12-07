@@ -1,16 +1,18 @@
 # Demystification of Few-shot and One-shot Learning
 
-Lean 4 formalization of `arXiv:2104.12174v1` (*Demystification of Few-shot and One-shot Learning*, Ivan Y. Tyukin, Alexander N. Gorban, Muhammad H. Alkhudaydi, and Qinghua Zhou).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of `arXiv:2104.12174v2` (*Demystification of Few-shot and One-shot Learning*, Ivan Y. Tyukin, Alexander N. Gorban, Muhammad H. Alkhudaydi, and Qinghua Zhou).
 
 ## Formalization Notes
 
-The notes below record three repairable statement discrepancies in Section III.B of `arXiv:2104.12174v1` (*Demystification of Few-shot and One-shot Learning*, Tyukin–Gorban–Alkhudaydi–Zhou), together with explicit counterexamples proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in [Counterexamples.lean](Papers/arxiv_2104_12174/Counterexamples.lean) and the sharp amended statements formalized across the paper's modules.
+The notes below record three repairable statement discrepancies in Section III.B of `arXiv:2104.12174v2` (*Demystification of Few-shot and One-shot Learning*, Tyukin–Gorban–Alkhudaydi–Zhou), together with explicit counterexamples proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in [Counterexamples.lean](Papers/arxiv_2104_12174/Counterexamples.lean) and the sharp amended statements formalized across the paper's modules.
 
 ---
 
 ### 1. Spherical-Cap Volume Scaling in Lemma 1 for Radius $v > 1$
 
-- **Source Location**: `geomtery_few_shot_learning_v2.tex` (`arXiv:2104.12174v1`), Section III.B, Lemma 1 (Eq. (8), Eq. (10)–(11), lines 319–338) and Eq. (13) (line 368) in its proof; propagated via $R_\delta$ and $R_{\varepsilon, \delta}$ to Lemma 2 (Eq. (19)–(20), lines 464–496) and Theorem 2 (Eq. (22), lines 512–542).
+- **Source Location**: `geomtery_few_shot_learning_v2.tex` (`arXiv:2104.12174v2`), Section III.B, Lemma 1 (Eq. (8), Eq. (10)–(11), lines 319–338) and Eq. (13) (line 368) in its proof; propagated via $R_\delta$ and $R_{\varepsilon, \delta}$ to Lemma 2 (Eq. (19)–(20), lines 464–496) and Theorem 2 (Eq. (22), lines 512–542).
 - **Description of the Discrepancy**:
   In the proof of Lemma 1, for $\tilde{\mathbf{x}}_i = \mathbf{x}_i - \mathbf{c} \in \mathbb{B}_n(v, \mathbf{0})$ and $\delta \in (0, 1)$, the proof defines the spherical cap of $\mathbb{B}_n(v, \mathbf{c})$ at absolute cutoff height $\delta$:
   $$\mathcal{C}_n(\mathbf{z}, \mathbf{c}, v, \delta) = \left\{\mathbf{x} \in \mathbb{B}_n(v, \mathbf{c}) \;\middle|\; \left(\frac{\mathbf{z}}{\|\mathbf{z}\|}, \mathbf{x} - \mathbf{c}\right) > \delta\right\},$$
@@ -34,7 +36,7 @@ The notes below record three repairable statement discrepancies in Section III.B
 
 ### 2. Sample-Centering Condition in the Realization-Level Reading of Theorem 2
 
-- **Source Location**: `geomtery_few_shot_learning_v2.tex` (`arXiv:2104.12174v1`), Section III.B, Theorem 2 (lines 512–542) and its proof (lines 543–570).
+- **Source Location**: `geomtery_few_shot_learning_v2.tex` (`arXiv:2104.12174v2`), Section III.B, Theorem 2 (lines 512–542) and its proof (lines 543–570).
 - **Description of the Discrepancy**:
   Theorem 2 is phrased for a fixed sample $\mathcal{U}_{\mathrm{new}} = \{\mathbf{u}_1, \dots, \mathbf{u}_k\}$ and empirical mean $\bar{\mathbf{x}}$ satisfying $\Delta = \|\bar{\mathbf{x}}\| - U(k, \delta)^{1/2} > 0$, concluding that the single-sample classifier $g^\ast$ solves Problem 2 with parameters $(p_n, p_e)$ in Eq. (22). The proof (lines 543–549) invokes Lemma 2 to place the true center $\mathbf{c}$ within $U(k, \delta)^{1/2}$ of $\bar{\mathbf{x}}$ with sample probability at least $1 - R_\delta$, and then conditions on that centering event. Without explicitly either (a) adding the centering hypothesis $\|\bar{\mathbf{x}} - \mathbf{c}\|^2 \le U(k, \delta)$ to a fixed-realization theorem, or (b) stating the guarantee over the random i.i.d. sample draw $P_{\mathrm{new}}^{\otimes k}$ (or the joint law $P_{\mathrm{new}}^{\otimes k} \otimes P_{\mathrm{new}}$ under uniform center separation), an arbitrary deterministic realization $\mathbf{x}_1, \dots, \mathbf{x}_k \in \mathbb{B}_n(v, \mathbf{c})$ with $\Delta > 0$ need not have $\bar{\mathbf{x}}$ aligned near $\mathbf{c}$.
 - **Counterexample in Lean 4** (`Papers/arxiv_2104_12174/Counterexamples.lean`):
@@ -48,7 +50,7 @@ The notes below record three repairable statement discrepancies in Section III.B
 
 ### 3. Double-Negative Product Artifact ($R_\delta > 1$ and Negative Conditional Factor) in Eq. (22)
 
-- **Source Location**: `geomtery_few_shot_learning_v2.tex` (`arXiv:2104.12174v1`), Section III.B, Theorem 2 (Eq. (22), lines 534–541), relative to Problem 2 (line 201).
+- **Source Location**: `geomtery_few_shot_learning_v2.tex` (`arXiv:2104.12174v2`), Section III.B, Theorem 2 (Eq. (22), lines 534–541), relative to Problem 2 (line 201).
 - **Description of the Discrepancy**:
   Eq. (22) expresses the new-class lower bound as
   $$p_n = \left(1 - \frac{C_{\mathrm{new},x}}{2}\left[\rho\left(v^2 - (\Delta - \theta)^2\right)^{1/2}\right]^n\right)\left(1 - R_\delta\right)$$
@@ -63,14 +65,14 @@ The notes below record three repairable statement discrepancies in Section III.B
 - **Title**: *Demystification of Few-shot and One-shot Learning*
 - **Author(s)**: Ivan Y. Tyukin, Alexander N. Gorban, Muhammad H. Alkhudaydi, Qinghua Zhou
 - **Copyright**: Copyright © 2021 Ivan Y. Tyukin, Alexander N. Gorban, Muhammad H. Alkhudaydi, Qinghua Zhou (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2104.12174 (`arXiv:2104.12174v1`); DOI: https://doi.org/10.1109/IJCNN52387.2021.9534395; In 2021 International Joint Conference on Neural Networks (IJCNN) 2021 Jul 18 (pp. 1-7). IEEE
+- **Source**: https://arxiv.org/abs/2104.12174 (`arXiv:2104.12174v2`); DOI: https://doi.org/10.1109/IJCNN52387.2021.9534395; In 2021 International Joint Conference on Neural Networks (IJCNN) 2021 Jul 18 (pp. 1-7). IEEE
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope & Overview
 
-This directory formalizes the mathematical definitions, spherical-cap geometry, concentration bounds, and main theorems of `arXiv:2104.12174v1` in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) on the canonical $n$-dimensional Euclidean space `EuclideanSpace ℝ (Fin n)` equipped with Lebesgue volume (`MeasureTheory.volume`), canonical unit-ball volume `Metric.unitBallVolume`, normalized direction `NormedSpace.normalize`, and uniform ball probability measure `TauCeti.Probability.uniformBallMeasure`.
+This directory formalizes the mathematical definitions, spherical-cap geometry, concentration bounds, and main theorems of `arXiv:2104.12174v2` in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) on the canonical $n$-dimensional Euclidean space `EuclideanSpace ℝ (Fin n)` equipped with Lebesgue volume (`MeasureTheory.volume`), canonical unit-ball volume `Metric.unitBallVolume`, normalized direction `NormedSpace.normalize`, and uniform ball probability measure `TauCeti.Probability.uniformBallMeasure`.
 
 - **Section II (Classifier Framework, Problems 1–2, Assumptions 1–2, Remark 1)**:
   - Composite classifiers $F[g \circ f] : \mathcal{U} \to \mathcal{L}$ (`compositeClassifier`) with latent representation map $f : \mathcal{U} \to \mathbb{R}^n$ and decision head $g : \mathbb{R}^n \to \mathcal{L}$.

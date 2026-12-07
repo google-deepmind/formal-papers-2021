@@ -1,13 +1,15 @@
 # Data Discovery Using Lossless Compression-Based Sparse Representation
 
-Lean 4 formalization of the mathematical theory, derivations, and results of `arXiv:2103.08765v1`
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of the mathematical theory, derivations, and results of `arXiv:2103.08765v2`
 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
 - **Paper**: *Data Discovery Using Lossless Compression-Based Sparse Representation*
 - **Authors**: Elyas Sabeti, Peter X. K. Song, Alfred O. Hero III
-- **Version**: `arXiv:2103.08765v1`
+- **Version**: `arXiv:2103.08765v2`
 
 To make all definitions and theorems completely explicit in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), the formalization records the following clarifications and modeling choices relative to the preprint:
 
@@ -26,7 +28,7 @@ To make all definitions and theorems completely explicit in Lean 4 under standar
 - **Title**: *Data Discovery Using Lossless Compression-Based Sparse Representation*
 - **Author(s)**: Elyas Sabeti, Peter X. K. Song, Alfred O. Hero III
 - **Copyright**: Copyright © 2021 Elyas Sabeti, Peter X. K. Song, Alfred O. Hero III (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2103.08765 (`arXiv:2103.08765v1`); arXiv eess.SP (2021)
+- **Source**: https://arxiv.org/abs/2103.08765 (`arXiv:2103.08765v2`); arXiv eess.SP (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -34,7 +36,7 @@ To make all definitions and theorems completely explicit in Lean 4 under standar
 ## Mathematical Scope
 
 Every formalizable mathematical definition, equation, derivation, theorem, and analytic conclusion
-in `arXiv:2103.08765v1` is proved unconditionally under standard Lean axioms (`propext`,
+in `arXiv:2103.08765v2` is proved unconditionally under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`), with zero custom axioms or imported megatheorems:
 
 - **Section 2 (Equation (1))**: Orthonormal Discrete Wavelet

@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2105.03597v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Peibiao Zhao, Uday Chand De, Bülent Ünal, and Krishnendu De,
 *Sufficient conditions for a pseudosymmetric spacetime to be a perfect fluid spacetime*
 (`arXiv:2105.03597v1`, `manuscript.tex`).
@@ -15,7 +17,7 @@ and `Theorem 4.2` proved uniformly across all dimensions including `n = 4`) is f
 Conversely, `Theorem 1.1`, `Theorem 1.2`, and the explicit metric construction in Section 5 do not hold
 as stated and are formally refuted under standard Lean axioms under all standing spacetime
 hypotheses (together with public joint non-vacuity witnesses). The strictly dependent `Corollary 2.1`
-(`manuscript.tex:302-322`) is omitted accordingly; see `## Refuted Key Results` and `## Formalization Notes`.
+(`manuscript.tex:302-322`) is omitted accordingly; see `## Formalization Notes`.
 
 ## Formalization Notes
 
@@ -35,7 +37,7 @@ This note records mathematical discrepancies between the compiled source `manusc
 ### 2. Corollary 2.1 (`manuscript.tex:302-322`)
 
 - **Compiled claim (`arXiv:2105.03597v1`, `manuscript.tex:302-322`)**: Derives equation of state `(2.1b)` and a radiation-era conclusion `3p = σ` (`n = 4`, `2φ = 1 - 15f`) from eqs. `(2)`, `(3a)`, and `(2.1a)`.
-- **Note**: Directly depends on eq. `(2.1a)` (`manuscript.tex:287-290`) from refuted `Theorem 1.1`, so `eq. (2.1b)` and the `(f, φ)` specialization have no valid geometric foundation. In addition, the algebraic steps at `manuscript.tex:308` (`\kappa \sigma = (n-1)\alpha`, `(n-1)p\kappa = ...`) and `manuscript.tex:317` do not follow from contracting `(\alpha - R/2 - \kappa p) g_{ij} + (\beta - \kappa(p+\sigma)) v_i v_j = 0`. Omitted from formalization (`README.md` `## Refuted Key Results`).
+- **Note**: Directly depends on eq. `(2.1a)` (`manuscript.tex:287-290`) from `Theorem 1.1`, which admits a counterexample, so `eq. (2.1b)` and the `(f, φ)` specialization have no valid geometric foundation. In addition, the algebraic steps at `manuscript.tex:308` (`\kappa \sigma = (n-1)\alpha`, `(n-1)p\kappa = ...`) and `manuscript.tex:317` do not follow from contracting `(\alpha - R/2 - \kappa p) g_{ij} + (\beta - \kappa(p+\sigma)) v_i v_j = 0`. Omitted from formalization.
 
 ### 3. Theorem 1.2 (`manuscript.tex:183-186`)
 
@@ -58,8 +60,8 @@ This note records mathematical discrepancies between the compiled source `manusc
 
 - **Compiled claim (`arXiv:2105.03597v1`, `manuscript.tex:437-473`)**: Proposes $ds^2 = (dx^1)^2 + (x^1)^2(dx^2)^2 + (x^2)^2(dx^3)^2 - (dx^4)^2$ on $\mathbb{R}^4$ with $1$-form $v = -\frac{2}{3x^1}dx^1 - \frac{1}{3x^2}dx^2$ as a non-trivial example of a pseudosymmetric spacetime with irrotational associated covector.
 - **Mathematical discrepancies**:
-  1. Along `{x^1 = 0} ∪ {x^2 = 0}` (`{x₀ = 0} ∪ {x₁ = 0}` in 0-indexed coordinates), the metric tensor and $v$ are degenerate / singular (`Papers.arxiv_2105_03597.section5AmbientBilin_not_nondegenerate_of_coord_zero`).
-  2. Even when restricted to any nonempty open subset $U \subseteq \{x \in \mathbb{R}^4 \mid x_0 \ne 0 \land x_1 \ne 0\}$ (such as `Papers.arxiv_2105_03597.section5PosDomain`), where the metric is indeed smooth Lorentzian `(3, 1)` and $v$ is smooth and closed (`Papers.arxiv_2105_03597.isClosed_section5Covector`), `manuscript.tex:445-457` checks only the four components $R_{1332,l}$ (`l = 1..4`). Checking the `(l, h, i, j, k) = (1, 0, 2, 2, 0)` component (i.e. $R_{1331,2}$ in 1-indexed notation) gives $\nabla_{\partial_1} \mathrm{Rm}(\partial_0, \partial_2, \partial_2, \partial_0) = -2 x_1 / x_0^2$, which forces $\eta(\partial_0) = -1/x_0$ instead of $-2/(3x_0)$ from $R_{1332,1}$. Thus no covector assignment `η` (smooth or not) satisfies Chaki `(PS)_4` at any point of $U$.
+  1. Along `{x^1 = 0} ∪ {x^2 = 0}` (`{x₀ = 0} ∪ {x₁ = 0}` in 0-indexed coordinates), the ambient coordinate bilinear form `Papers.arxiv_2105_03597.section5AmbientBilin` and $v$ are degenerate / singular (`Papers.arxiv_2105_03597.section5AmbientBilin_not_nondegenerate_of_coord_zero`).
+  2. Even when restricted to any nonempty open subset $U \subseteq \{x \in \mathbb{R}^4 \mid x_0 \ne 0 \land x_1 \ne 0\}$ (`Papers.arxiv_2105_03597.section5MetricOn`, `Papers.arxiv_2105_03597.section5Metric`, such as `Papers.arxiv_2105_03597.section5PosDomain`), where the metric is indeed smooth Lorentzian `(3, 1)` and $v$ (`Papers.arxiv_2105_03597.section5Covector`) is smooth and closed (`Papers.arxiv_2105_03597.isClosed_section5Covector`), `manuscript.tex:445-457` checks only the four components $R_{1332,l}$ (`l = 1..4`). Checking the `(l, h, i, j, k) = (1, 0, 2, 2, 0)` component (i.e. $R_{1331,2}$ in 1-indexed notation) gives $\nabla_{\partial_1} \mathrm{Rm}(\partial_0, \partial_2, \partial_2, \partial_0) = -2 x_1 / x_0^2$, which forces $\eta(\partial_0) = -1/x_0$ instead of $-2/(3x_0)$ from $R_{1332,1}$. Thus no covector assignment `η` (smooth or not) satisfies Chaki `(PS)_4` at any point of $U$.
 - **Formal verification**:
   - Refutations: `Papers.arxiv_2105_03597.not_isChakiPseudosymmetricFor_section5Covector`, `Papers.arxiv_2105_03597.not_isChakiPseudosymmetricFor_section5MetricOn`, `Papers.arxiv_2105_03597.not_isChakiPseudosymmetric_section5MetricOn`, `Papers.arxiv_2105_03597.not_isChakiPseudosymmetric_section5Metric` (`Papers/arxiv_2105_03597/Section5Example.lean`).
   - Positive existence theorem (`manuscript.tex:435`): `Papers.arxiv_2105_03597.exists_nonLocallySymmetric_isChakiPseudosymmetric_closed_covector` on `conformalWaveMetric` with `η = dx₀`.
@@ -73,48 +75,6 @@ This note records mathematical discrepancies between the compiled source `manusc
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-- **Theorem 1.1** (`manuscript.tex:175-178`, `arXiv:2105.03597v1`): formally refuted
-  under all standing connected Hausdorff 4D time-oriented Lorentzian GRW and `(PS)_4` hypotheses by
-  `Papers.arxiv_2105_03597.not_every_pseudosymmetric_grw_is_perfect_fluid` (and its stronger
-  concircular/torse-forming variants
-  `Papers.arxiv_2105_03597.not_every_pseudosymmetric_concircular_is_perfect_fluid` and
-  `Papers.arxiv_2105_03597.not_every_pseudosymmetric_torseForming_is_perfect_fluid`), realized by
-  the smooth warped-product spacetimes `Papers.arxiv_2105_03597.warpedCounterMetric` and
-  `Papers.arxiv_2105_03597.warpedCounterGRWMetric`
-  (`Papers.arxiv_2105_03597.theorem1_counterexample_warped`,
-  `Papers.arxiv_2105_03597.theorem1_counterexample_grwWarpedMetric`). See `## Formalization Notes`.
-  - Downstream results not formalized (depend on refuted `Theorem 1.1`): `Corollary 2.1`
-    (`manuscript.tex:302-322`, eq. `(2.1b)` and its `n = 4, 2\varphi = 1 - 15f` radiation-era
-    specialization), which directly assumes eq. `(2.1a)` (`manuscript.tex:287-290`) from the
-    proof of `Theorem 1.1`.
-- **Theorem 1.2** (`manuscript.tex:183-186`, `arXiv:2105.03597v1`): formally refuted
-  both globally and locally on every nonempty open subset under all standing connected Hausdorff 4D
-  time-oriented Lorentzian conformally flat `(PS)_4` hypotheses by
-  `Papers.arxiv_2105_03597.not_every_conformally_flat_ps_is_grw` and
-  `Papers.arxiv_2105_03597.not_every_conformally_flat_ps_is_locally_grw` (and its intermediate
-  perfect-fluid step `manuscript.tex:342` by
-  `Papers.arxiv_2105_03597.not_every_conformally_flat_ps_is_perfect_fluid`), realized by the
-  pp-wave spacetime `Papers.arxiv_2105_03597.conformalWaveMetric`
-  (`Papers.arxiv_2105_03597.theorem2_counterexample_conformal_ppWave`). See `## Formalization Notes`.
-  - Downstream results not formalized (depend on refuted `Theorem 1.2`): None.
-- **Section 5 Example** (`manuscript.tex:437-473`, `arXiv:2105.03597v1`): the ambient coordinate
-  bilinear form `Papers.arxiv_2105_03597.section5AmbientBilin` degenerates along
-  `{x₀ = 0} ∪ {x₁ = 0}`
-  (`Papers.arxiv_2105_03597.section5AmbientBilin_not_nondegenerate_of_coord_zero`), and on every
-  nonempty open domain `U` avoiding those axes (`Papers.arxiv_2105_03597.section5MetricOn`,
-  `Papers.arxiv_2105_03597.section5Metric`) it fails Chaki pseudosymmetry both for the paper's
-  `1`-form `Papers.arxiv_2105_03597.section5Covector`
-  (`Papers.arxiv_2105_03597.not_isChakiPseudosymmetricFor_section5Covector`) and for every
-  covector assignment (`Papers.arxiv_2105_03597.not_isChakiPseudosymmetricFor_section5MetricOn`,
-  `Papers.arxiv_2105_03597.not_isChakiPseudosymmetric_section5MetricOn`,
-  `Papers.arxiv_2105_03597.not_isChakiPseudosymmetric_section5Metric`). The Section 5
-  existence assertion (`manuscript.tex:435`) is proved positively via
-  `Papers.arxiv_2105_03597.exists_nonLocallySymmetric_isChakiPseudosymmetric_closed_covector`. See
-  `## Formalization Notes`.
-  - Downstream results not formalized (depend on refuted `Section 5 Example`): None.
 
 ## Module Inventory
 

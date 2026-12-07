@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Navneet Garg, Tharmalingam Ratnarajah,
    "Low-complexity Rank-Efficient Tensor Completion For Prediction And Online Wireless Edge
-   Caching", arXiv:2101.12146 (v1), https://arxiv.org/abs/2101.12146. Public domain dedication
+   Caching", arXiv:2101.12146 (v3), https://arxiv.org/abs/2101.12146. Public domain dedication
    under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without
    warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -20,7 +20,7 @@ This module formalizes the tensor coordinate notations, circular (cyclic) tensor
 folding, the Tensor-Ring (TR) latent nuclear norm, the masked tensor completion objective and
 Frank-Wolfe constraint formulation, and the relative square error metric from Navneet Garg and
 Tharmalingam Ratnarajah, *"Low-complexity Rank-Efficient Tensor Completion For Prediction And
-Online Wireless Edge Caching"* (`arXiv:2101.12146v1`). All results are proved under standard Lean
+Online Wireless Edge Caching"* (`arXiv:2101.12146v3`). All results are proved under standard Lean
 axioms on canonical `PaperLib` matrix and multiway Frobenius/nuclear-norm carriers.
 
 ## Main declarations

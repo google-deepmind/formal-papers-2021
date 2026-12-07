@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bingli Jiao, Mingxi Yin, Yuli Yang,
-   "Application of Opportunistic Bit to Multilevel Codes", arXiv:2105.11273 (v1),
+   "Application of Opportunistic Bit to Multilevel Codes", arXiv:2105.11273 (v2),
    https://arxiv.org/abs/2105.11273. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Modulus
 
 This module formalizes Section II-B (Equations `(2-1)` through `(2-7)`) of Bingli Jiao,
 Mingxi Yin, and Yuli Yang, *"Application of Opportunistic Bit to Multilevel Codes"*
-(`arXiv:2105.11273v1`):
+(`arXiv:2105.11273v2`):
 
 * Quadrature BPSK conventional-bit modulation $\xi_{m_c} = A(1 - 2 p^c_{m_c})$ (Equation `(2-1)`),
   quadrature opportunistic-bit switched transmit signal $x^q_{m_o}$ (Equation `(2-2)`), and

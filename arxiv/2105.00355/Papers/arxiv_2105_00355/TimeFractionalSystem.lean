@@ -10,6 +10,7 @@ module
    authors is implied. See README.md.
 -/
 
+public import Papers.arxiv_2105_00355.RiemannLiouville
 public import Papers.arxiv_2105_00355.TimeFractionalDirac
 import Mathlib.Analysis.Calculus.SmoothSeries
 
@@ -20,7 +21,7 @@ Semidiscrete Lévy–Leblond Dirac operator ${}_\theta\mathcal{D}_{h,t}$, time-f
 regularization ${}_\theta\mathbb{D}_{h,t}^\beta$, heat operators
 $e^{-i\theta}\partial_t - \Delta_h$ and $-e^{-i\theta\beta}\mathbb{D}_t^\beta - \Delta_h$,
 operator-square factorizations, Fourier multiplier intertwining, and Theorem 3.1 / Remark 3.1
-from Sections 3.1–3.2 of Nelson Faustino (`arXiv:2105.00355v1`), under standard Lean axioms.
+from Sections 3.1–3.2 of Nelson Faustino (`arXiv:2105.00355v2`), under standard Lean axioms.
 
 ## Formalization Notes
 

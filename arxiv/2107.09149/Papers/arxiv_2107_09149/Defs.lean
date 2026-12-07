@@ -51,7 +51,7 @@ Young's lattice, under standard Lean axioms.
 
 ## Source correspondence
 
-Source file: `main_v3.tex` (`arXiv:2107.09149v3`):
+Source file: `main_v3.tex` (`arXiv:2107.09149v1`):
 - Section 1 (pp. 1–2, lines 189–235, `\label{Eq:Gaussian}`): `skewIntervalPoly`, `intervalPoly`,
   `rectDiagram`, `intervalPoly_two_one`, `intervalPoly_rectDiagram`,
   `intervalPoly_rectDiagram_mul_prod`, `card_Icc_bot_rectDiagram`, `isEquivalent_card_rectDiagram`.

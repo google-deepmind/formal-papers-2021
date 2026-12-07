@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Edileno de Almeida Santos, Sergio
    Rodrigues, "Positive characteristic Darboux-Jouanolou integrability of differential forms",
-   arXiv:2102.00520, https://arxiv.org/abs/2102.00520, DOI:
+   arXiv:2102.00520v1, https://arxiv.org/abs/2102.00520v1, DOI:
    https://doi.org/10.1016/j.jpaa.2022.107195. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -24,9 +24,9 @@ public import Mathlib.RingTheory.MvPolynomial.Basic
 /-!
 # Core Definitions for Darboux-Jouanolou Integrability in Positive Characteristic
 
-This module defines the canonical mathematical objects of Santos and Rodrigues (`arXiv:2102.00520`)
-in `namespace Papers.«arxiv-2102.00520»` on top of Mathlib's `MvPolynomial`, `FractionRing`,
-`KaehlerDifferential`, and `ExteriorAlgebra` together with `PaperLib`'s
+This module defines the canonical mathematical objects of Santos and Rodrigues
+(`arXiv:2102.00520v1`) in `namespace Papers.arxiv_2102_00520` on top of Mathlib's `MvPolynomial`,
+`FractionRing`, `KaehlerDifferential`, and `ExteriorAlgebra` together with `PaperLib`'s
 `KaehlerDifferential.deRhamDiff` and `PMonomialIndex` / `pMonomialPoly`:
 
 1. Rings and fields of differential constants `polyDiffConstants` ($K[z^p]$) and
@@ -45,45 +45,45 @@ in `namespace Papers.«arxiv-2102.00520»` on top of Mathlib's `MvPolynomial`, `
 
 ## Main declarations
 
-* `Papers.«arxiv-2102.00520».polyDiffConstants`, `Papers.«arxiv-2102.00520».ratDiffConstants`:
+* `Papers.arxiv_2102_00520.polyDiffConstants`, `Papers.arxiv_2102_00520.ratDiffConstants`:
   the subalgebra $K[z^p] \subseteq K[z]$ and subfield $K(z^p) \subseteq K(z)$.
-* `Papers.«arxiv-2102.00520».polyPDegSubmodule`, `Papers.«arxiv-2102.00520».ratPDegSubspace`:
+* `Papers.arxiv_2102_00520.polyPDegSubmodule`, `Papers.arxiv_2102_00520.ratPDegSubspace`:
   $p$-degree subspaces $\mathcal{M}_d$ and $\mathcal{L}_d$.
-* `Papers.«arxiv-2102.00520».polyKaehlerBasis`, `Papers.«arxiv-2102.00520».ratKaehlerBasis`:
+* `Papers.arxiv_2102_00520.polyKaehlerBasis`, `Papers.arxiv_2102_00520.ratKaehlerBasis`:
   canonical coordinate bases of $\Omega^1_{K[z]/K}$ and $\Omega^1_{K(z)/K}$.
-* `Papers.«arxiv-2102.00520».polyFormsOfDegree`, `Papers.«arxiv-2102.00520».ratFormsOfPDegree`,
-  `Papers.«arxiv-2102.00520».dimN`, `Papers.«arxiv-2102.00520».formPDegree`: degree-filtered
+* `Papers.arxiv_2102_00520.polyFormsOfDegree`, `Papers.arxiv_2102_00520.ratFormsOfPDegree`,
+  `Papers.arxiv_2102_00520.dimN`, `Papers.arxiv_2102_00520.formPDegree`: degree-filtered
   polynomial forms $\Omega^r_d(K^n)$, $p$-degree forms $\Omega^r_{\mathcal{L}_d/K(z^p)}$,
   dimension $N_K(n,d,r)$, and minimal $p$-degree $\epsilon$.
-* `Papers.«arxiv-2102.00520».IsLogarithmicOneForm`, `Papers.«arxiv-2102.00520».tangentOneForms`,
-  `Papers.«arxiv-2102.00520».IsInvariantPoly`, `Papers.«arxiv-2102.00520».cofactor`,
-  `Papers.«arxiv-2102.00520».IsRationalFirstIntegral`,
-  `Papers.«arxiv-2102.00520».IsIntegratingFactor`, `Papers.«arxiv-2102.00520».rotationalForm`:
+* `Papers.arxiv_2102_00520.IsLogarithmicOneForm`, `Papers.arxiv_2102_00520.tangentOneForms`,
+  `Papers.arxiv_2102_00520.IsInvariantPoly`, `Papers.arxiv_2102_00520.cofactor`,
+  `Papers.arxiv_2102_00520.IsRationalFirstIntegral`,
+  `Papers.arxiv_2102_00520.IsIntegratingFactor`, `Papers.arxiv_2102_00520.rotationalForm`:
   integrability predicates and cofactors.
 
 ## Source correspondence
 
 Corresponds to Definitions in `main.tex`:
 
-* Section 2 (`main.tex:199-210`, `main.tex:284-337` `\label{D:NK}`): differential constants,
-  $\mathcal{M}_d$, $\mathcal{L}_d$, $\Omega^r_d(K^n)$, $\Omega^r_{\mathcal{L}_d/K(z^p)}$, and
-  $N_K(n, d, r)$.
-* Section 3 (`main.tex:370-376`, `main.tex:449-454`): $\partial$-logarithmic $1$-forms and
-  $\mathcal{E}^*(\omega)$.
-* Section 4 (`main.tex:479-492`, `main.tex:538-540`): invariant polynomials, cofactors
-  $\Theta_F$, rational first integrals, and $p$-degree.
+* Section 2 (Definition 2.1, `main.tex:199-210`; Definition 2.4, `main.tex:284-337`):
+  differential constants, $\mathcal{M}_d$, $\mathcal{L}_d$, $\Omega^r_d(K^n)$,
+  $\Omega^r_{\mathcal{L}_d/K(z^p)}$, and $N_K(n, d, r)$.
+* Section 3 (Definition 3.1, `main.tex:370-376`; Definition 3.8, `main.tex:449-454`):
+  $\partial$-logarithmic $1$-forms and $\mathcal{E}^*(\omega)$.
+* Section 4 (Definition 4.1, `main.tex:479-492`; Definition 4.5, `main.tex:538-540`): invariant
+  polynomials, cofactors $\Theta_F$, rational first integrals, and $p$-degree.
 * Section 5 (`main.tex:680-691`): invariant polynomials, first integrals, and rotational
   $(n-1)$-forms of polynomial vector fields.
-* Section 6 (`main.tex:789-791`): rational integration factors.
+* Section 6 (Definition 6.1, `main.tex:789-791`): rational integration factors.
 
 ## Formalization notes
 
 * `main.tex:284`: prints "$K[z^p]$-sub-module of $K[z^p]$" for "$K[z^p]$-sub-module of $K[z]$".
-* `main.tex:315, 324-331`: `D:NK` uses $\Omega_0^r(K^n) \otimes_K \mathcal{L}_d$, which we formalize
-  directly via `ratFormsOfPDegree`.
-* `main.tex:790`: omits the nonzero guard $f \neq 0$ in the prose definition of integration factor
-  (assumed in Proposition `P:Factor2` and Theorem `T:Main2` where $f = 1/h$); we include `f ≠ 0`
-  in `IsIntegratingFactor`.
+* `main.tex:315, 320-337` (Definition 2.4): uses $\Omega_0^r(K^n) \otimes_K \mathcal{L}_d$, which we
+  formalize directly via `ratFormsOfPDegree`.
+* `main.tex:789-791` (Definition 6.1): omits the nonzero guard $f \neq 0$ in the prose definition of
+  integration factor (assumed in Proposition 6.3, `main.tex:813-842`, and Theorem 6.6 / Theorem B,
+  `main.tex:181-183, 903-940`, where $f = 1/h$); we include `f ≠ 0` in `IsIntegratingFactor`.
 -/
 
 public section
@@ -99,7 +99,8 @@ section DiffConstants
 variable (K : Type*) [Field K] (n p : ℕ)
 
 /-- The `K`-subalgebra of polynomial differential constants `K[z^p] = K[z₁^p, …, zₙ^p]` inside
-`MvPolynomial (Fin n) K`, defined as the range of `MvPolynomial.expand p`. -/
+`MvPolynomial (Fin n) K`, defined as the range of `MvPolynomial.expand p`
+(Definition 2.1, `main.tex:199-210`). -/
 noncomputable def polyDiffConstants : Subalgebra K (MvPolynomial (Fin n) K) :=
   (MvPolynomial.expand (R := K) (σ := Fin n) p).range
 
@@ -110,7 +111,6 @@ lemma polyDiffConstants_def :
 
 /-- An element belongs to `polyDiffConstants K n p` iff it equals `MvPolynomial.expand p Q` for
 some polynomial `Q`. -/
-@[simp]
 theorem mem_polyDiffConstants_iff {F : MvPolynomial (Fin n) K} :
     F ∈ polyDiffConstants K n p ↔ ∃ Q : MvPolynomial (Fin n) K, MvPolynomial.expand p Q = F :=
   Iff.rfl
@@ -160,7 +160,8 @@ theorem ratExpandHom_injective [NeZero p] :
   RingHom.injective (ratExpandHom K n p).toRingHom
 
 /-- The subfield of rational differential constants `K(z^p) = K(z₁^p, …, zₙ^p)` inside
-`K(z) := FractionRing (MvPolynomial (Fin n) K)`, defined as the field range of `ratExpandHom`. -/
+`K(z) := FractionRing (MvPolynomial (Fin n) K)`, defined as the field range of `ratExpandHom`
+(Definition 2.1, `main.tex:199-210`). -/
 noncomputable def ratDiffConstants [NeZero p] :
     Subfield (FractionRing (MvPolynomial (Fin n) K)) :=
   (ratExpandHom K n p).toRingHom.fieldRange
@@ -172,7 +173,6 @@ lemma ratDiffConstants_def [NeZero p] :
 
 /-- An element `f : K(z)` lies in `ratDiffConstants K n p` iff it equals `ratExpandHom K n p g` for
 some `g : K(z)`. -/
-@[simp]
 theorem mem_ratDiffConstants_iff [NeZero p] {f : FractionRing (MvPolynomial (Fin n) K)} :
     f ∈ ratDiffConstants K n p ↔ ∃ g : FractionRing (MvPolynomial (Fin n) K),
       ratExpandHom K n p g = f :=
@@ -199,7 +199,8 @@ scoped instance instIsScalarTowerRatDiffConstants [NeZero p] :
   IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
 
 /-- The `K[z^p]`-submodule $\mathcal{M}_d \subseteq K[z]$ spanned by the $p$-monomials
-$z_1^{i_1} \cdots z_n^{i_n}$ with $0 \le i_j < p$ and $\sum_j i_j \le d$. -/
+$z_1^{i_1} \cdots z_n^{i_n}$ with $0 \le i_j < p$ and $\sum_j i_j \le d$
+(`main.tex:284-305`). -/
 noncomputable def polyPDegSubmodule (d : ℕ) :
     Submodule (polyDiffConstants K n p) (MvPolynomial (Fin n) K) :=
   Submodule.span (polyDiffConstants K n p)
@@ -215,7 +216,8 @@ lemma polyPDegSubmodule_def (d : ℕ) :
   rfl
 
 /-- The `K(z^p)`-vector subspace $\mathcal{L}_d \subseteq K(z)$ spanned by the $p$-monomials
-$z_1^{i_1} \cdots z_n^{i_n}$ with $0 \le i_j < p$ and $\sum_j i_j \le d$. -/
+$z_1^{i_1} \cdots z_n^{i_n}$ with $0 \le i_j < p$ and $\sum_j i_j \le d$
+(Definition 2.4, `main.tex:306-337`). -/
 noncomputable def ratPDegSubspace [NeZero p] (d : ℕ) :
     Submodule (ratDiffConstants K n p) (FractionRing (MvPolynomial (Fin n) K)) :=
   Submodule.span (ratDiffConstants K n p)
@@ -308,7 +310,8 @@ theorem coe_toRatForm_apply {r : ℕ}
   rfl
 
 /-- The `K`-subspace $\Omega^r_d(K^n) \subseteq \bigwedge^r \Omega^1_{K[z]/K}$ of polynomial
-differential $r$-forms whose coefficients in the coordinate basis have total degree at most $d$. -/
+differential $r$-forms whose coefficients in the coordinate basis have total degree at most $d$
+(Definition 2.4, `main.tex:320-322`). -/
 noncomputable def polyFormsOfDegree (r d : ℕ) :
     Submodule K ↥(⋀[MvPolynomial (Fin n) K]^r Ω[MvPolynomial (Fin n) K⁄K]) where
   carrier := { ω | ∀ s : Set.powersetCard (Fin n) r,
@@ -329,7 +332,6 @@ noncomputable def polyFormsOfDegree (r d : ℕ) :
     exact Submodule.smul_mem _ c (hω s)
 
 /-- Membership in `polyFormsOfDegree K n r d`. -/
-@[simp]
 theorem mem_polyFormsOfDegree_iff {r d : ℕ}
     {ω : ↥(⋀[MvPolynomial (Fin n) K]^r Ω[MvPolynomial (Fin n) K⁄K])} :
     ω ∈ polyFormsOfDegree K n r d ↔
@@ -340,7 +342,7 @@ theorem mem_polyFormsOfDegree_iff {r d : ℕ}
 
 /-- The `K(z^p)`-vector subspace $\Omega^r_{\mathcal{L}_d/K(z^p)} \simeq \Omega^r_0(K^n) \otimes_K
 \mathcal{L}_d$ of rational differential $r$-forms whose coordinate coefficients belong to
-$\mathcal{L}_d$. -/
+$\mathcal{L}_d$ (Definition 2.4, `main.tex:320-337`). -/
 noncomputable def ratFormsOfPDegree (r p d : ℕ) [NeZero p] :
     Submodule (ratDiffConstants K n p)
       ↥(⋀[FractionRing (MvPolynomial (Fin n) K)]^r
@@ -357,7 +359,6 @@ noncomputable def ratFormsOfPDegree (r p d : ℕ) [NeZero p] :
     exact Submodule.smul_mem (ratPDegSubspace K n p d) c (hω s)
 
 /-- Membership in `ratFormsOfPDegree K n r p d`. -/
-@[simp]
 theorem mem_ratFormsOfPDegree_iff {r p d : ℕ} [NeZero p]
     {ω : ↥(⋀[FractionRing (MvPolynomial (Fin n) K)]^r
       Ω[FractionRing (MvPolynomial (Fin n) K)⁄K])} :
@@ -367,7 +368,7 @@ theorem mem_ratFormsOfPDegree_iff {r p d : ℕ} [NeZero p]
   Iff.rfl
 
 /-- The positive-characteristic Jouanolou dimension $N_K(n, d, r) := \dim_{K(z^p)}
-(\Omega^r_{\mathcal{L}_d/K(z^p)})$. -/
+(\Omega^r_{\mathcal{L}_d/K(z^p)})$ (Definition 2.4, `main.tex:320-337`). -/
 noncomputable def dimN (d r p : ℕ) [NeZero p] : ℕ :=
   Module.finrank (ratDiffConstants K n p) (ratFormsOfPDegree K n r p d)
 
@@ -377,7 +378,8 @@ lemma dimN_def (d r p : ℕ) [NeZero p] :
   rfl
 
 /-- The $p$-degree of a rational $r$-form $\omega$: the smallest $\epsilon \in \mathbb{N}$ such
-that $\omega \in \Omega^r_{\mathcal{L}_\epsilon / K(z^p)}$. -/
+that $\omega \in \Omega^r_{\mathcal{L}_\epsilon / K(z^p)}$
+(Definition 4.5, `main.tex:538-540`). -/
 noncomputable def formPDegree (r p : ℕ) [NeZero p]
     (ω : ↥(⋀[FractionRing (MvPolynomial (Fin n) K)]^r
       Ω[FractionRing (MvPolynomial (Fin n) K)⁄K])) : ℕ :=
@@ -398,7 +400,8 @@ section Integrability
 
 variable (K : Type*) [Field K] (n : ℕ)
 
-/-- Logarithmic Kähler differential $dF / F \in \Omega^1_{K(z)/K}$ of a polynomial $F \in K[z]$. -/
+/-- Logarithmic Kähler differential $dF / F \in \Omega^1_{K(z)/K}$ of a polynomial $F \in K[z]$
+(Definition 3.1, `main.tex:370-376`). -/
 noncomputable def polyDlog (F : MvPolynomial (Fin n) K) :
     Ω[FractionRing (MvPolynomial (Fin n) K)⁄K] :=
   (algebraMap (MvPolynomial (Fin n) K) (FractionRing (MvPolynomial (Fin n) K)) F)⁻¹ •
@@ -415,7 +418,7 @@ lemma polyDlog_def (F : MvPolynomial (Fin n) K) :
 
 /-- A `1`-form $\eta \in \Omega^1_{K(z)/K}$ is $\partial$-logarithmic (in positive characteristic
 $p > 0$) if it is a $K(z^p)$-linear combination of $dF_i / F_i$ for irreducible polynomials
-$F_1, \dots, F_m \in K[z]$. -/
+$F_1, \dots, F_m \in K[z]$ (Definition 3.1, `main.tex:370-376`). -/
 def IsLogarithmicOneForm (p : ℕ) [NeZero p]
     (η : Ω[FractionRing (MvPolynomial (Fin n) K)⁄K]) : Prop :=
   ∃ (m : ℕ) (F : Fin m → MvPolynomial (Fin n) K)
@@ -425,7 +428,6 @@ def IsLogarithmicOneForm (p : ℕ) [NeZero p]
     η = ∑ i : Fin m, lam i • polyDlog K n (F i)
 
 /-- Unfolding characterization of `IsLogarithmicOneForm`. -/
-@[simp]
 theorem isLogarithmicOneForm_iff {p : ℕ} [NeZero p]
     {η : Ω[FractionRing (MvPolynomial (Fin n) K)⁄K]} :
     IsLogarithmicOneForm K n p η ↔
@@ -444,7 +446,6 @@ def IsConstLogarithmicOneForm (η : Ω[FractionRing (MvPolynomial (Fin n) K)⁄K
     η = ∑ i : Fin m, lam i • polyDlog K n (F i)
 
 /-- Unfolding characterization of `IsConstLogarithmicOneForm`. -/
-@[simp]
 theorem isConstLogarithmicOneForm_iff {η : Ω[FractionRing (MvPolynomial (Fin n) K)⁄K]} :
     IsConstLogarithmicOneForm K n η ↔
       ∃ (m : ℕ) (F : Fin m → MvPolynomial (Fin n) K) (lam : Fin m → K),
@@ -452,8 +453,8 @@ theorem isConstLogarithmicOneForm_iff {η : Ω[FractionRing (MvPolynomial (Fin n
         η = ∑ i : Fin m, lam i • polyDlog K n (F i) :=
   Iff.rfl
 
-/-- Two irreducible polynomials $P, Q \in K[z]$ are distinct in the sense of `main.tex:398` if they
-are not associates (equivalently, there is no $\lambda \in K^\times$ with $P = \lambda Q$). -/
+/-- Two irreducible polynomials $P, Q \in K[z]$ are distinct (Remark 3.4, `main.tex:398-400`) if
+they are not associates (equivalently, there is no $\lambda \in K^\times$ with $P = \lambda Q$). -/
 def DistinctIrreds (P Q : MvPolynomial (Fin n) K) : Prop :=
   ¬ Associated P Q
 
@@ -464,7 +465,8 @@ theorem distinctIrreds_iff {P Q : MvPolynomial (Fin n) K} :
   Iff.rfl
 
 /-- The $K(z)$-subspace $\mathcal{E}^*(\omega) = \{\eta \in \Omega^1_{K(z)/K} \mid \omega \wedge
-\eta = 0\}$ of tangent $1$-forms to a rational $r$-form $\omega$. -/
+\eta = 0\}$ of tangent $1$-forms to a rational $r$-form $\omega$
+(Definition 3.8, `main.tex:449-454`). -/
 noncomputable def tangentOneForms {r : ℕ}
     (ω : ↥(⋀[FractionRing (MvPolynomial (Fin n) K)]^r
       Ω[FractionRing (MvPolynomial (Fin n) K)⁄K])) :
@@ -492,7 +494,8 @@ theorem mem_tangentOneForms_iff {r : ℕ}
   Iff.rfl
 
 /-- A polynomial $F \in K[z]$ is invariant by $\omega \in \bigwedge^r \Omega^1_{K[z]/K}$ if
-$dF \neq 0$ and $F$ divides $\omega \wedge dF$ in $\bigwedge^{r+1} \Omega^1_{K[z]/K}$. -/
+$dF \neq 0$ and $F$ divides $\omega \wedge dF$ in $\bigwedge^{r+1} \Omega^1_{K[z]/K}$
+(Definition 4.1, `main.tex:479-488`). -/
 def IsInvariantPoly {r : ℕ}
     (ω : ↥(⋀[MvPolynomial (Fin n) K]^r Ω[MvPolynomial (Fin n) K⁄K]))
     (F : MvPolynomial (Fin n) K) : Prop :=
@@ -515,7 +518,8 @@ theorem isInvariantPoly_iff {r : ℕ}
   Iff.rfl
 
 /-- The cofactor $\Theta_F \in \bigwedge^{r+1} \Omega^1_{K[z]/K}$ associated to an invariant
-polynomial $F$ of $\omega$ (defined as `0` when $F$ is not invariant). -/
+polynomial $F$ of $\omega$ (defined as `0` when $F$ is not invariant; Definition 4.1,
+`main.tex:479-484`). -/
 noncomputable def cofactor {r : ℕ}
     (ω : ↥(⋀[MvPolynomial (Fin n) K]^r Ω[MvPolynomial (Fin n) K⁄K]))
     (F : MvPolynomial (Fin n) K) :
@@ -598,7 +602,7 @@ theorem toRatForm_cofactor_eq {r : ℕ}
   rw [polyDlog_def, map_smul, mul_smul_comm, hmap, smul_smul, inv_mul_cancel₀ hF0, one_smul]
 
 /-- A rational function $f \in K(z)$ is a rational first integral for a rational $r$-form $\omega$
-if $df \neq 0$ and $\omega \wedge df = 0$. -/
+if $df \neq 0$ and $\omega \wedge df = 0$ (Definition 4.1, `main.tex:490-492`). -/
 def IsRationalFirstIntegral {r : ℕ}
     (ω : ↥(⋀[FractionRing (MvPolynomial (Fin n) K)]^r
       Ω[FractionRing (MvPolynomial (Fin n) K)⁄K]))
@@ -610,7 +614,6 @@ def IsRationalFirstIntegral {r : ℕ}
         (KaehlerDifferential.D K (FractionRing (MvPolynomial (Fin n) K)) f) = 0
 
 /-- Unfolding characterization of `IsRationalFirstIntegral`. -/
-@[simp]
 theorem isRationalFirstIntegral_iff {r : ℕ}
     {ω : ↥(⋀[FractionRing (MvPolynomial (Fin n) K)]^r
       Ω[FractionRing (MvPolynomial (Fin n) K)⁄K])}
@@ -624,7 +627,7 @@ theorem isRationalFirstIntegral_iff {r : ℕ}
   Iff.rfl
 
 /-- A rational function $f \in K(z)$ is a rational integration factor of a rational $r$-form
-$\omega$ if $f \neq 0$ and $d(f \omega) = 0$. -/
+$\omega$ if $f \neq 0$ and $d(f \omega) = 0$ (Definition 6.1, `main.tex:789-791`). -/
 def IsIntegratingFactor {r : ℕ}
     (ω : ↥(⋀[FractionRing (MvPolynomial (Fin n) K)]^r
       Ω[FractionRing (MvPolynomial (Fin n) K)⁄K]))
@@ -635,7 +638,6 @@ def IsIntegratingFactor {r : ℕ}
         Ω[FractionRing (MvPolynomial (Fin n) K)⁄K])) = 0
 
 /-- Unfolding characterization of `IsIntegratingFactor`. -/
-@[simp]
 theorem isIntegratingFactor_iff {r : ℕ}
     {ω : ↥(⋀[FractionRing (MvPolynomial (Fin n) K)]^r
       Ω[FractionRing (MvPolynomial (Fin n) K)⁄K])}
@@ -649,7 +651,8 @@ theorem isIntegratingFactor_iff {r : ℕ}
 
 /-- A polynomial vector field $X = \sum_{i < n} P_i \frac{\partial}{\partial z_i}$ on $K^n$
 represented by its component derivation $X(f) = \sum_{i < n} P_i \frac{\partial f}{\partial z_i}$
-and its rotational $(n - 1)$-form $\omega_X = i_X(dz_0 \wedge \dots \wedge dz_{n-1})$. -/
+and its rotational $(n - 1)$-form $\omega_X = i_X(dz_0 \wedge \dots \wedge dz_{n-1})$
+(Section 5, `main.tex:680-691`). -/
 noncomputable def polyVectorFieldDeriv (P : Fin n → MvPolynomial (Fin n) K) :
     Derivation K (MvPolynomial (Fin n) K) (MvPolynomial (Fin n) K) :=
   ∑ i : Fin n, P i • MvPolynomial.pderiv i
@@ -663,7 +666,7 @@ theorem polyVectorFieldDeriv_apply (P : Fin n → MvPolynomial (Fin n) K)
 
 /-- The rotational $(n - 1)$-form $\omega_X = \sum_{i=0}^{n-1} (-1)^i P_i \, dz_0 \wedge \dots
 \wedge \widehat{dz_i} \wedge \dots \wedge dz_{n-1}$ associated to a polynomial vector field
-$X = \sum P_i \partial_{z_i}$ on $K^n$. -/
+$X = \sum P_i \partial_{z_i}$ on $K^n$ (Section 5, `main.tex:682-688`). -/
 noncomputable def rotationalForm (P : Fin n → MvPolynomial (Fin n) K) :
     ↥(⋀[MvPolynomial (Fin n) K]^(n - 1) Ω[MvPolynomial (Fin n) K⁄K]) :=
   match n with
@@ -688,14 +691,13 @@ theorem rotationalForm_succ {m : ℕ} (P : Fin (m + 1) → MvPolynomial (Fin (m 
   rfl
 
 /-- A polynomial $F \in K[z]$ is invariant by the polynomial vector field `P` if $dF \neq 0$ and
-$F \mid X(F)$ in $K[z]$. -/
+$F \mid X(F)$ in $K[z]$ (Section 5, `main.tex:691`). -/
 def IsVectorFieldInvariantPoly (P : Fin n → MvPolynomial (Fin n) K)
     (F : MvPolynomial (Fin n) K) : Prop :=
   KaehlerDifferential.D K (MvPolynomial (Fin n) K) F ≠ 0 ∧
     F ∣ polyVectorFieldDeriv K n P F
 
 /-- Unfolding characterization of `IsVectorFieldInvariantPoly`. -/
-@[simp]
 theorem isVectorFieldInvariantPoly_iff {P : Fin n → MvPolynomial (Fin n) K}
     {F : MvPolynomial (Fin n) K} :
     IsVectorFieldInvariantPoly K n P F ↔
@@ -737,14 +739,13 @@ theorem ratVectorFieldDeriv_eq_constr_D (P : Fin n → MvPolynomial (Fin n) K)
   rfl
 
 /-- A rational function $f \in K(z)$ is a rational first integral of the polynomial vector field
-`P` if $df \neq 0$ and $X(f) = 0$. -/
+`P` if $df \neq 0$ and $X(f) = 0$ (Section 5, `main.tex:691`). -/
 def IsVectorFieldRationalFirstIntegral (P : Fin n → MvPolynomial (Fin n) K)
     (f : FractionRing (MvPolynomial (Fin n) K)) : Prop :=
   KaehlerDifferential.D K (FractionRing (MvPolynomial (Fin n) K)) f ≠ 0 ∧
     ratVectorFieldDeriv K n P f = 0
 
 /-- Unfolding characterization of `IsVectorFieldRationalFirstIntegral`. -/
-@[simp]
 theorem isVectorFieldRationalFirstIntegral_iff {P : Fin n → MvPolynomial (Fin n) K}
     {f : FractionRing (MvPolynomial (Fin n) K)} :
     IsVectorFieldRationalFirstIntegral K n P f ↔

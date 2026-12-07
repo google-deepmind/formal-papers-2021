@@ -20,7 +20,7 @@ import Mathlib.Tactic.FinCases
 
 Combinatorial and analytic series identities extracted from the normalization of bivariate
 (two-tube) first-full and negative draw distributions for Bart Jacobs, *Urns & Tubes*
-(`arXiv:2110.02155v1`), covering Section 9.
+(`arXiv:2110.02155v2`), covering Section 9.
 
 ## Main declarations
 

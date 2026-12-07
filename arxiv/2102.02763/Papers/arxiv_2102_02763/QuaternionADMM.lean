@@ -19,7 +19,7 @@ public import PaperLib.Optimization.VariationalAnalysis.ProximalCalculus
 # Quaternion Alternating Direction Method of Multipliers (Q-ADMM)
 
 Formalizes Sections V-A–C, V-D (saddle-point & subgradient foundations), and V-E (proximal
-operator & `p`-update projection) of Flamant, Miron, and Brie (`arXiv:2102.02763v1`):
+operator & `p`-update projection) of Flamant, Miron, and Brie (`arXiv:2102.02763v2`):
 
 - General two-block quaternion optimization for extended-real objectives `f : QVec n → EReal`,
   `g : QVec m → EReal` with widely affine equality constraints (`eq:admmQuaternionGeneric`),

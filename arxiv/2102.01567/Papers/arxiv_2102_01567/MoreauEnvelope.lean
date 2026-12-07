@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zaiwei Chen, Siva Theja Maguluri, Sanjay
    Shakkottai, Karthikeyan Shanmugam, "A Lyapunov Theory for Finite-Sample Guarantees of
-   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v1),
+   Asynchronous Q-Learning and TD-Learning Variants", arXiv:2102.01567 (v4),
    https://arxiv.org/abs/2102.01567. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -39,7 +39,7 @@ contraction drift, `(p - 1)`-smoothness of `(1 / 2) * ‖·‖_p ^ 2`, and Lyapu
   `moreauPhi3`, `exists_l2_moreau_constants`, `exists_linfty_moreau_constants`.
 
 ## Source correspondence
-* `arXiv:2102.01567v1`: `\label{eq:def:constants}`, `\label{prop:Moreau}`, `\label{le:T1}`,
+* `arXiv:2102.01567v4`: `\label{eq:def:constants}`, `\label{prop:Moreau}`, `\label{le:T1}`,
   `\label{le:constants}`, `\label{pf:le:constants}` (with explicit `2 ≤ d` where `log d > 0`).
 -/
 @[expose] public section

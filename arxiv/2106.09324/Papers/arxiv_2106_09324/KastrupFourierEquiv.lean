@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. P. Sowa, J. Fransson, "Solving the
-   Bose-Hubbard model in new ways", arXiv:2106.09324 (v1), https://arxiv.org/abs/2106.09324,
+   Bose-Hubbard model in new ways", arXiv:2106.09324 (v3), https://arxiv.org/abs/2106.09324,
    DOI: https://doi.org/10.22331/q-2022-06-02-728. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -18,7 +18,7 @@ import Mathlib.MeasureTheory.Integral.Pi
 # Fourier Equivalence of the Kastrup Model and Tensor-Product Decomposition
 
 Completes Subsection 4.2 (`diagram`, `circ_observ`, `Ks_coord`, `pmcoord`, `creat-annihil`,
-lines 422–490) of Sowa & Fransson (`arXiv:2106.09324v1`) under standard Lean axioms:
+lines 422–490) of Sowa & Fransson (`arXiv:2106.09324v3`) under standard Lean axioms:
 
 1. **Coprime-fiber and single-mode intertwining**: `hardyModeFiberEmbed` and `hardyCoreEmbed`
    embed `HardyCore` along $m p^{\mathbb{N}}$ ($p \nmid m$), match `singlePrimeHardyEmbed` under

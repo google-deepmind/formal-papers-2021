@@ -78,7 +78,7 @@ in an intelligent reflecting surface (IRS)-aided decode-and-forward (DF) wireles
 
 Formalizes Section III (Sections III.A and III.B, equations `(2)`–`(10)`, Proposition 1,
 Proposition 2, and Corollary 1) of Zhenyu Kang, Changsheng You, and Rui Zhang, *IRS-Aided
-Wireless Relaying: Optimal Deployment and Capacity Scaling*, `arXiv:2105.08495v1`
+Wireless Relaying: Optimal Deployment and Capacity Scaling*, `arXiv:2105.08495v2`
 (`you_WCL.tex`).
 -/
 

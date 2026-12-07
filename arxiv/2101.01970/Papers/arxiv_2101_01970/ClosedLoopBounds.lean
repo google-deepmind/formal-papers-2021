@@ -22,7 +22,7 @@ import TauCeti.Analysis.ODE.ScalarComparison
 
 Formalizes Remark 3.3, Lemma 3.4, Proposition 3.5, and the Section 5.2 kinetic second-order
 velocity moment and variance estimates of Giacomo Albi, Michael Herty, Dante Kalise, and Chiara
-Segala, *Moment-Driven Predictive Control of Mean-Field Collective Dynamics* (`arXiv:2101.01970v1`),
+Segala, *Moment-Driven Predictive Control of Mean-Field Collective Dynamics* (`arXiv:2101.01970v2`),
 under standard Lean axioms:
 
 1. **Inexact open-loop moment and variance bounds (Remark 3.3)**:
@@ -38,7 +38,7 @@ under standard Lean axioms:
    and `measureVariance_snd_kinetic_riccati_bounds`.
 
 ## Source correspondence
-* `arXiv:2101.01970v1` (`AHKS21.tex`):
+* `arXiv:2101.01970v2` (`AHKS21.tex`):
   * Remark 3.3 (`\eqref{diff_m1}`, `\eqref{eq:ave_0}`, `\eqref{sigma_0}`, `\eqref{ul_bounds_0}`,
     lines 508–531): inexact open-loop first moment and bilateral variance bounds (`β ≡ 1`).
   * Lemma 3.4 (`\label{sigma_CL}`, lines 541–547) & Proposition 3.5 (`\label{lemma_sigmag*}`,

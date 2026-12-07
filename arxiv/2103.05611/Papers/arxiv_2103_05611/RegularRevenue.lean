@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Amine Allouah, Achraf Bahamou, and Omar Besbes, "Optimal Pricing with a Single Point",
-arXiv:2103.05611 (v1), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
+arXiv:2103.05611 (v2), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
 statements and proofs translated and formalized in Lean 4; no endorsement by the original authors
@@ -16,22 +16,22 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 This module formalizes reserve-price unimodality for shifted generalized Pareto kernels
 (`lemma:reserve_price_gamma_lambda`) and revenue unimodality and quantity-space secant concavity for
-$\alpha$-strongly regular distributions with $\alpha \ge 0$.
+$\alpha$-strongly regular distributions with $\alpha \ge 0$ (`arXiv:2103.05611v2`).
 
 ## Main results
 
-* `Papers.«arxiv-2103.05611».reserve_price_gamma_lambda`,
-  `Papers.«arxiv-2103.05611».mul_condSurvivalH_le_max`: unimodality and revenue maximization for
+* `Papers.arxiv_2103_05611.reserve_price_gamma_lambda`,
+  `Papers.arxiv_2103_05611.mul_condSurvivalH_le_max`: unimodality and revenue maximization for
   $v \mapsto v \Gamma_\alpha(\beta(v - w))$ and $v \mapsto v \overline{H}_\alpha(v \mid \cdot)$
   (`lemma:reserve_price_gamma_lambda`).
-* `Papers.«arxiv-2103.05611».monotoneOn_mul_condSurvivalH`,
-  `Papers.«arxiv-2103.05611».antitoneOn_mul_condSurvivalH`: monotonicity regimes of
+* `Papers.arxiv_2103_05611.monotoneOn_mul_condSurvivalH`,
+  `Papers.arxiv_2103_05611.antitoneOn_mul_condSurvivalH`: monotonicity regimes of
   $t \mapsto t \overline{H}_\alpha(t \mid (w, q_w), (w', q_{w'}))$.
-* `Papers.«arxiv-2103.05611».isOptimalReserve_support_bounds`: containment of any positive-optimum
+* `Papers.arxiv_2103_05611.isOptimalReserve_support_bounds`: containment of any positive-optimum
   optimal reserve within the active support interval `[a, b]`.
-* `Papers.«arxiv-2103.05611».monotoneOn_mul_survival_of_isOptimalReserve`,
-  `Papers.«arxiv-2103.05611».antitoneOn_mul_survival_of_isOptimalReserve`,
-  `Papers.«arxiv-2103.05611».rev_secant_ge_of_alphaRegular`: unimodality of expected revenue around
+* `Papers.arxiv_2103_05611.monotoneOn_mul_survival_of_isOptimalReserve`,
+  `Papers.arxiv_2103_05611.antitoneOn_mul_survival_of_isOptimalReserve`,
+  `Papers.arxiv_2103_05611.rev_secant_ge_of_alphaRegular`: unimodality of expected revenue around
   an optimal oracle reserve and quantity-space concavity of revenue for $\alpha$-strongly regular
   laws with $\alpha \ge 0$.
 

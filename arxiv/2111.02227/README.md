@@ -1,10 +1,12 @@
-# On foundational discretization barriers in STFT phase retrieval (`arXiv:2111.02227v2`)
+# On foundational discretization barriers in STFT phase retrieval (`arXiv:2111.02227v3`)
 
-Formalization in Lean 4 of Philipp Grohs and Lukas Liehr, *"On foundational discretization barriers in STFT phase retrieval"*, `arXiv:2111.02227v2` (*Journal of Fourier Analysis and Applications* 28, 39 (2022)).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization in Lean 4 of Philipp Grohs and Lukas Liehr, *"On foundational discretization barriers in STFT phase retrieval"*, `arXiv:2111.02227v3` (*Journal of Fourier Analysis and Applications* 28, 39 (2022)).
 
 ## Formalization Notes
 
-The notes below record the verified mathematical discrepancies found in the compiled LaTeX source `main.tex` (`arXiv:2111.02227v2`, Philipp Grohs and Lukas Liehr, *"On foundational discretization barriers in STFT phase retrieval"*, *J. Fourier Anal. Appl.* 28, 39 (2022)), together with formal counterexamples and amended formulations proved in Lean 4.
+The notes below record the verified mathematical discrepancies found in the compiled LaTeX source `main.tex` (`arXiv:2111.02227v3`, Philipp Grohs and Lukas Liehr, *"On foundational discretization barriers in STFT phase retrieval"*, *J. Fourier Anal. Appl.* 28, 39 (2022)), together with formal counterexamples and amended formulations proved in Lean 4.
 
 ### 1. Hermite Rodrigues normalization prefactor (Section 2.2, lines 302–306)
 
@@ -43,7 +45,7 @@ The notes below record the verified mathematical discrepancies found in the comp
 - **Title**: *On foundational discretization barriers in STFT phase retrieval*
 - **Author(s)**: Philipp Grohs, Lukas Liehr
 - **Copyright**: Copyright © 2021 Philipp Grohs, Lukas Liehr (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.02227 (`arXiv:2111.02227v2`); DOI: https://doi.org/10.1007/s00041-022-09935-5; J. Fourier Anal. Appl. 28, 39 (2022)
+- **Source**: https://arxiv.org/abs/2111.02227 (`arXiv:2111.02227v3`); DOI: https://doi.org/10.1007/s00041-022-09935-5; J. Fourier Anal. Appl. 28, 39 (2022)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

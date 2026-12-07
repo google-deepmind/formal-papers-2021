@@ -31,7 +31,7 @@ import Mathlib.MeasureTheory.Integral.MeanInequalities
 
 This module formalizes the mixed-norm sequence spaces $\ell_{\bar{\theta}}(\mathbb{Z}_+^m)$
 from the Introduction of Gabdolla Akishev, *"On exact estimates of the order of approximation of
-functions of several variables in the anisotropic Lorentz-Zygmund space"*, `arXiv:2106.07188v1`,
+functions of several variables in the anisotropic Lorentz-Zygmund space"*, `arXiv:2106.07188v2`,
 under standard Lean axioms.
 
 ## Main declarations

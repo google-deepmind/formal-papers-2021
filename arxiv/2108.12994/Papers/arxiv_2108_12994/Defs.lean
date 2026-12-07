@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Saieed Akbari, Arash Beikmohammadi, Sandi
    Klavžar, Nazanin Movarraei, "On the chromatic vertex stability number of graphs",
-   arXiv:2108.12994 (arXiv:2108.12994v1), https://arxiv.org/abs/2108.12994, DOI:
+   arXiv:2108.12994 (arXiv:2108.12994v2), https://arxiv.org/abs/2108.12994, DOI:
    https://doi.org/10.1016/j.ejc.2021.103504. Original paper copyright (c) 2022 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,7 +23,7 @@ Foundational chromatic stability predicates and invariants, discrete intermediat
 attained-minimum characterizations, general inequalities, and baseline evaluations on complete
 graphs, odd cycles, and `3`-chromatic graphs from Section 1 of Saieed Akbari, Arash Beikmohammadi,
 Sandi Klavžar, and Nazanin Movarraei, *On the chromatic vertex stability number of graphs*
-(`arXiv:2108.12994v1`).
+(`arXiv:2108.12994v2`).
 
 ## Main declarations
 
@@ -58,7 +58,7 @@ Sandi Klavžar, and Nazanin Movarraei, *On the chromatic vertex stability number
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2108.12994v1`), Section 1
+Corresponds to `main.tex` (`arXiv:2108.12994v2`), Section 1
 (`main.tex` lines 95–102): definitions of $\mathrm{es}_\chi(G)$, $\mathrm{vs}_\chi(G)$, and
 $\mathrm{ivs}_\chi(G)$, basic inequalities and criticality evaluations on $K_n$ and odd cycles,
 and the $\chi(G) = 3$ bipartite vertex-deletion characterization. Under the standing convention

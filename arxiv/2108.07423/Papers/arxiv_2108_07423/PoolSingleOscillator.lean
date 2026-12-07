@@ -60,18 +60,19 @@ All declarations in this module—including the persistence theorems proved via
 `PaperLib.Dynamics.SingularPerturbation.Persistence`—depend only on standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
 
-## Source correspondence & errata
+## Source correspondence
 
 * Source: `pooloscill.tex` (`arXiv:2108.07423`, Section 4.2,
-  lines 631–715): `eq:pool_one_oscill1`–`eq:pool_one_oscill4`, Theorem 2, Sections 4.2.1–4.2.4.
-* Errata: lines 665–666 repeat the unshifted integration constant $\Omega(t) = k\pi + \Omega(0)
-  e^{-\lambda t} + O(\epsilon)$ and $\omega(t) = -\Omega(0) e^{-\lambda t} + O(\epsilon)$ (false
-  at $t = 0$ when $k \ne 0$); `poolSingle_pi_slowFlow_tracking` proves the repaired shifted
-  formula. Line 682 writes $-n 2\pi$ where line 679 writes $+n 2\pi$; `poolSingle_F_reduced_flow`
-  follows the $+2n\pi$ convention of line 679 consistently.
+  lines 631–715): Eqs. (48)–(51), Theorem 2, Sections 4.2.1–4.2.4.
+* Formalization notes: lines 665–666 repeat the unshifted integration constant
+  $\Omega(t) = k\pi + \Omega(0) e^{-\lambda t} + O(\epsilon)$ and
+  $\omega(t) = -\Omega(0) e^{-\lambda t} + O(\epsilon)$ (false at $t = 0$ when $k \ne 0$);
+  `poolSingle_pi_slowFlow_tracking` proves the repaired shifted formula. Line 682 writes
+  $-n 2\pi$ where line 679 writes $+n 2\pi$; `poolSingle_F_reduced_flow` follows the $+2n\pi$
+  convention of line 679 consistently.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2108_07423
 
@@ -126,7 +127,7 @@ private lemma contDiff_shiftOmega (c : ℝ) : ContDiff ℝ ⊤ (shiftOmega c) :=
 section Definitions
 
 /-- Feedback error signal $F(t) = I(t) - \alpha \cos\phi$ for a single oscillator with feedback. -/
-noncomputable def poolSingleError (I : ℝ → ℝ) (φ α t : ℝ) : ℝ := I t - α * Real.cos φ
+@[expose] noncomputable def poolSingleError (I : ℝ → ℝ) (φ α t : ℝ) : ℝ := I t - α * Real.cos φ
 
 lemma poolSingleError_def (I : ℝ → ℝ) (φ α t : ℝ) :
     poolSingleError I φ α t = I t - α * Real.cos φ := rfl
@@ -137,7 +138,7 @@ lemma poolSingleError_apply (I : ℝ → ℝ) (φ α t : ℝ) :
 
 /-- Phase-space vector field on $(\phi, \omega, \alpha) \in \mathbb{R}^3$ for a single adaptive
 frequency oscillator with negative feedback and amplitude adaptation. -/
-noncomputable def poolSinglePhaseField (I : ℝ → ℝ) (lam K eta t : ℝ)
+@[expose] noncomputable def poolSinglePhaseField (I : ℝ → ℝ) (lam K eta t : ℝ)
     (s : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=
   (lam * s.2.1 - K * poolSingleError I s.1 s.2.2 t * Real.sin s.1,
     -K * poolSingleError I s.1 s.2.2 t * Real.sin s.1,
@@ -158,7 +159,7 @@ lemma poolSinglePhaseField_apply (I : ℝ → ℝ) (lam K eta t φ ω α : ℝ) 
 
 /-- Fast vector field $f(\omega, (\Omega, \alpha, \theta), \epsilon) =
 -\sin(\Omega + \omega)(I(\theta) - \alpha \cos(\Omega + \omega))$. -/
-noncomputable def poolSingleFast (I : ℝ → ℝ) : ℝ → (ℝ × ℝ × ℝ) → ℝ → ℝ :=
+@[expose] noncomputable def poolSingleFast (I : ℝ → ℝ) : ℝ → (ℝ × ℝ × ℝ) → ℝ → ℝ :=
   fun ω y _ ↦ -Real.sin (y.1 + ω) * (I y.2.2 - y.2.1 * Real.cos (y.1 + ω))
 
 lemma poolSingleFast_def (I : ℝ → ℝ) :
@@ -171,7 +172,7 @@ lemma poolSingleFast_apply (I : ℝ → ℝ) (ω Ω α θ ε : ℝ) :
 
 /-- Slow vector field $g(\omega, (\Omega, \alpha, \theta), \epsilon) =
 (\lambda \omega,\, \eta \cos(\Omega + \omega)(I(\theta) - \alpha \cos(\Omega + \omega)),\, 1)$. -/
-noncomputable def poolSingleSlow (I : ℝ → ℝ) (lam eta : ℝ) :
+@[expose] noncomputable def poolSingleSlow (I : ℝ → ℝ) (lam eta : ℝ) :
     ℝ → (ℝ × ℝ × ℝ) → ℝ → (ℝ × ℝ × ℝ) :=
   fun ω y _ ↦ (lam * ω, eta * Real.cos (y.1 + ω) * (I y.2.2 - y.2.1 * Real.cos (y.1 + ω)), 1)
 
@@ -187,7 +188,7 @@ lemma poolSingleSlow_apply (I : ℝ → ℝ) (lam eta ω Ω α θ ε : ℝ) :
 
 /-- Critical manifold graph $h_{\pi,k}(\Omega, \alpha, \theta) = k\pi - \Omega$ on
 $M_{\pi,0}^\pm$. -/
-noncomputable def poolSinglePiGraph (k : ℤ) (y : ℝ × ℝ × ℝ) : ℝ := k * Real.pi - y.1
+@[expose] noncomputable def poolSinglePiGraph (k : ℤ) (y : ℝ × ℝ × ℝ) : ℝ := k * Real.pi - y.1
 
 lemma poolSinglePiGraph_def (k : ℤ) :
     poolSinglePiGraph k = fun y : ℝ × ℝ × ℝ ↦ k * Real.pi - y.1 := rfl
@@ -198,7 +199,8 @@ lemma poolSinglePiGraph_apply (k : ℤ) (Ω α θ : ℝ) :
 
 /-- First-order $O(\epsilon)$ graph term
 $h_{1,k}(\Omega, \alpha, \theta) = (k\pi - \Omega) \frac{\lambda}{(-1)^k I(\theta) - \alpha}$. -/
-noncomputable def poolSinglePiFirstOrder (I : ℝ → ℝ) (lam : ℝ) (k : ℤ) (y : ℝ × ℝ × ℝ) : ℝ :=
+@[expose] noncomputable def poolSinglePiFirstOrder (I : ℝ → ℝ) (lam : ℝ) (k : ℤ)
+    (y : ℝ × ℝ × ℝ) : ℝ :=
   (k * Real.pi - y.1) * (lam / ((-1 : ℝ) ^ k * I y.2.2 - y.2.1))
 
 lemma poolSinglePiFirstOrder_def (I : ℝ → ℝ) (lam : ℝ) (k : ℤ) :
@@ -213,7 +215,8 @@ lemma poolSinglePiFirstOrder_apply (I : ℝ → ℝ) (lam : ℝ) (k : ℤ) (Ω �
 /-- Critical manifold graph
 $h_{F,\pm,n}(\Omega, \alpha, \theta) = \pm \arccos(I(\theta)/\alpha) - \Omega + 2 n \pi$
 for the feedback-induced critical manifold branches $M_{F,0}$. -/
-noncomputable def poolSingleFGraph (I : ℝ → ℝ) (sgn : Bool) (n : ℤ) (y : ℝ × ℝ × ℝ) : ℝ :=
+@[expose] noncomputable def poolSingleFGraph (I : ℝ → ℝ) (sgn : Bool) (n : ℤ)
+    (y : ℝ × ℝ × ℝ) : ℝ :=
   (if sgn then Real.arccos (I y.2.2 / y.2.1) else -Real.arccos (I y.2.2 / y.2.1)) -
     y.1 + 2 * n * Real.pi
 
@@ -1041,16 +1044,22 @@ private lemma poolSingle_shift_rescaled_traj {I : ℝ → ℝ} {lam eta ε δ : 
 
 private lemma poolSingle_shift_family_core {I : ℝ → ℝ} {lam eta ε₁ C₀ μ Cattr δ : ℝ} {r : ℕ}
     {Us Ks Vs : Set (ℝ × ℝ × ℝ)} {h0 : (ℝ × ℝ × ℝ) → ℝ} {h : (ℝ × ℝ × ℝ) → ℝ → ℝ}
-    (hKs_comp : IsCompact Ks)
+    (hUs : IsOpen Us) (hKs_comp : IsCompact Ks)
     (hpers : IsPersistingSlowManifold (poolSingleFast I) (poolSingleSlow I lam eta)
-      Set.univ Us Ks Set.univ h0 r Vs ε₁ C₀ h) :
+      Set.univ Us Ks Set.univ h0 r Vs ε₁ C₀ h)
+    (hh0_cont : ContinuousOn h0 Ks) :
     ∃ (S : ℕ), 0 < S ∧
+      let U (m : ℤ) := shiftOmega (2 * ((S * m : ℤ) : ℝ) * Real.pi) '' Us
       let V (m : ℤ) := shiftOmega (2 * ((S * m : ℤ) : ℝ) * Real.pi) '' Vs
       let K (m : ℤ) := shiftOmega (2 * ((S * m : ℤ) : ℝ) * Real.pi) '' Ks
+      let h0m (m : ℤ) (y : ℝ × ℝ × ℝ) := h0 (shiftOmega (-(2 * ((S * m : ℤ) : ℝ) * Real.pi)) y)
       let hm (m : ℤ) (y : ℝ × ℝ × ℝ) (ε : ℝ) :=
         h (shiftOmega (-(2 * ((S * m : ℤ) : ℝ) * Real.pi)) y) ε
-      (∀ m : ℤ, IsOpen (V m) ∧ K m ⊆ V m ∧ IsCompact (K m) ∧
+      (∀ m : ℤ, IsOpen (U m) ∧ IsOpen (V m) ∧ K m ⊆ V m ∧ V m ⊆ U m ∧ IsCompact (K m) ∧
+        Nonempty (K m ≃ₜ Ks) ∧ ((K m).Nonempty ↔ Ks.Nonempty) ∧
         (IsSimplyConnected (K m) ↔ IsSimplyConnected Ks)) ∧
+      (∀ m : ℤ, IsPersistingSlowManifold (poolSingleFast I) (poolSingleSlow I lam eta)
+        Set.univ (U m) (K m) Set.univ (h0m m) r (V m) ε₁ C₀ (hm m)) ∧
       (∀ m : ℤ, ∀ ε ∈ Metric.ball (0 : ℝ) ε₁,
         IsCkInvariantSubmanifold (r + 1 : ℕ∞) (Set.univ ×ˢ V m)
           (partialGraphSet (V m) (fun y ↦ hm m y ε)) 3
@@ -1059,6 +1068,8 @@ private lemma poolSingle_shift_family_core {I : ℝ → ℝ} {lam eta ε₁ C₀
           (partialGraphSet (V m) (fun y ↦ hm m y ε)) 3
           (slowFastField (poolSingleFast I) (poolSingleSlow I lam eta) ε)) ∧
         IsCompact (partialGraphSet (K m) (fun y ↦ hm m y ε)) ∧
+        Nonempty (partialGraphSet (K m) (h0m m) ≃ₜ
+          partialGraphSet (K m) (fun y ↦ hm m y ε)) ∧
         (IsSimplyConnected (partialGraphSet (K m) (fun y ↦ hm m y ε)) ↔
           IsSimplyConnected Ks)) ∧
       (∀ ε ∈ Metric.ball (0 : ℝ) ε₁, Pairwise fun m₁ m₂ : ℤ ↦
@@ -1072,7 +1083,8 @@ private lemma poolSingle_shift_family_core {I : ℝ → ℝ} {lam eta ε₁ C₀
           Set.univ Vs h ε₁ μ Cattr δ →
         ∀ m : ℤ, HasFastRepellingDecay (poolSingleFast I) (poolSingleSlow I lam eta)
           Set.univ (V m) (hm m) ε₁ μ Cattr δ) := by
-  rcases hpers with ⟨hVs_open, hKs_subV, _, _, _, _, hh_cd, _, _, hh_pde, _⟩
+  rcases hpers with ⟨hVs_open, hKs_subV, hVs_subU, hε₁_pos, hε₁_subI, hC₀_nn,
+    hh_cd, hh_zero, hh_mem, hh_pde, hh_dist⟩
   obtain ⟨R₀, hR₀⟩ := hKs_comp.exists_bound_of_continuousOn continuous_fst.continuousOn
   let R : ℝ := max R₀ 0 + 1
   have hR_lt : ∀ y ∈ Ks, |y.1| < R := fun y hy ↦ by
@@ -1086,26 +1098,27 @@ private lemma poolSingle_shift_family_core {I : ℝ → ℝ} {lam eta ε₁ C₀
     exact (div_lt_iff₀ Real.pi_pos).mp (by linarith)
   have hfin : Module.finrank ℝ (ℝ × ℝ × ℝ) = 3 := by simp [Module.finrank_prod]
   have hk1 : (1 : ℕ∞) ≤ (r + 1 : ℕ∞) := by simp
-  refine ⟨S, hS_pos, fun m ↦ ?_, fun m ε hε ↦ ?_, fun ε _ m₁ m₂ hne ↦ ?_,
-    fun ⟨hμ, hCa, hδ, hdec⟩ m ↦ ⟨hμ, hCa, hδ, fun ε hε _ _ _ hsol τ hτ ↦
-      hdec ε hε (poolSingle_shift_rescaled_traj hsol) τ hτ⟩,
-    fun ⟨hμ, hCa, hδ, hdec⟩ m ↦ ⟨hμ, hCa, hδ, fun ε hε _ _ _ hsol τ hτ ↦
-      hdec ε hε (poolSingle_shift_rescaled_traj hsol) τ hτ⟩⟩
-  · let c : ℝ := 2 * ((S * m : ℤ) : ℝ) * Real.pi
-    exact ⟨(shiftOmegaHomeomorph c).isOpenMap _ hVs_open, Set.image_mono hKs_subV,
-      hKs_comp.image (shiftOmegaHomeomorph c).continuous,
-      (shiftOmegaHomeomorph c).isSimplyConnected_image⟩
-  · let kshift : ℤ := S * m; let c : ℝ := 2 * (kshift : ℝ) * Real.pi
+  have hpers_shift : ∀ m : ℤ,
+      let c : ℝ := 2 * ((S * m : ℤ) : ℝ) * Real.pi
+      IsPersistingSlowManifold (poolSingleFast I) (poolSingleSlow I lam eta)
+        Set.univ (shiftOmega c '' Us) (shiftOmega c '' Ks) Set.univ
+        (fun y ↦ h0 (shiftOmega (-c) y)) r (shiftOmega c '' Vs) ε₁ C₀
+        (fun y ε ↦ h (shiftOmega (-c) y) ε) := fun m ↦ by
+    let kshift : ℤ := S * m; let c : ℝ := 2 * (kshift : ℝ) * Real.pi
     have hVm_open : IsOpen (shiftOmega c '' Vs) := (shiftOmegaHomeomorph c).isOpenMap _ hVs_open
-    have hhm_cd : ContDiffOn ℝ (r + 1 : ℕ∞) (fun y ↦ h (shiftOmega (-c) y) ε)
-        (shiftOmega c '' Vs) :=
-      (hh_cd.comp (((contDiff_shiftOmega (-c)).prodMk contDiff_const).of_le le_top).contDiffOn
-        (by rintro _ ⟨y, hy, rfl⟩; exact ⟨by simpa [shiftOmega] using hy, hε⟩)).of_le
-        (le_of_eq (by push_cast; rfl))
-    have hpde_m : ∀ y ∈ shiftOmega c '' Vs,
-        invarianceResidualPDE (poolSingleFast I) (poolSingleSlow I lam eta)
-          (fun y' ε' ↦ h (shiftOmega (-c) y') ε') y ε = 0 := by
-      rintro _ ⟨y, hy, rfl⟩
+    have hhm_cd : ContDiffOn ℝ ((r + 1 : ℕ) : WithTop ℕ∞)
+        (fun p : (ℝ × ℝ × ℝ) × ℝ ↦ h (shiftOmega (-c) p.1) p.2)
+        ((shiftOmega c '' Vs) ×ˢ Metric.ball 0 ε₁) :=
+      hh_cd.comp ((((contDiff_shiftOmega (-c)).comp contDiff_fst).prodMk
+        contDiff_snd).of_le le_top).contDiffOn
+        (by rintro ⟨_, ε⟩ ⟨⟨y, hy, rfl⟩, hε⟩
+            exact ⟨by simpa [shiftOmega] using hy, hε⟩)
+    refine ⟨hVm_open, Set.image_mono hKs_subV, Set.image_mono hVs_subU, hε₁_pos, hε₁_subI,
+      hC₀_nn, hhm_cd, ?_, fun _ _ _ _ ↦ trivial, ?_, ?_⟩
+    · rintro _ ⟨y, hy, rfl⟩
+      have hinv : shiftOmega (-c) (shiftOmega c y) = y := by ext <;> simp [shiftOmega]
+      dsimp only; rw [hinv]; exact hh_zero y hy
+    · rintro _ ⟨y, hy, rfl⟩ ε hε
       have hinv : shiftOmega (-c) (shiftOmega c y) = y := by ext <;> simp [shiftOmega]
       have hdiff_h : DifferentiableAt ℝ (fun y' ↦ h y' ε) (shiftOmega (-c) (shiftOmega c y)) := by
         rw [hinv]
@@ -1115,7 +1128,8 @@ private lemma poolSingle_shift_family_core {I : ℝ → ℝ} {lam eta ε₁ C₀
           fderiv ℝ (fun y' ↦ h y' ε) y := by
         have hcomp := (hdiff_h.hasFDerivAt.comp (shiftOmega c y)
           (hasFDerivAt_shiftOmega (-c) (shiftOmega c y))).fderiv
-        have hfun : (fun y' ↦ h (shiftOmega (-c) y') ε) = (fun y' ↦ h y' ε) ∘ shiftOmega (-c) := rfl
+        have hfun : (fun y' ↦ h (shiftOmega (-c) y') ε) = (fun y' ↦ h y' ε) ∘ shiftOmega (-c) :=
+          rfl
         rw [hfun]; simpa only [hinv, ContinuousLinearMap.comp_id] using hcomp
       have hsin : Real.sin (y.1 + c + h y ε) = Real.sin (y.1 + h y ε) := by
         rw [show y.1 + c + h y ε = (y.1 + h y ε) + (kshift : ℝ) * (2 * Real.pi) by simp [c]; ring]
@@ -1123,19 +1137,50 @@ private lemma poolSingle_shift_family_core {I : ℝ → ℝ} {lam eta ε₁ C₀
       have hcos : Real.cos (y.1 + c + h y ε) = Real.cos (y.1 + h y ε) := by
         rw [show y.1 + c + h y ε = (y.1 + h y ε) + (kshift : ℝ) * (2 * Real.pi) by simp [c]; ring]
         exact Real.cos_add_int_mul_two_pi _ kshift
-      have hf_eq : poolSingleFast I (h y ε) (shiftOmega c y) ε = poolSingleFast I (h y ε) y ε := by
+      have hf_eq : poolSingleFast I (h y ε) (shiftOmega c y) ε =
+          poolSingleFast I (h y ε) y ε := by
         simp only [poolSingleFast_def, shiftOmega, hsin, hcos]
       have hg_eq : poolSingleSlow I lam eta (h y ε) (shiftOmega c y) ε =
           poolSingleSlow I lam eta (h y ε) y ε := by
         simp only [poolSingleSlow_def, shiftOmega, hcos]
       rw [invarianceResidualPDE_apply, hfd_comp, hinv, hf_eq, hg_eq]
       exact hh_pde y hy ε hε
+    · rintro _ ⟨y, hy, rfl⟩ ε hε
+      have hinv : shiftOmega (-c) (shiftOmega c y) = y := by ext <;> simp [shiftOmega]
+      dsimp only; rw [hinv]; exact hh_dist y hy ε hε
+  refine ⟨S, hS_pos, fun m ↦ ?_, hpers_shift, fun m ε hε ↦ ?_, fun ε _ m₁ m₂ hne ↦ ?_,
+    fun ⟨hμ, hCa, hδ, hdec⟩ m ↦ ⟨hμ, hCa, hδ, fun ε hε _ _ _ hsol τ hτ ↦
+      hdec ε hε (poolSingle_shift_rescaled_traj hsol) τ hτ⟩,
+    fun ⟨hμ, hCa, hδ, hdec⟩ m ↦ ⟨hμ, hCa, hδ, fun ε hε _ _ _ hsol τ hτ ↦
+      hdec ε hε (poolSingle_shift_rescaled_traj hsol) τ hτ⟩⟩
+  · let c : ℝ := 2 * ((S * m : ℤ) : ℝ) * Real.pi
+    exact ⟨(shiftOmegaHomeomorph c).isOpenMap _ hUs,
+      (shiftOmegaHomeomorph c).isOpenMap _ hVs_open,
+      Set.image_mono hKs_subV, Set.image_mono hVs_subU,
+      hKs_comp.image (shiftOmegaHomeomorph c).continuous,
+      ⟨((shiftOmegaHomeomorph c).image Ks).symm⟩, Set.image_nonempty,
+      (shiftOmegaHomeomorph c).isSimplyConnected_image⟩
+  · let c : ℝ := 2 * ((S * m : ℤ) : ℝ) * Real.pi
+    have hVm_open : IsOpen (shiftOmega c '' Vs) := (shiftOmegaHomeomorph c).isOpenMap _ hVs_open
+    have hhm_cd : ContDiffOn ℝ (r + 1 : ℕ∞) (fun y ↦ h (shiftOmega (-c) y) ε)
+        (shiftOmega c '' Vs) :=
+      (hh_cd.comp (((contDiff_shiftOmega (-c)).prodMk contDiff_const).of_le le_top).contDiffOn
+        (by rintro _ ⟨y, hy, rfl⟩; exact ⟨by simpa [shiftOmega] using hy, hε⟩)).of_le
+        (le_of_eq (by push_cast; rfl))
+    have hh0_contK : ContinuousOn (fun y ↦ h0 (shiftOmega (-c) y)) (shiftOmega c '' Ks) := by
+      refine hh0_cont.comp ((shiftOmegaHomeomorph (-c)).continuous.continuousOn) ?_
+      rintro _ ⟨y, hy, rfl⟩; simpa [shiftOmega] using hy
     have hhm_contK := hhm_cd.continuousOn.mono (Set.image_mono hKs_subV)
+    obtain ⟨_, _, _, _, _, _, _, _, _, hpde_all, _⟩ := hpers_shift m
+    have hpde_m : ∀ y ∈ shiftOmega c '' Vs,
+        invarianceResidualPDE (poolSingleFast I) (poolSingleSlow I lam eta)
+          (fun y' ε' ↦ h (shiftOmega (-c) y') ε') y ε = 0 := fun y hy ↦ hpde_all y hy ε hε
     exact ⟨by rw [← hfin]; exact (isCkInvariantSubmanifold_slowFastRescale_iff hk1 isOpen_univ
         hVm_open ε hhm_cd (fun _ _ ↦ trivial)).mpr hpde_m,
       fun hε_ne ↦ by rw [← hfin]; exact (isCkInvariantSubmanifold_slowFastField_iff hk1 isOpen_univ
         hVm_open hε_ne hhm_cd (fun _ _ ↦ trivial)).mpr hpde_m,
       isCompact_partialGraphSet (hKs_comp.image (shiftOmegaHomeomorph c).continuous) hhm_contK,
+      ⟨partialGraphHomeomorphBetween hh0_contK hhm_contK⟩,
       by rw [isSimplyConnected_partialGraphSet_iff hhm_contK]
          exact (shiftOmegaHomeomorph c).isSimplyConnected_image⟩
   · dsimp only
@@ -1164,11 +1209,20 @@ theorem poolSingle_exists_infinitely_many_pi {I : ℝ → ℝ} {lam eta : ℝ} {
     {Us Ks : Set (ℝ × ℝ × ℝ)} (hI : ContDiff ℝ ((r + 2 : ℕ) : WithTop ℕ∞) I) (hr : 1 ≤ r)
     (hUs : IsOpen Us) (hKs_comp : IsCompact Ks) (hKs_sub : Ks ⊆ Us)
     (hne : ∀ y ∈ Us, y.2.1 ≠ (-1 : ℝ) ^ k * I y.2.2) :
-    ∃ (S : ℕ) (ε₁ C₁ μ Cattr δ : ℝ) (V K : ℤ → Set (ℝ × ℝ × ℝ))
+    ∃ (S : ℕ) (ε₁ C₀ C₁ μ Cattr δ : ℝ) (V K : ℤ → Set (ℝ × ℝ × ℝ))
       (h : ℤ → (ℝ × ℝ × ℝ) → ℝ → ℝ),
-      0 < S ∧ 0 < ε₁ ∧ 0 ≤ C₁ ∧
-      (∀ m : ℤ, IsOpen (V m) ∧ K m ⊆ V m ∧ IsCompact (K m) ∧
-        (IsSimplyConnected (K m) ↔ IsSimplyConnected Ks)) ∧
+      0 < S ∧ 0 < ε₁ ∧ 0 ≤ C₀ ∧ 0 ≤ C₁ ∧
+      (∀ m : ℤ,
+        let km : ℤ := k + 2 * (S * m : ℤ)
+        let Um : Set (ℝ × ℝ × ℝ) :=
+          (fun y : ℝ × ℝ × ℝ ↦ (y.1 + 2 * ((S * m : ℤ) : ℝ) * Real.pi, y.2)) '' Us
+        K m = (fun y : ℝ × ℝ × ℝ ↦ (y.1 + 2 * ((S * m : ℤ) : ℝ) * Real.pi, y.2)) '' Ks ∧
+        IsOpen (V m) ∧ K m ⊆ V m ∧ V m ⊆ Um ∧ IsCompact (K m) ∧
+        Nonempty (K m ≃ₜ Ks) ∧ ((K m).Nonempty ↔ Ks.Nonempty) ∧
+        (IsSimplyConnected (K m) ↔ IsSimplyConnected Ks) ∧
+        (∀ y ∈ V m, (-1 : ℝ) ^ km * I y.2.2 - y.2.1 ≠ 0) ∧
+        IsPersistingSlowManifold (poolSingleFast I) (poolSingleSlow I lam eta)
+          Set.univ Um (K m) Set.univ (poolSinglePiGraph km) r (V m) ε₁ C₀ (h m)) ∧
       (∀ m : ℤ, ∀ ε ∈ Metric.ball (0 : ℝ) ε₁,
         IsCkInvariantSubmanifold (r + 1 : ℕ∞) (Set.univ ×ˢ V m)
           (partialGraphSet (V m) (fun y ↦ h m y ε)) 3
@@ -1177,6 +1231,8 @@ theorem poolSingle_exists_infinitely_many_pi {I : ℝ → ℝ} {lam eta : ℝ} {
           (partialGraphSet (V m) (fun y ↦ h m y ε)) 3
           (slowFastField (poolSingleFast I) (poolSingleSlow I lam eta) ε)) ∧
         IsCompact (partialGraphSet (K m) (fun y ↦ h m y ε)) ∧
+        Nonempty (partialGraphSet (K m) (poolSinglePiGraph (k + 2 * (S * m : ℤ))) ≃ₜ
+          partialGraphSet (K m) (fun y ↦ h m y ε)) ∧
         (IsSimplyConnected (partialGraphSet (K m) (fun y ↦ h m y ε)) ↔
           IsSimplyConnected Ks)) ∧
       (∀ m : ℤ, ∀ y ∈ K m, ∀ ε ∈ Metric.ball (0 : ℝ) ε₁,
@@ -1200,21 +1256,42 @@ theorem poolSingle_exists_infinitely_many_pi {I : ℝ → ℝ} {lam eta : ℝ} {
       refine ⟨hdiff, fun z hz ↦ ?_⟩
       rw [hfd] at hz; rw [eq_coe_of_mem_complexifiedSpectrum_smul_id hz, Complex.ofReal_re]
       exact sub_ne_zero.mpr (hne y hy)
-  obtain ⟨Vs, ε₁, _, C₁, μ, Cattr, δ, h, hpers, hC₁, _, _, _, hsq, _, hattr_dec, hrep_dec⟩ :=
+  obtain ⟨Vs, ε₁, C₀, C₁, μ, Cattr, δ, h, hpers, hC₁, _, _, _, hsq, _, hattr_dec, hrep_dec⟩ :=
     poolSinglePi_persisting_core (lam := lam) (eta := eta) hI hr hUs hKs_comp hKs_sub hne hnh
-  obtain ⟨S, hS_pos, hdoms, hinv, hdisj, hdec_a, hdec_r⟩ :=
-    poolSingle_shift_family_core hKs_comp hpers
-  refine ⟨S, ε₁, C₁, μ, Cattr, δ, _, _, _, hS_pos, hpers.2.2.2.1, hC₁, hdoms, hinv, ?_, hdisj,
+  have hh0_cont : ContinuousOn (poolSinglePiGraph k) Ks :=
+    (continuous_const.sub continuous_fst).continuousOn
+  obtain ⟨S, hS_pos, hdoms, hpers_m, hinv, hdisj, hdec_a, hdec_r⟩ :=
+    poolSingle_shift_family_core hUs hKs_comp hpers hh0_cont
+  have hgraph_eq : ∀ m : ℤ,
+      (fun y : ℝ × ℝ × ℝ ↦
+        poolSinglePiGraph k (shiftOmega (-(2 * ((S * m : ℤ) : ℝ) * Real.pi)) y)) =
+        poolSinglePiGraph (k + 2 * (S * m : ℤ)) := fun m ↦ by
+    ext y; simp only [poolSinglePiGraph, shiftOmega]; push_cast; ring
+  refine ⟨S, ε₁, C₀, C₁, μ, Cattr, δ, _, _, _, hS_pos, hpers.2.2.2.1, hpers.2.2.2.2.2.1, hC₁,
+    fun m ↦ ?_, fun m ε hε ↦ ?_, ?_, hdisj,
     fun ha ↦ hdec_a (hattr_dec (poolSingle_pi_isAttractingSlowFastCritical hUs ha)),
     fun hrp ↦ hdec_r (hrep_dec (poolSingle_pi_isRepellingSlowFastCritical hUs hrp))⟩
-  intro m y hy ε hε; rcases hy with ⟨y₀, hy₀, rfl⟩
-  have hinv_pt : shiftOmega (-(2 * ((S * m : ℤ) : ℝ) * Real.pi))
-      (shiftOmega (2 * ((S * m : ℤ) : ℝ) * Real.pi) y₀) = y₀ := by ext <;> simp [shiftOmega]
-  have hang : ((k : ℝ) + 2 * ((S * m : ℤ) : ℝ)) * Real.pi -
-      (shiftOmega (2 * ((S * m : ℤ) : ℝ) * Real.pi) y₀).1 = (k : ℝ) * Real.pi - y₀.1 := by
-    simp only [shiftOmega]; ring
-  rw [hinv_pt, neg_one_zpow_add_two_mul k (S * m), hang]
-  exact hsq y₀ hy₀ ε hε
+  · obtain ⟨_, hVm_open, hKm_sub, hVm_sub, hKm_comp, hKm_homeo, hKm_ne, hKm_sc⟩ := hdoms m
+    obtain ⟨a, b, c, d, e, f, g, hz, hmem, hpde, hdist⟩ := hpers_m m
+    refine ⟨rfl, hVm_open, hKm_sub, hVm_sub, hKm_comp, hKm_homeo, hKm_ne, hKm_sc, ?_,
+      ⟨a, b, c, d, e, f, g, fun y hy ↦ (hz y hy).trans (congrFun (hgraph_eq m) y),
+        hmem, hpde, fun y hy ε hε ↦ by
+          simpa only [← congrFun (hgraph_eq m) y] using hdist y hy ε hε⟩⟩
+    rintro _ ⟨y₀, hy₀, rfl⟩
+    have hy₀_mem : y₀ ∈ Us := hpers.2.2.1 hy₀
+    rw [neg_one_zpow_add_two_mul k (S * m)]
+    exact sub_ne_zero.mpr (hne y₀ hy₀_mem).symm
+  · obtain ⟨h1, h2, h3, ⟨eh⟩, h4⟩ := hinv m ε hε
+    exact ⟨h1, h2, h3,
+      ⟨(Homeomorph.setCongr (congrArg (partialGraphSet _) (hgraph_eq m).symm)).trans eh⟩, h4⟩
+  · intro m y hy ε hε; rcases hy with ⟨y₀, hy₀, rfl⟩
+    have hinv_pt : shiftOmega (-(2 * ((S * m : ℤ) : ℝ) * Real.pi))
+        (shiftOmega (2 * ((S * m : ℤ) : ℝ) * Real.pi) y₀) = y₀ := by ext <;> simp [shiftOmega]
+    have hang : ((k : ℝ) + 2 * ((S * m : ℤ) : ℝ)) * Real.pi -
+        (shiftOmega (2 * ((S * m : ℤ) : ℝ) * Real.pi) y₀).1 = (k : ℝ) * Real.pi - y₀.1 := by
+      simp only [shiftOmega]; ring
+    rw [hinv_pt, neg_one_zpow_add_two_mul k (S * m), hang]
+    exact hsq y₀ hy₀ ε hε
 
 /-- Uniform-$\epsilon_1$ infinite pairwise-disjoint family of feedback-induced slow invariant
 manifolds of type $M_{F,\epsilon}$ (attracting when $\alpha > 0$, repelling when $\alpha < 0$)
@@ -1223,11 +1300,20 @@ theorem poolSingle_exists_infinitely_many_F {I : ℝ → ℝ} {lam eta : ℝ} {s
     {r : ℕ} {Us Ks : Set (ℝ × ℝ × ℝ)} (hI : ContDiff ℝ ((r + 2 : ℕ) : WithTop ℕ∞) I) (hr : 1 ≤ r)
     (hUs : IsOpen Us) (hKs_comp : IsCompact Ks) (hKs_sub : Ks ⊆ Us)
     (hdom : ∀ y ∈ Us, |I y.2.2| < |y.2.1|) :
-    ∃ (S : ℕ) (ε₁ CF μ Cattr δ : ℝ) (V K : ℤ → Set (ℝ × ℝ × ℝ))
+    ∃ (S : ℕ) (ε₁ C₀ CF μ Cattr δ : ℝ) (V K : ℤ → Set (ℝ × ℝ × ℝ))
       (h : ℤ → (ℝ × ℝ × ℝ) → ℝ → ℝ),
-      0 < S ∧ 0 < ε₁ ∧ 0 ≤ CF ∧
-      (∀ m : ℤ, IsOpen (V m) ∧ K m ⊆ V m ∧ IsCompact (K m) ∧
-        (IsSimplyConnected (K m) ↔ IsSimplyConnected Ks)) ∧
+      0 < S ∧ 0 < ε₁ ∧ 0 ≤ C₀ ∧ 0 ≤ CF ∧
+      (∀ m : ℤ,
+        let nm : ℤ := n + S * m
+        let Um : Set (ℝ × ℝ × ℝ) :=
+          (fun y : ℝ × ℝ × ℝ ↦ (y.1 + 2 * ((S * m : ℤ) : ℝ) * Real.pi, y.2)) '' Us
+        K m = (fun y : ℝ × ℝ × ℝ ↦ (y.1 + 2 * ((S * m : ℤ) : ℝ) * Real.pi, y.2)) '' Ks ∧
+        IsOpen (V m) ∧ K m ⊆ V m ∧ V m ⊆ Um ∧ IsCompact (K m) ∧
+        Nonempty (K m ≃ₜ Ks) ∧ ((K m).Nonempty ↔ Ks.Nonempty) ∧
+        (IsSimplyConnected (K m) ↔ IsSimplyConnected Ks) ∧
+        (∀ y ∈ V m, |I y.2.2| < |y.2.1|) ∧
+        IsPersistingSlowManifold (poolSingleFast I) (poolSingleSlow I lam eta)
+          Set.univ Um (K m) Set.univ (poolSingleFGraph I sgn nm) r (V m) ε₁ C₀ (h m)) ∧
       (∀ m : ℤ, ∀ ε ∈ Metric.ball (0 : ℝ) ε₁,
         IsCkInvariantSubmanifold (r + 1 : ℕ∞) (Set.univ ×ˢ V m)
           (partialGraphSet (V m) (fun y ↦ h m y ε)) 3
@@ -1236,6 +1322,8 @@ theorem poolSingle_exists_infinitely_many_F {I : ℝ → ℝ} {lam eta : ℝ} {s
           (partialGraphSet (V m) (fun y ↦ h m y ε)) 3
           (slowFastField (poolSingleFast I) (poolSingleSlow I lam eta) ε)) ∧
         IsCompact (partialGraphSet (K m) (fun y ↦ h m y ε)) ∧
+        Nonempty (partialGraphSet (K m) (poolSingleFGraph I sgn (n + S * m)) ≃ₜ
+          partialGraphSet (K m) (fun y ↦ h m y ε)) ∧
         (IsSimplyConnected (partialGraphSet (K m) (fun y ↦ h m y ε)) ↔
           IsSimplyConnected Ks)) ∧
       (∀ m : ℤ, ∀ y ∈ K m, h m y 0 = poolSingleFGraph I sgn (n + S * m) y) ∧
@@ -1262,16 +1350,34 @@ theorem poolSingle_exists_infinitely_many_F {I : ℝ → ℝ} {lam eta : ℝ} {s
       refine ⟨hdiff, fun z hz ↦ ?_⟩
       rw [hfd] at hz; rw [eq_coe_of_mem_complexifiedSpectrum_smul_id hz, Complex.ofReal_re]
       exact mul_ne_zero (neg_ne_zero.mpr hα_ne) hsin_pos.ne'
-  obtain ⟨Vs, ε₁, _, CF, μ, Cattr, δ, h, hpers, hCF, _, hbd, _, hattr_dec, hrep_dec⟩ :=
+  obtain ⟨Vs, ε₁, C₀, CF, μ, Cattr, δ, h, hpers, hCF, _, hbd, _, hattr_dec, hrep_dec⟩ :=
     poolSingleF_persisting_core (lam := lam) (eta := eta) hI hr hUs hKs_comp hKs_sub hdom hnh
-  obtain ⟨S, hS_pos, hdoms, hinv, hdisj, hdec_a, hdec_r⟩ :=
-    poolSingle_shift_family_core hKs_comp hpers
-  refine ⟨S, ε₁, CF, μ, Cattr, δ, _, _, _, hS_pos, hpers.2.2.2.1, hCF, hdoms, hinv, ?_, ?_,
-    hdisj,
+  have hh0_cont : ContinuousOn (poolSingleFGraph I sgn n) Ks :=
+    ((poolSingleFGraph_contDiffOn hI sgn n hUs hdom).mono hKs_sub).continuousOn
+  obtain ⟨S, hS_pos, hdoms, hpers_m, hinv, hdisj, hdec_a, hdec_r⟩ :=
+    poolSingle_shift_family_core hUs hKs_comp hpers hh0_cont
+  have hgraph_eq : ∀ m : ℤ,
+      (fun y : ℝ × ℝ × ℝ ↦
+        poolSingleFGraph I sgn n (shiftOmega (-(2 * ((S * m : ℤ) : ℝ) * Real.pi)) y)) =
+        poolSingleFGraph I sgn (n + S * m) := fun m ↦ by
+    ext y; simp only [poolSingleFGraph, shiftOmega]; push_cast; ring
+  refine ⟨S, ε₁, C₀, CF, μ, Cattr, δ, _, _, _, hS_pos, hpers.2.2.2.1, hpers.2.2.2.2.2.1, hCF,
+    fun m ↦ ?_, fun m ε hε ↦ ?_, ?_, ?_, hdisj,
     fun ha ↦ hdec_a (hattr_dec (poolSingle_F_isAttractingSlowFastCritical (sgn := sgn) (n := n)
       hUs fun y hy ↦ ⟨ha y hy, by rw [← abs_of_pos (ha y hy)]; exact hdom y hy⟩)),
     fun hrp ↦ hdec_r (hrep_dec (poolSingle_F_isRepellingSlowFastCritical (sgn := sgn) (n := n)
       hUs fun y hy ↦ ⟨hrp y hy, by rw [← abs_of_neg (hrp y hy)]; exact hdom y hy⟩))⟩
+  · obtain ⟨_, hVm_open, hKm_sub, hVm_sub, hKm_comp, hKm_homeo, hKm_ne, hKm_sc⟩ := hdoms m
+    obtain ⟨a, b, c, d, e, f, g, hz, hmem, hpde, hdist⟩ := hpers_m m
+    refine ⟨rfl, hVm_open, hKm_sub, hVm_sub, hKm_comp, hKm_homeo, hKm_ne, hKm_sc, ?_,
+      ⟨a, b, c, d, e, f, g, fun y hy ↦ (hz y hy).trans (congrFun (hgraph_eq m) y),
+        hmem, hpde, fun y hy ε hε ↦ by
+          simpa only [← congrFun (hgraph_eq m) y] using hdist y hy ε hε⟩⟩
+    rintro _ ⟨y₀, hy₀, rfl⟩
+    exact hdom y₀ (hpers.2.2.1 hy₀)
+  · obtain ⟨h1, h2, h3, ⟨eh⟩, h4⟩ := hinv m ε hε
+    exact ⟨h1, h2, h3,
+      ⟨(Homeomorph.setCongr (congrArg (partialGraphSet _) (hgraph_eq m).symm)).trans eh⟩, h4⟩
   · intro m y hy; rcases hy with ⟨y₀, hy₀, rfl⟩
     have hinv_pt : shiftOmega (-(2 * ((S * m : ℤ) : ℝ) * Real.pi))
         (shiftOmega (2 * ((S * m : ℤ) : ℝ) * Real.pi) y₀) = y₀ := by ext <;> simp [shiftOmega]

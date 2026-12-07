@@ -3,7 +3,7 @@ module
 Adapted (AI-generated Lean 4 formalization) from:
 Isin M. Balci, Efstathios Bakolas, Bogdan Vlahov, and Evangelos A. Theodorou,
 "Constrained Covariance Steering Based Tube-MPPI",
-arXiv:2110.07744 (v1), https://arxiv.org/abs/2110.07744.
+arXiv:2110.07744 (v2), https://arxiv.org/abs/2110.07744.
 Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -17,11 +17,11 @@ public import Papers.arxiv_2110_07744.HalfSpaceAndChanceConstraint
 public import Papers.arxiv_2110_07744.MPPIAndTrackCosts
 
 /-!
-# Constrained Covariance Steering SOCP Equivalence and CCS-MPPI Algorithm (`arXiv:2110.07744v1`)
+# Constrained Covariance Steering SOCP Equivalence and CCS-MPPI Algorithm (`arXiv:2110.07744v2`)
 
 This module formalizes Section V (`main-algorithm.tex`) of Isin M. Balci, Efstathios Bakolas,
 Bogdan Vlahov, and Evangelos A. Theodorou,
-*"Constrained Covariance Steering Based Tube-MPPI"* (`arXiv:2110.07744v1`):
+*"Constrained Covariance Steering Based Tube-MPPI"* (`arXiv:2110.07744v2`):
 
 1. **Equivalence of Stochastic and Deterministic CCS Objectives
    (`\eqref{prob2:obj} \Leftrightarrow \eqref{prob3:obj}`)**:
@@ -45,7 +45,7 @@ Bogdan Vlahov, and Evangelos A. Theodorou,
 
 ## Source correspondence
 
-- `main-algorithm.tex` (`arXiv:2110.07744v1`):
+- `main-algorithm.tex` (`arXiv:2110.07744v2`):
   - Algorithm 1 (`\label{al:CSMPPI}`, lines 15–52): `CCSMPPIState`, `ccsmppiInitState`,
     `ccsmppiPredNominalState`, `ccsmppiPredCov`, `ccsmppiEigenvalueReset`, `ccsmppiStep`,
     `ccsmppiRun`, `ccsmppiFirstStageControl`, `ccsmppiStep_cov_posSemidef`,

@@ -1,20 +1,22 @@
 # `g`-Invariant on Unary Hermitian Lattices over Imaginary Quadratic Fields with Class Number 2 or 3
 
-Lean 4 formalization of Jingbo Liu, *g-invariant on unary Hermitian lattices over imaginary quadratic fields with class number 2 or 3* (`arXiv:2111.10825`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Jingbo Liu, *g-invariant on unary Hermitian lattices over imaginary quadratic fields with class number 2 or 3* (`arXiv:2111.10825v3`).
 
 ## Formalization Notes
 
-No mathematical divergences from the source paper. Every definition, lemma, explicit table entry (all 18 class-number-2 and 16 class-number-3 fields), and appendix classification is formalized faithfully against `arXiv:2111.10825`.
+No mathematical divergences from the source paper. Every definition, lemma, explicit table entry (all 18 class-number-2 and 16 class-number-3 fields), and appendix classification is formalized faithfully against `arXiv:2111.10825v3`.
 
 ## Source & Attribution
 
 - **Title**: *g-invariant on unary Hermitian lattices over imaginary quadratic fields with class number 2 or 3*
 - **Author(s)**: Jingbo Liu
-- **Copyright**: Copyright © 2023 Jingbo Liu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.10825 (`arXiv:2111.10825`); DOI: https://doi.org/10.1016/j.jalgebra.2022.12.007; Journal of Algebra
+- **Copyright**: Copyright © 2021 Jingbo Liu (retained under CC BY 4.0).
+- **Source**: https://arxiv.org/abs/2111.10825v3 (`arXiv:2111.10825v3`); DOI: https://doi.org/10.1016/j.jalgebra.2022.12.007; Journal of Algebra (2023)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
-- **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
+- **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original author or copyright holder is implied.
 
 ## Mathematical Summary
 

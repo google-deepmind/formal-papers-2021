@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2102.08916v1`: On Weak Stability of Shock Waves in 2D Compressible Elastodynamics
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Yuri Trakhinin, *On weak stability of shock waves in 2D compressible
 elastodynamics* (`arXiv:2102.08916v1`, 2021-02-17).
 

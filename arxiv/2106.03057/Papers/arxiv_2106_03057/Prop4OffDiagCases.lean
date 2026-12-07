@@ -17,7 +17,7 @@ import PaperLib.NumberTheory.EulerProduct.HarmonicInterval
 import PaperLib.NumberTheory.EulerProduct.MeisselMertens
 
 /-!
-# Global Region A and Region B Bounds for Proposition 3.3
+# Global Region A and Region B Bounds for Proposition 3.4
 
 This module establishes the global product bounds `prod_blockOffDiag_caseA_le` (Region A,
 `K₁ < 2 Ω(L₁)`) and `prod_blockOffDiag_caseB_le` (Region B, `2 Ω(L₁) ≤ K₁`) for the factored

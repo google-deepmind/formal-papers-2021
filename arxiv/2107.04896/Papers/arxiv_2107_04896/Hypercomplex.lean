@@ -1,7 +1,7 @@
 module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Xingde Dai and Wei Huang, "Euclidean Algebras", arXiv:2107.04896v1 (v1, 2021-07-10),
+Xingde Dai and Wei Huang, "Euclidean Algebras", arXiv:2107.04896v2 (v1, 2021-07-10),
 https://arxiv.org/abs/2107.04896. Original paper copyright (c) 2021 the authors, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -16,7 +16,7 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 # Hypercomplex Numbers, Davenport's Algebra, and the 4D System `ℝ_4`
 
 This module formalizes Sections 7 (`\label{ss:hn}`) and 8 (`\label{ss:4d}`, items 1–4) of
-Xingde Dai and Wei Huang, *Euclidean Algebras* (`arXiv:2107.04896v1`, 2021-07-10), together with
+Xingde Dai and Wei Huang, *Euclidean Algebras* (`arXiv:2107.04896v2`, 2021-07-10), together with
 the group-algebra quotient relation from Section 1 (`\label{intro}`), Davenport's 4-dimensional
 commutative hypercomplex algebra `A`, the complete solution set of `v ^ 2 = ±1` in
 `EuclideanAlgebra 4` refuting `\label{thm:n=4}`, and the complete odd/even resolution of the
@@ -51,7 +51,7 @@ Section 7 conjecture.
 
 ## Source correspondence
 
-All references are to `main.tex` (`arXiv:2107.04896v1`):
+All references are to `main.tex` (`arXiv:2107.04896v2`):
 - Section 1 & Section 7 (`\label{ss:hn}`, group algebra vs. `ℝ_n`): `groupAlgebraToEuclidean`,
   `groupAlgebraQuotAlgEquiv`, `finrank_monoidAlgebra_shiftGroup`,
   `finrank_monoidAlgebra_shiftGroup_ne`.

@@ -7,7 +7,7 @@ module
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without
    warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See
-   Papers/arxiv-2102.07609/README.md.
+   README.md.
 -/
 
 public import PaperLib.Analysis.LipschitzSelection.Conjectures
@@ -26,45 +26,45 @@ assumptions.
 
 ## Main declarations
 
-All declarations live in `namespace Papers.«arxiv-2102.07609»`:
+All declarations live in `namespace Papers.arxiv_2102_07609`:
 
 - **One-dimensional Helly theorem and convex-set intersection neighborhoods**:
-  - `Papers.«arxiv-2102.07609».helly_theorem_dimLe_one`: one-dimensional Helly intersection theorem
-    (`\label{HT-IX}`) for a collection of closed convex sets containing a member
+  - `Papers.arxiv_2102_07609.helly_theorem_dimLe_one`: one-dimensional Helly intersection theorem
+    (Theorem 4.1) for a collection of closed convex sets containing a member
     `K₀ ∈ Metric.compactConvexDimLe 1 X` in an arbitrary real normed space `X`.
-  - `Papers.«arxiv-2102.07609».inter_three_add_closedBall_subset_dimLe_one_modulusOfSquareness`,
-    `Papers.«arxiv-2102.07609».inter_three_add_closedBall_subset_dimLe_one_banach`,
-    `Papers.«arxiv-2102.07609».inter_three_add_closedBall_subset_dimLe_one_hilbert`: one-dimensional
-    three-set neighborhood inclusions (`\label{C123}`) in arbitrary real normed and inner product
+  - `Papers.arxiv_2102_07609.inter_three_add_closedBall_subset_dimLe_one_modulusOfSquareness`,
+    `Papers.arxiv_2102_07609.inter_three_add_closedBall_subset_dimLe_one_banach`,
+    `Papers.arxiv_2102_07609.inter_three_add_closedBall_subset_dimLe_one_hilbert`: one-dimensional
+    three-set neighborhood inclusions (Proposition 4.2) in arbitrary real normed and inner product
     spaces.
-  - `Papers.«arxiv-2102.07609».sInter_add_closedBall_eq_iInter_dimLe_one`,
-    `Papers.«arxiv-2102.07609».sInter_closedThickening_eq_iInter_dimLe_one`:
-    intersection-thickening commutation (`\label{H-1}`) for both finite real radii and extended
+  - `Papers.arxiv_2102_07609.sInter_add_closedBall_eq_iInter_dimLe_one`,
+    `Papers.arxiv_2102_07609.sInter_closedThickening_eq_iInter_dimLe_one`:
+    intersection-thickening commutation (Lemma 4.4) for both finite real radii and extended
     radii `r : ℝ≥0∞`.
 - **First balanced refinement and two-point orbit**:
-  - `Papers.«arxiv-2102.07609».balancedRefinement_mem_compactConvexDimLe_one`,
-    `Papers.«arxiv-2102.07609».balancedRefinement_closedThickening_eq_iInter`: one-step refinement
-    membership in `Metric.compactConvexDimLe 1 X` and thickening representation (`\label{FZ-E}`).
-  - `Papers.«arxiv-2102.07609».secondBalancedRefinementOrbit`,
-    `Papers.«arxiv-2102.07609».secondBalancedRefinementOrbit_def`,
-    `Papers.«arxiv-2102.07609».secondBalancedRefinementOrbit_self`: two-point orbit sets
-    `\tilde{T}_x(u, u')` (`\label{TH-D}`).
+  - `Papers.arxiv_2102_07609.balancedRefinement_mem_compactConvexDimLe_one`,
+    `Papers.arxiv_2102_07609.balancedRefinement_closedThickening_eq_iInter`: one-step refinement
+    membership in `Metric.compactConvexDimLe 1 X` and thickening representation (Lemma 4.5).
+  - `Papers.arxiv_2102_07609.secondBalancedRefinementOrbit`,
+    `Papers.arxiv_2102_07609.secondBalancedRefinementOrbit_def`,
+    `Papers.arxiv_2102_07609.secondBalancedRefinementOrbit_self`: two-point orbit sets
+    `\tilde{T}_x(u, u')` (Eq. (4.12)).
 
 ## Source correspondence
 
-- `\label{HT-IX}`: `Papers.«arxiv-2102.07609».helly_theorem_dimLe_one`.
-- `\label{C123}`, `\label{A-PT-1}`:
-  `Papers.«arxiv-2102.07609».inter_three_add_closedBall_subset_dimLe_one_modulusOfSquareness`,
-  `Papers.«arxiv-2102.07609».inter_three_add_closedBall_subset_dimLe_one_banach`,
-  `Papers.«arxiv-2102.07609».inter_three_add_closedBall_subset_dimLe_one_hilbert`.
-- `\label{H-1}`: `Papers.«arxiv-2102.07609».sInter_add_closedBall_eq_iInter_dimLe_one`,
-  `Papers.«arxiv-2102.07609».sInter_closedThickening_eq_iInter_dimLe_one`.
-- `\label{A-XK1}`, `\label{FZ-E}`, `\label{FD-2}`:
-  `Papers.«arxiv-2102.07609».balancedRefinement_mem_compactConvexDimLe_one`,
-  `Papers.«arxiv-2102.07609».balancedRefinement_closedThickening_eq_iInter`.
-- `\label{TH-D}`: `Papers.«arxiv-2102.07609».secondBalancedRefinementOrbit`,
-  `Papers.«arxiv-2102.07609».secondBalancedRefinementOrbit_def`,
-  `Papers.«arxiv-2102.07609».secondBalancedRefinementOrbit_self`.
+- Theorem 4.1: `Papers.arxiv_2102_07609.helly_theorem_dimLe_one`.
+- Proposition 4.2, Eq. (4.1):
+  `Papers.arxiv_2102_07609.inter_three_add_closedBall_subset_dimLe_one_modulusOfSquareness`,
+  `Papers.arxiv_2102_07609.inter_three_add_closedBall_subset_dimLe_one_banach`,
+  `Papers.arxiv_2102_07609.inter_three_add_closedBall_subset_dimLe_one_hilbert`.
+- Lemma 4.4: `Papers.arxiv_2102_07609.sInter_add_closedBall_eq_iInter_dimLe_one`,
+  `Papers.arxiv_2102_07609.sInter_closedThickening_eq_iInter_dimLe_one`.
+- Claim 4.3, Lemma 4.5, Eq. (4.10):
+  `Papers.arxiv_2102_07609.balancedRefinement_mem_compactConvexDimLe_one`,
+  `Papers.arxiv_2102_07609.balancedRefinement_closedThickening_eq_iInter`.
+- Eq. (4.12): `Papers.arxiv_2102_07609.secondBalancedRefinementOrbit`,
+  `Papers.arxiv_2102_07609.secondBalancedRefinementOrbit_def`,
+  `Papers.arxiv_2102_07609.secondBalancedRefinementOrbit_self`.
 
 ## Formalization notes
 
@@ -78,7 +78,7 @@ public section
 open Set Convex Metric
 open scoped NNReal ENNReal Pointwise
 
-/-! ### 1. One-dimensional Helly theorem (`\label{HT-IX}`) -/
+/-! ### 1. One-dimensional Helly theorem (Theorem 4.1) -/
 
 section HellyOne
 
@@ -160,7 +160,7 @@ private lemma helly_real_compact_convex {ι : Type*} {I : ι → Set ℝ}
     csSup_le ⟨a i₀, ⟨i₀, rfl⟩⟩ (by rintro _ ⟨j, rfl⟩; exact hab j i)
   exact (hconv i).ordConnected.out (ha_mem i) (hb_mem i) ⟨hle_t₀, ht₀_le⟩
 
-/-- **One-dimensional Helly intersection theorem** (`\label{HT-IX}`): in an arbitrary real normed
+/-- **One-dimensional Helly intersection theorem** (Theorem 4.1): in an arbitrary real normed
 vector space `X`, let `𝒦` be a collection of closed convex sets and let
 `K₀ ∈ Metric.compactConvexDimLe 1 X`. If `K₀` has a common point with any two members of `𝒦`, then
 `K₀ ∩ ⋂₀ 𝒦` (and hence `⋂₀ 𝒦`) is nonempty. -/
@@ -235,7 +235,7 @@ theorem helly_theorem_dimLe_one {𝒦 : Set (Set X)} {K₀ : Set X}
 
 end HellyOne
 
-/-! ### 2. One-dimensional three-set neighborhood inclusion (`\label{C123}`) -/
+/-! ### 2. One-dimensional three-set neighborhood inclusion (Proposition 4.2) -/
 
 section ThreeSetOneDim
 
@@ -335,7 +335,7 @@ private lemma inter_three_add_closedBall_subset_dimLe_one_of_ball_inter
   exact Metric.mem_closedBall.mp hy_ball
 
 /-- Universal modulus-of-squareness form of the one-dimensional three-set neighborhood inclusion
-(`\label{C123}`) in an arbitrary real normed vector space `X`. -/
+(Proposition 4.2) in an arbitrary real normed vector space `X`. -/
 theorem inter_three_add_closedBall_subset_dimLe_one_modulusOfSquareness {C C₁ C₂ : Set X}
     (hC : Convex ℝ C) (hC₁ : C₁ ∈ Metric.compactConvexDimLe 1 X) (hC₂ : Convex ℝ C₂)
     {r L ε : ℝ} (hr : 0 ≤ r)
@@ -348,7 +348,7 @@ theorem inter_three_add_closedBall_subset_dimLe_one_modulusOfSquareness {C C₁ 
   inter_three_add_closedBall_subset_dimLe_one_of_ball_inter hC hC₁ hC₂ hr hne hL
     fun x hCx ↦ inter_add_closedBall_subset_modulusOfSquareness hC x hr hCx hε hL
 
-/-- **One-dimensional Banach three-set neighborhood inclusion** (`\label{C123}`) in an arbitrary
+/-- **One-dimensional Banach three-set neighborhood inclusion** (Proposition 4.2) in an arbitrary
 real normed vector space `X`. -/
 theorem inter_three_add_closedBall_subset_dimLe_one_banach {C C₁ C₂ : Set X}
     (hC : Convex ℝ C) (hC₁ : C₁ ∈ Metric.compactConvexDimLe 1 X) (hC₂ : Convex ℝ C₂)
@@ -368,7 +368,7 @@ section ThreeSetOneDimHilbert
 
 variable {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
 
-/-- **One-dimensional Euclidean/Hilbert three-set neighborhood inclusion** (`\label{C123}`,
+/-- **One-dimensional Euclidean/Hilbert three-set neighborhood inclusion** (Proposition 4.2,
 Euclidean case) in an arbitrary real inner product space `X`. -/
 theorem inter_three_add_closedBall_subset_dimLe_one_hilbert {C C₁ C₂ : Set X}
     (hC : Convex ℝ C) (hC₁ : C₁ ∈ Metric.compactConvexDimLe 1 X) (hC₂ : Convex ℝ C₂)
@@ -384,13 +384,13 @@ theorem inter_three_add_closedBall_subset_dimLe_one_hilbert {C C₁ C₂ : Set X
 
 end ThreeSetOneDimHilbert
 
-/-! ### 3. Commutation of intersections with closed balls (`\label{H-1}`) -/
+/-! ### 3. Commutation of intersections with closed balls (Lemma 4.4) -/
 
 section InterThickening
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- **One-dimensional intersection-ball commutation** (`\label{H-1}`): if `𝒦` is a collection of
+/-- **One-dimensional intersection-ball commutation** (Lemma 4.4): if `𝒦` is a collection of
 closed convex subsets of an arbitrary real normed space `X` containing `K₀ ∈ compactConvexDimLe 1 X`
 and having nonempty intersection `⋂₀ 𝒦`, then for every `r : ℝ`,
 `(⋂₀ 𝒦) + B(0, r) = ⋂ K ∈ 𝒦, ((K ∩ K₀) + B(0, r))`. -/
@@ -439,7 +439,7 @@ theorem sInter_add_closedBall_eq_iInter_dimLe_one {𝒦 : Set (Set X)} {K₀ : S
     exact Metric.mem_closedBall.mp hy_ball
 
 /-- Extended-radius (`r : ℝ≥0∞`) version of `sInter_add_closedBall_eq_iInter_dimLe_one`
-(`\label{H-1}`), covering both finite radii and `r = ⊤`. -/
+(Lemma 4.4), covering both finite radii and `r = ⊤`. -/
 theorem sInter_closedThickening_eq_iInter_dimLe_one {𝒦 : Set (Set X)} {K₀ : Set X}
     (hK₀_mem : K₀ ∈ 𝒦) (hK₀ : K₀ ∈ Metric.compactConvexDimLe 1 X)
     (h_closed : ∀ K ∈ 𝒦, IsClosed K) (h_convex : ∀ K ∈ 𝒦, Convex ℝ K)
@@ -460,7 +460,7 @@ theorem sInter_closedThickening_eq_iInter_dimLe_one {𝒦 : Set (Set X)} {K₀ :
 
 end InterThickening
 
-/-! ### 4. First balanced refinement and two-point orbit (`\label{FZ-E}`, `\label{TH-D}`) -/
+/-! ### 4. First balanced refinement and two-point orbit (Lemma 4.5, Eq. (4.12)) -/
 
 section FirstBalancedRefinementOneDim
 
@@ -488,7 +488,7 @@ private lemma edist_le_mul_of_one_le {a b : ℝ≥0∞} {lam : ℝ≥0} (hlam : 
     a ≤ (lam : ℝ≥0∞) * b :=
   h.trans (le_mul_of_one_le_left' (ENNReal.one_le_coe_iff.mpr hlam))
 
-/-- **First balanced refinement membership in `compactConvexDimLe 1 X`** (`\label{FZ-E}`, part 1):
+/-- **First balanced refinement membership in `compactConvexDimLe 1 X`** (Lemma 4.5, part 1):
 if `F : M → compactConvexDimLe 1 X` admits `1`-Lipschitz selections on all subsets of cardinality at
 most `4` and `1 ≤ λ₁`, then `balancedRefinement λ₁ F x ∈ compactConvexDimLe 1 X` for every `x : M`.
 -/
@@ -513,8 +513,8 @@ theorem balancedRefinement_mem_compactConvexDimLe_one {F : M → Set X}
     helly_theorem_dimLe_one (hF x) hcl hconv htriple
   simpa [balancedRefinement_def, 𝒦, Set.sInter_range] using hne
 
-/-- **Intersection representation of thickened first balanced refinements** (`\label{FZ-E}`,
-`\label{FD-2}`): under the hypotheses of `balancedRefinement_mem_compactConvexDimLe_one`, for any
+/-- **Intersection representation of thickened first balanced refinements** (Lemma 4.5,
+Eq. (4.10)): under the hypotheses of `balancedRefinement_mem_compactConvexDimLe_one`, for any
 radius `r : ℝ≥0∞` and any `z : M`,
 `closedThickening (balancedRefinement λ₁ F z) r =
   ⋂ v : M, closedThickening (closedThickening (F v) (λ₁ * edist z v) ∩ F z) r`. -/
@@ -542,14 +542,14 @@ omit [NormedSpace ℝ X] in
 /-- The two-point orbit set
 `\tilde{T}_x(u, u') = ((F u' + closedEBall 0 (λ₁ * edist u' u)) ∩ F u)`
 thickened by `λ₂ * edist u x`, appearing in the intersection representation of `F^[2]`
-(`\label{TH-D}`). -/
+(Eq. (4.12)). -/
 @[expose] noncomputable def secondBalancedRefinementOrbit (lam₁ lam₂ : ℝ≥0) (F : M → Set X)
     (x u u' : M) : Set X :=
   closedThickening (closedThickening (F u') ((lam₁ : ℝ≥0∞) * edist u' u) ∩ F u)
     ((lam₂ : ℝ≥0∞) * edist u x)
 
 omit [NormedSpace ℝ X] in
-/-- Definitional expansion of `Papers.«arxiv-2102.07609».secondBalancedRefinementOrbit`. -/
+/-- Definitional expansion of `Papers.arxiv_2102_07609.secondBalancedRefinementOrbit`. -/
 theorem secondBalancedRefinementOrbit_def (lam₁ lam₂ : ℝ≥0) (F : M → Set X) (x u u' : M) :
     secondBalancedRefinementOrbit lam₁ lam₂ F x u u' =
       closedThickening (closedThickening (F u') ((lam₁ : ℝ≥0∞) * edist u' u) ∩ F u)

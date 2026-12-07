@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph W. Iverson, Emily J. King, Dustin G.
-   Mixon, "A note on tight projective 2-designs", arXiv:2101.11756 (v1),
+   Mixon, "A note on tight projective 2-designs", arXiv:2101.11756 (v2),
    https://arxiv.org/abs/2101.11756. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ Formalization of Proposition 2 (`main.tex:91-100`), Scott's weighted $2$-design 
 bound and equality characterization, the symmetric-square ETF property of tight projective
 $2$-designs, and Lemmas 7, 8, and 9 (`main.tex:241-336`) from
 Sections 1 and 2 of Iverson–King–Mixon, *A note on tight projective $2$-designs*
-(`arXiv:2101.11756v1`), under standard Lean axioms.
+(`arXiv:2101.11756v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ Sections 1 and 2 of Iverson–King–Mixon, *A note on tight projective $2$-desi
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2101.11756v1`):
+- `main.tex` (`arXiv:2101.11756v2`):
   - Section 1 (`L85-L120`, Proposition 2 `L91-L100`).
   - Section 2 (`L195`, Lemma 7 `L241-L265`, Equation (2) `L270-L276`,
     Lemma 8 `L278-L313`, Lemma 9 `L315-L336`).

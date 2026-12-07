@@ -11,6 +11,7 @@ module
 
 public import Papers.arxiv_2111_08076.BoxDensity
 
+import Papers.arxiv_2111_08076.AdditiveEnergy
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -1062,7 +1063,7 @@ private lemma maxBhCardBox_symm_le_rackhamSarka_large_aux {d h : ℕ} (hd : 1 �
             ← one_add_boxBhLargeEps h, ← Real.rpow_mul (by positivity),
             ← Real.rpow_mul (by positivity), ← Real.rpow_natCast (t.factorial : ℝ) 2,
             ← Real.rpow_mul (by positivity), Nat.cast_ofNat, mul_one_div, div_div]
-          dsimp [t]; ring
+          dsimp [t]; ring_nf
         have hfin := largeBox_even_finish hh1 ht1 hh_eq hn_pos hA_pos.le
           hB_pos (Nat.cast_nonneg _) hM0 hK₁ hC_odd h1δ_pos hL0 hcard_S'_sq
           (hL3.trans (mul_le_mul_of_nonneg_left hL4
@@ -1091,7 +1092,7 @@ private lemma maxBhCardBox_symm_le_rackhamSarka_large_aux {d h : ℕ} (hd : 1 �
             ← one_add_boxBhLargeEps h, ← Real.rpow_mul (by positivity),
             ← Real.rpow_mul ht_pos.le, ← Real.rpow_natCast (t.factorial : ℝ) 2,
             ← Real.rpow_mul (by positivity), Nat.cast_ofNat, mul_one_div, div_div]
-          dsimp [t]; ring
+          dsimp [t]; ring_nf
         have hfin := largeBox_odd_finish hh1 ht1 hh_eq hn_pos hA_pos hB_pos (Nat.cast_nonneg _)
           hM0 hK₁ hC_odd h1δ_pos hL0 hcard_S'_sq
           (hL3.trans (mul_le_mul_of_nonneg_left hL4

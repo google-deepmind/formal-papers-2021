@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tiandong Wang, Panpan Zhang, "Directed
    Hybrid Random Networks Mixing Preferential Attachment with Uniform Attachment Mechanisms",
-   arXiv:2101.04611 (v1), https://arxiv.org/abs/2101.04611. Public domain dedication under CC0
+   arXiv:2101.04611 (v2), https://arxiv.org/abs/2101.04611. Public domain dedication under CC0
    1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -76,7 +76,7 @@ standard Lean axioms.
 
 * Section 2 (`\label{Sec:HRNs}`), Section 3 (`\label{Sec:degdist}`, Equations `\eqref{eq:Mg_in}`
   and `\eqref{eq:Mg_out}`), and Section 4 (Cesàro convergence of $|V_{n-1}| / n$) in
-  `HRN-arxiv.tex` (`arXiv:2101.04611v1`).
+  `HRN-arxiv.tex` (`arXiv:2101.04611v2`).
 * Appendix A (`\label{sec:appthm1}`), stopping times $S_i$ and $S_i + k$, Chernoff bound
   `\eqref{eq:chernoff}`, and inverse second-moment bound $\mathbb{E}[|V_n|^{-2}] = O(n^{-2})$.
 * Appendix B (`\label{sec:appthm2}`), inverse first-moment concentration bound.

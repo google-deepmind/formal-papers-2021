@@ -18,7 +18,7 @@ public import Papers.arxiv_2102_12016.IntendedDomainWitness
 # Section 3.2 RSDFO-GN Complexity Analysis
 
 Formalization of Section 3.2 (`dfbgn.tex` lines 1071–1100) of Cartis and Roberts, *Scalable
-Subspace Methods for Derivative-Free Nonlinear Least-Squares Optimization* (`arXiv:2102.12016v2`):
+Subspace Methods for Derivative-Free Nonlinear Least-Squares Optimization* (`arXiv:2102.12016v1`):
 cumulative and hitting-time residual evaluation bounds (`O((p + 1) ε⁻²)`), the full `RSDFO-GN`
 complexity corollary across all three geometric regimes (global Jacobian Lipschitz, local convex
 domain, and `‖Q_k‖ ≤ Qmax ≤ 1` under `IsSmoothResidual` alone), covering finite-horizon and

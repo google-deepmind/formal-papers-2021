@@ -23,7 +23,7 @@ import Mathlib.Analysis.Normed.Field.Instances
 
 Formalizes Section 4.1 (`subsec: optimal control`), Appendix E (`app: matrices`), and the
 product-set projection splitting lemma of Section 4.2 (`subsec: numerics`) of
-*Proportional-Integral Projected Gradient Method for Conic Optimization* (`arXiv:2108.10260v1`).
+*Proportional-Integral Projected Gradient Method for Conic Optimization* (`arXiv:2108.10260v2`).
 
 ## Main declarations
 

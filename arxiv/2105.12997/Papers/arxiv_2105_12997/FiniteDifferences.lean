@@ -64,7 +64,8 @@ statement-discrepancy witnesses.
   consistency, and the `Real.sin` benchmark on `[-1, 1]`.
 * `erratum_prop1_direction_sign`, `erratum_prop1_unbounded_generator_weights`,
   `erratum_prop2_eq11_and_eq12`, `erratum_thm2_endpoint_m_eq_N_add_p`,
-  `erratum_miller_eq21_divisor`, `erratum_table1_p2_and_sec53_remainder`: compiled-source
+  `erratum_miller_eq21_divisor`, `erratum_table1_p2_and_sec53_remainder`,
+  `erratum_prop1_regularity_l1_exponent`, `erratum_thm1_even_power_negation`: compiled-source
   discrepancy witnesses.
 
 ## Source correspondence
@@ -80,7 +81,7 @@ Formalizes Sections 5.2–5.4 and Section 6.1 of `arXiv:2105.12997v1`:
 
 ## Formalization notes
 
-Documents six statement discrepancies in `arXiv:2105.12997v1` with formal witnesses:
+Documents eight statement discrepancies in `arXiv:2105.12997v1` with formal witnesses:
 * Direction subscript pairing in Proposition 1, Eq. (12) (`D_{x\pm}^\alpha` printed in place of
   `D_{x\mp}^\alpha` from Eq. (8)): `erratum_prop1_direction_sign`.
 * Unstated unit-disk convergence / summability hypothesis on `W(z)` in Proposition 1, Eq. (11):
@@ -93,9 +94,14 @@ Documents six statement discrepancies in `arXiv:2105.12997v1` with formal witnes
   `erratum_miller_eq21_divisor`.
 * Quadratic coefficient `3 / 2` in Table 1 (`p = 2`) and differentiation order `f^{(p)}(\xi)` in
   place of `f^{(\alpha + p)}(\xi)` in Sections 5.3–5.4: `erratum_table1_p2_and_sec53_remainder`.
+* Non-integrability of the Fourier-inversion majorant `(1 + |\omega|)^{\alpha + m + 1 - K}` at
+  `K = m + (\lfloor \alpha \rfloor + 1) + 1` in Proposition 1 vs integrability at `K + 1`:
+  `erratum_prop1_regularity_l1_exponent`.
+* Even-power sign ambiguity `-P(z)` in Theorem 1, Eq. (17) without positivity / root-stability:
+  `erratum_thm1_even_power_negation`.
 -/
 
-@[expose] public section
+public section
 open Asymptotics Filter Finset MeasureTheory NumericalAnalysis Polynomial
 open scoped Matrix Polynomial Topology
 
@@ -254,7 +260,7 @@ noncomputable def compactFiniteDiff (d p : ℕ) (r h : ℝ) (f : ℝ → ℝ) (x
   h ^ (-(d : ℤ)) * ∑ j : Fin (p + d), unifiedBeta d p r j * f (x + (r - (j : ℝ)) * h)
 theorem compactFiniteDiff_def (d p : ℕ) (r h : ℝ) (f : ℝ → ℝ) (x : ℝ) :
     compactFiniteDiff d p r h f x =
-      h ^ (-(d : ℤ)) * ∑ j : Fin (p + d), unifiedBeta d p r j * f (x + (r - (j : ℝ)) * h) := rfl
+      h ^ (-(d : ℤ)) * ∑ j : Fin (p + d), unifiedBeta d p r j * f (x + (r - (j : ℝ)) * h) := by rfl
 @[simp, grind =] theorem compactFiniteDiff_zero (d p : ℕ) (r h x : ℝ) :
     compactFiniteDiff d p r h (fun _ ↦ 0) x = 0 := by simp [compactFiniteDiff_def]
 
@@ -394,19 +400,19 @@ theorem compactFiniteDiff_monomial_sub_iteratedDeriv {d p : ℕ} (hd : 1 ≤ d) 
 
 /-- Left (backward) compact finite-difference shift parameter `r = 0`. -/
 def leftCompactShift : ℝ := 0
-theorem leftCompactShift_def : leftCompactShift = 0 := rfl
-@[simp, grind =] theorem leftCompactShift_eq_zero : leftCompactShift = 0 := rfl
+theorem leftCompactShift_def : leftCompactShift = 0 := by rfl
+@[simp, grind =] theorem leftCompactShift_eq_zero : leftCompactShift = 0 := by rfl
 /-- Right (forward) compact finite-difference shift parameter `r = p + d - 1`. -/
 def rightCompactShift (d p : ℕ) : ℝ := ((p + d - 1 : ℕ) : ℝ)
-theorem rightCompactShift_def (d p : ℕ) : rightCompactShift d p = ((p + d - 1 : ℕ) : ℝ) := rfl
+theorem rightCompactShift_def (d p : ℕ) : rightCompactShift d p = ((p + d - 1 : ℕ) : ℝ) := by rfl
 @[simp, grind =]
-theorem rightCompactShift_apply (d p : ℕ) : rightCompactShift d p = ((p + d - 1 : ℕ) : ℝ) := rfl
+theorem rightCompactShift_apply (d p : ℕ) : rightCompactShift d p = ((p + d - 1 : ℕ) : ℝ) := by rfl
 /-- Central (symmetric) compact finite-difference shift parameter `r = (p + d - 1) / 2`. -/
 noncomputable def centralCompactShift (d p : ℕ) : ℝ := ((p + d - 1 : ℕ) : ℝ) / 2
 theorem centralCompactShift_def (d p : ℕ) :
-    centralCompactShift d p = ((p + d - 1 : ℕ) : ℝ) / 2 := rfl
+    centralCompactShift d p = ((p + d - 1 : ℕ) : ℝ) / 2 := by rfl
 @[simp, grind =] theorem centralCompactShift_apply (d p : ℕ) :
-    centralCompactShift d p = ((p + d - 1 : ℕ) : ℝ) / 2 := rfl
+    centralCompactShift d p = ((p + d - 1 : ℕ) : ℝ) / 2 := by rfl
 
 /-- Right-to-left reflection identity relating `rightCompactShift` and `leftCompactShift`. -/
 theorem unifiedBeta_rightCompactShift {d p : ℕ} (hp : 1 ≤ p) (j : Fin (p + d)) :
@@ -484,7 +490,7 @@ for derivative order `α = γ * d` generated from base order `d` and accuracy or
 noncomputable def nonCompactWeight (d γ p : ℕ) (r : ℝ) (k : ℕ) : ℝ :=
   ((unifiedPoly d p (r / (γ : ℝ))) ^ γ).coeff k
 theorem nonCompactWeight_def (d γ p : ℕ) (r : ℝ) (k : ℕ) :
-    nonCompactWeight d γ p r k = ((unifiedPoly d p (r / (γ : ℝ))) ^ γ).coeff k := rfl
+    nonCompactWeight d γ p r k = ((unifiedPoly d p (r / (γ : ℝ))) ^ γ).coeff k := by rfl
 @[simp, grind =] theorem nonCompactWeight_zero_pow (d p : ℕ) (r : ℝ) (k : ℕ) :
     nonCompactWeight d 0 p r k = if k = 0 then 1 else 0 := by simp [nonCompactWeight_def, coeff_one]
 /-- Finite-support vanishing of `nonCompactWeight d γ p r k` for `γ * (p + d - 1) < k`. -/
@@ -519,7 +525,7 @@ noncomputable def nonCompactFiniteDiff (d γ p : ℕ) (r h : ℝ) (f : ℝ → �
 theorem nonCompactFiniteDiff_def (d γ p : ℕ) (r h : ℝ) (f : ℝ → ℝ) (x : ℝ) :
     nonCompactFiniteDiff d γ p r h f x =
       h ^ (-((γ * d : ℕ) : ℤ)) * ∑ k ∈ range (γ * (p + d - 1) + 1),
-        nonCompactWeight d γ p r k * f (x + (r - (k : ℝ)) * h) := rfl
+        nonCompactWeight d γ p r k * f (x + (r - (k : ℝ)) * h) := by rfl
 @[simp, grind =] theorem nonCompactFiniteDiff_zero (d γ p : ℕ) (r h x : ℝ) :
     nonCompactFiniteDiff d γ p r h (fun _ ↦ 0) x = 0 := by simp [nonCompactFiniteDiff_def]
 
@@ -709,10 +715,10 @@ noncomputable def bvpFullMatrix (M : ℕ) (hM : 2 ≤ M) : Matrix (Fin (M - 1)) 
     unifiedBeta 2 (M - 1) (((i : ℕ) + 1 : ℕ) : ℝ) (Fin.cast (by omega) j)
 theorem bvpFullMatrix_def (M : ℕ) (hM : 2 ≤ M) :
     bvpFullMatrix M hM = Matrix.of fun (i : Fin (M - 1)) (j : Fin (M + 1)) ↦
-      unifiedBeta 2 (M - 1) (((i : ℕ) + 1 : ℕ) : ℝ) (Fin.cast (by omega) j) := rfl
+      unifiedBeta 2 (M - 1) (((i : ℕ) + 1 : ℕ) : ℝ) (Fin.cast (by omega) j) := by rfl
 @[simp, grind =] theorem bvpFullMatrix_apply (M : ℕ) (hM : 2 ≤ M) (i : Fin (M - 1))
     (j : Fin (M + 1)) : bvpFullMatrix M hM i j =
-      unifiedBeta 2 (M - 1) (((i : ℕ) + 1 : ℕ) : ℝ) (Fin.cast (by omega) j) := rfl
+      unifiedBeta 2 (M - 1) (((i : ℕ) + 1 : ℕ) : ℝ) (Fin.cast (by omega) j) := by rfl
 
 /-- Reduced `(M - 1) × (M - 1)` interior BVP matrix `\hat{B}` restricting `bvpFullMatrix M hM` to
 the interior columns `1, ..., M - 1`. -/
@@ -720,10 +726,11 @@ noncomputable def bvpInteriorMatrix (M : ℕ) (hM : 2 ≤ M) : Matrix (Fin (M - 
   Matrix.of fun (i j : Fin (M - 1)) ↦ bvpFullMatrix M hM i ⟨(j : ℕ) + 1, by have := j.isLt; omega⟩
 theorem bvpInteriorMatrix_def (M : ℕ) (hM : 2 ≤ M) :
     bvpInteriorMatrix M hM = Matrix.of fun (i j : Fin (M - 1)) ↦
-      bvpFullMatrix M hM i ⟨(j : ℕ) + 1, by have := j.isLt; omega⟩ := rfl
+      bvpFullMatrix M hM i ⟨(j : ℕ) + 1, by have := j.isLt; omega⟩ := by rfl
 @[simp, grind =] theorem bvpInteriorMatrix_apply (M : ℕ) (hM : 2 ≤ M) (i j : Fin (M - 1)) :
     bvpInteriorMatrix M hM i j =
-      unifiedBeta 2 (M - 1) (((i : ℕ) + 1 : ℕ) : ℝ) ⟨(j : ℕ) + 1, by have := j.isLt; omega⟩ := rfl
+      unifiedBeta 2 (M - 1) (((i : ℕ) + 1 : ℕ) : ℝ) ⟨(j : ℕ) + 1, by have := j.isLt; omega⟩ := by
+  rfl
 
 /-- Centrosymmetry of the reduced interior BVP matrix `\hat{B}` under `Fin.rev`. -/
 theorem bvpInteriorMatrix_centrosymmetric (M : ℕ) (hM : 2 ≤ M) (i j : Fin (M - 1)) :
@@ -793,10 +800,11 @@ noncomputable def bvpTruncationConst (M : ℕ) (hM : 2 ≤ M) (i : Fin (M - 1)) 
 theorem bvpTruncationConst_def (M : ℕ) (hM : 2 ≤ M) (i : Fin (M - 1)) :
     bvpTruncationConst M hM i = ∑ k : Fin (M + 1),
       |bvpFullMatrix M hM i k| * |(k : ℝ) - (((i : ℕ) + 1 : ℕ) : ℝ)| ^ (M + 1) /
-        ((M + 1).factorial : ℝ) := rfl
+        ((M + 1).factorial : ℝ) := by rfl
 /-- Non-negativity of `bvpTruncationConst M hM i`. -/
 theorem bvpTruncationConst_nonneg (M : ℕ) (hM : 2 ≤ M) (i : Fin (M - 1)) :
-    0 ≤ bvpTruncationConst M hM i := sum_nonneg fun _ _ ↦ by positivity
+    0 ≤ bvpTruncationConst M hM i := by
+  exact sum_nonneg fun _ _ ↦ by positivity
 
 private lemma abs_sub_bvpTaylorPoly_le {M : ℕ} {a b x₀ xk L : ℝ} (hL : 0 ≤ L)
     {u : ℝ → ℝ} (hu_cd : ContDiff ℝ (M + 2) u) (hx₀ : x₀ ∈ Set.Icc a b) (hxk_ab : xk ∈ Set.Icc a b)
@@ -1374,5 +1382,106 @@ theorem erratum_table1_p2_and_sec53_remainder :
   have hd4 : iteratedDeriv 4 (fun x : ℝ ↦ x ^ 4) ξ = 24 := by
     rw [hx4_eval, iteratedDeriv_polynomial_eval]; simp [Function.iterate_succ_apply']; norm_num
   rw [hd4]; exact ⟨by ring, mul_ne_zero (by norm_num) (pow_ne_zero 4 hh.ne')⟩
+
+/-- Regularity-exponent witness for Proposition 1 (Section 2, Eq. (12)): for every `α > 0` and
+`m : ℕ`, the Fourier-inversion majorant `(1 + |ω|) ^ (α + m + 1 - K)` fails to be integrable on
+`ℝ` at `K = m + (⌊α⌋₊ + 1) + 1` (exponent in `[-1, 0)`), whereas raising the derivative order by
+one to `K = m + (⌊α⌋₊ + 1) + 2` makes it integrable. -/
+theorem erratum_prop1_regularity_l1_exponent {α : ℝ} (hα : 0 < α) (m : ℕ) :
+    (¬ Integrable (fun ω : ℝ ↦ (1 + |ω|) ^ (α + (m : ℝ) + 1 -
+        ((m + (⌊α⌋₊ + 1) + 1 : ℕ) : ℝ))) volume) ∧
+    Integrable (fun ω : ℝ ↦ (1 + |ω|) ^ (α + (m : ℝ) + 1 -
+        ((m + (⌊α⌋₊ + 1) + 2 : ℕ) : ℝ))) volume := by
+  let s₁ : ℝ := α + (m : ℝ) + 1 - ((m + (⌊α⌋₊ + 1) + 1 : ℕ) : ℝ)
+  let s₂ : ℝ := α + (m : ℝ) + 1 - ((m + (⌊α⌋₊ + 1) + 2 : ℕ) : ℝ)
+  have hs₁ : -1 ≤ s₁ := by
+    have hfl : (⌊α⌋₊ : ℝ) ≤ α := Nat.floor_le hα.le
+    dsimp [s₁]; push_cast; linarith
+  have hs₂ : s₂ < -1 := by
+    have hfl : α < (⌊α⌋₊ : ℝ) + 1 := Nat.lt_floor_add_one α
+    dsimp [s₂]; push_cast; linarith
+  refine ⟨fun hint ↦ ?_, ?_⟩
+  · have h_ioi : IntegrableOn (fun ω : ℝ ↦ (1 + |ω|) ^ s₁) (Set.Ioi 1) volume := hint.integrableOn
+    have h_ind : Integrable ((Set.Ioi (1 : ℝ)).indicator fun ω ↦ (1 + |ω|) ^ s₁) volume :=
+      (integrable_indicator_iff measurableSet_Ioi).mpr h_ioi
+    have h_sh : IntegrableOn (fun t : ℝ ↦ t ^ s₁) (Set.Ioi 2) volume := by
+      refine (h_ind.comp_sub_right 1).integrableOn (s := Set.Ioi (2 : ℝ)) |>.congr_fun
+        (fun t (ht : 2 < t) ↦ ?_) measurableSet_Ioi
+      have h1 : t - 1 ∈ Set.Ioi (1 : ℝ) := by simp only [Set.mem_Ioi]; linarith
+      simp [Set.indicator_of_mem h1, abs_of_pos (by linarith : 0 < t - 1)]
+    have hlt := (integrableOn_Ioi_rpow_iff (s := s₁) (by norm_num : (0 : ℝ) < 2)).mp h_sh
+    linarith
+  · have hpos1 : IntegrableOn (fun ω : ℝ ↦ (1 + |ω|) ^ s₂) (Set.Ioi 1) volume := by
+      have h_ir := (integrableOn_Ioi_rpow_iff (s := s₂) (by norm_num : (0 : ℝ) < 2)).mpr hs₂
+      have h_ind : Integrable ((Set.Ioi (2 : ℝ)).indicator fun t ↦ t ^ s₂) volume :=
+        (integrable_indicator_iff measurableSet_Ioi).mpr h_ir
+      refine ((h_ind.comp_add_right 1).integrableOn (s := Set.Ioi (1 : ℝ))).congr_fun
+        (fun ω (hω : 1 < ω) ↦ ?_) measurableSet_Ioi
+      have h2 : ω + 1 ∈ Set.Ioi (2 : ℝ) := by simp only [Set.mem_Ioi]; linarith
+      simp [Set.indicator_of_mem h2, abs_of_pos (zero_lt_one.trans hω), add_comm]
+    have h01 : IntegrableOn (fun ω : ℝ ↦ (1 + |ω|) ^ s₂) (Set.Ioc 0 1) volume := by
+      have hc01 : ContinuousOn (fun ω : ℝ ↦ (1 + |ω|) ^ s₂) (Set.Icc 0 1) :=
+        (continuous_const.add continuous_abs).continuousOn.rpow_const
+          fun ω _ ↦ Or.inl (by dsimp; linarith [abs_nonneg ω])
+      exact hc01.integrableOn_Icc.mono_set Set.Ioc_subset_Icc_self
+    have hpos : IntegrableOn (fun ω : ℝ ↦ (1 + |ω|) ^ s₂) (Set.Ioi 0) volume := by
+      rw [← Set.Ioc_union_Ioi_eq_Ioi zero_le_one]; exact h01.union hpos1
+    have hpos_full : Integrable ((Set.Ioi (0 : ℝ)).indicator fun ω ↦ (1 + |ω|) ^ s₂) volume :=
+      (integrable_indicator_iff measurableSet_Ioi).mpr hpos
+    have hneg : IntegrableOn (fun ω : ℝ ↦ (1 + |ω|) ^ s₂) (Set.Iic 0) volume := by
+      rw [integrableOn_Iic_iff_integrableOn_Iio]
+      refine (hpos_full.comp_neg).integrableOn (s := Set.Iio (0 : ℝ)) |>.congr_fun
+        (fun ω (hω : ω < 0) ↦ ?_) measurableSet_Iio
+      have hneg0 : -ω ∈ Set.Ioi (0 : ℝ) := by simp [hω]
+      simp [Set.indicator_of_mem hneg0, abs_neg]
+    rw [← integrableOn_univ, ← Set.Iic_union_Ioi]
+    exact hneg.union hpos
+
+/-- Even-power sign-ambiguity witness for Theorem 1 (Section 3, Eq. (17)): at
+`d = 1, p = 1, α = 2, r = 0`, negating `β = unifiedBeta 1 1 0` yields `negP = -(1 - X)`, which
+squares to the same generator `(-P)^2 = (1 - X)^2` and identical `millerWeight` coefficients, yet
+negates the `k = 1` Vandermonde moment to `-1 ≠ 1`. -/
+theorem erratum_thm1_even_power_negation :
+    let β : Fin 2 → ℝ := unifiedBeta 1 1 (0 : ℝ)
+    let P : ℝ[X] := ∑ j : Fin 2, C (β j) * X ^ (j : ℕ)
+    let negP : ℝ[X] := ∑ j : Fin 2, C (-β j) * X ^ (j : ℕ)
+    negP = -P ∧ negP ^ 2 = P ^ 2 ∧
+    (∀ k : ℕ, millerWeight (fun j ↦ negP.coeff j) 2 (2 : ℝ) ((negP.eval 0) ^ (2 : ℝ)) k =
+      millerWeight (fun j ↦ P.coeff j) 2 (2 : ℝ) ((P.eval 0) ^ (2 : ℝ)) k) ∧
+    (∑ j : Fin 2, ((0 : ℝ) - (j : ℝ)) ^ 1 * (-β j)) = -1 ∧ (-1 : ℝ) ≠ 1 := by
+  have hb11 : unifiedBeta 1 1 (0 : ℝ) = ![1, -1] := by
+    symm; ext j; revert j
+    rw [← forall_sum_shiftedNodes_pow_mul_eq_iff (d := 1) (p := 1) le_rfl (0 : ℝ)]
+    intro k; rw [Fin.sum_univ_two]; fin_cases k <;> norm_num [Nat.factorial]
+  intro β P negP
+  have hneg : negP = -P := by
+    dsimp [negP, P]; simp_rw [map_neg, neg_mul, sum_neg_distrib]
+  have hsq : negP ^ 2 = P ^ 2 := by rw [hneg, neg_sq]
+  have hP0 : P.eval 0 = 1 := by
+    dsimp [P, β]; rw [hb11, Fin.sum_univ_two]; norm_num
+  have hnegP0 : negP.eval 0 = -1 := by
+    rw [hneg, eval_neg, hP0]
+  have hw : ∀ k : ℕ, millerWeight (fun j ↦ negP.coeff j) 2 (2 : ℝ) ((negP.eval 0) ^ (2 : ℝ)) k =
+      millerWeight (fun j ↦ P.coeff j) 2 (2 : ℝ) ((P.eval 0) ^ (2 : ℝ)) k := by
+    intro k
+    have hcoeffP : P.coeff 0 = 1 := by
+      dsimp [P, β]; rw [hb11, Fin.sum_univ_two]; norm_num
+    have hcoeffNP : negP.coeff 0 = -1 := by rw [hneg, coeff_neg, hcoeffP]
+    have h2 : (2 : ℝ) = ((2 : ℕ) : ℝ) := by norm_num
+    rw [h2, show (negP.eval 0) ^ ((2 : ℕ) : ℝ) = (negP.coeff 0) ^ 2 by
+          rw [hnegP0, hcoeffNP]; norm_num,
+      show (P.eval 0) ^ ((2 : ℕ) : ℝ) = (P.coeff 0) ^ 2 by
+          rw [hP0, hcoeffP]; norm_num,
+      millerWeight_natCast_eq_coeff_pow (by decide) (by rw [hcoeffNP]; norm_num) 2 k,
+      millerWeight_natCast_eq_coeff_pow (by decide) (by rw [hcoeffP]; norm_num) 2 k]
+    have hsumNP : (∑ j ∈ range 2, C (negP.coeff j) * X ^ j) = negP := by
+      dsimp [negP]; rw [Fin.sum_univ_two]
+      simp [Finset.sum_range_succ, coeff_C_mul]
+    have hsumP : (∑ j ∈ range 2, C (P.coeff j) * X ^ j) = P := by
+      dsimp [P]; rw [Fin.sum_univ_two]
+      simp [Finset.sum_range_succ, coeff_C_mul]
+    rw [hsumNP, hsumP, hsq]
+  refine ⟨hneg, hsq, hw, ?_, by norm_num⟩
+  dsimp [β]; rw [hb11, Fin.sum_univ_two]; norm_num
 end SourceDiscrepancies
 end Papers.arxiv_2105_12997

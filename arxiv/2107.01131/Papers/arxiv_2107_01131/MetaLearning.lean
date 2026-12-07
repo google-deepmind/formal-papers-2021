@@ -83,7 +83,7 @@ Theorem 1 of Xu–Raginsky (2017) cited at line 1350.
 
 ## Formalization notes
 
-At `FLO-neurips-2022-camera-ready.tex:1359` (`arXiv:2107.01131v1`),
+At `FLO-neurips-2022-camera-ready.tex:1359` (`arXiv:2107.01131v3`),
 the paper states that $\mathcal{L}_{\texttt{Meta-FLO}}(f)$ upper-bounds $R(f)$, whereas replacing
 $I$ by the lower bound $I_{\mathrm{FLO}} \le I$ gives a lower approximation to
 $\hat{R} + \lambda \sqrt{I}$ (`metaFLOObjective_le_mutualInfo_bound`,

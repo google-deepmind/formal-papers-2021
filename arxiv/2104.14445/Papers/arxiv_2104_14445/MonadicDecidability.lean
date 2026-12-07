@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dominik Kirst, Dominique Larchey-Wendling,
    "Trakhtenbrot's Theorem in Coq: Finite Model Theory through the Constructive Lens",
-   arXiv:2104.14445 (v1), https://arxiv.org/abs/2104.14445, DOI:
+   arXiv:2104.14445 (v5), https://arxiv.org/abs/2104.14445, DOI:
    https://doi.org/10.46298/lmcs-18(2:17)2022. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -19,7 +19,7 @@ import all «Papers».arxiv_2104_14445.DiscreteModels
 /-!
 # Decidability of Monadic and Propositional Finite Satisfiability
 
-This module formalizes Section 5.1 of Kirst and Larchey-Wendling (`arXiv:2104.14445v1`):
+This module formalizes Section 5.1 of Kirst and Larchey-Wendling (`arXiv:2104.14445v5`):
 monadic and propositional first-order signatures, decidability of finite satisfiability over a fixed
 finite discrete domain (`fsatIn_dec`, Lemma 5.1), characterization of discrete finite satisfiability
 via `Fin n` (`fsat'_iff_exists_fin`, Lemma 5.2), decidability of unary relational monadic `FSAT`

@@ -1,5 +1,7 @@
 # Ergodicity and Totality of Partitions Associated with the RSK Correspondence
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of A. M. Vershik and N. V. Tsilevich,
 *Ergodicity and totality of partitions associated with the RSK correspondence*
 (`arXiv:2101.06080v1`, 2021).

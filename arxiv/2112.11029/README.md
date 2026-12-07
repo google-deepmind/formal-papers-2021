@@ -1,7 +1,9 @@
-# A Homeomorphism Theorem for Sums of Translates (`arXiv:2112.11029v1`)
+# A Homeomorphism Theorem for Sums of Translates (`arXiv:2112.11029v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Bálint Farkas, Béla Nagy, and Szilárd Gy. Révész,
-*A homeomorphism theorem for sums of translates* (`arXiv:2112.11029v1`, compiled source
+*A homeomorphism theorem for sums of translates* (`arXiv:2112.11029v3`, compiled source
 `homeo-arxiv-revision-final.tex`).
 
 ## Source & Attribution
@@ -9,7 +11,7 @@ Lean 4 formalization of Bálint Farkas, Béla Nagy, and Szilárd Gy. Révész,
 - **Title**: *A homeomorphism theorem for sums of translates*
 - **Author(s)**: Bálint Farkas, Béla Nagy, Szilárd Gy. Révész
 - **Copyright**: Copyright © 2021 Bálint Farkas, Béla Nagy, Szilárd Gy. Révész (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2112.11029 (`arXiv:2112.11029v1`); arXiv math.CA
+- **Source**: https://arxiv.org/abs/2112.11029 (`arXiv:2112.11029v3`); arXiv math.CA
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -17,7 +19,7 @@ Lean 4 formalization of Bálint Farkas, Béla Nagy, and Szilárd Gy. Révész,
 ## Scope & Verification
 
 - **Coverage**: All compiled definitions, lemmas, propositions, theorems, corollaries, remarks, and
-  examples across Sections 1–10 of `arXiv:2112.11029v1` are formalized in full with zero `sorry`s
+  examples across Sections 1–10 of `arXiv:2112.11029v3` are formalized in full with zero `sorry`s
   under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), including Examples
   8.1–8.3, Videnskii's theorem (Theorem 9.1), abstract and trigonometric moving-node Lagrange and
   Hermite--Fejér interpolation (Subsections 9.1–9.4), Bojanov's classical and generalized extremal
@@ -25,7 +27,7 @@ Lean 4 formalization of Bálint Farkas, Béla Nagy, and Szilárd Gy. Révész,
   corollary (Corollary 10.4, formalized with the tacit distinctness hypothesis `x ≠ y`).
 - **Namespace**: All declarations are placed in `namespace Papers.arxiv_2112_11029` and exported by
   `Papers/arxiv_2112_11029.lean`.
-- **Minor statement adjustments**: Minor statement discrepancies observed in `arXiv:2112.11029v1`
+- **Minor statement adjustments**: Minor statement discrepancies observed in `arXiv:2112.11029v3`
   are documented with formal counterexamples and sharp repaired statements under
   `## Formalization Notes` below.
 
@@ -56,7 +58,7 @@ Lean 4 formalization of Bálint Farkas, Béla Nagy, and Szilárd Gy. Révész,
 ## Formalization Notes
 
 The items below record minor, repairable mathematical discrepancies observed in compiled statements
-of `arXiv:2112.11029v1` (`homeo-arxiv-revision-final.tex`). In each
+of `arXiv:2112.11029v3` (`homeo-arxiv-revision-final.tex`). In each
 case, we formalize a concrete counterexample under standard Lean axioms together with the sharp
 repaired theorem and all downstream consequences.
 

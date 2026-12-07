@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sarth Chavan,
-   "An elementary proof of Ramanujan's identity for odd zeta values", arXiv:2104.13223v1
+   "An elementary proof of Ramanujan's identity for odd zeta values", arXiv:2104.13223v4
    (2021-04-26), https://arxiv.org/abs/2104.13223. Original paper copyright (c) 2021 Sarth Chavan,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -17,7 +17,7 @@ public import Papers.arxiv_2104_13223.Preliminaries
 
 This module formalizes Eqs. ``, ``, and `` in Section 3
 (lines 293–309) of Sarth Chavan, *An elementary proof of Ramanujan's identity for odd zeta values*
-(`arXiv:2104.13223v1`, `2021-04-26`, `main.tex`), establishing:
+(`arXiv:2104.13223v4`, `2021-04-26`, `main.tex`), establishing:
 1. the symmetry folding of the even-index Bernoulli convolution
    $$\sum_{k=0}^{2m} \frac{(-1)^{k-1} B_{2k} B_{4m-2k}}{(2k)!(4m-2k)!} =
      -\frac{2 B_{4m}}{(4m)!} + \frac{(-1)^{m-1} B_{2m}^2}{(2m)!^2} +
@@ -60,7 +60,7 @@ This module formalizes Eqs. ``, ``, and `` in Section 3
 
 ## Formalization Notes
 
-* In `arXiv:2104.13223v1` (`2021-04-26`, `main.tex`), Section 3,
+* In `arXiv:2104.13223v4` (`2021-04-26`, `main.tex`), Section 3,
   Eqs. `` (lines 304–306) and `` (line 308) both write
   $-\frac{B_{4m}}{(4m)!}$ for the boundary term where the true coefficient is
   $-\frac{2 B_{4m}}{(4m)!}$: in Eq. ``,

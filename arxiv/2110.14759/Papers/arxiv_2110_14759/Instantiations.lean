@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Đ. Khuê Lê-Huu, Karteek Alahari,
    "Regularized Frank-Wolfe for Dense CRFs: Generalizing Mean Field and Beyond",
-   arXiv:2110.14759 (v1), https://arxiv.org/abs/2110.14759. Original paper copyright (c) 2021
+   arXiv:2110.14759 (v2), https://arxiv.org/abs/2110.14759. Original paper copyright (c) 2021
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -30,7 +30,7 @@ import TauCeti.Analysis.Convex.Function.Topology
 # Regularized Frank-Wolfe Instantiations: `ℓ₂`FW, `e`FW, Mean Field, and CCCP
 
 Formalization of Sections 3.3, 3.4, 4.1, Appendix A.3, and Appendices D.1–D.2 of Lê-Huu and Alahari
-(`arXiv:2110.14759v1`). All results hold under standard Lean axioms.
+(`arXiv:2110.14759v2`). All results hold under standard Lean axioms.
 
 ## Main declarations
 
@@ -53,17 +53,17 @@ Formalization of Sections 3.3, 3.4, 4.1, Appendix A.3, and Appendices D.1–D.2 
 
 ## Source correspondence
 
-- `arXiv:2110.14759v1`, Section 3.3 (`sec:instantiations`, `eq:update-l2-FW`,
+- `arXiv:2110.14759v2`, Section 3.3 (`sec:instantiations`, `eq:update-l2-FW`,
   `eq:update-entropy-FW`): Euclidean Frank-Wolfe (`ℓ₂`FW) and Entropic Frank-Wolfe (`e`FW) updates.
-- `arXiv:2110.14759v1`, Section 3.4 (`sec:special-cases`, `eq:mean-field-parallel`): parallel mean
+- `arXiv:2110.14759v2`, Section 3.4 (`sec:special-cases`, `eq:mean-field-parallel`): parallel mean
   field as `e`FW with `λ = 1`, `α_k = 1`, and equivalence of unit-step generalized Frank-Wolfe with
   the concave-convex procedure (CCCP).
-- `arXiv:2110.14759v1`, Section 4.1 (`sec:convergence-analysis`): `‖P‖₂`-semi-concavity of the
+- `arXiv:2110.14759v2`, Section 4.1 (`sec:convergence-analysis`): `‖P‖₂`-semi-concavity of the
   continuous CRF energy, `1`-strong convexity of negative entropy on the product simplex, `O(1/k)`
   convergence of `ℓ₂`FW / `e`FW, and convergence of damped mean field.
-- `arXiv:2110.14759v1`, Appendix A.3: Kronecker-product decomposition of Gaussian dense CRF
+- `arXiv:2110.14759v2`, Appendix A.3: Kronecker-product decomposition of Gaussian dense CRF
   potentials and Convergent Mean Field splittings 1 & 2.
-- `arXiv:2110.14759v1`, Appendix D.1 (`sec:lfw-details`, Lemma 5) and Appendix D.2
+- `arXiv:2110.14759v2`, Appendix D.1 (`sec:lfw-details`, Lemma 5) and Appendix D.2
   (`sec:efw-details`, Lemma 6 `lem:entropy-conjugate`): sorting-threshold simplex projection and
   softmax subproblem optimality.
 -/

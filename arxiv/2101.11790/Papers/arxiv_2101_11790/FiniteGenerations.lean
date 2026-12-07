@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Labib Haddad, "A propos des nombres de
-   Conway: Lettre \`a un ami", arXiv:2101.11790 (v1), https://arxiv.org/abs/2101.11790. Original
+   Conway: Lettre \`a un ami", arXiv:2101.11790 (v2), https://arxiv.org/abs/2101.11790. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 # Finite Generations, the Dyadic Ring, and Real Numbers in Conway Numbers
 
 This module formalizes Section 8 (*Les générations finies*) of Labib Haddad's *A propos des
-nombres de Conway : Lettre à un ami* (`arXiv:2101.11790v1`), proving the natural and integer
+nombres de Conway : Lettre à un ami* (`arXiv:2101.11790v2`), proving the natural and integer
 embeddings, exact cardinalities `|S_n| = 2^n`, the identification of `T_ω` with the ring of dyadic
 rationals `ℤ[1/2]`, and the ordered-field isomorphism between Haddad's real surreals and `ℝ`.
 

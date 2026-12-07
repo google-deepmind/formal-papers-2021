@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Jixiang Zhang and Yinfei Xu, "Age of Information in Relay-Assisted Status Updating Systems",
-arXiv:2107.01833 (v1), https://arxiv.org/abs/2107.01833. Original paper copyright (c) 2021 Jixiang
+arXiv:2107.01833 (v2), https://arxiv.org/abs/2107.01833. Original paper copyright (c) 2021 Jixiang
 Zhang and Yinfei Xu, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ carriers, microscopic Bernoulli channel-outcome weights, bridges to `Probability
 (`innovationKernel`, `Kernel.Invariant`, `TauCeti.Probability.markovChainLaw`), `PMF`, Bochner
 expectation, and `ProbabilityTheory.variance`, together with finite geometric and
 arithmetico-geometric summation identities and infinite power-series moment identities used across
-all sections of `arXiv:2107.01833v1` under standard Lean axioms.
+all sections of `arXiv:2107.01833v2` under standard Lean axioms.
 
 ## Main declarations
 
@@ -51,10 +51,10 @@ all sections of `arXiv:2107.01833v1` under standard Lean axioms.
 
 ## Source correspondence
 
-* Sections II–IV and Appendices A–E of `arXiv:2107.01833v1`: system parameters $\delta$, $\eta$,
+* Sections II–IV and Appendices A–E of `arXiv:2107.01833v2`: system parameters $\delta$, $\eta$,
   $\delta_1$, $\delta_3$, valid age-state spaces, microscopic slot outcomes, and finite geometric
   and arithmetico-geometric sum identities.
-* Section V and Appendix F of `arXiv:2107.01833v1`: falling-factorial power series and discrete Age
+* Section V and Appendix F of `arXiv:2107.01833v2`: falling-factorial power series and discrete Age
   of Information expectation, second moment, and variance.
 
 ## Formalization Notes

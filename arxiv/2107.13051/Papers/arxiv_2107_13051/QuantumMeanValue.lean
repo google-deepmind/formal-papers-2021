@@ -27,7 +27,7 @@ import Mathlib.LinearAlgebra.Matrix.Block
 # Quantum Circulant Graph Mean-Value, Scattering, and Minor-Determinant Lemmas
 
 This module provides the matrix-analytic and time-average building blocks for Section 5
-(`Quantum Circulant Graphs`) of Engelthaler, Hellerman, and Hudgins (`arXiv:2107.13051v1`):
+(`Quantum Circulant Graphs`) of Engelthaler, Hellerman, and Hudgins (`arXiv:2107.13051v2`):
 
 1. **2×2 Discrete Fourier Transform vertex scattering matrix (`dft2`)**: defines the unitary
    `2 × 2` DFT matrix `dft2` (`\eqref{eq:DFTmatrix}`), proving `dft2ᴴ = dft2`,
@@ -72,9 +72,9 @@ All proofs hold under standard Lean axioms.
 
 ## Source correspondence
 
-- `arXiv:2107.13051` (`arXiv:2107.13051v1`, Section 5, `\eqref{eq:DFTmatrix}`):
+- `arXiv:2107.13051` (`arXiv:2107.13051v2`, Section 5, `\eqref{eq:DFTmatrix}`):
   `dft2`, `dft2_mul_conjTranspose`, `dft2_mem_unitaryGroup`, `det_dft2`.
-- `arXiv:2107.13051` (`arXiv:2107.13051v1`, Section 5, `\eqref{eq:varianceeq}`
+- `arXiv:2107.13051` (`arXiv:2107.13051v2`, Section 5, `\eqref{eq:varianceeq}`
   background): `tendsto_timeAvg_norm_sum_exp_sq`, `tendsto_timeAvg_norm_sum_exp_sq_real`,
   `det_eq_zero_of_outCount_ne_inCount`, `norm_det_sq_of_fourRegular_scattering`.
 

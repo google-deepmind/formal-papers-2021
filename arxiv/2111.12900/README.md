@@ -1,5 +1,7 @@
 # Quantum Speedup and Limitations on Matroid Property Problems
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Xiaowei Huang, Jingquan Luo, and Lvzhou Li,
 *"Quantum Speedup and Limitations on Matroid Property Problems"* (`arXiv:2111.12900`).
 
@@ -15,7 +17,7 @@ full `2^n`-bit matroid independence oracle `indepOracle M : Cslib.BitString (2 ^
 - **Title**: *Quantum Speedup and Limitations on Matroid Property Problems*
 - **Author(s)**: Xiaowei Huang, Jingquan Luo, Lvzhou Li
 - **Copyright**: Copyright © 2021 Xiaowei Huang, Jingquan Luo, Lvzhou Li (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2111.12900 (`arXiv:2111.12900`)
+- **Source**: https://arxiv.org/abs/2111.12900 (`arXiv:2111.12900v2`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

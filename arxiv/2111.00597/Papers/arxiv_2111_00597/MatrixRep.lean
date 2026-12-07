@@ -20,8 +20,8 @@ Matrix-vector representation of the reduced basis (RB) first-order optimality sy
 change-of-basis initial projection from the finite element (FE) space, and offline-online affine
 decompositions of system matrices, observation vectors, and the quadratic cost functional from
 Section 2.1.1 of Saskia Dietze and Martin A. Grepl, *"Reduced Order Model Predictive Control for
-Parametrized Parabolic Partial Differential Equations"* (`arXiv:2111.00597`, `2021-10-31`, compiled
-source `rb_mpc_arxiv.tex`).
+Parametrized Parabolic Partial Differential Equations"* (`arXiv:2111.00597v2`, updated
+`2022-10-25`, compiled source `rb_mpc_arxiv.tex`).
 
 ## Main declarations
 
@@ -40,14 +40,14 @@ source `rb_mpc_arxiv.tex`).
 ## Source correspondence
 
 - `rb_mpc_arxiv.tex`: Section 2.1.1
-  (`sec:Complexity_OffOnProcedure`, `eq:RB_MVRepresentation`, L539–602).
+  (`sec:Complexity_OffOnProcedure`, `eq:RB_MVRepresentation`, L591–654).
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -69,7 +69,7 @@ variable [AddCommMonoid Y] [Module ℝ Y]
 def rbExpand (ζ : Fin N → Y) (c : Fin N → ℝ) : Y := ∑ i : Fin N, c i • ζ i
 
 theorem rbExpand_def (ζ : Fin N → Y) (c : Fin N → ℝ) :
-    rbExpand ζ c = ∑ i : Fin N, c i • ζ i := rfl
+    rbExpand ζ c = ∑ i : Fin N, c i • ζ i := by rfl
 
 @[simp, grind =]
 theorem rbExpand_zero (ζ : Fin N → Y) : rbExpand ζ 0 = 0 := by simp [rbExpand_def]
@@ -161,10 +161,11 @@ def rbMassMatrix (ζ : Fin N → Y) : Matrix (Fin N) (Fin N) ℝ :=
   Matrix.gramMass S.embed.toLinearMap ζ
 
 theorem rbMassMatrix_def (ζ : Fin N → Y) :
-    S.rbMassMatrix ζ = Matrix.gramMass S.embed.toLinearMap ζ := rfl
+    S.rbMassMatrix ζ = Matrix.gramMass S.embed.toLinearMap ζ := by rfl
 
 @[simp, grind =] theorem rbMassMatrix_apply (ζ : Fin N → Y) (i j : Fin N) :
-    S.rbMassMatrix ζ i j = S.mass (ζ j) (ζ i) := rfl
+    S.rbMassMatrix ζ i j = S.mass (ζ j) (ζ i) := by
+  rw [rbMassMatrix_def, mass_def]; rfl
 
 theorem isSymm_rbMassMatrix (ζ : Fin N → Y) : (S.rbMassMatrix ζ).IsSymm :=
   Matrix.isSymm_gramMass S.embed.toLinearMap ζ
@@ -197,10 +198,11 @@ theorem isUnit_rbMassMatrix {ζ : Fin N → Y} (hli : LinearIndependent ℝ ζ)
 def rbObsMatrix (ζ : Fin N → Y) : Matrix (Fin N) (Fin N) ℝ := Matrix.gramMass S.obs.toLinearMap ζ
 
 theorem rbObsMatrix_def (ζ : Fin N → Y) :
-    S.rbObsMatrix ζ = Matrix.gramMass S.obs.toLinearMap ζ := rfl
+    S.rbObsMatrix ζ = Matrix.gramMass S.obs.toLinearMap ζ := by rfl
 
 @[simp, grind =] theorem rbObsMatrix_apply (ζ : Fin N → Y) (i j : Fin N) :
-    S.rbObsMatrix ζ i j = S.obsInner (ζ j) (ζ i) := rfl
+    S.rbObsMatrix ζ i j = S.obsInner (ζ j) (ζ i) := by
+  rw [rbObsMatrix_def, obsInner_def]; rfl
 
 theorem isSymm_rbObsMatrix (ζ : Fin N → Y) : (S.rbObsMatrix ζ).IsSymm :=
   Matrix.isSymm_gramMass S.obs.toLinearMap ζ
@@ -224,10 +226,10 @@ def rbStiffnessMatrix (ζ : Fin N → Y) : Matrix (Fin N) (Fin N) ℝ :=
   Matrix.galerkinStiffness S.a.toLinearMap₁₂ ζ
 
 theorem rbStiffnessMatrix_def (ζ : Fin N → Y) :
-    S.rbStiffnessMatrix ζ = Matrix.galerkinStiffness S.a.toLinearMap₁₂ ζ := rfl
+    S.rbStiffnessMatrix ζ = Matrix.galerkinStiffness S.a.toLinearMap₁₂ ζ := by rfl
 
 @[simp, grind =] theorem rbStiffnessMatrix_apply (ζ : Fin N → Y) (i j : Fin N) :
-    S.rbStiffnessMatrix ζ i j = S.a (ζ j) (ζ i) := rfl
+    S.rbStiffnessMatrix ζ i j = S.a (ζ j) (ζ i) := by rfl
 
 theorem mulVec_rbStiffnessMatrix_apply (ζ : Fin N → Y) (c : Fin N → ℝ) (i : Fin N) :
     (S.rbStiffnessMatrix ζ *ᵥ c) i = S.a (rbExpand ζ c) (ζ i) :=
@@ -254,10 +256,10 @@ def rbStepMatrix (ζ : Fin N → Y) : Matrix (Fin N) (Fin N) ℝ :=
   Matrix.galerkinStiffness S.stepForm.toLinearMap₁₂ ζ
 
 theorem rbStepMatrix_def (ζ : Fin N → Y) :
-    S.rbStepMatrix ζ = Matrix.galerkinStiffness S.stepForm.toLinearMap₁₂ ζ := rfl
+    S.rbStepMatrix ζ = Matrix.galerkinStiffness S.stepForm.toLinearMap₁₂ ζ := by rfl
 
 @[simp, grind =] theorem rbStepMatrix_apply (ζ : Fin N → Y) (i j : Fin N) :
-    S.rbStepMatrix ζ i j = S.stepForm (ζ j) (ζ i) := rfl
+    S.rbStepMatrix ζ i j = S.stepForm (ζ j) (ζ i) := by rfl
 
 theorem rbStepMatrix_eq_add (ζ : Fin N → Y) :
     S.rbStepMatrix ζ = S.rbMassMatrix ζ + S.τ • S.rbStiffnessMatrix ζ := by
@@ -300,10 +302,10 @@ theorem isUnit_rbStepMatrix_transpose {ζ : Fin N → Y} (hli : LinearIndependen
 def rbControlMatrix (ζ : Fin N → Y) : Matrix (Fin N) (Fin m) ℝ := Matrix.of fun i j ↦ S.b j (ζ i)
 
 theorem rbControlMatrix_def (ζ : Fin N → Y) :
-    S.rbControlMatrix ζ = Matrix.of fun i j ↦ S.b j (ζ i) := rfl
+    S.rbControlMatrix ζ = Matrix.of fun i j ↦ S.b j (ζ i) := by rfl
 
 @[simp, grind =] theorem rbControlMatrix_apply (ζ : Fin N → Y) (i : Fin N) (j : Fin m) :
-    S.rbControlMatrix ζ i j = S.b j (ζ i) := rfl
+    S.rbControlMatrix ζ i j = S.b j (ζ i) := by rfl
 
 theorem mulVec_rbControlMatrix_apply (ζ : Fin N → Y) (u : EuclideanSpace ℝ (Fin m)) (i : Fin N) :
     (S.rbControlMatrix ζ *ᵥ ⇑u) i = S.controlForm u (ζ i) := by
@@ -323,10 +325,10 @@ theorem toLp_transpose_mulVec_rbControlMatrix (ζ : Fin N → Y) (c : Fin N → 
 def rbDesiredObsVec (ζ : Fin N → Y) (y_d : Y) : Fin N → ℝ := fun i ↦ S.obsInner y_d (ζ i)
 
 theorem rbDesiredObsVec_def (ζ : Fin N → Y) (y_d : Y) :
-    S.rbDesiredObsVec ζ y_d = fun i ↦ S.obsInner y_d (ζ i) := rfl
+    S.rbDesiredObsVec ζ y_d = fun i ↦ S.obsInner y_d (ζ i) := by rfl
 
 @[simp, grind =] theorem rbDesiredObsVec_apply (ζ : Fin N → Y) (y_d : Y) (i : Fin N) :
-    S.rbDesiredObsVec ζ y_d i = S.obsInner y_d (ζ i) := rfl
+    S.rbDesiredObsVec ζ y_d i = S.obsInner y_d (ζ i) := by rfl
 
 theorem rbDesiredObsVec_add (ζ : Fin N → Y) (y₁ y₂ : Y) :
     S.rbDesiredObsVec ζ (y₁ + y₂) = S.rbDesiredObsVec ζ y₁ + S.rbDesiredObsVec ζ y₂ := by
@@ -352,14 +354,16 @@ def rbDesiredObsGram {Q_yd : ℕ} (y_d_q : Fin Q_yd → Y) : Matrix (Fin Q_yd) (
   Matrix.of fun p q ↦ S.obsInner (y_d_q p) (y_d_q q)
 
 theorem rbDesiredObsGram_def {Q_yd : ℕ} (y_d_q : Fin Q_yd → Y) :
-    S.rbDesiredObsGram y_d_q = Matrix.of fun p q ↦ S.obsInner (y_d_q p) (y_d_q q) := rfl
+    S.rbDesiredObsGram y_d_q = Matrix.of fun p q ↦ S.obsInner (y_d_q p) (y_d_q q) := by rfl
 
 @[simp, grind =] theorem rbDesiredObsGram_apply {Q_yd : ℕ} (y_d_q : Fin Q_yd → Y) (p q : Fin Q_yd) :
-    S.rbDesiredObsGram y_d_q p q = S.obsInner (y_d_q p) (y_d_q q) := rfl
+    S.rbDesiredObsGram y_d_q p q = S.obsInner (y_d_q p) (y_d_q q) := by rfl
 
 theorem rbDesiredObsGram_eq_rbObsMatrix {Q_yd : ℕ} (y_d_q : Fin Q_yd → Y) :
     S.rbDesiredObsGram y_d_q = S.rbObsMatrix y_d_q := by
-  ext p q; exact S.obsInner_comm (y_d_q p) (y_d_q q)
+  ext p q
+  rw [rbDesiredObsGram_apply, rbObsMatrix_apply]
+  exact S.obsInner_comm (y_d_q p) (y_d_q q)
 
 theorem isSymm_rbDesiredObsGram {Q_yd : ℕ} (y_d_q : Fin Q_yd → Y) :
     (S.rbDesiredObsGram y_d_q).IsSymm := by
@@ -722,7 +726,7 @@ theorem costFunctional_rbExpand_eq (hK : 0 < K) (ζ : Fin N → Y) (y_d : Fin K 
   rw [costFunctional_def]; simp only [S.obsInner_rbExpand_sub_self]
 
 /-- Full offline-online affine-decomposed quadratic evaluation of the reduced basis cost
-functional (`rb_mpc_arxiv.tex`, L590–598) when `y_d k = ∑ q, Θ_yd k q • y_d_q q`. -/
+functional (`rb_mpc_arxiv.tex`, L640–650) when `y_d k = ∑ q, Θ_yd k q • y_d_q q`. -/
 theorem costFunctional_rbExpand_affine_eq (hK : 0 < K) {Q_yd : ℕ} (ζ : Fin N → Y)
     (y_d : Fin K → Y) (Θ_yd : Fin K → Fin Q_yd → ℝ) (y_d_q : Fin Q_yd → Y)
     (hy_d : ∀ k, y_d k = ∑ q, Θ_yd k q • y_d_q q)

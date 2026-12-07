@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Na Tang, Hongying Tang, Tho Le-Ngoc,
    Baoqing Li, and Xiaobing Yuan, "Lifetime Maximization for UAV-Enabled Cognitive-NOMA IoT
-   Networks: Joint Location, Power, and Decoding Order Optimization", arXiv:2110.01133 (v1),
+   Networks: Joint Location, Power, and Decoding Order Optimization", arXiv:2110.01133 (v2),
    https://arxiv.org/abs/2110.01133. Original paper copyright (c) 2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -20,7 +20,7 @@ import Mathlib.Data.Fintype.Card
 /-!
 # Binary-Order Reformulation and Decoding-Order Equivalence
 
-This module formalizes Section IV-A and Appendices B–D of `arXiv:2110.01133v1` (Na Tang, Hongying
+This module formalizes Section IV-A and Appendices B–D of `arXiv:2110.01133v2` (Na Tang, Hongying
 Tang, Tho Le-Ngoc, Baoqing Li, and Xiaobing Yuan), establishing the exact equivalence between the
 permutation-based formulation (`IsFeasibleP2`) and the binary-matrix reformulation (`IsFeasibleP3`)
 via transitive tournaments on `Fin K`:
@@ -55,7 +55,7 @@ via transitive tournaments on `Fin K`:
 
 ## Source correspondence
 
-Read against `IEEEtran.tex` (`arXiv:2110.01133v1`):
+Read against `IEEEtran.tex` (`arXiv:2110.01133v2`):
 
 * Section IV-A (Problem (24), `IEEEtran.tex:634–645`): `alphaDigraph`,
   `isTournament_and_isTrans_alphaDigraph`, `alpha_mul_le_of_isBinaryOrder`.

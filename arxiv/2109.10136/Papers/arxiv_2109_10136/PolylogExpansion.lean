@@ -65,10 +65,9 @@ this module are proved under standard Lean axioms.
 ## Source correspondence
 
 - `siegel_arxiv_v3.tex` (`arXiv:2109.10136v3`):
-  - Sections 4.1–4.2 (Lemma 4 `\label{lemdev}`, `\label{eqdefsninf}`, `\label{eqdefVzero}`,
-    `\label{eqdefVinf}`, lines 1027–1155): polylogarithm expansions of $S_{n,p}^{[\infty]}$,
+  - Sections 4.1–4.2 (Lemma 4, lines 1134–1294): polylogarithm expansions of $S_{n,p}^{[\infty]}$,
     $S_{n,p}^{[0]}$, and $S_{n,p}$, and degree bounds on $V_p^{[\infty]}$, $V_p^{[0]}$, $V_p$.
-  - Section 4.4 (`\label{lemasy}`, lines 1235–1308): termwise iterated derivatives of the
+  - Section 4.4 (Lemma 6, lines 1353–1448): termwise iterated derivatives of the
     analytic polylogarithm expansions at $|z| = 1$, $z \neq 1$.
 
 ## Formalization notes

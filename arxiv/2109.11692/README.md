@@ -1,5 +1,7 @@
 # `arxiv-2109.11692`: Dimension-Free Rates for Natural Policy Gradient in Multi-Agent Reinforcement Learning
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Carlo Alfano and Patrick Rebeschini, *"Dimension-Free Rates for
 Natural Policy Gradient in Multi-Agent Reinforcement Learning"* (`arXiv:2109.11692v1`,
 `MARL_NPG.tex`).

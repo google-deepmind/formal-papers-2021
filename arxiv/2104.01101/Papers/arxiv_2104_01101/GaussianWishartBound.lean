@@ -31,7 +31,7 @@ import TauCeti.Probability.Distributions.Wishart.Inverse.Moments
 This module establishes the Frobenius-norm orthogonal projection identities and the
 Gaussian–Wishart inverse-trace expectation bound supporting Section 5 (``)
 of Linjian Ma and Edgar Solomonik, *Fast and Accurate Randomized Algorithms for Low-rank Tensor
-Decompositions* (`arXiv:2104.01101v1`), under standard Lean axioms:
+Decompositions* (`arXiv:2104.01101v2`), under standard Lean axioms:
 
 1. **Frobenius-norm orthogonal identities (`frobenius_norm_sq_eq_trace_transpose_mul_self`,
    `frobenius_norm_sq_eq_sum_sq_entries`, `frobenius_norm_sq_sub_orth_proj_le`,

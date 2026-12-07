@@ -24,7 +24,7 @@ import Mathlib.Tactic
 # Intertwining Relations for $K$-Operators and Constant $K$-Matrices of $U_q(\mathfrak{sl}_2)$
 
 This module formalizes Subsections 3.4 and 3.5 of Pascal Baseilhac,
-*Freidel--Maillet type presentations of $U_q(sl_2)$* (`arXiv:2106.11715v1`,
+*Freidel--Maillet type presentations of $U_q(sl_2)$* (`arXiv:2106.11715v2`,
 `main.tex` lines 1298--1451) under standard Lean axioms.
 
 ## Main declarations

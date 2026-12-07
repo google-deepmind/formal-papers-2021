@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hampus Engsner, "Least Squares Monte Carlo
-   applied to Dynamic Monetary Utility Functions", arXiv:2101.10947 (v1),
+   applied to Dynamic Monetary Utility Functions", arXiv:2101.10947 (v2),
    https://arxiv.org/abs/2101.10947. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,17 +25,17 @@ import Mathlib.Probability.StrongLaw
 This module develops the conditional $L^2$-norm calculus, normal-equation optimality of the
 population $L^2$ projection, and the Cost-of-Capital dynamic utility properties from Sections 3.1
 and 6 of Hampus Engsner, *Least Squares Monte Carlo applied to Dynamic Monetary Utility Functions*
-(`arXiv:2101.10947v1`):
+(`arXiv:2101.10947v2`):
 
 1. **Conditional $L^2$-norm calculus and orthogonal projection optimality**: Minkowski triangle
    inequality `condL2Norm_add_le`, `condL2Norm_sub_le`, scalar homogeneity `condL2Norm_const_smul`,
    determinism under independence `condL2Norm_ae_eq_const_of_indep`, and normal-equation optimality
    `integral_sq_sub_idealProjection_le`.
 2. **Cost-of-Capital utility structure and conditional $L^1$-Lipschitz bounds**: threshold
-   monotonicity `monotone_costOfCapital_threshold` (`\label{lem:R_monotonicity}`), proof that
+   monotonicity `monotone_costOfCapital_threshold` (Lemma 9), proof that
    `costOfCapitalUtility` forms a dynamic monetary utility function
    `costOfCapitalUtility_isDynamicMonetaryUtility`, and conditional-$L^1$ Lipschitz preservation
-   `condL1Lipschitz_costOfCapitalUtility` (`\label{lem:noname1}`).
+   `condL1Lipschitz_costOfCapitalUtility` (Lemma 4).
 
 ## Main declarations
 
@@ -50,13 +50,13 @@ and 6 of Hampus Engsner, *Least Squares Monte Carlo applied to Dynamic Monetary 
 
 ## Source correspondence
 
-Source file: `HampusEngsner_20210412.tex` (`arXiv:2101.10947v1`):
+Source file: `HampusEngsner_20210412.tex` (`arXiv:2101.10947v2`):
 
-* `\label{lem:noname1}`: `condL1Lipschitz_costOfCapitalUtility`.
-* `\label{lem:R_monotonicity}`: `monotone_costOfCapital_threshold`.
+* Lemma 4: `condL1Lipschitz_costOfCapitalUtility`.
+* Lemma 9: `monotone_costOfCapital_threshold`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory ProbabilityTheory Set
 open scoped ENNReal Matrix Topology
@@ -380,7 +380,7 @@ theorem integral_sq_sub_idealProjection_le {P : Measure Ω} {d : ℕ}
     ring
   have hnonneg : 0 ≤ ∫ ω, (Phat ω - B ω) ^ 2 ∂P := integral_nonneg fun ω ↦ sq_nonneg _
   dsimp [Phat, B, β] at hpyth hnonneg
-  simp only [idealProjection_apply]
+  simp only [idealProjection_apply] at hpyth hnonneg ⊢
   linarith
 
 end CondL2Calculus
@@ -401,7 +401,7 @@ private lemma max_sub_zero_sub_le_of_le {r1 r2 x : ℝ} (h : r1 ≤ r2) :
       linarith
     · simp [max_eq_left (sub_nonneg.mpr h2.le), max_eq_left (sub_nonneg.mpr h1.le)]
 
-/-- **Threshold monotonicity (`\label{lem:R_monotonicity}`)**: for `R₁ ≤ R₂` a.s., `X ∈ L¹(ℙ)`, and
+/-- **Threshold monotonicity (Lemma 9)**: for `R₁ ≤ R₂` a.s., `X ∈ L¹(ℙ)`, and
 `0 ≤ η`,
 $$R_1 - \frac{1}{1 + \eta} \mathbb{E}[(R_1 - X)^+ \mid \mathcal{H}_t] \le
   R_2 - \frac{1}{1 + \eta} \mathbb{E}[(R_2 - X)^+ \mid \mathcal{H}_t] \quad \text{a.s.}$$ -/
@@ -469,7 +469,7 @@ private lemma memLp_two_condExp_pos_part {P : Measure Ω} [IsProbabilityMeasure 
 /-- **Cost-of-Capital utility is a dynamic monetary utility function**: for any dynamic monetary
 risk measure `ρ` and nonnegative margins `η : Fin T → ℝ`,
 `φ_t(Y) = ρ_t(-Y) - (1 + η_t)⁻¹ \mathbb{E}[(\rho_t(-Y) - Y)^+ \mid \mathcal{H}_t]`
-is a dynamic monetary utility function (`\label{def:dynutil}`). -/
+is a dynamic monetary utility function (Definition 2). -/
 theorem costOfCapitalUtility_isDynamicMonetaryUtility {P : Measure Ω} [IsProbabilityMeasure P]
     {T : ℕ} {H : Fin (T + 1) → MeasurableSpace Ω} (hH : ∀ t, H t ≤ m0)
     {ρ : Fin T → (Ω → ℝ) → (Ω → ℝ)} (hρ : IsDynamicMonetaryRiskMeasure P H ρ)
@@ -535,7 +535,7 @@ theorem costOfCapitalUtility_isDynamicMonetaryUtility {P : Measure Ω} [IsProbab
     rw [costOfCapitalUtility_apply, h1, h2]
     simp
 
-/-- **Conditional $L^1$-Lipschitz preservation (`\label{lem:noname1}`)**: if a conditional monetary
+/-- **Conditional $L^1$-Lipschitz preservation (Lemma 4)**: if a conditional monetary
 risk measure `ρt` is conditional-$L^1$ $K$-Lipschitz, then `costOfCapitalUtility P mHt ρt ηt`
 is conditional-$L^1$ $(2K)$-Lipschitz for any `ηt ≥ 0`. -/
 theorem condL1Lipschitz_costOfCapitalUtility {P : Measure Ω} [IsProbabilityMeasure P]
@@ -746,7 +746,7 @@ theorem condL1Lipschitz_costOfCapitalUtility {P : Measure Ω} [IsProbabilityMeas
   rw [abs_le]
   constructor <;> linarith
 
-/-- **Conditional $L^1$-Lipschitz preservation (`\label{lem:noname1}`, $L^2(\mathcal{H}_{t+1})$
+/-- **Conditional $L^1$-Lipschitz preservation (Lemma 4, $L^2(\mathcal{H}_{t+1})$
 domain form)**: directly under `IsDynamicMonetaryRiskMeasure P H ρ` (without extending `ρ_t`
 outside $L^2(\mathcal{H}_{t+1})$), if `ρ_t` is conditional-$L^1$ `K`-Lipschitz on
 $L^2(\mathcal{H}_{t+1})$, then `costOfCapitalUtility P (H t.castSucc) (ρ t) (η t)` is

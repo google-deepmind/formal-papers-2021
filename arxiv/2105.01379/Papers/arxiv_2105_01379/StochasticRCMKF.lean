@@ -30,8 +30,10 @@ Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Main declarations
 
-- `Papers.arxiv_2105_01379.vecCrossMoment`: vector cross-moment matrix `E[X Y']` (companion to
-  `ProbabilityTheory.vecSecondMoment`).
+- `Papers.arxiv_2105_01379.vecCrossMoment`,
+  `Papers.arxiv_2105_01379.vecSecondMoment_eq_vecCov_add_vecMulVec_vecMean`:
+  vector cross-moment matrix `E[X Y']` and second-moment decomposition
+  `E[X X'] = Cov(X) + E[X] E[X]'` (companions to `ProbabilityTheory.vecSecondMoment`).
 - `Papers.arxiv_2105_01379.RCMKFShockIdx`, `Papers.arxiv_2105_01379.RCMKFShockSpace`,
   `Papers.arxiv_2105_01379.rcmkfShockFamily`, `Papers.arxiv_2105_01379.IsRCMKFSystem`:
   independent shock-index space and probability-space Conditions 1–3 (Eqs. 2.9–2.12).
@@ -53,7 +55,7 @@ Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source correspondence
 
-- Section 2.2 (``, Eqs. 2.9–2.16, Conditions 1–3) and Appendix B.
+- Section 2.2 (Eqs. 2.9–2.16, Conditions 1–3) and Appendix B.
 -/
 
 public section
@@ -170,39 +172,66 @@ end CrossMoments
 section SystemModel
 
 /-- Index type for all mutually independent primitive shocks of the RCMKF dynamic system. -/
-inductive RCMKFShockIdx : Type
-  | init | modeF (k : ℕ) | noiseF (k : ℕ) | modeH (k : ℕ) | noiseH (k : ℕ)
+@[ext] structure RCMKFShockIdx : Type where
+  /-- Encoded shock tag in `Unit ⊕ ℕ ⊕ ℕ ⊕ ℕ ⊕ ℕ`. -/
+  toSum : Unit ⊕ ℕ ⊕ ℕ ⊕ ℕ ⊕ ℕ
   deriving DecidableEq
 
+/-- Initial-state shock index `.init` in `RCMKFShockIdx`. -/
+abbrev RCMKFShockIdx.init : RCMKFShockIdx := ⟨Sum.inl ()⟩
+/-- State-transition mode shock index `.modeF k` in `RCMKFShockIdx`. -/
+abbrev RCMKFShockIdx.modeF (k : ℕ) : RCMKFShockIdx := ⟨Sum.inr (Sum.inl k)⟩
+/-- Process-noise shock index `.noiseF k` in `RCMKFShockIdx`. -/
+abbrev RCMKFShockIdx.noiseF (k : ℕ) : RCMKFShockIdx := ⟨Sum.inr (Sum.inr (Sum.inl k))⟩
+/-- Measurement mode shock index `.modeH k` in `RCMKFShockIdx`. -/
+abbrev RCMKFShockIdx.modeH (k : ℕ) : RCMKFShockIdx := ⟨Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))⟩
+/-- Measurement-noise shock index `.noiseH k` in `RCMKFShockIdx`. -/
+abbrev RCMKFShockIdx.noiseH (k : ℕ) : RCMKFShockIdx := ⟨Sum.inr (Sum.inr (Sum.inr (Sum.inr k)))⟩
+
+/-- Definitional eliminator for `RCMKFShockIdx`. -/
+@[expose, elab_as_elim]
+def RCMKFShockIdx.casesIdx {motive : RCMKFShockIdx → Sort*}
+    (hInit : motive RCMKFShockIdx.init)
+    (hModeF : ∀ k, motive (RCMKFShockIdx.modeF k))
+    (hNoiseF : ∀ k, motive (RCMKFShockIdx.noiseF k))
+    (hModeH : ∀ k, motive (RCMKFShockIdx.modeH k))
+    (hNoiseH : ∀ k, motive (RCMKFShockIdx.noiseH k))
+    (idx : RCMKFShockIdx) : motive idx :=
+  match idx with
+  | ⟨Sum.inl ()⟩ => hInit
+  | ⟨Sum.inr (Sum.inl k)⟩ => hModeF k
+  | ⟨Sum.inr (Sum.inr (Sum.inl k))⟩ => hNoiseF k
+  | ⟨Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))⟩ => hModeH k
+  | ⟨Sum.inr (Sum.inr (Sum.inr (Sum.inr k)))⟩ => hNoiseH k
+
 /-- Codomain family of primitive shocks indexed by `RCMKFShockIdx`. -/
-@[expose] def RCMKFShockSpace (n m S M : Type u) : RCMKFShockIdx → Type u
-  | .init => n → ℝ
-  | .modeF _ => S
-  | .noiseF _ => S → n → ℝ
-  | .modeH _ => M
-  | .noiseH _ => M → m → ℝ
+@[expose] def RCMKFShockSpace (n m S M : Type u) (idx : RCMKFShockIdx) : Type u :=
+  RCMKFShockIdx.casesIdx (motive := fun _ ↦ Type u)
+    (n → ℝ) (fun _ ↦ S) (fun _ ↦ S → n → ℝ) (fun _ ↦ M) (fun _ ↦ M → m → ℝ) idx
 
 /-- Scoped measurable space instance on `RCMKFShockSpace n m S M idx`. -/
 @[instance_reducible] scoped instance instMeasurableSpaceRCMKFShockSpace
-    (n m S M : Type u) [MeasurableSpace S] [MeasurableSpace M] :
-    ∀ idx : RCMKFShockIdx, MeasurableSpace (RCMKFShockSpace n m S M idx)
-  | .init => inferInstanceAs (MeasurableSpace (n → ℝ))
-  | .modeF _ => inferInstanceAs (MeasurableSpace S)
-  | .noiseF _ => inferInstanceAs (MeasurableSpace (S → n → ℝ))
-  | .modeH _ => inferInstanceAs (MeasurableSpace M)
-  | .noiseH _ => inferInstanceAs (MeasurableSpace (M → m → ℝ))
+    (n m S M : Type u) [MeasurableSpace S] [MeasurableSpace M]
+    (idx : RCMKFShockIdx) : MeasurableSpace (RCMKFShockSpace n m S M idx) :=
+  RCMKFShockIdx.casesIdx (motive := fun i ↦ MeasurableSpace (RCMKFShockSpace n m S M i))
+    (inferInstanceAs (MeasurableSpace (n → ℝ)))
+    (fun _ ↦ inferInstanceAs (MeasurableSpace S))
+    (fun _ ↦ inferInstanceAs (MeasurableSpace (S → n → ℝ)))
+    (fun _ ↦ inferInstanceAs (MeasurableSpace M))
+    (fun _ ↦ inferInstanceAs (MeasurableSpace (M → m → ℝ))) idx
 
 /-- Combined primitive shock family `(x₀, σF, vMode, σH, wMode)` indexed by `RCMKFShockIdx`. -/
 @[expose] def rcmkfShockFamily {n m S M : Type u} {Ω : Type*} (x₀ : Ω → n → ℝ)
-    (σF : ℕ → Ω → S) (vMode : ℕ → Ω → S → n → ℝ) (σH : ℕ → Ω → M) (wMode : ℕ → Ω → M → m → ℝ) :
-    (idx : RCMKFShockIdx) → Ω → RCMKFShockSpace n m S M idx
-  | .init => x₀ | .modeF k => σF k | .noiseF k => vMode k | .modeH k => σH k | .noiseH k => wMode k
+    (σF : ℕ → Ω → S) (vMode : ℕ → Ω → S → n → ℝ) (σH : ℕ → Ω → M) (wMode : ℕ → Ω → M → m → ℝ)
+    (idx : RCMKFShockIdx) : Ω → RCMKFShockSpace n m S M idx :=
+  RCMKFShockIdx.casesIdx (motive := fun i ↦ Ω → RCMKFShockSpace n m S M i)
+    x₀ σF vMode σH wMode idx
 
 theorem rcmkfShockFamily_def {n m S M : Type u} {Ω : Type*} (x₀ : Ω → n → ℝ) (σF : ℕ → Ω → S)
     (vMode : ℕ → Ω → S → n → ℝ) (σH : ℕ → Ω → M) (wMode : ℕ → Ω → M → m → ℝ) :
-    rcmkfShockFamily x₀ σF vMode σH wMode = fun idx ↦ match idx with
-      | .init => x₀ | .modeF k => σF k | .noiseF k => vMode k
-      | .modeH k => σH k | .noiseH k => wMode k := rfl
+    rcmkfShockFamily x₀ σF vMode σH wMode = fun idx ↦
+      RCMKFShockIdx.casesIdx (motive := fun i ↦ Ω → RCMKFShockSpace n m S M i)
+        x₀ σF vMode σH wMode idx := rfl
 
 @[simp, grind =] theorem rcmkfShockFamily_init {n m S M : Type u} {Ω : Type*} (x₀ : Ω → n → ℝ)
     (σF : ℕ → Ω → S) (vMode : ℕ → Ω → S → n → ℝ) (σH : ℕ → Ω → M) (wMode : ℕ → Ω → M → m → ℝ) :
@@ -434,10 +463,10 @@ theorem pastStateShocks_subset_pastObsShocks (k : ℕ) : pastStateShocks k ⊆ p
   Finset.subset_union_left
 
 theorem pastStateShocks_mono {j k : ℕ} (hjk : j ≤ k) : pastStateShocks j ⊆ pastStateShocks k := by
-  intro idx hidx; cases idx <;> simp at hidx ⊢ <;> omega
+  intro idx hidx; cases idx using RCMKFShockIdx.casesIdx <;> simp at hidx ⊢ <;> omega
 
 theorem pastObsShocks_mono {j k : ℕ} (hjk : j ≤ k) : pastObsShocks j ⊆ pastObsShocks k := by
-  intro idx hidx; cases idx <;> simp at hidx ⊢ <;> omega
+  intro idx hidx; cases idx using RCMKFShockIdx.casesIdx <;> simp at hidx ⊢ <;> omega
 
 /-- Predicate asserting that `Y : Ω → α` is a measurable function of the primitive shocks
 restricted to a finite index set `I : Finset RCMKFShockIdx`. -/
@@ -1325,15 +1354,17 @@ theorem exists_nondegenerate_rcmkfSystem :
   let φInit : Fin 4 → Fin 2 → ℝ := fun c ↦ μ₀ + rademacher4Pts c
   let φV : Fin 4 → Fin 2 → Fin 2 → ℝ := fun c s ↦ (if s = 0 then (1 : ℝ) else 2) • rademacher4Pts c
   let φW : Fin 4 → Fin 2 → Fin 2 → ℝ := fun c r ↦ (if r = 0 then (1 : ℝ) else 3) • rademacher4Pts c
-  let ν : (idx : RCMKFShockIdx) → Measure (RCMKFShockSpace (Fin 2) (Fin 2) (Fin 2) (Fin 2) idx)
-    | .init => uniformFin4.map φInit
-    | .modeF _ => twoModeProb (4 / 5 : ℝ≥0) (1 / 5 : ℝ≥0)
-    | .noiseF _ => uniformFin4.map φV
-    | .modeH _ => twoModeProb (3 / 4 : ℝ≥0) (1 / 4 : ℝ≥0)
-    | .noiseH _ => uniformFin4.map φW
+  let ν : (idx : RCMKFShockIdx) → Measure (RCMKFShockSpace (Fin 2) (Fin 2) (Fin 2) (Fin 2) idx) :=
+    RCMKFShockIdx.casesIdx
+      (motive := fun i ↦ Measure (RCMKFShockSpace (Fin 2) (Fin 2) (Fin 2) (Fin 2) i))
+      (uniformFin4.map φInit)
+      (fun _ ↦ twoModeProb (4 / 5 : ℝ≥0) (1 / 5 : ℝ≥0))
+      (fun _ ↦ uniformFin4.map φV)
+      (fun _ ↦ twoModeProb (3 / 4 : ℝ≥0) (1 / 4 : ℝ≥0))
+      (fun _ ↦ uniformFin4.map φW)
   have hU4 : IsProbabilityMeasure uniformFin4 := isProbabilityMeasure_uniformFin4
   have hProbν : ∀ idx, IsProbabilityMeasure (ν idx) := fun idx ↦ by
-    cases idx <;>
+    cases idx using RCMKFShockIdx.casesIdx <;>
       first | exact (Measure.isProbabilityMeasure_map_iff Measurable.of_discrete.aemeasurable).mpr
                 hU4
             | exact isProbabilityMeasure_twoModeProb (by norm_num)
@@ -1345,7 +1376,7 @@ theorem exists_nondegenerate_rcmkfSystem :
   let σH : ℕ → Ω → Fin 2 := fun k ω ↦ ω (.modeH k)
   let wMode : ℕ → Ω → Fin 2 → Fin 2 → ℝ := fun k ω ↦ ω (.noiseH k)
   have hfam : rcmkfShockFamily x₀ σF vMode σH wMode = fun idx (ω : Ω) ↦ ω idx := by
-    ext idx ω; cases idx <;> rfl
+    ext idx ω; cases idx using RCMKFShockIdx.casesIdx <;> rfl
   have hIndep : iIndepFun (rcmkfShockFamily x₀ σF vMode σH wMode) P := by
     rw [hfam]; exact iIndepFun_infinitePi (X := fun _ x ↦ x) (fun _ ↦ measurable_id)
   have hMeas : ∀ idx, Measurable (rcmkfShockFamily x₀ σF vMode σH wMode idx) := fun idx ↦ by

@@ -1,5 +1,7 @@
 # Recursive Prime Factorizations: Dyck Words as Numbers (`arXiv:2102.02777v4`)
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Ralph L. Childress, *Recursive Prime Factorizations: Dyck Words as Numbers* (`arXiv:2102.02777v4`, `RPFs.tex`), developed in `namespace Papers.arxiv_2102_02777` and exported from [`Papers/arxiv-2102.02777.lean`](Papers/arxiv_2102_02777/). All sound theorems, lemmas, propositions, and definitions are formalized under standard Lean axioms (conditional `𝕊` results take `(hS : Complex.SchanuelConjecture)` explicitly); literal integer-exponent clauses (`def:MostSignificantPrimeBase`, `def:Nonsurjective_Superrational_Spelling`) and surjectivity onto all of `𝕊` (`def:SuperrationalSpellingFunction`, `def:StdMinimalRPFSuperrationalInterpretation`, `def:StdDyckCompleteRationalInterpretation`) are refuted alongside sharp repairs over `ℚ` and `Set.range rpfRealEval` (see `## Formalization Notes`).
 
 ## Source & Attribution

@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2106.03057"
-  description: "Lean 4 formalization of \"Sharp lower bounds for moments of $\\zeta'(\\rho)$\" (arXiv:2106.03057)."
+  description: "Lean 4 formalization of \"Sharp lower bounds for moments of $\\zeta'(\\rho)$\" (arXiv:2106.03057v1)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -22,6 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2106.03057"
     source_category: "arxiv"
     arxiv: "2106.03057"
+    arxiv_version: "v1"
     submitted_date: "2021-06-06"
 
 classification:

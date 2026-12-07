@@ -33,7 +33,7 @@ import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.KantorovichRubinstein
 # Discrepancy Distance and Radial Test Space Duality
 
 This module formalizes the discrepancy distance and radial test function duality from Section 2 of
-Benedetto–Caglioti–Rossi (`arXiv:2110.08099v1`):
+Benedetto–Caglioti–Rossi (`arXiv:2110.08099v2`):
 
 1. **Discrepancy distance (`discrepancyDist`)** and **Proposition 2.1 (``)**:
    the supremum over closed balls of the discrepancy `|M[ρ₁](x, r) - M[ρ₂](x, r)|`, its

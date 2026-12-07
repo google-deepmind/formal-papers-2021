@@ -11,14 +11,19 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2103_09892.Sec2_InvolutionCases
-public import Papers.arxiv_2103_09892.Sec4_G15CosetSums
-public import Papers.arxiv_2103_09892.PrimeThree
+public import PaperLib.Combinatorics.MenonDifferenceSet.Drad
+public import PaperLib.Combinatorics.MenonDifferenceSet.PresentedGroups
+
+import Papers.arxiv_2103_09892.Defs
+import Papers.arxiv_2103_09892.Sec2_InvolutionCases
+import Papers.arxiv_2103_09892.Sec3_CharacterCases
+import Papers.arxiv_2103_09892.Sec4_G15CosetSums
+import Papers.arxiv_2103_09892.PrimeThree
 
 /-!
 # Main Theorem: Nonexistence of DRAD Difference Set Groups of Order $4p^2$
 
-This module proves Theorem 1.2 (`\label{thm2}`, `main.tex:122-124`) of Stephen P. Humphries and
+This module proves Theorem 1.2 (`main.tex:122-124`) of Stephen P. Humphries and
 Nathan L. Nicholson, *Difference sets disjoint from a subgroup II: groups of order $4p^2$*
 (`arXiv:2103.09892`): no finite group $G$ of order $4p^2$, where $p$ is an odd prime, admits a
 $(v, k, \lambda)$-DRAD difference set.
@@ -26,7 +31,7 @@ $(v, k, \lambda)$-DRAD difference set.
 The proof combines:
 - the unconditional $p = 3$ ($|G| = 36$) elimination in `PrimeThree.lean` (under standard Lean
   axioms); and
-- for $p \ge 5$, Iiams' classification `iiams_menon_classification` (`\label{thmii}`,
+- for $p \ge 5$, Iiams' classification `iiams_menon_classification` (Theorem 2.1,
   `main.tex:147-152`, proved via
   `Finset.IsMenonDifferenceSet.iiams_classification_four_mul_prime_sq` in
   `PaperLib.Combinatorics.MenonDifferenceSet.IiamsPillar`) together with the six individual
@@ -53,7 +58,7 @@ It also records sharpness and non-vacuity checks:
 ## Source correspondence
 
 - `main.tex` (`arXiv:2103.09892`):
-  - `\label{thm2}` (`main.tex:122-124, 873`): `no_drad_differenceSet_four_mul_prime_sq`,
+  - Theorem 1.2 (`main.tex:122-124, 873`): `no_drad_differenceSet_four_mul_prime_sq`,
     `no_drad_group_four_mul_prime_sq`, `no_drad_differenceSet_four_mul_prime_sq_ge_five`,
     `no_drad_group_four_mul_prime_sq_menon_params`.
   - `main.tex:120`: `drad_group_order_sixteen_witness`.
@@ -70,8 +75,8 @@ namespace Papers.arxiv_2103_09892
 open PresentedGroup PaperLib.Combinatorics.MenonDifferenceSet
 
 /-- For any odd prime `p ≥ 5` and any finite group `G` of order `4 * p ^ 2`, `G` admits no
-`(v, k, l)`-DRAD difference set `D` relative to any subgroup `H` (`\label{thm2}`,
-`main.tex:122-124, 873`, $p \ge 5$ branch via `\label{thmii}`). -/
+`(v, k, l)`-DRAD difference set `D` relative to any subgroup `H` (Theorem 1.2,
+`main.tex:122-124, 873`, $p \ge 5$ branch via Theorem 2.1). -/
 theorem no_drad_differenceSet_four_mul_prime_sq_ge_five {p v k l : ℕ} (hp : p.Prime)
     (hp_odd : Odd p) (hp5 : 5 ≤ p) {G : Type*} [Group G] [Fintype G] [DecidableEq G]
     (hcard : Fintype.card G = 4 * p ^ 2) {H : Subgroup G} {D : Finset G} :
@@ -101,7 +106,7 @@ theorem no_drad_differenceSet_four_mul_prime_sq_ge_five {p v k l : ℕ} (hp : p.
     exact not_isDradDifferenceSet_iiamsG16 hp hp_odd hf (e.isDradDifferenceSet_map_iff.mpr hD)
 
 /-- For every odd prime `p` and every finite group `G` of order `4 * p ^ 2`, `G` admits no
-`(v, k, l)`-DRAD difference set `D` relative to any subgroup `H` (`\label{thm2}`,
+`(v, k, l)`-DRAD difference set `D` relative to any subgroup `H` (Theorem 1.2,
 `main.tex:122-124`). -/
 theorem no_drad_differenceSet_four_mul_prime_sq {p v k l : ℕ} (hp : p.Prime)
     (hp_odd : Odd p) {G : Type*} [Group G] [Fintype G] [DecidableEq G]
@@ -117,7 +122,7 @@ theorem no_drad_differenceSet_four_mul_prime_sq {p v k l : ℕ} (hp : p.Prime)
     exact no_drad_differenceSet_four_mul_prime_sq_ge_five hp hp_odd hp5 hcard
 
 /-- There are no `(v, k, l)`-DRAD difference set groups of order `4 * p ^ 2` for any odd prime `p`
-(`\label{thm2}`, `main.tex:122-124`). -/
+(Theorem 1.2, `main.tex:122-124`). -/
 theorem no_drad_group_four_mul_prime_sq {p : ℕ} (hp : p.Prime) (hp_odd : Odd p)
     (v k l : ℕ) {G : Type*} [Group G] [Fintype G] [DecidableEq G]
     (hcard : Fintype.card G = 4 * p ^ 2) :
@@ -125,7 +130,7 @@ theorem no_drad_group_four_mul_prime_sq {p : ℕ} (hp : p.Prime) (hp_odd : Odd p
   fun ⟨_, _, hD⟩ ↦ no_drad_differenceSet_four_mul_prime_sq hp hp_odd hcard hD
 
 /-- Canonical Menon-parameter specialization: no finite group of order `4 * p ^ 2` for an odd
-prime `p` is a `(4 * p ^ 2, 2 * p ^ 2 - p, p ^ 2 - p)`-DRAD difference set group (`\label{thm2}`,
+prime `p` is a `(4 * p ^ 2, 2 * p ^ 2 - p, p ^ 2 - p)`-DRAD difference set group (Theorem 1.2,
 `main.tex:122-127`). -/
 theorem no_drad_group_four_mul_prime_sq_menon_params {p : ℕ} (hp : p.Prime) (hp_odd : Odd p)
     {G : Type*} [Group G] [Fintype G] [DecidableEq G] (hcard : Fintype.card G = 4 * p ^ 2) :

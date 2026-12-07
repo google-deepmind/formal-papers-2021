@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bruno Mera, Tomoki Ozawa, "Engineering
-   geometrically flat Chern bands with Fubini-Study K\"ahler structure", arXiv:2107.09039 (v1),
+   geometrically flat Chern bands with Fubini-Study K\"ahler structure", arXiv:2107.09039 (v2),
    https://arxiv.org/abs/2107.09039, DOI: https://doi.org/10.1103/PhysRevB.104.115160. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -34,7 +34,7 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 
 Bridge between the Bergman/Fubini–Study holomorphic projector construction of Sections 5–6 and
 the Kähler/flat-Kähler band geometry of Section 3 and Appendix C in Mera and Ozawa
-(`arXiv:2107.09039v1`), verified under standard Lean axioms (`propext`, `Classical.choice`,
+(`arXiv:2107.09039v2`), verified under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`):
 
 1. **Projector ↔ Bergman/Kähler geometry bridge**: for any entire nowhere-simultaneously-vanishing

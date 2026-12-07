@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Egor Lappo, Noah A. Rosenberg, "A lattice
    structure for ancestral configurations arising from the relationship between gene trees and
-   species trees", arXiv:2111.10456 (v1), https://arxiv.org/abs/2111.10456, DOI:
+   species trees", arXiv:2111.10456 (v3), https://arxiv.org/abs/2111.10456, DOI:
    https://doi.org/10.1016/j.dam.2023.09.033. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -19,7 +19,7 @@ This module formalizes evolutionary realizations $\mathcal{R}(G, S)$ and node/ro
 configurations $C(v, G, S, R)$, $C(v, G, S)$, $C(G, S)$, and $C(S)$ from Section 2 of Egor Lappo
 (Alimpiev) and Noah A. Rosenberg, *A lattice structure for
 ancestral configurations arising from the relationship between gene trees and species trees*
-(`arXiv:2111.10456v1`), under standard Lean axioms:
+(`arXiv:2111.10456v3`), under standard Lean axioms:
 
 1. **Realizations (`Realization`)**: host-node assignments of gene-tree coalescences to species-tree
    nodes compatible with descendant leaf sets and tree hierarchy.

@@ -110,7 +110,7 @@ solutions of convex semi-infinite optimization problems in finitely many iterati
 
 ## Source correspondence
 
-Anchored to `main.tex` (Sections 1–2, `arXiv:2105.08417v1`):
+Anchored to `main.tex` (Sections 1–2, `arXiv:2105.08417v2`):
 - Eq. (1.1), Eq. (1.3), and Eq. (1.7): `Optimization.sipFeasibleSet`.
 - Eq. (1.2): `Papers.arxiv_2105_08417.IsSipApproxSol`.
 - Eq. (1.6): `Papers.arxiv_2105_08417.IsAuxApproxMax`.

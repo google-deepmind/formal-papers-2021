@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Amine Allouah, Achraf Bahamou, and Omar Besbes, "Optimal Pricing with a Single Point",
-arXiv:2103.05611 (v1), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
+arXiv:2103.05611 (v2), https://arxiv.org/abs/2103.05611. Original paper copyright (c) 2021 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
 warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
 statements and proofs translated and formalized in Lean 4; no endorsement by the original authors
@@ -24,38 +24,45 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 This module formalizes Section 5.2 and Appendix E (`lem:qzerbounds`, `lem:qonebounds`,
 `apx:qzerbounds`) of Amine Allouah, Achraf Bahamou, and Omar Besbes, *Optimal Pricing with a
-Single Point* (`arXiv:2103.05611v1`), using standard Lean axioms only.
+Single Point* (`arXiv:2103.05611v2`), using standard Lean axioms only.
 
 ## Main results
 
-* `Papers.«arxiv-2103.05611».maximinRatio_alphaRegularDistSet_le_one`,
-  `Papers.«arxiv-2103.05611».maximinRatio_alphaRegularDistSet_mono_alpha`: global upper bound `1`
+* `Papers.arxiv_2103_05611.maximinRatio_alphaRegularDistSet_le_one`,
+  `Papers.arxiv_2103_05611.maximinRatio_alphaRegularDistSet_mono_alpha`: global upper bound `1`
   and monotonicity of the maximin competitive ratio in `α`.
-* `Papers.«arxiv-2103.05611».maximinRatio_alphaRegular_zero_lower_small_q`,
-  `Papers.«arxiv-2103.05611».maximinRatio_regular_upper_small_q`,
-  `Papers.«arxiv-2103.05611».regular_small_q_bounds_uniform`: uniform `Θ(1 / log(q⁻¹))` rate for
-  `α = 0` (`q ∈ (0, 2/5)`), and the uniform `Ω(1 / log(q⁻¹))` lower bound across `α ∈ [0, 1]`.
-* `Papers.«arxiv-2103.05611».maximinRatio_mhr_lower_small_q`,
-  `Papers.«arxiv-2103.05611».not_exists_mhr_small_q_upper_inv_log`: lower bound
+* `Papers.arxiv_2103_05611.maximinRatio_alphaRegular_zero_lower_small_q`,
+  `Papers.arxiv_2103_05611.maximinRatio_regular_upper_small_q`,
+  `Papers.arxiv_2103_05611.regular_small_q_bounds_uniform`,
+  `Papers.arxiv_2103_05611.maximinRatio_alphaRegular_upper_small_q`,
+  `Papers.arxiv_2103_05611.alphaRegular_small_q_bounds_uniform`: uniform `Θ_α(1 / log(q⁻¹))`
+  rate for all `α ∈ [0, 1)` (`q ∈ (0, 2/5)`), and uniform `Ω(1 / log(q⁻¹))` lower bound across
+  all `α ∈ [0, 1]`.
+* `Papers.arxiv_2103_05611.maximinRatio_mhr_lower_small_q`,
+  `Papers.arxiv_2103_05611.not_exists_mhr_small_q_upper_inv_log`: lower bound
   `≥ (1 / 2) / log(1 + log(q⁻¹))` for `α = 1` (`q ∈ (0, exp(-1))`), refuting a uniform
   `O(1 / log(q⁻¹))` upper bound when `α = 1`.
-* `Papers.«arxiv-2103.05611».maximinRatio_small_q_bounds`: literal `lem:qzerbounds` statement.
-* `Papers.«arxiv-2103.05611».maximinRatio_regular_lower_large_q`,
-  `Papers.«arxiv-2103.05611».maximinRatio_mhr_upper_large_q`,
-  `Papers.«arxiv-2103.05611».maximinRatio_large_q_bounds_uniform`,
-  `Papers.«arxiv-2103.05611».maximinRatio_large_q_bounds`: uniform `Θ(1 / log(1 / (1 - q)))`
+* `Papers.arxiv_2103_05611.maximinRatio_small_q_bounds`: literal `lem:qzerbounds` statement.
+* `Papers.arxiv_2103_05611.maximinRatio_regular_lower_large_q`,
+  `Papers.arxiv_2103_05611.maximinRatio_mhr_upper_large_q`,
+  `Papers.arxiv_2103_05611.maximinRatio_large_q_bounds_uniform`,
+  `Papers.arxiv_2103_05611.maximinRatio_large_q_bounds`: uniform `Θ(1 / log(1 / (1 - q)))`
   bounds for all `α ∈ [0, 1]` and `q ∈ (1/2, 1)` (`lem:qonebounds`).
 
 ## Formalization notes
 
-* In `apx:qzerbounds` (l. 2784) and Section 5.2 (l. 1126), the small-`q` upper bound analyzes
-  `α = 0`, giving uniform `Θ(1 / log(q⁻¹))` for `α = 0`, whereas `α = 1` satisfies
-  `≥ (1 / 2) / log(1 + log(q⁻¹))`, refuting a uniform `O(1 / log(q⁻¹))` upper bound.
-* In `apx:qzerbounds` (`lem:qonebounds`, Step 1, l. 3037–3038), the lower bound has a factor
-  typo (`9 / 4` instead of `9 / 16` and reverse monotonicity in `2(q - 1/2)L + q`); valid uniform
-  constants `9 / 32` on `[3/4, 1)` and `(1/4) * log 2` on `(1/2, 1)` are proved here.
-* In `apx:qzerbounds` (`lem:qonebounds`, Step 2, l. 3049), the upper-bound mixture uses `α = 0`
-  laws (`F_0`), which lower-bounds `F_α` for `α > 0`; here we prove the upper bound for `α = 1`.
+* In Section 5.2 (`Main_MS_paper_R1.tex:2007-2017`) and Appendix E (`Main_MS_paper_R1.tex:3755`),
+  the prose asserts uniform `Θ(1 / log(q⁻¹))` scaling for both regular and MHR distributions,
+  while Step 2 of the proof analyzes only `α = 0`. Here we prove uniform `Θ_α(1 / log(q⁻¹))`
+  bounds for all `α ∈ [0, 1)` (`alphaRegular_small_q_bounds_uniform`), whereas for `α = 1` (MHR)
+  we prove `≥ (1 / 2) / log(1 + log(q⁻¹))` and refute any uniform `O(1 / log(q⁻¹))` upper bound
+  (`not_exists_mhr_small_q_upper_inv_log`).
+* In `apx:qzerbounds` (`lem:qonebounds`, Step 1, `Main_MS_paper_R1.tex:4099-4102`), `v1` had a
+  `9 / 4` typo (yielding `(9 / 6) / log((1 - q)⁻¹)`); `v2` fixes this to `9 / 16` and `9 / 32`
+  on `[3/4, 1)`, and here we also prove the uniform `(1/4) * log 2` constant on `(1/2, 1)`.
+* In `apx:qzerbounds` (`lem:qonebounds`, Step 2, `Main_MS_paper_R1.tex:4112`), the upper-bound
+  mixture uses `α = 0` laws (`F_0`), which lower-bound `F_α` for `α > 0`; here we prove the upper
+  bound directly for `α = 1`.
 -/
 
 public section
@@ -350,90 +357,189 @@ theorem maximinRatio_alphaRegular_zero_lower_small_q {α w q : ℝ} (hα : α �
   exact (regular_small_q_lower_unit hq).trans
     (maximinRatio_alphaRegularDistSet_mono_alpha hα.1 hα.2 zero_lt_one hq.1 (by linarith [hq.2]))
 
-private lemma regular_small_q_upper_step_jensen {x y t : ℝ} (hx : 0 < x) (hy : 0 < y)
-    (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
-    ((1 - t) * x + t * y)⁻¹ ≤ (1 - t) * x⁻¹ + t * y⁻¹ := by
-  have hden : 0 < (1 - t) * x + t * y := by
-    rcases eq_or_lt_of_le ht0 with rfl | ht0'
-    · simpa using hx
-    · linarith [mul_nonneg (sub_nonneg.2 ht1) hx.le, mul_pos ht0' hy]
-  rw [← sub_nonneg, show (1 - t) * x⁻¹ + t * y⁻¹ - ((1 - t) * x + t * y)⁻¹ =
-      t * (1 - t) * (x - y) ^ 2 / (x * y * ((1 - t) * x + t * y)) by
-    field_simp [hx.ne', hy.ne', hden.ne']; ring]
-  exact div_nonneg (mul_nonneg (mul_nonneg ht0 (sub_nonneg.2 ht1)) (sq_nonneg _))
-    (mul_nonneg (mul_nonneg hx.le hy.le) hden.le)
+private lemma condSurvivalH_alpha_lt_one_eq {α u r q : ℝ} (hα1 : α < 1) (hq0 : 0 < q)
+    (hr1 : r < 1) (hru : r ≤ u) :
+    condSurvivalH α u r 1 1 q =
+      (1 + ((q ^ (1 - α))⁻¹ - 1) * ((u - r) / (1 - r))) ^ (-(1 / (1 - α))) := by
+  have h1a : 0 < 1 - α := sub_pos.2 hα1
+  rcases eq_or_lt_of_le hru with rfl | hlt
+  · simp
+  · rw [condSurvivalH_of_gt hlt hq0, one_mul, div_one, gammaAlpha_of_lt_one hα1,
+      gammaAlphaInv_of_lt_one hα1, Real.rpow_neg hq0.le]
+    congr 1
+    field_simp [h1a.ne']
 
-private lemma regular_small_q_upper_piece_jensen {q a p x y t : ℝ} (hq0 : 0 < q) (hq1 : q < 1)
-    (haq : q ≤ a) (ha1 : a < 1) (hax : a ≤ x) (hxy : x ≤ y)
-    (ht0 : 0 ≤ t) (ht1 : t ≤ 1) (hp : p = (1 - t) * x + t * y) :
-    p * (1 + (q⁻¹ - 1) * ((p - a) / (1 - a)))⁻¹ ≤
-      (1 - t) * (x * (1 + (q⁻¹ - 1) * ((x - a) / (1 - a)))⁻¹) +
-        t * (y * (1 + (q⁻¹ - 1) * ((y - a) / (1 - a)))⁻¹) := by
-  set κ : ℝ := (q⁻¹ - 1) / (1 - a)
-  have hκ : 0 < κ := div_pos (sub_pos.2 ((one_lt_inv₀ hq0).2 hq1)) (sub_pos.2 ha1)
-  have L_eq (z : ℝ) : 1 + (q⁻¹ - 1) * ((z - a) / (1 - a)) = 1 + κ * (z - a) := by dsimp [κ]; ring
+private lemma rLower_unit_le_rpow {α q : ℝ} (hα0 : 0 ≤ α) (hα1 : α < 1)
+    (hq0 : 0 < q) (hq1 : q < 1) :
+    rLower α 1 q ≤ q ^ (1 - α) := by
+  set qtilde : ℝ := q ^ (1 - α)
+  have h1a : 0 < 1 - α := sub_pos.2 hα1
+  have hqt0 : 0 < qtilde := Real.rpow_pos_of_pos hq0 _
+  have hqt1 : qtilde < 1 := Real.rpow_lt_one hq0.le hq1 h1a
+  have hinv_gt : 1 < qtilde⁻¹ := (one_lt_inv₀ hqt0).2 hqt1
+  have hden : 0 < qtilde⁻¹ - α := by linarith
+  have hden' : (qtilde⁻¹ - 1) / (1 - α) + 1 = (qtilde⁻¹ - α) / (1 - α) := by
+    field_simp [h1a.ne']; ring
+  rw [rLower_def, gammaAlphaInv_of_lt_one hα1, Real.rpow_neg hq0.le, hden', one_div_div]
+  rw [div_le_iff₀ hden, show qtilde * (qtilde⁻¹ - α) = 1 - α * qtilde by field_simp [hqt0.ne']]
+  linarith [mul_le_of_le_one_right hα0 hqt1.le]
+
+private lemma rpow_nonpos_convex_step_ordered {s x y t : ℝ} (hs : s ≤ 0) (hx : 0 < x)
+    (hxy : x < y) (ht0 : 0 < t) (ht1 : t < 1) :
+    ((1 - t) * x + t * y) ^ s ≤ (1 - t) * x ^ s + t * y ^ s := by
+  let z : ℝ := (1 - t) * x + t * y
+  have hxz : x < z := by dsimp [z]; nlinarith
+  have hzy : z < y := by dsimp [z]; nlinarith
+  have hz0 : 0 < z := hx.trans hxz
+  have hcont : ∀ a b : ℝ, 0 < a → a < b → ContinuousOn (fun u : ℝ ↦ u ^ s) (Set.Icc a b) :=
+    fun a _ ha _ u hu ↦ ((hasDerivAt_id u).rpow_const (p := s)
+      (Or.inl (ha.trans_le hu.1).ne')).continuousAt.continuousWithinAt
+  have hderiv : ∀ a b : ℝ, 0 < a → a < b →
+      ∀ u ∈ Set.Ioo a b, HasDerivAt (fun v : ℝ ↦ v ^ s) (s * u ^ (s - 1)) u :=
+    fun a _ ha _ u hu ↦ by
+      simpa using (hasDerivAt_id u).rpow_const (p := s) (Or.inl (ha.trans hu.1).ne')
+  obtain ⟨c₁, hc₁, hslope₁⟩ :=
+    exists_hasDerivAt_eq_slope (fun u : ℝ ↦ u ^ s) (fun u ↦ s * u ^ (s - 1)) hxz
+      (hcont x z hx hxz) (hderiv x z hx hxz)
+  obtain ⟨c₂, hc₂, hslope₂⟩ :=
+    exists_hasDerivAt_eq_slope (fun u : ℝ ↦ u ^ s) (fun u ↦ s * u ^ (s - 1)) hzy
+      (hcont z y hz0 hzy) (hderiv z y hz0 hzy)
+  have hc₁_pos : 0 < c₁ := hx.trans hc₁.1
+  have hc₁₂ : c₁ ≤ c₂ := hc₁.2.le.trans hc₂.1.le
+  have hpow : c₂ ^ (s - 1) ≤ c₁ ^ (s - 1) :=
+    Real.rpow_le_rpow_of_nonpos hc₁_pos hc₁₂ (by linarith)
+  have hslope_le : (z ^ s - x ^ s) / (z - x) ≤ (y ^ s - z ^ s) / (y - z) := by
+    rw [← hslope₁, ← hslope₂]
+    exact mul_le_mul_of_nonpos_left hpow hs
+  have hdiff : (1 - t) * x ^ s + t * y ^ s - z ^ s =
+      (1 - t) * t * (y - x) * ((y ^ s - z ^ s) / (y - z) - (z ^ s - x ^ s) / (z - x)) := by
+    have hzx : z - x = t * (y - x) := by dsimp [z]; ring
+    have hyz : y - z = (1 - t) * (y - x) := by dsimp [z]; ring
+    rw [hzx, hyz]
+    field_simp [(sub_pos.2 ht1).ne', ht0.ne', (sub_pos.2 hxy).ne']
+    ring
+  linarith [hdiff, mul_nonneg (mul_nonneg (mul_nonneg (sub_pos.2 ht1).le ht0.le)
+    (sub_pos.2 hxy).le) (sub_nonneg.2 hslope_le)]
+
+private lemma rpow_nonpos_convex_step {s x y t : ℝ} (hs : s ≤ 0) (hx : 0 < x) (hy : 0 < y)
+    (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    ((1 - t) * x + t * y) ^ s ≤ (1 - t) * x ^ s + t * y ^ s := by
+  rcases eq_or_lt_of_le ht0 with rfl | ht0'
+  · simp
+  · rcases eq_or_lt_of_le ht1 with rfl | ht1'
+    · simp
+    · rcases lt_trichotomy x y with hxy | rfl | hyx
+      · exact rpow_nonpos_convex_step_ordered hs hx hxy ht0' ht1'
+      · simp [← add_mul]
+      · have hord := rpow_nonpos_convex_step_ordered hs hy hyx (sub_pos.2 ht1') (by linarith)
+        rw [show (1 - (1 - t)) * y + (1 - t) * x = (1 - t) * x + t * y by ring,
+          show (1 - (1 - t)) * y ^ s + (1 - t) * x ^ s = (1 - t) * x ^ s + t * y ^ s by ring]
+          at hord
+        exact hord
+
+private lemma alphaRegular_small_q_upper_piece_jensen {α q a p x y t : ℝ} (hα0 : 0 ≤ α)
+    (hα1 : α < 1) (hq0 : 0 < q) (hq1 : q < 1) (haq : q ^ (1 - α) ≤ a) (ha1 : a < 1)
+    (hax : a ≤ x) (hxy : x ≤ y) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) (hp : p = (1 - t) * x + t * y) :
+    p * (1 + ((q ^ (1 - α))⁻¹ - 1) * ((p - a) / (1 - a))) ^ (-(1 / (1 - α))) ≤
+      (1 - t) *
+          (x * (1 + ((q ^ (1 - α))⁻¹ - 1) * ((x - a) / (1 - a))) ^ (-(1 / (1 - α)))) +
+        t * (y * (1 + ((q ^ (1 - α))⁻¹ - 1) * ((y - a) / (1 - a))) ^ (-(1 / (1 - α)))) := by
+  set qtilde : ℝ := q ^ (1 - α)
+  have h1a : 0 < 1 - α := sub_pos.2 hα1
+  have hqt0 : 0 < qtilde := Real.rpow_pos_of_pos hq0 _
+  have hqt1 : qtilde < 1 := Real.rpow_lt_one hq0.le hq1 h1a
+  set κ : ℝ := (qtilde⁻¹ - 1) / (1 - a)
+  have hκ : 0 < κ := div_pos (sub_pos.2 ((one_lt_inv₀ hqt0).2 hqt1)) (sub_pos.2 ha1)
+  set r : ℝ := 1 / (1 - α)
+  have hr_ge : 1 ≤ r := (one_le_div h1a).2 (by linarith)
+  have L_eq (z : ℝ) : 1 + (qtilde⁻¹ - 1) * ((z - a) / (1 - a)) = 1 + κ * (z - a) := by
+    dsimp [κ]; ring
   have L_pos (z : ℝ) (haz : a ≤ z) : 0 < 1 + κ * (z - a) := by
     linarith [mul_nonneg hκ.le (sub_nonneg.2 haz)]
   have hp_ge : a ≤ p := by
-    rw [hp]; nlinarith [mul_nonneg (sub_nonneg.2 ht1) (sub_nonneg.2 hax),
+    rw [hp]
+    nlinarith [mul_nonneg (sub_nonneg.2 ht1) (sub_nonneg.2 hax),
       mul_nonneg ht0 (sub_nonneg.2 (hax.trans hxy))]
   have hpL : 1 + κ * (p - a) = (1 - t) * (1 + κ * (x - a)) + t * (1 + κ * (y - a)) := by
     rw [hp]; ring
   have hrew (z : ℝ) (hz : 0 < 1 + κ * (z - a)) :
-      z * (1 + (q⁻¹ - 1) * ((z - a) / (1 - a)))⁻¹ =
-        1 / κ + ((κ * a - 1) / κ) * (1 + κ * (z - a))⁻¹ := by
-    rw [L_eq z]; field_simp [hκ.ne', hz.ne']; ring
+      z * (1 + (qtilde⁻¹ - 1) * ((z - a) / (1 - a))) ^ (-r) =
+        (1 / κ) * (1 + κ * (z - a)) ^ (1 - r) +
+          ((κ * a - 1) / κ) * (1 + κ * (z - a)) ^ (-r) := by
+    rw [L_eq z]
+    have hzpow : (1 + κ * (z - a)) ^ (1 - r) =
+        (1 + κ * (z - a)) * (1 + κ * (z - a)) ^ (-r) := by
+      rw [show (1 : ℝ) - r = 1 + (-r) by ring, Real.rpow_add hz, Real.rpow_one]
+    rw [hzpow, show (1 / κ) * ((1 + κ * (z - a)) * (1 + κ * (z - a)) ^ (-r)) +
+        ((κ * a - 1) / κ) * (1 + κ * (z - a)) ^ (-r) =
+        ((1 + κ * (z - a) + (κ * a - 1)) / κ) * (1 + κ * (z - a)) ^ (-r) by ring]
+    congr 1; field_simp [hκ.ne']; ring
   have hcoeff : 0 ≤ (κ * a - 1) / κ := by
     refine div_nonneg ?_ hκ.le
-    have hdiv : 1 - a ≤ a * (q⁻¹ - 1) := by
-      have := div_le_div_of_nonneg_right (by nlinarith : (1 - a) * q ≤ a * (1 - q)) hq0.le
-      field_simp [hq0.ne'] at this ⊢; linarith
-    rw [show κ * a - 1 = (a * (q⁻¹ - 1) - (1 - a)) / (1 - a) by
+    have hdiv : 1 - a ≤ a * (qtilde⁻¹ - 1) := by
+      have := div_le_div_of_nonneg_right (by nlinarith : (1 - a) * qtilde ≤ a * (1 - qtilde))
+        hqt0.le
+      field_simp [hqt0.ne'] at this ⊢; linarith
+    rw [show κ * a - 1 = (a * (qtilde⁻¹ - 1) - (1 - a)) / (1 - a) by
       dsimp [κ]; field_simp [(sub_pos.2 ha1).ne']]
     exact div_nonneg (sub_nonneg.2 hdiv) (sub_pos.2 ha1).le
-  have hj := regular_small_q_upper_step_jensen (L_pos x hax) (L_pos y (hax.trans hxy)) ht0 ht1
+  have hj1 := rpow_nonpos_convex_step (by linarith : 1 - r ≤ 0) (L_pos x hax)
+    (L_pos y (hax.trans hxy)) ht0 ht1
+  have hj2 := rpow_nonpos_convex_step (by linarith : -r ≤ 0) (L_pos x hax)
+    (L_pos y (hax.trans hxy)) ht0 ht1
   rw [hrew p (L_pos p hp_ge), hrew x (L_pos x hax), hrew y (L_pos y (hax.trans hxy)), hpL]
+  have hc1 : 0 ≤ 1 / κ := div_nonneg zero_le_one hκ.le
   nlinarith
 
-private lemma regular_small_q_upper_unit_ge {q : ℝ} (hq0 : 0 < q) (hqe : q ≤ Real.exp (-1)) :
-    maximinRatio mechSet (alphaRegularDistSet 0 1 {q}) ≤
-      (2 * (1 / (1 - Real.exp (-1)) + 1 / (1 - Real.exp (-1)) ^ 2)) / Real.log q⁻¹ := by
+private lemma alphaRegular_small_q_upper_unit_ge {α q : ℝ} (hα0 : 0 ≤ α) (hα1 : α < 1)
+    (hq0 : 0 < q) (hq1 : q < 1) (hqe : q ^ (1 - α) ≤ Real.exp (-1)) :
+    maximinRatio mechSet (alphaRegularDistSet α 1 {q}) ≤
+      (2 * (1 / (1 - Real.exp (-1)) + 1 / (1 - Real.exp (-1)) ^ 2)) /
+        ((1 - α) * Real.log q⁻¹) := by
   have he1 : Real.exp (-1) < 1 := Real.exp_lt_one_iff.2 (by norm_num)
-  have hq1 : q < 1 := hqe.trans_lt he1
-  have hL_ge : 1 ≤ Real.log q⁻¹ := by
-    rw [Real.log_inv, le_neg, ← Real.exp_le_exp, Real.exp_log hq0]; exact hqe
-  have hL_pos : 0 < Real.log q⁻¹ := zero_lt_one.trans_le hL_ge
-  let K : ℕ := Nat.floor (Real.log q⁻¹)
+  have h1a : 0 < 1 - α := sub_pos.2 hα1
+  set qtilde : ℝ := q ^ (1 - α)
+  have hqt0 : 0 < qtilde := Real.rpow_pos_of_pos hq0 _
+  have hqt1 : qtilde < 1 := hqe.trans_lt he1
+  have hL_eq : Real.log qtilde⁻¹ = (1 - α) * Real.log q⁻¹ := by
+    rw [Real.log_inv, Real.log_inv, Real.log_rpow hq0]; ring
+  have hL_ge : 1 ≤ Real.log qtilde⁻¹ := by
+    rw [Real.log_inv, le_neg, ← Real.exp_le_exp, Real.exp_log hqt0]; exact hqe
+  have hL_pos : 0 < Real.log qtilde⁻¹ := zero_lt_one.trans_le hL_ge
+  let K : ℕ := Nat.floor (Real.log qtilde⁻¹)
   have hK_ge1 : 1 ≤ K := Nat.le_floor (by exact_mod_cast hL_ge)
   have hKR_pos : (0 : ℝ) < (K : ℝ) := Nat.cast_pos.2 hK_ge1
-  have hKR_le : (K : ℝ) ≤ Real.log q⁻¹ := Nat.floor_le hL_pos.le
-  have hL_lt_2K : Real.log q⁻¹ ≤ 2 * (K : ℝ) := by
+  have hKR_le : (K : ℝ) ≤ Real.log qtilde⁻¹ := Nat.floor_le hL_pos.le
+  have hL_lt_2K : Real.log qtilde⁻¹ ≤ 2 * (K : ℝ) := by
     have hk1 : (1 : ℝ) ≤ (K : ℝ) := by exact_mod_cast hK_ge1
-    linarith [Nat.lt_floor_add_one (Real.log q⁻¹)]
-  let ε : ℝ := q ^ ((K : ℝ)⁻¹)
-  have hε_pos : 0 < ε := Real.rpow_pos_of_pos hq0 _
+    linarith [Nat.lt_floor_add_one (Real.log qtilde⁻¹)]
+  let ε : ℝ := qtilde ^ ((K : ℝ)⁻¹)
+  have hε_pos : 0 < ε := Real.rpow_pos_of_pos hqt0 _
   have hε_le_exp : ε ≤ Real.exp (-1) := by
-    rw [← Real.log_le_log_iff hε_pos (Real.exp_pos _), Real.log_rpow hq0, Real.log_exp,
+    rw [← Real.log_le_log_iff hε_pos (Real.exp_pos _), Real.log_rpow hqt0, Real.log_exp,
       inv_mul_le_iff₀ hKR_pos]
     rw [Real.log_inv] at hKR_le; linarith
   have hε_lt1 : ε < 1 := hε_le_exp.trans_lt he1
   have h1ε : 0 < 1 - ε := sub_pos.2 hε_lt1
-  have hε_pow_K : ε ^ K = q := by
+  have hε_pow_K : ε ^ K = qtilde := by
     dsimp [ε]
-    rw [← Real.rpow_natCast, ← Real.rpow_mul hq0.le, inv_mul_cancel₀ hKR_pos.ne', Real.rpow_one]
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hqt0.le, inv_mul_cancel₀ hKR_pos.ne', Real.rpow_one]
   let a : ℕ → ℝ := fun i ↦ ε ^ (i + 1)
   have ha_pos : ∀ i, 0 < a i := fun i ↦ pow_pos hε_pos _
   have ha_lt1 : ∀ i, a i < 1 := fun i ↦ pow_lt_one₀ hε_pos.le hε_lt1 (Nat.succ_ne_zero i)
   have ha_anti : Antitone a := fun _ _ hij ↦
     pow_le_pow_of_le_one hε_pos.le hε_lt1.le (Nat.add_le_add_right hij 1)
-  have ha_mem : ∀ i : Fin K, a i ∈ reducedParamSet 0 1 q := fun i ↦ by
-    rw [mem_reducedParamSet_iff, rLower_zero_eq hq0, ← hε_pow_K]
-    exact ⟨pow_le_pow_of_le_one hε_pos.le hε_lt1.le i.isLt, Or.inl (ha_lt1 i)⟩
-  let μ : Fin K → Measure ℝ := fun i ↦ worstCaseDistF 0 (a i) 1 q
-  have hμ_mem : ∀ i ∈ (Finset.univ : Finset (Fin K)), μ i ∈ alphaRegularDistSet 0 1 {q} :=
-    fun i _ ↦ worstCaseDistF_mem_alphaRegularDistSet zero_le_one zero_lt_one hq0 hq1 (ha_mem i)
+  have ha_mem : ∀ i : Fin K, a i ∈ reducedParamSet α 1 q := fun i ↦ by
+    rw [mem_reducedParamSet_iff]
+    refine ⟨(rLower_unit_le_rpow hα0 hα1 hq0 hq1).trans ?_, Or.inl (ha_lt1 i)⟩
+    change qtilde ≤ a i
+    rw [← hε_pow_K]
+    exact pow_le_pow_of_le_one hε_pos.le hε_lt1.le i.isLt
+  let μ : Fin K → Measure ℝ := fun i ↦ worstCaseDistF α (a i) 1 q
+  have hμ_mem : ∀ i ∈ (Finset.univ : Finset (Fin K)), μ i ∈ alphaRegularDistSet α 1 {q} :=
+    fun i _ ↦ worstCaseDistF_mem_alphaRegularDistSet hα1.le zero_lt_one hq0 hq1 (ha_mem i)
   have hμ_opt : ∀ i : Fin K, oracleOpt (μ i) = a i := fun i ↦ by
-    rw [oracleOpt_worstCaseDistF le_rfl zero_le_one zero_lt_one hq0 hq1 (ha_mem i)]
+    rw [oracleOpt_worstCaseDistF hα0 hα1.le zero_lt_one hq0 hq1 (ha_mem i)]
     exact ite_eq_left_iff.mpr fun h ↦ absurd (ha_lt1 i) h
   have hsum_node : ∀ k : Fin K,
       ∑ i : Fin K, competitiveRatio (Measure.dirac (a k)) (μ i) ≤
@@ -452,7 +558,7 @@ private lemma regular_small_q_upper_unit_ge {q : ℝ} (hq0 : 0 < q) (hqe : q ≤
           competitiveRatio (Measure.dirac (a k)) (μ i) = ε ^ (k.val - i.val) := fun i hi ↦ by
         have hik : i.val ≤ k.val := (Finset.mem_filter.1 hi).2
         rw [competitiveRatio_dirac (ha_pos k).le, hμ_opt i,
-          survival_worstCaseDistF_of_lt_le_left zero_le_one (ha_pos i).le (ha_lt1 i) hq0 hq1.le
+          survival_worstCaseDistF_of_lt_le_left hα1.le (ha_pos i).le (ha_lt1 i) hq0 hq1.le
             (ha_anti hik), mul_one]
         dsimp [a]; rw [show k.val + 1 = (i.val + 1) + (k.val - i.val) by omega, pow_add,
           mul_div_cancel_left₀ _ (pow_ne_zero _ hε_pos.ne')]
@@ -475,35 +581,47 @@ private lemma regular_small_q_upper_unit_ge {q : ℝ} (hq0 : 0 < q) (hqe : q ≤
       exact div_le_div_of_nonneg_right (sub_le_self 1 (pow_nonneg hε_pos.le _)) h1ε.le
     have hpart2 : ∑ i ∈ Finset.univ.filter (fun i : Fin K ↦ k.val < i.val),
         competitiveRatio (Measure.dirac (a k)) (μ i) ≤ 1 / (1 - ε) ^ 2 := by
-      set D : ℝ := (a k)⁻¹ - 1 + q⁻¹ * (1 - ε)
-      have hD_ge : q⁻¹ * (1 - ε) ≤ D := by
+      set D : ℝ := (a k)⁻¹ - 1 + qtilde⁻¹ * (1 - ε)
+      have hD_ge : qtilde⁻¹ * (1 - ε) ≤ D := by
         linarith [sub_pos.2 ((one_lt_inv₀ (ha_pos k)).2 (ha_lt1 k))]
-      have hD_pos : 0 < D := (mul_pos (inv_pos.2 hq0) h1ε).trans_le hD_ge
+      have hD_pos : 0 < D := (mul_pos (inv_pos.2 hqt0) h1ε).trans_le hD_ge
+      have hexp_le : -(1 / (1 - α)) ≤ (-1 : ℝ) := by
+        have := (one_le_div h1a).2 (by linarith : 1 - α ≤ 1)
+        linarith
       have hterm : ∀ i ∈ Finset.univ.filter (fun i : Fin K ↦ k.val < i.val),
           competitiveRatio (Measure.dirac (a k)) (μ i) ≤ (a i)⁻¹ / D := fun i hi ↦ by
         have hki : k.val < i.val := (Finset.mem_filter.1 hi).2
         have ha_lt : a i < a k := pow_lt_pow_right_of_lt_one₀ hε_pos hε_lt1 (Nat.succ_lt_succ hki)
         rw [competitiveRatio_dirac (ha_pos k).le, hμ_opt i,
-          survival_worstCaseDistF_of_lt_mid zero_le_one (ha_pos i).le (ha_lt1 i) hq0 hq1.le
-            ha_lt (ha_lt1 k).le, condSurvivalH_zero_eq hq0 hq1 (ha_lt1 i) ha_lt.le]
-        have hden_pos : 0 < 1 + (q⁻¹ - 1) * ((a k - a i) / (1 - a i)) := by
-          linarith [mul_nonneg (sub_nonneg.2 ((one_lt_inv₀ hq0).2 hq1).le)
+          survival_worstCaseDistF_of_lt_mid hα1.le (ha_pos i).le (ha_lt1 i) hq0 hq1.le
+            ha_lt (ha_lt1 k).le, condSurvivalH_alpha_lt_one_eq hα1 hq0 (ha_lt1 i) ha_lt.le]
+        have hden_ge1 : 1 ≤ 1 + (qtilde⁻¹ - 1) * ((a k - a i) / (1 - a i)) := by
+          linarith [mul_nonneg (sub_nonneg.2 ((one_lt_inv₀ hqt0).2 hqt1).le)
             (div_nonneg (sub_pos.2 ha_lt).le (sub_pos.2 (ha_lt1 i)).le)]
-        rw [show a k * (1 + (q⁻¹ - 1) * ((a k - a i) / (1 - a i)))⁻¹ / a i =
-            ((a i)⁻¹ - 1) / ((a k)⁻¹ - 1 + q⁻¹ * (1 - a i / a k)) by
+        have hden_pos : 0 < 1 + (qtilde⁻¹ - 1) * ((a k - a i) / (1 - a i)) :=
+          zero_lt_one.trans_le hden_ge1
+        have hrpow_le : (1 + (qtilde⁻¹ - 1) * ((a k - a i) / (1 - a i))) ^ (-(1 / (1 - α))) ≤
+            (1 + (qtilde⁻¹ - 1) * ((a k - a i) / (1 - a i)))⁻¹ := by
+          simpa [Real.rpow_neg_one] using Real.rpow_le_rpow_of_exponent_le hden_ge1 hexp_le
+        have hcr_le : a k * (1 + (qtilde⁻¹ - 1) * ((a k - a i) / (1 - a i))) ^ (-(1 / (1 - α))) /
+              a i ≤
+            a k * (1 + (qtilde⁻¹ - 1) * ((a k - a i) / (1 - a i)))⁻¹ / a i := by gcongr
+        refine hcr_le.trans ?_
+        rw [show a k * (1 + (qtilde⁻¹ - 1) * ((a k - a i) / (1 - a i)))⁻¹ / a i =
+            ((a i)⁻¹ - 1) / ((a k)⁻¹ - 1 + qtilde⁻¹ * (1 - a i / a k)) by
           field_simp [(ha_pos i).ne', (ha_pos k).ne', (sub_pos.2 (ha_lt1 i)).ne',
-            hq0.ne', hden_pos.ne']; ring]
+            hqt0.ne', hden_pos.ne']; ring]
         have hratio_le : a i / a k ≤ ε := by
           dsimp [a]; rw [show i.val + 1 = (k.val + 1) + (i.val - k.val) by omega, pow_add,
             mul_div_cancel_left₀ _ (pow_ne_zero _ hε_pos.ne')]
           exact pow_le_of_le_one hε_pos.le hε_lt1.le (by omega)
-        have hden_ge : D ≤ (a k)⁻¹ - 1 + q⁻¹ * (1 - a i / a k) := by
+        have hden_ge : D ≤ (a k)⁻¹ - 1 + qtilde⁻¹ * (1 - a i / a k) := by
           dsimp [D]
-          linarith [mul_le_mul_of_nonneg_left (sub_le_sub_left hratio_le 1) (inv_nonneg.2 hq0.le)]
+          linarith [mul_le_mul_of_nonneg_left (sub_le_sub_left hratio_le 1) (inv_nonneg.2 hqt0.le)]
         exact (div_le_div_of_nonneg_left
           (sub_nonneg.2 ((one_lt_inv₀ (ha_pos i)).2 (ha_lt1 i)).le) hD_pos hden_ge).trans
           (div_le_div_of_nonneg_right (sub_le_self _ zero_le_one) hD_pos.le)
-      have hgeom : (1 - ε) * ∑ i ∈ Finset.range K, (ε⁻¹) ^ (i + 1) = q⁻¹ - 1 := by
+      have hgeom : (1 - ε) * ∑ i ∈ Finset.range K, (ε⁻¹) ^ (i + 1) = qtilde⁻¹ - 1 := by
         rw [Finset.mul_sum, Finset.sum_congr rfl (fun i _ ↦ show (1 - ε) * (ε⁻¹) ^ (i + 1) =
             (ε⁻¹) ^ (i + 1) - (ε⁻¹) ^ i by
           rw [sub_mul, one_mul, sub_right_inj, pow_succ', ← mul_assoc,
@@ -513,7 +631,7 @@ private lemma regular_small_q_upper_unit_ge {q : ℝ} (hq0 : 0 < q) (hqe : q ≤
         rw [Fin.sum_univ_eq_sum_range (fun j ↦ (a j)⁻¹) K]
         exact Finset.sum_congr rfl fun i _ ↦ by dsimp [a]; rw [inv_pow]
       have hsum_inv : ∑ i ∈ Finset.univ.filter (fun i : Fin K ↦ k.val < i.val), (a i)⁻¹ ≤
-          q⁻¹ / (1 - ε) := by
+          qtilde⁻¹ / (1 - ε) := by
         refine (Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ Finset.univ)
           fun i _ _ ↦ (inv_pos.2 (ha_pos i.val)).le).trans ?_
         rw [htot, le_div_iff₀ h1ε, mul_comm, hgeom]; linarith
@@ -521,10 +639,10 @@ private lemma regular_small_q_upper_unit_ge {q : ℝ} (hq0 : 0 < q) (hqe : q ≤
               competitiveRatio (Measure.dirac (a k)) (μ i)
           ≤ (∑ i ∈ Finset.univ.filter (fun i : Fin K ↦ k.val < i.val), (a i)⁻¹) / D := by
               rw [Finset.sum_div]; exact Finset.sum_le_sum hterm
-        _ ≤ (q⁻¹ / (1 - ε)) / (q⁻¹ * (1 - ε)) :=
-            div_le_div₀ (div_nonneg (inv_nonneg.2 hq0.le) h1ε.le) hsum_inv
-              (mul_pos (inv_pos.2 hq0) h1ε) hD_ge
-        _ = 1 / (1 - ε) ^ 2 := by field_simp [hq0.ne', h1ε.ne']
+        _ ≤ (qtilde⁻¹ / (1 - ε)) / (qtilde⁻¹ * (1 - ε)) :=
+            div_le_div₀ (div_nonneg (inv_nonneg.2 hqt0.le) h1ε.le) hsum_inv
+              (mul_pos (inv_pos.2 hqt0) h1ε) hD_ge
+        _ = 1 / (1 - ε) ^ 2 := by field_simp [hqt0.ne', h1ε.ne']
     linarith [hsplit, hpart1, hpart2]
   let B : ℝ := (1 / (1 - ε) + 1 / (1 - ε) ^ 2) / (K : ℝ)
   have hB : ∀ p ≥ 0, (∑ i : Fin K, competitiveRatio (Measure.dirac p) (μ i)) / (K : ℝ) ≤ B := by
@@ -533,15 +651,15 @@ private lemma regular_small_q_upper_unit_ge {q : ℝ} (hq0 : 0 < q) (hqe : q ≤
     have hμg (i : Fin K) := (hμ_mem i (Finset.mem_univ i)).1
     rcases lt_or_ge 1 p with hp1 | hp1
     · rw [Finset.sum_eq_zero fun i _ ↦ by
-        rw [competitiveRatio_dirac hp0, survival_worstCaseDistF_of_lt_gt zero_le_one
+        rw [competitiveRatio_dirac hp0, survival_worstCaseDistF_of_lt_gt hα1.le
           (ha_pos i).le (ha_lt1 i) hq0 hq1.le hp1, mul_zero, zero_div]]; positivity
     · rcases le_or_gt (a 0) p with ha0p | hpa0
       · let k0 : Fin K := ⟨0, hK_ge1⟩
         refine (Finset.sum_le_sum fun i _ ↦ ?_).trans (hsum_node k0)
         rw [competitiveRatio_dirac hp0, competitiveRatio_dirac (ha_pos k0).le]
-        exact div_le_div_of_nonneg_right (antitoneOn_mul_survival_of_isOptimalReserve le_rfl
+        exact div_le_div_of_nonneg_right (antitoneOn_mul_survival_of_isOptimalReserve hα0
           (hμ_mem i (Finset.mem_univ i)).2
-          (isOptimalReserve_worstCaseDistF le_rfl zero_le_one zero_lt_one hq0 hq1 (ha_mem i))
+          (isOptimalReserve_worstCaseDistF hα0 hα1.le zero_lt_one hq0 hq1 (ha_mem i))
           (oracleOpt_pos_of_mem_generalDistSet (hμg i))
           (ha_anti (Nat.zero_le i.val)) ((ha_anti (Nat.zero_le i.val)).trans ha0p) ha0p)
           (oracleOpt_pos_of_mem_generalDistSet (hμg i)).le
@@ -550,9 +668,9 @@ private lemma regular_small_q_upper_unit_ge {q : ℝ} (hq0 : 0 < q) (hqe : q ≤
         · refine (Finset.sum_le_sum fun i _ ↦ ?_).trans (hsum_node kK)
           have hle_i : a kK ≤ a i := ha_anti (Nat.le_sub_one_of_lt i.isLt)
           rw [competitiveRatio_dirac hp0, competitiveRatio_dirac (ha_pos kK).le,
-            survival_worstCaseDistF_of_lt_le_left zero_le_one (ha_pos i).le (ha_lt1 i) hq0
+            survival_worstCaseDistF_of_lt_le_left hα1.le (ha_pos i).le (ha_lt1 i) hq0
               hq1.le (hpk.trans hle_i),
-            survival_worstCaseDistF_of_lt_le_left zero_le_one (ha_pos i).le (ha_lt1 i) hq0
+            survival_worstCaseDistF_of_lt_le_left hα1.le (ha_pos i).le (ha_lt1 i) hq0
               hq1.le hle_i, mul_one, mul_one]
           exact div_le_div_of_nonneg_right hpk (oracleOpt_pos_of_mem_generalDistSet (hμg i)).le
         · have hseg : ∀ m : ℕ, m < K → a m ≤ p → ∃ k : Fin K,
@@ -582,28 +700,30 @@ private lemma regular_small_q_upper_unit_ge {q : ℝ} (hq0 : 0 < q) (hqe : q ≤
                   · have h2i : a k₂ ≤ a i := ha_anti him
                     rw [competitiveRatio_dirac hp0, competitiveRatio_dirac (ha_pos k₁).le,
                       competitiveRatio_dirac (ha_pos k₂).le,
-                      survival_worstCaseDistF_of_lt_le_left zero_le_one (ha_pos i).le (ha_lt1 i)
+                      survival_worstCaseDistF_of_lt_le_left hα1.le (ha_pos i).le (ha_lt1 i)
                         hq0 hq1.le (hpam.le.trans h2i),
-                      survival_worstCaseDistF_of_lt_le_left zero_le_one (ha_pos i).le (ha_lt1 i)
+                      survival_worstCaseDistF_of_lt_le_left hα1.le (ha_pos i).le (ha_lt1 i)
                         hq0 hq1.le (hk12.le.trans h2i),
-                      survival_worstCaseDistF_of_lt_le_left zero_le_one (ha_pos i).le (ha_lt1 i)
+                      survival_worstCaseDistF_of_lt_le_left hα1.le (ha_pos i).le (ha_lt1 i)
                         hq0 hq1.le h2i, mul_one, mul_one, mul_one, hp_eq]; ring_nf; exact le_rfl
                   · have hi1 : a i ≤ a k₁ := ha_anti hmi
-                    have hq_i : q ≤ a i :=
+                    have hq_i : qtilde ≤ a i :=
                       hε_pow_K ▸ pow_le_pow_of_le_one hε_pos.le hε_lt1.le i.isLt
                     have hsurv (z : ℝ) (hz : a i ≤ z) (hz1 : z ≤ 1) :
-                        survival (μ i) z = (1 + (q⁻¹ - 1) * ((z - a i) / (1 - a i)))⁻¹ := by
+                        survival (μ i) z =
+                          (1 + (qtilde⁻¹ - 1) * ((z - a i) / (1 - a i))) ^ (-(1 / (1 - α))) := by
                       rcases eq_or_lt_of_le hz with rfl | hlt
-                      · rw [survival_worstCaseDistF_of_lt_le_left zero_le_one (ha_pos i).le
+                      · rw [survival_worstCaseDistF_of_lt_le_left hα1.le (ha_pos i).le
                           (ha_lt1 i) hq0 hq1.le le_rfl]; simp
-                      · rw [survival_worstCaseDistF_of_lt_mid zero_le_one (ha_pos i).le (ha_lt1 i)
-                          hq0 hq1.le hlt hz1, condSurvivalH_zero_eq hq0 hq1 (ha_lt1 i) hlt.le]
+                      · rw [survival_worstCaseDistF_of_lt_mid hα1.le (ha_pos i).le (ha_lt1 i)
+                          hq0 hq1.le hlt hz1,
+                          condSurvivalH_alpha_lt_one_eq hα1 hq0 (ha_lt1 i) hlt.le]
                     rw [competitiveRatio_dirac hp0, competitiveRatio_dirac (ha_pos k₁).le,
                       competitiveRatio_dirac (ha_pos k₂).le, hμ_opt i,
                       hsurv p (hi1.trans hamp) hp1, hsurv (a k₁) hi1 (ha_lt1 k₁).le,
                       hsurv (a k₂) (hi1.trans hk12.le) (ha_lt1 k₂).le]
                     exact (div_le_div_of_nonneg_right
-                      (regular_small_q_upper_piece_jensen hq0 hq1 hq_i (ha_lt1 i)
+                      (alphaRegular_small_q_upper_piece_jensen hα0 hα1 hq0 hq1 hq_i (ha_lt1 i)
                         hi1 hk12.le ht0 ht1 hp_eq) (ha_pos i).le).trans_eq (by ring)
                 rcases le_total (∑ i : Fin K, competitiveRatio (Measure.dirac (a k₁)) (μ i))
                     (∑ i : Fin K, competitiveRatio (Measure.dirac (a k₂)) (μ i)) with _ | _
@@ -611,7 +731,7 @@ private lemma regular_small_q_upper_unit_ge {q : ℝ} (hq0 : 0 < q) (hqe : q ≤
                 · exact ⟨k₁, hconv.trans (by nlinarith)⟩
           obtain ⟨k, hk⟩ := hseg (K - 1) (Nat.sub_lt hK_ge1 zero_lt_one) hkK_lt.le
           exact hk.trans (hsum_node k)
-  have hmax_le : maximinRatio mechSet (alphaRegularDistSet 0 1 {q}) ≤ B :=
+  have hmax_le : maximinRatio mechSet (alphaRegularDistSet α 1 {q}) ≤ B :=
     maximinRatio_le_finset_avg nonempty_mechSet subset_rfl Finset.univ ⟨⟨0, hK_ge1⟩,
       Finset.mem_univ _⟩ μ hμ_mem (fun i hi ↦ alphaRegularDistSet_valid (hμ_mem i hi))
       fun p hp ↦ by simpa [Finset.card_fin] using hB p hp
@@ -619,13 +739,56 @@ private lemma regular_small_q_upper_unit_ge {q : ℝ} (hq0 : 0 < q) (hqe : q ≤
   have h1ε_ge : 1 - Real.exp (-1) ≤ 1 - ε := sub_le_sub_left hε_le_exp 1
   have hterm_le : 1 / (1 - ε) + 1 / (1 - ε) ^ 2 ≤
       1 / (1 - Real.exp (-1)) + 1 / (1 - Real.exp (-1)) ^ 2 := by gcongr
-  have hK_inv : (K : ℝ)⁻¹ ≤ 2 / Real.log q⁻¹ := by
+  have hK_inv : (K : ℝ)⁻¹ ≤ 2 / Real.log qtilde⁻¹ := by
     rw [inv_eq_one_div, div_le_div_iff₀ hKR_pos hL_pos]; linarith
-  calc maximinRatio mechSet (alphaRegularDistSet 0 1 {q})
+  calc maximinRatio mechSet (alphaRegularDistSet α 1 {q})
       ≤ (1 / (1 - ε) + 1 / (1 - ε) ^ 2) * (K : ℝ)⁻¹ := hmax_le.trans_eq (div_eq_mul_inv _ _)
-    _ ≤ (1 / (1 - Real.exp (-1)) + 1 / (1 - Real.exp (-1)) ^ 2) * (2 / Real.log q⁻¹) :=
+    _ ≤ (1 / (1 - Real.exp (-1)) + 1 / (1 - Real.exp (-1)) ^ 2) * (2 / Real.log qtilde⁻¹) :=
         mul_le_mul hterm_le hK_inv (inv_nonneg.2 hKR_pos.le) (by positivity)
-    _ = (2 * (1 / (1 - Real.exp (-1)) + 1 / (1 - Real.exp (-1)) ^ 2)) / Real.log q⁻¹ := by ring
+    _ = (2 * (1 / (1 - Real.exp (-1)) + 1 / (1 - Real.exp (-1)) ^ 2)) /
+          ((1 - α) * Real.log q⁻¹) := by rw [← hL_eq]; ring
+
+/-- Uniform upper bound on the maximin competitive ratio for `α`-strongly regular distributions
+for every `α ∈ [0, 1)` and `q ∈ (0, 1)`. -/
+theorem maximinRatio_alphaRegular_upper_small_q {α w q : ℝ} (hα : α ∈ Set.Ico 0 1)
+    (hw : 0 < w) (hq : q ∈ Set.Ioo 0 1) :
+    maximinRatio mechSet (alphaRegularDistSet α w {q}) ≤
+      (2 * (1 / (1 - Real.exp (-1)) + 1 / (1 - Real.exp (-1)) ^ 2)) /
+        ((1 - α) * Real.log q⁻¹) := by
+  have hq0 : 0 < q := hq.1
+  have hq1 : q < 1 := hq.2
+  have h1a : 0 < 1 - α := sub_pos.2 hα.2
+  rw [maximinRatio_scale_mechSet hw {q}]
+  rcases le_or_gt (q ^ (1 - α)) (Real.exp (-1)) with hqe | heq
+  · exact alphaRegular_small_q_upper_unit_ge hα.1 hα.2 hq0 hq1 hqe
+  · have hqt0 : 0 < q ^ (1 - α) := Real.rpow_pos_of_pos hq0 _
+    have hqt1 : q ^ (1 - α) < 1 := Real.rpow_lt_one hq0.le hq1 h1a
+    have hL_pos : 0 < (1 - α) * Real.log q⁻¹ := mul_pos h1a (log_inv_pos_of_mem_Ioo hq0 hq1)
+    have hL_lt1 : (1 - α) * Real.log q⁻¹ < 1 := by
+      have hlog_eq : Real.log (q ^ (1 - α))⁻¹ = (1 - α) * Real.log q⁻¹ := by
+        rw [Real.log_inv, Real.log_inv, Real.log_rpow hq0]; ring
+      rw [← hlog_eq, Real.log_inv, neg_lt, ← Real.exp_lt_exp, Real.exp_log hqt0]; exact heq
+    have h1e_pos : 0 < 1 - Real.exp (-1) := sub_pos.2 (Real.exp_lt_one_iff.2 (by norm_num))
+    have hconst : 1 ≤ 2 * (1 / (1 - Real.exp (-1)) + 1 / (1 - Real.exp (-1)) ^ 2) := by
+      have h1 : 1 ≤ 1 / (1 - Real.exp (-1)) :=
+        (one_le_div h1e_pos).2 (by linarith [Real.exp_pos (-1)])
+      nlinarith [div_nonneg zero_le_one (sq_nonneg (1 - Real.exp (-1)))]
+    exact (maximinRatio_alphaRegularDistSet_le_one hα.2.le zero_lt_one hq0 hq1).trans
+      (((one_le_div hL_pos).2 hL_lt1.le).trans (div_le_div_of_nonneg_right hconst hL_pos.le))
+
+/-- Uniform `Θ_α(1 / log(q⁻¹))` bounds for `α`-strongly regular distributions for every fixed
+`α ∈ [0, 1)` across all `w > 0` and `q ∈ (0, 2/5)`. -/
+theorem alphaRegular_small_q_bounds_uniform {α : ℝ} (hα : α ∈ Set.Ico 0 1) :
+    ∃ c₁ > 0, ∃ c₂ > 0, ∀ w > 0, ∀ q ∈ Set.Ioo 0 (2 / 5 : ℝ),
+      c₁ / Real.log q⁻¹ ≤ maximinRatio mechSet (alphaRegularDistSet α w {q}) ∧
+        maximinRatio mechSet (alphaRegularDistSet α w {q}) ≤ c₂ / Real.log q⁻¹ := by
+  have h1a : 0 < 1 - α := sub_pos.2 hα.2
+  have h1e_pos : 0 < 1 - Real.exp (-1) := sub_pos.2 (Real.exp_lt_one_iff.2 (by norm_num))
+  refine ⟨Real.log (25 / 16), Real.log_pos (by norm_num),
+    (2 * (1 / (1 - Real.exp (-1)) + 1 / (1 - Real.exp (-1)) ^ 2)) / (1 - α), by positivity,
+    fun w hw q hq ↦ ?_⟩
+  refine ⟨maximinRatio_alphaRegular_zero_lower_small_q ⟨hα.1, hα.2.le⟩ hw hq, ?_⟩
+  simpa [div_div] using maximinRatio_alphaRegular_upper_small_q hα hw ⟨hq.1, by linarith [hq.2]⟩
 
 /-- Uniform upper bound on the maximin competitive ratio for regular distributions (`α = 0`)
 when `q ∈ (0, 2/5)`. -/
@@ -633,32 +796,15 @@ theorem maximinRatio_regular_upper_small_q {w q : ℝ} (hw : 0 < w)
     (hq : q ∈ Set.Ioo 0 (2 / 5 : ℝ)) :
     maximinRatio mechSet (alphaRegularDistSet 0 w {q}) ≤
       (2 * (1 / (1 - Real.exp (-1)) + 1 / (1 - Real.exp (-1)) ^ 2)) / Real.log q⁻¹ := by
-  have hq0 : 0 < q := hq.1
-  have hq1 : q < 1 := by linarith [hq.2]
-  rw [maximinRatio_scale_mechSet hw {q}]
-  rcases le_or_gt q (Real.exp (-1)) with hqe | heq
-  · exact regular_small_q_upper_unit_ge hq0 hqe
-  · have hL_pos : 0 < Real.log q⁻¹ := log_inv_pos_of_mem_Ioo hq0 hq1
-    have hL_lt1 : Real.log q⁻¹ < 1 := by
-      rw [Real.log_inv, neg_lt, ← Real.exp_lt_exp, Real.exp_log hq0]; exact heq
-    have h1e_pos : 0 < 1 - Real.exp (-1) := sub_pos.2 (Real.exp_lt_one_iff.2 (by norm_num))
-    have hconst : 1 ≤ 2 * (1 / (1 - Real.exp (-1)) + 1 / (1 - Real.exp (-1)) ^ 2) := by
-      have h1 : 1 ≤ 1 / (1 - Real.exp (-1)) :=
-        (one_le_div h1e_pos).2 (by linarith [Real.exp_pos (-1)])
-      nlinarith [div_nonneg zero_le_one (sq_nonneg (1 - Real.exp (-1)))]
-    exact (maximinRatio_alphaRegularDistSet_le_one zero_le_one zero_lt_one hq0 hq1).trans
-      (((one_le_div hL_pos).2 hL_lt1.le).trans (div_le_div_of_nonneg_right hconst hL_pos.le))
+  simpa using maximinRatio_alphaRegular_upper_small_q ⟨le_rfl, zero_lt_one⟩ hw
+    ⟨hq.1, by linarith [hq.2]⟩
 
 /-- Uniform `Θ(1 / log(q⁻¹))` bounds for regular distributions (`α = 0`, `q ∈ (0, 2/5)`). -/
 theorem regular_small_q_bounds_uniform :
     ∃ c₁ > 0, ∃ c₂ > 0, ∀ w > 0, ∀ q ∈ Set.Ioo 0 (2 / 5 : ℝ),
       c₁ / Real.log q⁻¹ ≤ maximinRatio mechSet (alphaRegularDistSet 0 w {q}) ∧
         maximinRatio mechSet (alphaRegularDistSet 0 w {q}) ≤ c₂ / Real.log q⁻¹ := by
-  have h1e_pos : 0 < 1 - Real.exp (-1) := sub_pos.2 (Real.exp_lt_one_iff.2 (by norm_num))
-  refine ⟨Real.log (25 / 16), Real.log_pos (by norm_num),
-    2 * (1 / (1 - Real.exp (-1)) + 1 / (1 - Real.exp (-1)) ^ 2), by positivity,
-    fun w hw q hq ↦ ⟨maximinRatio_alphaRegular_zero_lower_small_q ⟨le_rfl, zero_le_one⟩ hw hq,
-      maximinRatio_regular_upper_small_q hw hq⟩⟩
+  simpa using alphaRegular_small_q_bounds_uniform ⟨le_rfl, zero_lt_one⟩
 
 /-- Stronger small-`q` lower bound `(1 / 2) / log(1 + log(q⁻¹))` for MHR distributions (`α = 1`,
 `q ∈ (0, exp(-1))`), showing a strictly slower convergence rate than `1 / log(q⁻¹)`. -/
@@ -769,12 +915,15 @@ theorem maximinRatio_small_q_bounds :
         c₁ / Real.log q⁻¹ ≤ maximinRatio mechSet (alphaRegularDistSet α w {q}) ∧
           maximinRatio mechSet (alphaRegularDistSet α w {q}) ≤ c₂ / Real.log q⁻¹ := by
   intro q hq α hα w hw
-  have hq1 : q < 1 := by linarith [hq.2]
-  have hL : 0 < Real.log q⁻¹ := log_inv_pos_of_mem_Ioo hq.1 hq1
-  refine ⟨Real.log (25 / 16), Real.log_pos (by norm_num), Real.log q⁻¹, hL,
-    maximinRatio_alphaRegular_zero_lower_small_q hα hw hq, ?_⟩
-  rw [div_self hL.ne']
-  exact maximinRatio_alphaRegularDistSet_le_one hα.2 hw hq.1 hq1
+  rcases lt_or_eq_of_le hα.2 with hα1 | rfl
+  · obtain ⟨c₁, hc₁, c₂, hc₂, h⟩ := alphaRegular_small_q_bounds_uniform ⟨hα.1, hα1⟩
+    exact ⟨c₁, hc₁, c₂, hc₂, h w hw q hq⟩
+  · have hq1 : q < 1 := by linarith [hq.2]
+    have hL : 0 < Real.log q⁻¹ := log_inv_pos_of_mem_Ioo hq.1 hq1
+    refine ⟨Real.log (25 / 16), Real.log_pos (by norm_num), Real.log q⁻¹, hL,
+      maximinRatio_alphaRegular_zero_lower_small_q hα hw hq, ?_⟩
+    rw [div_self hL.ne']
+    exact maximinRatio_alphaRegularDistSet_le_one le_rfl hw hq.1 hq1
 
 /-! ### Large-$q$ asymptotic bounds (`lem:qonebounds`) -/
 

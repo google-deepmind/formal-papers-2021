@@ -25,9 +25,8 @@ import Mathlib.Tactic.Positivity
 
 Spatial Lamperti transform `h_i(t, x) = ∫_{x₀}^x (σ_i(t, y))⁻¹ dy`, spatial inverse `h_i⁻¹(t, y)`,
 transformed drift `μ_i^*(t, ℓ)`, half-plane `𝒞^{1,2}([0, ∞) × ℝ)` regularity and `C^1`-reflected
-global extension `lampertiHExtended`, Appendix Lemma 6.1 (`\label{lem:hhinvLipschitz}`), Lemma 3.2
-(`\label{th:mustarLipschitz1}`), Assumption 3 (`\label{ass:mustarunifLip}`), and Lemma 4.2
-(`\label{prop:mustar5}`) for `arXiv:2101.03250v1` (Sections 3.1, 4.1, and Appendix 6.1).
+global extension `lampertiHExtended`, Appendix Lemma 7.1, Lemma 3.3, Assumption 3, and
+Lemma 4.2 for `arXiv:2101.03250v2` (Sections 3.1, 4.1, and Appendix 7.1).
 
 ## Main declarations
 
@@ -41,13 +40,13 @@ global extension `lampertiHExtended`, Appendix Lemma 6.1 (`\label{lem:hhinvLipsc
   `hasLinearGrowth_lampertiH`, `isLocallyLipschitzHalfPlane_lampertiHInv`,
   `hasLinearGrowth_lampertiHInv`, `isLocallyLipschitzHalfPlane_partial1Within_lampertiH`,
   `hasLinearGrowth_partial1Within_lampertiH`, `isLocallyLipschitzHalfPlane_mu_div_sigma`,
-  `hasLinearGrowth_mu_div_sigma`: Appendix Lemma 6.1.
-* `isLocallyLipschitzHalfPlane_lampertiDrift`, `hasLinearGrowth_lampertiDrift`: Lemma 3.2.
+  `hasLinearGrowth_mu_div_sigma`: Appendix Lemma 7.1.
+* `isLocallyLipschitzHalfPlane_lampertiDrift`, `hasLinearGrowth_lampertiDrift`: Lemma 3.3.
 * `RegimeSDEAssump3`, `regimeSDEAssump3_of_secondEntryLipschitz`, `regimeSDEAssump3_const`:
   Assumption 3, Lemma 4.2, and regime-constant witness.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Topology MeasureTheory
 
@@ -61,9 +60,9 @@ noncomputable def lampertiH {E : Type*} (σ : E → ℝ → ℝ → ℝ) (x₀ :
   ∫ y in x₀..x, (σ i t y)⁻¹
 
 theorem lampertiH_def {E : Type*} (σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ) (i : E) :
-    lampertiH σ x₀ i = fun t x ↦ ∫ y in x₀..x, (σ i t y)⁻¹ := rfl
+    lampertiH σ x₀ i = fun t x ↦ ∫ y in x₀..x, (σ i t y)⁻¹ := by rfl
 @[simp, grind =] theorem lampertiH_apply {E : Type*} (σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ) (i : E)
-    (t x : ℝ) : lampertiH σ x₀ i t x = ∫ y in x₀..x, (σ i t y)⁻¹ := rfl
+    (t x : ℝ) : lampertiH σ x₀ i t x = ∫ y in x₀..x, (σ i t y)⁻¹ := by rfl
 theorem lampertiH_self {E : Type*} (σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ) (i : E) (t : ℝ) :
     lampertiH σ x₀ i t x₀ = 0 := intervalIntegral.integral_same
 
@@ -171,9 +170,9 @@ noncomputable def lampertiHInv {E : Type*} (σ : E → ℝ → ℝ → ℝ) (x�
   Function.invFun (lampertiH σ x₀ i t) y
 
 theorem lampertiHInv_def {E : Type*} (σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ) (i : E) :
-    lampertiHInv σ x₀ i = fun t y ↦ Function.invFun (lampertiH σ x₀ i t) y := rfl
+    lampertiHInv σ x₀ i = fun t y ↦ Function.invFun (lampertiH σ x₀ i t) y := by rfl
 theorem lampertiHInv_apply {E : Type*} (σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ) (i : E) (t y : ℝ) :
-    lampertiHInv σ x₀ i t y = Function.invFun (lampertiH σ x₀ i t) y := rfl
+    lampertiHInv σ x₀ i t y = Function.invFun (lampertiH σ x₀ i t) y := by rfl
 
 theorem lampertiHInv_lampertiH {E : Type*} {σ : E → ℝ → ℝ → ℝ} {v V : ℝ}
     (hσ : HasSigmaBounds σ v V) {i : E} {t : ℝ} (ht : 0 ≤ t)
@@ -225,7 +224,7 @@ theorem continuous_lampertiHInv_snd {E : Type*} {σ : E → ℝ → ℝ → ℝ}
 
 /-- Transformed drift `μ_i^*(t, ℓ) = ∂₁^+ h_i(t, h_i⁻¹(t, ℓ))`
 `+ μ_i(t, h_i⁻¹(t, ℓ)) / σ_i(t, h_i⁻¹(t, ℓ)) - (1 / 2) ∂₂ σ_i(t, h_i⁻¹(t, ℓ))`
-(`\eqref{eq:mustar1}`) on `[0, ∞) × ℝ`. -/
+(Eq. (3.3)) on `[0, ∞) × ℝ`. -/
 noncomputable def lampertiDrift {E : Type*} (μ σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ) (i : E)
     (t ℓ : ℝ) : ℝ :=
   partial1Within (lampertiH σ x₀ i) t (lampertiHInv σ x₀ i t ℓ) +
@@ -236,13 +235,13 @@ theorem lampertiDrift_def {E : Type*} (μ σ : E → ℝ → ℝ → ℝ) (x₀ 
     lampertiDrift μ σ x₀ i =
       fun t ℓ ↦ partial1Within (lampertiH σ x₀ i) t (lampertiHInv σ x₀ i t ℓ) +
         μ i t (lampertiHInv σ x₀ i t ℓ) / σ i t (lampertiHInv σ x₀ i t ℓ) -
-        (1 / 2 : ℝ) * partial2 (σ i) t (lampertiHInv σ x₀ i t ℓ) := rfl
+        (1 / 2 : ℝ) * partial2 (σ i) t (lampertiHInv σ x₀ i t ℓ) := by rfl
 
 @[simp, grind =] theorem lampertiDrift_apply {E : Type*} (μ σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ) (i : E)
     (t ℓ : ℝ) : lampertiDrift μ σ x₀ i t ℓ =
       partial1Within (lampertiH σ x₀ i) t (lampertiHInv σ x₀ i t ℓ) +
         μ i t (lampertiHInv σ x₀ i t ℓ) / σ i t (lampertiHInv σ x₀ i t ℓ) -
-        (1 / 2 : ℝ) * partial2 (σ i) t (lampertiHInv σ x₀ i t ℓ) := rfl
+        (1 / 2 : ℝ) * partial2 (σ i) t (lampertiHInv σ x₀ i t ℓ) := by rfl
 
 end LampertiDefinitions
 
@@ -417,11 +416,10 @@ theorem lampertiHInv_eq_add_integral {E : Type*} {σ : E → ℝ → ℝ → ℝ
 
 end Derivatives
 
-/-! ### 3. Appendix Lemma 6.1 (`\label{lem:hhinvLipschitz}`) and
-`IsC12HalfPlane (lampertiH σ x₀ i)` -/
+/-! ### 3. Appendix Lemma 7.1 and `IsC12HalfPlane (lampertiH σ x₀ i)` -/
 section Lemma61AndC12
 
-/-- Appendix Lemma 6.1(i), part 1: `h_i` is second-entry Lipschitz on `t ≥ 0`
+/-- Appendix Lemma 7.1(i), part 1: `h_i` is second-entry Lipschitz on `t ≥ 0`
 with constant `v⁻¹`. -/
 theorem isSecondEntryLipschitzWith_lampertiH {E : Type*} {σ : E → ℝ → ℝ → ℝ} {v V : ℝ}
     (hσ : HasSigmaBounds σ v V) (hc11 : ∀ i : E, IsC11HalfPlane (σ i)) (x₀ : ℝ) (i : E) :
@@ -436,7 +434,7 @@ theorem isSecondEntryLipschitz_lampertiH {E : Type*} {σ : E → ℝ → ℝ →
     IsSecondEntryLipschitz (lampertiH σ x₀ i) :=
   (isSecondEntryLipschitzWith_lampertiH hσ hc11 x₀ i).isSecondEntryLipschitz
 
-/-- Appendix Lemma 6.1(i), part 2: `h_i⁻¹` is second-entry Lipschitz on `t ≥ 0`
+/-- Appendix Lemma 7.1(i), part 2: `h_i⁻¹` is second-entry Lipschitz on `t ≥ 0`
 with constant `V`. -/
 theorem isSecondEntryLipschitzWith_lampertiHInv {E : Type*} {σ : E → ℝ → ℝ → ℝ} {v V : ℝ}
     (hσ : HasSigmaBounds σ v V) (hc11 : ∀ i : E, IsC11HalfPlane (σ i)) (x₀ : ℝ) (i : E) :
@@ -469,7 +467,7 @@ private lemma abs_partial1Within_lampertiH_sub_snd {E : Type*} {μ σ : E → �
     fun y _ ↦ by simpa only [Real.norm_eq_abs] using hK.abs_div_sq_le i ht y
   simpa only [Real.norm_eq_abs, abs_sub_comm x₂ x₁] using hle
 
-/-- Appendix Lemma 6.1(i), part 3: `∂₁^+ h_i` is second-entry Lipschitz on `t ≥ 0` with
+/-- Appendix Lemma 7.1(i), part 3: `∂₁^+ h_i` is second-entry Lipschitz on `t ≥ 0` with
 constant `K`. -/
 theorem isSecondEntryLipschitzWith_partial1Within_lampertiH {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ) {K : ℝ}
@@ -513,7 +511,7 @@ private lemma abs_lampertiH_sub_prod {E : Type*} {μ σ : E → ℝ → ℝ → 
     simpa only [Real.norm_eq_abs] using hmvt
   exact (abs_sub_le _ _ _).trans (add_le_add hsnd hfst)
 
-/-- Appendix Lemma 6.1(ii), part 1: `h_i` is locally Lipschitz on `[0, ∞) × ℝ`. -/
+/-- Appendix Lemma 7.1(ii), part 1: `h_i` is locally Lipschitz on `[0, ∞) × ℝ`. -/
 theorem isLocallyLipschitzHalfPlane_lampertiH {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ) (x₀ : ℝ) (i : E) :
     IsLocallyLipschitzHalfPlane (lampertiH σ x₀ i) := by
@@ -538,7 +536,7 @@ private lemma abs_sub_le_linear (x₀ : ℝ) {t : ℝ} (ht : 0 ≤ t) (x : ℝ) 
     |x - x₀| ≤ (1 + |x₀|) * (1 + t + |x|) := by
   nlinarith [abs_sub x x₀, abs_nonneg x, abs_nonneg x₀]
 
-/-- Appendix Lemma 6.1(ii), part 2: `h_i` has linear growth on `t ≥ 0`. -/
+/-- Appendix Lemma 7.1(ii), part 2: `h_i` has linear growth on `t ≥ 0`. -/
 theorem hasLinearGrowth_lampertiH {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ) (x₀ : ℝ) (i : E) :
     HasLinearGrowth (lampertiH σ x₀ i) := by
@@ -610,7 +608,7 @@ private lemma isCompact_bounds_halfPlane {C : Set (ℝ × ℝ)} (hC : IsCompact 
   exact ⟨⟨(hC_sub hp).1, (le_abs_self _).trans (h1.trans (le_max_left _ _))⟩,
     abs_le.mp (h2.trans (le_max_left _ _))⟩
 
-/-- Appendix Lemma 6.1(iii), part 1: `h_i⁻¹` is locally Lipschitz on `[0, ∞) × ℝ`, proved via
+/-- Appendix Lemma 7.1(iii), part 1: `h_i⁻¹` is locally Lipschitz on `[0, ∞) × ℝ`, proved via
 Gronwall's inequality on `y ↦ |h_i⁻¹(s₁, y) - h_i⁻¹(s₂, y)|`. -/
 theorem isLocallyLipschitzHalfPlane_lampertiHInv {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ) (x₀ : ℝ) (i : E) :
@@ -642,7 +640,7 @@ theorem isLocallyLipschitzHalfPlane_lampertiHInv {E : Type*} {μ σ : E → ℝ 
     _ ≤ (V + Real.exp (G * Y)) * (|p₁.1 - p₂.1| + |p₁.2 - p₂.2|) := by
         nlinarith [Real.exp_pos (G * Y), abs_nonneg (p₁.1 - p₂.1), abs_nonneg (p₁.2 - p₂.2)]
 
-/-- Appendix Lemma 6.1(iii), part 2: `h_i⁻¹` has linear growth on `t ≥ 0`. -/
+/-- Appendix Lemma 7.1(iii), part 2: `h_i⁻¹` has linear growth on `t ≥ 0`. -/
 theorem hasLinearGrowth_lampertiHInv {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ) (x₀ : ℝ) (i : E) :
     HasLinearGrowth (lampertiHInv σ x₀ i) := by
@@ -667,7 +665,7 @@ private lemma mem_uIoc_Icc_min_max {x₀ x Y y : ℝ} (hx : x ∈ Icc (-Y) Y) (h
     · rw [max_eq_right hle] at hmax; exact hmax.trans (hx.2.trans (le_max_right _ _))
     · rw [max_eq_left hle] at hmax; exact hmax.trans (le_max_left _ _)
 
-/-- Appendix Lemma 6.1(iv), part 1: `∂₁^+ h_i` is locally Lipschitz on `[0, ∞) × ℝ`. -/
+/-- Appendix Lemma 7.1(iv), part 1: `∂₁^+ h_i` is locally Lipschitz on `[0, ∞) × ℝ`. -/
 theorem isLocallyLipschitzHalfPlane_partial1Within_lampertiH {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ) (x₀ : ℝ) (i : E) :
     IsLocallyLipschitzHalfPlane (partial1Within (lampertiH σ x₀ i)) := by
@@ -714,7 +712,7 @@ theorem isLocallyLipschitzHalfPlane_partial1Within_lampertiH {E : Type*} {μ σ 
     _ ≤ (K + Q * (Y + |x₀|) + 1) * (|p₁.1 - p₂.1| + |p₁.2 - p₂.2|) := by
         nlinarith [abs_nonneg (p₁.1 - p₂.1), abs_nonneg (p₁.2 - p₂.2)]
 
-/-- Appendix Lemma 6.1(iv), part 2: `∂₁^+ h_i` has linear growth on `t ≥ 0`. -/
+/-- Appendix Lemma 7.1(iv), part 2: `∂₁^+ h_i` has linear growth on `t ≥ 0`. -/
 theorem hasLinearGrowth_partial1Within_lampertiH {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ) (x₀ : ℝ) (i : E) :
     HasLinearGrowth (partial1Within (lampertiH σ x₀ i)) := by
@@ -723,12 +721,12 @@ theorem hasLinearGrowth_partial1Within_lampertiH {E : Type*} {μ σ : E → ℝ 
   exact (abs_partial1Within_lampertiH_le h₁ h₂ hK x₀ i ht x).trans
     ((mul_le_mul_of_nonneg_left (abs_sub_le_linear x₀ ht x) hKp.le).trans_eq (by ring))
 
-/-- Appendix Lemma 6.1(v), part 1: `μ_i / σ_i` is locally Lipschitz on `[0, ∞) × ℝ`. -/
+/-- Appendix Lemma 7.1(v), part 1: `μ_i / σ_i` is locally Lipschitz on `[0, ∞) × ℝ`. -/
 theorem isLocallyLipschitzHalfPlane_mu_div_sigma {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ) (i : E) :
     IsLocallyLipschitzHalfPlane (fun t x ↦ μ i t x / σ i t x) := mu_div_sigma_locLip h₁ h₂ i
 
-/-- Appendix Lemma 6.1(v), part 2: `μ_i / σ_i` has linear growth on `t ≥ 0`. -/
+/-- Appendix Lemma 7.1(v), part 2: `μ_i / σ_i` has linear growth on `t ≥ 0`. -/
 theorem hasLinearGrowth_mu_div_sigma {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ) (i : E) :
     HasLinearGrowth (fun t x ↦ μ i t x / σ i t x) := mu_div_sigma_linearGrowth h₁ h₂ i
@@ -799,10 +797,10 @@ theorem partial22_lampertiHExtended_of_nonneg {E : Type*} (σ : E → ℝ → �
 
 end Lemma61AndC12
 
-/-! ### 4. Local Lipschitz Continuity and Linear Growth of `lampertiDrift` (Lemma 3.2) -/
-section Lemma32
+/-! ### 4. Local Lipschitz Continuity and Linear Growth of `lampertiDrift` (Lemma 3.3) -/
+section Lemma33
 
-/-- Lemma 3.2 (`\label{th:mustarLipschitz1}`): under `RegimeSDEAssump1` and `RegimeSDEAssump2`,
+/-- Lemma 3.3: under `RegimeSDEAssump1` and `RegimeSDEAssump2`,
 the transformed drift `μ_i^*` is locally Lipschitz on `[0, ∞) × ℝ`. -/
 theorem isLocallyLipschitzHalfPlane_lampertiDrift {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ) (x₀ : ℝ) (i : E) :
@@ -812,7 +810,7 @@ theorem isLocallyLipschitzHalfPlane_lampertiDrift {E : Type*} {μ σ : E → ℝ
     ((isLocallyLipschitzHalfPlane_mu_div_sigma h₁ h₂ i).comp_snd hhinv)).sub
     (((h₁.partial2_sigma_locLip i).comp_snd hhinv).const_mul (1 / 2 : ℝ))
 
-/-- Lemma 3.2 (`\label{th:mustarLipschitz1}`): under `RegimeSDEAssump1` and `RegimeSDEAssump2`,
+/-- Lemma 3.3: under `RegimeSDEAssump1` and `RegimeSDEAssump2`,
 the transformed drift `μ_i^*` has linear growth on `t ≥ 0`. -/
 theorem hasLinearGrowth_lampertiDrift {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ) (x₀ : ℝ) (i : E) :
@@ -823,22 +821,22 @@ theorem hasLinearGrowth_lampertiDrift {E : Type*} {μ σ : E → ℝ → ℝ →
     ((hasLinearGrowth_mu_div_sigma h₁ h₂ i).comp_snd hhinv)).sub
     (((HasLinearGrowth.of_bounded hB).comp_snd hhinv).const_mul (1 / 2 : ℝ))
 
-end Lemma32
+end Lemma33
 
 /-! ### 5. Uniform Second-Entry Lipschitz Assumption 3 and Lemma 4.2 -/
 section Assumption3AndLemma42
 
-/-- Assumption 3 (`\label{ass:mustarunifLip}`): for every regime `i : E`, the transformed drift
+/-- Assumption 3: for every regime `i : E`, the transformed drift
 `μ_i^*(t, ℓ)` is uniformly Lipschitz in its second entry across `t ≥ 0`. -/
-def RegimeSDEAssump3 {E : Type*} (μ σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ) : Prop :=
+@[expose] def RegimeSDEAssump3 {E : Type*} (μ σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ) : Prop :=
   ∀ i : E, IsSecondEntryLipschitz (lampertiDrift μ σ x₀ i)
 
 theorem regimeSDEAssump3_def {E : Type*} (μ σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ) :
     RegimeSDEAssump3 μ σ x₀ ↔ ∀ i : E, IsSecondEntryLipschitz (lampertiDrift μ σ x₀ i) := Iff.rfl
-@[simp, grind =] theorem regimeSDEAssump3_iff {E : Type*} (μ σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ) :
+@[grind =] theorem regimeSDEAssump3_iff {E : Type*} (μ σ : E → ℝ → ℝ → ℝ) (x₀ : ℝ) :
     RegimeSDEAssump3 μ σ x₀ ↔ ∀ i : E, IsSecondEntryLipschitz (lampertiDrift μ σ x₀ i) := Iff.rfl
 
-/-- Lemma 4.2 (`\label{prop:mustar5}`), per regime: if `μ_i / σ_i` and `∂₂ σ_i` are uniformly
+/-- Lemma 4.2, per regime: if `μ_i / σ_i` and `∂₂ σ_i` are uniformly
 Lipschitz in their second entry, then `μ_i^*` is uniformly Lipschitz in its second entry. -/
 theorem isSecondEntryLipschitz_lampertiDrift_of_secondEntryLipschitz {E : Type*}
     {μ σ : E → ℝ → ℝ → ℝ} (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ)
@@ -850,7 +848,7 @@ theorem isSecondEntryLipschitz_lampertiDrift_of_secondEntryLipschitz {E : Type*}
   (((isSecondEntryLipschitz_partial1Within_lampertiH h₁ h₂ x₀ i).comp_snd hhinv).add
     (h_div.comp_snd hhinv)).sub ((h_p2.comp_snd hhinv).const_mul (1 / 2 : ℝ))
 
-/-- Lemma 4.2 (`\label{prop:mustar5}`): if `μ_i / σ_i` and `∂₂ σ_i` are uniformly Lipschitz in
+/-- Lemma 4.2: if `μ_i / σ_i` and `∂₂ σ_i` are uniformly Lipschitz in
 their second entry for every `i : E`, then `RegimeSDEAssump3 μ σ x₀` holds. -/
 theorem regimeSDEAssump3_of_secondEntryLipschitz {E : Type*} {μ σ : E → ℝ → ℝ → ℝ}
     (h₁ : RegimeSDEAssump1 μ σ) (h₂ : RegimeSDEAssump2 σ) (x₀ : ℝ)

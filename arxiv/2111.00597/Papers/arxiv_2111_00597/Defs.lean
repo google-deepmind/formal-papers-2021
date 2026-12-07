@@ -21,8 +21,8 @@ public import TauCeti.Analysis.InnerProductSpace.LaxMilgram
 Core mathematical definitions and APIs for the time-discrete finite element ("truth") and reduced
 basis (RB) parabolic optimal control problems, residuals, and energy norms from Sections 1.4 and 2
 of Saskia Dietze and Martin A. Grepl, *"Reduced Order Model Predictive Control for Parametrized
-Parabolic Partial Differential Equations"* (`arXiv:2111.00597`, `2021-10-31`, compiled source
-`rb_mpc_arxiv.tex`).
+Parabolic Partial Differential Equations"* (`arXiv:2111.00597v2`, updated `2022-10-25`,
+compiled source `rb_mpc_arxiv.tex`).
 
 ## Main declarations
 
@@ -67,7 +67,7 @@ statement discrepancies in downstream bounds (`lem:OptAdjointErrBound`, `prop:Op
 and Section 4.2).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -88,7 +88,7 @@ def controlInner (τ : ℝ) (u v : Fin K → EuclideanSpace ℝ (Fin m)) : ℝ :
 
 /-- Definitional unfolding of `controlInner`. -/
 theorem controlInner_def (τ : ℝ) (u v : Fin K → EuclideanSpace ℝ (Fin m)) :
-    controlInner τ u v = τ * ∑ k : Fin K, ⟪u k, v k⟫_ℝ := rfl
+    controlInner τ u v = τ * ∑ k : Fin K, ⟪u k, v k⟫_ℝ := by rfl
 
 /-- The squared discrete control norm `‖u‖_U² = τ * ∑ k : Fin K, ‖u k‖²`. -/
 def controlNormSq (τ : ℝ) (u : Fin K → EuclideanSpace ℝ (Fin m)) : ℝ :=
@@ -96,7 +96,7 @@ def controlNormSq (τ : ℝ) (u : Fin K → EuclideanSpace ℝ (Fin m)) : ℝ :=
 
 /-- Definitional unfolding of `controlNormSq`. -/
 theorem controlNormSq_def (τ : ℝ) (u : Fin K → EuclideanSpace ℝ (Fin m)) :
-    controlNormSq τ u = τ * ∑ k : Fin K, ‖u k‖ ^ 2 := rfl
+    controlNormSq τ u = τ * ∑ k : Fin K, ‖u k‖ ^ 2 := by rfl
 
 /-- The discrete control norm `‖u‖_U = √(τ * ∑ k : Fin K, ‖u k‖²)`. -/
 def controlNorm (τ : ℝ) (u : Fin K → EuclideanSpace ℝ (Fin m)) : ℝ :=
@@ -104,7 +104,7 @@ def controlNorm (τ : ℝ) (u : Fin K → EuclideanSpace ℝ (Fin m)) : ℝ :=
 
 /-- Definitional unfolding of `controlNorm`. -/
 theorem controlNorm_def (τ : ℝ) (u : Fin K → EuclideanSpace ℝ (Fin m)) :
-    controlNorm τ u = Real.sqrt (controlNormSq τ u) := rfl
+    controlNorm τ u = Real.sqrt (controlNormSq τ u) := by rfl
 
 @[simp, grind =]
 theorem controlInner_self (τ : ℝ) (u : Fin K → EuclideanSpace ℝ (Fin m)) :
@@ -220,11 +220,11 @@ def admissibleSet (u_a u_b : Fin K → EuclideanSpace ℝ (Fin m)) :
   {u | ∀ k i, u_a k i ≤ u k i ∧ u k i ≤ u_b k i}
 
 theorem admissibleSet_def (u_a u_b : Fin K → EuclideanSpace ℝ (Fin m)) :
-    admissibleSet u_a u_b = {u | ∀ k i, u_a k i ≤ u k i ∧ u k i ≤ u_b k i} := rfl
+    admissibleSet u_a u_b = {u | ∀ k i, u_a k i ≤ u k i ∧ u k i ≤ u_b k i} := by rfl
 
 @[simp, grind =]
 theorem mem_admissibleSet_iff (u_a u_b u : Fin K → EuclideanSpace ℝ (Fin m)) :
-    u ∈ admissibleSet u_a u_b ↔ ∀ k i, u_a k i ≤ u k i ∧ u k i ≤ u_b k i := Iff.rfl
+    u ∈ admissibleSet u_a u_b ↔ ∀ k i, u_a k i ≤ u k i ∧ u k i ≤ u_b k i := by exact Iff.rfl
 
 /-- `admissibleSet u_a u_b` is convex in `Fin K → EuclideanSpace ℝ (Fin m)`. -/
 theorem convex_admissibleSet (u_a u_b : Fin K → EuclideanSpace ℝ (Fin m)) :
@@ -295,12 +295,12 @@ structure ParabolicOcp (Y H H_D : Type*) (m : ℕ)
   ha_coercive : ∀ v : Y, αLB * ‖v‖ ^ 2 ≤ a v v
   /-- Observation subdomain norm domination `‖ι_D v‖_{H_D} ≤ ‖ι v‖_H` (reflecting `D ⊆ Ω`). -/
   hobs_le_embed : ∀ v : Y, ‖obs v‖ ≤ ‖embed v‖
-  /-- Embedding constant `C_D ≥ 0` bounding `‖ι_D v‖_{H_D} ≤ C_D * ‖v‖_Y` (`eq:ConstantC_D`). -/
-  C_D : ℝ
-  /-- Nonnegativity of `C_D`. -/
-  hC_D_nonneg : 0 ≤ C_D
-  /-- Subdomain-to-`Y` norm bound `‖ι_D v‖_{H_D} ≤ C_D * ‖v‖_Y`. -/
-  hobs_le_C_D : ∀ v : Y, ‖obs v‖ ≤ C_D * ‖v‖
+  /-- Embedding constant `cD ≥ 0` bounding `‖ι_D v‖_{H_D} ≤ cD * ‖v‖_Y` (`eq:ConstantC_D`). -/
+  cD : ℝ
+  /-- Nonnegativity of `cD`. -/
+  hC_D_nonneg : 0 ≤ cD
+  /-- Subdomain-to-`Y` norm bound `‖ι_D v‖_{H_D} ≤ cD * ‖v‖_Y`. -/
+  hobs_le_C_D : ∀ v : Y, ‖obs v‖ ≤ cD * ‖v‖
   /-- Control input linear functionals `b_1, ..., b_m ∈ Y'`. -/
   b : Fin m → StrongDual ℝ Y
   /-- Time step size `τ > 0`. -/
@@ -336,7 +336,7 @@ theorem lastStep_succ (hK : 0 < K) : (lastStep hK).succ = Fin.last K := by
   ext; simp only [lastStep, Fin.val_succ, Fin.val_last]; omega
 
 @[simp, grind =]
-theorem lastStep_val (hK : 0 < K) : (lastStep hK).val = K - 1 := rfl
+theorem lastStep_val (hK : 0 < K) : (lastStep hK).val = K - 1 := by rfl
 
 theorem not_lastStep_add_lt (hK : 0 < K) : ¬ (lastStep hK).val + 1 < K := by
   simp only [lastStep_val]; omega
@@ -344,7 +344,7 @@ theorem not_lastStep_add_lt (hK : 0 < K) : ¬ (lastStep hK).val + 1 < K := by
 /-- The $L^2(\Omega)$ mass bilinear form `m(w, v) = ⟪ι w, ι v⟫_H`. -/
 def mass (w v : Y) : ℝ := ⟪S.embed w, S.embed v⟫_ℝ
 
-theorem mass_def (w v : Y) : S.mass w v = ⟪S.embed w, S.embed v⟫_ℝ := rfl
+theorem mass_def (w v : Y) : S.mass w v = ⟪S.embed w, S.embed v⟫_ℝ := by rfl
 
 @[simp, grind =]
 theorem mass_self (v : Y) : S.mass v v = ‖S.embed v‖ ^ 2 := by
@@ -391,7 +391,7 @@ theorem two_mul_mass_le (w v : Y) : 2 * S.mass w v ≤ S.mass w w + S.mass v v :
 /-- The mass bilinear form bundled as a continuous bilinear map `Y →L[ℝ] Y →L[ℝ] ℝ`. -/
 def massBilin : Y →L[ℝ] Y →L[ℝ] ℝ := S.embed.gelfandDual.comp S.embed
 
-theorem massBilin_def : S.massBilin = S.embed.gelfandDual.comp S.embed := rfl
+theorem massBilin_def : S.massBilin = S.embed.gelfandDual.comp S.embed := by rfl
 
 @[simp, grind =]
 theorem massBilin_apply (w v : Y) : S.massBilin w v = S.mass w v := by
@@ -400,7 +400,7 @@ theorem massBilin_apply (w v : Y) : S.massBilin w v = S.mass w v := by
 /-- The observation subdomain inner product `(w, v)_D = ⟪ι_D w, ι_D v⟫_{H_D}`. -/
 def obsInner (w v : Y) : ℝ := ⟪S.obs w, S.obs v⟫_ℝ
 
-theorem obsInner_def (w v : Y) : S.obsInner w v = ⟪S.obs w, S.obs v⟫_ℝ := rfl
+theorem obsInner_def (w v : Y) : S.obsInner w v = ⟪S.obs w, S.obs v⟫_ℝ := by rfl
 
 @[simp, grind =]
 theorem obsInner_self (v : Y) : S.obsInner v v = ‖S.obs v‖ ^ 2 := by
@@ -424,7 +424,7 @@ theorem obsInner_self_le_mass (v : Y) : S.obsInner v v ≤ S.mass v v := by
   rw [obsInner_self, mass_self]
   exact pow_le_pow_left₀ (norm_nonneg _) (S.hobs_le_embed v) 2
 
-theorem obsInner_self_le_C_D_sq (v : Y) : S.obsInner v v ≤ S.C_D ^ 2 * ‖v‖ ^ 2 := by
+theorem obsInner_self_le_C_D_sq (v : Y) : S.obsInner v v ≤ S.cD ^ 2 * ‖v‖ ^ 2 := by
   rw [obsInner_self, ← mul_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) (S.hobs_le_C_D v) 2
 
@@ -436,7 +436,7 @@ def controlForm (u : EuclideanSpace ℝ (Fin m)) (v : Y) : ℝ :=
   ∑ i : Fin m, S.b i v * u i
 
 theorem controlForm_def (u : EuclideanSpace ℝ (Fin m)) (v : Y) :
-    S.controlForm u v = ∑ i : Fin m, S.b i v * u i := rfl
+    S.controlForm u v = ∑ i : Fin m, S.b i v * u i := by rfl
 
 theorem controlForm_add_left (u₁ u₂ : EuclideanSpace ℝ (Fin m)) (v : Y) :
     S.controlForm (u₁ + u₂) v = S.controlForm u₁ v + S.controlForm u₂ v := by
@@ -465,11 +465,11 @@ def controlAdjointVec (v : Y) : EuclideanSpace ℝ (Fin m) :=
   WithLp.toLp 2 (fun i : Fin m ↦ S.b i v)
 
 theorem controlAdjointVec_def (v : Y) :
-    S.controlAdjointVec v = WithLp.toLp 2 (fun i : Fin m ↦ S.b i v) := rfl
+    S.controlAdjointVec v = WithLp.toLp 2 (fun i : Fin m ↦ S.b i v) := by rfl
 
 @[simp, grind =]
 theorem controlAdjointVec_apply (v : Y) (i : Fin m) :
-    S.controlAdjointVec v i = S.b i v := rfl
+    S.controlAdjointVec v i = S.b i v := by rfl
 
 theorem controlAdjointVec_sub (v₁ v₂ : Y) :
     S.controlAdjointVec (v₁ - v₂) = S.controlAdjointVec v₁ - S.controlAdjointVec v₂ := by
@@ -481,11 +481,11 @@ def controlAdjoint (p : Fin K → Y) : Fin K → EuclideanSpace ℝ (Fin m) :=
   fun k ↦ S.controlAdjointVec (p k)
 
 theorem controlAdjoint_def (p : Fin K → Y) :
-    S.controlAdjoint p = fun k ↦ S.controlAdjointVec (p k) := rfl
+    S.controlAdjoint p = fun k ↦ S.controlAdjointVec (p k) := by rfl
 
 @[simp, grind =]
 theorem controlAdjoint_apply (p : Fin K → Y) (k : Fin K) (i : Fin m) :
-    S.controlAdjoint p k i = S.b i (p k) := rfl
+    S.controlAdjoint p k i = S.b i (p k) := by rfl
 
 theorem controlAdjoint_sub (p₁ p₂ : Fin K → Y) :
     S.controlAdjoint (p₁ - p₂) = S.controlAdjoint p₁ - S.controlAdjoint p₂ := by
@@ -508,7 +508,7 @@ theorem controlInner_controlAdjoint (p : Fin K → Y) (u : Fin K → EuclideanSp
 /-- The sum of squared dual norms of the control functionals `∑ i, ‖b_i‖_{Y'}²`. -/
 def controlDualNormSq : ℝ := ∑ i : Fin m, ‖S.b i‖ ^ 2
 
-theorem controlDualNormSq_def : S.controlDualNormSq = ∑ i : Fin m, ‖S.b i‖ ^ 2 := rfl
+theorem controlDualNormSq_def : S.controlDualNormSq = ∑ i : Fin m, ‖S.b i‖ ^ 2 := by rfl
 
 theorem controlDualNormSq_nonneg : 0 ≤ S.controlDualNormSq :=
   Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
@@ -547,7 +547,7 @@ theorem isCoercive_a : IsCoercive S.a := by
 /-- The single-step implicit Euler bilinear form `M_τ(w, v) = m(w, v) + τ * a(w, v)`. -/
 def stepForm : Y →L[ℝ] Y →L[ℝ] ℝ := S.massBilin + S.τ • S.a
 
-theorem stepForm_def : S.stepForm = S.massBilin + S.τ • S.a := rfl
+theorem stepForm_def : S.stepForm = S.massBilin + S.τ • S.a := by rfl
 
 @[simp, grind =]
 theorem stepForm_apply (w v : Y) : S.stepForm w v = S.mass w v + S.τ * S.a w v := by
@@ -568,7 +568,7 @@ def controlDual (u : EuclideanSpace ℝ (Fin m)) : StrongDual ℝ Y :=
   ∑ i : Fin m, u i • S.b i
 
 theorem controlDual_def (u : EuclideanSpace ℝ (Fin m)) :
-    S.controlDual u = ∑ i : Fin m, u i • S.b i := rfl
+    S.controlDual u = ∑ i : Fin m, u i • S.b i := by rfl
 
 @[simp, grind =]
 theorem controlDual_apply (u : EuclideanSpace ℝ (Fin m)) (v : Y) :
@@ -581,7 +581,7 @@ theorem controlDual_apply (u : EuclideanSpace ℝ (Fin m)) (v : Y) :
 def obsDual (z : Y) : StrongDual ℝ Y :=
   S.obs.gelfandDual (S.obs z)
 
-theorem obsDual_def (z : Y) : S.obsDual z = S.obs.gelfandDual (S.obs z) := rfl
+theorem obsDual_def (z : Y) : S.obsDual z = S.obs.gelfandDual (S.obs z) := by rfl
 
 @[simp, grind =]
 theorem obsDual_apply (z v : Y) : S.obsDual z v = S.obsInner z v := by
@@ -600,7 +600,7 @@ theorem runningCost_def (y_d : Y) (u_d : EuclideanSpace ℝ (Fin m))
     (y : Y) (u : EuclideanSpace ℝ (Fin m)) :
     S.runningCost y_d u_d y u =
       (S.σ₁ / 2) * S.τ * S.obsInner (y - y_d) (y - y_d) +
-        (S.lam / 2) * S.τ * ‖u - u_d‖ ^ 2 := rfl
+        (S.lam / 2) * S.τ * ‖u - u_d‖ ^ 2 := by rfl
 
 theorem runningCost_nonneg (y_d : Y) (u_d : EuclideanSpace ℝ (Fin m))
     (y : Y) (u : EuclideanSpace ℝ (Fin m)) :
@@ -630,7 +630,7 @@ theorem costFunctional_def (hK : 0 < K)
       (S.σ₁ / 2) * S.τ * ∑ k : Fin K, S.obsInner (y k.succ - y_d k) (y k.succ - y_d k) +
         (S.σ₂ / 2) * S.obsInner (y (Fin.last K) - y_d (lastStep hK))
           (y (Fin.last K) - y_d (lastStep hK)) +
-        (S.lam / 2) * controlNormSq S.τ (u - u_d) := rfl
+        (S.lam / 2) * controlNormSq S.τ (u - u_d) := by rfl
 
 theorem costFunctional_nonneg (hK : 0 < K)
     (y_d : Fin K → Y) (u_d : Fin K → EuclideanSpace ℝ (Fin m))
@@ -651,7 +651,7 @@ theorem costFunctional_nonneg (hK : 0 < K)
 
 /-- Truth discrete state equation (`eq:FE_OCPSystem`a–b) with initial condition `y^0 = y₀`:
 `m(y^k - y^{k-1}, φ) + τ a(y^k, φ) = τ b(u^k, φ)` for all `φ ∈ Y` and `k ∈ {1, ..., K}`. -/
-def IsStateSolution (y₀ : Y) (u : Fin K → EuclideanSpace ℝ (Fin m))
+@[expose] def IsStateSolution (y₀ : Y) (u : Fin K → EuclideanSpace ℝ (Fin m))
     (y : Fin (K + 1) → Y) : Prop :=
   y 0 = y₀ ∧
     ∀ (k : Fin K) (φ : Y),
@@ -663,12 +663,12 @@ theorem isStateSolution_iff (y₀ : Y) (u : Fin K → EuclideanSpace ℝ (Fin m)
       y 0 = y₀ ∧
         ∀ (k : Fin K) (φ : Y),
           S.mass (y k.succ - y k.castSucc) φ + S.τ * S.a (y k.succ) φ =
-            S.τ * S.controlForm (u k) φ := Iff.rfl
+            S.τ * S.controlForm (u k) φ := by exact Iff.rfl
 
 /-- Truth discrete adjoint equation (`eq:FE_OCPSystem`c–d):
 for `k < K - 1`, `m(φ, p^k - p^{k+1}) + τ a(φ, p^k) = τ σ₁ (y_d^k - y^k, φ)_D`;
 at `k = K - 1`, `m(φ, p^K) + τ a(φ, p^K) = (τ σ₁ + σ₂) (y_d^K - y^K, φ)_D`. -/
-def IsAdjointSolution (hK : 0 < K) (y_d : Fin K → Y)
+@[expose] def IsAdjointSolution (hK : 0 < K) (y_d : Fin K → Y)
     (y : Fin (K + 1) → Y) (p : Fin K → Y) : Prop :=
   (∀ (k : Fin K) (hk : k.val + 1 < K) (φ : Y),
     S.mass φ (p k - p ⟨k.val + 1, hk⟩) + S.τ * S.a φ (p k) =
@@ -685,13 +685,13 @@ theorem isAdjointSolution_iff (hK : 0 < K) (y_d : Fin K → Y)
           S.τ * S.σ₁ * S.obsInner (y_d k - y k.succ) φ) ∧
       (∀ φ : Y,
         S.mass φ (p (lastStep hK)) + S.τ * S.a φ (p (lastStep hK)) =
-          (S.τ * S.σ₁ + S.σ₂) * S.obsInner (y_d (lastStep hK) - y (Fin.last K)) φ) :=
-  Iff.rfl
+          (S.τ * S.σ₁ + S.σ₂) * S.obsInner (y_d (lastStep hK) - y (Fin.last K)) φ) := by
+  exact Iff.rfl
 
 /-- Control optimality variational inequality (`eq:FE_OCPOptimalityInequality` /
 `eq:RB_OCPOptimalityInequality`):
 `u ∈ U_ad` and `(λ (u - u_d) - B⋆ p, ψ - u)_U ≥ 0` for all `ψ ∈ U_ad`. -/
-def IsControlOptimal (U_ad : Set (Fin K → EuclideanSpace ℝ (Fin m)))
+@[expose] def IsControlOptimal (U_ad : Set (Fin K → EuclideanSpace ℝ (Fin m)))
     (u_d : Fin K → EuclideanSpace ℝ (Fin m))
     (p : Fin K → Y) (u : Fin K → EuclideanSpace ℝ (Fin m)) : Prop :=
   u ∈ U_ad ∧
@@ -702,11 +702,11 @@ theorem isControlOptimal_iff (U_ad : Set (Fin K → EuclideanSpace ℝ (Fin m)))
     (p : Fin K → Y) (u : Fin K → EuclideanSpace ℝ (Fin m)) :
     S.IsControlOptimal U_ad u_d p u ↔
       u ∈ U_ad ∧
-        ∀ ψ ∈ U_ad, 0 ≤ controlInner S.τ (S.lam • (u - u_d) - S.controlAdjoint p) (ψ - u) :=
-  Iff.rfl
+        ∀ ψ ∈ U_ad, 0 ≤ controlInner S.τ (S.lam • (u - u_d) - S.controlAdjoint p) (ψ - u) := by
+  exact Iff.rfl
 
 /-- Truth first-order optimality triple `(y*, p*, u*)` satisfying (`eq:FE_OCPSystem`). -/
-def IsOptimalityTriple (hK : 0 < K) (U_ad : Set (Fin K → EuclideanSpace ℝ (Fin m)))
+@[expose] def IsOptimalityTriple (hK : 0 < K) (U_ad : Set (Fin K → EuclideanSpace ℝ (Fin m)))
     (y₀ : Y) (y_d : Fin K → Y) (u_d : Fin K → EuclideanSpace ℝ (Fin m))
     (y : Fin (K + 1) → Y) (p : Fin K → Y) (u : Fin K → EuclideanSpace ℝ (Fin m)) : Prop :=
   S.IsStateSolution y₀ u y ∧
@@ -719,12 +719,12 @@ theorem isOptimalityTriple_iff (hK : 0 < K) (U_ad : Set (Fin K → EuclideanSpac
     S.IsOptimalityTriple hK U_ad y₀ y_d u_d y p u ↔
       S.IsStateSolution y₀ u y ∧
         S.IsAdjointSolution hK y_d y p ∧
-        S.IsControlOptimal U_ad u_d p u := Iff.rfl
+        S.IsControlOptimal U_ad u_d p u := by exact Iff.rfl
 
 /-- Reduced basis discrete state equation (`eq:RB_OCPSystem`a–b) on a subspace `Y_N ≤ Y`:
 `y_N^k ∈ Y_N`, `m(y_N^0, φ) = m(y₀, φ)` for `φ ∈ Y_N`, and
 `m(y_N^k - y_N^{k-1}, φ) + τ a(y_N^k, φ) = τ b(u_N^k, φ)` for `φ ∈ Y_N`. -/
-def IsReducedStateSolution (Y_N : Submodule ℝ Y) (y₀ : Y)
+@[expose] def IsReducedStateSolution (Y_N : Submodule ℝ Y) (y₀ : Y)
     (u_N : Fin K → EuclideanSpace ℝ (Fin m)) (y_N : Fin (K + 1) → Y) : Prop :=
   (∀ k : Fin (K + 1), y_N k ∈ Y_N) ∧
   (∀ φ ∈ Y_N, S.mass (y_N 0) φ = S.mass y₀ φ) ∧
@@ -739,10 +739,10 @@ theorem isReducedStateSolution_iff (Y_N : Submodule ℝ Y) (y₀ : Y)
       (∀ φ ∈ Y_N, S.mass (y_N 0) φ = S.mass y₀ φ) ∧
       (∀ (k : Fin K) (φ : Y), φ ∈ Y_N →
         S.mass (y_N k.succ - y_N k.castSucc) φ + S.τ * S.a (y_N k.succ) φ =
-          S.τ * S.controlForm (u_N k) φ) := Iff.rfl
+          S.τ * S.controlForm (u_N k) φ) := by exact Iff.rfl
 
 /-- Reduced basis discrete adjoint equation (`eq:RB_OCPSystem`c–d) on a subspace `Y_N ≤ Y`. -/
-def IsReducedAdjointSolution (Y_N : Submodule ℝ Y) (hK : 0 < K) (y_d : Fin K → Y)
+@[expose] def IsReducedAdjointSolution (Y_N : Submodule ℝ Y) (hK : 0 < K) (y_d : Fin K → Y)
     (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y) : Prop :=
   (∀ k : Fin K, p_N k ∈ Y_N) ∧
   (∀ (k : Fin K) (hk : k.val + 1 < K) (φ : Y), φ ∈ Y_N →
@@ -761,12 +761,12 @@ theorem isReducedAdjointSolution_iff (Y_N : Submodule ℝ Y) (hK : 0 < K) (y_d :
           S.τ * S.σ₁ * S.obsInner (y_d k - y_N k.succ) φ) ∧
       (∀ φ ∈ Y_N,
         S.mass φ (p_N (lastStep hK)) + S.τ * S.a φ (p_N (lastStep hK)) =
-          (S.τ * S.σ₁ + S.σ₂) * S.obsInner (y_d (lastStep hK) - y_N (Fin.last K)) φ) :=
-  Iff.rfl
+          (S.τ * S.σ₁ + S.σ₂) * S.obsInner (y_d (lastStep hK) - y_N (Fin.last K)) φ) := by
+  exact Iff.rfl
 
 /-- Reduced basis first-order optimality triple `(y_N*, p_N*, u_N*)` satisfying
 (`eq:RB_OCPSystem`). -/
-def IsReducedOptimalityTriple (Y_N : Submodule ℝ Y) (hK : 0 < K)
+@[expose] def IsReducedOptimalityTriple (Y_N : Submodule ℝ Y) (hK : 0 < K)
     (U_ad : Set (Fin K → EuclideanSpace ℝ (Fin m)))
     (y₀ : Y) (y_d : Fin K → Y) (u_d : Fin K → EuclideanSpace ℝ (Fin m))
     (y_N : Fin (K + 1) → Y) (p_N : Fin K → Y) (u_N : Fin K → EuclideanSpace ℝ (Fin m)) : Prop :=
@@ -781,7 +781,7 @@ theorem isReducedOptimalityTriple_iff (Y_N : Submodule ℝ Y) (hK : 0 < K)
     S.IsReducedOptimalityTriple Y_N hK U_ad y₀ y_d u_d y_N p_N u_N ↔
       S.IsReducedStateSolution Y_N y₀ u_N y_N ∧
         S.IsReducedAdjointSolution Y_N hK y_d y_N p_N ∧
-        S.IsControlOptimal U_ad u_d p_N u_N := Iff.rfl
+        S.IsControlOptimal U_ad u_d p_N u_N := by exact Iff.rfl
 
 end ParabolicOcp
 

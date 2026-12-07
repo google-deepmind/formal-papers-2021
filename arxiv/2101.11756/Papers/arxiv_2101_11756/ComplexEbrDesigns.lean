@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph W. Iverson, Emily J. King, Dustin G.
-   Mixon, "A note on tight projective 2-designs", arXiv:2101.11756 (v1),
+   Mixon, "A note on tight projective 2-designs", arXiv:2101.11756 (v2),
    https://arxiv.org/abs/2101.11756. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Tactic
 Formalization of Corollary 5 (`cor_ebrZ_upper_bounds`), Proposition 3 (`prop.ebrZ` and its bridge
 to `Projectivization.ZaunerConjectureFor`), and Corollary 6 (`cor_weighted2design_caratheodory`)
 from Section 2 of Iverson–King–Mixon, *A note on tight projective $2$-designs*
-(`arXiv:2101.11756v1`), under standard Lean axioms.
+(`arXiv:2101.11756v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -50,7 +50,7 @@ from Section 2 of Iverson–King–Mixon, *A note on tight projective $2$-design
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2101.11756v1`, Section 2):
+- `main.tex` (`arXiv:2101.11756v2`, Section 2):
   - `prop.ebrZ` (`L173-L181`): `prop_ebrZ_a`, `prop_ebrZ_b`, `prop_ebrZ`,
     `ebr_depolarizingZ_eq_sq_iff_zaunerConjectureFor`.
   - Corollary 5 (`L206-L217`): `cor_ebrZ_upper_bounds_a`, `cor_ebrZ_upper_bounds_b`,

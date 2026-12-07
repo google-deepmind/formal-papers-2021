@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shih Yu Chang, "T-product Tensor Expander
-   Chernoff Bound", arXiv:2109.13831 (v2), https://arxiv.org/abs/2109.13831. Original paper
+   Chernoff Bound", arXiv:2109.13831 (v1), https://arxiv.org/abs/2109.13831. Original paper
    copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -36,7 +36,7 @@ import TauCeti.LinearAlgebra.Matrix.Divisibility
 
 This module develops the variational, functional-analytic, and exterior-power machinery for
 third-order T-product tensors in Sections 2.1–2.2 and Section 4.2 of *T-product Tensor Expander
-Chernoff Bound* (`arXiv:2109.13831v2`):
+Chernoff Bound* (`arXiv:2109.13831v1`):
 
 1. **Frequency-domain Courant–Fischer theorem (Theorem 4)**: identifies the min–max and max–min
    variational characterizations of the frequency-threshold eigenvalue
@@ -68,7 +68,7 @@ Chernoff Bound* (`arXiv:2109.13831v2`):
 
 ## Source correspondence
 
-- `TProd_Major_Expander_v2.tex` (`arXiv:2109.13831v2`, Sections 2.1–2.2 and 4.2):
+- `TProd_Major_Expander_v2.tex` (`arXiv:2109.13831v1`, Sections 2.1–2.2 and 4.2):
   - Eq. (450)–(475), Theorem 4:
     `tCourantVal`, `exists_freqIndex_eq_tCourantVal`, `exists_tEigenvalues_eq_tCourantVal`,
     `courantFischer_max_min`, `courantFischer_min_max`.

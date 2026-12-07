@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Benyamin Khanzadeh Holasou, "Collatz
-   mapping on $\mathbb{Z}/10\mathbb{Z}$", arXiv:2102.02650 (v1),
+   mapping on $\mathbb{Z}/10\mathbb{Z}$", arXiv:2102.02650 (v2),
    https://arxiv.org/abs/2102.02650. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Linarith
 # The Generalized Collatz Reformulation and Cycle-Boundedness Analysis
 
 This module formalizes Section 5 of Benyamin Khanzadeh Holasou, *Collatz mapping on
-$\mathbb{Z}/10\mathbb{Z}$* (`arXiv:2102.02650v1`), including the open proposition
+$\mathbb{Z}/10\mathbb{Z}$* (`arXiv:2102.02650v2`), including the open proposition
 `GeneralizedCollatzConjecture` (Conjecture 1), the equivalence between `IsBoundedCollatzOrbit` and
 non-divergence to `Filter.atTop`, the unconditional pigeonhole convergence theorem for bounded
 orbits avoiding non-trivial cycles (with a non-degenerate witness), the unconditional equivalences
@@ -62,7 +62,7 @@ relating `GeneralizedCollatzConjecture`, `NoNonTrivialCollatzCycles`, and
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2102.02650v1`):
+* `main.tex` (`arXiv:2102.02650v2`):
   * Section 5, Conjecture 1 (`main.tex:190–196`): `HasNoNonTrivialCycle`,
     `IsBoundedCollatzOrbit`, `isBoundedCollatzOrbit_iff_not_tendsto_atTop`,
     `GeneralizedCollatzConjecture`, `not_unguarded_generalizedCollatzConjecture`,
@@ -264,7 +264,7 @@ theorem isBoundedCollatzOrbit_iff_not_tendsto_atTop (m : ℕ+) :
       rw [Function.iterate_add_apply, Function.iterate_add_apply, Function.iterate_add_apply,
         hper_mul (d / p)]
 
-/-- **Conjecture 1 (Generalized Collatz)** of `arXiv:2102.02650v1` (`main.tex:190–196`): a positive
+/-- **Conjecture 1 (Generalized Collatz)** of `arXiv:2102.02650v2` (`main.tex:190–196`): a positive
 integer `m : ℕ+` reaches `1` in `n ≥ 1` steps under `PNat.collatzStep` if and only if it has no
 non-trivial cycle (`HasNoNonTrivialCycle m`) and a bounded orbit (`IsBoundedCollatzOrbit m`). -/
 def GeneralizedCollatzConjecture : Prop :=

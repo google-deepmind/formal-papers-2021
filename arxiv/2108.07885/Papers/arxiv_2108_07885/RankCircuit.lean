@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Keller Blackwell, Mary Wootters, "A Note on
-   the Permuted Puzzles Toy Conjecture", arXiv:2108.07885 (v1),
+   the Permuted Puzzles Toy Conjecture", arXiv:2108.07885 (v2),
    https://arxiv.org/abs/2108.07885. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 
 Explicit polynomial-size De Morgan Boolean circuit synthesis for the matrix-rank distinguisher of
 Keller Blackwell and Mary Wootters, "A Note on the Permuted Puzzles Toy Conjecture"
-(`arXiv:2108.07885v1`, Section 2), proved under standard Lean axioms.
+(`arXiv:2108.07885v2`, Section 2), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -42,7 +42,7 @@ Keller Blackwell and Mary Wootters, "A Note on the Permuted Puzzles Toy Conjectu
 
 ## Source correspondence
 
-- `note.tex` (`arXiv:2108.07885v1`), Section 2 (lines 38--46):
+- `note.tex` (`arXiv:2108.07885v2`), Section 2 (lines 38--46):
   efficiency of the matrix-rank distinguisher as a polynomial-size De Morgan Boolean circuit
   family.
 

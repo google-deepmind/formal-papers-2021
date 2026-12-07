@@ -1,14 +1,16 @@
 # Selectors and Orderings of Coarse Spaces
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Igor Protasov, *Selectors and orderings of coarse spaces*
-(`arXiv:2102.02053v1`), proved under standard Lean axioms (`propext`, `Classical.choice`,
+(`arXiv:2102.02053v3`), proved under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`).
 
 ## Source & Attribution
 
 - **Title**: Selectors and orderings of coarse spaces
 - **Author**: Igor Protasov
-- **Source**: <https://arxiv.org/abs/2102.02053> (`arXiv:2102.02053v1`, math.GN, 2 February 2021)
+- **Source**: <https://arxiv.org/abs/2102.02053> (`arXiv:2102.02053v3`, math.GN, 2 February 2021)
 - **Copyright / Dedication**: Public domain dedication (CC0 1.0 Universal), per the arXiv
   submission license (`Papers/arxiv_2102_02053/formalization.yaml`)
 - **Source Paper License**: CC0 1.0 Universal (`https://creativecommons.org/publicdomain/zero/1.0/`,
@@ -26,7 +28,7 @@ Formalization in Lean 4 of Igor Protasov, *Selectors and orderings of coarse spa
 ## Scope
 
 Every theorem, proposition, and characterization in the compiled body of
-`main.tex` (`arXiv:2102.02053v1`, lines 44–708) is formalized in
+`main.tex` (`arXiv:2102.02053v3`, lines 44–708) is formalized in
 Lean with standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no `sorry` or
 custom axioms:
 
@@ -69,12 +71,12 @@ custom axioms:
 
 ## Formalization Notes
 
-During formalization of `main.tex` (`arXiv:2102.02053v1`), three
+During formalization of `main.tex` (`arXiv:2102.02053v3`), three
 Section 3 statement/proof discrepancies and two minor notational slips were identified and
 addressed with compiling standard-Lean-axioms counterexamples and sharp repairs (all numbered
 theorems and propositions remain proved in full generality):
 
-1. **Linearly ordered bases and cellularity (`main.tex:450`, `arXiv:2102.02053v1`)**:
+1. **Linearly ordered bases and cellularity (`main.tex:450`, `arXiv:2102.02053v3`)**:
    - *Source statement*: Lines 447–451 define a coarse space $(X, \mathcal{E})$ to be *ordinal* if
      $\mathcal{E}$ has a base well-ordered by inclusion, and add: *"We note that if $\mathcal{E}$ has a
      base linearly ordered by inclusion then $(X, \mathcal{E})$ is cellular."*
@@ -91,7 +93,7 @@ theorems and propositions remain proved in full generality):
      (`Papers.arxiv_2102_02053.isCellularCoarse_and_isOrdinalCoarse_of_exists_linear_cellular_isBase`,
      and `Papers.arxiv_2102_02053.exists_wellOrdered_cellular_isBase`).
 
-2. **Quantifier direction in macrocube entourages $K_\alpha$ and colexicographic comparison (`main.tex:465-482`, `arXiv:2102.02053v1`)**:
+2. **Quantifier direction in macrocube entourages $K_\alpha$ and colexicographic comparison (`main.tex:465-482`, `arXiv:2102.02053v3`)**:
    - *Source statement*: Lines 465–471 write
      $K_\alpha = \{((x_\alpha)_{\alpha < \gamma}, (y_\alpha)_{\alpha < \gamma}) : x_\beta = y_\beta \text{ for each } \beta \le \alpha\}$
      (with a typographical $\mathcal{K}_\gamma$ base written $\{K_\gamma : \alpha < \gamma\}$ on line 469)
@@ -112,7 +114,7 @@ theorems and propositions remain proved in full generality):
      well-order (`Papers.arxiv_2102_02053.instWellFoundedLTMacrocube`,
      `Papers.arxiv_2102_02053.isCompatibleOrder_macrocubeCoarse`) for all cardinals $\kappa, \gamma$.
 
-3. **Cofinality of the target macrocube in the Theorem 2 embedding proof (`main.tex:493-494`, `arXiv:2102.02053v1`)**:
+3. **Cofinality of the target macrocube in the Theorem 2 embedding proof (`main.tex:493-494`, `arXiv:2102.02053v3`)**:
    - *Source statement*: In the proof of Theorem 2 (`main.tex:493-494`),
      the text puts $\kappa = |X|$ and cites [1, Lemma 5.1] for an asymorphic embedding
      $f : (X, \mathcal{E}) \to (\kappa^{<\kappa}, \mathcal{K}_\kappa)$.

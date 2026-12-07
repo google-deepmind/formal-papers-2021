@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sarth Chavan,
-   "An elementary proof of Ramanujan's identity for odd zeta values", arXiv:2104.13223v1
+   "An elementary proof of Ramanujan's identity for odd zeta values", arXiv:2104.13223v4
    (2021-04-26), https://arxiv.org/abs/2104.13223. Original paper copyright (c) 2021 Sarth Chavan,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -20,7 +20,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
 # Preliminaries: Bernoulli Generating Series, Even Zeta Values, and Hyperbolic Cotangent Series
 
 This module formalizes the preliminary identities and analytic convergence results for Sarth Chavan,
-*An elementary proof of Ramanujan's identity for odd zeta values* (`arXiv:2104.13223v1`,
+*An elementary proof of Ramanujan's identity for odd zeta values* (`arXiv:2104.13223v4`,
 `2021-04-26`, `main.tex`, Section 1 lines 197–228 and Section 2
 lines 236–255).
 
@@ -110,7 +110,7 @@ Specifically, it establishes:
 
 ## Formalization Notes
 
-* In `arXiv:2104.13223v1` (`2021-04-26`, `main.tex`), Proposition
+* In `arXiv:2104.13223v4` (`2021-04-26`, `main.tex`), Proposition
   `` (Eq. ``, lines 248–255) states the Mittag-Leffler identity
   $\coth(\pi x) = \frac{1}{\pi x} + \frac{2x}{\pi} \sum_{k=1}^\infty \frac{1}{x^2 + k^2}$ for all
   $x \in \mathbb{C} \setminus \{0\}$. At every nonzero imaginary integer $x = n i$ ($n \in

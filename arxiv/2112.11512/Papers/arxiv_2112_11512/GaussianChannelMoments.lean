@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tianxiong Wang, Mihai-Alin Badiu, Gaojie
    Chen, Justin P. Coon, "Performance Analysis of IOS-Assisted NOMA System with Channel
-   Correlation and Phase Errors", arXiv:2112.11512 (v1), https://arxiv.org/abs/2112.11512.
+   Correlation and Phase Errors", arXiv:2112.11512 (v2), https://arxiv.org/abs/2112.11512.
    Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import TauCeti.MeasureTheory.Constructions.Pi
 Process-prefix composite channel gains, measure-preserving projections from multi-user product and
 projective-limit laws onto single-user Gaussian laws, Proposition 1 and Corollary 1 on `fadingLaw`
 and `fadingProcessLaw`, exact composite-gain expectations $\mathbb{E}[H_u]$, and rate/SINR
-integrability lemmas for Wang, Badiu, Chen, and Coon (`arXiv:2112.11512v1`).
+integrability lemmas for Wang, Badiu, Chen, and Coon (`arXiv:2112.11512v2`).
 
 ## Main declarations
 

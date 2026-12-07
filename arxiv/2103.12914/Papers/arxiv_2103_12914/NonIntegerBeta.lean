@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 - Author: Kan Jiang
 - Title: "On some fractal sets only containing irrationals"
-- Source: arXiv:2103.12914 (v1), https://arxiv.org/abs/2103.12914
+- Source: arXiv:2103.12914 (v6), https://arxiv.org/abs/2103.12914
 - Copyright: Copyright © 2021 Kan Jiang. Retained under CC BY 4.0.
 - License: Creative Commons Attribution 4.0 International (CC BY 4.0),
   https://creativecommons.org/licenses/by/4.0/
@@ -12,7 +12,7 @@ Source paper attribution (adapted work):
 - Disclaimer of warranties: Provided without warranties of any kind; see Section 5
   (Disclaimer of Warranties and Limitation of Liability) of CC BY 4.0.
 - Adaptation notice: This file is an AI-generated Lean 4 formalization adapted and modified
-  from the mathematical content of arXiv:2103.12914v1.
+  from the mathematical content of arXiv:2103.12914v6.
 - Non-endorsement: No endorsement by the original author is implied.
 -/
 
@@ -29,7 +29,7 @@ import TauCeti.MeasureTheory.Measure.Haar.Lipschitz
 
 This module formalizes the dynamical and Diophantine properties of nowhere dense invariant sets and
 univoque sets under non-integer Rényi–Parry $\beta$-transformations $G(x) = \mathrm{fract}(\beta x)$
-from `arXiv:2103.12914v1`.
+from `arXiv:2103.12914v6`.
 
 For $1 < \beta < 2$, we establish forward invariance of
 $U_\beta \cap [(2 - \beta) / (\beta - 1), 1]$ under `Dynamics.betaMap` across $(1, 2)$ and prove
@@ -39,7 +39,7 @@ $(1 + \sqrt{5}) / 2 < \beta < 2$ and via $U_\beta \cap (0, 1] = \emptyset$ for
 $1 < \beta \le (1 + \sqrt{5}) / 2$).
 
 We then address both sides of the multiplicative scaling statement (`` in
-`arXiv:2103.12914v1`):
+`arXiv:2103.12914v6`):
 1. Using the invariant period-$2$ univoque set $\{1 / (\beta^2 - 1), \beta / (\beta^2 - 1)\}$ and a
    nested-interval construction on $\beta = \sqrt{u} \in (\beta_*, 2)$, we construct compiling
    counterexamples refuting the universal pointwise quantifiers over orbit-dense multipliers $t$ for
@@ -91,18 +91,18 @@ We then address both sides of the multiplicative scaling statement (`` in
 
 ## Source correspondence
 
-- `arXiv:2103.12914v1`, Section 2, proof of Theorem 1.9 (``, lines 338–342):
+- `arXiv:2103.12914v6`, Section 2, proof of Theorem 1.9 (``, lines 338–342):
   `Papers.arxiv_2103_12914.mapsTo_betaMap_univoqueSet_inter_Icc_of_lt_two`,
   `Papers.arxiv_2103_12914.eventually_iterate_betaMap_mem_Icc_of_mem_univoqueSet_inter_Ioc`,
   `eventually_iterate_betaMap_mem_Icc_of_mem_univoqueSet_inter_Ioc_of_lt_two`.
-- `arXiv:2103.12914v1`, Section 1, Theorem 1.9 Clauses 1–2 (``, lines
+- `arXiv:2103.12914v6`, Section 1, Theorem 1.9 Clauses 1–2 (``, lines
   176–185): `Papers.arxiv_2103_12914.exists_counterexample_beta_mul_subset_irrational`,
   `Papers.arxiv_2103_12914.exists_counterexample_beta_inv_mul_subset_irrational`,
   `Papers.arxiv_2103_12914.exists_uncountable_counterexample_beta_mul_subset_irrational`,
   `Papers.arxiv_2103_12914.exists_uncountable_counterexample_beta_inv_mul_subset_irrational`,
   `Papers.arxiv_2103_12914.not_forall_beta_mul_subset_irrational`,
   `Papers.arxiv_2103_12914.not_forall_beta_inv_mul_subset_irrational`.
-- `arXiv:2103.12914v1`, Section 1, Theorem 1.9 (``, lines 176–189) and
+- `arXiv:2103.12914v6`, Section 1, Theorem 1.9 (``, lines 176–189) and
   Section 2 (lines 312–343): `Papers.arxiv_2103_12914.ae_restrict_Ioo_denseRange_fract_pow_mul`,
   `Papers.arxiv_2103_12914.ae_restrict_Ioo_beta_mul_div_subset_irrational`,
   `Papers.arxiv_2103_12914.ae_restrict_Ioi_beta_inv_mul_subset_irrational`,
@@ -111,7 +111,7 @@ We then address both sides of the multiplicative scaling statement (`` in
 
 ## Formalization Notes
 
-In `arXiv:2103.12914v1`, Theorem 1.9 (``, lines 180–185) states that *every*
+In `arXiv:2103.12914v6`, Theorem 1.9 (``, lines 180–185) states that *every*
 $t \in (0, 1)$ whose $\beta$-orbit $\{\mathrm{fract}(\beta^k t) : k \ge 0\}$ is dense in $[0, 1)$
 satisfies $t A \subseteq \mathbb{Q}^c$ (and similarly $(1 / t) A \subseteq \mathbb{Q}^c$ for every
 $t \in (1, \infty)$ with $\{\mathrm{fract}(\beta^k (1 / t)) : k \ge 0\}$ dense), while the proof

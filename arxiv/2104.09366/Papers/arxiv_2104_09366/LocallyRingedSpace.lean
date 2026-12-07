@@ -20,7 +20,7 @@ public import Papers.arxiv_2104_09366.StructureSheaf
 Explicit-carrier locally ringed spaces, open-subspace restrictions, the canonical ring isomorphism
 between the stalk of `sheafSpec` at a prime ideal `𝔭` and the localization `R_𝔭`, proof that
 `Spec R` is a locally ringed space, and morphisms and isomorphisms of locally ringed spaces from
-Section 3 (*Locally Ringed Spaces*) of Bordg, Paulson, and Li (`arXiv:2104.09366v2`).
+Section 3 (*Locally Ringed Spaces*) of Bordg, Paulson, and Li (`arXiv:2104.09366v3`).
 
 ## Main declarations
 

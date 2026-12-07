@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2107.06658"
-  description: "Lean 4 formalization of \"A Framework for Machine Learning of Model Error in Dynamical Systems\" (arXiv:2107.06658v1)."
+  description: "Lean 4 formalization of \"A Framework for Machine Learning of Model Error in Dynamical Systems\" (arXiv:2107.06658v3)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2107.06658"
     source_category: "arxiv"
     arxiv: "2107.06658"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     submitted_date: "2021-07-14"
 
 classification:

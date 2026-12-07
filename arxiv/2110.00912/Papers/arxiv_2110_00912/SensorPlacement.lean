@@ -26,7 +26,7 @@ import TauCeti.Analysis.Matrix.PosSemidef.Determinant
 This module formalizes the combinatorial and convex-relaxed observability-based sensor placement
 problems, reduced output matrix construction, nonlinear least-squares initial-state recovery,
 sensor-cost tradeoffs, observation-window monotonicity, modular set-function theory, and exact
-greedy trace optimality from `arXiv:2110.00912v1` under standard Lean axioms:
+greedy trace optimality from `arXiv:2110.00912v4` under standard Lean axioms:
 
 1. **Finite binary attainment and reduced sensor matrix**: `finite_isBinarySensorConfig`,
    `exists_isMinOn_binarySensorConfig`, `reducedSensorMatrix`,
@@ -84,7 +84,7 @@ greedy trace optimality from `arXiv:2110.00912v1` under standard Lean axioms:
 
 ## Source correspondence
 
-In `arXiv:2110.00912v1` (``, ``,
+In `arXiv:2110.00912v4` (``, ``,
 ``):
 - `\eqref{eq:ssp_gramian_trace}` (`P1`), Footnote 1 (linearity of trace and convexity of
   $-\log\det$ on the positive-definite Gramian cone), and reduced output matrix $\tilde{C}$:

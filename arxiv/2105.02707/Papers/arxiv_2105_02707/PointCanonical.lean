@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: C. Quesne, "Comment on `Exact solution of
    the position-dependent effective mass and angular frequency Schr\"odinger equation: harmonic
-   oscillator model with quantized confinement parameter'", arXiv:2105.02707 (v1),
+   oscillator model with quantized confinement parameter'", arXiv:2105.02707 (v2),
    https://arxiv.org/abs/2105.02707. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 
 Formalization of the BenDaniel–Duke position-dependent mass (PDM) Schrödinger operator and the
 general point canonical transformation (PCT) framework from
-`main.tex` (`arXiv:2105.02707v1`, standard Lean axioms).
+`main.tex` (`arXiv:2105.02707v2`, standard Lean axioms).
 
 ## Main declarations
 

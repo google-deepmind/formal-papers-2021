@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hampus Engsner, "Least Squares Monte Carlo
-   applied to Dynamic Monetary Utility Functions", arXiv:2101.10947 (v1),
+   applied to Dynamic Monetary Utility Functions", arXiv:2101.10947 (v2),
    https://arxiv.org/abs/2101.10947. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,20 +19,20 @@ import Mathlib.Probability.Independence.Integration
 # General Consistency Results for Idealized Least Squares Monte Carlo
 
 This module formalizes the $L^2$-continuity and basis-expansion consistency results of
-Section 3.1 (`\label{sec:theoretical_results}`, *General convergence results*) of
+Section 3.1 (*General convergence results*) of
 Hampus Engsner, *Least Squares Monte Carlo applied to Dynamic Monetary Utility Functions*
-(`arXiv:2101.10947v1`):
+(`arXiv:2101.10947v2`):
 
 1. **Conditional $L^1$-Lipschitz implies $L^2$-continuity**:
-   `isL2Continuous_of_condL1Lipschitz` (`\label{lem:Lipschitz_implies_L2}`).
+   `isL2Continuous_of_condL1Lipschitz` (Lemma 3).
 2. **Idealized LSM convergence as $N \to \infty$**:
    `tendsto_condL2Norm_idealLsmValue_sub_timePhiValue`, almost-sure conditional $L^2$-norm
    convergence `tendsto_condL2Norm_idealLsmValue_sub_timePhiValue_ae`, and the constant-$S_0$
    ($\mathcal{F}_0 = \{\emptyset, \Omega\}$) companion `tendsto_condL2Norm_idealLsmValue_const_init`
-   using `idealLsmValueConstInit` (`\label{lem:Lp_convergence}`).
+   using `idealLsmValueConstInit` (Lemma 1).
 3. **One-step and multi-step error propagation**:
    `condL2Norm_oneStep_error_propagation` and `condL2Norm_multiStep_error_propagation`
-   (`\label{rem:rate_of_conv}`).
+   (Remark 3).
 
 ## Main declarations
 
@@ -46,17 +46,17 @@ Hampus Engsner, *Least Squares Monte Carlo applied to Dynamic Monetary Utility F
 
 ## Source correspondence
 
-Source file: `HampusEngsner_20210412.tex` (`arXiv:2101.10947v1`):
+Source file: `HampusEngsner_20210412.tex` (`arXiv:2101.10947v2`):
 
-* `\label{lem:Lp_convergence}`: `tendsto_condL2Norm_idealLsmValue_sub_timePhiValue`,
+* Lemma 1: `tendsto_condL2Norm_idealLsmValue_sub_timePhiValue`,
   `tendsto_condL2Norm_idealLsmValue_sub_timePhiValue_ae`,
   `tendsto_condL2Norm_idealLsmValue_const_init`.
-* `\label{lem:Lipschitz_implies_L2}`: `isL2Continuous_of_condL1Lipschitz`.
-* `\label{rem:rate_of_conv}`: `condL2Norm_oneStep_error_propagation`,
+* Lemma 3: `isL2Continuous_of_condL1Lipschitz`.
+* Remark 3: `condL2Norm_oneStep_error_propagation`,
   `condL2Norm_multiStep_error_propagation`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory ProbabilityTheory Set
 open scoped ENNReal Matrix Topology
@@ -137,7 +137,7 @@ section GeneralConvergence
 
 variable {Ω : Type*} {m0 : MeasurableSpace Ω}
 
-/-- **Lemma 3 (`\label{lem:Lipschitz_implies_L2}`)**: if `φt` is conditional-$L^1$ $K$-Lipschitz
+/-- **Lemma 3**: if `φt` is conditional-$L^1$ $K$-Lipschitz
 with `K > 0`, then `φt` is $L^2$-continuous (`IsL2Continuous`). -/
 theorem isL2Continuous_of_condL1Lipschitz {P : Measure Ω} [IsProbabilityMeasure P]
     {mHt mHt1 mH0 : MeasurableSpace Ω} (hm : mHt ≤ m0) (hm0t : mH0 ≤ mHt)
@@ -527,7 +527,7 @@ private lemma tendsto_integral_sq_idealProjection_step {P : Measure Ω} {d : ℕ
   rw [Real.dist_eq, sub_zero, abs_of_nonneg hnonneg_tot]
   exact htotal
 
-/-- **Lemma 1 (`\label{lem:Lp_convergence}`)**: if `(φ_t)_{t=0}^{T-1}` are $L^2$-continuous,
+/-- **Lemma 1**: if `(φ_t)_{t=0}^{T-1}` are $L^2$-continuous,
 map Markovian functions of `S_{t+1}` to Markovian functions of `S_t` independent of `ℋ_0`, and the
 approximation spaces `⋃ N, approxSubspace (Φ t) (S t) N` are $L^2(\mathbb{P})$-dense, then
 `‖\widehat{V}_{N,t}(L) - V_t(L)‖_2 → 0` as `N → ∞` at every time step `t`. -/
@@ -607,7 +607,7 @@ theorem tendsto_condL2Norm_idealLsmValue_sub_timePhiValue {P : Measure Ω} [IsPr
         (by simpa only [timePhiValue_step] using hV_step)
         (fun N ↦ (hφ_markov t ((hL t).add (hVhat_F N))).2) hφ_L2_conv
 
-/-- **Lemma 1 (`\label{lem:Lp_convergence}`, almost-sure $\mathcal{H}_0$-conditional $L^2$-norm
+/-- **Lemma 1 (almost-sure $\mathcal{H}_0$-conditional $L^2$-norm
 form)**: under the hypotheses of `tendsto_condL2Norm_idealLsmValue_sub_timePhiValue`, for every
 time step `t`, the $\mathcal{H}_0$-conditional $L^2$-norm
 `‖\widehat{V}_{N,t}(L) - V_t(L)‖_2` converges to `0` almost surely as `N → ∞`. -/
@@ -653,7 +653,7 @@ theorem tendsto_condL2Norm_idealLsmValue_sub_timePhiValue_ae {P : Measure Ω}
 /-- Idealized LSM value sequence for the constant-initial-state setting ($\mathcal{F}_0 =
 \{\emptyset, \Omega\}$), projecting onto the constant span $\mathcal{B}_{0,0} = \mathrm{span}\{1\}$
 at `t = 0` and onto $\mathcal{B}_{t,N}$ (`N` basis functions) for `1 ≤ t`. -/
-noncomputable def idealLsmValueConstInit (P : Measure Ω) {T d : ℕ}
+@[expose] noncomputable def idealLsmValueConstInit (P : Measure Ω) {T d : ℕ}
     (Φ : Fin T → ℕ → (Fin d → ℝ) → ℝ) (S : Fin (T + 1) → Ω → Fin d → ℝ)
     (φ : Fin T → (Ω → ℝ) → (Ω → ℝ)) (L : Fin T → Ω → ℝ) (N : ℕ) :
     Fin (T + 1) → Ω → ℝ :=
@@ -685,7 +685,7 @@ lemma idealLsmValueConstInit_def (P : Measure Ω) {T d : ℕ}
         (φ t (L t + idealLsmValueConstInit P Φ S φ L N t.succ)) :=
   Fin.reverseInduction_castSucc t
 
-/-- **Lemma 1 (`\label{lem:Lp_convergence}`, constant-$S_0$ /
+/-- **Lemma 1 (constant-$S_0$ /
 $\mathcal{F}_0 = \{\emptyset, \Omega\}$ case)**: when `F 0 = ⊥` (so `S_0` is deterministic and
 Gram invertibility and basis density are only needed for `1 ≤ t`), projecting onto `span {1}` at
 `t = 0` and onto `N` basis functions for `1 ≤ t` via `idealLsmValueConstInit` yields
@@ -803,7 +803,7 @@ theorem tendsto_condL2Norm_idealLsmValue_const_init {P : Measure Ω} [IsProbabil
           (hdense t ht_ge) (by simpa only [timePhiValue_step] using hV_step)
           (fun N ↦ (hφ_markov t ((hL t).add (hVhat_F N))).2) hφ_L2_conv
 
-/-- **Remark 3 (`\label{rem:rate_of_conv}`)**: when each `φ_t` is conditional-$L^1$ $K$-Lipschitz
+/-- **Remark 3**: when each `φ_t` is conditional-$L^1$ $K$-Lipschitz
 with `K > 0`, the approximation error propagates backwards with geometric amplification:
 `‖\widehat{V}_t(L) - V_t(L)‖_2 ≤ ‖\widehat{V}_t(L) - φ_t(L_{t+1} + \widehat{V}_{t+1}(L))‖_2 +`
 `K ‖\widehat{V}_{t+1}(L) - V_{t+1}(L)‖_2` a.s. -/
@@ -882,7 +882,7 @@ theorem condL2Norm_oneStep_error_propagation {P : Measure Ω} [IsProbabilityMeas
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] at h1 ⊢
   linarith
 
-/-- **Remark 3 (`\label{rem:rate_of_conv}`, multi-step bound)**: iterating
+/-- **Remark 3 (multi-step bound)**: iterating
 `condL2Norm_oneStep_error_propagation` backwards from `T` to `t` yields
 `‖\widehat{V}_t(L) - V_t(L)‖_2 ≤ \sum_{s=t}^{T-1} K^{s-t} ‖\widehat{V}_s(L) -`
 `\phi_s(L_{s+1} + \widehat{V}_{s+1}(L))‖_2` almost surely. -/

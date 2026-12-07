@@ -40,7 +40,7 @@ import TauCeti.RingTheory.Valuation.RamificationGroup
 # Theorem 1: Non-Existence of Cyclotomic Integral Points (`arXiv:2111.02562`)
 
 This file formalizes Theorem 1 (`main.tex:318-327`) of Nuno Arala's paper
-*"On the density of a set of primes associated to an elliptic curve"* (`arXiv:2111.02562v1`,
+*"On the density of a set of primes associated to an elliptic curve"* (`arXiv:2111.02562v3`,
 *Journal of Number Theory*, 2023):
 
 1. **Equivalence of `(E - 0)(ℤ[ζ_{p^n}])` and `integralPointSet`** (`main.tex:327`):
